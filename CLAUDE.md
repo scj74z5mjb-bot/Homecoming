@@ -30,7 +30,11 @@ Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cua
 9. **La matemática es lo más importante.** El motor `simulate` tiene que coincidir con `pruebas/mathcheck.py`.
 
 ## Diseño (no cambiar sin aprobación)
-Paleta: tinta #252B3A, índigo #304DB5, celeste #DBE5F1, albaricoque #F2A97E, durazno #F8DCC8, papel #F6F1E7. Logo 01: la «h» con la puerta. Todo funciona en claro y oscuro. Formularios: filas de dos campos alineadas abajo, nada fuera de pantalla a 390, 360 y 320 px. Tocar el tema o recargar nunca saca al usuario de la bienvenida ni del armado del plan. Transiciones: pasos que se deslizan, fundido entre pestañas, números que ruedan en carretes (0,9–1,8 s), hojas que se cierran arrastrando.
+Hay dos paletas y no se mezclan:
+- **Arte generado** (ilustraciones y stickers de ChatGPT/Astra): línea tinta #252B3A; índigo #304DB5, celeste #DBE5F1, albaricoque #F2A97E, durazno #F8DCC8, papel #F6F1E7. Gobierna los píxeles del arte, no el CSS.
+- **Interfaz** (tokens CSS de `app/index.html`, claro y oscuro): los que están en el código. Por ejemplo `--apricot` es #F1B38C, no #F2A97E. No se cambian sin aprobación.
+
+Logo 01: la «h» con la puerta. Todo funciona en claro y oscuro. Formularios: filas de dos campos alineadas abajo, nada fuera de pantalla a 390, 360 y 320 px. Tocar el tema o recargar nunca saca al usuario de la bienvenida ni del armado del plan. Transiciones: pasos que se deslizan, fundido entre pestañas, números que ruedan en carretes (0,9–1,8 s), hojas que se cierran arrastrando.
 
 ## Pruebas (correr después de cada cambio)
 ```
@@ -44,7 +48,8 @@ python v710.py           # hojas y formularios: desbordes y alineación
 python achtest.py        # logros, stickers y carretes
 python mathcheck.py      # motor contra reimplementación independiente (240 escenarios)
 ```
-Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. Todas deben pasar y sin errores de consola antes de proponer un commit.
+Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
+Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
 
 ## Estado (2026-09-27, v7.16)
 Bienvenida con la casa tica y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers; tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
