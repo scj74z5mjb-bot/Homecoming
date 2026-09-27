@@ -132,6 +132,20 @@ Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguien
 - **Números que ruedan (recuperado de v6):** cada dígito es un carrete que da una vuelta completa y se detiene; los carretes paran escalonados entre 0,9 y 1,8 s (el último tarda más). Ruedan la revelación de horas del onboarding, «Tu deuda en horas de tu vida» y «Ya de vuelta en casa» en Hoy, y las horas del tarrito en Progreso: la primera vez que se abre cada pantalla en la sesión y después de cada pago. Con «reducir movimiento» el número aparece fijo. El carrete aterriza en el mismo número redondeado que muestra el texto.
 - El tarrito sigue midiendo solo las horas hacia el siguiente logro de horas.
 
+## 6i. Stickers generados con Astra (v7.17, 2026-09-27, decisión de Wilmer)
+
+- **Decidido (después de v7.16):** los stickers dibujados en código se rechazan («no se ve nada como un sticker real»). Los 26 se generan completos en Astra (forma, brillo, desgaste, texto e ilustración) con el prompt de `arte/prompts/stickers-astra.md` y reemplazan a los de código. El código se queda con la lógica de cuándo se gana cada logro, la rotación, la caída y la sombra.
+- **Archivos:** `stk-01.png` … `stk-26.png`, 1024×1024, fondo transparente, en `arte/stickers/`. Llegan en lotes; no hace falta tenerlos todos.
+- **Orden (fijo, igual al prompt y a la lista `ACH`):** 01 plan · 02 ess · 03 pay1 · 04 ontime1 · 05 ontime2 · 06 ontime3 · 07 ontime6 · 08 ontime12 · 09 fund0 · 10 fund1 · 11 fund2 · 12 fund3 · 13 extra1 · 14 extra5 · 15 h8 · 16 h40 · 17 h173 · 18 h346 · 19 h519 · 20 h1038 · 21 h2076 · 22 debt1 · 23 debtall · 24 s_early · 25 s_double · 26 s_dec. Una prueba verifica que este orden siga igual a `ACH`.
+- **Revisión automática** (`herramientas/integrar_stickers.py`), antes de integrar: PNG de 1024×1024 exactos; con canal de transparencia; las cuatro esquinas transparentes; al menos 10 % de la imagen transparente (descarta fondos blancos); nada del sticker a menos de 16 px de un borde (descarta recortes); el sticker ocupa al menos 30 % del ancho y del alto. Si un archivo falla, no se integra ninguno y el script dice cuál y por qué.
+- **Tamaño en la app:** la cajita del logro mide 96×68 y el sticker se dibuja en un recuadro de 108×84, así que un sticker cuadrado se ve a 84×84. Se guarda a 288×288 en webp (3× para pantallas de iPhone), una sola versión para claro y oscuro (el sticker es un objeto físico: no cambia de noche).
+- **Integración:** cada sticker entra al mapa `WEBP` de `app/index.html` con la clave `stk_<id>` y solo la versión `day`. Correr el script otra vez reemplaza, no duplica. Lo que ya estaba en el mapa no cambia ni un byte (el script lo verifica).
+- **Uso:** `stickerFR` usa la imagen `stk_<id>` si existe y el sticker de código si no. La imagen va dentro del mismo contenedor de siempre, así que conserva la rotación (`--r`), la caída de 700 ms y la sombra. La imagen es decorativa (`alt=""`): el nombre del logro ya está escrito al lado.
+- **Sin cambio visible en v7.17:** mientras `arte/stickers/` esté vacía, la app se ve igual que v7.16.
+- **Cada lote integrado es una versión nueva:** sube el caché en `app/sw.js`.
+- **Pendiente, sin decidir:** idioma del texto de los stickers. El prompt está escrito en español para todos; en inglés la app mostraría los stickers en español. Opciones: un segundo set en inglés, español para todos, o sin palabras.
+- **Peso:** cada sticker suma a `index.html`. Se mide con el primer lote y entra en la decisión de peso pendiente (sección 6c).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
@@ -200,6 +214,15 @@ Pruebas v7.12: la secuencia exacta de la grabación (tema en la bienvenida, dobl
 Pruebas v7.13: recorrido completo con tema en cada pantalla ✓; hojas y confirmación invisibles cuando están cerradas ✓; arrastre largo cierra la hoja y corto no ✓; revelación centrada con separaciones 10/4/8/16/14/26 px ✓; invariantes 1–8 ✓; idioma 346 = 346 ✓; onboarding ✓; formularios y Armá tu plan sin desbordes ✓; motor = reimplementación independiente (240 escenarios, 0 diferencias) ✓; cero errores de consola.
 
 **v7.14 (2026-09-26):** sección 6h construida. Pruebas: invariantes 1–8 ✓; idioma 439 = 439 ✓; recorrido con tema en cada pantalla ✓; onboarding ✓; con el ejemplo se ganan 9 de 26 (plan, gastos, primer pago, 1 mes al día, primer ahorro, 1 y 2 meses de colchón, 8 y 40 horas) ✓; usuario nuevo arranca en 0 y con el primer pago gana 3 con aviso y caída del sticker ✓; sorpresas ocultas (3) ✓; carretes presentes en Hoy, Progreso y la revelación y aterrizan en el número mostrado ✓; con reducir movimiento el número aparece fijo ✓; lista sin desbordes a 390/360/320 ✓; cero errores de consola.
+
+**v7.15 (2026-09-26), registrado el 2026-09-27 con las salidas copiadas del chat de claude.ai.** Pedido de Wilmer: «Están bien pero podrían estar como mi visión, mezclados al estilo Homecoming…». Stickers con marco generado en código (SVG 120×204): pestaña albaricoque con el texto del logro, óvalo índigo con anillo crema, la «h» con puerta y el wordmark «homecoming», «No.» de serie, panel crema con la ilustración del grupo. Reemplazado en v7.16.
+Pruebas v7.15 (caché `homecoming-v7.15`): sintaxis ✓; funciones sin referencia 0 ✓; desbordes 0 y errores de consola 0 ✓; «9 de 26» ✓; caída del sticker 3 ✓; lista sin desbordes ✓; invariantes 7/7 ✓. Paridad de idioma: no quedó registrada.
+
+**v7.16 (2026-09-26), registrado el 2026-09-27 con las salidas copiadas del chat de claude.ai.** Pedido de Wilmer: «Usemos las formas que tenemos de frutopia… no podemos copiar la forma de chiquita… me gusta que el sticker parezca de verdad…». Construida la viñeta «Stickers (v7.16)» de la sección 6h. El color del grupo «colchón» pasa de durazno #F8DCC8 a celeste #DBE5F1.
+Pruebas v7.16 (caché `homecoming-v7.16`): `index.html` 2,856 KB; sintaxis ✓; funciones sin referencia 0 ✓; desbordes 0 y errores de consola 0 ✓; caída del sticker 3 ✓; lista sin desbordes ✓; invariantes 7/7 ✓; recorrido con tema sin fallas ✓. Paridad de idioma: no quedó registrada en esa corrida (el 2026-09-27, en el repo: 439 = 439 ✓).
+
+**Traspaso al repositorio (2026-09-27):** las pruebas del repo traían la URL de la app rota (resto de un `sed` al armar el primer zip) y no corrían; se reemplazaron por las versiones corregidas (ruta relativa, `CHROME` opcional). Corridas en el repo sobre v7.16: invariantes 1–6 y 8 ✓, idioma 439 = 439 ✓, motor = reimplementación (240 escenarios, 0 diferencias) ✓, onboarding, recorrido, Armá tu plan, formularios y logros ✓, cero errores de consola.
+Pendiente: la sección 2 (modelo de datos) no incluye campos que el código ya usa (`onboarded`, `earned`, tipo de deuda, marca de «No la sé», `extra` en pagos). Los carretes de números no tienen texto para lectores de pantalla (VoiceOver lee «0123456789…»); se arregla sin cambio visible, con aprobación.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
