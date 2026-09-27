@@ -24,6 +24,8 @@ async def main():
     await pg.click('[data-action=onb-lang][data-l=es]'); await pg.wait_for_timeout(150)
     await pg.reload(); await pg.wait_for_timeout(400); R['reload_after_theme_still_welcome']=(await state())['onb']
     # --- onboarding steps: typed values survive the theme toggle
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbName','Wilmer'); await toggle('onb-name',1)
+    R['typed_name_kept']=await pg.evaluate("document.getElementById('onbName').value")=='Wilmer'
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
     R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535656'
     await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','64646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)

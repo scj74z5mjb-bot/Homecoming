@@ -20,7 +20,7 @@ async def main():
       async def shot(name):
         if W==390: await pg.screenshot(path=f'w-{name}.png')
       # onboarding quickly (real flow state)
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=4;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
       steps=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
       if W==390: R['steps_after_onboarding']=steps; R['counter']=await pg.evaluate("(document.querySelector('.steps-count')||{}).textContent")
       await shot('1-hoy-pasos'); await chk('hoy-steps')

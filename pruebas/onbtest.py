@@ -15,6 +15,7 @@ async def main():
         R['welcome_shown']=await pg.evaluate("document.body.classList.contains('onb-mode')&&!!document.querySelector('.onb-art img')&&getComputedStyle(document.querySelector('.tabs')).display==='none'")
         await pg.screenshot(path='o-es-light-0.png')
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+        await pg.fill('#onbName','Ana'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)   # v7.20: pantalla del nombre
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200)   # empty -> error
         R['empty_rejected']=await pg.evaluate("document.getElementById('onbErr').textContent.length>0&&document.getElementById('onbIn')!==null")
         await pg.fill('#onbIn','12000000'); await pg.screenshot(path='o-es-light-1.png'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
@@ -25,6 +26,7 @@ async def main():
         await pg.fill('#onbIn','1450000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
         big=await pg.evaluate("hrs(+document.getElementById('revealNum').dataset.roll)+' h'"); exp=round(12000000/(1450000/173))
         R['reveal_hours']=(big,f'{exp:,} h'); R['reveal_ok']=big.strip()==f'{exp:,} h'
+        R['reveal_name']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Ana, tu saldo es información')")
         await pg.screenshot(path='o-es-light-4.png')
         await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(600)
         R['after']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),nav:getComputedStyle(document.querySelector('.tabs')).display,debts:S.debts.map(d=>d.name+':'+d.balance+':'+d.min),budget:S.budget,salary:S.salary,sum:monthPayments().reduce((s,x)=>s+x.amount,0)})")
@@ -41,14 +43,14 @@ async def main():
         R['errors_es']=errs; await ctx.close()
         # underwater edge: payment below the monthly interest
         ctx,pg,errs=await newpage()
-        await pg.evaluate("onbData.debt=10000000;onbData.pay=50000;onbData.sal=600000;onbStep=4;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(400)
+        await pg.evaluate("onbData.debt=10000000;onbData.pay=50000;onbData.sal=600000;onbStep=5;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(400)
         import time; t0=time.time()
         for tb in ['today','debts','savings','progress']: await pg.evaluate(f"tab='{tb}';render()")
         R['underwater_render_s']=round(time.time()-t0,2); R['underwater_errors']=errs; await pg.evaluate("tab='debts';render()"); await pg.screenshot(path='o-underwater-debts.png'); await ctx.close()
         # English, dark
         ctx,pg,errs=await newpage('en-US','dark')
         R['en_lang']=await pg.evaluate("S.lang"); await pg.screenshot(path='o-en-dark-0.png')
-        await pg.evaluate("onbData.debt=12000000;onbData.pay=400000;onbData.sal=1450000;onbStep=4;render()"); await pg.wait_for_timeout(300); await pg.screenshot(path='o-en-dark-4.png')
+        await pg.evaluate("onbData.debt=12000000;onbData.pay=400000;onbData.sal=1450000;onbStep=5;render()"); await pg.wait_for_timeout(300); await pg.screenshot(path='o-en-dark-4.png')
         R['errors_en']=errs; await ctx.close(); await b.close()
         print(json.dumps(R,ensure_ascii=False,indent=0))
 asyncio.run(main())

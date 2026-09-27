@@ -1,0 +1,91 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# v7.20 · tu nombre (spec 6e2): pantalla opcional después de la bienvenida, saludo en Hoy y en la revelación, cambio en Ajustes.
+import asyncio,json
+from playwright.async_api import async_playwright
+
+async def main():
+  R={}
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def nueva(W=390,**kw):
+      ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR',**kw); pg=await ctx.new_page(); errs=[]
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
+    async def preguntas(pg):
+      for v in ('3500000','180000','950000'):
+        await pg.fill('#onbIn',v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    lead="document.querySelector('#view > p.lead').textContent"
+
+    # 1) con nombre (con caracteres raros): pantalla, Enter, Atrás conserva, tema conserva, revelación y Hoy
+    ctx,pg,errs=await nueva()
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    R['name_screen']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='¿Cómo te llamás?'
+    R['name_no_step_count']='Paso' not in await pg.evaluate("document.querySelector('.onb').textContent")
+    raro='<b>Ana</b> & $1'
+    await pg.fill('#onbName',raro)
+    await pg.click('header [data-action=theme]'); await pg.wait_for_timeout(200)
+    R['theme_keeps_name']=await pg.evaluate("document.getElementById('onbName').value")==raro
+    await pg.click('#onbName'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
+    R['enter_goes_q1']=await pg.evaluate("document.querySelector('.onb .eyebrow').textContent")=='Paso 1 de 3'
+    await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(350)
+    R['back_keeps_name']=await pg.evaluate("document.getElementById('onbName').value")==raro
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    await preguntas(pg)
+    rev=await pg.evaluate("document.querySelector('.onb-reveal').textContent")
+    R['reveal_uses_name']=(raro+', tu saldo es información') in rev
+    R['no_html_injected']=await pg.evaluate("!document.querySelector('.onb-reveal b')")
+    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+    R['saved_name']=await pg.evaluate("S.name")==raro
+    R['today_greets']=(await pg.evaluate(lead)).startswith('Hola, '+raro+'. Hoy es ')
+    R['today_no_html']=await pg.evaluate("!document.querySelector('#view > p.lead b')")
+    # 2) Ajustes cambia y borra el nombre
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
+    R['settings_field']=await pg.evaluate("document.getElementById('sName').value")==raro
+    R['settings_label']=await pg.evaluate("document.querySelector('label[for=sName]').textContent")=='Tu nombre'
+    await pg.fill('#sName','  Wilmer  '); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+    R['settings_saves_trimmed']=await pg.evaluate("S.name")=='Wilmer' and (await pg.evaluate(lead)).startswith('Hola, Wilmer. Hoy es ')
+    await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
+    R['english_greets']=(await pg.evaluate(lead)).startswith('Hi, Wilmer. Today is ')
+    await pg.evaluate("S.lang='es';render()"); await pg.wait_for_timeout(200)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
+    await pg.fill('#sName',''); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+    R['empty_plain_greet']=(await pg.evaluate(lead)).startswith('Hola. Hoy es ')
+    # 3) recargar conserva; borrar todo lo borra
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.fill('#sName','Wilmer'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(300)
+    await pg.reload(); await pg.wait_for_timeout(500)
+    R['reload_keeps']=(await pg.evaluate(lead)).startswith('Hola, Wilmer.')
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
+    await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    R['reset_clears']=await pg.evaluate("document.getElementById('onbName').value")=='' and not await pg.evaluate("S.name")
+    R['errors_1']=errs; await ctx.close()
+
+    # 4) Saltar: sin nombre, textos de siempre
+    ctx,pg,errs=await nueva(color_scheme='dark')
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    await pg.fill('#onbName','Borrar'); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(350)
+    await preguntas(pg)
+    R['skip_reveal_default']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Tu saldo es información')")
+    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+    R['skip_no_name']=not await pg.evaluate("S.name") and (await pg.evaluate(lead)).startswith('Hola. Hoy es ')
+    R['demo_no_name']=await pg.evaluate("!sample().name")
+    R['errors_2']=errs; await ctx.close()
+
+    # 5) la pantalla del nombre no se desborda a 390, 360 y 320
+    lay=[]
+    for W in (390,360,320):
+      ctx,pg,errs=await nueva(W)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+      m=await pg.evaluate("(W)=>{const out=[];document.querySelectorAll('.onb *').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&(q.right>W+0.5||q.left<-0.5))out.push(e.tagName+'#'+e.id);});return {out,docW:document.documentElement.scrollWidth}}",W)
+      if m['out'] or m['docW']>W: lay.append((W,m))
+      if W==390: await pg.screenshot(path='n-nombre.png')
+      if errs: lay.append((W,errs))
+      await ctx.close()
+    R['layout']=lay
+    await b.close()
+  print(json.dumps(R,ensure_ascii=False,indent=0))
+  malos=[k for k,v in R.items() if v is False or (k.startswith('errors') and v) or (k=='layout' and v)]
+  assert not malos, malos
+asyncio.run(main())

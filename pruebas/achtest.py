@@ -22,7 +22,7 @@ async def main():
         R['reel_final_text']=await pg.evaluate("[...document.querySelectorAll('.jar-hero .reel')].map(r=>{const tr=r.firstChild.style.transform;return tr;}).slice(0,3)")
         await pg.screenshot(path='a1.png'); await pg.evaluate("document.querySelector('.ach').scrollIntoView();document.querySelector('.ach-list').scrollTop=0"); await pg.wait_for_timeout(300); await pg.screenshot(path='a2.png')
         # fresh user: nothing earned; then one payment -> toast + drop
-        await pg.evaluate("S.onboarded=false;onbStep=4;onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;render()"); await pg.wait_for_timeout(300)
+        await pg.evaluate("S.onboarded=false;onbStep=5;onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;render()"); await pg.wait_for_timeout(300)
         R['reveal_reels']=await pg.evaluate("document.querySelectorAll('#revealNum .reel').length")
         await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
         R['fresh_earned']=await pg.evaluate("achievements().filter(a=>a.ok).map(a=>a.id)")
