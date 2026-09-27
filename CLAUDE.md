@@ -24,10 +24,11 @@ Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cua
 3. **Cada versión sube el caché** en `app/sw.js` (`homecoming-v7.N`), si no los teléfonos siguen mostrando la versión vieja.
 4. **Ediciones exactas:** al modificar `index.html`, el texto a reemplazar tiene que aparecer una sola vez; si no, parar y revisar.
 5. **Nada de expresiones regulares con lookbehind `(?<`** — rompen Safari viejo y tumban toda la app.
-6. **Toda frase visible va en el diccionario I18N en español y en inglés** (paridad 1:1; la prueba la verifica). Nada de frases armadas concatenando pedazos.
-7. **El código no dibuja ilustraciones.** El arte lo genera un modelo de imagen (ChatGPT/Astra) con prompt y referencias; el código solo integra, convierte a noche y verifica. Lo aprendimos en ocho rondas.
-8. **No copiar el contorno de las etiquetas de Chiquita** (marca registrada). Stickers: formas propias estilo Frutopia.
-9. **La matemática es lo más importante.** El motor `simulate` tiene que coincidir con `pruebas/mathcheck.py`.
+6. **Todo texto que escribe el usuario se escapa con `esc()` antes de ir a pantalla como HTML** (nombres de deudas, gastos anuales, tu nombre). No en CSV, calendario ni `textContent`.
+7. **Toda frase visible va en el diccionario I18N en español y en inglés** (paridad 1:1; la prueba la verifica). Nada de frases armadas concatenando pedazos.
+8. **El código no dibuja ilustraciones.** El arte lo genera un modelo de imagen (ChatGPT/Astra) con prompt y referencias; el código solo integra, convierte a noche y verifica. Lo aprendimos en ocho rondas.
+9. **No copiar el contorno de las etiquetas de Chiquita** (marca registrada). Stickers: formas propias estilo Frutopia.
+10. **La matemática es lo más importante.** El motor `simulate` tiene que coincidir con `pruebas/mathcheck.py`.
 
 ## Diseño (no cambiar sin aprobación)
 Hay dos paletas y no se mezclan:
@@ -53,8 +54,8 @@ python nametest.py       # tu nombre: onboarding, saludo, Ajustes, borrar todo (
 Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
 Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
 
-## Estado (2026-09-27, v7.20)
-Bienvenida con la casa tica, «¿Cómo te llamás?» opcional (saludo en Hoy) y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (8 de Astra integrados, 01–08; el resto de código hasta que lleguen; cada sticker puede tener forma distinta, decisión de Wilmer); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
+## Estado (2026-09-27, v7.21)
+Bienvenida con la casa tica, «¿Cómo querés que te llamemos?» opcional (saludo en Hoy) y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (8 de Astra integrados, 01–08; el resto de código hasta que lleguen; cada sticker puede tener forma distinta, decisión de Wilmer); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
 
 ## Pendientes
 - **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`. La app ya está lista (spec 6i): `python herramientas/integrar_stickers.py` revisa e integra; después subir el caché y correr las pruebas. La ortografía del texto de cada sticker se revisa mirándolo: el script no la verifica. Idioma (decidido 2026-09-27): primero los 26 en español; después un segundo set en inglés.

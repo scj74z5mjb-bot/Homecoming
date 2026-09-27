@@ -251,6 +251,9 @@ Pruebas v7.19: las 8 ✓ (invariantes 1–6 y 8, idioma 439 = 439, motor 240 esc
 Pruebas v7.20: las 9 ✓ (invariantes 1–6 y 8, idioma 446 = 446, motor 240 escenarios sin diferencias, onboarding con nombre, recorrido con tema en la pantalla del nombre, Armá tu plan, formularios, logros, stickers; `nametest.py` nueva: Enter, Atrás, tema, Saltar, revelación, saludo ES/EN, Ajustes, recargar, borrar todo, caracteres HTML sin inyectarse, sin desbordes a 390/360/320); cero errores de consola.
 Encontrado: los nombres de deudas se ponían en pantalla sin escapar. Resuelto en v7.21.
 
+**v7.21 (2026-09-27):** pregunta «¿Cómo querés que te llamemos?» (pedido de Wilmer) y todo texto del usuario escapado antes de ir a pantalla (el pendiente de v7.20). Probado con una deuda y un gasto anual llamados `<u>BAC</u> & "Q"`: con el código de v7.20 la etiqueta se inyectaba y el campo de edición mostraba el nombre cortado; con v7.21 se ve el texto tal cual en las cuatro pestañas, el formulario y las hojas.
+Pruebas v7.21: las 9 ✓ (invariantes 1–6 y 8, idioma 446 = 446, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros, stickers, nombre y escape); cero errores de consola.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
