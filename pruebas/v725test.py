@@ -342,6 +342,52 @@ async def main():
     await estado(pg,"S.debts[2].balance=107200000",tb='debts')
     R['rev_big_below_art_320']=await pg.evaluate("[...document.querySelectorAll('#view .card .big')].every(e=>{const a=e.closest('.card').querySelector(':scope > .card-art');if(!a)return true;const g=document.createRange();g.selectNodeContents(e);const r=g.getBoundingClientRect(),q=a.getBoundingClientRect();return r.right<=q.left+1||r.top>=q.bottom-1})")
     R['errors_rev3']=errs; await ctx.close()
+
+    # 12) segunda revisión (de los arreglos)
+    ctx,pg,errs=await nueva()
+    SIN_SEP="S.payments=S.payments.filter(p=>!p.date.startsWith('2026-09'))"
+    # el mínimo que cuenta es entero hacia arriba: el número que se muestra es el que se acepta
+    await estado(pg,SIN_SEP+";S.debts[0].balance=45678;S.budget=427049",tb='debts')
+    R['rev2_min_whole']=await pg.evaluate("mins()")==427049 and await pg.evaluate("document.getElementById('planCard').textContent.includes('Alcanza justo para los mínimos')&&document.querySelectorAll('#planCard .wz-row').length===3")
+    await estado(pg,SIN_SEP+";S.debts[0].balance=45678;S.budget=427048",tb='debts')
+    R['rev2_min_gap_1']=await pg.evaluate("document.getElementById('planCard').textContent.includes('Faltan ₡1 para')")
+    await estado(pg,SIN_SEP+";S.debts[0].balance=45678",tb='debts')
+    await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(200); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(200)
+    await pg.fill('#wBudget','427049'); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    R['rev2_wiz_accepts_shown_min']=await pg.evaluate("wiz.step===3&&Number.isInteger(wiz.budget)")
+    await pg.evaluate("wiz=null;render()"); await pg.wait_for_timeout(200)
+    # «suman más» dice la razón general también cuando se bajó el pago a mitad de mes
+    await estado(pg,"S.payments=S.payments.filter(p=>p.id!=='p6');S.debts[0].balance=84000",tb='today')
+    await pg.evaluate("shPay('d1',55500)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','1500'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("S.budget=mins();save();tab='debts';render()"); await pg.wait_for_timeout(200)
+    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    R['rev2_over_generic']='Es lo que ya pagaste este mes más los mínimos que faltan' in txt and 'porque ya pagaste de más' not in txt
+    # deshacer no se lleva un sticker guardado al subir el salario aunque el pago lo vuelva a cumplir
+    await estado(pg,"",tb='today')
+    await pg.evaluate("S.salary=2500000;save();render()"); await pg.wait_for_timeout(200)
+    await pg.evaluate("shPay('d3',215000)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
+    await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+    R['rev2_undo_gave']=await pg.evaluate("S.earned.includes('h40')&&achievements().find(a=>a.id==='h40').ok")
+    # el pago nuevo anota qué stickers trajo y deshacerlo los quita
+    await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='today';render()"); await pg.wait_for_timeout(250)
+    await pg.evaluate("shPay('d2',165000)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','96000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
+    gave=await pg.evaluate("S.payments[S.payments.length-1].gave")
+    await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
+    await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+    R['rev2_gave']=gave
+    R['rev2_gave_undone']='pay1' in gave and await pg.evaluate("!S.earned.includes('pay1')")
+    # «Me cayó plata extra» no aparece con todo en cero
+    await estado(pg,"S.debts.forEach(d=>d.balance=0)",tb='today')
+    R['rev2_no_extra_all_zero']=await pg.evaluate("!document.querySelector('#view [data-action=extra]')")
+    # «queda en cero en 1 mes», sin «unos 1 mes»
+    await estado(pg,"S.debts=[{id:'t',name:'Tarjeta',type:'card',balance:100000,apr:24,min:50000,due:10,ins:0}];S.payments=[];S.budget=150000",tb='debts')
+    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    R['rev2_plural']='Tarjeta queda en cero en 1 mes' in txt and 'unos 1 mes' not in txt
+    # Armá tu plan: la primera en caer que no es la meta suma lo que se le cobra
+    await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];S.debts[1].balance=100000;save();tab='debts';render();wizOpen();wiz.budget=520000;wiz.method='avalanche';wiz.step=5;render()"); await pg.wait_for_timeout(250)
+    R['rev2_wiz_su_pago_nontarget']=await pg.evaluate("document.getElementById('view').textContent.includes('su pago de ₡101,500')")
+    R['errors_rev4']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
   malos=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]

@@ -593,7 +593,7 @@ es:{
   plan_snow:"Primero {name}, la más chiquita. Queda en cero en unos <strong>{months} meses</strong> y libera <strong>{min}</strong> al mes para la siguiente.",
   plan_aval:"Primero {name}, la más cara ({apr}% anual). Es la que más intereses te cobra cada mes.",
   plan_order:"Orden de ataque",
-  plan_split_h:"Cuánto va a cada deuda este mes", plan_split_zero:"con esto queda en cero", plan_split_sum:"Suman {total}, tu pago del mes. Es la misma lista de «Pagos de este mes» en Hoy.", plan_split_last:"Con {total} terminás de pagar todo.", plan_one:"{name} queda en cero en unos <strong>{months} meses</strong>.", plan_under_ins:"Con <strong>{pay}</strong> al mes, los intereses y las pólizas (unos <strong>{interest}</strong>) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con el banco cambia eso.", plan_split_left:"Suman {total}. Tus deudas ya tienen su pago de este mes; los otros {rest} de tu pago del mes podés anotarlos con «Me cayó plata extra».", plan_split_over:"Suman {total}: más que tu pago del mes ({budget}), porque ya pagaste de más en una deuda. Los mínimos que faltan se pagan igual.",
+  plan_split_h:"Cuánto va a cada deuda este mes", plan_split_zero:"con esto queda en cero", plan_split_sum:"Suman {total}, tu pago del mes. Es la misma lista de «Pagos de este mes» en Hoy.", plan_split_last:"Con {total} terminás de pagar todo.", plan_one:"{name} queda en cero en unos <strong>{months} meses</strong>.", plan_under_ins:"Con <strong>{pay}</strong> al mes, los intereses y las pólizas (unos <strong>{interest}</strong>) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con el banco cambia eso.", plan_split_left:"Suman {total}. Tus deudas ya tienen su pago de este mes; los otros {rest} de tu pago del mes podés anotarlos con «Me cayó plata extra».", plan_split_over:"Suman {total}: más que tu pago del mes ({budget}). Es lo que ya pagaste este mes más los mínimos que faltan, que se pagan igual.",
   order_snow:"La más chiquita primero", order_aval:"La más cara primero",
   cmp_aval_saves:"Con «la más cara primero» pagarías <strong>{diff}</strong> menos de intereses en total ({hours} horas). Con «la más chiquita» ves la primera deuda en cero antes.",
   cmp_same:"Con este plan los dos órdenes cuestan casi lo mismo. Elegí el que te motive.",
@@ -936,7 +936,7 @@ en:{
   plan_snow:"First {name}, the smallest. It reaches zero in about <strong>{months} months</strong> and frees <strong>{min}</strong> a month for the next one.",
   plan_aval:"First {name}, the most expensive ({apr}% a year). It charges you the most interest every month.",
   plan_order:"Attack order",
-  plan_split_h:"How much goes to each debt this month", plan_split_zero:"this pays it off", plan_split_sum:"They add up to {total}, your monthly payment. It is the same list as “This month's payments” on Today.", plan_split_last:"With {total} you finish paying everything.", plan_one:"{name} reaches zero in about <strong>{months} months</strong>.", plan_under_ins:"With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) are more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.", plan_split_left:"They add up to {total}. Your debts already have this month's payment; you can log the other {rest} of your monthly payment with “Extra money came in”.", plan_split_over:"They add up to {total}: more than your monthly payment ({budget}), because you already paid extra on one debt. The minimums still due have to be paid anyway.",
+  plan_split_h:"How much goes to each debt this month", plan_split_zero:"this pays it off", plan_split_sum:"They add up to {total}, your monthly payment. It is the same list as “This month's payments” on Today.", plan_split_last:"With {total} you finish paying everything.", plan_one:"{name} reaches zero in about <strong>{months} months</strong>.", plan_under_ins:"With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) are more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.", plan_split_left:"They add up to {total}. Your debts already have this month's payment; you can log the other {rest} of your monthly payment with “Extra money came in”.", plan_split_over:"They add up to {total}: more than your monthly payment ({budget}). It is what you already paid this month plus the minimums still due, which have to be paid anyway.",
   order_snow:"Smallest first", order_aval:"Most expensive first",
   cmp_aval_saves:"With “most expensive first” you would pay <strong>{diff}</strong> less interest in total ({hours} hours). With “smallest first” you see the first debt hit zero sooner.",
   cmp_same:"With this plan both orders cost about the same. Pick the one that keeps you going.",
@@ -1005,7 +1005,7 @@ en:{
 
 function t(k,v){let s=I18N[S.lang][k];if(s===undefined){console.error('i18n missing',S.lang,k);s='⟨'+k+'⟩';}
   if(v){for(const key in v)s=s.split('{'+key+'}').join(v[key]);s=plural(s);}return s;}
-function plural(s){const one=(re,w)=>s=s.replace(re,(m,p)=>p+w);if(S.lang==='es'){one(/(^|[^\d.,])1 meses/g,'1 mes');one(/(^|[^\d.,])1 horas/g,'1 hora');}else{one(/(^|[^\d.,])1 months/g,'1 month');one(/(^|[^\d.,])1 hours/g,'1 hour');}return s;}
+function plural(s){const one=(re,w)=>s=s.replace(re,(m,p)=>p+w);if(S.lang==='es'){one(/(^|[^\d.,])1 meses/g,'1 mes');one(/(^|[^\d.,])1 horas/g,'1 hora');s=s.replace(/unos (<strong>)?1 mes\b/g,(m,g)=>(g||'')+'1 mes');}else{one(/(^|[^\d.,])1 months/g,'1 month');one(/(^|[^\d.,])1 hours/g,'1 hour');}return s;}
 function i18nCheck(){const a=Object.keys(I18N.es),b=Object.keys(I18N.en);const miss=[...a.filter(k=>!(k in I18N.en)),...b.filter(k=>!(k in I18N.es))];if(miss.length)console.error('i18n keys out of sync:',miss);return{es:a.length,en:b.length,ok:!miss.length};}
 
 /* ---------- state ---------- */
@@ -1046,7 +1046,7 @@ const hourly=()=>S.hours>0?S.salary/S.hours:0;
 const money=n=>(S.cur||'₡')+Math.round(n).toLocaleString('en-US');
 const hrs=n=>Math.round(n).toLocaleString('en-US');
 /* v7.25 · el mínimo que cuenta es lo que el banco puede cobrar este mes: el mínimo, o lo que se debe si es menos (saldo + intereses del mes + póliza); 0 sin saldo */
-const dueMin=d=>d.balance>.005?Math.min(d.min,(d.ins||0)+cents(d.balance+cents(Math.max(d.balance,0)*(d.apr||0)/1200))):0;
+const dueMin=d=>d.balance>.005?Math.ceil(Math.min(d.min,(d.ins||0)+cents(d.balance+cents(Math.max(d.balance,0)*(d.apr||0)/1200)))-.005):0; /* en colones enteros, hacia arriba: el número que se muestra es el que se acepta */
 const mins=()=>S.debts.reduce((s,d)=>s+dueMin(d),0); /* v7.25 · solo deudas con saldo */
 const totalDebt=()=>S.debts.reduce((s,d)=>s+d.balance,0);
 function principalOf(p){return Math.max(0,p.total-p.interest-p.ins);}
@@ -1101,7 +1101,7 @@ function monthInterest(){return S.debts.reduce((s,d)=>s+d.balance*(d.apr||0)/120
 function monthCost(ds=S.debts){return ds.reduce((s,d)=>s+(d.balance>.005?d.balance*(d.apr||0)/1200+(d.ins||0):0),0);}
 /* v7.25 · el mes 1 del motor, deuda por deuda, en colones enteros; la suma es el pago del mes (invariante 1) */
 function monthSplit(debts,budget,method){const R=simulate(debts,budget,method,{trace:true});
-  if(R.short)return{short:true,amount:debts.map(d=>Math.round(dueMin(d))),target:null,clears:debts.map(()=>false)};
+  if(R.short)return{short:true,amount:debts.map(d=>dueMin(d)),target:null,clears:debts.map(d=>d.balance>.005&&dueMin(d)<d.min-.005)};
   const a=R.alloc||debts.map(()=>0),r=a.map(x=>Math.floor(x+1e-9));let left=Math.round(a.reduce((t,x)=>t+x,0))-r.reduce((t,x)=>t+x,0);
   a.map((x,i)=>i).filter(i=>a[i]>0).sort((i,j)=>(a[j]-r[j])-(a[i]-r[i])).forEach(i=>{if(left>0){r[i]++;left--;}});
   return{short:false,amount:r,target:R.target,clears:debts.map(d=>d.balance>.005&&R.payoff[d.id]===1)};}
@@ -1158,7 +1158,7 @@ function vToday(){
   const mp=monthPayments(),pend=mp.filter(x=>!x.paid),next=pend[0],total=mp.reduce((s,x)=>s+x.amount,0),paid=mp.filter(x=>x.paid).reduce((s,x)=>s+x.paidTotal,0);
   const free=freeCash(),h=hoursFloor(),td=totalDebt(),th=hourly()>0?td/hourly():0,P=plan(),tg=targetDebt(),nextMs=MS.find(m=>m>h);
   const focus=justPaid?'':next?`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${esc(next.d.name)} · ${money(next.amount)}</div><p class="focus-body">${t('focus_body',{day:ordDay(next.d.due),paid:money(paid),total:money(total)})}</p><button class="btn small" data-action="pay" data-id="${next.d.id}" data-amount="${Math.round(next.amount)}">${t('paid_btn')}</button><button class="btn soft small" data-action="extra">${t('extra_btn')}</button></div>`
-    :`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${t('focus_done_t')}</div><p class="focus-body">${t('focus_done_b',{total:money(total),payday:ordDay(S.payday)})}</p><button class="btn small" data-action="extra">${t('extra_btn')}</button></div>`;
+    :`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${t('focus_done_t')}</div><p class="focus-body">${t('focus_done_b',{total:money(total),payday:ordDay(S.payday)})}</p>${S.debts.some(d=>d.balance>.005)?`<button class="btn small" data-action="extra">${t('extra_btn')}</button>`:''}</div>`;
   return `<h1>${S.name?t('hello_name',{name:esc(S.name)}):t('hello')}</h1><p class="lead">${t('today_is',{date:fmtDate(today())})}</p>
   ${focus}
   <section class="card" id="hoursCard"><div class="eyebrow">${t('eb_hours')}</div><div class="big"><span data-roll="${Math.round(th)}">${hrs(th)}</span> h</div><p class="money">${money(td)} · ${t('hours_sub',{hourly:money(hourly())})}</p>
@@ -1193,7 +1193,7 @@ function vDebts(){
     <div class="eyebrow" style="margin-top:18px">${t('plan_order')}</div>
     <div class="chips"><button class="chip ${S.method==='snowball'?'on':''}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
-    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>x.d.min?'wz5_min_extra':'wz5_min')+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong></div>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
+    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>dueMin(x.d)?'wz5_min_extra':'wz5_min')+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong></div>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
     <div class="btnrow"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
     ${S.debts.map(d=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><div class="name">${esc(d.name)}<small>${t('min_mo',{min:money(d.min),apr:d.apr})} · ${t('due_day',{day:d.due})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(d.balance/hourly())} h</small></div><span class="chev">›</span></button>`).join('')}
@@ -1279,8 +1279,10 @@ function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localIS
   ['pTotal','pInt','pIns'].forEach(k=>{if($(k))$(k).addEventListener('input',upd);});upd();}
 function payConfirm(id){const tot=num('pTotal'),i=num('pInt'),ins=$('pIns')?num('pIns'):0,pr=tot-i-ins;if(pr<0||tot<=0)return;const d=S.debts.find(x=>x.id===id);
   /* v7.25 · lo que baja la deuda no pasa del saldo; lo que sobra se cuenta como intereses (así las horas y «Deshacer» cuadran) */
-  const k=Math.min(pr,d.balance),pid=uid(),h0=hoursFloor();S.payments.push({id:pid,debt:id,date:okDate($('pDate').value),total:tot,interest:cents(i+pr-k),ins});d.balance=cents(Math.max(0,d.balance-k));const ph=hoursFloor()-h0;save();closeSheet();justPaid=true;setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}
+  const k=Math.min(pr,d.balance),pid=uid(),h0=hoursFloor();S.payments.push({id:pid,debt:id,date:okDate($('pDate').value),total:tot,interest:cents(i+pr-k),ins});d.balance=cents(Math.max(0,d.balance-k));markGave();const ph=hoursFloor()-h0;save();closeSheet();justPaid=true;setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}
 /* v7.25 · la fecha de un pago no queda vacía ni en el futuro (el campo de fecha de iPhone se puede borrar): en ese caso, hoy */
+/* v7.25 · cada pago anota qué stickers nuevos trajo; «Deshacer» quita solo esos (6e5 B) */
+function markGave(){const p=S.payments[S.payments.length-1],e=S.earned||[];if(p)p.gave=ACH.filter(a=>a.done()&&!e.includes(a.id)).map(a=>a.id);}
 function okDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')&&v<=localISO()?v:localISO();}
 
 function shExtra(){const live=S.debts.filter(d=>d.balance>.005);if(!live.length)return;const tg=targetDebt()||live[0],today=localISO(); /* v7.25 · la sugerencia es una de las opciones: una deuda con saldo */
@@ -1291,7 +1293,7 @@ function shExtra(){const live=S.debts.filter(d=>d.balance>.005);if(!live.length)
   const upd=()=>{const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);$('xPrev').innerHTML=v>0&&d?t('pay_preview',{principal:money(Math.min(v,d.balance)),name:esc(d.name),hours:hrs(hoursAdd(Math.min(v,d.balance)))}):'';};
   $('xAmt').addEventListener('input',upd);$('xDebt').addEventListener('change',upd);upd();}
 function extraConfirm(){const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);if(!(v>0)||!d)return;const pr=Math.min(v,d.balance);
-  const pid=uid(),h0=hoursFloor();S.payments.push({id:pid,debt:d.id,date:okDate($('xDate').value),total:pr,interest:0,ins:0,extra:true});d.balance=cents(Math.max(0,d.balance-pr));const ph=hoursFloor()-h0;rollNext=true;save();closeSheet();setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}
+  const pid=uid(),h0=hoursFloor();S.payments.push({id:pid,debt:d.id,date:okDate($('xDate').value),total:pr,interest:0,ins:0,extra:true});d.balance=cents(Math.max(0,d.balance-pr));markGave();const ph=hoursFloor()-h0;rollNext=true;save();closeSheet();setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}
 /* v7.25 · historial de pagos de una deuda (pedido 2). Solo para ver. Horas = las mismas de Progreso (reparto en orden de fecha); los totales son la suma de las filas. */
 function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i)=>({p,i})).filter(o=>o.p.debt===id).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p),PH=payHours(),hr=hourly()>0;
   const name=d?d.name:((L.find(p=>p.name)||{}).name||t('dh_gone_name'));let T=0,K=0,C=0,H=0,ins=false;
@@ -1378,9 +1380,9 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       ${recA?wizOption('avalanche',A,true)+wizOption('snowball',Sn,false):wizOption('snowball',Sn,true)+wizOption('avalanche',A,false)}</section>`;}}
   else{const R=simulate(wiz.debts,wiz.budget,wiz.method),sp=monthSplit(wiz.debts,wiz.budget,wiz.method),tg=sp.target!=null?wiz.debts[sp.target]:null,f=R.ok?firstToFall(wiz.debts,R,wiz.method):null;
     /* v7.25 · el resultado sale del mismo cálculo que Hoy y Tu plan (con los pagos de este mes); el encabezado es la suma de las filas; «su pago» es el monto del plan */
-    const mp=R.ok?monthPayments(wiz.debts,wiz.budget,wiz.method):[],mpSum=mp.reduce((a,x)=>a+x.amount,0),fPay=f?(f===tg?planPay(wiz.debts,wiz.budget,f,R):Math.round(f.min)):0;
+    const mp=R.ok?monthPayments(wiz.debts,wiz.budget,wiz.method):[],mpSum=mp.reduce((a,x)=>a+x.amount,0),fPay=f?(f===tg?planPay(wiz.debts,wiz.budget,f,R):sp.amount[wiz.debts.indexOf(f)]):0;
     if(!R.ok||!f)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1><div class="result"><span class=warn>${t('wz_plan_bad')}</span></div></section>`;
-    else{const rows=mp.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>x.d.min?'wz5_min_extra':'wz5_min')}</small></span><strong>${money(x.amount)}</strong></div>`).join('');
+    else{const rows=mp.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>dueMin(x.d)?'wz5_min_extra':'wz5_min')}</small></span><strong>${money(x.amount)}</strong></div>`).join('');
       x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>
       <p class="body">${t('wz5_month',{budget:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
       <p class="body">${wizLive()>1?t('wz5_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id]),min:money(fPay)}):t('wz5_one',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p>
@@ -1570,7 +1572,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-cancel-edit':wiz.edit=null;wizDir='none';render();break;
     case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>x.classList.toggle('on',x===b));const L=b.dataset.v==='loan';$('wInsWrap').style.display=L?'':'none';$('wMinL').textContent=t(L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(L?'wz_min_loan_h':'wz_min_card_h');break;}
     case 'jar-demo':jarDemo(b.dataset.name);break;
-    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const was=new Set(ACH.filter(a=>a.done()).map(a=>a.id));const d=S.debts.find(x=>x.id===last.debt);if(d)d.balance=cents(d.balance+principalOf(last)); /* v7.25 · en céntimos: el saldo vuelve exacto */S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);return a&&(!was.has(id)||a.done());}); /* v7.25 · solo se van los stickers que ese pago dio */save();render(true);toast(t('undo_done'));});break;}
+    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const was=new Set(ACH.filter(a=>a.done()).map(a=>a.id));const d=S.debts.find(x=>x.id===last.debt);if(d)d.balance=cents(d.balance+principalOf(last)); /* v7.25 · en céntimos: el saldo vuelve exacto */S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);if(!a)return false;const dio=last.gave?last.gave.includes(id):was.has(id);return !dio||a.done();}); /* v7.25 · solo se van los stickers que ese pago dio (pagos viejos sin «gave»: los que dejaron de cumplirse) */save();render(true);toast(t('undo_done'));});break;}
     case 'backup':downloadFile('homecoming-respaldo-'+localISO()+'.json',JSON.stringify(S,null,2),'application/json');break;
     case 'csv':downloadFile('homecoming-pagos.csv',csv(),'text/csv');break;
     case 'restore':$('restoreFile').click();break;

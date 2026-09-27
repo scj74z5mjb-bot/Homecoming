@@ -12,7 +12,7 @@ def rank(ds,method):
 def due_min(d):
     """Lo que el banco puede cobrar este mes (6e5 B): el mínimo, o lo que se debe si es menos."""
     if d['balance']<=.005: return 0
-    return min(d['min'],d['ins']+cents(d['balance']+cents(max(d['balance'],0)*d['apr']/1200)))
+    return math.ceil(min(d['min'],d['ins']+cents(d['balance']+cents(max(d['balance'],0)*d['apr']/1200)))-.005)   # colones enteros, hacia arriba
 def sim(debts,budget,method,one_time=0):
     """Reglas del spec §3 y 6e5, escritas aparte del código de la app.
     Devuelve (ok, meses, intereses, payoff, short, alloc_mes1, target_mes1)."""
