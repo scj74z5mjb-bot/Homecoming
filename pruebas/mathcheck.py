@@ -9,29 +9,46 @@ def rank(ds,method):
     idx=[i for i,d in enumerate(ds) if d['balance']>.005]
     if method=='avalanche': return sorted(idx,key=lambda i:(-ds[i]['apr'],ds[i]['balance']))
     return sorted(idx,key=lambda i:ds[i]['balance'])
-def sim(debts,budget,method):
-    ds=[dict(d) for d in debts]; interest=0; payoff={}
-    if sum(d['balance'] for d in ds)<=.005: return (True,0,0,payoff)
+def sim(debts,budget,method,one_time=0):
+    """Reglas del spec §3 y 6e5, escritas aparte del código de la app.
+    Devuelve (ok, meses, intereses, payoff, short, alloc_mes1, target_mes1)."""
+    ds=[dict(d) for d in debts]; interest=0; payoff={}; alloc=[0]*len(ds); target=None
+    if sum(d['balance'] for d in ds)<=.005: return (True,0,0,payoff,False,alloc,None)
     budget=cents(budget)
+    if budget < cents(sum(d['min'] for d in ds if d['balance']>.005))-.005:   # pago bajo los mínimos: no se simula
+        return (False,None,0,payoff,True,None,None)
+    carry=0
     for month in range(1,1201):
         opening=sum(d['balance'] for d in ds)
         for d in ds:
             it=cents(max(d['balance'],0)*d['apr']/1200); d['balance']=cents(d['balance']+it); interest=cents(interest+it)
-        pot=budget
-        for d in ds:
-            if d['balance']>.005 and d['ins']>0: f=cents(min(d['ins'],pot)); pot=cents(pot-f)
-        for d in ds:
+        pot=cents(budget+(one_time if month==1 else 0)+carry); full=pot>=budget-.005; carry=0
+        if pot<0: carry=pot; pot=0                      # el gasto que no alcanza sigue el mes siguiente
+        for i,d in enumerate(ds):
+            if d['balance']>.005 and d['ins']>0:
+                f=cents(min(d['ins'],pot)); pot=cents(pot-f)
+                if month==1: alloc[i]=cents(alloc[i]+f)
+        for i,d in enumerate(ds):
             p=cents(min(d['balance'],max(0,d['min']-d['ins']),pot)); d['balance']=cents(d['balance']-p); pot=cents(pot-p)
-        if pot<-.005: return (False,None,interest,payoff)
-        for i in rank(ds,method):
+            if month==1: alloc[i]=cents(alloc[i]+p)
+        order=rank(ds,method)
+        if month==1: target=order[0] if order else None
+        for i in order:
             if pot<=.005: break
             p=cents(min(pot,ds[i]['balance'])); ds[i]['balance']=cents(ds[i]['balance']-p); pot=cents(pot-p)
+            if month==1: alloc[i]=cents(alloc[i]+p)
         for d in ds:
             if d['balance']<=.005 and d['id'] not in payoff: payoff[d['id']]=month
         bal=cents(sum(max(d['balance'],0) for d in ds))
-        if bal<=.005: return (True,month,interest,payoff)
-        if month>2 and bal>=opening-.005: return (False,None,interest,payoff)
-    return (False,None,interest,payoff)
+        if bal<=.005: return (True,month,interest,payoff,False,alloc,target)
+        if full and carry==0 and month>2 and bal>=opening-.005: return (False,None,interest,payoff,False,alloc,target)
+    return (False,None,interest,payoff,False,alloc,target)
+def split(alloc):
+    """Colones enteros; el sobrante va a las filas con más fracción; la suma es exacta."""
+    r=[math.floor(x+1e-9) for x in alloc]; left=round(sum(alloc))-sum(r)
+    for i in sorted([i for i in range(len(alloc)) if alloc[i]>0],key=lambda i:-(alloc[i]-r[i])):
+        if left>0: r[i]+=1; left-=1
+    return r
 random.seed(7); cases=[]
 for k in range(120):
     n=random.randint(1,5); debts=[]
@@ -42,17 +59,44 @@ for k in range(120):
         debts.append({'id':f'd{j}','name':f'D{j}','balance':bal,'apr':apr,'min':mn,'due':random.randint(1,28),'ins':min(ins,mn)})
     mins=sum(d['min'] for d in debts); budget=mins+random.choice([0,0,10000,50000,150000,400000])
     cases.append((debts,budget))
+# v7.25 · casos nuevos: gasto sorpresa mayor que el pago, pago bajo los mínimos, deudas ya en cero
+random.seed(11); extra_cases=[]
+for k in range(60):
+    debts,budget=random.choice(cases); debts=[dict(d) for d in debts]
+    extra_cases.append(('sorpresa',debts,budget,-round(random.uniform(.2,4)*budget,-3)))
+for k in range(40):
+    debts,budget=random.choice(cases); debts=[dict(d) for d in debts]; m=sum(d['min'] for d in debts)
+    extra_cases.append(('bajo_minimos',debts,max(0,m-random.randint(1,m//1000)*1000),0))
+for k in range(60):
+    debts,budget=random.choice(cases); debts=[dict(d) for d in debts]
+    for d in debts:
+        r=random.random()
+        if r<.25: d['balance']=0
+        elif r<.45: d['balance']=random.randint(1,90)*1000
+    extra_cases.append(('en_cero',debts,budget,0))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME); pg=await b.new_page()
         await pg.goto(APP); await pg.wait_for_timeout(300)
         res=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m);return [R.ok,R.ok?R.months:null,R.interest,R.payoff];}))",cases)
+        res2=await pg.evaluate("cs=>cs.map(([k,d,b,o])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m,{oneTime:o,trace:true}),sp=monthSplit(d,b,m);return [R.ok,R.ok?R.months:null,R.interest,R.payoff,!!R.short,R.alloc,R.target,sp.amount];}))",[[k,d,b,o] for k,d,b,o in extra_cases])
         await b.close()
     bad=0; worst=0; checked=0; okcount=0
     for (debts,budget),r in zip(cases,res):
         for m,(ok,months,interest,payoff) in zip(['snowball','avalanche'],r):
-            pok,pm,pi,pp=sim(debts,budget,m); checked+=1
+            pok,pm,pi,pp=sim(debts,budget,m)[:4]; checked+=1
             if ok!=pok or (ok and (months!=pm or payoff!=pp)): bad+=1
             if ok: okcount+=1; worst=max(worst,abs(interest-pi))
-    print(json.dumps({'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2)}))
+    bad2={}; n2=0; split_bad=0
+    for (kind,debts,budget,one),r in zip(extra_cases,res2):
+        for m,(ok,months,interest,payoff,short,alloc,target,amount) in zip(['snowball','avalanche'],r):
+            pok,pm,pi,pp,ps,pa,pt=sim(debts,budget,m,one); n2+=1
+            wrong = ok!=pok or short!=ps or (ok and (months!=pm or payoff!=pp or abs(interest-pi)>.5))
+            if not ps and one==0: wrong = wrong or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)) or amount!=split(pa)
+            if kind=='bajo_minimos' and not ps: wrong=True          # el spec dice que no se simula
+            if one==0 and not ps and sum(amount)!=round(sum(pa)): split_bad+=1
+            if wrong: bad2[kind]=bad2.get(kind,0)+1
+    out={'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad}
+    print(json.dumps(out))
+    assert bad==0 and not bad2 and split_bad==0, out
 asyncio.run(main())
