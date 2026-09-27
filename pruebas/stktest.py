@@ -25,20 +25,27 @@ async def main():
   L=open(app,encoding='utf-8').read().split('\n'); k=[j for j,l in enumerate(L) if l.startswith('const WEBP=')][0]
   M={a:v for a,v in json.loads(L[k][11:-1]).items() if not a.startswith('stk_')}; L[k]='const WEBP='+json.dumps(M,separators=(',',':'),ensure_ascii=False)+';'
   open(app,'w',encoding='utf-8').write('\n'.join(L)); orig=open(app,'rb').read()
+  grandes=_os.path.join(T,'app','stk'); shutil.rmtree(grandes,ignore_errors=True)  # v7.25: la copia arranca sin los de 960
   mal=_os.path.join(T,'mal'); _os.makedirs(mal)
   falso(f'{mal}/stk-01.png'); falso(f'{mal}/stk-02.png',bg=(255,255,255,255)); falso(f'{mal}/stk-03.png',box=(-40,100,900,924))
   falso(f'{mal}/stk-04.png',size=800,box=(80,80,720,720)); falso(f'{mal}/stk-05.png',box=(450,450,600,600)); falso(f'{mal}/stk-06.png',mode='RGB')
   code,out=correr('--carpeta',mal,'--app',app)
-  R['bad_rejected']=code==1 and out.count('✗ stk-')==5 and open(app,'rb').read()==orig
+  R['bad_rejected']=code==1 and out.count('✗ stk-')==5 and open(app,'rb').read()==orig and not _os.path.exists(grandes)
   ok=_os.path.join(T,'ok'); _os.makedirs(ok)
   for n in (1,2,3,4): falso(f'{ok}/stk-{n:02d}.png')
-  code,_=correr('--revisar','--carpeta',ok,'--app',app); R['check_only_writes_nothing']=code==0 and open(app,'rb').read()==orig
+  code,_=correr('--revisar','--carpeta',ok,'--app',app); R['check_only_writes_nothing']=code==0 and open(app,'rb').read()==orig and not _os.path.exists(grandes)
   code,out=correr('--carpeta',ok,'--app',app); a1=open(app,'rb').read()
   code2,_=correr('--carpeta',ok,'--app',app); R['integrated']=code==0 and code2==0 and 'Integrados 4' in out and open(app,'rb').read()==a1
   lo,ln=orig.decode().split('\n'),a1.decode().split('\n'); i=[k for k,l in enumerate(lo) if l.startswith('const WEBP=')][0]
   mo,mn=json.loads(lo[i][11:-1]),json.loads(ln[i][11:-1])
   R['other_lines_same']=len(lo)==len(ln) and all(x==y for k,(x,y) in enumerate(zip(lo,ln)) if k!=i)
   R['old_art_same']=all(mn[k]==v for k,v in mo.items()); R['new_keys']=[k for k in mn if k not in mo]
+  # v7.25 (spec 6e5 A6): el script también escribe la copia de 960 para ver el sticker de cerca
+  R['big_written']=sorted(_os.listdir(grandes))==[f'stk-{n:02d}.webp' for n in (1,2,3,4)] and all(Image.open(_os.path.join(grandes,f)).size==(960,960) for f in _os.listdir(grandes))
+  # en el repo: cada stk_<id> del mapa tiene su stk-NN.webp de 960 (si falta, tocar el sticker da error de consola) y no sobra ninguno
+  L=open(_os.path.join(RAIZ,'app','index.html'),encoding='utf-8').read().split('\n'); mr=json.loads([l for l in L if l.startswith('const WEBP=')][0][11:-1])
+  quiero=sorted(f'stk-{ORDEN.index(k[4:])+1:02d}.webp' for k in mr if k.startswith('stk_')); hay=sorted(_os.listdir(_os.path.join(RAIZ,'app','stk'))) if _os.path.isdir(_os.path.join(RAIZ,'app','stk')) else []
+  R['repo_big_files']=hay; R['repo_big_match']=hay==quiero and all(Image.open(_os.path.join(RAIZ,'app','stk',f)).size==(960,960) for f in hay)
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
     async def abrir(url,**kw):

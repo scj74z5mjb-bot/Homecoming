@@ -241,6 +241,7 @@ Alternativas: (B) dejar monto ÷ 12 y solo decir «faltan N meses»; (C) suponer
 - **Formas (decisión de Wilmer, 2026-09-27):** cada sticker puede tener una forma distinta (círculo, óvalo, cuadrado redondeado, estrella, hexágono…). Se lo pidió así a Astra; reemplaza la regla del prompt de una forma recortada a mano por grupo. Se mantienen el borde crema grueso, el brillo, la letra y el pie «homecoming / No. XX».
 - **Idioma (decisión de Wilmer, 2026-09-27):** primero los 26 en español. Después se hace un segundo set en inglés. Mientras no exista el set en inglés, la app en inglés muestra los stickers en español. Cómo se nombran e integran los de inglés se define en este spec antes de generarlos.
 - **Peso:** cada sticker suma a `index.html`. Se mide con el primer lote y entra en la decisión de peso pendiente (sección 6c).
+- **De cerca (v7.25, sección 6e5 A6):** el script escribe además una copia de 960×960 por sticker en `app/stk/stk-NN.webp`, fuera de `index.html`. La app la pide solo cuando se toca el sticker; mientras carga (o sin red) se ve la de 288. Una prueba verifica que cada `stk_<id>` del mapa tenga su archivo de 960 y que no sobre ninguno.
 
 ## 7. Proceso
 

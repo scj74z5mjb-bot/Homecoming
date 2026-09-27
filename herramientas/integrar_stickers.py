@@ -1,5 +1,6 @@
 # Integra los stickers de Astra (arte/stickers/stk-01.png … stk-26.png) en app/index.html.
 # Spec: sección 6i. Revisa cada PNG; si alguno falla, no integra ninguno.
+# Escribe dos versiones: 288 px dentro del mapa WEBP y 960 px en app/stk/stk-NN.webp (sticker de cerca, spec 6e5 A6).
 # Uso (desde la raíz del repo):
 #   python herramientas/integrar_stickers.py            revisa e integra
 #   python herramientas/integrar_stickers.py --revisar  solo revisa, no escribe nada
@@ -25,6 +26,7 @@ MIN_TRANSPARENTE = .10
 MIN_OCUPA = .30
 SALIDA = 288         # 3× el recuadro de 84 px donde se ve
 CALIDAD = 90
+GRANDE = 960         # sticker de cerca: 3× los 320 px de la hoja; va aparte en app/stk/, fuera de index.html
 PREFIJO = 'const WEBP='
 
 
@@ -72,6 +74,12 @@ def a_webp(im):
     return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
 
 
+def grande(im):
+    buf = io.BytesIO()
+    im.convert('RGBa').resize((GRANDE, GRANDE), Image.LANCZOS).convert('RGBA').save(buf, 'WEBP', quality=85, method=6)
+    return buf.getvalue()
+
+
 def leer_mapa(texto):
     lineas = texto.split('\n')
     idx = [i for i, l in enumerate(lineas) if l.startswith(PREFIJO)]
@@ -114,7 +122,7 @@ def main():
         print(f'No hay stickers en {os.path.relpath(arg.carpeta, RAIZ)}. Nada que hacer.')
         return
 
-    listos, fallas = {}, 0
+    listos, grandes, fallas = {}, {}, 0
     for num in sorted(pngs):
         sid = ORDEN[num - 1]
         mal, im = revisar(os.path.join(arg.carpeta, pngs[num]))
@@ -123,6 +131,7 @@ def main():
             print(f'✗ {pngs[num]} → {sid}: ' + '; '.join(mal))
         else:
             listos[sid] = a_webp(im)
+            grandes[num] = grande(im)
             kb = len(listos[sid]) * 3 / 4 / 1024
             print(f'✓ {pngs[num]} → stk_{sid} ({kb:.0f} KB)')
     faltan = [f'{n:02d}' for n in range(1, len(ORDEN) + 1) if n not in pngs]
@@ -146,6 +155,11 @@ def main():
     open(arg.app, 'w', encoding='utf-8').write(nuevo)
     total = sum(1 for k in mapa if k.startswith('stk_'))
     print(f'Integrados {len(listos)}. En la app hay {total} de {len(ORDEN)} stickers.')
+    carpeta = os.path.join(os.path.dirname(arg.app), 'stk')
+    os.makedirs(carpeta, exist_ok=True)
+    for num, datos in grandes.items():
+        open(os.path.join(carpeta, f'stk-{num:02d}.webp'), 'wb').write(datos)
+    print(f'Grandes (de cerca) en {os.path.relpath(carpeta, RAIZ)}: {len(grandes)} de {GRANDE}×{GRANDE}, {sum(map(len, grandes.values())) / 1024:,.0f} KB')
     print(f'index.html: {len(texto.encode()) / 1024:,.0f} KB → {len(nuevo.encode()) / 1024:,.0f} KB')
     print('Siguiente: subir el caché en app/sw.js, correr las pruebas y anotar la versión en el spec.')
 

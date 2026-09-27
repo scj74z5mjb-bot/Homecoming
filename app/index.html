@@ -267,6 +267,16 @@ html,body{overscroll-behavior-y:none}
 .reel i{display:block;height:1.15em;line-height:1.15em;font-style:normal}
 .reel-sep{display:inline-block;vertical-align:text-bottom;line-height:1.15em}
 @media(prefers-reduced-motion:reduce){.ach-stk.drop{animation:none}}
+/* v7.25 · cajita vacía tipo álbum y sticker de cerca (spec 6e5 A6) */
+.ach-slot:not(.on){align-content:center;gap:4px}
+.slot-wm{font:700 .8125rem/1 var(--serif);letter-spacing:-.03em;color:var(--muted)}
+.slot-no{font:700 .6875rem/1 var(--ui);letter-spacing:.12em;color:var(--muted)}
+button.ach-slot{padding:0;margin:0;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.stk-zoom{display:grid;place-items:center;width:min(100%,320px);aspect-ratio:1;margin:0 auto 12px}
+.stk-zoom.code{aspect-ratio:160/110}
+.stk-zoom img,.stk-zoom svg{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(37,43,58,.28))}
+.stk-meta{text-align:center;font-size:.75rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.stk-zoom-t{text-align:center}
 </style>
 </head>
 <body>
@@ -304,6 +314,7 @@ es:{
   ach_lead:"Cada logro te pega un sticker. Los pendientes muestran cuánto falta.",
   ach_secret:"Sorpresa",
   ach_secret_h:"Se revela cuando pasa.",
+  ach_no:"No. {n}", ach_zoom_meta:"{group} · No. {n}", ach_zoom_aria:"Ver de cerca el sticker «{name}»", ach_zoom_close:"Cerrar",
   ach_new:"Logro nuevo: {name}",
   grp_start:"Para arrancar",
   grp_ontime:"Al día",
@@ -646,6 +657,7 @@ en:{
   ach_lead:"Every achievement sticks a sticker. Pending ones show how far you are.",
   ach_secret:"Surprise",
   ach_secret_h:"Revealed when it happens.",
+  ach_no:"No. {n}", ach_zoom_meta:"{group} · No. {n}", ach_zoom_aria:"See the “{name}” sticker up close", ach_zoom_close:"Close",
   ach_new:"New achievement: {name}",
   grp_start:"Getting started",
   grp_ontime:"On time",
@@ -1405,7 +1417,7 @@ const STK_FILL={start:['#F2A97E','#252B3A'],ontime:['#304DB5','#F6F1E7'],cushion
 const STK_ART={plan:'key',ess:'wallet',pay1:'sunrise',ontime1:'calendar',ontime2:'calendar',ontime3:'calendar',ontime6:'calendar',ontime12:'calendar',fund0:'piggy',fund1:'piggy',fund2:'piggy',fund3:'piggy',extra1:'wings',extra5:'wings',h8:'hourglass',h40:'hourglass',h173:'hourglass',h346:'hourglass',h519:'hourglass',h1038:'hourglass',h2076:'hourglass',debt1:'door',debtall:'house',s_early:'umbrella',s_double:'lamp',s_dec:'chair'};
 function artSrc(n){const w=WEBP[n];return w?(isDark()?w.night:w.day):'';}
 /* v7.17 · si llegó el sticker de Astra (stk_<id> en WEBP) se usa esa imagen; si no, el de código. Rotación, caída y sombra las pone .ach-stk */
-function stickerFR(a,i){const img=WEBP['stk_'+a.id];if(img&&img.day)return `<img class="stk-img" src="${img.day}" alt="" decoding="async">`;const F="-apple-system,'Segoe UI',system-ui,sans-serif",label=t('stk_'+a.id),src=artSrc(STK_ART[a.id]||'hourglass'),n=String(i+1).padStart(2,'0'),id=a.id;
+function stickerFR(a,i,sfx){const img=WEBP['stk_'+a.id];if(img&&img.day)return `<img class="stk-img" src="${img.day}" alt="" decoding="async">`;const F="-apple-system,'Segoe UI',system-ui,sans-serif",label=t('stk_'+a.id),src=artSrc(STK_ART[a.id]||'hourglass'),n=String(i+1).padStart(2,'0'),id=a.id+(sfx||'');
   const shapeOf={start:4,ontime:1,cushion:2,extra:3,hours:0,free:5,surprise:3},si=a.id==='h2076'||a.id==='debtall'?5:shapeOf[a.g]??0,d=SHAPES[si],[bg,fg]=STK_FILL[a.g]||STK_FILL.hours,edge='#F6F1E7',wear=i%3;
   const SAFE=[[45,22,115,92],[30,26,130,88],[28,32,132,82],[35,26,135,90],[24,26,144,88],[46,18,114,96]],[sx0,sy0,sx1,sy1]=SAFE[si],sw=sx1-sx0,shh=sy1-sy0,ts=Math.min(label.length>11?8:label.length>8?9.5:11,(sw-8)/(label.length*.74)),ty=sy0+10,r=Math.max(12,Math.min(21,(shh-30)/2)),cy=sy0+13+r,peel=wear===2&&si!==0&&si!==5;
   const wrinkle=wear===1?`<filter id="wr${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="${i}"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>`:'';
@@ -1420,13 +1432,19 @@ function stickerFR(a,i){const img=WEBP['stk_'+a.id];if(img&&img.day)return `<img
   <text x="80" y="${Math.min(sy1-1,cy+r+11)}" text-anchor="middle" font-family="var(--serif)" font-weight="700" font-size="${shh<60?8:10}" fill="${fg}" letter-spacing="-.2">homecoming</text>${shh>=64?`<text x="80" y="${cy+r+20}" text-anchor="middle" font-family="${F}" font-weight="700" font-size="5.5" fill="${fg}" letter-spacing="1.4" opacity=".8">No. ${n}</text>`:''}
   ${peel?`<path d="M112 100 L148 62 L148 100 Z" fill="#000" opacity=".22" transform="translate(-3 -2)"/><path d="M112 100 L148 62 L148 100 Z" fill="url(#fd${id})"/><path d="M112 100 L148 62" stroke="#c9c2b3" stroke-width="1"/>`:''}</g></g></svg>`;}
 function achievements(){const e=S.earned||[];return ACH.map((a,i)=>({...a,i,ok:!!a.done()||e.includes(a.id)}));} /* v7.25 · lo ganado no se pierde (§6h) */
+/* v7.25 · sticker de cerca (spec 6e5 A6). El de Astra muestra primero el de 288 y lo cambia por stk/stk-NN.webp (960) cuando carga; sin red se queda el de 288 */
+function shStk(id){const a=achievements().find(x=>x.id===id);if(!a||!a.ok)return;const n=String(a.i+1).padStart(2,'0'),img=WEBP['stk_'+a.id],hasImg=!!(img&&img.day);
+  openSheet(`<div class="stk-zoom ${hasImg?'':'code'}">${hasImg?`<img id="stkBig" src="${img.day}" alt="">`:stickerFR(a,a.i,'z')}</div>
+  <p class="stk-meta">${t('ach_zoom_meta',{group:t('grp_'+a.g),n})}</p><h3 class="stk-zoom-t">${t('ach_'+a.id)}</h3><p class="hint stk-zoom-t">${t('achh_'+a.id)}</p>
+  <div class="btnrow"><button class="btn soft wide" data-action="close">${t('ach_zoom_close')}</button></div>`);
+  if(hasImg){const hi=new Image();hi.onload=()=>{const el=$('stkBig');if(el)el.src=hi.src;};hi.src='stk/stk-'+n+'.webp';}}
 let achDrop=new Set(),jarPending=null;
 function checkAchievements(){if(onb()||wiz)return;const got=achievements().filter(a=>a.ok).map(a=>a.id),had=new Set(S.earned||[]),fresh=got.filter(id=>!had.has(id));
   if(fresh.length){S.earned=Array.from(new Set([...(S.earned||[]),...got]));save();fresh.forEach(id=>achDrop.add(id));const hm=fresh.filter(id=>/^h\d+$/.test(id)).map(id=>+id.slice(1));if(hm.length)jarPending=t('ms_'+Math.max(...hm));if(tab!=='progress')toast(t('ach_new',{name:t('ach_'+fresh[0])}));}}
 function achievementsHTML(){const list=achievements(),done=list.filter(a=>a.ok).length;
   return `<section class="card ach"><h2>${t('milestones')}</h2><div class="steps-count"><span>${t('ach_count',{done,total:list.length})}</span><div class="bar"><i style="width:${Math.round(done/list.length*100)}%"></i></div></div><p class="hint" style="margin:0 0 6px">${t('ach_lead')}</p>
   <div class="ach-list">${ACH_GROUPS.map(g=>`<div class="ach-g">${t('grp_'+g)}</div>${list.filter(a=>a.g===g).map(a=>{const drop=achDrop.has(a.id);if(drop)achDrop.delete(a.id);const rot=((a.i*37)%13)-6;
-    const slot=a.ok?`<div class="ach-slot on"><div class="ach-stk ${drop?'drop':''}" style="--r:${rot}deg">${stickerFR(a,a.i)}</div></div>`:`<div class="ach-slot"><span>${a.secret?'?':''}</span></div>`;
+    const slot=a.ok?`<button class="ach-slot on" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria',{name:t('ach_'+a.id)})}"><span class="ach-stk ${drop?'drop':''}" style="--r:${rot}deg">${stickerFR(a,a.i)}</span></button>`:`<div class="ach-slot" aria-hidden="true"><span class="slot-wm">homecoming</span><span class="slot-no">${t('ach_no',{n:String(a.i+1).padStart(2,'0')})}</span></div>`;
     const pr=!a.ok&&a.prog?a.prog():null;const prt=pr?t(pr[2]==='h'?'ach_prog_h':pr[2]==='m'?'ach_prog_m':'ach_prog_n',{have:pr[2]==='m'?(Math.floor(pr[0]*10)/10).toString().replace(/\.0$/,''):hrs(pr[0]),need:pr[2]==='h'?hrs(pr[1]):pr[1]}):'';
     const name=a.ok||!a.secret?t('ach_'+a.id):t('ach_secret'),hint=a.ok||!a.secret?t('achh_'+a.id):t('ach_secret_h');
     return `<div class="ach-row ${a.ok?'ok':''}">${slot}<div class="ach-t"><strong>${name}</strong><span>${hint}</span>${prt?`<em>${prt}</em>`:''}</div></div>`;}).join('')}`).join('')}</div></section>`;}
@@ -1536,6 +1554,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'tour':closeSheet();startTour();break;
     case 'tour-next':tourStep(1);break;
     case 'tour-skip':endTour();break;
+    case 'stk-zoom':shStk(id);break;
     case 'currency':S.cur=b.dataset.c;save();shSettings();render(true);break;
     case 'theme':{const keep={};document.querySelectorAll('#view input').forEach(i=>{if(i.id)keep[i.id]=i.type==='checkbox'?i.checked:i.value;});const wt=document.querySelector('#wType .on');const wtv=wt?wt.dataset.v:null;
       S.theme=isDark()?'light':'dark';save();applyTheme();render(true);
