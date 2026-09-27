@@ -21,7 +21,7 @@ async def main():
     # 1) con nombre (con caracteres raros): pantalla, Enter, Atrás conserva, tema conserva, revelación y Hoy
     ctx,pg,errs=await nueva()
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
-    R['name_screen']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='¿Cómo querés que te llamemos?'
+    R['name_screen']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='¿Cómo te gustaría que te llame?'
     R['name_no_step_count']='Paso' not in await pg.evaluate("document.querySelector('.onb').textContent")
     raro='<b>Ana</b> & $1'
     await pg.fill('#onbName',raro)
@@ -43,7 +43,7 @@ async def main():
     # 2) Ajustes cambia y borra el nombre
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
     R['settings_field']=await pg.evaluate("document.getElementById('sName').value")==raro
-    R['settings_label']=await pg.evaluate("document.querySelector('label[for=sName]').textContent")=='Cómo te llamamos'
+    R['settings_label']=await pg.evaluate("document.querySelector('label[for=sName]').textContent")=='Cómo te llamo'
     await pg.fill('#sName','  Wilmer  '); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
     R['settings_saves_trimmed']=await pg.evaluate("S.name")=='Wilmer' and (await pg.evaluate(lead)).startswith('Hola, Wilmer. Hoy es ')
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
