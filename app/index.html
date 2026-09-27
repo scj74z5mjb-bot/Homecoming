@@ -84,7 +84,8 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .step .chev{color:var(--muted);margin-top:2px}
 .row-btn{display:flex;align-items:center;gap:12px;padding:14px 0;min-height:48px;width:100%;border-bottom:1px solid var(--hair);font-size:.9375rem}
 .row-btn:last-of-type{border-bottom:0}
-.row-btn .name{flex:1;min-width:0}.row-btn .name small{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
+.row-btn .name{flex:1;min-width:0}
+.row-btn button.name{padding:0;min-height:44px} .dh-on{background:var(--accent-soft);border-radius:12px;padding-left:10px;padding-right:10px}.row-btn .name small{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
 .row-btn .amt{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}.row-btn .amt small{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
 .row-btn.done{color:var(--muted)}.row-btn.done .amt{text-decoration:line-through;font-weight:500}
 .ok{color:var(--green);font-weight:700}
@@ -601,6 +602,9 @@ es:{
   prog_paid:"<strong>{paid}</strong> pagados de <strong>{total}</strong> · {pct}% del camino",
   milestones:"Logros", next_ms:"Siguiente: {name}, a {left} horas.",
   history:"Historial de pagos", history_empty:"Tu primer pago registrado empieza el historial.",
+  dh_open:"Ver sus pagos", dh_paid:"Pagaste en total", dh_principal:"Bajó la deuda", dh_cost:"Intereses", dh_cost_ins:"Intereses y pólizas", dh_hours:"Horas a casa",
+  dh_row:"A la deuda {principal} · intereses {cost}", dh_row_ins:"A la deuda {principal} · intereses y pólizas {cost}", dh_row_extra:"Pago extra: todo fue a la deuda",
+  dh_left:"Hoy todavía debés <strong>{balance}</strong> ({hours} h).", dh_zero:"Esta deuda ya está en cero.", dh_gone:"Ya la quitaste de tu plan. Sus pagos siguen contando en tus horas a casa.", dh_gone_name:"Deuda que quitaste", dh_empty:"Todavía no hay pagos registrados de esta deuda.",
   ms_8:"Una jornada completa", ms_40:"Una semana de trabajo", ms_173:"Un mes de tu vida", ms_346:"Dos meses", ms_519:"Un trimestre", ms_1038:"Medio año", ms_2076:"Un año entero",
   hrs:"{n} h",
   sh_pay_h:"Registrar el pago", sh_pay_sub:"Registrá lo que ya pagaste. Homecoming nunca mueve plata.",
@@ -940,6 +944,9 @@ en:{
   prog_paid:"<strong>{paid}</strong> paid of <strong>{total}</strong> · {pct}% of the way",
   milestones:"Milestones", next_ms:"Next: {name}, {left} hours away.",
   history:"Payment history", history_empty:"Your first recorded payment starts the history.",
+  dh_open:"See its payments", dh_paid:"Total paid", dh_principal:"Lowered the debt", dh_cost:"Interest", dh_cost_ins:"Interest and insurance", dh_hours:"Hours home",
+  dh_row:"To the debt {principal} · interest {cost}", dh_row_ins:"To the debt {principal} · interest and insurance {cost}", dh_row_extra:"Extra payment: all of it went to the debt",
+  dh_left:"You still owe <strong>{balance}</strong> today ({hours} h).", dh_zero:"This debt is already at zero.", dh_gone:"You removed it from your plan. Its payments still count toward your hours home.", dh_gone_name:"A debt you removed", dh_empty:"No payments recorded for this debt yet.",
   ms_8:"A full workday", ms_40:"A work week", ms_173:"A month of your life", ms_346:"Two months", ms_519:"A quarter", ms_1038:"Half a year", ms_2076:"A whole year",
   hrs:"{n} h",
   sh_pay_h:"Record the payment", sh_pay_sub:"Record what you already paid. Homecoming never moves money.",
@@ -1132,7 +1139,7 @@ function vToday(){
   <section class="card" id="untilCard"><span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('eb_until')}</div>
     ${!(S.essentials>0)?`<p class="body" style="margin-top:10px">${t('until_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`:free>=0?`<div class="big">${money(free)}</div><p class="body">${t('until_body',{payday:ordDay(S.payday)})}</p>`:`<div class="big warn">−${money(-free)}</div><p class="body">${t('until_gap')}</p>`}</section>
   <section class="card" id="payList"><span class="card-art">${art('calendar')}</span><h2>${t('this_month')}</h2>
-    ${mp.map(x=>`<div class="row-btn ${x.paid?'done':''}"><div class="name">${esc(x.d.name)}<small>${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t('due_on',{day:ordDay(x.d.due)})}</small></div><div class="amt">${money(x.paid?x.paidTotal:x.amount)}</div>${x.paid?`<span class="ok">✓</span>`:`<button class="btn soft small" data-action="pay" data-id="${x.d.id}" data-amount="${Math.round(x.amount)}">${t('paid_btn')}</button>`}</div>`).join('')}<button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t('rem_hint')}</p></section>
+    ${mp.map(x=>`<div class="row-btn ${x.paid?'done':''}"><button class="name" data-action="dhist" data-id="${x.d.id}">${esc(x.d.name)}<small>${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t('due_on',{day:ordDay(x.d.due)})}</small></button><div class="amt">${money(x.paid?x.paidTotal:x.amount)}</div>${x.paid?`<span class="ok">✓</span>`:`<button class="btn soft small" data-action="pay" data-id="${x.d.id}" data-amount="${Math.round(x.amount)}">${t('paid_btn')}</button>`}</div>`).join('')}<button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t('rem_hint')}</p></section>
   ${justPaid?`<section class="tip-card" id="tipCard"><span class="card-art">${art('mug')}</span><div class="eyebrow">${t('tip_eb')}</div><p class="body">${tipOfDay()}</p></section>`:''}`;
 }
 function tipOfDay(){const all=t('tips').split('|');const d=Math.floor(Date.now()/864e5);return all[d%all.length];}
@@ -1197,7 +1204,7 @@ function vProgress(){
     ${next?`<p class="body" style="margin-top:10px"><strong>${t('jar_l',{name:t('ms_'+next)})}</strong><br>${t('jar_sub',{have:hrs(have),need:hrs(need)})}</p>`:''}</section>
   <section class="card"><span class="card-art">${art('lamp')}</span><div class="eyebrow">${t('eb_way')}</div><div class="bar"><i data-w="${pct.toFixed(1)}%" style="width:0"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="runway" style="margin-top:12px"><span>${t('active_weeks')}</span><strong>${activeWeeks()}</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${S.payments.length}</strong></div><p class="hint">${t('prog_sub')}</p></section>
   ${achievementsHTML()}
-  <section class="card"><h2>${t('history')}</h2>${S.payments.length?`<button class="btn soft small" style="margin-bottom:12px" data-action="undo-pay">${t('undo_pay')}</button>`:''}${S.payments.length?S.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const d=S.debts.find(x=>x.id===p.debt);const pr=principalOf(p);return `<div class="row-btn"><div class="name">${esc(d?d.name:(p.name||'—'))}<small>${p.date}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div></div>`;}).join(''):`<p class="body">${t('history_empty')}</p>`}</section>`;
+  <section class="card"><h2>${t('history')}</h2>${S.payments.length?`<button class="btn soft small" style="margin-bottom:12px" data-action="undo-pay">${t('undo_pay')}</button>`:''}${S.payments.length?S.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const d=S.debts.find(x=>x.id===p.debt);const pr=principalOf(p);return `<button class="row-btn" data-action="dhist" data-id="${p.debt}" data-p="${p.id}"><div class="name">${esc(d?d.name:(p.name||t('dh_gone_name')))}<small>${p.date}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div><span class="chev">›</span></button>`;}).join(''):`<p class="body">${t('history_empty')}</p>`}</section>`;
 }
 
 
@@ -1212,7 +1219,7 @@ let confirmResolve=null;
 function ask(msg,ok,danger){if(confirmResolve){confirmResolve(false);}return new Promise(res=>{confirmResolve=res;$('confirmText').textContent=msg;$('confirmYes').textContent=ok;$('confirmNo').textContent=t('cancel');$('confirmYes').classList.toggle('danger',!!danger);$('confirm').classList.add('open');$('shade').classList.add('open');setTimeout(()=>$('confirmNo').focus(),50);});}
 function answer(v){const r=confirmResolve;confirmResolve=null;$('confirm').classList.remove('open');if(!$('sheet').classList.contains('open'))$('shade').classList.remove('open');if(r)r(!!v);}
 function downloadFile(name,text,type,okMsg){try{const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);toast(okMsg||t('backup_done'));}catch(e){toast(t('backup_fail'));}}
-function csv(){const rows=[[t('f_date'),t('sh_debt_h'),t('f_total'),t('f_interest'),t('f_ins'),'Capital',t('hrs',{n:''}).trim()]];S.payments.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const d=S.debts.find(x=>x.id===p.debt);rows.push([p.date,d?d.name:'',p.total,p.interest,p.ins,principalOf(p),(principalOf(p)/hourly()).toFixed(1)]);});return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
+function csv(){const rows=[[t('f_date'),t('sh_debt_h'),t('f_total'),t('f_interest'),t('f_ins'),'Capital',t('hrs',{n:''}).trim()]];S.payments.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const d=S.debts.find(x=>x.id===p.debt);rows.push([p.date,d?d.name:(p.name||''),p.total,p.interest,p.ins,principalOf(p),(principalOf(p)/hourly()).toFixed(1)]);});return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
 function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.debts)||!Array.isArray(d.payments))throw 0;ask(t('restore_confirm'),t('restore')).then(y=>{if(!y)return;S=Object.assign(sample(),d);save();applyTheme();closeSheet();render();toast(t('restore_done'));});}catch(e){toast(t('restore_bad'));}};r.readAsText(file);}
 const TOUR=[{tab:'today',sel:'.focus-card,#hoursCard',art:'sunrise',t:'tour1_t',b:'tour1_b'},{tab:'debts',sel:'#planCard',art:'scale',t:'tour2_t',b:'tour2_b'},{tab:'progress',sel:'#jarHero',art:'lamp',t:'tour3_t',b:'tour3_b'}];
 let tourI=-1;
@@ -1253,6 +1260,16 @@ function shExtra(){if(!S.debts.length)return;const tg=targetDebt()||S.debts[0],t
   $('xAmt').addEventListener('input',upd);$('xDebt').addEventListener('change',upd);upd();}
 function extraConfirm(){const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);if(!(v>0)||!d)return;const pr=Math.min(v,d.balance);
   const pid=uid();S.payments.push({id:pid,debt:d.id,date:$('xDate').value,total:pr,interest:0,ins:0,extra:true});d.balance=cents(Math.max(0,d.balance-pr));const ph=payHours()[pid]||0;rollNext=true;save();closeSheet();setTimeout(()=>{transition(render);toast(t('pay_toast',{hours:hrs(ph)}));},260);}
+/* v7.25 · historial de pagos de una deuda (pedido 2). Solo para ver. Horas = las mismas de Progreso (reparto en orden de fecha); los totales son la suma de las filas. */
+function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i)=>({p,i})).filter(o=>o.p.debt===id).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p),PH=payHours(),hr=hourly()>0;
+  const name=d?d.name:((L.find(p=>p.name)||{}).name||t('dh_gone_name'));let T=0,K=0,C=0,H=0,ins=false;
+  const rows=L.map(p=>{const tt=Math.round(p.total),k=Math.round(principalOf(p)),c=tt-k,ph=PH[p.id]||0;T+=tt;K+=k;C+=c;H+=ph;if(p.ins>0)ins=true;
+    return `<div class="row-btn${p.id===pid?' dh-on':''}"${p.id===pid?' aria-current="true"':''}><div class="name">${fmtLong(p.date)}<small>${p.extra?t('dh_row_extra'):t(p.ins>0?'dh_row_ins':'dh_row',{principal:money(k),cost:money(c)})}</small></div><div class="amt">${money(tt)}<small>${hr?hrs(ph):'—'} h</small></div></div>`;}).join('');
+  openSheet(`<span class="card-art">${art('envelope')}</span><div class="eyebrow">${t('history')}</div><h3>${esc(name)}</h3>
+  <p class="hint">${d?(d.balance>.005?t('dh_left',{balance:money(d.balance),hours:hr?hrs(d.balance/hourly()):'—'}):t('dh_zero')):t('dh_gone')}</p>
+  ${L.length?`<div class="result"><div class="runway"><span>${t('dh_paid')}</span><strong>${money(T)}</strong></div><div class="runway" style="margin-top:6px"><span>${t('dh_principal')}</span><strong>${money(K)}</strong></div><div class="runway" style="margin-top:6px"><span>${t(ins?'dh_cost_ins':'dh_cost')}</span><strong>${money(C)}</strong></div><div class="runway" style="margin-top:6px"><span>${t('dh_hours')}</span><strong class="ok">${hr?hrs(H):'—'} h</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${L.length}</strong></div></div>
+  <div id="dhList" style="margin-top:8px">${rows}</div>`:`<p class="body" style="margin-top:14px">${t('dh_empty')}</p>`}`);
+  const sh=$('sheet');sh.scrollTop=0;const on=sh.querySelector('[aria-current]');if(on)setTimeout(()=>{sh.scrollTop=Math.max(0,on.offsetTop-120);},340);}
 /* ---------- v7.11 · próximos pasos dinámicos + Armá tu plan ---------- */
 const RATE_CAP={'₡':36.48,'$':30.11};
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
@@ -1420,7 +1437,7 @@ function slotRoll(el,target){if(!el)return;const s=hrs(target);if(matchMedia('(p
   reels.forEach((r,i)=>{const strip=r.firstChild,d=+digits[i],dur=900+(N>1?i/(N-1):1)*900;strip.style.transition='none';strip.style.transform='translateY(0)';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{strip.style.transition=`transform ${dur}ms cubic-bezier(.15,.85,.25,1)`;strip.style.transform=`translateY(-${(10+d)*1.15}em)`;}));});}
 function shDebt(id){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'card',balance:'',apr:'',min:'',due:1,ins:0};const ty=debtType(d);
-  openSheet(`<h3>${d.id?t('sh_debt_h'):t('sh_debt_new')}</h3>
+  openSheet(`<h3>${d.id?t('sh_debt_h'):t('sh_debt_new')}</h3>${d.id&&S.payments.some(p=>p.debt===d.id)?`<button class="btn soft small" data-action="dhist" data-id="${d.id}">${t('dh_open')}</button>`:''}
   <div><label for="dName">${t('f_name')}</label><input id="dName" value="${esc(d.name)}" placeholder="${t('name_ph')}"></div>
   <div><label>${t('f_type')}</label><div class="seg" id="dType"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
   <div class="two">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
@@ -1431,7 +1448,7 @@ function shDebt(id){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'car
 function debtSave(id){const name=$('dName').value.trim()||t('sh_debt_new'),balance=num('dBal'),apr=num('dApr'),min=num('dMin'),due=Math.min(31,Math.max(1,Math.round(num('dDue'))||1)),type=(document.querySelector('#dType .on')||{dataset:{v:'loan'}}).dataset.v,ins=type==='loan'?Math.min(min,num('dIns')):0;
   if(id){const o=S.debts.find(x=>x.id===id);Object.assign(o,{name,type,balance,apr,min,due,ins,aprUnknown:!!o.aprUnknown&&apr===o.apr});}else S.debts.push({id:uid(),name,type,balance,apr,min,due,ins});
   if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);}
-async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.debts=S.debts.filter(x=>x.id!==id);save();closeSheet();render(true);}
+async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});S.debts=S.debts.filter(x=>x.id!==id);save();closeSheet();render(true);}
 
 function shBudget(){openSheet(`<h3>${t('sh_budget_h')}</h3><p class="hint">${t('sh_budget_sub',{mins:money(mins())})}</p>${field('bAmt',t('f_budget'),S.budget)}<div class="btnrow"><button class="btn wide" data-action="budget-save">${t('save')}</button></div>`);}
 
@@ -1539,6 +1556,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'extra-confirm':extraConfirm();break;
     case 'dtype':document.querySelectorAll('#dType button').forEach(x=>x.classList.toggle('on',x===b));$('dInsWrap').style.display=b.dataset.v==='loan'?'':'none';break;
     case 'edit':shDebt(id);break;
+    case 'dhist':shHist(id,b.dataset.p);break;
     case 'debt-save':debtSave(id);break;
     case 'debt-remove':debtRemove(id);break;
     case 'method':S.method=b.dataset.m;save();render(true);break;
