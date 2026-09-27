@@ -56,7 +56,7 @@ Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no a
 Bienvenida con la casa tica y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (de código hasta que lleguen los de Astra); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
 
 ## Pendientes
-- **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`. La app ya está lista (spec 6i): `python herramientas/integrar_stickers.py` revisa e integra; después subir el caché y correr las pruebas. La ortografía del texto de cada sticker se revisa mirándolo: el script no la verifica. Sin decidir: idioma del texto de los stickers (inglés, español para todos o sin palabras).
+- **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`. La app ya está lista (spec 6i): `python herramientas/integrar_stickers.py` revisa e integra; después subir el caché y correr las pruebas. La ortografía del texto de cada sticker se revisa mirándolo: el script no la verifica. Idioma (decidido 2026-09-27): primero los 26 en español; después un segundo set en inglés.
 - **Peso:** `index.html` ~2.9 MB por el arte a resolución completa (primera apertura ~4.8 s en 4G). Opción medida: reducir a 480×360 sin cambiar dibujos. Decide Wilmer.
 - **Tasa «No la sé»:** tope legal BCCR 36,48 % colones / 30,11 % dólares (julio–diciembre 2026). **Actualizar en enero 2027.** Ojo: microcréditos pueden llegar a 51,51 %.
 - Revisar los 6 consejos con ojo tico; probar todo en iPhone real.

@@ -143,7 +143,7 @@ Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguien
 - **Uso:** `stickerFR` usa la imagen `stk_<id>` si existe y el sticker de código si no. La imagen va dentro del mismo contenedor de siempre, así que conserva la rotación (`--r`), la caída de 700 ms y la sombra. La imagen es decorativa (`alt=""`): el nombre del logro ya está escrito al lado.
 - **Sin cambio visible en v7.17:** mientras `arte/stickers/` esté vacía, la app se ve igual que v7.16.
 - **Cada lote integrado es una versión nueva:** sube el caché en `app/sw.js`.
-- **Pendiente, sin decidir:** idioma del texto de los stickers. El prompt está escrito en español para todos; en inglés la app mostraría los stickers en español. Opciones: un segundo set en inglés, español para todos, o sin palabras.
+- **Idioma (decisión de Wilmer, 2026-09-27):** primero los 26 en español. Después se hace un segundo set en inglés. Mientras no exista el set en inglés, la app en inglés muestra los stickers en español. Cómo se nombran e integran los de inglés se define en este spec antes de generarlos.
 - **Peso:** cada sticker suma a `index.html`. Se mide con el primer lote y entra en la decisión de peso pendiente (sección 6c).
 
 ## 7. Proceso
