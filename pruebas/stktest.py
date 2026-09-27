@@ -1,0 +1,78 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# v7.17 · stickers de Astra (spec 6i): el script revisa e integra; stickerFR usa la imagen si existe y el de código si no.
+import asyncio,json,shutil,subprocess,sys,tempfile
+from PIL import Image,ImageDraw
+from playwright.async_api import async_playwright
+RAIZ=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..'))
+SCRIPT=_os.path.join(RAIZ,'herramientas','integrar_stickers.py')
+sys.path.insert(0,_os.path.dirname(SCRIPT)); from integrar_stickers import ORDEN
+
+def falso(ruta,size=1024,bg=(0,0,0,0),box=(100,100,924,924),mode='RGBA'):
+  im=Image.new('RGBA',(size,size),bg); d=ImageDraw.Draw(im)
+  d.ellipse(box,fill=(246,241,231,255)); d.ellipse((box[0]+30,box[1]+30,box[2]-30,box[3]-30),fill=(48,77,181,255))
+  (im.convert(mode) if mode!='RGBA' else im).save(ruta)
+
+def correr(*a):
+  r=subprocess.run([sys.executable,SCRIPT,*a],capture_output=True,text=True); return r.returncode,r.stdout
+
+async def main():
+  R={}; T=tempfile.mkdtemp()
+  # 1) el script: casos malos se rechazan sin escribir nada; los buenos entran sin tocar lo demás
+  shutil.copytree(_os.path.join(RAIZ,'app'),_os.path.join(T,'app')); app=_os.path.join(T,'app','index.html'); orig=open(app,'rb').read()
+  mal=_os.path.join(T,'mal'); _os.makedirs(mal)
+  falso(f'{mal}/stk-01.png'); falso(f'{mal}/stk-02.png',bg=(255,255,255,255)); falso(f'{mal}/stk-03.png',box=(-40,100,900,924))
+  falso(f'{mal}/stk-04.png',size=800,box=(80,80,720,720)); falso(f'{mal}/stk-05.png',box=(450,450,600,600)); falso(f'{mal}/stk-06.png',mode='RGB')
+  code,out=correr('--carpeta',mal,'--app',app)
+  R['bad_rejected']=code==1 and out.count('✗ stk-')==5 and open(app,'rb').read()==orig
+  ok=_os.path.join(T,'ok'); _os.makedirs(ok)
+  for n in (1,2,3,4): falso(f'{ok}/stk-{n:02d}.png')
+  code,_=correr('--revisar','--carpeta',ok,'--app',app); R['check_only_writes_nothing']=code==0 and open(app,'rb').read()==orig
+  code,out=correr('--carpeta',ok,'--app',app); a1=open(app,'rb').read()
+  code2,_=correr('--carpeta',ok,'--app',app); R['integrated']=code==0 and code2==0 and 'Integrados 4' in out and open(app,'rb').read()==a1
+  lo,ln=orig.decode().split('\n'),a1.decode().split('\n'); i=[k for k,l in enumerate(lo) if l.startswith('const WEBP=')][0]
+  mo,mn=json.loads(lo[i][11:-1]),json.loads(ln[i][11:-1])
+  R['other_lines_same']=len(lo)==len(ln) and all(x==y for k,(x,y) in enumerate(zip(lo,ln)) if k!=i)
+  R['old_art_same']=all(mn[k]==v for k,v in mo.items()); R['new_keys']=[k for k in mn if k not in mo]
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def abrir(url,**kw):
+      ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='es-CR',**kw); pg=await ctx.new_page(); errs=[]
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.goto(url); await pg.wait_for_timeout(300); return ctx,pg,errs
+    # 2) el orden del script es el de ACH
+    ctx,pg,errs=await abrir(APP)
+    R['order_matches_ACH']=await pg.evaluate("achievements().map(a=>a.id)")==ORDEN
+    # 3) sin stickers de Astra la app queda igual: todo sticker es el de código
+    await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(300)
+    R['repo_has_no_stk']=await pg.evaluate("Object.keys(WEBP).filter(k=>k.startsWith('stk_')).length")==0
+    R['repo_all_svg']=await pg.evaluate("[...document.querySelectorAll('.ach-stk')].every(e=>e.querySelector('svg')&&!e.querySelector('img'))")
+    R['errors_repo']=errs; await ctx.close()
+    # 4) con 4 stickers integrados: esos 4 son imagen, el resto código; rotación, sombra y caída se conservan
+    for tema in ('light','dark'):
+      ctx,pg,errs=await abrir('file://'+app,color_scheme=tema)
+      await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(400)
+      m=await pg.evaluate("""()=>[...document.querySelectorAll('.ach-stk')].map(e=>{const im=e.querySelector('img'),cs=getComputedStyle(e);
+        return {img:!!im,w:im?im.naturalWidth:0,alt:im?im.getAttribute('alt'):null,rot:e.style.getPropertyValue('--r'),tf:cs.transform,sh:cs.filter}})""")
+      earned=await pg.evaluate("achievements().filter(a=>a.ok).map(a=>a.id)")
+      want=[i in ('plan','ess','pay1','ontime1') for i in earned]
+      R[f'{tema}_img_where_expected']=[x['img'] for x in m]==want
+      R[f'{tema}_img_288']=all(x['w']==288 and x['alt']=='' for x in m if x['img'])
+      R[f'{tema}_rotation_kept']=all(x['rot'] and x['tf']!='none' for x in m)
+      R[f'{tema}_shadow_kept']=all('drop-shadow' in x['sh'] for x in m)
+      await pg.evaluate("document.querySelector('.ach').scrollIntoView();document.querySelector('.ach-list').scrollTop=0"); await pg.wait_for_timeout(200)
+      await pg.screenshot(path=f's-{tema}.png'); R[f'errors_{tema}']=errs; await ctx.close()
+    ctx,pg,errs=await abrir('file://'+app)
+    await pg.evaluate("S.onboarded=false;onbStep=4;onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;render()"); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+    await pg.click('.focus-card [data-action=pay]'); await pg.wait_for_timeout(400); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
+    await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(100)
+    R['drop']=await pg.evaluate("[...document.querySelectorAll('.ach-stk.drop')].map(e=>e.querySelector('img')?'img':'svg')")
+    R['drop_ok']=sorted(R['drop'])==['img','img','svg']
+    R['errors_drop']=errs; await ctx.close(); await b.close()
+  shutil.rmtree(T)
+  print(json.dumps(R,ensure_ascii=False,indent=0))
+  malos=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]
+  assert R['new_keys']==['stk_plan','stk_ess','stk_pay1','stk_ontime1'] and not malos, malos
+asyncio.run(main())
