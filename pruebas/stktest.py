@@ -20,7 +20,11 @@ def correr(*a):
 async def main():
   R={}; T=tempfile.mkdtemp()
   # 1) el script: casos malos se rechazan sin escribir nada; los buenos entran sin tocar lo demás
-  shutil.copytree(_os.path.join(RAIZ,'app'),_os.path.join(T,'app')); app=_os.path.join(T,'app','index.html'); orig=open(app,'rb').read()
+  shutil.copytree(_os.path.join(RAIZ,'app'),_os.path.join(T,'app')); app=_os.path.join(T,'app','index.html')
+  # la copia arranca sin stickers de Astra, aunque el repo ya tenga algunos integrados
+  L=open(app,encoding='utf-8').read().split('\n'); k=[j for j,l in enumerate(L) if l.startswith('const WEBP=')][0]
+  M={a:v for a,v in json.loads(L[k][11:-1]).items() if not a.startswith('stk_')}; L[k]='const WEBP='+json.dumps(M,separators=(',',':'),ensure_ascii=False)+';'
+  open(app,'w',encoding='utf-8').write('\n'.join(L)); orig=open(app,'rb').read()
   mal=_os.path.join(T,'mal'); _os.makedirs(mal)
   falso(f'{mal}/stk-01.png'); falso(f'{mal}/stk-02.png',bg=(255,255,255,255)); falso(f'{mal}/stk-03.png',box=(-40,100,900,924))
   falso(f'{mal}/stk-04.png',size=800,box=(80,80,720,720)); falso(f'{mal}/stk-05.png',box=(450,450,600,600)); falso(f'{mal}/stk-06.png',mode='RGB')
@@ -44,10 +48,10 @@ async def main():
     # 2) el orden del script es el de ACH
     ctx,pg,errs=await abrir(APP)
     R['order_matches_ACH']=await pg.evaluate("achievements().map(a=>a.id)")==ORDEN
-    # 3) sin stickers de Astra la app queda igual: todo sticker es el de código
+    # 3) en el repo: cada logro ganado usa la imagen si su stk_<id> está integrado, y el de código si no
     await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(300)
-    R['repo_has_no_stk']=await pg.evaluate("Object.keys(WEBP).filter(k=>k.startsWith('stk_')).length")==0
-    R['repo_all_svg']=await pg.evaluate("[...document.querySelectorAll('.ach-stk')].every(e=>e.querySelector('svg')&&!e.querySelector('img'))")
+    R['repo_stk']=await pg.evaluate("Object.keys(WEBP).filter(k=>k.startsWith('stk_'))")
+    R['repo_img_iff_stk']=await pg.evaluate("(()=>{const ok=achievements().filter(a=>a.ok),els=[...document.querySelectorAll('.ach-stk')];return els.length===ok.length&&els.every((e,i)=>!!e.querySelector('img')===!!WEBP['stk_'+ok[i].id]&&!!e.querySelector('svg')===!WEBP['stk_'+ok[i].id]);})()")
     R['errors_repo']=errs; await ctx.close()
     # 4) con 4 stickers integrados: esos 4 son imagen, el resto código; rotación, sombra y caída se conservan
     for tema in ('light','dark'):
