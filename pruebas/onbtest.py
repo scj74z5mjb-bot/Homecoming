@@ -1,9 +1,12 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
-URL='file://"+__import__("os").path.abspath("../app/index.html")+"'
+URL=APP
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1194/chrome-linux/chrome'); R={}
+        b=await p.chromium.launch(executable_path=CHROME); R={}
         async def newpage(lang='es-CR',scheme='light'):
             ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale=lang,color_scheme=scheme); pg=await ctx.new_page(); errs=[]
             pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)

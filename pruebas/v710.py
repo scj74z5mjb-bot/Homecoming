@@ -1,12 +1,15 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1194/chrome-linux/chrome'); R={}; bad=[]
+    b=await p.chromium.launch(executable_path=CHROME); R={}; bad=[]
     for W in [390,360,320]:
       ctx=await b.new_context(viewport={'width':W,'height':800},device_scale_factor=2); pg=await ctx.new_page(); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
-      await pg.goto('file://"+__import__("os").path.abspath("../app/index.html")+"'); await pg.wait_for_timeout(300)
+      await pg.goto(APP); await pg.wait_for_timeout(300)
       await pg.evaluate("S=sample();save();render()")
       sheets={'pay_card':"shPay('d1',55500)",'pay_loan':"shPay('d3',215000)",'debt_card':"shDebt('d1')",'debt_loan':"shDebt('d3')",'debt_new':"shDebt('')",'extra':"shExtra()",
               'fund':"shFund('add')",'yearly':"shYearly('y1')",'settings':"shSettings()",'whatif':"shWhatIf('extra')",'budget':"shBudget()"}

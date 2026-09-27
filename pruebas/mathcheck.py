@@ -1,3 +1,6 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
 # Independent re-implementation of the engine rules (spec §3 / v6.15 port) to cross-check the app's simulate()
 import asyncio,json,random,math
 from playwright.async_api import async_playwright
@@ -41,8 +44,8 @@ for k in range(120):
     cases.append((debts,budget))
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1194/chrome-linux/chrome'); pg=await b.new_page()
-        await pg.goto('file://"+__import__("os").path.abspath("../app/index.html")+"'); await pg.wait_for_timeout(300)
+        b=await p.chromium.launch(executable_path=CHROME); pg=await b.new_page()
+        await pg.goto(APP); await pg.wait_for_timeout(300)
         res=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m);return [R.ok,R.ok?R.months:null,R.interest,R.payoff];}))",cases)
         await b.close()
     bad=0; worst=0; checked=0; okcount=0

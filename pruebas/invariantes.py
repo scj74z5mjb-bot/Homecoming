@@ -1,3 +1,6 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
 JS_INV=r"""
@@ -17,13 +20,13 @@ JS_INV=r"""
 """
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
+        b=await p.chromium.launch(executable_path=CHROME)
         errs=[]
         ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
         pg=await ctx.new_page()
         pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
         pg.on('pageerror',lambda e:errs.append(str(e)))
-        await pg.goto('file://"+__import__('os').path.abspath('../app/index.html')+"'); await pg.wait_for_timeout(400)
+        await pg.goto(APP); await pg.wait_for_timeout(400)
         inv=await pg.evaluate(JS_INV); print(json.dumps(inv,indent=1,ensure_ascii=False))
         # undo flow
         r=await pg.evaluate("(async()=>{S=sample();save();tab='today';render();const bal=S.debts.find(d=>d.id==='d3').balance;shPay('d3',215000);payConfirm('d3');await new Promise(r=>setTimeout(r,400));const n1=S.payments.length,b1=S.debts.find(d=>d.id==='d3').balance;tab='progress';render();document.querySelector('[data-action=undo-pay]').click();await new Promise(r=>setTimeout(r,200));document.getElementById('confirmYes').click();await new Promise(r=>setTimeout(r,200));return {n1,b1,n2:S.payments.length,b2:S.debts.find(d=>d.id==='d3').balance,bal};})()")

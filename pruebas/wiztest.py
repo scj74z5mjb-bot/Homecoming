@@ -1,12 +1,15 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
-URL='file://"+__import__("os").path.abspath("../app/index.html")+"'
+URL=APP
 LAYOUT='''(W)=>{const out=[],mis=[];document.querySelectorAll('#view input,#view select,#view button,#view .result,#view .wz-opt,#view .wz-row,#view .step-row').forEach(e=>{if(!e.offsetParent)return;const q=e.getBoundingClientRect();if(q.right>W-1||q.left<-1)out.push((e.id||e.className||e.tagName)+' '+Math.round(q.left)+'-'+Math.round(q.right));});
  document.querySelectorAll('#view .two').forEach(t=>{const ins=[...t.querySelectorAll('input,select')].filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().bottom));if(ins.length>1&&Math.max(...ins)-Math.min(...ins)>1)mis.push(ins.join('/'));});
  return {out,mis,docW:document.documentElement.scrollWidth};}'''
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1194/chrome-linux/chrome'); R={}; lay=[]
+    b=await p.chromium.launch(executable_path=CHROME); R={}; lay=[]
     for W in [390,360,320]:
       ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR'); pg=await ctx.new_page(); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
