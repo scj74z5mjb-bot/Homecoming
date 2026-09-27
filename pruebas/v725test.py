@@ -30,7 +30,7 @@ async def main():
     await pg.click('#payList [data-action=pay] >> nth=0'); await pg.wait_for_timeout(350)
     R['pay_date_local']=await pg.evaluate("$('pDate').value")=='2026-09-27'
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
-    casos={'60.000':60000,'1.450.000':1450000,'36.48':36.48,'36,48':36.48,'₡ 60,000':60000,'1,450,000':1450000,'12.5':12.5,'':0,'abc':0}
+    casos={'60.000':60000,'1.450.000':1450000,'36.48':36.48,'36,48':36.48,'₡ 60,000':60000,'1,450,000':1450000,'12.5':12.5,'':0,'abc':0,'60.000,50':60000.5,'1.450.000,00':1450000,'140000,50':140000.5,'1,450,000.50':1450000.5}
     got=await pg.evaluate("(C)=>{document.body.insertAdjacentHTML('beforeend','<input id=tNum hidden>');const o={};for(const k of Object.keys(C)){$('tNum').value=k;o[k]=num('tNum');}$('tNum').remove();return o}",casos)
     R['num_parse']=[k for k,v in casos.items() if abs(got[k]-v)>1e-9]==[]
     R['errors_1']=errs; await ctx.close()
@@ -237,6 +237,111 @@ async def main():
     await estado(pg,'S.debts=[];S.payments=[]')
     R['no_debts_plan_step']=await pg.evaluate("needsPlan()&&!!document.querySelector('#stepsCard [data-action=wiz-open]')")
     R['errors_10']=errs; await ctx.close()
+
+    # 11) revisión adversarial de v7.25: cada hallazgo arreglado queda probado
+    ctx,pg,errs=await nueva()
+    M="monthPayments().map(x=>[x.d.name,x.amount,!!x.paid])"
+    SIN_SEP="S.payments=S.payments.filter(p=>!p.date.startsWith('2026-09'))"
+    # una deuda que debe menos que su mínimo cuenta por lo que se cobra: pagar justo lo que pide Hoy no descuadra
+    await estado(pg,SIN_SEP+";S.debts[0].balance=30000;S.debts[1].balance=6470000")
+    await pg.evaluate("shPay('d2',274100)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','97050'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    rows=await pg.evaluate(M)
+    R['rev_due_min']=[r[1] for r in rows]==[30900,274100,215000] and await pg.evaluate("(tab='debts',render(),document.getElementById('planCard').textContent.includes('Suman ₡520,000, tu pago del mes'))")
+    R['rev_libera_skips_cleared']=await pg.evaluate("tab='debts';render();document.getElementById('planCard').textContent.includes('libera ₡305,000')")
+    # pagos de este mes de una deuda quitada siguen contando
+    await estado(pg,"S.payments.forEach(p=>{if(p.debt==='d1')p.name='Tarjeta BAC'});S.debts=S.debts.filter(d=>d.id!=='d1')")
+    rows=await pg.evaluate(M)
+    R['rev_removed_debt_counts']=sum(r[1] for r in rows)==520000 and ['Tarjeta BAC',140000,True] in rows
+    # céntimos: la suma no se pasa por ₡1
+    await estado(pg,SIN_SEP+";S.payments.push({id:'pc',debt:'d1',date:'2026-09-05',total:55500.5,interest:17000,ins:0})")
+    R['rev_cents_sum']=await pg.evaluate("monthPayments().reduce((a,x)=>a+x.amount,0)")==520000
+    # la meta que ya quedó en cero pasa a la siguiente; la sugerencia de «Me cayó plata extra» es una de las opciones
+    await estado(pg,SIN_SEP+";S.payments.push({id:'px',debt:'d1',date:'2026-09-20',total:620000,interest:0,ins:0,extra:true});S.debts[0].balance=0")
+    await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300)
+    R['rev_target_live']=await pg.evaluate("(()=>{const tg=targetDebt(),o=[...$('xDebt').options].map(x=>x.value);return tg.balance>0&&o.includes(tg.id)&&$('xDebt').value===tg.id&&document.getElementById('sheet').textContent.includes('sugiere '+tg.name)})()")
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    await estado(pg,"S.debts.forEach(d=>d.balance=0)",tb='debts')
+    R['rev_all_zero_no_primero']=await pg.evaluate("targetDebt()===null&&!document.getElementById('planCard').textContent.includes('Primero')")
+    # una sola deuda con saldo: sin «para la siguiente»
+    await estado(pg,"S.debts=[{id:'o',name:'Todas mis deudas',type:'loan',balance:3000000,apr:24,min:150000,due:10,ins:0}];S.payments=[];S.budget=150000",tb='debts')
+    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    R['rev_one_debt']='Todas mis deudas queda en cero en unos' in txt and 'para la siguiente' not in txt
+    # pago en 0: la frase del faltante; con pólizas: «los intereses y las pólizas»
+    await estado(pg,"S.budget=0",tb='debts')
+    R['rev_budget0_gap']=await pg.evaluate("document.getElementById('planCard').textContent.includes('Faltan ₡435,500')")
+    await estado(pg,"S.debts=[{id:'x',name:'Grande',type:'loan',balance:10000000,apr:20,min:150000,due:10,ins:20000}];S.payments=[];S.budget=170000",tb='debts')
+    R['rev_polizas_text']=await pg.evaluate("document.getElementById('planCard').textContent.includes('los intereses y las pólizas (unos ₡186,667)')")
+    # deshacer no se lleva el sticker del ahorro ni el guardado al subir el salario
+    await estado(pg,"S.fund.balance=800000;S.salary=5000000",tb='progress')
+    R['rev_earned_before']=await pg.evaluate("['fund2','h40'].every(id=>S.earned.includes(id))") is False  # con estos datos no se ganan al entrar
+    await estado(pg,"",tb='progress')
+    await pg.evaluate("S.fund.balance=800000;S.salary=5000000;save();render()"); await pg.wait_for_timeout(200)
+    await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+    R['rev_undo_keeps_stickers']=await pg.evaluate("['fund2','h40'].every(id=>S.earned.includes(id))")
+    # fecha vacía o futura: hoy; aviso de horas = vista previa = lo que suben las horas en casa (también con fecha vieja); no sube la página
+    await estado(pg,"",tb='today')
+    await pg.evaluate("window._t=[];const o=toast;toast=m=>{_t.push(m);o(m)}")
+    await pg.evaluate("document.getElementById('payList').scrollIntoView()"); await pg.wait_for_timeout(200); y0=await pg.evaluate("scrollY")
+    await pg.click('#payList [data-action=pay]'); await pg.wait_for_timeout(350)
+    await pg.fill('#pTotal','219150'); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.evaluate("$('pDate').value='2026-09-10'"); await pg.wait_for_timeout(100)
+    prev=await pg.evaluate("$('pPrev').textContent"); h0=await pg.evaluate("hoursFloor()")
+    await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
+    h1=await pg.evaluate("hoursFloor()"); tt=await pg.evaluate("_t.find(m=>String(m).startsWith('Pago registrado'))||''")
+    R['rev_toast_matches']={'prev':prev,'toast':tt,'jump':h1-h0}
+    R['rev_toast_matches_ok']=f'{h1-h0} horas' in prev and f'{h1-h0} horas' in tt
+    # no sube: queda donde estaba (o al final, si la página quedó más corta porque «Lo que sigue» se esconde después de pagar)
+    R['rev_pay_keeps_scroll']=y0>100 and await pg.evaluate("scrollY===Math.min(%d,document.documentElement.scrollHeight-innerHeight)"%y0)
+    await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.fill('#xAmt','10000'); await pg.evaluate("$('xDate').value=''")
+    await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("shPay('d3',215000)"); await pg.wait_for_timeout(300); await pg.evaluate("$('pDate').value='2026-10-05'")
+    await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    R['rev_dates_today']=await pg.evaluate("S.payments.slice(-2).map(p=>p.date)")==['2026-09-27','2026-09-27']
+    # inglés sin comillas españolas
+    R['rev_en_quotes']=await pg.evaluate("Object.values(I18N.en).every(v=>!String(v).includes('«'))")
+    R['errors_rev1']=errs; await ctx.close()
+
+    # Armá tu plan
+    ctx,pg,errs=await nueva()
+    async def wiz(js,budget=None,method='snowball'):
+      await pg.evaluate(f"S=sample();S.onboarded=true;S.toured=true;{js};save();tab='debts';render();wizOpen()"); await pg.wait_for_timeout(200)
+      await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200)
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(200)
+      if budget is not None: await pg.fill('#wBudget',str(budget))
+      b2=await pg.evaluate("document.getElementById('view').innerText")
+      await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200)
+      await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      s4=await pg.evaluate("[wiz.step,document.getElementById('view').innerText]")
+      if s4[0]==4 and await pg.evaluate(f"!!document.querySelector('[data-action=wiz-choose][data-m={method}]')"):
+        await pg.click(f'[data-action=wiz-choose][data-m={method}]'); await pg.wait_for_timeout(250)
+      s5=await pg.evaluate("[wiz.step,document.getElementById('view').innerText,!!document.querySelector('[data-action=wiz-finish]')]")
+      return b2,s4[1],s5
+    b2,s4,s5=await wiz("S.debts[0].balance=0",400000)
+    R['rev_wiz_mins_live']='al menos ₡380,000' in b2 and s5[2]
+    R['rev_wiz_first_has_balance']='Primera en caer: Tarjeta BAC' not in s4 and 'Tarjeta BAC queda en cero' not in s5[1]
+    b2,s4,s5=await wiz("S.debts.forEach(d=>d.balance=0)")
+    R['rev_wiz_all_zero']='no hay plan que armar' in s5[1]
+    b2,s4,s5=await wiz("S.payments.find(p=>p.id==='p6').total=55500")
+    await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
+    R['rev_wiz_rows_match_today']='pagado el 5' in s5[1] and '₡299,500' in s5[1] and await pg.evaluate("monthPayments().map(x=>x.amount).join()")=='55500,165000,299500'
+    b2,s4,s5=await wiz(SIN_SEP+";S.debts[0].balance=90000")
+    R['rev_wiz_su_pago_plan']='su pago de ₡140,000' in s5[1] and 'con esto queda en cero' in s5[1]
+    await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];save();tab='debts';render();wizOpen();wiz.debts=[{id:'b',name:'Tarjeta BCR',type:'card',balance:40000,apr:36,min:50000,due:5,ins:0}];wiz.budget=60000;wiz.method='snowball';wiz.step=5;render()"); await pg.wait_for_timeout(250)
+    R['rev_wiz_clears_month1']=await pg.evaluate("!!document.querySelector('[data-action=wiz-finish]')&&document.getElementById('view').textContent.includes('Este mes pagás ₡41,200')")
+    R['errors_rev2']=errs; await ctx.close()
+
+    # nombre largo de una palabra a 320 px
+    ctx,pg,errs=await nueva(W=320)
+    await estado(pg,"S.debts[0].name='PréstamoHipotecarioBancoNacional2026';S.payments=S.payments.filter(p=>!p.date.startsWith('2026-09'))",tb='debts')
+    R['rev_long_name_320']=await pg.evaluate("(()=>{const r=document.querySelector('#planCard .wz-row'),a=r.querySelector('span').getBoundingClientRect(),b=r.querySelector('strong').getBoundingClientRect();return a.right<=b.left+1})()")
+    anchos={}
+    for tb in ('today','debts','savings','progress'):
+      await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(2100); anchos[tb]=await pg.evaluate("document.documentElement.scrollWidth")
+    await pg.evaluate("shHist('d1')"); await pg.wait_for_timeout(400); anchos['hist']=await pg.evaluate("document.documentElement.scrollWidth")
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    R['rev_long_name_widths']=anchos; R['rev_long_name_fits_320']=all(v<=320 for v in anchos.values())
+    await estado(pg,"S.debts[2].balance=107200000",tb='debts')
+    R['rev_big_below_art_320']=await pg.evaluate("[...document.querySelectorAll('#view .card .big')].every(e=>{const a=e.closest('.card').querySelector(':scope > .card-art');if(!a)return true;const g=document.createRange();g.selectNodeContents(e);const r=g.getBoundingClientRect(),q=a.getBoundingClientRect();return r.right<=q.left+1||r.top>=q.bottom-1})")
+    R['errors_rev3']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
   malos=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]

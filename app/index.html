@@ -63,6 +63,8 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .big.green{color:var(--green)}
 /* v7.25 · en las tarjetas con dibujo, un número que no cabe al lado del dibujo baja entero (una tabla se encoge a su contenido y no se monta sobre el float) */
 .card .big{display:table}
+/* v7.25 · un nombre de deuda largo de una sola palabra se parte en vez de salirse de la pantalla (los números grandes siguen sin partirse: .big es nowrap) */
+#view,#sheet{overflow-wrap:break-word}
 .money{font:600 1rem/1.4 var(--ui);color:var(--muted);margin:0 0 14px;font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--cta);color:var(--on-cta);border-radius:13px;padding:14px 18px;min-height:50px;font:600 1rem/1.4 var(--ui);transition:transform .15s}
 .btn.soft{background:var(--accent-soft);border:1px solid transparent;color:var(--cta)}
