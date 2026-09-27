@@ -18,13 +18,13 @@ async def main():
         R['count_text']=await pg.evaluate("document.querySelector('.ach .steps-count span').textContent")
         R['streak_sample']=await pg.evaluate("onTimeStreak()")
         R['secret_hidden']=await pg.evaluate("[...document.querySelectorAll('.ach-row')].filter(r=>r.textContent.includes('Sorpresa')).length")
-        R['reel_present']=await pg.evaluate("document.querySelectorAll('.jar-hero .reel').length")
-        R['reel_final_text']=await pg.evaluate("[...document.querySelectorAll('.jar-hero .reel')].map(r=>{const tr=r.firstChild.style.transform;return tr;}).slice(0,3)")
+        R['reel_back_to_text']=await pg.evaluate("[...document.querySelectorAll('.jar-hero [data-roll]')].every(e=>!e.querySelector('.reel')&&e.textContent===hrs(+e.dataset.roll))")  # v7.24: al terminar vuelve a ser texto
+        R['reel_present']=await pg.evaluate("(()=>{for(const k in rolled)delete rolled[k];render();return document.querySelectorAll('.jar-hero .reel').length})()")
         await pg.screenshot(path='a1.png'); await pg.evaluate("document.querySelector('.ach').scrollIntoView();document.querySelector('.ach-list').scrollTop=0"); await pg.wait_for_timeout(300); await pg.screenshot(path='a2.png')
         # fresh user: nothing earned; then one payment -> toast + drop
         await pg.evaluate("S.onboarded=false;onbStep=5;onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;render()"); await pg.wait_for_timeout(300)
         R['reveal_reels']=await pg.evaluate("document.querySelectorAll('#revealNum .reel').length")
-        await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+        await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
         R['fresh_earned']=await pg.evaluate("achievements().filter(a=>a.ok).map(a=>a.id)")
         await pg.click('.focus-card [data-action=pay]'); await pg.wait_for_timeout(400); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
         R['after_pay_earned']=await pg.evaluate("(S.earned||[]).slice()")

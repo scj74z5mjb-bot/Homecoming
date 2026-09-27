@@ -69,7 +69,7 @@ async def main():
       await pg.screenshot(path=f's-{tema}.png'); R[f'errors_{tema}']=errs; await ctx.close()
     ctx,pg,errs=await abrir('file://'+app)
     await pg.evaluate("S.onboarded=false;onbStep=5;onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;render()"); await pg.wait_for_timeout(300)
-    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
     await pg.click('.focus-card [data-action=pay]'); await pg.wait_for_timeout(400); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(100)
     R['drop']=await pg.evaluate("[...document.querySelectorAll('.ach-stk.drop')].map(e=>e.querySelector('img')?'img':'svg')")

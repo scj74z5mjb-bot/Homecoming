@@ -6,8 +6,8 @@ import asyncio,json,base64,io
 from PIL import Image
 from playwright.async_api import async_playwright
 
-ALINEA="""()=>{const out={};for(const [k,sel] of [['fila','.runway strong'],['grande','#hoursCard .big']]){const el=document.querySelector(sel);const reels=el.querySelectorAll('.reel');if(!reels.length){out[k]=null;continue;}const r=reels[reels.length-1];const st=r.firstChild;const m=new DOMMatrix(getComputedStyle(st).transform);const idx=Math.round(-m.m42/r.getBoundingClientRect().height);const dig=st.children[idx].getBoundingClientRect();
- const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('h'));const rg=document.createRange();const p=tn.textContent.indexOf('h');rg.setStart(tn,p);rg.setEnd(tn,p+1);out[k]=+(dig.bottom-rg.getBoundingClientRect().bottom).toFixed(1);}return out;}"""
+ALINEA="""()=>{const row=document.querySelector('#hoursCard .runway');const r=e=>{const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];return rs[rs.length-1].bottom};
+ return {reels:document.querySelectorAll('#view .reel').length,fila:+(r(row.querySelector('strong'))-r(row.querySelector('span'))).toFixed(1)};}"""
 
 async def main():
   R={}
@@ -57,8 +57,56 @@ async def main():
       ctx,pg,errs=await nueva(color_scheme=t)
       await pg.evaluate("S=sample();S.onboarded=true;save();tab='today';render()"); await pg.wait_for_timeout(2800)
       d=await pg.evaluate(ALINEA); R[f'reel_{t}']=d
-      R[f'reel_aligned_{t}']=all(v is not None and abs(v)<=1 for v in d.values())
+      R[f'reel_aligned_{t}']=d['reels']==0 and abs(d['fila'])<=0.5  # v7.24: el carrete vuelve a texto y la fila se alinea por la línea del texto
       R[f'errors_{t}']=errs; await ctx.close()
+    # v7.24 · gastos básicos: hoja propia, no Ajustes completo
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.essentials=0;save();tab='today';render()"); await pg.wait_for_timeout(400)
+    await pg.click('#untilCard [data-action=ess]'); await pg.wait_for_timeout(400)
+    R['ess_sheet_short']=await pg.evaluate("!!document.getElementById('eEss')&&!document.getElementById('sSal')&&document.querySelector('#sheet h3').textContent==='Tus gastos básicos'")
+    await pg.fill('#eEss','350000'); await pg.press('#eEss','Enter'); await pg.wait_for_timeout(400)
+    R['ess_saved']=await pg.evaluate("S.essentials")==350000 and not await pg.evaluate("document.getElementById('sheet').classList.contains('open')")
+    await pg.evaluate("S.essentials=0;save();render()"); await pg.wait_for_timeout(200)
+    R['ess_step_uses_sheet']=await pg.evaluate("!!document.querySelector('#stepsCard [data-action=ess]')&&!document.querySelector('#stepsCard [data-action=settings]')")
+    R['errors_ess']=errs; await ctx.close()
+    # v7.24 · editar una deuda ya anotada en Armá tu plan
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;save();tab='today';render();wizOpen()"); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(350)
+    R['wiz_edit_hint']=await pg.evaluate("document.querySelector('.wz-list').textContent.includes('Tocá una deuda para editarla.')")
+    n0=await pg.evaluate("wiz.debts.length")
+    await pg.click('.wz-item:nth-child(3) [data-action=wiz-edit]'); await pg.wait_for_timeout(350)
+    R['wiz_edit_title']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='Editá esta deuda'
+    R['wiz_edit_filled']=await pg.evaluate("$('wName').value===wiz.debts[1].name&&+$('wBal').value===wiz.debts[1].balance&&+$('wMin').value===wiz.debts[1].min")
+    R['wiz_edit_type_ins']=await pg.evaluate("(wiz.debts[1].type==='loan')===(getComputedStyle($('wInsWrap')).display!=='none')")
+    R['wiz_edit_buttons']=await pg.evaluate("!!document.querySelector('[data-action=wiz-cancel-edit]')&&!document.querySelector('.wiz [data-action=wiz-next]')")
+    await pg.fill('#wBal','777000'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(350)
+    R['wiz_edit_saved']=await pg.evaluate("wiz.debts[1].balance")==777000 and await pg.evaluate("wiz.debts.length")==n0 and await pg.evaluate("wiz.edit")is None
+    await pg.click('.wz-item:nth-child(2) [data-action=wiz-edit]'); await pg.wait_for_timeout(300); await pg.fill('#wBal','1'); await pg.click('[data-action=wiz-cancel-edit]'); await pg.wait_for_timeout(300)
+    R['wiz_cancel_keeps']=await pg.evaluate("wiz.debts[0].balance")!=1 and await pg.evaluate("wiz.edit") is None and await pg.evaluate("!!document.querySelector('.wiz [data-action=wiz-next]')")
+    R['errors_wiz']=errs; await ctx.close()
+    # v7.24 · recorrido: sale solo al entrar por primera vez, una sola vez; avisos arriba; tarjeta completa
+    ctx,pg,errs=await nueva()
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
+    for v in ('3500000','180000','950000'):
+      await pg.fill('#onbIn',v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+    R['tour_auto_on_enter']=await pg.evaluate("!document.getElementById('tour').hidden&&tourI===0")
+    await pg.evaluate("toast('prueba')"); await pg.wait_for_timeout(350)
+    R['toast_top_during_tour']=await pg.evaluate("(()=>{const t=document.getElementById('toast').getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect();return t.bottom<c.top})()")
+    await pg.click('#tourNext'); await pg.wait_for_timeout(900)
+    R['tour_card_visible']=await pg.evaluate("(()=>{const e=document.querySelector('.tour-hi');return !!e&&e.getBoundingClientRect().top>=4})()")
+    await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
+    R['tour_marked_seen']=await pg.evaluate("S.toured===true")
+    await pg.reload(); await pg.wait_for_timeout(500)
+    R['tour_not_again']=await pg.evaluate("document.getElementById('tour').hidden")
+    R['errors_tour']=errs; await ctx.close()
+    ctx,pg,errs=await nueva()
+    await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(500)
+    R['tour_auto_on_demo']=await pg.evaluate("!document.getElementById('tour').hidden")
+    await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(300)
+    R['wizard_closes_tour']=await pg.evaluate("document.getElementById('tour').hidden")
+    R['errors_demo']=errs; await ctx.close()
     # chanchito de noche: se ven los ojos y el hocico (tinta dentro del cuerpo)
     ctx,pg,errs=await nueva()
     uri=await pg.evaluate("WEBP.piggy.night"); await ctx.close()
