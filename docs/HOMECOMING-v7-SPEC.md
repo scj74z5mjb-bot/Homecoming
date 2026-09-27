@@ -277,6 +277,9 @@ Pruebas v7.21: las 9 ✓ (invariantes 1–6 y 8, idioma 446 = 446, motor 240 esc
 **v7.23 (2026-09-27):** sección 6e3 construida salvo el recorrido (esperando a Wilmer). Medido: el número que rueda en «Ya de vuelta en casa» bajaba 3.5 px respecto de la «h» (el número grande 2.1 px); ahora 0 y 0.2 px. Chanchito de noche: píxeles de tinta dentro del cuerpo 182 → 2,422; peso en la app 68 KB → 66 KB. Claves de idioma: salen `greet` y `greet_name`, entran `hello`, `hello_name`, `today_is`.
 Pruebas v7.23: las 10 ✓ (invariantes 1–6 y 8, idioma 447 = 447, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros, stickers, nombre; `hoytest.py` nueva: logo en bienvenida, pestañas, hoja abierta, recorrido y Armá tu plan, título con y sin nombre en ES/EN, orden de Hoy, carrete alineado en claro y oscuro, chanchito de noche); cero errores de consola.
 
+**v7.24 (2026-09-27):** sección 6e4 construida. Claves nuevas: `wz_list_edit_h`, `wz1_edit_h`, `wz_save_edit` (idioma 450 = 450). Alineación: en Chromium la fila ya medía 0 px en v7.23, así que la falla que Wilmer ve en el iPhone no se reproduce aquí; el arreglo quita la dependencia de las métricas de cada navegador (texto normal al terminar y alineación por la línea del texto). Hay que confirmarlo en Safari. Queda cerrado el pendiente de VoiceOver en los carretes.
+Pruebas v7.24: las 10 ✓ (invariantes 1–6 y 8, idioma 450 = 450, motor 240 escenarios sin diferencias; los recorridos que pasan por el onboarding tocan «Saltar» en el recorrido; `hoytest` suma hoja de gastos básicos, edición en Armá tu plan, recorrido al entrar una sola vez, aviso arriba, tarjeta completa y Armá tu plan que cierra el recorrido); cero errores de consola.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
