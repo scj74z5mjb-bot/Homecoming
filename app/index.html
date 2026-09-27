@@ -513,7 +513,7 @@ es:{
   ob_q3:"¿Cuánto te llega al mes?",
   ob_h3hint:"Tu salario neto: lo que te depositan después de las cargas sociales. Con esto sabemos cuánto vale una hora de tu trabajo.",
   ob_amount:"Monto",
-  ob_next:"Siguiente", ob_name_q:"¿Cómo te llamás?", ob_name_hint:"Para saludarte. Es opcional.", ob_name_label:"Tu nombre", ob_skip:"Saltar", greet_name:"Hola, {name}. Hoy es {date}.", ob_reveal_worth_name:"{name}, tu saldo es información. No dice nada de tu valor. Cada pago que registrés trae horas de vuelta a casa.", f_myname:"Tu nombre",
+  ob_next:"Siguiente", ob_name_q:"¿Cómo querés que te llamemos?", ob_name_hint:"Tu nombre o un apodo, para saludarte. Es opcional.", ob_name_label:"Nombre o apodo", ob_skip:"Saltar", greet_name:"Hola, {name}. Hoy es {date}.", ob_reveal_worth_name:"{name}, tu saldo es información. No dice nada de tu valor. Cada pago que registrés trae horas de vuelta a casa.", f_myname:"Cómo te llamamos",
   ob_see:"Ver mis horas",
   ob_err:"Poné un monto mayor que cero.",
   ob_reveal_eb:"Tu deuda en horas de tu vida",
@@ -851,7 +851,7 @@ en:{
   ob_q3:"How much reaches you each month?",
   ob_h3hint:"Your take-home pay, after deductions. It tells us what one hour of your work is worth.",
   ob_amount:"Amount",
-  ob_next:"Next", ob_name_q:"What's your name?", ob_name_hint:"So we can say hi. It's optional.", ob_name_label:"Your name", ob_skip:"Skip", greet_name:"Hi, {name}. Today is {date}.", ob_reveal_worth_name:"{name}, your balance is information. It says nothing about your worth. Every payment you record brings hours back home.", f_myname:"Your name",
+  ob_next:"Next", ob_name_q:"What should we call you?", ob_name_hint:"Your name or a nickname, so we can say hi. It's optional.", ob_name_label:"Name or nickname", ob_skip:"Skip", greet_name:"Hi, {name}. Today is {date}.", ob_reveal_worth_name:"{name}, your balance is information. It says nothing about your worth. Every payment you record brings hours back home.", f_myname:"What we call you",
   ob_see:"See my hours",
   ob_err:"Enter an amount above zero.",
   ob_reveal_eb:"Your debt in hours of your life",
@@ -1084,7 +1084,7 @@ function renderNav(){const items=[['today','tab_today','<path d="M3 11l9-8 9 8v9
 function vToday(){
   const mp=monthPayments(),pend=mp.filter(x=>!x.paid),next=pend[0],total=mp.reduce((s,x)=>s+x.amount,0),paid=mp.filter(x=>x.paid).reduce((s,x)=>s+x.amount,0);
   const free=freeCash(),h=hoursHome(),td=totalDebt(),th=hourly()>0?td/hourly():0,P=plan(),tg=targetDebt(),nextMs=MS.find(m=>m>h);
-  const focus=justPaid?'':next?`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${next.d.name} · ${money(next.amount)}</div><p class="focus-body">${t('focus_body',{day:ordDay(next.d.due),paid:money(paid),total:money(total)})}</p><button class="btn small" data-action="pay" data-id="${next.d.id}" data-amount="${Math.round(next.amount)}">${t('paid_btn')}</button><button class="btn soft small" data-action="extra">${t('extra_btn')}</button></div>`
+  const focus=justPaid?'':next?`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${esc(next.d.name)} · ${money(next.amount)}</div><p class="focus-body">${t('focus_body',{day:ordDay(next.d.due),paid:money(paid),total:money(total)})}</p><button class="btn small" data-action="pay" data-id="${next.d.id}" data-amount="${Math.round(next.amount)}">${t('paid_btn')}</button><button class="btn soft small" data-action="extra">${t('extra_btn')}</button></div>`
     :`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${t('focus_done_t')}</div><p class="focus-body">${t('focus_done_b',{total:money(total),payday:ordDay(S.payday)})}</p><button class="btn small" data-action="extra">${t('extra_btn')}</button></div>`;
   return `<h1>${t('tab_today')}</h1><p class="lead">${S.name?t('greet_name',{name:esc(S.name),date:fmtDate(today())}):t('greet',{date:fmtDate(today())})}</p>
   ${focus}
@@ -1094,7 +1094,7 @@ function vToday(){
     ${!(S.essentials>0)?`<p class="body" style="margin-top:10px">${t('until_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="settings">${t('until_add_ess')}</button>`:free>=0?`<div class="big">${money(free)}</div><p class="body">${t('until_body',{payday:ordDay(S.payday)})}</p>`:`<div class="big warn">−${money(-free)}</div><p class="body">${t('until_gap')}</p>`}</section>
   ${stepsHTML()}
   <section class="card" id="payList"><span class="card-art">${art('calendar')}</span><h2>${t('this_month')}</h2>
-    ${mp.map(x=>`<div class="row-btn ${x.paid?'done':''}"><div class="name">${x.d.name}<small>${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t('due_on',{day:ordDay(x.d.due)})}</small></div><div class="amt">${money(x.amount)}</div>${x.paid?`<span class="ok">✓</span>`:`<button class="btn soft small" data-action="pay" data-id="${x.d.id}" data-amount="${Math.round(x.amount)}">${t('paid_btn')}</button>`}</div>`).join('')}<button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t('rem_hint')}</p></section>
+    ${mp.map(x=>`<div class="row-btn ${x.paid?'done':''}"><div class="name">${esc(x.d.name)}<small>${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t('due_on',{day:ordDay(x.d.due)})}</small></div><div class="amt">${money(x.amount)}</div>${x.paid?`<span class="ok">✓</span>`:`<button class="btn soft small" data-action="pay" data-id="${x.d.id}" data-amount="${Math.round(x.amount)}">${t('paid_btn')}</button>`}</div>`).join('')}<button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t('rem_hint')}</p></section>
   ${justPaid?`<section class="tip-card" id="tipCard"><span class="card-art">${art('mug')}</span><div class="eyebrow">${t('tip_eb')}</div><p class="body">${tipOfDay()}</p></section>`:''}`;
 }
 function tipOfDay(){const all=t('tips').split('|');const d=Math.floor(Date.now()/864e5);return all[d%all.length];}
@@ -1104,7 +1104,7 @@ function vDebts(){
   const total=totalDebt(),h=hourly()>0?total/hourly():0,P=plan(),tg=targetDebt(),m=mins(),extra=S.budget-m;
   let budgetLine=extra>0?t('plan_budget',{budget:money(S.budget),extra:money(extra)}):extra===0?t('plan_budget_min',{budget:money(S.budget)}):t('plan_budget_short',{budget:money(S.budget),mins:money(m),gap:money(-extra)});
   const mi=monthInterest(),under=S.budget>0&&mi>=S.budget;if(under)budgetLine=t('plan_under',{pay:money(S.budget),interest:money(mi)});
-  let order='';if(tg&&P.ok&&extra>=0&&!under)order=S.method==='avalanche'?t('plan_aval',{name:tg.name,apr:tg.apr}):t('plan_snow',{name:tg.name,months:P.payoff[tg.id]||'?',min:money(tg.min)});
+  let order='';if(tg&&P.ok&&extra>=0&&!under)order=S.method==='avalanche'?t('plan_aval',{name:esc(tg.name),apr:tg.apr}):t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tg.min)});
   let cmp='';if(P.ok&&S.debts.length>1){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');const diff=Sn.interest-A.interest;cmp=diff>hourly()*2?t('cmp_aval_saves',{diff:money(diff),hours:hrs(diff/hourly())}):t('cmp_same');}
   return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>
   ${needsPlan()?`<div class="focus-card" id="wizBanner"><span class="card-art">${art('cards')}</span><div class="eyebrow">${t('st_plan_t')}</div><p class="focus-body">${t('wz_banner')}</p><button class="btn small" data-action="wiz-open">${t('wz_start')}</button></div>`:''}
@@ -1116,21 +1116,21 @@ function vDebts(){
     ${cmp?`<p class="hint">${cmp}</p>`:''}
     <div class="btnrow"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
-    ${S.debts.map(d=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><div class="name">${d.name}<small>${t('min_mo',{min:money(d.min),apr:d.apr})} · ${t('due_day',{day:d.due})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(d.balance/hourly())} h</small></div><span class="chev">›</span></button>`).join('')}
+    ${S.debts.map(d=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><div class="name">${esc(d.name)}<small>${t('min_mo',{min:money(d.min),apr:d.apr})} · ${t('due_day',{day:d.due})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(d.balance/hourly())} h</small></div><span class="chev">›</span></button>`).join('')}
     <button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button></section>`;
 }
 
 function vSavings(){
   const f=S.fund.balance,e=S.essentials,months=e>0?f/e:0,goal=e*3,pct=Math.min(100,goal>0?f/goal*100:0);
   let goalLine='';if(f>=goal&&goal>0)goalLine=t('sav_goal_done');else if(S.fund.monthly>0&&goal>0){const n=Math.ceil((goal-f)/S.fund.monthly);const d=new Date();d.setMonth(d.getMonth()+n);goalLine=t('sav_goal',{goal:money(goal),monthly:money(S.fund.monthly),when:monthName(d.getMonth())+' '+d.getFullYear()});}
-  const ym=yearlyMonthly(),ag=S.aguinaldo;let agi='';if(ag>0){const toFund=Math.min(Math.max(0,goal-f),Math.round(ag*.5)),tg=targetDebt(),toDebt=tg?Math.min(tg.balance,Math.round((ag-toFund)*.7)):0,you=ag-toFund-toDebt;agi=t('agui_plan',{amount:money(ag),fund:money(toFund),debt:money(toDebt),name:tg?tg.name:'—',you:money(you)});}
+  const ym=yearlyMonthly(),ag=S.aguinaldo;let agi='';if(ag>0){const toFund=Math.min(Math.max(0,goal-f),Math.round(ag*.5)),tg=targetDebt(),toDebt=tg?Math.min(tg.balance,Math.round((ag-toFund)*.7)):0,you=ag-toFund-toDebt;agi=t('agui_plan',{amount:money(ag),fund:money(toFund),debt:money(toDebt),name:tg?esc(tg.name):'—',you:money(you)});}
   return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p>
   <section class="card"><span class="card-art">${art('piggy')}</span><div class="eyebrow">${t('eb_fund')}</div><div class="big">${money(f)}</div><p class="money">${f>0?t('sav_months',{months:monthsText(months)}):t('sav_hero_zero')}</p>
     <div class="bar"><i data-w="${pct.toFixed(0)}%" style="width:0"></i></div><div class="runway"><span>${t('goal_3')}</span><strong>${money(goal)}</strong></div>
     ${goalLine?`<p class="body" style="margin-top:12px">${goalLine}</p>`:''}
     <div class="btnrow"><button class="btn soft" data-action="fund" data-k="add">${t('sav_add')}</button><button class="btn soft" data-action="fund" data-k="use">${t('sav_use')}</button></div></section>
   <section class="card"><span class="card-art">${art('receipt')}</span><div class="eyebrow">${t('eb_yearly')}</div><h2>${t('yearly_h')}</h2><p class="body" style="margin-bottom:8px">${S.yearly.length?t('yearly_sub',{monthly:money(ym)}):t('yearly_empty')}</p>
-    ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>`<button class="row-btn" data-action="yearly" data-id="${y.id}"><div class="name">${y.name}<small>${monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${money(y.amount/12)} ${t('per_mo_short')}</small></div><span class="chev">›</span></button>`).join('')}
+    ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>`<button class="row-btn" data-action="yearly" data-id="${y.id}"><div class="name">${esc(y.name)}<small>${monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${money(y.amount/12)} ${t('per_mo_short')}</small></div><span class="chev">›</span></button>`).join('')}
     <button class="add" data-action="yearly" data-id="">+ ${t('add_yearly')}</button></section>
   <section class="card"><span class="card-art">${art('wings')}</span><div class="eyebrow">${t('agui_h')}</div><h2>${t('agui_t')}</h2><p class="body">${t('agui_sub')}</p>
     <label for="agui">${t('agui_amount')}</label><input inputmode="numeric" id="agui" value="${ag||''}">${agi?`<p class="body" style="margin-top:14px">${agi}</p>`:''}</section>`;
@@ -1144,7 +1144,7 @@ function vProgress(){
     ${next?`<p class="body" style="margin-top:10px"><strong>${t('jar_l',{name:t('ms_'+next)})}</strong><br>${t('jar_sub',{have:hrs(have),need:hrs(need)})}</p>`:''}</section>
   <section class="card"><span class="card-art">${art('lamp')}</span><div class="eyebrow">${t('eb_way')}</div><div class="bar"><i data-w="${pct.toFixed(1)}%" style="width:0"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="runway" style="margin-top:12px"><span>${t('active_weeks')}</span><strong>${activeWeeks()}</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${S.payments.length}</strong></div><p class="hint">${t('prog_sub')}</p></section>
   ${achievementsHTML()}
-  <section class="card"><h2>${t('history')}</h2>${S.payments.length?`<button class="btn soft small" style="margin-bottom:12px" data-action="undo-pay">${t('undo_pay')}</button>`:''}${S.payments.length?S.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const d=S.debts.find(x=>x.id===p.debt);const pr=principalOf(p);return `<div class="row-btn"><div class="name">${d?d.name:(p.name||'—')}<small>${p.date}</small></div><div class="amt">${money(p.total)}<small>${hrs(pr/hourly())} h</small></div></div>`;}).join(''):`<p class="body">${t('history_empty')}</p>`}</section>`;
+  <section class="card"><h2>${t('history')}</h2>${S.payments.length?`<button class="btn soft small" style="margin-bottom:12px" data-action="undo-pay">${t('undo_pay')}</button>`:''}${S.payments.length?S.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const d=S.debts.find(x=>x.id===p.debt);const pr=principalOf(p);return `<div class="row-btn"><div class="name">${esc(d?d.name:(p.name||'—'))}<small>${p.date}</small></div><div class="amt">${money(p.total)}<small>${hrs(pr/hourly())} h</small></div></div>`;}).join(''):`<p class="body">${t('history_empty')}</p>`}</section>`;
 }
 
 
@@ -1184,17 +1184,17 @@ function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=new Dat
   ${debtType(d)==='loan'?`<div class="two">${field('pInt',t('f_interest'),0)}${field('pIns',t('f_ins'),d.ins||0)}</div>`:field('pInt',t('f_interest'),0)}<p class="hint" style="margin-top:6px">${t('pay_hint')}</p>
   <div><label for="pDate">${t('f_date')}</label><input id="pDate" type="date" value="${today}" max="${today}"></div>
   <div class="result" id="pPrev"></div><div class="btnrow"><button class="btn wide" data-action="pay-confirm" data-id="${id}">${t('confirm_pay')}</button></div>`);
-  const upd=()=>{const tot=num('pTotal'),i=num('pInt'),ins=$('pIns')?num('pIns'):0,pr=tot-i-ins;$('pPrev').innerHTML=pr<0?`<span class=warn>${t('pay_bad')}</span>`:t('pay_preview',{principal:money(pr),name:d.name,hours:hrs(pr/hourly())});};
+  const upd=()=>{const tot=num('pTotal'),i=num('pInt'),ins=$('pIns')?num('pIns'):0,pr=tot-i-ins;$('pPrev').innerHTML=pr<0?`<span class=warn>${t('pay_bad')}</span>`:t('pay_preview',{principal:money(pr),name:esc(d.name),hours:hrs(pr/hourly())});};
   ['pTotal','pInt','pIns'].forEach(k=>{if($(k))$(k).addEventListener('input',upd);});upd();}
 function payConfirm(id){const tot=num('pTotal'),i=num('pInt'),ins=$('pIns')?num('pIns'):0,pr=tot-i-ins;if(pr<0||tot<=0)return;const d=S.debts.find(x=>x.id===id);
   S.payments.push({id:uid(),debt:id,date:$('pDate').value,total:tot,interest:i,ins});d.balance=Math.max(0,d.balance-pr);save();closeSheet();justPaid=true;setTimeout(()=>{transition(render);toast(t('pay_toast',{hours:hrs(pr/hourly())}));},260);}
 
 function shExtra(){if(!S.debts.length)return;const tg=targetDebt()||S.debts[0],today=new Date().toISOString().slice(0,10);
   openSheet(`<span class="card-art">${art('wings')}</span><h3>${t('sh_extra_h')}</h3><p class="hint">${t('sh_extra_sub')}</p>${field('xAmt',t('f_amount'),'')}
-  <div><label for="xDebt">${t('f_extra_to')}</label><select id="xDebt">${S.debts.filter(d=>d.balance>0).map(d=>`<option value="${d.id}" ${d.id===tg.id?'selected':''}>${d.name}</option>`).join('')}</select></div><p class="hint">${t('extra_tip',{name:tg.name})}</p>
+  <div><label for="xDebt">${t('f_extra_to')}</label><select id="xDebt">${S.debts.filter(d=>d.balance>0).map(d=>`<option value="${d.id}" ${d.id===tg.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div><p class="hint">${t('extra_tip',{name:esc(tg.name)})}</p>
   <div><label for="xDate">${t('f_date')}</label><input id="xDate" type="date" value="${today}" max="${today}"></div>
   <div class="result" id="xPrev"></div><div class="btnrow"><button class="btn wide" data-action="extra-confirm">${t('confirm_extra')}</button></div>`);
-  const upd=()=>{const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);$('xPrev').innerHTML=v>0&&d?t('pay_preview',{principal:money(Math.min(v,d.balance)),name:d.name,hours:hrs(Math.min(v,d.balance)/hourly())}):'';};
+  const upd=()=>{const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);$('xPrev').innerHTML=v>0&&d?t('pay_preview',{principal:money(Math.min(v,d.balance)),name:esc(d.name),hours:hrs(Math.min(v,d.balance)/hourly())}):'';};
   $('xAmt').addEventListener('input',upd);$('xDebt').addEventListener('change',upd);upd();}
 function extraConfirm(){const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);if(!(v>0)||!d)return;const pr=Math.min(v,d.balance);
   S.payments.push({id:uid(),debt:d.id,date:$('xDate').value,total:pr,interest:0,ins:0,extra:true});d.balance=Math.max(0,d.balance-pr);rollNext=true;save();closeSheet();setTimeout(()=>{transition(render);toast(t('pay_toast',{hours:hrs(pr/hourly())}));},260);}
@@ -1211,7 +1211,7 @@ function stepsList(){const L=[],mp=monthPayments(),pend=mp.filter(x=>!x.paid),mi
   if(pend.length)L.push({k:'pay',t:t('this_month'),b:t('ns_pay_b',{n:pend.length,amount:money(pend.reduce((s,x)=>s+x.amount,0))}),a:'data-action="tab" data-tab="today" data-scroll="payList"'});
   if(!(S.essentials>0))L.push({k:'ess',t:t('st_ess_t'),b:t('st_ess_b'),a:'data-action="settings"'});
   if(!(S.fund.balance>0)&&!(S.fund.monthly>0))L.push({k:'fund',t:t('st_fund_t'),b:t('st_fund_b'),a:'data-action="fund" data-k="add"'});
-  const unk=S.debts.find(d=>d.aprUnknown);if(unk)L.push({k:'rate',t:t('st_rate_t'),b:t('st_rate_b',{name:unk.name,rate:unk.apr}),a:`data-action="edit" data-id="${unk.id}"`});
+  const unk=S.debts.find(d=>d.aprUnknown);if(unk)L.push({k:'rate',t:t('st_rate_t'),b:t('st_rate_b',{name:esc(unk.name),rate:unk.apr}),a:`data-action="edit" data-id="${unk.id}"`});
   if(!S.yearly.length&&!dm.yearly)L.push({k:'yearly',t:t('st_year_t'),b:t('st_year_b'),a:'data-action="yearly" data-id=""',no:true});
   if((mo===10||(mo===11&&now.getDate()<=20))&&!(S.aguinaldo>0))L.push({k:'agui',t:t('st_agui_t'),b:t('st_agui_b'),a:'data-action="tab" data-tab="savings" data-scroll="agui"'});
   return L;}
@@ -1243,14 +1243,14 @@ function wizBudgetPreview(){const v=num('wBudget'),m=wizMins(),mi=wiz.debts.redu
 function wizFundPreview(){const f=num('wFund');let x='';if(S.essentials>0){const free=S.salary-S.essentials-wiz.budget-f-yearlyMonthly();x=free>=0?t('wz3_free',{free:money(free)}):`<span class=warn>${t('wz3_gap',{gap:money(-free)})}</span>`;}else x=t('wz3_no_ess');$('wFundR').innerHTML=x;}
 function wizOption(m,R,rec){const f=wiz.debts[rank(wiz.debts.map(d=>({...d})),m)[0]];const T=m==='snowball'?['wz_snow_t','wz_snow_sub']:['wz_aval_t','wz_aval_sub'];
   return `<div class="wz-opt ${rec?'rec':''}">${rec?`<span class="wz-badge">${t('wz_rec_badge')}</span>`:''}<div class="wz-opt-t">${t(T[0])}</div><div class="hint" style="margin-top:2px">${t(T[1])}</div>
-  <p class="body">${t('wz_first',{name:f.name,m:monthsLabel(R.payoff[f.id])})}</p><p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p><p class="body">${t('wz_int',{amount:money(R.interest),hours:hh(R.interest)})}</p>
+  <p class="body">${t('wz_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p><p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p><p class="body">${t('wz_int',{amount:money(R.interest),hours:hh(R.interest)})}</p>
   <button class="btn ${rec?'':'soft'} wide" data-action="wiz-choose" data-m="${m}">${t('wz_choose')}</button></div>`;}
 function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode');$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view'),st=wiz.step;
   const back=`<button class="onb-back" data-action="wiz-back">‹ ${t('ob_back')}</button>`;let x='';
   if(st===0){x=`<section class="onb wiz" data-dir="${wizDir}"><div class="onb-art">${art('cards')}</div><div class="eyebrow">${t('wz0_eb')}</div><h1>${t('wz0_h')}</h1><p class="lead">${t('wz0_b')}</p><p class="body">${t('wz0_need')}</p><p class="hint">${t('wz0_safe')}</p>
     <button class="btn wide" data-action="wiz-next">${t('wz_start')}</button><button class="btn soft wide onb-2nd" data-action="wiz-exit">${t('wz_later')}</button></section>`;}
   else if(st===1){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz1_eb')}</div><h1 class="onb-q">${t('wz1_h',{n:wiz.debts.length+1})}</h1><p class="lead">${t('wz1_sub')}</p>
-    ${wiz.debts.length?`<div class="wz-list"><div class="hint" style="margin-top:0">${t('wz_list_h')}</div>${wiz.debts.map((d,i)=>`<div class="wz-item"><span>${d.name} · ${money(d.balance)}</span><button class="wz-rm" data-action="wiz-rm" data-i="${i}">${t('wz_remove')}</button></div>`).join('')}</div>`:''}
+    ${wiz.debts.length?`<div class="wz-list"><div class="hint" style="margin-top:0">${t('wz_list_h')}</div>${wiz.debts.map((d,i)=>`<div class="wz-item"><span>${esc(d.name)} · ${money(d.balance)}</span><button class="wz-rm" data-action="wiz-rm" data-i="${i}">${t('wz_remove')}</button></div>`).join('')}</div>`:''}
     <div><label>${t('f_type')}</label><div class="seg" id="wType"><button class="on" data-action="wiz-type" data-v="card">${t('type_card')}</button><button data-action="wiz-type" data-v="loan">${t('type_loan')}</button></div><p class="hint">${t('wz_type_h')}</p></div>
     <div><label for="wName">${t('f_name')}</label><input id="wName" placeholder="${t('name_ph')}" autocomplete="off"></div>
     <div><label for="wBal">${t('wz_bal_l')}</label><input id="wBal" inputmode="decimal" autocomplete="off"><p class="hint">${t('wz_bal_h')}</p></div>
@@ -1270,10 +1270,10 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       ${recA?wizOption('avalanche',A,true)+wizOption('snowball',Sn,false):wizOption('snowball',Sn,true)+wizOption('avalanche',A,false)}</section>`;}}
   else{const R=simulate(wiz.debts,wiz.budget,wiz.method),mins=wizMins(),extra=Math.max(0,wiz.budget-mins),o=rank(wiz.debts.map(d=>({...d})),wiz.method),tg=wiz.debts[o[0]];
     if(!R.ok||!tg)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1><div class="result"><span class=warn>${t('wz_plan_bad')}</span></div></section>`;
-    else{const rows=wiz.debts.slice().sort((a,b)=>a.due-b.due).map(d=>{const isT=d.id===tg.id,amt=Math.min(d.min+(isT?extra:0),d.balance+(d.ins||0));return `<div class="wz-row"><span>${d.name}<small class="hint" style="display:block;margin:0">${t(isT&&extra>0?'wz5_min_extra':'wz5_min')}</small></span><strong>${money(amt)}</strong></div>`;}).join('');
+    else{const rows=wiz.debts.slice().sort((a,b)=>a.due-b.due).map(d=>{const isT=d.id===tg.id,amt=Math.min(d.min+(isT?extra:0),d.balance+(d.ins||0));return `<div class="wz-row"><span>${esc(d.name)}<small class="hint" style="display:block;margin:0">${t(isT&&extra>0?'wz5_min_extra':'wz5_min')}</small></span><strong>${money(amt)}</strong></div>`;}).join('');
       x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>
       <p class="body">${t('wz5_month',{budget:money(wiz.budget)})}</p><div class="wz-rows">${rows}</div>
-      <p class="body">${wiz.debts.length>1?t('wz5_first',{name:tg.name,m:monthsLabel(R.payoff[tg.id]),min:money(tg.min)}):t('wz5_one',{name:tg.name,m:monthsLabel(R.payoff[tg.id])})}</p>
+      <p class="body">${wiz.debts.length>1?t('wz5_first',{name:esc(tg.name),m:monthsLabel(R.payoff[tg.id]),min:money(tg.min)}):t('wz5_one',{name:esc(tg.name),m:monthsLabel(R.payoff[tg.id])})}</p>
       ${wiz.debts.length>1?`<p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
   v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
@@ -1363,7 +1363,7 @@ function slotRoll(el,target){if(!el)return;const s=hrs(target);if(matchMedia('(p
     requestAnimationFrame(()=>requestAnimationFrame(()=>{strip.style.transition=`transform ${dur}ms cubic-bezier(.15,.85,.25,1)`;strip.style.transform=`translateY(-${(10+d)*1.15}em)`;}));});}
 function shDebt(id){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'card',balance:'',apr:'',min:'',due:1,ins:0};const ty=debtType(d);
   openSheet(`<h3>${d.id?t('sh_debt_h'):t('sh_debt_new')}</h3>
-  <div><label for="dName">${t('f_name')}</label><input id="dName" value="${d.name}" placeholder="${t('name_ph')}"></div>
+  <div><label for="dName">${t('f_name')}</label><input id="dName" value="${esc(d.name)}" placeholder="${t('name_ph')}"></div>
   <div><label>${t('f_type')}</label><div class="seg" id="dType"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
   <div class="two">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
   <div class="two">${field('dMin',t('f_min'),d.min)}${field('dDue',t('f_due'),d.due,'inputmode="numeric"')}</div>
@@ -1383,7 +1383,7 @@ function shWhatIf(k='extra'){const tg=targetDebt();
   ${k==='extra'?field('wAmt',t('wi_extra_amt'),300000):k==='raise'?field('wAmt',t('wi_raise_pct'),10):k==='surprise'?field('wAmt',t('wi_surprise_amt'),450000):''}
   <div class="result" id="wRes"></div>`);
   const run=()=>{const P=plan();let out='';const v=k==='job'?0:num('wAmt');
-    if(k==='extra'){const R=simulate(S.debts,S.budget,S.method,{oneTime:v});const dm=P.months-R.months,di=P.interest-R.interest;out=dm>0?t('wi_extra_r',{name:tg?tg.name:'—',months:dm,interest:money(di),hours:hrs(di/hourly())}):t('wi_extra_none',{name:tg?tg.name:'—'});}
+    if(k==='extra'){const R=simulate(S.debts,S.budget,S.method,{oneTime:v});const dm=P.months-R.months,di=P.interest-R.interest;out=dm>0?t('wi_extra_r',{name:tg?esc(tg.name):'—',months:dm,interest:money(di),hours:hrs(di/hourly())}):t('wi_extra_none',{name:tg?esc(tg.name):'—'});}
     else if(k==='raise'){const amt=S.salary*v/100,half=amt/2;const R=simulate(S.debts,S.budget+half,S.method);out=t('wi_raise_r',{pct:v,amount:money(amt),half:money(half),months:Math.max(0,P.months-R.months)});}
     else if(k==='surprise'){const f=S.fund.balance;if(f>=v)out=t('wi_surprise_cover',{left:money(f-v),months:monthsText((f-v)/S.essentials)});else{const rest=v-f;const R=simulate(S.debts,S.budget,S.method,{oneTime:-rest});out=t('wi_surprise_part',{cover:money(f),rest:money(rest),months:Math.max(1,R.months-P.months)});}}
     else{const need=S.essentials+mins();out=S.fund.balance>0?t('wi_job_r',{months:monthsText(S.fund.balance/need)}):t('wi_job_zero');}
@@ -1392,7 +1392,7 @@ function shWhatIf(k='extra'){const tg=targetDebt();
 
 function shFund(k){openSheet(`<h3>${k==='add'?t('sh_fund_add'):t('sh_fund_use')}</h3>${k==='use'?`<p class="hint">${t('sh_fund_use_sub')}</p>`:''}${field('fAmt',t('f_amount'),'')}<div class="btnrow"><button class="btn wide" data-action="fund-save" data-k="${k}">${t('save')}</button></div>`);}
 function shYearly(id){const y=S.yearly.find(x=>x.id===id)||{id:'',name:'',amount:'',month:12};
-  openSheet(`<h3>${t('sh_yearly_h')}</h3><div><label for="yName">${t('f_name')}</label><input id="yName" value="${y.name}"></div>
+  openSheet(`<h3>${t('sh_yearly_h')}</h3><div><label for="yName">${t('f_name')}</label><input id="yName" value="${esc(y.name)}"></div>
   <div class="two">${field('yAmt',t('f_amount'),y.amount)}<div><label for="yMon">${t('f_month')}</label><select id="yMon">${t('month_names').split(',').map((m,i)=>`<option value="${i+1}" ${i+1===y.month?'selected':''}>${m}</option>`).join('')}</select></div></div>
   <div class="btnrow"><button class="btn wide" data-action="yearly-save" data-id="${y.id}">${t('save')}</button></div>${y.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="yearly-remove" data-id="${y.id}">${t('remove')}</button></div>`:''}`);}
 
