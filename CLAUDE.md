@@ -47,20 +47,22 @@ python onbtest.py        # bienvenida y onboarding
 python wiztest.py        # Armá tu plan de punta a punta, a 390/360/320
 python v710.py           # hojas y formularios: desbordes y alineación
 python achtest.py        # logros, stickers y carretes
-python mathcheck.py      # motor contra reimplementación independiente (240 escenarios)
+python mathcheck.py      # motor contra reimplementación independiente (240 + 320 escenarios; usa assert)
 python stktest.py        # stickers de Astra: script de integración y uso en la app (usa assert)
 python nametest.py       # tu nombre: onboarding, saludo, Ajustes, borrar todo (usa assert)
 python hoytest.py        # Hoy, logo, carrete, chanchito, gastos básicos, edición en Armá tu plan, recorrido (usa assert)
+python v725test.py       # la matemática cuadra en todas las pantallas, historial, ahorro, álbum, tarrito (usa assert, reloj fijo)
 ```
 Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
 Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
 
-## Estado (2026-09-27, v7.24)
-Bienvenida con la casa tica, «¿Cómo te gustaría que te llame?» opcional (Hoy se titula «Hola, {nombre}»; el logo lleva a Hoy) y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan (con edición de deudas ya anotadas); recorrido de 3 pasos que sale solo una vez al entrar; próximos pasos dinámicos; hoja corta de gastos básicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (8 de Astra integrados, 01–08; el resto de código hasta que lleguen; cada sticker puede tener forma distinta, decisión de Wilmer); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
+## Estado (2026-09-27, v7.25)
+Bienvenida con la casa tica, «¿Cómo te gustaría que te llame?» opcional (Hoy se titula «Hola, {nombre}»; el logo lleva a Hoy) y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan (con edición de deudas ya anotadas); recorrido de 3 pasos que sale solo una vez al entrar; próximos pasos dinámicos; hoja corta de gastos básicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (8 de Astra integrados, 01–08; el resto de código hasta que lleguen; cada sticker puede tener forma distinta, decisión de Wilmer); álbum con cajitas «homecoming No. NN» y sticker de cerca (copias de 960 px en `app/stk/`); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación. v7.25: revisión de la matemática (spec 6e5): la lista del mes sale del motor y suma el pago mensual, horas que cuadran en todas las pantallas, historial de pagos por deuda, entradas y salidas del ahorro con marcas de 1, 2 y 3 meses, «Cuánto va a cada deuda» en Tu plan.
 
 ## Pendientes
 - **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`. La app ya está lista (spec 6i): `python herramientas/integrar_stickers.py` revisa e integra; después subir el caché y correr las pruebas. La ortografía del texto de cada sticker se revisa mirándolo: el script no la verifica. Idioma (decidido 2026-09-27): primero los 26 en español; después un segundo set en inglés.
-- **Peso:** `index.html` ~2.9 MB por el arte a resolución completa (primera apertura ~4.8 s en 4G). Opción medida: reducir a 480×360 sin cambiar dibujos. Decide Wilmer.
+- **Decisiones de Wilmer (spec 6e5 D y 6e6):** gastos del año con sobre y cuotas; intereses estimados en «Ya pagué»; mostrar o no la fecha de fin; horas con el salario de cada pago; aguinaldo; «La siguiente meta son 6»; pólizas en la comparación de órdenes; «setiembre» o «septiembre». También aprobar los textos nuevos de 6e5 C.
+- **Peso:** `index.html` ~3.1 MB por el arte a resolución completa (primera apertura ~4.8 s en 4G). Opción medida: reducir a 480×360 sin cambiar dibujos. Decide Wilmer.
 - **Tasa «No la sé»:** tope legal BCCR 36,48 % colones / 30,11 % dólares (julio–diciembre 2026). **Actualizar en enero 2027.** Ojo: microcréditos pueden llegar a 51,51 %.
 - **Confirmar en iPhone:** la fila «Ya de vuelta en casa» alineada (en Chromium ya medía 0 px antes del arreglo) y el recorrido al entrar.
 - Revisar los 6 consejos con ojo tico; probar todo en iPhone real.
