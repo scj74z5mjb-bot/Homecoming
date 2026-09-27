@@ -134,6 +134,69 @@ Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguien
 - **Arreglos del recorrido:** mientras está abierto, los avisos (por ejemplo «Logro nuevo») salen arriba y no tapan el texto; la tarjeta resaltada queda completa, con margen bajo el encabezado.
 - Por qué estaba «a pedido»: la sección 1 dejó el tour de 9 pasos de v6 fuera de v7 y lo reemplazó por 3 pasos a pedido. En el repositorio no hay una investigación que respalde quitar la explicación automática; fue parte de la consolidación de v7.
 
+## 6e5. Revisión de la matemática y pedidos del 2026-09-27 (v7.25)
+
+Wilmer pidió revisar que toda la matemática funcione y cuadre. Una auditoría con cálculos independientes encontró 46 problemas (30 distintos); cada uno lo confirmó un segundo revisor. Esta sección dice qué se arregla ya, qué textos son nuevos y qué queda para decisión de Wilmer.
+
+### A. Pedidos de Wilmer que se construyen ahora
+
+- **1. Tarrito de noche:** de noche los anteojos se aclaraban a crema y parecían monedas. Ahora los lentes quedan oscuros (tinta), como de día, con un borde crema fino para que se lean sobre el fondo oscuro. Es conversión a noche, no se dibuja nada. De día no cambia.
+- **2. Historial de pagos de cada deuda:** tocar un pago en «Historial de pagos» (Progreso), una deuda en «Pagos de este mes» (Hoy) o «Ver sus pagos» en la hoja de la deuda abre una hoja con todos los pagos de esa deuda: fecha, total, cuánto bajó la deuda, intereses (y pólizas), horas y si fue pago extra; arriba los totales, que son la suma exacta de las filas. El pago tocado queda marcado. Solo para ver; «Deshacer el último pago» sigue en Progreso. Los pagos de una deuda que se quitó conservan su nombre.
+- **4. Ahorro de emergencia:** la barra lleva marcas en 1 y 2 meses y el final dice «3 meses»; cada marca alcanzada se pone verde. «Agregué» y «Usé» quedan anotados con la fecha de hoy en «Entradas y salidas» (una hoja que se abre desde la tarjeta). Lo que ya había antes de este cambio aparece como «Lo que ya tenías». El saldo sigue siendo el mismo número guardado. «Usé» no deja usar más de lo que hay.
+- **5. Deudas:** cambiar el orden de ataque (y cualquier cambio que no cambia de pantalla: guardar una hoja, deshacer, tema, idioma) ya no sube la página. En «Tu plan», debajo del orden de ataque, «Cuánto va a cada deuda» dice cuánto pagar a cada deuda este mes; suma exacto el pago del mes y es la misma lista de «Pagos de este mes» en Hoy.
+- **6. Álbum de stickers:** cada cajita vacía muestra «homecoming» y «No. 01…26», como un álbum; las sorpresas también llevan su número (el nombre sigue oculto). Tocar un sticker ganado lo abre de cerca con su nombre, grupo y número. Los de Astra se ven en alta resolución: una copia de 960 px por sticker en `app/stk/stk-NN.webp`, que se descarga solo al tocarlo (la primera apertura no pesa más). El script de integración escribe las dos versiones.
+
+### B. Arreglos de matemática (el código no cumplía el spec)
+
+- **Pagos del mes = pago mensual (invariante 1):** la lista de Hoy, la de «Tu plan» y el resultado de Armá tu plan salen del mismo cálculo que el plan: el mes 1 del motor aplicado a los saldos al inicio del mes (saldo de hoy + lo que bajaron los pagos de este mes). Cuando una deuda queda en cero, lo que se le pagaba pasa a la siguiente en el mismo mes. Montos en colones enteros; la suma es exacta. Una deuda en cero que no tuvo pago este mes no aparece. Una fila ya pagada muestra lo que se pagó de verdad, y «Este mes ya pagaste» suma lo pagado de verdad.
+- **Mínimos y extra:** solo cuentan las deudas con saldo. La deuda que recibe el extra (la de «Primero…», la de Hoy y la que sugiere «Me cayó plata extra») es la que el motor ataca este mes.
+- **Pago menor que los mínimos:** el plan no se simula (§3). Deudas muestra solo la frase del faltante; no hay orden, comparación ni lista por deuda; «¿Y si…?» dice que primero hay que cubrir los mínimos. Hoy lista los mínimos (lo que cobra cada banco); es la única excepción al invariante 1.
+- **Pago que no cubre intereses:** el aviso compara el pago con intereses **más pólizas** del mes, porque la póliza también sale del pago (un préstamo con póliza podía crecer sin aviso).
+- **Gasto sorpresa mayor que un mes de pago:** lo que el ahorro no cubre se descuenta del pago del primer mes y, si no alcanza, de los meses siguientes, hasta cubrirlo. Antes se perdía (con póliza) o caía en otra deuda (sin póliza).
+- **«¿Y si…?» sin plan posible o sin gastos básicos:** ya no escribe «Infinity» ni «NaN». Si el plan no termina, lo dice. Si faltan los gastos básicos, pide agregarlos. Si el gasto sorpresa no mueve el mes final, lo dice en vez de «1 mes más».
+- **Textos del plan:** «libera {monto}» y «su pago de {monto} se suma» usan el pago completo de esa deuda (mínimo + extra), que es lo que pasa a la siguiente. «Primera en caer» es la deuda que llega a cero primero. «Los dos caminos dan lo mismo: la más chiquita también es la más cara» solo sale cuando es cierto; si la más chiquita sale más barata, se dice. La regla de recomendar la avalancha (40 horas) usa las mismas horas redondeadas que se muestran.
+- **Fechas en hora de Costa Rica:** la fecha de un pago y «este mes» usan la fecha del teléfono, no la hora UTC (antes, después de las 6 p. m. el pago quedaba con la fecha de mañana).
+- **Pago mayor que el saldo:** lo que baja la deuda no puede ser más que el saldo; el resto se cuenta como intereses. Así las horas no se inflan y «Deshacer» deja el saldo exacto como estaba.
+- **Horas que cuadran:** las horas en casa se muestran sin redondear hacia arriba (nunca se muestra un logro antes de ganarlo, §9). Las horas de cada pago en los historiales se reparten en orden de fecha para que sumen exacto el total que muestran Hoy, Progreso y el tarrito.
+- **Stickers ganados se quedan:** un logro ganado (en `S.earned`) no se pierde aunque cambie el salario (§6h).
+- **Tarrito que celebra:** al alcanzar un logro de horas, la próxima vez que se abre Progreso el tarrito se llena, saltan las monedas y sale «¡Se llenó!» (§6b; se había perdido en v7.7).
+- **Deshacer el último pago:** deshace el último que se anotó, no el de fecha más reciente.
+- **Montos con punto:** «60.000» o «1.450.000» se leen como miles (₡60,000 y ₡1,450,000); un punto seguido de 1 o 2 cifras sigue siendo decimal (tasas como 36.48).
+- **Salario en 0 en Ajustes:** no se acepta; queda el anterior.
+- **Ahorro:** meses de ahorro con un decimal hacia abajo en toda la app (2.25 → 2.2), igual que la barra y los logros; el mes de la meta es correcto también los días 29 a 31; con gastos básicos en 0, la tarjeta pide agregarlos en vez de mostrar una meta de ₡0.
+- **Gastos del año:** el total «Apartá ₡X al mes» es la suma exacta de las filas.
+- **Próximos pasos:** «Armá tu plan» aparece si no hay deudas; «Tu pago no cubre los intereses» también con pago en 0.
+
+### C. Textos nuevos (propuestos; se pueden cambiar)
+
+- «Con tu pago de ahora el plan no termina. Primero hay que subir el pago.» (¿Y si…? sin plan)
+- «Primero hay que cubrir los mínimos: faltan {gap}.» (¿Y si…? con pago bajo los mínimos)
+- «Tu ahorro cubre {cover}. Los otros {rest} salen del pago a deudas, pero no cambia el mes en que terminás.» (sorpresa sin cambio)
+- «Con «la más chiquita primero» pagarías {diff} menos de intereses en total ({hours} horas).»
+- «No podés usar más de lo que tenés ahorrado ({fund}).»
+- Hojas nuevas: historial de pagos, entradas y salidas, «Cuánto va a cada deuda», álbum y sticker de cerca (textos en el diccionario, ES y EN).
+
+### D. Para decisión de Wilmer (no se toca todavía)
+
+- **Gastos del año (pedido 3):** propuesta en la sección 6e6.
+- **«Ya pagué» con intereses en 0:** hoy el campo de intereses arranca en 0; si la persona no lo cambia, todo el pago cuenta como capital (en el Carro, casi el doble). Propuesta: arrancar con el interés estimado del mes (saldo × tasa ÷ 1200) y decir «estimado, corregilo con tu comprobante».
+- **Fecha de fin:** §3 dice que no se muestra la fecha de libertad; Armá tu plan (§6g) muestra «Terminás todo en 41 meses (enero de 2030)». Además, después de «Ya pagué» esas fechas pueden salir un mes antes. Hay que decidir si se muestra la fecha.
+- **Horas y salario:** las horas se calculan con el salario de hoy (§2); si sube el salario, las horas ya ganadas bajan y el tarrito retrocede (los stickers ya no se pierden, ver B). ¿Se guarda el valor de la hora de cada pago?
+- **Aguinaldo:** el reparto (la mitad al ahorro, 70 % del resto a la deuda) no está en el spec y no aparta primero lo de diciembre (marchamo, regalos).
+- **«La siguiente meta son 6»:** el texto la anuncia pero nada la sigue.
+- **Comparación de órdenes:** compara solo intereses; las pólizas de un préstamo que se paga antes también ahorran plata.
+- **«setiembre» o «septiembre»:** en Costa Rica se usa más «setiembre».
+
+## 6e6. Propuesta: gastos del año con sobre y cuotas (pedido 3, pendiente de aprobación)
+
+Recomendada: un «sobre» por gasto.
+- Cada gasto guarda lo que se va apartando (fecha y monto). No se guardan totales.
+- La cuota del mes = lo que falta ÷ los meses que quedan hasta el mes del cobro (contando este). Si se atrasa, la cuota sube; si se adelanta, baja. Pasado el mes del cobro, empieza de nuevo.
+- La fila dice «diciembre · faltan 3 cuotas» y «₡52,500 al mes»; al tocarla, una hoja con lo apartado, lo que falta y el historial, y un botón «Aparté».
+- El total de la tarjeta pasa a ser lo que toca apartar este mes, y «Hasta que te paguen» usa ese mismo número.
+- Riesgo: para quien empieza tarde (por ejemplo, el marchamo en setiembre sin nada apartado) la cuota es alta y «Hasta que te paguen» baja. Es lo honesto, pero hay que decirlo con cuidado.
+Alternativas: (B) dejar monto ÷ 12 y solo decir «faltan N meses»; (C) suponer que se aparta sin anotarlo.
+
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
 - «Tus próximos pasos» es una lista de cosas por hacer, no un resumen. Cada paso tiene una condición para aparecer y otra para irse, medidas con datos que la app ya guarda. Se muestran máximo 3, en este orden: 1) Tu pago no cubre los intereses (pago ≤ intereses del mes); 2) Armá tu plan (no hay deudas, o solo existe la deuda única del onboarding, o el plan no se armó); 3) Pagos de este mes (hay pendientes; vuelve cada mes); 4) Tus gastos básicos (en 0); 5) Empezá tu ahorro de emergencia (saldo y aporte en 0); 6) Revisá una tasa (alguna deuda usa la tasa máxima porque el usuario marcó «No la sé»); 7) Gastos que vienen una vez al año (ninguno anotado; se puede cerrar con «No tengo»); 8) Tu aguinaldo (del 1 de noviembre al 20 de diciembre, sin monto).
