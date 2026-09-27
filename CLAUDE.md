@@ -1,0 +1,57 @@
+# Homecoming — instrucciones para Claude
+
+Leé este archivo completo antes de tocar nada. Después leé `docs/HOMECOMING-v7-SPEC.md`: es la fuente de verdad del producto.
+
+## Qué es
+App de finanzas personales (PWA) para Costa Rica. Muestra la deuda en horas de vida (deuda ÷ (salario ÷ 173)), arma un plan para pagarla (bola de nieve o avalancha) y un ahorro de emergencia. Público: personas sin educación financiera. **La simpleza es el secreto del producto.** Todo vive en el teléfono del usuario (localStorage); no hay servidor ni cuentas.
+
+## Con quién trabajás
+Wilmer, dueño del producto. Escribile en español de Costa Rica con voseo, frases cortas, sin relleno. Quiere:
+- honestidad directa: decí cuando algo está mal, cuando no sabés, y cuando él se equivoca;
+- fuentes listadas y evaluadas cuando consultes algo externo;
+- al final de cada respuesta, una sección **«Cómo llegué aquí»**: qué supusiste, qué pesaste más, dónde tenés dudas, qué sesgos pudieron influir.
+Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cuadro antes de opinar.
+
+## Estructura
+- `app/` — lo que se publica. `index.html` es autocontenido (CSS, JS, textos ES/EN y arte en base64). `sw.js` es el service worker. `netlify.toml` publica `app/`.
+- `docs/` — spec y decisiones.
+- `arte/aprobadas/` — las 20 ilustraciones finales (resolución completa). `arte/referencias-stickers/` — referencias para Astra.
+- `pruebas/` — scripts Playwright (ver abajo).
+
+## Reglas que no se rompen
+1. **El spec se actualiza antes que el código.** Todo cambio visual o de comportamiento se propone y Wilmer lo aprueba.
+2. **Nunca borrar ni sobreescribir lo que funciona.** Cambios pequeños, un commit por cambio, mensaje claro en español.
+3. **Cada versión sube el caché** en `app/sw.js` (`homecoming-v7.N`), si no los teléfonos siguen mostrando la versión vieja.
+4. **Ediciones exactas:** al modificar `index.html`, el texto a reemplazar tiene que aparecer una sola vez; si no, parar y revisar.
+5. **Nada de expresiones regulares con lookbehind `(?<`** — rompen Safari viejo y tumban toda la app.
+6. **Toda frase visible va en el diccionario I18N en español y en inglés** (paridad 1:1; la prueba la verifica). Nada de frases armadas concatenando pedazos.
+7. **El código no dibuja ilustraciones.** El arte lo genera un modelo de imagen (ChatGPT/Astra) con prompt y referencias; el código solo integra, convierte a noche y verifica. Lo aprendimos en ocho rondas.
+8. **No copiar el contorno de las etiquetas de Chiquita** (marca registrada). Stickers: formas propias estilo Frutopia.
+9. **La matemática es lo más importante.** El motor `simulate` tiene que coincidir con `pruebas/mathcheck.py`.
+
+## Diseño (no cambiar sin aprobación)
+Paleta: tinta #252B3A, índigo #304DB5, celeste #DBE5F1, albaricoque #F2A97E, durazno #F8DCC8, papel #F6F1E7. Logo 01: la «h» con la puerta. Todo funciona en claro y oscuro. Formularios: filas de dos campos alineadas abajo, nada fuera de pantalla a 390, 360 y 320 px. Tocar el tema o recargar nunca saca al usuario de la bienvenida ni del armado del plan. Transiciones: pasos que se deslizan, fundido entre pestañas, números que ruedan en carretes (0,9–1,8 s), hojas que se cierran arrastrando.
+
+## Pruebas (correr después de cada cambio)
+```
+pip install playwright && python -m playwright install chromium
+cd pruebas
+python invariantes.py    # 8 invariantes, deshacer, confirmación, recorrido, paridad de idioma
+python journey.py        # recorrido real: tema en cada pantalla, recargar, borrar todo, recordatorios
+python onbtest.py        # bienvenida y onboarding
+python wiztest.py        # Armá tu plan de punta a punta, a 390/360/320
+python v710.py           # hojas y formularios: desbordes y alineación
+python achtest.py        # logros, stickers y carretes
+python mathcheck.py      # motor contra reimplementación independiente (240 escenarios)
+```
+Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. Todas deben pasar y sin errores de consola antes de proponer un commit.
+
+## Estado (2026-09-27, v7.16)
+Bienvenida con la casa tica y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers; tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
+
+## Pendientes
+- **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`). Al llegar: revisar ortografía, transparencia y lectura a 96 px; integrarlos en el mapa `WEBP` con clave `stk_<id>` y que `stickerFR` use la imagen si existe.
+- **Peso:** `index.html` ~2.9 MB por el arte a resolución completa (primera apertura ~4.8 s en 4G). Opción medida: reducir a 480×360 sin cambiar dibujos. Decide Wilmer.
+- **Tasa «No la sé»:** tope legal BCCR 36,48 % colones / 30,11 % dólares (julio–diciembre 2026). **Actualizar en enero 2027.** Ojo: microcréditos pueden llegar a 51,51 %.
+- Revisar los 6 consejos con ojo tico; probar todo en iPhone real.
+- Después de la beta, con investigación primero: check-in mensual y lectura de correos del banco.
