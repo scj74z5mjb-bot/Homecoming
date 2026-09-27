@@ -224,6 +224,9 @@ Pruebas v7.16 (caché `homecoming-v7.16`): `index.html` 2,856 KB; sintaxis ✓; 
 **Traspaso al repositorio (2026-09-27):** las pruebas del repo traían la URL de la app rota (resto de un `sed` al armar el primer zip) y no corrían; se reemplazaron por las versiones corregidas (ruta relativa, `CHROME` opcional). Corridas en el repo sobre v7.16: invariantes 1–6 y 8 ✓, idioma 439 = 439 ✓, motor = reimplementación (240 escenarios, 0 diferencias) ✓, onboarding, recorrido, Armá tu plan, formularios y logros ✓, cero errores de consola.
 Pendiente: la sección 2 (modelo de datos) no incluye campos que el código ya usa (`onboarded`, `earned`, tipo de deuda, marca de «No la sé», `extra` en pagos). Los carretes de números no tienen texto para lectores de pantalla (VoiceOver lee «0123456789…»); se arregla sin cambio visible, con aprobación.
 
+**v7.17 (2026-09-27):** sección 6i construida, sin cambio visible. Carpeta `arte/stickers/`, script `herramientas/integrar_stickers.py`, `stickerFR` usa `stk_<id>` si existe, caché `homecoming-v7.17`. `index.html` +336 bytes (2,857 KB).
+Pruebas v7.17 (en el repo, Chromium): invariantes 1–6 y 8 ✓; idioma 439 = 439 ✓; deshacer, confirmación y recorrido ✓; motor = reimplementación (240 escenarios, 0 diferencias) ✓; onboarding, recorrido con tema, Armá tu plan, formularios a 390/360/320 y logros (9 de 26, caída 3) ✓; `stktest.py` nueva: 6 archivos malos rechazados sin escribir nada, integrar dos veces no duplica, el arte existente y el resto del archivo quedan idénticos, orden del script = `ACH`, sin stickers todo sigue en código, con 4 stickers de prueba la imagen sale a 288 px con rotación, sombra y caída en claro y oscuro ✓; cero errores de consola. Pendiente: ver en iPhone real (vista previa de Netlify).
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".

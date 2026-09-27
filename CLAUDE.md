@@ -38,7 +38,7 @@ Logo 01: la «h» con la puerta. Todo funciona en claro y oscuro. Formularios: f
 
 ## Pruebas (correr después de cada cambio)
 ```
-pip install playwright && python -m playwright install chromium
+pip install playwright Pillow && python -m playwright install chromium
 cd pruebas
 python invariantes.py    # 8 invariantes, deshacer, confirmación, recorrido, paridad de idioma
 python journey.py        # recorrido real: tema en cada pantalla, recargar, borrar todo, recordatorios
@@ -47,15 +47,16 @@ python wiztest.py        # Armá tu plan de punta a punta, a 390/360/320
 python v710.py           # hojas y formularios: desbordes y alineación
 python achtest.py        # logros, stickers y carretes
 python mathcheck.py      # motor contra reimplementación independiente (240 escenarios)
+python stktest.py        # stickers de Astra: script de integración y uso en la app (usa assert)
 ```
 Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
 Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
 
-## Estado (2026-09-27, v7.16)
-Bienvenida con la casa tica y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers; tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
+## Estado (2026-09-27, v7.17)
+Bienvenida con la casa tica y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (de código hasta que lleguen los de Astra); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
 
 ## Pendientes
-- **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`). Al llegar: revisar ortografía, transparencia y lectura a 96 px; integrarlos en el mapa `WEBP` con clave `stk_<id>` y que `stickerFR` use la imagen si existe.
+- **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`. La app ya está lista (spec 6i): `python herramientas/integrar_stickers.py` revisa e integra; después subir el caché y correr las pruebas. La ortografía del texto de cada sticker se revisa mirándolo: el script no la verifica. Sin decidir: idioma del texto de los stickers (inglés, español para todos o sin palabras).
 - **Peso:** `index.html` ~2.9 MB por el arte a resolución completa (primera apertura ~4.8 s en 4G). Opción medida: reducir a 480×360 sin cambiar dibujos. Decide Wilmer.
 - **Tasa «No la sé»:** tope legal BCCR 36,48 % colones / 30,11 % dólares (julio–diciembre 2026). **Actualizar en enero 2027.** Ojo: microcréditos pueden llegar a 51,51 %.
 - Revisar los 6 consejos con ojo tico; probar todo en iPhone real.
