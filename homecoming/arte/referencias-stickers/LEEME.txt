@@ -1,9 +1,0 @@
-Referencias para Astra - stickers de logro Homecoming
-
-Adjuntá en el MISMO mensaje que el prompt:
-  1-frutopia-stickers/   -> la actitud del sticker (formas cortadas a mano, letra a mano, brillo real). Copiar la ENERGIA, no las frutas ni los colores.
-  2-homecoming-arte/     -> el lenguaje de ilustracion (linea de tinta, rellenos planos, paleta).
-  3-formas/              -> SOLO las seis formas (contornos). Ignorar el acabado plano de esa hoja.
-
-No adjuntar la imagen de Chiquita.
-Salida esperada: stk-01.png ... stk-26.png, 1024x1024, fondo transparente, un sticker por imagen.

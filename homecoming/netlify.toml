@@ -1,4 +1,0 @@
-# Netlify publica solo la carpeta app/. No hay paso de construcción.
-[build]
-  publish = "app"
-  command = ""
