@@ -254,6 +254,8 @@ Encontrado: los nombres de deudas se ponían en pantalla sin escapar. Resuelto e
 **v7.21 (2026-09-27):** pregunta «¿Cómo querés que te llamemos?» (pedido de Wilmer) y todo texto del usuario escapado antes de ir a pantalla (el pendiente de v7.20). Probado con una deuda y un gasto anual llamados `<u>BAC</u> & "Q"`: con el código de v7.20 la etiqueta se inyectaba y el campo de edición mostraba el nombre cortado; con v7.21 se ve el texto tal cual en las cuatro pestañas, el formulario y las hojas.
 Pruebas v7.21: las 9 ✓ (invariantes 1–6 y 8, idioma 446 = 446, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros, stickers, nombre y escape); cero errores de consola.
 
+**v7.22 (2026-09-27):** la pregunta pasa a «¿Cómo te gustaría que te llame?» y el campo de Ajustes a «Cómo te llamo» (decisión de Wilmer). Pruebas v7.22: las 9 ✓ (idioma 446 = 446, motor 240 escenarios sin diferencias); cero errores de consola.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
