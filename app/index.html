@@ -589,7 +589,7 @@ es:{
   plan_snow:"Primero {name}, la más chiquita. Queda en cero en unos <strong>{months} meses</strong> y libera <strong>{min}</strong> al mes para la siguiente.",
   plan_aval:"Primero {name}, la más cara ({apr}% anual). Es la que más intereses te cobra cada mes.",
   plan_order:"Orden de ataque",
-  plan_split_h:"Cuánto va a cada deuda este mes", plan_split_zero:"con esto queda en cero", plan_split_sum:"Suman {total}, tu pago del mes. Es la misma lista de «Pagos de este mes» en Hoy.", plan_split_last:"Con {total} terminás de pagar todo.",
+  plan_split_h:"Cuánto va a cada deuda este mes", plan_split_zero:"con esto queda en cero", plan_split_sum:"Suman {total}, tu pago del mes. Es la misma lista de «Pagos de este mes» en Hoy.", plan_split_last:"Con {total} terminás de pagar todo.", plan_split_left:"Suman {total}. Tus deudas ya tienen su pago de este mes; los otros {rest} de tu pago del mes podés anotarlos con «Me cayó plata extra».", plan_split_over:"Suman {total}: más que tu pago del mes ({budget}), porque ya pagaste de más en una deuda. Los mínimos que faltan se pagan igual.",
   order_snow:"La más chiquita primero", order_aval:"La más cara primero",
   cmp_aval_saves:"Con «la más cara primero» pagarías <strong>{diff}</strong> menos de intereses en total ({hours} horas). Con «la más chiquita» ves la primera deuda en cero antes.",
   cmp_same:"Con este plan los dos órdenes cuestan casi lo mismo. Elegí el que te motive.",
@@ -932,7 +932,7 @@ en:{
   plan_snow:"First {name}, the smallest. It reaches zero in about <strong>{months} months</strong> and frees <strong>{min}</strong> a month for the next one.",
   plan_aval:"First {name}, the most expensive ({apr}% a year). It charges you the most interest every month.",
   plan_order:"Attack order",
-  plan_split_h:"How much goes to each debt this month", plan_split_zero:"this pays it off", plan_split_sum:"They add up to {total}, your monthly payment. It is the same list as «This month's payments» on Today.", plan_split_last:"With {total} you finish paying everything.",
+  plan_split_h:"How much goes to each debt this month", plan_split_zero:"this pays it off", plan_split_sum:"They add up to {total}, your monthly payment. It is the same list as «This month's payments» on Today.", plan_split_last:"With {total} you finish paying everything.", plan_split_left:"They add up to {total}. Your debts already have this month's payment; you can log the other {rest} of your monthly payment with «Extra money came in».", plan_split_over:"They add up to {total}: more than your monthly payment ({budget}), because you already paid extra on one debt. The minimums still due have to be paid anyway.",
   order_snow:"Smallest first", order_aval:"Most expensive first",
   cmp_aval_saves:"With “most expensive first” you would pay <strong>{diff}</strong> less interest in total ({hours} hours). With “smallest first” you see the first debt hit zero sooner.",
   cmp_same:"With this plan both orders cost about the same. Pick the one that keeps you going.",
@@ -1164,10 +1164,12 @@ function vDebts(){
   const total=totalDebt(),h=hourly()>0?total/hourly():0,P=plan(),tg=targetDebt(),m=mins(),extra=S.budget-m;
   let budgetLine=extra>0?t('plan_budget',{budget:money(S.budget),extra:money(extra)}):extra===0?t('plan_budget_min',{budget:money(S.budget)}):t('plan_budget_short',{budget:money(S.budget),mins:money(m),gap:money(-extra)});
   const mi=monthCost(),under=S.debts.some(d=>d.balance>.005)&&S.budget<=mi;if(under)budgetLine=t('plan_under',{pay:money(S.budget),interest:money(mi)});
-  const tgRow=tg?monthPayments().find(x=>x.d.id===tg.id):null;
+  const tgFree=tg?Math.max(0,Math.round(S.budget-S.debts.reduce((a,d)=>a+(d!==tg&&d.balance>.005?d.min:0),0))):0; /* v7.25 · lo que el plan le da cada mes (mínimo + extra), no lo que se pagó este mes */
   /* v7.25 · cuánto va a cada deuda este mes (pedido 5): las mismas filas de Hoy */
-  const split=P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1?monthPayments():[],splitSum=split.reduce((a,x)=>a+x.amount,0);
-  let order='';if(tg&&P.ok&&extra>=0&&!under)order=S.method==='avalanche'?t('plan_aval',{name:esc(tg.name),apr:tg.apr}):t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgRow?tgRow.amount:tg.min)});
+  const split=P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1?monthPayments():[],splitSum=split.reduce((a,x)=>a+x.amount,0),B=Math.round(S.budget);
+  /* la frase de la suma dice la verdad: «terminás todo» solo si todas quedan en cero este mes; si no suma el pago del mes, dice por qué */
+  const splitAll=S.debts.every(d=>{if(d.balance<=.005)return true;const x=split.find(y=>y.d===d);return !!x&&!x.paid&&x.clears;}),splitKey=splitSum===B?'plan_split_sum':splitSum>B?'plan_split_over':splitAll?'plan_split_last':'plan_split_left';
+  let order='';if(tg&&P.ok&&extra>=0&&!under)order=S.method==='avalanche'?t('plan_aval',{name:esc(tg.name),apr:tg.apr}):t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree)});
   let cmp='';if(P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');const diff=Sn.interest-A.interest,h2=hourly()*2;
     cmp=diff>h2?t('cmp_aval_saves',{diff:money(diff),hours:hrs(diff/hourly())}):diff<-h2?t('cmp_snow_saves',{diff:money(-diff),hours:hrs(-diff/hourly())}):rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join()?t('wz_rec_equal'):t('cmp_same');}
   return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>
@@ -1178,7 +1180,7 @@ function vDebts(){
     <div class="eyebrow" style="margin-top:18px">${t('plan_order')}</div>
     <div class="chips"><button class="chip ${S.method==='snowball'?'on':''}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
-    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>x.d.min?'wz5_min_extra':'wz5_min')+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong></div>`).join('')}</div><p class="hint">${t(splitSum<Math.round(S.budget)?'plan_split_last':'plan_split_sum',{total:money(splitSum)})}</p>`:''}
+    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>x.d.min?'wz5_min_extra':'wz5_min')+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong></div>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
     <div class="btnrow"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
     ${S.debts.map(d=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><div class="name">${esc(d.name)}<small>${t('min_mo',{min:money(d.min),apr:d.apr})} · ${t('due_day',{day:d.due})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(d.balance/hourly())} h</small></div><span class="chev">›</span></button>`).join('')}
