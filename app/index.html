@@ -244,6 +244,7 @@ html,body{overscroll-behavior-y:none}
 .ach-stk{position:absolute;inset:-8px -6px;transform:rotate(var(--r));filter:drop-shadow(0 1.5px 0 rgba(37,43,58,.25))}
 .ach-row{align-items:center}
 .ach-stk svg{width:100%;height:100%;display:block}
+.ach-stk img{width:100%;height:100%;display:block;object-fit:contain}
 .ach-stk.drop{animation:stkDrop .7s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes stkDrop{0%{opacity:0;transform:translateY(-46px) rotate(calc(var(--r) - 14deg)) scale(1.25)}60%{opacity:1;transform:translateY(3px) rotate(calc(var(--r) + 3deg)) scale(.98)}100%{transform:rotate(var(--r))}}
 .ach-t{min-width:0;display:grid;gap:2px}
@@ -1323,7 +1324,8 @@ const STK_FILL={start:['#F2A97E','#252B3A'],ontime:['#304DB5','#F6F1E7'],cushion
 /* ---------- v7.15 · sticker "Homecoming" (marco tipo Chiquita: pestaña, óvalo con marca, panel con ilustración) ---------- */
 const STK_ART={plan:'key',ess:'wallet',pay1:'sunrise',ontime1:'calendar',ontime2:'calendar',ontime3:'calendar',ontime6:'calendar',ontime12:'calendar',fund0:'piggy',fund1:'piggy',fund2:'piggy',fund3:'piggy',extra1:'wings',extra5:'wings',h8:'hourglass',h40:'hourglass',h173:'hourglass',h346:'hourglass',h519:'hourglass',h1038:'hourglass',h2076:'hourglass',debt1:'door',debtall:'house',s_early:'umbrella',s_double:'lamp',s_dec:'chair'};
 function artSrc(n){const w=WEBP[n];return w?(isDark()?w.night:w.day):'';}
-function stickerFR(a,i){const F="-apple-system,'Segoe UI',system-ui,sans-serif",label=t('stk_'+a.id),src=artSrc(STK_ART[a.id]||'hourglass'),n=String(i+1).padStart(2,'0'),id=a.id;
+/* v7.17 · si llegó el sticker de Astra (stk_<id> en WEBP) se usa esa imagen; si no, el de código. Rotación, caída y sombra las pone .ach-stk */
+function stickerFR(a,i){const img=WEBP['stk_'+a.id];if(img&&img.day)return `<img class="stk-img" src="${img.day}" alt="" decoding="async">`;const F="-apple-system,'Segoe UI',system-ui,sans-serif",label=t('stk_'+a.id),src=artSrc(STK_ART[a.id]||'hourglass'),n=String(i+1).padStart(2,'0'),id=a.id;
   const shapeOf={start:4,ontime:1,cushion:2,extra:3,hours:0,free:5,surprise:3},si=a.id==='h2076'||a.id==='debtall'?5:shapeOf[a.g]??0,d=SHAPES[si],[bg,fg]=STK_FILL[a.g]||STK_FILL.hours,edge='#F6F1E7',wear=i%3;
   const SAFE=[[45,22,115,92],[30,26,130,88],[28,32,132,82],[35,26,135,90],[24,26,144,88],[46,18,114,96]],[sx0,sy0,sx1,sy1]=SAFE[si],sw=sx1-sx0,shh=sy1-sy0,ts=Math.min(label.length>11?8:label.length>8?9.5:11,(sw-8)/(label.length*.74)),ty=sy0+10,r=Math.max(12,Math.min(21,(shh-30)/2)),cy=sy0+13+r,peel=wear===2&&si!==0&&si!==5;
   const wrinkle=wear===1?`<filter id="wr${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="${i}"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>`:'';
