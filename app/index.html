@@ -61,6 +61,8 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .body+.body{margin-top:10px}
 .big{font:700 clamp(2.1rem,5vw,3rem)/1.2 var(--ui);letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:14px 0 4px;white-space:nowrap} /* v7.25 · un número nunca se parte en dos líneas */
 .big.green{color:var(--green)}
+/* v7.25 · en las tarjetas con dibujo, un número que no cabe al lado del dibujo baja entero (una tabla se encoge a su contenido y no se monta sobre el float) */
+.card .big{display:table}
 .money{font:600 1rem/1.4 var(--ui);color:var(--muted);margin:0 0 14px;font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--cta);color:var(--on-cta);border-radius:13px;padding:14px 18px;min-height:50px;font:600 1rem/1.4 var(--ui);transition:transform .15s}
 .btn.soft{background:var(--accent-soft);border:1px solid transparent;color:var(--cta)}
@@ -211,7 +213,7 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 .wz-rows{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:4px 14px;margin:10px 0 14px}
 .wz-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:.9375rem}
 .wz-row:last-child{border:0}
-.wz-row span{min-width:0}
+.wz-row span{min-width:0;overflow-wrap:anywhere} /* v7.25 · un nombre largo de una sola palabra no se monta sobre el monto */
 .wz-row strong{flex:none;font-variant-numeric:tabular-nums}
 .wiz .result{margin-top:12px}
 input:disabled{opacity:.5}
@@ -932,7 +934,7 @@ en:{
   plan_snow:"First {name}, the smallest. It reaches zero in about <strong>{months} months</strong> and frees <strong>{min}</strong> a month for the next one.",
   plan_aval:"First {name}, the most expensive ({apr}% a year). It charges you the most interest every month.",
   plan_order:"Attack order",
-  plan_split_h:"How much goes to each debt this month", plan_split_zero:"this pays it off", plan_split_sum:"They add up to {total}, your monthly payment. It is the same list as «This month's payments» on Today.", plan_split_last:"With {total} you finish paying everything.", plan_one:"{name} reaches zero in about <strong>{months} months</strong>.", plan_under_ins:"With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) are more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.", plan_split_left:"They add up to {total}. Your debts already have this month's payment; you can log the other {rest} of your monthly payment with «Extra money came in».", plan_split_over:"They add up to {total}: more than your monthly payment ({budget}), because you already paid extra on one debt. The minimums still due have to be paid anyway.",
+  plan_split_h:"How much goes to each debt this month", plan_split_zero:"this pays it off", plan_split_sum:"They add up to {total}, your monthly payment. It is the same list as “This month's payments” on Today.", plan_split_last:"With {total} you finish paying everything.", plan_one:"{name} reaches zero in about <strong>{months} months</strong>.", plan_under_ins:"With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) are more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.", plan_split_left:"They add up to {total}. Your debts already have this month's payment; you can log the other {rest} of your monthly payment with “Extra money came in”.", plan_split_over:"They add up to {total}: more than your monthly payment ({budget}), because you already paid extra on one debt. The minimums still due have to be paid anyway.",
   order_snow:"Smallest first", order_aval:"Most expensive first",
   cmp_aval_saves:"With “most expensive first” you would pay <strong>{diff}</strong> less interest in total ({hours} hours). With “smallest first” you see the first debt hit zero sooner.",
   cmp_same:"With this plan both orders cost about the same. Pick the one that keeps you going.",
@@ -1263,7 +1265,7 @@ function closeSheet(){$('shade').classList.remove('open');$('sheet').classList.r
   sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);})();
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}
 /* v7.25 · montos: «60.000» y «1.450.000» son miles; «36,48» o «36.48» son decimales */
-const num=id=>{let v=String($(id).value).trim().replace(/[\s₡$€£]/g,'');if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return Math.max(0,Number(v.replace(/[^\d.]/g,''))||0);};
+const num=id=>{let v=String($(id).value).trim().replace(/[\s₡$€£]/g,'');if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return Math.max(0,Number(v.replace(/[^\d.]/g,''))||0);};
 function field(id,label,val,extra=''){return `<div><label for="${id}">${label}</label><input id="${id}" inputmode="decimal" value="${val??''}" ${extra}></div>`;}
 
 function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localISO();
@@ -1275,7 +1277,9 @@ function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localIS
   ['pTotal','pInt','pIns'].forEach(k=>{if($(k))$(k).addEventListener('input',upd);});upd();}
 function payConfirm(id){const tot=num('pTotal'),i=num('pInt'),ins=$('pIns')?num('pIns'):0,pr=tot-i-ins;if(pr<0||tot<=0)return;const d=S.debts.find(x=>x.id===id);
   /* v7.25 · lo que baja la deuda no pasa del saldo; lo que sobra se cuenta como intereses (así las horas y «Deshacer» cuadran) */
-  const k=Math.min(pr,d.balance),pid=uid();S.payments.push({id:pid,debt:id,date:$('pDate').value,total:tot,interest:cents(i+pr-k),ins});d.balance=cents(Math.max(0,d.balance-k));const ph=payHours()[pid]||0;save();closeSheet();justPaid=true;setTimeout(()=>{transition(render);toast(t('pay_toast',{hours:hrs(ph)}));},260);}
+  const k=Math.min(pr,d.balance),pid=uid(),h0=hoursFloor();S.payments.push({id:pid,debt:id,date:okDate($('pDate').value),total:tot,interest:cents(i+pr-k),ins});d.balance=cents(Math.max(0,d.balance-k));const ph=hoursFloor()-h0;save();closeSheet();justPaid=true;setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}
+/* v7.25 · la fecha de un pago no queda vacía ni en el futuro (el campo de fecha de iPhone se puede borrar): en ese caso, hoy */
+function okDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')&&v<=localISO()?v:localISO();}
 
 function shExtra(){const live=S.debts.filter(d=>d.balance>.005);if(!live.length)return;const tg=targetDebt()||live[0],today=localISO(); /* v7.25 · la sugerencia es una de las opciones: una deuda con saldo */
   openSheet(`<span class="card-art">${art('wings')}</span><h3>${t('sh_extra_h')}</h3><p class="hint">${t('sh_extra_sub')}</p>${field('xAmt',t('f_amount'),'')}
@@ -1285,7 +1289,7 @@ function shExtra(){const live=S.debts.filter(d=>d.balance>.005);if(!live.length)
   const upd=()=>{const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);$('xPrev').innerHTML=v>0&&d?t('pay_preview',{principal:money(Math.min(v,d.balance)),name:esc(d.name),hours:hrs(hoursAdd(Math.min(v,d.balance)))}):'';};
   $('xAmt').addEventListener('input',upd);$('xDebt').addEventListener('change',upd);upd();}
 function extraConfirm(){const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);if(!(v>0)||!d)return;const pr=Math.min(v,d.balance);
-  const pid=uid();S.payments.push({id:pid,debt:d.id,date:$('xDate').value,total:pr,interest:0,ins:0,extra:true});d.balance=cents(Math.max(0,d.balance-pr));const ph=payHours()[pid]||0;rollNext=true;save();closeSheet();setTimeout(()=>{transition(render);toast(t('pay_toast',{hours:hrs(ph)}));},260);}
+  const pid=uid(),h0=hoursFloor();S.payments.push({id:pid,debt:d.id,date:okDate($('xDate').value),total:pr,interest:0,ins:0,extra:true});d.balance=cents(Math.max(0,d.balance-pr));const ph=hoursFloor()-h0;rollNext=true;save();closeSheet();setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}
 /* v7.25 · historial de pagos de una deuda (pedido 2). Solo para ver. Horas = las mismas de Progreso (reparto en orden de fecha); los totales son la suma de las filas. */
 function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i)=>({p,i})).filter(o=>o.p.debt===id).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p),PH=payHours(),hr=hourly()>0;
   const name=d?d.name:((L.find(p=>p.name)||{}).name||t('dh_gone_name'));let T=0,K=0,C=0,H=0,ins=false;
@@ -1564,7 +1568,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-cancel-edit':wiz.edit=null;wizDir='none';render();break;
     case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>x.classList.toggle('on',x===b));const L=b.dataset.v==='loan';$('wInsWrap').style.display=L?'':'none';$('wMinL').textContent=t(L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(L?'wz_min_loan_h':'wz_min_card_h');break;}
     case 'jar-demo':jarDemo(b.dataset.name);break;
-    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const d=S.debts.find(x=>x.id===last.debt);if(d)d.balance=cents(d.balance+principalOf(last)); /* v7.25 · en céntimos: el saldo vuelve exacto */S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);return a&&a.done();});save();render(true);toast(t('undo_done'));});break;}
+    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const was=new Set(ACH.filter(a=>a.done()).map(a=>a.id));const d=S.debts.find(x=>x.id===last.debt);if(d)d.balance=cents(d.balance+principalOf(last)); /* v7.25 · en céntimos: el saldo vuelve exacto */S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);return a&&(!was.has(id)||a.done());}); /* v7.25 · solo se van los stickers que ese pago dio */save();render(true);toast(t('undo_done'));});break;}
     case 'backup':downloadFile('homecoming-respaldo-'+localISO()+'.json',JSON.stringify(S,null,2),'application/json');break;
     case 'csv':downloadFile('homecoming-pagos.csv',csv(),'text/csv');break;
     case 'restore':$('restoreFile').click();break;
