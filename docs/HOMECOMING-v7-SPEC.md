@@ -118,7 +118,7 @@ Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguien
 
 ## 6e3. Ajustes de Hoy y arreglos (v7.23, pedido por Wilmer, 2026-09-27)
 
-- **El logo lleva a Hoy:** tocar el logo o la palabra «homecoming» del encabezado abre Hoy desde cualquier pestaña y cierra la hoja abierta o el recorrido. No hace nada durante la bienvenida ni en Armá tu plan, para no sacar a nadie de ahí por accidente. Zona tocable de al menos 44 px de alto.
+- **El logo lleva a Hoy:** tocar el logo o la palabra «homecoming» del encabezado abre Hoy desde cualquier pestaña y cierra el recorrido si está abierto. Con una hoja abierta, el fondo oscuro tapa el encabezado: el primer toque cierra la hoja, como cualquier toque fuera de ella. No hace nada durante la bienvenida ni en Armá tu plan, para no sacar a nadie de ahí por accidente. Zona tocable de al menos 44 px de alto.
 - **Título de Hoy:** el título grande deja de decir «Hoy» y dice «Hola, {name}» (sin nombre: «Hola»). Debajo: «Hoy es {date}.» La pestaña de abajo sigue diciendo «Hoy». Reemplaza el saludo de v7.20 («Hola, {name}. Hoy es {date}.» en una sola línea).
 - **Orden de Hoy:** Lo que sigue · Tu deuda en horas de tu vida · **Tus próximos pasos** · Hasta que te paguen · Pagos de este mes. («Tus próximos pasos» sube por encima de «Hasta que te paguen».)
 - **«Ya de vuelta en casa»:** el número que rueda quedaba más abajo que la «h» porque el carrete se alineaba al fondo de la línea y esa fila tiene más interlineado que el número grande. El carrete se alinea al texto, igual en el número grande y en la fila.
@@ -264,6 +264,9 @@ Encontrado: los nombres de deudas se ponían en pantalla sin escapar. Resuelto e
 Pruebas v7.21: las 9 ✓ (invariantes 1–6 y 8, idioma 446 = 446, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros, stickers, nombre y escape); cero errores de consola.
 
 **v7.22 (2026-09-27):** la pregunta pasa a «¿Cómo te gustaría que te llame?» y el campo de Ajustes a «Cómo te llamo» (decisión de Wilmer). Pruebas v7.22: las 9 ✓ (idioma 446 = 446, motor 240 escenarios sin diferencias); cero errores de consola.
+
+**v7.23 (2026-09-27):** sección 6e3 construida salvo el recorrido (esperando a Wilmer). Medido: el número que rueda en «Ya de vuelta en casa» bajaba 3.5 px respecto de la «h» (el número grande 2.1 px); ahora 0 y 0.2 px. Chanchito de noche: píxeles de tinta dentro del cuerpo 182 → 2,422; peso en la app 68 KB → 66 KB. Claves de idioma: salen `greet` y `greet_name`, entran `hello`, `hello_name`, `today_is`.
+Pruebas v7.23: las 10 ✓ (invariantes 1–6 y 8, idioma 447 = 447, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros, stickers, nombre; `hoytest.py` nueva: logo en bienvenida, pestañas, hoja abierta, recorrido y Armá tu plan, título con y sin nombre en ES/EN, orden de Hoy, carrete alineado en claro y oscuro, chanchito de noche); cero errores de consola.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
