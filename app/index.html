@@ -473,7 +473,7 @@ es:{
   wz2_b:"Tiene que ser al menos {mins}, lo que suman los pagos mínimos. Lo que pongás de más es el extra: es lo que acorta el camino.",
   wz2_extra:"Extra al mes: <strong>{extra}</strong>.",
   wz2_err_min:"Con menos de {mins} no alcanza para los mínimos.",
-  wz2_under:"Ojo: los intereses de este mes son unos {interest}. Si pagás eso o menos, la deuda crece.",
+  wz2_under:"Ojo: los intereses de este mes son unos {interest}. Si pagás eso o menos, la deuda crece.", wz2_under_ins:"Ojo: los intereses y las pólizas de este mes son unos {interest}. Si pagás eso o menos, la deuda crece.",
   wz3_eb:"Paso 3 de 4 · Tu ahorro",
   wz3_h:"¿Cuánto apartás al mes para imprevistos?",
   wz3_b:"Un ahorro de emergencia evita que un imprevisto se vuelva deuda nueva. Aunque sea poquito, cuenta. La meta es juntar 3 meses de gastos básicos. Cero también vale por ahora.",
@@ -589,7 +589,7 @@ es:{
   plan_snow:"Primero {name}, la más chiquita. Queda en cero en unos <strong>{months} meses</strong> y libera <strong>{min}</strong> al mes para la siguiente.",
   plan_aval:"Primero {name}, la más cara ({apr}% anual). Es la que más intereses te cobra cada mes.",
   plan_order:"Orden de ataque",
-  plan_split_h:"Cuánto va a cada deuda este mes", plan_split_zero:"con esto queda en cero", plan_split_sum:"Suman {total}, tu pago del mes. Es la misma lista de «Pagos de este mes» en Hoy.", plan_split_last:"Con {total} terminás de pagar todo.", plan_split_left:"Suman {total}. Tus deudas ya tienen su pago de este mes; los otros {rest} de tu pago del mes podés anotarlos con «Me cayó plata extra».", plan_split_over:"Suman {total}: más que tu pago del mes ({budget}), porque ya pagaste de más en una deuda. Los mínimos que faltan se pagan igual.",
+  plan_split_h:"Cuánto va a cada deuda este mes", plan_split_zero:"con esto queda en cero", plan_split_sum:"Suman {total}, tu pago del mes. Es la misma lista de «Pagos de este mes» en Hoy.", plan_split_last:"Con {total} terminás de pagar todo.", plan_one:"{name} queda en cero en unos <strong>{months} meses</strong>.", plan_under_ins:"Con <strong>{pay}</strong> al mes, los intereses y las pólizas (unos <strong>{interest}</strong>) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con el banco cambia eso.", plan_split_left:"Suman {total}. Tus deudas ya tienen su pago de este mes; los otros {rest} de tu pago del mes podés anotarlos con «Me cayó plata extra».", plan_split_over:"Suman {total}: más que tu pago del mes ({budget}), porque ya pagaste de más en una deuda. Los mínimos que faltan se pagan igual.",
   order_snow:"La más chiquita primero", order_aval:"La más cara primero",
   cmp_aval_saves:"Con «la más cara primero» pagarías <strong>{diff}</strong> menos de intereses en total ({hours} horas). Con «la más chiquita» ves la primera deuda en cero antes.",
   cmp_same:"Con este plan los dos órdenes cuestan casi lo mismo. Elegí el que te motive.",
@@ -816,7 +816,7 @@ en:{
   wz2_b:"It has to be at least {mins}, the sum of the minimums. Anything above that is the extra: it is what shortens the road.",
   wz2_extra:"Extra each month: <strong>{extra}</strong>.",
   wz2_err_min:"With less than {mins} the minimums are not covered.",
-  wz2_under:"Careful: this month's interest is about {interest}. If you pay that or less, the debt grows.",
+  wz2_under:"Careful: this month's interest is about {interest}. If you pay that or less, the debt grows.", wz2_under_ins:"Careful: this month's interest and insurance are about {interest}. If you pay that or less, the debt grows.",
   wz3_eb:"Step 3 of 4 · Your savings",
   wz3_h:"How much do you set aside each month for surprises?",
   wz3_b:"Emergency savings keep a surprise from turning into new debt. Even a little counts. The goal is three months of essentials. Zero is fine for now.",
@@ -932,7 +932,7 @@ en:{
   plan_snow:"First {name}, the smallest. It reaches zero in about <strong>{months} months</strong> and frees <strong>{min}</strong> a month for the next one.",
   plan_aval:"First {name}, the most expensive ({apr}% a year). It charges you the most interest every month.",
   plan_order:"Attack order",
-  plan_split_h:"How much goes to each debt this month", plan_split_zero:"this pays it off", plan_split_sum:"They add up to {total}, your monthly payment. It is the same list as «This month's payments» on Today.", plan_split_last:"With {total} you finish paying everything.", plan_split_left:"They add up to {total}. Your debts already have this month's payment; you can log the other {rest} of your monthly payment with «Extra money came in».", plan_split_over:"They add up to {total}: more than your monthly payment ({budget}), because you already paid extra on one debt. The minimums still due have to be paid anyway.",
+  plan_split_h:"How much goes to each debt this month", plan_split_zero:"this pays it off", plan_split_sum:"They add up to {total}, your monthly payment. It is the same list as «This month's payments» on Today.", plan_split_last:"With {total} you finish paying everything.", plan_one:"{name} reaches zero in about <strong>{months} months</strong>.", plan_under_ins:"With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) are more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.", plan_split_left:"They add up to {total}. Your debts already have this month's payment; you can log the other {rest} of your monthly payment with «Extra money came in».", plan_split_over:"They add up to {total}: more than your monthly payment ({budget}), because you already paid extra on one debt. The minimums still due have to be paid anyway.",
   order_snow:"Smallest first", order_aval:"Most expensive first",
   cmp_aval_saves:"With “most expensive first” you would pay <strong>{diff}</strong> less interest in total ({hours} hours). With “smallest first” you see the first debt hit zero sooner.",
   cmp_same:"With this plan both orders cost about the same. Pick the one that keeps you going.",
@@ -1104,12 +1104,19 @@ function monthSplit(debts,budget,method){const R=simulate(debts,budget,method,{t
 /* saldos al inicio del mes: lo de hoy + lo que bajaron los pagos del mes (los extra no, porque van aparte del pago mensual) */
 function monthRegular(d,ym=localISO().slice(0,7)){return S.payments.filter(p=>p.debt===d.id&&!p.extra&&p.date.startsWith(ym));}
 function monthStart(){return S.debts.map(d=>({...d,balance:cents(d.balance+monthRegular(d).reduce((t,p)=>t+principalOf(p),0))}));}
-function targetDebt(){const sp=monthSplit(monthStart(),S.budget,S.method);return sp.target!=null?S.debts[sp.target]:null;}
+/* la meta del mes (6e5 B): la que el motor ataca con los saldos del inicio del mes; si esa ya quedó en cero, la siguiente con los saldos de hoy; sin deudas con saldo, ninguna */
+function targetDebt(){const sp=monthSplit(monthStart(),S.budget,S.method),tg=sp.target!=null?S.debts[sp.target]:null;if(tg&&tg.balance>.005)return tg;
+  const now=monthSplit(S.debts,S.budget,S.method);if(now.target!=null&&S.debts[now.target].balance>.005)return S.debts[now.target];const o=rank(S.debts,S.method);return o.length?S.debts[o[0]]:null;}
+/* lo que el plan le da cada mes a d (6e5 B, «libera»): el pago del mes menos lo que se cobra en las otras deudas con saldo que no quedan en cero antes que ella */
+function planPay(ds,budget,d,R){return Math.max(0,Math.round(budget-ds.reduce((a,o)=>a+(o!==d&&!(R.payoff[o.id]<R.payoff[d.id])?dueMin(o):0),0)));}
 function monthPayments(){ /* this month's payment per debt, in due-day order */
   /* v7.25 · lo ya pagado este mes queda como se pagó; lo que falta del pago mensual se reparte con el motor entre las deudas sin pagar. La suma es el pago del mes. */
-  const reg=S.debts.map(d=>monthRegular(d)),paidTot=reg.map(r=>r.reduce((t,p)=>t+p.total,0)),open=S.debts.filter((d,i)=>!reg[i].length);
-  const sp=monthSplit(open,Math.max(0,S.budget-paidTot.reduce((a,x)=>a+x,0)),S.method);
-  return S.debts.map((d,i)=>{if(reg[i].length)return{d,amount:Math.round(paidTot[i]),paid:reg[i][0],paidTotal:paidTot[i],target:false,clears:false};const k=open.indexOf(d);return{d,amount:sp.amount[k],paid:undefined,paidTotal:0,target:sp.target===k,clears:sp.clears[k]};}).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
+  /* lo pagado se redondea a colones antes de repartir el resto (la suma queda exacta con céntimos); los pagos del mes de una deuda que se quitó siguen contando, como pagados con su nombre */
+  const ym=localISO().slice(0,7),reg=S.debts.map(d=>monthRegular(d,ym)),paidR=reg.map(r=>Math.round(r.reduce((t,p)=>t+p.total,0))),open=S.debts.filter((d,i)=>!reg[i].length),gone={};
+  S.payments.forEach(p=>{if(!p.extra&&p.date.startsWith(ym)&&!S.debts.some(d=>d.id===p.debt))(gone[p.debt]=gone[p.debt]||[]).push(p);});
+  const goneRows=Object.keys(gone).map(id=>{const L=gone[id],tot=Math.round(L.reduce((t,p)=>t+p.total,0));return{d:{id,name:(L.find(p=>p.name)||{}).name||t('dh_gone_name'),due:+L[0].date.slice(8,10),min:0,balance:0,gone:true},amount:tot,paid:L[0],paidTotal:tot,target:false,clears:false};});
+  const sp=monthSplit(open,Math.max(0,Math.round(S.budget)-paidR.reduce((a,x)=>a+x,0)-goneRows.reduce((a,x)=>a+x.amount,0)),S.method);
+  return S.debts.map((d,i)=>{if(reg[i].length)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],target:false,clears:false};const k=open.indexOf(d);return{d,amount:sp.amount[k],paid:undefined,paidTotal:0,target:sp.target===k,clears:sp.clears[k]};}).concat(goneRows).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
 }
 function freeCash(){return S.salary-S.essentials-S.budget-S.fund.monthly-yearlyMonthly();}
 function yearlyMonthly(){return S.yearly.reduce((s,y)=>s+Math.round(y.amount/12),0);} /* v7.25 · suma exacta de las filas que se muestran */
@@ -1165,13 +1172,13 @@ function transition(fn){if(document.startViewTransition&&!matchMedia('(prefers-r
 function vDebts(){
   const total=totalDebt(),h=hourly()>0?total/hourly():0,P=plan(),tg=targetDebt(),m=mins(),extra=S.budget-m;
   let budgetLine=extra>0?t('plan_budget',{budget:money(S.budget),extra:money(extra)}):extra===0?t('plan_budget_min',{budget:money(S.budget)}):t('plan_budget_short',{budget:money(S.budget),mins:money(m),gap:money(-extra)});
-  const mi=monthCost(),under=S.debts.some(d=>d.balance>.005)&&S.budget<=mi;if(under)budgetLine=t('plan_under',{pay:money(S.budget),interest:money(mi)});
-  const tgFree=tg?Math.max(0,Math.round(S.budget-S.debts.reduce((a,d)=>a+(d!==tg&&d.balance>.005?d.min:0),0))):0; /* v7.25 · lo que el plan le da cada mes (mínimo + extra), no lo que se pagó este mes */
+  const mi=monthCost(),under=S.debts.some(d=>d.balance>.005)&&S.budget<=mi;if(under&&extra>=0)budgetLine=t(S.debts.some(d=>d.balance>.005&&d.ins>0)?'plan_under_ins':'plan_under',{pay:money(S.budget),interest:money(mi)});
+  const tgFree=tg&&P.ok?planPay(S.debts,S.budget,tg,P):0,live=S.debts.filter(d=>d.balance>.005).length; /* v7.25 · lo que el plan le da cada mes (mínimo + extra), no lo que se pagó este mes */
   /* v7.25 · cuánto va a cada deuda este mes (pedido 5): las mismas filas de Hoy */
   const split=P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1?monthPayments():[],splitSum=split.reduce((a,x)=>a+x.amount,0),B=Math.round(S.budget);
   /* la frase de la suma dice la verdad: «terminás todo» solo si todas quedan en cero este mes; si no suma el pago del mes, dice por qué */
   const splitAll=S.debts.every(d=>{if(d.balance<=.005)return true;const x=split.find(y=>y.d===d);return !!x&&!x.paid&&x.clears;}),splitKey=splitSum===B?'plan_split_sum':splitSum>B?'plan_split_over':splitAll?'plan_split_last':'plan_split_left';
-  let order='';if(tg&&P.ok&&extra>=0&&!under)order=S.method==='avalanche'?t('plan_aval',{name:esc(tg.name),apr:tg.apr}):t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree)});
+  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'?t('plan_aval',{name:esc(tg.name),apr:tg.apr}):t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree)});
   let cmp='';if(P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');const diff=Sn.interest-A.interest,h2=hourly()*2;
     cmp=diff>h2?t('cmp_aval_saves',{diff:money(diff),hours:hrs(diff/hourly())}):diff<-h2?t('cmp_snow_saves',{diff:money(-diff),hours:hrs(-diff/hourly())}):rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join()?t('wz_rec_equal'):t('cmp_same');}
   return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>
@@ -1270,9 +1277,9 @@ function payConfirm(id){const tot=num('pTotal'),i=num('pInt'),ins=$('pIns')?num(
   /* v7.25 · lo que baja la deuda no pasa del saldo; lo que sobra se cuenta como intereses (así las horas y «Deshacer» cuadran) */
   const k=Math.min(pr,d.balance),pid=uid();S.payments.push({id:pid,debt:id,date:$('pDate').value,total:tot,interest:cents(i+pr-k),ins});d.balance=cents(Math.max(0,d.balance-k));const ph=payHours()[pid]||0;save();closeSheet();justPaid=true;setTimeout(()=>{transition(render);toast(t('pay_toast',{hours:hrs(ph)}));},260);}
 
-function shExtra(){if(!S.debts.length)return;const tg=targetDebt()||S.debts[0],today=localISO();
+function shExtra(){const live=S.debts.filter(d=>d.balance>.005);if(!live.length)return;const tg=targetDebt()||live[0],today=localISO(); /* v7.25 · la sugerencia es una de las opciones: una deuda con saldo */
   openSheet(`<span class="card-art">${art('wings')}</span><h3>${t('sh_extra_h')}</h3><p class="hint">${t('sh_extra_sub')}</p>${field('xAmt',t('f_amount'),'')}
-  <div><label for="xDebt">${t('f_extra_to')}</label><select id="xDebt">${S.debts.filter(d=>d.balance>0).map(d=>`<option value="${d.id}" ${d.id===tg.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div><p class="hint">${t('extra_tip',{name:esc(tg.name)})}</p>
+  <div><label for="xDebt">${t('f_extra_to')}</label><select id="xDebt">${live.map(d=>`<option value="${d.id}" ${d.id===tg.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div><p class="hint">${t('extra_tip',{name:esc(tg.name)})}</p>
   <div><label for="xDate">${t('f_date')}</label><input id="xDate" type="date" value="${today}" max="${today}"></div>
   <div class="result" id="xPrev"></div><div class="btnrow"><button class="btn wide" data-action="extra-confirm">${t('confirm_extra')}</button></div>`);
   const upd=()=>{const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);$('xPrev').innerHTML=v>0&&d?t('pay_preview',{principal:money(Math.min(v,d.balance)),name:esc(d.name),hours:hrs(hoursAdd(Math.min(v,d.balance)))}):'';};
@@ -1332,7 +1339,7 @@ function wizBack(){if(!wiz)return;wizDir='back';wiz.edit=null;if(wiz.step===0){w
 function wizFinish(){const keep=new Set(wiz.debts.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
   S.debts=wiz.debts.map(d=>{const x={...d};delete x.onb;return x;});S.budget=wiz.budget;S.fund.monthly=wiz.fund;S.method=wiz.method;S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
 function wizBudgetPreview(){const v=num('wBudget'),m=wizMins(),mi=monthCost(wiz.debts);let x='';
-  if(v>0&&v<m)x=`<span class=warn>${t('wz2_err_min',{mins:money(m)})}</span>`;else if(v>0){x=t('wz2_extra',{extra:money(v-m)});if(v<=mi)x+=`<br><span class=warn>${t('wz2_under',{interest:money(mi)})}</span>`;}$('wBudgetR').innerHTML=x;}
+  if(v>0&&v<m)x=`<span class=warn>${t('wz2_err_min',{mins:money(m)})}</span>`;else if(v>0){x=t('wz2_extra',{extra:money(v-m)});if(v<=mi)x+=`<br><span class=warn>${t(wiz.debts.some(d=>d.balance>.005&&d.ins>0)?'wz2_under_ins':'wz2_under',{interest:money(mi)})}</span>`;}$('wBudgetR').innerHTML=x;}
 function wizFundPreview(){const f=num('wFund');let x='';if(S.essentials>0){const free=S.salary-S.essentials-wiz.budget-f-yearlyMonthly();x=free>=0?t('wz3_free',{free:money(free)}):`<span class=warn>${t('wz3_gap',{gap:money(-free)})}</span>`;}else x=t('wz3_no_ess');$('wFundR').innerHTML=x;}
 function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filter(d=>R.payoff[d.id]).sort((a,b)=>R.payoff[a.id]-R.payoff[b.id]||o.indexOf(ds.indexOf(a))-o.indexOf(ds.indexOf(b)))[0]||ds[o[0]];}
 function wizOption(m,R,rec){const f=firstToFall(wiz.debts,R,m);const T=m==='snowball'?['wz_snow_t','wz_snow_sub']:['wz_aval_t','wz_aval_sub'];
