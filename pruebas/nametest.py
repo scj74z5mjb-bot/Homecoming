@@ -17,6 +17,7 @@ async def main():
       for v in ('3500000','180000','950000'):
         await pg.fill('#onbIn',v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
     lead="document.querySelector('#view > p.lead').textContent"
+    h1="document.querySelector('#view > h1').textContent"  # v7.23: el saludo es el título de Hoy
 
     # 1) con nombre (con caracteres raros): pantalla, Enter, Atrás conserva, tema conserva, revelación y Hoy
     ctx,pg,errs=await nueva()
@@ -38,24 +39,24 @@ async def main():
     R['no_html_injected']=await pg.evaluate("!document.querySelector('.onb-reveal b')")
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
     R['saved_name']=await pg.evaluate("S.name")==raro
-    R['today_greets']=(await pg.evaluate(lead)).startswith('Hola, '+raro+'. Hoy es ')
-    R['today_no_html']=await pg.evaluate("!document.querySelector('#view > p.lead b')")
+    R['today_greets']=(await pg.evaluate(h1))=='Hola, '+raro and (await pg.evaluate(lead)).startswith('Hoy es ')
+    R['today_no_html']=await pg.evaluate("!document.querySelector('#view > h1 b')")
     # 2) Ajustes cambia y borra el nombre
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
     R['settings_field']=await pg.evaluate("document.getElementById('sName').value")==raro
     R['settings_label']=await pg.evaluate("document.querySelector('label[for=sName]').textContent")=='Cómo te llamo'
     await pg.fill('#sName','  Wilmer  '); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
-    R['settings_saves_trimmed']=await pg.evaluate("S.name")=='Wilmer' and (await pg.evaluate(lead)).startswith('Hola, Wilmer. Hoy es ')
+    R['settings_saves_trimmed']=await pg.evaluate("S.name")=='Wilmer' and (await pg.evaluate(h1))=='Hola, Wilmer'
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
-    R['english_greets']=(await pg.evaluate(lead)).startswith('Hi, Wilmer. Today is ')
+    R['english_greets']=(await pg.evaluate(h1))=='Hi, Wilmer' and (await pg.evaluate(lead)).startswith('Today is ')
     await pg.evaluate("S.lang='es';render()"); await pg.wait_for_timeout(200)
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
     await pg.fill('#sName',''); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
-    R['empty_plain_greet']=(await pg.evaluate(lead)).startswith('Hola. Hoy es ')
+    R['empty_plain_greet']=(await pg.evaluate(h1))=='Hola' and (await pg.evaluate(lead)).startswith('Hoy es ')
     # 3) recargar conserva; borrar todo lo borra
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.fill('#sName','Wilmer'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(300)
     await pg.reload(); await pg.wait_for_timeout(500)
-    R['reload_keeps']=(await pg.evaluate(lead)).startswith('Hola, Wilmer.')
+    R['reload_keeps']=(await pg.evaluate(h1))=='Hola, Wilmer'
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
     await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
@@ -69,7 +70,7 @@ async def main():
     await preguntas(pg)
     R['skip_reveal_default']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Tu saldo es información')")
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
-    R['skip_no_name']=not await pg.evaluate("S.name") and (await pg.evaluate(lead)).startswith('Hola. Hoy es ')
+    R['skip_no_name']=not await pg.evaluate("S.name") and (await pg.evaluate(h1))=='Hola'
     R['demo_no_name']=await pg.evaluate("!sample().name")
     R['errors_2']=errs; await ctx.close()
 
