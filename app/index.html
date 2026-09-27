@@ -1008,6 +1008,8 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 
 /* ---------- derived ---------- */
 const today=()=>new Date();
+/* v7.25 · fecha local del teléfono (no UTC: en Costa Rica, después de las 6 p. m. UTC ya es mañana) */
+const localISO=(d=today())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const hourly=()=>S.hours>0?S.salary/S.hours:0;
 const money=n=>(S.cur||'₡')+Math.round(n).toLocaleString('en-US');
 const hrs=n=>Math.round(n).toLocaleString('en-US');
@@ -1181,10 +1183,11 @@ function closeSheet(){$('shade').classList.remove('open');$('sheet').classList.r
   const end=()=>{if(!drag)return;drag=false;sh.style.transition='';sh.style.transform='';if(dy>90)closeSheet();y0=null;dy=0;};
   sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);})();
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}
-const num=id=>Math.max(0,Number(String($(id).value).replace(/[^\d.]/g,''))||0);
+/* v7.25 · montos: «60.000» y «1.450.000» son miles; «36,48» o «36.48» son decimales */
+const num=id=>{let v=String($(id).value).trim().replace(/[\s₡$€£]/g,'');if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return Math.max(0,Number(v.replace(/[^\d.]/g,''))||0);};
 function field(id,label,val,extra=''){return `<div><label for="${id}">${label}</label><input id="${id}" inputmode="decimal" value="${val??''}" ${extra}></div>`;}
 
-function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=new Date().toISOString().slice(0,10);
+function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localISO();
   openSheet(`<h3>${t('sh_pay_h')}</h3><p class="hint">${t('sh_pay_sub')}</p>${field('pTotal',t('f_total'),amount)}
   ${debtType(d)==='loan'?`<div class="two">${field('pInt',t('f_interest'),0)}${field('pIns',t('f_ins'),d.ins||0)}</div>`:field('pInt',t('f_interest'),0)}<p class="hint" style="margin-top:6px">${t('pay_hint')}</p>
   <div><label for="pDate">${t('f_date')}</label><input id="pDate" type="date" value="${today}" max="${today}"></div>
@@ -1194,7 +1197,7 @@ function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=new Dat
 function payConfirm(id){const tot=num('pTotal'),i=num('pInt'),ins=$('pIns')?num('pIns'):0,pr=tot-i-ins;if(pr<0||tot<=0)return;const d=S.debts.find(x=>x.id===id);
   S.payments.push({id:uid(),debt:id,date:$('pDate').value,total:tot,interest:i,ins});d.balance=Math.max(0,d.balance-pr);save();closeSheet();justPaid=true;setTimeout(()=>{transition(render);toast(t('pay_toast',{hours:hrs(pr/hourly())}));},260);}
 
-function shExtra(){if(!S.debts.length)return;const tg=targetDebt()||S.debts[0],today=new Date().toISOString().slice(0,10);
+function shExtra(){if(!S.debts.length)return;const tg=targetDebt()||S.debts[0],today=localISO();
   openSheet(`<span class="card-art">${art('wings')}</span><h3>${t('sh_extra_h')}</h3><p class="hint">${t('sh_extra_sub')}</p>${field('xAmt',t('f_amount'),'')}
   <div><label for="xDebt">${t('f_extra_to')}</label><select id="xDebt">${S.debts.filter(d=>d.balance>0).map(d=>`<option value="${d.id}" ${d.id===tg.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div><p class="hint">${t('extra_tip',{name:esc(tg.name)})}</p>
   <div><label for="xDate">${t('f_date')}</label><input id="xDate" type="date" value="${today}" max="${today}"></div>
@@ -1207,7 +1210,7 @@ function extraConfirm(){const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').
 const RATE_CAP={'₡':36.48,'$':30.11};
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
 function isOnbDebt(d){return !!d.onb||d.name===I18N.es.ob_debt_name||d.name===I18N.en.ob_debt_name;}
-function needsPlan(){if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
+function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
 function monthsLabel(m){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
 function stepsList(){const L=[],mp=monthPayments(),pend=mp.filter(x=>!x.paid),mi=monthInterest(),now=today(),mo=now.getMonth(),dm=S.dismissed||{};
@@ -1459,8 +1462,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-cancel-edit':wiz.edit=null;wizDir='none';render();break;
     case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>x.classList.toggle('on',x===b));const L=b.dataset.v==='loan';$('wInsWrap').style.display=L?'':'none';$('wMinL').textContent=t(L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(L?'wz_min_loan_h':'wz_min_card_h');break;}
     case 'jar-demo':jarDemo(b.dataset.name);break;
-    case 'undo-pay':{const last=S.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id))[0];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const d=S.debts.find(x=>x.id===last.debt);if(d)d.balance+=principalOf(last);S.payments=S.payments.filter(p=>p.id!==last.id);save();render();toast(t('undo_done'));});break;}
-    case 'backup':downloadFile('homecoming-respaldo-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S,null,2),'application/json');break;
+    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const d=S.debts.find(x=>x.id===last.debt);if(d)d.balance+=principalOf(last);S.payments=S.payments.filter(p=>p.id!==last.id);save();render();toast(t('undo_done'));});break;}
+    case 'backup':downloadFile('homecoming-respaldo-'+localISO()+'.json',JSON.stringify(S,null,2),'application/json');break;
     case 'csv':downloadFile('homecoming-pagos.csv',csv(),'text/csv');break;
     case 'restore':$('restoreFile').click();break;
     case 'tour':closeSheet();startTour();break;
@@ -1475,7 +1478,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'theme-set':S.theme=b.dataset.t;save();applyTheme();shSettings();render();break;
     case 'settings':shSettings();break;
     case 'lang':S.lang=b.dataset.l;save();shSettings();render();break;
-    case 'settings-save':S.name=(($('sName')||{}).value||'').trim().slice(0,30);S.salary=num('sSal');S.hours=num('sHrs')||173;S.essentials=num('sEss');S.payday=Math.min(31,Math.max(1,num('sPay')||1));S.fund.monthly=num('sFund');save();closeSheet();render();break;
+    case 'settings-save':S.name=(($('sName')||{}).value||'').trim().slice(0,30);{const v=num('sSal');if(v>0)S.salary=v;}S.hours=num('sHrs')||173;S.essentials=num('sEss');S.payday=Math.min(31,Math.max(1,num('sPay')||1));S.fund.monthly=num('sFund');save();closeSheet();render();break;
     case 'reset':ask(t('reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);}catch(e){}S=sample();S.lang=l;S.onboarded=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet();render();}});break;
     case 'confirm-yes':answer(true);break;
     case 'confirm-no':answer(false);break;
