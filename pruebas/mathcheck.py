@@ -9,13 +9,17 @@ def rank(ds,method):
     idx=[i for i,d in enumerate(ds) if d['balance']>.005]
     if method=='avalanche': return sorted(idx,key=lambda i:(-ds[i]['apr'],ds[i]['balance']))
     return sorted(idx,key=lambda i:ds[i]['balance'])
+def due_min(d):
+    """Lo que el banco puede cobrar este mes (6e5 B): el mínimo, o lo que se debe si es menos."""
+    if d['balance']<=.005: return 0
+    return min(d['min'],d['ins']+cents(d['balance']+cents(max(d['balance'],0)*d['apr']/1200)))
 def sim(debts,budget,method,one_time=0):
     """Reglas del spec §3 y 6e5, escritas aparte del código de la app.
     Devuelve (ok, meses, intereses, payoff, short, alloc_mes1, target_mes1)."""
     ds=[dict(d) for d in debts]; interest=0; payoff={}; alloc=[0]*len(ds); target=None
     if sum(d['balance'] for d in ds)<=.005: return (True,0,0,payoff,False,alloc,None)
     budget=cents(budget)
-    if budget < cents(sum(d['min'] for d in ds if d['balance']>.005))-.005:   # pago bajo los mínimos: no se simula
+    if budget < cents(sum(due_min(d) for d in ds))-.005:   # pago bajo los mínimos (lo que se puede cobrar): no se simula
         return (False,None,0,payoff,True,None,None)
     carry=0
     for month in range(1,1201):
@@ -74,6 +78,13 @@ for k in range(60):
         if r<.25: d['balance']=0
         elif r<.45: d['balance']=random.randint(1,90)*1000
     extra_cases.append(('en_cero',debts,budget,0))
+# v7.25 (revisión): una deuda debe menos que su mínimo y el pago cubre lo que se cobra pero no los mínimos de cara
+random.seed(13)
+for k in range(40):
+    debts,budget=random.choice([c for c in cases if len(c[0])>1]); debts=[dict(d) for d in debts]
+    d=random.choice(debts); d['balance']=round(random.uniform(.1,.9)*max(0,d['min']-d['ins']),-2)+100
+    lo=cents(sum(due_min(x) for x in debts)); hi=sum(x['min'] for x in debts if x['balance']>.005)
+    extra_cases.append(('bajo_su_minimo',debts,random.choice([lo,round((lo+hi)/2),hi]),0))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME); pg=await b.new_page()
@@ -94,6 +105,8 @@ async def main():
             wrong = ok!=pok or short!=ps or (ok and (months!=pm or payoff!=pp or abs(interest-pi)>.5))
             if not ps and one==0: wrong = wrong or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)) or amount!=split(pa)
             if kind=='bajo_minimos' and not ps: wrong=True          # el spec dice que no se simula
+            if kind=='bajo_su_minimo' and ps: wrong=True            # lo que se cobra está cubierto: sí se simula
+            if ps and amount!=[round(due_min(d)) for d in debts]: wrong=True   # sin plan, Hoy lista lo que se cobra
             if one==0 and not ps and sum(amount)!=round(sum(pa)): split_bad+=1
             if wrong: bad2[kind]=bad2.get(kind,0)+1
     out={'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad}

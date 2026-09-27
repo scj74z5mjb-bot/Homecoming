@@ -1041,7 +1041,9 @@ const localISO=(d=today())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(
 const hourly=()=>S.hours>0?S.salary/S.hours:0;
 const money=n=>(S.cur||'₡')+Math.round(n).toLocaleString('en-US');
 const hrs=n=>Math.round(n).toLocaleString('en-US');
-const mins=()=>S.debts.reduce((s,d)=>s+(d.balance>.005?d.min:0),0); /* v7.25 · solo deudas con saldo */
+/* v7.25 · el mínimo que cuenta es lo que el banco puede cobrar este mes: el mínimo, o lo que se debe si es menos (saldo + intereses del mes + póliza); 0 sin saldo */
+const dueMin=d=>d.balance>.005?Math.min(d.min,(d.ins||0)+cents(d.balance+cents(Math.max(d.balance,0)*(d.apr||0)/1200))):0;
+const mins=()=>S.debts.reduce((s,d)=>s+dueMin(d),0); /* v7.25 · solo deudas con saldo */
 const totalDebt=()=>S.debts.reduce((s,d)=>s+d.balance,0);
 function principalOf(p){return Math.max(0,p.total-p.interest-p.ins);}
 const principalPaid=()=>S.payments.reduce((s,p)=>s+principalOf(p),0);
@@ -1069,7 +1071,7 @@ function simulate(debts,budget,method,opts={}){
   const ds=debts.map(d=>({...d}));const total=ds.reduce((t,d)=>t+d.balance,0);let interest=0,fees=0,payoff={},alloc=opts.trace?ds.map(()=>0):null,target=null;
   if(total<=.005)return{ok:true,months:0,interest:0,fees:0,payoff,first:null,alloc,target};
   budget=cents(budget);
-  const liveMins=cents(ds.reduce((t,d)=>t+(d.balance>.005?d.min:0),0));
+  const liveMins=cents(ds.reduce((t,d)=>t+dueMin(d),0));
   if(budget<liveMins-.005)return{ok:false,short:true,months:Infinity,interest:0,fees:0,payoff,first:null,alloc:null,target:null};
   let carry=0;
   for(let month=1;month<=1200;month++){
@@ -1095,7 +1097,7 @@ function monthInterest(){return S.debts.reduce((s,d)=>s+d.balance*(d.apr||0)/120
 function monthCost(ds=S.debts){return ds.reduce((s,d)=>s+(d.balance>.005?d.balance*(d.apr||0)/1200+(d.ins||0):0),0);}
 /* v7.25 · el mes 1 del motor, deuda por deuda, en colones enteros; la suma es el pago del mes (invariante 1) */
 function monthSplit(debts,budget,method){const R=simulate(debts,budget,method,{trace:true});
-  if(R.short)return{short:true,amount:debts.map(d=>d.balance>.005?Math.round(d.min):0),target:null,clears:debts.map(()=>false)};
+  if(R.short)return{short:true,amount:debts.map(d=>Math.round(dueMin(d))),target:null,clears:debts.map(()=>false)};
   const a=R.alloc||debts.map(()=>0),r=a.map(x=>Math.floor(x+1e-9));let left=Math.round(a.reduce((t,x)=>t+x,0))-r.reduce((t,x)=>t+x,0);
   a.map((x,i)=>i).filter(i=>a[i]>0).sort((i,j)=>(a[j]-r[j])-(a[i]-r[i])).forEach(i=>{if(left>0){r[i]++;left--;}});
   return{short:false,amount:r,target:R.target,clears:debts.map(d=>d.balance>.005&&R.payoff[d.id]===1)};}
@@ -1311,7 +1313,7 @@ function stepsHTML(){const L=stepsList().slice(0,3);if(!L.length)return '';const
 
 let wiz=null;
 function wizOpen(){if(tourI>=0)endTour();wizDir='fade';wiz={step:0,edit:null,debts:S.debts.filter(d=>!isOnbDebt(d)).map(d=>({...d})),budget:S.budget||0,fund:S.fund.monthly||0,method:S.method||'snowball'};render();}
-const wizMins=()=>wiz.debts.reduce((s,d)=>s+d.min,0);
+const wizMins=()=>wiz.debts.reduce((s,d)=>s+dueMin(d),0); /* v7.25 · solo deudas con saldo, lo que se puede cobrar */
 function wizRead(){const ty=(document.querySelector('#wType .on')||{dataset:{v:'card'}}).dataset.v,unk=$('wUnk').checked,aprTxt=$('wApr').value.trim();
   const d={id:uid(),name:$('wName').value.trim(),type:ty,balance:num('wBal'),apr:unk?capRate():num('wApr'),aprUnknown:unk,min:num('wMin'),due:Math.round(num('wDue')),ins:ty==='loan'&&$('wIns')?num('wIns'):0};
   const empty=!d.name&&!$('wBal').value.trim()&&!$('wMin').value.trim()&&!aprTxt&&!unk&&!$('wDue').value.trim();
