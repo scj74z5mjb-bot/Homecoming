@@ -143,6 +143,7 @@ Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguien
 - **Uso:** `stickerFR` usa la imagen `stk_<id>` si existe y el sticker de código si no. La imagen va dentro del mismo contenedor de siempre, así que conserva la rotación (`--r`), la caída de 700 ms y la sombra. La imagen es decorativa (`alt=""`): el nombre del logro ya está escrito al lado.
 - **Sin cambio visible en v7.17:** mientras `arte/stickers/` esté vacía, la app se ve igual que v7.16.
 - **Cada lote integrado es una versión nueva:** sube el caché en `app/sw.js`.
+- **Formas (decisión de Wilmer, 2026-09-27):** cada sticker puede tener una forma distinta (círculo, óvalo, cuadrado redondeado, estrella, hexágono…). Se lo pidió así a Astra; reemplaza la regla del prompt de una forma recortada a mano por grupo. Se mantienen el borde crema grueso, el brillo, la letra y el pie «homecoming / No. XX».
 - **Idioma (decisión de Wilmer, 2026-09-27):** primero los 26 en español. Después se hace un segundo set en inglés. Mientras no exista el set en inglés, la app en inglés muestra los stickers en español. Cómo se nombran e integran los de inglés se define en este spec antes de generarlos.
 - **Peso:** cada sticker suma a `index.html`. Se mide con el primer lote y entra en la decisión de peso pendiente (sección 6c).
 
@@ -228,7 +229,7 @@ Pendiente: la sección 2 (modelo de datos) no incluye campos que el código ya u
 Pruebas v7.17 (en el repo, Chromium): invariantes 1–6 y 8 ✓; idioma 439 = 439 ✓; deshacer, confirmación y recorrido ✓; motor = reimplementación (240 escenarios, 0 diferencias) ✓; onboarding, recorrido con tema, Armá tu plan, formularios a 390/360/320 y logros (9 de 26, caída 3) ✓; `stktest.py` nueva: 6 archivos malos rechazados sin escribir nada, integrar dos veces no duplica, el arte existente y el resto del archivo quedan idénticos, orden del script = `ACH`, sin stickers todo sigue en código, con 4 stickers de prueba la imagen sale a 288 px con rotación, sombra y caída en claro y oscuro ✓; cero errores de consola. Pendiente: ver en iPhone real (vista previa de Netlify).
 
 **v7.18 (2026-09-27):** primeros 4 stickers de Astra integrados, aprobados por Wilmer («Listas»): 01 MI PLAN, 02 LO BÁSICO, 03 PRIMER PAGO, 04 1 MES AL DÍA. Originales de 1254×1254 en `arte/stickers/`; en la app a 288 px, unos 25 KB cada uno dentro de `index.html` (2,857 KB → 2,958 KB; los 26 sumarían unos 660 KB). Texto con tildes correcto en los cuatro.
-Diferencias con el prompt, pendientes de decisión de Wilmer: las formas salieron geométricas (cuadrado redondeado, círculo, estrella de 5 puntas, óvalo), no recortadas a mano como la hoja de formas; los tres de «Para arrancar» debían ser la misma etiqueta (E) y salieron en tres formas distintas; el 03 es una estrella como las del grupo de horas; el 03 debía tener la esquina levantada y no la tiene.
+Formas distintas por sticker: pedido de Wilmer a Astra (ver 6i), no un error. El 03 salió sin la esquina levantada; se reemplaza en v7.19.
 Pruebas v7.18: las 8 ✓ (invariantes 1–6 y 8, idioma 439 = 439, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros 9 de 26 con caída 3, stktest con los 4 reales en claro y oscuro); cero errores de consola.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
