@@ -106,11 +106,11 @@ Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguien
 
 ## 6e2. Tu nombre (v7.20, aprobado por Wilmer, 2026-09-27; textos cambiados en v7.21)
 
-- Después de la bienvenida y antes de las tres preguntas de plata, una pantalla: «¿Cómo querés que te llamemos?», con la línea «Tu nombre o un apodo, para saludarte. Es opcional.» y el campo «Nombre o apodo» (v7.21, pedido de Wilmer: la pregunta invita a usar un apodo, no exige el nombre legal; «llamemos» porque la app habla en plural, como en «Arrancamos con un solo total») Un solo campo de texto (teclado normal, sugerencia de nombre del sistema, máximo 30 caracteres). Enter avanza. Botones «Siguiente» y «Saltar». No lleva «Paso X de 3»: las tres preguntas de plata siguen contándose 1, 2 y 3. Atrás conserva lo escrito; cambiar el tema también.
+- Después de la bienvenida y antes de las tres preguntas de plata, una pantalla: «¿Cómo te gustaría que te llame?», con la línea «Tu nombre o un apodo, para saludarte. Es opcional.» y el campo «Nombre o apodo» (v7.22, decisión de Wilmer: la pregunta invita a usar un apodo y habla en singular, más cercana; reemplaza «¿Cómo querés que te llamemos?» de v7.21). En inglés: «What would you like me to call you?» Un solo campo de texto (teclado normal, sugerencia de nombre del sistema, máximo 30 caracteres). Enter avanza. Botones «Siguiente» y «Saltar». No lleva «Paso X de 3»: las tres preguntas de plata siguen contándose 1, 2 y 3. Atrás conserva lo escrito; cambiar el tema también.
 - Es opcional de verdad: vacío o «Saltar» sigue igual y la app no saluda con nombre.
 - Se guarda en `S.name` (sin espacios de más). Vive solo en el teléfono y sale en el respaldo, como todo lo demás.
 - Se usa en dos lugares y nada más: arriba de Hoy «Hola, {name}. Hoy es {date}.» (sin nombre: «Hola. Hoy es {date}.») y en la revelación de horas «{name}, tu saldo es información…» (sin nombre, el texto de siempre).
-- Se cambia en Ajustes, en «Tus números», campo «Cómo te llamamos».
+- Se cambia en Ajustes, en «Tus números», campo «Cómo te llamo» (en inglés «What I call you»).
 - Los datos de ejemplo no traen nombre. «Borrar todo» lo borra.
 - El nombre es texto libre: se escapa antes de ponerlo en pantalla.
 - **Todo texto que escribe el usuario se escapa antes de ponerlo en pantalla como HTML (v7.21):** nombres de deudas y de gastos anuales, en listas, frases del plan, avisos, «¿Y si…?», Armá tu plan y campos de formulario. No se escapa donde el texto va como texto plano (avisos cortos, confirmación de «Quitar»), ni en el CSV ni en el archivo de calendario, porque ahí se vería «&amp;».
