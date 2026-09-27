@@ -2,7 +2,7 @@
 
 App de finanzas personales para Costa Rica: tu deuda en horas de tu vida, un plan para pagarla y un colchón para que un imprevisto no se vuelva deuda nueva. Todo vive en el teléfono del usuario; no hay servidor.
 
-**Versión actual:** v7.25 (caché `homecoming-v7.25`).
+**Versión actual:** v7.26 (caché `homecoming-v7.26`).
 
 ## Qué hay aquí
 

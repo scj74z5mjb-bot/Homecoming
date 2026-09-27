@@ -47,17 +47,17 @@ python onbtest.py        # bienvenida y onboarding
 python wiztest.py        # Armá tu plan de punta a punta, a 390/360/320
 python v710.py           # hojas y formularios: desbordes y alineación
 python achtest.py        # logros, stickers y carretes
-python mathcheck.py      # motor contra reimplementación independiente (240 + 320 escenarios; usa assert)
+python mathcheck.py      # motor contra reimplementación independiente (240 + 400 escenarios; usa assert)
 python stktest.py        # stickers de Astra: script de integración y uso en la app (usa assert)
 python nametest.py       # tu nombre: onboarding, saludo, Ajustes, borrar todo (usa assert)
 python hoytest.py        # Hoy, logo, carrete, chanchito, gastos básicos, edición en Armá tu plan, recorrido (usa assert)
-python v725test.py       # la matemática cuadra en todas las pantallas, historial, ahorro, álbum, tarrito (usa assert, reloj fijo)
+python v725test.py       # la matemática cuadra en todas las pantallas, historial, ahorro, álbum, tarrito, hallazgos de las revisiones (usa assert, reloj fijo)
 ```
 Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
 Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
 
-## Estado (2026-09-27, v7.25)
-Bienvenida con la casa tica, «¿Cómo te gustaría que te llame?» opcional (Hoy se titula «Hola, {nombre}»; el logo lleva a Hoy) y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan (con edición de deudas ya anotadas); recorrido de 3 pasos que sale solo una vez al entrar; próximos pasos dinámicos; hoja corta de gastos básicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (8 de Astra integrados, 01–08; el resto de código hasta que lleguen; cada sticker puede tener forma distinta, decisión de Wilmer); álbum con cajitas «homecoming No. NN» y sticker de cerca (copias de 960 px en `app/stk/`); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación. v7.25: revisión de la matemática (spec 6e5): la lista del mes sale del motor y suma el pago mensual, horas que cuadran en todas las pantallas, historial de pagos por deuda, entradas y salidas del ahorro con marcas de 1, 2 y 3 meses, «Cuánto va a cada deuda» en Tu plan.
+## Estado (2026-09-27, v7.26)
+Bienvenida con la casa tica, «¿Cómo te gustaría que te llame?» opcional (Hoy se titula «Hola, {nombre}»; el logo lleva a Hoy) y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan (con edición de deudas ya anotadas); recorrido de 3 pasos que sale solo una vez al entrar; próximos pasos dinámicos; hoja corta de gastos básicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (8 de Astra integrados, 01–08; el resto de código hasta que lleguen; cada sticker puede tener forma distinta, decisión de Wilmer); álbum con cajitas «homecoming No. NN» y sticker de cerca (copias de 960 px en `app/stk/`); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación. v7.25: revisión de la matemática (spec 6e5): la lista del mes sale del motor y suma el pago mensual, horas que cuadran en todas las pantallas, historial de pagos por deuda, entradas y salidas del ahorro con marcas de 1, 2 y 3 meses, «Cuánto va a cada deuda» en Tu plan. v7.26: arreglos de dos revisiones adversariales (mínimo que se cobra, meta con saldo, deudas quitadas, Armá tu plan con los pagos del mes, deshacer y stickers, fechas, montos con coma decimal, nombres largos).
 
 ## Pendientes
 - **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`. La app ya está lista (spec 6i): `python herramientas/integrar_stickers.py` revisa e integra; después subir el caché y correr las pruebas. La ortografía del texto de cada sticker se revisa mirándolo: el script no la verifica. Idioma (decidido 2026-09-27): primero los 26 en español; después un segundo set en inglés.
