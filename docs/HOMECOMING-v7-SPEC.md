@@ -174,6 +174,7 @@ Wilmer pidió revisar que toda la matemática funcione y cuadre. Una auditoría 
 - «Tu ahorro cubre {cover}. Los otros {rest} salen del pago a deudas, pero no cambia el mes en que terminás.» (sorpresa sin cambio)
 - «Con «la más chiquita primero» pagarías {diff} menos de intereses en total ({hours} horas).»
 - «No podés usar más de lo que tenés ahorrado ({fund}).»
+- «¡Se llenó! Ganaste: {name}.» (antes «{name} es tuyo», que fallaba con los logros en femenino como «Una jornada completa»)
 - Hojas nuevas: historial de pagos, entradas y salidas, «Cuánto va a cada deuda», álbum y sticker de cerca (textos en el diccionario, ES y EN).
 
 ### D. Para decisión de Wilmer (no se toca todavía)
