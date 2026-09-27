@@ -165,6 +165,7 @@ Wilmer pidió revisar que toda la matemática funcione y cuadre. Una auditoría 
 - **Salario en 0 en Ajustes:** no se acepta; queda el anterior.
 - **Ahorro:** meses de ahorro con un decimal hacia abajo en toda la app (2.25 → 2.2), igual que la barra y los logros; el mes de la meta es correcto también los días 29 a 31; con gastos básicos en 0, la tarjeta pide agregarlos en vez de mostrar una meta de ₡0.
 - **Gastos del año:** el total «Apartá ₡X al mes» es la suma exacta de las filas.
+- **Números grandes:** en teléfonos angostos (320 px) «₡1,800,000» y «₡16,220,000» se partían en dos líneas («₡1,800,0 / 00»); ahora un número no se parte: si no cabe al lado del dibujo, baja entero.
 - **Próximos pasos:** «Armá tu plan» aparece si no hay deudas; «Tu pago no cubre los intereses» también con pago en 0.
 
 ### C. Textos nuevos (propuestos; se pueden cambiar)
