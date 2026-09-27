@@ -21,7 +21,7 @@ async def main():
     # 1) con nombre (con caracteres raros): pantalla, Enter, Atrás conserva, tema conserva, revelación y Hoy
     ctx,pg,errs=await nueva()
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
-    R['name_screen']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='¿Cómo te llamás?'
+    R['name_screen']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='¿Cómo querés que te llamemos?'
     R['name_no_step_count']='Paso' not in await pg.evaluate("document.querySelector('.onb').textContent")
     raro='<b>Ana</b> & $1'
     await pg.fill('#onbName',raro)
@@ -43,7 +43,7 @@ async def main():
     # 2) Ajustes cambia y borra el nombre
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
     R['settings_field']=await pg.evaluate("document.getElementById('sName').value")==raro
-    R['settings_label']=await pg.evaluate("document.querySelector('label[for=sName]').textContent")=='Tu nombre'
+    R['settings_label']=await pg.evaluate("document.querySelector('label[for=sName]').textContent")=='Cómo te llamamos'
     await pg.fill('#sName','  Wilmer  '); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
     R['settings_saves_trimmed']=await pg.evaluate("S.name")=='Wilmer' and (await pg.evaluate(lead)).startswith('Hola, Wilmer. Hoy es ')
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
@@ -73,7 +73,26 @@ async def main():
     R['demo_no_name']=await pg.evaluate("!sample().name")
     R['errors_2']=errs; await ctx.close()
 
-    # 5) la pantalla del nombre no se desborda a 390, 360 y 320
+    # 5) v7.21 · nombres de deudas y gastos anuales con caracteres HTML: se ven como texto, no se inyectan
+    ctx,pg,errs=await nueva()
+    raro='<u>BAC</u> & "Q"'
+    await pg.evaluate("(r)=>{S=sample();S.onboarded=true;S.debts[0].name=r;S.yearly=[{id:'y1',name:r,amount:120000,month:12}];save();render();}",raro)
+    vistos={}
+    for tb in ('today','debts','savings','progress'):
+      await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(250)
+      vistos[tb]=await pg.evaluate("(r)=>({inj:!!document.querySelector('#view u'),txt:document.getElementById('view').textContent.includes(r)})",raro)
+    R['escape_no_injection']=all(not v['inj'] for v in vistos.values())
+    R['escape_text_shown']=vistos['debts']['txt'] and vistos['savings']['txt']
+    await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
+    await pg.click('[data-action=edit]'); await pg.wait_for_timeout(350)
+    R['escape_edit_value']=await pg.evaluate("document.getElementById('dName')&&document.getElementById('dName').value")==raro
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(200)
+    await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
+    await pg.click('[data-action=extra]'); await pg.wait_for_timeout(350)
+    R['escape_sheet_no_injection']=await pg.evaluate("!document.querySelector('#sheet u')")
+    R['errors_escape']=errs; await ctx.close()
+
+    # 6) la pantalla del nombre no se desborda a 390, 360 y 320
     lay=[]
     for W in (390,360,320):
       ctx,pg,errs=await nueva(W)
