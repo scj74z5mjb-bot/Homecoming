@@ -1,0 +1,69 @@
+import asyncio,json,re
+from playwright.async_api import async_playwright
+URL='file://"+__import__("os").path.abspath("../app/index.html")+"'
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1194/chrome-linux/chrome'); R={}; fails=[]
+    ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='es-CR',color_scheme='dark'); pg=await ctx.new_page(); errs=[]
+    pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+    await pg.goto(URL); await pg.wait_for_timeout(400)
+    state=lambda: pg.evaluate("({onb:document.body.classList.contains('onb-mode'),onboarded:S.onboarded,step:onbStep,wiz:wiz?wiz.step:null,tab,debts:S.debts.length,dark:isDark(),view:(document.querySelector('#view h1')||{}).textContent})")
+    async def toggle(label,times=2):
+      before=await state()
+      for _ in range(times): await pg.click('header [data-action=theme]'); await pg.wait_for_timeout(120)
+      after=await state()
+      same=all(before[k]==after[k] for k in ['onb','onboarded','step','wiz','tab','debts','view'])
+      if not same: fails.append((label,before,after))
+      return same
+    # --- the exact sequence from the recording: welcome, theme, double tap, language, theme
+    R['welcome_theme_x1']=await toggle('welcome',1); R['welcome_theme_x2_fast']=await toggle('welcome-double',2)
+    await pg.click('[data-action=onb-lang][data-l=en]'); await pg.wait_for_timeout(150); R['welcome_en_theme']=await toggle('welcome-en',1); await pg.click('[data-action=onb-lang][data-l=es]'); await pg.wait_for_timeout(100); await toggle('welcome-es',1)
+    await pg.click('[data-action=onb-lang][data-l=es]'); await pg.wait_for_timeout(150)
+    await pg.reload(); await pg.wait_for_timeout(400); R['reload_after_theme_still_welcome']=(await state())['onb']
+    # --- onboarding steps: typed values survive the theme toggle
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
+    R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535656'
+    await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','64646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    await pg.fill('#onbIn','4646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    R['pay_gt_salary_warned']=await pg.evaluate("document.getElementById('onbErr').textContent")
+    await toggle('onb-step3',1)
+    await pg.fill('#onbIn','950000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+    R['reveal']=await pg.evaluate("document.querySelector('.onb .big').textContent"); await toggle('onb-reveal',2)
+    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+    # --- every tab, both themes
+    for tb in ['today','debts','savings','progress']:
+      await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(150); await toggle('tab-'+tb,2)
+    # --- wizard, each step, with theme toggles in the middle
+    await pg.evaluate("tab='debts';render()"); await pg.click('#wizBanner [data-action=wiz-open]'); await pg.wait_for_timeout(250); await toggle('wiz0',1)
+    await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    await pg.click('#wType [data-v=loan]'); await pg.fill('#wName','Préstamo'); await pg.fill('#wBal','400000'); await pg.check('#wUnk'); await pg.fill('#wMin','30000'); await pg.fill('#wDue','30'); await pg.fill('#wIns','2000')
+    await toggle('wiz1-filled',1)
+    R['wiz_form_kept']=await pg.evaluate("[document.getElementById('wName').value,document.getElementById('wBal').value,document.getElementById('wUnk').checked,document.getElementById('wApr').disabled,(document.querySelector('#wType .on')||{}).dataset.v,document.getElementById('wIns').value]")
+    await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
+    await pg.fill('#wName','Tarjeta'); await pg.fill('#wBal','150000'); await pg.fill('#wApr','40'); await pg.fill('#wMin','15000'); await pg.fill('#wDue','5')
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wBudget','90000'); await toggle('wiz2',1)
+    R['wiz_budget_kept']=await pg.evaluate("document.getElementById('wBudget').value")
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wFund','10000'); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    await toggle('wiz4',2); await pg.click('.wz-opt.rec [data-action=wiz-choose]'); await pg.wait_for_timeout(250); await toggle('wiz5',1)
+    await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
+    # --- reminders file
+    R['reminder_button']=await pg.evaluate("tab='today';render();!!document.querySelector('#payList [data-action=reminders]')")
+    ics=await pg.evaluate("remindersICS()")
+    lines=ics.split('\r\n')
+    R['ics_events']=ics.count('BEGIN:VEVENT'); R['ics_alarms']=ics.count('BEGIN:VALARM')
+    R['ics_balanced']=all(ics.count('BEGIN:'+k)==ics.count('END:'+k) for k in ['VCALENDAR','VEVENT','VALARM'])
+    R['ics_max_line_octets']=max(len(l.encode()) for l in lines)
+    R['ics_rules']=re.findall(r'RRULE:[^\r]+',ics); R['ics_starts']=re.findall(r'DTSTART:\d+',ics); R['ics_summaries']=re.findall(r'SUMMARY:[^\r]+',ics)
+    pass
+    R['download_name']='(skipped: opens in Calendar on iPhone)'
+    # --- settings: no debug line, honest reset, reset returns to welcome
+    await pg.evaluate("shSettings()"); await pg.wait_for_timeout(250)
+    R['settings_debug_gone']=await pg.evaluate("!document.getElementById('sheetBody').textContent.includes('Textos revisados')")
+    R['reset_label']=await pg.evaluate("document.querySelector('#sheetBody [data-action=reset]').textContent")
+    await pg.click('#sheetBody [data-action=reset]'); await pg.wait_for_timeout(200); R['reset_confirm']=await pg.evaluate("document.getElementById('confirm').textContent.trim().slice(0,90)")
+    await pg.click('#confirmYes'); await pg.wait_for_timeout(400); R['after_reset_welcome']=(await state())['onb']
+    await toggle('welcome-after-reset',2)
+    await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(300); R['demo_ok']=await pg.evaluate("S.onboarded===true&&S.debts.length===3&&!document.body.classList.contains('onb-mode')")
+    await pg.reload(); await pg.wait_for_timeout(400); R['demo_survives_reload']=await pg.evaluate("!document.body.classList.contains('onb-mode')&&S.debts.length===3")
+    R['toggle_failures']=fails; R['errors']=errs; await b.close(); print(json.dumps(R,ensure_ascii=False,indent=0))
+asyncio.run(main())
