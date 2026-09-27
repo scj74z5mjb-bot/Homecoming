@@ -1,0 +1,214 @@
+# Homecoming v7 — especificación (fuente de verdad)
+
+Versión 0.2 · 2026-09-26 (0.1 era del 2026-09-24) · Este documento manda sobre el código. Si el código y el spec no coinciden, el bug está en el código.
+
+## 1. Qué es v7
+
+Consolidación de v6.15. Cero features nuevas. Tres preguntas, una pantalla por pregunta:
+
+| Pantalla | Pregunta que contesta | Lo único que muestra |
+|---|---|---|
+| Hoy | ¿Qué hago este mes? | Una frase con tres datos: qué pagar, cuánto queda libre, horas en casa. Lista de pagos del mes. |
+| Deudas | ¿Cómo salgo de esto? | Total en colones y horas. El plan en dos frases. Orden de ataque. Lista de deudas. `Cambiar mi pago` · `¿Y si…?` |
+| Ahorro | ¿Cómo ahorro sin descuidar la deuda? | Fondo de emergencia en meses. Gastos anuales con apartado mensual. Aguinaldo repartido. |
+| Progreso | ¿Cuánto llevo? | Horas en casa (lámpara). Barra de capital pagado. Logros. Historial. |
+
+Ajustes (tuerca): idioma, tema, tus números, respaldo. Nada más.
+
+Fuera de v7 (parqueado, no borrado): tour de 9 pasos (se reemplaza por 3 pasos a pedido, una vez que las pantallas estén cerradas), calendario como tab, "Dinero" como tab, escenarios como tab, Cash Flow Index como opción visible, "saldo vinculado", "cómo pagaste", copos/snowflakes como concepto separado (un pago extra es un pago), reflexión semanal, notas, muestras de plan.
+
+## 2. Un solo modelo de datos
+
+```
+S = {
+  lang: 'es'|'en', theme: 'auto'|'light'|'dark',
+  salary, hours, essentials, payday, budget, method: 'snowball'|'avalanche',
+  debts: [{id, name, balance, apr, min, due, ins}],
+  fund: {balance, monthly},
+  yearly: [{id, name, amount, month}],
+  aguinaldo,
+  payments: [{id, debt, date, total, interest, ins}]
+}
+```
+
+Reglas:
+- Todo lo demás se deriva. Nunca se guarda un total, un pago mensual ni horas. Se calculan.
+- No existe "modo saldo total" separado. Si el usuario no quiere detallar, se crea una sola deuda llamada "Todas mis deudas". Misma estructura, misma lista.
+- El DOM nunca es fuente de verdad. Un input escribe en S y S vuelve a renderizar. (v6 leía `$('payS').value` y `$('bIncome').value` al guardar: por eso había dos pagos mensuales distintos.)
+- Una deuda con saldo 0 y nombre por defecto no se crea. El formulario no guarda hasta que hay nombre y saldo. (v6: "Enfocate en New debt · ₡303,000" con la deuda en ₡0.)
+- Capital pagado = total − intereses − pólizas. Solo el capital baja el saldo y trae horas.
+
+## 3. Motor (reglas de cálculo)
+
+- Interés mensual = saldo × tasa anual / 1200. Presupuesto total fijo. Primero mínimos (menos pólizas), el resto a UNA deuda según el orden. Cuando una queda en cero, su mínimo se suma al resto (rollover).
+- Snowball = menor saldo primero. Avalancha = mayor tasa primero. Cash Flow Index se elimina de la interfaz.
+- Si el presupuesto no cubre los mínimos: el plan no se simula; Deudas muestra la frase de faltante en rojo.
+- "Pierdo el trabajo": ingreso = 0. Se responde meses de cobertura = fondo / (esenciales + mínimos). No se calcula fecha de fin ni "pago ajustado".
+- "Gasto sorpresa": primero sale del fondo; lo que no cubre el fondo se resta del primer mes del plan.
+- "Me sube el salario": la mitad del aumento va al plan; se reporta meses antes.
+- Fecha de libertad: NO se muestra (decisión con la primera tester). Se muestra el horizonte cercano: "X queda en cero en unos N meses".
+- Dinero libre del mes = salario − esenciales − presupuesto de deudas − ahorro mensual − apartado anual mensual.
+
+## 4. Idioma
+
+- Diccionario por clave (`t('hero_pay')`), NO por frase en inglés. v6 traducía el DOM ya renderizado buscando la frase inglesa exacta; cualquier frase compuesta en código (`(buf/needs).toFixed(1)+' months'`) quedaba en inglés. Por eso "1.4 months", "Cover minimums first…", "173 hours".
+- Ninguna frase se compone concatenando. Se usan plantillas con `{variables}`.
+- Al arrancar, `i18nCheck()` compara claves ES y EN. Si falta una, es error de consola y el ajuste muestra ✗. Antes de entregar: ✓ obligatorio.
+- Español costarricense, voseo, sin jerga: "lo básico", "te pagan", "la más chiquita", "la más cara". Prohibido: "reserva", "día de pago", "índice", "saldo vinculado".
+- Formato de dinero: ₡ + separador de miles con coma (₡520,000), igual que v6 y que los bancos ticos.
+
+## 5. Invariantes que se prueban antes de cada entrega
+
+1. Sumar los pagos del mes en Hoy = presupuesto (S.budget), siempre.
+2. Cambiar el orden de ataque nunca cambia el presupuesto ni los mínimos.
+3. Más presupuesto nunca termina más tarde. Un pago extra nunca aumenta intereses totales.
+4. Quitar una deuda pagada nunca alarga el plan.
+5. "Pierdo el trabajo" nunca muestra un pago mensual ni una fecha.
+6. Con la app en español, ningún nodo de texto contiene "month", "hours", "less", "plan" en inglés (test automático sobre el DOM renderizado).
+7. Cada pantalla se renderiza sin errores de consola en ES/EN × claro/oscuro (Playwright, 390×844).
+8. Un pago con intereses + pólizas > total no se puede guardar.
+
+## 6. Sistema visual
+
+Regla: el lenguaje visual de v6.15 se conserva tal cual. v7 cambia el esqueleto, no la piel. (Decisión de Wilmer, 2026-09-25: el diseño v6 fue compartido, gustó, y atrae al público que se busca. No se rediseña.)
+
+Se toman de v6.15 sin modificar: los tokens de color claro y oscuro (`--ink`, `--card`, `--hair`, `--cta` índigo, `--apricot`, `--green`), la tipografía (`Georgia, 'Iowan Old Style'` para titulares con tracking cerrado; sans del sistema para todo lo demás; los números grandes en sans a 700), las tarjetas con borde hairline y radio 20 sin sombra, los eyebrows en mayúsculas pequeñas, la tarjeta de foco en `--accent-soft` con borde índigo, los chips de 10 px, los botones de 13 px, las filas numeradas 01/02/03 de "Tus próximos pasos", la ilustración flotada arriba a la derecha de cada tarjeta (88×66) con versión día/noche, el héroe de logros con la lámpara.
+
+Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguiente logro. Cualquier otro cambio visual se propone en este documento y se aprueba antes de tocar CSS.
+
+## 6b. Interacciones aprobadas (2026-09-25)
+
+- **Ya pagué**: al confirmar, la tarjeta azul "Lo que sigue" sale (escala 0.96 + fade, 280 ms) y todo lo de abajo sube a su lugar (View Transitions API, `document.startViewTransition`; sin la API o con "reducir movimiento", el cambio es instantáneo). Un consejo aparece al final de Hoy solo en esa sesión y solo después de un pago. Nunca en otro momento. Los consejos rotan por día, uno por vez, texto en ambos idiomas.
+- **Tarrito** en Progreso: se llena con las horas hacia el siguiente logro (un tarrito por logro). Al llenarse: las monedas saltan (22 monedas, 950 ms, albaricoque e índigo), aviso "¡Se llenó!", y el tarrito vuelve a vacío para el siguiente. Con "reducir movimiento" no hay salto: el tarrito aparece lleno y luego vacío. La lámpara pasa a ilustrar la tarjeta "Cuánto del camino llevás".
+- **Nativo primero**: teclados (`inputmode`), selector de fecha, select, scroll, safe areas y `prefers-color-scheme` son del sistema. Excepción única: confirmaciones destructivas usan la hoja propia (Cancelar / Quitar), porque `confirm()` no se traduce, no se puede estilizar y bloquea la app.
+- Todo elemento tocable mide al menos 44×44 px (por encima del mínimo WCAG 2.2 de 24×24).
+
+## 6c. Ilustración integrada (actualizado 2026-09-26, reemplaza la versión del 2026-09-25)
+
+- **Arte de tarjetas: imagen generada, no código.** Las tarjetas vectoriales de la ronda 7 quedan retiradas: no llegaron al acabado de v6. Las ilustraciones las genera un modelo de imagen (ChatGPT) en el lenguaje de la ventana y la silla de v6; el código solo integra, convierte a noche y verifica.
+- **Set aprobado (20 piezas), cerrado el 2026-09-26.** Nueve de v6 sin cambios: window, chair, clock, envelope, mug, plant, receipt, scale, cards. Once nuevas: door, calendar, sunrise, umbrella, wallet, wings (avión de billete saliendo de dos libros), piggy (chanchito sobre cómoda índigo), hourglass (reloj de arena en repisa con vela), key (portallaves con llave y bolsa índigo con el logo), lamp (lámpara colgante sobre puf índigo con sudadera), house (casa tica: techo de zinc, corredor con mosaico, rejas, ventana encendida, mecedora).
+- **Fuente de los archivos:** `homecoming-aprobadas.zip` (día y noche, resolución completa). Es la única fuente válida. La carpeta `2-arte-listo-para-integrar/` del traspaso del 2026-09-26 es anterior a los redibujos: no se usa.
+- **Arreglos hechos en código (aprobados):** techo, puerta y arbusto de la casa al índigo #304DB5 y mecedora a la paleta; cubierta del libro (wings) y cómoda (piggy) al índigo plano; borde derecho de la mesa de la billetera trazado; logo 01 real (SVG de la app) en la bolsa de key, crema con puerta albaricoque.
+- **Noche:** conversión automática v2 (máscaras suaves) para door, calendar, umbrella, wallet, wings, piggy, hourglass. Hechas a mano: lamp (el foco sigue encendido), house (arte de día sin convertir; la conversión la ensuciaba), key (logo vuelve a ponerse encima), sunrise (sol, rayos y reflejo en crema: se lee como luna).
+- **Tamaño real en pantalla:** 88×66 en tarjetas y grupos de logros (72×54 en teléfonos angostos); héroe hasta 240 px. Toda revisión de arte se hace a ese tamaño. Archivos de la app a 800×600 webp (suficiente para 240 px a 3×).
+- **Regla de repetición:** ninguna escena nueva repite ventana con cortina, mesa redonda color durazno, maceta, sillón, libros, repisa, vela, puerta, taza, llave o bolsa de otra pieza. Cada tarjeta necesita una masa índigo.
+- Compañero: el tarrito con anteojos (OG), sin cambios. Monedas v2 y stickers con letra a mano, sin cambios.
+- Pendiente: decidir si el arte va dentro de `index.html` (como hoy en v7) o en una carpeta `img/` (como v6.24). Con 20 pares de imágenes el archivo único pasaría de ~530 KB a unos 2 MB; se decide al integrar, midiendo el tiempo de primera apertura.
+
+## 6e. Bienvenida y onboarding (aprobado por Wilmer, 2026-09-26)
+
+- Primera apertura (nada guardado en el teléfono): bienvenida con la casa tica como imagen principal. Textos aprobados de v6: «Tu compañero financiero», «Tu ritmo. Tu plan.», «Entendé tu deuda…», «Un plan puede cambiar. Tu valor no.», «No necesitás cuenta. Tus datos financieros se quedan con vos.» Botones: Empezar · Ver con datos de ejemplo. Selector de idioma. Sin barra de pestañas ni Ajustes mientras dura.
+- Tres preguntas, una por pantalla, teclado numérico, Enter avanza, Atrás conserva lo escrito: 1) ¿Cuánto debés en total? 2) ¿Cuánto pagás al mes, en total, a tus deudas? 3) ¿Cuánto te llega al mes? (salario neto). Monto mayor que cero en las tres.
+- Revelación: la puerta abierta, las horas en grande (deuda ÷ (salario ÷ 173)), «Tu saldo es información…», y una nota honesta de lo que se asumió. Botón Entrar → Hoy.
+- Se crea una sola deuda «Todas mis deudas» (regla de la sección 2) con saldo = lo que debés, mínimo = lo que pagás, presupuesto = lo que pagás, tasa 20 % anual (el mismo valor por defecto de v6), vence el 15, te pagan el 30, gastos básicos 0. Todo se afina después en Deudas y Ajustes; la nota de la revelación lo dice.
+- «Ver con datos de ejemplo» carga el ejemplo de siempre. «Borrar todo» en Ajustes vuelve a la bienvenida (antes cargaba el ejemplo).
+- Plural: «1 meses», «1 horas», «1 months», «1 hours» se corrigen en `t()` para cualquier plantilla.
+
+## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
+
+- «Tus próximos pasos» es una lista de cosas por hacer, no un resumen. Cada paso tiene una condición para aparecer y otra para irse, medidas con datos que la app ya guarda. Se muestran máximo 3, en este orden: 1) Tu pago no cubre los intereses (pago ≤ intereses del mes); 2) Armá tu plan (no hay deudas, o solo existe la deuda única del onboarding, o el plan no se armó); 3) Pagos de este mes (hay pendientes; vuelve cada mes); 4) Tus gastos básicos (en 0); 5) Empezá tu ahorro de emergencia (saldo y aporte en 0); 6) Revisá una tasa (alguna deuda usa la tasa máxima porque el usuario marcó «No la sé»); 7) Gastos que vienen una vez al año (ninguno anotado; se puede cerrar con «No tengo»); 8) Tu aguinaldo (del 1 de noviembre al 20 de diciembre, sin monto).
+- Arriba, «X de 4 listos» con una barra, contando los cuatro pasos de arranque (plan, gastos básicos, ahorro, gastos del año). Desaparece cuando están los cuatro.
+- Cuando un paso se cumple, desaparece y el siguiente sube. Si no queda ninguno, la tarjeta completa desaparece.
+- «Tu plan» y «Siguiente logro» salen de esta tarjeta: viven en Deudas y en Progreso.
+
+## 6g. Armá tu plan (aprobado por Wilmer, 2026-09-26)
+
+- Pantalla completa, sin pestañas, con el mismo estilo del onboarding. Se abre desde el paso «Armá tu plan», desde el aviso en Deudas (cuando solo existe la deuda única) y desde «Revisar mi plan paso a paso» en la tarjeta del plan.
+- Inicio: qué se va a hacer, qué tener a mano (app o estados de cuenta), «Si salís antes de terminar, no se cambia nada». Nada se guarda hasta el final.
+- Paso 1, tus deudas una por una: tipo (tarjeta o préstamo, explicado en una línea), nombre, cuánto debés hoy (dónde verlo), tasa al año (con «¿Dónde la encuentro?» y «No la sé»), pago del mes, día de pago, y pólizas solo en préstamos. «Guardar y agregar otra» / «Ya anoté todas». Las deudas reales que ya existían aparecen en la lista y se pueden quitar; la deuda única del onboarding se reemplaza.
+- «No la sé» usa la tasa máxima legal vigente en Costa Rica para créditos que no son microcréditos: 36,48 % en colones y 30,11 % en dólares (BCCR, segundo semestre 2026). Es el peor caso, así el plan no queda corto. La deuda queda marcada y aparece el paso «Revisá una tasa». Hay que actualizar este número cada enero y julio.
+- Paso 2, cuánto podés pagar al mes: mínimo la suma de los mínimos; muestra el extra; avisa si el pago no cubre los intereses.
+- Paso 3, cuánto apartás al mes para imprevistos (cero vale): muestra lo que queda libre o lo que falta, si hay gastos básicos.
+- Paso 4, el método, con los números del usuario (se salta si hay una sola deuda): la más chiquita primero (bola de nieve) y la más cara primero (avalancha), cada una con primera deuda en caer, cuándo termina todo e intereses en colones y en horas. Se recomienda la avalancha solo si ahorra al menos una semana de trabajo (40 horas) en intereses; si no, la bola de nieve.
+- Resultado: qué se paga este mes a cada deuda (la suma es el pago mensual), cuál cae primero y cuándo su pago pasa a la siguiente, cuándo termina todo, el ahorro. «Empezar mi plan» guarda deudas, pago, ahorro y método.
+- Todos los números salen del mismo motor (`simulate`) que usa la app. Pagos viejos de una deuda que se quita conservan su nombre en el historial.
+
+## 6h. Logros de colección y números que ruedan (v7.14, 2026-09-26, pedido por Wilmer)
+
+- **Logros en siete grupos (26):** Para arrancar (plan armado, gastos básicos, primer pago) · Al día (1, 2, 3, 6 y 12 meses seguidos con todas las deudas pagadas dentro del mes) · Tu colchón (primer ahorro; 1, 2 y 3 meses de gastos básicos cubiertos) · Plata extra (1 y 5 pagos extra) · Horas a casa (8, 40, 173, 346, 519, 1038, 2076) · Deudas saldadas (una en cero; todas en cero) · Sorpresas (ocultas hasta que pasan: pagar antes del día 5, dos pagos el mismo día, un pago en diciembre).
+- **Presentación:** en la misma tarjeta de Progreso, lista con scroll interno (460 px), contador «X de 26» con barra, grupos con título. Cada fila: a la izquierda la cajita del sticker (punteada si falta; el sticker pegado y ligeramente torcido si ya está), a la derecha nombre, explicación y «cuánto falta» (meses, horas o cantidad). Al ganarse un logro, el sticker cae y se asienta (700 ms) la próxima vez que se abre Progreso; si el usuario está en otra pantalla, sale un aviso «Logro nuevo: …». Los ganados se guardan en `S.earned`.
+- **«Al día»** cuenta meses consecutivos hacia atrás (incluido el actual si ya está completo) en los que cada deuda con saldo tuvo un pago del mes registrado; los pagos extra no cuentan como pago del mes.
+- **Stickers (v7.16, dirección de Wilmer):** la forma de Chiquita no se usa (es marca registrada). Se usan las seis formas dibujadas a mano de nuestro propio set Frutopia (estrella de puntas, óvalo, píldora, mancha, etiqueta y estrella grande), por grupo: etiqueta para arrancar, óvalo para al día, píldora para el colchón, mancha para plata extra y sorpresas, estrella para horas, estrella grande para «un año» y «en casa». Adentro se mantiene el diseño: texto del logro arriba, ventana redonda con la ilustración, wordmark «homecoming» y «No.» de serie, todo dentro del área segura de cada forma. Realismo, todo en SVG: contorno crema de troquel, brillo de luz (degradado blanco arriba a la izquierda) y reflejo diagonal; uno de cada tres stickers lleva arrugas (dos pliegues y una deformación leve de ruido) y otro de cada tres tiene la esquina levantada (pliegue con su sombra), salvo las estrellas. Colores por grupo: albaricoque, índigo, celeste (colchón) y tinta (sorpresas). Los 175 KB de los stickers viejos salieron del archivo. El panel sigue usando el arte por grupo hasta que lleguen las 26 ilustraciones únicas (`stk_<id>`).
+- **Números que ruedan (recuperado de v6):** cada dígito es un carrete que da una vuelta completa y se detiene; los carretes paran escalonados entre 0,9 y 1,8 s (el último tarda más). Ruedan la revelación de horas del onboarding, «Tu deuda en horas de tu vida» y «Ya de vuelta en casa» en Hoy, y las horas del tarrito en Progreso: la primera vez que se abre cada pantalla en la sesión y después de cada pago. Con «reducir movimiento» el número aparece fijo. El carrete aterriza en el mismo número redondeado que muestra el texto.
+- El tarrito sigue midiendo solo las horas hacia el siguiente logro de horas.
+
+## 7. Proceso
+
+- Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
+- Un solo autor del código por versión. Si otro LLM revisa, revisa contra este spec y contra las capturas, no edita.
+- Cada entrega trae: capturas ES/EN × claro/oscuro de las 4 pantallas y las hojas, la lista de invariantes con ✓/✗, y el diff de claves del diccionario.
+- Antes de cualquier edición grande: respaldo con fecha. Después: auditoría de funciones definidas vs llamadas.
+- Features nuevas (coach, importación de correo, mascota, chequeo mensual, gastos hormiga) entran solo cuando la beta con amigos cierre sin bugs de idioma ni de datos.
+
+## 8. Estado del port (2026-09-25)
+
+Hecho y verificado en Chromium (ES/EN × claro/oscuro): motor portado de v6.15 (idéntico en 6 corridas de prueba, hasta el céntimo); hoja propia Cancelar/Quitar (no queda ningún `confirm()` nativo); deshacer el último pago; respaldo JSON, restaurar, exportar CSV; símbolo de moneda; recorrido de 3 pasos a pedido desde Ajustes; semanas con pagos y pagos registrados; manifest, service worker, íconos, guía del tester, encuesta de v6; invariantes 1–8 automatizados en `test.py`.
+Pendiente: integrar el set de arte aprobado del 2026-09-26 (sección 6c); logo definitivo resuelto: 01 de v6; revisar los 6 consejos con ojo tico; probar en Safari real.
+
+
+**Integración del arte (2026-09-26):** base = `homecoming-v7-pwa.zip` del traspaso (caché v7.5), respaldada sin tocar. Las 11 piezas nuevas se agregaron al mapa `WEBP` (día y noche, 480×360 webp); ninguna línea de código fuera de ese mapa cambió (verificado por comparación). Caché → v7.6. Pruebas antes y después idénticas: invariantes 1–8 ✓, deshacer ✓, hoja de confirmación ✓, recorrido ✓, idioma 207 = 207 ✓, cero errores de consola. `index.html` pasa de 791 KB a 1,413 KB.
+Uso actual en v7: sunrise (Lo que sigue, recorrido), calendar (pagos del mes), wallet (hasta que te paguen), hourglass (debés en total), piggy (ahorro de emergencia), lamp (cuánto del camino llevás, recorrido). Sin usar todavía: door, umbrella, wings, key, house (propuesta de ubicación pendiente de aprobación).
+
+
+**v7.7 (2026-09-26), aprobado por Wilmer:** sombrilla en la hoja «¿Y si…?», llave (con logo) en Ajustes, avión de billete en la tarjeta del aguinaldo (reemplaza el tarrito chico que había ahí; el tarrito queda solo en Progreso). Botón de tema con íconos SVG de sol y luna en vez de emoji. Botón «Ver cómo se llena» quitado (la función queda, sin uso). Las 11 piezas nuevas pasan a resolución completa (1200×900), igual que las 9 de v6, como prueba: `index.html` 2,955 KB. Primera apertura medida en Chromium con red simulada: 4G 1.2 s (v7.5) · 2.2 s (arte a 480) · 4.8 s (resolución completa); 3G rápido 4.3 s · 7.5 s · 15.5 s. Después de la primera vez la app abre desde el caché, sin red. Decisión de peso pendiente con estos datos.
+Pruebas v7.7: invariantes 1–8 ✓, deshacer ✓, hoja de confirmación ✓, recorrido ✓, idioma 207 = 207 ✓, cero errores de consola, auditoría sin funciones duplicadas ni ids repetidos.
+**Bloqueante de beta encontrado:** v7 no tiene bienvenida ni onboarding. En la primera apertura `load()` carga `sample()`: un tester nuevo ve deudas de ejemplo (Tarjeta BAC, Carro) como si fueran suyas. v6 sí tenía onboarding guiado. Propuesta: bienvenida + 3 preguntas (lo que debés, lo que pagás al mes, tu salario) con la casa tica como imagen principal y la puerta al entrar. Requiere aprobación antes de tocar código.
+**Error de idioma encontrado:** «Terminás 1 meses antes» en «¿Y si…?». Falta singular/plural en esa plantilla (y probablemente en otras con {n} meses). Se corrige con claves _one/_other en el diccionario.
+
+
+**v7.8 (2026-09-26):** bienvenida y onboarding de la sección 6e construidos. Pruebas: invariantes 1–8 ✓, deshacer ✓, confirmación ✓, recorrido ✓, idioma 232 = 232 ✓, cero errores de consola; onboarding de punta a punta ✓ (monto vacío rechazado, Enter avanza, Atrás conserva, horas = deuda ÷ (salario ÷ 173), recargar mantiene la app, «Borrar todo» vuelve a la bienvenida, «Ver con datos de ejemplo» carga el ejemplo, inglés en oscuro); plural «1 mes / 1 hora» ✓.
+**Encontrado, pendiente de decisión:** cuando el pago mensual es menor que los intereses (ej. ₡10,000,000 al 20 % con ₡50,000 al mes), Deudas dice «Alcanza justo para los mínimos» y no avisa que la deuda crece. Hay que agregar una frase clara (propuesta: «Con {pay} al mes, los intereses —unos {interest}— son más que tu pago: así la deuda crece. Subir el pago o hablar con el banco cambia eso.»). También: con gastos básicos en 0, «Hasta que te paguen» muestra de más hasta que el usuario los agrega en Ajustes.
+
+
+**v7.9 (2026-09-26), frases aprobadas por Wilmer:** 1) Deudas avisa cuando el pago mensual no cubre los intereses del mes (suma de saldo × tasa ÷ 1200 de cada deuda): «Con {pay} al mes, los intereses (unos {interest}) son más que tu pago: así la deuda crece. Subir el pago o hablar con el banco cambia eso.» Reemplaza la línea de presupuesto en ese caso y no se muestra el orden de ataque. 2) Con gastos básicos en 0, «Hasta que te paguen» no muestra un monto: dice «Agregá tus gastos básicos para ver cuánto te queda» y el botón abre Ajustes.
+
+Pruebas v7.9: invariantes 1–8 ✓, idioma 235 = 235 ✓, onboarding completo ✓, aviso de intereses sí aparece con pago < intereses y no aparece con el ejemplo ✓ (ES y EN, claro y oscuro), tarjeta de gastos básicos en 0 ✓ y su botón abre Ajustes ✓, cero errores de consola.
+**Encontrado, pendiente:** con pago < intereses, «Tus próximos pasos · 02 Tu plan» dice «Agregá una deuda para armar tu plan», que es falso (la deuda existe; el plan no se puede simular). Propuesta: «Tu pago no cubre los intereses. Mirá tu plan.»
+
+
+**v7.10 (2026-09-26), pedido por Wilmer al probar v7.9 en su iPhone:**
+- **Formularios:** revisadas todas las hojas. En cada fila de dos campos los cuadros quedan alineados abajo aunque una etiqueta ocupe dos líneas; ningún campo se sale de la hoja (la fecha en iPhone se salía por la derecha).
+- **Tipo de deuda:** cada deuda es Tarjeta o Préstamo. Las tarjetas no tienen pólizas: el campo «Pólizas» solo aparece en préstamos, al editar la deuda y al registrar el pago. Deudas guardadas sin tipo: préstamo si tienen pólizas o el nombre dice préstamo/carro/hipoteca; tarjeta si dice tarjeta; si no, préstamo (muestra el campo, que es opcional). Tarjeta guardada → pólizas 0.
+- **Me cayó plata extra (diferenciador):** botón en «Lo que sigue», al lado de «Ya pagué», y botón principal cuando el mes ya está completo. Abre «Registrar un pago extra» (texto de v6): monto, a qué deuda fue (por defecto la que sugiere el plan), fecha. Todo el monto baja el saldo y trae horas. Se guarda como pago con `extra:true`; un pago extra no cuenta como el pago del mes de esa deuda. Deshacer funciona igual.
+- **Próximos pasos:** con pago < intereses dice «Tu pago no cubre los intereses. Mirá tu plan.» en vez de «Agregá una deuda…».
+
+Pruebas v7.10: invariantes 1–8 ✓, idioma 245 = 245 ✓, onboarding completo ✓; 11 hojas revisadas a 390, 360 y 320 px sin desbordes ni cuadros desalineados (Chromium); pólizas solo en préstamos ✓; cambiar tipo muestra/oculta pólizas ✓; tarjeta guardada con pólizas 0 ✓; pago extra baja el saldo, queda marcado `extra` y no cuenta como el pago del mes ✓; mes completo muestra «Me cayó plata extra» ✓; próximos pasos honesto ✓; deudas viejas sin tipo se clasifican (Tarjeta BAC → tarjeta, Préstamo Popular y Carro → préstamo) ✓; cero errores de consola. Pendiente: confirmar en iPhone real la fecha (el arreglo es de WebKit y no se puede reproducir en Chromium).
+
+
+**v7.11 (2026-09-26):** construidas las secciones 6f (próximos pasos dinámicos) y 6g (Armá tu plan). Guía del tester (`guia.html`) reescrita para esta versión.
+Pruebas v7.11: invariantes 1–8 ✓; idioma 337 = 337 ✓; onboarding ✓; 11 hojas sin desbordes ni desalineados a 390/360/320 ✓; Armá tu plan de punta a punta a 390/360/320 sin desbordes ✓ (lista vacía rechazada, tasa faltante rechazada, préstamo muestra pólizas y «Cuota del mes», «No la sé» usa 36,48 % y marca la deuda, pago bajo los mínimos avisado, números del paso 4 iguales al motor, filas del resultado suman el pago mensual, al terminar la suma de pagos del mes = pago mensual); próximos pasos desaparecen uno por uno y la tarjeta se va cuando no queda nada ✓; asistente en inglés ✓; cero errores de consola. **Matemática:** el motor `simulate` coincide con una reimplementación independiente de las reglas en 240 escenarios aleatorios (1 a 5 deudas, tarjetas y préstamos con pólizas, tasas de 0 a 40 %, ambos métodos): 0 diferencias en meses, en mes de pago de cada deuda y en intereses (diferencia máxima ₡0).
+Límite conocido: préstamos pequeños que califican como microcrédito pueden tener tasa real mayor que 36,48 % (tope de microcrédito 51,51 %); con «No la sé» el plan de esos casos podría quedar corto.
+
+
+**v7.12 (2026-09-26), arreglos a partir de la grabación de Wilmer en su iPhone:**
+- **El botón de tema sacaba de la bienvenida:** guardar el tema creaba datos en el teléfono y la app daba el onboarding por terminado, mostrando los datos de ejemplo. Ahora el estado vive en los datos (`S.onboarded === false` mientras dura la bienvenida): cambiar tema o idioma, recargar o tocar dos veces nunca saca de la bienvenida ni del armado del plan, y lo que el usuario escribió se conserva al cambiar el tema.
+- **Doble toque hacía zoom en iPhone** (se veía la pantalla «rota»): `touch-action: manipulation` en toda la app; el zoom con dos dedos sigue funcionando.
+- **Recordatorios de pago:** v7 los había perdido al portar desde v6. Vuelven como «Recordármelos en el calendario» en «Pagos de este mes»: un archivo de calendario con un recordatorio mensual por deuda (a las 9:00 del día de pago, con aviso 2 días antes y el mismo día; los días 29–31 caen en el último día de los meses cortos). Si cambian las deudas, se toca otra vez.
+- **Ajustes:** fuera la línea técnica «Textos revisados…»; «Volver a los datos de prueba» pasa a «Borrar todo y empezar de cero», con una confirmación que dice lo que realmente pasa.
+- **Onboarding:** si lo que se paga a deudas es mayor que el salario, avisa una vez para revisar los números.
+Pruebas v7.12: la secuencia exacta de la grabación (tema en la bienvenida, doble toque, idioma, recargar) ✓; tema dos veces en cada pantalla (bienvenida, cada paso del onboarding, las 4 pestañas, cada paso de Armá tu plan) sin cambiar de pantalla ni perder datos ✓; archivo de recordatorios con eventos y avisos balanceados, reglas mensuales correctas y líneas ≤ 75 bytes ✓; invariantes 1–8 ✓; idioma 344 = 344 ✓; onboarding ✓; hojas y Armá tu plan sin desbordes a 390/360/320 ✓; motor = reimplementación independiente en 240 escenarios ✓; cero errores de consola.
+
+
+**v7.13 (2026-09-26), a partir de la segunda grabación de Wilmer:**
+- **Transiciones:** la bienvenida entra con un fundido; cada pregunta del onboarding y cada paso de Armá tu plan se desliza (adelante desde la derecha, atrás desde la izquierda); cambiar de pestaña hace un fundido suave. Se respeta «reducir movimiento» del sistema.
+- **Revelación de horas:** todo centrado (puerta, título, horas, montos, textos y nota) con separaciones parejas; el botón abajo, a la misma distancia.
+- **La «cajita» al pie de la bienvenida** era la hoja inferior cerrada asomándose 2–4 px en Safari: ahora las hojas cerradas quedan invisibles. Además, la clase `onb` del cuerpo chocaba con la de las pantallas y metía 32 px de relleno a toda la app: renombrada a `onb-mode`.
+- **Gestos:** las hojas (Ajustes, pagos, deudas…) se cierran arrastrándolas hacia abajo; un arrastre corto las devuelve. Se bloquea el «tirar para recargar» de Safari debajo de las hojas.
+- **Recordatorios en iPhone:** el archivo se abre (Calendario ofrece agregarlo) en vez de descargarse a Archivos; en otros sistemas se descarga.
+- **Métodos iguales:** cuando la deuda más chiquita es también la más cara, el paso 4 lo dice en vez de mostrar «diferencia ₡0».
+- **Salario improbable:** si una hora saldría en menos de ₡500 (o $1), el onboarding avisa una vez para revisar el número.
+Pruebas v7.13: recorrido completo con tema en cada pantalla ✓; hojas y confirmación invisibles cuando están cerradas ✓; arrastre largo cierra la hoja y corto no ✓; revelación centrada con separaciones 10/4/8/16/14/26 px ✓; invariantes 1–8 ✓; idioma 346 = 346 ✓; onboarding ✓; formularios y Armá tu plan sin desbordes ✓; motor = reimplementación independiente (240 escenarios, 0 diferencias) ✓; cero errores de consola.
+
+**v7.14 (2026-09-26):** sección 6h construida. Pruebas: invariantes 1–8 ✓; idioma 439 = 439 ✓; recorrido con tema en cada pantalla ✓; onboarding ✓; con el ejemplo se ganan 9 de 26 (plan, gastos, primer pago, 1 mes al día, primer ahorro, 1 y 2 meses de colchón, 8 y 40 horas) ✓; usuario nuevo arranca en 0 y con el primer pago gana 3 con aviso y caída del sticker ✓; sorpresas ocultas (3) ✓; carretes presentes en Hoy, Progreso y la revelación y aterrizan en el número mostrado ✓; con reducir movimiento el número aparece fijo ✓; lista sin desbordes a 390/360/320 ✓; cero errores de consola.
+
+## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
+
+Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
+
+Entra (ya construido): progreso dotado (el tarrito arranca con lo ya pagado); gradiente de meta (tarrito y "te faltan N horas"); recompensa por conducta, no por azar (el tarrito se llena solo con capital pagado); cita fija con el día de pago; racha sin pérdida ("semanas con pagos" solo suma; nunca se rompe); anticipación visible (tarrito casi lleno antes de pagar); celebración breve al cumplir; consejo solo después de pagar (recompensa variable en contenido, no en resultado).
+Entra (por construir): hito pequeño temprano (8 h) para el primer pago; mensajes de logro con variedad (varias frases por hito, elegidas por fecha); "efecto IKEA" al poner tus propias deudas con nombre.
+No entra: casi-gano (near miss) artificial; pérdidas disfrazadas de ganancias; rachas que se rompen; notificaciones a la hora de la ansiedad; escasez o contadores falsos; scroll infinito; recompensas aleatorias sobre dinero; cualquier cosa que no se pueda explicar en pantalla.
+
+## 8b. Qué se conserva de v6.15 al portar
+
+El motor de amortización verificado (se porta sin cambiar la fórmula y se compara contra el del prototipo en 3 casos), el registro de pagos con intereses/pólizas, los logros y su copy, la lámpara, el chanchito y el resto del arte día/noche, exportación JSON/CSV, la guía del tester (se reescribe para 4 pantallas), el manifest y el service worker.
