@@ -246,6 +246,10 @@ Pruebas v7.18: las 8 ✓ (invariantes 1–6 y 8, idioma 439 = 439, motor 240 esc
 **v7.19 (2026-09-27):** stickers 05 (2 MESES, óvalo, arruga), 06 (3 MESES, cuadrado, esquina levantada), 07 (6 MESES, círculo), 08 (52 SEMANAS, hexágono) y un 03 nuevo (estrella con esquina levantada) que reemplaza al de v7.18 (el anterior queda en el historial de git). 8 de 26 integrados. `index.html` 2,958 KB → 3,072 KB (unos 25 KB por sticker).
 Pruebas v7.19: las 8 ✓ (invariantes 1–6 y 8, idioma 439 = 439, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros, stktest con los 8 reales); cero errores de consola.
 
+**v7.20 (2026-09-27):** sección 6e2 construida (tu nombre). 6 claves nuevas por idioma. Encontrado y corregido antes de subir: la clave `f_name` ya existía («Nombre», del formulario de deudas); la del campo de Ajustes se llama `f_myname`.
+Pruebas v7.20: las 9 ✓ (invariantes 1–6 y 8, idioma 446 = 446, motor 240 escenarios sin diferencias, onboarding con nombre, recorrido con tema en la pantalla del nombre, Armá tu plan, formularios, logros, stickers; `nametest.py` nueva: Enter, Atrás, tema, Saltar, revelación, saludo ES/EN, Ajustes, recargar, borrar todo, caracteres HTML sin inyectarse, sin desbordes a 390/360/320); cero errores de consola.
+Encontrado, pendiente: los nombres de deudas se ponen en pantalla sin escapar (por ejemplo en «Lo que sigue»). Solo afecta los datos propios del usuario o un respaldo modificado, pero conviene escaparlos igual que el nombre.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
