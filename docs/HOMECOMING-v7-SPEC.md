@@ -104,6 +104,17 @@ Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguien
 - «Ver con datos de ejemplo» carga el ejemplo de siempre. «Borrar todo» en Ajustes vuelve a la bienvenida (antes cargaba el ejemplo).
 - Plural: «1 meses», «1 horas», «1 months», «1 hours» se corrigen en `t()` para cualquier plantilla.
 
+## 6e2. Tu nombre (v7.20, aprobado por Wilmer, 2026-09-27)
+
+- Después de la bienvenida y antes de las tres preguntas de plata, una pantalla: «¿Cómo te llamás?», con la línea «Para saludarte. Es opcional.» Un solo campo de texto (teclado normal, sugerencia de nombre del sistema, máximo 30 caracteres). Enter avanza. Botones «Siguiente» y «Saltar». No lleva «Paso X de 3»: las tres preguntas de plata siguen contándose 1, 2 y 3. Atrás conserva lo escrito; cambiar el tema también.
+- Es opcional de verdad: vacío o «Saltar» sigue igual y la app no saluda con nombre.
+- Se guarda en `S.name` (sin espacios de más). Vive solo en el teléfono y sale en el respaldo, como todo lo demás.
+- Se usa en dos lugares y nada más: arriba de Hoy «Hola, {name}. Hoy es {date}.» (sin nombre: «Hola. Hoy es {date}.») y en la revelación de horas «{name}, tu saldo es información…» (sin nombre, el texto de siempre).
+- Se cambia en Ajustes, en «Tus números», campo «Tu nombre».
+- Los datos de ejemplo no traen nombre. «Borrar todo» lo borra.
+- El nombre es texto libre: se escapa antes de ponerlo en pantalla.
+- Pasos del onboarding en el código: 0 bienvenida, 1 nombre, 2–4 preguntas de plata, 5 revelación.
+
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
 - «Tus próximos pasos» es una lista de cosas por hacer, no un resumen. Cada paso tiene una condición para aparecer y otra para irse, medidas con datos que la app ya guarda. Se muestran máximo 3, en este orden: 1) Tu pago no cubre los intereses (pago ≤ intereses del mes); 2) Armá tu plan (no hay deudas, o solo existe la deuda única del onboarding, o el plan no se armó); 3) Pagos de este mes (hay pendientes; vuelve cada mes); 4) Tus gastos básicos (en 0); 5) Empezá tu ahorro de emergencia (saldo y aporte en 0); 6) Revisá una tasa (alguna deuda usa la tasa máxima porque el usuario marcó «No la sé»); 7) Gastos que vienen una vez al año (ninguno anotado; se puede cerrar con «No tengo»); 8) Tu aguinaldo (del 1 de noviembre al 20 de diciembre, sin monto).
