@@ -501,7 +501,7 @@ es:{
   wz5_min:"mínimo",
   wz5_min_extra:"mínimo + extra",
   wz5_first:"{name} queda en cero en {m}. Ahí su pago de {min} se suma al de la siguiente.",
-  wz5_one:"{name} queda en cero en {m}.",
+  wz5_one:"{name} queda en cero en {m}.", wz_nothing:"Tus deudas ya están en cero: no hay plan que armar.",
   wz5_fund:"Y apartás {fund} al mes para imprevistos.",
   wz5_change:"Podés cambiar todo esto cuando querás en Deudas.",
   wz_finish:"Empezar mi plan",
@@ -844,7 +844,7 @@ en:{
   wz5_min:"minimum",
   wz5_min_extra:"minimum + extra",
   wz5_first:"{name} reaches zero in {m}. Then its {min} payment joins the next one.",
-  wz5_one:"{name} reaches zero in {m}.",
+  wz5_one:"{name} reaches zero in {m}.", wz_nothing:"Your debts are already at zero: there is no plan to build.",
   wz5_fund:"And you set aside {fund} a month for surprises.",
   wz5_change:"You can change all of this anytime in Debts.",
   wz_finish:"Start my plan",
@@ -1109,14 +1109,14 @@ function targetDebt(){const sp=monthSplit(monthStart(),S.budget,S.method),tg=sp.
   const now=monthSplit(S.debts,S.budget,S.method);if(now.target!=null&&S.debts[now.target].balance>.005)return S.debts[now.target];const o=rank(S.debts,S.method);return o.length?S.debts[o[0]]:null;}
 /* lo que el plan le da cada mes a d (6e5 B, «libera»): el pago del mes menos lo que se cobra en las otras deudas con saldo que no quedan en cero antes que ella */
 function planPay(ds,budget,d,R){return Math.max(0,Math.round(budget-ds.reduce((a,o)=>a+(o!==d&&!(R.payoff[o.id]<R.payoff[d.id])?dueMin(o):0),0)));}
-function monthPayments(){ /* this month's payment per debt, in due-day order */
+function monthPayments(debts=S.debts,budget=S.budget,method=S.method){ /* this month's payment per debt, in due-day order; v7.25 · también para el resultado de Armá tu plan */
   /* v7.25 · lo ya pagado este mes queda como se pagó; lo que falta del pago mensual se reparte con el motor entre las deudas sin pagar. La suma es el pago del mes. */
   /* lo pagado se redondea a colones antes de repartir el resto (la suma queda exacta con céntimos); los pagos del mes de una deuda que se quitó siguen contando, como pagados con su nombre */
-  const ym=localISO().slice(0,7),reg=S.debts.map(d=>monthRegular(d,ym)),paidR=reg.map(r=>Math.round(r.reduce((t,p)=>t+p.total,0))),open=S.debts.filter((d,i)=>!reg[i].length),gone={};
-  S.payments.forEach(p=>{if(!p.extra&&p.date.startsWith(ym)&&!S.debts.some(d=>d.id===p.debt))(gone[p.debt]=gone[p.debt]||[]).push(p);});
-  const goneRows=Object.keys(gone).map(id=>{const L=gone[id],tot=Math.round(L.reduce((t,p)=>t+p.total,0));return{d:{id,name:(L.find(p=>p.name)||{}).name||t('dh_gone_name'),due:+L[0].date.slice(8,10),min:0,balance:0,gone:true},amount:tot,paid:L[0],paidTotal:tot,target:false,clears:false};});
-  const sp=monthSplit(open,Math.max(0,Math.round(S.budget)-paidR.reduce((a,x)=>a+x,0)-goneRows.reduce((a,x)=>a+x.amount,0)),S.method);
-  return S.debts.map((d,i)=>{if(reg[i].length)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],target:false,clears:false};const k=open.indexOf(d);return{d,amount:sp.amount[k],paid:undefined,paidTotal:0,target:sp.target===k,clears:sp.clears[k]};}).concat(goneRows).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
+  const ym=localISO().slice(0,7),reg=debts.map(d=>monthRegular(d,ym)),paidR=reg.map(r=>Math.round(r.reduce((t,p)=>t+p.total,0))),open=debts.filter((d,i)=>!reg[i].length),gone={};
+  S.payments.forEach(p=>{if(!p.extra&&p.date.startsWith(ym)&&!debts.some(d=>d.id===p.debt))(gone[p.debt]=gone[p.debt]||[]).push(p);});
+  const goneRows=Object.keys(gone).map(id=>{const L=gone[id],tot=Math.round(L.reduce((t,p)=>t+p.total,0));return{d:{id,name:(L.find(p=>p.name)||S.debts.find(d=>d.id===id)||{}).name||t('dh_gone_name'),due:+L[0].date.slice(8,10),min:0,balance:0,gone:true},amount:tot,paid:L[0],paidTotal:tot,target:false,clears:false};});
+  const sp=monthSplit(open,Math.max(0,Math.round(budget)-paidR.reduce((a,x)=>a+x,0)-goneRows.reduce((a,x)=>a+x.amount,0)),method);
+  return debts.map((d,i)=>{if(reg[i].length)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],target:false,clears:false};const k=open.indexOf(d);return{d,amount:sp.amount[k],paid:undefined,paidTotal:0,target:sp.target===k,clears:sp.clears[k]};}).concat(goneRows).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
 }
 function freeCash(){return S.salary-S.essentials-S.budget-S.fund.monthly-yearlyMonthly();}
 function yearlyMonthly(){return S.yearly.reduce((s,y)=>s+Math.round(y.amount/12),0);} /* v7.25 · suma exacta de las filas que se muestran */
@@ -1320,7 +1320,7 @@ function stepsHTML(){const L=stepsList().slice(0,3);if(!L.length)return '';const
 
 let wiz=null;
 function wizOpen(){if(tourI>=0)endTour();wizDir='fade';wiz={step:0,edit:null,debts:S.debts.filter(d=>!isOnbDebt(d)).map(d=>({...d})),budget:S.budget||0,fund:S.fund.monthly||0,method:S.method||'snowball'};render();}
-const wizMins=()=>wiz.debts.reduce((s,d)=>s+dueMin(d),0); /* v7.25 · solo deudas con saldo, lo que se puede cobrar */
+const wizMins=()=>wiz.debts.reduce((s,d)=>s+dueMin(d),0),wizLive=()=>wiz.debts.filter(d=>d.balance>.005).length; /* v7.25 · solo deudas con saldo, lo que se puede cobrar */
 function wizRead(){const ty=(document.querySelector('#wType .on')||{dataset:{v:'card'}}).dataset.v,unk=$('wUnk').checked,aprTxt=$('wApr').value.trim();
   const d={id:uid(),name:$('wName').value.trim(),type:ty,balance:num('wBal'),apr:unk?capRate():num('wApr'),aprUnknown:unk,min:num('wMin'),due:Math.round(num('wDue')),ins:ty==='loan'&&$('wIns')?num('wIns'):0};
   const empty=!d.name&&!$('wBal').value.trim()&&!$('wMin').value.trim()&&!aprTxt&&!unk&&!$('wDue').value.trim();
@@ -1333,18 +1333,18 @@ function wizNext(){wizDir='fwd';const st=wiz.step;
   if(st===0){wiz.step=1;}
   else if(st===1){const r=wizRead();if(r.err)return wizErr(r.err);if(!r.empty)wiz.debts.push(r.d);if(!wiz.debts.length)return wizErr(t('wz_err_none'));wiz.budget=Math.max(wiz.budget,wizMins());wiz.step=2;}
   else if(st===2){const v=num('wBudget'),m=wizMins();if(v<m)return wizErr(t('wz2_err_min',{mins:money(m)}));wiz.budget=v;wiz.step=3;}
-  else if(st===3){wiz.fund=num('wFund');wiz.step=wiz.debts.length>1?4:5;if(wiz.debts.length===1)wiz.method=S.method||'snowball';}
+  else if(st===3){wiz.fund=num('wFund');wiz.step=wizLive()>1?4:5;if(wizLive()<=1)wiz.method=S.method||'snowball';}
   render();}
-function wizBack(){if(!wiz)return;wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&wiz.debts.length===1){wiz.step=3;}else wiz.step--;render();}
+function wizBack(){if(!wiz)return;wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&wizLive()<=1){wiz.step=3;}else wiz.step--;render();}
 function wizFinish(){const keep=new Set(wiz.debts.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
   S.debts=wiz.debts.map(d=>{const x={...d};delete x.onb;return x;});S.budget=wiz.budget;S.fund.monthly=wiz.fund;S.method=wiz.method;S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
 function wizBudgetPreview(){const v=num('wBudget'),m=wizMins(),mi=monthCost(wiz.debts);let x='';
   if(v>0&&v<m)x=`<span class=warn>${t('wz2_err_min',{mins:money(m)})}</span>`;else if(v>0){x=t('wz2_extra',{extra:money(v-m)});if(v<=mi)x+=`<br><span class=warn>${t(wiz.debts.some(d=>d.balance>.005&&d.ins>0)?'wz2_under_ins':'wz2_under',{interest:money(mi)})}</span>`;}$('wBudgetR').innerHTML=x;}
 function wizFundPreview(){const f=num('wFund');let x='';if(S.essentials>0){const free=S.salary-S.essentials-wiz.budget-f-yearlyMonthly();x=free>=0?t('wz3_free',{free:money(free)}):`<span class=warn>${t('wz3_gap',{gap:money(-free)})}</span>`;}else x=t('wz3_no_ess');$('wFundR').innerHTML=x;}
-function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filter(d=>R.payoff[d.id]).sort((a,b)=>R.payoff[a.id]-R.payoff[b.id]||o.indexOf(ds.indexOf(a))-o.indexOf(ds.indexOf(b)))[0]||ds[o[0]];}
+function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filter(d=>d.balance>.005&&R.payoff[d.id]).sort((a,b)=>R.payoff[a.id]-R.payoff[b.id]||o.indexOf(ds.indexOf(a))-o.indexOf(ds.indexOf(b)))[0]||(o.length?ds[o[0]]:null);} /* v7.25 · solo deudas con saldo; null si no hay */
 function wizOption(m,R,rec){const f=firstToFall(wiz.debts,R,m);const T=m==='snowball'?['wz_snow_t','wz_snow_sub']:['wz_aval_t','wz_aval_sub'];
   return `<div class="wz-opt ${rec?'rec':''}">${rec?`<span class="wz-badge">${t('wz_rec_badge')}</span>`:''}<div class="wz-opt-t">${t(T[0])}</div><div class="hint" style="margin-top:2px">${t(T[1])}</div>
-  <p class="body">${t('wz_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p><p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p><p class="body">${t('wz_int',{amount:money(R.interest),hours:hh(R.interest)})}</p>
+  ${f?`<p class="body">${t('wz_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p>`:''}<p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p><p class="body">${t('wz_int',{amount:money(R.interest),hours:hh(R.interest)})}</p>
   <button class="btn ${rec?'':'soft'} wide" data-action="wiz-choose" data-m="${m}">${t('wz_choose')}</button></div>`;}
 function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode');$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view'),st=wiz.step;
   const back=`<button class="onb-back" data-action="wiz-back">‹ ${t('ob_back')}</button>`;let x='';
@@ -1363,6 +1363,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
     <label for="wBudget">${t('ob_amount')} (${S.cur||'₡'})</label><input id="wBudget" inputmode="numeric" autocomplete="off" value="${wiz.budget||''}"><div class="result" id="wBudgetR"></div><p class="onb-err" id="wErr" role="alert"></p><button class="btn wide" data-action="wiz-next">${t('ob_next')}</button></section>`;}
   else if(st===3){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz3_eb')}</div><h1 class="onb-q">${t('wz3_h')}</h1><p class="lead">${t('wz3_b')}</p>
     <label for="wFund">${t('ob_amount')} (${S.cur||'₡'})</label><input id="wFund" inputmode="numeric" autocomplete="off" value="${wiz.fund||''}"><div class="result" id="wFundR"></div><button class="btn wide" data-action="wiz-next">${t('ob_next')}</button></section>`;}
+  else if(st>=4&&!wiz.debts.some(d=>d.balance>.005))x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t(st===4?'wz4_eb':'wz5_eb')}</div><h1 class="onb-q">${t(st===4?'wz4_h':'wz5_h')}</h1><div class="result">${t('wz_nothing')}</div></section>`; /* v7.25 · todo en cero: no hay plan que armar */
   else if(st===4){const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');
     if(!A.ok||!Sn.ok)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t('wz4_h')}</h1><div class="result"><span class=warn>${t('wz_plan_bad')}</span></div></section>`;
     else{const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):0,recA=hourly()>0&&dh>=40,same=rank(wiz.debts,'snowball').join()===rank(wiz.debts,'avalanche').join();
@@ -1370,12 +1371,14 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       <div class="result">${recA?t('wz_rec_aval',{amount:money(diff),hours:hh(diff)}):same&&Math.abs(diff)<1?t('wz_rec_equal'):diff<0&&dh<=-1?t('cmp_snow_saves',{diff:money(-diff),hours:hh(-diff)}):diff<=0?t('cmp_same'):dh<1?t('wz_rec_snow_tiny',{amount:money(diff)}):t('wz_rec_snow',{amount:money(diff),hours:hh(diff)})}</div>
       ${recA?wizOption('avalanche',A,true)+wizOption('snowball',Sn,false):wizOption('snowball',Sn,true)+wizOption('avalanche',A,false)}</section>`;}}
   else{const R=simulate(wiz.debts,wiz.budget,wiz.method),sp=monthSplit(wiz.debts,wiz.budget,wiz.method),tg=sp.target!=null?wiz.debts[sp.target]:null,f=R.ok?firstToFall(wiz.debts,R,wiz.method):null;
-    if(!R.ok||!tg)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1><div class="result"><span class=warn>${t('wz_plan_bad')}</span></div></section>`;
-    else{const rows=wiz.debts.map((d,i)=>({d,amt:sp.amount[i],isT:sp.target===i})).filter(x=>x.amt>0).sort((a,b)=>a.d.due-b.d.due).map(({d,amt,isT})=>`<div class="wz-row"><span>${esc(d.name)}<small class="hint" style="display:block;margin:0">${t(amt>d.min?'wz5_min_extra':'wz5_min')}</small></span><strong>${money(amt)}</strong></div>`).join('');
+    /* v7.25 · el resultado sale del mismo cálculo que Hoy y Tu plan (con los pagos de este mes); el encabezado es la suma de las filas; «su pago» es el monto del plan */
+    const mp=R.ok?monthPayments(wiz.debts,wiz.budget,wiz.method):[],mpSum=mp.reduce((a,x)=>a+x.amount,0),fPay=f?(f===tg?planPay(wiz.debts,wiz.budget,f,R):Math.round(f.min)):0;
+    if(!R.ok||!f)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1><div class="result"><span class=warn>${t('wz_plan_bad')}</span></div></section>`;
+    else{const rows=mp.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>x.d.min?'wz5_min_extra':'wz5_min')}</small></span><strong>${money(x.amount)}</strong></div>`).join('');
       x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>
-      <p class="body">${t('wz5_month',{budget:money(wiz.budget)})}</p><div class="wz-rows">${rows}</div>
-      <p class="body">${wiz.debts.length>1?t('wz5_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id]),min:money(sp.amount[wiz.debts.indexOf(f)])}):t('wz5_one',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p>
-      ${wiz.debts.length>1?`<p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
+      <p class="body">${t('wz5_month',{budget:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
+      <p class="body">${wizLive()>1?t('wz5_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id]),min:money(fPay)}):t('wz5_one',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p>
+      ${wizLive()>1?`<p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
   v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
   if(st===2){$('wBudget').addEventListener('input',wizBudgetPreview);wizBudgetPreview();}
