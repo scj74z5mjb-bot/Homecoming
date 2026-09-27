@@ -17,9 +17,10 @@ ORDEN = ['plan', 'ess', 'pay1',
          'debt1', 'debtall',
          's_early', 's_double', 's_dec']
 
-LADO = 1024          # tamaño que pide el prompt
+LADO = 1024          # mínimo; el prompt pide 1024 y Astra entrega 1254
 MARGEN = 16          # nada del sticker a menos de esto de un borde
 ESQUINA = 16         # tamaño de cada esquina que debe ser transparente
+RESTO = 8            # opacidad invisible que deja el recorte del fondo (de 255)
 MIN_TRANSPARENTE = .10
 MIN_OCUPA = .30
 SALIDA = 288         # 3× el recuadro de 84 px donde se ve
@@ -37,21 +38,21 @@ def revisar(ruta):
     if im.format != 'PNG':
         return [f'no es PNG (es {im.format})'], None
     mal = []
-    if im.size != (LADO, LADO):
-        mal.append(f'mide {im.size[0]}×{im.size[1]}, tiene que ser {LADO}×{LADO}')
+    if im.size[0] != im.size[1] or im.size[0] < LADO:
+        mal.append(f'mide {im.size[0]}×{im.size[1]}, tiene que ser cuadrado y de al menos {LADO}×{LADO}')
     if 'A' not in im.getbands() and 'transparency' not in im.info:
         return mal + ['no tiene transparencia (fondo sólido)'], None
     im = im.convert('RGBA')
     a = im.getchannel('A')
     w, h = im.size
     for x0, y0 in ((0, 0), (w - ESQUINA, 0), (0, h - ESQUINA), (w - ESQUINA, h - ESQUINA)):
-        if a.crop((x0, y0, x0 + ESQUINA, y0 + ESQUINA)).getextrema()[1] > 0:
+        if a.crop((x0, y0, x0 + ESQUINA, y0 + ESQUINA)).getextrema()[1] > RESTO:
             mal.append('las esquinas no son transparentes (¿fondo de color?)')
             break
-    transparente = a.histogram()[0] / (w * h)
+    transparente = sum(a.histogram()[:RESTO + 1]) / (w * h)
     if transparente < MIN_TRANSPARENTE:
         mal.append(f'solo {transparente:.0%} es transparente (mínimo {MIN_TRANSPARENTE:.0%})')
-    caja = a.point(lambda v: 255 if v > 8 else 0).getbbox()
+    caja = a.point(lambda v: 255 if v > RESTO else 0).getbbox()
     if not caja:
         return mal + ['la imagen está vacía'], None
     x0, y0, x1, y1 = caja
