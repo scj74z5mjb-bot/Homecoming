@@ -1552,7 +1552,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-cancel-edit':wiz.edit=null;wizDir='none';render();break;
     case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>x.classList.toggle('on',x===b));const L=b.dataset.v==='loan';$('wInsWrap').style.display=L?'':'none';$('wMinL').textContent=t(L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(L?'wz_min_loan_h':'wz_min_card_h');break;}
     case 'jar-demo':jarDemo(b.dataset.name);break;
-    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const d=S.debts.find(x=>x.id===last.debt);if(d)d.balance+=principalOf(last);S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);return a&&a.done();});save();render(true);toast(t('undo_done'));});break;}
+    case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const d=S.debts.find(x=>x.id===last.debt);if(d)d.balance=cents(d.balance+principalOf(last)); /* v7.25 · en céntimos: el saldo vuelve exacto */S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);return a&&a.done();});save();render(true);toast(t('undo_done'));});break;}
     case 'backup':downloadFile('homecoming-respaldo-'+localISO()+'.json',JSON.stringify(S,null,2),'application/json');break;
     case 'csv':downloadFile('homecoming-pagos.csv',csv(),'text/csv');break;
     case 'restore':$('restoreFile').click();break;

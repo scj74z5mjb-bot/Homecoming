@@ -131,6 +131,12 @@ async def main():
     R['hours_match']=h==rows==hoy_h==prog['jar']==prog['rows']
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['undo_exact']=await pg.evaluate("S.debts[0].balance===620000&&S.payments.length===5")
+    # con céntimos: 6,874,207.80 − 1,753,398.23 y deshacer vuelve exacto (sumar sin redondear daba 6874207.800000001)
+    await estado(pg,'S.debts[0].balance=6874207.8')
+    await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(350); await pg.fill('#pTotal','1753398.23'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
+    await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+    R['undo_exact_cents']=await pg.evaluate("S.debts[0].balance")==6874207.8
     R['errors_4']=errs; await ctx.close()
 
     # 5) historial de una deuda: totales = suma de filas; el pago tocado queda marcado
