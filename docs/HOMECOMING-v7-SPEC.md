@@ -104,15 +104,16 @@ Lo único nuevo en lo visual es el brillo de la lámpara proporcional al siguien
 - «Ver con datos de ejemplo» carga el ejemplo de siempre. «Borrar todo» en Ajustes vuelve a la bienvenida (antes cargaba el ejemplo).
 - Plural: «1 meses», «1 horas», «1 months», «1 hours» se corrigen en `t()` para cualquier plantilla.
 
-## 6e2. Tu nombre (v7.20, aprobado por Wilmer, 2026-09-27)
+## 6e2. Tu nombre (v7.20, aprobado por Wilmer, 2026-09-27; textos cambiados en v7.21)
 
-- Después de la bienvenida y antes de las tres preguntas de plata, una pantalla: «¿Cómo te llamás?», con la línea «Para saludarte. Es opcional.» Un solo campo de texto (teclado normal, sugerencia de nombre del sistema, máximo 30 caracteres). Enter avanza. Botones «Siguiente» y «Saltar». No lleva «Paso X de 3»: las tres preguntas de plata siguen contándose 1, 2 y 3. Atrás conserva lo escrito; cambiar el tema también.
+- Después de la bienvenida y antes de las tres preguntas de plata, una pantalla: «¿Cómo querés que te llamemos?», con la línea «Tu nombre o un apodo, para saludarte. Es opcional.» y el campo «Nombre o apodo» (v7.21, pedido de Wilmer: la pregunta invita a usar un apodo, no exige el nombre legal; «llamemos» porque la app habla en plural, como en «Arrancamos con un solo total») Un solo campo de texto (teclado normal, sugerencia de nombre del sistema, máximo 30 caracteres). Enter avanza. Botones «Siguiente» y «Saltar». No lleva «Paso X de 3»: las tres preguntas de plata siguen contándose 1, 2 y 3. Atrás conserva lo escrito; cambiar el tema también.
 - Es opcional de verdad: vacío o «Saltar» sigue igual y la app no saluda con nombre.
 - Se guarda en `S.name` (sin espacios de más). Vive solo en el teléfono y sale en el respaldo, como todo lo demás.
 - Se usa en dos lugares y nada más: arriba de Hoy «Hola, {name}. Hoy es {date}.» (sin nombre: «Hola. Hoy es {date}.») y en la revelación de horas «{name}, tu saldo es información…» (sin nombre, el texto de siempre).
-- Se cambia en Ajustes, en «Tus números», campo «Tu nombre».
+- Se cambia en Ajustes, en «Tus números», campo «Cómo te llamamos».
 - Los datos de ejemplo no traen nombre. «Borrar todo» lo borra.
 - El nombre es texto libre: se escapa antes de ponerlo en pantalla.
+- **Todo texto que escribe el usuario se escapa antes de ponerlo en pantalla como HTML (v7.21):** nombres de deudas y de gastos anuales, en listas, frases del plan, avisos, «¿Y si…?», Armá tu plan y campos de formulario. No se escapa donde el texto va como texto plano (avisos cortos, confirmación de «Quitar»), ni en el CSV ni en el archivo de calendario, porque ahí se vería «&amp;».
 - Pasos del onboarding en el código: 0 bienvenida, 1 nombre, 2–4 preguntas de plata, 5 revelación.
 
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
@@ -248,7 +249,7 @@ Pruebas v7.19: las 8 ✓ (invariantes 1–6 y 8, idioma 439 = 439, motor 240 esc
 
 **v7.20 (2026-09-27):** sección 6e2 construida (tu nombre). 6 claves nuevas por idioma. Encontrado y corregido antes de subir: la clave `f_name` ya existía («Nombre», del formulario de deudas); la del campo de Ajustes se llama `f_myname`.
 Pruebas v7.20: las 9 ✓ (invariantes 1–6 y 8, idioma 446 = 446, motor 240 escenarios sin diferencias, onboarding con nombre, recorrido con tema en la pantalla del nombre, Armá tu plan, formularios, logros, stickers; `nametest.py` nueva: Enter, Atrás, tema, Saltar, revelación, saludo ES/EN, Ajustes, recargar, borrar todo, caracteres HTML sin inyectarse, sin desbordes a 390/360/320); cero errores de consola.
-Encontrado, pendiente: los nombres de deudas se ponen en pantalla sin escapar (por ejemplo en «Lo que sigue»). Solo afecta los datos propios del usuario o un respaldo modificado, pero conviene escaparlos igual que el nombre.
+Encontrado: los nombres de deudas se ponían en pantalla sin escapar. Resuelto en v7.21.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
