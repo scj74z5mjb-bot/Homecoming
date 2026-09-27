@@ -52,8 +52,8 @@ python stktest.py        # stickers de Astra: script de integración y uso en la
 Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
 Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
 
-## Estado (2026-09-27, v7.18)
-Bienvenida con la casa tica y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (4 de Astra integrados, 01–04; el resto de código hasta que lleguen); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
+## Estado (2026-09-27, v7.19)
+Bienvenida con la casa tica y onboarding de 3 preguntas; cuatro pestañas (Hoy, Deudas, Ahorro, Progreso); Armá tu plan; próximos pasos dinámicos; «Ya pagué» y «Me cayó plata extra»; recordatorios de calendario (.ics); 26 logros en 7 grupos con stickers (8 de Astra integrados, 01–08; el resto de código hasta que lleguen; cada sticker puede tener forma distinta, decisión de Wilmer); tarjetas o préstamos (pólizas solo en préstamos); respaldo y exportación.
 
 ## Pendientes
 - **Stickers:** Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`. La app ya está lista (spec 6i): `python herramientas/integrar_stickers.py` revisa e integra; después subir el caché y correr las pruebas. La ortografía del texto de cada sticker se revisa mirándolo: el script no la verifica. Idioma (decidido 2026-09-27): primero los 26 en español; después un segundo set en inglés.

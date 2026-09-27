@@ -232,6 +232,9 @@ Pruebas v7.17 (en el repo, Chromium): invariantes 1–6 y 8 ✓; idioma 439 = 43
 Formas distintas por sticker: pedido de Wilmer a Astra (ver 6i), no un error. El 03 salió sin la esquina levantada; se reemplaza en v7.19.
 Pruebas v7.18: las 8 ✓ (invariantes 1–6 y 8, idioma 439 = 439, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros 9 de 26 con caída 3, stktest con los 4 reales en claro y oscuro); cero errores de consola.
 
+**v7.19 (2026-09-27):** stickers 05 (2 MESES, óvalo, arruga), 06 (3 MESES, cuadrado, esquina levantada), 07 (6 MESES, círculo), 08 (52 SEMANAS, hexágono) y un 03 nuevo (estrella con esquina levantada) que reemplaza al de v7.18 (el anterior queda en el historial de git). 8 de 26 integrados. `index.html` 2,958 KB → 3,072 KB (unos 25 KB por sticker).
+Pruebas v7.19: las 8 ✓ (invariantes 1–6 y 8, idioma 439 = 439, motor 240 escenarios sin diferencias, onboarding, recorrido, Armá tu plan, formularios, logros, stktest con los 8 reales); cero errores de consola.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
