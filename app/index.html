@@ -543,7 +543,8 @@ es:{
   ob_lead:"Entendé tu deuda, planeá según tu vida y mirá tu progreso. Sin juicios, sean como sean tus números.",
   ob_promise:"Un plan puede cambiar. Tu valor no.",
   ob_start:"Empezar",
-  ob_demo:"Ver con datos de ejemplo",
+  ob_demo:"Ver con datos de ejemplo", set_demo_h:"Datos de ejemplo", set_demo_hint:"Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan y por qué se recomienda cada camino. Lo que hayás cambiado en el ejemplo se reemplaza.", demo_loaded:"Cargamos el ejemplo «{name}».",
+  demo_base:"Tarjeta, préstamo y carro", demo_base_b:"El de siempre: la más pequeña también es la más cara.", demo_cards:"Tarjetas caras", demo_cards_b:"Tarjetas al 38 % y al 48 % y un préstamo barato: la más cara primero ahorra mucho.", demo_small:"Muchas deudas pequeñas", demo_small_b:"Cinco deudas pequeñas, una sin intereses: la más pequeña primero da victorias rápidas.", demo_house:"Hipoteca, carro y microcrédito", demo_house_b:"Deudas grandes con pólizas y un microcrédito al 51,5 %.", demo_tight:"Pago apretado", demo_tight_b:"El pago apenas pasa los mínimos y el salario no alcanza.",
   ob_privacy:"No necesitás cuenta. Tus datos financieros se quedan con vos.",
   ob_back:"Atrás",
   ob_step:"Paso {n} de {total}",
@@ -886,7 +887,8 @@ en:{
   ob_lead:"Understand your debt, plan around your life, and see your progress. No judgment, whatever your numbers look like.",
   ob_promise:"A plan can change. Your worth does not.",
   ob_start:"Begin",
-  ob_demo:"Explore with sample data",
+  ob_demo:"Explore with sample data", set_demo_h:"Sample data", set_demo_hint:"You are looking at sample data. Pick another case to see how the plan changes and why each path is recommended. Whatever you changed in the sample is replaced.", demo_loaded:"We loaded the “{name}” sample.",
+  demo_base:"Card, loan and car", demo_base_b:"The usual one: the smallest is also the most expensive.", demo_cards:"Expensive cards", demo_cards_b:"Cards at 38% and 48% and a cheap loan: most expensive first saves a lot.", demo_small:"Many small debts", demo_small_b:"Five small debts, one with no interest: smallest first gives quick wins.", demo_house:"Mortgage, car and microloan", demo_house_b:"Big debts with insurance and a microloan at 51.5%.", demo_tight:"Tight payment", demo_tight_b:"The payment barely covers the minimums and the salary falls short.",
   ob_privacy:"No account required. Your financial entries stay on this phone.",
   ob_back:"Back",
   ob_step:"Step {n} of {total}",
@@ -1042,6 +1044,35 @@ function sample(){return{
     {id:'p6',debt:'d1',date:'2026-09-05',total:140000,interest:17000,ins:0}
   ]
 };}
+/* v7.27 · escenarios de ejemplo (6e7): deudas de tamaños y tasas distintas para ver cómo cambia el plan y por qué se recomienda cada camino.
+   Las fechas salen de hoy (así «este mes» siempre tiene pagos). Solo se ofrecen cuando los datos ya son de ejemplo (S.demo). El de siempre es sample(). */
+const DEMOS=['base','cards','small','house','tight'];
+function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now=today(),y=now.getFullYear(),mo=now.getMonth(),dd=now.getDate(),iso=(m,d)=>localISO(new Date(y,mo-m,Math.min(d,28)));
+  const C={
+    cards:{salary:1200000,essentials:650000,payday:15,budget:440000,fund:{balance:150000,monthly:20000},aguinaldo:1200000,
+      yearly:[{id:'y1',name:'Marchamo',amount:180000,month:12},{id:'y2',name:'Riteve',amount:15000,month:5}],
+      debts:[{id:'c1',name:'Préstamo de la cooperativa',type:'loan',balance:450000,apr:14,min:25000,due:8,ins:0},{id:'c2',name:'Tarjeta Credomatic',type:'card',balance:4400000,apr:48,min:220000,due:12,ins:0},
+        {id:'c3',name:'Tarjeta BCR',type:'card',balance:1400000,apr:38,min:70000,due:22,ins:0},{id:'c4',name:'Préstamo personal BN',type:'loan',balance:3200000,apr:22,min:95000,due:27,ins:6500}]},
+    small:{salary:780000,essentials:480000,payday:30,budget:205000,fund:{balance:40000,monthly:10000},aguinaldo:780000,
+      yearly:[{id:'y1',name:'Regalos de diciembre',amount:80000,month:12},{id:'y2',name:'Útiles escolares',amount:60000,month:2}],
+      debts:[{id:'s1',name:'Crédito en la tienda',type:'card',balance:95000,apr:30,min:15000,due:2,ins:0},{id:'s2',name:'Mueblería',type:'loan',balance:380000,apr:42,min:32000,due:5,ins:0},
+        {id:'s3',name:'Celular a cuotas',type:'loan',balance:190000,apr:24,min:18000,due:10,ins:0},{id:'s4',name:'Tarjeta',type:'card',balance:520000,apr:36,min:26000,due:18,ins:0},
+        {id:'s5',name:'Préstamo de mi hermana',type:'loan',balance:300000,apr:0,min:25000,due:25,ins:0}]},
+    house:{salary:2400000,essentials:1100000,payday:25,budget:1020000,fund:{balance:600000,monthly:50000},aguinaldo:2400000,
+      yearly:[{id:'y1',name:'Marchamo',amount:320000,month:12},{id:'y2',name:'Seguro de la casa',amount:180000,month:6},{id:'y3',name:'Riteve',amount:15000,month:4}],
+      debts:[{id:'h1',name:'Hipoteca',type:'loan',balance:38500000,apr:8.5,min:385000,due:1,ins:42000},{id:'h2',name:'Carro',type:'loan',balance:7200000,apr:12,min:185000,due:15,ins:15000},
+        {id:'h3',name:'Asociación solidarista',type:'loan',balance:4500000,apr:9,min:95000,due:28,ins:0},{id:'h4',name:'Tarjeta',type:'card',balance:1650000,apr:36,min:82000,due:20,ins:0},
+        {id:'h5',name:'Microcrédito',type:'loan',balance:350000,apr:51.5,min:45000,due:10,ins:0}]},
+    tight:{salary:650000,essentials:450000,payday:15,budget:243000,fund:{balance:0,monthly:0},aguinaldo:650000,yearly:[],
+      debts:[{id:'t1',name:'Tarjeta 1',type:'card',balance:1900000,apr:44,min:95000,due:3,ins:0},{id:'t2',name:'Tarjeta 2',type:'card',balance:1100000,apr:40,min:55000,due:17,ins:0},
+        {id:'t3',name:'Préstamo con póliza',type:'loan',balance:2600000,apr:26,min:88000,due:24,ins:9500}]}}[k];
+  const D=Object.assign(sample(),C,{payments:[],method:'snowball',planDone:true});let n=0;D.fund.log=[];
+  /* historial: los últimos 4 meses siguiendo el plan; este mes, las que ya vencieron, dejando siempre al menos dos pendientes */
+  const sp=monthSplit(D.debts,D.budget,D.method),byDue=D.debts.map((d,i)=>i).sort((a,b)=>D.debts[a].due-D.debts[b].due),pend=new Set(byDue.filter(i=>D.debts[i].due>=dd).concat(byDue.slice(-2)));
+  D.debts.forEach((d,i)=>{for(let m=4;m>=0;m--){if(m===0&&pend.has(i))continue;const ins=d.ins||0,int=Math.round(d.balance*d.apr/1200),tot=Math.max(sp.amount[i]||d.min,int+ins);const it=Math.min(int,tot-ins);D.payments.push({id:'q'+(++n),debt:d.id,date:iso(m,d.due),total:tot,interest:it,ins});if(m===0)d.balance=cents(Math.max(0,d.balance-(tot-it-ins)));}}); /* los saldos de arriba son los del inicio del mes: lo pagado este mes los baja */
+  if(D.fund.monthly>0)for(let m=3;m>=1;m--)D.fund.log.push({id:'g'+m,date:iso(m,D.payday),amount:D.fund.monthly});
+  D.payments.sort((a,b)=>a.date.localeCompare(b.date));return D;}
+function loadDemo(k){const l=S.lang,th=S.theme;S=demoData(k);S.lang=l;S.theme=th;S.onboarded=true;S.demo=DEMOS.includes(k)?k:'base';}
 let S;
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);}else{S=sample();S.lang=/^en/i.test(navigator.language||'')?'en':'es';S.onboarded=false;}}catch(e){S=sample();S.onboarded=false;}}
 let onbStep=0,onbWarned=false,onbDir='fade',wizDir='fade',lastTab='';const onbData={debt:0,pay:0,sal:0,name:''};
@@ -1559,6 +1590,7 @@ function shSettings(){const c=i18nCheck();
   ${field('sFund',t('f_fundm'),S.fund.monthly)}
   <div class="btnrow"><button class="btn wide" data-action="settings-save">${t('save')}</button></div>
   <div><label>${t('set_currency')}</label><div class="chips">${['₡','$','€','£','MX$'].map(c=>`<button class="chip ${S.cur===c?'on':''}" data-action="currency" data-c="${c}">${c}</button>`).join('')}</div><p class="hint">${t('currency_hint')}</p></div>
+  ${S.demo?`<h3 style="margin-top:22px">${t('set_demo_h')}</h3><p class="hint">${t('set_demo_hint')}</p><div class="demo-list">${DEMOS.map(k=>`<button class="row-btn" data-action="demo-load" data-k="${k}"${S.demo===k?' aria-current="true"':''}><div class="name">${t('demo_'+k)}<small>${t('demo_'+k+'_b')}</small></div>${S.demo===k?'<span class="ok">✓</span>':'<span class="chev">›</span>'}</button>`).join('')}</div>`:''}
   <h3 style="margin-top:22px">${t('set_data')}</h3><p class="hint">${t('data_hint')}</p>
   <div class="btnrow"><button class="btn soft" data-action="backup">${t('backup')}</button><button class="btn soft" data-action="csv">${t('csv')}</button></div>
   <div class="btnrow"><button class="btn soft wide" data-action="restore">${t('restore_btn')}</button></div>
@@ -1578,7 +1610,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'onb-next':onbNext();break;
     case 'onb-back':onbDir='back';onbStep=Math.max(0,onbStep-1);render();break;
     case 'onb-lang':S.lang=b.dataset.l;render();break;
-    case 'onb-demo':{const l=S.lang,th=S.theme;S=sample();S.lang=l;S.theme=th;S.onboarded=true;}tab='today';save();applyTheme();render();if(!S.toured)startTour();break;
+    case 'onb-demo':{const tr=S.toured;loadDemo('base');S.toured=tr;}tab='today';save();applyTheme();render();if(!S.toured)startTour();break;
     case 'onb-finish':onbFinish();break;
     case 'ess':shEss();break;
     case 'ess-save':S.essentials=Math.max(0,num('eEss'));save();closeSheet();render(true);break;
@@ -1606,6 +1638,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'tour':closeSheet();startTour();break;
     case 'tour-next':tourStep(1);break;
     case 'tour-skip':endTour();break;
+    case 'demo-load':{const k=b.dataset.k;loadDemo(k);save();closeSheet();tab='debts';applyTheme();render();toast(t('demo_loaded',{name:t('demo_'+k)}));break;}
     case 'stk-zoom':shStk(id);break;
     case 'currency':S.cur=b.dataset.c;save();shSettings();render(true);break;
     case 'theme':{const keep={};document.querySelectorAll('#view input').forEach(i=>{if(i.id)keep[i.id]=i.type==='checkbox'?i.checked:i.value;});const wt=document.querySelector('#wType .on');const wtv=wt?wt.dataset.v:null;

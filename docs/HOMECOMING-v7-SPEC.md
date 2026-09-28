@@ -225,7 +225,7 @@ Wilmer probó v7.26 en su iPhone y con varias personas. Esta sección dice qué 
 - **Bola de nieve y avalancha:** los nombres de los métodos van subrayados con puntos (en Armá tu plan y en Tu plan). Al tocarlos sube una hoja corta que explica el método con un ejemplo. Se cierra con «Entendido» o arrastrando.
 - **Por qué se recomienda:** la frase de recomendación dice la regla: la más cara primero solo si ahorra más de una semana de trabajo (40 horas) en intereses; si no, la más pequeña primero, porque ver una deuda saldada antes ayuda a seguir.
 - **Tu plan, «Cuánto va a cada deuda»:** cada fila se puede tocar y abre la misma hoja que en «Tus deudas».
-- **Datos de ejemplo variados:** además del ejemplo de siempre hay escenarios con deudas de tamaños y tasas distintas, para ver cómo cambia el plan y por qué se recomienda cada camino. Se eligen en Ajustes solo cuando los datos son de ejemplo (así nadie borra sus datos por error). Escenarios: el de siempre; tarjetas caras (la más cara primero ahorra mucho); muchas deudas pequeñas (con un préstamo familiar sin intereses); hipoteca, carro y un microcrédito; pago apretado (apenas sobre los mínimos).
+- **Datos de ejemplo variados:** además del ejemplo de siempre hay escenarios con deudas de tamaños y tasas distintas, para ver cómo cambia el plan y por qué se recomienda cada camino. Se eligen en Ajustes solo cuando los datos son de ejemplo (así nadie borra sus datos por error). Escenarios: el de siempre; tarjetas caras (la más cara primero ahorra mucho); muchas deudas pequeñas (con un préstamo familiar sin intereses); hipoteca, carro y un microcrédito; pago apretado (apenas sobre los mínimos). Los pagos de ejemplo siguen el plan y salen de la fecha de hoy (4 meses atrás y este mes las que ya vencieron, siempre con al menos dos pendientes). Resultados con el motor: tarjetas caras, la más cara primero ahorra ₡635,485 (92 horas, se recomienda); muchas pequeñas, 9 horas (la más pequeña); hipoteca, 13 horas; apretado, 5 horas y «Hasta que te paguen» en negativo.
 - **Pago al mes sin «extra» confuso:** varias personas creyeron que «extra» era plata extra que tenían. «Extra» queda solo para «Me cayó plata extra». Lo que se paga arriba de los mínimos se dice con el monto («₡84,500 más que los mínimos»). Si en el paso 3 no alcanza, se muestra de dónde sale el faltante y hasta cuánto se puede apartar, sin letras rojas que asusten.
 - **Hasta que te paguen:** tocar la tarjeta abre una hoja con el desglose: salario − lo básico − pago a deudas − ahorro − gastos del año = lo que queda, con botones para cambiar cada parte.
 - **Debés en total:** tocar la tarjeta abre una hoja con un gráfico (un color por deuda) y una tabla: cada deuda con saldo, parte del total, tasa y horas. Tocar una fila abre esa deuda.
@@ -238,7 +238,7 @@ Wilmer probó v7.26 en su iPhone y con varias personas. Esta sección dice qué 
 
 ### C. Textos nuevos (propuestos; se pueden cambiar)
 
-Se listan al construir cada parte.
+- Datos de ejemplo: «Datos de ejemplo», «Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan y por qué se recomienda cada camino. Lo que hayás cambiado en el ejemplo se reemplaza.», «Cargamos el ejemplo «{name}».» y el nombre y la línea de cada escenario (ES y EN).
 
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
