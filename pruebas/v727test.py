@@ -172,7 +172,7 @@ async def main():
       await pg.click('#totalCard'); await pg.wait_for_timeout(400)
       tt=await pg.evaluate("""(()=>{const rows=[...document.querySelectorAll('#sheetBody .row-btn small')].map(s=>s.innerText);
         const live=S.debts.filter(d=>d.balance>.005);
-        const hs=rows.map(x=>{const m=x.match(/([\d,]+) h/);return m?+m[1].replace(/,/g,''):0}),ps=rows.map(x=>{const m=x.match(/^(\d+)%/);return m?+m[1]:0});
+        const hs=rows.map(x=>{const m=x.match(/([\d,]+)\s+h/);return m?+m[1].replace(/,/g,''):0}),ps=rows.map(x=>{const m=x.match(/^(\d+)%/);return m?+m[1]:0});
         return {n:rows.length,live:live.length,h:hs.reduce((a,x)=>a+x,0),p:ps.reduce((a,x)=>a+x,0),lt1:rows.filter(x=>/menos de 1%/.test(x)).length,
           rings:document.querySelectorAll('#sheetBody svg.ring circle').length,
           over:document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#sheet *')].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
@@ -195,7 +195,7 @@ async def main():
     lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=edit]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:+(b.querySelector('.amt small')||{textContent:'0'}).textContent.replace(/[^0-9]/g,'')}))""")
     tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
     await pg.click('#totalCard'); await pg.wait_for_timeout(400)
-    rng=await pg.evaluate("""Object.fromEntries([...document.querySelectorAll('#sheetBody .row-btn')].map(b=>[b.querySelector('.name').firstChild.textContent.trim(),+b.querySelector('small').innerText.match(/([0-9,]+) h/)[1].replace(/,/g,'')]))""")
+    rng=await pg.evaluate("""Object.fromEntries([...document.querySelectorAll('#sheetBody .row-btn')].map(b=>[b.querySelector('.name').firstChild.textContent.trim(),+b.querySelector('small').innerText.match(/([0-9,]+)\\s+h/)[1].replace(/,/g,'')]))""")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     hn=await pg.evaluate("shHist(S.debts[1].id);S.debts[1].name"); await pg.wait_for_timeout(400)
     hh_=await pg.inner_text('#sheetBody'); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
@@ -212,6 +212,7 @@ async def main():
     ot=await pg.evaluate("""(()=>{const labs=[...document.querySelectorAll('#sheetBody svg.ring .ring-pct')].map(t=>+t.textContent.replace('%',''));
       const rows=[...document.querySelectorAll('#sheetBody .row-btn small')].map(s=>+(s.innerText.match(/^(\\d+)%/)||[0,0])[1]);return {labs,rows};})()""")
     R['others_label_sums_rows']=len(ot['rows'])==8 and ot['labs'][-1]==sum(ot['rows'][5:])
+    R['others_named']=('Otras 3 · %d%%' % sum(ot['rows'][5:])) in await pg.evaluate("(document.querySelector('#sheetBody .ring-other')||{innerText:''}).innerText")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     # paso 4: mientras no se toque, la selección sigue a la recomendación
     await pg.evaluate("loadDemo('cards');S.planDone=false;S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
@@ -230,6 +231,35 @@ async def main():
       r3=await a_paso4(bs[1]); R['step4_tap_is_kept']=r3['sel']==['snowball']
     else: R['step4_budgets_found']=False
     R['errors_fixes']=errs; await ctx.close()
+
+    # 9) ejemplos que no borran datos sin preguntar; teclado; la hoja del camino dice lo mismo que Tu plan
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("loadDemo('base');S.toured=true;save();tab='today';render();shSettings()"); await pg.wait_for_timeout(300)
+    await pg.click('.demo-list [data-k=cards]'); await pg.wait_for_timeout(400)
+    R['demo_unchanged_loads_directly']=await pg.evaluate("S.demo==='cards'&&!askOpen()")
+    await pg.evaluate("S.budget+=1000;save();shSettings()"); await pg.wait_for_timeout(300)
+    b0=await pg.evaluate("S.budget"); await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300)
+    asked=await pg.evaluate("askOpen()"); await pg.click('#confirmNo'); await pg.wait_for_timeout(300)
+    R['demo_changed_asks_first']=asked and await pg.evaluate(f"S.demo==='cards'&&S.budget==={b0}")
+    await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(400)
+    R['demo_confirm_yes_loads']=await pg.evaluate("S.demo==='small'")
+    await pg.evaluate("S.name='Wilmer';save();loadDemo('house')"); R['demo_keeps_name']=await pg.evaluate("S.name")=='Wilmer'
+    # teclado: tarjeta «Hasta que te paguen» y cuadros del paso 4
+    await pg.evaluate("loadDemo('base');save();closeSheet();tab='today';render()"); await pg.wait_for_timeout(300)
+    await pg.focus('#untilCard'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
+    R['card_keyboard_opens']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody .receipt')&&document.getElementById('untilCard').getAttribute('role')==='button'")
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(300)
+    other=await pg.evaluate("document.querySelector('.wz-opt:not(.sel)').dataset.m")
+    await pg.focus(f'.wz-opt[data-m={other}]'); await pg.keyboard.press(' '); await pg.wait_for_timeout(200)
+    R['step4_keyboard_selects']=await pg.evaluate("wiz.pick")==other
+    await pg.evaluate("wiz=null;render()")
+    # la hoja del camino nombra la misma primera deuda que Tu plan
+    await pg.evaluate("""S=sample();S.onboarded=true;S.toured=true;S.method='snowball';S.budget=100000;S.debts=[{id:'a',name:'Tarjeta A',type:'card',balance:500000,apr:24,min:20000,due:25,ins:0},{id:'b',name:'Préstamo B',type:'loan',balance:495000,apr:24,min:20000,due:5,ins:0}];
+      S.payments=[{id:'p1',debt:'b',date:'2026-09-05',total:20000,interest:10200,ins:0}];save();tab='debts';render();shMethod('snowball')"""); await pg.wait_for_timeout(400)
+    tg=await pg.evaluate("targetDebt().name"); sh=await pg.inner_text('#sheetBody')
+    R['method_sheet_matches_plan']=f'empieza por {tg}' in sh
+    R['errors_safety']=errs; await ctx.close()
 
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))

@@ -52,7 +52,13 @@ def convertir(nombre):
     noche = np.array(Image.open(NOCHE.format(nombre)).convert('RGBA'))
     assert dia.shape == noche.shape, (nombre, dia.shape, noche.shape)
     m = papel(dia, PIEZAS[nombre])
-    w = np.clip((nd.distance_transform_edt(m) - BORDE) / SUAVE, 0, 1)[..., None]
+    d = nd.distance_transform_edt(m)
+    # ¿ya está aplicado? Si dentro del papel la noche ya es igual al día, no se vuelve a mezclar
+    # (así correrlo dos veces no aclara otra vez el borde).
+    centro = d > BORDE + SUAVE + 2
+    if centro.any() and (np.abs(noche[centro].astype(int) - dia[centro].astype(int)).max(-1) <= 2).mean() > .98:
+        return dia, noche, noche, 0
+    w = np.clip((d - BORDE) / SUAVE, 0, 1)[..., None]
     nueva = (noche.astype(float) * (1 - w) + dia.astype(float) * w).round().astype('uint8')
     return dia, noche, nueva, int((w[..., 0] > 0).sum())
 
@@ -65,7 +71,7 @@ def main():
     for nombre in PIEZAS:
         dia, noche, nueva, px = convertir(nombre)
         nuevas[nombre] = nueva
-        print(f'✓ {nombre}: {px} px de papel vuelven a como de día')
+        print(f'✓ {nombre}: {px} px de papel vuelven a como de día' if px else f'· {nombre}: el papel ya estaba blanco; no se toca')
         if arg.prueba:
             os.makedirs(arg.prueba, exist_ok=True)
             fondo = Image.new('RGBA', (dia.shape[1], dia.shape[0]), (42, 50, 71, 255))
@@ -75,8 +81,7 @@ def main():
             lado.resize((lado.width // 2, lado.height // 2)).save(os.path.join(arg.prueba, f'papel-{nombre}.png'))
     if arg.prueba:
         return
-    for nombre, nueva in nuevas.items():
-        Image.fromarray(nueva).save(NOCHE.format(nombre))
+    # primero se revisa el mapa de la app; si algo no cuadra, no se escribe ningún archivo
     texto = open(APP, encoding='utf-8').read()
     lineas = texto.split('\n')
     idx = [i for i, l in enumerate(lineas) if l.startswith(PREFIJO)]
@@ -84,6 +89,9 @@ def main():
     cuerpo = lineas[idx[0]][len(PREFIJO):-1]
     mapa = json.loads(cuerpo)
     assert json.dumps(mapa, separators=(',', ':'), ensure_ascii=False) == cuerpo, 'el mapa no se reescribe idéntico'
+    assert all(k in mapa and 'night' in mapa[k] for k in PIEZAS), 'faltan piezas en el mapa'
+    for nombre, nueva in nuevas.items():
+        Image.fromarray(nueva).save(NOCHE.format(nombre))
     otros = {k: v for k, v in mapa.items() if k not in PIEZAS}
     for nombre, nueva in nuevas.items():
         viejo = Image.open(io.BytesIO(base64.b64decode(mapa[nombre]['night'].split(',', 1)[1])))
@@ -93,7 +101,11 @@ def main():
         mapa[nombre]['night'] = 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
         print(f'✓ app: {nombre}.night {viejo.size[0]}×{viejo.size[1]}, {antes * 3 / 4 / 1024:.0f} KB → {len(mapa[nombre]["night"]) * 3 / 4 / 1024:.0f} KB')
     assert all(mapa[k] == v for k, v in otros.items())
-    lineas[idx[0]] = PREFIJO + json.dumps(mapa, separators=(',', ':'), ensure_ascii=False) + ';'
+    nueva_linea = PREFIJO + json.dumps(mapa, separators=(',', ':'), ensure_ascii=False) + ';'
+    if nueva_linea == lineas[idx[0]]:
+        print('· app: el mapa ya estaba así; no se toca')
+        return
+    lineas[idx[0]] = nueva_linea
     open(APP, 'w', encoding='utf-8').write('\n'.join(lineas))
 
 
