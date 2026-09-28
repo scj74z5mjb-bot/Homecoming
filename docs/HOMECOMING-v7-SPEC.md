@@ -698,6 +698,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 
 **v7.31 (2026-09-28):** monedas del tarrito con ¢ (6e8 B). **v7.32 (2026-09-28):** sección 6e8 G. Cuatro piezas de arte integradas (día y noche, 1200×900 webp); herramienta `noche_nueva.py` (idempotente, las otras 27 claves del mapa sin cambios); «Datos de ejemplo» siempre en Ajustes. Pruebas: las 13 pasan; v729test suma 20 comprobaciones del arte (hoja y pieza correctas en claro y oscuro, tamaños, tinta clara de noche) y v727test 4 de los ejemplos con datos propios (se ven, nota del respaldo, pregunta antes, cancelar no cambia nada). `journey.py` falló una vez corriendo las 13 en paralelo (el recorrido tapó un clic por la carga) y pasó sola.
 
+**v7.33 (2026-09-28):** sección 6e9 A construida. Pruebas: las 13 pasan; idioma 705 = 705; motor 240 + 400 escenarios sin diferencias; `v729test` suma 11 comprobaciones del paso 2 (prellenado con lo de más, «Nada por ahora», aviso del total, total = mínimos + lo de más, paso 3 en una línea, cuenta del paso 5, «Cambiar» vuelve al paso 2, aviso cuando el plan no termina, «Cambiar mi pago»); `wiztest`, `v725test` y `v727test` pasan a escribir lo de más.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
