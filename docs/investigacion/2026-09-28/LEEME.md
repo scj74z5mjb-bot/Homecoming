@@ -2,11 +2,18 @@
 
 ## Qué hay en esta carpeta y qué tan confiable es
 
-- `1-captura-y-ocr.md`: cómo meter un gasto sin servidor (OCR en el navegador, OCR del teléfono, nube, factura electrónica, mensajes de SINPE, entrada manual). 74 fuentes.
-- `2-metodos-de-presupuesto.md`: qué forma de presupuestar tiene evidencia para gente con plata justa; datos ticos (ENIGH, CAF/OCF/SUGEF, Código de Trabajo). 45 fuentes.
-- `3-enganche.md`: recordatorios, hábitos, qué puede hacer una PWA en iPhone sin servidor, qué no hacer.
-- Cada informe marca cada dato: **verificado** (se abrió la fuente o se midió), **plausible** (solo el resumen del buscador) o **no encontrado**. Muchos sitios primarios estaban bloqueados por la red del entorno ese día; los datos plausibles son orden de magnitud, no cifras para citar.
-- **No se hizo:** el informe de contexto tico, el de las apps comparables (y qué cobran) y la verificación adversarial de los tres informes. Se pararon para no pasar el límite de uso. Lo que el spec 6e9 toma de estos informes se revisó al escribirlo; lo demás, no.
+Seis informes, cada uno con un escéptico que intentó refutarlo (`verificacion/`), y dos críticos sobre la versión 1 del spec 6e9 (`criticas/`). **Donde un veredicto refuta algo de un informe, manda el veredicto.** El spec 6e9 versión 2 ya está corregido con ellos.
+
+| # | Informe | Veredicto | Qué cayó (lo principal) |
+|---|---|---|---|
+| 1 | `1-captura-y-ocr.md` | `verificacion/1-captura.md` | Tesseract.js pesa de 3 a 5 MB (no 4,2) y baja partes de internet por defecto; «acierta la mitad» no se sostiene (la métrica es otra y los recibos eran en inglés); el Atajo de iOS abre Safari, no la app instalada; la regla para leer montos probada en Node agarra fechas y referencias |
+| 2 | `2-metodos-de-presupuesto.md` | `verificacion/2-metodos.md` | Los estudios de ahorro automático y de sobres no respaldan una lista que se marca a mano; «por semana» no tiene estudio a favor (es una apuesta); lo básico lo estima la persona, así que sale corto; «el día a día» contaba dos veces comida y pasajes; el orden de la ENIGH estaba al revés |
+| 3 | `3-enganche.md` | `verificacion/3-enganche.md` | El puntito en el ícono no se actualiza sin servidor ni avisa el mes siguiente; «ahorro con nombre se respeta más» es al revés para emergencias; el recordatorio mensual por deuda ya existía; la app sí tiene una racha que se rompe (`onTimeStreak`) |
+| 4 | `4-contexto-tico.md` | `verificacion/4-tico.md` | El art. 168 pone un máximo de una quincena para trabajo manual (no «permite»); informal no quiere decir sin día de pago; el 80 % de uso de SINPE no se puede poner en pantalla |
+| 5 | `5-paso-2.md` | `verificacion/5-paso-2.md` | Los conteos de «personas simuladas» no son datos; textos mejores para el paso 2 (ya están en el spec) |
+| 6 | `6-apps-y-precios.md` | `verificacion/6-apps.md` | Que otra app tenga algo no prueba que funcione; «Datos de ejemplo» no es un modo demo (borra tus datos); un sticker por apoyar choca con la regla del PRO |
+
+Límites: muchos sitios primarios estaban bloqueados por la red del entorno; cada dato dice si se abrió la fuente. Nada de esto es un ensayo en Costa Rica: lo tico son encuestas (ENIGH, OCF/SUGEF/CAF) y la ley.
 
 # Listas: qué falta para cerrar la beta y qué va después o al PRO
 
@@ -42,7 +49,7 @@ Tamaños: horas de trabajo de código con pruebas incluidas; «Wilmer» = decisi
 | 13 | Metáfora de bola de nieve: dominó vs bolinchas vs piedras («¿qué ves?», «¿es algo bueno o malo?») | 5 personas, miniaturas de 88×66 | 6e8 G |
 | 14 | Barra del salario en «Hasta que te paguen» | 5 personas, boceto en papel | 6e7 D |
 | 15 | «¿Te alcanzó esta semana?» (propuesta 6e9): ¿lo tocarían cada semana? | 5 personas | hoy, frente métodos |
-| 16 | Muestras de mensajes del banco: 5 personas de bancos distintos pegan 3 mensajes (SINPE recibido, enviado, compra) tapando datos | Requisito para «Pegar» (6e9 fase 1) | hoy, frente captura |
+| 16 | Muestras de mensajes del banco: 5 personas de bancos distintos pegan 3 mensajes (SINPE recibido, enviado, compra) tapando datos | Requisito para «Pegar» (6e9 B, fase 3) | hoy, frente captura |
 | 17 | ¿Cuántos cobran por quincena? ¿Cuántos tienen facturas electrónicas en el correo? | Dos preguntas en la encuesta | hoy |
 | 18 | Live Text: ¿alguien sabe copiar un número de una foto? | 5 personas, 1 minuto | hoy, frente captura |
 
@@ -87,19 +94,23 @@ Tamaños: horas de trabajo de código con pruebas incluidas; «Wilmer» = decisi
 | «Pegar» el mensaje del banco (SINPE, compra) y sacar monto y nombre | Después de la beta, cuando haya 15 muestras de mensajes | Sin muestras, la regla adivina y frustra. |
 | Compartir texto desde la app del banco (Web Share Target), solo Android | Después de «Pegar» | iOS no lo tiene y WebKit está «neutral». |
 | Leer el XML de la factura electrónica (total, fecha, comercio, líneas CABYS) | Solo si 10 personas dicen tener facturas en el correo | El consumidor común recibe papel; en iPhone son 5 pasos. |
-| Atajo de iOS para compartir a la app | Escondido en Ajustes, «avanzado» | Para quien sabe de Atajos. |
+| Atajo de iOS para compartir a la app | **No** | Abre Safari, que en iPhone guarda los datos aparte de la app instalada. |
 | Quincena: dos días de pago | Va en la propuesta 6e9 (decisión de Wilmer) | Cambia motor y recibo; primero el spec y `mathcheck.py`. |
-| OCR (Tesseract, Paddle, nube) | **Nunca**, mientras la app sea de un archivo y sin servidor | 4–29 MB, falla en iPhone, ~50 % de aciertos; la nube rompe «tus datos se quedan en tu teléfono». |
+| OCR (Tesseract, Paddle, nube) | **Nunca**, mientras la app sea de un archivo y sin servidor | 3 a 29 MB, baja partes de internet, falló en iPhone en 2023; no hay datos confiables de acierto en recibos ticos; la nube rompe «tus datos se quedan en tu teléfono». |
 
-### B3. Qué podría ser PRO en Homecoming (idea, no decidida; sin investigación de precios)
+### B3. Qué cobran otras apps (App Store de EE. UU., leída el 2026-09-28)
 
-No se investigó qué cobran otras apps (el informe se paró). Criterio para no traicionar el producto: **lo gratis tiene que alcanzar para salir de la deuda**; PRO solo puede ser comodidad o compañía, nunca la matemática, el plan ni la simpleza. Y cualquier cobro choca con «no hay servidor ni cuentas»: cobrar exige al menos una tienda de apps o un servicio de pagos.
+YNAB US$14.99 al mes o US$109 al año (sin versión gratis); Copilot US$13 al mes o US$95 al año; Goodbudget Premium US$9.99 al mes o US$79.99 al año (gratis: 10 sobres); Spendee US$5.99 al mes, US$35.99 al año o US$44.99 de por vida; Wallet de US$5.99 a US$49.99; Diquis (tica, sin conexión y sin cuenta) gratis con ₡499 al mes por categorías propias. **Lo que casi todas cobran es la conexión al banco**, que Homecoming no puede dar sin servidor. Las billeteras latinas (Nequi, Mercado Pago, Nu, Ualá) son gratis y ganan con crédito. Ninguno de los cuatro bancos grandes de Costa Rica tiene un presupuesto real en su app.
 
-| Idea | Por qué podría ser PRO | Qué choca |
+### B4. Qué podría ser PRO en Homecoming (idea, no decidida)
+
+Regla antes de cualquier cobro (spec 6e9 C): **lo gratis alcanza para salir de la deuda; PRO nunca toca la matemática, el plan, los recordatorios, el respaldo ni los logros; nada de lo que se paga da stickers ni logros.**
+
+| Opción | Qué exige | Veredicto |
 |---|---|---|
-| «Pegar» el mensaje del banco y anotar gastos rápido (fase 3 de 6e9) | Es comodidad, no el plan | Si es la única forma cómoda de presupuestar, cobrarla deja el presupuesto a medias para quien no paga |
-| Respaldo automático y usar la app en dos teléfonos (pareja) | Necesita un servidor; es costo real | Rompe «tus datos se quedan en tu teléfono»; habría que decirlo en una frase |
-| Avisos del día de pago (push) | En iPhone necesitan servidor | Mismo choque; el calendario (.ics) ya lo hace gratis |
-| Coach (spec §7): una persona o un asistente que revisa tu plan | Costo humano real | Hay que definir qué es antes de pensar en precio |
-| Plan para dos (hogar: dos salarios, deudas de los dos) | Más complejo | Cambia el modelo de datos |
-| Stickers o temas extra | Solo cosmético | Riesgo de que se sienta como juego (§9) |
+| **Apoyá Homecoming por SINPE Móvil** (no desbloquea nada) | Un número SINPE y preguntarle a un contador cómo declararlo | La mejor para después de la beta: mide si la gente la valora sin romper nada. Solo fuera de la App Store |
+| **Acompañamiento humano** (el «coach» del §7), por WhatsApp o llamada, pagado por SINPE | Tiempo, guion, aviso de privacidad; confirmar si la asesoría de deudas está regulada | Lo único que Homecoming podría dar mejor que las apps: humano y tico. Probar con 5 personas antes de ponerle precio. Si la persona manda su respaldo, la frase de privacidad cambia: «Nada sale del teléfono, salvo lo que vos mandés» |
+| Versión en la App Store con compra | Envoltorio nativo, US$99 al año, 15 % de comisión, revisión de Apple | Solo si la tienda trae gente que Safari no trae. Rompe «un solo archivo» |
+| «Pegar» el mensaje del banco | Nada | **Gratis**: sin eso «Tu plata» queda a medias |
+| Sticker o tema por apoyar | — | **No**: los stickers son los logros |
+| Dos teléfonos / pareja; categorías de pago | Servidor y cuentas; un desbloqueo | **No**, mientras la promesa sea «sin servidor ni cuentas» |
