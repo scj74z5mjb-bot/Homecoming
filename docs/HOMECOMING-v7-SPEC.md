@@ -54,7 +54,7 @@ Reglas:
 - Diccionario por clave (`t('hero_pay')`), NO por frase en inglés. v6 traducía el DOM ya renderizado buscando la frase inglesa exacta; cualquier frase compuesta en código (`(buf/needs).toFixed(1)+' months'`) quedaba en inglés. Por eso "1.4 months", "Cover minimums first…", "173 hours".
 - Ninguna frase se compone concatenando. Se usan plantillas con `{variables}`.
 - Al arrancar, `i18nCheck()` compara claves ES y EN. Si falta una, es error de consola y el ajuste muestra ✗. Antes de entregar: ✓ obligatorio.
-- Español costarricense, voseo, sin jerga: "lo básico", "te pagan", "la más chiquita", "la más cara". Prohibido: "reserva", "día de pago", "índice", "saldo vinculado".
+- Español costarricense, voseo, sin jerga: "lo básico", "te pagan", "la más pequeña", "la más cara". Prohibido: "reserva", "día de pago", "índice", "saldo vinculado".
 - Formato de dinero: ₡ + separador de miles con coma (₡520,000), igual que v6 y que los bancos ticos.
 
 ## 5. Invariantes que se prueban antes de cada entrega
@@ -154,7 +154,7 @@ Wilmer pidió revisar que toda la matemática funcione y cuadre. Una auditoría 
 - **Pago que no cubre intereses:** el aviso compara el pago con intereses **más pólizas** del mes, porque la póliza también sale del pago (un préstamo con póliza podía crecer sin aviso).
 - **Gasto sorpresa mayor que un mes de pago:** lo que el ahorro no cubre se descuenta del pago del primer mes y, si no alcanza, de los meses siguientes, hasta cubrirlo. Antes se perdía (con póliza) o caía en otra deuda (sin póliza).
 - **«¿Y si…?» sin plan posible o sin gastos básicos:** ya no escribe «Infinity» ni «NaN». Si el plan no termina, lo dice. Si faltan los gastos básicos, pide agregarlos. Si el gasto sorpresa no mueve el mes final, lo dice en vez de «1 mes más».
-- **Textos del plan:** «libera {monto}» y «su pago de {monto} se suma» usan el pago completo de esa deuda (mínimo + extra), que es lo que pasa a la siguiente. Es lo que el plan le da cada mes, no lo que se pagó este mes (si este mes se pagó distinto, el número del plan no cambia): el pago del mes menos los mínimos de las otras deudas con saldo que no quedan en cero antes que ella. Con una sola deuda con saldo no hay «siguiente»: la frase solo dice cuándo queda en cero. Si los intereses de un préstamo con póliza ganan, el aviso dice «los intereses y las pólizas», porque el monto incluye las dos. «Primera en caer» es la deuda que llega a cero primero. «Los dos caminos dan lo mismo: la más chiquita también es la más cara» solo sale cuando es cierto; si la más chiquita sale más barata, se dice. La regla de recomendar la avalancha (40 horas) usa las mismas horas redondeadas que se muestran.
+- **Textos del plan:** «libera {monto}» y «su pago de {monto} se suma» usan el pago completo de esa deuda (mínimo + extra), que es lo que pasa a la siguiente. Es lo que el plan le da cada mes, no lo que se pagó este mes (si este mes se pagó distinto, el número del plan no cambia): el pago del mes menos los mínimos de las otras deudas con saldo que no quedan en cero antes que ella. Con una sola deuda con saldo no hay «siguiente»: la frase solo dice cuándo queda en cero. Si los intereses de un préstamo con póliza ganan, el aviso dice «los intereses y las pólizas», porque el monto incluye las dos. «Primera en caer» es la deuda que llega a cero primero. «Los dos caminos dan lo mismo: la más pequeña también es la más cara» solo sale cuando es cierto; si la más pequeña sale más barata, se dice. La regla de recomendar la avalancha (40 horas) usa las mismas horas redondeadas que se muestran.
 - **Fechas en hora de Costa Rica:** la fecha de un pago y «este mes» usan la fecha del teléfono, no la hora UTC (antes, después de las 6 p. m. el pago quedaba con la fecha de mañana).
 - **Pago mayor que el saldo:** lo que baja la deuda no puede ser más que el saldo; el resto se cuenta como intereses. Así las horas no se inflan y «Deshacer» deja el saldo exacto como estaba.
 - **Horas que cuadran:** las horas en casa se muestran sin redondear hacia arriba (nunca se muestra un logro antes de ganarlo, §9). Las horas de cada pago en los historiales se reparten en orden de fecha para que sumen exacto el total que muestran Hoy, Progreso y el tarrito.
@@ -176,7 +176,7 @@ Wilmer pidió revisar que toda la matemática funcione y cuadre. Una auditoría 
 - «Con tu pago de ahora el plan no termina. Primero hay que subir el pago.» (¿Y si…? sin plan)
 - «Primero hay que cubrir los mínimos: faltan {gap}.» (¿Y si…? con pago bajo los mínimos)
 - «Tu ahorro cubre {cover}. Los otros {rest} salen del pago a deudas, pero no cambia el mes en que terminás.» (sorpresa sin cambio)
-- «Con «la más chiquita primero» pagarías {diff} menos de intereses en total ({hours} horas).»
+- «Con «la más pequeña primero» pagarías {diff} menos de intereses en total ({hours} horas).»
 - «No podés usar más de lo que tenés ahorrado ({fund}).»
 - «Suman {total}. Tus deudas ya tienen su pago de este mes; los otros {rest} de tu pago del mes podés anotarlos con «Me cayó plata extra».» (ya pagaste todas con menos de lo planeado)
 - «Suman {total}: más que tu pago del mes ({budget}). Es lo que ya pagaste este mes más los mínimos que faltan, que se pagan igual.» (pagaste de más en una deuda, o bajaste el pago a mitad de mes)
@@ -198,7 +198,7 @@ Wilmer pidió revisar que toda la matemática funcione y cuadre. Una auditoría 
 - **«setiembre» o «septiembre»:** en Costa Rica se usa más «setiembre».
 - **Meta pagada este mes con menos de lo planeado** (encontrado en la revisión): si a la Tarjeta BAC le tocaban ₡140,000 y pagaste solo el mínimo (₡55,500), hoy «Primero Tarjeta BAC» y «Me cayó plata extra» siguen nombrando a BAC, pero la lista del mes le da el resto (₡84,500) al Carro. Opciones: (a) lo que faltó de BAC queda pendiente para BAC como pago extra; (b) «Primero…» y la sugerencia siguen a la deuda que recibe el extra este mes. Hasta decidir, la lista suma bien pero las frases no coinciden.
 - **Pago exactamente igual a intereses (y pólizas):** el aviso dice «son más que tu pago: así la deuda crece», pero en ese caso la deuda no baja ni crece (el plan igual no termina). Es el texto de v7.9 con la condición «pago ≤ intereses» de §6f; con montos redondos puede pasar. Propuesta: una frase para el caso igual («…son iguales a tu pago: así la deuda no baja»).
-- **«la más chiquita» cuando no lo es:** el motor ataca la deuda que queda con el saldo más chico después de los mínimos. Un préstamo casi terminado (₡250,000 con mínimo de ₡215,000) pasa antes que una tarjeta de ₡200,000 con mínimo de ₡10,000, y la frase dice «Primero Carro, la más chiquita». Propuesta: en ese caso, «Primero {name}: con los mínimos es la que queda en cero primero».
+- **«la más pequeña» cuando no lo es:** el motor ataca la deuda que queda con el saldo más chico después de los mínimos. Un préstamo casi terminado (₡250,000 con mínimo de ₡215,000) pasa antes que una tarjeta de ₡200,000 con mínimo de ₡10,000, y la frase dice «Primero Carro, la más pequeña». Propuesta: en ese caso, «Primero {name}: con los mínimos es la que queda en cero primero».
 
 
 ## 6e6. Propuesta: gastos del año con sobre y cuotas (pedido 3, pendiente de aprobación)
@@ -255,7 +255,7 @@ Se listan al construir cada parte.
 - «No la sé» usa la tasa máxima legal vigente en Costa Rica para créditos que no son microcréditos: 36,48 % en colones y 30,11 % en dólares (BCCR, segundo semestre 2026). Es el peor caso, así el plan no queda corto. La deuda queda marcada y aparece el paso «Revisá una tasa». Hay que actualizar este número cada enero y julio.
 - Paso 2, cuánto podés pagar al mes: mínimo la suma de los mínimos; muestra el extra; avisa si el pago no cubre los intereses.
 - Paso 3, cuánto apartás al mes para imprevistos (cero vale): muestra lo que queda libre o lo que falta, si hay gastos básicos.
-- Paso 4, el método, con los números del usuario (se salta si hay una sola deuda): la más chiquita primero (bola de nieve) y la más cara primero (avalancha), cada una con primera deuda en caer, cuándo termina todo e intereses en colones y en horas. Se recomienda la avalancha solo si ahorra al menos una semana de trabajo (40 horas) en intereses; si no, la bola de nieve.
+- Paso 4, el método, con los números del usuario (se salta si hay una sola deuda): la más pequeña primero (bola de nieve) y la más cara primero (avalancha), cada una con primera deuda en caer, cuándo termina todo e intereses en colones y en horas. Se recomienda la avalancha solo si ahorra al menos una semana de trabajo (40 horas) en intereses; si no, la bola de nieve.
 - Resultado: qué se paga este mes a cada deuda (la suma es el pago mensual), cuál cae primero y cuándo su pago pasa a la siguiente, cuándo termina todo, el ahorro. «Empezar mi plan» guarda deudas, pago, ahorro y método.
 - Todos los números salen del mismo motor (`simulate`) que usa la app. Pagos viejos de una deuda que se quita conservan su nombre en el historial.
 
