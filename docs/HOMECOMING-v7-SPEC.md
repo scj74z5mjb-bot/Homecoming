@@ -10,7 +10,7 @@ Consolidación de v6.15. Cero features nuevas. Tres preguntas, una pantalla por 
 |---|---|---|
 | Hoy | ¿Qué hago este mes? | Una frase con tres datos: qué pagar, cuánto queda libre, horas en casa. Lista de pagos del mes. |
 | Deudas | ¿Cómo salgo de esto? | Total en colones y horas. El plan en dos frases. Orden de ataque. Lista de deudas. `Cambiar mi pago` · `¿Y si…?` |
-| Ahorro | ¿Cómo ahorro sin descuidar la deuda? | Fondo de emergencia en meses. Gastos anuales con apartado mensual. Aguinaldo repartido. |
+| Tu plata (antes Ahorro; v7.34, 6e9 B) | ¿Cuánto me queda y qué hago cuando me pagan? | Lo que te queda y por semana. El orden de lo que se hace cuando te pagan. Fondo de emergencia en meses. Gastos anuales con apartado mensual. Aguinaldo repartido. |
 | Progreso | ¿Cuánto llevo? | Horas en casa (lámpara). Barra de capital pagado. Logros. Historial. |
 
 Ajustes (tuerca): idioma, tema, tus números, respaldo. Nada más.
@@ -487,6 +487,8 @@ Textos en inglés (misma estructura): «Across all your debts, you have to pay *
 Costo: 7–9 horas con las pruebas reescritas.
 
 ### B. «Tu plata» reemplaza a Ahorro (decidido por Wilmer, 2026-09-28)
+
+**Construido en v7.34 (fase 1), con los valores por defecto que Wilmer aceptó (2026-09-28):** lo básico en un solo campo con ejemplos; al agregar una deuda en Deudas se mantiene el total; los logros de meses al día quedan como están; sin frase de préstamos por planilla; «por semana» = 7 × el «por día» del recibo, hacia abajo a miles. Detalles de esta versión: la fila «Apartá para imprevistos» dice «lo que puedas» si el aporte al mes está en 0; «Gastos del año» no aparece si no hay; el consejo es uno solo (el de la tarjeta si hay una tarjeta con saldo; si no, el del ahorro); el evento del día de pago va en el mismo archivo de recordatorios que ya existe; los consejos del recorrido de la pestaña usan la clave nueva `money`. Quedan para después: la comparación con vos (Progreso), la fase 2 y la fase 3, y la quincena completa. Plan de pruebas con personas para decidir la fase 2 y juntar lo de la fase 3: `docs/investigacion/PLAN-PRUEBAS-BETA.md`.
 
 **Qué contesta:** «¿Cuánto me queda para lo que no está en lo básico, y qué hago cuando me pagan?». Actualiza el §1: la fila «Ahorro» pasa a «Tu plata». Retoma, en parte, dos cosas que el §1 dejó parqueadas («Dinero» como pestaña; la reflexión semanal vuelve solo en la fase 2).
 
