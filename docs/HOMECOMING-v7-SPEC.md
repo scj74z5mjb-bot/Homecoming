@@ -445,7 +445,7 @@ Una por día, con la fecha de aquí. Títulos: consejo «Un consejo, ya que hay 
 
 Origen: feedback de personas reales sobre el paso 2 de Armá tu plan, y el pedido de Wilmer de una pestaña para presupuestar («regionalización, enfoque de la niña Pochita y ahorros, decirle a la gente qué hacer; sencillo, directo y eficiente; que se enganchen»). Investigación en `docs/investigacion/2026-09-28/`: seis informes (captura y OCR, métodos de presupuesto, enganche, contexto tico, paso 2, apps y precios), un escéptico por informe que intentó refutarlo, y dos críticos sobre la versión 1 de esta sección. Esta versión 2 corrige todo lo que ellos refutaron. Las «personas simuladas» de los agentes no son datos: solo sirven para saber qué preguntar a personas reales.
 
-### A. Pago al mes: la app pregunta cuánto más, y la cuenta sale una sola vez (paso 2)
+### A. Pago al mes: la app pregunta cuánto más, y la cuenta sale una sola vez (paso 2) — aprobado por Wilmer el 2026-09-28, construido en v7.33
 
 **Diagnóstico.** Hoy el paso pregunta el total («¿Cuánto podés pagar al mes, en total…?») y muestra tres filas que cambian con cada tecla. La persona tiene que sumar en la cabeza los mínimos más lo que quiere agregar, y leer una resta que se mueve. Lo que pidió la gente: que la app pregunte solo lo que la persona decide (cuánto más) y que la cuenta completa aparezca una vez, al final.
 
@@ -459,18 +459,18 @@ Origen: feedback de personas reales sobre el paso 2 de Armá tu plan, y el pedid
   - si termina antes: «Con eso terminás unos {n} antes que pagando solo {mins} al mes.» ({n} con `monthsLabel`);
   - si termina en la misma fecha: «Con eso pagás menos intereses, aunque terminás casi en la misma fecha.»;
   - con 0: «Pagando {mins} al mes, terminás en {m}.»;
-  - **si el plan no termina nunca** (el motor dice que no, aunque el pago cubra justo los intereses de este mes): «Ojo: con eso la deuda no termina de bajar. Poné por lo menos {need} más al mes.» {need} = lo mínimo con lo que el plan sí termina (se busca con el motor). El botón «Siguiente» sigue activo.
+  - **si el plan no termina nunca** (el motor dice que no, aunque el pago cubra justo los intereses de este mes): «Ojo: con eso la deuda no termina de bajar. Escribí por lo menos {need} aquí.» (v7.33: «aquí» en vez de «más al mes», para que no se lea como algo que se suma a lo escrito) {need} = lo mínimo con lo que el plan sí termina (se busca con el motor). El botón «Siguiente» sigue activo.
   - si lo escrito es igual o mayor que {mins}: «¿Escribiste el total? Aquí va solo lo que ponés además de {mins}.» (aviso suave, no bloquea).
 - Se quita el error «Tiene que ser al menos {mins}…»: con esta pregunta el total nunca queda debajo de los mínimos.
 - La palabra «extra» no aparece (queda solo en «Me cayó plata extra»).
 
-**Dentro de la app.** El motor no cambia: `S.budget` sigue siendo el total (mínimos + lo de más), y la suma de los pagos del mes sigue siendo `S.budget` (§2). En Armá tu plan se guarda `wiz.more` y el total se calcula en cada paso: si la persona vuelve al paso 1 y agrega una deuda, lo de más se mantiene y el total sube. En Deudas, al agregar una deuda fuera del asistente, hoy el total se mantiene y lo de más baja sin aviso; **decide Wilmer** si se mantiene el total (y se avisa: «Tu pago al mes sigue en {budget}; ahora {more} son además de los mínimos.») o se mantiene lo de más.
+**Dentro de la app.** El motor no cambia: `S.budget` sigue siendo el total (mínimos + lo de más), y la suma de los pagos del mes sigue siendo `S.budget` (§2). En Armá tu plan se guarda `wiz.more` y el total se calcula en cada paso: si la persona vuelve al paso 1 y agrega una deuda, lo de más se mantiene y el total sube. En Deudas, al agregar una deuda fuera del asistente, hoy el total se mantiene y lo de más baja sin aviso; **decide Wilmer** si se mantiene el total (y se avisa: «Tu pago al mes sigue en {budget}; ahora {more} son además de los mínimos.») o se mantiene lo de más. **Mientras decide (v7.33): se mantiene el total, como hoy, sin aviso.**
 
 **La cuenta, una sola vez, en «Así arrancás» (paso 5):** tres filas antes de la lista por deuda: «Mínimos y cuotas {mins}» · «Lo que pusiste además {more}» · «Total al mes {budget}», con «Cambiar» en la fila del medio (vuelve al paso 2). En la lista por deuda, los préstamos dicen «cuota» y las tarjetas «mínimo».
 
 **Paso 3 (ahorro) más corto:** mientras se escribe, una línea: «Te quedan {free} al mes para todo lo demás.» Si no alcanza, la frase de hoy, corregida para hablar igual que el paso 2: «…podés poner hasta {maxmore} además de los mínimos» ({maxmore} = lo que cabe menos los mínimos; antes decía un total, y en el campo nuevo se habría sumado dos veces). El recibo completo se ve en «Hasta que te paguen».
 
-**Cuando una deuda queda en cero:** «{name} ya está en cero. Los {pay} que le pagabas ahora van a {next}. Seguís pagando lo mismo: {budget} al mes.» ({pay} = lo que recibía según el plan, `planPay`, no solo su mínimo; en el ejemplo, ₡140,000).
+**Cuando una deuda queda en cero** (v7.33: por ahora se dice en «Cambiar mi pago» y en el paso 5; un aviso propio en Deudas queda para «Tu plata»): «{name} ya está en cero. Los {pay} que le pagabas ahora van a {next}. Seguís pagando lo mismo: {budget} al mes.» ({pay} = lo que recibía según el plan, `planPay`, no solo su mínimo; en el ejemplo, ₡140,000).
 
 **«Cambiar mi pago» (Deudas) habla igual:** «Entre todas tus deudas te toca pagar {mins}. ¿Cuánto más podés pagar cada mes, además?», el campo trae lo de hoy (`S.budget − mínimos`, nunca negativo), y abajo «En total: {budget} al mes.» Si hay deudas en cero: «Incluye los {freed} que le pagabas a {name}, que ya está en cero. Si lo bajás, terminás más tarde.»
 
