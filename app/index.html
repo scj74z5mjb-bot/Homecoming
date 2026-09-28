@@ -133,6 +133,7 @@ input::placeholder{color:var(--faint)}
 .seg button.on{background:var(--card);color:var(--cta);font-weight:600;border:1px solid var(--hair)}
 .confirm{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:26;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:12px 22px 20px;max-width:520px;margin:0 auto;transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.8,.2,1);font-size:1.0625rem;line-height:1.45}.confirm.open{transform:none}.confirm p{margin:6px 0 4px}
 .how{display:inline-block;background:none;border:0;padding:0;margin:-6px 0 14px;font:inherit;font-size:.9375rem;color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+body.touring{overflow-anchor:none}
 .tour-hole{position:fixed;z-index:28;border-radius:18px;box-shadow:0 0 0 3px var(--cta),0 0 0 9999px rgba(12,15,24,.62);pointer-events:none;transition:left .3s,top .3s,width .3s,height .3s}
 .tour{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
 .chev-in{color:var(--muted);font-weight:400}
@@ -1388,7 +1389,7 @@ function jarBurst(){const hero=$('jarHero'),b=$('burst');if(!b||matchMedia('(pre
   /* v7.27 · las monedas rebosan: suben un poco por la boca del tarrito y caen por los lados */
   for(let i=0;i<16;i++){const side=i%2?1:-1,x=side*(30+Math.random()*100),up=-(12+Math.random()*44),down=150+Math.random()*90;b.insertAdjacentHTML('beforeend',`<i style="--x:${x.toFixed(0)}px;--up:${up.toFixed(0)}px;--down:${down.toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;--d:${(Math.random()*.35).toFixed(2)}s">${burstCoin(i)}</i>`);}setTimeout(()=>b.innerHTML='',1900);}
 let confirmResolve=null;
-function ask(msg,ok,danger){if(confirmResolve){confirmResolve(false);}return new Promise(res=>{confirmResolve=res;$('confirmText').textContent=msg;$('confirmYes').textContent=ok;$('confirmNo').textContent=t('cancel');$('confirmYes').classList.toggle('danger',!!danger);$('confirm').classList.add('open');$('shade').classList.add('open');setTimeout(()=>$('confirmNo').focus(),50);navSync();});}
+function ask(msg,ok,danger){if(tourI>=0)endTour();if(confirmResolve){confirmResolve(false);}return new Promise(res=>{confirmResolve=res;$('confirmText').textContent=msg;$('confirmYes').textContent=ok;$('confirmNo').textContent=t('cancel');$('confirmYes').classList.toggle('danger',!!danger);$('confirm').classList.add('open');$('shade').classList.add('open');setTimeout(()=>$('confirmNo').focus(),50);navSync();});}
 function answer(v){const r=confirmResolve;confirmResolve=null;$('confirm').classList.remove('open');if(!$('sheet').classList.contains('open'))$('shade').classList.remove('open');navSync();if(r)r(!!v);}
 function downloadFile(name,text,type,okMsg){try{const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);toast(okMsg||t('backup_done'));}catch(e){toast(t('backup_fail'));}}
 function csv(){const rows=[[t('f_date'),t('sh_debt_h'),t('f_total'),t('f_interest'),t('f_ins'),'Capital',t('hrs',{n:''}).trim()]];S.payments.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const d=S.debts.find(x=>x.id===p.debt);rows.push([p.date,d?d.name:(p.name||''),p.total,p.interest,p.ins,principalOf(p),(principalOf(p)/hourly()).toFixed(1)]);});return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
@@ -1397,33 +1398,36 @@ function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const 
    Una ventana oscurece todo menos lo que dice el texto; la tarjeta va del lado contrario y nunca tapa las pestañas. Nunca pide tocar algo que cambie datos. */
 const TIPS={
   today:()=>[{sel:'#hoursCard',t:'ct_today1_t',b:'ct_today1_b'},{sel:'#view [data-action=pay]',alt:'#payList',t:'ct_today2_t',b:'ct_today2_b'},{sel:'#untilCard',t:'ct_today3_t',b:S.essentials>0?'ct_today3_b':'ct_today3n_b'},{sel:'.tabs [data-tab=debts]',t:'ct_today4_t',b:'ct_today4_b'}],
-  debts:()=>S.debts.filter(d=>d.balance>.005).length>1?[{sel:'#planCard',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#planOrder',t:'ct_debts2_t',b:'ct_debts2_b'}]:[{sel:'#planCard',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#view [data-action=whatif]',t:'ct_debts2one_t',b:'ct_debts2one_b'}],
-  savings:()=>[{sel:'#fundCard',t:'ct_sav1_t',b:'ct_sav1_b'},{sel:'#fundBtns',t:'ct_sav2_t',b:'ct_sav2_b'}],
-  progress:()=>[{sel:'#jarHero',t:'ct_prog1_t',b:'ct_prog1_b'},document.querySelector('#view [data-action=undo-pay]')?{sel:'#view [data-action=undo-pay]',t:'ct_prog2_t',b:'ct_prog2_b'}:{sel:'#view .ach',t:'ct_prog2b_t',b:'ct_prog2b_b'}]};
+  debts:()=>S.debts.filter(d=>d.balance>.005).length>1?[{sel:'#planCard .big',alt:'#planCard',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#planOrder',t:'ct_debts2_t',b:'ct_debts2_b'}]:[{sel:'#planCard .big',alt:'#planCard',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#view [data-action=whatif]',t:'ct_debts2one_t',b:'ct_debts2one_b'}],
+  savings:()=>[{sel:'#fundCard .fundbar',alt:'#fundCard .big',t:'ct_sav1_t',b:'ct_sav1_b'},{sel:'#fundBtns',t:'ct_sav2_t',b:'ct_sav2_b'}],
+  progress:()=>[{sel:'#jarHero svg',alt:'#jarHero',t:'ct_prog1_t',b:'ct_prog1_b'},document.querySelector('#view [data-action=undo-pay]')?{sel:'#view [data-action=undo-pay]',t:'ct_prog2_t',b:'ct_prog2_b'}:{sel:'#view .ach',t:'ct_prog2b_t',b:'ct_prog2b_b'}]};
 let tourI=-1,tourL=[],tourTab='today',tipWait=null;
 /* v7.29 · pila de hojas (6e8 A): una hoja abierta desde otra vuelve a ella al guardar o cerrar */
 let SH=[],SHCUR=null,SHPOP=false;
-function startTour(tb){tourTab=TIPS[tb]?tb:'today';if(tab!==tourTab){tab=tourTab;render();}window.scrollTo(0,0);
+function startTour(tb){if(onb()||wiz)return;tourTab=TIPS[tb]?tb:'today';tab=tourTab;render();window.scrollTo({top:0,behavior:'instant'});
   {const e=$('toast');if(e&&e.classList.contains('on')){toastLater.push(e.textContent);e.classList.remove('on');}}
   tourL=TIPS[tourTab]().map(x=>({...x,el:document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null)})).filter(x=>x.el);if(!tourL.length)return;tourI=-1;tourStep(1);}
 function tourEl(){const x=tourL[tourI];return x?document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null):null;}
-function tourPlace(){if(tourI<0)return;const el=tourEl(),h=$('tourHole'),c=$('tour');if(!el){h.hidden=true;return;}const r=el.getBoundingClientRect(),pad=6,tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0;
-  Object.assign(h.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});h.hidden=false;
-  const low=r.top>innerHeight-tbh-r.bottom; /* la tarjeta va del lado con más espacio */c.style.top=low?'calc(12px + env(safe-area-inset-top,0px))':'auto';c.style.bottom=low?'auto':(tbh+12)+'px';}
+function tourPlace(){if(tourI<0)return;const el=tourEl(),h=$('tourHole'),c=$('tour');if(!el){h.hidden=true;return;}const r=el.getBoundingClientRect(),pad=6,tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,ch=c.offsetHeight;
+  /* v7.29 · la tarjeta va arriba y lo iluminado queda debajo; si no se puede bajar más, la tarjeta va abajo, sobre las pestañas; la ventana nunca queda debajo de la tarjeta (6e8 E) */
+  const hd=document.querySelector('header'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,top0=hb+8; /* el encabezado (tema, logo) sigue a mano */
+  const up=r.top-pad>=top0+ch+10;c.style.top=up?top0+'px':'auto';c.style.bottom=up?'auto':(tbh+12)+'px';
+  const y0=Math.max(r.top-pad,up?top0+ch+10:hb),y1=Math.min(r.bottom+pad,up?innerHeight-(el.closest('.tabs')?0:tbh):innerHeight-tbh-ch-18);
+  Object.assign(h.style,{left:(r.left-pad)+'px',top:y0+'px',width:(r.width+pad*2)+'px',height:Math.max(0,y1-y0)+'px'});h.hidden=y1<=y0;}
 function tourStep(d){tourI+=d;if(tourI>=tourL.length){endTour();return;}const x=tourL[tourI],el=tourEl();if(!el){tourStep(d>0?1:-1);return;}
-  el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   $('tourArt').innerHTML='';$('tourN').textContent=t('tour_count',{n:tourI+1,total:tourL.length});$('tourT').textContent=t(x.t);$('tourB').textContent=t(x.b);$('tourDots').innerHTML=tourL.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');
   $('tourSkip').textContent=t('tour_skip');$('tourNext').textContent=tourI===tourL.length-1?t('tour_done'):t('tour_next');$('tour').hidden=false;document.body.classList.add('touring');
-  tourPlace();setTimeout(tourPlace,420);setTimeout(()=>{const n=$('tourNext');if(n&&tourI>=0)n.focus({preventScroll:true});},60);navSync();}
-function endTour(){$('tour').hidden=true;$('tourHole').hidden=true;const was=tourTab;tourI=-1;tourL=[];document.body.classList.remove('touring');
+  if(!el.closest('.tabs')){const ch=$('tour').offsetHeight,v=$('view'),hd=document.querySelector('header'),hb=hd?hd.offsetHeight:0;v.style.paddingTop='';const need=hb+ch+30-(el.getBoundingClientRect().top+window.scrollY);if(need>0)v.style.paddingTop=(parseFloat(getComputedStyle(v).paddingTop)+need)+'px';window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-(hb+ch+30),behavior:'instant'});}
+  tourPlace();setTimeout(tourPlace,120);setTimeout(tourPlace,420);setTimeout(()=>{const n=$('tourNext');if(n&&tourI>=0)n.focus({preventScroll:true});},60);navSync();}
+function endTour(){$('tour').hidden=true;$('tourHole').hidden=true;$('view').style.paddingTop='';const was=tourTab;tourI=-1;tourL=[];document.body.classList.remove('touring');
   /* terminar o saltar el de Hoy deja pendientes los consejos de las otras pestañas; cada pestaña los muestra una sola vez */
   if(was==='today'){S.toured=true;S.tips={};}else{S.tips=S.tips||{};S.tips[was]=true;}save();navSync();const L=toastLater;toastLater=[];L.forEach((m,i)=>setTimeout(()=>toast(m),300+i*2800));}
 /* consejos de la primera vez en cada pestaña (solo después del recorrido de Hoy) */
 function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tab]||sheetOpen()||askOpen())return;const tb=tab;tipWait=setTimeout(()=>{tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tb])startTour(tb);},700);}
 addEventListener('scroll',()=>{if(tourI>=0)tourPlace();},{passive:true});addEventListener('resize',()=>{if(tourI>=0)tourPlace();});
 /* ---------- sheets ---------- */
-function openSheet(html,re,fo){if(!SHPOP&&sheetOpen()&&SHCUR&&!(re&&re.k===SHCUR.k))SH.push(SHCUR);SHCUR=re||null;$('sheetBody').innerHTML=html;$('shade').classList.add('open');$('sheet').classList.add('open');const f=fo?$('sheet').querySelector(fo):$('sheet').querySelector('input');if(f)setTimeout(()=>{f.focus();if(fo)f.scrollIntoView({block:'center'});},300);navSync();}
-function closeSheet(all){if(all!==true&&SH.length&&sheetOpen()){const r=SH.pop();SHPOP=true;SHCUR=null;try{r.f();}finally{SHPOP=false;}return;}SH=[];SHCUR=null;$('shade').classList.remove('open');$('sheet').classList.remove('open');navSync();}
+function openSheet(html,re,fo){if(tourI>=0)endTour();if(!SHPOP&&sheetOpen()&&SHCUR&&!(re&&re.k===SHCUR.k))SH.push(SHCUR);SHCUR=re||null;$('sheetBody').innerHTML=html;$('shade').classList.add('open');$('sheet').classList.add('open');const f=fo?$('sheet').querySelector(fo):$('sheet').querySelector('input');if(f)setTimeout(()=>{f.focus();if(fo)f.scrollIntoView({block:'center'});},300);navSync();}
+function closeSheet(all){while(all!==true&&SH.length&&sheetOpen()){const r=SH.pop();SHPOP=true;SHCUR=null;try{r.f();}finally{SHPOP=false;}if(SHCUR)return;}SH=[];SHCUR=null;$('shade').classList.remove('open');$('sheet').classList.remove('open');navSync();}
 /* ---------- v7.27 · atrás con el historial del navegador (6e7) ----------
    Una entrada por cada cosa abierta (confirmación, hoja, recorrido, paso de Armá tu plan o de la bienvenida, pestaña distinta de Hoy), creada solo
    cuando la persona toca algo. Atrás (gesto de borde del iPhone, botón de Safari o de Android) hace lo mismo que el botón visible; desde otra pestaña, a Hoy.
@@ -1445,7 +1449,7 @@ addEventListener('popstate',e=>{const st=e.state,to=st&&st.hc?st.h:0;
   NAV.h=to;NAV.pop=true;const inst=!!e.hasUAVisualTransition;if(inst)document.documentElement.classList.add('nav-instant');
   let g=0;while(navLevels()>to&&g++<12)navBackOne();
   NAV.pop=false;navSync();if(inst)requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('nav-instant')));});
-try{history.replaceState({hc:1,h:0},'');}catch(e){} /* al cargar, la app queda en la base (si se recargó con algo abierto, lo de abajo recarga una vez) */
+try{history.replaceState({hc:1,h:0},'');if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){} /* v7.29 · el historial no mueve la página: la app decide dónde queda (6e8 E) */ /* al cargar, la app queda en la base (si se recargó con algo abierto, lo de abajo recarga una vez) */
 (function(){const sh=$('sheet');let y0=null,dy=0,drag=false;
   sh.addEventListener('touchstart',e=>{if(sh.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;drag=true;},{passive:true});
   sh.addEventListener('touchmove',e=>{if(!drag||y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.transition='none';sh.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault();}},{passive:false});
@@ -1724,12 +1728,13 @@ function shWhatIf(k='extra'){const tg=targetDebt();
     /* v7.25 · sin «Infinity»/«NaN»: con pago bajo los mínimos o sin plan posible se dice; sin gastos básicos se piden */
     if(k!=='job'&&P.short)out=t('wi_short',{gap:money(mins()-S.budget)});
     else if(k==='extra'){if(!P.ok)out=t('wi_no_plan');else{const R=simulate(S.debts,S.budget,S.method,{oneTime:v});const dm=P.months-R.months,di=P.interest-R.interest,mo=t('wi_months',{n:dm}),hx=hh(di);
-      /* v7.29 · a dónde va cada parte (6e8 B): lo que la primera necesita además de su pago del mes sale del mismo motor; lo demás pasa a la siguiente */
-      const a0=simulate(S.debts,S.budget,S.method,{trace:true}).alloc||[],a1=simulate(S.debts,S.budget,S.method,{oneTime:v,trace:true}).alloc||[],gain=S.debts.map((d,i)=>(a1[i]||0)-(a0[i]||0));
-      const ord=rank(S.debts,S.method),clr=ord.filter(i=>R.payoff[S.debts[i].id]===1&&P.payoff[S.debts[i].id]!==1&&gain[i]>.5),need=Math.round(clr.reduce((a,i)=>a+gain[i],0)),rest=Math.round(v-need);
-      const nx=ord.filter(i=>!clr.includes(i)&&gain[i]>.5).sort((i,j)=>gain[j]-gain[i])[0],names=(arr=>{try{return new Intl.ListFormat(S.lang==='es'?'es':'en',{type:'conjunction'}).format(arr);}catch(e){return arr.join(', ');}})(clr.map(i=>esc(S.debts[i].name)));
-      const live=S.debts.filter(d=>d.balance>.005).length;
-      if(clr.length&&clr.length>=live)out=t('wi_extra_all',{need:money(need),rest:money(Math.max(0,rest))});
+      /* v7.29 · a dónde va cada parte (6e8 B/E): se recorre el orden de ataque. Cada deuda necesita su saldo más los intereses del mes menos lo que el plan ya le da este mes;
+         si ya se pagó este mes, solo su saldo. Lo que sobra va a la siguiente. Así, anotarlo con «Me cayó plata extra» deja en cero lo que dice. */
+      const mp=monthPayments(),pl={};mp.forEach(x=>{pl[x.d.id]=x;});let left=Math.round(v);const clr=[];let nx=null;
+      for(const i of rank(S.debts,S.method)){const d=S.debts[i];if(!(d.balance>.005))continue;const x=pl[d.id],int=Math.round(d.balance*d.apr/1200),ins=d.ins||0;
+        const nd=x&&x.paid?Math.ceil(d.balance):Math.max(0,Math.ceil(d.balance+int+ins-(x?x.amount:0)));if(nd<=0)continue;if(left>=nd){clr.push(i);left-=nd;}else{nx=i;break;}}
+      const need=Math.round(v)-left,rest=left,names=(arr=>{try{return new Intl.ListFormat(S.lang==='es'?'es':'en',{type:'conjunction'}).format(arr);}catch(e){return arr.join(', ');}})(clr.map(i=>esc(S.debts[i].name)));
+      if(clr.length&&nx==null)out=t('wi_extra_all',{need:money(need),rest:money(rest)});
       else if(clr.length&&nx!=null&&rest>=1){const o={need:money(need),name:names,names,rest:money(rest),next:esc(S.debts[nx].name),months:mo,interest:money(di),hours:hx};
         out=t(clr.length>1?(dm>0?'wi_extra_spill_n':'wi_extra_spill_n_same'):(dm>0?'wi_extra_spill':'wi_extra_spill_same'),o)+(clr.length===1?`<p class="hint" style="margin:10px 0 0">${t('wi_extra_do',o)}</p>`:'');}
       else out=dm>0?t('wi_extra_r',{name:tg?esc(tg.name):'—',months:mo,interest:money(di),hours:hx}):t('wi_extra_none',{name:tg?esc(tg.name):'—',interest:money(di),hours:hx});}}
@@ -1835,7 +1840,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'settings':shSettings(b.dataset.f);break;
     case 'lang':S.lang=b.dataset.l;save();shSettings();render(true);break;
     case 'settings-save':S.name=(($('sName')||{}).value||'').trim().slice(0,30);{const v=num('sSal');if(v>0)S.salary=v;}S.hours=num('sHrs')||173;S.essentials=num('sEss');S.payday=Math.min(31,Math.max(1,num('sPay')||1));S.fund.monthly=num('sFund');save();closeSheet();render(true);break;
-    case 'reset':ask(t('reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);}catch(e){}S=sample();S.lang=l;S.onboarded=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet();render();}});break;
+    case 'reset':ask(t('reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);}catch(e){}S=sample();S.lang=l;S.onboarded=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet(true);render();}});break;
     case 'confirm-yes':answer(true);break;
     case 'confirm-no':answer(false);break;
     case 'close':if(confirmResolve){answer(false);}else closeSheet();break;

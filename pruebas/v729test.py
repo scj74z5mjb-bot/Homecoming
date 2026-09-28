@@ -113,7 +113,7 @@ async def main():
     inp=await pg.evaluate("document.querySelector('#sheetBody input').id")
     await pg.fill('#'+inp,'1000000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
     wi=await pg.inner_text('#sheetBody')
-    need=await pg.evaluate("(()=>{const a0=simulate(S.debts,S.budget,S.method,{trace:true}).alloc,a1=simulate(S.debts,S.budget,S.method,{oneTime:1000000,trace:true}).alloc;return money(Math.round(a1[0]-a0[0]))})()")
+    need=await pg.evaluate("(()=>{const d=S.debts[0],x=monthPayments().find(y=>y.d.id===d.id);return money(x&&x.paid?Math.ceil(d.balance):Math.ceil(d.balance+Math.round(d.balance*d.apr/1200)+(d.ins||0)-(x?x.amount:0)))})()")  # v7.29 E: ya pagada este mes → su saldo
     R['whatif_spill']=f'Con {need}, Tarjeta BAC queda pagada' in wi and 'van a Préstamo Popular' in wi and 'en dos veces' in wi
     await pg.fill('#'+inp,'100000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
     R['whatif_small_says_interest']='Te ahorrás' in await pg.inner_text('#sheetBody')
@@ -154,6 +154,57 @@ async def main():
     R['how_link_reopens']=await pg.evaluate("tourI===0&&tourTab==='savings'")
     await pg.click('#tourSkip'); await w(pg)
     R['errors_tour']=errs; await ctx.close()
+
+    # 8) arreglos de la revisión de v7.29 (spec 6e8 E)
+    ctx,pg,errs=await nueva()
+    # ¿Y si…?: seguir la instrucción deja en cero la deuda (ya pagada este mes y pendiente); y «todas» cuando alcanza
+    async def wi_need(demo,v):
+      await pg.evaluate(f"closeSheet(true);loadDemo('{demo}');S.toured=true;save();tab='debts';render();shWhatIf('extra')"); await w(pg,300)
+      inp=await pg.evaluate("document.querySelector('#sheetBody input').id"); await pg.fill('#'+inp,str(v)); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
+      return await pg.inner_text('#sheetBody')
+    txt=await wi_need('base',1000000)
+    import re as _re
+    m=_re.search(r'Con ₡([\d,]+), (.+?) queda pagada',txt)
+    ok=False
+    if m:
+      need=int(m.group(1).replace(',','')); name=m.group(2)
+      ok=await pg.evaluate("(a)=>{const [need,name]=a;const d=S.debts.find(x=>x.name===name);d.balance=Math.max(0,d.balance-Math.min(need,d.balance));const x=monthPayments().find(y=>y.d.id===d.id);const rest=x&&!x.paid?Math.max(0,x.amount-Math.round(d.balance*0)):0;return d.balance<1||(x&&!x.paid&&x.clears)}",[need,name])
+    R['whatif_need_clears_paid_debt']=ok
+    txt=await wi_need('small',50000000)
+    R['whatif_all_when_all_paid']='quedan pagadas todas tus deudas' in txt
+    tot=await pg.evaluate("Math.round(S.debts.reduce((a,d)=>a+d.balance,0))")
+    m2=_re.search(r'Con ₡([\d,]+) quedan pagadas todas',txt)
+    R['whatif_all_need_le_total']=bool(m2) and int(m2.group(1).replace(',',''))<=tot+1
+    # borrar todo desde una hoja encima de otra
+    await pg.evaluate("closeSheet(true);loadDemo('base');save();tab='today';render();shUntil()"); await w(pg)
+    await pg.click('.receipt .rc-edit[data-f=sSal]'); await w(pg)
+    await pg.click('[data-action=reset]'); await w(pg); await pg.click('#confirmYes'); await w(pg,500)
+    R['reset_closes_all']=await pg.evaluate("onb()&&!sheetOpen()&&SH.length===0")
+    # abrir una hoja termina el recorrido
+    await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;save();tab='today';render();startTour('today');tourStep(1)"); await w(pg,500)
+    await pg.evaluate("document.querySelector('#view [data-action=pay]').click()"); await w(pg,400)
+    R['sheet_ends_tour']=await pg.evaluate("tourI<0&&sheetOpen()&&document.getElementById('tourHole').hidden")
+    # hoja anterior que ya no existe
+    await pg.evaluate("closeSheet(true);S.debts=[S.debts[0]];S.payments=[];save();tab='debts';render();shTotal()"); await w(pg)
+    await pg.evaluate("openSheet('<p>x</p>',{k:'test',f:()=>{}})")
+    await pg.evaluate("SH=[{k:'gone',f:()=>{}}];closeSheet()"); await w(pg)
+    R['dead_parent_closes_all']=await pg.evaluate("!sheetOpen()&&SH.length===0")
+    R['no_scroll_restoration']=await pg.evaluate("history.scrollRestoration==='manual'")
+    R['errors_fixes729']=errs; await ctx.close()
+    # el recorrido no tapa lo iluminado a 320, 360 y 390
+    bad=[]
+    for W_,H_ in ((320,568),(360,640),(390,664)):
+      ctx=await b.new_context(viewport={'width':W_,'height':H_},locale='es-CR',timezone_id='America/Costa_Rica',reduced_motion='reduce'); pg=await ctx.new_page()
+      await pg.clock.set_fixed_time(HOY); await pg.goto(APP); await pg.wait_for_timeout(300)
+      await pg.evaluate("loadDemo('base');S.toured=true;S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save()")
+      for tb in ('today','debts','savings','progress'):
+        await pg.evaluate(f"startTour('{tb}')"); await pg.wait_for_timeout(450)
+        for k in range(await pg.evaluate("tourL.length")):
+          r=await pg.evaluate("(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();return {ov:!h.hidden&&!(c.bottom<=hr.top+.5||c.top>=hr.bottom-.5),hid:h.hidden,hh:hr.height,tabs:c.bottom>tb.top+1}})()")
+          if r['ov'] or r['hid'] or r['hh']<20 or r['tabs']: bad.append((W_,tb,k))
+          await pg.click('#tourNext'); await pg.wait_for_timeout(400)
+      await ctx.close()
+    R['tour_never_covers']=not bad
 
     # 7) puerta blanca de noche en «¿Y si…?» (el arte viejo da menos de 10 %)
     import base64,io
