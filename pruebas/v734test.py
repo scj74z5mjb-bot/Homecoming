@@ -64,9 +64,10 @@ async def main():
 
     # 4) consejo, lo básico, salario, calendario, recorrido
     ctx,pg,errs=await nueva()
-    R['tip_card_when_card']='tarjeta de crédito' in await pg.inner_text('#moneyTip')
+    R['tip_rotates_daily']=await pg.evaluate("document.querySelector('#moneyTip .body').innerHTML===tipOfDay().txt")  # v7.35 · la frase del día (6e9 E)
     await pg.evaluate("S.debts=S.debts.filter(d=>debtType(d)!=='card');save();render()"); await w(pg)
-    R['tip_fund_without_card']='Usarlo no es fallar' in await pg.inner_text('#moneyTip')
+    R['cambiar_before_amount']=await pg.evaluate("(()=>{shUntil();const r=document.querySelector('.receipt .rc-row');const b=r.querySelector('.rc-edit'),n=r.querySelector('strong');const ok=b.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING;closeSheet(true);return !!ok})()")
+    R['agui_suggests']=await pg.evaluate("t('agui_plan',{amount:'a',fund:'b',debt:'c',name:'d',you:'e'}).includes('te sugiero')")
     await pg.evaluate("shEss()"); await w(pg); te=await pg.inner_text('#sheetBody')
     R['ess_examples']='pulpería' in te and 'ya están en Deudas' in te and 'lo de vez en cuando' in te
     await pg.evaluate("closeSheet(true);shSettings()"); await w(pg); R['settings_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#sheetBody')

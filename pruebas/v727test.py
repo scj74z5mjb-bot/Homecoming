@@ -127,7 +127,7 @@ async def main():
     R['pick_highlights_card']=r2['sel']==[other] and r2['aria']==1 and ('pequeña' in r2['btn'])==(other=='snowball') and r2['y']==y0
     await pg.click(f'.wz-opt[data-m=avalanche] .term'); await pg.wait_for_timeout(400)
     sh=await pg.inner_text('#sheetBody')
-    R['method_sheet']=await pg.evaluate("sheetOpen()") and 'Avalancha' in sh.title() and 'A favor' in sh and 'Cómo recomendamos' in sh
+    R['method_sheet']=await pg.evaluate("sheetOpen()") and 'Avalancha' in sh.title() and 'A favor' in sh and 'Cómo sugiero' in sh  # v7.35 · sugerir, no ordenar (6e9 E)
     R['method_sheet_keeps_pick']=await pg.evaluate("wiz.pick")==other
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)

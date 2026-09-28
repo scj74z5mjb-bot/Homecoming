@@ -81,7 +81,7 @@ async def main():
     face=await pg.evaluate("(()=>{const h=document.getElementById('jarHero');h.querySelector('svg').outerHTML=jarSVG(1);const m=h.querySelector('.jar-mouth path');return m?[getComputedStyle(m).stroke,getComputedStyle(m).strokeWidth]:null})()")
     R['jar_mouth_halo']=face is not None and face[1]=='16px'
     es=await pg.evaluate("[I18N.es.wz_rec_aval,I18N.es.wz_rec_snow,I18N.es.wz5_first].join(' | ')")
-    R['rec_says_pagar']='Te recomendamos pagar primero la más cara' in es and 'recomendamos pagar primero la más pequeña' in es and '{next}' in es
+    R['rec_says_pagar']='Te sugiero pagar primero la más cara' in es and 'sugiero pagar primero la más pequeña' in es and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
     R['errors_visual']=errs; await ctx.close()
 
     # 4) paso 5 de Armá tu plan nombra la deuda que sigue
