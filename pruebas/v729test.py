@@ -235,6 +235,31 @@ async def main():
     px=[q for q in (caja.getpixel((x,y)) for x in range(caja.width) for y in range(caja.height)) if q[3]>200]
     R['door_white_at_night']=sum(1 for q in px if min(q[:3])>170)/max(1,len(px))>.8
 
+    # v7.32 (6e8 G): arte nuevo en sus hojas, día y noche
+    for tema in ('light','dark'):
+      ctx,pg,errs=await nueva(tema=tema)
+      src=lambda k,v: pg.evaluate(f"WEBP['{k}']['{v}']")
+      v='night' if tema=='dark' else 'day'
+      await pg.evaluate("shTotal()"); await w(pg)
+      R[f'total_sheet_tendedero_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('tendedero',v)
+      await pg.evaluate("closeSheet(true);shMethod('avalanche')"); await w(pg)
+      R[f'aval_sheet_calc_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('calc',v)
+      await pg.evaluate("closeSheet(true);shMethod('snowball')"); await w(pg)
+      R[f'snow_sheet_domino_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('domino',v)
+      await pg.evaluate("closeSheet(true);tab='debts';render()"); await w(pg)
+      R[f'total_card_still_hourglass_{tema}']=await pg.evaluate("document.querySelector('#totalCard .card-art img').src")==await src('hourglass',v)
+      R[f'errors_art732_{tema}']=errs; await ctx.close()
+    mapa=json.loads(linea[len('const WEBP='):-1])
+    for k in ('tendedero','calc','domino','piggy'):
+      for v in ('day','night'):
+        im=Image.open(io.BytesIO(base64.b64decode(mapa[k][v].split(',',1)[1])))
+        R[f'art_{k}_{v}_1200x900']=im.size==(1200,900) and im.mode=='RGBA'
+    # noche: la tinta pasa a crema (casi no queda tinta oscura fuera del chanchito y del cuadro)
+    for k in ('tendedero','calc','domino'):
+      im=Image.open(io.BytesIO(base64.b64decode(mapa[k]['night'].split(',',1)[1]))).convert('RGBA')
+      px=[q for q in im.resize((300,225)).getdata() if q[3]>200]
+      R[f'night_{k}_no_dark_ink']=sum(1 for q in px if max(q[:3])<70)/max(1,len(px))<.01
+
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
   malos=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]

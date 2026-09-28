@@ -4,7 +4,7 @@
 # y, solo dentro del cuerpo del chanchito, devuelve los píxeles de día (líneas en tinta) sobre la noche.
 # El contorno exterior queda en crema, como en la noche anterior, para leerse sobre el fondo oscuro.
 # Uso (desde la raíz del repo): python herramientas/noche_chanchito.py
-import base64, io, json, os
+import base64, io, json, os, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -35,6 +35,11 @@ def silueta(dia):
 
 
 def main():
+    # v7.32 (spec 6e8 G): el chanchito vigente es el de arte/aprobadas/4-nuevas-v732 y su noche la hace
+    # noche_nueva.py (que usa silueta() de aquí). Correr esto pondría otra vez la noche del chanchito viejo.
+    if '--viejo' not in sys.argv:
+        print('Nada que hacer: desde v7.32 la noche del chanchito la hace herramientas/noche_nueva.py.')
+        return
     dia = np.array(Image.open(DIA).convert('RGBA'))
     noche = np.array(Image.open(NOCHE).convert('RGBA'))
     assert dia.shape == noche.shape, (dia.shape, noche.shape)
