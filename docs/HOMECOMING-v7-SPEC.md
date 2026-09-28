@@ -529,6 +529,22 @@ Costo: 7–9 horas con las pruebas reescritas.
 
 **Preguntas para Wilmer:** (1) ¿lo básico en un campo con ejemplos (recomendado) o también por partes? (2) Al agregar una deuda en Deudas, ¿se mantiene el total o lo de más? (3) ¿Los logros de meses al día siguen cortándose o pasan a solo sumar? (4) ¿Frase para préstamos rebajados por planilla? (5) ¿La semana empieza el día de pago (recomendado) o el lunes?
 
+### D. Arreglos de la revisión adversarial de v7.33 y v7.34 (2026-09-28)
+
+Cuatro revisores (matemática, textos, navegación, pantallas) y un escéptico por hallazgo que lo reprodujo en Chromium: 24 confirmados, 11 descartados. Se arreglan en v7.34:
+- **Grave:** después de la bienvenida, Armá tu plan tomaba el pago total de la bienvenida como «lo de más» y el pago al mes se duplicaba. Ahora, si existe la deuda de la bienvenida, el campo del paso 2 empieza vacío.
+- **Grave:** recargar (o que iOS recargue la app) dentro de Armá tu plan sacaba a Hoy y perdía las deudas escritas (regla de CLAUDE.md). Ahora el borrador se guarda aparte y se recupera al abrir; no toca los datos hasta «Empezar mi plan».
+- «Atrás» (y el gesto) en los pasos 2 y 3 ya no pierde lo escrito.
+- El {need} del paso 2 pide que terminen los dos caminos cuando hay más de una deuda (el paso 4 los necesita a los dos); si no, la persona quedaba en círculo. Y ya no pide ₡1,000 de más.
+- Si la persona escribe el total, sale solo el aviso «¿Escribiste el total?», no una frase de meses con un número que no es.
+- «Cambiar mi pago»: la frase dice «el mínimo de {freed} de {name}» (antes decía «lo que le pagabas», que era otra cifra) y solo sale si el pago de verdad incluye esa plata.
+- Paso 5: si ya hay pagos del mes distintos al plan, la línea dice «Este mes pagás {amount}, porque ya anotaste pagos distintos a tu plan:» en vez de contradecir el total.
+- «Tu plata»: «Pagadas este mes ✓» solo si lo pagado cubre el pago del mes; «Apartado ✓» solo si lo apartado en el período cubre el aporte al mes. La fila de deudas dice «Tu pago del mes, según el plan».
+- «Por semana» redondea a miles solo en colones (con $, €, £ o MX$ no salía nunca).
+- Recorrido de Tu plata: ilumina el número y la primera fila (a 320 px se veía solo el título); sin gastos básicos, el primer consejo lo dice; los enlaces a una tarjeta (por ejemplo «Gastos del año») ya no los interrumpe el consejo.
+- «Nada por ahora» con aire arriba; la guía del tester habla de «Tu plata» y del paso 2 nuevo; se quitan las claves viejas del recorrido de Ahorro.
+**Decide Wilmer:** el ✓ de deudas usa el mes del calendario (el mismo de «Pagos de este mes») y el del ahorro, el período de pago; el día que te pagan, las deudas del mes pueden salir con ✓ aunque las del mes que viene no estén. ¿Se deja o se pasa todo al período de pago?
+
 ### C. Qué falta para cerrar la beta y qué va después; PRO
 
 Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía una lista «PRO»; lo que había era «después de la beta» (§7 y CLAUDE.md). Regla propuesta antes de cualquier cobro: **«Lo gratis alcanza para salir de la deuda. PRO nunca toca la matemática, el plan, los recordatorios, el respaldo ni los logros, y nada de lo que se paga da stickers ni logros. Si algo de PRO hace falta para salir de la deuda, pasa a lo gratis.»**
