@@ -24,8 +24,8 @@ async def main():
     R['left_equals_freecash']=await pg.evaluate("document.querySelector('#moneyCard .big').textContent===money(freeCash())")
     R['week_rule']=await pg.evaluate("(()=>{const f=freeCash(),d=paydays().days,wk=weekAmount();return wk===Math.floor(7*Math.floor(f/d)/1000)*1000&&wk*d/7<=f&&wk%1000===0})()")
     R['week_shown']=await pg.evaluate("document.getElementById('mnWeek').textContent.includes(money(weekAmount()))")
-    R['honest_line']='la app no ve lo que gastás' in await pg.inner_text('#moneyCard')
-    R['quincena_line']='por quincena' in await pg.inner_text('#moneyCard')
+    mc=await pg.inner_text('#moneyCard'); R['card_simple']=mc.count('\n\n')<=3 and 'por día' not in mc and 'quincena' not in mc  # v7.34 · pedido de Wilmer: número, una línea y el enlace
+    R['card_one_font_line']=await pg.evaluate("document.querySelectorAll('#moneyCard p').length<=2")
     await pg.click('#moneyCard'); await w(pg)
     R['card_opens_receipt']=await pg.evaluate("document.querySelector('#sheetBody .receipt')!==null")
     rec=await pg.evaluate("[...document.querySelectorAll('#sheetBody .receipt .tot strong')].map(x=>x.textContent)")
