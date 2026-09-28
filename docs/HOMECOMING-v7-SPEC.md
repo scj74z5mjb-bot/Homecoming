@@ -727,6 +727,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 
 **v7.34 (2026-09-28):** 6e9 B (fase 1 de «Tu plata», simplificada por pedido de Wilmer) y 6e9 D (24 hallazgos de la revisión adversarial confirmados, 23 arreglados; el ✓ por período queda para Wilmer). Pruebas: las 14 pasan tres veces seguidas con la máquina cargada (`journey.py` ya no choca con los consejos); idioma 734 = 734; motor sin diferencias; `v734test` nueva.
 
+**v7.35 (2026-09-28):** 6e9 E. Pruebas: las 14 pasan; idioma 732 = 732; motor sin diferencias.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
