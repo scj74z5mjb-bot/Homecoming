@@ -54,6 +54,7 @@ python hoytest.py        # Hoy, logo, carrete, chanchito, gastos básicos, edici
 python v725test.py       # la matemática cuadra en todas las pantallas, historial, ahorro, álbum, tarrito, hallazgos de las revisiones (usa assert, reloj fijo)
 python v727test.py       # atrás con el historial, textos, papel de noche, tarrito, escenarios, elegir camino, pago sin «extra», hojas de detalle a 320 px (usa assert, reloj fijo)
 python v729test.py       # volver a donde estabas, hoja de deuda y de gasto del año, ¿Y si…?, ahorro por escalones, frases, recorrido nuevo sin tapar a 320/360/390 (usa assert, reloj fijo)
+python v734test.py       # Tu plata: lo que te queda y por semana cuadran con Hoy y el recibo, el orden cuando te pagan con ✓ de lo anotado, lo básico, quincena, calendario, consejos (usa assert, reloj fijo)
 ```
 Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
 Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
