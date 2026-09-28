@@ -89,7 +89,7 @@ async def main():
     await pg.evaluate("loadDemo('cards');save();tab='debts';render();wizOpen();wiz.method=S.method;wiz.step=5;render()"); await w(pg,500)
     t5=await pg.inner_text('.wiz')
     nxt=await pg.evaluate("(()=>{const R=simulate(wiz.debts,wiz.budget,wiz.method),f=firstToFall(wiz.debts,R,wiz.method);return rank(wiz.debts,wiz.method).map(i=>wiz.debts[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])).name})()")
-    R['step5_names_next']=f'se suma al de {nxt}' in t5
+    R['step5_names_next']=f'pasan a {nxt}' in t5
     R['errors_step5']=errs; await ctx.close()
     # 5) tanda 2 (spec 6e8 B): gastos del año, stickers que faltan, ¿Y si…?, ahorro por escalones, monedas, ejemplo nuevo, frases, cohesión
     ctx,pg,errs=await nueva()
@@ -234,6 +234,27 @@ async def main():
     caja=im.crop((int(.66*W_),int(.40*H_),int(.74*W_),int(.50*H_)))
     px=[q for q in (caja.getpixel((x,y)) for x in range(caja.width) for y in range(caja.height)) if q[3]>200]
     R['door_white_at_night']=sum(1 for q in px if min(q[:3])>170)/max(1,len(px))>.8
+
+    # v7.33 (6e9 A): el paso 2 pregunta lo de más; la cuenta sale una vez en el paso 5
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S.lang='es';save();wizOpen();wiz.step=2;render()"); await w(pg)
+    R['p2_prefill_more']=await pg.evaluate("$('wBudget').value==String(Math.round(S.budget-wizMins()))")
+    txt=await pg.inner_text('.wiz'); R['p2_asks_more']='Cuánto más podés pagar' in txt and 'xtra' not in txt and 'en total' not in txt
+    await pg.click('[data-action=wiz-more-zero]'); await w(pg,150)
+    R['p2_zero_button']=await pg.evaluate("$('wBudget').value==='0'&&$('wBudgetR').textContent.includes('terminás en')")
+    await pg.evaluate("$('wBudget').value=String(wizMins());wizBudgetPreview()"); R['p2_total_hint']='Escribiste el total' in await pg.inner_text('#wBudgetR')
+    await pg.evaluate("$('wBudget').value='84500';wizBudgetPreview()"); await pg.click('.wiz [data-action=wiz-next]'); await w(pg)
+    R['p2_budget_is_mins_plus_more']=await pg.evaluate("wiz.budget===wizMins()+84500&&wiz.more===84500")
+    R['p3_one_line']=await pg.evaluate("!document.querySelector('#wFundR .brk')")
+    await pg.evaluate("wiz.step=5;render()"); await w(pg)
+    R['p5_sum_rows']=await pg.evaluate("(()=>{const r=document.getElementById('wSum');return !!r&&r.textContent.includes('Mínimos y cuotas')&&r.textContent.includes(money(wiz.budget))})()")
+    await pg.click('[data-action=wiz-to-pay]'); await w(pg); R['p5_change_goes_to_2']=await pg.evaluate("wiz.step===2")
+    await pg.evaluate("wiz.debts=[{id:'x',name:'Tarjeta',balance:1200000,apr:36,min:35000,due:15,ins:0,type:'card'}];wiz.more=null;render();$('wBudget').value='1000';wizBudgetPreview()")
+    nv=await pg.inner_text('#wBudgetR'); R['p2_never_warns']='no termina' in nv and '₡2,000' in nv
+    await pg.evaluate("wiz=null;tab='debts';render();shBudget()"); await w(pg)
+    await pg.evaluate("$('bAmt').value='100000'"); await pg.click('[data-action=budget-save]'); await w(pg,200)
+    R['budget_sheet_saves_mins_plus_more']=await pg.evaluate("S.budget===mins()+100000")
+    R['errors_paso2']=errs; await ctx.close()
 
     # v7.32 (6e8 G): arte nuevo en sus hojas, día y noche
     for tema in ('light','dark'):

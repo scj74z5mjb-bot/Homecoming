@@ -145,7 +145,7 @@ async def main():
     await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
     for i in range(2): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
     t2=await pg.inner_text('#wBudgetR')
-    R['step2_rows']=all(x in t2 for x in ('Pagos mínimos','Más que los mínimos','Total al mes')) and 'xtra' not in t2
+    R['step2_one_line']='antes' in t2 and 'Pagos mínimos' not in t2 and 'xtra' not in t2  # v7.33 · sin cuentas en el paso 2 (6e9 A)
     RED="['rgb(179, 38, 30)','rgb(240, 138, 130)']"
     await pg.evaluate("wiz=null;loadDemo('tight');save();tab='debts';render()"); await pg.wait_for_timeout(300)
     await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
@@ -153,7 +153,7 @@ async def main():
     await pg.fill('#wFund','999999'); await pg.dispatch_event('#wFund','input'); await pg.wait_for_timeout(200)
     t3=await pg.inner_text('#wFundR')
     red3=await pg.evaluate(f"[...document.querySelectorAll('#wFundR *')].some(e=>{RED}.includes(getComputedStyle(e).color))")
-    R['step3_short_explained']='No alcanza por' in t3 and ('Apartar' in t3 or 'alcanza por' in t3) and not red3
+    R['step3_short_explained']='alcanza por' in t3 and not red3  # v7.33 · el paso 3 ya no trae el recibo (6e9 A)
     await pg.evaluate("wiz=null;tab='today';render()"); await pg.wait_for_timeout(300)
     fc=await pg.evaluate("freeCash()")
     tu=await pg.inner_text('#untilCard')
@@ -230,7 +230,7 @@ async def main():
     await pg.evaluate("loadDemo('cards');S.planDone=false;S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
     bs=await pg.evaluate("""(()=>{const m=S.debts.reduce((a,d)=>a+d.min+(d.ins||0),0);let lo=null,hi=null;for(let b=Math.ceil(m/1000)*1000;b<m+600000;b+=5000){const h=(simulate(S.debts,b,'snowball').interest-simulate(S.debts,b,'avalanche').interest)/hourly();if(Math.round(h)>=40){if(hi==null)hi=b;}else if(lo==null)lo=b;}return [lo,hi];})()""")
     async def a_paso4(bud):
-      await pg.fill('#wBudget',str(bud)); await pg.dispatch_event('#wBudget','input'); await pg.wait_for_timeout(150)
+      m=await pg.evaluate("wizMins()"); await pg.fill('#wBudget',str(bud-m)); await pg.dispatch_event('#wBudget','input'); await pg.wait_for_timeout(150)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       return await pg.evaluate("({step:wiz.step,rec:[...document.querySelectorAll('.wz-opt.rec')].map(o=>o.dataset.m),sel:[...document.querySelectorAll('.wz-opt.sel')].map(o=>o.dataset.m)})")
     if bs[0] and bs[1]:

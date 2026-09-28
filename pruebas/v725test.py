@@ -306,7 +306,7 @@ async def main():
       await pg.evaluate(f"S=sample();S.onboarded=true;S.toured=true;{js};save();tab='debts';render();wizOpen()"); await pg.wait_for_timeout(200)
       await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(200)
-      if budget is not None: await pg.fill('#wBudget',str(budget))
+      if budget is not None: m=await pg.evaluate("wizMins()"); await pg.fill('#wBudget',str(max(0,budget-m)))  # v7.33 · el paso 2 pide lo de más
       b2=await pg.evaluate("document.getElementById('view').innerText")
       await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200)
       await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
@@ -316,7 +316,7 @@ async def main():
       s5=await pg.evaluate("[wiz.step,document.getElementById('view').innerText,!!document.querySelector('[data-action=wiz-finish]')]")
       return b2,s4[1],s5
     b2,s4,s5=await wiz("S.debts[0].balance=0",400000)
-    R['rev_wiz_mins_live']='Lo menos es ₡380,000' in b2 and s5[2]
+    R['rev_wiz_mins_live']='₡380,000' in b2 and ('toca pagar' in b2 or 'te pide' in b2) and s5[2]  # v7.33 · texto del paso 2 nuevo
     R['rev_wiz_first_has_balance']='Primera en caer: Tarjeta BAC' not in s4 and 'Tarjeta BAC queda en cero' not in s5[1]
     b2,s4,s5=await wiz("S.debts.forEach(d=>d.balance=0)")
     R['rev_wiz_all_zero']='no hay plan que armar' in s5[1]
@@ -324,7 +324,7 @@ async def main():
     await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
     R['rev_wiz_rows_match_today']='pagado el 5' in s5[1] and '₡299,500' in s5[1] and await pg.evaluate("monthPayments().map(x=>x.amount).join()")=='55500,165000,299500'
     b2,s4,s5=await wiz(SIN_SEP+";S.debts[0].balance=90000")
-    R['rev_wiz_su_pago_plan']='su pago de ₡140,000' in s5[1] and 'con esto queda en cero' in s5[1]
+    R['rev_wiz_su_pago_plan']='los ₡140,000 que le pagabas' in s5[1] and 'con esto queda en cero' in s5[1]
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];save();tab='debts';render();wizOpen();wiz.debts=[{id:'b',name:'Tarjeta BCR',type:'card',balance:40000,apr:36,min:50000,due:5,ins:0}];wiz.budget=60000;wiz.method='snowball';wiz.step=5;render()"); await pg.wait_for_timeout(250)
     R['rev_wiz_clears_month1']=await pg.evaluate("!!document.querySelector('[data-action=wiz-finish]')&&document.getElementById('view').textContent.includes('Este mes pagás ₡41,200')")
     R['errors_rev2']=errs; await ctx.close()
@@ -353,7 +353,7 @@ async def main():
     R['rev2_min_gap_1']=await pg.evaluate("document.getElementById('planCard').textContent.includes('Faltan ₡1 para')")
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678",tb='debts')
     await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(200); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(200)
-    await pg.fill('#wBudget','427049'); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    m=await pg.evaluate("wizMins()"); await pg.fill('#wBudget',str(427049-m)); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)  # v7.33 · lo de más
     R['rev2_wiz_accepts_shown_min']=await pg.evaluate("wiz.step===3&&Number.isInteger(wiz.budget)")
     await pg.evaluate("wiz=null;render()"); await pg.wait_for_timeout(200)
     # «suman más» dice la razón general también cuando se bajó el pago a mitad de mes
@@ -386,7 +386,7 @@ async def main():
     R['rev2_plural']='Tarjeta queda en cero en 1 mes' in txt and 'unos 1 mes' not in txt
     # Armá tu plan: la primera en caer que no es la meta suma lo que se le cobra
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];S.debts[1].balance=100000;save();tab='debts';render();wizOpen();wiz.budget=520000;wiz.method='avalanche';wiz.step=5;render()"); await pg.wait_for_timeout(250)
-    R['rev2_wiz_su_pago_nontarget']=await pg.evaluate("document.getElementById('view').textContent.includes('su pago de ₡101,500')")
+    R['rev2_wiz_su_pago_nontarget']=await pg.evaluate("document.getElementById('view').textContent.includes('los ₡101,500 que le pagabas')")
     R['errors_rev4']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
