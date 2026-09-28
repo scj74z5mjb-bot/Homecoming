@@ -211,6 +211,35 @@ Recomendada: un «sobre» por gasto.
 - Riesgo: para quien empieza tarde (por ejemplo, el marchamo en setiembre sin nada apartado) la cuota es alta y «Hasta que te paguen» baja. Es lo honesto, pero hay que decirlo con cuidado.
 Alternativas: (B) dejar monto ÷ 12 y solo decir «faltan N meses»; (C) suponer que se aparta sin anotarlo.
 
+## 6e7. Pedidos del 2026-09-28 (v7.27)
+
+Wilmer probó v7.26 en su iPhone y con varias personas. Esta sección dice qué se construye ya (pedido directo de Wilmer) y qué queda como propuesta con opciones.
+
+### A. Se construye ahora
+
+- **«pequeña» en vez de «chiquita»** en todos los textos («La más pequeña primero», «la más pequeña también es la más cara»…).
+- **Arte de noche, papel blanco:** en el calendario de «Pagos de este mes» y en el papelito de la mesa de «Hasta que te paguen», el papel queda blanco como de día (de noche se veía azul). Es conversión a noche, no se dibuja nada: dentro del papel vuelven los píxeles de día; el contorno exterior queda en crema. Script `herramientas/noche_papel.py`.
+- **Tarrito lleno de noche:** dentro de las monedas (la masa albaricoque) la tinta queda como de día, oscura: las monedas, los lentes, la nariz y la boca se leen igual que de día. Fuera de las monedas, de noche, la tinta sigue crema. (Mismo criterio que el chanchito, 6e3.)
+- **Tarrito que se llena:** al alcanzar un logro de horas, la próxima vez que se abre Progreso el tarrito se llena, la tapa salta y se cae, rebosan monedas, el tarrito lleno sale hacia la derecha y cae uno nuevo, vacío, que se llena hasta lo que ya llevás hacia el siguiente logro. Sale «¡Se llenó! Ganaste: {name}.». Se anima el mismo dibujo (la tapa y las monedas que ya existen); no se dibuja nada nuevo. Con «reducir movimiento» no hay animación: el tarrito queda en su nivel y sale el aviso.
+- **Armá tu plan, elegir camino (paso 4):** tocar un cuadro lo selecciona y se ilumina su borde. «Recomendado» queda como etiqueta, no como borde. Arranca seleccionado el camino que ya tenías (en «Revisar mi plan paso a paso») o, si no hay, el recomendado. Un solo botón abajo: «Seguir con este camino».
+- **Bola de nieve y avalancha:** los nombres de los métodos van subrayados con puntos (en Armá tu plan y en Tu plan). Al tocarlos sube una hoja corta que explica el método con un ejemplo. Se cierra con «Entendido» o arrastrando.
+- **Por qué se recomienda:** la frase de recomendación dice la regla: la más cara primero solo si ahorra más de una semana de trabajo (40 horas) en intereses; si no, la más pequeña primero, porque ver una deuda saldada antes ayuda a seguir.
+- **Tu plan, «Cuánto va a cada deuda»:** cada fila se puede tocar y abre la misma hoja que en «Tus deudas».
+- **Datos de ejemplo variados:** además del ejemplo de siempre hay escenarios con deudas de tamaños y tasas distintas, para ver cómo cambia el plan y por qué se recomienda cada camino. Se eligen en Ajustes solo cuando los datos son de ejemplo (así nadie borra sus datos por error). Escenarios: el de siempre; tarjetas caras (la más cara primero ahorra mucho); muchas deudas pequeñas (con un préstamo familiar sin intereses); hipoteca, carro y un microcrédito; pago apretado (apenas sobre los mínimos).
+- **Pago al mes sin «extra» confuso:** varias personas creyeron que «extra» era plata extra que tenían. «Extra» queda solo para «Me cayó plata extra». Lo que se paga arriba de los mínimos se dice con el monto («₡84,500 más que los mínimos»). Si en el paso 3 no alcanza, se muestra de dónde sale el faltante y hasta cuánto se puede apartar, sin letras rojas que asusten.
+- **Hasta que te paguen:** tocar la tarjeta abre una hoja con el desglose: salario − lo básico − pago a deudas − ahorro − gastos del año = lo que queda, con botones para cambiar cada parte.
+- **Debés en total:** tocar la tarjeta abre una hoja con un gráfico (un color por deuda) y una tabla: cada deuda con saldo, parte del total, tasa y horas. Tocar una fila abre esa deuda.
+- **Atrás deslizando:** en Safari, deslizar desde el borde izquierdo vuelve atrás dentro de la app: cierra la hoja abierta, vuelve al paso anterior (bienvenida, Armá tu plan) o a la pestaña anterior. Instalada en la pantalla de inicio (donde el iPhone no tiene ese gesto), la app hace el mismo gesto desde el borde. En Hoy sin nada abierto, deslizar sale de la app en Safari y no hace nada instalada.
+
+### B. Propuestas con opciones (Wilmer elige; no se construyen todavía)
+
+- **Recorrido:** opciones en el informe de v7.27.
+- **Gastos del año:** qué muestra cada gasto al tocarlo y cómo se marca pagado (amplía 6e6).
+
+### C. Textos nuevos (propuestos; se pueden cambiar)
+
+Se listan al construir cada parte.
+
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
 - «Tus próximos pasos» es una lista de cosas por hacer, no un resumen. Cada paso tiene una condición para aparecer y otra para irse, medidas con datos que la app ya guarda. Se muestran máximo 3, en este orden: 1) Tu pago no cubre los intereses (pago ≤ intereses del mes); 2) Armá tu plan (no hay deudas, o solo existe la deuda única del onboarding, o el plan no se armó); 3) Pagos de este mes (hay pendientes; vuelve cada mes); 4) Tus gastos básicos (en 0); 5) Empezá tu ahorro de emergencia (saldo y aporte en 0); 6) Revisá una tasa (alguna deuda usa la tasa máxima porque el usuario marcó «No la sé»); 7) Gastos que vienen una vez al año (ninguno anotado; se puede cerrar con «No tengo»); 8) Tu aguinaldo (del 1 de noviembre al 20 de diciembre, sin monto).
