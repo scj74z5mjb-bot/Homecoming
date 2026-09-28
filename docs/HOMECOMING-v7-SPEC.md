@@ -292,6 +292,17 @@ Qué se puede agregar después, en orden de valor: (a) «Lo pago con el aguinald
 - Probar el paso 2 y el 3 con 5 personas preguntando «¿Qué quiere decir este número?». Si alguna todavía cree que «₡84,500 más que los mínimos» es plata que le sobra, probar otra forma.
 - «La más cara»: puede entenderse como «la más grande». Probar con una deuda grande de tasa baja y una pequeña de tasa alta.
 
+### E. Arreglos de la revisión adversarial de v7.27 (v7.28)
+
+Cada hallazgo lo reprodujo un segundo revisor que intentaba refutarlo.
+
+- **Historial de los ejemplos:** los pagos de los 4 meses anteriores se arman hacia adelante, mes a mes, con los saldos de ese mes (antes se repetía el mismo pago 5 veces sin bajar el saldo, y una deuda de ₡95,000 salía pagada cinco veces). Los saldos del escenario son los de hace 4 meses; una deuda pequeña puede quedar pagada en el ejemplo. Un pago nunca baja más de lo que se debía.
+- **Horas de cada deuda, una sola cuenta:** las horas de cada deuda se reparten por resto mayor sobre el total, y esa misma cifra sale en «Tus deudas», en el historial de la deuda y en «Debés en total». Antes, la misma deuda podía decir 764 h en una y 763 h en otra, y las filas no sumaban el total de arriba.
+- **Paso 4, selección que no queda vieja:** mientras la persona no toque un cuadro, la selección sigue a la recomendación (si vuelve al paso 2 y cambia el pago, la selección cambia con la etiqueta). Después de tocar, se respeta lo que tocó.
+- **Día de pago real:** «hasta el {día}» (Hoy, el recibo y la tarjeta de «Ya pagaste todo») usa el día en que termina el período: con día de pago 31, en setiembre dice «hasta el 30»; con 30, en febrero dice «hasta el 28».
+- **«Otras N» en el anillo:** su % es la suma de los % de sus filas (antes se redondeaba aparte y podía no cuadrar).
+- **Filas del anillo sin dos % que se confundan** (de la revisión crítica del gráfico): «{pct} de lo que debés · tasa {apr}% al año · {hours} h de trabajo»; si no se sabía la tasa, «tasa {apr}% al año (el máximo legal)», como ya dice la app en otra pantalla, en vez de «supuesta»; y la frase de arriba, «La más grande: {name}, con el {pct} de lo que debés.».
+
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
 - «Tus próximos pasos» es una lista de cosas por hacer, no un resumen. Cada paso tiene una condición para aparecer y otra para irse, medidas con datos que la app ya guarda. Se muestran máximo 3, en este orden: 1) Tu pago no cubre los intereses (pago ≤ intereses del mes); 2) Armá tu plan (no hay deudas, o solo existe la deuda única del onboarding, o el plan no se armó); 3) Pagos de este mes (hay pendientes; vuelve cada mes); 4) Tus gastos básicos (en 0); 5) Empezá tu ahorro de emergencia (saldo y aporte en 0); 6) Revisá una tasa (alguna deuda usa la tasa máxima porque el usuario marcó «No la sé»); 7) Gastos que vienen una vez al año (ninguno anotado; se puede cerrar con «No tengo»); 8) Tu aguinaldo (del 1 de noviembre al 20 de diciembre, sin monto).
