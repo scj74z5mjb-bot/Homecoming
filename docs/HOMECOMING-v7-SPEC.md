@@ -596,6 +596,9 @@ Pruebas v7.28: las 12 ✓ (idioma 565 = 565; motor 240 + 400 escenarios sin dife
 **v7.29 (2026-09-28):** sección 6e8 (26 puntos de Wilmer). Tanda 1: volver a donde estabas, «Cambiar» al campo exacto, una sola hoja por deuda, recibo más claro, frase del anillo, dibujo del recorrido, boca del tarrito, «pagar», deuda que sigue. Tanda 2: cohesión, cajitas vacías, gastos del año en hoja, ¿Y si…? con plata grande, puerta de noche, ahorro por escalones, monedas con ₡, ejemplo «Dos caminos distintos», 56 frases, recorrido nuevo; prompts de arte en `arte/prompts/arte-v729.md`. Investigación con fuentes (cohesión, recorrido, frases, textos, prompts), cada informe revisado por un crítico. Revisión adversarial: 10 hallazgos confirmados (8 distintos), arreglados (6e8 E); los sensibles (matemática de ¿Y si…? y datos) se vuelven a verificar con revisores independientes. Idioma 687 = 687.
 Pruebas v7.29: las 13 ✓ (idioma 687 = 687; motor 240 + 400 escenarios sin diferencias; `v729test` nueva, 52 verificaciones con assert: cada arreglo falla con el código anterior; el recorrido no tapa lo iluminado ni las pestañas a 320, 360 y 390 px); cero errores de consola.
 
+**v7.30 (2026-09-28):** sección 6e8 F. Segunda verificación independiente de lo sensible: datos sin hallazgos; «¿Y si…?» con tres casos que no cuadraban (monto exacto, varias deudas, todas), arreglados, y «Me cayó plata extra» ya no pierde en silencio lo que pasa del saldo.
+Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin diferencias; `v729test` 57 verificaciones, incluida seguir la instrucción deuda por deuda); cero errores de consola.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
