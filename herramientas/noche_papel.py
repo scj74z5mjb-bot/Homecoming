@@ -24,7 +24,17 @@ PIEZAS = {
     'wallet': (0.66, 0.55, 1.00, 0.95),
     # v7.29 (spec 6e8): la puerta de «¿Y si…?» es blanca de día; de noche también
     'umbrella': (0.55, 0.00, 0.93, 0.97),
+    # v7.35 (spec 6e9 E): el papelito de «Gastos que vienen una vez al año» y el avioncito de papel del aguinaldo
+    'receipt': (0.00, 0.00, 1.00, 1.00),
+    'wings': (0.45, 0.00, 1.00, 0.62),
 }
+# las favoritas de v6 viven en otra carpeta
+V6 = {'receipt'}
+# piezas donde el papel es el objeto entero (el avioncito: sus líneas azules parten el papel en pedazos chicos);
+# se toma la figura más grande dentro de la caja, sin la estela de puntos
+ENTERA = {'wings'}
+DIA_V6 = os.path.join(RAIZ, 'arte', 'aprobadas', '3-v6-favoritas-9', '{}-day.png')
+NOCHE_V6 = os.path.join(RAIZ, 'arte', 'aprobadas', '3-v6-favoritas-9', '{}-night.png')
 CLARO = 175       # papel de día (y su sombra celeste): los tres canales por encima de esto
 CALIDO = 25       # rojo − azul: el papel crema da ~10, el celeste es negativo, el durazno pasa de 40
 MIN_AREA = 1500   # px; descarta brillos sueltos (el pliegue del papelito mide ~2,500)
@@ -32,11 +42,18 @@ BORDE = 7         # px del contorno exterior que quedan en crema
 SUAVE = 3         # px de transición
 
 
-def papel(dia, caja):
+def papel(dia, caja, entera=False):
     h, w = dia.shape[:2]
     x0, y0, x1, y1 = int(caja[0] * w), int(caja[1] * h), int(caja[2] * w), int(caja[3] * h)
     dentro = np.zeros((h, w), bool)
     dentro[y0:y1, x0:x1] = True
+    if entera:
+        fig = (dia[..., 3] > 200) & dentro
+        lab, n = nd.label(fig)
+        if not n:
+            return fig
+        tam = nd.sum(fig, lab, range(1, n + 1))
+        return nd.binary_fill_holes(lab == int(np.argmax(tam)) + 1)
     rgb = dia[..., :3].astype(int)
     # papel crema o celeste, no cálido: así no entran la mesa ni las monedas (durazno y albaricoque)
     claro = (rgb.min(-1) > CLARO) & (rgb[..., 0] - rgb[..., 2] < CALIDO) & (dia[..., 3] > 200) & dentro
@@ -50,10 +67,10 @@ def papel(dia, caja):
 
 
 def convertir(nombre):
-    dia = np.array(Image.open(DIA.format(nombre)).convert('RGBA'))
-    noche = np.array(Image.open(NOCHE.format(nombre)).convert('RGBA'))
+    dia = np.array(Image.open((DIA_V6 if nombre in V6 else DIA).format(nombre)).convert('RGBA'))
+    noche = np.array(Image.open((NOCHE_V6 if nombre in V6 else NOCHE).format(nombre)).convert('RGBA'))
     assert dia.shape == noche.shape, (nombre, dia.shape, noche.shape)
-    m = papel(dia, PIEZAS[nombre])
+    m = papel(dia, PIEZAS[nombre], nombre in ENTERA)
     d = nd.distance_transform_edt(m)
     # ¿ya está aplicado? Si dentro del papel la noche ya es igual al día, no se vuelve a mezclar
     # (así correrlo dos veces no aclara otra vez el borde).
@@ -93,7 +110,7 @@ def main():
     assert json.dumps(mapa, separators=(',', ':'), ensure_ascii=False) == cuerpo, 'el mapa no se reescribe idéntico'
     assert all(k in mapa and 'night' in mapa[k] for k in PIEZAS), 'faltan piezas en el mapa'
     for nombre, nueva in nuevas.items():
-        Image.fromarray(nueva).save(NOCHE.format(nombre))
+        Image.fromarray(nueva).save((NOCHE_V6 if nombre in V6 else NOCHE).format(nombre))
     otros = {k: v for k, v in mapa.items() if k not in PIEZAS}
     for nombre, nueva in nuevas.items():
         viejo = Image.open(io.BytesIO(base64.b64decode(mapa[nombre]['night'].split(',', 1)[1])))

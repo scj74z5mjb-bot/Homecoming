@@ -545,6 +545,13 @@ Cuatro revisores (matemática, textos, navegación, pantallas) y un escéptico p
 - «Nada por ahora» con aire arriba; la guía del tester habla de «Tu plata» y del paso 2 nuevo; se quitan las claves viejas del recorrido de Ahorro.
 **Decide Wilmer:** el ✓ de deudas usa el mes del calendario (el mismo de «Pagos de este mes») y el del ahorro, el período de pago; el día que te pagan, las deudas del mes pueden salir con ✓ aunque las del mes que viene no estén. ¿Se deja o se pasa todo al período de pago?
 
+### E. Pedidos de Wilmer del 2026-09-28, noche (v7.35)
+
+- **«Cambiar» antes del número:** en el paso 5 y en el recibo de «Hasta que te paguen», el botón va a la izquierda del monto, para que todos los números queden en la misma columna.
+- **«Un consejo» en Tu plata rota:** sale la frase del día (las mismas 56 frases de 6e8 D, una por día, con su título: consejo, «¿Sabías que…?» o «Esto es para vos»). Antes eran siempre dos textos fijos.
+- **Papel blanco de noche** también en el papelito de «Gastos que vienen una vez al año» y en el avioncito de papel del aguinaldo (`herramientas/noche_papel.py`, mismo método de 6e7).
+- **La app sugiere, no ordena** (Wilmer, por la SUGEF): el aguinaldo dice «Con {amount}, te sugiero: {fund} a tu ahorro, {debt} a {name} y {you} para vos. Diciembre también es para vivir.»; «Te recomendamos…» pasa a «Te sugiero…» y la etiqueta «Recomendado» a «Sugerido», en todas partes (ES y EN: «I suggest», «Suggested»). El límite legal exacto entre sugerencia y asesoría está en investigación.
+
 ### C. Qué falta para cerrar la beta y qué va después; PRO
 
 Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía una lista «PRO»; lo que había era «después de la beta» (§7 y CLAUDE.md). Regla propuesta antes de cualquier cobro: **«Lo gratis alcanza para salir de la deuda. PRO nunca toca la matemática, el plan, los recordatorios, el respaldo ni los logros, y nada de lo que se paga da stickers ni logros. Si algo de PRO hace falta para salir de la deuda, pasa a lo gratis.»**
