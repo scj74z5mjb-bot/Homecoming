@@ -308,6 +308,26 @@ Cada hallazgo lo reprodujo un segundo revisor que intentaba refutarlo.
 - **`herramientas/noche_papel.py` se puede correr dos veces:** si el papel ya está blanco, no lo vuelve a mezclar (antes, cada corrida aclaraba otra vez el borde); revisa el mapa de la app antes de escribir cualquier archivo.
 - **Filas del anillo sin dos % que se confundan** (de la revisión crítica del gráfico): «{pct} de lo que debés · tasa {apr}% al año · {hours} h de trabajo»; si no se sabía la tasa, «tasa {apr}% al año (el máximo legal)», como ya dice la app en otra pantalla, en vez de «supuesta»; y la frase de arriba, «La más grande: {name}, con el {pct} de lo que debés.».
 
+## 6e8. Pedidos del 2026-09-28, segunda ronda (v7.29)
+
+Wilmer probó v7.28 en su iPhone y mandó 26 puntos. Regla que los une: **cohesión**. Lo mismo se ve y se comporta igual en toda la app, y después de cambiar algo uno vuelve a donde estaba.
+
+### A. Se construye ahora (tanda 1)
+
+- **Volver a donde estabas (puntos 2, 3, 11, 13):** una hoja que se abre desde otra hoja, al guardar, al cerrar con la X, al arrastrarla hacia abajo o con «atrás», vuelve a la hoja de donde vino, con los números al día. Cambiar de pestaña, borrar todo, restaurar un respaldo, cargar un ejemplo o abrir el recorrido cierran todas las hojas. El gesto de atrás cuenta cada hoja de la pila (6e7 A).
+- **«Cambiar» lleva al campo exacto (puntos 1 y 4):** en el recibo de «Hasta que te paguen», «Te llega al mes» abre Ajustes con el cursor en el salario; «Ahorro», con el cursor en lo que apartás al mes. Antes abría Ajustes arriba, en tu nombre. «Lo básico» y «Pago a deudas» abren sus hojas. Al guardar, en todos los casos, se vuelve al recibo.
+- **Una sola hoja para cada deuda (puntos 9, 11, 13):** tocar una deuda en cualquier parte (Tus deudas, Tu plan, Pagos de este mes, Debés en total, historial de Progreso) abre la misma hoja: arriba «Tu deuda», el nombre y «Hoy todavía debés…»; un cuadro «Sus datos» (saldo, tasa al año, pago mínimo, día de pago y, en préstamos, póliza) con el botón «Cambiar», que abre el formulario de la deuda y, al guardar, vuelve a esta hoja; debajo, «Historial de pagos» con los totales y cada pago, como antes. Desde «Debés en total», al cerrar la hoja de la deuda se vuelve al anillo y la tabla. «Agregar deuda» sigue abriendo el formulario vacío.
+- **Recibo más claro (puntos 5 y 6):** «Te quedan hasta el {día}» (antes «Te queda»). La nota honesta nombra el número: «Es un cálculo con lo que anotaste, no tu saldo del banco. Si lo básico te cuesta más de lo que anotaste, «Te quedan» baja.»
+- **«Debés en total» (punto 8):** la frase debajo del anillo va alineada a la izquierda, como la tabla.
+- **Recorrido en pantallas anchas (punto 20):** el dibujo de la tarjeta del recorrido tenía tamaño solo si era SVG; desde que el arte es imagen, salía gigante en la esquina. Queda del tamaño de siempre. (El recorrido nuevo, punto 21, va en B.)
+- **Tarrito lleno de noche (punto 15):** la boca se pierde entre las monedas. La cara (lentes, nariz y boca) lleva un borde del color de las monedas para separarla de las rayas de abajo. No se dibuja nada nuevo: es el mismo trazo con un borde.
+- **«Pagar» en la recomendación (punto 23):** «Te recomendamos pagar primero la más cara.» / «…pagar primero la más pequeña…» en todas las frases de recomendación del paso 4 y en la hoja de cada camino.
+- **A qué deuda se suma el pago (punto 25):** «Ahí su pago de {min} se suma al de **{next}**.», con el nombre de la deuda que sigue según el camino elegido.
+
+### B. Tanda 2 (después de la investigación; se escribe aquí antes de construir)
+
+Puntos 7, 10, 12, 14, 16, 17, 18, 19, 21, 22, 24 y 26.
+
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
 - «Tus próximos pasos» es una lista de cosas por hacer, no un resumen. Cada paso tiene una condición para aparecer y otra para irse, medidas con datos que la app ya guarda. Se muestran máximo 3, en este orden: 1) Tu pago no cubre los intereses (pago ≤ intereses del mes); 2) Armá tu plan (no hay deudas, o solo existe la deuda única del onboarding, o el plan no se armó); 3) Pagos de este mes (hay pendientes; vuelve cada mes); 4) Tus gastos básicos (en 0); 5) Empezá tu ahorro de emergencia (saldo y aporte en 0); 6) Revisá una tasa (alguna deuda usa la tasa máxima porque el usuario marcó «No la sé»); 7) Gastos que vienen una vez al año (ninguno anotado; se puede cerrar con «No tengo»); 8) Tu aguinaldo (del 1 de noviembre al 20 de diciembre, sin monto).
