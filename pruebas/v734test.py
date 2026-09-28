@@ -84,6 +84,43 @@ async def main():
     R['onb_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#view')
     R['errors_onb']=errs; await ctx.close()
 
+    # 7) arreglos de la revisión adversarial (6e9 D)
+    ctx,pg,errs=await nueva()
+    # grave: después de la bienvenida el pago no se duplica
+    await pg.evaluate("localStorage.clear();S=sample();S.lang='es';S.onboarded=false;Object.assign(onbData,{name:'',debt:3000000,pay:200000,sal:900000});onbFinish();S.toured=true;S.tips={debts:1,progress:1,money:1};save();wizOpen()"); await w(pg)
+    R['onb_more_empty']=await pg.evaluate("wiz.more===null")
+    await pg.evaluate("wiz.debts=[{id:'a',name:'Tarjeta A',type:'card',balance:900000,apr:36,min:120000,due:5,ins:0},{id:'b',name:'Préstamo B',type:'loan',balance:2100000,apr:20,min:80000,due:15,ins:0}];wiz.step=1;render()"); await w(pg)
+    await pg.click('.wiz [data-action=wiz-next]'); await w(pg)
+    R['onb_no_double']=await pg.evaluate("wiz.step===2&&$('wBudget').value===''&&wiz.budget===200000")
+    # grave: recargar dentro de Armá tu plan no saca ni pierde lo escrito
+    await pg.reload(); await w(pg,500)
+    R['reload_keeps_wizard']=await pg.evaluate("!!wiz&&wiz.step===2&&wiz.debts.length===2&&!!document.getElementById('wBudget')")
+    # Atrás guarda lo escrito
+    await pg.fill('#wBudget','30000'); await pg.click('.wiz [data-action=wiz-back]'); await w(pg); await pg.click('.wiz [data-action=wiz-next]'); await w(pg)
+    R['back_keeps_value']=await pg.evaluate("$('wBudget').value==='30000'")
+    # el total escrito: solo el aviso
+    await pg.evaluate("$('wBudget').value=String(wizMins());wizBudgetPreview()"); tq=await pg.inner_text('#wBudgetR')
+    R['total_hint_alone']='Escribiste el total' in tq and 'antes' not in tq
+    # {need} alcanza para los dos caminos
+    await pg.evaluate("wiz.debts=[{id:'p',name:'Préstamo',type:'loan',balance:11060562,apr:40.42,min:253926,due:5,ins:2165},{id:'t',name:'Tarjeta',type:'card',balance:1472692,apr:.43,min:1000,due:9,ins:0}];wiz.method='avalanche';render();$('wBudget').value='9601';wizBudgetPreview()")
+    nd=await pg.evaluate("Number($('wBudgetR').textContent.replace(/[^0-9]/g,''))")
+    R['need_both_paths']=await pg.evaluate(f"simulate(wiz.debts,wizMins()+{nd},'snowball').ok&&simulate(wiz.debts,wizMins()+{nd},'avalanche').ok&&!(simulate(wiz.debts,wizMins()+{nd}-1000,'snowball').ok&&simulate(wiz.debts,wizMins()+{nd}-1000,'avalanche').ok)")
+    await pg.evaluate("wiz=null;render()"); await w(pg)
+    R['draft_cleared']=await pg.evaluate("localStorage.getItem(KEY+'.wiz')===null")
+    # Cambiar mi pago: la frase dice el mínimo y no sale si ya no está incluido
+    await pg.evaluate("loadDemo('base');S.lang='es';S.debts[0].balance=0;save();tab='debts';render();shBudget()"); await w(pg)
+    fb=await pg.inner_text('#sheetBody'); R['freed_says_minimum']='mínimo de ₡55,500' in fb
+    await pg.evaluate("S.budget=mins();save();closeSheet(true);shBudget()"); await w(pg)
+    R['freed_hidden_when_not_included']='Incluye' not in await pg.inner_text('#sheetBody')
+    await pg.evaluate("closeSheet(true)")
+    # ✓ de deudas solo si lo pagado cubre el pago del mes
+    await pg.evaluate("loadDemo('base');S.lang='es';monthPayments().filter(x=>!x.paid).forEach((x,i)=>S.payments.push({id:'q'+i,debt:x.d.id,date:localISO(),total:Math.round(x.amount/2),interest:0,ins:0}));save();tab='savings';render()"); await w(pg)
+    R['partial_no_check']='Pagadas este mes ✓' not in await pg.inner_text('#payOrder')
+    # por semana en dólares
+    await pg.evaluate("S.cur='$';S.salary=3000;S.essentials=1500;S.budget=600;S.fund.monthly=100;S.yearly=[];S.debts.forEach(d=>{d.min=Math.min(d.min,150)});save();render()"); await w(pg)
+    R['week_in_dollars']=await pg.evaluate("weekAmount()>0&&!!document.getElementById('mnWeek')")
+    R['errors_fixes']=errs; await ctx.close()
+
     # 6) inglés
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.lang='en';save();render()"); await w(pg)
