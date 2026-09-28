@@ -34,7 +34,9 @@ async def main():
     await toggle('onb-step3',1)
     await pg.fill('#onbIn','950000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
     R['reveal']=await pg.evaluate("document.querySelector('.onb .big').textContent"); await toggle('onb-reveal',2)
-    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
+    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(500)  # v7.24: el recorrido sale solo al entrar
+    # v7.34 · los consejos de cada pestaña salen a los 700 ms y, con la máquina lenta, tapaban el botón de tema; aquí no se prueban (los prueba v729test)
+    await pg.evaluate("S.tips={debts:true,savings:true,money:true,progress:true};save()")
     # --- every tab, both themes
     for tb in ['today','debts','savings','progress']:
       await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(150); await toggle('tab-'+tb,2)
