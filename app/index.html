@@ -566,7 +566,7 @@ es:{
   ob_promise:"Un plan puede cambiar. Tu valor no.",
   ob_start:"Empezar",
   ob_demo:"Ver con datos de ejemplo", set_demo_h:"Datos de ejemplo", set_demo_hint:"Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan y por qué se recomienda cada camino. Lo que hayás cambiado en el ejemplo se reemplaza.", demo_loaded:"Cargamos el ejemplo «{name}».",
-  demo_base:"Tarjeta, préstamo y carro", demo_base_b:"El de siempre: la más pequeña también es la más cara.", demo_cards:"Tarjetas caras", demo_cards_b:"Tarjetas al 38 % y al 48 % y un préstamo barato: la más cara primero ahorra mucho.", demo_small:"Muchas deudas pequeñas", demo_small_b:"Cinco deudas pequeñas, una sin intereses: la más pequeña primero da victorias rápidas.", demo_house:"Hipoteca, carro y microcrédito", demo_house_b:"Deudas grandes con pólizas y un microcrédito al 51,5 %.", demo_tight:"Pago apretado", demo_tight_b:"El pago apenas pasa los mínimos y el salario no alcanza.",
+  demo_base:"Tarjeta, préstamo y carro", demo_base_b:"El de siempre: la más pequeña también es la más cara.", demo_cards:"Tarjeta cara", demo_cards_b:"Una tarjeta grande al 36 % y un préstamo familiar sin intereses: la más cara primero ahorra mucho.", demo_small:"Muchas deudas pequeñas", demo_small_b:"Cinco deudas pequeñas, una sin intereses: la más pequeña primero da victorias rápidas.", demo_house:"Hipoteca, carro y microcrédito", demo_house_b:"Deudas grandes con pólizas y un microcrédito al 51,5 %.", demo_tight:"Pago apretado", demo_tight_b:"El pago apenas pasa los mínimos y el salario no alcanza.",
   ob_privacy:"No necesitás cuenta. Tus datos financieros se quedan con vos.",
   ob_back:"Atrás",
   ob_step:"Paso {n} de {total}",
@@ -909,7 +909,7 @@ en:{
   ob_promise:"A plan can change. Your worth does not.",
   ob_start:"Begin",
   ob_demo:"Explore with sample data", set_demo_h:"Sample data", set_demo_hint:"You are looking at sample data. Pick another case to see how the plan changes and why each path is recommended. Whatever you changed in the sample is replaced.", demo_loaded:"We loaded the “{name}” sample.",
-  demo_base:"Card, loan and car", demo_base_b:"The usual one: the smallest is also the most expensive.", demo_cards:"Expensive cards", demo_cards_b:"Cards at 38% and 48% and a cheap loan: most expensive first saves a lot.", demo_small:"Many small debts", demo_small_b:"Five small debts, one with no interest: smallest first gives quick wins.", demo_house:"Mortgage, car and microloan", demo_house_b:"Big debts with insurance and a microloan at 51.5%.", demo_tight:"Tight payment", demo_tight_b:"The payment barely covers the minimums and the salary falls short.",
+  demo_base:"Card, loan and car", demo_base_b:"The usual one: the smallest is also the most expensive.", demo_cards:"Expensive card", demo_cards_b:"A big card at 36% and an interest-free family loan: most expensive first saves a lot.", demo_small:"Many small debts", demo_small_b:"Five small debts, one with no interest: smallest first gives quick wins.", demo_house:"Mortgage, car and microloan", demo_house_b:"Big debts with insurance and a microloan at 51.5%.", demo_tight:"Tight payment", demo_tight_b:"The payment barely covers the minimums and the salary falls short.",
   ob_privacy:"No account required. Your financial entries stay on this phone.",
   ob_back:"Back",
   ob_step:"Step {n} of {total}",
@@ -1070,13 +1070,13 @@ function sample(){return{
 const DEMOS=['base','cards','small','house','tight'];
 function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now=today(),y=now.getFullYear(),mo=now.getMonth(),dd=now.getDate(),iso=(m,d)=>localISO(new Date(y,mo-m,Math.min(d,28)));
   const C={
-    cards:{salary:1200000,essentials:650000,payday:15,budget:440000,fund:{balance:150000,monthly:20000},aguinaldo:1200000,
+    cards:{salary:1200000,essentials:650000,payday:15,budget:420000,fund:{balance:150000,monthly:20000},aguinaldo:1200000,
       yearly:[{id:'y1',name:'Marchamo',amount:180000,month:12},{id:'y2',name:'Riteve',amount:15000,month:5}],
-      debts:[{id:'c1',name:'Préstamo de la cooperativa',type:'loan',balance:450000,apr:14,min:25000,due:8,ins:0},{id:'c2',name:'Tarjeta Credomatic',type:'card',balance:4400000,apr:48,min:220000,due:12,ins:0},
-        {id:'c3',name:'Tarjeta BCR',type:'card',balance:1400000,apr:38,min:70000,due:22,ins:0},{id:'c4',name:'Préstamo personal BN',type:'loan',balance:3200000,apr:22,min:95000,due:27,ins:6500}]},
+      debts:[{id:'c1',name:'Préstamo de la cooperativa',type:'loan',balance:450000,apr:12,min:25000,due:8,ins:0},{id:'c2',name:'Tarjeta principal',type:'card',balance:5200000,apr:36,min:230000,due:12,ins:0},
+        {id:'c3',name:'Préstamo familiar',type:'loan',balance:900000,apr:0,min:40000,due:22,ins:0},{id:'c4',name:'Préstamo personal',type:'loan',balance:3200000,apr:20,min:95000,due:27,ins:6500}]},
     small:{salary:780000,essentials:480000,payday:30,budget:205000,fund:{balance:40000,monthly:10000},aguinaldo:780000,
       yearly:[{id:'y1',name:'Regalos de diciembre',amount:80000,month:12},{id:'y2',name:'Útiles escolares',amount:60000,month:2}],
-      debts:[{id:'s1',name:'Crédito en la tienda',type:'card',balance:95000,apr:30,min:15000,due:2,ins:0},{id:'s2',name:'Mueblería',type:'loan',balance:380000,apr:42,min:32000,due:5,ins:0},
+      debts:[{id:'s1',name:'Crédito en la tienda',type:'card',balance:95000,apr:30,min:15000,due:2,ins:0},{id:'s2',name:'Mueblería',type:'loan',balance:380000,apr:34,min:32000,due:5,ins:0},
         {id:'s3',name:'Celular a cuotas',type:'loan',balance:190000,apr:24,min:18000,due:10,ins:0},{id:'s4',name:'Tarjeta',type:'card',balance:520000,apr:36,min:26000,due:18,ins:0},
         {id:'s5',name:'Préstamo de mi hermana',type:'loan',balance:300000,apr:0,min:25000,due:25,ins:0}]},
     house:{salary:2400000,essentials:1100000,payday:25,budget:1020000,fund:{balance:600000,monthly:50000},aguinaldo:2400000,
@@ -1085,7 +1085,7 @@ function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now
         {id:'h3',name:'Asociación solidarista',type:'loan',balance:4500000,apr:9,min:95000,due:28,ins:0},{id:'h4',name:'Tarjeta',type:'card',balance:1650000,apr:36,min:82000,due:20,ins:0},
         {id:'h5',name:'Microcrédito',type:'loan',balance:350000,apr:51.5,min:45000,due:10,ins:0}]},
     tight:{salary:650000,essentials:450000,payday:15,budget:243000,fund:{balance:0,monthly:0},aguinaldo:650000,yearly:[],
-      debts:[{id:'t1',name:'Tarjeta 1',type:'card',balance:1900000,apr:44,min:95000,due:3,ins:0},{id:'t2',name:'Tarjeta 2',type:'card',balance:1100000,apr:40,min:55000,due:17,ins:0},
+      debts:[{id:'t1',name:'Tarjeta 1',type:'card',balance:1900000,apr:36,min:95000,due:3,ins:0},{id:'t2',name:'Tarjeta 2',type:'card',balance:1100000,apr:32,min:55000,due:17,ins:0},
         {id:'t3',name:'Préstamo con póliza',type:'loan',balance:2600000,apr:26,min:88000,due:24,ins:9500}]}}[k];
   const D=Object.assign(sample(),C,{payments:[],method:'snowball',planDone:true});let n=0;D.fund.log=[];
   /* historial: los últimos 4 meses siguiendo el plan; este mes, las que ya vencieron, dejando siempre al menos dos pendientes */
