@@ -184,6 +184,53 @@ async def main():
       R[f'total_row_opens_debt_{k}']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody input')")
       R[f'errors_sheets_{k}']=errs; await ctx.close()
 
+    # 8) arreglos de la revisión de v7.27 (spec 6e7 E)
+    ctx,pg,errs=await nueva()
+    # historial de ejemplo: cada pago sale del saldo de ese mes y nunca baja más de lo que se debía
+    hist=await pg.evaluate("""DEMOS.filter(k=>k!=='base').map(k=>{const D=demoData(k);let ok=true;D.debts.forEach(d=>{const ps=D.payments.filter(p=>p.debt===d.id).sort((a,b)=>a.date.localeCompare(b.date));
+      let run=d.balance+ps.reduce((a,p)=>a+(p.total-p.interest-p.ins),0);ps.forEach(p=>{const pr=p.total-p.interest-p.ins;if(pr>run+.01||Math.abs(p.interest-Math.round(run*d.apr/1200))>1)ok=false;run-=pr;});});return ok;})""")
+    R['demo_history_forward']=all(hist)
+    # horas de cada deuda: la misma cifra en «Tus deudas», el historial y «Debés en total», y suman el total
+    await pg.evaluate("loadDemo('base');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=edit]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:+(b.querySelector('.amt small')||{textContent:'0'}).textContent.replace(/[^0-9]/g,'')}))""")
+    tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
+    await pg.click('#totalCard'); await pg.wait_for_timeout(400)
+    rng=await pg.evaluate("""Object.fromEntries([...document.querySelectorAll('#sheetBody .row-btn')].map(b=>[b.querySelector('.name').firstChild.textContent.trim(),+b.querySelector('small').innerText.match(/([0-9,]+) h/)[1].replace(/,/g,'')]))""")
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    hn=await pg.evaluate("shHist(S.debts[1].id);S.debts[1].name"); await pg.wait_for_timeout(400)
+    hh_=await pg.inner_text('#sheetBody'); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    hx=[x['h'] for x in lst if x['n']==hn]
+    R['debt_hours_one_count']=len(lst)>1 and all(rng.get(x['n'])==x['h'] for x in lst) and sum(x['h'] for x in lst)==tot and bool(hx) and f"({hx[0]:,} h)" in hh_
+    # día de pago real: con 31, en setiembre es «hasta el 30»
+    await pg.evaluate("S.payday=31;save();tab='today';render()"); await pg.wait_for_timeout(300)
+    hoy=await pg.inner_text('#untilCard'); await pg.click('#untilCard'); await pg.wait_for_timeout(400); rc=await pg.inner_text('#sheetBody')
+    R['payday_real_end']='hasta el 30' in hoy and 'hasta el 30' in rc and 'hasta el 31' not in hoy+rc
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    # «Otras N»: su % es la suma de los % de sus filas
+    await pg.evaluate("""S.debts=[2490000,2190000,1990000,1790000,550000,330000,330000,330000].map((b,i)=>({id:'o'+i,name:'Deuda '+(i+1),type:'card',balance:b,apr:20,min:20000,due:5,ins:0}));S.payments=[];save();tab='debts';render()"""); await pg.wait_for_timeout(300)
+    await pg.click('#totalCard'); await pg.wait_for_timeout(400)
+    ot=await pg.evaluate("""(()=>{const labs=[...document.querySelectorAll('#sheetBody svg.ring .ring-pct')].map(t=>+t.textContent.replace('%',''));
+      const rows=[...document.querySelectorAll('#sheetBody .row-btn small')].map(s=>+(s.innerText.match(/^(\\d+)%/)||[0,0])[1]);return {labs,rows};})()""")
+    R['others_label_sums_rows']=len(ot['rows'])==8 and ot['labs'][-1]==sum(ot['rows'][5:])
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    # paso 4: mientras no se toque, la selección sigue a la recomendación
+    await pg.evaluate("loadDemo('cards');S.planDone=false;S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    bs=await pg.evaluate("""(()=>{const m=S.debts.reduce((a,d)=>a+d.min+(d.ins||0),0);let lo=null,hi=null;for(let b=Math.ceil(m/1000)*1000;b<m+600000;b+=5000){const h=(simulate(S.debts,b,'snowball').interest-simulate(S.debts,b,'avalanche').interest)/hourly();if(Math.round(h)>=40){if(hi==null)hi=b;}else if(lo==null)lo=b;}return [lo,hi];})()""")
+    async def a_paso4(bud):
+      await pg.fill('#wBudget',str(bud)); await pg.dispatch_event('#wBudget','input'); await pg.wait_for_timeout(150)
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      return await pg.evaluate("({step:wiz.step,rec:[...document.querySelectorAll('.wz-opt.rec')].map(o=>o.dataset.m),sel:[...document.querySelectorAll('.wz-opt.sel')].map(o=>o.dataset.m)})")
+    if bs[0] and bs[1]:
+      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250)
+      await pg.evaluate("wiz.step=2;render()"); await pg.wait_for_timeout(250)
+      r1=await a_paso4(bs[0]); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
+      r2=await a_paso4(bs[1])
+      R['step4_pick_follows_rec']=r1['step']==4 and r1['sel']==r1['rec']==['snowball'] and r2['sel']==r2['rec']==['avalanche']
+      await pg.click('.wz-opt[data-m=snowball] .wz-opt-t'); await pg.wait_for_timeout(200); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
+      r3=await a_paso4(bs[1]); R['step4_tap_is_kept']=r3['sel']==['snowball']
+    else: R['step4_budgets_found']=False
+    R['errors_fixes']=errs; await ctx.close()
+
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
   malos=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]
