@@ -132,7 +132,8 @@ input::placeholder{color:var(--faint)}
 .seg button{flex:1;padding:9px;border-radius:9px;font-size:.9375rem;color:var(--muted);text-align:center}
 .seg button.on{background:var(--card);color:var(--cta);font-weight:600;border:1px solid var(--hair)}
 .confirm{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:26;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:12px 22px 20px;max-width:520px;margin:0 auto;transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.8,.2,1);font-size:1.0625rem;line-height:1.45}.confirm.open{transform:none}.confirm p{margin:6px 0 4px}
-.tour{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:27;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg{width:100%;height:100%}.tour-n{font-size:.75rem;color:var(--muted);font-weight:650;letter-spacing:.07em}.tour h3{font:700 1.3rem/1.25 var(--serif);letter-spacing:-.02em;margin:4px 0 8px}.tour p{color:var(--muted);font-size:.9375rem;margin:0}.tour-dots{display:flex;gap:6px;margin-top:14px}.tour-dots i{width:8px;height:8px;border-radius:4px;background:var(--hair)}.tour-dots i.on{width:24px;background:var(--cta)}.tour-hi{outline:3px solid var(--cta);outline-offset:4px;border-radius:22px}
+.tour{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:27;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
+.dv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}.tour-n{font-size:.75rem;color:var(--muted);font-weight:650;letter-spacing:.07em}.tour h3{font:700 1.3rem/1.25 var(--serif);letter-spacing:-.02em;margin:4px 0 8px}.tour p{color:var(--muted);font-size:.9375rem;margin:0}.tour-dots{display:flex;gap:6px;margin-top:14px}.tour-dots i{width:8px;height:8px;border-radius:4px;background:var(--hair)}.tour-dots i.on{width:24px;background:var(--cta)}.tour-hi{outline:3px solid var(--cta);outline-offset:4px;border-radius:22px}
 .touring .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--text);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:.875rem;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -157,7 +158,9 @@ input::placeholder{color:var(--faint)}
 .burst i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;opacity:0;animation:coinSpill 1.25s linear forwards;animation-delay:var(--d)}
 /* v7.27 · subir frenando y caer acelerando (como algo que se tira) */
 @keyframes coinSpill{0%{opacity:0;transform:translate(0,0) scale(.5);animation-timing-function:cubic-bezier(.2,.7,.4,1)}10%{opacity:1}38%{transform:translate(calc(var(--x)*.45),var(--up)) rotate(calc(var(--r)*.4)) scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}88%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--down)) rotate(var(--r)) scale(1)}}
-.jar-in path{fill:#252B3A}.jar-in .jar-lens{stroke:none}
+.jar-in path{fill:#252B3A}
+/* v7.29 · la cara dentro de las monedas lleva un borde del color de las monedas: la boca no se pierde entre sus rayas (6e8 A) */
+.jar-in.jar-face path{paint-order:stroke fill;stroke:var(--ill-a);stroke-width:7px;stroke-linejoin:round}.jar-in.jar-mouth path{stroke-width:16px;stroke-linecap:round}.jar-in .jar-lens{stroke:none}
 .jar-hero>svg{overflow:visible}
 .jar-lid{transform-box:fill-box;transform-origin:50% 100%}
 .jar-hero svg.jar-pop .jar-lid{animation:lidOff 1.5s forwards}
@@ -237,8 +240,8 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 :root{--ring-1:#4F72E8;--ring-2:#D66A33;--ring-3:#16997B;--ring-4:#B25CA8;--ring-5:#BA870F;--ring-6:#C95C94}
 :root[data-theme="light"],:root.light{--ring-1:#304DB5;--ring-2:#DC6E36;--ring-3:#0E9A7C;--ring-4:#9B4F96;--ring-5:#B98510;--ring-6:#C2578F}
 .ring{display:block;width:250px;max-width:100%;height:auto;margin:4px auto 0}.ring-pct{font:700 11px var(--ui);fill:var(--text)}.ring-tot{font-family:var(--ui);font-weight:700;fill:var(--text);letter-spacing:-.02em}.ring-sub{font:600 10px var(--ui);fill:var(--muted)}
-.ring-say{text-align:center;margin:4px 0 8px}.ring-dot{flex:none;width:12px;height:12px;border-radius:50%;margin:5px 10px 0 0;align-self:flex-start}
-.ring-other{display:flex;justify-content:center;margin-top:2px}.ring-other .ring-dot{margin:3px 8px 0 0}.ring-total{padding:12px 0 2px;font-weight:700;border-top:1px solid var(--hair)}
+.ring-say{margin:4px 0 8px}.ring-dot{flex:none;width:12px;height:12px;border-radius:50%;margin:5px 10px 0 0;align-self:flex-start}
+.ring-other{display:flex;margin-top:2px}.ring-other .ring-dot{margin:3px 8px 0 0}.ring-total{padding:12px 0 2px;font-weight:700;border-top:1px solid var(--hair)}
 /* v7.27 · desglose en filas (paso 2, paso 3, hoja de «Hasta que te paguen») */
 .brk{margin:0 0 8px}.brk-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.9375rem}.brk-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
 .brk-row.tot{border-top:1px solid var(--hair);margin-top:4px;padding-top:9px;font-weight:700}
@@ -457,7 +460,7 @@ es:{
   rem_done:"Abrí el archivo para agregar los recordatorios a tu calendario.",
   rem_none:"Primero anotá tus deudas.",
   ob_warn_pay:"Lo que pagás a deudas es más de lo que te llega al mes. Revisá los números; si están bien, tocá «Ver mis horas» otra vez.",
-  wz_rec_snow_tiny:"La diferencia en intereses es mínima ({amount}): menos de una hora de trabajo. Te recomendamos la más pequeña primero: ves una deuda en cero antes.",
+  wz_rec_snow_tiny:"La diferencia en intereses es mínima ({amount}): menos de una hora de trabajo. Te recomendamos pagar primero la más pequeña: ves una deuda en cero antes.",
   st_count:"{done} de {total} listos",
   st_under_t:"Tu pago no cubre los intereses",
   st_under_b:"Así la deuda crece. Mirá tu plan.",
@@ -531,8 +534,8 @@ es:{
   wz_first:"Primera en caer: {name}, en {m}.",
   wz_all:"Terminás todo en {m}.",
   wz_int:"Intereses: {amount}, unas {hours} horas de tu trabajo.",
-  wz_rec_aval:"Te recomendamos la más cara primero. Te ahorra {amount} en intereses: unas {hours} horas de tu trabajo. Eso es una semana de trabajo (40 horas) o más.",
-  wz_rec_snow:"Con la más cara primero ahorrarías {amount}, unas {hours} horas de trabajo: menos de una semana (40 horas). Por eso te recomendamos la más pequeña primero: ves una deuda en cero antes, y eso ayuda a seguir con el plan.", wz_rec_snow_cheaper:"Con tus deudas, la más pequeña primero también sale más barata: pagás {amount} menos de intereses (unas {hours} horas). Te la recomendamos.", sheet_snow_b:"Pagás el mínimo en todas. Lo que queda de tu pago del mes va a la más pequeña: la que tiene menos por pagar.", sheet_snow_ex:"Ejemplo: debés ₡90,000 en una tarjeta y ₡800,000 en un préstamo. Primero terminás la tarjeta. Cuando queda en cero, lo que le pagabas pasa al préstamo.", sheet_snow_pro:"A favor: ves una deuda en cero pronto.", sheet_snow_con:"En contra: puede costar un poco más de intereses.", sheet_aval_b:"Pagás el mínimo en todas. Lo que queda de tu pago del mes va a la de tasa más alta: la que cobra más intereses por cada colón. No siempre es la más grande.", sheet_aval_ex:"Ejemplo: tarjeta al 36 % y préstamo al 18 %. Por cada ₡1,000 que debés, la tarjeta cobra el doble. Va primero.", sheet_aval_pro:"A favor: pagás menos intereses.", sheet_aval_con:"En contra: la primera puede tardar más en caer.", sheet_rule:"Cómo recomendamos: si la más cara primero te ahorra una semana de trabajo (40 horas) o más en intereses, te la recomendamos. Si ahorra menos, te recomendamos la más pequeña primero: ver una deuda en cero pronto ayuda a seguir.",
+  wz_rec_aval:"Te recomendamos pagar primero la más cara. Te ahorra {amount} en intereses: unas {hours} horas de tu trabajo. Eso es una semana de trabajo (40 horas) o más.",
+  wz_rec_snow:"Con la más cara primero ahorrarías {amount}, unas {hours} horas de trabajo: menos de una semana (40 horas). Por eso te recomendamos pagar primero la más pequeña: ves una deuda en cero antes, y eso ayuda a seguir con el plan.", wz_rec_snow_cheaper:"Con tus deudas, la más pequeña primero también sale más barata: pagás {amount} menos de intereses (unas {hours} horas). Te la recomendamos.", sheet_snow_b:"Pagás el mínimo en todas. Lo que queda de tu pago del mes va a la más pequeña: la que tiene menos por pagar.", sheet_snow_ex:"Ejemplo: debés ₡90,000 en una tarjeta y ₡800,000 en un préstamo. Primero terminás la tarjeta. Cuando queda en cero, lo que le pagabas pasa al préstamo.", sheet_snow_pro:"A favor: ves una deuda en cero pronto.", sheet_snow_con:"En contra: puede costar un poco más de intereses.", sheet_aval_b:"Pagás el mínimo en todas. Lo que queda de tu pago del mes va a la de tasa más alta: la que cobra más intereses por cada colón. No siempre es la más grande.", sheet_aval_ex:"Ejemplo: tarjeta al 36 % y préstamo al 18 %. Por cada ₡1,000 que debés, la tarjeta cobra el doble. Va primero.", sheet_aval_pro:"A favor: pagás menos intereses.", sheet_aval_con:"En contra: la primera puede tardar más en caer.", sheet_rule:"Cómo recomendamos: si la más cara primero te ahorra una semana de trabajo (40 horas) o más en intereses, te la recomendamos. Si ahorra menos, te recomendamos la más pequeña primero: ver una deuda en cero pronto ayuda a seguir.",
   wz_rec_badge:"Recomendado",
   wz_plan_bad:"Con este pago la deuda no termina de bajar: los intereses le ganan. Volvé al paso 2 y subí el pago.",
   wz5_eb:"Tu plan",
@@ -540,7 +543,7 @@ es:{
   wz5_month:"Este mes pagás <strong>{budget}</strong>:",
   wz5_min:"mínimo",
 
-  wz5_first:"{name} queda en cero en {m}. Ahí su pago de {min} se suma al de la siguiente.",
+  wz5_first:"{name} queda en cero en {m}. Ahí su pago de {min} se suma al de <strong>{next}</strong>.",
   wz5_one:"{name} queda en cero en {m}.", wz_nothing:"Tus deudas ya están en cero: no hay plan que armar.",
   wz5_fund:"Y apartás {fund} al mes para imprevistos.",
   wz5_change:"Podés cambiar todo esto cuando querás en Deudas.",
@@ -602,7 +605,7 @@ es:{
  focus_body:"Vence el {day}. Este mes ya pagaste {paid} de {total}.",
   focus_done_t:"Todo lo de este mes está pagado", focus_done_b:"{total} en total. Nada más que hacer hasta que te paguen el {payday}.",
   eb_hours:"Tu deuda en horas de tu vida", hours_sub:"a {hourly} la hora", hours_home_l:"Ya de vuelta en casa",
-  eb_until:"Hasta que te paguen", until_body:"Libres después de lo básico, deudas, ahorro y gastos del año, hasta el {payday}.", until_gap:"Es lo que falta este mes para cubrir todo. Tocá para ver de dónde sale.", until_open:"Ver de dónde sale ›", tot_open:"Ver deuda por deuda ›", r_h_left:"Te quedan {amount}", r_h_short:"No alcanza por {amount}", r_lead:"Así sale, con lo que anotaste. Es para todo el mes: del {from} al {to}.", date_dm:"{day} de {month}", r_ess:"Lo básico (tu cálculo)", r_yearly:"Gastos del año (una parte cada mes)", r_left:"Te queda hasta el {payday}", r_change:"Cambiar", r_day:"Si lo repartís parejo, son unos {amount} por día.", r_hours:"Tus deudas se llevan {debt} de tus {total} horas de trabajo del mes.", r_honest:"No es lo que tenés en el banco: la app no ve lo que gastás. Si lo básico te sale más, este número baja.", r_short_b:"Para que alcance, podés bajar el ahorro o el pago a deudas (sin bajar de los mínimos), o revisar lo básico. Si ni así alcanza, hablá con el banco antes de atrasarte.", tot_title:"Lo que debés, deuda por deuda", tot_biggest:"La más grande: {name}, con el {pct} de lo que debés.", tot_half:"{name} es más de la mitad de lo que debés.", tot_row:"{pct} de lo que debés · tasa {apr}% al año · {hours} h de trabajo", tot_row_guess:"{pct} de lo que debés · tasa {apr}% al año (el máximo legal) · {hours} h de trabajo", tot_lt1:"menos de 1%", tot_other:"Otras {count} · {pct} de lo que debés", tot_total:"Total: {amount} · {hours} h de trabajo", tot_center:"Debés en total", tot_tap:"Tocá una deuda para ver todo de ella.", tot_a11y:"Anillo con lo que debés: {list}.",
+  eb_until:"Hasta que te paguen", until_body:"Libres después de lo básico, deudas, ahorro y gastos del año, hasta el {payday}.", until_gap:"Es lo que falta este mes para cubrir todo. Tocá para ver de dónde sale.", until_open:"Ver de dónde sale ›", tot_open:"Ver deuda por deuda ›", r_h_left:"Te quedan {amount}", r_h_short:"No alcanza por {amount}", r_lead:"Así sale, con lo que anotaste. Es para todo el mes: del {from} al {to}.", date_dm:"{day} de {month}", r_ess:"Lo básico (tu cálculo)", r_yearly:"Gastos del año (una parte cada mes)", r_left:"Te quedan hasta el {payday}", r_change:"Cambiar", dv_eb:"Tu deuda", dv_data:"Sus datos", dv_balance:"Saldo", dv_apr:"Tasa al año", dv_apr_v:"{apr}%", dv_apr_guess:"{apr}% (el máximo legal)", dv_min:"Pago mínimo", dv_due:"Día de pago", dv_ins:"Póliza al mes", r_day:"Si lo repartís parejo, son unos {amount} por día.", r_hours:"Tus deudas se llevan {debt} de tus {total} horas de trabajo del mes.", r_honest:"Es un cálculo con lo que anotaste, no tu saldo del banco. Si lo básico te cuesta más de lo que anotaste, «Te quedan» baja.", r_short_b:"Para que alcance, podés bajar el ahorro o el pago a deudas (sin bajar de los mínimos), o revisar lo básico. Si ni así alcanza, hablá con el banco antes de atrasarte.", tot_title:"Lo que debés, deuda por deuda", tot_biggest:"La más grande: {name}, con el {pct} de lo que debés.", tot_half:"{name} es más de la mitad de lo que debés.", tot_row:"{pct} de lo que debés · tasa {apr}% al año · {hours} h de trabajo", tot_row_guess:"{pct} de lo que debés · tasa {apr}% al año (el máximo legal) · {hours} h de trabajo", tot_lt1:"menos de 1%", tot_other:"Otras {count} · {pct} de lo que debés", tot_total:"Total: {amount} · {hours} h de trabajo", tot_center:"Debés en total", tot_tap:"Tocá una deuda para ver todo de ella.", tot_a11y:"Anillo con lo que debés: {list}.",
   next_steps:"Tus próximos pasos", ns_pay_b:"{n} por pagar, {amount} en total.", ns_pay_done:"Todo pagado. Descansá.",
   ns_plan_b:"{name} queda en cero en unos {months} meses.", ns_plan_empty:"Agregá una deuda para armar tu plan.",
   ns_fund_b:"Cubre {months} de lo básico.", ns_ms_t:"Siguiente logro", ms_all:"Alcanzaste todos los logros visibles.",
@@ -800,7 +803,7 @@ en:{
   rem_done:"Open the file to add the reminders to your calendar.",
   rem_none:"First add your debts.",
   ob_warn_pay:"What you pay toward debts is more than what reaches you each month. Check the numbers; if they are right, tap “See my hours” again.",
-  wz_rec_snow_tiny:"The interest difference is tiny ({amount}): less than an hour of work. We recommend smallest first: you see a debt at zero sooner.",
+  wz_rec_snow_tiny:"The interest difference is tiny ({amount}): less than an hour of work. We recommend paying the smallest first: you see a debt at zero sooner.",
   st_count:"{done} of {total} done",
   st_under_t:"Your payment does not cover the interest",
   st_under_b:"This way the debt grows. See your plan.",
@@ -874,8 +877,8 @@ en:{
   wz_first:"First to go: {name}, in {m}.",
   wz_all:"Everything is paid in {m}.",
   wz_int:"Interest: {amount}, about {hours} hours of your work.",
-  wz_rec_aval:"We recommend most expensive first. It saves you {amount} in interest: about {hours} hours of your work. That is a work week (40 hours) or more.",
-  wz_rec_snow:"With most expensive first you would save {amount}, about {hours} hours of work: less than a work week (40 hours). So we recommend smallest first: you see a debt at zero sooner, and that helps you stick with the plan.", wz_rec_snow_cheaper:"With your debts, smallest first is also cheaper: you pay {amount} less interest (about {hours} hours). We recommend it.", sheet_snow_b:"You pay the minimum on every debt. What is left of your monthly payment goes to the smallest one: the one with the least left to pay.", sheet_snow_ex:"Example: you owe ₡90,000 on a card and ₡800,000 on a loan. You finish the card first. When it hits zero, what you paid on it moves to the loan.", sheet_snow_pro:"Upside: you see a debt at zero soon.", sheet_snow_con:"Downside: it can cost a bit more interest.", sheet_aval_b:"You pay the minimum on every debt. What is left of your monthly payment goes to the one with the highest rate: the one that charges the most interest per colón. It is not always the biggest.", sheet_aval_ex:"Example: card at 36%, loan at 18%. For every ₡1,000 you owe, the card charges twice as much. It goes first.", sheet_aval_pro:"Upside: you pay less interest.", sheet_aval_con:"Downside: the first one can take longer to fall.", sheet_rule:"How we recommend: if most expensive first saves you a work week (40 hours) or more in interest, we recommend it. If it saves less, we recommend smallest first: seeing a debt at zero soon helps you keep going.",
+  wz_rec_aval:"We recommend paying the most expensive first. It saves you {amount} in interest: about {hours} hours of your work. That is a work week (40 hours) or more.",
+  wz_rec_snow:"With most expensive first you would save {amount}, about {hours} hours of work: less than a work week (40 hours). So we recommend paying the smallest first: you see a debt at zero sooner, and that helps you stick with the plan.", wz_rec_snow_cheaper:"With your debts, smallest first is also cheaper: you pay {amount} less interest (about {hours} hours). We recommend it.", sheet_snow_b:"You pay the minimum on every debt. What is left of your monthly payment goes to the smallest one: the one with the least left to pay.", sheet_snow_ex:"Example: you owe ₡90,000 on a card and ₡800,000 on a loan. You finish the card first. When it hits zero, what you paid on it moves to the loan.", sheet_snow_pro:"Upside: you see a debt at zero soon.", sheet_snow_con:"Downside: it can cost a bit more interest.", sheet_aval_b:"You pay the minimum on every debt. What is left of your monthly payment goes to the one with the highest rate: the one that charges the most interest per colón. It is not always the biggest.", sheet_aval_ex:"Example: card at 36%, loan at 18%. For every ₡1,000 you owe, the card charges twice as much. It goes first.", sheet_aval_pro:"Upside: you pay less interest.", sheet_aval_con:"Downside: the first one can take longer to fall.", sheet_rule:"How we recommend: if most expensive first saves you a work week (40 hours) or more in interest, we recommend it. If it saves less, we recommend smallest first: seeing a debt at zero soon helps you keep going.",
   wz_rec_badge:"Recommended",
   wz_plan_bad:"With this payment the debt never finishes going down: the interest wins. Go back to step 2 and raise the payment.",
   wz5_eb:"Your plan",
@@ -883,7 +886,7 @@ en:{
   wz5_month:"This month you pay <strong>{budget}</strong>:",
   wz5_min:"minimum",
 
-  wz5_first:"{name} reaches zero in {m}. Then its {min} payment joins the next one.",
+  wz5_first:"{name} reaches zero in {m}. Then its {min} payment joins <strong>{next}</strong>.",
   wz5_one:"{name} reaches zero in {m}.", wz_nothing:"Your debts are already at zero: there is no plan to build.",
   wz5_fund:"And you set aside {fund} a month for surprises.",
   wz5_change:"You can change all of this anytime in Debts.",
@@ -945,7 +948,7 @@ en:{
  focus_body:"Due on the {day}. This month you have paid {paid} of {total}.",
   focus_done_t:"Everything for this month is paid", focus_done_b:"{total} in total. Nothing else to do until payday on the {payday}.",
   eb_hours:"Your debt in hours of your life", hours_sub:"at {hourly} an hour", hours_home_l:"Already back home",
-  eb_until:"Until payday", until_body:"Free after essentials, debts, savings and yearly costs, until the {payday}.", until_gap:"That is what this month is short to cover everything. Tap to see where it comes from.", until_open:"See how it adds up ›", tot_open:"See debt by debt ›", r_h_left:"You have {amount} left", r_h_short:"Short by {amount}", r_lead:"Here is the math, from what you entered. It covers the whole month: {from} to {to}.", date_dm:"{month} {day}", r_ess:"Essentials (your estimate)", r_yearly:"Yearly costs (a share each month)", r_left:"Left until the {payday}", r_change:"Change", r_day:"Spread evenly, that is about {amount} a day.", r_hours:"Your debts take {debt} of your {total} work hours this month.", r_honest:"This is not your bank balance: the app cannot see what you spend. If essentials cost more, this number goes down.", r_short_b:"To make it work, you can lower your savings or your debt payment (not below the minimums), or review your essentials. If it still falls short, talk to your bank before you fall behind.", tot_title:"What you owe, debt by debt", tot_biggest:"The biggest: {name}, {pct} of what you owe.", tot_half:"{name} is more than half of what you owe.", tot_row:"{pct} of what you owe · rate {apr}% a year · {hours} h of work", tot_row_guess:"{pct} of what you owe · rate {apr}% a year (the legal maximum) · {hours} h of work", tot_lt1:"less than 1%", tot_other:"Other {count} · {pct} of what you owe", tot_total:"Total: {amount} · {hours} h of work", tot_center:"You owe in total", tot_tap:"Tap a debt to see everything about it.", tot_a11y:"Ring of what you owe: {list}.",
+  eb_until:"Until payday", until_body:"Free after essentials, debts, savings and yearly costs, until the {payday}.", until_gap:"That is what this month is short to cover everything. Tap to see where it comes from.", until_open:"See how it adds up ›", tot_open:"See debt by debt ›", r_h_left:"You have {amount} left", r_h_short:"Short by {amount}", r_lead:"Here is the math, from what you entered. It covers the whole month: {from} to {to}.", date_dm:"{month} {day}", r_ess:"Essentials (your estimate)", r_yearly:"Yearly costs (a share each month)", r_left:"Left until the {payday}", r_change:"Change", dv_eb:"Your debt", dv_data:"Its details", dv_balance:"Balance", dv_apr:"Yearly rate", dv_apr_v:"{apr}%", dv_apr_guess:"{apr}% (the legal maximum)", dv_min:"Minimum payment", dv_due:"Due day", dv_ins:"Insurance per month", r_day:"Spread evenly, that is about {amount} a day.", r_hours:"Your debts take {debt} of your {total} work hours this month.", r_honest:"This is a calculation from what you entered, not your bank balance. If essentials cost more than you entered, “Left until” goes down.", r_short_b:"To make it work, you can lower your savings or your debt payment (not below the minimums), or review your essentials. If it still falls short, talk to your bank before you fall behind.", tot_title:"What you owe, debt by debt", tot_biggest:"The biggest: {name}, {pct} of what you owe.", tot_half:"{name} is more than half of what you owe.", tot_row:"{pct} of what you owe · rate {apr}% a year · {hours} h of work", tot_row_guess:"{pct} of what you owe · rate {apr}% a year (the legal maximum) · {hours} h of work", tot_lt1:"less than 1%", tot_other:"Other {count} · {pct} of what you owe", tot_total:"Total: {amount} · {hours} h of work", tot_center:"You owe in total", tot_tap:"Tap a debt to see everything about it.", tot_a11y:"Ring of what you owe: {list}.",
   next_steps:"Your next steps", ns_pay_b:"{n} left to pay, {amount} in total.", ns_pay_done:"All paid. Take a breath.",
   ns_plan_b:"{name} reaches zero in about {months} months.", ns_plan_empty:"Add a debt to build your plan.",
   ns_fund_b:"Covers {months} of essentials.", ns_ms_t:"Next milestone", ms_all:"You reached every visible milestone.",
@@ -1265,10 +1268,10 @@ function vDebts(){
     <div class="chips"><button class="chip ${S.method==='snowball'?'on':''}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
     <p class="hint methods-line">${t('plan_methods')} ${termBtn('snowball',false)} · ${termBtn('avalanche',false)}</p>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
-    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="${x.d.gone?'dhist':'edit'}" data-id="${x.d.id}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):(x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t('wz5_min_more',{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t('wz5_min'))+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
+    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="dhist" data-id="${x.d.id}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):(x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t('wz5_min_more',{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t('wz5_min'))+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
     <div class="btnrow"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
-    ${S.debts.map(d=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><div class="name">${esc(d.name)}<small>${t('min_mo',{min:money(d.min),apr:d.apr})} · ${t('due_day',{day:d.due})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(DH[d.id]||0)} h</small></div><span class="chev">›</span></button>`).join('')}
+    ${S.debts.map(d=>`<button class="row-btn" data-action="dhist" data-id="${d.id}"><div class="name">${esc(d.name)}<small>${t('min_mo',{min:money(d.min),apr:d.apr})} · ${t('due_day',{day:d.due})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(DH[d.id]||0)} h</small></div><span class="chev">›</span></button>`).join('')}
     <button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button></section>`;
 }
 
@@ -1289,9 +1292,9 @@ function shUntil(){if(!(S.essentials>0)){shEss();return;}const inc=S.salary,ess=
   const row=(lab,val,act)=>`<div class="brk-row rc-row"><span>${lab}</span><strong>${val}</strong><button class="rc-edit" ${act}>${t('r_change')}</button></div>`;
   openSheet(`<span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('eb_until')}</div><h3>${t(free>=0?'r_h_left':'r_h_short',{amount:money(Math.abs(free))})}</h3>
   <p class="hint">${t('r_lead',{from:t('date_dm',{day:pd.last.getDate(),month:monthName(pd.last.getMonth())}),to:t('date_dm',{day:pd.next.getDate(),month:monthName(pd.next.getMonth())})})}</p>
-  <div class="brk receipt">${row(t('brk_income'),money(inc),'data-action="settings"')}${row(t('r_ess'),'−'+money(ess),'data-action="ess"')}${row(t('brk_debts'),'−'+money(pay),'data-action="budget"')}${f>0?row(t('brk_fund'),'−'+money(f),'data-action="settings"'):''}${yr>0?row(t('r_yearly'),'−'+money(yr),'data-action="tab" data-tab="savings"'):''}${brkRow(free>=0?t('r_left',{payday:ordDay(pd.next.getDate())}):t('brk_short'),money(Math.abs(free)),'tot')}</div>
+  <div class="brk receipt">${row(t('brk_income'),money(inc),'data-action="settings" data-f="sSal"')}${row(t('r_ess'),'−'+money(ess),'data-action="ess"')}${row(t('brk_debts'),'−'+money(pay),'data-action="budget"')}${f>0?row(t('brk_fund'),'−'+money(f),'data-action="settings" data-f="sFund"'):''}${yr>0?row(t('r_yearly'),'−'+money(yr),'data-action="tab" data-tab="savings"'):''}${brkRow(free>=0?t('r_left',{payday:ordDay(pd.next.getDate())}):t('brk_short'),money(Math.abs(free)),'tot')}</div>
   ${free>0?`<p class="body">${t('r_day',{amount:money(Math.floor(free/pd.days))})}</p>`:free<0?`<p class="body">${t('r_short_b')}</p>`:''}
-  ${hourly()>0&&S.hours>0?`<p class="body">${t('r_hours',{debt:hrs(pay/hourly()),total:hrs(S.hours)})}</p>`:''}<p class="hint">${t('r_honest')}</p>`);}
+  ${hourly()>0&&S.hours>0?`<p class="body">${t('r_hours',{debt:hrs(pay/hourly()),total:hrs(S.hours)})}</p>`:''}<p class="hint">${t('r_honest')}</p>`,{k:'until',f:shUntil});}
 /* v7.27 · «Debés en total», deuda por deuda (6e7): anillo (un color por puesto, de la más grande a la más pequeña) y tabla en el mismo orden */
 function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.balance-a.balance);if(!live.length)return;const total=live.reduce((a,d)=>a+d.balance,0),h=hourly();
   const pct=lrRound(live.map(d=>d.balance/total*100)),DH=debtHours(),hs=h>0?live.map(d=>DH[d.id]||0):null,big=live[0],bp=big.balance/total;
@@ -1308,10 +1311,10 @@ function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.ba
     const tt=money(total),fsz=tt.length>11?12:tt.length>9?14:16;
     ring=`<svg class="ring" viewBox="0 0 250 190" role="img" aria-label="${esc(t('tot_a11y',{list:live.map((d,i)=>d.name+' '+pctTxt(i)).join(', ')}))}">${ring}<text x="125" y="93" text-anchor="middle" class="ring-tot" style="font-size:${fsz}px">${tt}</text><text x="125" y="110" text-anchor="middle" class="ring-sub">${t('tot_center')}</text></svg>`;
     if(oth)ring+=`<p class="hint ring-other"><span class="ring-dot" style="background:var(--line)"></span>${t('tot_other',{count:oth.n,pct:othTxt})}</p>`;}
-  const rows=live.map((d,i)=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><span class="ring-dot" style="background:${i<5||live.length<=6?'var(--ring-'+(i+1)+')':'var(--line)'}"></span><div class="name">${esc(d.name)}<small>${t(d.aprUnknown?'tot_row_guess':'tot_row',{pct:pctTxt(i),apr:d.apr,hours:hs?hrs(hs[i]):'—'})}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('');
+  const rows=live.map((d,i)=>`<button class="row-btn" data-action="dhist" data-id="${d.id}"><span class="ring-dot" style="background:${i<5||live.length<=6?'var(--ring-'+(i+1)+')':'var(--line)'}"></span><div class="name">${esc(d.name)}<small>${t(d.aprUnknown?'tot_row_guess':'tot_row',{pct:pctTxt(i),apr:d.apr,hours:hs?hrs(hs[i]):'—'})}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('');
   openSheet(`<span class="card-art">${art('hourglass')}</span><div class="eyebrow">${t('eb_total')}</div><h3>${t('tot_title')}</h3>${ring}
   ${live.length>1?`<p class="body ring-say">${bp>.5?t('tot_half',{name:esc(big.name)}):t('tot_biggest',{name:esc(big.name),pct:pctTxt(0)})}</p>`:''}
-  <div class="ring-rows">${rows}<div class="ring-total">${t('tot_total',{amount:money(total),hours:hs?hrs(hs.reduce((a,x)=>a+x,0)):'—'})}</div></div><p class="hint">${t('tot_tap')}</p>`);}
+  <div class="ring-rows">${rows}<div class="ring-total">${t('tot_total',{amount:money(total),hours:hs?hrs(hs.reduce((a,x)=>a+x,0)):'—'})}</div></div><p class="hint">${t('tot_tap')}</p>`,{k:'total',f:shTotal});}
 function shFundLog(){const L=fundLog(),sum=L.reduce((t,x)=>t+x.amount,0),before=Math.round(S.fund.balance-sum);
   const rows=L.map((x,i)=>({x,i})).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.i-a.i).map(({x})=>`<div class="row-btn"><div class="name">${t(x.amount>=0?'sav_add':'sav_use')}<small>${fmtLong(x.date)}</small></div><div class="amt ${x.amount>=0?'ok':''}">${x.amount>=0?'+':'−'}${money(Math.abs(x.amount))}</div></div>`).join('');
   openSheet(`<span class="card-art">${art('piggy')}</span><h3>${t('fl_h')}</h3><p class="hint">${t('fl_sub')}</p>
@@ -1354,7 +1357,7 @@ const JAR_OK=JAR_P.length===14&&JAR_P.join('')===JAR.static;
 function jarSVG(fill){ /* hand-drawn jar (brush engine); fill 0..1 picks one of 11 pre-drawn levels */
   const lvl=Math.max(0,Math.min(10,Math.floor(fill*10+1e-9)));const top=206-fill*118;
   const coins=JAR.coins.filter(c=>c.y>top-6).map(c=>c.p).join('');
-  const st=JAR_OK?JAR_P.map((p,i)=>i===2?'<g class="jar-lid">'+p:i===4?p+'</g>':i>=9&&JAR_Y[i]>top+2?`<g class="jar-in">${p}</g>`:p).join(''):JAR.static;
+  const st=JAR_OK?JAR_P.map((p,i)=>i===2?'<g class="jar-lid">'+p:i===4?p+'</g>':i>=9&&JAR_Y[i]>top+2?`<g class="jar-in jar-face${i===13?' jar-mouth':''}">${p}</g>`:p).join(''):JAR.static;
   return `<svg viewBox="0 0 200 240" aria-hidden="true">${JAR.mass[lvl]}${coins?`<g class="jar-in">${coins}</g>`:''}${st}</svg>`;}
 /* v7.27 · el tarrito se llena, la tapa salta y se cae, rebosan monedas, el lleno sale a la derecha y cae uno nuevo que se llena hasta lo que ya llevás (6e7) */
 function jarDemo(name,end=0){const hero=$('jarHero');if(!hero)return;const svg=()=>hero.querySelector('svg'),put=(f,c)=>{const g=svg();if(g){g.outerHTML=jarSVG(f);if(c)svg().classList.add(c);}},live=()=>hero.isConnected;
@@ -1372,16 +1375,18 @@ function ask(msg,ok,danger){if(confirmResolve){confirmResolve(false);}return new
 function answer(v){const r=confirmResolve;confirmResolve=null;$('confirm').classList.remove('open');if(!$('sheet').classList.contains('open'))$('shade').classList.remove('open');navSync();if(r)r(!!v);}
 function downloadFile(name,text,type,okMsg){try{const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);toast(okMsg||t('backup_done'));}catch(e){toast(t('backup_fail'));}}
 function csv(){const rows=[[t('f_date'),t('sh_debt_h'),t('f_total'),t('f_interest'),t('f_ins'),'Capital',t('hrs',{n:''}).trim()]];S.payments.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const d=S.debts.find(x=>x.id===p.debt);rows.push([p.date,d?d.name:(p.name||''),p.total,p.interest,p.ins,principalOf(p),(principalOf(p)/hourly()).toFixed(1)]);});return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
-function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.debts)||!Array.isArray(d.payments))throw 0;ask(t('restore_confirm'),t('restore')).then(y=>{if(!y)return;S=Object.assign(sample(),d);save();applyTheme();closeSheet();render();toast(t('restore_done'));});}catch(e){toast(t('restore_bad'));}};r.readAsText(file);}
+function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.debts)||!Array.isArray(d.payments))throw 0;ask(t('restore_confirm'),t('restore')).then(y=>{if(!y)return;S=Object.assign(sample(),d);save();applyTheme();closeSheet(true);render();toast(t('restore_done'));});}catch(e){toast(t('restore_bad'));}};r.readAsText(file);}
 const TOUR=[{tab:'today',sel:'.focus-card,#hoursCard',art:'sunrise',t:'tour1_t',b:'tour1_b'},{tab:'debts',sel:'#planCard',art:'scale',t:'tour2_t',b:'tour2_b'},{tab:'progress',sel:'#jarHero',art:'lamp',t:'tour3_t',b:'tour3_b'}];
 let tourI=-1;
+/* v7.29 · pila de hojas (6e8 A): una hoja abierta desde otra vuelve a ella al guardar o cerrar */
+let SH=[],SHCUR=null,SHPOP=false;
 function startTour(){tourI=-1;tourStep(1);}
 function tourStep(d){document.querySelectorAll('.tour-hi').forEach(e=>e.classList.remove('tour-hi'));tourI+=d;if(tourI>=TOUR.length){endTour();return;}const s=TOUR[tourI];tab=s.tab;render();const el=document.querySelector(s.sel);if(el){el.classList.add('tour-hi');window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-20),behavior:'smooth'});}
   $('tourArt').innerHTML=art(s.art);$('tourN').textContent=(tourI+1)+' / '+TOUR.length;$('tourT').textContent=t(s.t);$('tourB').textContent=t(s.b);$('tourDots').innerHTML=TOUR.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');$('tourSkip').textContent=t('tour_skip');$('tourNext').textContent=tourI===TOUR.length-1?t('tour_done'):t('tour_next');$('tour').hidden=false;document.body.classList.add('touring');}
 function endTour(){document.querySelectorAll('.tour-hi').forEach(e=>e.classList.remove('tour-hi'));$('tour').hidden=true;tourI=-1;document.body.classList.remove('touring');if(!S.toured){S.toured=true;save();}navSync();}
 /* ---------- sheets ---------- */
-function openSheet(html){$('sheetBody').innerHTML=html;$('shade').classList.add('open');$('sheet').classList.add('open');const f=$('sheet').querySelector('input');if(f)setTimeout(()=>f.focus(),300);navSync();}
-function closeSheet(){$('shade').classList.remove('open');$('sheet').classList.remove('open');navSync();}
+function openSheet(html,re,fo){if(!SHPOP&&sheetOpen()&&SHCUR&&!(re&&re.k===SHCUR.k))SH.push(SHCUR);SHCUR=re||null;$('sheetBody').innerHTML=html;$('shade').classList.add('open');$('sheet').classList.add('open');const f=fo?$('sheet').querySelector(fo):$('sheet').querySelector('input');if(f)setTimeout(()=>{f.focus();if(fo)f.scrollIntoView({block:'center'});},300);navSync();}
+function closeSheet(all){if(all!==true&&SH.length&&sheetOpen()){const r=SH.pop();SHPOP=true;SHCUR=null;try{r.f();}finally{SHPOP=false;}return;}SH=[];SHCUR=null;$('shade').classList.remove('open');$('sheet').classList.remove('open');navSync();}
 /* ---------- v7.27 · atrás con el historial del navegador (6e7) ----------
    Una entrada por cada cosa abierta (confirmación, hoja, recorrido, paso de Armá tu plan o de la bienvenida, pestaña distinta de Hoy), creada solo
    cuando la persona toca algo. Atrás (gesto de borde del iPhone, botón de Safari o de Android) hace lo mismo que el botón visible; desde otra pestaña, a Hoy.
@@ -1389,7 +1394,7 @@ function closeSheet(){$('shade').classList.remove('open');$('sheet').classList.r
 const NAV={h:0,quiet:0,pop:false};
 function sheetOpen(){const x=$('sheet');return !!x&&x.classList.contains('open');}
 function askOpen(){const x=$('confirm');return !!x&&x.classList.contains('open');}
-function navLevels(){if(onb())return onbStep;let n=tab!=='today'?1:0;if(wiz)n+=1+wiz.step+(wiz.edit!=null?1:0);if(tourI>=0)n++;if(sheetOpen())n++;if(askOpen())n++;return n;}
+function navLevels(){if(onb())return onbStep;let n=tab!=='today'?1:0;if(wiz)n+=1+wiz.step+(wiz.edit!=null?1:0);if(tourI>=0)n++;if(sheetOpen())n+=1+SH.length;if(askOpen())n++;return n;}
 function navSync(){if(NAV.quiet||NAV.pop)return;try{const st=history.state;NAV.h=st&&st.hc?st.h:0;const want=navLevels();
   if(want>NAV.h){while(NAV.h<want){history.pushState({hc:1,h:NAV.h+1},'');const now=history.state;if(!now||now.h!==NAV.h+1)break;NAV.h++;}}
   else if(want<NAV.h){NAV.quiet++;const d=want-NAV.h;NAV.h=want;history.go(d);}}catch(e){}}
@@ -1443,10 +1448,13 @@ function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i
   const name=d?d.name:((L.find(p=>p.name)||{}).name||t('dh_gone_name'));let T=0,K=0,C=0,H=0,ins=false;
   const rows=L.map(p=>{const tt=Math.round(p.total),k=Math.round(principalOf(p)),c=tt-k,ph=PH[p.id]||0;T+=tt;K+=k;C+=c;H+=ph;if(p.ins>0)ins=true;
     return `<div class="row-btn${p.id===pid?' dh-on':''}"${p.id===pid?' aria-current="true"':''}><div class="name">${fmtLong(p.date)}<small>${p.extra?t('dh_row_extra'):t(p.ins>0?'dh_row_ins':'dh_row',{principal:money(k),cost:money(c)})}</small></div><div class="amt">${money(tt)}<small>${hr?hrs(ph):'—'} h</small></div></div>`;}).join('');
-  openSheet(`<span class="card-art">${art('envelope')}</span><div class="eyebrow">${t('history')}</div><h3>${esc(name)}</h3>
-  <p class="hint">${d?(d.balance>.005?t('dh_left',{balance:money(d.balance),hours:hr?hrs(debtHours()[d.id]||0):'—'}):t('dh_zero')):t('dh_gone')}</p>
+  /* v7.29 · una sola hoja para cada deuda (6e8 A): sus datos con «Cambiar» y, debajo, el historial */
+  const dv=d?`<div class="result dv"><div class="dv-h"><strong>${t('dv_data')}</strong><button class="rc-edit" data-action="edit" data-id="${d.id}">${t('r_change')}</button></div>${[[t('dv_balance'),money(d.balance)],[t('dv_apr'),t(d.aprUnknown?'dv_apr_guess':'dv_apr_v',{apr:d.apr})],[t('dv_min'),money(d.min)],[t('dv_due'),ordDay(d.due)]].concat(d.type==='loan'?[[t('dv_ins'),money(d.ins||0)]]:[]).map(r=>`<div class="runway" style="margin-top:6px"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}</div>`:'';
+  openSheet(`<span class="card-art">${art('envelope')}</span><div class="eyebrow">${t('dv_eb')}</div><h3>${esc(name)}</h3>
+  <p class="hint">${d?(d.balance>.005?t('dh_left',{balance:money(d.balance),hours:hr?hrs(debtHours()[d.id]||0):'—'}):t('dh_zero')):t('dh_gone')}</p>${dv}
+  <div class="eyebrow" style="margin-top:18px">${t('history')}</div>
   ${L.length?`<div class="result"><div class="runway"><span>${t('dh_paid')}</span><strong>${money(T)}</strong></div><div class="runway" style="margin-top:6px"><span>${t('dh_principal')}</span><strong>${money(K)}</strong></div><div class="runway" style="margin-top:6px"><span>${t(ins?'dh_cost_ins':'dh_cost')}</span><strong>${money(C)}</strong></div><div class="runway" style="margin-top:6px"><span>${t('dh_hours')}</span><strong class="ok">${hr?hrs(H):'—'} h</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${L.length}</strong></div></div>
-  <div id="dhList" style="margin-top:8px">${rows}</div>`:`<p class="body" style="margin-top:14px">${t('dh_empty')}</p>`}`);
+  <div id="dhList" style="margin-top:8px">${rows}</div>`:`<p class="body" style="margin-top:14px">${t('dh_empty')}</p>`}`,{k:'hist:'+id,f:()=>shHist(id,pid)});
   const sh=$('sheet');sh.scrollTop=0;const on=sh.querySelector('[aria-current]');if(on)setTimeout(()=>{sh.scrollTop=Math.max(0,on.offsetTop-120);},340);}
 /* ---------- v7.11 · próximos pasos dinámicos + Armá tu plan ---------- */
 const RATE_CAP={'₡':36.48,'$':30.11};
@@ -1555,7 +1563,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
     else{const rows=mp.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t('wz5_min_more',{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t('wz5_min')}</small></span><strong>${money(x.amount)}</strong></div>`).join('');
       x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>
       <p class="body">${t('wz5_month',{budget:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
-      <p class="body">${wizLive()>1?t('wz5_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id]),min:money(fPay)}):t('wz5_one',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p>
+      <p class="body">${wizLive()>1?t('wz5_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id]),min:money(fPay),next:esc((rank(wiz.debts,wiz.method).map(i=>wiz.debts[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id]))||{name:''}).name)}):t('wz5_one',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p>
       ${wizLive()>1?`<p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
   v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
@@ -1661,7 +1669,7 @@ function shDebt(id){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'car
 function debtSave(id){const name=$('dName').value.trim()||t('sh_debt_new'),balance=num('dBal'),apr=num('dApr'),min=num('dMin'),due=Math.min(31,Math.max(1,Math.round(num('dDue'))||1)),type=(document.querySelector('#dType .on')||{dataset:{v:'loan'}}).dataset.v,ins=type==='loan'?Math.min(min,num('dIns')):0;
   if(id){const o=S.debts.find(x=>x.id===id);Object.assign(o,{name,type,balance,apr,min,due,ins,aprUnknown:!!o.aprUnknown&&apr===o.apr});}else S.debts.push({id:uid(),name,type,balance,apr,min,due,ins});
   if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);}
-async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});S.debts=S.debts.filter(x=>x.id!==id);save();closeSheet();render(true);}
+async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});S.debts=S.debts.filter(x=>x.id!==id);save();closeSheet(true);render(true);}
 
 function shBudget(){openSheet(`<h3>${t('sh_budget_h')}</h3><p class="hint">${t('sh_budget_sub',{mins:money(mins())})}</p>${field('bAmt',t('f_budget'),S.budget)}<div class="btnrow"><button class="btn wide" data-action="budget-save">${t('save')}</button></div>`);}
 
@@ -1691,7 +1699,7 @@ function shEss(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>${
   ${field('eEss',t('f_ess'),S.essentials||'')}
   <div class="btnrow"><button class="btn wide" data-action="ess-save">${t('save')}</button></div>`);setTimeout(()=>{const f=$('eEss');if(f)f.focus();},300);}
 
-function shSettings(){const c=i18nCheck();
+function shSettings(fo){const c=i18nCheck();
   openSheet(`<span class="card-art">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
   <div><label>${t('set_lang')}</label><div class="seg"><button class="${S.lang==='es'?'on':''}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" data-action="lang" data-l="en">English</button></div></div>
   <div><label>${t('set_theme')}</label><div class="seg">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div></div>
@@ -1707,7 +1715,7 @@ function shSettings(){const c=i18nCheck();
   <div class="btnrow"><button class="btn soft" data-action="backup">${t('backup')}</button><button class="btn soft" data-action="csv">${t('csv')}</button></div>
   <div class="btnrow"><button class="btn soft wide" data-action="restore">${t('restore_btn')}</button></div>
   <div class="btnrow"><button class="btn soft wide" data-action="tour">${t('tour_btn')}</button></div>
-  <div class="btnrow"><button class="btn soft wide" data-action="reset">${t('set_reset')}</button></div>`);}
+  <div class="btnrow"><button class="btn soft wide" data-action="reset">${t('set_reset')}</button></div>`,null,fo?'#'+fo:null);}
 
 /* ---------- theme ---------- */
 function applyTheme(){const r=document.documentElement;r.classList.toggle('light',!isDark());document.querySelector('meta[name=theme-color]').content=isDark()?'#202532':'#F6F1E7';}
@@ -1728,7 +1736,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'ess-save':S.essentials=Math.max(0,num('eEss'));save();closeSheet();render(true);break;
     case 'home':if(onb()||wiz)break;if(tourI>=0)endTour();closeSheet();tab='today';render();break;
     case 'onb-skip':onbData.name='';onbDir='fwd';onbStep=2;render();break;
-    case 'tab':if(sheetOpen())closeSheet();tab=b.dataset.tab;render();if(b.dataset.scroll){const el=$(b.dataset.scroll);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60);}break;
+    case 'tab':if(sheetOpen())closeSheet(true);tab=b.dataset.tab;render();if(b.dataset.scroll){const el=$(b.dataset.scroll);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60);}break;
     case 'dismiss':S.dismissed=Object.assign({},S.dismissed,{[b.dataset.k]:true});save();transition(()=>render(true));break;
     case 'wiz-open':wizOpen();break;
     case 'reminders':downloadReminders();break;
@@ -1747,7 +1755,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'backup':downloadFile('homecoming-respaldo-'+localISO()+'.json',JSON.stringify(S,null,2),'application/json');break;
     case 'csv':downloadFile('homecoming-pagos.csv',csv(),'text/csv');break;
     case 'restore':$('restoreFile').click();break;
-    case 'tour':closeSheet();startTour();break;
+    case 'tour':closeSheet(true);startTour();break;
     case 'tour-next':tourStep(1);break;
     case 'tour-skip':endTour();break;
     case 'until':shUntil();break;
@@ -1755,7 +1763,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-fund-max':{const i=$('wFund');if(i){i.value=b.dataset.v;wizFundPreview();}break;}
     case 'wiz-pick':{const m=b.dataset.m;if(!wiz)break;wiz.pick=m;wiz.picked=true;document.querySelectorAll('.wz-opt').forEach(o=>{const on=o.dataset.m===m;o.classList.toggle('sel',on);o.setAttribute('aria-checked',on?'true':'false');});const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c){c.dataset.m=m;c.textContent=t('wz_continue',{name:t(m==='avalanche'?'wz_aval_t':'wz_snow_t')});}break;}
     case 'method-info':shMethod(b.dataset.m);break;
-    case 'demo-load':{const k=b.dataset.k,go=()=>{loadDemo(k);save();closeSheet();tab='debts';applyTheme();render();toast(t('demo_loaded',{name:t('demo_'+k)}));};
+    case 'demo-load':{const k=b.dataset.k,go=()=>{loadDemo(k);save();closeSheet(true);tab='debts';applyTheme();render();toast(t('demo_loaded',{name:t('demo_'+k)}));};
       if(S.demoSig===dataSig())go();else ask(t('demo_confirm',{name:t('demo_'+k)}),t('demo_confirm_ok'),true).then(y=>{if(y)go();});break;}
     case 'stk-zoom':shStk(id);break;
     case 'currency':S.cur=b.dataset.c;save();shSettings();render(true);break;
@@ -1765,7 +1773,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
       if(wtv){const tb=document.querySelector(`#wType [data-v="${wtv}"]`);if(tb&&!tb.classList.contains('on'))tb.click();}
       if($('wBudgetR'))wizBudgetPreview();if($('wFundR'))wizFundPreview();break;}
     case 'theme-set':S.theme=b.dataset.t;save();applyTheme();shSettings();render(true);break;
-    case 'settings':shSettings();break;
+    case 'settings':shSettings(b.dataset.f);break;
     case 'lang':S.lang=b.dataset.l;save();shSettings();render(true);break;
     case 'settings-save':S.name=(($('sName')||{}).value||'').trim().slice(0,30);{const v=num('sSal');if(v>0)S.salary=v;}S.hours=num('sHrs')||173;S.essentials=num('sEss');S.payday=Math.min(31,Math.max(1,num('sPay')||1));S.fund.monthly=num('sFund');save();closeSheet();render(true);break;
     case 'reset':ask(t('reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);}catch(e){}S=sample();S.lang=l;S.onboarded=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet();render();}});break;

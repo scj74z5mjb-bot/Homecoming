@@ -143,7 +143,7 @@ async def main():
     ctx,pg,errs=await nueva()
     await estado(pg,tb='progress')
     await pg.click('[data-action=dhist][data-p=p3]'); await pg.wait_for_timeout(700)
-    dh=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet');const tot=[...sh.querySelectorAll('.result .runway strong')].map(e=>m(e.textContent));
+    dh=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet');const tot=[...sh.querySelectorAll('.result:not(.dv) .runway strong')].map(e=>m(e.textContent));
       const rows=[...sh.querySelectorAll('#dhList .row-btn')];return {{name:sh.querySelector('h3').textContent,tot,n:rows.length,amt:rows.reduce((a,r)=>a+m(r.querySelector('.amt').firstChild.textContent),0),
       hrs:rows.reduce((a,r)=>a+m(r.querySelector('.amt small').textContent),0),on:sh.querySelectorAll('.dh-on').length,onIsP3:!!rows.find(r=>r.classList.contains('dh-on')&&r.textContent.includes('agosto'))}}}})()""")
     R['hist']=dh

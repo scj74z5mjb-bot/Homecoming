@@ -181,7 +181,7 @@ async def main():
       R[f'total_pct_100_{k}']=100-tt['lt1']<=tt['p']<=100
       R[f'total_no_overflow_{k}']=not tt['over']
       await pg.click('#sheetBody .row-btn >> nth=0'); await pg.wait_for_timeout(400)
-      R[f'total_row_opens_debt_{k}']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody input')")
+      R[f'total_row_opens_debt_{k}']=await pg.evaluate("sheetOpen()&&SHCUR&&SHCUR.k.startsWith('hist:')&&!!document.querySelector('#sheetBody .dv')")
       R[f'errors_sheets_{k}']=errs; await ctx.close()
 
     # 8) arreglos de la revisión de v7.27 (spec 6e7 E)
@@ -192,7 +192,7 @@ async def main():
     R['demo_history_forward']=all(hist)
     # horas de cada deuda: la misma cifra en «Tus deudas», el historial y «Debés en total», y suman el total
     await pg.evaluate("loadDemo('base');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
-    lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=edit]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:+(b.querySelector('.amt small')||{textContent:'0'}).textContent.replace(/[^0-9]/g,'')}))""")
+    lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:+(b.querySelector('.amt small')||{textContent:'0'}).textContent.replace(/[^0-9]/g,'')}))""")
     tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
     await pg.click('#totalCard'); await pg.wait_for_timeout(400)
     rng=await pg.evaluate("""Object.fromEntries([...document.querySelectorAll('#sheetBody .row-btn')].map(b=>[b.querySelector('.name').firstChild.textContent.trim(),+b.querySelector('small').innerText.match(/([0-9,]+)\\s+h/)[1].replace(/,/g,'')]))""")

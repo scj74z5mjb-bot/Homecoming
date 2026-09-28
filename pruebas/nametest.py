@@ -85,9 +85,11 @@ async def main():
     R['escape_no_injection']=all(not v['inj'] for v in vistos.values())
     R['escape_text_shown']=vistos['debts']['txt'] and vistos['savings']['txt']
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
-    await pg.click('[data-action=edit]'); await pg.wait_for_timeout(350)
+    await pg.click('#view [data-action=dhist] >> nth=0'); await pg.wait_for_timeout(350)
+    R['escape_debt_view']=await pg.evaluate("(r)=>!document.querySelector('#sheetBody u')&&document.querySelector('#sheetBody h3').textContent===r",raro)
+    await pg.click('#sheetBody .dv .rc-edit'); await pg.wait_for_timeout(350)
     R['escape_edit_value']=await pg.evaluate("document.getElementById('dName')&&document.getElementById('dName').value")==raro
-    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(200)
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     await pg.click('[data-action=extra]'); await pg.wait_for_timeout(350)
     R['escape_sheet_no_injection']=await pg.evaluate("!document.querySelector('#sheet u')")
