@@ -341,6 +341,80 @@ Wilmer probó v7.28 en su iPhone y mandó 26 puntos. Regla que los une: **cohesi
 - **Arte nuevo (puntos 7, 10, 16):** prompts listos en `arte/prompts/arte-v729.md` (tendedero para «deuda por deuda», dominó para bola de nieve, goteras para avalancha, chanchito con un perezoso). No se integran hasta que Wilmer los genere y apruebe. Falta además una herramienta que haga la noche de una pieza nueva desde cero.
 
 
+### C. Textos del recorrido nuevo (v7.29)
+
+Hoy (una sola vez al entrar; se ilumina lo que dice cada tarjeta):
+1. Tu deuda en horas (#hoursCard): «Tu deuda, en horas» — «Es lo que debés, contado en horas de tu trabajo. Cada pago trae horas de vuelta a casa.»
+2. El botón «Ya pagué» (o «Pagos de este mes» si no hay nada pendiente): «Cuando pagués, tocá aquí» — «¿Hiciste el pago en el banco? Tocá «Ya pagué». Así baja tu deuda aquí.»
+3. «Hasta que te paguen»: «Es un cálculo: lo que te queda de tu salario hasta el día de pago. Tocalo para ver de dónde sale.» (sin gastos básicos: «Anotá tus gastos básicos y te decimos cuánto te queda hasta el día de pago.»)
+4. La pestaña Deudas: «Tu plan está en Deudas» — «Abajo están las 4 pantallas. En «Deudas» ves a cuál le toca primero y cuándo terminás.»
+
+Deudas: «Tu plan» — «Cuánto pagás al mes y el mes en que terminás, si seguís así.»; con 2 o más deudas, la línea del orden: «A cuál le toca primero» — «Todas reciben su mínimo. Lo demás de tu pago a deudas va a esta. Cuando termina, a la siguiente.»; con una: «¿Y si…?»: «Probá sin miedo» — «Mirá qué pasa si te sube el salario o tenés un gasto sorpresa. No se guarda nada.»
+Ahorro: «Tu colchón para imprevistos» — «Juntá lo básico de una semana, después de un mes, de dos y de tres. Poco a poco.»; «Agregué» y «Usé»: «Cuando ahorrés o lo usés» — «Tocá «Agregué» o «Usé» y anotalo. Usar el ahorro no es fallar: para eso está.»
+Progreso: «Tu tarrito» — «Se llena con las horas que traés de vuelta, hacia tu siguiente logro. Cada logro trae un sticker.»; «Deshacer el último pago» (si hay pagos): «Si te equivocaste» — «Tocá «Deshacer el último pago». El saldo vuelve a como estaba.»; si no hay pagos, el álbum: «Tu álbum» — «Cada logro trae un sticker. Tocá una cajita para ver cómo se gana.»
+Contador «{n} de {total}», «Saltar», «Siguiente», «Listo»; enlace «¿Cómo funciona esta pantalla?»; en Ajustes «Ver el recorrido otra vez». Durante el recorrido los avisos esperan a que termine. Terminar o saltar el de Hoy deja pendientes los consejos de las otras pestañas (también al verlo otra vez desde Ajustes).
+
+### D. Las 56 frases (v7.29)
+
+Una por día, con la fecha de aquí. Títulos: consejo «Un consejo, ya que hay espacio»; «¿Sabías que…?»; para vos «Esto es para vos». Revisar `tip05` (topes) y `tip46` (marchamo) cada año. Fuentes: F1 MTSS, folleto «El Aguinaldo en la Empresa Privada» (leído; solo empresa privada); F2 SUGEF, «Preguntas frecuentes sobre el CIC», 2023 (leído); F4 Delfino.cr, topes de usura del segundo semestre 2026, cita al BCCR (leído); F5 Delfino.cr, estudio de tarjetas del MEIC, 2025 (leído); F6 La República, encuesta de la OCF, 2026 (leído; revisar el enlace); F7 La República, marchamo 2026, cita al INS (leído); F0 cálculo propio.
+
+- `tip01` (consejo): Los intereses y las pólizas no bajan tu deuda. Revisá el comprobante y anotá solo lo que fue al capital.
+- `tip02` (¿Sabías que…?): En empresa privada, el aguinaldo es lo que ganaste de diciembre a noviembre, dividido entre 12. — fuente F1
+- `tip03` (para vos): Si nadie te lo ha dicho hoy: qué bueno que estás aquí.
+- `tip04` (consejo): Si este mes te sobra plata, ponela en la deuda que va primero en tu plan. Así se termina antes.
+- `tip05` (¿Sabías que…?): El tope legal de intereses, de julio a diciembre de 2026, es 36,48 % en colones y 30,11 % en dólares. — fuente F4
+- `tip06` (para vos): Tu valor como persona no depende de lo que debés.
+- `tip07` (consejo): Un mes de gastos básicos ahorrado evita que un imprevisto se vuelva deuda nueva.
+- `tip08` (¿Sabías que…?): El CIC de la SUGEF muestra tu historial de pagos de los últimos cuatro años. — fuente F2
+- `tip09` (consejo): Hablar con el banco antes de atrasarte casi siempre deja más opciones que después.
+- `tip10` (para vos): Sos importante en este mundo. Con deuda o sin deuda.
+- `tip11` (¿Sabías que…?): Un mes de trabajo de 40 horas por semana tiene unas 173 horas. Así calcula esta app tus horas de vida. — fuente F0
+- `tip12` (consejo): Dividí el marchamo entre los meses que faltan: apartado mes a mes pesa menos.
+- `tip13` (¿Sabías que…?): En empresa privada, el aguinaldo se paga en los primeros 20 días de diciembre. — fuente F1
+- `tip14` (para vos): Acabás de hacer un pago. Eso es cuidarte, aunque no se sienta así.
+- `tip15` (consejo): Anotá el pago el mismo día que lo hacés. Son dos minutos y no se te olvida.
+- `tip16` (¿Sabías que…?): El tope legal de intereses también aplica a las tarjetas de crédito. — fuente F4
+- `tip17` (consejo): Cuando pagués más que la cuota, pedí que vaya al capital. Si no, a veces se usa para cuotas futuras.
+- `tip18` (para vos): No tenés que hacerlo perfecto. Solo seguir, un pago a la vez.
+- `tip19` (consejo): Antes de adelantar pagos a un préstamo, preguntá si cobran comisión por pagar antes.
+- `tip20` (¿Sabías que…?): La SUGEF no decide quién recibe un préstamo. Cada banco o cooperativa decide con sus propias reglas. — fuente F2
+- `tip21` (para vos): Si este mes fue difícil, está bien. El plan se puede ajustar.
+- `tip22` (consejo): Si te ofrecen juntar tus deudas en un préstamo, compará cuánto vas a pagar en total, no solo la cuota.
+- `tip23` (¿Sabías que…?): Con 36 % de interés al año, cada ₡100 000 de deuda generan cerca de ₡3 000 de intereses al mes. — fuente F0
+- `tip24` (consejo): Si alguien te llama y te pide la clave o el código del banco, colgá. Después llamá vos al banco.
+- `tip25` (para vos): Pedir ayuda no es fracasar. Es parte del camino.
+- `tip26` (¿Sabías que…?): En empresa privada, al aguinaldo no se le rebajan cargas sociales. Solo se le puede rebajar la pensión alimentaria. — fuente F1
+- `tip27` (consejo): Antes de firmar como fiador, pensalo bien: si la otra persona no paga, te pueden cobrar a vos.
+- `tip28` (¿Sabías que…?): En una encuesta de 2026, solo la mitad de las personas dijo que ahorra todos los meses. No sos la única. — fuente F6
+- `tip29` (para vos): Mirar tus deudas de frente es valiente.
+- `tip30` (consejo): Guardá los comprobantes de pago hasta que la deuda esté en cero. Una foto sirve.
+- `tip31` (¿Sabías que…?): Podés pedir tu reporte del CIC en cualquier banco o cooperativa supervisada por la SUGEF. — fuente F2
+- `tip32` (consejo): Revisá el estado de cuenta de la tarjeta cada mes. Si ves un cobro que no reconocés, reclamalo pronto.
+- `tip33` (para vos): Tener deudas es una situación. No dice quién sos.
+- `tip34` (¿Sabías que…?): El MEIC publica cada seis meses una comparación de tasas y comisiones de tarjetas. Sirve para comparar la tuya. — fuente F5
+- `tip35` (consejo): Si pagás solo el mínimo de la tarjeta, la deuda baja muy despacio. Cualquier monto de más ayuda.
+- `tip36` (para vos): Hoy avanzaste. Ahora podés descansar un rato de pensar en plata.
+- `tip37` (consejo): Apartá el ahorro el mismo día que te pagan, antes de gastar. Aunque sea poco.
+- `tip38` (¿Sabías que…?): Si dejás una empresa privada antes de diciembre, igual te toca el aguinaldo de los meses trabajados. — fuente F1
+- `tip39` (consejo): Anotá los gastos que llegan una vez al año, como el marchamo o los útiles. Así no te sorprenden.
+- `tip40` (para vos): Tu esfuerzo cuenta, aunque el número baje despacio.
+- `tip41` (¿Sabías que…?): El Banco Central actualiza los topes de intereses dos veces al año: en enero y en julio. — fuente F4
+- `tip42` (consejo): Cuando terminés una deuda, pasá lo que pagabas a la siguiente. Así el plan avanza más rápido.
+- `tip43` (¿Sabías que…?): Si tu reporte del CIC tiene un error, se pide la corrección primero a la entidad que lo reportó. — fuente F2
+- `tip44` (para vos): Nadie nace sabiendo de plata. Estás aprendiendo, y eso ya es mucho.
+- `tip45` (consejo): Antes de una compra grande, esperá un día. Si mañana todavía la necesitás, ahí decidís.
+- `tip46` (¿Sabías que…?): El marchamo se paga sin recargo hasta el 31 de diciembre. Después se suman multas. — fuente F7
+- `tip47` (consejo): Pedí tu reporte del CIC una vez al año y revisá que cada deuda sea tuya. — fuente F2
+- `tip48` (para vos): Celebrá este pago. No hace falta gastar: con respirar hondo alcanza.
+- `tip49` (¿Sabías que…?): Si al salir de una empresa privada no te pagaron el aguinaldo, tenés un año para reclamarlo. — fuente F1
+- `tip50` (consejo): Antes de que llegue el aguinaldo, decidí qué parte va a deudas, qué parte al ahorro y qué parte a disfrutar.
+- `tip51` (para vos): Si hoy te pesa, es normal. Estás cargando mucho y aun así seguís.
+- `tip52` (¿Sabías que…?): Con firma digital, podés ver tu reporte del CIC en la página de la SUGEF, sin ir al banco. — fuente F2
+- `tip53` (consejo): Tené el ahorro en una cuenta aparte. Así no se gasta sin querer.
+- `tip54` (¿Sabías que…?): Si una empresa privada no te paga el aguinaldo a tiempo, podés denunciarlo en la Inspección de Trabajo. — fuente F1
+- `tip55` (consejo): Si una deuda te tiene sin dormir, escribí cuánto es y a quién. Verla en papel a veces pesa menos.
+- `tip56` (para vos): Merecés tranquilidad con tu plata. Cada pago que hacés es un paso hacia eso.
+
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
 - «Tus próximos pasos» es una lista de cosas por hacer, no un resumen. Cada paso tiene una condición para aparecer y otra para irse, medidas con datos que la app ya guarda. Se muestran máximo 3, en este orden: 1) Tu pago no cubre los intereses (pago ≤ intereses del mes); 2) Armá tu plan (no hay deudas, o solo existe la deuda única del onboarding, o el plan no se armó); 3) Pagos de este mes (hay pendientes; vuelve cada mes); 4) Tus gastos básicos (en 0); 5) Empezá tu ahorro de emergencia (saldo y aporte en 0); 6) Revisá una tasa (alguna deuda usa la tasa máxima porque el usuario marcó «No la sé»); 7) Gastos que vienen una vez al año (ninguno anotado; se puede cerrar con «No tengo»); 8) Tu aguinaldo (del 1 de noviembre al 20 de diciembre, sin monto).
