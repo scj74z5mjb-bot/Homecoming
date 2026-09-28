@@ -96,7 +96,13 @@ async def main():
     ctx,pg,errs=await nueva()
     await estado(pg)
     await pg.evaluate("delete S.demo;save();shSettings()"); await pg.wait_for_timeout(300)
-    R['demo_hidden_for_real_data']=await pg.locator('.demo-list').count()==0
+    # v7.32 (6e8 G): con datos propios la lista también se ve, con la nota del respaldo
+    R['demo_visible_for_real_data']=await pg.locator('.demo-list [data-action=demo-load]').count()==6
+    R['demo_hint_own']='Descargar respaldo' in await pg.inner_text('#sheetBody')
+    await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300)
+    R['demo_own_asks_first']=(await pg.evaluate("S.demo===undefined")) and (await pg.locator('#confirmYes').is_visible())
+    await pg.click('#confirmNo'); await pg.wait_for_timeout(300)
+    R['demo_own_kept_after_cancel']=await pg.evaluate("S.demo===undefined")
     await pg.evaluate("closeSheet();loadDemo('base');save();shSettings()"); await pg.wait_for_timeout(300)
     R['demo_list_6']=await pg.locator('.demo-list [data-action=demo-load]').count()==6
     # tasas dentro del tope legal (36,48 %; microcrédito 51,51 %) y sin bancos reales en los escenarios nuevos
