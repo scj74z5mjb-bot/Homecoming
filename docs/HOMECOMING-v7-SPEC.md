@@ -486,7 +486,8 @@ Costo: 5–7 horas con pruebas (textos ES/EN, paso 2, paso 3, paso 5, «Cambiar 
 
 **Nombre y lugar.** Medido a 320, 360 y 390 px: cinco pestañas caben solo con nombre corto. «Presupuesto» (73 px) no cabe en 54 px. Caben «Tu plata», «Cuentas», «Gastos» y, en inglés, «Money» o «Budget». Recomendado: **«Tu plata» / «Money»**, sin la palabra «presupuesto» en pantalla. Dos formas; decide Wilmer:
 - **Opción 1 (lo pedido): quinta pestaña** entre Ahorro y Progreso. La barra pasa a 5 columnas; su altura no cambia (78 px).
-- **Opción 2 (más simple, recomendada): Ahorro se convierte en «Tu plata».** El ahorro de emergencia, los gastos del año y el aguinaldo ya son dos de las tres cajitas; quedan dentro, debajo de lo nuevo. Siguen 4 pestañas. Riesgo: quien busca «Ahorro» tiene que aprender el nombre nuevo.
+- **Decidido por Wilmer (2026-09-28): opción 2.** Ahorro se convierte en «Tu plata».
+- **Opción 2 (más simple, la elegida): Ahorro se convierte en «Tu plata».** El ahorro de emergencia, los gastos del año y el aguinaldo ya son dos de las tres cajitas; quedan dentro, debajo de lo nuevo. Siguen 4 pestañas. Riesgo: quien busca «Ahorro» tiene que aprender el nombre nuevo.
 
 **Lo que muestra, de arriba abajo:**
 1. **«Hasta que te paguen»** (el mismo número de Hoy y del recibo, `freeCash()`) y, en grande, **«Por semana: unos {week}.»**; «Unos {day} por día.» pequeño. Una línea: «Lo del mes repartido en {n} semanas, hasta que te paguen el {payday}. Es un cálculo: la app no ve lo que gastás.» Si no alcanza, no se muestra «por semana» (se usa la frase sin rojo que ya existe). «Por semana» es un tope, no plata que entra: se dice «tenés para», nunca «te llegan» (De La Rosa y Tully 2022).
