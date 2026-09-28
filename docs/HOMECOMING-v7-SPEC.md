@@ -604,9 +604,9 @@ Pruebas v7.28: las 12 ✓ (idioma 565 = 565; motor 240 + 400 escenarios sin dife
 Pruebas v7.29: las 13 ✓ (idioma 687 = 687; motor 240 + 400 escenarios sin diferencias; `v729test` nueva, 52 verificaciones con assert: cada arreglo falla con el código anterior; el recorrido no tapa lo iluminado ni las pestañas a 320, 360 y 390 px); cero errores de consola.
 
 **v7.30 (2026-09-28):** sección 6e8 F. Segunda verificación independiente de lo sensible: datos sin hallazgos; «¿Y si…?» con tres casos que no cuadraban (monto exacto, varias deudas, todas), arreglados, y «Me cayó plata extra» ya no pierde en silencio lo que pasa del saldo.
+Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin diferencias; `v729test` 57 verificaciones, incluida seguir la instrucción deuda por deuda); cero errores de consola.
 
 **v7.31 (2026-09-28):** monedas del tarrito con ¢ (6e8 B). **v7.32 (2026-09-28):** sección 6e8 G. Cuatro piezas de arte integradas (día y noche, 1200×900 webp); herramienta `noche_nueva.py` (idempotente, las otras 27 claves del mapa sin cambios); «Datos de ejemplo» siempre en Ajustes. Pruebas: las 13 pasan; v729test suma 20 comprobaciones del arte (hoja y pieza correctas en claro y oscuro, tamaños, tinta clara de noche) y v727test 4 de los ejemplos con datos propios (se ven, nota del respaldo, pregunta antes, cancelar no cambia nada). `journey.py` falló una vez corriendo las 13 en paralelo (el recorrido tapó un clic por la carga) y pasó sola.
-Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin diferencias; `v729test` 57 verificaciones, incluida seguir la instrucción deuda por deuda); cero errores de consola.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
