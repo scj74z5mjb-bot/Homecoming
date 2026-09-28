@@ -122,7 +122,7 @@ async def main():
     await pg.evaluate("S.fund.balance=130000;save();render()"); await w(pg)
     R['fund_next_step_month']='Siguiente paso: un mes' in await pg.inner_text('#fundCard')
     coin=await pg.evaluate("burstCoin(0)")
-    R['burst_coins_are_jar_coins']=await pg.evaluate("JAR.coins[0].p")in coin and '₡' in coin
+    R['burst_coins_are_jar_coins']=await pg.evaluate("JAR.coins[0].p")in coin and '¢' in coin and '₡' not in coin  # v7.31: ¢ solo en las monedas del tarrito
     sp=await pg.evaluate("(()=>{loadDemo('split');const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');return [firstToFall(S.debts,Sn,'snowball').name,firstToFall(S.debts,A,'avalanche').name]})()")
     R['split_first_differs']=sp[0]!=sp[1]
     await pg.evaluate("save();tab='debts';render()"); await w(pg)

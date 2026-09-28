@@ -1381,10 +1381,10 @@ function jarDemo(name,end=0){const hero=$('jarHero');if(!hero)return;const svg=(
       setTimeout(()=>{if(!live())return;const g=svg();if(g)g.classList.add('jar-out');},1300);
       setTimeout(()=>{if(!live())return;put(0,'jar-new');},1900);
       setTimeout(()=>{if(!live())return;put(end);},2900);},380);};step();}
-/* v7.29 · las monedas que rebosan son las del tarrito (6e8 B): su mismo trazo, relleno de moneda y el signo ₡ (carácter de texto) */
+/* v7.29 · las monedas que rebosan son las del tarrito (6e8 B): su mismo trazo, relleno de moneda y el signo ¢, solo aquí (carácter de texto; decisión de Wilmer, v7.31) */
 const JAR_CB=JAR.coins.map(c=>{const n=(c.p.match(/-?\d+\.\d+/g)||[]).map(Number),xs=n.filter((_,i)=>i%2===0),ys=n.filter((_,i)=>i%2===1),x0=Math.min(...xs),y0=Math.min(...ys);return{p:c.p,x0,y0,w:Math.max(...xs)-x0,h:Math.max(...ys)-y0};});
 function burstCoin(i){const c=JAR_CB[i%JAR_CB.length],cx=c.x0+c.w/2,cy=c.y0+c.h/2,f=v=>v.toFixed(1);
-  return `<svg viewBox="${f(c.x0-2)} ${f(c.y0-2)} ${f(c.w+4)} ${f(c.h+4)}" aria-hidden="true"><ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(c.w/2-1)}" ry="${f(c.h/2-1)}" fill="var(--ill-a)"/>${c.p}<text x="${f(cx)}" y="${f(cy+c.h*.24)}" text-anchor="middle" font-size="${f(c.h*.66)}" font-weight="800" font-family="system-ui,sans-serif">₡</text></svg>`;}
+  return `<svg viewBox="${f(c.x0-2)} ${f(c.y0-2)} ${f(c.w+4)} ${f(c.h+4)}" aria-hidden="true"><ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(c.w/2-1)}" ry="${f(c.h/2-1)}" fill="var(--ill-a)"/>${c.p}<text x="${f(cx)}" y="${f(cy+c.h*.24)}" text-anchor="middle" font-size="${f(c.h*.66)}" font-weight="800" font-family="system-ui,sans-serif">¢</text></svg>`;}
 function jarBurst(){const hero=$('jarHero'),b=$('burst');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;hero.classList.remove('full');void hero.offsetWidth;hero.classList.add('full');b.innerHTML='';
   /* v7.27 · las monedas rebosan: suben un poco por la boca del tarrito y caen por los lados */
   for(let i=0;i<16;i++){const side=i%2?1:-1,x=side*(30+Math.random()*100),up=-(12+Math.random()*44),down=150+Math.random()*90;b.insertAdjacentHTML('beforeend',`<i style="--x:${x.toFixed(0)}px;--up:${up.toFixed(0)}px;--down:${down.toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;--d:${(Math.random()*.35).toFixed(2)}s">${burstCoin(i)}</i>`);}setTimeout(()=>b.innerHTML='',1900);}
