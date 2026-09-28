@@ -59,8 +59,8 @@ async def main():
       if W==390:
         R['method_screen']=await pg.evaluate('''()=>{const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');const txt=document.getElementById('view').textContent;
           const has=x=>txt.includes(x);return {snow_months:Sn.months,aval_months:A.months,snow_int:money(Sn.interest),aval_int:money(A.interest),diff_hours:Math.round((Sn.interest-A.interest)/hourly()),
-          shows_snow_int:has(money(Sn.interest)),shows_aval_int:has(money(A.interest)),shows_snow_all:has(monthsLabel(Sn.months)),shows_aval_all:has(monthsLabel(A.months)),recommended:document.querySelector('.wz-opt.rec [data-action=wiz-choose]').dataset.m};}''')
-      await pg.click('.wz-opt.rec [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await shot('8-wiz-plan'); await chk('wiz5')
+          shows_snow_int:has(money(Sn.interest)),shows_aval_int:has(money(A.interest)),shows_snow_all:has(monthsLabel(Sn.months)),shows_aval_all:has(monthsLabel(A.months)),recommended:(document.querySelector('.wz-opt.rec')||{dataset:{}}).dataset.m};}''')
+      await pg.click('.wz-opt.sel .wz-opt-t'); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await shot('8-wiz-plan'); await chk('wiz5')
       if W==390:
         R['result_rows_sum']=await pg.evaluate("[...document.querySelectorAll('.wz-row strong')].reduce((s,e)=>s+Number(e.textContent.replace(/[^\\d]/g,'')),0)")
         R['result_budget']=await pg.evaluate("wiz.budget")

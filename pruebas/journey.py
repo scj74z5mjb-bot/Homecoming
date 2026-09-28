@@ -49,7 +49,7 @@ async def main():
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wBudget','90000'); await toggle('wiz2',1)
     R['wiz_budget_kept']=await pg.evaluate("document.getElementById('wBudget').value")
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wFund','10000'); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
-    await toggle('wiz4',2); await pg.click('.wz-opt.rec [data-action=wiz-choose]'); await pg.wait_for_timeout(250); await toggle('wiz5',1)
+    await toggle('wiz4',2); await pg.click('.wz-opt.sel .wz-opt-t'); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(250); await toggle('wiz5',1)
     await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
     # --- reminders file
     R['reminder_button']=await pg.evaluate("tab='today';render();!!document.querySelector('#payList [data-action=reminders]')")

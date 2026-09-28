@@ -311,8 +311,8 @@ async def main():
       await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200)
       await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
       s4=await pg.evaluate("[wiz.step,document.getElementById('view').innerText]")
-      if s4[0]==4 and await pg.evaluate(f"!!document.querySelector('[data-action=wiz-choose][data-m={method}]')"):
-        await pg.click(f'[data-action=wiz-choose][data-m={method}]'); await pg.wait_for_timeout(250)
+      if s4[0]==4 and await pg.evaluate(f"!!document.querySelector('.wz-opt[data-m={method}]')"):
+        await pg.click(f'.wz-opt[data-m={method}] .wz-opt-t'); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(250)
       s5=await pg.evaluate("[wiz.step,document.getElementById('view').innerText,!!document.querySelector('[data-action=wiz-finish]')]")
       return b2,s4[1],s5
     b2,s4,s5=await wiz("S.debts[0].balance=0",400000)
