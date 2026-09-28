@@ -351,6 +351,15 @@ Cuatro revisores (matemática, atrás y hojas, interfaz, apego al spec), cada ha
 - **Hoja anterior que ya no existe** (por ejemplo, «Debés en total» cuando ya no quedan deudas): se sigue hacia atrás y, si no queda ninguna, se cierra todo.
 - Textos de este spec alineados con los de la app (paso 3, nota del recibo, «en dos veces», «si pagás primero…») y la semana del ahorro con × 12 ÷ 52.
 
+### F. Segunda verificación de lo sensible (v7.30)
+
+Dos revisores independientes volvieron a probar lo de plata y datos. Datos (borrar todo, ejemplos, quitar deuda, gastos del año, respaldo): sin hallazgos. «¿Y si…?»: 120 casos por variante siguiendo la instrucción con «Me cayó plata extra» y los pagos del mes; donde hay una deuda que queda pagada y resto para la siguiente, todo cuadra. Tres casos no:
+- **Monto exacto para una o más deudas (sin resto):** salía «Esa plata va a…» sin decir que queda pagada, y anotarlo todo en una deuda perdía la diferencia. Ahora: «Con **{need}**, **{name}** queda pagada.» o «Con **{need}** quedan pagadas **{names}**.», más lo que se gana.
+- **Dos o más deudas pagadas o todas:** no decía cuánto a cada una. Ahora la instrucción las enumera: «Si te cae esa plata, anotala con «Me cayó plata extra» así: ₡A a X, ₡B a Y y ₡C a Z.» (cada parte en la hoja, una vez por deuda).
+- **Monto exacto para todas:** decía «Los otros ₡0 son tuyos». Ahora: «Con **{need}** quedan pagadas todas tus deudas.»
+- **«Me cayó plata extra» ya no pierde plata en silencio:** si el monto es mayor que lo que debe esa deuda, no se guarda y dice «{name} debe {balance}. Anotá {balance} aquí y los otros {rest} en otra deuda.»
+Sin cambiar: el cálculo supone que los intereses del mes se cuentan sobre el saldo antes de la plata de más (como el estado de cuenta ya cerrado); si el banco los cobra sobre el saldo nuevo, puede sobrar un poco de saldo. Decisión de Wilmer si importa.
+
 ### C. Textos del recorrido nuevo (v7.29)
 
 Hoy (una sola vez al entrar; se ilumina lo que dice cada tarjeta):
