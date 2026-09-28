@@ -197,7 +197,7 @@ async def main():
     reqs=[]; pg.on('request',lambda r:reqs.append(r.url.rsplit('/',2)[-2:]) if '/stk/' in r.url else None)
     await estado(pg,tb='progress')
     sl=await pg.evaluate("achievements().map(a=>{const r=[...document.querySelectorAll('.ach-row')][a.i];const s=r.querySelector('.ach-slot');return [a.ok,s.textContent,s.tagName]})")
-    R['album_empty_numbered']=all(t==f'homecomingNo. {i+1:02d}' and tag=='DIV' for i,(ok,t,tag) in enumerate(sl) if not ok)
+    R['album_empty_numbered']=all(t==f'homecomingNo. {i+1:02d}' and tag=='BUTTON' for i,(ok,t,tag) in enumerate(sl) if not ok)  # v7.29: la cajita vacía también se abre
     R['album_earned_buttons']=all(tag=='BUTTON' for ok,_,tag in sl if ok)
     R['album_secret_numbered']=await pg.evaluate("[...document.querySelectorAll('.ach-row')].slice(-3).map(r=>r.querySelector('.ach-slot').textContent)")==['homecomingNo. 24','homecomingNo. 25','homecomingNo. 26']
     R['no_big_before_tap']=reqs==[]

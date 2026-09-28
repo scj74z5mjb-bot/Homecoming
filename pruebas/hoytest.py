@@ -93,9 +93,9 @@ async def main():
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
     R['tour_auto_on_enter']=await pg.evaluate("!document.getElementById('tour').hidden&&tourI===0")
     await pg.evaluate("toast('prueba')"); await pg.wait_for_timeout(350)
-    R['toast_top_during_tour']=await pg.evaluate("(()=>{const t=document.getElementById('toast').getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect();return t.bottom<c.top})()")
+    R['toast_waits_during_tour']=await pg.evaluate("!document.getElementById('toast').classList.contains('on')&&toastLater.includes('prueba')")  # v7.29: los avisos esperan
     await pg.click('#tourNext'); await pg.wait_for_timeout(900)
-    R['tour_card_visible']=await pg.evaluate("(()=>{const e=document.querySelector('.tour-hi');return !!e&&e.getBoundingClientRect().top>=4})()")
+    R['tour_card_visible']=await pg.evaluate("(()=>{const h=document.getElementById('tourHole'),e=tourEl(),c=document.getElementById('tour').getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();if(h.hidden||!e)return false;const r=e.getBoundingClientRect();return r.top>=-2&&r.bottom<=innerHeight&&c.bottom<=tb.top+1&&(c.bottom<=r.top+2||c.top>=r.bottom-2)})()")  # v7.29: lo iluminado se ve, la tarjeta no lo tapa ni tapa las pestañas
     await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     R['tour_marked_seen']=await pg.evaluate("S.toured===true")
     await pg.reload(); await pg.wait_for_timeout(500)

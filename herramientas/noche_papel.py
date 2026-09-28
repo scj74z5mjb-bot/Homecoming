@@ -1,4 +1,4 @@
-# Papel blanco de noche (spec 6e7, v7.27).
+# Papel blanco de noche (spec 6e7, v7.27) y puerta blanca de noche (spec 6e8, v7.29).
 # La conversión automática a noche pintó de azul oscuro el papel del calendario («Pagos de este mes») y el
 # papelito de la mesa («Hasta que te paguen»). Wilmer pidió que el papel quede blanco también de noche.
 # Este script no dibuja nada: toma el arte de día aprobado y, solo dentro del papel de esas piezas,
@@ -22,6 +22,8 @@ PREFIJO = 'const WEBP='
 PIEZAS = {
     'calendar': (0.62, 0.05, 1.00, 0.80),
     'wallet': (0.66, 0.55, 1.00, 0.95),
+    # v7.29 (spec 6e8): la puerta de «¿Y si…?» es blanca de día; de noche también
+    'umbrella': (0.55, 0.00, 0.93, 0.97),
 }
 CLARO = 175       # papel de día (y su sombra celeste): los tres canales por encima de esto
 CALIDO = 25       # rojo − azul: el papel crema da ~10, el celeste es negativo, el durazno pasa de 40

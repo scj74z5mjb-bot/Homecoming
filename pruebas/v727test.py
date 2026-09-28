@@ -98,7 +98,7 @@ async def main():
     await pg.evaluate("delete S.demo;save();shSettings()"); await pg.wait_for_timeout(300)
     R['demo_hidden_for_real_data']=await pg.locator('.demo-list').count()==0
     await pg.evaluate("closeSheet();loadDemo('base');save();shSettings()"); await pg.wait_for_timeout(300)
-    R['demo_list_5']=await pg.locator('.demo-list [data-action=demo-load]').count()==5
+    R['demo_list_6']=await pg.locator('.demo-list [data-action=demo-load]').count()==6
     # tasas dentro del tope legal (36,48 %; microcrédito 51,51 %) y sin bancos reales en los escenarios nuevos
     ds=await pg.evaluate("DEMOS.filter(k=>k!=='base').flatMap(k=>demoData(k).debts.map(d=>({k,name:d.name,apr:d.apr})))")
     R['demo_rates_legal']=all(d['apr']<=(51.51 if 'icrocr' in d['name'] else 36.48) for d in ds)
