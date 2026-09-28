@@ -1298,14 +1298,16 @@ function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.ba
   const pctTxt=i=>live[i].balance/total<.01?t('tot_lt1'):pct[i]+'%';
   /* anillo: hasta 6 pedazos (con más deudas, las más pequeñas se juntan en «Otras N»); mínimo 1,5 % para que se vea */
   let parts=live.map((d,i)=>({i,v:d.balance,c:'var(--ring-'+(i+1)+')'}));if(parts.length>6){const rest=parts.slice(5);parts=parts.slice(0,5).concat([{i:-1,v:rest.reduce((a,x)=>a+x.v,0),c:'var(--line)',n:rest.length}]);}
+  /* v7.28 · «Otras N»: la suma de sus filas; nunca 0% para plata que se debe (6e7 E) */
+  const oth=parts.find(x=>x.i<0),othTxt=oth?(oth.v/total<.01?t('tot_lt1'):Math.max(1,pct.slice(5).reduce((a,v)=>a+v,0))+'%'):'';
   let ring='';if(live.length>1){const R=64,C=2*Math.PI*R,GAP=2,fr=parts.map(x=>Math.max(x.v/total,.015)),fs=fr.reduce((a,x)=>a+x,0);let acc=0;
     ring=parts.map((x,k)=>{const f=fr[k]/fs,len=Math.max(1,f*C-GAP),off=-acc*C;const mid=(acc+f/2)*2*Math.PI;acc+=f;
       const sn=Math.sin(mid),cs=Math.cos(mid),anc=sn>.35?'start':sn<-.35?'end':'middle',lr=anc==='middle'?86:81;
-      const lab=x.v/total>=.08?`<text x="${(125+lr*sn).toFixed(1)}" y="${(95-lr*cs+4).toFixed(1)}" text-anchor="${anc}" class="ring-pct">${x.i>=0?pctTxt(x.i):pct.slice(5).reduce((a,v)=>a+v,0)+'%'}</text>`:'';
+      const lab=x.v/total>=.08?`<text x="${(125+lr*sn).toFixed(1)}" y="${(95-lr*cs+4).toFixed(1)}" text-anchor="${anc}" class="ring-pct">${x.i>=0?pctTxt(x.i):othTxt}</text>`:'';
       return `<circle cx="125" cy="95" r="${R}" fill="none" stroke="${x.c}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 125 95)"/>${lab}`;}).join('');
     const tt=money(total),fsz=tt.length>11?12:tt.length>9?14:16;
     ring=`<svg class="ring" viewBox="0 0 250 190" role="img" aria-label="${esc(t('tot_a11y',{list:live.map((d,i)=>d.name+' '+pctTxt(i)).join(', ')}))}">${ring}<text x="125" y="93" text-anchor="middle" class="ring-tot" style="font-size:${fsz}px">${tt}</text><text x="125" y="110" text-anchor="middle" class="ring-sub">${t('tot_center')}</text></svg>`;
-    const oth=parts.find(x=>x.i<0);if(oth)ring+=`<p class="hint ring-other"><span class="ring-dot" style="background:var(--line)"></span>${t('tot_other',{count:oth.n,pct:pct.slice(5).reduce((a,v)=>a+v,0)+'%'})}</p>`;}
+    if(oth)ring+=`<p class="hint ring-other"><span class="ring-dot" style="background:var(--line)"></span>${t('tot_other',{count:oth.n,pct:othTxt})}</p>`;}
   const rows=live.map((d,i)=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><span class="ring-dot" style="background:${i<5||live.length<=6?'var(--ring-'+(i+1)+')':'var(--line)'}"></span><div class="name">${esc(d.name)}<small>${t(d.aprUnknown?'tot_row_guess':'tot_row',{pct:pctTxt(i),apr:d.apr,hours:hs?hrs(hs[i]):'—'})}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('');
   openSheet(`<span class="card-art">${art('hourglass')}</span><div class="eyebrow">${t('eb_total')}</div><h3>${t('tot_title')}</h3>${ring}
   ${live.length>1?`<p class="body ring-say">${bp>.5?t('tot_half',{name:esc(big.name)}):t('tot_biggest',{name:esc(big.name),pct:pctTxt(0)})}</p>`:''}

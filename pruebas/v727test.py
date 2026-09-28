@@ -214,6 +214,12 @@ async def main():
     R['others_label_sums_rows']=len(ot['rows'])==8 and ot['labs'][-1]==sum(ot['rows'][5:])
     R['others_named']=('Otras 3 · %d%%' % sum(ot['rows'][5:])) in await pg.evaluate("(document.querySelector('#sheetBody .ring-other')||{innerText:''}).innerText")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    # «Otras N» nunca dice 0% (hipoteca grande y dos deudas muy pequeñas; y cinco pequeñas que juntas pasan de 1 %)
+    zs=[]
+    for bals in ([40000000,3000000,2000000,1000000,500000,150000,100000],[1975000]*5+[25000]*5):
+      await pg.evaluate(f"S.debts={bals}.map((b,i)=>({{id:'z'+i,name:'Deuda '+(i+1),type:'card',balance:b,apr:20,min:20000,due:5,ins:0}}));save();tab='debts';render();shTotal()"); await pg.wait_for_timeout(300)
+      zs.append(await pg.evaluate("(document.querySelector('#sheetBody .ring-other')||{innerText:''}).innerText")); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(250)
+    R['others_never_zero']='menos de 1%' in zs[0] and '· 1%' in zs[1] and not any('· 0%' in z for z in zs)
     # paso 4: mientras no se toque, la selección sigue a la recomendación
     await pg.evaluate("loadDemo('cards');S.planDone=false;S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
     bs=await pg.evaluate("""(()=>{const m=S.debts.reduce((a,d)=>a+d.min+(d.ins||0),0);let lo=null,hi=null;for(let b=Math.ceil(m/1000)*1000;b<m+600000;b+=5000){const h=(simulate(S.debts,b,'snowball').interest-simulate(S.debts,b,'avalanche').interest)/hourly();if(Math.round(h)>=40){if(hi==null)hi=b;}else if(lo==null)lo=b;}return [lo,hi];})()""")
