@@ -226,6 +226,8 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 .wz-rows{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:4px 14px;margin:10px 0 14px}
 .wz-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:.9375rem}
 .wz-row:last-child{border:0}
+/* v7.27 · filas de «Cuánto va a cada deuda» que se tocan (abren la deuda, como en «Tus deudas») */
+button.wz-tap{width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}button.wz-tap>span:first-child{flex:1}button.wz-tap .chev{flex:none;margin-left:-4px;color:var(--muted)}
 .wz-row span{min-width:0;overflow-wrap:anywhere} /* v7.25 · un nombre largo de una sola palabra no se monta sobre el monto */
 .wz-row strong{flex:none;font-variant-numeric:tabular-nums}
 .wiz .result{margin-top:12px}
@@ -1204,7 +1206,7 @@ function vDebts(){
     <div class="eyebrow" style="margin-top:18px">${t('plan_order')}</div>
     <div class="chips"><button class="chip ${S.method==='snowball'?'on':''}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
-    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>dueMin(x.d)?'wz5_min_extra':'wz5_min')+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong></div>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
+    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="${x.d.gone?'dhist':'edit'}" data-id="${x.d.id}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>dueMin(x.d)?'wz5_min_extra':'wz5_min')+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
     <div class="btnrow"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
     ${S.debts.map(d=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><div class="name">${esc(d.name)}<small>${t('min_mo',{min:money(d.min),apr:d.apr})} · ${t('due_day',{day:d.due})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(d.balance/hourly())} h</small></div><span class="chev">›</span></button>`).join('')}
