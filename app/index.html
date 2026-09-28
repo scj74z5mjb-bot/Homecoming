@@ -227,6 +227,10 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 .term-w{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;color:var(--accent);font-weight:650}
 .term-q{font-size:.85em;color:var(--muted)}
 .methods-line{margin-top:10px}
+/* v7.27 · desglose en filas (paso 2, paso 3, hoja de «Hasta que te paguen») */
+.brk{margin:0 0 8px}.brk-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.9375rem}.brk-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.brk-row.tot{border-top:1px solid var(--hair);margin-top:4px;padding-top:9px;font-weight:700}
+.brk-note{margin:6px 0 0}.brk-note+.btn{margin-top:10px}.brk-lab{margin:12px 0 -8px;color:var(--muted);font-weight:650}
 .wz-opt-t{font:700 1.15rem/1.3 var(--serif);letter-spacing:-.015em}
 .wz-opt .body{margin:8px 0 0}
 .wz-opt .btn{margin-top:14px}
@@ -494,20 +498,20 @@ es:{
   wz_err_due:"El día de pago va del 1 al 31.",
   wz_err_none:"Anotá al menos una deuda.",
   wz2_eb:"Paso 2 de 4 · Tu pago al mes",
-  wz2_h:"¿Cuánto podés pagar al mes a tus deudas?",
-  wz2_b:"Tiene que ser al menos {mins}, lo que suman los pagos mínimos. Lo que pongás de más es el extra: es lo que acorta el camino.",
-  wz2_extra:"Extra al mes: <strong>{extra}</strong>.",
-  wz2_err_min:"Con menos de {mins} no alcanza para los mínimos.",
-  wz2_under:"Ojo: los intereses de este mes son unos {interest}. Si pagás eso o menos, la deuda crece.", wz2_under_ins:"Ojo: los intereses y las pólizas de este mes son unos {interest}. Si pagás eso o menos, la deuda crece.",
+  wz2_h:"¿Cuánto podés pagar al mes, en total, a tus deudas?",
+  wz2_b:"Lo menos es {mins}: lo que suman los pagos mínimos de tus deudas. Si ponés más, la diferencia va a una sola deuda a la vez y terminás antes.", wz2_row_mins:"Pagos mínimos", wz2_row_more:"Más que los mínimos", wz2_row_total:"Total al mes", wz2_extra_zero:"Justo los mínimos. Está bien para empezar; si algún mes podés poner más, terminás antes.", brk_income:"Te llega al mes", brk_ess:"Lo básico", brk_debts:"Pago a deudas", brk_fund:"Ahorro", brk_yearly:"Gastos del año", brk_left:"Te queda", brk_short:"No alcanza por", wz3_use_max:"Apartar {max}", wz3_gap_pay:"Aun sin ahorro, la plata del mes no alcanza por {gap}. Podés volver al paso 2 y pagar hasta <strong>{maxpay}</strong> a tus deudas. Cero de ahorro está bien por ahora.", wz3_gap_tight:"Aun pagando solo los mínimos y sin ahorro, la plata del mes no alcanza por {gap}. Revisá tus gastos básicos, y hablá con el banco antes de atrasarte: casi siempre quedan más opciones.", wz4_b_zero:"A todas les pagás el mínimo. Cuando una queda en cero, lo que le pagabas pasa a la siguiente. Los dos caminos funcionan así; lo que cambia es cuál va primero.", wz5_min_more:"mínimo {min} + {more}",
+  wz2_extra:"<strong>{extra}</strong> más que los mínimos. Eso es lo que acorta el camino.",
+  wz2_err_min:"Tiene que ser al menos {mins} para cubrir los pagos mínimos.",
+  wz2_under:"Ojo: este mes los intereses son unos {interest}. Si pagás eso o menos, la deuda no baja.", wz2_under_ins:"Ojo: este mes los intereses y las pólizas son unos {interest}. Si pagás eso o menos, la deuda no baja.",
   wz3_eb:"Paso 3 de 4 · Tu ahorro",
   wz3_h:"¿Cuánto apartás al mes para imprevistos?",
   wz3_b:"Un ahorro de emergencia evita que un imprevisto se vuelva deuda nueva. Aunque sea poquito, cuenta. La meta es juntar 3 meses de gastos básicos. Cero también vale por ahora.",
-  wz3_free:"Después de deudas, ahorro, gastos del año y lo básico, te quedan <strong>{free}</strong> al mes.",
-  wz3_gap:"Con estos montos te faltan <strong>{gap}</strong> al mes. Podés bajar el extra o el ahorro.",
+  wz3_free:"Te quedan <strong>{free}</strong> al mes para todo lo demás.",
+  wz3_gap:"Con estos números, la plata del mes no alcanza por {gap}. Para que alcance, podés apartar hasta <strong>{max}</strong> al mes.",
   wz3_no_ess:"Todavía no pusiste tus gastos básicos. Los podés agregar después en Ajustes.",
   wz4_eb:"Paso 4 de 4 · Cómo pagar",
   wz4_h:"¿Cuál deuda querés terminar primero?",
-  wz4_b:"Pagás el mínimo en todas. Lo que pagás arriba de los mínimos ({amount}) va a una sola deuda. Cuando esa queda en cero, lo que le pagabas pasa a la siguiente. Hay dos formas de escoger cuál va primero.",
+  wz4_b:"A todas les pagás el mínimo. Los otros {amount} van a una sola deuda. Cuando esa queda en cero, lo que le pagabas pasa a la siguiente. Los dos caminos funcionan así; lo que cambia es cuál va primero.",
   wz_snow_t:"La más pequeña primero",
   wz_snow_sub:"ves una deuda en cero antes", wz_snow_name:"Bola de nieve", wz_aval_name:"Avalancha", wz_method_what:"¿Qué es?", wz_continue:"Seguir con «{name}»", plan_methods:"¿Qué es cada camino?", sheet_ok:"Entendido", sheet_mine:"Con tus deudas, este camino empieza por {name}.",
   wz_aval_t:"La más cara primero",
@@ -523,7 +527,7 @@ es:{
   wz5_h:"Así arrancás",
   wz5_month:"Este mes pagás <strong>{budget}</strong>:",
   wz5_min:"mínimo",
-  wz5_min_extra:"mínimo + extra",
+
   wz5_first:"{name} queda en cero en {m}. Ahí su pago de {min} se suma al de la siguiente.",
   wz5_one:"{name} queda en cero en {m}.", wz_nothing:"Tus deudas ya están en cero: no hay plan que armar.",
   wz5_fund:"Y apartás {fund} al mes para imprevistos.",
@@ -586,7 +590,7 @@ es:{
  focus_body:"Vence el {day}. Este mes ya pagaste {paid} de {total}.",
   focus_done_t:"Todo lo de este mes está pagado", focus_done_b:"{total} en total. Nada más que hacer hasta que te paguen el {payday}.",
   eb_hours:"Tu deuda en horas de tu vida", hours_sub:"a {hourly} la hora", hours_home_l:"Ya de vuelta en casa",
-  eb_until:"Hasta que te paguen", until_body:"Libres después de deudas, lo básico y tu ahorro, hasta el {payday}.", until_gap:"Te faltan este mes. Está bien bajar el pago; el plan se ajusta.",
+  eb_until:"Hasta que te paguen", until_body:"Libres después de lo básico, deudas, ahorro y gastos del año, hasta el {payday}.", until_gap:"Es lo que falta este mes para cubrir todo. Tocá para ver de dónde sale.",
   next_steps:"Tus próximos pasos", ns_pay_b:"{n} por pagar, {amount} en total.", ns_pay_done:"Todo pagado. Descansá.",
   ns_plan_b:"{name} queda en cero en unos {months} meses.", ns_plan_empty:"Agregá una deuda para armar tu plan.",
   ns_fund_b:"Cubre {months} de lo básico.", ns_ms_t:"Siguiente logro", ms_all:"Alcanzaste todos los logros visibles.",
@@ -608,9 +612,9 @@ es:{
   debts_hero:"En {count} deudas. Son <strong>{hours} horas</strong> de tu trabajo.",
   debts_hero_one:"Son <strong>{hours} horas</strong> de tu trabajo.",
   plan_h:"Tu plan",
-  plan_budget:"Pagás <strong>{budget}</strong> al mes: los mínimos, y <strong>{extra}</strong> extra a una sola deuda.",
-  plan_budget_min:"Pagás <strong>{budget}</strong> al mes. Alcanza justo para los mínimos; todavía no hay extra.",
-  plan_budget_short:"Pagás <strong>{budget}</strong> al mes, pero los mínimos suman <strong>{mins}</strong>. <span class=warn>Faltan {gap}</span> para cubrirlos.",
+  plan_budget:"Pagás <strong>{budget}</strong> al mes, <strong>{extra}</strong> más que los mínimos. Esa diferencia va a una sola deuda a la vez.",
+  plan_budget_min:"Pagás <strong>{budget}</strong> al mes: justo los mínimos. Si algún mes podés pagar más, terminás antes.",
+  plan_budget_short:"Pagás <strong>{budget}</strong> al mes, pero los mínimos suman <strong>{mins}</strong>. <span class=warn>Faltan {gap}</span> para cubrirlos. Tocá «Cambiar mi pago», o hablá con el banco antes de atrasarte.",
   plan_snow:"Primero {name}, la más pequeña. Queda en cero en unos <strong>{months} meses</strong> y libera <strong>{min}</strong> al mes para la siguiente.",
   plan_aval:"Primero {name}, la más cara ({apr}% al año): la que cobra más intereses por cada colón que debés.",
   plan_order:"Orden de ataque",
@@ -657,7 +661,7 @@ es:{
   save:"Guardar", remove:"Quitar de mi plan", cancel:"Cancelar",
   remove_confirm:"¿Quitar {name} de tu plan? No registra ningún pago.",
   name_ph:"Tarjeta BAC, préstamo, carro…",
-  sh_budget_h:"Cuánto pago al mes", sh_budget_sub:"Los mínimos suman {mins}. Todo lo que pongás de más va a una sola deuda a la vez.",
+  sh_budget_h:"Cuánto pago al mes", sh_budget_sub:"Lo menos es {mins}, lo que suman los mínimos. Si ponés más, la diferencia va a una sola deuda a la vez.",
   f_budget:"Monto mensual a deudas",
   sh_whatif_h:"¿Y si…?", sh_whatif_sub:"Nada se guarda. Solo mirás qué pasaría.",
   wi_extra:"Hago un pago extra", wi_raise:"Me sube el salario", wi_surprise:"Gasto sorpresa", wi_job:"Pierdo el trabajo",
@@ -667,7 +671,7 @@ es:{
   wi_raise_r:"Un {pct}% son <strong>{amount}</strong> más al mes. Si la mitad va al plan (<strong>{half}</strong>), terminás <strong>{months} meses antes</strong>. La otra mitad es tuya.",
   wi_surprise_cover:"Tu ahorro lo cubre completo. Te quedan <strong>{left}</strong> ({months} de gastos básicos) y el plan no se mueve.",
   wi_surprise_part:"Tu ahorro cubre <strong>{cover}</strong>. Los otros <strong>{rest}</strong> salen del pago a deudas: unos <strong>{months} meses más</strong> al final. Para eso está el ahorro.",
-  wi_job_r:"Sin salario, tu ahorro cubre lo básico y los mínimos por <strong>{months}</strong>. Los pagos extra se pausan y nada de lo que trajiste a casa se pierde. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones.",
+  wi_job_r:"Sin salario, tu ahorro cubre lo básico y los mínimos por <strong>{months}</strong>. Mientras tanto pagás solo los mínimos, y nada de lo que trajiste a casa se pierde. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones.",
   wi_job_zero:"Sin salario y sin ahorro, cada mes necesitaría otro apoyo. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones. Y el primer mes de ahorro es la prioridad cuando vuelva el ingreso.",
   less_month:"menos de un mes", n_months:"{n} meses", one_month:"1 mes",
   sh_fund_add:"Agregué a mi ahorro", sh_fund_use:"Usé mi ahorro", sh_fund_use_sub:"Para eso está. No es un retroceso.",
@@ -837,20 +841,20 @@ en:{
   wz_err_due:"The due day goes from 1 to 31.",
   wz_err_none:"Write down at least one debt.",
   wz2_eb:"Step 2 of 4 · Your monthly payment",
-  wz2_h:"How much can you pay toward your debts each month?",
-  wz2_b:"It has to be at least {mins}, the sum of the minimums. Anything above that is the extra: it is what shortens the road.",
-  wz2_extra:"Extra each month: <strong>{extra}</strong>.",
-  wz2_err_min:"With less than {mins} the minimums are not covered.",
-  wz2_under:"Careful: this month's interest is about {interest}. If you pay that or less, the debt grows.", wz2_under_ins:"Careful: this month's interest and insurance are about {interest}. If you pay that or less, the debt grows.",
+  wz2_h:"How much can you pay toward your debts each month, in total?",
+  wz2_b:"The least is {mins}: what the minimum payments on your debts add up to. If you put in more, the difference goes to one debt at a time and you finish sooner.", wz2_row_mins:"Minimum payments", wz2_row_more:"More than the minimums", wz2_row_total:"Total each month", wz2_extra_zero:"The minimums exactly. That is fine to start; if some month you can put in more, you finish sooner.", brk_income:"Take-home pay", brk_ess:"Essentials", brk_debts:"Debt payments", brk_fund:"Savings", brk_yearly:"Yearly costs", brk_left:"Left over", brk_short:"Short by", wz3_use_max:"Set aside {max}", wz3_gap_pay:"Even with no savings, the month's money comes up {gap} short. You can go back to step 2 and pay up to <strong>{maxpay}</strong> toward your debts. Zero savings is fine for now.", wz3_gap_tight:"Even paying only the minimums and saving nothing, the month's money comes up {gap} short. Check your essentials, and talk to your bank before you fall behind: there are almost always more options.", wz4_b_zero:"You pay the minimum on all of them. When one reaches zero, what you were paying it moves to the next. Both paths work this way; what changes is which one goes first.", wz5_min_more:"minimum {min} + {more}",
+  wz2_extra:"<strong>{extra}</strong> more than the minimums. That is what shortens the road.",
+  wz2_err_min:"It needs to be at least {mins} to cover the minimum payments.",
+  wz2_under:"Careful: this month's interest is about {interest}. If you pay that or less, the debt does not go down.", wz2_under_ins:"Careful: this month's interest and insurance are about {interest}. If you pay that or less, the debt does not go down.",
   wz3_eb:"Step 3 of 4 · Your savings",
   wz3_h:"How much do you set aside each month for surprises?",
   wz3_b:"Emergency savings keep a surprise from turning into new debt. Even a little counts. The goal is three months of essentials. Zero is fine for now.",
-  wz3_free:"After debts, savings, yearly costs and essentials, you have <strong>{free}</strong> left each month.",
-  wz3_gap:"With these amounts you are short <strong>{gap}</strong> a month. You can lower the extra or the savings.",
+  wz3_free:"You have <strong>{free}</strong> left each month for everything else.",
+  wz3_gap:"With these numbers, the month's money comes up {gap} short. To make it work, you can set aside up to <strong>{max}</strong> a month.",
   wz3_no_ess:"You have not added your essentials yet. You can add them later in Settings.",
   wz4_eb:"Step 4 of 4 · How to pay",
   wz4_h:"Which debt do you want to finish first?",
-  wz4_b:"You pay the minimum on every debt. What you pay on top of the minimums ({amount}) goes to one debt only. When it hits zero, what you paid on it moves to the next. There are two ways to pick which goes first.",
+  wz4_b:"You pay the minimum on all of them. The other {amount} goes to one debt. When that one reaches zero, what you were paying it moves to the next. Both paths work this way; what changes is which one goes first.",
   wz_snow_t:"Smallest first",
   wz_snow_sub:"you see a debt at zero sooner", wz_snow_name:"Snowball", wz_aval_name:"Avalanche", wz_method_what:"What is it?", wz_continue:"Continue with “{name}”", plan_methods:"What is each path?", sheet_ok:"Got it", sheet_mine:"With your debts, this path starts with {name}.",
   wz_aval_t:"Most expensive first",
@@ -866,7 +870,7 @@ en:{
   wz5_h:"This is how you start",
   wz5_month:"This month you pay <strong>{budget}</strong>:",
   wz5_min:"minimum",
-  wz5_min_extra:"minimum + extra",
+
   wz5_first:"{name} reaches zero in {m}. Then its {min} payment joins the next one.",
   wz5_one:"{name} reaches zero in {m}.", wz_nothing:"Your debts are already at zero: there is no plan to build.",
   wz5_fund:"And you set aside {fund} a month for surprises.",
@@ -929,7 +933,7 @@ en:{
  focus_body:"Due on the {day}. This month you have paid {paid} of {total}.",
   focus_done_t:"Everything for this month is paid", focus_done_b:"{total} in total. Nothing else to do until payday on the {payday}.",
   eb_hours:"Your debt in hours of your life", hours_sub:"at {hourly} an hour", hours_home_l:"Already back home",
-  eb_until:"Until payday", until_body:"Free after debts, essentials and your savings, until the {payday}.", until_gap:"Short this month. Lowering the payment is fine; the plan adjusts.",
+  eb_until:"Until payday", until_body:"Free after essentials, debts, savings and yearly costs, until the {payday}.", until_gap:"That is what this month is short to cover everything. Tap to see where it comes from.",
   next_steps:"Your next steps", ns_pay_b:"{n} left to pay, {amount} in total.", ns_pay_done:"All paid. Take a breath.",
   ns_plan_b:"{name} reaches zero in about {months} months.", ns_plan_empty:"Add a debt to build your plan.",
   ns_fund_b:"Covers {months} of essentials.", ns_ms_t:"Next milestone", ms_all:"You reached every visible milestone.",
@@ -951,9 +955,9 @@ en:{
   debts_hero:"Across {count} debts. That is <strong>{hours} hours</strong> of your work.",
   debts_hero_one:"That is <strong>{hours} hours</strong> of your work.",
   plan_h:"Your plan",
-  plan_budget:"You pay <strong>{budget}</strong> a month: the minimums, plus <strong>{extra}</strong> extra to one debt at a time.",
-  plan_budget_min:"You pay <strong>{budget}</strong> a month. That covers the minimums exactly; no extra yet.",
-  plan_budget_short:"You pay <strong>{budget}</strong> a month, but minimums add up to <strong>{mins}</strong>. <span class=warn>{gap} short</span> of covering them.",
+  plan_budget:"You pay <strong>{budget}</strong> a month, <strong>{extra}</strong> more than the minimums. That difference goes to one debt at a time.",
+  plan_budget_min:"You pay <strong>{budget}</strong> a month: the minimums exactly. If some month you can pay more, you finish sooner.",
+  plan_budget_short:"You pay <strong>{budget}</strong> a month, but minimums add up to <strong>{mins}</strong>. <span class=warn>{gap} short</span> of covering them. Tap “Change my payment”, or talk to your bank before you fall behind.",
   plan_snow:"First {name}, the smallest. It reaches zero in about <strong>{months} months</strong> and frees <strong>{min}</strong> a month for the next one.",
   plan_aval:"First {name}, the most expensive ({apr}% a year): the one that charges the most interest per colón you owe.",
   plan_order:"Attack order",
@@ -1000,7 +1004,7 @@ en:{
   save:"Save", remove:"Remove from my plan", cancel:"Cancel",
   remove_confirm:"Remove {name} from your plan? This records no payment.",
   name_ph:"BAC card, loan, car…",
-  sh_budget_h:"What I pay each month", sh_budget_sub:"Minimums add up to {mins}. Anything above that goes to one debt at a time.",
+  sh_budget_h:"What I pay each month", sh_budget_sub:"The least is {mins}, what the minimums add up to. If you put in more, the difference goes to one debt at a time.",
   f_budget:"Monthly amount to debts",
   sh_whatif_h:"What if…?", sh_whatif_sub:"Nothing is saved. You are just looking.",
   wi_extra:"I make an extra payment", wi_raise:"I get a raise", wi_surprise:"Surprise expense", wi_job:"I lose my job",
@@ -1010,7 +1014,7 @@ en:{
   wi_raise_r:"{pct}% is <strong>{amount}</strong> more a month. If half goes to the plan (<strong>{half}</strong>), you finish <strong>{months} months sooner</strong>. The other half is yours.",
   wi_surprise_cover:"Your savings cover it completely. You keep <strong>{left}</strong> ({months} of essentials) and the plan does not move.",
   wi_surprise_part:"Your savings cover <strong>{cover}</strong>. The other <strong>{rest}</strong> comes out of debt payments: about <strong>{months} more months</strong> at the end. This is what savings are for.",
-  wi_job_r:"With no salary, your savings cover essentials and minimums for <strong>{months}</strong>. Extra payments pause and nothing you brought home is lost. Talk to your bank before missing a payment: there are almost always more options.",
+  wi_job_r:"With no salary, your savings cover essentials and minimums for <strong>{months}</strong>. Meanwhile you pay only the minimums, and nothing you brought home is lost. Talk to your bank before missing a payment: there are almost always more options.",
   wi_job_zero:"With no salary and no savings, every month would need other support. Talk to your bank before missing a payment: there are almost always more options. And one month of savings is the first priority when income returns.",
   less_month:"less than a month", n_months:"{n} months", one_month:"1 month",
   sh_fund_add:"I added to my savings", sh_fund_use:"I used my savings", sh_fund_use_sub:"That is what it is for. It is not a step back.",
@@ -1215,7 +1219,7 @@ function vToday(){
     <div class="runway"><span>${t('hours_home_l')}</span><strong class="ok"><span data-roll="${Math.round(h)}">${hrs(h)}</span> h</strong></div></section>
   ${stepsHTML()}
   <section class="card" id="untilCard"><span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('eb_until')}</div>
-    ${!(S.essentials>0)?`<p class="body" style="margin-top:10px">${t('until_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`:free>=0?`<div class="big">${money(free)}</div><p class="body">${t('until_body',{payday:ordDay(S.payday)})}</p>`:`<div class="big warn">−${money(-free)}</div><p class="body">${t('until_gap')}</p>`}</section>
+    ${!(S.essentials>0)?`<p class="body" style="margin-top:10px">${t('until_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`:free>=0?`<div class="big">${money(free)}</div><p class="body">${t('until_body',{payday:ordDay(S.payday)})}</p>`:`<p class="brk-lab">${t('brk_short')}</p><div class="big">${money(-free)}</div><p class="body">${t('until_gap')}</p>`}</section>
   <section class="card" id="payList"><span class="card-art">${art('calendar')}</span><h2>${t('this_month')}</h2>
     ${mp.map(x=>`<div class="row-btn ${x.paid?'done':''}"><button class="name" data-action="dhist" data-id="${x.d.id}">${esc(x.d.name)}<small>${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t('due_on',{day:ordDay(x.d.due)})}</small></button><div class="amt">${money(x.paid?x.paidTotal:x.amount)}</div>${x.paid?`<span class="ok">✓</span>`:`<button class="btn soft small" data-action="pay" data-id="${x.d.id}" data-amount="${Math.round(x.amount)}">${t('paid_btn')}</button>`}</div>`).join('')}<button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t('rem_hint')}</p></section>
   ${justPaid?`<section class="tip-card" id="tipCard"><span class="card-art">${art('mug')}</span><div class="eyebrow">${t('tip_eb')}</div><p class="body">${tipOfDay()}</p></section>`:''}`;
@@ -1244,7 +1248,7 @@ function vDebts(){
     <div class="chips"><button class="chip ${S.method==='snowball'?'on':''}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
     <p class="hint methods-line">${t('plan_methods')} ${termBtn('snowball',false)} · ${termBtn('avalanche',false)}</p>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
-    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="${x.d.gone?'dhist':'edit'}" data-id="${x.d.id}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>dueMin(x.d)?'wz5_min_extra':'wz5_min')+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
+    ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="${x.d.gone?'dhist':'edit'}" data-id="${x.d.id}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):(x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t('wz5_min_more',{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t('wz5_min'))+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
     <div class="btnrow"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
     ${S.debts.map(d=>`<button class="row-btn" data-action="edit" data-id="${d.id}"><div class="name">${esc(d.name)}<small>${t('min_mo',{min:money(d.min),apr:d.apr})} · ${t('due_day',{day:d.due})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(d.balance/hourly())} h</small></div><span class="chev">›</span></button>`).join('')}
@@ -1411,9 +1415,21 @@ function wizNext(){wizDir='fwd';const st=wiz.step;
 function wizBack(){if(!wiz)return;wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&wizLive()<=1){wiz.step=3;}else wiz.step--;render();}
 function wizFinish(){const keep=new Set(wiz.debts.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
   S.debts=wiz.debts.map(d=>{const x={...d};delete x.onb;return x;});S.budget=wiz.budget;S.fund.monthly=wiz.fund;S.method=wiz.method;S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
+/* v7.27 · las cuentas a la vista (6e7): filas con etiqueta y monto; el rojo solo para lo que bloquea o no deja bajar la deuda */
+function brkRow(label,val,cls){return `<div class="brk-row${cls?' '+cls:''}"><span>${label}</span><strong>${val}</strong></div>`;}
 function wizBudgetPreview(){const v=num('wBudget'),m=wizMins(),mi=monthCost(wiz.debts);let x='';
-  if(v>0&&v<m)x=`<span class=warn>${t('wz2_err_min',{mins:money(m)})}</span>`;else if(v>0){x=t('wz2_extra',{extra:money(v-m)});if(v<=mi)x+=`<br><span class=warn>${t(wiz.debts.some(d=>d.balance>.005&&d.ins>0)?'wz2_under_ins':'wz2_under',{interest:money(mi)})}</span>`;}$('wBudgetR').innerHTML=x;}
-function wizFundPreview(){const f=num('wFund');let x='';if(S.essentials>0){const free=S.salary-S.essentials-wiz.budget-f-yearlyMonthly();x=free>=0?t('wz3_free',{free:money(free)}):`<span class=warn>${t('wz3_gap',{gap:money(-free)})}</span>`;}else x=t('wz3_no_ess');$('wFundR').innerHTML=x;}
+  if(v>0&&v<m)x=`<span class=warn>${t('wz2_err_min',{mins:money(m)})}</span>`;
+  else if(v>0){const more=Math.max(0,v-m);x=`<div class="brk">${brkRow(t('wz2_row_mins'),money(m))}${brkRow(t('wz2_row_more'),money(more))}${brkRow(t('wz2_row_total'),money(v),'tot')}</div><p class="brk-note">${more>=1?t('wz2_extra',{extra:money(more)}):t('wz2_extra_zero')}</p>`;
+    if(v<=mi)x+=`<p class="brk-note warn">${t(wiz.debts.some(d=>d.balance>.005&&d.ins>0)?'wz2_under_ins':'wz2_under',{interest:money(mi)})}</p>`;}
+  $('wBudgetR').innerHTML=x;}
+function wizFundPreview(){const f=num('wFund');let x='';
+  if(S.essentials>0){const inc=S.salary,ess=S.essentials,yr=yearlyMonthly(),pay=wiz.budget,room=inc-ess-yr,free=room-pay-f;
+    x=`<div class="brk">${brkRow(t('brk_income'),money(inc))}${brkRow(t('brk_ess'),'−'+money(ess))}${brkRow(t('brk_debts'),'−'+money(pay))}${brkRow(t('brk_fund'),'−'+money(f))}${yr>0?brkRow(t('brk_yearly'),'−'+money(yr)):''}${brkRow(t(free>=0?'brk_left':'brk_short'),money(Math.abs(free)),'tot')}</div>`;
+    if(free>=0)x+=`<p class="brk-note">${t('wz3_free',{free:money(free)})}</p>`;
+    else if(room-pay>=0){const max=Math.floor(room-pay);x+=`<p class="brk-note">${t('wz3_gap',{gap:money(-free),max:money(max)})}</p><button class="btn soft small" data-action="wiz-fund-max" data-v="${max}">${t('wz3_use_max',{max:money(max)})}</button>`;}
+    else if(room-wizMins()>=0)x+=`<p class="brk-note">${t('wz3_gap_pay',{gap:money(pay-room),maxpay:money(Math.floor(room))})}</p>`;
+    else x+=`<p class="brk-note">${t('wz3_gap_tight',{gap:money(wizMins()-room)})}</p>`;}
+  else x=t('wz3_no_ess');$('wFundR').innerHTML=x;}
 function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filter(d=>d.balance>.005&&R.payoff[d.id]).sort((a,b)=>R.payoff[a.id]-R.payoff[b.id]||o.indexOf(ds.indexOf(a))-o.indexOf(ds.indexOf(b)))[0]||(o.length?ds[o[0]]:null);} /* v7.25 · solo deudas con saldo; null si no hay */
 /* v7.27 · el nombre del método se toca y abre su explicación (6e7) */
 function termBtn(m,q=true){return `<button class="term" data-action="method-info" data-m="${m}"><span class="term-w">${t(m==='avalanche'?'wz_aval_name':'wz_snow_name')}</span>${q?` <span class="term-q">${t('wz_method_what')}</span>`:''}</button>`;}
@@ -1450,7 +1466,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       /* v7.27 · arranca elegido el camino que ya tenías (Revisar mi plan) o, con el plan sin armar, el recomendado */
       if(wiz.pick==null)wiz.pick=needsPlan()?(recA?'avalanche':'snowball'):(wiz.method||'snowball');
       const why=recA?t('wz_rec_aval',{amount:money(diff),hours:hh(diff)}):tie?t('wz_rec_equal'):diff<0&&dh<=-1?t('wz_rec_snow_cheaper',{amount:money(-diff),hours:hh(-diff)}):Math.abs(dh)<1?t('wz_rec_snow_tiny',{amount:money(Math.abs(diff))}):t('wz_rec_snow',{amount:money(diff),hours:hh(diff)});
-      x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t('wz4_h')}</h1><p class="lead">${t('wz4_b',{amount:money(Math.max(0,wiz.budget-wizMins()))})}</p>
+      x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t('wz4_h')}</h1><p class="lead">${wiz.budget-wizMins()>=1?t('wz4_b',{amount:money(wiz.budget-wizMins())}):t('wz4_b_zero')}</p>
       <div class="result">${why}</div>
       <div role="radiogroup">${recA?wizOption('avalanche',A,true,wiz.pick==='avalanche')+wizOption('snowball',Sn,false,wiz.pick==='snowball'):wizOption('snowball',Sn,!tie,wiz.pick==='snowball')+wizOption('avalanche',A,false,wiz.pick==='avalanche')}</div>
       <button class="btn wide" data-action="wiz-choose" data-m="${wiz.pick}">${t('wz_continue',{name:t(wiz.pick==='avalanche'?'wz_aval_t':'wz_snow_t')})}</button></section>`;}}
@@ -1458,7 +1474,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
     /* v7.25 · el resultado sale del mismo cálculo que Hoy y Tu plan (con los pagos de este mes); el encabezado es la suma de las filas; «su pago» es el monto del plan */
     const mp=R.ok?monthPayments(wiz.debts,wiz.budget,wiz.method):[],mpSum=mp.reduce((a,x)=>a+x.amount,0),fPay=f?(f===tg?planPay(wiz.debts,wiz.budget,f,R):sp.amount[wiz.debts.indexOf(f)]):0;
     if(!R.ok||!f)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1><div class="result"><span class=warn>${t('wz_plan_bad')}</span></div></section>`;
-    else{const rows=mp.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t(x.clears?'plan_split_zero':x.amount>dueMin(x.d)?'wz5_min_extra':'wz5_min')}</small></span><strong>${money(x.amount)}</strong></div>`).join('');
+    else{const rows=mp.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t('wz5_min_more',{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t('wz5_min')}</small></span><strong>${money(x.amount)}</strong></div>`).join('');
       x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>
       <p class="body">${t('wz5_month',{budget:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
       <p class="body">${wizLive()>1?t('wz5_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id]),min:money(fPay)}):t('wz5_one',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p>
@@ -1656,6 +1672,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'tour':closeSheet();startTour();break;
     case 'tour-next':tourStep(1);break;
     case 'tour-skip':endTour();break;
+    case 'wiz-fund-max':{const i=$('wFund');if(i){i.value=b.dataset.v;wizFundPreview();}break;}
     case 'wiz-pick':{const m=b.dataset.m;if(!wiz)break;wiz.pick=m;document.querySelectorAll('.wz-opt').forEach(o=>{const on=o.dataset.m===m;o.classList.toggle('sel',on);o.setAttribute('aria-checked',on?'true':'false');});const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c){c.dataset.m=m;c.textContent=t('wz_continue',{name:t(m==='avalanche'?'wz_aval_t':'wz_snow_t')});}break;}
     case 'method-info':shMethod(b.dataset.m);break;
     case 'demo-load':{const k=b.dataset.k;loadDemo(k);save();closeSheet();tab='debts';applyTheme();render();toast(t('demo_loaded',{name:t('demo_'+k)}));break;}

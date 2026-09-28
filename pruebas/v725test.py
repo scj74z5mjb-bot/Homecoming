@@ -316,7 +316,7 @@ async def main():
       s5=await pg.evaluate("[wiz.step,document.getElementById('view').innerText,!!document.querySelector('[data-action=wiz-finish]')]")
       return b2,s4[1],s5
     b2,s4,s5=await wiz("S.debts[0].balance=0",400000)
-    R['rev_wiz_mins_live']='al menos ₡380,000' in b2 and s5[2]
+    R['rev_wiz_mins_live']='Lo menos es ₡380,000' in b2 and s5[2]
     R['rev_wiz_first_has_balance']='Primera en caer: Tarjeta BAC' not in s4 and 'Tarjeta BAC queda en cero' not in s5[1]
     b2,s4,s5=await wiz("S.debts.forEach(d=>d.balance=0)")
     R['rev_wiz_all_zero']='no hay plan que armar' in s5[1]
@@ -348,7 +348,7 @@ async def main():
     SIN_SEP="S.payments=S.payments.filter(p=>!p.date.startsWith('2026-09'))"
     # el mínimo que cuenta es entero hacia arriba: el número que se muestra es el que se acepta
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678;S.budget=427049",tb='debts')
-    R['rev2_min_whole']=await pg.evaluate("mins()")==427049 and await pg.evaluate("document.getElementById('planCard').textContent.includes('Alcanza justo para los mínimos')&&document.querySelectorAll('#planCard .wz-row').length===3")
+    R['rev2_min_whole']=await pg.evaluate("mins()")==427049 and await pg.evaluate("document.getElementById('planCard').textContent.includes('justo los mínimos')&&document.querySelectorAll('#planCard .wz-row').length===3")
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678;S.budget=427048",tb='debts')
     R['rev2_min_gap_1']=await pg.evaluate("document.getElementById('planCard').textContent.includes('Faltan ₡1 para')")
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678",tb='debts')
