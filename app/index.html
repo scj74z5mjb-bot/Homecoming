@@ -1930,7 +1930,7 @@ async function syncNow(){if(!SY||!/^https?:/.test(API))return;if(syncBusy){syncA
       const rv=g.d.ver,R=rv===sy.ver&&base?base:await unseal(K.key,g.d,aad),M=rv===sy.ver?L:base?merge3(base,L,R):R;if(SY!==sy)return;
       if(SJ(shared())!==SJ(L))continue; /* cambiaste algo mientras llegaba la respuesta: se empieza otra vez con lo tuyo */
       const ch=SJ(M)!==SJ(L);if(ch){applyShared(M);save(true);}
-      sy.ver=rv;sy.base=SJ(R);syncSave();if(ch)render(true); /* v7.42 · lo del servidor ya quedó aplicado: esa es la última versión común aunque el PUT no llegue; si no, se contaba dos veces (syn-01) */
+      sy.ver=rv;sy.base=SJ(R);syncSave();if(ch&&!wiz)render(true); /* v7.43 · con Armá tu plan abierto no se re-dibuja: se borraba lo que estabas escribiendo; lo que llegó se junta al terminar (syn-13) */ /* v7.42 · lo del servidor ya quedó aplicado: esa es la última versión común aunque el PUT no llegue; si no, se contaba dos veces (syn-01) */
       if(SJ(M)!==SJ(R)){const p=await syncReq('PUT','/v/'+K.vid,Object.assign({base:rv},await seal(K.key,M,aad)),K.tok);if(SY!==sy)return;if(p.s===409)continue;if(p.s!==200)throw 0;sy.ver=p.d.ver;}
       sy.base=SJ(M);break;}
     sy.at=Date.now();syncMsg='';}
