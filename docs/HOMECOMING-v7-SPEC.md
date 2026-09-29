@@ -622,6 +622,43 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 - **Peso:** cada sticker suma a `index.html`. Se mide con el primer lote y entra en la decisión de peso pendiente (sección 6c).
 - **De cerca (v7.25, sección 6e5 A6):** el script escribe además una copia de 960×960 por sticker en `app/stk/stk-NN.webp`, fuera de `index.html`. La app la pide solo cuando se toca el sticker; mientras carga (o sin red) se ve la de 288. Una prueba verifica que cada `stk_<id>` del mapa tenga su archivo de 960 y que no sobre ninguno.
 
+## 6j. Respaldo automático y otros teléfonos, cifrado de punta a punta (opción B, aprobada por Wilmer el 2026-09-29; v7.37)
+
+Wilmer: «sí a la opción B y construyamos inmediato». Es PRO (6e9 C), pero en la beta no se cobra: queda abierto para todos. No se cobra nada antes de consultar al abogado (6e9 F).
+
+**Qué es.** Tus números se guardan en nuestro servidor, cerrados con una llave que solo tienen tus teléfonos. Nosotros no la podemos abrir. Sirve para tres cosas: no perder nada si perdés el teléfono, usar dos teléfonos y llevar el mismo plan en pareja.
+
+**Cómo funciona (técnico).**
+- La llave es la **clave de rescate**: 20 bytes al azar, que se muestran como 32 letras y números en 8 grupos de 4. De ella salen, con HKDF-SHA256 del teléfono (WebCrypto, sin bibliotecas), tres cosas: el número de la bóveda, la contraseña para el servidor y la llave AES-GCM de 256 bits que cierra los datos.
+- El servidor guarda solo: el paquete cerrado, un número de versión y la huella (SHA-256) de la contraseña. No guarda correo, nombre ni nada legible. No hay cuentas.
+- **Otro teléfono (tuyo o de tu pareja):** el primero muestra un código de 10 letras y números que vence en 10 minutos y sirve una sola vez. El código cierra la clave de rescate (PBKDF2-SHA256, 600.000 vueltas); el servidor guarda ese paquete cerrado hasta que el otro teléfono lo pide, y lo borra. No se usa un enlace de WhatsApp: en iPhone abre Safari y no la app instalada.
+- **Qué se comparte:** el plan (salario, horas, lo básico, día de pago, pago al mes, camino, deudas, pagos, ahorro, gastos del año, aguinaldo, moneda, logros). **Qué no:** idioma, tema, tu nombre (cada teléfono saluda a su persona), consejos vistos y el recorrido.
+- **Si dos teléfonos cambian a la vez:** se juntan los cambios de los dos con la última versión común. Deudas, pagos, gastos del año y movimientos del ahorro se juntan uno por uno; los saldos suman lo que bajó en cada teléfono; en lo demás gana el último que guardó. Nada se pierde en silencio.
+- Se sincroniza al guardar (2 s después), al abrir la app y al volver internet. Sin internet la app funciona igual y se respalda cuando vuelva.
+- El servidor es una función de Netlify con Netlify Blobs, en la misma cuenta y el mismo sitio de hoy (no hay otra cuenta ni otro pago en la beta). Cambio frente a la investigación, que comparó Cloudflare y Supabase: Netlify no se evaluó ahí, se eligió porque ya está conectado. El servidor no cachea `/api` en el teléfono.
+- La app le pide al navegador que no borre sus datos (`navigator.storage.persist()`), también sin respaldo.
+- En iPhone hay que tener la app **instalada** en la pantalla de inicio: en Safari los datos se borran tras 7 días sin abrirla. La hoja lo dice cuando no está instalada.
+
+**Pantallas.** En Ajustes, una sección nueva «Respaldo y otros teléfonos», antes de «Tus datos». En la bienvenida, debajo de «Empezar», un enlace «Ya uso Homecoming en otro teléfono».
+- **Apagado:** «Tus números se guardan cerrados en nuestro servidor, con una llave que solo tienen tus teléfonos. Nosotros no la podemos abrir. Sirve si perdés el teléfono, si usás dos o si llevan el plan en pareja.» Botones: «Activar respaldo automático» y «Tengo un código o una clave».
+- **Activar, paso 1 (tu clave de rescate):** la clave grande, «Copiar», y «Anotala en papel o guardala fuera de este teléfono. Es la única forma de recuperar tus datos si perdés todos tus teléfonos. Nosotros no la tenemos y no la podemos recuperar.» Botón «Ya la guardé».
+- **Activar, paso 2 (confirmar):** «Para confirmar que la guardaste, escribí los últimos 4 caracteres.» Si no coinciden: «No coinciden. Revisá tu clave.» Al coincidir: se sube la primera copia y sale «Listo: tu respaldo está activado.»
+- **Encendido:** una línea de estado («Respaldado hace un momento», «Respaldado hoy a las {time}», «Sin conexión: se respalda cuando vuelva.», «No se pudo respaldar. Se intenta de nuevo solo.»). Botones: «Conectar otro teléfono», «Ver mi clave de rescate», «Sacar a los otros teléfonos», «Apagar en este teléfono», «Borrar mi copia del servidor».
+- **Conectar otro teléfono:** «En el otro teléfono, abrí Homecoming y tocá «Ya uso Homecoming en otro teléfono» (en la bienvenida) o «Tengo un código o una clave» (en Ajustes). Escribí este código:» + el código + «Vence en 10 minutos y sirve una sola vez. El otro teléfono va a ver y cambiar el mismo plan.»
+- **Tengo un código o una clave:** un campo «Código o clave de rescate» y «Seguir». Si el teléfono ya tiene datos propios: «Los datos de este teléfono se cambian por los del plan guardado. ¿Seguir?» Errores: «Ese código no existe o ya venció. Pedí uno nuevo en el otro teléfono.»; «No encontramos datos con esa clave. Revisala letra por letra.»; «Eso no parece un código ni una clave. El código tiene 10 caracteres y la clave 32.»; «Sin conexión. Probá de nuevo cuando tengas internet.» Al terminar: «Listo: tus datos llegaron.»
+- **Ver mi clave de rescate:** la misma clave. Cambio frente a 6e9 F («se muestra una sola vez»): se puede volver a ver, porque quien tiene este teléfono abierto ya ve todos los datos; verla de nuevo baja el riesgo de perderla.
+- **Sacar a los otros teléfonos** (separación, teléfono perdido): «Se crea una clave nueva y los otros teléfonos dejan de recibir cambios. Lo que ya tienen se queda en esos teléfonos: eso no se puede borrar desde aquí.» Después se muestra la clave nueva y se confirma igual que al activar; la copia vieja se borra del servidor.
+- **Apagar en este teléfono:** «Este teléfono deja de respaldar. La copia del servidor y los otros teléfonos siguen igual.»
+- **Borrar mi copia del servidor:** «Se borra la copia cerrada del servidor y se apaga el respaldo. Los otros teléfonos dejan de sincronizar. Tus datos siguen en este teléfono.»
+- **«Tus datos»** con respaldo encendido dice: «Además del respaldo automático, podés descargar un archivo de respaldo cuando querás.» (hoy dice «Se guardan solo en este celular», que deja de ser cierto).
+- **Borrar todo** (ya existe), con respaldo encendido: «¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. La copia cerrada sigue en el servidor: con tu clave de rescate la recuperás.»
+
+**Límites dichos.**
+- Si alguien pierde todos sus teléfonos y la clave, sus datos se pierden. Nadie puede recuperarlos.
+- «Pareja» en esta versión es **el mismo plan en dos teléfonos**: un salario (pueden poner el de los dos juntos), las mismas deudas. El hogar con dos salarios, lo de cada uno y lo compartido es otra cosa y va con el presupuesto (6e9, sin decidir).
+- El servidor ve: cuándo sincronizás, desde qué conexión (registros de Netlify) y el tamaño del paquete. No ve números ni nombres.
+- Sin límite de intentos en el servidor en esta versión: adivinar un código (50 bits, 10 minutos, una vez) o una clave (160 bits) no es práctico.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
@@ -750,6 +787,10 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.34 (2026-09-28):** 6e9 B (fase 1 de «Tu plata», simplificada por pedido de Wilmer) y 6e9 D (24 hallazgos de la revisión adversarial confirmados, 23 arreglados; el ✓ por período queda para Wilmer). Pruebas: las 14 pasan tres veces seguidas con la máquina cargada (`journey.py` ya no choca con los consejos); idioma 734 = 734; motor sin diferencias; `v734test` nueva.
 
 **v7.35 (2026-09-28):** 6e9 E. Pruebas: las 14 pasan; idioma 732 = 732; motor sin diferencias.
+
+**v7.36 (2026-09-29):** 6e9 G, tarrito nuevo. Pruebas: las 14 pasan; idioma 732 = 732.
+
+**v7.37 (2026-09-29):** 6j, respaldo cifrado y otros teléfonos. Pruebas: las 15 pasan (nueva `synctest.py`, 40 comprobaciones con el servidor local); idioma 779 = 779; motor sin diferencias. Falta probar en iPhone real y en el servidor de Netlify.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
