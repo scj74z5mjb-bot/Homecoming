@@ -1528,6 +1528,8 @@ try{history.replaceState({hc:1,h:0},'');if('scrollRestoration' in history)histor
 let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;} /* v7.29 · durante el recorrido los avisos esperan (6e8 B) */const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}
 /* v7.25 · montos: «60.000» y «1.450.000» son miles; «36,48» o «36.48» son decimales */
 const num=id=>{let v=String($(id).value).trim().replace(/[\s₡$€£]/g,'');if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return Math.max(0,Number(v.replace(/[^\d.]/g,''))||0);};
+/* v7.43 · ¿la persona cambió este campo desde que se abrió la hoja? (input: contra su valor inicial; select: contra la opción marcada; botones .seg: contra data-o) */
+function edited(id){const e=$(id);if(!e)return false;if(e.classList.contains('seg')){const on=e.querySelector('.on');return !!on&&on.dataset.v!==e.dataset.o;}if(e.tagName==='SELECT'){const o=[...e.options].find(x=>x.defaultSelected)||e.options[0];return !!o&&e.value!==o.value;}return e.value!==e.defaultValue;}
 function field(id,label,val,extra=''){return `<div><label for="${id}">${label}</label><input id="${id}" inputmode="decimal" value="${val??''}" ${extra}></div>`;}
 
 function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localISO();
@@ -1790,14 +1792,17 @@ function slotRoll(el,target){if(!el)return;const s=hrs(target);if(matchMedia('(p
 function shDebt(id,fo){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'card',balance:'',apr:'',min:'',due:1,ins:0};const ty=debtType(d);
   openSheet(`<h3>${d.id?t('sh_debt_h'):t('sh_debt_new')}</h3>
   <div><label for="dName">${t('f_name')}</label><input id="dName" value="${esc(d.name)}" placeholder="${t('name_ph')}"></div>
-  <div><label>${t('f_type')}</label><div class="seg" id="dType"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
+  <div><label>${t('f_type')}</label><div class="seg" id="dType" data-o="${ty}"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
   <div class="two">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
   <div class="two">${field('dMin',t('f_min'),d.min)}${field('dDue',t('f_due'),d.due,'inputmode="numeric"')}</div>
   <div id="dInsWrap" style="display:${ty==='loan'?'':'none'}">${field('dIns',t('f_insm'),d.ins||0)}</div>
   <div class="btnrow"><button class="btn wide" data-action="debt-save" data-id="${d.id}">${t('save')}</button></div>
   ${d.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="debt-remove" data-id="${d.id}">${t('remove')}</button></div>`:''}`,null,fo?'#'+fo:null);}
 function debtSave(id){const name=$('dName').value.trim()||t('sh_debt_new'),balance=num('dBal'),apr=num('dApr'),min=num('dMin'),due=Math.min(31,Math.max(1,Math.round(num('dDue'))||1)),type=(document.querySelector('#dType .on')||{dataset:{v:'loan'}}).dataset.v,ins=type==='loan'?Math.min(min,num('dIns')):0;
-  if(id){const o=S.debts.find(x=>x.id===id);Object.assign(o,{name,type,balance,apr,min,due,ins,aprUnknown:!!o.aprUnknown&&apr===o.apr});}else S.debts.push({id:uid(),name,type,balance,apr,min,due,ins});
+  if(id){const o=S.debts.find(x=>x.id===id); /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
+    if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(edited('dBal'))o.balance=balance;if(edited('dApr')){o.aprUnknown=!!o.aprUnknown&&apr===o.apr;o.apr=apr;}if(edited('dMin'))o.min=min;if(edited('dDue'))o.due=due;
+    o.ins=debtType(o)==='loan'?Math.min(o.min,edited('dIns')?num('dIns'):(o.ins||0)):0;}
+  else S.debts.push({id:uid(),name,type,balance,apr,min,due,ins});
   if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);}
 async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});S.debts=S.debts.filter(x=>x.id!==id);save();closeSheet(true);render(true);}
 
@@ -1846,7 +1851,7 @@ function shYearlyView(id){const y=S.yearly.find(x=>x.id===id);if(!y)return;const
 function shYearly(id){const y=S.yearly.find(x=>x.id===id)||{id:'',name:'',amount:'',month:12};
   openSheet(`<h3>${t('sh_yearly_h')}</h3><div><label for="yName">${t('f_name')}</label><input id="yName" value="${esc(y.name)}"></div>
   <div class="two">${field('yAmt',t('f_amount'),y.amount)}<div><label for="yMon">${t('f_month')}</label><select id="yMon">${t('month_names').split(',').map((m,i)=>`<option value="${i+1}" ${i+1===y.month?'selected':''}>${m}</option>`).join('')}</select></div></div>
-  <div><label>${t('yv_repeat')}</label><div class="seg" id="yRep"><button class="${y.once?'':'on'}" data-action="yrep" data-v="0">${t('yv_yearly')}</button><button class="${y.once?'on':''}" data-action="yrep" data-v="1">${t('yv_once')}</button></div></div>
+  <div><label>${t('yv_repeat')}</label><div class="seg" id="yRep" data-o="${y.once?1:0}"><button class="${y.once?'':'on'}" data-action="yrep" data-v="0">${t('yv_yearly')}</button><button class="${y.once?'on':''}" data-action="yrep" data-v="1">${t('yv_once')}</button></div></div>
   <div class="btnrow"><button class="btn wide" data-action="yearly-save" data-id="${y.id}">${t('save')}</button></div>${y.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="yearly-remove" data-id="${y.id}">${t('remove')}</button></div>`:''}`);}
 
 /* v7.24 · hoja corta de gastos básicos (antes abría Ajustes completo) */
@@ -2020,7 +2025,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'theme-set':S.theme=b.dataset.t;save();applyTheme();shSettings();render(true);break;
     case 'settings':shSettings(b.dataset.f);break;
     case 'lang':S.lang=b.dataset.l;save();shSettings();render(true);break;
-    case 'settings-save':S.name=(($('sName')||{}).value||'').trim().slice(0,30);{const v=num('sSal');if(v>0)S.salary=v;}S.hours=num('sHrs')||173;S.essentials=num('sEss');S.payday=Math.min(31,Math.max(1,num('sPay')||1));S.fund.monthly=num('sFund');save();closeSheet();render(true);break;
+    case 'settings-save':S.name=(($('sName')||{}).value||'').trim().slice(0,30);if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}if(edited('sHrs'))S.hours=num('sHrs')||173;if(edited('sEss'))S.essentials=num('sEss');if(edited('sPay'))S.payday=Math.min(31,Math.max(1,num('sPay')||1));if(edited('sFund'))S.fund.monthly=num('sFund'); /* v7.43 · solo lo que cambiaste (syn-06) */save();closeSheet();render(true);break;
     case 'reset':ask(t(SY?'reset_confirm_sync':'reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);}catch(e){}SY=null;SYK=null;syncSave();clearTimeout(syncT);S=sample();S.lang=l;S.onboarded=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet(true);render();}});break;
     case 'confirm-yes':answer(true);break;
     case 'confirm-no':answer(false);break;
@@ -2058,7 +2063,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'yearly':shYearly(id);break;
     case 'yearly-view':shYearlyView(id);break;
     case 'yearly-paid':case 'yearly-unpaid':{const y=S.yearly.find(x=>x.id===id);if(!y)break;if(b.dataset.action==='yearly-paid'){y.paid=localISO();toast(t('yv_paid_toast',{name:y.name}));}else delete y.paid;save();shYearlyView(id);render(true);break;}
-    case 'yearly-save':{const name=$('yName').value.trim()||t('sh_yearly_h'),amount=num('yAmt'),month=+$('yMon').value,once=!!document.querySelector('#yRep button.on[data-v="1"]');if(id)Object.assign(S.yearly.find(x=>x.id===id),{name,amount,month,once});else S.yearly.push({id:uid(),name,amount,month,once});save();closeSheet();render(true);break;}
+    case 'yearly-save':{const name=$('yName').value.trim()||t('sh_yearly_h'),amount=num('yAmt'),month=+$('yMon').value,once=!!document.querySelector('#yRep button.on[data-v="1"]');if(id){const o=S.yearly.find(x=>x.id===id);if(edited('yName'))o.name=name;if(edited('yAmt'))o.amount=amount;if(edited('yMon'))o.month=month;if(edited('yRep'))o.once=once;} /* v7.43 · solo lo que cambiaste (syn-06) */else S.yearly.push({id:uid(),name,amount,month,once});save();closeSheet();render(true);break;}
     case 'yearly-remove':S.yearly=S.yearly.filter(x=>x.id!==id);save();closeSheet(true);render(true);break;
   }});
 document.addEventListener('change',e=>{if(e.target.id==='agui'){S.aguinaldo=num('agui');save();render(true);}if(e.target.id==='restoreFile'&&e.target.files[0]){restoreFromFile(e.target.files[0]);e.target.value='';}});
