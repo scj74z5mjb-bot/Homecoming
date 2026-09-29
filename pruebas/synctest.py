@@ -86,10 +86,10 @@ async def main():
     R['merge_screen_updated']=await A.evaluate("!!document.querySelector('#view')&&S.yearly.some(y=>y.id==='yb')")
     # la fusión por sí sola (casos borde)
     R['merge_rules']=await A.evaluate("""(()=>{const b={debts:[{id:'x',balance:100,name:'a'}]};
-      const edit_vs_delete=merge3(b,{debts:[]},{debts:[{id:'x',balance:100,name:'b'}]});
+      const edit_vs_delete=merge3(b,{debts:[]},{debts:[{id:'x',balance:100,name:'b'}]}); /* v7.42 · un lado borra y el otro cambia: gana el borrado (spec 6j, syn-09) */
       const both_same=merge3(b,{debts:[{id:'x',balance:90,name:'a'}]},{debts:[{id:'x',balance:90,name:'a'}]});
       const never_negative=merge3(b,{debts:[{id:'x',balance:10,name:'a'}]},{debts:[{id:'x',balance:0,name:'a'}]});
-      return edit_vs_delete.debts.length===1&&edit_vs_delete.debts[0].name==='b'&&both_same.debts[0].balance===90&&never_negative.debts[0].balance===0;})()""")
+      return edit_vs_delete.debts.length===0&&both_same.debts[0].balance===90&&never_negative.debts[0].balance===0;})()""")
 
     # 4) la clave de rescate en un teléfono nuevo (con minúsculas y espacios), y una clave que no existe
     cc,C=await tel()

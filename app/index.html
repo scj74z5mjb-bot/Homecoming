@@ -1906,11 +1906,11 @@ async function pairKey(code){const pid=hex(new Uint8Array(await crypto.subtle.di
 async function syncReq(m,path,body,tok){const r=await fetch(API+path,{method:m,cache:'no-store',headers:Object.assign({'content-type':'application/json'},tok?{authorization:'Bearer '+tok}:{}),body:body?SJ(body):undefined});let d=null;try{d=await r.json();}catch(e){}return{s:r.status,d};}
 function shared(){const o={};SH_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=JSON.parse(SJ(S[k]));});return o;}
 function applyShared(o){SH_KEYS.forEach(k=>{if(o[k]!==undefined)S[k]=o[k];else delete S[k];});delete S.demo;delete S.demoSig;} /* v7.42 · lo que el plan compartido no trae (logros, consejos cerrados) tampoco se queda en este teléfono (syn-07) */
-/* fusión de tres vías: b = última versión común, l = este teléfono, r = el servidor */
+/* fusión de tres vías: b = última versión común, l = este teléfono, r = el servidor. En listas con id, lo borrado de un lado gana (v7.43) */
 function mergeList(b,l,r){const B=new Map(b.map(x=>[x.id,x])),L=new Map(l.map(x=>[x.id,x])),R=new Map(r.map(x=>[x.id,x])),out=[];
   for(const id of [...r.map(x=>x.id),...l.map(x=>x.id).filter(i=>!R.has(i))]){const x=B.get(id),y=L.get(id),z=R.get(id);
-    if(y===undefined){if(x!==undefined&&SJ(z)===SJ(x))continue;out.push(z);}
-    else if(z===undefined){if(x!==undefined&&SJ(y)===SJ(x))continue;out.push(y);}
+    if(y===undefined){if(x!==undefined)continue;out.push(z);} /* v7.43 · si estaba en la versión común y un lado lo borró, gana el borrado aunque el otro lo haya cambiado: antes una deuda pagada y borrada volvía con el saldo viejo, y un pago deshecho revivía (syn-09) */
+    else if(z===undefined){if(x!==undefined)continue;out.push(y);}
     else out.push(x===undefined?y:merge3(x,y,z));}
   return out;}
 function merge3(b,l,r,k){if(SJ(l)===SJ(r))return l;if(SJ(l)===SJ(b))return r;if(SJ(r)===SJ(b))return l;
