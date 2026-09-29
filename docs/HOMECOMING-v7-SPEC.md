@@ -881,6 +881,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 
 **v7.46 (2026-09-29):** 6j, arreglos de la verificación de v7.45: tipo de deuda revisado y escapado, ids con nombres internos, el teléfono no revisa su propia copia común, fechas viejas a mano, moneda o camino futuros.
 
+**v7.47 (2026-09-29):** Wilmer (captura de iPhone): en «Hasta que te paguen» los botones «Cambiar» no quedaban en columna, porque cada uno iba pegado a su monto y los montos miden distinto. Ahora los montos tienen el mismo ancho, alineados a la derecha, y los botones quedan uno debajo del otro. Revisión de todos los botones de la app en 320, 360 y 390 px, de día y de noche.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
