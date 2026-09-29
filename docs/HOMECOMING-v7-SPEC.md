@@ -691,6 +691,8 @@ Wilmer: «sí a la opción B y construyamos inmediato». Es PRO (6e9 C), pero en
   - Restaurar un archivo con un idioma que no existe (`lang: 'xx'`) tumbaba la app y quedaba tumbada al recargar.
   - Un monto de 309 dígitos o más se guardaba como infinito; ahora cuenta como 0, como cualquier monto que no se puede leer.
   - **Qué hace ahora:** lo que llega del otro teléfono se revisa (ids, fechas, montos, moneda, camino, listas). Si no cumple, no se aplica nada: el estado dice «No se pudo respaldar. Se intenta de nuevo solo.», al conectar sale el error del código o de la clave, y al restaurar «Ese archivo no es un respaldo de Homecoming.». Campos que no conoce y campos opcionales que faltan se aceptan, para no romper versiones viejas ni futuras. Un monto vacío (`null`) se acepta.
+  - **Verificación adversarial de v7.45 (21 agentes, 9 hallazgos, ninguno refutado; `docs/investigacion/2026-09-29/v745-verificacion.md`):** no rechaza nada real (5.189 estados de 68 versiones, 693 respaldos, fuzz de red igual a v7.44). Arreglos sin decisión de v7.46: (T2) el tipo de deuda también se revisa y se escapa: todavía podía ejecutar código en la hoja de la deuda; (T1) un id con nombre interno de JavaScript (`constructor`, `toString`) dejaba Hoy, Deudas y Tu plata en blanco: se rechaza y el reparto del mes ya no se confunde; (B1) el teléfono ya no revisa su propia copia común, solo lo que llega nuevo (antes un dato viejo propio trababa el respaldo para siempre); (R2) fechas viejas escritas a mano («29/09/2026», de v7.16–v7.25 en navegadores sin selector de fecha) se aceptan; (R1) una moneda o un camino nuevos de una versión futura se aceptan si son texto corto y seguro.
+  - **Quedan para decidir:** rangos de números (mes 1–12, día 1–31) y un tope de tamaño del plan; y el texto propio.
   - **Propuesta para Wilmer:** un texto propio para ese caso, por ejemplo «Lo que llegó del otro teléfono está dañado. No lo usamos.», y la CSP `connect-src 'self'`.
   - Dos fallas que ya estaban en v7.41, sin arreglar todavía: si se pierde la respuesta del PUT que crea la bóveda y después anotás un pago, el pago se pierde (familia de syn-02); y si el mismo pago se deshace en los dos teléfonos antes de sincronizar, la cuenta no cuadra. Van con el paquete 3 (subida que se puede repetir).
 - **Aclaración pendiente:** los próximos pasos cerrados (`dismissed`) hoy se comparten entre teléfonos; «Qué se comparte» no los nombra. Decide Wilmer si se comparten o si son de cada teléfono, como los consejos vistos.
@@ -876,6 +878,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.44 (2026-09-29):** 6j, regla 6 ante datos de otro teléfono o de un archivo: `esc()` en 34 lugares y la clave de un código se revisa (cri-03). Prueba nueva `seguridadtest.py`.
 
 **v7.45 (2026-09-29):** 6j, validar lo que llega de otro teléfono o de un archivo (esquema de 60 versiones), `__proto__` ignorado al fusionar, restaurar un idioma raro ya no tumba la app, montos infinitos cuentan como 0.
+
+**v7.46 (2026-09-29):** 6j, arreglos de la verificación de v7.45: tipo de deuda revisado y escapado, ids con nombres internos, el teléfono no revisa su propia copia común, fechas viejas a mano, moneda o camino futuros.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
