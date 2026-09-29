@@ -58,6 +58,8 @@ python v729test.py       # volver a donde estabas, hoja de deuda y de gasto del 
 python v734test.py       # Tu plata: lo que te queda y por semana cuadran con Hoy y el recibo, el orden cuando te pagan con ✓ de lo anotado, lo básico, quincena, calendario, consejos (usa assert, reloj fijo)
 python synctest.py       # respaldo cifrado: servidor, activar con clave de rescate, conectar con código, cambios a la vez en dos teléfonos, sin internet, sacar teléfonos, borrar (usa assert; levanta servidor/local.mjs con node)
 python v740test.py       # la casa de la bienvenida se mueve: piezas de día y de noche, reducir movimiento, 320/360 px, y fondo más piezas igual a la casa aprobada (usa assert)
+python presupuestocheck.py # borrador del presupuesto (app/presupuesto.html): matemática contra un modelo escrito desde el spec 6k, 512 escenarios; lo que espera decisión de Wilmer (D2, D7, D9) se lista aparte (usa assert)
+python presupuestotest.py  # borrador del presupuesto: montos con decimales, primer toque, un porcentaje, «Empezar con mis números», 320 px, etiquetas, CSV (usa assert)
 ```
 Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
 Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
