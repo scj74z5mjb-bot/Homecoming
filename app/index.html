@@ -1462,7 +1462,7 @@ function ask(msg,ok,danger){if(tourI>=0)endTour();if(confirmResolve){confirmReso
 function answer(v){const r=confirmResolve;confirmResolve=null;$('confirm').classList.remove('open');if(!$('sheet').classList.contains('open'))$('shade').classList.remove('open');navSync();if(r)r(!!v);}
 function downloadFile(name,text,type,okMsg){try{const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);toast(okMsg||t('backup_done'));}catch(e){toast(t('backup_fail'));}}
 function csv(){const rows=[[t('f_date'),t('sh_debt_h'),t('f_total'),t('f_interest'),t('f_ins'),'Capital',t('hrs',{n:''}).trim()]];S.payments.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const d=S.debts.find(x=>x.id===p.debt);rows.push([p.date,d?d.name:(p.name||''),p.total,p.interest,p.ins,principalOf(p),(principalOf(p)/hourly()).toFixed(1)]);});return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
-function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.debts)||!Array.isArray(d.payments))throw 0;ask(t('restore_confirm'),t('restore')).then(y=>{if(!y)return;S=Object.assign(sample(),d);save();applyTheme();closeSheet(true);render();toast(t('restore_done'));});}catch(e){toast(t('restore_bad'));}};r.readAsText(file);}
+function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.debts)||!Array.isArray(d.payments)||!okFile(d))throw 0; /* v7.45 · un archivo raro (idioma que no existe, fechas o montos rotos) ya no tumba la app */ask(t('restore_confirm'),t('restore')).then(y=>{if(!y)return;S=Object.assign(sample(),d);save();applyTheme();closeSheet(true);render();toast(t('restore_done'));});}catch(e){toast(t('restore_bad'));}};r.readAsText(file);}
 /* v7.29 · recorrido nuevo (6e8 B/C): 4 tarjetas en Hoy una sola vez, y 2 consejos la primera vez que se abre cada otra pestaña.
    Una ventana oscurece todo menos lo que dice el texto; la tarjeta va del lado contrario y nunca tapa las pestañas. Nunca pide tocar algo que cambie datos. */
 const TIPS={
@@ -1527,7 +1527,7 @@ try{history.replaceState({hc:1,h:0},'');if('scrollRestoration' in history)histor
   sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);})();
 let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;} /* v7.29 · durante el recorrido los avisos esperan (6e8 B) */const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}
 /* v7.25 · montos: «60.000» y «1.450.000» son miles; «36,48» o «36.48» son decimales */
-const num=id=>{let v=String($(id).value).trim().replace(/[\s₡$€£]/g,'');if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return Math.max(0,Number(v.replace(/[^\d.]/g,''))||0);};
+const num=id=>{let v=String($(id).value).trim().replace(/[\s₡$€£]/g,'');if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');const x=Number(v.replace(/[^\d.]/g,''));return isFinite(x)?Math.max(0,x):0;}; /* v7.45 · 309 dígitos o más daban infinito */
 /* v7.43 · ¿la persona cambió este campo desde que se abrió la hoja? (input: contra su valor inicial; select: contra la opción marcada; botones .seg: contra data-o) */
 function edited(id){const e=$(id);if(!e)return false;if(e.classList.contains('seg')){const on=e.querySelector('.on');return !!on&&on.dataset.v!==e.dataset.o;}if(e.tagName==='SELECT'){const o=[...e.options].find(x=>x.defaultSelected)||e.options[0];return !!o&&e.value!==o.value;}return e.value!==e.defaultValue;}
 function field(id,label,val,extra=''){return `<div><label for="${id}">${label}</label><input id="${id}" inputmode="decimal" value="${esc(val??'')}" ${extra}></div>`;}
@@ -1904,6 +1904,17 @@ async function unseal(key,p,aad){const b=await crypto.subtle.decrypt({name:'AES-
 async function pairKey(code){const pid=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',TE.encode('hc-pair:'+code)))).slice(0,32),k=await crypto.subtle.importKey('raw',TE.encode(code),'PBKDF2',false,['deriveKey']);
   return{pid,key:await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:TE.encode('hc-pair:'+pid),iterations:600000},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};}
 async function syncReq(m,path,body,tok){const r=await fetch(API+path,{method:m,cache:'no-store',headers:Object.assign({'content-type':'application/json'},tok?{authorization:'Bearer '+tok}:{}),body:body?SJ(body):undefined});let d=null;try{d=await r.json();}catch(e){}return{s:r.status,d};}
+/* v7.45 · lo que llega de otro teléfono o de un archivo se revisa antes de usarlo (spec 6j, cri-03 parte 2). Esquema sacado de las 60 versiones
+   de git y probado con 3.994 estados reales. Lo obligatorio es lo que, si falta, tumba la app; lo opcional se revisa solo si viene; lo desconocido se acepta. */
+function okShared(o){const I=/^[\w-]{1,40}$/,D=/^(\d{4,6}-\d\d-\d\d)?$/,ob=x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&!Object.prototype.hasOwnProperty.call(x,'__proto__'),n=x=>x==null||typeof x==='number'&&isFinite(x),
+  s=x=>x===undefined||typeof x==='string',id=x=>typeof x==='string'&&I.test(x),dt=x=>typeof x==='string'&&D.test(x),ns=(e,ks)=>ks.every(k=>n(e[k])),L=(x,f)=>Array.isArray(x)&&x.every(e=>ob(e)&&id(e.id)&&f(e));
+  return ob(o)&&['salary','hours','essentials','payday','budget','aguinaldo'].every(k=>n(o[k]))&&(o.cur===undefined||['₡','$','€','£','MX$'].includes(o.cur))&&(o.method===undefined||o.method==='snowball'||o.method==='avalanche')
+    &&L(o.debts,d=>s(d.name)&&s(d.type)&&ns(d,['balance','apr','min','due','ins']))
+    &&L(o.payments,p=>(p.debt===undefined||id(p.debt))&&dt(p.date)&&ns(p,['total','interest','ins'])&&s(p.name)&&(p.gave===undefined||Array.isArray(p.gave)&&p.gave.every(id)))
+    &&L(o.yearly,y=>s(y.name)&&ns(y,['amount','month'])&&(y.paid===undefined||dt(y.paid)))
+    &&ob(o.fund)&&ns(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)))
+    &&(o.earned===undefined||Array.isArray(o.earned)&&o.earned.every(id))&&(o.dismissed===undefined||ob(o.dismissed));}
+function okFile(d){return !!d&&typeof d==='object'&&!Array.isArray(d)&&!Object.prototype.hasOwnProperty.call(d,'__proto__')&&(d.lang===undefined||d.lang==='es'||d.lang==='en')&&okShared(Object.assign(sample(),d));}
 function shared(){const o={};SH_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=JSON.parse(SJ(S[k]));});return o;}
 function applyShared(o){SH_KEYS.forEach(k=>{if(o[k]!==undefined)S[k]=o[k];else delete S[k];});delete S.demo;delete S.demoSig;} /* v7.42 · lo que el plan compartido no trae (logros, consejos cerrados) tampoco se queda en este teléfono (syn-07) */
 /* fusión de tres vías: b = última versión común, l = este teléfono, r = el servidor. En listas con id, lo borrado de un lado gana (v7.43) */
@@ -1916,7 +1927,7 @@ function mergeList(b,l,r){const B=new Map(b.map(x=>[x.id,x])),L=new Map(l.map(x=
 function merge3(b,l,r,k){if(SJ(l)===SJ(r))return l;if(SJ(l)===SJ(b))return r;if(SJ(r)===SJ(b))return l;
   if(k==='balance'&&[b,l,r].every(x=>typeof x==='number'))return cents(Math.max(0,l+r-b));
   if(Array.isArray(l)&&Array.isArray(r)){if(l.concat(r).every(o=>o&&typeof o==='object'&&o.id))return mergeList(Array.isArray(b)?b:[],l,r);const bs=new Set(Array.isArray(b)?b:[]);return[...new Set([...r,...l])].filter(x=>(l.includes(x)&&r.includes(x))||!bs.has(x));} /* v7.42 · lo que un teléfono quitó (un logro deshecho) no vuelve (syn-08) */
-  if(l&&r&&typeof l==='object'&&typeof r==='object'){const o={},bb=b&&typeof b==='object'?b:{};for(const kk of new Set([...Object.keys(r),...Object.keys(l)])){const v=merge3(bb[kk],l[kk],r[kk],kk);if(v!==undefined)o[kk]=v;}return o;}
+  if(l&&r&&typeof l==='object'&&typeof r==='object'){const o={},bb=b&&typeof b==='object'?b:{};for(const kk of new Set([...Object.keys(r),...Object.keys(l)])){if(kk==='__proto__')continue; /* v7.45 · cambiaba el prototipo del plan fusionado */const v=merge3(bb[kk],l[kk],r[kk],kk);if(v!==undefined)o[kk]=v;}return o;}
   return l;}
 function syncSoon(ms){if(!SY)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms||2000);}
 function syncGone(){SY=null;SYK=null;syncSave();toast(t('sy_gone'));syncShow();}
@@ -1927,7 +1938,7 @@ async function syncNow(){if(!SY||!/^https?:/.test(API))return;if(syncBusy){syncA
       if(no(g)&&sy.ver!=null){g=await syncReq('GET','/v/'+K.vid,null,K.tok);if(SY!==sy)return;if(no(g)){syncGone();return;}}
       if(no(g)){const p=await syncReq('PUT','/v/'+K.vid,Object.assign({base:null},await seal(K.key,L,aad)),K.tok);if(SY!==sy)return;if(p.s===409)continue;if(p.s!==200)throw 0;sy.ver=p.d.ver;sy.base=SJ(L);break;}
       if(g.s!==200)throw 0;
-      const rv=g.d.ver,R=rv===sy.ver&&base?base:await unseal(K.key,g.d,aad),M=rv===sy.ver?L:base?merge3(base,L,R):R;if(SY!==sy)return;
+      const rv=g.d.ver,R=rv===sy.ver&&base?base:await unseal(K.key,g.d,aad);if(SY!==sy)return;if(!okShared(R))throw 0; /* v7.45 · datos dañados o de un atacante no se aplican (spec 6j) */const M=rv===sy.ver?L:base?merge3(base,L,R):R;
       if(SJ(shared())!==SJ(L))continue; /* cambiaste algo mientras llegaba la respuesta: se empieza otra vez con lo tuyo */
       const ch=SJ(M)!==SJ(L);if(ch){applyShared(M);save(true);}
       sy.ver=rv;sy.base=SJ(R);syncSave();if(ch&&!wiz)render(true); /* v7.43 · con Armá tu plan abierto no se re-dibuja: se borraba lo que estabas escribiendo; lo que llegó se junta al terminar (syn-13) */ /* v7.42 · lo del servidor ya quedó aplicado: esa es la última versión común aunque el PUT no llegue; si no, se contaba dos veces (syn-01) */
@@ -1960,7 +1971,7 @@ async function syncPair(){try{const K=await syncKeys(SY.r),code=[...rnd(10)].map
 async function syncJoin(){const v=normKey(($('syIn')||{}).value),bad=!/^[0-9A-HJKMNP-TV-Z]*$/.test(v);syErr('');if(bad||(v.length!==10&&v.length!==32)){syErr('sy_err_fmt');return;}
   let r=v;try{if(v.length===10){const P=await pairKey(v),g=await syncReq('GET','/p/'+P.pid);if(g.s!==200){syErr('sy_err_code');return;}r=String((await unseal(P.key,g.d,P.pid)).r);if(!/^[0-9A-HJKMNP-TV-Z]{32}$/.test(r)){syErr('sy_err_code');return;}}
     const K=await syncKeys(r),g=await syncReq('GET','/v/'+K.vid,null,K.tok);if(g.s!==200){syErr(g.s===404||g.s===401?'sy_err_key':'sy_err_net');return;}
-    const R=await unseal(K.key,g.d,K.vid),own=!onb()&&!S.demo&&(S.debts.length||S.payments.length);
+    const R=await unseal(K.key,g.d,K.vid);if(!okShared(R)){syErr(v.length===32?'sy_err_key':'sy_err_code');return;} /* v7.45 · spec 6j */const own=!onb()&&!S.demo&&(S.debts.length||S.payments.length);
     if(own&&!(await ask(t('sy_join_replace'),t('sy_go'))))return;
     applyShared(R);S.onboarded=true;SY={r,ver:g.d.ver,base:SJ(R),at:Date.now()};syncMsg='';syncSave();save(true);try{localStorage.removeItem(KEY+'.wiz');}catch(e){}wiz=null;
     tab='today';closeSheet(true);applyTheme();render();toast(t('sy_joined'));}
