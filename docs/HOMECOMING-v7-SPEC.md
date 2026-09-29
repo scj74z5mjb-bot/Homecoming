@@ -883,6 +883,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 
 **v7.47 (2026-09-29):** Wilmer (captura de iPhone): en «Hasta que te paguen» los botones «Cambiar» no quedaban en columna, porque cada uno iba pegado a su monto y los montos miden distinto. Ahora los montos tienen el mismo ancho, alineados a la derecha, y los botones quedan uno debajo del otro. Revisión de todos los botones de la app en 320, 360 y 390 px, de día y de noche.
 
+**v7.48 (2026-09-29):** Wilmer aprobó («si dale»): en Deudas, los dos botones de «Orden de ataque» llenan el ancho; si no caben lado a lado (320 px), quedan uno debajo del otro del mismo ancho, con el texto centrado.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
