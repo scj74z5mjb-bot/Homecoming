@@ -556,6 +556,20 @@ Cuatro revisores (matemática, textos, navegación, pantallas) y un escéptico p
 
 Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía una lista «PRO»; lo que había era «después de la beta» (§7 y CLAUDE.md). Regla propuesta antes de cualquier cobro: **«Lo gratis alcanza para salir de la deuda. PRO nunca toca la matemática, el plan, los recordatorios, el respaldo ni los logros, y nada de lo que se paga da stickers ni logros. Si algo de PRO hace falta para salir de la deuda, pasa a lo gratis.»**
 
+**Regla reescrita (Wilmer, 2026-09-29: «Hay que hacerlo, reescribamos»):** «Lo gratis alcanza para salir de la deuda. PRO nunca toca la matemática, el plan, los recordatorios ni los logros, y nada de lo que se paga da stickers ni logros. El respaldo a mano (el archivo) sigue gratis y la app recuerda hacerlo. El respaldo automático, varios teléfonos y la pareja son PRO, porque necesitan un servidor que cuesta. Si algo de PRO hace falta para salir de la deuda, pasa a lo gratis.» Tensión dicha: perder el teléfono es el riesgo más grande de la app; por eso el respaldo a mano gratis tiene que mejorar (recordatorio, `navigator.storage.persist()`), no quedarse igual.
+
+### F. Decisiones de Wilmer del 2026-09-29 (sobre `docs/investigacion/2026-09-29/`)
+
+1. **Cifrado de punta a punta, con recuperación** (Wilmer: «siempre y cuando podamos recuperar los datos del usuario»). Propuesta, pendiente de aprobación:
+   - La llave vive en el teléfono; el servidor guarda paquetes que no puede abrir. El día a día no pide ninguna clave.
+   - Tres formas de recuperar, sin que Homecoming tenga la llave: (a) otro teléfono tuyo o el de tu pareja, que ya tiene la llave y la pasa al teléfono nuevo; (b) una clave de rescate que se muestra una sola vez, para anotar o imprimir; (c) Face ID (passkey), solo si funciona en el iPhone con la app instalada.
+   - Los datos se pierden solo si la persona pierde todo a la vez: su teléfono, la clave de rescate y el teléfono de la pareja. Esto se dice claro y antes, al activar el respaldo. Soporte tiene la respuesta escrita.
+   - Descartado por ahora: que Homecoming guarde una copia de la llave (custodia). Recupera siempre, pero Homecoming podría leer los datos, un robo al servidor o una orden judicial los expondría, y la promesa de privacidad cambia. Se puede volver a discutir con abogado.
+2. **Respaldo automático en PRO:** regla reescrita arriba (C).
+3. **Leer fotos y comprobantes en la nube:** no se construye ni se anuncia por ahora; se define después. Límite legal: si algún día una foto sale del teléfono, la persona lo acepta antes, en una línea clara (Ley 8968, consentimiento informado). No decir mucho no puede ser no decirlo.
+4. **Prueba con 5 parejas:** sí, pero con todo bien configurado, nada a medias. La prueba empieza solo cuando están construidos y probados: respaldo cifrado, invitación de la pareja, los dos teléfonos anotando, clave de rescate, recuperar en un teléfono nuevo y quitar a alguien del plan (separación). Antes, en la encuesta de la beta, una pregunta: «¿Llevan la plata en pareja?».
+5. **Pendiente de respuesta:** abogado para la Ley 8968 (PRODHAB) y consulta a la SUGEF o al CONASSIF antes de cobrar.
+
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
 - «Tus próximos pasos» es una lista de cosas por hacer, no un resumen. Cada paso tiene una condición para aparecer y otra para irse, medidas con datos que la app ya guarda. Se muestran máximo 3, en este orden: 1) Tu pago no cubre los intereses (pago ≤ intereses del mes); 2) Armá tu plan (no hay deudas, o solo existe la deuda única del onboarding, o el plan no se armó); 3) Pagos de este mes (hay pendientes; vuelve cada mes); 4) Tus gastos básicos (en 0); 5) Empezá tu ahorro de emergencia (saldo y aporte en 0); 6) Revisá una tasa (alguna deuda usa la tasa máxima porque el usuario marcó «No la sé»); 7) Gastos que vienen una vez al año (ninguno anotado; se puede cerrar con «No tengo»); 8) Tu aguinaldo (del 1 de noviembre al 20 de diciembre, sin monto).
