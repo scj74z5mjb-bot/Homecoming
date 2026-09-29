@@ -8,6 +8,7 @@ from playwright.async_api import async_playwright
 HOY='2026-09-28T10:00:00-06:00'
 ST="(()=>({tab,sheet:sheetOpen(),stack:SH.length,cur:SHCUR&&SHCUR.k,h:NAV.h,body:document.getElementById('sheetBody').innerText.slice(0,80)}))()"
 
+JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);await jarLoad();jarPaint();const c=h.querySelector('.jar-r canvas');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],b=d[i+2];if(r+g+b<200)dark++;else if(r>235&&g>228&&b>215)cream++;else if(r>225&&g>150&&g<200&&b<150)apr++;}return {p:!!c.dataset.p,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid')}})"""  # v7.36: cuenta píxeles del tarrito pintado
 async def main():
   R={}
   async with async_playwright() as p:
@@ -78,8 +79,8 @@ async def main():
     await pg.evaluate("endTour();tab='debts';render();shTotal()"); await w(pg)
     R['ring_say_left']=await pg.evaluate("getComputedStyle(document.querySelector('.ring-say')).textAlign")in('start','left')
     await pg.evaluate("closeSheet(true);tab='progress';render()"); await w(pg,600)
-    face=await pg.evaluate("(()=>{const h=document.getElementById('jarHero');h.querySelector('svg').outerHTML=jarSVG(1);const m=h.querySelector('.jar-mouth path');return m?[getComputedStyle(m).stroke,getComputedStyle(m).strokeWidth]:null})()")
-    R['jar_mouth_halo']=face is not None and face[1]=='16px'
+    fills=[(await pg.evaluate(JARM+f"({f})"))['apr'] for f in (0,.25,.5,.75,1)]  # v7.36: se llena moneda por moneda, sin retroceder
+    R['jar_fills_up']=all(a<b for a,b in zip(fills,fills[1:]))
     es=await pg.evaluate("[I18N.es.wz_rec_aval,I18N.es.wz_rec_snow,I18N.es.wz5_first].join(' | ')")
     R['rec_says_pagar']='Te sugiero pagar primero la más cara' in es and 'sugiero pagar primero la más pequeña' in es and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
     R['errors_visual']=errs; await ctx.close()

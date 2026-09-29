@@ -8,6 +8,7 @@ from playwright.async_api import async_playwright
 HOY='2026-09-28T10:00:00-06:00'
 ST="(()=>({tab,sheet:sheetOpen(),ask:askOpen(),wiz:wiz?wiz.step:null,onb:onb()?onbStep:null,tour:tourI,h:NAV.h,state:history.state&&history.state.h}))()"
 
+JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);await jarLoad();jarPaint();const c=h.querySelector('.jar-r canvas');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],b=d[i+2];if(r+g+b<200)dark++;else if(r>235&&g>228&&b>215)cream++;else if(r>225&&g>150&&g<200&&b<150)apr++;}return {p:!!c.dataset.p,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid')}})"""  # v7.36: cuenta píxeles del tarrito pintado
 async def main():
   R={}
   async with async_playwright() as p:
@@ -76,19 +77,17 @@ async def main():
     # 4) tarrito lleno de noche: dentro de las monedas la tinta es oscura; la tapa se puede animar
     ctx,pg,errs=await nueva(tema='dark')
     await estado(pg,"S.theme='dark'",'progress'); await pg.evaluate("applyTheme()")
-    info=await pg.evaluate("""(()=>{const h=document.getElementById('jarHero');h.querySelector('svg').outerHTML=jarSVG(1);const g=h.querySelector('svg');
-      const ins=[...g.querySelectorAll('.jar-in path:not(.jar-lens)')].map(p=>getComputedStyle(p).fill);
-      const out=[...g.querySelectorAll(':scope > path')].map(p=>getComputedStyle(p).fill);
-      return {ok:JAR_OK,lid:g.querySelectorAll('.jar-lid path').length,ins,out};})()""")
-    R['jar_parts_ok']=info['ok'] and info['lid']==3
-    R['jar_full_night_ink']=len(info['ins'])>0 and all(f=='rgb(37, 43, 58)' for f in info['ins'])
-    R['jar_night_ink_outside_light']=any(f!='rgb(37, 43, 58)' for f in info['out'])
+    await pg.wait_for_timeout(5500)
+    J0,J1=await pg.evaluate(JARM+"(0)"),await pg.evaluate(JARM+"(1)")  # v7.36: tarrito de ChatGPT, vacío y lleno
+    R['jar_parts_ok']=J0['p'] and J0['lid'] and J1['p'] and J1['lid']
+    R['jar_full_night_ink']=J1['dark']>J0['dark']+8000 and J1['apr']>J0['apr']*5  # dentro de las monedas la tinta es oscura
+    R['jar_night_ink_outside_light']=J0['cream']>14000
     await estado(pg,"S.theme='dark'",'progress')
-    await pg.evaluate("window.__jc=[];const h=document.getElementById('jarHero');window.__ji=setInterval(()=>{const g=h.querySelector('svg');if(g)window.__jc.push(g.getAttribute('class')||'')},60);jarDemo('Prueba')")
+    await pg.evaluate("window.__jc=[];const h=document.getElementById('jarHero');window.__ji=setInterval(()=>{const g=h.querySelector('.jar-r');if(g)window.__jc.push(g.getAttribute('class')||'')},60);jarDemo('Prueba')")
     await pg.wait_for_timeout(5600)
     seen=await pg.evaluate("clearInterval(window.__ji);window.__jc.join(' ')")
-    fin=await pg.evaluate("document.querySelector('#jarHero svg').getAttribute('class')||''")
-    R['jar_anim_sequence']=all(c in seen for c in ('jar-pop','jar-out','jar-new')) and seen.index('jar-pop')<seen.index('jar-out')<seen.index('jar-new') and fin==''
+    fin=await pg.evaluate("document.querySelector('#jarHero .jar-r').getAttribute('class')||''")
+    R['jar_anim_sequence']=all(c in seen for c in ('jar-pop','jar-out','jar-new')) and seen.index('jar-pop')<seen.index('jar-out')<seen.index('jar-new') and fin=='jar-r'
     R['jar_toast']='Prueba' in await pg.inner_text('body')
     R['errors_jar']=errs; await ctx.close()
 

@@ -10,6 +10,7 @@ HOY='2026-09-27T20:30:00-06:00'   # 8:30 p. m. en Costa Rica = 02:30 del 28 en U
 MONEY="s=>+String(s).replace(/[^\\d]/g,'')"
 LIMPIO="""()=>{const x=document.body.innerText;return !/Infinity|NaN|undefined|\\{[a-z_]+\\}/.test(x)}"""
 
+JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);await jarLoad();jarPaint();const c=h.querySelector('.jar-r canvas');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],b=d[i+2];if(r+g+b<200)dark++;else if(r>235&&g>228&&b>215)cream++;else if(r>225&&g>150&&g<200&&b<150)apr++;}return {p:!!c.dataset.p,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid')}})"""  # v7.36: cuenta píxeles del tarrito pintado
 async def main():
   R={}
   async with async_playwright() as p:
@@ -218,8 +219,9 @@ async def main():
     for tema,want in (('dark',['rgb(37, 43, 58)','rgb(246, 241, 231)']),('light',['rgb(37, 43, 58)','none'])):
       ctx,pg,errs=await nueva(tema=tema)
       await estado(pg,tb='progress')
-      L=await pg.evaluate("[...document.querySelectorAll('#jarHero .jar-lens')].map(e=>{const c=getComputedStyle(e);return [c.fill,c.stroke]})")
-      R[f'jar_lens_{tema}']=len(L)==2 and all(x==want for x in L)
+      await pg.wait_for_timeout(5500)  # v7.36: tarrito de ChatGPT; los lentes vacíos quedan oscuros, de noche con borde crema
+      J=await pg.evaluate(JARM+"(0)")
+      R[f'jar_lens_{tema}']=J['p'] and J['lid'] and J['dark']>15000 and (J['cream']>14000 if tema=='dark' else True)
       R[f'errors_jar_{tema}']=errs; await ctx.close()
 
     # 10) lo ganado se queda; salario en 0 no se acepta; plan sin deudas; números grandes a 320 px

@@ -568,7 +568,15 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 2. **Respaldo automático en PRO:** regla reescrita arriba (C).
 3. **Leer fotos y comprobantes en la nube:** no se construye ni se anuncia por ahora; se define después. Límite legal: si algún día una foto sale del teléfono, la persona lo acepta antes, en una línea clara (Ley 8968, consentimiento informado). No decir mucho no puede ser no decirlo.
 4. **Prueba con 5 parejas:** sí, pero con todo bien configurado, nada a medias. La prueba empieza solo cuando están construidos y probados: respaldo cifrado, invitación de la pareja, los dos teléfonos anotando, clave de rescate, recuperar en un teléfono nuevo y quitar a alguien del plan (separación). Antes, en la encuesta de la beta, una pregunta: «¿Llevan la plata en pareja?».
-5. **Pendiente de respuesta:** abogado para la Ley 8968 (PRODHAB) y consulta a la SUGEF o al CONASSIF antes de cobrar.
+5. **Abogado y SUGEF o CONASSIF:** Wilmer no consulta todavía (2026-09-29). Se construye igual; **no se cobra nada antes de consultar**.
+
+### G. Tarrito nuevo (arte de ChatGPT, v7.36)
+
+- Wilmer generó el tarrito en ChatGPT: vacío y lleno, con lentes oscuros, nariz y sonrisa. Se usa la segunda versión del vacío, que calza con el lleno (1–2 px). Originales en `arte/aprobadas/tarrito-v736/`.
+- **Se llena moneda por moneda**, de abajo hacia arriba: cada moneda del tarrito lleno entra cuando el nivel llega a su altura, así el borde de arriba es de monedas, no una raya. La cara cambia entera (lentes, nariz, boca) cuando las monedas llegan a su parte de abajo. Cada píxel sale del vacío o del lleno; el código no dibuja (`herramientas/tarrito_v736.py`, se puede correr otra vez).
+- La tapa va aparte y sigue saltando al llenarse; el tarrito sale a la derecha y cae otro, como en 6e7.
+- **Noche**, mismo criterio de 6e7: el contorno, la nariz y la boca del vacío pasan a crema; los lentes quedan oscuros con un borde crema fino; dentro de las monedas todo queda como de día.
+- Las monedas que rebosan siguen siendo las de antes (con ¢) hasta que llegue la moneda sola de ChatGPT.
 
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
