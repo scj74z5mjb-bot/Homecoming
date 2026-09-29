@@ -576,7 +576,7 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 - **Se llena moneda por moneda**, de abajo hacia arriba: cada moneda del tarrito lleno entra cuando el nivel llega a su altura, así el borde de arriba es de monedas, no una raya. La cara cambia entera (lentes, nariz, boca) cuando las monedas llegan a su parte de abajo. Cada píxel sale del vacío o del lleno; el código no dibuja (`herramientas/tarrito_v736.py`, se puede correr otra vez).
 - La tapa va aparte y sigue saltando al llenarse; el tarrito sale a la derecha y cae otro, como en 6e7.
 - **Noche**, mismo criterio de 6e7: el contorno, la nariz y la boca del vacío pasan a crema; los lentes quedan oscuros con un borde crema fino; dentro de las monedas todo queda como de día.
-- Las monedas que rebosan siguen siendo las de antes (con ¢) hasta que llegue la moneda sola de ChatGPT.
+- Las monedas que rebosan son la moneda sola de ChatGPT (v7.38, `arte/aprobadas/tarrito-v736/coin-day.png`), igual de día y de noche, como las monedas dentro del tarrito; el ¢ va encima como texto, centrado en la cara (decisión de v7.31).
 
 ## 6f. Próximos pasos dinámicos (aprobado por Wilmer, 2026-09-26)
 
@@ -811,6 +811,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.37 (2026-09-29):** 6j, respaldo cifrado y otros teléfonos. Pruebas: las 15 pasan (nueva `synctest.py`, 40 comprobaciones con el servidor local); idioma 779 = 779; motor sin diferencias. Falta probar en iPhone real y en el servidor de Netlify.
 
 **v7.38 (2026-09-29):** borrador del presupuesto (6k) en `app/presupuesto.html`, aparte de la app. Arreglo del service worker: abrir otra página (guía, encuesta, presupuesto) ya no se guardaba encima de la app en la caché; sin internet la app podía abrir otra página.
+
+**v7.39 (2026-09-29):** la moneda sola de ChatGPT en las monedas que rebosan del tarrito (6e9 G).
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 

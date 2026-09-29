@@ -6,6 +6,7 @@
 #   La cara (lentes, nariz, boca) cambia entera cuando el nivel llega a su altura.
 # - Noche (mismo criterio de 6e7): la tinta de afuera pasa a crema; los lentes quedan oscuros con un borde
 #   crema fino; dentro de las monedas todo queda como de día.
+# - La moneda sola (coin-day.png, v7.38) es la de las monedas que rebosan; el signo ¢ lo pone la app como texto.
 # Uso (desde la raíz del repo): python herramientas/tarrito_v736.py
 # Se puede correr otra vez: reemplaza las mismas claves y no toca ninguna otra del mapa WEBP.
 import base64, io, json, os, sys
@@ -22,6 +23,8 @@ CAJA = (280, 150, 975, 1130)   # recorte del arte de 1254 px (el tarrito y su so
 CORTE = 396                    # fila donde termina la tapa, en el arte de 1254 px
 ANCHO = 460                    # ancho en la app (se muestra a 190 px: 2,4 veces)
 ORDEN = 'const JAR_ORD='
+MONEDA = (201, 207, 1052, 1047)   # recorte de la moneda sola (coin-day.png); la cara queda al 48 % y 48 %
+ANCHO_MONEDA = 96                  # se muestra a 26 px
 
 
 def cargar(nombre):
@@ -151,11 +154,15 @@ def main():
     cuerpo = lineas[idx[0]][len(PREFIJO):-1]
     mapa = json.loads(cuerpo)
     assert json.dumps(mapa, separators=(',', ':'), ensure_ascii=False) == cuerpo, 'el mapa no se reescribe idéntico'
-    nuevas = ('jarE', 'jarF', 'jarLid')
+    nuevas = ('jarE', 'jarF', 'jarLid', 'coin')
     otras = {k: v for k, v in mapa.items() if k not in nuevas}
     mapa['jarE'] = {'day': uri(escala(recorte(E, 'cuerpo'))), 'night': uri(escala(recorte(EN, 'cuerpo')))}
     mapa['jarF'] = {'day': uri(escala(recorte(F, 'cuerpo'))), 'night': uri(escala(recorte(FN, 'cuerpo')))}
     mapa['jarLid'] = {'day': uri(escala(recorte(E, 'tapa'))), 'night': uri(escala(recorte(convertir(E), 'tapa')))}
+    # la moneda sola (v7.38): la misma de día y de noche, como las monedas dentro del tarrito (6e7)
+    m = Image.fromarray(cargar('coin-day.png')).crop(MONEDA)
+    m = np.array(m.convert('RGBa').resize((ANCHO_MONEDA, round(m.height * ANCHO_MONEDA / m.width)), Image.LANCZOS).convert('RGBA'))
+    mapa['coin'] = {'day': uri(m), 'night': uri(m)}
     for k in nuevas:
         print(f'✓ {k}: día {len(mapa[k]["day"]) * 3 // 4 // 1024} KB, noche {len(mapa[k]["night"]) * 3 // 4 // 1024} KB')
     assert all(mapa[k] == v for k, v in otras.items()), 'cambió una pieza que no es de esta tanda'
