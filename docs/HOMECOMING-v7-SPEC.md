@@ -570,6 +570,12 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 4. **Prueba con 5 parejas:** sí, pero con todo bien configurado, nada a medias. La prueba empieza solo cuando están construidos y probados: respaldo cifrado, invitación de la pareja, los dos teléfonos anotando, clave de rescate, recuperar en un teléfono nuevo y quitar a alguien del plan (separación). Antes, en la encuesta de la beta, una pregunta: «¿Llevan la plata en pareja?».
 5. **Abogado y SUGEF o CONASSIF:** Wilmer no consulta todavía (2026-09-29). Se construye igual; **no se cobra nada antes de consultar**.
 
+### H. La casa de la bienvenida se mueve (pedido de Wilmer, punto 9; v7.40)
+
+- **Qué se mueve:** la mecedora se mece despacio (±3°, desde los balancines, 3,2 s por vuelta); el arbusto y el agave se mecen como con viento suave (±1° y ±2°, desde el suelo, 4,6 s y 3,8 s, sin ir al mismo ritmo). La planta de maceta queda quieta: está detrás de la columna y al moverse se vería el corte. Solo en la bienvenida. Con «reducir movimiento» del teléfono no se mueve nada.
+- **De dónde sale cada píxel (regla 8):** Wilmer generó en ChatGPT la casa sin mecedora ni plantas (se usa), y la mecedora y las plantas solas (no se usan: venían más grandes, corridas y la mecedora cortada). Las piezas se recortan de la casa aprobada (día y noche calzan píxel por píxel), usando la diferencia con la casa sin piezas como molde. La casa de fondo es la aprobada, y solo detrás de las piezas se rellena con la casa sin piezas de ChatGPT. De noche, ese relleno pasa a noche con una tabla de colores aprendida de la pareja día/noche aprobada. `herramientas/casa_v740.py`, se puede correr otra vez.
+- La mecedora se recorta en la línea de la baranda: al mecerse nunca pinta sobre la pared de abajo.
+
 ### G. Tarrito nuevo (arte de ChatGPT, v7.36)
 
 - Wilmer generó el tarrito en ChatGPT: vacío y lleno, con lentes oscuros, nariz y sonrisa. Se usa la segunda versión del vacío, que calza con el lleno (1–2 px). Originales en `arte/aprobadas/tarrito-v736/`.
@@ -814,6 +820,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.38 (2026-09-29):** borrador del presupuesto (6k) en `app/presupuesto.html`, aparte de la app. Arreglo del service worker: abrir otra página (guía, encuesta, presupuesto) ya no se guardaba encima de la app en la caché; sin internet la app podía abrir otra página.
 
 **v7.39 (2026-09-29):** la moneda sola de ChatGPT en las monedas que rebosan del tarrito (6e9 G).
+
+**v7.40 (2026-09-29):** 6e9 H, la casa de la bienvenida se mueve. Pruebas: las 16 pasan (nueva `v740test.py`: fondo más piezas reproduce la casa aprobada con el mismo error de compresión que antes, 5,7 contra 5,41); idioma 779 = 779.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
