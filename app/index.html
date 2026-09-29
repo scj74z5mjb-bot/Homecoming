@@ -1899,7 +1899,7 @@ async function pairKey(code){const pid=hex(new Uint8Array(await crypto.subtle.di
   return{pid,key:await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:TE.encode('hc-pair:'+pid),iterations:600000},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};}
 async function syncReq(m,path,body,tok){const r=await fetch(API+path,{method:m,cache:'no-store',headers:Object.assign({'content-type':'application/json'},tok?{authorization:'Bearer '+tok}:{}),body:body?SJ(body):undefined});let d=null;try{d=await r.json();}catch(e){}return{s:r.status,d};}
 function shared(){const o={};SH_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=JSON.parse(SJ(S[k]));});return o;}
-function applyShared(o){SH_KEYS.forEach(k=>{if(o[k]!==undefined)S[k]=o[k];});delete S.demo;delete S.demoSig;}
+function applyShared(o){SH_KEYS.forEach(k=>{if(o[k]!==undefined)S[k]=o[k];else delete S[k];});delete S.demo;delete S.demoSig;} /* v7.42 · lo que el plan compartido no trae (logros, consejos cerrados) tampoco se queda en este teléfono (syn-07) */
 /* fusión de tres vías: b = última versión común, l = este teléfono, r = el servidor */
 function mergeList(b,l,r){const B=new Map(b.map(x=>[x.id,x])),L=new Map(l.map(x=>[x.id,x])),R=new Map(r.map(x=>[x.id,x])),out=[];
   for(const id of [...r.map(x=>x.id),...l.map(x=>x.id).filter(i=>!R.has(i))]){const x=B.get(id),y=L.get(id),z=R.get(id);
@@ -1909,7 +1909,7 @@ function mergeList(b,l,r){const B=new Map(b.map(x=>[x.id,x])),L=new Map(l.map(x=
   return out;}
 function merge3(b,l,r,k){if(SJ(l)===SJ(r))return l;if(SJ(l)===SJ(b))return r;if(SJ(r)===SJ(b))return l;
   if(k==='balance'&&[b,l,r].every(x=>typeof x==='number'))return cents(Math.max(0,l+r-b));
-  if(Array.isArray(l)&&Array.isArray(r)){if(l.concat(r).every(o=>o&&typeof o==='object'&&o.id))return mergeList(Array.isArray(b)?b:[],l,r);return[...new Set([...r,...l])];}
+  if(Array.isArray(l)&&Array.isArray(r)){if(l.concat(r).every(o=>o&&typeof o==='object'&&o.id))return mergeList(Array.isArray(b)?b:[],l,r);const bs=new Set(Array.isArray(b)?b:[]);return[...new Set([...r,...l])].filter(x=>(l.includes(x)&&r.includes(x))||!bs.has(x));} /* v7.42 · lo que un teléfono quitó (un logro deshecho) no vuelve (syn-08) */
   if(l&&r&&typeof l==='object'&&typeof r==='object'){const o={},bb=b&&typeof b==='object'?b:{};for(const kk of new Set([...Object.keys(r),...Object.keys(l)])){const v=merge3(bb[kk],l[kk],r[kk],kk);if(v!==undefined)o[kk]=v;}return o;}
   return l;}
 function syncSoon(ms){if(!SY)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms||2000);}
