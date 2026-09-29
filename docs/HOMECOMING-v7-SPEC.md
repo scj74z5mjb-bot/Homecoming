@@ -579,7 +579,7 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 ### G. Tarrito nuevo (arte de ChatGPT, v7.36)
 
 - Wilmer generó el tarrito en ChatGPT: vacío y lleno, con lentes oscuros, nariz y sonrisa. Se usa la segunda versión del vacío, que calza con el lleno (1–2 px). Originales en `arte/aprobadas/tarrito-v736/`.
-- **Se llena moneda por moneda**, de abajo hacia arriba: cada moneda del tarrito lleno entra cuando el nivel llega a su altura, así el borde de arriba es de monedas, no una raya. La cara cambia entera (lentes, nariz, boca) cuando las monedas llegan a su parte de abajo. Cada píxel sale del vacío o del lleno; el código no dibuja (`herramientas/tarrito_v736.py`, se puede correr otra vez).
+- **Se llena por niveles (v7.41; reemplaza el «moneda por moneda» de v7.36, que Wilmer vio «como tapado con Paint»):** vacío, 7 niveles intermedios generados en ChatGPT (al 24, 34, 46, 52, 63, 70 y 74 % de la altura del vidrio) y lleno. Cada nivel se alinea con el vacío aprobado moviendo y escalando la imagen entera (`herramientas/tarrito_niveles.py`). La app muestra el nivel más cercano a lo que llevás, pero nunca el lleno antes de llenarse. Faltan un nivel bajo (≈12 %) y uno alto (≈87 %), pedidos a Wilmer.
 - La tapa va aparte y sigue saltando al llenarse; el tarrito sale a la derecha y cae otro, como en 6e7.
 - **Noche**, mismo criterio de 6e7: el contorno, la nariz y la boca del vacío pasan a crema; los lentes quedan oscuros con un borde crema fino; dentro de las monedas todo queda como de día.
 - Las monedas que rebosan son la moneda sola de ChatGPT (v7.38, `arte/aprobadas/tarrito-v736/coin-day.png`), igual de día y de noche, como las monedas dentro del tarrito; el ¢ va encima como texto, centrado en la cara (decisión de v7.31).
@@ -822,6 +822,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.39 (2026-09-29):** la moneda sola de ChatGPT en las monedas que rebosan del tarrito (6e9 G).
 
 **v7.40 (2026-09-29):** 6e9 H, la casa de la bienvenida se mueve. Pruebas: las 16 pasan (nueva `v740test.py`: fondo más piezas reproduce la casa aprobada con el mismo error de compresión que antes, 5,7 contra 5,41); idioma 779 = 779.
+
+**v7.41 (2026-09-29):** 6e9 G, el tarrito se llena por niveles (7 imágenes de ChatGPT alineadas: 24–74 %). Pruebas: las 16 de la app pasan (nuevas: niveles que solo suben, lleno solo al 100 %); `presupuestocheck.py` sigue fallando en 2 puntos del borrador del presupuesto, pendientes; idioma 779 = 779.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 

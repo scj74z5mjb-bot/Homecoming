@@ -168,6 +168,9 @@ def main():
     assert all(mapa[k] == v for k, v in otras.items()), 'cambió una pieza que no es de esta tanda'
     lineas[idx[0]] = PREFIJO + json.dumps(mapa, separators=(',', ':'), ensure_ascii=False) + ';'
 
+    if os.environ.get('ORDEN') != '1':   # desde v7.41 el llenado usa niveles (tarrito_niveles.py): el mapa de orden ya no se escribe
+        open(APP, 'w', encoding='utf-8').write('\n'.join(lineas))
+        return
     O2 = escala(recorte(O, 'cuerpo'), nearest=True)
     orden_uri = uri(O2, 'PNG')
     print(f'✓ orden: {len(np.unique(O2)) - 1} niveles, {len(orden_uri) * 3 // 4 // 1024} KB')

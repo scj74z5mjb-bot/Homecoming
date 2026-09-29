@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 HOY='2026-09-28T10:00:00-06:00'
 ST="(()=>({tab,sheet:sheetOpen(),stack:SH.length,cur:SHCUR&&SHCUR.k,h:NAV.h,body:document.getElementById('sheetBody').innerText.slice(0,80)}))()"
 
-JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);await jarLoad();jarPaint();const c=h.querySelector('.jar-r canvas');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],b=d[i+2];if(r+g+b<200)dark++;else if(r>235&&g>228&&b>215)cream++;else if(r>225&&g>150&&g<200&&b<150)apr++;}return {p:!!c.dataset.p,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid')}})"""  # v7.36: cuenta píxeles del tarrito pintado
+JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
 async def main():
   R={}
   async with async_playwright() as p:
@@ -81,6 +81,9 @@ async def main():
     await pg.evaluate("closeSheet(true);tab='progress';render()"); await w(pg,600)
     fills=[(await pg.evaluate(JARM+f"({f})"))['apr'] for f in (0,.25,.5,.75,1)]  # v7.36: se llena moneda por moneda, sin retroceder
     R['jar_fills_up']=all(a<b for a,b in zip(fills,fills[1:]))
+    lvs=await pg.evaluate("[...Array(21).keys()].map(i=>jarLevel(i/20))")  # v7.41: niveles que suben, lleno solo al 100 %
+    R['jar_levels_monotonic']=all(a<=b for a,b in zip(lvs,lvs[1:])) and lvs[-1]==await pg.evaluate("JAR_LV.length-1") and lvs[-2]<lvs[-1] and lvs[0]==0
+    R['jar_levels_all_used']=len(set(lvs))==await pg.evaluate("JAR_LV.length")
     es=await pg.evaluate("[I18N.es.wz_rec_aval,I18N.es.wz_rec_snow,I18N.es.wz5_first].join(' | ')")
     R['rec_says_pagar']='Te sugiero pagar primero la más cara' in es and 'sugiero pagar primero la más pequeña' in es and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
     R['errors_visual']=errs; await ctx.close()
