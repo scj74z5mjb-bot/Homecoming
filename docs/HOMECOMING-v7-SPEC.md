@@ -659,6 +659,22 @@ Wilmer: «sí a la opción B y construyamos inmediato». Es PRO (6e9 C), pero en
 - El servidor ve: cuándo sincronizás, desde qué conexión (registros de Netlify) y el tamaño del paquete. No ve números ni nombres.
 - Sin límite de intentos en el servidor en esta versión: adivinar un código (50 bits, 10 minutos, una vez) o una clave (160 bits) no es práctico.
 
+## 6k. Presupuesto PRO: borrador para ver (2026-09-29, **no aprobado**, no está en la app)
+
+Wilmer: «Quiero verlo. Aunque sea un draft. Tiene potencial para el PRO». Es una página aparte, `app/presupuesto.html`, que no toca la app: guarda en su propia llave (`homecoming.v7.presupuesto-borrador`) y solo **lee** los datos de Homecoming del mismo navegador para empezar. Solo en español mientras sea borrador. La forma sale de la estructura del Excel de Wilmer (sin sus montos).
+
+- **Quiénes:** solo yo o en pareja, con nombres.
+- **Lo que entra:** cada ingreso con su persona, monto y cada cuánto (al mes, por quincena, por semana; al mes = quincena × 2 = semana × 52 ÷ 12). Si es al mes, el día que llega.
+- **Lo que sale, en 6 grupos** como el Excel: Casa, Comida, Transporte, Familia y salud, Deudas, Ahorro. Cada fila: nombre, monto al mes, de quién es (de uno, del otro o de los dos), quién lo paga de su cuenta (si es de los dos) y en qué quincena sale (1–15, 16–fin o mitad y mitad). Deudas y ahorro empiezan con lo de Homecoming (el mínimo de cada deuda, lo de más al plan, el ahorro de emergencia). Los gastos del año se apartan por mes (suma ÷ 12), en una fila automática.
+- **Resultado del mes:** entra, gastos, deudas, ahorro y lo que queda (o falta), con el porcentaje de cada uno, como el Excel.
+- **Quién pone qué (pareja):** lo de los dos se reparte según lo que gana cada uno (sugerido, sin estudio que lo respalde) o mitad y mitad. A cada uno: lo suyo, su parte de lo compartido y lo que le queda. Y la cuenta del Excel «lo que pagó contra lo que le tocaba»: «{B} le pasa {x} a {A} cada mes» o «Están a mano».
+- **Quincenas:** lo que entra y sale del 1 al 15 y del 16 al fin de mes. Si una quincena queda corta aunque el mes cuadre, lo dice.
+- **Próximos 6 meses:** lo que entra (con el aguinaldo en diciembre), lo que sale, lo que queda y el sobre de los gastos del año (lo apartado menos lo que se paga ese mes). Si el sobre queda en rojo, lo dice.
+- **Te sugiero (coach de reglas, 6e9 y la síntesis del presupuesto):** una sola sugerencia a la vez, la primera que aplique: falta plata este mes; el sobre del año no alcanza en un mes; una quincena queda corta; no hay ahorro; sobra plata y hay deudas (a una sola deuda, la primera del plan, y preguntar si cobran comisión antes de abonar). Nunca felicita.
+- **Exportar a Excel:** CSV con punto y coma y marca UTF-8 (para Excel en español): cada fila con grupo, de quién, quién paga y quincena, y el resumen.
+- **Qué no hace todavía:** no baja las deudas mes a mes (la proyección no sabe cuándo termina una deuda), no guarda meses pasados, no se sincroniza entre los dos teléfonos (eso sería con 6j), no está en inglés.
+- **Preguntas para Wilmer después de verlo:** ¿esto va dentro de «Tu plata» o como pestaña propia? ¿Cuáles grupos sobran o faltan? ¿Se entiende «quién lo paga de su cuenta»?
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
