@@ -195,6 +195,30 @@ try:
         R['12_capa2_hits'] = hits(Dp)
         cd.close()
 
+        # 13) v7.46 · lo que encontró la verificación de v7.45
+        ce, E = tel()
+        E.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,progress:1};save(true);render()")
+        R['13_validador'] = E.evaluate("""(x)=>{const b=shared(),c=o=>JSON.parse(JSON.stringify(o)),v=f=>{const o=c(b);f(o);return okShared(o);};return{
+          tipo_con_html:v(o=>o.debts[0].type=x.t), id_constructor:v(o=>o.payments[0].debt='constructor'), id_tostring:v(o=>o.debts[0].id='toString'),
+          fecha_a_mano:v(o=>o.payments[0].date='29/09/2026'), moneda_futura:v(o=>o.cur='Q'), camino_futuro:v(o=>o.method='mixto'),
+          moneda_html:v(o=>o.cur='<b>'), bueno:okShared(b)};}""", {'t': 'card"><img src=x onerror="__h(\'tipo\')">'})
+        R['13_validador_ok'] = R['13_validador'] == {'tipo_con_html': False, 'id_constructor': False, 'id_tostring': False, 'fecha_a_mano': True,
+                                                     'moneda_futura': True, 'camino_futuro': True, 'moneda_html': False, 'bueno': True}
+        # T2 segunda capa y T1 con el dato ya adentro: nada se ejecuta y las pestañas no quedan en blanco
+        E.evaluate("""(t)=>{S.debts[0].type=t;const h=new Date().toISOString().slice(0,10);S.payments.push({id:'px',debt:'constructor',date:h,total:1000,interest:0,ins:0});save(true);render();}""",
+                   'card"><img src=x onerror="__h(\'tipo\')">')
+        for x in ['today', 'debts', 'savings']:
+            step(E, 't1 ' + x, f"document.querySelector('.tabs [data-tab={x}]').click()", 400)
+            R['13_t1_no_en_blanco_' + x] = E.evaluate("document.getElementById('view').innerText.trim().length>20")
+        step(E, 't2 hoja', "closeSheet(true);shDebt(S.debts[0].id)", 400)
+        R['13_t2_hits'] = hits(E)
+        ce.close()
+        # B1) un dato viejo propio (nombre null) ya no traba el respaldo del mismo teléfono
+        cf, F = tel()
+        F.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,progress:1};S.debts[0].name=null;save(true);render()")
+        R['13_b1'] = F.evaluate("""async()=>{SY={r:b32(rnd(20)),ver:null,base:null};syncSave();await syncNow();const a=syncMsg;S.salary=1500001;save(true);await syncNow();const b=syncMsg;S.salary=1500002;save(true);await syncNow();return [a,b,syncMsg,SY.ver];}""")
+        cf.close()
+
         R['errores_de_pagina'] = errs[:8]
         b.close()
 finally:
@@ -205,4 +229,7 @@ if R.get('5_clave_joined'): malos.append('5_clave_joined')   # una clave de resc
 malos += [k for k in ('1_cur_rechazado_al_conectar','2_id_rechazado','3_fecha_rechazado','4_method_rechazado') if R.get(k) is not True]   # v7.45: el plan malo no se conecta
 malos += [k for k in ('8_proto_no_entra','9_fecha_no_tumba','9_bueno_vuelve_a_entrar','10_dice_que_no_es_respaldo','10_sigue_al_recargar','11_monto_infinito') if R.get(k) is not True]
 malos += [k for k in ('8_subio_proto','9_subio_fecha','9_subio_bueno') if R.get(k) != 200]
+malos += [k for k,v in R.items() if k.startswith('13_t1_') and v is not True]
+if R.get('13_validador_ok') is not True: malos.append('13_validador_ok')
+if (R.get('13_b1') or [None])[:3] != ['','','']: malos.append('13_b1')
 assert not malos, malos
