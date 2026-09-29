@@ -1236,7 +1236,7 @@ function planPay(ds,budget,d,R){return Math.max(0,Math.round(budget-ds.reduce((a
 function monthPayments(debts=S.debts,budget=S.budget,method=S.method){ /* this month's payment per debt, in due-day order; v7.25 · también para el resultado de Armá tu plan */
   /* v7.25 · lo ya pagado este mes queda como se pagó; lo que falta del pago mensual se reparte con el motor entre las deudas sin pagar. La suma es el pago del mes. */
   /* lo pagado se redondea a colones antes de repartir el resto (la suma queda exacta con céntimos); los pagos del mes de una deuda que se quitó siguen contando, como pagados con su nombre */
-  const ym=localISO().slice(0,7),reg=debts.map(d=>monthRegular(d,ym)),paidR=reg.map(r=>Math.round(r.reduce((t,p)=>t+p.total,0))),open=debts.filter((d,i)=>!reg[i].length),gone={};
+  const ym=localISO().slice(0,7),reg=debts.map(d=>monthRegular(d,ym)),paidR=reg.map(r=>Math.round(r.reduce((t,p)=>t+p.total,0))),open=debts.filter((d,i)=>!reg[i].length),gone=Object.create(null); /* v7.46 · un id como «constructor» ya no confunde el reparto (T1) */
   S.payments.forEach(p=>{if(!p.extra&&p.date.startsWith(ym)&&!debts.some(d=>d.id===p.debt))(gone[p.debt]=gone[p.debt]||[]).push(p);});
   const goneRows=Object.keys(gone).map(id=>{const L=gone[id],tot=Math.round(L.reduce((t,p)=>t+p.total,0));return{d:{id,name:(L.find(p=>p.name)||S.debts.find(d=>d.id===id)||{}).name||t('dh_gone_name'),due:+L[0].date.slice(8,10),min:0,balance:0,gone:true},amount:tot,paid:L[0],paidTotal:tot,target:false,clears:false};});
   const sp=monthSplit(open,Math.max(0,Math.round(budget)-paidR.reduce((a,x)=>a+x,0)-goneRows.reduce((a,x)=>a+x.amount,0)),method);
@@ -1792,7 +1792,7 @@ function slotRoll(el,target){if(!el)return;const s=hrs(target);if(matchMedia('(p
 function shDebt(id,fo){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'card',balance:'',apr:'',min:'',due:1,ins:0};const ty=debtType(d);
   openSheet(`<h3>${d.id?t('sh_debt_h'):t('sh_debt_new')}</h3>
   <div><label for="dName">${t('f_name')}</label><input id="dName" value="${esc(d.name)}" placeholder="${t('name_ph')}"></div>
-  <div><label>${t('f_type')}</label><div class="seg" id="dType" data-o="${ty}"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
+  <div><label>${t('f_type')}</label><div class="seg" id="dType" data-o="${esc(ty)}"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
   <div class="two">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
   <div class="two">${field('dMin',t('f_min'),d.min)}${field('dDue',t('f_due'),d.due,'inputmode="numeric"')}</div>
   <div id="dInsWrap" style="display:${ty==='loan'?'':'none'}">${field('dIns',t('f_insm'),d.ins||0)}</div>
@@ -1907,9 +1907,9 @@ async function syncReq(m,path,body,tok){const r=await fetch(API+path,{method:m,c
 /* v7.45 · lo que llega de otro teléfono o de un archivo se revisa antes de usarlo (spec 6j, cri-03 parte 2). Esquema sacado de las 60 versiones
    de git y probado con 3.994 estados reales. Lo obligatorio es lo que, si falta, tumba la app; lo opcional se revisa solo si viene; lo desconocido se acepta. */
 function okShared(o){const I=/^[\w-]{1,40}$/,D=/^(\d{4,6}-\d\d-\d\d)?$/,ob=x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&!Object.prototype.hasOwnProperty.call(x,'__proto__'),n=x=>x==null||typeof x==='number'&&isFinite(x),
-  s=x=>x===undefined||typeof x==='string',id=x=>typeof x==='string'&&I.test(x),dt=x=>typeof x==='string'&&D.test(x),ns=(e,ks)=>ks.every(k=>n(e[k])),L=(x,f)=>Array.isArray(x)&&x.every(e=>ob(e)&&id(e.id)&&f(e));
-  return ob(o)&&['salary','hours','essentials','payday','budget','aguinaldo'].every(k=>n(o[k]))&&(o.cur===undefined||['₡','$','€','£','MX$'].includes(o.cur))&&(o.method===undefined||o.method==='snowball'||o.method==='avalanche')
-    &&L(o.debts,d=>s(d.name)&&s(d.type)&&ns(d,['balance','apr','min','due','ins']))
+  s=x=>x===undefined||typeof x==='string',id=x=>typeof x==='string'&&I.test(x)&&!(x in {}),dt=x=>typeof x==='string'&&(D.test(x)||/^\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,6}$/.test(x)),ns=(e,ks)=>ks.every(k=>n(e[k])),L=(x,f)=>Array.isArray(x)&&x.every(e=>ob(e)&&id(e.id)&&f(e));
+  return ob(o)&&['salary','hours','essentials','payday','budget','aguinaldo'].every(k=>n(o[k]))&&(o.cur===undefined||typeof o.cur==='string'&&/^[^\s<>&"'`=]{1,5}$/.test(o.cur)&&!(o.cur in {}))&&(o.method===undefined||typeof o.method==='string'&&/^[a-z_]{1,20}$/.test(o.method))
+    &&L(o.debts,d=>s(d.name)&&(d.type===undefined||typeof d.type==='string'&&/^[a-z_]{1,20}$/.test(d.type))&&ns(d,['balance','apr','min','due','ins']))
     &&L(o.payments,p=>(p.debt===undefined||id(p.debt))&&dt(p.date)&&ns(p,['total','interest','ins'])&&s(p.name)&&(p.gave===undefined||Array.isArray(p.gave)&&p.gave.every(id)))
     &&L(o.yearly,y=>s(y.name)&&ns(y,['amount','month'])&&(y.paid===undefined||dt(y.paid)))
     &&ob(o.fund)&&ns(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)))
@@ -1938,7 +1938,7 @@ async function syncNow(){if(!SY||!/^https?:/.test(API))return;if(syncBusy){syncA
       if(no(g)&&sy.ver!=null){g=await syncReq('GET','/v/'+K.vid,null,K.tok);if(SY!==sy)return;if(no(g)){syncGone();return;}}
       if(no(g)){const p=await syncReq('PUT','/v/'+K.vid,Object.assign({base:null},await seal(K.key,L,aad)),K.tok);if(SY!==sy)return;if(p.s===409)continue;if(p.s!==200)throw 0;sy.ver=p.d.ver;sy.base=SJ(L);break;}
       if(g.s!==200)throw 0;
-      const rv=g.d.ver,R=rv===sy.ver&&base?base:await unseal(K.key,g.d,aad);if(SY!==sy)return;if(!okShared(R))throw 0; /* v7.45 · datos dañados o de un atacante no se aplican (spec 6j) */const M=rv===sy.ver?L:base?merge3(base,L,R):R;
+      const rv=g.d.ver,R=rv===sy.ver&&base?base:await unseal(K.key,g.d,aad);if(SY!==sy)return;if(R!==base&&!okShared(R))throw 0; /* v7.46 · la copia común propia no se revisa: solo lo nuevo que llega (B1) */ /* v7.45 · datos dañados o de un atacante no se aplican (spec 6j) */const M=rv===sy.ver?L:base?merge3(base,L,R):R;
       if(SJ(shared())!==SJ(L))continue; /* cambiaste algo mientras llegaba la respuesta: se empieza otra vez con lo tuyo */
       const ch=SJ(M)!==SJ(L);if(ch){applyShared(M);save(true);}
       sy.ver=rv;sy.base=SJ(R);syncSave();if(ch&&!wiz)render(true); /* v7.43 · con Armá tu plan abierto no se re-dibuja: se borraba lo que estabas escribiendo; lo que llegó se junta al terminar (syn-13) */ /* v7.42 · lo del servidor ya quedó aplicado: esa es la última versión común aunque el PUT no llegue; si no, se contaba dos veces (syn-01) */
