@@ -665,6 +665,18 @@ Wilmer: «sí a la opción B y construyamos inmediato». Es PRO (6e9 C), pero en
 - El servidor ve: cuándo sincronizás, desde qué conexión (registros de Netlify) y el tamaño del paquete. No ve números ni nombres.
 - Sin límite de intentos en el servidor en esta versión: adivinar un código (50 bits, 10 minutos, una vez) o una clave (160 bits) no es práctico.
 
+**Revisión con agentes (2026-09-29, ultracode).** Cinco revisores (cifrado, servidor, fusión entre teléfonos, pantallas del respaldo, arte) y tres verificadores por hallazgo. Con un solo teléfono la matemática cuadra; lo que la rompe es el respaldo compartido: 37 hallazgos confirmados, 11 donde el saldo deja de cuadrar con los pagos o un pago se pierde en silencio. Todo en `docs/investigacion/2026-09-29/respaldo-revision-SINTESIS.md`. **Recomendación:** no ofrecer «Conectar otro teléfono» a la beta hasta cerrar los paquetes 2 y 3 de esa síntesis.
+- **Arreglos sin decisión (v7.42, no cambian lo que se ve):**
+  - La última versión común se guarda apenas se aplica lo que llegó del servidor, antes de subir lo propio. Antes, si la subida se cortaba (red móvil mala, iOS que suspende la app), lo del otro teléfono se contaba dos veces: d1 quedaba en 520.000 en vez de 550.000 (syn-01).
+  - El teléfono se desconecta solo si la bóveda responde que no existe (`{error:'no'}`), y eso se confirma con una segunda consulta. Un 404 de otra página (por ejemplo, un deploy sin la función) ya no apaga el respaldo ni borra la clave guardada (syn-11).
+  - Al conectarse o al juntar cambios, lo que el plan compartido no trae tampoco se queda en este teléfono: los logros y los próximos pasos cerrados propios ya no se suben al plan de todos (syn-07).
+  - Logros: unión de tres vías. Un logro que se quitó con «Deshacer» no vuelve porque el otro teléfono ganó otro (syn-08).
+  - «Sacar a los otros teléfonos» espera a que termine el respaldo que va en camino; antes, con red lenta, podía dejar el respaldo apagado y la clave nueva sin bóveda (syn-10).
+  - Service worker: la app se baja una sola vez por versión (antes dos, unos 3,6 MiB de más), y una respuesta de error nunca se guarda encima de la app; con un error del servidor se abre la copia buena (art-04 y art-05).
+  - Prueba nueva `pruebas/syncfix.py`: cada caso falla con v7.41 y pasa con v7.42.
+- **Aclaración pendiente:** los próximos pasos cerrados (`dismissed`) hoy se comparten entre teléfonos; «Qué se comparte» no los nombra. Decide Wilmer si se comparten o si son de cada teléfono, como los consejos vistos.
+- **Siguen pendientes** (síntesis, sección 5): lo que pisa datos (Armá tu plan abierto, hojas con saldo viejo, lápidas de lo borrado), el servidor honesto (confirmar la escritura en Netlify real, subida que se puede repetir sin contar dos veces, versión en el cierre), y lo que pide spec y decisión (saldo que sale de los pagos, código de conexión más fuerte, validar lo que llega y los textos nuevos). Datos de ejemplo y restaurar un archivo con el respaldo encendido cambian los datos de todos los teléfonos: decide Wilmer qué hacen.
+
 ## 6k. Presupuesto PRO: borrador para ver (2026-09-29, **no aprobado**, no está en la app)
 
 Wilmer: «Quiero verlo. Aunque sea un draft. Tiene potencial para el PRO». Es una página aparte, `app/presupuesto.html`, que no toca la app: guarda en su propia llave (`homecoming.v7.presupuesto-borrador`) y solo **lee** los datos de Homecoming del mismo navegador para empezar. Solo en español mientras sea borrador. La forma sale de la estructura del Excel de Wilmer (sin sus montos).
@@ -827,6 +839,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.40 (2026-09-29):** 6e9 H, la casa de la bienvenida se mueve. Pruebas: las 16 pasan (nueva `v740test.py`: fondo más piezas reproduce la casa aprobada con el mismo error de compresión que antes, 5,7 contra 5,41); idioma 779 = 779.
 
 **v7.41 (2026-09-29):** 6e9 G, el tarrito se llena por niveles (7 imágenes de ChatGPT alineadas: 24–74 %). Pruebas: las 16 de la app pasan (nuevas: niveles que solo suben, lleno solo al 100 %); `presupuestocheck.py` sigue fallando en 2 puntos del borrador del presupuesto, pendientes; idioma 779 = 779.
+
+**v7.42 (2026-09-29):** 6j, arreglos sin decisión de la revisión del respaldo (syn-01, syn-11, syn-07, syn-08, syn-10) y del service worker (art-04, art-05). Pruebas: nueva `syncfix.py` (9 casos que fallan con v7.41).
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
