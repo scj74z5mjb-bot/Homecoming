@@ -1914,17 +1914,21 @@ function merge3(b,l,r,k){if(SJ(l)===SJ(r))return l;if(SJ(l)===SJ(b))return r;if(
   return l;}
 function syncSoon(ms){if(!SY)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms||2000);}
 function syncGone(){SY=null;SYK=null;syncSave();toast(t('sy_gone'));syncShow();}
-async function syncNow(){if(!SY||!/^https?:/.test(API))return;if(syncBusy){syncAgain=true;return;}syncBusy=true;
-  try{const K=await syncKeys(SY.r),aad=K.vid;
-    for(let i=0;;i++){if(i>4)throw 0;const L=shared(),base=SY.base?JSON.parse(SY.base):null,g=await syncReq('GET','/v/'+K.vid,null,K.tok);
-      if(g.s===404||g.s===401){if(SY.ver!=null){syncGone();return;}const p=await syncReq('PUT','/v/'+K.vid,Object.assign({base:null},await seal(K.key,L,aad)),K.tok);if(p.s===409)continue;if(p.s!==200)throw 0;SY.ver=p.d.ver;SY.base=SJ(L);break;}
+async function syncNow(){if(!SY||!/^https?:/.test(API))return;if(syncBusy){syncAgain=true;return;}syncBusy=true;const sy=SY; /* v7.42 · si la clave cambia en medio (rotar, apagar), esta vuelta no toca la nueva (syn-10) */
+  const no=x=>x.s===404&&!!x.d&&x.d.error==='no'; /* v7.42 · solo la bóveda dice «no existe»; un 404 de otra página no desconecta (syn-11) */
+  try{const K=await syncKeys(sy.r),aad=K.vid;
+    for(let i=0;;i++){if(i>4)throw 0;const L=shared(),base=sy.base?JSON.parse(sy.base):null;let g=await syncReq('GET','/v/'+K.vid,null,K.tok);if(SY!==sy)return;
+      if(no(g)&&sy.ver!=null){g=await syncReq('GET','/v/'+K.vid,null,K.tok);if(SY!==sy)return;if(no(g)){syncGone();return;}}
+      if(no(g)){const p=await syncReq('PUT','/v/'+K.vid,Object.assign({base:null},await seal(K.key,L,aad)),K.tok);if(SY!==sy)return;if(p.s===409)continue;if(p.s!==200)throw 0;sy.ver=p.d.ver;sy.base=SJ(L);break;}
       if(g.s!==200)throw 0;
-      const rv=g.d.ver,R=rv===SY.ver&&base?base:await unseal(K.key,g.d,aad),M=rv===SY.ver?L:base?merge3(base,L,R):R;
-      if(SJ(shared())!==SJ(L))continue; /* cambiaste algo mientras llegaba la respuesta: se empieza otra vez con lo tuyo */if(SJ(M)!==SJ(L)){applyShared(M);save(true);render(true);}
-      if(SJ(M)!==SJ(R)){const p=await syncReq('PUT','/v/'+K.vid,Object.assign({base:rv},await seal(K.key,M,aad)),K.tok);if(p.s===409){SY.ver=rv;SY.base=SJ(R);continue;}if(p.s!==200)throw 0;SY.ver=p.d.ver;}else SY.ver=rv;
-      SY.base=SJ(M);break;}
-    SY.at=Date.now();syncMsg='';}
-  catch(e){syncMsg=navigator.onLine===false?'off':'err';syncSoon(30000);}
+      const rv=g.d.ver,R=rv===sy.ver&&base?base:await unseal(K.key,g.d,aad),M=rv===sy.ver?L:base?merge3(base,L,R):R;if(SY!==sy)return;
+      if(SJ(shared())!==SJ(L))continue; /* cambiaste algo mientras llegaba la respuesta: se empieza otra vez con lo tuyo */
+      const ch=SJ(M)!==SJ(L);if(ch){applyShared(M);save(true);}
+      sy.ver=rv;sy.base=SJ(R);syncSave();if(ch)render(true); /* v7.42 · lo del servidor ya quedó aplicado: esa es la última versión común aunque el PUT no llegue; si no, se contaba dos veces (syn-01) */
+      if(SJ(M)!==SJ(R)){const p=await syncReq('PUT','/v/'+K.vid,Object.assign({base:rv},await seal(K.key,M,aad)),K.tok);if(SY!==sy)return;if(p.s===409)continue;if(p.s!==200)throw 0;sy.ver=p.d.ver;}
+      sy.base=SJ(M);break;}
+    sy.at=Date.now();syncMsg='';}
+  catch(e){if(SY===sy){syncMsg=navigator.onLine===false?'off':'err';syncSoon(30000);}}
   finally{syncBusy=false;syncSave();syncShow();if(syncAgain){syncAgain=false;syncSoon(300);}}}
 function syncStatus(){if(!SY)return'';if(syncMsg)return t(syncMsg==='off'?'sy_st_off':'sy_st_err');if(!SY.at)return'';const d=new Date(SY.at),loc=S.lang==='es'?'es-CR':'en-US';
   if(Date.now()-SY.at<90000)return t('sy_st_now');if(d.toDateString()===new Date().toDateString())return t('sy_st_at',{time:d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'})});return t('sy_st_day',{date:d.toLocaleDateString(loc,{day:'numeric',month:'long'})});}
@@ -1938,10 +1942,12 @@ function shSyncKey(r,show){openSheet(`<h3>${t('sy_key_h')}</h3><p class="body">$
 function shSyncConf(){openSheet(`<h3>${t('sy_conf_h')}</h3><p class="body">${t('sy_conf_b')}</p><div><input id="syConf" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${t('sy_conf_h')}"></div><p class="onb-err" id="syErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="sync-confirm">${t('sy_conf_btn')}</button></div>`,null,'#syConf');}
 function shSyncJoin(){openSheet(`<h3>${t('sy_join_h')}</h3><div><label for="syIn">${t('sy_join_l')}</label><input id="syIn" autocapitalize="characters" autocomplete="off" spellcheck="false"></div><p class="onb-err" id="syErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="sync-join-go">${t('sy_go')}</button></div>`,null,'#syIn');}
 const syErr=k=>{const e=$('syErr');if(e)e.textContent=k?t(k):'';};
+const syncIdle=async()=>{while(syncBusy)await new Promise(r=>setTimeout(r,50));};
 async function syncConfirm(){if(!syncPend)return;const v=normKey(($('syConf')||{}).value);if(v!==syncPend.r.slice(-4)){syErr('sy_conf_bad');return;}
-  const old=syncPend.old;SY={r:syncPend.r,ver:null,base:null};syncPend=null;syncSave();
+  await syncIdle();if(!syncPend)return; /* v7.42 · con un respaldo en camino, se cambia de clave cuando termina (syn-10) */
+  const old=syncPend.old;SY={r:syncPend.r,ver:null,base:null};syncPend=null;clearTimeout(syncT);syncSave();
   if(old){try{const K=await syncKeys(old);await syncReq('DELETE','/v/'+K.vid,null,K.tok);}catch(e){}}
-  await syncNow();closeSheet(true);toast(SY&&SY.ver?t('sy_done'):t('sy_st_err'));}
+  await syncIdle();await syncNow();closeSheet(true);toast(SY&&SY.ver?t('sy_done'):t('sy_st_err'));}
 async function syncPair(){try{const K=await syncKeys(SY.r),code=[...rnd(10)].map(x=>B32[x&31]).join(''),P=await pairKey(code),p=await syncReq('PUT','/p/'+P.pid,await seal(P.key,{r:SY.r},P.pid));if(p.s!==201)throw 0;
   openSheet(`<h3>${t('sy_pair_btn')}</h3><p class="body">${t('sy_pair_b')}</p><p class="sync-key" id="syncCode">${groups(code,5)}</p><p class="hint">${t('sy_pair_note')}</p><div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`);}catch(e){toast(t('sy_err_net'));}}
 async function syncJoin(){const v=normKey(($('syIn')||{}).value),bad=!/^[0-9A-HJKMNP-TV-Z]*$/.test(v);syErr('');if(bad||(v.length!==10&&v.length!==32)){syErr('sy_err_fmt');return;}
