@@ -110,14 +110,41 @@ def noche_lleno(F, dentro):
     return N
 
 
+_CORTES = None
+
+
+def cortes():
+    """v7.43 · Fila donde termina la tapa en cada columna del arte. Donde hay tapa, debajo de su borde de tinta (llega a la fila ~400):
+    así la raya de abajo de la tapa viaja entera con la tapa y no queda una rayita en el vidrio (cierre del tarrito, 2026-09-29).
+    Donde no hay tapa, CORTE. Sale del tarrito vacío aprobado, porque la tapa es la misma para todos los niveles."""
+    global _CORTES
+    if _CORTES is None:
+        E = cargar('jar-empty-day.png')
+        rgb, al = E[..., :3].astype(int), E[..., 3]
+        tapa = cerca(rgb, DIA['indigo'], 120) & (al > 200)
+        tinta = (rgb.sum(-1) < 250) & (al > 128)
+        c = np.full(E.shape[1], CORTE)
+        for x in range(E.shape[1]):
+            ys = np.where(tapa[CORTE - 80:CORTE + 6, x])[0]
+            if len(ys):
+                y = CORTE - 80 + ys.max() + 1
+                while y < CORTE + 6 and tinta[y, x]:
+                    y += 1
+                c[x] = max(CORTE, y + 1)       # + 1: el borde suavizado de la raya
+        _CORTES = c
+    return _CORTES
+
+
 def recorte(arr, parte):
     x0, y0, x1, y1 = CAJA
     a = arr[y0:y1, x0:x1].copy()
-    c = CORTE - y0
+    c = cortes()[x0:x1] - y0
+    arriba = np.arange(a.shape[0])[:, None] < c[None, :]
     if parte == 'tapa':
-        a = a[:c]
+        a = a[:c.max()]
+        a[~arriba[:c.max()]] = 0
     else:
-        a[:c] = 0
+        a[arriba] = 0
     return a
 
 

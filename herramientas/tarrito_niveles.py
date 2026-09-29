@@ -101,12 +101,18 @@ def altura(a, dentro):
 def noche(a, dentro):
     """Contorno y cara sobre el vidrio a crema; monedas (con lo que tienen encima) como de día; lentes oscuros con borde crema sobre el vidrio."""
     N = convertir(a)
-    masa = nd.binary_fill_holes(nd.binary_closing(monedas(a, dentro), iterations=8))
+    mon = monedas(a, dentro)
+    col = np.zeros_like(mon)   # v7.43 · por columna, de la moneda más alta hacia abajo: lo que está sobre una moneda (la nariz al 70 %) queda como de día
+    hay, arriba = mon.any(0), np.argmax(mon, 0)
+    for x in np.where(hay)[0]:
+        col[arriba[x]:, x] = True
+    masa = nd.binary_fill_holes(nd.binary_closing(mon, iterations=8)) | col
     masa = nd.binary_dilation(masa, iterations=3) & nd.binary_dilation(dentro, iterations=3)
-    peso = np.clip(nd.distance_transform_edt(masa) / 2.0, 0, 1)[..., None]      # 2 px de transición
-    N[..., :3] = N[..., :3] * (1 - peso) + a[..., :3] * peso
     rgb = a[..., :3].astype(int)
     tinta = (rgb.sum(-1) < 200) & (a[..., 3] > 128)
+    masa |= nd.binary_dilation(masa, iterations=8) & tinta & dentro   # v7.43 · el trazo de las monedas mide 5–6 px: entero como de día, sin halo crema
+    peso = np.clip(nd.distance_transform_edt(masa) / 2.0, 0, 1)[..., None]      # 2 px de transición
+    N[..., :3] = N[..., :3] * (1 - peso) + a[..., :3] * peso
     zona = np.zeros(tinta.shape, bool)
     zona[450:700, 360:900] = True
     lab, n = nd.label(nd.binary_opening(tinta & zona, iterations=4))
