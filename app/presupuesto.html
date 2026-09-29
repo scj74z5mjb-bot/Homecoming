@@ -187,8 +187,9 @@ function calc(){const R=rows(),inc=D.ing.reduce((s,i)=>s+monthly(i),0),by=k=>R.f
   const ing1=D.ing.filter(i=>i.quien!==2||!D.pareja).reduce((s,i)=>s+monthly(i),0),ing2=D.pareja?D.ing.filter(i=>i.quien===2).reduce((s,i)=>s+monthly(i),0):0;
   const own=[0,0],paid=[0,0];let shared=0;
   R.forEach(r=>{const m=r.monto||0;if(!D.pareja||r.de===1){own[0]+=m;paid[0]+=m;}else if(r.de===2){own[1]+=m;paid[1]+=m;}else{shared+=m;paid[r.paga===2?1:0]+=m;}});
-  const share1=D.reparto==='otro'?Math.min(100,Math.max(0,D.pct1==null?50:D.pct1))/100:D.reparto==='mitad'||ing1+ing2<=0?.5:ing1/(ing1+ing2),due=[own[0]+shared*share1,own[1]+shared*(1-share1)];
-  return{R,inc,g,d,a,left,ing:[ing1,ing2],own,paid,shared,share:[share1,1-share1],due,diff:[paid[0]-due[0],paid[1]-due[1]]};}
+  const share1=D.reparto==='otro'?Math.min(100,Math.max(0,D.pct1==null?50:D.pct1))/100:D.reparto==='mitad'||ing1+ing2<=0?.5:ing1/(ing1+ing2);
+  const p1=Math.round(shared*share1),part=[p1,shared-p1],due=[own[0]+part[0],own[1]+part[1]];   // la parte de cada uno se redondea una sola vez: la primera al colón y la segunda es el resto (6k)
+  return{R,inc,g,d,a,left,ing:[ing1,ing2],own,paid,shared,share:[share1,1-share1],part,due,diff:[paid[0]-due[0],paid[1]-due[1]]};}
 function quincenas(){const q=[{in:0,out:0},{in:0,out:0}];
   D.ing.forEach(i=>{const m=monthly(i);if(i.cada==='mes'){q[(i.dia||30)<=15?0:1].in+=m;}else{const h=halves(m);q[0].in+=h[0];q[1].in+=h[1];}});
   rows().forEach(r=>{const m=r.monto||0;if(r.q==='1')q[0].out+=m;else if(r.q==='2')q[1].out+=m;else{const h=halves(m);q[0].out+=h[0];q[1].out+=h[1];}});
@@ -250,13 +251,13 @@ function result(){const C=calc(),seg=[['var(--apricot)',C.g,'r_gastos'],['var(--
       <div id="pairLine">${pairLine(C)}</div></section><div id="pairOut">${pairOut(C)}</div>`;}
   return h+`<section class="card"><button class="btn wide" data-a="csv">${t('export')}</button><p class="note">${t('export_note')}</p></section>`;}
 const pairLine=C=>`<p style="margin-top:10px"><strong>${splitLine(C)}</strong></p><p class="note">${t('split_note')}</p>`;
-function pairOut(C){const P=[1,2].map(i=>`<div class="card"><strong>${who(i)}</strong><table class="lines"><tr><td>${t('p_in')}</td><td>${money(C.ing[i-1])}</td></tr><tr><td>${t('p_own')}</td><td>−${money(C.own[i-1])}</td></tr><tr><td>${t('p_share',{pct:Math.round(C.share[i-1]*100)+' %'})}</td><td>−${money(C.shared*C.share[i-1])}</td></tr><tr class="total"><td>${t('p_left')}</td><td class="${C.ing[i-1]-C.due[i-1]<0?'bad':''}">${money(C.ing[i-1]-C.due[i-1])}</td></tr></table></div>`).join('');
+function pairOut(C){const P=[1,2].map(i=>`<div class="card"><strong>${who(i)}</strong><table class="lines"><tr><td>${t('p_in')}</td><td>${money(C.ing[i-1])}</td></tr><tr><td>${t('p_own')}</td><td>−${money(C.own[i-1])}</td></tr><tr><td>${t('p_share',{pct:(i===1?Math.round(C.share[0]*100):100-Math.round(C.share[0]*100))+' %'})}</td><td>−${money(C.part[i-1])}</td></tr><tr class="total"><td>${t('p_left')}</td><td class="${C.ing[i-1]-C.due[i-1]<0?'bad':''}">${money(C.ing[i-1]-C.due[i-1])}</td></tr></table></div>`).join('');
   const x=Math.abs(C.diff[0]),settle=x<1?t('settle_even'):C.diff[0]>0?t('settle_pay',{a:who(2),b:who(1),x:money(x)}):t('settle_pay',{a:who(1),b:who(2),x:money(x)});
   return `<div class="pp">${P}</div><section class="card"><h2>${t('settle_h')}</h2><table class="lines">${[1,2].map(i=>`<tr><td>${who(i)}<small>${t('paid')} ${money(C.paid[i-1])} · ${t('due')} ${money(C.due[i-1])}</small></td><td>${money(C.diff[i-1])}</td></tr>`).join('')}</table><p style="margin-top:10px"><strong>${settle}</strong></p></section>`;}
 /* el reparto dicho en porcentaje de lo que gana cada uno (spec 6k) */
-function splitLine(C){const x=C.shared*C.share[0],y=C.shared*C.share[1];
+function splitLine(C){const x=C.part[0],y=C.part[1];
   if((D.reparto||'ingreso')==='ingreso'&&C.ing[0]>0&&C.ing[1]>0)return t('split_same',{pct:Math.round(C.shared*100/(C.ing[0]+C.ing[1]))+' %',a:who(1),b:who(2),x:money(x),y:money(y)});   // los dos ponen el mismo porcentaje: se dice uno solo
-  const p=i=>C.ing[i]>0?Math.round(C.shared*C.share[i]/C.ing[i]*100)+' %':'—';
+  const p=i=>C.ing[i]>0?Math.round(C.part[i]/C.ing[i]*100)+' %':'—';
   return p(0)===p(1)?t('split_same',{pct:p(0),a:who(1),b:who(2),x:money(x),y:money(y)}):t('split_diff',{a:who(1),b:who(2),pa:p(0),pb:p(1),x:money(x),y:money(y)});}
 function qView(){const Q=quincenas();return `<section class="card"><h2>${t('q_h')}</h2>${Q.map((q,i)=>{const l=q.in-q.out;return `<div class="grp"><div class="grp-h"><strong>${t(i?'q_2':'q_1')}</strong></div><table class="lines"><tr><td>${t('q_in')}</td><td>${money(q.in)}</td></tr><tr><td>${t('q_out')}</td><td>−${money(q.out)}</td></tr><tr class="total"><td>${t('q_left')}</td><td class="${l<0?'bad':''}">${money(l)}</td></tr></table></div>`;}).join('')}<p class="note">${t('q_note')}</p></section>`+coachCard();}
 function mView(){const M=months();return `<section class="card"><h2>${t('m_h')}</h2><div class="scroll"><table class="months"><tr><th>${t('m_month')}</th><th>${t('m_in')}</th><th>${t('m_left')}</th><th>${t('m_sobre')}</th></tr>

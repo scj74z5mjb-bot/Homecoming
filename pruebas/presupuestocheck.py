@@ -86,7 +86,18 @@ def modelo(D):
     else:
         parte1 = gana[0] / (gana[0] + gana[1])
     parte = [parte1, 1 - parte1]
-    toca = [suyo[k] + compartido * parte[k] for k in range(2)]
+    # la parte de cada uno de lo de los dos se redondea una sola vez (spec 6k, tanda 2): la primera al colón más cercano, la segunda es el resto.
+    # Se imitan las operaciones en coma flotante de la página (mismo orden), para que un empate en ,5 caiga igual.
+    if rep == 'otro':
+        s1 = min(100, max(0, 50 if p is None else p)) / 100
+    elif rep == 'mitad' or gana[0] + gana[1] <= 0:
+        s1 = 0.5
+    else:
+        s1 = float(gana[0]) / float(gana[0] + gana[1])
+    x = float(compartido) * s1
+    p1 = math.floor(x) + (1 if x - math.floor(x) >= 0.5 else 0)       # Math.round de JavaScript
+    part = [F(p1), compartido - p1]
+    toca = [suyo[k] + part[k] for k in range(2)]
     dif = [pago[k] - toca[k] for k in range(2)]          # > 0: pagó de más; el otro le pasa eso
     le_queda = [gana[k] - toca[k] for k in range(2)]
 
@@ -145,7 +156,7 @@ def modelo(D):
 
     return {'pareja': pareja, 'entra': entra, 'gastos': tot['gastos'], 'deudas': tot['deudas'], 'ahorro': tot['ahorro'],
             'sale': sale, 'queda': queda, 'anual': anual, 'apartado': apartado, 'gana': gana, 'suyo': suyo, 'pago': pago,
-            'compartido': compartido, 'parte': parte, 'toca': toca, 'dif': dif, 'le_queda': le_queda, 'q': q, 'meses': meses,
+            'compartido': compartido, 'parte': parte, 'part': part, 'toca': toca, 'dif': dif, 'le_queda': le_queda, 'q': q, 'meses': meses,
             'pct_gana': pct_gana, 'regla': regla, 'falta_sobre': falta_sobre, 'n_filas': len(filas), 'filas': filas}
 
 
@@ -194,8 +205,8 @@ FIJOS = [
     # Año: 60,000+15,000+180,000+120,000 = 375,000 → 31,250 al mes. Ahorro 40,000+20,000+31,250 = 91,250 (6,2 → 6 %). Queda 274,750.
     # Lo suyo: Ana 15,000+25,000+20,000+45,000 = 105,000; Luis 12,000+70,000+150,000 = 232,000. De los dos: 858,250.
     # Pagan de su cuenta: Ana 105,000+350,000+32,000+260,000+40,000+31,250 = 818,250; Luis 232,000+28,000+12,000+60,000+25,000+20,000 = 377,000.
-    # Parte de Ana = 850,000 ÷ 1,470,000 = 85/147. Le toca: Ana 105,000 + 858,250×85/147 = 601,267.01; Luis 232,000 + 858,250×62/147 = 593,982.99.
-    # Ana pagó 216,982.99 de más → «Luis le pasa ₡216,983 a Ana». Cada uno pone 858,250 ÷ 1,470,000 = 58,4 → 58 % de lo que gana.
+    # Parte de Ana = 850,000 ÷ 1,470,000 = 85/147: 858,250×85/147 = 496,266.99 → ₡496,267 (una sola vez; Luis el resto, ₡361,983). Le toca: Ana 105,000 + 496,267 = 601,267; Luis 232,000 + 361,983 = 593,983.
+    # Ana pagó 216,983 de más → «Luis le pasa ₡216,983 a Ana». Cada uno pone 858,250 ÷ 1,470,000 = 58,4 → 58 % de lo que gana.
     # Quincena 1: entra 425,000; sale 350,000+25,000+20,000+150,000 + (260,000+60,000+70,000+25,000+31,250)÷2 = 545,000+223,125 = 768,125.
     # Quincena 2: entra 425,000+620,000 = 1,045,000; sale 204,000+223,125 = 427,125.
     # Sobre (40,000 +31,250 por mes): oct 71,250 · nov 102,500 · dic −166,250 (marchamo y regalos 300,000) · ene −135,000 · feb −163,750 (útiles) · mar −132,500.
@@ -204,7 +215,7 @@ FIJOS = [
     dict(nombre='F2 ejemplo Ana y Luis', D=None,
          mano=dict(entra=1470000, gastos=909000, deudas=195000, ahorro=91250, queda=274750, pct=['62 %', '13 %', '6 %'],
                    q=[(425000, 768125), (1045000, 427125)], sobre=[71250, 102500, -166250, -135000, -163750, -132500],
-                   dic_entra=2940000, dic_queda=1744750, toca=[601267.01, 593982.99], pago=[818250, 377000],
+                   dic_entra=2940000, dic_queda=1744750, toca=[601267, 593983], pago=[818250, 377000],
                    split='Cada uno pone el 58 % de lo que gana para lo de los dos: Ana ₡496,267 y Luis ₡361,983.',
                    arreglo='Luis le pasa ₡216,983 a Ana cada mes.', regla='sobre', sugerir=56000)),
 
@@ -249,7 +260,7 @@ FIJOS = [
          anuales=[anual('Marchamo', 220000, 12), anual('Riteve', 24000, 3)], sobreIni=100000, agui=(1500000, 500000)),
          mano=dict(entra=2000000, gastos=730000, deudas=220000, ahorro=20333, queda=1029667, pct=['37 %', '11 %', '1 %'],
                    q=[(250000, 640166), (1750000, 330167)], sobre=[120333, 140666, -59001, -38668, -18335, -22002],
-                   dic_entra=4000000, dic_queda=3029667, toca=[705233.1, 265099.9], pago=[650333, 320000],
+                   dic_entra=4000000, dic_queda=3029667, toca=[705233, 265100], pago=[650333, 320000],
                    split='Daniela pone el 35 % de lo que gana y Esteban el 45 %: Daniela ₡525,233 y Esteban ₡225,100.',
                    arreglo='Daniela le pasa ₡54,900 a Esteban cada mes.', regla='sobre', sugerir=20000)),
 
@@ -426,7 +437,7 @@ def quien(D, k):
 
 LEER = """d => { D = d; const C = calc(), Q = quincenas(), M = months();
   return {calc: {inc: C.inc, g: C.g, d: C.d, a: C.a, left: C.left, ing: C.ing, own: C.own, paid: C.paid, shared: C.shared,
-                 share: C.share, due: C.due, diff: C.diff, nR: C.R.length},
+                 share: C.share, part: C.part, due: C.due, diff: C.diff, nR: C.R.length},
           q: Q.map(x => ({inn: x.in, out: x.out})),
           months: M.map(m => ({k: m.k, mo: m.mo, y: m.y, inn: m.inn, out: m.out, left: m.left, sobre: m.sobre, agui: m.agui})),
           split: D.pareja ? splitLine(C) : null, coach: coach(), anual: yearTotal(), apartado: yearMonthly()}; }"""
@@ -449,7 +460,7 @@ def revisar_numeros(esc, P):
         cerca('reparto.pasa', esc, C['diff'][i], M['dif'][i])
         if M['pareja']:
             cerca('reparto.parte', esc, C['share'][i], M['parte'][i], 1e-9)
-            cerca('reparto.su_parte', esc, C['shared'] * C['share'][i], M['compartido'] * M['parte'][i])
+            igual('reparto.su_parte', esc, C['part'][i], M['part'][i])
     cerca('reparto.compartido', esc, C['shared'], M['compartido'])
     for i in range(2):
         cerca('quincena.entra', esc, P['q'][i]['inn'], M['q'][i]['in'])
@@ -468,6 +479,8 @@ def revisar_numeros(esc, P):
     cerca('inv.quincenas_entra', esc, P['q'][0]['inn'] + P['q'][1]['inn'], C['inc'])
     cerca('inv.quincenas_sale', esc, P['q'][0]['out'] + P['q'][1]['out'], C['g'] + C['d'] + C['a'])
     cerca('inv.le_queda', esc, (C['ing'][0] - C['due'][0]) + (C['ing'][1] - C['due'][1]), C['left'])
+    igual('inv.partes_suman_lo_compartido', esc, C['part'][0] + C['part'][1], C['shared'])   # cada parte en colones enteros, sin ₡1 de más ni de menos
+    igual('inv.partes_enteras', esc, all(float(x).is_integer() for x in C['part']), True)
     antes = D.get('sobreIni') or 0
     for pm in P['months']:
         pagos = sum(a['monto'] or 0 for a in D['anuales'] if a['mes'] == pm['mo'])
@@ -604,7 +617,7 @@ def revisar_pantalla(pg, esc, M):
             if M['pareja']:
                 igual('pantalla.dos_frases', esc, len(R['fuertes']), 2)
                 for i, filas in enumerate(R['personas']):
-                    for v, e in zip(filas, [M['gana'][i], -M['suyo'][i], -M['compartido'] * M['parte'][i], M['le_queda'][i]]):
+                    for v, e in zip(filas, [M['gana'][i], -M['suyo'][i], -M['part'][i], M['le_queda'][i]]):
                         cerca('pantalla.persona', esc, plata(v), e)
                 for i, (small, v) in enumerate(R['arreglo'] or []):
                     m = re.match(r'^Paga de su cuenta (' + PLATA + r') · Le toca (' + PLATA + r')$', small)
