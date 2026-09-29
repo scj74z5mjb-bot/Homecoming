@@ -76,7 +76,7 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .btn:active{transform:scale(.99)}
 .btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btnrow .btn{flex:1;min-width:140px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips.order .chip{flex:1 1 auto;justify-content:center;text-align:center} /* v7.48 · orden de ataque: llenan el ancho; apilados, del mismo ancho */
 .chip{border:1px solid var(--line);background:var(--card);font-size:.875rem;padding:9px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;color:var(--muted)}
 .chip.on{color:var(--cta);background:var(--accent-soft);border-color:var(--cta)}
 .step-row{border-bottom:1px solid var(--hair)}.step-row:last-child{border:0}
@@ -1321,7 +1321,7 @@ function vDebts(){
   <section class="card" id="planCard"><span class="card-art">${art('scale')}</span><div class="eyebrow">${t('plan_h')}</div><div class="big">${money(S.budget)}</div><p class="money">${t('per_month')}</p>
     <p class="body">${budgetLine}</p>${order?`<p class="body" id="planOrder">${order}</p>`:''}
     <div class="eyebrow" style="margin-top:18px">${t('plan_order')}</div>
-    <div class="chips"><button class="chip ${S.method==='snowball'?'on':''}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
+    <div class="chips order"><button class="chip ${S.method==='snowball'?'on':''}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
     <p class="hint methods-line">${t('plan_methods')} ${termBtn('snowball',false)} · ${termBtn('avalanche',false)}</p>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
     ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="dhist" data-id="${esc(x.d.id)}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):(x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t('wz5_min_more',{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t('wz5_min'))+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
