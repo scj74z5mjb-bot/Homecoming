@@ -885,6 +885,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 
 **v7.48 (2026-09-29):** Wilmer aprobó («si dale»): en Deudas, los dos botones de «Orden de ataque» llenan el ancho; si no caben lado a lado (320 px), quedan uno debajo del otro del mismo ancho, con el texto centrado.
 
+**v7.49 (2026-09-29):** Wilmer pidió revisar formularios y hojas en tamaños de iPhone (SE, 13/14, Pro Max y 320 px). Las 16 hojas y los 6 pasos de Armá tu plan tienen el mismo margen (22 px por lado en las hojas); campos, botones anchos y filas de dos campos calzan con ese margen. Único desfase: el campo de fecha medía 50 px y los demás 48 (en «Ya pagué» y «Me cayó plata extra»); ahora mide 48, como todos. Nuevo: un agente revisor (`.claude/agents/revisor-iphone.md`) y la prueba `margenestest.py`.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
