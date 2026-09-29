@@ -243,6 +243,37 @@ async def borrada_no_vuelve(b,api):
   R['mismo_plan']=await A.ev("FZ.state()")==await B.ev("FZ.state()")
   return R
 
+VAULT="(async(r)=>{const K=await syncKeys(r);return (await syncReq('GET','/v/'+K.vid,null,K.tok)).s})"
+async def rotar_carreras(b,api):
+  """Regresiones de v7.42 halladas en la verificación: con un respaldo en camino, la clave nueva se guarda al tocar; «Apagar» después
+  gana; pedir otra clave sin confirmarla no la activa."""
+  R={}
+  for modo in ('guardar','apagar','otra'):
+    key,A,B=await par(b,api,{'guardar':12,'apagar':13,'otra':14}[modo])
+    A.f['hold']=2500
+    t1=asyncio.ensure_future(A.ev("syncNow()")); await asyncio.sleep(0.3)
+    k2=await A.ev("(()=>{syncPend={r:b32(rnd(20)),old:SY.r};shSyncConf();$('syConf').value=syncPend.r.slice(-4);return syncPend.r})()")
+    t2=asyncio.ensure_future(A.ev("syncConfirm()")); await asyncio.sleep(0.3)
+    if modo=='guardar':
+      R['clave_nueva_guardada_al_tocar']=await A.ev(f"(JSON.parse(localStorage.getItem(SYNC_KEY)||'null')||{{}}).r==='{k2}'")
+    if modo=='apagar':
+      await A.ev("(async()=>{closeSheet(true);FZ.fake('sync-stop');await FZ.wait(30);answer(true);await FZ.wait(30);})()")
+    if modo=='otra':
+      k3=await A.ev("(async()=>{closeSheet(true);FZ.fake('sync-rot');await FZ.wait(30);answer(true);await FZ.wait(60);return syncPend&&syncPend.r})()")
+    await t1; await t2; A.f['hold']=0
+    await A.ev("(async()=>{while(syncBusy)await FZ.wait(10)})()"); await A.pg.wait_for_timeout(300)
+    if modo=='guardar':
+      R['guardar_boveda_nueva']=await A.ev(VAULT+f"('{k2}')")==200
+    if modo=='apagar':
+      R['apagar_gana']=await A.ev("SY===null&&!localStorage.getItem(SYNC_KEY)")
+      R['apagar_no_crea_boveda']=await A.ev(VAULT+f"('{k2}')")==404
+    if modo=='otra':
+      R['otra_se_queda_la_confirmada']=await A.ev(f"!!SY&&SY.r==='{k2}'")
+      R['otra_sin_confirmar_no_existe']=bool(k3) and await A.ev(VAULT+f"('{k3}')")==404
+      R['otra_confirmada_existe']=await A.ev(VAULT+f"('{k2}')")==200
+    for c in list(b.contexts): await c.close()
+  return R
+
 async def control(b,api):
   """Control (ya funcionaba): cambiar algo mientras llega la respuesta, y dos teléfonos a la vez (409)."""
   key,A,B=await par(b,api,5)
@@ -268,12 +299,15 @@ async def fusion(b,api):
     aplicar_quita_lo_que_falta:(()=>{const s0=S.earned,d0=S.dismissed;S.earned=['x'];S.dismissed={a:true};const o=shared();delete o.earned;delete o.dismissed;applyShared(o);const r=S.earned===undefined&&S.dismissed===undefined;S.earned=s0;S.dismissed=d0;return r;})()};})()""")
 
 # ---------- service worker: servidor estático de app/ que cuenta pedidos y puede fallar ----------
-class St: modo='ok'; log=[]
+class St: modo='ok'; log=[]; redir={}
 class H(http.server.BaseHTTPRequestHandler):
   protocol_version='HTTP/1.1'
   def log_message(s,*a): pass
   def do_GET(s):
     ruta=s.path.split('?')[0]; modo=s.headers.get('Sec-Fetch-Mode','')
+    if ruta in St.redir:
+      s.send_response(301); s.send_header('Location',St.redir[ruta]); s.send_header('Content-Length','0'); s.end_headers(); St.log.append((ruta,301,modo)); return
+    if ruta=='/guia': ruta='/guia.html'
     if St.modo=='503' and ruta in ('/','/index.html'):
       c=b'<!doctype html><title>Error</title><h1>Error 503</h1>'; s.send_response(503); s.send_header('Content-Type','text/html'); s.send_header('Content-Length',str(len(c))); s.end_headers(); s.wfile.write(c)
       St.log.append((ruta,503,modo)); return
@@ -319,16 +353,42 @@ async def service_worker(b,_api):
     except Exception: pass
   return R
 
+async def sw_redireccion(b,_api):
+  """v7.43 · el service worker deja que el navegador siga una redirección (Pretty URLs de Netlify): la guía abre con internet y sin él."""
+  St.redir={'/guia.html':'/guia'}; St.modo='ok'
+  srv=TS(('127.0.0.1',PUERTO+51),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
+  U=f'http://127.0.0.1:{PUERTO+51}/'; R={}
+  try:
+    ctx=await b.new_context(viewport={'width':390,'height':844}); pg=await ctx.new_page()
+    await pg.goto(U); await pg.wait_for_function("navigator.serviceWorker&&navigator.serviceWorker.ready.then(()=>true)",timeout=60000)
+    await pg.wait_for_timeout(2500); await pg.reload(); await pg.wait_for_timeout(1500)
+    await pg.goto(U+'guia.html'); await pg.wait_for_timeout(1200)
+    R['guia_con_internet']='guía' in (await pg.title())
+    srv.shutdown(); srv.server_close()
+    try: await pg.goto(U+'guia.html')
+    except Exception: pass
+    await pg.wait_for_timeout(1200)
+    try: R['guia_sin_internet']='guía' in (await pg.title())
+    except Exception: R['guia_sin_internet']=False
+    await ctx.close()
+  finally:
+    St.redir={}
+    try: srv.shutdown()
+    except Exception: pass
+  return R
+
 CASOS=[('syn01_put_cortado',put_cortado),('syn11_un_404',un_404),('syn07_unirse',unirse_sin_logros_propios),('syn08_logro_deshecho',logro_deshecho),
        ('syn10_rotar_solo_get',lambda b,a:rotar_en_camino(b,a,False)),('syn10_rotar_con_put',lambda b,a:rotar_en_camino(b,a,True)),
-       ('syn05_arma_tu_plan',arma_tu_plan),('syn05_quitar_en_el_plan',arma_tu_plan_quita),('syn06_hojas_abiertas',hojas_abiertas),('syn13_escribir_en_el_plan',escribir_en_el_plan),('syn09_borrada_no_vuelve',borrada_no_vuelve),
-       ('control',control),('fusion',fusion),('sw_art04_art05',service_worker)]
+       ('syn05_arma_tu_plan',arma_tu_plan),('syn05_quitar_en_el_plan',arma_tu_plan_quita),('syn06_hojas_abiertas',hojas_abiertas),('syn13_escribir_en_el_plan',escribir_en_el_plan),('syn09_borrada_no_vuelve',borrada_no_vuelve),('v743_rotar_carreras',rotar_carreras),
+       ('control',control),('fusion',fusion),('sw_art04_art05',service_worker),('sw_redireccion',sw_redireccion)]
 
 async def main():
   R={}; errs=[]
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
+    solo=[x for x in _os.environ.get('SOLO','').split(',') if x]   # SOLO=caso1,caso2 corre solo esos
     for i,(n,f) in enumerate(CASOS):
+      if solo and n not in solo: continue
       port=PUERTO+i; srv=subprocess.Popen(['node',_os.path.join(RAIZ,'servidor','local.mjs'),str(port)],stdout=subprocess.PIPE,text=True); srv.stdout.readline()
       t0=time.time()
       try:
