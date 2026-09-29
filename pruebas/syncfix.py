@@ -2,6 +2,8 @@ import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
 # v7.42 · arreglos del respaldo cifrado (spec 6j) que salieron de la revisión con agentes (usa assert).
+# Fase 2: Armá tu plan junta lo que llegó mientras estaba abierto, las hojas guardan solo lo que cambiaste, y una sincronización
+# no borra lo que estás escribiendo en Armá tu plan, y lo borrado en un teléfono no vuelve con el saldo viejo.
 # Cada caso falló con v7.41 y tiene que pasar ahora: la cuenta cuadra con red mala, un 404 que no es de la bóveda no desconecta,
 # al unirse no se suben logros propios, un logro deshecho no vuelve, rotar la clave con un respaldo en camino no lo apaga,
 # y el service worker baja la app una sola vez y nunca guarda un error encima de ella.
@@ -21,6 +23,7 @@ FZ=r"""window.FZ={wait:ms=>new Promise(r=>setTimeout(r,ms)),
  click(sel){const b=document.querySelector(sel);if(!b)throw new Error('falta '+sel);b.click();},
  fake(action,data){const b=document.createElement('button');b.dataset.action=action;Object.assign(b.dataset,data||{});b.style.display='none';document.body.appendChild(b);b.click();b.remove();},
  async undo(){FZ.clean();FZ.fake('undo-pay');await FZ.wait(5);answer(true);await FZ.wait(20);FZ.clean();},
+ async add(name,bal,apr,min,due){FZ.clean();shDebt('');$('dName').value=name;$('dBal').value=bal;$('dApr').value=apr;$('dMin').value=min;$('dDue').value=due;FZ.click('[data-action=debt-save]');FZ.clean();return S.debts[S.debts.length-1].id;},
  async ess(v){FZ.clean();shEss();$('eEss').value=v;FZ.click('[data-action=ess-save]');FZ.clean();return S.essentials;},
  state(){return JSON.stringify(shared());}};"""
 LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true)"
@@ -153,6 +156,93 @@ async def rotar_en_camino(b,api,cambio):
           'boveda_nueva_existe':guardada==200,'toast_listo':'Listo: tu respaldo está activado.' in await A.ev("$('toast').textContent"),
           'el_otro_queda_fuera':not rB['on'],'lleva_el_salario':(await A.ev("S.salary"))==(1600000 if cambio else 1450000)}
 
+async def arma_tu_plan(b,api):
+  """syn-05: A abre Armá tu plan y le cambia el nombre a una deuda; B paga, agrega una deuda y sube el pago al mes; A termina el plan."""
+  key,A,B=await par(b,api,7)
+  await A.ev("wizOpen()")
+  await A.ev("wiz.debts.find(d=>d.id==='d2').name='Préstamo (Ana)';wiz.method='avalanche'")
+  await B.ev("FZ.pay('d1',30000)"); nueva=await B.ev("FZ.add('Nueva de B',300000,20,15000,10)")
+  await B.ev("S.budget=S.budget+10000;save(true)"); pres=await B.ev("S.budget")
+  await B.sync(); await A.sync()
+  await A.ev("wizFinish()"); await A.sync(); await B.sync(); await A.sync()
+  st=json.loads(await B.ev("FZ.state()")); D={d['id']:d for d in st['debts']}
+  return {'deuda_nueva_de_B_sigue':nueva in D,'pago_de_B_baja_el_saldo':D.get('d1',{}).get('balance')==620000-30000,
+          'pago_de_B_en_el_historial':any(p['debt']=='d1' and p['total']==30000 for p in st['payments']),
+          'nombre_de_A_se_aplica':D.get('d2',{}).get('name')=='Préstamo (Ana)','camino_de_A_se_aplica':st['method']=='avalanche',
+          'pago_al_mes_de_B_se_queda':st['budget']==pres,'mismo_plan':await A.ev("FZ.state()")==await B.ev("FZ.state()")}
+
+async def arma_tu_plan_quita(b,api):
+  """syn-05 (control): quitar una deuda y cambiar el pago al mes dentro de Armá tu plan sigue funcionando con el respaldo encendido."""
+  key,A,B=await par(b,api,8)
+  await A.ev("wizOpen();wiz.debts=wiz.debts.filter(d=>d.id!=='d3');wiz.budget=wiz.budget+50000")
+  quiero=await A.ev("wiz.budget")
+  await A.ev("wizFinish()"); await A.sync(); await B.sync()
+  st=json.loads(await B.ev("FZ.state()"))
+  return {'deuda_quitada':not any(d['id']=='d3' for d in st['debts']),'pago_al_mes_nuevo':st['budget']==quiero,'plan_hecho':st['planDone'] is True}
+
+async def hojas_abiertas(b,api):
+  """syn-06: A abre una hoja (deuda, Ajustes, gasto del año) y cambia un solo campo; mientras, llega lo de B; A guarda."""
+  key,A,B=await par(b,api,9)
+  R={}
+  await A.ev("FZ.clean();shDebt('d1')")
+  await B.ev("FZ.pay('d1',30000)"); await B.sync(); await A.sync()
+  await A.ev("$('dName').value='Tarjeta BAC (Ana)';FZ.click('[data-action=debt-save]');FZ.clean()")
+  await A.sync(); await B.sync()
+  d1=json.loads(await B.ev("JSON.stringify(S.debts.find(d=>d.id==='d1'))"))
+  R['deuda_saldo_de_B_se_queda']=d1['balance']==620000-30000; R['deuda_nombre_de_A']=d1['name']=='Tarjeta BAC (Ana)'
+  await A.ev("FZ.clean();shSettings()")
+  await B.ev("S.salary=1600000;save(true)"); await B.sync(); await A.sync()
+  await A.ev("$('sEss').value='700000';FZ.click('[data-action=settings-save]');FZ.clean()")
+  await A.sync(); await B.sync()
+  R['ajustes_salario_de_B_se_queda']=await B.ev("S.salary===1600000"); R['ajustes_lo_basico_de_A']=await B.ev("S.essentials===700000")
+  yid=await A.ev("S.yearly[0].id")
+  await A.ev(f"FZ.clean();shYearly('{yid}')")
+  await B.ev(f"S.yearly.find(y=>y.id==='{yid}').amount=99000;save(true)"); await B.sync(); await A.sync()
+  await A.ev("$('yName').value='Marchamo (Ana)';FZ.click('[data-action=yearly-save]');FZ.clean()")
+  await A.sync(); await B.sync()
+  y=json.loads(await B.ev(f"JSON.stringify(S.yearly.find(y=>y.id==='{yid}'))"))
+  R['gasto_monto_de_B_se_queda']=y['amount']==99000; R['gasto_nombre_de_A']=y['name']=='Marchamo (Ana)'
+  # lo que sí cambiás se guarda (todos los campos de la deuda)
+  await A.ev("FZ.clean();shDebt('d1');$('dBal').value='500000';$('dApr').value='30';$('dMin').value='40000';$('dDue').value='9';document.querySelector('#dType [data-v=loan]').click();$('dIns').value='5000';FZ.click('[data-action=debt-save]');FZ.clean()")
+  R['deuda_todo_lo_cambiado']=await A.ev("(d=>d.balance===500000&&d.apr===30&&d.min===40000&&d.due===9&&d.type==='loan'&&d.ins===5000)(S.debts.find(d=>d.id==='d1'))")
+  await A.ev("FZ.clean();shDebt('d1');document.querySelector('#dType [data-v=card]').click();FZ.click('[data-action=debt-save]');FZ.clean()")
+  R['tarjeta_sin_poliza']=await A.ev("(d=>d.type==='card'&&d.ins===0)(S.debts.find(d=>d.id==='d1'))")
+  await A.ev(f"FZ.clean();shYearly('{yid}');$('yMon').value='3';document.querySelector('#yRep [data-v=\"1\"]').click();FZ.click('[data-action=yearly-save]');FZ.clean()")
+  R['gasto_mes_y_una_vez']=await A.ev(f"(y=>y.month===3&&y.once===true)(S.yearly.find(y=>y.id==='{yid}'))")
+  return R
+
+async def escribir_en_el_plan(b,api):
+  """syn-13: A escribe una deuda en Armá tu plan; llega un cambio de B; lo escrito se queda y el cambio de B también."""
+  key,A,B=await par(b,api,10)
+  await A.ev("wizOpen();wizNext()")
+  await A.ev("$('wName').value='Mi tarjeta nueva';$('wBal').value='123456'")
+  await B.ev("S.salary=1600000;save(true)"); await B.sync(); await A.sync()
+  quedo=await A.ev("!!$('wName')&&$('wName').value==='Mi tarjeta nueva'&&$('wBal').value==='123456'")
+  llego=await A.ev("S.salary===1600000")
+  await A.ev("wiz=null;render()")
+  return {'lo_escrito_se_queda':quedo,'lo_de_B_llega':llego,'al_salir_se_ve':await A.ev("document.body.innerText.length>0")}
+
+async def borrada_no_vuelve(b,api):
+  """syn-09: B paga toda la d2 y la borra; A, sin internet, le cambia el nombre. Y: A borra la d3 mientras B deshace un pago de la d3."""
+  key,A,B=await par(b,api,11)
+  await A.ctx.set_offline(True)
+  b0=await B.ev(BAL%'d2'); await B.ev(f"FZ.pay('d2',{int(b0)})"); await B.sync()
+  await B.ev("(async()=>{FZ.clean();const p=debtRemove('d2');await FZ.wait(5);answer(true);await p;FZ.clean();})()"); await B.sync()
+  await A.ev("FZ.clean();shDebt('d2');$('dName').value='Préstamo (renombrado)';FZ.click('[data-action=debt-save]');FZ.clean()")
+  await A.ctx.set_offline(False); await A.pg.wait_for_timeout(30); await A.sync(); await B.sync()
+  st=json.loads(await B.ev("FZ.state()"))
+  R={'deuda_borrada_no_vuelve':not any(d['id']=='d2' for d in st['debts']),'pago_total_sigue_en_el_historial':any(p['debt']=='d2' and p['total']==int(b0) for p in st['payments'])}
+  await B.ev("FZ.pay('d3',20000)"); await B.sync(); await A.sync()
+  await A.ctx.set_offline(True)
+  await A.ev("(async()=>{FZ.clean();const p=debtRemove('d3');await FZ.wait(5);answer(true);await p;FZ.clean();})()")
+  await B.ev("FZ.undo()"); await B.sync()
+  await A.ctx.set_offline(False); await A.pg.wait_for_timeout(30); await A.sync(); await B.sync()
+  st=json.loads(await B.ev("FZ.state()"))
+  R['pago_deshecho_no_revive']=not any(p['debt']=='d3' and p['total']==20000 for p in st['payments'])
+  R['d3_quitada']=not any(d['id']=='d3' for d in st['debts'])
+  R['mismo_plan']=await A.ev("FZ.state()")==await B.ev("FZ.state()")
+  return R
+
 async def control(b,api):
   """Control (ya funcionaba): cambiar algo mientras llega la respuesta, y dos teléfonos a la vez (409)."""
   key,A,B=await par(b,api,5)
@@ -210,7 +300,7 @@ async def service_worker(b,_api):
     R['instala_baja_la_app_una_vez']=len(app)==1
     await pg.reload(); await pg.wait_for_timeout(2000)
     c1=await pg.evaluate(CACHE); k=[x for x in c1 if x.startswith('homecoming-')]
-    R['cache_con_la_version']=k==['homecoming-v7.42'] or (len(k)==1 and k[0].startswith('homecoming-v7.'))
+    R['cache_con_la_version']=(len(k)==1 and k[0].startswith('homecoming-v7.'))
     R['guarda_index_una_vez']=len(k)==1 and c1[k[0]]['idx']==200 and c1[k[0]]['claves'].count('/index.html')==1 and '/' not in c1[k[0]]['claves']
     R['con_service_worker']=(await pg.evaluate(ESTADO))['ctrl']
     St.modo='503'
@@ -231,6 +321,7 @@ async def service_worker(b,_api):
 
 CASOS=[('syn01_put_cortado',put_cortado),('syn11_un_404',un_404),('syn07_unirse',unirse_sin_logros_propios),('syn08_logro_deshecho',logro_deshecho),
        ('syn10_rotar_solo_get',lambda b,a:rotar_en_camino(b,a,False)),('syn10_rotar_con_put',lambda b,a:rotar_en_camino(b,a,True)),
+       ('syn05_arma_tu_plan',arma_tu_plan),('syn05_quitar_en_el_plan',arma_tu_plan_quita),('syn06_hojas_abiertas',hojas_abiertas),('syn13_escribir_en_el_plan',escribir_en_el_plan),('syn09_borrada_no_vuelve',borrada_no_vuelve),
        ('control',control),('fusion',fusion),('sw_art04_art05',service_worker)]
 
 async def main():
