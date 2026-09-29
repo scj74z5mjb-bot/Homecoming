@@ -1590,7 +1590,7 @@ function stepsHTML(){const L=stepsList().slice(0,3);if(!L.length)return '';const
     ${L.map((s,i)=>`<div class="step-row" data-step="${s.k}"><button class="step" ${s.a}><span class="n">0${i+1}</span><span class="c"><strong>${s.t}</strong><span>${s.b}</span></span><span class="chev">›</span></button>${s.no?`<button class="step-no" data-action="dismiss" data-k="${s.k}">${t('st_year_no')}</button>`:''}</div>`).join('')}</section>`;}
 
 let wiz=null;
-function wizOpen(){if(tourI>=0)endTour();wizDir='fade';wiz={step:0,edit:null,debts:S.debts.filter(d=>!isOnbDebt(d)).map(d=>({...d})),budget:S.budget||0,fund:S.fund.monthly||0,method:S.method||'snowball'};wiz.more=S.budget>0&&!S.debts.some(isOnbDebt)?Math.max(0,Math.round(S.budget-wizMins())):null;render();} /* v7.33 · el paso 2 pregunta lo de más (6e9 A) */
+function wizOpen(){if(tourI>=0)endTour();wizDir='fade';wiz={step:0,edit:null,debts:S.debts.filter(d=>!isOnbDebt(d)).map(d=>({...d})),budget:S.budget||0,fund:S.fund.monthly||0,method:S.method||'snowball'};wiz.base={debts:S.debts.map(d=>({...d})),budget:wiz.budget,fund:wiz.fund,method:wiz.method}; /* v7.43 · lo que había al abrir, para juntar al terminar (syn-05) */wiz.more=S.budget>0&&!S.debts.some(isOnbDebt)?Math.max(0,Math.round(S.budget-wizMins())):null;render();} /* v7.33 · el paso 2 pregunta lo de más (6e9 A) */
 const wizMins=()=>wiz.debts.reduce((s,d)=>s+dueMin(d),0),wizLive=()=>wiz.debts.filter(d=>d.balance>.005).length; /* v7.25 · solo deudas con saldo, lo que se puede cobrar */
 function wizRead(){const ty=(document.querySelector('#wType .on')||{dataset:{v:'card'}}).dataset.v,unk=$('wUnk').checked,aprTxt=$('wApr').value.trim();
   const d={id:uid(),name:$('wName').value.trim(),type:ty,balance:num('wBal'),apr:unk?capRate():num('wApr'),aprUnknown:unk,min:num('wMin'),due:Math.round(num('wDue')),ins:ty==='loan'&&$('wIns')?num('wIns'):0};
@@ -1607,8 +1607,9 @@ function wizNext(){wizDir='fwd';const st=wiz.step;
   else if(st===3){wiz.fund=num('wFund');wiz.step=wizLive()>1?4:5;if(wizLive()<=1)wiz.method=S.method||'snowball';}
   render();}
 function wizBack(){if(!wiz)return;if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!==''){wiz.more=Math.max(0,num('wBudget'));wiz.budget=wizMins()+wiz.more;}if(wiz.step===3&&$('wFund')&&String($('wFund').value).trim()!=='')wiz.fund=num('wFund');wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&wizLive()<=1){wiz.step=3;}else wiz.step--;render();}
-function wizFinish(){const keep=new Set(wiz.debts.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
-  S.debts=wiz.debts.map(d=>{const x={...d};delete x.onb;return x;});S.budget=wiz.budget;S.fund.monthly=wiz.fund;S.method=wiz.method;S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
+function wizFinish(){const B=wiz.base,mine=wiz.debts.map(d=>{const x={...d};delete x.onb;return x;}); /* v7.43 · se junta con lo que llegó de otro teléfono mientras estaba abierto (pagos, deudas nuevas); pago, ahorro y camino solo si los cambiaste aquí (syn-05) */
+  const out=B?mergeList(B.debts,mine,S.debts):mine,keep=new Set(out.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
+  S.debts=out;if(!B||wiz.budget!==B.budget)S.budget=wiz.budget;if(!B||wiz.fund!==B.fund)S.fund.monthly=wiz.fund;if(!B||wiz.method!==B.method)S.method=wiz.method;if(B&&S.budget<mins())S.budget=mins();S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
 /* v7.27 · las cuentas a la vista (6e7): filas con etiqueta y monto; el rojo solo para lo que bloquea o no deja bajar la deuda */
 function brkRow(label,val,cls){return `<div class="brk-row${cls?' '+cls:''}"><span>${label}</span><strong>${val}</strong></div>`;}
 /* v7.33 · paso 2 (6e9 A): se escribe lo de más; debajo, una sola línea del mismo motor, sin cuentas */
