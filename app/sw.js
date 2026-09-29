@@ -1,5 +1,5 @@
 // Homecoming v7 service worker: works offline, updates when online.
-const CACHE='homecoming-v7.44';
+const CACHE='homecoming-v7.45';
 const CORE=["./guia.html","./encuesta.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon-180.png"];
 /* v7.42 · la app se baja una sola vez por versión y se guarda como ./index.html, que es la llave que usa la navegación (art-05) */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>fetch('./').then(res=>{if(!res.ok)throw new Error('index '+res.status);return c.put('./index.html',res);}).then(()=>c.addAll(CORE))).then(()=>self.skipWaiting()));});
