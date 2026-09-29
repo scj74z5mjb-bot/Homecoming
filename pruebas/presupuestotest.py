@@ -4,6 +4,8 @@ CHROME=_os.environ.get('CHROME') or None
 # Borrador del presupuesto (spec 6k): los arreglos sin decisión de la revisión del 2026-09-29 (usa assert).
 # Montos con decimales como la app; el primer toque después de escribir funciona; un solo porcentaje; «Empezar con mis números» como la app;
 # opción elegida visible y anunciada; a 320 px en una columna; etiquetas; abrir trae a la vista; CSV sin fórmulas; borrador viejo.
+# Tanda 2 (ronda de cierre): al salir de un campo todo queda al día sin re-dibujar (R1–R4), la parte de cada uno en pareja se redondea
+# una vez (Y1), porcentajes de «Otro» (N1–N3), etiqueta del campo gris (B4), fila abierta o nueva a la vista (N5, Y2), total del grupo (N6).
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -11,8 +13,8 @@ async def main():
   R={}
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
-    async def nueva(W=390,tema='light'):
-      ctx=await b.new_context(viewport={'width':W,'height':700},color_scheme=tema,accept_downloads=True)
+    async def nueva(W=390,tema='light',H=700):
+      ctx=await b.new_context(viewport={'width':W,'height':H},color_scheme=tema,accept_downloads=True)
       pg=await ctx.new_page();errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.clock.set_fixed_time('2026-09-29T10:00:00-06:00');await pg.goto(APP);await pg.wait_for_timeout(200)
@@ -68,6 +70,55 @@ async def main():
     await pg.goto(APP);await pg.wait_for_timeout(200)
     R['old_draft']=await pg.evaluate("Array.isArray(D.anuales)&&Array.isArray(D.g.ahorro)&&calc().left===400000&&document.querySelectorAll('.tabs button').length===4")
     R['errors_old']=errs;await ctx.close()
+    # tanda 2: al salir de un campo, lo que depende de él queda al día sin re-dibujar
+    ctx,pg,errs=await nueva()
+    await pg.click('[data-a=example]');await pg.wait_for_timeout(150)
+    await pg.evaluate("D.reparto='otro';D.pct1=50;save();tab='result';render()");await pg.wait_for_timeout(100)
+    await pg.fill('#pct1','30');await pg.press('#pct1','Tab');await pg.wait_for_timeout(100)
+    R['r1_otro_se_pone_al_dia']=await pg.evaluate("$('pct2').value")=='70'
+    R['b4_campo_gris_con_etiqueta']=await pg.evaluate("(()=>{const l=document.querySelector('label[for=pct2]');return !!l&&l.textContent.includes('Luis')})()")
+    await pg.evaluate("D.pct1=64.1;save();render()")
+    R['n1_sin_basura_de_coma']=await pg.evaluate("$('pct2').value")=='35.9'
+    await pg.evaluate("D.pct1=33.5;save();render()")
+    R['n2_porcentajes_suman_100']=sum(await pg.evaluate("[...document.querySelectorAll('#pairOut .pp .card tr:nth-child(3) td:first-child')].map(td=>+td.textContent.match(/(\\d+) %/)[1])"))==100
+    await pg.evaluate("D.pct1=70;save();render()")
+    await pg.click('#pct1');await pg.press('#pct1','End');await pg.press('#pct1','Backspace');await pg.press('#pct1','Backspace');await pg.press('#pct1','Tab');await pg.wait_for_timeout(100)
+    R['n3_vacio_no_cambia']=await pg.evaluate("[D.pct1,$('pct1').value]")==[70,'70']
+    # Y1: mitad y mitad de ₡44,399 entre dos que ganan ₡100,000: nada se va por ₡1
+    R['y1_partes_enteras']=await pg.evaluate("""(()=>{D.pareja=true;D.n1='Ana';D.n2='Luis';D.ing=[{id:'a',quien:1,nombre:'A',monto:100000,cada:'mes',dia:30},{id:'b',quien:2,nombre:'B',monto:100000,cada:'mes',dia:30}];
+      Object.keys(D.g).forEach(k=>D.g[k]=[]);D.anuales=[];D.g.casa=[{id:'c',nombre:'Alquiler',monto:44399,de:0,paga:1,q:'1'}];D.reparto='mitad';save();tab='result';render();
+      const C=calc(),n=e=>+e.textContent.replace(/[^0-9-]/g,''),queda=[...document.querySelectorAll('#pairOut .pp tr.total td:last-child')].map(n),parte=[...document.querySelectorAll('#pairOut .pp .card tr:nth-child(3) td:last-child')].map(n).map(Math.abs);
+      return C.part.join()==='22200,22199'&&parte.join()==='22200,22199'&&queda.join()==='77800,77801'&&queda[0]+queda[1]===C.left&&$('pairLine').textContent.includes('Ana ₡22,200 y Luis ₡22,199');})()""")
+    # R2: cambiar un gasto del año pone al día la fila automática y el total de Ahorro
+    await pg.evaluate("D=example();tab='build';OPEN=D.anuales[2].id;save();render()")
+    fid=await pg.evaluate("'#f-'+D.anuales[2].id+'-m'")
+    await pg.fill(fid,'240000');await pg.press(fid,'Tab');await pg.wait_for_timeout(100)
+    R['r2_fila_automatica_y_total']=await pg.evaluate("""(()=>{const g=document.querySelector('.grp[data-grp=ahorro]'),n=e=>+e.textContent.replace(/[^0-9]/g,''),tot=n(g.querySelector('.grp-h .hint')),filas=[...g.querySelectorAll('.line .amt')].map(n);
+      return tot===filas.reduce((a,b)=>a+b,0)&&n(document.querySelector('[data-auto] .amt'))===yearMonthly();})()""")
+    # R3: cambiar un nombre lo cambia en etiquetas, subtítulos y menús
+    await pg.evaluate("OPEN=D.g.casa[0].id;render()")
+    await pg.fill('#n1','Sofía');await pg.press('#n1','Tab');await pg.wait_for_timeout(100)
+    R['r3_nombre_en_todos_lados']=await pg.evaluate("""document.querySelector('label[for=agui1]').textContent==='Sofía'&&![...document.querySelectorAll('#view small')].some(s=>s.textContent.includes('Ana'))&&[...document.querySelectorAll('select[data-f=de] option[value="1"]')].every(o=>o.textContent==='Sofía')""")
+    # R4: el campo muestra lo que se guardó
+    mid=await pg.evaluate("'#f-'+D.g.casa[0].id+'-m'")
+    await pg.fill(mid,'45000,50');await pg.press(mid,'Tab');await pg.wait_for_timeout(100)
+    R['r4_campo_muestra_lo_guardado']=await pg.evaluate(f"[D.g.casa[0].monto,document.querySelector('{mid}').value]")==[45001,'45,001']
+    # N6: el total del grupo suma las filas ya redondeadas
+    await pg.evaluate("D.g.deudas=[{id:'x',nombre:'a',monto:20000.5,de:1,paga:1,q:'m'},{id:'y',nombre:'b',monto:15000.5,de:1,paga:1,q:'m'}];OPEN='';save();render()")
+    R['n6_total_del_grupo']=await pg.evaluate("+document.querySelector('.grp[data-grp=deudas] .grp-h .hint').textContent.replace(/[^0-9]/g,'')===calc().d")
+    R['errors_tanda2']=errs;await ctx.close()
+    # N5 e Y2 a 320×568: una fila abierta o nueva queda debajo de las pestañas y con «Listo» a la vista
+    ctx,pg,errs=await nueva(320,'light',568)
+    await pg.click('[data-a=example]');await pg.click('[data-a=tab][data-t=build]');await pg.wait_for_timeout(150)
+    await pg.click('.grp[data-grp=casa] button.line >> nth=0');await pg.wait_for_timeout(200)
+    y=await pg.evaluate("(()=>{const b=document.querySelector('.grp[data-grp=comida] button.line'),t=document.querySelector('.tabs').getBoundingClientRect().bottom;scrollBy(0,b.getBoundingClientRect().top-t-2);return b.getBoundingClientRect().top})()")
+    await pg.click('.grp[data-grp=comida] button.line >> nth=0');await pg.wait_for_timeout(250)
+    R['n5_fila_abierta_bajo_las_pestanas']=await pg.evaluate("(()=>{const r=document.querySelector('.row').getBoundingClientRect(),t=document.querySelector('.tabs').getBoundingClientRect().bottom;return r.top>=t-1})()")
+    await pg.evaluate("OPEN='';render();scrollTo(0,document.body.scrollHeight)");await pg.wait_for_timeout(100)
+    await pg.evaluate("(()=>{const b=document.querySelector('[data-a=add][data-g=ahorro]');scrollBy(0,b.getBoundingClientRect().bottom-innerHeight+4)})()")
+    await pg.click('[data-a=add][data-g=ahorro]');await pg.wait_for_timeout(250)
+    R['y2_listo_a_la_vista']=await pg.evaluate("(()=>{const d=document.querySelector('.row .done').getBoundingClientRect(),r=document.querySelector('.row').getBoundingClientRect(),t=document.querySelector('.tabs').getBoundingClientRect().bottom;return d.bottom<=innerHeight&&r.top>=t-1})()")
+    R['errors_n5']=errs;await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=1))
   bad=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]
