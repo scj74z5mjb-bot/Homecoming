@@ -671,6 +671,7 @@ Wilmer: «Quiero verlo. Aunque sea un draft. Tiene potencial para el PRO». Es u
 - **Quincenas:** lo que entra y sale del 1 al 15 y del 16 al fin de mes. Si una quincena queda corta aunque el mes cuadre, lo dice.
 - **Próximos 6 meses:** lo que entra (con el aguinaldo en diciembre), lo que sale, lo que queda y el sobre de los gastos del año (lo apartado menos lo que se paga ese mes). Si el sobre queda en rojo, lo dice.
 - **Te sugiero (coach de reglas, 6e9 y la síntesis del presupuesto):** una sola sugerencia a la vez, la primera que aplique: falta plata este mes; el sobre del año no alcanza en un mes; una quincena queda corta; no hay ahorro; sobra plata y hay deudas (a una sola deuda, la primera del plan, y preguntar si cobran comisión antes de abonar). Nunca felicita.
+- La regla de la quincena corta solo aplica si entra plata en las dos quincenas: a quien le pagan una vez al mes, la otra quincena se paga con ese pago y no es un faltante.
 - **Exportar a Excel:** CSV con punto y coma y marca UTF-8 (para Excel en español): cada fila con grupo, de quién, quién paga y quincena, y el resumen.
 - **Qué no hace todavía:** no baja las deudas mes a mes (la proyección no sabe cuándo termina una deuda), no guarda meses pasados, no se sincroniza entre los dos teléfonos (eso sería con 6j), no está en inglés.
 - **Preguntas para Wilmer después de verlo:** ¿esto va dentro de «Tu plata» o como pestaña propia? ¿Cuáles grupos sobran o faltan? ¿Se entiende «quién lo paga de su cuenta»?
@@ -807,6 +808,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.36 (2026-09-29):** 6e9 G, tarrito nuevo. Pruebas: las 14 pasan; idioma 732 = 732.
 
 **v7.37 (2026-09-29):** 6j, respaldo cifrado y otros teléfonos. Pruebas: las 15 pasan (nueva `synctest.py`, 40 comprobaciones con el servidor local); idioma 779 = 779; motor sin diferencias. Falta probar en iPhone real y en el servidor de Netlify.
+
+**v7.38 (2026-09-29):** borrador del presupuesto (6k) en `app/presupuesto.html`, aparte de la app. Arreglo del service worker: abrir otra página (guía, encuesta, presupuesto) ya no se guardaba encima de la app en la caché; sin internet la app podía abrir otra página.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
