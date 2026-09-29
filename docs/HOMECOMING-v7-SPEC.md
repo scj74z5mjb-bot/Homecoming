@@ -639,7 +639,7 @@ Wilmer: «sí a la opción B y construyamos inmediato». Es PRO (6e9 C), pero en
 - El servidor guarda solo: el paquete cerrado, un número de versión y la huella (SHA-256) de la contraseña. No guarda correo, nombre ni nada legible. No hay cuentas.
 - **Otro teléfono (tuyo o de tu pareja):** el primero muestra un código de 10 letras y números que vence en 10 minutos y sirve una sola vez. El código cierra la clave de rescate (PBKDF2-SHA256, 600.000 vueltas); el servidor guarda ese paquete cerrado hasta que el otro teléfono lo pide, y lo borra. No se usa un enlace de WhatsApp: en iPhone abre Safari y no la app instalada.
 - **Qué se comparte:** el plan (salario, horas, lo básico, día de pago, pago al mes, camino, deudas, pagos, ahorro, gastos del año, aguinaldo, moneda, logros). **Qué no:** idioma, tema, tu nombre (cada teléfono saluda a su persona), consejos vistos y el recorrido.
-- **Si dos teléfonos cambian a la vez:** se juntan los cambios de los dos con la última versión común. Deudas, pagos, gastos del año y movimientos del ahorro se juntan uno por uno; los saldos suman lo que bajó en cada teléfono; en lo demás gana el último que guardó. Nada se pierde en silencio.
+- **Si dos teléfonos cambian a la vez:** se juntan los cambios de los dos con la última versión común. Deudas, pagos, gastos del año y movimientos del ahorro se juntan uno por uno; los saldos suman lo que bajó en cada teléfono; en lo demás gana el último que guardó. Nada se pierde en silencio. **Si un teléfono borra algo (una deuda, un pago deshecho, un gasto del año) y el otro lo cambió a la vez, gana el borrado** (v7.43; antes volvía con el saldo viejo, syn-09). Los pagos de una deuda borrada se quedan en el historial.
 - Se sincroniza al guardar (2 s después), al abrir la app y al volver internet. Sin internet la app funciona igual y se respalda cuando vuelva.
 - El servidor es una función de Netlify con Netlify Blobs, en la misma cuenta y el mismo sitio de hoy (no hay otra cuenta ni otro pago en la beta). Cambio frente a la investigación, que comparó Cloudflare y Supabase: Netlify no se evaluó ahí, se eligió porque ya está conectado. El servidor no cachea `/api` en el teléfono.
 - La app le pide al navegador que no borre sus datos (`navigator.storage.persist()`), también sin respaldo.
@@ -674,8 +674,14 @@ Wilmer: «sí a la opción B y construyamos inmediato». Es PRO (6e9 C), pero en
   - «Sacar a los otros teléfonos» espera a que termine el respaldo que va en camino; antes, con red lenta, podía dejar el respaldo apagado y la clave nueva sin bóveda (syn-10).
   - Service worker: la app se baja una sola vez por versión (antes dos, unos 3,6 MiB de más), y una respuesta de error nunca se guarda encima de la app; con un error del servidor se abre la copia buena (art-04 y art-05).
   - Prueba nueva `pruebas/syncfix.py`: cada caso falla con v7.41 y pasa con v7.42.
+- **Arreglos sin decisión, tanda 2 (v7.43, no cambian lo que se ve):**
+  - Armá tu plan guarda lo que había al abrir y, al terminar, junta lo tuyo con lo que llegó del otro teléfono mientras estaba abierto: pagos, deudas nuevas, cambios. El pago al mes, el ahorro y el camino se aplican solo si los cambiaste en Armá tu plan (syn-05).
+  - Las hojas de deuda, de gasto del año y Ajustes guardan solo los campos que cambiaste. Antes, cambiar el nombre de una deuda con la hoja abierta pisaba el pago que llegó del otro teléfono (syn-06).
+  - Con Armá tu plan abierto, lo que llega de otro teléfono no vuelve a dibujar la pantalla: se borraba lo que estabas escribiendo (syn-13).
+  - Lo borrado gana (arriba, «Si dos teléfonos cambian a la vez»; syn-09). Es un cambio de regla: **Wilmer puede pedir lo contrario**.
+  - `syncfix.py` suma 5 casos (fallan con v7.42).
 - **Aclaración pendiente:** los próximos pasos cerrados (`dismissed`) hoy se comparten entre teléfonos; «Qué se comparte» no los nombra. Decide Wilmer si se comparten o si son de cada teléfono, como los consejos vistos.
-- **Siguen pendientes** (síntesis, sección 5): lo que pisa datos (Armá tu plan abierto, hojas con saldo viejo, lápidas de lo borrado), el servidor honesto (confirmar la escritura en Netlify real, subida que se puede repetir sin contar dos veces, versión en el cierre), y lo que pide spec y decisión (saldo que sale de los pagos, código de conexión más fuerte, validar lo que llega y los textos nuevos). Datos de ejemplo y restaurar un archivo con el respaldo encendido cambian los datos de todos los teléfonos: decide Wilmer qué hacen.
+- **Siguen pendientes** (síntesis, sección 5): el servidor honesto (confirmar la escritura en Netlify real, subida que se puede repetir sin contar dos veces, versión en el cierre), y lo que pide spec y decisión (saldo que sale de los pagos, código de conexión más fuerte, validar lo que llega y los textos nuevos). Datos de ejemplo y restaurar un archivo con el respaldo encendido cambian los datos de todos los teléfonos: decide Wilmer qué hacen.
 
 ## 6k. Presupuesto PRO: borrador para ver (2026-09-29, **no aprobado**, no está en la app)
 
@@ -841,6 +847,8 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.41 (2026-09-29):** 6e9 G, el tarrito se llena por niveles (7 imágenes de ChatGPT alineadas: 24–74 %). Pruebas: las 16 de la app pasan (nuevas: niveles que solo suben, lleno solo al 100 %); `presupuestocheck.py` sigue fallando en 2 puntos del borrador del presupuesto, pendientes; idioma 779 = 779.
 
 **v7.42 (2026-09-29):** 6j, arreglos sin decisión de la revisión del respaldo (syn-01, syn-11, syn-07, syn-08, syn-10) y del service worker (art-04, art-05). Pruebas: nueva `syncfix.py` (9 casos que fallan con v7.41).
+
+**v7.43 (2026-09-29):** 6j, tanda 2 de arreglos del respaldo: Armá tu plan junta lo que llegó (syn-05), las hojas guardan solo lo que cambiaste (syn-06), sincronizar no borra lo que escribís en Armá tu plan (syn-13), lo borrado gana (syn-09).
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
