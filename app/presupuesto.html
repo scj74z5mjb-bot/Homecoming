@@ -112,8 +112,8 @@ const T={
   auto_year:'Gastos del año (apartado)',auto_year_b:'{list}: {total} al año ÷ 12',year_h:'Gastos que vienen una vez al año',year_month:'Mes',add_year:'+ Agregar un gasto del año',
   sobre_ini:'Ya tengo apartado para esos gastos',agui_h:'Aguinaldo (llega en diciembre)',
   r_h:'Este mes',r_in:'Entra',r_gastos:'Gastos',r_deudas:'Deudas',r_ahorro:'Ahorro',r_left:'Te queda',r_short:'Te falta',
-  r_pct:'{pct} de lo que entra',r_split_h:'Quién pone qué',r_split_how:'Lo de los dos se reparte',split_ing:'Según lo que gana cada uno',split_half:'Mitad y mitad',
-  split_note:'Según lo que gana cada uno es lo que te sugiero; no hay un estudio que diga cuál es mejor. Lo deciden ustedes.',
+  r_pct:'{pct} de lo que entra',r_split_h:'Quién pone qué',r_split_how:'Lo de los dos se reparte',split_ing:'Según lo que gana',split_half:'Mitad y mitad',split_other:'Otro',split_pct_l:'{a} pone',split_same:'Cada uno pone el {pct} de lo que gana para lo de los dos: {a} {x} y {b} {y}.',split_diff:'{a} pone el {pa} de lo que gana y {b} el {pb}: {a} {x} y {b} {y}.',
+  split_note:'Te sugiero repartir según lo que gana cada uno: así los dos ponen el mismo porcentaje, aunque ganen distinto. No hay un estudio que diga cuál es mejor; lo deciden ustedes.',
   p_in:'Gana',p_own:'Lo suyo',p_share:'Su parte de lo de los dos ({pct})',p_left:'Le queda',
   settle_h:'Lo que pagó cada uno contra lo que le tocaba',settle_pay:'{a} le pasa {x} a {b} cada mes.',settle_even:'Están a mano: cada uno paga lo que le toca.',
   paid:'Paga de su cuenta',due:'Le toca',
@@ -145,7 +145,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 function light(){document.documentElement.classList.toggle('light',!matchMedia('(prefers-color-scheme:dark)').matches);}
 light();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',light);
 
-function blank(){const g={};GR.forEach(k=>g[k]=[]);return{pareja:false,n1:'',n2:'',ing:[],g,reparto:'ingreso',anuales:[],sobreIni:0,agui:[0,0]};}
+function blank(){const g={};GR.forEach(k=>g[k]=[]);return{pareja:false,n1:'',n2:'',ing:[],g,reparto:'ingreso',pct1:50,anuales:[],sobreIni:0,agui:[0,0]};}
 function fromApp(){const d=blank();if(!APP)return d;
   d.n1=APP.name||'';d.ing.push({id:uid(),quien:1,nombre:t('salary'),monto:APP.salary||0,cada:'mes',dia:APP.payday||30});
   if(APP.essentials)d.g.casa.push({id:uid(),nombre:t('basic'),monto:APP.essentials,de:1,paga:1,q:'m'});
@@ -178,7 +178,7 @@ function calc(){const R=rows(),inc=D.ing.reduce((s,i)=>s+monthly(i),0),by=k=>R.f
   const ing1=D.ing.filter(i=>i.quien!==2||!D.pareja).reduce((s,i)=>s+monthly(i),0),ing2=D.pareja?D.ing.filter(i=>i.quien===2).reduce((s,i)=>s+monthly(i),0):0;
   const own=[0,0],paid=[0,0];let shared=0;
   R.forEach(r=>{const m=r.monto||0;if(!D.pareja||r.de===1){own[0]+=m;paid[0]+=m;}else if(r.de===2){own[1]+=m;paid[1]+=m;}else{shared+=m;paid[r.paga===2?1:0]+=m;}});
-  const share1=D.reparto==='mitad'||ing1+ing2<=0?.5:ing1/(ing1+ing2),due=[own[0]+shared*share1,own[1]+shared*(1-share1)];
+  const share1=D.reparto==='otro'?Math.min(100,Math.max(0,D.pct1==null?50:D.pct1))/100:D.reparto==='mitad'||ing1+ing2<=0?.5:ing1/(ing1+ing2),due=[own[0]+shared*share1,own[1]+shared*(1-share1)];
   return{R,inc,g,d,a,left,ing:[ing1,ing2],own,paid,shared,share:[share1,1-share1],due,diff:[paid[0]-due[0],paid[1]-due[1]]};}
 function quincenas(){const q=[{in:0,out:0},{in:0,out:0}];
   D.ing.forEach(i=>{const m=monthly(i);if(i.cada==='mes'){q[(i.dia||30)<=15?0:1].in+=m;}else{q[0].in+=m/2;q[1].in+=m/2;}});
@@ -233,10 +233,15 @@ function result(){const C=calc(),seg=[['var(--apricot)',C.g,'r_gastos'],['var(--
     <tr class="total"><td>${t(C.left<0?'r_short':'r_left')}</td><td class="${C.left<0?'bad':''}">${money(C.left)}</td></tr></table></section>`+coachCard();
   if(D.pareja){const P=[1,2].map(i=>`<div class="card"><strong>${who(i)}</strong><table class="lines"><tr><td>${t('p_in')}</td><td>${money(C.ing[i-1])}</td></tr><tr><td>${t('p_own')}</td><td>−${money(C.own[i-1])}</td></tr><tr><td>${t('p_share',{pct:Math.round(C.share[i-1]*100)+' %'})}</td><td>−${money(C.shared*C.share[i-1])}</td></tr><tr class="total"><td>${t('p_left')}</td><td class="${C.ing[i-1]-C.due[i-1]<0?'bad':''}">${money(C.ing[i-1]-C.due[i-1])}</td></tr></table></div>`).join('');
     const x=Math.abs(C.diff[0]),settle=x<1?t('settle_even'):C.diff[0]>0?t('settle_pay',{a:who(2),b:who(1),x:money(x)}):t('settle_pay',{a:who(1),b:who(2),x:money(x)});
-    h+=`<section class="card"><h2>${t('r_split_h')}</h2><label>${t('r_split_how')}</label><div class="seg"><button class="${D.reparto==='mitad'?'':'on'}" data-a="rep-ing">${t('split_ing')}</button><button class="${D.reparto==='mitad'?'on':''}" data-a="rep-half">${t('split_half')}</button></div><p class="note">${t('split_note')}</p></section>
+    h+=`<section class="card"><h2>${t('r_split_h')}</h2><label>${t('r_split_how')}</label><div class="seg">${[['ingreso','rep-ing','split_ing'],['mitad','rep-half','split_half'],['otro','rep-other','split_other']].map(o=>`<button class="${(D.reparto||'ingreso')===o[0]?'on':''}" data-a="${o[1]}">${t(o[2])}</button>`).join('')}</div>
+      ${D.reparto==='otro'?`<div class="two"><div><label for="pct1">${t('split_pct_l',{a:who(1)})}</label><input id="pct1" inputmode="numeric" value="${D.pct1==null?50:D.pct1}"></div><div><label>${t('split_pct_l',{a:who(2)})}</label><input value="${100-(D.pct1==null?50:D.pct1)}" disabled></div></div>`:''}
+      <p style="margin-top:10px"><strong>${splitLine(C)}</strong></p><p class="note">${t('split_note')}</p></section>
       <div class="pp">${P}</div>
       <section class="card"><h2>${t('settle_h')}</h2><table class="lines">${[1,2].map(i=>`<tr><td>${who(i)}<small>${t('paid')} ${money(C.paid[i-1])} · ${t('due')} ${money(C.due[i-1])}</small></td><td>${money(C.diff[i-1])}</td></tr>`).join('')}</table><p style="margin-top:10px"><strong>${settle}</strong></p></section>`;}
   return h+`<section class="card"><button class="btn wide" data-a="csv">${t('export')}</button><p class="note">${t('export_note')}</p></section>`;}
+/* el reparto dicho en porcentaje de lo que gana cada uno (spec 6k) */
+function splitLine(C){const p=i=>C.ing[i]>0?Math.round(C.shared*C.share[i]/C.ing[i]*100)+' %':'—',x=C.shared*C.share[0],y=C.shared*C.share[1];
+  return p(0)===p(1)?t('split_same',{pct:p(0),a:who(1),b:who(2),x:money(x),y:money(y)}):t('split_diff',{a:who(1),b:who(2),pa:p(0),pb:p(1),x:money(x),y:money(y)});}
 function qView(){const Q=quincenas();return `<section class="card"><h2>${t('q_h')}</h2>${Q.map((q,i)=>{const l=q.in-q.out;return `<div class="grp"><div class="grp-h"><strong>${t(i?'q_2':'q_1')}</strong></div><table class="lines"><tr><td>${t('q_in')}</td><td>${money(q.in)}</td></tr><tr><td>${t('q_out')}</td><td>−${money(q.out)}</td></tr><tr class="total"><td>${t('q_left')}</td><td class="${l<0?'bad':''}">${money(l)}</td></tr></table></div>`;}).join('')}<p class="note">${t('q_note')}</p></section>`+coachCard();}
 function mView(){const M=months();return `<section class="card"><h2>${t('m_h')}</h2><div class="scroll"><table class="months"><tr><th>${t('m_month')}</th><th>${t('m_in')}</th><th>${t('m_left')}</th><th>${t('m_sobre')}</th></tr>
   ${M.map(m=>`<tr><td>${MES[m.mo-1].slice(0,3)}</td><td>${money(m.inn)}</td><td class="${m.left<0?'bad':''}">${money(m.left)}</td><td class="${m.sobre<0?'bad':''}">${money(m.sobre)}</td></tr>`).join('')}</table></div><p class="note">${t('m_note',{out:money(M[0]?M[0].out:0)})}</p></section>`+coachCard();}
@@ -262,7 +267,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='restart'){if(!confirm(t('restart_q')))return;D=null;try{localStorage.removeItem(KEY);}catch(x){}render();return;}
   else if(a==='tab'){tab=b.dataset.t;save();render();scrollTo(0,0);return;}
   else if(a==='solo')D.pareja=false;else if(a==='pareja')D.pareja=true;
-  else if(a==='rep-ing')D.reparto='ingreso';else if(a==='rep-half')D.reparto='mitad';
+  else if(a==='rep-ing')D.reparto='ingreso';else if(a==='rep-half')D.reparto='mitad';else if(a==='rep-other'){D.reparto='otro';if(D.pct1==null)D.pct1=50;}
   else if(a==='add')D.g[b.dataset.g].push({id:OPEN=uid(),nombre:t('new_row'),monto:0,de:D.pareja?0:1,paga:1,q:'m'});
   else if(a==='del')D.g[b.dataset.g]=D.g[b.dataset.g].filter(r=>r.id!==b.dataset.id);
   else if(a==='add-in')D.ing.push({id:OPEN=uid(),quien:1,nombre:t('new_row'),monto:0,cada:'mes',dia:30});
@@ -274,7 +279,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   save();render();if(/^add/.test(a)){const f=document.querySelector(`[data-id="${OPEN}"] input,[data-in="${OPEN}"] input,[data-y="${OPEN}"] input`);if(f){f.focus();f.select();}}});
 document.addEventListener('change',e=>{const el=e.target;if(!D)return;const f=el.dataset.f,box=el.closest('[data-id],[data-in],[data-y]');
   if(el.id==='n1')D.n1=el.value.trim().slice(0,20);else if(el.id==='n2')D.n2=el.value.trim().slice(0,20);
-  else if(el.id==='agui1')D.agui[0]=num(el.value);else if(el.id==='agui2')D.agui[1]=num(el.value);else if(el.id==='sobreIni')D.sobreIni=num(el.value);
+  else if(el.id==='agui1')D.agui[0]=num(el.value);else if(el.id==='agui2')D.agui[1]=num(el.value);else if(el.id==='sobreIni')D.sobreIni=num(el.value);else if(el.id==='pct1')D.pct1=Math.min(100,num(el.value));
   else if(f&&box){const o=box.dataset.in?D.ing.find(i=>i.id===box.dataset.in):box.dataset.y?D.anuales.find(i=>i.id===box.dataset.y):(D.g[box.dataset.g]||[]).find(r=>r.id===box.dataset.id);if(!o)return;
     const v=el.value;o[f]=f==='nombre'?v.trim().slice(0,40):f==='monto'?num(v):f==='dia'?Math.min(31,Math.max(1,num(v)||1)):['de','paga','quien','mes'].includes(f)?+v:v;}
   else return;
