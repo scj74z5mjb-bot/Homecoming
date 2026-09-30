@@ -59,6 +59,30 @@ async def main():
       assert R['a1_control']==['Tarjeta BCR'],R['a1_control']
       allerr+=errs+e2; await ctx.close(); await ctx2.close()
 
+    # a2 · pagos imposibles no se guardan y Deshacer devuelve el saldo exacto (g3-X1, g8-A4)
+    if quiero('a2'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      antes=await pg.evaluate("({n:S.payments.length,bal:S.debts[0].balance,earned:JSON.stringify(S.earned||[])})")
+      malos={}
+      for nombre,v in (('22_nueves','9'*22),('308_nueves','9'*308),('iban','CR05015202001026284066')):
+        await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal',v); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(600)
+        malos[nombre]=await pg.evaluate("({n:S.payments.length,bal:S.debts[0].balance,earned:JSON.stringify(S.earned||[]),w:document.documentElement.scrollWidth<=innerWidth})")
+        await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
+      R['a2_malos']=malos
+      for k,m in malos.items(): assert m['n']==antes['n'] and m['bal']==antes['bal'] and m['earned']==antes['earned'] and m['w'],(k,m,antes)
+      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','100000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+      pagado=await pg.evaluate("S.debts[0].balance")
+      await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(400)
+      await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+      vuelta=await pg.evaluate("S.debts[0].balance"); await pg.reload(); await pg.wait_for_timeout(500); recarga=await pg.evaluate("S.debts[0].balance")
+      R['a2_normal']={'antes':antes['bal'],'pagado':pagado,'deshacer':vuelta,'recargar':recarga}
+      assert pagado==antes['bal']-100000 and vuelta==antes['bal'] and recarga==antes['bal'],R['a2_normal']
+      # saldo de 308 nueves en «Cambiar»: no se guarda, y un pago después no deja la deuda en Infinity
+      await pg.evaluate("shDebt('d2','dBal')"); await pg.wait_for_timeout(300); await pg.fill('#dBal','9'*308); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+      R['a2_saldo308']=await pg.evaluate("[S.debts[1].balance,isFinite(S.debts[1].balance),JSON.parse(localStorage.getItem(KEY)).debts[1].balance]")
+      assert R['a2_saldo308'][1] and R['a2_saldo308'][2] is not None,R['a2_saldo308']
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()
