@@ -2048,7 +2048,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'theme-set':S.theme=b.dataset.t;save();applyTheme();shSettings();render(true);break;
     case 'settings':shSettings(b.dataset.f);break;
     case 'lang':S.lang=b.dataset.l;save();shSettings();render(true);break;
-    case 'settings-save':S.name=cleanName(($('sName')||{}).value).slice(0,30);if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}if(edited('sHrs'))S.hours=num('sHrs')||173;if(edited('sEss'))S.essentials=num('sEss');if(edited('sPay'))S.payday=Math.min(31,Math.max(1,num('sPay')||1));if(edited('sFund'))S.fund.monthly=Math.round(num('sFund')); /* v7.43 · solo lo que cambiaste (syn-06) */save();closeSheet();render(true);break;
+    case 'settings-save':S.name=cleanName(($('sName')||{}).value).slice(0,30);if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}if(edited('sHrs'))S.hours=num('sHrs')||173;if(edited('sEss'))S.essentials=num('sEss');if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1)); /* v7.50 · «15,5» daba 15 en Hoy y 16 en el calendario (R8-05) */if(edited('sFund'))S.fund.monthly=Math.round(num('sFund')); /* v7.43 · solo lo que cambiaste (syn-06) */save();closeSheet();render(true);break;
     case 'reset':ask(t(SY?'reset_confirm_sync':'reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);}catch(e){}SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);S=sample();S.lang=l;S.onboarded=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet(true);render();}});break;
     case 'confirm-yes':answer(true);break;
     case 'confirm-no':answer(false);break;

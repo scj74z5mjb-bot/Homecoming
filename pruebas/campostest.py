@@ -271,6 +271,14 @@ async def main():
       assert any(x.startswith('fund') for x in con) and despues==antes and recarga==antes,R['a12']
       allerr+=errs; await ctx.close()
 
+    # a14 · el día de pago con decimales se redondea igual en todas partes (R8-05)
+    if quiero('a14'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.fill('#sPay','15,5'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(300)
+      R['a14']=await pg.evaluate("[S.payday,paydays().next.getDate(),/DTSTART:\\d{6}16T080000/.test(remindersICS()||'')]")
+      assert R['a14'][0]==16 and R['a14'][1]==16 and R['a14'][2],R['a14']
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()
