@@ -210,6 +210,24 @@ async def main():
       assert 'e' not in campos['Tarjeta grande'] and d.get('Tarjeta grande')==1e25 and d.get('Préstamo pagado')==0 and not campos['Préstamo pagado error'],R['a9']
       allerr+=errs; await ctx.close()
 
+    # a10 · la clave y el código se pegan como los da la app (g5-A5, g5-X1, g5-A6, g5-A7)
+    if quiero('a10'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      r=await pg.evaluate(r"""()=>{const key='0123456789ABCDEFGHJKMNPQRSTVWXYZ',g=groups(key,4);return {
+        raya:normKey('TXC7A\u2014WAM8N'),ancho:normKey('\uFF24\uFF24\uFF10\uFF34\uFF33\uFF26\uFF2E\uFF18\uFF2A\uFF2A'),invisible:normKey('TXC7A\u200BWAM8N'),
+        comillas:normKey('«TXC7A-WAM8N»'),punto:normKey('TXC7A.WAM8N'),clave_en_grupos:normKey(g)===key,letras_confusas:normKey('oil')};}""")
+      R['a10_normKey']=r
+      assert r['raya']=='TXC7AWAM8N' and r['ancho']=='DD0TSFN8JJ' and r['invisible']=='TXC7AWAM8N' and r['comillas']=='TXC7AWAM8N' and r['punto']=='TXC7AWAM8N' and r['clave_en_grupos'] and r['letras_confusas']=='011',r
+      # confirmar la clave: pegar la clave entera sirve, y un error viejo se borra
+      await pg.evaluate("syncPend={r:'0123456789ABCDEFGHJKMNPQRSTVWXYZ'};shSyncConf()"); await pg.wait_for_timeout(300)
+      await pg.fill('#syConf','ZZZZ'); await pg.evaluate("syncConfirm()"); await pg.wait_for_timeout(200)
+      e1=await pg.evaluate("$('syErr').textContent")
+      await pg.fill('#syConf','0123-4567-89AB-CDEF-GHJK-MNPQ-RSTV-WXYZ'); await pg.evaluate("syncConfirm().catch(()=>{})"); await pg.wait_for_timeout(300)
+      e2=await pg.evaluate("($('syErr')||{textContent:''}).textContent")
+      R['a10_confirmar']={'con_error':e1,'despues':e2}
+      assert e1 and not e2,R['a10_confirmar']
+      allerr+=[x for x in errs if 'Failed to fetch' not in x and 'ERR_' not in x]; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()

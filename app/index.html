@@ -1900,7 +1900,7 @@ let syncT=0,syncBusy=false,syncAgain=false,syncMsg='',syncPend=null,SYK=null;
 function syncSave(){try{if(SY)localStorage.setItem(SYNC_KEY,SJ(SY));else localStorage.removeItem(SYNC_KEY);}catch(e){}}
 function b32(u){let bits=0,v=0,o='';for(const x of u){v=((v<<8)|x)&0xffff;bits+=8;while(bits>=5){o+=B32[(v>>>(bits-5))&31];bits-=5;}}if(bits)o+=B32[(v<<(5-bits))&31];return o;}
 function unb32(c){let bits=0,v=0;const o=[];for(const ch of c){v=((v<<5)|B32.indexOf(ch))&0xffff;bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;}}return new Uint8Array(o);}
-const normKey=s=>String(s||'').toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+const normKey=s=>String(s||'').normalize('NFKC').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1'); /* v7.50 · pegar con raya larga, punto, comillas, espacio invisible o dígitos anchos ya no rompe la clave ni el código (g5-A5, g5-X1) */
 const groups=(s,n)=>s.match(new RegExp('.{1,'+n+'}','g')).join('-');
 const hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -1967,11 +1967,11 @@ function syncBlock(){const inst=matchMedia('(display-mode: standalone)').matches
   `<p class="hint">${t('sy_off_hint')}</p><div class="btnrow"><button class="btn wide" data-action="sync-on"${na?' disabled':''}>${t('sy_on_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-join"${na?' disabled':''}>${t('sy_join_btn')}</button></div>`);}
 const keyBox=r=>`<p class="sync-key" id="syncKey">${esc(groups(r,4))}</p><div class="btnrow"><button class="btn soft wide" data-action="sync-copy" data-v="${esc(groups(r,4))}">${t('sy_copy')}</button></div>`;
 function shSyncKey(r,show){openSheet(`<h3>${t('sy_key_h')}</h3><p class="body">${t('sy_key_b')}</p>${keyBox(r)}<div class="btnrow"><button class="btn wide" data-action="${show?'close':'sync-saved'}">${t(show?'sheet_ok':'sy_saved_btn')}</button></div>`);}
-function shSyncConf(){openSheet(`<h3>${t('sy_conf_h')}</h3><p class="body">${t('sy_conf_b')}</p><div><input id="syConf" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${t('sy_conf_h')}"></div><p class="onb-err" id="syErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="sync-confirm">${t('sy_conf_btn')}</button></div>`,null,'#syConf');}
+function shSyncConf(){openSheet(`<h3>${t('sy_conf_h')}</h3><p class="body">${t('sy_conf_b')}</p><div><input id="syConf" maxlength="48" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${t('sy_conf_h')}"></div><p class="onb-err" id="syErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="sync-confirm">${t('sy_conf_btn')}</button></div>`,null,'#syConf');}
 function shSyncJoin(){openSheet(`<h3>${t('sy_join_h')}</h3><div><label for="syIn">${t('sy_join_l')}</label><input id="syIn" autocapitalize="characters" autocomplete="off" spellcheck="false"></div><p class="onb-err" id="syErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="sync-join-go">${t('sy_go')}</button></div>`,null,'#syIn');}
 const syErr=k=>{const e=$('syErr');if(e)e.textContent=k?t(k):'';};
 const syncIdle=async()=>{while(syncBusy)await new Promise(r=>setTimeout(r,50));};
-async function syncConfirm(){const p=syncPend;if(!p)return;const v=normKey(($('syConf')||{}).value);if(v!==p.r.slice(-4)){syErr('sy_conf_bad');return;}
+async function syncConfirm(){const p=syncPend;if(!p)return;const v=normKey(($('syConf')||{}).value).slice(-4);if(v!==p.r.slice(-4)){syErr('sy_conf_bad');return;}syErr(''); /* v7.50 · se puede pegar la clave entera; el error viejo se borra (g5-A6, g5-A7) */
   /* v7.43 · la clave nueva se guarda al tocar, como en v7.41 (si la app se cierra, no se pierde); una vuelta vieja en camino ya no la toca porque
      syncNow revisa SY después de cada espera (syn-10). Después de esperar se revisa que nada haya cambiado: apagar, borrar u otra clave ganan. */
   const sy={r:p.r,ver:null,base:null};SY=sy;syncPend=null;clearTimeout(syncT);syncSave();
