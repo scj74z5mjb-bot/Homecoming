@@ -159,6 +159,28 @@ async def main():
       assert R['a6_money'][:2]==['₡0','₡0'] and not vistos,(R['a6_money'],vistos)
       allerr+=errs; await ctx.close()
 
+    # a7 · nombres sin caracteres de control ni U+202E (g1-A3, g2-A8, g3-A5, g5-A9)
+    if quiero('a7'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      RLO='\u202e'; malo=RLO+'Tar\u0000je\u0007ta\u200b BAC'
+      pone="([id,v])=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}"
+      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['sName',RLO+'Ana\u0000']); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(300)
+      await pg.evaluate("shDebt('d1','dName')"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['dName',malo]); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(300)
+      await pg.evaluate("shYearly(S.yearly[0].id)"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['yName',malo]); await pg.click('[data-action=yearly-save]'); await pg.wait_for_timeout(300)
+      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      await pg.evaluate(pone,['wName',malo]); await pg.fill('#wBal','300000'); await pg.fill('#wApr','30'); await pg.fill('#wMin','20000'); await pg.fill('#wDue','9')
+      await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250); await hasta_final(pg)
+      g=await pg.evaluate(r"""()=>{const bad=/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/;
+        return {nombre:S.name,deudas:S.debts.map(d=>d.name),anual:S.yearly[0].name,
+        guardado_limpio:!bad.test(localStorage.getItem(KEY)),ics_limpio:!/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u202E]/.test(remindersICS()||''),csv_limpio:!bad.test(csv().replace(/\r?\n/g,''))};}""")
+      R['a7']=g
+      assert g['nombre']=='Ana' and 'Tarjeta BAC' in g['deudas'] and g['deudas'].count('Tarjeta BAC')==2 and g['anual']=='Tarjeta BAC' and g['guardado_limpio'] and g['ics_limpio'] and g['csv_limpio'],g
+      # datos viejos que ya traen el carácter: el .ics y el CSV salen limpios igual
+      await pg.evaluate(r"S.debts[0].name='\u202eVieja\u0007';save()")
+      R['a7_viejos']=await pg.evaluate(r"[!/[\u0007\u202E]/.test(remindersICS()||''),!/[\u0007\u202E]/.test(csv())]")
+      assert R['a7_viejos']==[True,True],R['a7_viejos']
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()
