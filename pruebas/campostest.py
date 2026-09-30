@@ -228,6 +228,33 @@ async def main():
       assert e1 and not e2,R['a10_confirmar']
       allerr+=[x for x in errs if 'Failed to fetch' not in x and 'ERR_' not in x]; await ctx.close()
 
+    # a11 · el paso 5 no dice «ya anotaste pagos» cuando no hay (g2-A3)
+    if quiero('a11'):
+      ctx,pg,errs=await nueva(); await bienvenida(pg)
+      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      for nm,bal in (('Tarjeta A','300000'),('Tarjeta B','200000')):
+        await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','20000'); await pg.fill('#wDue','10')
+        await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
+      await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      await pg.fill('#wBudget','5.000.000'); await pg.dispatch_event('#wBudget','input')
+      for _ in range(6):
+        acts=await pg.evaluate("[...document.querySelectorAll('#view [data-action]')].map(e=>e.dataset.action)")
+        if 'wiz-finish' in acts: break
+        if 'wiz-choose' in acts:
+          await pg.click('[data-action=wiz-pick]'); await pg.click('[data-action=wiz-choose]')
+        else: await pg.click('#view [data-action=wiz-next]')
+        await pg.wait_for_timeout(250)
+      txt=await pg.evaluate("document.getElementById('view').textContent")
+      R['a11']={'dice_ya_anotaste':'ya anotaste' in txt,'pagos':await pg.evaluate("S.payments.length")}
+      assert not R['a11']['dice_ya_anotaste'] and R['a11']['pagos']==0,R['a11']
+      # control: con un pago del mes distinto del plan, la frase sí sale
+      ctx2,pg2,e2=await nueva(); await ejemplo(pg2)
+      await pg2.evaluate("S.payments=S.payments.filter(p=>!p.date.startsWith(localISO().slice(0,7)));S.payments.push({id:'px',debt:'d1',date:localISO(),total:400000,interest:0,ins:0});S.debts[0].balance-=400000;save();wizOpen();wiz.step=5;renderWiz()"); await pg2.wait_for_timeout(300)
+      R['a11_control']=await pg2.evaluate("[document.getElementById('view').textContent.includes('ya anotaste'),Math.round(monthPayments(wiz.debts,wiz.budget,wiz.method).reduce((a,x)=>a+x.amount,0)),wiz.budget]")
+      assert R['a11_control'][0] and R['a11_control'][1]!=R['a11_control'][2],R['a11_control']
+      allerr+=e2; await ctx2.close()
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()
