@@ -119,6 +119,21 @@ async def main():
     await pg.click('[data-a=add][data-g=ahorro]');await pg.wait_for_timeout(250)
     R['y2_listo_a_la_vista']=await pg.evaluate("(()=>{const d=document.querySelector('.row .done').getBoundingClientRect(),r=document.querySelector('.row').getBoundingClientRect(),t=document.querySelector('.tabs').getBoundingClientRect().bottom;return d.bottom<=innerHeight&&r.top>=t-1})()")
     R['errors_n5']=errs;await ctx.close()
+    # v7.50 · campos con letras y números raros (docs/investigacion/2026-09-30/campos, a13)
+    ctx,pg,errs=await nueva(W=320)
+    await pg.click('[data-a=example]');await pg.click('[data-a=tab][data-t=build]');await pg.wait_for_timeout(150)
+    await pg.click('button.line >> nth=2');await pg.wait_for_timeout(150)
+    antes=await pg.evaluate("D.g.casa[0].monto")
+    await pg.fill('.row input[data-f=monto]','9'*400);await pg.click('[data-a=tab][data-t=result]');await pg.wait_for_timeout(200)
+    R['a13_400_digitos_conserva']=await pg.evaluate("D.g.casa[0].monto")==antes
+    R['a13_sin_infinito']=await pg.evaluate("!/∞|Infinity|NaN/.test(document.body.innerText)&&document.documentElement.scrollWidth<=320")
+    R['a13_numD_null']=await pg.evaluate("[numD('9'.repeat(400)),num('¢150.000')]")==[None,150000]
+    await pg.evaluate("D.g.casa[0].nombre='\u0000=1+1';D.g.casa[1]&&(D.g.casa[1].nombre='a\u202eb');save();render()")
+    async with pg.expect_download() as d: await pg.click('[data-a=csv]')
+    raw=open(await (await d.value).path(),'rb').read().decode('utf-8-sig')
+    R['a13_csv_sin_control']=('\u0000' not in raw) and ('\u202e' not in raw) and ("'=1+1" in raw) and ('Infinity' not in raw) and ('NaN' not in raw)
+    R['a13_cut_emoji']=await pg.evaluate(r"(()=>{const r=cut('a'+'\u{1F4B8}'.repeat(40),40);return Array.from(r).length===40&&!/[\uD800-\uDBFF]$/.test(r);})()")
+    R['errors_a13']=errs;await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=1))
   bad=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]
