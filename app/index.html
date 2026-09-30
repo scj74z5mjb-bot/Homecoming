@@ -1572,7 +1572,7 @@ function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i
 /* ---------- v7.11 · próximos pasos dinámicos + Armá tu plan ---------- */
 const RATE_CAP={'₡':36.48,'$':30.11};
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
-function isOnbDebt(d){return !!d.onb||d.name===I18N.es.ob_debt_name||d.name===I18N.en.ob_debt_name;}
+function isOnbDebt(d){return d.onb!=null?!!d.onb:(d.name===I18N.es.ob_debt_name||d.name===I18N.en.ob_debt_name);} /* v7.50 · la marca manda: una deuda que la persona llamó «Todas mis deudas» ya no se borra (g2-A2); las viejas sin marca, por el nombre */
 function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
 function monthsLabel(m){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
@@ -1595,7 +1595,7 @@ let wiz=null;
 function wizOpen(){if(tourI>=0)endTour();wizDir='fade';wiz={step:0,edit:null,debts:S.debts.filter(d=>!isOnbDebt(d)).map(d=>({...d})),budget:S.budget||0,fund:S.fund.monthly||0,method:S.method||'snowball'};wiz.base={debts:S.debts.map(d=>({...d})),budget:wiz.budget,fund:wiz.fund,method:wiz.method}; /* v7.43 · lo que había al abrir, para juntar al terminar (syn-05) */wiz.more=S.budget>0&&!S.debts.some(isOnbDebt)?Math.max(0,Math.round(S.budget-wizMins())):null;render();} /* v7.33 · el paso 2 pregunta lo de más (6e9 A) */
 const wizMins=()=>wiz.debts.reduce((s,d)=>s+dueMin(d),0),wizLive=()=>wiz.debts.filter(d=>d.balance>.005).length; /* v7.25 · solo deudas con saldo, lo que se puede cobrar */
 function wizRead(){const ty=(document.querySelector('#wType .on')||{dataset:{v:'card'}}).dataset.v,unk=$('wUnk').checked,aprTxt=$('wApr').value.trim();
-  const d={id:uid(),name:$('wName').value.trim(),type:ty,balance:num('wBal'),apr:unk?capRate():num('wApr'),aprUnknown:unk,min:num('wMin'),due:Math.round(num('wDue')),ins:ty==='loan'&&$('wIns')?num('wIns'):0};
+  const d={id:uid(),onb:false,name:$('wName').value.trim(),type:ty,balance:num('wBal'),apr:unk?capRate():num('wApr'),aprUnknown:unk,min:num('wMin'),due:Math.round(num('wDue')),ins:ty==='loan'&&$('wIns')?num('wIns'):0};
   const empty=!d.name&&!$('wBal').value.trim()&&!$('wMin').value.trim()&&!aprTxt&&!unk&&!$('wDue').value.trim();
   let err='';if(!empty){if(!(d.balance>0))err=t('wz_err_bal');else if(!unk&&!aprTxt)err=t('wz_err_rate');else if(!(d.min>0))err=t('wz_err_min');else if(!(d.due>=1&&d.due<=31))err=t('wz_err_due');}
   if(!d.name)d.name=t('wz_default_name',{n:wiz.debts.length+1});d.ins=Math.min(d.ins,d.min);return{empty,err,d};}
@@ -1609,7 +1609,7 @@ function wizNext(){wizDir='fwd';const st=wiz.step;
   else if(st===3){wiz.fund=num('wFund');wiz.step=wizLive()>1?4:5;if(wizLive()<=1)wiz.method=S.method||'snowball';}
   render();}
 function wizBack(){if(!wiz)return;if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!==''){wiz.more=Math.max(0,num('wBudget'));wiz.budget=wizMins()+wiz.more;}if(wiz.step===3&&$('wFund')&&String($('wFund').value).trim()!=='')wiz.fund=num('wFund');wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&wizLive()<=1){wiz.step=3;}else wiz.step--;render();}
-function wizFinish(){const B=wiz.base,mine=wiz.debts.map(d=>{const x={...d};delete x.onb;return x;}); /* v7.43 · se junta con lo que llegó de otro teléfono mientras estaba abierto (pagos, deudas nuevas); pago, ahorro y camino solo si los cambiaste aquí (syn-05) */
+function wizFinish(){const B=wiz.base,mine=wiz.debts.map(d=>({...d,onb:false})); /* v7.43 · se junta con lo que llegó de otro teléfono mientras estaba abierto (pagos, deudas nuevas); pago, ahorro y camino solo si los cambiaste aquí (syn-05) */
   const out=B?mergeList(B.debts,mine,S.debts):mine,keep=new Set(out.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
   S.debts=out;if(!B||wiz.budget!==B.budget)S.budget=wiz.budget;if(!B||wiz.fund!==B.fund)S.fund.monthly=wiz.fund;if(!B||wiz.method!==B.method)S.method=wiz.method;if(B&&S.budget<mins())S.budget=mins();S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
 /* v7.27 · las cuentas a la vista (6e7): filas con etiqueta y monto; el rojo solo para lo que bloquea o no deja bajar la deuda */
@@ -1802,7 +1802,7 @@ function debtSave(id){const name=$('dName').value.trim()||t('sh_debt_new'),balan
   if(id){const o=S.debts.find(x=>x.id===id); /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
     if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(edited('dBal'))o.balance=balance;if(edited('dApr')){o.aprUnknown=!!o.aprUnknown&&apr===o.apr;o.apr=apr;}if(edited('dMin'))o.min=min;if(edited('dDue'))o.due=due;
     o.ins=debtType(o)==='loan'?Math.min(o.min,edited('dIns')?num('dIns'):(o.ins||0)):0;}
-  else S.debts.push({id:uid(),name,type,balance,apr,min,due,ins});
+  else S.debts.push({id:uid(),onb:false,name,type,balance,apr,min,due,ins});
   if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);}
 async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});S.debts=S.debts.filter(x=>x.id!==id);save();closeSheet(true);render(true);}
 

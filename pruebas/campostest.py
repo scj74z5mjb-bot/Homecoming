@@ -1,0 +1,66 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# v7.50 · campos con letras y números raros (docs/investigacion/2026-09-30/campos/PLAN.md, lista a).
+# Cada caso lleva el id del arreglo y falla con v7.49. SOLO=a1 corre uno.
+import asyncio,json
+from playwright.async_api import async_playwright
+SOLO=_os.environ.get('SOLO')
+
+async def main():
+  R={}
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def nueva(W=390,H=844,clock='2026-09-30T10:00:00-06:00'):
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale='es-CR'); pg=await ctx.new_page(); errs=[]
+      await pg.clock.install(time=clock)
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
+    async def bienvenida(pg):
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
+    async def ejemplo(pg):
+      await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
+    async def hasta_final(pg):
+      for _ in range(10):
+        acts=await pg.evaluate("[...document.querySelectorAll('#view [data-action]')].map(e=>e.dataset.action)")
+        if 'wiz-finish' in acts: await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500); return
+        if 'wiz-choose' in acts:
+          if await pg.evaluate("!!document.querySelector('.wz-opt.sel')"): await pg.click('.wz-opt.sel .wz-opt-t')
+          else: await pg.click('[data-action=wiz-pick]')
+          await pg.click('[data-action=wiz-choose]')
+        elif 'wiz-next' in acts: await pg.click('#view [data-action=wiz-next]')
+        else: raise AssertionError(('wizard sin salida',acts,await pg.evaluate("wiz&&wiz.step")))
+        await pg.wait_for_timeout(250)
+      raise AssertionError('wizard no termina')
+    def quiero(k): return not SOLO or SOLO==k
+    allerr=[]
+
+    # a1 · una deuda llamada «Todas mis deudas» no se borra al revisar el plan (g2-A2)
+    if quiero('a1'):
+      ctx,pg,errs=await nueva(); await bienvenida(pg)
+      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      for nm,bal in (('Todas mis deudas','620000'),('  All my debts  ','300000')):
+        await pg.fill('#wName',nm); await pg.fill('#wBal',bal); await pg.fill('#wApr','30'); await pg.fill('#wMin','40000'); await pg.fill('#wDue','10')
+        await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
+      await hasta_final(pg)
+      primero=await pg.evaluate("S.debts.map(d=>d.name)")
+      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await hasta_final(pg)
+      await pg.reload(); await pg.wait_for_timeout(500)
+      despues=await pg.evaluate("S.debts.map(d=>d.name)")
+      R['a1']={'primero':primero,'despues':despues}
+      assert sorted(despues)==['All my debts','Todas mis deudas'],R['a1']
+      # control: la deuda de la bienvenida se sigue reemplazando
+      ctx2,pg2,e2=await nueva(); await bienvenida(pg2)
+      await pg2.evaluate("wizOpen()"); await pg2.wait_for_timeout(250); await pg2.click('[data-action=wiz-next]'); await pg2.wait_for_timeout(250)
+      await pg2.fill('#wName','Tarjeta BCR'); await pg2.fill('#wBal','850000'); await pg2.fill('#wApr','38'); await pg2.fill('#wMin','60000'); await pg2.fill('#wDue','8')
+      await pg2.click('[data-action=wiz-add]'); await pg2.wait_for_timeout(250); await hasta_final(pg2)
+      R['a1_control']=await pg2.evaluate("S.debts.map(d=>d.name)")
+      assert R['a1_control']==['Tarjeta BCR'],R['a1_control']
+      allerr+=errs+e2; await ctx.close(); await ctx2.close()
+
+    R['errores_consola']=allerr
+    assert not allerr,allerr
+    await b.close()
+  print(json.dumps(R,ensure_ascii=False,indent=1))
+asyncio.run(main())
