@@ -31,3 +31,15 @@ Es la primera observación de una persona real usando Homecoming v7.4x. Vale má
 - **Prueba:** que el primer uso, tal como está, no se sostiene solo. Que hay texto que compite y que el recorrido no dice qué hacer primero.
 - **No prueba** cuánto texto sobra ni dónde exactamente. Eso lo mide la fase 1.
 - Es una persona. Su perfil (sin salario, renta, deuda informal) no es el típico de la beta. Algunas confusiones pueden ser de su caso; otras no. Los agentes tienen que separar las dos cosas y decir cuál es cuál.
+
+## Segunda ronda de respuestas de Wilmer (2026-09-30)
+
+- **Teléfono:** iPhone 17 Pro Max, con la app instalada (no Safari).
+- **Dónde vio «mínimos»:** en Tu plan y en Deudas. No en las 3 preguntas. Calza con la medición.
+- **Datos de ejemplo que usó:** «Dos caminos distintos» (el del préstamo familiar, que le aplica a ella) y el de tarjetas.
+- **Ícono de Tu plata:** le pareció una medusa o una campana. No supo qué era.
+- **Ajustes:** quedó muy confundida con todo lo que hay ahí.
+- **Palabra que dirige el proyecto:** **intuitivo.**
+- **Minicuotas y tasa cero:** preguntó si se pueden meter. Su hija tiene MUCHOS de esos (tasa cero, Credix) y se siente abrumada; hizo una bola de nieve por su cuenta y quiere quitárselos de encima.
+  - Perfil de la hija, según Wilmer: muy endeudada, gastos emocionales, necesita orden, confía en el teléfono para que le diga qué hacer. Es el perfil óptimo para la app.
+  - Hoy la app no tiene forma de anotar una compra a cuotas sin intereses como algo distinto de una tarjeta. Es una decisión de producto que va al spec.
