@@ -118,6 +118,18 @@ async def main():
       assert all(m['igual'] and not m['okShared'] for m in malos.values()),malos
       allerr+=errs; await ctx.close()
 
+    # a4 · «¢» se lee igual que «₡» (R8-01)
+    if quiero('a4'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      tabla={}
+      for v,esp in (('¢150.000',150000),('₡150.000',150000),('150.000',150000),('₡60.000,50',60000.5),('36,48',36.48),('¢ 50.000',50000),('150 000',150000)):
+        tabla[v]=await pg.evaluate("v=>{const i=document.createElement('input');i.id='tNum';i.value=v;document.body.appendChild(i);const r=num('tNum');i.remove();return r;}",v)
+        assert tabla[v]==esp,(v,tabla[v],esp)
+      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','¢50.000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+      tabla['pago_con_¢']=await pg.evaluate("S.payments[S.payments.length-1].total")
+      R['a4']=tabla; assert tabla['pago_con_¢']==50000,tabla
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()
