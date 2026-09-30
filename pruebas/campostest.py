@@ -181,6 +181,19 @@ async def main():
       assert R['a7_viejos']==[True,True],R['a7_viejos']
       allerr+=errs; await ctx.close()
 
+    # a8 · un nombre con {llaves} o «1 horas» no cambia la frase (g8-A7)
+    if quiero('a8'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      res={}
+      for nm in ('Tarjeta {hours} {amount}','Tarjeta 1 horas','Tarjeta {name}'):
+        await pg.evaluate("n=>{S.debts[0].name=n;save();}",nm)
+        await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','50000'); await pg.dispatch_event('#pTotal','input'); await pg.wait_for_timeout(150)
+        prev=await pg.evaluate("$('pPrev').textContent"); await pg.evaluate("closeSheet(true)")
+        ics=await pg.evaluate("remindersICS()||''")
+        res[nm]={'vista_previa':nm in prev,'ics':('Pagar '+nm.replace(',','\\,')) in ics.replace('\r\n ','')}
+      R['a8']=res; assert all(x['vista_previa'] and x['ics'] for x in res.values()),res
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()

@@ -1087,7 +1087,8 @@ en:{
 }};
 
 function t(k,v){let s=I18N[S.lang][k];if(s===undefined){console.error('i18n missing',S.lang,k);s='⟨'+k+'⟩';}
-  if(v){for(const key in v)s=s.split('{'+key+'}').join(v[key]);s=plural(s);}return s;}
+  /* v7.50 · en una sola pasada: un nombre como «Tarjeta {hours}» o «Tarjeta 1 horas» ya no cambia la frase (g8-A7). Los números entran antes de plural(); lo demás, después. */
+  if(v){const M=[];s=s.replace(/\{(\w+)\}/g,(m,k)=>{if(!Object.prototype.hasOwnProperty.call(v,k))return m;const x=String(v[k]);if(/^-?[\d.,]+$/.test(x))return x;M.push(x);return '\u0001'+(M.length-1)+'\u0002';});s=plural(s).replace(/\u0001(\d+)\u0002/g,(m,i)=>M[+i]);}return s;}
 function plural(s){const one=(re,w)=>s=s.replace(re,(m,p)=>p+w);if(S.lang==='es'){one(/(^|[^\d.,])1 meses/g,'1 mes');one(/(^|[^\d.,])1 horas/g,'1 hora');s=s.replace(/unos (<strong>)?1 mes\b/g,(m,g)=>(g||'')+'1 mes');s=s.replace(/unas (<strong>)?1 hora\b/g,(m,g)=>(g||'')+'1 hora');}else{one(/(^|[^\d.,])1 months/g,'1 month');one(/(^|[^\d.,])1 hours/g,'1 hour');}return s;}
 function i18nCheck(){const a=Object.keys(I18N.es),b=Object.keys(I18N.en);const miss=[...a.filter(k=>!(k in I18N.en)),...b.filter(k=>!(k in I18N.es))];if(miss.length)console.error('i18n keys out of sync:',miss);return{es:a.length,en:b.length,ok:!miss.length};}
 
