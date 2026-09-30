@@ -887,6 +887,23 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 
 **v7.49 (2026-09-29):** Wilmer pidió revisar formularios y hojas en tamaños de iPhone (SE, 13/14, Pro Max y 320 px). Las 16 hojas y los 6 pasos de Armá tu plan tienen el mismo margen (22 px por lado en las hojas); campos, botones anchos y filas de dos campos calzan con ese margen. Único desfase: el campo de fecha medía 50 px y los demás 48 (en «Ya pagué» y «Me cayó plata extra»); ahora mide 48, como todos. Nuevo: un agente revisor (`.claude/agents/revisor-iphone.md`) y la prueba `margenestest.py`.
 
+**v7.50 (2026-09-30):** arreglos sin cambio visible de la revisión «campos con letras y números raros» (25 agentes; plan en `docs/investigacion/2026-09-30/campos/PLAN.md`, lista a). Quien escribe bien no nota nada; no hay texto nuevo.
+- a1: una deuda que la persona llamó «Todas mis deudas» ya no se borra al revisar el plan (la marca `onb` manda; las viejas sin marca, por el nombre).
+- a2: un pago de 20 dígitos o más (o un IBAN pegado) no se guarda, igual que hoy uno en 0; «Deshacer» devuelve el saldo exacto; un saldo de 300 dígitos en «Cambiar» no se guarda.
+- a3: lo que llega de un archivo o del otro teléfono se revisa por rango: montos negativos, salario u horas en 0, pagos con intereses o póliza en null y monedas con dígitos no entran. Una moneda que esta versión no conoce sí entra (decisión de v7.46).
+- a4: «¢150.000» se lee como ₡150.000 (antes, 150).
+- a5: el ahorro ya no dice «undefined NaN» ni un año de 5 cifras; con menos de ₡1 al mes o más de 50 años sale la frase sin monto al mes.
+- a6: nunca «₡-0».
+- a7: los nombres (tu nombre, deudas, gastos del año) se guardan sin caracteres de control ni invisibles (U+202E da vuelta el texto); el .ics y el CSV los quitan también de los datos viejos.
+- a8: un nombre con {llaves} o «1 horas» ya no cambia la frase (`t()` en una sola pasada; mismo resultado en 3500 combinaciones de claves).
+- a9: editar una deuda en Armá tu plan no la corrompe (los números ya no se escriben «1e+25») y una deuda pagada se puede editar.
+- a10: la clave y el código se pueden pegar con rayas, puntos, comillas, espacios invisibles o dígitos anchos; en «Confirmá tu clave» sirve pegar la clave entera.
+- a11: el paso 5 de Armá tu plan dice «ya anotaste pagos» solo si los hay.
+- a12: «Deshacer» en el ahorro quita los stickers que dio ese movimiento (como en los pagos, 6e5 B).
+- a13: el borrador del presupuesto no muestra ∞, no parte emojis y el CSV no saca caracteres de control.
+- a14: el día de pago con decimales se redondea igual en Hoy y en el calendario.
+Prueba nueva `pruebas/campostest.py` (cada caso falla con v7.49). Lo que cambia textos o comportamiento visible (rechazar montos que no se entienden con un mensaje, topes, largo de nombres, stickers por error de dedo) espera decisión de Wilmer: lista b del plan.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
