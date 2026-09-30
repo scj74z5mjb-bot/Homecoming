@@ -194,6 +194,22 @@ async def main():
       R['a8']=res; assert all(x['vista_previa'] and x['ics'] for x in res.values()),res
       allerr+=errs; await ctx.close()
 
+    # a9 · editar una deuda en Armá tu plan no la corrompe, y se puede editar una ya pagada (g2-A6, g2-A7)
+    if quiero('a9'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      await pg.evaluate("S.debts[0].balance=1e25;S.debts[1].balance=0;save()")
+      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      campos={}
+      for i,nm in ((0,'Tarjeta grande'),(1,'Préstamo pagado')):
+        await pg.click(f'[data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(250)
+        campos[nm]=await pg.evaluate("$('wBal').value")
+        await pg.fill('#wName',nm); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250)
+        campos[nm+' error']=await pg.evaluate("(document.querySelector('#view .onb-err,#wErr')||{}).textContent||''")
+      R['a9']={'campos':campos,'deudas':await pg.evaluate("wiz.debts.map(d=>[d.name,d.balance])")}
+      d=dict(R['a9']['deudas'])
+      assert 'e' not in campos['Tarjeta grande'] and d.get('Tarjeta grande')==1e25 and d.get('Préstamo pagado')==0 and not campos['Préstamo pagado error'],R['a9']
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()

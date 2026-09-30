@@ -1415,7 +1415,7 @@ function vSavings(){
     ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${gone?t('yv_once'):money(y.amount/12)+' '+t('per_mo_short')}</small></div><span class="chev">›</span></button>`;}).join('')}
     <button class="add" data-action="yearly" data-id="">+ ${t('add_yearly')}</button></section>
   <section class="card"><span class="card-art">${art('wings')}</span><div class="eyebrow">${t('agui_h')}</div><h2>${t('agui_t')}</h2><p class="body">${t('agui_sub')}</p>
-    <label for="agui">${t('agui_amount')}</label><input inputmode="numeric" id="agui" value="${esc(ag||'')}">${agi?`<p class="body" style="margin-top:14px">${agi}</p>`:''}</section>`;
+    <label for="agui">${t('agui_amount')}</label><input inputmode="numeric" id="agui" value="${esc(ag?fmtIn(ag):'')}">${agi?`<p class="body" style="margin-top:14px">${agi}</p>`:''}</section>`;
 }
 
 function vProgress(){
@@ -1603,10 +1603,13 @@ const wizMins=()=>wiz.debts.reduce((s,d)=>s+dueMin(d),0),wizLive=()=>wiz.debts.f
 function wizRead(){const ty=(document.querySelector('#wType .on')||{dataset:{v:'card'}}).dataset.v,unk=$('wUnk').checked,aprTxt=$('wApr').value.trim();
   const d={id:uid(),onb:false,name:cleanName($('wName').value),type:ty,balance:num('wBal'),apr:unk?capRate():num('wApr'),aprUnknown:unk,min:num('wMin'),due:Math.round(num('wDue')),ins:ty==='loan'&&$('wIns')?num('wIns'):0};
   const empty=!d.name&&!$('wBal').value.trim()&&!$('wMin').value.trim()&&!aprTxt&&!unk&&!$('wDue').value.trim();
-  let err='';if(!empty){if(!(d.balance>0))err=t('wz_err_bal');else if(!unk&&!aprTxt)err=t('wz_err_rate');else if(!(d.min>0))err=t('wz_err_min');else if(!(d.due>=1&&d.due<=31))err=t('wz_err_due');}
+  const paid0=wiz.edit!=null&&(wiz.debts[wiz.edit]||{}).balance===0&&d.balance===0&&$('wBal').value.trim()!==''; /* v7.50 · una deuda ya pagada se puede editar sin inventarle saldo (g2-A6) */
+  let err='';if(!empty){if(!(d.balance>0)&&!paid0)err=t('wz_err_bal');else if(!unk&&!aprTxt)err=t('wz_err_rate');else if(!(d.min>0))err=t('wz_err_min');else if(!(d.due>=1&&d.due<=31))err=t('wz_err_due');}
   if(!d.name)d.name=t('wz_default_name',{n:wiz.debts.length+1});d.ins=Math.min(d.ins,d.min);return{empty,err,d};}
 /* v7.24 · abre una deuda ya anotada en el formulario para editarla */
-function wizFill(d){if(!d)return;const tb=document.querySelector(`#wType [data-v="${d.type==='loan'?'loan':'card'}"]`);if(tb)tb.click();$('wName').value=d.name||'';$('wBal').value=d.balance||'';const u=$('wUnk');u.checked=!!d.aprUnknown;$('wApr').disabled=u.checked;$('wApr').value=u.checked?'':(d.apr??'');$('wUnkH').style.display=u.checked?'':'none';$('wMin').value=d.min||'';$('wDue').value=d.due||'';if($('wIns'))$('wIns').value=d.ins||'';window.scrollTo(0,0);}
+/* v7.50 · un número grande se escribía «1e+25» en el campo y num() lo leía como 125: editar solo el nombre corrompía el saldo (g2-A7). Ahora sin notación científica, y un saldo 0 se escribe «0» (g2-A6). */
+const fmtIn=x=>x==null||x===''||!isFinite(+x)?'':Number(x).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2});
+function wizFill(d){if(!d)return;const tb=document.querySelector(`#wType [data-v="${d.type==='loan'?'loan':'card'}"]`);if(tb)tb.click();$('wName').value=d.name||'';$('wBal').value=fmtIn(d.balance);const u=$('wUnk');u.checked=!!d.aprUnknown;$('wApr').disabled=u.checked;$('wApr').value=u.checked?'':fmtIn(d.apr);$('wUnkH').style.display=u.checked?'':'none';$('wMin').value=d.min?fmtIn(d.min):'';$('wDue').value=d.due||'';if($('wIns'))$('wIns').value=d.ins?fmtIn(d.ins):'';window.scrollTo(0,0);}
 function wizErr(m){const e=$('wErr');if(e){e.textContent=m;e.scrollIntoView({block:'center'});}}
 function wizNext(){wizDir='fwd';const st=wiz.step;
   if(st===0){wiz.step=1;}
