@@ -1923,7 +1923,7 @@ function okShared(o){const I=/^[\w-]{1,40}$/,D=/^(\d{4,6}-\d\d-\d\d)?$/,ob=x=>!!
     &&L(o.debts,d=>s(d.name)&&(d.type===undefined||typeof d.type==='string'&&/^[a-z_]{1,20}$/.test(d.type))&&ns(d,['due'])&&ps(d,['balance','apr','min','ins']))
     &&L(o.payments,p=>(p.debt===undefined||id(p.debt))&&dt(p.date)&&typeof p.total==='number'&&p.interest!==null&&p.ins!==null&&ps(p,['total','interest','ins'])&&s(p.name)&&(p.gave===undefined||Array.isArray(p.gave)&&p.gave.every(id)))
     &&L(o.yearly,y=>s(y.name)&&ns(y,['month'])&&ps(y,['amount'])&&(y.paid===undefined||dt(y.paid)))
-    &&ob(o.fund)&&ps(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)))
+    &&ob(o.fund)&&ps(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)&&(x.gave===undefined||Array.isArray(x.gave)&&x.gave.every(id))))
     &&(o.earned===undefined||Array.isArray(o.earned)&&o.earned.every(id))&&(o.dismissed===undefined||ob(o.dismissed));}
 function okFile(d){return !!d&&typeof d==='object'&&!Array.isArray(d)&&!Object.prototype.hasOwnProperty.call(d,'__proto__')&&(d.lang===undefined||d.lang==='es'||d.lang==='en')&&okShared(Object.assign(sample(),d));}
 function shared(){const o={};SH_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=JSON.parse(SJ(S[k]));});return o;}
@@ -2080,9 +2080,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'whatif':shWhatIf(b.dataset.k||'extra');break;
     case 'fund':shFund(b.dataset.k);break;
     case 'fund-log':shFundLog();break;
-    case 'fund-undo':{const L=fundLog(),x=L[L.length-1];if(!x)break;ask(t('fl_undo_confirm',{amount:(x.amount>=0?'+':'−')+money(Math.abs(x.amount))}),t('undo')).then(y=>{if(!y)return;S.fund.balance=cents(Math.max(0,S.fund.balance-x.amount));S.fund.log=L.slice(0,-1);save();render(true);shFundLog();});break;}
+    case 'fund-undo':{const L=fundLog(),x=L[L.length-1];if(!x)break;ask(t('fl_undo_confirm',{amount:(x.amount>=0?'+':'−')+money(Math.abs(x.amount))}),t('undo')).then(y=>{if(!y)return;S.fund.balance=cents(Math.max(0,S.fund.balance-x.amount));S.fund.log=L.slice(0,-1);if(Array.isArray(x.gave))S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(z=>z.id===id);return !x.gave.includes(id)||(!!a&&a.done());});save();render(true);shFundLog();});break;}
     case 'fund-save':{const v=num('fAmt'),add=b.dataset.k==='add',wk=S.essentials*12/52,f0=S.fund.balance;setTimeout(()=>{if(add&&S.essentials>0&&f0<wk&&S.fund.balance>=wk)toast(t('fund_week_toast'));},2800);if(v<=0)return;if(!add&&v>S.fund.balance+.005){const e=$('fErr');if(e)e.textContent=t('sav_use_over',{fund:money(S.fund.balance)});return;}
-      S.fund.balance=cents(add?S.fund.balance+v:S.fund.balance-v);S.fund.log=[...fundLog(),{id:uid(),date:localISO(),amount:add?v:-v}];save();closeSheet();render(true);toast(t(b.dataset.k==='add'?'fund_toast_add':'fund_toast_use',{fund:money(S.fund.balance)}));break;}
+      S.fund.balance=cents(add?S.fund.balance+v:S.fund.balance-v);S.fund.log=[...fundLog(),{id:uid(),date:localISO(),amount:add?v:-v}];{const e=S.earned||[];S.fund.log[S.fund.log.length-1].gave=ACH.filter(a=>a.done()&&!e.includes(a.id)).map(a=>a.id);} /* v7.50 · como los pagos: qué stickers trajo, para que Deshacer los quite (g4-A3) */save();closeSheet();render(true);toast(t(b.dataset.k==='add'?'fund_toast_add':'fund_toast_use',{fund:money(S.fund.balance)}));break;}
     case 'yearly':shYearly(id);break;
     case 'yearly-view':shYearlyView(id);break;
     case 'yearly-paid':case 'yearly-unpaid':{const y=S.yearly.find(x=>x.id===id);if(!y)break;if(b.dataset.action==='yearly-paid'){y.paid=localISO();toast(t('yv_paid_toast',{name:y.name}));}else delete y.paid;save();shYearlyView(id);render(true);break;}

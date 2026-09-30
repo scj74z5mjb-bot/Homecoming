@@ -255,6 +255,22 @@ async def main():
       allerr+=e2; await ctx2.close()
       allerr+=errs; await ctx.close()
 
+    # a12 · Deshacer en el ahorro quita solo los stickers que dio ese movimiento (g4-A3)
+    if quiero('a12'):
+      ctx,pg,errs=await nueva(); await bienvenida(pg)
+      await pg.evaluate("S.essentials=800000;save();tab='savings';render()"); await pg.wait_for_timeout(300)
+      antes=await pg.evaluate("JSON.stringify((S.earned||[]).slice().sort())")
+      await pg.click('[data-action=fund][data-k=add]'); await pg.wait_for_timeout(350)
+      await pg.fill('#fAmt','2400000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(500)
+      con=await pg.evaluate("(S.earned||[]).slice().sort()")
+      await pg.click('[data-action=fund-log]'); await pg.wait_for_timeout(400)
+      await pg.click('[data-action=fund-undo]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+      despues=await pg.evaluate("JSON.stringify((S.earned||[]).slice().sort())")
+      await pg.reload(); await pg.wait_for_timeout(500); recarga=await pg.evaluate("JSON.stringify((S.earned||[]).slice().sort())")
+      R['a12']={'antes':antes,'con_ahorro':con,'deshacer':despues,'recargar':recarga}
+      assert any(x.startswith('fund') for x in con) and despues==antes and recarga==antes,R['a12']
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()
