@@ -1910,12 +1910,13 @@ async function syncReq(m,path,body,tok){const r=await fetch(API+path,{method:m,c
 /* v7.45 · lo que llega de otro teléfono o de un archivo se revisa antes de usarlo (spec 6j, cri-03 parte 2). Esquema sacado de las 60 versiones
    de git y probado con 3.994 estados reales. Lo obligatorio es lo que, si falta, tumba la app; lo opcional se revisa solo si viene; lo desconocido se acepta. */
 function okShared(o){const I=/^[\w-]{1,40}$/,D=/^(\d{4,6}-\d\d-\d\d)?$/,ob=x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&!Object.prototype.hasOwnProperty.call(x,'__proto__'),n=x=>x==null||typeof x==='number'&&isFinite(x),
-  s=x=>x===undefined||typeof x==='string',id=x=>typeof x==='string'&&I.test(x)&&!(x in {}),dt=x=>typeof x==='string'&&(D.test(x)||/^\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,6}$/.test(x)),ns=(e,ks)=>ks.every(k=>n(e[k])),L=(x,f)=>Array.isArray(x)&&x.every(e=>ob(e)&&id(e.id)&&f(e));
-  return ob(o)&&['salary','hours','essentials','payday','budget','aguinaldo'].every(k=>n(o[k]))&&(o.cur===undefined||typeof o.cur==='string'&&/^[^\s<>&"'`=]{1,5}$/.test(o.cur)&&!(o.cur in {}))&&(o.method===undefined||typeof o.method==='string'&&/^[a-z_]{1,20}$/.test(o.method))
-    &&L(o.debts,d=>s(d.name)&&(d.type===undefined||typeof d.type==='string'&&/^[a-z_]{1,20}$/.test(d.type))&&ns(d,['balance','apr','min','due','ins']))
-    &&L(o.payments,p=>(p.debt===undefined||id(p.debt))&&dt(p.date)&&ns(p,['total','interest','ins'])&&s(p.name)&&(p.gave===undefined||Array.isArray(p.gave)&&p.gave.every(id)))
-    &&L(o.yearly,y=>s(y.name)&&ns(y,['amount','month'])&&(y.paid===undefined||dt(y.paid)))
-    &&ob(o.fund)&&ns(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)))
+  s=x=>x===undefined||typeof x==='string',id=x=>typeof x==='string'&&I.test(x)&&!(x in {}),dt=x=>typeof x==='string'&&(D.test(x)||/^\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,6}$/.test(x)),ns=(e,ks)=>ks.every(k=>n(e[k])),p0=x=>x==null||typeof x==='number'&&isFinite(x)&&x>=0,ps=(e,ks)=>ks.every(k=>p0(e[k])),L=(x,f)=>Array.isArray(x)&&x.every(e=>ob(e)&&id(e.id)&&f(e));
+  /* v7.50 · además del tipo, el rango: montos negativos, salario u horas en 0 y monedas con dígitos no entran (g5-A1, g5-A2); una moneda que esta versión no conoce sí, para que un teléfono viejo no se desconecte (v7.46); lo que sale del ahorro sí es negativo */
+  return ob(o)&&['payday'].every(k=>n(o[k]))&&ps(o,['essentials','budget','aguinaldo'])&&['salary','hours'].every(k=>o[k]==null||typeof o[k]==='number'&&isFinite(o[k])&&o[k]>0)&&(o.cur===undefined||typeof o.cur==='string'&&/^[^\s\d<>&"'`=]{1,5}$/.test(o.cur)&&!(o.cur in {}))&&(o.method===undefined||typeof o.method==='string'&&/^[a-z_]{1,20}$/.test(o.method))
+    &&L(o.debts,d=>s(d.name)&&(d.type===undefined||typeof d.type==='string'&&/^[a-z_]{1,20}$/.test(d.type))&&ns(d,['due'])&&ps(d,['balance','apr','min','ins']))
+    &&L(o.payments,p=>(p.debt===undefined||id(p.debt))&&dt(p.date)&&typeof p.total==='number'&&p.interest!==null&&p.ins!==null&&ps(p,['total','interest','ins'])&&s(p.name)&&(p.gave===undefined||Array.isArray(p.gave)&&p.gave.every(id)))
+    &&L(o.yearly,y=>s(y.name)&&ns(y,['month'])&&ps(y,['amount'])&&(y.paid===undefined||dt(y.paid)))
+    &&ob(o.fund)&&ps(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)))
     &&(o.earned===undefined||Array.isArray(o.earned)&&o.earned.every(id))&&(o.dismissed===undefined||ob(o.dismissed));}
 function okFile(d){return !!d&&typeof d==='object'&&!Array.isArray(d)&&!Object.prototype.hasOwnProperty.call(d,'__proto__')&&(d.lang===undefined||d.lang==='es'||d.lang==='en')&&okShared(Object.assign(sample(),d));}
 function shared(){const o={};SH_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=JSON.parse(SJ(S[k]));});return o;}

@@ -3,7 +3,7 @@ APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','ap
 CHROME=_os.environ.get('CHROME') or None
 # v7.50 · campos con letras y números raros (docs/investigacion/2026-09-30/campos/PLAN.md, lista a).
 # Cada caso lleva el id del arreglo y falla con v7.49. SOLO=a1 corre uno.
-import asyncio,json
+import asyncio,json,tempfile
 from playwright.async_api import async_playwright
 SOLO=_os.environ.get('SOLO')
 
@@ -81,6 +81,41 @@ async def main():
       await pg.evaluate("shDebt('d2','dBal')"); await pg.wait_for_timeout(300); await pg.fill('#dBal','9'*308); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
       R['a2_saldo308']=await pg.evaluate("[S.debts[1].balance,isFinite(S.debts[1].balance),JSON.parse(localStorage.getItem(KEY)).debts[1].balance]")
       assert R['a2_saldo308'][1] and R['a2_saldo308'][2] is not None,R['a2_saldo308']
+      allerr+=errs; await ctx.close()
+
+    # a3 · lo que llega de un archivo o del otro teléfono se revisa por rango (g5-A1, g5-A2)
+    if quiero('a3'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      # corpus de estados buenos: los 6 ejemplos, la bienvenida, pagos, extras y salidas del ahorro (montos negativos en el log)
+      buenos=await pg.evaluate("""()=>{const out={};const keep=S;
+        for(const k of DEMOS){S=demoData(k);out['demo_'+k]=[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))];}
+        S=sample();out.sample=[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))];
+        S=keep;return out;}""")
+      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','60000'); await pg.fill('#pInt','12345.67'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+      await pg.evaluate("S.fund.balance=500000;S.fund.log=[{id:'x1',date:'2026-09-01',amount:500000},{id:'x2',date:'2026-09-20',amount:-120000}];S.fund.balance=380000;S.cur='MX$';save()")
+      buenos['uso_real']=await pg.evaluate("[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))]")
+      await pg.evaluate("S.cur='₡';save()")
+      R['a3_buenos']=buenos
+      assert all(v==[True,True] for v in buenos.values()),buenos
+      base=await pg.evaluate("JSON.stringify(S)")
+      malos={}
+      casos={'saldo_negativo':"d.debts[0].balance=-500000",'salario_0':"d.salary=0",'horas_0':"d.hours=0",'moneda_9':"d.cur='9'",'interes_null':"d.payments[0].interest=null",'ahorro_negativo':"d.fund.balance=-1",'gasto_negativo':"d.yearly[0].amount=-5"}
+      for k,js in casos.items():
+        d=await pg.evaluate("(()=>{const d=JSON.parse(JSON.stringify(S));"+js+";return d;})()")
+        f=tempfile.NamedTemporaryFile('w',suffix='.json',delete=False); json.dump(d,f); f.close()
+        await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300)
+        await pg.set_input_files('#restoreFile',f.name); await pg.wait_for_timeout(400)
+        if await pg.is_visible('#confirmYes'): await pg.click('#confirmYes'); await pg.wait_for_timeout(400)
+        malos[k]={'igual':await pg.evaluate("JSON.stringify(S)")==base,'okShared':await pg.evaluate("d=>okShared(d)",d)}
+        _os.unlink(f.name); await pg.evaluate("b=>{closeSheet(true);S=JSON.parse(b);save(true);render()}",base); await pg.wait_for_timeout(200)
+      d=await pg.evaluate("(()=>{const d=JSON.parse(JSON.stringify(S));d.salary=2000000;return d;})()")
+      f=tempfile.NamedTemporaryFile('w',suffix='.json',delete=False); json.dump(d,f); f.close()
+      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.set_input_files('#restoreFile',f.name); await pg.wait_for_timeout(400)
+      if await pg.is_visible('#confirmYes'): await pg.click('#confirmYes'); await pg.wait_for_timeout(400)
+      _os.unlink(f.name); R['a3_bueno_se_aplica']=await pg.evaluate("S.salary")==2000000
+      assert R['a3_bueno_se_aplica']
+      R['a3_malos']=malos
+      assert all(m['igual'] and not m['okShared'] for m in malos.values()),malos
       allerr+=errs; await ctx.close()
 
     R['errores_consola']=allerr
