@@ -665,6 +665,10 @@ def revisar_csv(pg, esc, M, carpeta):
     """El CSV que baja: BOM, punto y coma, cada fila y el resumen cuadran con el modelo."""
     D = esc['D']
     pg.evaluate("() => { tab = 'result'; render(); }")
+    # Chromium acepta como mucho 10 descargas por segundo en una misma pestaña y la siguiente la descarta sin evento ni error.
+    # Los 20 escenarios con CSV se bajan en la misma pestaña, uno cada ~50 ms, y el 11.º (F11) se perdía: expect_download
+    # esperaba los 15 s. Con 100 ms de respiro ya pasan todas; se dejan 250 de margen. No es un bug de csv().
+    pg.wait_for_timeout(250)
     with pg.expect_download(timeout=15000) as dl:
         pg.click('[data-a=csv]', timeout=15000)
     d = dl.value
