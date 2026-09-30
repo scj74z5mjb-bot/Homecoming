@@ -3,3 +3,4 @@ pruebas/*.png
 __pycache__/
 node_modules/
 .claude/settings.local.json
+.claude/worktrees/
