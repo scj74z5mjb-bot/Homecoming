@@ -146,6 +146,19 @@ async def main():
       R['a5']=vistos; assert not any(x['malo'] for x in vistos.values()),vistos
       allerr+=errs; await ctx.close()
 
+    # a6 · nunca «₡-0» (g5-A8)
+    if quiero('a6'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      R['a6_money']=await pg.evaluate("[money(-0.3),money(-0),money(0.4),money(-1.6)]")
+      await pg.evaluate("S.debts[0].min=0;S.debts[0].balance=0.3;save();render()"); await pg.wait_for_timeout(300)
+      vistos=[]
+      for tb in ('today','debts','savings','progress'):
+        await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(300)
+        if '₡-0' in (await pg.evaluate("document.getElementById('view').textContent")).replace('−','-'): vistos.append(tb)
+      R['a6_pestanas_con_menos0']=vistos
+      assert R['a6_money'][:2]==['₡0','₡0'] and not vistos,(R['a6_money'],vistos)
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()
