@@ -130,6 +130,22 @@ async def main():
       R['a4']=tabla; assert tabla['pago_con_¢']==50000,tabla
       allerr+=errs; await ctx.close()
 
+    # a5 · nada de «undefined NaN» ni años de 5 cifras en el ahorro (g4-A4, g5-A4, g8-A5)
+    if quiero('a5'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      vistos={}
+      for campo,v in (('sFund','0,01'),('sFund','0,1'),('sFund','1'),('sEss','9'*13)):
+        await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.fill('#'+campo,v); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+        await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(400)
+        txt=await pg.evaluate("document.getElementById('view').textContent")
+        await pg.reload(); await pg.wait_for_timeout(500); await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)
+        txt2=await pg.evaluate("document.getElementById('view').textContent")
+        import re as _re
+        malo=lambda x:('undefined' in x) or ('NaN' in x) or bool(_re.search(r'\b\d{5,}\b(?!,)',x.replace(',','')) and _re.search(r'(enero|febrero|marzo|abril|mayo|junio|julio|agosto|setiembre|octubre|noviembre|diciembre) \d{5,}',x))
+        vistos[campo+'='+v]={'malo':malo(txt) or malo(txt2),'mensual':await pg.evaluate("S.fund.monthly")}
+      R['a5']=vistos; assert not any(x['malo'] for x in vistos.values()),vistos
+      allerr+=errs; await ctx.close()
+
     R['errores_consola']=allerr
     assert not allerr,allerr
     await b.close()
