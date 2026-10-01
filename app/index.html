@@ -1821,6 +1821,15 @@ function stickerFR(a,i,sfx){const img=WEBP['stk_'+a.id];if(img&&img.day)return `
   <text x="80" y="${Math.min(sy1-1,cy+r+11)}" text-anchor="middle" font-family="var(--serif)" font-weight="700" font-size="${shh<60?8:10}" fill="${fg}" letter-spacing="-.2">homecoming</text>${shh>=64?`<text x="80" y="${cy+r+20}" text-anchor="middle" font-family="${F}" font-weight="700" font-size="5.5" fill="${fg}" letter-spacing="1.4" opacity=".8">No. ${n}</text>`:''}
   ${peel?`<path d="M112 100 L148 62 L148 100 Z" fill="#000" opacity=".22" transform="translate(-3 -2)"/><path d="M112 100 L148 62 L148 100 Z" fill="url(#fd${id})"/><path d="M112 100 L148 62" stroke="#c9c2b3" stroke-width="1"/>`:''}</g></g></svg>`;}
 function achievements(){const e=S.earned||[];return ACH.map((a,i)=>({...a,i,ok:!!a.done()||e.includes(a.id)}));} /* v7.25 · lo ganado no se pierde (§6h) */
+/* v7.52 · Progreso B, «los dos que siguen» (spec 6l A, F4). Los 26 logros van en 7 grupos que avanzan en paralelo (no hay un orden único), así que los que siguen son
+   los dos no ganados más cerca de ganarse, medidos por su avance (prog: lo que llevás ÷ lo que pide; un logro sin prog va 0 de 1), sin las sorpresas (son secretas).
+   Empate → el orden de ACH_GROUPS y, dentro del grupo, el que pide menos (después, el orden de ACH) */
+function achAvance(a){const p=a.prog?a.prog():null,pide=p&&p[1]>0?p[1]:1,llevas=p?Math.min(pide,Math.max(0,+p[0]||0)):0;return {r:llevas/pide,pide};}
+function achNext(L){const g=a=>ACH_GROUPS.indexOf(a.g);return (L||achievements()).filter(a=>!a.ok&&!a.secret).map(a=>({a,...achAvance(a)})).sort((x,y)=>y.r-x.r||g(x.a)-g(y.a)||x.pide-y.pide||x.a.i-y.a.i).slice(0,2).map(o=>o.a);}
+/* los ganados en el orden en que se ganaron (S.earned); uno que ya se cumple pero todavía no está anotado va al final, en el orden de ACH */
+function achEarnedOrder(L){const ok=(L||achievements()).filter(a=>a.ok),by=new Map(ok.map(a=>[a.id,a])),seen=new Set(),out=[];(S.earned||[]).forEach(id=>{if(by.has(id)&&!seen.has(id)){seen.add(id);out.push(by.get(id));}});ok.forEach(a=>{if(!seen.has(a.id))out.push(a);});return out;}
+/* los tres de la tarjeta: el último ganado y los dos que siguen. Con 0 ganados, solo los dos que siguen; si quedan menos de dos por ganar (solo sorpresas pendientes, o todo ganado), los últimos ganados completan los tres */
+function stkPick(){const L=achievements(),next=achNext(L),got=achEarnedOrder(L),n=got.length?3-next.length:0;return {got:got.length,last:n>0?got.slice(-n):[],next};}
 /* v7.25 · sticker de cerca (spec 6e5 A6). El de Astra muestra primero el de 288 y lo cambia por stk/stk-NN.webp (960) cuando carga; sin red se queda el de 288 */
 function shStk(id){const a=achievements().find(x=>x.id===id);if(!a)return;
   /* v7.29 · la cajita vacía también se abre (6e8 B): la cajita grande, el nombre, la pista y cuánto falta */

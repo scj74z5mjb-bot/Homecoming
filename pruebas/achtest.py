@@ -39,5 +39,38 @@ async def main():
         R['reduced_motion_plain']=await pg2.evaluate("document.querySelector('#hoursCard .dato').textContent.trim()")  # v7.52 · Hoy A: las horas van en el dato de la tarjeta chica (.dato), ya no en .big
         R['reduced_motion_no_reels']=await pg2.evaluate("!document.querySelector('#hoursCard .reel')"); R['errors_rm']=e2; await ctx2.close()
       R[f'errors_{W}']=errs; await ctx.close()
+    # v7.52 · Progreso B, «los dos que siguen» (spec 6l A, F4): los dos logros no ganados más cerca de ganarse (prog: llevás ÷ pide), sin sorpresas;
+    # empate → orden de ACH_GROUPS y, dentro del grupo, el que pide menos. Reloj fijo: un pago del 1 al 4 del mes gana una sorpresa
+    ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page(); e3=[]
+    pg.on('pageerror',lambda e:e3.append(str(e))); pg.on('console',lambda m:e3.append(m.text) if m.type=='error' else None)
+    await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
+    PICK="(()=>{const k=stkPick();return {got:k.got,last:k.last.map(a=>a.id),next:k.next.map(a=>a.id)}})()"
+    NUEVO="S.onboarded=false;onbData.name='';onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbFinish();endTour();S.nameAsked=true;"
+    UNA="S.debts=[{id:'d1',name:'Tarjeta',type:'card',balance:500000,apr:30,min:20000,due:15,ins:0}];S.yearly=[];S.planDone=true;S.salary=173000;S.hours=173;"
+    CASOS={
+     # a) 0 ganados (recién salida de la bienvenida): los dos que siguen, los dos de «Para arrancar» (0 de 1, empate; manda el orden de ACH)
+     'a_cero':(NUEVO,{'got':0,'last':[],'next':['plan','ess']}),
+     # b) 1 ganado (anotó lo básico): ese y los dos que siguen (Armá tu plan y el primer pago, 0 de 1 en el primer grupo)
+     'b_uno':(NUEVO+"S.essentials=520000;",{'got':1,'last':['ess'],'next':['plan','pay1']}),
+     # c) empate entre grupos: Dos meses al día (1 de 2), Un mes de ahorro (0,5 de 1) y Una jornada completa (4 de 8 h) van en 0,5; manda ACH_GROUPS (al día, ahorro, horas).
+     #    El último ganado es el último que se ganó (S.earned), no el último en el orden de ACH
+     'c_empate':(UNA+"S.essentials=100000;S.fund={balance:50000,monthly:0};S.payments=[{id:'q1',debt:'d1',date:'2026-09-10',total:4000,interest:0,ins:0}];S.earned=['plan','ess','fund0','pay1','ontime1'];",
+                 {'got':5,'last':['ontime1'],'next':['ontime2','fund1']}),
+     # d) solo sorpresas pendientes: no hay «que siguen» (las sorpresas son secretas); los tres últimos ganados
+     'd_sorpresas':(UNA+"S.essentials=100000;S.payments=[{id:'q1',debt:'d1',date:'2026-09-10',total:4000,interest:0,ins:0}];S.earned=ACH.filter(a=>!a.secret).map(a=>a.id);",
+                 {'got':23,'last':['h2076','debt1','debtall'],'next':[]}),
+     # e) todo ganado: los tres últimos
+     'e_todo':(UNA+"S.essentials=100000;S.payments=[{id:'q1',debt:'d1',date:'2026-09-10',total:4000,interest:0,ins:0}];S.earned=ACH.map(a=>a.id);",
+                 {'got':26,'last':['s_early','s_double','s_dec'],'next':[]}),
+     # f) dentro del grupo, el que pide menos: sin pagos este mes y con ₡400 pagados (0 horas), todo va 0; «Un mes al día» (0 de 1) antes que «Dos meses al día» (0 de 2)
+     'f_mas_chico':(UNA+"S.essentials=100000;S.fund={balance:0,monthly:0};S.payments=[{id:'q1',debt:'d1',date:'2026-06-10',total:400,interest:0,ins:0}];S.earned=['plan','ess','pay1'];",
+                 {'got':3,'last':['pay1'],'next':['ontime1','ontime2']}),
+    }
+    for k,(js,want) in CASOS.items():
+      await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};"+js+"save();tab='progress';render()"); await pg.wait_for_timeout(200)
+      got=await pg.evaluate(PICK); R['siguen_'+k]=got; R['siguen_'+k+'_ok']=got==want
+    R['errors_siguen']=e3; await ctx.close()
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
+    malos=[k for k,v in R.items() if (k.startswith('siguen_') and k.endswith('_ok') and v is not True) or (k=='errors_siguen' and v)]
+    assert not malos, malos
 asyncio.run(main())
