@@ -257,6 +257,21 @@ async def main():
     R['errs_b4']=errs; assert not errs, errs
     await ctx.close()
 
+    # 7c · «Termina en» del paso 1 al editar una compra cuya cuota de este mes ya está anotada: cuenta desde el mes que viene, igual que el .ics (Lentes, día 20, pagada el 1 de octubre: noviembre, diciembre y enero)
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("shPay('k5',25000)"); await pg.wait_for_timeout(300); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("closeSheet(true);justPaid=false;tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='k5')")
+    await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
+    R['termina_lentes']=[await pg.evaluate("[$('wMin').value,$('wLeft').value,$('wCuoR').textContent]"),await pg.evaluate("remindersICS().split('BEGIN:VEVENT').find(x=>x.includes('Lentes')).split('\\r\\n').filter(l=>l.startsWith('DTSTART')||l.startsWith('RRULE')).join(' ')")]
+    assert R['termina_lentes']==[['25000','3','Te faltan ₡75,000. Termina en enero de 2027.'],'DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3'], R['termina_lentes']
+    # una compra nueva con el mismo día sigue empezando este mes (3 cuotas el 20: octubre, noviembre, diciembre)
+    await pg.click('.wiz [data-action=wiz-cancel-edit]'); await pg.wait_for_timeout(300)
+    await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wMin','25000'); await pg.fill('#wLeft','3'); await pg.fill('#wDue','20'); await pg.wait_for_timeout(100)
+    R['termina_nueva']=await pg.evaluate("$('wCuoR').textContent"); assert R['termina_nueva']=='Te faltan ₡75,000. Termina en diciembre de 2026.', R['termina_nueva']
+    R['errs_termina']=errs; assert not errs, errs
+    await ctx.close()
+
     # 8 · hoja de agregar deuda desde Deudas: tres cajas, saldo derivado, cambiar solo las cuotas; en inglés también
     ctx,pg,errs=await nueva(390,844,'en')
     await pg.evaluate("tab='debts';render();shDebt('')"); await pg.wait_for_timeout(300); await pg.click('#dType [data-v=cuotas]')

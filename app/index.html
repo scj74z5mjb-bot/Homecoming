@@ -1315,7 +1315,8 @@ function plan(){return simulate(S.debts,S.budget,S.method);}
 function debtType(d){return d.type||((d.ins>0||/pr[eé]stamo|carro|veh[ií]culo|hipoteca|loan|mortgage/i.test(d.name||''))?'loan':/tarjeta|card/i.test(d.name||'')?'card':'loan');}
 /* spec 6l · compra a cuotas: las cuotas que faltan se derivan del saldo (§2: no se guarda un total) y el mes en que cae la última */
 const cuoLeft=d=>d.min>0?Math.max(0,Math.ceil(d.balance/d.min-1e-9)):0;
-function cuoEnd(due,left){const n=today();let m=n.getMonth()+(due>=n.getDate()?0:1)+Math.max(0,left-1);const y=n.getFullYear()+Math.floor(m/12);return{m:m%12,y};}
+/* paid: la cuota de este mes ya está anotada (monthRegular), así que la primera que falta es la del mes que viene, igual que el .ics (B2 de la verificación 7) */
+function cuoEnd(due,left,paid){const n=today();let m=n.getMonth()+(!paid&&due>=n.getDate()?0:1)+Math.max(0,left-1);const y=n.getFullYear()+Math.floor(m/12);return{m:m%12,y};}
 /* las compras a cuotas que hacen su última cuota este mes: una cuota o menos de saldo al empezar el mes (el de hoy más lo que bajaron las cuotas anotadas este mes, como monthStart),
    o ya en cero con un pago de este mes. Spec 6l (B2 de la verificación 7): con el saldo de hoy, anotar la cuota del penúltimo mes hacía decir «Este mes terminás una» un mes antes */
 function cuoEnding(){const ym=localISO().slice(0,7);return S.debts.filter(d=>{if(d.type!=='cuotas'||!(d.min>0))return false;const reg=monthRegular(d,ym);
@@ -1732,8 +1733,8 @@ function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.d
 /* spec 6l (B4 de la verificación 7) · al editar una compra a cuotas en el paso 1, wizFill escribe la cuota y las cuotas que faltan (redondeadas hacia arriba). Si la persona no las
    cambia, el saldo es el guardado (puede no ser múltiplo de la cuota, por un pago de más o una cuota a medias): «Guardar cambios» sin tocar nada le subía el saldo */
 const wizCuoSame=()=>!!wiz&&wiz.edit!=null&&!!wiz.fill&&Math.abs(num('wMin')-wiz.fill.min)<.005&&Math.round(num('wLeft'))===wiz.fill.left;
-function wizCuoPreview(){const r=$('wCuoR');if(!r)return;const C=(document.querySelector('#wType .on')||{dataset:{}}).dataset.v==='cuotas',q=num('wMin'),n=Math.round(num('wLeft')),due=Math.round(num('wDue')),amt=wizCuoSame()?wiz.fill.bal:q*n;
-  if(!C||!(q>0)||!(n>=1)||!isFinite(amt)){r.style.display='none';r.innerHTML='';return;}const e=cuoEnd(due>=1&&due<=31?due:1,n);r.style.display='';r.innerHTML=t('wz_cuo_calc',{amount:money(amt),month:monthName(e.m),year:e.y});}
+function wizCuoPreview(){const r=$('wCuoR');if(!r)return;const C=(document.querySelector('#wType .on')||{dataset:{}}).dataset.v==='cuotas',q=num('wMin'),n=Math.round(num('wLeft')),due=Math.round(num('wDue')),amt=wizCuoSame()?wiz.fill.bal:q*n,o=wiz&&wiz.edit!=null?wiz.debts[wiz.edit]:null;
+  if(!C||!(q>0)||!(n>=1)||!isFinite(amt)){r.style.display='none';r.innerHTML='';return;}const e=cuoEnd(due>=1&&due<=31?due:1,n,!!o&&monthRegular(o).length>0);r.style.display='';r.innerHTML=t('wz_cuo_calc',{amount:money(amt),month:monthName(e.m),year:e.y});}
 function wizFill(d){if(!d)return;const ty=debtType(d),tb=document.querySelector(`#wType [data-v="${ty}"]`);if(tb)tb.click();$('wName').value=d.name||'';$('wBal').value=fmtIn(d.balance);$('wLeft').value=ty==='cuotas'?String(cuoLeft(d)):'';const u=$('wUnk');u.checked=!!d.aprUnknown;$('wApr').disabled=u.checked;$('wApr').value=u.checked?'':fmtIn(d.apr);$('wUnkH').style.display=u.checked?'':'none';$('wMin').value=d.min?fmtIn(d.min):'';$('wDue').value=d.due||'';if($('wIns'))$('wIns').value=d.ins?fmtIn(d.ins):'';wiz.fill=ty==='cuotas'?{min:d.min||0,left:cuoLeft(d),bal:d.balance}:null;wizCuoPreview();window.scrollTo(0,0);}
 function wizErr(m){const e=$('wErr');if(e){e.textContent=m;e.scrollIntoView({block:'center'});}}
 function wizNext(){wizDir='fwd';const st=wiz.step;
