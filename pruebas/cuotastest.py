@@ -53,6 +53,10 @@ async def main():
     R['filas']=rows
     assert len(rows)==4 and any(r.startswith('Zapatos₡15,000 al mes · falta 1 ·') for r in rows) and any('faltan 10' in r for r in rows), rows
     # la fila de la tarjeta queda arriba, fuera del grupo
+    R['plan_order']=await pg.evaluate("$('planOrder').textContent")
+    assert R['plan_order'].startswith('Primero Tarjeta Credix, la más pequeña de las que cobran intereses.'), R['plan_order']
+    R['cmp']=await pg.evaluate("$('planCard').querySelector('.chips.order + .hint').textContent")
+    assert R['cmp'].startswith('Con tus deudas, los dos órdenes dan lo mismo: Tarjeta Credix es la única que cobra intereses'), R['cmp']
     R['tarjeta_fuera']=await pg.evaluate("document.querySelector('#view .card:last-of-type .row-btn').textContent.includes('Tarjeta Credix')"); assert R['tarjeta_fuera']
     # el pago del mes en Tu plan dice «cuota» para las compras y «mínimo» para la tarjeta
     R['plan_rows']=await pg.evaluate("[...document.querySelectorAll('#planCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
@@ -124,6 +128,11 @@ async def main():
       await pg.fill('#wLeft','6'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(200); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(300)
       R[f'wiz_mins_{W}']=await pg.evaluate("[wizMins(),$('view').textContent.includes(money(wizMins()))]")
       assert R[f'wiz_mins_{W}'][1], R[f'wiz_mins_{W}']
+      # con una sola deuda con interés y compras a cuotas, no hay paso 4 (nada que elegir): del paso 3 al 5 y atrás al 3
+      await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(300)
+      R[f'wiz_skip4_{W}']=await pg.evaluate("[wiz.step,wiz.debts.filter(d=>d.balance>.005&&d.type!=='cuotas').length]")
+      assert R[f'wiz_skip4_{W}']==[5,1], R[f'wiz_skip4_{W}']
+      await pg.click('[data-action=wiz-back]'); await pg.wait_for_timeout(300); assert await pg.evaluate("wiz.step")==3
       R[f'errs_wiz_{W}']=errs; assert not errs, errs
       await ctx.close()
 
