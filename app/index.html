@@ -344,6 +344,23 @@ button.ach-slot{padding:0;margin:0;cursor:zoom-in;-webkit-tap-highlight-color:tr
 /* v7.25 · tarrito de noche: los lentes quedan en tinta (de noche se aclaraban y parecían monedas), con borde crema fino para leerse sobre el fondo (spec 6e5 A1) */
 .jar-lens{fill:#252B3A;stroke:var(--ill-ink);stroke-width:2.5;stroke-linejoin:round}
 :root.light .jar-lens,:root[data-theme="light"] .jar-lens{stroke:none}
+/* v7.52 · letra B, «tres tamaños» (spec 6l A, F1): 14 px rótulos, 17 px lectura, 22 px títulos de tarjeta. Nada bajo 14; gris (--muted) solo en rótulos. El título de pantalla (h1), el número grande (.big) y la clave de rescate (.sync-key) quedan fuera de la regla. */
+:root{--t-rotulo:.875rem;--t-lectura:1.0625rem;--t-titulo:1.375rem}
+/* lectura: todo lo que se lee o se toca */
+.lead,.focus-body,.body,.step .c span,.step .c strong,.tour p,.result,.row-btn,.runway,.wz-item,.wz-row,.brk-row,.receipt .brk-row,.card-link,.seg button,.how,.hint,.btn,.btn.small,.onb-back,.ach-t span,.ach-t strong,.stk-empty,.confirm,.chip,.add,label,input,select,.money,.linkbtn,.wz-rm,.wz-help summary,.toast,.onb-err{font-size:var(--t-lectura)}
+.ach-t span{line-height:1.5}
+/* rótulos y datos secundarios: el único tamaño pequeño */
+.eyebrow,.tour-n,.ach-g,.stk-meta,.fundmarks,.step .n,.step .v small,.row-btn .name small,.row-btn .amt small,.ms .h,.tab,.steps-count,.step-no,.ach-t em,.rc-edit,.wz-badge,.slot-wm,.slot-no{font-size:var(--t-rotulo)}
+.ring-pct,.ring-sub{font-size:14px} /* las etiquetas del anillo de «Debés en total» tampoco bajan de 14 */
+/* títulos de tarjeta y de hoja: un solo tamaño */
+h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-titulo)}
+/* gris solo en rótulos; la cifra bajo el número grande (.money) sigue gris para no competir con el número (arreglo 4) */
+.lead,.focus-body,.body,.hint,.step .c span,.tour p,.ach-t span,.stk-empty,.brk-lab,.seg button,.chip,.result{color:var(--text)}
+.chip.on,.seg button.on{color:var(--cta)}
+/* arreglo 1: «¿Qué es?» y toda puerta de texto se ven como puerta: azul */
+.term-q{font-size:inherit;color:var(--accent);font-weight:600}
+/* arreglo 2: «Cambiar mi pago» y «¿Y si…?» en columna (a 17 px se partían a 430) */
+.btnrow.col{flex-direction:column}.btnrow.col .btn{width:100%;flex:none}
 </style>
 </head>
 <body>
@@ -1328,7 +1345,7 @@ function vDebts(){
     <p class="hint methods-line">${t('plan_methods')} ${termBtn('snowball',false)} · ${termBtn('avalanche',false)}</p>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
     ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="dhist" data-id="${esc(x.d.id)}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):(x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t('wz5_min_more',{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t('wz5_min'))+' · '+t('due_on',{day:ordDay(x.d.due)})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
-    <div class="btnrow"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
+    <div class="btnrow col"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
     ${S.debts.map(d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${t('min_mo',{min:money(d.min),apr:esc(d.apr)})} · ${t('due_day',{day:esc(d.due)})}</small></div><div class="amt">${money(d.balance)}<small>${hrs(DH[d.id]||0)} h</small></div><span class="chev">›</span></button>`).join('')}
     <button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button></section>`;
@@ -1368,7 +1385,7 @@ function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.ba
       const lab=x.v/total>=.08?`<text x="${(125+lr*sn).toFixed(1)}" y="${(95-lr*cs+4).toFixed(1)}" text-anchor="${anc}" class="ring-pct">${x.i>=0?pctTxt(x.i):othTxt}</text>`:'';
       return `<circle cx="125" cy="95" r="${R}" fill="none" stroke="${x.c}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 125 95)"/>${lab}`;}).join('');
     const tt=money(total),fsz=tt.length>11?12:tt.length>9?14:16;
-    ring=`<svg class="ring" viewBox="0 0 250 190" role="img" aria-label="${esc(t('tot_a11y',{list:live.map((d,i)=>d.name+' '+pctTxt(i)).join(', ')}))}">${ring}<text x="125" y="93" text-anchor="middle" class="ring-tot" style="font-size:${fsz}px">${tt}</text><text x="125" y="110" text-anchor="middle" class="ring-sub">${t('tot_center')}</text></svg>`;
+    ring=`<svg class="ring" viewBox="0 0 250 190" role="img" aria-label="${esc(t('tot_a11y',{list:live.map((d,i)=>d.name+' '+pctTxt(i)).join(', ')}))}">${ring}<text x="125" y="93" text-anchor="middle" class="ring-tot" style="font-size:${fsz}px">${tt}</text>${(c=>{const i=c.length>14?(m=>m<0?-1:m)(c.indexOf(' ',Math.floor(c.length/2)-2)):-1;return i>0?`<text x="125" y="108" text-anchor="middle" class="ring-sub">${c.slice(0,i)}</text><text x="125" y="123" text-anchor="middle" class="ring-sub">${c.slice(i+1)}</text>`:`<text x="125" y="110" text-anchor="middle" class="ring-sub">${c}</text>`;})(t('tot_center'))}</svg>`; /* v7.52 · a 14 px el rótulo del centro largo (inglés) va en dos líneas para no tocar el anillo */
     if(oth)ring+=`<p class="hint ring-other"><span class="ring-dot" style="background:var(--line)"></span>${t('tot_other',{count:oth.n,pct:othTxt})}</p>`;}
   const rows=live.map((d,i)=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><span class="ring-dot" style="background:${i<5||live.length<=6?'var(--ring-'+(i+1)+')':'var(--line)'}"></span><div class="name">${esc(d.name)}<small>${t(d.aprUnknown?'tot_row_guess':'tot_row',{pct:pctTxt(i),apr:esc(d.apr),hours:hs?hrs(hs[i]):'—'})}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('');
   openSheet(`<span class="card-art">${art('tendedero')}</span><div class="eyebrow">${t('eb_total')}</div><h3>${t('tot_title')}</h3>${ring}
