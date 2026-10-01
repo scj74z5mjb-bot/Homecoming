@@ -257,7 +257,7 @@ async def main():
       R['abajo_no_sale_si_cabe']=not vistos.get('430_light_bienvenida') and not vistos.get('430_light_tus_horas')
       ctx,pg,errs=await nueva(320,568)
       await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(1300)
-      R['abajo_en_ingles']=await pg.evaluate("document.getElementById('moreCue').textContent.trim()==='More below'||document.getElementById('moreCue').hidden")
+      R['abajo_en_ingles']=await pg.evaluate("document.getElementById('moreCue').textContent.trim()==='More below'&&!document.getElementById('moreCue').hidden")  # ronda 1, M11: tiene que salir, no basta con que esté oculta
       R['abajo_errores_en']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
