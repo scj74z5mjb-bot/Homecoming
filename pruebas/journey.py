@@ -24,9 +24,9 @@ async def main():
     R['welcome_back_to_es']=await pg.evaluate("S.lang==='es'&&document.getElementById('langPill').dataset.l==='en'")  # spec 6l A (F2): una sola píldora con el otro idioma
     await pg.reload(); await pg.wait_for_timeout(400); R['reload_after_theme_still_welcome']=(await state())['onb']
     # --- onboarding steps: typed values survive the theme toggle
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbName','Wilmer'); await toggle('onb-name',1)
-    R['typed_name_kept']=await pg.evaluate("document.getElementById('onbName').value")=='Wilmer'
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    R['no_name_screen_q1_first']=await pg.evaluate("!document.getElementById('onbName')&&!!document.getElementById('onbIn')&&onbStep===1")  # spec 6l A (F2, D2): sin pantalla del nombre, Empezar lleva a la pregunta 1
+    await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
     R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535656'
     await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','64646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.fill('#onbIn','4646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)

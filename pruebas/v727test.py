@@ -25,7 +25,7 @@ async def main():
 
     # 1) atrás con el historial (gesto del iPhone, botón de Safari o de Android)
     ctx,pg,errs=await nueva()
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(200)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200); await pg.fill('#onbIn','3500000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200)  # spec 6l A (F2, D2): sin pantalla del nombre, la pregunta 1 lleva a la 2
     s=await atras(pg); R['back_onboarding_step']=s['onb']==1
     await estado(pg)
     await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(200); await pg.click('#planCard .wz-tap >> nth=0'); await pg.wait_for_timeout(300)
