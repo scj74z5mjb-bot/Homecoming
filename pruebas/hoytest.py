@@ -45,6 +45,16 @@ async def main():
     # v7.52 · Hoy A (spec 6l A, F4): el pago grande, la puerta de «plata extra», las dos tarjetas chicas; la lista del mes vive en su hoja y «Tus próximos pasos» solo sale cuando falta algo
     R['cards_order']=0<=pos('focus-card')<pos('extraCard')<pos('hoursCard')<pos('untilCard') and pos('payList')==-1 and pos('stepsCard')==-1
     R['month_list_in_sheet']=await pg.evaluate("(()=>{const n=monthPayments().length;const b=document.querySelector('#view [data-action=month]');if(!b||!b.textContent.includes('Ver los '+n+' pagos del mes'))return false;shMonth();const ok=sheetOpen()&&document.querySelectorAll('#payList .row-btn').length===n&&!!document.querySelector('#sheetBody [data-action=reminders]');closeSheet(true);return ok})()")
+    # ronda 1 del adversario (F4): después de «Ya pagué» con dos pendientes, Hoy sigue mostrando el pago que sigue, su «Ya pagué» y la puerta a la lista
+    await pg.evaluate("loadDemo('cards');S.name='Wilmer';S.nameAsked=true;save();tab='today';render()"); await pg.wait_for_timeout(300)
+    pend0=await pg.evaluate("monthPayments().filter(x=>!x.paid).map(x=>[x.d.name,Math.round(x.amount)])")
+    await pg.click('.focus-card [data-action=pay]'); await pg.wait_for_timeout(400); await pg.click('#sheetBody [data-action=pay-confirm]'); await pg.wait_for_timeout(900)
+    tras=await pg.evaluate("({pend:monthPayments().filter(x=>!x.paid).map(x=>[x.d.name,Math.round(x.amount)]),focus:!!document.querySelector('.focus-card'),pay:(document.querySelector('.focus-card [data-action=pay]')||{}).dataset,month:!!document.querySelector('#view [data-action=month]'),name:(document.querySelector('.focus-card .linea')||{}).textContent||''})")
+    R['pay_two_pending_before']=len(pend0)>=2   # hoytest no fija el reloj: con «Tarjeta cara» quedan al menos dos pendientes cualquier día del mes antes del 27
+    R['after_pay_focus_shows_next']=tras['focus'] and bool(tras['pay']) and len(tras['pend'])==len(pend0)-1 and int(tras['pay'].get('amount',-1))==tras['pend'][0][1] and tras['name'].startswith(tras['pend'][0][0]) and tras['month']
+    await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200); await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
+    R['after_pay_tab_back_still_next']=await pg.evaluate("!!document.querySelector('.focus-card [data-action=pay]')&&!!document.querySelector('#view [data-action=month]')")
+    await pg.evaluate("S=sample();S.onboarded=true;S.name='Wilmer';save();tab='today';render()"); await pg.wait_for_timeout(200)
     await pg.evaluate("S.name='';render()"); await pg.wait_for_timeout(200)
     R['h1_hola_sin_nombre']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hola'
     await pg.evaluate("S.lang='en';S.name='Wilmer';render()"); await pg.wait_for_timeout(200)
