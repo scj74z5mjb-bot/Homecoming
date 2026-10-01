@@ -1259,7 +1259,8 @@ function rank(ds,method){const idx=[];for(let i=0;i<ds.length;i++)if(ds[i].balan
   const hot=idx.some(i=>ds[i].apr>0),c=i=>hot&&ds[i].type==='cuotas'?1:0;
   if(method==='avalanche')return idx.sort((a,b)=>c(a)-c(b)||ds[b].apr-ds[a].apr||ds[a].balance-ds[b].balance);return idx.sort((a,b)=>c(a)-c(b)||ds[a].balance-ds[b].balance);}
 function simulate(debts,budget,method,opts={}){
-  /* v7.25 · opts.trace devuelve alloc (lo que recibe cada deuda en el mes 1, en céntimos) y target (la deuda que recibe el extra en el mes 1).
+  /* 6l · opts.seq (un arreglo) recibe, en orden, cada deuda la primera vez que le llega plata de más: el orden en que cada camino ataca. No cambia ningún número.
+     v7.25 · opts.trace devuelve alloc (lo que recibe cada deuda en el mes 1, en céntimos) y target (la deuda que recibe el extra en el mes 1).
      §3: si el pago no cubre los mínimos de las deudas con saldo, no se simula (short). Un gasto sorpresa mayor que el pago del mes se sigue descontando los meses siguientes (carry). */
   const ds=debts.map(d=>({...d}));const total=ds.reduce((t,d)=>t+d.balance,0);let interest=0,fees=0,payoff={},alloc=opts.trace?ds.map(()=>0):null,target=null;
   if(total<=.005)return{ok:true,months:0,interest:0,fees:0,payoff,first:null,alloc,target};
@@ -1275,7 +1276,7 @@ function simulate(debts,budget,method,opts={}){
     ds.forEach((d,i)=>{if(d.balance>.005&&d.ins>0){const f=cents(Math.min(d.ins,pot));pot=cents(pot-f);fees=cents(fees+f);if(m1)alloc[i]=cents(alloc[i]+f);}});
     ds.forEach((d,i)=>{const p=cents(Math.min(d.balance,Math.max(0,d.min-(d.ins||0)),pot));d.balance=cents(d.balance-p);pot=cents(pot-p);if(m1)alloc[i]=cents(alloc[i]+p);});
     const order=rank(ds,method);if(month===1)target=order.length?order[0]:null;
-    for(const i of order){if(pot<=.005)break;const p=cents(Math.min(pot,ds[i].balance));ds[i].balance=cents(ds[i].balance-p);pot=cents(pot-p);if(m1)alloc[i]=cents(alloc[i]+p);}
+    for(const i of order){if(pot<=.005)break;const p=cents(Math.min(pot,ds[i].balance));ds[i].balance=cents(ds[i].balance-p);pot=cents(pot-p);if(m1)alloc[i]=cents(alloc[i]+p);if(opts.seq&&p>.005&&!opts.seq.includes(i))opts.seq.push(i);}
     ds.forEach(d=>{if(d.balance<=.005&&!payoff[d.id])payoff[d.id]=month;});
     const balance=cents(ds.reduce((t,d)=>t+Math.max(d.balance,0),0));
     if(balance<=.005){const o=rank(debts.map(d=>({...d})),method);return{ok:true,months:month,interest,fees,payoff,first:o.length?debts[o[0]]:null,alloc,target};}
