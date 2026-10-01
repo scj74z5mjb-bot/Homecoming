@@ -112,12 +112,14 @@ async def main():
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(2300)
     j=await pg.evaluate("(()=>{const J=jarState(),c=[...document.querySelectorAll('#stkCard figure')].find(f=>f.querySelector('[data-id=h'+J.next+']'));return {big:document.querySelector('#jarHero .big').textContent.trim(),txt:document.querySelector('#jarHero p.body').textContent,next:J.next,caja:c?c.querySelector('figcaption span').textContent:null}})()")
     R['jar_cuadra']=j
-    R['jar_cuadra_ok']=j['big']=='137 h' and j['next']==173 and 'Faltan 36 h.' in j['txt'] and j['caja']=='137 de 173 h'
+    R['jar_cuadra_ok']=j['big']=='137 h' and j['next']==173 and 'Faltan 36 h.' in j['txt'] and (j['caja'] or '').replace('\u00a0',' ')=='137 de 173 h'
     # una hora: «Falta 1 h», no «Faltan 1 h»; en inglés «1 h to go»
     await pg.evaluate("S.debts=[{id:'d1',name:'Tarjeta',type:'card',balance:900000,apr:30,min:20000,due:15,ins:0}];S.salary=173000;S.hours=173;S.payments=[{id:'q1',debt:'d1',date:'2026-09-10',total:172000,interest:0,ins:0}];save();render()"); await pg.wait_for_timeout(2300)
     uno=await pg.evaluate("document.querySelector('#jarHero p.body').textContent")
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(2300)
     uno_en=await pg.evaluate("document.querySelector('#jarHero p.body').textContent"); await pg.evaluate("S.lang='es';render()")
+    # «137 of 173 h»: la «h» no queda sola en otra línea en la fila de tres (a 320 en inglés partía «137 of 173 / h»)
+    R['prog_h_nbsp_ok']=await pg.evaluate("I18N.es.ach_prog_h.endsWith('}\u00a0h')&&I18N.en.ach_prog_h.endsWith('}\u00a0h')")
     R['jar_one_hour']=[uno,uno_en]; R['jar_one_hour_ok']='Falta 1 h.' in uno and '1 h to go.' in uno_en
     # v7.52 · regla 6: una fecha rota o con HTML que ya esté adentro sale escapada en las filas de Progreso y en «Ver los N pagos» (dateWords → esc);
     # una fecha buena con basura atrás se lee solo por su parte buena
@@ -141,7 +143,7 @@ async def main():
     R['tocable_al_abrir_ok']=all(v['ve'] and not v['errores'] and v['ancho']<=int(k.split('x')[0]) for k,v in T320.items()) and all(v['tarrito']==190 for k,v in T320.items() if k.startswith(('390x844','430x932'))) and all(v['tarrito']<190 for k,v in T320.items() if k.startswith('320x568'))
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
     # v7.52 · lo de Progreso B se verifica con assert (lo de antes se sigue leyendo en el JSON)
-    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
+    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_','prog_h'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
     malos=[k for k in CHEQUEOS if R.get(k) is not True]+[k for k in R if (k.startswith('errors') or k=='layout') and R[k]]
     assert not malos, malos
 asyncio.run(main())
