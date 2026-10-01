@@ -555,7 +555,7 @@ es:{
   wz4_why_snow_costs:"Es la más pequeña: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses.",
   wz4_why_snow_cheaper:"Es la más pequeña y además te ahorra {amount} de intereses frente a empezar por la más cara.",
   wz4_why_equal:"Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en {m}.",
-  wz4_why_first:"Es la más pequeña y también la que cobra más intereses.", wz4_why_first_month:"Con las cuotas de este mes, queda de primera tanto por la más pequeña como por la más cara.", wz4_why_either:"Se empieza por ella de cualquier forma.",
+  wz4_why_first:"Es la más pequeña y también la que cobra más intereses.", wz4_why_first_month:"Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara.", wz4_why_either:"Se empieza por ella de cualquier forma.",
   wz4_why_then_aval:"Después de {prev}, seguir por {next} te ahorra {amount} de intereses frente a seguir por la más pequeña.", wz4_why_then_aval_gen:"Después de {prev}, seguir por la más cara te ahorra {amount} de intereses frente a seguir por la más pequeña.",
   wz4_why_then_aval_costs:"Después de {prev}, seguir por la más pequeña te ahorraría {amount} de intereses.",
   wz4_why_then_tiny:"Después de {prev} da casi igual por cuál sigás.",
@@ -1739,7 +1739,7 @@ function wizTarget(m){const sp=monthSplit(wiz.debts,wiz.budget,m),i=sp.target!=n
    «Casi igual»: menos de una hora de tu trabajo de diferencia (sin salario, menos de ₡1,000). */
 function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,loose){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'});
   /* 6l · los dos órdenes empiezan por la misma deuda: dos frases enteras, cada una del diccionario. La primera dice por qué es ella: a la vista (la más pequeña y la más cara, «plain»)
-     o solo con las cuotas de este mes (una cuota final o un mínimo grande la dejan de primera aunque en Deudas se vea más grande). La segunda, qué pasa después. */
+     o solo con los pagos de este mes (una cuota final o un mínimo grande la dejan de primera aunque en Deudas se vea más grande). La segunda, qué pasa después. */
   const first=t(plain?'wz4_why_first':'wz4_why_first_month');
   if(same)return first+' '+t('wz4_why_either');
   /* …y se separan después de «prev» (la última deuda que los dos órdenes pagan igual): el ahorro viene de la que sigue (nx), no de empezar por otra */

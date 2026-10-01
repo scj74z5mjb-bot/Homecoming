@@ -171,9 +171,10 @@ async def main():
     c2s=await pg.evaluate(READ4)
     R['two_same_then_split_swap_why_is_true']=c2s['pick']=='avalanche' and c2s['h1']=='Tu plan empieza por Tarjeta chica' and c2s['why']=='Es la más pequeña y también la que cobra más intereses. Después de Tarjeta grande, seguir por Préstamo personal te ahorra '+c2['diff']+' de intereses frente a seguir por la más pequeña.' and c2s['btn']=='Seguir con Tarjeta chica' and c2s['door'].startswith('Después de Tarjeta grande, mejor seguir por Préstamo carro') and c2s['sub']=='Es el orden que te sugiero'
     # dos deudas y la más cara es un préstamo en su última cuota (C3) o con un mínimo grande (C4): el motor empieza por ella con los dos órdenes y no queda otra por la que seguir;
-    # cuenta como el mismo orden (sin fila-puerta, sin ahorro) y la frase no dice «la más pequeña» de una deuda que en Deudas se ve más grande
+    # cuenta como el mismo orden (sin fila-puerta, sin ahorro) y la frase no dice «la más pequeña» de una deuda que en Deudas se ve más grande;
+    # con varias deudas la palabra es «pagos», no «cuotas» (6l F3 D1 y 6e9 A: tarjeta = mínimo; B6 de la verificación 4: C4 son dos tarjetas)
     c3=await paso4con([Dd('a','Tarjeta',50000,20,5000),Dd('b','Préstamo (última cuota)',60000,40,60000,'loan')],80000)
-    R['last_cuota_no_door_no_saving']=c3['h1']=='Te sugiero empezar por Préstamo (última cuota)' and c3['why']=='Con las cuotas de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma.' and c3['btn']=='Dale, por esa' and c3['doors']==0 and '₡' not in c3['why']
+    R['last_cuota_no_door_no_saving']=c3['h1']=='Te sugiero empezar por Préstamo (última cuota)' and c3['why']=='Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma.' and c3['btn']=='Dale, por esa' and c3['doors']==0 and '₡' not in c3['why']
     c4=await paso4con([Dd('a','Tarjeta A',100000,20,5000),Dd('b','Tarjeta B',105000,30,20000)],60000)
     R['big_min_no_door_no_saving']=c4['h1']=='Te sugiero empezar por Tarjeta B' and c4['why']==c3['why'] and c4['doors']==0
     # Camino C, ronda 3 (B3): el orden en que quedan en cero no es el plan. Dos deudas que los mínimos dejan en cero en el mismo orden, pero lo de más va a deudas distintas:
