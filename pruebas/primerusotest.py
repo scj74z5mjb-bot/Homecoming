@@ -1,0 +1,204 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# spec 6l A (F2 · Primer uso): idioma a un toque, el nombre fuera de la bienvenida, la pregunta 3 sin «salario neto»,
+# el recorrido que no se rompe (capa que bloquea, tarjeta pegada, vuelve si se cerró a medias) y «Más abajo» que nunca tapa un botón.
+# Usa assert y reloj fijo en hora de Costa Rica. SOLO=idioma|nombre|q3|recorrido|consejos|abajo corre una parte.
+import asyncio,json
+from playwright.async_api import async_playwright
+
+HOY='2026-10-01T10:00:00-06:00'
+SOLO=_os.environ.get('SOLO')
+TAMANOS=((320,568),(360,640),(390,844),(430,932))
+
+# Lo que se toca dentro de #view; «box» es una tarjeta entera que se toca (no un botón): la píldora puede ir encima de una parte de ella
+ACTS="""[...document.querySelectorAll('#view button,#view input,#view select,#view textarea,#view a[href],#view [data-action],#view [role=button]')].map(e=>{const q=e.getBoundingClientRect();return {t:(e.textContent||e.id||'').trim().slice(0,24),box:!/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.tagName)&&q.height>100,top:q.top,bottom:q.bottom,left:q.left,right:q.right,w:q.width,h:q.height}}).filter(q=>q.w>0&&q.h>0)"""
+CUE="""(()=>{const c=document.getElementById('moreCue'),tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,vb=innerHeight-tbh,acts=%s;
+  const below=acts.filter(q=>q.bottom>vb+1).length,shown=!c.hidden&&getComputedStyle(c).display!=='none'&&c.style.visibility!=='hidden';let tapa=[],r=null;
+  if(shown){r=c.getBoundingClientRect();tapa=acts.filter(q=>!q.box&&q.bottom>r.top&&q.top<r.bottom&&q.right>r.left&&q.left<r.right).map(q=>q.t);}
+  return {shown,below,tapa,text:c.textContent.trim(),inView:!r||(r.top>=0&&r.bottom<=vb&&r.left>=0&&r.right<=innerWidth),rest:Math.round(document.documentElement.scrollHeight-(scrollY+innerHeight))}})()"""%ACTS
+
+async def main():
+  R={}
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def nueva(W=390,H=844,tema='light',locale='es-CR'):
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,locale=locale,timezone_id='America/Costa_Rica',color_scheme=tema)
+      pg=await ctx.new_page(); errs=[]
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.clock.set_fixed_time(HOY); await pg.goto(APP); await pg.wait_for_timeout(400)
+      return ctx,pg,errs
+    async def al_hoy(pg,saltar=True):
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=4;render()"); await pg.wait_for_timeout(250)
+      await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700)
+      if saltar: await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
+
+    # 1) idioma: español aunque el teléfono esté en inglés; «English» arriba en la bienvenida, las tres preguntas y tus horas; después, el engranaje
+    if not SOLO or SOLO=='idioma':
+      for W,H in TAMANOS:
+        ctx,pg,errs=await nueva(W,H,locale='en-US')
+        pant=[]
+        for paso in range(5):
+          pant.append(await pg.evaluate("""(()=>{const p=document.getElementById('langPill'),q=p.getBoundingClientRect(),br=document.querySelector('.brand').getBoundingClientRect(),th=document.querySelector('header [data-action=theme]').getBoundingClientRect(),g=document.querySelector('header [data-action=settings]');
+            return {lang:S.lang,pill:p.textContent,visible:getComputedStyle(p).display!=='none'&&q.width>0,alto:Math.round(q.height),dentro:q.right<=innerWidth&&q.left>=0,brand_no_toca:br.right<=th.left-4,gear_oculto:getComputedStyle(g).display==='none',ancho:document.documentElement.scrollWidth<=innerWidth,letra:parseFloat(getComputedStyle(p).fontSize)}})()"""))
+          if paso<4:
+            if paso>0: await pg.fill('#onbIn',['','3500000','180000','950000'][paso])
+            await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+        ok=all(x['lang']=='es' and x['pill']=='English' and x['visible'] and x['alto']>=44 and x['dentro'] and x['brand_no_toca'] and x['gear_oculto'] and x['ancho'] and x['letra']>=14 for x in pant)
+        R[f'idioma_{W}']=ok
+        if not ok: R[f'idioma_{W}_detalle']=pant
+        if W==390:
+          # un toque: todo en inglés, se guarda, y no se pierde lo que ya escribiste
+          await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
+          await pg.fill('#onbIn','190000'); await pg.click('#langPill'); await pg.wait_for_timeout(300)
+          R['idioma_toque']=await pg.evaluate("[S.lang,document.getElementById('langPill').textContent,document.querySelector('.onb-q').textContent,document.getElementById('onbIn').value,JSON.parse(localStorage.getItem(KEY)).lang]")==['en','Español','How much reaches you each month?','190000','en']
+          await pg.reload(); await pg.wait_for_timeout(500)
+          R['idioma_recarga']=await pg.evaluate("onb()&&S.lang==='en'&&document.getElementById('langPill').textContent==='Español'")
+          await pg.click('#langPill'); await pg.wait_for_timeout(300)
+          await al_hoy(pg)
+          R['idioma_despues_engranaje']=await pg.evaluate("getComputedStyle(document.getElementById('langPill')).display==='none'&&getComputedStyle(document.querySelector('header [data-action=settings]')).visibility!=='hidden'&&!document.body.classList.contains('onb-first')")
+          await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(300)
+          R['idioma_no_en_arma_tu_plan']=await pg.evaluate("getComputedStyle(document.getElementById('langPill')).display==='none'")
+        R[f'idioma_errores_{W}']=errs; await ctx.close()
+
+    # 2) el nombre ya no se pregunta en la bienvenida
+    if not SOLO or SOLO=='nombre':
+      ctx,pg,errs=await nueva()
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+      R['nombre_fuera']=await pg.evaluate("!document.getElementById('onbName')&&onbStep===1&&document.querySelector('.onb .eyebrow').textContent==='Paso 1 de 3'")
+      await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
+      R['nombre_atras_bienvenida']=await pg.evaluate("onbStep===0&&!!document.querySelector('.onb-art')")
+      R['nombre_errores']=errs; await ctx.close()
+
+    # 3) pregunta 3: salario, pensión, alquileres o negocio; sin «salario neto»; quincena y mes flojo debajo del campo; avisos cortos
+    if not SOLO or SOLO=='q3':
+      for lang,want,bad,warn in (('es','salario, pensión, alquileres o lo que sacás de tu negocio','salario neto|cargas sociales','Pagás más de lo que te llega.'),('en','salary, pension, rent you collect, or what you take from your business','take-home|deductions','You pay more than what reaches you.')):
+        ctx,pg,errs=await nueva(320,568)
+        await pg.evaluate(f"S.lang='{lang}';onbData.debt=3500000;onbData.pay=180000;onbStep=3;render()"); await pg.wait_for_timeout(300)
+        R[f'q3_{lang}']=await pg.evaluate("([w,bad])=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes(w)&&!new RegExp(bad,'i').test(v)&&!!n&&n.getBoundingClientRect().top>=i.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(n).fontSize)>=14}",[want,bad])
+        await pg.fill('#onbIn','100000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+        R[f'q3_aviso_{lang}']=await pg.evaluate("(w)=>{const e=document.getElementById('onbErr'),n=document.querySelector('.onb-note3');return e.textContent.startsWith(w)&&e.getBoundingClientRect().top>=n.getBoundingClientRect().bottom&&onbStep===3}",warn)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+        R[f'q3_segundo_toque_{lang}']=await pg.evaluate("onbStep===4")
+        R[f'q3_errores_{lang}']=errs; await ctx.close()
+
+    # 4) recorrido de Hoy: capa que bloquea, tarjeta pegada a lo iluminado, botones lado a lado, la pestaña del último paso lo termina
+    if not SOLO or SOLO=='recorrido':
+      for W,H in TAMANOS:
+        for tema in ('light','dark'):
+          ctx,pg,errs=await nueva(W,H,tema)
+          await al_hoy(pg,saltar=False)
+          pasos=[]
+          n=await pg.evaluate("tourL.length")
+          for k in range(n):
+            m=await pg.evaluate("""(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),s=document.getElementById('tourSkip').getBoundingClientRect(),nx=document.getElementById('tourNext').getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();
+              let libres=0;for(let y=2;y<innerHeight;y+=23)for(let x=3;x<innerWidth;x+=29){if(x>=c.left&&x<=c.right&&y>=c.top&&y<=c.bottom)continue;if(!h.hidden&&x>=hr.left&&x<=hr.right&&y>=hr.top&&y<=hr.bottom)continue;const e=document.elementFromPoint(x,y);if(!e||!/^tourB/.test(e.id))libres++;}
+              const gap=c.top>=hr.bottom?c.top-hr.bottom:hr.top-c.bottom;
+              return {i:tourI,abierta:!h.hidden&&hr.height>=20,pegada:gap>=0&&gap<=24,no_tapa:c.bottom<=hr.top+.5||c.top>=hr.bottom-.5,sobre_pestanas:c.bottom<=tb.top+1,en_pantalla:c.top>=0,lado_a_lado:Math.abs(s.top-nx.top)<2,libres}})()""")
+            pasos.append(m)
+            if k==1:
+              # tocar una pestaña que no está iluminada: no pasa nada (la tarjeta se mueve)
+              await pg.mouse.click(W*0.62,H-28); await pg.wait_for_timeout(350)
+              m2=await pg.evaluate("[tab,tourI,document.getElementById('tour').hidden,document.getElementById('tour').classList.contains('nudge')]")
+              R[f'recorrido_pestana_bloqueada_{W}_{tema}']=m2==['today',1,False,True]
+            if k<n-1: await pg.click('#tourNext'); await pg.wait_for_timeout(500)
+          ok=n==4 and all(x['abierta'] and x['pegada'] and x['no_tapa'] and x['sobre_pestanas'] and x['en_pantalla'] and x['lado_a_lado'] and x['libres']==0 for x in pasos)
+          R[f'recorrido_{W}_{tema}']=ok
+          if not ok: R[f'recorrido_{W}_{tema}_detalle']=pasos
+          # último paso: la pestaña Deudas iluminada termina el recorrido y abre Deudas
+          q=await pg.evaluate("(()=>{const r=tourEl().getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
+          await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(500)
+          R[f'recorrido_ultima_pestana_{W}_{tema}']=await pg.evaluate("tab==='debts'&&tourI<0&&S.toured===true&&!S.tourStep&&!!S.tips")
+          R[f'recorrido_errores_{W}_{tema}']=errs; await ctx.close()
+      # se cierra a medias (atrás) → vuelve al abrir la app en el mismo paso; Saltar lo da por visto y sube la página
+      ctx,pg,errs=await nueva(390,844)
+      await al_hoy(pg,saltar=False)
+      await pg.click('#tourNext'); await pg.wait_for_timeout(500); await pg.click('#tourNext'); await pg.wait_for_timeout(500)
+      await pg.go_back(); await pg.wait_for_timeout(500)
+      R['recorrido_atras_guarda']=await pg.evaluate("tourI<0&&!S.toured&&JSON.stringify(S.tourStep)==='{\"t\":\"today\",\"i\":2}'")
+      await pg.reload(); await pg.wait_for_timeout(1200)
+      R['recorrido_vuelve_en_su_paso']=await pg.evaluate("tourI===2&&!document.getElementById('tour').hidden&&document.getElementById('tourT').textContent===t('ct_today3_t')")
+      # una hoja abierta desde lo iluminado también lo deja a medias
+      await pg.evaluate("tourStep(-1)"); await pg.wait_for_timeout(500)
+      await pg.evaluate("document.querySelector('#view [data-action=pay]').click()"); await pg.wait_for_timeout(400)
+      R['recorrido_hoja_a_medias']=await pg.evaluate("tourI<0&&sheetOpen()&&!S.toured&&S.tourStep.i===1")
+      await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+      R['recorrido_no_insiste']=await pg.evaluate("tourI<0")
+      await pg.reload(); await pg.wait_for_timeout(1200)
+      R['recorrido_vuelve_paso_2']=await pg.evaluate("tourI===1&&!document.getElementById('tour').hidden")
+      await pg.evaluate("window.scrollTo(0,400)"); await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
+      R['recorrido_saltar']=await pg.evaluate("tourI<0&&S.toured===true&&!S.tourStep&&scrollY===0")
+      await pg.reload(); await pg.wait_for_timeout(1200)
+      R['recorrido_no_vuelve']=await pg.evaluate("tourI<0&&document.getElementById('tour').hidden")
+      # «¿Cómo funciona esta pantalla?» empieza desde el primero aunque haya un paso guardado
+      await pg.evaluate("S.tourStep={t:'today',i:3};save()"); await pg.click('#view .how'); await pg.wait_for_timeout(500)
+      R['recorrido_como_funciona_desde_1']=await pg.evaluate("tourI===0")
+      await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
+      R['recorrido_errores']=errs; await ctx.close()
+
+    # 5) consejos de las otras pestañas: a medias no se dan por vistos, no insisten en la misma vez y vuelven al abrir la app, en su paso
+    if not SOLO or SOLO=='consejos':
+      ctx,pg,errs=await nueva(390,844)
+      await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={};save();tab='today';render()"); await pg.wait_for_timeout(400)
+      await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(1400)
+      R['consejos_salen']=await pg.evaluate("tourI===0&&tourTab==='debts'")
+      await pg.click('#tourNext'); await pg.wait_for_timeout(500)
+      await pg.go_back(); await pg.wait_for_timeout(500)
+      R['consejos_a_medias']=await pg.evaluate("tourI<0&&!S.tips.debts&&S.tourStep.t==='debts'&&S.tourStep.i===1")
+      await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(300); await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(1200)
+      R['consejos_no_insisten']=await pg.evaluate("tourI<0")
+      await pg.reload(); await pg.wait_for_timeout(500)
+      R['consejos_hoy_no_arranca']=await pg.evaluate("tourI<0")
+      await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(1400)
+      R['consejos_vuelven_en_su_paso']=await pg.evaluate("tourI===1&&tourTab==='debts'")
+      await pg.click('#tourNext'); await pg.wait_for_timeout(500)
+      R['consejos_listo']=await pg.evaluate("tourI<0&&S.tips.debts===true&&!S.tourStep")
+      R['consejos_errores']=errs; await ctx.close()
+
+    # 6) «Más abajo»: sale si la pantalla sigue con botones fuera de la vista; nunca encima de un botón; se va al bajar y vuelve arriba
+    if not SOLO or SOLO=='abajo':
+      malos=[]; vistos={}
+      for W,H in TAMANOS:
+        for tema in ('light','dark'):
+          ctx,pg,errs=await nueva(W,H,tema)
+          await pg.wait_for_timeout(1300); pant=[('bienvenida',await pg.evaluate(CUE))]
+          await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=4;render()"); await pg.wait_for_timeout(1600); pant.append(('tus_horas',await pg.evaluate(CUE)))
+          await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700); await pg.click('#tourSkip'); await pg.wait_for_timeout(1400); pant.append(('hoy_nuevo',await pg.evaluate(CUE)))
+          for demo in ('base','cards'):
+            await pg.evaluate(f"loadDemo('{demo}');S.onboarded=true;S.toured=true;S.tips={{debts:1,money:1,progress:1}};save();tab='today';render()")
+            for tb in ('today','debts','savings','progress'):
+              await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(1400); pant.append((f'{demo}_{tb}',await pg.evaluate(CUE)))
+          for nom,m in pant:
+            vistos[f'{W}_{tema}_{nom}']=m['shown']
+            if m['tapa'] or not m['inView'] or (m['shown'] and (m['below']==0 or m['rest']<24)) or (m['shown'] and m['text']!='Más abajo'): malos.append((W,tema,nom,m))
+          # en Hoy: se va al bajar, vuelve arriba, y tocarla baja
+          await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(1400)
+          antes=await pg.evaluate(CUE)
+          if antes['shown']:
+            await pg.click('#moreCue'); await pg.wait_for_timeout(900)
+            baja=await pg.evaluate("[scrollY>50,document.getElementById('moreCue').hidden]")
+            await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(1400)
+            vuelve=await pg.evaluate(CUE)
+            if baja!=[True,True] or not vuelve['shown'] or vuelve['tapa']: malos.append((W,tema,'toque',baja,vuelve))
+          # con una hoja abierta o durante el recorrido no sale
+          await pg.evaluate("shSettings()"); await pg.wait_for_timeout(1300)
+          if await pg.evaluate("!document.getElementById('moreCue').hidden"): malos.append((W,tema,'hoja'))
+          await pg.evaluate("closeSheet(true);startTour('today',0)"); await pg.wait_for_timeout(1300)
+          if await pg.evaluate("!document.getElementById('moreCue').hidden"): malos.append((W,tema,'recorrido'))
+          await pg.evaluate("endTour(true)")
+          if errs: malos.append((W,tema,'errores',errs))
+          await ctx.close()
+      R['abajo_nunca_tapa']=not malos
+      if malos: R['abajo_detalle']=malos
+      # tiene que salir donde la persona no sabía que la pantalla seguía: Hoy a 320 y a 430, y «Entrar» de tus horas a 320
+      R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('320_light_hoy_nuevo','430_light_hoy_nuevo','320_light_tus_horas','320_dark_base_today','430_dark_base_today','320_light_base_debts'))
+      R['abajo_no_sale_si_cabe']=not vistos.get('430_light_bienvenida') and not vistos.get('430_light_tus_horas')
+      ctx,pg,errs=await nueva(320,568)
+      await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(1300)
+      R['abajo_en_ingles']=await pg.evaluate("document.getElementById('moreCue').textContent.trim()==='More below'||document.getElementById('moreCue').hidden")
+      R['abajo_errores_en']=errs; await ctx.close()
+    await b.close()
+  print(json.dumps(R,ensure_ascii=False,indent=0))
+  malos=[k for k,v in R.items() if v is False or (('errores' in k) and v)]
+  assert not malos, malos
+asyncio.run(main())
