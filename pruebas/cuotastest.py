@@ -357,6 +357,9 @@ async def main():
     await pg.fill('#dName','Zapatos de Ana'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     R['b3_terminada']=[await pg.evaluate("sheetOpen()"),await pg.evaluate("(d=>[d.name,d.balance,d.min])(S.debts.find(d=>d.id==='k4'))"),await pg.evaluate(OKF)]
     assert R['b3_terminada']==[False,['Zapatos de Ana',0,15000],True], (R['b3_terminada_campos'],R['b3_terminada'])
+    # M7 (verificación 7): con todas las compras a cuotas terminadas, el grupo dice «Tus cuotas», sin «₡0 al mes»
+    await pg.evaluate("S.debts.filter(d=>d.type==='cuotas').forEach(d=>d.balance=0);save();tab='debts';render()"); await pg.wait_for_timeout(200)
+    R['m7_grupo']=await pg.evaluate("($('cuoGroup')||{}).textContent||''"); assert R['m7_grupo']=='Tus cuotas', R['m7_grupo']
     R['errs_b3']=errs; assert not errs, errs
     await ctx.close()
     # (c) «Tarjeta cara»: la tarjeta principal pasa a compra a cuotas sin decir cuántas faltan → no guarda: ni saldo en cero, ni logro, ni tasa 0
