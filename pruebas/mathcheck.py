@@ -7,8 +7,11 @@ from playwright.async_api import async_playwright
 def cents(x): return math.floor(x*100+0.5)/100
 def rank(ds,method):
     idx=[i for i,d in enumerate(ds) if d['balance']>.005]
-    if method=='avalanche': return sorted(idx,key=lambda i:(-ds[i]['apr'],ds[i]['balance']))
-    return sorted(idx,key=lambda i:ds[i]['balance'])
+    # spec 6l (D1 = no): una compra a cuotas (type 'cuotas') va de última mientras haya otra deuda con interés; si solo quedan cuotas, manda el orden normal (la más chica)
+    hot=any(ds[i]['apr']>0 for i in idx)
+    c=lambda i: 1 if hot and ds[i].get('type')=='cuotas' else 0
+    if method=='avalanche': return sorted(idx,key=lambda i:(c(i),-ds[i]['apr'],ds[i]['balance']))
+    return sorted(idx,key=lambda i:(c(i),ds[i]['balance']))
 def due_min(d):
     """Lo que el banco puede cobrar este mes (6e5 B): el mínimo, o lo que se debe si es menos."""
     if d['balance']<=.005: return 0
@@ -85,12 +88,25 @@ for k in range(40):
     d=random.choice(debts); d['balance']=round(random.uniform(.1,.9)*max(0,d['min']-d['ins']),-2)+100
     lo=cents(sum(due_min(x) for x in debts)); hi=sum(x['min'] for x in debts if x['balance']>.005)
     extra_cases.append(('bajo_su_minimo',debts,random.choice([lo,round((lo+hi)/2),hi]),0))
+# spec 6l · compras a cuotas (type 'cuotas'): tasa 0, saldo = cuota × cuotas que faltan, mínimo = cuota. Lo de más no les llega mientras haya una deuda con interés; si solo quedan cuotas, va a la más chica
+random.seed(17); cuotas_cases=[]
+for k in range(44):
+    debts=[]; nc=random.randint(1,4); nh=random.randint(0,2) if k<36 else 0   # las últimas 8: solo compras a cuotas
+    for j in range(nc):
+        cuota=random.randint(5,60)*1000; left=random.randint(1,24)
+        debts.append({'id':f'c{j}','name':f'C{j}','type':'cuotas','balance':cuota*left,'apr':0,'min':cuota,'due':random.randint(1,28),'ins':0})
+    for j in range(nh):
+        bal=random.randint(100,3000)*1000; apr=round(random.uniform(8,40),2)
+        debts.append({'id':f'h{j}','name':f'H{j}','type':random.choice(['card','loan']),'balance':bal,'apr':apr,'min':max(5000,round(bal*random.uniform(.02,.08),-3)),'due':random.randint(1,28),'ins':0})
+    random.shuffle(debts); mins=sum(d['min'] for d in debts)
+    cuotas_cases.append((debts,mins+random.choice([0,10000,20000,50000,150000])))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME); pg=await b.new_page()
         await pg.goto(APP); await pg.wait_for_timeout(300)
         res=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m);return [R.ok,R.ok?R.months:null,R.interest,R.payoff];}))",cases)
         res2=await pg.evaluate("cs=>cs.map(([k,d,b,o])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m,{oneTime:o,trace:true}),sp=monthSplit(d,b,m);return [R.ok,R.ok?R.months:null,R.interest,R.payoff,!!R.short,R.alloc,R.target,sp.amount];}))",[[k,d,b,o] for k,d,b,o in extra_cases])
+        res3=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m,{trace:true});return [R.ok,R.ok?R.months:null,R.interest,R.payoff,R.alloc,R.target];}))",cuotas_cases)
         await b.close()
     bad=0; worst=0; checked=0; okcount=0
     for (debts,budget),r in zip(cases,res):
@@ -109,7 +125,19 @@ async def main():
             if ps and amount!=[round(due_min(d)) for d in debts]: wrong=True   # sin plan, Hoy lista lo que se cobra
             if one==0 and not ps and sum(amount)!=round(sum(pa)): split_bad+=1
             if wrong: bad2[kind]=bad2.get(kind,0)+1
-    out={'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad}
+    # cuotas: el motor coincide con la reimplementación y, además, el extra del mes 1 nunca cae en una compra a cuotas si hay una deuda con interés con saldo
+    bad3=0; n3=0; extra_to_cuota=0; only_cuotas_smallest=0
+    for (debts,budget),r in zip(cuotas_cases,res3):
+        for m,(ok,months,interest,payoff,alloc,target) in zip(['snowball','avalanche'],r):
+            pok,pm,pi,pp,ps,pa,pt=sim(debts,budget,m); n3+=1
+            if ok!=pok or (ok and (months!=pm or payoff!=pp or abs(interest-pi)>.5)) or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)): bad3+=1
+            hot=[d for d in debts if d['apr']>0 and d['balance']>.005]
+            if hot and target is not None and debts[target].get('type')=='cuotas' and budget>sum(due_min(d) for d in debts)+.005: extra_to_cuota+=1
+            if not hot and target is not None:   # solo cuotas: lo de más va a la más chica (lo que queda después de la cuota del mes)
+                rem=lambda d: d['balance']-min(d['min'],d['balance'])
+                live=[rem(d) for d in debts if rem(d)>.005]
+                if live and abs(rem(debts[target])-min(live))>.005: only_cuotas_smallest+=1
+    out={'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad}
     print(json.dumps(out))
-    assert bad==0 and not bad2 and split_bad==0, out
+    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0, out
 asyncio.run(main())

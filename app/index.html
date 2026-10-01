@@ -1212,8 +1212,10 @@ function monthsText(m){if(m<1)return t('less_month');const r=Math.floor(m*10+1e-
 /* v7 engine: ported from v6.15 simulate() — same allocation rules (interest first, insurance as a fee from the pot,
    minimum principal = min - insurance, remainder to one debt by method, unused minimums roll over in the same month). */
 const cents=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
+/* spec 6l (D1 = no): lo de más no va a una compra a cuotas (type:'cuotas') mientras haya otra deuda con interés, en los dos órdenes; si solo quedan compras a cuotas, va a la más chica */
 function rank(ds,method){const idx=[];for(let i=0;i<ds.length;i++)if(ds[i].balance>.005)idx.push(i);
-  if(method==='avalanche')return idx.sort((a,b)=>ds[b].apr-ds[a].apr||ds[a].balance-ds[b].balance);return idx.sort((a,b)=>ds[a].balance-ds[b].balance);}
+  const hot=idx.some(i=>ds[i].apr>0),c=i=>hot&&ds[i].type==='cuotas'?1:0;
+  if(method==='avalanche')return idx.sort((a,b)=>c(a)-c(b)||ds[b].apr-ds[a].apr||ds[a].balance-ds[b].balance);return idx.sort((a,b)=>c(a)-c(b)||ds[a].balance-ds[b].balance);}
 function simulate(debts,budget,method,opts={}){
   /* v7.25 · opts.trace devuelve alloc (lo que recibe cada deuda en el mes 1, en céntimos) y target (la deuda que recibe el extra en el mes 1).
      §3: si el pago no cubre los mínimos de las deudas con saldo, no se simula (short). Un gasto sorpresa mayor que el pago del mes se sigue descontando los meses siguientes (carry). */
