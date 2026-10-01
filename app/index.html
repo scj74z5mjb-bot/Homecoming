@@ -1401,10 +1401,12 @@ const cuoLeft=d=>d.min>0?Math.max(0,Math.ceil(d.balance/d.min-1e-9)):0;
 /* paid: la cuota de este mes ya está anotada (monthRegular), así que la primera que falta es la del mes que viene, igual que el .ics (B2 de la verificación 7).
    Sin anotar, la cuota de este mes sigue pendiente aunque ya pasó su día, como en la lista del mes, el aviso de Hoy y el motor (B5 de la verificación 8): el día no mueve el mes */
 function cuoEnd(due,left,paid){const n=today();let m=n.getMonth()+(paid?1:0)+Math.max(0,left-1);const y=n.getFullYear()+Math.floor(m/12);return{m:m%12,y};}
-/* las compras a cuotas que hacen su última cuota este mes: una cuota o menos de saldo al empezar el mes (el de hoy más lo que bajaron las cuotas anotadas este mes, como monthStart),
-   o ya en cero con un pago de este mes. Spec 6l (B2 de la verificación 7): con el saldo de hoy, anotar la cuota del penúltimo mes hacía decir «Este mes terminás una» un mes antes */
+/* las compras a cuotas que hacen su última cuota este mes: ya en cero con un pago de este mes, o la cuota de este mes sin anotar y una cuota o menos de saldo.
+   Con la cuota de este mes ya anotada y saldo, lo que falta es del mes que viene, como en «Termina en», el .ics, la lista del mes y el motor (cuoEnd, monthRegular):
+   spec 6l (B2 de la verificación 7) anotar la del penúltimo mes no avisa; (B7 de la verificación 3 del paso de cuotas) pagar la última a medias tampoco: Hoy decía «Este mes
+   terminás una» y todo lo demás, el mes que viene. Al anotar la otra mitad queda en cero y el aviso sale */
 function cuoEnding(){const ym=localISO().slice(0,7);let mp=null;return S.debts.filter(d=>{if(d.type!=='cuotas'||!(d.min>0))return false;const reg=monthRegular(d,ym);
-  if(d.balance<=.005)return reg.length>0;if(cents(d.balance+reg.reduce((t,p)=>t+principalOf(p),0))<=d.min+.005)return true;
+  if(d.balance<=.005)return reg.length>0;if(reg.length)return false;if(cents(d.balance)<=d.min+.005)return true;
   if(!mp)mp=monthPayments();return mp.some(x=>x.d===d&&x.clears);});} /* M3 de la verificación 7: o el plan de este mes la deja en cero con lo de más («con esto queda en cero» en la lista del mes) */
 function monthInterest(){return S.debts.reduce((s,d)=>s+d.balance*(d.apr||0)/1200,0);}
 /* v7.25 · lo que cuesta un mes sin bajar nada: intereses + pólizas de las deudas con saldo */

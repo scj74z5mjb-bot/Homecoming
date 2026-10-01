@@ -342,6 +342,46 @@ async def main():
     R['errs_b6']=errs; assert not errs, errs
     await ctx.close()
 
+    # (f) B7 (verificación 3 del paso de cuotas): la última cuota pagada a medias. Ejemplo «Compras a cuotas», 15 de octubre: Zapatos (₡15,000, falta 1, día 28) recibe ₡7,500.
+    # Lo que falta es del mes que viene en todas partes: Hoy no avisa, y la hoja, el .ics, el motor y el paso 5 dicen noviembre. Al anotar la otra mitad queda en cero y Hoy avisa.
+    # Si la otra mitad no se anota, en noviembre todo dice noviembre y Hoy avisa. En español y en inglés.
+    ICS2="(n=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);return (ev.find(x=>x.includes('SUMMARY:Pagar '+n)||x.includes('SUMMARY:Pay '+n))||'').split('\\r\\n').filter(l=>l.startsWith('DTSTART:')||l.startsWith('RRULE:')).join(' ');})"   # como ICS, también en inglés («Pay …»)
+    async def leer_b7(pg):
+      await pg.evaluate("closeSheet(true);justPaid=false;wiz=null;tab='today';render()"); await pg.wait_for_timeout(300)
+      r={'saldo':await pg.evaluate("(d=>[d.balance,cuoLeft(d),monthRegular(d).length])(S.debts.find(d=>d.id==='k4'))"),'hoy':await pg.evaluate("($('cuoCard')||{}).textContent||''"),
+         'ics':await pg.evaluate(ICS2+"('Zapatos')"),'motor':await pg.evaluate("(R=>debtEndLabel(S.debts.find(d=>d.id==='k4'),R))(simulate(S.debts,S.budget,S.method))")}
+      await pg.evaluate("shDebt('k4')"); await pg.wait_for_timeout(400); r['hoja']=await pg.evaluate("($('dCuoR')||{}).textContent||''"); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+      await pg.evaluate("tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
+      for _ in range(8):
+        if await pg.query_selector('[data-action=wiz-finish]'): break
+        if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); continue
+        await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      r['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/Zapatos (queda en cero|reaches zero)/.test(s))")
+      await pg.evaluate("wiz=null;tab='today';render()"); await pg.wait_for_timeout(200)
+      return r
+    async def media(pg,monto=7500):
+      await pg.evaluate("closeSheet(true);tab='today';render();shPay('k4',15000)"); await pg.wait_for_timeout(400)
+      await pg.fill('#pTotal',str(monto)); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
+    for lang,aviso,mes5,hoja in [('es','Este mes terminás una: Zapatos.','1 mes (noviembre de 2026)','Te faltan ₡7,500. Termina en noviembre de 2026.'),
+                                 ('en','This month you finish one: Zapatos.','1 month (November 2026)','You still owe ₡7,500. It ends in November 2026.')]:
+      ctx,pg,errs=await nueva(430,900,lang,clock='2026-10-15T10:00:00-06:00')
+      r=await leer_b7(pg); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
+      await media(pg); r=await leer_b7(pg); R['b7_media_'+lang]=r
+      assert r['saldo']==[7500,1,1] and 'Zapatos' not in r['hoy'], r
+      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any(mes5 in s for s in r['paso5']), r
+      if lang=='es':
+        await media(pg); r=await leer_b7(pg); R['b7_entera']=r   # la otra mitad: queda en cero y ahora sí termina este mes
+        assert r['saldo']==[0,0,2] and aviso in r['hoy'] and r['ics']=='', r
+      R['errs_b7_'+lang]=errs; assert not errs, errs
+      await ctx.close()
+    ctx,pg,errs=await nueva(430,900,clock='2026-10-15T10:00:00-06:00')
+    await media(pg); await pg.clock.set_system_time('2026-11-03T10:00:00-06:00'); await pg.evaluate("render()"); await pg.wait_for_timeout(200)
+    r=await leer_b7(pg); R['b7_noviembre']=r   # la otra mitad no se anotó: en noviembre es la última, en todas partes
+    assert r['saldo']==[7500,1,0] and 'Este mes terminás una: Zapatos. Desde diciembre' in r['hoy'] and r['hoja']=='Te faltan ₡7,500. Termina en noviembre de 2026.' and r['motor']=='1 mes (noviembre de 2026)', r
+    assert r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any('1 mes (noviembre de 2026)' in s for s in r['paso5']), r
+    R['errs_b7_nov']=errs; assert not errs, errs
+    await ctx.close()
+
     # 7 · paso 1 de Armá tu plan: tres cajas, saldo derivado, mes de la última cuota, editar y error sin cuotas; a 320 nada se sale
     for W in (390,320):
       ctx,pg,errs=await nueva(W)
