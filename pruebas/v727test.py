@@ -71,6 +71,15 @@ async def main():
     R['zero_debt_rows']={'es':fz2,'en':fz_en}
     R['zero_debt_row_no_due']=filas_ok(fz,'Esta deuda ya está en cero.','toca pagar el ') and filas_ok(fz2,'Esta deuda ya está en cero.','toca pagar el ') and {f[1] for f in fz2 if not f[0]}=={'card','loan'} and not any('toca pagar' in f[2] for f in fz2 if not f[0])
     R['zero_debt_row_no_due_en']=filas_ok(fz_en,'This debt is already at zero.','due on the ') and not any('due on' in f[2] for f in fz_en if not f[0])
+    # cierre (M1 del adversario 3 de F3): en inglés la fila de «Your debts» lleva el ordinal, como Tu plan, la lista del mes y la hoja («due on the 5th», no «due on the 5»),
+    # también en las compras a cuotas; en español el número solo
+    await pg.evaluate("""S.debts=[1,2,3,11,12,13,21,22,23,31].map((n,i)=>({id:'o'+i,name:'D'+n,type:i===8?'cuotas':i%2?'loan':'card',balance:i===8?20000:90000,apr:i===8?0:24,min:10000,due:n,ins:0}));S.payments=[];S.budget=mins()+10000;render()"""); await pg.wait_for_timeout(200)
+    fo=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.due,d.type,b.querySelector('.name small').textContent]})")
+    suf=lambda n:'th' if 10<=n%100<=20 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')
+    await pg.evaluate("S.lang='es';render()"); await pg.wait_for_timeout(200); fo_es=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=dhist] .name small')].map(s=>s.textContent)")
+    await pg.evaluate("S.lang='en';render()")
+    R['debt_rows_ordinal']={'en':fo,'es':fo_es}
+    R['debt_rows_ordinal_en']=len(fo)==10 and any(f[1]=='cuotas' for f in fo) and all(f[2].endswith(f'due on the {f[0]}{suf(f[0])}') for f in fo) and all(any(s.endswith(f'toca pagar el {n}') for s in fo_es) for n in (1,2,3,11,12,13,21,22,23,31))
     # ronda 2 (N3 del adversario): ¿Y si…? → Gasto sorpresa en inglés con un mes: «1 more month», no «1 more months»; con 2, plural; en español sigue «1 mes más»
     sp=await pg.evaluate("(()=>{const v=n=>({cover:'₡1',rest:'₡2',months:n});const en=[t('wi_surprise_part',v(1)),t('wi_surprise_part',v(2))];S.lang='es';const es=t('wi_surprise_part',v(1));S.lang='en';return [...en,es]})()")
     R['surprise_one_more_month_en']='<strong>1 more month</strong>' in sp[0] and '1 more months' not in sp[0] and '<strong>2 more months</strong>' in sp[1] and '<strong>1 mes más</strong>' in sp[2] and '1 meses' not in sp[2]
