@@ -245,14 +245,14 @@ async def main():
 
     # 9) ejemplos que no borran datos sin preguntar; teclado; la hoja del camino dice lo mismo que Tu plan
     ctx,pg,errs=await nueva()
-    await pg.evaluate("loadDemo('base');S.toured=true;save();tab='today';render();shSettings()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("loadDemo('base');S.toured=true;save();tab='today';render();shMore()"); await pg.wait_for_timeout(300)
     await pg.click('.demo-list [data-k=cards]'); await pg.wait_for_timeout(400)
     R['demo_unchanged_loads_directly']=await pg.evaluate("S.demo==='cards'&&!askOpen()")
-    await pg.evaluate("S.budget+=1000;save();shSettings()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("S.budget+=1000;save();shMore()"); await pg.wait_for_timeout(300)
     b0=await pg.evaluate("S.budget"); await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300)
     asked=await pg.evaluate("askOpen()"); await pg.click('#confirmNo'); await pg.wait_for_timeout(300)
     R['demo_changed_asks_first']=asked and await pg.evaluate(f"S.demo==='cards'&&S.budget==={b0}")
-    await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(400)
+    await pg.evaluate("shMore()"); await pg.wait_for_timeout(300); await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(400)
     R['demo_confirm_yes_loads']=await pg.evaluate("S.demo==='small'")
     await pg.evaluate("S.name='Wilmer';save();loadDemo('house')"); R['demo_keeps_name']=await pg.evaluate("S.name")=='Wilmer'
     # teclado: tarjeta «Hasta que te paguen» y cuadros del paso 4
