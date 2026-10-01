@@ -71,6 +71,8 @@ async def main():
     await estado(pg,'S.debts[2].balance=0',tb='debts')
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
     R['split_last_only_if_true']=('terminás de pagar todo' not in txt) and 'Tus deudas ya tienen su pago de este mes; los otros ₡215,000' in txt
+    # dice dónde anotar lo que sobra (Hoy A, spec 6l B.2 a): la frase nombra la puerta de Hoy y esa puerta está en Hoy con estos datos
+    R['split_left_says_where']='podés anotarlos en Hoy, con «¿Te cayó plata extra?»' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#extraCard .puerta')||{}).textContent||'').includes('¿Te cayó plata extra?')") and await pg.evaluate("(tab='debts',render(),true)")
     R['libera_plan_amount']='libera ₡355,000 al mes' in txt   # 520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron
     await estado(pg,'S.payments.find(p=>p.id==="p6").total=400000',tb='debts')
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
