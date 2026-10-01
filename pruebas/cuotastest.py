@@ -4,7 +4,7 @@ CHROME=_os.environ.get('CHROME') or None
 # spec 6l · «Compra a cuotas» (opción A): tres cajas en el paso 1 y en la hoja de la deuda, saldo = cuota × cuotas, tasa 0;
 # D1 = no (lo de más no va a una compra a cuotas mientras haya una deuda con interés); D2 (cuentan en Deudas y el tarrito, no en las horas de Hoy);
 # grupo «Tus cuotas» en Deudas; aviso en Hoy cuando una termina este mes; okShared/okFile; CSV y .ics; pagar una cuota baja exactamente una cuota;
-# «Ya pagué» sin intereses; ejemplo «Compras a cuotas». Usa assert y reloj fijo (2026-10-01).
+# «Ya pagué» sin intereses; ejemplo «Compras a cuotas». Usa assert y reloj fijo (2026-10-01; algunos casos, el 10, el 21 y el 29 de octubre o en noviembre).
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -199,6 +199,82 @@ async def main():
     R['m3_sin_mas']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Este mes terminás una: Zapatos.' in R['m3_sin_mas'], R['m3_sin_mas']
     R['errs_m3']=errs; assert not errs, errs
     await ctx.close()
+
+    # 6d · B5 (verificación 8): con el día de cobro ya pasado y la cuota de este mes sin anotar, esa cuota sigue pendiente en todas partes:
+    # «Termina en» (paso 1 y hoja), el aviso de Hoy, la lista del mes, el paso 5, el motor y el .ics dicen el mismo mes.
+    # El .ics ya no puede recordar la de este mes: avisa las demás desde el mes que viene (COUNT = cuotas que faltan − 1); si era la única, no lleva evento.
+    def ics_last(line):   # mes de la última cuota que avisa el .ics: DTSTART + COUNT − 1
+      import re
+      m=re.search(r'DTSTART:(\d{4})(\d{2})\d{2}T.*COUNT=(\d+)',line); y,mo,c=int(m.group(1)),int(m.group(2)),int(m.group(3)); k=(mo-1)+c-1
+      return (y+k//12,k%12+1)
+    # (a) Armá tu plan el 10 de octubre, solo compras a cuotas: Zapatos (₡15,000 × 3, día 5) y Tele (₡20,000 × 6, día 25)
+    ctx,pg,errs=await nueva(430,900,clock='2026-10-10T10:00:00-06:00')
+    await pg.evaluate("S.debts=[];S.payments=[];S.budget=0;S.planDone=false;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    b5={}
+    for nm,q,n,due in [('Zapatos',15000,3,5),('Tele',20000,6,25)]:
+      await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wName',nm); await pg.fill('#wMin',str(q)); await pg.fill('#wLeft',str(n)); await pg.fill('#wDue',str(due)); await pg.wait_for_timeout(150)
+      b5['paso1_'+nm]=await pg.evaluate("$('wCuoR').textContent")
+      await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(250)
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    await pg.click('.wiz [data-action=wiz-more-zero]'); await pg.wait_for_timeout(150)
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
+    b5['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero/.test(s)).join(' ')")
+    b5['paso5_lista']=await pg.evaluate("[...document.querySelectorAll('#view .wz-row')].map(e=>e.textContent.replace(/\\s+/g,' ').trim())")
+    await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(800)
+    await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
+    b5['ics']=await pg.evaluate("["+ICS+"('Zapatos'),"+ICS+"('Tele')]")
+    b5['motor']=await pg.evaluate("(R=>S.debts.map(d=>[d.name,R.payoff[d.id],monthRegular(d).length]))(simulate(S.debts,S.budget,S.method))")
+    R['b5_a']=b5
+    assert b5['paso1_Zapatos']=='Te faltan ₡45,000. Termina en diciembre de 2026.', b5   # octubre (pendiente), noviembre, diciembre
+    assert b5['paso1_Tele']=='Te faltan ₡120,000. Termina en marzo de 2027.', b5        # su día todavía no llegó: de octubre a marzo con su cuota
+    assert 'Zapatos queda en cero en 3 meses (diciembre de 2026).' in b5['paso5'], b5
+    assert any(r.startswith('Zapatos') and '₡15,000' in r for r in b5['paso5_lista']), b5   # la lista del mes la cobra en octubre
+    assert b5['ics']==['DTSTART:20261105T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=5;COUNT=2','DTSTART:20261025T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=25;COUNT=6'], b5
+    assert ics_last(b5['ics'][0])==(2026,12) and ['Zapatos',3,0] in b5['motor'], b5   # el .ics, el paso 1, el paso 5 y el motor: diciembre
+    R['errs_b5a']=errs; assert not errs, errs
+    await ctx.close()
+    # (b) hoja de Deudas el 10 de octubre: Tele, ₡15,000, falta 1, día 5, sin anotar → termina este mes en todas partes; el .ics no la avisa. En español y en inglés
+    for lang,linea,aviso,lista in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Este mes terminás una: Tele. Desde noviembre te quedan ₡15,000 más al mes.','vence el 5'),
+                                   ('en','You still owe ₡15,000. It ends in October 2026.','This month you finish one: Tele. From November on you have ₡15,000 more a month.','due on the 5th')]:
+      ctx,pg,errs=await nueva(390,844,lang,clock='2026-10-10T10:00:00-06:00')
+      await pg.evaluate("S.debts=[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}];S.payments=[];S.budget=25000;S.planDone=true;save();tab='debts';render()"); await pg.wait_for_timeout(250)
+      await pg.click('#view .add[data-action=edit]'); await pg.wait_for_timeout(400)
+      await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dName','Tele'); await pg.fill('#dMin','15000'); await pg.fill('#dLeft','1'); await pg.fill('#dDue','5'); await pg.wait_for_timeout(150)
+      hl=await pg.evaluate("$('dCuoR').textContent")
+      await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(600)
+      await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
+      r=[hl,await pg.evaluate("($('cuoCard')||{}).textContent||''"),await pg.evaluate("[...document.querySelectorAll('#payList .row-btn')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()).filter(s=>/Tele/.test(s))"),
+         await pg.evaluate(ICS+"('Tele')"),await pg.evaluate("(c=>[c.split('BEGIN:VEVENT').length,c.split('END:VEVENT').length])(remindersICS())"),
+         await pg.evaluate("(d=>{shDebt(d.id);const x=$('dCuoR').textContent;closeSheet(true);return x})(S.debts.find(d=>d.name==='Tele'))")]
+      R['b5_b_'+lang]=r
+      assert r[0]==linea and r[5]==linea, r
+      assert aviso in r[1], r
+      assert len(r[2])==1 and lista in r[2][0], r
+      assert r[3]=='' and r[4][0]==r[4][1]==3, r   # sin evento de Tele; quedan el de la tarjeta y el del día de pago, completos
+      R['errs_b5b_'+lang]=errs; assert not errs, errs
+      await ctx.close()
+    # (c) el ejemplo «Compras a cuotas» sin tocar nada: el 21 de octubre Lentes (día 20, sin anotar, 4 cuotas) termina en enero en la hoja, en Armá tu plan, en el motor y en el .ics;
+    # el 29 de octubre Zapatos (día 28, sin anotar, 1 cuota) termina en octubre: Hoy avisa, la lista la cobra y el .ics ya no la recuerda
+    for clk in ('2026-10-21','2026-10-29'):
+      ctx,pg,errs=await nueva(390,844,clock=clk+'T10:00:00-06:00')
+      r=await pg.evaluate("""(()=>{const R=simulate(S.debts,S.budget,S.method),o={};['k4','k5'].forEach(id=>{const d=S.debts.find(x=>x.id===id);shDebt(id);const h=$('dCuoR').textContent;closeSheet(true);
+        o[d.name]={pagada:monthRegular(d).length,falta:cuoLeft(d),hoja:h,motor:monthsLabel(R.payoff[id])};});return o;})()""")
+      r['aviso']=await pg.evaluate("cuoEnding().map(d=>d.name)")
+      r['ics']=await pg.evaluate("["+ICS+"('Zapatos'),"+ICS+"('Lentes')]")
+      r['lista']=await pg.evaluate("monthPayments().filter(x=>x.d.type==='cuotas'&&!x.paid).map(x=>[x.d.name,x.amount])")
+      R['b5_c_'+clk]=r
+      assert r['Lentes']=={'pagada':0,'falta':4,'hoja':'Te faltan ₡100,000. Termina en enero de 2027.','motor':'4 meses (enero de 2027)'}, r
+      assert r['ics'][1]=='DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3' and ics_last(r['ics'][1])==(2027,1), r
+      assert ['Lentes',25000] in r['lista'] and ['Zapatos',15000] in r['lista'] and r['aviso']==['Zapatos'], r
+      if clk=='2026-10-29':
+        assert r['Zapatos']=={'pagada':0,'falta':1,'hoja':'Te faltan ₡15,000. Termina en octubre de 2026.','motor':'1 mes (octubre de 2026)'} and r['ics'][0]=='', r
+      else:
+        assert r['Zapatos']['hoja']=='Te faltan ₡15,000. Termina en octubre de 2026.' and r['ics'][0]=='DTSTART:20261028T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1', r   # su día todavía no llegó
+      R['errs_b5c_'+clk]=errs; assert not errs, errs
+      await ctx.close()
 
     # 7 · paso 1 de Armá tu plan: tres cajas, saldo derivado, mes de la última cuota, editar y error sin cuotas; a 320 nada se sale
     for W in (390,320):
