@@ -225,6 +225,38 @@ async def main():
       R[f'errs_wiz_{W}']=errs; assert not errs, errs
       await ctx.close()
 
+    # 7b · B4 (verificación 7): en Armá tu plan, tocar una compra a cuotas y «Guardar cambios» sin cambiar nada no le sube el saldo (₡35,000 después de un pago de más de ₡10,000)
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S.debts.push({id:'q8',name:'Sillón',type:'cuotas',balance:45000,apr:0,min:15000,due:25,ins:0});S.budget+=15000;save();render()")
+    await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.select_option('#xDebt','q8'); await pg.fill('#xAmt','10000'); await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(800)
+    R['b4_tras_extra']=await pg.evaluate("(d=>[d.balance,cuoLeft(d)])(S.debts.find(d=>d.id==='q8'))"); assert R['b4_tras_extra']==[35000,3], R['b4_tras_extra']
+    await pg.evaluate("closeSheet(true);justPaid=false;tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='q8')")
+    await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
+    R['b4_campos']=await pg.evaluate("[$('wMin').value,$('wLeft').value,$('wCuoR').textContent]")
+    assert R['b4_campos']==['15000','3','Te faltan ₡35,000. Termina en diciembre de 2026.'], R['b4_campos']
+    # cambiar la cuota sí recalcula, y la línea lo dice antes de guardar; volver a la de antes, otra vez el saldo guardado
+    await pg.fill('#wMin','14000'); await pg.wait_for_timeout(100); R['b4_otra_cuota']=await pg.evaluate("$('wCuoR').textContent")
+    assert R['b4_otra_cuota']=='Te faltan ₡42,000. Termina en diciembre de 2026.', R['b4_otra_cuota']
+    await pg.fill('#wMin','15,000'); await pg.wait_for_timeout(100); R['b4_misma_cuota']=await pg.evaluate("$('wCuoR').textContent")
+    assert R['b4_misma_cuota']=='Te faltan ₡35,000. Termina en diciembre de 2026.', R['b4_misma_cuota']
+    await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(300)
+    R['b4_wiz_guardado']=await pg.evaluate("wiz.debts[%d].balance"%i); assert R['b4_wiz_guardado']==35000, R['b4_wiz_guardado']
+    for _ in range(3):
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(800)
+    R['b4_tras_plan']=await pg.evaluate("[(d=>[d.balance,cuoLeft(d)])(S.debts.find(d=>d.id==='q8')),"+OKF+"]"); assert R['b4_tras_plan']==[[35000,3],True], R['b4_tras_plan']
+    # cambiar las cuotas que faltan sí cambia el saldo (cuota × cuotas), como antes
+    await pg.evaluate("closeSheet(true);justPaid=false;wizOpen();render()"); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='q8')")
+    await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300); await pg.fill('#wLeft','2'); await pg.wait_for_timeout(100)
+    R['b4_dos']=await pg.evaluate("$('wCuoR').textContent"); await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(300)
+    R['b4_dos_guardado']=await pg.evaluate("wiz.debts[%d].balance"%i)
+    assert R['b4_dos']=='Te faltan ₡30,000. Termina en noviembre de 2026.' and R['b4_dos_guardado']==30000, (R['b4_dos'],R['b4_dos_guardado'])
+    R['errs_b4']=errs; assert not errs, errs
+    await ctx.close()
+
     # 8 · hoja de agregar deuda desde Deudas: tres cajas, saldo derivado, cambiar solo las cuotas; en inglés también
     ctx,pg,errs=await nueva(390,844,'en')
     await pg.evaluate("tab='debts';render();shDebt('')"); await pg.wait_for_timeout(300); await pg.click('#dType [data-v=cuotas]')
