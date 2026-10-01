@@ -126,6 +126,11 @@ async def main():
       for _ in range(20): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
       await pg.wait_for_timeout(300); h['ajustes_abajo']=await pg.evaluate(SY)
       await pg.evaluate("shSettings()"); await pg.wait_for_timeout(200); h['ajustes_redibujada']=await pg.evaluate(SY)
+      # unión v7.51 · la hoja pone el foco en su primer campo a los 300 ms: leer a los 200 pasaba por el reloj (con la máquina lenta salía 129). Se mira también después,
+      # y lo mismo al volver de «Más ›» (la puerta de abajo de Ajustes) a Ajustes: antes, a los 300 ms Ajustes subía sola hasta «Tu nombre»
+      await pg.wait_for_timeout(500); h['ajustes_redibujada_tarde']=await pg.evaluate(SY)
+      await pg.click('#sheet [data-action=more]'); await pg.wait_for_timeout(600); h['mas']=await pg.evaluate("(document.querySelector('#sheet h3')||{}).textContent")
+      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(800); h['ajustes_tras_mas']=await pg.evaluate(SY)
       await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
       await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(600)
       h['album_titulo']=await pg.evaluate(VE,'#sheet h3'); await pg.mouse.move(W_/2,H_/2)
@@ -151,8 +156,8 @@ async def main():
     R['hojas_al_abrir']=HA
     R['hoja_arriba_album_ok']=all(h['ajustes_abajo']>300 and h['album_titulo']['ve'] and h['album_titulo']['y']==0 for h in HA.values())
     R['hoja_arriba_pagos_ok']=all(h['album_antes_de_pagos']>300 and h['pagos_primera']['ve'] and h['pagos_primera']['y']==0 for h in HA.values())
-    R['hoja_redibujada_ok']=all(h['ajustes_redibujada']==h['ajustes_abajo'] and h['album_redibujada']==h['album_abajo'] for h in HA.values())
-    R['hoja_vuelve_ok']=all(h['cajita'] and h['album_tras_cajita']==h['album_abajo'] and h['historial'] and h['pagos_abajo']>100 and h['pagos_tras_historial']==h['pagos_abajo'] for h in HA.values())
+    R['hoja_redibujada_ok']=all(h['ajustes_redibujada']==h['ajustes_abajo'] and h['ajustes_redibujada_tarde']==h['ajustes_abajo'] and h['album_redibujada']==h['album_abajo'] for h in HA.values())
+    R['hoja_vuelve_ok']=all(h['mas']=='Más' and h['ajustes_tras_mas']==h['ajustes_abajo'] and h['cajita'] and h['album_tras_cajita']==h['album_abajo'] and h['historial'] and h['pagos_abajo']>100 and h['pagos_tras_historial']==h['pagos_abajo'] for h in HA.values())
     # v7.52 · el tarrito y la cajita del mismo logro dicen el mismo número: «137 h», «Faltan 36 h» y «137 de 173 h» (antes el tarrito decía «97 de 133 horas»)
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(2300)
     j=await pg.evaluate("(()=>{const J=jarState(),c=[...document.querySelectorAll('#stkCard figure')].find(f=>f.querySelector('[data-id=h'+J.next+']'));return {big:document.querySelector('#jarHero .big').textContent.trim(),txt:document.querySelector('#jarHero p.body').textContent,next:J.next,caja:c?c.querySelector('figcaption span').textContent:null}})()")
