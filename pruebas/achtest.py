@@ -36,7 +36,8 @@ async def main():
         # reduced motion path
         ctx2=await b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); pg2=await ctx2.new_page(); e2=[]; pg2.on('pageerror',lambda e:e2.append(str(e)))
         await pg2.goto(APP); await pg2.evaluate("S=sample();save();render()"); await pg2.wait_for_timeout(300)
-        R['reduced_motion_plain']=await pg2.evaluate("document.querySelector('#hoursCard .big').textContent.trim()"); R['errors_rm']=e2; await ctx2.close()
+        R['reduced_motion_plain']=await pg2.evaluate("document.querySelector('#hoursCard .dato').textContent.trim()")  # v7.52 · Hoy A: las horas van en el dato de la tarjeta chica (.dato), ya no en .big
+        R['reduced_motion_no_reels']=await pg2.evaluate("!document.querySelector('#hoursCard .reel')"); R['errors_rm']=e2; await ctx2.close()
       R[f'errors_{W}']=errs; await ctx.close()
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
 asyncio.run(main())
