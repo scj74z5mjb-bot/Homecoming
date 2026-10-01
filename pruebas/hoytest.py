@@ -37,7 +37,7 @@ async def main():
     await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(150)
     lg=await pg.evaluate("(()=>{const r=document.querySelector('header [data-action=home]').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
     await pg.mouse.click(lg[0],lg[1]); await pg.wait_for_timeout(350)
-    R['logo_ends_tour']=await pg.evaluate("tab==='today'&&tourI===1&&!document.getElementById('tour').hidden&&document.getElementById('tour').classList.contains('nudge')")  # ahora: el logo no hace nada durante el recorrido
+    R['logo_blocked_during_tour']=await pg.evaluate("tab==='today'&&tourI===1&&!document.getElementById('tour').hidden&&document.getElementById('tour').classList.contains('nudge')")  # antes logo_ends_tour; spec 6l A (F2): el logo no hace nada durante el recorrido (ronda 1, M1: el nombre decía lo contrario)
     await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     # título y orden de Hoy
     R['h1_hola_name']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hola, Wilmer'
