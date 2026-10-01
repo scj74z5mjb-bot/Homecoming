@@ -223,6 +223,7 @@ body.onb-first .langpill{display:inline-flex}
 .onb-q{font-size:1.85rem}
 .onb-back{background:none;border:0;color:var(--cta);font:600 .9375rem/1 var(--ui);min-height:44px;padding:0;margin:0 0 6px;cursor:pointer}
 .onb-err{color:var(--red);min-height:1.3em;font-size:.875rem;margin:6px 0 4px}
+.onb-note3{color:var(--muted);font-size:.875rem;line-height:1.45;margin:8px 0 0} /* spec 6l A (F2) · la pregunta 3: quincena y mes flojo en una línea corta debajo del campo; los avisos de «Ver mis horas» siguen debajo */
 
 /* v7.10 · formularios alineados, sin desbordes (iPhone) */
 .two{align-items:end}
@@ -478,14 +479,14 @@ es:{
   stk_s_dec:"DICIEMBRE",
   achh_s_dec:"Un pago en diciembre.",
   cmp_equal:"Con tus deudas, los dos órdenes dan lo mismo: la más pequeña también es la más cara. Elegí cualquiera.",
-  ob_warn_low:"Con ese salario, una hora de tu trabajo valdría {hourly}. Revisá el número; si está bien, tocá «Ver mis horas» otra vez.",
+  ob_warn_low:"Eso da {hourly} por hora. Si está bien, tocá «Ver mis horas» otra vez.",
   rem_btn:"Recordármelos en el calendario",
   rem_hint:"Agrega a tu calendario un recordatorio para cada deuda (2 días antes y el mismo día, todos los meses) y otro el día que te pagan. Si cambiás tus deudas, tocalo otra vez.",
   rem_title:"Pagar {name}",
   rem_desc:"Pago del mes: {amount}. Anotalo en Homecoming cuando lo hagás.",
   rem_done:"Abrí el archivo para agregar los recordatorios a tu calendario.",
   rem_none:"Primero anotá tus deudas.",
-  ob_warn_pay:"Lo que pagás a deudas es más de lo que te llega al mes. Revisá los números; si están bien, tocá «Ver mis horas» otra vez.",
+  ob_warn_pay:"Pagás más de lo que te llega. Si está bien, tocá «Ver mis horas» otra vez.",
   st_count:"{done} de {total} listos",
   st_under_t:"Tu pago no cubre los intereses",
   st_under_b:"Así la deuda crece. Mirá tu plan.",
@@ -626,7 +627,8 @@ es:{
   ob_q2:"¿Cuánto pagás al mes, en total, a tus deudas?",
   ob_h2hint:"Sumá lo que pagás de tarjetas y préstamos en un mes normal. Tu plan empieza con este número.",
   ob_q3:"¿Cuánto te llega al mes?",
-  ob_h3hint:"Tu salario neto: lo que te depositan después de las cargas sociales. Con esto sabemos cuánto vale una hora de tu trabajo.",
+  ob_h3hint:"Lo que te llega al mes: salario, pensión, alquileres o lo que sacás de tu negocio.",
+  ob_h3note:"Si te pagan por quincena, sumá las dos. Si cambia, poné lo de un mes flojo.",
   ob_amount:"Monto",
   ob_next:"Siguiente", ob_name_q:"¿Cómo te gustaría que te llame?", ob_name_hint:"Tu nombre o un apodo, para saludarte. Es opcional.", ob_name_label:"Nombre o apodo", ob_skip:"Saltar", ob_reveal_worth_name:"{name}, tu saldo es información. No dice nada de tu valor. Cada pago que registrés trae horas de vuelta a casa.", f_myname:"Cómo te llamo",
   ob_see:"Ver mis horas",
@@ -873,14 +875,14 @@ en:{
   stk_s_dec:"DECEMBER",
   achh_s_dec:"A payment in December.",
   cmp_equal:"With your debts both orders come out the same: the smallest one is also the most expensive. Pick either.",
-  ob_warn_low:"With that salary, one hour of your work would be worth {hourly}. Check the number; if it is right, tap “See my hours” again.",
+  ob_warn_low:"That comes to {hourly} an hour. If it is right, tap “See my hours” again.",
   rem_btn:"Remind me in my calendar",
   rem_hint:"Adds a reminder for each debt to your calendar (2 days before and on the day, every month) and one on payday. If you change your debts, tap it again.",
   rem_title:"Pay {name}",
   rem_desc:"This month's payment: {amount}. Record it in Homecoming when you do.",
   rem_done:"Open the file to add the reminders to your calendar.",
   rem_none:"First add your debts.",
-  ob_warn_pay:"What you pay toward debts is more than what reaches you each month. Check the numbers; if they are right, tap “See my hours” again.",
+  ob_warn_pay:"You pay more than what reaches you. If it is right, tap “See my hours” again.",
   st_count:"{done} of {total} done",
   st_under_t:"Your payment does not cover the interest",
   st_under_b:"This way the debt grows. See your plan.",
@@ -1019,7 +1021,8 @@ en:{
   ob_q2:"How much do you pay toward your debts each month, in total?",
   ob_h2hint:"Add up what you pay on cards and loans in a normal month. Your plan starts from this number.",
   ob_q3:"How much reaches you each month?",
-  ob_h3hint:"Your take-home pay, after deductions. It tells us what one hour of your work is worth.",
+  ob_h3hint:"What reaches you each month: salary, pension, rent you collect, or what you take from your business.",
+  ob_h3note:"If you are paid every two weeks, add both. If it changes, use a slow month.",
   ob_amount:"Amount",
   ob_next:"Next", ob_name_q:"What would you like me to call you?", ob_name_hint:"Your name or a nickname, so we can say hi. It's optional.", ob_name_label:"Name or nickname", ob_skip:"Skip", ob_reveal_worth_name:"{name}, your balance is information. It says nothing about your worth. Every payment you record brings hours back home.", f_myname:"What I call you",
   ob_see:"See my hours",
@@ -1377,8 +1380,8 @@ function renderOnb(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
   if(onbStep===0){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><div class="onb-art">${houseArt()}</div><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
     <button class="btn wide" data-action="onb-next">${t('ob_start')}</button><button class="btn soft wide onb-2nd" data-action="onb-demo">${t('ob_demo')}</button>${/^https?:/.test(API)?`<button class="linkbtn" data-action="sync-join">${t('ob_join')}</button>`:''}
     <p class="hint onb-priv">${t('ob_privacy')}</p></section>`;}
-  else if(onbStep<=3){const [q,hint,k]=Q[onbStep];v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><div class="eyebrow">${t('ob_step',{n:onbStep,total:3})}</div><h1 class="onb-q">${q?t(q):''}</h1><p class="lead">${t(hint)}</p>${k==='sal'?`<p class="hint">${t('sal_hint')}</p>`:''}
-    <label for="onbIn">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="onbIn" inputmode="numeric" autocomplete="off" value="${onbData[k]||''}"><p class="onb-err" id="onbErr" role="alert"></p>
+  else if(onbStep<=3){const [q,hint,k]=Q[onbStep];v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><div class="eyebrow">${t('ob_step',{n:onbStep,total:3})}</div><h1 class="onb-q">${q?t(q):''}</h1><p class="lead">${t(hint)}</p>
+    <label for="onbIn">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="onbIn" inputmode="numeric" autocomplete="off" value="${onbData[k]||''}">${k==='sal'?`<p class="onb-note3">${t('ob_h3note')}</p>`:''}<p class="onb-err" id="onbErr" role="alert"></p>
     <button class="btn wide" data-action="onb-next">${t(onbStep<3?'ob_next':'ob_see')}</button></section>`;setTimeout(()=>{const f=$('onbIn');if(f)f.focus();},250);}
   else{const hr=onbData.sal/173,h=hr>0?onbData.debt/hr:0;v.innerHTML=`<section class="onb onb-reveal" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><div class="onb-art onb-door">${art('door')}</div><div class="eyebrow">${t('ob_reveal_eb')}</div><div class="big"><span id="revealNum" data-roll="${Math.round(h)}">${hrs(h)}</span> h</div>
     <p class="lead">${t('ob_reveal_body',{debt:money(onbData.debt),hourly:money(hr)})}</p><p class="body">${t('ob_reveal_worth')}</p><p class="hint onb-note">${t('ob_reveal_hint')}</p><button class="btn wide" data-action="onb-finish">${t('ob_enter')}</button></section>`;}

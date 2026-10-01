@@ -23,6 +23,8 @@ async def main():
         await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
         R['back_keeps_value']=await pg.evaluate("document.getElementById('onbIn').value")=='400000'
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+        # spec 6l A (F2) · la pregunta 3 dice salario, pensión, alquileres o negocio, sin «salario neto» ni «cargas sociales»; quincena y mes flojo en una línea debajo del campo
+        R['q3_text']=await pg.evaluate("(()=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes('salario, pensión, alquileres o lo que sacás de tu negocio')&&!/salario neto|cargas sociales/i.test(v)&&!!n&&n.textContent.includes('quincena')&&n.getBoundingClientRect().top>i.getBoundingClientRect().bottom})()")
         await pg.fill('#onbIn','1450000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
         big=await pg.evaluate("hrs(+document.getElementById('revealNum').dataset.roll)+' h'"); exp=round(12000000/(1450000/173))
         R['reveal_hours']=(big,f'{exp:,} h'); R['reveal_ok']=big.strip()==f'{exp:,} h'
