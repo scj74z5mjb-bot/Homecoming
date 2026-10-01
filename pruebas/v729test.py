@@ -25,7 +25,7 @@ async def main():
 
     # 1) recibo: «Cambiar» lleva al campo exacto y guardar vuelve al recibo
     ctx,pg,errs=await nueva()
-    await pg.click('#untilCard'); await w(pg)
+    await pg.click('#untilCard .puerta'); await w(pg)
     await pg.click('.receipt .rc-row:nth-child(1) .rc-edit'); await w(pg,500)
     R['income_focuses_salary']=await pg.evaluate("document.activeElement&&document.activeElement.id")=='sSal'
     await pg.click('[data-action=settings-save]'); await w(pg)

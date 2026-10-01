@@ -165,7 +165,7 @@ async def main():
       ctx,pg,errs=await nueva(W,tema)
       await pg.evaluate(f"loadDemo('{demo}');S.toured=true;S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='today';render()"); await pg.wait_for_timeout(400)
       k=f'{demo}_{W}'
-      await pg.click('#untilCard'); await pg.wait_for_timeout(400)
+      await pg.click('#untilCard .puerta'); await pg.wait_for_timeout(400)
       rc=await pg.evaluate("""(()=>{const f=freeCash(),pd=paydays(),t=document.getElementById('sheetBody').innerText;
         return {open:sheetOpen()&&!!document.querySelector('#sheetBody .receipt'),f,day:f>0?t.includes(money(Math.floor(f/pd.days))):true,tot:t.includes(money(Math.abs(f))),
           over:document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#sheet *')].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
@@ -208,7 +208,7 @@ async def main():
     R['debt_hours_one_count']=len(lst)>1 and not any(x['h'] for x in lst) and len(rng)>1 and not any(rng) and dh==tot and bool(hn) and 'debés' in hh_ and ' h)' not in hh_
     # día de pago real: con 31, en setiembre es «hasta el 30»
     await pg.evaluate("S.payday=31;save();tab='today';render()"); await pg.wait_for_timeout(300)
-    hoy=await pg.inner_text('#untilCard'); await pg.click('#untilCard'); await pg.wait_for_timeout(400); rc=await pg.inner_text('#sheetBody')
+    hoy=await pg.inner_text('#untilCard'); await pg.click('#untilCard .puerta'); await pg.wait_for_timeout(400); rc=await pg.inner_text('#sheetBody')
     R['payday_real_end']='hasta el 30' in hoy and 'hasta el 30' in rc and 'hasta el 31' not in hoy+rc
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     # «Otras N»: su % es la suma de los % de sus filas
@@ -257,8 +257,8 @@ async def main():
     await pg.evaluate("S.name='Wilmer';save();loadDemo('house')"); R['demo_keeps_name']=await pg.evaluate("S.name")=='Wilmer'
     # teclado: tarjeta «Hasta que te paguen» y cuadros del paso 4
     await pg.evaluate("loadDemo('base');save();closeSheet();tab='today';render()"); await pg.wait_for_timeout(300)
-    await pg.focus('#untilCard'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
-    R['card_keyboard_opens']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody .receipt')&&document.getElementById('untilCard').getAttribute('role')==='button'")
+    await pg.focus('#untilCard .puerta'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
+    R['card_keyboard_opens']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody .receipt')&&document.querySelector('#untilCard .puerta').tagName==='BUTTON'")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.evaluate("tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(300)
     other=await pg.evaluate("document.querySelector('.wz-opt:not(.sel)').dataset.m")
