@@ -2061,11 +2061,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
       if(S.demoSig===dataSig())go();else ask(t('demo_confirm',{name:t('demo_'+k)}),t('demo_confirm_ok'),true).then(y=>{if(y)go();});break;}
     case 'stk-zoom':shStk(id);break;
     case 'currency':S.cur=b.dataset.c;save();shSettings();render(true);break;
-    case 'theme':{const keep={};document.querySelectorAll('#view input').forEach(i=>{if(i.id)keep[i.id]=i.type==='checkbox'?i.checked:i.value;});const wt=document.querySelector('#wType .on');const wtv=wt?wt.dataset.v:null;
+    case 'theme':{const keep={};document.querySelectorAll('#view input').forEach(i=>{if(i.id)keep[i.id]=i.type==='checkbox'?i.checked:i.value;});const wt=document.querySelector('#wType .on');const wtv=wt?wt.dataset.v:null;const kerr={};['onbErr','wErr','syErr'].forEach(id=>{const e=$(id);if(e&&e.textContent)kerr[id]=e.textContent;}); /* v7.51 · EN-01-T4 · el aviso o el error que está en pantalla se guarda y se repone al cambiar el tema */
       S.theme=isDark()?'light':'dark';save();applyTheme();render(true);
       for(const id in keep){const el=$(id);if(!el)continue;if(el.type==='checkbox'){el.checked=keep[id];if(id==='wUnk'&&keep[id])el.dispatchEvent(new Event('change',{bubbles:true}));}else el.value=keep[id];}
       if(wtv){const tb=document.querySelector(`#wType [data-v="${wtv}"]`);if(tb&&!tb.classList.contains('on'))tb.click();}
-      if($('wBudgetR'))wizBudgetPreview();if($('wFundR'))wizFundPreview();break;}
+      if($('wBudgetR'))wizBudgetPreview();if($('wFundR'))wizFundPreview();for(const id in kerr){const e=$(id);if(e)e.textContent=kerr[id];}break;}
     case 'theme-set':S.theme=b.dataset.t;save();applyTheme();shSettings();render(true);break;
     case 'settings':shSettings(b.dataset.f);break;
     case 'lang':S.lang=b.dataset.l;save();shSettings();render(true);break;
