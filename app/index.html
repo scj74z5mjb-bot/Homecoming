@@ -1595,7 +1595,7 @@ function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i
 /* ---------- v7.11 · próximos pasos dinámicos + Armá tu plan ---------- */
 const RATE_CAP={'₡':36.48,'$':30.11};
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
-function isOnbDebt(d){return d.onb!=null?!!d.onb:(d.name===I18N.es.ob_debt_name||d.name===I18N.en.ob_debt_name);} /* v7.50 · la marca manda: una deuda que la persona llamó «Todas mis deudas» ya no se borra (g2-A2); las viejas sin marca, por el nombre */
+function isOnbDebt(d){return d.onb!=null?!!d.onb:(S.planDone!==true&&(d.name===I18N.es.ob_debt_name||d.name===I18N.en.ob_debt_name));} /* v7.50 · la marca manda: una deuda que la persona llamó «Todas mis deudas» ya no se borra (g2-A2); las viejas sin marca, por el nombre */ /* v7.51 · V750-9 · con el plan ya terminado, una deuda sin marca no es la de la bienvenida (lleva onb:true desde el primer commit y Armá tu plan la quita): «Todas mis deudas» guardada por v7.49 ya no se borra */
 function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
 function monthsLabel(m){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
