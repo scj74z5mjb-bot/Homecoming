@@ -174,7 +174,8 @@ async def main():
     # una fecha buena con basura atrás se lee solo por su parte buena
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.payments[0].date='<img src=x id=inyectado>';S.payments[1].date='2026-09-19<img src=x id=inyectado2>';save();tab='progress';render();shPays()"); await pg.wait_for_timeout(300)
     R['date_html_escaped']=await pg.evaluate("({img:!!document.getElementById('inyectado')||!!document.getElementById('inyectado2'),texto:[...document.querySelectorAll('[data-action=dhist] .name small')].some(e=>e.textContent==='<img src=x id=inyectado>'),cola:(document.querySelector('#view [data-p='+S.payments[1].id+'] .name small')||{}).textContent})")
-    R['date_html_escaped_ok']=R['date_html_escaped']=={'img':False,'texto':True,'cola':'19 de septiembre'}
+    # unión con v7.51 (R2-09): la fecha del historial es la larga, con el año, como la hoja de la deuda
+    R['date_html_escaped_ok']=R['date_html_escaped']=={'img':False,'texto':True,'cola':'19 de septiembre de 2026'}
     await pg.evaluate("closeSheet(true)")
     R['errors_siguen']=e3; await ctx.close()
     # v7.52 · a 320 × 568 (iPhone SE) hay algo de Progreso que se toca al abrir: la puerta «Cuánto del camino llevás» entera sobre la barra de pestañas (spec 6l A, F4).
