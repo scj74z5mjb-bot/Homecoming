@@ -1,7 +1,7 @@
 {
   "name": "Homecoming",
   "short_name": "Homecoming",
-  "description": "Your debt in hours of your life, a plan that fits, and a cushion for surprises.",
+  "description": "Tu deuda en horas de tu vida, un plan para pagarla y un colchón para que un imprevisto no se vuelva deuda nueva.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

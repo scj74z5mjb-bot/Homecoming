@@ -1,7 +1,17 @@
 # Plan de pruebas con personas · beta de Homecoming
 
 Para Wilmer · 2026-09-28 · versión final (corregida con dos críticas: método y factibilidad)
-App: v7.34 («Tu plata» fase 1 ya está en el código, commit 585fc6a; falta subir el caché y publicarla).
+App: v7.50 publicada (caché `homecoming-v7.50`). Cuando el plan se escribió era v7.34; entre v7.40 y v7.50 no cambió ningún texto ni el recorrido (R6, 2.10), así que la línea base de abajo mide lo mismo que vio la tester.
+
+**Actualizado 2026-09-30 (A5b).** Después de la sesión con la primera beta tester real (`2026-09-30/simplificar/00-sesion-beta-tester.md`) y del crítico de completitud (`2026-09-30/simplificar/r6-completitud-informe.md`, sección 4, punto 2), el plan mide también el **primer uso**: idioma, las 3 preguntas, Hoy y el recorrido, desplazarse, los consejos de cada pestaña, Armá tu plan, la letra, elegir camino y Progreso. Y graba la pantalla, no solo el audio. Lo nuevo está marcado «2026-09-30» en cada sección: filas 7a–7i de la sección 1; bloques 0b, 2, 4b y las marcas de los bloques 3 y 4 en la sección 6; las 12 palabras en la llamada de cierre (sección 7); la hoja 9d de una página; el criterio 10.7 (sin umbrales); la sección 15 (10 minutos con la tester o con su hija). Nada de lo que ya estaba se quitó; la sesión pasa de unos 40 a unos 45–50 minutos y tu tiempo total sube 2 a 3 horas.
+
+**Lo que decidís vos con esta actualización (6 cosas):**
+1. Grabar la pantalla del teléfono de la persona (sección 4 y 5). Si no, la línea base sale solo del cronómetro y de tus ojos, y vale menos.
+2. Sesión de 45–50 minutos, o recortar: el dominó y la búsqueda de facturas pueden ir por WhatsApp (bloque «Si se acaba el tiempo»).
+3. Las 12 palabras: en la llamada de cierre (propuesto) o limpias en el bloque 1 (+5 min en la sesión).
+4. El «con 1 basta» de 10.7 para el recorrido perdido y para «Español» no encontrado.
+5. Si la sesión de 10 minutos con la hija cuenta como primera hoja 9d o solo como ensayo (sección 15).
+6. Que un agente mida las capturas a la medida del teléfono de la tester (un Pro Max; sección 2, punto 7) antes de comparar sus quejas con lo medido a 390 px.
 
 **Estado: propuesta.** No se ejecuta hasta que lo aprobés. Los criterios de decisión (sección 10) entran al spec **antes** de la primera sesión (regla 1). Así nadie los acomoda después de ver los resultados.
 
@@ -11,16 +21,17 @@ Cuando lo aprobés, este archivo va a `docs/investigacion/PLAN-PRUEBAS-BETA.md` 
 
 ## 0. En una página
 
-- **Qué:** 5 a 8 personas usan Homecoming delante tuyo, **unos 40 minutos**, en su propio teléfono. Después, dos semanas en su casa y una **videollamada de 20 minutos** al final. Aparte, gente que quiera ayudar te manda 3 avisos de su banco, tapados.
+- **Qué:** 5 a 8 personas usan Homecoming delante tuyo, **unos 45 a 50 minutos** (eran 40; lo de más es el primer uso observado con cronómetro y Progreso), en su propio teléfono, con la pantalla grabada si aceptan. Después, dos semanas en su casa y una **videollamada de 25 minutos** al final (eran 20; los 5 de más son las 12 palabras). Aparte, gente que quiera ayudar te manda 3 avisos de su banco, tapados.
 - **Para qué:** decidir con lo que hace la gente, no con lo que opinamos:
   1. si el paso 2 de Armá tu plan se entiende o hay que cambiar la pregunta;
   2. si «Lo que te queda», «Por semana» y la lista «Cuando te pagan» se quedan, se cambian o se quitan;
   3. si se construye la fase 2 («¿Te alcanzó esta semana?»);
   4. si ya se puede empezar la fase 3 (Anotar un gasto y «Pegar» el aviso del banco);
   5. datos que faltan: cada cuánto les pagan, rebajos por planilla, facturas electrónicas;
-  6. de paso: «la más cara», el dominó y la barra del salario.
+  6. de paso: «la más cara», el dominó y la barra del salario;
+  7. **(2026-09-30) la línea base del primer uso:** cuánto tarda, cuántas ayudas pide y dónde se traba una persona nueva en los 8 momentos que trabaron a la tester. Esto **no decide nada por sí solo**: es el «antes» contra el que se compara la reescritura de la fase 3 (`2026-09-30/simplificar/LEEME.md`, sección 4), con la misma hoja y las mismas frases.
 - **Regla de oro:** medir lo que la gente **hace**. Lo que **dice** que haría se anota aparte y pesa menos. Los conocidos dicen que sí a todo por cariño.
-- **Tu tiempo:** entre **20 y 25 horas**, repartidas en unas 5 semanas (sección 13). Sin contar traslados.
+- **Tu tiempo:** entre **22 y 28 horas**, repartidas en unas 5 semanas (sección 13). Sin contar traslados. (Eran 20 a 25: la grabación de pantalla se ve a 2× y suma unos 25 minutos por persona.)
 - **Cuántas personas:** 5 es el mínimo; 8 es mejor. Con 5 se encuentran los problemas grandes de entendimiento. **No** alcanzan para sacar porcentajes ni para saber si algo hace gastar más: para eso solo sirven como alarma.
 
 ---
@@ -43,6 +54,15 @@ Cuando lo aprobés, este archivo va a `docs/investigacion/PLAN-PRUEBAS-BETA.md` 
 | 6a | «La más cara» ¿se lee como «la más grande»? | Qué deuda eligen en una tarjetita | Bloque 1 | 10.6 |
 | 6b | El dominó de la bola de nieve | Qué ven y si es bueno o malo | Bloque 1 | 10.6 |
 | 6c | Barra del salario | Qué recuerdan después de verla 5 segundos | Llamada de cierre | 10.6 |
+| 7a | *(2026-09-30)* Idioma: con el teléfono en inglés, ¿encuentra «Español» sin ayuda? ¿En cuántos segundos? | Grabación de pantalla (segundos) y ayudas contadas en la hoja 9d | Bloque 2 | 10.7, línea base |
+| 7b | Las 3 preguntas: segundos, ayudas, en cuál se detiene, qué **tipo** de número pone (salario, renta o pensión, inventado) | Grabación y hoja 9d | Bloque 2 | 10.7 |
+| 7c | Hoy y el recorrido: ¿toca «Siguiente», «Saltar», una pestaña o lo atenuado? ¿Cuántas tarjetas ve? ¿En cuántos segundos se desplaza sola? | Grabación y hoja 9d | Bloque 2 | 10.7 |
+| 7d | Consejos de cada pestaña: cuánto los deja abiertos, cómo los cierra, si dice qué explicaban | Grabación y hoja 9d | Bloques 3, 4 y 4b | 10.7 |
+| 7e | Armá tu plan, paso 1: segundos de la primera deuda, en qué caja se detiene, si encuentra «Ya anoté todas» | Grabación y hoja 9d | Bloque 3 | 10.7 |
+| 7f | Letra: cuántas veces acerca el teléfono, entrecierra los ojos, pide letra más grande o se salta lo gris; con el tamaño de letra de su teléfono al lado | Hoja 9d (en vivo) y bloque 0b | Toda la sesión | 10.7 |
+| 7g | Elegir camino: segundos hasta elegir, si abre «¿Qué es?», si explica con sus palabras la diferencia | Grabación y hoja 9d | Bloque 3 | 10.7 |
+| 7h | Progreso: qué busca, hasta dónde baja, qué dice del historial; y llegar sola a «Ya pagué» (segundos) | Grabación y hoja 9d | Bloque 4b | 10.7 |
+| 7i | Las palabras de aquí: qué entiende y cómo le dice a 12 términos (mínimo, cuota, saldo, tasa…) | Sus palabras exactas, del audio | Llamada de cierre (o bloque 1, decidís vos) | 10.7 |
 
 **Qué no se prueba con personas:** la pregunta 3 del spec 6e9 B (si los logros de meses al día se cortan) la decidís vos. La logística de la beta más amplia (8 a 12 personas, dos períodos de pago, por dónde llegan los comentarios; LEEME A1, fila 9) queda fuera de este plan: se decide aparte, con lo que salga de aquí.
 
@@ -56,6 +76,7 @@ Cuando lo aprobés, este archivo va a `docs/investigacion/PLAN-PRUEBAS-BETA.md` 
 4. **La bienvenida pregunta «¿Cuánto pagás al mes, en total, a tus deudas?»** minutos antes del paso 2. Eso puede empujar a escribir el total. No se cambia: es parte de lo que medimos.
 5. **«Tu plata» ya está construida.** El día 0 es el día en que se sube el caché a `homecoming-v7.34` y se publica. Sin eso, los teléfonos siguen mostrando v7.33.
 6. **«Ya pagué» con intereses en 0 baja la deuda más de lo real** (LEEME A1, fila 3). Si alguien usa la app dos semanas con sus números, puede ver un saldo que no es. Lo mejor es arreglarlo antes del día 0 (2 h). Si no da tiempo, el mensaje del día 0 lo avisa (sección 7).
+7. **(2026-09-30) Lo que ya sabemos de la primera tester real** (`2026-09-30/simplificar/00-sesion-beta-tester.md`): iPhone 17 Pro Max, app instalada, teléfono en inglés; no encontró «Español»; no vio «Saltar» ni «Siguiente»; tocó la pestaña Hoy (eso cierra el recorrido sin aviso y no vuelve: M3 y V3 lo midieron); no sabía que la pantalla seguía; «muchas cajas» en Armá tu plan; letra pequeña que compite; elegir camino abrumador; Progreso con la tabla de ejemplo enorme. Nada de eso tiene un número sobre la persona, porque no se grabó (R6, sección 1: 8 de 8 momentos con número sobre la pantalla, 0 de 8 sobre ella). Por eso este plan ahora graba la pantalla y cuenta tiempo y ayudas. Ojo: las mediciones de los agentes se hicieron a 390 px de ancho (y a 320 y 360); un Pro Max es más ancho (ronda los 440 puntos según tablas de desarrolladores; no lo medí) y más alto, así que **lo que se corta abajo en su teléfono no es lo que se corta a 390×797**. Antes de comparar sus quejas con las capturas, un agente tiene que medir a su tamaño.
 
 ---
 
@@ -93,18 +114,18 @@ Buscá 5 como mínimo, una de cada fila en negrita. Si conseguís 8, agregá las
 
 ### Mensaje para tus conocidos (WhatsApp)
 
-> Hola, [nombre]. Estoy probando una app para ordenar las deudas y la plata del mes. Busco gente que la use unos 40 minutos mientras yo miro qué se entiende y qué no. Mejor si son personas que yo no conozco mucho. ¿Me ayudás reenviándole el mensaje de abajo a 2 o 3 personas que creás que les puede servir? Si les interesa, que me escriban. No hace falta que me contés nada de ellas. Y si podés, deciles que soy de confianza. ¡Gracias!
+> Hola, [nombre]. Estoy probando una app para ordenar las deudas y la plata del mes. Busco gente que la use unos 45 minutos mientras yo miro qué se entiende y qué no. Mejor si son personas que yo no conozco mucho. ¿Me ayudás reenviándole el mensaje de abajo a 2 o 3 personas que creás que les puede servir? Si les interesa, que me escriban. No hace falta que me contés nada de ellas. Y si podés, deciles que soy de confianza. ¡Gracias!
 
 ### Mensaje para reenviar (va justo debajo, en otro mensaje)
 
-> Hola. Wilmer, un conocido mío, está probando una app gratis para ordenar las deudas y la plata del mes. Busca personas que la usen unos 40 minutos en su propio celular, mientras él mira qué se entiende y qué no. Dos semanas después, una videollamada de 20 minutos. No hay que saber nada de finanzas. Casi todo el mundo tiene alguna tarjeta o algún préstamo; si no, también le sirve. Él nunca pide claves, códigos, fotos de tarjetas ni SINPE. Si te interesa, escribile al [tu número].
+> Hola. Wilmer, un conocido mío, está probando una app gratis para ordenar las deudas y la plata del mes. Busca personas que la usen unos 45 minutos en su propio celular, mientras él mira qué se entiende y qué no. Dos semanas después, una videollamada de 25 minutos. No hay que saber nada de finanzas. Casi todo el mundo tiene alguna tarjeta o algún préstamo; si no, también le sirve. Él nunca pide claves, códigos, fotos de tarjetas ni SINPE. Si te interesa, escribile al [tu número].
 
 ### Filtro (cuando te escriben)
 
 > ¡Hola! Gracias por escribirme. Antes de agendar, contestame esto (con una palabra basta):
-> 1. ¿Qué celular tenés? (iPhone o Android)
+> 1. ¿Qué celular tenés? (iPhone o Android; si sabés el modelo, mejor)
 > 2. ¿Cada cuánto te pagan? (por mes, por quincena, por semana, cambia, no tengo salario)
-> 3. ¿Qué deudas tenés? (tarjetas, préstamos, las dos, ninguna)
+> 3. ¿Qué deudas tenés? (tarjetas, préstamos, las dos, ninguna) ¿Como cuántas en total?
 > 4. ¿Trabajás en un banco, en finanzas o haciendo apps?
 > 5. ¿Más o menos qué edad tenés? (menos de 30, de 30 a 55, más de 55)
 >
@@ -118,13 +139,13 @@ Buscá 5 como mínimo, una de cada fila en negrita. Si conseguís 8, agregá las
 
 ### La frase, al empezar (dicha; si querés, también por WhatsApp)
 
-> «Vas a usar la app y decir en voz alta lo que pensás. Voy a ver tu pantalla, con los números que escribás. Si preferís, poné números inventados o redondos: para la prueba da igual. Yo anoto lo que hacés y decís, pero no tu nombre ni tus montos. Podés saltarte algo o parar cuando querás.»
+> «Vas a usar la app y decir en voz alta lo que pensás. Voy a ver tu pantalla y, si me dejás, la grabo con la grabación que trae tu teléfono, para ver después cuánto tarda cada cosa. En la grabación se ven los números que escribás: si preferís, poné números inventados o redondos, para la prueba da igual. Yo anoto lo que hacés y decís, pero no tu nombre ni tus montos. La grabación me la pasás vos al final, la borrás de tu teléfono, y yo la borro en una semana. Podés decirme que no grabe, saltarte algo o parar cuando querás.»
 
 ### Lo que se promete (y se cumple)
 
-- **Lo que escribís en la app se queda en tu teléfono.** Yo lo veo durante la sesión, pero no anoto montos, nombres de deudas ni tomo fotos de tu pantalla.
+- **Lo que escribís en la app se queda en tu teléfono.** Yo lo veo durante la sesión, pero no anoto montos ni nombres de deudas, ni tomo fotos de tu pantalla. **La grabación de pantalla sí los muestra** (2026-09-30): por eso te ofrezco números inventados, la grabación se hace en tu teléfono, me la pasás vos por AirDrop, y la borro a más tardar en una semana, también de «Eliminados recientemente». Si decís que no, no se graba y la sesión vale igual: los tiempos salen de mi cronómetro.
 - **Mis notas van con un código** (P1, P2…), sin tu nombre. La lista de quién es quién la guardo aparte y la borro al terminar.
-- **Audio, solo si decís que sí** (Notas de voz del iPhone). Lo borro a más tardar en una semana, también de «Eliminadas recientemente». No se lo paso a ninguna inteligencia artificial.
+- **Audio, solo si decís que sí** (Notas de voz del iPhone; o el micrófono de la grabación de pantalla, que lo deja en el mismo archivo). Lo borro a más tardar en una semana, también de «Eliminadas recientemente». No se lo paso a ninguna inteligencia artificial. La grabación de pantalla, tampoco.
 - **Lo que me mandés** (respuestas, avisos del banco, la encuesta) pasa por WhatsApp y lo guardo en mi iPhone, en notas con clave, que se respaldan en mi iCloud. La encuesta me llega con tu nombre.
 - **Uso Claude, una inteligencia artificial que corre en internet,** para ordenar mis notas (con código, sin nombres) y, cuando junte los avisos del banco ya tapados, para escribir el código que los lee. Si te arrepentís antes de eso, lo borro. Después, no puedo garantizar que se borre de allá.
 - **Nada va a un archivo público** ni al repositorio del código.
@@ -136,6 +157,7 @@ Eso cumple la promesa de la app, «tus datos se quedan en tu teléfono», salvo 
 
 - En WhatsApp: Ajustes → Chats → Copia de seguridad → activá la **copia cifrada de extremo a extremo**. Así, si WhatsApp respalda en iCloud, los chats de la prueba van cifrados.
 - En Notas: creá una carpeta «Homecoming privado» con notas bloqueadas (mantener el dedo sobre la nota → Bloquear).
+- *(2026-09-30)* En Fotos: confirmá que el álbum «Oculto» pide Face ID (Ajustes → Apps → Fotos → «Usar Face ID»; viene encendido de fábrica en iOS 16 o más nuevo, de memoria). Ahí van las grabaciones de pantalla. Las notas bloqueadas no son para videos de 45 minutos.
 
 ### Si otra persona hace una sesión sin vos (opcional)
 
@@ -162,19 +184,34 @@ Si alguien de confianza puede hacer 1 o 2 sesiones sin vos en la sala: dice la m
 - [ ] Una **foto de un recibo** tico, sin datos de nadie (uno tuyo del súper), por si la persona no tiene uno a mano en la llamada de cierre.
 - [ ] La **tarjetita de papel:** «¿Te alcanzó esta semana?  Sí · Justo · Me pasé».
 - [ ] La **hoja de bolsillo** impresa (sección 9), una por persona.
+- [ ] *(2026-09-30)* La **hoja de primer uso** (sección 9d) impresa apaisada, una por persona, y un lapicero. El cronómetro es el del reloj de tu teléfono.
+- [ ] *(2026-09-30)* **Probar la grabación de pantalla y el AirDrop en el ensayo, de punta a punta:** grabar los 45 minutos con micrófono, pasarla a tu iPhone, guardarla en «Oculto», borrarla del otro teléfono. Anotá cuánto pesa y cuánto tarda en pasar: no lo sé de memoria, y decide si hace falta espacio libre o cable.
+- [ ] *(2026-09-30)* Las 7 rutas de Ajustes del bloque 0b confirmadas en tu iPhone (2 minutos; las escribí de memoria porque el soporte de Apple está bloqueado desde aquí).
 
 ### Antes de cada sesión
 
 - [ ] En tu teléfono, el enlace de la beta (v7.34 publicada).
 - [ ] La hoja de bolsillo con el código de la persona (P1, P2…).
-- [ ] Notas de voz lista para grabar. Cronómetro no hace falta en la sesión.
-- [ ] Pedile que active «No molestar», para que no se vean mensajes suyos.
+- [ ] Notas de voz lista, por si no acepta la grabación de pantalla o su teléfono no la tiene. Cronómetro: sí hace falta ahora (bloque 0b lo arranca; la hoja 9d lleva el minuto de cada momento; los segundos finos salen del video).
+- [ ] Pedile que active «No molestar», para que no se vean mensajes suyos (con la pantalla grabada, importa el doble).
+- [ ] *(2026-09-30)* En **su** teléfono, antes de abrir la app: «Grabación de pantalla» en el Centro de control y AirDrop encendido (pasos abajo). Si es Android, el grabador de pantalla de los ajustes rápidos (Android 11 o más nuevo).
 
 **Dónde:** en persona es mejor. Si no se puede, videollamada de WhatsApp compartiendo pantalla.
 
+### Grabar la pantalla (2026-09-30; pasos de memoria, confirmalos en tu iPhone antes del ensayo)
+
+1. **Una vez, en su teléfono:** Ajustes → Centro de control → agregar «Grabación de pantalla», si no está.
+2. **Al empezar (bloque 0b):** abrir el Centro de control (deslizar desde la esquina superior derecha), **mantener presionado** el botón de grabar, encender el **micrófono** y tocar «Iniciar grabación». Cuenta 3 segundos; arriba queda un indicador rojo. Con el micrófono encendido, el audio va en el mismo archivo y Notas de voz sobra.
+3. **Durante:** nada. Si igual entra una notificación suya, queda grabada: la recortás en tu teléfono (Fotos → Editar) antes de guardarla y se lo decís.
+4. **Al terminar (bloque 7):** tocar el indicador rojo → Detener. El video queda en Fotos, en **su** teléfono.
+5. **Pasarlo, con ella al lado:** Fotos → el video → Compartir → AirDrop a tu iPhone. Lo movés al álbum «Oculto». Después, que ella lo borre de Fotos y de «Eliminados recientemente» (Fotos → Álbumes → al final), con vos mirando. Es parte de la promesa de la sección 4.
+6. **Android:** el grabador de los ajustes rápidos tiene la misma opción de micrófono. El archivo pasa por cable o por WhatsApp **como documento** (como video se comprime y se pierde la letra pequeña). Probalo en el ensayo si va a haber un Android.
+
+**Qué da la grabación:** los segundos de cada cosa (hasta «Español», hasta desplazarse, hasta «Confirmar pago»), cuánto tiempo estuvo abierto cada consejo, si el teclado tapó «Siguiente» (R6, hueco 11), hasta dónde bajó en Progreso, y lo que decía mientras tanto. **Qué no da:** el dedo. iOS no dibuja los toques en la grabación (de memoria; lo ves en el ensayo). Por eso te sentás a su lado, del lado de la mano con que toca, y marcás «dónde tocó» en vivo.
+
 ---
 
-## 6. Guion de la sesión (unos 40 minutos)
+## 6. Guion de la sesión (unos 45 a 50 minutos; eran 40)
 
 ### Reglas para vos (leelas antes de cada sesión)
 
@@ -185,14 +222,39 @@ Si alguien de confianza puede hacer 1 o 2 sesiones sin vos en la sala: dice la m
 - **Frases prohibidas:** «¿Se entiende?» · «¿Te gusta?» · «¿Verdad que es fácil?» · «¿Viste que…?» · leerle la pantalla · decirle «bien» cuando acierta.
 - **Las palabras exactas salen del audio,** no de tu lápiz. En vivo, solo marcás la hoja de bolsillo.
 - **No anotés montos.** Anotá qué **tipo** de número escribió (lo de más, el total, lo de una quincena…).
+- *(2026-09-30)* **Sentate a su lado, no enfrente.** La grabación no muestra el dedo; dónde tocó lo ves vos.
+- *(2026-09-30)* **Una ayuda se cuenta con una rayita** en la hoja 9d cada vez que le decís qué tocar, dónde está algo o qué significa, sea porque preguntó o porque pasaron los 2 minutos de la regla de arriba. «¿Qué harías si yo no estuviera?» no es ayuda. Leerle la pantalla sí lo es (y está prohibido: si se te sale, contala).
+- *(2026-09-30)* **En vivo, tres gestos y nada más:** rayitas de ayudas, encerrar dónde tocó, y el minuto del cronómetro al empezar cada momento. Los segundos salen del video después.
 
 ### Bloque 0 · Bienvenida (3 min)
 
 > «Gracias por venir. Estoy probando una app para salir de deudas, y lo que busco son los problemas. Si algo no se entiende, es culpa de la app, no tuya, y me ayudás muchísimo diciéndolo. No hay respuestas buenas ni malas.»
 
-Decí la frase de consentimiento (sección 4). Pedí permiso para grabar el audio. Explicá **pensar en voz alta**:
+Decí la frase de consentimiento (sección 4). Pedí permiso para grabar la pantalla con el micrófono encendido; si dice que no, solo el audio con Notas de voz; si tampoco, nada, y la sesión vale igual. Explicá **pensar en voz alta**:
 
 > «Mientras la usás, decí en voz alta lo que ves, lo que pensás y lo que vas a tocar, como si hablaras solo. Si te quedás callado, te voy a preguntar qué estás pensando.»
+
+### Bloque 0b · Su teléfono y su letra (2 min) — nuevo, 2026-09-30
+
+Sin esto, las capturas de los agentes no se pueden comparar con lo que la persona vio: a 844, 797 o 664 px de alto se corta distinto (R6, 2.1), y con el zoom del sistema la app se ve como en un teléfono más angosto. Se pide **antes** de abrir la app. Lo lee ella en voz alta; vos no le tomás el teléfono.
+
+> «Antes de empezar, ¿me leés unas cosas de los Ajustes de tu teléfono? Es para saber en qué pantalla viste la app. Yo no toco nada tuyo.»
+
+| # | Qué | Dónde lo lee (iPhone; rutas de memoria, confirmalas en el tuyo) | Anotá en la hoja 9d |
+|---|---|---|---|
+| T1 | Modelo | Ajustes → General → Información → «Nombre del modelo» | «iPhone 13», «SE»… |
+| T2 | Tamaño de letra | Ajustes → Pantalla y brillo → Tamaño del texto. «¿En qué rayita está el puntito, contando desde la izquierda?» De fábrica viene en la 4.ª de 7 (de memoria) | 1 a 7; y «más grande» si activó los tamaños de accesibilidad |
+| T3 | Zoom de pantalla | Ajustes → Pantalla y brillo → Zoom de pantalla | Estándar · Ampliado |
+| T4 | Aspecto | Ajustes → Pantalla y brillo → Aspecto | Claro · Oscuro · Automático (la app lo sigue: con Oscuro, la ve de noche) |
+| T5 | Idioma | Ajustes → General → Idioma y región, el primero de la lista | Español · Inglés · otro |
+| T6 | Negrita | Ajustes → Accesibilidad → Pantalla y tamaño del texto → «Texto en negrita» | sí · no |
+| T7 | Anteojos | «¿Usás anteojos para leer? ¿Los tenés puestos?» | puestos · los usa y no los trae · no usa |
+
+Android: Ajustes → Pantalla → Tamaño de fuente y Zoom de pantalla; Ajustes → Acerca del teléfono → Modelo.
+
+Ojo con T2: **la app no sigue el tamaño de letra del iPhone** (R1). A quien tiene la letra grande en su teléfono, la app le va a parecer más pequeña de lo que a vos te parece con la tuya. Por eso se anota: no para cambiar nada en la sesión, sino para leer las rayitas de letra (momento 6) con ese dato al lado. No le pidás que cambie nada de su teléfono.
+
+Después: encendé la grabación de pantalla con el micrófono (sección 5), arrancá el cronómetro y decí la hora en voz alta («arranco a las 3:12»). Así el audio, el video y la hoja calzan.
 
 ### Bloque 1 · En papel, antes de la app (3 min)
 
@@ -210,18 +272,23 @@ Va primero porque la persona todavía no vio la app: así no aprende la respuest
 
 **Marcá:** 1.1 y 1.2 (qué deuda eligió), 1.3 (dominó: bueno, malo, no sabe).
 
-### Bloque 2 · Instalar y empezar (5 min, su teléfono)
+### Bloque 2 · Instalar y primer uso (8 min, su teléfono; eran 5) — ampliado 2026-09-30
 
-1. Mandale el enlace por WhatsApp. «Instalala como lo harías vos.» Si en 1 minuto no sabe, ayudá de una vez: hoy no medimos eso. De aquí en adelante, que use **la app instalada** (la de Safari guarda los datos aparte).
+Aquí se miden los momentos 1, 2 y 3 de la hoja 9d. Es lo único de la sesión que **pasa una sola vez**: si te lo perdés, no se repite. Grabación encendida y cronómetro andando desde el bloque 0b.
+
+1. Mandale el enlace por WhatsApp. «Instalala como lo harías vos.» Si en 1 minuto no sabe, ayudá de una vez: hoy no medimos eso. De aquí en adelante, que use **la app instalada** (la de Safari guarda los datos aparte y tiene menos alto de pantalla: R6, 2.1).
 2. «Como te dije: podés poner números inventados o redondos. Yo no los anoto.»
-3. Dejá que haga la bienvenida y las 3 preguntas sin comentar.
+3. **Callado.** Anotá el minuto del cronómetro cuando aparece la bienvenida. Si el teléfono está en inglés, la app sale en inglés: **no le digás dónde está «Español»**. Marcá (momento 1) qué toca y cuántas ayudas pide; a los 2 minutos, ayudá y contala. Si su teléfono está en español, el momento 1 es «no aplica».
+4. Las 3 preguntas (momento 2): el minuto al entrar; qué toca («Saltar» del nombre, «Siguiente», «‹ Atrás»); si se queda con el teclado abierto sin saber cómo seguir; en cuál se detiene más; qué **tipo** de número pone en la tercera (salario, renta o pensión, inventado, no sabía). Nada de montos.
+5. Hoy con el recorrido (momento 3): el minuto al llegar. Marcá qué toca: «Siguiente», «Saltar», «Listo», una pestaña, lo atenuado, fuera de la tarjeta. Si toca una pestaña, el recorrido se cierra sin aviso y no vuelve (M3, V3): **no lo digás**; anotá «lo perdió» y seguí. Fijate cuándo **se desplaza sola** por primera vez. Si a los 2 minutos en Hoy no lo hizo, «¿Qué harías si yo no estuviera?»; a los 2 minutos más, ayudá y contala.
+6. Cuando termine el recorrido (o lo pierda) y haya bajado al final de Hoy, o cuando pasen 4 minutos en Hoy, seguí al bloque 3.
 
-**Del audio, después:** dudas en la bienvenida; si en «¿Cuánto te llega al mes?» dudó por la quincena o por un rebajo.
+**Del video, después:** segundos hasta «Español», hasta desplazarse, cuántas tarjetas del recorrido vio, si el teclado tapó «Siguiente». **Del audio:** qué leyó en voz alta (la tarjeta del recorrido, lo de abajo, nada), dudas en la bienvenida; si en «¿Cuánto te llega al mes?» dudó por la quincena o por un rebajo.
 
 ### Bloque 3 · Armá tu plan (12 min) — lo más importante
 
 1. «Ahora armá tu plan de pagos. Anotá hasta 3 deudas; con números aproximados está bien.»
-2. **Paso 1 (tus deudas):** solo mirá.
+2. **Paso 1 (tus deudas):** solo mirá, con el minuto en la hoja 9d (momento 5, 2026-09-30): cuánto tarda la primera deuda, en qué caja se detiene más, si toca «¿Dónde la encuentro?» o «No la sé», y si encuentra «Ya anoté todas» (está debajo de «Guardar y agregar otra», que es el botón fuerte: V3). Las ayudas, con rayitas.
 
 **Paso 2 (tu pago al mes): primero lo hace sola, después preguntás.**
 
@@ -242,20 +309,20 @@ Va primero porque la persona todavía no vio la app: así no aprende la respuest
 
 **Paso 3 (ahorro):** solo mirá.
 
-**Paso 4 (el camino):** «¿Cuál vas a elegir? ¿Por qué?» (Del audio: qué eligió, si abrió «¿Qué es?», el porqué. Esto es solo nota: después del bloque 1 ya no es independiente.)
+**Paso 4 (el camino), momento 7 (2026-09-30):** el minuto al llegar. Callado hasta que elija. Después: «¿Cuál elegiste? ¿Por qué?» y «Con tus palabras, ¿en qué se diferencian los dos?». Marcá si abrió «¿Qué es?» y si explica la diferencia (sí · a medias · no). Si tiene una sola deuda, el paso no sale (V2): marcá «no salió». (Del audio: la palabra que la trabó. Lo de «cuál eligió» es solo nota: después del bloque 1 ya no es independiente.)
 
 **Así arrancás (el resumen del final):**
 
 6. Señalá «Total al mes»: «¿Qué quiere decir este número?»
 7. Señalá «Mínimos y cuotas»: «¿Y este? ¿Qué quiere decir "mínimos y cuotas"?»
 8. «Cuando hablás de lo que pagás cada mes de un préstamo, ¿qué palabra usás? ¿Y de una tarjeta?»
-9. Que toque «Empezar mi plan».
+9. Que toque «Empezar mi plan». La app pasa a Deudas y salen dos consejos: marcalos como en el momento 4 (cómo los cierra, cuánto los deja abiertos; después, «¿Qué te decían esos cuadritos?»).
 
 **Marcá:** 3.4 «Total al mes» (lo que pago a deudas · lo que me sobra o me queda · otra) · 3.5 «Mínimos y cuotas» (lo explica · a medias · no). Sus palabras para préstamo y tarjeta: del audio.
 
 ### Bloque 4 · Tu plata (8 min)
 
-1. «Tocá la pestaña Tu plata.» Después: «Contame qué ves.» Dejala hablar 1 minuto.
+1. «Tocá la pestaña Tu plata.» Al entrar salen dos consejos (momento 4 de la hoja 9d, 2026-09-30): callado mientras los lee o los cierra; marcá cómo los cierra. Cuando se vayan, una sola pregunta: «¿Qué te decían esos cuadritos?» (lo explica · a medias · no). Después: «Contame qué ves.» Dejala hablar 1 minuto. Si no nombra el dibujo de la pestaña, señalalo: «¿Qué es este dibujo?» (la tester dijo «una medusa o una campana»; anotá su palabra).
 2. Si le pide lo básico: «Agregalo como te parezca.» Después: «¿Qué metiste en ese número?»
 
 **Marcá 4.1:** ¿metió en lo básico algo que ya está en Deudas o que le rebajan por planilla? (no · sí · no puso lo básico)
@@ -279,6 +346,15 @@ Va primero porque la persona todavía no vio la app: así no aprende la respuest
 10. «Si quisieras ver tu ahorro para emergencias, ¿dónde lo buscarías?»
 
 **Marcá 4.6:** en Tu plata · en otra pestaña · no sabe.
+
+### Bloque 4b · Un pago y Progreso (5 min) — nuevo, 2026-09-30
+
+Mide llegar sola a «Ya pagué» (momento 3b) y Progreso (momento 8).
+
+1. «Imaginá que hoy pagaste una de tus deudas. Anotalo en la app, como lo harías vos.» No digás dónde. Si sus números son los suyos, que anote un pago que **de verdad** hizo este mes, con su monto real: así su historial queda cierto y vos no lo anotás. Minuto al terminar la frase; del video, los segundos hasta «Confirmar pago». Rayitas de ayudas.
+2. «Tocá Progreso. Contame qué ves.» Salen dos consejos (tarrito y álbum): marcalos como en Tu plata.
+3. «¿Para qué te serviría esta pantalla?» Si no lo nombra, señalá el Historial: «¿Y esta lista?». Del audio: qué buscaba, qué dijo del tarrito, del álbum y del historial. Del video: hasta dónde bajó.
+4. **No cargués datos de ejemplo.** Con lo suyo, el historial tiene 1 fila. La tabla enorme que vio la tester era de los ejemplos, y ya está medida (R6, 2.5: 58 filas a los dos años). Lo que falta medir es qué busca la gente en Progreso, y eso se mide con lo suyo.
 
 ### Bloque 5 · Unos datos (4 min)
 
@@ -313,11 +389,11 @@ Van al final para no hacerla pensar en la quincena antes del paso 2.
 2. «Si pudieras cambiar una sola cosa, ¿cuál sería?»
 3. «Muchas gracias.»
 
-**Justo después, sin la persona:** 20 minutos con el audio para llenar la hoja completa (sección 9). Si no hubo audio, hacelo apenas se vaya, no esa noche.
+**Justo después, con la persona (3 min):** detener la grabación, AirDrop, borrarla de su teléfono (sección 5). **Después, sin la persona:** 25 minutos: el video a 2× con la hoja 9d al lado para poner los segundos, y el audio para la hoja completa (sección 9). Si no hubo grabación ni audio, hacelo apenas se vaya, no esa noche.
 
 ### Si se acaba el tiempo
 
-Prioridad: bloques 3, 4, 6 y 5, en ese orden. El dominó (bloque 1) se puede mandar por WhatsApp después, con las mismas tres preguntas por nota de voz.
+Prioridad: bloques 2 (el primer uso pasa una sola vez y no se repite), 3, 4, 6, 4b y 5, en ese orden. El dominó (bloque 1) se puede mandar por WhatsApp después, con las mismas tres preguntas por nota de voz; la búsqueda de facturas (bloque 5, pregunta 6) también. Progreso (4b) puede pasar a la llamada de cierre, con sus datos de dos semanas: mide otra cosa (qué busca quien ya usó la app), y se anota así.
 
 ---
 
@@ -354,7 +430,7 @@ La persona crea sola el recordatorio, como lo haría con el archivo de calendari
 
 Honestidad: contestarte a vos por WhatsApp es **más fácil** que acordarse de abrir una app (hay cariño y compromiso). Si aun así la gente no contesta, en la app sería peor. Si contesta, todavía no prueba que lo usaría en la app: por eso, si se construye, se construye pequeño y se vuelve a medir (10.3).
 
-### Llamada de cierre · día 14 a 16 (videollamada, 20 min)
+### Llamada de cierre · día 14 a 16 (videollamada, 25 min; eran 20)
 
 Antes de la llamada, calculá dos fechas: 3 días antes y 3 días después de su día de pago en esas semanas.
 
@@ -390,6 +466,10 @@ Antes de la llamada, calculá dos fechas: 3 días antes y 3 días después de su
 14. «¿Tenés a mano un recibo de papel, del súper o de la farmacia? Tomale una foto con la cámara. Ahora copiá el total de la foto y pegalo en una nota, como lo harías vos.» Si no tiene recibo, mandale el tuyo por WhatsApp y que lo **guarde en Fotos** antes (dentro de WhatsApp puede no funcionar). No mirás su recibo: que te cuente qué pasó. Máximo 1 minuto. Si no sabe, al final le enseñás: se regala algo útil.
 
 (Live Text necesita un iPhone XR o más nuevo. Para saber el modelo: Ajustes → General → Información.)
+
+**Las palabras de aquí (5 min, sin la app a la vista; 2026-09-30):** para cada palabra, dos preguntas: «¿Qué quiere decir?» y «¿Cómo le decís vos?». Anotá sus palabras exactas (del audio). Las 12 salen del crítico de completitud (R6, 4.3): **mínimo · cuota · saldo · intereses · tasa · plan · lo básico · imprevistos · ahorro (o colchón) · apartar · quincena o día de pago · renta o pensión.** Ojo: después de dos semanas con la app, «¿qué quiere decir?» puede venir de la app; «¿cómo le decís vos?» no, y es lo que la reescritura necesita. Si preferís preguntarlas limpias, van en el bloque 1 y la sesión sube 5 minutos: decidís vos.
+
+15. Si Progreso no cupo en la sesión: «Abrí Progreso. ¿Qué mirarías ahí, si algo?» (solo nota; ya vio la app dos semanas).
 
 **Al final:** «Muchas gracias. Te mando el enlace de una encuesta cortita, si querés contestarla.»
 
@@ -462,14 +542,16 @@ Queda todo lo que la app necesita: dónde va el monto, cómo se escribe (coma de
 
 | Bloque | Frases |
 |---|---|
-| 0 | «Gracias por venir… lo que busco son los problemas… es culpa de la app, no tuya.» · Consentimiento (sección 4) · «¿Puedo grabar el audio?» · «Pensá en voz alta…» |
+| 0 | «Gracias por venir… lo que busco son los problemas… es culpa de la app, no tuya.» · Consentimiento (sección 4) · «¿Puedo grabar la pantalla, con el micrófono?» · «Pensá en voz alta…» |
+| 0b | «¿Me leés unas cosas de los Ajustes?» · modelo · letra (rayita de 7) · zoom · aspecto · idioma · negrita · «¿Anteojos?» · encender la grabación · «Arranco a las __» |
 | 1 | «Pagá primero la más cara: ¿cuál?» · «¿Por qué?» · «¿Y la más pequeña?» · Dominó: «¿Qué ves?» · «¿Qué te estaría diciendo?» · «¿Bueno o malo?» |
-| 2 | «Instalala como lo harías vos.» · «Podés poner números inventados.» |
-| 3 | «Armá tu plan, hasta 3 deudas.» · **Paso 2: callado.** · Después de «Siguiente»: «¿Podés tocar Atrás?» · «¿Qué tenías que escribir aquí?» · «Ese número, ¿qué es para vos?» · «¿Y el de arriba?» · Paso 4: «¿Cuál vas a elegir? ¿Por qué?» · «Total al mes, ¿qué quiere decir?» · «¿Y mínimos y cuotas?» · «¿Qué palabra usás para lo de un préstamo? ¿Y de una tarjeta?» |
-| 4 | «Contame qué ves.» · «¿Qué metiste en lo básico?» · «Lo que te queda, ¿qué es? ¿De dónde sale?» · *después:* «¿Tiene que ver con el banco?» · «Por semana, ¿qué es?» · «Es sábado y te invitan…» · «Hoy te pagaron: mostrame qué harías.» · «¿Qué quiere decir esta marca?» · «¿Dónde buscarías tu ahorro?» |
+| 2 | «Instalala como lo harías vos.» · «Podés poner números inventados.» · **Callado en la bienvenida, las preguntas y Hoy** · a los 2 min: «¿Qué harías si yo no estuviera?» · minuto de cada momento en la hoja 9d |
+| 3 | «Armá tu plan, hasta 3 deudas.» · **Paso 2: callado.** · Después de «Siguiente»: «¿Podés tocar Atrás?» · «¿Qué tenías que escribir aquí?» · «Ese número, ¿qué es para vos?» · «¿Y el de arriba?» · Paso 4, callado hasta que elija: «¿Cuál elegiste? ¿Por qué?» · «¿En qué se diferencian los dos?» · «Total al mes, ¿qué quiere decir?» · «¿Y mínimos y cuotas?» · «¿Qué palabra usás para lo de un préstamo? ¿Y de una tarjeta?» |
+| 4 | Consejos: «¿Qué te decían esos cuadritos?» · «Contame qué ves.» · «¿Qué es este dibujo?» · «¿Qué metiste en lo básico?» · «Lo que te queda, ¿qué es? ¿De dónde sale?» · *después:* «¿Tiene que ver con el banco?» · «Por semana, ¿qué es?» · «Es sábado y te invitan…» · «Hoy te pagaron: mostrame qué harías.» · «¿Qué quiere decir esta marca?» · «¿Dónde buscarías tu ahorro?» |
 | 5 | «¿Cada cuánto te pagan?» · «¿Iguales?» · «¿Te rebajan algún préstamo?» · «¿Qué número pusiste? ¿Lo anotaste en Deudas?» · «¿Das cédula o correo para la factura?» · «Buscá "factura" y "comprobante"; teléfono de espaldas.» |
 | 6 | Tarjetita · «¿Me ayudás dos semanas?» · «En tu casa, poné tus números.» · «¿Qué día hacemos la videollamada?» |
-| 7 | «¿Lo más confuso?» · «¿Una sola cosa que cambiarías?» · «Gracias.» |
+| 4b | «Imaginá que hoy pagaste una deuda. Anotalo.» · «Tocá Progreso. Contame qué ves.» · «¿Para qué te serviría?» · «¿Y esta lista?» |
+| 7 | «¿Lo más confuso?» · «¿Una sola cosa que cambiarías?» · «Gracias.» · detener la grabación · AirDrop · que la borre |
 
 **Lado 2 · Lo que marcás en vivo** (15 marcas; lo demás sale del audio)
 
@@ -499,7 +581,7 @@ Código: P__ · Fecha: ____ · Audio: sí / no
 **Código:** P__ · **Fecha:** ____ · **En persona / videollamada** · **iPhone / Android (modelo):** ____
 **Perfil:** cobra por ______ · deudas: tarjetas __ préstamos __ · edad: <30 / 30–55 / >55 · zona: ______
 
-Pasá las 15 marcas de la hoja de bolsillo y agregá:
+Pasá las 15 marcas de la hoja de bolsillo, engrapá la hoja 9d con los segundos ya puestos del video, y agregá:
 
 | # | Qué | Palabras exactas / notas |
 |---|---|---|
@@ -569,8 +651,53 @@ Pasá las 15 marcas de la hoja de bolsillo y agregá:
 | «La más cara» = Préstamo personal (1.1) | | | | | | | | | | 10.6 |
 | Dominó leído como algo malo (1.3) | | | | | | | | | | 10.6 |
 | Barra: acertó las dos, ya tapada (C10) | | | | | | | | | | 10.6 |
+| *(2026-09-30, línea base; sin umbral)* Teléfono en inglés (T5) | | | | | | | | | | 10.7 |
+| Encontró «Español» sola (7a; solo si T5 = inglés) | | | | | | | | | | 10.7 |
+| Segundos hasta «Español» (7a) | | | | | | | | | mediana: | 10.7 |
+| Segundos de las 3 preguntas (7b) | | | | | | | | | mediana: | 10.7 |
+| Ayudas en el bloque 2 (7a–7c) | | | | | | | | | mediana: | 10.7 |
+| Recorrido: lo terminó con «Siguiente» y «Listo» (7c) | | | | | | | | | | 10.7 |
+| Recorrido: tocó una pestaña o lo atenuado y lo perdió (7c) | | | | | | | | | | 10.7 |
+| Se desplazó sola en Hoy (7c) | | | | | | | | | | 10.7 |
+| Segundos hasta desplazarse sola (7c) | | | | | | | | | mediana: | 10.7 |
+| Llegó sola a «Confirmar pago» (3b) | | | | | | | | | | 10.7 |
+| Segundos hasta «Confirmar pago» (3b) | | | | | | | | | mediana: | 10.7 |
+| Consejos que explica, de 6 (7d) | | | | | | | | | | 10.7 |
+| Segundos de la primera deuda, paso 1 (7e) | | | | | | | | | mediana: | 10.7 |
+| Encontró «Ya anoté todas» sola (7e) | | | | | | | | | | 10.7 |
+| Letra: rayitas en total (7f) | | | | | | | | | | 10.7 |
+| Letra de su teléfono más grande que la de fábrica (T2 > 4) | | | | | | | | | | 10.7 |
+| Elegir camino: explica la diferencia (7g; «no salió» si tenía una deuda) | | | | | | | | | | 10.7 |
+| Progreso: llegó al Historial sola (7h) | | | | | | | | | | 10.7 |
+| Ayudas en toda la sesión | | | | | | | | | mediana: | 10.7 |
+| Momento con más ayudas | | | | | | | | | | 10.7 |
 
 («Mediana» es el número del medio cuando los ordenás de menor a mayor. Con 5 tiempos, es el tercero. No se deja mover por una persona muy lenta.)
+
+---
+
+### 9d. Hoja de primer uso (una página; nueva, 2026-09-30)
+
+Es la única hoja que llenás **mientras la persona usa la app**, además de las 15 marcas de la 9a. Imprimila apaisada (o copiala en una nota y marcá con el dedo). En vivo solo hacés tres cosas: **rayitas** de ayudas, **encerrar** dónde tocó, y el **minuto** del cronómetro cuando empieza cada momento. Los segundos, lo que leyó y cuánto duró cada consejo salen después, del video (25 minutos a 2×). Si no hay grabación, anotá también los segundos en vivo y aceptá que van a ser aproximados.
+
+**Código:** P__ · **Fecha:** ____ · **Grabación:** pantalla con micrófono / solo audio / nada · **Cronómetro arrancó a las:** __:__ · **App:** instalada / Safari
+**Su teléfono (bloque 0b):** T1 modelo ________ · T2 letra __ de 7 (más grande: sí / no) · T3 zoom: estándar / ampliado · T4 aspecto: claro / oscuro / auto · T5 idioma: es / en / otro · T6 negrita: sí / no · T7 anteojos: puestos / no los trae / no usa
+
+| Momento | Min | Ayudas (rayitas) | Dónde tocó (encerrá todo lo que aplique) | Leyó en voz alta | Del video, después |
+|---|---|---|---|---|---|
+| 1 Idioma (solo si T5 = inglés; si no, «no aplica») | | | «Español» · «Begin» · otro botón · se desplazó buscando · no lo buscó | todo · algo · nada | ___ s hasta «Español» · sola / con ayuda / no lo encontró |
+| 2 Las 3 preguntas | | | «Saltar» del nombre · escribió nombre · «Siguiente» · «‹ Atrás» · se quedó con el teclado abierto · «Ver mis horas» | todo · el título · nada | ___ s las 3 · se detuvo más en: 1 / 2 / 3 · número de la 3: salario / renta o pensión / inventado / no sabía · teclado tapó «Siguiente»: sí / no |
+| 3 Hoy y el recorrido | | | «Siguiente» · «Saltar» · «Listo» · una pestaña · lo atenuado · fuera de la tarjeta · «¿Cómo funciona esta pantalla?» | la tarjeta · lo de abajo · nada | ___ s hasta desplazarse sola · se desplazó: sola / con ayuda / no · recorrido: lo terminó / lo perdió / lo saltó · tarjetas vistas: _ de 4 |
+| 3b Anotar un pago (bloque 4b) | | | «Ya pagué» arriba en Hoy · «Ya pagué» abajo · desde Deudas · otra ruta · no llegó | — | ___ s hasta «Confirmar pago» · sola / con ayuda / no |
+| 4 Consejos: Deudas 2, Tu plata 2, Progreso 2 | | | «Siguiente» o «Listo» · pestaña · fuera · los ignoró | leyó: _ de 6 | segundos abierto cada uno: __ __ __ __ __ __ · explica qué decían: _ de 6 |
+| 5 Armá tu plan, paso 1 (primera deuda) | | | Tipo · «No la sé» · «¿Dónde la encuentro?» · «Guardar y agregar otra» · «Ya anoté todas» · Atrás · buscó el estado de cuenta | los rótulos · nada | ___ s la primera deuda · caja donde se detuvo más: ________ · «Ya anoté todas»: sola / con ayuda |
+| 6 Letra (toda la sesión) | — | — | rayitas: acercó el teléfono __ · alejó __ · entrecerró __ · pidió más grande __ · se saltó lo gris __ · pasó a noche __ | — | pantalla donde más pasó: ________ |
+| 7 Elegir camino | | | opción de arriba · de abajo · «¿Qué es?» (cuál: ____) · «Siguiente» · no salió (una deuda) | las dos · una · nada | ___ s hasta elegir · explica la diferencia: sí / a medias / no · palabra que la trabó: ________ |
+| 8 Progreso | | | tarrito · cajitas del álbum · Historial · bajó hasta el final · el consejo | — | llegó al Historial: sí / no · qué buscaba: ________ · del historial dijo: ________ |
+
+**Ayudas en total:** ___ · **Momento con más ayudas:** __ · **Una frase suya para el resumen:** ______________________
+
+Una **ayuda** = cada vez que le decís qué tocar, dónde está algo o qué significa, sea porque preguntó o porque pasaron los 2 minutos. «¿Qué harías si yo no estuviera?» no cuenta. Si lee en voz alta la tarjeta del recorrido, del video sale también cuántas palabras por segundo lee: es un dato que no existe para personas de 60+ en español (R6, hueco 14), y leer en voz alta es más lento que en silencio; anotalo así.
 
 ---
 
@@ -672,6 +799,27 @@ Los umbrales de 10 y 20 segundos son decisiones, no ciencia. Escribir en Notas n
 
 ---
 
+### 10.7 Línea base del primer uso (2026-09-30): no decide, compara
+
+Estos números **no traen umbral**, a propósito. No hay base para decir «una persona nueva tiene que llegar a "Ya pagué" en menos de N segundos» o «con menos de N ayudas» en Costa Rica: la única cifra parecida (NN/g, Nielsen 2013, en R1 fila S3: 31 mayores de 65 en computadora, 43 % más lentos y 2,4 errores contra 1,1 de los jóvenes) es de otro país, otro aparato y otra década, y el experimento de NN/g con tutoriales (Kendrick 2020, R3: 70 personas, 93,5 s contra 85,2 s) es de otras apps. Inventar una meta ahora sería acomodarla después de ver los resultados, que es justo lo que este plan prohíbe («Cómo se cuenta»).
+
+Lo que sí se decide con ellos:
+
+| Resultado | Qué se hace |
+|---|---|
+| Hay línea base de **5 personas o más** sobre v7.50 (hojas 9d completas, con grabación en la mayoría) | La fase 3 (`2026-09-30/simplificar/LEEME.md`, sección 4) se construye y **se vuelve a medir con la misma hoja 9d y las mismas frases**, con 3 a 5 personas nuevas. «Mejoró» quiere decir: menos ayudas, menos segundos y más «sola» en la **mayoría** de los momentos, comparando medianas. Nada más fino que eso con tan poca gente. |
+| Un momento se lleva la mayoría de las ayudas de la sesión (contadas) | Ese momento va primero en la fase 3. Es un orden de trabajo, no un umbral. |
+| Alguien toca una pestaña o lo atenuado durante el recorrido y lo pierde (7c) | Ya está medido que pasa y que no vuelve (M3, V3). Con **1** persona basta para arreglarlo antes de la beta amplia: es un daño que la persona no puede deshacer, la misma lógica de «basta una» en 10.2 y 10.5. |
+| Alguien con el teléfono en inglés no encuentra «Español» sin ayuda (7a) | Igual: con **1** basta. Después de «Begin» no hay salida (R6, 2.2). |
+| Nadie tiene el teléfono en inglés (T5) | El momento 1 queda sin línea base con personas. Se decide con lo medido en Chromium (R6, 2.1 y 2.2) y se prueba con 2 personas que sí lo tengan, buscadas aparte. |
+| Alguien con **una sola deuda** no ve «elegir camino» (7g) | No es un problema: es como funciona (V2). Se anota cuántos de la muestra tienen una sola deuda (filtro, pregunta 3), porque decide si «elegir camino» le toca a la mayoría o a pocos (R6, hueco 16). |
+
+«Con 1 basta», «la mayoría» y «mediana» son las convenciones que este plan ya usa («Cómo se cuenta» y la nota de 9c): decisiones, no ciencia. Si querés otro conteo, se escribe aquí **antes** de la primera sesión.
+
+**Al repo** van solo los conteos y las medianas de 9c, y las frases exactas. Nunca los videos, ni los 7 datos del teléfono unidos a un código (sección 11).
+
+---
+
 ## 11. Dónde queda cada cosa y cuándo se borra
 
 | Qué | Dónde | Cuándo se borra |
@@ -679,6 +827,8 @@ Los umbrales de 10 y 20 segundos son decisiones, no ciencia. Escribir en Notas n
 | Lista de quién es quién (código ↔ nombre) | Nota bloqueada, «Homecoming privado» | Al terminar el resumen |
 | Hojas de cada persona | Papel o nota bloqueada | Con la lista de códigos |
 | Audios | Notas de voz | A más tardar en una semana; también de «Eliminadas recientemente» |
+| *(2026-09-30)* Grabaciones de pantalla | En su teléfono solo mientras dura la sesión; después, por AirDrop, en tu iPhone, en el álbum «Oculto» de Fotos (con Face ID) | A más tardar en una semana, también de «Eliminados recientemente», en los dos teléfonos. Nunca a Claude ni a ninguna inteligencia artificial. Si le recortaste una notificación, ese recorte también. |
+| *(2026-09-30)* Los 7 datos de su teléfono y su letra (bloque 0b) | En la hoja 9d, con código | Con las hojas. Al repo van solo conteos sueltos («3 de 6 en inglés», «2 con la letra más grande»), sin unirlos entre sí ni con nada más. |
 | Chats de WhatsApp (prueba, encuesta, avisos) | WhatsApp | Al terminar, una vez pasado lo que sirve |
 | Avisos del banco tapados | Nota bloqueada por banco | Cuando la lectura del monto esté escrita y probada |
 | **Lo que va al repo** | `docs/investigacion/` | No se borra: solo **conteos** («2 de 5») y **frases exactas**, sin perfil de nadie (ni edad, zona, banco, planilla ni cuántas tarjetas). En un círculo chico, esa mezcla dice quién es quién. |
@@ -736,23 +886,24 @@ El código escribe después el inglés. Mismo formato de hoy. Todas opcionales.
 | Desde hoy | Pedir avisos del banco a quien quiera ayudar (no espera a nada) | Vos | 30 min |
 | Desde hoy | Mandar el mensaje a tus conocidos; contestar a quienes escriban (filtro). **No agendés todavía.** | Vos | 2 h, repartidas |
 | 29 set – 2 oct | WhatsApp cifrado, carpeta privada en Notas, tarjetitas, boceto de la barra, imprimir hojas | Vos | 1,5 h |
-| sáb 3 oct | **Ensayo** con alguien cercano, cronometrado. Ajustá el guion si pasa de 45 min | Vos | 1,5 h |
+| Esta semana | *(2026-09-30)* **10 minutos con la tester o con su hija** (sección 15): probar la hoja 9d, la grabación y el AirDrop; cerrar los datos de su teléfono (R6, fila 1) y las 3 capturas del teclado (fila 11) | Vos | 30 min (10 con ella, 20 de AirDrop y video) |
+| sáb 3 oct | **Ensayo** con alguien cercano, cronometrado, con la grabación de pantalla de punta a punta. Ajustá el guion si pasa de 50 min | Vos | 2 h |
 | Desde el 4 oct | Agendar sesiones | Vos | (incluido arriba) |
-| 5 – 18 oct | 5 a 8 sesiones, en tardes y fines de semana. Primero quienes cobran por quincena (así su prueba incluye el 15 o el 30) | Vos | 1 h cada una (40 min + 20 de notas con el audio) |
+| 5 – 18 oct | 5 a 8 sesiones, en tardes y fines de semana. Primero quienes cobran por quincena (así su prueba incluye el 15 o el 30) | Vos | 1 h 15 cada una (45–50 min + 25 de notas con el video y el audio) |
 | Desde cada sesión, 14 días | Anotar respuestas de WhatsApp | Vos | 5 min por día |
 | Mientras llegan | Revisar y guardar avisos del banco | Vos | 1 min por aviso; ~1 h en total |
-| 19 oct – 6 nov | Llamadas de cierre y enlace de la encuesta | Vos | 30 min cada una (20 + 10 de notas) |
+| 19 oct – 6 nov | Llamadas de cierre (con las 12 palabras) y enlace de la encuesta | Vos | 35 min cada una (25 + 10 de notas) |
 | sáb 7 nov | Llenar el resumen; aplicar los criterios; sesión con Claude para los cambios al spec | Vos + Claude | 2 h |
 
 **Quien cobra por mes a fin de mes:** si su sesión es la semana del 5, la prueba no llega a su pago del 30. Hacé igual la sesión y arrancá su prueba (el WhatsApp del día 0) entre el 20 y el 27 de octubre, para que incluya el 30. Su llamada de cierre cae en la primera semana de noviembre.
 
 **Regla del corte:** el resumen del 7 de noviembre se hace con todas las que terminaron hasta el 6. Si alguna termina después, se anota, pero no cambia las decisiones ya tomadas.
 
-**Tu tiempo total:** entre **20 y 25 horas**, sin traslados:
+**Tu tiempo total:** entre **22 y 28 horas**, sin traslados (eran 20 a 25; lo de más es el video y las palabras):
 - Preparación, ensayo y reclutamiento: unas 6 a 7 horas (el ir y venir por WhatsApp toma más de lo que parece).
-- Sesiones: de 5 a 8 horas.
+- Sesiones: de 6 a 10 horas (con el video a 2×).
 - Durante la prueba: unas 2 horas.
-- Llamadas de cierre: de 2,5 a 4 horas.
+- Llamadas de cierre: de 3 a 4,5 horas.
 - Avisos del banco: 1,5 horas.
 - Resumen y decisiones: 2 horas.
 
@@ -769,6 +920,30 @@ El código escribe después el inglés. Mismo formato de hoy. Todas opcionales.
 - **Dos semanas es poco** para saber si la gente sigue la lista del día de pago.
 - **Con números inventados, la prueba en casa no mide «Tu plata».** Por eso se pregunta y solo cuentan quienes tenían sus números.
 - **Los umbrales son decisiones, no ciencia.** Están escritos antes para que el resultado no se acomode después. Si algo sale raro, el cambio de criterio se escribe en el spec con fecha.
+- *(2026-09-30)* **La grabación de pantalla no muestra el dedo.** «Dónde tocó» sale de tus ojos, no del video. Sentate a su lado.
+- *(2026-09-30)* **Los tiempos de la sesión no son los de su casa.** Con vos al lado, pensando en voz alta y con la letra que tiene la app (no la de su teléfono), la gente va más despacio o más rápido que sola. Sirven para comparar antes y después con la misma hoja, no para decir «la gente tarda N».
+- *(2026-09-30)* **La línea base no tiene meta.** Se compara con la misma hoja después de la fase 3 (10.7). Si alguien te propone una meta en segundos, pedile la fuente.
+
+---
+
+## 15. Lista de 10 minutos: la próxima sesión con la tester o con su hija (nueva, 2026-09-30)
+
+Es para esta semana, antes de las sesiones del plan. Sirve para **probar la hoja 9d, la grabación y el AirDrop** con alguien que ya está dispuesta, y para cerrar lo que el crítico pide de la tester (R6, sección 5, filas 1, 11 y 12). **No cuenta en el resumen 9c** si es la tester (ya vio la app y ya le explicaste todo). Si es su hija, que nunca la vio, cuenta como ensayo y, si querés, como la primera hoja 9d: decidís vos (es familia de la tester, no tuya; el plan solo excluye a tu pareja y a la familia de tu casa).
+
+**Antes, sin ella (5 min):** hoja 9d impresa; tu iPhone con AirDrop y el álbum «Oculto»; las 7 rutas de Ajustes confirmadas en tu iPhone.
+
+| Min | Qué | Con la tester (ya vio la app) | Con su hija (primera vez) |
+|---|---|---|---|
+| 0–2 | Bloque 0b: los 7 datos y la letra; encender la grabación con micrófono; decir la hora en voz alta | Igual. Esto cierra R6 fila 1 (modelo, letra, zoom, aspecto, idioma). Preguntá además: «Aquel día, ¿la app la viste de noche o de día?» | Igual |
+| 2–3 | Abrir la app instalada desde cero. Si su teléfono está en inglés, la app sale en inglés: callado | Su app ya está en español: saltalo. Preguntá solo: «Aquel día, ¿dónde buscaste para cambiar el idioma?» | Momento 1 con cronómetro; si su teléfono está en español, «no aplica» |
+| 3–6 | Las 3 preguntas y Hoy con el recorrido. Callado. Momentos 2 y 3: qué toca, cuándo se desplaza sola, ayudas con rayitas | «Borrar todo» (Ajustes) y empezar de nuevo, si acepta: lo que tiene es de ejemplo y no vale nada. Fijate si ahora ve «Siguiente». Después preguntá: «¿Cuál era "la primera pregunta" que te confundió? ¿Y "la segunda pantalla"?» (R6, fila 12: la segunda pantalla de la app es el nombre, no la pregunta 2) | Momentos 2 y 3 completos. Si tiene minicuotas a tasa cero, fijate en la pregunta 1 qué suma: ¿las cuenta como deuda? |
+| 6–8 | Armá tu plan, paso 1, una sola deuda. Minuto y rayitas (momento 5) | Su préstamo, otra vez, sin que le mostrés nada. ¿Dónde se detiene ahora? | Una minicuota: ¿tarjeta o préstamo? ¿qué pone en tasa y en cuota? Es la decisión de producto pendiente (`00-sesion-beta-tester.md`, segunda ronda); lo que haga sola es el mejor dato que vas a tener |
+| 8–9 | Tres capturas con el teclado abierto (R6, fila 11): pregunta 1, paso 1 de Armá tu plan, «Ya pagué». **En tu iPhone**, con números inventados, no en el de ella | Igual (o hacelo antes, solo) | Igual |
+| 9–10 | Cuatro palabras, sin la app a la vista: «mínimo», «cuota», «lo básico», «plan». Dos preguntas cada una: «¿Qué quiere decir?» y «¿Cómo le decís vos?» | Igual. Anotá que ya oyó tus explicaciones: no es una primera vez | Igual. Las otras 8 (sección 7) quedan para otra vez |
+
+**Después, sin ella (20 min):** detener la grabación, AirDrop, que la borre de su teléfono; el video a 2× con la hoja 9d para poner los segundos. **Anotá qué de la hoja no pudiste marcar en vivo:** eso se corrige antes de la primera sesión real. Es el dato más útil de estos 10 minutos.
+
+Si solo hay 10 minutos con **una** de las dos, elegí a la hija: es un primer uso de verdad y el perfil que el proyecto quiere (`00-sesion-beta-tester.md`, segunda ronda). Lo de la tester (fila 1 de R6) se puede pedir por WhatsApp con las 7 rutas del bloque 0b.
 
 ---
 
@@ -788,6 +963,7 @@ El código escribe después el inglés. Mismo formato de hoy. Todas opcionales.
 | Solo el dominó; las otras dos se generan si el dominó falla | Menos trabajo y comparación más justa |
 | Calendario: sesiones del 5 al 18 de octubre, decisión el 7 de noviembre, 20–25 h | El borrador apretaba todo en una semana |
 | Sin monto en «Me pasé»; conteos por personas; barra preguntada ya tapada; hojas fuera del repo; facturas y comprobantes; foto del recibo desde Fotos o la cámara; nueva pregunta del ahorro | Arreglos menores de las dos críticas |
+| **2026-09-30 (A5b):** bloque 0b (7 datos del teléfono y la letra); bloque 2 con cronómetro y marcas del primer uso; marcas en los bloques 3 y 4 (paso 1, consejos, elegir camino, el dibujo de Tu plata); bloque 4b (un pago y Progreso); hoja 9d de una página; grabación de pantalla con micrófono y su promesa; filas 7a–7i en la sección 1 y en el resumen 9c; 10.7 sin umbrales; 12 palabras en la llamada de cierre; sección 15 (10 minutos con la tester o su hija); modelo y número de deudas en el filtro; sesión de 45–50 min y 22–28 h en total | La sesión con la primera tester real no dejó ningún número sobre la persona, y el crítico de completitud (R6, 4.2) marcó que este plan no medía recorrido, desplazamiento, idioma, letra ni Progreso, y guardaba solo audio |
 
 ---
 
@@ -816,3 +992,14 @@ El código escribe después el inglés. Mismo formato de hoy. Todas opcionales.
 | Factibilidad N5: quitar la hoja de muestras de 13 columnas | Aplicado, pero se dejó el título de cada muestra (banco · canal · tipo · número) | Sin eso, dentro de un mes no se sabe de dónde vino cada aviso. |
 | Factibilidad N13: probar «Ahorro» o «Plata» como nombre | Solo una pregunta (4.6) y un criterio que reabre el nombre | Probar tres nombres alarga la sesión; primero ver si hay problema. |
 | Encuesta: la 5 del borrador («¿qué escribiste en el paso 2?») | Se quedó (ahora es la 6), marcada como opinión | En la beta amplia no hay sesión: es lo único que da una pista del paso 2 con más gente. |
+
+---
+
+## Cómo llegué aquí (actualización 2026-09-30, A5b)
+
+- **Qué supuse.** Que la grabación de pantalla del iPhone no dibuja los toques y que las rutas de Ajustes son las que escribí: van de memoria porque el proxy bloquea el soporte de Apple (`support.apple.com`), y por eso cada una dice «confirmalo en tu iPhone». Que un Pro Max ronda los 440 puntos de ancho (tablas de desarrolladores, de memoria). Que la hija de la tester nunca vio la app. Que el tamaño de letra de fábrica es la 4.ª rayita de 7.
+- **Qué pesé más.** Lo que el crítico pidió con nombre (R6, 4.2: seis marcas y grabar la pantalla) y que vos podás llenarlo en vivo con una mano: por eso la hoja 9d se reduce a rayitas, encerrar y el minuto, y los segundos salen del video. Después, no inventar metas: donde el plan usa «con 1 basta» o «la mayoría», lo tomé de las convenciones que el plan ya tenía y lo digo. Después, la honestidad con el tiempo: la sesión sube a 45–50 minutos y lo escribí en el encabezado, en el mensaje de reclutamiento y en el calendario, en vez de esconderlo en un bloque.
+- **Qué verifiqué en el repo.** Que cada texto de botón que nombra la hoja existe una vez en el diccionario de `app/index.html` v7.50 («Ya anoté todas», «Nada por ahora», «¿Cómo funciona esta pantalla?», «Guardar y agregar otra», «¿Qué es?», «Ver con datos de ejemplo», «Historial»); que el caché publicado es `homecoming-v7.50`; que entre v7.40 y v7.50 no cambió ningún texto (R6, 2.10); que «Empezar mi plan» lleva a Deudas con dos consejos (V3, pantallas 19–20); que con una sola deuda «elegir camino» no sale (V2); que el botón fuerte del paso 1 es «Guardar y agregar otra» (V3). La app no muestra la versión en Ajustes: por eso la hoja no la pide.
+- **Dónde tengo dudas.** El tiempo: 45–50 es estimado, el ensayo manda, y las dos críticas anteriores ya habían recortado de 50 a 40. Si la grabación de pantalla espanta a alguien (por eso se puede decir que no y la sesión vale igual). El peso del video y el AirDrop de 45 minutos: no lo sé, sale del ensayo. Las 12 palabras en la llamada de cierre vienen contaminadas por dos semanas de app; lo dejé como opción tuya. La hoja 9d apaisada en una página con letra pequeña: hay que imprimirla y ver.
+- **Sesgos posibles.** Tiendo a agregar: agregué un bloque, una hoja, una sección y unos 10 minutos a un plan que dos críticas habían recortado. Lo compensé con la lista de «Si se acaba el tiempo» y con seis decisiones tuyas al principio, no con menos marcas. Soy el mismo tipo de modelo que escribió el plan y los informes: si todos pasamos por alto lo mismo, esto también.
+- **Qué no hice.** No toqué ningún umbral que ya existía (10.1 a 10.6). No inventé metas en segundos ni en ayudas. No cambié el spec (regla 1: esto es una propuesta; cuando la aprobés, los criterios 10.7 entran al spec con los demás). No toqué la encuesta ni la guía del tester.

@@ -108,12 +108,12 @@ async def main():
     R['jar_full_night_ink']=J1['dark']>J0['dark']+8000 and J1['apr']>J0['apr']*5  # dentro de las monedas la tinta es oscura
     R['jar_night_ink_outside_light']=J0['cream']>14000
     await estado(pg,"S.theme='dark'",'progress')
-    await pg.evaluate("window.__jc=[];const h=document.getElementById('jarHero');window.__ji=setInterval(()=>{const g=h.querySelector('.jar-r');if(g)window.__jc.push(g.getAttribute('class')||'')},60);jarDemo('Prueba')")
+    await pg.evaluate("window.__jc=[];window.__jt='';const h=document.getElementById('jarHero'),tt=document.getElementById('toast');window.__ji=setInterval(()=>{const g=h.querySelector('.jar-r');if(g)window.__jc.push(g.getAttribute('class')||'');if(tt.classList.contains('on'))window.__jt=tt.textContent},60);jarDemo('Prueba')")
     await pg.wait_for_timeout(5600)
     seen=await pg.evaluate("clearInterval(window.__ji);window.__jc.join(' ')")
     fin=await pg.evaluate("document.querySelector('#jarHero .jar-r').getAttribute('class')||''")
     R['jar_anim_sequence']=all(c in seen for c in ('jar-pop','jar-out','jar-new')) and seen.index('jar-pop')<seen.index('jar-out')<seen.index('jar-new') and fin=='jar-r'
-    R['jar_toast']='Prueba' in await pg.inner_text('body')
+    R['jar_toast']='Prueba' in await pg.evaluate("window.__jt")  # v7.51 · R10-03: el aviso ya se fue a los 5,6 s y sale del árbol; se mira mientras está puesto
     R['errors_jar']=errs; await ctx.close()
 
     # 5) escenarios de ejemplo, Tu plan tocable y elegir camino

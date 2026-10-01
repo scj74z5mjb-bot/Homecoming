@@ -47,7 +47,7 @@ async def main():
     R['confirm_wrong']=(await A.inner_text('#syErr'))=='No coinciden. Revisá tu clave.' and await A.evaluate("SY===null")
     await A.fill('#syConf',key[-4:].lower()); await A.click('[data-action=sync-confirm]'); await w(A,1200)
     R['activated']=await A.evaluate("!!SY&&SY.ver===1&&!sheetOpen()")
-    R['activated_toast']='Listo: tu respaldo está activado.' in await A.inner_text('#toast')
+    R['activated_toast']='Listo: tu respaldo está activado.' in await A.evaluate("document.getElementById('toast').textContent")
     ct=await A.evaluate("(async()=>{const K=await syncKeys(SY.r);return (await syncReq('GET','/v/'+K.vid,null,K.tok)).d.ct})()")
     raw=base64.b64decode(ct)
     R['server_sees_no_numbers']=b'Tarjeta' not in raw and b'1450000' not in raw and b'Ana' not in raw and len(raw)>200
@@ -65,7 +65,8 @@ async def main():
     R['join_bad_format']='El código tiene 10 caracteres' in await B.inner_text('#syErr')
     await B.fill('#syIn',code.lower()); await B.click('[data-action=sync-join-go]'); await w(B,3500)
     R['joined']=await B.evaluate("!onb()&&!!SY&&!sheetOpen()")
-    R['joined_toast']='Listo: tus datos llegaron.' in await B.inner_text('#toast')
+    # v7.51 · R10-03: el aviso ya se fue y sale del árbol (innerText vacío); se lee su texto, como syncfix.py
+    R['joined_toast']='Listo: tus datos llegaron.' in await B.evaluate("document.getElementById('toast').textContent")
     R['same_plan']=(await A.evaluate(shared))==(await B.evaluate(shared))
     R['name_stays_local']=await B.evaluate("!S.name")
     await B.evaluate("shSyncJoin()"); await w(B); await B.fill('#syIn',code); await B.click('[data-action=sync-join-go]'); await w(B,3500)
@@ -124,7 +125,7 @@ async def main():
     await A.click('[data-action=sync-saved]'); await w(A); await A.fill('#syConf',key2[-4:]); await A.click('[data-action=sync-confirm]'); await w(A,1500)
     R['rotated']=key2!=key and await A.evaluate(f"!!SY&&SY.ver===1&&SYK.vid!=='{oldvid}'")
     await B.evaluate("syncNow()"); await w(B,1500)
-    R['others_removed']=await B.evaluate("SY===null") and 'ya no está conectado' in await B.inner_text('#toast')
+    R['others_removed']=await B.evaluate("SY===null") and 'ya no está conectado' in await B.evaluate("document.getElementById('toast').textContent")
     R['old_copy_gone']=await C.evaluate(f"(async()=>(await syncReq('GET','/v/{oldvid}',null,SYK.tok)).s)()")==404
 
     # 7) a 320 px la clave no se sale de la pantalla
