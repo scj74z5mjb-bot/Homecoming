@@ -225,8 +225,9 @@ async def main():
       for tb in ('today','debts','savings','progress'):
         await pg.evaluate(f"startTour('{tb}')"); await pg.wait_for_timeout(450)
         for k in range(await pg.evaluate("tourL.length")):
-          r=await pg.evaluate("(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();return {ov:!h.hidden&&!(c.bottom<=hr.top+.5||c.top>=hr.bottom-.5),hid:h.hidden,hh:hr.height,tabs:c.bottom>tb.top+1}})()")
-          if r['ov'] or r['hid'] or r['hh']<20 or r['tabs']: bad.append((W_,tb,k))
+          r=await pg.evaluate("(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();return {ov:!h.hidden&&!(c.bottom<=hr.top+.5||c.top>=hr.bottom-.5),alto:(t=>t.dataset.side==='tall'&&t.classList.contains('fx')&&hr.top>=0&&c.top-hr.top>=120&&c.bottom<=tb.top+1)(document.getElementById('tour')),hid:h.hidden,hh:hr.height,tabs:c.bottom>tb.top+1}})()")
+          # spec 6l G · lo iluminado muy alto: la tarjeta fija abajo sobre el marco que sigue debajo; tiene que verse el borde de arriba y 120 px
+          if (r['ov'] and not r['alto']) or r['hid'] or r['hh']<20 or r['tabs']: bad.append((W_,tb,k))
           await pg.click('#tourNext'); await pg.wait_for_timeout(400)
       await ctx.close()
     R['tour_never_covers']=not bad

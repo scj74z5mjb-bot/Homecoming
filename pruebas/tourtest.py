@@ -1,0 +1,194 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# spec 6l G · el recorrido no se mueve ni se rompe al bajar la pantalla (grabaciones de Wilmer en su iPhone, 2026-10-01).
+# Cuadro por cuadro (requestAnimationFrame) mide dónde están lo iluminado, el marco y la tarjeta del recorrido mientras un dedo
+# arrastra la pantalla y la suelta con inercia, en todos los pasos de Hoy y todos los consejos de Deudas, Tu plata y Progreso,
+# a 320, 390 y 430 de ancho, de día y de noche. Usa assert y reloj fijo en hora de Costa Rica.
+#   pegado: el marco nunca se separa más de 1 px de lo iluminado (con el dedo, y también si la página se mueve sola sin avisar,
+#           como cuando el iPhone atrasa el aviso de desplazamiento), y la tarjeta nunca se monta sobre lo iluminado
+#   quieto: con un paso abierto un dedo no baja la página; dos dedos sí (zoom); al cerrar el recorrido se vuelve a poder bajar
+#   sigue:  lo de antes no se rompe (la pestaña no iluminada no lo cierra, «Saltar» y «Siguiente» a la vista, foco en «Siguiente»)
+# SOLO=pegado|quieto|sigue corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+# Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
+# (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
+# (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
+import asyncio,json
+from playwright.async_api import async_playwright
+
+HOY='2026-10-01T13:53:00-06:00'
+SOLO=_os.environ.get('SOLO')
+TAMANOS=((320,568),(390,664),(430,751))   # 390×664 y 430×751: la app dentro del visor de artefactos de Claude (lo que grabó Wilmer)
+TEMAS=('light','dark')
+PASOS=(('today',4),('debts',2),('savings',2),('progress',2))
+P=9   # de lo iluminado a la raya de afuera del marco (antes: caja a 6 px + sombra de 3 px; ahora: caja a 9 px con la raya por dentro)
+
+# graba cada cuadro: lo iluminado, el marco (la raya de afuera), la tarjeta, la página
+REC="""(()=>{window.__rec=[];window.__on=true;const box=e=>{const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];};
+ (function loop(){if(!window.__on)return;try{const el=tourEl();if(el&&tourI>=0){const c=document.getElementById('tour'),L=document.getElementById('tourLayer'),h=document.getElementById('tourHole');let m=null;
+   if(L){if(!L.hidden){const a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();m=[a.left,a.top,b.right,b.bottom];}}
+   else if(!h.hidden){const q=h.getBoundingClientRect();m=[q.left-3,q.top-3,q.right+3,q.bottom+3];}
+   const big=el.id==='planCard'?el.querySelector('.big'):null,tb=document.querySelector('.tabs').getBoundingClientRect();
+   __rec.push({t:performance.now(),sy:scrollY,r:box(el),m,c:c.hidden?null:box(c),side:c.dataset.side||'',big:big?box(big):null,vh:innerHeight,vw:document.documentElement.clientWidth,tabs:tb.top,
+     sk:box(document.getElementById('tourSkip')),nx:box(document.getElementById('tourNext'))});}}catch(e){__rec.push({err:String(e)});}requestAnimationFrame(loop);})();})()"""
+
+def desfase(f):
+  # qué tan lejos está la raya del marco de donde debe estar (lo iluminado + 9 px); solo los bordes que caen dentro de la pantalla
+  r,m,vh,vw=f['r'],f['m'],f['vh'],f['vw']
+  if m is None: return 999.0
+  e=[max(0,r[0]-P),r[1]-P,min(vw,r[2]+P),r[3]+P]
+  d=max(abs(m[0]-e[0]),abs(m[2]-e[2]))
+  if 0<=e[1]<=vh: d=max(d,abs(m[1]-e[1]))
+  if 0<=e[3]<=vh: d=max(d,abs(m[3]-e[3]))
+  return round(d,2)
+
+def tapa(f):
+  # la tarjeta encima de lo iluminado (su caja: lo iluminado + 9 px). Si lo iluminado es muy alto (la tarjeta va fija abajo y el marco sigue
+  # debajo de ella, spec 6l G), la tarjeta no puede tapar el monto ni la parte de arriba: tiene que quedar a la vista al menos 120 px
+  c,r=f['c'],f['r']
+  if c is None: return True
+  if f['side']=='tall':
+    big=f['big']
+    return r[1]<-1 or c[1]-max(r[1],0)<120 or (big is not None and big[3]>c[1]-2)
+  oy=min(c[3],r[3]+P)-max(c[1],r[1]-P); ox=min(c[2],r[2]+P)-max(c[0],r[0]-P)
+  return oy>0.5 and ox>0.5
+
+def a_la_vista(f):
+  # «Saltar» y «Siguiente» enteros dentro de la pantalla y sobre las pestañas
+  return all(b[1]>=0 and b[3]<=f['tabs']+1 and b[0]>=0 and b[2]<=f['vw'] for b in (f['sk'],f['nx']))
+
+async def main():
+  R={}; malos=[]
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def nueva(W,H,tema):
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,is_mobile=True,has_touch=True,locale='es-CR',timezone_id='America/Costa_Rica',color_scheme=tema)
+      pg=await ctx.new_page(); errs=[]
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.clock.set_fixed_time(HOY); await pg.goto(APP); await pg.wait_for_timeout(400)
+      await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='today';render()"); await pg.wait_for_timeout(400)
+      cdp=await ctx.new_cdp_session(pg)
+      return ctx,pg,errs,cdp
+    async def dedo(cdp,pg,x,y,dist,n=24):
+      await cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+      for i in range(1,n+1):
+        await cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y+dist*i/n}]}); await pg.wait_for_timeout(16)
+      await cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    async def gesto(cdp,pg,x,y,dist):
+      if R.get('gesto')=='synthesizeScrollGesture':
+        await cdp.send('Input.synthesizeScrollGesture',{'x':x,'y':y,'yDistance':dist,'gestureSourceType':'touch','speed':1400})
+      else: await dedo(cdp,pg,x,y,dist)
+
+    # ¿mueve la página el gesto táctil sintetizado? (sin recorrido abierto)
+    ctx,pg,errs,cdp=await nueva(390,664,'dark')
+    await cdp.send('Input.synthesizeScrollGesture',{'x':195,'y':420,'yDistance':-300,'gestureSourceType':'touch','speed':1400}); await pg.wait_for_timeout(600)
+    s1=await pg.evaluate("scrollY")
+    await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(200); await dedo(cdp,pg,195,420,-300); await pg.wait_for_timeout(900)
+    s2=await pg.evaluate("scrollY")
+    R['gesto']='synthesizeScrollGesture' if s1>100 else 'dispatchTouchEvent'
+    R['gesto_mide']={'synthesizeScrollGesture_touch_px':s1,'dispatchTouchEvent_px':s2}
+    assert s2>100 or s1>100,('ningún gesto táctil mueve la página: la prueba no serviría',R['gesto_mide'])
+    await ctx.close()
+
+    # 1) pegado: dedo que arrastra y suelta, en cada paso; y la página que se mueve sola sin avisar (el aviso de desplazamiento suprimido)
+    if not SOLO or SOLO=='pegado':
+      res={}
+      for W,H in TAMANOS:
+        for tema in TEMAS:
+          ctx,pg,errs,cdp=await nueva(W,H,tema)
+          for tb,n in PASOS:
+            for k in range(n):
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              ok=await pg.evaluate("tourI")==k
+              await pg.evaluate(REC)
+              # con el dedo: sobre lo oscuro (al medio), hacia abajo y hacia arriba, con inercia
+              await gesto(cdp,pg,W/2,H*0.45,-300); await pg.wait_for_timeout(900)
+              await gesto(cdp,pg,W/2,H*0.25,320); await pg.wait_for_timeout(900)
+              dedo_rec=await pg.evaluate("(window.__on=false,__rec)")
+              # sola: 24 cuadros bajando 12 px cada uno y 24 subiendo, sin aviso de desplazamiento (el iPhone lo atrasa; aquí no llega nunca)
+              await pg.evaluate("window.__mute=e=>e.stopImmediatePropagation();addEventListener('scroll',__mute,true)")
+              await pg.evaluate(REC)
+              await pg.evaluate("""new Promise(res=>{let i=0;const f=()=>{scrollBy({top:i<24?12:-12,behavior:'instant'});i++;if(i<48)requestAnimationFrame(f);else res();};requestAnimationFrame(f);})""")
+              await pg.wait_for_timeout(200)
+              sola_rec=await pg.evaluate("(window.__on=false,removeEventListener('scroll',__mute,true),__rec)")
+              clave=f'{W}_{tema}_{tb}{k}'
+              def resumen(rec,carta=True):
+                rec=[f for f in rec if 'err' not in f]
+                ds=[desfase(f) for f in rec]; tp=[i for i,f in enumerate(rec) if carta and tapa(f)]
+                return {'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'cuadros_corridos':sum(1 for d in ds if d>1),'cuadros_tapa':len(tp),
+                        'pagina_px':round(max(f['sy'] for f in rec)-min(f['sy'] for f in rec),1) if rec else None,'botones_fuera':sum(1 for f in rec if carta and not a_la_vista(f)),
+                        'lado':rec[0]['side'] if rec else None}
+              d1=resumen(dedo_rec)
+              fija=bool(sola_rec) and sola_rec[0]['side'] in ('tall','tab')
+              d2=resumen(sola_rec,carta=not fija)   # con la tarjeta fija (muy alto, pestaña) la página que se mueve sola sí la cambia de lugar respecto a lo iluminado: ahí solo se mide el marco
+              res[clave]={'dedo':d1,'sola':d2}
+              bien=ok and d1['cuadros']>20 and d1['peor_desfase_px']<=1 and d1['cuadros_tapa']==0 and d1['botones_fuera']==0 and d2['cuadros']>20 and d2['peor_desfase_px']<=1 and d2['cuadros_tapa']==0
+              if not bien: malos.append(('pegado',clave,res[clave]))
+              await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+          res[f'{W}_{tema}_errores']=errs
+          if errs: malos.append(('pegado_errores',W,tema,errs))
+          await ctx.close()
+      R['pegado']=res
+
+    # 2) quieto: con un paso abierto un dedo no baja la página (sobre lo oscuro, sobre la tarjeta, sobre lo iluminado); dos dedos sí (zoom); al cerrar se suelta
+    if not SOLO or SOLO=='quieto':
+      res={}
+      for W,H in ((320,568),(430,751)):
+        ctx,pg,errs,cdp=await nueva(W,H,'dark')
+        for tb,k in (('today',0),('today',1),('debts',0),('progress',0)):
+          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+          sitios=await pg.evaluate("""(()=>{const c=document.getElementById('tour').getBoundingClientRect(),r=tourEl().getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect().top,
+              fuera=y=>(y<c.top-4||y>c.bottom+4)&&(y<r.top-14||y>r.bottom+14),ys=[24,innerHeight*.3,innerHeight*.5,innerHeight*.7,tb-30].filter(fuera);
+            return {oscuro:[innerWidth/2,ys.length?ys[0]:tb-12],tarjeta:[c.left+30,c.top+50],iluminado:[r.left+12,Math.max(r.top,0)+8]}})()""")
+          antes=await pg.evaluate("scrollY"); movio={}
+          for nom,(x,y) in sitios.items():
+            await dedo(cdp,pg,x,y,-260); await pg.wait_for_timeout(500)
+            movio[nom]=round(await pg.evaluate("scrollY")-antes,1)
+          sacude=await pg.evaluate("document.getElementById('tour').classList.contains('nudge')")
+          res[f'{W}_{tb}{k}']={'movio':movio,'sacude':sacude,'abierto':await pg.evaluate("tourI>=0")}
+          if any(abs(v)>0.5 for v in movio.values()) or not sacude or not res[f'{W}_{tb}{k}']['abierto']: malos.append(('quieto',W,tb,k,res[f'{W}_{tb}{k}']))
+          await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+        # al cerrar con «Saltar» la página vuelve a bajar con el dedo
+        await pg.evaluate("startTour('today',1)"); await pg.wait_for_timeout(900)
+        await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
+        a=await pg.evaluate("scrollY"); await dedo(cdp,pg,W/2,H*0.5,-260); await pg.wait_for_timeout(700)
+        res[f'{W}_suelta_al_saltar']=round(await pg.evaluate("scrollY")-a,1)
+        if res[f'{W}_suelta_al_saltar']<100: malos.append(('quieto_suelta',W,res[f'{W}_suelta_al_saltar']))
+        # dos dedos: el movimiento no se cancela (zoom libre)
+        await pg.evaluate("startTour('today',0)"); await pg.wait_for_timeout(900)
+        await pg.evaluate("window.__dp=[];addEventListener('touchmove',e=>__dp.push([e.touches.length,e.defaultPrevented]),{passive:true})")
+        await cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':W/2-40,'y':H*0.5,'id':1},{'x':W/2+40,'y':H*0.5,'id':2}]})
+        for i in range(1,6):
+          await cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':W/2-40-6*i,'y':H*0.5,'id':1},{'x':W/2+40+6*i,'y':H*0.5,'id':2}]}); await pg.wait_for_timeout(16)
+        await cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+        dp=await pg.evaluate("__dp")
+        res[f'{W}_dos_dedos']=dp
+        if not dp or any(x[1] for x in dp if x[0]>1): malos.append(('quieto_dos_dedos',W,dp))
+        res[f'{W}_errores']=errs
+        if errs: malos.append(('quieto_errores',W,errs))
+        await ctx.close()
+      R['quieto']=res
+
+    # 3) lo de antes no se rompe: tocar una pestaña no iluminada no lo cierra (la tarjeta se sacude), foco en «Siguiente», «Saltar» y «Siguiente» lado a lado y a la vista
+    if not SOLO or SOLO=='sigue':
+      res={}
+      for W,H in TAMANOS:
+        ctx,pg,errs,cdp=await nueva(W,H,'light')
+        await pg.evaluate("S.toured=false;save();startTour('today',0)"); await pg.wait_for_timeout(900)
+        res[f'{W}_foco']=await pg.evaluate("document.activeElement&&document.activeElement.id")
+        await pg.click('#tourNext'); await pg.wait_for_timeout(900)
+        await pg.mouse.click(W*0.62,H-28); await pg.wait_for_timeout(400)
+        res[f'{W}_pestana']=await pg.evaluate("[tab,tourI,document.getElementById('tour').hidden,document.getElementById('tour').classList.contains('nudge')]")
+        res[f'{W}_botones']=await pg.evaluate("""(()=>{const s=document.getElementById('tourSkip').getBoundingClientRect(),n=document.getElementById('tourNext').getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();
+          return {lado_a_lado:Math.abs(s.top-n.top)<2,a_la_vista:s.top>=0&&n.bottom<=tb.top+1&&s.left>=0&&n.right<=innerWidth}})()""")
+        res[f'{W}_errores']=errs
+        if res[f'{W}_foco']!='tourNext' or res[f'{W}_pestana']!=['today',1,False,True] or not all(res[f'{W}_botones'].values()) or errs: malos.append(('sigue',W,{k:v for k,v in res.items() if k.startswith(str(W))}))
+        await ctx.close()
+      R['sigue']=res
+
+    await b.close()
+  R['malos']=malos
+  print(json.dumps(R,ensure_ascii=False,indent=1))
+  assert not malos,json.dumps(malos,ensure_ascii=False)[:4000]
+
+asyncio.run(main())

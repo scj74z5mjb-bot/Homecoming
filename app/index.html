@@ -146,12 +146,20 @@ input::placeholder{color:var(--faint)}
 .how{margin:-6px 0 14px}
 .doors{margin-top:22px;border-top:1px solid var(--hair)}.doors .door{border-bottom:1px solid var(--hair);padding:10px 0}
 body.touring{overflow-anchor:none}
-.tour-hole{position:fixed;z-index:28;border-radius:18px;box-shadow:0 0 0 3px var(--cta),0 0 0 9999px rgba(12,15,24,.62);pointer-events:none;transition:left .3s,top .3s,width .3s,height .3s}
-.tour{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
+/* spec 6l G · quieto y pegado: la capa del recorrido va en la página (se mueve con lo iluminado sin escuchar el desplazamiento, que en el iPhone avisa tarde); con la pestaña iluminada, fija.
+   El marco son piezas que se mueven solo con transform: cuatro paños oscuros (#tourB0–3, que también paran los toques), cuatro esquinas y cuatro rayas por dentro de la caja
+   (la caja es lo iluminado + 9 px; la raya de 3 px queda donde antes la ponía la sombra). #tourHole es la caja: no se pinta */
+.tour-layer{position:absolute;left:0;top:0;z-index:28;overflow:hidden;pointer-events:none}.tour-layer.fx{position:fixed}.tour-layer[hidden]{display:none}
+.tour-layer>*{position:absolute;left:0;top:0;transform-origin:0 0}.tour-layer>[hidden]{display:none}
+.tour-c{--dim:rgba(12,15,24,.62)}.tour-c0{background:radial-gradient(circle at 100% 100%,transparent 17.5px,var(--cta) 18px,var(--cta) 20.5px,var(--dim) 21px)}.tour-c1{background:radial-gradient(circle at 0 100%,transparent 17.5px,var(--cta) 18px,var(--cta) 20.5px,var(--dim) 21px)}.tour-c2{background:radial-gradient(circle at 100% 0,transparent 17.5px,var(--cta) 18px,var(--cta) 20.5px,var(--dim) 21px)}.tour-c3{background:radial-gradient(circle at 0 0,transparent 17.5px,var(--cta) 18px,var(--cta) 20.5px,var(--dim) 21px)}
+.tour-e{background:var(--cta)}
+.tour.fx{position:fixed}
+.tour{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
 /* spec 6l A (F2) · la capa del recorrido bloquea los toques fuera de lo iluminado; «Saltar» y «Siguiente» lado a lado también a 320 */
 /* spec 6l A (F2) · «Más abajo»: sale cuando la pantalla sigue y hay botones fuera de la vista; se va al bajar y nunca se pone encima de un botón */
 .more-cue{position:fixed;left:0;right:0;margin:0 auto;width:max-content;z-index:15;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);font:650 var(--t-lectura)/1 var(--ui);box-shadow:0 6px 18px rgba(12,15,24,.16);white-space:nowrap;animation:softIn .3s ease-out}.more-cue[hidden]{display:none}
-.tour-block{position:fixed;z-index:28;background:transparent;-webkit-tap-highlight-color:transparent}.tour .btnrow .btn{min-width:0}
+.tour-block{background:rgba(12,15,24,.62);pointer-events:auto;-webkit-tap-highlight-color:transparent}.tour .btnrow .btn{min-width:0}
+#tourB4{position:fixed;bottom:0;z-index:28} /* spec 6l G · lo iluminado muy alto sigue debajo de la tarjeta fija: este paño oscurece y bloquea, a lo ancho de la caja, de la tarjeta para abajo (pestañas incluidas); a los lados ya oscurecen los paños de la capa */
 @keyframes tourNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.tour.nudge{animation:tourNudge .32s ease}
 .chev-in{color:var(--muted);font-weight:400}
 .dv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}.tour-n{font-size:.75rem;color:var(--muted);font-weight:650;letter-spacing:.07em}.tour h3{font:700 1.3rem/1.25 var(--serif);letter-spacing:-.02em;margin:4px 0 8px}.tour p{color:var(--muted);font-size:.9375rem;margin:0}.tour-dots{display:flex;gap:6px;margin-top:14px}.tour-dots i{width:8px;height:8px;border-radius:4px;background:var(--hair)}.tour-dots i.on{width:24px;background:var(--cta)}.tour-hi{outline:3px solid var(--cta);outline-offset:4px;border-radius:22px}
@@ -427,7 +435,7 @@ input,select{padding:11px 12px}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="sheet-handle"></div><div id="sheetBody"></div></div>
 <div class="confirm" id="confirm" role="alertdialog" aria-modal="true" aria-describedby="confirmText"><div class="sheet-handle"></div><p id="confirmText"></p><div class="btnrow"><button class="btn soft" data-action="confirm-no" id="confirmNo"></button><button class="btn" data-action="confirm-yes" id="confirmYes"></button></div></div>
 <input type="file" id="restoreFile" accept="application/json,.json" hidden>
-<div class="tour-hole" id="tourHole" hidden></div><div class="tour-block" id="tourB0" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB1" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB2" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB3" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour" id="tour" role="dialog" aria-live="polite" aria-labelledby="tourT" aria-describedby="tourB" hidden><span id="tourArt" class="tour-art"></span><div class="tour-n" id="tourN"></div><h3 id="tourT"></h3><p id="tourB"></p><div class="tour-dots" id="tourDots"></div><div class="btnrow"><button class="btn soft" data-action="tour-skip" id="tourSkip"></button><button class="btn" data-action="tour-next" id="tourNext"></button></div></div>
+<div class="tour-layer" id="tourLayer" aria-hidden="true" hidden><div class="tour-block" id="tourB0" data-action="tour-nudge"></div><div class="tour-block" id="tourB1" data-action="tour-nudge"></div><div class="tour-block" id="tourB2" data-action="tour-nudge"></div><div class="tour-block" id="tourB3" data-action="tour-nudge"></div><i class="tour-c tour-c0"></i><i class="tour-c tour-c1"></i><i class="tour-c tour-c2"></i><i class="tour-c tour-c3"></i><i class="tour-e"></i><i class="tour-e"></i><i class="tour-e"></i><i class="tour-e"></i><div class="tour-hole" id="tourHole" hidden></div></div><div class="tour-block" id="tourB4" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour" id="tour" role="dialog" aria-live="polite" aria-labelledby="tourT" aria-describedby="tourB" hidden><span id="tourArt" class="tour-art"></span><div class="tour-n" id="tourN"></div><h3 id="tourT"></h3><p id="tourB"></p><div class="tour-dots" id="tourDots"></div><div class="btnrow"><button class="btn soft" data-action="tour-skip" id="tourSkip"></button><button class="btn" data-action="tour-next" id="tourNext"></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="more-cue" id="moreCue" data-action="more-cue" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span id="moreCueT"></span></button>
 
@@ -1726,23 +1734,51 @@ function tourEl(){const x=tourL[tourI];return x?document.querySelector(x.sel)||(
 /* spec 6l A (F2) · el recorrido no se rompe: la tarjeta va pegada a lo iluminado (debajo si cabe; si no, encima; si no cabe de ninguna forma,
    lo iluminado sube al tope y la tarjeta va debajo, sobre las pestañas). Una capa con recorte bloquea los toques fuera de lo iluminado, «Saltar» y «Siguiente»;
    tocar la capa mueve la tarjeta para que se vea que el teléfono no se pegó. */
-function tourGeo(){const tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,hd=document.querySelector('header');return{tbh,top0:Math.max(0,hd?hd.getBoundingClientRect().bottom:0)+8,bot0:innerHeight-tbh-10};}
-function tourBlock(y0,y1,x0,x1){const B=[0,1,2,3].map(i=>$('tourB'+i));if(y0==null){B.forEach(b=>{if(b)b.hidden=true;});return;}const W=innerWidth,H=innerHeight,R=[[0,0,W,y0],[0,y1,W,H-y1],[0,y0,x0,y1-y0],[x1,y0,W-x1,y1-y0]];
-  B.forEach((b,i)=>{if(!b)return;const [l,tp,w,h]=R[i];Object.assign(b.style,{left:l+'px',top:tp+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'});b.hidden=!(w>0&&h>0);});}
-function tourPlace(){if(tourI<0)return;const el=tourEl(),h=$('tourHole'),c=$('tour');if(!el){h.hidden=true;tourBlock(0,0,0,0);return;}
-  const r=el.getBoundingClientRect(),P=6,G=10,ch=c.offsetHeight,{tbh,top0,bot0}=tourGeo(),inTabs=!!el.closest('.tabs');
-  let ct=inTabs?r.top-P-G-ch:r.bottom+P+G+ch<=bot0?r.bottom+P+G:r.top-P-G-ch>=top0?r.top-P-G-ch:bot0-ch;
-  ct=Math.max(Math.min(top0,bot0-ch),Math.min(ct,bot0-ch));c.style.top=ct+'px';c.style.bottom='auto';
-  let y0=Math.max(r.top-P,0),y1=Math.min(r.bottom+P,innerHeight-(inTabs?0:tbh));if(ct+ch/2>r.top)y1=Math.min(y1,ct-G/2);else y0=Math.max(y0,ct+ch+G/2);
-  const x0=Math.max(0,r.left-P),x1=Math.min(innerWidth,r.right+P),open=y1-y0>=8;
-  Object.assign(h.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:Math.max(0,y1-y0)+'px'});h.hidden=!open;if(open)tourBlock(y0,y1,x0,x1);else tourBlock(0,0,0,0);}
-/* antes de cada paso: si lo iluminado no se ve con su tarjeta, sube al tope (con espacio abajo si la página no da para subirlo) */
-function tourFit(el){const v=$('view');v.style.paddingTop='';v.style.paddingBottom='';if(el.closest('.tabs'))return;
-  const ch=$('tour').offsetHeight,G=16,{top0,bot0}=tourGeo(),r=el.getBoundingClientRect();
-  if(r.top>=top0&&r.bottom<=bot0&&(r.bottom+G+ch<=bot0||r.top-G-ch>=top0))return;
+/* sy: la posición de la página para la que se decide (la de ahora, o a la que va el paso) */
+function tourGeo(sy){const tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,hd=document.querySelector('header'),d=sy==null?0:scrollY-sy;return{tbh,top0:Math.max(0,hd?hd.getBoundingClientRect().bottom+d:0)+8,bot0:innerHeight-tbh-10};}
+/* spec 6l G · quieto y pegado. Antes el marco y la tarjeta eran fijos en la pantalla y se recolocaban con cada aviso de desplazamiento: en el iPhone ese aviso llega tarde
+   (el contenido ya se movió) y el marco además tenía una transición de 0,3 s, así que se quedaba atrás y saltaba. Ahora todo va en la página, se coloca una vez por paso
+   (y otra vez solo si cambia el tamaño de la pantalla o de lo que se ve; nunca por desplazamiento) y, con un paso abierto, un dedo no baja la página (tourLock). */
+const TP=9,TG=10,TR=21; /* TP: de lo iluminado al borde de la caja; TG: de la caja a la tarjeta; TR: radio de afuera de la esquina (la raya de 3 px va por dentro) */
+function tourPut(e,b){e.style.width=b.w+'px';e.style.height=b.h+'px';e.style.transform=`translate(${b.x}px,${b.y}px)`;e._b=b;}
+/* la caja (x0,y0)–(x1,y1) en coordenadas de la capa, que mide W × H: paños oscuros afuera, esquinas y rayas adentro */
+function tourFrame(x0,y0,x1,y1,W,H){const L=$('tourLayer'),B=[0,1,2,3].map(i=>$('tourB'+i)),C=L.querySelectorAll('.tour-c'),E=L.querySelectorAll('.tour-e'),w=x1-x0,h=y1-y0;
+  tourPut(B[0],{x:0,y:y0-H,w:W,h:H});tourPut(B[1],{x:0,y:y1,w:W,h:H});tourPut(B[2],{x:x0-W,y:y0,w:W,h});tourPut(B[3],{x:x1,y:y0,w:W,h});
+  tourPut(C[0],{x:x0,y:y0,w:TR,h:TR});tourPut(C[1],{x:x1-TR,y:y0,w:TR,h:TR});tourPut(C[2],{x:x0,y:y1-TR,w:TR,h:TR});tourPut(C[3],{x:x1-TR,y:y1-TR,w:TR,h:TR});
+  tourPut(E[0],{x:x0+TR,y:y0,w:w-2*TR,h:3});tourPut(E[1],{x:x0+TR,y:y1-3,w:w-2*TR,h:3});tourPut(E[2],{x:x0,y:y0+TR,w:3,h:h-2*TR});tourPut(E[3],{x:x1-3,y:y0+TR,w:3,h:h-2*TR});
+  tourPut($('tourHole'),{x:x0,y:y0,w,h});}
+/* coloca la capa, el marco y la tarjeta del paso. La tarjeta: debajo si cabe; si no, encima; si lo iluminado es muy alto, fija abajo sobre las pestañas,
+   lo iluminado arriba y el marco sigue debajo de ella (#tourB4 oscurece de la tarjeta para abajo). Con lo iluminado en las pestañas, todo fijo */
+function tourLay(sy){if(tourI<0)return;const el=tourEl(),L=$('tourLayer'),h=$('tourHole'),c=$('tour'),s4=$('tourB4');
+  if(!el){L.hidden=true;h.hidden=true;s4.hidden=true;return;}
+  if(sy==null)sy=scrollY;const fx=!!el.closest('.tabs'),{top0,bot0}=tourGeo(sy),de=document.documentElement,ch=c.offsetHeight,r=el.getBoundingClientRect(),oy=fx?0:scrollY,ox=fx?0:scrollX;
+  L.hidden=false;h.hidden=false;L.classList.toggle('fx',fx);if(!fx){L.style.height='0px';c.style.top='0px';} /* para medir la página sin la capa ni la tarjeta */
+  const W=de.clientWidth,H=fx?de.clientHeight:Math.max(de.scrollHeight,Math.ceil(scrollY+innerHeight));L.style.width=W+'px';L.style.height=H+'px';
+  let x0=Math.round(r.left-TP+ox),x1=Math.round(r.right+TP+ox),y0=Math.round(r.top-TP+oy),y1=Math.round(r.bottom+TP+oy);
+  if(x1-x0<2*TR+8){const m=Math.ceil((2*TR+8-(x1-x0))/2);x0-=m;x1+=m;}if(y1-y0<2*TR+8){const m=Math.ceil((2*TR+8-(y1-y0))/2);y0-=m;y1+=m;}
+  x0=Math.max(0,x0);x1=Math.min(W,x1);if(fx){y0=Math.max(0,y0);y1=Math.min(H,y1);} /* la pestaña llega al borde de abajo: la raya se queda en la pantalla */tourFrame(x0,y0,x1,y1,W,H);
+  const v0=fx?y0:y0-sy,v1=fx?y1:y1-sy;let side,ct;
+  if(fx){side='tab';ct=v0-TG-ch;}else if(v1+TG+ch<=bot0){side='below';ct=y1+TG;}else if(v0-TG-ch>=top0){side='above';ct=y0-TG-ch;}else{side='tall';ct=bot0-ch;}
+  const cf=side==='tab'||side==='tall';c.classList.toggle('fx',cf);c.style.top=ct+'px';c.style.bottom='auto';c.dataset.side=side;
+  s4.hidden=side!=='tall';if(side==='tall')Object.assign(s4.style,{top:(ct+22)+'px',left:x0+'px',width:(x1-x0)+'px'});}
+/* antes de cada paso: si lo iluminado no se ve con su tarjeta, sube al tope (con espacio abajo si la página no da para subirlo). Devuelve a dónde va la página;
+   el espacio de abajo solo crece mientras dura el recorrido (quitarlo entre pasos podía bajar la página de golpe) */
+function tourFit(el){const v=$('view');if(el.closest('.tabs'))return scrollY;
+  const ch=$('tour').offsetHeight,{top0,bot0}=tourGeo(),r=el.getBoundingClientRect();
+  if(r.top>=top0&&r.bottom<=bot0&&(r.bottom+TP+TG+ch<=bot0||r.top-TP-TG-ch>=top0))return scrollY;
   const want=Math.round(window.scrollY+r.top-14),max=document.documentElement.scrollHeight-innerHeight;
   if(want>max)v.style.paddingBottom=(parseFloat(getComputedStyle(v).paddingBottom)+want-max)+'px';
-  window.scrollTo({top:Math.max(0,want),behavior:'instant'});}
+  return Math.max(0,want);}
+/* lo iluminado se acomoda (sube si hace falta) y se coloca todo; también cuando lo que se ve cambia de tamaño (el tarrito llega después: crecía debajo de la tarjeta) */
+function tourGo(){const v=$('view');if(v.getAnimations)v.getAnimations().forEach(a=>{try{a.finish();}catch(e){}}); /* el fundido de la pestaña sube la página 8 px: se termina antes de medir, si no el marco quedaba 8 px corrido */const el=tourEl();if(el){const sy=tourFit(el);if(Math.abs(sy-scrollY)>=1)window.scrollTo({top:sy,behavior:'instant'});}tourLay();}
+/* spec 6l G · quieto: con un paso abierto, un dedo no baja la página (dos dedos sí: el zoom); la rueda y las teclas de desplazar tampoco. Lo que mueve el programa sí se mueve.
+   El primer intento de cada gesto sacude la tarjeta, como tocar fuera: el teléfono no se pegó. La hoja y la confirmación no se tocan (el recorrido ya se cerró al abrirlas) */
+let tourLk=false,tourT0=null,tourTN=false;
+function tourTS(e){const p=e.touches&&e.touches[0];tourT0=p?[p.clientX,p.clientY]:null;tourTN=false;}
+function tourTM(e){if(tourI<0||!e.touches||e.touches.length!==1)return;const g=e.target;if(g&&g.closest&&g.closest('#sheet,#confirm'))return;if(e.cancelable)e.preventDefault();const p=e.touches[0];if(!tourTN&&tourT0&&Math.abs(p.clientY-tourT0[1])+Math.abs(p.clientX-tourT0[0])>14){tourTN=true;tourNudge();}}
+function tourWh(e){if(tourI>=0&&!e.ctrlKey&&e.cancelable)e.preventDefault();}
+function tourKey(e){if(tourI<0)return;const g=e.target,k=e.key;if(g&&/^(INPUT|SELECT|TEXTAREA)$/.test(g.tagName))return;if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End)$/.test(k)||(k===' '&&(!g||g===document.body)))e.preventDefault();}
+function tourLock(on){on=!!on;if(on===tourLk)return;tourLk=on;const f=on?'addEventListener':'removeEventListener';window[f]('touchstart',tourTS,{passive:true});window[f]('touchmove',tourTM,{passive:false});window[f]('wheel',tourWh,{passive:false});window[f]('keydown',tourKey);}
 /* spec 6l A (F2) · «Más abajo»: solo arriba de la pantalla, si queda página por ver con algún botón fuera de la vista, y nunca encima de nada que se toque.
    Se va apenas bajás y vuelve si regresás arriba. Tocarla baja más o menos media pantalla. */
 var cueT=null;function cueSoon(ms){clearTimeout(cueT);cueT=setTimeout(()=>{cueCheck();cueT=setTimeout(cueCheck,900);},ms==null?150:ms);} /* se mira dos veces: los números que ruedan y el arte pueden mover la página */
@@ -1759,9 +1795,9 @@ function tourNudge(){const c=$('tour');if(!c||c.hidden)return;c.classList.remove
 function tourStep(d){tourI+=d;if(tourI>=tourL.length){endTour(true);return;}const x=tourL[tourI],el=tourEl();if(!el){tourStep(d>0?1:-1);return;}
   $('tourArt').innerHTML='';$('tourN').textContent=t('tour_count',{n:tourI+1,total:tourL.length});$('tourT').textContent=t(x.t);$('tourB').textContent=t(x.b);$('tourDots').innerHTML=tourL.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');
   $('tourSkip').textContent=t('tour_skip');$('tourNext').textContent=tourI===tourL.length-1?t('tour_done'):t('tour_next');$('tour').hidden=false;document.body.classList.add('touring');
-  tourFit(el);S.tourStep={t:tipKey(tourTab),i:tourI};save(true);cueSoon(30);
-  tourPlace();setTimeout(tourPlace,120);setTimeout(tourPlace,420);setTimeout(()=>{const n=$('tourNext');if(n&&tourI>=0)n.focus({preventScroll:true});},60);navSync();}
-function endTour(done){const was=tourTab,k=tipKey(was),i=tourI,lit=!done&&!!tourLit&&tourLit.tb===was&&tourLit.i===i&&i>=0;tourLit=null;if(lit&&i+1>=tourL.length)done=true;$('tour').hidden=true;$('tourHole').hidden=true;tourBlock(null);$('view').style.paddingTop='';$('view').style.paddingBottom='';tourI=-1;tourL=[];document.body.classList.remove('touring');
+  S.tourStep={t:tipKey(tourTab),i:tourI};save(true);cueSoon(30);
+  tourGo();tourLock(true);setTimeout(()=>{const n=$('tourNext');if(n&&tourI>=0)n.focus({preventScroll:true});},60);navSync();}
+function endTour(done){const was=tourTab,k=tipKey(was),i=tourI,lit=!done&&!!tourLit&&tourLit.tb===was&&tourLit.i===i&&i>=0;tourLit=null;if(lit&&i+1>=tourL.length)done=true;$('tour').hidden=true;$('tour').classList.remove('fx');$('tourLayer').hidden=true;$('tourHole').hidden=true;$('tourB4').hidden=true;tourLock(false);$('view').style.paddingTop='';$('view').style.paddingBottom='';tourI=-1;tourL=[];document.body.classList.remove('touring');
   /* terminar o saltar el de Hoy deja pendientes los consejos de las otras pestañas; cada pestaña los muestra una sola vez.
      spec 6l A (F2) · solo «Saltar» y «Listo» (o tocar la pestaña que pide el último paso) lo dan por visto. Si se cerró de otra forma (atrás, una hoja, Armá tu plan),
      se guarda el paso (S.tourStep, solo en este teléfono) y vuelve la próxima vez que se abra la app, ahí mismo; mientras tanto no insiste. */
@@ -1772,7 +1808,8 @@ function endTour(done){const was=tourTab,k=tipKey(was),i=tourI,lit=!done&&!!tour
 /* consejos de la primera vez en cada pestaña (solo después del recorrido de Hoy) */
 const tipKey=x=>x==='savings'?'money':x; /* v7.34 · Tu plata tiene consejos nuevos: quien vio los de Ahorro también los ve */
 function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||tourHold[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab;tipWait=setTimeout(()=>{tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)])startTour(tb);},700);}
-addEventListener('scroll',()=>{if(tourI>=0)tourPlace();},{passive:true});addEventListener('resize',()=>{if(tourI>=0)tourPlace();});
+/* spec 6l G · ya no se escucha el desplazamiento: la capa va en la página. Se vuelve a colocar si cambia la pantalla o el tamaño de lo que se ve (números, arte, letra) */
+addEventListener('resize',()=>{if(tourI>=0)tourGo();});try{const ro=new ResizeObserver(()=>{if(tourI>=0)tourGo();});ro.observe(document.getElementById('view'));ro.observe(document.getElementById('tour'));}catch(e){}
 /* ---------- sheets ---------- */
 /* v7.52 · dónde abre una hoja (Progreso B trae las primeras hojas largas: el álbum y «Ver los 18 pagos»). #sheet es lo que se desplaza y su scrollTop sobrevivía al cambio de contenido:
    una hoja abría donde había quedado la anterior (Ajustes abajo → el álbum sin su título). Ahora una hoja distinta abre arriba; la misma hoja que se vuelve a dibujar
