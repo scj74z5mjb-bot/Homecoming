@@ -71,6 +71,15 @@ async def main():
     R['skip_reveal_default']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Tu saldo es información')")
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
     R['skip_no_name']=not await pg.evaluate("S.name") and (await pg.evaluate(h1))=='Hola'
+    # v7.52 · el nombre al llegar a Hoy (spec 6l A, F2 · D2): sin nombre, Hoy trae la tarjeta chica una sola vez; «Ahora no» la quita y no vuelve ni al recargar; escribir el nombre saluda sin inyectar HTML
+    R['hoy_name_card']=await pg.evaluate("!!document.getElementById('nameCard')&&document.querySelector('#nameCard strong').textContent==='¿Cómo te gustaría que te llame?'&&!!document.querySelector('#nameCard [data-action=name-later]')")
+    await pg.fill('#hName','<i>Ana</i>'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
+    R['hoy_name_card_saves']=await pg.evaluate("S.name")=='<i>Ana</i>' and (await pg.evaluate(h1))=='Hola, <i>Ana</i>' and await pg.evaluate("!document.querySelector('#view > h1 i')&&!document.getElementById('nameCard')&&S.nameAsked===true")
+    await pg.evaluate("S.name='';S.nameAsked=false;save();render()"); await pg.wait_for_timeout(200)
+    await pg.click('#nameCard [data-action=name-later]'); await pg.wait_for_timeout(400)
+    R['hoy_name_later_hides']=await pg.evaluate("!document.getElementById('nameCard')&&S.nameAsked===true&&!S.name") and (await pg.evaluate(h1))=='Hola'
+    await pg.reload(); await pg.wait_for_timeout(500)
+    R['hoy_name_later_sticks']=await pg.evaluate("!document.getElementById('nameCard')&&tab==='today'")
     R['demo_no_name']=await pg.evaluate("!sample().name")
     R['errors_2']=errs; await ctx.close()
 
