@@ -396,6 +396,19 @@ async def main():
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];S.debts[1].balance=100000;save();tab='debts';render();wizOpen();wiz.budget=520000;wiz.method='avalanche';wiz.step=5;render()"); await pg.wait_for_timeout(250)
     R['rev2_wiz_su_pago_nontarget']=await pg.evaluate("document.getElementById('view').textContent.includes('los ₡101,500 que le pagabas')")
     R['errors_rev4']=errs; await ctx.close()
+    # spec 6l A (F3 · D1): con una sola deuda, Tu plan y el paso 5 dicen su palabra («Tu mínimo» o «Tu cuota»); «Tus pagos» solo con varias; las tres filas siguen sumando
+    ctx,pg,errs=await nueva()
+    for tipo,pal,cuenta in (('card','Tu mínimo','más que tu mínimo'),('loan','Tu cuota','más que tu cuota'),('varias','Tus pagos','más que tus pagos')):
+      await estado(pg,"if('%s'!=='varias'){const d=S.debts.find(x=>debtType(x)==='%s');S.debts=[d];}S.budget=Math.round(mins()+30000)"%(tipo,tipo),'debts')
+      filas=await pg.evaluate("[...document.querySelectorAll('#planSum .brk-row')].map(r=>[r.querySelector('span').textContent,+r.querySelector('strong').textContent.replace(/[^\\d]/g,'')])")
+      cuerpo=await pg.evaluate("document.querySelector('#planCard p.body').textContent")
+      R[f'one_word_plan_{tipo}']=len(filas)==3 and filas[0][0]==pal and cuerpo.find(cuenta)>0 and filas[0][1]+filas[1][1]==filas[2][1]==await pg.evaluate("Math.round(S.budget)")
+      await pg.evaluate("S.budget=Math.round(mins()-10000);save();render()"); await pg.wait_for_timeout(150)
+      R[f'one_word_short_{tipo}']=(pal.split()[-1] in await pg.evaluate("document.querySelector('#planCard p.body').textContent"))
+      await pg.evaluate("S.budget=Math.round(mins()+30000);save();render();wizOpen();wiz.step=5;render()"); await pg.wait_for_timeout(250)
+      R[f'one_word_paso5_{tipo}']=await pg.evaluate("(()=>{const r=document.querySelector('#wSum .brk-row span');return !!r&&r.textContent})()")==pal
+      await pg.evaluate("wiz=null;document.body.classList.remove('onb-mode')")
+    R['errors_one_word']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
   malos=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]
