@@ -1421,6 +1421,7 @@ function vSavings(){
 }
 
 function vProgress(){
+  /* v7.51 · R2-09 · el historial decía «2026-09-15»; ahora la fecha va con fmtLong, como en la hoja de la deuda. */
   const J=jarState(),h=J.h,PH=payHours(),paid=principalPaid(),start=startingDebt(),pct=start>0?paid/start*100:0,next=J.next,glow=next?Math.min(1,.15+h/next):1;
   const prev=J.prev,need=J.need,have=J.have,fill=J.fill;
   return `<h1>${t('tab_progress')}</h1><p class="lead">${t('prog_lead')}</p><button class="how" data-action="tour" data-tt="progress">${t('ct_help')}</button>
@@ -1428,7 +1429,7 @@ function vProgress(){
     ${next?`<p class="body" style="margin-top:10px"><strong>${t('jar_l',{name:t('ms_'+next)})}</strong><br>${t('jar_sub',{have:hrs(have),need:hrs(need)})}</p>`:''}</section>
   <section class="card"><span class="card-art">${art('lamp')}</span><div class="eyebrow">${t('eb_way')}</div><div class="bar"><i data-w="${pct.toFixed(1)}%" style="width:0"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="runway" style="margin-top:12px"><span>${t('active_weeks')}</span><strong>${activeWeeks()}</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${S.payments.length}</strong></div><p class="hint">${t('prog_sub')}</p></section>
   ${achievementsHTML()}
-  <section class="card"><h2>${t('history')}</h2>${S.payments.length?`<button class="btn soft small" style="margin-bottom:12px" data-action="undo-pay">${t('undo_pay')}</button>`:''}${S.payments.length?S.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const d=S.debts.find(x=>x.id===p.debt);const pr=principalOf(p);return `<button class="row-btn" data-action="dhist" data-id="${esc(p.debt)}" data-p="${esc(p.id)}"><div class="name">${esc(d?d.name:(p.name||t('dh_gone_name')))}<small>${esc(p.date)}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div><span class="chev">›</span></button>`;}).join(''):`<p class="body">${t('history_empty')}</p>`}</section>`;
+  <section class="card"><h2>${t('history')}</h2>${S.payments.length?`<button class="btn soft small" style="margin-bottom:12px" data-action="undo-pay">${t('undo_pay')}</button>`:''}${S.payments.length?S.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const d=S.debts.find(x=>x.id===p.debt);const pr=principalOf(p);return `<button class="row-btn" data-action="dhist" data-id="${esc(p.debt)}" data-p="${esc(p.id)}"><div class="name">${esc(d?d.name:(p.name||t('dh_gone_name')))}<small>${fmtLong(p.date)}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div><span class="chev">›</span></button>`;}).join(''):`<p class="body">${t('history_empty')}</p>`}</section>`;
 }
 
 
