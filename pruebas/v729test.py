@@ -151,7 +151,7 @@ async def main():
     await pg.evaluate("document.querySelector('.tabs [data-tab=savings]').click()"); await w(pg,1400)
     R['savings_tips_auto']=await pg.evaluate("tourI===0&&tourTab==='savings'&&tourL.length===2")
     await pg.go_back(); await w(pg,500)
-    R['back_ends_tips']=await pg.evaluate("tourI<0&&S.tips.money===true")  # v7.34 · Tu plata guarda sus consejos con la clave money
+    R['back_ends_tips']=await pg.evaluate("tourI<0&&!S.tips.money&&!!S.tourStep&&S.tourStep.t==='money'&&S.tourStep.i===0")  # v7.34 · Tu plata guarda sus consejos con la clave money. spec 6l A (F2): atrás los cierra sin darlos por vistos; vuelven al abrir la app otra vez, en el mismo paso
     await pg.evaluate("tab='savings';render()"); await w(pg,1200)
     R['tips_once']=await pg.evaluate("tourI<0")
     await pg.click('#view .how'); await w(pg,600)

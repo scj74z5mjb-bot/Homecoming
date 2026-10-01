@@ -148,6 +148,9 @@ input::placeholder{color:var(--faint)}
 body.touring{overflow-anchor:none}
 .tour-hole{position:fixed;z-index:28;border-radius:18px;box-shadow:0 0 0 3px var(--cta),0 0 0 9999px rgba(12,15,24,.62);pointer-events:none;transition:left .3s,top .3s,width .3s,height .3s}
 .tour{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
+/* spec 6l A (F2) · la capa del recorrido bloquea los toques fuera de lo iluminado; «Saltar» y «Siguiente» lado a lado también a 320 */
+.tour-block{position:fixed;z-index:28;background:transparent;-webkit-tap-highlight-color:transparent}.tour .btnrow .btn{min-width:0}
+@keyframes tourNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.tour.nudge{animation:tourNudge .32s ease}
 .chev-in{color:var(--muted);font-weight:400}
 .dv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}.tour-n{font-size:.75rem;color:var(--muted);font-weight:650;letter-spacing:.07em}.tour h3{font:700 1.3rem/1.25 var(--serif);letter-spacing:-.02em;margin:4px 0 8px}.tour p{color:var(--muted);font-size:.9375rem;margin:0}.tour-dots{display:flex;gap:6px;margin-top:14px}.tour-dots i{width:8px;height:8px;border-radius:4px;background:var(--hair)}.tour-dots i.on{width:24px;background:var(--cta)}.tour-hi{outline:3px solid var(--cta);outline-offset:4px;border-radius:22px}
 .touring .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
@@ -364,7 +367,7 @@ button.ach-slot{padding:0;margin:0;cursor:zoom-in;-webkit-tap-highlight-color:tr
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sheet-handle"></div><div id="sheetBody"></div></div>
 <div class="confirm" id="confirm" role="alertdialog" aria-modal="true"><div class="sheet-handle"></div><p id="confirmText"></p><div class="btnrow"><button class="btn soft" data-action="confirm-no" id="confirmNo"></button><button class="btn" data-action="confirm-yes" id="confirmYes"></button></div></div>
 <input type="file" id="restoreFile" accept="application/json,.json" hidden>
-<div class="tour-hole" id="tourHole" hidden></div><div class="tour" id="tour" role="dialog" aria-live="polite" hidden><span id="tourArt" class="tour-art"></span><div class="tour-n" id="tourN"></div><h3 id="tourT"></h3><p id="tourB"></p><div class="tour-dots" id="tourDots"></div><div class="btnrow"><button class="btn soft" data-action="tour-skip" id="tourSkip"></button><button class="btn" data-action="tour-next" id="tourNext"></button></div></div>
+<div class="tour-hole" id="tourHole" hidden></div><div class="tour-block" id="tourB0" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB1" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB2" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB3" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour" id="tour" role="dialog" aria-live="polite" hidden><span id="tourArt" class="tour-art"></span><div class="tour-n" id="tourN"></div><h3 id="tourT"></h3><p id="tourB"></p><div class="tour-dots" id="tourDots"></div><div class="btnrow"><button class="btn soft" data-action="tour-skip" id="tourSkip"></button><button class="btn" data-action="tour-next" id="tourNext"></button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1602,30 +1605,50 @@ const TIPS={
   debts:()=>S.debts.filter(d=>d.balance>.005).length>1?[{sel:'#planCard .big',alt:'#planCard',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#planOrder',t:'ct_debts2_t',b:'ct_debts2_b'}]:[{sel:'#planCard .big',alt:'#planCard',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#view [data-action=whatif]',t:'ct_debts2one_t',b:'ct_debts2one_b'}],
   savings:()=>[{sel:'#moneyCard .big',alt:'#moneyCard',t:'ct_mn1_t',b:S.essentials>0?'ct_mn1_b':'ct_mn1n_b'},{sel:'#payOrder .row-btn',alt:'#payOrder',t:'ct_mn2_t',b:'ct_mn2_b'}], /* v7.34 · Tu plata (6e9 B) */
   progress:()=>[{sel:'#jarHero .jar-r',alt:'#jarHero',t:'ct_prog1_t',b:'ct_prog1_b'},document.querySelector('#view [data-action=undo-pay]')?{sel:'#view [data-action=undo-pay]',t:'ct_prog2_t',b:'ct_prog2_b'}:{sel:'#view .ach',t:'ct_prog2b_t',b:'ct_prog2b_b'}]};
-let tourI=-1,tourL=[],tourTab='today',tipWait=null;
+let tourI=-1,tourL=[],tourTab='today',tipWait=null,tourHold={};
 /* v7.29 · pila de hojas (6e8 A): una hoja abierta desde otra vuelve a ella al guardar o cerrar */
 let SH=[],SHCUR=null,SHPOP=false;
-function startTour(tb){if(onb()||wiz)return;tourTab=TIPS[tb]?tb:'today';tab=tourTab;render();window.scrollTo({top:0,behavior:'instant'});
+function startTour(tb,from){if(onb()||wiz)return;tourTab=TIPS[tb]?tb:'today';tab=tourTab;render();window.scrollTo({top:0,behavior:'instant'});
   {const e=$('toast');if(e&&e.classList.contains('on')){toastLater.push(e.textContent);e.classList.remove('on');}}
-  tourL=TIPS[tourTab]().map(x=>({...x,el:document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null)})).filter(x=>x.el);if(!tourL.length)return;tourI=-1;tourStep(1);}
+  tourL=TIPS[tourTab]().map(x=>({...x,el:document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null)})).filter(x=>x.el);if(!tourL.length)return;
+  /* spec 6l A (F2) · si se cerró a medias, vuelve en el paso donde quedó; «¿Cómo funciona esta pantalla?» y «Ver el recorrido otra vez» empiezan desde el primero */
+  const k=tipKey(tourTab),q=S.tourStep,at=from!=null?from:(q&&q.t===k?Number(q.i)||0:0);delete tourHold[k];tourI=Math.max(0,Math.min(tourL.length-1,Math.floor(at)))-1;tourStep(1);}
 function tourEl(){const x=tourL[tourI];return x?document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null):null;}
-function tourPlace(){if(tourI<0)return;const el=tourEl(),h=$('tourHole'),c=$('tour');if(!el){h.hidden=true;return;}const r=el.getBoundingClientRect(),pad=6,tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,ch=c.offsetHeight;
-  /* v7.29 · la tarjeta va arriba y lo iluminado queda debajo; si no se puede bajar más, la tarjeta va abajo, sobre las pestañas; la ventana nunca queda debajo de la tarjeta (6e8 E) */
-  const hd=document.querySelector('header'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,top0=hb+8; /* el encabezado (tema, logo) sigue a mano */
-  const up=r.top-pad>=top0+ch+10;c.style.top=up?top0+'px':'auto';c.style.bottom=up?'auto':(tbh+12)+'px';
-  const y0=Math.max(r.top-pad,up?top0+ch+10:hb),y1=Math.min(r.bottom+pad,up?innerHeight-(el.closest('.tabs')?0:tbh):innerHeight-tbh-ch-18);
-  Object.assign(h.style,{left:(r.left-pad)+'px',top:y0+'px',width:(r.width+pad*2)+'px',height:Math.max(0,y1-y0)+'px'});h.hidden=y1<=y0;}
-function tourStep(d){tourI+=d;if(tourI>=tourL.length){endTour();return;}const x=tourL[tourI],el=tourEl();if(!el){tourStep(d>0?1:-1);return;}
+/* spec 6l A (F2) · el recorrido no se rompe: la tarjeta va pegada a lo iluminado (debajo si cabe; si no, encima; si no cabe de ninguna forma,
+   lo iluminado sube al tope y la tarjeta va debajo, sobre las pestañas). Una capa con recorte bloquea los toques fuera de lo iluminado, «Saltar» y «Siguiente»;
+   tocar la capa mueve la tarjeta para que se vea que el teléfono no se pegó. */
+function tourGeo(){const tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,hd=document.querySelector('header');return{tbh,top0:Math.max(0,hd?hd.getBoundingClientRect().bottom:0)+8,bot0:innerHeight-tbh-10};}
+function tourBlock(y0,y1,x0,x1){const B=[0,1,2,3].map(i=>$('tourB'+i));if(y0==null){B.forEach(b=>{if(b)b.hidden=true;});return;}const W=innerWidth,H=innerHeight,R=[[0,0,W,y0],[0,y1,W,H-y1],[0,y0,x0,y1-y0],[x1,y0,W-x1,y1-y0]];
+  B.forEach((b,i)=>{if(!b)return;const [l,tp,w,h]=R[i];Object.assign(b.style,{left:l+'px',top:tp+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'});b.hidden=!(w>0&&h>0);});}
+function tourPlace(){if(tourI<0)return;const el=tourEl(),h=$('tourHole'),c=$('tour');if(!el){h.hidden=true;tourBlock(0,0,0,0);return;}
+  const r=el.getBoundingClientRect(),P=6,G=10,ch=c.offsetHeight,{tbh,top0,bot0}=tourGeo(),inTabs=!!el.closest('.tabs');
+  let ct=inTabs?r.top-P-G-ch:r.bottom+P+G+ch<=bot0?r.bottom+P+G:r.top-P-G-ch>=top0?r.top-P-G-ch:bot0-ch;
+  ct=Math.max(Math.min(top0,bot0-ch),Math.min(ct,bot0-ch));c.style.top=ct+'px';c.style.bottom='auto';
+  let y0=Math.max(r.top-P,0),y1=Math.min(r.bottom+P,innerHeight-(inTabs?0:tbh));if(ct+ch/2>r.top)y1=Math.min(y1,ct-G/2);else y0=Math.max(y0,ct+ch+G/2);
+  const x0=Math.max(0,r.left-P),x1=Math.min(innerWidth,r.right+P),open=y1-y0>=8;
+  Object.assign(h.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:Math.max(0,y1-y0)+'px'});h.hidden=!open;if(open)tourBlock(y0,y1,x0,x1);else tourBlock(0,0,0,0);}
+/* antes de cada paso: si lo iluminado no se ve con su tarjeta, sube al tope (con espacio abajo si la página no da para subirlo) */
+function tourFit(el){const v=$('view');v.style.paddingTop='';v.style.paddingBottom='';if(el.closest('.tabs'))return;
+  const ch=$('tour').offsetHeight,G=16,{top0,bot0}=tourGeo(),r=el.getBoundingClientRect();
+  if(r.top>=top0&&r.bottom<=bot0&&(r.bottom+G+ch<=bot0||r.top-G-ch>=top0))return;
+  const want=Math.round(window.scrollY+r.top-14),max=document.documentElement.scrollHeight-innerHeight;
+  if(want>max)v.style.paddingBottom=(parseFloat(getComputedStyle(v).paddingBottom)+want-max)+'px';
+  window.scrollTo({top:Math.max(0,want),behavior:'instant'});}
+function tourNudge(){const c=$('tour');if(!c||c.hidden)return;c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');const n=$('tourNext');if(n)n.focus({preventScroll:true});}
+function tourStep(d){tourI+=d;if(tourI>=tourL.length){endTour(true);return;}const x=tourL[tourI],el=tourEl();if(!el){tourStep(d>0?1:-1);return;}
   $('tourArt').innerHTML='';$('tourN').textContent=t('tour_count',{n:tourI+1,total:tourL.length});$('tourT').textContent=t(x.t);$('tourB').textContent=t(x.b);$('tourDots').innerHTML=tourL.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');
   $('tourSkip').textContent=t('tour_skip');$('tourNext').textContent=tourI===tourL.length-1?t('tour_done'):t('tour_next');$('tour').hidden=false;document.body.classList.add('touring');
-  if(!el.closest('.tabs')){const ch=$('tour').offsetHeight,v=$('view'),hd=document.querySelector('header'),hb=hd?hd.offsetHeight:0;v.style.paddingTop='';const need=hb+ch+30-(el.getBoundingClientRect().top+window.scrollY);if(need>0)v.style.paddingTop=(parseFloat(getComputedStyle(v).paddingTop)+need)+'px';window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-(hb+ch+30),behavior:'instant'});}
+  tourFit(el);S.tourStep={t:tipKey(tourTab),i:tourI};save(true);
   tourPlace();setTimeout(tourPlace,120);setTimeout(tourPlace,420);setTimeout(()=>{const n=$('tourNext');if(n&&tourI>=0)n.focus({preventScroll:true});},60);navSync();}
-function endTour(){$('tour').hidden=true;$('tourHole').hidden=true;$('view').style.paddingTop='';const was=tourTab;tourI=-1;tourL=[];document.body.classList.remove('touring');
-  /* terminar o saltar el de Hoy deja pendientes los consejos de las otras pestañas; cada pestaña los muestra una sola vez */
-  if(was==='today'){S.toured=true;S.tips={};}else{S.tips=S.tips||{};S.tips[tipKey(was)]=true;}save();navSync();const L=toastLater;toastLater=[];L.forEach((m,i)=>setTimeout(()=>toast(m),300+i*2800));}
+function endTour(done){const was=tourTab,k=tipKey(was),i=tourI;$('tour').hidden=true;$('tourHole').hidden=true;tourBlock(null);$('view').style.paddingTop='';$('view').style.paddingBottom='';tourI=-1;tourL=[];document.body.classList.remove('touring');
+  /* terminar o saltar el de Hoy deja pendientes los consejos de las otras pestañas; cada pestaña los muestra una sola vez.
+     spec 6l A (F2) · solo «Saltar» y «Listo» (o tocar la pestaña que pide el último paso) lo dan por visto. Si se cerró de otra forma (atrás, una hoja, Armá tu plan),
+     se guarda el paso (S.tourStep, solo en este teléfono) y vuelve la próxima vez que se abra la app, ahí mismo; mientras tanto no insiste. */
+  if(done){if(was==='today'){S.toured=true;S.tips={};}else{S.tips=S.tips||{};S.tips[k]=true;}delete S.tourStep;}else if(i>=0){S.tourStep={t:k,i};tourHold[k]=true;}
+  save();navSync();if(done)window.scrollTo({top:0,behavior:'instant'});const L=toastLater;toastLater=[];L.forEach((m,i)=>setTimeout(()=>toast(m),300+i*2800));}
 /* consejos de la primera vez en cada pestaña (solo después del recorrido de Hoy) */
 const tipKey=x=>x==='savings'?'money':x; /* v7.34 · Tu plata tiene consejos nuevos: quien vio los de Ahorro también los ve */
-function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab;tipWait=setTimeout(()=>{tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)])startTour(tb);},700);}
+function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||tourHold[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab;tipWait=setTimeout(()=>{tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)])startTour(tb);},700);}
 addEventListener('scroll',()=>{if(tourI>=0)tourPlace();},{passive:true});addEventListener('resize',()=>{if(tourI>=0)tourPlace();});
 /* ---------- sheets ---------- */
 function openSheet(html,re,fo){if(tourI>=0)endTour();if(!SHPOP&&sheetOpen()&&SHCUR&&!(re&&re.k===SHCUR.k))SH.push(SHCUR);SHCUR=re||null;$('sheetBody').innerHTML=html;if(!fo)$('sheet').scrollTop=0;$('shade').classList.add('open');$('sheet').classList.add('open');const f=fo?$('sheet').querySelector(fo):$('sheet').querySelector('input');if(f)setTimeout(()=>{f.focus();if(fo)f.scrollIntoView({block:'center'});},300);navSync();}
@@ -2206,7 +2229,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'ess':shEss();break;
     case 'ess-save':S.essentials=Math.max(0,num('eEss'));save();closeSheet();render(true);break;
     case 'home':if(onb()||wiz)break;if(tourI>=0)endTour();closeSheet();tab='today';render();break;
-    case 'tab':if(tourI>=0)endTour();if(sheetOpen())closeSheet(true);tab=b.dataset.tab;render();if(b.dataset.scroll){clearTimeout(tipWait);tipWait=null;const el=$(b.dataset.scroll);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60);}break;
+    case 'tab':if(tourI>=0){const el=tourEl();endTour(!!el&&el.contains(b)&&tourI===tourL.length-1);} /* spec 6l A (F2) · la pestaña que pide el último paso lo termina; las otras quedan bajo la capa */if(sheetOpen())closeSheet(true);tab=b.dataset.tab;render();if(b.dataset.scroll){clearTimeout(tipWait);tipWait=null;const el=$(b.dataset.scroll);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60);}break;
     case 'dismiss':S.dismissed=Object.assign({},S.dismissed,{[b.dataset.k]:true});save();transition(()=>render(true));break;
     case 'wiz-open':wizOpen();break;
     case 'reminders':downloadReminders();break;
@@ -2225,9 +2248,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'backup':downloadFile('homecoming-respaldo-'+localISO()+'.json',JSON.stringify(S,null,2),'application/json');break;
     case 'csv':downloadFile('homecoming-pagos.csv',csv(),'text/csv');break;
     case 'restore':$('restoreFile').click();break;
-    case 'tour':closeSheet(true);startTour(b.dataset.tt||'today');break;
+    case 'tour':closeSheet(true);startTour(b.dataset.tt||'today',0);break;
     case 'tour-next':tourStep(1);break;
-    case 'tour-skip':endTour();break;
+    case 'tour-skip':endTour(true);break;
+    case 'tour-nudge':tourNudge();break;
     case 'until':shUntil();break;
     case 'total':shTotal();break;
     case 'wiz-more-zero':{const i=$('wBudget');if(i){i.value='0';wizBudgetPreview();}break;}
@@ -2296,6 +2320,8 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{applyTh
 
 /* ---------- boot ---------- */
 load();try{const w=localStorage.getItem(KEY+'.wiz');if(w&&S.onboarded)wiz=JSON.parse(w);}catch(e){}applyTheme();i18nCheck();render();
+/* spec 6l A (F2) · el recorrido de Hoy que se cerró a medias vuelve al abrir la app, en el paso donde quedó */
+if(!onb()&&!wiz&&!S.toured&&S.tourStep&&S.tourStep.t==='today')setTimeout(()=>{if(tourI<0&&!onb()&&!wiz&&!sheetOpen()&&!askOpen())startTour('today');},350);
 /* v7.37 · pedirle al navegador que no borre los datos; respaldo al abrir, al volver a la app y al volver internet (6j) */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
 if(SY)syncNow();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow();});addEventListener('online',()=>{if(SY)syncNow();});
