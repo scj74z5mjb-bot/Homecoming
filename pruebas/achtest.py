@@ -121,6 +121,10 @@ async def main():
     # «137 of 173 h»: la «h» no queda sola en otra línea en la fila de tres (a 320 en inglés partía «137 of 173 / h»)
     R['prog_h_nbsp_ok']=await pg.evaluate("I18N.es.ach_prog_h.endsWith('}\u00a0h')&&I18N.en.ach_prog_h.endsWith('}\u00a0h')")
     R['jar_one_hour']=[uno,uno_en]; R['jar_one_hour_ok']='Falta 1 h.' in uno and '1 h to go.' in uno_en
+    # ronda 1 del adversario (menor 3) · el tarrito («Tu tarrito hacia {name}», ms_N) y su sticker (ach_hN) nombran igual el mismo logro, en español y en inglés
+    # (antes en inglés: «A work week» contra «A week of work», «A full workday» contra «A full day»); lista los que no calzan
+    R['jar_name_is_sticker_name']=await pg.evaluate("['es','en'].flatMap(l=>ACH.filter(a=>/^h\\d+$/.test(a.id)).filter(a=>I18N[l]['ms_'+a.id.slice(1)]!==I18N[l]['ach_'+a.id]).map(a=>l+':'+a.id))")
+    R['jar_name_is_sticker_name_ok']=R['jar_name_is_sticker_name']==[]
     # v7.52 · regla 6: una fecha rota o con HTML que ya esté adentro sale escapada en las filas de Progreso y en «Ver los N pagos» (dateWords → esc);
     # una fecha buena con basura atrás se lee solo por su parte buena
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.payments[0].date='<img src=x id=inyectado>';S.payments[1].date='2026-09-19<img src=x id=inyectado2>';save();tab='progress';render();shPays()"); await pg.wait_for_timeout(300)
