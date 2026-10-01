@@ -1316,8 +1316,10 @@ function debtType(d){return d.type||((d.ins>0||/pr[eé]stamo|carro|veh[ií]culo|
 /* spec 6l · compra a cuotas: las cuotas que faltan se derivan del saldo (§2: no se guarda un total) y el mes en que cae la última */
 const cuoLeft=d=>d.min>0?Math.max(0,Math.ceil(d.balance/d.min-1e-9)):0;
 function cuoEnd(due,left){const n=today();let m=n.getMonth()+(due>=n.getDate()?0:1)+Math.max(0,left-1);const y=n.getFullYear()+Math.floor(m/12);return{m:m%12,y};}
-/* las compras a cuotas que hacen su última cuota este mes (una cuota o menos de saldo, o ya en cero con un pago de este mes) */
-function cuoEnding(){const ym=localISO().slice(0,7);return S.debts.filter(d=>d.type==='cuotas'&&d.min>0&&(d.balance>.005?d.balance<=d.min+.005:monthRegular(d,ym).length>0));}
+/* las compras a cuotas que hacen su última cuota este mes: una cuota o menos de saldo al empezar el mes (el de hoy más lo que bajaron las cuotas anotadas este mes, como monthStart),
+   o ya en cero con un pago de este mes. Spec 6l (B2 de la verificación 7): con el saldo de hoy, anotar la cuota del penúltimo mes hacía decir «Este mes terminás una» un mes antes */
+function cuoEnding(){const ym=localISO().slice(0,7);return S.debts.filter(d=>{if(d.type!=='cuotas'||!(d.min>0))return false;const reg=monthRegular(d,ym);
+  return d.balance>.005?cents(d.balance+reg.reduce((t,p)=>t+principalOf(p),0))<=d.min+.005:reg.length>0;});}
 function monthInterest(){return S.debts.reduce((s,d)=>s+d.balance*(d.apr||0)/1200,0);}
 /* v7.25 · lo que cuesta un mes sin bajar nada: intereses + pólizas de las deudas con saldo */
 function monthCost(ds=S.debts){return ds.reduce((s,d)=>s+(d.balance>.005?d.balance*(d.apr||0)/1200+(d.ins||0):0),0);}
@@ -1866,7 +1868,7 @@ function daysIn(y,m){return new Date(y,m+1,0).getDate();}
 function remindersICS(){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length){toast(t('rem_none'));return '';}
   const now=new Date(),today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Homecoming//Recordatorios//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
   ds.forEach(d=>{const day=Math.min(31,Math.max(1,Math.round(d.due)||1));let y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,Math.min(day,daysIn(y,m)));
-    if(first<today0){m++;if(m>11){m=0;y++;}first=new Date(y,m,Math.min(day,daysIn(y,m)));}
+    if(first<today0||d.type==='cuotas'&&monthRegular(d).length>0){m++;if(m>11){m=0;y++;}first=new Date(y,m,Math.min(day,daysIn(y,m)));} /* spec 6l (B2) · si la cuota de este mes ya está anotada, una compra a cuotas empieza a avisar el mes que viene: si no, COUNT se comía la última */
     const ymd=first.getFullYear()+String(first.getMonth()+1).padStart(2,'0')+String(first.getDate()).padStart(2,'0');
     const rule=(day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1')+(d.type==='cuotas'&&cuoLeft(d)>0?';COUNT='+cuoLeft(d):''); /* spec 6l · una compra a cuotas avisa solo las cuotas que faltan */
     const title=t('rem_title',{name:d.name});
