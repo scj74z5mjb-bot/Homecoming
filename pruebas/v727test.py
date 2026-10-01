@@ -194,17 +194,57 @@ async def main():
     R['b3_tie_month1_says_saving']=b4['h1']=='Te sugiero empezar por Cuota del cel' and b4['why']=='Es la más pequeña y también la que cobra más intereses. Después de Cuota del cel, seguir por la más cara te ahorraría '+b4['diff']+' de intereses, menos de una semana de tu trabajo.' and b4['door'].startswith('Después de Cuota del cel, mejor seguir por Tarjeta 2') and b4['diff']=='₡194,914'
     # barrido con semilla fija (2–5 deudas, mínimos normales, de media cuota y de cuota final): sin fila-puerta solo si la diferencia es menor de una hora;
     # si los dos caminos empiezan por deudas distintas, hay «Mejor empezar por»; el monto dicho es el del motor; nunca «mejor seguir por» la misma deuda
-    sweep=await pg.evaluate("""(()=>{let z=20261001;const r=()=>((z=(z*1103515245+12345)%2147483648)/2147483648);const bad=[];let n=0,doors=0,same=0;
+    # verificación 4 (B4): si dice «Después de X», X está en cero con los dos órdenes en o antes del primer mes en que el primero de cada orden es distinto
+    # (se ve registrando rank mes a mes, aparte de opts.hits del motor; la última llamada de simulate ordena las deudas de antes para «first» y no es un mes)
+    sweep=await pg.evaluate("""(()=>{let z=20261001;const r=()=>((z=(z*1103515245+12345)%2147483648)/2147483648);const bad=[];let n=0,doors=0,same=0;const orig=rank,log=(ds,b,m)=>{const L=[];rank=function(x,mm){const q=orig(x,mm);L.push(q.length?x[q[0]].id:null);return q;};const R=simulate(ds,b,m);rank=orig;if(R.ok)L.pop();return {L,R};};
       for(let it=0;it<400;it++){const nd=2+Math.floor(r()*4),debts=[];for(let i=0;i<nd;i++){const bal=[3000,5000,20000,50000,80000,100000,200000,300000,500000,900000,1500000][Math.floor(r()*11)],apr=[8,12,18,20,25,30,35,36,40,45][Math.floor(r()*10)],kd=r(),min=kd<.15?bal:kd<.3?Math.round(bal*.5):Math.max(1000,Math.round(bal*(.02+r()*.06)));debts.push({id:'d'+i,name:'D'+i,type:'card',balance:bal,apr,min,due:5,ins:0});}
         const mins=debts.reduce((t,d)=>t+Math.min(d.min,d.balance),0),budget=Math.round(mins*(1.05+r()*1.5));
         wiz=null;S.debts=debts;S.payments=[];S.budget=budget;S.planDone=false;wizOpen();wiz.step=4;render();const sec=document.querySelector('.wz-sug');if(!sec)continue;n++;
         const A=simulate(debts,budget,'avalanche'),Sn=simulate(debts,budget,'snowball'),diff=Sn.interest-A.interest,dh=diff/hourly(),why=document.querySelector('.wz-why').textContent,dr=document.querySelector('.wz-sug [data-action=wiz-pick]'),dt=dr?dr.firstChild.textContent:'';
         const tS=wizTarget('snowball'),tA=wizTarget('avalanche');if(dr)doors++;else same++;
         const m=dt.match(/Después de (D[0-9]), mejor seguir por (D[0-9])/);const amt=why.match(/₡[0-9,]+/);
-        if((!dr&&Math.abs(dh)>=1)||(tS!==tA&&!dt.startsWith('Mejor empezar por'))||(amt&&amt[0]!==money(Math.abs(diff)))||(m&&m[1]===m[2])||(why.includes('de cualquier forma')&&Math.abs(dh)>=1))bad.push({it,budget,dh:Math.round(dh),why,dt});}
+        const la=log(debts,budget,'avalanche'),ls=log(debts,budget,'snowball');let mdiv=-1;for(let i=0;i<Math.min(la.L.length,ls.L.length);i++)if(la.L[i]!==ls.L[i]){mdiv=i+1;break;}
+        const ax=(why+' '+dt).match(/Después de (D[0-9])/),falseAfter=!!ax&&mdiv>0&&!(la.R.payoff[ax[1].toLowerCase()]<=mdiv&&ls.R.payoff[ax[1].toLowerCase()]<=mdiv);
+        if((!dr&&Math.abs(dh)>=1)||(tS!==tA&&!dt.startsWith('Mejor empezar por'))||(amt&&amt[0]!==money(Math.abs(diff)))||(m&&m[1]===m[2])||(why.includes('de cualquier forma')&&Math.abs(dh)>=1)||falseAfter)bad.push({it,budget,dh:Math.round(dh),why,dt,falseAfter});}
       wiz=null;return {n,doors,same,bad:bad.slice(0,5),nbad:bad.length};})()""")
     R['b3_sweep']={k:sweep[k] for k in ('n','doors','same','nbad')}; R['b3_sweep_bad']=sweep['bad']
     R['b3_sweep_ok']=sweep['nbad']==0 and sweep['n']>=300 and sweep['same']>0 and sweep['doors']>0
+    # Camino C, verificación 4 (B4): préstamo de cuota grande y tarjeta, los dos órdenes empiezan por la Tarjeta. En el mes 9 el préstamo queda más pequeño y el orden por
+    # la más pequeña se pasa a él con la Tarjeta viva; la Tarjeta es la última con los dos. No hay «Después de Tarjeta»: se dice que otra queda más pequeña, con el monto del motor
+    b4l=await paso4con([Dd('a','Préstamo del carro',450000,8,27739,'loan'),Dd('b','Tarjeta',300000,36.48,9266)],45411)
+    eng=await pg.evaluate("(()=>{const h=m=>{const q=[];simulate(wiz.debts,wiz.budget,m,{hits:q});return q;},s=h('snowball'),a=h('avalanche');let d=-1;for(let j=0;j<Math.max(s.length,a.length);j++)if((s[j]||[]).join()!==(a[j]||[]).join()){d=j;break;}const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');return {month:d+1,snow:(s[d]||[]).map(i=>wiz.debts[i].name),aval:(a[d]||[]).map(i=>wiz.debts[i].name),cardEndS:Sn.payoff.b,cardEndA:A.payoff.b};})()")
+    R['b4_engine_story']=eng
+    R['b4_loan_card_engine']=eng['snow'][:1]==['Préstamo del carro'] and eng['aval'][:1]==['Tarjeta'] and eng['cardEndS']>eng['month'] and eng['cardEndA']>eng['month']
+    R['b4_loan_card_no_false_after']=b4l['pick']=='snowball' and b4l['h1']=='Te sugiero empezar por Tarjeta' and b4l['why']=='Es la más pequeña y también la que cobra más intereses. Con los meses otra queda más pequeña y te pasás a ella. Seguir siempre por la más cara te ahorraría '+b4l['diff']+' de intereses, menos de una semana de tu trabajo.' and b4l['diff']=='₡7,816' and b4l['door'].startswith('Mejor seguir siempre por la más cara') and b4l['sub']=='' and 'Después de' not in b4l['why']+b4l['door']
+    await pg.click('.wz-sug [data-action=wiz-pick]'); await pg.wait_for_timeout(350)
+    b4s=await pg.evaluate(READ4)
+    R['b4_loan_card_swap_no_false_after']=b4s['pick']=='avalanche' and b4s['h1']=='Tu plan empieza por Tarjeta' and b4s['why']=='Es la más pequeña y también la que cobra más intereses. Con los meses otra queda más pequeña, pero seguir siempre por la más cara te ahorra ₡7,816 de intereses frente a pasarte a la más pequeña.' and b4s['btn']=='Seguir con Tarjeta' and b4s['door'].startswith('Mejor pasarme a la que quede más pequeña') and b4s['sub']=='Es el orden que te sugiero' and 'Después de' not in b4s['why']+b4s['door']
+    # barrido con semilla fija: préstamo de cuota grande (2,5–8,5 %) + una o dos tarjetas, y lo mismo con compras a cuotas; plan sin armar y revisando con cada orden.
+    # Además de lo de b3_sweep: «Después de X» solo si X ya está en cero cuando se separan (antes de repartir lo de más de ese mes: rank ya no la lista);
+    # «otra queda más pequeña» solo si la de antes sigue viva (rank la lista) cuando el orden por la más pequeña se pasa a otra; con compras a cuotas, nunca «Es la más pequeña» a secas; nunca «cuotas de este mes»; nunca la fila vieja «mejor seguir por la más cara/pequeña»
+    SWEEP4=r'''(o=>{let z=o.seed;const r=()=>((z=(z*1103515245+12345)%2147483648)/2147483648);const keep=JSON.stringify(S),orig=rank;
+     const log=(ds,b,m)=>{const L=[],F=[];rank=function(x,mm){const q=orig(x,mm);L.push(q.length?x[q[0]].id:null);F.push(q.map(i=>x[i].id));return q;};const R=simulate(ds,b,m);rank=orig;if(R.ok){L.pop();F.pop();}return {L,F,R};};
+     const res={n:0,doors:0,same:0,named:0,gen:0,bad:[],nbad:0};
+     for(let it=0;it<o.n;it++){const debts=[];const lb=[200000,350000,450000,600000,900000,1500000,3000000][Math.floor(r()*7)];
+      debts.push({id:'L',name:'Préstamo',type:'loan',balance:lb,apr:[6,8,10,12,15,18,20][Math.floor(r()*7)],min:Math.round(lb*(.025+r()*.06)),due:10,ins:0});
+      const nc=1+(r()<.4?1:0);for(let i=0;i<nc;i++){const cb=[50000,100000,200000,300000,450000,800000,1200000][Math.floor(r()*7)];debts.push({id:'C'+i,name:'Tarjeta '+(i+1),type:'card',balance:cb,apr:[24,30,32,36,36.48,40,48][Math.floor(r()*7)],min:Math.round(cb*(.03+r()*.03)),due:20,ins:0});}
+      if(o.mix){const k=1+Math.floor(r()*2);for(let i=0;i<k;i++){const q=[10000,15000,25000][Math.floor(r()*3)],n=1+Math.floor(r()*10);debts.push({id:'Q'+i,name:'Compra '+(i+1),type:'cuotas',balance:q*n,apr:0,min:q,due:15,ins:0});}}
+      S=JSON.parse(keep);S.salary=[450000,700000,1200000][Math.floor(r()*3)];S.hours=173;S.debts=debts;S.payments=[];S.budget=Math.round(debts.reduce((t,d)=>t+dueMin(d),0)*(1.02+r()*.6));
+      for(const mode of ['nuevo','snowball','avalanche']){wiz=null;S.planDone=mode!=='nuevo';if(mode!=='nuevo')S.method=mode;wizOpen();wiz.step=4;render();const sec=document.querySelector('.wz-sug');if(!sec)continue;res.n++;
+       const A=log(debts,S.budget,'avalanche'),Sn=log(debts,S.budget,'snowball'),diff=Sn.R.interest-A.R.interest,dh=diff/hourly();let mdiv=-1;for(let i=0;i<Math.min(A.L.length,Sn.L.length);i++)if(A.L[i]!==Sn.L[i]){mdiv=i+1;break;}
+       const why=document.querySelector('.wz-why').textContent,dr=document.querySelector('.wz-sug [data-action=wiz-pick]'),dt=dr?dr.querySelector('.dl').firstChild.textContent:'';if(dr)res.doors++;else res.same++;
+       const bad=x=>{res.nbad++;if(res.bad.length<5)res.bad.push({x,mode,debts:debts.map(d=>[d.name,d.balance,d.apr,d.min,d.type]),budget:S.budget,why,dt,mdiv});};
+       const m=(why+' | '+dt).match(/Después de (.+?)(, | da casi igual)/);
+       if(m){res.named++;const X=debts.find(d=>d.name===m[1]);if(!X)bad('sin X');else if(mdiv>0&&!(A.R.payoff[X.id]<=mdiv&&Sn.R.payoff[X.id]<=mdiv&&!A.F[mdiv-1].includes(X.id)&&!Sn.F[mdiv-1].includes(X.id)))bad('después falso');const mm=dt.match(/Después de (.+), mejor seguir por (.+)$/);if(mm&&mm[1]===mm[2])bad('la misma');}
+       if(/^Mejor (seguir siempre por la más cara|pasarme a la que quede más pequeña)$/.test(dt)){res.gen++;const pid=Sn.L[mdiv-2],X=debts.find(d=>d.id===pid);if(!(mdiv>1&&X&&Sn.L[mdiv-1]!==pid&&Sn.F[mdiv-1].includes(X.id)))bad('no se pasa');if(m)bad('gen con después');}
+       if(wizTarget('snowball')!==wizTarget('avalanche')&&!dt.startsWith('Mejor empezar por'))bad('sin puerta');
+       if(!dr&&Math.abs(dh)>=1)bad('escondido');const amt=why.match(/₡[0-9,]+/);if(amt&&amt[0]!==money(Math.abs(diff)))bad('monto');
+       if(/de cualquier forma/.test(why)&&Math.abs(dh)>=1)bad('de cualquier forma');if(/mejor seguir por la más (cara|pequeña)$/.test(dt))bad('fila vieja');if(/cuotas de este mes/.test(why))bad('cuotas');
+       if(debts.some(d=>d.type==='cuotas'&&d.balance>.005)&&/Es la más pequeña(:|\.| y )/.test(why))bad('pequeña con cuotas');}}
+     rank=orig;S=JSON.parse(keep);wiz=null;save();render();return res;})'''
+    sw4=await pg.evaluate(SWEEP4+"({seed:4242,n:300})"); sw4m=await pg.evaluate(SWEEP4+"({seed:99,n:150,mix:true})")
+    R['b4_sweep']={k:sw4[k] for k in ('n','doors','same','named','gen','nbad')}; R['b4_sweep_mix']={k:sw4m[k] for k in ('n','doors','same','named','gen','nbad')}; R['b4_sweep_bad']=sw4['bad']+sw4m['bad']
+    R['b4_sweep_ok']=sw4['nbad']==0 and sw4m['nbad']==0 and sw4['n']>=600 and sw4['gen']>0 and sw4['named']>0 and sw4m['gen']>0 and sw4m['n']>=300
     await pg.evaluate("wiz=null;render()")
     R['errors_demo']=errs; await ctx.close()
 

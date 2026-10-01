@@ -16,7 +16,7 @@ def due_min(d):
     """Lo que el banco puede cobrar este mes (6e5 B): el mínimo, o lo que se debe si es menos."""
     if d['balance']<=.005: return 0
     return math.ceil(min(d['min'],d['ins']+cents(d['balance']+cents(max(d['balance'],0)*d['apr']/1200)))-.005)   # colones enteros, hacia arriba
-def sim(debts,budget,method,one_time=0,seq=None):
+def sim(debts,budget,method,one_time=0,seq=None,hits=None):
     """Reglas del spec §3 y 6e5, escritas aparte del código de la app.
     Devuelve (ok, meses, intereses, payoff, short, alloc_mes1, target_mes1)."""
     ds=[dict(d) for d in debts]; interest=0; payoff={}; alloc=[0]*len(ds); target=None
@@ -38,13 +38,15 @@ def sim(debts,budget,method,one_time=0,seq=None):
         for i,d in enumerate(ds):
             p=cents(min(d['balance'],max(0,d['min']-d['ins']),pot)); d['balance']=cents(d['balance']-p); pot=cents(pot-p)
             if month==1: alloc[i]=cents(alloc[i]+p)
-        order=rank(ds,method)
+        order=rank(ds,method); hit=[]
         if month==1: target=order[0] if order else None
         for i in order:
             if pot<=.005: break
             p=cents(min(pot,ds[i]['balance'])); ds[i]['balance']=cents(ds[i]['balance']-p); pot=cents(pot-p)
             if seq is not None and p>.005 and i not in seq: seq.append(i)   # 6l · orden de ataque (el paso 4 lo compara)
+            if p>.005: hit.append(i)
             if month==1: alloc[i]=cents(alloc[i]+p)
+        if hits is not None: hits.append(hit)   # 6l · mes a mes, a qué deudas les llega plata de más (el paso 4 ve dónde se separan los caminos)
         for d in ds:
             if d['balance']<=.005 and d['id'] not in payoff: payoff[d['id']]=month
         bal=cents(sum(max(d['balance'],0) for d in ds))
@@ -108,7 +110,8 @@ async def main():
         res=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m);return [R.ok,R.ok?R.months:null,R.interest,R.payoff];}))",cases)
         res2=await pg.evaluate("cs=>cs.map(([k,d,b,o])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m,{oneTime:o,trace:true}),sp=monthSplit(d,b,m);return [R.ok,R.ok?R.months:null,R.interest,R.payoff,!!R.short,R.alloc,R.target,sp.amount];}))",[[k,d,b,o] for k,d,b,o in extra_cases])
         res3=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m,{trace:true});return [R.ok,R.ok?R.months:null,R.interest,R.payoff,R.alloc,R.target];}))",cuotas_cases)
-        res4=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const q=[],R=simulate(d,b,m,{seq:q}),R0=simulate(d,b,m);return [q,R.ok===R0.ok&&R.months===R0.months&&R.interest===R0.interest&&JSON.stringify(R.payoff)===JSON.stringify(R0.payoff)];}))",cases+cuotas_cases)
+        # 6l · opts.hits: la lista de cada mes; el orden de ataque (cada deuda la primera vez que recibe plata de más) sale de ella
+        res4=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const h=[],R=simulate(d,b,m,{hits:h}),R0=simulate(d,b,m),q=[];h.forEach(l=>l.forEach(i=>{if(!q.includes(i))q.push(i)}));return [q,R.ok===R0.ok&&R.months===R0.months&&R.interest===R0.interest&&JSON.stringify(R.payoff)===JSON.stringify(R0.payoff),h];}))",cases+cuotas_cases)
         await b.close()
     bad=0; worst=0; checked=0; okcount=0
     for (debts,budget),r in zip(cases,res):
@@ -140,13 +143,15 @@ async def main():
                 live=[rem(d) for d in debts if rem(d)>.005]
                 if live and abs(rem(debts[target])-min(live))>.005: only_cuotas_smallest+=1
     # 6l · orden de ataque: coincide con la reimplementación y pedirlo no cambia ningún número
-    seq_bad=0; seq_changes=0
+    seq_bad=0; seq_changes=0; hits_bad=0; hits_months=0
     for (debts,budget),r in zip(cases+cuotas_cases,res4):
-        for m,(q,same) in zip(['snowball','avalanche'],r):
-            pq=[]; sim(debts,budget,m,seq=pq)
+        for m,(q,same,h) in zip(['snowball','avalanche'],r):
+            pq=[]; ph=[]; pr=sim(debts,budget,m,seq=pq,hits=ph)
             if q!=pq: seq_bad+=1
             if not same: seq_changes+=1
-    out={'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes}
+            if h!=ph or (pr[0] and len(ph)!=pr[1]): hits_bad+=1   # la misma lista mes a mes, y una por cada mes del plan
+            hits_months+=len(h)
+    out={'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months}
     print(json.dumps(out))
-    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0, out
+    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0, out
 asyncio.run(main())
