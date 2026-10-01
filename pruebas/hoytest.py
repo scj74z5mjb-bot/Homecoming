@@ -139,6 +139,13 @@ async def main():
       return a.includes('cálculo')&&a.includes('hasta tu día de pago')&&b.includes('Anotá lo básico')&&b.includes('hasta tu día de pago')&&I18N.en.ct_today3_b.includes('until your payday')&&I18N.en.ct_today3n_b.includes('until your payday')})()""")
     await pg.evaluate("tab='today';render()"); await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
     R['settings_says_your_payday']=await pg.evaluate("document.querySelector('label[for=sPay]').textContent")=='Día de pago' and await pg.evaluate("I18N.en.f_payday")=='Payday'  # ronda 2 (N4): la etiqueta va sin «Tu», como sus vecinas y como la escribe el spec 6l B4b («Día de pago › 15»)
+    # cierre (M1 del adversario de Hoy A): con una sola deuda, «Recordármelo en el calendario ›» toma el lugar de la puerta a la lista (pendiente, o con su pago del mes
+    # anotado y saldo); si esa única deuda ya quedó en ₡0, la tarjeta dice «Todo lo de este mes está pagado» sin la puerta (el .ics saldría vacío)
+    await pg.evaluate("closeSheet(true);S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.name='Wilmer';S.nameAsked=true;S.debts=[S.debts[2]];S.debts[0].apr=0;S.budget=S.debts[0].min;S.payments=[];save();tab='today';render()"); await pg.wait_for_timeout(250)
+    UNA="(b=>{const d=S.debts[0];d.balance=b;S.payments=b===150000?[]:[{id:'pu',debt:d.id,date:localISO(),total:150000,interest:0,ins:0}];save();render();return [(document.querySelector('.focus-card .focus-title')||{}).textContent||'',[...document.querySelectorAll('.focus-card .door')].map(x=>x.dataset.action)];})"
+    una={k:await pg.evaluate(UNA+f"({b})") for k,b in (('pendiente',150000),('pagada_con_saldo',132000),('en_cero',0))}
+    R['one_debt_reminder_door']=una
+    R['one_debt_zero_no_reminder']=una['pendiente'][1]==['reminders'] and una['pagada_con_saldo']==['Todo lo de este mes está pagado',['reminders']] and una['en_cero']==['Todo lo de este mes está pagado',[]]
     R['errors_payday']=errs; await ctx.close()
     # chanchito de noche: se ven los ojos y el hocico (tinta dentro del cuerpo)
     ctx,pg,errs=await nueva()
