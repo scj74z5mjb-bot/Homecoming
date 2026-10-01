@@ -388,6 +388,16 @@ h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-ti
 #stkCard .stk-empty{margin:8px 0 0;padding:0}
 @media (max-width:359px){.stk-tira .slot-wm{display:none}} /* a 320 la cajita mide 66 px y «homecoming» 72: queda «No. 12» solo */
 #sheet .ach-list{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
+/* v7.52 · Progreso B en pantallas bajas (spec 6l A, F4: «a 320 tiene que haber algo tocable al abrir»). A 320 × 568 el tarrito de 190 px llenaba la primera pantalla y lo primero
+   tocable quedaba 250 px más abajo; con 760 px de alto o menos (y 820 a 320 de ancho) tampoco se veía. Ahí el tarrito va a la derecha, más chico (el mismo dibujo, a 104 px),
+   con el número y la frase a su lado, y la puerta «Cuánto del camino llevás» queda en la primera pantalla. Achicar el tarrito a 320 es decisión de Wilmer (ABANICO §4): sin su sí, se quita esta regla */
+@media (max-height:760px),(max-width:359px) and (max-height:820px){
+  #jarHero{text-align:left;padding:14px 16px 10px}
+  #jarHero p.body{margin-top:6px!important}
+  #jarHero .jar-r,#jarHero>svg{float:right;width:104px;margin:-4px -6px 2px 6px}
+  #jarHero .burst{left:auto;right:62px;top:56px}
+  #jarHero .puerta{clear:both;margin-top:6px}
+}
 /* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
 input,select{padding:11px 12px}
 </style>
