@@ -244,6 +244,17 @@ async def main():
                       'tarjeta':an['tarjeta'],'fantasma':an['fantasma'],'saltos':saltos,'se_mueve_hasta_ms':round(mueve_hasta),'desfase_final':final,'cuadros':len(fs)}
           if not ok_piezas or not ok_tarjeta or saltos or final>1 or mueve_hasta>520 or len(fs)<10: malos.append(('animacion',clave,res[clave]))
           await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+        # «Siguiente» dos veces seguidas (la página todavía va al paso de antes): al final todo pegado, lo iluminado a la vista y la tarjeta sin taparlo
+        for tb,k in (('today',0),('today',1)):   # Hoy tiene 4 pasos (en las otras pestañas el segundo toque es «Listo»)
+          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000)
+          await pg.evaluate("document.getElementById('tourNext').click()"); await pg.wait_for_timeout(90)
+          await pg.evaluate("document.getElementById('tourNext').click()"); await pg.wait_for_timeout(1100)
+          await pg.evaluate(REC); await pg.wait_for_timeout(150)
+          f=await pg.evaluate("(window.__on=false,__rec[__rec.length-1])")
+          r=f and {'desfase':desfase(f),'tapa':tapa(f),'a_la_vista':f['r'][1]>=-1 and (f['r'][3]<=f['vh']+1 or f['side']=='tall'),'paso':await pg.evaluate("tourI")}
+          res[f'{W}_{tb}{k}_doble']=r
+          if not r or r['desfase']>1 or r['tapa'] or not r['a_la_vista']: malos.append(('animacion_doble',W,tb,k,r))
+          await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
         res[f'{W}_errores']=errs
         if errs: malos.append(('animacion_errores',W,errs))
         await ctx.close()

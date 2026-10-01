@@ -1822,7 +1822,7 @@ function tourMark(){const x=tourL[tourI],el=x&&x.mark?tourEl():null,m=el?el.quer
 /* mode: 'step' al abrir un paso (con movimiento: la capa y la tarjeta aparecen con un fundido al abrir; entre pasos el marco se desliza, la página lo acompaña y la tarjeta
    se desvanece y aparece); sin mode (cambió la pantalla o lo que se ve), de una vez, y si la página va en camino, al llegar */
 function tourGo(mode){const v=$('view');if(v.getAnimations)v.getAnimations().forEach(a=>{try{a.finish();}catch(e){}}); /* el fundido de la pestaña sube la página 8 px: se termina antes de medir, si no el marco quedaba 8 px corrido */
-  if(!mode&&tourScB){tourScA=true;return;}tourMark();const el=tourEl(),L=$('tourLayer'),c=$('tour'),abre=L.hidden,mo=!!mode&&tourMo();let sy=scrollY;if(el)sy=tourFit(el);
+  if(!mode&&tourScB){tourScA=true;return;}if(mode)tourStop(); /* «Siguiente» con la página todavía yendo al paso anterior: ese desplazamiento se corta y se decide desde donde está */tourMark();const el=tourEl(),L=$('tourLayer'),c=$('tour'),abre=L.hidden,mo=!!mode&&tourMo();let sy=scrollY;if(el)sy=tourFit(el);
   const va=Math.abs(sy-scrollY)>=1;tourLay(sy,mo,mo&&va&&!abre); /* al abrir, el marco aparece en la página y sube con ella */if(va){if(mo)tourScroll(sy);else{tourStop();window.scrollTo({top:sy,behavior:'instant'});tourLay();}}
   if(mo){if(abre)[L,$('tourB4')].forEach(x=>{if(!x.hidden&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});});tourIn(c,abre?40:170);}}
 /* spec 6l G · quieto: con un paso abierto, un dedo no baja la página (dos dedos sí: el zoom); la rueda y las teclas de desplazar tampoco. Lo que mueve el programa sí se mueve.
