@@ -50,7 +50,7 @@ async def main():
     pend0=await pg.evaluate("monthPayments().filter(x=>!x.paid).map(x=>[x.d.name,Math.round(x.amount)])")
     await pg.click('.focus-card [data-action=pay]'); await pg.wait_for_timeout(400); await pg.click('#sheetBody [data-action=pay-confirm]'); await pg.wait_for_timeout(900)
     tras=await pg.evaluate("({pend:monthPayments().filter(x=>!x.paid).map(x=>[x.d.name,Math.round(x.amount)]),focus:!!document.querySelector('.focus-card'),pay:(document.querySelector('.focus-card [data-action=pay]')||{}).dataset,month:!!document.querySelector('#view [data-action=month]'),name:(document.querySelector('.focus-card .linea')||{}).textContent||''})")
-    R['pay_two_pending_before']=len(pend0)>=2   # hoytest no fija el reloj: con «Tarjeta cara» quedan al menos dos pendientes cualquier día del mes antes del 27
+    R['pay_two_pending_before']=len(pend0)>=2   # hoytest no fija el reloj: con «Tarjeta cara» quedan al menos dos pendientes cualquier día del mes (los pagos del ejemplo tienen fecha fija y los vencidos siguen pendientes; verificado al 30/9 y al 29/10)
     R['after_pay_focus_shows_next']=tras['focus'] and bool(tras['pay']) and len(tras['pend'])==len(pend0)-1 and int(tras['pay'].get('amount',-1))==tras['pend'][0][1] and tras['name'].startswith(tras['pend'][0][0]) and tras['month']
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200); await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     R['after_pay_tab_back_still_next']=await pg.evaluate("!!document.querySelector('.focus-card [data-action=pay]')&&!!document.querySelector('#view [data-action=month]')")
