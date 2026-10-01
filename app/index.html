@@ -1861,8 +1861,11 @@ function endTour(done){const was=tourTab,k=tipKey(was),i=tourI,lit=!done&&!!tour
   save();navSync();if(done&&!lit)window.scrollTo({top:0,behavior:'instant'});cueSoon(300);const L=toastLater;toastLater=[];L.forEach((m,i)=>setTimeout(()=>toast(m),300+i*2800));}
 /* consejos de la primera vez en cada pestaña (solo después del recorrido de Hoy) */
 const tipKey=x=>x==='savings'?'money':x; /* v7.34 · Tu plata tiene consejos nuevos: quien vio los de Ahorro también los ve */
-/* spec 6l G · un consejo no se abre con la página en movimiento (la inercia de un dedo de antes): espera dos cuadros seguidos con la página quieta (como mucho 1,5 s) */
-function tourQuieta(f){let y=scrollY,n=0,k=0;const g=()=>{if(++k>90)return f();if(Math.abs(scrollY-y)<.5){if(++n>=2)return f();}else{n=0;y=scrollY;}requestAnimationFrame(g);};requestAnimationFrame(g);}
+/* spec 6l G · un consejo no se abre con la página en movimiento (la inercia de un dedo de antes): si la página se movió en los últimos 120 ms, espera a que
+   quede quieta (como mucho 1,5 s). Si ya está quieta, abre en el mismo momento que antes, no un cuadro después: en Chrome una entrada del historial
+   agregada más tarde puede quedar fuera del «atrás» del navegador (lo vio v729test: atrás ya no cerraba los consejos) */
+let tourMovio=0;addEventListener('scroll',()=>{tourMovio=performance.now();},{passive:true});
+function tourQuieta(f){const t0=performance.now(),g=()=>{const n=performance.now();if(n-tourMovio>=120||n-t0>1500)return f();setTimeout(g,60);};g();}
 function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||tourHold[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab,id=setTimeout(()=>{tourQuieta(()=>{if(tipWait!==id)return;tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)])startTour(tb);});},700);tipWait=id;}
 /* spec 6l G · ya no se escucha el desplazamiento: la capa va en la página. Se vuelve a colocar si cambia la pantalla o el tamaño de lo que se ve (números, arte, letra) */
 addEventListener('resize',()=>{if(tourI>=0)tourGo();});try{const ro=new ResizeObserver(()=>{if(tourI>=0)tourGo();});ro.observe(document.getElementById('view'));ro.observe(document.getElementById('tour'));}catch(e){}
