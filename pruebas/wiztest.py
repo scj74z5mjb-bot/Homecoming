@@ -68,7 +68,9 @@ async def main():
       if W==390:
         R['after']=await pg.evaluate("({tab,planDone:S.planDone,debts:S.debts.map(d=>d.name),budget:S.budget,fund:S.fund.monthly,method:S.method,sumMonth:monthPayments().reduce((s,x)=>s+x.amount,0),banner:!!document.getElementById('wizBanner')})")
       await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(250)
+      # Desde Hoy A (spec 6l, F4) «Tus próximos pasos» pinta un solo paso y el paso «pay» ya no existe: steps_after_plan, after_ess, yearly_step y after_dismiss traen 0 o 1 elemento (antes 3, 3, 2 y 1); stepsList() entero sale en steps_all
       steps2=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
+      if W==390: R['steps_all']=await pg.evaluate("typeof stepsList==='function'?stepsList().map(s=>s.k):null")
       if W==390: R['steps_after_plan']=steps2; R['counter2']=await pg.evaluate("(document.querySelector('.steps-count')||{}).textContent")
       await shot('9-hoy-pasos-despues'); await chk('hoy-steps-2')
       if W==390:
