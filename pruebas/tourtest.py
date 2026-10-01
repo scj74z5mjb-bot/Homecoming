@@ -14,8 +14,9 @@ CHROME=_os.environ.get('CHROME') or None
 #   reducir: con «reducir movimiento» nada se anima: el marco, la tarjeta y la página quedan en su lugar de una vez
 #   tuplan: el consejo «Tu plan» de Deudas ilumina la tarjeta entera (dentro del marco), la tarjeta del recorrido va fija abajo y no tapa
 #           el monto ni la cuenta de arriba; «Lo que te queda» (Tu plata) también entera
-#           SHOTS=carpeta guarda capturas
-# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+#   formas: el monto de «Tu plan» con cada forma A–E (localStorage 'homecoming.proto.resalte'; sin valor u otra letra, A): se ve, va dentro
+#           del marco y no tapa nada; D con su texto en español y en inglés; con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
+# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -298,6 +299,66 @@ async def main():
           if errs: malos.append(('tuplan_errores',W,tema,errs))
           await ctx.close()
       R['tuplan']=res
+
+    # 7) las formas de destacar el monto
+    FORMA="""(()=>{const el=tourEl(),m=el.querySelector('.big'),g=document.querySelector('.tour-tag'),c=document.getElementById('tour').getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),z=document.querySelector('.tour-c3').getBoundingClientRect(),
+      box=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];},ps=(e,p)=>{const s=getComputedStyle(e,p);return {content:s.content,bg:s.backgroundColor,op:s.opacity,tr:s.transform,anim:s.animationName,w:parseFloat(s.width),h:parseFloat(s.height)};},
+      mo=el.querySelector('.big~p.money');
+      return {cls:[...m.classList].filter(x=>x!=='big'),big:box(m),texto:m.textContent,reel:!!m.querySelector('.reel'),after:ps(m,'::after'),before:ps(m,'::before'),anim:getComputedStyle(m).animationName,
+        tag:g?{box:box(g),texto:g.textContent,bg:getComputedStyle(g).backgroundColor,tras:g.previousElementSibling===m}:null,alMes:box(mo),tarjeta:box(document.getElementById('tour')),marco:[a.left,a.top,z.right,z.bottom],
+        esperado:money(S.budget),cta:getComputedStyle(document.documentElement).getPropertyValue('--cta').trim(),corren:m.getAnimations({subtree:true}).filter(x=>x.playState==='running').length}})()"""
+    if not SOLO or SOLO=='formas':
+      res={}
+      sh=_os.environ.get('SHOTS')
+      for W,H in ((430,751),(320,568)):
+        for tema in TEMAS:
+          ctx,pg,errs,cdp=await nueva(W,H,tema)
+          for f in ('','Z','A','B','C','D','E'):
+            await pg.evaluate("v=>{try{if(v)localStorage.setItem('homecoming.proto.resalte',v);else localStorage.removeItem('homecoming.proto.resalte');}catch(e){}}",f)
+            await pg.evaluate("startTour('debts',0)")
+            if f in ('C','E'):
+              await pg.wait_for_timeout(700)
+              medio=await pg.evaluate(FORMA)
+              if sh: await pg.screenshot(path=_os.path.join(sh,f'forma-{f}-{W}-{tema}-en-movimiento.png'))
+            await pg.wait_for_timeout(2400 if f=='E' else 1400)
+            q=await pg.evaluate(FORMA); letra=f if f in 'ABCDE' and f else 'A'
+            tapa_tarjeta=q['big'][3]>q['tarjeta'][1]-2 or (q['tag'] and q['tag']['box'][3]>q['tarjeta'][1]-2)
+            fuera=not dentro(q['big'],q['marco'],1) or (q['tag'] and not dentro(q['tag']['box'],q['marco'],1))
+            ok=('rs-'+letra) in q['cls'] and 'tour-mark' in q['cls'] and not tapa_tarjeta and not fuera and q['corren']==0 and q['texto']==q['esperado']
+            if letra=='A': ok=ok and q['after']['content']!='none' and q['after']['h']==3 and q['after']['tr'] in ('none','matrix(1, 0, 0, 1, 0, 0)') and q['after']['w']>=q['big'][2]-q['big'][0]-1
+            if letra=='B': ok=ok and q['before']['content']!='none' and abs(float(q['before']['op'])-(0.45 if tema=='light' else 0.35))<.01 and q['before']['tr'] in ('none','matrix(1, 0, 0, 1, 0, 0)')
+            if letra=='C': ok=ok and q['anim']=='rsGrow' and medio['big'][2]-medio['big'][0]>q['big'][2]-q['big'][0]+2   # a media animación el monto es más ancho
+            if letra=='D': ok=ok and q['tag'] is not None and q['tag']['texto']=='Esto pagás al mes' and q['tag']['tras'] and q['tag']['box'][1]>=q['big'][3]-1 and q['tag']['box'][3]<=q['alMes'][1]+1 and q['tag']['box'][2]<=W
+            else: ok=ok and q['tag'] is None
+            if letra=='E': ok=ok and medio['reel'] and not q['reel']   # a media animación, carretes; al final, el monto de siempre
+            res[f'{W}_{tema}_{f or "sin_valor"}']={'ok':ok,'clases':q['cls'],'tag':q['tag'] and q['tag']['texto']}
+            if not ok: malos.append(('formas',W,tema,f,q))
+            if sh and f in 'ABCDE' and f: await pg.screenshot(path=_os.path.join(sh,f'forma-{f}-{W}-{tema}.png'))
+            # el segundo consejo de Deudas ya no lleva marca ni etiqueta
+            await pg.click('#tourNext'); await pg.wait_for_timeout(700)
+            limpio=await pg.evaluate("!document.querySelector('.tour-mark,.tour-tag')")
+            if not limpio: malos.append(('formas_quedo_marca',W,tema,f))
+            await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+          res[f'{W}_{tema}_errores']=errs
+          if errs: malos.append(('formas_errores',W,tema,errs))
+          await ctx.close()
+      # D en inglés; C y E con «reducir movimiento» quedan con la raya quieta; nada corre
+      ctx,pg,errs,cdp=await nueva(390,664,'dark')
+      await pg.evaluate("localStorage.setItem('homecoming.proto.resalte','D');S.lang='en';save();render();startTour('debts',0)"); await pg.wait_for_timeout(1400)
+      q=await pg.evaluate(FORMA); res['en_D']=q['tag'] and q['tag']['texto']
+      if res['en_D']!='This is what you pay each month' or q['tag']['box'][2]>390: malos.append(('formas_en',q))
+      if sh: await pg.screenshot(path=_os.path.join(sh,'forma-D-390-dark-en.png'))
+      await ctx.close()
+      for f in ('A','C','E','D'):
+        ctx,pg,errs,cdp=await nueva(390,664,'light','reduce')
+        await pg.evaluate("v=>{localStorage.setItem('homecoming.proto.resalte',v);startTour('debts',0)}",f); await pg.wait_for_timeout(100)
+        q=await pg.evaluate(FORMA)
+        linea=q['after']['content']!='none' and q['after']['tr'] in ('none','matrix(1, 0, 0, 1, 0, 0)')
+        ok=q['corren']==0 and not q['reel'] and (linea if f in 'ACE' else q['tag'] is not None)
+        res[f'reducir_{f}']={'ok':ok,'clases':q['cls']}
+        if not ok or errs: malos.append(('formas_reducir',f,q,errs))
+        await ctx.close()
+      R['formas']=res
 
     await b.close()
   R['malos']=malos
