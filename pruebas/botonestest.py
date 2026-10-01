@@ -1,4 +1,4 @@
-# v7.47 · todos los botones (4 pestañas, 14 hojas, Armá tu plan paso a paso) a 320, 360 y 390 px, de día y de noche (usa assert):
+# v7.47 · todos los botones (4 pestañas, 15 hojas, Armá tu plan paso a paso) a 320, 360 y 390 px, de día y de noche (usa assert):
 # ninguno se sale de la pantalla, ninguno corta su texto, y los botones iguales puestos en columna calzan (así se vio «Cambiar» en «Hasta que te paguen»).
 import asyncio,json,sys,os
 from playwright.async_api import async_playwright
@@ -15,7 +15,7 @@ MEASURE=r"""(name)=>{const root=sheetOpen()?document.getElementById('sheet'):doc
    const rs=R.map(r=>r.right),ls=R.map(r=>r.left),dr=Math.max(...rs)-Math.min(...rs),dl=Math.max(...ls)-Math.min(...ls);
    if(Math.min(dr,dl)>1.5)out.columnas.push([k.slice(0,70),L.map(b=>b.textContent.trim().slice(0,14)).slice(0,4),Math.round(dl),Math.round(dr)]);}
  return out;}"""
-SHEETS=["shUntil()","shTotal()","shSettings()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shYearly(S.yearly[0].id)","shYearlyView(S.yearly[0].id)","shHist('d1')","shSyncJoin()"]
+SHEETS=["shUntil()","shMonth()","shTotal()","shSettings()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shYearly(S.yearly[0].id)","shYearlyView(S.yearly[0].id)","shHist('d1')","shSyncJoin()"]
 async def main():
   R={}
   async with async_playwright() as p:
