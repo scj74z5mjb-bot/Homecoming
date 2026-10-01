@@ -149,7 +149,7 @@ async def main():
     assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: sin contar las compras a cuotas, la más pequeña también es la más cara. Elegí cualquiera.', r['cmp']
     await pg.evaluate("S.lang='en';save();render()")
     r=await tuplan([D('t','Card','card',100000,36,5000,10),D('c','TV','cuotas',200000,0,10000,20)],40000); R['m18_then_en']=r
-    assert r['order']=='First Card, the only one that charges interest. It reaches zero in about 4 months.' and r['cmp']=='With your debts both orders come out the same: the extra goes to Card until it reaches zero, and then to the smallest installment purchase you have left.', r
+    assert r['order']=='First Card, the only one that charges interest. It reaches zero in about 4 months.' and r['cmp']=='With your debts both orders come out the same: what you add on top goes to Card until it reaches zero, and then to the smallest installment purchase you have left.', r
     R['errs_1b']=errs; assert not errs, errs
     await ctx.close()
 
