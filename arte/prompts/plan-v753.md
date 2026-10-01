@@ -54,7 +54,7 @@ Otras dos que pesé:
 Mantiene la idea (lo que pagás pesa más que lo que debés: monedas a la izquierda, un poco más abajo; tarjeta a la derecha).
 
 ```
-[paste the COMMON BLOCK above first — but REMOVE "scale" from nothing, the scale IS the subject here]
+[paste the COMMON BLOCK above first]
 
 SUBJECT: redraw the attached scale-day.png in the new style of the other references. Same idea, new drawing.
 - A classic balance scale seen in 3/4 view from slightly above, so the base and the pans have visible depth.
