@@ -326,6 +326,10 @@ async def main():
     R['b4h_otra']=await pg.evaluate("$('dCuoR').textContent"); assert R['b4h_otra']=='Te faltan ₡42,000. Termina en diciembre de 2026.', R['b4h_otra']
     await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     R['b4h_otra_guardada']=await pg.evaluate("[S.debts.find(d=>d.id==='q8').balance,"+OKF+"]"); assert R['b4h_otra_guardada']==[42000,True], R['b4h_otra_guardada']
+    # un pago que llega de otro teléfono con la hoja abierta (v7.43, syn-06) no se deshace al guardar solo el nombre: la hoja compara con lo que mostró al abrir
+    await pg.evaluate("S.debts.find(d=>d.id==='q8').balance=42000;save();shDebt('q8')"); await pg.wait_for_timeout(300)
+    await pg.evaluate("S.debts.find(d=>d.id==='q8').balance=28000"); await pg.fill('#dName','Sillón de la sala'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b4h_sync']=await pg.evaluate("(d=>[d.name,d.balance,d.min])(S.debts.find(d=>d.id==='q8'))"); assert R['b4h_sync']==['Sillón de la sala',28000,14000], R['b4h_sync']
     # una tarjeta: sin línea ni ayuda de compra a cuotas; al pasarla a compra a cuotas, salen
     await pg.evaluate("shDebt('k1')"); await pg.wait_for_timeout(300)
     R['b4h_tarjeta']=await pg.evaluate("['dCuoT','dCuoH','dCuoR'].map(k=>getComputedStyle($(k)).display)")
