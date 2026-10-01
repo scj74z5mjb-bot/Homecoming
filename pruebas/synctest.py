@@ -102,7 +102,7 @@ async def main():
     cd,Dp=await tel()
     await Dp.evaluate("S=sample();S.onboarded=true;S.toured=true;S.debts[0].name='Mía';save();render();shSyncJoin()"); await w(Dp)
     await Dp.fill('#syIn',key); await Dp.click('[data-action=sync-join-go]'); await w(Dp,1500)
-    R['asks_before_replace']=await Dp.evaluate("askOpen()&&$('confirmText').textContent==='Los datos de este teléfono se cambian por los del plan guardado. ¿Seguir?'")
+    R['asks_before_replace']=await Dp.evaluate("askOpen()&&$('confirmText').textContent==='Los datos de este teléfono se cambian por los del respaldo. ¿Seguir?'")
     await Dp.click('#confirmNo'); await w(Dp)
     R['cancel_keeps_own']=await Dp.evaluate("S.debts[0].name==='Mía'&&SY===null")
     await cd.close()

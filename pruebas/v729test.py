@@ -54,7 +54,7 @@ async def main():
     R['debt_taps_all_dhist']=len(acts)>0 and all(a in ('dhist','pay') for a in acts)
     await pg.click('#view .row-btn[data-action=dhist] >> nth=0'); await w(pg)
     body=(await pg.inner_text('#sheetBody')).lower()
-    R['debt_view_has_data']=all(x.lower() in body for x in ('Tu deuda','Sus datos','Saldo','Tasa al año','Pago mínimo','Día de pago','Historial de pagos'))
+    R['debt_view_has_data']=all(x.lower() in body for x in ('Tu deuda','Sus datos','Saldo','Tasa al año','Pago mínimo','Día que toca pagar','Historial de pagos'))  # spec 6l A (F3 · G0): para la deuda, «Día que toca pagar»
     await pg.click('#sheetBody .dv .rc-edit'); await w(pg)
     R['change_opens_form']=await pg.evaluate("!!document.querySelector('#sheetBody #dBal')")
     await pg.fill('#dBal','600000'); await pg.click('[data-action=debt-save]'); await w(pg)
@@ -120,7 +120,7 @@ async def main():
     need=await pg.evaluate("(()=>{const d=S.debts[0],x=monthPayments().find(y=>y.d.id===d.id);return money(x&&x.paid?Math.ceil(d.balance):Math.ceil(d.balance+Math.round(d.balance*d.apr/1200)+(d.ins||0)-(x?x.amount:0)))})()")  # v7.29 E: ya pagada este mes → su saldo
     R['whatif_spill']=f'Con {need}, Tarjeta BAC queda pagada' in wi and 'van a Préstamo Popular' in wi and 'una vez por deuda' in wi
     await pg.fill('#'+inp,'100000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
-    R['whatif_small_says_interest']='Te ahorrás' in await pg.inner_text('#sheetBody')
+    R['whatif_small_says_interest']='menos de intereses' in await pg.inner_text('#sheetBody')  # spec 6l A (F3): «Pagás {interest} menos de intereses», en plata y sin horas
     await pg.evaluate("closeSheet(true);S.fund.balance=0;S.essentials=520000;save();tab='savings';render()"); await w(pg)
     R['fund_first_step_week']='Primer paso: una semana' in await pg.inner_text('#fundCard')
     await pg.evaluate("S.fund.balance=130000;save();render()"); await w(pg)
@@ -251,7 +251,7 @@ async def main():
     R['p2_budget_is_mins_plus_more']=await pg.evaluate("wiz.budget===wizMins()+84500&&wiz.more===84500")
     R['p3_one_line']=await pg.evaluate("!document.querySelector('#wFundR .brk')")
     await pg.evaluate("wiz.step=5;render()"); await w(pg)
-    R['p5_sum_rows']=await pg.evaluate("(()=>{const r=document.getElementById('wSum');return !!r&&r.textContent.includes('Mínimos y cuotas')&&r.textContent.includes(money(wiz.budget))})()")
+    R['p5_sum_rows']=await pg.evaluate("(()=>{const r=document.getElementById('wSum');return !!r&&r.textContent.includes('Tus pagos')&&r.textContent.includes(money(wiz.budget))})()")  # spec 6l A (F3 · D1): con varias deudas la primera fila es «Tus pagos»
     await pg.click('[data-action=wiz-to-pay]'); await w(pg); R['p5_change_goes_to_2']=await pg.evaluate("wiz.step===2")
     await pg.evaluate("wiz.debts=[{id:'x',name:'Tarjeta',balance:1200000,apr:36,min:35000,due:15,ins:0,type:'card'}];wiz.more=null;render();$('wBudget').value='1000';wizBudgetPreview()")
     nv=await pg.inner_text('#wBudgetR'); R['p2_never_warns']='no termina' in nv and '₡2,000' in nv
