@@ -8,7 +8,8 @@ CHROME=_os.environ.get('CHROME') or None
 #   pegado: el marco nunca se separa más de 1 px de lo iluminado (con el dedo, y también si la página se mueve sola sin avisar,
 #           como cuando el iPhone atrasa el aviso de desplazamiento), y la tarjeta nunca se monta sobre lo iluminado
 #   quieto: con un paso abierto un dedo no baja la página; dos dedos sí (zoom); al cerrar el recorrido se vuelve a poder bajar
-#   sigue:  lo de antes no se rompe (la pestaña no iluminada no lo cierra, «Saltar» y «Siguiente» a la vista, foco en «Siguiente»)
+#   sigue:  lo de antes no se rompe (la pestaña no iluminada no lo cierra, «Saltar» y «Siguiente» a la vista, foco en «Siguiente»);
+#           y un consejo no se abre mientras la página todavía se mueve (espera a que quede quieta)
 #   animacion: al pasar de paso cada pieza del marco se anima solo con transform, 250–350 ms y curva suave; el marco va de la caja vieja
 #           a la nueva sin saltos (ningún cuadro se come casi todo el camino) y termina pegado; la tarjeta vieja se desvanece y la nueva aparece
 #   reducir: con «reducir movimiento» nada se anima: el marco, la tarjeta y la página quedan en su lugar de una vez
@@ -191,6 +192,16 @@ async def main():
         res[f'{W}_errores']=errs
         if res[f'{W}_foco']!='tourNext' or res[f'{W}_pestana']!=['today',1,False,True] or not all(res[f'{W}_botones'].values()) or errs: malos.append(('sigue',W,{k:v for k,v in res.items() if k.startswith(str(W))}))
         await ctx.close()
+      # los consejos de Deudas esperan a que la página deje de moverse (aquí se mueve sola 1,3 s, como la inercia de un dedo)
+      ctx,pg,errs,cdp=await nueva(390,664,'dark')
+      await pg.evaluate("endTour(true);S.tips={};save();tab='today';render()"); await pg.wait_for_timeout(300)
+      await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(250)
+      await pg.evaluate("(()=>{let i=0;const f=()=>{scrollBy({top:i<40?6:-6,behavior:'instant'});if(++i<80)requestAnimationFrame(f);};requestAnimationFrame(f);})()")
+      await pg.wait_for_timeout(750); mientras=await pg.evaluate("tourI")
+      await pg.wait_for_timeout(1900); despues=await pg.evaluate("[tourI,tourTab]")
+      res['consejo_espera_quieta']={'mientras':mientras,'despues':despues}
+      if mientras!=-1 or despues!=[0,'debts'] or errs: malos.append(('sigue_quieta',res['consejo_espera_quieta'],errs))
+      await ctx.close()
       R['sigue']=res
 
     # 4) animación entre pasos
