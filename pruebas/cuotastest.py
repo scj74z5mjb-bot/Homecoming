@@ -275,11 +275,14 @@ async def main():
     # 8 · hoja de agregar deuda desde Deudas: tres cajas, saldo derivado, cambiar solo las cuotas; en inglés también
     ctx,pg,errs=await nueva(390,844,'en')
     await pg.evaluate("tab='debts';render();shDebt('')"); await pg.wait_for_timeout(300); await pg.click('#dType [data-v=cuotas]')
-    R['sheet_vis']=await pg.evaluate("['dBalRow','dLeftWrap','dInsWrap','dCuoH'].map(k=>getComputedStyle($(k)).display!=='none')")
-    assert R['sheet_vis']==[False,True,False,True], R['sheet_vis']
+    R['sheet_vis']=await pg.evaluate("['dBalRow','dLeftWrap','dInsWrap','dCuoH','dCuoT','dCuoR'].map(k=>getComputedStyle($(k)).display!=='none')")
+    assert R['sheet_vis']==[False,True,False,True,True,False], R['sheet_vis']   # M5: la ayuda del tipo también en la hoja; la línea calculada sale cuando hay cuota y cuotas
+    R['sheet_type_h']=await pg.evaluate("$('dCuoT').textContent"); assert 'record it as a Loan' in R['sheet_type_h'], R['sheet_type_h']
     R['sheet_labels']=await pg.evaluate("[$('dMinL').textContent,document.querySelector('label[for=dDue]').textContent,document.querySelector('#dType [data-v=cuotas]').textContent]")
     assert R['sheet_labels']==['How much do you pay a month?','What day are you charged?','Installment purchase'], R['sheet_labels']
-    await pg.fill('#dName','Sofa'); await pg.fill('#dMin','30000'); await pg.fill('#dLeft','12'); await pg.fill('#dDue','9'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    await pg.fill('#dName','Sofa'); await pg.fill('#dMin','30000'); await pg.fill('#dLeft','12'); await pg.fill('#dDue','9'); await pg.wait_for_timeout(100)
+    R['sheet_calc']=await pg.evaluate("$('dCuoR').textContent"); assert R['sheet_calc']=='You still owe ₡360,000. It ends in September 2027.', R['sheet_calc']   # 1 de octubre: la del 9 cae este mes; 12 cuotas → setiembre
+    await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     d=await pg.evaluate("S.debts[S.debts.length-1]")
     assert d['type']=='cuotas' and d['balance']==360000 and d['apr']==0 and d['min']==30000 and d['ins']==0, d
     assert await pg.evaluate(OKF), 'okFile después de guardar Sofa'
@@ -294,6 +297,28 @@ async def main():
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     R['en_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'This month you finish one: Zapatos. From November on you have ₡15,000 more a month.' in R['en_aviso'], R['en_aviso']
     R['errs_sheet']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 8c · B4 en la hoja (verificación 7): la línea dice el saldo antes de guardar; sin cambiar la cuota ni las cuotas, el saldo guardado se queda (₡35,000 no es múltiplo de ₡15,000)
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S.debts.push({id:'q8',name:'Sillón',type:'cuotas',balance:35000,apr:0,min:15000,due:25,ins:0});save();tab='debts';render()"); await pg.wait_for_timeout(200)
+    await pg.evaluate("shDebt('q8')"); await pg.wait_for_timeout(300)
+    R['b4h_abre']=await pg.evaluate("[$('dMin').value,$('dLeft').value,$('dCuoR').textContent,$('dCuoT').textContent.includes('Préstamo')]")
+    assert R['b4h_abre']==['15000','3','Te faltan ₡35,000. Termina en diciembre de 2026.',True], R['b4h_abre']
+    await pg.fill('#dMin','15,000'); await pg.fill('#dDue','26'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b4h_igual']=await pg.evaluate("(d=>[d.balance,d.min,d.due])(S.debts.find(d=>d.id==='q8'))"); assert R['b4h_igual']==[35000,15000,26], R['b4h_igual']
+    await pg.evaluate("shDebt('q8')"); await pg.wait_for_timeout(300); await pg.fill('#dMin','14000'); await pg.wait_for_timeout(100)
+    R['b4h_otra']=await pg.evaluate("$('dCuoR').textContent"); assert R['b4h_otra']=='Te faltan ₡42,000. Termina en diciembre de 2026.', R['b4h_otra']
+    await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b4h_otra_guardada']=await pg.evaluate("[S.debts.find(d=>d.id==='q8').balance,"+OKF+"]"); assert R['b4h_otra_guardada']==[42000,True], R['b4h_otra_guardada']
+    # una tarjeta: sin línea ni ayuda de compra a cuotas; al pasarla a compra a cuotas, salen
+    await pg.evaluate("shDebt('k1')"); await pg.wait_for_timeout(300)
+    R['b4h_tarjeta']=await pg.evaluate("['dCuoT','dCuoH','dCuoR'].map(k=>getComputedStyle($(k)).display)")
+    await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dLeft','4'); await pg.wait_for_timeout(100)
+    R['b4h_tarjeta_a_cuotas']=await pg.evaluate("[['dCuoT','dCuoH','dCuoR'].map(k=>getComputedStyle($(k)).display),$('dMin').value,$('dCuoR').textContent]")
+    assert R['b4h_tarjeta']==['none','none','none'] and R['b4h_tarjeta_a_cuotas'][0]==['block','block','block'] and R['b4h_tarjeta_a_cuotas'][2].startswith('Te faltan '), (R['b4h_tarjeta'],R['b4h_tarjeta_a_cuotas'])
+    await pg.evaluate("closeSheet(true)")
+    R['errs_b4h']=errs; assert not errs, errs
     await ctx.close()
 
     # 8b · B3 (verificación 7): la hoja revisa la compra a cuotas con las reglas del paso 1. Sin cuota o sin cuotas que faltan, no guarda y lo dice; el respaldo sigue sirviendo
