@@ -289,9 +289,9 @@ async def main():
       R['reducir']=res
 
     # 6) «Tu plan» entera y «Lo que te queda» entera
-    TARJ="""(()=>{const box=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];},a=document.querySelector('.tour-c0').getBoundingClientRect(),z=document.querySelector('.tour-c3').getBoundingClientRect(),
+    TARJ="""(()=>{const box=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];},marco=(()=>{const a=document.querySelector('.tour-c0'),z=document.querySelector('.tour-c3');if(a&&z){const p=a.getBoundingClientRect(),q=z.getBoundingClientRect();return [p.left,p.top,q.right,q.bottom];}const h=document.getElementById('tourHole').getBoundingClientRect();return [h.left-3,h.top-3,h.right+3,h.bottom+3];})(),
       c=document.getElementById('tour'),el=tourEl(),tb=document.querySelector('.tabs').getBoundingClientRect();
-      return {sel:tourL[tourI].sel,marco:[a.left,a.top,z.right,z.bottom],lo:box(el),tarjeta:box(c),fija:c.classList.contains('fx'),lado:c.dataset.side,tabs:tb.top,vh:innerHeight,
+      return {sel:tourL[tourI].sel,marco,lo:box(el),tarjeta:box(c),fija:c.classList.contains('fx'),lado:c.dataset.side,tabs:tb.top,vh:innerHeight,
         big:box(el.querySelector('.big')),alMes:box(el.querySelector('.big~p.money')),cuenta:box(el.querySelector('#planSum')),semana:box(el.querySelector('#mnWeek')),
         tapaTabs:(()=>{const e=document.elementFromPoint(innerWidth*.62,innerHeight-20);return e?e.id:''})()}})()"""
     def dentro(a,b,t=0.5): return a and b and a[0]>=b[0]-t and a[1]>=b[1]-t and a[2]<=b[2]+t and a[3]<=b[3]+t
@@ -323,11 +323,11 @@ async def main():
       R['tuplan']=res
 
     # 7) las formas de destacar el monto
-    FORMA="""(()=>{const el=tourEl(),m=el.querySelector('.big'),g=document.querySelector('.tour-tag'),c=document.getElementById('tour').getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),z=document.querySelector('.tour-c3').getBoundingClientRect(),
+    FORMA="""(()=>{const el=tourEl(),m=el.querySelector('.big')||el,g=document.querySelector('.tour-tag'),c=document.getElementById('tour').getBoundingClientRect(),marco=(()=>{const a=document.querySelector('.tour-c0'),z=document.querySelector('.tour-c3');if(a&&z){const p=a.getBoundingClientRect(),q=z.getBoundingClientRect();return [p.left,p.top,q.right,q.bottom];}const h=document.getElementById('tourHole').getBoundingClientRect();return [h.left-3,h.top-3,h.right+3,h.bottom+3];})(),
       box=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];},ps=(e,p)=>{const s=getComputedStyle(e,p);return {content:s.content,bg:s.backgroundColor,op:s.opacity,tr:s.transform,anim:s.animationName,w:parseFloat(s.width),h:parseFloat(s.height)};},
       mo=el.querySelector('.big~p.money');
       return {cls:[...m.classList].filter(x=>x!=='big'),big:box(m),texto:m.textContent,reel:!!m.querySelector('.reel'),after:ps(m,'::after'),before:ps(m,'::before'),anim:getComputedStyle(m).animationName,
-        tag:g?{box:box(g),texto:g.textContent,bg:getComputedStyle(g).backgroundColor,tras:g.previousElementSibling===m}:null,alMes:box(mo),tarjeta:box(document.getElementById('tour')),marco:[a.left,a.top,z.right,z.bottom],
+        tag:g?{box:box(g),texto:g.textContent,bg:getComputedStyle(g).backgroundColor,tras:g.previousElementSibling===m}:null,alMes:box(mo),tarjeta:box(document.getElementById('tour')),marco,
         esperado:money(S.budget),cta:getComputedStyle(document.documentElement).getPropertyValue('--cta').trim(),corren:m.getAnimations({subtree:true}).filter(x=>x.playState==='running').length}})()"""
     if not SOLO or SOLO=='formas':
       res={}
