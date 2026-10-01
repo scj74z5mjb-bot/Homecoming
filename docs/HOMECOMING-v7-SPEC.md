@@ -963,6 +963,49 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 - Corrección de a3 en v7.51 (V750-8, verificación de v7.50): un dato que la app misma guardó se rechazaba y trababa el respaldo, la clave de rescate y el archivo. Un pago con el monto, los intereses o la póliza en null (lo dejaba un monto de más de 300 dígitos hasta v7.49) se pasa a 0 al abrir la app y antes de revisar lo que llega (archivo, otro teléfono, clave de rescate, rotar la clave); en pantalla ya se veía ₡0, y el CSV dice 0 en vez de «null». El salario en 0 ya entra desde V750-2. Montos negativos, horas en 0, monedas con dígitos y un pago sin intereses o sin póliza (V750-7) se siguen rechazando. Espera el visto bueno de Wilmer: deshace esa parte de a3, que decía rechazar.
 Prueba nueva `pruebas/campostest.py` (cada caso falla con v7.49). Lo que cambia textos o comportamiento visible (rechazar montos que no se entienden con un mensaje, topes, largo de nombres, stickers por error de dedo) espera decisión de Wilmer: lista b del plan.
 
+**v7.51 (2026-10-01):** arreglos de la revisión del código de v7.49 (R1–R10, lista 2b de `docs/investigacion/2026-09-30/SINTESIS-presupuesto-y-revision.md`), de la revisión en inglés (`docs/investigacion/2026-09-30/ingles/`) y de la verificación de v7.50 (V750). Un commit por arreglo; los 38 de código traen su prueba en `pruebas/v751/`, que falla con v7.50, y `pruebas/v751test.py` las corre todas. No hay texto nuevo en pantalla. Lo que sí cambia algo que se ve está marcado **Se ve** y espera el visto bueno de Wilmer.
+- R4-03 (y R8-04): guardar o quitar en una hoja de algo que el otro teléfono ya borró cierra la hoja, sin error, sin preguntar y sin devolverlo a los otros teléfonos.
+- R4-01: «Deshacer» del ahorro quita solo el movimiento elegido, aunque mientras tanto llegue un depósito del otro teléfono.
+- R4-02: «Sacar a los otros teléfonos» trae lo último de la bóveda vieja y lo junta (fusión de tres vías) antes de borrarla.
+- R1-02 (y R3-04, R5-03): un archivo o lo que llega sin salario, lo básico, el pago del mes o el ahorro se rechaza con el texto que ya existe (en null sigue entrando como 0); el archivo revisa también nombre, tema y onboarded.
+- R7-04 (y R3-06): recargar en la bienvenida retoma el paso, las respuestas y el idioma.
+- R7-01 (y R3-05): recargar mientras se edita una deuda en Armá tu plan vuelve a llenar el formulario; si la deuda ya no está, sale de la edición.
+- R7-03: atrás en la bienvenida cierra «Ya uso Homecoming en otro teléfono» y su confirmación (6e7 A).
+- R7-06: con una confirmación abierta, la hoja de abajo no se escribe, no se toca y no se arrastra; tocar el fondo responde «no». **Se ve:** la hoja queda oscurecida mientras se pregunta, como ya pasaba sin hoja.
+- R2-04: «vence el {día}» se acota al último día del mes de hoy (línea nueva en 6e7 E). **Se ve:** con día 31, en setiembre dice «vence el 30». El dato guardado y el .ics no cambian.
+- R2-03: si cambia el día con la app abierta, Hoy se pone al día al volver a la app o pasada la medianoche; con algo abierto espera para no perder lo escrito.
+- R2-08: el paso «Tu aguinaldo» vuelve cada año (línea nueva en 6f). **Se ve; falta que Wilmer lo apruebe.**
+- R2-09: el historial de Progreso dice «15 de septiembre de 2026», como la hoja de la deuda, en vez de «2026-09-15». **Se ve.**
+- R2-10 (y R6-06): la fecha de Hoy, el mes de la meta del ahorro y «₡17,500 al mes» salen de tres claves nuevas del diccionario con el mismo texto (regla 7).
+- R6-01 (y R10-05): los botones Tema y Ajustes se nombran para el lector de pantalla en el idioma de la app, y el del tema dice cuál está puesto (dos claves nuevas que solo se oyen: «Tema: {state}», «Ajustes»).
+- R10-03: el aviso de abajo se anuncia al lector y, al irse, sale del árbol de accesibilidad.
+- R10-04: las hojas, la confirmación y el recorrido tienen nombre para el lector (su título o su pregunta).
+- R10-06: el lector dice qué pestaña y qué opción quedaron elegidas (aria-current, aria-pressed).
+- R10-08: con «reducir movimiento», los accesos que bajan a una tarjeta saltan sin deslizarse.
+- R7-08: con teclado, la hoja guarda el foco, Escape hace lo mismo que atrás y al cerrar el foco vuelve a quien la abrió.
+- R6-09: las horas del CSV salen enteras de `payHours()`, suman igual que la app y sin salario la celda va vacía.
+- R6-08: el manifiesto describe la app en español, con la frase del README. **Se ve** al instalar en Android.
+- R9-01: al volver a la app se busca la versión nueva; si llegó, la app se recarga sola solo cuando no hay bienvenida, Armá tu plan, hoja, confirmación, recorrido ni campo con el cursor. **Se nota:** la app puede recargarse sola al volver.
+- R9-02: con señal que conecta pero no baja, la app abre desde la copia a los 3 s y la red sigue por detrás.
+- R9-05: si la app no cambió (mismo ETag, o misma fecha y tamaño), el service worker ya no la vuelve a escribir en la caché en cada apertura.
+- EN-03-T1: después de «Ya pagué», «Lo que sigue» y «Me cayó plata extra» vuelven al cambiar de pestaña, sin recargar.
+- EN-10-T1: una hoja abre arriba, no con el scroll de la anterior.
+- EN-01-T4: tocar el tema ya no borra el aviso que está en pantalla (bienvenida, Armá tu plan, respaldo).
+- EN-05-T3: la etiqueta de los stickers de código ya no se sale de la forma. **Se ve:** en las formas angostas la letra queda más chica y la forma 5 se encoge 6 %.
+- EN-06-T6: el día de cobro abre el teclado de números, no el decimal.
+- V750-1: los emojis compuestos (U+200D) ya no se parten en nombres, .ics y CSV, en la app y en el presupuesto.
+- V750-2: un teléfono con salario 0 se puede restaurar y conectar otra vez (corrección de a3).
+- V750-3: un invisible pegado junto a un monto (WhatsApp, Android) ya no lo divide entre mil, en la app y en el presupuesto.
+- V750-4: los campos que se llenan solos ya no escriben «1e+21».
+- V750-5: un pago con algún campo de 20 dígitos o más, o un IBAN pegado, no se guarda, como ya decía a2.
+- V750-6: el mes de un gasto del año, el día de pago y el día de cada deuda que llegan rotos se redondean y se acotan (1–12, 1–31) al abrir, restaurar, conectar y juntar.
+- V750-7: un pago, una deuda o un gasto del año al que le falta un campo no entra, con los avisos de siempre; un monto en null sigue entrando como 0.
+- V750-8: un pago viejo con null se pasa a 0 y ya no traba el respaldo, la clave ni el archivo (corrección de a3; espera el visto bueno de Wilmer).
+- V750-9: «Todas mis deudas» guardada por v7.49 ya no se borra al terminar Armá tu plan (corrección de a1).
+- A5b: plan de pruebas con personas (`docs/investigacion/PLAN-PRUEBAS-BETA.md`): primer uso en 8 momentos, grabar la pantalla, bloques 0b y 4b, sección 15. Solo documento; espera las 6 decisiones del encabezado.
+Sin integrar: A4 (espera calculada antes de cada descarga del CSV en `presupuestocheck.py`). Ya estaba resuelto por el commit 792bd49 con una espera fija de 250 ms en la misma línea, y la prueba pasa (512 escenarios). Cambiarla sería sobreescribir algo que funciona (regla 2) para ganar unos 5 s por corrida. Si Wilmer lo quiere, es una función en `pruebas/presupuestocheck.py`.
+Pruebas v7.51: las 24 de CLAUDE.md pasan (idioma 784 = 784; motor 240 + 400 escenarios sin diferencias; presupuesto 512 escenarios sin fallas; `v751test` nueva, 38 pruebas con assert, cada una falla con v7.50); cero errores de consola. `stktest` fallaba del 1 al 4 de cada mes con cualquier versión (el primer pago ganaba también «Madrugador»); ahora corre con reloj fijo.
+
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
 
 Regla: toda mecánica se explica en pantalla con una frase. Si la explicación honesta la mata, no entra. Nada "escondido".
