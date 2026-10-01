@@ -1698,7 +1698,11 @@ const RATE_CAP={'₡':36.48,'$':30.11};
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
 function isOnbDebt(d){return d.onb!=null?!!d.onb:(d.name===I18N.es.ob_debt_name||d.name===I18N.en.ob_debt_name);} /* v7.50 · la marca manda: una deuda que la persona llamó «Todas mis deudas» ya no se borra (g2-A2); las viejas sin marca, por el nombre */
 function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
-function monthsLabel(m){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
+function monthsLabel(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
+/* spec 6l (B5, con el pago anotado) · el mes 1 del motor es este mes. Si el pago de este mes de una deuda ya está anotado, su mes 1 es el que viene:
+   la fecha corre un mes, igual que «Termina en» y el .ics de una compra a cuotas. «N meses» siguen siendo los pagos que le faltan */
+function debtEndLabel(d,R){return monthsLabel(R.payoff[d.id],monthRegular(d).length?1:0);}
+function planEndLabel(ds,R){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(p>0&&monthRegular(d).length&&p+1>m+sh){m=p;sh=1;}});return monthsLabel(m,sh);}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
 function stepsList(){const L=[],mp=monthPayments(),pend=mp.filter(x=>!x.paid),mi=monthInterest(),now=today(),mo=now.getMonth(),dm=S.dismissed||{};
   if(S.debts.some(d=>d.balance>.005)&&S.budget<=monthCost())L.push({k:'under',t:t('st_under_t'),b:t('st_under_b'),a:'data-action="tab" data-tab="debts"'});
@@ -1768,8 +1772,8 @@ function wizBudgetPreview(){const raw=String($('wBudget').value||'').trim(),v=Ma
     let need=Math.ceil(hi/1000)*1000;if(need-1000>v&&ok(need-1000))need-=1000;
     x=`<p class="brk-note warn">${t('wz2_never',{need:money(need)})}</p>`;}
   else if(m>0&&v>=m)x=`<p class="brk-note">${t('wz2_total_q',{mins:M})}</p>`;
-  else if(v<1)x=`<p class="brk-note">${t('wz2_zero',{mins:M,m:monthsLabel(R.months)})}</p>`;
-  else if(!R0.ok)x=`<p class="brk-note">${t('wz2_ends',{m:monthsLabel(R.months)})}</p>`;
+  else if(v<1)x=`<p class="brk-note">${t('wz2_zero',{mins:M,m:planEndLabel(wiz.debts,R)})}</p>`;
+  else if(!R0.ok)x=`<p class="brk-note">${t('wz2_ends',{m:planEndLabel(wiz.debts,R)})}</p>`;
   else{const n=R0.months-R.months;x=`<p class="brk-note">${n>=1?t('wz2_sooner',{n,mins:M}):t('wz2_same')}</p>`;}
   $('wBudgetR').innerHTML=x;}
 function wizFundPreview(){const f=num('wFund');let x='';
@@ -1866,8 +1870,8 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>
       <div class="brk receipt" id="wSum">${brkRow(t('wz5_row_mins'),money(wizMins()))}<div class="brk-row rc-row"><span>${t('wz5_row_more')}</span><button class="rc-edit" data-action="wiz-to-pay">${t('r_change')}</button><strong>${money(Math.max(0,wiz.budget-wizMins()))}</strong></div>${brkRow(t('wz5_row_total'),money(wiz.budget),'tot')}</div>
       <p class="body">${Math.round(mpSum)===Math.round(wiz.budget)||!S.payments.some(p=>!p.extra&&p.date.startsWith(localISO().slice(0,7)))?t('wz5_month',{budget:money(mpSum)}):t('wz5_month_diff',{amount:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
-      <p class="body">${(nx=>wizLive()>1&&nx?t('wz5_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id]),min:money(fPay),next:esc(nx.name)}):t('wz5_one',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])}))(rank(wiz.debts,wiz.method).map(i=>wiz.debts[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])))}</p>
-      ${wizLive()>1?`<p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
+      <p class="body">${(nx=>wizLive()>1&&nx?t('wz5_first',{name:esc(f.name),m:debtEndLabel(f,R),min:money(fPay),next:esc(nx.name)}):t('wz5_one',{name:esc(f.name),m:debtEndLabel(f,R)}))(rank(wiz.debts,wiz.method).map(i=>wiz.debts[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])))}</p>
+      ${wizLive()>1?`<p class="body">${t('wz_all',{m:planEndLabel(wiz.debts,R)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
   v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
   if(st===1){['wMin','wLeft','wDue'].forEach(k=>$(k).addEventListener('input',wizCuoPreview));}
