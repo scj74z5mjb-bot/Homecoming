@@ -5,6 +5,9 @@ CHROME=_os.environ.get('CHROME') or None
 import asyncio,json,shutil,subprocess,sys,tempfile
 from PIL import Image,ImageDraw
 from playwright.async_api import async_playwright
+# v7.51 · reloj fijo: con el reloj del día, del 1 al 4 de cada mes el primer pago también ganaba «Madrugador» (s_early,
+# pagaste antes del 5) y drop_ok fallaba con cualquier versión de la app.
+RELOJ='2026-09-30T10:00:00-06:00'
 RAIZ=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..'))
 SCRIPT=_os.path.join(RAIZ,'herramientas','integrar_stickers.py')
 sys.path.insert(0,_os.path.dirname(SCRIPT)); from integrar_stickers import ORDEN
@@ -49,7 +52,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
     async def abrir(url,**kw):
-      ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='es-CR',**kw); pg=await ctx.new_page(); errs=[]
+      ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='es-CR',**kw); pg=await ctx.new_page(); await pg.clock.install(time=RELOJ); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(url); await pg.wait_for_timeout(300); return ctx,pg,errs
     # 2) el orden del script es el de ACH
