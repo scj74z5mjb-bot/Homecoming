@@ -1268,7 +1268,7 @@ function renderOnb(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
   const Q=[null,null,['ob_q1','ob_h1hint','debt'],['ob_q2','ob_h2hint','pay'],['ob_q3','ob_h3hint','sal']];
   if(onbStep===0){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><div class="onb-art">${houseArt()}</div><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
     <button class="btn wide" data-action="onb-next">${t('ob_start')}</button><button class="btn soft wide onb-2nd" data-action="onb-demo">${t('ob_demo')}</button>${/^https?:/.test(API)?`<button class="linkbtn" data-action="sync-join">${t('ob_join')}</button>`:''}
-    <div class="seg onb-lang"><button class="${S.lang==='es'?'on':''}" data-action="onb-lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" data-action="onb-lang" data-l="en">English</button></div><p class="hint onb-priv">${t('ob_privacy')}</p></section>`;}
+    <div class="seg onb-lang"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="onb-lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="onb-lang" data-l="en">English</button></div><p class="hint onb-priv">${t('ob_privacy')}</p></section>`;}
   else if(onbStep===1){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><h1 class="onb-q">${t('ob_name_q')}</h1><p class="lead">${t('ob_name_hint')}</p>
     <label for="onbName">${t('ob_name_label')}</label><input id="onbName" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="next" value="${esc(onbData.name)}">
     <button class="btn wide" data-action="onb-next">${t('ob_next')}</button><button class="btn soft wide onb-2nd" data-action="onb-skip">${t('ob_skip')}</button></section>`;setTimeout(()=>{const f=$('onbName');if(f)f.focus();},250);}
@@ -1288,8 +1288,8 @@ function headLabels(){$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const
 function wizDraft(){try{if(wiz)localStorage.setItem(KEY+'.wiz',JSON.stringify(wiz));else localStorage.removeItem(KEY+'.wiz');}catch(e){}} /* v7.34 · recargar no saca de Armá tu plan (6e9 D) */
 function onbDraft(){try{if(onb())localStorage.setItem(KEY+'.onb',JSON.stringify({s:onbStep,d:onbData,l:S.lang}));else localStorage.removeItem(KEY+'.onb');}catch(e){}} /* v7.51 · R7-04 · recargar en la bienvenida no vuelve al paso 0: paso, respuestas e idioma se guardan como el borrador de Armá tu plan y se retoman al arrancar */
 function render(keep){wizDraft();onbDraft();if(onb()){renderOnb();navSync();return;}if(wiz){renderWiz();navSync();return;}document.body.classList.remove('onb-mode');const _v=$('view');if(lastTab&&lastTab!==tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches){_v.classList.remove('view-in');void _v.offsetWidth;_v.classList.add('view-in');}lastTab=tab;lastDay=localISO(); /* v7.51 · R2-03 · el día que se dibujó, para volver a dibujar si cambia */document.documentElement.lang=S.lang==='es'?'es-CR':'en';renderNav();headLabels();const v=$('view');v.innerHTML=({today:vToday,debts:vDebts,savings:vSavings,progress:vProgress})[tab]();if(keep!==true)window.scrollTo(0,0);checkAchievements(); /* v7.25 · render(true) deja la página donde estaba */if(tab==='progress'&&jarPending){const n=jarPending;jarPending=null;setTimeout(()=>jarDemo(n,jarState().fill),600);}if(!rolled[tab]||justPaid||rollNext){rolled[tab]=true;rollNext=false;v.querySelectorAll('[data-roll]').forEach(el=>slotRoll(el,+el.dataset.roll));}requestAnimationFrame(()=>v.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w));navSync();tipsMaybe();}
-function renderNav(){const items=[['today','tab_today','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['debts','tab_debts','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['savings','tab_savings','<path d="M5 12a7 7 0 0 1 14 0v3a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M12 5V3M9 19v2M15 19v2"/>'],['progress','tab_progress','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
-  $('nav').innerHTML=items.map(([k,l,p])=>`<button class="tab ${tab===k?'on':''}" data-action="tab" data-tab="${k}"><svg viewBox="0 0 24 24">${p}</svg>${t(l)}</button>`).join('');}
+function renderNav(){/* v7.51 · R10-06 · el lector sabe qué quedó elegido: aria-current en la pestaña, aria-pressed en .seg y .chip */const items=[['today','tab_today','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['debts','tab_debts','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['savings','tab_savings','<path d="M5 12a7 7 0 0 1 14 0v3a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M12 5V3M9 19v2M15 19v2"/>'],['progress','tab_progress','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
+  $('nav').innerHTML=items.map(([k,l,p])=>`<button class="tab ${tab===k?'on':''}"${tab===k?' aria-current="page"':''} data-action="tab" data-tab="${k}"><svg viewBox="0 0 24 24">${p}</svg>${t(l)}</button>`).join('');}
 
 function vToday(){
   const mp=monthPayments(),pend=mp.filter(x=>!x.paid),next=pend[0],total=mp.reduce((s,x)=>s+x.amount,0),paid=mp.filter(x=>x.paid).reduce((s,x)=>s+x.paidTotal,0);
@@ -1333,7 +1333,7 @@ function vDebts(){
   <section class="card" id="planCard"><span class="card-art">${art('scale')}</span><div class="eyebrow">${t('plan_h')}</div><div class="big">${money(S.budget)}</div><p class="money">${t('per_month')}</p>
     <p class="body">${budgetLine}</p>${order?`<p class="body" id="planOrder">${order}</p>`:''}
     <div class="eyebrow" style="margin-top:18px">${t('plan_order')}</div>
-    <div class="chips order"><button class="chip ${S.method==='snowball'?'on':''}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
+    <div class="chips order"><button class="chip ${S.method==='snowball'?'on':''}" aria-pressed="${S.method==='snowball'}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" aria-pressed="${S.method==='avalanche'}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
     <p class="hint methods-line">${t('plan_methods')} ${termBtn('snowball',false)} · ${termBtn('avalanche',false)}</p>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
     ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="dhist" data-id="${esc(x.d.id)}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):(x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t('wz5_min_more',{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t('wz5_min'))+' · '+t('due_on',{day:ordDay(dueThisMonth(x.d))})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B)})}</p>`:''}
@@ -1676,7 +1676,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
     <button class="btn wide" data-action="wiz-next">${t('wz_start')}</button><button class="btn soft wide onb-2nd" data-action="wiz-exit">${t('wz_later')}</button></section>`;}
   else if(st===1){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz1_eb')}</div><h1 class="onb-q">${wiz.edit!=null?t('wz1_edit_h'):t('wz1_h',{n:wiz.debts.length+1})}</h1><p class="lead">${t('wz1_sub')}</p>
     ${wiz.debts.length?`<div class="wz-list"><div class="hint" style="margin-top:0">${t('wz_list_h')}</div>${wiz.debts.map((d,i)=>`<div class="wz-item${wiz.edit===i?' on':''}"><button class="wz-ed" data-action="wiz-edit" data-i="${i}"><span>${esc(d.name)} · ${money(d.balance)}</span></button><button class="wz-rm" data-action="wiz-rm" data-i="${i}">${t('wz_remove')}</button></div>`).join('')}<p class="hint" style="margin:4px 0 2px">${t('wz_list_edit_h')}</p></div>`:''}
-    <div><label>${t('f_type')}</label><div class="seg" id="wType"><button class="on" data-action="wiz-type" data-v="card">${t('type_card')}</button><button data-action="wiz-type" data-v="loan">${t('type_loan')}</button></div><p class="hint">${t('wz_type_h')}</p></div>
+    <div><label>${t('f_type')}</label><div class="seg" id="wType"><button class="on" aria-pressed="true" data-action="wiz-type" data-v="card">${t('type_card')}</button><button aria-pressed="false" data-action="wiz-type" data-v="loan">${t('type_loan')}</button></div><p class="hint">${t('wz_type_h')}</p></div>
     <div><label for="wName">${t('f_name')}</label><input id="wName" placeholder="${t('name_ph')}" autocomplete="off"></div>
     <div><label for="wBal">${t('wz_bal_l')}</label><input id="wBal" inputmode="decimal" autocomplete="off"><p class="hint">${t('wz_bal_h')}</p></div>
     <div><label for="wApr">${t('wz_rate_l')}</label><input id="wApr" inputmode="decimal" autocomplete="off"><label class="wz-check"><input type="checkbox" id="wUnk"><span>${t('wz_rate_unknown')}</span></label><p class="hint" id="wUnkH" style="display:none">${t('wz_rate_unknown_h',{rate:String(capRate())})}</p><details class="wz-help"><summary>${t('wz_rate_where')}</summary><p class="hint">${t('wz_rate_help')}</p></details></div>
@@ -1812,7 +1812,7 @@ function slotRoll(el,target){if(!el)return;const s=hrs(target);if(matchMedia('(p
 function shDebt(id,fo){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'card',balance:'',apr:'',min:'',due:1,ins:0};const ty=debtType(d);
   openSheet(`<h3>${d.id?t('sh_debt_h'):t('sh_debt_new')}</h3>
   <div><label for="dName">${t('f_name')}</label><input id="dName" value="${esc(d.name)}" placeholder="${t('name_ph')}"></div>
-  <div><label>${t('f_type')}</label><div class="seg" id="dType" data-o="${esc(ty)}"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
+  <div><label>${t('f_type')}</label><div class="seg" id="dType" data-o="${esc(ty)}"><button class="${ty==='card'?'on':''}" aria-pressed="${ty==='card'}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" aria-pressed="${ty==='loan'}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
   <div class="two">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
   <div class="two">${field('dMin',t('f_min'),d.min)}${field('dDue',t('f_due'),d.due,'inputmode="numeric"')}</div>
   <div id="dInsWrap" style="display:${ty==='loan'?'':'none'}">${field('dIns',t('f_insm'),d.ins||0)}</div>
@@ -1833,7 +1833,7 @@ function shBudget(){const m=mins(),z=S.debts.filter(d=>d.balance<=.005&&d.min>0)
 
 function shWhatIf(k='extra'){const tg=targetDebt();
   openSheet(`<span class="card-art">${art('umbrella')}</span><h3>${t('sh_whatif_h')}</h3><p class="hint">${t('sh_whatif_sub')}</p>
-  <div class="chips" style="margin-top:12px">${['extra','raise','surprise','job'].map(x=>`<button class="chip ${x===k?'on':''}" data-action="whatif" data-k="${x}">${t('wi_'+x)}</button>`).join('')}</div>
+  <div class="chips" style="margin-top:12px">${['extra','raise','surprise','job'].map(x=>`<button class="chip ${x===k?'on':''}" aria-pressed="${x===k}" data-action="whatif" data-k="${x}">${t('wi_'+x)}</button>`).join('')}</div>
   ${k==='extra'?field('wAmt',t('wi_extra_amt'),300000):k==='raise'?field('wAmt',t('wi_raise_pct'),10):k==='surprise'?field('wAmt',t('wi_surprise_amt'),450000):''}
   <div class="result" id="wRes"></div>`);
   const run=()=>{const P=plan();let out='';const v=k==='job'?0:num('wAmt');
@@ -1872,7 +1872,7 @@ function shYearlyView(id){const y=S.yearly.find(x=>x.id===id);if(!y)return;const
 function shYearly(id){const y=S.yearly.find(x=>x.id===id)||{id:'',name:'',amount:'',month:12};
   openSheet(`<h3>${t('sh_yearly_h')}</h3><div><label for="yName">${t('f_name')}</label><input id="yName" value="${esc(y.name)}"></div>
   <div class="two">${field('yAmt',t('f_amount'),y.amount)}<div><label for="yMon">${t('f_month')}</label><select id="yMon">${t('month_names').split(',').map((m,i)=>`<option value="${i+1}" ${i+1===y.month?'selected':''}>${m}</option>`).join('')}</select></div></div>
-  <div><label>${t('yv_repeat')}</label><div class="seg" id="yRep" data-o="${y.once?1:0}"><button class="${y.once?'':'on'}" data-action="yrep" data-v="0">${t('yv_yearly')}</button><button class="${y.once?'on':''}" data-action="yrep" data-v="1">${t('yv_once')}</button></div></div>
+  <div><label>${t('yv_repeat')}</label><div class="seg" id="yRep" data-o="${y.once?1:0}"><button class="${y.once?'':'on'}" aria-pressed="${!y.once}" data-action="yrep" data-v="0">${t('yv_yearly')}</button><button class="${y.once?'on':''}" aria-pressed="${!!y.once}" data-action="yrep" data-v="1">${t('yv_once')}</button></div></div>
   <div class="btnrow"><button class="btn wide" data-action="yearly-save" data-id="${esc(y.id)}">${t('save')}</button></div>${y.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="yearly-remove" data-id="${esc(y.id)}">${t('remove')}</button></div>`:''}`);}
 
 /* v7.24 · hoja corta de gastos básicos (antes abría Ajustes completo) */
@@ -1882,15 +1882,15 @@ function shEss(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>${
 
 function shSettings(fo){const c=i18nCheck();
   openSheet(`<span class="card-art">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
-  <div><label>${t('set_lang')}</label><div class="seg"><button class="${S.lang==='es'?'on':''}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" data-action="lang" data-l="en">English</button></div></div>
-  <div><label>${t('set_theme')}</label><div class="seg">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div></div>
+  <div><label>${t('set_lang')}</label><div class="seg"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div></div>
+  <div><label>${t('set_theme')}</label><div class="seg">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" aria-pressed="${S.theme===x}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div></div>
   <h3 style="margin-top:22px">${t('set_numbers')}</h3>
   <div><label for="sName">${t('f_myname')}</label><input id="sName" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.name)}"></div>
   <div class="two">${field('sSal',t('f_salary'),S.salary)}${field('sHrs',t('f_hours'),S.hours)}</div><p class="hint">${t('sal_hint')}</p>
   <div class="two">${field('sEss',t('f_ess'),S.essentials)}${field('sPay',t('f_payday'),S.payday)}</div>
   ${field('sFund',t('f_fundm'),S.fund.monthly)}
   <div class="btnrow"><button class="btn wide" data-action="settings-save">${t('save')}</button></div>
-  <div><label>${t('set_currency')}</label><div class="chips">${['₡','$','€','£','MX$'].map(c=>`<button class="chip ${S.cur===c?'on':''}" data-action="currency" data-c="${c}">${c}</button>`).join('')}</div><p class="hint">${t('currency_hint')}</p></div>
+  <div><label>${t('set_currency')}</label><div class="chips">${['₡','$','€','£','MX$'].map(c=>`<button class="chip ${S.cur===c?'on':''}" aria-pressed="${S.cur===c}" data-action="currency" data-c="${c}">${c}</button>`).join('')}</div><p class="hint">${t('currency_hint')}</p></div>
   <h3 style="margin-top:22px">${t('set_demo_h')}</h3><p class="hint">${t(S.demo?'set_demo_hint':'set_demo_hint_own')}</p><div class="demo-list">${DEMOS.map(k=>`<button class="row-btn" data-action="demo-load" data-k="${k}"${S.demo===k?' aria-current="true"':''}><div class="name">${t('demo_'+k)}<small>${t('demo_'+k+'_b')}</small></div>${S.demo===k?'<span class="ok">✓</span>':'<span class="chev">›</span>'}</button>`).join('')}</div>
   ${syncBlock()}
   <h3 style="margin-top:22px">${t('set_data')}</h3><p class="hint">${t(SY?'data_hint_sync':'data_hint')}</p>
@@ -2038,7 +2038,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-add':{const r=wizRead();if(r.err){wizErr(r.err);break;}if(r.empty){wizErr(t('wz_err_bal'));break;}wizDir='fwd';if(wiz.edit!=null){const o=wiz.debts[wiz.edit];if(!$('wName').value.trim())r.d.name=o.name;wiz.debts[wiz.edit]={...o,...r.d,id:o.id};wiz.edit=null;}else wiz.debts.push(r.d);render();break;}
     case 'wiz-edit':{const i=+b.dataset.i;wiz.edit=i;wizDir='none';render();wizFill(wiz.debts[i]);break;}
     case 'wiz-cancel-edit':wiz.edit=null;wizDir='none';render();break;
-    case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>x.classList.toggle('on',x===b));const L=b.dataset.v==='loan';$('wInsWrap').style.display=L?'':'none';$('wMinL').textContent=t(L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(L?'wz_min_loan_h':'wz_min_card_h');break;}
+    case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});const L=b.dataset.v==='loan';$('wInsWrap').style.display=L?'':'none';$('wMinL').textContent=t(L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(L?'wz_min_loan_h':'wz_min_card_h');break;}
     case 'jar-demo':jarDemo(b.dataset.name);break;
     case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const was=new Set(ACH.filter(a=>a.done()).map(a=>a.id));const d=S.debts.find(x=>x.id===last.debt),k=principalOf(last);if(d&&isFinite(cents(d.balance+k)))d.balance=cents(d.balance+k); /* v7.25 · en céntimos: el saldo vuelve exacto */S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);if(!a)return false;const dio=last.gave?last.gave.includes(id):was.has(id);return !dio||a.done();}); /* v7.25 · solo se van los stickers que ese pago dio (pagos viejos sin «gave»: los que dejaron de cumplirse) */save();render(true);toast(t('undo_done'));});break;}
     case 'backup':downloadFile('homecoming-respaldo-'+localISO()+'.json',JSON.stringify(S,null,2),'application/json');break;
@@ -2086,8 +2086,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'pay-confirm':payConfirm(id);break;
     case 'extra':shExtra();break;
     case 'extra-confirm':extraConfirm();break;
-    case 'yrep':document.querySelectorAll('#yRep button').forEach(x=>x.classList.toggle('on',x===b));break;
-    case 'dtype':document.querySelectorAll('#dType button').forEach(x=>x.classList.toggle('on',x===b));$('dInsWrap').style.display=b.dataset.v==='loan'?'':'none';break;
+    case 'yrep':document.querySelectorAll('#yRep button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});break;
+    case 'dtype':document.querySelectorAll('#dType button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});$('dInsWrap').style.display=b.dataset.v==='loan'?'':'none';break;
     case 'edit':shDebt(id,b.dataset.f);break;
     case 'dhist':shHist(id,b.dataset.p);break;
     case 'debt-save':debtSave(id);break;
