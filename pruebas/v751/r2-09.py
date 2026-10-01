@@ -3,6 +3,9 @@ APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..
 CHROME=_os.environ.get('CHROME') or None
 # v7.51 · R2-09: el historial de Progreso mostraba la fecha cruda «2026-09-15» (docs/investigacion/2026-09-30/revision-codigo/R2.md).
 # Falla con v7.50 (la fila lleva esc(p.date)); pasa con fmtLong(p.date), en los dos idiomas, y la fecha cuadra con la hoja de la deuda.
+# Unión con el prototipo (spec 6l F4): Progreso B muestra los tres últimos pagos con la fecha en palabras, sin el año si es del año en curso
+# («15 de septiembre»; dateWords); la hoja de la deuda sigue con fmtLong («15 de septiembre de 2026»). Mismos casos y mismos assert: cambia lo que
+# esperan, y la hoja tiene que decir exactamente el mismo día y mes que Progreso, más el año.
 import asyncio,json,re
 from playwright.async_api import async_playwright
 
@@ -15,7 +18,7 @@ async def main():
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     await pg.goto(APP); await pg.wait_for_timeout(400)
     await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
-    for lang,esperado in (('es','15 de septiembre de 2026'),('en','September 15, 2026')):
+    for lang,esperado,esperado_hoja in (('es','15 de septiembre','15 de septiembre de 2026'),('en','September 15','September 15, 2026')):
       await pg.evaluate(f"S.lang='{lang}';save();tab='progress';render()"); await pg.wait_for_timeout(2300)
       fechas=await pg.evaluate("[...document.querySelectorAll('#view [data-action=dhist] .name small')].map(e=>e.textContent)")
       texto=await pg.evaluate("document.querySelector('#view').innerText")
@@ -28,7 +31,7 @@ async def main():
       assert fechas,R[lang]
       assert not crudas,R[lang]
       assert fechas[0]==esperado,R[lang]
-      assert hoja and hoja[0]==fechas[0],R[lang]
+      assert hoja and hoja[0]==esperado_hoja and hoja[0].startswith(fechas[0]),R[lang]
     R['errores_consola']=errs
     assert not errs,errs
     await b.close()
