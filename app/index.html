@@ -577,6 +577,8 @@ es:{
   wz_toast:"Tu plan está listo.",
   wz_in:"{n} meses ({date})",
   date_my:"{month} de {year}",
+  /* v7.51 · R2-10 · las tres frases que el código armaba por pedazos (regla 7); mismo texto que se veía */
+  date_my_plain:"{month} {year}", date_wdm:"{wd} {day} de {month}", per_mo_amt:"{amount} al mes",
   f_type:"Tipo",
   type_card:"Tarjeta",
   type_loan:"Préstamo",
@@ -929,6 +931,8 @@ en:{
   wz_toast:"Your plan is ready.",
   wz_in:"{n} months ({date})",
   date_my:"{month} {year}",
+  /* v7.51 · R2-10 */
+  date_my_plain:"{month} {year}", date_wdm:"{wd}, {month} {day}", per_mo_amt:"{amount} a month",
   f_type:"Type",
   type_card:"Card",
   type_loan:"Loan",
@@ -1184,7 +1188,7 @@ function payHours(){const h=hourly(),m={};if(!(h>0))return m;let c=0,prev=0;S.pa
 function jarState(){const h=hoursFloor(),next=MS.find(m=>m>h),prev=[...MS].reverse().find(m=>m<=h)||0,need=(next||MS[MS.length-1])-prev,have=h-prev;return{h,next,prev,need,have,fill:next?Math.min(1,have/need):1};}
 const startingDebt=()=>totalDebt()+principalPaid();
 function monthName(i){return t('month_names').split(',')[i];}
-function fmtDate(d){const days=t('days').split(',');const w=days[(d.getDay()+6)%7];const m=monthName(d.getMonth());return S.lang==='es'?`${w} ${d.getDate()} de ${m}`:`${w}, ${m} ${d.getDate()}`;}
+function fmtDate(d){const days=t('days').split(',');const w=days[(d.getDay()+6)%7];const m=monthName(d.getMonth());return t('date_wdm',{wd:w,day:d.getDate(),month:m});} /* v7.51 · R2-10 · el orden y el «de» viven en el diccionario (R6-06) */
 function ordDay(n){n=esc(n);return S.lang==='es'?n:n+(['th','st','nd','rd'][((n%100)>20||(n%100)<10)?n%10<4?n%10:0:0]);}
 function monthsText(m){if(m<1)return t('less_month');const r=Math.floor(m*10+1e-9)/10; /* v7.25 · hacia abajo, igual que la barra y los logros */if(r===1)return t('one_month');return t('n_months',{n:r});}
 
@@ -1405,7 +1409,7 @@ function vSavings(){
   /* v7.29 · el ahorro va por escalones (6e8 B): una semana de lo básico (× 12 ÷ 52), un mes, dos, tres; se muestra el siguiente */
   const steps=[[e*12/52,'goal_w'],[e,'goal_1'],[e*2,'goal_2'],[e*3,'goal_3']],nxt=steps.find(x=>f<x[0]-.005);
   let goalLine='';if(f>=goal&&goal>0)goalLine=t('sav_goal_done');else if(e>0&&nxt){const miss=Math.ceil(nxt[0]-f);const n=S.fund.monthly>=1?Math.ceil(miss/S.fund.monthly):Infinity,d=today();d.setDate(1);if(n<=600)d.setMonth(d.getMonth()+n); /* v7.50 · con ₡0,01 al mes o una meta enorme salía «undefined NaN» o un año de 5 cifras (g4-A4, g5-A4): más de 50 años se dice como sin monto al mes */
-    if(n<=600&&isFinite(d.getTime()))goalLine=t('sav_goal',{missing:money(miss),monthly:money(S.fund.monthly),when:monthName(d.getMonth())+' '+d.getFullYear()});else goalLine=t('sav_goal_nomo',{missing:money(miss)});}
+    if(n<=600&&isFinite(d.getTime()))goalLine=t('sav_goal',{missing:money(miss),monthly:money(S.fund.monthly),when:t('date_my_plain',{month:monthName(d.getMonth()),year:d.getFullYear()}) /* v7.51 · R2-10 */});else goalLine=t('sav_goal_nomo',{missing:money(miss)});}
   const ym=yearlyMonthly(),ag=S.aguinaldo;let agi='';if(ag>0){const toFund=Math.min(Math.max(0,goal-f),Math.round(ag*.5)),tg=targetDebt(),toDebt=tg?Math.min(tg.balance,Math.round((ag-toFund)*.7)):0,you=ag-toFund-toDebt;agi=t('agui_plan',{amount:money(ag),fund:money(toFund),debt:money(toDebt),name:tg?esc(tg.name):'—',you:money(you)});}
   return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p><button class="how" data-action="tour" data-tt="savings">${t('ct_help')}</button>
   ${moneyTop()}
@@ -1414,7 +1418,7 @@ function vSavings(){
     ${goalLine?`<p class="body" style="margin-top:12px">${goalLine}</p>`:''}
     <div class="btnrow" id="fundBtns"><button class="btn soft" data-action="fund" data-k="add">${t('sav_add')}</button><button class="btn soft" data-action="fund" data-k="use">${t('sav_use')}</button></div>${fundLog().length||f>0?`<button class="btn soft wide small fl-open" data-action="fund-log">${t('fl_open')}</button>`:''}</section>
   <section class="card" id="yearlyCard"><span class="card-art">${art('receipt')}</span><div class="eyebrow">${t('eb_yearly')}</div><h2>${t('yearly_h')}</h2><p class="body" style="margin-bottom:8px">${S.yearly.length?t('yearly_sub',{monthly:money(ym)}):t('yearly_empty')}</p>
-    ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${gone?t('yv_once'):money(y.amount/12)+' '+t('per_mo_short')}</small></div><span class="chev">›</span></button>`;}).join('')}
+    ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${gone?t('yv_once'):t('per_mo_amt',{amount:money(y.amount/12)}) /* v7.51 · R2-10 · R6-06 */}</small></div><span class="chev">›</span></button>`;}).join('')}
     <button class="add" data-action="yearly" data-id="">+ ${t('add_yearly')}</button></section>
   <section class="card"><span class="card-art">${art('wings')}</span><div class="eyebrow">${t('agui_h')}</div><h2>${t('agui_t')}</h2><p class="body">${t('agui_sub')}</p>
     <label for="agui">${t('agui_amount')}</label><input inputmode="numeric" id="agui" value="${esc(ag?fmtIn(ag):'')}">${agi?`<p class="body" style="margin-top:14px">${agi}</p>`:''}</section>`;
