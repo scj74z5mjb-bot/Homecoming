@@ -1974,8 +1974,14 @@ const syncIdle=async()=>{while(syncBusy)await new Promise(r=>setTimeout(r,50));}
 async function syncConfirm(){const p=syncPend;if(!p)return;const v=normKey(($('syConf')||{}).value).slice(-4);if(v!==p.r.slice(-4)){syErr('sy_conf_bad');return;}syErr(''); /* v7.50 · se puede pegar la clave entera; el error viejo se borra (g5-A6, g5-A7) */
   /* v7.43 · la clave nueva se guarda al tocar, como en v7.41 (si la app se cierra, no se pierde); una vuelta vieja en camino ya no la toca porque
      syncNow revisa SY después de cada espera (syn-10). Después de esperar se revisa que nada haya cambiado: apagar, borrar u otra clave ganan. */
-  const sy={r:p.r,ver:null,base:null};SY=sy;syncPend=null;clearTimeout(syncT);syncSave();
-  if(p.old){try{const K=await syncKeys(p.old);await syncReq('DELETE','/v/'+K.vid,null,K.tok);}catch(e){}}
+  const o=SY,sy={r:p.r,ver:null,base:null};SY=sy;syncPend=null;clearTimeout(syncT);syncSave();
+  if(p.old){try{const K=await syncKeys(p.old);
+    /* v7.51 · R4-02 · antes de borrar la bóveda vieja se trae lo último que el otro teléfono ya respaldó y se junta con lo de aquí (la misma fusión de
+       tres vías de syncNow, con la versión común de la clave vieja); si no, un pago que ya estaba en el servidor se perdía para siempre en la clave nueva.
+       Lo que el otro teléfono nunca subió sí se queda allá (spec 6j). Si la red falla aquí, se sigue como antes: borrar y crear la nueva. */
+    if(o&&o.r===p.old){await syncIdle();try{const g=await syncReq('GET','/v/'+K.vid,null,K.tok);
+      if(g.s===200&&g.d.ver!==o.ver){const R=await unseal(K.key,g.d,K.vid);if(okShared(R)){const L=shared(),b=o.base?JSON.parse(o.base):null,M=b?merge3(b,L,R):R;if(SY===sy&&SJ(M)!==SJ(L)){applyShared(M);save(true);if(!wiz)render(true);}}}}catch(e){}}
+    await syncReq('DELETE','/v/'+K.vid,null,K.tok);}catch(e){}}
   await syncIdle();if(SY!==sy)return;await syncNow();if(SY!==sy)return;if($('syConf'))closeSheet(true);toast(SY.ver?t('sy_done'):t('sy_st_err'));}
 async function syncPair(){try{const K=await syncKeys(SY.r),code=[...rnd(10)].map(x=>B32[x&31]).join(''),P=await pairKey(code),p=await syncReq('PUT','/p/'+P.pid,await seal(P.key,{r:SY.r},P.pid));if(p.s!==201)throw 0;
   openSheet(`<h3>${t('sy_pair_btn')}</h3><p class="body">${t('sy_pair_b')}</p><p class="sync-key" id="syncCode">${groups(code,5)}</p><p class="hint">${t('sy_pair_note')}</p><div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`);}catch(e){toast(t('sy_err_net'));}}
