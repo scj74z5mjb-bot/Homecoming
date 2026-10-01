@@ -149,6 +149,15 @@ async def main():
     await pg.evaluate("wiz=null;render()")
     r=await paso4('small'); R['small_recommends_snowball']=r['rec']==['snowball']
     await pg.evaluate("wiz=null;render()")
+    # Camino C, ronda 1 (B1): los dos órdenes empiezan por la misma deuda (la más pequeña es también la más cara) y se separan después;
+    # el porqué no puede decir «frente a empezar por la más pequeña» ni «empezar por la más cara te ahorraría» (sería ella misma): habla de la segunda
+    await pg.evaluate("""closeSheet();loadDemo('cards');S.debts=[{id:'a',name:'Tarjeta chica',type:'card',balance:200000,apr:40,min:12000,due:5,ins:0},{id:'b',name:'Préstamo mediano',type:'loan',balance:900000,apr:30,min:30000,due:10,ins:0},{id:'c',name:'Préstamo grande',type:'loan',balance:600000,apr:12,min:20000,due:15,ins:0}];S.payments=[];S.budget=150000;S.planDone=false;save();tab='debts';render();wizOpen();wiz.step=4;render()"""); await pg.wait_for_timeout(350)
+    sf=await pg.evaluate("(()=>{const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');return {same:rank(wiz.debts,'snowball')[0]===rank(wiz.debts,'avalanche')[0]&&rank(wiz.debts,'snowball').join()!==rank(wiz.debts,'avalanche').join(),diff:money(Sn.interest-A.interest),h1:document.querySelector('.wz-sug h1').textContent,why:document.querySelector('.wz-why').textContent,door:document.querySelector('.wz-sug [data-action=wiz-pick]').textContent,sub:(document.querySelector('.wz-sug [data-action=wiz-pick] small')||{textContent:''}).textContent};})()")
+    R['same_first_why_is_true']=sf['same'] and 'Tarjeta chica' in sf['h1'] and sf['why'].startswith('Es la más pequeña y también la que cobra más intereses. Después, seguir por la más cara te ahorraría '+sf['diff']) and 'empezar por' not in sf['why'] and sf['door'].startswith('Después de Tarjeta chica, mejor seguir por Préstamo mediano') and sf['sub']==''
+    await pg.click('.wz-sug [data-action=wiz-pick]'); await pg.wait_for_timeout(350)
+    sf2=await pg.evaluate("({pick:document.querySelector('.wz-sug').dataset.pick,h1:document.querySelector('.wz-sug h1').textContent,why:document.querySelector('.wz-why').textContent,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent,door:document.querySelector('.wz-sug [data-action=wiz-pick]').textContent,sub:(document.querySelector('.wz-sug [data-action=wiz-pick] small')||{textContent:''}).textContent})")
+    R['same_first_swap_why_is_true']=sf2['pick']=='avalanche' and sf2['h1']=='Tu plan empieza por Tarjeta chica' and sf2['why']=='Es la más pequeña y también la que cobra más intereses. Después, seguir por Préstamo mediano te ahorra '+sf['diff']+' de intereses frente a seguir por la más pequeña.' and sf2['btn']=='Seguir con Tarjeta chica' and sf2['door'].startswith('Después de Tarjeta chica, mejor seguir por Préstamo grande') and sf2['sub']=='Es el orden que te sugiero'
+    await pg.evaluate("wiz=null;render()")
     R['errors_demo']=errs; await ctx.close()
 
     # 6) pago al mes sin «extra» confuso; faltante sin rojo

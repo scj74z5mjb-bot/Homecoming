@@ -556,7 +556,13 @@ es:{
   wz4_why_snow_cheaper:"Es la más pequeña y además te ahorra {amount} de intereses frente a empezar por la más cara.",
   wz4_why_equal:"Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en {m}.",
   wz4_why_same:"Es la más pequeña y también la que cobra más intereses. Se empieza por ella de cualquier forma.",
-  wz4_go:"Dale, por esa", wz4_keep:"Seguir con {name}", wz4_door_other:"Mejor empezar por {name}", wz4_door_sug:"Es la que te sugiero", wz4_door_then:"Después de {name}, mejor seguir por {next}",
+  wz4_why_then_aval:"Es la más pequeña y también la que cobra más intereses. Después, seguir por {next} te ahorra {amount} de intereses frente a seguir por la más pequeña.",
+  wz4_why_then_aval_costs:"Es la más pequeña y también la que cobra más intereses. Después, seguir por la más pequeña te ahorraría {amount} de intereses.",
+  wz4_why_then_tiny:"Es la más pequeña y también la que cobra más intereses. Después da casi igual por cuál sigás.",
+  wz4_why_then_snow:"Es la más pequeña y también la que cobra más intereses. Después, seguir por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.",
+  wz4_why_then_snow_costs:"Es la más pequeña y también la que cobra más intereses. Después, seguir por la más cara te ahorraría {amount} de intereses.",
+  wz4_why_then_snow_cheaper:"Es la más pequeña y también la que cobra más intereses. Después, seguir por {next} te ahorra {amount} de intereses frente a seguir por la más cara.",
+  wz4_go:"Dale, por esa", wz4_keep:"Seguir con {name}", wz4_door_other:"Mejor empezar por {name}", wz4_door_sug:"Es la que te sugiero", wz4_door_then:"Después de {name}, mejor seguir por {next}", wz4_door_sug_then:"Es el orden que te sugiero",
   wz_all:"Terminás todo en {m}.",
   /* 6l · D3-A, sin apodos: una sola hoja «¿Cuál me conviene?» (máximo 70 palabras, dos tamaños de letra) con un ejemplo de números redondos y la regla dicha en plata */
   why_h:"¿Cuál me conviene?", why_order_door:"¿Por qué este orden?", sheet_ok:"Entendido",
@@ -915,7 +921,13 @@ en:{
   wz4_why_snow_cheaper:"It is the smallest and it also saves you {amount} in interest compared with starting with the most expensive.",
   wz4_why_equal:"It hardly matters which one you start with. It is the smallest: you see it at zero in {m}.",
   wz4_why_same:"It is the smallest and also the one that charges the most interest. You start with it either way.",
-  wz4_go:"OK, that one", wz4_keep:"Keep going with {name}", wz4_door_other:"Rather start with {name}", wz4_door_sug:"That is the one I suggest", wz4_door_then:"After {name}, rather continue with {next}",
+  wz4_why_then_aval:"It is the smallest and also the one that charges the most interest. After it, continuing with {next} saves you {amount} in interest compared with continuing with the smallest.",
+  wz4_why_then_aval_costs:"It is the smallest and also the one that charges the most interest. After it, continuing with the smallest would save you {amount} in interest.",
+  wz4_why_then_tiny:"It is the smallest and also the one that charges the most interest. After it, it hardly matters which one you continue with.",
+  wz4_why_then_snow:"It is the smallest and also the one that charges the most interest. After it, continuing with the most expensive would save you {amount} in interest, less than a week of your work.",
+  wz4_why_then_snow_costs:"It is the smallest and also the one that charges the most interest. After it, continuing with the most expensive would save you {amount} in interest.",
+  wz4_why_then_snow_cheaper:"It is the smallest and also the one that charges the most interest. After it, continuing with {next} saves you {amount} in interest compared with continuing with the most expensive.",
+  wz4_go:"OK, that one", wz4_keep:"Keep going with {name}", wz4_door_other:"Rather start with {name}", wz4_door_sug:"That is the one I suggest", wz4_door_then:"After {name}, rather continue with {next}", wz4_door_sug_then:"That is the order I suggest",
   wz_all:"Everything is paid in {m}.",
   why_h:"Which is best for me?", why_order_door:"Why this order?", sheet_ok:"Got it",
   why_aval:"Most expensive first: less interest.",
@@ -1665,8 +1677,12 @@ function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filte
 function wizTarget(m){const sp=monthSplit(wiz.debts,wiz.budget,m),i=sp.target!=null?sp.target:rank(wiz.debts,m)[0];return i!=null?wiz.debts[i]:null;}
 /* la línea del porqué, en plata y comparada con el otro orden; nunca dice un ahorro que no existe. La regla de 40 horas sigue en el motor (recA); aquí se dice en colones.
    «Casi igual»: menos de una hora de tu trabajo de diferencia (sin salario, menos de ₡1,000). */
-function wizWhy(pick,me,R,diff,dh,same){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'});
+function wizWhy(pick,me,R,diff,dh,same,nx){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'});
   if(same)return t('wz4_why_same');
+  /* 6l · los dos órdenes empiezan por la misma deuda y se separan después: el ahorro viene de la segunda (nx), no de empezar por otra */
+  if(nx){const next=esc(nx.name);if(tiny)return t('wz4_why_then_tiny');
+    if(pick==='avalanche')return diff>0?t('wz4_why_then_aval',{next,amount:money(diff)}):t('wz4_why_then_aval_costs',{amount:money(-diff)});
+    if(diff<0)return t('wz4_why_then_snow_cheaper',{next,amount:money(-diff)});if(H&&dh<40)return t('wz4_why_then_snow',{amount:money(diff)});return t('wz4_why_then_snow_costs',{amount:money(diff)});}
   if(pick==='avalanche'){const apr=esc(String(me.apr));if(tiny)return t('wz4_why_aval_tiny',{apr});if(diff>0)return t('wz4_why_aval',{apr,amount:money(diff)});return t('wz4_why_aval_costs',{apr,amount:money(-diff)});}
   if(tiny)return t('wz4_why_equal',{m});if(diff<0)return t('wz4_why_snow_cheaper',{amount:money(-diff)});if(H&&dh<40)return t('wz4_why_snow',{m,amount:money(diff)});return t('wz4_why_snow_costs',{m,amount:money(diff)});}
 /* 6l · D3-A, sin apodos: una sola hoja «¿Cuál me conviene?» para los dos órdenes (antes había una por método, con «Bola de nieve» y «Avalancha»).
@@ -1700,9 +1716,10 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       /* 6l · Camino C (spec 6l A, F4): una deuda sugerida, el porqué en plata, un botón «Dale, por esa» y la otra en una fila-puerta.
          Al revisar un plan ya armado, arriba va la tuya («Seguir con…») y la sugerida pasa a la fila-puerta. Si los dos órdenes son el mismo, no hay fila-puerta. */
       const sug=recA?'avalanche':'snowball',pick=wiz.pick,other=pick==='avalanche'?'snowball':'avalanche',me=wizTarget(pick),ot=wizTarget(other),isSug=same||pick===sug;
-      const why=wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same),sub=isSug?'':`<small>${t('wz4_door_sug')}</small>`;let swap='';
-      if(!same&&ot){if(ot!==me)swap=door('wiz-pick',t('wz4_door_other',{name:esc(ot.name)})+sub,'',` data-m="${other}"`);
-        else{const nx=rank(wiz.debts,other).map(i=>wiz.debts[i]).find(d=>d!==me);if(nx)swap=door('wiz-pick',t('wz4_door_then',{name:esc(me.name),next:esc(nx.name)})+sub,'',` data-m="${other}"`);}}
+      const after=m=>rank(wiz.debts,m).map(i=>wiz.debts[i]).find(d=>d!==me),sameFirst=!same&&ot===me; /* mismo primer blanco, órdenes que se separan después */
+      const why=wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same,sameFirst?after(pick):null),sub=isSug?'':`<small>${t(sameFirst?'wz4_door_sug_then':'wz4_door_sug')}</small>`;let swap='';
+      if(!same&&ot){if(!sameFirst)swap=door('wiz-pick',t('wz4_door_other',{name:esc(ot.name)})+sub,'',` data-m="${other}"`);
+        else{const nx=after(other);if(nx)swap=door('wiz-pick',t('wz4_door_then',{name:esc(me.name),next:esc(nx.name)})+sub,'',` data-m="${other}"`);}}
       x=`<section class="onb wiz wz-sug" data-dir="${wizDir}" data-pick="${esc(pick)}" data-sug="${esc(sug)}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t(isSug?'wz4_sug_h':'wz4_mine_h',{name:esc(me.name)})}</h1><p class="lead wz-why">${why}</p>
       <button class="btn wide" data-action="wiz-choose" data-m="${esc(pick)}">${isSug?t('wz4_go'):t('wz4_keep',{name:esc(me.name)})}</button>
       <div class="doors">${swap}${door('method-info',t('why_h'))}</div></section>`;}}
