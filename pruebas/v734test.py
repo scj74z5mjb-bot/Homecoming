@@ -26,7 +26,7 @@ async def main():
     R['week_shown']=await pg.evaluate("document.getElementById('mnWeek').textContent.includes(money(weekAmount()))")
     mc=await pg.inner_text('#moneyCard'); R['card_simple']=mc.count('\n\n')<=3 and 'por día' not in mc and 'quincena' not in mc  # v7.34 · pedido de Wilmer: número, una línea y el enlace
     R['card_one_font_line']=await pg.evaluate("document.querySelectorAll('#moneyCard p').length<=2")
-    await pg.click('#moneyCard'); await w(pg)
+    await pg.click('#moneyCard .door'); await w(pg)
     R['card_opens_receipt']=await pg.evaluate("document.querySelector('#sheetBody .receipt')!==null")
     rec=await pg.evaluate("[...document.querySelectorAll('#sheetBody .receipt .tot strong')].map(x=>x.textContent)")
     R['receipt_same_number']=await pg.evaluate(f"{json.dumps(rec)}.includes(money(freeCash()))")

@@ -174,7 +174,7 @@ async def main():
       await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350)
       hoy=await pg.evaluate("+document.querySelector('#hoursCard [data-roll]').dataset.roll")
       await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(350)
-      await pg.click('#totalCard'); await pg.wait_for_timeout(400)
+      await pg.click('#totalCard .door'); await pg.wait_for_timeout(400)
       tt=await pg.evaluate("""(()=>{const rows=[...document.querySelectorAll('#sheetBody .row-btn small')].map(s=>s.innerText);
         const live=S.debts.filter(d=>d.balance>.005);
         const hs=rows.map(x=>{const m=x.match(/([\d,]+)\s+h/);return m?+m[1].replace(/,/g,''):0}),ps=rows.map(x=>{const m=x.match(/^(\d+)%/);return m?+m[1]:0});
@@ -199,7 +199,7 @@ async def main():
     await pg.evaluate("loadDemo('base');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
     lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:+(b.querySelector('.amt small')||{textContent:'0'}).textContent.replace(/[^0-9]/g,'')}))""")
     tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
-    await pg.click('#totalCard'); await pg.wait_for_timeout(400)
+    await pg.click('#totalCard .door'); await pg.wait_for_timeout(400)
     rng=await pg.evaluate("""Object.fromEntries([...document.querySelectorAll('#sheetBody .row-btn')].map(b=>[b.querySelector('.name').firstChild.textContent.trim(),+b.querySelector('small').innerText.match(/([0-9,]+)\\s+h/)[1].replace(/,/g,'')]))""")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     hn=await pg.evaluate("shHist(S.debts[1].id);S.debts[1].name"); await pg.wait_for_timeout(400)
@@ -213,7 +213,7 @@ async def main():
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     # «Otras N»: su % es la suma de los % de sus filas
     await pg.evaluate("""S.debts=[2490000,2190000,1990000,1790000,550000,330000,330000,330000].map((b,i)=>({id:'o'+i,name:'Deuda '+(i+1),type:'card',balance:b,apr:20,min:20000,due:5,ins:0}));S.payments=[];save();tab='debts';render()"""); await pg.wait_for_timeout(300)
-    await pg.click('#totalCard'); await pg.wait_for_timeout(400)
+    await pg.click('#totalCard .door'); await pg.wait_for_timeout(400)
     ot=await pg.evaluate("""(()=>{const labs=[...document.querySelectorAll('#sheetBody svg.ring .ring-pct')].map(t=>+t.textContent.replace('%',''));
       const rows=[...document.querySelectorAll('#sheetBody .row-btn small')].map(s=>+(s.innerText.match(/^(\\d+)%/)||[0,0])[1]);return {labs,rows};})()""")
     R['others_label_sums_rows']=len(ot['rows'])==8 and ot['labs'][-1]==sum(ot['rows'][5:])

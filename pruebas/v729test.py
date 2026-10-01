@@ -60,7 +60,7 @@ async def main():
     await pg.fill('#dBal','600000'); await pg.click('[data-action=debt-save]'); await w(pg)
     s=await st(pg); R['form_save_returns_to_debt']=s['cur'] and s['cur'].startswith('hist:') and '600,000' in await pg.inner_text('#sheetBody')
     await pg.evaluate("closeSheet(true)"); await w(pg)
-    await pg.click('#totalCard'); await w(pg)
+    await pg.click('#totalCard .door'); await w(pg)
     await pg.click('#sheetBody .row-btn >> nth=0'); await w(pg)
     s=await st(pg); R['total_row_opens_debt_view']=s['cur'].startswith('hist:') and s['stack']==1
     await pg.go_back(); await w(pg)
