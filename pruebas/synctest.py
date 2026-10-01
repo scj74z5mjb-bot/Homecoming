@@ -27,14 +27,15 @@ async def main():
       await pg.goto(APP); await pg.wait_for_timeout(300)
       return ctx,pg
     async def w(pg,ms=300): await pg.wait_for_timeout(ms)
-    async def settings(pg): await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
+    async def settings(pg): await pg.evaluate("closeSheet(true);shSettings();shSync()"); await w(pg)  # v7.52 · Ajustes B: el respaldo vive detrás de «Tu respaldo ›»
+    async def more(pg): await pg.evaluate("closeSheet(true);shSettings();shMore()"); await w(pg)
     shared="JSON.stringify(shared())"
 
     # 1) teléfono A: activar
     ca,A=await tel()
     await A.evaluate("S=sample();S.onboarded=true;S.toured=true;S.name='Ana';S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();render()"); await w(A)
     await settings(A)
-    R['off_block']=await A.evaluate("!!document.querySelector('[data-action=sync-on]')&&!!document.querySelector('[data-action=sync-join]')&&document.body.innerText.includes('Respaldo y otros teléfonos')")
+    R['off_block']=await A.evaluate("!!document.querySelector('[data-action=sync-on]')&&!!document.querySelector('[data-action=sync-join]')&&document.body.innerText.includes('Tu respaldo')")
     await A.click('[data-action=sync-on]'); await w(A)
     key=await A.inner_text('#syncKey')
     R['key_format']=len(key)==39 and key.count('-')==7 and all(c in '0123456789ABCDEFGHJKMNPQRSTVWXYZ-' for c in key)
@@ -128,13 +129,13 @@ async def main():
 
     # 7) a 320 px la clave no se sale de la pantalla
     ce,E=await tel(320)
-    await E.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();render();shSettings()"); await w(E)
+    await E.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();render();shSettings();shSync()"); await w(E)
     await E.click('[data-action=sync-on]'); await w(E)
     R['key_fits_320']=await E.evaluate("(()=>{const r=$('syncKey').getBoundingClientRect();return r.right<=innerWidth&&r.left>=0&&document.documentElement.scrollWidth<=innerWidth})()")
     await ce.close()
 
     # 8) borrar todo con respaldo avisa que la copia sigue; borrar la copia del servidor
-    await settings(A); await A.click('[data-action=reset]'); await w(A)
+    await more(A); await A.click('[data-action=reset]'); await w(A)
     R['reset_says_copy_stays']='La copia cerrada sigue en el servidor' in await A.evaluate("$('confirmText').textContent")
     await A.click('#confirmNo'); await w(A)
     vid2=await A.evaluate("SYK.vid")

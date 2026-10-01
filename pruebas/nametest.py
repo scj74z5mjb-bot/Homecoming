@@ -57,7 +57,7 @@ async def main():
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.fill('#sName','Wilmer'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(300)
     await pg.reload(); await pg.wait_for_timeout(500)
     R['reload_keeps']=(await pg.evaluate(h1))=='Hola, Wilmer'
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=more]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
     await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
     R['reset_clears']=await pg.evaluate("document.getElementById('onbName').value")=='' and not await pg.evaluate("S.name")

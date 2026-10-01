@@ -202,6 +202,7 @@ async def main():
     # borrar todo desde una hoja encima de otra
     await pg.evaluate("closeSheet(true);loadDemo('base');save();tab='today';render();shUntil()"); await w(pg)
     await pg.click('.receipt .rc-edit[data-f=sSal]'); await w(pg)
+    await pg.click('[data-action=more]'); await w(pg)
     await pg.click('[data-action=reset]'); await w(pg); await pg.click('#confirmYes'); await w(pg,500)
     R['reset_closes_all']=await pg.evaluate("onb()&&!sheetOpen()&&SH.length===0")
     # abrir una hoja termina el recorrido

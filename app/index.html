@@ -136,11 +136,12 @@ input::placeholder{color:var(--faint)}
 .confirm{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:26;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:12px 22px 20px;max-width:520px;margin:0 auto;transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.8,.2,1);font-size:1.0625rem;line-height:1.45}.confirm.open{transform:none}.confirm p{margin:6px 0 4px}
 /* v7.52 · puerta única (spec 6l, F4): toda puerta a más información es una fila de 44 px, azul, 17 px, con flecha; se toca la fila, no la tarjeta */
 .door{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:6px 0;background:none;border:0;font:inherit;font-size:1.0625rem;line-height:1.35;font-weight:600;color:var(--accent);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.door .chev{flex:none;font-size:1.375rem;line-height:1;color:var(--accent);opacity:.75}
+.door .dl{flex:1;min-width:0}.door .chev{flex:none;font-size:1.375rem;line-height:1;color:var(--accent);opacity:.75}
 .door small{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:1px}
 .door.danger{color:var(--red)}.door.danger .chev{color:var(--red)}
 .card .door{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px}
 .how{margin:-6px 0 14px}
+.doors{margin-top:22px;border-top:1px solid var(--hair)}.doors .door{border-bottom:1px solid var(--hair);padding:10px 0}
 body.touring{overflow-anchor:none}
 .tour-hole{position:fixed;z-index:28;border-radius:18px;box-shadow:0 0 0 3px var(--cta),0 0 0 9999px rgba(12,15,24,.62);pointer-events:none;transition:left .3s,top .3s,width .3s,height .3s}
 .tour{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
@@ -723,7 +724,7 @@ es:{
   sh_settings_h:"Ajustes", set_lang:"Idioma", set_theme:"Tema", th_auto:"Auto", th_light:"Claro", th_dark:"Oscuro",
   set_numbers:"Tus números", f_salary:"Salario neto al mes", f_hours:"Horas que trabajás al mes", f_ess:"Gastos básicos al mes", f_payday:"Día en que te pagan", f_fundm:"Ahorro al mes",
   set_check:"Textos revisados: {n} en español y {m} en inglés.", set_reset:"Borrar todo y empezar de cero",
-  data_hint_sync:"Además del respaldo automático, podés descargar un archivo de respaldo cuando querás.", set_sync_h:"Respaldo y otros teléfonos", sy_off_hint:"Tus números se guardan cerrados en nuestro servidor, con una llave que solo tienen tus teléfonos. Nosotros no la podemos abrir. Sirve si perdés el teléfono, si usás dos o si llevan el plan en pareja.", sy_on_btn:"Activar respaldo automático", sy_join_btn:"Tengo un código o una clave", ob_join:"Ya uso Homecoming en otro teléfono",
+  data_hint_sync:"Además del respaldo automático, podés descargar un archivo de respaldo cuando querás.", set_sync_door:"Tu respaldo", set_more:"Más", set_more_sub:"Moneda, ejemplos, archivos y recorrido", sy_off_hint:"Tus números se guardan cerrados en nuestro servidor, con una llave que solo tienen tus teléfonos. Nosotros no la podemos abrir. Sirve si perdés el teléfono, si usás dos o si llevan el plan en pareja.", sy_on_btn:"Activar respaldo automático", sy_join_btn:"Tengo un código o una clave", ob_join:"Ya uso Homecoming en otro teléfono",
   sy_key_h:"Tu clave de rescate", sy_key_b:"Anotala en papel o guardala fuera de este teléfono. Es la única forma de recuperar tus datos si perdés todos tus teléfonos. Nosotros no la tenemos y no la podemos recuperar.", sy_copy:"Copiar", sy_copied:"Copiada.", sy_saved_btn:"Ya la guardé",
   sy_conf_h:"Confirmá tu clave", sy_conf_b:"Para confirmar que la guardaste, escribí los últimos 4 caracteres.", sy_conf_bad:"No coinciden. Revisá tu clave.", sy_conf_btn:"Confirmar", sy_done:"Listo: tu respaldo está activado.",
   sy_st_now:"Respaldado hace un momento.", sy_st_at:"Respaldado hoy a las {time}.", sy_st_day:"Respaldado el {date}.", sy_st_off:"Sin conexión: se respalda cuando vuelva.", sy_st_err:"No se pudo respaldar. Se intenta de nuevo solo.",
@@ -1075,7 +1076,7 @@ en:{
   sh_settings_h:"Settings", set_lang:"Language", set_theme:"Theme", th_auto:"Auto", th_light:"Light", th_dark:"Dark",
   set_numbers:"Your numbers", f_salary:"Take-home pay a month", f_hours:"Hours you work a month", f_ess:"Essentials a month", f_payday:"Day you get paid", f_fundm:"Savings a month",
   set_check:"Strings checked: {n} in Spanish and {m} in English.", set_reset:"Erase everything and start over",
-  data_hint_sync:"Besides the automatic backup, you can download a backup file whenever you want.", set_sync_h:"Backup and other phones", sy_off_hint:"Your numbers are stored locked on our server, with a key that only your phones have. We cannot open it. It helps if you lose your phone, use two, or share the plan as a couple.", sy_on_btn:"Turn on automatic backup", sy_join_btn:"I have a code or a key", ob_join:"I already use Homecoming on another phone",
+  data_hint_sync:"Besides the automatic backup, you can download a backup file whenever you want.", set_sync_door:"Your backup", set_more:"More", set_more_sub:"Currency, samples, files and tour", sy_off_hint:"Your numbers are stored locked on our server, with a key that only your phones have. We cannot open it. It helps if you lose your phone, use two, or share the plan as a couple.", sy_on_btn:"Turn on automatic backup", sy_join_btn:"I have a code or a key", ob_join:"I already use Homecoming on another phone",
   sy_key_h:"Your rescue key", sy_key_b:"Write it on paper or keep it somewhere other than this phone. It is the only way to get your data back if you lose all your phones. We do not have it and cannot recover it.", sy_copy:"Copy", sy_copied:"Copied.", sy_saved_btn:"I saved it",
   sy_conf_h:"Confirm your key", sy_conf_b:"To confirm you saved it, type the last 4 characters.", sy_conf_bad:"They do not match. Check your key.", sy_conf_btn:"Confirm", sy_done:"Done: your backup is on.",
   sy_st_now:"Backed up a moment ago.", sy_st_at:"Backed up today at {time}.", sy_st_day:"Backed up on {date}.", sy_st_off:"Offline: it backs up when you are back online.", sy_st_err:"Could not back up. It will try again on its own.",
@@ -1286,7 +1287,7 @@ const ICON_SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stro
 function wizDraft(){try{if(wiz)localStorage.setItem(KEY+'.wiz',JSON.stringify(wiz));else localStorage.removeItem(KEY+'.wiz');}catch(e){}} /* v7.34 · recargar no saca de Armá tu plan (6e9 D) */
 function render(keep){wizDraft();if(onb()){renderOnb();navSync();return;}if(wiz){renderWiz();navSync();return;}document.body.classList.remove('onb-mode');const _v=$('view');if(lastTab&&lastTab!==tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches){_v.classList.remove('view-in');void _v.offsetWidth;_v.classList.add('view-in');}lastTab=tab;document.documentElement.lang=S.lang==='es'?'es-CR':'en';renderNav();$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view');v.innerHTML=({today:vToday,debts:vDebts,savings:vSavings,progress:vProgress})[tab]();if(keep!==true)window.scrollTo(0,0);checkAchievements(); /* v7.25 · render(true) deja la página donde estaba */if(tab==='progress'&&jarPending){const n=jarPending;jarPending=null;setTimeout(()=>jarDemo(n,jarState().fill),600);}if(!rolled[tab]||justPaid||rollNext){rolled[tab]=true;rollNext=false;v.querySelectorAll('[data-roll]').forEach(el=>slotRoll(el,+el.dataset.roll));}requestAnimationFrame(()=>v.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w));navSync();tipsMaybe();}
 /* v7.52 · puerta única (spec 6l, F4): fila azul con flecha; dice qué hay detrás. extra: atributos data-* ya escapados. */
-const door=(act,label,cls,extra)=>`<button class="door${cls?' '+cls:''}" data-action="${act}"${extra||''}>${label}<span class="chev" aria-hidden="true">›</span></button>`;
+const door=(act,label,cls,extra)=>`<button class="door${cls?' '+cls:''}" data-action="${act}"${extra||''}><span class="dl">${label}</span><span class="chev" aria-hidden="true">›</span></button>`;
 function renderNav(){const items=[['today','tab_today','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['debts','tab_debts','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['savings','tab_savings','<path d="M5 12a7 7 0 0 1 14 0v3a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M12 5V3M9 19v2M15 19v2"/>'],['progress','tab_progress','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
   $('nav').innerHTML=items.map(([k,l,p])=>`<button class="tab ${tab===k?'on':''}" data-action="tab" data-tab="${k}"><svg viewBox="0 0 24 24">${p}</svg>${t(l)}</button>`).join('');}
 
@@ -1877,6 +1878,8 @@ function shEss(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>${
   ${field('eEss',t('f_ess'),S.essentials||'')}
   <div class="btnrow"><button class="btn wide" data-action="ess-save">${t('save')}</button></div>`);setTimeout(()=>{const f=$('eEss');if(f)f.focus();},300);}
 
+/* v7.52 · Ajustes B (spec 6l, F5): solo lo tuyo. Idioma y tema arriba; nombre y tus números con un solo «Guardar»; al final dos puertas:
+   «Tu respaldo» (las hojas de 6j siguen igual detrás) y «Más» (moneda, ejemplos, archivos, recorrido y, de último y en rojo, «Borrar todo»). */
 function shSettings(fo){const c=i18nCheck();
   openSheet(`<span class="card-art">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
   <div><label>${t('set_lang')}</label><div class="seg"><button class="${S.lang==='es'?'on':''}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" data-action="lang" data-l="en">English</button></div></div>
@@ -1887,14 +1890,16 @@ function shSettings(fo){const c=i18nCheck();
   <div class="two">${field('sEss',t('f_ess'),S.essentials)}${field('sPay',t('f_payday'),S.payday)}</div>
   ${field('sFund',t('f_fundm'),S.fund.monthly)}
   <div class="btnrow"><button class="btn wide" data-action="settings-save">${t('save')}</button></div>
+  <div class="doors">${door('sync-sheet',t('set_sync_door'))}${door('more',`${t('set_more')}<small>${t('set_more_sub')}</small>`)}</div>`,{k:'settings',f:()=>shSettings()},fo?'#'+fo:null);}
+function shSync(){openSheet(`<h3>${t('set_sync_door')}</h3>${syncBlock()}`,{k:'sync',f:shSync});}
+function shMore(){openSheet(`<h3>${t('set_more')}</h3>
   <div><label>${t('set_currency')}</label><div class="chips">${['₡','$','€','£','MX$'].map(c=>`<button class="chip ${S.cur===c?'on':''}" data-action="currency" data-c="${c}">${c}</button>`).join('')}</div><p class="hint">${t('currency_hint')}</p></div>
   <h3 style="margin-top:22px">${t('set_demo_h')}</h3><p class="hint">${t(S.demo?'set_demo_hint':'set_demo_hint_own')}</p><div class="demo-list">${DEMOS.map(k=>`<button class="row-btn" data-action="demo-load" data-k="${k}"${S.demo===k?' aria-current="true"':''}><div class="name">${t('demo_'+k)}<small>${t('demo_'+k+'_b')}</small></div>${S.demo===k?'<span class="ok">✓</span>':'<span class="chev">›</span>'}</button>`).join('')}</div>
-  ${syncBlock()}
   <h3 style="margin-top:22px">${t('set_data')}</h3><p class="hint">${t(SY?'data_hint_sync':'data_hint')}</p>
   <div class="btnrow"><button class="btn soft" data-action="backup">${t('backup')}</button><button class="btn soft" data-action="csv">${t('csv')}</button></div>
   <div class="btnrow"><button class="btn soft wide" data-action="restore">${t('restore_btn')}</button></div>
   <div class="btnrow"><button class="btn soft wide" data-action="tour">${t('tour_btn')}</button></div>
-  <div class="btnrow"><button class="btn soft wide" data-action="reset">${t('set_reset')}</button></div>`,null,fo?'#'+fo:null);}
+  <div class="doors"><button class="door danger" data-action="reset">${t('set_reset')}</button></div>`,{k:'more',f:shMore});}
 
 /* ---------- respaldo cifrado (spec 6j, v7.37) ----------
    La clave de rescate (20 bytes al azar, 32 letras y números) es la llave: de ella salen con HKDF el número de la bóveda, la contraseña
@@ -1970,7 +1975,7 @@ function syncStatus(){if(!SY)return'';if(syncMsg)return t(syncMsg==='off'?'sy_st
   if(Date.now()-SY.at<90000)return t('sy_st_now');if(d.toDateString()===new Date().toDateString())return t('sy_st_at',{time:d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'})});return t('sy_st_day',{date:d.toLocaleDateString(loc,{day:'numeric',month:'long'})});}
 function syncShow(){const e=$('syncSt');if(e)e.textContent=syncStatus();}
 function syncBlock(){const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone,na=!/^https?:/.test(API);
-  return `<h3 style="margin-top:22px">${t('set_sync_h')}</h3>${na?`<p class="hint">${t('sy_na')}</p>`:''}${!inst&&!na?`<p class="hint">${t('sy_install')}</p>`:''}`+(SY?
+  return `${na?`<p class="hint">${t('sy_na')}</p>`:''}${!inst&&!na?`<p class="hint">${t('sy_install')}</p>`:''}`+(SY?
   `<p class="hint" id="syncSt" aria-live="polite">${syncStatus()}</p><div class="btnrow"><button class="btn soft wide" data-action="sync-pair">${t('sy_pair_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-show">${t('sy_show_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-rot">${t('sy_rot_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-stop">${t('sy_stop_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-del">${t('sy_del_btn')}</button></div>`:
   `<p class="hint">${t('sy_off_hint')}</p><div class="btnrow"><button class="btn wide" data-action="sync-on"${na?' disabled':''}>${t('sy_on_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-join"${na?' disabled':''}>${t('sy_join_btn')}</button></div>`);}
 const keyBox=r=>`<p class="sync-key" id="syncKey">${esc(groups(r,4))}</p><div class="btnrow"><button class="btn soft wide" data-action="sync-copy" data-v="${esc(groups(r,4))}">${t('sy_copy')}</button></div>`;
@@ -2047,7 +2052,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'demo-load':{const k=b.dataset.k,go=()=>{loadDemo(k);save();closeSheet(true);tab='debts';applyTheme();render();toast(t('demo_loaded',{name:t('demo_'+k)}));};
       if(S.demoSig===dataSig())go();else ask(t('demo_confirm',{name:t('demo_'+k)}),t('demo_confirm_ok'),true).then(y=>{if(y)go();});break;}
     case 'stk-zoom':shStk(id);break;
-    case 'currency':S.cur=b.dataset.c;save();shSettings();render(true);break;
+    case 'currency':S.cur=b.dataset.c;save();shMore();render(true);break;
     case 'theme':{const keep={};document.querySelectorAll('#view input').forEach(i=>{if(i.id)keep[i.id]=i.type==='checkbox'?i.checked:i.value;});const wt=document.querySelector('#wType .on');const wtv=wt?wt.dataset.v:null;
       S.theme=isDark()?'light':'dark';save();applyTheme();render(true);
       for(const id in keep){const el=$(id);if(!el)continue;if(el.type==='checkbox'){el.checked=keep[id];if(id==='wUnk'&&keep[id])el.dispatchEvent(new Event('change',{bubbles:true}));}else el.value=keep[id];}
@@ -2055,6 +2060,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
       if($('wBudgetR'))wizBudgetPreview();if($('wFundR'))wizFundPreview();break;}
     case 'theme-set':S.theme=b.dataset.t;save();applyTheme();shSettings();render(true);break;
     case 'settings':shSettings(b.dataset.f);break;
+    case 'sync-sheet':shSync();break; /* v7.52 · Ajustes B */
+    case 'more':shMore();break;
     case 'lang':S.lang=b.dataset.l;save();shSettings();render(true);break;
     case 'settings-save':S.name=cleanName(($('sName')||{}).value).slice(0,30);if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}if(edited('sHrs'))S.hours=num('sHrs')||173;if(edited('sEss'))S.essentials=num('sEss');if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1)); /* v7.50 · «15,5» daba 15 en Hoy y 16 en el calendario (R8-05) */if(edited('sFund'))S.fund.monthly=Math.round(num('sFund')); /* v7.43 · solo lo que cambiaste (syn-06) */save();closeSheet();render(true);break;
     case 'reset':ask(t(SY?'reset_confirm_sync':'reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);}catch(e){}SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);S=sample();S.lang=l;S.onboarded=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet(true);render();}});break;
@@ -2069,8 +2076,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'sync-show':if(SY)shSyncKey(SY.r,true);break;
     case 'sync-copy':try{navigator.clipboard.writeText(b.dataset.v).then(()=>toast(t('sy_copied')),()=>{});}catch(e){}break;
     case 'sync-rot':ask(t('sy_rot_confirm'),t('sy_rot_ok'),true).then(y=>{if(y&&SY){syncPend={r:b32(rnd(20)),old:SY.r};shSyncKey(syncPend.r);}});break;
-    case 'sync-stop':ask(t('sy_stop_confirm'),t('sy_stop_ok')).then(y=>{if(y){SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);shSettings();}});break;
-    case 'sync-del':ask(t('sy_del_confirm'),t('sy_del_ok'),true).then(async y=>{if(!y||!SY)return;try{const K=await syncKeys(SY.r),d=await syncReq('DELETE','/v/'+K.vid,null,K.tok);if(d.s!==204)throw 0;}catch(e){toast(t('sy_err_net'));return;}SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);shSettings();});break;
+    case 'sync-stop':ask(t('sy_stop_confirm'),t('sy_stop_ok')).then(y=>{if(y){SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);shSync();}});break;
+    case 'sync-del':ask(t('sy_del_confirm'),t('sy_del_ok'),true).then(async y=>{if(!y||!SY)return;try{const K=await syncKeys(SY.r),d=await syncReq('DELETE','/v/'+K.vid,null,K.tok);if(d.s!==204)throw 0;}catch(e){toast(t('sy_err_net'));return;}SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);shSync();});break;
     case 'close':if(confirmResolve){answer(false);}else closeSheet();break;
     case 'pay':shPay(id,b.dataset.amount);break;
     case 'pay-confirm':payConfirm(id);break;
