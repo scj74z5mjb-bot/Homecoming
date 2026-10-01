@@ -960,6 +960,7 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 - a12: «Deshacer» en el ahorro quita los stickers que dio ese movimiento (como en los pagos, 6e5 B).
 - a13: el borrador del presupuesto no muestra ∞, no parte emojis y el CSV no saca caracteres de control.
 - a14: el día de pago con decimales se redondea igual en Hoy y en el calendario.
+- Corrección de a3 en v7.51 (V750-8, verificación de v7.50): un dato que la app misma guardó se rechazaba y trababa el respaldo, la clave de rescate y el archivo. Un pago con el monto, los intereses o la póliza en null (lo dejaba un monto de más de 300 dígitos hasta v7.49) se pasa a 0 al abrir la app y antes de revisar lo que llega (archivo, otro teléfono, clave de rescate, rotar la clave); en pantalla ya se veía ₡0, y el CSV dice 0 en vez de «null». El salario en 0 ya entra desde V750-2. Montos negativos, horas en 0, monedas con dígitos y un pago sin intereses o sin póliza (V750-7) se siguen rechazando. Espera el visto bueno de Wilmer: deshace esa parte de a3, que decía rechazar.
 Prueba nueva `pruebas/campostest.py` (cada caso falla con v7.49). Lo que cambia textos o comportamiento visible (rechazar montos que no se entienden con un mensaje, topes, largo de nombres, stickers por error de dedo) espera decisión de Wilmer: lista b del plan.
 
 ## 9. Mecánicas de enganche: qué entra y qué no (2026-09-25)
