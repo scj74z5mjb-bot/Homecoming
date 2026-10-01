@@ -985,7 +985,7 @@ Prueba nueva `pruebas/campostest.py` (cada caso falla con v7.49). Lo que cambia 
 - R7-08: con teclado, la hoja guarda el foco, Escape hace lo mismo que atrás y al cerrar el foco vuelve a quien la abrió.
 - R6-09: las horas del CSV salen enteras de `payHours()`, suman igual que la app y sin salario la celda va vacía.
 - R6-08: el manifiesto describe la app en español, con la frase del README. **Se ve** al instalar en Android.
-- R9-01: al volver a la app se busca la versión nueva; si llegó, la app se recarga sola solo cuando no hay bienvenida, Armá tu plan, hoja, confirmación, recorrido ni campo con el cursor. **Se nota:** la app puede recargarse sola al volver.
+- R9-01: al volver a la app se busca la versión nueva; si llegó, la app se recarga sola solo cuando no hay bienvenida, Armá tu plan, hoja, confirmación, recorrido ni campo con el cursor, y después de que se va el aviso de abajo (F8: «Ya pagué» con una versión nueva esperando recargaba antes de «Pago registrado…» y del carrete). **Se nota:** la app puede recargarse sola al volver.
 - R9-02: con señal que conecta pero no baja, la app abre desde la copia a los 3 s y la red sigue por detrás.
 - R9-05: si la app no cambió (mismo ETag, o misma fecha y tamaño), el service worker ya no la vuelve a escribir en la caché en cada apertura.
 - EN-03-T1: después de «Ya pagué», «Lo que sigue» y «Me cayó plata extra» vuelven al cambiar de pestaña, sin recargar.

@@ -1531,7 +1531,10 @@ function sheetOpen(){const x=$('sheet');return !!x&&x.classList.contains('open')
 function askOpen(){const x=$('confirm');return !!x&&x.classList.contains('open');}
 function navLevels(){if(onb())return onbStep+(sheetOpen()?1+SH.length:0)+(askOpen()?1:0);let n=tab!=='today'?1:0;if(wiz)n+=1+wiz.step+(wiz.edit!=null?1:0);if(tourI>=0)n++;if(sheetOpen())n+=1+SH.length;if(askOpen())n++;return n;} /* v7.51 · R7-03 · en la bienvenida la hoja «Ya uso Homecoming en otro teléfono» (y una confirmación) también cuentan: atrás las cierra en vez de salir de la app (6e7 A) */
 /* v7.51 · R9-01 · la versión nueva del service worker se aplica recargando solo cuando no hay hoja, confirmación, recorrido, campo con el cursor ni Armá tu plan a medias; si hay, queda pendiente hasta que se cierre (navSync corre al cerrar) */
-let swPend=false;function swFresh(){if(!swPend)return;const a=document.activeElement;if(onb()||wiz||sheetOpen()||askOpen()||tourI>=0||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;swPend=false;setTimeout(()=>location.reload(),0);} /* la recarga va después del clic: un pushState de navSync en el mismo tick la cancelaría */
+let swPend=false;function swBusy(){const a=document.activeElement;return onb()||wiz||sheetOpen()||askOpen()||tourI>=0||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));}
+function swFresh(){if(!swPend||swBusy())return;swPend=false;setTimeout(swGo,700);} /* la recarga va después del clic: un pushState de navSync en el mismo tick la cancelaría */
+/* v7.51 · F8 · lo que sale al cerrar se ve antes de recargar: «Ya pagué» dibuja y avisa «Pago registrado…» a los 260 ms (carrete y «Logro nuevo» incluidos), y otros cierres avisan enseguida; se espera a que el aviso se vaya. Si mientras tanto se abrió algo, vuelve a quedar pendiente */
+function swGo(){if(swBusy()){swPend=true;return;}const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(swGo,300);return;}location.reload();}
 function navSync(){swFresh();if(NAV.quiet||NAV.pop)return;try{const st=history.state;NAV.h=st&&st.hc?st.h:0;const want=navLevels();
   if(want>NAV.h){while(NAV.h<want){history.pushState({hc:1,h:NAV.h+1},'');const now=history.state;if(!now||now.h!==NAV.h+1)break;NAV.h++;}}
   else if(want<NAV.h){NAV.quiet++;const d=want-NAV.h;NAV.h=want;history.go(d);}}catch(e){}}
