@@ -216,7 +216,7 @@ body.touring{overflow-anchor:none}
 .bcoin{position:relative;display:block;width:26px;height:26px;margin:-4px 0 0 1px}.bcoin img{width:100%;height:auto;display:block}.bcoin b{position:absolute;left:48%;top:48%;transform:translate(-50%,-52%);font:800 14px/1 system-ui,sans-serif;color:#252B3A}
 .burst path,.burst text{fill:#252B3A}
 @keyframes coinFly{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1;transform:translate(calc(var(--x)*.25),calc(var(--y)*.6)) scale(1)}100%{transform:translate(var(--x),calc(var(--y)*-.2 + 120px)) rotate(var(--r));opacity:0}}
-.jar-hero.full{animation:jarPop .5s cubic-bezier(.2,.9,.3,1.4)}
+.jar-hero.full{animation:jarPop .5s cubic-bezier(.2,.9,.3,1.4)}body.touring .jar-hero.full{animation:none} /* spec 6l G · con el recorrido abierto el tarrito no salta: el marco lo sigue al píxel */
 @keyframes jarPop{40%{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.burst,.jar-hero.full{animation:none;display:none}.jar-hero .coins-fill{transition:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -1745,6 +1745,10 @@ function startTour(tb,from){if(onb()||wiz)return;tourTab=TIPS[tb]?tb:'today';tab
   /* spec 6l A (F2) · si se cerró a medias, vuelve en el paso donde quedó; «¿Cómo funciona esta pantalla?» y «Ver el recorrido otra vez» empiezan desde el primero */
   const k=tipKey(tourTab),q=S.tourStep,at=from!=null?from:(q&&q.t===k?Number(q.i)||0:0);delete tourHold[k];tourI=Math.max(0,Math.min(tourL.length-1,Math.floor(at)))-1;tourStep(1);}
 function tourEl(){const x=tourL[tourI];return x?document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null):null;}
+/* spec 6l G · la caja de lo iluminado en reposo: si lo iluminado o algo que lo contiene está a media animación (el tarrito llega con jarPop, que lo agranda 3 %),
+   se mide como queda al terminar y se deja la animación donde estaba (en la misma tarea: no se ve). Antes se medía la caja agrandada y el marco quedaba 3–7 px corrido */
+function tourRect(el){const as=[];for(let e=el;e&&e.getAnimations;e=e.parentElement)e.getAnimations().forEach(a=>{let t=null;try{t=a.effect&&a.effect.getComputedTiming();}catch(x){}if(a.playState==='running'&&t&&isFinite(t.endTime)&&a.currentTime!=null)as.push([a,a.currentTime,t.endTime]);});
+  as.forEach(q=>{try{q[0].currentTime=q[2];}catch(x){}});const r=el.getBoundingClientRect();as.forEach(q=>{try{q[0].currentTime=q[1];}catch(x){}});return r;}
 /* spec 6l A (F2) · el recorrido no se rompe: la tarjeta va pegada a lo iluminado (debajo si cabe; si no, encima; si no cabe de ninguna forma,
    lo iluminado sube al tope y la tarjeta va debajo, sobre las pestañas). Una capa con recorte bloquea los toques fuera de lo iluminado, «Saltar» y «Siguiente»;
    tocar la capa mueve la tarjeta para que se vea que el teléfono no se pegó. */
@@ -1787,7 +1791,7 @@ function tourFrame(x0,y0,x1,y1,W,H,a){const L=$('tourLayer'),B=[0,1,2,3].map(i=>
    lo iluminado arriba y el marco sigue debajo de ella (#tourB4 oscurece de la tarjeta para abajo). Con lo iluminado en las pestañas, todo fijo */
 function tourLay(sy,anim,vuelo){if(tourI<0)return;const el=tourEl(),L=$('tourLayer'),h=$('tourHole'),c=$('tour'),s4=$('tourB4');
   if(!el){L.hidden=true;h.hidden=true;s4.hidden=true;return;}
-  const tb=!!el.closest('.tabs');if(sy==null||tb)sy=scrollY;const fx=tb||!!vuelo,{top0,bot0}=tourGeo(sy),de=document.documentElement,ch=c.offsetHeight,r=el.getBoundingClientRect();
+  const tb=!!el.closest('.tabs');if(sy==null||tb)sy=scrollY;const fx=tb||!!vuelo,{top0,bot0}=tourGeo(sy),de=document.documentElement,ch=c.offsetHeight,r=tourRect(el);
   /* vuelo: mientras la página va al paso, la capa va fija en la pantalla y el marco vuela de donde se ve a donde se va a ver (lo mueve la animación, no la página);
      al llegar, vuelve a la página (tourScroll → tourLay), en el mismo lugar a la vista */
   const a=anim&&!L.hidden?{dy:L.classList.contains('fx')===fx?0:fx?-scrollY:scrollY}:null; /* al abrir no hay de dónde venir */
@@ -1804,7 +1808,7 @@ function tourLay(sy,anim,vuelo){if(tourI<0)return;const el=tourEl(),L=$('tourLay
 /* antes de cada paso: si lo iluminado no se ve con su tarjeta, sube al tope (con espacio abajo si la página no da para subirlo). Devuelve a dónde va la página;
    el espacio de abajo solo crece mientras dura el recorrido (quitarlo entre pasos podía bajar la página de golpe) */
 function tourFit(el){const v=$('view');if(el.closest('.tabs'))return scrollY;
-  const ch=$('tour').offsetHeight,{top0,bot0}=tourGeo(),r=el.getBoundingClientRect();
+  const ch=$('tour').offsetHeight,{top0,bot0}=tourGeo(),r=tourRect(el);
   if(r.top>=top0&&r.bottom<=bot0&&(r.bottom+TP+TG+ch<=bot0||r.top-TP-TG-ch>=top0))return scrollY;
   const want=Math.round(window.scrollY+r.top-14),max=document.documentElement.scrollHeight-innerHeight;
   if(want>max)v.style.paddingBottom=(parseFloat(getComputedStyle(v).paddingBottom)+want-max)+'px';
@@ -1823,7 +1827,8 @@ function tourMark(){const x=tourL[tourI],el=x&&x.mark?tourEl():null,m=el?el.quer
    se desvanece y aparece); sin mode (cambió la pantalla o lo que se ve), de una vez, y si la página va en camino, al llegar */
 function tourGo(mode){const v=$('view');if(v.getAnimations)v.getAnimations().forEach(a=>{try{a.finish();}catch(e){}}); /* el fundido de la pestaña sube la página 8 px: se termina antes de medir, si no el marco quedaba 8 px corrido */
   if(!mode&&tourScB){tourScA=true;return;}if(mode)tourStop(); /* «Siguiente» con la página todavía yendo al paso anterior: ese desplazamiento se corta y se decide desde donde está */tourMark();const el=tourEl(),L=$('tourLayer'),c=$('tour'),abre=L.hidden,mo=!!mode&&tourMo();let sy=scrollY;if(el)sy=tourFit(el);
-  const va=Math.abs(sy-scrollY)>=1;tourLay(sy,mo,mo&&va&&!abre); /* al abrir, el marco aparece en la página y sube con ella */if(va){if(mo)tourScroll(sy);else{tourStop();window.scrollTo({top:sy,behavior:'instant'});tourLay();}}
+  const va=Math.abs(sy-scrollY)>=1,sl=!mode&&!abre&&va&&tourMo(); /* sl: lo que se ve cambió de tamaño y hay que acomodar la página: se desliza como entre pasos, no salta (el tarrito saltaba 7–8 px) */
+  tourLay(sy,mo||sl,(mo&&va&&!abre)||sl); /* al abrir, el marco aparece en la página y sube con ella */if(va){if(mo||sl)tourScroll(sy);else{tourStop();window.scrollTo({top:sy,behavior:'instant'});tourLay();}}
   if(mo){if(abre)[L,$('tourB4')].forEach(x=>{if(!x.hidden&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});});tourIn(c,abre?40:170);}}
 /* spec 6l G · quieto: con un paso abierto, un dedo no baja la página (dos dedos sí: el zoom); la rueda y las teclas de desplazar tampoco. Lo que mueve el programa sí se mueve.
    El primer intento de cada gesto sacude la tarjeta, como tocar fuera: el teléfono no se pegó. La hoja y la confirmación no se tocan (el recorrido ya se cerró al abrirlas) */

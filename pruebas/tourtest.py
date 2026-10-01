@@ -17,7 +17,9 @@ CHROME=_os.environ.get('CHROME') or None
 #           el monto ni la cuenta de arriba; «Lo que te queda» (Tu plata) también entera
 #   formas: el monto de «Tu plan» con cada forma A–E (localStorage 'homecoming.proto.resalte'; sin valor u otra letra, A): se ve, va dentro
 #           del marco y no tapa nada; D con su texto en español y en inglés; con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
-# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+#   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
+#           la página no vuelve para atrás (ronda 1 del adversario)
+# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|tarrito corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -381,6 +383,29 @@ async def main():
         if not ok or errs: malos.append(('formas_reducir',f,q,errs))
         await ctx.close()
       R['formas']=res
+
+    # 8) el tarrito (ronda 1 del adversario): Progreso, al fondo de la página, «¿Cómo funciona esta pantalla?». El tarrito llega con jarPop (lo agranda 3 %)
+    #    mientras el marco se coloca: en cada cuadro el marco a ≤ 1 px, al final a 9 px por cada lado, y la página nunca vuelve para atrás (antes: 3–7 px corrido y un salto de 7–8 px)
+    if not SOLO or SOLO=='tarrito':
+      res={}
+      for W,H in TAMANOS:
+        for tema in TEMAS:
+          ctx,pg,errs,cdp=await nueva(W,H,tema)
+          # sin los logros ya ganados (como quien llega con el tarrito recién lleno): así el tarrito entra con jarPop mientras se abre el paso
+          await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,savings:1,progress:1};save();tab='today';render()"); await pg.wait_for_timeout(300)
+          await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1500)
+          await pg.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)"); await pg.wait_for_timeout(500)
+          await pg.evaluate(REC); await pg.click('[data-tt=progress]'); await pg.wait_for_timeout(2500)
+          rec=[f for f in await pg.evaluate("(window.__on=false,__rec)") if 'err' not in f]
+          fin=await pg.evaluate("(()=>{const r=tourEl().getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();return [r.left-a.left,r.top-a.top,b.right-r.right,b.bottom-r.bottom].map(x=>Math.round(x*10)/10)})()")
+          popo=await pg.evaluate("!!document.querySelector('#jarHero.full')")
+          ys=[f['sy'] for f in rec]; dirs=[b-a for a,b in zip(ys,ys[1:]) if abs(b-a)>=1]
+          vuelve=any((x>0)!=(dirs[0]>0) for x in dirs) if dirs else False
+          ds=[desfase(f) for f in rec]
+          res[f'{W}_{tema}']={'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'reposo':fin,'pagina_vuelve':vuelve,'tarrito_lleno':popo,'tapa':sum(1 for f in rec if tapa(f))}
+          if not popo or not rec or max(ds)>1 or any(abs(x-P)>1 for x in fin) or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
+          await ctx.close()
+      R['tarrito']=res
 
     await b.close()
   R['malos']=malos
