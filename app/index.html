@@ -622,7 +622,7 @@ es:{
   confirm_extra:"Anotar el pago extra",
   step_plan_under:"Tu pago no cubre los intereses. Mirá tu plan.",
   plan_under:"Con <strong>{pay}</strong> al mes, los intereses (unos <strong>{interest}</strong>) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con el banco cambia eso.",
-  until_need_ess:"Anotá lo básico para ver cuánto te queda.", until_missing:"Falta anotar lo básico.",
+  until_need_ess:"Anotá lo básico para ver cuánto te queda.",
   until_add_ess:"Anotar lo básico",
   ob_eyebrow:"Tu compañero financiero",
   ob_h1:"Tu ritmo. Tu plan.",
@@ -976,7 +976,7 @@ en:{
   confirm_extra:"Save the extra payment",
   step_plan_under:"Your payment does not cover the interest. See your plan.",
   plan_under:"With <strong>{pay}</strong> a month, the interest (about <strong>{interest}</strong>) is more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.",
-  until_need_ess:"Add your essentials to see what you have left.", until_missing:"Essentials not added yet.",
+  until_need_ess:"Add your essentials to see what you have left.",
   until_add_ess:"Add essentials",
   ob_eyebrow:"Your financial companion",
   ob_h1:"Your pace. Your plan.",
@@ -1339,7 +1339,7 @@ function vToday(){
   <section class="card" id="hoursCard"><div class="eyebrow">${t('eb_hours')}</div><p class="dato"><span data-roll="${Math.round(th)}">${hrs(th)}</span> h</p><p class="money">${money(td)} · ${t('hours_sub',{hourly:money(hourly())})}</p>${(a=>a?`<p class="body" style="margin:-4px 0 14px">${t('apr_note',{rate:esc(a.apr)})}</p>`:'')(S.debts.find(d=>d.balance>.005&&aprAssumed(d)))}
     <div class="runway"><span>${t('hours_home_l')}</span><strong class="ok"><span data-roll="${Math.round(h)}">${hrs(h)}</span> h</strong></div>${td>.005?door('data-action="total"',t('hours_open')):''}</section>
   <section class="card" id="untilCard"><span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('eb_until')}</div>
-    ${!(S.essentials>0)?`<p class="dato">${t('until_missing')}</p>${door('data-action="ess"',t('until_add_ess'))}`:`<p class="dato">${free>=0?t('until_left',{amount:money(free),payday:ordDay(paydays().next.getDate())}):t('r_h_short',{amount:money(-free)})}</p>${door('data-action="until"',t('until_open'))}`}</section>
+    ${!(S.essentials>0)?`<p class="dato">${t('until_need_ess')}</p>${door('data-action="ess"',t('until_add_ess'))}`:`<p class="dato">${free>=0?t('until_left',{amount:money(free),payday:ordDay(paydays().next.getDate())}):t('r_h_short',{amount:money(-free)})}</p>${door('data-action="until"',t('until_open'))}`}</section>
   ${stepsHTML()}
   ${justPaid?`<section class="tip-card" id="tipCard"><span class="card-art">${art('mug')}</span>${(tp=>`<div class="eyebrow">${t(tp.k==='s'?'tip_eb_s':tp.k==='v'?'tip_eb_v':'tip_eb')}</div><p class="body">${tp.txt}</p>`)(tipOfDay())}</section>`:''}`;
 }

@@ -81,6 +81,14 @@ async def main():
     await pg.evaluate("S.essentials=0;save();render()"); await pg.wait_for_timeout(200)
     R['ess_step_uses_sheet']=await pg.evaluate("!!document.querySelector('#stepsCard [data-action=ess]')&&!document.querySelector('#stepsCard [data-action=settings]')")
     R['steps_after_cards_one_step']=await pg.evaluate("(()=>{const ids=[...document.getElementById('view').children].map(e=>e.id);return ids.indexOf('untilCard')<ids.indexOf('stepsCard')&&document.querySelectorAll('#stepsCard .step').length===1})()")  # v7.52 · Hoy A: un paso, después de las tarjetas chicas
+    # sin lo básico, «Hasta que te paguen» dice lo mismo que Tu plata («Anotá lo básico para ver cuánto te queda.») y su puerta abre la hoja de lo básico
+    hoy_ess=await pg.evaluate("document.querySelector('#untilCard .dato').textContent")
+    await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(200)
+    plata_ess=await pg.evaluate("document.querySelector('#moneyCard .body').textContent")
+    await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
+    await pg.click('#untilCard .puerta'); await pg.wait_for_timeout(400)
+    R['until_no_ess_same_as_tu_plata']={'hoy':hoy_ess,'plata':plata_ess}
+    R['until_no_ess_ok']=hoy_ess==plata_ess=='Anotá lo básico para ver cuánto te queda.' and await pg.evaluate("!!document.getElementById('eEss')")
     R['errors_ess']=errs; await ctx.close()
     # v7.24 · editar una deuda ya anotada en Armá tu plan
     ctx,pg,errs=await nueva()
