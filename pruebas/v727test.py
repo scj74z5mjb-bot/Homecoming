@@ -178,11 +178,11 @@ async def main():
       tt=await pg.evaluate("""(()=>{const rows=[...document.querySelectorAll('#sheetBody .row-btn small')].map(s=>s.innerText);
         const live=S.debts.filter(d=>d.balance>.005);
         const hs=rows.map(x=>{const m=x.match(/([\d,]+)\s+h/);return m?+m[1].replace(/,/g,''):0}),ps=rows.map(x=>{const m=x.match(/^(\d+)%/);return m?+m[1]:0});
-        return {n:rows.length,live:live.length,h:hs.reduce((a,x)=>a+x,0),p:ps.reduce((a,x)=>a+x,0),lt1:rows.filter(x=>/menos de 1%/.test(x)).length,
+        return {n:rows.length,live:live.length,h:hs.reduce((a,x)=>a+x,0),dh:Object.values(debtHours()).reduce((a,x)=>a+x,0),p:ps.reduce((a,x)=>a+x,0),lt1:rows.filter(x=>/menos de 1%/.test(x)).length,
           rings:document.querySelectorAll('#sheetBody svg.ring circle').length,
           over:document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#sheet *')].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
       R[f'total_rows_{k}']=tt['n']==tt['live'] and tt['rings']==(min(tt['live'],6) if tt['live']>1 else 0)
-      R[f'total_hours_match_hoy_{k}']=tt['h']==hoy
+      R[f'total_hours_match_hoy_{k}']=tt['h']==0 and tt['dh']==hoy  # v7.52 · la hoja ya no muestra horas (spec 6l A, D2); el reparto por deuda sigue cuadrando con Hoy
       R[f'total_pct_100_{k}']=100-tt['lt1']<=tt['p']<=100
       R[f'total_no_overflow_{k}']=not tt['over']
       await pg.click('#sheetBody .row-btn >> nth=0'); await pg.wait_for_timeout(400)

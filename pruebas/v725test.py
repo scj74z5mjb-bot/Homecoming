@@ -318,7 +318,7 @@ async def main():
       s5=await pg.evaluate("[wiz.step,document.getElementById('view').innerText,!!document.querySelector('[data-action=wiz-finish]')]")
       return b2,s4[1],s5
     b2,s4,s5=await wiz("S.debts[0].balance=0",400000)
-    R['rev_wiz_mins_live']='₡380,000' in b2 and ('toca pagar' in b2 or 'te pide' in b2) and s5[2]  # v7.33 · texto del paso 2 nuevo
+    R['rev_wiz_mins_live']='₡380,000' in b2 and ('Tus pagos suman' in b2 or 'Tu cuota es' in b2 or 'Tu mínimo es' in b2) and s5[2]  # v7.33 · texto del paso 2 nuevo; v7.52 · «pagos», «cuota» o «mínimo» según el tipo (spec 6l A)
     R['rev_wiz_first_has_balance']='Primera en caer: Tarjeta BAC' not in s4 and 'Tarjeta BAC queda en cero' not in s5[1]
     b2,s4,s5=await wiz("S.debts.forEach(d=>d.balance=0)")
     R['rev_wiz_all_zero']='no hay plan que armar' in s5[1]
