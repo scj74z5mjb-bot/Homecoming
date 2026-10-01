@@ -143,6 +143,7 @@ body.touring{overflow-anchor:none}
 .touring .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--text);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:.875rem;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.toast:not(.on){visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s} /* v7.51 · R10-03 · el aviso se anuncia (role=status) y al irse sale del árbol de accesibilidad, como .sheet:not(.open) */
 .link{color:var(--cta);font-weight:600}
 
 /* view transitions: named groups move; old focus card leaves */
@@ -364,7 +365,7 @@ button.ach-slot{padding:0;margin:0;cursor:zoom-in;-webkit-tap-highlight-color:tr
 <div class="confirm" id="confirm" role="alertdialog" aria-modal="true"><div class="sheet-handle"></div><p id="confirmText"></p><div class="btnrow"><button class="btn soft" data-action="confirm-no" id="confirmNo"></button><button class="btn" data-action="confirm-yes" id="confirmYes"></button></div></div>
 <input type="file" id="restoreFile" accept="application/json,.json" hidden>
 <div class="tour-hole" id="tourHole" hidden></div><div class="tour" id="tour" role="dialog" aria-live="polite" hidden><span id="tourArt" class="tour-art"></span><div class="tour-n" id="tourN"></div><h3 id="tourT"></h3><p id="tourB"></p><div class="tour-dots" id="tourDots"></div><div class="btnrow"><button class="btn soft" data-action="tour-skip" id="tourSkip"></button><button class="btn" data-action="tour-next" id="tourNext"></button></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* Homecoming v7 · prototype (reskin: v6 design language, new structure)
