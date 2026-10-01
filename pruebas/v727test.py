@@ -96,14 +96,14 @@ async def main():
     await estado(pg)
     await pg.evaluate("delete S.demo;save();shMore()"); await pg.wait_for_timeout(300)
     # v7.32 (6e8 G): con datos propios la lista también se ve, con la nota del respaldo
-    R['demo_visible_for_real_data']=await pg.locator('.demo-list [data-action=demo-load]').count()==6
+    R['demo_visible_for_real_data']=await pg.locator('.demo-list [data-action=demo-load]').count()==7
     R['demo_hint_own']='Descargar respaldo' in await pg.inner_text('#sheetBody')
     await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300)
     R['demo_own_asks_first']=(await pg.evaluate("S.demo===undefined")) and (await pg.locator('#confirmYes').is_visible())
     await pg.click('#confirmNo'); await pg.wait_for_timeout(300)
     R['demo_own_kept_after_cancel']=await pg.evaluate("S.demo===undefined")
     await pg.evaluate("closeSheet();loadDemo('base');save();shMore()"); await pg.wait_for_timeout(300)
-    R['demo_list_6']=await pg.locator('.demo-list [data-action=demo-load]').count()==6
+    R['demo_list_6']=await pg.locator('.demo-list [data-action=demo-load]').count()==7
     # tasas dentro del tope legal (36,48 %; microcrédito 51,51 %) y sin bancos reales en los escenarios nuevos
     ds=await pg.evaluate("DEMOS.filter(k=>k!=='base').flatMap(k=>demoData(k).debts.map(d=>({k,name:d.name,apr:d.apr})))")
     R['demo_rates_legal']=all(d['apr']<=(51.51 if 'icrocr' in d['name'] else 36.48) for d in ds)

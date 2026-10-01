@@ -606,6 +606,7 @@ es:{
   ob_start:"Empezar",
   ob_demo:"Ver con datos de ejemplo", set_demo_h:"Datos de ejemplo", set_demo_hint_own:"Para probar la app con otros casos. Cargar un ejemplo reemplaza tus datos: antes tocá «Descargar respaldo», más abajo, y con «Restaurar un respaldo» volvés a lo tuyo.", set_demo_hint:"Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan y por qué se sugiere cada orden. Lo que hayás cambiado en el ejemplo se reemplaza.", demo_loaded:"Cargamos el ejemplo «{name}».", demo_confirm:"Esto reemplaza todo lo que tenés ahora (deudas, pagos, ahorro y gastos del año) por el ejemplo «{name}». No se puede deshacer.", demo_confirm_ok:"Cargar el ejemplo",
   demo_base:"Tarjeta, préstamo y carro", demo_base_b:"El de siempre: la más pequeña también es la más cara.", demo_cards:"Tarjeta cara", demo_cards_b:"Una tarjeta grande al 36 % y un préstamo familiar sin intereses: la más cara primero ahorra mucho.", demo_small:"Muchas deudas pequeñas", demo_small_b:"Cinco deudas pequeñas, una sin intereses: la más pequeña primero da victorias rápidas.", demo_house:"Hipoteca, carro y microcrédito", demo_house_b:"Deudas grandes con pólizas y un microcrédito al 51,5 %.", demo_tight:"Pago apretado", demo_tight_b:"El pago apenas pasa los mínimos y el salario no alcanza.", demo_split:"Dos órdenes distintos", demo_split_b:"La primera deuda en caer cambia según el orden. Miralo en «Revisar mi plan».",
+  demo_cuotas:"Compras a cuotas", demo_cuotas_b:"Una tarjeta al 36 % y cuatro compras a cuotas sin intereses: lo de más va a la tarjeta y una compra termina este mes.",
   ob_privacy:"No necesitás cuenta. Tus datos financieros se quedan con vos.",
   ob_back:"Atrás",
   ob_step:"Paso {n} de {total}",
@@ -985,6 +986,7 @@ en:{
   ob_start:"Begin",
   ob_demo:"Explore with sample data", set_demo_h:"Sample data", set_demo_hint_own:"To try the app with other cases. Loading a sample replaces your data: first tap “Download backup” below, and with “Restore a backup” you get yours back.", set_demo_hint:"You are looking at sample data. Pick another case to see how the plan changes and why each order is suggested. Whatever you changed in the sample is replaced.", demo_loaded:"We loaded the “{name}” sample.", demo_confirm:"This replaces everything you have now (debts, payments, savings and yearly costs) with the “{name}” sample. It cannot be undone.", demo_confirm_ok:"Load the sample",
   demo_base:"Card, loan and car", demo_base_b:"The usual one: the smallest is also the most expensive.", demo_cards:"Expensive card", demo_cards_b:"A big card at 36% and an interest-free family loan: most expensive first saves a lot.", demo_small:"Many small debts", demo_small_b:"Five small debts, one with no interest: smallest first gives quick wins.", demo_house:"Mortgage, car and microloan", demo_house_b:"Big debts with insurance and a microloan at 51.5%.", demo_tight:"Tight payment", demo_tight_b:"The payment barely covers the minimums and the salary falls short.", demo_split:"Two different orders", demo_split_b:"The first debt to fall changes with the order. See it in “Review my plan”.",
+  demo_cuotas:"Installment purchases", demo_cuotas_b:"A card at 36% and four interest-free installment purchases: the extra goes to the card and one purchase ends this month.",
   ob_privacy:"No account required. Your financial entries stay on this phone.",
   ob_back:"Back",
   ob_step:"Step {n} of {total}",
@@ -1167,7 +1169,7 @@ function sample(){return{
 };}
 /* v7.27 · escenarios de ejemplo (6e7): deudas de tamaños y tasas distintas para ver cómo cambia el plan y por qué se recomienda cada camino.
    Las fechas salen de hoy (así «este mes» siempre tiene pagos). Solo se ofrecen cuando los datos ya son de ejemplo (S.demo). El de siempre es sample(). */
-const DEMOS=['base','cards','small','house','tight','split'];
+const DEMOS=['base','cards','small','house','tight','split','cuotas'];
 function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now=today(),y=now.getFullYear(),mo=now.getMonth(),dd=now.getDate(),iso=(m,d)=>localISO(new Date(y,mo-m,Math.min(d,28)));
   const C={
     cards:{salary:1200000,essentials:650000,payday:15,budget:420000,fund:{balance:150000,monthly:20000},aguinaldo:1200000,
@@ -1189,7 +1191,11 @@ function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now
       debts:[{id:'p1',name:'Préstamo del celular',type:'loan',balance:900000,apr:14,min:18000,due:6,ins:0},{id:'p2',name:'Tarjeta',type:'card',balance:1500000,apr:36,min:65000,due:14,ins:0},{id:'p3',name:'Préstamo personal',type:'loan',balance:2600000,apr:19,min:80000,due:22,ins:0}]},
     tight:{salary:650000,essentials:450000,payday:15,budget:243000,fund:{balance:0,monthly:0},aguinaldo:650000,yearly:[],
       debts:[{id:'t1',name:'Tarjeta 1',type:'card',balance:1900000,apr:36,min:95000,due:3,ins:0},{id:'t2',name:'Tarjeta 2',type:'card',balance:1100000,apr:32,min:55000,due:17,ins:0},
-        {id:'t3',name:'Préstamo con póliza',type:'loan',balance:2600000,apr:26,min:88000,due:24,ins:9500}]}}[k];
+        {id:'t3',name:'Préstamo con póliza',type:'loan',balance:2600000,apr:26,min:88000,due:24,ins:9500}]},
+    /* spec 6l · compras a cuotas: una tarjeta al 36 % y cuatro compras sin intereses; lo de más va a la tarjeta y una compra (Zapatos) hace su última cuota este mes */
+    cuotas:{salary:750000,essentials:430000,payday:30,budget:195000,fund:{balance:20000,monthly:10000},aguinaldo:750000,yearly:[{id:'y1',name:'Útiles escolares',amount:60000,month:2}],
+      debts:[{id:'k1',name:'Tarjeta Credix',type:'card',balance:1200000,apr:36,min:60000,due:15,ins:0},{id:'k2',name:'Celular en Gollo',type:'cuotas',balance:560000,apr:0,min:40000,due:5,ins:0},
+        {id:'k3',name:'Refri',type:'cuotas',balance:420000,apr:0,min:35000,due:5,ins:0},{id:'k4',name:'Zapatos',type:'cuotas',balance:75000,apr:0,min:15000,due:28,ins:0},{id:'k5',name:'Lentes',type:'cuotas',balance:200000,apr:0,min:25000,due:20,ins:0}]}}[k];
   const D=Object.assign(sample(),C,{payments:[],method:'snowball',planDone:true});let n=0;D.fund.log=[];
   /* v7.28 · historial hacia adelante (6e7 E): los saldos de arriba son los de hace 4 meses; cada mes se paga lo que dice el plan con los saldos de ese mes y el saldo baja.
      Este mes, solo las que ya vencieron, dejando siempre al menos dos pendientes. Un pago nunca baja más de lo que se debía. */
