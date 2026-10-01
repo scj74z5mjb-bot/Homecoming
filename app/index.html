@@ -1351,7 +1351,8 @@ function vDebts(){
 /* v7.25 · ahorro de emergencia: marcas de 1, 2 y 3 meses; entradas y salidas (se anotan desde esta versión; lo de antes es «Lo que ya tenías») */
 function fundMarks(m){return `<div class="fundmarks">${[1,2,3].map(n=>`<span${m+1e-9>=n?' class="on"':''}>${n===1?t('one_month'):t('n_months',{n})}</span>`).join('')}</div>`;}
 function fundLog(){return (S.fund&&Array.isArray(S.fund.log))?S.fund.log:[];}
-function fmtLong(iso){const [y,m,d]=iso.split('-');return t('date_long',{day:+d,month:monthName(+m-1),year:esc(y)});}
+/* v7.51 · F1 · una fecha que no es año-mes-día (vacía o «29/09/2026», la dejaban v7.16–v7.25 y okShared la acepta) se muestra tal cual, como hacía el historial en v7.50, en vez de «NaN de undefined de» */
+function fmtLong(iso){const s=String(iso==null?'':iso),[y,m,d]=s.split('-');if(!/^\d{1,6}-\d{1,2}-\d{1,2}$/.test(s)||!(+m>=1&&+m<=12&&+d>=1&&+d<=31))return esc(s);return t('date_long',{day:+d,month:monthName(+m-1),year:esc(y)});}
 /* v7.27 · reparto por resto mayor: enteros que suman exacto el total redondeado (así las filas cuadran con Hoy) */
 function lrRound(vals){const tot=Math.round(vals.reduce((a,x)=>a+x,0)),r=vals.map(x=>Math.floor(x+1e-9));let left=tot-r.reduce((a,x)=>a+x,0);
   vals.map((x,i)=>i).sort((i,j)=>(vals[j]-r[j])-(vals[i]-r[i])).forEach(i=>{if(left>0){r[i]++;left--;}});return r;}
