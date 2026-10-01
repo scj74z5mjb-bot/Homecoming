@@ -104,6 +104,11 @@ async def main():
       const A=JSON.parse(JSON.stringify(b));A.debts[0].type='cuotas';A.debts[0].apr=0;const B2=JSON.parse(JSON.stringify(b));B2.debts[0].apr=30;
       const M=merge3(b,B2,A),M2=merge3(b,A,B2);return [M.debts[0].type,M.debts[0].apr,okShared(M),M2.debts[0].type,M2.debts[0].apr,okShared(M2)];})()""")
     assert R['merge_tasa']==['cuotas',0,True,'cuotas',0,True], R['merge_tasa']
+    # M15 (verificación 8): un teléfono pasa «Tienda» a compra a cuotas (cuota ₡25,000) y el otro le pone mínimo 0 a la tarjeta: la fusión no arma una compra a cuotas sin cuota
+    R['merge_min0']=await pg.evaluate("""(()=>{const b=sample();b.debts=[{id:'d1',name:'Tienda',type:'card',balance:300000,apr:36,min:30000,due:5,ins:0}];
+      const A=JSON.parse(JSON.stringify(b));Object.assign(A.debts[0],{type:'cuotas',apr:0,min:25000,balance:250000});const B2=JSON.parse(JSON.stringify(b));B2.debts[0].min=0;
+      const M=merge3(b,B2,A),M2=merge3(b,A,B2);return [M.debts[0].type,M.debts[0].min,M.debts[0].balance,okShared(M),M2.debts[0].type,M2.debts[0].min,M2.debts[0].balance,okShared(M2)];})()""")
+    assert R['merge_min0']==['cuotas',25000,250000,True,'cuotas',25000,250000,True], R['merge_min0']
     R['errs_1']=errs; assert not errs, errs
     await ctx.close()
 
