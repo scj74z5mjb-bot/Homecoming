@@ -1963,10 +1963,15 @@ function shDebt(id,fo){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'
   <div class="two" id="dBalRow" style="display:${ty==='cuotas'?'none':''}">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
   <div class="two"><div><label for="dMin" id="dMinL">${t(ty==='cuotas'?'wz_cuo_l':'f_min')}</label><input id="dMin" inputmode="decimal" value="${esc(d.min??'')}"></div><div id="dLeftWrap" style="display:${ty==='cuotas'?'':'none'}">${field('dLeft',t('wz_cuo_left_l'),d.id&&ty==='cuotas'?cuoLeft(d):'','inputmode="numeric"')}</div>${field('dDue',t(ty==='cuotas'?'wz_cuo_due_l':'f_due'),d.due,'inputmode="numeric"')}</div>
   <div id="dInsWrap" style="display:${ty==='loan'?'':'none'}">${field('dIns',t('f_insm'),d.ins||0)}</div>
-  <div class="btnrow"><button class="btn wide" data-action="debt-save" data-id="${esc(d.id)}">${t('save')}</button></div>
+  <p class="onb-err" id="dErr" role="alert" style="display:none"></p><div class="btnrow"><button class="btn wide" data-action="debt-save" data-id="${esc(d.id)}">${t('save')}</button></div>
   ${d.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="debt-remove" data-id="${esc(d.id)}">${t('remove')}</button></div>`:''}`,null,fo?'#'+fo:null);}
 function debtSave(id){const name=cleanName($('dName').value)||t('sh_debt_new'),type=(document.querySelector('#dType .on')||{dataset:{v:'loan'}}).dataset.v,C=type==='cuotas',left=C?Math.max(0,Math.round(num('dLeft'))):0,min=num('dMin'),balance=C?cents(min*left):num('dBal'),apr=C?0:num('dApr'),due=Math.min(31,Math.max(1,Math.round(num('dDue'))||1)),ins=type==='loan'?Math.min(min,num('dIns')):0;
   const fin=x=>isFinite(cents(x)); /* v7.50 · un saldo de 300 dígitos desbordaba al pasar a céntimos (g8-A4): ese campo no se guarda */
+  /* spec 6l (B3 de la verificación 7) · una compra a cuotas se revisa con las reglas del paso 1 (wizRead): sin cuota o sin cuotas que faltan no se guarda y la hoja lo dice.
+     Antes quedaba en cero (con logro de «Una deuda menos») o con cuota 0, que okShared y okFile rechazan: el respaldo dejaba de restaurarse. En cero solo si ya estaba en cero. */
+  if(C){const o0=id?S.debts.find(x=>x.id===id):null,paid0=!!o0&&o0.balance<=.005&&left===0&&$('dLeft').value.trim()!=='',
+    err=!(min>0)?'wz_err_min':!(left>=1)&&!paid0||!fin(min*left)?'wz_err_left':'';
+    if(err){const e=$('dErr');e.textContent=t(err);e.style.display='';e.scrollIntoView({block:'center'});return;}}
   if(id){const o=S.debts.find(x=>x.id===id); /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
     if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(edited('dMin')&&fin(min))o.min=min;if(edited('dDue'))o.due=due;
     if(C){o.apr=0;o.aprUnknown=false;if((edited('dLeft')||edited('dMin')||edited('dType'))&&fin(o.min*left))o.balance=cents(o.min*left);} /* spec 6l · compra a cuotas: el saldo sale de cuota × cuotas que faltan */
@@ -2235,7 +2240,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'extra':shExtra();break;
     case 'extra-confirm':extraConfirm();break;
     case 'yrep':document.querySelectorAll('#yRep button').forEach(x=>x.classList.toggle('on',x===b));break;
-    case 'dtype':{document.querySelectorAll('#dType button').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v,C=v==='cuotas';$('dInsWrap').style.display=v==='loan'?'':'none';$('dBalRow').style.display=C?'none':'';$('dLeftWrap').style.display=C?'':'none';$('dCuoH').style.display=C?'':'none';$('dMinL').textContent=t(C?'wz_cuo_l':'f_min');document.querySelector('label[for=dDue]').textContent=t(C?'wz_cuo_due_l':'f_due');break;}
+    case 'dtype':{document.querySelectorAll('#dType button').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v,C=v==='cuotas';if($('dErr'))$('dErr').style.display='none';$('dInsWrap').style.display=v==='loan'?'':'none';$('dBalRow').style.display=C?'none':'';$('dLeftWrap').style.display=C?'':'none';$('dCuoH').style.display=C?'':'none';$('dMinL').textContent=t(C?'wz_cuo_l':'f_min');document.querySelector('label[for=dDue]').textContent=t(C?'wz_cuo_due_l':'f_due');break;}
     case 'edit':shDebt(id,b.dataset.f);break;
     case 'dhist':shHist(id,b.dataset.p);break;
     case 'debt-save':debtSave(id);break;

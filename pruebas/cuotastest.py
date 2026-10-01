@@ -10,6 +10,7 @@ from playwright.async_api import async_playwright
 
 async def main():
   R={}
+  OKF="okFile(JSON.parse(JSON.stringify(S)))&&okShared(shared())"   # el respaldo de este estado se puede restaurar y otro teléfono lo acepta
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
     async def nueva(W=390,H=844,lang='es',clock='2026-10-01T10:00:00-06:00'):
@@ -234,16 +235,63 @@ async def main():
     await pg.fill('#dName','Sofa'); await pg.fill('#dMin','30000'); await pg.fill('#dLeft','12'); await pg.fill('#dDue','9'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     d=await pg.evaluate("S.debts[S.debts.length-1]")
     assert d['type']=='cuotas' and d['balance']==360000 and d['apr']==0 and d['min']==30000 and d['ins']==0, d
+    assert await pg.evaluate(OKF), 'okFile después de guardar Sofa'
     await pg.evaluate(f"shDebt('{d['id']}')"); await pg.wait_for_timeout(300)
     assert await pg.evaluate("[document.querySelector('#dType .on').dataset.v,$('dLeft').value,getComputedStyle($('dBalRow')).display]")==['cuotas','12','none']
     await pg.fill('#dLeft','11'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     R['sheet_edit']=await pg.evaluate(f"S.debts.find(x=>x.id==='{d['id']}').balance"); assert R['sheet_edit']==330000
+    assert await pg.evaluate(OKF), 'okFile después de cambiar las cuotas de Sofa'
     R['en_group']=await pg.evaluate("($('cuoGroup')||{}).textContent||''"); assert R['en_group'].startswith('Your installments · '), R['en_group']
     R['en_rows']=await pg.evaluate("[...document.querySelectorAll('#cuoGroup ~ .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
     assert any('1 left' in r for r in R['en_rows']) and any('11 left' in r for r in R['en_rows']), R['en_rows']
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     R['en_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'This month you finish one: Zapatos. From November on you have ₡15,000 more a month.' in R['en_aviso'], R['en_aviso']
     R['errs_sheet']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 8b · B3 (verificación 7): la hoja revisa la compra a cuotas con las reglas del paso 1. Sin cuota o sin cuotas que faltan, no guarda y lo dice; el respaldo sigue sirviendo
+    ctx,pg,errs=await nueva()
+    hoja="(()=>[sheetOpen()&&!!$('dName'),($('dErr')||{}).textContent||'',getComputedStyle($('dErr')||document.body).display])()"
+    await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
+    n0=await pg.evaluate("S.debts.length")
+    # (a) compra nueva con solo el nombre
+    await pg.click('#view .add[data-action=edit]'); await pg.wait_for_timeout(400)
+    await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dName','Tele nueva'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b3_a_sin_cuota']=[await pg.evaluate(hoja),await pg.evaluate("S.debts.length"),await pg.evaluate(OKF)]
+    assert R['b3_a_sin_cuota']==[[True,'Falta el pago del mes.','block'],n0,True], R['b3_a_sin_cuota']
+    await pg.fill('#dMin','10000'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b3_a_sin_cuotas']=[await pg.evaluate(hoja),await pg.evaluate("S.debts.length"),await pg.evaluate(OKF)]
+    assert R['b3_a_sin_cuotas']==[[True,'Falta cuántas cuotas quedan.','block'],n0,True], R['b3_a_sin_cuotas']
+    await pg.fill('#dLeft','6'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(500)
+    R['b3_a_bien']=[await pg.evaluate("sheetOpen()"),await pg.evaluate("(d=>[d.name,d.type,d.min,d.balance,d.apr])(S.debts[S.debts.length-1])"),await pg.evaluate(OKF)]
+    assert R['b3_a_bien']==[False,['Tele nueva','cuotas',10000,60000,0],True], R['b3_a_bien']
+    # (b) vaciar la cuota de Lentes: no guarda, Lentes queda igual
+    l0=await pg.evaluate("(d=>[d.min,d.balance])(S.debts.find(d=>d.id==='k5'))")
+    await pg.evaluate("shDebt('k5')"); await pg.wait_for_timeout(300); await pg.fill('#dMin',''); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b3_b']=[await pg.evaluate(hoja),await pg.evaluate("(d=>[d.min,d.balance])(S.debts.find(d=>d.id==='k5'))"),await pg.evaluate(OKF)]
+    assert R['b3_b']==[[True,'Falta el pago del mes.','block'],l0,True], (l0,R['b3_b'])
+    # al cambiar el tipo, el aviso se va
+    await pg.click('#dType [data-v=card]'); await pg.wait_for_timeout(100); assert await pg.evaluate("getComputedStyle($('dErr')).display")=='none'
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+    # una compra ya terminada se puede renombrar (cuotas que faltan: 0)
+    await pg.evaluate("shPay('k4',15000)"); await pg.wait_for_timeout(300); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700); await pg.evaluate("closeSheet(true);justPaid=false;tab='debts';render()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("shDebt('k4')"); await pg.wait_for_timeout(300)
+    R['b3_terminada_campos']=await pg.evaluate("[$('dMin').value,$('dLeft').value]")
+    await pg.fill('#dName','Zapatos de Ana'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b3_terminada']=[await pg.evaluate("sheetOpen()"),await pg.evaluate("(d=>[d.name,d.balance,d.min])(S.debts.find(d=>d.id==='k4'))"),await pg.evaluate(OKF)]
+    assert R['b3_terminada']==[False,['Zapatos de Ana',0,15000],True], (R['b3_terminada_campos'],R['b3_terminada'])
+    R['errs_b3']=errs; assert not errs, errs
+    await ctx.close()
+    # (c) «Tarjeta cara»: la tarjeta principal pasa a compra a cuotas sin decir cuántas faltan → no guarda: ni saldo en cero, ni logro, ni tasa 0
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("loadDemo('cards');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    c0=await pg.evaluate("(d=>({id:d.id,name:d.name,balance:d.balance,apr:d.apr,type:debtType(d),earned:(S.earned||[]).length}))(S.debts.filter(d=>debtType(d)==='card')[0])")
+    await pg.evaluate(f"shDebt('{c0['id']}')"); await pg.wait_for_timeout(300); await pg.click('#dType [data-v=cuotas]'); await pg.wait_for_timeout(150)
+    await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(700)
+    c1=await pg.evaluate(f"(d=>({{id:d.id,name:d.name,balance:d.balance,apr:d.apr,type:debtType(d),earned:(S.earned||[]).length}}))(S.debts.find(d=>d.id==='{c0['id']}'))")
+    R['b3_c']=[c0,c1,await pg.evaluate(hoja),await pg.evaluate(OKF)]
+    assert c1==c0 and R['b3_c'][2]==[True,'Falta cuántas cuotas quedan.','block'] and R['b3_c'][3], R['b3_c']
+    R['errs_b3c']=errs; assert not errs, errs
     await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False))
