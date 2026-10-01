@@ -80,6 +80,8 @@ async def main():
     await estado(pg,'',tb='debts')
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
     R['split_sum_base']='Suman ₡520,000, tu pago del mes' in txt and 'libera ₡140,000 al mes' in txt
+    # la lista del mes vive detrás de una puerta en Hoy (Hoy A): la frase nombra esa puerta con su número, y la puerta de Hoy dice lo mismo
+    R['split_sum_names_door']='Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#view [data-action=month]')||{}).textContent||'').includes('Ver los 3 pagos del mes')") and await pg.evaluate("(tab='debts',render(),true)")
     await estado(pg,'S.debts=[{...S.debts[0],balance:200000},{...S.debts[1],balance:150000}];S.payments=S.payments.filter(p=>!p.date.startsWith("2026-09"))',tb='debts')
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
     R['split_last_when_true']='terminás de pagar todo' in txt
