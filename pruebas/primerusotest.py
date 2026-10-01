@@ -118,14 +118,27 @@ async def main():
       R['recorrido_atras_guarda']=await pg.evaluate("tourI<0&&!S.toured&&JSON.stringify(S.tourStep)==='{\"t\":\"today\",\"i\":2}'")
       await pg.reload(); await pg.wait_for_timeout(1200)
       R['recorrido_vuelve_en_su_paso']=await pg.evaluate("tourI===2&&!document.getElementById('tour').hidden&&document.getElementById('tourT').textContent===t('ct_today3_t')")
-      # una hoja abierta desde lo iluminado también lo deja a medias
+      # hacer lo que pide la tarjeta no lo deja a medias (ronda 1 del adversario, B1): «Ya pagué» iluminado abre su hoja, se guarda el paso
+      # siguiente y, al cerrarla, el recorrido sigue ahí, en la misma vez
       await pg.evaluate("tourStep(-1)"); await pg.wait_for_timeout(500)
       await pg.evaluate("document.querySelector('#view [data-action=pay]').click()"); await pg.wait_for_timeout(400)
-      R['recorrido_hoja_a_medias']=await pg.evaluate("tourI<0&&sheetOpen()&&!S.toured&&S.tourStep.i===1")
-      await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+      R['recorrido_hoja_desde_lo_iluminado']=await pg.evaluate("tourI<0&&sheetOpen()&&!S.toured&&S.tourStep.i===2")
+      await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(900)
+      R['recorrido_sigue_al_cerrar']=await pg.evaluate("tourI===2&&!document.getElementById('tour').hidden&&document.getElementById('tourT').textContent===t('ct_today3_t')")
+      # una hoja que se abre por fuera de lo iluminado (no la pidió la tarjeta) sí lo deja a medias, en su paso, y no insiste en la misma vez
+      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(400)
+      R['recorrido_hoja_por_fuera_a_medias']=await pg.evaluate("tourI<0&&sheetOpen()&&!S.toured&&S.tourStep.i===2")
+      await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(900)
       R['recorrido_no_insiste']=await pg.evaluate("tourI<0")
       await pg.reload(); await pg.wait_for_timeout(1200)
-      R['recorrido_vuelve_paso_2']=await pg.evaluate("tourI===1&&!document.getElementById('tour').hidden")
+      R['recorrido_vuelve_tras_hoja']=await pg.evaluate("tourI===2&&!document.getElementById('tour').hidden")
+      # el caso del adversario: tocar el botón de la tarjeta iluminada del paso 3 (aquí, sin gastos básicos, «Agregar gastos básicos»; con ellos,
+      # «Ver de dónde sale»), con el dedo, y cerrar la app con la hoja abierta: al abrirla otra vez sigue en el paso 4, no vuelve al 3
+      q=await pg.evaluate("(()=>{const L=tourEl(),e=L&&(L.matches('[data-action]')?L:L.querySelector('[data-action]'));if(!e||tourI!==2)return null;const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
+      if q: await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(500)
+      R['recorrido_toque_iluminado_guarda_siguiente']=bool(q) and await pg.evaluate("tourI<0&&sheetOpen()&&!S.toured&&S.tourStep.i===3")
+      await pg.reload(); await pg.wait_for_timeout(1200)
+      R['recorrido_no_repite_el_paso']=await pg.evaluate("tourI===3&&!document.getElementById('tour').hidden&&document.getElementById('tourT').textContent===t('ct_today4_t')")
       await pg.evaluate("window.scrollTo(0,400)"); await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
       R['recorrido_saltar']=await pg.evaluate("tourI<0&&S.toured===true&&!S.tourStep&&scrollY===0")
       await pg.reload(); await pg.wait_for_timeout(1200)
@@ -135,6 +148,27 @@ async def main():
       R['recorrido_como_funciona_desde_1']=await pg.evaluate("tourI===0")
       await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
       R['recorrido_errores']=errs; await ctx.close()
+      # de punta a punta como la persona que sigue la tarjeta al pie de la letra (B1): «Ver de dónde sale», cerrar la hoja tocando el fondo,
+      # tocar Deudas iluminada → el recorrido queda visto y salen los consejos de Deudas; al recargar no vuelve
+      # (a 320×568 «Ver de dónde sale» queda debajo de la tarjeta del recorrido y no se puede tocar: ver el informe de la ronda 1)
+      for W,H in ((390,844),(360,640)):
+        ctx,pg,errs=await nueva(W,H)
+        await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(900)
+        await pg.click('#tourNext'); await pg.wait_for_timeout(500); await pg.click('#tourNext'); await pg.wait_for_timeout(600)
+        q=await pg.evaluate("(()=>{const L=tourEl(),e=L&&L.querySelector('[data-action=until]');if(!e)return null;const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
+        if q: await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(600)
+        abre=await pg.evaluate("sheetOpen()&&tourI<0")
+        await pg.mouse.click(W/2,24); await pg.wait_for_timeout(900)  # tocar el fondo oscuro arriba cierra la hoja
+        sigue=await pg.evaluate("tourI===3&&tab==='today'")
+        q=await pg.evaluate("(()=>{const e=tourEl();if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
+        consejos=False
+        if q:
+          await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(1500)
+          consejos=await pg.evaluate("tab==='debts'&&S.toured===true&&tourTab==='debts'&&tourI===0")
+          await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
+        await pg.reload(); await pg.wait_for_timeout(1300)
+        R[f'recorrido_al_pie_de_la_letra_{W}']=[abre,sigue,consejos,await pg.evaluate("tourI<0&&!S.tourStep")]==[True,True,True,True]
+        R[f'recorrido_al_pie_errores_{W}']=errs; await ctx.close()
 
     # 5) consejos de las otras pestañas: a medias no se dan por vistos, no insisten en la misma vez y vuelven al abrir la app, en su paso
     if not SOLO or SOLO=='consejos':
@@ -153,6 +187,22 @@ async def main():
       R['consejos_vuelven_en_su_paso']=await pg.evaluate("tourI===1&&tourTab==='debts'")
       await pg.click('#tourNext'); await pg.wait_for_timeout(500)
       R['consejos_listo']=await pg.evaluate("tourI<0&&S.tips.debts===true&&!S.tourStep")
+      # en el último consejo, tocar lo iluminado («Deshacer el último pago» en Progreso) los da por vistos, aunque abra una confirmación
+      await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1400); await pg.click('#tourNext'); await pg.wait_for_timeout(500)
+      q=await pg.evaluate("(()=>{const e=tourEl(),r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [e.dataset.action,r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
+      await pg.mouse.click(q[1],q[2]); await pg.wait_for_timeout(500)
+      pide=await pg.evaluate("askOpen()&&tourI<0&&S.tips.progress===true&&!S.tourStep")
+      await pg.click('#confirmNo'); await pg.wait_for_timeout(900)
+      R['consejos_ultimo_iluminado_listo']=[q[0],pide,await pg.evaluate("tourI<0&&!askOpen()")]==['undo-pay',True,True]
+      # en un consejo que no es el último, lo iluminado que abre una hoja (Tu plata sin gastos básicos) sigue en el siguiente al cerrarla
+      await pg.evaluate("S.essentials=0;save();render()"); await pg.click('.tabs [data-tab=savings]'); await pg.wait_for_timeout(1400)
+      q=await pg.evaluate("(()=>{const L=tourEl(),e=L.matches('[data-action]')?L:L.querySelector('[data-action]');if(!e)return null;const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [e.dataset.action,r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2,tourI]})()")
+      if q:
+        await pg.mouse.click(q[1],q[2]); await pg.wait_for_timeout(500)
+        hoja=await pg.evaluate("sheetOpen()&&tourI<0&&!S.tips.money&&S.tourStep.t==='money'&&S.tourStep.i===1")
+        await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(900)
+        R['consejos_iluminado_sigue']=[q[0],q[3],hoja,await pg.evaluate("tourI===1&&tourTab==='savings'")]==['ess',0,True,True]
+      else: R['consejos_iluminado_sigue']=False
       R['consejos_errores']=errs; await ctx.close()
 
     # 6) «Más abajo»: sale si la pantalla sigue con botones fuera de la vista; nunca encima de un botón; se va al bajar y vuelve arriba
