@@ -101,6 +101,8 @@ async def main():
     await pg.click('#jarHero [data-action=way]'); await pg.wait_for_timeout(500)
     R['way']={'door':way,'sheet':await pg.evaluate("document.querySelector('#sheet .body').textContent")}
     R['way_ok']=bool(way) and way.replace('\u00a0','') in R['way']['sheet'].replace('% pagado','%') and await pg.evaluate("document.querySelector('#sheet h3').textContent")=='Cuánto del camino llevás'
+    # ronda 1 del adversario (menor 4) · la puerta y su hoja escriben el porcentaje igual («10%» y «10% pagado», como prog_paid), no «10 %» arriba y «10%» abajo
+    R['way_same_text_ok']=bool(way) and (way+' pagado') in R['way']['sheet']
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
     R['pays_card']=await pg.evaluate("({rows:[...document.querySelectorAll('#paysCard .row-btn')].map(r=>r.querySelector('.name small').textContent),door:(document.querySelector('#paysCard [data-action=pays]')||{}).textContent||''})")
     await pg.click('#paysCard [data-action=pays]'); await pg.wait_for_timeout(500)
