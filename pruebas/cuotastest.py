@@ -87,6 +87,9 @@ async def main():
     R['csv']=await pg.evaluate("csv().split('\\n').some(l=>l.includes('Lentes')&&l.includes('25000'))"); assert R['csv']
     R['ics']=await pg.evaluate("(()=>{const i=remindersICS();return [i.includes('SUMMARY:Pagar Lentes'),i.includes('SUMMARY:Pagar Celular en Gollo'),i.includes('25\\\\,000')];})()")
     assert R['ics']==[True,True,True], R['ics']
+    # el recordatorio de una compra a cuotas se repite solo las cuotas que faltan (Lentes: 3 después del pago de arriba; Celular: 10); el de la tarjeta, sin fin
+    R['ics_count']=await pg.evaluate("(()=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);const f=n=>(ev.find(e=>e.includes('SUMMARY:Pagar '+n))||'').split('\\r\\n').find(l=>l.startsWith('RRULE:'));return [f('Lentes'),f('Celular en Gollo'),f('Tarjeta Credix')];})()")
+    assert R['ics_count']==['RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3','RRULE:FREQ=MONTHLY;BYMONTHDAY=5;COUNT=10','RRULE:FREQ=MONTHLY;BYMONTHDAY=15'], R['ics_count']
     R['ok']=await pg.evaluate("""(()=>{const base=shared(),w=d=>Object.assign({},base,{debts:[d]});return [okShared(base),okFile(JSON.parse(JSON.stringify(S))),
       okShared(w({id:'a',name:'x',type:'cuotas',apr:12,min:1000,balance:3000,due:1,ins:0})),okShared(w({id:'a',name:'x',type:'cuotas',apr:0,min:0,balance:3000,due:1,ins:0})),
       okShared(w({id:'a',name:'x',type:'cuotas',apr:0,min:1000,balance:3000,due:1,ins:0})),okShared(w({id:'a',name:'x',apr:12,min:1000,balance:3000,due:1,ins:0})),okShared(w({id:'a',name:'x',type:'card',apr:12,min:1000,balance:3000,due:1,ins:0}))];})()""")

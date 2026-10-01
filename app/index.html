@@ -1865,7 +1865,7 @@ function remindersICS(){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length){t
   ds.forEach(d=>{const day=Math.min(31,Math.max(1,Math.round(d.due)||1));let y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,Math.min(day,daysIn(y,m)));
     if(first<today0){m++;if(m>11){m=0;y++;}first=new Date(y,m,Math.min(day,daysIn(y,m)));}
     const ymd=first.getFullYear()+String(first.getMonth()+1).padStart(2,'0')+String(first.getDate()).padStart(2,'0');
-    const rule=day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1';
+    const rule=(day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1')+(d.type==='cuotas'&&cuoLeft(d)>0?';COUNT='+cuoLeft(d):''); /* spec 6l · una compra a cuotas avisa solo las cuotas que faltan */
     const title=t('rem_title',{name:d.name});
     L.push('BEGIN:VEVENT','UID:homecoming-'+d.id+'@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T090000','DURATION:PT15M','RRULE:'+rule,'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(t('rem_desc',{amount:money(d.min)})),
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-P2D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');});
