@@ -195,17 +195,17 @@ async def main():
     hist=await pg.evaluate("""DEMOS.filter(k=>k!=='base').map(k=>{const D=demoData(k);let ok=true;D.debts.forEach(d=>{const ps=D.payments.filter(p=>p.debt===d.id).sort((a,b)=>a.date.localeCompare(b.date));
       let run=d.balance+ps.reduce((a,p)=>a+(p.total-p.interest-p.ins),0);ps.forEach(p=>{const pr=p.total-p.interest-p.ins;if(pr>run+.01||Math.abs(p.interest-Math.round(run*d.apr/1200))>1)ok=false;run-=pr;});});return ok;})""")
     R['demo_history_forward']=all(hist)
-    # horas de cada deuda: la misma cifra en «Tus deudas», el historial y «Debés en total», y suman el total
+    # v7.52 (spec 6l A, D2) · las horas solo en Hoy y Progreso: ni en las filas de «Tus deudas», ni en «Debés en total», ni en la hoja de la deuda; el reparto por deuda (debtHours) sigue sumando el total
     await pg.evaluate("loadDemo('base');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
-    lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:+(b.querySelector('.amt small')||{textContent:'0'}).textContent.replace(/[^0-9]/g,'')}))""")
+    lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:!!b.querySelector('.amt small')}))""")
     tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
+    dh=await pg.evaluate("Object.values(debtHours()).reduce((a,x)=>a+x,0)")
     await pg.click('#totalCard'); await pg.wait_for_timeout(400)
-    rng=await pg.evaluate("""Object.fromEntries([...document.querySelectorAll('#sheetBody .row-btn')].map(b=>[b.querySelector('.name').firstChild.textContent.trim(),+b.querySelector('small').innerText.match(/([0-9,]+)\\s+h/)[1].replace(/,/g,'')]))""")
+    rng=await pg.evaluate("""[...document.querySelectorAll('#sheetBody .row-btn, #sheetBody .ring-total')].map(b=>/\\d\\s*h\\b/.test(b.innerText))""")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     hn=await pg.evaluate("shHist(S.debts[1].id);S.debts[1].name"); await pg.wait_for_timeout(400)
-    hh_=await pg.inner_text('#sheetBody'); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
-    hx=[x['h'] for x in lst if x['n']==hn]
-    R['debt_hours_one_count']=len(lst)>1 and all(rng.get(x['n'])==x['h'] for x in lst) and sum(x['h'] for x in lst)==tot and bool(hx) and f"({hx[0]:,} h)" in hh_
+    hh_=await pg.evaluate("document.querySelector('#sheetBody .hint').textContent"); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    R['debt_hours_one_count']=len(lst)>1 and not any(x['h'] for x in lst) and len(rng)>1 and not any(rng) and dh==tot and bool(hn) and 'debés' in hh_ and ' h)' not in hh_
     # día de pago real: con 31, en setiembre es «hasta el 30»
     await pg.evaluate("S.payday=31;save();tab='today';render()"); await pg.wait_for_timeout(300)
     hoy=await pg.inner_text('#untilCard'); await pg.click('#untilCard'); await pg.wait_for_timeout(400); rc=await pg.inner_text('#sheetBody')
