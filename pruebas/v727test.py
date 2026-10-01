@@ -224,7 +224,7 @@ async def main():
     R['debt_hours_one_count']=len(lst)>1 and not any(x['h'] for x in lst) and len(rng)>1 and not any(rng) and dh==tot and bool(hn) and 'debés' in hh_ and ' h)' not in hh_
     # día de pago real: con 31, en setiembre es «hasta el 30»
     await pg.evaluate("S.payday=31;save();tab='today';render()"); await pg.wait_for_timeout(300)
-    hoy=await pg.inner_text('#untilCard'); await pg.click('#untilCard .puerta'); await pg.wait_for_timeout(400); rc=await pg.inner_text('#sheetBody')
+    hoy=(await pg.inner_text('#untilCard')).replace('\xa0',' '); await pg.click('#untilCard .puerta'); await pg.wait_for_timeout(400); rc=await pg.inner_text('#sheetBody')  # en Hoy «hasta el 30» va con espacios que no se parten
     R['payday_real_end']='hasta el 30' in hoy and 'hasta el 30' in rc and 'hasta el 31' not in hoy+rc
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     # «Otras N»: su % es la suma de los % de sus filas
