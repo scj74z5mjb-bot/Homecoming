@@ -1152,7 +1152,7 @@ function loadDemo(k){const l=S.lang,th=S.theme,nm=S.name;S=demoData(k);S.lang=l;
 /* v7.28 · huella de los datos (6e7 E): si cambió algo desde que se cargó el ejemplo, antes de cargar otro se pregunta */
 function dataSig(){return JSON.stringify([S.debts,S.payments,S.budget,S.method,S.salary,S.essentials,S.payday,S.fund,S.yearly,S.aguinaldo,S.hours]);}
 let S;
-function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);}else{S=sample();S.lang=/^en/i.test(navigator.language||'')?'en':'es';S.onboarded=false;}}catch(e){S=sample();S.onboarded=false;}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(S&&S.aguinaldo>0&&S.aguiYear==null){S.aguiYear=today().getFullYear();save(true);} /* v7.51 · R2-08 · lo anotado antes de v7.51 no traía año: cuenta como de este año y se guarda así */}else{S=sample();S.lang=/^en/i.test(navigator.language||'')?'en':'es';S.onboarded=false;}}catch(e){S=sample();S.onboarded=false;}}
 let onbStep=0,onbWarned=false,onbDir='fade',wizDir='fade',lastTab='';const onbData={debt:0,pay:0,sal:0,name:''};
 /* v7.20 · el nombre es texto libre: se escapa antes de ponerlo en pantalla */
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1592,7 +1592,7 @@ function stepsList(){const L=[],mp=monthPayments(),pend=mp.filter(x=>!x.paid),mi
   if(!(S.fund.balance>0)&&!(S.fund.monthly>0))L.push({k:'fund',t:t('st_fund_t'),b:t('st_fund_b'),a:'data-action="fund" data-k="add"'});
   const unk=S.debts.find(d=>d.aprUnknown);if(unk)L.push({k:'rate',t:t('st_rate_t'),b:t('st_rate_b',{name:esc(unk.name),rate:esc(unk.apr)}),a:`data-action="edit" data-id="${esc(unk.id)}" data-f="dApr"`});
   if(!S.yearly.length&&!dm.yearly)L.push({k:'yearly',t:t('st_year_t'),b:t('st_year_b'),a:'data-action="yearly" data-id=""',no:true});
-  if((mo===10||(mo===11&&now.getDate()<=20))&&!(S.aguinaldo>0))L.push({k:'agui',t:t('st_agui_t'),b:t('st_agui_b'),a:'data-action="tab" data-tab="savings" data-scroll="agui"'});
+  if((mo===10||(mo===11&&now.getDate()<=20))&&!(S.aguinaldo>0&&(S.aguiYear==null?now.getFullYear():S.aguiYear)===now.getFullYear()))L.push({k:'agui',t:t('st_agui_t'),b:t('st_agui_b'),a:'data-action="tab" data-tab="savings" data-scroll="agui"'}); /* v7.51 · R2-08 · el paso vuelve cada año: sale si falta el monto o si es de otro año */
   return L;}
 function setupDone(){const dm=S.dismissed||{},s=[!needsPlan(),S.essentials>0,S.fund.balance>0||S.fund.monthly>0,S.yearly.length>0||!!dm.yearly];return{done:s.filter(Boolean).length,total:s.length};}
 function stepsHTML(){const L=stepsList().slice(0,3);if(!L.length)return '';const sd=setupDone();
@@ -1896,7 +1896,7 @@ function shSettings(fo){const c=i18nCheck();
    del servidor y la llave AES-GCM. El servidor (netlify/functions/sync.mjs) solo guarda el paquete cerrado. Dos teléfonos que cambian a la
    vez se juntan con la última versión común (fusión de tres vías): registros uno por uno, saldos que suman lo que bajó en cada uno. */
 const SYNC_KEY=KEY+'.sync',API=(window.HC_API||(/^https?:$/.test(location.protocol)?location.origin:''))+'/api/sync';
-const SH_KEYS=['salary','hours','essentials','payday','budget','method','planDone','debts','fund','yearly','aguinaldo','payments','cur','earned','dismissed'];
+const SH_KEYS=['salary','hours','essentials','payday','budget','method','planDone','debts','fund','yearly','aguinaldo','aguiYear','payments','cur','earned','dismissed']; /* v7.51 · R2-08 · el año del aguinaldo viaja con el monto */
 const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ',SJ=x=>JSON.stringify(x),TE=new TextEncoder();
 let SY=null;try{SY=JSON.parse(localStorage.getItem(SYNC_KEY)||'null');}catch(e){}
 let syncT=0,syncBusy=false,syncAgain=false,syncMsg='',syncPend=null,SYK=null;
@@ -2017,7 +2017,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'ess-save':S.essentials=Math.max(0,num('eEss'));save();closeSheet();render(true);break;
     case 'home':if(onb()||wiz)break;if(tourI>=0)endTour();closeSheet();tab='today';render();break;
     case 'onb-skip':onbData.name='';onbDir='fwd';onbStep=2;render();break;
-    case 'tab':if(tourI>=0)endTour();if(sheetOpen())closeSheet(true);tab=b.dataset.tab;render();if(b.dataset.scroll){clearTimeout(tipWait);tipWait=null;const el=$(b.dataset.scroll);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60);}break;
+    case 'tab':if(tourI>=0)endTour();if(sheetOpen())closeSheet(true);if(b.dataset.scroll==='agui'&&S.aguinaldo>0){S.aguiYear=today().getFullYear();save();} /* v7.51 · R2-08 · tocar el paso «Tu aguinaldo» con el monto ya anotado cuenta como revisarlo este año: si es el mismo, el campo no dispara «change» y el paso no tendría salida */tab=b.dataset.tab;render();if(b.dataset.scroll){clearTimeout(tipWait);tipWait=null;const el=$(b.dataset.scroll);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60);}break;
     case 'dismiss':S.dismissed=Object.assign({},S.dismissed,{[b.dataset.k]:true});save();transition(()=>render(true));break;
     case 'wiz-open':wizOpen();break;
     case 'reminders':downloadReminders();break;
@@ -2099,7 +2099,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'yearly-save':{const name=cleanName($('yName').value)||t('sh_yearly_h'),amount=num('yAmt'),month=+$('yMon').value,once=!!document.querySelector('#yRep button.on[data-v="1"]');if(id){const o=S.yearly.find(x=>x.id===id);if(!o){closeSheet(true);render(true);break;} /* v7.51 · R4-03 · lo quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */if(edited('yName'))o.name=name;if(edited('yAmt'))o.amount=amount;if(edited('yMon'))o.month=month;if(edited('yRep'))o.once=once;} /* v7.43 · solo lo que cambiaste (syn-06) */else S.yearly.push({id:uid(),name,amount,month,once});save();closeSheet();render(true);break;}
     case 'yearly-remove':S.yearly=S.yearly.filter(x=>x.id!==id);save();closeSheet(true);render(true);break;
   }});
-document.addEventListener('change',e=>{if(e.target.id==='agui'){S.aguinaldo=num('agui');save();render(true);}if(e.target.id==='restoreFile'&&e.target.files[0]){restoreFromFile(e.target.files[0]);e.target.value='';}});
+document.addEventListener('change',e=>{if(e.target.id==='agui'){S.aguinaldo=num('agui');S.aguiYear=today().getFullYear();save();render(true);} /* v7.51 · R2-08 · el monto queda con su año: al año siguiente el paso «Tu aguinaldo» vuelve */if(e.target.id==='restoreFile'&&e.target.files[0]){restoreFromFile(e.target.files[0]);e.target.value='';}});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{applyTheme();render(true);});
 
 

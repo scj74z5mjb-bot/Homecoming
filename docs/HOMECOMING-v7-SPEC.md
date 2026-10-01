@@ -592,6 +592,7 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 - Arriba, «X de 4 listos» con una barra, contando los cuatro pasos de arranque (plan, gastos básicos, ahorro, gastos del año). Desaparece cuando están los cuatro.
 - Cuando un paso se cumple, desaparece y el siguiente sube. Si no queda ninguno, la tarjeta completa desaparece.
 - «Tu plan» y «Siguiente logro» salen de esta tarjeta: viven en Deudas y en Progreso.
+- **Tu aguinaldo vuelve cada año (v7.51, R2-08; falta que Wilmer lo apruebe):** el paso 8 sale del 1 de noviembre al 20 de diciembre si no hay monto **o si el monto es de otro año**. Antes, el monto del año pasado lo dejaba fuera para siempre. Se va al anotar el monto o al tocar el paso cuando ya hay uno (tocarlo lleva al aguinaldo en Tu plata y cuenta como revisado este año). El año viaja con el monto al otro teléfono. Si Wilmer prefiere que se confirme a propósito, hace falta un texto nuevo y lo decide él.
 
 ## 6g. Armá tu plan (aprobado por Wilmer, 2026-09-26)
 
