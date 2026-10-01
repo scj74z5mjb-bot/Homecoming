@@ -249,12 +249,6 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 .wz-check input{width:22px!important;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--cta)}
 .wz-help summary{color:var(--cta);font-weight:600;font-size:.875rem;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .wz-help .hint{margin-top:0}
-.wz-opt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
-/* v7.27 · el borde marca el camino elegido; «Recomendado» es solo la etiqueta */
-.wz-opt{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s}
-.wz-opt.sel{border:2px solid var(--cta);padding:17px;box-shadow:0 0 0 4px var(--accent-soft)}
-.wz-radio{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
-.wz-opt.sel .wz-radio{border-color:var(--cta);background:radial-gradient(circle,var(--cta) 0 5px,transparent 6px)}
 .term{display:inline;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .term-w{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;color:var(--accent);font-weight:650}
 .term-q{font-size:.85em;color:var(--muted)}
@@ -273,10 +267,8 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 .brk{margin:0 0 8px}.brk-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.9375rem}.brk-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
 .brk-row.tot{border-top:1px solid var(--hair);margin-top:4px;padding-top:9px;font-weight:700}
 .brk-note{margin:6px 0 0}.brk-note+.btn{margin-top:10px}.brk-lab{margin:12px 0 -8px;color:var(--muted);font-weight:650}
-.wz-opt-t{font:700 1.15rem/1.3 var(--serif);letter-spacing:-.015em}
-.wz-opt .body{margin:8px 0 0}
-.wz-opt .btn{margin-top:14px}
-.wz-badge{display:inline-block;background:var(--cta);color:var(--on-cta);font:700 .6875rem/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:99px;margin-bottom:8px}
+.wz-why{color:var(--text);font-size:1.0625rem;line-height:1.5} /* 6l · Camino C: el porqué es lectura, no rótulo */
+.wz-sug .doors{margin-top:18px}
 .wz-rows{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:4px 14px;margin:10px 0 14px}
 .wz-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:.9375rem}
 .wz-row:last-child{border:0}
@@ -493,7 +485,6 @@ es:{
   rem_done:"Abrí el archivo para agregar los recordatorios a tu calendario.",
   rem_none:"Primero anotá tus deudas.",
   ob_warn_pay:"Lo que pagás a deudas es más de lo que te llega al mes. Revisá los números; si están bien, tocá «Ver mis horas» otra vez.",
-  wz_rec_snow_tiny:"La diferencia en intereses es mínima ({amount}): menos de una hora de trabajo. Te sugiero pagar primero la más pequeña: ves una deuda en cero antes.",
   st_count:"{done} de {total} listos",
   st_under_t:"Tu pago no cubre los intereses",
   st_under_b:"Así la deuda crece. Mirá tu plan.",
@@ -547,7 +538,7 @@ es:{
   wz_err_none:"Anotá al menos una deuda.",
   wz2_eb:"Paso 2 de 4 · Tu pago al mes",
   wz2_h:"¿Cuánto más podés pagar cada mes, además de esos {mins}?",
-  wz2_fact:"Entre todas tus deudas, cada mes te toca pagar <strong>{mins}</strong>. Eso ya va en tu plan.", wz2_fact_one:"Tu deuda te pide <strong>{mins}</strong> al mes. Eso ya va en tu plan.", wz2_b:"Lo que pongás de más va a una sola deuda a la vez, y así terminás antes. Si ahora no podés, poné 0: está bien para empezar.", wz2_b_one:"Lo que pongás de más baja tu deuda más rápido. Si ahora no podés, poné 0: está bien para empezar.", wz2_none:"Nada por ahora", wz5_row_mins:"Mínimos y cuotas", wz5_row_more:"Lo que pusiste además", wz5_row_total:"Total al mes", brk_income:"Te llega al mes", brk_ess:"Lo básico", brk_debts:"Pago a deudas", brk_fund:"Ahorro", brk_yearly:"Gastos del año", brk_left:"Te quedan al mes", brk_short:"No alcanza por", wz3_use_max:"Apartar {max}", wz3_gap_pay:"Aun sin ahorro, la plata del mes no alcanza por {gap}. Podés volver al paso 2 y poner hasta <strong>{maxmore}</strong> además de los mínimos. Cero de ahorro está bien por ahora.", wz3_gap_tight:"Aun pagando solo los mínimos y sin ahorro, la plata del mes no alcanza por {gap}. Revisá tus gastos básicos, y hablá con el banco antes de atrasarte: casi siempre quedan más opciones.", wz4_b_zero:"A todas les pagás el mínimo. Cuando una queda en cero, lo que le pagabas pasa a la siguiente. Los dos caminos funcionan así; lo que cambia es cuál va primero.", wz5_min_more:"mínimo {min} + {more}",
+  wz2_fact:"Entre todas tus deudas, cada mes te toca pagar <strong>{mins}</strong>. Eso ya va en tu plan.", wz2_fact_one:"Tu deuda te pide <strong>{mins}</strong> al mes. Eso ya va en tu plan.", wz2_b:"Lo que pongás de más va a una sola deuda a la vez, y así terminás antes. Si ahora no podés, poné 0: está bien para empezar.", wz2_b_one:"Lo que pongás de más baja tu deuda más rápido. Si ahora no podés, poné 0: está bien para empezar.", wz2_none:"Nada por ahora", wz5_row_mins:"Mínimos y cuotas", wz5_row_more:"Lo que pusiste además", wz5_row_total:"Total al mes", brk_income:"Te llega al mes", brk_ess:"Lo básico", brk_debts:"Pago a deudas", brk_fund:"Ahorro", brk_yearly:"Gastos del año", brk_left:"Te quedan al mes", brk_short:"No alcanza por", wz3_use_max:"Apartar {max}", wz3_gap_pay:"Aun sin ahorro, la plata del mes no alcanza por {gap}. Podés volver al paso 2 y poner hasta <strong>{maxmore}</strong> además de los mínimos. Cero de ahorro está bien por ahora.", wz3_gap_tight:"Aun pagando solo los mínimos y sin ahorro, la plata del mes no alcanza por {gap}. Revisá tus gastos básicos, y hablá con el banco antes de atrasarte: casi siempre quedan más opciones.",  wz5_min_more:"mínimo {min} + {more}",
   wz2_sooner:"Con eso terminás unos {n} meses antes que pagando solo {mins} al mes.", wz2_same:"Con eso pagás menos intereses, aunque terminás casi en la misma fecha.", wz2_zero:"Pagando {mins} al mes, terminás en {m}.", wz2_ends:"Con eso terminás en {m}.",
   wz2_total_q:"¿Escribiste el total? Aquí va solo lo que ponés además de {mins}.",
   wz2_never:"Ojo: con eso la deuda no termina de bajar. Escribí por lo menos {need} aquí.",
@@ -559,17 +550,22 @@ es:{
   wz3_no_ess:"Todavía no pusiste tus gastos básicos. Los podés agregar después en Ajustes.",
   wz4_eb:"Paso 4 de 4 · Cómo pagar",
   wz4_h:"¿Cuál deuda querés terminar primero?",
-  wz4_b:"A todas les pagás el mínimo. Los otros {amount} de tu pago del mes van a una sola deuda. Cuando esa queda en cero, lo que le pagabas pasa a la siguiente. Los dos caminos funcionan así; lo que cambia es cuál va primero.",
+  /* 6l · Camino C (spec 6l A, F4): la app sugiere una deuda, dice por qué en plata y comparada, y pide un sí; la otra queda a un toque en una fila-puerta */
+  wz4_sug_h:"Te sugiero empezar por {name}", wz4_mine_h:"Tu plan empieza por {name}",
+  wz4_why_aval:"Es la que cobra más intereses ({apr} % al año). Te ahorra {amount} de intereses frente a empezar por la más pequeña.",
+  wz4_why_aval_tiny:"Es la que cobra más intereses ({apr} % al año). Da casi igual por cuál empecés.",
+  wz4_why_aval_costs:"Es la que cobra más intereses ({apr} % al año). Aun así, empezar por la más pequeña te ahorraría {amount} de intereses.",
+  wz4_why_snow:"Es la más pequeña: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.",
+  wz4_why_snow_costs:"Es la más pequeña: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses.",
+  wz4_why_snow_cheaper:"Es la más pequeña y además te ahorra {amount} de intereses frente a empezar por la más cara.",
+  wz4_why_equal:"Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en {m}.",
+  wz4_why_same:"Es la más pequeña y también la que cobra más intereses. Se empieza por ella de cualquier forma.",
+  wz4_go:"Dale, por esa", wz4_keep:"Seguir con {name}", wz4_door_other:"Mejor empezar por {name}", wz4_door_sug:"Es la que te sugiero", wz4_door_then:"Después de {name}, mejor seguir por {next}",
   wz_snow_t:"La más pequeña primero",
-  wz_snow_sub:"ves una deuda en cero antes", wz_snow_name:"Bola de nieve", wz_aval_name:"Avalancha", wz_method_what:"¿Qué es?", wz_continue:"Seguir con «{name}»", plan_methods:"¿Qué es cada camino?", sheet_ok:"Entendido", sheet_mine:"Con tus deudas, este camino empieza por {name}.",
-  wz_aval_t:"La más cara primero",
-  wz_aval_sub:"pagás menos intereses",
-  wz_first:"Primera en caer: {name}, en {m}.",
   wz_all:"Terminás todo en {m}.",
-  wz_int:"Intereses: {amount}, unas {hours} horas de tu trabajo.",
-  wz_rec_aval:"Te sugiero pagar primero la más cara. Te ahorra {amount} en intereses: unas {hours} horas de tu trabajo. Eso es una semana de trabajo (40 horas) o más.",
-  wz_rec_snow:"Si pagás primero la más cara, ahorrás {amount}: unas {hours} horas de trabajo. Es menos de una semana (40 horas). Por eso te sugiero pagar primero la más pequeña: ves una deuda en cero antes, y eso ayuda a seguir.", wz_rec_snow_cheaper:"Con tus deudas, pagar primero la más pequeña también sale más barato: pagás {amount} menos de intereses (unas {hours} horas). Te sugiero pagar primero la más pequeña.", sheet_snow_b:"Pagás el mínimo en todas. Lo que queda de tu pago del mes va a la más pequeña: la que tiene menos por pagar.", sheet_snow_ex:"Ejemplo: debés ₡90,000 en una tarjeta y ₡800,000 en un préstamo. Primero terminás la tarjeta. Cuando queda en cero, lo que le pagabas pasa al préstamo.", sheet_snow_pro:"A favor: ves una deuda en cero pronto.", sheet_snow_con:"En contra: puede costar un poco más de intereses.", sheet_aval_b:"Pagás el mínimo en todas. Lo que queda de tu pago del mes va a la de tasa más alta: la que cobra más intereses por cada colón. No siempre es la más grande.", sheet_aval_ex:"Ejemplo: tarjeta al 36 % y préstamo al 18 %. Por cada ₡1,000 que debés, la tarjeta cobra el doble. Va primero.", sheet_aval_pro:"A favor: pagás menos intereses.", sheet_aval_con:"En contra: la primera puede tardar más en caer.", sheet_rule:"Cómo sugiero: si pagar primero la más cara te ahorra una semana de trabajo (40 horas) o más en intereses, te sugiero pagar primero la más cara. Si ahorra menos, te sugiero pagar primero la más pequeña: ver una deuda en cero pronto ayuda a seguir.",
-  wz_rec_badge:"Sugerido",
+  wz_snow_name:"Bola de nieve", wz_aval_name:"Avalancha", wz_method_what:"¿Qué es?", plan_methods:"¿Qué es cada camino?", sheet_ok:"Entendido", sheet_mine:"Con tus deudas, este camino empieza por {name}.",
+  wz_aval_t:"La más cara primero",
+  sheet_snow_b:"Pagás el mínimo en todas. Lo que queda de tu pago del mes va a la más pequeña: la que tiene menos por pagar.", sheet_snow_ex:"Ejemplo: debés ₡90,000 en una tarjeta y ₡800,000 en un préstamo. Primero terminás la tarjeta. Cuando queda en cero, lo que le pagabas pasa al préstamo.", sheet_snow_pro:"A favor: ves una deuda en cero pronto.", sheet_snow_con:"En contra: puede costar un poco más de intereses.", sheet_aval_b:"Pagás el mínimo en todas. Lo que queda de tu pago del mes va a la de tasa más alta: la que cobra más intereses por cada colón. No siempre es la más grande.", sheet_aval_ex:"Ejemplo: tarjeta al 36 % y préstamo al 18 %. Por cada ₡1,000 que debés, la tarjeta cobra el doble. Va primero.", sheet_aval_pro:"A favor: pagás menos intereses.", sheet_aval_con:"En contra: la primera puede tardar más en caer.", sheet_rule:"Cómo sugiero: si pagar primero la más cara te ahorra una semana de trabajo (40 horas) o más en intereses, te sugiero pagar primero la más cara. Si ahorra menos, te sugiero pagar primero la más pequeña: ver una deuda en cero pronto ayuda a seguir.",
   wz_plan_bad:"Con este pago la deuda no termina de bajar: los intereses le ganan. Volvé al paso 2 y subí el pago.",
   wz5_eb:"Tu plan",
   wz5_h:"Así arrancás",
@@ -845,7 +841,6 @@ en:{
   rem_done:"Open the file to add the reminders to your calendar.",
   rem_none:"First add your debts.",
   ob_warn_pay:"What you pay toward debts is more than what reaches you each month. Check the numbers; if they are right, tap “See my hours” again.",
-  wz_rec_snow_tiny:"The interest difference is tiny ({amount}): less than an hour of work. I suggest paying the smallest first: you see a debt at zero sooner.",
   st_count:"{done} of {total} done",
   st_under_t:"Your payment does not cover the interest",
   st_under_b:"This way the debt grows. See your plan.",
@@ -899,7 +894,7 @@ en:{
   wz_err_none:"Write down at least one debt.",
   wz2_eb:"Step 2 of 4 · Your monthly payment",
   wz2_h:"How much more can you pay each month, on top of that {mins}?",
-  wz2_fact:"Across all your debts, you have to pay <strong>{mins}</strong> each month. That is already in your plan.", wz2_fact_one:"Your debt asks for <strong>{mins}</strong> a month. That is already in your plan.", wz2_b:"Whatever you add goes to one debt at a time, so you finish sooner. If you can't right now, enter 0: that is fine to start.", wz2_b_one:"Whatever you add pays your debt down faster. If you can't right now, enter 0: that is fine to start.", wz2_none:"Nothing for now", wz5_row_mins:"Minimums and installments", wz5_row_more:"What you added on top", wz5_row_total:"Total each month", brk_income:"Take-home pay", brk_ess:"Essentials", brk_debts:"Debt payments", brk_fund:"Savings", brk_yearly:"Yearly costs", brk_left:"Left each month", brk_short:"Short by", wz3_use_max:"Set aside {max}", wz3_gap_pay:"Even with no savings, the month's money comes up {gap} short. You can go back to step 2 and put up to <strong>{maxmore}</strong> on top of the minimums. Zero savings is fine for now.", wz3_gap_tight:"Even paying only the minimums and saving nothing, the month's money comes up {gap} short. Check your essentials, and talk to your bank before you fall behind: there are almost always more options.", wz4_b_zero:"You pay the minimum on all of them. When one reaches zero, what you were paying it moves to the next. Both paths work this way; what changes is which one goes first.", wz5_min_more:"minimum {min} + {more}",
+  wz2_fact:"Across all your debts, you have to pay <strong>{mins}</strong> each month. That is already in your plan.", wz2_fact_one:"Your debt asks for <strong>{mins}</strong> a month. That is already in your plan.", wz2_b:"Whatever you add goes to one debt at a time, so you finish sooner. If you can't right now, enter 0: that is fine to start.", wz2_b_one:"Whatever you add pays your debt down faster. If you can't right now, enter 0: that is fine to start.", wz2_none:"Nothing for now", wz5_row_mins:"Minimums and installments", wz5_row_more:"What you added on top", wz5_row_total:"Total each month", brk_income:"Take-home pay", brk_ess:"Essentials", brk_debts:"Debt payments", brk_fund:"Savings", brk_yearly:"Yearly costs", brk_left:"Left each month", brk_short:"Short by", wz3_use_max:"Set aside {max}", wz3_gap_pay:"Even with no savings, the month's money comes up {gap} short. You can go back to step 2 and put up to <strong>{maxmore}</strong> on top of the minimums. Zero savings is fine for now.", wz3_gap_tight:"Even paying only the minimums and saving nothing, the month's money comes up {gap} short. Check your essentials, and talk to your bank before you fall behind: there are almost always more options.",  wz5_min_more:"minimum {min} + {more}",
   wz2_sooner:"With that you finish about {n} months sooner than paying only {mins} a month.", wz2_same:"With that you pay less interest, though you finish around the same date.", wz2_zero:"Paying {mins} a month, you finish in {m}.", wz2_ends:"With that you finish in {m}.",
   wz2_total_q:"Did you enter the total? Here goes only what you add on top of {mins}.",
   wz2_never:"Careful: with that the debt never finishes going down. Enter at least {need} here.",
@@ -911,17 +906,21 @@ en:{
   wz3_no_ess:"You have not added your essentials yet. You can add them later in Settings.",
   wz4_eb:"Step 4 of 4 · How to pay",
   wz4_h:"Which debt do you want to finish first?",
-  wz4_b:"You pay the minimum on all of them. The other {amount} of your monthly payment goes to one debt. When that one reaches zero, what you were paying it moves to the next. Both paths work this way; what changes is which one goes first.",
+  wz4_sug_h:"I suggest starting with {name}", wz4_mine_h:"Your plan starts with {name}",
+  wz4_why_aval:"It charges the most interest ({apr}% a year). It saves you {amount} in interest compared with starting with the smallest.",
+  wz4_why_aval_tiny:"It charges the most interest ({apr}% a year). It hardly matters which one you start with.",
+  wz4_why_aval_costs:"It charges the most interest ({apr}% a year). Even so, starting with the smallest would save you {amount} in interest.",
+  wz4_why_snow:"It is the smallest: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.",
+  wz4_why_snow_costs:"It is the smallest: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest.",
+  wz4_why_snow_cheaper:"It is the smallest and it also saves you {amount} in interest compared with starting with the most expensive.",
+  wz4_why_equal:"It hardly matters which one you start with. It is the smallest: you see it at zero in {m}.",
+  wz4_why_same:"It is the smallest and also the one that charges the most interest. You start with it either way.",
+  wz4_go:"OK, that one", wz4_keep:"Keep going with {name}", wz4_door_other:"Rather start with {name}", wz4_door_sug:"That is the one I suggest", wz4_door_then:"After {name}, rather continue with {next}",
   wz_snow_t:"Smallest first",
-  wz_snow_sub:"you see a debt at zero sooner", wz_snow_name:"Snowball", wz_aval_name:"Avalanche", wz_method_what:"What is it?", wz_continue:"Continue with “{name}”", plan_methods:"What is each path?", sheet_ok:"Got it", sheet_mine:"With your debts, this path starts with {name}.",
-  wz_aval_t:"Most expensive first",
-  wz_aval_sub:"you pay less interest",
-  wz_first:"First to go: {name}, in {m}.",
   wz_all:"Everything is paid in {m}.",
-  wz_int:"Interest: {amount}, about {hours} hours of your work.",
-  wz_rec_aval:"I suggest paying the most expensive first. It saves you {amount} in interest: about {hours} hours of your work. That is a work week (40 hours) or more.",
-  wz_rec_snow:"If you pay the most expensive first, you save {amount}: about {hours} hours of work. That is less than a work week (40 hours). So I suggest paying the smallest first: you see a debt at zero sooner, and that helps you keep going.", wz_rec_snow_cheaper:"With your debts, paying the smallest first is also cheaper: you pay {amount} less interest (about {hours} hours). I suggest paying the smallest first.", sheet_snow_b:"You pay the minimum on every debt. What is left of your monthly payment goes to the smallest one: the one with the least left to pay.", sheet_snow_ex:"Example: you owe ₡90,000 on a card and ₡800,000 on a loan. You finish the card first. When it hits zero, what you paid on it moves to the loan.", sheet_snow_pro:"Upside: you see a debt at zero soon.", sheet_snow_con:"Downside: it can cost a bit more interest.", sheet_aval_b:"You pay the minimum on every debt. What is left of your monthly payment goes to the one with the highest rate: the one that charges the most interest per colón. It is not always the biggest.", sheet_aval_ex:"Example: card at 36%, loan at 18%. For every ₡1,000 you owe, the card charges twice as much. It goes first.", sheet_aval_pro:"Upside: you pay less interest.", sheet_aval_con:"Downside: the first one can take longer to fall.", sheet_rule:"How I suggest: if paying the most expensive first saves you a work week (40 hours) or more in interest, I suggest paying it first. If it saves less, I suggest paying the smallest first: seeing a debt at zero soon helps you keep going.",
-  wz_rec_badge:"Suggested",
+  wz_snow_name:"Snowball", wz_aval_name:"Avalanche", wz_method_what:"What is it?", plan_methods:"What is each path?", sheet_ok:"Got it", sheet_mine:"With your debts, this path starts with {name}.",
+  wz_aval_t:"Most expensive first",
+  sheet_snow_b:"You pay the minimum on every debt. What is left of your monthly payment goes to the smallest one: the one with the least left to pay.", sheet_snow_ex:"Example: you owe ₡90,000 on a card and ₡800,000 on a loan. You finish the card first. When it hits zero, what you paid on it moves to the loan.", sheet_snow_pro:"Upside: you see a debt at zero soon.", sheet_snow_con:"Downside: it can cost a bit more interest.", sheet_aval_b:"You pay the minimum on every debt. What is left of your monthly payment goes to the one with the highest rate: the one that charges the most interest per colón. It is not always the biggest.", sheet_aval_ex:"Example: card at 36%, loan at 18%. For every ₡1,000 you owe, the card charges twice as much. It goes first.", sheet_aval_pro:"Upside: you pay less interest.", sheet_aval_con:"Downside: the first one can take longer to fall.", sheet_rule:"How I suggest: if paying the most expensive first saves you a work week (40 hours) or more in interest, I suggest paying it first. If it saves less, I suggest paying the smallest first: seeing a debt at zero soon helps you keep going.",
   wz_plan_bad:"With this payment the debt never finishes going down: the interest wins. Go back to step 2 and raise the payment.",
   wz5_eb:"Your plan",
   wz5_h:"This is how you start",
@@ -1661,10 +1660,14 @@ function wizFundPreview(){const f=num('wFund');let x='';
 function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filter(d=>d.balance>.005&&R.payoff[d.id]).sort((a,b)=>R.payoff[a.id]-R.payoff[b.id]||o.indexOf(ds.indexOf(a))-o.indexOf(ds.indexOf(b)))[0]||(o.length?ds[o[0]]:null);} /* v7.25 · solo deudas con saldo; null si no hay */
 /* v7.27 · el nombre del método se toca y abre su explicación (6e7) */
 function termBtn(m,q=true){return `<button class="term" data-action="method-info" data-m="${m}"><span class="term-w">${t(m==='avalanche'?'wz_aval_name':'wz_snow_name')}</span>${q?` <span class="term-q">${t('wz_method_what')}</span>`:''}</button>`;}
-function wizOption(m,R,rec,sel){const f=firstToFall(wiz.debts,R,m);const T=m==='snowball'?['wz_snow_t','wz_snow_sub']:['wz_aval_t','wz_aval_sub'];
-  /* v7.27 · tocar el cuadro lo selecciona (borde y círculo); «Recomendado» es solo la etiqueta (6e7) */
-  return `<div class="wz-opt ${rec?'rec':''} ${sel?'sel':''}" data-action="wiz-pick" data-m="${m}" role="radio" aria-checked="${sel?'true':'false'}" tabindex="0"><span class="wz-radio" aria-hidden="true"></span>${rec?`<span class="wz-badge">${t('wz_rec_badge')}</span>`:''}<div class="wz-opt-t">${t(T[0])}</div><div class="hint" style="margin-top:2px">${termBtn(m)} · ${t(T[1])}</div>
-  ${f?`<p class="body">${t('wz_first',{name:esc(f.name),m:monthsLabel(R.payoff[f.id])})}</p>`:''}<p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p><p class="body">${t('wz_int',{amount:money(R.interest),hours:hh(R.interest)})}</p></div>`;}
+/* 6l · Camino C (spec 6l A, F4): la deuda a la que va lo de más con cada orden (la misma meta que Tu plan y el paso 5) */
+function wizTarget(m){const sp=monthSplit(wiz.debts,wiz.budget,m),i=sp.target!=null?sp.target:rank(wiz.debts,m)[0];return i!=null?wiz.debts[i]:null;}
+/* la línea del porqué, en plata y comparada con el otro orden; nunca dice un ahorro que no existe. La regla de 40 horas sigue en el motor (recA); aquí se dice en colones.
+   «Casi igual»: menos de una hora de tu trabajo de diferencia (sin salario, menos de ₡1,000). */
+function wizWhy(pick,me,R,diff,dh,same){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'});
+  if(same)return t('wz4_why_same');
+  if(pick==='avalanche'){const apr=esc(String(me.apr));if(tiny)return t('wz4_why_aval_tiny',{apr});if(diff>0)return t('wz4_why_aval',{apr,amount:money(diff)});return t('wz4_why_aval_costs',{apr,amount:money(-diff)});}
+  if(tiny)return t('wz4_why_equal',{m});if(diff<0)return t('wz4_why_snow_cheaper',{amount:money(-diff)});if(H&&dh<40)return t('wz4_why_snow',{m,amount:money(diff)});return t('wz4_why_snow_costs',{m,amount:money(diff)});}
 /* v7.27 · explicación de un camino (6e7): qué hace, ejemplo, a favor y en contra, con qué deuda empieza con tus datos y cómo recomendamos */
 function shMethod(m){const av=m==='avalanche',ds=wiz?wiz.debts:S.debts,bud=wiz?wiz.budget:S.budget,live=ds.filter(d=>d.balance>.005);let first=null;
   if(live.length>1){if(wiz){const sp=monthSplit(ds,bud,m);first=sp.target!=null?ds[sp.target]:ds[rank(ds,m)[0]];}
@@ -1693,14 +1696,18 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
   else if(st>=4&&!wiz.debts.some(d=>d.balance>.005))x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t(st===4?'wz4_eb':'wz5_eb')}</div><h1 class="onb-q">${t(st===4?'wz4_h':'wz5_h')}</h1><div class="result">${t('wz_nothing')}</div></section>`; /* v7.25 · todo en cero: no hay plan que armar */
   else if(st===4){const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');
     if(!A.ok||!Sn.ok)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t('wz4_h')}</h1><div class="result"><span class=warn>${t('wz_plan_bad')}</span></div></section>`;
-    else{const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):0,recA=hourly()>0&&dh>=40,same=rank(wiz.debts,'snowball').join()===rank(wiz.debts,'avalanche').join(),tie=same&&Math.abs(diff)<1;
-      /* v7.27 · arranca elegido el camino que ya tenías (Revisar mi plan) o, con el plan sin armar, el recomendado */
+    else{const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):0,recA=hourly()>0&&dh>=40,same=rank(wiz.debts,'snowball').join()===rank(wiz.debts,'avalanche').join();
+      /* v7.27 · arranca elegido el orden que ya tenías (Revisar mi plan, 6e7 A) o, con el plan sin armar, el sugerido */
       if(!wiz.picked)wiz.pick=needsPlan()?(recA?'avalanche':'snowball'):(wiz.method||'snowball');
-      const why=recA?t('wz_rec_aval',{amount:money(diff),hours:hh(diff)}):tie?t('wz_rec_equal'):diff<0&&dh<=-1?t('wz_rec_snow_cheaper',{amount:money(-diff),hours:hh(-diff)}):Math.abs(dh)<1?t('wz_rec_snow_tiny',{amount:money(Math.abs(diff))}):t('wz_rec_snow',{amount:money(diff),hours:hh(diff)});
-      x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t('wz4_h')}</h1><p class="lead">${wiz.budget-wizMins()>=1?t('wz4_b',{amount:money(wiz.budget-wizMins())}):t('wz4_b_zero')}</p>
-      <div class="result">${why}</div>
-      <div role="radiogroup">${recA?wizOption('avalanche',A,true,wiz.pick==='avalanche')+wizOption('snowball',Sn,false,wiz.pick==='snowball'):wizOption('snowball',Sn,!tie,wiz.pick==='snowball')+wizOption('avalanche',A,false,wiz.pick==='avalanche')}</div>
-      <button class="btn wide" data-action="wiz-choose" data-m="${esc(wiz.pick)}">${t('wz_continue',{name:t(wiz.pick==='avalanche'?'wz_aval_t':'wz_snow_t')})}</button></section>`;}}
+      /* 6l · Camino C (spec 6l A, F4): una deuda sugerida, el porqué en plata, un botón «Dale, por esa» y la otra en una fila-puerta.
+         Al revisar un plan ya armado, arriba va la tuya («Seguir con…») y la sugerida pasa a la fila-puerta. Si los dos órdenes son el mismo, no hay fila-puerta. */
+      const sug=recA?'avalanche':'snowball',pick=wiz.pick,other=pick==='avalanche'?'snowball':'avalanche',me=wizTarget(pick),ot=wizTarget(other),isSug=same||pick===sug;
+      const why=wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same),sub=isSug?'':`<small>${t('wz4_door_sug')}</small>`;let swap='';
+      if(!same&&ot){if(ot!==me)swap=door('wiz-pick',t('wz4_door_other',{name:esc(ot.name)})+sub,'',` data-m="${other}"`);
+        else{const nx=rank(wiz.debts,other).map(i=>wiz.debts[i]).find(d=>d!==me);if(nx)swap=door('wiz-pick',t('wz4_door_then',{name:esc(me.name),next:esc(nx.name)})+sub,'',` data-m="${other}"`);}}
+      x=`<section class="onb wiz wz-sug" data-dir="${wizDir}" data-pick="${esc(pick)}" data-sug="${esc(sug)}">${back}<div class="eyebrow">${t('wz4_eb')}</div><h1 class="onb-q">${t(isSug?'wz4_sug_h':'wz4_mine_h',{name:esc(me.name)})}</h1><p class="lead wz-why">${why}</p>
+      <button class="btn wide" data-action="wiz-choose" data-m="${esc(pick)}">${isSug?t('wz4_go'):t('wz4_keep',{name:esc(me.name)})}</button>
+      <div class="doors">${swap}${door('method-info',t('wz_method_what'),'',` data-m="${esc(pick)}"`)}</div></section>`;}}
   else{const R=simulate(wiz.debts,wiz.budget,wiz.method),sp=monthSplit(wiz.debts,wiz.budget,wiz.method),tg=sp.target!=null?wiz.debts[sp.target]:null,f=R.ok?firstToFall(wiz.debts,R,wiz.method):null;
     /* v7.25 · el resultado sale del mismo cálculo que Hoy y Tu plan (con los pagos de este mes); el encabezado es la suma de las filas; «su pago» es el monto del plan */
     const mp=R.ok?monthPayments(wiz.debts,wiz.budget,wiz.method):[],mpSum=mp.reduce((a,x)=>a+x.amount,0),fPay=f?(f===tg?planPay(wiz.debts,wiz.budget,f,R):sp.amount[wiz.debts.indexOf(f)]):0;
@@ -2051,7 +2058,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-more-zero':{const i=$('wBudget');if(i){i.value='0';wizBudgetPreview();}break;}
     case 'wiz-to-pay':if(wiz){wizDir='back';wiz.step=2;wiz.edit=null;render();}break;
     case 'wiz-fund-max':{const i=$('wFund');if(i){i.value=b.dataset.v;wizFundPreview();}break;}
-    case 'wiz-pick':{const m=b.dataset.m;if(!wiz)break;wiz.pick=m;wiz.picked=true;document.querySelectorAll('.wz-opt').forEach(o=>{const on=o.dataset.m===m;o.classList.toggle('sel',on);o.setAttribute('aria-checked',on?'true':'false');});const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c){c.dataset.m=m;c.textContent=t('wz_continue',{name:t(m==='avalanche'?'wz_aval_t':'wz_snow_t')});}break;}
+    case 'wiz-pick':{const m=b.dataset.m;if(!wiz)break;wiz.pick=m;wiz.picked=true;wizDir='fade';render();break;} /* 6l · la fila-puerta cambia la deuda de arriba; se confirma con el botón */
     case 'method-info':shMethod(b.dataset.m);break;
     case 'demo-load':{const k=b.dataset.k,go=()=>{loadDemo(k);save();closeSheet(true);tab='debts';applyTheme();render();toast(t('demo_loaded',{name:t('demo_'+k)}));};
       if(S.demoSig===dataSig())go();else ask(t('demo_confirm',{name:t('demo_'+k)}),t('demo_confirm_ok'),true).then(y=>{if(y)go();});break;}

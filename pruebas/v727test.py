@@ -117,22 +117,31 @@ async def main():
       await pg.evaluate(f"closeSheet();loadDemo('{demo}');save();tab='debts';render()"); await pg.wait_for_timeout(300)
       await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
       for i in range(4): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      return await pg.evaluate("({step:wiz.step,rec:[...document.querySelectorAll('.wz-opt.rec')].map(o=>o.dataset.m),badges:document.querySelectorAll('.wz-badge').length,sel:[...document.querySelectorAll('.wz-opt.sel')].map(o=>o.dataset.m),btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent})")
-    r=await paso4('cards'); R['cards_recommends_avalanche']=r['step']==4 and r['rec']==['avalanche'] and r['badges']==1
+      # Camino C (spec 6l A, F4): el paso 4 propone una deuda (title «Te sugiero…»), la otra queda en una fila-puerta; la pantalla guarda el sugerido y el elegido en data-sug y data-pick
+      return await pg.evaluate("(()=>{const s=document.querySelector('.wz-sug')||{dataset:{}};return {step:wiz.step,rec:s.dataset.sug?[s.dataset.sug]:[],badges:[...document.querySelectorAll('.wz-sug h1')].filter(h=>/Te sugiero/.test(h.textContent)).length+[...document.querySelectorAll('.wz-sug [data-action=wiz-pick] small')].filter(e=>/sugiero/.test(e.textContent)).length,sel:s.dataset.pick?[s.dataset.pick]:[],btn:(document.querySelector('.wiz [data-action=wiz-choose]')||{textContent:''}).textContent,why:(document.querySelector('.wz-why')||{textContent:''}).textContent,doors:document.querySelectorAll('.wz-sug [data-action=wiz-pick]').length};})()")
+    # el ejemplo ya trae plan armado (6e7 A): arriba va tu orden y la sugerencia (una sola marca «sugiero») va en el título o en la fila-puerta
+    r=await paso4('cards'); R['cards_recommends_avalanche']=r['step']==4 and r['rec']==['avalanche'] and r['badges']==1 and (('Dale' in r['btn'] and 'frente a empezar por la más pequeña' in r['why']) if r['sel']==['avalanche'] else ('Seguir con' in r['btn'] and 'te ahorraría' in r['why']))
     other='snowball' if r['sel']==['avalanche'] else 'avalanche'
-    await pg.locator(f'.wz-opt[data-m={other}] .wz-opt-t').scroll_into_view_if_needed(); await pg.wait_for_timeout(150); y0=await pg.evaluate("scrollY")
-    await pg.click(f'.wz-opt[data-m={other}] .wz-opt-t'); await pg.wait_for_timeout(250)
-    r2=await pg.evaluate("({sel:[...document.querySelectorAll('.wz-opt.sel')].map(o=>o.dataset.m),aria:[...document.querySelectorAll('.wz-opt[aria-checked=true]')].length,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent,y:scrollY})")
-    R['pick_highlights_card']=r2['sel']==[other] and r2['aria']==1 and ('pequeña' in r2['btn'])==(other=='snowball') and r2['y']==y0
-    await pg.click(f'.wz-opt[data-m=avalanche] .term'); await pg.wait_for_timeout(400)
+    await pg.locator(f'[data-action=wiz-pick][data-m={other}]').scroll_into_view_if_needed(); await pg.wait_for_timeout(150); y0=await pg.evaluate("scrollY")
+    await pg.click(f'[data-action=wiz-pick][data-m={other}]'); await pg.wait_for_timeout(350)
+    r2=await pg.evaluate("({sel:[document.querySelector('.wz-sug').dataset.pick],aria:document.querySelectorAll('.wz-sug[data-pick='+JSON.stringify(document.querySelector('.wz-sug').dataset.pick)+']').length,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent,h1:document.querySelector('.wz-sug h1').textContent,doorSug:(document.querySelector('.wz-sug [data-action=wiz-pick] small')||{textContent:''}).textContent,y:scrollY})")
+    # tocar la fila-puerta pone esa deuda arriba («Tu plan empieza por…», «Seguir con…») y la sugerida baja a la fila-puerta con «Es la que te sugiero»
+    sug=r['rec'][0]
+    R['pick_highlights_card']=r2['sel']==[other] and r2['aria']==1 and r2['y']==0 and (('Dale' in r2['btn'] and 'Te sugiero' in r2['h1'] and r2['doorSug']=='') if other==sug else ('Seguir con' in r2['btn'] and 'Te sugiero' not in r2['h1'] and 'sugiero' in r2['doorSug']))
+    # y tocarla otra vez vuelve a la de antes
+    await pg.click(f'[data-action=wiz-pick]'); await pg.wait_for_timeout(350)
+    r3=await pg.evaluate("({pick:document.querySelector('.wz-sug').dataset.pick,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent})")
+    R['pick_swaps_back']=r3['pick']!=other and (('Dale' in r3['btn']) if r3['pick']==sug else ('Seguir con' in r3['btn']))
+    await pg.click(f'[data-action=wiz-pick][data-m={other}]'); await pg.wait_for_timeout(350)
+    await pg.click('.wz-sug [data-action=method-info]'); await pg.wait_for_timeout(400)
     sh=await pg.inner_text('#sheetBody')
-    R['method_sheet']=await pg.evaluate("sheetOpen()") and 'Avalancha' in sh.title() and 'A favor' in sh and 'Cómo sugiero' in sh  # v7.35 · sugerir, no ordenar (6e9 E)
+    R['method_sheet']=await pg.evaluate("sheetOpen()") and ('Avalancha' if other=='avalanche' else 'Bola De Nieve') in sh.title() and 'A favor' in sh and 'Cómo sugiero' in sh  # v7.35 · sugerir, no ordenar (6e9 E)
     R['method_sheet_keeps_pick']=await pg.evaluate("wiz.pick")==other
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
     R['choose_goes_step5']=await pg.evaluate("[wiz.step,wiz.method]")==[5,other]
     await pg.evaluate("wiz=null;render()")
-    r=await paso4('base'); R['tie_without_badge']=r['badges']==0
+    r=await paso4('base'); R['tie_without_badge']=r['doors']==0 and 'también la que cobra más intereses' in r['why']  # Camino C: con el mismo orden por los dos lados no hay otra deuda que ofrecer, y se dice sin inventar un ahorro
     await pg.evaluate("wiz=null;render()")
     r=await paso4('small'); R['small_recommends_snowball']=r['rec']==['snowball']
     await pg.evaluate("wiz=null;render()")
@@ -231,14 +240,14 @@ async def main():
     async def a_paso4(bud):
       m=await pg.evaluate("wizMins()"); await pg.fill('#wBudget',str(bud-m)); await pg.dispatch_event('#wBudget','input'); await pg.wait_for_timeout(150)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      return await pg.evaluate("({step:wiz.step,rec:[...document.querySelectorAll('.wz-opt.rec')].map(o=>o.dataset.m),sel:[...document.querySelectorAll('.wz-opt.sel')].map(o=>o.dataset.m)})")
+      return await pg.evaluate("(()=>{const s=document.querySelector('.wz-sug')||{dataset:{}};return {step:wiz.step,rec:s.dataset.sug?[s.dataset.sug]:[],sel:s.dataset.pick?[s.dataset.pick]:[]};})()")
     if bs[0] and bs[1]:
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250)
       await pg.evaluate("wiz.step=2;render()"); await pg.wait_for_timeout(250)
       r1=await a_paso4(bs[0]); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
       r2=await a_paso4(bs[1])
       R['step4_pick_follows_rec']=r1['step']==4 and r1['sel']==r1['rec']==['snowball'] and r2['sel']==r2['rec']==['avalanche']
-      await pg.click('.wz-opt[data-m=snowball] .wz-opt-t'); await pg.wait_for_timeout(200); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
+      await pg.click('[data-action=wiz-pick][data-m=snowball]'); await pg.wait_for_timeout(300); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
       r3=await a_paso4(bs[1]); R['step4_tap_is_kept']=r3['sel']==['snowball']
     else: R['step4_budgets_found']=False
     R['errors_fixes']=errs; await ctx.close()
@@ -260,9 +269,9 @@ async def main():
     await pg.focus('#untilCard .door'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
     R['card_keyboard_opens']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody .receipt')&&document.querySelector('#untilCard .door').tagName==='BUTTON'")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
-    await pg.evaluate("tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(300)
-    other=await pg.evaluate("document.querySelector('.wz-opt:not(.sel)').dataset.m")
-    await pg.focus(f'.wz-opt[data-m={other}]'); await pg.keyboard.press(' '); await pg.wait_for_timeout(200)
+    await pg.evaluate("loadDemo('cards');save();tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(300)  # Camino C: con «base» los dos órdenes son el mismo y no hay fila-puerta; «cards» sí la tiene
+    other=await pg.evaluate("document.querySelector('.wz-sug [data-action=wiz-pick]').dataset.m")
+    await pg.focus(f'[data-action=wiz-pick][data-m={other}]'); await pg.keyboard.press(' '); await pg.wait_for_timeout(300)
     R['step4_keyboard_selects']=await pg.evaluate("wiz.pick")==other
     await pg.evaluate("wiz=null;render()")
     # la hoja del camino nombra la misma primera deuda que Tu plan
