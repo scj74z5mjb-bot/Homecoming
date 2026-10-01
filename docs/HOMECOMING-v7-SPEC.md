@@ -816,6 +816,16 @@ Se construye en el prototipo:
 - Lo mismo vale para todos los pasos y consejos de las cuatro pestañas.
 - **«Más abajo» se queda como está** (Wilmer, 2026-10-01: le gusta, aunque tape una línea al abrir).
 
+### H. El anillo de «Debés en total» se dibuja al aparecer (pedido de Wilmer, 2026-10-01; v7.53 en el prototipo)
+- Al abrir la hoja, el anillo se dibuja en un solo barrido en el sentido del reloj, desde arriba, de ~1 s, que frena al final. Cada pedazo empieza donde terminó el anterior.
+- Cada porcentaje aparece (fundido de 300 ms) cuando llega su pedazo. El total del centro aparece al empezar.
+- Con «reducir movimiento» sale quieto y completo. Al final queda exactamente igual que sin animación (la prueba lo mide).
+- Se repite cada vez que la hoja se abre, también al volver a ella desde el historial de una deuda.
+- Prueba: `pruebas/anillotest.py`.
+
+### I. La balanza de «Tu plan» desentona con el arte nuevo (2026-10-01)
+Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorreador de café, recomendado; (2) redibujar la balanza con la línea y los colores de las piezas nuevas. Wilmer genera, mira a 96×72 y elige; después noche con `herramientas/noche_nueva.py`.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
