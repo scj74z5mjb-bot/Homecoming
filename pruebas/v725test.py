@@ -91,7 +91,7 @@ async def main():
     for k in ('extra','raise','surprise'):
       await pg.evaluate(f"shWhatIf('{k}')"); await pg.wait_for_timeout(300)
       wi[k]=await pg.evaluate("$('wRes').textContent")
-    R['short_whatif']=all('Primero hay que cubrir los mínimos' in v for v in wi.values())
+    R['short_whatif']=all('Primero hay que cubrir tus pagos' in v for v in wi.values())
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     # pago que no cubre intereses ni pólizas: no hay plan posible
     await estado(pg,'S.debts=[{id:"x",name:"Grande",type:"loan",balance:10000000,apr:20,min:150000,due:10,ins:20000}];S.payments=[];S.budget=170000',tb='debts')
@@ -350,7 +350,7 @@ async def main():
     SIN_SEP="S.payments=S.payments.filter(p=>!p.date.startsWith('2026-09'))"
     # el mínimo que cuenta es entero hacia arriba: el número que se muestra es el que se acepta
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678;S.budget=427049",tb='debts')
-    R['rev2_min_whole']=await pg.evaluate("mins()")==427049 and await pg.evaluate("document.getElementById('planCard').textContent.includes('justo los mínimos')&&document.querySelectorAll('#planCard .wz-row').length===3")
+    R['rev2_min_whole']=await pg.evaluate("mins()")==427049 and await pg.evaluate("document.getElementById('planCard').textContent.includes('justo lo necesario')&&document.querySelectorAll('#planCard .wz-row').length===3")
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678;S.budget=427048",tb='debts')
     R['rev2_min_gap_1']=await pg.evaluate("document.getElementById('planCard').textContent.includes('Faltan ₡1 para')")
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678",tb='debts')
@@ -363,7 +363,7 @@ async def main():
     await pg.evaluate("shPay('d1',55500)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','1500'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     await pg.evaluate("S.budget=mins();save();tab='debts';render()"); await pg.wait_for_timeout(200)
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
-    R['rev2_over_generic']='Es lo que ya pagaste este mes más los mínimos que faltan' in txt and 'porque ya pagaste de más' not in txt
+    R['rev2_over_generic']='Es lo que ya pagaste este mes más los pagos que faltan' in txt and 'porque ya pagaste de más' not in txt
     # deshacer no se lleva un sticker guardado al subir el salario aunque el pago lo vuelva a cumplir
     await estado(pg,"",tb='today')
     await pg.evaluate("S.salary=2500000;save();render()"); await pg.wait_for_timeout(200)
