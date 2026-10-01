@@ -788,6 +788,22 @@ Base: `docs/investigacion/2026-09-30/simplificar/fase3/ABANICO.md` (seis frentes
 
 Dos carriles en paralelo (cada paso con su adversario y sus pruebas), y una sola unión al final: carril 1: F1 letra B → F3 (G0, D1 dinámico, D2 en dos lugares) → Hoy A → Progreso B; carril 2: puerta única + Ajustes B + bolsa → Camino C + D3-A → Compra a cuotas → F2 (lo compartido de A y el nombre al llegar a Hoy). Después: unión, suite completa de CLAUDE.md leída valor por valor, `/code-review`, versión y caché, publicación del prototipo, agentes, página de resultados. Las versiones (v7.52 en adelante) se numeran al unir, un commit por cambio.
 
+### F. Reglas que salieron al construir el prototipo (2026-10-01; esperan el visto bueno de Wilmer con el resto de 6l)
+
+El spec 6l no las decía y los agentes tuvieron que decidirlas. Están construidas en la rama del prototipo (`proto/union`); se anotan aquí por la regla 1.
+
+- **Una deuda en ₡0 ya terminó.** «Terminás todo» y la línea del paso 2 no cuentan una deuda que ya quedó en cero este mes (antes corrían la fecha un mes).
+- **Un pago a medias deja el resto para el mes que viene.** Con la última cuota pagada a medias, Hoy no dice «Este mes terminás una»; la hoja, el calendario y el paso 5 dicen el mes siguiente, y todas las pantallas dicen el mismo mes.
+- **La cuota del mes queda pendiente hasta que se anota**, y el paso 2 y el paso 5 corren un mes también para tarjetas y préstamos pagados este mes (el constructor lo marcó como SUPUESTO 33; es un cambio fuera del tipo nuevo).
+- **Con la única deuda en ₡0**, «Todo lo de este mes está pagado» no lleva «Recordármelo en el calendario».
+- **Una sola puerta** (`door()`): Hoy A y Progreso B usan la misma fila-puerta del paso «puerta única»; dentro de una tarjeta lleva una raya arriba.
+- **Orden en Hoy:** el nombre (si falta), el pago, «¿Te cayó plata extra?», el aviso de compras a cuotas, las horas, «Hasta que te paguen».
+- **Una compra a cuotas terminada** dice «ya la terminaste», sin «toca pagar el X»; una deuda en ₡0 dice «Esta deuda ya está en cero.».
+- **Ajustes:** el campo del ingreso se llama «Lo que te llega al mes» (era «Salario neto al mes»).
+- **«Los dos órdenes cuestan casi lo mismo en intereses»** cuando la diferencia es menor a una hora de trabajo (sin horas ni «caminos»).
+- **«Esas van solas, con su cuota, mientras te quede una deuda con intereses»**: la frase solo dice lo que hace el motor (6l D1).
+- **En inglés**, el día de la deuda lleva ordinal en todas partes («due on the 5th»), y lo de más es «what you add on top», no «extra».
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
