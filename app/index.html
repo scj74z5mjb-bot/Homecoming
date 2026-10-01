@@ -1786,15 +1786,17 @@ const STK_ART={plan:'key',ess:'wallet',pay1:'sunrise',ontime1:'calendar',ontime2
 function artSrc(n){const w=WEBP[n];return w?(isDark()?w.night:w.day):'';}
 /* v7.17 · si llegó el sticker de Astra (stk_<id> en WEBP) se usa esa imagen; si no, el de código. Rotación, caída y sombra las pone .ach-stk */
 /* v7.51 · EN-05-T3 · la forma como polígono (los SHAPES son M/L) y el ancho libre alrededor de x=80 entre dos alturas */
-const STK_POLY={};function stkPoly(si){if(!STK_POLY[si]){const n=SHAPES[si].match(/-?\d+\.?\d*/g).map(Number),P=[];for(let k=0;k<n.length;k+=2)P.push([n[k],n[k+1]]);STK_POLY[si]=P;}return STK_POLY[si];}
+const STK_POLY={},STK_FIT={};function stkPoly(si){if(!STK_POLY[si]){const n=SHAPES[si].match(/-?\d+\.?\d*/g).map(Number),P=[];for(let k=0;k<n.length;k+=2)P.push([n[k],n[k+1]]);STK_POLY[si]=P;}return STK_POLY[si];}
 let STK_CTX=null;function stkTextW(txt,F){try{if(!STK_CTX)STK_CTX=document.createElement('canvas').getContext('2d');STK_CTX.font='800 10px '+F;return STK_CTX.measureText(txt).width;}catch(e){return txt.length*8.2;}}
 function stkWide(P,y0,y1){let w=1e9;for(let y=y0;y<=y1+.01;y+=1){let l=-1e9,rr=1e9;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if((a[1]<=y)!==(b[1]<=y)){const x=a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]);if(x<=80&&x>l)l=x;if(x>80&&x<rr)rr=x;}}w=Math.min(w,2*Math.min(80-l,rr-80));}return w;}
 function stickerFR(a,i,sfx){const img=WEBP['stk_'+a.id];if(img&&img.day)return `<img class="stk-img" src="${img.day}" alt="" decoding="async">`;const F="-apple-system,'Segoe UI',system-ui,sans-serif",label=t('stk_'+a.id),src=artSrc(STK_ART[a.id]||'hourglass'),n=String(i+1).padStart(2,'0'),id=a.id+(sfx||'');
   const shapeOf={start:4,ontime:1,cushion:2,extra:3,hours:0,free:5,surprise:3},si=a.id==='h2076'||a.id==='debtall'?5:shapeOf[a.g]??0,d=SHAPES[si],[bg,fg]=STK_FILL[a.g]||STK_FILL.hours,edge='#F6F1E7',wear=i%3;
   const SAFE=[[45,22,115,92],[30,26,130,88],[28,32,132,82],[35,26,135,90],[24,26,144,88],[46,22,114,90]],[sx0,sy0,sx1,sy1]=SAFE[si],shh=sy1-sy0,r=Math.max(12,Math.min(21,(shh-30)/2)),cy=sy0+13+r,peel=wear===2&&si!==0&&si!==5;
   /* v7.51 · EN-05-T3 · la etiqueta de arriba se mide contra la forma de verdad (el ancho que tiene a la altura de las letras), no contra el SAFE fijo: baja hasta 2 px arriba del círculo y se achica hasta que las esquinas quedan adentro. La forma 5 (debt1, debtall, h2076) se encoge un 6 % para que las puntas no choquen con el borde del SVG */
-  const P=stkPoly(si),cap=label.length>11?8:label.length>8?9.5:11,w10=stkTextW(label,F),need=s=>w10*s/10+.8*label.length+4;let ts=0,ty=sy0+10;
-  for(let y=sy0+10;y<=cy-r-2;y++){let s=cap;while(s>4&&stkWide(P,y-.75*s,y)<need(s))s-=.25;if(s>ts){ts=s;ty=y;}}
+  /* v7.51 · F10 · el tamaño y la altura de la etiqueta dependen solo de la forma y del texto: se calculan una vez por forma, etiqueta e idioma y se guardan (antes se rehacían en cada vista de Progreso y en cada zoom) */
+  const fk=si+'|'+label;let [ts,ty]=STK_FIT[fk]||[0,sy0+10];
+  if(!STK_FIT[fk]){const P=stkPoly(si),cap=label.length>11?8:label.length>8?9.5:11,w10=stkTextW(label,F),need=s=>w10*s/10+.8*label.length+4;
+  for(let y=sy0+10;y<=cy-r-2;y++){let s=cap;while(s>4&&stkWide(P,y-.75*s,y)<need(s))s-=.25;if(s>ts){ts=s;ty=y;}}STK_FIT[fk]=[ts,ty];}
   const fit=si===5?'transform="translate(80 55) scale(.94) translate(-80 -57.7)"':'';
   const wrinkle=wear===1?`<filter id="wr${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="${i}"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>`:'';
   return `<svg viewBox="0 0 160 110" class="stk-fr" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cp${id}"><path d="${d}"/></clipPath><clipPath id="cw${id}"><circle cx="80" cy="${cy}" r="${r-2}"/></clipPath>
