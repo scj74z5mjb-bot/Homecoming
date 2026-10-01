@@ -135,7 +135,9 @@ async def main():
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(2300)
     hoy_h=await pg.evaluate(f"({MONEY})(document.querySelector('#hoursCard .runway strong').textContent)")
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(2300)
-    prog=await pg.evaluate(f"(()=>{{const m={MONEY};return {{jar:m(document.querySelector('#jarHero .big').textContent),rows:[...document.querySelectorAll('[data-action=dhist][data-p] .amt small')].reduce((a,e)=>a+m(e.textContent),0)}}}})()")
+    # v7.52 · Progreso B (spec 6l A, F4): en la pantalla quedan los tres últimos pagos; las filas de todos se leen en su hoja («Ver los N pagos»)
+    prog=await pg.evaluate(f"(()=>{{const m={MONEY},jar=m(document.querySelector('#jarHero .big').textContent);shPays();return {{jar,rows:[...document.querySelectorAll('#paysList [data-action=dhist][data-p] .amt small')].reduce((a,e)=>a+m(e.textContent),0)}}}})()")
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
     R['hours']={'floor':h,'payHours':rows,'hoy':hoy_h,**prog}
     R['hours_match']=h==rows==hoy_h==prog['jar']==prog['rows']
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
@@ -151,13 +153,14 @@ async def main():
     # 5) historial de una deuda: totales = suma de filas; el pago tocado queda marcado
     ctx,pg,errs=await nueva()
     await estado(pg,tb='progress')
-    await pg.click('[data-action=dhist][data-p=p3]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("shPays()"); await pg.wait_for_timeout(400)  # v7.52 · Progreso B: p3 puede no estar entre los tres de la pantalla; la lista entera vive en su hoja
+    await pg.click('#paysList [data-action=dhist][data-p=p3]'); await pg.wait_for_timeout(700)
     dh=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet');const tot=[...sh.querySelectorAll('.result:not(.dv) .runway strong')].map(e=>m(e.textContent));
       const rows=[...sh.querySelectorAll('#dhList .row-btn')];return {{name:sh.querySelector('h3').textContent,tot,n:rows.length,amt:rows.reduce((a,r)=>a+m(r.querySelector('.amt').firstChild.textContent),0),
       hrs:rows.reduce((a,r)=>a+m(r.querySelector('.amt small').textContent),0),on:sh.querySelectorAll('.dh-on').length,onIsP3:!!rows.find(r=>r.classList.contains('dh-on')&&r.textContent.includes('agosto'))}}}})()""")
     R['hist']=dh
     R['hist_ok']=dh['name']=='Tarjeta BAC' and dh['n']==2 and dh['tot'][0]==dh['amt']==280000 and dh['tot'][1]+dh['tot'][2]==dh['tot'][0] and dh['tot'][3]==dh['hrs'] and dh['tot'][4]==2 and dh['on']==1 and dh['onIsP3']
-    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)  # v7.52 · cerrar el historial vuelve a la lista de pagos (6e8); aquí se cierra todo
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     await pg.click('#view [data-action=month]'); await pg.wait_for_timeout(350)  # v7.52 · Hoy A: desde la hoja de la lista del mes
     await pg.click('#payList button.name >> nth=0'); await pg.wait_for_timeout(500)
@@ -206,21 +209,22 @@ async def main():
     ctx,pg,errs=await nueva()
     reqs=[]; pg.on('request',lambda r:reqs.append(r.url.rsplit('/',2)[-2:]) if '/stk/' in r.url else None)
     await estado(pg,tb='progress')
+    await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(500)  # v7.52 · Progreso B: el álbum completo vive en su hoja, detrás de «Tu álbum ›»
     sl=await pg.evaluate("achievements().map(a=>{const r=[...document.querySelectorAll('.ach-row')][a.i];const s=r.querySelector('.ach-slot');return [a.ok,s.textContent,s.tagName]})")
     R['album_empty_numbered']=all(t==f'homecomingNo. {i+1:02d}' and tag=='BUTTON' for i,(ok,t,tag) in enumerate(sl) if not ok)  # v7.29: la cajita vacía también se abre
     R['album_earned_buttons']=all(tag=='BUTTON' for ok,_,tag in sl if ok)
     R['album_secret_numbered']=await pg.evaluate("[...document.querySelectorAll('.ach-row')].slice(-3).map(r=>r.querySelector('.ach-slot').textContent)")==['homecomingNo. 24','homecomingNo. 25','homecomingNo. 26']
     R['no_big_before_tap']=reqs==[]
-    await pg.click('button.ach-slot.on >> nth=0'); await pg.wait_for_timeout(800)
+    await pg.click('#sheet button.ach-slot.on >> nth=0'); await pg.wait_for_timeout(800)
     z=await pg.evaluate("(()=>{const sh=document.getElementById('sheet'),i=$('stkBig');return {meta:sh.querySelector('.stk-meta').textContent,name:sh.querySelector('h3').textContent,w:i?i.naturalWidth:0}})()")
     R['zoom']=z; R['zoom_ok']=z=={'meta':'Para arrancar · No. 01','name':'Tu plan armado','w':960} and reqs==[['stk','stk-01.webp']]
-    await pg.click('#sheet [data-action=close]'); await pg.wait_for_timeout(350)
-    i=await pg.evaluate("[...document.querySelectorAll('button.ach-slot.on')].findIndex(b=>!WEBP['stk_'+b.dataset.id])")
-    await pg.evaluate(f"document.querySelectorAll('button.ach-slot.on')[{i}].scrollIntoView({{block:'center'}})")
-    await pg.click(f'button.ach-slot.on >> nth={i}'); await pg.wait_for_timeout(500)
+    await pg.click('#sheet [data-action=close]'); await pg.wait_for_timeout(350)  # vuelve al álbum (6e8)
+    i=await pg.evaluate("[...document.querySelectorAll('#sheet button.ach-slot.on')].findIndex(b=>!WEBP['stk_'+b.dataset.id])")
+    await pg.evaluate(f"document.querySelectorAll('#sheet button.ach-slot.on')[{i}].scrollIntoView({{block:'center'}})")
+    await pg.click(f'#sheet button.ach-slot.on >> nth={i}'); await pg.wait_for_timeout(500)
     R['zoom_code_ids_unique']=await pg.evaluate("(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return !!document.querySelector('.stk-zoom.code svg')&&ids.length===new Set(ids).size})()")
-    await pg.evaluate("closeSheet();S.lang='en';render()"); await pg.wait_for_timeout(350)
-    await pg.click('button.ach-slot.on >> nth=0'); await pg.wait_for_timeout(400)
+    await pg.evaluate("closeSheet(true);S.lang='en';render();shAlbum()"); await pg.wait_for_timeout(350)
+    await pg.click('#sheet button.ach-slot.on >> nth=0'); await pg.wait_for_timeout(400)
     R['zoom_en']=await pg.evaluate("document.querySelector('#sheet .stk-meta').textContent==='Getting started · No. 01'&&document.querySelector('#sheet [data-action=close]').textContent==='Close'")
     R['errors_8']=errs; await ctx.close()
 

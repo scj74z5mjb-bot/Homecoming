@@ -11,16 +11,26 @@ async def main():
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(300)
       await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(2200)
-      m=await pg.evaluate('''(W)=>{const out=[];document.querySelectorAll('.ach-row,.ach-slot,.ach-t,.reel').forEach(e=>{const q=e.getBoundingClientRect();if(q.right>W-1||q.left<-1)out.push(e.className+' '+Math.round(q.left)+'-'+Math.round(q.right));});return {out,docW:document.documentElement.scrollWidth};}''',W)
-      if m['out'] or m['docW']>W: lay.append((W,m))
+      MID='''(W)=>{const out=[];document.querySelectorAll('.ach-row,.ach-slot,.ach-t,.reel,.stk-tira figure,.stk-tira figcaption,.slot-wm,.slot-no').forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;if(q.right>W-1||q.left<-1)out.push(e.className+' '+Math.round(q.left)+'-'+Math.round(q.right));});
+        /* v7.52 · en la fila de tres, lo escrito en la cajita no se sale de ella (a 320 «homecoming» medía 72 en una cajita de 66) */
+        document.querySelectorAll('.stk-tira .ach-slot').forEach(s=>{const q=s.getBoundingClientRect();s.querySelectorAll('.slot-wm,.slot-no').forEach(x=>{const r=x.getBoundingClientRect();if(r.width&&(r.left<q.left+1||r.right>q.right-1))out.push('dentro '+x.className+' '+Math.round(r.width)+'>'+Math.round(q.width));});});
+        return {out,docW:document.documentElement.scrollWidth};}'''
+      m=await pg.evaluate(MID,W)
+      if m['out'] or m['docW']>W: lay.append((W,'pantalla',m))
+      await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(500)  # v7.52 · Progreso B: el álbum completo vive en su hoja (spec 6l A, F4)
+      m=await pg.evaluate(MID,W)
+      if m['out'] or m['docW']>W: lay.append((W,'album',m))
       if W==390:
         R['sample_earned']=await pg.evaluate("achievements().filter(a=>a.ok).map(a=>a.id)")
         R['count_text']=await pg.evaluate("document.querySelector('.ach .steps-count span').textContent")
         R['streak_sample']=await pg.evaluate("onTimeStreak()")
         R['secret_hidden']=await pg.evaluate("[...document.querySelectorAll('.ach-row')].filter(r=>r.textContent.includes('Sorpresa')).length")
+        await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
         R['reel_back_to_text']=await pg.evaluate("[...document.querySelectorAll('.jar-hero [data-roll]')].every(e=>!e.querySelector('.reel')&&e.textContent===hrs(+e.dataset.roll))")  # v7.24: al terminar vuelve a ser texto
         R['reel_present']=await pg.evaluate("(()=>{for(const k in rolled)delete rolled[k];render();return document.querySelectorAll('.jar-hero .reel').length})()")
-        await pg.screenshot(path='a1.png'); await pg.evaluate("document.querySelector('.ach').scrollIntoView();document.querySelector('.ach-list').scrollTop=0"); await pg.wait_for_timeout(300); await pg.screenshot(path='a2.png')
+        await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+        await pg.screenshot(path='a1.png'); await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(400); await pg.evaluate("document.querySelector('#sheet .ach').scrollIntoView();document.querySelector('.ach-list').scrollTop=0"); await pg.wait_for_timeout(300); await pg.screenshot(path='a2.png')
+        await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
         # fresh user: nothing earned; then one payment -> toast + drop
         await pg.evaluate("S.onboarded=false;onbStep=5;onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;render()"); await pg.wait_for_timeout(300)
         R['reveal_reels']=await pg.evaluate("document.querySelectorAll('#revealNum .reel').length")
@@ -30,9 +40,16 @@ async def main():
         R['after_pay_earned']=await pg.evaluate("(S.earned||[]).slice()")
         R['toast_after_pay']=await pg.evaluate("document.getElementById('toast').textContent")
         await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(100)
-        R['drop_anim']=await pg.evaluate("document.querySelectorAll('.ach-stk.drop').length")
+        # v7.52 · el sticker que cae (6h) cae a la vista, en la tarjeta de los tres: el último ganado; los otros que se ganaron con el mismo pago caen al abrir el álbum
+        R['drop_in_tira']=await pg.evaluate("[...document.querySelectorAll('#stkCard .ach-stk.drop')].map(e=>e.closest('[data-id]').dataset.id)")
+        R['drop_in_tira_ok']=R['drop_in_tira']==R['after_pay_earned'][-1:]
         await pg.wait_for_timeout(500); await pg.screenshot(path='a3.png')
-        await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200); R['en_ok']=await pg.evaluate("document.querySelector('.ach-g').textContent")
+        await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(100)
+        R['drop_in_album']=await pg.evaluate("[...document.querySelectorAll('#sheet .ach-stk.drop')].map(e=>e.closest('[data-id]').dataset.id)")
+        R['drop_anim']=len(R['drop_in_tira'])+len(R['drop_in_album'])
+        R['drop_all_fall_once']=sorted(R['drop_in_tira']+R['drop_in_album'])==sorted(R['after_pay_earned'])
+        await pg.evaluate("closeSheet(true);S.lang='en';render();shAlbum()"); await pg.wait_for_timeout(200); R['en_ok']=await pg.evaluate("document.querySelector('.ach-g').textContent")
+        await pg.evaluate("closeSheet(true);S.lang='es';render()")
         # reduced motion path
         ctx2=await b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); pg2=await ctx2.new_page(); e2=[]; pg2.on('pageerror',lambda e:e2.append(str(e)))
         await pg2.goto(APP); await pg2.evaluate("S=sample();save();render()"); await pg2.wait_for_timeout(300)
@@ -68,9 +85,33 @@ async def main():
     }
     for k,(js,want) in CASOS.items():
       await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};"+js+"save();tab='progress';render()"); await pg.wait_for_timeout(200)
-      got=await pg.evaluate(PICK); R['siguen_'+k]=got; R['siguen_'+k+'_ok']=got==want
+      got=await pg.evaluate(PICK); R['siguen_'+k]=got
+      dom=await pg.evaluate("(()=>{const c=document.getElementById('stkCard');return {ids:[...c.querySelectorAll('.stk-tira [data-id]')].map(b=>b.dataset.id),on:[...c.querySelectorAll('.stk-tira .ach-slot.on')].map(b=>b.dataset.id),frase:(c.querySelector('.stk-empty')||{}).textContent||'',album:(c.querySelector('[data-action=album]')||{}).textContent||''}})()")
+      R['siguen_'+k+'_pantalla']=dom
+      R['siguen_'+k+'_ok']=got==want and dom['ids']==want['last']+want['next'] and dom['on']==want['last'] and dom['frase']==('Tu primer sticker llega con tu primer pago.' if want['got']==0 else '') and dom['album'].replace('\u00a0',' ').startswith('Tu álbum') and f"{want['got']} de 26" in dom['album']
+    # v7.52 · las tres puertas de Progreso B abren su hoja; desde el álbum y desde la lista, lo que se abre vuelve a ella (6e8)
+    await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
+    await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(500)
+    R['album_sheet']=await pg.evaluate("({rows:document.querySelectorAll('#sheet .ach-row').length,title:document.querySelector('#sheet h3').textContent,count:document.querySelector('#sheet .steps-count span').textContent})")
+    await pg.click('#sheet button.ach-slot.on >> nth=0'); await pg.wait_for_timeout(500); await pg.click('#sheet [data-action=close]'); await pg.wait_for_timeout(500)
+    R['album_back_after_zoom']=await pg.evaluate("sheetOpen()&&document.querySelectorAll('#sheet .ach-row').length")==26
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+    R['album_sheet_ok']=R['album_sheet']=={'rows':26,'title':'Tu álbum','count':await pg.evaluate("t('ach_count',{done:achievements().filter(a=>a.ok).length,total:26})")}
+    way=await pg.evaluate("(document.querySelector('#jarHero [data-action=way] .val')||{}).textContent")
+    await pg.click('#jarHero [data-action=way]'); await pg.wait_for_timeout(500)
+    R['way']={'door':way,'sheet':await pg.evaluate("document.querySelector('#sheet .body').textContent")}
+    R['way_ok']=bool(way) and way.replace('\u00a0','') in R['way']['sheet'].replace('% pagado','%') and await pg.evaluate("document.querySelector('#sheet h3').textContent")=='Cuánto del camino llevás'
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+    R['pays_card']=await pg.evaluate("({rows:[...document.querySelectorAll('#paysCard .row-btn')].map(r=>r.querySelector('.name small').textContent),door:(document.querySelector('#paysCard [data-action=pays]')||{}).textContent||''})")
+    await pg.click('#paysCard [data-action=pays]'); await pg.wait_for_timeout(500)
+    R['pays_sheet_rows']=await pg.evaluate("document.querySelectorAll('#paysList .row-btn').length")
+    await pg.click('#paysList .row-btn >> nth=4'); await pg.wait_for_timeout(500); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
+    R['pays_back_after_hist']=await pg.evaluate("sheetOpen()&&!!document.getElementById('paysList')")
+    R['pays_ok']=len(R['pays_card']['rows'])==3 and R['pays_card']['door'].strip().startswith('Ver los 18 pagos') and R['pays_sheet_rows']==18 and all(' de ' in x for x in R['pays_card']['rows'])
     R['errors_siguen']=e3; await ctx.close()
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
-    malos=[k for k,v in R.items() if (k.startswith('siguen_') and k.endswith('_ok') and v is not True) or (k=='errors_siguen' and v)]
+    # v7.52 · lo de Progreso B se verifica con assert (lo de antes se sigue leyendo en el JSON)
+    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
+    malos=[k for k in CHEQUEOS if R.get(k) is not True]+[k for k in R if (k.startswith('errors') or k=='layout') and R[k]]
     assert not malos, malos
 asyncio.run(main())

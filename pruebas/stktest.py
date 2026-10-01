@@ -58,14 +58,17 @@ async def main():
     R['order_matches_ACH']=await pg.evaluate("achievements().map(a=>a.id)")==ORDEN
     # 3) en el repo: cada logro ganado usa la imagen si su stk_<id> está integrado, y el de código si no
     await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(300)
+    # v7.52 · Progreso B: la tarjeta de los tres usa la misma regla; el álbum completo vive en su hoja
+    R['repo_img_iff_stk_tira']=await pg.evaluate("[...document.querySelectorAll('#stkCard .ach-slot.on')].every(b=>{const e=b.querySelector('.ach-stk');return !!e.querySelector('img')===!!WEBP['stk_'+b.dataset.id]&&!!e.querySelector('svg')===!WEBP['stk_'+b.dataset.id]})&&document.querySelectorAll('#stkCard .ach-slot.on').length>0")
+    await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(300)
     R['repo_stk']=await pg.evaluate("Object.keys(WEBP).filter(k=>k.startsWith('stk_'))")
-    R['repo_img_iff_stk']=await pg.evaluate("(()=>{const ok=achievements().filter(a=>a.ok),els=[...document.querySelectorAll('.ach-stk')];return els.length===ok.length&&els.every((e,i)=>!!e.querySelector('img')===!!WEBP['stk_'+ok[i].id]&&!!e.querySelector('svg')===!WEBP['stk_'+ok[i].id]);})()")
+    R['repo_img_iff_stk']=await pg.evaluate("(()=>{const ok=achievements().filter(a=>a.ok),els=[...document.querySelectorAll('#sheet .ach-stk')];return els.length===ok.length&&els.every((e,i)=>!!e.querySelector('img')===!!WEBP['stk_'+ok[i].id]&&!!e.querySelector('svg')===!WEBP['stk_'+ok[i].id]);})()")
     R['errors_repo']=errs; await ctx.close()
     # 4) con 4 stickers integrados: esos 4 son imagen, el resto código; rotación, sombra y caída se conservan
     for tema in ('light','dark'):
       ctx,pg,errs=await abrir('file://'+app,color_scheme=tema)
-      await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(400)
-      m=await pg.evaluate("""()=>[...document.querySelectorAll('.ach-stk')].map(e=>{const im=e.querySelector('img'),cs=getComputedStyle(e);
+      await pg.evaluate("S=sample();save();tab='progress';render();shAlbum()"); await pg.wait_for_timeout(400)
+      m=await pg.evaluate("""()=>[...document.querySelectorAll('#sheet .ach-stk')].map(e=>{const im=e.querySelector('img'),cs=getComputedStyle(e);
         return {img:!!im,w:im?im.naturalWidth:0,alt:im?im.getAttribute('alt'):null,rot:e.style.getPropertyValue('--r'),tf:cs.transform,sh:cs.filter}})""")
       earned=await pg.evaluate("achievements().filter(a=>a.ok).map(a=>a.id)")
       want=[i in ('plan','ess','pay1','ontime1') for i in earned]
@@ -73,14 +76,18 @@ async def main():
       R[f'{tema}_img_288']=all(x['w']==288 and x['alt']=='' for x in m if x['img'])
       R[f'{tema}_rotation_kept']=all(x['rot'] and x['tf']!='none' for x in m)
       R[f'{tema}_shadow_kept']=all('drop-shadow' in x['sh'] for x in m)
-      await pg.evaluate("document.querySelector('.ach').scrollIntoView();document.querySelector('.ach-list').scrollTop=0"); await pg.wait_for_timeout(200)
+      await pg.evaluate("document.querySelector('#sheet .ach').scrollIntoView();document.querySelector('.ach-list').scrollTop=0"); await pg.wait_for_timeout(200)
       await pg.screenshot(path=f's-{tema}.png'); R[f'errors_{tema}']=errs; await ctx.close()
     ctx,pg,errs=await abrir('file://'+app)
     await pg.evaluate("S.onboarded=false;onbStep=5;onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;render()"); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
     await pg.click('.focus-card [data-action=pay]'); await pg.wait_for_timeout(400); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(100)
-    R['drop']=await pg.evaluate("[...document.querySelectorAll('.ach-stk.drop')].map(e=>e.querySelector('img')?'img':'svg')")
+    # v7.52 · el último ganado cae a la vista, en la tarjeta de los tres; los otros del mismo pago caen al abrir el álbum: entre los dos, los mismos tres
+    R['drop_tira']=await pg.evaluate("[...document.querySelectorAll('#stkCard .ach-stk.drop')].map(e=>e.querySelector('img')?'img':'svg')")
+    await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(100)
+    R['drop']=R['drop_tira']+await pg.evaluate("[...document.querySelectorAll('#sheet .ach-stk.drop')].map(e=>e.querySelector('img')?'img':'svg')")
+    R['drop_tira_one']=len(R['drop_tira'])==1
     R['drop_ok']=sorted(R['drop'])==['img','img','svg']
     R['errors_drop']=errs; await ctx.close(); await b.close()
   shutil.rmtree(T)
