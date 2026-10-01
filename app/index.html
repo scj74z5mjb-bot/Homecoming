@@ -1163,7 +1163,8 @@ let onbStep=0,onbWarned=false,onbDir='fade',wizDir='fade',lastTab='';const onbDa
 /* v7.20 · el nombre es texto libre: se escapa antes de ponerlo en pantalla */
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 /* v7.50 · los nombres se guardan sin caracteres de control ni los que dan vuelta el texto (U+202E) o son invisibles (g1-A3, g2-A8, g5-A9). Limpiar no reemplaza a esc(). */
-function cleanName(x){return String(x==null?'':x).replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g,'').trim();}
+/* v7.51 · V750-1 · U+200D se queda: es lo que une los emojis compuestos (familia, persona con compu); sin él se parten. Se siguen quitando U+200B, U+200C, U+200E y U+200F. */
+function cleanName(x){return String(x==null?'':x).replace(/[\u0000-\u001F\u007F\u200B\u200C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g,'').trim();}
 function onb(){return S.onboarded===false;}
 function save(q){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(!q)syncSoon();} /* v7.37 · cada cambio se respalda 2 s después si el respaldo está encendido (6j) */
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -1717,7 +1718,8 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
   if(st===3){$('wFund').addEventListener('input',wizFundPreview);wizFundPreview();}
   const f=st===1?$('wBal'):st===2?$('wBudget'):st===3?$('wFund'):null;if(f&&st!==1)setTimeout(()=>f.focus(),250);}
 /* ---------- recordatorios en el calendario del teléfono (.ics) ---------- */
-function icsEsc(s){return String(s).replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g,'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
+/* v7.51 · V750-1 · el calendario tampoco parte los emojis compuestos: U+200D se queda */
+function icsEsc(s){return String(s).replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B\u200C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g,'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
 function icsFold(line){const enc=new TextEncoder();let out='',part='',bytes=0;for(const c of line){const n=enc.encode(c).length;if(bytes+n>73){out+=part+'\r\n ';part='';bytes=1;}part+=c;bytes+=n;}return out+part;}
 function daysIn(y,m){return new Date(y,m+1,0).getDate();}
 function dueThisMonth(d){const n=today();return Math.min(d.due,daysIn(n.getFullYear(),n.getMonth()));} /* v7.51 · R2-04 · «vence el 31» en setiembre o «vence el 30» en febrero: el día de vencimiento se acota al último día del mes de hoy, como ya hace el día de pago (spec 6e7 E); el dato guardado no cambia */
