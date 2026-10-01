@@ -242,13 +242,15 @@ async def main():
     R['errs_b5a']=errs; assert not errs, errs
     await ctx.close()
     # (b) hoja de Deudas el 10 de octubre: Tele, ₡15,000, falta 1, día 5, sin anotar → termina este mes en todas partes; el .ics no la avisa. En español y en inglés
-    for lang,linea,aviso,lista in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Este mes terminás una: Tele. Desde noviembre te quedan ₡15,000 más al mes.','vence el 5'),
-                                   ('en','You still owe ₡15,000. It ends in October 2026.','This month you finish one: Tele. From November on you have ₡15,000 more a month.','due on the 5th')]:
+    for lang,linea,aviso,lista,rotulo in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Este mes terminás una: Tele. Desde noviembre te quedan ₡15,000 más al mes.','vence el 5','¿Cuántas cuotas faltan, contando la de este mes?'),
+                                   ('en','You still owe ₡15,000. It ends in October 2026.','This month you finish one: Tele. From November on you have ₡15,000 more a month.','due on the 5th',"How many installments are left, counting this month's?")]:
       ctx,pg,errs=await nueva(390,844,lang,clock='2026-10-10T10:00:00-06:00')
       await pg.evaluate("S.debts=[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}];S.payments=[];S.budget=25000;S.planDone=true;save();tab='debts';render()"); await pg.wait_for_timeout(250)
       await pg.click('#view .add[data-action=edit]'); await pg.wait_for_timeout(400)
       await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dName','Tele'); await pg.fill('#dMin','15000'); await pg.fill('#dLeft','1'); await pg.fill('#dDue','5'); await pg.wait_for_timeout(150)
       hl=await pg.evaluate("$('dCuoR').textContent")
+      R['b5_b_rotulo_'+lang]=await pg.evaluate("document.querySelector('label[for=dLeft]').textContent")   # la caja dice que la de este mes cuenta (texto para Wilmer)
+      assert R['b5_b_rotulo_'+lang]==rotulo, R['b5_b_rotulo_'+lang]
       await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(600)
       await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
       r=[hl,await pg.evaluate("($('cuoCard')||{}).textContent||''"),await pg.evaluate("[...document.querySelectorAll('#payList .row-btn')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()).filter(s=>/Tele/.test(s))"),
@@ -387,10 +389,16 @@ async def main():
     await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
     R['termina_lentes']=[await pg.evaluate("[$('wMin').value,$('wLeft').value,$('wCuoR').textContent]"),await pg.evaluate("remindersICS().split('BEGIN:VEVENT').find(x=>x.includes('Lentes')).split('\\r\\n').filter(l=>l.startsWith('DTSTART')||l.startsWith('RRULE')).join(' ')")]
     assert R['termina_lentes']==[['25000','3','Te faltan ₡75,000. Termina en enero de 2027.'],'DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3'], R['termina_lentes']
+    # con la de este mes anotada, la caja no dice «contando la de este mes» (las 3 que faltan son noviembre, diciembre y enero); la hoja tampoco
+    R['rotulo_lentes']=await pg.evaluate("$('wLeftL').textContent"); assert R['rotulo_lentes']=='¿Cuántas cuotas faltan?', R['rotulo_lentes']
     # una compra nueva con el mismo día sigue empezando este mes (3 cuotas el 20: octubre, noviembre, diciembre)
     await pg.click('.wiz [data-action=wiz-cancel-edit]'); await pg.wait_for_timeout(300)
     await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wMin','25000'); await pg.fill('#wLeft','3'); await pg.fill('#wDue','20'); await pg.wait_for_timeout(100)
     R['termina_nueva']=await pg.evaluate("$('wCuoR').textContent"); assert R['termina_nueva']=='Te faltan ₡75,000. Termina en diciembre de 2026.', R['termina_nueva']
+    R['rotulo_nueva']=await pg.evaluate("$('wLeftL').textContent"); assert R['rotulo_nueva']=='¿Cuántas cuotas faltan, contando la de este mes?', R['rotulo_nueva']
+    await pg.evaluate("wiz=null;closeSheet(true);shDebt('k5')"); await pg.wait_for_timeout(300)
+    R['rotulo_hoja_lentes']=await pg.evaluate("document.querySelector('label[for=dLeft]').textContent"); assert R['rotulo_hoja_lentes']=='¿Cuántas cuotas faltan?', R['rotulo_hoja_lentes']
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
     R['errs_termina']=errs; assert not errs, errs
     await ctx.close()
 
