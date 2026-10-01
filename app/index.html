@@ -2244,7 +2244,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
   switch(a){
     case 'onb-next':onbNext();break;
     case 'onb-back':onbDir='back';onbStep=Math.max(0,onbStep-1);render();break;
-    case 'onb-lang':{const f=$('onbIn'),v=f?f.value:null;S.lang=b.dataset.l==='en'?'en':'es';save();render();const g=$('onbIn');if(g&&v!=null)g.value=v;break;} /* spec 6l A (F2) · se guarda, y lo que ya escribiste se queda */
+    case 'onb-lang':{const f=$('onbIn'),v=f?f.value:null;S.lang=b.dataset.l==='en'?'en':'es';onbWarned=false;save();render();const g=$('onbIn');if(g&&v!=null)g.value=v;break;} /* spec 6l A (F2) · se guarda, y lo que ya escribiste se queda; si el aviso de la pregunta 3 estaba a la vista, el siguiente «Ver mis horas» lo vuelve a mostrar en el idioma nuevo (ronda 1, M2) */
     case 'onb-demo':{const tr=S.toured;loadDemo('base');S.toured=tr;}tab='today';save();applyTheme();render();if(!S.toured)startTour();break;
     case 'onb-finish':onbFinish();break;
     case 'ess':shEss();break;

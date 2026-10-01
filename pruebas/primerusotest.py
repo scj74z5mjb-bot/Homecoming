@@ -81,6 +81,18 @@ async def main():
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
         R[f'q3_segundo_toque_{lang}']=await pg.evaluate("onbStep===4")
         R[f'q3_errores_{lang}']=errs; await ctx.close()
+      # cambiar de idioma con el aviso a la vista: el siguiente «Ver mis horas» lo muestra otra vez, en el idioma nuevo, y el otro sigue (ronda 1, M2)
+      ctx,pg,errs=await nueva(320,568)
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbStep=3;render()"); await pg.wait_for_timeout(300)
+      await pg.fill('#onbIn','100000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+      antes=await pg.evaluate("document.getElementById('onbErr').textContent")
+      await pg.click('#langPill'); await pg.wait_for_timeout(300)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+      despues=await pg.evaluate("[onbStep,($('onbErr')||{}).textContent||'',($('onbIn')||{}).value||'']")
+      if despues[0]==3: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+      R['q3_aviso_tras_idioma']=antes.startswith('Pagás más') and despues[0]==3 and despues[1].startswith('You pay more') and despues[2]=='100000' and await pg.evaluate("onbStep===4")
+      if not R['q3_aviso_tras_idioma']: R['q3_aviso_tras_idioma_detalle']=[antes,despues]
+      R['q3_errores_idioma']=errs; await ctx.close()
 
     # 4) recorrido de Hoy: capa que bloquea, tarjeta pegada a lo iluminado, botones lado a lado, la pestaña del último paso lo termina
     if not SOLO or SOLO=='recorrido':
