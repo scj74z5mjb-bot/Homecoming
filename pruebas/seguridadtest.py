@@ -85,7 +85,7 @@ try:
         ca, A, code = atacante("S.payments[0].date=%s;" % json.dumps(img('fecha')))
         cb, B = victima_une(code)
         step(B, 'Progreso', "document.querySelector('.tabs [data-tab=progress]').click()", 600)
-        step(B, 'hoja historial', "document.querySelector('#view [data-p=p1]').click()", 600)
+        step(B, 'hoja historial', "(document.querySelector('#view [data-p=p1]')||(shPays(),document.querySelector('#paysList [data-p=p1]'))).click()", 600)  # v7.52 · Progreso B: en la pantalla quedan los tres últimos pagos; p1 puede estar en «Ver los N pagos»
         R['3_fecha_hits'] = hits(B)
         R['3_fecha_rechazado'] = not B.evaluate("!!SY")
         ca.close(); cb.close()

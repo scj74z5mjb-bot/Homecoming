@@ -119,6 +119,12 @@ async def main():
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(2300)
     uno_en=await pg.evaluate("document.querySelector('#jarHero p.body').textContent"); await pg.evaluate("S.lang='es';render()")
     R['jar_one_hour']=[uno,uno_en]; R['jar_one_hour_ok']='Falta 1 h.' in uno and '1 h to go.' in uno_en
+    # v7.52 · regla 6: una fecha rota o con HTML que ya esté adentro sale escapada en las filas de Progreso y en «Ver los N pagos» (dateWords → esc);
+    # una fecha buena con basura atrás se lee solo por su parte buena
+    await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.payments[0].date='<img src=x id=inyectado>';S.payments[1].date='2026-09-19<img src=x id=inyectado2>';save();tab='progress';render();shPays()"); await pg.wait_for_timeout(300)
+    R['date_html_escaped']=await pg.evaluate("({img:!!document.getElementById('inyectado')||!!document.getElementById('inyectado2'),texto:[...document.querySelectorAll('[data-action=dhist] .name small')].some(e=>e.textContent==='<img src=x id=inyectado>'),cola:(document.querySelector('#view [data-p='+S.payments[1].id+'] .name small')||{}).textContent})")
+    R['date_html_escaped_ok']=R['date_html_escaped']=={'img':False,'texto':True,'cola':'19 de septiembre'}
+    await pg.evaluate("closeSheet(true)")
     R['errors_siguen']=e3; await ctx.close()
     # v7.52 · a 320 × 568 (iPhone SE) hay algo de Progreso que se toca al abrir: la puerta «Cuánto del camino llevás» entera sobre la barra de pestañas (spec 6l A, F4).
     # Pantallas bajas: el tarrito va a la derecha y más chico; en una pantalla alta queda igual que antes (190 px)
@@ -135,7 +141,7 @@ async def main():
     R['tocable_al_abrir_ok']=all(v['ve'] and not v['errores'] and v['ancho']<=int(k.split('x')[0]) for k,v in T320.items()) and all(v['tarrito']==190 for k,v in T320.items() if k.startswith(('390x844','430x932'))) and all(v['tarrito']<190 for k,v in T320.items() if k.startswith('320x568'))
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
     # v7.52 · lo de Progreso B se verifica con assert (lo de antes se sigue leyendo en el JSON)
-    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
+    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
     malos=[k for k in CHEQUEOS if R.get(k) is not True]+[k for k in R if (k.startswith('errors') or k=='layout') and R[k]]
     assert not malos, malos
 asyncio.run(main())
