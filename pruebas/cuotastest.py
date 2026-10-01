@@ -452,7 +452,10 @@ async def main():
     await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dName','Tele nueva'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     R['b3_a_sin_cuota']=[await pg.evaluate(hoja),await pg.evaluate("S.debts.length"),await pg.evaluate(OKF)]
     assert R['b3_a_sin_cuota']==[[True,'Falta el pago del mes.','block'],n0,True], R['b3_a_sin_cuota']
-    await pg.fill('#dMin','10000'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    await pg.fill('#dMin','10000')
+    # M14 (verificación 8): al escribir, el aviso se va, igual que en el paso 1
+    R['m14_aviso_al_escribir']=await pg.evaluate(hoja); assert R['m14_aviso_al_escribir'][2]=='none', R['m14_aviso_al_escribir']
+    await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     R['b3_a_sin_cuotas']=[await pg.evaluate(hoja),await pg.evaluate("S.debts.length"),await pg.evaluate(OKF)]
     assert R['b3_a_sin_cuotas']==[[True,'Falta cuántas cuotas quedan.','block'],n0,True], R['b3_a_sin_cuotas']
     await pg.fill('#dLeft','6'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(500)
