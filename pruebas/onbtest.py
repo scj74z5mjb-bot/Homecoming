@@ -49,7 +49,11 @@ async def main():
         R['underwater_render_s']=round(time.time()-t0,2); R['underwater_errors']=errs; await pg.evaluate("tab='debts';render()"); await pg.screenshot(path='o-underwater-debts.png'); await ctx.close()
         # English, dark
         ctx,pg,errs=await newpage('en-US','dark')
-        R['en_lang']=await pg.evaluate("S.lang"); await pg.screenshot(path='o-en-dark-0.png')
+        # spec 6l A (F2, D1 b): con el teléfono en inglés la app arranca en español y la píldora de arriba dice «English»; un toque la pasa a inglés
+        R['en_lang']=await pg.evaluate("[S.lang,document.getElementById('langPill').textContent,getComputedStyle(document.getElementById('langPill')).display!=='none']")==['es','English',True]
+        await pg.click('#langPill'); await pg.wait_for_timeout(300)
+        R['en_pill_switches']=await pg.evaluate("[S.lang,document.getElementById('langPill').textContent,document.querySelector('.onb h1').textContent,JSON.parse(localStorage.getItem(KEY)).lang]")==['en','Español','Your pace. Your plan.','en']
+        await pg.screenshot(path='o-en-dark-0.png')
         await pg.evaluate("onbData.debt=12000000;onbData.pay=400000;onbData.sal=1450000;onbStep=5;render()"); await pg.wait_for_timeout(300); await pg.screenshot(path='o-en-dark-4.png')
         R['errors_en']=errs; await ctx.close(); await b.close()
         print(json.dumps(R,ensure_ascii=False,indent=0))

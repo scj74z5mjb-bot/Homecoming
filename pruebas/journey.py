@@ -21,7 +21,7 @@ async def main():
     # --- the exact sequence from the recording: welcome, theme, double tap, language, theme
     R['welcome_theme_x1']=await toggle('welcome',1); R['welcome_theme_x2_fast']=await toggle('welcome-double',2)
     await pg.click('[data-action=onb-lang][data-l=en]'); await pg.wait_for_timeout(150); R['welcome_en_theme']=await toggle('welcome-en',1); await pg.click('[data-action=onb-lang][data-l=es]'); await pg.wait_for_timeout(100); await toggle('welcome-es',1)
-    await pg.click('[data-action=onb-lang][data-l=es]'); await pg.wait_for_timeout(150)
+    R['welcome_back_to_es']=await pg.evaluate("S.lang==='es'&&document.getElementById('langPill').dataset.l==='en'")  # spec 6l A (F2): una sola píldora con el otro idioma
     await pg.reload(); await pg.wait_for_timeout(400); R['reload_after_theme_still_welcome']=(await state())['onb']
     # --- onboarding steps: typed values survive the theme toggle
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbName','Wilmer'); await toggle('onb-name',1)

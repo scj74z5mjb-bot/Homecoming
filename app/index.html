@@ -44,6 +44,8 @@ button.brand{background:none;border:0;padding:0;margin:0;color:inherit;cursor:po
 .brand i:after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:var(--apricot);border-radius:3px 3px 8px 3px}
 .icons{display:flex;gap:8px}
 .icon{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--text)}
+/* spec 6l A (F2) · el idioma a un toque: una píldora arriba con el nombre del otro idioma, en la bienvenida y las tres preguntas; después vive en Ajustes */
+.langpill{display:none;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--cta);font:650 1rem/1 var(--ui);cursor:pointer;white-space:nowrap}
 main{flex:1;padding:22px 20px 112px}
 h1{font:700 2.15rem/1.16 var(--serif);letter-spacing:-.035em;margin:0 0 4px}
 .lead{color:var(--muted);font-size:.9375rem;margin:0 0 20px}
@@ -197,6 +199,9 @@ body.touring{overflow-anchor:none}
 /* v7.8 · bienvenida y onboarding */
 body.onb-mode .tabs{display:none}
 body.onb-mode .icons [data-action=settings]{visibility:hidden}
+body.onb-first .icons [data-action=settings]{display:none}
+body.onb-first .langpill{display:inline-flex}
+@media(max-width:359px){body.onb-first .brand{font-size:1.3rem;gap:8px}body.onb-first .icons{gap:6px}body.onb-first .langpill{padding:0 10px;font-size:.9375rem}} /* a 320 el nombre, el tema y la píldora caben sin tocarse */
 .onb{padding:4px 0 32px}
 .onb-art{max-width:340px;margin:0 auto 14px}
 .onb-art img,.onb-art svg{width:100%;height:auto;display:block}
@@ -214,7 +219,6 @@ body.onb-mode .icons [data-action=settings]{visibility:hidden}
 .onb .btn.wide{margin-top:8px}
 .onb .onb-2nd{margin-top:10px}
 .onb-promise{margin:0 0 18px}
-.onb-lang{margin-top:20px}
 .onb-priv,.onb-note{margin-top:14px}
 .onb-q{font-size:1.85rem}
 .onb-back{background:none;border:0;color:var(--cta);font:600 .9375rem/1 var(--ui);min-height:44px;padding:0;margin:0 0 6px;cursor:pointer}
@@ -348,6 +352,7 @@ button.ach-slot{padding:0;margin:0;cursor:zoom-in;-webkit-tap-highlight-color:tr
     <button class="brand" data-action="home"><i></i>homecoming</button>
     <div class="icons">
       <button class="icon" data-action="theme" aria-label="Tema"><span id="themeIcon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span></button>
+      <button class="langpill" data-action="onb-lang" id="langPill" type="button"></button>
       <button class="icon" data-action="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </header>
@@ -613,6 +618,7 @@ es:{
   demo_base:"Tarjeta, préstamo y carro", demo_base_b:"El de siempre: la más pequeña también es la más cara.", demo_cards:"Tarjeta cara", demo_cards_b:"Una tarjeta grande al 36 % y un préstamo familiar sin intereses: la más cara primero ahorra mucho.", demo_small:"Muchas deudas pequeñas", demo_small_b:"Cinco deudas pequeñas, una sin intereses: la más pequeña primero da victorias rápidas.", demo_house:"Hipoteca, carro y microcrédito", demo_house_b:"Deudas grandes con pólizas y un microcrédito al 51,5 %.", demo_tight:"Pago apretado", demo_tight_b:"El pago apenas pasa los mínimos y el salario no alcanza.", demo_split:"Dos órdenes distintos", demo_split_b:"La primera deuda en caer cambia según el orden. Miralo en «Revisar mi plan».",
   demo_cuotas:"Compras a cuotas", demo_cuotas_b:"Una tarjeta al 36 % y cuatro compras a cuotas sin intereses: lo de más va a la tarjeta y una compra termina este mes.",
   ob_privacy:"No necesitás cuenta. Tus datos financieros se quedan con vos.",
+  ob_lang_pill:"English",
   ob_back:"Atrás",
   ob_step:"Paso {n} de {total}",
   ob_q1:"¿Cuánto debés en total?",
@@ -1005,6 +1011,7 @@ en:{
   demo_base:"Card, loan and car", demo_base_b:"The usual one: the smallest is also the most expensive.", demo_cards:"Expensive card", demo_cards_b:"A big card at 36% and an interest-free family loan: most expensive first saves a lot.", demo_small:"Many small debts", demo_small_b:"Five small debts, one with no interest: smallest first gives quick wins.", demo_house:"Mortgage, car and microloan", demo_house_b:"Big debts with insurance and a microloan at 51.5%.", demo_tight:"Tight payment", demo_tight_b:"The payment barely covers the minimums and the salary falls short.", demo_split:"Two different orders", demo_split_b:"The first debt to fall changes with the order. See it in “Review my plan”.",
   demo_cuotas:"Installment purchases", demo_cuotas_b:"A card at 36% and four interest-free installment purchases: the extra goes to the card and one purchase ends this month.",
   ob_privacy:"No account required. Your financial entries stay on this phone.",
+  ob_lang_pill:"Español",
   ob_back:"Back",
   ob_step:"Step {n} of {total}",
   ob_q1:"How much do you owe, all together?",
@@ -1233,7 +1240,7 @@ function loadDemo(k){const l=S.lang,th=S.theme,nm=S.name;S=demoData(k);S.lang=l;
 /* v7.28 · huella de los datos (6e7 E): si cambió algo desde que se cargó el ejemplo, antes de cargar otro se pregunta */
 function dataSig(){return JSON.stringify([S.debts,S.payments,S.budget,S.method,S.salary,S.essentials,S.payday,S.fund,S.yearly,S.aguinaldo,S.hours]);}
 let S;
-function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);}else{S=sample();S.lang=/^en/i.test(navigator.language||'')?'en':'es';S.onboarded=false;}}catch(e){S=sample();S.onboarded=false;}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);}else{S=sample();S.lang='es';S.onboarded=false; /* spec 6l A (F2, D1 b) · español aunque el teléfono esté en inglés; «English» está a un toque arriba */}}catch(e){S=sample();S.onboarded=false;}}
 let onbStep=0,onbWarned=false,onbDir='fade',wizDir='fade',lastTab='';const onbData={debt:0,pay:0,sal:0,name:''};
 /* v7.20 · el nombre es texto libre: se escapa antes de ponerlo en pantalla */
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1364,11 +1371,11 @@ function activeWeeks(){const w=new Set();S.payments.forEach(p=>{const d=new Date
 /* ---------- render ---------- */
 let tab='today',countedUp=false,justPaid=false,rollNext=false;const rolled={};
 const $=id=>document.getElementById(id);
-function renderOnb(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode');$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view');
+function renderOnb(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode','onb-first');{const lp=$('langPill'),o=S.lang==='es'?'en':'es';if(lp){lp.textContent=t('ob_lang_pill');lp.dataset.l=o;lp.lang=o==='es'?'es-CR':'en';}} /* spec 6l A (F2) · la píldora dice el otro idioma */$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view');
   const Q=[null,null,['ob_q1','ob_h1hint','debt'],['ob_q2','ob_h2hint','pay'],['ob_q3','ob_h3hint','sal']];
   if(onbStep===0){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><div class="onb-art">${houseArt()}</div><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
     <button class="btn wide" data-action="onb-next">${t('ob_start')}</button><button class="btn soft wide onb-2nd" data-action="onb-demo">${t('ob_demo')}</button>${/^https?:/.test(API)?`<button class="linkbtn" data-action="sync-join">${t('ob_join')}</button>`:''}
-    <div class="seg onb-lang"><button class="${S.lang==='es'?'on':''}" data-action="onb-lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" data-action="onb-lang" data-l="en">English</button></div><p class="hint onb-priv">${t('ob_privacy')}</p></section>`;}
+    <p class="hint onb-priv">${t('ob_privacy')}</p></section>`;}
   else if(onbStep===1){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><h1 class="onb-q">${t('ob_name_q')}</h1><p class="lead">${t('ob_name_hint')}</p>
     <label for="onbName">${t('ob_name_label')}</label><input id="onbName" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="next" value="${esc(onbData.name)}">
     <button class="btn wide" data-action="onb-next">${t('ob_next')}</button><button class="btn soft wide onb-2nd" data-action="onb-skip">${t('ob_skip')}</button></section>`;setTimeout(()=>{const f=$('onbName');if(f)f.focus();},250);}
@@ -1384,7 +1391,7 @@ function onbFinish(){const l=S.lang,th=S.theme,cur=S.cur||'₡';S={lang:l,theme:
   tab='today';save();render();if(!S.toured)startTour();}
 const ICON_SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',ICON_MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
 function wizDraft(){try{if(wiz)localStorage.setItem(KEY+'.wiz',JSON.stringify(wiz));else localStorage.removeItem(KEY+'.wiz');}catch(e){}} /* v7.34 · recargar no saca de Armá tu plan (6e9 D) */
-function render(keep){wizDraft();if(onb()){renderOnb();navSync();return;}if(wiz){renderWiz();navSync();return;}document.body.classList.remove('onb-mode');const _v=$('view');if(lastTab&&lastTab!==tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches){_v.classList.remove('view-in');void _v.offsetWidth;_v.classList.add('view-in');}lastTab=tab;document.documentElement.lang=S.lang==='es'?'es-CR':'en';renderNav();$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view');v.innerHTML=({today:vToday,debts:vDebts,savings:vSavings,progress:vProgress})[tab]();if(keep!==true)window.scrollTo(0,0);checkAchievements(); /* v7.25 · render(true) deja la página donde estaba */if(tab==='progress'&&jarPending){const n=jarPending;jarPending=null;setTimeout(()=>jarDemo(n,jarState().fill),600);}if(!rolled[tab]||justPaid||rollNext){rolled[tab]=true;rollNext=false;v.querySelectorAll('[data-roll]').forEach(el=>slotRoll(el,+el.dataset.roll));}requestAnimationFrame(()=>v.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w));navSync();tipsMaybe();}
+function render(keep){wizDraft();if(onb()){renderOnb();navSync();return;}if(wiz){renderWiz();navSync();return;}document.body.classList.remove('onb-mode','onb-first');const _v=$('view');if(lastTab&&lastTab!==tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches){_v.classList.remove('view-in');void _v.offsetWidth;_v.classList.add('view-in');}lastTab=tab;document.documentElement.lang=S.lang==='es'?'es-CR':'en';renderNav();$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view');v.innerHTML=({today:vToday,debts:vDebts,savings:vSavings,progress:vProgress})[tab]();if(keep!==true)window.scrollTo(0,0);checkAchievements(); /* v7.25 · render(true) deja la página donde estaba */if(tab==='progress'&&jarPending){const n=jarPending;jarPending=null;setTimeout(()=>jarDemo(n,jarState().fill),600);}if(!rolled[tab]||justPaid||rollNext){rolled[tab]=true;rollNext=false;v.querySelectorAll('[data-roll]').forEach(el=>slotRoll(el,+el.dataset.roll));}requestAnimationFrame(()=>v.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w));navSync();tipsMaybe();}
 /* v7.52 · puerta única (spec 6l, F4): fila azul con flecha; dice qué hay detrás. extra: atributos data-* ya escapados. */
 const door=(act,label,cls,extra)=>`<button class="door${cls?' '+cls:''}" data-action="${act}"${extra||''}><span class="dl">${label}</span><span class="chev" aria-hidden="true">›</span></button>`;
 /* v7.52 · bolsa de plata (spec 6l, F6): el ícono de Tu plata lleva el símbolo de tu moneda en la panza, como texto (regla 8): «¢» con colones;
@@ -1814,7 +1821,7 @@ function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,gen,cuo){const H=hourly()>0
 function shWhy(){const first=wiz?wizTarget(wiz.pick||wiz.method||'snowball'):targetDebt(),live=(wiz?wiz.debts:S.debts).filter(d=>d.balance>.005).length,week=hourly()>0?money(40*hourly()):'';
   openSheet(`<span class="card-art">${art('calc')}</span><h3>${t('why_h')}</h3><p class="body"><strong>${t('why_aval')}</strong> ${t('why_ex')}</p><p class="body"><strong>${t('why_snow')}</strong></p><p class="body">${week?t('why_rule',{week}):t('why_rule_nosal')}</p>
   ${first&&live>1?`<p class="body"><strong>${t('why_mine',{name:esc(first.name)})}</strong></p>`:''}<div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`);}
-function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode');$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view'),st=wiz.step;
+function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode');document.body.classList.remove('onb-first');$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view'),st=wiz.step;
   const back=`<button class="onb-back" data-action="wiz-back">‹ ${t('ob_back')}</button>`;let x='';
   if(st===0){x=`<section class="onb wiz" data-dir="${wizDir}"><div class="onb-art">${art('cards')}</div><div class="eyebrow">${t('wz0_eb')}</div><h1>${t('wz0_h')}</h1><p class="lead">${t('wz0_b')}</p><p class="body">${t('wz0_need')}</p><p class="hint">${t('wz0_safe')}</p>
     <button class="btn wide" data-action="wiz-next">${t('wz_start')}</button><button class="btn soft wide onb-2nd" data-action="wiz-exit">${t('wz_later')}</button></section>`;}
@@ -2192,7 +2199,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
   switch(a){
     case 'onb-next':onbNext();break;
     case 'onb-back':onbDir='back';onbStep=Math.max(0,onbStep-1);render();break;
-    case 'onb-lang':S.lang=b.dataset.l;render();break;
+    case 'onb-lang':{const f=$('onbIn'),v=f?f.value:null;S.lang=b.dataset.l==='en'?'en':'es';save();render();const g=$('onbIn');if(g&&v!=null)g.value=v;break;} /* spec 6l A (F2) · se guarda, y lo que ya escribiste se queda */
     case 'onb-demo':{const tr=S.toured;loadDemo('base');S.toured=tr;}tab='today';save();applyTheme();render();if(!S.toured)startTour();break;
     case 'onb-finish':onbFinish();break;
     case 'ess':shEss();break;
