@@ -948,7 +948,7 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 **v7.50 (2026-09-30):** arreglos sin cambio visible de la revisión «campos con letras y números raros» (25 agentes; plan en `docs/investigacion/2026-09-30/campos/PLAN.md`, lista a). Quien escribe bien no nota nada; no hay texto nuevo.
 - a1: una deuda que la persona llamó «Todas mis deudas» ya no se borra al revisar el plan (la marca `onb` manda; las viejas sin marca, por el nombre).
 - a2: un pago de 20 dígitos o más (o un IBAN pegado) no se guarda, igual que hoy uno en 0; «Deshacer» devuelve el saldo exacto; un saldo de 300 dígitos en «Cambiar» no se guarda.
-- a3: lo que llega de un archivo o del otro teléfono se revisa por rango: montos negativos, salario u horas en 0, pagos con intereses o póliza en null y monedas con dígitos no entran. Una moneda que esta versión no conoce sí entra (decisión de v7.46).
+- a3: lo que llega de un archivo o del otro teléfono se revisa por rango: montos negativos, horas en 0, pagos con intereses o póliza en null y monedas con dígitos no entran. Una moneda que esta versión no conoce sí entra (decisión de v7.46). El salario en 0 también entra, como decía el plan (`salary>=0`): lo dejaban v7.17–v7.24 al vaciar el salario en Ajustes y v7.49 lo restauraba y conectaba (corrección v7.51, V750-2).
 - a4: «¢150.000» se lee como ₡150.000 (antes, 150).
 - a5: el ahorro ya no dice «undefined NaN» ni un año de 5 cifras; con menos de ₡1 al mes o más de 50 años sale la frase sin monto al mes.
 - a6: nunca «₡-0».

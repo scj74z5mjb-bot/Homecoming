@@ -95,11 +95,13 @@ async def main():
       await pg.evaluate("S.fund.balance=500000;S.fund.log=[{id:'x1',date:'2026-09-01',amount:500000},{id:'x2',date:'2026-09-20',amount:-120000}];S.fund.balance=380000;S.cur='MX$';save()")
       buenos['uso_real']=await pg.evaluate("[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))]")
       await pg.evaluate("S.cur='₡';save()")
+      # v7.51 · V750-2: el salario en 0 (lo dejaban v7.17–v7.24 y v7.49 lo restauraba) entra; las horas en 0, no
+      buenos['salario_0']=await pg.evaluate("(()=>{const d=JSON.parse(JSON.stringify(S));d.salary=0;return [okShared(d),okFile(d)];})()")
       R['a3_buenos']=buenos
       assert all(v==[True,True] for v in buenos.values()),buenos
       base=await pg.evaluate("JSON.stringify(S)")
       malos={}
-      casos={'saldo_negativo':"d.debts[0].balance=-500000",'salario_0':"d.salary=0",'horas_0':"d.hours=0",'moneda_9':"d.cur='9'",'interes_null':"d.payments[0].interest=null",'ahorro_negativo':"d.fund.balance=-1",'gasto_negativo':"d.yearly[0].amount=-5"}
+      casos={'saldo_negativo':"d.debts[0].balance=-500000",'horas_0':"d.hours=0",'moneda_9':"d.cur='9'",'interes_null':"d.payments[0].interest=null",'ahorro_negativo':"d.fund.balance=-1",'gasto_negativo':"d.yearly[0].amount=-5"}
       for k,js in casos.items():
         d=await pg.evaluate("(()=>{const d=JSON.parse(JSON.stringify(S));"+js+";return d;})()")
         f=tempfile.NamedTemporaryFile('w',suffix='.json',delete=False); json.dump(d,f); f.close()
