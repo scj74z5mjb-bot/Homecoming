@@ -71,6 +71,9 @@ async def main():
     R['zero_debt_rows']={'es':fz2,'en':fz_en}
     R['zero_debt_row_no_due']=filas_ok(fz,'Esta deuda ya está en cero.','toca pagar el ') and filas_ok(fz2,'Esta deuda ya está en cero.','toca pagar el ') and {f[1] for f in fz2 if not f[0]}=={'card','loan'} and not any('toca pagar' in f[2] for f in fz2 if not f[0])
     R['zero_debt_row_no_due_en']=filas_ok(fz_en,'This debt is already at zero.','due on the ') and not any('due on' in f[2] for f in fz_en if not f[0])
+    # ronda 2 (N3 del adversario): ¿Y si…? → Gasto sorpresa en inglés con un mes: «1 more month», no «1 more months»; con 2, plural; en español sigue «1 mes más»
+    sp=await pg.evaluate("(()=>{const v=n=>({cover:'₡1',rest:'₡2',months:n});const en=[t('wi_surprise_part',v(1)),t('wi_surprise_part',v(2))];S.lang='es';const es=t('wi_surprise_part',v(1));S.lang='en';return [...en,es]})()")
+    R['surprise_one_more_month_en']='<strong>1 more month</strong>' in sp[0] and '1 more months' not in sp[0] and '<strong>2 more months</strong>' in sp[1] and '<strong>1 mes más</strong>' in sp[2] and '1 meses' not in sp[2]
     R['errors_text']=errs; await ctx.close()
 
     # 3) arte de noche: el papel del calendario y del papelito queda blanco (como de día)
