@@ -177,6 +177,14 @@ async def main():
     R['last_cuota_no_door_no_saving']=c3['h1']=='Te sugiero empezar por Préstamo (última cuota)' and c3['why']=='Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma.' and c3['btn']=='Dale, por esa' and c3['doors']==0 and '₡' not in c3['why']
     c4=await paso4con([Dd('a','Tarjeta A',100000,20,5000),Dd('b','Tarjeta B',105000,30,20000)],60000)
     R['big_min_no_door_no_saving']=c4['h1']=='Te sugiero empezar por Tarjeta B' and c4['why']==c3['why'] and c4['doors']==0
+    # Camino C, verificación 4 (B5): con compras a cuotas vivas, «la más pequeña» del paso 4 es «la más pequeña de las que cobran intereses», lo mismo que dice Tu plan en Deudas
+    c5=await paso4con([Dd('a','Tarjeta',500000,36,25000),Dd('b','Préstamo',300000,18,20000,'loan'),Dd('c','Zapatos',30000,0,10000,'cuotas'),Dd('d','Tele',120000,0,20000,'cuotas')],100000)
+    R['cuotas_mix_smallest_with_interest']=c5['h1']=='Te sugiero empezar por Préstamo' and c5['why'].startswith('Es la más pequeña de las que cobran intereses: la ves en cero en ') and c5['why'].endswith('Empezar por la más cara te ahorraría '+c5['diff']+' de intereses, menos de una semana de tu trabajo.') and c5['door'].startswith('Mejor empezar por Tarjeta') and c5['diff']!='₡0'
+    await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(600)
+    R['cuotas_mix_matches_deudas']=(await pg.evaluate("$('planOrder').textContent")).startswith('Primero Préstamo, la más pequeña de las que cobran intereses.')
+    # …y si la primera es a la vista la más pequeña y la más cara de las que cobran intereses, la frase lo dice así (no «Es la más pequeña» con una compra a cuotas más chica)
+    c6=await paso4con([Dd('a','Tarjeta chica',100000,45,6000),Dd('b','Préstamo',600000,20,25000,'loan'),Dd('c','Zapatos',30000,0,10000,'cuotas')],100000)
+    R['cuotas_plain_first_with_interest']=c6['h1']=='Te sugiero empezar por Tarjeta chica' and c6['why']=='De las que cobran intereses, es la más pequeña y también la que cobra más. Se empieza por ella de cualquier forma.' and c6['doors']==0
     # Camino C, ronda 3 (B3): el orden en que quedan en cero no es el plan. Dos deudas que los mínimos dejan en cero en el mismo orden, pero lo de más va a deudas distintas:
     # el paso 4 dice el ahorro (₡387,918, 56 horas) y ofrece la otra; nunca «de cualquier forma»
     b3=await paso4con([Dd('a','Préstamo del carro',900000,12,21048,'loan'),Dd('b','Tarjeta',1500000,30,37212)],67424)

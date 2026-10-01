@@ -555,6 +555,8 @@ es:{
   wz4_why_snow_costs:"Es la más pequeña: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses.",
   wz4_why_snow_cheaper:"Es la más pequeña y además te ahorra {amount} de intereses frente a empezar por la más cara.",
   wz4_why_equal:"Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en {m}.",
+  wz4_why_snow_cuo:"Es la más pequeña de las que cobran intereses: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.", wz4_why_snow_costs_cuo:"Es la más pequeña de las que cobran intereses: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses.",
+  wz4_why_snow_cheaper_cuo:"Es la más pequeña de las que cobran intereses y además te ahorra {amount} de intereses frente a empezar por la más cara.", wz4_why_equal_cuo:"Da casi igual por cuál empecés. Es la más pequeña de las que cobran intereses: la ves en cero en {m}.", wz4_why_first_cuo:"De las que cobran intereses, es la más pequeña y también la que cobra más.",
   wz4_why_first:"Es la más pequeña y también la que cobra más intereses.", wz4_why_first_month:"Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara.", wz4_why_either:"Se empieza por ella de cualquier forma.",
   wz4_why_then_aval:"Después de {prev}, seguir por {next} te ahorra {amount} de intereses frente a seguir por la más pequeña.", wz4_why_then_aval_gen:"Después de {prev}, seguir por la más cara te ahorra {amount} de intereses frente a seguir por la más pequeña.",
   wz4_why_then_aval_costs:"Después de {prev}, seguir por la más pequeña te ahorraría {amount} de intereses.",
@@ -939,6 +941,8 @@ en:{
   wz4_why_snow_costs:"It is the smallest: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest.",
   wz4_why_snow_cheaper:"It is the smallest and it also saves you {amount} in interest compared with starting with the most expensive.",
   wz4_why_equal:"It hardly matters which one you start with. It is the smallest: you see it at zero in {m}.",
+  wz4_why_snow_cuo:"It is the smallest of the ones that charge interest: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.", wz4_why_snow_costs_cuo:"It is the smallest of the ones that charge interest: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest.",
+  wz4_why_snow_cheaper_cuo:"It is the smallest of the ones that charge interest and it also saves you {amount} in interest compared with starting with the most expensive.", wz4_why_equal_cuo:"It hardly matters which one you start with. It is the smallest of the ones that charge interest: you see it at zero in {m}.", wz4_why_first_cuo:"Of the ones that charge interest, it is the smallest and also the one that charges the most.",
   wz4_why_first:"It is the smallest and also the one that charges the most interest.", wz4_why_first_month:"After this month's payments, it comes first both as the smallest and as the most expensive.", wz4_why_either:"You start with it either way.",
   wz4_why_then_aval:"After {prev}, continuing with {next} saves you {amount} in interest compared with continuing with the smallest.", wz4_why_then_aval_gen:"After {prev}, continuing with the most expensive saves you {amount} in interest compared with continuing with the smallest.",
   wz4_why_then_aval_costs:"After {prev}, continuing with the smallest would save you {amount} in interest.",
@@ -1737,10 +1741,10 @@ function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filte
 function wizTarget(m){const sp=monthSplit(wiz.debts,wiz.budget,m),i=sp.target!=null?sp.target:rank(wiz.debts,m)[0];return i!=null?wiz.debts[i]:null;}
 /* la línea del porqué, en plata y comparada con el otro orden; nunca dice un ahorro que no existe. La regla de 40 horas sigue en el motor (recA); aquí se dice en colones.
    «Casi igual»: menos de una hora de tu trabajo de diferencia (sin salario, menos de ₡1,000). */
-function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,loose){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'});
+function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,loose,cuo){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'}),K=k=>cuo?k+'_cuo':k; /* cuo: hay compras a cuotas vivas; «la más pequeña» es la más pequeña de las que cobran intereses (como Tu plan, plan_snow_cuo) */
   /* 6l · los dos órdenes empiezan por la misma deuda: dos frases enteras, cada una del diccionario. La primera dice por qué es ella: a la vista (la más pequeña y la más cara, «plain»)
      o solo con los pagos de este mes (una cuota final o un mínimo grande la dejan de primera aunque en Deudas se vea más grande). La segunda, qué pasa después. */
-  const first=t(plain?'wz4_why_first':'wz4_why_first_month');
+  const first=t(plain?K('wz4_why_first'):'wz4_why_first_month');
   if(same)return first+' '+t('wz4_why_either');
   /* …y se separan después de «prev» (la última deuda que los dos órdenes pagan igual): el ahorro viene de la que sigue (nx), no de empezar por otra */
   /* loose: hay diferencia pero no una deuda clara donde se separan (atacan las mismas, en otros meses): se dice el orden, sin nombre */
@@ -1749,7 +1753,7 @@ function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,loose){const H=hourly()>0,t
     else if(diff<0)rest=nx?t('wz4_why_then_snow_cheaper',{prev:p,next,amount:money(-diff)}):t('wz4_why_then_snow_cheaper_gen',{prev:p,amount:money(-diff)});else if(H&&dh<40)rest=t('wz4_why_then_snow',{prev:p,amount:money(diff)});else rest=t('wz4_why_then_snow_costs',{prev:p,amount:money(diff)});
     return first+' '+rest;}
   if(pick==='avalanche'){const apr=esc(String(me.apr));if(tiny)return t('wz4_why_aval_tiny',{apr});if(diff>0)return t('wz4_why_aval',{apr,amount:money(diff)});return t('wz4_why_aval_costs',{apr,amount:money(-diff)});}
-  if(tiny)return t('wz4_why_equal',{m});if(diff<0)return t('wz4_why_snow_cheaper',{amount:money(-diff)});if(H&&dh<40)return t('wz4_why_snow',{m,amount:money(diff)});return t('wz4_why_snow_costs',{m,amount:money(diff)});}
+  if(tiny)return t(K('wz4_why_equal'),{m});if(diff<0)return t(K('wz4_why_snow_cheaper'),{amount:money(-diff)});if(H&&dh<40)return t(K('wz4_why_snow'),{m,amount:money(diff)});return t(K('wz4_why_snow_costs'),{m,amount:money(diff)});}
 /* 6l · D3-A, sin apodos: una sola hoja «¿Cuál me conviene?» para los dos órdenes (antes había una por método, con «Bola de nieve» y «Avalancha»).
    Dice con qué deuda empieza el orden que tenés elegido ahora (en Armá tu plan, el de arriba; en Deudas, el de Tu plan). La regla de 40 horas se dice en plata. */
 function shWhy(){const first=wiz?wizTarget(wiz.pick||wiz.method||'snowball'):targetDebt(),live=(wiz?wiz.debts:S.debts).filter(d=>d.balance>.005).length,week=hourly()>0?money(40*hourly()):'';
@@ -1790,7 +1794,8 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       const sP=pick==='avalanche'?sA:sS,sO=pick==='avalanche'?sS:sA,k=ot===me?sP.findIndex((d,i)=>d!==sO[i]):-1,sameFirst=k>0&&!!sP[k]&&!!sO[k],prev=sameFirst?sP[k-1]:null;
       const same=ot===me&&!sameFirst&&tiny,loose=ot===me&&!sameFirst&&!tiny,isSug=same||pick===sug;
       const plain=me===wiz.debts[rank(wiz.debts,'snowball')[0]]&&me===wiz.debts[rank(wiz.debts,'avalanche')[0]]; /* a la vista es la más pequeña y la más cara */
-      const why=wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same,sameFirst?sP[k]:null,sameFirst?prev:loose?me:null,plain,loose),sub=isSug?'':`<small>${t(sameFirst||loose?'wz4_door_sug_then':'wz4_door_sug')}</small>`;let swap='';
+      const cuo=wiz.debts.some(d=>d.balance>.005&&d.type==='cuotas'); /* spec 6l · con compras a cuotas vivas, «la más pequeña de las que cobran intereses» (B5 de la verificación 4) */
+      const why=wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same,sameFirst?sP[k]:null,sameFirst?prev:loose?me:null,plain,loose,cuo),sub=isSug?'':`<small>${t(sameFirst||loose?'wz4_door_sug_then':'wz4_door_sug')}</small>`;let swap='';
       if(!same&&ot){if(sameFirst)swap=door('wiz-pick',t('wz4_door_then',{name:esc(prev.name),next:esc(sO[k].name)})+sub,'',` data-m="${other}"`);
         else if(loose)swap=door('wiz-pick',t(other==='avalanche'?'wz4_door_then_aval':'wz4_door_then_snow',{name:esc(me.name)})+sub,'',` data-m="${other}"`);
         else swap=door('wiz-pick',t('wz4_door_other',{name:esc(ot.name)})+sub,'',` data-m="${other}"`);}
