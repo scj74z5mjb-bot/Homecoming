@@ -161,8 +161,8 @@ async def main():
     # Camino C, ronda 2 (B2): los dos órdenes coinciden en los dos primeros blancos y se separan en el tercero; el porqué y la fila-puerta hablan de la primera deuda
     # donde se separan («Después de Tarjeta grande…»), no de la segunda, y el ahorro es el del motor
     READ4="(()=>{const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');const q=s=>document.querySelector(s);return {diff:money(Sn.interest-A.interest),pick:q('.wz-sug').dataset.pick,h1:q('.wz-sug h1').textContent,why:q('.wz-why').textContent,btn:q('.wiz [data-action=wiz-choose]').textContent,doors:document.querySelectorAll('.wz-sug [data-action=wiz-pick]').length,door:(q('.wz-sug [data-action=wiz-pick]')||{textContent:''}).textContent,sub:(q('.wz-sug [data-action=wiz-pick] small')||{textContent:''}).textContent};})()"
-    async def paso4con(debts,budget):
-        await pg.evaluate("closeSheet();wiz=null;loadDemo('cards');S.debts="+json.dumps(debts,ensure_ascii=False)+";S.payments=[];S.budget="+str(budget)+";S.planDone=false;save();tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(350)
+    async def paso4con(debts,budget,lang='es'):
+        await pg.evaluate("closeSheet();wiz=null;loadDemo('cards');S.lang='"+lang+"';S.debts="+json.dumps(debts,ensure_ascii=False)+";S.payments=[];S.budget="+str(budget)+";S.planDone=false;save();tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(350)
         return await pg.evaluate(READ4)
     Dd=lambda i,n,bal,apr,mn,tp='card':{'id':i,'name':n,'type':tp,'balance':bal,'apr':apr,'min':mn,'due':5,'ins':0}
     c2=await paso4con([Dd('a','Tarjeta chica',100000,45,6000),Dd('b','Tarjeta grande',300000,35,15000),Dd('c','Préstamo carro',500000,15,20000,'loan'),Dd('d','Préstamo personal',800000,25,30000,'loan')],150000)
@@ -177,14 +177,27 @@ async def main():
     R['last_cuota_no_door_no_saving']=c3['h1']=='Te sugiero empezar por Préstamo (última cuota)' and c3['why']=='Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma.' and c3['btn']=='Dale, por esa' and c3['doors']==0 and '₡' not in c3['why']
     c4=await paso4con([Dd('a','Tarjeta A',100000,20,5000),Dd('b','Tarjeta B',105000,30,20000)],60000)
     R['big_min_no_door_no_saving']=c4['h1']=='Te sugiero empezar por Tarjeta B' and c4['why']==c3['why'] and c4['doors']==0
-    # Camino C, verificación 4 (B5): con compras a cuotas vivas, «la más pequeña» del paso 4 es «la más pequeña de las que cobran intereses», lo mismo que dice Tu plan en Deudas
+    # Camino C, verificación 4 (B5): con compras a cuotas vivas, «la más pequeña» del paso 4 no cuenta las compras a cuotas y lo dice, lo mismo que Tu plan en Deudas
+    # (verificación 5, B7: «sin contar las compras a cuotas», no «de las que cobran intereses», que es falso de un préstamo al 0 %)
     c5=await paso4con([Dd('a','Tarjeta',500000,36,25000),Dd('b','Préstamo',300000,18,20000,'loan'),Dd('c','Zapatos',30000,0,10000,'cuotas'),Dd('d','Tele',120000,0,20000,'cuotas')],100000)
-    R['cuotas_mix_smallest_with_interest']=c5['h1']=='Te sugiero empezar por Préstamo' and c5['why'].startswith('Es la más pequeña de las que cobran intereses: la ves en cero en ') and c5['why'].endswith('Empezar por la más cara te ahorraría '+c5['diff']+' de intereses, menos de una semana de tu trabajo.') and c5['door'].startswith('Mejor empezar por Tarjeta') and c5['diff']!='₡0'
+    R['cuotas_mix_smallest_with_interest']=c5['h1']=='Te sugiero empezar por Préstamo' and c5['why'].startswith('Es la más pequeña, sin contar las compras a cuotas: la ves en cero en ') and c5['why'].endswith('Empezar por la más cara te ahorraría '+c5['diff']+' de intereses, menos de una semana de tu trabajo.') and c5['door'].startswith('Mejor empezar por Tarjeta') and c5['diff']!='₡0'
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(600)
-    R['cuotas_mix_matches_deudas']=(await pg.evaluate("$('planOrder').textContent")).startswith('Primero Préstamo, la más pequeña de las que cobran intereses.')
-    # …y si la primera es a la vista la más pequeña y la más cara de las que cobran intereses, la frase lo dice así (no «Es la más pequeña» con una compra a cuotas más chica)
+    R['cuotas_mix_matches_deudas']=(await pg.evaluate("$('planOrder').textContent")).startswith('Primero Préstamo, la más pequeña sin contar las compras a cuotas:')
+    # …y si la primera es a la vista la más pequeña y la más cara sin contar las compras a cuotas, la frase lo dice así (no «Es la más pequeña» con una compra a cuotas más chica)
     c6=await paso4con([Dd('a','Tarjeta chica',100000,45,6000),Dd('b','Préstamo',600000,20,25000,'loan'),Dd('c','Zapatos',30000,0,10000,'cuotas')],100000)
-    R['cuotas_plain_first_with_interest']=c6['h1']=='Te sugiero empezar por Tarjeta chica' and c6['why']=='De las que cobran intereses, es la más pequeña y también la que cobra más. Se empieza por ella de cualquier forma.' and c6['doors']==0
+    R['cuotas_plain_first_with_interest']=c6['h1']=='Te sugiero empezar por Tarjeta chica' and c6['why']=='Sin contar las compras a cuotas, es la más pequeña y también la que cobra más intereses. Se empieza por ella de cualquier forma.' and c6['doors']==0
+    # Camino C, verificación 5 (B7): préstamo de la mamá al 0 %, una tarjeta al 32 % y una compra a cuotas viva. La sugerida (la más pequeña) no cobra intereses:
+    # el paso 4 y Tu plan dicen «sin contar las compras a cuotas», nunca «de las que cobran intereses»; en inglés igual. El monto y los meses son los del motor.
+    Z1=[Dd('a','Mamá',200000,0,6549,'loan'),Dd('b','Tarjeta',1200000,32,81366),Dd('c','Zapatos',240000,0,40000,'cuotas')]
+    MESES="t('wi_months',{n:simulate(wiz.debts,wiz.budget,'snowball').payoff.a})"
+    z1=await paso4con(Z1,131805); z1m=await pg.evaluate(MESES)
+    R['b7_mama_0_cuotas_step4']=z1['pick']=='snowball' and z1['h1']=='Te sugiero empezar por Mamá' and z1['why']=='Es la más pequeña, sin contar las compras a cuotas: la ves en cero en '+z1m+'. Empezar por la más cara te ahorraría '+z1['diff']+' de intereses, menos de una semana de tu trabajo.' and z1['diff']=='₡28,753' and z1['door'].startswith('Mejor empezar por Tarjeta') and 'cobran intereses' not in z1['why']
+    await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(600)
+    z1d=await pg.evaluate("[$('planOrder').textContent,(document.querySelector('#planCard .hint')||{textContent:''}).textContent]")
+    R['b7_mama_0_cuotas_deudas']=z1d[0].startswith('Primero Mamá, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, hasta que terminan.') and 'cobran intereses' not in z1d[0] and '₡28,753' in z1d[1]
+    z1e=await paso4con([Dd('a','Mom',200000,0,6549,'loan'),Dd('b','Card',1200000,32,81366),Dd('c','Shoes',240000,0,40000,'cuotas')],131805,'en'); z1em=await pg.evaluate(MESES)
+    R['b7_mama_0_cuotas_en']=z1e['h1']=='I suggest starting with Mom' and z1e['why']=='It is the smallest, not counting installment purchases: you see it at zero in '+z1em+'. Starting with the most expensive would save you ₡28,753 in interest, less than a week of your work.' and 'charge interest' not in z1e['why']
+    await pg.evaluate("wiz=null;S.lang='es';save();render()")
     # Camino C, ronda 3 (B3): el orden en que quedan en cero no es el plan. Dos deudas que los mínimos dejan en cero en el mismo orden, pero lo de más va a deudas distintas:
     # el paso 4 dice el ahorro (₡387,918, 56 horas) y ofrece la otra; nunca «de cualquier forma»
     b3=await paso4con([Dd('a','Préstamo del carro',900000,12,21048,'loan'),Dd('b','Tarjeta',1500000,30,37212)],67424)
@@ -224,9 +237,9 @@ async def main():
     # «otra queda más pequeña» solo si la de antes sigue viva (rank la lista) cuando el orden por la más pequeña se pasa a otra; con compras a cuotas, nunca «Es la más pequeña» a secas; nunca «cuotas de este mes»; nunca la fila vieja «mejor seguir por la más cara/pequeña»
     SWEEP4=r'''(o=>{let z=o.seed;const r=()=>((z=(z*1103515245+12345)%2147483648)/2147483648);const keep=JSON.stringify(S),orig=rank;
      const log=(ds,b,m)=>{const L=[],F=[];rank=function(x,mm){const q=orig(x,mm);L.push(q.length?x[q[0]].id:null);F.push(q.map(i=>x[i].id));return q;};const R=simulate(ds,b,m);rank=orig;if(R.ok){L.pop();F.pop();}return {L,F,R};};
-     const res={n:0,doors:0,same:0,named:0,gen:0,bad:[],nbad:0};
+     const res={n:0,doors:0,same:0,named:0,gen:0,z0:0,bad:[],nbad:0};
      for(let it=0;it<o.n;it++){const debts=[];const lb=[200000,350000,450000,600000,900000,1500000,3000000][Math.floor(r()*7)];
-      debts.push({id:'L',name:'Préstamo',type:'loan',balance:lb,apr:[6,8,10,12,15,18,20][Math.floor(r()*7)],min:Math.round(lb*(.025+r()*.06)),due:10,ins:0});
+      const lap=[6,8,10,12,15,18,20][Math.floor(r()*7)];debts.push({id:'L',name:'Préstamo',type:'loan',balance:lb,apr:o.zero&&it%2===0?0:lap,min:Math.round(lb*(.025+r()*.06)),due:10,ins:0});
       const nc=1+(r()<.4?1:0);for(let i=0;i<nc;i++){const cb=[50000,100000,200000,300000,450000,800000,1200000][Math.floor(r()*7)];debts.push({id:'C'+i,name:'Tarjeta '+(i+1),type:'card',balance:cb,apr:[24,30,32,36,36.48,40,48][Math.floor(r()*7)],min:Math.round(cb*(.03+r()*.03)),due:20,ins:0});}
       if(o.mix){const k=1+Math.floor(r()*2);for(let i=0;i<k;i++){const q=[10000,15000,25000][Math.floor(r()*3)],n=1+Math.floor(r()*10);debts.push({id:'Q'+i,name:'Compra '+(i+1),type:'cuotas',balance:q*n,apr:0,min:q,due:15,ins:0});}}
       S=JSON.parse(keep);S.salary=[450000,700000,1200000][Math.floor(r()*3)];S.hours=173;S.debts=debts;S.payments=[];S.budget=Math.round(debts.reduce((t,d)=>t+dueMin(d),0)*(1.02+r()*.6));
@@ -240,11 +253,17 @@ async def main():
        if(wizTarget('snowball')!==wizTarget('avalanche')&&!dt.startsWith('Mejor empezar por'))bad('sin puerta');
        if(!dr&&Math.abs(dh)>=1)bad('escondido');const amt=why.match(/₡[0-9,]+/);if(amt&&amt[0]!==money(Math.abs(diff)))bad('monto');
        if(/de cualquier forma/.test(why)&&Math.abs(dh)>=1)bad('de cualquier forma');if(/mejor seguir por la más (cara|pequeña)$/.test(dt))bad('fila vieja');if(/cuotas de este mes/.test(why))bad('cuotas');
-       if(debts.some(d=>d.type==='cuotas'&&d.balance>.005)&&/Es la más pequeña(:|\.| y )/.test(why))bad('pequeña con cuotas');}}
+       if(debts.some(d=>d.type==='cuotas'&&d.balance>.005)&&/Es la más pequeña(:|\.| y )/.test(why))bad('pequeña con cuotas');
+       const me=wizTarget(sec.dataset.pick),liveQ=debts.some(d=>d.type==='cuotas'&&d.balance>.005),hotA=debts.some(d=>d.balance>.005&&d.apr>0);if(me&&me.apr===0&&liveQ)res.z0++;
+       if(/de las que cobran intereses/.test(why)&&!(me&&me.apr>0))bad('cobran intereses con la sugerida al 0 %');
+       if(/sin contar las compras a cuotas/i.test(why)&&!(liveQ&&hotA&&me&&me.type!=='cuotas'))bad('sin contar sin compras a cuotas al final');}}
      rank=orig;S=JSON.parse(keep);wiz=null;save();render();return res;})'''
     sw4=await pg.evaluate(SWEEP4+"({seed:4242,n:300})"); sw4m=await pg.evaluate(SWEEP4+"({seed:99,n:150,mix:true})")
-    R['b4_sweep']={k:sw4[k] for k in ('n','doors','same','named','gen','nbad')}; R['b4_sweep_mix']={k:sw4m[k] for k in ('n','doors','same','named','gen','nbad')}; R['b4_sweep_bad']=sw4['bad']+sw4m['bad']
+    # verificación 5 (B7): otra tanda con compras a cuotas y, en la mitad, el préstamo al 0 % (como el de la mamá); z0 cuenta las pantallas con la sugerida al 0 % y una compra a cuotas viva
+    sw4z=await pg.evaluate(SWEEP4+"({seed:5150,n:200,mix:true,zero:true})")
+    R['b4_sweep']={k:sw4[k] for k in ('n','doors','same','named','gen','nbad')}; R['b4_sweep_mix']={k:sw4m[k] for k in ('n','doors','same','named','gen','nbad')}; R['b4_sweep_zero']={k:sw4z[k] for k in ('n','doors','same','named','gen','z0','nbad')}; R['b4_sweep_bad']=sw4['bad']+sw4m['bad']+sw4z['bad']
     R['b4_sweep_ok']=sw4['nbad']==0 and sw4m['nbad']==0 and sw4['n']>=600 and sw4['gen']>0 and sw4['named']>0 and sw4m['gen']>0 and sw4m['n']>=300
+    R['b4_sweep_zero_ok']=sw4z['nbad']==0 and sw4z['n']>=400 and sw4z['z0']>0
     await pg.evaluate("wiz=null;render()")
     R['errors_demo']=errs; await ctx.close()
 

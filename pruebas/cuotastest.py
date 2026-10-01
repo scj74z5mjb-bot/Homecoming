@@ -54,7 +54,7 @@ async def main():
     assert len(rows)==4 and any(r.startswith('Zapatos₡15,000 al mes · falta 1 ·') for r in rows) and any('faltan 10' in r for r in rows), rows
     # la fila de la tarjeta queda arriba, fuera del grupo
     R['plan_order']=await pg.evaluate("$('planOrder').textContent")
-    assert R['plan_order'].startswith('Primero Tarjeta Credix, la más pequeña de las que cobran intereses.'), R['plan_order']
+    assert R['plan_order'].startswith('Primero Tarjeta Credix, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, hasta que terminan.') and 'cobran intereses' not in R['plan_order'], R['plan_order']
     R['cmp']=await pg.evaluate("$('planCard').querySelector('.chips.order + .hint').textContent")
     assert R['cmp'].startswith('Con tus deudas, los dos órdenes dan lo mismo: Tarjeta Credix es la única que cobra intereses'), R['cmp']
     R['tarjeta_fuera']=await pg.evaluate("document.querySelector('#view .card:last-of-type .row-btn').textContent.includes('Tarjeta Credix')"); assert R['tarjeta_fuera']
