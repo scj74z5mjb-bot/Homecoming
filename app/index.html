@@ -1521,7 +1521,9 @@ const NAV={h:0,quiet:0,pop:false};
 function sheetOpen(){const x=$('sheet');return !!x&&x.classList.contains('open');}
 function askOpen(){const x=$('confirm');return !!x&&x.classList.contains('open');}
 function navLevels(){if(onb())return onbStep+(sheetOpen()?1+SH.length:0)+(askOpen()?1:0);let n=tab!=='today'?1:0;if(wiz)n+=1+wiz.step+(wiz.edit!=null?1:0);if(tourI>=0)n++;if(sheetOpen())n+=1+SH.length;if(askOpen())n++;return n;} /* v7.51 · R7-03 · en la bienvenida la hoja «Ya uso Homecoming en otro teléfono» (y una confirmación) también cuentan: atrás las cierra en vez de salir de la app (6e7 A) */
-function navSync(){if(NAV.quiet||NAV.pop)return;try{const st=history.state;NAV.h=st&&st.hc?st.h:0;const want=navLevels();
+/* v7.51 · R9-01 · la versión nueva del service worker se aplica recargando solo cuando no hay hoja, confirmación, recorrido, campo con el cursor ni Armá tu plan a medias; si hay, queda pendiente hasta que se cierre (navSync corre al cerrar) */
+let swPend=false;function swFresh(){if(!swPend)return;const a=document.activeElement;if(onb()||wiz||sheetOpen()||askOpen()||tourI>=0||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;swPend=false;setTimeout(()=>location.reload(),0);} /* la recarga va después del clic: un pushState de navSync en el mismo tick la cancelaría */
+function navSync(){swFresh();if(NAV.quiet||NAV.pop)return;try{const st=history.state;NAV.h=st&&st.hc?st.h:0;const want=navLevels();
   if(want>NAV.h){while(NAV.h<want){history.pushState({hc:1,h:NAV.h+1},'');const now=history.state;if(!now||now.h!==NAV.h+1)break;NAV.h++;}}
   else if(want<NAV.h){NAV.quiet++;const d=want-NAV.h;NAV.h=want;history.go(d);}}catch(e){}}
 function navBackOne(){if(askOpen()){answer(false);return;}if(sheetOpen()){closeSheet();return;}if(tourI>=0){endTour();return;}
@@ -2124,7 +2126,9 @@ if(SY)syncNow();document.addEventListener('visibilitychange',()=>{if(document.vi
 function dayCheck(){if(document.visibilityState!=='visible'||localISO()===lastDay)return;if(onb()||wiz||sheetOpen()||askOpen()||tourI>=0){setTimeout(dayCheck,30000);return;}render(true);}
 function dayTimer(){const n=today(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2);setTimeout(()=>{dayCheck();dayTimer();},Math.max(1000,Math.min(m-n,864e5)));}dayTimer();
 document.addEventListener('visibilitychange',dayCheck);addEventListener('pageshow',dayCheck);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{});
+/* v7.51 · R9-01 · en segundo plano el navegador no vuelve a revisar sw.js: al volver a la app se pide la versión nueva, y cuando el SW nuevo toma la página (controllerchange) se recarga con swFresh, nunca en la primera instalación */
+let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!swHad){swHad=true;return;}swPend=true;swFresh();});}
 </script>
 </body>
 </html>
