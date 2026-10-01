@@ -149,6 +149,8 @@ body.touring{overflow-anchor:none}
 .tour-hole{position:fixed;z-index:28;border-radius:18px;box-shadow:0 0 0 3px var(--cta),0 0 0 9999px rgba(12,15,24,.62);pointer-events:none;transition:left .3s,top .3s,width .3s,height .3s}
 .tour{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
 /* spec 6l A (F2) · la capa del recorrido bloquea los toques fuera de lo iluminado; «Saltar» y «Siguiente» lado a lado también a 320 */
+/* spec 6l A (F2) · «Más abajo»: sale cuando la pantalla sigue y hay botones fuera de la vista; se va al bajar y nunca se pone encima de un botón */
+.more-cue{position:fixed;left:0;right:0;margin:0 auto;width:max-content;z-index:15;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);font:650 1rem/1 var(--ui);box-shadow:0 6px 18px rgba(12,15,24,.16);white-space:nowrap;animation:softIn .3s ease-out}.more-cue[hidden]{display:none}
 .tour-block{position:fixed;z-index:28;background:transparent;-webkit-tap-highlight-color:transparent}.tour .btnrow .btn{min-width:0}
 @keyframes tourNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.tour.nudge{animation:tourNudge .32s ease}
 .chev-in{color:var(--muted);font-weight:400}
@@ -369,6 +371,7 @@ button.ach-slot{padding:0;margin:0;cursor:zoom-in;-webkit-tap-highlight-color:tr
 <input type="file" id="restoreFile" accept="application/json,.json" hidden>
 <div class="tour-hole" id="tourHole" hidden></div><div class="tour-block" id="tourB0" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB1" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB2" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour-block" id="tourB3" data-action="tour-nudge" aria-hidden="true" hidden></div><div class="tour" id="tour" role="dialog" aria-live="polite" hidden><span id="tourArt" class="tour-art"></span><div class="tour-n" id="tourN"></div><h3 id="tourT"></h3><p id="tourB"></p><div class="tour-dots" id="tourDots"></div><div class="btnrow"><button class="btn soft" data-action="tour-skip" id="tourSkip"></button><button class="btn" data-action="tour-next" id="tourNext"></button></div></div>
 <div class="toast" id="toast"></div>
+<button class="more-cue" id="moreCue" data-action="more-cue" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span id="moreCueT"></span></button>
 
 <script>
 /* Homecoming v7 · prototype (reskin: v6 design language, new structure)
@@ -623,6 +626,7 @@ es:{
   demo_cuotas:"Compras a cuotas", demo_cuotas_b:"Una tarjeta al 36 % y cuatro compras a cuotas sin intereses: lo de más va a la tarjeta y una compra termina este mes.",
   ob_privacy:"No necesitás cuenta. Tus datos financieros se quedan con vos.",
   ob_lang_pill:"English",
+  more_below:"Más abajo",
   ob_back:"Atrás",
   ob_step:"Paso {n} de {total}",
   ob_q1:"¿Cuánto debés en total?",
@@ -1017,6 +1021,7 @@ en:{
   demo_cuotas:"Installment purchases", demo_cuotas_b:"A card at 36% and four interest-free installment purchases: the extra goes to the card and one purchase ends this month.",
   ob_privacy:"No account required. Your financial entries stay on this phone.",
   ob_lang_pill:"Español",
+  more_below:"More below",
   ob_back:"Back",
   ob_step:"Step {n} of {total}",
   ob_q1:"How much do you owe, all together?",
@@ -1395,7 +1400,7 @@ function onbFinish(){const l=S.lang,th=S.theme,cur=S.cur||'₡';S={lang:l,theme:
   tab='today';save();render();if(!S.toured)startTour();}
 const ICON_SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',ICON_MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
 function wizDraft(){try{if(wiz)localStorage.setItem(KEY+'.wiz',JSON.stringify(wiz));else localStorage.removeItem(KEY+'.wiz');}catch(e){}} /* v7.34 · recargar no saca de Armá tu plan (6e9 D) */
-function render(keep){wizDraft();if(onb()){renderOnb();navSync();return;}if(wiz){renderWiz();navSync();return;}document.body.classList.remove('onb-mode','onb-first');const _v=$('view');if(lastTab&&lastTab!==tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches){_v.classList.remove('view-in');void _v.offsetWidth;_v.classList.add('view-in');}lastTab=tab;document.documentElement.lang=S.lang==='es'?'es-CR':'en';renderNav();$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view');v.innerHTML=({today:vToday,debts:vDebts,savings:vSavings,progress:vProgress})[tab]();if(keep!==true)window.scrollTo(0,0);checkAchievements(); /* v7.25 · render(true) deja la página donde estaba */if(tab==='progress'&&jarPending){const n=jarPending;jarPending=null;setTimeout(()=>jarDemo(n,jarState().fill),600);}if(!rolled[tab]||justPaid||rollNext){rolled[tab]=true;rollNext=false;v.querySelectorAll('[data-roll]').forEach(el=>slotRoll(el,+el.dataset.roll));}requestAnimationFrame(()=>v.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w));navSync();tipsMaybe();}
+function render(keep){wizDraft();cueSoon(400);if(onb()){renderOnb();navSync();return;}if(wiz){renderWiz();navSync();return;}document.body.classList.remove('onb-mode','onb-first');const _v=$('view');if(lastTab&&lastTab!==tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches){_v.classList.remove('view-in');void _v.offsetWidth;_v.classList.add('view-in');}lastTab=tab;document.documentElement.lang=S.lang==='es'?'es-CR':'en';renderNav();$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const v=$('view');v.innerHTML=({today:vToday,debts:vDebts,savings:vSavings,progress:vProgress})[tab]();if(keep!==true)window.scrollTo(0,0);checkAchievements(); /* v7.25 · render(true) deja la página donde estaba */if(tab==='progress'&&jarPending){const n=jarPending;jarPending=null;setTimeout(()=>jarDemo(n,jarState().fill),600);}if(!rolled[tab]||justPaid||rollNext){rolled[tab]=true;rollNext=false;v.querySelectorAll('[data-roll]').forEach(el=>slotRoll(el,+el.dataset.roll));}requestAnimationFrame(()=>v.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w));navSync();tipsMaybe();}
 /* v7.52 · puerta única (spec 6l, F4): fila azul con flecha; dice qué hay detrás. extra: atributos data-* ya escapados. */
 const door=(act,label,cls,extra)=>`<button class="door${cls?' '+cls:''}" data-action="${act}"${extra||''}><span class="dl">${label}</span><span class="chev" aria-hidden="true">›</span></button>`;
 /* v7.52 · bolsa de plata (spec 6l, F6): el ícono de Tu plata lleva el símbolo de tu moneda en la panza, como texto (regla 8): «¢» con colones;
@@ -1593,8 +1598,8 @@ function jarBurst(){const hero=$('jarHero'),b=$('burst');if(!b||matchMedia('(pre
   /* v7.27 · las monedas rebosan: suben un poco por la boca del tarrito y caen por los lados */
   for(let i=0;i<16;i++){const side=i%2?1:-1,x=side*(30+Math.random()*100),up=-(12+Math.random()*44),down=150+Math.random()*90;b.insertAdjacentHTML('beforeend',`<i style="--x:${x.toFixed(0)}px;--up:${up.toFixed(0)}px;--down:${down.toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;--d:${(Math.random()*.35).toFixed(2)}s">${burstCoin(i)}</i>`);}setTimeout(()=>b.innerHTML='',1900);}
 let confirmResolve=null;
-function ask(msg,ok,danger){if(tourI>=0)endTour();if(confirmResolve){confirmResolve(false);}return new Promise(res=>{confirmResolve=res;$('confirmText').textContent=msg;$('confirmYes').textContent=ok;$('confirmNo').textContent=t('cancel');$('confirmYes').classList.toggle('danger',!!danger);$('confirm').classList.add('open');$('shade').classList.add('open');setTimeout(()=>$('confirmNo').focus(),50);navSync();});}
-function answer(v){const r=confirmResolve;confirmResolve=null;$('confirm').classList.remove('open');if(!$('sheet').classList.contains('open'))$('shade').classList.remove('open');navSync();if(r)r(!!v);}
+function ask(msg,ok,danger){if(tourI>=0)endTour();cueSoon(30);if(confirmResolve){confirmResolve(false);}return new Promise(res=>{confirmResolve=res;$('confirmText').textContent=msg;$('confirmYes').textContent=ok;$('confirmNo').textContent=t('cancel');$('confirmYes').classList.toggle('danger',!!danger);$('confirm').classList.add('open');$('shade').classList.add('open');setTimeout(()=>$('confirmNo').focus(),50);navSync();});}
+function answer(v){const r=confirmResolve;confirmResolve=null;$('confirm').classList.remove('open');if(!$('sheet').classList.contains('open'))$('shade').classList.remove('open');navSync();cueSoon();if(r)r(!!v);}
 function downloadFile(name,text,type,okMsg){try{const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);toast(okMsg||t('backup_done'));}catch(e){toast(t('backup_fail'));}}
 function csv(){const rows=[[t('f_date'),t('sh_debt_h'),t('f_total'),t('f_interest'),t('f_ins'),'Capital',t('hrs',{n:''}).trim()]];S.payments.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const d=S.debts.find(x=>x.id===p.debt);rows.push([p.date,cleanName(d?d.name:p.name),p.total,p.interest,p.ins,principalOf(p),(principalOf(p)/hourly()).toFixed(1)]);});return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
 function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.debts)||!Array.isArray(d.payments)||!okFile(d))throw 0; /* v7.45 · un archivo raro (idioma que no existe, fechas o montos rotos) ya no tumba la app */ask(t('restore_confirm'),t('restore')).then(y=>{if(!y)return;S=Object.assign(sample(),d);save();applyTheme();closeSheet(true);render();toast(t('restore_done'));});}catch(e){toast(t('restore_bad'));}};r.readAsText(file);}
@@ -1634,25 +1639,37 @@ function tourFit(el){const v=$('view');v.style.paddingTop='';v.style.paddingBott
   const want=Math.round(window.scrollY+r.top-14),max=document.documentElement.scrollHeight-innerHeight;
   if(want>max)v.style.paddingBottom=(parseFloat(getComputedStyle(v).paddingBottom)+want-max)+'px';
   window.scrollTo({top:Math.max(0,want),behavior:'instant'});}
+/* spec 6l A (F2) · «Más abajo»: solo arriba de la pantalla, si queda página por ver con algún botón fuera de la vista, y nunca encima de nada que se toque.
+   Se va apenas bajás y vuelve si regresás arriba. Tocarla baja más o menos media pantalla. */
+var cueT=null;function cueSoon(ms){clearTimeout(cueT);cueT=setTimeout(()=>{cueCheck();cueT=setTimeout(cueCheck,900);},ms==null?150:ms);} /* se mira dos veces: los números que ruedan y el arte pueden mover la página */
+function cueCheck(){const c=$('moreCue');if(!c)return;const off=()=>{c.hidden=true;c.style.visibility='';};if(tourI>=0||sheetOpen()||askOpen()||window.scrollY>24)return off();
+  const tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,vb=innerHeight-tbh;if(document.documentElement.scrollHeight-(window.scrollY+innerHeight)<24)return off();
+  const all=[...document.querySelectorAll('#view button,#view input,#view select,#view textarea,#view a[href],#view [data-action],#view [role=button]')].map(e=>{const q=e.getBoundingClientRect();q.box=!/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.tagName)&&q.height>100;return q;}).filter(q=>q.width>0&&q.height>0);
+  if(!all.some(q=>q.bottom>vb+1))return off();
+  /* lo que se toca y se ve; una tarjeta entera que se toca (no un botón, más de 100 px de alto) no cuenta: se puede tocar en otro lado. Si abajo hay un botón, la píldora sube hasta un hueco libre en la parte de abajo de la pantalla; si no hay hueco, no sale */
+  const hit=all.filter(q=>!q.box&&q.bottom>0&&q.top<vb);$('moreCueT').textContent=t('more_below');const was=c.hidden;if(was){c.style.visibility='hidden';c.hidden=false;}
+  const r=c.getBoundingClientRect(),h=r.height,M=4,lim=vb*.6;for(let y=vb-14;y-h>=lim;y-=6){const y0=y-h;if(!hit.some(q=>q.bottom>y0-M&&q.top<y+M&&q.right>r.left-M&&q.left<r.right+M)){c.style.bottom=(innerHeight-y)+'px';c.style.visibility='';return;}}
+  off();}
+addEventListener('scroll',()=>{if(window.scrollY>24){const c=$('moreCue');if(c&&!c.hidden)c.hidden=true;}else cueSoon(150);},{passive:true});addEventListener('resize',()=>cueSoon(200));addEventListener('load',()=>cueSoon(100));try{new ResizeObserver(()=>{if(window.scrollY<=24)cueSoon(120);}).observe(document.getElementById('view'));}catch(e){}
 function tourNudge(){const c=$('tour');if(!c||c.hidden)return;c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');const n=$('tourNext');if(n)n.focus({preventScroll:true});}
 function tourStep(d){tourI+=d;if(tourI>=tourL.length){endTour(true);return;}const x=tourL[tourI],el=tourEl();if(!el){tourStep(d>0?1:-1);return;}
   $('tourArt').innerHTML='';$('tourN').textContent=t('tour_count',{n:tourI+1,total:tourL.length});$('tourT').textContent=t(x.t);$('tourB').textContent=t(x.b);$('tourDots').innerHTML=tourL.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');
   $('tourSkip').textContent=t('tour_skip');$('tourNext').textContent=tourI===tourL.length-1?t('tour_done'):t('tour_next');$('tour').hidden=false;document.body.classList.add('touring');
-  tourFit(el);S.tourStep={t:tipKey(tourTab),i:tourI};save(true);
+  tourFit(el);S.tourStep={t:tipKey(tourTab),i:tourI};save(true);cueSoon(30);
   tourPlace();setTimeout(tourPlace,120);setTimeout(tourPlace,420);setTimeout(()=>{const n=$('tourNext');if(n&&tourI>=0)n.focus({preventScroll:true});},60);navSync();}
 function endTour(done){const was=tourTab,k=tipKey(was),i=tourI;$('tour').hidden=true;$('tourHole').hidden=true;tourBlock(null);$('view').style.paddingTop='';$('view').style.paddingBottom='';tourI=-1;tourL=[];document.body.classList.remove('touring');
   /* terminar o saltar el de Hoy deja pendientes los consejos de las otras pestañas; cada pestaña los muestra una sola vez.
      spec 6l A (F2) · solo «Saltar» y «Listo» (o tocar la pestaña que pide el último paso) lo dan por visto. Si se cerró de otra forma (atrás, una hoja, Armá tu plan),
      se guarda el paso (S.tourStep, solo en este teléfono) y vuelve la próxima vez que se abra la app, ahí mismo; mientras tanto no insiste. */
   if(done){if(was==='today'){S.toured=true;S.tips={};}else{S.tips=S.tips||{};S.tips[k]=true;}delete S.tourStep;}else if(i>=0){S.tourStep={t:k,i};tourHold[k]=true;}
-  save();navSync();if(done)window.scrollTo({top:0,behavior:'instant'});const L=toastLater;toastLater=[];L.forEach((m,i)=>setTimeout(()=>toast(m),300+i*2800));}
+  save();navSync();if(done)window.scrollTo({top:0,behavior:'instant'});cueSoon(300);const L=toastLater;toastLater=[];L.forEach((m,i)=>setTimeout(()=>toast(m),300+i*2800));}
 /* consejos de la primera vez en cada pestaña (solo después del recorrido de Hoy) */
 const tipKey=x=>x==='savings'?'money':x; /* v7.34 · Tu plata tiene consejos nuevos: quien vio los de Ahorro también los ve */
 function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||tourHold[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab;tipWait=setTimeout(()=>{tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)])startTour(tb);},700);}
 addEventListener('scroll',()=>{if(tourI>=0)tourPlace();},{passive:true});addEventListener('resize',()=>{if(tourI>=0)tourPlace();});
 /* ---------- sheets ---------- */
-function openSheet(html,re,fo){if(tourI>=0)endTour();if(!SHPOP&&sheetOpen()&&SHCUR&&!(re&&re.k===SHCUR.k))SH.push(SHCUR);SHCUR=re||null;$('sheetBody').innerHTML=html;if(!fo)$('sheet').scrollTop=0;$('shade').classList.add('open');$('sheet').classList.add('open');const f=fo?$('sheet').querySelector(fo):$('sheet').querySelector('input');if(f)setTimeout(()=>{f.focus();if(fo)f.scrollIntoView({block:'center'});},300);navSync();}
-function closeSheet(all){while(all!==true&&SH.length&&sheetOpen()){const r=SH.pop();SHPOP=true;SHCUR=null;try{r.f();}finally{SHPOP=false;}if(SHCUR)return;}SH=[];SHCUR=null;$('shade').classList.remove('open');$('sheet').classList.remove('open');navSync();}
+function openSheet(html,re,fo){if(tourI>=0)endTour();cueSoon(30);if(!SHPOP&&sheetOpen()&&SHCUR&&!(re&&re.k===SHCUR.k))SH.push(SHCUR);SHCUR=re||null;$('sheetBody').innerHTML=html;if(!fo)$('sheet').scrollTop=0;$('shade').classList.add('open');$('sheet').classList.add('open');const f=fo?$('sheet').querySelector(fo):$('sheet').querySelector('input');if(f)setTimeout(()=>{f.focus();if(fo)f.scrollIntoView({block:'center'});},300);navSync();}
+function closeSheet(all){while(all!==true&&SH.length&&sheetOpen()){const r=SH.pop();SHPOP=true;SHCUR=null;try{r.f();}finally{SHPOP=false;}if(SHCUR)return;}SH=[];SHCUR=null;$('shade').classList.remove('open');$('sheet').classList.remove('open');navSync();cueSoon();}
 /* ---------- v7.27 · atrás con el historial del navegador (6e7) ----------
    Una entrada por cada cosa abierta (confirmación, hoja, recorrido, paso de Armá tu plan o de la bienvenida, pestaña distinta de Hoy), creada solo
    cuando la persona toca algo. Atrás (gesto de borde del iPhone, botón de Safari o de Android) hace lo mismo que el botón visible; desde otra pestaña, a Hoy.
@@ -2252,6 +2269,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'tour-next':tourStep(1);break;
     case 'tour-skip':endTour(true);break;
     case 'tour-nudge':tourNudge();break;
+    case 'more-cue':{const tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0;b.hidden=true;window.scrollBy({top:Math.round((innerHeight-tbh)*.6),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});break;}
     case 'until':shUntil();break;
     case 'total':shTotal();break;
     case 'wiz-more-zero':{const i=$('wBudget');if(i){i.value='0';wizBudgetPreview();}break;}
