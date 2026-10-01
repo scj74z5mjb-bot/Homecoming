@@ -1,0 +1,510 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# spec 6l · «Compra a cuotas» (opción A): tres cajas en el paso 1 y en la hoja de la deuda, saldo = cuota × cuotas, tasa 0;
+# D1 = no (lo de más no va a una compra a cuotas mientras haya una deuda con interés); D2 (cuentan en Deudas y el tarrito, no en las horas de Hoy);
+# grupo «Tus cuotas» en Deudas; aviso en Hoy cuando una termina este mes; okShared/okFile; CSV y .ics; pagar una cuota baja exactamente una cuota;
+# «Ya pagué» sin intereses; ejemplo «Compras a cuotas». Usa assert y reloj fijo (2026-10-01; algunos casos, el 10, el 21 y el 29 de octubre o en noviembre).
+import asyncio,json
+from playwright.async_api import async_playwright
+
+async def main():
+  R={}
+  OKF="okFile(JSON.parse(JSON.stringify(S)))&&okShared(shared())"   # el respaldo de este estado se puede restaurar y otro teléfono lo acepta
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def nueva(W=390,H=844,lang='es',clock='2026-10-01T10:00:00-06:00'):
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale='es-CR'); pg=await ctx.new_page(); errs=[]
+      await pg.clock.install(time=clock)
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.goto(APP); await pg.wait_for_timeout(400)
+      await pg.evaluate(f"S.lang='{lang}';loadDemo('cuotas');S.lang='{lang}';S.toured=true;save();tab='today';render()"); await pg.wait_for_timeout(300)
+      return ctx,pg,errs
+
+    # 1 · el ejemplo: cuatro compras a cuotas con tasa 0, Zapatos en su última cuota
+    ctx,pg,errs=await nueva()
+    ds=await pg.evaluate("S.debts.map(d=>({name:d.name,type:d.type,apr:d.apr,min:d.min,balance:d.balance,left:cuoLeft(d)}))")
+    R['demo_debts']=ds
+    cu=[d for d in ds if d['type']=='cuotas']
+    assert len(cu)==4 and all(d['apr']==0 for d in cu), ds
+    assert [d for d in cu if d['name']=='Zapatos'][0]['left']==1, ds
+    R['demo_in_list']=await pg.evaluate("DEMOS.includes('cuotas')&&!!I18N.es.demo_cuotas&&!!I18N.en.demo_cuotas"); assert R['demo_in_list']
+
+    # 2 · D1: lo de más va a la tarjeta (36 %) y no a una cuota, en los dos órdenes
+    R['target']=await pg.evaluate("['snowball','avalanche'].map(m=>{const sp=monthSplit(S.debts,S.budget,m);return S.debts[sp.target].name;})")
+    assert R['target']==['Tarjeta Credix','Tarjeta Credix'], R['target']
+    R['only_cuotas_target']=await pg.evaluate("(()=>{const ds=S.debts.filter(d=>d.type==='cuotas').map(d=>({...d}));return ['snowball','avalanche'].map(m=>ds[rank(ds,m)[0]].name);})()")
+    assert R['only_cuotas_target']==['Zapatos','Zapatos'], R['only_cuotas_target']   # solo cuotas: la más chica
+
+    # 3 · Hoy: aviso de la que termina este mes (una clave, frase de Wilmer) y horas sin las cuotas; Deudas con todas
+    R['hoy_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''")
+    assert 'Este mes terminás una: Zapatos. Desde noviembre te quedan ₡15,000 más al mes.' in R['hoy_aviso'], R['hoy_aviso']
+    R['hoy_hours']=await pg.evaluate("+$('hoursCard').querySelector('[data-roll]').dataset.roll")
+    R['hoy_cuo_line']=await pg.evaluate("$('hoursCard').textContent.includes('en compras a cuotas')")
+    exp=await pg.evaluate("Math.round(S.debts.filter(d=>d.type!=='cuotas').reduce((s,d)=>s+d.balance,0)/hourly())")
+    assert R['hoy_hours']==exp and R['hoy_cuo_line'], (R['hoy_hours'],exp)
+    await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
+    R['deudas_hours']=await pg.evaluate("$('totalCard').textContent")
+    tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
+    assert str(tot) in R['deudas_hours'] and '₡1,810,920' in R['deudas_hours'], (R['deudas_hours'],tot)
+    # grupo «Tus cuotas · {al mes}» con una fila por compra
+    R['grupo']=await pg.evaluate("($('cuoGroup')||{}).textContent||''")
+    assert R['grupo']=='Tus cuotas · ₡115,000 al mes', R['grupo']
+    rows=await pg.evaluate("[...document.querySelectorAll('#cuoGroup ~ .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
+    R['filas']=rows
+    assert len(rows)==4 and any(r.startswith('Zapatos₡15,000 al mes · falta 1 ·') for r in rows) and any('faltan 10' in r for r in rows), rows
+    # la fila de la tarjeta queda arriba, fuera del grupo
+    # con una sola deuda que no es compra a cuotas, no se dice «la más pequeña» de la más grande (M17); las compras a cuotas terminan antes que la tarjeta (M18)
+    R['plan_order']=await pg.evaluate("$('planOrder').textContent")
+    assert R['plan_order'].startswith('Primero Tarjeta Credix, la única que cobra intereses. Queda en cero en unos 11 meses') and 'cobran intereses' not in R['plan_order'] and 'la más pequeña' not in R['plan_order'], R['plan_order']
+    R['cmp']=await pg.evaluate("$('planCard').querySelector('.chips.order + .hint').textContent")
+    assert R['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.', R['cmp']
+    R['tarjeta_fuera']=await pg.evaluate("document.querySelector('#view .card:last-of-type .row-btn').textContent.includes('Tarjeta Credix')"); assert R['tarjeta_fuera']
+    # el pago del mes en Tu plan dice «cuota» para las compras y «mínimo» para la tarjeta
+    R['plan_rows']=await pg.evaluate("[...document.querySelectorAll('#planCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
+    assert any(r.startswith('Tarjeta Credixmínimo ₡60,000 + ₡20,000') for r in R['plan_rows']) and any(r.startswith('Celular en Gollocuota ·') for r in R['plan_rows']), R['plan_rows']
+
+    # 4 · la hoja de la compra: cuota, cuotas que faltan, sin tasa
+    await pg.evaluate("shHist('k2')"); await pg.wait_for_timeout(300)
+    R['hoja']=await pg.evaluate("[...document.querySelectorAll('#sheet .dv .runway')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
+    assert R['hoja']==['Saldo₡400,000','Cuota al mes₡40,000','Cuotas que faltan10','Día de pago5'], R['hoja']
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+
+    # 5 · «Ya pagué» en una compra a cuotas: sin campo de intereses ni pólizas; pagar baja exactamente una cuota
+    await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
+    b0=await pg.evaluate("S.debts.find(d=>d.id==='k5').balance")
+    await pg.evaluate("shPay('k5',25000)"); await pg.wait_for_timeout(300)
+    R['pay_sheet']=await pg.evaluate("[!!$('pInt'),!!$('pIns'),[...document.querySelectorAll('#sheet .hint')].map(h=>h.textContent)]")
+    assert R['pay_sheet'][0] is False and R['pay_sheet'][1] is False and not any('intereses' in h and 'no cobra' not in h for h in R['pay_sheet'][2]), R['pay_sheet']
+    await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    R['pay']=await pg.evaluate("[S.debts.find(d=>d.id==='k5').balance,S.payments[S.payments.length-1].interest,S.payments[S.payments.length-1].total,cuoLeft(S.debts.find(d=>d.id==='k5'))]")
+    assert R['pay']==[b0-25000,0,25000,3], (b0,R['pay'])
+    # la última cuota de Zapatos pagada: el aviso de Hoy sigue este mes y Zapatos queda en cero
+    await pg.evaluate("shPay('k4',15000)"); await pg.wait_for_timeout(300); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    R['zapatos']=await pg.evaluate("[S.debts.find(d=>d.id==='k4').balance,($('cuoCard')||{}).textContent||'']")
+    assert R['zapatos'][0]==0 and 'Zapatos' in R['zapatos'][1], R['zapatos']
+
+    # 6 · CSV y .ics las incluyen; okShared/okFile aceptan el tipo y rechazan cuotas con interés o sin cuota; un plan viejo sin el tipo sigue válido
+    R['csv']=await pg.evaluate("csv().split('\\n').some(l=>l.includes('Lentes')&&l.includes('25000'))"); assert R['csv']
+    R['ics']=await pg.evaluate("(()=>{const i=remindersICS();return [i.includes('SUMMARY:Pagar Lentes'),i.includes('SUMMARY:Pagar Celular en Gollo'),i.includes('25\\\\,000')];})()")
+    assert R['ics']==[True,True,True], R['ics']
+    # el recordatorio de una compra a cuotas se repite solo las cuotas que faltan (Lentes: 3 después del pago de arriba; Celular: 10); el de la tarjeta, sin fin.
+    # B2 (verificación 7): la cuota de octubre de Lentes ya está anotada, así que su recordatorio empieza el 20 de noviembre y avisa noviembre, diciembre y enero (la última)
+    R['ics_count']=await pg.evaluate("(()=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);const f=n=>(ev.find(e=>e.includes('SUMMARY:Pagar '+n))||'').split('\\r\\n').filter(l=>l.startsWith('RRULE:')||l.startsWith('DTSTART:')).join(' ');return [f('Lentes'),f('Celular en Gollo'),f('Tarjeta Credix')];})()")
+    assert R['ics_count']==['DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3','DTSTART:20261005T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=5;COUNT=10','DTSTART:20261015T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=15'], R['ics_count']
+    R['ok']=await pg.evaluate("""(()=>{const base=shared(),w=d=>Object.assign({},base,{debts:[d]});return [okShared(base),okFile(JSON.parse(JSON.stringify(S))),
+      okShared(w({id:'a',name:'x',type:'cuotas',apr:12,min:1000,balance:3000,due:1,ins:0})),okShared(w({id:'a',name:'x',type:'cuotas',apr:0,min:0,balance:3000,due:1,ins:0})),
+      okShared(w({id:'a',name:'x',type:'cuotas',apr:0,min:1000,balance:3000,due:1,ins:0})),okShared(w({id:'a',name:'x',apr:12,min:1000,balance:3000,due:1,ins:0})),okShared(w({id:'a',name:'x',type:'card',apr:12,min:1000,balance:3000,due:1,ins:0}))];})()""")
+    assert R['ok']==[True,True,False,False,True,True,True], R['ok']
+    # la fusión de tres vías conserva el tipo
+    R['merge']=await pg.evaluate("(()=>{const b=[{id:'a',name:'x',type:'card',apr:12,min:1000,balance:3000,due:1,ins:0}],r=b.concat([{id:'c',name:'Zapatos',type:'cuotas',apr:0,min:15000,balance:45000,due:12,ins:0}]);return mergeList(b,b,r).map(d=>d.type);})()")
+    assert R['merge']==['card','cuotas'], R['merge']
+    # M4 (verificación 7): un teléfono pasa «Tienda» a compra a cuotas y el otro le cambia la tasa al mismo tiempo: la fusión no arma una compra a cuotas con tasa
+    R['merge_tasa']=await pg.evaluate("""(()=>{const b=sample();b.debts=[{id:'d1',name:'Tienda',type:'card',balance:300000,apr:36,min:30000,due:5,ins:0}];
+      const A=JSON.parse(JSON.stringify(b));A.debts[0].type='cuotas';A.debts[0].apr=0;const B2=JSON.parse(JSON.stringify(b));B2.debts[0].apr=30;
+      const M=merge3(b,B2,A),M2=merge3(b,A,B2);return [M.debts[0].type,M.debts[0].apr,okShared(M),M2.debts[0].type,M2.debts[0].apr,okShared(M2)];})()""")
+    assert R['merge_tasa']==['cuotas',0,True,'cuotas',0,True], R['merge_tasa']
+    # M15 (verificación 8): un teléfono pasa «Tienda» a compra a cuotas (cuota ₡25,000) y el otro le pone mínimo 0 a la tarjeta: la fusión no arma una compra a cuotas sin cuota
+    R['merge_min0']=await pg.evaluate("""(()=>{const b=sample();b.debts=[{id:'d1',name:'Tienda',type:'card',balance:300000,apr:36,min:30000,due:5,ins:0}];
+      const A=JSON.parse(JSON.stringify(b));Object.assign(A.debts[0],{type:'cuotas',apr:0,min:25000,balance:250000});const B2=JSON.parse(JSON.stringify(b));B2.debts[0].min=0;
+      const M=merge3(b,B2,A),M2=merge3(b,A,B2);return [M.debts[0].type,M.debts[0].min,M.debts[0].balance,okShared(M),M2.debts[0].type,M2.debts[0].min,M2.debts[0].balance,okShared(M2)];})()""")
+    assert R['merge_min0']==['cuotas',25000,250000,True,'cuotas',25000,250000,True], R['merge_min0']
+    R['errs_1']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 6b · Tu plan dice lo que hace el motor (B8 y M18 de la verificación 6 del paso 4): la meta del mes y la siguiente salen del motor, no del orden de hoy
+    ctx,pg,errs=await nueva()
+    async def tuplan(debts,budget,method='snowball'):
+      await pg.evaluate("(a)=>{S.debts=a.debts;S.payments=[];S.budget=a.budget;S.method=a.method;S.salary=700000;save();tab='debts';render();}",{'debts':debts,'budget':budget,'method':method}); await pg.wait_for_timeout(200)
+      return await pg.evaluate("(()=>{const h=[];simulate(S.debts,S.budget,S.method,{hits:h});return {order:($('planOrder')||{textContent:''}).textContent,cmp:($('planCard').querySelector('.chips.order + .hint')||{textContent:''}).textContent,hits:h.map(l=>l.map(i=>S.debts[i].name)),rows:[...document.querySelectorAll('#planCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())};})()")
+    D=lambda i,n,ty,b,apr,m,due=15:dict(id=i,name=n,type=ty,balance=b,apr=apr,min=m,due=due,ins=0)
+    # B8: el préstamo hace su última cuota este mes; lo de más de este mes ya va a Zapatos (compra a cuotas), y Tu plan lo dice
+    L1=[D('a','Préstamo del carro','loan',45000,18,50000,10),D('b','Zapatos','cuotas',45000,0,15000),D('c','Tele','cuotas',200000,0,20000,20)]
+    for m in ('snowball','avalanche'):
+      r=await tuplan(L1,105000,m); R[f'b8_{m}']=r
+      assert r['hits'][0]==['Zapatos'] and any(x.startswith('Zapatoscuota ₡15,000 + ₡24,325') for x in r['rows']), r
+      assert r['order']=='Primero Zapatos, la más pequeña. Queda en cero en unos 2 meses y libera ₡85,000 al mes para Tele.', r['order']
+      assert r['cmp']=='Tus compras a cuotas no cobran intereses: los dos órdenes dan lo mismo y lo de más va a la más pequeña.' and 'sin contar' not in r['order'] and 'van solas' not in r['cmp'], r
+    # B8 con un préstamo de la mamá al 0 %: después de Zapatos lo de más va a Tele (la más pequeña), no a Mamá como diría el orden de hoy
+    r=await tuplan(L1[:1]+[D('m','Mamá','loan',300000,0,20000,5)]+L1[1:],125000); R['b8_mama']=r
+    assert r['hits'][:2]==[['Zapatos'],['Tele']] and r['order']=='Primero Zapatos, la más pequeña. Queda en cero en unos 2 meses y libera ₡85,000 al mes para Tele.', r
+    assert r['cmp']=='Tus compras a cuotas no cobran intereses: los dos órdenes dan lo mismo y lo de más va a la más pequeña.', r['cmp']
+    # M18: la tarjeta termina antes que Tele; después lo de más va a Tele (6l D1). No se dice que las compras a cuotas «van solas hasta que terminan»
+    r=await tuplan([D('t','Tarjeta','card',100000,36,5000,10),D('c','Tele','cuotas',200000,0,10000,20)],40000); R['m18_then']=r
+    assert 'Tele' in r['hits'][4] and r['order']=='Primero Tarjeta, la única que cobra intereses. Queda en cero en unos 4 meses.', r
+    assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta hasta que quede en cero, y después a la compra a cuotas más pequeña que te quede.', r['cmp']
+    # B1 (verificación 7): la tarjeta termina en el mes 13 y lo que sobra ese mes ya va a Refri y Tele, que quedan en cero antes que con su cuota. No «se terminan solas».
+    L4=[D('t','Tarjeta Credix','card',800000,30,60135,15),D('z','Zapatos','cuotas',105000,0,15000,5),D('v','Tele','cuotas',160000,0,10000,20),D('r','Refri','cuotas',140000,0,10000,20),D('l','Lentes','cuotas',80000,0,10000,20)]
+    for m in ('snowball','avalanche'):
+      r=await tuplan(L4,111957,m); R[f'b1_{m}']=r
+      assert r['hits'][-1]==['Refri','Tele'] and len(r['hits'])==13 and r['order']==('Primero Tarjeta Credix, la única que cobra intereses. Queda en cero en unos 13 meses.' if m=='snowball' else 'Primero Tarjeta Credix, la más cara (30% al año): la que cobra más intereses por cada colón que debés.'), r
+      assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix hasta que quede en cero, y después a la compra a cuotas más pequeña que te quede.' and 'solas' not in r['cmp'], r['cmp']
+    # y cuando ninguna compra recibe lo de más (todas terminan con su cuota antes que la tarjeta), sí «se terminan solas»
+    r=await tuplan(L4[:2]+L4[4:],100000); R['b1_solas']=r
+    assert not any(x in ('Zapatos','Lentes') for l in r['hits'] for x in l), r['hits']
+    assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.', r['cmp']
+    # M18 con dos deudas con intereses (una al 0 %): «mientras te quede una deuda con intereses», y la comparación aclara que no cuenta las compras a cuotas
+    r=await tuplan([D('m','Mamá','loan',100000,0,10000,5),D('t','Tarjeta 2','card',90000,36.48,2951,10),D('c3','Compra 3','cuotas',120000,0,40000,12),D('c4','Compra 4','cuotas',90000,0,10000,20)],75537); R['m18_two']=r
+    assert r['order'].startswith('Primero Tarjeta 2, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses.') and 'hasta que terminan' not in r['order'], r['order']
+    assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: sin contar las compras a cuotas, la más pequeña también es la más cara. Elegí cualquiera.', r['cmp']
+    await pg.evaluate("S.lang='en';save();render()")
+    r=await tuplan([D('t','Card','card',100000,36,5000,10),D('c','TV','cuotas',200000,0,10000,20)],40000); R['m18_then_en']=r
+    assert r['order']=='First Card, the only one that charges interest. It reaches zero in about 4 months.' and r['cmp']=='With your debts both orders come out the same: the extra goes to Card until it reaches zero, and then to the smallest installment purchase you have left.', r
+    R['errs_1b']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 6c · B2 (verificación 7): anotar la cuota del penúltimo mes no hace decir «Este mes terminás una», y el .ics avisa la última cuota
+    ICS="(n=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);return (ev.find(x=>x.includes('SUMMARY:Pagar '+n))||'').split('\\r\\n').filter(l=>l.startsWith('DTSTART:')||l.startsWith('RRULE:')).join(' ');})"
+    async def pagar(pg,did,amt,fecha=None):
+      await pg.evaluate(f"shPay('{did}',{amt})"); await pg.wait_for_timeout(300)
+      if fecha: await pg.fill('#pDate',fecha)
+      await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
+      await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
+    # (a) 10 de octubre: Tele, 2 cuotas de ₡15,000 el día 5, paga la de octubre el 5 → le queda la de noviembre: Hoy no avisa; Deudas «falta 1»; el .ics avisa el 5 de noviembre
+    ctx,pg,errs=await nueva(clock='2026-10-10T10:00:00-06:00')
+    await pg.evaluate("S.debts=[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0},{id:'q1',name:'Tele',type:'cuotas',balance:30000,apr:0,min:15000,due:5,ins:0}];S.payments=[];S.budget=40000;S.planDone=true;save();tab='today';render()"); await pg.wait_for_timeout(300)
+    await pagar(pg,'q1',15000,'2026-10-05')
+    R['b2_a']=await pg.evaluate("[!!$('cuoCard'),(S.debts.find(d=>d.id==='q1')||{}).balance,cuoLeft(S.debts.find(d=>d.id==='q1')),cuoEnding().map(d=>d.name)]")
+    R['b2_a_ics']=await pg.evaluate(ICS+"('Tele')")
+    assert R['b2_a']==[False,15000,1,[]], R['b2_a']
+    assert R['b2_a_ics']=='DTSTART:20261105T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=5;COUNT=1', R['b2_a_ics']
+    await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
+    R['b2_a_fila']=await pg.evaluate("[...document.querySelectorAll('#cuoGroup ~ .row-btn')].map(e=>e.textContent.replace(/\\s+/g,' ').trim())")
+    assert len(R['b2_a_fila'])==1 and 'falta 1' in R['b2_a_fila'][0], R['b2_a_fila']
+    # en noviembre sí es la última: el aviso sale con la frase de siempre, y sigue después de pagarla
+    await pg.clock.set_system_time('2026-11-02T10:00:00-06:00'); await pg.evaluate("render()"); await pg.wait_for_timeout(200)
+    await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
+    R['b2_a_nov']=await pg.evaluate("($('cuoCard')||{}).textContent||''")
+    assert 'Este mes terminás una: Tele. Desde diciembre te quedan ₡15,000 más al mes.' in R['b2_a_nov'], R['b2_a_nov']
+    await pagar(pg,'q1',15000)
+    R['b2_a_nov_pagada']=await pg.evaluate("[(S.debts.find(d=>d.id==='q1')||{}).balance,($('cuoCard')||{}).textContent||'']")
+    assert R['b2_a_nov_pagada'][0]==0 and 'Este mes terminás una: Tele.' in R['b2_a_nov_pagada'][1], R['b2_a_nov_pagada']
+    R['errs_b2a']=errs; assert not errs, errs
+    await ctx.close()
+    # (b) 10 de octubre, ejemplo + Tele (2 cuotas, día 20) pagada antes de su día: Hoy nombra solo a Zapatos; el .ics de Tele empieza el 20 de noviembre
+    ctx,pg,errs=await nueva(clock='2026-10-10T10:00:00-06:00')
+    await pg.evaluate("S.debts.push({id:'q9',name:'Tele',type:'cuotas',balance:30000,apr:0,min:15000,due:20,ins:0});S.budget+=15000;save();tab='today';render()"); await pg.wait_for_timeout(300)
+    await pagar(pg,'q9',15000)
+    R['b2_b']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); R['b2_b_ics']=await pg.evaluate(ICS+"('Tele')")
+    assert 'Este mes terminás una: Zapatos. Desde noviembre te quedan ₡15,000 más al mes.' in R['b2_b'] and 'Tele' not in R['b2_b'], R['b2_b']
+    assert R['b2_b_ics']=='DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=1', R['b2_b_ics']
+    # sin anotar la cuota de este mes, el .ics de una compra a cuotas empieza este mes, como antes (Lentes, día 20: 4 cuotas desde el 20 de octubre);
+    # Refri (día 5) ya tiene anotada la de octubre: 7 cuotas desde el 5 de noviembre
+    R['b2_b_otras']=await pg.evaluate("[['Lentes','Refri'].map(n=>(d=>[monthRegular(d).length,cuoLeft(d)])(S.debts.find(d=>d.name===n))),"+ICS+"('Lentes'),"+ICS+"('Refri')]")
+    assert R['b2_b_otras']==[[[0,4],[1,7]],'DTSTART:20261020T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=4','DTSTART:20261105T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=5;COUNT=7'], R['b2_b_otras']
+    R['errs_b2b']=errs; assert not errs, errs
+    await ctx.close()
+    # (c) M3 (verificación 7): solo compras a cuotas; el plan de este mes deja a Lentes en cero con lo de más («con esto queda en cero»): el aviso la nombra junto a Zapatos
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S.debts=S.debts.filter(d=>d.id==='k4'||d.id==='k5');S.payments=S.payments.filter(p=>p.debt==='k4'||p.debt==='k5');S.budget=mins()+75000;save();tab='today';render()"); await pg.wait_for_timeout(300)
+    R['m3']=await pg.evaluate("[($('cuoCard')||{}).textContent||'',monthPayments().filter(x=>x.clears).map(x=>x.d.name)]")
+    assert 'Este mes terminás 2: Zapatos, Lentes. Desde noviembre te quedan ₡40,000 más al mes.' in R['m3'][0] and sorted(R['m3'][1])==['Lentes','Zapatos'], R['m3']
+    # sin lo de más, solo Zapatos
+    await pg.evaluate("S.budget=mins();save();render()"); await pg.wait_for_timeout(200)
+    R['m3_sin_mas']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Este mes terminás una: Zapatos.' in R['m3_sin_mas'], R['m3_sin_mas']
+    R['errs_m3']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 6d · B5 (verificación 8): con el día de cobro ya pasado y la cuota de este mes sin anotar, esa cuota sigue pendiente en todas partes:
+    # «Termina en» (paso 1 y hoja), el aviso de Hoy, la lista del mes, el paso 5, el motor y el .ics dicen el mismo mes.
+    # El .ics ya no puede recordar la de este mes: avisa las demás desde el mes que viene (COUNT = cuotas que faltan − 1); si era la única, no lleva evento.
+    def ics_last(line):   # mes de la última cuota que avisa el .ics: DTSTART + COUNT − 1
+      import re
+      m=re.search(r'DTSTART:(\d{4})(\d{2})\d{2}T.*COUNT=(\d+)',line); y,mo,c=int(m.group(1)),int(m.group(2)),int(m.group(3)); k=(mo-1)+c-1
+      return (y+k//12,k%12+1)
+    # (a) Armá tu plan el 10 de octubre, solo compras a cuotas: Zapatos (₡15,000 × 3, día 5) y Tele (₡20,000 × 6, día 25)
+    ctx,pg,errs=await nueva(430,900,clock='2026-10-10T10:00:00-06:00')
+    await pg.evaluate("S.debts=[];S.payments=[];S.budget=0;S.planDone=false;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    b5={}
+    for nm,q,n,due in [('Zapatos',15000,3,5),('Tele',20000,6,25)]:
+      await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wName',nm); await pg.fill('#wMin',str(q)); await pg.fill('#wLeft',str(n)); await pg.fill('#wDue',str(due)); await pg.wait_for_timeout(150)
+      b5['paso1_'+nm]=await pg.evaluate("$('wCuoR').textContent")
+      await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(250)
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    await pg.click('.wiz [data-action=wiz-more-zero]'); await pg.wait_for_timeout(150)
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
+    b5['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero/.test(s)).join(' ')")
+    b5['paso5_lista']=await pg.evaluate("[...document.querySelectorAll('#view .wz-row')].map(e=>e.textContent.replace(/\\s+/g,' ').trim())")
+    await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(800)
+    await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
+    b5['ics']=await pg.evaluate("["+ICS+"('Zapatos'),"+ICS+"('Tele')]")
+    b5['motor']=await pg.evaluate("(R=>S.debts.map(d=>[d.name,R.payoff[d.id],monthRegular(d).length]))(simulate(S.debts,S.budget,S.method))")
+    R['b5_a']=b5
+    assert b5['paso1_Zapatos']=='Te faltan ₡45,000. Termina en diciembre de 2026.', b5   # octubre (pendiente), noviembre, diciembre
+    assert b5['paso1_Tele']=='Te faltan ₡120,000. Termina en marzo de 2027.', b5        # su día todavía no llegó: de octubre a marzo con su cuota
+    assert 'Zapatos queda en cero en 3 meses (diciembre de 2026).' in b5['paso5'], b5
+    assert any(r.startswith('Zapatos') and '₡15,000' in r for r in b5['paso5_lista']), b5   # la lista del mes la cobra en octubre
+    assert b5['ics']==['DTSTART:20261105T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=5;COUNT=2','DTSTART:20261025T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=25;COUNT=6'], b5
+    assert ics_last(b5['ics'][0])==(2026,12) and ['Zapatos',3,0] in b5['motor'], b5   # el .ics, el paso 1, el paso 5 y el motor: diciembre
+    R['errs_b5a']=errs; assert not errs, errs
+    await ctx.close()
+    # (b) hoja de Deudas el 10 de octubre: Tele, ₡15,000, falta 1, día 5, sin anotar → termina este mes en todas partes; el .ics no la avisa. En español y en inglés
+    for lang,linea,aviso,lista,rotulo in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Este mes terminás una: Tele. Desde noviembre te quedan ₡15,000 más al mes.','vence el 5','¿Cuántas cuotas faltan, contando la de este mes?'),
+                                   ('en','You still owe ₡15,000. It ends in October 2026.','This month you finish one: Tele. From November on you have ₡15,000 more a month.','due on the 5th',"How many installments are left, counting this month's?")]:
+      ctx,pg,errs=await nueva(390,844,lang,clock='2026-10-10T10:00:00-06:00')
+      await pg.evaluate("S.debts=[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}];S.payments=[];S.budget=25000;S.planDone=true;save();tab='debts';render()"); await pg.wait_for_timeout(250)
+      await pg.click('#view .add[data-action=edit]'); await pg.wait_for_timeout(400)
+      await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dName','Tele'); await pg.fill('#dMin','15000'); await pg.fill('#dLeft','1'); await pg.fill('#dDue','5'); await pg.wait_for_timeout(150)
+      hl=await pg.evaluate("$('dCuoR').textContent")
+      R['b5_b_rotulo_'+lang]=await pg.evaluate("document.querySelector('label[for=dLeft]').textContent")   # la caja dice que la de este mes cuenta (texto para Wilmer)
+      assert R['b5_b_rotulo_'+lang]==rotulo, R['b5_b_rotulo_'+lang]
+      await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(600)
+      await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
+      r=[hl,await pg.evaluate("($('cuoCard')||{}).textContent||''"),await pg.evaluate("[...document.querySelectorAll('#payList .row-btn')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()).filter(s=>/Tele/.test(s))"),
+         await pg.evaluate(ICS+"('Tele')"),await pg.evaluate("(c=>[c.split('BEGIN:VEVENT').length,c.split('END:VEVENT').length])(remindersICS())"),
+         await pg.evaluate("(d=>{shDebt(d.id);const x=$('dCuoR').textContent;closeSheet(true);return x})(S.debts.find(d=>d.name==='Tele'))")]
+      R['b5_b_'+lang]=r
+      assert r[0]==linea and r[5]==linea, r
+      assert aviso in r[1], r
+      assert len(r[2])==1 and lista in r[2][0], r
+      assert r[3]=='' and r[4][0]==r[4][1]==3, r   # sin evento de Tele; quedan el de la tarjeta y el del día de pago, completos
+      R['errs_b5b_'+lang]=errs; assert not errs, errs
+      await ctx.close()
+    # (c) el ejemplo «Compras a cuotas» sin tocar nada: el 21 de octubre Lentes (día 20, sin anotar, 4 cuotas) termina en enero en la hoja, en Armá tu plan, en el motor y en el .ics;
+    # el 29 de octubre Zapatos (día 28, sin anotar, 1 cuota) termina en octubre: Hoy avisa, la lista la cobra y el .ics ya no la recuerda
+    for clk in ('2026-10-21','2026-10-29'):
+      ctx,pg,errs=await nueva(390,844,clock=clk+'T10:00:00-06:00')
+      r=await pg.evaluate("""(()=>{const R=simulate(S.debts,S.budget,S.method),o={};['k4','k5'].forEach(id=>{const d=S.debts.find(x=>x.id===id);shDebt(id);const h=$('dCuoR').textContent;closeSheet(true);
+        o[d.name]={pagada:monthRegular(d).length,falta:cuoLeft(d),hoja:h,motor:monthsLabel(R.payoff[id])};});return o;})()""")
+      r['aviso']=await pg.evaluate("cuoEnding().map(d=>d.name)")
+      r['ics']=await pg.evaluate("["+ICS+"('Zapatos'),"+ICS+"('Lentes')]")
+      r['lista']=await pg.evaluate("monthPayments().filter(x=>x.d.type==='cuotas'&&!x.paid).map(x=>[x.d.name,x.amount])")
+      R['b5_c_'+clk]=r
+      assert r['Lentes']=={'pagada':0,'falta':4,'hoja':'Te faltan ₡100,000. Termina en enero de 2027.','motor':'4 meses (enero de 2027)'}, r
+      assert r['ics'][1]=='DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3' and ics_last(r['ics'][1])==(2027,1), r
+      assert ['Lentes',25000] in r['lista'] and ['Zapatos',15000] in r['lista'] and r['aviso']==['Zapatos'], r
+      if clk=='2026-10-29':
+        assert r['Zapatos']=={'pagada':0,'falta':1,'hoja':'Te faltan ₡15,000. Termina en octubre de 2026.','motor':'1 mes (octubre de 2026)'} and r['ics'][0]=='', r
+      else:
+        assert r['Zapatos']['hoja']=='Te faltan ₡15,000. Termina en octubre de 2026.' and r['ics'][0]=='DTSTART:20261028T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1', r   # su día todavía no llegó
+      R['errs_b5c_'+clk]=errs; assert not errs, errs
+      await ctx.close()
+
+    # (d) con la cuota de este mes ya anotada, el paso 5 cuenta desde el mes que viene, igual que «Termina en», Hoy y el .ics (10 de octubre; Tele, día 5, pagada el 5).
+    # El préstamo pagado este mes también: 2 pagos que faltan son noviembre y diciembre. Y «Terminás todo» mira la última en terminar, aunque esté pagada este mes.
+    ctx,pg,errs=await nueva(430,900,clock='2026-10-10T10:00:00-06:00')
+    for caso,debts,pays,budget,esp1,esp5 in [
+      ('tele',"[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0},{id:'q1',name:'Tele',type:'cuotas',balance:15000,apr:0,min:15000,due:5,ins:0}]","[{id:'p1',debt:'q1',date:'2026-10-05',total:15000,interest:0,ins:0}]",40000,
+       'Te faltan ₡15,000. Termina en noviembre de 2026.',['Tele queda en cero en 1 mes (noviembre de 2026).']),
+      ('prestamo',"[{id:'l1',name:'Préstamo',type:'loan',balance:30000,apr:0,min:15000,due:5,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}]","[{id:'p1',debt:'l1',date:'2026-10-05',total:15000,interest:0,ins:0}]",30000,
+       None,['Préstamo queda en cero en 2 meses (diciembre de 2026).']),
+      ('ultima_pagada',"[{id:'q1',name:'Tele',type:'cuotas',balance:45000,apr:0,min:15000,due:5,ins:0},{id:'q2',name:'Lentes',type:'cuotas',balance:50000,apr:0,min:25000,due:20,ins:0}]","[{id:'p1',debt:'q1',date:'2026-10-05',total:15000,interest:0,ins:0}]",40000,
+       'Te faltan ₡45,000. Termina en enero de 2027.',['Lentes queda en cero en 2 meses (noviembre de 2026).','Terminás todo en 3 meses (enero de 2027).'])]:
+      await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+      r={}
+      i=await pg.evaluate("wiz.debts.findIndex(d=>d.type==='cuotas'&&monthRegular(d).length)")
+      if i>=0:
+        await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
+        r['paso1']=await pg.evaluate("$('wCuoR').textContent"); await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(250)
+      await pg.evaluate("wiz.step=5;render()"); await pg.wait_for_timeout(300)
+      r['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero|Terminás todo/.test(s)).join(' ')")
+      R['b5_d_'+caso]=r
+      assert r.get('paso1')==esp1, r
+      assert all(x in r['paso5'] for x in esp5), r
+      await pg.evaluate("wiz=null;render()")
+    R['errs_b5d']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 7 · paso 1 de Armá tu plan: tres cajas, saldo derivado, mes de la última cuota, editar y error sin cuotas; a 320 nada se sale
+    for W in (390,320):
+      ctx,pg,errs=await nueva(W)
+      await pg.evaluate("wizOpen();render()"); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(300)
+      await pg.click('#wType [data-v=cuotas]'); await pg.wait_for_timeout(100)
+      vis=await pg.evaluate("['wBalWrap','wAprWrap','wLeftWrap','wInsWrap','wCuoNote','wUnk'].map(k=>getComputedStyle($(k)).display!=='none'&&$(k).offsetParent!==null)")
+      R[f'wiz_vis_{W}']=vis; assert vis==[False,False,True,False,True,False], vis
+      R[f'wiz_labels_{W}']=await pg.evaluate("[$('wMinL').textContent,$('wDueL').textContent,$('wTypeH').textContent,$('wCuoNote').textContent]")
+      assert R[f'wiz_labels_{W}'][0]=='¿Cuánto pagás al mes?' and R[f'wiz_labels_{W}'][1]=='¿Qué día te la cobran?' and 'Credix' in R[f'wiz_labels_{W}'][2] and 'Préstamo' in R[f'wiz_labels_{W}'][2] and R[f'wiz_labels_{W}'][3].startswith('Si esta cuota ya viene dentro del pago mínimo')
+      await pg.fill('#wName','Celular'); await pg.fill('#wMin','40,000'); await pg.fill('#wLeft','10'); await pg.fill('#wDue','5'); await pg.wait_for_timeout(100)
+      R[f'wiz_calc_{W}']=await pg.evaluate("$('wCuoR').textContent")
+      assert R[f'wiz_calc_{W}']=='Te faltan ₡400,000. Termina en julio de 2027.', R[f'wiz_calc_{W}']   # 1 de octubre: la del 5 cae este mes; 10 cuotas → julio
+      R[f'wiz_overflow_{W}']=await pg.evaluate("[document.documentElement.scrollWidth,[...document.querySelectorAll('#view input,#view button,#view .seg')].filter(e=>e.getBoundingClientRect().right>innerWidth+.5||e.getBoundingClientRect().left<-.5).length]")
+      assert R[f'wiz_overflow_{W}']==[W,0], R[f'wiz_overflow_{W}']
+      await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
+      d=await pg.evaluate("wiz.debts[wiz.debts.length-1]")
+      assert d['type']=='cuotas' and d['balance']==400000 and d['apr']==0 and d['min']==40000 and d['due']==5 and d['ins']==0 and not d['aprUnknown'], d
+      # editar: las tres cajas vuelven llenas y cambiar las cuotas cambia el saldo
+      await pg.click('.wz-item:last-of-type .wz-ed'); await pg.wait_for_timeout(300)
+      R[f'wiz_fill_{W}']=await pg.evaluate("[document.querySelector('#wType .on').dataset.v,$('wMin').value,$('wLeft').value,$('wDue').value]")
+      assert R[f'wiz_fill_{W}']==['cuotas','40000','10','5'], R[f'wiz_fill_{W}']
+      await pg.fill('#wLeft','9'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
+      assert await pg.evaluate("wiz.debts[wiz.debts.length-1].balance")==360000
+      # sin cuotas que faltan: error propio, no se agrega
+      n=await pg.evaluate("wiz.debts.length")
+      await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wName','Ropa'); await pg.fill('#wMin','20000'); await pg.fill('#wDue','3'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(200)
+      R[f'wiz_err_{W}']=await pg.evaluate("[$('wErr').textContent,wiz.debts.length]")
+      assert R[f'wiz_err_{W}']==['Falta cuántas cuotas quedan.',n], R[f'wiz_err_{W}']
+      # el paso 2 suma la cuota a «esos {mins}»
+      await pg.fill('#wLeft','6'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(200); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(300)
+      R[f'wiz_mins_{W}']=await pg.evaluate("[wizMins(),$('view').textContent.includes(money(wizMins()))]")
+      assert R[f'wiz_mins_{W}'][1], R[f'wiz_mins_{W}']
+      # con una sola deuda con interés y compras a cuotas, no hay paso 4 (nada que elegir): del paso 3 al 5 y atrás al 3
+      await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(300)
+      R[f'wiz_skip4_{W}']=await pg.evaluate("[wiz.step,wiz.debts.filter(d=>d.balance>.005&&d.type!=='cuotas').length]")
+      assert R[f'wiz_skip4_{W}']==[5,1], R[f'wiz_skip4_{W}']
+      await pg.click('[data-action=wiz-back]'); await pg.wait_for_timeout(300); assert await pg.evaluate("wiz.step")==3
+      R[f'errs_wiz_{W}']=errs; assert not errs, errs
+      await ctx.close()
+
+    # 7b · B4 (verificación 7): en Armá tu plan, tocar una compra a cuotas y «Guardar cambios» sin cambiar nada no le sube el saldo (₡35,000 después de un pago de más de ₡10,000)
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S.debts.push({id:'q8',name:'Sillón',type:'cuotas',balance:45000,apr:0,min:15000,due:25,ins:0});S.budget+=15000;save();render()")
+    await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.select_option('#xDebt','q8'); await pg.fill('#xAmt','10000'); await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(800)
+    R['b4_tras_extra']=await pg.evaluate("(d=>[d.balance,cuoLeft(d)])(S.debts.find(d=>d.id==='q8'))"); assert R['b4_tras_extra']==[35000,3], R['b4_tras_extra']
+    await pg.evaluate("closeSheet(true);justPaid=false;tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='q8')")
+    await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
+    R['b4_campos']=await pg.evaluate("[$('wMin').value,$('wLeft').value,$('wCuoR').textContent]")
+    assert R['b4_campos']==['15000','3','Te faltan ₡35,000. Termina en diciembre de 2026.'], R['b4_campos']
+    # cambiar la cuota sí recalcula, y la línea lo dice antes de guardar; volver a la de antes, otra vez el saldo guardado
+    await pg.fill('#wMin','14000'); await pg.wait_for_timeout(100); R['b4_otra_cuota']=await pg.evaluate("$('wCuoR').textContent")
+    assert R['b4_otra_cuota']=='Te faltan ₡42,000. Termina en diciembre de 2026.', R['b4_otra_cuota']
+    await pg.fill('#wMin','15,000'); await pg.wait_for_timeout(100); R['b4_misma_cuota']=await pg.evaluate("$('wCuoR').textContent")
+    assert R['b4_misma_cuota']=='Te faltan ₡35,000. Termina en diciembre de 2026.', R['b4_misma_cuota']
+    await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(300)
+    R['b4_wiz_guardado']=await pg.evaluate("wiz.debts[%d].balance"%i); assert R['b4_wiz_guardado']==35000, R['b4_wiz_guardado']
+    for _ in range(3):
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(800)
+    R['b4_tras_plan']=await pg.evaluate("[(d=>[d.balance,cuoLeft(d)])(S.debts.find(d=>d.id==='q8')),"+OKF+"]"); assert R['b4_tras_plan']==[[35000,3],True], R['b4_tras_plan']
+    # cambiar las cuotas que faltan sí cambia el saldo (cuota × cuotas), como antes
+    await pg.evaluate("closeSheet(true);justPaid=false;wizOpen();render()"); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='q8')")
+    await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300); await pg.fill('#wLeft','2'); await pg.wait_for_timeout(100)
+    R['b4_dos']=await pg.evaluate("$('wCuoR').textContent"); await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(300)
+    R['b4_dos_guardado']=await pg.evaluate("wiz.debts[%d].balance"%i)
+    assert R['b4_dos']=='Te faltan ₡30,000. Termina en noviembre de 2026.' and R['b4_dos_guardado']==30000, (R['b4_dos'],R['b4_dos_guardado'])
+    R['errs_b4']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 7c · «Termina en» del paso 1 al editar una compra cuya cuota de este mes ya está anotada: cuenta desde el mes que viene, igual que el .ics (Lentes, día 20, pagada el 1 de octubre: noviembre, diciembre y enero)
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("shPay('k5',25000)"); await pg.wait_for_timeout(300); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("closeSheet(true);justPaid=false;tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+    i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='k5')")
+    await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
+    R['termina_lentes']=[await pg.evaluate("[$('wMin').value,$('wLeft').value,$('wCuoR').textContent]"),await pg.evaluate("remindersICS().split('BEGIN:VEVENT').find(x=>x.includes('Lentes')).split('\\r\\n').filter(l=>l.startsWith('DTSTART')||l.startsWith('RRULE')).join(' ')")]
+    assert R['termina_lentes']==[['25000','3','Te faltan ₡75,000. Termina en enero de 2027.'],'DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3'], R['termina_lentes']
+    # con la de este mes anotada, la caja no dice «contando la de este mes» (las 3 que faltan son noviembre, diciembre y enero); la hoja tampoco
+    R['rotulo_lentes']=await pg.evaluate("$('wLeftL').textContent"); assert R['rotulo_lentes']=='¿Cuántas cuotas faltan?', R['rotulo_lentes']
+    # una compra nueva con el mismo día sigue empezando este mes (3 cuotas el 20: octubre, noviembre, diciembre)
+    await pg.click('.wiz [data-action=wiz-cancel-edit]'); await pg.wait_for_timeout(300)
+    await pg.click('#wType [data-v=cuotas]'); await pg.fill('#wMin','25000'); await pg.fill('#wLeft','3'); await pg.fill('#wDue','20'); await pg.wait_for_timeout(100)
+    R['termina_nueva']=await pg.evaluate("$('wCuoR').textContent"); assert R['termina_nueva']=='Te faltan ₡75,000. Termina en diciembre de 2026.', R['termina_nueva']
+    R['rotulo_nueva']=await pg.evaluate("$('wLeftL').textContent"); assert R['rotulo_nueva']=='¿Cuántas cuotas faltan, contando la de este mes?', R['rotulo_nueva']
+    await pg.evaluate("wiz=null;closeSheet(true);shDebt('k5')"); await pg.wait_for_timeout(300)
+    R['rotulo_hoja_lentes']=await pg.evaluate("document.querySelector('label[for=dLeft]').textContent"); assert R['rotulo_hoja_lentes']=='¿Cuántas cuotas faltan?', R['rotulo_hoja_lentes']
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
+    R['errs_termina']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 8 · hoja de agregar deuda desde Deudas: tres cajas, saldo derivado, cambiar solo las cuotas; en inglés también
+    ctx,pg,errs=await nueva(390,844,'en')
+    await pg.evaluate("tab='debts';render();shDebt('')"); await pg.wait_for_timeout(300); await pg.click('#dType [data-v=cuotas]')
+    R['sheet_vis']=await pg.evaluate("['dBalRow','dLeftWrap','dInsWrap','dCuoH','dCuoT','dCuoR'].map(k=>getComputedStyle($(k)).display!=='none')")
+    assert R['sheet_vis']==[False,True,False,True,True,False], R['sheet_vis']   # M5: la ayuda del tipo también en la hoja; la línea calculada sale cuando hay cuota y cuotas
+    R['sheet_type_h']=await pg.evaluate("$('dCuoT').textContent"); assert 'record it as a Loan' in R['sheet_type_h'], R['sheet_type_h']
+    R['sheet_labels']=await pg.evaluate("[$('dMinL').textContent,document.querySelector('label[for=dDue]').textContent,document.querySelector('#dType [data-v=cuotas]').textContent]")
+    assert R['sheet_labels']==['How much do you pay a month?','What day are you charged?','Installment purchase'], R['sheet_labels']
+    await pg.fill('#dName','Sofa'); await pg.fill('#dMin','30000'); await pg.fill('#dLeft','12'); await pg.fill('#dDue','9'); await pg.wait_for_timeout(100)
+    R['sheet_calc']=await pg.evaluate("$('dCuoR').textContent"); assert R['sheet_calc']=='You still owe ₡360,000. It ends in September 2027.', R['sheet_calc']   # 1 de octubre: la del 9 cae este mes; 12 cuotas → setiembre
+    await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    d=await pg.evaluate("S.debts[S.debts.length-1]")
+    assert d['type']=='cuotas' and d['balance']==360000 and d['apr']==0 and d['min']==30000 and d['ins']==0, d
+    assert await pg.evaluate(OKF), 'okFile después de guardar Sofa'
+    await pg.evaluate(f"shDebt('{d['id']}')"); await pg.wait_for_timeout(300)
+    assert await pg.evaluate("[document.querySelector('#dType .on').dataset.v,$('dLeft').value,getComputedStyle($('dBalRow')).display]")==['cuotas','12','none']
+    await pg.fill('#dLeft','11'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['sheet_edit']=await pg.evaluate(f"S.debts.find(x=>x.id==='{d['id']}').balance"); assert R['sheet_edit']==330000
+    assert await pg.evaluate(OKF), 'okFile después de cambiar las cuotas de Sofa'
+    R['en_group']=await pg.evaluate("($('cuoGroup')||{}).textContent||''"); assert R['en_group'].startswith('Your installments · '), R['en_group']
+    R['en_rows']=await pg.evaluate("[...document.querySelectorAll('#cuoGroup ~ .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
+    assert any('1 left' in r for r in R['en_rows']) and any('11 left' in r for r in R['en_rows']), R['en_rows']
+    await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
+    R['en_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'This month you finish one: Zapatos. From November on you have ₡15,000 more a month.' in R['en_aviso'], R['en_aviso']
+    R['errs_sheet']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 8c · B4 en la hoja (verificación 7): la línea dice el saldo antes de guardar; sin cambiar la cuota ni las cuotas, el saldo guardado se queda (₡35,000 no es múltiplo de ₡15,000)
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S.debts.push({id:'q8',name:'Sillón',type:'cuotas',balance:35000,apr:0,min:15000,due:25,ins:0});save();tab='debts';render()"); await pg.wait_for_timeout(200)
+    await pg.evaluate("shDebt('q8')"); await pg.wait_for_timeout(300)
+    R['b4h_abre']=await pg.evaluate("[$('dMin').value,$('dLeft').value,$('dCuoR').textContent,$('dCuoT').textContent.includes('Préstamo')]")
+    assert R['b4h_abre']==['15000','3','Te faltan ₡35,000. Termina en diciembre de 2026.',True], R['b4h_abre']
+    await pg.fill('#dMin','15,000'); await pg.fill('#dDue','26'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b4h_igual']=await pg.evaluate("(d=>[d.balance,d.min,d.due])(S.debts.find(d=>d.id==='q8'))"); assert R['b4h_igual']==[35000,15000,26], R['b4h_igual']
+    await pg.evaluate("shDebt('q8')"); await pg.wait_for_timeout(300); await pg.fill('#dMin','14000'); await pg.wait_for_timeout(100)
+    R['b4h_otra']=await pg.evaluate("$('dCuoR').textContent"); assert R['b4h_otra']=='Te faltan ₡42,000. Termina en diciembre de 2026.', R['b4h_otra']
+    await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b4h_otra_guardada']=await pg.evaluate("[S.debts.find(d=>d.id==='q8').balance,"+OKF+"]"); assert R['b4h_otra_guardada']==[42000,True], R['b4h_otra_guardada']
+    # un pago que llega de otro teléfono con la hoja abierta (v7.43, syn-06) no se deshace al guardar solo el nombre: la hoja compara con lo que mostró al abrir
+    await pg.evaluate("S.debts.find(d=>d.id==='q8').balance=42000;save();shDebt('q8')"); await pg.wait_for_timeout(300)
+    await pg.evaluate("S.debts.find(d=>d.id==='q8').balance=28000"); await pg.fill('#dName','Sillón de la sala'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b4h_sync']=await pg.evaluate("(d=>[d.name,d.balance,d.min])(S.debts.find(d=>d.id==='q8'))"); assert R['b4h_sync']==['Sillón de la sala',28000,14000], R['b4h_sync']
+    # una tarjeta: sin línea ni ayuda de compra a cuotas; al pasarla a compra a cuotas, salen
+    await pg.evaluate("shDebt('k1')"); await pg.wait_for_timeout(300)
+    R['b4h_tarjeta']=await pg.evaluate("['dCuoT','dCuoH','dCuoR'].map(k=>getComputedStyle($(k)).display)")
+    await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dLeft','4'); await pg.wait_for_timeout(100)
+    R['b4h_tarjeta_a_cuotas']=await pg.evaluate("[['dCuoT','dCuoH','dCuoR'].map(k=>getComputedStyle($(k)).display),$('dMin').value,$('dCuoR').textContent]")
+    assert R['b4h_tarjeta']==['none','none','none'] and R['b4h_tarjeta_a_cuotas'][0]==['block','block','block'] and R['b4h_tarjeta_a_cuotas'][2].startswith('Te faltan '), (R['b4h_tarjeta'],R['b4h_tarjeta_a_cuotas'])
+    await pg.evaluate("closeSheet(true)")
+    R['errs_b4h']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 8b · B3 (verificación 7): la hoja revisa la compra a cuotas con las reglas del paso 1. Sin cuota o sin cuotas que faltan, no guarda y lo dice; el respaldo sigue sirviendo
+    ctx,pg,errs=await nueva()
+    hoja="(()=>[sheetOpen()&&!!$('dName'),($('dErr')||{}).textContent||'',getComputedStyle($('dErr')||document.body).display])()"
+    await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
+    n0=await pg.evaluate("S.debts.length")
+    # (a) compra nueva con solo el nombre
+    await pg.click('#view .add[data-action=edit]'); await pg.wait_for_timeout(400)
+    await pg.click('#dType [data-v=cuotas]'); await pg.fill('#dName','Tele nueva'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b3_a_sin_cuota']=[await pg.evaluate(hoja),await pg.evaluate("S.debts.length"),await pg.evaluate(OKF)]
+    assert R['b3_a_sin_cuota']==[[True,'Falta el pago del mes.','block'],n0,True], R['b3_a_sin_cuota']
+    await pg.fill('#dMin','10000')
+    # M14 (verificación 8): al escribir, el aviso se va, igual que en el paso 1
+    R['m14_aviso_al_escribir']=await pg.evaluate(hoja); assert R['m14_aviso_al_escribir'][2]=='none', R['m14_aviso_al_escribir']
+    await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b3_a_sin_cuotas']=[await pg.evaluate(hoja),await pg.evaluate("S.debts.length"),await pg.evaluate(OKF)]
+    assert R['b3_a_sin_cuotas']==[[True,'Falta cuántas cuotas quedan.','block'],n0,True], R['b3_a_sin_cuotas']
+    await pg.fill('#dLeft','6'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(500)
+    R['b3_a_bien']=[await pg.evaluate("sheetOpen()"),await pg.evaluate("(d=>[d.name,d.type,d.min,d.balance,d.apr])(S.debts[S.debts.length-1])"),await pg.evaluate(OKF)]
+    assert R['b3_a_bien']==[False,['Tele nueva','cuotas',10000,60000,0],True], R['b3_a_bien']
+    # (b) vaciar la cuota de Lentes: no guarda, Lentes queda igual
+    l0=await pg.evaluate("(d=>[d.min,d.balance])(S.debts.find(d=>d.id==='k5'))")
+    await pg.evaluate("shDebt('k5')"); await pg.wait_for_timeout(300); await pg.fill('#dMin',''); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b3_b']=[await pg.evaluate(hoja),await pg.evaluate("(d=>[d.min,d.balance])(S.debts.find(d=>d.id==='k5'))"),await pg.evaluate(OKF)]
+    assert R['b3_b']==[[True,'Falta el pago del mes.','block'],l0,True], (l0,R['b3_b'])
+    # al cambiar el tipo, el aviso se va
+    await pg.click('#dType [data-v=card]'); await pg.wait_for_timeout(100); assert await pg.evaluate("getComputedStyle($('dErr')).display")=='none'
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+    # una compra ya terminada se puede renombrar (cuotas que faltan: 0)
+    await pg.evaluate("shPay('k4',15000)"); await pg.wait_for_timeout(300); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700); await pg.evaluate("closeSheet(true);justPaid=false;tab='debts';render()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("shDebt('k4')"); await pg.wait_for_timeout(300)
+    R['b3_terminada_campos']=await pg.evaluate("[$('dMin').value,$('dLeft').value]")
+    await pg.fill('#dName','Zapatos de Ana'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
+    R['b3_terminada']=[await pg.evaluate("sheetOpen()"),await pg.evaluate("(d=>[d.name,d.balance,d.min])(S.debts.find(d=>d.id==='k4'))"),await pg.evaluate(OKF)]
+    assert R['b3_terminada']==[False,['Zapatos de Ana',0,15000],True], (R['b3_terminada_campos'],R['b3_terminada'])
+    # M7 (verificación 7): con todas las compras a cuotas terminadas, el grupo dice «Tus cuotas», sin «₡0 al mes»
+    await pg.evaluate("S.debts.filter(d=>d.type==='cuotas').forEach(d=>d.balance=0);save();tab='debts';render()"); await pg.wait_for_timeout(200)
+    R['m7_grupo']=await pg.evaluate("($('cuoGroup')||{}).textContent||''"); assert R['m7_grupo']=='Tus cuotas', R['m7_grupo']
+    R['errs_b3']=errs; assert not errs, errs
+    await ctx.close()
+    # (c) «Tarjeta cara»: la tarjeta principal pasa a compra a cuotas sin decir cuántas faltan → no guarda: ni saldo en cero, ni logro, ni tasa 0
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("loadDemo('cards');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    c0=await pg.evaluate("(d=>({id:d.id,name:d.name,balance:d.balance,apr:d.apr,type:debtType(d),earned:(S.earned||[]).length}))(S.debts.filter(d=>debtType(d)==='card')[0])")
+    await pg.evaluate(f"shDebt('{c0['id']}')"); await pg.wait_for_timeout(300); await pg.click('#dType [data-v=cuotas]'); await pg.wait_for_timeout(150)
+    await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(700)
+    c1=await pg.evaluate(f"(d=>({{id:d.id,name:d.name,balance:d.balance,apr:d.apr,type:debtType(d),earned:(S.earned||[]).length}}))(S.debts.find(d=>d.id==='{c0['id']}'))")
+    R['b3_c']=[c0,c1,await pg.evaluate(hoja),await pg.evaluate(OKF)]
+    assert c1==c0 and R['b3_c'][2]==[True,'Falta cuántas cuotas quedan.','block'] and R['b3_c'][3], R['b3_c']
+    R['errs_b3c']=errs; assert not errs, errs
+    await ctx.close()
+    await b.close()
+  print(json.dumps(R,ensure_ascii=False))
+asyncio.run(main())

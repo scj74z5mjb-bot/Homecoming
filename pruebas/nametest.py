@@ -1,7 +1,9 @@
 import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
-# v7.20 · tu nombre (spec 6e2): pantalla opcional después de la bienvenida, saludo en Hoy y en la revelación, cambio en Ajustes.
+# v7.20 · tu nombre (spec 6e2): saludo en Hoy, cambio en Ajustes.
+# spec 6l A (F2, D2) · el nombre sale de la bienvenida: ya no hay pantalla del nombre ni «Saltar», la revelación usa el texto de siempre,
+# y el nombre se pone en Ajustes (y en la tarjeta de Hoy, que agrega el otro carril). Las verificaciones de la pantalla vieja esperan ahora lo nuevo.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -19,26 +21,31 @@ async def main():
     lead="document.querySelector('#view > p.lead').textContent"
     h1="document.querySelector('#view > h1').textContent"  # v7.23: el saludo es el título de Hoy
 
-    # 1) con nombre (con caracteres raros): pantalla, Enter, Atrás conserva, tema conserva, revelación y Hoy
+    # 1) spec 6l A (F2, D2): Empezar lleva a la pregunta 1 (no al nombre), Enter avanza, el tema conserva lo escrito, Atrás vuelve a la bienvenida,
+    #    la revelación usa el texto de siempre; el nombre (con caracteres raros) se pone en Ajustes y Hoy saluda sin inyectar HTML
     ctx,pg,errs=await nueva()
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
-    R['name_screen']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='¿Cómo te gustaría que te llame?'
-    R['name_no_step_count']='Paso' not in await pg.evaluate("document.querySelector('.onb').textContent")
+    R['no_name_screen']=await pg.evaluate("!document.getElementById('onbName')&&document.querySelector('.onb-q').textContent==='¿Cuánto debés en total?'")  # antes name_screen: «¿Cómo te gustaría que te llame?»
+    R['q1_step_count']=await pg.evaluate("document.querySelector('.onb .eyebrow').textContent")=='Paso 1 de 3'  # antes name_no_step_count: las preguntas de plata siguen contándose 1, 2 y 3
     raro='<b>Ana</b> & $1'
-    await pg.fill('#onbName',raro)
+    await pg.fill('#onbIn','3500000')
     await pg.click('header [data-action=theme]'); await pg.wait_for_timeout(200)
-    R['theme_keeps_name']=await pg.evaluate("document.getElementById('onbName').value")==raro
-    await pg.click('#onbName'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
-    R['enter_goes_q1']=await pg.evaluate("document.querySelector('.onb .eyebrow').textContent")=='Paso 1 de 3'
-    await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(350)
-    R['back_keeps_name']=await pg.evaluate("document.getElementById('onbName').value")==raro
+    R['theme_keeps_q1']=await pg.evaluate("document.getElementById('onbIn').value")=='3500000'  # antes theme_keeps_name
+    await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
+    R['enter_goes_q2']=await pg.evaluate("document.querySelector('.onb .eyebrow').textContent")=='Paso 2 de 3'  # antes enter_goes_q1
+    await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(350); await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(350)
+    R['back_to_welcome']=await pg.evaluate("onbStep===0&&!!document.querySelector('.onb-art')&&!document.getElementById('onbName')")  # antes back_keeps_name: Atrás desde la pregunta 1 vuelve a la bienvenida
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
     await preguntas(pg)
     rev=await pg.evaluate("document.querySelector('.onb-reveal').textContent")
-    R['reveal_uses_name']=(raro+', tu saldo es información') in rev
+    R['reveal_without_name']=('Tu saldo es información' in rev) and (', tu saldo' not in rev)  # antes reveal_uses_name: todavía no hay nombre
     R['no_html_injected']=await pg.evaluate("!document.querySelector('.onb-reveal b')")
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
-    R['saved_name']=await pg.evaluate("S.name")==raro
+    R['no_name_saved_yet']=await pg.evaluate("S.name===''&&!S.nameAsked")  # antes saved_name; S.nameAsked queda para la tarjeta de Hoy
+    R['hola_without_name']=(await pg.evaluate(h1))=='Hola'
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
+    await pg.fill('#sName',raro); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+    R['settings_sets_name']=await pg.evaluate("S.name")==raro
     R['today_greets']=(await pg.evaluate(h1))=='Hola, '+raro and (await pg.evaluate(lead)).startswith('Hoy es ')
     R['today_no_html']=await pg.evaluate("!document.querySelector('#view > h1 b')")
     # 2) Ajustes cambia y borra el nombre
@@ -57,16 +64,16 @@ async def main():
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.fill('#sName','Wilmer'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(300)
     await pg.reload(); await pg.wait_for_timeout(500)
     R['reload_keeps']=(await pg.evaluate(h1))=='Hola, Wilmer'
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=more]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
     await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
-    R['reset_clears']=await pg.evaluate("document.getElementById('onbName').value")=='' and not await pg.evaluate("S.name")
+    R['reset_clears']=await pg.evaluate("!document.getElementById('onbName')&&!S.name")
     R['errors_1']=errs; await ctx.close()
 
-    # 4) Saltar: sin nombre, textos de siempre
+    # 4) sin nombre: textos de siempre (spec 6l A, F2: ya no hay pantalla del nombre ni «Saltar»)
     ctx,pg,errs=await nueva(color_scheme='dark')
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
-    await pg.fill('#onbName','Borrar'); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(350)
+    R['no_skip_button']=await pg.evaluate("!document.querySelector('[data-action=onb-skip]')&&!document.getElementById('onbName')")
     await preguntas(pg)
     R['skip_reveal_default']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Tu saldo es información')")
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
@@ -109,14 +116,14 @@ async def main():
     R['escape_sheet_no_injection']=await pg.evaluate("!document.querySelector('#sheet u')")
     R['errors_escape']=errs; await ctx.close()
 
-    # 6) la pantalla del nombre no se desborda a 390, 360 y 320
+    # 6) la pantalla que reemplaza a la del nombre (pregunta 1, con la píldora del idioma arriba) no se desborda a 390, 360 y 320
     lay=[]
     for W in (390,360,320):
       ctx,pg,errs=await nueva(W)
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
-      m=await pg.evaluate("(W)=>{const out=[];document.querySelectorAll('.onb *').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&(q.right>W+0.5||q.left<-0.5))out.push(e.tagName+'#'+e.id);});return {out,docW:document.documentElement.scrollWidth}}",W)
+      m=await pg.evaluate("(W)=>{const out=[];document.querySelectorAll('.onb *, header *').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&(q.right>W+0.5||q.left<-0.5))out.push(e.tagName+'#'+e.id);});return {out,docW:document.documentElement.scrollWidth}}",W)
       if m['out'] or m['docW']>W: lay.append((W,m))
-      if W==390: await pg.screenshot(path='n-nombre.png')
+      if W==390: await pg.screenshot(path='n-pregunta1.png')
       if errs: lay.append((W,errs))
       await ctx.close()
     R['layout']=lay

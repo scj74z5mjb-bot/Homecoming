@@ -4,7 +4,7 @@ CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
 URL=APP
-LAYOUT='''(W)=>{const out=[],mis=[];document.querySelectorAll('#view input,#view select,#view button,#view .result,#view .wz-opt,#view .wz-row,#view .step-row').forEach(e=>{if(!e.offsetParent)return;const q=e.getBoundingClientRect();if(q.right>W-1||q.left<-1)out.push((e.id||e.className||e.tagName)+' '+Math.round(q.left)+'-'+Math.round(q.right));});
+LAYOUT='''(W)=>{const out=[],mis=[];document.querySelectorAll('#view input,#view select,#view button,#view .result,#view .wz-why,#view .wz-row,#view .step-row').forEach(e=>{if(!e.offsetParent)return;const q=e.getBoundingClientRect();if(q.right>W-1||q.left<-1)out.push((e.id||e.className||e.tagName)+' '+Math.round(q.left)+'-'+Math.round(q.right));});
  document.querySelectorAll('#view .two').forEach(t=>{const ins=[...t.querySelectorAll('input,select')].filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().bottom));if(ins.length>1&&Math.max(...ins)-Math.min(...ins)>1)mis.push(ins.join('/'));});
  return {out,mis,docW:document.documentElement.scrollWidth};}'''
 async def main():
@@ -21,6 +21,7 @@ async def main():
         if W==390: await pg.screenshot(path=f'w-{name}.png')
       # onboarding quickly (real flow state)
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
+      await pg.evaluate("S.tips={debts:true,money:true,progress:true};save()")  # los consejos de cada pestaña no son de esta prueba: salen a los 700 ms y, con la máquina lenta, su capa (spec 6l A) atajaba el clic siguiente (ronda 1, M5)
       steps=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
       if W==390: R['steps_after_onboarding']=steps; R['counter']=await pg.evaluate("(document.querySelector('.steps-count')||{}).textContent")
       await shot('1-hoy-pasos'); await chk('hoy-steps')
@@ -59,8 +60,9 @@ async def main():
       if W==390:
         R['method_screen']=await pg.evaluate('''()=>{const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');const txt=document.getElementById('view').textContent;
           const has=x=>txt.includes(x);return {snow_months:Sn.months,aval_months:A.months,snow_int:money(Sn.interest),aval_int:money(A.interest),diff_hours:Math.round((Sn.interest-A.interest)/hourly()),
-          shows_snow_int:has(money(Sn.interest)),shows_aval_int:has(money(A.interest)),shows_snow_all:has(monthsLabel(Sn.months)),shows_aval_all:has(monthsLabel(A.months)),recommended:(document.querySelector('.wz-opt.rec')||{dataset:{}}).dataset.m};}''')
-      await pg.click('.wz-opt.sel .wz-opt-t'); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await shot('8-wiz-plan'); await chk('wiz5')
+          /* Camino C (spec 6l A, F4): el paso 4 dice la deuda sugerida, la diferencia de intereses en plata y ofrece la otra en una fila-puerta */
+          shows_diff:Math.abs(Sn.interest-A.interest)<hourly()?/casi igual/.test(txt):has(money(Math.abs(Sn.interest-A.interest))),shows_target:has(wizTarget(wiz.pick).name),says_sugiero:/Te sugiero empezar por/.test(txt),other_door:!!document.querySelector('.wz-sug [data-action=wiz-pick]'),no_nicknames:!/Bola de nieve|Avalancha|camino/.test(txt),recommended:(document.querySelector('.wz-sug')||{dataset:{}}).dataset.sug};}''')
+      await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await shot('8-wiz-plan'); await chk('wiz5')
       if W==390:
         R['result_rows_sum']=await pg.evaluate("[...document.querySelectorAll('.wz-row strong')].reduce((s,e)=>s+Number(e.textContent.replace(/[^\\d]/g,'')),0)")
         R['result_budget']=await pg.evaluate("wiz.budget")

@@ -72,7 +72,7 @@ async def main():
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
     R['split_last_only_if_true']=('terminás de pagar todo' not in txt) and 'Tus deudas ya tienen su pago de este mes; los otros ₡215,000' in txt
     # dice dónde anotar lo que sobra (Hoy A, spec 6l B.2 a): la frase nombra la puerta de Hoy y esa puerta está en Hoy con estos datos
-    R['split_left_says_where']='podés anotarlos en Hoy, con «¿Te cayó plata extra?»' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#extraCard .puerta')||{}).textContent||'').includes('¿Te cayó plata extra?')") and await pg.evaluate("(tab='debts',render(),true)")
+    R['split_left_says_where']='podés anotarlos en Hoy, con «¿Te cayó plata extra?»' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#extraCard .door')||{}).textContent||'').includes('¿Te cayó plata extra?')") and await pg.evaluate("(tab='debts',render(),true)")
     R['libera_plan_amount']='libera ₡355,000 al mes' in txt   # 520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron
     await estado(pg,'S.payments.find(p=>p.id==="p6").total=400000',tb='debts')
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
@@ -327,8 +327,9 @@ async def main():
       await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200)
       await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
       s4=await pg.evaluate("[wiz.step,document.getElementById('view').innerText]")
-      if s4[0]==4 and await pg.evaluate(f"!!document.querySelector('.wz-opt[data-m={method}]')"):
-        await pg.click(f'.wz-opt[data-m={method}] .wz-opt-t'); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(250)
+      if s4[0]==4 and await pg.evaluate("!!document.querySelector('.wz-sug')"):  # Camino C (spec 6l): si el orden pedido es el de la fila-puerta, se toca; el botón confirma
+        if await pg.evaluate(f"document.querySelector('.wz-sug').dataset.pick!=='{method}'&&!!document.querySelector('[data-action=wiz-pick][data-m={method}]')"): await pg.click(f'[data-action=wiz-pick][data-m={method}]'); await pg.wait_for_timeout(250)
+        await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(250)
       s5=await pg.evaluate("[wiz.step,document.getElementById('view').innerText,!!document.querySelector('[data-action=wiz-finish]')]")
       return b2,s4[1],s5
     b2,s4,s5=await wiz("S.debts[0].balance=0",400000)

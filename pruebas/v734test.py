@@ -20,13 +20,13 @@ async def main():
 
     # 1) la pestaña y los números
     ctx,pg,errs=await nueva()
-    R['tab_named_tu_plata']=await pg.evaluate("document.querySelector('.tab.on').textContent.trim()==='Tu plata'&&document.querySelector('#view h1').textContent==='Tu plata'")
+    R['tab_named_tu_plata']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Tu plata'&&document.querySelector('#view h1').textContent==='Tu plata'")
     R['left_equals_freecash']=await pg.evaluate("document.querySelector('#moneyCard .big').textContent===money(freeCash())")
     R['week_rule']=await pg.evaluate("(()=>{const f=freeCash(),d=paydays().days,wk=weekAmount();return wk===Math.floor(7*Math.floor(f/d)/1000)*1000&&wk*d/7<=f&&wk%1000===0})()")
     R['week_shown']=await pg.evaluate("document.getElementById('mnWeek').textContent.includes(money(weekAmount()))")
     mc=await pg.inner_text('#moneyCard'); R['card_simple']=mc.count('\n\n')<=3 and 'por día' not in mc and 'quincena' not in mc  # v7.34 · pedido de Wilmer: número, una línea y el enlace
     R['card_one_font_line']=await pg.evaluate("document.querySelectorAll('#moneyCard p').length<=2")
-    await pg.click('#moneyCard'); await w(pg)
+    await pg.click('#moneyCard .door'); await w(pg)
     R['card_opens_receipt']=await pg.evaluate("document.querySelector('#sheetBody .receipt')!==null")
     rec=await pg.evaluate("[...document.querySelectorAll('#sheetBody .receipt .tot strong')].map(x=>x.textContent)")
     R['receipt_same_number']=await pg.evaluate(f"{json.dumps(rec)}.includes(money(freeCash()))")
@@ -81,7 +81,7 @@ async def main():
     # 5) bienvenida: la línea de quincena en la pregunta del salario
     ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR'); pg=await ctx.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
-    await pg.goto(APP); await w(pg); await pg.evaluate("S.lang='es';onbStep=4;render()"); await w(pg)
+    await pg.goto(APP); await w(pg); await pg.evaluate("S.lang='es';onbStep=3;render()"); await w(pg)
     R['onb_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#view')
     R['errors_onb']=errs; await ctx.close()
 
@@ -125,7 +125,7 @@ async def main():
     # 6) inglés
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.lang='en';save();render()"); await w(pg)
-    R['english_tab']=await pg.evaluate("document.querySelector('.tab.on').textContent.trim()==='Money'")&('Per week' in await pg.inner_text('#moneyCard'))
+    R['english_tab']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Money'")&('Per week' in await pg.inner_text('#moneyCard'))
     R['errors_en']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))

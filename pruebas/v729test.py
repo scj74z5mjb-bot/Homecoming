@@ -25,7 +25,7 @@ async def main():
 
     # 1) recibo: «Cambiar» lleva al campo exacto y guardar vuelve al recibo
     ctx,pg,errs=await nueva()
-    await pg.click('#untilCard .puerta'); await w(pg)
+    await pg.click('#untilCard .door'); await w(pg)
     await pg.click('.receipt .rc-row:nth-child(1) .rc-edit'); await w(pg,500)
     R['income_focuses_salary']=await pg.evaluate("document.activeElement&&document.activeElement.id")=='sSal'
     await pg.click('[data-action=settings-save]'); await w(pg)
@@ -60,7 +60,7 @@ async def main():
     await pg.fill('#dBal','600000'); await pg.click('[data-action=debt-save]'); await w(pg)
     s=await st(pg); R['form_save_returns_to_debt']=s['cur'] and s['cur'].startswith('hist:') and '600,000' in await pg.inner_text('#sheetBody')
     await pg.evaluate("closeSheet(true)"); await w(pg)
-    await pg.click('#totalCard'); await w(pg)
+    await pg.click('#totalCard .door'); await w(pg)
     await pg.click('#sheetBody .row-btn >> nth=0'); await w(pg)
     s=await st(pg); R['total_row_opens_debt_view']=s['cur'].startswith('hist:') and s['stack']==1
     await pg.go_back(); await w(pg)
@@ -84,8 +84,8 @@ async def main():
     lvs=await pg.evaluate("[...Array(21).keys()].map(i=>jarLevel(i/20))")  # v7.41: niveles que suben, lleno solo al 100 %
     R['jar_levels_monotonic']=all(a<=b for a,b in zip(lvs,lvs[1:])) and lvs[-1]==await pg.evaluate("JAR_LV.length-1") and lvs[-2]<lvs[-1] and lvs[0]==0
     R['jar_levels_all_used']=len(set(lvs))==await pg.evaluate("JAR_LV.length")
-    es=await pg.evaluate("[I18N.es.wz_rec_aval,I18N.es.wz_rec_snow,I18N.es.wz5_first].join(' | ')")
-    R['rec_says_pagar']='Te sugiero pagar primero la más cara' in es and 'sugiero pagar primero la más pequeña' in es and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
+    es=await pg.evaluate("[I18N.es.wz4_sug_h,I18N.es.wz4_why_snow,I18N.es.wz4_why_aval,I18N.es.wz5_first].join(' | ')")  # Camino C (spec 6l): la app sugiere, no ordena ni recomienda
+    R['rec_says_pagar']='Te sugiero empezar por' in es and 'la más pequeña' in es and 'la más cara' in es and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
     R['errors_visual']=errs; await ctx.close()
 
     # 4) paso 5 de Armá tu plan nombra la deuda que sigue
@@ -151,7 +151,7 @@ async def main():
     await pg.evaluate("document.querySelector('.tabs [data-tab=savings]').click()"); await w(pg,1400)
     R['savings_tips_auto']=await pg.evaluate("tourI===0&&tourTab==='savings'&&tourL.length===2")
     await pg.go_back(); await w(pg,500)
-    R['back_ends_tips']=await pg.evaluate("tourI<0&&S.tips.money===true")  # v7.34 · Tu plata guarda sus consejos con la clave money
+    R['back_ends_tips']=await pg.evaluate("tourI<0&&!S.tips.money&&!!S.tourStep&&S.tourStep.t==='money'&&S.tourStep.i===0")  # v7.34 · Tu plata guarda sus consejos con la clave money. spec 6l A (F2): atrás los cierra sin darlos por vistos; vuelven al abrir la app otra vez, en el mismo paso
     await pg.evaluate("tab='savings';render()"); await w(pg,1200)
     R['tips_once']=await pg.evaluate("tourI<0")
     await pg.click('#view .how'); await w(pg,600)
@@ -202,6 +202,7 @@ async def main():
     # borrar todo desde una hoja encima de otra
     await pg.evaluate("closeSheet(true);loadDemo('base');save();tab='today';render();shUntil()"); await w(pg)
     await pg.click('.receipt .rc-edit[data-f=sSal]'); await w(pg)
+    await pg.click('[data-action=more]'); await w(pg)
     await pg.click('[data-action=reset]'); await w(pg); await pg.click('#confirmYes'); await w(pg,500)
     R['reset_closes_all']=await pg.evaluate("onb()&&!sheetOpen()&&SH.length===0")
     # abrir una hoja termina el recorrido
@@ -267,10 +268,12 @@ async def main():
       v='night' if tema=='dark' else 'day'
       await pg.evaluate("shTotal()"); await w(pg)
       R[f'total_sheet_tendedero_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('tendedero',v)
-      await pg.evaluate("closeSheet(true);shMethod('avalanche')"); await w(pg)
+      # D3-A (spec 6l): una sola hoja «¿Cuál me conviene?» con la calculadora, desde Deudas y desde el paso 4 de Armá tu plan (el dominó ya no abre desde ningún lado)
+      await pg.evaluate("closeSheet(true);shWhy()"); await w(pg)
       R[f'aval_sheet_calc_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('calc',v)
-      await pg.evaluate("closeSheet(true);shMethod('snowball')"); await w(pg)
-      R[f'snow_sheet_domino_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('domino',v)
+      await pg.evaluate("closeSheet(true);wizOpen();wiz.step=4;render();shWhy()"); await w(pg)
+      R[f'snow_sheet_domino_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('calc',v) and await pg.evaluate("!/Bola de nieve|Avalancha|camino/.test(document.getElementById('sheetBody').textContent)")
+      await pg.evaluate("closeSheet(true);wiz=null")
       await pg.evaluate("closeSheet(true);tab='debts';render()"); await w(pg)
       R[f'total_card_still_hourglass_{tema}']=await pg.evaluate("document.querySelector('#totalCard .card-art img').src")==await src('hourglass',v)
       R[f'errors_art732_{tema}']=errs; await ctx.close()

@@ -32,10 +32,13 @@ async def main():
     R['tap_top_closes_sheet']=await pg.evaluate("!document.getElementById('sheet').classList.contains('open')")
     await pg.click('header [data-action=home]'); await pg.wait_for_timeout(350)
     R['then_logo_today']=await pg.evaluate("tab==='today'")
-    # logo durante el recorrido: lo cierra y va a Hoy
+    # logo durante el recorrido: spec 6l A (F2) · la capa lo bloquea (antes lo cerraba e iba a Hoy); el recorrido sigue en el mismo paso y la tarjeta se mueve
     await pg.evaluate("startTour()"); await pg.wait_for_timeout(300); await pg.evaluate("tourStep(1)"); await pg.wait_for_timeout(300)
-    await pg.click('header [data-action=home]'); await pg.wait_for_timeout(350)
-    R['logo_ends_tour']=await pg.evaluate("tab==='today'&&tourI===-1&&document.getElementById('tour').hidden")
+    await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(150)
+    lg=await pg.evaluate("(()=>{const r=document.querySelector('header [data-action=home]').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
+    await pg.mouse.click(lg[0],lg[1]); await pg.wait_for_timeout(350)
+    R['logo_blocked_during_tour']=await pg.evaluate("tab==='today'&&tourI===1&&!document.getElementById('tour').hidden&&document.getElementById('tour').classList.contains('nudge')")  # antes logo_ends_tour; spec 6l A (F2): el logo no hace nada durante el recorrido (ronda 1, M1: el nombre decía lo contrario)
+    await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     # título y orden de Hoy
     R['h1_hola_name']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hola, Wilmer'
     R['lead_today_is']=(await pg.evaluate("document.querySelector('#view > p.lead').textContent")).startswith('Hoy es ')
@@ -86,7 +89,7 @@ async def main():
     await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(200)
     plata_ess=await pg.evaluate("document.querySelector('#moneyCard .body').textContent")
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
-    await pg.click('#untilCard .puerta'); await pg.wait_for_timeout(400)
+    await pg.click('#untilCard .door'); await pg.wait_for_timeout(400)
     R['until_no_ess_same_as_tu_plata']={'hoy':hoy_ess,'plata':plata_ess}
     R['until_no_ess_ok']=hoy_ess==plata_ess=='Anotá lo básico para ver cuánto te queda.' and await pg.evaluate("!!document.getElementById('eEss')")
     R['errors_ess']=errs; await ctx.close()
@@ -108,7 +111,7 @@ async def main():
     R['errors_wiz']=errs; await ctx.close()
     # v7.24 · recorrido: sale solo al entrar por primera vez, una sola vez; avisos arriba; tarjeta completa
     ctx,pg,errs=await nueva()
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)  # spec 6l A (F2, D2): ya no hay pantalla del nombre
     for v in ('3500000','180000','950000'):
       await pg.fill('#onbIn',v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)

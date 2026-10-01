@@ -15,7 +15,7 @@ MEASURE=r"""(name)=>{const root=sheetOpen()?document.getElementById('sheet'):doc
    const rs=R.map(r=>r.right),ls=R.map(r=>r.left),dr=Math.max(...rs)-Math.min(...rs),dl=Math.max(...ls)-Math.min(...ls);
    if(Math.min(dr,dl)>1.5)out.columnas.push([k.slice(0,70),L.map(b=>b.textContent.trim().slice(0,14)).slice(0,4),Math.round(dl),Math.round(dr)]);}
  return out;}"""
-SHEETS=["shUntil()","shMonth()","shTotal()","shSettings()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shYearly(S.yearly[0].id)","shYearlyView(S.yearly[0].id)","shHist('d1')","shSyncJoin()","shAlbum()","shPays()","shWay()"]  # v7.52 · Progreso B: el álbum, la lista entera de pagos y «Cuánto del camino llevás» viven en su hoja
+SHEETS=["shUntil()","shMonth()","shTotal()","shSettings()","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shYearly(S.yearly[0].id)","shYearlyView(S.yearly[0].id)","shHist('d1')","shSyncJoin()","shAlbum()","shPays()","shWay()"]  # v7.52 · Progreso B: el álbum, la lista entera de pagos y «Cuánto del camino llevás» viven en su hoja; Ajustes B: «Tu respaldo» y «Más» (unión de los dos carriles)
 async def main():
   R={}
   async with async_playwright() as p:
@@ -42,8 +42,8 @@ async def main():
         await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=1))
-  # a propósito sin columna: los enlaces dentro de una frase (Bola de nieve · Avalancha) y dos controles distintos de Ajustes (idioma y tema)
-  PERMITIDO=('term|card>hint methods-line','on|>seg')
+  # a propósito sin columna: dos controles distintos de Ajustes (idioma y tema). (Los enlaces «Bola de nieve · Avalancha» ya no existen: spec 6l, D3-A.)
+  PERMITIDO=('on|>seg',)
   malos=[]
   for k,v in R.items():
     if k.endswith('errores'):

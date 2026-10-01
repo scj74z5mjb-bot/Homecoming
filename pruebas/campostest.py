@@ -26,8 +26,8 @@ async def main():
         acts=await pg.evaluate("[...document.querySelectorAll('#view [data-action]')].map(e=>e.dataset.action)")
         if 'wiz-finish' in acts: await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500); return
         if 'wiz-choose' in acts:
-          if await pg.evaluate("!!document.querySelector('.wz-opt.sel')"): await pg.click('.wz-opt.sel .wz-opt-t')
-          else: await pg.click('[data-action=wiz-pick]')
+          # Camino C (spec 6l): la fila-puerta cambia la deuda de arriba (no sale si los dos órdenes son el mismo); el botón confirma
+          if await pg.evaluate("!!document.querySelector('[data-action=wiz-pick]')"): await pg.click('[data-action=wiz-pick]'); await pg.wait_for_timeout(250)
           await pg.click('[data-action=wiz-choose]')
         elif 'wiz-next' in acts: await pg.click('#view [data-action=wiz-next]')
         else: raise AssertionError(('wizard sin salida',acts,await pg.evaluate("wiz&&wiz.step")))
@@ -241,7 +241,8 @@ async def main():
         acts=await pg.evaluate("[...document.querySelectorAll('#view [data-action]')].map(e=>e.dataset.action)")
         if 'wiz-finish' in acts: break
         if 'wiz-choose' in acts:
-          await pg.click('[data-action=wiz-pick]'); await pg.click('[data-action=wiz-choose]')
+          if await pg.evaluate("!!document.querySelector('[data-action=wiz-pick]')"): await pg.click('[data-action=wiz-pick]'); await pg.wait_for_timeout(250)
+          await pg.click('[data-action=wiz-choose]')
         else: await pg.click('#view [data-action=wiz-next]')
         await pg.wait_for_timeout(250)
       txt=await pg.evaluate("document.getElementById('view').textContent")

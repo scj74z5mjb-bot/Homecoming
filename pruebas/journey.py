@@ -21,12 +21,12 @@ async def main():
     # --- the exact sequence from the recording: welcome, theme, double tap, language, theme
     R['welcome_theme_x1']=await toggle('welcome',1); R['welcome_theme_x2_fast']=await toggle('welcome-double',2)
     await pg.click('[data-action=onb-lang][data-l=en]'); await pg.wait_for_timeout(150); R['welcome_en_theme']=await toggle('welcome-en',1); await pg.click('[data-action=onb-lang][data-l=es]'); await pg.wait_for_timeout(100); await toggle('welcome-es',1)
-    await pg.click('[data-action=onb-lang][data-l=es]'); await pg.wait_for_timeout(150)
+    R['welcome_back_to_es']=await pg.evaluate("S.lang==='es'&&document.getElementById('langPill').dataset.l==='en'")  # spec 6l A (F2): una sola píldora con el otro idioma
     await pg.reload(); await pg.wait_for_timeout(400); R['reload_after_theme_still_welcome']=(await state())['onb']
     # --- onboarding steps: typed values survive the theme toggle
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbName','Wilmer'); await toggle('onb-name',1)
-    R['typed_name_kept']=await pg.evaluate("document.getElementById('onbName').value")=='Wilmer'
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    R['no_name_screen_q1_first']=await pg.evaluate("!document.getElementById('onbName')&&!!document.getElementById('onbIn')&&onbStep===1")  # spec 6l A (F2, D2): sin pantalla del nombre, Empezar lleva a la pregunta 1
+    await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
     R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535656'
     await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','64646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.fill('#onbIn','4646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
@@ -51,7 +51,7 @@ async def main():
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wBudget','90000'); await toggle('wiz2',1)
     R['wiz_budget_kept']=await pg.evaluate("document.getElementById('wBudget').value")
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wFund','10000'); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
-    await toggle('wiz4',2); await pg.click('.wz-opt.sel .wz-opt-t'); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(250); await toggle('wiz5',1)
+    await toggle('wiz4',2); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(250); await toggle('wiz5',1)
     await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
     # --- reminders file
     R['reminder_button']=await pg.evaluate("tab='today';render();!!document.querySelector('#view .focus-card [data-action=reminders]')||(shMonth(),!!document.querySelector('#sheetBody [data-action=reminders]'))")  # v7.52 · Hoy A: con una deuda el recordatorio es la puerta de la tarjeta del pago; con varias, está en la hoja de la lista
@@ -67,6 +67,7 @@ async def main():
     # --- settings: no debug line, honest reset, reset returns to welcome
     await pg.evaluate("shSettings()"); await pg.wait_for_timeout(250)
     R['settings_debug_gone']=await pg.evaluate("!document.getElementById('sheetBody').textContent.includes('Textos revisados')")
+    await pg.click('#sheetBody [data-action=more]'); await pg.wait_for_timeout(250)  # v7.52 · Ajustes B: «Borrar todo» vive en «Más ›»
     R['reset_label']=await pg.evaluate("document.querySelector('#sheetBody [data-action=reset]').textContent")
     await pg.click('#sheetBody [data-action=reset]'); await pg.wait_for_timeout(200); R['reset_confirm']=await pg.evaluate("document.getElementById('confirm').textContent.trim().slice(0,90)")
     await pg.click('#confirmYes'); await pg.wait_for_timeout(400); R['after_reset_welcome']=(await state())['onb']

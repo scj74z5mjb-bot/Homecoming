@@ -24,7 +24,7 @@ MED=r"""()=>{const sh=document.getElementById('sheet'),open=sheetOpen(),root=ope
  for(const e of root.querySelectorAll('*')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.right>W+0.5||r.left<-0.5)d.fuera.push((e.id||e.className||e.tagName).toString().slice(0,30));}
  if(root.scrollWidth>root.clientWidth+1)d.fuera.push('scroll-horizontal');
  return d;}"""
-SHEETS=["shSettings()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shFund('use')","shYearly(S.yearly[0].id)","shYearly('')","shYearlyView(S.yearly[0].id)","shHist('d1')","shUntil()","shTotal()","shSyncJoin()"]
+SHEETS=["shSettings()","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shFund('use')","shYearly(S.yearly[0].id)","shYearly('')","shYearlyView(S.yearly[0].id)","shHist('d1')","shUntil()","shTotal()","shSyncJoin()"]
 async def main():
   R={}
   async with async_playwright() as p:

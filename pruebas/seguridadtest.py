@@ -109,7 +109,7 @@ try:
         R['5_clave_joined'] = B.evaluate("!!SY&&!!SY.r&&SY.r.length")
         R['5_clave_syErr'] = B.evaluate("(($('syErr')||{}).textContent)||''") if B.evaluate("sheetOpen()") else '(no sheet)'
         if R['5_clave_joined']:
-            step(B, 'Ajustes', "shSettings()", 300)
+            step(B, 'Ajustes', "shSettings();shSync()", 300)
             step(B, 'Ver mi clave', "document.querySelector('[data-action=sync-show]').click()", 500)
         R['5_clave_hits'] = hits(B)
         ca.close(); cb.close()
