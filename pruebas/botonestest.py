@@ -42,8 +42,8 @@ async def main():
         await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=1))
-  # a propósito sin columna: los enlaces dentro de una frase (Bola de nieve · Avalancha) y dos controles distintos de Ajustes (idioma y tema)
-  PERMITIDO=('term|card>hint methods-line','on|>seg')
+  # a propósito sin columna: dos controles distintos de Ajustes (idioma y tema). (Los enlaces «Bola de nieve · Avalancha» ya no existen: spec 6l, D3-A.)
+  PERMITIDO=('on|>seg',)
   malos=[]
   for k,v in R.items():
     if k.endswith('errores'):

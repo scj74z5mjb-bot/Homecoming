@@ -135,7 +135,11 @@ async def main():
     await pg.click(f'[data-action=wiz-pick][data-m={other}]'); await pg.wait_for_timeout(350)
     await pg.click('.wz-sug [data-action=method-info]'); await pg.wait_for_timeout(400)
     sh=await pg.inner_text('#sheetBody')
-    R['method_sheet']=await pg.evaluate("sheetOpen()") and ('Avalancha' if other=='avalanche' else 'Bola De Nieve') in sh.title() and 'A favor' in sh and 'Cómo sugiero' in sh  # v7.35 · sugerir, no ordenar (6e9 E)
+    # D3-A (spec 6l): una sola hoja «¿Cuál me conviene?», sin apodos, con el ejemplo de números redondos y la regla en plata; sugiere, no ordena (6e9 E)
+    # la explicación (sin el título ni «Entendido») tiene 70 palabras como máximo; «%» no es palabra y el nombre de la deuda cuenta como una
+    body=await pg.evaluate("[...document.querySelectorAll('#sheetBody .body')].map(p=>p.textContent).join(' ')"); nm=await pg.evaluate("(wizTarget(wiz.pick)||{name:''}).name")
+    nwords=len([w for w in body.split() if w.strip('%.;,():')])-max(0,len(nm.split())-1); R['method_sheet_words']=nwords
+    R['method_sheet']=await pg.evaluate("sheetOpen()") and '¿Cuál me conviene?' in sh and '₡360' in sh and 'Te sugiero la más cara' in sh and not any(w in sh for w in ('Bola de nieve','Avalancha','camino','Orden de ataque')) and nwords<=70 and await pg.evaluate("new Set([...document.querySelectorAll('#sheetBody h3,#sheetBody .body')].map(e=>getComputedStyle(e).fontSize)).size")<=2
     R['method_sheet_keeps_pick']=await pg.evaluate("wiz.pick")==other
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
@@ -276,7 +280,7 @@ async def main():
     await pg.evaluate("wiz=null;render()")
     # la hoja del camino nombra la misma primera deuda que Tu plan
     await pg.evaluate("""S=sample();S.onboarded=true;S.toured=true;S.method='snowball';S.budget=100000;S.debts=[{id:'a',name:'Tarjeta A',type:'card',balance:500000,apr:24,min:20000,due:25,ins:0},{id:'b',name:'Préstamo B',type:'loan',balance:495000,apr:24,min:20000,due:5,ins:0}];
-      S.payments=[{id:'p1',debt:'b',date:'2026-09-05',total:20000,interest:10200,ins:0}];save();tab='debts';render();shMethod('snowball')"""); await pg.wait_for_timeout(400)
+      S.payments=[{id:'p1',debt:'b',date:'2026-09-05',total:20000,interest:10200,ins:0}];save();tab='debts';render();shWhy()"""); await pg.wait_for_timeout(400)
     tg=await pg.evaluate("targetDebt().name"); sh=await pg.inner_text('#sheetBody')
     R['method_sheet_matches_plan']=f'empieza por {tg}' in sh
     R['errors_safety']=errs; await ctx.close()
