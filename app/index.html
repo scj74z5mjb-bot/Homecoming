@@ -45,7 +45,7 @@ button.brand{background:none;border:0;padding:0;margin:0;color:inherit;cursor:po
 .icons{display:flex;gap:8px}
 .icon{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--text)}
 /* spec 6l A (F2) · el idioma a un toque: una píldora arriba con el nombre del otro idioma, en la bienvenida y las tres preguntas; después vive en Ajustes */
-.langpill{display:none;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--cta);font:650 1rem/1 var(--ui);cursor:pointer;white-space:nowrap}
+.langpill{display:none;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--cta);font:650 var(--t-lectura)/1 var(--ui);cursor:pointer;white-space:nowrap} /* unión · letra B: lo que se toca va a 17 px, también a 320 */
 main{flex:1;padding:22px 20px 112px}
 h1{font:700 2.15rem/1.16 var(--serif);letter-spacing:-.035em;margin:0 0 4px}
 .lead{color:var(--muted);font-size:.9375rem;margin:0 0 20px}
@@ -150,7 +150,7 @@ body.touring{overflow-anchor:none}
 .tour{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
 /* spec 6l A (F2) · la capa del recorrido bloquea los toques fuera de lo iluminado; «Saltar» y «Siguiente» lado a lado también a 320 */
 /* spec 6l A (F2) · «Más abajo»: sale cuando la pantalla sigue y hay botones fuera de la vista; se va al bajar y nunca se pone encima de un botón */
-.more-cue{position:fixed;left:0;right:0;margin:0 auto;width:max-content;z-index:15;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);font:650 1rem/1 var(--ui);box-shadow:0 6px 18px rgba(12,15,24,.16);white-space:nowrap;animation:softIn .3s ease-out}.more-cue[hidden]{display:none}
+.more-cue{position:fixed;left:0;right:0;margin:0 auto;width:max-content;z-index:15;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);font:650 var(--t-lectura)/1 var(--ui);box-shadow:0 6px 18px rgba(12,15,24,.16);white-space:nowrap;animation:softIn .3s ease-out}.more-cue[hidden]{display:none}
 .tour-block{position:fixed;z-index:28;background:transparent;-webkit-tap-highlight-color:transparent}.tour .btnrow .btn{min-width:0}
 @keyframes tourNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.tour.nudge{animation:tourNudge .32s ease}
 .chev-in{color:var(--muted);font-weight:400}
@@ -206,7 +206,7 @@ body.onb-mode .tabs{display:none}
 body.onb-mode .icons [data-action=settings]{visibility:hidden}
 body.onb-first .icons [data-action=settings]{display:none}
 body.onb-first .langpill{display:inline-flex}
-@media(max-width:359px){body.onb-first .brand{font-size:1.3rem;gap:8px}body.onb-first .icons{gap:6px}body.onb-first .langpill{padding:0 10px;font-size:.9375rem}} /* a 320 el nombre, el tema y la píldora caben sin tocarse */
+@media(max-width:359px){body.onb-first .brand{font-size:1.3rem;gap:8px}body.onb-first .icons{gap:6px}body.onb-first .langpill{padding:0 8px}} /* a 320 el nombre, el tema y la píldora caben sin tocarse */
 .onb{padding:4px 0 32px}
 .onb-art{max-width:340px;margin:0 auto 14px}
 .onb-art img,.onb-art svg{width:100%;height:auto;display:block}
