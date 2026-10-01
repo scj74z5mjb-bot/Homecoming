@@ -120,6 +120,15 @@ async def main():
     await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(300)
     R['wizard_closes_tour']=await pg.evaluate("document.getElementById('tour').hidden")
     R['errors_demo']=errs; await ctx.close()
+    # spec 6l A (F3): «Día de pago» se queda donde habla de la persona: el recorrido en «Hasta que te paguen» (con y sin lo básico) y el campo de Ajustes dicen «tu día de pago»
+    ctx,pg,errs=await nueva()
+    await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(500)
+    R['tour_until_says_payday']=await pg.evaluate("""(()=>{const f=()=>{for(let i=0;i<8&&tourI>=0;i++){if(tourL[tourI].t==='ct_today3_t')return $('tourB').textContent;tourStep(1);}return ''};
+      const a=f();endTour();S.essentials=0;save();startTour('today');const b=f();endTour();
+      return a.includes('cálculo')&&a.includes('hasta tu día de pago')&&b.includes('Anotá lo básico')&&b.includes('hasta tu día de pago')&&I18N.en.ct_today3_b.includes('until your payday')&&I18N.en.ct_today3n_b.includes('until your payday')})()""")
+    await pg.evaluate("tab='today';render()"); await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
+    R['settings_says_your_payday']=await pg.evaluate("document.querySelector('label[for=sPay]').textContent")=='Tu día de pago'
+    R['errors_payday']=errs; await ctx.close()
     # chanchito de noche: se ven los ojos y el hocico (tinta dentro del cuerpo)
     ctx,pg,errs=await nueva()
     uri=await pg.evaluate("WEBP.piggy.night"); await ctx.close()
