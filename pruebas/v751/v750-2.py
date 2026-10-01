@@ -38,7 +38,10 @@ async def main(R):
       pg.on('response',lambda r:http.append(f"{r.request.method} {r.url.replace(API+'/api/sync','')[:3]}… {r.status}") if r.status>=400 else None)
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg
     async def w(pg,ms=300): await pg.wait_for_timeout(ms)
-    async def ajustes(pg): await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
+    async def ajustes(pg,puerta=None):
+      await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
+      # unión con el prototipo (spec 6l F5, Ajustes B): el respaldo está detrás de «Tu respaldo ›» y los archivos, de «Más ›»
+      if puerta: await pg.click(f'#sheet [data-action={puerta}]'); await w(pg)
     async def bienvenida(pg):
       await pg.evaluate("onbData.debt=900000;onbData.pay=50000;onbData.sal=700000;onbStep=5;render()")
       await pg.click('[data-action=onb-finish]'); await w(pg,150); await pg.click('#tourSkip'); await w(pg)
@@ -59,7 +62,7 @@ async def main(R):
 
     # 1 · su respaldo (Ajustes → Descargar respaldo) se restaura en otro teléfono
     if quiero('restaurar'):
-      await ajustes(A)
+      await ajustes(A,'more')
       async with A.expect_download() as dl: await A.click('[data-action=backup]')
       f=tempfile.NamedTemporaryFile('w',suffix='.json',delete=False); f.close(); await (await dl.value).save_as(f.name)
       R['1_archivo_salario']=json.load(open(f.name))['salary']
@@ -76,10 +79,10 @@ async def main(R):
 
     if quiero('conectar'):
       # 2 · A activa el respaldo y da un código; C entra por la bienvenida con «Ya uso Homecoming en otro teléfono»
-      await ajustes(A); await A.click('[data-action=sync-on]'); await w(A); key=await A.inner_text('#syncKey')
+      await ajustes(A,'sync-sheet'); await A.click('[data-action=sync-on]'); await w(A); key=await A.inner_text('#syncKey')
       await A.click('[data-action=sync-saved]'); await w(A); await A.fill('#syConf',key[-4:]); await A.click('[data-action=sync-confirm]'); await w(A,1500)
       R['2_A_activado']=await A.evaluate("!!SY"); assert R['2_A_activado']
-      await ajustes(A); await A.click('[data-action=sync-pair]'); await w(A,2500); code=await A.inner_text('#syncCode')
+      await ajustes(A,'sync-sheet'); await A.click('[data-action=sync-pair]'); await w(A,2500); code=await A.inner_text('#syncCode')
       cc,C=await tel()
       await C.click('.linkbtn[data-action=sync-join]'); await w(C); await C.fill('#syIn',code); await C.click('[data-action=sync-join-go]'); await w(C,3500)
       r={'conectado':await C.evaluate("!onb()&&!!SY"),'error':await C.evaluate("($('syErr')||{}).textContent||''"),'salario':await C.evaluate("S.salary"),
@@ -93,7 +96,7 @@ async def main(R):
       await C.evaluate("S.yearly.push({id:'yc',name:'Útiles',amount:60000,month:2});save(true)")
       for pg in (A,C,A): await pg.evaluate("syncNow()"); await w(pg,1500)
       sa,sc=json.loads(await A.evaluate(shared)),json.loads(await C.evaluate(shared))
-      await ajustes(A); estA=await A.inner_text('#syncSt'); await ajustes(C); estC=await C.inner_text('#syncSt')
+      await ajustes(A,'sync-sheet'); estA=await A.inner_text('#syncSt'); await ajustes(C,'sync-sheet'); estC=await C.inner_text('#syncSt')
       r={'iguales':sa==sc,'pago_llega':len(sc['payments'])==len(sa['payments']) and sa['payments'][-1]['total']==50000,
          'gasto_llega':any(y['id']=='yc' for y in sa['yearly']),'salario':[sa['salary'],sc['salary']],'estado':[estA,estC]}
       R['3_ya_conectados']=r

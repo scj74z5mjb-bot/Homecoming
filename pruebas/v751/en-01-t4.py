@@ -3,6 +3,8 @@ APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.
 CHROME=_os.environ.get('CHROME') or None
 # v7.51 · EN-01-T4 (docs/investigacion/2026-09-30/ingles/01-bienvenida.md): tocar el tema borraba el aviso
 # de la bienvenida (#onbErr), el de Armá tu plan (#wErr) y el del respaldo (#syErr). Falla con v7.50. SOLO=t4a corre uno.
+# Unión con el prototipo (spec 6l F2): la bienvenida va 0 bienvenida, 1–3 preguntas (deuda, pago, lo que te llega), 4 tus horas;
+# el nombre ya no se pregunta aquí. Los pasos que la prueba pone a mano son los mismos lugares con el número nuevo.
 import asyncio,json
 from playwright.async_api import async_playwright
 SOLO=_os.environ.get('SOLO')
@@ -17,7 +19,7 @@ async def main():
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def bienvenida(pg):
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=4;render()")
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     async def tema(pg):
       antes=await pg.evaluate("isDark()")
@@ -29,14 +31,14 @@ async def main():
     # t4a · bienvenida: aviso de pago mayor que el salario, en los dos idiomas
     for loc in (('es-CR','en-US') if quiero('t4a') else ()):
       ctx,pg,errs=await nueva(locale=loc)
-      await pg.evaluate("onbData.debt=100000;onbData.pay=500000;onbStep=4;render()"); await pg.wait_for_timeout(250)
+      await pg.evaluate("onbData.debt=100000;onbData.pay=500000;onbStep=3;render()"); await pg.wait_for_timeout(250)
       await pg.fill('#onbIn','300000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200)
       aviso=await pg.evaluate("[document.getElementById('onbErr').textContent,onbStep,onbWarned]")
-      assert aviso[0]==await pg.evaluate("t('ob_warn_pay')") and aviso[1]==4 and aviso[2],aviso
+      assert aviso[0]==await pg.evaluate("t('ob_warn_pay')") and aviso[1]==3 and aviso[2],aviso
       await tema(pg)
       despues=await pg.evaluate("[document.getElementById('onbErr').textContent,onbStep,document.getElementById('onbIn').value]")
       R['t4a_'+loc]={'aviso':aviso[0][:40],'despues_tema':despues[0][:40],'paso':despues[1],'campo':despues[2]}
-      assert despues[0]==aviso[0] and despues[1]==4 and despues[2]=='300000',R['t4a_'+loc]
+      assert despues[0]==aviso[0] and despues[1]==3 and despues[2]=='300000',R['t4a_'+loc]
       # el aviso sigue borrándose al escribir
       await pg.type('#onbIn','0'); await pg.wait_for_timeout(100)
       R['t4a_'+loc]['al_escribir']=await pg.evaluate("document.getElementById('onbErr').textContent")
@@ -46,12 +48,12 @@ async def main():
     # t4b · bienvenida: el error de monto vacío también se queda
     if quiero('t4b'):
       ctx,pg,errs=await nueva()
-      await pg.evaluate("onbStep=2;render()"); await pg.wait_for_timeout(250)
+      await pg.evaluate("onbStep=1;render()"); await pg.wait_for_timeout(250)
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(150)
       e1=await pg.evaluate("document.getElementById('onbErr').textContent"); assert e1==await pg.evaluate("t('ob_err')"),e1
       await tema(pg)
       R['t4b']=await pg.evaluate("[document.getElementById('onbErr').textContent,onbStep]")
-      assert R['t4b'][0]==e1 and R['t4b'][1]==2,R['t4b']
+      assert R['t4b'][0]==e1 and R['t4b'][1]==1,R['t4b']
       allerr+=errs; await ctx.close()
 
     # t4c · Armá tu plan: el error del paso de deudas se queda, y el campo escrito también

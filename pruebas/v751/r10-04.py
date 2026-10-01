@@ -4,14 +4,18 @@ CHROME=_os.environ.get('CHROME') or None
 # v7.51 · R10-04 · hojas, confirmación y recorrido con nombre para el lector de pantalla
 # (docs/investigacion/2026-09-30/revision-codigo/R10.md). Falla con v7.50: los diálogos salen sin nombre
 # en el árbol de accesibilidad de Chromium. Mira el árbol con CDP (Accessibility.getFullAXTree).
+# Unión con el prototipo (spec 6l): las dos hojas de método (shMethod) son ahora una sola, «¿Cuál me conviene?» (shWhy, D3-A),
+# y el prototipo trae hojas nuevas que también tienen que llamarse como su título: la lista del mes (shMonth), «Cuánto del
+# camino llevás» (shWay), los pagos (shPays), el álbum (shAlbum), «Tu respaldo» (shSync) y «Más» (shMore).
 import asyncio,json
 from playwright.async_api import async_playwright
 
 HOJAS=[('shUntil','shUntil()'),('shTotal','shTotal()'),('shFundLog','shFundLog()'),('shExtra','shExtra()'),
- ('shMethod','shMethod("avalanche")'),('shBudget','shBudget()'),('shWhatIf','shWhatIf()'),('shSettings','shSettings()'),
+ ('shWhy','shWhy()'),('shBudget','shBudget()'),('shWhatIf','shWhatIf()'),('shSettings','shSettings()'),
  ('shStk','shStk(achievements()[0].id)'),('shHist','shHist(S.debts[0].id)'),('shPay','shPay(S.debts[0].id)'),
  ('shDebt','shDebt(S.debts[0].id)'),('shDebtNew','shDebt()'),('shYearlyView','shYearlyView(S.yearly[0].id)'),('shYearly','shYearly()'),
- ('shEss','shEss()'),('shFund','shFund("add")'),('shSyncConf','shSyncConf()'),('shSyncJoin','shSyncJoin()')]
+ ('shEss','shEss()'),('shFund','shFund("add")'),('shSyncConf','shSyncConf()'),('shSyncJoin','shSyncJoin()'),
+ ('shMonth','shMonth()'),('shWay','shWay()'),('shPays','shPays()'),('shAlbum','shAlbum()'),('shSync','shSync()'),('shMore','shMore()')]
 
 async def main():
   R={}

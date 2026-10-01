@@ -10,6 +10,11 @@ CHROME=_os.environ.get('CHROME') or None
 #  · el tarrito de Progreso rueda después de cada pago (spec 6h, línea 613), aunque hayás vuelto a Hoy antes de abrirlo,
 #    y rueda una vez por pago, no en cada visita.
 # Falla con v7.50. Usa assert y reloj fijo.
+# Unión con el prototipo (spec 6l F4, Hoy A): la tarjeta grande del pago ya no se esconde después de «Ya pagué» (es el único
+# lugar de Hoy con el pago que sigue) y «¿Te cayó plata extra?» es una fila-puerta aparte, siempre a la vista. Lo que este
+# arreglo cuida sigue igual: el consejo sale después del pago y se queda en Hoy, se va al volver de otra pestaña, y Progreso
+# rueda una vez por pago. La lista del mes vive en su hoja: «pendientes» se cuenta ahí y «Ya pagué» se toca en la tarjeta
+# grande, que paga lo mismo que la primera fila pendiente de la lista.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -29,14 +34,14 @@ async def main():
         extra:document.querySelectorAll('#view [data-action=extra]').length,
         focus:document.querySelectorAll('#view .focus-card').length,
         focusPay:document.querySelectorAll('#view .focus-card [data-action=pay]').length,
-        pendientes:document.querySelectorAll('#payList [data-action=pay]').length,
+        pendientes:(()=>{if(document.querySelector('#payList'))return document.querySelectorAll('#payList [data-action=pay]').length;if(sheetOpen())return -1;shMonth();const n=document.querySelectorAll('#sheet #payList [data-action=pay]').length;closeSheet(true);return n;})(),
         tip:!!document.getElementById('tipCard'),
         reels:document.querySelectorAll('#view .reel').length})""")
     async def ir(pg,tb,espera=120):
       # toque real en la barra de pestañas; se mide antes de que los carretes terminen (1,9 s)
       await pg.click('#nav [data-tab=%s]'%tb); await pg.wait_for_timeout(espera); return await mira(pg)
     async def pagar(pg):
-      await pg.click('#payList [data-action=pay]'); await pg.wait_for_timeout(300)
+      await pg.click('#view .focus-card [data-action=pay]'); await pg.wait_for_timeout(300)
       await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700); return await mira(pg)
     calma=lambda pg: pg.wait_for_timeout(2100)  # deja aterrizar los carretes
     allerr=[]
@@ -48,12 +53,12 @@ async def main():
       assert antes['tab']=='today' and antes['extra']==1 and antes['focusPay']==1 and antes['pendientes']>=2 and not antes['tip'],antes
       # 1 · «Ya pagué» en la primera fila del mes: tarjeta fuera, consejo, Hoy rueda
       r['recien']=x=await pagar(pg)
-      assert x['tip'] and x['focus']==0 and x['extra']==0 and x['reels']>0 and x['pendientes']>=1,x
+      assert x['tip'] and x['focus']==1 and x['focusPay']==1 and x['extra']==1 and x['reels']>0 and x['pendientes']>=1,x
       # 2 · tocar el tema y un render(true) (como el del respaldo) no cambian de pestaña: el consejo se queda
       await pg.click('[data-action=theme]'); await pg.wait_for_timeout(300); r['tema']=x=await mira(pg)
-      assert x['tip'] and x['focus']==0,x
+      assert x['tip'] and x['focus']==1,x
       await pg.evaluate("render(true)"); await pg.wait_for_timeout(200); r['render_true']=x=await mira(pg)
-      assert x['tip'] and x['focus']==0,x
+      assert x['tip'] and x['focus']==1,x
       await calma(pg)
       # 3 · el tarrito de Progreso rueda después del pago (spec 6h)
       r['progreso']=x=await ir(pg,'progress'); assert x['reels']>0,x
@@ -64,7 +69,7 @@ async def main():
       r['extra_en_app']=await pg.evaluate("document.querySelectorAll('[data-action=extra]').length"); assert r['extra_en_app']==1,r
       await calma(pg)
       # 5 · segundo pago: el consejo sale otra vez, una vez
-      r['pago2']=x=await pagar(pg); assert x['tip'] and x['focus']==0 and x['reels']>0,x
+      r['pago2']=x=await pagar(pg); assert x['tip'] and x['focus']==1 and x['reels']>0,x
       await calma(pg); await ir(pg,'debts'); await calma(pg)
       r['vuelta2']=x=await ir(pg,'today'); assert not x['tip'] and x['extra']==1 and x['focus']==1,x
       await calma(pg)

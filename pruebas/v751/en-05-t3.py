@@ -4,6 +4,8 @@ CHROME=_os.environ.get('CHROME') or None
 # v7.51 · EN-05-T3 (docs/investigacion/2026-09-30/ingles/05-progreso.md): en los stickers de código la etiqueta de arriba
 # quedaba cortada por la forma (ONE DOWN, EXTRA CASH, EARLY BIRD…) y a debt1 se le cortaban las puntas contra el borde del SVG.
 # Falla con v7.50 y pasa con el arreglo. Mide en los dos idiomas, todos los stickers que no son de Astra.
+# Unión con el prototipo (spec 6l F4, Progreso B): Progreso muestra tres stickers y el álbum entero vive en su hoja
+# («Tu álbum ›»); las 26 cajitas y la de debt1 se miran ahí.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -38,8 +40,9 @@ async def main():
     R['cortados']=malos
     # el álbum de verdad: todo ganado, se dibuja sin errores y la cajita de debt1 abre su hoja de cerca
     await pg.evaluate("S.lang='en';S.earned=ACH.map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(500)
-    R['cajitas_con_sticker']=await pg.evaluate("document.querySelectorAll('.ach-slot.on').length")
-    await pg.click('.ach-slot[data-id=debt1]'); await pg.wait_for_timeout(500)
+    await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(500)
+    R['cajitas_con_sticker']=await pg.evaluate("document.querySelectorAll('#sheet .ach-slot.on').length")
+    await pg.click('#sheet .ach-slot[data-id=debt1]'); await pg.wait_for_timeout(500)
     R['zoom_debt1']=await pg.evaluate("[!!document.querySelector('.stk-zoom.code svg'),document.querySelector('.stk-zoom text')&&document.querySelector('.stk-zoom text').textContent]")
     R['errores_consola']=errs
     print(json.dumps(R,ensure_ascii=False,indent=1))

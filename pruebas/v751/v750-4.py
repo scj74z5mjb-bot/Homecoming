@@ -7,6 +7,8 @@ CHROME=_os.environ.get('CHROME') or None
 # a9 (v7.50) solo lo había arreglado en wizFill y el aguinaldo. Esta prueba falla con v7.50 y pasa con v7.51.
 # Control: los números de siempre se ven igual que antes en todos los campos. Usa assert, reloj fijo e imprime JSON.
 # SOLO=basico corre un caso.
+# Unión con el prototipo (spec 6l F2): la bienvenida ya no tiene el paso del nombre («Omitir»); la primera pregunta (la deuda)
+# es el paso 1 y la del pago el 2.
 import asyncio,json
 from playwright.async_api import async_playwright
 SOLO=_os.environ.get('SOLO')
@@ -133,7 +135,6 @@ async def main():
         for W in ANCHOS:
           ctx,pg,errs=await nueva(W=W)
           await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-          await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
           await poner(pg,'#onbIn',N21,modo); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
           a=await pg.evaluate("onbData.debt")
           await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
@@ -141,7 +142,7 @@ async def main():
           await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
           r={'guardado':a,'campo_al_volver':campo,'tras_siguiente_sin_tocar':await pg.evaluate("onbData.debt"),'paso':await pg.evaluate("onbStep"),'errores':errs}
           res[f'{modo}_{W}']=r
-          assert a==1e21 and sin_e(campo) and r['tras_siguiente_sin_tocar']==1e21 and r['paso']==3,r
+          assert a==1e21 and sin_e(campo) and r['tras_siguiente_sin_tocar']==1e21 and r['paso']==2,r
           allerr+=errs; await ctx.close()
       R['bienvenida']=res
 
@@ -252,7 +253,7 @@ async def main():
       await pg.evaluate("closeSheet(true);wiz=null;render()"); await pg.wait_for_timeout(200)
       # bienvenida: el monto que ya habías puesto, al volver con Atrás
       ctx2,pg2,e2=await nueva()
-      await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300); await pg2.click('[data-action=onb-skip]'); await pg2.wait_for_timeout(300)
+      await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300)
       await pg2.fill('#onbIn','3.500.000'); await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300)
       await pg2.click('[data-action=onb-back]'); await pg2.wait_for_timeout(300)
       vistos['onbIn']=await pg2.evaluate("$('onbIn').value"); espera['onbIn']='3500000'

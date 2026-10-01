@@ -51,13 +51,16 @@ async def main(R):
         if await pg.evaluate(js): return True
         await asyncio.sleep(.1)
       return False
-    async def ajustes(pg): await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
+    async def ajustes(pg,puerta=None):
+      await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
+      # unión con el prototipo (spec 6l F5, Ajustes B): el respaldo está detrás de la fila-puerta «Tu respaldo ›»
+      if puerta: await pg.click(f'#sheet [data-action={puerta}]'); await w(pg)
     async def plan(pg,js):   # un teléfono con el plan de ejemplo ya armado (sin bienvenida ni recorrido) y lo que diga js
       await pg.evaluate(f"S=sample();S.onboarded=true;{LISTO};{js};save(true);render()"); await w(pg)
     async def ronda(pg):     # una vuelta de respaldo completa; devuelve syncMsg ('' bien, 'err' no se pudo)
       return await pg.evaluate("(async()=>{clearTimeout(syncT);while(syncBusy)await new Promise(r=>setTimeout(r,20));await syncNow();while(syncBusy)await new Promise(r=>setTimeout(r,20));return syncMsg;})()")
     async def activar(pg):   # Ajustes → Activar el respaldo → clave de rescate → confirmar los últimos 4
-      await ajustes(pg); await pg.click('[data-action=sync-on]'); await w(pg); key=await pg.inner_text('#syncKey')
+      await ajustes(pg,'sync-sheet'); await pg.click('[data-action=sync-on]'); await w(pg); key=await pg.inner_text('#syncKey')
       await pg.click('[data-action=sync-saved]'); await w(pg); await pg.fill('#syConf',key[-4:]); await pg.click('[data-action=sync-confirm]')
       assert await hasta(pg,"!!SY&&SY.ver!=null&&!syncBusy"),'no se activó el respaldo'
       await pg.evaluate("closeSheet(true)"); return key
@@ -145,7 +148,7 @@ async def main(R):
       await C.evaluate("S.yearly.push({id:'yc',name:'Útiles',amount:60000,month:2});save(true)")
       for pg in (A,C,A,C): m.append(await ronda(pg))
       sa,sc=await sh(A),await sh(C)
-      await ajustes(A); estA=await A.inner_text('#syncSt'); await ajustes(C); estC=await C.inner_text('#syncSt')
+      await ajustes(A,'sync-sheet'); estA=await A.inner_text('#syncSt'); await ajustes(C,'sync-sheet'); estC=await C.inner_text('#syncSt')
       r.update({'vueltas':m,'iguales':sa==sc,'pv2_borrado_en_los_dos':not any(p['id']=='pv2' for p in sa['payments']+sc['payments']),
         'pv1_limpio_en_los_dos':[pagos(sa).get('pv1'),pagos(sc).get('pv1')],'pago_de_A_llega':any(p['debt']=='d1' and p['total']==50000 for p in sc['payments']),
         'gasto_de_C_llega':any(y['id']=='yc' for y in sa['yearly']),'null_en_alguno':'null' in json.dumps(sa['payments']+sc['payments']),'estado':[estA,estC]})

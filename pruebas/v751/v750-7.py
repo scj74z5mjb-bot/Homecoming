@@ -53,7 +53,10 @@ async def main(R):
       pg.on('response',lambda r:http.append(f"{r.request.method} {r.url.replace(API+'/api/sync','')[:3]}… {r.status}") if r.status>=400 else None)   # el GET /v/ 404 al activar es esperado: pregunta si la bóveda existe
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg
     async def w(pg,ms=300): await pg.wait_for_timeout(ms)
-    async def ajustes(pg): await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
+    async def ajustes(pg,puerta=None):
+      await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
+      # unión con el prototipo (spec 6l F5, Ajustes B): el respaldo está detrás de la fila-puerta «Tu respaldo ›»
+      if puerta: await pg.click(f'#sheet [data-action={puerta}]'); await w(pg)
     async def raros(pg):
       out=[]
       for tb in ('today','debts','savings','progress'):
@@ -69,11 +72,11 @@ async def main(R):
       _os.unlink(f.name)
       return {'pregunta':pregunta,'aviso':await pg.inner_text('#toast')}
     async def activar(pg):   # Ajustes → Activar el respaldo → confirmar la clave → «Conectar otro teléfono» → código
-      await ajustes(pg); await pg.click('[data-action=sync-on]'); await w(pg); key=await pg.inner_text('#syncKey')
+      await ajustes(pg,'sync-sheet'); await pg.click('[data-action=sync-on]'); await w(pg); key=await pg.inner_text('#syncKey')
       await pg.click('[data-action=sync-saved]'); await w(pg); await pg.fill('#syConf',key[-4:]); await pg.click('[data-action=sync-confirm]'); await w(pg,1500)
       assert await pg.evaluate("!!SY"),'no se activó el respaldo'
     async def codigo(pg):
-      await ajustes(pg); await pg.click('[data-action=sync-pair]'); await w(pg,2500); return await pg.inner_text('#syncCode')
+      await ajustes(pg,'sync-sheet'); await pg.click('[data-action=sync-pair]'); await w(pg,2500); return await pg.inner_text('#syncCode')
     async def unirse(pg,code):   # bienvenida → «Ya uso Homecoming en otro teléfono» → código
       await pg.click('.linkbtn[data-action=sync-join]'); await w(pg); await pg.fill('#syIn',code); await pg.click('[data-action=sync-join-go]'); await w(pg,3500)
       return {'conectado':await pg.evaluate("!onb()&&!!SY"),'error':await pg.evaluate("($('syErr')||{}).textContent||''")}
@@ -153,7 +156,8 @@ async def main(R):
         if 'wiz-finish' in acts: await A.click('[data-action=wiz-finish]'); await w(A,500); break
         if 'wiz-choose' in acts:
           if await A.evaluate("!!document.querySelector('.wz-opt.sel')"): await A.click('.wz-opt.sel .wz-opt-t')
-          else: await A.click('[data-action=wiz-pick]')
+          elif await A.evaluate("!!document.querySelector('.wz-opt')"): await A.click('[data-action=wiz-pick]')
+          # unión con el prototipo (Camino C, spec 6l F4): una deuda ya viene elegida; «Dale, por esa» la confirma
           await A.click('[data-action=wiz-choose]')
         elif 'wiz-next' in acts: await A.click('#view [data-action=wiz-next]')
         else: raise AssertionError(('Armá tu plan sin salida',acts))

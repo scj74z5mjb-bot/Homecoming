@@ -5,6 +5,9 @@ CHROME=_os.environ.get('CHROME') or None
 # La pestaña activa lleva aria-current="page"; cada botón de .seg y cada .chip lleva aria-pressed="true|false",
 # y sigue diciendo la verdad después de tocar (también en los .seg que cambian sin volver a dibujar).
 # Falla con v7.50. SOLO=c1 corre uno.
+# Unión con el prototipo (spec 6l): la moneda está en la hoja «Más ›» de Ajustes B (F5); la hoja de la deuda y el paso 1 de
+# Armá tu plan tienen tres tipos (compra a cuotas); y en la bienvenida el idioma es una sola píldora que dice el otro idioma
+# (F2): ahí el lector sabe cuál quedó por el idioma de la página, y la píldora no dice que está apretada.
 import asyncio,json
 from playwright.async_api import async_playwright
 SOLO=_os.environ.get('SOLO')
@@ -50,12 +53,16 @@ async def main():
     if quiero('c2'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       await pg.evaluate("shSettings()"); await pg.wait_for_timeout(350)
-      R['c2']={'lang':await seg(pg,'[data-action=lang]'),'theme':await seg(pg,'[data-action=theme-set]'),'cur':await seg(pg,'[data-action=currency]')}
+      R['c2']={'lang':await seg(pg,'[data-action=lang]'),'theme':await seg(pg,'[data-action=theme-set]')}
+      await pg.click('#sheet [data-action=more]'); await pg.wait_for_timeout(350)
+      R['c2']['cur']=await seg(pg,'[data-action=currency]')
       bien(R['c2']['lang'],2); bien(R['c2']['theme'],3); bien(R['c2']['cur'],5)
       assert R['c2']['lang'][0]==[True,'true'] and R['c2']['cur'][0]==[True,'true'],R['c2']
-      await pg.click('[data-action=theme-set][data-t=dark]'); await pg.wait_for_timeout(350)
       await pg.click('[data-action=currency][data-c="$"]'); await pg.wait_for_timeout(350)
-      R['c2']['theme_dark']=await seg(pg,'[data-action=theme-set]'); R['c2']['cur_usd']=await seg(pg,'[data-action=currency]')
+      R['c2']['cur_usd']=await seg(pg,'[data-action=currency]')
+      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350)
+      await pg.click('[data-action=theme-set][data-t=dark]'); await pg.wait_for_timeout(350)
+      R['c2']['theme_dark']=await seg(pg,'[data-action=theme-set]')
       bien(R['c2']['theme_dark'],3); bien(R['c2']['cur_usd'],5)
       assert R['c2']['theme_dark'][2]==[True,'true'] and R['c2']['cur_usd'][1]==[True,'true'],R['c2']
       await pg.click('[data-action=lang][data-l=en]'); await pg.wait_for_timeout(350)
@@ -81,10 +88,10 @@ async def main():
     if quiero('c4'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       await pg.evaluate("shDebt(S.debts[0].id)"); await pg.wait_for_timeout(350)
-      R['c4']={'dType':await seg(pg,'#dType button')}; bien(R['c4']['dType'],2)
+      R['c4']={'dType':await seg(pg,'#dType button')}; bien(R['c4']['dType'],3)
       otro='loan' if R['c4']['dType'][0][0] else 'card'
       await pg.click(f'#dType [data-v={otro}]'); await pg.wait_for_timeout(200)
-      R['c4']['dType2']=await seg(pg,'#dType button'); bien(R['c4']['dType2'],2); assert R['c4']['dType2'][1 if otro=='loan' else 0]==[True,'true'],R['c4']
+      R['c4']['dType2']=await seg(pg,'#dType button'); bien(R['c4']['dType2'],3); assert R['c4']['dType2'][1 if otro=='loan' else 0]==[True,'true'],R['c4']
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(400)
       await pg.evaluate("shYearly('')"); await pg.wait_for_timeout(350)
       R['c4']['yRep']=await seg(pg,'#yRep button'); bien(R['c4']['yRep'],2); assert R['c4']['yRep'][0]==[True,'true'],R['c4']
@@ -92,20 +99,21 @@ async def main():
       R['c4']['yRep2']=await seg(pg,'#yRep button'); bien(R['c4']['yRep2'],2); assert R['c4']['yRep2'][1]==[True,'true'],R['c4']
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(400)
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      R['c4']['wType']=await seg(pg,'#wType button'); bien(R['c4']['wType'],2); assert R['c4']['wType'][0]==[True,'true'],R['c4']
+      R['c4']['wType']=await seg(pg,'#wType button'); bien(R['c4']['wType'],3); assert R['c4']['wType'][0]==[True,'true'],R['c4']
       await pg.click('#wType [data-v=loan]'); await pg.wait_for_timeout(200)
-      R['c4']['wType2']=await seg(pg,'#wType button'); bien(R['c4']['wType2'],2); assert R['c4']['wType2'][1]==[True,'true'],R['c4']
+      R['c4']['wType2']=await seg(pg,'#wType button'); bien(R['c4']['wType2'],3); assert R['c4']['wType2'][1]==[True,'true'],R['c4']
       # cambiar el tema en Armá tu plan vuelve a dibujar y repone «Préstamo»: el aria-pressed también
       await pg.click('[data-action=theme]'); await pg.wait_for_timeout(400)
-      R['c4']['wType_tema']=await seg(pg,'#wType button'); bien(R['c4']['wType_tema'],2); assert R['c4']['wType_tema'][1]==[True,'true'],R['c4']
+      R['c4']['wType_tema']=await seg(pg,'#wType button'); bien(R['c4']['wType_tema'],3); assert R['c4']['wType_tema'][1]==[True,'true'],R['c4']
       allerr+=errs; await ctx.close()
 
     # c5 · bienvenida: Español / English
     if quiero('c5'):
       ctx,pg,errs=await nueva()
-      R['c5']={'onb':await seg(pg,'[data-action=onb-lang]')}; bien(R['c5']['onb'],2); assert R['c5']['onb'][0]==[True,'true'],R['c5']
+      PILL="({html:document.documentElement.lang,pill:[...document.querySelectorAll('[data-action=onb-lang]')].map(x=>[x.dataset.l,x.textContent,x.getAttribute('lang'),x.getAttribute('aria-pressed')])})"
+      R['c5']={'onb':await pg.evaluate(PILL)}; assert R['c5']['onb']=={'html':'es-CR','pill':[['en','English','en',None]]},R['c5']
       await pg.click('[data-action=onb-lang][data-l=en]'); await pg.wait_for_timeout(350)
-      R['c5']['onb_en']=await seg(pg,'[data-action=onb-lang]'); bien(R['c5']['onb_en'],2); assert R['c5']['onb_en'][1]==[True,'true'],R['c5']
+      R['c5']['onb_en']=await pg.evaluate(PILL); assert R['c5']['onb_en']=={'html':'en','pill':[['es','Español','es-CR',None]]},R['c5']
       allerr+=errs; await ctx.close()
 
     R['errores_consola']=allerr

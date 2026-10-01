@@ -3,6 +3,8 @@ APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..
 CHROME=_os.environ.get('CHROME') or None
 # v7.51 · R7-08 (docs/investigacion/2026-09-30/revision-codigo/R7.md): con teclado, la hoja atrapa el foco,
 # Escape la cierra (igual que arrastrar) y al cerrar el foco vuelve a lo que la abrió. Falla con v7.50.
+# Unión con el prototipo (spec 6l F4, puerta única): «Hasta que te paguen» ya no es una tarjeta tocable entera; se abre con su
+# fila-puerta (#untilCard [data-action=until], un botón). El foco tiene que volver a esa puerta.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -15,11 +17,13 @@ async def main():
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     await pg.goto(APP); await pg.wait_for_timeout(400)
     await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
-    assert await pg.evaluate("S.essentials>0&&!!document.querySelector('#untilCard[data-action=until]')"),'falta la tarjeta «Hasta que te paguen» tocable'
+    assert await pg.evaluate("S.essentials>0&&!!document.querySelector('#untilCard [data-action=until]')"),'falta la puerta de «Hasta que te paguen»'
+    PUERTA='#untilCard [data-action=until]'
+    vuelve="(a=>a&&a.closest&&a.closest('#untilCard')&&a.dataset.action==='until'?'untilCard':(a&&(a.id||a.tagName)))(document.activeElement)"
     donde="(()=>{const a=document.activeElement;if(!a||a===document.body)return 'BODY';if(document.getElementById('sheet').contains(a))return 'sheet';if(a.closest('.app')||a.closest('.tabs'))return 'fondo:'+(a.id||a.dataset.action||a.tagName);return a.id||a.tagName})()"
 
     # 1 · abrir con Enter: el foco entra a la hoja
-    await pg.focus('#untilCard'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
+    await pg.focus(PUERTA); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
     R['abre']=await pg.evaluate("sheetOpen()"); R['foco_al_abrir']=await pg.evaluate(donde)
     assert R['abre'],R
     assert R['foco_al_abrir']=='sheet',R
@@ -37,16 +41,16 @@ async def main():
 
     # 3 · Escape cierra y el foco vuelve a la tarjeta que la abrió
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
-    R['esc_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_al_cerrar']=await pg.evaluate("document.activeElement&&document.activeElement.id")
+    R['esc_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_al_cerrar']=await pg.evaluate(vuelve)
     assert R['esc_cierra'],R
     assert R['foco_al_cerrar']=='untilCard',R
     R['historial_ok']=await pg.evaluate("navLevels()===0"); assert R['historial_ok'],R
 
     # 4 · abierta con el dedo y cerrada tocando el fondo: el foco también vuelve
-    await pg.click('#untilCard'); await pg.wait_for_timeout(450)
+    await pg.click(PUERTA); await pg.wait_for_timeout(450)
     assert await pg.evaluate("sheetOpen()"),'no abrió con clic'
     await pg.mouse.click(195,30); await pg.wait_for_timeout(350)
-    R['fondo_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_tras_fondo']=await pg.evaluate("document.activeElement&&document.activeElement.id")
+    R['fondo_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_tras_fondo']=await pg.evaluate(vuelve)
     assert R['fondo_cierra'] and R['foco_tras_fondo']=='untilCard',R
 
     # 5 · hoja con campo: el foco termina en el campo, y Escape también la cierra y devuelve el foco (Ajustes)

@@ -57,8 +57,10 @@ async def main():
       await unir(B,key)
       return key,A,B
     async def rotar(pg):
-      """El camino real: Ajustes → «Sacar a los otros teléfonos» → confirmar → «Ya la guardé» → últimos 4 → «Confirmar»."""
+      """El camino real: Ajustes → «Tu respaldo ›» → «Sacar a los otros teléfonos» → confirmar → «Ya la guardé» → últimos 4 → «Confirmar».
+      Unión con el prototipo (spec 6l F5, Ajustes B): el respaldo vive en su hoja, detrás de la fila-puerta «Tu respaldo ›»."""
       await pg.evaluate("FZ.clean();tab='debts';render();shSettings()"); await pg.wait_for_timeout(200)
+      await pg.click('#sheet [data-action=sync-sheet]'); await pg.wait_for_timeout(200)
       await pg.click('[data-action=sync-rot]'); await pg.wait_for_timeout(150); await pg.click('#confirmYes'); await pg.wait_for_timeout(200)
       k2=await pg.evaluate("syncPend.r")
       await pg.click('[data-action=sync-saved]'); await pg.wait_for_timeout(200)

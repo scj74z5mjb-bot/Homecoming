@@ -5,6 +5,9 @@ CHROME=_os.environ.get('CHROME') or None
 # Con v7.50 falla: el 10 de setiembre Hoy decía «vence el 31» y el 10 de febrero «vence el 29», «30» y «31».
 # El día se acota al último del mes de hoy, como ya hacía el día de pago (spec 6e7 E). El dato guardado no cambia.
 # Reloj fijo, zona America/Costa_Rica, datos de ejemplo sin pagos. Imprime JSON; usa assert.
+# Unión con el prototipo (spec 6l): «vence el» ahora dice «toca pagar el» (G0) y «Día que toca pagar» en Deudas; en Hoy A el
+# pago grande lleva el día en su línea (.focus-card .linea, después del nombre) y la lista del mes vive en su hoja (shMonth,
+# #payList). Los mismos días, el mismo acotado y el mismo dato guardado.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -22,20 +25,20 @@ async def main():
       await pg.evaluate("([dues,lang])=>{loadDemo('base');S.payments=[];S.debts=S.debts.slice(0,dues.length);S.debts.forEach((d,i)=>d.due=dues[i]);S.lang=lang;S.toured=true;save();tab='today';render()}",[list(dues),lang])
       await pg.wait_for_timeout(300); return ctx,pg,errs
     async def hoy(pg):
-      return await pg.evaluate("({focus:(document.querySelector('.focus-body')||{}).textContent||'',filas:[...document.querySelectorAll('#payList .row-btn .name small')].map(e=>e.textContent),dues:S.debts.map(d=>d.due),lead:(document.querySelector('.lead')||{}).textContent||'',ancho:document.documentElement.scrollWidth<=innerWidth})")
+      return await pg.evaluate("({focus:(e=>e?e.lastChild.textContent:'')(document.querySelector('.focus-card .linea')),filas:(()=>{shMonth();const f=[...document.querySelectorAll('#sheet #payList .row-btn .name small')].map(e=>e.textContent);closeSheet(true);return f;})(),dues:S.debts.map(d=>d.due),lead:(document.querySelector('.lead')||{}).textContent||'',ancho:document.documentElement.scrollWidth<=innerWidth})")
 
     # 1 · setiembre (30 días): días 31, 30 y 29 → la lista dice 29, 30 y 30; nunca «31»
     ctx,pg,errs=await nueva('2026-09-10T10:00:00-06:00',(31,30,29))
     R['sep']=await hoy(pg)
-    assert R['sep']['filas']==['vence el 29','vence el 30','vence el 30'],R['sep']
+    assert R['sep']['filas']==['toca pagar el 29','toca pagar el 30','toca pagar el 30'],R['sep']
     assert R['sep']['dues']==[31,30,29] and R['sep']['ancho'],R['sep']
     # el dato guardado no cambia: Deudas y la hoja de la deuda siguen diciendo 31; recargar tampoco lo toca
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
     R['sep_deudas']=await pg.evaluate("[...document.querySelectorAll('#view .row-btn .name small')].map(e=>e.textContent)")
-    assert any(s.endswith('día 31') for s in R['sep_deudas']) and any(s.endswith('día 30') for s in R['sep_deudas']) and any(s.endswith('día 29') for s in R['sep_deudas']),R['sep_deudas']
+    assert any(s.endswith('toca pagar el 31') for s in R['sep_deudas']) and any(s.endswith('toca pagar el 30') for s in R['sep_deudas']) and any(s.endswith('toca pagar el 29') for s in R['sep_deudas']),R['sep_deudas']
     # «Cuánto va a cada deuda» (Tu plan) es la tercera pantalla que dice «vence el»: también acotado
     R['sep_reparto']=await pg.evaluate("[...document.querySelectorAll('#view .wz-row small')].map(e=>e.textContent.split(' · ').pop())")
-    assert R['sep_reparto']==['vence el 29','vence el 30','vence el 30'],R['sep_reparto']
+    assert R['sep_reparto']==['toca pagar el 29','toca pagar el 30','toca pagar el 30'],R['sep_reparto']
     await pg.evaluate("shHist('d1')"); await pg.wait_for_timeout(300)
     R['sep_hoja']=await pg.evaluate("[...document.querySelectorAll('.sheet .dv *')].map(e=>e.textContent).filter(s=>/^\\d+$/.test(s.trim()))")
     assert '31' in R['sep_hoja'],R['sep_hoja']
@@ -52,17 +55,17 @@ async def main():
     for k,clock in (('sep_sigue','2026-09-10T10:00:00-06:00'),('sep30_sigue','2026-09-30T21:30:00-06:00')):
       ctx,pg,errs=await nueva(clock,(31,))
       R[k]=await hoy(pg)
-      assert R[k]['focus'].startswith('Vence el 30.') and R[k]['filas']==['vence el 30'] and R[k]['dues']==[31],R[k]
+      assert R[k]['focus'].startswith('Toca pagar el 30.') and R[k]['filas']==['toca pagar el 30'] and R[k]['dues']==[31],R[k]
       allerr+=errs; await ctx.close()
 
     # 3 · febrero de 2027 (28 días): 31, 30 y 29 → todo «vence el 28»; el 29 de febrero de 2028 sí existe
     ctx,pg,errs=await nueva('2027-02-10T10:00:00-06:00',(31,30,29))
     R['feb']=await hoy(pg)
-    assert R['feb']['filas']==['vence el 28']*3 and R['feb']['focus'].startswith('Vence el 28.') and R['feb']['dues']==[31,30,29],R['feb']
+    assert R['feb']['filas']==['toca pagar el 28']*3 and R['feb']['focus'].startswith('Toca pagar el 28.') and R['feb']['dues']==[31,30,29],R['feb']
     allerr+=errs; await ctx.close()
     ctx,pg,errs=await nueva('2028-02-10T10:00:00-06:00',(30,29))
     R['feb_bisiesto']=await hoy(pg)
-    assert R['feb_bisiesto']['filas']==['vence el 29','vence el 29'] and R['feb_bisiesto']['focus'].startswith('Vence el 29.'),R['feb_bisiesto']
+    assert R['feb_bisiesto']['filas']==['toca pagar el 29','toca pagar el 29'] and R['feb_bisiesto']['focus'].startswith('Toca pagar el 29.'),R['feb_bisiesto']
     allerr+=errs; await ctx.close()
 
     # 4 · en inglés el ordinal sale del día acotado: «due on the 28th», no «31st»
@@ -74,11 +77,11 @@ async def main():
     # 5 · control: en un mes de 31 días no se recorta nada, y los días del 1 al 28 siguen igual
     ctx,pg,errs=await nueva('2026-10-10T10:00:00-06:00',(31,30,29))
     R['oct']=await hoy(pg)
-    assert R['oct']['filas']==['vence el 29','vence el 30','vence el 31'] and R['oct']['focus'].startswith('Vence el 29.'),R['oct']
+    assert R['oct']['filas']==['toca pagar el 29','toca pagar el 30','toca pagar el 31'] and R['oct']['focus'].startswith('Toca pagar el 29.'),R['oct']
     allerr+=errs; await ctx.close()
     ctx,pg,errs=await nueva('2026-09-10T10:00:00-06:00',(5,28))
     R['sep_control']=await hoy(pg)
-    assert R['sep_control']['filas']==['vence el 5','vence el 28'] and R['sep_control']['focus'].startswith('Vence el 5.'),R['sep_control']
+    assert R['sep_control']['filas']==['toca pagar el 5','toca pagar el 28'] and R['sep_control']['focus'].startswith('Toca pagar el 5.'),R['sep_control']
     allerr+=errs; await ctx.close()
 
     R['errores_consola']=allerr

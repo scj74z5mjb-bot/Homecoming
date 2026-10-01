@@ -7,6 +7,8 @@ CHROME=_os.environ.get('CHROME') or None
 # en tu nombre, las deudas, los gastos del año, el .ics y el CSV. Esta prueba falla con v7.50 y pasa con v7.51.
 # También revisa que lo de v7.50 se siga quitando: caracteres de control, U+202E, U+200B, U+200C, U+200E y U+200F.
 # Usa assert, reloj fijo e imprime JSON. SOLO=bienvenida corre un caso.
+# Unión con el prototipo (spec 6l F2): «¿Cómo te gustaría que te llame?» ya no es un paso de la bienvenida; es la tarjeta
+# chica de Hoy (#hName, Enter guarda), que sale una vez al llegar. El caso «bienvenida» escribe ahí el nombre con el emoji.
 import asyncio,json
 from playwright.async_api import async_playwright
 SOLO=_os.environ.get('SOLO')
@@ -49,12 +51,12 @@ async def main():
       for W in (390,320):
         ctx,pg,errs=await nueva(W=W)
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-        await pg.click('#onbName'); await pg.keyboard.insert_text(NOMBRE); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
         for v in ('4.000.000','150.000','700.000'):
           await pg.fill('#onbIn',v); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
         await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(300)
         if await pg.evaluate("tourI>=0"): await pg.evaluate("endTour()")
         await pg.wait_for_timeout(200)
+        await pg.click('#hName'); await pg.keyboard.insert_text(NOMBRE); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(500)
         r=R['bienvenida_%d'%W]={'nombre':cp(await pg.evaluate("S.name")),'saludo':await pg.evaluate("document.querySelector('#view h1').innerText"),
           'sin_desborde':await pg.evaluate("document.documentElement.scrollWidth<=innerWidth")}
         await pg.reload(); await pg.wait_for_timeout(500)
