@@ -53,10 +53,11 @@ async def main():
     R['filas']=rows
     assert len(rows)==4 and any(r.startswith('Zapatos₡15,000 al mes · falta 1 ·') for r in rows) and any('faltan 10' in r for r in rows), rows
     # la fila de la tarjeta queda arriba, fuera del grupo
+    # con una sola deuda que no es compra a cuotas, no se dice «la más pequeña» de la más grande (M17); las compras a cuotas terminan antes que la tarjeta (M18)
     R['plan_order']=await pg.evaluate("$('planOrder').textContent")
-    assert R['plan_order'].startswith('Primero Tarjeta Credix, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, hasta que terminan.') and 'cobran intereses' not in R['plan_order'], R['plan_order']
+    assert R['plan_order'].startswith('Primero Tarjeta Credix, la única que cobra intereses. Queda en cero en unos 11 meses') and 'cobran intereses' not in R['plan_order'] and 'la más pequeña' not in R['plan_order'], R['plan_order']
     R['cmp']=await pg.evaluate("$('planCard').querySelector('.chips.order + .hint').textContent")
-    assert R['cmp'].startswith('Con tus deudas, los dos órdenes dan lo mismo: Tarjeta Credix es la única que cobra intereses'), R['cmp']
+    assert R['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.', R['cmp']
     R['tarjeta_fuera']=await pg.evaluate("document.querySelector('#view .card:last-of-type .row-btn').textContent.includes('Tarjeta Credix')"); assert R['tarjeta_fuera']
     # el pago del mes en Tu plan dice «cuota» para las compras y «mínimo» para la tarjeta
     R['plan_rows']=await pg.evaluate("[...document.querySelectorAll('#planCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
@@ -94,6 +95,37 @@ async def main():
     R['merge']=await pg.evaluate("(()=>{const b=[{id:'a',name:'x',type:'card',apr:12,min:1000,balance:3000,due:1,ins:0}],r=b.concat([{id:'c',name:'Zapatos',type:'cuotas',apr:0,min:15000,balance:45000,due:12,ins:0}]);return mergeList(b,b,r).map(d=>d.type);})()")
     assert R['merge']==['card','cuotas'], R['merge']
     R['errs_1']=errs; assert not errs, errs
+    await ctx.close()
+
+    # 6b · Tu plan dice lo que hace el motor (B8 y M18 de la verificación 6 del paso 4): la meta del mes y la siguiente salen del motor, no del orden de hoy
+    ctx,pg,errs=await nueva()
+    async def tuplan(debts,budget,method='snowball'):
+      await pg.evaluate("(a)=>{S.debts=a.debts;S.payments=[];S.budget=a.budget;S.method=a.method;S.salary=700000;save();tab='debts';render();}",{'debts':debts,'budget':budget,'method':method}); await pg.wait_for_timeout(200)
+      return await pg.evaluate("(()=>{const h=[];simulate(S.debts,S.budget,S.method,{hits:h});return {order:($('planOrder')||{textContent:''}).textContent,cmp:($('planCard').querySelector('.chips.order + .hint')||{textContent:''}).textContent,hits:h.map(l=>l.map(i=>S.debts[i].name)),rows:[...document.querySelectorAll('#planCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())};})()")
+    D=lambda i,n,ty,b,apr,m,due=15:dict(id=i,name=n,type=ty,balance=b,apr=apr,min=m,due=due,ins=0)
+    # B8: el préstamo hace su última cuota este mes; lo de más de este mes ya va a Zapatos (compra a cuotas), y Tu plan lo dice
+    L1=[D('a','Préstamo del carro','loan',45000,18,50000,10),D('b','Zapatos','cuotas',45000,0,15000),D('c','Tele','cuotas',200000,0,20000,20)]
+    for m in ('snowball','avalanche'):
+      r=await tuplan(L1,105000,m); R[f'b8_{m}']=r
+      assert r['hits'][0]==['Zapatos'] and any(x.startswith('Zapatoscuota ₡15,000 + ₡24,325') for x in r['rows']), r
+      assert r['order']=='Primero Zapatos, la más pequeña. Queda en cero en unos 2 meses y libera ₡85,000 al mes para Tele.', r['order']
+      assert r['cmp']=='Tus compras a cuotas no cobran intereses: los dos órdenes dan lo mismo y lo de más va a la más pequeña.' and 'sin contar' not in r['order'] and 'van solas' not in r['cmp'], r
+    # B8 con un préstamo de la mamá al 0 %: después de Zapatos lo de más va a Tele (la más pequeña), no a Mamá como diría el orden de hoy
+    r=await tuplan(L1[:1]+[D('m','Mamá','loan',300000,0,20000,5)]+L1[1:],125000); R['b8_mama']=r
+    assert r['hits'][:2]==[['Zapatos'],['Tele']] and r['order']=='Primero Zapatos, la más pequeña. Queda en cero en unos 2 meses y libera ₡85,000 al mes para Tele.', r
+    assert r['cmp']=='Tus compras a cuotas no cobran intereses: los dos órdenes dan lo mismo y lo de más va a la más pequeña.', r['cmp']
+    # M18: la tarjeta termina antes que Tele; después lo de más va a Tele (6l D1). No se dice que las compras a cuotas «van solas hasta que terminan»
+    r=await tuplan([D('t','Tarjeta','card',100000,36,5000,10),D('c','Tele','cuotas',200000,0,10000,20)],40000); R['m18_then']=r
+    assert 'Tele' in r['hits'][4] and r['order']=='Primero Tarjeta, la única que cobra intereses. Queda en cero en unos 4 meses.', r
+    assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta hasta que quede en cero, y después a la compra a cuotas más pequeña que te quede.', r['cmp']
+    # M18 con dos deudas con intereses (una al 0 %): «mientras te quede una deuda con intereses», y la comparación aclara que no cuenta las compras a cuotas
+    r=await tuplan([D('m','Mamá','loan',100000,0,10000,5),D('t','Tarjeta 2','card',90000,36.48,2951,10),D('c3','Compra 3','cuotas',120000,0,40000,12),D('c4','Compra 4','cuotas',90000,0,10000,20)],75537); R['m18_two']=r
+    assert r['order'].startswith('Primero Tarjeta 2, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses.') and 'hasta que terminan' not in r['order'], r['order']
+    assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: sin contar las compras a cuotas, la más pequeña también es la más cara. Elegí cualquiera.', r['cmp']
+    await pg.evaluate("S.lang='en';save();render()")
+    r=await tuplan([D('t','Card','card',100000,36,5000,10),D('c','TV','cuotas',200000,0,10000,20)],40000); R['m18_then_en']=r
+    assert r['order']=='First Card, the only one that charges interest. It reaches zero in about 4 months.' and r['cmp']=='With your debts both orders come out the same: the extra goes to Card until it reaches zero, and then to the smallest installment purchase you have left.', r
+    R['errs_1b']=errs; assert not errs, errs
     await ctx.close()
 
     # 7 · paso 1 de Armá tu plan: tres cajas, saldo derivado, mes de la última cuota, editar y error sin cuotas; a 320 nada se sale

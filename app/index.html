@@ -762,8 +762,11 @@ es:{
   hours_cuo:"Más {amount} en compras a cuotas, sin intereses: no entran en estas horas.",
   dv_cuota:"Cuota al mes", dv_left:"Cuotas que faltan",
   pay_hint_cuo:"Una compra a cuotas no cobra intereses: todo lo que pagás baja lo que debés.",
-  plan_snow_cuo:"Primero {name}, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, hasta que terminan. Queda en cero en unos <strong>{months} meses</strong>.",
-  cmp_cuo_one:"Con tus deudas, los dos órdenes dan lo mismo: {name} es la única que cobra intereses y las compras a cuotas van solas con su cuota.",
+  plan_snow_cuo:"Primero {name}, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses. Queda en cero en unos <strong>{months} meses</strong>.",
+  plan_cuo_one:"Primero {name}, la única que cobra intereses. Queda en cero en unos <strong>{months} meses</strong>.",
+  cmp_cuo_one:"Con tus deudas, los dos órdenes dan lo mismo: lo de más va a {name} hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.",
+  cmp_cuo_one_then:"Con tus deudas, los dos órdenes dan lo mismo: lo de más va a {name} hasta que quede en cero, y después a la compra a cuotas más pequeña que te quede.",
+  cmp_equal_cuo:"Con tus deudas, los dos órdenes dan lo mismo: sin contar las compras a cuotas, la más pequeña también es la más cara. Elegí cualquiera.",
   cmp_cuo_none:"Tus compras a cuotas no cobran intereses: los dos órdenes dan lo mismo y lo de más va a la más pequeña.",
   days:"lunes,martes,miércoles,jueves,viernes,sábado,domingo"
 },
@@ -1150,8 +1153,11 @@ en:{
   hours_cuo:"Plus {amount} in installment purchases, no interest: they are not counted in these hours.",
   dv_cuota:"Installment a month", dv_left:"Installments left",
   pay_hint_cuo:"An installment purchase charges no interest: everything you pay lowers what you owe.",
-  plan_snow_cuo:"First {name}, the smallest not counting installment purchases: those run on their own, with their installment, until they end. It reaches zero in about <strong>{months} months</strong>.",
-  cmp_cuo_one:"With your debts both orders come out the same: {name} is the only one that charges interest, and installment purchases run on their own with their installment.",
+  plan_snow_cuo:"First {name}, the smallest not counting installment purchases: those run on their own, with their installment, while you still have a debt that charges interest. It reaches zero in about <strong>{months} months</strong>.",
+  plan_cuo_one:"First {name}, the only one that charges interest. It reaches zero in about <strong>{months} months</strong>.",
+  cmp_cuo_one:"With your debts both orders come out the same: the extra goes to {name} until it reaches zero, and your installment purchases end on their own, with their installment.",
+  cmp_cuo_one_then:"With your debts both orders come out the same: the extra goes to {name} until it reaches zero, and then to the smallest installment purchase you have left.",
+  cmp_equal_cuo:"With your debts both orders come out the same: not counting installment purchases, the smallest one is also the most expensive. Pick either.",
   cmp_cuo_none:"Your installment purchases charge no interest: both orders come out the same and the extra goes to the smallest.",
   days:"Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"
 }};
@@ -1271,6 +1277,9 @@ function rank(ds,method){const idx=[];for(let i=0;i<ds.length;i++)if(ds[i].balan
 /* spec 6l (B7 de la verificación 5) · las compras a cuotas van al final de rank solo si alguna deuda viva cobra intereses; entonces, y solo entonces, el paso 4 y Tu plan
    dicen «la más pequeña, sin contar las compras a cuotas» (siempre cierto: es lo que hace rank, aunque la sugerida sea un préstamo al 0 %) */
 const cuoLast=ds=>ds.some(d=>d.balance>.005&&d.apr>0)&&ds.some(d=>d.balance>.005&&d.type==='cuotas');
+/* spec 6l · con compras a cuotas, la deuda a la que pasa lo de más cuando tg queda en cero sale del motor (opts.hits), no del orden de hoy: cuando la última deuda
+   con intereses termina, las compras a cuotas dejan de ir al final y compiten por saldo (D1) */
+function cuoNext(tg,R){const h=[],k=S.debts.indexOf(tg);simulate(S.debts,S.budget,S.method,{hits:h});for(let j=Math.max(0,(R.payoff[tg.id]||1)-1);j<h.length;j++){const i=h[j].find(x=>x!==k);if(i!=null)return S.debts[i];}return null;}
 function simulate(debts,budget,method,opts={}){
   /* 6l · opts.hits (un arreglo) recibe, mes a mes, la lista de deudas a las que les llega plata de más, en el orden en que la reciben: así se ve en qué mes
      se separan los dos caminos y si la deuda de antes ya quedó en cero. No cambia ningún número.
@@ -1405,12 +1414,18 @@ function vDebts(){
   const split=P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1?monthPayments():[],splitSum=split.reduce((a,x)=>a+x.amount,0),B=Math.round(S.budget);
   /* la frase de la suma dice la verdad: «terminás todo» solo si todas quedan en cero este mes; si no suma el pago del mes, dice por qué */
   const splitAll=S.debts.every(d=>{if(d.balance<=.005)return true;const x=split.find(y=>y.d===d);return !!x&&!x.paid&&x.clears;}),splitKey=splitSum===B?'plan_split_sum':splitSum>B?'plan_split_over':splitAll?'plan_split_last':'plan_split_left';
-  const hot=S.debts.filter(d=>d.balance>.005&&d.type!=='cuotas').length,cuoN=live-hot; /* spec 6l · con compras a cuotas al final del orden (cuoLast), «la más pequeña» es la más pequeña sin contar las compras a cuotas */
-  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'?t('plan_aval',{name:esc(tg.name),apr:esc(tg.apr)}):cuoLast(S.debts)?t('plan_snow_cuo',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):(nxt=>nxt?t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree),next:esc(nxt.name)}):t('plan_snow_last',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}))(rank(S.debts,S.method).map(i=>S.debts[i]).find(o=>o!==tg&&o.balance>.005&&!(P.payoff[o.id]<=P.payoff[tg.id])));
+  const hot=S.debts.filter(d=>d.balance>.005&&d.type!=='cuotas').length,cuoN=live-hot,hotD=S.debts.find(d=>d.balance>.005&&d.type!=='cuotas'); /* spec 6l · con compras a cuotas al final del orden (cuoLast), «la más pequeña» es la más pequeña sin contar las compras a cuotas */
+  /* spec 6l (B8 y M17 de la verificación 6, M18): la meta del mes sale del motor después de los pagos del mes. Si es una compra a cuotas (la única deuda con intereses termina con su pago
+     de este mes, o ninguna cobra), «sin contar las compras a cuotas» sería falso: va la frase de siempre. Con una sola deuda que no es compra a cuotas, se dice que es la única que cobra
+     intereses (no «la más pequeña» de la más grande). Por la más cara, si la meta no cobra intereses, ninguna de las que quedan cobra: el motor va por la más pequeña y eso se dice. */
+  const cuoT=!!tg&&tg.type==='cuotas';
+  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'&&tg.apr>0?t('plan_aval',{name:esc(tg.name),apr:esc(tg.apr)}):cuoLast(S.debts)&&!cuoT?t(hot===1&&tg.apr>0?'plan_cuo_one':'plan_snow_cuo',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):(nxt=>nxt?t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree),next:esc(nxt.name)}):t('plan_snow_last',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}))(cuoN>0?cuoNext(tg,P):rank(S.debts,S.method).map(i=>S.debts[i]).find(o=>o!==tg&&o.balance>.005&&!(P.payoff[o.id]<=P.payoff[tg.id])));
   let cmp='';if(P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):Math.sign(Math.round(diff));
-    cmp=cuoN>0&&hot<=1?(hot===1&&S.debts.find(d=>d.balance>.005&&d.type!=='cuotas').apr>0?t('cmp_cuo_one',{name:esc(S.debts.find(d=>d.balance>.005&&d.type!=='cuotas').name)}):t('cmp_cuo_none')):dh>=1?t('cmp_aval_saves',{diff:money(diff),hours:hh(diff)}):dh<=-1?t('cmp_snow_saves',{diff:money(-diff),hours:hh(-diff)}):rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join()?t('cmp_equal'):t('cmp_same');
+    /* spec 6l (B8, M18): si la meta del mes es una compra a cuotas, después de los pagos del mes ninguna cobra intereses y los dos órdenes son el mismo (van por la más pequeña);
+       «lo de más va a {name}» solo si es la meta del mes; después, a la compra a cuotas más pequeña si alguna termina después que ella (6l D1) */
+    cmp=cuoT?t('cmp_cuo_none'):cuoN>0&&hot<=1?(hot===1&&hotD.apr>0&&tg===hotD?t(S.debts.some(d=>d.type==='cuotas'&&d.balance>.005&&!(P.payoff[d.id]<=P.payoff[hotD.id]))?'cmp_cuo_one_then':'cmp_cuo_one',{name:esc(hotD.name)}):t('cmp_cuo_none')):dh>=1?t('cmp_aval_saves',{diff:money(diff),hours:hh(diff)}):dh<=-1?t('cmp_snow_saves',{diff:money(-diff),hours:hh(-diff)}):rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join()?t(cuoLast(S.debts)?'cmp_equal_cuo':'cmp_equal'):t('cmp_same');
     /* v7.29 · cuál queda en cero primero con cada camino (6e8 B) */
-    if(!(cuoN>0&&hot<=1)&&rank(S.debts,'snowball').join()!==rank(S.debts,'avalanche').join()&&A.ok&&Sn.ok){const fS=firstToFall(S.debts,Sn,'snowball'),fA=firstToFall(S.debts,A,'avalanche'),m1=fS?t('wi_months',{n:Sn.payoff[fS.id]}):'',m2=fA?t('wi_months',{n:A.payoff[fA.id]}):'';
+    if(!cuoT&&!(cuoN>0&&hot<=1)&&rank(S.debts,'snowball').join()!==rank(S.debts,'avalanche').join()&&A.ok&&Sn.ok){const fS=firstToFall(S.debts,Sn,'snowball'),fA=firstToFall(S.debts,A,'avalanche'),m1=fS?t('wi_months',{n:Sn.payoff[fS.id]}):'',m2=fA?t('wi_months',{n:A.payoff[fA.id]}):'';
       if(fS&&fA)cmp+=' '+(fS===fA?t('cmp_first_same',{name:esc(fS.name),m1,m2}):t('cmp_first',{a:esc(fS.name),m1,b:esc(fA.name),m2}));}}
   return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>${door('tour',t('ct_help'),'how',' data-tt="debts"')}
   ${needsPlan()?`<div class="focus-card" id="wizBanner"><span class="card-art">${art('cards')}</span><div class="eyebrow">${t('st_plan_t')}</div><p class="focus-body">${t('wz_banner')}</p><button class="btn small" data-action="wiz-open">${t('wz_start')}</button></div>`:''}

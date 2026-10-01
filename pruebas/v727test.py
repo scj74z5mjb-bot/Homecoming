@@ -194,7 +194,7 @@ async def main():
     R['b7_mama_0_cuotas_step4']=z1['pick']=='snowball' and z1['h1']=='Te sugiero empezar por Mamá' and z1['why']=='Es la más pequeña, sin contar las compras a cuotas: la ves en cero en '+z1m+'. Empezar por la más cara te ahorraría '+z1['diff']+' de intereses, menos de una semana de tu trabajo.' and z1['diff']=='₡28,753' and z1['door'].startswith('Mejor empezar por Tarjeta') and 'cobran intereses' not in z1['why']
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(600)
     z1d=await pg.evaluate("[$('planOrder').textContent,(document.querySelector('#planCard .hint')||{textContent:''}).textContent]")
-    R['b7_mama_0_cuotas_deudas']=z1d[0].startswith('Primero Mamá, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, hasta que terminan.') and 'cobran intereses' not in z1d[0] and '₡28,753' in z1d[1]
+    R['b7_mama_0_cuotas_deudas']=z1d[0].startswith('Primero Mamá, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses.') and 'cobran intereses' not in z1d[0] and '₡28,753' in z1d[1]
     z1e=await paso4con([Dd('a','Mom',200000,0,6549,'loan'),Dd('b','Card',1200000,32,81366),Dd('c','Shoes',240000,0,40000,'cuotas')],131805,'en'); z1em=await pg.evaluate(MESES)
     R['b7_mama_0_cuotas_en']=z1e['h1']=='I suggest starting with Mom' and z1e['why']=='It is the smallest, not counting installment purchases: you see it at zero in '+z1em+'. Starting with the most expensive would save you ₡28,753 in interest, less than a week of your work.' and 'charge interest' not in z1e['why']
     await pg.evaluate("wiz=null;S.lang='es';save();render()")
