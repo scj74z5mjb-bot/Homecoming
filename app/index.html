@@ -1810,7 +1810,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       let prev=null,nx=null,ox=null;
       if(ot===me){const hP=hits(pick),hO=hits(other),key=l=>(l||[]).join();let d=-1;for(let j=0;j<Math.max(hP.length,hO.length);j++)if(key(hP[j])!==key(hO[j])){d=j;break;}
         if(d>=0){const P=hP[d]||[],O=hO[d]||[];let c=0;while(c<P.length&&P[c]===O[c])c++;
-          let xi=c>0?P[c-1]:wiz.debts.indexOf(me);if(!c){for(let j=d-1;j>=0;j--)if((hP[j]||[]).length){xi=hP[j][hP[j].length-1];break;}if(!(A.payoff[wiz.debts[xi].id]<=d+1)||P.includes(xi)||O.includes(xi))xi=-1;}
+          let xi=c>0?P[c-1]:wiz.debts.indexOf(me);if(!c){for(let j=d-1;j>=0;j--)if((hP[j]||[]).length){xi=hP[j][hP[j].length-1];break;}const xid=wiz.debts[xi].id;if(!(A.payoff[xid]<=d+1&&Sn.payoff[xid]<=d+1)||P.includes(xi)||O.includes(xi))xi=-1;}
           if(xi>=0&&P[c]!=null&&O[c]!=null){prev=wiz.debts[xi];nx=wiz.debts[P[c]];ox=wiz.debts[O[c]];}}}
       const gen=ot===me&&!prev&&!tiny,same=ot===me&&!prev&&tiny,isSug=same||pick===sug;
       const plain=me===wiz.debts[rank(wiz.debts,'snowball')[0]]&&me===wiz.debts[rank(wiz.debts,'avalanche')[0]]; /* a la vista es la más pequeña y la más cara */
