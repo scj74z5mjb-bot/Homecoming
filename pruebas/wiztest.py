@@ -21,6 +21,7 @@ async def main():
         if W==390: await pg.screenshot(path=f'w-{name}.png')
       # onboarding quickly (real flow state)
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
+      await pg.evaluate("S.tips={debts:true,money:true,progress:true};save()")  # los consejos de cada pestaña no son de esta prueba: salen a los 700 ms y, con la máquina lenta, su capa (spec 6l A) atajaba el clic siguiente (ronda 1, M5)
       steps=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
       if W==390: R['steps_after_onboarding']=steps; R['counter']=await pg.evaluate("(document.querySelector('.steps-count')||{}).textContent")
       await shot('1-hoy-pasos'); await chk('hoy-steps')
