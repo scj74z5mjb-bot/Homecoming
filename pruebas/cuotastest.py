@@ -189,6 +189,16 @@ async def main():
     assert R['b2_b_otras']==[[[0,4],[1,7]],'DTSTART:20261020T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=4','DTSTART:20261105T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=5;COUNT=7'], R['b2_b_otras']
     R['errs_b2b']=errs; assert not errs, errs
     await ctx.close()
+    # (c) M3 (verificación 7): solo compras a cuotas; el plan de este mes deja a Lentes en cero con lo de más («con esto queda en cero»): el aviso la nombra junto a Zapatos
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("S.debts=S.debts.filter(d=>d.id==='k4'||d.id==='k5');S.payments=S.payments.filter(p=>p.debt==='k4'||p.debt==='k5');S.budget=mins()+75000;save();tab='today';render()"); await pg.wait_for_timeout(300)
+    R['m3']=await pg.evaluate("[($('cuoCard')||{}).textContent||'',monthPayments().filter(x=>x.clears).map(x=>x.d.name)]")
+    assert 'Este mes terminás 2: Zapatos, Lentes. Desde noviembre te quedan ₡40,000 más al mes.' in R['m3'][0] and sorted(R['m3'][1])==['Lentes','Zapatos'], R['m3']
+    # sin lo de más, solo Zapatos
+    await pg.evaluate("S.budget=mins();save();render()"); await pg.wait_for_timeout(200)
+    R['m3_sin_mas']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Este mes terminás una: Zapatos.' in R['m3_sin_mas'], R['m3_sin_mas']
+    R['errs_m3']=errs; assert not errs, errs
+    await ctx.close()
 
     # 7 · paso 1 de Armá tu plan: tres cajas, saldo derivado, mes de la última cuota, editar y error sin cuotas; a 320 nada se sale
     for W in (390,320):
