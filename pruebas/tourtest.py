@@ -9,7 +9,10 @@ CHROME=_os.environ.get('CHROME') or None
 #           como cuando el iPhone atrasa el aviso de desplazamiento), y la tarjeta nunca se monta sobre lo iluminado
 #   quieto: con un paso abierto un dedo no baja la página; dos dedos sí (zoom); al cerrar el recorrido se vuelve a poder bajar
 #   sigue:  lo de antes no se rompe (la pestaña no iluminada no lo cierra, «Saltar» y «Siguiente» a la vista, foco en «Siguiente»)
-# SOLO=pegado|quieto|sigue corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+#   animacion: al pasar de paso cada pieza del marco se anima solo con transform, 250–350 ms y curva suave; el marco va de la caja vieja
+#           a la nueva sin saltos (ningún cuadro se come casi todo el camino) y termina pegado; la tarjeta vieja se desvanece y la nueva aparece
+#   reducir: con «reducir movimiento» nada se anima: el marco, la tarjeta y la página quedan en su lugar de una vez
+# SOLO=pegado|quieto|sigue|animacion|reducir corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -61,8 +64,8 @@ async def main():
   R={}; malos=[]
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
-    async def nueva(W,H,tema):
-      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,is_mobile=True,has_touch=True,locale='es-CR',timezone_id='America/Costa_Rica',color_scheme=tema)
+    async def nueva(W,H,tema,mov='no-preference'):
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,is_mobile=True,has_touch=True,locale='es-CR',timezone_id='America/Costa_Rica',color_scheme=tema,reduced_motion=mov)
       pg=await ctx.new_page(); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.clock.set_fixed_time(HOY); await pg.goto(APP); await pg.wait_for_timeout(400)
@@ -185,6 +188,79 @@ async def main():
         if res[f'{W}_foco']!='tourNext' or res[f'{W}_pestana']!=['today',1,False,True] or not all(res[f'{W}_botones'].values()) or errs: malos.append(('sigue',W,{k:v for k,v in res.items() if k.startswith(str(W))}))
         await ctx.close()
       R['sigue']=res
+
+    # 4) animación entre pasos
+    ANIMS="""(()=>{const props=a=>[...new Set(a.effect.getKeyframes().flatMap(k=>Object.keys(k)))].filter(p=>!['offset','easing','composite','computedOffset'].includes(p)),
+      info=a=>({d:a.effect.getTiming().duration,ez:a.effect.getTiming().easing,props:props(a)}),L=document.getElementById('tourLayer'),g=document.querySelector('.tour.ghost');
+      return {piezas:L?[...L.children].flatMap(e=>e.getAnimations().map(info)):[],tarjeta:document.getElementById('tour').getAnimations().map(info),
+        fantasma:g?g.getAnimations().map(info):null,fantasma_lee:g?[g.getAttribute('aria-hidden'),g.inert,!!g.querySelector('[id]')]:null}})()"""
+    def bordes(rec,t0):
+      return [f for f in rec if 'err' not in f and f['t']>=t0 and f['m'] is not None]
+    if not SOLO or SOLO=='animacion':
+      res={}
+      for W,H,tema in ((390,664,'dark'),(320,568,'light')):
+        ctx,pg,errs,cdp=await nueva(W,H,tema)
+        for tb,k in (('today',0),('today',1),('today',2),('debts',0),('savings',0),('progress',0)):
+          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000)
+          await pg.evaluate(REC)
+          antes=(await pg.evaluate("__rec.length?__rec[__rec.length-1]:null")) or {}
+          t0=await pg.evaluate("(()=>{const t=performance.now();document.getElementById('tourNext').click();return t})()")
+          an=await pg.evaluate(ANIMS)
+          await pg.wait_for_timeout(900)
+          rec=await pg.evaluate("(window.__on=false,__rec)")
+          fs=bordes(rec,t0); clave=f'{W}_{tb}{k}_a_{k+1}'
+          m0=antes.get('m'); m1=fs[-1]['m'] if fs else None
+          saltos=[];mueve_hasta=0
+          if m0 and m1:
+            for j in range(4):
+              tot=abs(m1[j]-m0[j]); seq=[m0[j]]+[f['m'][j] for f in fs]
+              paso=max([abs(seq[i+1]-seq[i]) for i in range(len(seq)-1)] or [0])
+              atras=0
+              for i in range(len(seq)-1):
+                if (m1[j]-m0[j])*(seq[i+1]-seq[i])<0: atras=max(atras,abs(seq[i+1]-seq[i]))
+              if tot>8 and (paso>0.5*tot+4 or atras>3): saltos.append({'borde':j,'total':round(tot,1),'paso_max':round(paso,1),'atras':round(atras,1)})
+            for i in range(1,len(fs)):
+              if any(abs(fs[i]['m'][j]-fs[i-1]['m'][j])>2 for j in range(4)): mueve_hasta=fs[i]['t']-t0   # 1–2 px después es lo de adentro que cambió (un número que termina de rodar): se vuelve a pegar
+          piezas=an['piezas']
+          ok_piezas=len(piezas)>=8 and all(250<=x['d']<=350 and x['ez'] not in ('linear',) and x['props']==['transform'] for x in piezas)
+          ok_tarjeta=any(set(x['props'])<= {'opacity','transform'} and 'opacity' in x['props'] for x in an['tarjeta']) and an['fantasma'] and all(x['props']==['opacity'] for x in an['fantasma']) and an['fantasma_lee']==['true',True,False]
+          final=desfase(fs[-1]) if fs else 999
+          res[clave]={'piezas':len(piezas),'duraciones':sorted(set(x['d'] for x in piezas)),'curvas':sorted(set(x['ez'] for x in piezas)),'propiedades':sorted(set(p for x in piezas for p in x['props'])),
+                      'tarjeta':an['tarjeta'],'fantasma':an['fantasma'],'saltos':saltos,'se_mueve_hasta_ms':round(mueve_hasta),'desfase_final':final,'cuadros':len(fs)}
+          if not ok_piezas or not ok_tarjeta or saltos or final>1 or mueve_hasta>520 or len(fs)<10: malos.append(('animacion',clave,res[clave]))
+          await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+        res[f'{W}_errores']=errs
+        if errs: malos.append(('animacion_errores',W,errs))
+        await ctx.close()
+      R['animacion']=res
+
+    # 5) reducir movimiento: nada se anima; todo queda de una vez
+    if not SOLO or SOLO=='reducir':
+      res={}
+      for W,H in ((320,568),(430,751)):
+        ctx,pg,errs,cdp=await nueva(W,H,'dark','reduce')
+        CORRE="[...document.getAnimations()].filter(a=>a.playState==='running'&&a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('#tourLayer,.tour,#tourB4')).length"
+        await pg.evaluate("startTour('today',0)")
+        al_abrir=await pg.evaluate(CORRE)
+        await pg.wait_for_timeout(600)
+        for tb,k in (('today',0),('today',1),('today',2),('debts',0),('progress',0)):
+          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(700)
+          r=await pg.evaluate("(()=>{document.getElementById('tourNext').click();return {sy:scrollY,fantasma:!!document.querySelector('.tour.ghost')}})()")
+          r['corren']=await pg.evaluate(CORRE)
+          await pg.evaluate(REC); await pg.wait_for_timeout(120)
+          f=await pg.evaluate("(window.__on=false,__rec[0])")
+          r['desfase_ya']=desfase(f) if f else 999
+          await pg.wait_for_timeout(500)
+          r['sy_despues']=await pg.evaluate("scrollY")
+          res[f'{W}_{tb}{k}']=r
+          if r['corren'] or r['fantasma'] or r['desfase_ya']>1 or abs(r['sy_despues']-r['sy'])>0.5: malos.append(('reducir',W,tb,k,r))
+          await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+        res[f'{W}_al_abrir_corren']=al_abrir
+        if al_abrir: malos.append(('reducir_al_abrir',W,al_abrir))
+        res[f'{W}_errores']=errs
+        if errs: malos.append(('reducir_errores',W,errs))
+        await ctx.close()
+      R['reducir']=res
 
     await b.close()
   R['malos']=malos
