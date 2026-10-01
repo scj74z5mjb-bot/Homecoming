@@ -511,7 +511,7 @@ es:{
   wz1_sub:"Una por una. Números redondos están bien.",
   wz_list_h:"Ya anotaste:", wz_list_edit_h:"Tocá una deuda para editarla.", wz1_edit_h:"Editá esta deuda", wz_save_edit:"Guardar cambios",
   wz_remove:"Quitar",
-  wz_type_h:"Tarjeta: el banco te pide un pago mínimo cada mes. Préstamo: pagás una cuota fija.",
+  wz_type_h:"Tarjeta: el banco te pide un pago mínimo cada mes. Préstamo: pagás una cuota fija. Compra a cuotas: tasa cero o crédito de tienda, sin intereses.",
   wz_default_name:"Deuda {n}",
   wz_bal_l:"¿Cuánto debés hoy?",
   wz_bal_h:"En la app o el estado de cuenta aparece como «saldo actual» o «saldo total».",
@@ -741,6 +741,16 @@ es:{
   reset_confirm_sync:"¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. La copia cerrada sigue en el servidor: con tu clave de rescate la recuperás.",
   reset_confirm:"¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida.",
   n_debts:"{n} deudas",
+  /* spec 6l · compra a cuotas (tercer tipo) */
+  type_cuotas:"Compra a cuotas",
+  wz_type_cuo_h:"Compra a cuotas: tasa cero, minicuotas, Credix, crédito de tienda. Pagás lo mismo cada mes hasta que se acaba. Si te cobra interés, anotala como Préstamo.",
+  wz_cuo_note:"Si esta cuota ya viene dentro del pago mínimo de tu tarjeta, no la anotés aparte.",
+  wz_cuo_l:"¿Cuánto pagás al mes?",
+  wz_cuo_h:"La cuota que te cobran cada mes por esta compra.",
+  wz_cuo_left_l:"¿Cuántas cuotas faltan?",
+  wz_cuo_due_l:"¿Qué día te la cobran?",
+  wz_cuo_calc:"Te faltan <strong>{amount}</strong>. Termina en <strong>{month} de {year}</strong>.",
+  wz_err_left:"Falta cuántas cuotas quedan.",
   days:"lunes,martes,miércoles,jueves,viernes,sábado,domingo"
 },
 en:{
@@ -877,7 +887,7 @@ en:{
   wz1_sub:"One at a time. Round numbers are fine.",
   wz_list_h:"Already written down:", wz_list_edit_h:"Tap a debt to edit it.", wz1_edit_h:"Edit this debt", wz_save_edit:"Save changes",
   wz_remove:"Remove",
-  wz_type_h:"Card: the bank asks for a minimum payment each month. Loan: you pay a fixed installment.",
+  wz_type_h:"Card: the bank asks for a minimum payment each month. Loan: you pay a fixed installment. Installment purchase: zero-interest plan or store credit, no interest.",
   wz_default_name:"Debt {n}",
   wz_bal_l:"How much do you owe today?",
   wz_bal_h:"In the app or statement it shows as “current balance” or “total balance”.",
@@ -1105,6 +1115,16 @@ en:{
   reset_confirm_sync:"Erase everything? Your data is removed from this phone and you go back to the welcome screen. The locked copy stays on the server: you can get it back with your rescue key.",
   reset_confirm:"Erase everything? Your data is removed from this phone and you go back to the welcome screen.",
   n_debts:"{n} debts",
+  /* spec 6l · installment purchase (third type) */
+  type_cuotas:"Installment purchase",
+  wz_type_cuo_h:"Installment purchase: zero-interest plans, mini-installments, Credix, store credit. You pay the same every month until it ends. If it charges interest, record it as a Loan.",
+  wz_cuo_note:"If this installment is already part of your card's minimum payment, don't record it separately.",
+  wz_cuo_l:"How much do you pay a month?",
+  wz_cuo_h:"The installment you are charged every month for this purchase.",
+  wz_cuo_left_l:"How many installments are left?",
+  wz_cuo_due_l:"What day are you charged?",
+  wz_cuo_calc:"You still owe <strong>{amount}</strong>. It ends in <strong>{month} {year}</strong>.",
+  wz_err_left:"Add how many installments are left.",
   days:"Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"
 }};
 
@@ -1243,6 +1263,9 @@ function simulate(debts,budget,method,opts={}){
 }
 function plan(){return simulate(S.debts,S.budget,S.method);}
 function debtType(d){return d.type||((d.ins>0||/pr[eé]stamo|carro|veh[ií]culo|hipoteca|loan|mortgage/i.test(d.name||''))?'loan':/tarjeta|card/i.test(d.name||'')?'card':'loan');}
+/* spec 6l · compra a cuotas: las cuotas que faltan se derivan del saldo (§2: no se guarda un total) y el mes en que cae la última */
+const cuoLeft=d=>d.min>0?Math.max(0,Math.ceil(d.balance/d.min-1e-9)):0;
+function cuoEnd(due,left){const n=today();let m=n.getMonth()+(due>=n.getDate()?0:1)+Math.max(0,left-1);const y=n.getFullYear()+Math.floor(m/12);return{m:m%12,y};}
 function monthInterest(){return S.debts.reduce((s,d)=>s+d.balance*(d.apr||0)/1200,0);}
 /* v7.25 · lo que cuesta un mes sin bajar nada: intereses + pólizas de las deudas con saldo */
 function monthCost(ds=S.debts){return ds.reduce((s,d)=>s+(d.balance>.005?d.balance*(d.apr||0)/1200+(d.ins||0):0),0);}
@@ -1629,16 +1652,23 @@ function stepsHTML(){const L=stepsList().slice(0,3);if(!L.length)return '';const
 let wiz=null;
 function wizOpen(){if(tourI>=0)endTour();wizDir='fade';wiz={step:0,edit:null,debts:S.debts.filter(d=>!isOnbDebt(d)).map(d=>({...d})),budget:S.budget||0,fund:S.fund.monthly||0,method:S.method||'snowball'};wiz.base={debts:S.debts.map(d=>({...d})),budget:wiz.budget,fund:wiz.fund,method:wiz.method}; /* v7.43 · lo que había al abrir, para juntar al terminar (syn-05) */wiz.more=S.budget>0&&!S.debts.some(isOnbDebt)?Math.max(0,Math.round(S.budget-wizMins())):null;render();} /* v7.33 · el paso 2 pregunta lo de más (6e9 A) */
 const wizMins=()=>wiz.debts.reduce((s,d)=>s+dueMin(d),0),wizLive=()=>wiz.debts.filter(d=>d.balance>.005).length; /* v7.25 · solo deudas con saldo, lo que se puede cobrar */
-function wizRead(){const ty=(document.querySelector('#wType .on')||{dataset:{v:'card'}}).dataset.v,unk=$('wUnk').checked,aprTxt=$('wApr').value.trim();
-  const d={id:uid(),onb:false,name:cleanName($('wName').value),type:ty,balance:num('wBal'),apr:unk?capRate():num('wApr'),aprUnknown:unk,min:num('wMin'),due:Math.round(num('wDue')),ins:ty==='loan'&&$('wIns')?num('wIns'):0};
-  const empty=!d.name&&!$('wBal').value.trim()&&!$('wMin').value.trim()&&!aprTxt&&!unk&&!$('wDue').value.trim();
-  const paid0=wiz.edit!=null&&(wiz.debts[wiz.edit]||{}).balance===0&&d.balance===0&&$('wBal').value.trim()!==''; /* v7.50 · una deuda ya pagada se puede editar sin inventarle saldo (g2-A6) */
-  let err='';if(!empty){if(!(d.balance>0)&&!paid0)err=t('wz_err_bal');else if(!unk&&!aprTxt)err=t('wz_err_rate');else if(!(d.min>0))err=t('wz_err_min');else if(!(d.due>=1&&d.due<=31))err=t('wz_err_due');}
+function wizRead(){const ty=(document.querySelector('#wType .on')||{dataset:{v:'card'}}).dataset.v,unk=$('wUnk').checked,aprTxt=$('wApr').value.trim(),C=ty==='cuotas',left=C?Math.round(num('wLeft')):0;
+  /* spec 6l · compra a cuotas: tres cajas (cuota, cuotas que faltan, día); saldo = cuota × cuotas, tasa 0, mínimo = cuota, sin pólizas */
+  const d={id:uid(),onb:false,name:cleanName($('wName').value),type:ty,balance:C?cents(num('wMin')*left):num('wBal'),apr:C?0:unk?capRate():num('wApr'),aprUnknown:C?false:unk,min:num('wMin'),due:Math.round(num('wDue')),ins:ty==='loan'&&$('wIns')?num('wIns'):0};
+  const empty=!d.name&&!$('wBal').value.trim()&&!$('wMin').value.trim()&&!aprTxt&&!unk&&!$('wDue').value.trim()&&!$('wLeft').value.trim();
+  const paid0=wiz.edit!=null&&(wiz.debts[wiz.edit]||{}).balance===0&&d.balance===0&&(C?$('wLeft'):$('wBal')).value.trim()!==''; /* v7.50 · una deuda ya pagada se puede editar sin inventarle saldo (g2-A6) */
+  let err='';if(!empty){if(C){if(!(d.min>0))err=t('wz_err_min');else if(!(left>=1)&&!paid0||!isFinite(d.balance))err=t('wz_err_left');else if(!(d.due>=1&&d.due<=31))err=t('wz_err_due');}
+    else if(!(d.balance>0)&&!paid0)err=t('wz_err_bal');else if(!unk&&!aprTxt)err=t('wz_err_rate');else if(!(d.min>0))err=t('wz_err_min');else if(!(d.due>=1&&d.due<=31))err=t('wz_err_due');}
   if(!d.name)d.name=t('wz_default_name',{n:wiz.debts.length+1});d.ins=Math.min(d.ins,d.min);return{empty,err,d};}
 /* v7.24 · abre una deuda ya anotada en el formulario para editarla */
 /* v7.50 · un número grande se escribía «1e+25» en el campo y num() lo leía como 125: editar solo el nombre corrompía el saldo (g2-A7). Ahora sin notación científica, y un saldo 0 se escribe «0» (g2-A6). */
 const fmtIn=x=>x==null||x===''||!isFinite(+x)?'':Number(x).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2});
-function wizFill(d){if(!d)return;const tb=document.querySelector(`#wType [data-v="${d.type==='loan'?'loan':'card'}"]`);if(tb)tb.click();$('wName').value=d.name||'';$('wBal').value=fmtIn(d.balance);const u=$('wUnk');u.checked=!!d.aprUnknown;$('wApr').disabled=u.checked;$('wApr').value=u.checked?'':fmtIn(d.apr);$('wUnkH').style.display=u.checked?'':'none';$('wMin').value=d.min?fmtIn(d.min):'';$('wDue').value=d.due||'';if($('wIns'))$('wIns').value=d.ins?fmtIn(d.ins):'';window.scrollTo(0,0);}
+function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.display=C?'none':'';$('wAprWrap').style.display=C?'none':'';$('wLeftWrap').style.display=C?'':'none';$('wInsWrap').style.display=L?'':'none';$('wCuoNote').style.display=C?'':'none';
+  $('wTypeH').textContent=t(C?'wz_type_cuo_h':'wz_type_h');$('wMinL').textContent=t(C?'wz_cuo_l':L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(C?'wz_cuo_h':L?'wz_min_loan_h':'wz_min_card_h');$('wDueL').textContent=t(C?'wz_cuo_due_l':'f_due');wizCuoPreview();}
+/* la línea calculada de la compra a cuotas: cuánto falta y en qué mes cae la última */
+function wizCuoPreview(){const r=$('wCuoR');if(!r)return;const C=(document.querySelector('#wType .on')||{dataset:{}}).dataset.v==='cuotas',q=num('wMin'),n=Math.round(num('wLeft')),due=Math.round(num('wDue'));
+  if(!C||!(q>0)||!(n>=1)||!isFinite(q*n)){r.style.display='none';r.innerHTML='';return;}const e=cuoEnd(due>=1&&due<=31?due:1,n);r.style.display='';r.innerHTML=t('wz_cuo_calc',{amount:money(q*n),month:monthName(e.m),year:e.y});}
+function wizFill(d){if(!d)return;const ty=debtType(d),tb=document.querySelector(`#wType [data-v="${ty}"]`);if(tb)tb.click();$('wName').value=d.name||'';$('wBal').value=fmtIn(d.balance);$('wLeft').value=ty==='cuotas'?String(cuoLeft(d)):'';const u=$('wUnk');u.checked=!!d.aprUnknown;$('wApr').disabled=u.checked;$('wApr').value=u.checked?'':fmtIn(d.apr);$('wUnkH').style.display=u.checked?'':'none';$('wMin').value=d.min?fmtIn(d.min):'';$('wDue').value=d.due||'';if($('wIns'))$('wIns').value=d.ins?fmtIn(d.ins):'';wizCuoPreview();window.scrollTo(0,0);}
 function wizErr(m){const e=$('wErr');if(e){e.textContent=m;e.scrollIntoView({block:'center'});}}
 function wizNext(){wizDir='fwd';const st=wiz.step;
   if(st===0){wiz.step=1;}
@@ -1702,11 +1732,11 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
     <button class="btn wide" data-action="wiz-next">${t('wz_start')}</button><button class="btn soft wide onb-2nd" data-action="wiz-exit">${t('wz_later')}</button></section>`;}
   else if(st===1){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz1_eb')}</div><h1 class="onb-q">${wiz.edit!=null?t('wz1_edit_h'):t('wz1_h',{n:wiz.debts.length+1})}</h1><p class="lead">${t('wz1_sub')}</p>
     ${wiz.debts.length?`<div class="wz-list"><div class="hint" style="margin-top:0">${t('wz_list_h')}</div>${wiz.debts.map((d,i)=>`<div class="wz-item${wiz.edit===i?' on':''}"><button class="wz-ed" data-action="wiz-edit" data-i="${i}"><span>${esc(d.name)} · ${money(d.balance)}</span></button><button class="wz-rm" data-action="wiz-rm" data-i="${i}">${t('wz_remove')}</button></div>`).join('')}<p class="hint" style="margin:4px 0 2px">${t('wz_list_edit_h')}</p></div>`:''}
-    <div><label>${t('f_type')}</label><div class="seg" id="wType"><button class="on" data-action="wiz-type" data-v="card">${t('type_card')}</button><button data-action="wiz-type" data-v="loan">${t('type_loan')}</button></div><p class="hint">${t('wz_type_h')}</p></div>
+    <div><label>${t('f_type')}</label><div class="seg" id="wType"><button class="on" data-action="wiz-type" data-v="card">${t('type_card')}</button><button data-action="wiz-type" data-v="loan">${t('type_loan')}</button><button data-action="wiz-type" data-v="cuotas">${t('type_cuotas')}</button></div><p class="hint" id="wTypeH">${t('wz_type_h')}</p><p class="hint" id="wCuoNote" style="display:none">${t('wz_cuo_note')}</p></div>
     <div><label for="wName">${t('f_name')}</label><input id="wName" placeholder="${t('name_ph')}" autocomplete="off"></div>
-    <div><label for="wBal">${t('wz_bal_l')}</label><input id="wBal" inputmode="decimal" autocomplete="off"><p class="hint">${t('wz_bal_h')}</p></div>
-    <div><label for="wApr">${t('wz_rate_l')}</label><input id="wApr" inputmode="decimal" autocomplete="off"><label class="wz-check"><input type="checkbox" id="wUnk"><span>${t('wz_rate_unknown')}</span></label><p class="hint" id="wUnkH" style="display:none">${t('wz_rate_unknown_h',{rate:String(capRate())})}</p><details class="wz-help"><summary>${t('wz_rate_where')}</summary><p class="hint">${t('wz_rate_help')}</p></details></div>
-    <div class="two"><div><label for="wMin" id="wMinL">${t('wz_min_card_l')}</label><input id="wMin" inputmode="decimal" autocomplete="off"></div><div><label for="wDue">${t('f_due')}</label><input id="wDue" inputmode="numeric" autocomplete="off"></div></div><p class="hint" id="wMinH">${t('wz_min_card_h')}</p>
+    <div id="wBalWrap"><label for="wBal">${t('wz_bal_l')}</label><input id="wBal" inputmode="decimal" autocomplete="off"><p class="hint">${t('wz_bal_h')}</p></div>
+    <div id="wAprWrap"><label for="wApr">${t('wz_rate_l')}</label><input id="wApr" inputmode="decimal" autocomplete="off"><label class="wz-check"><input type="checkbox" id="wUnk"><span>${t('wz_rate_unknown')}</span></label><p class="hint" id="wUnkH" style="display:none">${t('wz_rate_unknown_h',{rate:String(capRate())})}</p><details class="wz-help"><summary>${t('wz_rate_where')}</summary><p class="hint">${t('wz_rate_help')}</p></details></div>
+    <div class="two"><div><label for="wMin" id="wMinL">${t('wz_min_card_l')}</label><input id="wMin" inputmode="decimal" autocomplete="off"></div><div id="wLeftWrap" style="display:none"><label for="wLeft">${t('wz_cuo_left_l')}</label><input id="wLeft" inputmode="numeric" autocomplete="off"></div><div><label for="wDue" id="wDueL">${t('f_due')}</label><input id="wDue" inputmode="numeric" autocomplete="off"></div></div><p class="hint" id="wMinH">${t('wz_min_card_h')}</p><div class="result" id="wCuoR" style="display:none"></div>
     <div id="wInsWrap" style="display:none"><label for="wIns">${t('f_insm')}</label><input id="wIns" inputmode="decimal" autocomplete="off"><p class="hint">${t('wz_ins_h')}</p></div>
     <p class="onb-err" id="wErr" role="alert"></p>${wiz.edit!=null?`<button class="btn wide" data-action="wiz-add">${t('wz_save_edit')}</button><button class="btn soft wide onb-2nd" data-action="wiz-cancel-edit">${t('cancel')}</button>`:`<button class="btn wide" data-action="wiz-add">${t('wz_add_more')}</button><button class="btn soft wide onb-2nd" data-action="wiz-next">${t('wz_done_debts')}</button>`}</section>`;}
   else if(st===2){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz2_eb')}</div><p class="lead">${t(wizLive()>1?'wz2_fact':'wz2_fact_one',{mins:money(wizMins())})}</p><h1 class="onb-q">${t('wz2_h',{mins:money(wizMins())})}</h1><p class="hint">${t(wizLive()>1?'wz2_b':'wz2_b_one')}</p>
@@ -1748,6 +1778,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       ${wizLive()>1?`<p class="body">${t('wz_all',{m:monthsLabel(R.months)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
   v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
+  if(st===1){['wMin','wLeft','wDue'].forEach(k=>$(k).addEventListener('input',wizCuoPreview));}
   if(st===2){$('wBudget').addEventListener('input',wizBudgetPreview);wizBudgetPreview();}
   if(st===3){$('wFund').addEventListener('input',wizFundPreview);wizFundPreview();}
   const f=st===1?$('wBal'):st===2?$('wBudget'):st===3?$('wFund'):null;if(f&&st!==1)setTimeout(()=>f.focus(),250);}
@@ -1849,16 +1880,18 @@ function slotRoll(el,target){if(!el)return;const s=hrs(target);if(matchMedia('(p
 function shDebt(id,fo){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:'card',balance:'',apr:'',min:'',due:1,ins:0};const ty=debtType(d);
   openSheet(`<h3>${d.id?t('sh_debt_h'):t('sh_debt_new')}</h3>
   <div><label for="dName">${t('f_name')}</label><input id="dName" value="${esc(d.name)}" placeholder="${t('name_ph')}"></div>
-  <div><label>${t('f_type')}</label><div class="seg" id="dType" data-o="${esc(ty)}"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button></div></div>
-  <div class="two">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
-  <div class="two">${field('dMin',t('f_min'),d.min)}${field('dDue',t('f_due'),d.due,'inputmode="numeric"')}</div>
+  <div><label>${t('f_type')}</label><div class="seg" id="dType" data-o="${esc(ty)}"><button class="${ty==='card'?'on':''}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" data-action="dtype" data-v="loan">${t('type_loan')}</button><button class="${ty==='cuotas'?'on':''}" data-action="dtype" data-v="cuotas">${t('type_cuotas')}</button></div><p class="hint" id="dCuoH" style="display:${ty==='cuotas'?'':'none'}">${t('wz_cuo_note')}</p></div>
+  <div class="two" id="dBalRow" style="display:${ty==='cuotas'?'none':''}">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
+  <div class="two"><div><label for="dMin" id="dMinL">${t(ty==='cuotas'?'wz_cuo_l':'f_min')}</label><input id="dMin" inputmode="decimal" value="${esc(d.min??'')}"></div><div id="dLeftWrap" style="display:${ty==='cuotas'?'':'none'}">${field('dLeft',t('wz_cuo_left_l'),d.id&&ty==='cuotas'?cuoLeft(d):'','inputmode="numeric"')}</div>${field('dDue',t(ty==='cuotas'?'wz_cuo_due_l':'f_due'),d.due,'inputmode="numeric"')}</div>
   <div id="dInsWrap" style="display:${ty==='loan'?'':'none'}">${field('dIns',t('f_insm'),d.ins||0)}</div>
   <div class="btnrow"><button class="btn wide" data-action="debt-save" data-id="${esc(d.id)}">${t('save')}</button></div>
   ${d.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="debt-remove" data-id="${esc(d.id)}">${t('remove')}</button></div>`:''}`,null,fo?'#'+fo:null);}
-function debtSave(id){const name=cleanName($('dName').value)||t('sh_debt_new'),balance=num('dBal'),apr=num('dApr'),min=num('dMin'),due=Math.min(31,Math.max(1,Math.round(num('dDue'))||1)),type=(document.querySelector('#dType .on')||{dataset:{v:'loan'}}).dataset.v,ins=type==='loan'?Math.min(min,num('dIns')):0;
+function debtSave(id){const name=cleanName($('dName').value)||t('sh_debt_new'),type=(document.querySelector('#dType .on')||{dataset:{v:'loan'}}).dataset.v,C=type==='cuotas',left=C?Math.max(0,Math.round(num('dLeft'))):0,min=num('dMin'),balance=C?cents(min*left):num('dBal'),apr=C?0:num('dApr'),due=Math.min(31,Math.max(1,Math.round(num('dDue'))||1)),ins=type==='loan'?Math.min(min,num('dIns')):0;
   const fin=x=>isFinite(cents(x)); /* v7.50 · un saldo de 300 dígitos desbordaba al pasar a céntimos (g8-A4): ese campo no se guarda */
   if(id){const o=S.debts.find(x=>x.id===id); /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
-    if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(edited('dBal')&&fin(balance))o.balance=balance;if(edited('dApr')&&fin(apr)){o.aprUnknown=!!o.aprUnknown&&apr===o.apr;o.apr=apr;}if(edited('dMin')&&fin(min))o.min=min;if(edited('dDue'))o.due=due;
+    if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(edited('dMin')&&fin(min))o.min=min;if(edited('dDue'))o.due=due;
+    if(C){o.apr=0;o.aprUnknown=false;if((edited('dLeft')||edited('dMin')||edited('dType'))&&fin(o.min*left))o.balance=cents(o.min*left);} /* spec 6l · compra a cuotas: el saldo sale de cuota × cuotas que faltan */
+    else{if(edited('dBal')&&fin(balance))o.balance=balance;if(edited('dApr')&&fin(apr)){o.aprUnknown=!!o.aprUnknown&&apr===o.apr;o.apr=apr;}}
     o.ins=debtType(o)==='loan'?Math.min(o.min,edited('dIns')?num('dIns'):(o.ins||0)):0;}
   else if([balance,apr,min,ins].every(fin))S.debts.push({id:uid(),onb:false,name,type,balance,apr,min,due,ins});
   if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);}
@@ -1972,7 +2005,7 @@ function okShared(o){const I=/^[\w-]{1,40}$/,D=/^(\d{4,6}-\d\d-\d\d)?$/,ob=x=>!!
   s=x=>x===undefined||typeof x==='string',id=x=>typeof x==='string'&&I.test(x)&&!(x in {}),dt=x=>typeof x==='string'&&(D.test(x)||/^\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,6}$/.test(x)),ns=(e,ks)=>ks.every(k=>n(e[k])),p0=x=>x==null||typeof x==='number'&&isFinite(x)&&x>=0,ps=(e,ks)=>ks.every(k=>p0(e[k])),L=(x,f)=>Array.isArray(x)&&x.every(e=>ob(e)&&id(e.id)&&f(e));
   /* v7.50 · además del tipo, el rango: montos negativos, salario u horas en 0 y monedas con dígitos no entran (g5-A1, g5-A2); una moneda que esta versión no conoce sí, para que un teléfono viejo no se desconecte (v7.46); lo que sale del ahorro sí es negativo */
   return ob(o)&&['payday'].every(k=>n(o[k]))&&ps(o,['essentials','budget','aguinaldo'])&&['salary','hours'].every(k=>o[k]==null||typeof o[k]==='number'&&isFinite(o[k])&&o[k]>0)&&(o.cur===undefined||typeof o.cur==='string'&&/^[^\s\d<>&"'`=]{1,5}$/.test(o.cur)&&!(o.cur in {}))&&(o.method===undefined||typeof o.method==='string'&&/^[a-z_]{1,20}$/.test(o.method))
-    &&L(o.debts,d=>s(d.name)&&(d.type===undefined||typeof d.type==='string'&&/^[a-z_]{1,20}$/.test(d.type))&&ns(d,['due'])&&ps(d,['balance','apr','min','ins']))
+    &&L(o.debts,d=>s(d.name)&&(d.type===undefined||typeof d.type==='string'&&/^[a-z_]{1,20}$/.test(d.type))&&ns(d,['due'])&&ps(d,['balance','apr','min','ins'])&&(d.type!=='cuotas'||!(d.apr>0)&&d.min>0)) /* spec 6l · una compra a cuotas llega con tasa 0 y su cuota; si no, no entra */
     &&L(o.payments,p=>(p.debt===undefined||id(p.debt))&&dt(p.date)&&typeof p.total==='number'&&p.interest!==null&&p.ins!==null&&ps(p,['total','interest','ins'])&&s(p.name)&&(p.gave===undefined||Array.isArray(p.gave)&&p.gave.every(id)))
     &&L(o.yearly,y=>s(y.name)&&ns(y,['month'])&&ps(y,['amount'])&&(y.paid===undefined||dt(y.paid)))
     &&ob(o.fund)&&ps(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)&&(x.gave===undefined||Array.isArray(x.gave)&&x.gave.every(id))))
@@ -2072,7 +2105,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-add':{const r=wizRead();if(r.err){wizErr(r.err);break;}if(r.empty){wizErr(t('wz_err_bal'));break;}wizDir='fwd';if(wiz.edit!=null){const o=wiz.debts[wiz.edit];if(!$('wName').value.trim())r.d.name=o.name;wiz.debts[wiz.edit]={...o,...r.d,id:o.id};wiz.edit=null;}else wiz.debts.push(r.d);render();break;}
     case 'wiz-edit':{const i=+b.dataset.i;wiz.edit=i;wizDir='none';render();wizFill(wiz.debts[i]);break;}
     case 'wiz-cancel-edit':wiz.edit=null;wizDir='none';render();break;
-    case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>x.classList.toggle('on',x===b));const L=b.dataset.v==='loan';$('wInsWrap').style.display=L?'':'none';$('wMinL').textContent=t(L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(L?'wz_min_loan_h':'wz_min_card_h');break;}
+    case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>x.classList.toggle('on',x===b));wizTypeUI(b.dataset.v);break;}
     case 'jar-demo':jarDemo(b.dataset.name);break;
     case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const was=new Set(ACH.filter(a=>a.done()).map(a=>a.id));const d=S.debts.find(x=>x.id===last.debt),k=principalOf(last);if(d&&isFinite(cents(d.balance+k)))d.balance=cents(d.balance+k); /* v7.25 · en céntimos: el saldo vuelve exacto */S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);if(!a)return false;const dio=last.gave?last.gave.includes(id):was.has(id);return !dio||a.done();}); /* v7.25 · solo se van los stickers que ese pago dio (pagos viejos sin «gave»: los que dejaron de cumplirse) */save();render(true);toast(t('undo_done'));});break;}
     case 'backup':downloadFile('homecoming-respaldo-'+localISO()+'.json',JSON.stringify(S,null,2),'application/json');break;
@@ -2123,7 +2156,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'extra':shExtra();break;
     case 'extra-confirm':extraConfirm();break;
     case 'yrep':document.querySelectorAll('#yRep button').forEach(x=>x.classList.toggle('on',x===b));break;
-    case 'dtype':document.querySelectorAll('#dType button').forEach(x=>x.classList.toggle('on',x===b));$('dInsWrap').style.display=b.dataset.v==='loan'?'':'none';break;
+    case 'dtype':{document.querySelectorAll('#dType button').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v,C=v==='cuotas';$('dInsWrap').style.display=v==='loan'?'':'none';$('dBalRow').style.display=C?'none':'';$('dLeftWrap').style.display=C?'':'none';$('dCuoH').style.display=C?'':'none';$('dMinL').textContent=t(C?'wz_cuo_l':'f_min');document.querySelector('label[for=dDue]').textContent=t(C?'wz_cuo_due_l':'f_due');break;}
     case 'edit':shDebt(id,b.dataset.f);break;
     case 'dhist':shHist(id,b.dataset.p);break;
     case 'debt-save':debtSave(id);break;
