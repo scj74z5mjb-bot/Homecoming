@@ -264,6 +264,27 @@ async def main():
       assert vistos==espera,{k:(vistos.get(k),espera[k]) for k in espera if vistos.get(k)!=espera[k]}
       allerr+=errs+e2; await ctx.close(); await ctx2.close()
 
+    # 9 · unión con el prototipo (spec 6l, compra a cuotas): «cuántas cuotas quedan» es un campo nuevo que también se llena solo,
+    #     al editar en Armá tu plan (wizFill, #wLeft) y en la hoja de la deuda (#dLeft). Con 1e21 cuotas tampoco «1e+21»;
+    #     y una compra normal sigue diciendo «6», como String().
+    if quiero('cuotas'):
+      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      res={}
+      for nom,bal,mn,esp in (('grande',1e21,1,1e21),('normal',60000,10000,6)):
+        await pg.evaluate("([b,m])=>{S.debts=S.debts.filter(d=>d.id!=='dq');S.debts.push({id:'dq',name:'Tele',type:'cuotas',onb:false,balance:b,apr:0,min:m,due:5,ins:0});save();closeSheet(true);wiz=null;render();}",[bal,mn]); await pg.wait_for_timeout(250)
+        await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+        i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='dq')"); assert i>=0,'la compra a cuotas no está en Armá tu plan'
+        await pg.click(f'#view .wz-item [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
+        wl=await pg.evaluate("$('wLeft').value")
+        await pg.evaluate("closeSheet(true);wiz=null;render();shDebt('dq')"); await pg.wait_for_timeout(350)
+        dl=await pg.evaluate("$('dLeft').value")
+        res[nom]={'wLeft':wl,'dLeft':dl}
+        assert sin_e(wl) and sin_e(dl) and cerca(await pg.evaluate("v=>Number(v)",wl),esp) and cerca(await pg.evaluate("v=>Number(v)",dl),esp),(nom,res[nom])
+        if nom=='normal': assert wl=='6' and dl=='6',(nom,res[nom])
+        await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
+      R['cuotas']=res; res['errores']=errs
+      allerr+=errs; await ctx.close()
+
     R['errores']=allerr
     assert not allerr,allerr
     await b.close()
