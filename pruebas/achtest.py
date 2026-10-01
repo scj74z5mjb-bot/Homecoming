@@ -192,9 +192,23 @@ async def main():
     R['tocable_al_abrir']=T320
     R['tocable_al_abrir_ok']=all(not v['errores'] and v['ancho']<=int(k.split('x')[0]) for k,v in T320.items()) and all(v['ve'] and v['tarrito']<190 for k,v in T320.items() if k.startswith('320x568')) and all(v['tarrito']==190 for k,v in T320.items() if not k.startswith('320x')) \
       and all(v['ve'] for k,v in T320.items() if k.startswith(('390x844','430x932')))  # ronda 2 del adversario (M-N2) · en las pantallas altas la puerta también se ve al abrir, y se sigue exigiendo
+    # ronda 2 del adversario (M-N1) · en la fila de tres, ningún nombre de logro se parte a media palabra sin guion (a 320 y 340, «Madrugador» medía 81 px en una
+    # columna de 70 y quedaba «Madrugad / or»). Se pone cada uno de los 26 nombres, en español y en inglés, en la primera cajita de la fila y se busca, letra por letra,
+    # dónde cambia de renglón: solo vale después de un espacio, de un guion o de un guion suave (U+00AD, que se ve como «-» solo si ahí se parte).
+    # De cada letra cuenta su último rectángulo: la letra que sigue a un guion suave partido trae uno extra en el renglón de arriba (el del guion)
+    CORTES="(()=>{const fc=document.querySelector('.stk-tira figcaption'),tn=fc.firstChild,orig=tn.textContent,out=[];for(const l of ['es','en'])for(const a of ACH){const s=I18N[l]['ach_'+a.id];tn.textContent=s;const r=document.createRange();let top=null;for(let i=0;i<s.length;i++){r.setStart(tn,i);r.setEnd(tn,i+1);const c=[...r.getClientRects()].filter(q=>q.width);if(!c.length)continue;const y=Math.round(c[c.length-1].top);if(top!==null&&y>top+2&&!/[\\s\\-\\u00ad]/.test(s[i-1])&&s[i]!==' ')out.push(l+':'+a.id+':'+s.slice(0,i)+'|'+s.slice(i));top=y;}}tn.textContent=orig;return {col:Math.round(fc.getBoundingClientRect().width),out};})()"
+    TC={}
+    for W_ in (320,340,360):
+      ctx=await b.new_context(viewport={'width':W_,'height':700},locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page(); e5=[]
+      pg.on('pageerror',lambda e:e5.append(str(e)))
+      await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
+      await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};loadDemo('small');S.nameAsked=true;S.toured=true;S.tips={progress:true};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
+      TC[W_]=await pg.evaluate(CORTES); TC[W_]['errores']=e5; await ctx.close()
+    R['tira_cortes']=TC
+    R['tira_cortes_ok']=all(v['out']==[] and not v['errores'] for v in TC.values())
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
     # v7.52 · lo de Progreso B se verifica con assert (lo de antes se sigue leyendo en el JSON)
-    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_','prog_h','hoja_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
+    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_','prog_h','hoja_','tira_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
     malos=[k for k in CHEQUEOS if R.get(k) is not True]+[k for k in R if (k.startswith('errors') or k=='layout') and R[k]]
     assert not malos, malos
 asyncio.run(main())
