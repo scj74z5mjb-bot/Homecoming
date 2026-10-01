@@ -804,6 +804,18 @@ El spec 6l no las decía y los agentes tuvieron que decidirlas. Están construid
 - **«Esas van solas, con su cuota, mientras te quede una deuda con intereses»**: la frase solo dice lo que hace el motor (6l D1).
 - **En inglés**, el día de la deuda lleva ordinal en todas partes («due on the 5th»), y lo de más es «what you add on top», no «extra».
 
+### G. El recorrido no se mueve ni se rompe al bajar la pantalla (pedido de Wilmer, 2026-10-01, con dos grabaciones del prototipo en su iPhone)
+
+Lo que se ve en los videos (cuadro por cuadro, 6 por segundo): con el recorrido abierto la página se puede bajar; el marco que ilumina y la tarjeta del recorrido se quedan atrás y después saltan, el marco termina alrededor de otra cosa («Ver los 3 pagos del mes», «Todo lo que estás pagando»), la tarjeta tapa lo que explica, y al soltar todo vuelve de golpe. En Deudas, el consejo «Tu plan» ilumina solo «₡520,000» y la tarjeta del recorrido tapa el resto de la tarjeta del plan.
+
+Se construye en el prototipo:
+- **Nada se queda atrás ni salta.** El marco y la tarjeta del recorrido van pegados a lo que iluminan mientras la pantalla se mueve (o la pantalla no se mueve mientras el paso está abierto: lo decide la investigación, con lo que funcione mejor en Safari del iPhone). Sin saltos al soltar.
+- **Animaciones suaves:** al pasar de un paso a otro, el marco se desliza y cambia de tamaño (transformaciones, 250–350 ms); la tarjeta se desvanece y aparece donde va. Con «reducir movimiento», sin animación.
+- **La tarjeta del recorrido nunca tapa lo que ilumina:** va arriba o abajo según dónde haya lugar; si lo iluminado es muy alto, la tarjeta va abajo, fija, y lo iluminado arriba.
+- **«Tu plan» muestra la tarjeta entera**, no solo el monto. El monto se destaca de otra forma, y hay cuatro formas para que Wilmer elija probándolas en el teléfono (el prototipo trae un selector solo para esto): (A) la tarjeta entera iluminada y el monto con un subrayado de color que se dibuja una vez; (B) la tarjeta entera y el monto con un fondo de resaltador detrás, como marcador; (C) la tarjeta entera y el monto que crece un poco y vuelve, una vez; (D) la tarjeta entera y una etiqueta corta con flecha que señala el monto («Esto pagás al mes»).
+- Lo mismo vale para todos los pasos y consejos de las cuatro pestañas.
+- **«Más abajo» se queda como está** (Wilmer, 2026-10-01: le gusta, aunque tape una línea al abrir).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
