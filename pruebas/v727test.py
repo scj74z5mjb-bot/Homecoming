@@ -58,6 +58,19 @@ async def main():
     cmp=await pg.evaluate("(()=>{const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');return Math.round((Sn.interest-A.interest)/hourly());})()")
     txt=await pg.inner_text('#view')
     R['plan_cmp_same_rule']=(cmp>=1)==('menos de intereses en total' in txt) and ('casi lo mismo' in txt)==(abs(cmp)<1)
+    # v7.52 · ronda 2 de F3: en «Tus deudas», una deuda en ₡0 no dice «toca pagar el {día}» ni su cuota o mínimo; dice «Esta deuda ya está en cero.» (dh_zero). Las que tienen saldo siguen con «toca pagar el {día}» (spec 6l A, G0)
+    FILAS="[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.balance>.005,d.type,b.querySelector('.name small').textContent]})"
+    def filas_ok(fs,cero,toca):
+      z=[f for f in fs if not f[0]]; v=[f for f in fs if f[0]]
+      return len(z)>=1 and len(v)>=1 and all(f[2]==cero for f in z) and all(toca in f[2] for f in v)
+    fz=await pg.evaluate(FILAS)
+    await pg.evaluate("S.debts.find(d=>d.type==='loan'&&d.balance>.005).balance=0;render()"); await pg.wait_for_timeout(200)
+    fz2=await pg.evaluate(FILAS)
+    await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
+    fz_en=await pg.evaluate(FILAS)
+    R['zero_debt_rows']={'es':fz2,'en':fz_en}
+    R['zero_debt_row_no_due']=filas_ok(fz,'Esta deuda ya está en cero.','toca pagar el ') and filas_ok(fz2,'Esta deuda ya está en cero.','toca pagar el ') and {f[1] for f in fz2 if not f[0]}=={'card','loan'} and not any('toca pagar' in f[2] for f in fz2 if not f[0])
+    R['zero_debt_row_no_due_en']=filas_ok(fz_en,'This debt is already at zero.','due on the ') and not any('due on' in f[2] for f in fz_en if not f[0])
     R['errors_text']=errs; await ctx.close()
 
     # 3) arte de noche: el papel del calendario y del papelito queda blanco (como de día)
