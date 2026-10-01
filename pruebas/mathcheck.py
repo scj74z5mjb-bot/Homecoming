@@ -103,6 +103,18 @@ for k in range(44):
         debts.append({'id':f'h{j}','name':f'H{j}','type':random.choice(['card','loan']),'balance':bal,'apr':apr,'min':max(5000,round(bal*random.uniform(.02,.08),-3)),'due':random.randint(1,28),'ins':0})
     random.shuffle(debts); mins=sum(d['min'] for d in debts)
     cuotas_cases.append((debts,mins+random.choice([0,10000,20000,50000,150000])))
+# cierre (B6) · «Terminás todo» (planEndLabel, pasos 2 y 5): el mes de la última deuda con saldo, contando un mes más si su pago de este mes ya está anotado.
+# Una deuda que ya quedó en cero este mes no corre la fecha. Deudas en cero (con o sin pago anotado), que terminan este mes con su pago, y pagos anotados al azar.
+random.seed(19); fin_cases=[]
+for k in range(160):
+    debts,budget=random.choice(cases+cuotas_cases); debts=[dict(d) for d in debts]; paid=[]; todo_este_mes=random.random()<.4
+    for d in debts:
+        r=random.random(); room=d['min']-d['ins']
+        if r<.3: d['balance']=0
+        elif (todo_este_mes or r<.55) and room>=2000: d['balance']=max(1000,math.floor(room*random.uniform(.3,.9)/1000)*1000)   # su pago de este mes la deja en cero
+        paid.append(random.random()<.45)
+    if all(d['balance']<=.005 for d in debts): continue
+    fin_cases.append((debts,sum(due_min(d) for d in debts)+random.choice([0,0,5000,20000,100000]),paid))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME); pg=await b.new_page()
@@ -112,6 +124,8 @@ async def main():
         res3=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const R=simulate(d,b,m,{trace:true});return [R.ok,R.ok?R.months:null,R.interest,R.payoff,R.alloc,R.target];}))",cuotas_cases)
         # 6l · opts.hits: la lista de cada mes; el orden de ataque (cada deuda la primera vez que recibe plata de más) sale de ella
         res4=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const h=[],R=simulate(d,b,m,{hits:h}),R0=simulate(d,b,m),q=[];h.forEach(l=>l.forEach(i=>{if(!q.includes(i))q.push(i)}));return [q,R.ok===R0.ok&&R.months===R0.months&&R.interest===R0.interest&&JSON.stringify(R.payoff)===JSON.stringify(R0.payoff),h];}))",cases+cuotas_cases)
+        # cierre (B6) · la fecha de «Terminás todo» con los pagos de este mes anotados (S.payments solo mientras se lee la fecha); hoy y los nombres de los meses salen de la página
+        res5=await pg.evaluate("cs=>{S.lang='es';const keep=S.payments,ym=localISO().slice(0,7),out=cs.map(([d,b,pd])=>['snowball','avalanche'].map(m=>{S.payments=d.map((x,i)=>pd[i]?{id:'pm'+i,debt:x.id,date:ym+'-01',total:1,interest:0,ins:0}:null).filter(Boolean);const R=simulate(d,b,m),L=R.ok?planEndLabel(d,R):null;S.payments=keep;return [R.ok,L];}));return [today().getFullYear(),today().getMonth(),t('month_names').split(','),out];}",fin_cases)
         await b.close()
     bad=0; worst=0; checked=0; okcount=0
     for (debts,budget),r in zip(cases,res):
@@ -151,7 +165,23 @@ async def main():
             if not same: seq_changes+=1
             if h!=ph or (pr[0] and len(ph)!=pr[1]): hits_bad+=1   # la misma lista mes a mes, y una por cada mes del plan
             hits_months+=len(h)
-    out={'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months}
-    print(json.dumps(out))
-    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0, out
+    # cierre (B6) · «Terminás todo»: N = el mes en que la última deuda con saldo queda en cero; la fecha corre un mes si esa deuda ya tiene anotado su pago de este mes.
+    # Una deuda en cero no cuenta, aunque tenga su pago anotado (antes corría la fecha cuando todo lo demás terminaba este mes)
+    Y0,M0,names,r5=res5; fin_n=0; fin_bad=0; fin_b6=0; fin_ex=[]
+    for (debts,budget,paid),r in zip(fin_cases,r5):
+        for m,(ok,label) in zip(['snowball','avalanche'],r):
+            pok,pm,pi,pp=sim(debts,budget,m)[:4]
+            if ok!=pok: fin_bad+=1; continue
+            if not ok: continue
+            live=[i for i,d in enumerate(debts) if d['balance']>.005]
+            n=max(pp[debts[i]['id']] for i in live); e=max(pp[debts[i]['id']]-1+(1 if paid[i] else 0) for i in live)
+            want=f"({names[(M0+e)%12]} de {Y0+(M0+e)//12})"; fin_n+=1
+            if n==1 and any(paid[i] and d['balance']<=.005 for i,d in enumerate(debts)): fin_b6+=1   # el caso de B6: una en cero con su pago y todo lo demás termina este mes
+            if want not in label or not label.startswith(f'{n} mes'):
+                fin_bad+=1
+                if len(fin_ex)<3: fin_ex.append([label,want,n])
+    out={'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
+         'plan_end_scenarios':fin_n,'plan_end_mismatches':fin_bad,'plan_end_zero_paid_ends_this_month':fin_b6,'plan_end_examples':fin_ex}
+    print(json.dumps(out,ensure_ascii=False))
+    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fin_bad==0 and fin_b6>0, out
 asyncio.run(main())

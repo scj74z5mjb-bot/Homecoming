@@ -1842,7 +1842,9 @@ function monthsLabel(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMon
 /* spec 6l (B5, con el pago anotado) · el mes 1 del motor es este mes. Si el pago de este mes de una deuda ya está anotado, su mes 1 es el que viene:
    la fecha corre un mes, igual que «Termina en» y el .ics de una compra a cuotas. «N meses» siguen siendo los pagos que le faltan */
 function debtEndLabel(d,R){return monthsLabel(R.payoff[d.id],monthRegular(d).length?1:0);}
-function planEndLabel(ds,R){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(p>0&&monthRegular(d).length&&p+1>m+sh){m=p;sh=1;}});return monthsLabel(m,sh);}
+/* B6 (verificación 3 del paso de cuotas) · una deuda que ya quedó en cero este mes no corre la fecha: terminó este mes. Para el motor entra con payoff 1 y,
+   con su pago anotado, «Terminás todo» decía el mes que viene cuando todo lo demás terminaba este mes */
+function planEndLabel(ds,R){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(d.balance>.005&&p>0&&monthRegular(d).length&&p+1>m+sh){m=p;sh=1;}});return monthsLabel(m,sh);}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
 function stepsList(){const L=[],mp=monthPayments(),pend=mp.filter(x=>!x.paid),mi=monthInterest(),now=today(),mo=now.getMonth(),dm=S.dismissed||{};
   if(S.debts.some(d=>d.balance>.005)&&S.budget<=monthCost())L.push({k:'under',t:t('st_under_t'),b:t('st_under_b'),a:'data-action="tab" data-tab="debts"'});

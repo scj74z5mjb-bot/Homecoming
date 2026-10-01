@@ -311,6 +311,37 @@ async def main():
     R['errs_b5d']=errs; assert not errs, errs
     await ctx.close()
 
+    # (e) B6 (verificación 3 del paso de cuotas): una deuda que ya quedó en cero este mes con su pago anotado no corre la fecha final (10 de octubre).
+    # Todo lo demás termina este mes: la línea del paso 2 y «Terminás todo» del paso 5 dicen octubre, igual que «… queda en cero». Con una compra a cuotas, una tarjeta
+    # o un préstamo en cero. Control: la que tiene su pago anotado y todavía saldo sí corre un mes (SUPUESTO 33): noviembre.
+    ctx,pg,errs=await nueva(430,900,clock='2026-10-10T10:00:00-06:00')
+    Q="{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}"
+    for caso,debts,pays,budget,mes,esp5 in [
+      ('cuotas_cero',"[{id:'q0',name:'Zapatos',type:'cuotas',balance:0,apr:0,min:15000,due:5,ins:0},"+Q+"]","[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",45000,'octubre',
+       ['Tele queda en cero en 1 mes (octubre de 2026).','Terminás todo en 1 mes (octubre de 2026).']),
+      ('cuotas_cero_una',"[{id:'q0',name:'Zapatos',type:'cuotas',balance:0,apr:0,min:15000,due:5,ins:0},{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0}]",
+       "[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",25000,'octubre',['Lentes queda en cero en 1 mes (octubre de 2026).']),
+      ('tarjeta_cero',"[{id:'t0',name:'Tarjeta',type:'card',balance:0,apr:36,min:20000,due:3,ins:0},"+Q+"]","[{id:'p0',debt:'t0',date:'2026-10-03',total:20000,interest:0,ins:0}]",45000,'octubre',
+       ['Tele queda en cero en 1 mes (octubre de 2026).','Terminás todo en 1 mes (octubre de 2026).']),
+      ('prestamo_cero',"[{id:'l0',name:'Préstamo',type:'loan',balance:0,apr:18,min:30000,due:2,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:20000,apr:36,min:20600,due:22,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}]",
+       "[{id:'p0',debt:'l0',date:'2026-10-02',total:30000,interest:400,ins:0}]",40600,'octubre',['Tarjeta queda en cero en 1 mes (octubre de 2026).','Terminás todo en 1 mes (octubre de 2026).']),
+      ('control_con_saldo',"[{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:5,ins:0}]",
+       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Tele queda en cero en 1 mes (noviembre de 2026).','Terminás todo en 1 mes (noviembre de 2026).'])]:
+      await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      r={}
+      await pg.fill('#wBudget','0'); await pg.wait_for_timeout(200); r['paso2']=await pg.evaluate("($('wBudgetR')||{}).textContent||''")
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+      if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
+      r['step']=await pg.evaluate("wiz&&wiz.step")
+      r['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero|Terminás todo/.test(s))")
+      R['b6_'+caso]=r
+      assert r['step']==5 and r['paso2']==f'Pagando ₡{budget:,} al mes, terminás en 1 mes ({mes} de 2026).', r
+      assert all(any(x in s for s in r['paso5']) for x in esp5) and (len(esp5)>1 or not any('Terminás todo' in s for s in r['paso5'])), r
+      await pg.evaluate("wiz=null;render()")
+    R['errs_b6']=errs; assert not errs, errs
+    await ctx.close()
+
     # 7 · paso 1 de Armá tu plan: tres cajas, saldo derivado, mes de la última cuota, editar y error sin cuotas; a 320 nada se sale
     for W in (390,320):
       ctx,pg,errs=await nueva(W)
