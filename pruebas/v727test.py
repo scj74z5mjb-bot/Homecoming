@@ -198,6 +198,11 @@ async def main():
     z1e=await paso4con([Dd('a','Mom',200000,0,6549,'loan'),Dd('b','Card',1200000,32,81366),Dd('c','Shoes',240000,0,40000,'cuotas')],131805,'en'); z1em=await pg.evaluate(MESES)
     R['b7_mama_0_cuotas_en']=z1e['h1']=='I suggest starting with Mom' and z1e['why']=='It is the smallest, not counting installment purchases: you see it at zero in '+z1em+'. Starting with the most expensive would save you ₡28,753 in interest, less than a week of your work.' and 'charge interest' not in z1e['why']
     await pg.evaluate("wiz=null;S.lang='es';save();render()")
+    # …y si la única deuda que no es compra a cuotas es un préstamo al 0 %, nadie cobra intereses: Tu plan no dice que ese préstamo «es la única que cobra intereses»
+    # y lo de más va a la más pequeña, aunque sea una compra a cuotas (rank, spec 6l D1)
+    await pg.evaluate("closeSheet();wiz=null;loadDemo('cards');S.debts="+json.dumps([Dd('a','Mamá',200000,0,20000,'loan'),Dd('c','Zapatos',30000,0,10000,'cuotas')],ensure_ascii=False)+";S.payments=[];S.budget=40000;S.method='snowball';save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    d1=await pg.evaluate("[($('planOrder')||{textContent:''}).textContent,(document.querySelector('#planCard .chips.order + .hint')||{textContent:''}).textContent]")
+    R['cuo_one_loan_at_0']=d1[0].startswith('Primero Zapatos, la más pequeña. Queda en cero en unos ') and d1[1]=='Tus compras a cuotas no cobran intereses: los dos órdenes dan lo mismo y lo de más va a la más pequeña.' and 'es la única que cobra intereses' not in d1[1]
     # Camino C, ronda 3 (B3): el orden en que quedan en cero no es el plan. Dos deudas que los mínimos dejan en cero en el mismo orden, pero lo de más va a deudas distintas:
     # el paso 4 dice el ahorro (₡387,918, 56 horas) y ofrece la otra; nunca «de cualquier forma»
     b3=await paso4con([Dd('a','Préstamo del carro',900000,12,21048,'loan'),Dd('b','Tarjeta',1500000,30,37212)],67424)
