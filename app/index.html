@@ -2113,7 +2113,7 @@ function mergeList(b,l,r){const B=new Map(b.map(x=>[x.id,x])),L=new Map(l.map(x=
   for(const id of [...r.map(x=>x.id),...l.map(x=>x.id).filter(i=>!R.has(i))]){const x=B.get(id),y=L.get(id),z=R.get(id);
     if(y===undefined){if(x!==undefined)continue;out.push(z);} /* v7.43 · si estaba en la versión común y un lado lo borró, gana el borrado aunque el otro lo haya cambiado: antes una deuda pagada y borrada volvía con el saldo viejo, y un pago deshecho revivía (syn-09) */
     else if(z===undefined){if(x!==undefined)continue;out.push(y);}
-    else out.push(x===undefined?y:merge3(x,y,z));}
+    else{const m=x===undefined?y:merge3(x,y,z);if(m&&m.type==='cuotas'&&m.apr!==0)Object.assign(m,{apr:0,aprUnknown:false});out.push(m);}} /* spec 6l (M4 de la verificación 7) · un teléfono la pasó a compra a cuotas y el otro le cambió la tasa: gana la compra a cuotas, sin interés (okShared rechaza una con tasa) */
   return out;}
 function merge3(b,l,r,k){if(SJ(l)===SJ(r))return l;if(SJ(l)===SJ(b))return r;if(SJ(r)===SJ(b))return l;
   if(k==='balance'&&[b,l,r].every(x=>typeof x==='number'))return cents(Math.max(0,l+r-b));
