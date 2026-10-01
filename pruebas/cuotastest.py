@@ -46,7 +46,8 @@ async def main():
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
     R['deudas_hours']=await pg.evaluate("$('totalCard').textContent")
     tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
-    assert str(tot) in R['deudas_hours'] and '₡1,810,920' in R['deudas_hours'], (R['deudas_hours'],tot)
+    # unión con el carril 1 (spec 6l A, F3 · D2-A): Deudas ya no muestra horas; el total en plata sigue contando las compras a cuotas
+    assert '₡1,810,920' in R['deudas_hours'] and str(tot) not in R['deudas_hours'] and not __import__('re').search(r'\d\s*h\b',R['deudas_hours']), (R['deudas_hours'],tot)
     # grupo «Tus cuotas · {al mes}» con una fila por compra
     R['grupo']=await pg.evaluate("($('cuoGroup')||{}).textContent||''")
     assert R['grupo']=='Tus cuotas · ₡115,000 al mes', R['grupo']
@@ -67,7 +68,7 @@ async def main():
     # 4 · la hoja de la compra: cuota, cuotas que faltan, sin tasa
     await pg.evaluate("shHist('k2')"); await pg.wait_for_timeout(300)
     R['hoja']=await pg.evaluate("[...document.querySelectorAll('#sheet .dv .runway')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
-    assert R['hoja']==['Saldo₡400,000','Cuota al mes₡40,000','Cuotas que faltan10','Día de pago5'], R['hoja']
+    assert R['hoja']==['Saldo₡400,000','Cuota al mes₡40,000','Cuotas que faltan10','Día que toca pagar5'], R['hoja']  # unión con el carril 1 (spec 6l A, F3 · G0): para la deuda, «toca pagar»; «día de pago» es el de la persona
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
 
     # 5 · «Ya pagué» en una compra a cuotas: sin campo de intereses ni pólizas; pagar baja exactamente una cuota
@@ -242,7 +243,8 @@ async def main():
     R['errs_b5a']=errs; assert not errs, errs
     await ctx.close()
     # (b) hoja de Deudas el 10 de octubre: Tele, ₡15,000, falta 1, día 5, sin anotar → termina este mes en todas partes; el .ics no la avisa. En español y en inglés
-    for lang,linea,aviso,lista,rotulo in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Este mes terminás una: Tele. Desde noviembre te quedan ₡15,000 más al mes.','vence el 5','¿Cuántas cuotas faltan, contando la de este mes?'),
+    # unión con el carril 1: la lista del mes vive en su hoja (Hoy A, shMonth) y la fila dice «toca pagar el 5» (G0)
+    for lang,linea,aviso,lista,rotulo in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Este mes terminás una: Tele. Desde noviembre te quedan ₡15,000 más al mes.','toca pagar el 5','¿Cuántas cuotas faltan, contando la de este mes?'),
                                    ('en','You still owe ₡15,000. It ends in October 2026.','This month you finish one: Tele. From November on you have ₡15,000 more a month.','due on the 5th',"How many installments are left, counting this month's?")]:
       ctx,pg,errs=await nueva(390,844,lang,clock='2026-10-10T10:00:00-06:00')
       await pg.evaluate("S.debts=[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}];S.payments=[];S.budget=25000;S.planDone=true;save();tab='debts';render()"); await pg.wait_for_timeout(250)
@@ -253,7 +255,7 @@ async def main():
       assert R['b5_b_rotulo_'+lang]==rotulo, R['b5_b_rotulo_'+lang]
       await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(600)
       await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
-      r=[hl,await pg.evaluate("($('cuoCard')||{}).textContent||''"),await pg.evaluate("[...document.querySelectorAll('#payList .row-btn')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()).filter(s=>/Tele/.test(s))"),
+      r=[hl,await pg.evaluate("($('cuoCard')||{}).textContent||''"),await pg.evaluate("(shMonth(),(x=>(closeSheet(true),x))([...document.querySelectorAll('#sheetBody #payList .row-btn')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()).filter(s=>/Tele/.test(s))))"),
          await pg.evaluate(ICS+"('Tele')"),await pg.evaluate("(c=>[c.split('BEGIN:VEVENT').length,c.split('END:VEVENT').length])(remindersICS())"),
          await pg.evaluate("(d=>{shDebt(d.id);const x=$('dCuoR').textContent;closeSheet(true);return x})(S.debts.find(d=>d.name==='Tele'))")]
       R['b5_b_'+lang]=r
