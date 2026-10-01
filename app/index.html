@@ -397,11 +397,11 @@ h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-ti
    y la puerta «Cuánto del camino llevás» queda en la primera pantalla. En los demás tamaños, también en Safari con sus barras, el tarrito queda de 190 px, el aprobado.
    Achicar el tarrito a 320 es decisión de Wilmer (ABANICO §4): sin su sí, se quita esta regla */
 @media (max-width:359px){
-  #jarHero{text-align:left;padding:14px 16px 10px}
+  #jarHero{text-align:left;padding:8px 16px 10px}
   #jarHero p.body{margin-top:6px!important}
   #jarHero .jar-r,#jarHero>svg{float:right;width:104px;margin:-4px -6px 2px 6px}
   #jarHero .burst{left:auto;right:62px;top:56px}
-  #jarHero .door{clear:both;margin-top:6px}
+  #jarHero .door{clear:both;margin-top:6px;padding:0} /* unión · la puerta única trae 6 px arriba y abajo y «¿Cómo funciona esta pantalla?» es puerta de 44 px: sin esto, con «El de siempre» la puerta quedaba 15 px bajo las pestañas a 320 × 568 */
 }
 /* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
 input,select{padding:11px 12px}
