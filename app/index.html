@@ -1293,7 +1293,7 @@ const door=(act,label,cls,extra)=>`<button class="door${cls?' '+cls:''}" data-ac
    con otra moneda, el primer carácter que no sea letra («MX$» → «$»); si no hay ninguno, la primera letra. */
 function curSym(){const c=String(S.cur||'₡');if(c==='₡')return '¢';const a=[...c],ch=a.find(x=>!/[A-Za-z\u00C0-\u024F]/.test(x));return ch||a[0]||'';}
 function renderNav(){const items=[['today','tab_today','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['debts','tab_debts','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['savings','tab_savings',`<path d="M9.5 3h5l-2 3.5h-1z"/><path d="M11.5 6.5h1c3.8 3.4 6 6.5 6 9.4A4.8 4.8 0 0 1 13.7 21h-3.4A4.8 4.8 0 0 1 5.5 15.9c0-2.9 2.2-6 6-9.4z"/><text class="sym" x="12" y="17.6" text-anchor="middle">${esc(curSym())}</text>`],['progress','tab_progress','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
-  $('nav').innerHTML=items.map(([k,l,p])=>`<button class="tab ${tab===k?'on':''}" data-action="tab" data-tab="${k}"><svg viewBox="0 0 24 24">${p}</svg>${t(l)}</button>`).join('');}
+  $('nav').innerHTML=items.map(([k,l,p])=>`<button class="tab ${tab===k?'on':''}" data-action="tab" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${t(l)}</button>`).join('');}
 
 function vToday(){
   const mp=monthPayments(),pend=mp.filter(x=>!x.paid),next=pend[0],total=mp.reduce((s,x)=>s+x.amount,0),paid=mp.filter(x=>x.paid).reduce((s,x)=>s+x.paidTotal,0);

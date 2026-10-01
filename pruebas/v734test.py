@@ -20,7 +20,7 @@ async def main():
 
     # 1) la pestaña y los números
     ctx,pg,errs=await nueva()
-    R['tab_named_tu_plata']=await pg.evaluate("document.querySelector('.tab.on').textContent.trim()==='Tu plata'&&document.querySelector('#view h1').textContent==='Tu plata'")
+    R['tab_named_tu_plata']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Tu plata'&&document.querySelector('#view h1').textContent==='Tu plata'")
     R['left_equals_freecash']=await pg.evaluate("document.querySelector('#moneyCard .big').textContent===money(freeCash())")
     R['week_rule']=await pg.evaluate("(()=>{const f=freeCash(),d=paydays().days,wk=weekAmount();return wk===Math.floor(7*Math.floor(f/d)/1000)*1000&&wk*d/7<=f&&wk%1000===0})()")
     R['week_shown']=await pg.evaluate("document.getElementById('mnWeek').textContent.includes(money(weekAmount()))")
@@ -125,7 +125,7 @@ async def main():
     # 6) inglés
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.lang='en';save();render()"); await w(pg)
-    R['english_tab']=await pg.evaluate("document.querySelector('.tab.on').textContent.trim()==='Money'")&('Per week' in await pg.inner_text('#moneyCard'))
+    R['english_tab']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Money'")&('Per week' in await pg.inner_text('#moneyCard'))
     R['errors_en']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
