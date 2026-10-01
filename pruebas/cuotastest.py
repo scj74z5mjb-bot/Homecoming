@@ -121,6 +121,16 @@ async def main():
     r=await tuplan([D('t','Tarjeta','card',100000,36,5000,10),D('c','Tele','cuotas',200000,0,10000,20)],40000); R['m18_then']=r
     assert 'Tele' in r['hits'][4] and r['order']=='Primero Tarjeta, la única que cobra intereses. Queda en cero en unos 4 meses.', r
     assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta hasta que quede en cero, y después a la compra a cuotas más pequeña que te quede.', r['cmp']
+    # B1 (verificación 7): la tarjeta termina en el mes 13 y lo que sobra ese mes ya va a Refri y Tele, que quedan en cero antes que con su cuota. No «se terminan solas».
+    L4=[D('t','Tarjeta Credix','card',800000,30,60135,15),D('z','Zapatos','cuotas',105000,0,15000,5),D('v','Tele','cuotas',160000,0,10000,20),D('r','Refri','cuotas',140000,0,10000,20),D('l','Lentes','cuotas',80000,0,10000,20)]
+    for m in ('snowball','avalanche'):
+      r=await tuplan(L4,111957,m); R[f'b1_{m}']=r
+      assert r['hits'][-1]==['Refri','Tele'] and len(r['hits'])==13 and r['order']==('Primero Tarjeta Credix, la única que cobra intereses. Queda en cero en unos 13 meses.' if m=='snowball' else 'Primero Tarjeta Credix, la más cara (30% al año): la que cobra más intereses por cada colón que debés.'), r
+      assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix hasta que quede en cero, y después a la compra a cuotas más pequeña que te quede.' and 'solas' not in r['cmp'], r['cmp']
+    # y cuando ninguna compra recibe lo de más (todas terminan con su cuota antes que la tarjeta), sí «se terminan solas»
+    r=await tuplan(L4[:2]+L4[4:],100000); R['b1_solas']=r
+    assert not any(x in ('Zapatos','Lentes') for l in r['hits'] for x in l), r['hits']
+    assert r['cmp']=='Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.', r['cmp']
     # M18 con dos deudas con intereses (una al 0 %): «mientras te quede una deuda con intereses», y la comparación aclara que no cuenta las compras a cuotas
     r=await tuplan([D('m','Mamá','loan',100000,0,10000,5),D('t','Tarjeta 2','card',90000,36.48,2951,10),D('c3','Compra 3','cuotas',120000,0,40000,12),D('c4','Compra 4','cuotas',90000,0,10000,20)],75537); R['m18_two']=r
     assert r['order'].startswith('Primero Tarjeta 2, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses.') and 'hasta que terminan' not in r['order'], r['order']
