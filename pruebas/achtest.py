@@ -129,9 +129,10 @@ async def main():
     await pg.evaluate("closeSheet(true)")
     R['errors_siguen']=e3; await ctx.close()
     # v7.52 · a 320 × 568 (iPhone SE) hay algo de Progreso que se toca al abrir: la puerta «Cuánto del camino llevás» entera sobre la barra de pestañas (spec 6l A, F4).
-    # Pantallas bajas: el tarrito va a la derecha y más chico; en una pantalla alta queda igual que antes (190 px)
+    # Solo a 320 el tarrito va a la derecha y más chico. En los demás tamaños, también los bajos de Safari (360 × 640, 375 × 667, 390 × 664), queda el tarrito aprobado
+    # de 190 px (achicarlo fuera de 320 es decisión de Wilmer, ABANICO §4); ahí la puerta puede quedar abajo y se sigue leyendo en el JSON (ve, abajo, barra)
     T320={}
-    for W_,H_ in ((320,568),(360,640),(375,667),(390,664),(390,844),(430,932)):
+    for W_,H_ in ((320,568),(360,640),(375,667),(390,664),(393,659),(430,740),(390,844),(430,932)):
       for nom,js in (('cards',"loadDemo('cards')"),('base',"loadDemo('base')"),('nueva',"S.onboarded=false;onbData.name='';onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbFinish();endTour();"),('cards_en',"loadDemo('cards');S.lang='en'")):
         ctx=await b.new_context(viewport={'width':W_,'height':H_},locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page(); e4=[]
         pg.on('pageerror',lambda e:e4.append(str(e)))
@@ -140,7 +141,7 @@ async def main():
         r=await pg.evaluate("(()=>{const nav=document.querySelector('.tabs').getBoundingClientRect().top,d=document.querySelector('#jarHero [data-action=way]').getBoundingClientRect(),j=document.querySelector('#jarHero .jar-r,#jarHero>svg').getBoundingClientRect();return {ve:d.top>=0&&d.bottom<=nav,abajo:Math.round(d.bottom),barra:Math.round(nav),tarrito:Math.round(j.width),ancho:document.documentElement.scrollWidth}})()")
         r['errores']=e4; T320[f'{W_}x{H_}-{nom}']=r; await ctx.close()
     R['tocable_al_abrir']=T320
-    R['tocable_al_abrir_ok']=all(v['ve'] and not v['errores'] and v['ancho']<=int(k.split('x')[0]) for k,v in T320.items()) and all(v['tarrito']==190 for k,v in T320.items() if k.startswith(('390x844','430x932'))) and all(v['tarrito']<190 for k,v in T320.items() if k.startswith('320x568'))
+    R['tocable_al_abrir_ok']=all(not v['errores'] and v['ancho']<=int(k.split('x')[0]) for k,v in T320.items()) and all(v['ve'] and v['tarrito']<190 for k,v in T320.items() if k.startswith('320x568')) and all(v['tarrito']==190 for k,v in T320.items() if not k.startswith('320x'))
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
     # v7.52 · lo de Progreso B se verifica con assert (lo de antes se sigue leyendo en el JSON)
     CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_','prog_h'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
