@@ -12,7 +12,10 @@ CHROME=_os.environ.get('CHROME') or None
 #   animacion: al pasar de paso cada pieza del marco se anima solo con transform, 250–350 ms y curva suave; el marco va de la caja vieja
 #           a la nueva sin saltos (ningún cuadro se come casi todo el camino) y termina pegado; la tarjeta vieja se desvanece y la nueva aparece
 #   reducir: con «reducir movimiento» nada se anima: el marco, la tarjeta y la página quedan en su lugar de una vez
-# SOLO=pegado|quieto|sigue|animacion|reducir corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+#   tuplan: el consejo «Tu plan» de Deudas ilumina la tarjeta entera (dentro del marco), la tarjeta del recorrido va fija abajo y no tapa
+#           el monto ni la cuenta de arriba; «Lo que te queda» (Tu plata) también entera
+#           SHOTS=carpeta guarda capturas
+# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -261,6 +264,40 @@ async def main():
         if errs: malos.append(('reducir_errores',W,errs))
         await ctx.close()
       R['reducir']=res
+
+    # 6) «Tu plan» entera y «Lo que te queda» entera
+    TARJ="""(()=>{const box=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];},a=document.querySelector('.tour-c0').getBoundingClientRect(),z=document.querySelector('.tour-c3').getBoundingClientRect(),
+      c=document.getElementById('tour'),el=tourEl(),tb=document.querySelector('.tabs').getBoundingClientRect();
+      return {sel:tourL[tourI].sel,marco:[a.left,a.top,z.right,z.bottom],lo:box(el),tarjeta:box(c),fija:c.classList.contains('fx'),lado:c.dataset.side,tabs:tb.top,vh:innerHeight,
+        big:box(el.querySelector('.big')),alMes:box(el.querySelector('.big~p.money')),cuenta:box(el.querySelector('#planSum')),semana:box(el.querySelector('#mnWeek')),
+        tapaTabs:(()=>{const e=document.elementFromPoint(innerWidth*.62,innerHeight-20);return e?e.id:''})()}})()"""
+    def dentro(a,b,t=0.5): return a and b and a[0]>=b[0]-t and a[1]>=b[1]-t and a[2]<=b[2]+t and a[3]<=b[3]+t
+    if not SOLO or SOLO=='tuplan':
+      res={}
+      for W,H in TAMANOS:
+        for tema in TEMAS:
+          ctx,pg,errs,cdp=await nueva(W,H,tema)
+          await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1200)
+          q=await pg.evaluate(TARJ)
+          vis_cuenta=q['cuenta'] is not None and q['cuenta'][3]<=q['tarjeta'][1]-2
+          ok=(q['sel']=='#planCard' and dentro(q['lo'],q['marco']) and q['lado']=='tall' and q['fija'] and q['marco'][1]>=0 and q['tarjeta'][3]<=q['tabs']+1
+              and q['big'][3]<=q['tarjeta'][1]-2 and q['alMes'][3]<=q['tarjeta'][1]-2 and (vis_cuenta or W<430) and q['tapaTabs'].startswith('tourB'))
+          res[f'{W}_{tema}_tu_plan']={'ok':ok,'se_ve_la_cuenta':vis_cuenta,'alto_tarjeta_plan':round(q['lo'][3]-q['lo'][1]),'se_ve_px':round(q['tarjeta'][1]-max(q['lo'][1],0)),'pestanas_tapadas':q['tapaTabs']}
+          if not ok: malos.append(('tuplan',W,tema,q))
+          if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'tuplan-{W}-{tema}.png'))
+          await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200)
+          q=await pg.evaluate(TARJ)
+          c,lo=q['tarjeta'],q['lo']
+          # a 320 × 568 la tarjeta entera y la del recorrido no caben juntas: va como lo muy alto (fija abajo), con el monto a la vista
+          alto=q['lado']=='tall' and q['fija'] and q['marco'][1]>=0 and q['big'] is not None and q['big'][3]<=c[1]-2 and c[3]<=q['tabs']+1
+          ok=q['sel']=='#moneyCard' and dentro(lo,q['marco']) and (q['semana'] is None or dentro(q['semana'],q['marco'])) and ((q['lado'] in ('below','above') and (c[1]>=lo[3]+9 or c[3]<=lo[1]-9)) or (W<390 and alto))
+          res[f'{W}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado']}
+          if not ok: malos.append(('lo_que_te_queda',W,tema,q))
+          if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'loquetequeda-{W}-{tema}.png'))
+          res[f'{W}_{tema}_errores']=errs
+          if errs: malos.append(('tuplan_errores',W,tema,errs))
+          await ctx.close()
+      R['tuplan']=res
 
     await b.close()
   R['malos']=malos

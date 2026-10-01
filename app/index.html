@@ -1715,8 +1715,9 @@ function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const 
    Una ventana oscurece todo menos lo que dice el texto; la tarjeta va del lado contrario y nunca tapa las pestañas. Nunca pide tocar algo que cambie datos. */
 const TIPS={
   today:()=>[{sel:'#hoursCard',t:'ct_today1_t',b:'ct_today1_b'},{sel:'#view [data-action=pay]',alt:'.focus-card',t:'ct_today2_t',b:'ct_today2_b'},{sel:'#untilCard',t:'ct_today3_t',b:S.essentials>0?'ct_today3_b':'ct_today3n_b'},{sel:'.tabs [data-tab=debts]',t:'ct_today4_t',b:'ct_today4_b'}],
-  debts:()=>S.debts.filter(d=>d.balance>.005).length>1?[{sel:'#planCard .big',alt:'#planCard',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#planOrder',t:'ct_debts2_t',b:'ct_debts2_b'}]:[{sel:'#planCard .big',alt:'#planCard',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#view [data-action=whatif]',t:'ct_debts2one_t',b:'ct_debts2one_b'}],
-  savings:()=>[{sel:'#moneyCard .big',alt:'#moneyCard',t:'ct_mn1_t',b:S.essentials>0?'ct_mn1_b':'ct_mn1n_b'},{sel:'#payOrder .row-btn',alt:'#payOrder',t:'ct_mn2_t',b:'ct_mn2_b'}], /* v7.34 · Tu plata (6e9 B) */
+  /* spec 6l G · «Tu plan» ilumina la tarjeta entera, no solo el monto (mark: lo que se destaca adentro); «Lo que te queda» también: su texto habla de la línea de la semana */
+  debts:()=>S.debts.filter(d=>d.balance>.005).length>1?[{sel:'#planCard',mark:'.big',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#planOrder',t:'ct_debts2_t',b:'ct_debts2_b'}]:[{sel:'#planCard',mark:'.big',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#view [data-action=whatif]',t:'ct_debts2one_t',b:'ct_debts2one_b'}],
+  savings:()=>[{sel:'#moneyCard',t:'ct_mn1_t',b:S.essentials>0?'ct_mn1_b':'ct_mn1n_b'},{sel:'#payOrder .row-btn',alt:'#payOrder',t:'ct_mn2_t',b:'ct_mn2_b'}], /* v7.34 · Tu plata (6e9 B) */
   progress:()=>[{sel:'#jarHero .jar-r',alt:'#jarHero',t:'ct_prog1_t',b:'ct_prog1_b'},document.querySelector('#view [data-action=undo-pay]')?{sel:'#view [data-action=undo-pay]',t:'ct_prog2_t',b:'ct_prog2_b'}:{sel:'#stkCard',t:'ct_prog2b_t',b:'ct_prog2b_b'}]};
 let tourI=-1,tourL=[],tourTab='today',tipWait=null,tourHold={},tourLit=null,tourAfter=null;
 /* v7.29 · pila de hojas (6e8 A): una hoja abierta desde otra vuelve a ella al guardar o cerrar */
