@@ -63,7 +63,7 @@ async def main():
     ctx,pg,errs=await nueva()
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.essentials=0;save();tab='today';render()"); await pg.wait_for_timeout(400)
     await pg.click('#untilCard [data-action=ess]'); await pg.wait_for_timeout(400)
-    R['ess_sheet_short']=await pg.evaluate("!!document.getElementById('eEss')&&!document.getElementById('sSal')&&document.querySelector('#sheet h3').textContent==='Tus gastos básicos'")
+    R['ess_sheet_short']=await pg.evaluate("!!document.getElementById('eEss')&&!document.getElementById('sSal')&&document.querySelector('#sheet h3').textContent==='Lo básico'")
     await pg.fill('#eEss','350000'); await pg.press('#eEss','Enter'); await pg.wait_for_timeout(400)
     R['ess_saved']=await pg.evaluate("S.essentials")==350000 and not await pg.evaluate("document.getElementById('sheet').classList.contains('open')")
     await pg.evaluate("S.essentials=0;save();render()"); await pg.wait_for_timeout(200)

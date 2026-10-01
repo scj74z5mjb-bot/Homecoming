@@ -39,7 +39,7 @@ async def main():
     ctx,pg,errs=await nueva(320,'dark')
     R['no_overflow_320_dark']=await pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
     await pg.evaluate("S.essentials=0;save();render()"); await w(pg)
-    t0=await pg.inner_text('#moneyCard'); R['no_ess_asks']='Agregá tus gastos básicos' in t0 and not await pg.evaluate("!!document.getElementById('mnWeek')")
+    t0=await pg.inner_text('#moneyCard'); R['no_ess_asks']='Anotá lo básico' in t0 and not await pg.evaluate("!!document.getElementById('mnWeek')")
     await pg.evaluate("S.essentials=1400000;save();render()"); await w(pg)
     t1=await pg.inner_text('#moneyCard'); R['short_no_week']='no alcanza por' in t1.lower() and not await pg.evaluate("!!document.getElementById('mnWeek')") and 'Por semana' not in await pg.inner_text('#payOrder')
     R['errors_cases']=errs; await ctx.close()

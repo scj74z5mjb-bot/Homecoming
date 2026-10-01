@@ -111,7 +111,7 @@ async def main():
       await pg.evaluate(f"shWhatIf('{k}')"); await pg.wait_for_timeout(300)
       if v: await pg.fill('#wAmt',v); await pg.wait_for_timeout(100)
       s0[k]=await pg.evaluate("$('wRes').textContent")
-    R['whatif_needs_ess']=all('gastos básicos' in v for v in s0.values())
+    R['whatif_needs_ess']=all('lo básico' in v for v in s0.values())
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     R['errors_3']=errs; await ctx.close()
 
@@ -288,7 +288,7 @@ async def main():
     await pg.fill('#pTotal','219150'); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.evaluate("$('pDate').value='2026-09-10'"); await pg.wait_for_timeout(100)
     prev=await pg.evaluate("$('pPrev').textContent"); h0=await pg.evaluate("hoursFloor()")
     await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
-    h1=await pg.evaluate("hoursFloor()"); tt=await pg.evaluate("_t.find(m=>String(m).startsWith('Pago registrado'))||''")
+    h1=await pg.evaluate("hoursFloor()"); tt=await pg.evaluate("_t.find(m=>String(m).startsWith('Pago anotado'))||''")
     R['rev_toast_matches']={'prev':prev,'toast':tt,'jump':h1-h0}
     R['rev_toast_matches_ok']=f'{h1-h0} horas' in prev and f'{h1-h0} horas' in tt
     # no sube: queda donde estaba (o al final, si la página quedó más corta porque «Lo que sigue» se esconde después de pagar)
