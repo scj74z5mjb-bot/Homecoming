@@ -374,7 +374,7 @@ h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-ti
 .focus-card .btn.wide{margin-top:14px}
 .dato{font:650 var(--t-lectura)/1.4 var(--ui);font-variant-numeric:tabular-nums;margin:4px 0 0;color:var(--text)}
 #hoursCard .money{margin:2px 0 12px}#hoursCard .runway{margin-bottom:0}
-#nameCard .btnrow{margin-top:12px}#nameCard .body{margin:0 0 4px}
+#nameCard label{margin:0 0 10px;font-weight:650}#nameCard .btnrow{margin-top:12px}#nameCard .btnrow .btn{min-width:0} /* tarjeta chica (spec 6l A, F2 · D2): la pregunta es la etiqueta del campo y los dos botones van lado a lado también a 320 */
 /* «Pagos de este mes» en teléfonos angostos: con la letra de 17 px la columna del nombre quedaba en 30–94 px y las palabras se partían letra por letra; la fila va en dos renglones (nombre a todo el ancho; monto a la izquierda y «Ya pagué» o ✓ a la derecha) */
 @media (max-width:389px){#payList .row-btn{flex-wrap:wrap;row-gap:4px}#payList .row-btn .name{flex:1 1 100%}#payList .row-btn .amt{flex:1;text-align:left}}
 /* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
@@ -1332,7 +1332,7 @@ function vToday(){
   const focus=next?`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="big">${money(next.amount)}</div><p class="linea">${esc(next.d.name)}<br>${t('focus_body',{day:ordDay(next.d.due)})}</p><button class="btn wide" data-action="pay" data-id="${esc(next.d.id)}" data-amount="${Math.round(next.amount)}">${t('paid_btn')}</button>${listDoor}</div>`
     :`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${t('focus_done_t')}</div><p class="focus-body">${t('focus_done_b',{total:money(mp.reduce((s,x)=>s+(x.paid?x.paidTotal:x.amount),0)),payday:ordDay(paydays().next.getDate())})}</p>${listDoor}</div>`;
   /* la tarjeta chica del nombre, una sola vez, cuando no hay nombre (spec 6l A, F2 · D2) */
-  const nameCard=!S.name&&!S.nameAsked?`<section class="card" id="nameCard"><p class="body"><strong>${t('ob_name_q')}</strong></p><p class="hint">${t('ob_name_hint')}</p><div><label for="hName">${t('ob_name_label')}</label><input id="hName" autocomplete="given-name" autocapitalize="words" maxlength="30"></div><div class="btnrow"><button class="btn small" data-action="name-save">${t('name_ok')}</button><button class="btn soft small" data-action="name-later">${t('name_later')}</button></div></section>`:'';
+  const nameCard=!S.name&&!S.nameAsked?`<section class="card" id="nameCard"><label for="hName">${t('ob_name_q')}</label><input id="hName" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="done"><div class="btnrow"><button class="btn small" data-action="name-save">${t('name_ok')}</button><button class="btn soft small" data-action="name-later">${t('name_later')}</button></div></section>`:'';
   return `<h1>${S.name?t('hello_name',{name:esc(S.name)}):t('hello')}</h1><p class="lead">${t('today_is',{date:fmtDate(today())})}</p><button class="how" data-action="tour" data-tt="today">${t('ct_help')}</button>
   ${nameCard}${focus}
   ${live?`<section class="card fila" id="extraCard">${door('data-action="extra"',t('extra_door'))}</section>`:''}
