@@ -110,6 +110,49 @@ async def main():
     await pg.click('#paysList .row-btn >> nth=4'); await pg.wait_for_timeout(500); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
     R['pays_back_after_hist']=await pg.evaluate("sheetOpen()&&!!document.getElementById('paysList')")
     R['pays_ok']=len(R['pays_card']['rows'])==3 and R['pays_card']['door'].strip().startswith('Ver los 18 pagos') and R['pays_sheet_rows']==18 and all(' de ' in x for x in R['pays_card']['rows'])
+    # ronda 2 del adversario (N1 y M-N3) · #sheet guardaba su scrollTop de una hoja a otra: con Ajustes abajo (como cuando se carga un ejemplo), «Tu álbum ›» abría
+    # sin su título ni el «9 de 26», y con el álbum abajo «Ver los 18 pagos ›» abría en mayo. Ahora una hoja nueva abre arriba; la misma hoja que se vuelve a dibujar
+    # no se mueve; y al volver de una hoja a la de antes (la cajita de cerca → el álbum; el historial de una deuda → la lista), queda donde estaba.
+    # Como una persona: Ajustes con el dedo (la rueda), cerrar, tocar la puerta. A 320 × 568 (iPhone SE) y 390 × 664 (iPhone 14 en Safari)
+    VE="(sel)=>{const s=document.getElementById('sheet'),e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect(),q=s.getBoundingClientRect();return {y:Math.round(s.scrollTop),ve:r.top>=q.top-1&&r.bottom<=q.bottom+1}}"
+    SY="Math.round(document.getElementById('sheet').scrollTop)"
+    VISIBLE="(sel)=>{const q=document.getElementById('sheet').getBoundingClientRect();return [...document.querySelectorAll(sel)].findIndex(e=>{const r=e.getBoundingClientRect();return r.top>q.top+20&&r.bottom<q.bottom-20;})}"
+    HA={}
+    for W_,H_ in ((320,568),(390,664)):
+      await pg.set_viewport_size({'width':W_,'height':H_})
+      await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render();window.scrollTo(0,0)"); await pg.wait_for_timeout(400)
+      h={}
+      await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(500); await pg.mouse.move(W_/2,H_/2)
+      for _ in range(20): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
+      await pg.wait_for_timeout(300); h['ajustes_abajo']=await pg.evaluate(SY)
+      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(200); h['ajustes_redibujada']=await pg.evaluate(SY)
+      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
+      await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(600)
+      h['album_titulo']=await pg.evaluate(VE,'#sheet h3'); await pg.mouse.move(W_/2,H_/2)
+      for _ in range(8): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
+      await pg.wait_for_timeout(300); h['album_abajo']=await pg.evaluate(SY)
+      await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(200); h['album_redibujada']=await pg.evaluate(SY)
+      await pg.locator('#sheet .ach-slot').nth(await pg.evaluate(VISIBLE,'#sheet .ach-slot')).click(); await pg.wait_for_timeout(500)
+      h['cajita']=await pg.evaluate("!!document.querySelector('#sheet .stk-zoom')"); await pg.click('#sheet [data-action=close]'); await pg.wait_for_timeout(500)
+      h['album_tras_cajita']=await pg.evaluate(SY); await pg.mouse.move(W_/2,H_/2)
+      for _ in range(8): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
+      await pg.wait_for_timeout(300); h['album_antes_de_pagos']=await pg.evaluate(SY)
+      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
+      await pg.click('#paysCard [data-action=pays]'); await pg.wait_for_timeout(600)
+      h['pagos_primera']=await pg.evaluate(VE,'#paysList .row-btn'); await pg.mouse.move(W_/2,H_/2)
+      for _ in range(3): await pg.mouse.wheel(0,200); await pg.wait_for_timeout(20)
+      await pg.wait_for_timeout(300); h['pagos_abajo']=await pg.evaluate(SY)
+      await pg.locator('#paysList .row-btn').nth(await pg.evaluate(VISIBLE,'#paysList .row-btn')).click(); await pg.wait_for_timeout(500)
+      h['historial']=await pg.evaluate("!document.getElementById('paysList')&&sheetOpen()"); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
+      h['pagos_tras_historial']=await pg.evaluate(SY)
+      await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+      HA[f'{W_}x{H_}']=h
+    await pg.set_viewport_size({'width':390,'height':844})
+    R['hojas_al_abrir']=HA
+    R['hoja_arriba_album_ok']=all(h['ajustes_abajo']>300 and h['album_titulo']['ve'] and h['album_titulo']['y']==0 for h in HA.values())
+    R['hoja_arriba_pagos_ok']=all(h['album_antes_de_pagos']>300 and h['pagos_primera']['ve'] and h['pagos_primera']['y']==0 for h in HA.values())
+    R['hoja_redibujada_ok']=all(h['ajustes_redibujada']==h['ajustes_abajo'] and h['album_redibujada']==h['album_abajo'] for h in HA.values())
+    R['hoja_vuelve_ok']=all(h['cajita'] and h['album_tras_cajita']==h['album_abajo'] and h['historial'] and h['pagos_abajo']>100 and h['pagos_tras_historial']==h['pagos_abajo'] for h in HA.values())
     # v7.52 · el tarrito y la cajita del mismo logro dicen el mismo número: «137 h», «Faltan 36 h» y «137 de 173 h» (antes el tarrito decía «97 de 133 horas»)
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(2300)
     j=await pg.evaluate("(()=>{const J=jarState(),c=[...document.querySelectorAll('#stkCard figure')].find(f=>f.querySelector('[data-id=h'+J.next+']'));return {big:document.querySelector('#jarHero .big').textContent.trim(),txt:document.querySelector('#jarHero p.body').textContent,next:J.next,caja:c?c.querySelector('figcaption span').textContent:null}})()")
@@ -150,7 +193,7 @@ async def main():
     R['tocable_al_abrir_ok']=all(not v['errores'] and v['ancho']<=int(k.split('x')[0]) for k,v in T320.items()) and all(v['ve'] and v['tarrito']<190 for k,v in T320.items() if k.startswith('320x568')) and all(v['tarrito']==190 for k,v in T320.items() if not k.startswith('320x'))
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
     # v7.52 · lo de Progreso B se verifica con assert (lo de antes se sigue leyendo en el JSON)
-    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_','prog_h'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
+    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_','prog_h','hoja_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
     malos=[k for k in CHEQUEOS if R.get(k) is not True]+[k for k in R if (k.startswith('errors') or k=='layout') and R[k]]
     assert not malos, malos
 asyncio.run(main())
