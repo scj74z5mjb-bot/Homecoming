@@ -4,7 +4,7 @@ CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
 URL=APP
-LAYOUT='''(W)=>{const out=[],mis=[];document.querySelectorAll('#view input,#view select,#view button,#view .result,#view .wz-opt,#view .wz-row,#view .step-row').forEach(e=>{if(!e.offsetParent)return;const q=e.getBoundingClientRect();if(q.right>W-1||q.left<-1)out.push((e.id||e.className||e.tagName)+' '+Math.round(q.left)+'-'+Math.round(q.right));});
+LAYOUT='''(W)=>{const out=[],mis=[];document.querySelectorAll('#view input,#view select,#view button,#view .result,#view .wz-why,#view .wz-row,#view .step-row').forEach(e=>{if(!e.offsetParent)return;const q=e.getBoundingClientRect();if(q.right>W-1||q.left<-1)out.push((e.id||e.className||e.tagName)+' '+Math.round(q.left)+'-'+Math.round(q.right));});
  document.querySelectorAll('#view .two').forEach(t=>{const ins=[...t.querySelectorAll('input,select')].filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().bottom));if(ins.length>1&&Math.max(...ins)-Math.min(...ins)>1)mis.push(ins.join('/'));});
  return {out,mis,docW:document.documentElement.scrollWidth};}'''
 async def main():
