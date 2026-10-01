@@ -108,10 +108,21 @@ async def main():
     await pg.click('#paysList .row-btn >> nth=4'); await pg.wait_for_timeout(500); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
     R['pays_back_after_hist']=await pg.evaluate("sheetOpen()&&!!document.getElementById('paysList')")
     R['pays_ok']=len(R['pays_card']['rows'])==3 and R['pays_card']['door'].strip().startswith('Ver los 18 pagos') and R['pays_sheet_rows']==18 and all(' de ' in x for x in R['pays_card']['rows'])
+    # v7.52 · el tarrito y la cajita del mismo logro dicen el mismo número: «137 h», «Faltan 36 h» y «137 de 173 h» (antes el tarrito decía «97 de 133 horas»)
+    await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(2300)
+    j=await pg.evaluate("(()=>{const J=jarState(),c=[...document.querySelectorAll('#stkCard figure')].find(f=>f.querySelector('[data-id=h'+J.next+']'));return {big:document.querySelector('#jarHero .big').textContent.trim(),txt:document.querySelector('#jarHero p.body').textContent,next:J.next,caja:c?c.querySelector('figcaption span').textContent:null}})()")
+    R['jar_cuadra']=j
+    R['jar_cuadra_ok']=j['big']=='137 h' and j['next']==173 and 'Faltan 36 h.' in j['txt'] and j['caja']=='137 de 173 h'
+    # una hora: «Falta 1 h», no «Faltan 1 h»; en inglés «1 h to go»
+    await pg.evaluate("S.debts=[{id:'d1',name:'Tarjeta',type:'card',balance:900000,apr:30,min:20000,due:15,ins:0}];S.salary=173000;S.hours=173;S.payments=[{id:'q1',debt:'d1',date:'2026-09-10',total:172000,interest:0,ins:0}];save();render()"); await pg.wait_for_timeout(2300)
+    uno=await pg.evaluate("document.querySelector('#jarHero p.body').textContent")
+    await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(2300)
+    uno_en=await pg.evaluate("document.querySelector('#jarHero p.body').textContent"); await pg.evaluate("S.lang='es';render()")
+    R['jar_one_hour']=[uno,uno_en]; R['jar_one_hour_ok']='Falta 1 h.' in uno and '1 h to go.' in uno_en
     R['errors_siguen']=e3; await ctx.close()
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
     # v7.52 · lo de Progreso B se verifica con assert (lo de antes se sigue leyendo en el JSON)
-    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
+    CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']
     malos=[k for k in CHEQUEOS if R.get(k) is not True]+[k for k in R if (k.startswith('errors') or k=='layout') and R[k]]
     assert not malos, malos
 asyncio.run(main())
