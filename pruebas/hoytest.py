@@ -42,7 +42,9 @@ async def main():
     orden=await pg.evaluate("[...document.getElementById('view').children].map(e=>e.id||e.className.split(' ')[0]||e.tagName)")
     R['orden']=orden
     def pos(x): return next((i for i,v in enumerate(orden) if x in v),-1)
-    R['steps_before_until']=0<=pos('stepsCard')<pos('untilCard') and pos('hoursCard')<pos('stepsCard') and pos('untilCard')<pos('payList')
+    # v7.52 · Hoy A (spec 6l A, F4): el pago grande, la puerta de «plata extra», las dos tarjetas chicas; la lista del mes vive en su hoja y «Tus próximos pasos» solo sale cuando falta algo
+    R['cards_order']=0<=pos('focus-card')<pos('extraCard')<pos('hoursCard')<pos('untilCard') and pos('payList')==-1 and pos('stepsCard')==-1
+    R['month_list_in_sheet']=await pg.evaluate("(()=>{const n=monthPayments().length;const b=document.querySelector('#view [data-action=month]');if(!b||!b.textContent.includes('Ver los '+n+' pagos del mes'))return false;shMonth();const ok=sheetOpen()&&document.querySelectorAll('#payList .row-btn').length===n&&!!document.querySelector('#sheetBody [data-action=reminders]');closeSheet(true);return ok})()")
     await pg.evaluate("S.name='';render()"); await pg.wait_for_timeout(200)
     R['h1_hola_sin_nombre']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hola'
     await pg.evaluate("S.lang='en';S.name='Wilmer';render()"); await pg.wait_for_timeout(200)
@@ -68,6 +70,7 @@ async def main():
     R['ess_saved']=await pg.evaluate("S.essentials")==350000 and not await pg.evaluate("document.getElementById('sheet').classList.contains('open')")
     await pg.evaluate("S.essentials=0;save();render()"); await pg.wait_for_timeout(200)
     R['ess_step_uses_sheet']=await pg.evaluate("!!document.querySelector('#stepsCard [data-action=ess]')&&!document.querySelector('#stepsCard [data-action=settings]')")
+    R['steps_after_cards_one_step']=await pg.evaluate("(()=>{const ids=[...document.getElementById('view').children].map(e=>e.id);return ids.indexOf('untilCard')<ids.indexOf('stepsCard')&&document.querySelectorAll('#stepsCard .step').length===1})()")  # v7.52 · Hoy A: un paso, después de las tarjetas chicas
     R['errors_ess']=errs; await ctx.close()
     # v7.24 · editar una deuda ya anotada en Armá tu plan
     ctx,pg,errs=await nueva()

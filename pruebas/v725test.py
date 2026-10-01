@@ -28,6 +28,7 @@ async def main():
     ctx,pg,errs=await nueva()
     await estado(pg)
     R['date_local']=await pg.evaluate("localISO()")=='2026-09-27'
+    await pg.click('#view [data-action=month]'); await pg.wait_for_timeout(350)  # v7.52 · Hoy A: la lista del mes vive en su hoja
     await pg.click('#payList [data-action=pay] >> nth=0'); await pg.wait_for_timeout(350)
     R['pay_date_local']=await pg.evaluate("$('pDate').value")=='2026-09-27'
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
@@ -50,8 +51,10 @@ async def main():
     ctx,pg,errs=await nueva()
     for k,js in escenarios.items():
       await estado(pg,js)
+      await pg.evaluate("shMonth()"); await pg.wait_for_timeout(200)  # v7.52 · Hoy A: la lista del mes vive en su hoja
       hoy=await pg.evaluate(f"(()=>{{const m={MONEY};return [...document.querySelectorAll('#payList .row-btn')].map(r=>[r.querySelector('.name').firstChild.textContent,m(r.querySelector('.amt').textContent)])}})()")
       mp=await pg.evaluate("monthPayments().map(x=>[x.d.name,Math.round(x.paid?x.paidTotal:x.amount),x.d.balance>.005])")
+      await pg.evaluate("closeSheet(true)")
       budget=await pg.evaluate("S.budget")
       await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(150)
       plan=await pg.evaluate(f"(()=>{{const m={MONEY};return [...document.querySelectorAll('#planCard .wz-row')].map(r=>[r.querySelector('span').firstChild.textContent,m(r.querySelector('strong').textContent)])}})()")
@@ -84,8 +87,9 @@ async def main():
     ctx,pg,errs=await nueva()
     await estado(pg,'S.budget=400000;S.payments=S.payments.filter(p=>!p.date.startsWith("2026-09"))',tb='debts')
     R['short_no_plan']=await pg.evaluate("plan().short===true&&!document.querySelector('#planCard .wz-rows')&&document.getElementById('planCard').textContent.includes('Faltan ₡35,500')")
-    await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(150)
+    await pg.evaluate("tab='today';render();shMonth()"); await pg.wait_for_timeout(150)  # v7.52 · Hoy A: la lista del mes vive en su hoja
     R['short_today_mins']=await pg.evaluate(f"(()=>{{const m={MONEY};const a=[...document.querySelectorAll('#payList .amt')].map(e=>m(e.textContent));return a.join()===S.debts.map(d=>d.min).join()}})()")
+    await pg.evaluate("closeSheet(true)")
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(150)
     wi={}
     for k in ('extra','raise','surprise'):
@@ -151,6 +155,7 @@ async def main():
     R['hist_ok']=dh['name']=='Tarjeta BAC' and dh['n']==2 and dh['tot'][0]==dh['amt']==280000 and dh['tot'][1]+dh['tot'][2]==dh['tot'][0] and dh['tot'][3]==dh['hrs'] and dh['tot'][4]==2 and dh['on']==1 and dh['onIsP3']
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
+    await pg.click('#view [data-action=month]'); await pg.wait_for_timeout(350)  # v7.52 · Hoy A: desde la hoja de la lista del mes
     await pg.click('#payList button.name >> nth=0'); await pg.wait_for_timeout(500)
     R['hist_from_today']=await pg.evaluate("document.getElementById('sheet').classList.contains('open')&&!!document.getElementById('dhList')")
     R['errors_5']=errs; await ctx.close()
@@ -283,7 +288,8 @@ async def main():
     # fecha vacía o futura: hoy; aviso de horas = vista previa = lo que suben las horas en casa (también con fecha vieja); no sube la página
     await estado(pg,"",tb='today')
     await pg.evaluate("window._t=[];const o=toast;toast=m=>{_t.push(m);o(m)}")
-    await pg.evaluate("document.getElementById('payList').scrollIntoView()"); await pg.wait_for_timeout(200); y0=await pg.evaluate("scrollY")
+    await pg.evaluate("document.getElementById('untilCard').scrollIntoView()"); await pg.wait_for_timeout(200); y0=await pg.evaluate("scrollY")
+    await pg.evaluate("shMonth()"); await pg.wait_for_timeout(300)  # v7.52 · Hoy A: la lista del mes vive en su hoja; la página de abajo no se mueve
     await pg.click('#payList [data-action=pay]'); await pg.wait_for_timeout(350)
     await pg.fill('#pTotal','219150'); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.evaluate("$('pDate').value='2026-09-10'"); await pg.wait_for_timeout(100)
     prev=await pg.evaluate("$('pPrev').textContent"); h0=await pg.evaluate("hoursFloor()")

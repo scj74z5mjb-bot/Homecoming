@@ -54,7 +54,8 @@ async def main():
     await toggle('wiz4',2); await pg.click('.wz-opt.sel .wz-opt-t'); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(250); await toggle('wiz5',1)
     await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
     # --- reminders file
-    R['reminder_button']=await pg.evaluate("tab='today';render();!!document.querySelector('#payList [data-action=reminders]')")
+    R['reminder_button']=await pg.evaluate("tab='today';render();!!document.querySelector('#view .focus-card [data-action=reminders]')||(shMonth(),!!document.querySelector('#sheetBody [data-action=reminders]'))")  # v7.52 · Hoy A: con una deuda el recordatorio es la puerta de la tarjeta del pago; con varias, está en la hoja de la lista
+    await pg.evaluate("closeSheet(true)")
     ics=await pg.evaluate("remindersICS()")
     lines=ics.split('\r\n')
     R['ics_events']=ics.count('BEGIN:VEVENT'); R['ics_alarms']=ics.count('BEGIN:VALARM')
