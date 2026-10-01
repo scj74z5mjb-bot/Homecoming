@@ -176,6 +176,26 @@ async def main():
     R['last_cuota_no_door_no_saving']=c3['h1']=='Te sugiero empezar por Préstamo (última cuota)' and c3['why']=='Con las cuotas de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma.' and c3['btn']=='Dale, por esa' and c3['doors']==0 and '₡' not in c3['why']
     c4=await paso4con([Dd('a','Tarjeta A',100000,20,5000),Dd('b','Tarjeta B',105000,30,20000)],60000)
     R['big_min_no_door_no_saving']=c4['h1']=='Te sugiero empezar por Tarjeta B' and c4['why']==c3['why'] and c4['doors']==0
+    # Camino C, ronda 3 (B3): el orden en que quedan en cero no es el plan. Dos deudas que los mínimos dejan en cero en el mismo orden, pero lo de más va a deudas distintas:
+    # el paso 4 dice el ahorro (₡387,918, 56 horas) y ofrece la otra; nunca «de cualquier forma»
+    b3=await paso4con([Dd('a','Préstamo del carro',900000,12,21048,'loan'),Dd('b','Tarjeta',1500000,30,37212)],67424)
+    R['b3_two_debts_says_saving']=b3['h1']=='Te sugiero empezar por Tarjeta' and b3['why'].startswith('Es la que cobra más intereses (30') and b3['why'].endswith('al año). Te ahorra '+b3['diff']+' de intereses frente a empezar por la más pequeña.') and b3['door'].startswith('Mejor empezar por Préstamo del carro') and b3['btn']=='Dale, por esa' and b3['diff']=='₡387,918'
+    # …y si otra deuda queda en cero el mismo mes que la primera (empate del mes 1), la separación es la siguiente deuda atacada, no «el mismo orden»
+    b4=await paso4con([Dd('a','Préstamo pequeño',20000,8,1069,'loan'),Dd('b','Préstamo personal',900000,25,32196,'loan'),Dd('c','Tarjeta 1',1500000,35,90166),Dd('d','Tarjeta 2',1500000,40,53307),Dd('e','Cuota del cel',3000,40,1500,'loan')],249839)
+    R['b3_tie_month1_says_saving']=b4['h1']=='Te sugiero empezar por Cuota del cel' and b4['why']=='Es la más pequeña y también la que cobra más intereses. Después de Cuota del cel, seguir por la más cara te ahorraría '+b4['diff']+' de intereses, menos de una semana de tu trabajo.' and b4['door'].startswith('Después de Cuota del cel, mejor seguir por Tarjeta 2') and b4['diff']=='₡194,914'
+    # barrido con semilla fija (2–5 deudas, mínimos normales, de media cuota y de cuota final): sin fila-puerta solo si la diferencia es menor de una hora;
+    # si los dos caminos empiezan por deudas distintas, hay «Mejor empezar por»; el monto dicho es el del motor; nunca «mejor seguir por» la misma deuda
+    sweep=await pg.evaluate("""(()=>{let z=20261001;const r=()=>((z=(z*1103515245+12345)%2147483648)/2147483648);const bad=[];let n=0,doors=0,same=0;
+      for(let it=0;it<400;it++){const nd=2+Math.floor(r()*4),debts=[];for(let i=0;i<nd;i++){const bal=[3000,5000,20000,50000,80000,100000,200000,300000,500000,900000,1500000][Math.floor(r()*11)],apr=[8,12,18,20,25,30,35,36,40,45][Math.floor(r()*10)],kd=r(),min=kd<.15?bal:kd<.3?Math.round(bal*.5):Math.max(1000,Math.round(bal*(.02+r()*.06)));debts.push({id:'d'+i,name:'D'+i,type:'card',balance:bal,apr,min,due:5,ins:0});}
+        const mins=debts.reduce((t,d)=>t+Math.min(d.min,d.balance),0),budget=Math.round(mins*(1.05+r()*1.5));
+        wiz=null;S.debts=debts;S.payments=[];S.budget=budget;S.planDone=false;wizOpen();wiz.step=4;render();const sec=document.querySelector('.wz-sug');if(!sec)continue;n++;
+        const A=simulate(debts,budget,'avalanche'),Sn=simulate(debts,budget,'snowball'),diff=Sn.interest-A.interest,dh=diff/hourly(),why=document.querySelector('.wz-why').textContent,dr=document.querySelector('.wz-sug [data-action=wiz-pick]'),dt=dr?dr.firstChild.textContent:'';
+        const tS=wizTarget('snowball'),tA=wizTarget('avalanche');if(dr)doors++;else same++;
+        const m=dt.match(/Después de (D[0-9]), mejor seguir por (D[0-9])/);const amt=why.match(/₡[0-9,]+/);
+        if((!dr&&Math.abs(dh)>=1)||(tS!==tA&&!dt.startsWith('Mejor empezar por'))||(amt&&amt[0]!==money(Math.abs(diff)))||(m&&m[1]===m[2])||(why.includes('de cualquier forma')&&Math.abs(dh)>=1))bad.push({it,budget,dh:Math.round(dh),why,dt});}
+      wiz=null;return {n,doors,same,bad:bad.slice(0,5),nbad:bad.length};})()""")
+    R['b3_sweep']={k:sweep[k] for k in ('n','doors','same','nbad')}; R['b3_sweep_bad']=sweep['bad']
+    R['b3_sweep_ok']=sweep['nbad']==0 and sweep['n']>=300 and sweep['same']>0 and sweep['doors']>0
     await pg.evaluate("wiz=null;render()")
     R['errors_demo']=errs; await ctx.close()
 
