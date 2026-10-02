@@ -85,7 +85,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - **D1** Pagos anotados a «Todas mis deudas» al armar el plan, el doble conteo (b: lo pagado este mes cuenta como el pago del mes del plan nuevo; cambia lo decidido en 6e5).
 - **D2** «Más abajo» encima de la fecha del pago (que esquive el texto de la tarjeta principal y los avisos, y se vaya sola a los 3 s o al primer movimiento). Ojo: Wilmer dijo el 1 oct que «Más abajo» le gusta y se queda; D2 no lo quita, lo corrige.
 - **D3** Palabras para quien no tiene salario (neutras: «el día en que te llega la plata»; las horas se quedan).
-- **D4 — DECIDIDO 2 oct: forma D.** Wilmer la quiere a la derecha del número «así no tiene un texto compitiendo abajo». Medido: a la derecha no cabe con la balanza al lado (spec 6l J). **Falta que elija dónde va:** (1) la etiqueta reemplaza la línea «al mes, a tus deudas» mientras el recorrido muestra Tu plan (cabe en todo tamaño e idioma; recomendado); (2) a la derecha con la balanza escondida en ese paso (en español desde 375; en inglés y a 320 cae abajo igual); (3) un texto más corto.
+- **D4 — DECIDIDO y CONSTRUIDO 2 oct:** forma D a la derecha del número en dos líneas, sin balanza en la tarjeta de Tu plan (abajo solo a 320). Spec 6l J; `pruebas/etiquetadtest.py`. Falta que Wilmer lo vea en el enlace de prueba.
 - **D5** Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).
 - **D6** Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).
 - **D7** Compra a cuotas, B.5 ((b)+(c) y la frase (ii) «Zapatos: última cuota este mes»; la (i) actual es falsa).
@@ -113,6 +113,8 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - Avisar antes de acciones que no se pueden deshacer o que salen afuera. Contar los errores propios sin que pregunte.
 - **Todo lo que ve Wilmer va en español, también los avisos cortos de avance** («Estoy revisando…»). El 1–2 oct varios salieron en inglés; él no lo reclamó, pero va contra su preferencia (lo notó el agente de la bitácora).
 - Skills (regla 11): revisar la lista antes de cada entregable, cargar los que apliquen y decir cuáles se usaron. Para páginas: `artifact-design` (o `Artifact` quickstart) y `dataviz` si hay gráficos (validar la paleta con su script).
+
+**Modelos (Wilmer, 2 oct):** «cuando sea necesario para ahorrar, PERO SIN COMETER ERRORES, sentite en la libertad de delegarle a Sonnet 5.5 código, por ejemplo en workflows de código menor, o agentes; una combinación de Opus 5.5 y Sonnet 5.5 es un buen approach». Regla: Sonnet para código menor y tareas acotadas con instrucciones exactas; Opus para diseño, decisiones, matemática y revisión final. Lo que haga Sonnet pasa por las mismas pruebas y por la revisión de Opus antes de entregarse. El revisor de entregas (`revisor-entrega`) es Sonnet porque es otro modelo que el autor.
 
 **Git**
 - Push a la rama de trabajo cuando haga falta. Otras ramas se pueden subir si no tocan `main` (Wilmer, 2 oct: «no tengo problema siempre y cuando no afecte la rama principal»). **`main` nunca:** lo bloquea `.claude/hooks/no-main.sh` (mira solo los pedazos del comando que son un push; 16 casos probados).
