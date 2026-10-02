@@ -857,6 +857,8 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   4. Si la persona entra por «Atrás», todo sigue como hoy.
   5. Si desde ahí quita todas las deudas, sale el error que ya existe («anotá al menos una deuda») y no vuelve al paso 5.
 - **Texto nuevo:** «Volver a tu plan» / «Back to your plan» (paridad ES/EN, regla 7).
+- **Construido en `proto/l-cambiar` (2 oct):** puntos 1, 2, 3 y 5. **Agregado al construir (no estaba en la propuesta; Wilmer lo ve en el enlace de prueba):** estando en un paso abierto desde el paso 5, «‹ Atrás», «Cancelar» y el atrás del teléfono también vuelven al paso 5 (cuenta como un nivel más hondo que el paso 5; si no, el atrás del teléfono saltaba varios pasos). El punto 4 se cumple: si llegás al paso 1 o 2 con «‹ Atrás» desde el paso 5, «Siguiente» sigue el orden de siempre. La fila de una deuda quitada con pago de este mes (D1) no se toca y no lleva «›».
+- **«Dinámico» (Wilmer: «podría ser dinámico, ¿no?»):** hoy el botón ya cambia según de dónde venís («Volver a tu plan» solo si viniste del paso 5; si no, «Siguiente»). Variantes por proponer: que diga el monto mientras escribís («Ver mi plan con ₡20,000 al mes»), o que diga si cambió algo («Volver a tu plan» sin cambios, «Ver mi plan nuevo» con cambios). Esperan su elección.
 
 ### M. Montos con separador de miles y decimales en los campos (Wilmer, 2026-10-02) — DECIDIDO: recomendada, después de K y L
 - **Decisión (Wilmer, 2 oct):** se hace después de K y L, por separado y primero en el enlace de prueba. La forma es la de hoy, «₡520,000», también en los campos. Las pantallas siguen sin decimales.
