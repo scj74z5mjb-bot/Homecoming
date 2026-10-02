@@ -826,6 +826,11 @@ Se construye en el prototipo:
 ### I. La balanza de «Tu plan» desentona con el arte nuevo (2026-10-01)
 Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorreador de café, recomendado; (2) redibujar la balanza con la línea y los colores de las piezas nuevas. Wilmer genera, mira a 96×72 y elige; después noche con `herramientas/noche_nueva.py`.
 
+### J. Destacar el monto de «Tu plan»: forma D (Wilmer, 2026-10-02)
+- **Decidido:** la forma D, la etiqueta «Esto pagás al mes» («This is what you pay each month»). Wilmer: «estamos con el prototipo y la etiqueta opción D, eso sí, prefiero que la pongas a la derecha del número, así no tiene un texto compitiendo abajo».
+- **Medido antes de construir (Chromium, ejemplo «base»):** a la derecha del número no cabe mientras la balanza esté al lado: el número mide 131 px, la etiqueta 147 px en español y 244 en inglés, y al lado de la balanza quedan 147 px a 320, 202 a 375, 217 a 390 y 257 a 430. Sin la balanza, en español cabe desde 375; en inglés no cabe en ningún teléfono.
+- **Pendiente de Wilmer: dónde va.** Opciones en ESTADO.md §6.2 (D4). Lo que se busca, con sus palabras: que no haya «un texto compitiendo abajo».
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.

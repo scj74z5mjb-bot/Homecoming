@@ -85,7 +85,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - **D1** Pagos anotados a «Todas mis deudas» al armar el plan, el doble conteo (b: lo pagado este mes cuenta como el pago del mes del plan nuevo; cambia lo decidido en 6e5).
 - **D2** «Más abajo» encima de la fecha del pago (que esquive el texto de la tarjeta principal y los avisos, y se vaya sola a los 3 s o al primer movimiento). Ojo: Wilmer dijo el 1 oct que «Más abajo» le gusta y se queda; D2 no lo quita, lo corrige.
 - **D3** Palabras para quien no tiene salario (neutras: «el día en que te llega la plata»; las horas se quedan).
-- **D4** Forma de destacar el monto de «Tu plan» (D, «Esto pagás al mes», quitando «al mes, a tus deudas» que lo repite; 8 de 10 simuladas la eligen; C y E no se probaron bien).
+- **D4 — DECIDIDO 2 oct: forma D.** Wilmer la quiere a la derecha del número «así no tiene un texto compitiendo abajo». Medido: a la derecha no cabe con la balanza al lado (spec 6l J). **Falta que elija dónde va:** (1) la etiqueta reemplaza la línea «al mes, a tus deudas» mientras el recorrido muestra Tu plan (cabe en todo tamaño e idioma; recomendado); (2) a la derecha con la balanza escondida en ese paso (en español desde 375; en inglés y a 320 cae abajo igual); (3) un texto más corto.
 - **D5** Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).
 - **D6** Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).
 - **D7** Compra a cuotas, B.5 ((b)+(c) y la frase (ii) «Zapatos: última cuota este mes»; la (i) actual es falsa).
