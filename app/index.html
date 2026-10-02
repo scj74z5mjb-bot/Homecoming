@@ -172,6 +172,7 @@ body.touring{overflow-anchor:none}
 .card .big.rs-D+.tour-tag{display:inline-block;vertical-align:middle;margin:0 0 0 12px;white-space:pre-line;line-height:1.2;text-align:left}
 .card .big.rs-D+.tour-tag::before{left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--cta)}
 .card .big.rs-D+.tour-tag.tag-below{display:table;margin:8px 0 4px}
+.card .big.rs-D+.tour-tag.tag-below+.money{display:none} /* a 320 la etiqueta baja: la línea «al mes, a tus deudas» dice lo mismo y se esconde mientras dura el paso (lo que pidió Wilmer: nada compitiendo abajo) */
 .card .big.rs-D+.tour-tag.tag-below::before{left:16px;top:-6px;margin-top:0;border:6px solid transparent;border-top:0;border-bottom-color:var(--cta)}
 @media (prefers-reduced-motion:reduce){.tour-mark::after,.tour-mark::before{animation:none!important}} /* la regla de todo (*) no alcanza a ::before ni ::after: sin esto la raya se dibujaba igual */
 .tour.fx{position:fixed}.tour.ghost{pointer-events:none}
