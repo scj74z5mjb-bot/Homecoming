@@ -1,12 +1,14 @@
 #!/bin/bash
 # Arma la carpeta para publicar el prototipo como artefacto.
 # Uso: bash herramientas/prototipo/armar.sh [rama] [carpeta de salida]
-#   Deja en la carpeta: index.html (entrada mínima que abre app.html en el mismo marco), app.html (la app sin service worker
-#   ni manifiesto, con la barra «Prototipo» adentro), stk/ e icons/.
-#   Después se publica index.html como artefacto con files = app.html, stk/*, icons/*. Probar antes con:
+#   Deja en la carpeta: index.html (la app misma, sin service worker ni manifiesto, con la barra «Prototipo» adentro), stk/ e icons/.
+#   Después se publica index.html como artefacto con files = stk/*, icons/*. Probar antes con:
 #   cd <carpeta> && python3 <repo>/herramientas/prototipo/probar.py
 # v2 (2026-10-02): sin iframe. En el iPhone, la app dentro de un iframe dentro del visor de claude.ai pasaba el
-#   desplazamiento al marco de afuera y la pantalla «se pasaba yendo para abajo». Ahora la app se abre sola en el marco del visor.
+#   desplazamiento al marco de afuera y la pantalla «se pasaba yendo para abajo».
+# v3 (2026-10-02): sin sus propios doctype/html/head/body, como pide el visor.
+# la v2 usaba una entrada que saltaba a app.html con location.replace; el visor real mostró «Couldn't load
+#   this Artifact» (probado solo en una imitación local). Ahora index.html ES la app: sin iframe y sin saltar de archivo.
 set -e
 P="${2:-$HOME/prototipo-pub}"; mkdir -p "$P"
 AQUI="$(cd "$(dirname "$0")" && pwd)"
@@ -25,8 +27,15 @@ i=s.index("if('serviceWorker' in navigator&&location.protocol.startsWith('http')
 s=s[:i]+'if(false&&'+s[i+3:]
 assert s.count('<body>')==1
 s=s.replace('<body>','<body>'+open(b,encoding='utf-8').read(),1)
+# el visor de claude.ai envuelve la página en su propio esqueleto (doctype, html, head, body): se quitan los de la app
+for t in ('<!doctype html>','<head>','</head>','</body>','</html>'):
+    assert s.count(t)==1,t; s=s.replace(t,'',1)
+assert s.count('<html lang="es-CR">')==1; s=s.replace('<html lang="es-CR">','<script>document.documentElement.lang="es-CR"</script>',1)
+assert s.count('<body>')==1; s=s.replace('<body>','',1)
+import re
+assert len(re.findall(r'<title>[^<]*</title>',s))==1; s=re.sub(r'<title>[^<]*</title>','<title>Homecoming prototipo</title>',s,count=1)
 open(p,'w',encoding='utf-8').write(s)
 print('app.html',len(s))
 PY
-cp "$AQUI/entrada.html" "$P/index.html"
+mv "$P/app.html" "$P/index.html"
 echo "REF $(git rev-parse --short $REF)" > $P/REF

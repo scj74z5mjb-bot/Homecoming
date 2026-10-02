@@ -33,6 +33,12 @@ Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cua
 9. **No copiar el contorno de las etiquetas de Chiquita** (marca registrada). Stickers: formas propias estilo Frutopia.
 10. **La matemática es lo más importante.** El motor `simulate` tiene que coincidir con `pruebas/mathcheck.py`.
 11. **Los skills se usan.** Wilmer los subió para eso. Antes de cada entregable (página, informe, revisión, gráfico, documento) revisá la lista de skills disponibles y cargá los que apliquen; al entregar, decí cuáles usaste y cuáles no aplicaban. No se cargan solos: hay que pedirlos. Si un skill aplica solo a medias, se usa igual y se dice qué parte se dejó fuera (decisión de Wilmer, 2026-10-01).
+12. **Ningún entregable llega a Wilmer sin revisión independiente** (decisión de Wilmer, 2026-10-02: «lo que hay que reducir son los errores, asumes mucho»; el costo no importa). Antes de presentar cualquier cosa (código, artefacto, informe, prueba, prompt, configuración):
+    - **Nombrá los supuestos** y comprobalos en el lugar real donde se va a usar. Si no se puede (iPhone, visor de claude.ai), decilo con esas palabras: «no comprobado en X».
+    - **Una prueba tiene que poder fallar:** verla fallar con el error que busca, y que no la diseñe solo el mismo que hizo el trabajo.
+    - **Lo arriesgado va primero a un enlace de prueba aparte**, nunca al enlace que Wilmer ya usa, hasta que él confirme.
+    - **Pasá el entregable por el agente `revisor-entrega`** (`.claude/agents/revisor-entrega.md`, otro modelo) y arreglá lo que encuentre antes de mostrarlo.
+    - **Cada error que se escape va al registro de errores de `docs/ESTADO.md`** con la regla que lo evita.
 
 ## Diseño (no cambiar sin aprobación)
 Hay dos paletas y no se mezclan:

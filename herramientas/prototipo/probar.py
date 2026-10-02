@@ -1,7 +1,7 @@
 # Prueba el prototipo armado como lo sirve el visor de claude.ai: un marco con sandbox que abre index.html (envuelto en el
-# esqueleto del visor), que a su vez abre app.html en el MISMO marco (sin iframe adentro, v2).
+# esqueleto del visor). Desde la v3, index.html ES la app: sin iframe y sin saltar de archivo.
 # Uso: cd <carpeta armada> && python3 <repo>/herramientas/prototipo/probar.py
-# Revisa a 320, 390 y 430: que termine en app.html, que la barra se vea y no desborde, que el selector guarde la forma,
+# Revisa a 320, 390 y 430: que la app arranque dentro del esqueleto, que la barra se vea y no desborde, que el selector guarde la forma,
 # que «De cero» borre los datos y conserve la forma, y que no haya errores de consola (salvo el favicon de la página de prueba).
 import threading, http.server, functools, os, json
 from playwright.sync_api import sync_playwright
@@ -23,7 +23,7 @@ with sync_playwright() as p:
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text and '404' not in m.text else None)
         pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)))
         pg.goto(f'http://127.0.0.1:{port}/_outer.html'); pg.wait_for_timeout(3500)
-        frs = [f for f in pg.frames if f.url.endswith('app.html')]
+        frs = [f for f in pg.frames if f.url.endswith('_wrapped.html')]
         r = {'en_app': bool(frs)}
         if frs:
             fr = frs[0]
@@ -31,11 +31,11 @@ with sync_playwright() as p:
             r['onb'] = fr.evaluate('onb()')
             pg.screenshot(path=f'_p-{W}.png')
             fr.select_option('#protoRs', 'D'); pg.wait_for_timeout(2500)
-            fr = [f for f in pg.frames if f.url.endswith('app.html')][0]
+            fr = [f for f in pg.frames if f.url.endswith('_wrapped.html')][0]
             r['forma_tras_elegir'] = fr.evaluate('tourRs()')
             fr.evaluate("S.onboarded=true;save()"); r['onb_antes_de_borrar'] = fr.evaluate('onb()')
             fr.click('#protoReset'); pg.wait_for_timeout(200); fr.click('#protoYes'); pg.wait_for_timeout(2500)
-            fr = [f for f in pg.frames if f.url.endswith('app.html')][0]
+            fr = [f for f in pg.frames if f.url.endswith('_wrapped.html')][0]
             r['tras_borrar'] = fr.evaluate("({onb:onb(),forma:tourRs(),claves:Object.keys(localStorage)})")
         r['errores'] = errs
         bien = r['en_app'] and r['barra']['ancho_pagina'] == W and r['barra']['iframes'] == 0 and r['barra']['y'] == 0 and r['forma_tras_elegir'] == 'D' and r['tras_borrar']['onb'] and r['tras_borrar']['forma'] == 'D' and not errs

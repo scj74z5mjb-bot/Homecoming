@@ -140,6 +140,20 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 
 ---
 
+## 7b. Registro de errores (lo que se escapó hasta Wilmer y la regla que lo evita)
+
+| Fecha | Error | Patrón | Regla o candado |
+|---|---|---|---|
+| 1 oct | Subí `proto/anillo` sin permiso | actuar sin chequear la regla | Candado `no-main.sh` (main) y CLAUDE.md regla 12 |
+| 1 oct | Me creí `UNION-v751.md` viejo | no revisar lo que se entrega | Revisor de entregas, punto 1 |
+| 2 oct | El candado se bloqueó a sí mismo | probar con un solo caso | Prueba con 16 casos, incluidos los que deben pasar |
+| 2 oct | Prueba del espejo mal escrita (`echo 1>a`) | prueba que no puede fallar | Regla 12: ver fallar la prueba |
+| 2 oct | Copia de la conversación cortada a las 09:37 | no revisar la fuente | Revisor, punto 8 |
+| 2 oct | Prueba de memoria circular (mismo autor pregunta y responde) | corregirse a sí mismo | Preguntas desde las fuentes, otro modelo corrige |
+| 2 oct | Clave del examen y preguntas a punto de entrar al repo | archivo en el lugar equivocado | Material de examen en `.txt` en el scratchpad; revisor, punto 3 |
+| 2 oct | Avisos de avance en inglés | no revisar lo que se entrega | Revisor, punto 7 |
+| 2 oct | Prototipo v3 («Couldn't load this Artifact»): saltaba a `app.html` y solo se probó en una imitación local del visor | suponer que la imitación es el visor real | Regla 12: lo arriesgado a un enlace de prueba aparte; decir «no comprobado en el visor» |
+
 ## 8. Computadora y respaldo
 
 - Wilmer trabaja desde una **MacBook M4 de su empleador** (10 núcleos: 4 de rendimiento y 6 de eficiencia, 16 GB). Recomendación: **no usarla para Homecoming** (propiedad del trabajo, datos familiares, software de control de la empresa). Mientras no tenga una propia, se sigue en la nube.
