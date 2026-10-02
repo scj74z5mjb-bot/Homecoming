@@ -298,6 +298,8 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 :root{--ring-1:#4F72E8;--ring-2:#D66A33;--ring-3:#16997B;--ring-4:#B25CA8;--ring-5:#BA870F;--ring-6:#C95C94}
 :root[data-theme="light"],:root.light{--ring-1:#304DB5;--ring-2:#DC6E36;--ring-3:#0E9A7C;--ring-4:#9B4F96;--ring-5:#B98510;--ring-6:#C2578F}
 .ring{display:block;width:250px;max-width:100%;height:auto;margin:4px auto 0}.ring-pct{font:700 11px var(--ui);fill:var(--text)}.ring-tot{font-family:var(--ui);font-weight:700;fill:var(--text);letter-spacing:-.02em}.ring-sub{font:600 10px var(--ui);fill:var(--muted)}
+/* v7.53 · el anillo se dibuja al aparecer: un solo barrido de ~1 s que frena al final; cada % aparece cuando llega su pedazo; con reducir movimiento sale quieto (regla global) */
+@keyframes ringDraw{from{stroke-dasharray:0 420}}@keyframes ringFade{from{opacity:0}}.ring-seg{animation:ringDraw var(--d) linear var(--w) backwards}.ring .ring-pct,.ring .ring-tot,.ring .ring-sub{animation:ringFade 300ms ease-out var(--w,0ms) backwards}
 .ring-say{margin:4px 0 8px}.ring-dot{flex:none;width:12px;height:12px;border-radius:50%;margin:5px 10px 0 0;align-self:flex-start}
 .ring-other{display:flex;margin-top:2px}.ring-other .ring-dot{margin:3px 8px 0 0}.ring-total{padding:12px 0 2px;font-weight:700;border-top:1px solid var(--hair)}
 /* v7.27 · desglose en filas (paso 2, paso 3, hoja de «Hasta que te paguen») */
@@ -1617,11 +1619,11 @@ function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.ba
   let parts=live.map((d,i)=>({i,v:d.balance,c:'var(--ring-'+(i+1)+')'}));if(parts.length>6){const rest=parts.slice(5);parts=parts.slice(0,5).concat([{i:-1,v:rest.reduce((a,x)=>a+x.v,0),c:'var(--line)',n:rest.length}]);}
   /* v7.28 · «Otras N»: la suma de sus filas; nunca 0% para plata que se debe (6e7 E) */
   const oth=parts.find(x=>x.i<0),othTxt=oth?(oth.v/total<.01?t('tot_lt1'):Math.max(1,pct.slice(5).reduce((a,v)=>a+v,0))+'%'):'';
-  let ring='';if(live.length>1){const R=64,C=2*Math.PI*R,GAP=2,fr=parts.map(x=>Math.max(x.v/total,.015)),fs=fr.reduce((a,x)=>a+x,0);let acc=0;
-    ring=parts.map((x,k)=>{const f=fr[k]/fs,len=Math.max(1,f*C-GAP),off=-acc*C;const mid=(acc+f/2)*2*Math.PI;acc+=f;
+  let ring='';if(live.length>1){const R=64,C=2*Math.PI*R,GAP=2,fr=parts.map(x=>Math.max(x.v/total,.015)),fs=fr.reduce((a,x)=>a+x,0);let acc=0;const T=1000,W0=150,tm=p=>Math.round(T*(1-Math.pow(1-Math.min(1,p),1/3))); /* v7.53 · barrido que frena al final: cada pedazo empieza donde terminó el anterior */
+    ring=parts.map((x,k)=>{const f=fr[k]/fs,len=Math.max(1,f*C-GAP),off=-acc*C;const mid=(acc+f/2)*2*Math.PI;const t0=tm(acc),t1=tm(acc+f);acc+=f;
       const sn=Math.sin(mid),cs=Math.cos(mid),anc=sn>.35?'start':sn<-.35?'end':'middle',lr=anc==='middle'?86:81;
-      const lab=x.v/total>=.08?`<text x="${(125+lr*sn).toFixed(1)}" y="${(95-lr*cs+4).toFixed(1)}" text-anchor="${anc}" class="ring-pct">${x.i>=0?pctTxt(x.i):othTxt}</text>`:'';
-      return `<circle cx="125" cy="95" r="${R}" fill="none" stroke="${x.c}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 125 95)"/>${lab}`;}).join('');
+      const lab=x.v/total>=.08?`<text x="${(125+lr*sn).toFixed(1)}" y="${(95-lr*cs+4).toFixed(1)}" text-anchor="${anc}" class="ring-pct" style="--w:${W0+t1}ms">${x.i>=0?pctTxt(x.i):othTxt}</text>`:'';
+      return `<circle cx="125" cy="95" r="${R}" fill="none" stroke="${x.c}" class="ring-seg" style="--w:${W0+t0}ms;--d:${Math.max(1,t1-t0)}ms" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 125 95)"/>${lab}`;}).join('');
     const tt=money(total),fsz=tt.length>9?14:16; /* v7.52 · nada bajo 14 px: a 14 caben hasta 15 caracteres (₡24,503,300,727 mide 103 de los 106 del centro) */
     ring=`<svg class="ring" viewBox="0 0 250 190" role="img" aria-label="${esc(t('tot_a11y',{list:live.map((d,i)=>d.name+' '+pctTxt(i)).join(', ')}))}">${ring}<text x="125" y="93" text-anchor="middle" class="ring-tot" style="font-size:${fsz}px">${tt}</text>${(c=>{const i=c.length>14?(m=>m<0?-1:m)(c.indexOf(' ',Math.floor(c.length/2)-2)):-1;return i>0?`<text x="125" y="108" text-anchor="middle" class="ring-sub">${c.slice(0,i)}</text><text x="125" y="123" text-anchor="middle" class="ring-sub">${c.slice(i+1)}</text>`:`<text x="125" y="110" text-anchor="middle" class="ring-sub">${c}</text>`;})(t('tot_center'))}</svg>`; /* v7.52 · a 14 px el rótulo del centro largo (inglés) va en dos líneas para no tocar el anillo */
     if(oth)ring+=`<p class="hint ring-other"><span class="ring-dot" style="background:var(--line)"></span>${t('tot_other',{count:oth.n,pct:othTxt})}</p>`;}
