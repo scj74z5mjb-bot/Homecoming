@@ -10,6 +10,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/enlace-de-wilmer.sh",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionStart": [
