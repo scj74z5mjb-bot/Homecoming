@@ -1,6 +1,6 @@
 # Estado del proyecto Homecoming
 
-**Actualizado:** 2026-10-02, ~16:40 UTC (10:40 a. m. en Costa Rica), por Claude: etiqueta D construida, prototipo sin iframe, enlace de prueba, candados y revisor.
+**Actualizado:** 2026-10-02, ~19:00 UTC, por Claude: tourtest al día con la etiqueta D (pasa), propuestas 6l K, L y M en el spec esperando a Wilmer.
 **Se carga solo** al empezar cada sesión y después de cada compactado (hook `.claude/hooks/cargar-memoria.sh`). La historia, las decisiones con las palabras de Wilmer y las lecciones están en `docs/BITACORA.md`, que también se carga.
 **Regla de este archivo:** se actualiza en cada hito (termina un workflow, sale una versión, Wilmer decide algo, antes de arrancar algo largo). Si algo de aquí choca con el repo, manda el repo y este archivo se corrige. Lo que no está escrito en un archivo en git se puede perder.
 
@@ -47,6 +47,8 @@
 - **1 oct:** anillo de «Debés en total» que se dibuja al aparecer (pedido de Wilmer: «añade una animación de carga cuando aparezca»). Spec 6l H. Prueba `pruebas/anillotest.py` (12 casos).
 - **1 oct:** prompts para cambiar o redibujar la balanza de «Tu plan» (`arte/prompts/plan-v753.md`, spec 6l I). Wilmer los tiene; falta que genere en ChatGPT y elija.
 - **2 oct:** idea de colones y dólares analizada (Paso 0) y guardada sin decisión. Candado de `main`. Script de espejo (`herramientas/espejo.sh`). Plan de memoria acordado (tope 100k). Hooks de memoria instalados y probados.
+- **2 oct, tarde:** `pruebas/tourtest.py` esperaba la etiqueta D vieja (9 casos rojos). Puesta al día en `proto/union` 2267834 (vista fallar con d6efcec, pasa completa con 5a8901a, 0 errores de consola). Revisor: falta un ancho entre 321 y 389 con D (375/393); el umbral 375 de la prueba es aproximado (la app mide).
+- **2 oct, tarde:** Wilmer reportó tres cosas; propuestas en el spec 6l K (deuda del inicio sumada a las propias desde Deudas: reproducido, 100k + 50k + 50k = 200k), L («Cambiar» del paso 5 obliga a repasar todo; propuesta «Volver a tu plan» y deudas tocables) y M (coma de miles al escribir; Wilmer tenía al revés lo del inglés: en-US es 1,234.56, igual que la app hoy). Commits b2dee32 y c1f195e. Esperan su sí; recomendado K y L primero, M aparte.
 - **2 oct, ~9:30 UTC:** publicados el prototipo nuevo y la página de resultados. Informes copiados a `docs/investigacion/2026-10-02/prototipo-6l/`.
 
 ---
@@ -87,6 +89,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - **D2** «Más abajo» encima de la fecha del pago (que esquive el texto de la tarjeta principal y los avisos, y se vaya sola a los 3 s o al primer movimiento). Ojo: Wilmer dijo el 1 oct que «Más abajo» le gusta y se queda; D2 no lo quita, lo corrige.
 - **D3** Palabras para quien no tiene salario (neutras: «el día en que te llega la plata»; las horas se quedan).
 - **D4 — DECIDIDO y CONSTRUIDO 2 oct:** forma D a la derecha del número en dos líneas, sin balanza en la tarjeta de Tu plan (abajo solo a 320). Spec 6l J; `pruebas/etiquetadtest.py`. Falta que Wilmer lo vea en el enlace de prueba.
+- **6l K, L, M (2 oct):** sí o no a cada una; «Volver a tu plan» como texto; forma de los montos (la de hoy «520,000» o CLDR Costa Rica «520 000»).
 - **D5** Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).
 - **D6** Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).
 - **D7** Compra a cuotas, B.5 ((b)+(c) y la frase (ii) «Zapatos: última cuota este mes»; la (i) actual es falsa).
@@ -174,6 +177,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 
 ## 9. Riesgos y bugs conocidos
 
+- **«Todas mis deudas» se suma a las deudas agregadas desde Deudas** (total doble; spec 6l K, propuesta).
 - **Doble conteo de «Todas mis deudas»** al armar el plan (v7.51 y prototipo; `monthPayments`). Es D1.
 - **«Más abajo» tapa la fecha del pago** en Hoy (9 de 10 personas) y a medias un botón a 320.
 - **El recorrido no está probado en un iPhone real.** Todo se imitó en Chromium. Hay 2 bloqueantes de la ronda 4.
