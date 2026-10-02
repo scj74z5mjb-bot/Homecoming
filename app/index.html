@@ -168,6 +168,7 @@ body.touring{overflow-anchor:none}
 @keyframes rsTag{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tour-mark::after,.tour-mark::before{animation:none!important}} /* la regla de todo (*) no alcanza a ::before ni ::after: sin esto la raya se dibujaba igual */
 .tour.fx{position:fixed}.tour.ghost{pointer-events:none}
+.tour-layer.nf .tour-c,.tour-layer.nf .tour-e{display:none}.tour[data-side=none]{max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain} /* ronda 3 · pantalla muy baja: sin marco, la tarjeta sola en el medio */
 /* spec 6l G · tarjeta compacta: cuando la tarjeta de siempre no cabe con lo iluminado entero en la pantalla (a 320 × 568 las horas de Hoy y «Hasta que te paguen»;
    acostado), el título con letra de lectura, menos aire, y «1 de 4» en la línea de los botones, que miden 44 px (los puntitos dicen lo mismo: no van).
    Las mismas frases y los tres tamaños de letra (6l A, F1) */
@@ -1760,15 +1761,16 @@ function tourRect(el,f){const as=[];for(let e=el;e&&e.getAnimations;e=e.parentEl
 /* spec 6l G (ronda 2 del adversario) · las filas de lo iluminado, en la pantalla de ahora: cada línea de texto y cada dibujo, [arriba, abajo]. Para cortar el marco entre dos filas cuando no cabe entero */
 /* ronda 3 del adversario · solo lo que se ve: un rectángulo dentro de algo que recorta (overflow distinto de visible, entre el nodo y lo iluminado) se recorta a esa caja, y si queda afuera no cuenta.
    Los carretes de la forma E (slotRoll) tienen hasta 140 números escondidos debajo de cada cifra: antes contaban como filas, el corte subía 28 px y volvía al terminar de rodar */
-function tourRows(el){const o=[],clip=new Map(),cl=p=>{if(clip.has(p))return clip.get(p);let q=null;for(let e=p;e&&e!==el.parentElement;e=e.parentElement){const s=getComputedStyle(e);if(s.overflowY!=='visible'||s.overflowX!=='visible'){const r=e.getBoundingClientRect();q=q?[Math.max(q[0],r.top),Math.min(q[1],r.bottom)]:[r.top,r.bottom];}}clip.set(p,q);return q;},
+function tourRows(el,txt){const o=[],clip=new Map(),cl=p=>{if(clip.has(p))return clip.get(p);let q=null;for(let e=p;e&&e!==el.parentElement;e=e.parentElement){const s=getComputedStyle(e);if(s.overflowY!=='visible'||s.overflowX!=='visible'){const r=e.getBoundingClientRect();q=q?[Math.max(q[0],r.top),Math.min(q[1],r.bottom)]:[r.top,r.bottom];}}clip.set(p,q);return q;},
     add=(q,p)=>{if(!(q.width>0&&q.height>0))return;let t=q.top,b=q.bottom;const c=cl(p);if(c){t=Math.max(t,c[0]);b=Math.min(b,c[1]);}if(b-t>.5)o.push([t,b]);},w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
   for(let n=w.nextNode();n;n=w.nextNode()){if(!n.nodeValue.trim())continue;const g=document.createRange();g.selectNodeContents(n);[...g.getClientRects()].forEach(q=>add(q,n.parentElement));}
-  el.querySelectorAll('img,svg,.card-art,button,input,hr').forEach(e=>add(e.getBoundingClientRect(),e.parentElement));return o;}
+  if(!txt)el.querySelectorAll('img,svg,.card-art,button,input,hr').forEach(e=>add(e.getBoundingClientRect(),e.parentElement));return o;} /* txt: solo las líneas de texto (para cortar un dibujo cuando la pantalla es muy baja) */
 /* dónde cerrar el marco de lo muy alto: el borde de abajo de la última fila entera que deja el marco por encima de lim (pantalla de ahora); la raya cae en el hueco antes de la fila siguiente */
-function tourCut(rows,top,lim){let best=null;for(const q of rows){const c=q[1];if(c<=top)continue;if(rows.some(z=>z[0]<c-.5&&z[1]>c+.5))continue;const nx=Math.min(...rows.filter(z=>z[0]>=c-.5).map(z=>z[0]),c+TP);const y=Math.min(c+TP,Math.max(c+3,nx));if(y<=lim&&(best==null||y>best))best=y;}return best;}
+function tourCut(rows,top,lim){let best=null;for(const q of rows){const c=q[1];if(c<=top)continue;if(rows.some(z=>z[0]<c-.5&&z[1]>c+.5))continue;const nx=Math.min(...rows.filter(z=>z[0]>=c-.5).map(z=>z[0]),c+TP);const y=Math.min(c+TP,Math.max(c+3,nx),lim);if(y>=c+3-.01&&(best==null||y>best))best=y;}return best;} /* ronda 3 · si la tarjeta deja menos de 9 px bajo la fila, la raya baja hasta donde llega (al menos 3 px bajo la fila) */
 /* spec 6l G · la tarjeta compacta (.cmp) cuando la de siempre no cabe con lo iluminado entero; ancha y acostada, en menos líneas (.cmp1). Se decide antes de acomodar la página */
-function tourCmp(el){const c=$('tour');c.classList.remove('cmp','cmp1');if(!el||el.closest('.tabs'))return c.offsetHeight;
-  const {tbh}=tourGeo(),av=innerHeight-tbh-10-8,bh=tourRect(el).height+2*TP;if(bh+TG+c.offsetHeight<=av)return c.offsetHeight;
+function tourCmp(el){const c=$('tour');c.classList.remove('cmp','cmp1');if(!el)return c.offsetHeight;
+  if(el.closest('.tabs')){if(el.getBoundingClientRect().top-TP-TG-c.offsetHeight>=8)return c.offsetHeight;} /* ronda 3 · la pestaña en una pantalla baja: la de siempre se salía por arriba (hasta −56 px) */
+  else{const {tbh}=tourGeo(),av=innerHeight-tbh-10-8,bh=tourRect(el).height+2*TP;if(bh+TG+c.offsetHeight<=av)return c.offsetHeight;}
   c.classList.add('cmp');if(c.clientWidth>=440)c.classList.add('cmp1');return c.offsetHeight;}
 /* spec 6l A (F2) · el recorrido no se rompe: la tarjeta va pegada a lo iluminado (debajo si cabe; si no, encima; si no cabe de ninguna forma,
    lo iluminado sube al tope y la tarjeta va debajo, sobre las pestañas). Una capa con recorte bloquea los toques fuera de lo iluminado, «Saltar» y «Siguiente»;
@@ -1789,7 +1791,7 @@ function tourPut(e,b,a){let o=e._b;const dy=a&&a.dy||0;if(o&&!dy&&o.x===b.x&&o.y
   e.style.width=b.w+'px';e.style.height=b.h+'px';e.style.transform=`translate(${b.x}px,${b.y}px)`;e._b=b;
   if(a&&o&&e.animate)e.animate([{transform:`translate(${o.x}px,${o.y+dy}px) scale(${b.w?o.w/b.w:1},${b.h?o.h/b.h:1})`},{transform:`translate(${b.x}px,${b.y}px) scale(1,1)`}],{duration:TMS,easing:TEASE});}
 /* la página va al paso con la misma curva y el mismo tiempo que el marco; si otra cosa la mueve en el camino, se detiene */
-let tourSc=0,tourScB=false,tourScA=false,tourKeep=null;
+let tourSc=0,tourScB=false,tourScA=false,tourKeep=null,tourVp='';
 function tourScroll(to){const from=scrollY,d=to-from,t0=performance.now(),k=++tourSc;let last=from;tourScB=true;
   const fin=()=>{tourScB=false;if(tourI<0)return;if(tourScA){tourScA=false;tourGo();}else tourLay();}, /* al llegar (o si otra cosa movió la página), la capa vuelve a la página */
     f=now=>{if(k!==tourSc)return;if(Math.abs(scrollY-last)>1){fin();return;}const q=Math.max(0,Math.min(1,(now-t0)/TMS));window.scrollTo({top:Math.round(from+d*tourEz(q)),behavior:'instant'});last=scrollY;
@@ -1823,15 +1825,24 @@ function tourLay(sy,anim,vuelo){if(tourI<0)return;const el=tourEl(),L=$('tourLay
   if(x1-x0<2*TR+8){const m=Math.ceil((2*TR+8-(x1-x0))/2);x0-=m;x1+=m;}if(y1-y0<2*TR+8){const m=Math.ceil((2*TR+8-(y1-y0))/2);y0-=m;y1+=m;}
   x0=Math.max(0,x0);x1=Math.min(W,x1);if(tb){y0=Math.max(0,y0);y1=Math.min(H,y1);} /* la pestaña llega al borde de abajo: la raya se queda en la pantalla */
   const k=fx?0:sy,v0=y0-k,v1=y1-k;let side,ct; /* v0, v1 y ct: en la pantalla del final */
-  if(tb){side='tab';ct=v0-TG-ch;}else if(v1+TG+ch<=bot0){side='below';ct=v1+TG;}else if(v0-TG-ch>=top0){side='above';ct=v0-TG-ch;}else if(innerWidth>innerHeight&&v1+TG+ch<=bot1){side='below';ct=v1+TG;} /* solo acostado: ni la compacta cabe sobre las pestañas; va encima de ellas, que están oscuras, y no tapa lo iluminado */else{side='tall';ct=bot0-ch;}
+  if(tb){side='tab';ct=v0-TG-ch;if(ct<4)side='none';}else if(v1+TG+ch<=bot0){side='below';ct=v1+TG;}else if(v0-TG-ch>=top0){side='above';ct=v0-TG-ch;}else if(innerWidth>innerHeight&&v1+TG+ch<=bot1){side='below';ct=v1+TG;} /* solo acostado: ni la compacta cabe sobre las pestañas; va encima de ellas, que están oscuras, y no tapa lo iluminado */else{side='tall';ct=bot0-ch;}
   /* spec 6l G (ronda 2 del adversario) · muy alto: el marco cierra con su borde de abajo y sus esquinas justo encima de la tarjeta, cortado entre dos filas
      (nunca a media línea); lo de abajo queda oscuro y ninguna raya baja sobre las pestañas. Antes seguía derecho por debajo de la tarjeta (#tourB4, que ya no se usa) */
-  if(side==='tall'){const lim=ct-TG+k-off,rows=tourRect(el,()=>tourRows(el)).rows||[],top=r.top-TP+2*TR+8,q=tourKeep,
+  if(side==='tall'){let rows=tourRect(el,()=>tourRows(el)).rows||[];const top=r.top-TP+2*TR+8,q=tourKeep,
       y=q&&q.i===tourI&&q.el===el&&q.w===innerWidth&&q.h===innerHeight?r.top+q.d:null, /* ronda 3 · el mismo corte de antes en este paso, si sigue cayendo entre dos filas y encima de la tarjeta: lo que cambia de tamaño adentro (un carrete que termina) no mueve el borde 1 px */
-      cut=y!=null&&y>top&&y<=lim+.5&&!rows.some(z=>z[0]<y-.5&&z[1]>y+.5)?y:tourCut(rows,top,lim);
-    y1=Math.round((cut==null?lim:cut)+off);tourKeep=cut==null?null:{i:tourI,el,d:cut-r.top,w:innerWidth,h:innerHeight};}
-  tourFrame(x0,y0,x1,y1,W,H,a);
-  const cf=side==='tab'||side==='tall';c.classList.toggle('fx',cf);c.style.top=(cf?ct:ct+sy)+'px';c.style.bottom='auto';c.dataset.side=side;s4.hidden=true;}
+      corta=ct=>{const lim=ct-TG+k-off,cut=y!=null&&y>top&&y<=lim+.5&&!rows.some(z=>z[0]<y-.5&&z[1]>y+.5)?y:tourCut(rows,top,lim);return [cut,cut==null?lim:cut];},
+      need=Math.min(120,r.height+2*TP),ve=z=>z+off-k-Math.max(v0,0); /* ronda 3 · cuánto marco se ve (pantalla del final): al menos 120 px, o lo iluminado entero si es más bajo */
+    let [cut,yb]=corta(ct);
+    if(ve(yb)<need&&bot1>bot0+.5){ct=bot1-ch;[cut,yb]=corta(ct);} /* pantalla baja: la tarjeta baja sobre las pestañas, que están oscuras */
+    if(ve(yb)<need){rows=tourRect(el,()=>tourRows(el,true)).rows||[];[cut,yb]=corta(ct);} /* y si un dibujo no deja cortar, el marco lo corta (nunca a media línea de texto) */
+    if(ve(yb)<need){side='none';tourKeep=null;} /* ni así: no se dibuja un marco de 15 px (ver abajo) */
+    else{y1=Math.round(yb+off);tourKeep=cut==null?null:{i:tourI,el,d:cut-r.top,w:innerWidth,h:innerHeight};}}
+  /* ronda 3 del adversario · pantalla muy baja (acostado, unos 300 px): si ni la tarjeta compacta deja ver el marco, todo queda oscuro y sin marco, y la tarjeta va sola
+     abajo, sobre las pestañas (lo que explica queda arriba, oscuro), con el mismo texto y los mismos botones (si no cabe, se desplaza por dentro). Al enderezar el teléfono el marco vuelve. Antes quedaba un marco de 15–38 px o de −5 px */
+  const nf=side==='none';L.classList.toggle('nf',nf);
+  if(nf){const yy=k;tourFrame(0,yy,W,yy,W,H,a);h.hidden=true;ct=Math.max(8,Math.round(bot1-Math.min(ch,innerHeight-16)));}
+  else tourFrame(x0,y0,x1,y1,W,H,a);
+  const cf=side==='tab'||side==='tall'||nf;c.classList.toggle('fx',cf);c.style.top=(cf?ct:ct+sy)+'px';c.style.bottom='auto';c.dataset.side=side;s4.hidden=true;}
 /* antes de cada paso: si lo iluminado no se ve con su tarjeta, sube al tope (con espacio abajo si la página no da para subirlo). Devuelve a dónde va la página;
    el espacio de abajo solo crece mientras dura el recorrido (quitarlo entre pasos podía bajar la página de golpe) */
 function tourFit(el){const v=$('view');if(el.closest('.tabs'))return scrollY;
@@ -1853,8 +1864,11 @@ function tourMark(){const x=tourL[tourI],el=x&&x.mark?tourEl():null,m=el?el.quer
 /* mode: 'step' al abrir un paso (con movimiento: la capa y la tarjeta aparecen con un fundido al abrir; entre pasos el marco se desliza, la página lo acompaña y la tarjeta
    se desvanece y aparece); sin mode (cambió la pantalla o lo que se ve), de una vez, y si la página va en camino, al llegar */
 function tourGo(mode){const v=$('view');if(v.getAnimations)v.getAnimations().forEach(a=>{try{a.finish();}catch(e){}}); /* el fundido de la pestaña sube la página 8 px: se termina antes de medir, si no el marco quedaba 8 px corrido */
+  /* ronda 3 · girar el teléfono (o cualquier cambio del tamaño de la pantalla) ya es un salto del sistema: el marco, la tarjeta y la página van a su lugar nuevo de una vez,
+     en el mismo cuadro. Antes el marco salía deslizándose desde la caja vieja y quedaba unos 300 px corrido durante un cuarto de segundo */
+  const vp=innerWidth+'x'+innerHeight,gira=!mode&&!!tourVp&&tourVp!==vp;tourVp=vp;if(gira)tourStop();
   if(!mode&&tourScB){tourScA=true;return;}if(mode)tourStop(); /* «Siguiente» con la página todavía yendo al paso anterior: ese desplazamiento se corta y se decide desde donde está */tourMark();const el=tourEl(),L=$('tourLayer'),c=$('tour'),abre=L.hidden,mo=!!mode&&tourMo(),hb=abre?null:$('tourHole').getBoundingClientRect();let sy=scrollY;if(el){tourCmp(el);sy=tourFit(el);}
-  const va=Math.abs(sy-scrollY)>=1,sl=!mode&&!abre&&va&&tourMo(); /* sl: lo que se ve cambió de tamaño y hay que acomodar la página: se desliza como entre pasos, no salta (el tarrito saltaba 7–8 px) */
+  const va=Math.abs(sy-scrollY)>=1,sl=!mode&&!gira&&!abre&&va&&tourMo(); /* sl: lo que se ve cambió de tamaño y hay que acomodar la página: se desliza como entre pasos, no salta (el tarrito saltaba 7–8 px) */
   tourLay(sy,mo||sl,(mo&&va&&!abre)||sl); /* al abrir, el marco aparece en la página y sube con ella */if(va){if(mo||sl)tourScroll(sy);else{tourStop();window.scrollTo({top:sy,behavior:'instant'});tourLay();}}
   if(mo){if(abre)[L,$('tourB4')].forEach(x=>{if(!x.hidden&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});});tourIn(c,va?TMS+40:abre?40:tourCruza(hb)?TMS:170);}} /* ronda 3 · si la página va hasta lo iluminado, la tarjeta aparece cuando llega: fija abajo (muy alto), el marco subía a través de ella hasta 152 px durante 170 ms */
 /* ronda 3 · entre pasos con la página quieta: ¿el marco, en su camino de la caja vieja (hb, como se ve ahora) a la nueva, pasa por donde va a aparecer la tarjeta? Entonces la tarjeta espera a que llegue */
@@ -1865,7 +1879,7 @@ function tourCruza(hb){const h=$('tourHole'),b=h._b;if(!hb||!b)return false;cons
    El primer intento de cada gesto sacude la tarjeta, como tocar fuera: el teléfono no se pegó. La hoja y la confirmación no se tocan (el recorrido ya se cerró al abrirlas) */
 let tourLk=false,tourT0=null,tourTN=false;
 function tourTS(e){const p=e.touches&&e.touches[0];tourT0=p?[p.clientX,p.clientY]:null;tourTN=false;}
-function tourTM(e){if(tourI<0||!e.touches||e.touches.length!==1)return;const g=e.target;if(g&&g.closest&&g.closest('#sheet,#confirm'))return;if(e.cancelable)e.preventDefault();const p=e.touches[0];if(!tourTN&&tourT0&&Math.abs(p.clientY-tourT0[1])+Math.abs(p.clientX-tourT0[0])>14){tourTN=true;tourNudge();}}
+function tourTM(e){if(tourI<0||!e.touches||e.touches.length!==1)return;const g=e.target;if(g&&g.closest&&(g.closest('#sheet,#confirm')||(g.closest('#tour')&&$('tour').scrollHeight>$('tour').clientHeight+1)))return;if(e.cancelable)e.preventDefault();const p=e.touches[0];if(!tourTN&&tourT0&&Math.abs(p.clientY-tourT0[1])+Math.abs(p.clientX-tourT0[0])>14){tourTN=true;tourNudge();}}
 function tourWh(e){if(tourI>=0&&!e.ctrlKey&&e.cancelable)e.preventDefault();}
 function tourKey(e){if(tourI<0)return;const g=e.target,k=e.key;if(g&&/^(INPUT|SELECT|TEXTAREA)$/.test(g.tagName))return;if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End)$/.test(k)||(k===' '&&(!g||g===document.body)))e.preventDefault();}
 function tourLock(on){on=!!on;if(on===tourLk)return;tourLk=on;const f=on?'addEventListener':'removeEventListener';window[f]('touchstart',tourTS,{passive:true});window[f]('touchmove',tourTM,{passive:false});window[f]('wheel',tourWh,{passive:false});window[f]('keydown',tourKey);}
@@ -1887,7 +1901,7 @@ function tourStep(d){tourI+=d;if(tourI>=tourL.length){endTour(true);return;}cons
   $('tourSkip').textContent=t('tour_skip');$('tourNext').textContent=tourI===tourL.length-1?t('tour_done'):t('tour_next');$('tour').hidden=false;document.body.classList.add('touring');
   S.tourStep={t:tipKey(tourTab),i:tourI};save(true);cueSoon(30);
   tourGo('step');tourLock(true);setTimeout(()=>{const n=$('tourNext');if(n&&tourI>=0)n.focus({preventScroll:true});},60);navSync();}
-function endTour(done){const was=tourTab,k=tipKey(was),i=tourI,lit=!done&&!!tourLit&&tourLit.tb===was&&tourLit.i===i&&i>=0;tourLit=null;if(lit&&i+1>=tourL.length)done=true;$('tour').hidden=true;$('tour').classList.remove('fx','cmp','cmp1');$('tourLayer').hidden=true;$('tourHole').hidden=true;$('tourB4').hidden=true;tourLock(false);tourStop();tourUnmark();document.querySelectorAll('.tour.ghost').forEach(g=>g.remove());$('view').style.paddingTop='';tourI=-1;tourPadTrim();tourL=[];document.body.classList.remove('touring');
+function endTour(done){const was=tourTab,k=tipKey(was),i=tourI,lit=!done&&!!tourLit&&tourLit.tb===was&&tourLit.i===i&&i>=0;tourLit=null;if(lit&&i+1>=tourL.length)done=true;$('tour').hidden=true;$('tour').classList.remove('fx','cmp','cmp1');$('tourLayer').hidden=true;$('tourLayer').classList.remove('nf');$('tourHole').hidden=true;$('tourB4').hidden=true;tourLock(false);tourStop();tourUnmark();document.querySelectorAll('.tour.ghost').forEach(g=>g.remove());$('view').style.paddingTop='';tourI=-1;tourVp='';tourPadTrim();tourL=[];document.body.classList.remove('touring');
   /* terminar o saltar el de Hoy deja pendientes los consejos de las otras pestañas; cada pestaña los muestra una sola vez.
      spec 6l A (F2) · solo «Saltar» y «Listo» (o tocar la pestaña que pide el último paso) lo dan por visto. Si se cerró de otra forma (atrás, una hoja, Armá tu plan),
      se guarda el paso (S.tourStep, solo en este teléfono) y vuelve la próxima vez que se abra la app, ahí mismo; mientras tanto no insiste. */

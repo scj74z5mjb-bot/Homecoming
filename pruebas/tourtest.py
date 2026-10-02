@@ -23,8 +23,10 @@ CHROME=_os.environ.get('CHROME') or None
 #           la página no vuelve para atrás (ronda 1 del adversario)
 #   aparece: la tarjeta del recorrido (con más de 5 % de opacidad) nunca pasa por encima del marco, tampoco al abrir ni al pasar de paso (ronda 3);
 #           la copia de la que se va (140 ms desvaneciéndose) se cuenta aparte
+#   girar: girar el teléfono con un paso abierto: el marco va de una vez a su lugar, pegado en cada cuadro como se pinta (ronda 3)
+#   baja: pantalla muy baja (acostado ~300 px): al menos 120 px de marco o ninguno, y la tarjeta entera en la pantalla sin tapar el marco (ronda 3)
 #   carretes: con la forma E (el monto rueda) el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario)
-# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece|girar|baja corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -567,6 +569,82 @@ async def main():
           if errs: malos.append(('aparece_errores',W,tema,errs))
           await ctx.close()
       R['aparece']=res
+
+    # girar (ronda 3 del adversario): con un paso abierto se gira el teléfono 440×720 → 932×430 → 440×720 → 932×300 → 440×720.
+    # En cada cuadro, tal como se pinta (se mide también al final del cuadro, con un ResizeObserver creado después del de la app), el marco pegado a lo
+    # iluminado (≤ 1 px), sin animación (girar ya es un salto: el marco va de una vez) y la tarjeta sin montarse sobre el marco; o, si la pantalla no da, sin marco
+    # y con la tarjeta entera en la pantalla. Antes el marco quedaba 306 px corrido unos 250 ms y llegaba deslizándose
+    # baja: acostado con la altura real del visor (932×330, 844×300, 667×280) y 320×300: cada paso con al menos 120 px de marco a la vista (o lo iluminado
+    # entero si es más bajo) o sin marco; la tarjeta entera en la pantalla y sin tapar el marco; «Saltar» y «Siguiente» a la vista. Antes: marcos de 15 px, de −5 px,
+    # y la tarjeta de la pestaña salida por arriba
+    GIRO="""(()=>{window.__g=[];window.__on=true;let fid=0;const box=e=>{const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];};
+     const snap=ro=>{try{if(tourI<0)return;const el=tourEl();if(!el)return;const c=document.getElementById('tour'),L=document.getElementById('tourLayer'),c0=document.querySelector('.tour-c0'),c3=document.querySelector('.tour-c3');let m=null;
+       if(!L.hidden&&getComputedStyle(c0).display!=='none'){const a=c0.getBoundingClientRect(),b=c3.getBoundingClientRect();m=[a.left,a.top,b.right,b.bottom];}
+       let anim=false;document.querySelectorAll('.tour-layer>*').forEach(x=>{if(x.getAnimations&&x.getAnimations().length)anim=true;});
+       __g.push({fid,ro,t:performance.now(),sy:scrollY,r:box(el),m,c:c.hidden?null:box(c),side:c.dataset.side||'',vh:innerHeight,vw:document.documentElement.clientWidth,anim,nf:L.classList.contains('nf'),
+         tabs:document.querySelector('.tabs').getBoundingClientRect().top,big:null,sk:box(document.getElementById('tourSkip')),nx:box(document.getElementById('tourNext'))});}catch(e){__g.push({err:String(e)});}};
+     new ResizeObserver(()=>snap(true)).observe(document.documentElement);(function l(){if(!__on)return;fid++;snap(false);requestAnimationFrame(l);})();})()"""
+    def cruza(f):
+      c,m=f['c'],f['m']
+      if c is None or m is None: return False
+      return min(c[3],m[3])-max(c[1],m[1])>0.5 and min(c[2],m[2])-max(c[0],m[0])>0.5
+    def entera(f):
+      c=f['c']; return c is not None and c[1]>=-0.5 and c[3]<=f['vh']+0.5 and all(b[1]>=-0.5 and b[3]<=f['vh']+0.5 for b in (f['sk'],f['nx']))
+    def bien_baja(f):
+      if f['side']=='none': return f['m'] is None and f['nf'] and entera(f)
+      m,r=f['m'],f['r']
+      if m is None: return False
+      vis=min(m[3],f['vh'])-max(m[1],0); need=min(120,min(r[3]+P,f['vh'])-max(r[1]-P,0))   # lo iluminado entero si es más bajo (la pestaña llega al borde de abajo)
+      return vis>=need-1 and entera(f) and not cruza(f) and desfase(f)<=1
+    if not SOLO or SOLO=='girar':
+      res={}
+      for tema in TEMAS:
+        ctx,pg,errs,cdp=await nueva(440,720,tema)
+        for tb,n in PASOS:
+          for k in range(n):
+            await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+            await pg.evaluate(GIRO)
+            for w,h in ((932,430),(440,720),(932,300),(440,720)):
+              await pg.set_viewport_size({'width':w,'height':h}); await pg.wait_for_timeout(700)
+            rec=await pg.evaluate("(__on=false,__g)")
+            ult={}
+            for f in rec:
+              if 'err' in f: ult[('err',len(ult))]=f
+              else: ult[f['fid']]=f   # el último del cuadro: lo que se pinta
+            fs=[f for f in ult.values() if 'err' not in f]; er=[f['err'] for f in ult.values() if 'err' in f]
+            mal=[]
+            for f in fs:
+              if f['side']=='none':
+                if not bien_baja(f): mal.append(('sin_marco',f['vw'],f['vh'],f['c']))
+              else:
+                d=desfase(f)
+                if d>1 or f['anim'] or cruza(f) or not entera(f): mal.append((round(f['t']-fs[0]['t']),f['vw'],f['vh'],f['side'],d,f['anim'],cruza(f),entera(f)))
+            clave=f'{tema}_{tb}{k}'
+            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er}
+            if mal or er or len(fs)<100: malos.append(('girar',clave,res[clave]))
+            await pg.evaluate("endTour(true)"); await pg.set_viewport_size({'width':440,'height':720}); await pg.wait_for_timeout(300)
+        if errs: malos.append(('girar_errores',tema,errs))
+        await ctx.close()
+      R['girar']=res
+    if not SOLO or SOLO=='baja':
+      res={}
+      for W,H in ((932,330),(844,300),(667,280),(320,300)):
+        for tema in TEMAS:
+          ctx,pg,errs,cdp=await nueva(W,H,tema)
+          for tb,n in PASOS:
+            for k in range(n):
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              await pg.evaluate(GIRO); await pg.wait_for_timeout(120)
+              f=[x for x in await pg.evaluate("(__on=false,__g)") if 'err' not in x][-1]
+              clave=f'{W}x{H}_{tema}_{tb}{k}'
+              vis=None if f['m'] is None else round(min(f['m'][3],f['vh'])-max(f['m'][1],0))
+              res[clave]={'lado':f['side'],'marco_a_la_vista':vis,'tarjeta':[round(x) for x in f['c']] if f['c'] else None,'bien':bien_baja(f)}
+              if not bien_baja(f): malos.append(('baja',clave,res[clave]))
+              if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'baja-{clave}.png'))
+              await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+          if errs: malos.append(('baja_errores',W,H,tema,errs))
+          await ctx.close()
+      R['baja']=res
 
     await b.close()
   R['malos']=malos
