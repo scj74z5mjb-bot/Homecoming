@@ -1743,7 +1743,7 @@ function ask(msg,ok,danger){if(tourI>=0)endTour();cueSoon(30);if(confirmResolve)
 function answer(v){const r=confirmResolve;confirmResolve=null;$('confirm').classList.remove('open');document.body.classList.remove('asking');if(!$('sheet').classList.contains('open'))$('shade').classList.remove('open');navSync();cueSoon();tourBack();if(r)r(!!v);}
 function downloadFile(name,text,type,okMsg){try{const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);toast(okMsg||t('backup_done'));}catch(e){toast(t('backup_fail'));}}
 function csv(){const rows=[[t('f_date'),t('sh_debt_h'),t('f_total'),t('f_interest'),t('f_ins'),'Capital',t('hrs',{n:''}).trim()]];const PH=payHours(),hr=hourly()>0; /* v7.51 · R6-09 · las horas del CSV salen de payHours(): enteras y la suma cuadra con hoursFloor(); con salario 0 la celda va vacía, nunca «Infinity» ni «NaN» */ S.payments.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const d=S.debts.find(x=>x.id===p.debt);rows.push([p.date,cleanName(d?d.name:p.name),p.total,p.interest,p.ins,principalOf(p),hr?(PH[p.id]||0):'']);});return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
-function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const d=cleanPays(JSON.parse(r.result));if(!d||!Array.isArray(d.debts)||!Array.isArray(d.payments)||!okFile(d))throw 0; /* v7.45 · un archivo raro (idioma que no existe, fechas o montos rotos) ya no tumba la app */ask(t('restore_confirm'),t('restore')).then(y=>{if(!y)return;S=normPlan(Object.assign(sample(),d));save();applyTheme();closeSheet(true);render();toast(t('restore_done'));});}catch(e){toast(t('restore_bad'));}};r.readAsText(file);}
+function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const d=cleanPays(JSON.parse(r.result));if(!d||!Array.isArray(d.debts)||!Array.isArray(d.payments)||!okFile(d))throw 0; /* v7.45 · un archivo raro (idioma que no existe, fechas o montos rotos) ya no tumba la app */ask(t('restore_confirm'),t('restore')).then(y=>{if(!y)return;S=normPlan(Object.assign(sample(),d));dropOnb();save();applyTheme();closeSheet(true);render();toast(t('restore_done'));});}catch(e){toast(t('restore_bad'));}};r.readAsText(file);}
 /* v7.29 · recorrido nuevo (6e8 B/C): 4 tarjetas en Hoy una sola vez, y 2 consejos la primera vez que se abre cada otra pestaña.
    Una ventana oscurece todo menos lo que dice el texto; la tarjeta va del lado contrario y nunca tapa las pestañas. Nunca pide tocar algo que cambie datos. */
 const TIPS={
@@ -2028,6 +2028,11 @@ const RATE_CAP={'₡':36.48,'$':30.11};
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
 function isOnbDebt(d){return d.onb!=null?!!d.onb:(S.planDone!==true&&(d.name===I18N.es.ob_debt_name||d.name===I18N.en.ob_debt_name));} /* v7.50 · la marca manda: una deuda que la persona llamó «Todas mis deudas» ya no se borra (g2-A2); las viejas sin marca, por el nombre */ /* v7.51 · V750-9 · con el plan ya terminado, una deuda sin marca no es la de la bienvenida (lleva onb:true desde el primer commit y Armá tu plan la quita): «Todas mis deudas» guardada por v7.49 ya no se borra */
 /* v7.52 · la tasa que la persona no dio (spec 6l A): «No la sé» (tope legal) o la deuda de la bienvenida (20 %); un plan viejo sin la marca cuenta por la deuda de la bienvenida con su 20 % */
+/* spec 6l K · la deuda de la bienvenida («Todas mis deudas») es un total a ojo: cuando ya hay deudas propias, se quita para no sumar dos veces
+   (Wilmer, 2 oct: «puse 100 mil y tengo 50 y 50… me dice que son 200 mil»). Corre al guardar una deuda nueva en Deudas, al terminar Armá tu plan,
+   al abrir la app y al restaurar un archivo. Los pagos que se le anotaron quedan en el historial con su nombre, como al terminar Armá tu plan */
+function dropOnb(){if(!S||!Array.isArray(S.debts)||!S.debts.some(d=>!isOnbDebt(d)))return false;const gone=S.debts.filter(isOnbDebt);if(!gone.length)return false;
+  gone.forEach(d=>(S.payments||[]).forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));S.debts=S.debts.filter(d=>!isOnbDebt(d));return true;}
 function aprAssumed(d){return !!d.aprUnknown||(d.aprAssumed!=null?!!d.aprAssumed:(isOnbDebt(d)&&d.apr===20));}
 function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
 function monthsLabel(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
@@ -2101,7 +2106,7 @@ function wizRet(){if(!wiz)return;if(wiz.step===2&&$('wBudget')&&String($('wBudge
 function wizBack(){if(!wiz)return;if(wiz.ret===5){wizRet();return;}if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!==''){wiz.more=Math.max(0,num('wBudget'));wiz.budget=wizMins()+wiz.more;}if(wiz.step===3&&$('wFund')&&String($('wFund').value).trim()!=='')wiz.fund=num('wFund');wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&!wizChoice()){wiz.step=3;}else wiz.step--;render();}
 function wizFinish(){const B=wiz.base,mine=wiz.debts.map(d=>({...d,onb:false})); /* v7.43 · se junta con lo que llegó de otro teléfono mientras estaba abierto (pagos, deudas nuevas); pago, ahorro y camino solo si los cambiaste aquí (syn-05) */
   const out=B?mergeList(B.debts,mine,S.debts):mine,keep=new Set(out.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
-  S.debts=out;if(!B||wiz.budget!==B.budget)S.budget=wiz.budget;if(!B||wiz.fund!==B.fund)S.fund.monthly=wiz.fund;if(!B||wiz.method!==B.method)S.method=wiz.method;if(B&&S.budget<mins())S.budget=mins();S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
+  S.debts=out;dropOnb(); /* spec 6l K · con dos copias abiertas, un borrador viejo podía dejarla (camino A del 2 oct) */if(!B||wiz.budget!==B.budget)S.budget=wiz.budget;if(!B||wiz.fund!==B.fund)S.fund.monthly=wiz.fund;if(!B||wiz.method!==B.method)S.method=wiz.method;if(B&&S.budget<mins())S.budget=mins();S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
 /* v7.27 · las cuentas a la vista (6e7): filas con etiqueta y monto; el rojo solo para lo que bloquea o no deja bajar la deuda */
 function brkRow(label,val,cls){return `<div class="brk-row${cls?' '+cls:''}"><span>${label}</span><strong>${val}</strong></div>`;}
 /* v7.33 · paso 2 (6e9 A): se escribe lo de más; debajo, una sola línea del mismo motor, sin cuentas */
@@ -2367,11 +2372,11 @@ function debtSave(id){const name=cleanName($('dName').value)||t('sh_debt_new'),t
     err=!(min>0)?'wz_err_min':!(left>=1)&&!paid0||!fin(min*left)?'wz_err_left':'';
     if(err){const e=$('dErr');e.textContent=t(err);e.style.display='';e.scrollIntoView({block:'center'});return;}}
   if(id){const o=S.debts.find(x=>x.id===id),same=debtCuoSame();if(!o){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */ /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
-    if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(edited('dMin')&&fin(min))o.min=min;if(edited('dDue'))o.due=due;
+    if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(o.onb&&(edited('dName')||edited('dBal')))o.onb=false; /* spec 6l K · si a la de la bienvenida le cambiás el nombre o el saldo, ya es tuya y no se quita sola */if(edited('dMin')&&fin(min))o.min=min;if(edited('dDue'))o.due=due;
     if(C){o.apr=0;o.aprUnknown=false;o.aprAssumed=false;if(!same&&fin(o.min*left))o.balance=cents(o.min*left);} /* spec 6l · compra a cuotas: el saldo sale de cuota × cuotas que faltan; tasa 0, que no es supuesta (F1) */
     else{if(edited('dBal')&&fin(balance))o.balance=balance;if(edited('dApr')&&fin(apr)){o.aprUnknown=!!o.aprUnknown&&apr===o.apr;o.aprAssumed=false;o.apr=apr;}}
     o.ins=debtType(o)==='loan'?Math.min(o.min,edited('dIns')?num('dIns'):(o.ins||0)):0;}
-  else if([balance,apr,min,ins].every(fin))S.debts.push({id:uid(),onb:false,name,type,balance,apr,min,due,ins});
+  else if([balance,apr,min,ins].every(fin)){S.debts.push({id:uid(),onb:false,name,type,balance,apr,min,due,ins});dropOnb();}
   if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);}
 async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · «Quitar» en la hoja de una deuda que ya quitaron desde otro teléfono: se cierra sin preguntar y sin error */if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});S.debts=S.debts.filter(x=>x.id!==id);save();closeSheet(true);render(true);}
 
@@ -2678,7 +2683,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{applyTh
 
 
 /* ---------- boot ---------- */
-load();try{const w=localStorage.getItem(KEY+'.wiz');if(w&&S.onboarded)wiz=JSON.parse(w);}catch(e){}
+load();if(S.onboarded&&dropOnb())save(); /* spec 6l K · lo que ya quedó guardado con las dos */try{const w=localStorage.getItem(KEY+'.wiz');if(w&&S.onboarded)wiz=JSON.parse(w);}catch(e){}
 try{const o=onb()?JSON.parse(localStorage.getItem(KEY+'.onb')||'null'):null;if(o&&typeof o==='object'){const d=o.d&&typeof o.d==='object'?o.d:{};['debt','pay','sal'].forEach(k=>{const x=+d[k];onbData[k]=isFinite(x)&&x>0?x:0;});onbStep=Math.min(Math.max(0,o.s|0),onbData.debt>0?(onbData.pay>0?(onbData.sal>0?4:3):2):1);if(o.l==='es'||o.l==='en')S.lang=o.l;}}catch(e){} /* v7.51 · R7-04 · retomar la bienvenida donde iba: montos finitos o 0, paso acotado a lo ya respondido, idioma solo es/en. Con los pasos del prototipo (spec 6l F2): 0 bienvenida, 1–3 preguntas, 4 tus horas; el nombre ya no se pregunta aquí */
 applyTheme();i18nCheck();render();
 if(wiz&&wiz.edit!=null){const d=wiz.step===1?(wiz.debts||[])[wiz.edit]:null;if(d)wizFill(d);else{wiz.edit=null;render();}} /* v7.51 · R7-01 · el borrador guarda wiz.edit, pero el formulario solo se llenaba al tocar la deuda: recargar dejaba «Editá esta deuda» vacío y en «Tarjeta», y guardar volvía tarjeta un préstamo. Al retomar se llena otra vez; si esa deuda ya no está, se sale de la edición. */
