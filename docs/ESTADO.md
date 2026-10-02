@@ -1,6 +1,6 @@
 # Estado del proyecto Homecoming
 
-**Actualizado:** 2026-10-02, ~10:00 UTC (4:00 a. m. en Costa Rica), por Claude, al cerrar el workflow del prototipo 6l.
+**Actualizado:** 2026-10-02, ~16:40 UTC (10:40 a. m. en Costa Rica), por Claude: etiqueta D construida, prototipo sin iframe, enlace de prueba, candados y revisor.
 **Se carga solo** al empezar cada sesión y después de cada compactado (hook `.claude/hooks/cargar-memoria.sh`). La historia, las decisiones con las palabras de Wilmer y las lecciones están en `docs/BITACORA.md`, que también se carga.
 **Regla de este archivo:** se actualiza en cada hito (termina un workflow, sale una versión, Wilmer decide algo, antes de arrancar algo largo). Si algo de aquí choca con el repo, manda el repo y este archivo se corrige. Lo que no está escrito en un archivo en git se puede perder.
 
@@ -10,7 +10,7 @@
 
 1. La app publicada (Netlify publica `main`) es la **v7.16**. Nada de lo de después está publicado.
 2. La rama de trabajo `claude/dreamy-faraday-wt46rh` tiene la **v7.51** (caché `homecoming-v7.51`): 38 arreglos de revisión de código, sin texto nuevo. Lo visible espera el visto bueno de Wilmer.
-3. El **prototipo de simplificar (spec 6l)** está en `proto/union` @ d6efcec (caché `homecoming-v7.53`): 6l + v7.51 + recorrido que no se corre + anillo animado. Publicado para probar en el teléfono (sección 4).
+3. El **prototipo de simplificar (spec 6l)** está en `proto/union` @ 5a8901a (caché `homecoming-v7.53`): 6l + v7.51 + recorrido que no se corre + anillo animado + etiqueta D a la derecha sin balanza en Tu plan. El enlace de Wilmer tiene la versión de d6efcec (sin la etiqueta nueva); el **enlace de prueba** tiene 5a8901a (sección 4).
 4. El 2 de octubre terminó la prueba del prototipo: 10 personas simuladas, 8 adversarios, medición antes y después. **Veredicto: más corto y legible, pero no listo para gente real.** Las 10 personas vieron el pago contado dos veces al terminar Armá tu plan.
 5. **Ese doble conteo ya está en la v7.51** (no en la v7.16 publicada, que tiene otra versión de `monthPayments`; el caso no se corrió en la v7.16).
 6. Hay 11 decisiones para Wilmer (D1–D11) y una lista de arreglos que no necesitan decisión (sección 6).
@@ -27,7 +27,7 @@
 |---|---|---|---|
 | `main` | 3ab9535 | v7.16, la publicada. Último cambio: README de Wilmer, 28 set. **No se toca.** | sí |
 | `claude/dreamy-faraday-wt46rh` | ver `git log -1` | Rama de trabajo. v7.51 + spec + investigación + herramientas + memoria | sí |
-| `proto/union` | d6efcec | Prototipo 6l completo (unión de v7.51, recorrido y anillo). Caché v7.53 | sí |
+| `proto/union` | 5a8901a | Prototipo 6l completo (unión de v7.51, recorrido, anillo, etiqueta D sin balanza). Caché v7.53 | sí |
 | `proto/tour` | 7989cb7 (GitHub) / e56c9d0 (local) | Arreglo del recorrido; ya unido en `proto/union` | sí |
 | `proto/anillo` | fbb7d2e | Anillo animado; ya unido en `proto/union` | sí |
 | `proto/carril-1`, `proto/carril-2` | c64aaac, 86f0b8a | Carriles de construcción del prototipo; ya unidos | no |
@@ -55,12 +55,13 @@
 
 | Qué | Enlace | Cómo se actualiza |
 |---|---|---|
-| Prototipo para probar en el teléfono | https://claude.ai/artifact/CK7ei7Vd3XkQqp75rb82nx (versión 2, d6efcec) | `bash herramientas/prototipo/armar.sh proto/union <carpeta>`, probar con `herramientas/prototipo/probar.py`, publicar `index.html` con `files` = app.html, stk/*, icons/* en la misma URL |
+| **Enlace de prueba** del prototipo (aquí va todo cambio antes del de Wilmer; regla 12) | https://claude.ai/artifact/Pq23PKGVgP7S62pxtwghxU (versión 2, 5a8901a: etiqueta D) | igual que el de abajo, sin `url` la primera vez y con la misma ruta después; título «Homecoming prototipo prueba» |
+| Prototipo de Wilmer (protegido: publicar pide su permiso) | https://claude.ai/artifact/CK7ei7Vd3XkQqp75rb82nx (versión 5, d6efcec, app como página principal) | `bash herramientas/prototipo/armar.sh proto/union <carpeta>`, probar con `herramientas/prototipo/probar.py`, publicar `index.html` con `files` = app.html, stk/*, icons/* en la misma URL |
 | Resultados de la prueba del prototipo | https://claude.ai/artifact/BZButdaEDYUjUm6kB3gnjf | `docs/investigacion/2026-10-02/prototipo-6l/pagina/gen.py` genera el HTML desde `datos.json`; las imágenes y videos salen de los informes |
 | Abanico de opciones de simplificar | https://claude.ai/artifact/6bbHrxc6VnHYDEmVcHSuRe | versión 2, con imágenes embebidas y zoom |
 | Voces (presupuesto, dos rondas) | https://claude.ai/artifact/6ppsezodMUVsdcLKcfsiYF | versión 4 |
 
-El prototipo publicado no tiene service worker ni manifiesto (el visor no los permite). Arriba lleva una barra «Prototipo · no es tu app», un selector «Monto» A–E (forma de destacar el monto de «Tu plan», guardada en `localStorage['homecoming.proto.resalte']`) y «Empezar de cero» con confirmación propia (que conserva el selector).
+El prototipo publicado es la app misma como página principal (sin iframe ni saltos de archivo: la v2 con iframe se iba para abajo en iPhone y la v3 con salto no cargaba en el visor), sin sus etiquetas doctype/html/head/body, sin service worker ni manifiesto. Arriba lleva una barra «Prototipo · no es tu app», un selector A–E de la forma de destacar el monto (arranca en D) y «De cero» con confirmación propia. Las descargas (CSV, .ics, respaldo) no funcionan dentro del visor. **Pendiente de Wilmer:** confirmar en su iPhone que la v5 carga y ya no se va para abajo (la causa nunca se reprodujo), y ver la etiqueta D en el enlace de prueba antes de pasarla a su enlace.
 
 ---
 
