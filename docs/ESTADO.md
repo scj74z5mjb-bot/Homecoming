@@ -125,7 +125,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 **Git**
 - Push a la rama de trabajo cuando haga falta. Otras ramas se pueden subir si no tocan `main` (Wilmer, 2 oct: «no tengo problema siempre y cuando no afecte la rama principal»). **`main` nunca:** lo bloquea `.claude/hooks/no-main.sh` (mira solo los pedazos del comando que son un push; 16 casos probados).
 - El hook PreCompact sube solo su carpeta `docs/respaldo-auto/<sesión>/` a la rama de trabajo (Wilmer lo autorizó).
-- Mensajes de commit en español, con el trailer de la sesión. Nunca nombres de modelo en commits.
+- Mensajes de commit en español, con el trailer de la sesión (`Co-Authored-By` y `Claude-Session`, que pide el entorno). Fuera de ese trailer, nunca nombres ni identificadores de modelo en commits, código o documentos.
 - Mensajes de commit largos o con palabras como «main»: escribirlos en un archivo y usar `git commit -F` (el candado lee el comando).
 
 **Privacidad**
