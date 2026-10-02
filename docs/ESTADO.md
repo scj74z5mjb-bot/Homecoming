@@ -14,7 +14,7 @@
 4. El 2 de octubre terminó la prueba del prototipo: 10 personas simuladas, 8 adversarios, medición antes y después. **Veredicto: más corto y legible, pero no listo para gente real.** Las 10 personas vieron el pago contado dos veces al terminar Armá tu plan.
 5. **Ese doble conteo ya está en la v7.51** (no en la v7.16 publicada, que tiene otra versión de `monthPayments`; el caso no se corrió en la v7.16).
 6. Hay 11 decisiones para Wilmer (D1–D11) y una lista de arreglos que no necesitan decisión (sección 6).
-7. Se acordó un sistema de memoria entre sesiones (este archivo, la bitácora, dos hooks y una prueba de preguntas). Falta la prueba (sección 5).
+7. Memoria entre sesiones: este archivo (~5k tokens) y `docs/BITACORA.md` (~58k) se cargan solos; total ~63k de un tope de 100k. Falta la prueba de preguntas (sección 5).
 8. Hay un candado: ningún push de Claude puede tocar `main` (`.claude/hooks/no-main.sh`).
 9. Wilmer va a seguir desde su propia computadora cuando la tenga (sección 8). No usar la Mac del empleador.
 10. La idea de deudas en colones y dólares está guardada como idea, **sin decisión y sin implementar** (`docs/propuestas/2026-10-02-colones-dolares.md`).
@@ -111,6 +111,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 **Con Wilmer**
 - Español de Costa Rica con voseo, frases cortas, voz activa, sin relleno. Al final de cada respuesta, «Cómo llegué aquí» (supuestos, qué pesé, dudas, sesgos). Fuentes listadas y evaluadas cuando se consulta algo externo. Decir cuándo se equivoca y no ceder solo porque insiste (pasó con el tamaño de la memoria: 200k y 250k no; 100k sí, porque cambió el número).
 - Avisar antes de acciones que no se pueden deshacer o que salen afuera. Contar los errores propios sin que pregunte.
+- **Todo lo que ve Wilmer va en español, también los avisos cortos de avance** («Estoy revisando…»). El 1–2 oct varios salieron en inglés; él no lo reclamó, pero va contra su preferencia (lo notó el agente de la bitácora).
 - Skills (regla 11): revisar la lista antes de cada entregable, cargar los que apliquen y decir cuáles se usaron. Para páginas: `artifact-design` (o `Artifact` quickstart) y `dataviz` si hay gráficos (validar la paleta con su script).
 
 **Git**
