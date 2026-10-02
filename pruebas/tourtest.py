@@ -16,7 +16,7 @@ CHROME=_os.environ.get('CHROME') or None
 #   tuplan: el consejo «Tu plan» de Deudas ilumina la tarjeta entera (dentro del marco), la tarjeta del recorrido va fija abajo y no tapa
 #           el monto ni la cuenta de arriba; «Lo que te queda» (Tu plata) también entera
 #   formas: el monto de «Tu plan» con cada forma A–E (localStorage 'homecoming.proto.resalte'; sin valor u otra letra, A): se ve, va dentro
-#           del marco y no tapa nada; D con su texto en español y en inglés; con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
+#           del marco y no tapa nada; D con su texto de dos líneas en español y en inglés, a la derecha del número (375 px o más) o abajo en lugar de «al mes» (320) (spec 6l J); con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
 #   chica:  a 320 × 568 y acostado (932 × 430), cada paso y consejo: la tarjeta no tapa lo iluminado salvo que sea muy alto de verdad (no caben
 #           juntos ni con la tarjeta compacta); «Ver de dónde sale» entero a la vista a 320 (ronda 1 del adversario)
 #   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
@@ -320,7 +320,7 @@ async def main():
       const pc=document.getElementById('planCard'),pg=pc?[...pc.querySelectorAll('p.body')].find(p=>p.id!=='planOrder'):null;
       return {sel:tourL[tourI].sel,marco,lo:box(el),tarjeta:box(c),fija:c.classList.contains('fx'),lado:c.dataset.side,tabs:tb.top,vh:innerHeight,filas,
         rayas:[...document.querySelectorAll('.tour-e')].filter(x=>!x.hidden).map(box),
-        big:box(el.querySelector('.big')),alMes:box(el.querySelector('.big~p.money')),cuenta:box(el.querySelector('#planSum')),pagas:box(pg&&el.contains(pg)?pg:null),semana:box(el.querySelector('#mnWeek')),
+        big:box(el.querySelector('.big')),alMes:box(el.querySelector('.big~p.money')),alMesOculto:(()=>{const e=el.querySelector('.big~p.money');return !!e&&getComputedStyle(e).display==='none';})(),etiqueta:box(document.querySelector('.tour-tag')),cuenta:box(el.querySelector('#planSum')),pagas:box(pg&&el.contains(pg)?pg:null),semana:box(el.querySelector('#mnWeek')),
         tapaTabs:(()=>{const e=document.elementFromPoint(innerWidth*.62,innerHeight-20);return e?e.id:''})()}})()"""
     def dentro(a,b,t=0.5): return a and b and a[0]>=b[0]-t and a[1]>=b[1]-t and a[2]<=b[2]+t and a[3]<=b[3]+t
     def aparte(c,m): return c[1]>=m[3]-0.5 or c[3]<=m[1]+0.5   # la tarjeta no toca el marco
@@ -341,7 +341,9 @@ async def main():
             q=await pg.evaluate(TARJ); c,m=q['tarjeta'],q['marco']
             entera=q['sel']=='#planHead' and dentro(q['lo'],m) and q['cuenta'] is not None and dentro(q['cuenta'],m) and q['pagas'] is not None and dentro(q['pagas'],m)
             if W>=390: ok=entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)
-            else: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMes'] is not None and dentro(q['alMes'],m)
+            # spec 6l J · con D a 320 la etiqueta baja y ocupa el lugar de «al mes, a tus deudas» (esa línea se esconde): dentro del marco tiene que estar la etiqueta
+            elif forma=='D': ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m)
+            else: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMes'] is not None and not q['alMesOculto'] and dentro(q['alMes'],m)
             clave=f'{W}x{H}_{tema}_{lang}_{forma}_tu_plan'
             res[clave]={'ok':ok,'lado':q['lado'],'entera':entera,'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'cortadas':cortadas(q),'rayas_sobre_pestanas':len(rayas_abajo(q))}
             if not ok: malos.append(('tuplan',clave,q))
@@ -364,8 +366,14 @@ async def main():
       box=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];},ps=(e,p)=>{const s=getComputedStyle(e,p);return {content:s.content,bg:s.backgroundColor,op:s.opacity,tr:s.transform,anim:s.animationName,w:parseFloat(s.width),h:parseFloat(s.height)};},
       mo=el.querySelector('.big~p.money');
       return {cls:[...m.classList].filter(x=>x!=='big'),big:box(m),texto:m.textContent,reel:!!m.querySelector('.reel'),after:ps(m,'::after'),before:ps(m,'::before'),anim:getComputedStyle(m).animationName,
-        tag:g?{box:box(g),texto:g.textContent,bg:getComputedStyle(g).backgroundColor,tras:g.previousElementSibling===m}:null,alMes:box(mo),tarjeta:box(document.getElementById('tour')),marco,
+        tag:g?{box:box(g),texto:g.textContent,bg:getComputedStyle(g).backgroundColor,tras:g.previousElementSibling===m,abajo:g.classList.contains('tag-below')}:null,alMes:box(mo),alMesOculto:!!mo&&getComputedStyle(mo).display==='none',tarjeta:box(document.getElementById('tour')),marco,
         esperado:money(S.budget),cta:getComputedStyle(document.documentElement).getPropertyValue('--cta').trim(),corren:m.getAnimations({subtree:true}).filter(x=>x.playState==='running').length}})()"""
+    def d_bien(q,W,texto):   # spec 6l J · la etiqueta D en dos líneas: a la derecha del número donde cabe (375 o más); a 320 abajo, en lugar de «al mes»
+      g=q['tag']
+      if g is None or g['texto']!=texto or not g['tras'] or g['box'][2]>W: return False
+      if W>=375: return (not g['abajo'] and g['box'][0]>=q['big'][2]-1 and g['box'][1]<q['big'][3] and g['box'][3]>q['big'][1]
+                         and not q['alMesOculto'] and q['alMes'] is not None and q['alMes'][1]>=max(q['big'][3],g['box'][3])-1)
+      return g['abajo'] and g['box'][1]>=q['big'][3]-1 and q['alMesOculto']
     if not SOLO or SOLO=='formas':
       res={}
       sh=_os.environ.get('SHOTS')
@@ -387,7 +395,7 @@ async def main():
             if letra=='A': ok=ok and q['after']['content']!='none' and q['after']['h']==3 and q['after']['tr'] in ('none','matrix(1, 0, 0, 1, 0, 0)') and q['after']['w']>=q['big'][2]-q['big'][0]-1
             if letra=='B': ok=ok and q['before']['content']!='none' and abs(float(q['before']['op'])-(0.45 if tema=='light' else 0.35))<.01 and q['before']['tr'] in ('none','matrix(1, 0, 0, 1, 0, 0)')
             if letra=='C': ok=ok and q['anim']=='rsGrow' and medio['big'][2]-medio['big'][0]>q['big'][2]-q['big'][0]+2   # a media animación el monto es más ancho
-            if letra=='D': ok=ok and q['tag'] is not None and q['tag']['texto']=='Esto pagás al mes' and q['tag']['tras'] and q['tag']['box'][1]>=q['big'][3]-1 and q['tag']['box'][3]<=q['alMes'][1]+1 and q['tag']['box'][2]<=W
+            if letra=='D': ok=ok and d_bien(q,W,'Esto pagás\nal mes')
             else: ok=ok and q['tag'] is None
             if letra=='E': ok=ok and medio['reel'] and not q['reel']   # a media animación, carretes; al final, el monto de siempre
             res[f'{W}_{tema}_{f or "sin_valor"}']={'ok':ok,'clases':q['cls'],'tag':q['tag'] and q['tag']['texto']}
@@ -405,7 +413,7 @@ async def main():
       ctx,pg,errs,cdp=await nueva(390,664,'dark')
       await pg.evaluate("localStorage.setItem('homecoming.proto.resalte','D');S.lang='en';save();render();startTour('debts',0)"); await pg.wait_for_timeout(1400)
       q=await pg.evaluate(FORMA); res['en_D']=q['tag'] and q['tag']['texto']
-      if res['en_D']!='This is what you pay each month' or q['tag']['box'][2]>390: malos.append(('formas_en',q))
+      if not d_bien(q,390,'Your monthly\npayment'): malos.append(('formas_en',q))
       if sh: await pg.screenshot(path=_os.path.join(sh,'forma-D-390-dark-en.png'))
       await ctx.close()
       for f in ('A','C','E','D'):
