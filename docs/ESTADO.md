@@ -67,7 +67,7 @@ El prototipo publicado no tiene service worker ni manifiesto (el visor no los pe
 ## 5. Próximos pasos, en orden
 
 1. **Wilmer lee la página de resultados** y decide D1–D11 (sección 6). Lo que cambie texto pasa por el spec y por él antes del código (reglas 1 y 7).
-2. **Prueba de la memoria:** mostrarle a Wilmer las 20–30 preguntas (él agrega las suyas), correr un agente sin la conversación que solo lea ESTADO.md, BITACORA.md y el repo, comparar con lo que pasó, agregar lo que falte. Tope 100k entre los dos archivos; si no alcanza, se sube con motivo.
+2. **Prueba de la memoria — EN PAUSA hasta el fin de semana del 3–4 oct.** Wilmer quiere conectar GPT con Claude para que la hagan juntos (Wilmer, 2 oct: «dejemos pendiente esto para conectarlos el finde, quiero conectar gpt a vos y que hagan esto juntos»). Ya existen 344 preguntas con su clave en el scratchpad (`memoria/prueba-memoria-preguntas.txt`: 30 de Claude, 197 de un agente Opus desde las fuentes, 117 de Sonnet independiente); si el scratchpad se perdió, se rehacen con el mismo método (preguntas desde la conversación y git, sin leer ESTADO ni BITACORA). Para conectar GPT hace falta una clave de API de OpenAI como secreto del entorno o un conector; Claude no puede llamar a otros servicios sin eso. Plan previo: mostrarle a Wilmer las 20–30 preguntas (él agrega las suyas), correr un agente sin la conversación que solo lea ESTADO.md, BITACORA.md y el repo, comparar con lo que pasó, agregar lo que falte. Tope 100k entre los dos archivos; si no alcanza, se sube con motivo.
 3. **Tanda de arreglos sin decisión del prototipo** (sección 6.1), en `proto/union`, un commit por arreglo, cada uno con su prueba que falle antes.
 4. **D1 y D2** cuando Wilmer decida: son los que más sintieron las 10 personas.
 5. **Prueba con 5 personas reales**, incluidas la tester y su hija. Tarea central: «pagá en Hoy y después armá tu plan». Ver `docs/investigacion/PLAN-PRUEBAS-BETA.md`.
@@ -122,7 +122,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 
 **Privacidad**
 - Hay un Excel privado con el presupuesto familiar de Wilmer en las subidas de la sesión. No se sube, no se pasa a agentes, no se nombra el archivo (lleva apellidos), no se copian sus montos. A todo agente: «NO abras ningún .xlsx».
-- Los montos exactos del ejemplo AMEX del prompt de colones y dólares pueden ser reales: no van al repo.
+- **Montos que Wilmer pasa en sus mensajes o prompts** (por ejemplo, el AMEX del prompt de colones y dólares): **no son datos privados** y pueden ir al repo. Wilmer, 2 oct: «Me da igual los números que te paso, no son pii y si lo fueran ya están filtrados en internet». Esto no cambia lo del Excel privado ni los apellidos (siguen fuera), hasta que él diga otra cosa.
 - Nunca imprimir la línea `const WEBP=` de `app/index.html` (megas de base64): usar `grep -v '^const WEBP='` o rangos de líneas.
 - El registro crudo de la conversación no se sube a git.
 
