@@ -21,8 +21,10 @@ CHROME=_os.environ.get('CHROME') or None
 #           juntos ni con la tarjeta compacta); «Ver de dónde sale» entero a la vista a 320 (ronda 1 del adversario)
 #   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
 #           la página no vuelve para atrás (ronda 1 del adversario)
+#   aparece: la tarjeta del recorrido (con más de 5 % de opacidad) nunca pasa por encima del marco, tampoco al abrir ni al pasar de paso (ronda 3);
+#           la copia de la que se va (140 ms desvaneciéndose) se cuenta aparte
 #   carretes: con la forma E (el monto rueda) el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario)
-# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -535,6 +537,36 @@ async def main():
             if errs: malos.append(('carretes_errores',clave,errs))
             await ctx.close()
       R['carretes']=res
+
+    # aparece (ronda 3 del adversario): en ningún cuadro la tarjeta del recorrido (ni la que se va desvaneciendo) pasa por encima del marco con más de 5 % de opacidad:
+    # al abrir cada consejo tocando la pestaña (la página sube hasta lo iluminado) y al pasar de paso. Antes, a 320, la tarjeta fija abajo aparecía a los 40 ms
+    # y el marco subía a través de ella hasta 152 px durante 10 cuadros
+    if not SOLO or SOLO=='aparece':
+      res={}
+      CRUCE="""(()=>{window.__x=[];window.__on=true;(function l(){if(!__on)return;try{if(tourI>=0){const L=document.getElementById('tourLayer'),a=document.querySelector('.tour-c0').getBoundingClientRect(),z=document.querySelector('.tour-c3').getBoundingClientRect();
+        if(!L.hidden&&a.width>0){const op=e=>{let o=1;for(let x=e;x&&x.nodeType===1;x=x.parentElement)o*=+getComputedStyle(x).opacity;return o;};
+          document.querySelectorAll('.tour').forEach(c=>{if(c.hidden)return;const q=c.getBoundingClientRect(),o=op(c);const oy=Math.min(q.bottom,z.bottom)-Math.max(q.top,a.top),ox=Math.min(q.right,z.right)-Math.max(q.left,a.left);
+            if(o>.05&&oy>.5&&ox>.5)__x.push([Math.round(performance.now()),c.id||'ghost',Math.round(oy),Math.round(o*100)/100,tourI]);});}}}catch(e){__x.push(['err',String(e)]);}requestAnimationFrame(l);})();})()"""
+      for W,H in ((320,568),(390,664)):
+        for tema in TEMAS:
+          ctx,pg,errs,cdp=await nueva(W,H,tema)
+          # Hoy, paso por paso con «Siguiente»
+          await pg.evaluate(CRUCE); await pg.evaluate("startTour('today',0)"); await pg.wait_for_timeout(900)
+          for k in range(3): await pg.click('#tourNext'); await pg.wait_for_timeout(800)
+          x=await pg.evaluate("(__on=false,__x)"); res[f'{W}_{tema}_today']=[q for q in x if q[1]=='tour'][:5]
+          # la copia de la tarjeta que se va (140 ms desvaneciéndose donde estaba) sí cruza el marco que se desliza: se anota aparte y no cuenta
+          res[f'{W}_{tema}_today_la_que_se_va']=len([q for q in x if q[1]=='ghost'])
+          if res[f'{W}_{tema}_today']: malos.append(('aparece',W,tema,'today',res[f'{W}_{tema}_today']))
+          await pg.evaluate("endTour(true);S.tips={};save();tab='today';render();scrollTo(0,0)"); await pg.wait_for_timeout(300)
+          for tb in ('debts','savings','progress'):
+            await pg.evaluate(CRUCE); await pg.click(f'.tabs [data-tab={tb}]'); await pg.wait_for_timeout(1900)
+            await pg.click('#tourNext'); await pg.wait_for_timeout(900)
+            x=await pg.evaluate("(__on=false,__x)"); res[f'{W}_{tema}_{tb}']=[q for q in x if q[1]=='tour'][:5]; res[f'{W}_{tema}_{tb}_la_que_se_va']=len([q for q in x if q[1]=='ghost'])
+            if res[f'{W}_{tema}_{tb}']: malos.append(('aparece',W,tema,tb,res[f'{W}_{tema}_{tb}']))
+            await pg.evaluate("if(tourI>=0)endTour(true)"); await pg.wait_for_timeout(200)
+          if errs: malos.append(('aparece_errores',W,tema,errs))
+          await ctx.close()
+      R['aparece']=res
 
     await b.close()
   R['malos']=malos

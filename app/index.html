@@ -1853,10 +1853,14 @@ function tourMark(){const x=tourL[tourI],el=x&&x.mark?tourEl():null,m=el?el.quer
 /* mode: 'step' al abrir un paso (con movimiento: la capa y la tarjeta aparecen con un fundido al abrir; entre pasos el marco se desliza, la página lo acompaña y la tarjeta
    se desvanece y aparece); sin mode (cambió la pantalla o lo que se ve), de una vez, y si la página va en camino, al llegar */
 function tourGo(mode){const v=$('view');if(v.getAnimations)v.getAnimations().forEach(a=>{try{a.finish();}catch(e){}}); /* el fundido de la pestaña sube la página 8 px: se termina antes de medir, si no el marco quedaba 8 px corrido */
-  if(!mode&&tourScB){tourScA=true;return;}if(mode)tourStop(); /* «Siguiente» con la página todavía yendo al paso anterior: ese desplazamiento se corta y se decide desde donde está */tourMark();const el=tourEl(),L=$('tourLayer'),c=$('tour'),abre=L.hidden,mo=!!mode&&tourMo();let sy=scrollY;if(el){tourCmp(el);sy=tourFit(el);}
+  if(!mode&&tourScB){tourScA=true;return;}if(mode)tourStop(); /* «Siguiente» con la página todavía yendo al paso anterior: ese desplazamiento se corta y se decide desde donde está */tourMark();const el=tourEl(),L=$('tourLayer'),c=$('tour'),abre=L.hidden,mo=!!mode&&tourMo(),hb=abre?null:$('tourHole').getBoundingClientRect();let sy=scrollY;if(el){tourCmp(el);sy=tourFit(el);}
   const va=Math.abs(sy-scrollY)>=1,sl=!mode&&!abre&&va&&tourMo(); /* sl: lo que se ve cambió de tamaño y hay que acomodar la página: se desliza como entre pasos, no salta (el tarrito saltaba 7–8 px) */
   tourLay(sy,mo||sl,(mo&&va&&!abre)||sl); /* al abrir, el marco aparece en la página y sube con ella */if(va){if(mo||sl)tourScroll(sy);else{tourStop();window.scrollTo({top:sy,behavior:'instant'});tourLay();}}
-  if(mo){if(abre)[L,$('tourB4')].forEach(x=>{if(!x.hidden&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});});tourIn(c,abre?40:170);}}
+  if(mo){if(abre)[L,$('tourB4')].forEach(x=>{if(!x.hidden&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});});tourIn(c,va?TMS+40:abre?40:tourCruza(hb)?TMS:170);}} /* ronda 3 · si la página va hasta lo iluminado, la tarjeta aparece cuando llega: fija abajo (muy alto), el marco subía a través de ella hasta 152 px durante 170 ms */
+/* ronda 3 · entre pasos con la página quieta: ¿el marco, en su camino de la caja vieja (hb, como se ve ahora) a la nueva, pasa por donde va a aparecer la tarjeta? Entonces la tarjeta espera a que llegue */
+function tourCruza(hb){const h=$('tourHole'),b=h._b;if(!hb||!b)return false;const lr=$('tourLayer').getBoundingClientRect(),q=$('tour').getBoundingClientRect(),
+    u=[Math.min(hb.left,lr.left+b.x),Math.min(hb.top,lr.top+b.y),Math.max(hb.right,lr.left+b.x+b.w),Math.max(hb.bottom,lr.top+b.y+b.h)];
+  return q.left<u[2]&&q.right>u[0]&&q.top<u[3]+3&&q.bottom>u[1]-3;}
 /* spec 6l G · quieto: con un paso abierto, un dedo no baja la página (dos dedos sí: el zoom); la rueda y las teclas de desplazar tampoco. Lo que mueve el programa sí se mueve.
    El primer intento de cada gesto sacude la tarjeta, como tocar fuera: el teléfono no se pegó. La hoja y la confirmación no se tocan (el recorrido ya se cerró al abrirlas) */
 let tourLk=false,tourT0=null,tourTN=false;
