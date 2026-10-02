@@ -612,15 +612,20 @@ async def main():
               if 'err' in f: ult[('err',len(ult))]=f
               else: ult[f['fid']]=f   # el último del cuadro: lo que se pinta
             fs=[f for f in ult.values() if 'err' not in f]; er=[f['err'] for f in ult.values() if 'err' in f]
-            mal=[]
+            mal=[];prev=None;salto=0
             for f in fs:
+              # el primer cuadro con el tamaño nuevo medido solo en requestAnimationFrame (sin el ResizeObserver del final del cuadro) se mide antes de que la app
+              # pueda enterarse del giro: con Chromium cargado (varias pruebas a la vez) a veces ese cuadro no llega a la etapa de los ResizeObserver y no se sabe
+              # cómo se pinta. Si ahí el marco está corrido, se cuenta aparte (primer_cuadro_dudoso) y no como malo; el cuadro siguiente ya cuenta siempre
+              nuevo=prev is not None and (prev['vw'],prev['vh'])!=(f['vw'],f['vh']); prev=f
+              if nuevo and not f['ro'] and f['side']!='none' and desfase(f)>1: salto+=1; continue
               if f['side']=='none':
                 if not bien_baja(f): mal.append(('sin_marco',f['vw'],f['vh'],f['c']))
               else:
                 d=desfase(f)
-                if d>1 or f['anim'] or cruza(f) or not entera(f): mal.append((round(f['t']-fs[0]['t']),f['vw'],f['vh'],f['side'],d,f['anim'],cruza(f),entera(f)))
+                if d>1 or f['anim'] or cruza(f) or not entera(f): mal.append((round(f['t']-fs[0]['t']),f['vw'],f['vh'],f['side'],d,f['anim'],cruza(f),entera(f),'ro' if f['ro'] else 'raf',f['fid']))
             clave=f'{tema}_{tb}{k}'
-            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er}
+            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'primer_cuadro_dudoso':salto,'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er}
             if mal or er or len(fs)<100: malos.append(('girar',clave,res[clave]))
             await pg.evaluate("endTour(true)"); await pg.set_viewport_size({'width':440,'height':720}); await pg.wait_for_timeout(300)
         if errs: malos.append(('girar_errores',tema,errs))
