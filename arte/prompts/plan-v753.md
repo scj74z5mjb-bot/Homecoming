@@ -34,7 +34,7 @@ AVOID
 Idea: «Tu plan» es la misma plata cada mes, poco a poco, sin apuro. Un chorreador pasa el café gota a gota y al final la olla está llena. Es de cualquier cocina tica. Duda: sin el texto de la tarjeta, alguien puede leer «café» y no «plan»; la tarjeta ya dice «Tu plan» y el monto, así que el dibujo no explica solo (igual que el tendedero).
 
 ```
-[paste the COMMON BLOCK above first]
+[paste the COMMON BLOCK above first, and add "balance scale" to its AVOID list]
 
 SUBJECT: a traditional Costa Rican coffee "chorreador": a simple wooden-style stand made as an indigo #304DB5 frame (two legs and a ring on top), holding a cloth coffee filter bag ("bolsita de tela") in off-white #F6F1E7 with a light-blue #DBE5F1 rim.
 - Under the filter, a round enamel coffee pot ("olla") in indigo #304DB5 with an off-white rim and a small handle — the large indigo mass.
