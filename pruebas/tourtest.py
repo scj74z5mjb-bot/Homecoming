@@ -40,7 +40,7 @@ REC="""(()=>{window.__rec=[];window.__on=true;const box=e=>{const q=e.getBoundin
  (function loop(){if(!window.__on)return;try{const el=tourEl();if(el&&tourI>=0){const c=document.getElementById('tour'),L=document.getElementById('tourLayer'),h=document.getElementById('tourHole');let m=null;
    if(L){if(!L.hidden){const a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();m=[a.left,a.top,b.right,b.bottom];}}
    else if(!h.hidden){const q=h.getBoundingClientRect();m=[q.left-3,q.top-3,q.right+3,q.bottom+3];}
-   const big=el.id==='planCard'?el.querySelector('.big'):null,tb=document.querySelector('.tabs').getBoundingClientRect();
+   const big=(el.id==='planCard'||el.id==='planHead')?el.querySelector('.big'):null,tb=document.querySelector('.tabs').getBoundingClientRect();
    __rec.push({t:performance.now(),sy:scrollY,r:box(el),m,c:c.hidden?null:box(c),side:c.dataset.side||'',big:big?box(big):null,vh:innerHeight,vw:document.documentElement.clientWidth,tabs:tb.top,
      sk:box(document.getElementById('tourSkip')),nx:box(document.getElementById('tourNext'))});}}catch(e){__rec.push({err:String(e)});}requestAnimationFrame(loop);})();})()"""
 
@@ -51,7 +51,11 @@ def desfase(f):
   e=[max(0,r[0]-P),r[1]-P,min(vw,r[2]+P),r[3]+P]
   d=max(abs(m[0]-e[0]),abs(m[2]-e[2]))
   if 0<=e[1]<=vh: d=max(d,abs(m[1]-e[1]))
-  if 0<=e[3]<=vh: d=max(d,abs(m[3]-e[3]))
+  if f['side']=='tall':
+    # ronda 2 del adversario: lo muy alto no tiene el borde de abajo donde termina lo iluminado; el marco cierra antes, entre dos filas y encima de la tarjeta
+    # (eso lo miden tapa() y la parte «tuplan»). Aquí, que el borde de abajo no pase de lo iluminado
+    if f['c'] is not None: d=max(d,max(0,m[3]-e[3]))
+  elif 0<=e[3]<=vh: d=max(d,abs(m[3]-e[3]))
   return round(d,2)
 
 def muy_alto(f):
@@ -60,17 +64,17 @@ def muy_alto(f):
   return (r[3]-r[1])+2*P+10+(c[3]-c[1]) > (f['tabs']-10)-8+0.5
 
 def tapa(f):
-  # la tarjeta encima de lo iluminado (su caja: lo iluminado + 9 px). Si lo iluminado es muy alto (la tarjeta va fija abajo y el marco sigue
-  # debajo de ella, spec 6l G), la tarjeta no puede tapar el monto ni la parte de arriba: tiene que quedar a la vista al menos 120 px
-  c,r=f['c'],f['r']
+  # la tarjeta encima de lo iluminado (su caja: lo iluminado + 9 px). Si lo iluminado es muy alto (la tarjeta va fija abajo, spec 6l G), el marco
+  # cierra justo encima de la tarjeta (ronda 2 del adversario: antes seguía por debajo y la tarjeta tapaba el resto): la tarjeta no puede tocar el marco,
+  # el monto tiene que quedar dentro y se tienen que ver al menos 120 px de marco
+  c,r,m=f['c'],f['r'],f['m']
   if c is None: return True
   if f['side']=='tall':
     big=f['big']
-    # ronda 1 del adversario: «muy alto» tiene que ser de verdad. Si lo iluminado (más el marco) y la tarjeta caben juntos entre el tope y las
-    # pestañas, la tarjeta no puede taparlo (antes bastaban 120 px a la vista y a 320 × 568 tapaba «Ver de dónde sale»)
-    # y cuando tapa, con la tarjeta compacta: 230 px como mucho (la de siempre mide 241–320; la compacta, 152–223 en español y en inglés)
-    if not muy_alto(f) or (c[3]-c[1])>230: return True
-    return r[1]<-1 or c[1]-max(r[1],0)<120 or (big is not None and big[3]>c[1]-2)
+    # ronda 1 del adversario: «muy alto» tiene que ser de verdad (lo iluminado y la tarjeta no caben juntos entre el tope y las pestañas),
+    # y con la tarjeta compacta: 230 px como mucho (la de siempre mide 241–320; la compacta, 152–223 en español y en inglés)
+    if not muy_alto(f) or (c[3]-c[1])>230 or m is None: return True
+    return r[1]<-1 or m[3]>c[1]+0.5 or m[3]-max(m[1],0)<120 or (big is not None and big[3]>m[3]-3)
   oy=min(c[3],r[3]+P)-max(c[1],r[1]-P); ox=min(c[2],r[2]+P)-max(c[0],r[0]-P)
   return oy>0.5 and ox>0.5
 
@@ -301,38 +305,53 @@ async def main():
         await ctx.close()
       R['reducir']=res
 
-    # 6) «Tu plan» entera y «Lo que te queda» entera
+    # 6) «Tu plan»: la cajita (de «TU PLAN» a «Pagás…», ronda 2 del adversario) y «Lo que te queda» entera.
+    #    Donde caben (390 × 664, 430 × 751, 440 × 720: el visor de Claude en el 17 Pro Max), enteras dentro del marco, el marco cerrado y la tarjeta sin tocarlo.
+    #    Donde no (320 × 568), lo muy alto: el marco cierra encima de la tarjeta, entre dos filas (ninguna línea cortada por la raya de abajo), y ninguna raya baja
+    #    sobre las pestañas. Las filas las mide la prueba por su cuenta (cada línea de texto), no la app
     TARJ="""(()=>{const box=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];},marco=(()=>{const a=document.querySelector('.tour-c0'),z=document.querySelector('.tour-c3');if(a&&z){const p=a.getBoundingClientRect(),q=z.getBoundingClientRect();return [p.left,p.top,q.right,q.bottom];}const h=document.getElementById('tourHole').getBoundingClientRect();return [h.left-3,h.top-3,h.right+3,h.bottom+3];})(),
-      c=document.getElementById('tour'),el=tourEl(),tb=document.querySelector('.tabs').getBoundingClientRect();
-      return {sel:tourL[tourI].sel,marco,lo:box(el),tarjeta:box(c),fija:c.classList.contains('fx'),lado:c.dataset.side,tabs:tb.top,vh:innerHeight,
-        big:box(el.querySelector('.big')),alMes:box(el.querySelector('.big~p.money')),cuenta:box(el.querySelector('#planSum')),semana:box(el.querySelector('#mnWeek')),
+      c=document.getElementById('tour'),el=tourEl(),tb=document.querySelector('.tabs').getBoundingClientRect(),filas=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+      for(let n=w.nextNode();n;n=w.nextNode()){if(!n.nodeValue.trim())continue;const g=document.createRange();g.selectNodeContents(n);[...g.getClientRects()].forEach(q=>{if(q.height>0)filas.push([q.top,q.bottom,n.nodeValue.trim().slice(0,24)]);});}
+      const pc=document.getElementById('planCard'),pg=pc?[...pc.querySelectorAll('p.body')].find(p=>p.id!=='planOrder'):null;
+      return {sel:tourL[tourI].sel,marco,lo:box(el),tarjeta:box(c),fija:c.classList.contains('fx'),lado:c.dataset.side,tabs:tb.top,vh:innerHeight,filas,
+        rayas:[...document.querySelectorAll('.tour-e')].filter(x=>!x.hidden).map(box),
+        big:box(el.querySelector('.big')),alMes:box(el.querySelector('.big~p.money')),cuenta:box(el.querySelector('#planSum')),pagas:box(pg&&el.contains(pg)?pg:null),semana:box(el.querySelector('#mnWeek')),
         tapaTabs:(()=>{const e=document.elementFromPoint(innerWidth*.62,innerHeight-20);return e?e.id:''})()}})()"""
     def dentro(a,b,t=0.5): return a and b and a[0]>=b[0]-t and a[1]>=b[1]-t and a[2]<=b[2]+t and a[3]<=b[3]+t
+    def aparte(c,m): return c[1]>=m[3]-0.5 or c[3]<=m[1]+0.5   # la tarjeta no toca el marco
+    def cortadas(q): return [f for f in q['filas'] if f[0]<q['marco'][3]-0.5 and f[1]>q['marco'][3]-3+0.5]   # una línea con la raya de abajo encima
+    def rayas_abajo(q): return [r for r in q['rayas'] if r[3]>q['tabs']+0.5 and r[1]<q['vh']]
+    def cierra_alto(q):
+      c,m=q['tarjeta'],q['marco']
+      return (q['lado']=='tall' and q['fija'] and m[1]>=0 and m[3]<=c[1]-2 and m[3]-m[1]>=120 and c[3]<=q['tabs']+1 and c[3]-c[1]<=230
+              and q['big'] is not None and dentro(q['big'],m) and not cortadas(q) and not rayas_abajo(q) and q['tapaTabs'].startswith('tourB'))
     if not SOLO or SOLO=='tuplan':
       res={}
-      for W,H in TAMANOS:
+      for W,H in TAMANOS+((440,720),):
         for tema in TEMAS:
-          ctx,pg,errs,cdp=await nueva(W,H,tema)
-          await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1200)
-          q=await pg.evaluate(TARJ)
-          vis_cuenta=q['cuenta'] is not None and q['cuenta'][3]<=q['tarjeta'][1]-2
-          ok=(q['sel']=='#planCard' and dentro(q['lo'],q['marco']) and q['lado']=='tall' and q['fija'] and q['marco'][1]>=0 and q['tarjeta'][3]<=q['tabs']+1 and q['tarjeta'][3]-q['tarjeta'][1]<=230
-              and q['big'][3]<=q['tarjeta'][1]-2 and q['alMes'][3]<=q['tarjeta'][1]-2 and (vis_cuenta or W<430) and q['tapaTabs'].startswith('tourB'))
-          res[f'{W}_{tema}_tu_plan']={'ok':ok,'se_ve_la_cuenta':vis_cuenta,'alto_tarjeta_plan':round(q['lo'][3]-q['lo'][1]),'se_ve_px':round(q['tarjeta'][1]-max(q['lo'][1],0)),'pestanas_tapadas':q['tapaTabs']}
-          if not ok: malos.append(('tuplan',W,tema,q))
-          if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'tuplan-{W}-{tema}.png'))
-          await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200)
-          q=await pg.evaluate(TARJ)
-          c,lo=q['tarjeta'],q['lo']
-          # a 320 × 568 la tarjeta entera y la del recorrido no caben juntas: va como lo muy alto (fija abajo), con el monto a la vista
-          alto=q['lado']=='tall' and q['fija'] and q['marco'][1]>=0 and q['big'] is not None and q['big'][3]<=c[1]-2 and c[3]<=q['tabs']+1 and (lo[3]-lo[1])+2*P+10+(c[3]-c[1])>(q['tabs']-10)-8 and c[3]-c[1]<=230
-          ok=q['sel']=='#moneyCard' and dentro(lo,q['marco']) and (q['semana'] is None or dentro(q['semana'],q['marco'])) and ((q['lado'] in ('below','above') and (c[1]>=lo[3]+9 or c[3]<=lo[1]-9)) or (W<390 and alto))
-          res[f'{W}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado']}
-          if not ok: malos.append(('lo_que_te_queda',W,tema,q))
-          if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'loquetequeda-{W}-{tema}.png'))
-          res[f'{W}_{tema}_errores']=errs
-          if errs: malos.append(('tuplan_errores',W,tema,errs))
-          await ctx.close()
+          for lang,forma in (('es','A'),('es','D'),('en','D')):
+            ctx,pg,errs,cdp=await nueva(W,H,tema)
+            await pg.evaluate(f"localStorage.setItem('homecoming.proto.resalte','{forma}');S.lang='{lang}';save();render()"); await pg.wait_for_timeout(200)
+            await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1400)
+            q=await pg.evaluate(TARJ); c,m=q['tarjeta'],q['marco']
+            entera=q['sel']=='#planHead' and dentro(q['lo'],m) and q['cuenta'] is not None and dentro(q['cuenta'],m) and q['pagas'] is not None and dentro(q['pagas'],m)
+            if W>=390: ok=entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)
+            else: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMes'] is not None and dentro(q['alMes'],m)
+            clave=f'{W}x{H}_{tema}_{lang}_{forma}_tu_plan'
+            res[clave]={'ok':ok,'lado':q['lado'],'entera':entera,'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'cortadas':cortadas(q),'rayas_sobre_pestanas':len(rayas_abajo(q))}
+            if not ok: malos.append(('tuplan',clave,q))
+            if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'tuplan-{W}-{tema}-{lang}-{forma}.png'))
+            if lang=='es' and forma=='A':
+              await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+              await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200)
+              q=await pg.evaluate(TARJ); c,lo,m=q['tarjeta'],q['lo'],q['marco']
+              ok=q['sel']=='#moneyCard' and ((q['lado'] in ('below','above') and dentro(lo,m) and aparte(c,m) and not rayas_abajo(q)) or (W<390 and cierra_alto(q) and (q['semana'] is None or dentro(q['semana'],m))))
+              res[f'{W}x{H}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado'],'cortadas':cortadas(q)}
+              if not ok: malos.append(('lo_que_te_queda',W,tema,q))
+              if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'loquetequeda-{W}-{tema}.png'))
+            res[f'{W}x{H}_{tema}_{lang}_{forma}_errores']=errs
+            if errs: malos.append(('tuplan_errores',W,tema,lang,forma,errs))
+            await ctx.close()
       R['tuplan']=res
 
     # 7) las formas de destacar el monto

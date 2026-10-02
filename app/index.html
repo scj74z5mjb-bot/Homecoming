@@ -1571,8 +1571,8 @@ function vDebts(){
   return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>${door('tour',t('ct_help'),'how',' data-tt="debts"')}
   ${needsPlan()?`<div class="focus-card" id="wizBanner"><span class="card-art">${art('cards')}</span><div class="eyebrow">${t('st_plan_t')}</div><p class="focus-body">${t('wz_banner')}</p><button class="btn small" data-action="wiz-open">${t('wz_start')}</button></div>`:''}
   <section class="card" id="totalCard"><span class="card-art">${art('hourglass')}</span><div class="eyebrow">${t('eb_total')}</div><div class="big">${money(total)}</div>${S.debts.length>1?`<p class="money">${t('debts_hero',{count:S.debts.length})}</p>`:''}${total>.005?door('total',t('tot_open')):''}</section>
-  <section class="card" id="planCard"><span class="card-art">${art('scale')}</span><div class="eyebrow">${t('plan_h')}</div><div class="big">${money(S.budget)}</div><p class="money">${t('per_month')}</p>
-    ${live&&extra>=0&&!under?`<div class="brk receipt" id="planSum">${brkRow(t(one?payKey('row_mins',one):'wz5_row_mins'),money(m))}${brkRow(t('row_more'),money(extra))}${brkRow(t('wz5_row_total'),money(S.budget),'tot')}</div>`:''}<p class="body">${budgetLine}</p>${order?`<p class="body" id="planOrder">${order}</p>`:''}
+  <section class="card" id="planCard"><div id="planHead"><span class="card-art">${art('scale')}</span><div class="eyebrow">${t('plan_h')}</div><div class="big">${money(S.budget)}</div><p class="money">${t('per_month')}</p>
+    ${live&&extra>=0&&!under?`<div class="brk receipt" id="planSum">${brkRow(t(one?payKey('row_mins',one):'wz5_row_mins'),money(m))}${brkRow(t('row_more'),money(extra))}${brkRow(t('wz5_row_total'),money(S.budget),'tot')}</div>`:''}<p class="body">${budgetLine}</p></div>${order?`<p class="body" id="planOrder">${order}</p>`:''}
     <div class="eyebrow" style="margin-top:18px">${t('plan_first_eb')}</div>
     <div class="chips order"><button class="chip ${S.method==='snowball'?'on':''}" aria-pressed="${S.method==='snowball'}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" aria-pressed="${S.method==='avalanche'}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
     ${cmp?`<p class="hint">${cmp}</p>`:''}
@@ -1735,8 +1735,8 @@ function restoreFromFile(file){const r=new FileReader();r.onload=()=>{try{const 
    Una ventana oscurece todo menos lo que dice el texto; la tarjeta va del lado contrario y nunca tapa las pestañas. Nunca pide tocar algo que cambie datos. */
 const TIPS={
   today:()=>[{sel:'#hoursCard',t:'ct_today1_t',b:'ct_today1_b'},{sel:'#view [data-action=pay]',alt:'.focus-card',t:'ct_today2_t',b:'ct_today2_b'},{sel:'#untilCard',t:'ct_today3_t',b:S.essentials>0?'ct_today3_b':'ct_today3n_b'},{sel:'.tabs [data-tab=debts]',t:'ct_today4_t',b:'ct_today4_b'}],
-  /* spec 6l G · «Tu plan» ilumina la tarjeta entera, no solo el monto (mark: lo que se destaca adentro); «Lo que te queda» también: su texto habla de la línea de la semana */
-  debts:()=>S.debts.filter(d=>d.balance>.005).length>1?[{sel:'#planCard',mark:'.big',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#planOrder',t:'ct_debts2_t',b:'ct_debts2_b'}]:[{sel:'#planCard',mark:'.big',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#view [data-action=whatif]',t:'ct_debts2one_t',b:'ct_debts2one_b'}],
+  /* spec 6l G · «Tu plan» ilumina la cajita (#planHead: de «TU PLAN» a «Pagás…», ronda 2), no solo el monto (mark: lo que se destaca adentro); «Lo que te queda» la tarjeta entera: su texto habla de la línea de la semana */
+  debts:()=>S.debts.filter(d=>d.balance>.005).length>1?[{sel:'#planHead',alt:'#planCard',mark:'.big',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#planOrder',t:'ct_debts2_t',b:'ct_debts2_b'}]:[{sel:'#planHead',alt:'#planCard',mark:'.big',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#view [data-action=whatif]',t:'ct_debts2one_t',b:'ct_debts2one_b'}],
   savings:()=>[{sel:'#moneyCard',t:'ct_mn1_t',b:S.essentials>0?'ct_mn1_b':'ct_mn1n_b'},{sel:'#payOrder .row-btn',alt:'#payOrder',t:'ct_mn2_t',b:'ct_mn2_b'}], /* v7.34 · Tu plata (6e9 B) */
   progress:()=>[{sel:'#jarHero .jar-r',alt:'#jarHero',t:'ct_prog1_t',b:'ct_prog1_b'},document.querySelector('#view [data-action=undo-pay]')?{sel:'#view [data-action=undo-pay]',t:'ct_prog2_t',b:'ct_prog2_b'}:{sel:'#stkCard',t:'ct_prog2b_t',b:'ct_prog2b_b'}]};
 let tourI=-1,tourL=[],tourTab='today',tipWait=null,tourHold={},tourLit=null,tourAfter=null;
@@ -1754,8 +1754,14 @@ function startTour(tb,from){if(onb()||wiz)return;tourTab=TIPS[tb]?tb:'today';tab
 function tourEl(){const x=tourL[tourI];return x?document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null):null;}
 /* spec 6l G · la caja de lo iluminado en reposo: si lo iluminado o algo que lo contiene está a media animación (el tarrito llega con jarPop, que lo agranda 3 %),
    se mide como queda al terminar y se deja la animación donde estaba (en la misma tarea: no se ve). Antes se medía la caja agrandada y el marco quedaba 3–7 px corrido */
-function tourRect(el){const as=[];for(let e=el;e&&e.getAnimations;e=e.parentElement)e.getAnimations().forEach(a=>{let t=null;try{t=a.effect&&a.effect.getComputedTiming();}catch(x){}if(a.playState==='running'&&t&&isFinite(t.endTime)&&a.currentTime!=null)as.push([a,a.currentTime,t.endTime]);});
-  as.forEach(q=>{try{q[0].currentTime=q[2];}catch(x){}});const r=el.getBoundingClientRect();as.forEach(q=>{try{q[0].currentTime=q[1];}catch(x){}});return r;}
+function tourRect(el,f){const as=[];for(let e=el;e&&e.getAnimations;e=e.parentElement)e.getAnimations().forEach(a=>{let t=null;try{t=a.effect&&a.effect.getComputedTiming();}catch(x){}if(a.playState==='running'&&t&&isFinite(t.endTime)&&a.currentTime!=null)as.push([a,a.currentTime,t.endTime]);});
+  as.forEach(q=>{try{q[0].currentTime=q[2];}catch(x){}});const r=el.getBoundingClientRect();if(f)r.rows=f();as.forEach(q=>{try{q[0].currentTime=q[1];}catch(x){}});return r;}
+/* spec 6l G (ronda 2 del adversario) · las filas de lo iluminado, en la pantalla de ahora: cada línea de texto y cada dibujo, [arriba, abajo]. Para cortar el marco entre dos filas cuando no cabe entero */
+function tourRows(el){const o=[],add=q=>{if(q.width>0&&q.height>0)o.push([q.top,q.bottom]);},w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  for(let n=w.nextNode();n;n=w.nextNode()){if(!n.nodeValue.trim())continue;const g=document.createRange();g.selectNodeContents(n);[...g.getClientRects()].forEach(add);}
+  el.querySelectorAll('img,svg,.card-art,button,input,hr').forEach(e=>add(e.getBoundingClientRect()));return o;}
+/* dónde cerrar el marco de lo muy alto: el borde de abajo de la última fila entera que deja el marco por encima de lim (pantalla de ahora); la raya cae en el hueco antes de la fila siguiente */
+function tourCut(rows,top,lim){let best=null;for(const q of rows){const c=q[1];if(c<=top)continue;if(rows.some(z=>z[0]<c-.5&&z[1]>c+.5))continue;const nx=Math.min(...rows.filter(z=>z[0]>=c-.5).map(z=>z[0]),c+TP);const y=Math.min(c+TP,Math.max(c+3,nx));if(y<=lim&&(best==null||y>best))best=y;}return best;}
 /* spec 6l G · la tarjeta compacta (.cmp) cuando la de siempre no cabe con lo iluminado entero; ancha y acostada, en menos líneas (.cmp1). Se decide antes de acomodar la página */
 function tourCmp(el){const c=$('tour');c.classList.remove('cmp','cmp1');if(!el||el.closest('.tabs'))return c.offsetHeight;
   const {tbh}=tourGeo(),av=innerHeight-tbh-10-8,bh=tourRect(el).height+2*TP;if(bh+TG+c.offsetHeight<=av)return c.offsetHeight;
@@ -1811,11 +1817,14 @@ function tourLay(sy,anim,vuelo){if(tourI<0)return;const el=tourEl(),L=$('tourLay
   const off=fx?scrollY-sy:scrollY; /* de la pantalla de ahora a las coordenadas de la capa: la pantalla del final (fija) o la página */
   let x0=Math.round(r.left-TP),x1=Math.round(r.right+TP),y0=Math.round(r.top-TP+off),y1=Math.round(r.bottom+TP+off);
   if(x1-x0<2*TR+8){const m=Math.ceil((2*TR+8-(x1-x0))/2);x0-=m;x1+=m;}if(y1-y0<2*TR+8){const m=Math.ceil((2*TR+8-(y1-y0))/2);y0-=m;y1+=m;}
-  x0=Math.max(0,x0);x1=Math.min(W,x1);if(tb){y0=Math.max(0,y0);y1=Math.min(H,y1);} /* la pestaña llega al borde de abajo: la raya se queda en la pantalla */tourFrame(x0,y0,x1,y1,W,H,a);
+  x0=Math.max(0,x0);x1=Math.min(W,x1);if(tb){y0=Math.max(0,y0);y1=Math.min(H,y1);} /* la pestaña llega al borde de abajo: la raya se queda en la pantalla */
   const k=fx?0:sy,v0=y0-k,v1=y1-k;let side,ct; /* v0, v1 y ct: en la pantalla del final */
   if(tb){side='tab';ct=v0-TG-ch;}else if(v1+TG+ch<=bot0){side='below';ct=v1+TG;}else if(v0-TG-ch>=top0){side='above';ct=v0-TG-ch;}else if(innerWidth>innerHeight&&v1+TG+ch<=bot1){side='below';ct=v1+TG;} /* solo acostado: ni la compacta cabe sobre las pestañas; va encima de ellas, que están oscuras, y no tapa lo iluminado */else{side='tall';ct=bot0-ch;}
-  const cf=side==='tab'||side==='tall';c.classList.toggle('fx',cf);c.style.top=(cf?ct:ct+sy)+'px';c.style.bottom='auto';c.dataset.side=side;
-  s4.hidden=side!=='tall';if(side==='tall')Object.assign(s4.style,{top:(ct+22)+'px',left:x0+'px',width:(x1-x0)+'px'});}
+  /* spec 6l G (ronda 2 del adversario) · muy alto: el marco cierra con su borde de abajo y sus esquinas justo encima de la tarjeta, cortado entre dos filas
+     (nunca a media línea); lo de abajo queda oscuro y ninguna raya baja sobre las pestañas. Antes seguía derecho por debajo de la tarjeta (#tourB4, que ya no se usa) */
+  if(side==='tall'){const lim=ct-TG+k-off,rows=tourRect(el,()=>tourRows(el)).rows||[],cut=tourCut(rows,r.top-TP+2*TR+8,lim);y1=Math.round((cut==null?lim:cut)+off);}
+  tourFrame(x0,y0,x1,y1,W,H,a);
+  const cf=side==='tab'||side==='tall';c.classList.toggle('fx',cf);c.style.top=(cf?ct:ct+sy)+'px';c.style.bottom='auto';c.dataset.side=side;s4.hidden=true;}
 /* antes de cada paso: si lo iluminado no se ve con su tarjeta, sube al tope (con espacio abajo si la página no da para subirlo). Devuelve a dónde va la página;
    el espacio de abajo solo crece mientras dura el recorrido (quitarlo entre pasos podía bajar la página de golpe) */
 function tourFit(el){const v=$('view');if(el.closest('.tabs'))return scrollY;
