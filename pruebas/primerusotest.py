@@ -113,7 +113,7 @@ async def main():
               await pg.mouse.click(W*0.62,H-28); await pg.wait_for_timeout(350)
               m2=await pg.evaluate("[tab,tourI,document.getElementById('tour').hidden,document.getElementById('tour').classList.contains('nudge')]")
               R[f'recorrido_pestana_bloqueada_{W}_{tema}']=m2==['today',1,False,True]
-            if k<n-1: await pg.click('#tourNext'); await pg.wait_for_timeout(500)
+            if k<n-1: await pg.click('#tourNext'); await pg.wait_for_timeout(800)   # ronda 3 · si la página va hasta lo iluminado, la tarjeta aparece cuando llega (340 ms + 200 de fundido): se mide en reposo
           # spec 6l G · lo iluminado muy alto («alto»): la tarjeta va fija abajo y el marco cierra justo encima de ella (ronda 2 del adversario: antes seguía por debajo
           # y la tarjeta tapaba una parte; ahora la tarjeta no tapa nunca). Solo si es muy alto de verdad: lo iluminado entero, el espacio y la tarjeta (la compacta, si es
           # la que está) no caben entre el tope y las pestañas; con la tarjeta compacta (230 px como mucho) y al menos 120 px de marco a la vista
