@@ -1,0 +1,175 @@
+# Estado del proyecto Homecoming
+
+**Actualizado:** 2026-10-02, ~10:00 UTC (4:00 a. m. en Costa Rica), por Claude, al cerrar el workflow del prototipo 6l.
+**Se carga solo** al empezar cada sesión y después de cada compactado (hook `.claude/hooks/cargar-memoria.sh`). La historia, las decisiones con las palabras de Wilmer y las lecciones están en `docs/BITACORA.md`, que también se carga.
+**Regla de este archivo:** se actualiza en cada hito (termina un workflow, sale una versión, Wilmer decide algo, antes de arrancar algo largo). Si algo de aquí choca con el repo, manda el repo y este archivo se corrige. Lo que no está escrito en un archivo en git se puede perder.
+
+---
+
+## 1. Dónde estamos, en diez líneas
+
+1. La app publicada (Netlify publica `main`) es la **v7.16**. Nada de lo de después está publicado.
+2. La rama de trabajo `claude/dreamy-faraday-wt46rh` tiene la **v7.51** (caché `homecoming-v7.51`): 38 arreglos de revisión de código, sin texto nuevo. Lo visible espera el visto bueno de Wilmer.
+3. El **prototipo de simplificar (spec 6l)** está en `proto/union` @ d6efcec (caché `homecoming-v7.53`): 6l + v7.51 + recorrido que no se corre + anillo animado. Publicado para probar en el teléfono (sección 4).
+4. El 2 de octubre terminó la prueba del prototipo: 10 personas simuladas, 8 adversarios, medición antes y después. **Veredicto: más corto y legible, pero no listo para gente real.** Las 10 personas vieron el pago contado dos veces al terminar Armá tu plan.
+5. **Ese doble conteo ya está en la v7.51** (no en la v7.16 publicada, que tiene otra versión de `monthPayments`; el caso no se corrió en la v7.16).
+6. Hay 11 decisiones para Wilmer (D1–D11) y una lista de arreglos que no necesitan decisión (sección 6).
+7. Se acordó un sistema de memoria entre sesiones (este archivo, la bitácora, dos hooks y una prueba de preguntas). Falta la prueba (sección 5).
+8. Hay un candado: ningún push de Claude puede tocar `main` (`.claude/hooks/no-main.sh`).
+9. Wilmer va a seguir desde su propia computadora cuando la tenga (sección 8). No usar la Mac del empleador.
+10. La idea de deudas en colones y dólares está guardada como idea, **sin decisión y sin implementar** (`docs/propuestas/2026-10-02-colones-dolares.md`).
+
+---
+
+## 2. Ramas y commits
+
+| Rama | Commit | Qué es | ¿En GitHub? |
+|---|---|---|---|
+| `main` | 3ab9535 | v7.16, la publicada. Último cambio: README de Wilmer, 28 set. **No se toca.** | sí |
+| `claude/dreamy-faraday-wt46rh` | ver `git log -1` | Rama de trabajo. v7.51 + spec + investigación + herramientas + memoria | sí |
+| `proto/union` | d6efcec | Prototipo 6l completo (unión de v7.51, recorrido y anillo). Caché v7.53 | sí |
+| `proto/tour` | 7989cb7 (GitHub) / e56c9d0 (local) | Arreglo del recorrido; ya unido en `proto/union` | sí |
+| `proto/anillo` | fbb7d2e | Anillo animado; ya unido en `proto/union` | sí |
+| `proto/carril-1`, `proto/carril-2` | c64aaac, 86f0b8a | Carriles de construcción del prototipo; ya unidos | no |
+| `claude/keen-newton-oi0v5e` | 9ffc3a4 | **No es de esta sesión.** No tocar | sí |
+| `adv-*`, `r10-08`, `worktree-wf_*` | varios | Restos de workflows anteriores. Sin valor propio | no |
+
+- **PR:** scj74z5mjb-bot/Homecoming#1 existe. **Nunca mergearlo.**
+- **Worktrees** (solo en este contenedor): `.claude/worktrees/union`, `tour`, `anillo`, `carril-1`, `carril-2` y ~40 `wf_*` viejos. Todo lo importante ya está en GitHub.
+- **Commits clave del 1–2 de octubre** en la rama de trabajo: bbc864a (spec 6l G, recorrido), b8bbe4d (spec 6l H anillo e I balanza), bb59c87 (idea colones/dólares), 276e059 (candado de main), 9c35e78 (espejo), 088b230 (plan de memoria), abf532c (informes del prototipo), c06ee88 (hooks de memoria), 06e9426 (herramientas del prototipo).
+
+---
+
+## 3. Lo último que pasó (1–2 de octubre)
+
+- **1 oct:** Wilmer mandó dos videos del recorrido «pulgoso» que se corría al bajar. Pidió animaciones fluidas, cajas quietas, y que en «Tu plan» se vea la tarjeta entera con otras formas de destacar el monto. Se mantiene «Más abajo» («por el momento sí me gusta»). Quedó en el spec 6l G.
+- **1–2 oct:** workflow `wf_ad926c86-66e` (32 agentes, ~10,5 h, 0 errores, tres cortes del contenedor en el camino): unión de v7.51 con el prototipo (1 bloqueante arreglado: R2-09, el año solo en pagos de otro año), recorrido «quieto y pegado» (3 rondas de adversario), suite 27/27, 10 personas, 8 adversarios, medición y síntesis.
+- **1 oct:** anillo de «Debés en total» que se dibuja al aparecer (pedido de Wilmer: «añade una animación de carga cuando aparezca»). Spec 6l H. Prueba `pruebas/anillotest.py` (12 casos).
+- **1 oct:** prompts para cambiar o redibujar la balanza de «Tu plan» (`arte/prompts/plan-v753.md`, spec 6l I). Wilmer los tiene; falta que genere en ChatGPT y elija.
+- **2 oct:** idea de colones y dólares analizada (Paso 0) y guardada sin decisión. Candado de `main`. Script de espejo (`herramientas/espejo.sh`). Plan de memoria acordado (tope 100k). Hooks de memoria instalados y probados.
+- **2 oct, ~9:30 UTC:** publicados el prototipo nuevo y la página de resultados. Informes copiados a `docs/investigacion/2026-10-02/prototipo-6l/`.
+
+---
+
+## 4. Artefactos publicados (claude.ai, privados de Wilmer)
+
+| Qué | Enlace | Cómo se actualiza |
+|---|---|---|
+| Prototipo para probar en el teléfono | https://claude.ai/artifact/CK7ei7Vd3XkQqp75rb82nx (versión 2, d6efcec) | `bash herramientas/prototipo/armar.sh proto/union <carpeta>`, probar con `herramientas/prototipo/probar.py`, publicar `index.html` con `files` = app.html, stk/*, icons/* en la misma URL |
+| Resultados de la prueba del prototipo | https://claude.ai/artifact/BZButdaEDYUjUm6kB3gnjf | `docs/investigacion/2026-10-02/prototipo-6l/pagina/gen.py` genera el HTML desde `datos.json`; las imágenes y videos salen de los informes |
+| Abanico de opciones de simplificar | https://claude.ai/artifact/6bbHrxc6VnHYDEmVcHSuRe | versión 2, con imágenes embebidas y zoom |
+| Voces (presupuesto, dos rondas) | https://claude.ai/artifact/6ppsezodMUVsdcLKcfsiYF | versión 4 |
+
+El prototipo publicado no tiene service worker ni manifiesto (el visor no los permite). Arriba lleva una barra «Prototipo · no es tu app», un selector «Monto» A–E (forma de destacar el monto de «Tu plan», guardada en `localStorage['homecoming.proto.resalte']`) y «Empezar de cero» con confirmación propia (que conserva el selector).
+
+---
+
+## 5. Próximos pasos, en orden
+
+1. **Wilmer lee la página de resultados** y decide D1–D11 (sección 6). Lo que cambie texto pasa por el spec y por él antes del código (reglas 1 y 7).
+2. **Prueba de la memoria:** mostrarle a Wilmer las 20–30 preguntas (él agrega las suyas), correr un agente sin la conversación que solo lea ESTADO.md, BITACORA.md y el repo, comparar con lo que pasó, agregar lo que falte. Tope 100k entre los dos archivos; si no alcanza, se sube con motivo.
+3. **Tanda de arreglos sin decisión del prototipo** (sección 6.1), en `proto/union`, un commit por arreglo, cada uno con su prueba que falle antes.
+4. **D1 y D2** cuando Wilmer decida: son los que más sintieron las 10 personas.
+5. **Prueba con 5 personas reales**, incluidas la tester y su hija. Tarea central: «pagá en Hoy y después armá tu plan». Ver `docs/investigacion/PLAN-PRUEBAS-BETA.md`.
+6. Después de esa prueba: cerrar D5, D6 y D7 (maquetas B.3–B.5), y decidir si el prototipo pasa a la rama de trabajo como versión.
+7. Pendientes de antes que siguen vivos: los de CLAUDE.md («Pendientes») y la sección 6.3.
+
+---
+
+## 6. Decisiones de Wilmer pendientes
+
+### 6.1 No necesitan decisión (arreglan algo que dice una cosa falsa)
+F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un mes de 30); F4 B1 («Seguir con X» aunque el plan empieza por otra), B2 (frase del primer sticker falsa con nada ganado) y B3 (pagos que vencen antes de «hasta que te paguen»); recorrido G: los 2 bloqueantes de la ronda 4 (dedo apoyado al abrir el consejo; salto de la página al volver); cuotas B2 («termina en» y el .ics cuentan solo la cuota) y B3 (pago de más guardado como «Intereses»); el campo del día que viene en «1» (escribir 20 da 120 → 31); «la que cobra más intereses» con tasas iguales o «No la sé». Detalle en `docs/investigacion/2026-10-02/prototipo-6l/SINTESIS.md` (c) y `adversarios/`.
+
+### 6.2 D1–D11 del prototipo (recomendación de la síntesis entre paréntesis)
+- **D1** Pagos anotados a «Todas mis deudas» al armar el plan, el doble conteo (b: lo pagado este mes cuenta como el pago del mes del plan nuevo; cambia lo decidido en 6e5).
+- **D2** «Más abajo» encima de la fecha del pago (que esquive el texto de la tarjeta principal y los avisos, y se vaya sola a los 3 s o al primer movimiento). Ojo: Wilmer dijo el 1 oct que «Más abajo» le gusta y se queda; D2 no lo quita, lo corrige.
+- **D3** Palabras para quien no tiene salario (neutras: «el día en que te llega la plata»; las horas se quedan).
+- **D4** Forma de destacar el monto de «Tu plan» (D, «Esto pagás al mes», quitando «al mes, a tus deudas» que lo repite; 8 de 10 simuladas la eligen; C y E no se probaron bien).
+- **D5** Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).
+- **D6** Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).
+- **D7** Compra a cuotas, B.5 ((b)+(c) y la frase (ii) «Zapatos: última cuota este mes»; la (i) actual es falsa).
+- **D8** Lo de más al agregar una deuda (mantenerlo y avisar «Tu pago al mes pasa a ₡X» antes de guardar).
+- **D9** Solo compras a cuotas: «₡0» en Hoy (que las horas cuenten las cuotas si no hay deudas con interés).
+- **D10** «¿Te cayó plata extra?» contra «un pago que ya hiciste» (que el botón diga lo que hace).
+- **D11** Píldora del idioma «siempre visible» (dejarla como está).
+
+### 6.3 Otras pendientes
+- **v7.51, lo que se ve:** oscurecer la hoja bajo la confirmación, «vence el 30», fecha larga en el historial, letra de los stickers de código, aguinaldo cada año, recarga sola con versión nueva; correcciones de a3. **F7** (volver a donde estabas en la hoja madre; el prototipo ya lo hace). **F9** (IBAN sin aviso; necesita texto nuevo).
+- **«setiembre» o «septiembre»** (6e5 D; el spec 6l F4 escribe «setiembre», la app dice «septiembre»).
+- **Spec 6l B.1–B.5 y las reglas de 6l F**, con el resto de este informe.
+- **Palabra para lo de más** (Lo de más / El empujón / El extra) y **dónde va «Me cayó plata extra»** (6l B.1 y B.2).
+- **Lista b de campos** (textos de la revisión de v7.50) y **la foto del estado de cuenta de la hija** para las minicuotas.
+- **La balanza de «Tu plan»:** generar en ChatGPT el chorreador (recomendado) o la balanza redibujada (`arte/prompts/plan-v753.md`), mirar a 96×72 y elegir; después noche con `herramientas/noche_nueva.py`.
+- **Las decisiones viejas de CLAUDE.md «Pendientes»** (6e5 D, 6e7 B y D, v7.29, respaldo 6j paquetes 3–4, peso de la app, contraste del rojo de noche, tasa «No la sé» a actualizar en enero 2027).
+- **Computadora propia** (sección 8) y, opcional, **GitHub Pro** para proteger `main` en GitHub (repo privado: la protección de ramas solo existe en planes de pago).
+
+---
+
+## 7. Reglas de trabajo vigentes (además de CLAUDE.md)
+
+**Con Wilmer**
+- Español de Costa Rica con voseo, frases cortas, voz activa, sin relleno. Al final de cada respuesta, «Cómo llegué aquí» (supuestos, qué pesé, dudas, sesgos). Fuentes listadas y evaluadas cuando se consulta algo externo. Decir cuándo se equivoca y no ceder solo porque insiste (pasó con el tamaño de la memoria: 200k y 250k no; 100k sí, porque cambió el número).
+- Avisar antes de acciones que no se pueden deshacer o que salen afuera. Contar los errores propios sin que pregunte.
+- Skills (regla 11): revisar la lista antes de cada entregable, cargar los que apliquen y decir cuáles se usaron. Para páginas: `artifact-design` (o `Artifact` quickstart) y `dataviz` si hay gráficos (validar la paleta con su script).
+
+**Git**
+- Push a la rama de trabajo cuando haga falta. Otras ramas se pueden subir si no tocan `main` (Wilmer, 2 oct: «no tengo problema siempre y cuando no afecte la rama principal»). **`main` nunca:** lo bloquea `.claude/hooks/no-main.sh` (mira solo los pedazos del comando que son un push; 16 casos probados).
+- El hook PreCompact sube solo su carpeta `docs/respaldo-auto/<sesión>/` a la rama de trabajo (Wilmer lo autorizó).
+- Mensajes de commit en español, con el trailer de la sesión. Nunca nombres de modelo en commits.
+- Mensajes de commit largos o con palabras como «main»: escribirlos en un archivo y usar `git commit -F` (el candado lee el comando).
+
+**Privacidad**
+- Hay un Excel privado con el presupuesto familiar de Wilmer en las subidas de la sesión. No se sube, no se pasa a agentes, no se nombra el archivo (lleva apellidos), no se copian sus montos. A todo agente: «NO abras ningún .xlsx».
+- Los montos exactos del ejemplo AMEX del prompt de colones y dólares pueden ser reales: no van al repo.
+- Nunca imprimir la línea `const WEBP=` de `app/index.html` (megas de base64): usar `grep -v '^const WEBP='` o rangos de líneas.
+- El registro crudo de la conversación no se sube a git.
+
+**Workflows y agentes**
+- En este contenedor corren 2 agentes a la vez (4 procesadores − 2). La suite completa tarda ~64 min (v751test 16 min, tourtest 22 min). No hacer que cada agente repita la suite entera: correrla una vez por etapa y pasar el resultado.
+- El contenedor se corta solo (SIGTERM de la plataforma, sin OOM; 1 oct: 00:21, 05:07, 05:24, 05:32, 19:49, 22:45). Retomar con `resumeFromRunId`; revisar los worktrees por trabajo sin commit de agentes cortados y guardarlo si es coherente. Preferir workflows más cortos.
+- Al relanzar, un paso ya terminado puede repetirse (pasó con «recorrido:construir»).
+- Los agentes que corren pruebas desde la raíz dejan capturas sueltas (`a1.png`…): moverlas al scratchpad, no subirlas.
+- Que la suite pase no alcanza: las personas encontraron el doble conteo que ninguna prueba ve. Leer cada valor.
+
+**Contenedor y archivos**
+- El scratchpad es temporal (llegó a 9 GB, con copias del repo de los agentes). Lo importante va a `docs/` a mano; el hook PreCompact copia los `.md`.
+- Chromium: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. ffmpeg: `pip install imageio-ffmpeg` (binario en `/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/`). El Chromium de Playwright no reproduce h264: en páginas con video, poner también `.webm`.
+- Memoria de trabajo de Claude en esta sesión: ~1 millón de tokens; compacta al 80 % (`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80`).
+
+---
+
+## 8. Computadora y respaldo
+
+- Wilmer trabaja desde una **MacBook M4 de su empleador** (10 núcleos: 4 de rendimiento y 6 de eficiencia, 16 GB). Recomendación: **no usarla para Homecoming** (propiedad del trabajo, datos familiares, software de control de la empresa). Mientras no tenga una propia, se sigue en la nube.
+- Opciones que se vieron para comprar (precios de EE. UU., verificar en Costa Rica): Mac mini **M4 Pro 24 GB / 512 GB** (favorita si el precio está bastante por debajo de su original de $1.399), Mac mini M6 con 24–32 GB (nueva, desde $899 con 16 GB), M2 Pro usada (solo si es barata; revisar bloqueo y MDM). Mac Studio: demasiado para esto. Mac y no PC: por Safari de iPhone y el simulador.
+- En la Mac propia: `claude remote-control` en la carpeta del repo, `caffeinate -i` para que no se duerma, `brew install jq` (lo necesitan los hooks), y hasta ~4 agentes con pruebas a la vez con 16 GB.
+- **Espejo:** `bash herramientas/espejo.sh [carpeta]` guarda una copia del repo sin borrar ramas, rescata historias reescritas y crea un paquete fijo por fecha (~100 MB cada uno; `GUARDAR=N` deja los últimos N). Probado con un repo falso.
+
+---
+
+## 9. Riesgos y bugs conocidos
+
+- **Doble conteo de «Todas mis deudas»** al armar el plan (v7.51 y prototipo; `monthPayments`). Es D1.
+- **«Más abajo» tapa la fecha del pago** en Hoy (9 de 10 personas) y a medias un botón a 320.
+- **El recorrido no está probado en un iPhone real.** Todo se imitó en Chromium. Hay 2 bloqueantes de la ronda 4.
+- **La tarjeta del nombre empuja «Ya pagué» fuera de la pantalla** a 320 la primera vez.
+- **Armá tu plan no se simplificó** (1 de 10 lo logró del todo; ~30 toques).
+- **Con el respaldo encendido, un teléfono en v7.51 recibe compras a cuotas y calcula distinto** (menor, F-cuotas).
+- **Peso de la app:** ~5,4 MB (`app.html` del prototipo, 5.417.053 bytes).
+- **Ninguna persona simulada dijo «sí, la usaría»:** las 10 dicen «quizá». Son simuladas por el mismo modelo que construyó.
+
+---
+
+## 10. Índice de documentos
+
+- Producto: `docs/HOMECOMING-v7-SPEC.md` (6l = simplificar: A decidido, B elige Wilmer, C cómo se prueba, F reglas del prototipo, G recorrido, H anillo, I balanza).
+- Prueba del prototipo (2 oct): `docs/investigacion/2026-10-02/prototipo-6l/LEEME.md` → SINTESIS, MEDICION, SUITE, personas/, adversarios/, recorrido/, maquetas/.
+- v7.51 (1 oct): `docs/investigacion/2026-10-01/v751/` (LEEME, CIERRE, revisión de código F1–F10, crítico, palabras ticas).
+- Presupuesto ronda 2: `docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`.
+- Abanico de simplificar: `docs/investigacion/2026-09-30/simplificar/fase3/ABANICO.md`; la sesión de la tester real: `docs/investigacion/2026-09-30/simplificar/00-sesion-beta-tester.md`.
+- Idea colones y dólares: `docs/propuestas/2026-10-02-colones-dolares.md`.
+- Arte: `arte/prompts/` (stickers de Astra, arte v7.29, balanza v7.53), `arte/aprobadas/`.
+- Herramientas: `herramientas/espejo.sh`, `herramientas/prototipo/` (armar, envoltura, probar), scripts de arte y noche.
+- Hooks: `.claude/hooks/no-main.sh`, `cargar-memoria.sh`, `respaldo-antes-de-compactar.sh`; configurados en `.claude/settings.json`.
+- Respaldo automático de informes: `docs/respaldo-auto/<sesión>/`.
