@@ -831,6 +831,37 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **Medido antes de construir (Chromium, ejemplo «base»):** a la derecha del número no cabe mientras la balanza esté al lado: el número mide 131 px, la etiqueta 147 px en español y 244 en inglés, y al lado de la balanza quedan 147 px a 320, 202 a 375, 217 a 390 y 257 a 430. Sin la balanza, en español cabe desde 375; en inglés no cabe en ningún teléfono.
 - **Decidido después (Wilmer, 2 oct):** la etiqueta va **a la derecha del número, en dos líneas** («Esto pagás / al mes»; inglés «Your monthly / payment», texto de Wilmer que reemplaza «This is what you pay each month»), y **la balanza se quita de la tarjeta de Tu plan** («creo que la balanza la podríamos quitar? es realmente espacio muerto»). El paso 5 de Armá tu plan conserva su balanza. Así cabe desde 375 px en los dos idiomas, también con montos de siete cifras; **a 320 no cabe** (faltan 4–43 px) y la etiqueta baja con la flecha hacia arriba. Prueba: `pruebas/etiquetadtest.py`.
 
+### K. La deuda del inicio se cuenta dos veces (Wilmer, 2026-10-02) — PROPUESTA, espera su visto bueno
+- **Lo que vio Wilmer:** «si yo puse 100 mil y tengo 50 y 50 de deudas de forma específica, me dice que son 200 mil en total».
+- **Reproducido (Chromium, `proto/union` 5a8901a):** bienvenida con 100 000; después «+ Agregar deuda» en Deudas dos veces con 50 000. Quedan tres deudas: «Todas mis deudas» 100 000, la tarjeta y el préstamo; el total da 200 000. Por Armá tu plan no pasa: al terminar quita la deuda de la bienvenida y el total da 100 000.
+- **Por qué:** la hoja de deuda nueva de Deudas (`debtSave`) no quita la deuda de la bienvenida; solo Armá tu plan (`wizOpen` y `wizFinish`) la quita.
+- **Propuesta (recomendada):** al guardar la primera deuda propia desde Deudas, la deuda de la bienvenida se quita, igual que en Armá tu plan. Los pagos que se anotaron a «Todas mis deudas» quedan en el historial con ese nombre, como ya pasa al terminar Armá tu plan. Si lo anotado suma menos que lo de la bienvenida, el total baja a lo anotado: la app cuenta lo que está escrito.
+- **Otra opción:** dejar la de la bienvenida con lo que falta (100 000 − lo anotado), con el nombre «Lo que falta anotar». Necesita texto nuevo y es una deuda que no existe; no la recomiendo.
+- **Sin texto nuevo** en la recomendada.
+
+### L. «Cambiar» en el último paso de Armá tu plan te devuelve al último paso (Wilmer, 2026-10-02) — PROPUESTA, espera su visto bueno
+- **Lo que vio Wilmer:** «cuando le doy cambiar a una deuda, cuando la cambio en el step final, tengo que volver a pasar todos los pasos en vez que solo me lleve al step final que es donde estaba».
+- **Cómo está:** el paso 5 («Así arrancás») tiene un solo «Cambiar», el de «Lo de más», que lleva al paso 2; de ahí hay que tocar «Siguiente» en los pasos 2, 3 y 4. Para cambiar una deuda hay que tocar «Atrás» cuatro veces y después «Siguiente» en cada paso.
+- **Propuesta:**
+  1. Lo que se abre desde el paso 5 vuelve al paso 5 al guardar. El botón de ese paso dice «Listo» en vez de «Siguiente» (texto nuevo: «Listo» / «Done»).
+  2. Cada deuda de la lista «Este mes pagás…» del paso 5 se puede tocar: abre esa deuda en el paso 1 para cambiarla, y al guardarla vuelve al paso 5. Usa el mismo estilo de fila tocable que ya tiene Tu plan.
+  3. **Excepción:** si el cambio hace que aparezca o desaparezca la elección de camino (bola de nieve o avalancha, paso 4), se pasa por el paso 4 antes de volver al 5. Si no, el plan podría quedar con un camino que la persona no eligió.
+  4. Si la persona entra por «Atrás», todo sigue como hoy.
+- **Texto nuevo:** «Listo» / «Done» (paridad ES/EN, regla 7).
+
+### M. Montos con separador de miles y decimales en los campos (Wilmer, 2026-10-02) — PROPUESTA, espera su visto bueno
+- **Lo que pidió Wilmer:** «agreguemos comas y decimales cualquier lugar donde vayan montos, porque así el usuario no tiene que estar contando cuántos ceros pone». Sobre el inglés: «sería aplicar la inversa, puntos y decimales con comas».
+- **Corrección a lo del inglés:** es al revés. En inglés de EE. UU. se escribe 1,234,567.89 (coma para miles, punto para decimales), y eso es lo que la app ya muestra **en español** (`money()` usa `en-US`: «₡520,000»). La forma «1.234.567,89» es la de España (`es-ES`). Para Costa Rica, el estándar de formatos CLDR que usan los teléfonos y navegadores da «1 234 567,89» (espacio para miles, coma para decimales); qué forma usan los bancos y la gente en Costa Rica no lo verifiqué. Hoy la app usa la misma forma en los dos idiomas, así que con esto no hace falta invertir nada.
+- **Cómo está:** los campos de monto se escriben sin separador («520000»). Al leerlos (`num()`), la app ya acepta «520,000», «520.000», «1.234,56» y «1500,5».
+- **Propuesta (recomendada):**
+  1. Mientras la persona escribe, el campo pone la coma de los miles: «520000» se ve «520,000». Es la misma forma que el resto de la app.
+  2. **Decimales:** hoy la app muestra todos los montos sin decimales, también en dólares (`money()` redondea). Recomendado: el campo no agrega «.00»; si la persona escribe decimales («1,500.50»), se aceptan como hoy y se ven en el campo, pero las pantallas siguen redondeando. Los campos de tasa (%) ya aceptan decimales y no cambian.
+  3. El teclado del iPhone sigue siendo el de números (hoy 8 campos usan `inputmode="numeric"`, que en iPhone muestra solo dígitos, sin coma ni punto, y 6 usan `inputmode="decimal"`). **Riesgo, no comprobado en iPhone:** con `inputmode="decimal"` la tecla de decimales del iPhone depende de la región del teléfono (coma en muchas regiones de habla hispana, punto en EE. UU.). Si la tecla es coma, choca con la coma de los miles. Regla propuesta: la coma de los miles la pone siempre la app; si la persona escribe una coma o un punto seguido de uno o dos números al final, es decimal.
+- **Otra opción:** mostrar decimales en todas las pantallas («₡520,000.00»). Más largo en cada número, y en colones casi nadie usa céntimos.
+- **Otra opción:** la forma de Costa Rica según CLDR («520 000» y «1 234,56»). Cambia cómo se ven todos los montos de la app, no solo los campos. Decide Wilmer.
+- **Sin texto nuevo.**
+- **Ajuste a futuro (anotado, no se construye):** elegir la forma de los números en Ajustes.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
