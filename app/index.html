@@ -1815,13 +1815,13 @@ function tourFrame(x0,y0,x1,y1,W,H,a){const L=$('tourLayer'),B=[0,1,2,3].map(i=>
    lo iluminado arriba y el marco sigue debajo de ella (#tourB4 oscurece de la tarjeta para abajo). Con lo iluminado en las pestañas, todo fijo */
 function tourLay(sy,anim,vuelo){if(tourI<0)return;const el=tourEl(),L=$('tourLayer'),h=$('tourHole'),c=$('tour'),s4=$('tourB4');
   if(!el){L.hidden=true;h.hidden=true;s4.hidden=true;return;}
-  const tb=!!el.closest('.tabs');if(sy==null||tb)sy=scrollY;const fx=tb||!!vuelo,{top0,bot0,bot1}=tourGeo(sy),de=document.documentElement,ch=c.offsetHeight,r=tourRect(el);
+  const tb=!!el.closest('.tabs');if(sy==null||tb)sy=scrollY;const fx=tb||!!vuelo,{top0,bot0,bot1}=tourGeo(sy),de=document.documentElement,ch=c.offsetHeight,r=tourRect(el),rsy=scrollY; /* rsy: dónde estaba la página al medir r (abajo, quitar la altura de la capa puede correr la página si estaba al fondo) */
   /* vuelo: mientras la página va al paso, la capa va fija en la pantalla y el marco vuela de donde se ve a donde se va a ver (lo mueve la animación, no la página);
      al llegar, vuelve a la página (tourScroll → tourLay), en el mismo lugar a la vista */
   const a=anim&&!L.hidden?{dy:L.classList.contains('fx')===fx?0:fx?-scrollY:scrollY}:null; /* al abrir no hay de dónde venir */
   L.hidden=false;h.hidden=false;L.classList.toggle('fx',fx);if(!fx){L.style.height='0px';if(!c.classList.contains('fx'))c.style.top='0px';} /* para medir la página sin la capa ni la tarjeta */
   const W=de.clientWidth,H=fx?de.clientHeight:Math.max(de.scrollHeight,Math.ceil(Math.max(scrollY,sy)+innerHeight));L.style.width=W+'px';L.style.height=H+'px';
-  const off=fx?scrollY-sy:scrollY; /* de la pantalla de ahora a las coordenadas de la capa: la pantalla del final (fija) o la página */
+  const off=fx?rsy-sy:rsy; /* unión v7.51 · con la página al fondo, si lo de arriba se encoge, quitar la altura de la capa la sube 1 px y el marco quedaba 1 px corrido (tourtest animacion, Progreso a 320). De la pantalla de ahora a las coordenadas de la capa: la pantalla del final (fija) o la página */
   let x0=Math.round(r.left-TP),x1=Math.round(r.right+TP),y0=Math.round(r.top-TP+off),y1=Math.round(r.bottom+TP+off);
   if(x1-x0<2*TR+8){const m=Math.ceil((2*TR+8-(x1-x0))/2);x0-=m;x1+=m;}if(y1-y0<2*TR+8){const m=Math.ceil((2*TR+8-(y1-y0))/2);y0-=m;y1+=m;}
   x0=Math.max(0,x0);x1=Math.min(W,x1);if(tb){y0=Math.max(0,y0);y1=Math.min(H,y1);} /* la pestaña llega al borde de abajo: la raya se queda en la pantalla */
