@@ -89,7 +89,9 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - **D2** «Más abajo» encima de la fecha del pago (que esquive el texto de la tarjeta principal y los avisos, y se vaya sola a los 3 s o al primer movimiento). Ojo: Wilmer dijo el 1 oct que «Más abajo» le gusta y se queda; D2 no lo quita, lo corrige.
 - **D3** Palabras para quien no tiene salario (neutras: «el día en que te llega la plata»; las horas se quedan).
 - **D4 — DECIDIDO y CONSTRUIDO 2 oct:** forma D a la derecha del número en dos líneas, sin balanza en la tarjeta de Tu plan (abajo solo a 320). Spec 6l J; `pruebas/etiquetadtest.py`. Falta que Wilmer lo vea en el enlace de prueba.
-- **6l K, L, M (2 oct):** sí o no a cada una; «Volver a tu plan» como texto; forma de los montos (la de hoy «520,000» o CLDR Costa Rica «520 000»).
+- **6l K, L, M — DECIDIDO 2 oct:** K recomendada (pero primero reproducir su caso: la deuda del inicio le apareció **al terminar Armá tu plan**); L puntos 1 y 2 con «Volver a tu plan» (quiere ver variantes dinámicas); M después de K y L, en el enlace de prueba, forma «₡520,000», pantallas sin decimales.
+- **Etiqueta D:** le gusta en su iPhone, «pero centrala»; falta mostrarle qué se centra. **Prototipo en su enlace:** carga y ya no se va para abajo (confirmado por Wilmer, 2 oct).
+- **D1:** pidió que se lo explique mejor antes de decidir.
 - **D5** Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).
 - **D6** Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).
 - **D7** Compra a cuotas, B.5 ((b)+(c) y la frase (ii) «Zapatos: última cuota este mes»; la (i) actual es falsa).
