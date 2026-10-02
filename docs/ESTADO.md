@@ -153,6 +153,12 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 | 2 oct | Clave del examen y preguntas a punto de entrar al repo | archivo en el lugar equivocado | Material de examen en `.txt` en el scratchpad; revisor, punto 3 |
 | 2 oct | Avisos de avance en inglés | no revisar lo que se entrega | Revisor, punto 7 |
 | 2 oct | Prototipo v3 («Couldn't load this Artifact»): saltaba a `app.html` y solo se probó en una imitación local del visor | suponer que la imitación es el visor real | Regla 12: lo arriesgado a un enlace de prueba aparte; decir «no comprobado en el visor» |
+| 2 oct | Prototipo v1 «se pasa yendo para abajo» y la v2 «sin iframe» publicada como arreglo **sin reproducir el fallo** (diagnóstico por hipótesis; sigue sin confirmarse la causa) | diagnosticar por hipótesis | Decir «es una hipótesis» al entregar; pedir grabación antes de dar algo por arreglado |
+| 2 oct | v4 y v5 publicadas directo en el enlace de Wilmer el mismo día que se escribió la regla 12 | regla de texto que se salta | **Candado** `enlace-de-wilmer.sh`: publicar en sus enlaces pide su permiso |
+| 2 oct | El revisor se corrió **después** de publicar, no antes | proceso en el orden equivocado | Revisor antes de publicar o mostrar; el candado de enlaces obliga a pasar por un enlace de prueba |
+| 2 oct | Commit 9187c9f mezcla proceso y prototipo | dos cambios en un commit | Regla 2; el revisor lo mira en el punto 4 |
+
+**Qué es candado y qué es intención:** candados (no dependen de Claude): `no-main.sh` (main), `enlace-de-wilmer.sh` (enlaces de Wilmer). Lo demás (revisor, ver fallar las pruebas, nombrar supuestos) depende de que Claude lo haga; el revisor lo controla, pero nadie controla al revisor. Lo que sigue sin cubrir: probar solo en el entorno del autor (Chromium) cuando Wilmer usa iPhone; no hay WebKit en el contenedor.
 
 ## 8. Computadora y respaldo
 
