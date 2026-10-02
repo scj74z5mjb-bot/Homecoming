@@ -89,4 +89,5 @@ Bienvenida con la casa tica, «¿Cómo te gustaría que te llame?» opcional (Ho
 - **Tasa «No la sé»:** tope legal BCCR 36,48 % colones / 30,11 % dólares (julio–diciembre 2026). **Actualizar en enero 2027.** Ojo: microcréditos pueden llegar a 51,51 %.
 - **Confirmar en iPhone:** la fila «Ya de vuelta en casa» alineada (en Chromium ya medía 0 px antes del arreglo) y el recorrido al entrar.
 - Revisar los 6 consejos con ojo tico; probar todo en iPhone real.
+- **Idea sin decidir: deudas en colones y dólares con tipo de cambio de Hacienda** (`docs/propuestas/2026-10-02-colones-dolares.md`). No se implementa todavía; no tocar la tasa ni el formato de montos por esto.
 - Después de la beta, con investigación primero: check-in mensual y lectura de correos del banco.
