@@ -1831,7 +1831,7 @@ function tourFit(el){const v=$('view');if(el.closest('.tabs'))return scrollY;
   const ch=$('tour').offsetHeight,{top0,bot0}=tourGeo(),r=tourRect(el);
   if(r.top>=top0&&r.bottom<=bot0&&(r.bottom+TP+TG+ch<=bot0||r.top-TP-TG-ch>=top0))return scrollY;
   const want=Math.round(window.scrollY+r.top-14),max=document.documentElement.scrollHeight-innerHeight;
-  if(want>max)v.style.paddingBottom=(parseFloat(getComputedStyle(v).paddingBottom)+want-max)+'px';
+  if(want>max){const pb=parseFloat(getComputedStyle(v).paddingBottom);if(!v.style.paddingBottom)v.dataset.padBase=pb;v.style.paddingBottom=(pb+want-max)+'px';}
   return Math.max(0,want);}
 /* spec 6l G · la forma de destacar el monto de «Tu plan» (solo en el prototipo: localStorage 'homecoming.proto.resalte' = A, B, C, D o E; sin valor u otro, A) */
 function tourRs(){let v='';try{v=localStorage.getItem('homecoming.proto.resalte')||'';}catch(e){}v=String(v).trim().toUpperCase();return /^[A-E]$/.test(v)?v:'A';}
@@ -1876,14 +1876,22 @@ function tourStep(d){tourI+=d;if(tourI>=tourL.length){endTour(true);return;}cons
   $('tourSkip').textContent=t('tour_skip');$('tourNext').textContent=tourI===tourL.length-1?t('tour_done'):t('tour_next');$('tour').hidden=false;document.body.classList.add('touring');
   S.tourStep={t:tipKey(tourTab),i:tourI};save(true);cueSoon(30);
   tourGo('step');tourLock(true);setTimeout(()=>{const n=$('tourNext');if(n&&tourI>=0)n.focus({preventScroll:true});},60);navSync();}
-function endTour(done){const was=tourTab,k=tipKey(was),i=tourI,lit=!done&&!!tourLit&&tourLit.tb===was&&tourLit.i===i&&i>=0;tourLit=null;if(lit&&i+1>=tourL.length)done=true;$('tour').hidden=true;$('tour').classList.remove('fx','cmp','cmp1');$('tourLayer').hidden=true;$('tourHole').hidden=true;$('tourB4').hidden=true;tourLock(false);tourStop();tourUnmark();document.querySelectorAll('.tour.ghost').forEach(g=>g.remove());$('view').style.paddingTop='';$('view').style.paddingBottom='';tourI=-1;tourL=[];document.body.classList.remove('touring');
+function endTour(done){const was=tourTab,k=tipKey(was),i=tourI,lit=!done&&!!tourLit&&tourLit.tb===was&&tourLit.i===i&&i>=0;tourLit=null;if(lit&&i+1>=tourL.length)done=true;$('tour').hidden=true;$('tour').classList.remove('fx','cmp','cmp1');$('tourLayer').hidden=true;$('tourHole').hidden=true;$('tourB4').hidden=true;tourLock(false);tourStop();tourUnmark();document.querySelectorAll('.tour.ghost').forEach(g=>g.remove());$('view').style.paddingTop='';tourI=-1;tourPadTrim();tourL=[];document.body.classList.remove('touring');
   /* terminar o saltar el de Hoy deja pendientes los consejos de las otras pestañas; cada pestaña los muestra una sola vez.
      spec 6l A (F2) · solo «Saltar» y «Listo» (o tocar la pestaña que pide el último paso) lo dan por visto. Si se cerró de otra forma (atrás, una hoja, Armá tu plan),
      se guarda el paso (S.tourStep, solo en este teléfono) y vuelve la próxima vez que se abra la app, ahí mismo; mientras tanto no insiste. */
   if(done){if(was==='today'){S.toured=true;S.tips={};}else{S.tips=S.tips||{};S.tips[k]=true;}delete S.tourStep;}else if(lit){S.tourStep={t:k,i:i+1};tourAfter={tb:was,i:i+1};}else if(i>=0){S.tourStep={t:k,i};tourHold[k]=true;}
   /* spec 6l A (F2) · si la persona tocó lo iluminado (por ejemplo «Ver de dónde sale» o «Ya pagué») y se abrió una hoja o una confirmación, eso cuenta como hecho:
      se guarda el paso siguiente, y al cerrarla el recorrido sigue ahí (tourBack). Si era el último, queda visto. */
-  save();navSync();if(done&&!lit)window.scrollTo({top:0,behavior:'instant'});cueSoon(300);const L=toastLater;toastLater=[];L.forEach((m,i)=>setTimeout(()=>toast(m),300+i*2800));}
+  /* spec 6l G (ronda 2 del adversario) · al terminar, la página no salta: un consejo de pestaña la deja donde está; el de Hoy vuelve arriba deslizándose (300 ms, la curva de los pasos).
+     Antes iba arriba en un solo cuadro (hasta 1,087 px) y además el espacio de abajo se quitaba de una vez */
+  save();navSync();if(done&&!lit&&was==='today'&&scrollY>0){if(tourMo())tourScroll(0);else window.scrollTo({top:0,behavior:'instant'});}cueSoon(300);const L=toastLater;toastLater=[];L.forEach((m,i)=>setTimeout(()=>toast(m),300+i*2800));}
+/* spec 6l G (ronda 2 del adversario) · el espacio de abajo que agregó tourFit se quita sin mover la página: queda solo lo que hace falta para que lo que se ve siga ahí,
+   y se achica a medida que la persona sube. El relleno de siempre está en el CSS; el extra va en el estilo de #view */
+function tourPadTrim(){if(tourI>=0)return;const v=$('view');if(!v||!v.style.paddingBottom)return;const x=parseFloat(v.style.paddingBottom)||0,base=parseFloat(v.dataset.padBase)||0,
+    falta=Math.ceil(scrollY+innerHeight-(document.documentElement.scrollHeight-x+base)); /* se mide antes de tocar nada: quitar el relleno de una vez recortaba la página y la subía */
+  if(falta<=0){v.style.paddingBottom='';delete v.dataset.padBase;}else if(base+falta<x-.5)v.style.paddingBottom=(base+falta)+'px';}
+addEventListener('scroll',tourPadTrim,{passive:true});
 /* consejos de la primera vez en cada pestaña (solo después del recorrido de Hoy) */
 const tipKey=x=>x==='savings'?'money':x; /* v7.34 · Tu plata tiene consejos nuevos: quien vio los de Ahorro también los ve */
 /* spec 6l G · un consejo no se abre con la página en movimiento (la inercia de un dedo de antes): si la página se movió en los últimos 120 ms, espera a que

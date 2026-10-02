@@ -21,7 +21,7 @@ CHROME=_os.environ.get('CHROME') or None
 #           juntos ni con la tarjeta compacta); «Ver de dónde sale» entero a la vista a 320 (ronda 1 del adversario)
 #   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
 #           la página no vuelve para atrás (ronda 1 del adversario)
-# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -466,6 +466,51 @@ async def main():
           if not popo or not rec or max(ds)>1 or any(abs(x-P)>1 for x in fin) or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
           await ctx.close()
       R['tarrito']=res
+
+    # 10) el final (ronda 2 del adversario): al tocar «Listo» o «Saltar» en un consejo de Deudas, Tu plata o Progreso la página no se mueve
+    #     (antes iba arriba en un solo cuadro: 444, 244 y 1,087 px). Menos de 2 px por cuadro y menos de 2 px en total. Al terminar el de Hoy vuelve arriba
+    #     deslizándose (300 ms: muchos cuadros, ninguno de más de un tercio del camino, siempre hacia arriba); con «reducir movimiento», de una vez.
+    #     Y el espacio de abajo que agregó el recorrido se va al subir sin mover la página de más (cada cuadro sube lo que sube el dedo)
+    if not SOLO or SOLO=='final':
+      res={}
+      CUADROS="window.__s=[];(function l(){__s.push(scrollY);if(__s.length<70)requestAnimationFrame(l)})()"
+      for W,H in TAMANOS:
+        for tema,mov in (('dark','no-preference'),('light','no-preference'),('dark','reduce')):
+          if mov=='reduce' and W!=390: continue
+          ctx,pg,errs,cdp=await nueva(W,H,tema,mov)
+          await pg.evaluate("S.tips={today:1};save()")
+          for tb,como in (('debts','listo'),('savings','listo'),('progress','listo'),('progress','saltar')):
+            if como=='saltar': await pg.evaluate("delete S.tips.progress;save();tab='today';render();scrollTo(0,0)"); await pg.wait_for_timeout(300)
+            await pg.click(f'.tabs [data-tab={tb}]'); await pg.wait_for_timeout(2200)
+            n=await pg.evaluate("tourL.length"); abierto=await pg.evaluate("tourI")==0
+            if como=='listo':
+              for k in range(n-1): await pg.click('#tourNext'); await pg.wait_for_timeout(700)
+            await pg.evaluate(CUADROS); antes=await pg.evaluate("scrollY")
+            await pg.click('#tourNext' if como=='listo' else '#tourSkip'); await pg.wait_for_timeout(1300)
+            s_=await pg.evaluate("__s"); d=[abs(y-x) for x,y in zip(s_,s_[1:])]
+            cerrado=await pg.evaluate("tourI<0&&document.getElementById('tour').hidden")
+            # subir con la página hasta arriba, 20 px por cuadro: ningún cuadro sube de más (el relleno se quita sin recortar la página)
+            await pg.evaluate("window.__t=[];(function l(){__t.push(scrollY);if(__t.length<200)requestAnimationFrame(l)})()")
+            await pg.evaluate("new Promise(r=>{const f=()=>{if(scrollY<=0)return r();scrollBy(0,-20);requestAnimationFrame(f);};requestAnimationFrame(f)})"); await pg.wait_for_timeout(200)
+            t_=await pg.evaluate("__t"); sube=max([x-y for x,y in zip(t_,t_[1:])] or [0]); pad=await pg.evaluate("document.getElementById('view').style.paddingBottom")
+            clave=f'{W}_{tema}_{mov}_{tb}_{como}'
+            res[clave]={'antes':antes,'abierto':abierto,'max_por_cuadro':max(d),'total':round(abs(s_[-1]-s_[0]),1),'cerrado':cerrado,'subir_max_por_cuadro':sube,'relleno_al_final':pad}
+            if not (abierto and cerrado and antes>0 and max(d)<2 and abs(s_[-1]-s_[0])<2 and sube<=20.5 and pad==''): malos.append(('final',clave,res[clave]))
+          # Hoy: desde el paso 3 bajado, «Siguiente» al 4 (la pestaña) y «Listo»
+          await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900)
+          await pg.click('#tourNext'); await pg.wait_for_timeout(700)
+          await pg.evaluate("scrollTo(0,Math.min(600,document.documentElement.scrollHeight-innerHeight))"); await pg.wait_for_timeout(150)
+          await pg.evaluate(CUADROS); antes=await pg.evaluate("scrollY")
+          await pg.click('#tourNext'); await pg.wait_for_timeout(1300)
+          s_=await pg.evaluate("__s"); d=[y-x for x,y in zip(s_,s_[1:])]; mv=[x for x in d if abs(x)>=0.5]
+          if mov=='reduce': ok=s_[-1]==0 and len(mv)<=1
+          else: ok=s_[-1]==0 and len(mv)>=8 and all(x<0 for x in mv) and max(abs(x) for x in mv)<=antes/3
+          res[f'{W}_{tema}_{mov}_today']={'antes':antes,'cuadros_con_movimiento':len(mv),'max_por_cuadro':max([abs(x) for x in mv] or [0]),'final':s_[-1]}
+          if not (antes>100 and ok): malos.append(('final_hoy',W,tema,mov,res[f'{W}_{tema}_{mov}_today']))
+          res[f'{W}_{tema}_{mov}_errores']=errs
+          if errs: malos.append(('final_errores',W,tema,mov,errs))
+          await ctx.close()
+      R['final']=res
 
     await b.close()
   R['malos']=malos
