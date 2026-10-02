@@ -1,6 +1,6 @@
 # Estado del proyecto Homecoming
 
-**Actualizado:** 2026-10-02, ~19:00 UTC, por Claude: tourtest al día con la etiqueta D (pasa), propuestas 6l K, L y M en el spec esperando a Wilmer.
+**Actualizado:** 2026-10-03, ~00:30 UTC, por Claude: K y L construidos en `proto/l-cambiar` (e65c630), dos revisiones adversariales, segunda ronda de pruebas corriendo; D1 explicado a Wilmer con capturas; preguntas 1–8 enviadas.
 **Se carga solo** al empezar cada sesión y después de cada compactado (hook `.claude/hooks/cargar-memoria.sh`). La historia, las decisiones con las palabras de Wilmer y las lecciones están en `docs/BITACORA.md`, que también se carga.
 **Regla de este archivo:** se actualiza en cada hito (termina un workflow, sale una versión, Wilmer decide algo, antes de arrancar algo largo). Si algo de aquí choca con el repo, manda el repo y este archivo se corrige. Lo que no está escrito en un archivo en git se puede perder.
 
@@ -49,6 +49,7 @@
 - **2 oct:** idea de colones y dólares analizada (Paso 0) y guardada sin decisión. Candado de `main`. Script de espejo (`herramientas/espejo.sh`). Plan de memoria acordado (tope 100k). Hooks de memoria instalados y probados.
 - **2 oct, tarde:** `pruebas/tourtest.py` esperaba la etiqueta D vieja (9 casos rojos). Puesta al día en `proto/union` 2267834 (vista fallar con d6efcec, pasa completa con 5a8901a, 0 errores de consola). Revisor: falta un ancho entre 321 y 389 con D (375/393); el umbral 375 de la prueba es aproximado (la app mide).
 - **2 oct, tarde:** Wilmer reportó tres cosas; propuestas en el spec 6l K (deuda del inicio sumada a las propias desde Deudas: reproducido, 100k + 50k + 50k = 200k), L («Cambiar» del paso 5 obliga a repasar todo; propuesta «Volver a tu plan» y deudas tocables) y M (coma de miles al escribir; Wilmer tenía al revés lo del inglés: en-US es 1,234.56, igual que la app hoy). Commits b2dee32 y c1f195e. Esperan su sí; recomendado K y L primero, M aparte.
+- **2 oct, noche:** K y L construidos en `proto/l-cambiar` (sobre `proto/union` 2267834). Workflow de búsqueda: el caso de Wilmer puede ser D1 («Ya pagué» antes del plan) o dos copias abiertas (total 200 mil exacto). Pruebas independientes desde el spec (`cambiartest.py` 32 casos, `iniciotest.py` 14), 17 pruebas de siempre sin cambios; la revisión adversarial halló 2 bloqueantes en K (Guardar vacío quitaba la deuda; datos viejos renombrados se borraban al abrir) y 4 más: arreglados en 6 commits (91a0633…e65c630). Falta: ronda 2 (casos de la revisión dentro de las pruebas + segunda revisión), caché v7.54 y enlace de prueba.
 - **2 oct, ~9:30 UTC:** publicados el prototipo nuevo y la página de resultados. Informes copiados a `docs/investigacion/2026-10-02/prototipo-6l/`.
 
 ---
@@ -91,7 +92,8 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - **D4 — DECIDIDO y CONSTRUIDO 2 oct:** forma D a la derecha del número en dos líneas, sin balanza en la tarjeta de Tu plan (abajo solo a 320). Spec 6l J; `pruebas/etiquetadtest.py`. Falta que Wilmer lo vea en el enlace de prueba.
 - **6l K, L, M — DECIDIDO 2 oct:** K recomendada (pero primero reproducir su caso: la deuda del inicio le apareció **al terminar Armá tu plan**); L puntos 1 y 2 con «Volver a tu plan» (quiere ver variantes dinámicas); M después de K y L, en el enlace de prueba, forma «₡520,000», pantallas sin decimales.
 - **Etiqueta D:** le gusta en su iPhone, «pero centrala»; falta mostrarle qué se centra. **Prototipo en su enlace:** carga y ya no se va para abajo (confirmado por Wilmer, 2 oct).
-- **D1:** pidió que se lo explique mejor antes de decidir.
+- **D1:** explicado el 2 oct con ejemplo y hoja de capturas (a, b, c, d; recomendado b si alcanza y preguntar si no). Espera su elección.
+- **Preguntas abiertas a Wilmer (2 oct, lista numerada 1–8):** 1–3 qué le pasó ayer (¿«Ya pagué» antes del plan?, ¿qué vio sumado?, ¿dos copias abiertas?); 4 el total baja a lo anotado; 5 regla «cambiarle nombre o saldo la hace tuya»; 6 botón dinámico (a fijo, b con monto, c según cambios); 7 D1 (a–e); 8 centrar la etiqueta (C recomendado: hoy queda ~4 px alta).
 - **D5** Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).
 - **D6** Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).
 - **D7** Compra a cuotas, B.5 ((b)+(c) y la frase (ii) «Zapatos: última cuota este mes»; la (i) actual es falsa).
