@@ -1,0 +1,47 @@
+<title>Homecoming prototipo</title>
+<meta name="description" content="El prototipo de simplificar (spec 6l) funcionando, para probarlo en el teléfono. No es la app publicada.">
+<style>
+:root{--paper:#F6F1E7;--ink:#252B3A;--muted:#53596A;--line:#D3CEC4;--accent:#304DB5;--accent-soft:#DBE5F1;--red:#B3261E;--card:#FBF8F1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1B1F2A;--ink:#F6F1E7;--muted:#CFD2DC;--line:#3A4356;--accent:#B5C6FF;--accent-soft:#2E3854;--red:#F08A82;--card:#232937;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1B1F2A;--ink:#F6F1E7;--muted:#CFD2DC;--line:#3A4356;--accent:#B5C6FF;--accent-soft:#2E3854;--red:#F08A82;--card:#232937;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--card);min-height:44px;box-sizing:border-box}
+.bar b{font-weight:600}
+.bar span{flex:1;min-width:0;color:var(--muted);font-size:13px;line-height:1.25}
+.bar button{font:600 14px/1 inherit;font-family:inherit;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
+.bar button.go{background:var(--red);border-color:var(--red);color:#fff}
+.bar i{font-style:normal}.bar .short{display:none}@media (max-width:640px){.bar .long{display:none}.bar .short{display:inline}}
+.bar select{font:600 14px/1 inherit;font-family:inherit;min-height:36px;padding:0 6px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.bar label{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.bar[data-ask] .q{display:none}.bar:not([data-ask]) .a{display:none}
+iframe{flex:1;width:100%;border:0;display:block;background:var(--paper)}
+</style>
+<div class="bar" id="bar">
+  <span class="q"><b>Prototipo</b><i class="long"> · no es la app publicada; lo que anotés aquí no toca tu app.</i><i class="short"> · no es tu app</i></span>
+  <label class="q" title="Cómo se destaca el monto de «Tu plan» en el recorrido"><i class="long">Monto</i><select id="rs" aria-label="Forma de destacar el monto de Tu plan">
+    <option value="A">A raya</option><option value="B">B resaltador</option><option value="C">C crece</option><option value="D">D etiqueta</option><option value="E">E carretes</option>
+  </select></label>
+  <button class="q" type="button" id="reset"><i class="long">Empezar de cero</i><i class="short">De cero</i></button>
+  <span class="a">¿Borrar todo y volver a empezar?</span>
+  <button class="a" type="button" id="no">No</button>
+  <button class="a go" type="button" id="yes">Borrar</button>
+</div>
+<iframe id="app" src="app.html" title="Homecoming, prototipo"></iframe>
+<script>
+(function(){
+  var bar=document.getElementById('bar'),f=document.getElementById('app'),rs=document.getElementById('rs'),K='homecoming.proto.resalte';
+  function getRs(){try{return f.contentWindow.localStorage.getItem(K)||'A';}catch(e){return 'A';}}
+  function setRs(v){try{f.contentWindow.localStorage.setItem(K,v);}catch(e){}}
+  f.addEventListener('load',function(){rs.value=getRs();});
+  rs.onchange=function(){setRs(rs.value);try{f.contentWindow.location.reload();}catch(e){f.src='app.html?'+Date.now();}};
+  document.getElementById('reset').onclick=function(){bar.setAttribute('data-ask','');};
+  document.getElementById('no').onclick=function(){bar.removeAttribute('data-ask');};
+  document.getElementById('yes').onclick=function(){
+    try{var ls=f.contentWindow.localStorage,k=[];for(var i=0;i<ls.length;i++){var n=ls.key(i);if(n&&n.indexOf('homecoming')===0)k.push(n);}k.forEach(function(n){ls.removeItem(n);});}catch(e){}
+    setRs(rs.value);
+    bar.removeAttribute('data-ask');
+    try{f.contentWindow.location.replace('app.html');}catch(e){f.src='app.html?'+Date.now();}
+  };
+})();
+</script>
