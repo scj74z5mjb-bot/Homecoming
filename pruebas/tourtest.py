@@ -21,7 +21,8 @@ CHROME=_os.environ.get('CHROME') or None
 #           juntos ni con la tarjeta compacta); «Ver de dónde sale» entero a la vista a 320 (ronda 1 del adversario)
 #   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
 #           la página no vuelve para atrás (ronda 1 del adversario)
-# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+#   carretes: con la forma E (el monto rueda) el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario)
+# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -511,6 +512,29 @@ async def main():
           if errs: malos.append(('final_errores',W,tema,mov,errs))
           await ctx.close()
       R['final']=res
+
+    # carretes (ronda 3 del adversario): con la forma E el monto rueda en carretes dentro de «Tu plan»; a 320 el marco cierra entre dos filas encima de la tarjeta.
+    # Desde que la página llega, el borde de abajo del marco no se mueve ni medio píxel en ningún cuadro (antes subía 28 px a los 4,7 s y volvía a los 6,6 s:
+    # los números escondidos de los carretes contaban como filas). También con A, que no rueda
+    if not SOLO or SOLO=='carretes':
+      res={}
+      BORDE="""(()=>{window.__b=[];window.__on=true;(function l(){if(!__on)return;const c=document.querySelector('.tour-c3');if(c&&tourI>=0){const q=c.getBoundingClientRect();__b.push([performance.now(),q.bottom,c.getAnimations().length,scrollY]);}requestAnimationFrame(l);})();})()"""
+      for W,H in ((320,568),(390,664)):
+        for tema in TEMAS:
+          for f in ('E','A'):
+            ctx,pg,errs,cdp=await nueva(W,H,tema)
+            await pg.evaluate("v=>{localStorage.setItem('homecoming.proto.resalte',v);S.tips={today:true,money:true,progress:true};save()}",f)
+            await pg.evaluate(BORDE); await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(5200)
+            rec=await pg.evaluate("(__on=false,__b)")
+            # desde que terminó de abrir: 500 ms después del primer cuadro (la página sube 300 ms), sin animación en la esquina
+            i0=next((i for i in range(1,len(rec)) if rec[i][0]-rec[0][0]>=500 and rec[i][2]==0),None)
+            sal=[(round(rec[i][0]-rec[0][0]),round(rec[i-1][1],1),round(rec[i][1],1)) for i in range((i0 or len(rec))+1,len(rec)) if abs(rec[i][1]-rec[i-1][1])>0.5]
+            clave=f'{W}_{tema}_{f}'
+            res[clave]={'cuadros':len(rec),'quieto_desde_ms':round(rec[i0][0]-rec[0][0]) if i0 else None,'saltos':sal[:6],'lado':await pg.evaluate("document.getElementById('tour').dataset.side")}
+            if i0 is None or sal or len(rec)-i0<120: malos.append(('carretes',clave,res[clave]))
+            if errs: malos.append(('carretes_errores',clave,errs))
+            await ctx.close()
+      R['carretes']=res
 
     await b.close()
   R['malos']=malos
