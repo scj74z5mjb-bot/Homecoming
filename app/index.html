@@ -2503,8 +2503,8 @@ function applyShared(o){SH_KEYS.forEach(k=>{if(o[k]!==undefined)S[k]=o[k];else d
 /* fusión de tres vías: b = última versión común, l = este teléfono, r = el servidor. En listas con id, lo borrado de un lado gana (v7.43) */
 function mergeList(b,l,r){const B=new Map(b.map(x=>[x.id,x])),L=new Map(l.map(x=>[x.id,x])),R=new Map(r.map(x=>[x.id,x])),out=[];
   for(const id of [...r.map(x=>x.id),...l.map(x=>x.id).filter(i=>!R.has(i))]){const x=B.get(id),y=L.get(id),z=R.get(id);
-    if(y===undefined){if(x!==undefined)continue;out.push(z);} /* v7.43 · si estaba en la versión común y un lado lo borró, gana el borrado aunque el otro lo haya cambiado: antes una deuda pagada y borrada volvía con el saldo viejo, y un pago deshecho revivía (syn-09) */
-    else if(z===undefined){if(x!==undefined)continue;out.push(y);}
+    if(y===undefined){if(x!==undefined&&!(x.onb===true&&z.onb===false))continue;out.push(z);} /* v7.43 · si estaba en la versión común y un lado lo borró, gana el borrado aunque el otro lo haya cambiado: antes una deuda pagada y borrada volvía con el saldo viejo, y un pago deshecho revivía (syn-09) */
+    else if(z===undefined){if(x!==undefined&&!(x.onb===true&&y.onb===false))continue;out.push(y);} /* revisión K3 · spec 6l K: si un teléfono quitó «Todas mis deudas» y el otro la hizo suya (nombre, saldo o tipo), no gana el borrado */
     else{const m=x===undefined?y:merge3(x,y,z);if(m&&m.type==='cuotas'&&m.apr!==0)Object.assign(m,{apr:0,aprUnknown:false});if(m&&m.type==='cuotas'&&!(m.min>0)){const c=[z,y].find(o=>o.type==='cuotas'&&o.min>0);if(c)m.min=c.min;}out.push(m);}} /* spec 6l (M4 de la verificación 7) · un teléfono la pasó a compra a cuotas y el otro le cambió la tasa: gana la compra a cuotas, sin interés (okShared rechaza una con tasa). M15 de la verificación 8: si el otro le puso mínimo 0, gana la cuota del lado que la pasó a compra a cuotas */
   return out;}
 function merge3(b,l,r,k){if(SJ(l)===SJ(r))return l;if(SJ(l)===SJ(b))return r;if(SJ(r)===SJ(b))return l;
