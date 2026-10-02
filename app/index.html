@@ -2100,7 +2100,7 @@ function wizNext(){wizDir='fwd';const st=wiz.step;
 /* spec 6l L · «Cambiar» desde el paso 5 (Wilmer, 2 oct: «en vez que solo me lleve al step final que es donde estaba»): lo que se abre desde ahí vuelve al paso 5,
    con «Volver a tu plan», «Guardar cambios», «Cancelar», «‹ Atrás» o el atrás del teléfono. Si cambiar una deuda hace aparecer la elección de camino, pasa por el paso 4; sin deudas, el error de siempre */
 function wizRet(){if(!wiz)return;if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!=='')wiz.more=Math.max(0,num('wBudget'));
-  if(!wiz.debts.length){wiz.edit=null;render();wizErr(t('wz_err_none'));return;}
+  if(!wiz.debts.length){wiz.ret=null;wiz.ch0=null;wiz.edit=null;render();wizErr(t('wz_err_none'));return;} /* revisión L1 · sin deudas se sale del modo «volver al 5»: si no, ni Atrás ni recargar sacaban de Armá tu plan */
   wiz.budget=wizMins()+(wiz.more||0);const ch=wizChoice(),was=!!wiz.ch0;wiz.ret=null;wiz.ch0=null;wiz.edit=null;wizDir='fwd';
   if(ch&&!was)wiz.step=4;else{if(!ch)wiz.method=S.method||'snowball';wiz.step=5;}render();}
 function wizBack(){if(!wiz)return;if(wiz.ret===5){wizRet();return;}if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!==''){wiz.more=Math.max(0,num('wBudget'));wiz.budget=wizMins()+wiz.more;}if(wiz.step===3&&$('wFund')&&String($('wFund').value).trim()!=='')wiz.fund=num('wFund');wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&!wizChoice()){wiz.step=3;}else wiz.step--;render();}
