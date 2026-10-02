@@ -620,7 +620,7 @@ es:{
   wz1_eb:"Paso 1 de 4 · Tus deudas",
   wz1_h:"Deuda {n}",
   wz1_sub:"Una por una. Números redondos están bien.",
-  wz_list_h:"Ya anotaste:", wz_list_edit_h:"Tocá una deuda para editarla.", wz1_edit_h:"Editá esta deuda", wz_save_edit:"Guardar cambios",
+  wz_list_h:"Ya anotaste:", wz_list_edit_h:"Tocá una deuda para editarla.", wz1_edit_h:"Editá esta deuda", wz_save_edit:"Guardar cambios", wz_back_plan:"Volver a tu plan",
   wz_remove:"Quitar",
   wz_type_h:"Tarjeta: el banco te pide un pago mínimo cada mes. Préstamo: pagás una cuota fija. Compra a cuotas: tasa cero o crédito de tienda, sin intereses.",
   wz_default_name:"Deuda {n}",
@@ -1020,7 +1020,7 @@ en:{
   wz1_eb:"Step 1 of 4 · Your debts",
   wz1_h:"Debt {n}",
   wz1_sub:"One at a time. Round numbers are fine.",
-  wz_list_h:"Already written down:", wz_list_edit_h:"Tap a debt to edit it.", wz1_edit_h:"Edit this debt", wz_save_edit:"Save changes",
+  wz_list_h:"Already written down:", wz_list_edit_h:"Tap a debt to edit it.", wz1_edit_h:"Edit this debt", wz_save_edit:"Save changes", wz_back_plan:"Back to your plan",
   wz_remove:"Remove",
   wz_type_h:"Card: the bank asks for a minimum payment each month. Loan: you pay a fixed installment. Installment purchase: zero-interest plan or store credit, no interest.",
   wz_default_name:"Debt {n}",
@@ -1952,7 +1952,7 @@ function tourBack(){const q=tourAfter;if(!q)return;setTimeout(()=>tourQuieta(()=
 const NAV={h:0,quiet:0,pop:false};
 function sheetOpen(){const x=$('sheet');return !!x&&x.classList.contains('open');}
 function askOpen(){const x=$('confirm');return !!x&&x.classList.contains('open');}
-function navLevels(){if(onb())return onbStep+(sheetOpen()?1+SH.length:0)+(askOpen()?1:0);let n=tab!=='today'?1:0;if(wiz)n+=1+wiz.step+(wiz.edit!=null?1:0);if(tourI>=0)n++;if(sheetOpen())n+=1+SH.length;if(askOpen())n++;return n;} /* v7.51 · R7-03 · en la bienvenida la hoja «Ya uso Homecoming en otro teléfono» (y una confirmación) también cuentan: atrás las cierra en vez de salir de la app (6e7 A) */
+function navLevels(){if(onb())return onbStep+(sheetOpen()?1+SH.length:0)+(askOpen()?1:0);let n=tab!=='today'?1:0;if(wiz)n+=wiz.ret===5?7:1+wiz.step+(wiz.edit!=null?1:0); /* spec 6l L · lo que se abre desde el paso 5 es un nivel más hondo que el paso 5: atrás vuelve al 5 */if(tourI>=0)n++;if(sheetOpen())n+=1+SH.length;if(askOpen())n++;return n;} /* v7.51 · R7-03 · en la bienvenida la hoja «Ya uso Homecoming en otro teléfono» (y una confirmación) también cuentan: atrás las cierra en vez de salir de la app (6e7 A) */
 /* v7.51 · R9-01 · la versión nueva del service worker se aplica recargando solo cuando no hay hoja, confirmación, recorrido, campo con el cursor ni Armá tu plan a medias; si hay, queda pendiente hasta que se cierre (navSync corre al cerrar) */
 let swPend=false;function swBusy(){const a=document.activeElement;return onb()||wiz||sheetOpen()||askOpen()||tourI>=0||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));}
 function swFresh(){if(!swPend||swBusy())return;swPend=false;setTimeout(swGo,700);} /* la recarga va después del clic: un pushState de navSync en el mismo tick la cancelaría */
@@ -1962,7 +1962,7 @@ function navSync(){swFresh();if(NAV.quiet||NAV.pop)return;try{const st=history.s
   if(want>NAV.h){while(NAV.h<want){history.pushState({hc:1,h:NAV.h+1},'');const now=history.state;if(!now||now.h!==NAV.h+1)break;NAV.h++;}}
   else if(want<NAV.h){NAV.quiet++;const d=want-NAV.h;NAV.h=want;history.go(d);}}catch(e){}}
 function navBackOne(){if(askOpen()){answer(false);return;}if(sheetOpen()){closeSheet();return;}if(tourI>=0){endTour();return;}
-  if(wiz){if(wiz.edit!=null){wiz.edit=null;render();return;}wizBack();return;}
+  if(wiz){if(wiz.ret===5){wizRet();return;}if(wiz.edit!=null){wiz.edit=null;render();return;}wizBack();return;}
   if(onb()){if(onbStep>0){onbDir='back';onbStep--;render();}return;}
   if(tab!=='today'){tab='today';render();}}
 addEventListener('popstate',e=>{const st=e.state,to=st&&st.hc?st.h:0;
@@ -2088,11 +2088,17 @@ function wizFill(d){if(!d)return;const ty=debtType(d),tb=document.querySelector(
 function wizErr(m){const e=$('wErr');if(e){e.textContent=m;e.scrollIntoView({block:'center'});}}
 function wizNext(){wizDir='fwd';const st=wiz.step;
   if(st===0){wiz.step=1;}
-  else if(st===1){const r=wizRead();if(r.err)return wizErr(r.err);if(!r.empty)wiz.debts.push(r.d);if(!wiz.debts.length)return wizErr(t('wz_err_none'));wiz.budget=wizMins()+(wiz.more||0);wiz.step=2;}
-  else if(st===2){const v=Math.max(0,num('wBudget'));wiz.more=v;wiz.budget=wizMins()+v;wiz.step=3;}
+  else if(st===1){const r=wizRead();if(r.err)return wizErr(r.err);if(!r.empty)wiz.debts.push(r.d);if(!wiz.debts.length)return wizErr(t('wz_err_none'));wiz.budget=wizMins()+(wiz.more||0);if(wiz.ret===5)return wizRet();wiz.step=2;}
+  else if(st===2){const v=Math.max(0,num('wBudget'));wiz.more=v;wiz.budget=wizMins()+v;if(wiz.ret===5)return wizRet();wiz.step=3;}
   else if(st===3){wiz.fund=num('wFund');wiz.step=wizChoice()?4:5;if(!wizChoice())wiz.method=S.method||'snowball';}
   render();}
-function wizBack(){if(!wiz)return;if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!==''){wiz.more=Math.max(0,num('wBudget'));wiz.budget=wizMins()+wiz.more;}if(wiz.step===3&&$('wFund')&&String($('wFund').value).trim()!=='')wiz.fund=num('wFund');wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&!wizChoice()){wiz.step=3;}else wiz.step--;render();}
+/* spec 6l L · «Cambiar» desde el paso 5 (Wilmer, 2 oct: «en vez que solo me lleve al step final que es donde estaba»): lo que se abre desde ahí vuelve al paso 5,
+   con «Volver a tu plan», «Guardar cambios», «Cancelar», «‹ Atrás» o el atrás del teléfono. Si cambiar una deuda hace aparecer la elección de camino, pasa por el paso 4; sin deudas, el error de siempre */
+function wizRet(){if(!wiz)return;if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!=='')wiz.more=Math.max(0,num('wBudget'));
+  if(!wiz.debts.length){wiz.edit=null;render();wizErr(t('wz_err_none'));return;}
+  wiz.budget=wizMins()+(wiz.more||0);const ch=wizChoice(),was=!!wiz.ch0;wiz.ret=null;wiz.ch0=null;wiz.edit=null;wizDir='fwd';
+  if(ch&&!was)wiz.step=4;else{if(!ch)wiz.method=S.method||'snowball';wiz.step=5;}render();}
+function wizBack(){if(!wiz)return;if(wiz.ret===5){wizRet();return;}if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!==''){wiz.more=Math.max(0,num('wBudget'));wiz.budget=wizMins()+wiz.more;}if(wiz.step===3&&$('wFund')&&String($('wFund').value).trim()!=='')wiz.fund=num('wFund');wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&!wizChoice()){wiz.step=3;}else wiz.step--;render();}
 function wizFinish(){const B=wiz.base,mine=wiz.debts.map(d=>({...d,onb:false})); /* v7.43 · se junta con lo que llegó de otro teléfono mientras estaba abierto (pagos, deudas nuevas); pago, ahorro y camino solo si los cambiaste aquí (syn-05) */
   const out=B?mergeList(B.debts,mine,S.debts):mine,keep=new Set(out.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
   S.debts=out;if(!B||wiz.budget!==B.budget)S.budget=wiz.budget;if(!B||wiz.fund!==B.fund)S.fund.monthly=wiz.fund;if(!B||wiz.method!==B.method)S.method=wiz.method;if(B&&S.budget<mins())S.budget=mins();S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
@@ -2161,7 +2167,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
     <div id="wInsWrap" style="display:none"><label for="wIns">${t('f_insm')}</label><input id="wIns" inputmode="decimal" autocomplete="off"><p class="hint">${t('wz_ins_h')}</p></div>
     <p class="onb-err" id="wErr" role="alert"></p>${wiz.edit!=null?`<button class="btn wide" data-action="wiz-add">${t('wz_save_edit')}</button><button class="btn soft wide onb-2nd" data-action="wiz-cancel-edit">${t('cancel')}</button>`:`<button class="btn wide" data-action="wiz-add">${t('wz_add_more')}</button><button class="btn soft wide onb-2nd" data-action="wiz-next">${t('wz_done_debts')}</button>`}</section>`;}
   else if(st===2){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz2_eb')}</div><p class="lead">${t(wizLive()>1?'wz2_fact':payKey('wz2_fact_one',wiz.debts.find(d=>d.balance>.005)||wiz.debts[0]),{mins:money(wizMins())})}</p><h1 class="onb-q">${t('wz2_h',{mins:money(wizMins())})}</h1><p class="hint">${t(wizLive()>1?'wz2_b':'wz2_b_one')}</p>
-    <label for="wBudget">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="wBudget" inputmode="numeric" autocomplete="off" value="${plainIn(wiz.more)}"><button class="btn soft small" style="margin-top:10px" data-action="wiz-more-zero">${t('wz2_none')}</button><div class="result" id="wBudgetR"></div><p class="onb-err" id="wErr" role="alert"></p><button class="btn wide" data-action="wiz-next">${t('ob_next')}</button></section>`;}
+    <label for="wBudget">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="wBudget" inputmode="numeric" autocomplete="off" value="${plainIn(wiz.more)}"><button class="btn soft small" style="margin-top:10px" data-action="wiz-more-zero">${t('wz2_none')}</button><div class="result" id="wBudgetR"></div><p class="onb-err" id="wErr" role="alert"></p><button class="btn wide" data-action="wiz-next">${t(wiz.ret===5?'wz_back_plan':'ob_next')}</button></section>`;}
   else if(st===3){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz3_eb')}</div><h1 class="onb-q">${t('wz3_h')}</h1><p class="lead">${t('wz3_b')}</p>
     <label for="wFund">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="wFund" inputmode="numeric" autocomplete="off" value="${esc(plainIn(wiz.fund||''))}"><div class="result" id="wFundR"></div><button class="btn wide" data-action="wiz-next">${t('ob_next')}</button></section>`;}
   else if(st>=4&&!wiz.debts.some(d=>d.balance>.005))x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t(st===4?'wz4_eb':'wz5_eb')}</div><h1 class="onb-q">${t(st===4?'wz4_h':'wz5_h')}</h1><div class="result">${t('wz_nothing')}</div></section>`; /* v7.25 · todo en cero: no hay plan que armar */
@@ -2202,7 +2208,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
     /* v7.25 · el resultado sale del mismo cálculo que Hoy y Tu plan (con los pagos de este mes); el encabezado es la suma de las filas; «su pago» es el monto del plan */
     const mp=R.ok?monthPayments(wiz.debts,wiz.budget,wiz.method):[],mpSum=mp.reduce((a,x)=>a+x.amount,0),fPay=f?(f===tg?planPay(wiz.debts,wiz.budget,f,R):sp.amount[wiz.debts.indexOf(f)]):0;
     if(!R.ok||!f)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1><div class="result"><span class=warn>${t('wz_plan_bad')}</span></div></section>`;
-    else{const rows=mp.map(x=>`<div class="wz-row"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t(payKey('pay_more',x.d),{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t(payKey('pay_w',x.d))}</small></span><strong>${money(x.amount)}</strong></div>`).join('');
+    else{const rows=mp.map(x=>`<button class="wz-row wz-tap" data-action="wiz-edit5" data-id="${esc(x.d.id)}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t(payKey('pay_more',x.d),{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t(payKey('pay_w',x.d))}</small></span><strong>${money(x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join(''); /* spec 6l L · cada deuda del paso 5 se toca para cambiarla y vuelve al paso 5 */
       x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>
       <div class="brk receipt" id="wSum">${brkRow(t(wizLive()>1?'wz5_row_mins':payKey('row_mins',wiz.debts.find(d=>d.balance>.005)||wiz.debts[0])),money(wizMins()))}<div class="brk-row rc-row"><span>${t('row_more')}</span><button class="rc-edit" data-action="wiz-to-pay">${t('r_change')}</button><strong>${money(Math.max(0,wiz.budget-wizMins()))}</strong></div>${brkRow(t('wz5_row_total'),money(wiz.budget),'tot')}</div>
       <p class="body">${Math.round(mpSum)===Math.round(wiz.budget)||!S.payments.some(p=>!p.extra&&p.date.startsWith(localISO().slice(0,7)))?t('wz5_month',{budget:money(mpSum)}):t('wz5_month_diff',{amount:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
@@ -2584,9 +2590,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-choose':wizDir='fwd';wiz.method=b.dataset.m;wiz.step=5;render();break;
     case 'wiz-finish':wizFinish();break;
     case 'wiz-rm':{const i=+b.dataset.i;wizDir='none';wiz.debts.splice(i,1);if(wiz.edit===i)wiz.edit=null;else if(wiz.edit>i)wiz.edit--;}render();break;
-    case 'wiz-add':{const r=wizRead();if(r.err){wizErr(r.err);break;}if(r.empty){wizErr(t('wz_err_bal'));break;}wizDir='fwd';if(wiz.edit!=null){const o=wiz.debts[wiz.edit];if(!$('wName').value.trim())r.d.name=o.name;wiz.debts[wiz.edit]={...o,...r.d,id:o.id};wiz.edit=null;}else wiz.debts.push(r.d);render();break;}
+    case 'wiz-add':{const r=wizRead();if(r.err){wizErr(r.err);break;}if(r.empty){wizErr(t('wz_err_bal'));break;}wizDir='fwd';if(wiz.edit!=null){const o=wiz.debts[wiz.edit];if(!$('wName').value.trim())r.d.name=o.name;wiz.debts[wiz.edit]={...o,...r.d,id:o.id};wiz.edit=null;if(wiz.ret===5){wizRet();break;}}else wiz.debts.push(r.d);render();break;}
     case 'wiz-edit':{const i=+b.dataset.i;wiz.edit=i;wizDir='none';render();wizFill(wiz.debts[i]);break;}
-    case 'wiz-cancel-edit':wiz.edit=null;wizDir='none';render();break;
+    case 'wiz-edit5':{const i=wiz?wiz.debts.findIndex(d=>d.id===b.dataset.id):-1;if(i<0)break;wiz.ret=5;wiz.ch0=wizChoice();wiz.step=1;wiz.edit=i;wizDir='back';render();wizFill(wiz.debts[i]);break;}
+    case 'wiz-cancel-edit':if(wiz.ret===5){wizRet();break;}wiz.edit=null;wizDir='none';render();break;
     case 'wiz-type':{document.querySelectorAll('#wType button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});wizTypeUI(b.dataset.v);break;}
     case 'jar-demo':jarDemo(b.dataset.name);break;
     case 'undo-pay':{const last=S.payments[S.payments.length-1];if(!last)break;ask(t('undo_confirm',{amount:money(last.total)}),t('undo')).then(y=>{if(!y)return;const was=new Set(ACH.filter(a=>a.done()).map(a=>a.id));const d=S.debts.find(x=>x.id===last.debt),k=principalOf(last);if(d&&isFinite(cents(d.balance+k)))d.balance=cents(d.balance+k); /* v7.25 · en céntimos: el saldo vuelve exacto */S.payments=S.payments.filter(p=>p.id!==last.id);S.earned=(S.earned||[]).filter(id=>{const a=ACH.find(x=>x.id===id);if(!a)return false;const dio=last.gave?last.gave.includes(id):was.has(id);return !dio||a.done();}); /* v7.25 · solo se van los stickers que ese pago dio (pagos viejos sin «gave»: los que dejaron de cumplirse) */save();render(true);toast(t('undo_done'));});break;}
@@ -2604,7 +2611,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'name-later':S.nameAsked=true;save();transition(()=>render(true));break;
     case 'total':shTotal();break;
     case 'wiz-more-zero':{const i=$('wBudget');if(i){i.value='0';wizBudgetPreview();}break;}
-    case 'wiz-to-pay':if(wiz){wizDir='back';wiz.step=2;wiz.edit=null;render();}break;
+    case 'wiz-to-pay':if(wiz){wizDir='back';if(wiz.step===5){wiz.ret=5;wiz.ch0=wizChoice();}wiz.step=2;wiz.edit=null;render();}break;
     case 'wiz-fund-max':{const i=$('wFund');if(i){i.value=b.dataset.v;wizFundPreview();}break;}
     case 'wiz-pick':{const m=b.dataset.m;if(!wiz)break;wiz.pick=m;wiz.picked=true;wizDir='fade';render();break;} /* 6l · la fila-puerta cambia la deuda de arriba; se confirma con el botón */
     case 'method-info':shWhy();break;
