@@ -225,12 +225,14 @@ async def main():
       for tb in ('today','debts','savings','progress'):
         await pg.evaluate(f"startTour('{tb}')"); await pg.wait_for_timeout(450)
         for k in range(await pg.evaluate("tourL.length")):
-          r=await pg.evaluate("(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();return {ov:!h.hidden&&!(c.bottom<=hr.top+.5||c.top>=hr.bottom-.5),alto:(t=>t.dataset.side==='tall'&&t.classList.contains('fx')&&hr.top>=0&&c.top-hr.top>=120&&c.bottom<=tb.top+1)(document.getElementById('tour')),hid:h.hidden,hh:hr.height,tabs:c.bottom>tb.top+1}})()")
+          r=await pg.evaluate("(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();return {ov:!h.hidden&&!(c.bottom<=hr.top+.5||c.top>=hr.bottom-.5),alto:(t=>t.dataset.side==='tall'&&t.classList.contains('fx')&&hr.top>=0&&c.top-hr.top>=120&&c.bottom<=tb.top+1&&c.height<=230&&hr.height+10+c.height>tb.top-10-8+.5)(document.getElementById('tour')),hid:h.hidden,hh:hr.height,tabs:c.bottom>tb.top+1}})()")
           # spec 6l G · lo iluminado muy alto: la tarjeta fija abajo sobre el marco que sigue debajo; tiene que verse el borde de arriba y 120 px
-          if (r['ov'] and not r['alto']) or r['hid'] or r['hh']<20 or r['tabs']: bad.append((W_,tb,k))
+          # y solo si es muy alto de verdad (el marco y la tarjeta no caben juntos entre el tope y las pestañas) y con la tarjeta compacta (≤ 230 px; ronda 1 del adversario)
+          if (r["ov"] and not r["alto"]) or r["hid"] or r["hh"]<20 or r["tabs"]: bad.append((W_,tb,k,r))
           await pg.click('#tourNext'); await pg.wait_for_timeout(400)
       await ctx.close()
     R['tour_never_covers']=not bad
+    if bad: R['tour_never_covers_detalle']=bad
 
     # 7) puerta blanca de noche en «¿Y si…?» (el arte viejo da menos de 10 %)
     import base64,io

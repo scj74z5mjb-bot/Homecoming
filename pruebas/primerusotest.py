@@ -106,7 +106,7 @@ async def main():
             m=await pg.evaluate("""(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),s=document.getElementById('tourSkip').getBoundingClientRect(),nx=document.getElementById('tourNext').getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();
               let libres=0;for(let y=2;y<innerHeight;y+=23)for(let x=3;x<innerWidth;x+=29){if(x>=c.left&&x<=c.right&&y>=c.top&&y<=c.bottom)continue;if(!h.hidden&&x>=hr.left&&x<=hr.right&&y>=hr.top&&y<=hr.bottom)continue;const e=document.elementFromPoint(x,y);if(!e||!/^tourB/.test(e.id))libres++;}
               const gap=c.top>=hr.bottom?c.top-hr.bottom:hr.top-c.bottom;
-              return {i:tourI,alto:(t=>t.dataset.side==='tall'&&t.classList.contains('fx')&&hr.top>=0&&c.top-hr.top>=120&&c.bottom<=tb.top+1)(document.getElementById('tour')),abierta:!h.hidden&&hr.height>=20,pegada:gap>=0&&gap<=24,no_tapa:c.bottom<=hr.top+.5||c.top>=hr.bottom-.5,sobre_pestanas:c.bottom<=tb.top+1,en_pantalla:c.top>=0,lado_a_lado:Math.abs(s.top-nx.top)<2,libres}})()""")
+              return {i:tourI,alto:(t=>t.dataset.side==='tall'&&t.classList.contains('fx')&&hr.top>=0&&c.top-hr.top>=120&&c.bottom<=tb.top+1&&c.height<=230&&hr.height+10+c.height>tb.top-10-8+.5)(document.getElementById('tour')),abierta:!h.hidden&&hr.height>=20,pegada:gap>=0&&gap<=24,no_tapa:c.bottom<=hr.top+.5||c.top>=hr.bottom-.5,sobre_pestanas:c.bottom<=tb.top+1,en_pantalla:c.top>=0,lado_a_lado:Math.abs(s.top-nx.top)<2,libres}})()""")
             pasos.append(m)
             if k==1:
               # tocar una pestaña que no está iluminada: no pasa nada (la tarjeta se mueve)
@@ -115,7 +115,9 @@ async def main():
               R[f'recorrido_pestana_bloqueada_{W}_{tema}']=m2==['today',1,False,True]
             if k<n-1: await pg.click('#tourNext'); await pg.wait_for_timeout(500)
           # spec 6l G · lo iluminado muy alto («alto»): la tarjeta va fija abajo y el marco sigue debajo de ella; ahí, en vez de «pegada» y «no_tapa», el borde de arriba
-          # del marco a la vista y al menos 120 px de lo iluminado sobre la tarjeta
+          # del marco a la vista y al menos 120 px de lo iluminado sobre la tarjeta; y solo si es muy alto de verdad: el marco, el espacio y la tarjeta (la compacta, si es
+          # la que está) no caben entre el tope y las pestañas, y con la tarjeta compacta (230 px como mucho; la de siempre mide 241–320). Ronda 1 del adversario:
+          # a 320 × 568 tapaba «Ver de dónde sale» y esto lo dejaba pasar
           ok=n==4 and all(x['abierta'] and ((x['pegada'] and x['no_tapa']) or x['alto']) and x['sobre_pestanas'] and x['en_pantalla'] and x['lado_a_lado'] and x['libres']==0 for x in pasos)
           R[f'recorrido_{W}_{tema}']=ok
           if not ok: R[f'recorrido_{W}_{tema}_detalle']=pasos

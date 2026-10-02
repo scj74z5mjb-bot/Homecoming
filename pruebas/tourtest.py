@@ -17,9 +17,11 @@ CHROME=_os.environ.get('CHROME') or None
 #           el monto ni la cuenta de arriba; «Lo que te queda» (Tu plata) también entera
 #   formas: el monto de «Tu plan» con cada forma A–E (localStorage 'homecoming.proto.resalte'; sin valor u otra letra, A): se ve, va dentro
 #           del marco y no tapa nada; D con su texto en español y en inglés; con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
+#   chica:  a 320 × 568 y acostado (932 × 430), cada paso y consejo: la tarjeta no tapa lo iluminado salvo que sea muy alto de verdad (no caben
+#           juntos ni con la tarjeta compacta); «Ver de dónde sale» entero a la vista a 320 (ronda 1 del adversario)
 #   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
 #           la página no vuelve para atrás (ronda 1 del adversario)
-# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|tarrito corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
+# SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
 # (toques reales: inicio, 24 movimientos cada 16 ms y fin, que Chromium sigue con inercia).
@@ -52,6 +54,11 @@ def desfase(f):
   if 0<=e[3]<=vh: d=max(d,abs(m[3]-e[3]))
   return round(d,2)
 
+def muy_alto(f):
+  # lo iluminado con su marco, el espacio y la tarjeta (la compacta, si es la que está) no caben entre el tope (8 px) y 10 px sobre las pestañas
+  c,r=f['c'],f['r']
+  return (r[3]-r[1])+2*P+10+(c[3]-c[1]) > (f['tabs']-10)-8+0.5
+
 def tapa(f):
   # la tarjeta encima de lo iluminado (su caja: lo iluminado + 9 px). Si lo iluminado es muy alto (la tarjeta va fija abajo y el marco sigue
   # debajo de ella, spec 6l G), la tarjeta no puede tapar el monto ni la parte de arriba: tiene que quedar a la vista al menos 120 px
@@ -59,6 +66,10 @@ def tapa(f):
   if c is None: return True
   if f['side']=='tall':
     big=f['big']
+    # ronda 1 del adversario: «muy alto» tiene que ser de verdad. Si lo iluminado (más el marco) y la tarjeta caben juntos entre el tope y las
+    # pestañas, la tarjeta no puede taparlo (antes bastaban 120 px a la vista y a 320 × 568 tapaba «Ver de dónde sale»)
+    # y cuando tapa, con la tarjeta compacta: 230 px como mucho (la de siempre mide 241–320; la compacta, 152–223 en español y en inglés)
+    if not muy_alto(f) or (c[3]-c[1])>230: return True
     return r[1]<-1 or c[1]-max(r[1],0)<120 or (big is not None and big[3]>c[1]-2)
   oy=min(c[3],r[3]+P)-max(c[1],r[1]-P); ox=min(c[2],r[2]+P)-max(c[0],r[0]-P)
   return oy>0.5 and ox>0.5
@@ -305,7 +316,7 @@ async def main():
           await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1200)
           q=await pg.evaluate(TARJ)
           vis_cuenta=q['cuenta'] is not None and q['cuenta'][3]<=q['tarjeta'][1]-2
-          ok=(q['sel']=='#planCard' and dentro(q['lo'],q['marco']) and q['lado']=='tall' and q['fija'] and q['marco'][1]>=0 and q['tarjeta'][3]<=q['tabs']+1
+          ok=(q['sel']=='#planCard' and dentro(q['lo'],q['marco']) and q['lado']=='tall' and q['fija'] and q['marco'][1]>=0 and q['tarjeta'][3]<=q['tabs']+1 and q['tarjeta'][3]-q['tarjeta'][1]<=230
               and q['big'][3]<=q['tarjeta'][1]-2 and q['alMes'][3]<=q['tarjeta'][1]-2 and (vis_cuenta or W<430) and q['tapaTabs'].startswith('tourB'))
           res[f'{W}_{tema}_tu_plan']={'ok':ok,'se_ve_la_cuenta':vis_cuenta,'alto_tarjeta_plan':round(q['lo'][3]-q['lo'][1]),'se_ve_px':round(q['tarjeta'][1]-max(q['lo'][1],0)),'pestanas_tapadas':q['tapaTabs']}
           if not ok: malos.append(('tuplan',W,tema,q))
@@ -314,7 +325,7 @@ async def main():
           q=await pg.evaluate(TARJ)
           c,lo=q['tarjeta'],q['lo']
           # a 320 × 568 la tarjeta entera y la del recorrido no caben juntas: va como lo muy alto (fija abajo), con el monto a la vista
-          alto=q['lado']=='tall' and q['fija'] and q['marco'][1]>=0 and q['big'] is not None and q['big'][3]<=c[1]-2 and c[3]<=q['tabs']+1
+          alto=q['lado']=='tall' and q['fija'] and q['marco'][1]>=0 and q['big'] is not None and q['big'][3]<=c[1]-2 and c[3]<=q['tabs']+1 and (lo[3]-lo[1])+2*P+10+(c[3]-c[1])>(q['tabs']-10)-8 and c[3]-c[1]<=230
           ok=q['sel']=='#moneyCard' and dentro(lo,q['marco']) and (q['semana'] is None or dentro(q['semana'],q['marco'])) and ((q['lado'] in ('below','above') and (c[1]>=lo[3]+9 or c[3]<=lo[1]-9)) or (W<390 and alto))
           res[f'{W}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado']}
           if not ok: malos.append(('lo_que_te_queda',W,tema,q))
@@ -384,7 +395,37 @@ async def main():
         await ctx.close()
       R['formas']=res
 
-    # 8) el tarrito (ronda 1 del adversario): Progreso, al fondo de la página, «¿Cómo funciona esta pantalla?». El tarrito llega con jarPop (lo agranda 3 %)
+    # 8) acostado (932 × 430) y 320 × 568: cada paso y consejo, quieto; la tarjeta no tapa lo iluminado salvo que sea muy alto de verdad
+    #    (ronda 1 del adversario: a 320 × 568 tapaba las horas, «Hasta que te paguen» con su «Ver de dónde sale» y «Lo que te queda»; acostado, las horas)
+    if not SOLO or SOLO=='chica':
+      res={}
+      for W,H in ((320,568),(932,430)):
+        for tema in TEMAS:
+          ctx,pg,errs,cdp=await nueva(W,H,tema)
+          for tb,n in PASOS:
+            for k in range(n):
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              await pg.evaluate(REC); await pg.wait_for_timeout(250)
+              rec=[f for f in await pg.evaluate("(window.__on=false,__rec)") if 'err' not in f]
+              f=rec[-1]; clave=f'{W}x{H}_{tema}_{tb}{k}'
+              cmp=await pg.evaluate("document.getElementById('tour').classList.contains('cmp')")
+              en_pantalla=all(b[1]>=0 and b[3]<=f['vh'] and b[0]>=0 and b[2]<=f['vw'] for b in (f['sk'],f['nx']))
+              res[clave]={'lado':f['side'],'compacta':cmp,'tapa':tapa(f),'muy_alto':muy_alto(f),'desfase':max(desfase(x) for x in rec),'botones':en_pantalla}
+              if tapa(f) or max(desfase(x) for x in rec)>1 or not en_pantalla: malos.append(('chica',clave,res[clave]))
+              if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'chica-{clave}.png'))
+              await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
+          if errs: malos.append(('chica_errores',W,tema,errs))
+          await ctx.close()
+      # el paso 3 de Hoy a 320 × 568: «Ver de dónde sale», que el texto pide tocar, entero a la vista y sin la tarjeta encima
+      ctx,pg,errs,cdp=await nueva(320,568,'dark')
+      await pg.evaluate("startTour('today',2)"); await pg.wait_for_timeout(900)
+      q=await pg.evaluate("(()=>{const el=tourEl(),l=[...el.querySelectorAll('*')].find(x=>/Ver de dónde sale/.test(x.textContent)&&!x.children.length),r=l&&l.getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {id:el.id,link:r&&[r.top,r.bottom],tarjeta:[c.top,c.bottom],arriba:h&&(h===l||l.contains(h)||h.contains(l)||!!h.closest('#'+el.id))}})()")
+      res['ver_de_donde_sale_320']=q
+      if not (q['link'] and q['link'][0]>=0 and q['link'][1]<=q['tarjeta'][0] and q['arriba']): malos.append(('ver_de_donde_sale',q))
+      await ctx.close()
+      R['chica']=res
+
+    # 9) el tarrito (ronda 1 del adversario): Progreso, al fondo de la página, «¿Cómo funciona esta pantalla?». El tarrito llega con jarPop (lo agranda 3 %)
     #    mientras el marco se coloca: en cada cuadro el marco a ≤ 1 px, al final a 9 px por cada lado, y la página nunca vuelve para atrás (antes: 3–7 px corrido y un salto de 7–8 px)
     if not SOLO or SOLO=='tarrito':
       res={}
