@@ -2031,7 +2031,7 @@ function isOnbDebt(d){return d.onb!=null?!!d.onb:(S.planDone!==true&&(d.name===I
 /* spec 6l K · la deuda de la bienvenida («Todas mis deudas») es un total a ojo: cuando ya hay deudas propias, se quita para no sumar dos veces
    (Wilmer, 2 oct: «puse 100 mil y tengo 50 y 50… me dice que son 200 mil»). Corre al guardar una deuda nueva en Deudas, al terminar Armá tu plan,
    al abrir la app y al restaurar un archivo. Los pagos que se le anotaron quedan en el historial con su nombre, como al terminar Armá tu plan */
-function dropOnb(){if(!S||!Array.isArray(S.debts)||!S.debts.some(d=>!isOnbDebt(d)))return false;const gone=S.debts.filter(isOnbDebt);if(!gone.length)return false;
+function dropOnb(){if(!S||!Array.isArray(S.debts))return false;if(!S.debts.some(d=>!isOnbDebt(d)&&d.balance>.005))return false; /* revisión K1 y K4 · solo con una deuda propia que tenga saldo: «Guardar» con la hoja vacía (₡0) o una tarjeta ya pagada no la quitaban bien, dejaban el total en ₡0 y regalaban logros */const gone=S.debts.filter(isOnbDebt);if(!gone.length)return false;
   gone.forEach(d=>(S.payments||[]).forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));S.debts=S.debts.filter(d=>!isOnbDebt(d));return true;}
 function aprAssumed(d){return !!d.aprUnknown||(d.aprAssumed!=null?!!d.aprAssumed:(isOnbDebt(d)&&d.apr===20));}
 function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
