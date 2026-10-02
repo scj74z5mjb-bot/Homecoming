@@ -90,7 +90,9 @@ async def main():
         ctx,pg,errs=await nueva(W=W); await bienvenida(pg)
         await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300)
         await pg.fill('#sEss',N21); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
-        await pg.evaluate("closeSheet(true);tab='savings';render()"); await pg.wait_for_timeout(300)
+        # el consejo de Tu plata (6l G) se abre a los 700 ms y con un paso abierto los paños no dejan tocar afuera:
+        # con la máquina cargada el toque de abajo llegaba después y se lo comía el recorrido. Se da por visto.
+        await pg.evaluate("closeSheet(true);S.tips=S.tips||{};S.tips[tipKey('savings')]=true;tab='savings';render()"); await pg.wait_for_timeout(300)
         await pg.click('[data-action=fund][data-k=add]'); await pg.wait_for_timeout(350)
         await pg.fill('#fAmt','50000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(600)
         e1=await pg.evaluate("(S.earned||[]).slice()")
