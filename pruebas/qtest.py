@@ -510,7 +510,7 @@ async def q17(nueva):
 
 async def q18(nueva):
     """(12.1, paso 2, varias deudas) al escribir muy poco sale la misma frase con el botón (los dos caminos tienen que terminar, como el paso 4);
-       «No puedo más» (0) tampoco deja pasar."""
+       0 escrito a mano tampoco deja pasar (y como 0 no alcanza, «Nada por ahora» no se ofrece: revisión de v7.55, indep 3)."""
     ctx, pg, errs = await nueva(); R = {}
     await wiz_paso2(pg, [('Tarjeta A', '800000', '36', '15000'), ('Tarjeta B', '300000', '30', '5000')])
     await pg.fill('#wBudget', '1000'); await esperar(pg, 300)
@@ -518,7 +518,8 @@ async def q18(nueva):
     n = R['f']['v'] if R['f'] else 0
     R['ok_frase_al_escribir'] = bool(R['f']) and R['f']['frase'] == f'Con ₡{n:,} al mes ya empieza a bajar.'
     R['ok_N_los_dos_caminos'] = n > 0 and await alcanza(pg, n) and not await alcanza(pg, n - 1000)
-    await pg.click('.wiz [data-action=wiz-more-zero]'); await esperar(pg, 200)
+    R['ok_sin_nada_por_ahora'] = await pg.locator('.wiz [data-action=wiz-more-zero]').count() == 0
+    await pg.fill('#wBudget', '0'); await esperar(pg, 200)
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
     R['ok_cero_no_pasa'] = await paso(pg) == 2 and (await frase_need(pg) or {}).get('v') == n
     await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 300)
