@@ -62,10 +62,10 @@ async def main():
     R['h1_hola_sin_nombre']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hola'
     await pg.evaluate("S.lang='en';S.name='Wilmer';render()"); await pg.wait_for_timeout(200)
     R['h1_english']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hi, Wilmer'
-    # logo en Armá tu plan: no saca de ahí
+    # logo en Armá tu plan: spec 6l N (Wilmer, 3 oct) · vuelve a Hoy y lo que llevabas queda para seguir al reabrir
     await pg.evaluate("S.lang='es';wizOpen()"); await pg.wait_for_timeout(300)
     await pg.click('header [data-action=home]'); await pg.wait_for_timeout(300)
-    R['logo_wizard_stays']=await pg.evaluate("!!wiz")
+    R['logo_wizard_to_today']=await pg.evaluate("!wiz&&tab==='today'&&!!localStorage.getItem(KEY+'.wizPausa')")
     R['errors_1']=errs; await ctx.close()
     # carrete alineado con la «h», claro y oscuro
     for t in ('light','dark'):
