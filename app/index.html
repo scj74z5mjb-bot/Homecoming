@@ -2045,7 +2045,7 @@ function isOnbDebt(d){return d.onb!=null?!!d.onb:(S.planDone!==true&&onbNames().
    Siguen las reglas de las revisiones: una deuda en ₡0 no cuenta (K1, K4), con otro nombre ya es propia (K2), y sus pagos quedan en el historial con su nombre */
 function dropOnb(){if(!S||!Array.isArray(S.debts))return false;const N=onbNames(),num0=x=>typeof x==='number'&&isFinite(x);
   S.debts.forEach(d=>{if(d.onb===true&&!N.includes(cleanName(d.name).toLowerCase()))d.onb=false;});
-  const own=S.debts.filter(d=>!isOnbDebt(d));own.forEach(d=>{if(!(num0(d.b0)&&d.b0>0)&&d.balance>.005)d.b0=d.balance;}); /* revisión tanda N · una deuda en ₡0 no cuenta como anotada hasta que tenga saldo (Deshacer con datos viejos dejaba el total doble) */
+  if(!S.debts.some(isOnbDebt))return false; /* revisión final H2 · sin la de la bienvenida no se toca nada (b0 de más rompía «el mismo plan» en el respaldo) */const own=S.debts.filter(d=>!isOnbDebt(d));own.forEach(d=>{if(!(num0(d.b0)&&d.b0>0)&&d.balance>.005)d.b0=d.balance;}); /* revisión tanda N · una deuda en ₡0 no cuenta como anotada hasta que tenga saldo (Deshacer con datos viejos dejaba el total doble) */
   const got=own.reduce((a,d)=>a+(num0(d.b0)?Math.max(0,d.b0):0),0),paidOf=id=>(S.payments||[]).filter(p=>p.debt===id).reduce((a,p)=>a+principalOf(p),0);let ch=false;
   const O=S.debts.filter(isOnbDebt);if(!O.length||!(got>.005)&&!O.some(o=>num0(o.o0)))return ch;
   O.forEach(o=>{const paid=paidOf(o.id);if(!(num0(o.o0)&&o.o0>0)){o.o0=cents(o.balance+paid);o.m0=o.min;}const left=o.o0-paid,rem=cents(left-got);
