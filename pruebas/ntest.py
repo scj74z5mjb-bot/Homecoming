@@ -12,7 +12,7 @@ _AQUI = os.path.dirname(os.path.abspath(__file__))
 exec(compile(open(os.path.join(_AQUI, 'iniciotest.py'), encoding='utf-8').read().split('\nCASOS = {')[0], os.path.join(_AQUI, 'iniciotest.py'), 'exec'))
 
 SOLO_N = os.environ.get('SOLO')
-LARGO = 'Lo que falta anotar'
+LARGO = 'Faltan de anotar'   # 6l P (22): antes «Lo que falta anotar»
 LARGO_EN = 'Still to write down'
 
 
@@ -143,7 +143,7 @@ async def n03(nueva):
     await agregar_deuda(pg, 'Card A', '50000', '10000', '30', '5', 'card')
     R['en_ui'] = await nombres_ui(pg)
     R['ok_en_nombre'] = R['en_ui'] == sorted([LARGO_EN, 'Card A'])
-    R['ok_en_sin_espanol'] = 'Lo que falta anotar' not in await pg.evaluate("document.body.innerText")
+    R['ok_en_sin_espanol'] = 'Faltan de anotar' not in await pg.evaluate("document.body.innerText")
     R['errores_en'] = errs; await ctx.close()
     # terminar Armá tu plan la quita
     ctx, pg, errs = await nueva()

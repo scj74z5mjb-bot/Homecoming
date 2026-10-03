@@ -744,7 +744,7 @@ es:{
   ob_reveal_worth:"Tu saldo es información. No dice nada de tu valor. Cada pago que anotés trae horas de vuelta a casa.",
   ob_reveal_hint:"Arrancamos con un solo total y una tasa de 20 % al año. En Deudas podés separar cada deuda con su tasa real, y en Ajustes, lo básico.",
   ob_enter:"Entrar",
-  ob_debt_name:"Todas mis deudas", ob_rest_name:"Lo que falta anotar", own_toast:"Listo: ahora «{name}» cuenta como una deuda tuya.",
+  ob_debt_name:"Todas mis deudas", ob_rest_name:"Faltan de anotar", own_toast:"Listo: ahora «{name}» cuenta como una deuda tuya.",
   eb_fund:"Ahorro de emergencia", eb_next:"Tu próximo pago", stk_empty:"Tu primer sticker llega con tu primer pago.",
   remove_short:"Quitar", erase:"Borrar", undo:"Deshacer", undo_pay:"Deshacer el último pago", undo_confirm:"¿Deshacer el último pago de {amount}? El saldo vuelve a como estaba.", undo_done:"Último pago deshecho.",
   set_currency:"Moneda", currency_hint:"Solo cambia el símbolo. No se convierte nada.", set_data:"Tus datos", data_hint:"Se guardan solo en este celular. Descargá un respaldo de vez en cuando.",
@@ -2033,7 +2033,8 @@ function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i
 /* ---------- v7.11 · próximos pasos dinámicos + Armá tu plan ---------- */
 const RATE_CAP={'₡':36.48,'$':30.11};
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
-const onbNames=()=>[I18N.es.ob_debt_name,I18N.en.ob_debt_name,I18N.es.ob_rest_name,I18N.en.ob_rest_name].map(x=>x.toLowerCase()); /* spec 6l N · «Lo que falta anotar» también es la de la bienvenida */
+const OB_REST_OLD='Lo que falta anotar'; /* spec 6l P (22) · el nombre de antes, que ya quedó guardado en teléfonos: se sigue reconociendo y pasa al nuevo */
+const onbNames=()=>[I18N.es.ob_debt_name,I18N.en.ob_debt_name,I18N.es.ob_rest_name,I18N.en.ob_rest_name,OB_REST_OLD].map(x=>x.toLowerCase()); /* spec 6l N · «Faltan de anotar» también es la de la bienvenida */
 function isOnbDebt(d){return d.onb!=null?!!d.onb:(S.planDone!==true&&onbNames().includes(cleanName(d.name).toLowerCase()));} /* v7.50 · la marca manda: una deuda que la persona llamó «Todas mis deudas» ya no se borra (g2-A2); las viejas sin marca, por el nombre */ /* v7.51 · V750-9 · con el plan ya terminado, una deuda sin marca no es la de la bienvenida (lleva onb:true desde el primer commit y Armá tu plan la quita): «Todas mis deudas» guardada por v7.49 ya no se borra */
 /* v7.52 · la tasa que la persona no dio (spec 6l A): «No la sé» (tope legal) o la deuda de la bienvenida (20 %); un plan viejo sin la marca cuenta por la deuda de la bienvenida con su 20 % */
 /* spec 6l K · la deuda de la bienvenida («Todas mis deudas») es un total a ojo: cuando ya hay deudas propias, se quita para no sumar dos veces
@@ -2052,7 +2053,7 @@ function dropOnb(){if(!S||!Array.isArray(S.debts))return false;const N=onbNames(
     if(!(rem>.005)||!(left>.005)){(S.payments||[]).forEach(p=>{if(p.debt===o.id&&!p.name)p.name=o.name;});S.debts=S.debts.filter(x=>x!==o);ch=true;return;}
     /* el pago al mes baja en la misma proporción, en colones enteros; si lo cambiaste en su hoja, se respeta (minFix) */
     const mn=o.minFix?Math.min(o.min,rem):Math.min(rem,(S.cur&&S.cur!=='₡'?cents:Math.round)(Math.max(0,o.m0||0)*rem/left)),nm0=cleanName(o.name).toLowerCase(),
-      nm=got>.005?(N.slice(2).includes(nm0)?o.name:t('ob_rest_name')):(N.slice(0,2).includes(nm0)?o.name:t('ob_debt_name')); /* el nombre no cambia de idioma entre teléfonos */
+      nm=got>.005?(nm0===N[4]?I18N.es.ob_rest_name:N.slice(2).includes(nm0)?o.name:t('ob_rest_name')):(N.slice(0,2).includes(nm0)?o.name:t('ob_debt_name')); /* el nombre no cambia de idioma entre teléfonos; «Lo que falta anotar» (antes de 6l P) pasa a «Faltan de anotar» */
     if(Math.abs(rem-o.balance)>.005||Math.abs(mn-o.min)>.005||o.name!==nm){o.balance=rem;o.min=mn;o.name=nm;ch=true;}});
   return ch;}
 function aprAssumed(d){return !!d.aprUnknown||(d.aprAssumed!=null?!!d.aprAssumed:(isOnbDebt(d)&&d.apr===20));}
