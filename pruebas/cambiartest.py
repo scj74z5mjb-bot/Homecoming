@@ -151,7 +151,7 @@ async def bienvenida(pg):
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     if await pg.locator('#onbName').count():   # 6l N: vuelve la pantalla del nombre; «Saltar» (la versión sin ella sigue pasando)
         await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
-    for v in ('3500000', '180000', '950000'):
+    for v in ('1000000', '180000', '950000'):   # 22 (6l O y P): con 3 500 000, lo anotado en estos casos (3 250 000) dejaba «Faltan de anotar» al terminar; estos casos son de L, no de K: lo de 22 está en qtest q04
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-finish]')
     await pg.wait_for_timeout(150)
