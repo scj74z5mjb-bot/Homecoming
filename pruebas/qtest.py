@@ -578,9 +578,11 @@ async def q20(nueva):
 
 async def q21(nueva):
     """(12.1, dólares, en inglés) una deuda de $10,000 al 30 % con mínimo $200 (los intereses, $250, le ganan): la frase en inglés y N redondeado a $10
-       (en dólares, redondear a mil daría $1,000 por $50 que faltan)."""
+       (en dólares, redondear a mil daría $1,000 por $50 que faltan).
+       Bienvenida de 10 000: la tarjeta la alcanza y «Faltan de anotar» no se queda (con 100 000 se quedaba con 90 000 y su pago; desde la revisión de v7.55
+       el paso 2 la cuenta y con ella 0 ya alcanza, así que el caso no probaba el redondeo)."""
     ctx, pg, errs = await nueva(); R = {}
-    await bienvenida(pg, '100000', '20000', '900000')
+    await bienvenida(pg, '10000', '2000', '900000')
     await pg.evaluate("S.cur='$';S.lang='en';save();render()"); await esperar(pg, 300)
     await ir(pg, 'debts'); await pg.click('#view [data-action=wiz-open]'); await esperar(pg, 500)
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
@@ -756,6 +758,269 @@ async def q26(nueva):
 
 
 CASOS_Q.update({'q22': q22, 'q23': q23, 'q24': q24, 'q25': q25, 'q26': q26})
+
+
+async def q27(nueva):
+    """(k22-02, guion de trabajo-vk22/v2.py k02) el plan de q23 (lo de más 40 000, «Faltan de anotar» se queda); después «Revisar mi plan paso a paso»
+       › «Listo» sin cambiar deudas › paso 2 sin tocar › paso 3 › paso 4 › paso 5 › «Empezar mi plan». El paso 2 trae los 40 000 y el plan no cambia."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('1000000', '50000', '500000'), [TARJ_BAC, PREST], '40000')
+    await wz_p3(pg); await wz_p4(pg); await fin(pg)
+    R['antes'] = await guardado(pg)
+    await wz_abrir(pg); await wz_listo(pg)
+    R['campo_paso2'] = await pg.input_value('#wBudget')
+    R['ok_paso2_trae_40000'] = R['campo_paso2'] == '40000'
+    await wz_p2(pg, None); await wz_p3(pg, None); await wz_p4(pg)
+    R['p5'] = await leer5(pg); await fin(pg)
+    R['despues'] = await guardado(pg)
+    R['ok_plan_igual'] = all(R['antes'][k] == R['despues'][k] for k in ('budget', 'fin', 'filas', 'deudas', 'method')) and R['despues']['mas_ui'] == 40000
+    R.update(cuadra(R['p5'], R['despues']))
+    R['errores'] = errs; await ctx.close(); return R
+
+
+CASOS_Q.update({'q27': q27})
+
+
+# ---------- revisión de v7.55: lo pagado nunca vuelve como deuda (k22-05, k22-06, k22-07, e23-01, e23-02, e23-03, e23-05, indep 1) ----------
+async def pagar(pg, did, monto):
+    """«Ya pagué» desde la lista del mes (trabajo-ve23/v.py): el botón de esa deuda, el monto, intereses 0, «Confirmar»."""
+    await ir(pg, 'today'); await pg.evaluate("closeSheet(true)")
+    await pg.evaluate("shMonth()"); await esperar(pg, 500)
+    btn = pg.locator(f'#payList [data-action=pay][data-id="{did}"]')
+    if await btn.count():
+        await btn.first.click()
+    else:
+        await pg.evaluate("d=>shPay(d,0)", did)
+    await esperar(pg, 500)
+    await pg.fill('#pTotal', str(monto))
+    for c in ('#pInt', '#pIns'):
+        if await pg.locator(c).count(): await pg.fill(c, '0')
+    await pg.click('[data-action=pay-confirm]'); await esperar(pg, 1500)
+    await cerrar_hoja(pg)
+
+
+async def quitar(pg, did):
+    await hoja_deuda(pg, did)
+    await pg.click('[data-action=debt-remove]'); await esperar(pg, 400); await pg.click('#confirmYes'); await esperar(pg, 700); await cerrar_hoja(pg)
+
+
+async def did_de(pg, nombre):
+    return await pg.evaluate("n=>(S.debts.find(d=>d.name===n)||{}).id", nombre)
+
+
+async def falta(pg):
+    return [x for x in await deudas_S(pg) if x[0] == FALTA]
+
+
+async def q28(nueva):
+    """(k22-05, por la hoja) plan de q23 («Faltan de anotar» 500 000); «Ya pagué» 100 000 a Tarjeta BAC (total 900 000); el estado de cuenta dice 205 000:
+       Cambiar › saldo 205 000. Lo pagado no vuelve: «Faltan de anotar» 495 000 (lo anotado de la tarjeta sube 5 000) con su pago en proporción
+       (50 000 × 495 000 ÷ 1 000 000 = 24 750); «Debés en total» 900 000, no 1 000 000."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('1000000', '50000', '500000'), [TARJ_BAC, PREST], '40000')
+    await wz_p3(pg); await wz_p4(pg); await fin(pg)
+    tid = await did_de(pg, 'Tarjeta BAC')
+    await pagar(pg, tid, 100000); R['total_tras_pago'] = await total_ui(pg)
+    R['aviso'] = await corregir_saldo(pg, tid, '205000')
+    R['S'] = await deudas_S(pg); R['total'] = await total_ui(pg)
+    R['ok_total_900000'] = R['total_tras_pago'] == 900000 and R['total'] == 900000
+    R['ok_faltan_495000_pago_24750'] = await falta(pg) == [[FALTA, 495000, 24750]] and R['aviso'] == ''
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q29(nueva):
+    """(k22-05, por Armá tu plan) lo mismo, pero el saldo se corrige en «Revisar mi plan paso a paso» › Tarjeta BAC › 205 000 › «Guardar cambios» › hasta el final:
+       «Debés en total» 900 000, no 1 000 000."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('1000000', '50000', '500000'), [TARJ_BAC, PREST], '40000')
+    await wz_p3(pg); await wz_p4(pg); await fin(pg)
+    tid = await did_de(pg, 'Tarjeta BAC')
+    await pagar(pg, tid, 100000)
+    await wz_abrir(pg)
+    i = await pg.evaluate("wiz.debts.findIndex(d=>d.name==='Tarjeta BAC')")
+    await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await esperar(pg, 400)
+    await pg.fill('#wBal', '205000'); await pg.click('.wiz [data-action=wiz-add]'); await esperar(pg, 450)
+    await wz_listo(pg); R['ok_termino'] = await terminar_wiz(pg)
+    R['S'] = await deudas_S(pg); R['total'] = await total_ui(pg)
+    R['ok_total_900000'] = R['total'] == 900000
+    R['ok_faltan_495000'] = [x[1] for x in await falta(pg)] == [495000]
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q30(nueva):
+    """(k22-06) bienvenida 500 000 / 25 000 / 500 000; Armá tu plan con Tarjeta BAC 300 000 y Préstamo 200 000, lo de más 40 000 («Faltan de anotar» se va);
+       «Ya pagué» 100 000 a Tarjeta BAC; corregir su saldo a 205 000: no vuelve «Faltan de anotar», sin aviso, total 405 000 (no 500 000)."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('500000', '25000', '500000'), [TARJ_BAC, PREST], '40000')
+    await wz_p3(pg); await wz_p4(pg); await fin(pg)
+    R['ok_se_fue'] = await falta(pg) == []
+    tid = await did_de(pg, 'Tarjeta BAC')
+    await pagar(pg, tid, 100000)
+    R['aviso'] = await corregir_saldo(pg, tid, '205000')
+    R['S'] = await deudas_S(pg); R['total'] = await total_ui(pg)
+    R['ok_no_vuelve_405000'] = R['aviso'] == '' and await falta(pg) == [] and R['total'] == 405000
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q31(nueva):
+    """(k22-07) plan de q23 («Faltan de anotar» 500 000 con pago 25 000); «Ya pagué» 200 000 al Préstamo (queda en 0) y Quitar: «Faltan de anotar» no crece
+       con lo pagado (sigue 500 000) y su pago en proporción no cambia (25 000); total 800 000, no 1 000 000."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('1000000', '50000', '500000'), [TARJ_BAC, PREST], '40000')
+    await wz_p3(pg); await wz_p4(pg); await fin(pg)
+    R['antes'] = await falta(pg)
+    pid = await did_de(pg, 'Préstamo')
+    await pagar(pg, pid, 200000); R['total_tras_pago'] = await total_ui(pg)
+    await quitar(pg, pid)
+    R['S'] = await deudas_S(pg); R['total'] = await total_ui(pg)
+    R['ok_total_800000'] = R['total_tras_pago'] == 800000 and R['total'] == 800000
+    R['ok_faltan_igual_500000_pago_25000'] = R['antes'] == [[FALTA, 500000, 25000]] and await falta(pg) == [[FALTA, 500000, 25000]]
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q32(nueva):
+    """(e23-01, guion de trabajo-ve23/v.py a y a2) bienvenida 100 000 / 20 000 / 900 000; Tarjeta 60 000 y Préstamo 50 000 desde Deudas («Faltan de anotar» se va);
+       «Ya pagué» 40 000 a la Tarjeta (queda en 20 000); Cambiar › 21 000: no vuelve nada y el total es 71 000. Con 19 000 (a2): tampoco, total 69 000."""
+    R = {}
+    for etq, saldo, total in (('a', '21000', 71000), ('a2', '19000', 69000)):
+        ctx, pg, errs = await nueva()
+        await bienvenida(pg, '100000', '20000', '900000')
+        await agregar_deuda(pg, 'Tarjeta', '60000', '10000', '30', '10', 'card')
+        await agregar_deuda(pg, 'Préstamo', '50000', '5000', '20', '10', 'loan')
+        tid = await did_de(pg, 'Tarjeta')
+        await pagar(pg, tid, 40000)
+        R[etq + '_aviso'] = await corregir_saldo(pg, tid, saldo)
+        R[etq + '_S'] = await deudas_S(pg); R[etq + '_total'] = await total_ui(pg)
+        R[f'ok_{etq}_no_vuelve_{total}'] = R[etq + '_aviso'] == '' and await falta(pg) == [] and R[etq + '_total'] == total
+        R['errores_' + etq] = errs; await ctx.close()
+    return R
+
+
+async def q33(nueva):
+    """(e23-02, guion de trabajo-ve23/v.py b y bctl) bienvenida 100 000; Tarjeta 300 000 desde Deudas (error de dedo; «Faltan de anotar» se va); Préstamo 50 000
+       anotado en Armá tu plan; «Ya pagué» 20 000 al Préstamo; Tarjeta › Cambiar › 30 000: vuelve con 100 000 − (30 000 + 50 000) = 20 000 (pago 4 000), total 80 000,
+       igual que si el Préstamo se anota desde Deudas (control)."""
+    R = {}
+    for via in ('wiz', 'deudas'):
+        ctx, pg, errs = await nueva()
+        await bienvenida(pg, '100000', '20000', '900000')
+        await agregar_deuda(pg, 'Tarjeta', '300000', '15000', '30', '10', 'card')
+        if via == 'wiz':
+            await wz_abrir(pg)
+            await wz_deuda(pg, 'Préstamo', 50000, 20, 5000, 10, 'loan')
+            await wz_listo(pg); R['ok_termino_wiz'] = await terminar_wiz(pg)
+        else:
+            await agregar_deuda(pg, 'Préstamo', '50000', '5000', '20', '10', 'loan')
+        await pagar(pg, await did_de(pg, 'Préstamo'), 20000)
+        R[via + '_aviso'] = await corregir_saldo(pg, await did_de(pg, 'Tarjeta'), '30000')
+        R[via + '_S'] = await deudas_S(pg); R[via + '_total'] = await total_ui(pg)
+        R[f'ok_{via}_vuelve_20000'] = await falta(pg) == [[FALTA, 20000, 4000]] and R[via + '_total'] == 80000 and R[via + '_aviso'] == 'Volvió «Faltan de anotar»: ₡20,000.'
+        R['errores_' + via] = errs; await ctx.close()
+    return R
+
+
+async def q34(nueva):
+    """(e23-03, guion de trabajo-ve23/v.py c y c2) bienvenida 100 000; Tarjeta 60 000 y Préstamo 50 000 («Faltan de anotar» se va); «Ya pagué» 50 000 al Préstamo
+       (queda en 0) y Quitar; Tarjeta › Cambiar › 61 000 (sube): no vuelve, total 61 000. Con 59 000: tampoco (lo pagado al Préstamo no vuelve), total 59 000."""
+    R = {}
+    for etq, saldo, total in (('c', '61000', 61000), ('c2', '59000', 59000)):
+        ctx, pg, errs = await nueva()
+        await bienvenida(pg, '100000', '20000', '900000')
+        await agregar_deuda(pg, 'Tarjeta', '60000', '10000', '30', '10', 'card')
+        await agregar_deuda(pg, 'Préstamo', '50000', '5000', '20', '10', 'loan')
+        pid = await did_de(pg, 'Préstamo')
+        await pagar(pg, pid, 50000); await quitar(pg, pid)
+        R[etq + '_total_tras_quitar'] = await total_ui(pg)
+        R[etq + '_aviso'] = await corregir_saldo(pg, await did_de(pg, 'Tarjeta'), saldo)
+        R[etq + '_S'] = await deudas_S(pg); R[etq + '_total'] = await total_ui(pg)
+        R[f'ok_{etq}_no_vuelve_{total}'] = R[etq + '_total_tras_quitar'] == 60000 and R[etq + '_aviso'] == '' and await falta(pg) == [] and R[etq + '_total'] == total
+        R['errores_' + etq] = errs; await ctx.close()
+    return R
+
+
+async def q35(nueva):
+    """(e23-05, guion de trabajo-ve23/v2.py e) dos teléfonos; A anota Tarjeta 50 000 y los dos se juntan; a la vez, A anota Préstamo 60 000 («Faltan de anotar» se va sola)
+       y B quita «Faltan de anotar» a mano; se juntan; B corrige el Préstamo a 6 000: no vuelve (quitarla a mano la borra para siempre, también en el otro teléfono)."""
+    import subprocess as sp
+    R = {}
+    local = os.path.join(AQUI, '..', 'servidor', 'local.mjs')
+    import random
+    puerto = random.randint(20000, 60000); api = f'http://127.0.0.1:{puerto}'
+    srv = sp.Popen(['node', local, str(puerto)], stdout=sp.PIPE, text=True)
+    ctxs = []
+    try:
+        linea = await asyncio.get_event_loop().run_in_executor(None, srv.stdout.readline)
+        R['ok_servidor_listo'] = 'listo' in linea
+        init = f"window.HC_API='{api}'"
+        ctxA, A, errA = await nueva(init=init); ctxs.append(ctxA)
+        await bienvenida(A, '100000', '20000', '900000')
+        await A.evaluate("closeSheet(true);shSettings();shSync()"); await esperar(A, 400)
+        await A.click('[data-action=sync-on]'); await esperar(A, 400)
+        clave = await A.inner_text('#syncKey')
+        await A.click('[data-action=sync-saved]'); await esperar(A, 400)
+        await A.fill('#syConf', clave[-4:]); await A.click('[data-action=sync-confirm]'); await esperar(A, 1500)
+        await A.evaluate("closeSheet(true);shSettings();shSync()"); await esperar(A, 400)
+        await A.click('[data-action=sync-pair]'); await esperar(A, 2500)
+        codigo = await A.inner_text('#syncCode')
+        await A.evaluate("closeSheet(true)")
+        ctxB, B, errB = await nueva(init=init); ctxs.append(ctxB)
+        await B.click('.linkbtn'); await esperar(B, 400)
+        await B.fill('#syIn', codigo); await B.click('[data-action=sync-join-go]'); await esperar(B, 3500)
+        await B.evaluate("S.tips={debts:true,money:true,progress:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
+        for pg_ in (A, B):
+            await pg_.evaluate("syncSoon=function(){}")
+        await agregar_deuda(A, 'Tarjeta', '50000', '10000', '30', '10', 'card')
+        await sincronizar(A); await sincronizar(B)
+        R['B_base'] = await deudas_S(B)
+        await agregar_deuda(A, 'Préstamo', '60000', '5000', '20', '10', 'loan')
+        R['A_local'] = await deudas_S(A)
+        await quitar(B, await B.evaluate("S.debts.find(d=>d.onb===true).id"))
+        R['B_local'] = await deudas_S(B)
+        await sincronizar(B); await sincronizar(A); await sincronizar(B)
+        R['aviso_B'] = await corregir_saldo(B, await did_de(B, 'Préstamo'), '6000')
+        R['B_final'] = await deudas_S(B)
+        await sincronizar(B); await sincronizar(A)
+        R['A_final'] = await deudas_S(A)
+        R['ok_quitada_a_mano_no_vuelve'] = R['aviso_B'] == '' and await falta(B) == [] and await falta(A) == []
+        R['ok_mismo_plan'] = await A.evaluate("JSON.stringify(shared())") == await B.evaluate("JSON.stringify(shared())")
+        R['errores'] = [e for e in errA + errB if not ('Failed to load resource' in e and (api in e or 'ERR_INTERNET_DISCONNECTED' in e))]
+    finally:
+        for c in ctxs:
+            try: await c.close()
+            except Exception: pass
+        srv.terminate()
+    return R
+
+
+async def q36(nueva):
+    """(indep 1, guion de trabajo-revisor/mio.py m10 y m1) bienvenida 100 000 / 20 000; Tarjeta 100 000.
+       A: la pagás entera («Ya pagué» 102 500) y después anotás en su hoja el saldo nuevo, 5 000: total 5 000, sin aviso (no vuelven los 100 000 pagados).
+       B: pagás 20 000 y corregís el saldo 1 000 abajo (79 000): lo pagado no vuelve, el total sigue en 80 000 (antes 100 000)."""
+    R = {}
+    ctx, pg, errs = await nueva()
+    await bienvenida(pg, '100000', '20000', '900000')
+    await agregar_deuda(pg, 'Tarjeta', '100000', '10000', '30')
+    tid = await did_de(pg, 'Tarjeta')
+    await pagar(pg, tid, 102500)
+    R['A_total_tras_pagar'] = await total_ui(pg)
+    R['A_aviso'] = await corregir_saldo(pg, tid, '5000')
+    R['A_S'] = await deudas_S(pg); R['A_total'] = await total_ui(pg)
+    R['ok_A_total_5000_sin_aviso'] = R['A_total_tras_pagar'] == 0 and R['A_aviso'] == '' and R['A_total'] == 5000
+    R['errores_A'] = errs; await ctx.close()
+    ctx, pg, errs = await nueva()
+    await bienvenida(pg, '100000', '20000', '900000')
+    await agregar_deuda(pg, 'Tarjeta', '100000', '10000', '30')
+    tid = await did_de(pg, 'Tarjeta')
+    await pagar(pg, tid, 20000)
+    R['B_total_tras_pagar'] = await total_ui(pg)
+    R['B_aviso'] = await corregir_saldo(pg, tid, '79000')
+    R['B_S'] = await deudas_S(pg); R['B_total'] = await total_ui(pg)
+    R['ok_B_total_sigue_80000'] = R['B_total_tras_pagar'] == 80000 and R['B_total'] == 80000
+    R['errores_B'] = errs; await ctx.close()
+    return R
+
+
+CASOS_Q.update({'q28': q28, 'q29': q29, 'q30': q30, 'q31': q31, 'q32': q32, 'q33': q33, 'q34': q34, 'q35': q35, 'q36': q36})
 
 
 async def principal():

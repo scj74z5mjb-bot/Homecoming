@@ -146,12 +146,12 @@ async def nueva(b, W=390, H=844):
     return ctx, pg, Pantalla(pg, errs)
 
 
-async def bienvenida(pg):
+async def bienvenida(pg, deuda='1000000'):
     # Preparación (internas): las 5 pantallas de la bienvenida se saltan con datos fijos; el último clic es real.
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     if await pg.locator('#onbName').count():   # 6l N: vuelve la pantalla del nombre; «Saltar» (la versión sin ella sigue pasando)
         await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
-    for v in ('1000000', '180000', '950000'):   # 22 (6l O y P): con 3 500 000, lo anotado en estos casos (3 250 000) dejaba «Faltan de anotar» al terminar; estos casos son de L, no de K: lo de 22 está en qtest q04
+    for v in (deuda, '180000', '950000'):   # 22 (6l O y P): con 3 500 000, lo anotado en estos casos (3 250 000) deja «Faltan de anotar» (250 000) y sale como fila fija en el paso 5; estos casos son de L, no de K, y esperan solo las dos deudas: van con 1 000 000. c21 va con 3 500 000 (revisión de v7.55, indep 2)
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-finish]')
     await pg.wait_for_timeout(150)
@@ -918,14 +918,17 @@ async def c20_filas_tocables_a_320_360_390(b):
 
 @caso
 async def c21_sin_cambios_el_plan_termina_igual_que_antes(b):
-    """Armar el plan sin tocar nada de lo nuevo termina como siempre: Empezar mi plan guarda lo mostrado."""
+    """Armar el plan sin tocar nada de lo nuevo termina como siempre: Empezar mi plan guarda lo mostrado.
+       Bienvenida de 3 500 000 (como hasta a74c4c9; revisión de v7.55, indep 2): lo anotado (3 250 000) no la alcanza y «Faltan de anotar» se queda con
+       250 000 y su pago en proporción (180 000 × 250 000 ÷ 3 500 000 = 12 857). El paso 5 la cuenta (spec 6l Q, arreglos de la revisión de v7.55):
+       60 000 + 85 000 + 12 857 de pagos + 200 000 de más = 357 857, y eso es lo que se guarda."""
     ctx, pg, P = await nueva(b); info = {}
     try:
-        await bienvenida(pg); await armar(P)
+        await bienvenida(pg, '3500000'); await armar(P)
         d = await P.l5(); info['recibo'] = (d['pagos'], d['mas'], d['total'])
         fin = await terminar(P); info['guardado'] = fin
-        ok(fin['budget'] == d['total_n'] == 345000, 'lo guardado no es lo que mostraba el 5', fin=fin, total=d['total'])
-        ok(sorted(x['n'] for x in fin['debts']) == ['Préstamo Coopenae', 'Tarjeta BCR'], 'deudas guardadas raras', fin=fin)
+        ok(fin['budget'] == d['total_n'] == 357857, 'lo guardado no es lo que mostraba el 5', fin=fin, total=d['total'])
+        ok(sorted(x['n'] for x in fin['debts']) == ['Faltan de anotar', 'Préstamo Coopenae', 'Tarjeta BCR'], 'deudas guardadas raras', fin=fin)
         sin_errores(P, info)
     finally:
         await ctx.close()
