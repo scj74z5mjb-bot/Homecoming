@@ -924,6 +924,12 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - Pasos 4 y 5: en vez del aviso sin salida, la misma frase con el mismo botón; al tocarlo se ve el plan.
   - El monto es lo de más mínimo que hace bajar la deuda con el mismo criterio del paso 4 (una función, no copiada).
 - **Aprobado (Wilmer, 3 oct, «lesssssgo»):** aviso del 23 «Volvió «Faltan de anotar»: {amt}.» / «“Still to write down” is back: {amt}.» («a ver qué tal»). 12.1 con la opción a en los pasos 2, 4 y 5: «Con {need} al mes ya empieza a bajar.» y botón «Usar {need}» / «With {need} a month it starts going down.» y «Use {need}».
+- **Reglas que salieron al construir 6l Q (prototipo v7.55, `proto/l-cambiar` @ 475c08b; esperan el visto bueno de Wilmer):**
+  - `{need}` se redondea hacia arriba a mil en colones y a diez en otras monedas (a mil, en dólares diría «Usar $1,000» cuando faltan unos $50).
+  - El botón «Usar {need}» va lleno (el suave no se distinguía dentro de la caja); la frase no va en rojo.
+  - Al terminar Armá tu plan, lo que pagás al mes es el total que viste en el paso 5, y el pago de «Faltan de anotar» sale de ahí. Si no alcanza para los mínimos de todo (incluida «Faltan de anotar»), sube a los mínimos: el paso 5 puede decir ₡15,000 y guardarse ₡19,000. **Abierto:** para que cuadre siempre, el paso 5 tendría que mostrar «Faltan de anotar».
+  - El error de dedo (23) salta solo al corregir el saldo en la hoja de la deuda; corregirlo dentro de Armá tu plan actualiza lo anotado pero no trae de vuelta «Faltan de anotar». Quitar a mano «Faltan de anotar» la borra para siempre. Lo necesario para que vuelva viaja en el respaldo (`onbGone`); un teléfono con una versión vieja lo borra al sincronizar hasta que se actualice.
+  - En Ajustes (16a), un nombre largo baja de renglón en la fila a 320 px. Desde el recibo de Tu plata, «Lo que te llega» y «Ahorro» abren directo su hoja chica. Se quita «Tus números» (`set_numbers`).
 
 ### R. Presupuesto en la app: A con tres cosas de D (Wilmer, 3 oct: «la a entonces, a ver qué tal nos va»)
 - Base: la recomendación 3 de `docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`. Tu plata sigue siendo la pestaña (A), con estas tres cosas de D: la lista empieza con «Te llega al mes»; una sola pantalla se llama «Tu mes» (el recibo de Hoy conserva «Te quedan…»); la fila «Lo que te queda» deja de tener cuadrito (texto plano). El ahorro se queda a la vista, como tarjeta.
