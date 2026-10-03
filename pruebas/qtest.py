@@ -1353,6 +1353,52 @@ async def q46(nueva):
 CASOS_Q.update({'q43': q43, 'q44': q44, 'q45': q45, 'q46': q46})
 
 
+# ---------- cierre de la revisión de v7.55: lo que hallaron las tres verificaciones de los arreglos (revq/trabajo-rep, trabajo-caza, trabajo-rev2) ----------
+async def deshacer(pg):
+    """Progreso › «Deshacer el último pago» › «Sí» (clics de verdad)."""
+    await ir(pg, 'progress')
+    await pg.click('#view [data-action=undo-pay]'); await esperar(pg, 500)
+    await pg.click('#confirmYes'); await esperar(pg, 900); await cerrar_hoja(pg)
+
+
+async def q47(nueva):
+    """(caza 1, guion de trabajo-caza/sondas.py s1) bienvenida 100 000 / 20 000; Tarjeta 60 000 desde Deudas → «Faltan de anotar» 40 000 (pago 8 000); «Ya pagué» 40 000 a
+       ella (queda en cero y se va); Progreso › «Deshacer el último pago»: vuelve con 40 000 y su pago 8 000, total 100 000 (6e5: el saldo vuelve exacto); recargar no
+       lo cambia. Antes se quedaba en 60 000, solo la Tarjeta.
+       b: la que se fue ya no tenía nada anotado (Tarjeta 30 000 anotada y quitada: vuelve a ser «Todas mis deudas» 100 000); «Ya pagué» 100 000 a ella y Deshacer:
+       vuelve con 100 000 y 20 000."""
+    R = {}
+    ctx, pg, errs = await nueva()
+    await bienvenida(pg, '100000', '20000', '900000')
+    await agregar_deuda(pg, 'Tarjeta', '60000', '6000')
+    R['a_antes'] = await falta(pg)
+    await pagar(pg, await pg.evaluate("(S.debts.find(d=>d.onb===true)||{}).id"), 40000)
+    R['a_tras_pagar'] = [await falta(pg), await total_ui(pg)]
+    await deshacer(pg)
+    R['a_S'] = await deudas_S(pg); R['a_total'] = await total_ui(pg)
+    R['ok_a_tras_pagar_se_fue'] = R['a_antes'] == [[FALTA, 40000, 8000]] and R['a_tras_pagar'] == [[], 60000]
+    R['ok_a_deshacer_vuelve_40000_pago_8000'] = await falta(pg) == [[FALTA, 40000, 8000]] and R['a_total'] == 100000
+    R['ok_a_historial_vacio'] = await historial_ui(pg) == []
+    await pg.reload(); await esperar(pg, 700)
+    R['ok_a_recarga_igual'] = await deudas_S(pg) == R['a_S']
+    R['errores_a'] = errs; await ctx.close()
+    ctx, pg, errs = await nueva()
+    await bienvenida(pg, '100000', '20000', '900000')
+    await agregar_deuda(pg, 'Tarjeta', '30000', '3000')
+    await quitar(pg, await did_de(pg, 'Tarjeta'))
+    R['b_antes'] = await deudas_S(pg)
+    await pagar(pg, await pg.evaluate("(S.debts.find(d=>d.onb===true)||{}).id"), 100000)
+    R['b_tras_pagar'] = await deudas_S(pg)
+    await deshacer(pg)
+    R['b_S'] = await deudas_S(pg); R['b_total'] = await total_ui(pg)
+    R['ok_b_deshacer_vuelve_100000'] = R['b_antes'] == [['Todas mis deudas', 100000, 20000]] and R['b_tras_pagar'] == [] and R['b_S'] == [['Todas mis deudas', 100000, 20000]] and R['b_total'] == 100000
+    R['errores_b'] = errs; await ctx.close()
+    return R
+
+
+CASOS_Q.update({'q47': q47})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
