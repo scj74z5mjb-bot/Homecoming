@@ -416,6 +416,7 @@ h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-ti
 .door{font-size:var(--t-lectura)}.door small{font-size:var(--t-rotulo)}
 .door .val{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums} /* «Tu álbum › 9 de 26»: el valor va junto a la flecha */
 .door.wrapv .val{flex:0 1 auto;min-width:0;max-width:55%;white-space:normal;overflow-wrap:anywhere;text-align:right} /* 16a · tu nombre en la fila de Ajustes: si es largo, baja de renglón en vez de salirse a 320 px */
+.set-rows{clear:both} /* revisión de v7.55 (revisor-iphone 1) · la primera fila de Ajustes empieza debajo del dibujo que flota: antes quedaba 22 px más abajo que las demás y el dibujo cruzaba la raya */
 .focus-card .door{margin-top:10px}
 .card.fila{padding:8px 22px}.card.fila .door{margin-top:0;border-top:0;padding-top:6px} /* «¿Te cayó plata extra?»: la tarjeta es solo la puerta, sin raya arriba */
 /* Hoy A: el número grande es el pago que sigue; las tarjetas chicas llevan un dato de lectura en negrita (no compite con el grande) */
@@ -1915,7 +1916,7 @@ function cueCheck(){const c=$('moreCue');if(!c)return;const off=()=>{c.hidden=tr
   const all=[...document.querySelectorAll('#view button,#view input,#view select,#view textarea,#view a[href],#view [data-action],#view [role=button]')].map(e=>{const q=e.getBoundingClientRect();q.box=!/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.tagName)&&q.height>100;return q;}).filter(q=>q.width>0&&q.height>0);
   if(!all.some(q=>q.bottom>vb+1))return off();
   /* lo que se toca y se ve; una tarjeta entera que se toca (no un botón, más de 100 px de alto) no cuenta: se puede tocar en otro lado. Si abajo hay un botón, la píldora sube hasta un hueco libre en la parte de abajo de la pantalla; si no hay hueco, no sale */
-  const hit=all.filter(q=>!q.box&&q.bottom>0&&q.top<vb);$('moreCueT').textContent=t('more_below');const was=c.hidden;if(was){c.style.visibility='hidden';c.hidden=false;}
+  const hit=all.filter(q=>!q.box&&q.bottom>0&&q.top<vb).concat([...document.querySelectorAll('#wBudgetR .brk-note')].map(e=>e.getBoundingClientRect()).filter(q=>q.width>0&&q.height>0&&q.bottom>0&&q.top<vb)); /* revisión de v7.55 (revisor-iphone 2) · la frase del paso 2 («Con {need} al mes…») tampoco se tapa */$('moreCueT').textContent=t('more_below');const was=c.hidden;if(was){c.style.visibility='hidden';c.hidden=false;}
   const r=c.getBoundingClientRect(),h=r.height,M=4,lim=vb*.6;for(let y=vb-14;y-h>=lim;y-=6){const y0=y-h;if(!hit.some(q=>q.bottom>y0-M&&q.top<y+M&&q.right>r.left-M&&q.left<r.right+M)){c.style.bottom=(innerHeight-y)+'px';c.style.visibility='';return;}}
   off();}
 addEventListener('scroll',()=>{if(window.scrollY>24){const c=$('moreCue');if(c&&!c.hidden)c.hidden=true;}else cueSoon(150);},{passive:true});addEventListener('resize',()=>cueSoon(200));addEventListener('load',()=>cueSoon(100));try{new ResizeObserver(()=>{if(window.scrollY<=24)cueSoon(120);}).observe(document.getElementById('view'));}catch(e){}
@@ -2496,10 +2497,11 @@ function shEss(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>${
    Tocar una fila abre una hoja chica con ese solo campo y «Guardar», que vuelve a Ajustes como las demás hojas hijas; Idioma y Tema, con el control segmentado de siempre.
    Cada campo se guarda con la misma regla que tenía el «Guardar» único de antes (settings-save), y solo si lo cambiaste (syn-06) */
 const SET_F={name:['f_myname','sName'],sal:['f_salary','sSal'],hrs:['f_hours','sHrs'],ess:['f_ess','sEss'],pay:['f_payday','sPay'],fund:['f_fundm','sFund'],lang:['set_lang'],theme:['set_theme']};
-function setVal(k){return k==='name'?(S.name?esc(S.name):'—'):k==='sal'?money(S.salary):k==='hrs'?fmtIn(S.hours):k==='ess'?money(S.essentials):k==='pay'?esc(String(S.payday)):k==='fund'?money(S.fund.monthly):k==='lang'?(S.lang==='en'?'English':'Español'):t('th_'+(['auto','light','dark'].includes(S.theme)?S.theme:'auto'));}
+/* revisión de v7.55 (a16-01) · el día de pago es el mismo que usa paydays() (un archivo con null decía «null»); horas vacías, «—». (a16-02) todas las filas llevan wrapv: un monto enorme baja de renglón en vez de aplastar el rótulo */
+function setVal(k){return k==='name'?(S.name?esc(S.name):'—'):k==='sal'?money(S.salary):k==='hrs'?(fmtIn(S.hours)||'—'):k==='ess'?money(S.essentials):k==='pay'?String(Math.max(1,Math.min(31,Math.round(+S.payday)||1))):k==='fund'?money(S.fund.monthly):k==='lang'?(S.lang==='en'?'English':'Español'):t('th_'+(['auto','light','dark'].includes(S.theme)?S.theme:'auto'));}
 function shSettings(fo){const c=i18nCheck(),k0=fo&&Object.keys(SET_F).find(k=>SET_F[k][1]===fo);if(k0){shSetField(k0);return;} /* 16a · «Lo que te llega» o «Ahorro» desde el recibo de Tu plata abren directo la hoja chica de ese dato, que vuelve al recibo */
   openSheet(`<span class="card-art">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
-  <div class="doors set-rows">${Object.keys(SET_F).map(k=>door('set-f',t(SET_F[k][0]),k==='name'?'wrapv':'',` data-k="${k}"`,setVal(k))).join('')}${door('sync-sheet',t('set_sync_door'))}${door('more',`${t('set_more')}<small>${t('set_more_sub')}</small>`)}</div>`,{k:'settings',f:()=>shSettings()});}
+  <div class="doors set-rows">${Object.keys(SET_F).map(k=>door('set-f',t(SET_F[k][0]),'wrapv',` data-k="${k}"`,setVal(k))).join('')}${door('sync-sheet',t('set_sync_door'))}${door('more',`${t('set_more')}<small>${t('set_more_sub')}</small>`)}</div>`,{k:'settings',f:()=>shSettings()});}
 function shSetField(k){const F=SET_F[k];if(!F)return;const L=t(F[0]);let body;
   if(k==='lang')body=`<div class="seg" role="group" aria-label="${L}"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div>`;
   else if(k==='theme')body=`<div class="seg" role="group" aria-label="${L}">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" aria-pressed="${S.theme===x}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div>`;
