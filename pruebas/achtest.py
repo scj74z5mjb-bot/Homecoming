@@ -130,8 +130,18 @@ async def main():
       # y lo mismo al volver de «Más ›» (la puerta de abajo de Ajustes) a Ajustes: antes, a los 300 ms Ajustes subía sola hasta «Tu nombre»
       await pg.wait_for_timeout(500); h['ajustes_redibujada_tarde']=await pg.evaluate(SY)
       await pg.click('#sheet [data-action=more]'); await pg.wait_for_timeout(600); h['mas']=await pg.evaluate("(document.querySelector('#sheet h3')||{}).textContent")
+      # 16a (6l Q): Ajustes ya es corto (una fila por dato; a 390 × 664 no baja); la hoja larga de esa puerta es «Más»: se baja hasta el fondo, se vuelve a dibujar y
+      # se queda; al volver a Ajustes, Ajustes queda donde estaba; y el álbum, que se abre después de cerrar «Más» bajada, abre arriba
+      await pg.mouse.move(W_/2,H_/2)
+      for _ in range(20): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
+      await pg.wait_for_timeout(300); h['mas_abajo']=await pg.evaluate(SY)
+      await pg.evaluate("shMore()"); await pg.wait_for_timeout(200); h['mas_redibujada']=await pg.evaluate(SY)
+      await pg.wait_for_timeout(500); h['mas_redibujada_tarde']=await pg.evaluate(SY)
       await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(800); h['ajustes_tras_mas']=await pg.evaluate(SY)
-      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
+      await pg.click('#sheet [data-action=more]'); await pg.wait_for_timeout(600); await pg.mouse.move(W_/2,H_/2)
+      for _ in range(20): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
+      await pg.wait_for_timeout(300); h['mas_abajo_2']=await pg.evaluate(SY)
+      await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(500)
       await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(600)
       h['album_titulo']=await pg.evaluate(VE,'#sheet h3'); await pg.mouse.move(W_/2,H_/2)
       for _ in range(8): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
@@ -154,9 +164,9 @@ async def main():
       HA[f'{W_}x{H_}']=h
     await pg.set_viewport_size({'width':390,'height':844})
     R['hojas_al_abrir']=HA
-    R['hoja_arriba_album_ok']=all(h['ajustes_abajo']>300 and h['album_titulo']['ve'] and h['album_titulo']['y']==0 for h in HA.values())
+    R['hoja_arriba_album_ok']=all(h['mas_abajo_2']>300 and h['album_titulo']['ve'] and h['album_titulo']['y']==0 for h in HA.values())   # 16a: la hoja bajada antes del álbum es «Más»
     R['hoja_arriba_pagos_ok']=all(h['album_antes_de_pagos']>300 and h['pagos_primera']['ve'] and h['pagos_primera']['y']==0 for h in HA.values())
-    R['hoja_redibujada_ok']=all(h['ajustes_redibujada']==h['ajustes_abajo'] and h['ajustes_redibujada_tarde']==h['ajustes_abajo'] and h['album_redibujada']==h['album_abajo'] for h in HA.values())
+    R['hoja_redibujada_ok']=all(h['ajustes_redibujada']==h['ajustes_abajo'] and h['ajustes_redibujada_tarde']==h['ajustes_abajo'] and h['mas_abajo']>300 and h['mas_redibujada']==h['mas_abajo'] and h['mas_redibujada_tarde']==h['mas_abajo'] and h['album_redibujada']==h['album_abajo'] for h in HA.values())
     R['hoja_vuelve_ok']=all(h['mas']=='Más' and h['ajustes_tras_mas']==h['ajustes_abajo'] and h['cajita'] and h['album_tras_cajita']==h['album_abajo'] and h['historial'] and h['pagos_abajo']>100 and h['pagos_tras_historial']==h['pagos_abajo'] for h in HA.values())
     # v7.52 · el tarrito y la cajita del mismo logro dicen el mismo número: «137 h», «Faltan 36 h» y «137 de 173 h» (antes el tarrito decía «97 de 133 horas»)
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(2300)
