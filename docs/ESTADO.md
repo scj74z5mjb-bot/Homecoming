@@ -172,6 +172,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 | 2 oct | Commit 9187c9f mezcla proceso y prototipo | dos cambios en un commit | Regla 2; el revisor lo mira en el punto 4 |
 
 **Qué es candado y qué es intención:** candados (no dependen de Claude): `no-main.sh` (main), `enlace-de-wilmer.sh` (enlaces de Wilmer). Lo demás (revisor, ver fallar las pruebas, nombrar supuestos) depende de que Claude lo haga; el revisor lo controla, pero nadie controla al revisor. Lo que sigue sin cubrir: probar solo en el entorno del autor (Chromium) cuando Wilmer usa iPhone; no hay WebKit en el contenedor.
+| 3 oct | Construí «Lo que falta anotar vuelve aunque ya se haya ido» contra lo que yo mismo escribí en el spec, y le pregunté a Wilmer después en vez de esperar; causó 4 errores (pago ₡0, revive en plan terminado, datos sin validar, respaldo distinto) | código antes que spec (regla 1) | Si el código va a hacer algo distinto del spec, primero se cambia el spec y se espera el sí de Wilmer; la revisión adversarial compara código contra spec |
 
 ## 8. Computadora y respaldo
 
