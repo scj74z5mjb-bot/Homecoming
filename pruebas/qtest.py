@@ -1399,6 +1399,39 @@ async def q47(nueva):
 CASOS_Q.update({'q47': q47})
 
 
+async def q48(nueva):
+    """(verificación, «cosas nuevas» 1; guion de trabajo-rep/e23/legacy.py) una deuda tuya guardada sin lo anotado (b0) por una versión anterior (Armá tu plan de
+       475c08b, o un teléfono con a74c4c9 o v7.51) cuenta con lo que tenía al anotarla: su saldo de hoy más lo que ya le pagaste (spec 6l Q, arreglos: lo pagado nunca
+       vuelve como deuda).
+       a: bienvenida 100 000 / 20 000; Tarjeta 300 000 («Faltan de anotar» se va sola); un Préstamo de 50 000 sin b0 (así lo guardaba la versión anterior); «Ya pagué»
+          20 000 al Préstamo; Tarjeta › Cambiar › 30 000: vuelve con 100 000 − 30 000 − 50 000 = 20 000 (pago 4 000) y el aviso, total 80 000 (antes 40 000 y 100 000).
+       b: datos de antes de K: «Todas mis deudas» 100 000 (pago 50 000) y una Tarjeta sin b0 en 30 000 a la que ya le pagaste 20 000: al abrir, «Faltan de anotar»
+          50 000 con pago 25 000 y total 80 000 (antes 70 000 y 100 000)."""
+    R = {}
+    ctx, pg, errs = await nueva()
+    await bienvenida(pg, '100000', '20000', '900000')
+    await agregar_deuda(pg, 'Tarjeta', '300000', '15000')
+    await pg.evaluate("S.debts.push({id:'pz1',name:'Préstamo',type:'loan',balance:50000,apr:20,min:5000,due:10,ins:0,onb:false});save(true)")   # preparar: como lo guardaba la versión anterior
+    await pg.reload(); await esperar(pg, 900)
+    R['a_preparado'] = await pg.evaluate("[S.debts.map(d=>[d.name,d.balance,d.b0===undefined?'sin b0':d.b0]),!!S.onbGone]")
+    await pagar(pg, 'pz1', 20000)
+    R['a_aviso'] = await corregir_saldo(pg, await did_de(pg, 'Tarjeta'), '30000')
+    R['a_S'] = await deudas_S(pg); R['a_total'] = await total_ui(pg)
+    R['ok_a_preparado'] = R['a_preparado'] == [[['Tarjeta', 300000, 300000], ['Préstamo', 50000, 'sin b0']], True]
+    R['ok_a_vuelve_20000_pago_4000'] = await falta(pg) == [[FALTA, 20000, 4000]] and R['a_aviso'] == 'Volvió «Faltan de anotar»: ₡20,000.' and R['a_total'] == 80000
+    R['errores_a'] = errs; await ctx.close()
+    ctx, pg, errs = await nueva()
+    pago = {'id': 'pt1', 'debt': 't1', 'date': HOY, 'total': 20000, 'interest': 0, 'ins': 0}
+    await inyectar(pg, estado_viejo([WELCOME(), PROPIA(id='t1', name='Tarjeta', balance=30000, apr=36, min=3000, due=12)], payments=[pago], budget=60000))
+    R['b_S'] = await deudas_S(pg); R['b_total'] = await total_ui(pg)
+    R['ok_b_faltan_50000_pago_25000'] = R['b_S'] == sorted([[FALTA, 50000, 25000], ['Tarjeta', 30000, 3000]]) and R['b_total'] == 80000
+    R['errores_b'] = errs; await ctx.close()
+    return R
+
+
+CASOS_Q.update({'q48': q48})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
