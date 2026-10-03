@@ -1,0 +1,191 @@
+# cazamodelo.py · modelo propio de «Faltan de anotar» y del paso 5 de Armá tu plan, escrito desde el spec (6l K, N, O, P, Q y
+# «Arreglos de la revisión de v7.55»), no desde el código de la app. El motor de pagos (sim, due_min, split, rank) se toma de
+# pruebas/mathcheck.py, que es la reimplementación independiente del motor (spec §3, 6e5) y no del código de la app.
+# Lo escribió el agente que cazó regresiones en los arreglos de v7.55 (revq/trabajo-caza/modelo.py), no el que construyó; lo usa cazatest.py.
+# Cambios al traerlo a pruebas/ (cierre de la revisión de v7.55): la ruta de mathcheck.py; R10 (Deshacer) en cazatest.py.
+#
+# Reglas que modela (con la frase del spec que las manda):
+#  R1 (N, K-1 a) «Todas mis deudas» se queda con la diferencia como «Faltan de anotar» y se va sola cuando lo anotado la alcanza o la pasa.
+#     El total no baja mientras anotás.
+#  R2 (Q 23) lo que falta = o0 − lo pagado a ella − Σ saldos al anotar (b0).
+#  R3 (Q arreglos) lo pagado nunca vuelve como deuda: corregir un saldo corre b0 por la diferencia (saldo nuevo − saldo anterior);
+#     quitar una deuda a la que le pagaste hace crecer «Faltan de anotar» solo con lo que todavía debía → lo pagado a deudas quitadas cuenta como anotado.
+#  R4 (N, K-2 a) su pago al mes baja en la misma proporción que su saldo: m0 × falta / (o0 − lo pagado a ella). Colones enteros; dólares en céntimos
+#     (forma ya aprobada en ntest/iniciotest c2: 50 000 × 30 000/80 000 = 18 750). Nunca más que lo que falta.
+#  R5 (N 1 b) quitar una deuda propia: vuelve a crecer mientras exista; si ya se fue, no vuelve.
+#  R6 (Q 23 + reglas de Q) si ya se fue sola y al corregir el saldo de una deuda tuya en su hoja vuelve a faltar plata, vuelve con lo que falta,
+#     su pago en proporción y el aviso «Volvió «Faltan de anotar»: {amt}.». Dentro de Armá tu plan no vuelve. Quitada a mano: nunca vuelve.
+#  R7 (K, revisiones) una deuda en 0 no cuenta como anotada hasta que tenga saldo.
+#  R8 (Q arreglos) Armá tu plan: los pasos 2, 4 y 5 cuentan con ella; el paso 5 la muestra como fila con su pago; lo que se guarda es lo que dice
+#     el paso 5 (total, pago de cada deuda, fecha). «Usar {need}» la cuenta: un plan aprobado siempre termina.
+#  R9 (Q arreglos) «Revisar mi plan»: el paso 2 trae lo de más guardado; pasar sin tocar nada no cambia el plan.
+#  R10 (6e5: el saldo vuelve exacto; cierre de la revisión de v7.55) «Deshacer» el pago que dejó «Faltan de anotar» en cero la trae de vuelta con lo que
+#     falta, como si ese pago no hubiera pasado (si lo anotado ya la alcanza, se va otra vez). Quitada a mano: no vuelve.
+import math, datetime, importlib.util, os
+
+_mc_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mathcheck.py'), encoding='utf-8').read()
+_mc_src = _mc_src.split('random.seed(7)')[0]   # solo las funciones del motor (sin los casos ni main)
+_mc = {'__file__': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mathcheck.py')}
+exec(compile(_mc_src, 'mathcheck.py', 'exec'), _mc)
+cents, rank, due_min, sim, split = _mc['cents'], _mc['rank'], _mc['due_min'], _mc['sim'], _mc['split']
+
+MESES = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre'.split(',')
+
+
+def principal(p):
+    return max(0, p['total'] - p['interest'] - p['ins'])
+
+
+class Modelo:
+    def __init__(self, o0, m0, cur='₡'):
+        self.cur = cur
+        self.o0 = o0          # lo que dijiste en la bienvenida
+        self.m0 = m0          # el pago al mes de la bienvenida
+        self.onb_id = None    # id de la de la bienvenida (se lee de la app al terminar la bienvenida)
+        self.onb = None       # dict(balance, min, name) mientras exista; None si se fue
+        self.gone_auto = False   # se fue sola con plata que le faltaba (puede volver por R6)
+        self.no = False       # la quitaste a mano (R6: nunca vuelve)
+        self.own = []         # deudas tuyas: dict(id, name, type, balance, apr, min, due, ins, b0)
+        self.pays = []        # dict(id, debt, total, interest, ins, extra, date)
+
+    # --- R2–R5, R7 ---
+    def falta(self, own=None, pays=None):
+        """(rem, left) con las deudas propias own (por defecto, las de ahora)."""
+        own = self.own if own is None else own
+        pays = self.pays if pays is None else pays
+        ids = {d['id'] for d in own}
+        got = sum(max(0, d['b0']) for d in own if d.get('b0') is not None)
+        paid = sum(principal(p) for p in pays if p['debt'] == self.onb_id)
+        gone = sum(principal(p) for p in pays if p['debt'] != self.onb_id and p['debt'] not in ids)
+        left = self.o0 - paid
+        return cents(left - got - gone), left
+
+    def pago(self, rem, left):
+        x = self.m0 * rem / left
+        x = round_half_up(x) if self.cur == '₡' else cents(x)
+        return min(x, rem)
+
+    def anotar_b0(self, own=None):
+        for d in (self.own if own is None else own):   # R7: cuenta con su saldo cuando tiene saldo
+            if (d.get('b0') is None or d['b0'] <= 0) and d['balance'] > .005:
+                d['b0'] = d['balance']
+
+    def recalc(self):
+        if self.onb is None:
+            return
+        self.anotar_b0()
+        rem, left = self.falta()
+        if rem <= .005 or left <= .005:
+            self.onb = None
+            self.gone_auto = left > .005
+            return
+        self.onb['balance'] = rem
+        self.onb['min'] = self.pago(rem, left)
+
+    def faltan_para(self, own, pays=None):
+        """«Faltan de anotar» como quedaría con estas deudas propias (borrador de Armá tu plan): dict(balance, min) o None."""
+        if self.onb is None:
+            return None
+        own = [dict(d) for d in own]
+        self.anotar_b0(own)
+        rem, left = self.falta(own, pays)
+        if rem <= .005 or left <= .005:
+            return None
+        return {'balance': rem, 'min': self.pago(rem, left)}
+
+    # --- R6 ---
+    def volver(self):
+        if self.onb is not None or self.no or not self.gone_auto:
+            return 0
+        rem, left = self.falta()
+        if rem <= .005 or left <= .005:
+            return 0
+        self.onb = {'balance': rem, 'min': self.pago(rem, left), 'first': True}
+        self.gone_auto = False
+        return rem
+
+    def total(self):
+        return cents((self.onb['balance'] if self.onb else 0) + sum(d['balance'] for d in self.own))
+
+
+def round_half_up(x):
+    return math.floor(x + 0.5)
+
+
+# --- el plan con «Faltan de anotar» (R8) ---
+def eng(d):
+    return {'id': d['id'], 'name': d.get('name', ''), 'type': d.get('type'), 'balance': d['balance'], 'apr': d['apr'], 'min': d['min'],
+            'due': d['due'], 'ins': d.get('ins', 0) or 0}
+
+
+def plan_ok(W, budget, method):
+    live = [d for d in W if d['balance'] > .005]
+    if not live:
+        return True
+    if len(live) > 1:
+        return sim(W, budget, 'snowball')[0] and sim(W, budget, 'avalanche')[0]
+    return sim(W, budget, method)[0]
+
+
+def need(W, mins, method, cur):
+    """Lo de más mínimo, a mil (₡) o a diez (otra moneda), con el que el plan termina (Q 12.1: el mismo criterio del paso 4)."""
+    if plan_ok(W, mins, method):
+        return 0
+    u = 1000 if cur == '₡' else 10
+    lo, hi = 0, 1
+    while not plan_ok(W, mins + hi * u, method):
+        lo, hi = hi, hi * 2
+        if hi > 1 << 40:
+            return None
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if plan_ok(W, mins + mid * u, method):
+            hi = mid
+        else:
+            lo = mid
+    return hi * u
+
+
+def mes_pagos(W, budget, method, pays, ym):
+    """Lo de este mes, deuda por deuda (6e5): lo ya pagado este mes queda como se pagó; el resto del pago del mes lo reparte el motor
+       entre las que no tienen pago; lo pagado este mes a deudas que ya no están sale con su monto. Suma = pago del mes."""
+    reg = [[p for p in pays if p['debt'] == d['id'] and not p.get('extra') and p['date'].startswith(ym)] for d in W]
+    paidR = [round_half_up(sum(p['total'] for p in r)) for r in reg]
+    opn = [d for d, r in zip(W, reg) if not r]
+    ids = {d['id'] for d in W}
+    gone = {}
+    for p in pays:
+        if not p.get('extra') and p['date'].startswith(ym) and p['debt'] not in ids:
+            gone.setdefault(p['debt'], []).append(p)
+    gone_rows = [{'id': k, 'amount': round_half_up(sum(p['total'] for p in L)), 'paid': True, 'due': int(L[0]['date'][8:10])} for k, L in gone.items()]
+    B = max(0, round_half_up(budget) - sum(paidR) - sum(r['amount'] for r in gone_rows))
+    R = sim(opn, B, method)
+    if R[4]:   # short
+        amt = [due_min(d) for d in opn]
+    else:
+        amt = split(R[5]) if opn else []
+    rows = []
+    for d, r, pr in zip(W, reg, paidR):
+        if r:
+            rows.append({'id': d['id'], 'amount': pr, 'paid': True, 'due': d['due']})
+        else:
+            rows.append({'id': d['id'], 'amount': amt[opn.index(d)], 'paid': False, 'due': d['due']})
+    rows += gone_rows
+    rows = [x for x in rows if x['amount'] > 0 or x['paid']]
+    rows.sort(key=lambda x: x['due'])
+    return rows
+
+
+def fin_plan(W, budget, method, pays, ym, hoy):
+    """«Terminás todo en N meses (mes de año)»: el mes en que la última con saldo queda en cero; un mes más si esa ya tiene su pago de este mes anotado."""
+    R = sim(W, budget, method)
+    if not R[0]:
+        return None
+    m, sh = R[1], 0
+    for d in W:
+        p = R[3].get(d['id'])
+        regd = any(q['debt'] == d['id'] and not q.get('extra') and q['date'].startswith(ym) for q in pays)
+        if d['balance'] > .005 and p and regd and p + 1 > m + sh:
+            m, sh = p, 1
+    k = hoy.month - 1 + m - 1 + sh
+    return f"{m} {'mes' if m == 1 else 'meses'} ({MESES[k % 12]} de {hoy.year + k // 12})"
