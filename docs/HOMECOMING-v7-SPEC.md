@@ -942,6 +942,35 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - Base: la recomendación 3 de `docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`. Tu plata sigue siendo la pestaña (A), con estas tres cosas de D: la lista empieza con «Te llega al mes»; una sola pantalla se llama «Tu mes» (el recibo de Hoy conserva «Te quedan…»); la fila «Lo que te queda» deja de tener cuadrito (texto plano). El ahorro se queda a la vista, como tarjeta.
 - Se construye en el prototipo (`proto/l-cambiar`) después de la tanda de 6l Q. Antes: diseño elemento por elemento, textos nuevos en ES y EN (los menos posibles) y maquetas para que Wilmer apruebe. El diseño y las decisiones que salgan se anotan aquí antes del código.
 - No es el presupuesto PRO aparte (6k): ese sigue sin aprobar.
+- **Cómo se lee «una sola pantalla se llama «Tu mes»» (3 oct; aprobado por Wilmer con R1 a):** «Tu mes» nombra un solo lugar, la lista de Tu plata, y no una pantalla aparte (ni pestaña, ni hoja, ni enlace «Ver tu mes ›»). En la prueba con agentes simulados (no gente real), una pantalla aparte llamada «Tu mes» fue un segundo «Tu mes» y confundió a 35 de 36.
+- **Diseño (3 oct; aprobado. Preguntas R1–R9 en `docs/investigacion/2026-10-03/presupuesto-a/para-wilmer.md`, con R para no confundirlas con las 1–9 de la lista de 6l):**
+  - Siguen dos tarjetas. Arriba, «Lo que te queda»: el número y «Por semana: unos {week}…». Sin «Ver de dónde sale ›» (R2); la pestaña Hoy lo conserva.
+  - La lista se llama **«Tu mes»** / «Your month» (R1 a), sin bajada. Reemplaza «Cuando te pagan, en este orden».
+  - Filas, de arriba abajo:
+    - «Te llega al mes» → la hoja del ingreso (R3).
+    - «Lo básico» → igual que hoy.
+    - «Tus deudas · Al mes, en total» → «Pagos de este mes» encima de Tu plata, sin ir a Hoy (R5). Sin deudas con saldo (R6 a), «Historial de pagos».
+    - «Apartá tu ahorro de emergencia · {monto} al mes» → baja a la tarjeta del ahorro (R4 a). El monto va en dos renglones, «al mes» abajo; la fila no tiene más renglones que hoy, salvo en inglés a 320 con $50 o ₡500 (uno más).
+    - «Gastos del año» → igual que hoy.
+  - Al final, el total «Lo que te queda {monto}» / «No alcanza por {monto}». Es texto plano, con una raya más gruesa arriba, y no se toca. Reemplaza «Lo que te queda: unos {week} por semana.» (R8; cambia 6e9 B, punto 2).
+  - El consejo del día va debajo del ahorro (R9).
+  - Recorrido, paso 2: ilumina la lista entera, con «TU MES», y dice «Tu mes» / «Lo que te llega, menos lo que sale, es lo que te queda.».
+- **La cuenta cuadra siempre (regla 10):**
+  - «Te llega al mes» − filas = total = Hoy = recibo = paso 3 de Armá tu plan.
+  - Una sola función da las cinco partes, cada una redondeada como `money()`. Con céntimos, el recibo de hoy dice ₡96,817 (la cuenta exacta, 96,816.98) y sus filas restan ₡96,816; con las partes redondeadas dice ₡96,816. Cambia ₡1 en Hoy, el recibo, «por día» y «por semana» (aprobado).
+  - La parte de deudas: con deudas con saldo, el pago al mes. Sin deudas con saldo (R6 a), lo que pagaste (pagos que no son «extra») desde el último día de pago; desde el siguiente día de pago, 0. En Hoy, el recibo y Tu plata.
+  - La fila «Tus deudas» sale solo si la parte de deudas es mayor que 0. Sin deudas con saldo dice «Tus pagos de este mes» con lo pagado, lleva «Pagadas este mes ✓» solo si lo pagado llega al pago al mes, y abre «Historial de pagos» (no «Pagos de este mes» ni «Cuánto pago al mes», que cuentan por mes del calendario). Si la última se pagó después del día de pago y antes de fin de mes, la fila sigue diciendo «este mes» hasta el siguiente día de pago: el «mes» es el período, como en el recibo.
+- **Datos de ejemplo:** aguinaldo 0 en los 7 (R7). Del 1 de noviembre al 20 de diciembre, Hoy pide el aguinaldo.
+- **Textos (aprobados):**
+  - Nuevo: «Tu mes» / «Your month».
+  - Recorrido, paso 2: «Tu mes» / «Your month» y «Lo que te llega, menos lo que sale, es lo que te queda.» / «What comes in, minus what goes out, is what you have left.».
+  - Inglés: «What comes in each month» en lugar de «Take-home pay» (la fila y el recibo de Hoy) y de «Take-home pay a month» (la hoja del ingreso). Es el mismo texto de D3 en la lista de 6l: queda aprobado también para D3.
+  - Con R1 (a) y el texto nuevo del paso 2, los cambios de D3 a «Cuando te pagan, en este orden» y a «Cuando te pagan» del recorrido quedan sin efecto: esos textos salen de la app. Lo demás de D3 sigue.
+  - `per_mo_amt` lleva espacio duro en «al mes» / «a month». No se ve.
+- **No entra:** una sola tarjeta (salvo R1 b), barra y puntos de color, hoja «Tu mes», partes de lo básico, signos «−», nombres nuevos en el recibo, línea que explique «Al mes, en total».
+- **Va en otra tanda:** «Toca pagar el 20» sin mes, con el total en «Pagos de este mes». Adónde va la plata al terminar las deudas (R6 b).
+- **Pruebas:** `pruebas/rtest.py`, r01–r15. La escribe un agente que no construye, y cada caso falla contra la punta. Antes de construir, la suite tiene que pasar en la punta. En `475c08b`: `primerusotest` se cae (espera la primera pregunta y sale la pantalla del nombre, 6l N); `v729test` y `v734test` pasan. El resto de la suite, sin correr. `v734test` cambia a propósito cuatro clics (líneas 29, 53, 56 y 62).
+- **Respuestas de Wilmer (3 oct):** «Vi todas las fotos y estoy de acuerdo con todas las recomendaciones»: R1 a, R2 sí, R3 sí, R4 a, R5 sí, R6 a, R7 sí, R8 sí, R9 sí, los textos y los céntimos. Se construye en `proto/l-cambiar` después de los arreglos de v7.55.
 
 ### S. Cómo se construye la lista aprobada (O, P y Q; plan del 3 oct)
 
