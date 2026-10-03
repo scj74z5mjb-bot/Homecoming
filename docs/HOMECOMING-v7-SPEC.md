@@ -967,9 +967,11 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - Inglés: «What comes in each month» en lugar de «Take-home pay» (la fila y el recibo de Hoy) y de «Take-home pay a month» (la hoja del ingreso). Es el mismo texto de D3 en la lista de 6l: queda aprobado también para D3.
   - Con R1 (a) y el texto nuevo del paso 2, los cambios de D3 a «Cuando te pagan, en este orden» y a «Cuando te pagan» del recorrido quedan sin efecto: esos textos salen de la app. Lo demás de D3 sigue.
   - `per_mo_amt` lleva espacio duro en «al mes» / «a month». No se ve.
+- **Va incluido (aprobado con «todas las recomendaciones»):** «al mes» nunca se separa del monto; «emergencia» no se parte a 320 px; de noche y a 320 px no se sale nada.
+- **Detalles fijados al escribir las pruebas (3 oct; esperan el visto bueno de Wilmer):** un pago hecho el mismo día de pago usa el mismo corte de período que el recibo de hoy; sin lo básico, la lista no lleva total (como la maqueta R8); el consejo va justo debajo del ahorro (como R9); a 360 y 320 px el marco del recorrido puede dejar el total afuera; la bajada de Tu plata («qué hacer cuando te pagan») se queda hasta D3.
 - **No entra:** una sola tarjeta (salvo R1 b), barra y puntos de color, hoja «Tu mes», partes de lo básico, signos «−», nombres nuevos en el recibo, línea que explique «Al mes, en total».
 - **Va en otra tanda:** «Toca pagar el 20» sin mes, con el total en «Pagos de este mes». Adónde va la plata al terminar las deudas (R6 b).
-- **Pruebas:** `pruebas/rtest.py`, r01–r15. La escribe un agente que no construye, y cada caso falla contra la punta. Antes de construir, la suite tiene que pasar en la punta. En `475c08b`: `primerusotest` se cae (espera la primera pregunta y sale la pantalla del nombre, 6l N); `v729test` y `v734test` pasan. El resto de la suite, sin correr. `v734test` cambia a propósito cuatro clics (líneas 29, 53, 56 y 62).
+- **Pruebas:** `pruebas/rtest.py`, r01–r21 y controles rc1–rc9. La escribe un agente que no construye, y cada caso falla contra la punta. Antes de construir, la suite tiene que pasar en la punta. En `475c08b`: `primerusotest` se cae (espera la primera pregunta y sale la pantalla del nombre, 6l N); `v729test` y `v734test` pasan. El resto de la suite, sin correr. `v734test` cambia a propósito cuatro clics (líneas 29, 53, 56 y 62).
 - **Respuestas de Wilmer (3 oct):** «Vi todas las fotos y estoy de acuerdo con todas las recomendaciones»: R1 a, R2 sí, R3 sí, R4 a, R5 sí, R6 a, R7 sí, R8 sí, R9 sí, los textos y los céntimos. Se construye en `proto/l-cambiar` después de los arreglos de v7.55.
 
 ### S. Cómo se construye la lista aprobada (O, P y Q; plan del 3 oct)
@@ -1069,6 +1071,7 @@ Base: las respuestas de Wilmer del 3 oct (O, P, Q) a los 11 arreglos y a D1–D1
   - `revisor-iphone` si algo se ve distinto;
   - `revisor-entrega`.
 - **No comprobado en iPhone:** 6, 7, 10, 4 (la tira) y M.
+- **Detalles fijados al escribir las pruebas de v7.56 (3 oct; esperan el visto bueno de Wilmer):** en 11, con dos deudas, órdenes distintos y la tasa de arriba supuesta, Tu plan queda como hoy hasta que haya texto (v7.58); «Más abajo», al salir de una pantalla y volver, cuenta de nuevo como pantalla nueva; en D9, un préstamo al 0 % cuenta como hoy. Pruebas: `pruebas/lista6l/` (l01–l29) con `listatest.py`, escritas desde este spec por agentes que no construyen.
 
 ## 7. Proceso
 
