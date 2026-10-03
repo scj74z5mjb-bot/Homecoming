@@ -86,12 +86,12 @@ async def main():
     if quiero('c2'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       viejo=await pg.title()
-      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.fill('#sName','Prueba R9')
+      await pg.evaluate("shSettings('sName')"); await pg.wait_for_timeout(300); await pg.fill('#sName','Prueba R9')   # 16a (6l Q): la hoja chica del nombre
       esp=publicar(); await volver(pg); await pg.wait_for_timeout(6000)
       con_hoja=await pg.evaluate("({t:document.title,hoja:sheetOpen(),val:document.getElementById('sName').value,pend:typeof swPend!=='undefined'&&swPend})")
       R['c2_con_hoja']=con_hoja
       assert con_hoja['t']==viejo and con_hoja['hoja'] and con_hoja['val']=='Prueba R9' and con_hoja['pend'] is True,R['c2_con_hoja']
-      await pg.click('[data-action=settings-save]')
+      await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300); await pg.evaluate("closeSheet(true)")   # 16a: «Guardar» vuelve a Ajustes; se cierra para que llegue la versión nueva
       llego=await titulo_en(pg,esp,10000)
       R['c2_al_cerrar']={'llego':llego,'t':await pg.title(),'nombre':await pg.evaluate("S.name")}
       assert llego and R['c2_al_cerrar']['nombre']=='Prueba R9',R['c2_al_cerrar']

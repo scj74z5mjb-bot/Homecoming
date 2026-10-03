@@ -139,7 +139,7 @@ async def main():
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       vistos={}
       for campo,v in (('sFund','0,01'),('sFund','0,1'),('sFund','1'),('sEss','9'*13)):
-        await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.fill('#'+campo,v); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+        await pg.evaluate(f"shSettings('{campo}')"); await pg.wait_for_timeout(300); await pg.fill('#'+campo,v); await pg.click('[data-action=set-save]')   # 16a (6l Q): la hoja chica de ese dato; await pg.wait_for_timeout(400)
         await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(400)
         txt=await pg.evaluate("document.getElementById('view').textContent")
         await pg.reload(); await pg.wait_for_timeout(500); await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)
@@ -168,7 +168,7 @@ async def main():
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       RLO='\u202e'; malo=RLO+'Tar\u0000je\u0007ta\u200b BAC'
       pone="([id,v])=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}"
-      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['sName',RLO+'Ana\u0000']); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(300)
+      await pg.evaluate("shSettings('sName')"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['sName',RLO+'Ana\u0000']); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300)
       await pg.evaluate("shDebt('d1','dName')"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['dName',malo]); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(300)
       await pg.evaluate("shYearly(S.yearly[0].id)"); await pg.wait_for_timeout(300); await pg.evaluate(pone,['yName',malo]); await pg.click('[data-action=yearly-save]'); await pg.wait_for_timeout(300)
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
@@ -280,7 +280,7 @@ async def main():
     # a14 · el día de pago con decimales se redondea igual en todas partes (R8-05)
     if quiero('a14'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
-      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.fill('#sPay','15,5'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(300)
+      await pg.evaluate("shSettings('sPay')"); await pg.wait_for_timeout(300); await pg.fill('#sPay','15,5'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300)
       R['a14']=await pg.evaluate("[S.payday,paydays().next.getDate(),/DTSTART:\\d{6}16T080000/.test(remindersICS()||'')]")
       assert R['a14'][0]==16 and R['a14'][1]==16 and R['a14'][2],R['a14']
       allerr+=errs; await ctx.close()

@@ -315,13 +315,14 @@ async def n06(nueva):
     await pg.evaluate("S.tips={debts:true,money:true,progress:true};save(true)")
     # Ajustes: nombre
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
+    await pg.click('#sheet .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q): «Cómo te llamo» abre su hoja chica
     await pg.evaluate(OBS, 'sName')
     await tecleado(pg, 'sName', 'S' * 30)
     R['ajustes_30'] = await pg.evaluate("[document.getElementById('sName').value.length, __sh.n]")
     await pg.keyboard.type('Z', delay=5); await esperar(pg, 100)
     R['ajustes_31'] = await pg.evaluate("[document.getElementById('sName').value.length, __sh.n]")
     R['ok_ajustes_30_y_sacude_en_la_31'] = R['ajustes_30'] == [30, 0] and R['ajustes_31'][0] == 30 and R['ajustes_31'][1] >= 1
-    await pg.fill('#sName', 'Q' * 60); await pg.click('[data-action=settings-save]'); await esperar(pg, 500)
+    await pg.fill('#sName', 'Q' * 60); await pg.click('[data-action=set-save]'); await esperar(pg, 500)
     R['ok_ajustes_pegado_30'] = await pg.evaluate("S.name.length") == 30
     await cerrar_hoja(pg)
     # hoja de deuda
@@ -526,8 +527,9 @@ async def n09(nueva):
         await pg.reload(); await esperar(pg, 800)
         R['ok_recarga'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, ' + raro and await pg.evaluate("S.name") == raro
         await pg.click('header [data-action=settings]'); await esperar(pg, 450)
+        await pg.click('#sheet .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q)
         R['ok_ajustes_campo'] = await pg.evaluate("document.getElementById('sName').value") == raro
-        await pg.fill('#sName', 'Wil 😎'); await pg.click('[data-action=settings-save]'); await esperar(pg, 500)
+        await pg.fill('#sName', 'Wil 😎'); await pg.click('[data-action=set-save]'); await esperar(pg, 500)
         R['ok_ajustes_emoji'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, Wil 😎'
     else:
         for k in ('ok_revelacion_con_el_nombre_como_texto', 'ok_revelacion_sin_html', 'ok_hoy', 'ok_recarga', 'ok_ajustes_campo', 'ok_ajustes_emoji'):

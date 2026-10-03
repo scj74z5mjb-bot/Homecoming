@@ -304,7 +304,157 @@ async def q10(nueva):
 
 CASOS_Q = {'q01': q01, 'q02': q02, 'q03': q03, 'q04': q04, 'q05': q05, 'q06': q06, 'q07': q07, 'q08': q08, 'q09': q09, 'q10': q10}
 
-# (los casos de Ajustes y de 12.1 se agregan abajo)
+
+# ---------- 16a: Ajustes, una fila por dato ----------
+def est_ajustes(**k):
+    e = estado_viejo([PROPIA()], budget=60000, planDone=True)
+    e.update({'name': '', 'salary': 1450000, 'hours': 173, 'essentials': 800000, 'payday': 24, 'theme': 'light'})
+    e['fund'] = {'balance': 0, 'monthly': 60000}
+    e.update(k); return e
+
+
+async def abrir_ajustes(pg):
+    await pg.click('header [data-action=settings]'); await esperar(pg, 500)
+
+
+async def filas(pg):
+    return await pg.evaluate("""[...document.querySelectorAll('#sheetBody .door')].map(b=>b.innerText.replace(/\s+/g,' ').replace('›','').trim())""")
+
+
+async def titulo(pg):
+    return await pg.evaluate("(document.querySelector('#sheetBody h3')||{}).textContent||''")
+
+
+async def fila(pg, texto):
+    await pg.click(f'#sheetBody .door:has-text("{texto}")'); await esperar(pg, 500)
+
+
+async def q11(nueva):
+    """(16a) la hoja de Ajustes: una fila por dato con el valor a la derecha y «›», en este orden; nombre vacío «—»; montos con money();
+       sin campos en la hoja; después «Tu respaldo» y «Más». De noche igual."""
+    ctx, pg, errs = await nueva(); R = {}
+    await inyectar(pg, est_ajustes())
+    await abrir_ajustes(pg)
+    R['filas'] = await filas(pg)
+    R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡800,000',
+                                       'Día de pago 24', 'Ahorro al mes ₡60,000', 'Idioma Español', 'Tema Claro']
+    R['ok_respaldo_y_mas'] = len(R['filas']) == 10 and R['filas'][8] == 'Tu respaldo' and R['filas'][9].startswith('Más')
+    R['ok_sin_campos'] = await pg.evaluate("document.querySelectorAll('#sheetBody input').length") == 0
+    R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody .door')].every(b=>b.querySelector('.chev'))")
+    await pg.evaluate("S.theme='dark';save();applyTheme();shSettings()"); await esperar(pg, 400)
+    R['ok_noche_tema_oscuro'] = (await filas(pg))[7] == 'Tema Oscuro'
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q12(nueva):
+    """(16a) «Cómo te llamo»: abre una hoja chica con ese solo campo y «Guardar»; guarda limpio y con tope 30; vuelve a Ajustes con el valor; Hoy saluda.
+       HTML como texto. Vacío vuelve a «—»."""
+    ctx, pg, errs = await nueva(); R = {}
+    await inyectar(pg, est_ajustes())
+    await abrir_ajustes(pg); await fila(pg, 'Cómo te llamo')
+    R['titulo'] = await titulo(pg)
+    R['ok_hoja_chica'] = R['titulo'] == 'Cómo te llamo' and await pg.evaluate("document.querySelectorAll('#sheetBody input').length") == 1 and await pg.locator('#sName').count() == 1
+    R['ok_un_boton'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody button.btn')].map(b=>b.textContent)") == ['Guardar']
+    await pg.evaluate("document.getElementById('sName').value='  Ana\u200E <b>x</b> 123456789012345678901234567890'")
+    await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+    R['vuelve'] = await titulo(pg)
+    R['ok_vuelve_a_ajustes'] = R['vuelve'] == 'Ajustes'
+    R['S_name'] = await pg.evaluate("S.name")
+    R['ok_limpio_y_tope_30'] = R['S_name'] == 'Ana <b>x</b> 123456789012345678'[:30] and len(R['S_name']) <= 30
+    R['ok_fila_con_nombre'] = (await filas(pg))[0] == 'Cómo te llamo ' + R['S_name'].strip()
+    R['ok_sin_html'] = await pg.evaluate("document.querySelectorAll('#sheetBody .door b').length") == 0
+    await cerrar_hoja(pg); await ir(pg, 'today')
+    R['ok_hoy_saluda'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, ' + R['S_name']
+    R['ok_nameAsked'] = await pg.evaluate("S.nameAsked") is True
+    await abrir_ajustes(pg); await fila(pg, 'Cómo te llamo'); await pg.fill('#sName', ''); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+    R['ok_vacio_raya'] = (await filas(pg))[0] == 'Cómo te llamo —'
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q13(nueva):
+    """(16a) los números, cada uno en su hoja, con la misma validación de antes: salario 0 no se guarda; «1,200,000» sí; horas vacías → 173;
+       día 45 → 31 y 0 → 1; ahorro 75000.6 → 75001; lo básico. Cada uno vuelve a Ajustes con el valor nuevo."""
+    ctx, pg, errs = await nueva(); R = {}
+    await inyectar(pg, est_ajustes(hours=160))
+    await abrir_ajustes(pg)
+
+    async def poner(rotulo, campo, valor):
+        await fila(pg, rotulo)
+        ok = await pg.locator('#' + campo).count() == 1 and await titulo(pg) == rotulo
+        await pg.fill('#' + campo, valor); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+        return ok and await titulo(pg) == 'Ajustes'
+    R['ok_sal0'] = await poner('Lo que te llega al mes', 'sSal', '0') and await pg.evaluate("S.salary") == 1450000
+    R['ok_sal'] = await poner('Lo que te llega al mes', 'sSal', '1,200,000') and await pg.evaluate("S.salary") == 1200000
+    R['ok_hrs'] = await poner('Horas que trabajás al mes', 'sHrs', '') and await pg.evaluate("S.hours") == 173
+    R['ok_ess'] = await poner('Lo básico al mes', 'sEss', '500000') and await pg.evaluate("S.essentials") == 500000
+    R['ok_dia45'] = await poner('Día de pago', 'sPay', '45') and await pg.evaluate("S.payday") == 31
+    R['ok_dia0'] = await poner('Día de pago', 'sPay', '0') and await pg.evaluate("S.payday") == 1
+    R['ok_ahorro'] = await poner('Ahorro al mes', 'sFund', '75000.6') and await pg.evaluate("S.fund.monthly") == 75001
+    R['filas'] = (await filas(pg))[:6]
+    R['ok_filas_nuevas'] = R['filas'] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,200,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡500,000', 'Día de pago 1', 'Ahorro al mes ₡75,001']
+    await pg.reload(); await esperar(pg, 700)
+    R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 1, 75001]
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q14(nueva):
+    """(16a) «Guardar» sin tocar el campo no pisa lo que llegó de otro teléfono con la hoja abierta (v7.43, syn-06), campo por campo."""
+    ctx, pg, errs = await nueva(); R = {}
+    await inyectar(pg, est_ajustes())
+    await abrir_ajustes(pg); await fila(pg, 'Lo que te llega al mes')
+    await pg.evaluate("S.salary=999000;S.hours=150")
+    await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+    R['ok_no_pisa'] = await pg.evaluate("[S.salary,S.hours]") == [999000, 150]
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q15(nueva):
+    """(16a) Idioma y Tema abren una hoja con el control segmentado de hoy: English cambia la hoja y, al volver, Ajustes está en inglés;
+       Oscuro pone el tema y la fila dice «Oscuro»."""
+    ctx, pg, errs = await nueva(); R = {}
+    await inyectar(pg, est_ajustes())
+    await abrir_ajustes(pg); await fila(pg, 'Tema')
+    R['ok_tema_hoja'] = await titulo(pg) == 'Tema' and await pg.locator('#sheetBody [data-action=theme-set]').count() == 3
+    await pg.click('#sheetBody [data-action=theme-set][data-t=dark]'); await esperar(pg, 400)
+    R['ok_tema_puesto'] = await pg.evaluate("S.theme") == 'dark' and await titulo(pg) == 'Tema'
+    await pg.click('#shade', position={'x': 195, 'y': 8}); await esperar(pg, 500)
+    R['ok_vuelve_tema'] = await titulo(pg) == 'Ajustes' and (await filas(pg))[7] == 'Tema Oscuro'
+    await fila(pg, 'Idioma')
+    R['ok_idioma_hoja'] = await titulo(pg) == 'Idioma' and await pg.locator('#sheetBody [data-action=lang]').count() == 2
+    await pg.click('#sheetBody [data-action=lang][data-l=en]'); await esperar(pg, 400)
+    R['ok_hoja_en_ingles'] = await titulo(pg) == 'Language'
+    await pg.click('#shade', position={'x': 195, 'y': 8}); await esperar(pg, 500)
+    R['vuelve'] = [await titulo(pg), (await filas(pg))[6:8]]
+    R['ok_ajustes_en_ingles'] = R['vuelve'] == ['Settings', ['Language English', 'Theme Dark']]
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q16(nueva):
+    """(16a) desde el recibo de Tu plata, «Lo que te llega al mes» abre la hoja chica del salario y vuelve al recibo; a 320 px, de día y de noche,
+       ninguna fila de Ajustes se sale ni se corta."""
+    ctx, pg, errs = await nueva(); R = {}
+    await inyectar(pg, est_ajustes())
+    await pg.evaluate("shUntil()"); await esperar(pg, 500)
+    await pg.click('#sheetBody [data-action=settings][data-f=sSal]'); await esperar(pg, 500)
+    R['ok_abre_salario'] = await titulo(pg) == 'Lo que te llega al mes' and await pg.locator('#sSal').count() == 1
+    await pg.fill('#sSal', '1300000'); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+    R['ok_vuelve_al_recibo'] = await pg.locator('#sheetBody .receipt').count() == 1 and '₡1,300,000' in await pg.inner_text('#sheetBody .receipt') and await pg.evaluate("S.salary") == 1300000
+    await ctx.close()
+    for W in (320, 360, 390):
+        for th in ('light', 'dark'):
+            ctx, pg, e2 = await nueva(W=W); errs += e2
+            await inyectar(pg, est_ajustes(name='Wilmer Alberto Rodríguez Pé', salary=123456789, essentials=98765432, theme=th, lang='es'))
+            await abrir_ajustes(pg)
+            mal = await pg.evaluate("""(()=>{const W=innerWidth,o=[];document.querySelectorAll('#sheetBody .door').forEach(b=>{const r=b.getBoundingClientRect();
+              b.querySelectorAll('.dl,.val,.chev').forEach(x=>{const q=x.getBoundingClientRect();if(q.right>W-15.5||q.left<15.5||x.scrollWidth>x.clientWidth+1)o.push(b.innerText.slice(0,30)+' '+x.className);});});
+              const s=document.getElementById('sheet');if(s.scrollWidth>s.clientWidth+1)o.push('sheet scroll');return o})()""")
+            R[f'ok_{W}_{th}'] = mal == []
+            if mal: R[f'mal_{W}_{th}'] = mal
+            await ctx.close()
+    R['errores'] = errs; return R
+
+
+CASOS_Q.update({'q11': q11, 'q12': q12, 'q13': q13, 'q14': q14, 'q15': q15, 'q16': q16})
 
 
 async def principal():

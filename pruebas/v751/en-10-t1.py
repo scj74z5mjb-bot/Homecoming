@@ -25,17 +25,18 @@ async def main():
     for lang in ('es','en'):
       ctx,pg,errs=await nueva()
       await pg.evaluate("S.lang=%r;save();render()"%lang); await pg.wait_for_timeout(200)
-      # Ajustes bajado hasta el final, cerrar tocando afuera
-      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(350)
+      # Ajustes bajado hasta el final, cerrar tocando afuera (16a, 6l Q: Ajustes ya es corto; la hoja larga de esa familia es «Más», detrás de Ajustes)
+      await pg.evaluate("shSettings();shMore()"); await pg.wait_for_timeout(350)
       await pg.evaluate("const sh=$('sheet');sh.scrollTop=sh.scrollHeight"); await pg.wait_for_timeout(100)
       fondo=await pg.evaluate("$('sheet').scrollTop")
       await pg.click('#shade',position={'x':10,'y':10}); await pg.wait_for_timeout(350)
+      if await pg.evaluate("sheetOpen()"): await pg.click('#shade',position={'x':10,'y':10}); await pg.wait_for_timeout(350)   # «Más» vuelve a Ajustes; otro toque la cierra
       cerrada=await pg.evaluate("!sheetOpen()")
       # «Hasta que te paguen» desde Hoy
       await pg.evaluate("shUntil()"); await pg.wait_for_timeout(350)
       until=await medir(pg)
-      # Ajustes al fondo → «Debés en total» directo, sin cerrar (una hoja desde otra)
-      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(350)
+      # «Más» al fondo → «Debés en total» directo, sin cerrar (una hoja desde otra)
+      await pg.evaluate("closeSheet(true);shMore()"); await pg.wait_for_timeout(350)
       await pg.evaluate("const sh=$('sheet');sh.scrollTop=sh.scrollHeight"); await pg.wait_for_timeout(100)
       await pg.evaluate("shTotal()"); await pg.wait_for_timeout(350)
       total=await medir(pg)
@@ -48,7 +49,7 @@ async def main():
       assert until['alto']>until['ventana'],('la hoja cabe entera; la prueba no mide nada',R[lang])
       assert until['scroll']==0 and until['tituloY']>=0,R[lang]
       assert total['scroll']==0 and total['tituloY']>=0,R[lang]
-      assert campo[1]=='sPay' and campo[0]>0,R[lang]
+      assert campo[1]=='sPay',R[lang]   # 16a (6l Q): el día de pago está solo en su hoja chica, arriba: no hay que bajar
       allerr+=errs; await ctx.close()
     R['errores_consola']=allerr
     assert not allerr,allerr

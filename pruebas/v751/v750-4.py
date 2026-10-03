@@ -63,10 +63,10 @@ async def main():
       for modo in MODOS:
         for W in ANCHOS:
           ctx,pg,errs=await nueva(W=W); await bienvenida(pg)
-          await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300)
-          await poner(pg,'#sEss',N21,modo); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+          await pg.evaluate("shSettings('sEss')"); await pg.wait_for_timeout(300)   # 16a (6l Q): la hoja chica de lo básico
+          await poner(pg,'#sEss',N21,modo); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)
           e0=await pg.evaluate("S.essentials")
-          await pg.evaluate("closeSheet(true);shSettings()"); await pg.wait_for_timeout(300)
+          await pg.evaluate("closeSheet(true);shSettings('sEss')"); await pg.wait_for_timeout(300)
           campo_aj=await pg.evaluate("$('sEss').value")
           await pg.evaluate("closeSheet(true);shEss()"); await pg.wait_for_timeout(400)
           campo=await pg.evaluate("$('eEss').value")
@@ -88,8 +88,8 @@ async def main():
       res={}
       for W in ANCHOS:
         ctx,pg,errs=await nueva(W=W); await bienvenida(pg)
-        await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300)
-        await pg.fill('#sEss',N21); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+        await pg.evaluate("shSettings('sEss')"); await pg.wait_for_timeout(300)
+        await pg.fill('#sEss',N21); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)
         # el consejo de Tu plata (6l G) se abre a los 700 ms y con un paso abierto los paños no dejan tocar afuera:
         # con la máquina cargada el toque de abajo llegaba después y se lo comía el recorrido. Se da por visto.
         await pg.evaluate("closeSheet(true);S.tips=S.tips||{};S.tips[tipKey('savings')]=true;tab='savings';render()"); await pg.wait_for_timeout(300)
@@ -99,8 +99,8 @@ async def main():
         await pg.evaluate("closeSheet(true);shEss()"); await pg.wait_for_timeout(400)
         await pg.click('[data-action=ess-save]'); await pg.wait_for_timeout(600)
         e2=await pg.evaluate("(S.earned||[]).slice()")
-        await pg.evaluate("closeSheet(true);shSettings()"); await pg.wait_for_timeout(300)
-        await pg.fill('#sEss','800000'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+        await pg.evaluate("closeSheet(true);shSettings('sEss')"); await pg.wait_for_timeout(300)
+        await pg.fill('#sEss','800000'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)
         await pg.reload(); await pg.wait_for_timeout(500)
         e3=await pg.evaluate("(S.earned||[]).slice()")
         r={'tras_ahorro':e1,'tras_lo_basico_sin_tocar':e2,'tras_corregir_y_recargar':e3,'esenciales':await pg.evaluate("S.essentials"),'errores':errs}
@@ -238,7 +238,7 @@ async def main():
       async def campos(abrir,ids):
         await pg.evaluate("closeSheet(true);"+abrir); await pg.wait_for_timeout(350)
         for i in ids: vistos[i]=await pg.evaluate("i=>$(i)?$(i).value:null",i)
-      await campos("shSettings()",['sSal','sHrs','sEss','sPay','sFund'])
+      for i in ['sSal','sHrs','sEss','sPay','sFund']: await campos(f"shSettings('{i}')",[i])   # 16a (6l Q): cada dato en su hoja chica
       await campos("shEss()",['eEss'])
       # con más de 2 decimales tampoco cambia nada: se ve igual y Guardar sin tocar no lo redondea
       await pg.click('[data-action=ess-save]'); await pg.wait_for_timeout(400)

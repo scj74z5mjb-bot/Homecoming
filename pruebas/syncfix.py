@@ -190,9 +190,9 @@ async def hojas_abiertas(b,api):
   await A.sync(); await B.sync()
   d1=json.loads(await B.ev("JSON.stringify(S.debts.find(d=>d.id==='d1'))"))
   R['deuda_saldo_de_B_se_queda']=d1['balance']==620000-30000; R['deuda_nombre_de_A']=d1['name']=='Tarjeta BAC (Ana)'
-  await A.ev("FZ.clean();shSettings()")
+  await A.ev("FZ.clean();shSettings('sEss')")   # 16a (6l Q): la hoja chica de lo básico
   await B.ev("S.salary=1600000;save(true)"); await B.sync(); await A.sync()
-  await A.ev("$('sEss').value='700000';FZ.click('[data-action=settings-save]');FZ.clean()")
+  await A.ev("$('sEss').value='700000';FZ.click('[data-action=set-save]');FZ.clean()")
   await A.sync(); await B.sync()
   R['ajustes_salario_de_B_se_queda']=await B.ev("S.salary===1600000"); R['ajustes_lo_basico_de_A']=await B.ev("S.essentials===700000")
   yid=await A.ev("S.yearly[0].id")

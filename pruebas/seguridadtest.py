@@ -163,7 +163,7 @@ try:
         step(B, 'llega uno bueno', "(async()=>{while(syncBusy)await new Promise(r=>setTimeout(r,20));await syncNow();})()", 1500)
         R['9_bueno_vuelve_a_entrar'] = B.evaluate("S.salary===1234567&&syncMsg===''")
         # 11) un monto de 400 dígitos no queda infinito
-        B.evaluate("shSettings();$('sSal').value='9'.repeat(400);document.querySelector('[data-action=settings-save]').click()")
+        B.evaluate("shSettings('sSal');$('sSal').value='9'.repeat(400);document.querySelector('[data-action=set-save]').click()")   # 16a (6l Q): la hoja chica del salario
         R['11_monto_infinito'] = B.evaluate("isFinite(S.salary)&&S.salary===1234567")
         ca.close(); cb.close()
 

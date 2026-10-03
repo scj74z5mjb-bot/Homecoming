@@ -28,7 +28,7 @@ async def main():
     await pg.click('#untilCard .door'); await w(pg)
     await pg.click('.receipt .rc-row:nth-child(1) .rc-edit'); await w(pg,500)
     R['income_focuses_salary']=await pg.evaluate("document.activeElement&&document.activeElement.id")=='sSal'
-    await pg.click('[data-action=settings-save]'); await w(pg)
+    await pg.click('[data-action=set-save]'); await w(pg)   # 16a (6l Q): la hoja chica del salario
     s=await st(pg); R['settings_save_returns_to_receipt']=s['sheet'] and s['cur']=='until' and s['stack']==0
     await pg.click('.receipt .rc-row:nth-child(2) .rc-edit'); await w(pg)
     await pg.fill('#eEss','810000'); await pg.click('[data-action=ess-save]'); await w(pg)

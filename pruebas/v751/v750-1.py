@@ -67,7 +67,8 @@ async def main():
     # 2 · Ajustes: cambiar solo el día de pago no toca tu nombre
     if quiero('ajustes'):
       ctx,pg,errs=await nueva(); await con_emojis(pg)
-      await pg.click('[data-action=settings]'); await pg.wait_for_timeout(300); await pg.fill('#sPay','20'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+      await pg.click('[data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('#sheet .door[data-k=pay]'); await pg.wait_for_timeout(400)   # 16a (6l Q): la hoja chica del día de pago
+      await pg.fill('#sPay','20'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       r=R['ajustes_solo_dia']={'nombre':cp(await pg.evaluate("S.name")),'dia':await pg.evaluate("S.payday"),'saludo':await pg.evaluate("document.querySelector('#view h1').innerText")}
       assert r['nombre']==cp(NOMBRE) and r['dia']==20 and r['saludo']=='Hola, '+NOMBRE,r
       allerr+=errs; await ctx.close()

@@ -38,7 +38,7 @@ async def main():
     await bienvenida(pg)
     R['hoy_es']=await pg.evaluate(LABELS)
     assert R['hoy_es']['tema']==espera(R['hoy_es'],ESP) and R['hoy_es']['ajustes']=='Ajustes',R['hoy_es']
-    await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.click('[data-action=lang][data-l=en]'); await pg.wait_for_timeout(300); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
+    await pg.evaluate("shSettings();shSetField('lang')"); await pg.wait_for_timeout(300); await pg.click('[data-action=lang][data-l=en]')   # 16a (6l Q): Idioma en su hoja chica; await pg.wait_for_timeout(300); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
     R['hoy_en']=await pg.evaluate(LABELS)
     assert R['hoy_en']['lang']=='en' and R['hoy_en']['tema']==espera(R['hoy_en'],ING) and R['hoy_en']['ajustes']=='Settings',R['hoy_en']
     # en las cuatro pestañas

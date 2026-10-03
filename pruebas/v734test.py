@@ -70,7 +70,7 @@ async def main():
     R['agui_suggests']=await pg.evaluate("t('agui_plan',{amount:'a',fund:'b',debt:'c',name:'d',you:'e'}).includes('te sugiero')")
     await pg.evaluate("shEss()"); await w(pg); te=await pg.inner_text('#sheetBody')
     R['ess_examples']='pulpería' in te and 'ya están en Deudas' in te and 'lo de vez en cuando' in te
-    await pg.evaluate("closeSheet(true);shSettings()"); await w(pg); R['settings_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#sheetBody')
+    await pg.evaluate("closeSheet(true);shSettings('sSal')"); await w(pg); R['settings_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#sheetBody')
     await pg.evaluate("closeSheet(true)")
     ics=await pg.evaluate("remindersICS()"); R['ics_payday']='UID:homecoming-payday' in ics and 'Hoy te pagan' in ics and ics.count('BEGIN:VEVENT')==await pg.evaluate("S.debts.filter(d=>d.balance>0).length")+1
     await pg.evaluate("S.tips={debts:1,progress:1,savings:true};save();tab='today';render()"); await w(pg)

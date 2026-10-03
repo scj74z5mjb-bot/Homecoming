@@ -415,6 +415,7 @@ h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-ti
 /* unión · Hoy A y Progreso B usan la puerta única de door() (spec 6l A, F4) con la escala B: 17 px la puerta, 14 px su segunda línea */
 .door{font-size:var(--t-lectura)}.door small{font-size:var(--t-rotulo)}
 .door .val{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums} /* «Tu álbum › 9 de 26»: el valor va junto a la flecha */
+.door.wrapv .val{flex:0 1 auto;min-width:0;max-width:55%;white-space:normal;overflow-wrap:anywhere;text-align:right} /* 16a · tu nombre en la fila de Ajustes: si es largo, baja de renglón en vez de salirse a 320 px */
 .focus-card .door{margin-top:10px}
 .card.fila{padding:8px 22px}.card.fila .door{margin-top:0;border-top:0;padding-top:6px} /* «¿Te cayó plata extra?»: la tarjeta es solo la puerta, sin raya arriba */
 /* Hoy A: el número grande es el pago que sigue; las tarjetas chicas llevan un dato de lectura en negrita (no compite con el grande) */
@@ -850,7 +851,7 @@ es:{
   f_amount:"Monto", fund_toast_add:"Ahorro actualizado: {fund}.", fund_toast_use:"Anotado. Te quedan {fund}.",
   sh_yearly_h:"Gasto del año", f_month:"Mes en que se paga", month_names:"enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre",
   sh_settings_h:"Ajustes", aria_theme:"Tema: {state}", aria_settings:"Ajustes", /* v7.51 · R6-01 · botones del encabezado en el idioma de la app; el del tema dice cuál está puesto */ set_lang:"Idioma", set_theme:"Tema", th_auto:"Auto", th_light:"Claro", th_dark:"Oscuro",
-  set_numbers:"Tus números", f_salary:"Lo que te llega al mes", f_hours:"Horas que trabajás al mes", f_ess:"Lo básico al mes", f_payday:"Día de pago", f_fundm:"Ahorro al mes",
+  f_salary:"Lo que te llega al mes", f_hours:"Horas que trabajás al mes", f_ess:"Lo básico al mes", f_payday:"Día de pago", f_fundm:"Ahorro al mes",
   set_check:"Textos revisados: {n} en español y {m} en inglés.", set_reset:"Borrar todo y empezar de cero",
   data_hint_sync:"Además del respaldo automático, podés descargar un archivo de respaldo cuando querás.", set_sync_door:"Tu respaldo", set_more:"Más", set_more_sub:"Moneda, ejemplos, archivos y recorrido", sy_off_hint:"Tus números se guardan cerrados en nuestro servidor, con una llave que solo tienen tus teléfonos. Nosotros no la podemos abrir. Sirve si perdés el teléfono, si usás dos o si llevan las cuentas en pareja.", sy_on_btn:"Activar respaldo automático", sy_join_btn:"Tengo un código o una clave", ob_join:"Ya uso Homecoming en otro teléfono",
   sy_key_h:"Tu clave de rescate", sy_key_b:"Anotala en papel o guardala fuera de este teléfono. Es la única forma de recuperar tus datos si perdés todos tus teléfonos. Nosotros no la tenemos y no la podemos recuperar.", sy_copy:"Copiar", sy_copied:"Copiada.", sy_saved_btn:"Ya la guardé",
@@ -1250,7 +1251,7 @@ en:{
   f_amount:"Amount", fund_toast_add:"Savings updated: {fund}.", fund_toast_use:"Saved. You have {fund} left.",
   sh_yearly_h:"Yearly cost", f_month:"Month it is paid", month_names:"January,February,March,April,May,June,July,August,September,October,November,December",
   sh_settings_h:"Settings", aria_theme:"Theme: {state}", aria_settings:"Settings", set_lang:"Language", set_theme:"Theme", th_auto:"Auto", th_light:"Light", th_dark:"Dark",
-  set_numbers:"Your numbers", f_salary:"Take-home pay a month", f_hours:"Hours you work a month", f_ess:"Essentials a month", f_payday:"Payday", f_fundm:"Savings a month",
+  f_salary:"Take-home pay a month", f_hours:"Hours you work a month", f_ess:"Essentials a month", f_payday:"Payday", f_fundm:"Savings a month",
   set_check:"Strings checked: {n} in Spanish and {m} in English.", set_reset:"Erase everything and start over",
   data_hint_sync:"Besides the automatic backup, you can download a backup file whenever you want.", set_sync_door:"Your backup", set_more:"More", set_more_sub:"Currency, samples, files and tour", sy_off_hint:"Your numbers are stored locked on our server, with a key that only your phones have. We cannot open it. It helps if you lose your phone, use two, or keep the accounts as a couple.", sy_on_btn:"Turn on automatic backup", sy_join_btn:"I have a code or a key", ob_join:"I already use Homecoming on another phone",
   sy_key_h:"Your rescue key", sy_key_b:"Write it on paper or keep it somewhere other than this phone. It is the only way to get your data back if you lose all your phones. We do not have it and cannot recover it.", sy_copy:"Copy", sy_copied:"Copied.", sy_saved_btn:"I saved it",
@@ -2471,19 +2472,29 @@ function shEss(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>${
   ${field('eEss',t('f_ess'),S.essentials||'')}
   <div class="btnrow"><button class="btn wide" data-action="ess-save">${t('save')}</button></div>`);setTimeout(()=>{const f=$('eEss');if(f)f.focus();},300);}
 
-/* v7.52 · Ajustes B (spec 6l, F5): solo lo tuyo. Idioma y tema arriba; nombre y tus números con un solo «Guardar»; al final dos puertas:
-   «Tu respaldo» (las hojas de 6j siguen igual detrás) y «Más» (moneda, ejemplos, archivos, recorrido y, de último y en rojo, «Borrar todo»). */
-function shSettings(fo){const c=i18nCheck();
+/* v7.52 · Ajustes B (spec 6l, F5): solo lo tuyo; al final dos puertas: «Tu respaldo» (las hojas de 6j siguen igual detrás) y «Más» (moneda, ejemplos, archivos, recorrido y, de último y en rojo, «Borrar todo»).
+   spec 6l Q (16a, Wilmer 3 oct: «opción a, definitivamente») · una fila por dato: el dato a la izquierda, el valor a la derecha (montos con money(), nombre vacío «—») y «›».
+   Tocar una fila abre una hoja chica con ese solo campo y «Guardar», que vuelve a Ajustes como las demás hojas hijas; Idioma y Tema, con el control segmentado de siempre.
+   Cada campo se guarda con la misma regla que tenía el «Guardar» único de antes (settings-save), y solo si lo cambiaste (syn-06) */
+const SET_F={name:['f_myname','sName'],sal:['f_salary','sSal'],hrs:['f_hours','sHrs'],ess:['f_ess','sEss'],pay:['f_payday','sPay'],fund:['f_fundm','sFund'],lang:['set_lang'],theme:['set_theme']};
+function setVal(k){return k==='name'?(S.name?esc(S.name):'—'):k==='sal'?money(S.salary):k==='hrs'?fmtIn(S.hours):k==='ess'?money(S.essentials):k==='pay'?esc(String(S.payday)):k==='fund'?money(S.fund.monthly):k==='lang'?(S.lang==='en'?'English':'Español'):t('th_'+(['auto','light','dark'].includes(S.theme)?S.theme:'auto'));}
+function shSettings(fo){const c=i18nCheck(),k0=fo&&Object.keys(SET_F).find(k=>SET_F[k][1]===fo);if(k0){shSetField(k0);return;} /* 16a · «Lo que te llega» o «Ahorro» desde el recibo de Tu plata abren directo la hoja chica de ese dato, que vuelve al recibo */
   openSheet(`<span class="card-art">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
-  <div><label>${t('set_lang')}</label><div class="seg"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div></div>
-  <div><label>${t('set_theme')}</label><div class="seg">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" aria-pressed="${S.theme===x}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div></div>
-  <h3 style="margin-top:22px">${t('set_numbers')}</h3>
-  <div><label for="sName">${t('f_myname')}</label><input id="sName" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.name)}"></div>
-  <div class="two">${field('sSal',t('f_salary'),S.salary)}${field('sHrs',t('f_hours'),S.hours)}</div><p class="hint">${t('sal_hint')}</p>
-  <div class="two">${field('sEss',t('f_ess'),S.essentials)}${field('sPay',t('f_payday'),S.payday)}</div>
-  ${field('sFund',t('f_fundm'),S.fund.monthly)}
-  <div class="btnrow"><button class="btn wide" data-action="settings-save">${t('save')}</button></div>
-  <div class="doors">${door('sync-sheet',t('set_sync_door'))}${door('more',`${t('set_more')}<small>${t('set_more_sub')}</small>`)}</div>`,{k:'settings',f:()=>shSettings()},fo?'#'+fo:null);}
+  <div class="doors set-rows">${Object.keys(SET_F).map(k=>door('set-f',t(SET_F[k][0]),k==='name'?'wrapv':'',` data-k="${k}"`,setVal(k))).join('')}${door('sync-sheet',t('set_sync_door'))}${door('more',`${t('set_more')}<small>${t('set_more_sub')}</small>`)}</div>`,{k:'settings',f:()=>shSettings()});}
+function shSetField(k){const F=SET_F[k];if(!F)return;const L=t(F[0]);let body;
+  if(k==='lang')body=`<div class="seg" role="group" aria-label="${L}"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div>`;
+  else if(k==='theme')body=`<div class="seg" role="group" aria-label="${L}">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" aria-pressed="${S.theme===x}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div>`;
+  else body=(k==='name'?`<div><label for="sName">${L}</label><input id="sName" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.name)}"></div>`:field(F[1],L,{sal:S.salary,hrs:S.hours,ess:S.essentials,pay:S.payday,fund:S.fund.monthly}[k]))
+    +(k==='sal'?`<p class="hint">${t('sal_hint')}</p>`:'')+`<div class="btnrow"><button class="btn wide" data-action="set-save" data-k="${k}">${t('save')}</button></div>`;
+  openSheet(`<h3>${L}</h3>${body}`,{k:'set:'+k,f:()=>shSetField(k)});}
+function setSave(k){
+  if(k==='name'){S.name=cleanName(($('sName')||{}).value).slice(0,30);S.nameAsked=true;}
+  else if(k==='sal'){if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}}
+  else if(k==='hrs'){if(edited('sHrs'))S.hours=num('sHrs')||173;}
+  else if(k==='ess'){if(edited('sEss'))S.essentials=num('sEss');}
+  else if(k==='pay'){if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1));} /* v7.50 · «15,5» daba 15 en Hoy y 16 en el calendario (R8-05) */
+  else if(k==='fund'){if(edited('sFund'))S.fund.monthly=Math.round(num('sFund'));}
+  save();closeSheet();render(true);}
 function shSync(){openSheet(`<h3>${t('set_sync_door')}</h3>${syncBlock()}`,{k:'sync',f:shSync});}
 function shMore(){openSheet(`<h3>${t('set_more')}</h3>
   <div><label>${t('set_currency')}</label><div class="chips">${['₡','$','€','£','MX$'].map(c=>`<button class="chip ${S.cur===c?'on':''}" aria-pressed="${S.cur===c}" data-action="currency" data-c="${c}">${c}</button>`).join('')}</div><p class="hint">${t('currency_hint')}</p></div>
@@ -2679,12 +2690,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
       for(const id in keep){const el=$(id);if(!el)continue;if(el.type==='checkbox'){el.checked=keep[id];if(id==='wUnk'&&keep[id])el.dispatchEvent(new Event('change',{bubbles:true}));}else el.value=keep[id];}
       if(wtv){const tb=document.querySelector(`#wType [data-v="${wtv}"]`);if(tb&&!tb.classList.contains('on'))tb.click();}
       if($('wBudgetR'))wizBudgetPreview();if($('wFundR'))wizFundPreview();for(const id in kerr){const e=$(id);if(e)e.textContent=kerr[id];}break;}
-    case 'theme-set':S.theme=b.dataset.t;save();applyTheme();shSettings();render(true);break;
+    case 'theme-set':S.theme=b.dataset.t;save();applyTheme();if(SHCUR&&SHCUR.k==='set:theme')shSetField('theme');else shSettings();render(true);break; /* 16a · se queda en la hoja chica; al volver, Ajustes ya lo dice */
     case 'settings':shSettings(b.dataset.f);break;
     case 'sync-sheet':shSync();break; /* v7.52 · Ajustes B */
     case 'more':shMore();break;
-    case 'lang':S.lang=b.dataset.l;save();shSettings();render(true);break;
-    case 'settings-save':S.name=cleanName(($('sName')||{}).value).slice(0,30);S.nameAsked=true;if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}if(edited('sHrs'))S.hours=num('sHrs')||173;if(edited('sEss'))S.essentials=num('sEss');if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1)); /* v7.50 · «15,5» daba 15 en Hoy y 16 en el calendario (R8-05) */if(edited('sFund'))S.fund.monthly=Math.round(num('sFund')); /* v7.43 · solo lo que cambiaste (syn-06) */save();closeSheet();render(true);break;
+    case 'lang':S.lang=b.dataset.l;save();if(SHCUR&&SHCUR.k==='set:lang')shSetField('lang');else shSettings();render(true);break;
+    case 'set-f':shSetField(b.dataset.k);break; /* 16a */
+    case 'set-save':setSave(b.dataset.k);break;
     case 'reset':ask(t(SY?'reset_confirm_sync':'reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.wizPausa');localStorage.removeItem(KEY+'.wiz');}catch(e){} /* revisión tanda N · «Borrar todo» borra también el borrador de Armá tu plan (nombres y montos) */SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);S=sample();S.lang=l;S.onboarded=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet(true);render();}});break;
     case 'confirm-yes':answer(true);break;
     case 'confirm-no':answer(false);break;
