@@ -17,7 +17,7 @@ async def main():
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def bienvenida(pg):
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await pg.evaluate("onbData.debt=500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")   # 22 (6l O y P): con 3 500 000, lo anotado aquí (850 000 o 920 000) dejaba «Faltan de anotar» al terminar Armá tu plan; estos casos no son de eso
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     async def ejemplo(pg):
       await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
