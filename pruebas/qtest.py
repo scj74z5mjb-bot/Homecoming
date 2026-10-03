@@ -447,7 +447,7 @@ async def q16(nueva):
     for W in (320, 360, 390):
         for th in ('light', 'dark'):
             ctx, pg, e2 = await nueva(W=W); errs += e2
-            await inyectar(pg, est_ajustes(name='Pedro Pablo Montenegro Ugalde', salary=123456789, essentials=98765432, theme=th, lang='es'))
+            await inyectar(pg, est_ajustes(name='Fulanita de Tal Menganita Zeta', salary=123456789, essentials=98765432, theme=th, lang='es'))
             await abrir_ajustes(pg)
             mal = await pg.evaluate("""(()=>{const W=innerWidth,o=[];document.querySelectorAll('#sheetBody .door').forEach(b=>{const r=b.getBoundingClientRect();
               b.querySelectorAll('.dl,.val,.chev').forEach(x=>{const q=x.getBoundingClientRect();if(q.right>W-15.5||q.left<15.5||x.scrollWidth>x.clientWidth+1)o.push(b.innerText.slice(0,30)+' '+x.className);});});
