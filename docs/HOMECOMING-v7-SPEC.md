@@ -916,6 +916,14 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **12.1:** pregunta por qué no deja pasar cuando los intereses le ganan al pago (se le explica y se proponen opciones).
 - **16 (Ajustes):** pide ver cómo se verían a y b antes de elegir. **23:** pide un antes y después.
 
+### Q. Tercera tanda (Wilmer, 3 oct)
+- **16 Ajustes: opción a, «definitivamente».** Una fila por dato (dato a la izquierda, valor a la derecha, «›»); tocar abre una hoja chica con un solo campo y «Guardar». Quedan «Tu respaldo» y «Más» como hoy. Montos con coma de miles en la fila. Nombre vacío: «—».
+- **23 error de dedo: «dale».** Si al corregir el saldo de una deuda tuya vuelve a faltar plata contra lo de la bienvenida, «Faltan de anotar» vuelve con lo que falta (o0 − pagado − Σ saldos al anotar), detrás de un interruptor. El rojo y el verde de la imagen eran solo del ejemplo: la app no pinta «Debés». Propuesta para avisar que volvió: el mismo tipo de aviso que «ahora cuenta como una deuda tuya». Texto por aprobar.
+- **12.1 «algo que se sacuda y sea más friendly»** (Wilmer teme que suene a rechazo y la gente deje la app). Propuesta por aprobar:
+  - Paso 2: al tocar «Siguiente» con muy poco, el campo se sacude (la misma sacudida de los topes, sin ella con «reducir movimiento») y debajo sale una frase corta con un botón que pone el monto.
+  - Pasos 4 y 5: en vez del aviso sin salida, la misma frase con el mismo botón; al tocarlo se ve el plan.
+  - El monto es lo de más mínimo que hace bajar la deuda con el mismo criterio del paso 4 (una función, no copiada).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
