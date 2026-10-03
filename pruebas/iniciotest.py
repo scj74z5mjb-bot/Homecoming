@@ -93,6 +93,8 @@ def vigilar(pg, errs):
 
 async def bienvenida(pg, debt='100000', pay='50000', sal='900000'):
     await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    if await pg.locator('#onbName').count():   # spec 6l N (3 oct): vuelve la pantalla del nombre; se salta con «Saltar» (la versión sin ella sigue pasando)
+        await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in (debt, pay, sal):
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
