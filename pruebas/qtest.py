@@ -598,6 +598,166 @@ async def q21(nueva):
 CASOS_Q.update({'q17': q17, 'q18': q18, 'q19': q19, 'q20': q20, 'q21': q21})
 
 
+# ---------- revisión de v7.55 (3 oct; revq/resultado.json): cada caso copia el guion del revisor que lo encontró y falla con 475c08b ----------
+# Ayudas con clics de verdad, como las de los revisores (trabajo-vk22/h.py y trabajo-k22/comun.py). Para LEER lo guardado se usan S, mins(),
+# monthPayments() y planEndLabel(), las mismas funciones con que la app dibuja Hoy, Deudas y Tu plata.
+async def wz_abrir(pg):
+    await ir(pg, 'debts'); await pg.click('#view [data-action=wiz-open] >> nth=-1'); await esperar(pg, 500)
+    if await pg.evaluate("!!wiz&&wiz.step===0"):
+        await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+
+
+async def wz_deuda(pg, name, bal, apr, mn, due, tipo='card'):
+    await pg.click(f'#wType [data-v={tipo}]'); await esperar(pg, 120)
+    await pg.fill('#wName', name); await pg.fill('#wBal', str(bal)); await pg.fill('#wApr', str(apr)); await pg.fill('#wMin', str(mn)); await pg.fill('#wDue', str(due))
+    await pg.click('.wiz [data-action=wiz-add]'); await esperar(pg, 400)
+
+
+async def wz_listo(pg):
+    await pg.click('.wiz .onb-2nd[data-action=wiz-next]'); await esperar(pg, 450)
+
+
+async def wz_p2(pg, mas=None):
+    if mas is not None:
+        await pg.fill('#wBudget', str(mas)); await esperar(pg, 150)
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+    return await paso(pg)
+
+
+async def wz_p3(pg, fondo='0'):
+    if fondo is not None:
+        await pg.fill('#wFund', str(fondo))
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+
+
+async def wz_p4(pg):
+    """Si sale el paso 4, toca la sugerida. Devuelve si salió."""
+    if await paso(pg) == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count():
+        await pg.click('.wiz [data-action=wiz-choose]'); await esperar(pg, 450); return True
+    return False
+
+
+async def leer5(pg):
+    """El paso 5 tal como se ve: el total del recibo, «Lo de más», las filas del mes (nombre, monto, si es fija) y el texto."""
+    return await pg.evaluate("""(()=>{const v=document.querySelector('.wiz'),n=s=>+String(s||'').replace(/\\D/g,'')||0,r=[...document.querySelectorAll('#wSum .brk-row')];
+      return {paso:wiz&&wiz.step,texto:v?v.innerText.replace(/\\s+/g,' '):'',total:n((r.find(e=>e.classList.contains('tot'))||{}).textContent),
+        mas:n(((r[1]||{}).querySelector&&r[1].querySelector('strong')||{}).textContent),
+        filas:[...document.querySelectorAll('.wiz .wz-rows .wz-row')].map(e=>[e.querySelector('span').childNodes[0].textContent.trim(),n(e.querySelector('strong').textContent),e.classList.contains('wz-still')])}})()""")
+
+
+async def fin(pg):
+    await pg.click('.wiz [data-action=wiz-finish]'); await esperar(pg, 900)
+
+
+async def guardado(pg):
+    """Lo que queda guardado y lo que dibujan Deudas y Hoy con eso."""
+    g = await pg.evaluate("""(()=>{const R=plan();return {budget:S.budget,mins:mins(),method:S.method,ok:R.ok,fin:R.ok?planEndLabel(S.debts,R):null,
+      filas:monthPayments().map(x=>[x.d.name,Math.round(x.amount)]),deudas:S.debts.map(d=>[d.name,d.balance,d.min])}})()""")
+    g['plan_ui'] = await plan_ui(pg)
+    g['mas_ui'] = await pg.evaluate("(()=>{const r=[...document.querySelectorAll('#planSum .brk-row')][1];return r?+r.querySelector('strong').textContent.replace(/\\D/g,''):null})()")
+    return g
+
+
+def cuadra(p5, g):
+    """Regla 10: lo que dijo el paso 5 es lo que queda guardado (total, cada deuda, fecha de fin)."""
+    return {'ok_total_igual': p5['total'] == g['budget'] == g['plan_ui'],
+            'ok_cada_deuda_igual': sorted(f[:2] for f in p5['filas']) == sorted(g['filas']),
+            'ok_fecha_igual': bool(g['fin']) and g['fin'] in p5['texto']}
+
+
+async def plan_k22(pg, bien, deudas, mas, fondo='0'):
+    """Guion de k22-01/03/04 (trabajo-vk22/v3.py): bienvenida, Armá tu plan con «+ Agregar» por deuda y «Listo», paso 2, paso 3, paso 4 (la sugerida), paso 5."""
+    await bienvenida(pg, *bien)
+    await wz_abrir(pg)
+    for d in deudas:
+        await wz_deuda(pg, *d)
+    await wz_listo(pg)
+    paso_tras_2 = await wz_p2(pg, mas)
+    return paso_tras_2
+
+
+TARJ_BAC = ('Tarjeta BAC', 300000, 36, 15000, 10, 'card')
+PREST = ('Préstamo', 200000, 24, 10000, 20, 'loan')
+
+
+async def q22(nueva):
+    """(k22-01 A) bienvenida 1 000 000 / 50 000 / 500 000; Armá tu plan con Tarjeta BAC 300 000 y Préstamo 200 000; lo de más 10 000; paso 3 en 0; la sugerida.
+       Lo que dice el paso 5 (total, cada deuda, fecha) es lo que queda guardado; «Faltan de anotar» sale en el paso 5 como fila fija con su pago; lo de más sigue en 10 000."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('1000000', '50000', '500000'), [TARJ_BAC, PREST], '10000')
+    await wz_p3(pg); R['paso4'] = await wz_p4(pg)
+    R['p5'] = await leer5(pg); await fin(pg); R['g'] = await guardado(pg)
+    R.update(cuadra(R['p5'], R['g']))
+    R['ok_faltan_fila_fija'] = any(f[0] == FALTA and f[2] and f[1] > 0 for f in R['p5']['filas'])
+    R['ok_lo_de_mas_10000'] = R['p5']['mas'] == 10000 and R['g']['budget'] - R['g']['mins'] == 10000 and R['g']['mas_ui'] == 10000
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q23(nueva):
+    """(k22-01 B) lo mismo con lo de más 40 000: el total, lo de más (40 000), lo que va a cada deuda y la fecha del paso 5 no cambian al guardar."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('1000000', '50000', '500000'), [TARJ_BAC, PREST], '40000')
+    await wz_p3(pg); R['paso4'] = await wz_p4(pg)
+    R['p5'] = await leer5(pg); await fin(pg); R['g'] = await guardado(pg)
+    R.update(cuadra(R['p5'], R['g']))
+    R['ok_lo_de_mas_40000'] = R['p5']['mas'] == 40000 and R['g']['budget'] - R['g']['mins'] == 40000 and R['g']['mas_ui'] == 40000
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q24(nueva):
+    """(k22-03) bienvenida 1 000 000 / 15 000 / 500 000; solo Tarjeta 100 000 al 36 % con mínimo 4 000; paso 2 con 0: no avanza y sale «Usar»
+       (con «Faltan de anotar» la deuda no baja). Con «Usar», el plan guardado termina (plan() ok) y su fecha es la del paso 5."""
+    ctx, pg, errs = await nueva(); R = {}
+    R['paso_tras_cero'] = await plan_k22(pg, ('1000000', '15000', '500000'), [('Tarjeta', 100000, 36, 4000, 10, 'card')], '0')
+    R['f'] = await frase_need(pg)
+    R['ok_cero_no_pasa'] = R['paso_tras_cero'] == 2 and bool(R['f'])
+    if R['paso_tras_cero'] == 2 and R['f']:
+        await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 300)
+        await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+    await wz_p3(pg); await wz_p4(pg)
+    R['p5'] = await leer5(pg); await fin(pg); R['g'] = await guardado(pg)
+    R['ok_plan_guardado_termina'] = R['g']['ok'] is True
+    R.update(cuadra(R['p5'], R['g']))
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q25(nueva):
+    """(k22-04) bienvenida 1 000 000 / 50 000 / 500 000; solo Tarjeta BAC 700 000 al 36 % con mínimo 28 000; lo de más 30 000.
+       Con «Faltan de anotar» hay dos deudas: sale el paso 4 (elegís el camino) y lo que dice el paso 5 es lo que queda guardado."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('1000000', '50000', '500000'), [('Tarjeta BAC', 700000, 36, 28000, 10, 'card')], '30000')
+    await wz_p3(pg)
+    R['metodo_4'] = await pg.evaluate("wiz&&wiz.step===4?(wiz.pick||null):null")
+    R['ok_sale_paso_4'] = await wz_p4(pg)
+    R['p5'] = await leer5(pg); R['metodo_5'] = await pg.evaluate("wiz.method")
+    await fin(pg); R['g'] = await guardado(pg)
+    R.update(cuadra(R['p5'], R['g']))
+    R['ok_camino_elegido'] = R['g']['method'] == R['metodo_5'] and (R['metodo_4'] is None or R['metodo_4'] == R['metodo_5'])
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q26(nueva):
+    """(indep 2) bienvenida 100 000 / 20 000 / 900 000; Tarjeta 30 000 con mínimo 5 000 y «Listo»; lo de más vacío. El paso 5 dice «Al mes, en total»
+       lo mismo que queda en Tu plan (antes ₡5,000 contra ₡19,000), con «Faltan de anotar» en una fila fija con su pago (14 000)."""
+    ctx, pg, errs = await nueva(); R = {}
+    await bienvenida(pg, '100000', '20000', '900000')
+    await wz_abrir(pg)
+    await pg.click('#wType [data-v=card]'); await pg.fill('#wName', 'Tarjeta'); await pg.fill('#wBal', '30000'); await pg.fill('#wApr', '30'); await pg.fill('#wMin', '5000'); await pg.fill('#wDue', '10')
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)   # lo de más vacío
+    for _ in range(4):
+        if await pg.locator('.wiz [data-action=wiz-finish]').count(): break
+        sel = '.wiz [data-action=wiz-choose]' if await pg.locator('.wiz [data-action=wiz-choose]').count() else '.wiz [data-action=wiz-next]'
+        await pg.click(sel); await esperar(pg, 450)
+    R['p5'] = await leer5(pg); await fin(pg); R['g'] = await guardado(pg)
+    R.update(cuadra(R['p5'], R['g']))
+    R['ok_faltan_14000_fija'] = [f for f in R['p5']['filas'] if f[0] == FALTA] == [[FALTA, 14000, True]]
+    R['errores'] = errs; await ctx.close(); return R
+
+
+CASOS_Q.update({'q22': q22, 'q23': q23, 'q24': q24, 'q25': q25, 'q26': q26})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
