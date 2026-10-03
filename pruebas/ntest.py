@@ -145,7 +145,7 @@ async def n03(nueva):
     R['ok_en_nombre'] = R['en_ui'] == sorted([LARGO_EN, 'Card A'])
     R['ok_en_sin_espanol'] = 'Faltan de anotar' not in await pg.evaluate("document.body.innerText")
     R['errores_en'] = errs; await ctx.close()
-    # terminar Armá tu plan la quita
+    # terminar Armá tu plan: 22 (spec 6l O y P, opción b) — si todavía falta plata, «Faltan de anotar» se queda (antes se quitaba)
     ctx, pg, errs = await nueva()
     await bienvenida(pg, '100000', '20000', '900000')
     await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
@@ -154,7 +154,7 @@ async def n03(nueva):
     R['wiz_termino'] = await terminar_wiz(pg)
     e = await estado(pg)
     R['armar_nombres'] = nombres(e['S'])
-    R['ok_armar_la_quita'] = R['wiz_termino'] and R['armar_nombres'] == ['Tarjeta A'] and e['S']['planDone'] is True
+    R['ok_armar_la_deja_con_lo_que_falta'] = R['wiz_termino'] and R['armar_nombres'] == sorted([LARGO, 'Tarjeta A']) and [x['balance'] for x in e['S']['debts'] if x['name'] == LARGO] == [50000] and e['S']['planDone'] is True
     R['errores_armar'] = errs; await ctx.close()
     R['errores'] = []
     return R
