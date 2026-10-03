@@ -1023,6 +1023,150 @@ async def q36(nueva):
 CASOS_Q.update({'q28': q28, 'q29': q29, 'q30': q30, 'q31': q31, 'q32': q32, 'q33': q33, 'q34': q34, 'q35': q35, 'q36': q36})
 
 
+# ---------- revisión de v7.55: un teléfono con la versión anterior (k22-08, indep 6) ----------
+NOMBRES_V754 = ['todas mis deudas', 'all my debts', 'lo que falta anotar', 'still to write down']   # los nombres que reconoce onbNames() de a74c4c9 (v7.54)
+_VIEJA = {}
+
+
+def app_vieja():
+    """La app de a74c4c9 (v7.54) sacada de git y servida en un puerto al azar entre 20000 y 60000. Devuelve la dirección base, o None si no se puede."""
+    if 'base' in _VIEJA:
+        return _VIEJA['base']
+    import subprocess, random
+    d = tempfile.mkdtemp(prefix='qtest-v754-'); atexit.register(shutil.rmtree, d, True)
+    import tarfile, io
+    r = subprocess.run(['git', '-C', os.path.join(AQUI, '..'), 'archive', '--format=tar', 'a74c4c9', 'app'], capture_output=True)   # desde la raíz: desde pruebas/ git filtra por la carpeta
+    if r.returncode:
+        _VIEJA['base'] = None; return None
+    tarfile.open(fileobj=io.BytesIO(r.stdout)).extractall(d)
+    if not os.path.exists(os.path.join(d, 'app', 'index.html')):
+        _VIEJA['base'] = None; return None
+
+    class H(SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    for _ in range(50):
+        try:
+            srv = ThreadingHTTPServer(('127.0.0.1', random.randint(20000, 60000)), functools.partial(H, directory=os.path.join(d, 'app')))
+            break
+        except OSError:
+            continue
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    _VIEJA['base'] = f'http://127.0.0.1:{srv.server_address[1]}'
+    return _VIEJA['base']
+
+
+def onb_guardadas(est):
+    return [d['name'] for d in (est or {}).get('debts', []) if d.get('onb') is True]
+
+
+async def q37(nueva):
+    """(k22-08 e indep 6) bienvenida 1 000 000 / 50 000 / 500 000 y Tarjeta BAC 300 000: en pantalla «Faltan de anotar» 700 000, pero lo que sale del teléfono
+       (localStorage, el respaldo que viaja y el archivo de «Guardar respaldo») la lleva con un nombre que la versión anterior reconoce («Lo que falta anotar»).
+       Al recargar, en pantalla sigue «Faltan de anotar»."""
+    ctx, pg, errs = await nueva(); R = {}
+    await bienvenida(pg, '1000000', '50000', '500000')
+    await agregar_deuda(pg, 'Tarjeta BAC', '300000', '15000', '36', '10')
+    R['ui'] = await nombres_ui(pg)
+    R['ok_pantalla_nombre_nuevo'] = R['ui'] == sorted([FALTA, 'Tarjeta BAC'])
+    R['ls'] = onb_guardadas((await estado(pg))['LS'])
+    R['respaldo'] = onb_guardadas(await pg.evaluate("shared()"))
+    await pg.click('header [data-action=settings]'); await esperar(pg, 450)
+    await pg.click('[data-action=more]'); await esperar(pg, 450)
+    async with pg.expect_download() as dl:
+        await pg.click('[data-action=backup]')
+    R['archivo'] = onb_guardadas(json.loads(open(await (await dl.value).path(), encoding='utf-8').read()))
+    await cerrar_hoja(pg)
+    R['ok_lo_que_sale_lo_reconoce_v754'] = all(len(R[k]) == 1 and R[k][0].lower() in NOMBRES_V754 for k in ('ls', 'respaldo', 'archivo'))
+    await pg.reload(); await esperar(pg, 800)
+    R['ok_recarga_nombre_nuevo'] = await nombres_ui(pg) == sorted([FALTA, 'Tarjeta BAC']) and await total_ui(pg) == 1000000
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q38(nueva):
+    """(indep 6, ida y vuelta) lo guardado por esta versión (bienvenida 100 000, Tarjeta 50 000: «Faltan de anotar» 50 000) se abre con la versión anterior
+       (a74c4c9, el mismo localStorage) y ahí se anota Préstamo 20 000: el total sigue en 100 000 (antes 120 000). De vuelta en esta versión: «Faltan de anotar» 30 000."""
+    R = {}
+    vieja = app_vieja()
+    R['ok_hay_version_anterior'] = vieja is not None
+    if not vieja:
+        return R
+    ctx, pg, errs = await nueva(); R = {'ok_hay_version_anterior': True}
+    await bienvenida(pg, '100000', '20000', '900000')
+    await agregar_deuda(pg, 'Tarjeta', '50000', '10000')
+    ls = await pg.evaluate("localStorage.getItem(KEY)")
+    await pg.goto(vieja + '/manifest.webmanifest')
+    await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY, ls])
+    await pg.goto(vieja + '/index.html'); await esperar(pg, 900)
+    R['vieja_abre'] = await deudas_S(pg)
+    await agregar_deuda(pg, 'Préstamo', '20000', '5000', '20', '10', 'loan')
+    R['vieja_tras_anotar'] = await deudas_S(pg); R['vieja_total'] = await total_ui(pg)
+    R['ok_vieja_total_100000'] = R['vieja_total'] == 100000
+    ls2 = await pg.evaluate("localStorage.getItem(KEY)")
+    await inyectar(pg, json.loads(ls2))
+    R['nueva_vuelve'] = await deudas_S(pg); R['nueva_total'] = await total_ui(pg)
+    R['ok_nueva_faltan_30000'] = [x[:2] for x in await falta(pg)] == [[FALTA, 30000]] and R['nueva_total'] == 100000
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q39(nueva):
+    """(k22-08, guion de trabajo-k22/e9.py) dos teléfonos con el respaldo: A con esta versión, B con la anterior (a74c4c9). A: bienvenida 1 000 000 y Tarjeta BAC 300 000
+       («Faltan de anotar» 700 000); B baja eso y abre la app dos veces; A también; A anota Préstamo 700 000: «Faltan de anotar» se va y los dos dan 1 000 000 (antes 1 700 000)."""
+    import subprocess as sp, random
+    R = {}
+    vieja = app_vieja()
+    R['ok_hay_version_anterior'] = vieja is not None
+    if not vieja:
+        return R
+    local = os.path.join(AQUI, '..', 'servidor', 'local.mjs')
+    puerto = random.randint(20000, 60000); api = f'http://127.0.0.1:{puerto}'
+    srv = sp.Popen(['node', local, str(puerto)], stdout=sp.PIPE, text=True)
+    ctxs = []
+    try:
+        linea = await asyncio.get_event_loop().run_in_executor(None, srv.stdout.readline)
+        R['ok_servidor_listo'] = 'listo' in linea
+        init = f"window.HC_API='{api}'"
+        ctxA, A, errA = await nueva(init=init); ctxs.append(ctxA)
+        await bienvenida(A, '1000000', '50000', '500000')
+        await A.evaluate("closeSheet(true);shSettings();shSync()"); await esperar(A, 400)
+        await A.click('[data-action=sync-on]'); await esperar(A, 400)
+        clave = await A.inner_text('#syncKey')
+        await A.click('[data-action=sync-saved]'); await esperar(A, 400)
+        await A.fill('#syConf', clave[-4:]); await A.click('[data-action=sync-confirm]'); await esperar(A, 1500)
+        await A.evaluate("closeSheet(true);shSettings();shSync()"); await esperar(A, 400)
+        await A.click('[data-action=sync-pair]'); await esperar(A, 2500)
+        codigo = await A.inner_text('#syncCode')
+        await A.evaluate("closeSheet(true)")
+        ctxB, B, errB = await nueva(init=init); ctxs.append(ctxB)
+        await B.goto(vieja + '/index.html'); await esperar(B, 800)
+        await B.click('.linkbtn'); await esperar(B, 400)
+        await B.fill('#syIn', codigo); await B.click('[data-action=sync-join-go]'); await esperar(B, 3500)
+        await B.evaluate("S.tips={debts:true,money:true,progress:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
+        await A.evaluate("syncSoon=function(){}")
+        await agregar_deuda(A, 'Tarjeta BAC', '300000', '15000', '36', '10')
+        await sincronizar(A)
+        for _ in range(2):
+            await B.reload(); await esperar(B, 1500); await sincronizar(B)
+        R['B_tras_abrir'] = await B.evaluate("S.debts.map(d=>[d.name,d.balance,d.onb===true])")
+        for _ in range(2):
+            await A.reload(); await esperar(A, 1500); await A.evaluate("syncSoon=function(){}"); await sincronizar(A)
+        R['A_tras_volver'] = await A.evaluate("S.debts.map(d=>[d.name,d.balance,d.onb===true])")
+        await agregar_deuda(A, 'Préstamo', '700000', '20000', '24', '20', 'loan')
+        await sincronizar(A); await sincronizar(B); await sincronizar(A)
+        R['A_final'] = await deudas_S(A); R['A_total'] = await total_ui(A); R['B_total'] = await total_ui(B)
+        R['ok_total_1000000_en_los_dos'] = R['A_total'] == 1000000 and R['B_total'] == 1000000
+        R['errores'] = [e for e in errA + errB if not ('Failed to load resource' in e and (api in e or 'ERR_INTERNET_DISCONNECTED' in e))]
+    finally:
+        for c in ctxs:
+            try: await c.close()
+            except Exception: pass
+        srv.terminate()
+    return R
+
+
+CASOS_Q.update({'q37': q37, 'q38': q38, 'q39': q39})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
