@@ -2045,12 +2045,16 @@ function isOnbDebt(d){return d.onb!=null?!!d.onb:(S.planDone!==true&&onbNames().
    cuando lo anotado la alcanza. Lo que falta = lo que dijiste en la bienvenida − lo que ya le pagaste − lo anotado (cada deuda propia cuenta con su saldo
    al anotarla, b0; los pagos que le hacés después no la cambian, corregir el saldo en su hoja sí). Su pago al mes baja en la misma proporción.
    Siguen las reglas de las revisiones: una deuda en ₡0 no cuenta (K1, K4), con otro nombre ya es propia (K2), y sus pagos quedan en el historial con su nombre */
+/* revisión de v7.55 (k22-07, e23-03; spec 6l Q, arreglos) · lo que le pagaste a deudas tuyas que ya no están en la lista (las quitaste, aquí o en Armá tu plan) sigue contando
+   como anotado: al quitar una deuda a la que le pagaste, «Faltan de anotar» crece solo con lo que todavía debía, no con lo pagado. Sale de los pagos guardados (no se guarda nada nuevo);
+   el total de la bienvenida (o0) no cambia, así que su pago en proporción tampoco. skip: la de la bienvenida, cuyos pagos ya cuentan aparte */
+function paidGone(skip){const ids=new Set(S.debts.map(d=>d.id));return(Array.isArray(S.payments)?S.payments:[]).filter(p=>p&&p.debt!=null&&p.debt!==skip&&!ids.has(p.debt)).reduce((a,p)=>a+principalOf(p),0);}
 function dropOnb(){if(!S||!Array.isArray(S.debts))return false;const N=onbNames(),num0=x=>typeof x==='number'&&isFinite(x);
   S.debts.forEach(d=>{if(d.onb===true&&!N.includes(cleanName(d.name).toLowerCase()))d.onb=false;});
   if(!S.debts.some(isOnbDebt))return false; /* revisión final H2 · sin la de la bienvenida no se toca nada (b0 de más rompía «el mismo plan» en el respaldo) */const own=S.debts.filter(d=>!isOnbDebt(d));own.forEach(d=>{if(!(num0(d.b0)&&d.b0>0)&&d.balance>.005)d.b0=d.balance;}); /* revisión tanda N · una deuda en ₡0 no cuenta como anotada hasta que tenga saldo (Deshacer con datos viejos dejaba el total doble) */
   const got=own.reduce((a,d)=>a+(num0(d.b0)?Math.max(0,d.b0):0),0),paidOf=id=>(S.payments||[]).filter(p=>p.debt===id).reduce((a,p)=>a+principalOf(p),0);let ch=false;
   const O=S.debts.filter(isOnbDebt);if(!O.length||!(got>.005)&&!O.some(o=>num0(o.o0)))return ch;
-  O.forEach(o=>{const paid=paidOf(o.id);if(!(num0(o.o0)&&o.o0>0)){o.o0=cents(o.balance+paid);o.m0=o.min;}const left=o.o0-paid,rem=cents(left-got);
+  O.forEach(o=>{const paid=paidOf(o.id);if(!(num0(o.o0)&&o.o0>0)){o.o0=cents(o.balance+paid);o.m0=o.min;}const left=o.o0-paid,rem=cents(left-got-paidGone(o.id));
     if(!(rem>.005)||!(left>.005)){(S.payments||[]).forEach(p=>{if(p.debt===o.id&&!p.name)p.name=o.name;});S.debts=S.debts.filter(x=>x!==o);if(SW_DEDO&&left>.005)S.onbGone={...o};ch=true;return;} /* 23 · se guarda cómo era (o0, m0, su id para lo pagado) por si después corregís un saldo: viaja en el respaldo */
     /* el pago al mes baja en la misma proporción, en colones enteros; si lo cambiaste en su hoja, se respeta (minFix) */
     const mn=o.minFix?Math.min(o.min,rem):Math.min(rem,(S.cur&&S.cur!=='₡'?cents:Math.round)(Math.max(0,o.m0||0)*rem/left)),nm0=cleanName(o.name).toLowerCase(),
@@ -2062,7 +2066,7 @@ function dropOnb(){if(!S||!Array.isArray(S.debts))return false;const N=onbNames(
    Vuelve con su mismo id: lo que le pagaste sigue contando. Devuelve lo que falta (para el aviso) o 0 */
 function onbBack(){if(!SW_DEDO||!S||!Array.isArray(S.debts))return 0;const g=S.onbGone,num0=x=>typeof x==='number'&&isFinite(x);
   if(!g||typeof g!=='object'||!(num0(g.o0)&&g.o0>0)||S.debts.some(d=>isOnbDebt(d)||d.id===g.id))return 0;
-  const paid=(S.payments||[]).filter(p=>p.debt===g.id).reduce((a,p)=>a+principalOf(p),0),got=S.debts.reduce((a,d)=>a+(num0(d.b0)?Math.max(0,d.b0):d.balance>.005?d.balance:0),0),rem=cents(g.o0-paid-got);
+  const paid=(S.payments||[]).filter(p=>p.debt===g.id).reduce((a,p)=>a+principalOf(p),0),got=S.debts.reduce((a,d)=>a+(num0(d.b0)?Math.max(0,d.b0):d.balance>.005?d.balance:0),0),rem=cents(g.o0-paid-got-paidGone(g.id)); /* revisión de v7.55 · lo pagado a deudas que quitaste no vuelve */
   if(!(rem>.005))return 0;const N=onbNames(),nm0=cleanName(g.name).toLowerCase();
   S.debts.unshift({...g,onb:true,balance:rem,name:N.slice(2,4).includes(nm0)?g.name:t('ob_rest_name')});delete S.onbGone;dropOnb();
   const o=S.debts.find(d=>d.id===g.id);return o&&isOnbDebt(o)?o.balance:0;}
