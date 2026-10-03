@@ -2047,11 +2047,9 @@ function dropOnb(){if(!S||!Array.isArray(S.debts))return false;const N=onbNames(
   S.debts.forEach(d=>{if(d.onb===true&&!N.includes(cleanName(d.name).toLowerCase()))d.onb=false;});
   const own=S.debts.filter(d=>!isOnbDebt(d));own.forEach(d=>{if(!(num0(d.b0)&&d.b0>0)&&d.balance>.005)d.b0=d.balance;}); /* revisión tanda N · una deuda en ₡0 no cuenta como anotada hasta que tenga saldo (Deshacer con datos viejos dejaba el total doble) */
   const got=own.reduce((a,d)=>a+(num0(d.b0)?Math.max(0,d.b0):0),0),paidOf=id=>(S.payments||[]).filter(p=>p.debt===id).reduce((a,p)=>a+principalOf(p),0);let ch=false;
-  /* spec 6l N (Wilmer, 3 oct, 1 b) · si quitás o corregís lo anotado, lo que falta vuelve, aunque ya se hubiera ido; terminar Armá tu plan la quita del todo (S.onbGone se borra ahí) */
-  const G=S.onbGone;if(G&&typeof G==='object'&&G.d&&typeof G.d.id==='string'&&num0(G.o0)&&!S.debts.some(isOnbDebt)){const left=G.o0-paidOf(G.d.id);if(cents(left-got)>.005&&left>.005){S.debts.push(Object.assign({},G.d,{onb:true,o0:G.o0,m0:G.m0,balance:0,min:0}));delete S.onbGone;ch=true;}}
   const O=S.debts.filter(isOnbDebt);if(!O.length||!(got>.005)&&!O.some(o=>num0(o.o0)))return ch;
   O.forEach(o=>{const paid=paidOf(o.id);if(!(num0(o.o0)&&o.o0>0)){o.o0=cents(o.balance+paid);o.m0=o.min;}const left=o.o0-paid,rem=cents(left-got);
-    if(!(rem>.005)||!(left>.005)){(S.payments||[]).forEach(p=>{if(p.debt===o.id&&!p.name)p.name=o.name;});S.onbGone={d:Object.assign({},o),o0:o.o0,m0:o.m0};S.debts=S.debts.filter(x=>x!==o);ch=true;return;}
+    if(!(rem>.005)||!(left>.005)){(S.payments||[]).forEach(p=>{if(p.debt===o.id&&!p.name)p.name=o.name;});S.debts=S.debts.filter(x=>x!==o);ch=true;return;}
     /* el pago al mes baja en la misma proporción, en colones enteros; si lo cambiaste en su hoja, se respeta (minFix) */
     const mn=o.minFix?Math.min(o.min,rem):Math.min(rem,Math.round(Math.max(0,o.m0||0)*rem/left)),nm0=cleanName(o.name).toLowerCase(),
       nm=got>.005?(N.slice(2).includes(nm0)?o.name:t('ob_rest_name')):(N.slice(0,2).includes(nm0)?o.name:t('ob_debt_name')); /* el nombre no cambia de idioma entre teléfonos */
@@ -2131,7 +2129,7 @@ function wizRet(){if(!wiz)return;if(wiz.step===2&&$('wBudget')&&String($('wBudge
   wiz.budget=wizMins()+(wiz.more||0);const ch=wizChoice(),was=!!wiz.ch0;wiz.ret=null;wiz.ch0=null;wiz.edit=null;wizDir='fwd';
   if(ch&&!was)wiz.step=4;else{if(!ch)wiz.method=S.method||'snowball';wiz.step=5;}render();}
 function wizBack(){if(!wiz)return;wizMore5(true,false);if(wiz.ret===5){wizRet();return;}if(wiz.step===2&&$('wBudget')&&String($('wBudget').value).trim()!==''){wiz.more=Math.max(0,num('wBudget'));wiz.budget=wizMins()+wiz.more;}if(wiz.step===3&&$('wFund')&&String($('wFund').value).trim()!=='')wiz.fund=num('wFund');wizDir='back';wiz.edit=null;if(wiz.step===0){wiz=null;}else if(wiz.step===5&&!wizChoice()){wiz.step=3;}else wiz.step--;render();}
-function wizFinish(){wizMore5(true,false);if(S)delete S.onbGone; /* «Ya anoté todas» */ /* revisión tanda N · lo escrito en «Lo de más» entra aunque el teclado siga abierto */const B=wiz.base,mine=wiz.debts.map(d=>({...d,onb:false})); /* v7.43 · se junta con lo que llegó de otro teléfono mientras estaba abierto (pagos, deudas nuevas); pago, ahorro y camino solo si los cambiaste aquí (syn-05) */
+function wizFinish(){wizMore5(true,false); /* revisión tanda N · lo escrito en «Lo de más» entra aunque el teclado siga abierto */const B=wiz.base,mine=wiz.debts.map(d=>({...d,onb:false})); /* v7.43 · se junta con lo que llegó de otro teléfono mientras estaba abierto (pagos, deudas nuevas); pago, ahorro y camino solo si los cambiaste aquí (syn-05) */
   const out=B?mergeList(B.debts,mine,S.debts):mine,keep=new Set(out.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.payments.forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));
   S.debts=out;dropOnb(); /* spec 6l K · con dos copias abiertas, un borrador viejo podía dejarla (camino A del 2 oct) */if(!B||wiz.budget!==B.budget)S.budget=wiz.budget;if(!B||wiz.fund!==B.fund)S.fund.monthly=wiz.fund;if(!B||wiz.method!==B.method)S.method=wiz.method;if(B&&S.budget<mins())S.budget=mins();S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
 /* v7.27 · las cuentas a la vista (6e7): filas con etiqueta y monto; el rojo solo para lo que bloquea o no deja bajar la deuda */
