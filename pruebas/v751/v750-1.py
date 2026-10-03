@@ -50,13 +50,13 @@ async def main():
     if quiero('bienvenida'):
       for W in (390,320):
         ctx,pg,errs=await nueva(W=W)
-        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('#onbName'); await pg.keyboard.insert_text(NOMBRE); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
         for v in ('4.000.000','150.000','700.000'):
           await pg.fill('#onbIn',v); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
         await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(300)
         if await pg.evaluate("tourI>=0"): await pg.evaluate("endTour()")
         await pg.wait_for_timeout(200)
-        await pg.click('#hName'); await pg.keyboard.insert_text(NOMBRE); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(500)
+        await pg.wait_for_timeout(300)
         r=R['bienvenida_%d'%W]={'nombre':cp(await pg.evaluate("S.name")),'saludo':await pg.evaluate("document.querySelector('#view h1').innerText"),
           'sin_desborde':await pg.evaluate("document.documentElement.scrollWidth<=innerWidth")}
         await pg.reload(); await pg.wait_for_timeout(500)

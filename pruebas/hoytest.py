@@ -111,7 +111,7 @@ async def main():
     R['errors_wiz']=errs; await ctx.close()
     # v7.24 · recorrido: sale solo al entrar por primera vez, una sola vez; avisos arriba; tarjeta completa
     ctx,pg,errs=await nueva()
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)  # spec 6l A (F2, D2): ya no hay pantalla del nombre
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)  # spec 6l N: pantalla del nombre, Saltar
     for v in ('3500000','180000','950000'):
       await pg.fill('#onbIn',v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)

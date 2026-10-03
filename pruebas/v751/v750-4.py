@@ -136,7 +136,7 @@ async def main():
       for modo in MODOS:
         for W in ANCHOS:
           ctx,pg,errs=await nueva(W=W)
-          await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+          await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
           await poner(pg,'#onbIn',N21,modo); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
           a=await pg.evaluate("onbData.debt")
           await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
@@ -144,7 +144,7 @@ async def main():
           await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
           r={'guardado':a,'campo_al_volver':campo,'tras_siguiente_sin_tocar':await pg.evaluate("onbData.debt"),'paso':await pg.evaluate("onbStep"),'errores':errs}
           res[f'{modo}_{W}']=r
-          assert a==1e21 and sin_e(campo) and r['tras_siguiente_sin_tocar']==1e21 and r['paso']==2,r
+          assert a==1e21 and sin_e(campo) and r['tras_siguiente_sin_tocar']==1e21 and r['paso']==3,r
           allerr+=errs; await ctx.close()
       R['bienvenida']=res
 
@@ -255,7 +255,7 @@ async def main():
       await pg.evaluate("closeSheet(true);wiz=null;render()"); await pg.wait_for_timeout(200)
       # bienvenida: el monto que ya habías puesto, al volver con Atrás
       ctx2,pg2,e2=await nueva()
-      await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300)
+      await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300); await pg2.click('[data-action=onb-skip]'); await pg2.wait_for_timeout(300)
       await pg2.fill('#onbIn','3.500.000'); await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300)
       await pg2.click('[data-action=onb-back]'); await pg2.wait_for_timeout(300)
       vistos['onbIn']=await pg2.evaluate("$('onbIn').value"); espera['onbIn']='3500000'

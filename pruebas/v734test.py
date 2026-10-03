@@ -81,7 +81,7 @@ async def main():
     # 5) bienvenida: la línea de quincena en la pregunta del salario
     ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR'); pg=await ctx.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
-    await pg.goto(APP); await w(pg); await pg.evaluate("S.lang='es';onbStep=3;render()"); await w(pg)
+    await pg.goto(APP); await w(pg); await pg.evaluate("S.lang='es';onbStep=4;render()"); await w(pg)
     R['onb_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#view')
     R['errors_onb']=errs; await ctx.close()
 
