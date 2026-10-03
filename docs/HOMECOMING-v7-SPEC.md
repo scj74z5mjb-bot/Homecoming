@@ -884,6 +884,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **K, regla «si le cambiás el nombre o el saldo, ya es tuya»:** aprobada, **con aviso a la persona** (texto por aprobar).
 - **L, «Cambiar» de «Lo de más» en el paso 5:** Wilmer prefiere cambiarlo **ahí mismo**: el monto se vuelve un campo vacío, la persona escribe, toca Intro (o «Listo» del teclado del iPhone), se cierra el teclado y sigue en el paso 5 con todo recalculado. «Volver a tu plan» queda solo si no se puede. Las deudas del paso 5 siguen abriendo su formulario (tienen varios campos).
 - **D1:** queda esperando, ligado a la nota del 1 oct.
+- **Logo (pedido de Wilmer, 3 oct):** «que no importa dónde se esté, cuando un usuario toque el logo o nombre del app, vuelva a Hoy». Hoy el logo ya lleva a Hoy desde las pestañas, pero no desde Armá tu plan (la revisión vio que ahí no hace nada). Falta definir qué pasa con lo que está a medias (Armá tu plan guarda borrador; una hoja abierta se cierra) y si aplica en la bienvenida. Por construir.
 - **Etiqueta D:** opción **C** (la etiqueta alineada a la mitad del número; hoy queda ~4 px alta). A 320 no cambia (la etiqueta va debajo).
 
 ## 7. Proceso

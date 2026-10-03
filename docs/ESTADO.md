@@ -93,6 +93,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - **6l K, L, M — DECIDIDO 2 oct:** K recomendada (pero primero reproducir su caso: la deuda del inicio le apareció **al terminar Armá tu plan**); L puntos 1 y 2 con «Volver a tu plan» (quiere ver variantes dinámicas); M después de K y L, en el enlace de prueba, forma «₡520,000», pantallas sin decimales.
 - **Etiqueta D:** le gusta en su iPhone, «pero centrala»; falta mostrarle qué se centra. **Prototipo en su enlace:** carga y ya no se va para abajo (confirmado por Wilmer, 2 oct).
 - **D1:** explicado el 2 oct con ejemplo y hoja de capturas (a, b, c, d; recomendado b si alcanza y preguntar si no). Espera su elección.
+- **Por hacer (Wilmer, 3 oct):** tocar el logo o el nombre de la app vuelve a Hoy desde cualquier lugar (spec 6l N).
 - **Respuestas de Wilmer (3 oct, spec 6l N):** 1–3 nota y seguir; 4 «explicame otra opción» (no quiere que el total baje a lo anotado); 5 sí, con aviso; 6 cambiar «Lo de más» ahí mismo en el paso 5; 7 D1 espera; 8 opción C.
 - **D5** Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).
 - **D6** Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).
