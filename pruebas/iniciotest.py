@@ -6,6 +6,11 @@
 #   k3  respaldo con dos teléfonos: B le pone nombre sin internet, A agrega una deuda; al juntar, la deuda de B no se pierde
 #   k4  una deuda propia ya pagada (saldo 0) no hace quitar la de la bienvenida ni regala logros al abrir
 #   k5  pasar «Todas mis deudas» a compra a cuotas en su hoja la hace propia
+# Los casos k6–k9 salieron de la segunda revisión (scripts k_tipo, k_cero, k_banner, k2_nombres; cada uno falla con e65c630 y pasa con dd1a291):
+#   k6  cambiarle solo el tipo (Tarjeta/Préstamo) a «Todas mis deudas» no la hace propia: dos deudas de 50 000 suman 100 000
+#   k7  la de la bienvenida se quita en el momento cuando una propia pasa de ₡0 a tener saldo (guardar vacía y editar; tarjeta pagada; Deshacer el pago)
+#   k8  la tarjeta «Armá tu plan» de Deudas: «un solo total» solo si «Todas mis deudas» es la única con saldo (ES y EN)
+#   k9  datos que llegan (localStorage o archivo) con onb:true y el nombre en minúsculas, con espacios o con U+200E: se quita
 #
 # Uso:   CHROME=/ruta/chrome python iniciotest.py [carpeta-de-la-app | URL]      (o variable APP; sin nada: ../app de este repo)
 #        SOLO=c4 python iniciotest.py ...       corre un solo caso (SOLO=k3, etc.)
@@ -777,6 +782,184 @@ async def k5(nueva):
     R['errores'] = errs; await ctx.close(); return R
 
 
+async def hoja_deuda(pg, did):
+    """Toca la fila de la deuda en Deudas, y en su hoja «Cambiar» (clics de verdad)."""
+    await ir(pg, 'debts')
+    await pg.click(f'#view [data-action=dhist][data-id="{did}"]'); await esperar(pg, 500)
+    await pg.click('#sheet [data-action=edit]'); await esperar(pg, 500)
+
+
+async def k6(nueva):
+    """(k6) a «Todas mis deudas» solo le cambiás el TIPO (Tarjeta o Préstamo) en su hoja y después anotás dos deudas de 50 000: el total es
+       100 000 (la de la bienvenida se quita), no 200 000. Control: pasarla a compra a cuotas sí la hace propia (k5 lo cubre a fondo)."""
+    R = {}
+    for destino in ('card', 'loan'):
+        ctx, pg, errs = await nueva()
+        await bienvenida(pg, '100000', '50000', '900000')
+        tipo0 = (await estado(pg))['S']['debts'][0]['type']
+        R[f'{destino}_tipo_de_fabrica'] = tipo0
+        if tipo0 == destino:     # que el cambio sea de verdad: si ya es de ese tipo, antes se pasa al otro y se guarda (eso ya es «cambiar el tipo»)
+            otro = 'loan' if destino == 'card' else 'card'
+            await hoja_deuda(pg, (await estado(pg))['S']['debts'][0]['id'])
+            await pg.click(f'#dType [data-v={otro}]'); await pg.click('[data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
+        await hoja_deuda(pg, (await estado(pg))['S']['debts'][0]['id'])
+        await pg.click(f'#dType [data-v={destino}]'); await esperar(pg, 200)
+        await pg.click('[data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
+        e = await estado(pg); d = e['S']['debts'][0]
+        R[f'{destino}_tras_cambiar_tipo'] = [d['name'], d['type'], d['balance']]
+        R[f'ok_{destino}_precondicion'] = d['type'] == destino and d['balance'] == 100000 and len(e['S']['debts']) == 1
+        await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
+        await agregar_deuda(pg, 'Préstamo B', '50000', '10000', '20', '20', 'loan')
+        R[f'{destino}_ui'] = await nombres_ui(pg)
+        R[f'ok_{destino}_nombres'] = R[f'{destino}_ui'] == ['Préstamo B', 'Tarjeta A']
+        R[f'{destino}_total'] = await total_ui(pg)
+        R[f'ok_{destino}_total_100000'] = R[f'{destino}_total'] == 100000
+        await pg.reload(); await esperar(pg, 800)
+        R[f'ok_{destino}_recarga_total'] = await total_ui(pg) == 100000
+        R[f'errores_{destino}'] = errs; await ctx.close()
+    R['errores'] = []
+    return R
+
+
+async def k7(nueva):
+    """(k7) la deuda de la bienvenida se quita EN EL MOMENTO (sin reabrir) cuando una deuda propia pasa de ₡0 a tener saldo:
+       (A) «+ Agregar», «Guardar» vacía y después abrirla con «Cambiar» y ponerle 50 000; (B) una tarjeta pagada (0) a la que se le pone saldo;
+       (C) «Deshacer» el pago que la dejó en 0."""
+    R = {}
+    # A
+    ctx, pg, errs = await nueva()
+    await bienvenida(pg, '100000', '50000', '900000')
+    await guardar_vacia(pg)
+    e = await estado(pg)
+    R['A_tras_guardar_vacia'] = nombres(e['S'])
+    nid = next((d['id'] for d in e['S']['debts'] if not d.get('onb')), None)
+    R['ok_A_hay_deuda_vacia'] = nid is not None and [d['balance'] for d in e['S']['debts'] if d['id'] == nid] == [0]
+    if nid:
+        await hoja_deuda(pg, nid)
+        await pg.fill('#dName', 'Tarjeta BAC'); await pg.fill('#dBal', '50000'); await pg.fill('#dApr', '36'); await pg.fill('#dMin', '2500')
+        await pg.click('[data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
+    R['A_ui_sin_reabrir'] = await nombres_ui(pg)
+    R['ok_A_se_quito_en_el_momento'] = R['A_ui_sin_reabrir'] == ['Tarjeta BAC']
+    R['A_total'] = await total_ui(pg)
+    R['ok_A_total_50000'] = R['A_total'] == 50000
+    R['errores_A'] = errs; await ctx.close()
+    # B
+    ctx, pg, errs = await nueva()
+    await inyectar(pg, estado_viejo([WELCOME(), PROPIA(id='t1', name='Tarjeta', balance=0, apr=36, min=3000, due=12)], budget=60000))
+    R['B_al_abrir'] = await nombres_ui(pg)
+    R['ok_B_al_abrir_las_dos'] = R['B_al_abrir'] == ['Tarjeta', 'Todas mis deudas']
+    await hoja_deuda(pg, 't1')
+    await pg.fill('#dBal', '30000'); await pg.click('[data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
+    R['B_ui_sin_reabrir'] = await nombres_ui(pg)
+    R['ok_B_se_quito_en_el_momento'] = R['B_ui_sin_reabrir'] == ['Tarjeta']
+    R['B_total'] = await total_ui(pg)
+    R['ok_B_total_30000'] = R['B_total'] == 30000
+    R['errores_B'] = errs; await ctx.close()
+    # C
+    ctx, pg, errs = await nueva()
+    pago = {'id': 'p1', 'debt': 't1', 'date': HOY, 'total': 30000, 'interest': 0, 'ins': 0}
+    est = estado_viejo([WELCOME(), PROPIA(id='t1', name='Tarjeta', balance=0, apr=36, min=3000, due=12)], payments=[pago], budget=60000)
+    await inyectar(pg, est)
+    R['C_al_abrir'] = await nombres_ui(pg)
+    R['ok_C_al_abrir_las_dos'] = R['C_al_abrir'] == ['Tarjeta', 'Todas mis deudas']
+    await ir(pg, 'progress')
+    R['ok_C_hay_boton_deshacer'] = await pg.locator('#view [data-action=undo-pay]').count() > 0
+    if R['ok_C_hay_boton_deshacer']:
+        await pg.click('#view [data-action=undo-pay]'); await esperar(pg, 500)
+        await pg.click('#confirmYes'); await esperar(pg, 900); await cerrar_hoja(pg)
+    R['C_ui_sin_reabrir'] = await nombres_ui(pg)
+    R['ok_C_se_quito_en_el_momento'] = R['C_ui_sin_reabrir'] == ['Tarjeta']
+    R['C_total'] = await total_ui(pg)
+    R['ok_C_total_30000'] = R['C_total'] == 30000
+    R['errores_C'] = errs; await ctx.close()
+    R['errores'] = []
+    return R
+
+
+async def banner(pg):
+    await ir(pg, 'debts')
+    return await pg.evaluate("(document.getElementById('wizBanner')||{}).innerText||null")
+
+
+async def k8(nueva):
+    """(k8) la tarjeta «Armá tu plan» de Deudas dice «Hoy tu plan usa un solo total…» solo si «Todas mis deudas» es la ÚNICA deuda con saldo;
+       con una deuda propia con saldo dice «Anotá tus deudas una por una y elegí cómo pagarlas.» (ES y EN)."""
+    R = {}
+    UNO = {'es': 'Hoy tu plan usa un solo total.', 'en': 'Right now your plan uses one total.'}
+    UNA = {'es': 'Anotá tus deudas una por una y elegí cómo pagarlas.', 'en': 'Write down your debts one by one and choose how to pay them.'}
+    for lang in ('es', 'en'):
+        casos = {
+            'sola': [WELCOME()],
+            'con_propia_en_0': [WELCOME(), PROPIA(id='t1', name='Tarjeta', balance=0, min=3000)],
+            'solo_propia': [PROPIA(id='t1', name='Tarjeta')],
+        }
+        for clave, debts in casos.items():
+            ctx, pg, errs = await nueva()
+            await inyectar(pg, estado_viejo(debts, lang=lang, budget=60000))
+            txt = await banner(pg)
+            R[f'{lang}_{clave}'] = txt and re.sub(r'\s+', ' ', txt)
+            quiere = UNO if clave in ('sola', 'con_propia_en_0') else UNA
+            otro = UNA if quiere is UNO else UNO
+            R[f'ok_{lang}_{clave}'] = bool(txt) and quiere[lang] in txt and otro[lang] not in txt
+            R[f'errores_{lang}_{clave}'] = errs; await ctx.close()
+        # de punta a punta con clics: la bienvenida sola dice «un solo total»; al anotar una deuda propia con saldo dice «una por una»
+        ctx, pg, errs = await nueva()
+        if lang == 'en':
+            await pg.click('#langPill'); await esperar(pg, 400)
+        await bienvenida(pg, '100000', '50000', '900000')
+        txt = await banner(pg)
+        R[f'ok_{lang}_clics_antes'] = bool(txt) and UNO[lang] in txt
+        await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
+        txt = await banner(pg)
+        R[f'{lang}_clics_despues'] = txt and re.sub(r'\s+', ' ', txt)
+        R[f'ok_{lang}_clics_despues'] = bool(txt) and UNA[lang] in txt and UNO[lang] not in txt
+        R[f'errores_{lang}_clics'] = errs; await ctx.close()
+        # la tarjeta de pagada (₡0) que recibe saldo editándola con clics: la tarjeta tiene que cambiar en el momento (sin reabrir)
+        ctx, pg, errs = await nueva()
+        await inyectar(pg, estado_viejo([WELCOME(), PROPIA(id='t1', name='Tarjeta', balance=0, apr=36, min=3000, due=12)], lang=lang, budget=60000))
+        txt = await banner(pg)
+        R[f'ok_{lang}_editar_antes'] = bool(txt) and UNO[lang] in txt
+        await hoja_deuda(pg, 't1')
+        await pg.fill('#dBal', '30000'); await pg.click('[data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
+        txt = await banner(pg)
+        R[f'{lang}_editar_despues'] = txt and re.sub(r'\s+', ' ', txt)
+        R[f'ok_{lang}_editar_despues'] = bool(txt) and UNA[lang] in txt and UNO[lang] not in txt
+        R[f'errores_{lang}_editar'] = errs; await ctx.close()
+    R['errores'] = []
+    return R
+
+
+async def k9(nueva):
+    """(k9) datos que llegan (localStorage o archivo) con la de la bienvenida marcada onb:true y el nombre «todas mis deudas», « Todas mis deudas »
+       o con U+200E al final, más una deuda propia con saldo: se quita la de la bienvenida (el total es el de la propia)."""
+    R = {}
+    nombres_raros = {'minusculas': 'todas mis deudas', 'espacios': ' Todas mis deudas ', 'u200e': 'Todas mis deudas‎'}
+    for clave, nom in nombres_raros.items():
+        est = estado_viejo([WELCOME(name=nom), PROPIA()], budget=60000)
+        # (a) localStorage, como lo deja la versión vieja
+        ctx, pg, errs = await nueva()
+        await inyectar(pg, est)
+        R[f'{clave}_ls_ui'] = await nombres_ui(pg)
+        R[f'ok_{clave}_ls_solo_la_propia'] = R[f'{clave}_ls_ui'] == ['Tarjeta BAC']
+        R[f'{clave}_ls_total'] = await total_ui(pg)
+        R[f'ok_{clave}_ls_total_50000'] = R[f'{clave}_ls_total'] == 50000
+        R[f'errores_{clave}_ls'] = errs; await ctx.close()
+        # (b) archivo, Ajustes > Más > Restaurar
+        ctx, pg, errs = await nueva()
+        await bienvenida(pg, '100000', '50000', '900000')
+        ruta = os.path.join(TMP, f'k9-{clave}.json')
+        with open(ruta, 'w', encoding='utf-8') as f:
+            json.dump(est, f, ensure_ascii=False, indent=2)
+        await restaurar(pg, ruta)
+        R[f'{clave}_archivo_ui'] = await nombres_ui(pg)
+        R[f'ok_{clave}_archivo_solo_la_propia'] = R[f'{clave}_archivo_ui'] == ['Tarjeta BAC']
+        R[f'{clave}_archivo_total'] = await total_ui(pg)
+        R[f'ok_{clave}_archivo_total_50000'] = R[f'{clave}_archivo_total'] == 50000
+        R[f'errores_{clave}_archivo'] = errs; await ctx.close()
+    R['errores'] = []
+    return R
+
+
 async def sincronizar(pg):
     """Una vuelta del respaldo, esperando a que termine (la misma que dispara el temporizador de la app)."""
     await pg.evaluate("(async()=>{const w=()=>new Promise(r=>setTimeout(r,10));while(syncBusy)await w();await syncNow();while(syncBusy)await w()})()")
@@ -855,7 +1038,7 @@ async def k3(nueva):
     return R
 
 
-CASOS = {'c1': c1, 'c1en': c1en, 'c2': c2, 'c2b': c2b, 'c3': c3, 'c4': c4, 'c5': c5, 'c5b': c5b, 'c6': c6, 'c7': c7, 'c8': c8, 'c9': c9, 'c10': c10, 'c11': c11, 'k1': k1, 'k2': k2, 'k3': k3, 'k4': k4, 'k5': k5}
+CASOS = {'c1': c1, 'c1en': c1en, 'c2': c2, 'c2b': c2b, 'c3': c3, 'c4': c4, 'c5': c5, 'c5b': c5b, 'c6': c6, 'c7': c7, 'c8': c8, 'c9': c9, 'c10': c10, 'c11': c11, 'k1': k1, 'k2': k2, 'k3': k3, 'k4': k4, 'k5': k5, 'k6': k6, 'k7': k7, 'k8': k8, 'k9': k9}
 
 
 async def main():
