@@ -125,6 +125,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - Skills (regla 11): revisar la lista antes de cada entregable, cargar los que apliquen y decir cuáles se usaron. Para páginas: `artifact-design` (o `Artifact` quickstart) y `dataviz` si hay gráficos (validar la paleta con su script).
 
 **Modelos (Wilmer, 2 oct):** «cuando sea necesario para ahorrar, PERO SIN COMETER ERRORES, sentite en la libertad de delegarle a Sonnet 5.5 código, por ejemplo en workflows de código menor, o agentes; una combinación de Opus 5.5 y Sonnet 5.5 es un buen approach». Regla: Sonnet para código menor y tareas acotadas con instrucciones exactas; Opus para diseño, decisiones, matemática y revisión final. Lo que haga Sonnet pasa por las mismas pruebas y por la revisión de Opus antes de entregarse. El revisor de entregas (`revisor-entrega`) es Sonnet porque es otro modelo que el autor.
+**Menos palabras (Wilmer, 3 oct):** «siempre me inclino a la menor cantidad de palabras y deberías de pensar así para este proyecto». Al proponer textos, nombres o pantallas: la versión más corta que se entienda.
 **Modelos con Fable (Wilmer, 3 oct):** «cuando estemos trabajando con Fable, usa a Opus para workflows y tareas medianas y pequeñas, tipo como lo que hacemos en este momento con Opus y Sonnet». O sea: si la sesión corre con Fable, Fable decide, diseña y hace la revisión final; Opus hace los workflows y las tareas medianas y pequeñas (como hoy Sonnet con Opus). Sin errores sigue mandando sobre ahorrar.
 
 **Git**

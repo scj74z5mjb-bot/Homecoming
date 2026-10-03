@@ -908,6 +908,14 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **22 (Armá tu plan y lo que falta):** «faltan de anotar me suena más»; se entiende como la opción b (se queda lo que falta también al terminar Armá tu plan). Por confirmar si además pide el nombre «Faltan de anotar».
 - **23 (error de dedo):** no la entendió; se explica otra vez.
 
+### P. Segunda tanda de respuestas (Wilmer, 3 oct)
+- **6 dedo apoyado, 7 brinco, 23 error de dedo, 14 sin salario:** «intentemos pero dejémoslo fácil de quitar si no me gusta». Se construyen con la recomendada (6: la página no se mueve mientras sale el consejo; 7: al cerrar la hoja te quedás donde estabas; 23: «Faltan de anotar» vuelve al corregir un error de dedo; 14: sin pregunta nueva, palabras que sirven para todos), cada una en su commit y detrás de un interruptor en el código para quitarla sola.
+- **11:** sí («Da casi igual por cuál empezar», frase que ya existe).
+- **22:** sí, y el nombre pasa a **«Faltan de anotar»**. **Regla de Wilmer para todo el proyecto:** «siempre me inclino a la menor cantidad de palabras y deberías pensar así para este proyecto».
+- **4 (stickers):** se deslizan de lado en la tira de Progreso, «que se deslice correcto».
+- **12.1:** pregunta por qué no deja pasar cuando los intereses le ganan al pago (se le explica y se proponen opciones).
+- **16 (Ajustes):** pide ver cómo se verían a y b antes de elegir. **23:** pide un antes y después.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
