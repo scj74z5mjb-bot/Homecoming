@@ -1460,6 +1460,37 @@ async def q49(nueva):
 CASOS_Q.update({'q49': q49})
 
 
+async def q50(nueva):
+    """(caza 3, guion de trabajo-caza/sondas.py s10) en dólares: bienvenida 1 000 / 100; Ajustes › Más › $; Tarjeta 900 (pago 50) → «Faltan de anotar» 100 (pago 10);
+       Armá tu plan con lo de más 5.41: se guardan 65.41. «Revisar mi plan» sin tocar nada: el paso 2 trae 5.41 y lo guardado sigue en 65.41 (spec 6l Q, arreglos:
+       pasar sin tocar nada no cambia el plan). b: «Cambiar mi pago» en Deudas y «Guardar» sin tocar el campo tampoco le quita los céntimos (v7.43: se guarda
+       solo lo que cambiaste). Antes los dos traían 5 y dejaban 65."""
+    ctx, pg, errs = await nueva(); R = {}
+    await bienvenida(pg, '1000', '100', '900000')
+    await abrir_ajustes(pg); await pg.click('[data-action=more]'); await esperar(pg, 450)
+    await pg.click('#sheetBody [data-action=currency][data-c="$"]'); await esperar(pg, 400); await cerrar_hoja(pg)
+    await agregar_deuda(pg, 'Tarjeta', '900', '50', '24', '10')
+    R['antes'] = [await pg.evaluate("S.cur"), await deudas_S(pg)]
+    await wz_abrir(pg); await wz_listo(pg); await wz_p2(pg, '5.41'); await wz_p3(pg); await wz_p4(pg)
+    R['p5_1'] = await leer5(pg); await fin(pg)
+    R['budget_1'] = await pg.evaluate("S.budget")
+    await wz_abrir(pg); await wz_listo(pg)
+    R['campo_paso2'] = await pg.input_value('#wBudget')
+    await wz_p2(pg, None); await wz_p3(pg, None); await wz_p4(pg); await fin(pg)
+    R['budget_2'] = await pg.evaluate("S.budget")
+    R['ok_preparado'] = R['antes'] == ['$', sorted([[FALTA, 100, 10], ['Tarjeta', 900, 50]])] and R['budget_1'] == 65.41
+    R['ok_revisar_sin_tocar_igual'] = R['campo_paso2'] == '5.41' and R['budget_2'] == 65.41
+    await ir(pg, 'debts'); await pg.click('#view [data-action=budget]'); await esperar(pg, 500)
+    R['campo_hoja'] = await pg.input_value('#bAmt')
+    await pg.click('#sheetBody [data-action=budget-save]'); await esperar(pg, 600); await cerrar_hoja(pg)
+    R['budget_3'] = await pg.evaluate("S.budget")
+    R['ok_b_hoja_sin_tocar_igual'] = R['campo_hoja'] == '5.41' and R['budget_3'] == 65.41
+    R['errores'] = errs; await ctx.close(); return R
+
+
+CASOS_Q.update({'q50': q50})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
