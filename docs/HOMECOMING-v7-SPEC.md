@@ -896,6 +896,18 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **Decidido (Wilmer, 3 oct, cuarta tanda):** (1 b) si quitás una deuda propia con «Quitar», «Lo que falta anotar» vuelve a crecer como si no se hubiera anotado (mientras exista; si ya se fue o terminaste Armá tu plan, no vuelve). (2 a) con dos teléfonos, si uno la quita y el otro le cambió el nombre, se queda la del que la hizo suya. Meta de Wilmer: cerrar esto para el domingo 5 de octubre.
 - **Etiqueta D:** opción **C** (la etiqueta alineada a la mitad del número; hoy queda ~4 px alta). A 320 no cambia (la etiqueta va debajo).
 
+### O. Respuestas de Wilmer del 3 oct a la lista 1–23 (11 arreglos y D1–D11)
+- **Arreglos aprobados:** 1 «Tu cuota»; 2 día 31 («si, solo usa el día que es»: en un mes de 30, todo dice 30); 3 «Seguir con»; 4 primer sticker, **y además** «que se puedan deslizar de forma lateral los stickers» (pedido nuevo, por definir dónde: la tira de Progreso o el álbum); 5 «Nada más que hacer»; 8 cuotas que faltan («necesito que matcheen»: «faltan N», el calendario y «Terminás en» cuentan igual); 9 pago de más como «Intereses»; 11 «la que cobra más intereses» (arreglo propuesto: con tasas iguales o «No la sé», usar la frase que ya existe «Da casi igual por cuál empezar…», sin texto nuevo).
+- **6 y 7 (recorrido):** Wilmer no los entendió; se le explican otra vez.
+- **10, el día que viene con «1»:** «que no puedan usar más de 31 días, o ¿qué tal si al tocarlo usamos el scroller nativo?»; **10.1:** «para donde se usan fechas, usamos el scroller nativo». Propuesta: el día de pago como lista 1–31 (en iPhone abre la rueda nativa); las fechas ya usan el selector nativo de fecha.
+- **D1 (12):** «sería un b+c»: sí, la opción e (b cuando lo pagado alcanza para el mes; si no, preguntar como en c). Por confirmar.
+- **12.1:** en el paso 2 sale «Ojo: con eso la deuda no termina de bajar…» y Wilmer dice que «Siguiente» no lo deja pasar. En Chromium «Siguiente» sí avanza, pero el paso 5 termina en «Con este pago la deuda no termina de bajar… Volvé al paso 2» sin botón para empezar. Falta su captura para saber cuál de las dos cosas le pasa.
+- **D2 (13):** «Más abajo» se va solo a los 6–7 s (no a los 3).
+- **D3 (14):** palabras neutras; Wilmer pregunta si conviene preguntar «asalariado o independiente». Por responder.
+- **D5 (15):** sí. **D6 (16):** «una fila por dato no me mata, ¿opciones?». Por responder. **D7 (17):** sí, «pensando en cuotas y con mate que matchee». **D8, D9, D10, D11 (18–21):** sí a las recomendadas.
+- **22 (Armá tu plan y lo que falta):** «faltan de anotar me suena más»; se entiende como la opción b (se queda lo que falta también al terminar Armá tu plan). Por confirmar si además pide el nombre «Faltan de anotar».
+- **23 (error de dedo):** no la entendió; se explica otra vez.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
