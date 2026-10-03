@@ -1491,6 +1491,27 @@ async def q50(nueva):
 CASOS_Q.update({'q50': q50})
 
 
+async def q51(nueva):
+    """(revisor Sonnet 5, mutante m10: el error de dedo con cualquier corrección) bienvenida 100 000 / 20 000; Tarjeta 80 000 y Préstamo 40 000 («Faltan de anotar»
+       se va sola); Quitar el Préstamo (no vuelve, 6l N 1 b); Tarjeta › Cambiar › 81 000 (sube): tampoco vuelve, sin aviso, total 81 000 (spec 6l Q, arreglos: subir
+       un saldo no puede hacer que vuelva a faltar plata). Si el error de dedo mirara cualquier corrección, volvía con 19 000. Es solo una prueba: el código ya lo hace."""
+    ctx, pg, errs = await nueva(); R = {}
+    await bienvenida(pg, '100000', '20000', '900000')
+    await agregar_deuda(pg, 'Tarjeta', '80000', '8000')
+    await agregar_deuda(pg, 'Préstamo', '40000', '4000', '20', '10', 'loan')
+    R['tras_anotar'] = await deudas_S(pg)
+    await quitar(pg, await did_de(pg, 'Préstamo'))
+    R['tras_quitar'] = [await deudas_S(pg), await total_ui(pg)]
+    R['aviso'] = await corregir_saldo(pg, await did_de(pg, 'Tarjeta'), '81000')
+    R['S'] = await deudas_S(pg); R['total'] = await total_ui(pg)
+    R['ok_preparado'] = R['tras_anotar'] == [['Préstamo', 40000, 4000], ['Tarjeta', 80000, 8000]] and R['tras_quitar'] == [[['Tarjeta', 80000, 8000]], 80000]
+    R['ok_subir_no_la_trae'] = R['aviso'] == '' and R['S'] == [['Tarjeta', 81000, 8000]] and R['total'] == 81000
+    R['errores'] = errs; await ctx.close(); return R
+
+
+CASOS_Q.update({'q51': q51})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
