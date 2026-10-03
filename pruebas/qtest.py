@@ -1512,6 +1512,32 @@ async def q51(nueva):
 CASOS_Q.update({'q51': q51})
 
 
+async def q52(nueva):
+    """(revisor Sonnet 5 y 7, mutante m11: sin la subida de lo que pagás al mes en los pasos 4 y 5) el plan de q23 hasta el paso 5 (₡90,000: pagos 50 000 + lo de más
+       40 000); con Armá tu plan abierto llega del otro teléfono un pago de 100 000 para «Faltan de anotar» (lo cambiaron en su hoja; con el respaldo llega con
+       applyShared, que es lo que se usa aquí para prepararlo) y los pagos pasan a 125 000, más que lo del borrador. «‹ Atrás» › la sugerida › paso 5: el plan se
+       ve con los pagos nuevos más lo de más (₡165,000), con «Empezar mi plan»; nunca «Con ₡0 al mes ya empieza a bajar» ni «Usar ₡0»; se guarda lo que dice.
+       Es solo una prueba: el código ya lo hace (renderWiz sube lo del mes a pagos + lo de más)."""
+    ctx, pg, errs = await nueva(); R = {}
+    await plan_k22(pg, ('1000000', '50000', '500000'), [TARJ_BAC, PREST], '40000')
+    await wz_p3(pg); await wz_p4(pg)
+    R['p5_antes'] = (await leer5(pg))['total']
+    await pg.evaluate("(()=>{const o=shared(),f=o.debts.find(d=>d.onb===true);f.min=100000;f.minFix=true;applyShared(o);save(true);})()")   # preparar: lo que llega del otro teléfono
+    await pg.click('.wiz [data-action=wiz-back]'); await esperar(pg, 450)
+    R['paso_tras_atras'] = await paso(pg)
+    R['eligio'] = await wz_p4(pg)
+    R['p5'] = await leer5(pg)
+    R['ok_preparado'] = R['p5_antes'] == 90000 and R['paso_tras_atras'] == 4
+    R['ok_paso5_con_los_pagos_nuevos'] = R['p5']['paso'] == 5 and R['p5']['total'] == 165000 and R['p5']['mas'] == 40000 and [FALTA, 100000, True] in R['p5']['filas']
+    R['ok_sin_cero'] = '₡0 al mes' not in R['p5']['texto'] and 'Usar ₡0' not in R['p5']['texto'] and await pg.locator('.wiz [data-action=wiz-finish]').count() == 1
+    if R['ok_sin_cero']:
+        await fin(pg); R['guardado'] = await guardado(pg); R.update(cuadra(R['p5'], R['guardado']))
+    R['errores'] = errs; await ctx.close(); return R
+
+
+CASOS_Q.update({'q52': q52})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
