@@ -1,6 +1,6 @@
 # Estado del proyecto Homecoming
 
-**Actualizado:** 2026-10-03, por Claude: `proto/l-cambiar` publicado en el enlace de prueba (versión 3): K «Lo que falta anotar», L «Lo de más» en el mismo paso, logo a Hoy, nombre en la bienvenida, topes 30/40, etiqueta C. Tres revisiones adversariales; las 24 pruebas pasan (R4-03 falló una vez por puerto ocupado, pasa sola). Espera a Wilmer: lista 1–23 (11 arreglos, D1–D11, Armá tu plan, error de dedo) y que lo pruebe en el iPhone.
+**Actualizado:** 2026-10-03, por Claude: Wilmer decidió 6l Q (Ajustes opción a, error de dedo 23 con aviso, 12.1 «Con {need} al mes ya empieza a bajar» + «Usar {need}» con sacudida). Un agente Opus los construye en `proto/l-cambiar` (22 renombre a «Faltan de anotar», 23 con interruptor, 16a, 12.1, caché v7.55). Después: arreglos 1–11, D1–D11 aprobados, 6/7/14, M (comas de miles), y publicar en el enlace de prueba.
 **Se carga solo** al empezar cada sesión y después de cada compactado (hook `.claude/hooks/cargar-memoria.sh`). La historia, las decisiones con las palabras de Wilmer y las lecciones están en `docs/BITACORA.md`, que también se carga.
 **Regla de este archivo:** se actualiza en cada hito (termina un workflow, sale una versión, Wilmer decide algo, antes de arrancar algo largo). Si algo de aquí choca con el repo, manda el repo y este archivo se corrige. Lo que no está escrito en un archivo en git se puede perder.
 
