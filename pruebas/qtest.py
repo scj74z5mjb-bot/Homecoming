@@ -1243,13 +1243,110 @@ async def q42(nueva):
 CASOS_Q.update({'q40': q40, 'q41': q41, 'q42': q42})
 
 
+# ---------- revisión de v7.55: Ajustes y paso 2 a la vista (revisor-iphone 1 y 2, a16-01, a16-02) ----------
+UA_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
+IPHONES = {'SE': (375, 667), '14': (390, 844), 'ProMax': (430, 932), 'mini320': (320, 568)}
+
+
+async def nueva_iphone(nueva, nom, tema='light'):
+    W, H = IPHONES[nom]
+    return await nueva(W=W, H=H, device_scale_factor=2, is_mobile=True, has_touch=True, user_agent=UA_IPHONE, color_scheme=tema)
+
+
+async def q43(nueva):
+    """(revisor-iphone 1, guion de trabajo-iphone/fila1.py) Ajustes en SE, 14, Pro Max y 320, de día y de noche: de la raya al texto, la primera fila
+       («Cómo te llamo») queda igual que las demás (antes 31 px contra 9) y el dibujo no cruza la raya."""
+    R = {}
+    J = """()=>{const d=document.querySelector('#sheet .doors'),ds=[...d.querySelectorAll('.door')],rd=d.getBoundingClientRect(),art=document.querySelector('#sheet .card-art').getBoundingClientRect();
+      const o={raya:Math.round(rd.top),arte_abajo:Math.round(art.bottom),filas:[]};let prev=rd.top+1;
+      for(const x of ds){const r=x.getBoundingClientRect(),t=x.querySelector('.dl').getBoundingClientRect();o.filas.push(Math.round(t.top-prev));prev=r.bottom+1;}return o;}"""
+    malos = []
+    for nom in IPHONES:
+        for tema in ('light', 'dark'):
+            ctx, pg, errs = await nueva_iphone(nueva, nom, tema)
+            await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render();shSettings()" % tema); await esperar(pg, 600)
+            m = await pg.evaluate(J)
+            R[f'{nom}_{tema}'] = {'raya': m['raya'], 'arte_abajo': m['arte_abajo'], 'raya_a_texto': m['filas'][:3]}
+            if abs(m['filas'][0] - m['filas'][1]) > 3 or m['raya'] < m['arte_abajo'] - 1:
+                malos.append(f'{nom}_{tema}')
+            R['errores_' + nom + tema] = errs; await ctx.close()
+    R['malos'] = malos
+    R['ok_primera_fila_como_las_demas'] = malos == []
+    return R
+
+
+POCO2 = "S.debts=[{id:'p1',name:'Tarjeta BAC',type:'card',balance:1500000,apr:48,aprUnknown:false,min:40000,due:15,ins:0},{id:'p2',name:'Préstamo Coopenae',type:'loan',balance:300000,apr:24,aprUnknown:false,min:15000,due:5,ins:0}];S.budget=0;"
+
+
+async def q44(nueva):
+    """(revisor-iphone 2, guion de trabajo-iphone/pildora.py) paso 2 con dos deudas cuyos mínimos no bajan la deuda, en SE, 14, Pro Max y 320, de día y de noche:
+       al escribir 1000 sale «Con ₡N al mes ya empieza a bajar.»; la píldora «Más abajo» no la tapa (antes, en SE, tapaba el monto)."""
+    R = {}
+    M = """()=>{const c=document.getElementById('moreCue');const r=c&&!c.hidden&&getComputedStyle(c).visibility!=='hidden'?c.getBoundingClientRect():null;
+      return {pildora:r?[Math.round(r.top),Math.round(r.bottom)]:null,tapa:[...document.querySelectorAll('#wBudgetR .brk-note')].filter(e=>{const q=e.getBoundingClientRect();return !!r&&q.width>0&&q.bottom>r.top&&q.top<r.bottom&&q.right>r.left&&q.left<r.right;}).map(e=>e.textContent.trim().slice(0,30)),
+        frase:[...document.querySelectorAll('#wBudgetR .brk-note')].map(e=>e.textContent.trim().slice(0,40))};}"""
+    malos = []
+    for nom in IPHONES:
+        for tema in ('light', 'dark'):
+            ctx, pg, errs = await nueva_iphone(nueva, nom, tema)
+            await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';%s save(true);applyTheme();render();wizOpen();wiz.step=2;wizDir='none';render()" % (tema, POCO2))
+            await esperar(pg, 1600)
+            await pg.type('#wBudget', '1000', delay=80); await esperar(pg, 1600)
+            m = await pg.evaluate(M)
+            R[f'{nom}_{tema}'] = m
+            if m['tapa'] or not m['frase']:
+                malos.append(f'{nom}_{tema}')
+            R['errores_' + nom + tema] = errs; await ctx.close()
+    R['malos'] = malos
+    R['ok_pildora_no_tapa_la_frase'] = malos == []
+    return R
+
+
+async def q45(nueva):
+    """(a16-01, guion de trabajo-va16/va.py caso1) restaurar un respaldo con «payday»: null y «hours»: null: Ajustes no dice «null»; el día de pago es el que
+       la app usa (1) y las horas, «—»."""
+    ctx, pg, errs = await nueva(); R = {}
+    await inyectar(pg, est_ajustes(name='Ana'))
+    d = est_ajustes(name='Ana', payday=None, hours=None)
+    ruta = os.path.join(TMP, 'q45-nulos.json'); json.dump(d, open(ruta, 'w'))
+    await restaurar(pg, ruta)
+    R['S'] = await pg.evaluate("[S.payday,S.hours]")
+    await abrir_ajustes(pg)
+    R['filas'] = (await filas(pg))[:6]
+    R['ok_sin_null'] = not any('null' in f for f in R['filas']) and 'null' not in await pg.evaluate("document.getElementById('sheetBody').innerText")
+    R['ok_dia_1_y_horas_raya'] = 'Día de pago 1' in R['filas'] and 'Horas que trabajás al mes —' in R['filas']
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q46(nueva):
+    """(a16-02, guion de trabajo-va16/va.py caso2) a 320 y 360: Ajustes › «Lo que te llega al mes» › 1000000000000000000000 (22 cifras) › «Guardar»:
+       el rótulo de la fila no queda aplastado (antes 0 px de ancho y una letra por renglón a 320, 33 px a 360) y nada se sale."""
+    R = {}
+    for W in (320, 360):
+        ctx, pg, errs = await nueva(W=W, H=700)
+        await inyectar(pg, est_ajustes(name='Ana'))
+        await abrir_ajustes(pg)
+        await pg.click('#sheetBody [data-k=sal]'); await esperar(pg, 500)
+        await pg.fill('#sSal', '1000000000000000000000')
+        await pg.click('#sheetBody [data-action=set-save]'); await esperar(pg, 700)
+        m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#sheetBody .door')].map(b=>{const d=b.querySelector('.dl').getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
+          return {filas:o,sw:[document.getElementById('sheet').scrollWidth,document.getElementById('sheet').clientWidth]}}""")
+        R[f'w{W}'] = m
+        R[f'ok_{W}_rotulos_enteros'] = all(f[1] >= 60 for f in m['filas']) and m['sw'][0] <= m['sw'][1] + 1
+        R['errores_' + str(W)] = errs; await ctx.close()
+    return R
+
+
+CASOS_Q.update({'q43': q43, 'q44': q44, 'q45': q45, 'q46': q46})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
 
-        async def nueva(W=390, reloj=None, init=None, **kw):
-            ctx = await b.new_context(viewport={'width': W, 'height': 844}, locale='es-CR', service_workers='block', **kw)
+        async def nueva(W=390, reloj=None, init=None, H=844, **kw):
+            ctx = await b.new_context(viewport={'width': W, 'height': H}, locale='es-CR', service_workers='block', **kw)
             ctx.set_default_timeout(10000)
             if init: await ctx.add_init_script(init)
             pg = await ctx.new_page(); errs = []; vigilar(pg, errs)
