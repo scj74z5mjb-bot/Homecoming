@@ -139,7 +139,7 @@ async def main():
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       vistos={}
       for campo,v in (('sFund','0,01'),('sFund','0,1'),('sFund','1'),('sEss','9'*13)):
-        await pg.evaluate(f"shSettings('{campo}')"); await pg.wait_for_timeout(300); await pg.fill('#'+campo,v); await pg.click('[data-action=set-save]')   # 16a (6l Q): la hoja chica de ese dato; await pg.wait_for_timeout(400)
+        await pg.evaluate(f"shSettings('{campo}')"); await pg.wait_for_timeout(300); await pg.fill('#'+campo,v); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)   # 16a (6l Q): la hoja chica de ese dato (revisión de v7.55, indep 5: el comentario ya no se come la espera)
         await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(400)
         txt=await pg.evaluate("document.getElementById('view').textContent")
         await pg.reload(); await pg.wait_for_timeout(500); await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)

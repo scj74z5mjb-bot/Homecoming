@@ -5,7 +5,14 @@
 #            «Faltan de anotar» vuelve con lo que falta y su pago proporcional, con el aviso aprobado; con el interruptor SW_DEDO en false, no
 #   q11–q16  16a: Ajustes, una fila por dato; cada fila abre una hoja chica con un solo campo y «Guardar» que vuelve a Ajustes
 #   q17–q21  12.1: en Armá tu plan, cuando lo de más no alcanza para que la deuda baje: frase y botón «Usar {need}» (pasos 2, 4 y 5)
-# Cada caso se escribió antes del cambio y falla con a74c4c9 (la versión anterior); ver el informe del commit.
+#   q22–q46  arreglos de la revisión de v7.55 (spec 6l Q, «Arreglos de la revisión de v7.55»; hallazgos en revq/resultado.json), cada uno con el guion del
+#            revisor que lo encontró: Armá tu plan cuenta «Faltan de anotar» (q22–q27), lo pagado no vuelve como deuda (q28–q36), un teléfono con la versión
+#            anterior (q37–q39; q38 y q39 sacan a74c4c9 de git), paso 2 cuando 0 no alcanza, lector de pantalla y paso 5 nunca vacío (q40–q42), Ajustes y paso 2
+#            a la vista (q43–q46)
+# Con a74c4c9 (la versión anterior) fallan q01–q21 menos q05, que es un control (pasa con las dos). Varios fallan por excepción (no existe el selector, la
+# clave o SW_DEDO), no por el valor que buscan. Solo q01–q10 entraron en un commit anterior al cambio (cdb642c); q11–q21 entraron con el código.
+# q22–q46 fallan todos con 475c08b (v7.55 antes de los arreglos): cada uno entró en un commit propio antes de su arreglo (q27–q36 en b396e79, junto con
+# el arreglo 1).
 #
 # Uso:   CHROME=/ruta/chrome python qtest.py [carpeta-de-la-app]      (o APP=carpeta; sin nada: ../app)
 #        SOLO=q06 python qtest.py     un solo caso (varios: SOLO=q06,q07; o un prefijo: SOLO=q1)
@@ -398,13 +405,19 @@ async def q13(nueva):
 
 
 async def q14(nueva):
-    """(16a) «Guardar» sin tocar el campo no pisa lo que llegó de otro teléfono con la hoja abierta (v7.43, syn-06), campo por campo."""
+    """(16a) «Guardar» sin tocar el campo no pisa lo que llegó de otro teléfono con la hoja abierta (v7.43, syn-06), campo por campo: con la hoja chica
+       de cada dato abierta llega un valor nuevo de ESE dato y «Guardar» sin tocar lo deja. (Revisión de v7.55, indep 5: antes las horas se cambiaban con la
+       hoja del salario abierta, que no tiene ese campo, y esa parte no podía fallar.)"""
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, est_ajustes())
-    await abrir_ajustes(pg); await fila(pg, 'Lo que te llega al mes')
-    await pg.evaluate("S.salary=999000;S.hours=150")
-    await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
-    R['ok_no_pisa'] = await pg.evaluate("[S.salary,S.hours]") == [999000, 150]
+    await abrir_ajustes(pg)
+    for rotulo, llega, lee, v in (('Lo que te llega al mes', 'S.salary=999000', 'S.salary', 999000), ('Horas que trabajás al mes', 'S.hours=150', 'S.hours', 150),
+                                  ('Lo básico al mes', 'S.essentials=700000', 'S.essentials', 700000), ('Día de pago', 'S.payday=12', 'S.payday', 12),
+                                  ('Ahorro al mes', 'S.fund.monthly=55000', 'S.fund.monthly', 55000)):
+        await fila(pg, rotulo)
+        await pg.evaluate(llega)
+        await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+        R['ok_no_pisa_' + lee.split('.')[-1]] = await pg.evaluate(lee) == v and await titulo(pg) == 'Ajustes'
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -443,7 +456,7 @@ async def q16(nueva):
     for W in (320, 360, 390):
         for th in ('light', 'dark'):
             ctx, pg, e2 = await nueva(W=W); errs += e2
-            await inyectar(pg, est_ajustes(name='Wilmer Alberto Rodríguez Pé', salary=123456789, essentials=98765432, theme=th, lang='es'))
+            await inyectar(pg, est_ajustes(name='Pedro Pablo Montenegro Ugalde', salary=123456789, essentials=98765432, theme=th, lang='es'))
             await abrir_ajustes(pg)
             mal = await pg.evaluate("""(()=>{const W=innerWidth,o=[];document.querySelectorAll('#sheetBody .door').forEach(b=>{const r=b.getBoundingClientRect();
               b.querySelectorAll('.dl,.val,.chev').forEach(x=>{const q=x.getBoundingClientRect();if(q.right>W-15.5||q.left<15.5||x.scrollWidth>x.clientWidth+1)o.push(b.innerText.slice(0,30)+' '+x.className);});});
