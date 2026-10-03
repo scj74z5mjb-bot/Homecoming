@@ -1,9 +1,11 @@
 import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
-# spec 6l A (F2 · Primer uso): idioma a un toque, el nombre fuera de la bienvenida, la pregunta 3 sin «salario neto»,
+# spec 6l A (F2 · Primer uso): idioma a un toque, la pregunta 3 sin «salario neto»,
 # el recorrido que no se rompe (capa que bloquea, tarjeta pegada, vuelve si se cerró a medias) y «Más abajo» que nunca tapa un botón.
 # Usa assert y reloj fijo en hora de Costa Rica. SOLO=idioma|nombre|q3|recorrido|consejos|abajo corre una parte.
+# spec 6l N (Wilmer, 3 oct): vuelve la pantalla del nombre, opcional con «Saltar», entre «Empezar» y la primera pregunta (deshace la parte de F2 que la
+# sacó). Los pasos de la bienvenida quedan: 0 bienvenida, 1 nombre, 2 deuda, 3 pago, 4 lo que te llega, 5 tus horas. La parte «nombre» mide eso.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -29,7 +31,7 @@ async def main():
       await pg.clock.set_fixed_time(HOY); await pg.goto(APP); await pg.wait_for_timeout(400)
       return ctx,pg,errs
     async def al_hoy(pg,saltar=True):
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=4;render()"); await pg.wait_for_timeout(250)
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.wait_for_timeout(250)
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700)
       if saltar: await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
 
@@ -38,11 +40,11 @@ async def main():
       for W,H in TAMANOS:
         ctx,pg,errs=await nueva(W,H,locale='en-US')
         pant=[]
-        for paso in range(5):
+        for paso in range(6):   # bienvenida, nombre (6l N), las tres preguntas y tus horas
           pant.append(await pg.evaluate("""(()=>{const p=document.getElementById('langPill'),q=p.getBoundingClientRect(),br=document.querySelector('.brand').getBoundingClientRect(),th=document.querySelector('header [data-action=theme]').getBoundingClientRect(),g=document.querySelector('header [data-action=settings]');
             return {lang:S.lang,pill:p.textContent,visible:getComputedStyle(p).display!=='none'&&q.width>0,alto:Math.round(q.height),dentro:q.right<=innerWidth&&q.left>=0,brand_no_toca:br.right<=th.left-4,gear_oculto:getComputedStyle(g).display==='none',ancho:document.documentElement.scrollWidth<=innerWidth,letra:parseFloat(getComputedStyle(p).fontSize)}})()"""))
-          if paso<4:
-            if paso>0: await pg.fill('#onbIn',['','3500000','180000','950000'][paso])
+          if paso<5:
+            if paso>1: await pg.fill('#onbIn',['','','3500000','180000','950000'][paso])
             await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
         ok=all(x['lang']=='es' and x['pill']=='English' and x['visible'] and x['alto']>=44 and x['dentro'] and x['brand_no_toca'] and x['gear_oculto'] and x['ancho'] and x['letra']>=14 for x in pant)
         R[f'idioma_{W}']=ok
@@ -61,12 +63,15 @@ async def main():
           R['idioma_no_en_arma_tu_plan']=await pg.evaluate("getComputedStyle(document.getElementById('langPill')).display==='none'")
         R[f'idioma_errores_{W}']=errs; await ctx.close()
 
-    # 2) el nombre ya no se pregunta en la bienvenida
+    # 2) el nombre vuelve a la bienvenida (spec 6l N, Wilmer 3 oct): después de «Empezar», opcional, con «Saltar»; saltarlo lleva a la primera pregunta (Paso 1 de 3)
     if not SOLO or SOLO=='nombre':
       ctx,pg,errs=await nueva()
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
-      R['nombre_fuera']=await pg.evaluate("!document.getElementById('onbName')&&onbStep===1&&document.querySelector('.onb .eyebrow').textContent==='Paso 1 de 3'")
-      await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
+      R['nombre_vuelve']=await pg.evaluate("!!document.getElementById('onbName')&&onbStep===1&&!!document.querySelector('#view [data-action=onb-skip]')")
+      if await pg.locator('#view [data-action=onb-skip]').count(): await pg.click('#view [data-action=onb-skip]'); await pg.wait_for_timeout(350)
+      R['nombre_saltar_primera_pregunta']=await pg.evaluate("!!document.getElementById('onbIn')&&onbStep===2&&document.querySelector('.onb .eyebrow').textContent==='Paso 1 de 3'&&onbData.name===''")
+      for _ in range(2):
+        if await pg.locator('#view [data-action=onb-back]').count(): await pg.click('#view [data-action=onb-back]'); await pg.wait_for_timeout(300)
       R['nombre_atras_bienvenida']=await pg.evaluate("onbStep===0&&!!document.querySelector('.onb-art')")
       R['nombre_errores']=errs; await ctx.close()
 
@@ -74,23 +79,23 @@ async def main():
     if not SOLO or SOLO=='q3':
       for lang,want,bad,warn in (('es','salario, pensión, alquileres o lo que sacás de tu negocio','salario neto|cargas sociales','Pagás más de lo que te llega.'),('en','salary, pension, rent you collect, or what you take from your business','take-home|deductions','You pay more than what reaches you.')):
         ctx,pg,errs=await nueva(320,568)
-        await pg.evaluate(f"S.lang='{lang}';onbData.debt=3500000;onbData.pay=180000;onbStep=3;render()"); await pg.wait_for_timeout(300)
+        await pg.evaluate(f"S.lang='{lang}';onbData.debt=3500000;onbData.pay=180000;onbStep=4;render()"); await pg.wait_for_timeout(300)
         R[f'q3_{lang}']=await pg.evaluate("([w,bad])=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes(w)&&!new RegExp(bad,'i').test(v)&&!!n&&n.getBoundingClientRect().top>=i.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(n).fontSize)>=14}",[want,bad])
         await pg.fill('#onbIn','100000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-        R[f'q3_aviso_{lang}']=await pg.evaluate("(w)=>{const e=document.getElementById('onbErr'),n=document.querySelector('.onb-note3');return e.textContent.startsWith(w)&&e.getBoundingClientRect().top>=n.getBoundingClientRect().bottom&&onbStep===3}",warn)
+        R[f'q3_aviso_{lang}']=await pg.evaluate("(w)=>{const e=document.getElementById('onbErr'),n=document.querySelector('.onb-note3');return e.textContent.startsWith(w)&&e.getBoundingClientRect().top>=n.getBoundingClientRect().bottom&&onbStep===4}",warn)
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
-        R[f'q3_segundo_toque_{lang}']=await pg.evaluate("onbStep===4")
+        R[f'q3_segundo_toque_{lang}']=await pg.evaluate("onbStep===5")
         R[f'q3_errores_{lang}']=errs; await ctx.close()
       # cambiar de idioma con el aviso a la vista: el siguiente «Ver mis horas» lo muestra otra vez, en el idioma nuevo, y el otro sigue (ronda 1, M2)
       ctx,pg,errs=await nueva(320,568)
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbStep=3;render()"); await pg.wait_for_timeout(300)
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbStep=4;render()"); await pg.wait_for_timeout(300)
       await pg.fill('#onbIn','100000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
       antes=await pg.evaluate("document.getElementById('onbErr').textContent")
       await pg.click('#langPill'); await pg.wait_for_timeout(300)
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
       despues=await pg.evaluate("[onbStep,($('onbErr')||{}).textContent||'',($('onbIn')||{}).value||'']")
-      if despues[0]==3: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
-      R['q3_aviso_tras_idioma']=antes.startswith('Pagás más') and despues[0]==3 and despues[1].startswith('You pay more') and despues[2]=='100000' and await pg.evaluate("onbStep===4")
+      if despues[0]==4: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+      R['q3_aviso_tras_idioma']=antes.startswith('Pagás más') and despues[0]==4 and despues[1].startswith('You pay more') and despues[2]=='100000' and await pg.evaluate("onbStep===5")
       if not R['q3_aviso_tras_idioma']: R['q3_aviso_tras_idioma_detalle']=[antes,despues]
       R['q3_errores_idioma']=errs; await ctx.close()
 
@@ -227,7 +232,7 @@ async def main():
         for tema in ('light','dark'):
           ctx,pg,errs=await nueva(W,H,tema)
           await pg.wait_for_timeout(1300); pant=[('bienvenida',await pg.evaluate(CUE))]
-          await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=4;render()"); await pg.wait_for_timeout(1600); pant.append(('tus_horas',await pg.evaluate(CUE)))
+          await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.wait_for_timeout(1600); pant.append(('tus_horas',await pg.evaluate(CUE)))
           await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700); await pg.click('#tourSkip'); await pg.wait_for_timeout(1400); pant.append(('hoy_nuevo',await pg.evaluate(CUE)))
           for demo in ('base','cards'):
             await pg.evaluate(f"loadDemo('{demo}');S.onboarded=true;S.toured=true;S.tips={{debts:1,money:1,progress:1}};save();tab='today';render()")
