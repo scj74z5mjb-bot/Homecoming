@@ -104,7 +104,7 @@ async def main():
     R['total_hint_alone']='Escribiste el total' in tq and 'antes' not in tq
     # {need} alcanza para los dos caminos
     await pg.evaluate("wiz.debts=[{id:'p',name:'Préstamo',type:'loan',balance:11060562,apr:40.42,min:253926,due:5,ins:2165},{id:'t',name:'Tarjeta',type:'card',balance:1472692,apr:.43,min:1000,due:9,ins:0}];wiz.method='avalanche';render();$('wBudget').value='9601';wizBudgetPreview()")
-    nd=await pg.evaluate("Number($('wBudgetR').textContent.replace(/[^0-9]/g,''))")
+    nd=await pg.evaluate("+(document.querySelector('#wBudgetR [data-action=wiz-use-need]')||{dataset:{v:0}}).dataset.v")   # 12.1 (6l Q): el monto está en la frase y en el botón «Usar»; se lee del botón
     R['need_both_paths']=await pg.evaluate(f"simulate(wiz.debts,wizMins()+{nd},'snowball').ok&&simulate(wiz.debts,wizMins()+{nd},'avalanche').ok&&!(simulate(wiz.debts,wizMins()+{nd}-1000,'snowball').ok&&simulate(wiz.debts,wizMins()+{nd}-1000,'avalanche').ok)")
     await pg.evaluate("wiz=null;render()"); await w(pg)
     R['draft_cleared']=await pg.evaluate("localStorage.getItem(KEY+'.wiz')===null")
