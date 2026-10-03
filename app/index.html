@@ -743,7 +743,7 @@ es:{
   ob_reveal_worth:"Tu saldo es información. No dice nada de tu valor. Cada pago que anotés trae horas de vuelta a casa.",
   ob_reveal_hint:"Arrancamos con un solo total y una tasa de 20 % al año. En Deudas podés separar cada deuda con su tasa real, y en Ajustes, lo básico.",
   ob_enter:"Entrar",
-  ob_debt_name:"Todas mis deudas",
+  ob_debt_name:"Todas mis deudas", ob_rest_name:"Lo que falta anotar", own_toast:"Listo: ahora «{name}» cuenta como una deuda tuya.",
   eb_fund:"Ahorro de emergencia", eb_next:"Tu próximo pago", stk_empty:"Tu primer sticker llega con tu primer pago.",
   remove_short:"Quitar", erase:"Borrar", undo:"Deshacer", undo_pay:"Deshacer el último pago", undo_confirm:"¿Deshacer el último pago de {amount}? El saldo vuelve a como estaba.", undo_done:"Último pago deshecho.",
   set_currency:"Moneda", currency_hint:"Solo cambia el símbolo. No se convierte nada.", set_data:"Tus datos", data_hint:"Se guardan solo en este celular. Descargá un respaldo de vez en cuando.",
@@ -1143,7 +1143,7 @@ en:{
   ob_reveal_worth:"Your balance is information. It says nothing about your worth. Every payment you write down brings hours back home.",
   ob_reveal_hint:"We start with one total and a 20% yearly rate. In Debts you can split each debt with its real rate, and in Settings, your essentials.",
   ob_enter:"Come in",
-  ob_debt_name:"All my debts",
+  ob_debt_name:"All my debts", ob_rest_name:"Still to write down", own_toast:"Done: “{name}” now counts as one of your debts.",
   eb_fund:"Emergency savings", eb_next:"Your next payment", stk_empty:"Your first sticker arrives with your first payment.",
   remove_short:"Remove", erase:"Erase", undo:"Undo", undo_pay:"Undo the last payment", undo_confirm:"Undo the last payment of {amount}? The balance goes back to what it was.", undo_done:"Last payment undone.",
   set_currency:"Currency", currency_hint:"Only the symbol changes. Nothing is converted.", set_data:"Your data", data_hint:"Stored only on this phone. Download a backup from time to time.",
@@ -2026,13 +2026,25 @@ function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i
 /* ---------- v7.11 · próximos pasos dinámicos + Armá tu plan ---------- */
 const RATE_CAP={'₡':36.48,'$':30.11};
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
-function isOnbDebt(d){return d.onb!=null?!!d.onb:(S.planDone!==true&&(d.name===I18N.es.ob_debt_name||d.name===I18N.en.ob_debt_name));} /* v7.50 · la marca manda: una deuda que la persona llamó «Todas mis deudas» ya no se borra (g2-A2); las viejas sin marca, por el nombre */ /* v7.51 · V750-9 · con el plan ya terminado, una deuda sin marca no es la de la bienvenida (lleva onb:true desde el primer commit y Armá tu plan la quita): «Todas mis deudas» guardada por v7.49 ya no se borra */
+const onbNames=()=>[I18N.es.ob_debt_name,I18N.en.ob_debt_name,I18N.es.ob_rest_name,I18N.en.ob_rest_name].map(x=>x.toLowerCase()); /* spec 6l N · «Lo que falta anotar» también es la de la bienvenida */
+function isOnbDebt(d){return d.onb!=null?!!d.onb:(S.planDone!==true&&onbNames().includes(cleanName(d.name).toLowerCase()));} /* v7.50 · la marca manda: una deuda que la persona llamó «Todas mis deudas» ya no se borra (g2-A2); las viejas sin marca, por el nombre */ /* v7.51 · V750-9 · con el plan ya terminado, una deuda sin marca no es la de la bienvenida (lleva onb:true desde el primer commit y Armá tu plan la quita): «Todas mis deudas» guardada por v7.49 ya no se borra */
 /* v7.52 · la tasa que la persona no dio (spec 6l A): «No la sé» (tope legal) o la deuda de la bienvenida (20 %); un plan viejo sin la marca cuenta por la deuda de la bienvenida con su 20 % */
 /* spec 6l K · la deuda de la bienvenida («Todas mis deudas») es un total a ojo: cuando ya hay deudas propias, se quita para no sumar dos veces
    (Wilmer, 2 oct: «puse 100 mil y tengo 50 y 50… me dice que son 200 mil»). Corre al guardar una deuda nueva en Deudas, al terminar Armá tu plan,
    al abrir la app y al restaurar un archivo. Los pagos que se le anotaron quedan en el historial con su nombre, como al terminar Armá tu plan */
-function dropOnb(){if(!S||!Array.isArray(S.debts))return false;S.debts.forEach(d=>{{const nm=cleanName(d.name).toLowerCase();if(d.onb===true&&nm!==I18N.es.ob_debt_name.toLowerCase()&&nm!==I18N.en.ob_debt_name.toLowerCase())d.onb=false;}}); /* revisión K2 · la versión anterior dejaba la marca aunque le cambiaras el nombre: con otro nombre ya es tuya y no se quita al abrir ni al restaurar */if(!S.debts.some(d=>!isOnbDebt(d)&&d.balance>.005))return false; /* revisión K1 y K4 · solo con una deuda propia que tenga saldo: «Guardar» con la hoja vacía (₡0) o una tarjeta ya pagada no la quitaban bien, dejaban el total en ₡0 y regalaban logros */const gone=S.debts.filter(isOnbDebt);if(!gone.length)return false;
-  gone.forEach(d=>(S.payments||[]).forEach(p=>{if(p.debt===d.id&&!p.name)p.name=d.name;}));S.debts=S.debts.filter(d=>!isOnbDebt(d));return true;}
+/* spec 6l N (K-1 a y K-2 a, Wilmer 3 oct) · la de la bienvenida ya no se quita al anotar la primera deuda: se queda con lo que falta anotar y se va sola
+   cuando lo anotado la alcanza. Lo que falta = lo que dijiste en la bienvenida − lo que ya le pagaste − lo anotado (cada deuda propia cuenta con su saldo
+   al anotarla, b0; los pagos que le hacés después no la cambian, corregir el saldo en su hoja sí). Su pago al mes baja en la misma proporción.
+   Siguen las reglas de las revisiones: una deuda en ₡0 no cuenta (K1, K4), con otro nombre ya es propia (K2), y sus pagos quedan en el historial con su nombre */
+function dropOnb(){if(!S||!Array.isArray(S.debts))return false;const N=onbNames();
+  S.debts.forEach(d=>{if(d.onb===true&&!N.includes(cleanName(d.name).toLowerCase()))d.onb=false;});
+  const own=S.debts.filter(d=>!isOnbDebt(d));own.forEach(d=>{if(!(typeof d.b0==='number'&&isFinite(d.b0)))d.b0=d.balance>0?d.balance:0;});
+  const got=own.reduce((a,d)=>a+Math.max(0,d.b0),0);if(!(got>.005))return false;let ch=false;
+  S.debts.filter(isOnbDebt).forEach(o=>{const paid=(S.payments||[]).filter(p=>p.debt===o.id).reduce((a,p)=>a+principalOf(p),0);
+    if(!(typeof o.o0==='number'&&isFinite(o.o0)&&o.o0>0)){o.o0=cents(o.balance+paid);o.m0=o.min;}const left=o.o0-paid,rem=cents(left-got);
+    if(!(rem>.005)||!(left>.005)){(S.payments||[]).forEach(p=>{if(p.debt===o.id&&!p.name)p.name=o.name;});S.debts=S.debts.filter(x=>x!==o);ch=true;return;}
+    const mn=cents(Math.max(0,o.m0||0)*rem/left),nm=t('ob_rest_name');if(Math.abs(rem-o.balance)>.005||Math.abs(mn-o.min)>.005||o.name!==nm){o.balance=rem;o.min=mn;o.name=nm;ch=true;}});
+  return ch;}
 function aprAssumed(d){return !!d.aprUnknown||(d.aprAssumed!=null?!!d.aprAssumed:(isOnbDebt(d)&&d.apr===20));}
 function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
 function monthsLabel(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
@@ -2374,13 +2386,13 @@ function debtSave(id){const name=cleanName($('dName').value)||t('sh_debt_new'),t
   if(C){const o0=id?S.debts.find(x=>x.id===id):null,paid0=!!o0&&o0.balance<=.005&&left===0&&$('dLeft').value.trim()!=='',
     err=!(min>0)?'wz_err_min':!(left>=1)&&!paid0||!fin(min*left)?'wz_err_left':'';
     if(err){const e=$('dErr');e.textContent=t(err);e.style.display='';e.scrollIntoView({block:'center'});return;}}
-  if(id){const o=S.debts.find(x=>x.id===id),same=debtCuoSame(),b0=o?o.balance:0;if(!o){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */ /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
+  let mine=null;if(id){const o=S.debts.find(x=>x.id===id),same=debtCuoSame(),b0=o?o.balance:0,wasOnb=!!o&&isOnbDebt(o);if(!o){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */ /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
     if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(o.onb&&(edited('dName')||edited('dBal')))o.onb=false; /* spec 6l K · si a la de la bienvenida le cambiás el nombre o el saldo, ya es tuya y no se quita sola */if(edited('dMin')&&fin(min))o.min=min;if(edited('dDue'))o.due=due;
     if(C){o.apr=0;o.aprUnknown=false;o.aprAssumed=false;if(!same&&fin(o.min*left))o.balance=cents(o.min*left);} /* spec 6l · compra a cuotas: el saldo sale de cuota × cuotas que faltan; tasa 0, que no es supuesta (F1) */
     else{if(edited('dBal')&&fin(balance))o.balance=balance;if(edited('dApr')&&fin(apr)){o.aprUnknown=!!o.aprUnknown&&apr===o.apr;o.aprAssumed=false;o.apr=apr;}}
-    o.ins=debtType(o)==='loan'?Math.min(o.min,edited('dIns')?num('dIns'):(o.ins||0)):0;if(o.onb&&(o.balance!==b0||edited('dType')&&type==='cuotas'))o.onb=false;} /* revisión K5 · pasarla a compra a cuotas cambia el saldo sin tocar el campo: también la hace tuya. Revisión 2 · cambiarle solo el tipo (tarjeta, préstamo) no: si no, el total doble volvía */
-  else if([balance,apr,min,ins].every(fin)){S.debts.push({id:uid(),onb:false,name,type,balance,apr,min,due,ins});}
-  dropOnb(); /* revisión 2 · también al editar una deuda que pasa a tener saldo */if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);}
+    o.ins=debtType(o)==='loan'?Math.min(o.min,edited('dIns')?num('dIns'):(o.ins||0)):0;if(o.onb&&(o.balance!==b0||edited('dType')&&type==='cuotas'))o.onb=false;if(!isOnbDebt(o)&&o.balance!==b0)o.b0=o.balance; /* spec 6l N · corregir el saldo en la hoja cambia lo anotado */if(wasOnb&&!isOnbDebt(o)){o.b0=o.balance;mine=o.name;} /* aviso de K-5 */} /* revisión K5 · pasarla a compra a cuotas cambia el saldo sin tocar el campo: también la hace tuya. Revisión 2 · cambiarle solo el tipo (tarjeta, préstamo) no: si no, el total doble volvía */
+  else if([balance,apr,min,ins].every(fin)){S.debts.push({id:uid(),onb:false,name,type,balance,apr,min,due,ins,b0:Math.max(0,balance)});}
+  dropOnb(); /* revisión 2 · también al editar una deuda que pasa a tener saldo */if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);if(mine)toast(t('own_toast',{name:mine}));}
 async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · «Quitar» en la hoja de una deuda que ya quitaron desde otro teléfono: se cierra sin preguntar y sin error */if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});S.debts=S.debts.filter(x=>x.id!==id);save();closeSheet(true);render(true);}
 
 function shBudget(){const m=mins(),z=S.debts.filter(d=>d.balance<=.005&&d.min>0),fr=Math.min(z.reduce((a,d)=>a+d.min,0),Math.max(0,Math.round(S.budget-m))); /* v7.33 · se pregunta lo de más, igual que el paso 2 (6e9 A) */
