@@ -10,7 +10,7 @@
 # Los escenarios se arman con las funciones de la app y clics por JS (los mismos data-action que tocan los botones), no con clics de mouse.
 # Uso: CHROME=... python cazatest.py [N] [semilla] [hilos]   sin N corre tres tandas: 40 normales (semilla 1000), 20 con pagos chicos que obligan
 #      a «Usar» (NEEDY, semilla 3000) y 20 que terminan con «Revisar mi plan» sin tocar nada (REVISAR_IGUAL, semilla 4000).
-#      APPDIR=carpeta (o APP) para otra copia de la app; OUT=archivo.json guarda el guion y las diferencias de cada escenario.
+#      APPDIR=carpeta (o APP) para otra copia de la app; CAZA_OUT=archivo.json guarda el guion y las diferencias de cada escenario.
 # Con 475c08b (v7.55 antes de los arreglos) falla: el paso 5 no cuenta «Faltan de anotar» y lo guardado no es lo que dijo.
 import asyncio, json, os, random, sys, datetime, functools, threading, re, traceback, socket, tempfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -813,7 +813,7 @@ async def main():
         for d in e.diffs:
             kinds[d['kind']] = kinds.get(d['kind'], 0) + 1
     bad = [e for e in res if [d for d in e.diffs if not d['kind'].startswith('info_')]]
-    out = os.environ.get('OUT') or os.path.join(tempfile.gettempdir(), 'cazatest.json')
+    out = os.environ.get('CAZA_OUT') or os.path.join(tempfile.gettempdir(), 'cazatest.json')   # no OUT: los corredores de la suite usan ese nombre para su carpeta
     with open(out, 'w', encoding='utf-8') as f:
         json.dump([{'seed': e.seed, 'guion': e.log, 'diffs': e.diffs, 'flags': sorted(e.flags)} for e in res], f, ensure_ascii=False, indent=1, default=str)
     print(json.dumps({'escenarios': len(res), 'comparaciones': sum(e.n_checks for e in res), 'escenarios_con_diferencias': len(bad), 'tipos': kinds, 'detalle': out}, ensure_ascii=False))
