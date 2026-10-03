@@ -991,6 +991,30 @@ async def sincronizar(pg):
     await esperar(pg, 600)
 
 
+async def respaldo_y_codigo(A):
+    """A enciende el respaldo (clave de rescate confirmada) y pide el código para conectar otro teléfono; devuelve el código («XXXXX-XXXXX»).
+       Espera a que cada paso termine de verdad: la primera subida (SY.ver: la bóveda ya existe) y el código (PBKDF2 de 600 000 vueltas). Antes eran
+       esperas fijas de 1,5 y 2,5 s y, con la máquina cargada, el código no salía a tiempo: q39 falló así en la verificación de los arreglos de v7.55."""
+    await A.evaluate("closeSheet(true);shSettings();shSync()"); await esperar(A, 400)
+    await A.click('[data-action=sync-on]'); await esperar(A, 400)
+    clave = await A.inner_text('#syncKey')
+    await A.click('[data-action=sync-saved]'); await esperar(A, 400)
+    await A.fill('#syConf', clave[-4:]); await A.click('[data-action=sync-confirm]')
+    await A.wait_for_function("!!SY&&SY.ver!=null", timeout=60000); await esperar(A, 300)
+    await A.evaluate("closeSheet(true);shSettings();shSync()"); await esperar(A, 400)
+    await A.click('[data-action=sync-pair]')
+    codigo = (await (await A.wait_for_selector('#syncCode', timeout=60000)).inner_text()).strip()
+    await A.evaluate("closeSheet(true)")
+    return codigo
+
+
+async def unirse(B, codigo):
+    """B se conecta desde la bienvenida con el código y espera a tener el plan de A (SY.ver), sin espera fija (antes 3,5 s)."""
+    await B.click('.linkbtn'); await esperar(B, 400)
+    await B.fill('#syIn', codigo); await B.click('[data-action=sync-join-go]')
+    await B.wait_for_function("!!SY&&SY.ver!=null", timeout=60000); await esperar(B, 500)
+
+
 def puerto_libre():
     import socket
     s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
@@ -1013,20 +1037,11 @@ async def k3(nueva):
         ctxA, A, errA = await nueva(init=init); ctxs.append(ctxA)
         await bienvenida(A, '100000', '50000', '900000')                           # A usa la app: la bienvenida con clics de verdad
         # A activa el respaldo y genera el código para conectar otro teléfono
-        await A.evaluate("closeSheet(true);shSettings();shSync()"); await esperar(A, 400)
-        await A.click('[data-action=sync-on]'); await esperar(A, 400)
-        clave = await A.inner_text('#syncKey')
-        await A.click('[data-action=sync-saved]'); await esperar(A, 400)
-        await A.fill('#syConf', clave[-4:]); await A.click('[data-action=sync-confirm]'); await esperar(A, 1500)
-        await A.evaluate("closeSheet(true);shSettings();shSync()"); await esperar(A, 400)
-        await A.click('[data-action=sync-pair]'); await esperar(A, 2500)
-        codigo = await A.inner_text('#syncCode')
-        await A.evaluate("closeSheet(true)")
+        codigo = await respaldo_y_codigo(A)
         R['ok_codigo_de_10'] = len(codigo) == 11 and codigo[5] == '-'
         # B se conecta desde la bienvenida con el código
         ctxB, B, errB = await nueva(init=init); ctxs.append(ctxB)
-        await B.click('.linkbtn'); await esperar(B, 400)
-        await B.fill('#syIn', codigo); await B.click('[data-action=sync-join-go]'); await esperar(B, 3500)
+        await unirse(B, codigo)
         await B.evaluate("S.tips={debts:true,money:true,progress:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
         for pg_ in (A, B):
             await pg_.evaluate("syncSoon=function(){}")       # preparar: el caso decide cuándo sube cada teléfono (igual que syncfix.py)
