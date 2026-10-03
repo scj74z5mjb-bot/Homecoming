@@ -927,7 +927,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **Reglas que salieron al construir 6l Q (prototipo v7.55, `proto/l-cambiar` @ 475c08b; esperan el visto bueno de Wilmer):**
   - `{need}` se redondea hacia arriba a mil en colones y a diez en otras monedas (a mil, en dólares diría «Usar $1,000» cuando faltan unos $50).
   - El botón «Usar {need}» va lleno (el suave no se distinguía dentro de la caja); la frase no va en rojo.
-  - Al terminar Armá tu plan, lo que pagás al mes es el total que viste en el paso 5, y el pago de «Faltan de anotar» sale de ahí. Si no alcanza para los mínimos de todo (incluida «Faltan de anotar»), sube a los mínimos: el paso 5 puede decir ₡15,000 y guardarse ₡19,000. **Abierto:** para que cuadre siempre, el paso 5 tendría que mostrar «Faltan de anotar».
+  - Al terminar Armá tu plan, lo que pagás al mes es el total que viste en el paso 5, y el pago de «Faltan de anotar» sale de ahí. **Corregido en la revisión de v7.55:** el paso 5 cuenta «Faltan de anotar» y se guarda lo que dice; solo puede subir si llega algo de otro teléfono con Armá tu plan abierto.
   - El error de dedo (23) salta solo al corregir el saldo en la hoja de la deuda; corregirlo dentro de Armá tu plan actualiza lo anotado pero no trae de vuelta «Faltan de anotar». Quitar a mano «Faltan de anotar» la borra para siempre. Lo necesario para que vuelva viaja en el respaldo (`onbGone`); un teléfono con una versión vieja lo borra al sincronizar hasta que se actualice.
   - En Ajustes (16a), un nombre largo baja de renglón en la fila a 320 px. Desde el recibo de Tu plata, «Lo que te llega» y «Ahorro» abren directo su hoja chica. Se quita «Tus números» (`set_numbers`).
 - **Arreglos de la revisión de v7.55 (3 oct; 4 revisores con verificador, revisor-entrega y revisor-iphone; resultados en el scratchpad `revq/resultado.json`, se copian a `docs/investigacion/2026-10-03/revision-v755/`):**
@@ -937,6 +937,17 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - **Dos teléfonos con versiones distintas:** el nombre nuevo no puede hacer que una versión vieja tome «Faltan de anotar» como deuda propia.
   - **Paso 2 cuando 0 no alcanza:** no se ofrece «Nada por ahora» ni la frase «Si ahora no podés, poné 0», porque el mismo paso no deja pasar con 0. Con lector de pantalla, la frase se anuncia.
   - **Ajustes (16a):** Idioma y Tema son filas con su valor («Español ›», «Claro ›»), como en la maqueta que Wilmer eligió; abren una hoja chica con el control de siempre, sin «Guardar» (el cambio se aplica al tocar). La primera fila no queda corrida por el dibujo.
+- **Reglas que salieron al arreglar la revisión de v7.55 (`proto/l-cambiar`, 980269d y cierre e6f8b37; esperan el visto bueno de Wilmer):**
+  - Lo que le pagaste a una deuda tuya que después quitaste sigue contando como anotado. Lo de la bienvenida no cambia, así que el pago de «Faltan de anotar» en proporción tampoco.
+  - Si quitás «Faltan de anotar» a mano, queda una marca que viaja en el respaldo: no vuelve en ningún teléfono.
+  - Lo que sale del teléfono (lo guardado, el respaldo y el archivo) lleva el nombre de antes, «Lo que falta anotar», para que una versión anterior no la tome como deuda tuya. Al abrir pasa a «Faltan de anotar», también lo guardado de la que se fue.
+  - Paso 2 cuando 0 no alcanza: la pista queda en su primera frase, sin «Si ahora no podés, poné 0». No hay texto nuevo.
+  - Pasos 4 y 5: si lo que pagás al mes quedó por debajo de los pagos (llegó algo de otro teléfono con Armá tu plan abierto), sube a los pagos más lo de más.
+  - Con «Faltan de anotar» y una deuda tuya hay paso 4. Lo de más puede ir a «Faltan de anotar»; queda abierto.
+  - «Deshacer» el pago que dejó «Faltan de anotar» en cero la trae de vuelta con lo que falta y su pago (6e5). Si la quitaste a mano, no.
+  - Una deuda guardada sin lo anotado por una versión anterior cuenta con su saldo más lo que ya le pagaste. Una deuda en 0 sigue sin contar (K1, K4).
+  - En dólares, lo de más guarda sus céntimos: «Revisar mi plan» y «Cambiar mi pago» sin tocar nada no cambian el plan.
+  - Ajustes: sin día de pago dice el que usa la app (1); sin horas, «—»; el valor de cualquier fila baja de renglón si no cabe.
 
 ### R. Presupuesto en la app: A con tres cosas de D (Wilmer, 3 oct: «la a entonces, a ver qué tal nos va»)
 - Base: la recomendación 3 de `docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`. Tu plata sigue siendo la pestaña (A), con estas tres cosas de D: la lista empieza con «Te llega al mes»; una sola pantalla se llama «Tu mes» (el recibo de Hoy conserva «Te quedan…»); la fila «Lo que te queda» deja de tener cuadrito (texto plano). El ahorro se queda a la vista, como tarjeta.
