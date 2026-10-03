@@ -138,6 +138,14 @@ def nombres(e):
     return sorted(d['name'] for d in e['debts'])
 
 
+def nombres_guardados(e):
+    """Los nombres de lo guardado (localStorage) como se ven: la de la bienvenida se guarda como «Lo que falta anotar» para que la versión anterior la reconozca
+       y en pantalla es «Faltan de anotar» (revisión de v7.55, k22-08). Exige ese nombre de antes en lo guardado."""
+    if any(d.get('onb') is True and d['name'] == REST for d in e['debts']):
+        return ['«Faltan de anotar» guardada con el nombre nuevo']
+    return sorted(REST if d.get('onb') is True and d['name'] == 'Lo que falta anotar' else d['name'] for d in e['debts'])
+
+
 async def nombres_ui(pg):
     await ir(pg, 'debts')
     return sorted(await pg.evaluate("[...document.querySelectorAll('#view [data-action=dhist] .name')].map(e=>e.childNodes[0].textContent.trim())"))
@@ -228,7 +236,7 @@ async def c1(nueva):
     R['ok_en_2_deudas'] = R['cuenta_ui'] == 'En 2 deudas.'
     e = await estado(pg)
     R['ok_suma_S_100000'] = round(sum(d['balance'] for d in e['S']['debts'])) == 100000
-    R['ok_persistido_igual'] = e['LS'] is not None and nombres(e['LS']) == nombres(e['S'])
+    R['ok_persistido_igual'] = e['LS'] is not None and nombres_guardados(e['LS']) == nombres(e['S'])
     R['ok_key_correcta'] = e['KEY'] == KEY
     # lo que no cambia: el plan sigue sin armar y el camino no cambia
     R['planDone'] = e['S']['planDone']; R['method'] = e['S']['method']
@@ -341,7 +349,7 @@ async def c3(nueva):
     R['ok_ui_solo_la_propia'] = R['ui_nombres'] == sorted([REST, 'Tarjeta BAC'])
     R['ok_total_50000'] = await total_ui(pg) == 80000
     R['ok_pago_sigue_con_su_nombre'] = await historial_ui(pg) == [[REST, 20000]]
-    R['ok_persistido'] = e['LS'] is not None and nombres(e['LS']) == sorted([REST, 'Tarjeta BAC'])
+    R['ok_persistido'] = e['LS'] is not None and nombres_guardados(e['LS']) == sorted([REST, 'Tarjeta BAC'])
     await pg.reload(); await esperar(pg, 800)
     R['ok_recarga_igual'] = await nombres_ui(pg) == sorted([REST, 'Tarjeta BAC'])
     R['errores'] = errs; await ctx.close(); return R
