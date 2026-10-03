@@ -893,7 +893,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - **K-2 a:** su pago al mes baja en la misma proporción que su saldo (si falta la mitad de la deuda, la mitad del pago). Es regla de matemática nueva: `mathcheck.py` tiene que cubrirla.
   - **Topes de texto (a):** nombre 30, deudas y gastos del año 40; los mismos topes para lo que llega de un archivo o del respaldo; emojis permitidos.
   - **Al pasar el tope (a, con una sacudida):** se corta en el tope sin texto nuevo, y la cajita se sacude un momento para avisar. Con «reducir movimiento», sin sacudida.
-- **Decidido (Wilmer, 3 oct, cuarta tanda):** (1 b) si quitás una deuda propia con «Quitar», «Lo que falta anotar» vuelve a crecer como si no se hubiera anotado (mientras exista; si ya se fue o terminaste Armá tu plan, no vuelve). (2 a) con dos teléfonos, si uno la quita y el otro le cambió el nombre, se queda la del que la hizo suya. Meta de Wilmer: cerrar esto para el domingo 5 de octubre.
+- **Decidido (Wilmer, 3 oct, cuarta tanda):** (1 b) si quitás una deuda propia con «Quitar», «Lo que falta anotar» vuelve a crecer como si no se hubiera anotado (mientras exista; si ya se fue o terminaste Armá tu plan, no vuelve). (2 a) con dos teléfonos, si uno la quita y el otro le cambió el nombre, se queda la del que la hizo suya. Meta de Wilmer: cerrar esto para el domingo 4 de octubre.
 - **Etiqueta D:** opción **C** (la etiqueta alineada a la mitad del número; hoy queda ~4 px alta). A 320 no cambia (la etiqueta va debajo).
 
 ### O. Respuestas de Wilmer del 3 oct a la lista 1–23 (11 arreglos y D1–D11)
@@ -938,7 +938,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 
 ### S. Cómo se construye la lista aprobada (O, P y Q; plan del 3 oct)
 
-Base: las respuestas de Wilmer del 3 oct (O, P, Q) a los 11 arreglos y a D1–D11, más M. Plan detallado, con cada hallazgo de las dos críticas: `docs/investigacion/2026-10-03/lista-6l/plan-final.md`. Lo marcado **(espera)** no entra al código hasta que Wilmer conteste: textos T1–T9 y preguntas P1–P9 de `para-wilmer.md` en la misma carpeta.
+Base: las respuestas de Wilmer del 3 oct (O, P, Q) a los 11 arreglos y a D1–D11, más M. Plan detallado, con cada hallazgo de las dos críticas: `docs/investigacion/2026-10-03/lista-6l/plan-final.md`. Lo marcado **(espera)** no entra al código hasta que Wilmer conteste: textos T1–T9 y preguntas P1–P9 de `para-wilmer.md` en la misma carpeta. Excepción (3 oct, por el plazo del domingo 4): en v7.56, lo que espera solo una confirmación (2, 5 y D2) se construye en el prototipo con lo recomendado, va primero al enlace de prueba y se cambia si Wilmer dice otra cosa.
 
 **Arreglos**
 - **1 · La deuda de la bienvenida no dice «cuota» ni «mínimo».**
