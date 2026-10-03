@@ -457,6 +457,147 @@ async def q16(nueva):
 CASOS_Q.update({'q11': q11, 'q12': q12, 'q13': q13, 'q14': q14, 'q15': q15, 'q16': q16})
 
 
+# ---------- 12.1: cuando lo de más no alcanza para que la deuda baje ----------
+async def wiz_paso2(pg, deudas):
+    """Bienvenida y Armá tu plan con clics hasta el paso 2; deudas = [(nombre, saldo, tasa, mínimo)]."""
+    await bienvenida(pg, '100000', '20000', '900000')
+    await ir(pg, 'debts'); await pg.click('#view [data-action=wiz-open]'); await esperar(pg, 500)
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+    for i, (n, bal, apr, mn) in enumerate(deudas):
+        await pg.click('#wType [data-v=card]')
+        await pg.fill('#wName', n); await pg.fill('#wBal', bal); await pg.fill('#wApr', apr); await pg.fill('#wMin', mn); await pg.fill('#wDue', '10')
+        await pg.click('.wiz [data-action=wiz-add]' if i < len(deudas) - 1 else '.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+
+
+async def paso(pg):
+    return await pg.evaluate("wiz?wiz.step:null")
+
+
+async def frase_need(pg):
+    """El texto de la frase y del botón de 12.1 que están a la vista (o None)."""
+    return await pg.evaluate("""(()=>{const b=document.querySelector('.wiz [data-action=wiz-use-need]');if(!b)return null;const p=b.previousElementSibling;
+      return {frase:p?p.textContent.trim():'',boton:b.textContent.trim(),v:+b.dataset.v}})()""")
+
+
+async def alcanza(pg, mas, metodos=('snowball', 'avalanche')):
+    """¿Con «lo de más» = mas, el motor termina la deuda (con todos los caminos dados)? Solo para LEER (simulate lo verifica mathcheck.py)."""
+    return await pg.evaluate("([b,ms])=>ms.every(m=>simulate(wiz.debts,wizMins()+b,m).ok)", [mas, list(metodos)])
+
+
+async def q17(nueva):
+    """(12.1, paso 2, una deuda) con el campo vacío y «Siguiente»: no avanza, el campo se sacude y sale «Con ₡N al mes ya empieza a bajar.» con «Usar ₡N»;
+       N es lo menos (a mil) con que la deuda baja. «Usar» pone N en el campo; con eso «Siguiente» sí avanza. wz2_never ya no está."""
+    ctx, pg, errs = await nueva(); R = {}
+    await wiz_paso2(pg, [('Tarjeta cara', '1000000', '36', '20000')])
+    R['ok_en_paso_2'] = await paso(pg) == 2
+    await pg.evaluate("window.__sh=0;document.getElementById('wBudget').addEventListener('animationstart',()=>window.__sh++)")
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
+    R['paso_tras_siguiente'] = await paso(pg)
+    R['ok_no_avanza'] = R['paso_tras_siguiente'] == 2
+    R['ok_se_sacude'] = await pg.evaluate("window.__sh") >= 1 or await pg.evaluate("document.getElementById('wBudget').classList.contains('shake')")
+    R['f'] = await frase_need(pg)
+    n = R['f']['v'] if R['f'] else 0
+    R['ok_frase'] = bool(R['f']) and R['f']['frase'] == f'Con ₡{n:,} al mes ya empieza a bajar.' and R['f']['boton'] == f'Usar ₡{n:,}'
+    R['ok_N_es_lo_menos_a_mil'] = n > 0 and n % 1000 == 0 and await alcanza(pg, n, ('snowball',)) and not await alcanza(pg, n - 1000, ('snowball',))
+    R['ok_sin_wz2_never'] = 'Ojo: con eso' not in await pg.evaluate("document.body.innerText") and await pg.evaluate("!('wz2_never' in I18N.es)&&!('wz2_never' in I18N.en)")
+    await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 300)
+    R['campo'] = await pg.evaluate("document.getElementById('wBudget').value")
+    R['ok_usar_pone_N'] = R['campo'] == str(n) and await paso(pg) == 2 and await frase_need(pg) is None
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
+    R['ok_avanza_con_N'] = await paso(pg) == 3 and await pg.evaluate("wiz.more") == n
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q18(nueva):
+    """(12.1, paso 2, varias deudas) al escribir muy poco sale la misma frase con el botón (los dos caminos tienen que terminar, como el paso 4);
+       «No puedo más» (0) tampoco deja pasar."""
+    ctx, pg, errs = await nueva(); R = {}
+    await wiz_paso2(pg, [('Tarjeta A', '800000', '36', '15000'), ('Tarjeta B', '300000', '30', '5000')])
+    await pg.fill('#wBudget', '1000'); await esperar(pg, 300)
+    R['f'] = await frase_need(pg)
+    n = R['f']['v'] if R['f'] else 0
+    R['ok_frase_al_escribir'] = bool(R['f']) and R['f']['frase'] == f'Con ₡{n:,} al mes ya empieza a bajar.'
+    R['ok_N_los_dos_caminos'] = n > 0 and await alcanza(pg, n) and not await alcanza(pg, n - 1000)
+    await pg.click('.wiz [data-action=wiz-more-zero]'); await esperar(pg, 200)
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
+    R['ok_cero_no_pasa'] = await paso(pg) == 2 and (await frase_need(pg) or {}).get('v') == n
+    await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 300)
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
+    R['ok_con_N_pasa'] = await paso(pg) == 3
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def al_paso5_y_estropear(pg):
+    """Dos deudas que alcanzan; en el paso 5 se toca una deuda y se le pone un saldo enorme (Cambiar desde el paso 5, sin pasar por el paso 2)."""
+    await wiz_paso2(pg, [('Tarjeta A', '200000', '30', '15000'), ('Préstamo', '300000', '20', '20000')])
+    await pg.fill('#wBudget', '5000')
+    for _ in range(4):
+        if await paso(pg) == 5: break
+        sel = '.wiz [data-action=wiz-choose]' if await pg.locator('.wiz [data-action=wiz-choose]').count() else '.wiz [data-action=wiz-next]'
+        await pg.click(sel); await esperar(pg, 450)
+    ok5 = await paso(pg) == 5 and await pg.locator('.wiz [data-action=wiz-finish]').count() == 1
+    await pg.click('.wiz [data-action=wiz-edit5]:has-text("Tarjeta A")'); await esperar(pg, 450)
+    await pg.fill('#wBal', '9000000'); await pg.fill('#wApr', '36')
+    await pg.click('.wiz [data-action=wiz-add]'); await esperar(pg, 500)
+    return ok5
+
+
+async def q19(nueva):
+    """(12.1, paso 5 desde «Cambiar», wiz.ret 5) el plan deja de alcanzar: en vez del aviso sin salida, la frase y «Usar ₡N»; al tocarlo se guarda
+       lo de más (wiz.more y wiz.budget) y se ve el plan en el mismo paso, con «Empezar mi plan»."""
+    ctx, pg, errs = await nueva(); R = {}
+    R['ok_llego_al_5'] = await al_paso5_y_estropear(pg)
+    R['paso'] = await paso(pg)
+    R['ok_sigue_en_5'] = R['paso'] == 5
+    R['f'] = await frase_need(pg)
+    n = R['f']['v'] if R['f'] else 0
+    R['ok_frase_y_boton'] = bool(R['f']) and R['f']['frase'] == f'Con ₡{n:,} al mes ya empieza a bajar.' and R['f']['boton'] == f'Usar ₡{n:,}'
+    R['ok_sin_aviso_viejo'] = 'Volvé al paso 2' not in await pg.evaluate("document.body.innerText") and await pg.evaluate("!('wz_plan_bad' in I18N.es)&&!('wz_plan_bad' in I18N.en)")
+    R['ok_N'] = n > 0 and await alcanza(pg, n) and not await alcanza(pg, n - 1000)
+    await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 500)
+    R['ok_plan_en_el_5'] = await paso(pg) == 5 and await pg.locator('.wiz [data-action=wiz-finish]').count() == 1 and await frase_need(pg) is None
+    R['ok_guardado'] = await pg.evaluate("[wiz.more,wiz.budget===wizMins()+wiz.more]") == [n, True]
+    R['ok_fila_lo_de_mas'] = f'₡{n:,}' in await pg.inner_text('#wSum')
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q20(nueva):
+    """(12.1, paso 4) desde ahí, «‹ Atrás» lleva al paso 4 (elegir camino) que tampoco alcanza: la misma frase y el botón; al tocarlo, el paso 4 muestra los caminos."""
+    ctx, pg, errs = await nueva(); R = {}
+    await al_paso5_y_estropear(pg)
+    await pg.click('.wiz [data-action=wiz-back]'); await esperar(pg, 500)
+    R['paso'] = await paso(pg)
+    R['ok_en_4'] = R['paso'] == 4
+    R['f'] = await frase_need(pg)
+    n = R['f']['v'] if R['f'] else 0
+    R['ok_frase'] = bool(R['f']) and R['f']['frase'] == f'Con ₡{n:,} al mes ya empieza a bajar.'
+    await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 500)
+    R['ok_caminos_en_el_4'] = await paso(pg) == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count() == 1 and await pg.evaluate("wiz.more") == n
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q21(nueva):
+    """(12.1, dólares, en inglés) una deuda de $10,000 al 30 % con mínimo $200 (los intereses, $250, le ganan): la frase en inglés y N redondeado a $10
+       (en dólares, redondear a mil daría $1,000 por $50 que faltan)."""
+    ctx, pg, errs = await nueva(); R = {}
+    await bienvenida(pg, '100000', '20000', '900000')
+    await pg.evaluate("S.cur='$';S.lang='en';save();render()"); await esperar(pg, 300)
+    await ir(pg, 'debts'); await pg.click('#view [data-action=wiz-open]'); await esperar(pg, 500)
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+    await pg.click('#wType [data-v=card]')
+    await pg.fill('#wName', 'Card'); await pg.fill('#wBal', '10000'); await pg.fill('#wApr', '30'); await pg.fill('#wMin', '200'); await pg.fill('#wDue', '10')
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
+    R['f'] = await frase_need(pg)
+    n = R['f']['v'] if R['f'] else 0
+    R['ok_ingles'] = bool(R['f']) and R['f']['frase'] == f'With ${n:,} a month it starts going down.' and R['f']['boton'] == f'Use ${n:,}'
+    R['ok_N_a_diez'] = 0 < n <= 100 and n % 10 == 0 and await alcanza(pg, n, ('snowball',)) and not await alcanza(pg, n - 10, ('snowball',))
+    R['errores'] = errs; await ctx.close(); return R
+
+
+CASOS_Q.update({'q17': q17, 'q18': q18, 'q19': q19, 'q20': q20, 'q21': q21})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
