@@ -925,6 +925,11 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - El monto es lo de más mínimo que hace bajar la deuda con el mismo criterio del paso 4 (una función, no copiada).
 - **Aprobado (Wilmer, 3 oct, «lesssssgo»):** aviso del 23 «Volvió «Faltan de anotar»: {amt}.» / «“Still to write down” is back: {amt}.» («a ver qué tal»). 12.1 con la opción a en los pasos 2, 4 y 5: «Con {need} al mes ya empieza a bajar.» y botón «Usar {need}» / «With {need} a month it starts going down.» y «Use {need}».
 
+### R. Presupuesto en la app: A con tres cosas de D (Wilmer, 3 oct: «la a entonces, a ver qué tal nos va»)
+- Base: la recomendación 3 de `docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`. Tu plata sigue siendo la pestaña (A), con estas tres cosas de D: la lista empieza con «Te llega al mes»; una sola pantalla se llama «Tu mes» (el recibo de Hoy conserva «Te quedan…»); la fila «Lo que te queda» deja de tener cuadrito (texto plano). El ahorro se queda a la vista, como tarjeta.
+- Se construye en el prototipo (`proto/l-cambiar`) después de la tanda de 6l Q. Antes: diseño elemento por elemento, textos nuevos en ES y EN (los menos posibles) y maquetas para que Wilmer apruebe. El diseño y las decisiones que salgan se anotan aquí antes del código.
+- No es el presupuesto PRO aparte (6k): ese sigue sin aprobar.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
