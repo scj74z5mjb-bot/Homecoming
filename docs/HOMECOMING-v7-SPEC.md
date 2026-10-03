@@ -878,6 +878,14 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **Sin texto nuevo.**
 - **Ajuste a futuro (anotado, no se construye):** elegir la forma de los números en Ajustes.
 
+### N. Decisiones de Wilmer del 3 oct sobre K, L, D1 y la etiqueta D
+- **Lo que le pasó el 1 oct (nota, sin acción):** «al parecer no me ha pasado en este momento, dejemos una notita por aquello y sigamos adelante». Quedan anotados los dos caminos que lo reproducen (6l K): «Ya pagué» antes de Armá tu plan (D1) y el prototipo abierto dos veces. Si vuelve a pasar, mirar primero esos dos.
+- **K, total cuando anotás menos de lo que dijiste en la bienvenida:** Wilmer no quiere que el total baje a lo anotado sin más (eligió «explicame otra opción»). Opciones en estudio, sin construir: (b) la de la bienvenida se queda con la diferencia como «Lo que falta anotar» y se va sola cuando lo anotado la alcanza; (c) al anotar la primera deuda propia, preguntar si ya están todas. Las dos piden texto nuevo; (b) además decide qué pasa con el pago al mes de esa deuda.
+- **K, regla «si le cambiás el nombre o el saldo, ya es tuya»:** aprobada, **con aviso a la persona** (texto por aprobar).
+- **L, «Cambiar» de «Lo de más» en el paso 5:** Wilmer prefiere cambiarlo **ahí mismo**: el monto se vuelve un campo vacío, la persona escribe, toca Intro (o «Listo» del teclado del iPhone), se cierra el teclado y sigue en el paso 5 con todo recalculado. «Volver a tu plan» queda solo si no se puede. Las deudas del paso 5 siguen abriendo su formulario (tienen varios campos).
+- **D1:** queda esperando, ligado a la nota del 1 oct.
+- **Etiqueta D:** opción **C** (la etiqueta alineada a la mitad del número; hoy queda ~4 px alta). A 320 no cambia (la etiqueta va debajo).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
