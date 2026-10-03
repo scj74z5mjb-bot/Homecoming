@@ -923,6 +923,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - Paso 2: al tocar «Siguiente» con muy poco, el campo se sacude (la misma sacudida de los topes, sin ella con «reducir movimiento») y debajo sale una frase corta con un botón que pone el monto.
   - Pasos 4 y 5: en vez del aviso sin salida, la misma frase con el mismo botón; al tocarlo se ve el plan.
   - El monto es lo de más mínimo que hace bajar la deuda con el mismo criterio del paso 4 (una función, no copiada).
+- **Aprobado (Wilmer, 3 oct, «lesssssgo»):** aviso del 23 «Volvió «Faltan de anotar»: {amt}.» / «“Still to write down” is back: {amt}.» («a ver qué tal»). 12.1 con la opción a en los pasos 2, 4 y 5: «Con {need} al mes ya empieza a bajar.» y botón «Usar {need}» / «With {need} a month it starts going down.» y «Use {need}».
 
 ## 7. Proceso
 
