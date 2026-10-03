@@ -1432,6 +1432,34 @@ async def q48(nueva):
 CASOS_Q.update({'q48': q48})
 
 
+async def q49(nueva):
+    """(verificación, «cosas nuevas» 5) bienvenida 100 000 / 20 000; Tarjeta 60 000 («Faltan de anotar» 40 000) y Préstamo 50 000 (se va sola; lo que se guarda
+       para que vuelva lleva el nombre «Faltan de anotar»); Ajustes › Idioma › English; Tarjeta › Cambiar › 10 000: vuelve con 40 000 (pago 8 000) y con el mismo
+       nombre, recargues o no antes de cambiar el idioma (el nombre no cambia de idioma, 6l N). Antes, después de recargar volvía como «Still to write down»
+       y sin recargar como «Faltan de anotar»: lo guardado de la que se fue se quedaba con el nombre de antes (6l P) y no pasaba al nuevo al abrir."""
+    R = {}
+    for etq, recargar in (('sin_recargar', False), ('con_recargar', True)):
+        ctx, pg, errs = await nueva()
+        await bienvenida(pg, '100000', '20000', '900000')
+        await agregar_deuda(pg, 'Tarjeta', '60000', '6000')
+        await agregar_deuda(pg, 'Préstamo', '50000', '5000', '20', '10', 'loan')
+        R[etq + '_se_fue'] = await falta(pg) == []
+        if recargar:
+            await pg.reload(); await esperar(pg, 800)
+        await abrir_ajustes(pg); await fila(pg, 'Idioma')
+        await pg.click('#sheetBody [data-action=lang][data-l=en]'); await esperar(pg, 400); await cerrar_hoja(pg)
+        R[etq + '_idioma'] = await pg.evaluate("S.lang")
+        R[etq + '_aviso'] = await corregir_saldo(pg, await did_de(pg, 'Tarjeta'), '10000')
+        R[etq] = await deudas_S(pg)
+        R['errores_' + etq] = errs; await ctx.close()
+    R['ok_vuelve_40000_pago_8000_en_ingles'] = all(R[e + '_se_fue'] and R[e + '_idioma'] == 'en' and [x[1:] for x in R[e] if x[0] in (FALTA, FALTA_EN)] == [[40000, 8000]] for e in ('sin_recargar', 'con_recargar'))
+    R['ok_mismo_nombre_con_y_sin_recargar'] = R['sin_recargar'] == R['con_recargar'] and any(x[0] == FALTA for x in R['con_recargar'])
+    return R
+
+
+CASOS_Q.update({'q49': q49})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
