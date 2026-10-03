@@ -106,7 +106,7 @@ async def main():
       toast=await restaurar(pg,F)
       al=await pg.evaluate("[needsPlan(),S.debts.map(d=>[d.name,isOnbDebt(d)])]")
       await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      await pg.fill('#wName','Tarjeta BCR'); await pg.fill('#wBal','850000'); await pg.fill('#wApr','38'); await pg.fill('#wMin','60000'); await pg.fill('#wDue','8')
+      await pg.fill('#wName','Tarjeta BCR'); await pg.fill('#wBal','950000'); await pg.fill('#wApr','38'); await pg.fill('#wMin','60000'); await pg.fill('#wDue','8')   # 22 (6l O y P): 950 000 alcanza los 900 000 de la bienvenida; con menos, «Faltan de anotar» se queda al terminar
       await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(250); await hasta_final(pg)
       tras=await pg.evaluate(deudas)
       R['a_control']={'toast':toast,'al_restaurar':al,'tras_terminar':tras}

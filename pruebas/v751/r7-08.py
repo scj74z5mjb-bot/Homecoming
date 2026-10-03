@@ -53,11 +53,15 @@ async def main():
     R['fondo_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_tras_fondo']=await pg.evaluate(vuelve)
     assert R['fondo_cierra'] and R['foco_tras_fondo']=='untilCard',R
 
-    # 5 · hoja con campo: el foco termina en el campo, y Escape también la cierra y devuelve el foco (Ajustes)
+    # 5 · hoja con campo: el foco termina en el campo, y Escape también la cierra y devuelve el foco (Ajustes).
+    # 16a (6l Q): Ajustes ya no tiene campos (una fila por dato); el campo está en la hoja chica que abre cada fila, con el teclado; Escape vuelve a Ajustes y otro Escape la cierra
     await pg.focus('[data-action=settings]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
     R['ajustes_foco']=await pg.evaluate(donde); assert R['ajustes_foco']!='BODY' and not R['ajustes_foco'].startswith('fondo:'),R
+    await pg.focus('#sheet .door[data-k=name]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
     R['ajustes_en_campo']=await pg.evaluate("document.activeElement&&document.activeElement.tagName==='INPUT'&&document.getElementById('sheet').contains(document.activeElement)")
     assert R['ajustes_en_campo'],R
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
+    R['hoja_chica_vuelve']=await pg.evaluate("sheetOpen()&&(document.querySelector('#sheet h3')||{}).textContent==='Ajustes'"); assert R['hoja_chica_vuelve'],R
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
     R['ajustes_cierra']=not await pg.evaluate("sheetOpen()"); R['ajustes_vuelve']=await pg.evaluate("document.activeElement&&document.activeElement.dataset.action")
     assert R['ajustes_cierra'] and R['ajustes_vuelve']=='settings',R
