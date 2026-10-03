@@ -1,4 +1,8 @@
 # iniciotest.py · «La deuda del inicio se cuenta dos veces» (spec 6l, sección K) (usa assert).
+# spec 6l N (Wilmer, 3 oct): «Todas mis deudas» YA NO se quita al anotar la primera deuda propia (K-1 a, K-2 a): se queda con la diferencia
+# como «Lo que falta anotar» (su pago al mes baja en la misma proporción que su saldo) y se va sola cuando lo anotado la alcanza.
+# Los casos c1, c2, c2b, c3, c8, c9, k2, k3, k4, k7 y k9 se actualizaron a eso (cada cambio lleva el comentario «6l N»); los demás no cambiaron.
+# Los casos nuevos de K-1/K-2 están en ntest.py.
 # Los casos c1–c11 se escribieron SOLO desde el spec y desde lo que se ve en pantalla (sin leer el diff ni los comentarios del código nuevo).
 # Los casos k1–k5 salieron de la revisión adversarial del 2 oct (un hallazgo cada uno; cada uno falla con 87795a1 y pasa con e65c630):
 #   k1  «+ Agregar una deuda» y «Guardar» sin escribir nada no quita «Todas mis deudas» ni regala logros (con y sin un «Ya pagué» antes)
@@ -37,6 +41,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTE = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get('APP')) or os.path.join(AQUI, '..', 'app')   # sin argumento ni APP: la app de este repo
 CHROME = os.environ.get('CHROME') or ('/opt/pw-browsers/chromium-1194/chrome-linux/chrome' if os.path.exists('/opt/pw-browsers/chromium-1194/chrome-linux/chrome') else None)
 SOLO = os.environ.get('SOLO')
+REST = 'Lo que falta anotar'    # 6l N: I18N.es.ob_rest_name
+REST_EN = 'Still to write down'
 KEY = 'homecoming.v7.proto'   # clave de localStorage que usa la app (se verifica contra la app en cada caso)
 HOY = datetime.date.today().isoformat()
 TMP = tempfile.mkdtemp(prefix='iniciotest-')      # archivos de respaldo que la prueba arma (carpeta temporal del sistema); se borran al salir
@@ -207,11 +213,15 @@ async def c1(nueva):
     R['antes'] = nombres((await estado(pg))['S'])
     await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
     R['tras_1ra_ui'] = await nombres_ui(pg)
-    R['ok_tras_1ra_sin_todas'] = 'Todas mis deudas' not in R['tras_1ra_ui']          # el spec: se quita al guardar la primera deuda propia
+    # 6l N: antes «se quita al guardar la primera deuda propia»; ahora se queda con la diferencia (100 000 − 50 000), con su pago a la mitad (50 000 → 25 000)
+    R['ok_tras_1ra_sin_todas'] = 'Todas mis deudas' not in R['tras_1ra_ui'] and R['tras_1ra_ui'] == sorted([REST, 'Tarjeta A'])
+    e1 = await estado(pg); r1 = [d for d in e1['S']['debts'] if d['name'] == REST]
+    R['ok_tras_1ra_resta_50000_pago_25000'] = len(r1) == 1 and r1[0]['balance'] == 50000 and r1[0]['min'] == 25000
     R['total_tras_1ra'] = await total_ui(pg)
+    R['ok_total_tras_1ra_100000'] = R['total_tras_1ra'] == 100000                       # el total no baja mientras anotás
     await agregar_deuda(pg, 'Préstamo B', '50000', '10000', '20', '20', 'loan')
     R['tras_2da_ui'] = await nombres_ui(pg)
-    R['ok_nombres'] = R['tras_2da_ui'] == ['Préstamo B', 'Tarjeta A']
+    R['ok_nombres'] = R['tras_2da_ui'] == ['Préstamo B', 'Tarjeta A']      # 6l N: con la 2.ª, lo anotado alcanza y «Lo que falta anotar» se va sola
     R['total_ui'] = await total_ui(pg)
     R['ok_total_100000'] = R['total_ui'] == 100000
     R['cuenta_ui'] = await cuenta_ui(pg)
@@ -254,6 +264,7 @@ async def c1en(nueva):
     R['nombre_bienvenida_en'] = nombre_en
     R['ok_la_bienvenida_estaba'] = nombres((await estado(pg))['S']) == [nombre_en]
     await agregar_deuda(pg, 'Card A', '50000', '10000', '30', '5', 'card')
+    R['ok_tras_1ra_en'] = await nombres_ui(pg) == sorted([REST_EN, 'Card A'])             # 6l N: en inglés la diferencia se llama «Still to write down»
     await agregar_deuda(pg, 'Loan B', '50000', '10000', '20', '20', 'loan')
     R['nombres_ui'] = await nombres_ui(pg)
     R['ok_nombres'] = R['nombres_ui'] == ['Card A', 'Loan B']
@@ -270,21 +281,23 @@ async def c2(nueva):
     e = await estado(pg)
     R['ok_key_correcta'] = e['KEY'] == KEY
     R['S_nombres'] = nombres(e['S'])
-    R['ok_S_solo_la_propia'] = R['S_nombres'] == ['Tarjeta BAC']
+    # 6l N: la de la bienvenida (80 000, pago 50 000) se queda con la diferencia 80 000 − 50 000 = 30 000 y su pago baja en la misma proporción (50 000 × 3/8 = 18 750)
+    R['ok_S_solo_la_propia'] = R['S_nombres'] == sorted([REST, 'Tarjeta BAC'])
+    R['ok_resta_30000_pago_18750'] = [[d['balance'], d['min']] for d in e['S']['debts'] if d['name'] == REST] == [[30000, 18750]]
     R['ui_nombres'] = await nombres_ui(pg)
-    R['ok_ui_solo_la_propia'] = R['ui_nombres'] == ['Tarjeta BAC']
+    R['ok_ui_solo_la_propia'] = R['ui_nombres'] == sorted([REST, 'Tarjeta BAC'])
     R['total_ui'] = await total_ui(pg)
-    R['ok_total_lo_anotado_50000'] = R['total_ui'] == 50000                            # el spec: la app cuenta lo que está escrito
-    # el pago anotado a «Todas mis deudas» no se pierde: sigue en el historial con ese nombre
+    R['ok_total_lo_anotado_50000'] = R['total_ui'] == 80000                            # 6l N: el total no baja (era 80 000): 50 000 anotados + 30 000 que faltan
+    # el pago anotado a «Todas mis deudas» no se pierde: sigue en el historial (la deuda sigue viva, con su nombre de ahora)
     R['historial'] = await historial_ui(pg)
-    R['ok_pago_sigue_con_su_nombre'] = R['historial'] == [['Todas mis deudas', 20000]]
+    R['ok_pago_sigue_con_su_nombre'] = R['historial'] == [[REST, 20000]]
     R['ok_un_solo_pago'] = len(e['S']['payments']) == 1
     R['info_guardado_ya_limpio'] = None if e['LS'] is None else nombres(e['LS'])       # el spec no dice si se guarda al abrir
     R['info_budget'] = e['S']['budget']
     R['ok_plan_sin_armar'] = e['S']['planDone'] is False
     await pg.reload(); await esperar(pg, 800)
-    R['ok_recarga_igual'] = await nombres_ui(pg) == ['Tarjeta BAC'] and await total_ui(pg) == 50000
-    R['ok_recarga_pago_igual'] = await historial_ui(pg) == [['Todas mis deudas', 20000]]
+    R['ok_recarga_igual'] = await nombres_ui(pg) == sorted([REST, 'Tarjeta BAC']) and await total_ui(pg) == 80000
+    R['ok_recarga_pago_igual'] = await historial_ui(pg) == [[REST, 20000]]
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -295,10 +308,10 @@ async def c2b(nueva):
     # propia sin la llave onb (otra forma de lo viejo)
     propia = PROPIA(); propia.pop('onb')
     await inyectar(pg, estado_viejo([WELCOME(), propia], budget=60000))
-    R['ok_propia_sin_marca'] = (await nombres_ui(pg)) == ['Tarjeta BAC']
+    R['ok_propia_sin_marca'] = (await nombres_ui(pg)) == sorted([REST, 'Tarjeta BAC'])    # 6l N: la propia sin marca no se toca; la de la bienvenida (100 000) queda con 50 000
     # dos propias + la de la bienvenida → quedan las dos propias
     await inyectar(pg, estado_viejo([WELCOME(), PROPIA(), PROPIA(id='mia2', name='Préstamo X', type='loan')], budget=60000))
-    R['ok_dos_propias'] = (await nombres_ui(pg)) == ['Préstamo X', 'Tarjeta BAC']
+    R['ok_dos_propias'] = (await nombres_ui(pg)) == ['Préstamo X', 'Tarjeta BAC']      # 6l N: 50 000 + 50 000 alcanzan los 100 000 y la de la bienvenida se va
     R['ok_dos_propias_total'] = (await total_ui(pg)) == 100000
     # la de la bienvenida sin la llave onb (planDone:false, nombre de siempre)
     w = WELCOME(); w.pop('onb'); w.pop('aprAssumed')
@@ -323,14 +336,14 @@ async def c3(nueva):
     await restaurar(pg, ruta)
     e = await estado(pg)
     R['S_nombres'] = nombres(e['S'])
-    R['ok_S_solo_la_propia'] = R['S_nombres'] == ['Tarjeta BAC']
+    R['ok_S_solo_la_propia'] = R['S_nombres'] == sorted([REST, 'Tarjeta BAC'])          # 6l N: lo mismo que c2 (80 000 − 50 000 = 30 000 que faltan)
     R['ui_nombres'] = await nombres_ui(pg)
-    R['ok_ui_solo_la_propia'] = R['ui_nombres'] == ['Tarjeta BAC']
-    R['ok_total_50000'] = await total_ui(pg) == 50000
-    R['ok_pago_sigue_con_su_nombre'] = await historial_ui(pg) == [['Todas mis deudas', 20000]]
-    R['ok_persistido'] = e['LS'] is not None and nombres(e['LS']) == ['Tarjeta BAC']
+    R['ok_ui_solo_la_propia'] = R['ui_nombres'] == sorted([REST, 'Tarjeta BAC'])
+    R['ok_total_50000'] = await total_ui(pg) == 80000
+    R['ok_pago_sigue_con_su_nombre'] = await historial_ui(pg) == [[REST, 20000]]
+    R['ok_persistido'] = e['LS'] is not None and nombres(e['LS']) == sorted([REST, 'Tarjeta BAC'])
     await pg.reload(); await esperar(pg, 800)
-    R['ok_recarga_igual'] = await nombres_ui(pg) == ['Tarjeta BAC']
+    R['ok_recarga_igual'] = await nombres_ui(pg) == sorted([REST, 'Tarjeta BAC'])
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -520,7 +533,8 @@ async def c8(nueva):
     await agregar_deuda(pg, 'Tarjeta A', '300000', '10000', '30', '5', 'card')           # suma de mínimos propios: 10 000 < 80 000
     e = await estado(pg)
     R['tras_1ra'] = {'nombres': nombres(e['S']), 'budget': e['S']['budget']}
-    R['ok_1ra_se_quito_la_de_la_bienvenida'] = nombres(e['S']) == ['Tarjeta A']
+    R['ok_1ra_se_quito_la_de_la_bienvenida'] = nombres(e['S']) == sorted([REST, 'Tarjeta A'])      # 6l N: se queda con 300 000 y su pago baja a la mitad (80 000 → 40 000)
+    R['ok_1ra_resta_300000_pago_40000'] = [[d['balance'], d['min']] for d in e['S']['debts'] if d['name'] == REST] == [[300000, 40000]]
     R['ok_1ra_pago_se_queda_en_80000'] = e['S']['budget'] == 80000
     R['plan_ui_tras_1ra'] = await plan_ui(pg)
     R['ok_1ra_plan_ui_80000'] = R['plan_ui_tras_1ra'] == 80000
@@ -543,15 +557,16 @@ async def c9(nueva):
     forma = lambda e: [[d['name'], d['balance'], d.get('onb')] for d in e['debts']]
     e = await estado(pg)
     R['S'] = forma(e['S'])
-    R['ok_queda_solo_la_tuya'] = R['S'] == [['Todas mis deudas', 50000, False]]
-    R['ok_total_50000'] = await total_ui(pg) == 50000
+    # 6l N: la tuya (marca onb false) se queda aparte de «Lo que falta anotar» (marca onb true, 50 000); la marca manda, no el nombre
+    R['ok_queda_solo_la_tuya'] = R['S'] == [[REST, 50000, True], ['Todas mis deudas', 50000, False]]
+    R['ok_total_50000'] = await total_ui(pg) == 100000
     await pg.reload(); await esperar(pg, 800)
     R['S_tras_recargar'] = forma((await estado(pg))['S'])
-    R['ok_recarga_sigue_la_tuya'] = R['S_tras_recargar'] == [['Todas mis deudas', 50000, False]]
+    R['ok_recarga_sigue_la_tuya'] = R['S_tras_recargar'] == [[REST, 50000, True], ['Todas mis deudas', 50000, False]]
     # desde datos guardados: la de la bienvenida (onb:true, 100 000) y una tuya con el mismo nombre (onb:false, 50 000)
     await inyectar(pg, estado_viejo([WELCOME(), PROPIA(name='Todas mis deudas')]))
     R['abrir_S'] = forma((await estado(pg))['S'])
-    R['ok_abrir_deja_la_tuya'] = R['abrir_S'] == [['Todas mis deudas', 50000, False]]
+    R['ok_abrir_deja_la_tuya'] = R['abrir_S'] == [[REST, 50000, True], ['Todas mis deudas', 50000, False]]
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -711,11 +726,11 @@ async def k2(nueva):
     # control: con su nombre de siempre se quita, en español y en inglés
     ctx, pg, errs = await nueva()
     await inyectar(pg, estado_viejo([WELCOME(), prestamo], budget=60000))
-    R['ok_control_es_se_quita'] = await nombres_ui(pg) == ['Préstamo']
+    R['ok_control_es_se_quita'] = await nombres_ui(pg) == sorted([REST, 'Préstamo'])      # 6l N: con su nombre de siempre, la de la bienvenida (100 000) queda con 50 000
     nombre_en = await pg.evaluate("I18N.en.ob_debt_name")
     await inyectar(pg, estado_viejo([WELCOME(name=nombre_en), prestamo], budget=60000, lang='en'))
     R['control_en_nombre'] = nombre_en
-    R['ok_control_en_se_quita'] = await nombres_ui(pg) == ['Préstamo']
+    R['ok_control_en_se_quita'] = await nombres_ui(pg) == sorted([REST_EN, 'Préstamo'])
     R['errores_control'] = errs; await ctx.close()
     R['errores'] = []
     return R
@@ -752,7 +767,7 @@ async def k4(nueva):
     # control: una deuda propia con saldo sí hace que se quite la de la bienvenida
     await agregar_deuda(pg, 'Tarjeta B', '50000', '10000', '30', '5', 'card')
     R['control_tras_agregar'] = await nombres_ui(pg)
-    R['ok_control_con_saldo_se_quita'] = R['control_tras_agregar'] == ['Tarjeta', 'Tarjeta B'] and await total_ui(pg) == 50000
+    R['ok_control_con_saldo_se_quita'] = R['control_tras_agregar'] == sorted([REST, 'Tarjeta', 'Tarjeta B']) and await total_ui(pg) == 100000   # 6l N: 50 000 anotados, 50 000 que faltan
     R['errores'] = errs; await ctx.close()
     return R
 
@@ -841,9 +856,9 @@ async def k7(nueva):
         await pg.fill('#dName', 'Tarjeta BAC'); await pg.fill('#dBal', '50000'); await pg.fill('#dApr', '36'); await pg.fill('#dMin', '2500')
         await pg.click('[data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
     R['A_ui_sin_reabrir'] = await nombres_ui(pg)
-    R['ok_A_se_quito_en_el_momento'] = R['A_ui_sin_reabrir'] == ['Tarjeta BAC']
+    R['ok_A_se_quito_en_el_momento'] = R['A_ui_sin_reabrir'] == sorted([REST, 'Tarjeta BAC'])   # 6l N: en el momento, queda «Lo que falta anotar» con 50 000
     R['A_total'] = await total_ui(pg)
-    R['ok_A_total_50000'] = R['A_total'] == 50000
+    R['ok_A_total_50000'] = R['A_total'] == 100000
     R['errores_A'] = errs; await ctx.close()
     # B
     ctx, pg, errs = await nueva()
@@ -853,9 +868,9 @@ async def k7(nueva):
     await hoja_deuda(pg, 't1')
     await pg.fill('#dBal', '30000'); await pg.click('[data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
     R['B_ui_sin_reabrir'] = await nombres_ui(pg)
-    R['ok_B_se_quito_en_el_momento'] = R['B_ui_sin_reabrir'] == ['Tarjeta']
+    R['ok_B_se_quito_en_el_momento'] = R['B_ui_sin_reabrir'] == sorted([REST, 'Tarjeta'])   # 6l N: 100 000 − 30 000 = 70 000 que faltan
     R['B_total'] = await total_ui(pg)
-    R['ok_B_total_30000'] = R['B_total'] == 30000
+    R['ok_B_total_30000'] = R['B_total'] == 100000
     R['errores_B'] = errs; await ctx.close()
     # C
     ctx, pg, errs = await nueva()
@@ -870,9 +885,9 @@ async def k7(nueva):
         await pg.click('#view [data-action=undo-pay]'); await esperar(pg, 500)
         await pg.click('#confirmYes'); await esperar(pg, 900); await cerrar_hoja(pg)
     R['C_ui_sin_reabrir'] = await nombres_ui(pg)
-    R['ok_C_se_quito_en_el_momento'] = R['C_ui_sin_reabrir'] == ['Tarjeta']
+    R['ok_C_se_quito_en_el_momento'] = R['C_ui_sin_reabrir'] == sorted([REST, 'Tarjeta'])   # 6l N: Deshacer le devuelve 30 000 a la tarjeta: faltan 70 000, no se cuentan 130 000
     R['C_total'] = await total_ui(pg)
-    R['ok_C_total_30000'] = R['C_total'] == 30000
+    R['ok_C_total_30000'] = R['C_total'] == 100000
     R['errores_C'] = errs; await ctx.close()
     R['errores'] = []
     return R
@@ -942,9 +957,9 @@ async def k9(nueva):
         ctx, pg, errs = await nueva()
         await inyectar(pg, est)
         R[f'{clave}_ls_ui'] = await nombres_ui(pg)
-        R[f'ok_{clave}_ls_solo_la_propia'] = R[f'{clave}_ls_ui'] == ['Tarjeta BAC']
+        R[f'ok_{clave}_ls_solo_la_propia'] = R[f'{clave}_ls_ui'] == sorted([REST, 'Tarjeta BAC'])    # 6l N: el nombre raro se reconoce y queda la diferencia
         R[f'{clave}_ls_total'] = await total_ui(pg)
-        R[f'ok_{clave}_ls_total_50000'] = R[f'{clave}_ls_total'] == 50000
+        R[f'ok_{clave}_ls_total_50000'] = R[f'{clave}_ls_total'] == 100000
         R[f'errores_{clave}_ls'] = errs; await ctx.close()
         # (b) archivo, Ajustes > Más > Restaurar
         ctx, pg, errs = await nueva()
@@ -954,9 +969,9 @@ async def k9(nueva):
             json.dump(est, f, ensure_ascii=False, indent=2)
         await restaurar(pg, ruta)
         R[f'{clave}_archivo_ui'] = await nombres_ui(pg)
-        R[f'ok_{clave}_archivo_solo_la_propia'] = R[f'{clave}_archivo_ui'] == ['Tarjeta BAC']
+        R[f'ok_{clave}_archivo_solo_la_propia'] = R[f'{clave}_archivo_ui'] == sorted([REST, 'Tarjeta BAC'])
         R[f'{clave}_archivo_total'] = await total_ui(pg)
-        R[f'ok_{clave}_archivo_total_50000'] = R[f'{clave}_archivo_total'] == 50000
+        R[f'ok_{clave}_archivo_total_50000'] = R[f'{clave}_archivo_total'] == 100000
         R[f'errores_{clave}_archivo'] = errs; await ctx.close()
     R['errores'] = []
     return R
@@ -1025,10 +1040,12 @@ async def k3(nueva):
         R['A_final_S'] = [[d['name'], d.get('onb'), d['balance']] for d in (await estado(A))['S']['debts']]
         R['B_final_ui'] = await nombres_ui(B); R['A_final_ui'] = await nombres_ui(A)
         R['B_total'] = await total_ui(B); R['A_total'] = await total_ui(A)
+        # 6l N: A dejó «Lo que falta anotar» en 50 000 (100 000 − 50 000 del Préstamo) y B le puso su nombre; al juntar, el nombre es de B y el saldo es el de A:
+        # «Tarjeta BAC» 50 000 + «Préstamo» 50 000 = 100 000 (el total de la bienvenida, que no baja), no 150 000
         R['ok_B_no_pierde_su_deuda'] = R['B_final_ui'] == ['Préstamo', 'Tarjeta BAC']
-        R['ok_B_total_150000'] = R['B_total'] == 150000
+        R['ok_B_total_150000'] = R['B_total'] == 100000 and sorted(R['B_final_S']) == sorted([['Tarjeta BAC', False, 50000], ['Préstamo', False, 50000]])
         R['ok_A_recibe_la_deuda_de_B'] = R['A_final_ui'] == ['Préstamo', 'Tarjeta BAC']
-        R['ok_A_total_150000'] = R['A_total'] == 150000
+        R['ok_A_total_150000'] = R['A_total'] == 100000
         # las líneas «Failed to load resource» de la bóveda (el 404 del primer contacto, antes de que exista el respaldo) las escribe el navegador, no la app:
         # synctest.py y syncfix.py las dejan pasar igual; cualquier otro error de consola o de página sí cuenta
         R['errores'] = [e for e in errA + errB if not ('Failed to load resource' in e and (api in e or 'ERR_INTERNET_DISCONNECTED' in e))]

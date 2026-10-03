@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 # Prueba de «Cambiar» en el último paso de Armá tu plan (spec 6l, sección L).
+# spec 6l N (Wilmer, 3 oct): «Cambiar» de «Lo de más» ya NO lleva al paso 2 con «Volver a tu plan»: el monto se vuelve un campo vacío AHÍ MISMO, en el paso 5;
+# se guarda con Intro, «Listo» del teclado o al salir del campo; vacío deja lo que había; Escape no cambia; el paso no cambia. Los casos c01–c04, c08, c10, c13, c16, c17,
+# c22 y c28 se actualizaron a eso (comentario «6l N»); c30 espera el nombre cortado en 40 (tope de 6l N). Casos nuevos: c34 en adelante (campo, 320/390, logo).
 # Escrita SOLO desde el spec y desde lo que se ve en pantalla (sin leer el diff ni los comentarios del código nuevo).
 #
 # Los casos c33 en adelante salen de la revisión adversarial del 2 oct (un hallazgo cada uno; falla con 87795a1 y pasa con e65c630):
@@ -145,7 +148,11 @@ async def nueva(b, W=390, H=844):
 
 async def bienvenida(pg):
     # Preparación (internas): las 5 pantallas de la bienvenida se saltan con datos fijos; el último clic es real.
-    await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    if await pg.locator('#onbName').count():   # 6l N: vuelve la pantalla del nombre; «Saltar» (la versión sin ella sigue pasando)
+        await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
+    for v in ('3500000', '180000', '950000'):
+        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-finish]')
     await pg.wait_for_timeout(150)
     await pg.click('#tourSkip')
@@ -211,6 +218,20 @@ async def cambiar(P):
     await P.quieta()
 
 
+async def cambiar_a(P, valor, como='enter'):
+    """6l N: «Cambiar» → el campo vacío de ahí mismo → escribir → guardar con Intro (o saliendo del campo con un toque afuera). Siempre sigue en el paso 5."""
+    pg = P.pg
+    await cambiar(P)
+    ok(await pg.locator('#wMore5').count() == 1, '«Cambiar» no abrió el campo de Lo de más en el paso 5', **await P.contexto())
+    await pg.fill('#wMore5', str(valor))
+    if como == 'enter':
+        await pg.keyboard.press('Enter')
+    else:
+        await pg.click('#view h1, #view .onb-q')
+    await P.quieta(450)
+    ok(await P.espera(5) == 5, 'al guardar «Lo de más» se salió del paso 5', **await P.contexto())
+
+
 async def tocar_fila(P, texto):
     await P.pg.locator('#view .wz-rows .wz-row', has_text=texto).first.click()
     await P.quieta()
@@ -243,7 +264,7 @@ def caso(f):
 # ==================================================================================================================
 @caso
 async def c01_cambiar_lo_de_mas_y_volver(b):
-    """Paso 5 → «Cambiar» → paso 2 dice «Volver a tu plan» → al tocarlo vuelve directo al 5 con el monto nuevo."""
+    """6l N: paso 5 → «Cambiar» → el monto es un campo VACÍO ahí mismo (sin ir al paso 2) → escribir y Intro → sigue en el 5 con todo recalculado."""
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); hubo4 = await armar(P)
@@ -251,16 +272,16 @@ async def c01_cambiar_lo_de_mas_y_volver(b):
         ok(antes['mas_n'] == 200000 and antes['total_n'] == 345000, 'punto de partida raro', antes=info['antes'])
         await cambiar(P)
         info['paso_tras_cambiar'] = await P.paso()
-        ok(info['paso_tras_cambiar'] == 2, 'Cambiar no lleva al paso 2', **await P.contexto())
-        info['boton_paso2'] = await P.cta2()
-        ok(info['boton_paso2'] == 'Volver a tu plan', 'el botón del paso 2 no dice «Volver a tu plan»', dice=info['boton_paso2'])
-        info['monto_precargado'] = (await P.campos())['wBudget']
-        ok(dig(info['monto_precargado']) == 200000, 'el campo no trae lo de más actual', campos=await P.campos())
-        await pg.fill('#wBudget', '300000')
-        await pg.click('#view [data-action=wiz-next]')
-        info['paso_tras_volver'] = await P.espera(5)
-        ok(info['paso_tras_volver'] == 5, 'Volver a tu plan no llevó directo al paso 5', **await P.contexto())
-        await P.quieta()
+        ok(info['paso_tras_cambiar'] == 5, 'Cambiar sacó del paso 5', **await P.contexto())
+        ok(await pg.locator('#wBudget').count() == 0, 'Cambiar abrió el paso 2 (campo del paso 2)', **await P.contexto())
+        campo = await pg.evaluate("(()=>{const e=document.getElementById('wMore5');return e?{v:e.value,foco:document.activeElement===e,hint:e.getAttribute('enterkeyhint'),modo:e.getAttribute('inputmode')}:null})()")
+        info['campo'] = campo
+        ok(campo and campo['v'] == '' and campo['foco'], 'el campo no está vacío y con el foco', campo=campo)
+        ok(campo['hint'] == 'done', 'el teclado del iPhone no dice «Listo» (enterkeyhint=done)', campo=campo)
+        await pg.fill('#wMore5', '300000'); await pg.keyboard.press('Enter'); await P.quieta()
+        info['paso_tras_intro'] = await P.paso()
+        ok(info['paso_tras_intro'] == 5, 'Intro sacó del paso 5', **await P.contexto())
+        ok(await pg.locator('#wMore5').count() == 0 and await pg.locator('#wSum button').count() == 1, 'tras Intro el campo no volvió a ser el monto con su «Cambiar»')
         d = await P.l5(); info['despues'] = {k: d[k] for k in ('pagos', 'mas', 'total')}; info['filas'] = [(r['name'], r['amt']) for r in d['rows']]
         ok(d['mas_n'] == 300000 and d['total_n'] == 445000 and d['pagos_n'] == 145000, 'el recibo no trae el monto nuevo', recibo=info['despues'])
         ok(sorted(r['n'] for r in d['rows']) == [85000, 360000], 'las filas no suman el plan nuevo', filas=info['filas'])
@@ -274,20 +295,19 @@ async def c01_cambiar_lo_de_mas_y_volver(b):
 
 @caso
 async def c02_cambiar_y_atras(b):
-    """Paso 5 → «Cambiar» → paso 2 → «‹ Atrás» → vuelve directo al paso 5 (no al 1)."""
+    """6l N: con el campo abierto, Escape deja todo como estaba y se queda en el paso 5 (antes: «‹ Atrás» volvía del paso 2 al 5)."""
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); await armar(P)
+        antes = await P.l5()
         await cambiar(P)
-        ok(await P.paso() == 2, 'Cambiar no lleva al paso 2', **await P.contexto())
-        await pg.fill('#wBudget', '300000')
-        await atras(P)
-        info['paso'] = await P.espera(5)
-        ok(info['paso'] == 5, '«‹ Atrás» desde ese paso 2 no volvió directo al paso 5', **await P.contexto())
+        await pg.fill('#wMore5', '300000')
+        await pg.keyboard.press('Escape'); await P.quieta()
+        info['paso'] = await P.paso()
+        ok(info['paso'] == 5, 'Escape sacó del paso 5', **await P.contexto())
         d = await P.l5(); info['recibo'] = {k: d[k] for k in ('pagos', 'mas', 'total')}
-        # no se asume si Atrás guarda lo escrito (el spec no lo dice); sí que el recibo cuadre y no quede a medias
-        ok(d['total_n'] == d['pagos_n'] + d['mas_n'], 'el recibo no cuadra tras Atrás', recibo=info['recibo'])
-        ok(sum(r['n'] for r in d['rows']) == d['total_n'], 'las filas no suman el total tras Atrás', filas=d['rows'], total=d['total'])
+        ok((d['pagos'], d['mas'], d['total']) == (antes['pagos'], antes['mas'], antes['total']), 'Escape cambió el monto', antes=antes['rec'], despues=d['rec'])
+        ok(await pg.locator('#wMore5').count() == 0 and await pg.locator('#wSum button').count() == 1, 'tras Escape el campo sigue abierto')
         sin_errores(P, info)
     finally:
         await ctx.close()
@@ -296,25 +316,17 @@ async def c02_cambiar_y_atras(b):
 
 @caso
 async def c03_cambiar_y_atras_del_navegador(b):
-    """Paso 5 → «Cambiar» → paso 2 → atrás del navegador (page.go_back) → paso 5; otro atrás → paso 4 como siempre."""
+    """6l N: tras cambiar «Lo de más» ahí mismo, el atrás del navegador es el de siempre: del 5 al 4 (no hay un nivel de historial de más)."""
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); hubo4 = await armar(P)
         ok(hubo4, 'se esperaba paso 4 en este plan')
-        await cambiar(P)
-        ok(await P.paso() == 2, 'Cambiar no lleva al paso 2', **await P.contexto())
-        await pg.wait_for_timeout(500)   # que el historial de la app termine de acomodarse, como pasa con una persona
+        await cambiar_a(P, '300000')
+        await pg.wait_for_timeout(500)
         await pg.go_back()
         await pg.wait_for_timeout(500)
-        info['paso_tras_atras_nav'] = await P.espera(5)
-        ok(info['paso_tras_atras_nav'] == 5, 'el atrás del navegador desde ese paso 2 no volvió al paso 5', **await P.contexto())
-        d = await P.l5(); info['recibo'] = {k: d[k] for k in ('pagos', 'mas', 'total')}
-        ok(d['total_n'] == d['pagos_n'] + d['mas_n'], 'el recibo no cuadra', recibo=info['recibo'])
-        # y el atrás siguiente es el de siempre: del 5 al 4
-        await pg.go_back()
-        await pg.wait_for_timeout(500)
-        info['segundo_atras'] = await P.espera(4)
-        ok(info['segundo_atras'] == 4, 'el segundo atrás del navegador no fue al paso 4', **await P.contexto())
+        info['paso_tras_atras_nav'] = await P.espera(4)
+        ok(info['paso_tras_atras_nav'] == 4, 'el atrás del navegador, tras cambiar Lo de más, no fue del 5 al 4', **await P.contexto())
         sin_errores(P, info)
     finally:
         await ctx.close()
@@ -323,14 +335,11 @@ async def c03_cambiar_y_atras_del_navegador(b):
 
 @caso
 async def c04_volver_con_el_boton_y_el_historial_sigue_sano(b):
-    """Tras «Volver a tu plan» el atrás del navegador es el de siempre (5→4→3→2), y en el 2 el botón vuelve a decir «Siguiente»."""
+    """6l N: tras cambiar «Lo de más» ahí mismo, el atrás del navegador baja 5→4→3→2 como siempre y el paso 2 dice «Siguiente»."""
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); await armar(P)
-        await cambiar(P)
-        await pg.fill('#wBudget', '250000')
-        await pg.click('#view [data-action=wiz-next]')
-        ok(await P.espera(5) == 5, 'no volvió al 5', **await P.contexto())
+        await cambiar_a(P, '250000')
         await pg.wait_for_timeout(600)
         pasos = []
         for _ in range(3):
@@ -338,9 +347,9 @@ async def c04_volver_con_el_boton_y_el_historial_sigue_sano(b):
             await pg.wait_for_timeout(500)
             pasos.append(await P.paso())
         info['pasos_con_atras_nav'] = pasos
-        ok(pasos == [4, 3, 2], 'tras volver, el atrás del navegador no baja 4, 3, 2', pasos=pasos)
+        ok(pasos == [4, 3, 2], 'tras cambiar, el atrás del navegador no baja 4, 3, 2', pasos=pasos)
         info['boton_paso2'] = await P.cta2()
-        ok(info['boton_paso2'] != 'Volver a tu plan', 'el paso 2 de entrada normal sigue diciendo «Volver a tu plan» (bandera pegada)')
+        ok(info['boton_paso2'] == 'Siguiente', 'el paso 2 de entrada normal no dice «Siguiente»', dice=info['boton_paso2'])
         await pg.click('#view [data-action=wiz-next]')
         info['siguiente_lleva_a'] = await P.espera(3)
         ok(info['siguiente_lleva_a'] == 3, '«Siguiente» en el paso 2 normal no lleva al 3', **await P.contexto())
@@ -449,29 +458,24 @@ async def c07_dos_deudas_con_el_mismo_nombre(b):
 
 @caso
 async def c08_recargar_en_el_paso_2(b):
-    """Recargar la página en ese paso 2 no saca de Armá tu plan y se puede seguir hasta el 5."""
+    """6l N: recargar con el campo de «Lo de más» abierto no saca de Armá tu plan: se queda en el paso 5 con un recibo que cuadra y se puede seguir (antes: recargar en el paso 2)."""
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); await armar(P)
         await cambiar(P)
-        ok(await P.paso() == 2, 'Cambiar no lleva al paso 2', **await P.contexto())
+        await pg.fill('#wMore5', '220000')
         await pg.wait_for_timeout(400)
         await pg.reload()
         await pg.wait_for_timeout(900)
-        info['paso_tras_recargar'] = await P.espera(2)
-        ok(info['paso_tras_recargar'] == 2, 'recargar sacó de Armá tu plan o lo movió de paso', **await P.contexto())
-        info['boton_tras_recargar'] = await P.cta2()
-        info['monto_tras_recargar'] = (await P.campos())['wBudget']
-        ok(dig(info['monto_tras_recargar']) == 200000, 'recargar perdió lo de más', campos=await P.campos())
-        ok(info['boton_tras_recargar'] == 'Volver a tu plan', 'tras recargar el botón ya no dice «Volver a tu plan» (la persona vuelve a pasar por los pasos 3 y 4)', dice=info['boton_tras_recargar'])
-        await pg.fill('#wBudget', '220000')
-        await pg.click('#view [data-action=wiz-next]')
-        info['paso_final'] = await P.espera(5)
-        ok(info['paso_final'] == 5, 'tras recargar, seguir no llevó al paso 5', **await P.contexto())
+        info['paso_tras_recargar'] = await P.espera(5)
+        ok(info['paso_tras_recargar'] == 5, 'recargar con el campo abierto sacó de Armá tu plan o lo movió de paso', **await P.contexto())
+        d = await P.l5(); info['recibo'] = (d['pagos'], d['mas'], d['total'])
+        ok(d['total_n'] == d['pagos_n'] + d['mas_n'] and d['mas_n'] in (200000, 220000) and 'NaN' not in await pg.evaluate("document.getElementById('view').innerText"), 'el recibo no cuadra tras recargar', recibo=info['recibo'])
+        await cambiar_a(P, '260000')
         d = await P.l5()
-        ok(d['mas_n'] == 220000 and d['total_n'] == 365000, 'el monto nuevo no llegó al recibo', recibo=(d['pagos'], d['mas'], d['total']))
+        ok(d['mas_n'] == 260000 and d['total_n'] == 405000, 'el monto nuevo no llegó al recibo tras recargar', recibo=(d['pagos'], d['mas'], d['total']))
         fin = await terminar(P); info['guardado'] = fin
-        ok(fin['budget'] == 365000, 'lo guardado no es el plan nuevo', fin=fin)
+        ok(fin['budget'] == 405000, 'lo guardado no es el plan nuevo', fin=fin)
         sin_errores(P, info)
     finally:
         await ctx.close()
@@ -508,7 +512,7 @@ async def c09_recargar_con_una_deuda_abierta_desde_el_5(b):
 
 @caso
 async def c10_ingles(b):
-    """En inglés el botón dice «Back to your plan»; la fila, Guardar y Cancelar siguen el mismo camino; sin español suelto."""
+    """6l N: en inglés «Cambiar» abre el campo ahí mismo (etiqueta y botones en inglés, sin español suelto), Intro guarda y la fila y Cancelar siguen igual."""
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg)
@@ -522,14 +526,13 @@ async def c10_ingles(b):
         info['html_lang'] = await pg.evaluate("document.documentElement.lang")
         await armar(P, deudas=(TARJ, PREST))
         await cambiar(P)
-        ok(await P.paso() == 2, 'Cambiar no lleva al paso 2 en inglés', **await P.contexto())
-        info['boton_paso2'] = await P.cta2()
-        ok(info['boton_paso2'] == 'Back to your plan', 'en inglés el botón no dice «Back to your plan»', dice=info['boton_paso2'])
+        ok(await P.paso() == 5 and await pg.locator('#wMore5').count() == 1, 'en inglés Cambiar no abrió el campo en el paso 5', **await P.contexto())
+        info['aria'] = await pg.evaluate("document.getElementById('wMore5').getAttribute('aria-label')")
+        ok(not re.search(r'[áéíóúñ¿¡]|Lo de más', info['aria'] or 'x'), 'el campo tiene etiqueta en español en la app en inglés', aria=info['aria'])
         cuerpo = await pg.evaluate("document.body.innerText")
-        ok('Volver a tu plan' not in cuerpo, 'quedó español en la pantalla en inglés')
-        await pg.fill('#wBudget', '260000')
-        await pg.click('#view [data-action=wiz-next]')
-        ok(await P.espera(5) == 5, 'en inglés no volvió al 5', **await P.contexto())
+        ok('Volver a tu plan' not in cuerpo and 'Lo de más' not in cuerpo, 'quedó español en la pantalla en inglés')
+        await pg.fill('#wMore5', '260000'); await pg.keyboard.press('Enter')
+        ok(await P.espera(5) == 5, 'en inglés Intro no dejó en el 5', **await P.contexto())
         await P.quieta()
         d = await P.l5(); info['filas'] = [(r['name'], r['small'], r['amt']) for r in d['rows']]
         ok(d['mas_n'] == 260000, 'el monto nuevo no llegó', recibo=(d['pagos'], d['mas'], d['total']))
@@ -540,10 +543,6 @@ async def c10_ingles(b):
         ok(not re.search(r'Guardar cambios|Cancelar', await pg.evaluate("document.getElementById('view').innerText")), 'quedó español en la hoja de la deuda', botones=info['botones_edicion'])
         await pg.click('#view [data-action=wiz-cancel-edit]')
         ok(await P.espera(5) == 5, 'en inglés Cancelar no volvió al 5', **await P.contexto())
-        # paridad del diccionario: una sola clave dice «Volver a tu plan» y su par en inglés es «Back to your plan» (solo se LEE I18N)
-        pares = await pg.evaluate("Object.keys(I18N.es).filter(k=>I18N.es[k]==='Volver a tu plan').map(k=>[k,I18N.en[k]])")
-        info['i18n'] = pares
-        ok(len(pares) == 1 and pares[0][1] == 'Back to your plan', 'el texto nuevo no tiene su par 1:1 en inglés', pares=pares)
         sin_errores(P, info)
     finally:
         await ctx.close()
@@ -647,9 +646,7 @@ async def c13_el_camino_elegido_no_se_pierde(b):
         await pg.click('#view [data-action=wiz-choose]'); await pg.wait_for_timeout(350)
         ok(await P.espera(5) == 5, 'no llegó al 5', **await P.contexto())
         base = await P.l5(); info['filas_base'] = [(r['name'], r['amt']) for r in base['rows']]
-        await cambiar(P)
-        await pg.fill('#wBudget', '150000'); await pg.click('#view [data-action=wiz-next]')
-        ok(await P.espera(5) == 5, 'Volver a tu plan no llegó al 5', **await P.contexto())
+        await cambiar_a(P, '150000')      # 6l N: ahí mismo, en el 5
         await tocar_fila(P, 'Tarjeta tienda')
         await pg.fill('#wMin', '25000'); await pg.click('#view [data-action=wiz-add]')
         ok(await P.espera(5) == 5, 'Guardar cambios no llegó al 5 con la elección ya hecha', **await P.contexto())
@@ -745,8 +742,7 @@ async def c16_la_bandera_no_se_queda_pegada(b):
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); await armar(P)
-        await cambiar(P); await pg.fill('#wBudget', '230000'); await pg.click('#view [data-action=wiz-next]')
-        ok(await P.espera(5) == 5, 'Volver a tu plan no llegó al 5', **await P.contexto())
+        await cambiar_a(P, '230000')      # 6l N: ahí mismo, en el 5
         await tocar_fila(P, 'Préstamo Coopenae'); await pg.fill('#wMin', '90000'); await pg.click('#view [data-action=wiz-add]')
         ok(await P.espera(5) == 5, 'Guardar cambios no llegó al 5', **await P.contexto())
         await tocar_fila(P, 'Tarjeta BCR'); await pg.fill('#wMin', '77777'); await pg.click('#view [data-action=wiz-cancel-edit]')
@@ -776,24 +772,24 @@ async def c16_la_bandera_no_se_queda_pegada(b):
 
 @caso
 async def c17_cambiar_varias_veces_seguidas(b):
-    """Cambiar → volver, otra vez Cambiar → volver (también con «Nada por ahora» y con el campo vacío): siempre al 5, sin NaN."""
+    """6l N: Cambiar varias veces seguidas: escribir 300 000; escribir 0 (nada por ahora); dejar VACÍO (deja lo que había); escribir 180 000. Siempre en el 5, sin NaN."""
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); await armar(P)
-        for monto, via in (('300000', 'escribir'), ('0', 'nada'), ('', 'vacio'), ('180000', 'escribir')):
+        previo = 200000
+        for monto, via in (('300000', 'escribir'), ('0', 'cero'), ('', 'vacio'), ('180000', 'escribir')):
             await cambiar(P)
-            ok(await P.paso() == 2, 'Cambiar no lleva al 2', via=via, **await P.contexto())
-            ok(await P.cta2() == 'Volver a tu plan', 'el botón no dice «Volver a tu plan»', via=via)
-            if via == 'nada':
-                await pg.click('#view [data-action=wiz-more-zero]')
-            else:
-                await pg.fill('#wBudget', monto)
-            await pg.click('#view [data-action=wiz-next]')
+            ok(await P.paso() == 5 and await pg.locator('#wMore5').count() == 1, 'Cambiar no abrió el campo en el 5', via=via, **await P.contexto())
+            ok(await pg.evaluate("document.getElementById('wMore5').value") == '', 'el campo no abre vacío', via=via)
+            if monto != '':
+                await pg.fill('#wMore5', monto)
+            await pg.keyboard.press('Enter')
             p = await P.espera(5)
-            ok(p == 5, 'no volvió al 5', via=via, paso_actual=p, acciones=await P.acciones())
+            ok(p == 5, 'no se quedó en el 5', via=via, paso_actual=p, acciones=await P.acciones())
             await P.quieta(350)
             d = await P.l5()
-            esperado = {'escribir': int(monto or 0), 'nada': 0, 'vacio': 0}[via]
+            esperado = int(monto) if monto != '' else previo     # vacío deja lo que había (spec 6l N)
+            previo = esperado
             info[via + '_' + (monto or 'vacio')] = (d['pagos'], d['mas'], d['total'])
             ok(d['mas_n'] == esperado and d['total_n'] == 145000 + esperado, 'el recibo no cuadra', via=via, esperado=esperado, recibo=(d['pagos'], d['mas'], d['total']))
             ok('NaN' not in await pg.evaluate("document.getElementById('view').innerText"), 'NaN en pantalla', via=via)
@@ -940,8 +936,7 @@ async def c22_recargar_en_el_5_despues_de_volver(b):
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); await armar(P)
-        await cambiar(P); await pg.fill('#wBudget', '280000'); await pg.click('#view [data-action=wiz-next]')
-        ok(await P.espera(5) == 5, 'Volver a tu plan no llegó al 5', **await P.contexto())
+        await cambiar_a(P, '280000')      # 6l N: ahí mismo, en el 5
         antes = await P.l5()
         await pg.wait_for_timeout(400); await pg.reload(); await pg.wait_for_timeout(900)
         info['paso_tras_recargar'] = await P.espera(5)
@@ -1077,19 +1072,15 @@ async def c28_atras_del_navegador_abriendo_desde_deudas(b):
     ctx, pg, P = await nueva(b); info = {}
     try:
         await bienvenida(pg); await armar(P, desde='debts')
-        await cambiar(P)
-        ok(await P.paso() == 2, 'Cambiar no lleva al 2', **await P.contexto())
+        await cambiar_a(P, '215000')      # 6l N: ahí mismo, en el 5; no suma un nivel de historial
         await pg.wait_for_timeout(500); await pg.go_back(); await pg.wait_for_timeout(600)
-        info['tras_atras_nav'] = await P.espera(5)
-        ok(info['tras_atras_nav'] == 5, 'desde Deudas, el atrás del navegador desde ese paso 2 no volvió al 5', **await P.contexto())
-        await pg.go_back(); await pg.wait_for_timeout(600)
-        info['segundo_atras'] = await P.espera(4)
-        ok(info['segundo_atras'] == 4, 'desde Deudas, el atrás siguiente no fue al 4', **await P.contexto())
+        info['tras_atras_nav'] = await P.espera(4)
+        ok(info['tras_atras_nav'] == 4, 'desde Deudas, el atrás del navegador, tras cambiar Lo de más, no fue del 5 al 4', **await P.contexto())
         # y con el botón: ir al 5 otra vez, Cambiar, Volver
         await pg.click('#view [data-action=wiz-choose]'); ok(await P.espera(5) == 5, 'no llegó al 5', **await P.contexto())
-        await cambiar(P); await pg.fill('#wBudget', '210000'); await pg.click('#view [data-action=wiz-next]')
-        info['con_boton'] = await P.espera(5)
-        ok(info['con_boton'] == 5, 'desde Deudas, Volver a tu plan no llegó al 5', **await P.contexto())
+        await cambiar_a(P, '210000')
+        info['con_boton'] = await P.paso()
+        ok(info['con_boton'] == 5, 'desde Deudas, cambiar Lo de más no dejó en el 5', **await P.contexto())
         fin = await terminar(P); info['guardado'] = fin
         ok(fin['budget'] == 145000 + 210000, 'lo guardado no es el monto nuevo', fin=fin)
         info['pestana_al_terminar'] = await pg.evaluate("tab")
@@ -1149,13 +1140,13 @@ async def c30_un_nombre_con_html_se_ve_como_texto(b):
           nombres:rs.map(r=>r.querySelector('span').childNodes[0].textContent.trim()),ids:rs.map(r=>r.dataset.id||null)}}""")
         info['r'] = r
         ok(r['pwn'] == 'undefined' and r['imgs'] == 0 and r['bolds'] == 0, 'el nombre se ejecutó como HTML en la fila', r=r)
-        ok(raro in r['nombres'], 'el nombre no se ve como texto literal en la fila', r=r)
+        ok(raro[:40] in r['nombres'], 'el nombre (cortado en 40, tope de 6l N) no se ve como texto literal en la fila', r=r)
         await pg.locator('#view .wz-rows .wz-row').first.click(); await P.quieta()
-        ok(await P.paso() == 1 and (await P.campos())['wName'] == raro, 'la fila no abrió la deuda con su nombre exacto', **await P.contexto(), campos=await P.campos())
+        ok(await P.paso() == 1 and (await P.campos())['wName'] == raro[:40], 'la fila no abrió la deuda con su nombre exacto (cortado en 40)', **await P.contexto(), campos=await P.campos())
         await pg.click('#view [data-action=wiz-add]')
         ok(await P.espera(5) == 5, 'Guardar cambios no volvió al 5', **await P.contexto())
         fin = await terminar(P); info['guardado'] = fin
-        ok(any(x['n'] == raro for x in fin['debts']), 'el nombre guardado cambió', fin=fin)
+        ok(any(x['n'] == raro[:40] for x in fin['debts']), 'el nombre guardado cambió', fin=fin)
         ok(await pg.evaluate("typeof window.__pwn") == 'undefined', 'el nombre se ejecutó al terminar')
         sin_errores(P, info)
     finally:
@@ -1329,6 +1320,160 @@ async def c33_quitar_la_unica_deuda_desde_el_5_deja_salir(b):
     finally:
         await ctx.close()
     ok(not fallos, 'salir de Armá tu plan sin deudas: fallan %d de 3 vías' % len(fallos), vias=fallos)
+    return info
+
+
+
+# ==================================================================================================================
+# Casos de spec 6l N (Wilmer, 3 oct): «Lo de más» ahí mismo (c34, c35) y el logo vuelve a Hoy (c36–c38). Escritos solo desde el spec.
+RECIBO_JS = """() => { const e = document.getElementById('wMore5'); if (!e) return null; const r = e.getBoundingClientRect(), p = document.getElementById('wSum').getBoundingClientRect();
+  return {l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height), pl: Math.round(p.left), pr: Math.round(p.right), docW: document.documentElement.scrollWidth, W: innerWidth}; }"""
+
+
+@caso
+async def c34_lo_de_mas_ahi_mismo_a_320_y_390(b):
+    """6l N: a 390 y a 320 el campo de «Lo de más» queda dentro de la pantalla y del recibo, sin scroll horizontal. Intro guarda; un toque afuera guarda;
+       VACÍO (con Intro o saliendo) deja lo que había; Escape no cambia. Siempre en el paso 5."""
+    info = {}
+    for W in (390, 320):
+        ctx, pg, P = await nueva(b, W, 844 if W == 390 else 568)
+        try:
+            await bienvenida(pg); await armar(P)
+            await cambiar(P)
+            m = await pg.evaluate(RECIBO_JS); info['campo_%d' % W] = m
+            ok(m and m['l'] >= 0 and m['r'] <= m['W'] and m['l'] >= m['pl'] - 1 and m['r'] <= m['pr'] + 1 and m['docW'] <= m['W'], 'el campo se sale de la pantalla o del recibo', W=W, m=m)
+            ok(m['w'] >= 80 and m['h'] >= 36, 'el campo es demasiado chico para tocarlo', W=W, m=m)
+            await pg.keyboard.press('Escape'); await P.quieta()
+            # 1) Intro con 310 000
+            await cambiar_a(P, '310000')
+            d = await P.l5(); ok(d['mas_n'] == 310000 and d['total_n'] == 455000, 'Intro no guardó', W=W, recibo=d['rec'])
+            # 2) un toque afuera con 270 000
+            await cambiar_a(P, '270000', como='afuera')
+            d = await P.l5(); ok(d['mas_n'] == 270000 and d['total_n'] == 415000, 'un toque afuera no guardó', W=W, recibo=d['rec'])
+            # 3) vacío + Intro deja lo que había
+            await cambiar(P); await pg.keyboard.press('Enter'); await P.quieta()
+            ok(await P.paso() == 5, 'vacío + Intro sacó del paso 5', W=W)
+            d = await P.l5(); ok(d['mas_n'] == 270000, 'vacío + Intro cambió el monto', W=W, recibo=d['rec'])
+            # 4) vacío + salir del campo deja lo que había
+            await cambiar(P); await pg.click('#view h1, #view .onb-q'); await P.quieta()
+            ok(await P.paso() == 5, 'vacío + salir sacó del paso 5', W=W)
+            d = await P.l5(); ok(d['mas_n'] == 270000 and d['total_n'] == 415000, 'vacío + salir cambió el monto', W=W, recibo=d['rec'])
+            # 5) Escape con algo escrito no cambia
+            await cambiar(P); await pg.fill('#wMore5', '999999'); await pg.keyboard.press('Escape'); await P.quieta()
+            d = await P.l5(); ok(await P.paso() == 5 and d['mas_n'] == 270000, 'Escape cambió el monto o sacó del paso 5', W=W, recibo=d['rec'])
+            ok(await pg.locator('#wMore5').count() == 0 and await pg.locator('#wSum button').count() == 1, 'tras Escape el campo no volvió a ser el monto con «Cambiar»', W=W)
+            # al terminar, lo guardado es el último monto bueno
+            fin = await terminar(P); info['guardado_%d' % W] = fin['budget']
+            ok(fin['budget'] == 145000 + 270000, 'lo guardado no es el último monto', W=W, fin=fin)
+            ok(not P.errs, 'errores de consola', errores=P.errs)
+        finally:
+            await ctx.close()
+    info['errores'] = []
+    return info
+
+
+@caso
+async def c35_lo_de_mas_ahi_mismo_otros_montos(b):
+    """6l N: montos que no son un entero simple: con coma de miles («150,000»), con letras («abc»: no deja NaN), muy grande (sin «1e+21» ni NaN)."""
+    ctx, pg, P = await nueva(b); info = {}
+    try:
+        await bienvenida(pg); await armar(P)
+        await cambiar_a(P, '150,000'); d = await P.l5(); info['coma'] = d['mas']
+        ok(d['mas_n'] == 150000, 'la coma de miles no se leyó como 150 000', recibo=d['rec'])
+        await cambiar_a(P, 'abc'); d = await P.l5(); info['info_letras_dejan'] = d['mas']      # el spec no dice qué pasa con letras (vacío deja lo que había; «abc» no es vacío): solo se informa
+        ok('NaN' not in d['mas'] and d['total_n'] == d['pagos_n'] + d['mas_n'], 'unas letras dejaron NaN o un recibo que no cuadra', recibo=d['rec'])
+        await cambiar_a(P, '9' * 25); d = await P.l5(); info['enorme'] = d['mas']
+        txt = await pg.evaluate("document.getElementById('view').innerText")
+        ok('e+' not in txt and 'NaN' not in txt, 'un monto enorme dejó «e+» o NaN en pantalla', recibo=d['rec'])
+        sin_errores(P, info)
+    finally:
+        await ctx.close()
+    return info
+
+
+@caso
+async def c36_logo_desde_armar_tu_plan_y_reabrir(b):
+    """6l N: el logo lleva a Hoy desde Armá tu plan (pasos 5 y 1, también con un campo a medias); lo que llevabas queda y la tarjeta «Armá tu plan» lo retoma en el mismo
+       paso con el mismo recibo; si entre tanto cambió un dato (un pago), empieza de cero (paso 0)."""
+    ctx, pg, P = await nueva(b); info = {}
+    try:
+        await bienvenida(pg); await armar(P)
+        await cambiar_a(P, '300000')
+        antes = await P.l5()
+        await pg.click('header [data-action=home]'); await P.quieta(700)
+        info['tras_logo_5'] = await pg.evaluate("({tab, wiz: !!document.querySelector('.wiz'), h1: (document.querySelector('#view h1')||{}).textContent})")
+        ok(info['tras_logo_5']['tab'] == 'today' and not info['tras_logo_5']['wiz'], 'el logo no llevó a Hoy desde el paso 5', r=info['tras_logo_5'])
+        await pg.click('#view [data-action=wiz-open]'); await P.quieta(700)
+        info['reabrir_paso'] = await P.paso()
+        ok(info['reabrir_paso'] == 5, 'al reabrir no sigue en el paso 5', **await P.contexto())
+        d = await P.l5(); ok((d['pagos'], d['mas'], d['total']) == (antes['pagos'], antes['mas'], antes['total']), 'al reabrir el recibo cambió', antes=antes['rec'], despues=d['rec'])
+        # desde el paso 1, con una deuda a medias escrita en el formulario
+        for _ in range(4):
+            await pg.click('#view .onb-back'); await P.quieta()
+        ok(await P.espera(1) == 1, 'no llegó al paso 1', **await P.contexto())
+        await pg.fill('#wName', 'A medias'); await pg.fill('#wBal', '12345')
+        await pg.click('header [data-action=home]'); await P.quieta(700)
+        ok(await pg.evaluate("tab") == 'today' and not await pg.locator('.wiz').count(), 'el logo no llevó a Hoy desde el paso 1')
+        await pg.click('#view [data-action=wiz-open]'); await P.quieta(700)
+        info['reabrir_paso_1'] = await P.paso()
+        ok(info['reabrir_paso_1'] == 1, 'al reabrir no sigue en el paso 1', **await P.contexto())
+        info['lista_paso_1'] = await pg.evaluate("[...document.querySelectorAll('#view [data-action=wiz-edit]')].map(e=>e.textContent.trim().replace(/\\s+/g,' '))")
+        ok(len(info['lista_paso_1']) == 2, 'se perdieron las deudas ya anotadas', lista=info['lista_paso_1'])
+        # un dato cambió: un pago desde Hoy
+        await pg.click('header [data-action=home]'); await P.quieta(700)
+        await pg.click('#view [data-action=pay]'); await P.quieta(500); await pg.click('#sheet [data-action=pay-confirm]'); await P.quieta(900)
+        await pg.evaluate("closeSheet(true)"); await P.quieta(400)
+        ok(await pg.locator('#view [data-action=wiz-open]').count() == 1, 'no está la tarjeta Armá tu plan')
+        await pg.click('#view [data-action=wiz-open]'); await P.quieta(700)
+        info['reabrir_tras_cambio'] = await P.paso()
+        ok(info['reabrir_tras_cambio'] == 0, 'con los datos cambiados, Armá tu plan no empezó de cero', **await P.contexto())
+        sin_errores(P, info)
+    finally:
+        await ctx.close()
+    return info
+
+
+@caso
+async def c37_logo_con_el_campo_de_lo_de_mas_abierto(b):
+    """6l N: tocar el logo con el campo de «Lo de más» abierto y un monto escrito es «salir del campo»: el monto se guarda (como con un toque afuera o Tab) y sigue al reabrir."""
+    ctx, pg, P = await nueva(b); info = {}
+    try:
+        await bienvenida(pg); await armar(P)
+        await cambiar(P); await pg.fill('#wMore5', '250000')
+        await pg.click('header [data-action=home]'); await P.quieta(700)
+        ok(await pg.evaluate("tab") == 'today' and not await pg.locator('.wiz').count(), 'el logo no llevó a Hoy con el campo abierto')
+        await pg.click('#view [data-action=wiz-open]'); await P.quieta(700)
+        ok(await P.paso() == 5, 'al reabrir no sigue en el paso 5', **await P.contexto())
+        d = await P.l5(); info['recibo'] = d['rec']
+        ok(d['mas_n'] == 250000, 'el monto escrito se perdió al tocar el logo (en cambio, un toque afuera o Tab sí lo guardan)', recibo=d['rec'])
+        sin_errores(P, info)
+    finally:
+        await ctx.close()
+    return info
+
+
+@caso
+async def c38_logo_en_la_bienvenida_no_hace_nada(b):
+    """6l N: en la bienvenida (y en sus preguntas) el logo no hace nada: sigue en la misma pantalla con lo escrito."""
+    ctx, pg, P = await nueva(b); info = {}
+    try:
+        n = await pg.locator('header [data-action=home]').count()
+        info['logo_en_bienvenida'] = n
+        if n:
+            await pg.click('header [data-action=home]'); await P.quieta(500)
+        ok(await pg.evaluate("document.body.classList.contains('onb-mode')&&onbStep===0&&!!document.querySelector('.onb-art')"), 'el logo sacó de la bienvenida')
+        await pg.click('[data-action=onb-next]'); await P.quieta(400)
+        if await pg.locator('#onbName').count():
+            await pg.click('[data-action=onb-skip]'); await P.quieta(400)
+        await pg.fill('#onbIn', '4200000')
+        if n:
+            await pg.click('header [data-action=home]'); await P.quieta(500)
+        info['paso_onb'] = await pg.evaluate("onbStep")
+        ok(await pg.evaluate("document.body.classList.contains('onb-mode')&&document.getElementById('onbIn')&&document.getElementById('onbIn').value") == '4200000', 'el logo sacó de la pregunta o borró lo escrito')
+        ok(await pg.evaluate("S.onboarded") is False, 'el logo marcó la bienvenida como hecha')
+        sin_errores(P, info)
+    finally:
+        await ctx.close()
     return info
 
 

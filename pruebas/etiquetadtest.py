@@ -1,5 +1,7 @@
 # spec 6l J (Wilmer, 2026-10-02): en el recorrido de Tu plan, la forma D pone la etiqueta «Esto pagás / al mes» («Your monthly / payment»)
 # a la DERECHA del número, en dos líneas, y la tarjeta ya no lleva la balanza. A 320 no cabe (medido): la etiqueta baja con la flecha arriba.
+# spec 6l N (Wilmer, 3 oct, etiqueta D opción C): la etiqueta queda a la MITAD del número (antes ~4 px alta): se mide el centro de la etiqueta contra el centro del texto del número
+# (dy_centro, en px; vale ≤ 1,5; con la versión anterior daba -4,3). A 320 no cambia (la etiqueta va debajo).
 # Revisa a 320, 375, 390 y 430, español e inglés, monto corto y largo: dónde quedó la etiqueta, que no se salga de la tarjeta ni de la pantalla,
 # que esté dentro de lo iluminado (medido: no vale si no hay marco), que a 320 la línea «al mes, a tus deudas» se esconda (repetiría la etiqueta) y en los demás se vea, que la tarjeta no tenga dibujo y que no haya errores. Falla con la versión anterior (etiqueta siempre abajo, con balanza).
 import asyncio, json, os, sys
@@ -14,6 +16,7 @@ MIDE = """(()=>{const c=document.getElementById('planCard'),big=c.querySelector(
     al_lado:g.left>=b.right-1&&Math.abs((g.top+g.bottom)/2-(b.top+b.bottom)/2)<12,abajo:g.top>=b.bottom-2,
     dentro_tarjeta:g.left>=cb.left&&g.right<=cb.right+0.5,dentro_pantalla:g.right<=innerWidth,
     dentro_iluminado:hb?(g.left>=hb.left-1&&g.right<=hb.right+1&&g.top>=hb.top-1&&g.bottom<=hb.bottom+1):null,
+    dy_centro:(()=>{const rg=document.createRange();rg.selectNodeContents(big);const t=rg.getBoundingClientRect();return Math.round(((g.top+g.bottom)/2-(t.top+t.bottom)/2)*100)/100;})(),
     con_dibujo:!!c.querySelector('.card-art'),linea_abajo_visible:(()=>{const mo=c.querySelector('.money');return !!mo&&getComputedStyle(mo).display!=='none';})(),desborde:document.documentElement.scrollWidth>innerWidth}})()"""
 async def main():
     R = {}; ok = True
@@ -31,7 +34,7 @@ async def main():
                     await pg.wait_for_timeout(1500)
                     r = await pg.evaluate(MIDE); r['errores'] = errs
                     esperado = 'abajo' if W == 320 else 'al_lado'
-                    r['ok'] = bool(r.get('texto')) and r.get(esperado) and r['lineas'] == 2 and r['dentro_tarjeta'] and r['dentro_pantalla'] and r['dentro_iluminado'] is True and not r['con_dibujo'] and r['linea_abajo_visible'] == (W != 320) and not r['desborde'] and not errs
+                    r['ok'] = bool(r.get('texto')) and r.get(esperado) and r['lineas'] == 2 and r['dentro_tarjeta'] and r['dentro_pantalla'] and r['dentro_iluminado'] is True and (W == 320 or abs(r['dy_centro']) <= 1.5) and not r['con_dibujo'] and r['linea_abajo_visible'] == (W != 320) and not r['desborde'] and not errs
                     if SHOTS: os.makedirs(SHOTS, exist_ok=True); await pg.screenshot(path=f'{SHOTS}/d-{W}-{lang}-{presu}.png')
                     k = f'{W}-{lang}-{presu}'; R[k] = r; ok &= bool(r['ok'])
                     await ctx.close()
