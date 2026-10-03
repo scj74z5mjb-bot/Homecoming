@@ -1167,6 +1167,81 @@ async def q39(nueva):
 CASOS_Q.update({'q37': q37, 'q38': q38, 'q39': q39})
 
 
+# ---------- revisión de v7.55: paso 2 cuando 0 no alcanza (indep 3), la frase con lector de pantalla (w12-03), el paso 5 nunca vacío (indep 8) ----------
+async def wiz_tarjeta_cara(pg, saldo='1000000', apr='36', minimo='20000'):
+    """Guion de trabajo-revisor/mio.py m3 y trabajo-w12: bienvenida 100 000 / 20 000 / 900 000; Armá tu plan con una tarjeta y «Listo» con el formulario lleno."""
+    await bienvenida(pg, '100000', '20000', '900000')
+    await wz_abrir(pg)
+    await pg.click('#wType [data-v=card]'); await pg.fill('#wName', 'Tarjeta cara'); await pg.fill('#wBal', saldo); await pg.fill('#wApr', apr); await pg.fill('#wMin', minimo); await pg.fill('#wDue', '10')
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+
+
+async def q40(nueva):
+    """(indep 3) paso 2 con Tarjeta cara 1 000 000 al 36 % con mínimo 20 000 (los intereses le ganan al mínimo, así que 0 no deja pasar): no se ofrece
+       «Nada por ahora» ni la frase «Si ahora no podés, poné 0» (sí la primera frase de la pista). Control: con Tarjeta 30 000 (0 sí alcanza) siguen las dos."""
+    R = {}
+    ctx, pg, errs = await nueva()
+    await wiz_tarjeta_cara(pg)
+    R['paso'] = await paso(pg)
+    R['pista'] = await pg.evaluate("[...document.querySelectorAll('.wiz .hint')].map(e=>e.textContent).join(' | ')")
+    R['boton_cero'] = await pg.locator('.wiz [data-action=wiz-more-zero]').count()
+    R['ok_sin_nada_por_ahora'] = R['paso'] == 2 and R['boton_cero'] == 0
+    R['ok_sin_frase_del_cero'] = 'poné 0' not in R['pista'] and 'Lo que pongás de más baja tu deuda más rápido.' in R['pista']
+    R['errores'] = errs; await ctx.close()
+    ctx, pg, errs = await nueva()
+    await wiz_tarjeta_cara(pg, '30000', '30', '5000')
+    R['ctl_pista'] = await pg.evaluate("[...document.querySelectorAll('.wiz .hint')].map(e=>e.textContent).join(' | ')")
+    R['ok_control_con_cero'] = await pg.locator('.wiz [data-action=wiz-more-zero]').count() == 1 and 'poné 0' in R['ctl_pista']
+    R['errores_ctl'] = errs; await ctx.close()
+    return R
+
+
+async def q41(nueva):
+    """(w12-03, guion de trabajo-w12/ui1.py) paso 2 con Tarjeta cara y el campo vacío: «Siguiente» (y también Intro en el campo) no avanza y la frase
+       «Con ₡N al mes ya empieza a bajar.» queda en una región que el lector de pantalla anuncia (role=alert o aria-live). Al escribir, el aviso se borra."""
+    ctx, pg, errs = await nueva(); R = {}
+    await wiz_tarjeta_cara(pg)
+    VIVO = "[...document.querySelectorAll('[role=alert],[aria-live]')].filter(e=>e.closest('#view')).map(e=>e.textContent.trim()).filter(Boolean)"
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
+    R['paso_clic'] = await paso(pg); R['vivo_clic'] = await pg.evaluate(VIVO)
+    R['ok_clic_anuncia'] = R['paso_clic'] == 2 and any('ya empieza a bajar' in x for x in R['vivo_clic'])
+    await pg.fill('#wBudget', '5'); await esperar(pg, 300)
+    R['vivo_al_escribir'] = await pg.evaluate(VIVO)
+    R['ok_se_borra_al_escribir'] = not any('ya empieza a bajar' in x for x in R['vivo_al_escribir'])
+    await pg.fill('#wBudget', ''); await pg.focus('#wBudget'); await pg.keyboard.press('Enter'); await esperar(pg, 500)
+    R['paso_intro'] = await paso(pg); R['vivo_intro'] = await pg.evaluate(VIVO)
+    R['ok_intro_anuncia'] = R['paso_intro'] == 2 and any('ya empieza a bajar' in x for x in R['vivo_intro'])
+    R['ok_no_se_ve_dos_veces'] = await pg.evaluate("(()=>{const e=document.getElementById('wErr');return !e||[...e.childNodes].every(n=>n.nodeType===1&&n.classList.contains('sr'))})()")
+    R['errores'] = errs; await ctx.close(); return R
+
+
+async def q42(nueva):
+    """(indep 8, guion de trabajo-revisor/mio.py m8) Tarjeta A 200 000 al 30 % con mínimo 15 000, lo de más vacío, hasta el paso 5; ahí lo que pagás al mes
+       queda por debajo de los mínimos (wiz.budget = wizMins() − 1000, a mano: no se encontró un camino con clics). El paso 5 no queda sin texto ni botón."""
+    ctx, pg, errs = await nueva(); R = {}
+    await wiz_tarjeta_cara(pg, '200000', '30', '15000')
+    await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 450)
+    for _ in range(4):
+        if await pg.locator('.wiz [data-action=wiz-finish]').count(): break
+        sel = '.wiz [data-action=wiz-choose]' if await pg.locator('.wiz [data-action=wiz-choose]').count() else '.wiz [data-action=wiz-next]'
+        await pg.click(sel); await esperar(pg, 450)
+    R['paso'] = await paso(pg)
+    await pg.evaluate("wiz.budget=wizMins()-1000;render()"); await esperar(pg, 400)
+    R['texto'] = await pg.evaluate("document.querySelector('.wiz').innerText.replace(/\\s+/g,' ')")
+    R['botones'] = await pg.evaluate("[...document.querySelectorAll('.wiz [data-action=wiz-finish],.wiz [data-action=wiz-use-need]')].map(b=>b.textContent.trim())")
+    R['ok_texto_y_boton'] = R['paso'] == 5 and len(R['botones']) >= 1 and await pg.evaluate("[...document.querySelectorAll('.wiz .result,.wiz .wz-rows,.wiz p.body')].some(e=>e.textContent.trim())")
+    if await pg.locator('.wiz [data-action=wiz-use-need]').count():
+        await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 400)
+    R['ok_se_puede_terminar'] = await pg.locator('.wiz [data-action=wiz-finish]').count() == 1
+    if R['ok_se_puede_terminar']:
+        await fin(pg); g = await guardado(pg)
+        R['ok_guardado_cubre_minimos'] = g['ok'] is True and g['budget'] >= g['mins']
+    R['errores'] = errs; await ctx.close(); return R
+
+
+CASOS_Q.update({'q40': q40, 'q41': q41, 'q42': q42})
+
+
 async def principal():
     resumen = {}; fallos = []
     async with async_playwright() as p:
