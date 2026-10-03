@@ -1378,7 +1378,7 @@ function onb(){return S.onboarded===false;}
    si le llega «Faltan de anotar», la toma por deuda tuya y el total queda doble. Lo que sale del teléfono (localStorage, el respaldo que viaja, el archivo) lleva el nombre
    de antes; lo que entra pasa al de ahora (6l P), que es el que se ve. Solo la de la bienvenida (onb:true) con ese nombre exacto; en inglés el nombre no cambió */
 function restOut(k,v){return v&&typeof v==='object'&&!Array.isArray(v)&&v.onb===true&&v.name===I18N.es.ob_rest_name?{...v,name:OB_REST_OLD}:v;}
-function restIn(o){(o&&Array.isArray(o.debts)?o.debts:[]).forEach(d=>{if(d&&d.onb===true&&d.name===OB_REST_OLD)d.name=I18N.es.ob_rest_name;});return o;}
+function restIn(o){[...(o&&Array.isArray(o.debts)?o.debts:[]),o&&o.onbGone].forEach(d=>{if(d&&typeof d==='object'&&d.onb===true&&d.name===OB_REST_OLD)d.name=I18N.es.ob_rest_name;});return o;} /* cierre de la revisión de v7.55 (verificación, cosas nuevas 5) · también lo guardado de la que se fue (onbGone): si no, después de recargar volvía con el nombre del idioma de ahora y sin recargar con el suyo */
 function save(q){try{localStorage.setItem(KEY,JSON.stringify(S,restOut));}catch(e){}if(!q)syncSoon();} /* v7.37 · cada cambio se respalda 2 s después si el respaldo está encendido (6j) */
 const uid=()=>Math.random().toString(36).slice(2,9);
 
