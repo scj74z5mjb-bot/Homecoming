@@ -888,6 +888,11 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **Respuestas del 3 oct (segunda tanda):** aviso de K-5 aprobado («Listo: ahora "{nombre}" cuenta como una deuda tuya.» / «Done: "{name}" now counts as one of your debts.»); «Lo de más» en el mismo paso se guarda con «Listo», Intro o al tocar fuera; el logo vuelve a Hoy también desde Armá tu plan (lo que llevabas queda como borrador) y en la bienvenida no hace nada. K-1 se le explicó con una imagen (falta su elección); K-2 depende de K-1.
 - **Pantalla del nombre en la bienvenida (Wilmer, 3 oct):** «quiero que también volvamos a poner la pantalla del nombre en la bienvenida, me gustaba, aparte que es cute que se puedan poner emojis». Vuelve como estaba en v7.51 (opcional, con «Saltar»). Deshace la parte de 6l F2 que la sacó.
 - **Límites del texto libre (Wilmer, 3 oct, por decidir):** hoy el nombre tiene tope de 30 caracteres; los nombres de deudas y de gastos del año no tienen tope. El HTML o el código escrito ahí no corre (regla 6, `esc()`, `seguridadtest.py`). Propuesta: nombre 30, deudas y gastos 40, los mismos topes para lo que llega de un archivo o del respaldo, y los emojis permitidos.
+- **Decidido (Wilmer, 3 oct, tercera tanda):**
+  - **K-1 a:** «Todas mis deudas» se queda con la diferencia como «Lo que falta anotar» / «Still to write down» (texto nuevo aprobado) y se va sola cuando lo anotado la alcanza o la pasa. El total no baja mientras anotás.
+  - **K-2 a:** su pago al mes baja en la misma proporción que su saldo (si falta la mitad de la deuda, la mitad del pago). Es regla de matemática nueva: `mathcheck.py` tiene que cubrirla.
+  - **Topes de texto (a):** nombre 30, deudas y gastos del año 40; los mismos topes para lo que llega de un archivo o del respaldo; emojis permitidos.
+  - **Al pasar el tope (a, con una sacudida):** se corta en el tope sin texto nuevo, y la cajita se sacude un momento para avisar. Con «reducir movimiento», sin sacudida.
 - **Etiqueta D:** opción **C** (la etiqueta alineada a la mitad del número; hoy queda ~4 px alta). A 320 no cambia (la etiqueta va debajo).
 
 ## 7. Proceso
