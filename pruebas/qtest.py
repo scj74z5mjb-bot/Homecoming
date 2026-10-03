@@ -9,10 +9,16 @@
 #            revisor que lo encontró: Armá tu plan cuenta «Faltan de anotar» (q22–q27), lo pagado no vuelve como deuda (q28–q36), un teléfono con la versión
 #            anterior (q37–q39; q38 y q39 sacan a74c4c9 de git), paso 2 cuando 0 no alcanza, lector de pantalla y paso 5 nunca vacío (q40–q42), Ajustes y paso 2
 #            a la vista (q43–q46)
+#   q47–q52  cierre de la revisión de v7.55 (tres verificaciones de los arreglos: revq/trabajo-rep, trabajo-caza, trabajo-rev2): Deshacer el pago que dejó
+#            «Faltan de anotar» en cero (q47), deudas guardadas sin b0 por una versión anterior (q48), el nombre de la que se fue al recargar (q49), céntimos de
+#            lo de más en dólares (q50); y dos que solo cubren código que ninguna prueba distinguía: subir un saldo no la trae (q51) y lo que llega de otro
+#            teléfono con Armá tu plan abierto (q52)
 # Con a74c4c9 (la versión anterior) fallan q01–q21 menos q05, que es un control (pasa con las dos). Varios fallan por excepción (no existe el selector, la
 # clave o SW_DEDO), no por el valor que buscan. Solo q01–q10 entraron en un commit anterior al cambio (cdb642c); q11–q21 entraron con el código.
 # q22–q46 fallan todos con 475c08b (v7.55 antes de los arreglos): cada uno entró en un commit propio antes de su arreglo (q27–q36 en b396e79, junto con
 # el arreglo 1).
+# q47–q50 fallan con 980269d (los arreglos de la revisión antes del cierre), cada uno en su commit antes de su arreglo. q51 y q52 pasan con 980269d: fallan
+# con un mutante (q51: el error de dedo con cualquier corrección; q52: sin la subida de lo del mes en renderWiz, que deja «Con ₡0 al mes… Usar ₡0»).
 #
 # Uso:   CHROME=/ruta/chrome python qtest.py [carpeta-de-la-app]      (o APP=carpeta; sin nada: ../app)
 #        SOLO=q06 python qtest.py     un solo caso (varios: SOLO=q06,q07; o un prefijo: SOLO=q1)
