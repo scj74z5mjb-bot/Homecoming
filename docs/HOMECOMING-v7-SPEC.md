@@ -893,6 +893,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - **K-2 a:** su pago al mes baja en la misma proporción que su saldo (si falta la mitad de la deuda, la mitad del pago). Es regla de matemática nueva: `mathcheck.py` tiene que cubrirla.
   - **Topes de texto (a):** nombre 30, deudas y gastos del año 40; los mismos topes para lo que llega de un archivo o del respaldo; emojis permitidos.
   - **Al pasar el tope (a, con una sacudida):** se corta en el tope sin texto nuevo, y la cajita se sacude un momento para avisar. Con «reducir movimiento», sin sacudida.
+- **Decidido (Wilmer, 3 oct, cuarta tanda):** (1 b) si quitás una deuda propia con «Quitar», «Lo que falta anotar» vuelve a crecer como si no se hubiera anotado (mientras exista; si ya se fue o terminaste Armá tu plan, no vuelve). (2 a) con dos teléfonos, si uno la quita y el otro le cambió el nombre, se queda la del que la hizo suya. Meta de Wilmer: cerrar esto para el domingo 5 de octubre.
 - **Etiqueta D:** opción **C** (la etiqueta alineada a la mitad del número; hoy queda ~4 px alta). A 320 no cambia (la etiqueta va debajo).
 
 ## 7. Proceso
