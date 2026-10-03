@@ -2051,7 +2051,7 @@ function dropOnb(){if(!S||!Array.isArray(S.debts))return false;const N=onbNames(
   O.forEach(o=>{const paid=paidOf(o.id);if(!(num0(o.o0)&&o.o0>0)){o.o0=cents(o.balance+paid);o.m0=o.min;}const left=o.o0-paid,rem=cents(left-got);
     if(!(rem>.005)||!(left>.005)){(S.payments||[]).forEach(p=>{if(p.debt===o.id&&!p.name)p.name=o.name;});S.debts=S.debts.filter(x=>x!==o);ch=true;return;}
     /* el pago al mes baja en la misma proporción, en colones enteros; si lo cambiaste en su hoja, se respeta (minFix) */
-    const mn=o.minFix?Math.min(o.min,rem):Math.min(rem,Math.round(Math.max(0,o.m0||0)*rem/left)),nm0=cleanName(o.name).toLowerCase(),
+    const mn=o.minFix?Math.min(o.min,rem):Math.min(rem,(S.cur&&S.cur!=='₡'?cents:Math.round)(Math.max(0,o.m0||0)*rem/left)),nm0=cleanName(o.name).toLowerCase(),
       nm=got>.005?(N.slice(2).includes(nm0)?o.name:t('ob_rest_name')):(N.slice(0,2).includes(nm0)?o.name:t('ob_debt_name')); /* el nombre no cambia de idioma entre teléfonos */
     if(Math.abs(rem-o.balance)>.005||Math.abs(mn-o.min)>.005||o.name!==nm){o.balance=rem;o.min=mn;o.name=nm;ch=true;}});
   return ch;}
