@@ -1497,7 +1497,12 @@ function monthPayments(debts=S.debts,budget=S.budget,method=S.method){ /* this m
   const sp=monthSplit(open,Math.max(0,Math.round(budget)-paidR.reduce((a,x)=>a+x,0)-goneRows.reduce((a,x)=>a+x.amount,0)),method);
   return debts.map((d,i)=>{if(reg[i].length)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],target:false,clears:false};const k=open.indexOf(d);return{d,amount:sp.amount[k],paid:undefined,paidTotal:0,target:sp.target===k,clears:sp.clears[k]};}).concat(goneRows).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
 }
-function freeCash(){return S.salary-S.essentials-S.budget-(S.fund.monthly||0)-yearlyMonthly();} /* v7.51 · R1-02 · respaldo: si el ahorro al mes falta (dato malo ya adentro), «Te queda» no da NaN; el recibo ya usa ||0 */
+/* spec 6l R («La cuenta cuadra siempre», regla 10) · una sola función da las cinco partes de la cuenta del mes, cada una redondeada como money() (Math.round),
+   y todas restan esas mismas partes: Hoy, el recibo, Tu plata y el paso 3 de Armá tu plan. Así «Te llega al mes» menos las filas que se ven es lo que te queda.
+   Con céntimos cambia ₡1 (aprobado): la planilla de ₡452,317.48 con un pago de ₡55,500.50 da ₡96,816, no ₡96,817.
+   o.budget y o.fund: lo que se está armando en el paso 3 de Armá tu plan, que todavía no está guardado. Un monto que falta o no es número cuenta 0 (v7.51 · R1-02) */
+function monthParts(o={}){const r=n=>Math.round(n)||0;return {inc:r(S.salary),ess:r(S.essentials),debt:r('budget' in o?o.budget:S.budget),fund:r('fund' in o?o.fund:S.fund.monthly),yr:yearlyMonthly()};}
+function freeCash(){const p=monthParts();return p.inc-p.ess-p.debt-p.fund-p.yr;} /* v7.51 · R1-02 · respaldo: si el ahorro al mes falta (dato malo ya adentro), «Te queda» no da NaN; el recibo ya usa ||0 */
 function yearlyMonthly(){return S.yearly.reduce((s,y)=>s+(y.once&&y.paid?0:Math.round(y.amount/12)),0);} /* v7.29 · uno de una sola vez ya pagado deja de sumar (6e8 B) */
 /* v7.29 · gastos del año: ¿ya pagado en este ciclo? (uno de cada año: pagado después de que terminó el mes de cobro anterior) */
 function yrNextYear(y){const n=today();return n.getMonth()+1<=y.month?n.getFullYear():n.getFullYear()+1;}
@@ -1626,7 +1631,7 @@ function debtHours(){const h=hourly(),live=S.debts.filter(d=>d.balance>.005),o={
 function paydays(){const now=today(),P=Math.max(1,Math.min(31,+S.payday||1)),mk=(y,m)=>new Date(y,m,Math.min(P,new Date(y,m+1,0).getDate()));
   let last=mk(now.getFullYear(),now.getMonth());if(last>now)last=mk(now.getFullYear(),now.getMonth()-1);const next=mk(last.getFullYear(),last.getMonth()+1);return{last,next,days:Math.max(1,Math.round((next-last)/864e5))};}
 /* v7.27 · «Hasta que te paguen» como recibo (6e7): cada línea se cambia; el monto por día es del mes entero, no de los días que faltan */
-function shUntil(){if(!(S.essentials>0)){shEss();return;}const inc=S.salary,ess=S.essentials,pay=S.budget,f=S.fund.monthly||0,yr=yearlyMonthly(),free=freeCash(),pd=paydays();
+function shUntil(){if(!(S.essentials>0)){shEss();return;}const P=monthParts(),inc=P.inc,ess=P.ess,pay=P.debt,f=P.fund,yr=P.yr,free=freeCash(),pd=paydays(); /* spec 6l R · las mismas partes redondeadas: las filas restan lo que se ve */
   const row=(lab,val,act)=>`<div class="brk-row rc-row"><span>${lab}</span><button class="rc-edit" ${act}>${t('r_change')}</button><strong>${val}</strong></div>`;
   openSheet(`<span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('eb_until')}</div><h3>${t(free>=0?'r_h_left':'r_h_short',{amount:money(Math.abs(free))})}</h3>
   <p class="hint">${t('r_lead',{from:t('date_dm',{day:pd.last.getDate(),month:monthName(pd.last.getMonth())}),to:t('date_dm',{day:pd.next.getDate(),month:monthName(pd.next.getMonth())})})}</p>
@@ -2183,7 +2188,7 @@ function wizBudgetPreview(){const we=$('wErr');if(we)we.innerHTML='';const raw=S
   else{const n=R0.months-R.months;x=`<p class="brk-note">${n>=1?t('wz2_sooner',{n,mins:M}):t('wz2_same')}</p>`;}
   $('wBudgetR').innerHTML=x;}
 function wizFundPreview(){const f=num('wFund');let x='';
-  if(S.essentials>0){const inc=S.salary,ess=S.essentials,yr=yearlyMonthly(),pay=wiz.budget,room=inc-ess-yr,free=room-pay-f;
+  if(S.essentials>0){const P=monthParts({budget:wiz.budget,fund:f}),inc=P.inc,ess=P.ess,yr=P.yr,pay=P.debt,room=inc-ess-yr,free=room-pay-P.fund; /* spec 6l R · las mismas partes redondeadas que Hoy, el recibo y Tu plata */
     x=''; /* v7.33 · paso 3 en una línea: el recibo completo está en «Hasta que te paguen» (6e9 A) */
     if(free>=0)x+=`<p class="brk-note">${t('wz3_free',{free:money(free)})}</p>`;
     else if(room-pay>=0){const max=Math.floor(room-pay);x+=`<p class="brk-note">${t('wz3_gap',{gap:money(-free),max:money(max)})}</p><button class="btn soft small" data-action="wiz-fund-max" data-v="${plainIn(max)}">${t('wz3_use_max',{max:money(max)})}</button>`;}
