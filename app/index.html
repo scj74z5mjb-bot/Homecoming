@@ -748,7 +748,7 @@ es:{
   ob_reveal_hint:"Arrancamos con un solo total y una tasa de 20 % al año. En Deudas podés separar cada deuda con su tasa real, y en Ajustes, lo básico.",
   ob_enter:"Entrar",
   ob_debt_name:"Todas mis deudas", ob_rest_name:"Faltan de anotar", own_toast:"Listo: ahora «{name}» cuenta como una deuda tuya.", onb_back_toast:"Volvió «Faltan de anotar»: {amt}.",
-  eb_fund:"Ahorro de emergencia", eb_next:"Tu próximo pago", stk_empty:"Tu primer sticker llega con tu primer pago.",
+  eb_fund:"Ahorro de emergencia", eb_next:"Tu próximo pago",
   remove_short:"Quitar", erase:"Borrar", undo:"Deshacer", undo_pay:"Deshacer el último pago", undo_confirm:"¿Deshacer el último pago de {amount}? El saldo vuelve a como estaba.", undo_done:"Último pago deshecho.",
   set_currency:"Moneda", currency_hint:"Solo cambia el símbolo. No se convierte nada.", set_data:"Tus datos", data_hint:"Se guardan solo en este celular. Descargá un respaldo de vez en cuando.",
   backup:"Descargar respaldo", csv:"Exportar pagos (CSV)", restore_btn:"Restaurar un respaldo", restore:"Restaurar", restore_confirm:"¿Restaurar este respaldo? Reemplaza los datos que tenés ahora.", restore_done:"Respaldo restaurado.", restore_bad:"Ese archivo no es un respaldo de Homecoming.", backup_done:"Archivo listo. Guardalo donde lo encontrés.", backup_fail:"No se pudo crear el archivo.",
@@ -1147,7 +1147,7 @@ en:{
   ob_reveal_hint:"We start with one total and a 20% yearly rate. In Debts you can split each debt with its real rate, and in Settings, your essentials.",
   ob_enter:"Come in",
   ob_debt_name:"All my debts", ob_rest_name:"Still to write down", own_toast:"Done: “{name}” now counts as one of your debts.", onb_back_toast:"“Still to write down” is back: {amt}.",
-  eb_fund:"Emergency savings", eb_next:"Your next payment", stk_empty:"Your first sticker arrives with your first payment.",
+  eb_fund:"Emergency savings", eb_next:"Your next payment",
   remove_short:"Remove", erase:"Erase", undo:"Undo", undo_pay:"Undo the last payment", undo_confirm:"Undo the last payment of {amount}? The balance goes back to what it was.", undo_done:"Last payment undone.",
   set_currency:"Currency", currency_hint:"Only the symbol changes. Nothing is converted.", set_data:"Your data", data_hint:"Stored only on this phone. Download a backup from time to time.",
   backup:"Download backup", csv:"Export payments (CSV)", restore_btn:"Restore a backup", restore:"Restore", restore_confirm:"Restore this backup? It replaces the data you have now.", restore_done:"Backup restored.", restore_bad:"That file is not a Homecoming backup.", backup_done:"File ready. Keep it somewhere you can find it.", backup_fail:"The file could not be created.",
@@ -2409,12 +2409,12 @@ function achievementsHTML(){const list=achievements(),done=list.filter(a=>a.ok).
 /* v7.52 · Progreso B: el álbum completo en su hoja (spec 6l A, F4); tocar un sticker lo abre de cerca y al cerrarlo vuelve al álbum (6e8) */
 function shAlbum(){openSheet(achievementsHTML(),{k:'album',f:shAlbum});}
 /* v7.52 · la tarjeta de los tres stickers (stkPick). El sticker que cae (6h) cae aquí, a la vista; si cayeron varios a la vez, los otros caen al abrir el álbum.
-   Con 0 ganados: los dos que siguen y «Tu primer sticker llega con tu primer pago.» */
+   Con 0 ganados: los dos que siguen y «Tu álbum». Spec 6l S (4) · se quitó «Tu primer sticker llega con tu primer pago»: contradecía las dos cajitas que muestra, que se ganan sin pagar */
 function stkCardHTML(){const k=stkPick(),total=ACH.length;
   const fig=a=>{const no=String(a.i+1).padStart(2,'0');if(a.ok){const drop=achDrop.has(a.id);if(drop)achDrop.delete(a.id);const rot=((a.i*37)%13)-6;
       return `<figure><button class="ach-slot on" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria',{name:t('ach_'+a.id)})}"><span class="ach-stk ${drop?'drop':''}" style="--r:${rot}deg">${stickerFR(a,a.i,'t')}</span></button><figcaption>${t('ach_'+a.id)}<span>${t('stk_have')}</span></figcaption></figure>`;}
     const prt=achProgText(a);return `<figure><button class="ach-slot" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria_empty',{name:t('ach_'+a.id)})}"><span class="slot-wm">homecoming</span><span class="slot-no">${t('ach_no',{n:no})}</span></button><figcaption>${t('ach_'+a.id)}${prt?`<span>${prt}</span>`:''}</figcaption></figure>`;};
-  return `<section class="card" id="stkCard"><h2>${t('milestones')}</h2><div class="stk-tira">${[...k.last,...k.next].map(fig).join('')}</div>${k.got?'':`<p class="stk-empty">${t('stk_empty')}</p>`}${door('album',t('album_door'),'','',t('ach_count',{done:k.got,total}))}</section>`;}
+  return `<section class="card" id="stkCard"><h2>${t('milestones')}</h2><div class="stk-tira">${[...k.last,...k.next].map(fig).join('')}</div>${door('album',t('album_door'),'','',t('ach_count',{done:k.got,total}))}</section>`;}
 /* números que ruedan (v6): cada dígito es un carrete que da una vuelta y se detiene; el último tarda más */
 function slotRoll(el,target){if(!el)return;const s=typeof target==='string'?target:hrs(target); /* spec 6l G (E) · también un monto ya escrito */if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=s;return;}
   const chars=[...s];let di=0;el.innerHTML=`<span class="sr">${s}</span>`+chars.map(c=>/\d/.test(c)?`<span class="reel" aria-hidden="true"><span class="strip">${'01234567890123456789'.split('').map(d=>`<i>${d}</i>`).join('')}</span></span>`:`<span class="reel-sep" aria-hidden="true">${c}</span>`).join('');const rid=(el._rid||0)+1;el._rid=rid;setTimeout(()=>{if(el._rid===rid&&el.isConnected)el.textContent=s;},1900);

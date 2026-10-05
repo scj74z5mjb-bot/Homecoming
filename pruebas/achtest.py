@@ -83,12 +83,13 @@ async def main():
      'f_mas_chico':(UNA+"S.essentials=100000;S.fund={balance:0,monthly:0};S.payments=[{id:'q1',debt:'d1',date:'2026-06-10',total:400,interest:0,ins:0}];S.earned=['plan','ess','pay1'];",
                  {'got':3,'last':['pay1'],'next':['ontime1','ontime2']}),
     }
+    # spec 6l S (4, v7.56): con 0 ganados ya no sale «Tu primer sticker llega con tu primer pago» (contradecía las dos cajitas que se ganan sin pagar): la frase está vacía en todos los casos
     for k,(js,want) in CASOS.items():
       await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};"+js+"save();tab='progress';render()"); await pg.wait_for_timeout(200)
       got=await pg.evaluate(PICK); R['siguen_'+k]=got
       dom=await pg.evaluate("(()=>{const c=document.getElementById('stkCard');return {ids:[...c.querySelectorAll('.stk-tira [data-id]')].map(b=>b.dataset.id),on:[...c.querySelectorAll('.stk-tira .ach-slot.on')].map(b=>b.dataset.id),frase:(c.querySelector('.stk-empty')||{}).textContent||'',album:(c.querySelector('[data-action=album]')||{}).textContent||''}})()")
       R['siguen_'+k+'_pantalla']=dom
-      R['siguen_'+k+'_ok']=got==want and dom['ids']==want['last']+want['next'] and dom['on']==want['last'] and dom['frase']==('Tu primer sticker llega con tu primer pago.' if want['got']==0 else '') and dom['album'].replace('\u00a0',' ').startswith('Tu álbum') and f"{want['got']} de 26" in dom['album']
+      R['siguen_'+k+'_ok']=got==want and dom['ids']==want['last']+want['next'] and dom['on']==want['last'] and dom['frase']=='' and dom['album'].replace('\u00a0',' ').startswith('Tu álbum') and f"{want['got']} de 26" in dom['album']
     # v7.52 · las tres puertas de Progreso B abren su hoja; desde el álbum y desde la lista, lo que se abre vuelve a ella (6e8)
     await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
     await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(500)
