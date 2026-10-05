@@ -4,13 +4,15 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 
 ## Lo esencial (para leer en 1 minuto)
 
+*Corregido el 5 oct con el veredicto del escéptico (`escepticos/A1-finerd-hechos.md`): tamaño real en iPhone (Ucrania), fechas de Apple Pay por banco, el camino viejo no sirve para una PWA, y matices de [V] a [I].*
+
 - finerd es una app de finanzas para gente que ya sabe de finanzas y quiere control total. Es lo contrario del público de Homecoming. [V]
 - La hace Finerd Inc. (dirección en Florida, ley de Delaware), un equipo ucraniano que viene de la app **Saldo**. La web lo dice en ucraniano: «¿Por qué Saldo no se actualiza? Porque estábamos construyendo finerd». [V]
 - Cuesta **USD 14,99 al mes** en EE. UU. y en Costa Rica (34 días gratis). En Ucrania, USD 4,99. [V]
-- **Sí está en la App Store de Costa Rica** («finerd: Control de Gastos»), pero **no conecta ningún banco de Costa Rica**: solo EE. UU., Canadá, Reino Unido, Noruega, UE y Ucrania. [V]
+- **Sí está en la App Store de Costa Rica** («finerd: Control de Gastos»), pero **ningún banco de Costa Rica aparece entre los que conecta**: solo EE. UU., Canadá, Reino Unido, Noruega, UE y Ucrania. [V lista; I fuerte lo de CR] Una tarjeta tica en Apple Wallet sí entra por el atajo (1.22.0). [V]
 - Lo que le interesa a Wilmer (pagos de Apple Pay que se anotan solos) es **Pro** y funciona con un **atajo de iOS**. Hasta iOS 26 el atajo mandaba el pago **por correo**; desde iOS 27 lo manda **directo a la app**. [V del texto; el mecanismo exacto es I]
 - Ojo: **las versiones del encargo estaban corridas**. El atajo listo es de la **1.23.0** (17 set), no de la 1.23.1. Lo de «directo a finerd» es de la **1.24.0** (26 set), no de la 1.25.0. [V]
-- Es chica: 500+ descargas en Play, 43 reseñas (3,0), 1 calificación en la App Store de EE. UU., 0 en la de Costa Rica. [V]
+- Es chica: 500+ descargas en Play, 43 reseñas (3,0); en la App Store, 71 calificaciones (3,6) en Ucrania, 1 en EE. UU. y 0 en Costa Rica. [V]
 - Todo se procesa en sus servidores (Azure) y manda texto de transacciones a OpenAI. Sin cifrado de punta a punta, y lo dicen. [V]
 
 ## Ficha de finerd
@@ -22,15 +24,15 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 | Para quién | «financially-savvy individuals who want full control of their complex finances» | [V] términos |
 | Empresa | Finerd Inc., file number 10064820, 1111 Oakfield Dr, Brandon, FL 33511 | [V] términos, privacidad, Play |
 | Ley aplicable | Delaware | [V] términos |
-| Equipo | Ucraniano; viene de Saldo Apps; fundador Radomir Novkovich | [V] Saldo en web y Play; [R] fundador |
+| Equipo | Ucraniano; viene de Saldo Apps; fundador Radomir Novkovich | [V] Saldo en web y Play; que el equipo sea ucraniano, [I fuerte]; [R] fundador |
 | Inversión | USD 1 M de FRACTAL (octubre 2025) + ~1 M del fundador | [R] prensa |
 | Inicio del desarrollo | inicios de 2025 | [R] prensa |
-| Primera política de privacidad | 13 jul 2025 | [V] privacidad |
+| Política de privacidad vigente desde | 13 jul 2025 (que sea la primera, [I]) | [V] privacidad |
 | Versión iOS actual | 1.25.0 (3 oct 2026) | [V] App Store |
 | Plataformas | iPhone (iOS 26+), Mac M1 (macOS 26+), visionOS 26+, Android, web | [V] App Store, Play, saldo-migration |
 | Tamaño iOS | 1,2 GB | [V] App Store |
 | Bancos | Plaid (EE. UU.), Flinks (Canadá), Salt Edge (UE y RU), Vezgo (cripto), Monobank y PrivatBank (Ucrania) | [V] monarch-vs-finerd, pricing |
-| Costa Rica | Se descarga en la App Store de CR; ningún banco de CR | [V] |
+| Costa Rica | Se descarga en la App Store de CR; ningún banco de CR aparece en sus páginas [I fuerte]; las tarjetas en Apple Wallet sí entran por el atajo (1.22.0) | [V]/[I] |
 | Precio Pro | USD 14,99/mes (EE. UU. y CR), CAD 19,99 (Canadá), USD 4,99 (Ucrania) | [V] App Store us/cr/ca/ua |
 | Business | USD 29,99/mes + USD 9,99 por miembro | [V] código de la web; la página monarch dice también «$50/mo» (contradicción) |
 | Prueba | 34 días gratis en cada cuenta nueva; solo mensual, sin anual | [V] pricing |
@@ -74,8 +76,8 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 - **Fecha de lanzamiento: no exacta.**
   - La política de privacidad rige desde el 13 jul 2025. [V]
   - La historia visible en la App Store empieza en la 1.7.1 (8 jun 2026), pero la lista está cortada. [V]
-  - Hay reseñas de usuarios de Saldo que migraron desde el 30 jun 2026. [V]
-  - [I] Salida pública probable entre fines de 2025 y la primera mitad de 2026. [NV]
+  - Hay reseñas de usuarios de Saldo desde el 28 may 2026 (App Store de Ucrania) y el 15 jun 2026 (Play). [V]
+  - [I] Pública en iPhone a más tardar a fines de mayo de 2026; antes, no se sabe. [NV]
 - **Plataformas:** iPhone con iOS 26 o más; Mac con M1 y macOS 26; visionOS 26 [V App Store]; Android [V Play]; «Повноцінна веб-версія» (versión web completa) [V saldo-migration].
 - **Tamaño:** 1,2 GB en iPhone. [V] El tamaño del equipo no aparece. [NV]
   - En empleos hay una sola vacante, «Head of Organic Growth», «Fully remote», con esta frase: «Organic is the only marketing we plan to run». [V careers]
@@ -92,7 +94,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
   - **Ningún banco de Costa Rica** aparece en sus páginas. «Costa Rica» solo sale en una lista genérica de países dentro del código de la web. [V]
   - Salt Edge dice tener 5 países en América, con México entre ellos. [R] Que alguno sea Costa Rica: [NV]. Igual finerd no ofrece Salt Edge fuera de UE y RU. [V]
   - [I] Un tico podría usar finerd solo a mano, con estados de cuenta, o con el atajo de Apple Pay, que no depende del banco.
-  - Apple Pay funciona en Costa Rica desde nov 2021 con BAC, BCR, Popular, Promerica, Davivienda, Scotiabank y otros. [R, apple.com y support.apple.com bloqueados]
+  - Apple Pay en Costa Rica: BAC, BCR, Promerica y Scotiabank desde nov 2021; BN desde nov 2023; Davivienda antes de dic 2024; Popular desde jun 2025 (ver A4). [V A4]
   - Que el atajo de finerd lea bien las notificaciones de bancos ticos: no comprobado en iPhone. [NV]
 
 ## 4. Precio y qué va en cada plan
@@ -146,12 +148,12 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 - [V] finerd tiene una dirección de correo privada para reenviarle recibos («forward individual receipts to a private finerd email address»). [monarch-vs-finerd]
 - [V] La página data-and-ai lista «Raw bank email / SMS — the message, exactly as received — Message recognition — Whole message parsed». El texto crudo del aviso va al servidor y a OpenAI.
 - [I] Lo más probable:
-  - iOS 17–26: una automatización de Atajos con el disparador «Transacción» de Wallet arma un correo con comercio y monto, y lo manda a esa dirección privada.
+  - iOS 26 (finerd no corre en versiones anteriores): una automatización de Atajos con el disparador «Transacción» de Wallet (existe desde iOS 17 [R]) arma un correo con comercio y monto, y lo manda a esa dirección privada.
   - iOS 27: la app expone una acción propia para Atajos (App Intent) que recibe el dato sin correo. Por eso hay que reinstalar el atajo.
   - Siri, Spotlight, Visual Intelligence y los botones del Centro de control también apuntan a App Intents.
   - Que el disparador de notificaciones del banco sea algo nuevo de iOS 27: [NV]. Aquí no pude abrir la documentación de Atajos de Apple (support.apple.com bloqueado).
 - [I] En Android es más simple: leen la notificación de Google Wallet (permiso de acceso a notificaciones). [NV]
-- [I] Para una PWA como Homecoming: no puede ofrecer una acción de App Intents. Le quedaría solo algo parecido al camino viejo (atajo → correo o URL). Eso es tema de otra tarea (A2). No comprobado en iPhone.
+- [I] Para una PWA como Homecoming: no puede ofrecer una acción de App Intents. El camino viejo no le sirve tal cual: el atajo con URL abre Safari, que guarda los datos aparte de la app instalada (refutado el 28 set, `2026-09-28/verificacion/1-captura.md`); el correo exige un servidor que lea los montos, contra 6j. Lo que sí queda está en A2. No comprobado en iPhone.
 
 ## 6. Privacidad: qué sale del teléfono
 
@@ -160,7 +162,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
   - **Anonimización:** «We run no anonymization step, but we never send direct identifiers like your name or email».
   - **Entrenamiento:** «OpenAI doesn't train on API data». **Retención:** OpenAI hasta 30 días.
   - «One shared API for everyone… requests carry no user ID».
-- **Siempre**, en cada movimiento procesado: descripción (puede llevar nombres de personas o del patrono), nota privada, monto, fecha, etiquetas, MCC, moneda, algunos movimientos parecidos del historial, y la lista de categorías y cuentas (con nombres de personas que deben). [V]
+- **Siempre que un movimiento pasa por la IA** (no todos: los comercios conocidos usan tus categorías anteriores sin IA): descripción (puede llevar nombres de personas o del patrono), nota privada, monto, fecha, etiquetas, MCC, moneda, algunos movimientos parecidos del historial, y la lista de categorías y cuentas (con nombres de personas que deben). [V]
 - **Si se usa la función:** el correo entero con adjuntos («The ENTIRE message is handed to the AI… This is the widest data we send»), la foto o PDF del recibo, el texto crudo del correo o SMS del banco, el audio de voz en vivo, y las primeras 120 y últimas 20 filas de un CSV. [V]
 - **Security** [V]:
   - credenciales del banco solo en las pantallas de Plaid o Salt Edge; acceso de solo lectura;
@@ -216,7 +218,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 - **App Store** [V]: EE. UU. 1 calificación (5,0), sin reseñas escritas visibles; CR 0.
 - **Lo que critican:** precio y paywall, crear un movimiento a mano (muchas pantallas), «comercio desconocido» en vez de categoría, pérdida de la simpleza de Saldo.
 - **Lo que elogian:** categorías automáticas, integraciones, escaneo de recibos.
-- [I] El producto real es chico: menos de mil instalaciones en Android y casi nada en iPhone. Su base parece ser usuarios de Saldo en Ucrania. Saldo tuvo 75k+ descargas en Play. [R] La web, en cambio, apunta al mercado de EE. UU. (se compara con Monarch).
+- [I] El producto real es chico: menos de mil instalaciones en Android; en iPhone, casi todo en Ucrania (71 calificaciones, puesto 174 en Finanzas). Su base son usuarios de Saldo en Ucrania. Saldo tuvo 75k+ descargas en Play. [R] La web, en cambio, apunta al mercado de EE. UU. (se compara con Monarch).
 - [I] Lección para Homecoming: los usuarios castigaron que crear un movimiento tome muchas pantallas y que la app se haya vuelto más compleja. Eso confirma la regla de la simpleza.
 
 ## 10. MCP e IA: «finerd in Claude/ChatGPT»
@@ -232,7 +234,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 
 ## Imágenes
 
-No guardé capturas. Para estos hechos bastaban el texto y las fuentes; así no se arriesga copiar el material de finerd. La carpeta `imagenes/` quedó vacía.
+No guardé imágenes para este informe. Para estos hechos bastaban el texto y las fuentes; así no se arriesga copiar el material de finerd.
 
 ## Fuentes evaluadas
 
@@ -245,7 +247,7 @@ No guardé capturas. Para estos hechos bastaban el texto y las fuentes; así no 
 7. **finerd.ai/privacy-policy** y **/terms-of-use**. Documentos legales del fabricante (13 jul 2025). Primarias. Abiertas.
 8. **finerd.ai/saldo-migration** y **/careers**. Fabricante. Primarias. Las bajé hoy con curl.
 9. **App Store EE. UU.** (id6743011710). Apple, con textos del desarrollador. Primaria para precio, versiones, tamaño, idiomas y calificaciones. Abierta (copia local).
-10. **App Store CR, Canadá y Ucrania**. Misma fuente, otras tiendas. Primarias. Bajadas hoy con curl.
+10. **App Store CR, Canadá y Ucrania**. Misma fuente, otras tiendas. Primarias. Bajadas hoy con curl. Ucrania: 71 calificaciones, 3,6, puesto 174 en Finanzas, reseñas desde el 28 may 2026.
 11. **Google Play** (com.finerd.app). Google, con textos del desarrollador y reseñas de usuarios. Primaria. Abierta (copia local). Las reseñas son pocas y de usuarios de Saldo enojados por la migración (sesgo de selección).
 12. **Prensa: vestbee, scroll.media, inventure, mezha.ua.** Medios de startups ucranianos y europeos, en general notas de prensa de FRACTAL (sesgo promocional). No primarias para mí. Solo leí el resumen del buscador (los hosts dieron 403).
 13. **LinkedIn y Crunchbase** (Novkovich). Perfiles que llena el interesado. Solo vi el título en el buscador.
