@@ -32,16 +32,16 @@ async def main():
     R['sep']=await hoy(pg)
     assert R['sep']['filas']==['toca pagar el 29','toca pagar el 30','toca pagar el 30'],R['sep']
     assert R['sep']['dues']==[31,30,29] and R['sep']['ancho'],R['sep']
-    # el dato guardado no cambia: Deudas y la hoja de la deuda siguen diciendo 31; recargar tampoco lo toca
+    # el dato guardado no cambia (dues, y recargar tampoco lo toca). Spec 6l S (2, v7.56): Deudas y la hoja de la deuda también dicen el día del mes, 30 (antes decían el dato, 31)
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
     R['sep_deudas']=await pg.evaluate("[...document.querySelectorAll('#view .row-btn .name small')].map(e=>e.textContent)")
-    assert any(s.endswith('toca pagar el 31') for s in R['sep_deudas']) and any(s.endswith('toca pagar el 30') for s in R['sep_deudas']) and any(s.endswith('toca pagar el 29') for s in R['sep_deudas']),R['sep_deudas']
+    assert not any(s.endswith('toca pagar el 31') for s in R['sep_deudas']) and sum(s.endswith('toca pagar el 30') for s in R['sep_deudas'])==2 and any(s.endswith('toca pagar el 29') for s in R['sep_deudas']),R['sep_deudas']
     # «Cuánto va a cada deuda» (Tu plan) es la tercera pantalla que dice «vence el»: también acotado
     R['sep_reparto']=await pg.evaluate("[...document.querySelectorAll('#view .wz-row small')].map(e=>e.textContent.split(' · ').pop())")
     assert R['sep_reparto']==['toca pagar el 29','toca pagar el 30','toca pagar el 30'],R['sep_reparto']
     await pg.evaluate("shHist('d1')"); await pg.wait_for_timeout(300)
     R['sep_hoja']=await pg.evaluate("[...document.querySelectorAll('.sheet .dv *')].map(e=>e.textContent).filter(s=>/^\\d+$/.test(s.trim()))")
-    assert '31' in R['sep_hoja'],R['sep_hoja']
+    assert '30' in R['sep_hoja'] and '31' not in R['sep_hoja'],R['sep_hoja']
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
     # el calendario ya ponía el recordatorio el 30 (control): sigue igual; el cuarto es el día de pago del ejemplo (24)
     R['sep_ics']=await pg.evaluate("(remindersICS()||'').match(/DTSTART:\\d{8}/g)")
