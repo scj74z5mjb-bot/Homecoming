@@ -30,7 +30,7 @@ async def main():
       esp=await pg.evaluate("""()=>{const d=today();const days=t('days').split(',');const w=days[(d.getDay()+6)%7],m=monthName(d.getMonth());
         const f=S.fund.balance,e=S.essentials;const miss=Math.ceil(e-f<=0?e*2-f<=0?e*3-f:e*2-f:e-f);const n=Math.ceil(miss/S.fund.monthly);const g=today();g.setDate(1);g.setMonth(g.getMonth()+n);
         return {date:S.lang==='es'?w+' '+d.getDate()+' de '+m:w+', '+m+' '+d.getDate(), when:monthName(g.getMonth())+' '+g.getFullYear(),
-          permo:S.yearly.map(y=>money(y.amount/12)+' '+(S.lang==='es'?'al mes':'a month'))};}""")
+          permo:S.yearly.map(y=>money(y.amount/12)+' '+(S.lang==='es'?'al\u00a0mes':'a\u00a0month'))};}  /* spec 6l R: per_mo_amt lleva espacio duro en «al mes» / «a month» (no se ve) */""")
       R[lang]={'lead':lead,'goal':goal,'rows':rows,'esperado':esp,'frases_t':len(T)}
       assert esp['date'] in lead,(lang,lead,esp)
       assert esp['when'] in goal,(lang,goal,esp)

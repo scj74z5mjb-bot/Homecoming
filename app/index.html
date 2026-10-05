@@ -98,6 +98,7 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .row-btn.done{color:var(--muted)}.row-btn.done .amt{text-decoration:line-through;font-weight:500}
 /* spec 6l R · el total de «Tu mes»: texto plano (no es fila ni se toca), raya de 2 px arriba (las filas se separan con 1 px) y el monto en la columna de las filas: la flecha guarda su lugar sin verse */
 #payOrder .mn-tot{display:flex;align-items:center;gap:12px;padding:12px 0 2px;border-top:2px solid var(--line);font-weight:700;font-size:var(--t-lectura)}
+#payOrder .amt.mo{width:min-content}#payOrder .amt.mo.any{min-width:5em} /* spec 6l R (R4 a) · la fila del ahorro: el monto arriba y «al mes» abajo (el espacio duro los junta); «lo que puedas» no sale una palabra por renglón */
 #payOrder .mn-tot .name{flex:1;min-width:0}#payOrder .mn-tot .amt{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}#payOrder .mn-tot .chev{visibility:hidden;font-weight:400}
 .ok{color:var(--green);font-weight:700}
 .add{width:100%;border:1px solid var(--line);border-radius:13px;min-height:46px;font-size:.875rem;color:var(--cta);margin-top:12px;display:flex;align-items:center;justify-content:center;font-weight:600}
@@ -708,7 +709,7 @@ es:{
   wz_in:"{n} meses ({date})",
   date_my:"{month} de {year}",
   /* v7.51 · R2-10 · las tres frases que el código armaba por pedazos (regla 7); mismo texto que se veía */
-  date_my_plain:"{month} {year}", date_wdm:"{wd} {day} de {month}", per_mo_amt:"{amount} al mes",
+  date_my_plain:"{month} {year}", date_wdm:"{wd} {day} de {month}", per_mo_amt:"{amount} al\u00a0mes",
   f_type:"Tipo",
   type_card:"Tarjeta",
   type_loan:"Préstamo",
@@ -1107,7 +1108,7 @@ en:{
   wz_in:"{n} months ({date})",
   date_my:"{month} {year}",
   /* v7.51 · R2-10 */
-  date_my_plain:"{month} {year}", date_wdm:"{wd}, {month} {day}", per_mo_amt:"{amount} a month",
+  date_my_plain:"{month} {year}", date_wdm:"{wd}, {month} {day}", per_mo_amt:"{amount} a\u00a0month",
   f_type:"Type",
   type_card:"Card",
   type_loan:"Loan",
@@ -1684,12 +1685,12 @@ function moneyTop(){const e=S.essentials,free=freeCash(),pd=paydays(),wk=weekAmo
      «Tus deudas» sale solo si la parte de deudas es mayor que 0 (R6 a): sin deudas con saldo dice lo que pagaste desde el último día de pago, con ✓ solo si llega al pago al mes */
   const p=monthParts(),live=p.live,mp=live?monthPayments():[],debtsDone=live?mp.length>0&&mp.every(x=>x.paid)&&mp.reduce((a,x)=>a+(x.paidTotal||0),0)>=Math.round(S.budget)-.5:p.paid>=p.plan-.5;
   const fm0=p.fund,since=localISO(pd.last),fundDone=(ap=>fm0>0?ap>=fm0-.5:ap>0)(fundLog().filter(x=>x.amount>0&&x.date>=since).reduce((a,x)=>a+x.amount,0)),ym=p.yr,fm=p.fund;
-  const row=(act,lab,sub,amt,done)=>`<button class="row-btn${done?' ok':''}" ${act}><div class="name">${lab}${sub?`<small>${sub}</small>`:''}</div><div class="amt">${amt}</div><span class="chev">›</span></button>`;
+  const row=(act,lab,sub,amt,done,cls)=>`<button class="row-btn${done?' ok':''}" ${act}><div class="name">${lab}${sub?`<small>${sub}</small>`:''}</div><div class="amt${cls?' '+cls:''}">${amt}</div><span class="chev">›</span></button>`;
   const order=`<section class="card" id="payOrder"><div class="eyebrow">${t('mn_month')}</div>
     ${row('data-action="settings" data-f="sSal"',t('brk_income'),'',money(p.inc),false)}
     ${row('data-action="ess"',t('mn_o_ess'),e>0?t('mn_o_ess_s'):t('until_add_ess'),e>0?money(p.ess):'—',false)}
     ${p.debt>0?row(live?'data-action="tab" data-tab="today" data-sheet="month"':'data-action="pays"',t('mn_o_debts'),debtsDone?t('mn_o_debts_done'):t('mn_o_debts_s'),money(p.debt),debtsDone):''}
-    ${row('data-action="fund" data-k="add"',t('mn_o_fund'),fundDone?t('mn_o_fund_done'):t('mn_o_fund_s'),fm>0?money(fm):t('mn_o_fund_any'),fundDone)}
+    ${row('data-action="tab" data-tab="savings" data-scroll="fundCard"',t('mn_o_fund'),fundDone?t('mn_o_fund_done'):t('mn_o_fund_s'),fm>0?t('per_mo_amt',{amount:money(fm)}):t('mn_o_fund_any'),fundDone,fm>0?'mo':'mo any') /* spec 6l R (R4 a) · «₡60,000 / al mes» en dos renglones (columna angosta y espacio duro en per_mo_amt) y baja a la tarjeta del ahorro, como «Gastos del año» */}
     ${ym>0?row('data-action="tab" data-tab="savings" data-scroll="yearlyCard"',t('mn_o_year'),t('mn_o_year_s'),money(ym),false):''}
     ${e>0?`<div class="mn-tot" id="mnTot"><span class="name">${t(free>=0?'mn_left_eb':'mn_short')}</span><span class="amt">${money(Math.abs(free))}</span><span class="chev" aria-hidden="true">›</span></div>`:''}<p class="hint" style="margin-top:8px">${t('mn_o_hint')}</p></section>`;
   const tp=tipOfDay(),tip=`<section class="card" id="moneyTip"><div class="eyebrow">${t(tp.k==='s'?'tip_eb_s':tp.k==='v'?'tip_eb_v':'mn_tip_eb')}</div><p class="body">${tp.txt}</p></section>`; /* v7.35 · la frase del día (6e9 E) */

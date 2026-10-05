@@ -51,10 +51,10 @@ async def main():
     before=await pg.evaluate("JSON.stringify([S.budget,S.fund,S.essentials,S.payments.length,freeCash()])")
     R['fund_not_done_without_log']='Apartado ✓' not in await pg.inner_text('#payOrder')
     R['debts_not_done_while_pending']='Pagadas este mes ✓' not in await pg.inner_text('#payOrder')
-    await pg.click('#payOrder [data-action=fund]'); await w(pg); R['fund_row_opens_add']=await pg.evaluate("!!document.getElementById('fAmt')")
+    await pg.click('#fundBtns [data-action=fund][data-k=add]'); await w(pg); R['fund_row_opens_add']=await pg.evaluate("!!document.getElementById('fAmt')")  # spec 6l R (R4 a): la fila del ahorro baja a la tarjeta; «Agregué» de la tarjeta abre la hoja
     await pg.evaluate("closeSheet(true)"); await w(pg)
     R['tap_changes_nothing']=await pg.evaluate(f"JSON.stringify([S.budget,S.fund,S.essentials,S.payments.length,freeCash()])==={json.dumps(before)}")
-    await pg.click('#payOrder [data-action=fund]'); await w(pg); await pg.fill('#fAmt','60000'); await pg.click('[data-action=fund-save]'); await w(pg,500)
+    await pg.click('#fundBtns [data-action=fund][data-k=add]'); await w(pg); await pg.fill('#fAmt','60000'); await pg.click('[data-action=fund-save]'); await w(pg,500)  # 6l R (R4 a)
     await pg.evaluate("tab='savings';render()"); await w(pg)
     R['fund_done_after_add']='Apartado ✓' in await pg.inner_text('#payOrder')
     await pg.evaluate("monthPayments().filter(x=>!x.paid).forEach((x,i)=>S.payments.push({id:'t'+i,debt:x.d.id,date:localISO(),total:x.amount,interest:0,ins:0}));save();render()"); await w(pg)
