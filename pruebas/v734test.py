@@ -60,7 +60,7 @@ async def main():
     await pg.evaluate("monthPayments().filter(x=>!x.paid).forEach((x,i)=>S.payments.push({id:'t'+i,debt:x.d.id,date:localISO(),total:x.amount,interest:0,ins:0}));save();render()"); await w(pg)
     R['debts_done_after_paying']='Pagadas este mes ✓' in await pg.inner_text('#payOrder')
     R['ok_rows_not_struck']=await pg.evaluate("[...document.querySelectorAll('#payOrder .row-btn.ok .amt')].every(x=>getComputedStyle(x).textDecorationLine!=='line-through')")
-    await pg.click('#payOrder [data-tab=today]'); await w(pg,500); R['debts_row_goes_to_today']=await pg.evaluate("tab==='today'")
+    await pg.click('#payOrder [data-action=month]'); await w(pg,500); R['debts_row_opens_month_here']=await pg.evaluate("tab==='savings'&&sheetOpen()&&document.querySelector('#sheetBody h3').textContent===t('this_month')")  # spec 6l R (R5): antes saltaba a Hoy (debts_row_goes_to_today); ahora abre «Pagos de este mes» encima de Tu plata
     R['errors_order']=errs; await ctx.close()
 
     # 4) consejo, lo básico, salario, calendario, recorrido
