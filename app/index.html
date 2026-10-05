@@ -1313,7 +1313,7 @@ function sample(){return{
   ],
   fund:{balance:1800000,monthly:60000,log:[{id:'f1',date:'2026-07-24',amount:60000},{id:'f2',date:'2026-08-24',amount:60000},{id:'f3',date:'2026-09-02',amount:-35000},{id:'f4',date:'2026-09-24',amount:60000}]},
   yearly:[{id:'y1',name:'Marchamo',amount:210000,month:12},{id:'y2',name:'Riteve',amount:14500,month:3},{id:'y3',name:'Regalos de diciembre',amount:120000,month:12}],
-  aguinaldo:1450000,
+  aguinaldo:0, /* spec 6l R (R7) · los ejemplos traen el aguinaldo en blanco: del 1 de noviembre al 20 de diciembre, Hoy lo pide como a una persona nueva */
   payments:[
     {id:'p1',debt:'d2',date:'2026-08-15',total:165000,interest:96000,ins:0},
     {id:'p2',debt:'d3',date:'2026-08-20',total:215000,interest:88000,ins:18000},
@@ -1327,28 +1327,28 @@ function sample(){return{
 const DEMOS=['base','cards','small','house','tight','split','cuotas'];
 function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now=today(),y=now.getFullYear(),mo=now.getMonth(),dd=now.getDate(),iso=(m,d)=>localISO(new Date(y,mo-m,Math.min(d,28)));
   const C={
-    cards:{salary:1200000,essentials:650000,payday:15,budget:420000,fund:{balance:150000,monthly:20000},aguinaldo:1200000,
+    cards:{salary:1200000,essentials:650000,payday:15,budget:420000,fund:{balance:150000,monthly:20000},aguinaldo:0,
       yearly:[{id:'y1',name:'Marchamo',amount:180000,month:12},{id:'y2',name:'Riteve',amount:15000,month:5}],
       debts:[{id:'c1',name:'Préstamo de la cooperativa',type:'loan',balance:450000,apr:12,min:25000,due:8,ins:0},{id:'c2',name:'Tarjeta principal',type:'card',balance:5200000,apr:36,min:230000,due:12,ins:0},
         {id:'c3',name:'Préstamo familiar',type:'loan',balance:900000,apr:0,min:40000,due:22,ins:0},{id:'c4',name:'Préstamo personal',type:'loan',balance:3200000,apr:20,min:95000,due:27,ins:6500}]},
-    small:{salary:780000,essentials:480000,payday:30,budget:185000,fund:{balance:40000,monthly:10000},aguinaldo:780000,
+    small:{salary:780000,essentials:480000,payday:30,budget:185000,fund:{balance:40000,monthly:10000},aguinaldo:0,
       yearly:[{id:'y1',name:'Regalos de diciembre',amount:80000,month:12},{id:'y2',name:'Útiles escolares',amount:60000,month:2}],
       debts:[{id:'s1',name:'Crédito en la tienda',type:'card',balance:160000,apr:30,min:15000,due:2,ins:0},{id:'s2',name:'Mueblería',type:'loan',balance:380000,apr:34,min:32000,due:5,ins:0},
         {id:'s3',name:'Préstamo del celular',type:'loan',balance:340000,apr:24,min:18000,due:10,ins:0},{id:'s4',name:'Tarjeta',type:'card',balance:620000,apr:36,min:26000,due:18,ins:0},
         {id:'s5',name:'Préstamo de mi hermana',type:'loan',balance:450000,apr:0,min:25000,due:25,ins:0}]},
-    house:{salary:2400000,essentials:1100000,payday:25,budget:1020000,fund:{balance:600000,monthly:50000},aguinaldo:2400000,
+    house:{salary:2400000,essentials:1100000,payday:25,budget:1020000,fund:{balance:600000,monthly:50000},aguinaldo:0,
       yearly:[{id:'y1',name:'Marchamo',amount:320000,month:12},{id:'y2',name:'Seguro de la casa',amount:180000,month:6},{id:'y3',name:'Riteve',amount:15000,month:4}],
       debts:[{id:'h1',name:'Hipoteca',type:'loan',balance:38500000,apr:8.5,min:385000,due:1,ins:42000},{id:'h2',name:'Carro',type:'loan',balance:7200000,apr:12,min:185000,due:15,ins:15000},
         {id:'h3',name:'Asociación solidarista',type:'loan',balance:4500000,apr:9,min:95000,due:28,ins:0},{id:'h4',name:'Tarjeta',type:'card',balance:1650000,apr:36,min:82000,due:20,ins:0},
         {id:'h5',name:'Microcrédito',type:'loan',balance:350000,apr:51.5,min:45000,due:10,ins:0}]},
     /* v7.29 · la primera en caer cambia según el camino (6e8 B): con la más pequeña, el celular; con la más cara, la tarjeta */
-    split:{salary:900000,essentials:480000,payday:30,budget:260000,fund:{balance:30000,monthly:10000},aguinaldo:900000,yearly:[{id:'y1',name:'Marchamo',amount:120000,month:12}],
+    split:{salary:900000,essentials:480000,payday:30,budget:260000,fund:{balance:30000,monthly:10000},aguinaldo:0,yearly:[{id:'y1',name:'Marchamo',amount:120000,month:12}],
       debts:[{id:'p1',name:'Préstamo del celular',type:'loan',balance:900000,apr:14,min:18000,due:6,ins:0},{id:'p2',name:'Tarjeta',type:'card',balance:1500000,apr:36,min:65000,due:14,ins:0},{id:'p3',name:'Préstamo personal',type:'loan',balance:2600000,apr:19,min:80000,due:22,ins:0}]},
-    tight:{salary:650000,essentials:450000,payday:15,budget:243000,fund:{balance:0,monthly:0},aguinaldo:650000,yearly:[],
+    tight:{salary:650000,essentials:450000,payday:15,budget:243000,fund:{balance:0,monthly:0},aguinaldo:0,yearly:[],
       debts:[{id:'t1',name:'Tarjeta 1',type:'card',balance:1900000,apr:36,min:95000,due:3,ins:0},{id:'t2',name:'Tarjeta 2',type:'card',balance:1100000,apr:32,min:55000,due:17,ins:0},
         {id:'t3',name:'Préstamo con póliza',type:'loan',balance:2600000,apr:26,min:88000,due:24,ins:9500}]},
     /* spec 6l · compras a cuotas: una tarjeta al 36 % y cuatro compras sin intereses; lo de más va a la tarjeta y una compra (Zapatos) hace su última cuota este mes */
-    cuotas:{salary:750000,essentials:430000,payday:30,budget:195000,fund:{balance:20000,monthly:10000},aguinaldo:750000,yearly:[{id:'y1',name:'Útiles escolares',amount:60000,month:2}],
+    cuotas:{salary:750000,essentials:430000,payday:30,budget:195000,fund:{balance:20000,monthly:10000},aguinaldo:0,yearly:[{id:'y1',name:'Útiles escolares',amount:60000,month:2}],
       debts:[{id:'k1',name:'Tarjeta Credix',type:'card',balance:1200000,apr:36,min:60000,due:15,ins:0},{id:'k2',name:'Celular en Gollo',type:'cuotas',balance:560000,apr:0,min:40000,due:5,ins:0},
         {id:'k3',name:'Refri',type:'cuotas',balance:420000,apr:0,min:35000,due:5,ins:0},{id:'k4',name:'Zapatos',type:'cuotas',balance:75000,apr:0,min:15000,due:28,ins:0},{id:'k5',name:'Lentes',type:'cuotas',balance:200000,apr:0,min:25000,due:20,ins:0}]}}[k];
   const D=Object.assign(sample(),C,{payments:[],method:'snowball',planDone:true});let n=0;D.fund.log=[];

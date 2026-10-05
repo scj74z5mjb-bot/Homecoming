@@ -30,7 +30,7 @@ async def main():
 
     # 1 · ejemplo (aguinaldo ya anotado) el 15 de noviembre de 2026: el paso no sale; con 0 sí; al anotarlo se va y queda con el año
     ctx,pg,errs=await nueva('2026-11-15T10:00:00-06:00')
-    await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("loadDemo('base');S.aguinaldo=1450000;S.toured=true;save();render()"); await pg.wait_for_timeout(300)   # spec 6l R (R7): los ejemplos traen el aguinaldo en 0; aquí se anota para probar lo mismo que antes
     R['1_ejemplo_2026']=await pg.evaluate(pasos)
     assert 'agui' not in R['1_ejemplo_2026'],R
     await pg.evaluate("S.aguinaldo=0;save();render()"); await pg.wait_for_timeout(300)
