@@ -948,6 +948,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - Una deuda guardada sin lo anotado por una versión anterior cuenta con su saldo más lo que ya le pagaste. Una deuda en 0 sigue sin contar (K1, K4).
   - En dólares, lo de más guarda sus céntimos: «Revisar mi plan» y «Cambiar mi pago» sin tocar nada no cambian el plan.
   - Ajustes: sin día de pago dice el que usa la app (1); sin horas, «—»; el valor de cualquier fila baja de renglón si no cabe.
+- **Decidido (Wilmer, 5 oct, «dale a todo»):** (1) lo de más **nunca** va a «Faltan de anotar»: va a tus deudas, y «Faltan de anotar» solo recibe su pago proporcional (cambia `rank`/`simulate` y `mathcheck.py` en el mismo commit; va con la tanda de matemática). El paso 4 no la ofrece ni la sugiere como primera. (2) El error de dedo (23) trae de vuelta «Faltan de anotar» solo si falta **₡5,000 o más** (en dólares, el equivalente que se fije al construir y se anote aquí); con menos, no vuelve y no sale aviso.
 
 ### R. Presupuesto en la app: A con tres cosas de D (Wilmer, 3 oct: «la a entonces, a ver qué tal nos va»)
 - Base: la recomendación 3 de `docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`. Tu plata sigue siendo la pestaña (A), con estas tres cosas de D: la lista empieza con «Te llega al mes»; una sola pantalla se llama «Tu mes» (el recibo de Hoy conserva «Te quedan…»); la fila «Lo que te queda» deja de tener cuadrito (texto plano). El ahorro se queda a la vista, como tarjeta.
@@ -984,6 +985,15 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **Va en otra tanda:** «Toca pagar el 20» sin mes, con el total en «Pagos de este mes». Adónde va la plata al terminar las deudas (R6 b).
 - **Pruebas:** `pruebas/rtest.py`, r01–r21 y controles rc1–rc9. La escribe un agente que no construye, y cada caso falla contra la punta. Antes de construir, la suite tiene que pasar en la punta. En `475c08b`: `primerusotest` se cae (espera la primera pregunta y sale la pantalla del nombre, 6l N); `v729test` y `v734test` pasan. El resto de la suite, sin correr. `v734test` cambia a propósito cuatro clics (líneas 29, 53, 56 y 62).
 - **Respuestas de Wilmer (3 oct):** «Vi todas las fotos y estoy de acuerdo con todas las recomendaciones»: R1 a, R2 sí, R3 sí, R4 a, R5 sí, R6 a, R7 sí, R8 sí, R9 sí, los textos y los céntimos. Se construye en `proto/l-cambiar` después de los arreglos de v7.55.
+- **Detalles fijados al construir (5 oct, `proto/l-cambiar` @ 4a6c47c; esperan el visto bueno de Wilmer):**
+  - **El recibo sin pago a deudas.** Cuando la parte de deudas es 0 (sin deudas con saldo y sin pagos en el período, o sin deudas nunca), el recibo de Hoy no muestra «Pago a deudas», como ya pasaba con «Ahorro» en 0. Antes decía «−₡0».
+  - **Corte del período.** Sin deudas con saldo, lo pagado cuenta los pagos que no son «extra» con fecha desde el último día de pago (incluido) hasta hoy (incluido). Un pago con fecha futura cuenta desde su día. Un pago hecho el mismo día de pago entra en el período nuevo.
+  - **Paso 3 de Armá tu plan.** Resta el ahorro escrito, redondeado como lo va a restar Tu plata. Se guarda lo escrito.
+  - **El ✓ de «Tus deudas» sin deudas con saldo.** Sale si lo pagado llega al pago al mes menos ₡0.5 (la tolerancia del ✓ de Hoy). Con pago al mes 0 y algo pagado, sale ✓.
+  - **El total de «Tu mes».** Negrita 700 y 17 px; las filas, 650. El monto del total va en la misma columna que los de las filas.
+  - **Pagar desde «Pagos de este mes» abierta en Tu plata** vuelve a esa hoja, encima de Tu plata.
+  - **Gastos del año.** Cada uno se redondea como su tarjeta (monto ÷ 12) y después se suman. Uno de una sola vez ya pagado no suma.
+  - **«Apartado ✓» con el ahorro al mes en 0.** Sale solo si apartaste algo en el período.
 
 ### S. Cómo se construye la lista aprobada (O, P y Q; plan del 3 oct)
 
@@ -1083,6 +1093,20 @@ Base: las respuestas de Wilmer del 3 oct (O, P, Q) a los 11 arreglos y a D1–D1
   - `revisor-entrega`.
 - **No comprobado en iPhone:** 6, 7, 10, 4 (la tira) y M.
 - **Detalles fijados al escribir las pruebas de v7.56 (3 oct; esperan el visto bueno de Wilmer):** en 11, con dos deudas, órdenes distintos y la tasa de arriba supuesta, Tu plan queda como hoy hasta que haya texto (v7.58); «Más abajo», al salir de una pantalla y volver, cuenta de nuevo como pantalla nueva; en D9, un préstamo al 0 % cuenta como hoy. Pruebas: `pruebas/lista6l/` (l01–l29) con `listatest.py`, escritas desde este spec por agentes que no construyen.
+- **Detalles fijados al construir v7.56 (5 oct, `proto/l-cambiar` @ 4a6c47c; esperan el visto bueno de Wilmer):**
+  - **D9 · el préstamo al 0 %.** Reemplazar «un préstamo al 0 % cuenta como hoy» por la frase que Wilmer elija (W7). Lo construido: un préstamo al 0 % es deuda sin intereses; si las demás son compras a cuotas, las horas de Hoy cuentan todo (l16 c: 189 h y ₡820,000).
+  - **11 · «esa tasa».** Es la tasa más alta entre las deudas con saldo que no son compras a cuotas (empate con ±0,005). Una tasa supuesta que no es la más alta no cambia nada.
+  - **11 · paso 4.** «Da casi igual…» sale solo cuando los dos órdenes empiezan igual y la deuda es la más pequeña y la más cara a la vista. Si queda de primera solo por los pagos de este mes, dice lo de antes («Con los pagos de este mes, queda de primera…»). Las frases que siguen con «Con los meses otra queda más pequeña…» o «Después de…» esperan T7. **Ojo:** esas frases también salen con 2 deudas, no solo con 3 o más (W4).
+  - **11 · con compras a cuotas.** Dos deudas con intereses y una compra a cuotas que empiezan igual: el paso 4 dice «Da casi igual… sin contar las compras a cuotas». «Con 3 o más deudas» (T7) se leyó como las ramas que siguen con «Después de…» o «Con los meses…», no como un conteo que incluye las compras a cuotas.
+  - **11 · Tu plan con órdenes distintos.** Con la tasa de arriba supuesta, queda como antes hasta que haya texto (v7.58). Con empate en la tasa de arriba, también (W5).
+  - **1 · sin texto nuevo.** La fila de la deuda de la bienvenida junta claves que ya existen con « · » (`per_mo_amt` · `dv_apr_v` · `due_day`). «₡20,000 + ₡5,000» sale de `pay_more_all: "{min} + {more}"`, sin palabras, en ES y EN.
+  - **1 · paso 5.** La fila de «Faltan de anotar» sin lo de más no lleva línea chica; con lo de más, «₡15,000 + ₡30,000». Con la de la bienvenida como única deuda viva, los pasos 2 y 5 usan el plural.
+  - **1 · su hoja y su formulario** siguen con «Cuota del mes» / «Cuota al mes», el tipo «Préstamo» y la póliza hasta T1. En v7.56 la fila no dice «cuota» y su hoja sí.
+  - **5 · «vence».** Es una deuda con saldo cuyo día del mes que viene (acotado al largo de ese mes) cae antes del próximo día de pago. Si cae el mismo día de pago, no quita la frase.
+  - **D7 · Armá tu plan.** La memoria vive en el borrador (`wiz.nextType`) y la pone solo «Guardar y agregar otra» con una compra a cuotas nueva. «Ya anoté todas» no la pone.
+  - **D7 · Deudas.** La memoria es de esta sesión y de estos datos: no se guarda ni viaja en el respaldo; recargar, «Borrar todo», «Datos de ejemplo», restaurar un archivo y conectarse al plan de otro teléfono la apagan. Lo que llega del otro teléfono al juntarse no la apaga.
+  - **D2 · el reloj.** Cuenta desde la primera vez que «Más abajo» sale en esa pantalla; bajar y subir no lo reinicia. Si se cumple con una hoja abierta, al cerrarla ya no sale. Si un render deja la misma pestaña (tema, idioma, otro teléfono), sigue el mismo reloj.
+  - **Recibo a menos de 360 px (v7.47).** El «Cambiar» del recibo «Hasta que te paguen» lleva 2 px de aire a la izquierda y 4 a la derecha (antes 8 y 10), para que siga en columna en inglés. El del paso 5 no cambia. Con montos de ocho cifras en una fila, a 320 la columna no alcanza (W9).
 
 ## 7. Proceso
 
