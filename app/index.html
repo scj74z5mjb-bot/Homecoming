@@ -1677,7 +1677,7 @@ function moneyTop(){const e=S.essentials,free=freeCash(),pd=paydays(),wk=weekAmo
   let top;
   if(!(e>0))top=`<section class="card" id="moneyCard"><span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('mn_left_eb')}</div><p class="body">${t('until_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button></section>`;
   else top=`<section class="card" id="moneyCard"><span class="card-art">${art('wallet')}</span><div class="eyebrow">${free>=0?t('mn_left_eb'):t('mn_short')}</div><div class="big">${money(Math.abs(free))}</div>
-    ${wk>0?`<p class="body" id="mnWeek">${t('mn_week',{week:money(wk)})}</p>`:''}${door('until',t('mn_see'))}</section>`; /* v7.34 · simple (pedido de Wilmer): número, una línea y el enlace; lo demás está en el recibo */
+    ${wk>0?`<p class="body" id="mnWeek">${t('mn_week',{week:money(wk)})}</p>`:''}</section>`; /* v7.34 · simple (pedido de Wilmer): número y una línea. spec 6l R (R2) · sin «Ver de dónde sale ›»: la lista «Tu mes» ya es la cuenta; la pestaña Hoy lo conserva */
   /* spec 6l R · la lista se llama «Tu mes» (R1 a), sin bajada, y es la cuenta del mes: empieza con «Te llega al mes» (R3: abre la hoja del ingreso) y termina con el total
      «Lo que te queda» / «No alcanza por» en texto plano, con una raya más gruesa arriba, que no se toca (R8: reemplaza «Lo que te queda: unos {week} por semana.»).
      Cada monto sale de monthParts(): «Te llega al mes» menos las filas es el total, el número de arriba, Hoy y el recibo. Sin lo básico no hay total (no hay cuenta).
