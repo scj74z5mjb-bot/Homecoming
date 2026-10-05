@@ -1500,8 +1500,12 @@ function monthPayments(debts=S.debts,budget=S.budget,method=S.method){ /* this m
 /* spec 6l R («La cuenta cuadra siempre», regla 10) · una sola función da las cinco partes de la cuenta del mes, cada una redondeada como money() (Math.round),
    y todas restan esas mismas partes: Hoy, el recibo, Tu plata y el paso 3 de Armá tu plan. Así «Te llega al mes» menos las filas que se ven es lo que te queda.
    Con céntimos cambia ₡1 (aprobado): la planilla de ₡452,317.48 con un pago de ₡55,500.50 da ₡96,816, no ₡96,817.
-   o.budget y o.fund: lo que se está armando en el paso 3 de Armá tu plan, que todavía no está guardado. Un monto que falta o no es número cuenta 0 (v7.51 · R1-02) */
-function monthParts(o={}){const r=n=>Math.round(n)||0;return {inc:r(S.salary),ess:r(S.essentials),debt:r('budget' in o?o.budget:S.budget),fund:r('fund' in o?o.fund:S.fund.monthly),yr:yearlyMonthly()};}
+   o.budget y o.fund: lo que se está armando en el paso 3 de Armá tu plan, que todavía no está guardado. Un monto que falta o no es número cuenta 0 (v7.51 · R1-02).
+   La parte de deudas (R6 a): con deudas con saldo, el pago al mes. Sin deudas con saldo, lo que pagaste (pagos que no son «extra») desde el último día de pago,
+   el mismo corte del recibo (un pago el día de pago cuenta para el período que empieza ese día); desde el siguiente día de pago, 0. plan y paid van para el ✓ de «Tus deudas» */
+function monthParts(o={}){const r=n=>Math.round(n)||0,live=S.debts.some(d=>d.balance>.005),plan=r('budget' in o?o.budget:S.budget),since=localISO(paydays().last),now=localISO();
+  const paid=r(S.payments.filter(p=>!p.extra&&p.date>=since&&p.date<=now).reduce((a,p)=>a+(+p.total||0),0));
+  return {inc:r(S.salary),ess:r(S.essentials),debt:live||'budget' in o?plan:paid,plan,paid,live,fund:r('fund' in o?o.fund:S.fund.monthly),yr:yearlyMonthly()};}
 function freeCash(){const p=monthParts();return p.inc-p.ess-p.debt-p.fund-p.yr;} /* v7.51 · R1-02 · respaldo: si el ahorro al mes falta (dato malo ya adentro), «Te queda» no da NaN; el recibo ya usa ||0 */
 function yearlyMonthly(){return S.yearly.reduce((s,y)=>s+(y.once&&y.paid?0:Math.round(y.amount/12)),0);} /* v7.29 · uno de una sola vez ya pagado deja de sumar (6e8 B) */
 /* v7.29 · gastos del año: ¿ya pagado en este ciclo? (uno de cada año: pagado después de que terminó el mes de cobro anterior) */
@@ -1635,7 +1639,7 @@ function shUntil(){if(!(S.essentials>0)){shEss();return;}const P=monthParts(),in
   const row=(lab,val,act)=>`<div class="brk-row rc-row"><span>${lab}</span><button class="rc-edit" ${act}>${t('r_change')}</button><strong>${val}</strong></div>`;
   openSheet(`<span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('eb_until')}</div><h3>${t(free>=0?'r_h_left':'r_h_short',{amount:money(Math.abs(free))})}</h3>
   <p class="hint">${t('r_lead',{from:t('date_dm',{day:pd.last.getDate(),month:monthName(pd.last.getMonth())}),to:t('date_dm',{day:pd.next.getDate(),month:monthName(pd.next.getMonth())})})}</p>
-  <div class="brk receipt" style="--rcw:${Math.max(...[money(inc),'−'+money(ess),'−'+money(pay),'−'+money(f),'−'+money(yr)].map(x=>x.length))}ch">${row(t('brk_income'),money(inc),'data-action="settings" data-f="sSal"')}${row(t('r_ess'),'−'+money(ess),'data-action="ess"')}${row(t('brk_debts'),'−'+money(pay),'data-action="budget"')}${f>0?row(t('brk_fund'),'−'+money(f),'data-action="settings" data-f="sFund"'):''}${yr>0?row(t('r_yearly'),'−'+money(yr),'data-action="tab" data-tab="savings" data-scroll="yearlyCard"'):''}${brkRow(free>=0?t('r_left',{payday:ordDay(pd.next.getDate())}):t('brk_short'),money(Math.abs(free)),'tot')}</div>
+  <div class="brk receipt" style="--rcw:${Math.max(...[money(inc),'−'+money(ess),'−'+money(pay),'−'+money(f),'−'+money(yr)].map(x=>x.length))}ch">${row(t('brk_income'),money(inc),'data-action="settings" data-f="sSal"')}${row(t('r_ess'),'−'+money(ess),'data-action="ess"')}${pay>0?row(t('brk_debts'),'−'+money(pay),'data-action="budget"'):'' /* spec 6l R (R6 a) · sin pago a deudas no sale la fila, como el ahorro en 0 */}${f>0?row(t('brk_fund'),'−'+money(f),'data-action="settings" data-f="sFund"'):''}${yr>0?row(t('r_yearly'),'−'+money(yr),'data-action="tab" data-tab="savings" data-scroll="yearlyCard"'):''}${brkRow(free>=0?t('r_left',{payday:ordDay(pd.next.getDate())}):t('brk_short'),money(Math.abs(free)),'tot')}</div>
   ${free>0?`<p class="body">${t('r_day',{amount:money(Math.floor(free/pd.days))})}</p>`:free<0?`<p class="body">${t('r_short_b')}</p>`:''}
   <p class="hint">${t(free>=0?'r_honest':'r_honest_short',{amount:money(Math.abs(free))})}</p>`,{k:'until',f:shUntil});}
 /* v7.27 · «Debés en total», deuda por deuda (6e7): anillo (un color por puesto, de la más grande a la más pequeña) y tabla en el mismo orden */
