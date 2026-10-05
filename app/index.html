@@ -1590,11 +1590,11 @@ function vDebts(){
      de este mes, o ninguna cobra), «sin contar las compras a cuotas» sería falso: va la frase de siempre. Con una sola deuda que no es compra a cuotas, se dice que es la única que cobra
      intereses (no «la más pequeña» de la más grande). Por la más cara, si la meta no cobra intereses, ninguna de las que quedan cobra: el motor va por la más pequeña y eso se dice. */
   const cuoT=!!tg&&tg.type==='cuotas';
-  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'&&tg.apr>0?t('plan_aval',{name:esc(tg.name),apr:esc(tg.apr)}):cuoLast(S.debts)&&!cuoT?t(hot===1&&tg.apr>0?'plan_cuo_one':'plan_snow_cuo',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):(nxt=>nxt?t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree),next:esc(nxt.name)}):t('plan_snow_last',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}))(cuoN>0?cuoNext(tg,P):rank(S.debts,S.method).map(i=>S.debts[i]).find(o=>o!==tg&&o.balance>.005&&!(P.payoff[o.id]<=P.payoff[tg.id])));
+  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'&&tg.apr>0&&!(topUnclear(S.debts)&&rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join())?t('plan_aval',{name:esc(tg.name),apr:esc(tg.apr)}):cuoLast(S.debts)&&!cuoT?t(hot===1&&tg.apr>0?'plan_cuo_one':'plan_snow_cuo',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):(nxt=>nxt?t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree),next:esc(nxt.name)}):t('plan_snow_last',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}))(cuoN>0?cuoNext(tg,P):rank(S.debts,S.method).map(i=>S.debts[i]).find(o=>o!==tg&&o.balance>.005&&!(P.payoff[o.id]<=P.payoff[tg.id])));
   let cmp='';if(P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):Math.sign(Math.round(diff));
     /* spec 6l (B8, M18): si la meta del mes es una compra a cuotas, después de los pagos del mes ninguna cobra intereses y los dos órdenes son el mismo (van por la más pequeña);
        «lo de más va a {name}» solo si es la meta del mes; después, a la compra a cuotas más pequeña si el motor le manda lo de más a alguna (cuoGetsExtra, 6l D1). Sin horas en Deudas (spec 6l A, D2) */
-    cmp=cuoT?t('cmp_cuo_none'):cuoN>0&&hot<=1?(hot===1&&hotD.apr>0&&tg===hotD?t(cuoGetsExtra()?'cmp_cuo_one_then':'cmp_cuo_one',{name:esc(hotD.name)}):t('cmp_cuo_none')):dh>=1?t('cmp_aval_saves',{diff:money(diff)}):dh<=-1?t('cmp_snow_saves',{diff:money(-diff)}):rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join()?t(cuoLast(S.debts)?'cmp_equal_cuo':'cmp_equal'):t('cmp_same');
+    cmp=cuoT?t('cmp_cuo_none'):cuoN>0&&hot<=1?(hot===1&&hotD.apr>0&&tg===hotD?t(cuoGetsExtra()?'cmp_cuo_one_then':'cmp_cuo_one',{name:esc(hotD.name)}):t('cmp_cuo_none')):dh>=1?t('cmp_aval_saves',{diff:money(diff)}):dh<=-1?t('cmp_snow_saves',{diff:money(-diff)}):rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join()&&!topUnclear(S.debts)?t(cuoLast(S.debts)?'cmp_equal_cuo':'cmp_equal'):t('cmp_same'); /* spec 6l S (11) · con lo de arriba no claro, «cuestan casi lo mismo» */
     /* v7.29 · cuál queda en cero primero con cada camino (6e8 B) */
     if(!cuoT&&!(cuoN>0&&hot<=1)&&rank(S.debts,'snowball').join()!==rank(S.debts,'avalanche').join()&&A.ok&&Sn.ok){const fS=firstToFall(S.debts,Sn,'snowball'),fA=firstToFall(S.debts,A,'avalanche'),m1=fS?t('wi_months',{n:Sn.payoff[fS.id]}):'',m2=fA?t('wi_months',{n:A.payoff[fA.id]}):'';
       if(fS&&fA)cmp+=' '+(fS===fA?t('cmp_first_same',{name:esc(fS.name),m1,m2}):t('cmp_first',{a:esc(fS.name),m1,b:esc(fA.name),m2}));}}
@@ -2081,6 +2081,10 @@ function onbBack(){if(!SW_DEDO||!S||!Array.isArray(S.debts))return 0;const g=S.o
   S.debts.unshift({...g,onb:true,balance:rem,name:N.slice(2,4).includes(nm0)?g.name:t('ob_rest_name')});delete S.onbGone;dropOnb();
   const o=S.debts.find(d=>d.id===g.id);return o&&isOnbDebt(o)?o.balance:0;}
 function aprAssumed(d){return !!d.aprUnknown||(d.aprAssumed!=null?!!d.aprAssumed:(isOnbDebt(d)&&d.apr===20));}
+/* spec 6l S (11) · lo de arriba no es claro cuando otra deuda viva (que no es compra a cuotas) tiene la misma tasa máxima, o cuando esa tasa es supuesta («No la sé» o el 20 % de la bienvenida).
+   Una tasa supuesta que no es la máxima no cuenta. Entonces no se dice «la que cobra más intereses»: con los dos órdenes iguales van «Da casi igual…» (paso 4), «cuestan casi lo mismo» (Deudas)
+   y la línea de la más pequeña (Tu plan). Con órdenes distintos, o cuando el paso 4 sigue con otra deuda después (3 o más, T7), queda como en v7.55 hasta que haya texto (v7.58) */
+function topUnclear(ds){const L=ds.filter(d=>d.balance>.005&&d.type!=='cuotas');if(L.length<2)return false;const mx=Math.max(...L.map(d=>+d.apr||0)),top=L.filter(d=>(+d.apr||0)>=mx-.005);return top.length>1||top.some(aprAssumed);}
 function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return false;if(S.planDone===false)return true;return !S.debts.length||S.debts.some(isOnbDebt);}
 function monthsLabel(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
 /* spec 6l (B5, con el pago anotado) · el mes 1 del motor es este mes. Si el pago de este mes de una deuda ya está anotado, su mes 1 es el que viene:
@@ -2198,11 +2202,11 @@ function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filte
 function wizTarget(m,W=wizAll()){const sp=monthSplit(W,wiz.budget,m),i=sp.target!=null?sp.target:rank(W,m)[0];return i!=null?W[i]:null;} /* revisión de v7.55 · con «Faltan de anotar» (wizAll); quien compara deudas pasa la misma W */
 /* la línea del porqué, en plata y comparada con el otro orden; nunca dice un ahorro que no existe. La regla de 40 horas sigue en el motor (recA); aquí se dice en colones.
    «Casi igual»: menos de una hora de tu trabajo de diferencia (sin salario, menos de ₡1,000). */
-function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,gen,cuo){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'}),K=k=>cuo?k+'_cuo':k; /* cuo: hay compras a cuotas vivas y van al final (cuoLast); «la más pequeña» es la más pequeña sin contar las compras a cuotas (como Tu plan, plan_snow_cuo) */
+function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,gen,cuo,vago){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'}),K=k=>cuo?k+'_cuo':k; /* cuo: hay compras a cuotas vivas y van al final (cuoLast); «la más pequeña» es la más pequeña sin contar las compras a cuotas (como Tu plan, plan_snow_cuo) */
   /* 6l · los dos órdenes empiezan por la misma deuda: dos frases enteras, cada una del diccionario. La primera dice por qué es ella: a la vista (la más pequeña y la más cara, «plain»)
      o solo con los pagos de este mes (una cuota final o un mínimo grande la dejan de primera aunque en Deudas se vea más grande). La segunda, qué pasa después. */
   const first=t(plain?K('wz4_why_first'):'wz4_why_first_month');
-  if(same)return first+' '+t('wz4_why_either');
+  if(same)return vago&&plain?t(K('wz4_why_equal'),{m}):first+' '+t('wz4_why_either'); /* spec 6l S (11) · vago: lo de arriba no es claro (topUnclear) */
   /* …y se separan cuando «prev» ya está en cero con los dos (la última que pagaban juntos): el ahorro viene de la que sigue (nx), no de empezar por otra */
   if(nx){const next=esc(nx.name),p=esc(prev.name);let rest;if(tiny)rest=t('wz4_why_then_tiny',{prev:p});
     else if(pick==='avalanche')rest=diff>0?t('wz4_why_then_aval',{prev:p,next,amount:money(diff)}):t('wz4_why_then_aval_costs',{prev:p,amount:money(-diff)});
@@ -2265,7 +2269,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       const gen=ot===me&&!prev&&!tiny,same=ot===me&&!prev&&tiny,isSug=same||pick===sug;
       const plain=me===W[rank(W,'snowball')[0]]&&me===W[rank(W,'avalanche')[0]]; /* a la vista es la más pequeña y la más cara */
       const cuo=cuoLast(W); /* spec 6l · con compras a cuotas al final del orden, «la más pequeña, sin contar las compras a cuotas» (B5 de la verificación 4, B7 de la 5) */
-      const why=wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same,nx,prev,plain,gen,cuo),sub=isSug?'':`<small>${t(prev||gen?'wz4_door_sug_then':'wz4_door_sug')}</small>`;let swap='';
+      const why=wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same,nx,prev,plain,gen,cuo,topUnclear(W)),sub=isSug?'':`<small>${t(prev||gen?'wz4_door_sug_then':'wz4_door_sug')}</small>`;let swap='';
       if(!same&&ot){if(prev)swap=door('wiz-pick',t('wz4_door_then',{name:esc(prev.name),next:esc(ox.name)})+sub,'',` data-m="${other}"`);
         else if(gen)swap=door('wiz-pick',t(other==='avalanche'?'wz4_door_gen_aval':'wz4_door_gen_snow')+sub,'',` data-m="${other}"`);
         else swap=door('wiz-pick',t('wz4_door_other',{name:esc(ot.name)})+sub,'',` data-m="${other}"`);}
