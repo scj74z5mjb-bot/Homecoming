@@ -8,10 +8,12 @@
 
 ## 0. En corto
 
-1. **finerd no lee nada solo.** Usa dos disparadores de la app Atajos que arma la persona: «Transacción» (pagar con Apple Pay) y, desde iOS 27, «Notificación» (aviso de la app del banco). El atajo le pasa el dato a la app nativa de finerd. Antes de iOS 27 lo mandaba **por correo**. [V notas de versión; mecanismo exacto I]
+*Corregido el 5 oct con el veredicto del escéptico (`escepticos/A2-iphone.md`): «finerd no lee nada solo» acotado a avisos y SMS en iPhone; «Abrir app» con web apps es una sola fuente sin prueba; dos o tres toques; Popular débito solo Visa; sin muestras del SMS de BAC; FinanceKit en Reino Unido; App Intents como posibilidad.*
+
+1. **En iPhone, finerd no lee avisos ni SMS por su cuenta** (los bancos sí los conecta por Plaid o Salt Edge, fuera de Costa Rica). Para Apple Pay y avisos usa dos disparadores de la app Atajos que arma la persona: «Transacción» (pagar con Apple Pay) y, desde iOS 27, «Notificación» (aviso de la app del banco). El atajo le pasa el dato a la app de finerd. Hasta la 1.24.0 (26 set 2026) lo mandaba **por correo**, también en iOS 27; en iOS 26 probablemente sigue así [I]. Es función de Pro y la app pide iOS 26.0 o más [V]. [V notas de versión; mecanismo exacto I]
 2. **finerd manda el texto crudo del aviso o SMS del banco a OpenAI** para entenderlo («Raw bank email / SMS — the message, exactly as received»). [V finerd.ai/data-and-ai] Homecoming no puede hacer eso sin romper «todo vive en tu teléfono».
 3. **Para una PWA el problema no es el disparador, es la entrega.** Atajos puede detectar el pago, pero no puede escribir en el `localStorage` de la web app instalada. «Abrir URL» abre Safari, que tiene otro almacenamiento. [V parcial + R]
-4. **El camino que sí parece posible sin servidor:** el atajo **copia** el dato al portapapeles y **abre Homecoming** con la acción «Abrir app» (que lista las web apps instaladas desde iOS 16.4 [R]). En Homecoming la persona toca «Pegar» y iOS muestra su globito «Pegar»: **dos toques**, no cero. [V WebKit para el globito; R para «Abrir app»]
+4. **El camino que sí parece posible sin servidor:** el atajo **copia** el dato al portapapeles y **abre Homecoming** con la acción «Abrir app» (que, según **una sola fuente** —un PR de GitHub de set 2026 cuya prueba en teléfono está pendiente—, lista las web apps instaladas desde iOS 16.4 [R, sin prueba]). En Homecoming la persona toca «Pegar» y iOS muestra su globito «Pegar»: **dos o tres toques** (botón, globito y, si la app pide confirmar, «Está bien»), no cero. [V WebKit para el globito; R para «Abrir app»]
 5. **Automático de verdad (cero toques) solo con app nativa** (App Intents) o con un servidor que vea los montos sin cifrar. Las dos cosas chocan con lo que Homecoming promete hoy o cuestan plata y una empresa.
 6. **SINPE Móvil no pasa por Apple Pay** [I fuerte]. Solo entraría por el aviso de la app del banco (iOS 27) o por el SMS (disparador «Mensaje»).
 7. **Configurarlo es lo difícil para el barbero:** instalar un atajo y crear una automatización son unos 10 toques en pantallas en inglés técnico. Una vez y listo, pero alguien tiene que acompañarlo.
@@ -49,11 +51,11 @@
 - **Qué pagos ve:** solo los que pasan por Apple Pay en ese iPhone [I fuerte]. **No** ve tarjeta física, SINPE Móvil, transferencias, débitos automáticos ni efectivo [I fuerte]. Con Apple Watch: [NV].
 - **Clave para Costa Rica [I]:** el monto y el comercio los manda **el banco** a Wallet. Si un banco tico no manda ese detalle, el disparador se vence sin monto (es justo el error del foro 765516). Que BAC, BCR o BN lo manden: **[NV], no comprobado en iPhone.** Se ve en 10 segundos: después de pagar con Apple Pay, abrí Wallet → la tarjeta → ¿aparece el monto y el comercio?
 - **Bancos ticos en Apple Pay:**
-  - Banco Popular: sí, crédito y débito Visa y Mastercard, desde su app («Afiliar a Apple Pay») o desde Wallet. [V bancopopular.fi.cr]
+  - Banco Popular: crédito Visa y Mastercard, débito solo Visa, desde su app («Afiliar a Apple Pay») o desde Wallet. [V bancopopular.fi.cr]
   - BAC, BCR, Promerica y Scotiabank desde nov 2021 [R Observador, Delfino, Monumental].
   - Lista más larga (BN, Davivienda, Coopenae, Coopecaja, BCT, Multimoney, Gente más Gente…) [R El Financiero, 7 dic 2024, y la lista de Apple support.apple.com/es-lamr/109524; las dos bloqueadas o con muro].
   - Scotiabank Costa Rica pasa a Davivienda (acuerdo de ene 2025) [R].
-- **FinanceKit** (la API buena para leer Wallet): solo Apple Card, Apple Cash y pedidos; pide cuenta de **organización** y permiso especial de Apple [V developer.apple.com/documentation/financekit]. Solo EE. UU. y Reino Unido [V en docs/investigacion/2026-09-29]. No aplica a Costa Rica.
+- **FinanceKit** (la API buena para leer Wallet): Apple Card, Apple Cash y pedidos en EE. UU.; en Reino Unido también bancos por banca abierta (2026-09-29, B15); pide cuenta de **organización** y permiso especial de Apple [V developer.apple.com/documentation/financekit]. No aplica a Costa Rica.
 
 ---
 
@@ -71,7 +73,7 @@
 **Mensaje** (SMS, existe desde antes de iOS 17):
 - Se elige el remitente y una frase que contenga el texto. Corre callado («Run Immediately») en iOS 26 y siguientes [V de un tercero: README de `archesterr/smsledger`, un proyecto que lo usa con bancos de Irán]. Desde iOS 17 «todas las automatizaciones pueden correr de inmediato» [R Cassinelli].
 - Mismo README: iOS 27 **borra los valores escritos en los «Si» de un atajo importado** («Please choose a value for each parameter»). Un atajo que regalemos se puede romper al importarlo. [V de un tercero]
-- Sirve para el SMS de BAC (7070-1222, muestras ya en `docs/investigacion/2026-09-28/`) y quizá para SINPE. **Nadie ha visto un SMS real de SINPE Móvil** (sigue igual).
+- Serviría para el SMS de BAC (remitente 7070-1222 según un resumen de su ayuda, [R]; **no tenemos muestras**) y quizá para SINPE. **Nadie ha visto un SMS real de SINPE Móvil** (sigue igual). El banco **debe** avisar cada SINPE en menos de un minuto por SMS o correo (2026-09-28, prensa citando al BCCR; A4: art. 100 e del Reglamento del Sistema de Pagos). El Popular lo hace por correo [V]: ahí el disparador sería de la app de correo [NV].
 
 ---
 
@@ -89,8 +91,8 @@ Contexto técnico de Homecoming: un solo `index.html`, datos en `localStorage`, 
 
 ### (c) Copiar al portapapeles + «Abrir app» + tocar «Pegar» en Homecoming ← **el mejor sin servidor**
 - **Cómo:** acción «Copiar al portapapeles» con monto y comercio (o el texto del aviso) → acción «Abrir app» con Homecoming. «Abrir app» lista las web apps instaladas desde iOS 16.4 [R: PR «Open the PWA, not Safari» en GitHub y otros; no abrí el original]. En Homecoming, un botón «Pegar lo del banco» llama a `navigator.clipboard.readText()`.
-- **Qué hace iOS [V webkit.org/blog/10855]:** leer el portapapeles sin un toque falla de una. Con un toque, si el texto no lo escribió la misma página, iOS muestra un **globito con una sola opción, «Pegar»**. Si se toca cualquier otra cosa, se cancela. Así que son **dos toques**: el botón y el globito. Safari 27 cambió cómo pide ese acceso («request paste access asynchronously») [V webkit.org/blog/18325]; si cambia lo que ve la persona: [NV].
-- **¿Sale el aviso «Homecoming pegó desde Atajos»?** El aviso del sistema de iOS 16+ es para apps que leen el portapapeles por código [V developer.apple.com/documentation/uikit/uipastecontrol]. El globito de WebKit es un pegado que la persona elige, así que probablemente no sale ese aviso [I]. [NV, no comprobado en iPhone]
+- **Qué hace iOS [V webkit.org/blog/10855, de 2020; si sigue igual en Safari 27: NV]:** leer el portapapeles sin un toque falla de una. Con un toque, si el texto no lo escribió la misma página, iOS muestra un **globito con una sola opción, «Pegar»**. Si se toca cualquier otra cosa, se cancela. Así que son **dos toques**: el botón y el globito. Safari 27 cambió cómo pide ese acceso («request paste access asynchronously») [V webkit.org/blog/18325]; si cambia lo que ve la persona: [NV].
+- **¿Sale el aviso «Homecoming pegó desde Atajos»?** Desde iOS 16 las apps que pegan por código piden **permiso** con una alerta [V developer.apple.com/documentation/uikit/uipastecontrol]. El globito de WebKit es un pegado que la persona elige, así que probablemente no sale ese aviso [I]. [NV, no comprobado en iPhone]
 - **Variante mejor:** el atajo **agrega** cada pago a un archivo en iCloud Drive (cola). Un segundo atajo, «Anotar mis pagos» (ícono en la pantalla de inicio o botón de acción), copia la cola entera, la vacía y abre Homecoming. Así son dos toques **por tanda**, no por pago, y no se pierde nada si la persona copió otra cosa en el medio [I]. Lo usa `smsledger` con su cola en iCloud [V de un tercero].
 - **Riesgos:**
   - Abrir Homecoming en la caja del súper, justo después de pagar, molesta [I]. Por eso la cola es mejor.
@@ -116,7 +118,7 @@ Contexto técnico de Homecoming: un solo `index.html`, datos en `localStorage`, 
 
 ### (g) App Intents
 - Es la forma oficial de que Atajos llame acciones de una app: «The Shortcuts app helps people configure workflows that include your app's actions» [V developer.apple.com/documentation/appintents]. **Solo apps nativas.** Una PWA no puede ofrecer acciones [I fuerte].
-- Es casi seguro lo que hace finerd desde la 1.24.0: el atajo llama una acción de su app y por eso «hay que reinstalar el atajo» [I].
+- Es una posibilidad para lo que hace finerd desde la 1.24.0 (el atajo llama una acción de su app y por eso «hay que reinstalar el atajo»); también puede ser un envío directo a su servidor: la nota solo dice «sent directly to finerd» [I].
 
 ### (h) Notificación local con el monto («Tocá para anotar»)
 - Atajos tiene «Mostrar notificación». Tocarla abre Atajos, no la web app [R/I]. Las notificaciones de la propia PWA (Web Push) exigen servidor y no siempre abren la dirección pedida en iOS [V webkit.org/blog/13878 para el servidor; R foros 733604 y Progressier para el enlace].
@@ -156,12 +158,12 @@ Contexto técnico de Homecoming: un solo `index.html`, datos en `localStorage`, 
 | **Portapapeles + «Abrir app» (por pago)** | Atajo + automatización «Transacción» | 2 toques por pago; la app se abre sola al pagar | Apple Pay sí (si el banco manda el detalle) · SINPE no · física no | Nada sale del teléfono | Media: depende de Wallet; vencimientos de espera | No | Bajo: botón «Pegar» + leer 3 campos | [R]/[NV] |
 | **Portapapeles con cola en iCloud** | Atajo + automatización + atajo «Anotar mis pagos» | 2 toques por tanda | Igual que arriba; con «Notificación» o «Mensaje», también SINPE y tarjeta física si el banco avisa | Nada sale del teléfono (iCloud de la persona) | Media; con texto libre, baja si el banco cambia el formato | No | Medio: lector de formatos por banco, sin lookbehind | [I]/[NV] |
 | **Aviso del banco (iOS 27) + cola** | Igual, con disparador «Notificación» y filtro | 2 toques por tanda | Lo que el banco avise: compras con cualquier tarjeta del banco y quizá SINPE | Nada sale del teléfono | Baja-media: texto libre, beta con filtros rotos | No | Medio | [R]/[NV] |
-| **SMS (disparador «Mensaje») + cola** | Igual, con remitente 7070-1222 y frase | 2 toques por tanda | Lo que el banco mande por SMS (BAC sí; SINPE sin muestra) | Nada sale del teléfono | Baja-media: texto libre | No | Medio | [V tercero]/[NV] |
+| **SMS (disparador «Mensaje») + cola** | Igual, con remitente 7070-1222 y frase | 2 toques por tanda | Lo que el banco mande por SMS (BAC según su ayuda [R]; SINPE sin muestra) | Nada sale del teléfono | Baja-media: texto libre | No | Medio | [V tercero el disparador]/[R]/[NV] |
 | **Buzón en el servidor** | Atajo con token + automatización | Abrir la app, 0 toques extra | Igual que el disparador elegido | **El servidor ve monto, comercio, hora, IP** | Media | **Sí, con 6j** | Medio-alto: ruta nueva, tokens, borrado | [I] |
 | **Correo** | Atajo + automatización + servidor de correo | 0 toques | Igual | Lo ven proveedor de correo y servidor | Media | **Sí** | Alto | [I] |
 | **App nativa (App Intents)** | Instalar app + automatización (o atajo listo) | **0 toques** | Igual que el disparador elegido | Local | Alta en la entrega | No, si guarda local | Muy alto: US$99/año, Mac, revisión, ¿empresa?, mudanza de datos | [V costos]/[I] |
 
-**Mi lectura [I]:** para la beta, nada de esto. Para después, el único camino que respeta las promesas y se puede hacer en la PWA es **portapapeles con cola**. Antes de diseñarlo hay que cerrar en tu iPhone los pasos de abajo. Si «Abrir app» no abre la web app, o Wallet no trae montos de bancos ticos, el camino se cae entero.
+**Mi lectura [I]:** para la beta, nada de esto. Ojo: la síntesis del 2026-09-29 concluyó que el Atajo «no es para este público»; lo que cambia aquí es que el atajo ya no abre una URL (refutado) sino que copia y abre la app, y que finerd demostró que un atajo listo para instalar se puede repartir; sigue siendo para quien lo configure con ayuda. Para después, el único camino que respeta las promesas y se puede hacer en la PWA es **portapapeles con cola**. Antes de diseñarlo hay que cerrar en tu iPhone los pasos de abajo. Si «Abrir app» no abre la web app, o Wallet no trae montos de bancos ticos, el camino se cae entero.
 
 ---
 
