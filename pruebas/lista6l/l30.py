@@ -6,24 +6,14 @@ Guion: la sonda pd7.py del adversario de v7.56 (hallazgo H2, cierre de v7.56), c
 Falla con d7a4dee (antes del arreglo): después de borrar, del ejemplo, de restaurar y de conectarse viene «Compra a cuotas».
 CONTROL: recargar ya pasaba con d7a4dee; las precondiciones comprueban que la memoria sí estaba puesta antes de reemplazar los datos.
 «conectar» levanta ../../servidor/local.mjs con node (la misma lógica de la bóveda, en memoria), como iniciotest.py (k3)."""
-import os, sys, json, tempfile, socket, subprocess, asyncio
+import os, sys, json, tempfile, subprocess, asyncio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _comun import *
+from _comun import _puerto as puerto_libre   # el mismo puerto al azar entre 20000 y 60000 que usa el servidor de la app
 
 TELE = dict(tipo='cuotas', nombre='Tele', minimo=25000, cuotas=6, dia=20)
 INICIO = estado([deuda('t', 'Tarjeta', 'card', 300000, 15000, 10)], budget=15000)
 OTRO = estado([deuda('p', 'Préstamo del otro', 'loan', 800000, 40000, 5)], budget=40000)
-
-
-def puerto_libre():
-    for _ in range(200):
-        p = random.randint(20000, 60000)
-        with socket.socket() as s:
-            try:
-                s.bind(('127.0.0.1', p)); return p
-            except OSError:
-                continue
-    raise RuntimeError('sin puerto libre')
 
 
 async def confirmar(pg):
