@@ -1,6 +1,8 @@
 """l32 · v7.47 (los «Cambiar» de «Hasta que te paguen» en columna) y «nada fuera de pantalla a 390, 360 y 320 px» (CLAUDE.md, Diseño),
 también en inglés: en el recibo de Hoy, todos los «Cambiar» empiezan en la misma columna y ningún monto se mete en el margen de la hoja.
-Con los datos de ejemplo, a 320, 360 y 390, en español y en inglés (y a 320 en inglés de noche).
+Con los datos de ejemplo, a 320, 360 y 390, en español y en inglés (y a 320 en inglés de noche, y a 340 en inglés).
+CONTROL paso5_*: el «Cambiar» de «Lo de más» en el paso 5 de Armá tu plan no cambia (márgenes 8 y 10 px y el monto dentro), en 320 y 390,
+español e inglés: el arreglo es solo para el recibo de la hoja (falla con 64ee8ee, que también lo apretaba).
 Guion: revrecibo.py / revrecibo2.py del revisor-iphone de v7.56 (hallazgo 1), con asserts. botonestest.py mide la columna solo en español.
 Falla con 9c1d8df (antes del arreglo): en inglés a 320 los «Change» empiezan en 111, 120 y 117 px, y «−₡800,000» y «−₡520,000» se meten
 8 y 5 px en el margen («Essentials» y «payments» no se parten y empujan el botón).
@@ -15,6 +17,10 @@ MIDE = r"""()=>{const sh=document.getElementById('sheet');if(!sh)return null;con
   return [...document.querySelectorAll('#sheet .receipt > *')].map(x=>{const sp=x.querySelector('span'),st=x.querySelector('strong'),ed=x.querySelector('.rc-edit');
     return {rotulo:(sp?sp.textContent:'').replace(/\s+/g,' ').trim().slice(0,22),cambiar:ed?Math.round(ed.getBoundingClientRect().left*10)/10:null,
             monto:st?st.textContent.trim():null,sale:st?Math.round((st.getBoundingClientRect().right-R)*10)/10:null}})}"""
+PASO5 = r"""()=>{const r=document.getElementById('wSum');if(!r)return null;const sec=r.closest('section')||r.parentElement,cs=getComputedStyle(sec),R=sec.getBoundingClientRect().right-parseFloat(cs.paddingRight);
+  const ed=r.querySelector('.rc-edit');if(!ed)return null;const e=getComputedStyle(ed);
+  return {margen:[e.marginLeft,e.marginRight],cambiar:Math.round(ed.getBoundingClientRect().left*10)/10,
+          peor_sale_px:Math.max(...[...r.querySelectorAll('strong')].map(s=>Math.round((s.getBoundingClientRect().right-R)*10)/10))}}"""
 PREP = """([l,th,g])=>{S=sample();S.lang=l;S.theme=th;if(g){S.salary=20000000;S.essentials=10000000;S.debts.forEach(d=>{d.balance*=40;d.min*=40});S.budget*=40;}
   S.onboarded=true;S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};save(true);applyTheme();render();shUntil();}"""
 
@@ -35,7 +41,7 @@ def lee(filas):
 
 async def caso(nueva):
     R = {}
-    vistas = [(W, l, 'light') for W in (320, 360, 390) for l in ('es', 'en')] + [(320, 'en', 'dark')]
+    vistas = [(W, l, 'light') for W in (320, 360, 390) for l in ('es', 'en')] + [(320, 'en', 'dark'), (340, 'en', 'light')]
     for W, l, th in vistas:
         k = f'{W}_{l}_{th}'
         filas, errs = await medir(nueva, W, l, th)
@@ -44,6 +50,21 @@ async def caso(nueva):
         R[f'ok_{k}_cambiar_en_columna'] = m['n_cambiar'] >= 4 and m['columna_px'] is not None and m['columna_px'] <= 1
         R[f'ok_{k}_montos_dentro'] = m['peor_sale_px'] is not None and m['peor_sale_px'] <= 0.5
         R[f'errores_{k}'] = errs
+    for W in (320, 390):
+        for l in ('es', 'en'):
+            k = f'paso5_{W}_{l}'
+            ctx, pg, errs = await nueva(W=W, H=800, reloj='2026-10-03T10:00:00-06:00', reducir=True)
+            await pg.evaluate(PREP, [l, 'light', False]); await esperar(pg, 500)
+            await pg.evaluate("()=>closeSheet(true)"); await esperar(pg, 300)
+            await abrir_armar_plan(pg)
+            for _ in range(8):                 # «Siguiente» hasta el paso 4 y, ahí, el camino que sugiere la app (wiz-choose)
+                if await paso_wiz(pg) == 5: break
+                sel = '.wiz [data-action=wiz-choose]' if await pg.locator('.wiz [data-action=wiz-choose]').count() else '.wiz [data-action=wiz-next]'
+                await pg.click(sel); await esperar(pg, 450)
+            m = await pg.evaluate(PASO5)
+            R[k] = m
+            R[f'ok_{k}_cambiar_sin_cambio'] = bool(m) and m['margen'] == ['8px', '10px'] and m['peor_sale_px'] <= 0.5
+            R[f'errores_{k}'] = errs; await ctx.close()
     for l in ('es', 'en'):
         filas, errs = await medir(nueva, 320, l, grandes=True)
         R[f'info_montos_grandes_320_{l}'] = {'filas': filas, **lee(filas)}
