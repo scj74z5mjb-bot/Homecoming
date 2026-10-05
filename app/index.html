@@ -1693,8 +1693,9 @@ function moneyTop(){const e=S.essentials,free=freeCash(),pd=paydays(),wk=weekAmo
     ${row('data-action="tab" data-tab="savings" data-scroll="fundCard"',t('mn_o_fund'),fundDone?t('mn_o_fund_done'):t('mn_o_fund_s'),fm>0?t('per_mo_amt',{amount:money(fm)}):t('mn_o_fund_any'),fundDone,fm>0?'mo':'mo any') /* spec 6l R (R4 a) · «₡60,000 / al mes» en dos renglones (columna angosta y espacio duro en per_mo_amt) y baja a la tarjeta del ahorro, como «Gastos del año» */}
     ${ym>0?row('data-action="tab" data-tab="savings" data-scroll="yearlyCard"',t('mn_o_year'),t('mn_o_year_s'),money(ym),false):''}
     ${e>0?`<div class="mn-tot" id="mnTot"><span class="name">${t(free>=0?'mn_left_eb':'mn_short')}</span><span class="amt">${money(Math.abs(free))}</span><span class="chev" aria-hidden="true">›</span></div>`:''}<p class="hint" style="margin-top:8px">${t('mn_o_hint')}</p></section>`;
-  const tp=tipOfDay(),tip=`<section class="card" id="moneyTip"><div class="eyebrow">${t(tp.k==='s'?'tip_eb_s':tp.k==='v'?'tip_eb_v':'mn_tip_eb')}</div><p class="body">${tp.txt}</p></section>`; /* v7.35 · la frase del día (6e9 E) */
-  return top+order+tip;}
+  return top+order;}
+/* v7.35 · la frase del día (6e9 E). spec 6l R (R9) · va debajo del ahorro, antes de «Gastos del año»: el ahorro sube y queda más cerca de la lista */
+function moneyTip(){const tp=tipOfDay();return `<section class="card" id="moneyTip"><div class="eyebrow">${t(tp.k==='s'?'tip_eb_s':tp.k==='v'?'tip_eb_v':'mn_tip_eb')}</div><p class="body">${tp.txt}</p></section>`;}
 function vSavings(){
   const f=S.fund.balance,e=S.essentials,months=e>0?f/e:0,goal=e*3,pct=Math.min(100,goal>0?f/goal*100:0);
   /* v7.29 · el ahorro va por escalones (6e8 B): una semana de lo básico (× 12 ÷ 52), un mes, dos, tres; se muestra el siguiente */
@@ -1708,6 +1709,7 @@ function vSavings(){
     ${e>0?`<div class="bar fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}<div class="runway"><span>${t(nxt?nxt[1]:'goal_done')}</span><strong>${money(Math.ceil(nxt?nxt[0]:goal))}</strong></div>`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
     ${goalLine?`<p class="body" style="margin-top:12px">${goalLine}</p>`:''}
     <div class="btnrow" id="fundBtns"><button class="btn soft" data-action="fund" data-k="add">${t('sav_add')}</button><button class="btn soft" data-action="fund" data-k="use">${t('sav_use')}</button></div>${fundLog().length||f>0?`<button class="btn soft wide small fl-open" data-action="fund-log">${t('fl_open')}</button>`:''}</section>
+  ${moneyTip()}
   <section class="card" id="yearlyCard"><span class="card-art">${art('receipt')}</span><div class="eyebrow">${t('eb_yearly')}</div><h2>${t('yearly_h')}</h2><p class="body" style="margin-bottom:8px">${S.yearly.length?t('yearly_sub',{monthly:money(ym)}):t('yearly_empty')}</p>
     ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${gone?t('yv_once'):t('per_mo_amt',{amount:money(y.amount/12)}) /* v7.51 · R2-10 · R6-06 */}</small></div><span class="chev">›</span></button>`;}).join('')}
     <button class="add" data-action="yearly" data-id="">+ ${t('add_yearly')}</button></section>
