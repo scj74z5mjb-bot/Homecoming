@@ -79,7 +79,9 @@ async def main():
     await pg.evaluate("S.lang='es';render()"); await pg.wait_for_timeout(200); fo_es=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=dhist] .name small')].map(s=>s.textContent)")
     await pg.evaluate("S.lang='en';render()")
     R['debt_rows_ordinal']={'en':fo,'es':fo_es}
-    R['debt_rows_ordinal_en']=len(fo)==10 and any(f[1]=='cuotas' for f in fo) and all(f[2].endswith(f'due on the {f[0]}{suf(f[0])}') for f in fo) and all(any(s.endswith(f'toca pagar el {n}') for s in fo_es) for n in (1,2,3,11,12,13,21,22,23,31))
+    # spec 6l S (2, v7.56): la fila dice el día del mes; HOY es 28 de setiembre (30 días), así que la deuda del 31 dice «30th» / «el 30» (el dato sigue en 31)
+    dm=lambda n:min(n,30)
+    R['debt_rows_ordinal_en']=len(fo)==10 and any(f[1]=='cuotas' for f in fo) and all(f[2].endswith(f'due on the {dm(f[0])}{suf(dm(f[0]))}') for f in fo) and all(any(s.endswith(f'toca pagar el {dm(n)}') for s in fo_es) for n in (1,2,3,11,12,13,21,22,23,31))
     # ronda 2 (N3 del adversario): ¿Y si…? → Gasto sorpresa en inglés con un mes: «1 more month», no «1 more months»; con 2, plural; en español sigue «1 mes más»
     sp=await pg.evaluate("(()=>{const v=n=>({cover:'₡1',rest:'₡2',months:n});const en=[t('wi_surprise_part',v(1)),t('wi_surprise_part',v(2))];S.lang='es';const es=t('wi_surprise_part',v(1));S.lang='en';return [...en,es]})()")
     R['surprise_one_more_month_en']='<strong>1 more month</strong>' in sp[0] and '1 more months' not in sp[0] and '<strong>2 more months</strong>' in sp[1] and '<strong>1 mes más</strong>' in sp[2] and '1 meses' not in sp[2]
