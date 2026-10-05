@@ -26,7 +26,8 @@ async def main():
     R['week_shown']=await pg.evaluate("document.getElementById('mnWeek').textContent.includes(money(weekAmount()))")
     mc=await pg.inner_text('#moneyCard'); R['card_simple']=mc.count('\n\n')<=3 and 'por día' not in mc and 'quincena' not in mc  # v7.34 · pedido de Wilmer: número, una línea y el enlace
     R['card_one_font_line']=await pg.evaluate("document.querySelectorAll('#moneyCard p').length<=2")
-    await pg.click('#moneyCard .door'); await w(pg)
+    R['card_no_door']=await pg.evaluate("!document.querySelector('#moneyCard .door,#moneyCard [data-action=until]')")  # spec 6l R (R2): Tu plata ya no tiene «Ver de dónde sale ›»; Hoy lo conserva
+    await pg.evaluate("tab='today';render()"); await w(pg); await pg.click('#untilCard [data-action=until]'); await w(pg)  # 6l R (R2): el recibo se abre desde Hoy
     R['card_opens_receipt']=await pg.evaluate("document.querySelector('#sheetBody .receipt')!==null")
     rec=await pg.evaluate("[...document.querySelectorAll('#sheetBody .receipt .tot strong')].map(x=>x.textContent)")
     R['receipt_same_number']=await pg.evaluate(f"{json.dumps(rec)}.includes(money(freeCash()))")
@@ -50,16 +51,16 @@ async def main():
     before=await pg.evaluate("JSON.stringify([S.budget,S.fund,S.essentials,S.payments.length,freeCash()])")
     R['fund_not_done_without_log']='Apartado ✓' not in await pg.inner_text('#payOrder')
     R['debts_not_done_while_pending']='Pagadas este mes ✓' not in await pg.inner_text('#payOrder')
-    await pg.click('#payOrder [data-action=fund]'); await w(pg); R['fund_row_opens_add']=await pg.evaluate("!!document.getElementById('fAmt')")
+    await pg.click('#fundBtns [data-action=fund][data-k=add]'); await w(pg); R['fund_row_opens_add']=await pg.evaluate("!!document.getElementById('fAmt')")  # spec 6l R (R4 a): la fila del ahorro baja a la tarjeta; «Agregué» de la tarjeta abre la hoja
     await pg.evaluate("closeSheet(true)"); await w(pg)
     R['tap_changes_nothing']=await pg.evaluate(f"JSON.stringify([S.budget,S.fund,S.essentials,S.payments.length,freeCash()])==={json.dumps(before)}")
-    await pg.click('#payOrder [data-action=fund]'); await w(pg); await pg.fill('#fAmt','60000'); await pg.click('[data-action=fund-save]'); await w(pg,500)
+    await pg.click('#fundBtns [data-action=fund][data-k=add]'); await w(pg); await pg.fill('#fAmt','60000'); await pg.click('[data-action=fund-save]'); await w(pg,500)  # 6l R (R4 a)
     await pg.evaluate("tab='savings';render()"); await w(pg)
     R['fund_done_after_add']='Apartado ✓' in await pg.inner_text('#payOrder')
     await pg.evaluate("monthPayments().filter(x=>!x.paid).forEach((x,i)=>S.payments.push({id:'t'+i,debt:x.d.id,date:localISO(),total:x.amount,interest:0,ins:0}));save();render()"); await w(pg)
     R['debts_done_after_paying']='Pagadas este mes ✓' in await pg.inner_text('#payOrder')
     R['ok_rows_not_struck']=await pg.evaluate("[...document.querySelectorAll('#payOrder .row-btn.ok .amt')].every(x=>getComputedStyle(x).textDecorationLine!=='line-through')")
-    await pg.click('#payOrder [data-tab=today]'); await w(pg,500); R['debts_row_goes_to_today']=await pg.evaluate("tab==='today'")
+    await pg.click('#payOrder [data-action=month]'); await w(pg,500); R['debts_row_opens_month_here']=await pg.evaluate("tab==='savings'&&sheetOpen()&&document.querySelector('#sheetBody h3').textContent===t('this_month')")  # spec 6l R (R5): antes saltaba a Hoy (debts_row_goes_to_today); ahora abre «Pagos de este mes» encima de Tu plata
     R['errors_order']=errs; await ctx.close()
 
     # 4) consejo, lo básico, salario, calendario, recorrido
