@@ -5,14 +5,16 @@ Nada de esto se probó en un Android real. Wilmer usa iPhone; todo lo de abajo e
 
 ## Lo esencial (1 minuto)
 
-- **Compartir a Homecoming sí se puede en Android sin app nativa**, con Web Share Target. Pero solo si la PWA quedó instalada «de verdad» (WebAPK): Chrome con servicios de Google o Samsung Internet en un Samsung. Firefox, Edge, Opera o Chrome sin servicios de Google (Huawei, por ejemplo) solo ponen un acceso directo y **no aparecen en Compartir**. [V MDN, web.dev, Chromium]
+*Corregido el 5 oct con el veredicto del escéptico (`escepticos/A3-android.md`): Share Target no puede usar `#`; la verificación de desarrolladores fuera de Play; Samsung Internet como navegador por defecto; marcas [V]/[I] afinadas.*
+
+- **Compartir a Homecoming sí se puede en Android sin app nativa**, con Web Share Target. Pero solo si la PWA quedó instalada «de verdad» (WebAPK): Chrome con servicios de Google o Samsung Internet en un Samsung. Firefox, Edge, Opera o Chrome sin servicios de Google (Huawei, por ejemplo) solo ponen un acceso directo y **no aparecen en Compartir**. [V MDN y web.dev que solo WebAPK recibe; V BCD para Firefox; I para Edge, Opera y Huawei; BCD dice que Opera Android sí lo soporta desde la 63, sin probar]
 - Lo que llega al compartir un SMS es **solo texto** (campo `text`). El campo `url` llega vacío en Android. [V Chrome]
 - **Una notificación del banco no se puede «compartir»** desde la cortina de notificaciones de Android. Habría que abrir el SMS en Mensajes (o la app del banco) y compartir desde ahí. Muchas apps de banco comparten el comprobante como **imagen**, no como texto. [I]
 - **Riesgo de privacidad que ya existe en el código:** el `sw.js` de v7.55 pide la página a la red primero. Si el texto del banco viene en la dirección (`?text=…` o `?pegar=…`), **ese texto viaja a Netlify** antes de que la app lo lea. Choca con «todo vive en el teléfono». Se arregla en el service worker o usando `#` en vez de `?`. Vale igual para el Atajo de iPhone. [V del código; I la consecuencia]
-- **Abrir una URL con el dato** sirve en Android aunque abra en una pestaña de Chrome y no en la PWA: la PWA instalada y Chrome **comparten el mismo almacenamiento** (localStorage incluido). [V web.dev] Que el enlace abra la PWA y no Chrome en Android 12 o más nuevo: **no lo sé** (ver punto 2). [NV]
-- **Automático de verdad** (sin tocar nada) solo con un automatizador (MacroDroid, Tasker) o con una app nativa. Los automatizadores leen la notificación del banco con «acceso a notificaciones». Funcionan, pero **no son para gente común**: 12–20 toques de configuración, permisos con advertencias del sistema, y en MacroDroid gratis máximo 5 macros con anuncios. [R]
+- **Abrir una URL con el dato** sirve en Android aunque abra en una pestaña de Chrome y no en la PWA: la PWA instalada y Chrome **comparten el mismo almacenamiento** (localStorage incluido). [V web.dev] Que el enlace abra la PWA y no Chrome en Android 12 o más nuevo: **no lo sé** (ver punto 2). [NV] Ojo: eso vale si el navegador por defecto es Chrome. En un Samsung con Samsung Internet por defecto, el enlace abre ahí, con otro almacenamiento, y la PWA de Chrome no lo ve. [I] Probar.
+- **Automático de verdad** (sin tocar nada) solo con un automatizador (MacroDroid, Tasker) o con una app nativa. Los automatizadores leen la notificación del banco con «acceso a notificaciones». Funcionan, pero **no son para gente común**: unos 14–18 toques de configuración (estimado, sin medir), permisos con advertencias del sistema, y en MacroDroid gratis máximo 5 macros con anuncios. [R los límites de MacroDroid ([V] Play); I los toques]
 - **App nativa (TWA con Bubblewrap + un servicio que lee notificaciones):** posible. Cuenta de Google Play US$25 una vez; cuentas personales nuevas necesitan **12 personas probando 14 días** antes de publicar. Leer SMS está prohibido salvo excepciones (hay una para «manejo de plata por SMS») con formulario; leer notificaciones pide «acceso a notificaciones» y Google revisa que sea función central. [V parcial, R el resto]
-- Recomendación honesta: en Android, **Share Target por GET con el texto en `#` o con el service worker arreglado** es lo único barato y con las promesas intactas. Lo automático se deja para después de la beta, y solo si la gente lo pide.
+- Recomendación honesta: en Android, **Share Target por GET con el service worker arreglado** (Share Target no puede usar `#`; el `#` sirve solo para Atajo y automatizadores), o por POST atendido en el service worker, es lo único barato y con las promesas intactas. Lo automático se deja para después de la beta, y solo si la gente lo pide.
 
 ---
 
@@ -78,7 +80,7 @@ Las páginas de Chrome son viejas: la de Share Target es de 2019-11-08 y la de W
 
 ### ¿Pasa la consulta `?pegar=…`?
 
-- El filtro compara esquema, host y comienzo de la ruta (`pathPrefix`); la consulta no entra en esa comparación, y el intento lleva la dirección entera. [V Android, elemento `<data>`; I que la consulta llega intacta]
+- El filtro compara esquema, host y comienzo de la ruta (`pathPrefix`); el filtro del WebAPK no compara la consulta (Android 15 agregó `android:query`, pero el WebAPK no lo usa), y el intento lleva la dirección entera. [V Android, elemento `<data>`; I que la consulta llega intacta]
 - Con `#pegar=…` también llega entero. [I]
 
 ### ¿Comparte el almacenamiento con Chrome?
@@ -143,11 +145,11 @@ Notas:
 
 - Play cobra **US$25** de registro, una vez. [V, citado en la FAQ de verificación de Android: «similar to Play's $25 registration fee»]
 - Cuentas personales creadas después del 13 nov 2023: **prueba cerrada con 12 personas durante 14 días seguidos** antes de pedir acceso a producción (eran 20; bajó a 12 en dic 2024). [R; support.google.com bloqueado]
-- **Fuera de Play (APK suelto):** desde el 30 set 2026 Android exige desarrolladores verificados en Brasil, Indonesia, Singapur y Tailandia; **en 2027, en todo el mundo** (incluye Costa Rica). Hay cuenta de «distribución limitada» gratis para compartir con **hasta 20 dispositivos** sin identificación; la completa cuesta US$25. [V developer.android.com/developer-verification, FAQ actualizada 2026-06-18] Para una beta de 5–20 personas, la limitada alcanza. [I]
+- **Fuera de Play (APK suelto):** desde el 30 set 2026 la verificación se exige solo para instalar desde ciertas tiendas en Brasil, Indonesia, Singapur y Tailandia; el APK suelto y ADB todavía no [V FAQ, 15 jul 2026]; **en 2027 se amplía a todo el mundo** (incluye Costa Rica). Hay cuenta de «distribución limitada» gratis para compartir con **hasta 20 dispositivos** sin identificación; la completa cuesta US$25. [V developer.android.com/developer-verification, FAQ actualizada 2026-06-18] Para una beta de 5–20 personas, la limitada alcanza. [I]
 
 ### ¿Choca con «todo vive en el teléfono» y con el respaldo cifrado?
 
-- Si la app nativa **solo** escucha la notificación, la guarda en el teléfono y se la pasa a la PWA (por la dirección con `#`, o cola local que la PWA pide al abrir), **nada sale del teléfono**. La TWA corre en Chrome y usa el mismo almacenamiento que la PWA. [I, apoyado en V Chrome]
+- Si la app nativa **solo** escucha la notificación, la guarda en el teléfono y se la pasa a la PWA (por la dirección con `#`, o cola local que la PWA pide al abrir), **nada sale del teléfono**. La TWA corre en el navegador que la soporte (normalmente Chrome) y usa el almacenamiento de ese navegador. [I, apoyado en V Chrome]
 - El respaldo cifrado no cambia: el gasto entra al plan dentro de la PWA y viaja cifrado como todo lo demás. [I]
 - Lo que sí cambia: hay **un segundo producto** que mantener (Android Studio, firmas, Play, reseñas, política de privacidad, actualizaciones de `targetSdk` cada año), y el permiso de leer **todas** las notificaciones del teléfono, que asusta y es un blanco si la app tuviera un error. [I]
 - Pasar el dato por la dirección abre la app cada vez; una cola silenciosa exige que la PWA pregunte a la parte nativa, y una TWA no expone un puente JavaScript a la página. [V «no direct access»; I que la única vía es la dirección al abrir]
@@ -193,7 +195,7 @@ Hace falta: un Android con Chrome y servicios de Google (ideal Android 14 o 15; 
 
 1. **Chrome for Developers, «Receiving shared data with the Web Share Target API»** (developer.chrome.com). Google, equipo de Chrome. Interés: promover su API. Primaria. **Abierta** (con curl y leída entera). Fechada 2019-11-08: vieja.
 2. **web.dev, «WebAPKs on Android»**. Google (Pete LePage). Primaria para el comportamiento de Chrome. **Abierta.** Fechada 2017-05-21: anterior a Android 12; por eso no resuelve lo de los enlaces.
-3. **web.dev, «OS Integration» (Learn PWA)**. Google. Primaria. **Abierta** (vía resumen de WebFetch; las citas textuales las tomé de ahí, riesgo de que el resumen las acomode). Fecha no vista.
+3. **web.dev, «OS Integration» (Learn PWA)**. Google. Primaria. **Abierta** (vía resumen de WebFetch; las citas textuales las tomé de ahí, riesgo de que el resumen las acomode; el escéptico confirmó las citas con curl). Actualizada 2022-04-15.
 4. **Chromium, `chrome/android/webapk/shell_apk/AndroidManifest.xml` y `README.md`** (raw.githubusercontent.com). Código fuente actual de Chrome. Primaria, la mejor de este informe. **Abierta.**
 5. **MDN, «share_target»** y **«Making PWAs installable»**. Mozilla y comunidad. Primaria secundaria (documentación curada, neutral). **Abierta** vía resumen; el resumen se equivocó en WebView.
 6. **mdn/browser-compat-data, `manifests/webapp/share_target.json`**. Mozilla y comunidad. Datos crudos. **Abierta.** «mirror» en Samsung significa que no se probó aparte.
@@ -210,7 +212,7 @@ Hace falta: un Android con Chrome y servicios de Google (ideal Android 14 o 15; 
 17. **Play Console Help: permisos sensibles, prueba con 12 personas, SMS** (support.google.com). Primaria de Google, pero **solo resumen** (bloqueado). Blogs que repiten la regla de 12 × 14: interés comercial (venden testers).
 18. **9to5Google, menú de Google Mensajes (2026-10-01)**. Prensa. Solo **resumen**.
 19. **Notas de prensa sobre «Restricted settings» de Android 13** (XDA, 9to5Google). Solo **resumen**.
-20. **Informe propio 2026-09-28 (`1-captura-y-ocr.md`)**. Base de contexto. Confirmado: Chrome Android 76+, sin Safari. Corregido: «Samsung Internet sigue a Chrome» es un «mirror» de datos, no una prueba; y Share Target exige WebAPK, no basta «agregar a inicio» en cualquier navegador.
+20. **Informe propio 2026-09-28 (`1-captura-y-ocr.md`)**. Base de contexto. Confirmado: Chrome Android 76+, sin Safari. Corregido: «Samsung Internet sigue a Chrome» es un «mirror» de datos, no una prueba; y Share Target exige WebAPK, no basta «agregar a inicio» en cualquier navegador. Corregido también: la línea 148 de ese informe decía que una notificación se puede compartir desde la app del banco; Android no trae Compartir en notificaciones [I]. Y su tabla decía privacidad total: con el `sw.js` de v7.55 no, cuando hay red.
 
 ## Hosts bloqueados
 
@@ -232,6 +234,8 @@ Hace falta: un Android con Chrome y servicios de Google (ideal Android 14 o 15; 
 - Si MacroDroid codifica el texto para una dirección (tildes, ₡, espacios, `&`).
 - Si el bloqueo de Samsung Internet en Android 14+ sigue hoy.
 - Cuántos Android en Costa Rica no tienen servicios de Google (Huawei) y quedan sin Share Target.
+- Si el archivo del repositorio W3C de Web Share Target (30 jun 2026) anuncia que Chrome dejará la API.
+- La primera apertura sin service worker activo también manda la consulta a Netlify; el arreglo en `sw.js` no la cubre (lo señaló el escéptico).
 - Todo lo anterior: **no comprobado en Android**. Lo de iPhone citado: **no comprobado en iPhone**.
 
 ## Cómo llegué aquí
