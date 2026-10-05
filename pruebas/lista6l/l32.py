@@ -1,0 +1,54 @@
+"""l32 · v7.47 (los «Cambiar» de «Hasta que te paguen» en columna) y «nada fuera de pantalla a 390, 360 y 320 px» (CLAUDE.md, Diseño),
+también en inglés: en el recibo de Hoy, todos los «Cambiar» empiezan en la misma columna y ningún monto se mete en el margen de la hoja.
+Con los datos de ejemplo, a 320, 360 y 390, en español y en inglés (y a 320 en inglés de noche).
+Guion: revrecibo.py / revrecibo2.py del revisor-iphone de v7.56 (hallazgo 1), con asserts. botonestest.py mide la columna solo en español.
+Falla con 9c1d8df (antes del arreglo): en inglés a 320 los «Change» empiezan en 111, 120 y 117 px, y «−₡800,000» y «−₡520,000» se meten
+8 y 5 px en el margen («Essentials» y «payments» no se parten y empujan el botón).
+CONTROL: español en los tres anchos e inglés a 360 y 390 ya pasaban.
+info_montos_grandes: lo mismo con montos de ocho cifras (no es «ok_»: con ₡20,000,000 en una fila la columna no alcanza en 320 en ningún
+idioma; eso necesita otra forma del recibo y lo decide Wilmer)."""
+import os, sys, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _comun import *
+
+MIDE = r"""()=>{const sh=document.getElementById('sheet');if(!sh)return null;const cs=getComputedStyle(sh),R=sh.getBoundingClientRect().right-parseFloat(cs.paddingRight);
+  return [...document.querySelectorAll('#sheet .receipt > *')].map(x=>{const sp=x.querySelector('span'),st=x.querySelector('strong'),ed=x.querySelector('.rc-edit');
+    return {rotulo:(sp?sp.textContent:'').replace(/\s+/g,' ').trim().slice(0,22),cambiar:ed?Math.round(ed.getBoundingClientRect().left*10)/10:null,
+            monto:st?st.textContent.trim():null,sale:st?Math.round((st.getBoundingClientRect().right-R)*10)/10:null}})}"""
+PREP = """([l,th,g])=>{S=sample();S.lang=l;S.theme=th;if(g){S.salary=20000000;S.essentials=10000000;S.debts.forEach(d=>{d.balance*=40;d.min*=40});S.budget*=40;}
+  S.onboarded=true;S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};save(true);applyTheme();render();shUntil();}"""
+
+
+async def medir(nueva, W, lang, th='light', grandes=False):
+    ctx, pg, errs = await nueva(W=W, H=800, reloj='2026-10-03T10:00:00-06:00', reducir=True)
+    await pg.evaluate(PREP, [lang, th, grandes]); await esperar(pg, 600)
+    filas = await pg.evaluate(MIDE)
+    await ctx.close()
+    return filas, errs
+
+
+def lee(filas):
+    xs = [f['cambiar'] for f in filas if f['cambiar'] is not None]
+    sale = [f['sale'] for f in filas if f['sale'] is not None]
+    return {'columna_px': round(max(xs) - min(xs), 1) if xs else None, 'n_cambiar': len(xs), 'peor_sale_px': max(sale) if sale else None}
+
+
+async def caso(nueva):
+    R = {}
+    vistas = [(W, l, 'light') for W in (320, 360, 390) for l in ('es', 'en')] + [(320, 'en', 'dark')]
+    for W, l, th in vistas:
+        k = f'{W}_{l}_{th}'
+        filas, errs = await medir(nueva, W, l, th)
+        m = lee(filas)
+        R[k] = {'filas': filas, **m}
+        R[f'ok_{k}_cambiar_en_columna'] = m['n_cambiar'] >= 4 and m['columna_px'] is not None and m['columna_px'] <= 1
+        R[f'ok_{k}_montos_dentro'] = m['peor_sale_px'] is not None and m['peor_sale_px'] <= 0.5
+        R[f'errores_{k}'] = errs
+    for l in ('es', 'en'):
+        filas, errs = await medir(nueva, 320, l, grandes=True)
+        R[f'info_montos_grandes_320_{l}'] = {'filas': filas, **lee(filas)}
+        R[f'errores_grandes_{l}'] = errs
+    return R
+
+if __name__ == '__main__':
+    correr('l32', caso)
