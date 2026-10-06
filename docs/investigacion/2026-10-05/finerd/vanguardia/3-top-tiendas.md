@@ -360,7 +360,7 @@ Todo «qué se ve» sale de la ficha o de reseñas. **No vi la pantalla de ningu
 
 ### Lo que la gente tica tiene instalado de verdad
 
-Los tops miden **descargas recientes**, no lo que la gente ya tiene. BN Móvil no está ni en el top 50 de Play, y tiene más de 4 millones de instalaciones [V]: ya todos lo tienen [I]. Para lo instalado sirven mejor las descargas de Play. En Costa Rica Android pesa ~69 % y iPhone ~31 % (StatCounter, por resumen [R], citado en A4).
+Los tops miden **descargas recientes**, no lo que la gente ya tiene. BN Móvil no está ni en el top 50 de Play, y tiene «1 M+» descargas (el número interno de la página dice ~4,2 millones) [V]: ya casi todos los que lo usan lo tienen [I]. Para lo instalado sirven mejor las descargas de Play. En Costa Rica Android pesa ~69 % y iPhone ~31 % (StatCounter, por resumen [R], citado en A4).
 
 | App | Qué es | Descargas en Play (rango oficial) | Número de la página (aprox.) | En Play desde | Puesto hoy: Play / App Store |
 |---|---|---|---|---|---|
@@ -385,9 +385,9 @@ Los tops miden **descargas recientes**, no lo que la gente ya tiene. BN Móvil n
 ### Lo que muestran los tops ticos
 
 1. **Banco + SINPE + clave + billetera**: así es el teléfono financiero tico [I con las listas [V]].
-2. **Apps de clave aparte**: BCR Clave Virtual (#5–6), y en el top 100 de la App Store, 7 más: DAVIbank Token, Promerica Token, Llave Digital (Caja de ANDE), Mucap Token, BCT Code+, Davivienda Token Virtual y Código MiCredix [V]. D2 vio que la gente las odia [V]. Homecoming no pide claves: **ventaja real** [I].
+2. **Apps de clave aparte**: BCR Clave Virtual (#5–6), y en el top 100 de la App Store, 7 más: DAVIbank Token, Promerica Token (lo publica Promerica de Honduras), Llave Digital (Caja de ANDE; que sea de clave lo deduzco del nombre [I]), Mucap Token, BCT Code+, Davivienda Token Virtual y Código MiCredix [V]. D2 vio que la gente las odia [V]. Homecoming no pide claves: **ventaja real** [I].
 3. **Cripto arriba**: Trust #1 en las dos tiendas, Binance #3 y #7; en el top 100 hay 7 más (OKX, Lulubit, RedotPay, SafePal, Coinbase, Cake Wallet, HashKey) [V]. En los otros 8 países, cripto no entra al top 15 [V]. **No sé por qué** [NV].
-4. **Tocar para pagar**: Google Wallet #2 en Play [V]. Apple Pay y Google Wallet llegaron a Costa Rica en 2024 (A4, [R]).
+4. **Tocar para pagar**: Google Wallet #2 en Play [V]. Según A4, Apple Pay llegó con BAC, BCR y Promerica el 2 de noviembre de 2021, y Google Wallet el 28 de febrero de 2023; BN y Popular entraron después (2023–2025).
 5. **Calcular el préstamo**: «Calculadora de préstamos Ultra» está en el #12 de Play [V]. Hay gente buscando «¿cuánto me sale la cuota?» [I].
 6. **Pagar el bus con SINPE**: «SINPE-TP: Pasajero», del BCCR, #39 en la App Store [V]. No sé desde cuándo [NV].
 
