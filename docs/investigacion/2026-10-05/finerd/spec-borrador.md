@@ -20,7 +20,7 @@ Marcas: [V] verificado en código o fuente · [I] propuesta.
 
 **Dónde cae.** Pago de deuda → «Ya pagué» (hoja llena con monto y fecha reales). Gasto con tarjeta → **no tiene destino hoy** (Homecoming no anota gastos hasta 6e9 B fase 2–3 o el presupuesto PRO): se dice y no se anota.
 
-**Android (después, misma base).** `share_target` en el manifiesto para recibir el texto compartido, y arreglar `sw.js` para que la consulta `?` no viaje a Netlify (o usar `#`) [V A3]. Solo Chrome con servicios de Google o Samsung Internet.
+**Android (después, misma base).** Lo seguro es el mismo botón «Pegar lo del banco» (copiar el SMS, pegar). `share_target` en el manifiesto para recibir texto compartido vale solo si la app de mensajes ofrece «Compartir»: la ayuda de Google Mensajes solo habla de «Reenviar» y «Copiar» (verificado el 7 oct) [NV]; y hay que arreglar `sw.js` para que la consulta `?` no viaje a Netlify (o usar `#`) [V A3]. Solo Chrome con servicios de Google o Samsung Internet.
 
 **No comprobado en iPhone:** cómo pide Safari el permiso de pegar (`navigator.clipboard.readText()` con gesto y globito; lo más simple es pegar en un campo con el menú del sistema). **Antes de aprobar:** lo pegado se valida (`okShared`/`okFile`), el comercio se escapa con `esc()` (regla 6), y el campo nuevo de referencia viaja en el respaldo 6j y pasa por la fusión. Y una cosa que no ahorra: hoy «Ya pagué» ya son 2 toques; esto trae el monto real y lo que no es la cuota, no menos toques.
 
