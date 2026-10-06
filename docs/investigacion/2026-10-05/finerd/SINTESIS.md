@@ -1,0 +1,144 @@
+# Síntesis · Investigación finerd.ai para Homecoming (5–6 oct 2026)
+
+Para Wilmer. Lo esencial de los cinco frentes, con recomendaciones y lo que no se sabe. Cada afirmación tiene su informe de origen; acá no hay fuentes nuevas. Marcas: [V] fuente primaria leída o medido · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado.
+
+**Cómo se hizo.** Un encargo tuyo (`../encargo-finerd.md`), cinco frentes, 20 agentes en la primera tanda (un informe por tema y un escéptico por informe que intentó refutarlo; sus correcciones ya están aplicadas), 5 para las capturas, 3 para las maquetas, 7 barridos de «vanguardia» con sus escépticos, y un escéptico más para D y para E. Nada se instaló, ninguna cuenta, ningún pago; `app/`, `pruebas/`, `servidor/` y el spec no se tocaron; las maquetas viven en copias.
+
+**Dos límites que pesan en todo.** (1) **No vi ni una captura de las tiendas**: `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` están bloqueados y no rodeé el bloqueo; lo visual de 27 apps sale de texto, salvo finerd (tus 4 capturas) y tres bancos ticos (sus guías). (2) **Nada está comprobado en iPhone**: las automatizaciones, las maquetas y las capturas de Homecoming son de Chromium y del WebKit de Playwright.
+
+---
+
+## Lo esencial (diez líneas)
+
+1. **finerd no lee el banco.** En iPhone usa Atajos: un atajo listo y una automatización con el disparador «Transacción» de Wallet (Apple Pay) y, desde iOS 27, «Notificación» (el aviso del banco). Lo que captura va a su servidor y a OpenAI; es Pro, USD 14,99 al mes [V notas de versión, tus capturas, WWDC26].
+2. **Lo que llega por Wallet es poco** (banco, comercio, monto) y **solo Apple Pay**: no SINPE Móvil, no tarjeta física. Que un banco tico le mande comercio y monto a Wallet: [NV].
+3. **En iPhone, cero toques es imposible para una PWA sin servidor.** Un enlace desde otra app abre Safari, no la app instalada [V webkit.org]. El único camino sin servidor tiene 2–3 toques (copiar + «Abrir app» + «Pegar») y depende de **una prueba de un minuto en tu iPhone** [R la lista de «Abrir app»].
+4. **En Android sí se puede compartir el SMS o el aviso a Homecoming** sin app nativa (Web Share Target), pero solo con Chrome o Samsung Internet, y hay que arreglar antes el `sw.js` [V]. Automático de verdad: MacroDroid/Tasker (no es para el barbero) o app nativa.
+5. **Lo que sirve ya, en los dos sistemas:** «Pegar lo del banco» + lista «Por confirmar» (nada se guarda sin un toque). La ley fija el orden del aviso y el monto va después de «Monto» en 38 de 38 correos de BAC [V]; faltan SMS reales.
+6. **De finerd y parecidas, ocho cosas chicas**, sin servidor ni cuenta (B §3): «Por confirmar», cuadrar con el estado de cuenta, ocultar montos, «cómo se paga» con Copiar, recordar nombres, pegar la lista de deudas, atajos del ícono en Android. Lo demás (banco, IA, Siri, widgets) no se puede o no conviene.
+7. **Idiomas:** finerd pasó a 29 el 3 de octubre, sin rastro público de cómo [NV]. Homecoming puede ir a N en un solo archivo (+16 KB gzip por idioma), pero antes hay que limpiar ~20 lugares que asumen solo `es`/`en` y los plurales con regex; tercer idioma ≈ 1–2 semanas, los siguientes 3–5 días cada uno [V código · I horas].
+8. **¿Está al nivel?** Sí en lo que importa a este público, y por encima en cuatro cosas que ninguna de las 27 tiene juntas (horas, plan al frente, arte tico, sin cuenta). Por debajo en tres medibles: 3–4 veces más palabras por pantalla que finerd, sin avance por deuda, pulido (encabezados, horas a 17 px, «Más abajo» tapa texto). Movimiento y texto al 200 %: [NV].
+9. **La competencia real es Tabs**, app tica de agosto de 2026 (voseo, colones, sin cuenta, local, Pro ₡3 100 pago único), #61 de Finanzas en tu App Store [V ficha de Play, sin capturas].
+10. **Tres direcciones de interfaz maquetadas en copias** (E): «Un número» (9–13 h, lo que menos rompe), «Lista» tipo WhatsApp (22–32 h, pierde el arte), «Arte adelante» (14–20 h más arte nuevo, esconde deudas). Recomiendo E1 como base y probar la tarjeta de Hoy de E3 con 5 personas. Nada se construye sin spec y sin tu visto bueno.
+
+---
+
+## A · Pagos que se anotan solos (`A-pagos-solos.md`; A1–A4; `capturas-wilmer/A-mecanismo.md`)
+
+| Camino | Toques por pago | Qué ve quién | Robusto si el banco cambia el texto | Choca con 6j («nosotros no la podemos abrir») | Marca |
+|---|---|---|---|---|---|
+| **iPhone · Atajo que copia y abre Homecoming, vos tocás «Pegar»** | 2–3 | Nadie afuera; el texto queda en tu portapapeles un momento | Sí: la app lee monto y nombre; si no entiende, pide el monto | No | [R] que «Abrir app» liste la PWA; probar |
+| iPhone · Atajo que abre un enlace con el dato | — | — | — | — | **Refutado**: abre Safari, no la app instalada [V] |
+| iPhone · App nativa con App Intents | 0 | Apple y vos | Sí | No, pero es otro producto: US$99/año, Mac, revisión, quizá cuenta de empresa | [V guías] |
+| iPhone o Android · Buzón en un servidor | 0 | **El servidor ve montos y comercios sin cifrar** | Sí | **Sí**: rompe 6j | [V spec] |
+| **Android · Compartir el SMS o aviso a Homecoming (Web Share Target)** | 2 | Nadie afuera | Sí | No | [V Chrome/web.dev]; solo Chrome con GMS o Samsung; `sw.js` por arreglar |
+| Android · MacroDroid/Tasker que lee la notificación y comparte | 0 después de 14–18 toques de configuración | La app de automatización lee **todas** tus notificaciones | Depende de la regla | No | [V/R] no es para el barbero |
+| Android · App nativa (TWA + lector de notificaciones) | 0 | Google y vos | Sí | No | [V] Play US$25, 12 personas × 14 días |
+| Correo | — | Sin servidor nadie puede leer tu correo desde una PWA; con servidor, rompe 6j | — | — | [V] |
+
+**Dónde cae en Homecoming** (6l R, 6k): un pago de deuda es un «Ya pagué» (la hoja ya viene llena; lo pegado pone monto y fecha reales). Un gasto con Apple Pay **no tiene dónde caer** hoy: Homecoming no anota gastos hasta la fase 2–3 de 6e9 B o el presupuesto PRO. Duplicados: guardar la referencia del banco o monto+fecha+comercio y avisar «Ya anotaste un pago igual hoy». El texto pegado no se guarda; solo el pago.
+
+**Lo que decide todo: 10 minutos en tu iPhone** (A §6): versión de iOS; Atajos → «Abrir app» → ¿aparece Homecoming y abre la app instalada o Safari?; Wallet tras pagar con tu tarjeta tica → ¿comercio y monto?; Automatización → ¿«Transacción», «Notificación», «Mensaje»?; un atajo «Texto → Copiar → Abrir app Homecoming» → ¿sale el globito «Pegar»?; y las capturas de tu automatización de finerd. Si «Abrir app» falla, en iPhone no hay camino sin servidor y la decisión es buzón (rompe 6j), app nativa, o «Pegar».
+
+**Lo honesto para decirle a la gente:** «La app prepara lo aburrido; vos lo confirmás con un toque.»
+
+---
+
+## B · Qué más traer (`B-funciones.md`)
+
+Ocho, en orden; todas sin servidor, sin cuenta, sin datos afuera; todas pasan por el spec (regla 1):
+
+1. **«Por confirmar»**: lo pegado o compartido queda listo; un toque guarda, otro descarta (la mitad que falta de A). Medio.
+2. **Cuadrar con el estado de cuenta** una vez al mes: «¿Cuánto dice el banco que debés?»; la app corrige sin culpa. Medio; toca el motor (spec y `mathcheck.py` antes).
+3. **Ocultar montos** con un toque (enseñar la app, capturas para la beta, usarla en el bus). Bajo.
+4. **«Cómo se paga» en cada deuda**: IBAN con «Copiar» (nunca el número de tarjeta); si viaja en respaldo y CSV lo decidís vos. Bajo.
+5. **Recordar nombres** («Automercado → comida») local, sin IA. Bajo, después del 1.
+6. **Pegar tu lista de deudas** desde Excel, Notas o WhatsApp para arrancar. Medio; probar con 5 personas.
+7. **Atajos del ícono en Android** (mantener apretado → «Ya pagué» / «Pegar aviso»). Bajo; en iPhone no existe.
+8. (Ya está en v7.55) Hoy con «Ya pagué» lleno; si querés, «¿Ya pagaste? Sí / Otro monto» el día que vence.
+
+**No traer:** conectar bancos, IA para categorías o recibos, Siri/widgets (imposible en PWA), detectar suscripciones, patrimonio e inversiones, adelantos y «construir crédito», negociar cobros, varias monedas (propuesta aparte), cuenta obligatoria. Lección de las reseñas: la automatización que adivina mal da más trabajo.
+
+---
+
+## C · Idiomas (`C1-idiomas-apps.md`, `C2-idiomas-homecoming.md`)
+
+- finerd: 29 idiomas desde la 1.25.0 (3 oct 2026); cómo, sin rastro público [NV]; pista débil: Xcode 27 traduce catálogos con agentes [V Apple · I que lo usen]. Sin árabe ni hebreo (nada de derecha a izquierda). Cashew (46 idiomas, un desarrollador) usa una hoja de Google y se le nota (`{ऐप}` en hindi). Nubank: 3 idiomas pero localiza a fondo («cuotas» vs «pagos fijos»). Revolut: 24, con Lokalise y lingüistas.
+- Homecoming hoy: 862/862 claves, ~54 KB por idioma (16 con gzip). Lo que cierra la puerta no es el diccionario: `toLocaleString('en-US')` fijo, `plural()` con regex, ~20 `S.lang==='es'`, y `okFile()` que **rechaza entero un respaldo con otro idioma** [V].
+- Recomendación [I]: un solo archivo con N idiomas hasta ~10; plurales con `Intl.PluralRules`; las nueve convenciones de C2 §3 para el código nuevo desde ya (plural en la clave, nada concatenado, nada de `S.lang==='es'?`, no guardar texto traducido en los datos, seudoidioma en la prueba). No traducir con IA sin una persona nativa: el voseo y el tono no se traducen solos.
+
+---
+
+## D · ¿Está al nivel? (`D-veredicto.md`; D1–D4; `capturas-wilmer/D-interfaz.md`; `vanguardia/`)
+
+- **Por encima:** horas de vida, plan de salida al frente, arte propio tico, voseo, sin cuenta ni banco; cifra que manda (33,6 px; finerd no tiene cifra grande); claro y oscuro (en CR solo BCR lo anuncia; finerd solo oscuro); estado con palabra y ✓; primer uso sin lo que la gente odia (tokens, otra app de clave) [V].
+- **A la par:** contraste (6,6:1 día, 9,0:1 noche; finerd ≈5,3:1), tarjetas y listas como todas, íconos con palabra [V].
+- **Por debajo:** 42/41/58 palabras por pantalla contra 10–14; sin avance por deuda; densidad (dato, no meta); tres estilos de encabezado; horas a 17 px; «Más abajo» tapa texto [V].
+- **No sé:** movimiento (nadie se ve en imágenes fijas) y texto al 200 % [NV].
+- **Lo que premian Apple y Google** (vanguardia 1–2) y lo que suben en las tiendas (3): números con lectura humana, personaje que resume cómo vas, tono sin culpa, una pantalla Hoy, accesibilidad dicha, arte local, datos en el teléfono, «sin Excel» en la primera línea, anotar en segundos, pago único. Lo que es moda: Liquid Glass, IA en el teléfono, estética oscura «premium», gamificar el gasto. Los premios externos cobran: **no pagar premios** (4). *Barridos 5–7 y su síntesis: se agregan cuando lleguen.*
+- **Tabs** (RIP Wallet, ago 2026): el espejo tico. Te pido capturas de su ficha (no instalarla).
+
+---
+
+## E · Tres direcciones (`E-direcciones.md`; `maquetas/`; `imagenes/e-comparar-*`)
+
+| | E1 · Un número | E2 · Lista | E3 · Arte adelante |
+|---|---|---|---|
+| Qué | número a 56 px, un botón, lo demás en filas y tarjetas chicas, sin bordes | todo filas tipo WhatsApp; Hoy cabe en una pantalla | arte a todo el ancho en Hoy y Tu plata; deudas en carrusel |
+| Lo mejor | foco; barato; no pierde el arte | familiar; todo de un vistazo | identidad; de noche, lo más bonito |
+| Lo peor | tarjetas casi invisibles de día; dos números compiten en Deudas | pierde el arte; «Tu plan» plegado; rompe el recorrido | esconde deudas; «Ya pagué» bajo las pestañas en SE 2016; pide arte |
+| Horas con pruebas | 9–13 | 22–32 | 14–20 + arte |
+| Verificado [V] | tokens, arte, paridad, sw.js intactos; 18/18 sin desborde ni errores | igual | igual (las tarjetas 2 y 3 del carrusel quedan a la derecha a propósito) |
+
+Recomendación [I]: E1 base; E3 (solo la tarjeta de Hoy, con arte nuevo) como variante para probar con 5 personas; E2 como referencia de filas. Decisiones que piden las tres: barra de avance por deuda (mide desde que se anotó: Popular «2 %»), tarjetas sin borde, rótulos en minúscula o mayúscula, qué baja un toque en Hoy (el aviso de tasa supuesta es honestidad a la vista), «Ya pagué» albaricoque o azul, «¿Cómo funciona?» arriba o al final.
+
+---
+
+## Recomendaciones, en orden
+
+1. **Hacé las 6 pruebas de tu iPhone** (A §6) con captura de cada una, y mandá las capturas de tu automatización de finerd. Sin eso, el frente A no se cierra.
+2. **Decidí el principio:** «la app prepara, vos confirmás con un toque». Si lo aceptás, el spec recibe «Pegar lo del banco» + «Por confirmar» (B 1) y, en Android, compartir a Homecoming; el buzón en servidor y la app nativa quedan descartados hasta nuevo aviso.
+3. **Tres cosas chicas para el spec ya** (B 3, 4 y las convenciones de C2 §3): ocultar montos, «cómo se paga» con Copiar, y que el código nuevo no cierre la puerta a más idiomas. Y una decisión de comportamiento: que un respaldo con otro idioma no se rechace entero.
+4. **Interfaz:** mirá las cuatro imágenes `e-comparar-*` y respondé las 6 preguntas de E. Si E1 te convence, va a spec (6l, nota nueva), después a un enlace de prueba aparte, nunca a tu enlace.
+5. **Capturas de Tabs** y, si querés que D2–D4 tengan imágenes, agregá al acceso a red del entorno `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` (y para vanguardia: `support.apple.com`, `red-dot.org`, `ifdesign.com`, `dandad.org`, `fastcompany.com`, `ux-design-awards.com`, `webbyawards.com`, `awwwards.com`, `m3.material.io`). Se repiten solo los barridos que quedaron en [R].
+6. **No pagar premios de diseño.** Si hay plata para eso, que vaya a probar con 5 personas (D y E lo piden en cuatro lugares).
+7. **Idiomas: nada que construir.** Solo las convenciones, y un tercer idioma cuando haya una persona nativa que lo revise.
+
+---
+
+## Lo que no se sabe
+
+- Si «Abrir app» de Atajos lista una web app instalada y la abre como app [R, una fuente]. Es la prueba 2.
+- Si un banco tico manda comercio y monto a Wallet [NV]. Prueba 3.
+- Texto real de los SMS de los bancos ticos (ninguno público) [NV].
+- Cómo se ven 24 de las 27 apps, y Tabs [NV, bloqueo].
+- Si finerd tiene modo claro, y cómo hizo los 29 idiomas [NV].
+- Cómo se mueve y se siente cualquier maqueta en un iPhone real; texto al 200 % en Homecoming [NV].
+- Si el número grande de Homecoming (deuda o pago, no saldo) confunde a quien viene del banco: solo con 5 personas.
+- Las horas de E son estimaciones de agentes [I].
+
+---
+
+## Errores de esta investigación (para el registro de `docs/ESTADO.md`)
+
+1. Versiones de finerd corridas una línea en la primera lectura (el `.txt` aplanado de la App Store pone la nota antes del número): A1 y los escépticos lo corrigieron. Regla: leer el HTML (`<li>`: nota → versión → fecha), nunca el texto aplanado.
+2. Un agente imprimió 40 caracteres de la línea `const WEBP=` en su terminal (no en ningún informe). Regla: en cada prompt, la instrucción de ubicarla con `grep -n | cut -d: -f1` y de nunca usar `cat`/`sed` sobre esa línea; ya iba en los prompts siguientes.
+3. Una imagen de 573 KB (> 400 KB) salió de D1; se reemplazó por JPG de 391 KB antes de subirla. Regla: `ls -l` con umbral antes de cada commit de imágenes.
+4. Afirmaciones [V] que eran inferencias (ícono de Atajos, «solo correo» del Popular, categoría puesta por finerd): rebajadas a [I]/[NV] por los escépticos. Regla: [V] solo con la fuente abierta y citada en la misma línea.
+5. El escéptico de D4 agotó su cupo de búsquedas y no verificó los [R]. Regla: pedir primero los [R] y después el resto.
+6. El respaldo automático antes de compactar subió copias de READMEs de terceros (Cashew, APCA, Material) a `docs/respaldo-auto/8abb48eb/`: son material de referencia bajado por agentes, no entregables. Decidís vos si se quedan.
+
+---
+
+## Dónde está cada cosa
+
+`LEEME.md` lista la carpeta. Informes por frente: `A-pagos-solos.md` (con A1–A4), `B-funciones.md`, `C1-idiomas-apps.md` y `C2-idiomas-homecoming.md`, `D-veredicto.md` (con D1–D4), `E-direcciones.md` (con `maquetas/`). Escépticos en `escepticos/` y `vanguardia/escepticos/`. Lo de tus capturas en `capturas-wilmer/`. Imágenes en `imagenes/` (todas ≤ 400 KB). Lo corto, con una imagen por cosa y su pregunta: `para-wilmer.md`.
+
+---
+
+## Cómo llegué aquí
+
+- **Supuse** que lo que más te importa es A (el encargo lo dice) y que «al nivel» se mide contra las mejores apps que usa la gente tica, no contra un banco. Supuse que preferís una recomendación con sus dudas a un catálogo de opciones.
+- **Pesé más** lo medido y lo leído en fuente primaria que lo que dice el buscador; y entre lo que dicen los agentes y lo que dicen sus escépticos, a los escépticos, porque su trabajo era refutar.
+- **Dudo** sobre todo del camino iPhone de 2–3 toques (una sola fuente, sin prueba) y de las horas de E. Y de todo veredicto visual sobre apps que no vi.
+- **Sesgos:** fuentes casi todas en inglés y de EE. UU./Europa; estética de «menos es más» que empuja a E1; presión a quedar bien con el producto, que compensé poniendo el «por debajo» con cifras y el «no sé» en su propia sección. Lo tico entró por fichas, reseñas y tus capturas, no por prensa de diseño, porque eso casi no existe para la región.
