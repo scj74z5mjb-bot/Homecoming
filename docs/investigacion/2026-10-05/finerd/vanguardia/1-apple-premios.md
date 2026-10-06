@@ -22,7 +22,7 @@ No instalé ninguna app. Todo lo de la interfaz sale de textos (Apple, fichas de
 3. **La frase que mejor resume esto** es de la directora de Gentler Streak (ganadora 2024): «Statistics are just numbers. Without knowing how to interpret them, they are meaningless.» [V]. Las horas de vida de Homecoming hacen justo eso con la deuda.
 4. **La ganadora de 2026 en «Delight and Fun» es grug** [V]. Es una app chiquita: una frase por día, todo dibujado a mano, «no login. no cloud. no follow» [V]. Se parece mucho a la filosofía de Homecoming.
 5. **Arte local premiado**: Katha Room (India, finalista 2026) arma toda la interfaz con el arte gond [V]. Es justo el hueco que D3 marcó: «nadie cuenta una historia con dibujos de su país».
-6. **Moda de 2025–2026**: Liquid Glass (el vidrio nuevo de Apple), IA dentro del teléfono, visionOS y estilos retro muy cargados [V listas · I juicio]. Para Homecoming hoy, nada de eso es prioridad.
+6. **Moda de 2025–2026**: Liquid Glass (el vidrio nuevo de Apple, desde 2025 [I]), IA dentro del teléfono, visionOS y estilos retro muy cargados [V listas · I juicio]. Para Homecoming hoy, nada de eso es prioridad.
 7. **Ojo con el sesgo**: Apple premia a quien usa sus tecnologías (SwiftUI, widgets, Live Activities, Liquid Glass, Foundation Models) [V textos]. Homecoming es PWA: no puede concursar y no tiene widgets ni Live Activities en iPhone [I]. Copiamos ideas, no tecnología.
 
 ---
@@ -66,7 +66,7 @@ Lo que Apple dice que premia en cada categoría (2026) [V]:
 - **Social Impact**: «improve lives in a meaningful way».
 - **Visuals and Graphics**: imágenes, interfaces bien dibujadas y animaciones «with a distinctive and cohesive theme».
 
-### 2026 [V] (anunciados en junio de 2026)
+### 2026 [V] (la entrevista de grug tiene fecha 16 de mayo de 2026)
 
 | Categoría | Apps: ganadora · finalistas | Juegos: ganador · finalistas |
 |---|---|---|
@@ -87,7 +87,7 @@ Lo que Apple dice que premia en cada categoría (2026) [V]:
 - **Guitar Wiz**: VoiceOver, texto dinámico, más contraste y no depender del color [V].
 - **Pine Hearts** (juego): enseña sus opciones de accesibilidad «even before play begins» [V].
 - **Sago Mini Jinja's Garden** (juego, 3–6 años): «interactions that require no reading» [V].
-- **Despelote** (Ecuador): dibujos de línea sobre fotos de calle en dos tonos; un niño en Quito en 2001 [V]. Latinoamérica premiada por contar su propia historia.
+- **Despelote** (Ecuador): dibujos de línea sobre fotos de calle en dos tonos; un niño en Ecuador en 2001 [V]. Latinoamérica premiada por contar su propia historia.
 
 ### 2025 [V]
 
@@ -160,7 +160,7 @@ Lo que Apple dice que premia en cada categoría (2026) [V]:
 | Apple Arcade Game | **What the Clash?** | Katamari Damacy Rolling LIVE · PGA Tour Pro Golf |
 | Cultural Impact (6 ganadores) | **Art of Fauna · Be My Eyes · Chants of Sennaar · despelote · Focus Friend · StoryGraph** | A Space for the Unbound · Is This Seat Taken? · Retro · Venba · Whoscall · Yuka |
 
-Lo que toca a Homecoming: **Tiimo** (la app del año en iPhone; detalle abajo), **Focus Friend** («adorable cartoon Bean»), **Structured** y **Be My Eyes** (accesibilidad) [V]. **Whoscall** (Taiwán) protege de llamadas y mensajes de estafa [V nombre · I función]. Es un tema que toca a la plata.
+Lo que toca a Homecoming: **Tiimo** (la app del año en iPhone; detalle abajo), **Focus Friend** («adorable cartoon Bean»), **Structured** y **Be My Eyes** (accesibilidad) [V]. **Whoscall** protege de llamadas y mensajes de estafa [V nombre · I función y país, Taiwán]. Es un tema que toca a la plata.
 
 ### 2024 [R] (Apple Newsroom bloqueado; resumen del buscador)
 
@@ -176,7 +176,7 @@ Lo que toca a Homecoming: **Tiimo** (la app del año en iPhone; detalle abajo), 
 - Cultural Impact: **Pok Pok, Proloquo, Too Good To Go, Unpacking, Finding Hannah**.
 - Dos medios dicen que Apple nombró a la IA generativa «tendencia del año» [R].
 
-Ninguna app de finanzas en los tres años.
+Ninguna app de finanzas en los tres años [V 2025 · R 2023–2024, solo ganadores].
 
 ---
 
@@ -331,11 +331,11 @@ Todo [V] en las páginas de Apple.
 - **Por qué es vanguardia**: Apple premia una interfaz que sale de un arte de su país, no de una plantilla [V].
 - **¿Le sirve a Homecoming?** Sí, como dirección [I]. D3 encontró que ninguna app de finanzas «cuenta una historia con dibujos de su país». Homecoming ya tiene la casa tica.
 - **Patrón** [I]: que los adornos de la interfaz (bordes, separadores, fondos de tarjeta) salgan de la misma tradición que la casa. Lo haría el modelo de imagen (regla 8), con respeto y sin caricatura. Lo decide Wilmer.
-- **Dura o moda**: dura (Despelote, de Ecuador, también ganó en 2025–2026 por contar lo propio [V]).
+- **Dura o moda**: dura. Despelote, de Ecuador, va por el mismo lado: ganó Cultural Impact 2025 y es finalista ADA 2026 por contar lo propio [V].
 
 ### Otras que vale tener a mano (corto)
 
-- **Harvee** (2026): un personaje en el centro como avatar de tu estado; declara las 5 funciones de accesibilidad que dice tener [V]. 153 calificaciones: muy chica.
+- **Harvee** (2026): un personaje en el centro como avatar de tu estado. Declara 5 funciones de accesibilidad: VoiceOver, texto grande, oscuro, contraste y reducir movimiento [V]. 153 calificaciones: muy chica.
 - **Focus Friend** (Cultural Impact 2025): un frijolito teje mientras te concentrás. Si cortás, «they'll be really really sad» [V]. Más de un millón de descargas en Play [V]. Para plata, la tristeza como castigo es riesgosa [I].
 - **Structured** (2026 y 2025): 167 mil calificaciones, las 7 funciones de accesibilidad y letra para dislexia [V].
 - **Mela** y **Crouton**: el paso de ahora, resaltado y a mano [V].
@@ -356,7 +356,7 @@ Todo [V] en las páginas de Apple.
 | Accesibilidad dicha y probada | Inclusivity en los cuatro años; Speechify, Structured, Guitar Wiz | Sí. Hueco que D3 ya marcó |
 | Arte propio, a veces local | Bears Gratitude 2024, Vocabulary 2025, grug y Katha Room 2026 | Sí. Ya existe; es ventaja |
 | Datos en el teléfono, sin cuenta | How We Feel 2024, Gentler Streak, Harvee y grug 2026 | Sí. Ya es así |
-| Cero lectura para entrar | Sago Mini 2023 y 2026 | En parte: menos palabras (D-interfaz: 41–58 por pantalla) |
+| Cero lectura para entrar | Sago Mini Jinja's Garden 2026, en dos categorías [V]; la marca ya era finalista en 2023 con otra app [V] (que esa también sea sin lectura es [I]) | En parte: menos palabras (D-interfaz: 41–58 por pantalla) |
 
 ### Moda de este año (2025–2026)
 
