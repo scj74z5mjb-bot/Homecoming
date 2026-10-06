@@ -252,7 +252,7 @@ Cada «Exacto» aparece una sola vez en su archivo (lo comprobé con un script).
 
 ## Fuentes evaluadas
 
-1. **Guía de uso de Atajos** (support.apple.com/guide/shortcuts; Apple). Primaria oficial. Inglés 10.0 (iOS 27) y 9.0 (iOS 26); español de América Latina 9.0 (iOS 26); páginas sueltas de 7.0 (iOS 17) y 6.0 (iOS 16). Sesgo: explica cómo usar, no qué falla; el texto puede ir atrás de la pantalla (la de iOS 26 parece describir un flujo viejo [I]). Abierta: 196 páginas enteras más 20 variantes.
+1. **Guía de uso de Atajos** (support.apple.com/guide/shortcuts; Apple). Primaria oficial. Inglés 10.0 (iOS 27) y 9.0 (iOS 26); español de América Latina 9.0 (iOS 26); páginas sueltas de 7.0 (iOS 17) y 6.0 (iOS 16). Sesgo: explica cómo usar, no qué falla; el texto puede ir atrás de la pantalla (la de iOS 26 parece describir un flujo viejo [I]). Abierta: 196 páginas enteras más 21 variantes de versión.
 2. **Guía de uso del iPhone** (support.apple.com/guide/iphone; Apple). Primaria. «Abrir como app web», Wallet, Apple Pay, copiar y pegar entre aparatos, Atajos. Abierta.
 3. **«Bancos participantes que aceptan Apple Pay…» (109524)** (support.apple.com; Apple). Primaria para qué entidades tienen Apple Pay; no dice qué datos manda cada banco a Wallet. Abierta en español (20 jul 2026) e inglés (27 jul 2026).
 4. **Foros de desarrolladores de Apple** (developer.apple.com/forums), hilos 765516, 758053, 767596, 705889, 733604. Usuarios y desarrolladores; Apple modera. **Bloqueados** hoy con «Security Verification». Uso lo que dejó el escéptico.
