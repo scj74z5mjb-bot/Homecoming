@@ -33,8 +33,8 @@ async def main():
     await pg.click('header [data-action=home]'); await pg.wait_for_timeout(350)
     R['then_logo_today']=await pg.evaluate("tab==='today'")
     # logo durante el recorrido: spec 6l A (F2) · la capa lo bloquea (antes lo cerraba e iba a Hoy); el recorrido sigue en el mismo paso y la tarjeta se mueve
-    await pg.evaluate("startTour()"); await pg.wait_for_timeout(300); await pg.evaluate("tourStep(1)"); await pg.wait_for_timeout(300)
-    await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(150)
+    await pg.evaluate("startTour()"); await pg.wait_for_timeout(300); await pg.evaluate("tourStep(1)"); await pg.wait_for_timeout(1100)   # spec 6l T5: el viaje entre pasos dura 0,5 s y se enciende con 0,2 s (antes 0,3 s)
+    await pg.evaluate("typeof pgTo==='function'?pgTo(0):window.scrollTo(0,0)"); await pg.wait_for_timeout(150)   # spec 6l T5 (SW_QUIETA): con el recorrido abierto la página está fija (candado de T4c); se sube con pgTo
     lg=await pg.evaluate("(()=>{const r=document.querySelector('header [data-action=home]').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
     await pg.mouse.click(lg[0],lg[1]); await pg.wait_for_timeout(350)
     R['logo_blocked_during_tour']=await pg.evaluate("tab==='today'&&tourI===1&&!document.getElementById('tour').hidden&&document.getElementById('tour').classList.contains('nudge')")  # antes logo_ends_tour; spec 6l A (F2): el logo no hace nada durante el recorrido (ronda 1, M1: el nombre decía lo contrario)
