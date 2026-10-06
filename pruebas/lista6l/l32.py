@@ -1,4 +1,4 @@
-"""l32 · v7.47 (los «Cambiar» de «Hasta que te paguen» en columna) y «nada fuera de pantalla a 390, 360 y 320 px» (CLAUDE.md, Diseño),
+"""l32 · (spec 6l T6, 6 oct: el recibo se quitó; solo queda el CONTROL paso5_*) v7.47 (los «Cambiar» de «Hasta que te paguen» en columna) y «nada fuera de pantalla a 390, 360 y 320 px» (CLAUDE.md, Diseño),
 también en inglés: en el recibo de Hoy, todos los «Cambiar» empiezan en la misma columna y ningún monto se mete en el margen de la hoja.
 Con los datos de ejemplo, a 320, 360 y 390, en español y en inglés (y a 320 en inglés de noche, y a 340 en inglés).
 CONTROL paso5_*: el «Cambiar» de «Lo de más» en el paso 5 de Armá tu plan no cambia (márgenes 8 y 10 px y el monto dentro), en 320 y 390,
@@ -22,7 +22,7 @@ PASO5 = r"""()=>{const r=document.getElementById('wSum');if(!r)return null;const
   return {margen:[e.marginLeft,e.marginRight],cambiar:Math.round(ed.getBoundingClientRect().left*10)/10,
           peor_sale_px:Math.max(...[...r.querySelectorAll('strong')].map(s=>Math.round((s.getBoundingClientRect().right-R)*10)/10))}}"""
 PREP = """([l,th,g])=>{S=sample();S.lang=l;S.theme=th;if(g){S.salary=20000000;S.essentials=10000000;S.debts.forEach(d=>{d.balance*=40;d.min*=40});S.budget*=40;}
-  S.onboarded=true;S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};save(true);applyTheme();render();shUntil();}"""
+  S.onboarded=true;S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};save(true);applyTheme();render();}"""   # spec 6l T6: sin shUntil (el recibo se quitó)
 
 
 async def medir(nueva, W, lang, th='light', grandes=False):
@@ -41,7 +41,8 @@ def lee(filas):
 
 async def caso(nueva):
     R = {}
-    vistas = [(W, l, 'light') for W in (320, 360, 390) for l in ('es', 'en')] + [(320, 'en', 'dark'), (340, 'en', 'light')]
+    # spec 6l T6 opción A (6 oct): el recibo de Hoy se quitó, así que las vistas del recibo y info_montos_grandes ya no miden nada; queda el control del paso 5
+    vistas = []
     for W, l, th in vistas:
         k = f'{W}_{l}_{th}'
         filas, errs = await medir(nueva, W, l, th)
@@ -65,7 +66,7 @@ async def caso(nueva):
             R[k] = m
             R[f'ok_{k}_cambiar_sin_cambio'] = bool(m) and m['margen'] == ['8px', '10px'] and m['peor_sale_px'] <= 0.5
             R[f'errores_{k}'] = errs; await ctx.close()
-    for l in ('es', 'en'):
+    for l in ():   # spec 6l T6: sin recibo
         filas, errs = await medir(nueva, 320, l, grandes=True)
         R[f'info_montos_grandes_320_{l}'] = {'filas': filas, **lee(filas)}
         R[f'errores_grandes_{l}'] = errs

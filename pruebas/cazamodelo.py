@@ -98,7 +98,7 @@ class Modelo:
         if self.onb is not None or self.no or not self.gone_auto:
             return 0
         rem, left = self.falta()
-        if rem <= .005 or left <= .005:
+        if rem < (5000 if self.cur == '₡' else 10) - .005 or left <= .005:   # spec 6l Q decidido (2): solo si falta ₡5,000 o más ($10)
             return 0
         self.onb = {'balance': rem, 'min': self.pago(rem, left), 'first': True}
         self.gone_auto = False
@@ -115,7 +115,7 @@ def round_half_up(x):
 # --- el plan con «Faltan de anotar» (R8) ---
 def eng(d):
     return {'id': d['id'], 'name': d.get('name', ''), 'type': d.get('type'), 'balance': d['balance'], 'apr': d['apr'], 'min': d['min'],
-            'due': d['due'], 'ins': d.get('ins', 0) or 0}
+            'due': d['due'], 'ins': d.get('ins', 0) or 0, 'onb': d.get('onb') is True}   # spec 6l Q (1): «Faltan de anotar» (onb) va de última en rank
 
 
 def plan_ok(W, budget, method):

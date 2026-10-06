@@ -1,4 +1,4 @@
-"""l08 · arreglo 11 (spec 6l S), el 20 % de la bienvenida: «…o cuando esa tasa es supuesta (… o el 20 % de la bienvenida)».
+"""(spec 6l Q decidido, 5 oct: Tu plan ya no empieza por «Faltan de anotar»; ver ok_linea_empieza_por_tarjeta_sin_la_mas) l08 · arreglo 11 (spec 6l S), el 20 % de la bienvenida: «…o cuando esa tasa es supuesta (… o el 20 % de la bienvenida)».
 Bienvenida 100,000 (pago 20,000); en Deudas, «+ Agregar una deuda»: Tarjeta 70,000 al 18 %. Queda «Faltan de anotar» 30,000 con el 20 % que supuso
 la app: es la más pequeña y la de tasa más alta, así que los dos órdenes coinciden. Tu plan en Deudas dice «Con tus deudas, los dos órdenes
 cuestan casi lo mismo en intereses.» (no «la más pequeña también es la más cara»), y con «La más cara primero» la línea es la de la más pequeña
@@ -30,7 +30,9 @@ async def caso(nueva):
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
     linea = next((p for p in pc['parrafos'] if p.startswith('Primero')), '')
     R['linea_mas_cara_primero'] = linea
-    R['ok_linea_de_la_mas_pequena'] = linea.startswith('Primero Faltan de anotar, la más pequeña')
+    # spec 6l Q decidido (5 oct): lo de más nunca va a «Faltan de anotar»; Tu plan empieza por Tarjeta y, como «Faltan de anotar» es más pequeña y más cara,
+    # no dice «la más pequeña» ni «la más cara» (plan_first_only, regla que salió al construir). Antes: ok_linea_de_la_mas_pequena («Primero Faltan de anotar, la más pequeña…»)
+    R['ok_linea_empieza_por_tarjeta_sin_la_mas'] = linea.startswith('Primero Tarjeta.') and 'la más' not in linea
     R['ok_linea_sin_cobra_mas_intereses'] = 'cobra más intereses' not in pc['todo']
     R['errores'] = errs; await ctx.close(); return R
 

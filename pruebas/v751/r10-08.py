@@ -23,10 +23,12 @@ async def main():
       await pg.evaluate(ESPIA); return ctx,pg,errs
     async def toques(pg):
       out=[]
-      # 1 · «Hasta que te paguen» → fila «Gastos del año» (data-scroll=yearlyCard)
-      await pg.click('#view [data-action=until]'); await pg.wait_for_timeout(300)
-      assert await pg.evaluate("document.querySelector('#sheet [data-scroll=yearlyCard]')!==null"),'el recibo no muestra la fila de gastos del año'
-      await pg.evaluate("window.__sc=[]"); await pg.click('#sheet [data-scroll=yearlyCard]'); await pg.wait_for_timeout(400)
+      # 1 · spec 6l T6: el recibo se quitó; «Ver de dónde sale ›» de Hoy baja a «Tu mes» (data-scroll=payOrder). Antes: la fila «Gastos del año» del recibo
+      assert await pg.evaluate("document.querySelector('#view [data-action=until][data-scroll=payOrder]')!==null"),'Hoy no tiene «Ver de dónde sale ›» hacia «Tu mes»'
+      await pg.evaluate("window.__sc=[]"); await pg.click('#view [data-action=until]'); await pg.wait_for_timeout(400)
+      out.append(await pg.evaluate("window.__sc"))
+      # y desde «Tu mes», la fila «Gastos del año» (data-scroll=yearlyCard)
+      await pg.evaluate("window.__sc=[]"); await pg.click('#payOrder [data-scroll=yearlyCard]'); await pg.wait_for_timeout(400)
       out.append(await pg.evaluate("window.__sc"))
       # 2 · los otros accesos con data-scroll, si están a la vista en Hoy
       for sel in ('[data-scroll=payList]','[data-scroll=agui]'):
