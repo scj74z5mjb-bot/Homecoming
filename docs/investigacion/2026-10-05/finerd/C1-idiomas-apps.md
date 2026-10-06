@@ -6,10 +6,12 @@
 
 *Corregido el 6 oct con el veredicto del escéptico (`escepticos/C1-idiomas-apps.md`): Xcode 27, lista de versiones cortada, ruso y tailandés, `okFile` rechaza el archivo, nombres de la deuda de la bienvenida, `t()` sin respaldo, detalles de Intl y de Cashew.*
 
+*Verificado el 7 oct con fuentes que Wilmer abrió (C1-blog-finerd-verificado.md): 9 cambios.*
+
 - finerd pasó a 29 idiomas en la **versión 1.25.0, del 3 de octubre de 2026** (tres días antes de este informe), no en junio. [V] (App Store: la nota va antes de la etiqueta «1.25.0 · 2d ago»; la que aparece después de «1.7.1 · Jun 8» es el recuadro «What's New» de la versión actual, que en el HTML va después del historial). Ojo: corrige lo que se venía diciendo.
-- **Cómo lo hicieron: no hay rastro público.** Su blog está bloqueado y el buscador no indexa nada. [NV]
+- **Cómo lo hicieron: no hay rastro público.** Su blog (blog.finerd.ai, leído el 6 oct) no habla de la app ni de cómo la tradujeron. [NV] Lo que sí muestra es cómo tratan su propio contenido: una entrada salió en 24 idiomas entre el 15 y el 16 set, 20 de ellas en 37 minutos, en tandas con 41–42 s entre una y otra, y con errores de letra. [V] Calza con traducción automática publicada con un script y sin revisar, pero es el blog, no la app. [I] Detalle en `C1-blog-finerd-verificado.md`.
 - Una pista, débil, y es inferencia: Apple presentó en la WWDC26 la sesión «Translate your app using agents in Xcode»: desde **Xcode 27**, Xcode traduce los String Catalogs con agentes, en lotes, con contexto del código. [V] finerd ya compilaba para iOS 27 desde la 1.23.0 (17 set) y sumó 20 idiomas el 3 oct. Calza en fechas, pero desde 2024 hay otras herramientas de IA para eso [R]: **no hay prueba de que lo hayan usado**. [I]
-- Lo que sí se ve en su lista: **no hay árabe ni hebreo** (nada de derecha a izquierda), ni ruso, y el español es uno solo («Spanish», sin variante de Latinoamérica). [V] Evitan derecha a izquierda, lo más caro de diseñar. [I] Pero traen tailandés, que Apple pone de ejemplo de letra que se corta [V], y dejan fuera el ruso aunque traen ucraniano, con la misma letra: lo del ruso no es por diseño. [I]
+- Lo que sí se ve en su lista: **no hay árabe ni hebreo** (nada de derecha a izquierda), ni ruso, y el español es uno solo («Spanish», sin variante de Latinoamérica). [V] (En su blog, el español es de España: cita seg-social.es y agenciatributaria.es [V]; que la app también, [NV].) Evitan derecha a izquierda, lo más caro de diseñar. [I] Pero traen tailandés, que Apple pone de ejemplo de letra que se corta [V], y dejan fuera el ruso aunque traen ucraniano, con la misma letra: lo del ruso no es por diseño. [I]
 - Las apps chicas hacen lo mismo con menos herramienta de lo que uno cree: **Cashew** (46 idiomas en la tienda, un desarrollador) usa **una hoja de Google** y un script de Python que la baja y genera un JSON por idioma. [V] Y se le nota: en hindi tradujeron la variable `{app}` como `{ऐप}` en 6 frases. [V] Error típico de traducción automática sin revisar. [I]
 - Contraste: **Nubank**, enorme, tiene **3 idiomas** (inglés, portugués, español) pero localiza a fondo: «pagos fijos» en México, «cuotas» en Colombia, tú o usted según país. [V] lista · [R] artículo. **Revolut**: 24 idiomas, Lokalise, lingüistas propios más dos agencias. [V] lista · [R] proceso.
 - Para Homecoming: hoy tiene 862 claves, ~6 900 palabras en español, paridad 1:1 de claves. [V] (medido en la copia v7.55). Lo que cerraría la puerta no es el diccionario: son **`toLocaleString('en-US')` fijo en la plata, un `plural()` que arregla «1 meses» con expresiones regulares y 14 comparaciones con `S.lang`**. [V] Ver «Qué deja la puerta abierta».
@@ -21,12 +23,12 @@
 | 29 idiomas: inglés, catalán, croata, checo, danés, neerlandés, finés, francés, alemán, griego, húngaro, indonesio, italiano, japonés, coreano, malayo, noruego bokmål, polaco, portugués, rumano, chino simplificado, eslovaco, español, sueco, tailandés, chino tradicional, turco, ucraniano, vietnamita | [V] | App Store, sección Información |
 | Nota: «finerd is now available in 20 additional languages, including Dutch, Swedish, Turkish, Japanese, Korean, and Chinese — 29 languages in total.» | [V] | App Store, versión 1.25.0 (3 oct 2026) |
 | Primera versión en la lista: 1.7.1, 8 jun 2026; la lista trae 25 versiones y está cortada (la app es anterior) | [V] | App Store, historial |
-| El sitio solo tiene EN y UA | [V] | finerd-home.html (botón «EN») |
+| El sitio y el blog solo tienen EN y UA como idiomas visibles; el blog guarda además 33 entradas en 22 idiomas que dan 404 | [V] | finerd-home.html (botón «EN»); blog.finerd.ai (configuración de Wix y lista de entradas, 6 oct) |
 | Requiere iOS 26; 1,2 GB | [V] | App Store |
-| Herramienta, proveedor, si hubo revisión humana | [NV] | nada público; blog.finerd.ai bloqueado |
-| Que usaron los agentes de Xcode 27 | [I] | solo coincidencia de fechas y requisitos |
+| Herramienta, proveedor, si hubo revisión humana | [NV] | nada público; el blog (leído 6 oct) no lo dice. En el blog, 33 traducciones de una entrada en ~20 h y con errores [V]; que la app se tradujera igual, [I] |
+| Que usaron los agentes de Xcode 27 | [I] | solo coincidencia de fechas y requisitos; el blog no menciona Xcode ni Apple |
 
-Dato raro: 9 idiomas antes (inglés, ucraniano y 7 más) y 20 de golpe. Con traducción humana eso son semanas y miles de dólares; con un modelo, horas. [I]
+Dato raro: 9 idiomas antes (inglés, ucraniano y 7 más) y 20 de golpe. Con traducción humana eso son semanas y miles de dólares; con un modelo, horas. [I] Su blog hizo algo parecido con su propio contenido: 33 versiones en 22 idiomas en unas 20 horas (15–16 set). [V]
 
 ## 2 · Otras apps
 
@@ -189,10 +191,11 @@ No guardé capturas. No hacían falta para este tema y así no copio nada de ter
 14. **Revolut: casos de Lokalise, entrevista en Blend, charla en LocWorld, nota en EIN Presswire, blog en Medium**. Marketing de proveedores y de Revolut. Todo bloqueado: [R].
 15. **Precios de traducción**: Smartling, Localize, Tomedes, Polilingua y otros. Agencias que venden eso: tiran a precios altos y a recomendar revisión humana. Solo resumen [R].
 16. **«Alemán +30 %, finés +50 %»**: blogs de SimpleLocalize, LocaleProof y otros. Secundarios [R]; los contrasté con mi medición de Cashew.
+17. **blog.finerd.ai** (índice, 6 entradas visibles, feed RSS, mapas del sitio y la lista de entradas que pide la misma página). Blog de la empresa: marketing en primera persona, sin autor con nombre. Primaria para lo que publican y cuándo; no dice nada de cómo tradujeron la app. Abierto el 6 oct. Ver `C1-blog-finerd-verificado.md`.
 
 ## Hosts bloqueados
 
-- blog.finerd.ai (sin indexar en el buscador)
+- blog.finerd.ai: abrió el 6 oct (Wilmer lo agregó). Su página «What's New» no carga: el contenido viene de static.parastorage.com y siteassets.parastorage.com (403).
 - github.com (403) y api.github.com (403); raw.githubusercontent.com sí abrió
 - medium.com (blog de Revolut)
 - www.getblend.com, locworld.com, www.einnews.com (Revolut)
@@ -205,7 +208,7 @@ No guardé capturas. No hacían falta para este tema y así no copio nada de ter
 
 ## Lo que no sé
 
-- Cómo tradujo finerd sus 20 idiomas nuevos, y si alguien los revisó.
+- Cómo tradujo finerd sus 20 idiomas nuevos, y si alguien los revisó. El blog tampoco lo dice.
 - Qué herramienta usan Monefy, Spendee y Money Manager.
 - Cómo detecta Cashew el idioma (no pude listar su código).
 - Si Safari en iPhone da los mismos resultados de Intl que Node (espacio de miles en es-CR, «₡»): **no comprobado en iPhone**.

@@ -6,6 +6,8 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 
 *Corregido el 5 oct con el veredicto del escéptico (`escepticos/A1-finerd-hechos.md`): tamaño real en iPhone (Ucrania), fechas de Apple Pay por banco, el camino viejo no sirve para una PWA, y matices de [V] a [I].*
 
+*Verificado el 7 oct con fuentes que Wilmer abrió (C1-blog-finerd-verificado.md): 8 cambios.*
+
 - finerd es una app de finanzas para gente que ya sabe de finanzas y quiere control total. Es lo contrario del público de Homecoming. [V]
 - La hace Finerd Inc. (dirección en Florida, ley de Delaware), un equipo ucraniano que viene de la app **Saldo**. La web lo dice en ucraniano: «¿Por qué Saldo no se actualiza? Porque estábamos construyendo finerd». [V]
 - Cuesta **USD 14,99 al mes** en EE. UU. y en Costa Rica (34 días gratis). En Ucrania, USD 4,99. [V]
@@ -24,7 +26,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 | Para quién | «financially-savvy individuals who want full control of their complex finances» | [V] términos |
 | Empresa | Finerd Inc., file number 10064820, 1111 Oakfield Dr, Brandon, FL 33511 | [V] términos, privacidad, Play |
 | Ley aplicable | Delaware | [V] términos |
-| Equipo | Ucraniano; viene de Saldo Apps; fundador Radomir Novkovich | [V] Saldo en web y Play; que el equipo sea ucraniano, [I fuerte]; [R] fundador |
+| Equipo | Ucraniano; viene de Saldo Apps; fundador Radomir Novkovich | [V] Saldo en web y Play; que el equipo sea ucraniano, [I fuerte] (su blog nació en ucraniano: primera entrada y descripción del feed [V]); [R] fundador |
 | Inversión | USD 1 M de FRACTAL (octubre 2025) + ~1 M del fundador | [R] prensa |
 | Inicio del desarrollo | inicios de 2025 | [R] prensa |
 | Política de privacidad vigente desde | 13 jul 2025 (que sea la primera, [I]) | [V] privacidad |
@@ -59,7 +61,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
   - «Every Apple Pay tap and every payment notification from your bank becomes a transaction in finerd»;
   - suscripciones, presupuestos, pronóstico a 10 o 20 años, finanzas en pareja con partes privadas, deudas entre amigos y CheckPie (dividir la cuenta del restaurante con un enlace);
   - IA externa por MCP.
-- Contradicción [V]: Play dice «Budgets don't work. We choose to forecast instead.», pero pricing y App Store ofrecen presupuestos.
+- Contradicción [V]: Play dice «Budgets don't work. We choose to forecast instead.», pero pricing y App Store ofrecen presupuestos. El blog (17 set) le da otra vuelta: compara el presupuesto clásico con una membresía de gimnasio que se deja de usar, y enseña a que un asistente lo escriba solo cada lunes. [V]
 - [I] Para Homecoming: es el público opuesto. finerd vende complejidad («obsessive», «nerd»); Homecoming vende simpleza.
 
 ## 2. Empresa, país, lanzamiento, plataformas, tamaño
@@ -176,6 +178,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 - Privacidad [V]: «We track your activity on the other websites and applications… To understand how you found FINERD» (con consentimiento). También pide la lista de contactos.
 - Etiqueta de privacidad de la App Store, ligado a vos [V]: datos financieros, contacto, contactos, «Emails or Text Messages», fotos, identificadores, uso y diagnóstico.
 - Play [V]: «This app may share these data types with third parties: Messages, Photos and videos and 3 others».
+- Otra salida, fuera de la lista de data-and-ai: si el usuario conecta un asistente por MCP, sus datos van también a los servidores de ese asistente. El blog (17 set) promueve hacerlo cada semana, sin abrir la app. [V] blog · [I] lo que implica.
 - [I] Contraste con Homecoming: allá todo vive en el teléfono y el respaldo va cifrado de punta a punta (spec 6j). finerd eligió lo opuesto, y lo justifica.
 
 ## 7. Términos: ¿prohíben copiar ideas?
@@ -203,7 +206,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 - No hay ruso. [V] Calza con la postura de sus términos. [I]
 - Solo un español («Spanish»), sin variante latina. La ficha de CR usa tú. [V]
 - La web solo viene en EN y UA. [V]
-- Cómo traducen 20 idiomas de un golpe: no lo dicen. [NV] [I] Probablemente con traducción automática o IA.
+- Cómo traducen 20 idiomas de un golpe: no lo dicen, tampoco en su blog (leído el 6 oct). [NV] [I] Probablemente con traducción automática o IA. Apoyo indirecto: en el blog, una entrada salió en 24 idiomas en dos días, en tandas con 41–42 s entre una y otra y con errores de letra [V]; eso es el blog, no la app [I].
 
 ## 9. Reseñas y tamaño real
 
@@ -218,7 +221,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 - **App Store** [V]: EE. UU. 1 calificación (5,0), sin reseñas escritas visibles; CR 0.
 - **Lo que critican:** precio y paywall, crear un movimiento a mano (muchas pantallas), «comercio desconocido» en vez de categoría, pérdida de la simpleza de Saldo.
 - **Lo que elogian:** categorías automáticas, integraciones, escaneo de recibos.
-- [I] El producto real es chico: menos de mil instalaciones en Android; en iPhone, casi todo en Ucrania (71 calificaciones, puesto 174 en Finanzas). Su base son usuarios de Saldo en Ucrania. Saldo tuvo 75k+ descargas en Play. [R] La web, en cambio, apunta al mercado de EE. UU. (se compara con Monarch).
+- [I] El producto real es chico: menos de mil instalaciones en Android; en iPhone, casi todo en Ucrania (71 calificaciones, puesto 174 en Finanzas). Su base son usuarios de Saldo en Ucrania. Saldo tuvo 75k+ descargas en Play. [R] La web, en cambio, apunta al mercado de EE. UU. (se compara con Monarch). Su blog también es chico: 39 entradas, la última del 17 set, y 50 vistas en total al 6 oct según el contador de Wix. [V] Las entradas en inglés hablan de EE. UU. (401(k), ssa.gov); las traducciones citan las pensiones de países de la UE (España, Italia, Países Bajos, Suecia y otros). [V]
 - [I] Lección para Homecoming: los usuarios castigaron que crear un movimiento tome muchas pantallas y que la app se haya vuelto más compleja. Eso confirma la regla de la simpleza.
 
 ## 10. MCP e IA: «finerd in Claude/ChatGPT»
@@ -229,6 +232,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 - Página «agent»: «Your AI is smart, but it doesn't know your money… finerd plugs your finances into it», «with every figure computed by finerd». [V]
   - Ejemplos: «When can I stop working?», «Laid off tomorrow. How long?», «Roast my spending. Be brutal.» [V]
 - Monarch-vs-finerd justifica no tener un chat propio: con MCP, el usuario recibe el modelo nuevo apenas su cliente lo adopta. [V]
+- El blog de la empresa (17 set 2026) lo muestra en uso, con escritura: un asistente externo programado lee cada lunes movimientos, presupuestos, reportes y pagos recurrentes, y escribe el presupuesto del mes siguiente («I don't open the app to do this anymore»). [V] blog, marketing.
 - Es parte de Pro («Ask Claude and ChatGPT about your money»). [V]
 - [I] Para Homecoming no aplica: no hay servidor con datos del usuario. Sería contrario al modelo local y cifrado.
 
@@ -253,13 +257,14 @@ No guardé imágenes para este informe. Para estos hechos bastaban el texto y la
 13. **LinkedIn y Crunchbase** (Novkovich). Perfiles que llena el interesado. Solo vi el título en el buscador.
 14. **Salt Edge, coverage**. Proveedor. Solo vi el resumen del buscador.
 15. **Apple Pay en Costa Rica** (apple.com/la, support.apple.com, delfino.cr, crhoy). Apple es primaria, pero está bloqueada. Solo vi el resumen.
+16. **blog.finerd.ai** (6 entradas visibles, feed RSS, mapas del sitio y la lista de las 39 entradas que pide la misma página). Blog de la empresa: marketing en primera persona, sin autor con nombre. Primaria para lo que publican; no toca automatizaciones, privacidad ni precios. Abierto el 6 oct. Ver `C1-blog-finerd-verificado.md`.
 
 ## Hosts bloqueados
 
 - `api.finerd.ai` (precio vivo por región), con curl: 403 del proxy.
 - `www.apple.com` (bancos de Apple Pay en CR) y `support.apple.com` (Atajos, países de Apple Pay).
 - `www.vestbee.com`, `scroll.media`, `inventure.com.ua`, `mezha.ua` (prensa sobre la empresa).
-- `blog.finerd.ai` y `app.finerd.ai` (ya se sabían bloqueados; no los intenté).
+- `app.finerd.ai` (403 el 6 oct). `blog.finerd.ai` abrió el 6 oct: ver `C1-blog-finerd-verificado.md`. Su página «What's New» no carga porque el contenido viene de `static.parastorage.com` y `siteassets.parastorage.com` (403).
 - No intenté rodear ninguno.
 
 ## Lo que no sé
