@@ -63,7 +63,7 @@
 | Resultados de la prueba del prototipo | https://claude.ai/artifact/BZButdaEDYUjUm6kB3gnjf | `docs/investigacion/2026-10-02/prototipo-6l/pagina/gen.py` genera el HTML desde `datos.json`; las imágenes y videos salen de los informes |
 | Abanico de opciones de simplificar | https://claude.ai/artifact/6bbHrxc6VnHYDEmVcHSuRe | versión 2, con imágenes embebidas y zoom |
 | Voces (presupuesto, dos rondas) | https://claude.ai/artifact/6ppsezodMUVsdcLKcfsiYF | versión 4 |
-| Investigación finerd («finerd y Homecoming», 6 oct) | https://claude.ai/artifact/Kw4cUxcE3Uzg1FNuaQTcmX | `docs/investigacion/2026-10-05/finerd/pagina/` (`imgs.py` + `build.py` → HTML con 19 imágenes embebidas; texto en `build.py`; publicar a la misma URL) |
+| Investigación finerd y servidor («finerd y Homecoming», versión 3, 6 oct) | https://claude.ai/artifact/Kw4cUxcE3Uzg1FNuaQTcmX | `docs/investigacion/2026-10-05/finerd/pagina/`: `build.py` lee `../servidor/escenarios.json` y «En corto» de `../servidor/SINTESIS-servidor.md` (`FINERD_SERVIDOR` si se corre fuera del repo); `verificar.py` y `prueba_visor.py` tienen que dar OK; publicar a la misma URL |
 
 El prototipo publicado es la app misma como página principal (sin iframe ni saltos de archivo: la v2 con iframe se iba para abajo en iPhone y la v3 con salto no cargaba en el visor), sin sus etiquetas doctype/html/head/body, sin service worker ni manifiesto. Arriba lleva una barra «Prototipo · no es tu app», un selector A–E de la forma de destacar el monto (arranca en D) y «De cero» con confirmación propia. Las descargas (CSV, .ics, respaldo) no funcionan dentro del visor. **Pendiente de Wilmer:** confirmar en su iPhone que la v5 carga y ya no se va para abajo (la causa nunca se reprodujo), y ver la etiqueta D en el enlace de prueba antes de pasarla a su enlace.
 
@@ -82,6 +82,7 @@ El prototipo publicado es la app misma como página principal (sin iframe ni sal
 ---
 
 - **Investigación finerd cerrada (6 oct, rama `claude/investigacion-finerd` @ `ff73ebe`, sesión aparte):** entrega en `docs/investigacion/2026-10-05/finerd/` (empezar por `para-wilmer.md`, 10 imágenes con su pregunta; después `SINTESIS.md` y `LEEME.md`); cuatro pasadas de `revisor-entrega` aplicadas; las 128 imágenes se muestran dentro de los informes. Espera a Wilmer: pruebas 1, 2 y 4 de A §6 en su iPhone (3 minutos; la 2 decide si el atajo abre la app), capturas de su automatización de finerd, las 6 preguntas de E (E1 recomendada como base), confirmar la nota de modelos del 6 oct (§7) y decidir si se borra `docs/respaldo-auto/8abb48eb/` (textos de terceros que subió el hook). `spec-borrador.md` solo tiene 7 puntos listos para pasar al spec cuando él diga.
+- **Servidor (6 oct, Wilmer: «el servidor tiene que ir»):** `docs/investigacion/2026-10-05/finerd/servidor/SINTESIS-servidor.md` (once escenarios, fases 0–3, costo y 13 decisiones; revisada por el modelo grande: 2 bloquean, 11 arreglar, 15 notas, todo aplicado). Primero, sin servidor: «¿Ya pagaste?», «Pegar» y «Por confirmar». Después, buzón sellado con atajo de iPhone, solo si pasa la prueba 3 (con el POST). Correo reenviado: fruto bajo; en Gmail personal no se automatiza. Esperan a Wilmer: decisiones 1 (a/b/c), 2 y 12 (26–31 toques), dominio propio, gratis o PRO. Prototipos en `servidor/prototipos/` (el sellado corre: 34 casos).
 
 ## 6. Decisiones de Wilmer pendientes
 

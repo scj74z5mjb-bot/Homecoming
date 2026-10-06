@@ -246,7 +246,7 @@ exigir("**" not in raw.replace("**/", ""), "quedó un ** de Markdown sin convert
 for marca, expl in (("[V]", "leído"), ("[R]", "resumen"), ("[I]", "inferencia"), ("[NV]", "no verificado")):
     exigir(re.search(re.escape(marca) + r" " + expl, texto) is not None, f"la leyenda no explica {marca}")
 for frase in ["La investigación de finerd (antes del servidor)",
-              "Lo de pagos de esta parte supone que el servidor no veía nada; con servidor manda la sección de arriba.",
+              "Esta parte es de antes del servidor y contaba los toques con otra regla (copiar el mensaje contaba). Mandan los toques y los caminos de arriba.",
               "Las 13 decisiones de arriba (empezá por la 1, la 2 y la 12)",
               "Las 5 pruebas en tu teléfono de arriba (la 3 decide el buzón)",
               "¿Tenés dominio propio? Solo el correo reenviado lo pide.",

@@ -37,7 +37,7 @@ Reemplaza los seis caminos de A5. **Una regla de toques para los once:** desde q
 - **4–5:** el aviso entero un instante; guarda el sobre ≤14 días; hora, tamaño, IP. Netlify (nota).
 - **6:** dirección de push, días y horas **en claro**; sin deuda ni monto; más que (b). Netlify; Apple no pide cuenta de desarrollador [V]; costo directo 0 [I].
 - **7–9:** el correo entero; también lo ven tu proveedor de correo y Cloudflare. Cloudflare 0 (US$5 si el CPU pasa 10 ms); dominio: `.cr` ≈ US$6 al mes [R], `.com` ≈ US$1 [NV].
-- **10–11:** comercio, monto, tarjeta / lo que muestre la app. Netlify.
+- **10–11:** comercio, monto, tarjeta / lo que muestre la app, un instante; guarda el sobre sellado. Netlify.
 
 **Costo [R, tarifas de Netlify; docs bloqueadas]:** lo nuevo (funciones, Blobs, push) suma 22 / 184 / 1.802 créditos al mes con 100 / 1.000 / 10.000 personas: de US$0,15 a US$18. Todo junto, con 4–12 versiones al mes: US$1–6, 10–25 y 41–91; el dominio (US$1–6) va solo si hay correo reenviado. Con 30 versiones al mes, el ritmo de hoy: unos US$9, 20 y 170 solo de Netlify, casi todo por el peso de la app (3,77 MB comprimida) y los deploys, que ya se pagan hoy [I, `costos.py` de S5].
 
@@ -45,7 +45,7 @@ Reemplaza los seis caminos de A5. **Una regla de toques para los once:** desde q
 
 1. Al activar, tu teléfono crea un candado (se reparte) y una llave (no sale nunca). Al registrar, el servidor recibe el candado y las huellas de dos códigos: el de depositar va en el atajo; el de recoger lo usa la app al bajar y no se guarda en el servidor.
 2. Pegás el código al instalar el atajo, que manda el aviso del banco al servidor.
-3. El servidor lo lee un instante, tira lo que parece código de seguridad, lo cierra con el candado y guarda solo el sobre.
+3. El servidor lo lee un instante, tira lo que parece código de seguridad, lo cierra con el candado y guarda solo el sobre, más la hora, el tamaño y la IP de la llegada. El aviso no queda guardado abierto.
 4. Al abrir la app, baja los sobres, los abre con tu llave y lee monto, fecha, comercio y referencia, no el correo entero.
 5. Al bajarlo, el teléfono guarda lo leído en «Por confirmar» y el servidor borra el sobre. Vos tocás «Anotar» o «Descartar»; solo con «Anotar» entra al plan. Si el teléfono no lo baja en 14 días, el servidor lo borra. Ojo: quien escriba en el almacén mete sobres que abren bien («Pago aplicado ₡900.000»); solo lo frena tu toque.
 6. «Apagar» borra el buzón; hay que borrar también la automatización en Atajos, o el iPhone sigue mandando avisos que nadie guarda.
@@ -54,11 +54,11 @@ Probado [V, reproduje 34 en Node y 27 en Chromium]: la llave equivocada y un byt
 
 ## Por fases
 
-**Fase 0, decidir y escribir.** Reescribir 6j («Nosotros no la podemos abrir» vale solo para el respaldo), 6e9 B («Nunca… Atajo de iOS», «No entra: push»; «Solo leemos lo que vos pegás. Nada sale del teléfono.» vale para «Pegar», no para el buzón) y la pantalla «Pagos que llegan solos». *La destraba:* tus decisiones 1–6 y 11.
+**Fase 0, decidir y escribir.** Reescribir 6j («Nosotros no la podemos abrir» vale solo para el respaldo), 6e9 B («Nunca… Atajo de iOS», «No entra: push»; «Solo leemos lo que vos pegás. Nada sale del teléfono.» vale para «Pegar», no para el buzón) y la pantalla «Pagos que llegan solos». *La destraba:* tus decisiones 1–6, 11 y 12.
 
 **Fase 1, sin servidor nuevo.** Hoja «Por confirmar», botón «Pegar» con lector por banco, tarjeta «¿Ya pagaste?» en Hoy y `sw.js` arreglado si hay compartir. Pruebas que pueden fallar: lector contra muestras reales, `mathcheck` con el pago anotado y que pegar no cambie saldos hasta anotar. *La destraba:* las 15 muestras de 5 bancos de 6e9 B.
 
-**Fase 2, buzón y atajo de iPhone.** Servidor (7 rutas, tope atómico, barrido) con srv-1 arreglado primero (el servidor responde «guardado» aunque Netlify no haya guardado; el aviso se perdería sin que nadie se entere). Pruebas que fallan con los prototipos [V]: 20 depósitos a la vez pasan el tope; cambiar código con carrera deja los dos códigos en 401; un correo de 9 KB da 413. *La destraba:* fase 0, tu prueba de 15 minutos con el POST y Netlify real, en enlace aparte (regla 12).
+**Fase 2, buzón y atajo de iPhone.** Servidor (7 rutas, tope atómico, barrido) con srv-1 arreglado primero (el servidor responde «guardado» aunque Netlify no haya guardado; el aviso se perdería sin que nadie se entere). Pruebas que fallan con los prototipos [V]: con 100 avisos esperando, 20 depósitos a la vez dejan 119; cambiar código con carrera deja los dos códigos en 401; un correo de 9 KB da 413. *La destraba:* fase 0, tu prueba de 15 minutos con el POST y Netlify real, en enlace aparte (regla 12).
 
 **Fase 3, con compuerta cada una.** *Push:* 3 rutas, 1 función por hora, llave VAPID; compuerta: 5 personas aceptan «Avisarme». *Correo reenviado:* 1 Worker, 6 rutas, dominio, instrucciones por proveedor; rompe «no hay otra cuenta ni otro pago en la beta» (6j): cuenta de Cloudflare y dominio. Para Outlook, antes: una regla de Graph en un Hotmail real, una semana. Compuerta: DKIM PASS, dominio y abogado (N6). Wallet y «Notificación»: recomiendo no construirlos (decisión 3).
 
@@ -73,20 +73,20 @@ Probado [V, reproduje 34 en Node y 27 en Chromium]: la llave equivocada y un byt
 7. **Códigos de seguridad:** el código ya salió del teléfono antes de cualquier filtro. Recomiendo filtro en el atajo, en la app y uno estrecho en el servidor, y decirlo: son una capa, no una barrera (huecos en los dos sentidos [V, reproduje]).
 8. **Quién cifra el aviso del push:** el servidor (menos piezas; si lo roban, mandan texto falso a un público que confía en la marca) o el teléfono (sube avisos sellados). Se decide en la fase 3; S4 no recomienda ninguna. Mi inclinación, el servidor con texto fijo, es mía [I].
 9. **Dominio propio:** ¿tenés uno y dónde está su DNS? Solo el correo reenviado lo pide. No comprar todavía.
-10. **Abogado** (14 preguntas nuevas) antes de que alguien externo active el buzón; **plan de Netlify** (si es de antes del 4 set 2025, las tarifas no aplican [R]; con 30 versiones al mes el gratis no alcanza); **revisión de criptografía** (sellado armado a mano, no es HPKE).
+10. **Abogado** (14 preguntas nuevas) antes de que alguien externo active el buzón; **plan de Netlify** (si es de antes del 4 set 2025, las tarifas no aplican [R]; al llegar a 300 créditos Netlify pausa la app entera [R]; con 30 versiones al mes el gratis no alcanza); **revisión de criptografía** (sellado armado a mano, no es HPKE).
 11. **«Nada se guarda sin un toque» se lee como «nada entra al plan sin un toque»:** el servidor guarda el sobre cerrado y el teléfono guarda lo leído antes de tu toque. ¿Te sirve esa lectura?
 12. **¿Te sirve una configuración de 26–31 toques en 3 apps, una vez y con guía?** Si no, el buzón del iPhone queda fuera y quedan «¿Ya pagaste?» y «Pegar».
-13. **¿El buzón y el push son gratis o PRO?** Regla de 6e9 C: «Lo gratis alcanza para salir de la deuda. PRO nunca toca… los recordatorios… Si algo de PRO hace falta para salir de la deuda, pasa a lo gratis.» «¿Ya pagaste?» es un recordatorio; el buzón «necesita un servidor que cuesta», como el respaldo automático, ya PRO.
+13. **¿El buzón y el push son gratis o PRO?** Regla de 6e9 C: «Lo gratis alcanza para salir de la deuda. PRO nunca toca… los recordatorios… Si algo de PRO hace falta para salir de la deuda, pasa a lo gratis.» El aviso «Hoy vence…» es un recordatorio, y PRO nunca los toca [I]; el buzón «necesita un servidor que cuesta», como el respaldo automático, ya PRO. Decidís vos.
 
 ## Lo que no se sabe
 
-Lo responde la prueba 3 [NV]: qué entrega cada disparador, si el envío corre sin preguntar y si acepta un encabezado `Authorization` (si no, el token va en la ruta y queda en registros de Netlify). Además: Netlify real, Safari y la ley (de segunda mano).
+Lo responde la prueba 3 [NV]: qué entrega cada disparador, si el envío corre sin preguntar y si acepta un encabezado `Authorization` (si el envío del atajo no lo acepta, el código va en la dirección y queda en los registros de Netlify [NV]). Además: Netlify real, Safari y la ley (de segunda mano).
 
 ## Pruebas en tu teléfono
 
 1. **2 min:** tu versión de iOS (Ajustes → General → Información).
 2. **2 min:** ¿tu banco avisa **cada pago** por SMS, correo o los dos, y en cuánto tiempo? Captura sin montos.
-3. **15 min:** atajos con disparador «Mensaje» y «Correo» y «Mostrar notificación» con la entrada. ¿Qué entregan? ¿Corren bloqueados y sin preguntar? ¿El enlace de iCloud trae la automatización y sale la pregunta de importación? Después, la misma automatización con «Obtener contenido de URL» (POST, texto fijo «prueba», sin nada del banco) a un enlace de prueba aparte (regla 12): ¿pide permiso la primera vez, también con el teléfono bloqueado? ¿Acepta un encabezado `Authorization`? Ese enlace todavía no existe: esa parte queda [NV] y la compuerta no se cierra solo con «Mostrar notificación».
+3. **15 min:** atajos con disparador «Mensaje» y «Correo» y «Mostrar notificación» con la entrada. ¿Qué entregan? ¿Corren bloqueados y sin preguntar? ¿El enlace de iCloud trae la automatización y sale la pregunta de importación? Después, la misma automatización con «Obtener contenido de URL» (POST, texto fijo «prueba», sin nada del banco) a un enlace de prueba aparte (regla 12): ¿pide permiso la primera vez, también con el teléfono bloqueado? ¿Acepta un encabezado `Authorization`? Si el envío del atajo no acepta un encabezado de autorización, el código va en la dirección y queda en los registros de Netlify [NV]. Ese enlace todavía no existe: esa parte queda [NV] y la compuerta no se cierra solo con «Mostrar notificación».
 4. **2 min:** Safari → gmail.com → sitio de escritorio: ¿se ve «Reenvío y POP/IMAP»? En Gmail de escritorio, «Mostrar original» de un correo del banco: ¿DKIM PASS?
 5. **1 min, con Android:** mantené un SMS: ¿hay «Compartir» a otras apps?
 

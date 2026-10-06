@@ -64,7 +64,7 @@ def fig(name, cap, q=None, cls="", alt=None, small=False):
 
 F=dict(
  tienda4=fig("finerd-tienda-4-applepay.jpg","finerd en la App Store: «Track every Apple Pay tap»","¿Me mandás capturas de tu automatización de finerd?",cls="ph"),
- a2=fig("a2-camino-portapapeles.png","Camino del portapapeles. Es un esquema de la opción a, sin servidor; no es una captura de una app. «Automático» quiere decir «si el banco manda el dato»; cuenta 2 toques sin el de confirmar. No comprobado en iPhone.","¿Hacés las pruebas 1, 2 y 4 de A-pagos-solos §6 (3 minutos, con captura)? La prueba 2 («Abrir app» → ¿aparece Homecoming?) decide solo si «Pegar» funciona en iPhone (opción a); la del correo decide el camino 2. En iOS 27 la automatización se arma dentro del atajo.",cls="ph",alt="Esquema del camino del portapapeles, cuatro pasos"),
+ a2=fig("a2-camino-portapapeles.png","Camino del portapapeles. Es un esquema de la opción a, sin servidor; no es una captura de una app. «Automático» quiere decir «si el banco manda el dato»; cuenta 2 toques sin el de confirmar. No comprobado en iPhone.","¿Hacés la prueba 2 de A-pagos-solos §6 (1 minuto, con captura)? Esa prueba («Abrir app» → ¿aparece Homecoming?) decide si un atajo sin servidor abre la app; el buzón lo decide la prueba 3 de arriba. En iOS 27 la automatización se arma dentro del atajo.",cls="ph",alt="Esquema del camino del portapapeles, cuatro pasos"),
  tabs=fig("van-tabs-1.jpg","Tabs, lista de deudas (captura de venta de la App Store)","¿Una barra y una fecha de fin por deuda, como Tabs y Desdeuda?",cls="ph"),
  par1=fig("e-par-hoy-390-dia-1.jpg","Hoy de día: v7.55 y E1","¿v7.55 o E1?"),
  par2=fig("e-par-hoy-390-dia-2.jpg","Hoy de día: E2 y E3","De las cuatro Hoy, ¿cuál abrirías todos los días?"),
@@ -210,7 +210,7 @@ def bloque_diagrama(flujo):
         + '<li>' + muestra("seal") + '<span><b>Cerrado:</b> solo se abre con la llave de tu teléfono.</span></li>'
         + '<li>' + muestra("neu") + '<span><b>Gris:</b> pasa dentro de tu teléfono o es una orden, sin el aviso.</span></li>'
         + '</ul>'
-        + '<figcaption>El aviso del banco llega abierto al servidor y desde ahí todo va cerrado; la llave nunca sale del teléfono. Los números son los pasos de abajo; el 6, «Apagar», no se dibuja.</figcaption>'
+        + '<figcaption>El aviso viaja por https (nadie en la red lo lee) y llega abierto al servidor; de ahí en adelante va cerrado; la llave nunca sale del teléfono. Es el camino del atajo; con correo reenviado, también lo ven tu proveedor de correo y Cloudflare. Los números son los pasos de abajo; el 6, «Apagar», no se dibuja.</figcaption>'
         + '</figure>')
 
 # ---------- escenarios ----------
@@ -359,6 +359,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 <h1>finerd y Homecoming</h1>
 <p class="lead">{e(D["premisa"])}</p>
 <p class="aviso"><b>Nada se construyó. No comprobado en iPhone ni en Android; esta página tampoco está comprobada en el visor de la app de Claude ni en un iPhone. Toques: siempre contando el de confirmar. [NV] = no verificado.</b></p>
+<p class="aviso">Te toca, en este orden: decisión <a href="#decision-1">1</a> (a, b o c), <a href="#decision-2">2</a> (el buzón solo si pasa tu prueba de 15 minutos) y <a href="#decision-12">12</a> (¿te sirven 26–31 toques de configuración?); después, la prueba <a href="#pruebas-telefono">3</a>. Diseñé con (b) porque te la recomiendo; decidís vos.</p>
 <nav class="indice" aria-label="En esta página">
 <div class="ind-g"><p class="eyebrow ind-t">Con servidor</p>
 <a href="#en-corto">En corto</a>
@@ -428,7 +429,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 <section id="anterior" class="grupo">
 <p class="eyebrow">Antes del servidor</p>
 <h2>La investigación de finerd (antes del servidor)</h2>
-<p class="grupo-aviso">Lo de pagos de esta parte supone que el servidor no veía nada; con servidor manda la sección de arriba.</p>
+<p class="grupo-aviso">Esta parte es de antes del servidor y contaba los toques con otra regla (copiar el mensaje contaba). Mandan los toques y los caminos de arriba.</p>
 </section>
 
 <section id="encontre">
@@ -436,7 +437,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 <h2>Lo que encontré</h2>
 
 <h3>Pagos que se anotan solos</h3>
-<p class="sub">¿Se puede copiar lo de anotar pagos solo? Sigue valiendo para lo que no es el camino del correo.</p>
+<p class="sub">¿Se puede copiar lo de anotar pagos solo? Sin servidor.</p>
 <ul>
 <li><b>finerd no lee el banco:</b> un atajo manda cada pago con Apple Pay (o, desde iOS 27, el aviso del banco) a su servidor y a OpenAI. Pro: USD 14,99 al mes.</li>
 <li><b>iPhone, cero toques: no.</b> Sin servidor, lo único es un atajo que copia el dato y abre Homecoming: 3 toques, 4 si hay que elegir la deuda; depende de que «Abrir app» liste a Homecoming [NV]. Wallet (desde iOS 17) y «Mensaje» pueden correr sin preguntar si se activa (y quizá también cada acción); «Notificación» (iOS 27) puede pedir un toque por aviso.</li>
@@ -528,7 +529,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 </ul>
 <ol class="pido">
 
-<li>Las pruebas 1, 2 y 4 de <code>A-pagos-solos.md</code> §6 (3 minutos, con captura): la 2 decide solo si «Pegar» funciona en iPhone (opción a); la prueba del correo decide el camino 2.</li>
+<li>Prueba 2 de <code>A-pagos-solos</code> §6 (1 minuto: Atajos → «Abrir app» → ¿aparece Homecoming?): decide si un atajo sin servidor abre la app; «Pegar» a mano no depende de ella. La 1 y la 4 ya están en las 5 de arriba.</li>
 <li>Capturas de tu automatización de finerd.</li>
 <li>Las 8 preguntas de interfaz, una por imagen en «¿Está al nivel?» y «Tres direcciones».</li>
 
