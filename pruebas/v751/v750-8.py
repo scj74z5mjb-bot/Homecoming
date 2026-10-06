@@ -54,7 +54,7 @@ async def main(R):
     async def ajustes(pg,puerta=None):
       await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
       # unión con el prototipo (spec 6l F5, Ajustes B): el respaldo está detrás de la fila-puerta «Tu respaldo ›»
-      if puerta: await pg.click(f'#sheet [data-action={puerta}]'); await w(pg)
+      if puerta: await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
     async def plan(pg,js):   # un teléfono con el plan de ejemplo ya armado (sin bienvenida ni recorrido) y lo que diga js
       await pg.evaluate(f"S=sample();S.onboarded=true;{LISTO};{js};save(true);render()"); await w(pg)
     async def ronda(pg):     # una vuelta de respaldo completa; devuelve syncMsg ('' bien, 'err' no se pudo)
