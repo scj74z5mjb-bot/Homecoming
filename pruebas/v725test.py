@@ -243,9 +243,10 @@ async def main():
     await pg.evaluate("S.salary=5000000;save();tab='progress';render()"); await pg.wait_for_timeout(200)
     R['earned_kept']=await pg.evaluate("!ACH.find(a=>a.id==='h40').done()&&achievements().find(a=>a.id==='h40').ok")
     await pg.evaluate("S.salary=1450000;save();render()")
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#sheet .door[data-k=sal]'); await pg.wait_for_timeout(450)   # 16a (6l Q)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=sal]'); await pg.wait_for_timeout(450)   # 16a (6l Q)
     await pg.fill('#sSal','0'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(350)
     R['salary0_kept']=await pg.evaluate("S.salary")==1450000
+    await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(350)   # spec 6l T4d: Ajustes es una pantalla; «‹ Atrás» vuelve a la pestaña (antes «Guardar» volvía a la hoja de Ajustes, encima de la pestaña)
     for tb in ('today','debts','savings','progress'):
       await pg.evaluate(f"S.debts[2].balance=16220000;tab='{tb}';render()"); await pg.wait_for_timeout(2200)
       R[f'big_one_line_{tb}']=await pg.evaluate("[...document.querySelectorAll('#view .big')].every(e=>{const g=document.createRange();g.selectNodeContents(e);const tops=new Set([...g.getClientRects()].map(r=>Math.round(r.top)));return tops.size<=1})&&document.documentElement.scrollWidth<=320")

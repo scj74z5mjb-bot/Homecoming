@@ -126,8 +126,10 @@ async def cerrar_hoja(pg):
     """Cierra las hojas como una persona: tocando lo oscuro de arriba (una hoja puede volver a la de atrás, por eso el ciclo)."""
     for _ in range(6):
         if not await pg.evaluate("document.getElementById('sheet').classList.contains('open')"):
-            return
+            break
         await pg.click('#shade', position={'x': 195, 'y': 8}); await esperar(pg, 450)
+    if await pg.evaluate("typeof setScr!=='undefined'&&!!setScr&&!document.getElementById('sheet').classList.contains('open')"):
+        await pg.click('[data-action=set-close]'); await esperar(pg, 450)   # spec 6l T4d: Ajustes es una pantalla; antes cerrar las hojas también cerraba Ajustes
 
 
 async def estado(pg):

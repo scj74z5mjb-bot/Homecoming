@@ -12,9 +12,10 @@ async def main():
       await pg.goto(APP); await pg.wait_for_timeout(300)
       await pg.evaluate("S=sample();save();render()")
       sheets={'pay_card':"shPay('d1',55500)",'pay_loan':"shPay('d3',215000)",'debt_card':"shDebt('d1')",'debt_loan':"shDebt('d3')",'debt_new':"shDebt('')",'extra':"shExtra()",
-              'fund':"shFund('add')",'yearly':"shYearly('y1')",'settings':"shSettings()",'whatif':"shWhatIf('extra')",'budget':"shBudget()"}
+              'fund':"shFund('add')",'yearly':"shYearly('y1')",'settings':"shSettings();shSetField('sal')",   # spec 6l T4d: Ajustes es una pantalla; su hoja es la de cada dato
+              'whatif':"shWhatIf('extra')",'budget':"shBudget()"}
       for name,js in sheets.items():
-        await pg.evaluate("closeSheet()"); await pg.evaluate(js); await pg.wait_for_timeout(420)
+        await pg.evaluate("closeSheet(true)"); await pg.evaluate(js); await pg.wait_for_timeout(420)   # spec 6l T4d: «cerrar todo» sale también de la pantalla de Ajustes
         m=await pg.evaluate('''()=>{const sh=document.getElementById('sheet'),r=sh.getBoundingClientRect(),cs=getComputedStyle(sh),padR=parseFloat(cs.paddingRight);
           const out=[];document.querySelectorAll('#sheetBody input,#sheetBody select,#sheetBody button,#sheetBody .result').forEach(e=>{if(!e.offsetParent)return;const q=e.getBoundingClientRect();if(q.right>r.right-padR+1||q.left<r.left-1)out.push((e.id||e.tagName)+' '+Math.round(q.left)+'-'+Math.round(q.right)+' sheet '+Math.round(r.left)+'-'+Math.round(r.right-padR));});
           const mis=[];document.querySelectorAll('#sheetBody .two').forEach(t=>{const ins=[...t.querySelectorAll('input,select')].filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().bottom));if(ins.length>1&&Math.max(...ins)-Math.min(...ins)>1)mis.push(ins.join('/'));});
