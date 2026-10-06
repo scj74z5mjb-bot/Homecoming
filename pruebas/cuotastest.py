@@ -480,7 +480,7 @@ async def main():
     await pg.evaluate("tab='debts';render();shDebt('')"); await pg.wait_for_timeout(300); await pg.click('#dType [data-v=cuotas]')
     R['sheet_vis']=await pg.evaluate("['dBalRow','dLeftWrap','dInsWrap','dCuoH','dCuoT','dCuoR'].map(k=>getComputedStyle($(k)).display!=='none')")
     assert R['sheet_vis']==[False,True,False,True,True,False], R['sheet_vis']   # M5: la ayuda del tipo también en la hoja; la línea calculada sale cuando hay cuota y cuotas
-    R['sheet_type_h']=await pg.evaluate("$('dCuoT').textContent"); assert 'record it as a Loan' in R['sheet_type_h'], R['sheet_type_h']
+    R['sheet_type_h']=await pg.evaluate("$('dCuoT').textContent"); assert R['sheet_type_h']=="You pay the same each month until it ends. If it charges interest, it's a Loan.", R['sheet_type_h']   # spec 6l T2 (antes «record it as a Loan»)
     R['sheet_labels']=await pg.evaluate("[$('dMinL').textContent,document.querySelector('label[for=dDue]').textContent,document.querySelector('#dType [data-v=cuotas]').textContent]")
     assert R['sheet_labels']==['How much do you pay a month?','What day are you charged?','Installment purchase'], R['sheet_labels']
     await pg.fill('#dName','Sofa'); await pg.fill('#dMin','30000'); await pg.fill('#dLeft','12'); await pg.fill('#dDue','9'); await pg.wait_for_timeout(100)
