@@ -1,0 +1,117 @@
+# Revisor de entrega · carpeta `finerd/` (investigación finerd.ai)
+
+6 oct 2026. Revisé el árbol de trabajo de la rama `claude/investigacion-finerd` en el commit `ce14a4a`. **El autor siguió editando mientras yo revisaba** (llegaron `hosts-bloqueados.md`, `vanguardia/7`, el escéptico de E y correcciones de E): cada hallazgo de abajo lo volví a comprobar contra `ce14a4a` justo antes de escribir. Lo que el autor ya corrigió en el camino está en su propia sección. No cambié ningún otro archivo del repo, no abrí ningún .xlsx, no imprimí la línea `const WEBP=` y no hice commit de este informe. Todo lo temporal está en el scratchpad.
+
+**Pendiente, no es falta:** `vanguardia/SINTESIS-vanguardia.md` y los escépticos de vanguardia que todavía no lleguen.
+
+---
+
+## Veredicto (tres líneas)
+
+1. **No puede llegar a Wilmer tal cual.** Lo primero que lee (`para-wilmer.md` §1, la pregunta que más le importa) dice «Android: sí, con dos toques»; el informe de origen dice 3 a 4, y en ningún lado se compara con los 2 toques que ya tiene «Ya pagué» hoy.
+2. **Antes de mostrarlo, arreglar:** ese bloque (toques, «solo ve Apple Pay», marcas [V] que en la fuente son [R] o [I]), la prueba 5 que pide una página que no existe, la frase «las cinco juntas no están en ninguna», el borrador del spec (los «38 correos» no están en el repo), la imagen de Hoy pegada a la pregunta de Tabs, y unas cifras que no cuadran (26 / 27 / 23, «~20 `S.lang`»).
+3. **Lo demás está bien:** `app/`, `pruebas/`, `servidor/` y el spec sin cambios; imágenes ≤ 391 KB y sin video; sin .xlsx, sin datos de imagen, sin correo de Wilmer, montos solo del ejemplo; commits en español; «no comprobado en iPhone» dicho donde hace falta. Cuento: **1 bloquea · 12 arreglar · 10 notas.**
+
+---
+
+## Hallazgos
+
+Líneas = las del commit `ce14a4a`. Gravedad: **bloquea** = no se muestra a Wilmer sin arreglarlo · **arreglar** = hay que arreglarlo, pero no cambia la decisión de fondo · **nota** = mejora o riesgo menor.
+
+| # | Archivo · lugar | Qué está mal (prueba) | Gravedad | Qué hacer |
+|---|---|---|---|---|
+| 1 | `para-wilmer.md` l.17 y `SINTESIS.md` l.34 (tabla A, fila Android) | Dicen «Android: sí, con dos toques» / «Toques por pago: 2». El origen dice otra cosa: `A-pagos-solos.md` l.60 «3–4: mantener el mensaje, Compartir, Homecoming» y `A3-android.md` l.164 «3–4 toques: mantener SMS, Reenviar, Homecoming» (y ahí no entra el toque de confirmar en «Por confirmar»). Además, la misma tabla A §2 (l.42) pone «Ya pagué» a mano en **2 toques** (D1: hoja ya llena, «Anotar el pago»). O sea: ni iPhone («2–3») ni Android (3–4 + confirmar) ahorran toques frente a lo que ya existe; lo nuevo es el monto real y los pagos que no son la cuota. `para-wilmer.md` nunca lo dice, y es la respuesta a «¿se puede copiar?» | **bloquea** | Poner 3–4 (+ confirmar) y una línea: «hoy pagar la cuota ya son 2 toques; esto no ahorra toques: trae el monto real y lo que no es la cuota». Igual en `SINTESIS.md` |
+| 2 | `para-wilmer.md` l.7 (y `SINTESIS.md` #2) | «Solo ve Apple Pay: no SINPE Móvil ni tarjeta física», en la misma frase que dice que desde iOS 27 el atajo sale «cuando llega el aviso del banco» (eso sí cubriría tarjeta física y SINPE si el banco avisa). El origen lo acota: `A-pagos-solos.md` l.9 «solo ve Apple Pay [V imagen 4; **I fuerte** lo de SINPE]» y es el disparador de Wallet, no el de aviso. Además «sin fecha, sin tarjeta, sin categoría» (l.9) se marca [V imagen 4], pero esa imagen es un dibujo de marketing de finerd: no prueba qué campos entrega Wallet (la página de Apple está bloqueada) | arreglar | Escribir «con el disparador de Wallet solo ve Apple Pay; con el aviso del banco (iOS 27) podría ver más: no probado». Marcar [I] lo de los campos |
+| 3 | Marcas [V] que en la fuente son [R] o [I] | (a) `SINTESIS.md` l.36 «[V] Play US$25, 12 personas × 14 días»: `A3-android.md` l.147 dice «[R; support.google.com bloqueado]» y el escéptico (`escepticos/A3-android.md` l.19) confirma los US$25 «solo de rebote». (b) `spec-borrador.md` l.31 «finerd 1.24, Yape, Promerica, Revolut [V fichas]»: Yape es [R] (`D4-sudamerica.md` l.57 y 183, notas de prensa) y lo de Revolut sale del componente `Hideable` de un sistema de diseño (`vanguardia/5-sistemas-diseno.md` l.115 y 302), no de una ficha. (c) `A-pagos-solos.md` l.11 y `SINTESIS.md` #3 «[V webkit.org]» para «un enlace abre Safari, no la app»: leí webkit.org/blog 15865 (dice que macOS Sequoia agrega abrir enlaces en la web app) y 17333 (iOS 26: todo sitio agregado abre como web app); ninguna dice nada de enlaces en iPhone. Es argumento por silencio más la verificación del 28 set, que el encargo (§4) dice que salió de un resumen del buscador. Es [I]/[R], y «cero toques es imposible» es inferencia | arreglar | Rebajar a [R]/[I] en los tres sitios; en (c) decir «no comprobado en iPhone con iOS 26/27» |
+| 4 | `para-wilmer.md` l.15 y `A-pagos-solos.md` l.103 (prueba 5); `A2-iphone.md` l.181 | Le piden «las 6 pruebas… (10 minutos)». La prueba 5 exige «una página de prueba aparte» que A2 dice «que yo haría aparte»: **no existe** en la carpeta ni en el repo. Las pruebas 3 (pagar con Apple Pay) y 6 (mirar la automatización de finerd) tampoco son de minutos, y la 5 solo sirve si la 2 da «sí» | arreglar | Dividir: «1, 2 y 4: 3 minutos» (se pueden hacer ya) y «3, 5, 6: faltan / necesitan algo». Decir que la página de la 5 hay que construirla (en un enlace de prueba aparte) |
+| 5 | `para-wilmer.md` l.44 | «…y las cinco juntas **no están en ninguna**». D (l.15) y `SINTESIS.md` (l.20) dicen «**no las vimos** [I]», y Tabs y Desdeuda no se vieron por dentro. Es el mismo error que el escéptico de D ya corrigió («ninguna otra»), vuelto a escribir en el texto corto | arreglar | «las cinco juntas no las vimos en ninguna (Tabs y Desdeuda, solo por la ficha)» |
+| 6 | `spec-borrador.md` l.27 | «Correos reales de BAC (**A4 tiene 38**)»: `A4-bancos-ticos.md` tiene un ejemplo con marcadores y un conteo; los 38 viven en un repositorio de un tercero (l.126 y 280) y no están en este repo. Usar correos reales ajenos como prueba pide decidir privacidad. Además, el «38 de 38» es un conteo del propio escéptico (`escepticos/A4-bancos.md` l.80), sobre un solo banco, un remitente y una plantilla; no hay script guardado, y `A4-bancos-ticos.md` l.136 anota casos `USD .00` / `CRC .00` que esa regla no resolvió. Una prueba escrita por quien propone la regla y sobre una sola plantilla casi no puede fallar | arreglar | Escribir «correos inventados con el formato de A4 §4, con variantes (sin monto, `.00`, otra moneda)»; decir que el 38 de 38 es un conteo sin script y de una sola plantilla |
+| 7 | `spec-borrador.md` §2 (y encabezado l.3) | El encabezado dice que lo que depende del iPhone «no está aquí», pero «Pegar lo del banco» sí depende de cómo pide Safari el permiso de pegar (`A-pagos-solos.md` l.51: «[NV] qué ve la persona hoy»; la opción más simple es pegar en un campo con el menú del sistema). Tampoco menciona que un campo nuevo en los pagos (la referencia para duplicados) pasa por `okShared`/`okFile` y la fusión de 6j, ni `esc()` para el comercio que viene de un texto pegado (regla 6; error de D7 del 5 oct en ESTADO 7b) | arreglar | Agregar «no comprobado en iPhone: cómo pide Safari el permiso», y una línea de «validar, escapar, respaldo» antes de que Wilmer apruebe |
+| 8 | `para-wilmer.md` l.46–47 | La imagen `homecoming-hoy-dia.png` lleva el texto alternativo «Homecoming y finerd, Hoy» pero muestra solo Homecoming (la vi), y la pregunta de abajo es sobre las capturas de Tabs. Wilmer pidió «una foto por cosa, con su pregunta» (ESTADO §7, 3 oct) | arreglar | Poner una imagen que tenga que ver con Tabs/D (por ejemplo la comparación de Hoy) o separar la pregunta de Tabs sin imagen |
+| 9 | `para-wilmer.md` l.51 (`e-comparar-hoy-390-dia.jpg`, 1610 × 894; también las otras tres `e-comparar-*`) | Cuatro teléfonos de ~400 px en una imagen: en un iPhone (390 pt de ancho) cada teléfono mide ~97 pt y la letra queda de ~4 pt. El encargo (§1 y §5 E) pide imágenes «legibles en el iPhone sin zoom» | arreglar | Pares (dos teléfonos por imagen) o decir que sirve para comparar formas y que el texto se lee en las imágenes sueltas |
+| 10 | Cifras que no cuadran entre documentos | (a) `SINTESIS.md` l.7 «lo visual de **27** apps»; todo lo demás dice 26 (`D-veredicto.md` l.36: 8 + 9 + 10 − 1). (b) `SINTESIS.md` l.115 y `para-wilmer.md` l.73 «no vi ni una pantalla de **23** de las 26»: finerd (dentro de las 26, está en D3), BAC, BCR y Popular sí se vieron (`D-veredicto.md` l.9) → 22 (21 si cuenta el gráfico de Fintonic). (c) `SINTESIS.md` l.67 «~20 `S.lang==='es'`»: lo conté en la copia v7.55: 11 con `'es'` y 3 con `'en'` (26 menciones de `S.lang` en total); C1 l.163 y C2 l.58 dicen 11 + 3; los «~20 lugares» de C2 son otra cuenta. (d) `SINTESIS.md` l.127 «dos agentes imprimieron… (40 y 20 caracteres)»: hay un tercero de 30 caracteres en `capturas-wilmer/contraste.md` l.328 | arreglar | Unificar: 26 apps, 22 sin ver, «~20 lugares (14 son comparaciones con `S.lang`)», tres incidentes de `WEBP` |
+| 11 | `LEEME.md` l.34 y `maquetas/` | LEEME dice «los scripts de edición exacta **que las reproducen** desde la v7.55». `E-direcciones.md` l.177 ya admite que no (lo encontró el escéptico de E). Lo comprobé: sobre `git archive e6f8b37 app` el md5 de E3 coincide con la maqueta; E1 y E2 **no** (14 y 7 líneas de diferencia). Además, los scripts apuntan a rutas del scratchpad (`/tmp/claude-0/.../maq-E2/...`), que es temporal. Como las copias no están en el repo, E1 y E2 finales no se pueden rehacer | arreglar | Corregir LEEME y guardar en `maquetas/` un parche `diff -u` por maqueta contra la v7.55 sin la línea `WEBP` (medí: 22 KB E1, 54 KB E2, 26 KB E3) |
+| 12 | Regla 11 de CLAUDE.md | `D-veredicto.md`, `E-direcciones.md`, `SINTESIS.md` y `para-wilmer.md` no dicen qué skills se miraron o usaron (A, B, C1 y C2 sí lo dicen) | arreglar | Una línea por documento («skills revisados: ninguno aplica, porque…») |
+| 13 | `para-wilmer.md` (todo) | Pedido: «muy corto» (encargo §7; ESTADO: «la menor cantidad de palabras»). Tiene 1 255 palabras; §1 ≈ 350; §4 es un solo párrafo de ≈ 190 palabras donde el encargo pide «cinco líneas». Con tres lecturas por iPhone, el punto 1 de este informe queda enterrado | arreglar | Bajar a lo que cabe en tres pantallas: respuesta de A en 6 líneas, D en 5 líneas, y que lo largo vaya a `SINTESIS.md` |
+| 14 | `para-wilmer.md` l.61 (E3) y `E-direcciones.md` | La leyenda de E3 menciona «pedir dibujos nuevos» y «la tarjeta crezca», pero no los contras mayores de su propio informe: el carrusel esconde deudas, «Ya pagué» queda bajo las pestañas a 320 × 568 y se pierde la línea «Tus cuotas» (`cuotastest`, pérdida real) | nota | Una cláusula en la leyenda |
+| 15 | `D-veredicto.md` l.50, `para-wilmer.md` l.44, `E-direcciones.md` l.13 | «El avance por deuda no lo mostró nadie / ninguna app mostró»: vale para lo que se leyó (fichas y reseñas), pero de las apps de deudas (Tabs, Desdeuda, QuitaAí, Ditch) no se vio ninguna pantalla por dentro. D lo marca «[V por ausencia]» | nota | Decir «ninguna ficha ni reseña que leímos lo muestra» |
+| 16 | Marcas en general | Muchos [V] vienen de WebFetch, que devuelve un resumen hecho por un modelo chico, no el texto (C1 fuentes 9–10; `escepticos/A2-iphone.md` l.87 sobre los foros). La leyenda define [V] como «fuente primaria leída» y [R] como «resumen del buscador»; falta una marca para «leída en resumen de modelo» | nota | Agregar esa marca (o tratarlas como [R]) en LEEME y SINTESIS |
+| 17 | Evidencia en el scratchpad | Las medidas de Cashew (C1, 1 182 claves), las salidas de `Intl` en Node, los scripts de contraste y las copias de las páginas de finerd no están en el repo; el scratchpad es temporal (ESTADO §7). Las cifras se pueden rehacer, pero el que lo intente no encuentra el script | nota | Guardar los scripts chicos (no las páginas de terceros) en `finerd/herramientas/` |
+| 18 | `para-wilmer.md` l.44 | «Tabs, app tica… voseo»: que sea de San José sale del buscador [R] (`D-veredicto.md` l.72) y el voseo es el de la ficha de Play; la de la App Store tutea. Sin marca en el texto corto | nota | «según su ficha de Play» |
+| 19 | `imagenes/a2-camino-portapapeles.png`, `finerd-tienda-*.jpg` | El esquema rotula los pasos 1 a 3 «automático» aunque el contenido de Wallet para bancos ticos es [NV] (el pie rojo «No comprobado en iPhone» sí está, y el paso 3 dice «por probar»). El pie dice «Esquema de Claude» (nombre del asistente en una imagen que va a Wilmer). Las 4 `finerd-tienda-*` son copias de 780 px de ancho del carrusel de venta de finerd (capturas tuyas con la barra de estado), no «recortes chicos»; sirven de referencia en un repo privado | nota | Cambiar «automático» por «automático si el banco manda el dato»; quitar el nombre del pie; decir la fuente en LEEME |
+| 20 | `docs/respaldo-auto/8abb48eb/` (lo subió el hook; no lo toqué) | Son ≈ 330 KB de copias de documentación de terceros (README de Cashew, de un proyecto de SMS iraní, del seguidor de correos de BAC, de WebAPK de Chromium, de APCA y de Material Components) más duplicados (`readme-main.md` = `readme-master.md`; `cashew-readme.md` = `readme2.md`) y copias de los `NOTAS.md`. **Licencia:** no veo un problema práctico: son referencia, en un repo privado, nada entra a `app/` ni se publica; no revisé cada licencia (Cashew y APCA tienen condiciones propias: es lo que más miraría si esto se hiciera público). **Orden:** sí es ruido, pero la unión con `git checkout <rama> -- docs/investigacion/2026-10-05/finerd/` no lo trae | nota | Dejarlo; no traerlo a la rama de trabajo; si algún día el repo se abre, sacar las copias de terceros |
+| 21 | `LEEME.md` | No lista `hosts-bloqueados.md` (nuevo) ni dice que `SINTESIS-vanguardia.md` falta todavía. C1 l.9 dice «hace dos días» (era del 3 oct; el informe se lee el 6) | nota | Agregar el archivo; cambiar a fecha fija |
+| 22 | `maquetas/medir-maq.py` | Solo mide a alto 844; no ve lo que el agente de E3 midió a 320 × 568 («Ya pagué» bajo las pestañas). Con `--romper` solo se probó con `.big` (el escéptico de E mostró que en el Hoy de E2 no hay `.big`: la medición no se vio fallar ahí) | nota | Decirlo en E §«Verificación propia» |
+| 23 | `E-direcciones.md` | Las demás correcciones de E las lleva `escepticos/E-direcciones.md`; no las repito | nota | — |
+
+(23 filas: 1 bloquea, 12 arreglar —filas 2 a 13—, 10 notas —filas 14 a 23—.)
+
+---
+
+## Ya corregido por el autor mientras yo revisaba (comprobado en `ce14a4a`)
+
+- «E1 18/18, E2 18/18, E3 18/18» → ahora «12/18; las 6 son las tarjetas 2 y 3 del carrusel» (yo había visto lo mismo: el script imprime 6 fallas para E3, todas en Deudas).
+- Las horas de E dicen «estimadas por cada agente [I]» y la de E3 pasó de 14–20 a 13–18 (las partidas sumaban 13–18).
+- La pregunta de la barra por deuda ya usa `e2-deudas-390-dia.png` (la de E1 no mostraba ni deudas ni barra).
+- «lo escribe Fable» salió de `maquetas/E-brief.md` (queda en las copias que subió el hook en `docs/respaldo-auto/`, igual que en las de otras sesiones; Wilmer decidió no reescribir historia).
+- `E-direcciones.md` l.177 ya dice que los scripts de E1 y E2 no reproducen del todo; **falta lo mismo en `LEEME.md` (fila 11).**
+
+---
+
+## Lo que sí está bien
+
+1. **Reglas del encargo §0 y §8.** `git diff --stat 1335138 HEAD -- app pruebas servidor docs/HOMECOMING-v7-SPEC.md CLAUDE.md docs/ESTADO.md docs/BITACORA.md .claude netlify package.json` da vacío (1335138 = el punto de partida de la rama). Ojo: el comando pedido, `main...HEAD`, **no se puede correr**: `fatal: origin/main...HEAD: no merge base` (`main` es otra historia, la v7.16). Todo lo que cambió la rama está en `finerd/` y en `docs/respaldo-auto/8abb48eb/`.
+2. **Commits.** Los 45+ mensajes están en español; los únicos nombres de modelos están en las líneas `Co-Authored-By`/`Claude-Session`.
+3. **Privacidad.** Ningún `.xlsx` abierto ni nombrado (solo «no abrí ningún .xlsx»); `const WEBP=` aparece solo como nombre (nunca con datos; ni `UklGR`, `data:image` ni bloques base64 en ningún .md); no aparece el correo de Wilmer; ningún apellido (busqué «Wilmer» + palabra capitalizada: cero). Los montos son del ejemplo (`loadDemo('base')`: sueldo, ahorro ₡1 800 000 y el resto están en `app/index.html`) o de apps públicas (₡3 100, ₡620–₡5 400, ₡10 608,45). Las capturas de Homecoming dicen «Hola, Wilmer» (solo el nombre; la prueba lo pone a propósito).
+4. **Imágenes.** 77 archivos, el mayor 391 KB, ninguno > 400 KB, sin video, sin gif. Las de terceros (`cr-`, `eu-`, `van-`) son recortes de 220–900 px con su URL en el informe. Las rutas de imágenes de `para-wilmer.md`, `E-direcciones.md`, `SINTESIS.md` y D existen (lo comprobé con un script).
+5. **Verificación propia de las maquetas, sí puede fallar.** Corrí `verificar-maq.py`: las tres pasan (70 tokens, mismo md5 de `WEBP`, sin `(?<`, `sw.js` igual). Para ver que **puede fallar** hice una copia rota en el scratchpad (un token cambiado, uno nuevo, una clave menos en `en`): el script marca los tres. Corrí `medir-maq.py E1 E2 E3`: E1 y E2 sin fallas; E3 con las 6 del carrusel. `--romper` en E1: 18 de 18 casos fallan con `scrollWidth` 407, 521 y 474, los números del informe.
+6. **Los datos medidos del código se repiten.** En la copia v7.55: 862 claves ES y EN, 225 con variables, 0 variables distintas, 54 515 B de diccionario ES (16 634 B con gzip), app 5 449 368 B (3 809 424 con gzip); `okFile()` rechaza un idioma que no sea `es`/`en`; el `sw.js` navega con `fetch(r)` y la URL completa; hay 9 `inputmode="numeric"`; `.big` mínimo 2,1 rem = 33,6 px. La fuente de las 862 claves y la de «29 idiomas, versión 1.25.0, USD 14,99» coinciden con la ficha de la App Store que bajé hoy.
+7. **Honestidad sobre los límites.** «No comprobado en iPhone» está en LEEME, SINTESIS, para-wilmer, A, A1–A4, B, C1, C2, D, D1, E y las notas de las tres maquetas; los hosts bloqueados están listados y no vi ningún rodeo; cada informe tiene «Fuentes evaluadas» (D, E y SINTESIS dicen por qué no traen fuentes nuevas) y «Cómo llegué aquí»; los errores propios están en `SINTESIS.md` «Errores de esta investigación».
+8. **Lugar.** Nada de claves de examen ni material de prueba; nada en `main`; nada publicado ni enlazado a Wilmer (E y para-wilmer dicen «enlace de prueba aparte»). El único entregable que vive solo en el scratchpad son las copias de las maquetas (fila 11).
+9. **Idioma y voseo.** Los documentos que lee Wilmer están en voseo; la única coincidencia de «puedes» es una cita sobre qué neutraliza una IA.
+10. **Consistencia.** 26 apps, Tabs (#61, ₡3 100) y Desdeuda (2 oct), «Ya pagué» en dos toques y la recomendación «E1 base, probar la tarjeta de Hoy de E3 con 5 personas» coinciden en para-wilmer, SINTESIS, D y E (salvo lo de las filas 1, 5 y 10).
+
+---
+
+## Muestreo de cifras (de `para-wilmer.md` y `SINTESIS.md` a su informe de origen)
+
+| Cifra | Origen | Resultado |
+|---|---|---|
+| USD 14,99/mes, 34 días gratis | A1 l.11 y 38; ficha viva de la App Store | bien |
+| 29 idiomas, 1.25.0 del 3 oct | C1 l.9 y 22; ficha viva («29 languages in total») | bien |
+| US$99 al año (Apple) | A2 l.132 [V developer.apple.com] | bien (no abrí la página) |
+| US$25 y 12 probadores × 14 días | A3 l.147 [R] | **mal**: SINTESIS lo marca [V] (fila 3) |
+| «38 de 38» correos de BAC | `escepticos/A4-bancos.md` l.80, conteo propio | existe, no reproducible; spec-borrador «A4 tiene 38» **mal** (fila 6) |
+| 862 claves, 225 con variables, ~54 KB, 16 KB gzip | C2 l.20–38 | bien (medido por mí) |
+| «~20 `S.lang==='es'`» | C1 l.163 / C2 l.58 dicen 11 + 3 | **mal** en SINTESIS l.67 (fila 10) |
+| +130 KB con diez idiomas | C2 l.94 (8 × 16) | bien (aritmética) |
+| 26 apps / «27» / «23 de las 26» | D l.36 | 26 bien; 27 y 23 **mal** (fila 10) |
+| 6,59:1 y 9,00:1; finerd 5,10–5,54 | `capturas-wilmer/contraste.md` l.15–16 | bien (no recalculé los píxeles) |
+| 42, 41 y 58 palabras contra 10–14 | `capturas-wilmer/D-interfaz.md` l.13 | bien (no recontado) |
+| Tabs ₡3 100, #61 | `vanguardia/3-top-tiendas.md` l.16, 263, 396 | bien [V ficha]; «tica» es [R] (fila 18) |
+| 9–13 / 22–32 / 13–18 h | E l.19 y 164; SINTESIS l.91; para-wilmer l.55–61 | consistentes y ya dicen «estimadas» |
+| 17 valores de `border-radius` | D l.48 [V código] | no se puede saber: yo conté 19 cadenas distintas (con `50 %`, `.1em`, `99px`, `999px`); depende de qué se cuente |
+| 70 tokens, md5 de `WEBP`, 407 / 521 / 474 | E l.172–175 | bien (corrí los dos scripts) |
+| Apple Pay en BAC desde nov 2021, Popular desde jun 2025 | A4 l.91 y siguientes [V ficha] | bien según la fuente; no la reabrí |
+
+---
+
+## Lo que no pude revisar
+
+- **iPhone, Safari, táctil, VoiceOver:** nada de eso está comprobado ni por el autor ni por mí (no hay WebKit de iPhone aquí). No comprobé si «Abrir app» de Atajos lista Homecoming; es la prueba 2 y solo la puede hacer Wilmer.
+- **Páginas bloqueadas** (support.apple.com, foros de Apple por curl, tiendas con imágenes, sitios de premios, Lokalise y similares): no pude confirmar qué campos entrega la automatización de Wallet ni leer los hilos del foro (409/403).
+- **Los [V] sobre bancos ticos y reglamentos del BCCR, las notas de Google Play y las fichas de Tabs, Desdeuda y las demás:** no las reabrí una por una; muestreé las cifras de la tabla de arriba.
+- **Las maquetas en un teléfono**, y las pruebas del repo contra E1 y E2 (empecé `hoytest` contra E1 y la base y lo detuve: `escepticos/E-direcciones.md` ya las corrió).
+- **Las licencias de las copias de terceros en `docs/respaldo-auto/`:** solo las miré por encima (una dice MIT; las de Cashew y APCA traen condiciones propias).
+- **Que ningún agente abrió un .xlsx:** solo puedo decir que ningún documento lo nombra y que tres dicen que no lo abrieron.
+- **`vanguardia/`** (1 a 7 y sus escépticos) y `hosts-bloqueados.md`: no los revisé a fondo; solo busqué datos privados, `WEBP`, imágenes y secciones obligatorias. `vanguardia/7` y sus imágenes llegaron mientras revisaba.
+
+---
+
+## Cómo llegué aquí
+
+- **Supuse** que lo que Wilmer lee primero es `para-wilmer.md` y que la decisión que más pesa es la de A. Por eso puse el bloque de toques como lo único que bloquea: si el titular de A está mal, el resto se lee con una idea falsa.
+- **Pesé más** lo que pude volver a medir o a ejecutar (diccionario, `S.lang`, `okFile`, `sw.js`, los dos scripts de maquetas con una copia rota, la ficha viva de finerd, el reproducir los scripts de edición) que lo que dicen los informes, y más los números del informe de origen que los de la síntesis.
+- **Dudo** de tres cosas: (1) la fila 1 es un juicio mío sobre cuenta de toques: A y A3 dan «3–4» sin decir qué cuenta cada informe como toque; (2) en la fila 20 hablé de licencias sin leerlas; (3) como el autor corrigió cosas mientras yo leía, puede que alguna de mis filas ya esté arreglada cuando llegues: las comprobé contra `ce14a4a`.
+- **Sesgos:** soy otro modelo que el autor, pero leí con los mismos documentos y en el mismo contenedor, así que comparto sus fuentes bloqueadas. Tiendo a ser duro con cifras y blando con el gusto de diseño (no opiné de E1/E2/E3). No usé skills: es una revisión de documentos en Markdown (ninguno aplica).
+- **Qué cambié:** solo este archivo. En `.git` quedó una referencia nueva `origin/main` (la traje con `git fetch origin main` para comparar); no cambió ningún archivo del árbol. En el scratchpad dejé copias y salidas temporales (`rev-*`, `maq-REV`, `rev-repro`, `rev-pr`).
