@@ -1,11 +1,22 @@
 # Página (artefacto) de la investigación finerd
 
-Artefacto privado de Wilmer: https://claude.ai/artifact/Kw4cUxcE3Uzg1FNuaQTcmX («finerd y Homecoming»). Sale de `../para-wilmer.md` y `../A5-camino-por-correo.md`; 19 imágenes de `../imagenes/` como data URIs (≈1,5 MB).
+Artefacto privado de Wilmer: https://claude.ai/artifact/Kw4cUxcE3Uzg1FNuaQTcmX («finerd y Homecoming»). Desde el 6 oct (servidor) la página **lee sus datos** de `../servidor/escenarios.json` y de `../servidor/SINTESIS-servidor.md`; las secciones de la investigación anterior (pagos, qué traer, idiomas, ¿está al nivel?, tres direcciones, para comparar) siguen escritas en `build.py`. 19 imágenes de `../imagenes/` como data URIs (≈1,5 MB).
 
-Cómo se rehace (desde una carpeta de trabajo, no en el repo):
-1. `python imgs.py` → `imgs.json` (lee `../imagenes/`, reduce a 900 px, JPEG 72; recorta en la copia la línea del esquema `a2-camino-portapapeles.png` que nombraba al asistente que lo dibujó).
-2. `python build.py` → `finerd-y-homecoming.html` (texto de la página dentro del script, con `estilo.css` y `visor.js`).
-3. `python verificar.py` (19 imágenes con pie, sin «7 oct», sin nombres de modelo, sin doctype, tokens en los tres bloques) y `python prueba_visor.py` (Chromium a 390/360/320, claro y oscuro: sin scroll horizontal ni errores de consola).
-4. Publicar con el tool Artifact a la misma URL (`url` del artefacto, misma ruta de archivo). Cada cambio de texto se hace en `build.py`, no en el HTML.
+## Qué sale de dónde
+- `escenarios.json` → premisa y fecha de la cabecera, los 11 escenarios (tarjetas y filtro), las tres opciones (la recomendada es la letra que nombra `decisiones[0].recomendacion`), las 4 fases, el costo, las 13 decisiones, las 5 pruebas, la regla de toques y los 6 pasos del buzón. No se copia ningún texto del JSON dentro de `build.py`; `fuente` y `frase` no se muestran (`frase` repite los tres renglones del costo).
+- `SINTESIS-servidor.md` → «En corto»: `build.py` lee los puntos numerados bajo `## En corto` con un parser simple (`**negrita**` y `` `código` ``); si la sección no está, el build se detiene.
+- `build.py` → lo que no es dato: el diagrama del buzón (SVG a mano, para 6 pasos: si `flujo` cambia de largo, el build se detiene y hay que redibujar), la leyenda de marcas [V] [R] [I] [NV], los títulos de sección, las tres viñetas nuevas de «Lo que te pido» (los conteos 13 y 5 salen del JSON) y lo que viene de la investigación anterior.
 
-Lo armó un agente el 6 oct a partir de los dos archivos fuente; revisado con `revisor-entrega` antes de dárselo a Wilmer (`../escepticos/revisor-entrega-5.md`). No comprobado en iPhone ni en el visor de la app de Claude.
+## Cómo se rehace (desde una carpeta de trabajo, no en el repo)
+La carpeta de trabajo necesita `imgs.json` y copias de `build.py`, `estilo.css`, `visor.js`, `verificar.py` y `prueba_visor.py`. El repo (`pagina/`) es la fuente: se edita ahí y se copia.
+1. `python imgs.py` → `imgs.json` (lee `../imagenes/`, reduce a 900 px, JPEG 72; recorta en la copia la línea del esquema `a2-camino-portapapeles.png` que nombraba al asistente que lo dibujó). Solo hace falta si cambian las imágenes.
+2. `export FINERD_SERVIDOR=/ruta/al/repo/docs/investigacion/2026-10-05/finerd/servidor` y `python build.py` → `finerd-y-homecoming.html`. Sin la variable, busca `../servidor` relativo a `build.py` (sirve si se corre dentro de `pagina/` del repo). Cuando el JSON o el `.md` cambian, se vuelve a correr `build.py` y la página se rehace sin tocar texto a mano.
+3. `python verificar.py` (acepta otro archivo como argumento; sale con código 1 si algo falla). Comprueba: 19 imágenes con pie, sin «7 oct», sin nombres de modelo, sin doctype/html/head/body, tokens en los tres bloques y contraste de texto (≥ 4,5:1 en claro y oscuro, medido con los valores del CSS), 11 tarjetas, 13 decisiones, 5 pruebas, 4 fases, 3 opciones, 6 pasos, el SVG (6 nodos, candados, sin script ni style), que cada `titulo` y todo texto de 8 o más letras del JSON aparezca tal cual, que «En corto» coincida con el `.md`, los atributos del filtro y los colores del fruto contra el JSON, y que cada chip del índice tenga destino.
+4. `python prueba_visor.py` (Chromium; `CHROME=/ruta` si no está en `/opt/pw-browsers`): 390, 360 y 320 px, claro y oscuro: sin scroll horizontal, sin errores de consola, nada fuera de pantalla; el filtro (con «Android» quedan los escenarios cuyo `sistema` incluye Android o «Los dos»; la lista esperada se calcula del JSON dentro de la prueba); el diagrama (texto dentro de cada nodo, sin encimes, ninguna flecha cruza un rótulo; también con una fuente ancha por si Google Fonts no carga); el visor de imágenes y los chips del índice. Deja capturas `shot-390-{light,dark}-servidor*.png` de la sección nueva y `prueba-envuelta.html`.
+5. Publicar con el tool Artifact a la misma URL (`url` del artefacto, misma ruta de archivo). Cada cambio de texto se hace en el JSON, el `.md` o `build.py`, no en el HTML.
+
+Para comprobar que la verificación puede fallar: copiar `servidor/` a otra carpeta, cambiar un `titulo` en la copia del JSON, correr `FINERD_SERVIDOR=<copia> python verificar.py` con el HTML ya construido; tiene que decir que el título no aparece.
+
+## Marcas y límites
+Las marcas [V] [R] [I] [NV] vienen en el JSON tal cual; la página las explica en una línea al empezar la sección «Con servidor».
+Lo armó un agente el 6 oct a partir de los dos archivos fuente; la versión anterior se revisó con `revisor-entrega` (`../escepticos/revisor-entrega-5.md`). Esta versión con servidor: pendiente de `revisor-entrega`. No comprobado en iPhone ni en el visor de la app de Claude.

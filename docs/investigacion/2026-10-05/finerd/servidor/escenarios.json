@@ -1,7 +1,7 @@
 {
   "fecha": "6 oct 2026",
   "fuente": "docs/investigacion/2026-10-05/finerd/servidor/SINTESIS-servidor.md",
-  "premisa": "Wilmer dijo que el app va a tener servidor. Diseño con la opción (b): el servidor ve el aviso un instante y lo guarda sellado con una llave del teléfono hasta 14 días. El teléfono lo abre y lo deja en «Por confirmar»; nada entra al plan sin un toque de la persona. Nada se probó en iPhone, Android ni Netlify real.",
+  "premisa": "Dijiste que la app va a tener servidor. Diseño con la opción (b): el servidor ve el aviso un instante y lo guarda sellado con una llave de tu teléfono hasta 14 días. El teléfono lo abre y lo deja en «Por confirmar»; nada entra al plan sin tu toque. Nada se probó en iPhone, Android ni Netlify real.",
   "regla_toques": "Una sola regla de toques para los once escenarios: se cuentan desde que la persona abre la app o toca el aviso hasta que el pago queda anotado, incluido el toque de confirmar; entre paréntesis, si hay que elegir la deuda. Copiar un mensaje, que pasa antes de abrir la app, no cuenta.",
   "opciones": {
     "a": "Nada, como hoy: no hay servidor nuevo y quedan «Pegar» y «¿Ya pagaste?», sin que ningún aviso pase por el servidor.",
@@ -22,9 +22,9 @@
       "sistema": "iPhone y Android",
       "captura": "La cuota de una deuda del plan: la app ya sabe monto y fecha; solo falta que confirmés.",
       "configuracion": "Ninguna.",
-      "pasos_min": 0,
-      "pasos_max": 0,
-      "toques_por_pago": "2: abrir la app y «Sí, pagué» en la tarjeta de Hoy; 3 si el botón no estuviera en la tarjeta.",
+      "pasos_min": null,
+      "pasos_max": null,
+      "toques_por_pago": "2: abrir la app y «Sí, pagué» en la tarjeta de Hoy; la deuda ya se sabe. Si el botón no quedara en la tarjeta, 3 [I].",
       "fruto": "sí",
       "fruto_por_que": "No depende del banco, del correo ni de permisos. Hoy existe «Ya pagué»; la tarjeta «Tu próximo pago» (v7.55) espera tu visto bueno y la pregunta no existe: hay que construirla.",
       "ve_el_servidor": "Nada.",
@@ -41,8 +41,8 @@
       "sistema": "iPhone y Android",
       "captura": "Lo que copiés de un SMS, correo o aviso, ordenado en «Por confirmar».",
       "configuracion": "Ninguna.",
-      "pasos_min": 0,
-      "pasos_max": 0,
+      "pasos_min": null,
+      "pasos_max": null,
       "toques_por_pago": "iPhone: 4 (abrir la app, «Pegar», el globito de iPhone y «Anotar»); 5 si hay que elegir la deuda. Android: 3 (sin globito); 4 si hay que elegir la deuda. Copiar el mensaje pasa antes de abrir la app y no cuenta.",
       "fruto": "sí",
       "fruto_por_que": "Funciona siempre, si la persona lo hace cada vez. El lector por banco todavía no se probó con SMS reales (no hay muestras).",
@@ -60,8 +60,8 @@
       "sistema": "Android",
       "captura": "Lo que copiés de Mensajes o del correo; compartir a Homecoming solo si Mensajes ofrece «Compartir».",
       "configuracion": "Ninguna para pegar; compartir pide la app instalada desde Chrome o Samsung Internet.",
-      "pasos_min": 0,
-      "pasos_max": 0,
+      "pasos_min": null,
+      "pasos_max": null,
       "toques_por_pago": "3 con «Pegar» (abrir la app, «Pegar» y «Anotar»); 4 si hay que elegir la deuda. Con «Compartir», si Mensajes lo ofrece: [NV].",
       "fruto": "sí",
       "fruto_por_que": "Pegar sí: la ayuda de Google confirma «Copiar». Compartir no está confirmado (Mensajes solo trae «Reenviar» y «Copiar»). Lo automático pide MacroDroid o Tasker (14–18 toques) o app nativa: no es para el barbero.",
@@ -152,14 +152,14 @@
     {
       "n": 8,
       "titulo": "Correo reenviado desde iCloud",
-      "sistema": "iPhone; Android sin camino documentado",
+      "sistema": "Solo iPhone",
       "captura": "Lo que el banco avise por correo.",
       "configuracion": "iCloud: Ajustes, tu nombre, iCloud, Mail, «iCloud Mail Rules»: 18–22 toques por regla, con una sola condición por regla.",
       "pasos_min": 18,
       "pasos_max": 22,
       "toques_por_pago": "2 (abrir la app y «Anotar»); 3 si hay que elegir la deuda.",
       "fruto": "bajo",
-      "fruto_por_que": "Con una condición por regla, «es de BAC» deja pasar también los códigos de seguridad.",
+      "fruto_por_que": "Con una condición por regla, «es de BAC» deja pasar también los códigos de seguridad. En Android no hay camino documentado.",
       "ve_el_servidor": "El correo entero un instante; también lo ven iCloud y Cloudflare.",
       "costo_mes": "Igual que Gmail (escenario 7): dominio, Cloudflare y Netlify.",
       "falta_probar": "Si iCloud conserva la firma del banco al reenviar.",
@@ -256,7 +256,7 @@
         "Servidor: 7 rutas (registrar, depositar, listar, borrar avisos, estado, cambiar código, borrar buzón) en función y tienda aparte; list por prefijo; arreglar primero srv-1 (el servidor responde «guardado» aunque Netlify no haya guardado; el aviso se perdería sin que nadie se entere); cambiar código con 409; tope atómico; barrido de buzones abandonados.",
         "App: 6 funciones, 1 sección en Ajustes con guía, «Probar», textos ES y EN, DELETE en «Borrar todo» y «Borrar mi copia».",
         "Atajo firmado una vez y repartido por enlace de iCloud.",
-        "Pruebas que fallan con los prototipos: 20 depósitos a la vez pasan el tope (119); cambiar código con carrera deja los dos códigos en 401; un correo de 9 KB con monto da 413; de cuatro textos de código, dos pasan y dos caen mal.",
+        "Pruebas que fallan con los prototipos: 20 depósitos a la vez pasan el tope de 100 (quedan 119); cambiar código con carrera deja los dos códigos en 401; un correo de 9 KB con monto da 413; de cuatro textos de código, dos pasan y dos caen mal.",
         "Revisión de criptografía y prueba en Netlify real, en un enlace aparte."
       ],
       "la_destraba": "La fase 0, tu prueba de 15 minutos con el POST y una corrida en Netlify real, en un enlace aparte."
@@ -331,7 +331,7 @@
       "n": 10,
       "pregunta": "¿Abogado, plan de Netlify y revisión de criptografía antes de ofrecerlo?",
       "recomendacion": "Las tres, antes de que alguien externo active el buzón.",
-      "por_que": "Hay 14 preguntas nuevas de la Ley 8968; el plan gratis se pausa a los 300 créditos y con 30 versiones al mes se gastan unos 700 [I, costos.py de S5]; el sellado está armado a mano y probado por quien lo escribió."
+      "por_que": "Hay 14 preguntas nuevas de la Ley 8968; el plan gratis se pausa a los 300 créditos (si tu cuenta de Netlify es de antes del 4 set 2025, estas tarifas no aplican [R]) y con 30 versiones al mes se gastan unos 700 [I, costos.py de S5]; el sellado está armado a mano y probado por quien lo escribió."
     },
     {
       "n": 11,
@@ -362,7 +362,7 @@
   "flujo": [
     "Paso 1: al activar, tu teléfono crea un candado (se reparte) y una llave (no sale nunca). Al registrar, el servidor recibe el candado y las huellas de dos códigos: el de depositar va en el atajo; el de recoger lo usa la app al bajar y no se guarda en el servidor.",
     "Paso 2: pegás el código al instalar el atajo, que manda el aviso del banco al servidor.",
-    "Paso 3: el servidor lo lee un instante, tira lo que parece código de seguridad, lo cierra con el candado y guarda solo el sobre. Nada legible queda guardado.",
+    "Paso 3: el servidor lo lee un instante, tira lo que parece código de seguridad, lo cierra con el candado y guarda solo el sobre, más la hora, el tamaño y la IP de la llegada. El aviso no queda guardado abierto.",
     "Paso 4: al abrir la app, baja los sobres, los abre con tu llave y lee monto, fecha, comercio y referencia, no el correo entero.",
     "Paso 5: al bajarlo, el teléfono guarda lo leído en «Por confirmar» y el servidor borra el sobre. Vos tocás «Anotar» o «Descartar»; solo con «Anotar» entra al plan. Si el teléfono no lo baja en 14 días, el servidor lo borra. Ojo: quien escriba en el almacén mete sobres que abren bien («Pago aplicado ₡900.000»); solo lo frena tu toque.",
     "Paso 6: «Apagar» borra el buzón. Hay que borrar también la automatización en Atajos: si no, el iPhone sigue mandando avisos que nadie guarda."
