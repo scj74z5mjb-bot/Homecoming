@@ -1018,7 +1018,8 @@ async def q36(nueva):
     R['B_total_tras_pagar'] = await total_ui(pg)
     R['B_aviso'] = await corregir_saldo(pg, tid, '79000')
     R['B_S'] = await deudas_S(pg); R['B_total'] = await total_ui(pg)
-    R['ok_B_total_sigue_80000'] = R['B_total_tras_pagar'] == 80000 and R['B_total'] == 80000
+    # spec 6l Q decidido (2, 5 oct): faltan ₡1,000 (< ₡5,000): «Faltan de anotar» no vuelve y no hay aviso; lo pagado tampoco vuelve (antes ok_B_total_sigue_80000)
+    R['ok_B_total_79000_sin_volver'] = R['B_total_tras_pagar'] == 80000 and R['B_total'] == 79000 and R['B_aviso'] == '' and R['B_S'] == [['Tarjeta', 79000, 10000]]
     R['errores_B'] = errs; await ctx.close()
     return R
 

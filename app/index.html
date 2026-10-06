@@ -2098,10 +2098,11 @@ function dropOnb(){if(!S||!Array.isArray(S.debts))return false;const N=onbNames(
 /* 23 · error de dedo (spec 6l Q, Wilmer 3 oct: «dale»). Si la de la bienvenida ya se fue y corregís el saldo de una deuda tuya de forma que vuelve a faltar plata
    (o0 − lo que le pagaste − Σ lo anotado > 0), vuelve con lo que falta y su pago en proporción, como en K. Solo al corregir un saldo: agregar o quitar una deuda no la trae.
    Vuelve con su mismo id: lo que le pagaste sigue contando. Devuelve lo que falta (para el aviso) o 0 */
+const DEDO_MIN=()=>(S.cur||'₡')==='₡'?5000:10;
 function onbBack(){if(!SW_DEDO||!S||!Array.isArray(S.debts))return 0;const g=S.onbGone,num0=x=>typeof x==='number'&&isFinite(x);
   if(!g||typeof g!=='object'||S.onbNo===true||!(num0(g.o0)&&g.o0>0)||S.debts.some(d=>isOnbDebt(d)||d.id===g.id))return 0; /* revisión de v7.55 (e23-05) · quitada a mano en cualquier teléfono: no vuelve */
   const paid=(S.payments||[]).filter(p=>p.debt===g.id).reduce((a,p)=>a+principalOf(p),0),got=S.debts.reduce((a,d)=>a+(num0(d.b0)?Math.max(0,d.b0):d.balance>.005?cents(d.balance+paidTo(d.id)):0),0),rem=cents(g.o0-paid-got-paidGone(g.id)); /* revisión de v7.55 · lo pagado a deudas que quitaste no vuelve */
-  if(!(rem>.005))return 0;const N=onbNames(),nm0=cleanName(g.name).toLowerCase();
+  if(!(rem>=DEDO_MIN()-.005))return 0;const N=onbNames(),nm0=cleanName(g.name).toLowerCase(); /* spec 6l Q decidido (2): vuelve solo si falta ₡5,000 o más ($10 en dólares, regla que salió al escribir las pruebas); con menos no vuelve, no avisa y lo guardado (onbGone) se queda para una corrección después */
   S.debts.unshift({...g,onb:true,balance:rem,name:N.slice(2,4).includes(nm0)?g.name:t('ob_rest_name')});delete S.onbGone;dropOnb();
   const o=S.debts.find(d=>d.id===g.id);return o&&isOnbDebt(o)?o.balance:0;}
 function aprAssumed(d){return !!d.aprUnknown||(d.aprAssumed!=null?!!d.aprAssumed:(isOnbDebt(d)&&d.apr===20));}

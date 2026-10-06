@@ -98,7 +98,7 @@ class Modelo:
         if self.onb is not None or self.no or not self.gone_auto:
             return 0
         rem, left = self.falta()
-        if rem <= .005 or left <= .005:
+        if rem < (5000 if self.cur == '₡' else 10) - .005 or left <= .005:   # spec 6l Q decidido (2): solo si falta ₡5,000 o más ($10)
             return 0
         self.onb = {'balance': rem, 'min': self.pago(rem, left), 'first': True}
         self.gone_auto = False
