@@ -1930,8 +1930,11 @@ function tourMark(){const x=tourL[tourI],el=x&&x.mark?tourEl():null,m=el?el.quer
    los paños de afuera), después la página viaja sola (TMV, 550 ms; antes 300) toda oscura y al llegar se enciende el paso con un fundido de 0,2 s. El marco no viaja
    encendido (E02). Si el paso abre y la página tiene que ir hasta lo iluminado, abre ya oscuro y se enciende al llegar */
 const TMV=550;let tourVj=0,tourVjOn=false;
-function tourFd(els,a,b,ms){return els.map(e=>{e.getAnimations().forEach(x=>{if(x.id==='tv')x.cancel();});return e.animate([{opacity:a},{opacity:b}],{duration:ms,easing:'linear',fill:'forwards',id:'tv'});});}
-function tourVjEnd(){tourVjOn=false;[...$('tourLayer').querySelectorAll('.tour-c,.tour-e'),$('tourVeil')].forEach(e=>e.getAnimations().forEach(x=>{if(x.id==='tv')x.cancel();}));$('tour').style.opacity='';}
+/* v7.57 · las animaciones del apagado y el encendido se llevan en una lista y se cancelan por ella, no con getAnimations(): Chromium deja de devolver una animación que ya terminó con fill forwards (la da por reemplazada) pero sigue aplicándola, y el paso 3 quedaba pegado oscuro, sin marco, al volver de «Ya pagué» (u18) */
+let tourTv=[];
+function tourTvOff(els){tourTv=tourTv.filter(q=>{if(els&&!els.includes(q[0]))return true;try{q[1].cancel();}catch(e){}return false;});}
+function tourFd(els,a,b,ms){tourTvOff(els);return els.map(e=>{e.getAnimations().forEach(x=>{if(x.id==='tv')x.cancel();});const x=e.animate([{opacity:a},{opacity:b}],{duration:ms,easing:'linear',fill:'forwards',id:'tv'});tourTv.push([e,x]);return x;});}
+function tourVjEnd(){tourVjOn=false;tourTvOff();[...$('tourLayer').querySelectorAll('.tour-c,.tour-e'),$('tourVeil')].forEach(e=>e.getAnimations().forEach(x=>{if(x.id==='tv')x.cancel();}));$('tour').style.opacity='';}
 function tourViaje(sy,va,abre){const DV=abre?650:TMV,L=$('tourLayer'),c=$('tour'),k=++tourVj, /* al abrir lejos (volver de «Ya pagué» al paso 3 son unos 630 px) el viaje dura 650 ms para que ningún cuadro salte mucho; «Siguiente» siempre 550 */P=[...L.querySelectorAll('.tour-c,.tour-e')],V=$('tourVeil');tourVjOn=true;tourScB=true;c.style.opacity='0';
   const on=()=>{if(k!==tourVj||tourI<0)return;tourScB=false;if(tourScA){tourScA=false;tourGo();}else tourLay();const A=tourFd(P,0,1,200);tourFd([V],1,0,200);c.style.opacity='';tourIn(c,0);if(A[0])A[0].onfinish=()=>{if(k===tourVj)tourVjEnd();};},
     go=()=>{if(k!==tourVj||tourI<0)return;tourLay(sy,false,false);if(va)tourScroll(sy,DV,on);else on();};
