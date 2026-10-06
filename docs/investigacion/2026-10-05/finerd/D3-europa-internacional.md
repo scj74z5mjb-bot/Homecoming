@@ -6,20 +6,22 @@ Apps: Revolut, Monzo, N26, Emma, Fintonic, YNAB, Copilot, Monarch, finerd.
 
 ## Lo esencial (para leer en 1 minuto)
 
-- **No pude ver las capturas de las tiendas.** Las páginas de App Store y Google Play abren, pero las imágenes viven en `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com`, y el proxy las bloquea (403). Solo vi imágenes de **finerd** (desde finerd.ai) y de **Fintonic** (desde fintonic.com). Lo visual de las otras siete viene de textos: fichas de las tiendas [V], reseñas [V], páginas de YNAB [V] y resúmenes del buscador [R]. **Las notas de lo visual valen menos de lo que parece.**
-- El dato más firme que encontré es la **etiqueta de accesibilidad de la App Store** [V]. Solo **Revolut** y **YNAB** la llenaron: VoiceOver, Control por voz, texto al 200 %, modo oscuro, no depender solo del color, contraste suficiente y reducir movimiento. Monzo, N26, Emma, Fintonic, Copilot, Monarch y finerd: «El desarrollador no ha indicado todavía…» [V].
-- **YNAB es la más honesta en accesibilidad**: su declaración dice que sus apps **no llegan al 200 % de texto** (XXXL en iOS, 150 % en Android) [V].
-- Patrón de inicio en 2026: **número grande arriba con etiqueta chiquita, y debajo tarjetas que el usuario ordena** (Revolut 10, Monzo «Edit layout», Monarch arrastrar y soltar, YNAB pestaña Home) [V/R].
+*Corregido el 6 oct con el veredicto del escéptico (`escepticos/D3-europa-intl.md`): notas de Play por país, la etiqueta de accesibilidad es voluntaria, YNAB se contradice, el patrón «número grande» solo en la web de finerd, HourSpend y Monarch «Debt Pay Down», reseñas viejas fechadas.*
+
+- **No pude ver las capturas de las tiendas.** Las páginas de App Store y Google Play abren, pero las imágenes viven en `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com`, y el proxy las bloquea (403). Solo vi imágenes de **finerd** (desde finerd.ai y, el 6 oct, 4 capturas de la App Store que mandó Wilmer) y de **Fintonic** (un gráfico de marketing sobre una foto, no una captura de la app). Lo visual de las otras siete viene de textos: fichas de las tiendas [V], reseñas [V], páginas de YNAB [V] y resúmenes del buscador [R]. **Las notas de lo visual valen menos de lo que parece.**
+- El dato más parejo para comparar es la **etiqueta de accesibilidad de la App Store** [V]. Ojo: es voluntaria y la llena el desarrollador, sin prueba de Apple [V Apple]; la de YNAB no calza con su propia declaración. Solo **Revolut** y **YNAB** la llenaron: VoiceOver, Control por voz, texto al 200 %, modo oscuro, no depender solo del color, contraste suficiente y reducir movimiento. Monzo, N26, Emma, Fintonic, Copilot, Monarch y finerd: «El desarrollador no ha indicado todavía…» [V].
+- **YNAB admite por escrito** que sus apps **no llegan al 200 % de texto** (XXXL en iOS, unos 135 %; 150 % en Android; declaración del 24 jun 2025) [V]. Aun así marca «Larger Text», que Apple reserva para 200 % o el máximo del sistema [V Apple · I la contradicción].
+- Patrón de inicio (2023 a 2026): **tarjetas que el usuario ordena** (Revolut 10, oct. 2023 [R]; Monzo «Edit layout» [R, fecha NV]; Monarch «Customize your dashboard» [V ficha]). YNAB Home es fijo [V]. El «número grande con etiqueta chica» solo lo vi en la imagen de finerd.ai; en sus capturas de la App Store, rótulo y cifra van del mismo tamaño [V].
 - **Tono**: Monzo y YNAB hablan como personas («Apps can't shout», «budget» pasó a «plan» «porque somos de intención, no de restricción») [V].
 - **Movimiento** que sirve: YNAB «Card Mode» (set. 2026): revisar movimientos deslizando una tarjeta a la vez, con botones para quien no desliza y **Deshacer de un toque** [V].
-- **Fintonic**, la única en español: una reseña de Play dice que con «fondo blanco y letra gris delgada y pálida» no la puede usar alguien con baja visión [V]. Su número grande (FinScore «700 de 900») en verde sobre blanco mide ~2,4:1 en su imagen de marketing [I].
-- **Ninguna** muestra la deuda en tiempo de vida, ninguna pone el plan para salir de deudas en el centro y ninguna funciona sin cuenta y sin servidor [V: fichas]. En ninguna ficha vi logros ni premios [NV adentro de la app]; una usuaria de Monarch pide justo eso: «little challenges, or rewards» [V].
+- **Fintonic**, la única en español: una reseña de Play dice que con «fondo blanco y letra gris delgada y pálida» no la puede usar alguien con baja visión [V]. En su web, el «700» verde de un gráfico de marketing (no una captura de la app) mide 2,4:1 sobre blanco [I medición].
+- De estas nueve, **ninguna** muestra la deuda en horas de trabajo [V fichas]; fuera de ellas sí hay apps chicas que lo hacen (HourSpend: «Every expense in hours of life») [V App Store]. Monarch tiene una pantalla «Debt Pay Down» y YNAB un planificador de préstamos [V], pero en ninguna es la pantalla principal [I]. Las nueve piden cuenta [I]; otras no (Diquis, EZer, Monefy: ver 2026-09-28/6-apps-y-precios.md). En ninguna ficha vi logros ni premios [NV adentro de la app]; una usuaria de Monarch pide justo eso: «little challenges, or rewards» [V].
 
 ## Cómo comparé
 
 Mismos criterios para todas: claridad, cantidad de texto, jerarquía, movimiento, tono, accesibilidad (contraste, tamaño, 44 px), modo oscuro, primer uso; más pantalla de inicio, números, progreso, qué ilustran y qué dicen las reseñas.
 
-Fuentes por app: ficha de App Store (texto, reseñas destacadas, etiqueta de accesibilidad) y ficha de Google Play (calificación, descargas, reseñas), bajadas con curl el 2026-10-05. Tiendas: Revolut, Monzo y Emma de Reino Unido; N26 de Alemania; Fintonic de España; YNAB, Copilot y Monarch de EE. UU.; finerd de EE. UU. (ya bajada). Copilot no tiene ficha en Play (búsqueda sin resultado) [V].
+Fuentes por app: ficha de App Store (texto, reseñas destacadas, etiqueta de accesibilidad) y ficha de Google Play (calificación, descargas, reseñas), bajadas con curl el 2026-10-05. Tiendas: Revolut, Monzo y Emma de Reino Unido; N26 de Alemania; Fintonic de España; YNAB, Copilot y Monarch de EE. UU.; finerd de EE. UU. (ya bajada). Copilot no tiene ficha en Play: su ficha de Apple dice «Web, iOS, macOS, and iPadOS» y una búsqueda en Play no la encuentra [V].
 
 | App | App Store | Google Play | Etiqueta de accesibilidad |
 |---|---|---|---|
@@ -30,10 +32,10 @@ Fuentes por app: ficha de App Store (texto, reseñas destacadas, etiqueta de acc
 | Fintonic | 4,3 · 26 mil (ES) | 4,7 · 81 mil · 1 M+ | No |
 | YNAB | 4,8 · 62 mil (US) | 4,6 · 25 mil · 1 M+ | Sí: 8 funciones (con subtítulos) |
 | Copilot | 4,8 · 31 mil (US) | no está | No |
-| Monarch | 4,9 · 113 mil (US) | 500 mil+ (no leí la nota) | No |
-| finerd | 5,0 · 1 (US) | 3,0 · 43 · 500+ | No |
+| Monarch | 4,9 · 113 mil (US) | 4,8 · 25,6 mil · 500 mil+ (US) | No |
+| finerd | 5,0 · 1 (US); 3,6 · 71 (Ucrania, su base) | 3,0 · 43 · 500+ | No |
 
-Todo [V], de las fichas.
+Todo [V], de las fichas. Ojo: la nota de Google Play cambia por país; el número de reseñas no. Las de esta tabla son de la tienda del Reino Unido. En su país: N26 4,2 (Alemania), Fintonic 3,6 (España). En EE. UU.: Monzo 4,1, N26 3,3, Fintonic 4,1.
 
 ## Imágenes
 
@@ -51,7 +53,7 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 
 | Criterio | Lo que hay | Marca |
 |---|---|---|
-| Claridad | Reseñas: «I find it really difficult to navigate the app. It's just taken me half an hour to make a payment to a new person»; otra: «a little hard to navigate sometimes… the sheer amount of features». | [V] reseñas App Store UK |
+| Claridad | Reseñas: «I find it really difficult to navigate the app. It's just taken me half an hour to make a payment to a new person»; otra: «a little hard to navigate sometimes… the sheer amount of features» (la primera es de nov. 2020, antes de Revolut 10; la segunda, de ago. 2025). | [V] reseñas App Store UK |
 | Cantidad de texto | La ficha es larga y vende muchos productos (cuenta, ISA, cripto, viajes, IA). | [V] ficha |
 | Jerarquía | Revolut 10: inicio con cambio de cuentas «más limpio», widgets que el usuario elige, fondos y temas propios. | [R] nota de prensa de Revolut |
 | Movimiento | Sin datos que haya podido ver. | [NV] |
@@ -78,7 +80,7 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 | Modo oscuro | Sí. | [R] |
 | Primer uso | Reseña de Play: no pudo abrir cuenta por un mes («Something's gone wrong»). | [V] |
 | Pantalla de inicio | Tarjetas de cuentas apiladas y lista de movimientos. | [R] |
-| Números | Ficha: «Numbers are kind of our thing» (usa cifras como titulares). | [V] |
+| Números | No visto. La ficha dice «Numbers are kind of our thing», pero habla de cifras de la empresa, no de la app. | [NV] |
 | Progreso | Metas por «Pot». | [R] |
 | Ilustración | No visto. | [NV] |
 | Reseñas de la interfaz | Muy buenas; las malas son por caídas y por mover cosas de lugar. | [V] |
@@ -99,7 +101,7 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 | Números | No visto. | [NV] |
 | Progreso | Meta de ahorro por Space. | [R] soporte N26 |
 | Ilustración | 8 diseños nuevos para la tarjeta virtual. | [V] notas de versión |
-| Reseñas de la interfaz | Play 3,6: la más baja de las grandes. | [V] |
+| Reseñas de la interfaz | Play: 3,6 en el Reino Unido, 4,2 en Alemania, 3,3 en EE. UU.; depende del país. | [V] |
 
 ### Emma (Reino Unido, presupuesto)
 
@@ -123,7 +125,7 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 
 | Criterio | Lo que hay | Marca |
 |---|---|---|
-| Claridad | Reseña: «al principio es un poco lío». | [V] App Store ES |
+| Claridad | Reseña de 2017: «al principio es un poco lío». Muy vieja para juzgar la app de hoy. | [V] App Store ES |
 | Cantidad de texto | Ficha casi toda sobre préstamos («accedes a más de 40 entidades»). | [V] |
 | Jerarquía | El inicio nuevo pone el **FinScore** (0 a 900) como lo principal. O sea: el número grande sirve para venderte un préstamo. | [R] prensa · [I] |
 | Movimiento | No visto. | [NV] |
@@ -146,13 +148,13 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 | Jerarquía | Set. 2025: pestaña **Home** como «command center»: alertas, categorías prioritarias, avance de las metas del mes, botón para agregar rápido. | [V] ynab.com «The Great YNAB Remodel» |
 | Movimiento | Set. 2026: **Card Mode**: deslizar a la derecha aprueba, a la izquierda salta; botones para quien no desliza; «one tap to undo». | [V] ynab.com/whats-new |
 | Tono | Juguetón y sin culpa: «budget» pasó a «plan» «because we're all about intention, not restriction»; «Being bad at money isn't a character flaw. It's a skill gap». | [V] |
-| Accesibilidad | Etiqueta con 8 funciones. Declaración: WCAG 2.2 AA y EN 301 549; prueba del 24 jun. 2025; **las apps no llegan al 200 %** (XXXL en iOS, 150 % en Android). | [V] |
+| Accesibilidad | Etiqueta con 8 funciones. Declaración: WCAG 2.2 AA y EN 301 549; prueba del 24 jun. 2025; **las apps no llegan al 200 %** (XXXL en iOS, 150 % en Android). La etiqueta igual marca «Larger Text», que Apple reserva para 200 % o el máximo del sistema; XXXL es 23 pt contra 17 pt (135 %) [V Apple · I la contradicción]. | [V] |
 | Modo oscuro | Sí. | [V] etiqueta y declaración |
 | Primer uso | Mayo 2025: un «trailer» corto que explica la idea (incluye comprar una planta). Reseña: no deja ver la app sin elegir suscripción. | [V] |
 | Pantalla de inicio | Tarjetas: alertas, prioridades, avance. | [V] |
 | Números | «down to the cent» en informes. | [V] |
 | Progreso | Barras de ahorro por meta (texto alternativo de su web: «savings progress bars for a bike and a Mediterranean cruise»); simulador de pago de préstamo. | [V] |
-| Ilustración | Usa ilustración y emoji; una reseña vieja del iPad decía «way too kiddy». | [V] |
+| Ilustración | Usa ilustración y emoji; una reseña del iPad de 2019 se titulaba «way to kiddy» [sic]. | [V] |
 | Reseñas de la interfaz | Molestan los cambios de diseño seguidos («Frustrated with Constant Design Updates», nov. 2025). | [V] |
 
 ### Copilot (EE. UU., solo Apple y web)
@@ -197,7 +199,7 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 |---|---|---|
 | Claridad | Tarjetas con etiqueta y número; denso. | [V] imagen de finerd.ai |
 | Cantidad de texto | Mucho: patrimonio, gráfico, gasto, dona, tarjetas, en una sola pantalla. | [V] `eu-finerd-1.jpg` |
-| Jerarquía | Etiqueta gris chica arriba, número grande blanco debajo, en cada tarjeta. | [V] |
+| Jerarquía | Web: etiqueta chica arriba y número grande. Tienda: rótulo gris y cifra blanca del mismo tamaño, lado a lado; manda el color. | [V] |
 | Movimiento | No visto. | [NV] |
 | Tono | Para expertos: «AI Finance Management for Control Freaks», «money nerd mode». | [V] |
 | Accesibilidad | Sin etiqueta. El subtítulo gris de la lista («Eating out, Michael, Anna») mide ~2,7:1 en su imagen de marketing (falla el 4,5:1). | [V] etiqueta · [I] medición mía |
@@ -207,7 +209,7 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 | Números | Redondeo a «k» en la dona ($3.2k); flecha verde con % de cambio; rojo para lo que te deben. | [V] |
 | Progreso | Gráfico de línea del patrimonio. | [V] |
 | Ilustración | Logos de comercios y fotos de contactos; no ilustra. | [V] |
-| Reseñas de la interfaz | Muy pocas reseñas para concluir. | [V] |
+| Reseñas de la interfaz | 71 calificaciones en la App Store de Ucrania (3,6) y 43 en Play (3,0), casi todas de usuarios de Saldo (ver A1). Ninguna habla de la interfaz en detalle. | [V] |
 
 ## Tabla final: app × criterio (1 a 5)
 
@@ -215,39 +217,39 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 
 | App | Claridad | Texto | Jerarquía | Movimiento | Tono | Accesibilidad | Oscuro | Primer uso | Evidencia principal |
 |---|---|---|---|---|---|---|---|---|---|
-| Revolut | 3 | 2 | 3? | ? | 3 | 5 | 5 | 2 | etiqueta de 7 funciones; reseñas «difficult to navigate»; quejas de verificación |
+| Revolut | 3 | 2 | 3? | ? | 3 | 5? | 5? | 2 | etiqueta de 7 funciones; reseñas «difficult to navigate»; quejas de verificación |
 | Monzo | 4 | 4 | 3 | 3? | 5 | 4? | 5? | 3 | guía de tono; reseña «barely visible»; alto contraste [R] |
-| N26 | 3 | 3 | 3? | 3? | 3 | 2 | 4? | 3 | reseña «überladen»; Play 3,6 |
-| Emma | 3 | 2 | 2 | ? | 3 | 2 | 4? | 2 | «only 1 [button] is for your budget»; cobro anual |
+| N26 | 3 | 3 | 3? | 3? | 3 | ? | 4? | 3 | reseña «überladen» (2024); Play 3,6 RU, 4,2 DE |
+| Emma | 3 | 2 | 2 | ? | 3 | ? | 4? | 2 | «only 1 [button] is for your budget»; cobro anual |
 | Fintonic | 3 | 3 | 2 | ? | 4 | 1 | ? | 3 | reseña de letra gris pálida; puntaje para préstamos |
-| YNAB | 4 | 3 | 4 | 5 | 5 | 5 | 5 | 4 | Home, Card Mode con Deshacer, declaración honesta |
-| Copilot | 4? | 4? | 4? | 5 | 4 | 2 | 4? | 4 | finalista ADA Innovación; sin etiqueta |
+| YNAB | 4 | 3 | 4 | 5? | 5 | 4 | 5 | 4 | Home, Card Mode con Deshacer, declaración honesta |
+| Copilot | 4? | 4? | 4? | 5? | 4 | ? | 4? | 4 | finalista ADA Innovación; sin etiqueta |
 | Monarch | 4 | 3 | 4 | 3? | 4 | 3? | 4? | 4 | panel armable; contraste mejorado [R] |
 | finerd | 3 | 3 | 3 | ? | 2 | 3? | 4 | 2 | 4 capturas de la App Store (Wilmer, 5 oct) y 2 de finerd.ai: 10–14 palabras y 5–15 cifras por pantalla; rótulo y cifra del mismo tamaño, lado a lado, sin cifra grande; gris ≈5,3:1 en la tienda pero ~2,4–3,3:1 en finerd.ai; «se pasó» solo en rojo, sin palabra; solo se ve oscuro; el movimiento no se ve en imágenes fijas |
 
-La accesibilidad pesa la etiqueta oficial más que lo que dicen las empresas en su web.
+La accesibilidad pesa la etiqueta de la App Store (voluntaria, la llena el desarrollador) y las quejas de las reseñas. Una etiqueta vacía cuenta como «?», no como mala nota.
 
 *Fila de finerd corregida el 6 oct con las 4 capturas de la App Store que mandó Wilmer (`capturas-wilmer/D-interfaz.md`, §7); las demás filas siguen sin capturas.*
 
 ## Lo que estas apps tienen en común (2026)
 
-1. **Número grande, etiqueta chica.** Cada tarjeta: palabra gris arriba, cifra grande debajo (finerd, Fintonic, Monzo, Revolut). [V/R]
+1. **Número grande, etiqueta chica.** Visto en la imagen de finerd.ai y en un gráfico de marketing de Fintonic [V]; Monzo y Revolut, solo [R]. Las capturas de la App Store de finerd no lo usan: rótulo y cifra del mismo tamaño [V].
 2. **Inicio armado con tarjetas que el usuario ordena o esconde**: Revolut 10, Monzo «Edit layout», Monarch arrastrar y soltar, YNAB Home. [V/R]
 3. **Lista de movimientos con logo del comercio**, subtítulo gris y monto a la derecha (verde lo que entra). [V finerd · R demás]
 4. **Color por categoría** repetido en barras y gráficos, a veces con emoji (Copilot, Emma, finerd). [R/V]
 5. **Modo oscuro de serie**, con grises oscuros más que negro (N26 lo explica). [R]
 6. **Revisar deslizando**: YNAB Card Mode, Monarch «Swipe to Review». [V/R]
 7. **Tono de persona, no de banco**: Monzo y YNAB lo tienen escrito. [V/R]
-8. **Conectar el banco e IA para categorizar**, y suscripción paga. Las peores reseñas son por cobros y ventas dentro de la app (Emma, YNAB, Revolut). [V]
+8. **Conectar el banco e IA para categorizar**. Cobran suscripción YNAB, Copilot, Monarch, Emma y finerd; Revolut, Monzo, N26 y Fintonic son gratis en la ficha (planes aparte o préstamos). Las peores reseñas son por cobros y ventas dentro de la app (Emma, YNAB, Revolut). [V]
 
 ## Lo que ninguna hace (oportunidades para Homecoming)
 
-1. **Deuda en horas de vida.** Ninguna traduce un monto a tiempo de trabajo. [V: no aparece en ninguna ficha]
-2. **El plan para salir de deudas como pantalla principal.** YNAB tiene un simulador de préstamo y Monarch muestra el mínimo de la tarjeta, pero son funciones de segunda fila. [V]
-3. **Sin cuenta, sin servidor, sin banco.** Todas piden cuenta o conectar bancos; Fintonic necesita tus datos para darte el puntaje. Una reseña de Fintonic se queja justo de eso: «my info is storage somewhere and not in my phone». [V]
+1. **Deuda en horas de vida.** Ninguna de estas nueve traduce un monto a tiempo de trabajo [V fichas]. No es una idea única: HourSpend (App Store EE. UU.) dice «Every expense in hours of life» y muestra en horas el interés de las cuotas [V]; hay otras calculadoras así [R]. Son chicas y no arman un plan de pago [I].
+2. **El plan para salir de deudas como pantalla principal.** YNAB calcula cuánto interés y tiempo ahorrás con cada dólar extra, y Monarch tiene una pantalla «Debt Pay Down» con gráficos y metas [V]. En ninguna es la pantalla principal [I].
+3. **Sin cuenta, sin banco.** Las nueve piden cuenta o conectar bancos [I]; fuera de ellas, Diquis, EZer y Monefy no piden cuenta (2026-09-28/6-apps-y-precios.md). Homecoming usa servidor solo para el respaldo cifrado opcional (6j); Fintonic necesita tus datos para darte el puntaje. Una reseña de Fintonic se queja justo de eso: «my info is storage somewhere and not in my phone». [V]
 4. **Español para quien no sabe de finanzas.** Fintonic es la única en español y su centro es pedir préstamos. [V/I]
-5. **Celebrar con algo propio y cálido.** En ninguna ficha encontré logros ni stickers [V: fichas]; no puedo descartar que alguna los tenga adentro [NV]. Una usuaria de Monarch los pide [V].
-6. **Etiqueta de accesibilidad completa y cumplida.** Siete de nueve no la llenaron, y YNAB admite que no llega al 200 %. Homecoming podría probar texto grande, contraste y reducir movimiento, y decirlo en palabras simples. [V/I]
+5. **Celebrar con algo propio y cálido.** En ninguna ficha encontré logros ni stickers [V: fichas]; no puedo descartar que alguna los tenga adentro [NV]. Una usuaria de Monarch los pide y cuenta que Mint ya lo hacía [V]; YNAB tiene «Share Your Progress» para celebrar el patrimonio [V]. Una reseña no prueba que la gente lo quiera: 2026-09-28/3-enganche.md dice que lo que más sirve es recordar y ver el progreso.
+6. **Accesibilidad probada y dicha en palabras simples** (la etiqueta de la App Store no aplica: Homecoming es PWA y no tiene ficha). Siete de nueve no la llenaron, y YNAB admite que no llega al 200 %. Homecoming podría probar texto grande, contraste y reducir movimiento, y decirlo en palabras simples. [V/I]
 7. **Ilustración narrativa local.** Fotos de modelos (Fintonic) o logos y gráficos (finerd, Copilot); nadie cuenta una historia con dibujos de su país. [V/I]
 
 Para Homecoming [I]: lo que vale imitar sin copiar es el número grande con etiqueta chica, el Deshacer de un toque al deslizar (como YNAB), y el tono escrito en una guía. Lo que hay que evitar: gris pálido y delgado (la queja de Fintonic), ventas en la barra de abajo (la queja de Emma) y cambiar las cosas de lugar seguido (las quejas de Monzo y YNAB).
@@ -257,7 +259,7 @@ Para Homecoming [I]: lo que vale imitar sin copiar es el número grande con etiq
 | Fuente | Qué es · quién | Sesgo | ¿Primaria? | ¿La abrí? |
 |---|---|---|---|---|
 | Fichas App Store (8 apps + finerd) | Texto del desarrollador, reseñas destacadas por Apple, etiqueta de accesibilidad declarada por el desarrollador | Marketing; reseñas elegidas por Apple; la etiqueta es autodeclarada | Sí | Sí (HTML con curl) |
-| Fichas Google Play (7 apps + finerd) | Nota, descargas, reseñas | Reseñas sin filtrar, pocas visibles | Sí | Sí |
+| Fichas Google Play (7 apps + finerd) | Nota, descargas, reseñas | Reseñas que elige Google; la nota y las reseñas cambian por país (aquí, Reino Unido) | Sí | Sí |
 | Capturas de las tiendas | Imágenes de las apps | Marketing | Sí | **No: host bloqueado** |
 | finerd.ai, imágenes `/home/...` | Imágenes de marketing de finerd | Marketing, datos de ejemplo | Sí (de la empresa) | Sí |
 | fintonic.com/es-ES/inicio e imágenes | Web de Fintonic | Marketing | Sí | Sí |
