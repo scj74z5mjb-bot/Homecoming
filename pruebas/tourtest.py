@@ -486,7 +486,9 @@ async def main():
     #     Y el espacio de abajo que agregó el recorrido se va al subir sin mover la página de más (cada cuadro sube lo que sube el dedo)
     if not SOLO or SOLO=='final':
       res={}
-      CUADROS="window.__s=[];(function l(){__s.push(scrollY);if(__s.length<70)requestAnimationFrame(l)})()"
+      # spec 6l T5 (SW_QUIETA): con un paso abierto la página queda fija con el candado de T4c (body fijo, scrollY 0): dónde está la página se lee con pgY()
+      PY="(typeof pgY==='function'?pgY():scrollY)"
+      CUADROS="window.__s=[];(function l(){__s.push(%s);if(__s.length<70)requestAnimationFrame(l)})()"%PY
       for W,H in TAMANOS:
         for tema,mov in (('dark','no-preference'),('light','no-preference'),('dark','reduce')):
           if mov=='reduce' and W!=390: continue
@@ -498,7 +500,7 @@ async def main():
             n=await pg.evaluate("tourL.length"); abierto=await pg.evaluate("tourI")==0
             if como=='listo':
               for k in range(n-1): await pg.click('#tourNext'); await pg.wait_for_timeout(700)
-            await pg.evaluate(CUADROS); antes=await pg.evaluate("scrollY")
+            await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
             await pg.click('#tourNext' if como=='listo' else '#tourSkip'); await pg.wait_for_timeout(1300)
             s_=await pg.evaluate("__s"); d=[abs(y-x) for x,y in zip(s_,s_[1:])]
             cerrado=await pg.evaluate("tourI<0&&document.getElementById('tour').hidden")
@@ -512,8 +514,8 @@ async def main():
           # Hoy: desde el paso 3 bajado, «Siguiente» al 4 (la pestaña) y «Listo»
           await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900)
           await pg.click('#tourNext'); await pg.wait_for_timeout(700)
-          await pg.evaluate("scrollTo(0,Math.min(600,document.documentElement.scrollHeight-innerHeight))"); await pg.wait_for_timeout(150)
-          await pg.evaluate(CUADROS); antes=await pg.evaluate("scrollY")
+          await pg.evaluate("(typeof pgTo==='function'?pgTo:(y=>scrollTo(0,y)))(Math.min(600,(typeof pgH==='function'?pgH():document.documentElement.scrollHeight)-innerHeight))"); await pg.wait_for_timeout(150)
+          await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
           await pg.click('#tourNext'); await pg.wait_for_timeout(1300)
           s_=await pg.evaluate("__s"); d=[y-x for x,y in zip(s_,s_[1:])]; mv=[x for x in d if abs(x)>=0.5]
           if mov=='reduce': ok=s_[-1]==0 and len(mv)<=1
