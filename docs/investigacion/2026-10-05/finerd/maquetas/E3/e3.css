@@ -13,9 +13,9 @@
 .e3-hero .linea,.e3-hero .body{font-size:var(--t-lectura);line-height:1.5;color:var(--text)}
 .e3-hero .btn{background:var(--apricot);color:var(--on-apricot)}
 /* Tu plata: la mesa con la billetera */
-.e3-hero.e3-mesa .e3-art{left:-4%;width:108%;margin-top:-16%}
-.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 58%,var(--hero) 72%);background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--hero) 85%,transparent) 72%)}
-.e3-hero.e3-mesa .e3-body{padding-top:40%}
+.e3-hero.e3-mesa .e3-art{left:2%;width:96%;margin-top:-17%}
+.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 56%,var(--hero) 68%);background:linear-gradient(to bottom,transparent 56%,color-mix(in srgb,var(--hero) 85%,transparent) 68%)}
+.e3-hero.e3-mesa .e3-body{padding-top:32%} /* más baja que Hoy: con 40 % el consejo «Lo que te queda» del recorrido no cabía entero a 390 × 664 ni a 320 × 568 (tourtest, parte tuplan) */
 /* Deudas: carrusel de tarjetas que se pasan de lado */
 .e3-deudas{margin:0 0 18px}
 .e3-deudas h2{margin:4px 0 10px}
@@ -33,4 +33,6 @@
 .dcar-dots{display:flex;justify-content:center;gap:6px;margin:8px 0 12px}
 .dcar-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .dcar-dots i.on{background:var(--cta)}
+/* a menos de 360 px la mesa va más chica y la franja del dibujo más baja: así el consejo «Lo que te queda» del recorrido deja ver «Por semana…» entero a 320 × 568 (tourtest, parte tuplan) */
+@media (max-width:359px){.e3-hero.e3-mesa .e3-art{left:10%;width:80%;margin-top:-12%}.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 52%,var(--hero) 60%);background:linear-gradient(to bottom,transparent 52%,color-mix(in srgb,var(--hero) 85%,transparent) 60%)}.e3-hero.e3-mesa .e3-body{padding-top:24%}}
 @media (prefers-reduced-motion:reduce){.e3-hero .e3-art{transform:none!important;will-change:auto}}

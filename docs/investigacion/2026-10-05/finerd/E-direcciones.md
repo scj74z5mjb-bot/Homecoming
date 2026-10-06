@@ -10,7 +10,7 @@ Marcas: [V] medido en la copia o visto en la captura · [I] inferencia o gusto �
 
 ## Lo esencial
 
-- Las tres direcciones atacan lo que D encontró «por debajo»: palabras por pantalla, avance por deuda y pulido. Ninguna toca la paleta, el logo, la barra de pestañas ni la matemática [V, verificación propia abajo].
+- Las tres direcciones atacan lo que D encontró «por debajo» (palabras por pantalla y pulido) y traen un patrón que ninguna app mostró: el avance por deuda. Ninguna toca la paleta, el logo, la barra de pestañas ni la matemática [V, verificación propia abajo].
 - **E1 «Un número» (foco y aire)**: lo más barato (9–13 h) y lo que menos rompe; Hoy queda casi en una pantalla; se queda el arte. Pierde contexto en Hoy (el monto de la deuda y «Horas a casa» bajan un toque).
 - **E2 «Lista» (WhatsApp)**: lo más familiar y lo que más cabe de un vistazo; lo más caro (22–32 h) porque cambia el dibujo de tres pestañas y rompe más pruebas; **pierde el arte en Hoy y Deudas**, a propósito.
 - **E3 «Arte adelante» (Instagram)**: lo más distinto de cualquier banco, sobre todo de noche; 14–20 h más arte nuevo por pedir a ChatGPT; el carrusel esconde deudas y «Ya pagué» queda bajo las pestañas en un iPhone SE de 2016 (320 × 568).
@@ -21,7 +21,7 @@ Marcas: [V] medido en la copia o visto en la captura · [I] inferencia o gusto �
 
 ## De dónde salen
 
-Lo que pediste: «bonita, sencilla, directa, intuitiva, dinámica, moderna, timeless»; «intuitivas, como WhatsApp, Instagram o Facebook»; «la menor cantidad de palabras». Lo que D encontró y las tres aprovechan: número grande con rótulo chico; listas con icono, título, bajada gris y monto a la derecha (bancos ticos, Monzo, finerd); la fila que es barra (finerd); ✓ de «listo»; tono de persona; lo que la gente odia: gris pálido, ventas en la barra, mover las cosas de lugar. Lo que nadie hace y hay que cuidar: horas, plan al centro, arte propio con historia tica (`D-veredicto.md`).
+Lo que pediste: «bonita, sencilla, directa, intuitiva, dinámica, moderna, timeless»; «intuitivas, como WhatsApp, Instagram o Facebook»; «la menor cantidad de palabras». Lo que D encontró y las tres aprovechan: número grande con rótulo chico; listas con icono, título, bajada gris y monto a la derecha (bancos ticos, Monzo, finerd); la fila que es barra (finerd); ✓ de «listo»; tono de persona; lo que la gente odia: gris pálido, ventas en la barra, mover las cosas de lugar. Lo que casi nadie hace (horas, plan al centro) y lo único que no vimos en ninguna app (arte propio con historia tica): hay que cuidarlo (`D-veredicto.md`).
 
 Las reglas del brief que las tres cumplen [V]: tokens de `:root` intactos (claro y oscuro), logo y barra intactos, regla 8 (el código no dibuja: E3 reusa el arte existente como provisional y escribe el prompt), regla 7 (paridad ES/EN), regla 5 (sin `(?<`), sin desborde a 320/360/320 día y noche, sin errores de consola, matemática sin tocar, ediciones exactas (cada texto a reemplazar aparece una sola vez).
 
@@ -84,7 +84,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 
 **Contras**
 - **Pierde el arte en Hoy y Deudas.** Es lo que más distingue a Homecoming (D: nadie en finanzas cuenta una historia con dibujos de su país); sin arte se parece a cualquier app de banco [V/I].
-- La barra casi no se ve en préstamos grandes: Popular 2 %, Carro 1 % [V].
+- La barra casi no se ve en préstamos grandes: Popular 2 %, Carro 1 % [V]; y en Progreso ya hay una barra de avance total, así que no es «sin avance», es «sin avance por deuda» [V código].
 - Mucho negrita: 17 px semibold en cada título; a 320, dos títulos ocupan dos líneas [V].
 - «Tu plan» plegado esconde el orden de ataque y «¿Y si…?»; quien no toque la fila no lo ve nunca [V/I].
 - El recorrido se rompe (`TIPS` busca `#planHead` y `#payOrder .row-btn`) [V].
@@ -106,7 +106,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 **Qué se ve** (`imagenes/e3-hoy-390-dia.png`, `e3-hoy-390-noche.png`, `e3-deudas-390-dia.png`, `e3-plata-390-dia.png`, `e3-deudas-320-dia.png`):
 - Hoy: la ventana a todo el ancho de la tarjeta, recortada arriba, con un velo que va de transparente a `--hero` al 85 % donde empieza el texto; «TU PRÓXIMO PAGO», ₡140,000 a 56 px, «Ya pagué» en albaricoque (`--apricot`, letra `--on-apricot`), la puerta debajo [V]. De noche es la captura más bonita de las tres maquetas [I].
 - Deudas: «Debés en total» igual; debajo, «Tus deudas» como carrusel con `scroll-snap`: una tarjeta por deuda al 86 % del ancho, franja de 6 px con el color de su pedazo del anillo, nombre, saldo a 32 px, «toca pagar el 5», barra de 4 px y «28% pagado»; puntitos y «+ Agregar una deuda». «Tu plan» queda igual [V].
-- Tu plata: «Lo que te queda» con la mesa y la billetera de fondo [V].
+- Tu plata: «Lo que te queda» con la mesa y la billetera de fondo; la franja del dibujo es más baja que en Hoy (32 % del ancho; a menos de 360 px, 24 %), porque con la misma altura el consejo del recorrido no cabía a 390 × 664 ni a 320 × 568 [V].
 - Parallax de 10 px al bajar (nada con «reducir movimiento»); el arte es provisional (el existente estirado) [V código].
 
 **Qué cambió.** CSS al final del `<style>`; `v.dataset.tab` en `render()` para que el CSS sepa la pestaña; un oyente de scroll pasivo; `vToday`, `vDebts`, `moneyTop`. Una clave nueva en los dos idiomas: `e3_pct` «{pct}% pagado» / «{pct}% paid» (863/863) [V]. Detalle y prompt de arte: `maquetas/E3/NOTAS.md`.
@@ -132,7 +132,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 
 **Costo: 14–20 h, más el arte.** Spec 1 h; CSS y dibujo bien hechos 2–3 h; carrusel accesible 2 h; parallax medido o quitado 1 h; arte (pedir, integrar día y noche con `herramientas/noche_nueva.py`, medir peso) 2–3 h más tu tiempo; pruebas 4–6 h; revisores 1–2 h.
 
-**Qué rompe:** lo corre el agente contra la copia y contra la base; *se agrega cuando termine*. Por selectores: lo mismo que E1 en Hoy, más `v725test.py` y `v751test.py` donde leen la lista «Tus deudas» [I].
+**Qué rompe (corrido, no supuesto):** el agente corrió las pruebas del commit de la copia (v7.55) contra E3 y contra la base, en el mismo contenedor; lo que falla en los dos lados es del entorno. **Se rompen con E3 y en la base pasan:** `botonestest` (las tarjetas 2 y 3 del carrusel salen «fuera de pantalla»; están ahí a propósito: la prueba necesita una excepción para el scroll horizontal), `v727test` (4 casos que buscan `.row-btn[data-action=dhist] .name small`; con los selectores del carrusel pasan, pero esa versión la escribió el mismo agente), `v729test` (se corta al tocar la fila que ya no existe), **`cuotastest` (pérdida real: la línea «Tus cuotas · ₡115,000 al mes» no está en el carrusel)**, `iniciotest` (18 casos que leen nombres con `[data-action=dhist] .name`), `qtest` (4 casos que leen nombres y saldos de las filas) y `v751/r2-04`; `tourtest` parte `tuplan` pasa después de bajar la franja de Tu plata. **Pasan igual que en la base:** `v725test`, `v734test`, `etiquetadtest`, `achtest`, `anillotest`, `hoytest`, `invariantes` (863 claves, es = en) y `journey` (JSON idéntico). **Fallan igual en los dos lados** (entorno): `stktest`, `primerusotest`. No corridas: `mathcheck` (la matemática no se tocó), `wiztest`, `onbtest`, `nametest`, `v710`, `margenestest`, `campostest`, `v740test`, presupuesto y respaldo [V salidas en `maquetas/E3`, `pruebas-salida*` en el scratchpad].
 
 **Arte (regla 8).** Dos dibujos de 780 × 480, día y noche, con la paleta del arte, lo importante arriba y el 40 % de abajo tranquilo (ahí va el texto): la ventana para Hoy y la mesa con la billetera para Tu plata. El prompt completo está en `maquetas/E3/NOTAS.md`. La noche también puede salir de `herramientas/noche_nueva.py`, como el resto del arte; lo decidís vos.
 
@@ -151,7 +151,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 | Lo que más la distingue | aire y foco | familiar | identidad |
 | Riesgo más grande | tarjetas casi invisibles de día; dos números compiten en Deudas | se parece a un banco; rompe el recorrido | esconde deudas; «Ya pagué» bajo las pestañas en SE 2016; arte por pedir |
 | Horas, con pruebas | 9–13 | 22–32 | 14–20 + arte |
-| Pruebas que rompe (por nombre) | 8–9 | 11–12 | por correr |
+| Pruebas que rompe | 8–9 (por nombre, sin correr) | 11–12 (por nombre, sin correr) | 7 corridas que fallan, 1 pérdida real (`cuotastest`), 8 pasan igual que la base |
 | Día y noche, 320/360/390, sin desborde ni errores | ✓ | ✓ | ✓ (las tarjetas 2 y 3 del carrusel quedan a la derecha a propósito) |
 
 ---
@@ -161,7 +161,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 Dos scripts míos, en `maquetas/`, corridos sobre las tres copias [V]:
 
 - `verificar-maq.py`: la línea `const WEBP=` tiene el mismo md5 que en la v7.55 (**ninguna maqueta tocó el arte**); los 70 tokens CSS (`--…`, claro y oscuro) tienen los mismos valores que la base y no hay tokens nuevos; `I18N.es` e `I18N.en` tienen el mismo número de claves y ninguna suelta (E1 862/862, E2 863/863, E3 863/863); no hay `(?<`; `sw.js` y los demás archivos de `app/` son idénticos a la base. Resultado: las tres pasan.
-- `medir-maq.py`: Hoy, Deudas y Tu plata a 320, 360 y 390, de día y de noche (18 casos por maqueta): `scrollWidth <= innerWidth`, ningún botón, puerta, fila ni número grande fuera de la pantalla, ningún `.big` recortado por dentro, cero errores de consola. Resultado: E1 18/18, E2 18/18, E3 18/18 (las únicas «cortadas» son las tarjetas 2 y 3 del carrusel, que viven a la derecha dentro de su contenedor, como debe ser).
+- `medir-maq.py`: Hoy, Deudas y Tu plata a 320, 360 y 390, de día y de noche (18 casos por maqueta): `scrollWidth <= innerWidth`, ningún botón, puerta, fila ni número grande fuera de la pantalla, ningún `.big` recortado por dentro, cero errores de consola. Resultado: E1 18/18, E2 18/18, E3 18/18 (las únicas «cortadas» son las tarjetas 2 y 3 del carrusel, que viven a la derecha dentro de su contenedor, como debe ser). E3 cambió después de mi primera pasada (la franja de Tu plata bajó para que pasara `tourtest`): volví a correr las dos verificaciones sobre la copia final y dan lo mismo.
 - **La medición puede fallar:** con `--romper` (número grande a 90 px sin partir), E1 da `scrollWidth` 407, 521 y 474 a 320 y marca los `.big` cortados. Los agentes también lo probaron en las suyas (E1: 56 px fijos → 341; E2: botones 16 px afuera con el plan abierto, que después arreglaron; E3: `overflow:visible` → 766).
 
 Lo que **no** verifiqué: el táctil, el gesto de atrás, el lector de pantalla y la letra del iPhone [NV]. Y una cosa que vi y los agentes no: E1 pasa los rótulos a minúsculas con la primera en mayúscula (el brief lo pedía) y E3 los deja en mayúsculas sostenidas; si se mezclan ideas de las dos, hay que elegir una [V capturas].
@@ -170,7 +170,7 @@ Lo que **no** verifiqué: el táctil, el gesto de atrás, el lector de pantalla 
 
 ## Lo que las tres piden decidir (y no decido yo)
 
-1. **Barra de avance por deuda.** Las tres la traen (B la propone como ítem 9). Mide capital pagado ÷ (capital pagado + saldo) desde que la deuda se anotó; no conoce el monto original. Con el ejemplo: Tarjeta BAC 28 %, Popular 2 %, Carro 1 %. ¿Va en la fila, en la hoja de la deuda, o no va hasta cuadrar con el estado de cuenta?
+1. **Barra de avance por deuda.** Las tres la traen (`capturas-wilmer/B-funciones.md` la propone como ítem 9, **después** de cuadrar con el estado de cuenta, porque «Ya pagué» arranca con intereses en 0 y la barra avanzaría de más). Mide capital pagado ÷ (capital pagado + saldo) desde que la deuda se anotó; no conoce el monto original. Con el ejemplo: Tarjeta BAC 28 %, Popular 2 %, Carro 1 %. Ojo: el gris de la barra vacía mide 1,48:1 (`contraste.md`); con ese gris no se ve. ¿Va en la fila, en la hoja de la deuda, o no va hasta cuadrar con el estado de cuenta?
 2. **Tarjetas sin borde** (E1 y E3). Más aire, menos límite visible de día. ¿Sin borde, con una raya de 1 px (`--hair`), o como hoy?
 3. **Rótulos**: «Tu próximo pago» (E1) o «TU PRÓXIMO PAGO» (hoy y E3).
 4. **Qué baja un toque en Hoy**: el monto de la deuda, la tarifa por hora, «Horas a casa» y el aviso de tasa supuesta (E1 y E2 los mandan a la hoja). El aviso de tasa es honestidad a la vista; yo lo dejaría visible en alguna parte [I].
