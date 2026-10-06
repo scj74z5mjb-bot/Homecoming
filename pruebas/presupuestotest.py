@@ -1,5 +1,7 @@
 import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','presupuesto.html'))
+if not _os.path.exists(APP[7:]):
+    print('SALTADO presupuestotest: no hay app/presupuesto.html (se quitó de la beta, spec 6l U1)'); raise SystemExit(0)
 CHROME=_os.environ.get('CHROME') or None
 # Borrador del presupuesto (spec 6k): los arreglos sin decisión de la revisión del 2026-09-29 (usa assert).
 # Montos con decimales como la app; el primer toque después de escribir funciona; un solo porcentaje; «Empezar con mis números» como la app;

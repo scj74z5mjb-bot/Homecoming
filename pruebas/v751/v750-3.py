@@ -2,6 +2,7 @@ import os as _os
 _RAIZ=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','app'))
 APP=_os.environ.get('APP') or 'file://'+_os.path.join(_RAIZ,'index.html')
 PRES=_os.environ.get('PRES') or 'file://'+_os.path.join(_RAIZ,'presupuesto.html')
+PRES_HAY=bool(_os.environ.get('PRES')) or _os.path.exists(PRES[7:])
 CHROME=_os.environ.get('CHROME') or None
 # v7.51 · V750-3 · un invisible pegado junto a un monto (U+200E de WhatsApp, U+202A/202C de Android, U+200B, U+2066/2069, U+00AD)
 # ya no divide entre mil. Antes «₡950.000» + U+200E de salario daba ₡950, «a ₡5 la hora», y regalaba h40–h2076 para siempre.
@@ -109,7 +110,9 @@ async def main():
           allerr+=errs; await ctx.close()
 
     # Presupuesto (borrador): numD lee igual; y escribir el monto en una fila guarda 400.000, no 400
-    if quiero('presupuesto'):
+    if quiero('presupuesto') and not PRES_HAY:
+      print('SALTADO presupuesto: no hay app/presupuesto.html (se quitó de la beta, spec 6l U1)')
+    elif quiero('presupuesto'):
       ctx,pg,errs=await nueva(url=PRES)
       vals=['₡150.000'+LRM,'150.000\u200b','\u2066150.000\u2069','\u202a150.000\u202c','150.000\u00ad','¢150.000\u2060']
       R['presupuesto_numD']=await pg.evaluate("vs=>vs.map(v=>numD(v))",vals)
