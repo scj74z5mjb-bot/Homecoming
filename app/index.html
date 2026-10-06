@@ -1605,7 +1605,7 @@ function shMonth(){const mp=monthPayments();if(!mp.length)return;
 /* v7.29 · 56 frases que rotan (6e8 B/D): c = consejo, s = ¿Sabías que…?, v = para vos; una por día, con la fecha de aquí (antes cambiaba a las 6 p. m.) */
 const TIP_T='csvcsvcscvscsvcscvcsvcscvscsvcscvscvcscvscsvcscvscvscscv';
 function tipOfDay(){const n=today(),d=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5),i=((d%TIP_T.length)+TIP_T.length)%TIP_T.length;return {k:TIP_T[i],txt:t('tip'+String(i+1).padStart(2,'0'))};}
-function transition(fn){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.startViewTransition(fn);}else fn();}
+function transition(fn){if(sheetOpen()||askOpen()||tourI>=0){fn();return;} /* spec 6l T8 E01 · con una hoja, una confirmación o el recorrido abiertos no se anima: las tarjetas de Hoy se dibujaban medio segundo encima de la hoja (error 15). Sin cambio visible */if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.startViewTransition(fn);}else fn();}
 
 function vDebts(){
   const total=totalDebt(),P=plan(),tg=targetDebt(),m=mins(),extra=S.budget-m; /* v7.52 · las horas solo en Hoy y Progreso (spec 6l A, D2) */
