@@ -390,7 +390,7 @@ async def main():
       vis=await pg.evaluate("['wBalWrap','wAprWrap','wLeftWrap','wInsWrap','wCuoNote','wUnk'].map(k=>getComputedStyle($(k)).display!=='none'&&$(k).offsetParent!==null)")
       R[f'wiz_vis_{W}']=vis; assert vis==[False,False,True,False,True,False], vis
       R[f'wiz_labels_{W}']=await pg.evaluate("[$('wMinL').textContent,$('wDueL').textContent,$('wTypeH').textContent,$('wCuoNote').textContent]")
-      assert R[f'wiz_labels_{W}'][0]=='¿Cuánto pagás al mes?' and R[f'wiz_labels_{W}'][1]=='¿Qué día te la cobran?' and 'Credix' in R[f'wiz_labels_{W}'][2] and 'Préstamo' in R[f'wiz_labels_{W}'][2] and R[f'wiz_labels_{W}'][3].startswith('Si esta cuota ya viene dentro del pago mínimo')
+      assert R[f'wiz_labels_{W}'][0]=='¿Cuánto pagás al mes?' and R[f'wiz_labels_{W}'][1]=='¿Qué día te la cobran?' and R[f'wiz_labels_{W}'][2]=='Pagás lo mismo cada mes hasta que se acaba. Si cobra intereses, es Préstamo.' and R[f'wiz_labels_{W}'][3]=='Anotala acá solo si no viene en el pago de tu tarjeta.'   # spec 6l T2 (antes: «Credix» en la ayuda y «Si esta cuota ya viene dentro del pago mínimo…»)
       await pg.fill('#wName','Celular'); await pg.fill('#wMin','40,000'); await pg.fill('#wLeft','10'); await pg.fill('#wDue','5'); await pg.wait_for_timeout(100)
       R[f'wiz_calc_{W}']=await pg.evaluate("$('wCuoR').textContent")
       assert R[f'wiz_calc_{W}']=='Te faltan ₡400,000. Termina en julio de 2027.', R[f'wiz_calc_{W}']   # 1 de octubre: la del 5 cae este mes; 10 cuotas → julio
