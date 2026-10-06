@@ -83,8 +83,9 @@ Lo que se repite en lo premiado por Apple 2023–2026 (en al menos dos de los cu
 | Patrón | Homecoming hoy | Marca |
 |---|---|---|
 | Números con lectura humana («Statistics are just numbers», Gentler Streak, ADA 2024) | Horas de vida: lo hace; grandes en Progreso, a 17 px en Hoy | [V] |
-| Un personaje que resume cómo vas (Focus Friend, premiada por Apple y Google en 2025). Ojo: se pone «really really sad» si cortás; los dos barridos lo ponen entre lo que no conviene para este público | Tarrito y chanchito, sin «ánimo» | [V/I] |
-| Tono sin culpa, sin rojo (MacroFactor) | Sí: faltante sin rojo. Las rachas: «semanas con pagos» no se rompe; los logros «meses al día» sí se cortan si falta un mes, y el spec lo tiene como decisión pendiente contra el §9 | [V código y spec] |
+| Un personaje que resume cómo vas (Focus Friend, premiada por Apple y por Google en 2025, esta última solo en EE. UU.: en la lista que ve Costa Rica ganó Adobe Firefly). Ojo: se pone «really really sad» si cortás, y el castigo es viejo (Forest, 2014); los dos barridos lo ponen entre lo que no conviene para este público | Tarrito y chanchito, sin «ánimo» | [V/I] |
+| Un número a la vista sin abrir nada (WhatsApp en el reloj, mensajes sin leer en la carátula: Google 2023) | Hoy lo da al abrir; en iPhone una PWA no tiene widget ni Live Activity | [V · I] |
+| Tono sin culpa, sin rojo (MacroFactor) | En parte: el faltante del mes va en tinta, pero el spec sí usa rojo cuando el pago no cubre los mínimos o los intereses («rojo solo para lo que bloquea o hace crecer la deuda»); el principio escrito sería «el rojo solo cuando la deuda crece, nunca para regañar». Las rachas: «semanas con pagos» no se rompe; los logros «meses al día» sí se cortan si falta un mes, y el spec lo tiene como decisión pendiente contra el §9 | [V código y spec] |
 | Una pantalla «Hoy» o una sola ruta | Sí: Hoy con el pago del día | [V] |
 | Una bienvenida clara y paciente (Apple la elogia los cuatro años: Rytmos, Skate City, Moonlitt, Pine Hearts) | Bienvenida con 3 preguntas y «Armá tu plan»; no capturada en esta investigación | [V listas · NV capturas] |
 | Accesibilidad dicha y probada | Hecha en parte; no dicha; texto grande del sistema probablemente no | [V/NV] |
@@ -94,7 +95,7 @@ Lo que se repite en lo premiado por Apple 2023–2026 (en al menos dos de los cu
 | Anotar en segundos (atajo, voz, foto) | «Ya pagué» en dos toques (abre la hoja llena, después «Anotar el pago»); nada automático (frente A) | [V D1] |
 | Se compran de entrada (las de pago que suben), pero las dos más vistas venden suscripción adentro; Spent cobra por mes o año | No se cobra en la beta; después decide el abogado | [V fichas · V ESTADO] |
 | Las listas de las tiendas miden descargas, no diseño: 0 «Editors' Choice» en el top 25 de Finanzas de 14 países; Copilot e YNAB fuera del top 200 de EE. UU. (escéptico de vanguardia 3) | La vanguardia de diseño no se busca en el top; el top dice qué se descarga | [V] |
-| Colores con nombre de uso, claro y oscuro; letra de lectura de 14–16 px; botón principal de 48–52 px; animaciones de 0,1–0,45 s; rojo solo para error (vanguardia 5) | Igual o mejor: ~30 tokens más los del arte de noche; lectura a 17 px; `.btn` 50 px; mismos tiempos; rojo 5,8:1 y 6,3:1 salvo el botón rojo de noche | [V código · I contraste] |
+| Colores con nombre de uso, claro y oscuro; letra de lectura de 14–16 px en kits web (Apple en iPhone: 17 pt de cuerpo y 34 pt de título grande); botón principal de 48–52 px; animaciones de 0,1–0,45 s; rojo solo para error; con «reducir movimiento», fundido en vez de deslizar (Wise, Coinbase, Apple) (vanguardia 5 y su escéptico) | Igual o mejor: ~30 tokens más los del arte de noche; lectura a 17 px y cifra a ~34 px, justo el estándar de Apple (los 40–56 px de Wise y Revolut son de sus kits web); `.btn` 50 px; mismos tiempos; rojo 5,8:1 y 6,3:1 salvo el botón rojo de noche. Por debajo: con «reducir movimiento» Homecoming apaga todo, fundidos incluidos; Apple pide fundido en vez de nada | [V código · I contraste] |
 | Letra propia (Nu Sans, Chime, Robinhood, Cash App) y verdes eléctricos | Moda; cuesta mucho; no hace falta | [R/V · I] |
 | Guía de tono escrita con ejemplos (Monzo) | Reglas sueltas en el spec; falta juntarlas en una página | [V/I] |
 | Lo que hace fácil a WhatsApp: pestañas con palabra, filas, un botón, ✓, sin usuario ni clave (vanguardia 6) | Ya lo hace (5 de 5) | [V capturas] |
@@ -132,6 +133,8 @@ Lo que es moda y no prioridad: Liquid Glass, IA dentro del teléfono, resortes d
 9. **Los logros «meses al día»** que se cortan si falta un mes: ya está como decisión pendiente en el spec contra el §9.
 10. **El arte ocupa el espacio que lo urgente no usa** (vanguardia 7): con un pago pendiente, Hoy como hoy o como E1 (número y «Ya pagué» primero, dibujo chico); cuando «Todo lo de este mes está pagado», la tarjeta de E3 a todo el ancho. El dibujo grande se vuelve premio y nunca tapa la acción.
 11. **Una guía de arte corta en un solo lugar** (grosor de línea, formas, encuadre 60/40, qué no se repite, cómo se hace la noche, quién aprueba): hoy está repartida entre 6c, 6i y los prompts. Y la regla de siempre: un ancla que no cambia (la casa, la puerta del logo, el tarrito) aunque el estilo se actualice.
+12. **Con «reducir movimiento», fundido en vez de nada** (hojas, pasos, pestañas), como Wise, Coinbase y Apple; y en los carretes, un texto aparte para el lector de pantalla para que no lea las cifras girando (Coinbase `RollingNumber`) (escéptico de vanguardia 5). Necesita tu visto bueno.
+13. **El principio del rojo, escrito y visible**: «el rojo solo cuando la deuda crece, nunca para regañar» (el spec ya lo dice así; MacroFactor pone su versión en la ficha) (escéptico de vanguardia 2).
 
 ---
 
