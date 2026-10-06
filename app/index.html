@@ -736,6 +736,7 @@ es:{
   ob_lang_pill:"English",
   more_below:"Más abajo",
   ob_back:"Atrás",
+  set_leave_q:"¿Salir sin guardar?",set_leave:"Salir",set_stay:"Seguir aquí", /* spec 6l T4b */
   ob_step:"Paso {n} de {total}",
   ob_q1:"¿Cuánto debés en total?",
   ob_h1hint:"Sumá tarjetas, préstamos, todo. Un número aproximado sirve; después lo podés separar por deuda.",
@@ -1135,6 +1136,7 @@ en:{
   ob_lang_pill:"Español",
   more_below:"More below",
   ob_back:"Back",
+  set_leave_q:"Leave without saving?",set_leave:"Leave",set_stay:"Stay", /* spec 6l T4b */
   ob_step:"Step {n} of {total}",
   ob_q1:"How much do you owe, all together?",
   ob_h1hint:"Add up cards, loans, everything. A rough number works; you can split it by debt later.",
@@ -1782,7 +1784,7 @@ function jarBurst(){const hero=$('jarHero'),b=$('burst');if(!b||matchMedia('(pre
   /* v7.27 · las monedas rebosan: suben un poco por la boca del tarrito y caen por los lados */
   for(let i=0;i<16;i++){const side=i%2?1:-1,x=side*(30+Math.random()*100),up=-(12+Math.random()*44),down=150+Math.random()*90;b.insertAdjacentHTML('beforeend',`<i style="--x:${x.toFixed(0)}px;--up:${up.toFixed(0)}px;--down:${down.toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;--d:${(Math.random()*.35).toFixed(2)}s">${burstCoin(i)}</i>`);}setTimeout(()=>b.innerHTML='',1900);}
 let confirmResolve=null;
-function ask(msg,ok,danger){if(tourI>=0)endTour();cueSoon(30);if(confirmResolve){confirmResolve(false);}return new Promise(res=>{confirmResolve=res;$('confirmText').textContent=msg;$('confirmYes').textContent=ok;$('confirmNo').textContent=t('cancel');$('confirmYes').classList.toggle('danger',!!danger);$('confirm').classList.add('open');$('shade').classList.add('open');document.body.classList.add('asking'); /* v7.51 · R7-06 · el fondo tapa la hoja mientras se pregunta */setTimeout(()=>$('confirmNo').focus(),50);navSync();});}
+function ask(msg,ok,danger,no){if(tourI>=0)endTour();cueSoon(30);if(confirmResolve){confirmResolve(false);}return new Promise(res=>{confirmResolve=res;$('confirmText').textContent=msg;$('confirmYes').textContent=ok;$('confirmNo').textContent=no||t('cancel'); /* spec 6l T4b · «Seguir aquí» */$('confirmYes').classList.toggle('danger',!!danger);$('confirm').classList.add('open');$('shade').classList.add('open');document.body.classList.add('asking'); /* v7.51 · R7-06 · el fondo tapa la hoja mientras se pregunta */setTimeout(()=>$('confirmNo').focus(),50);navSync();});}
 function answer(v){const r=confirmResolve;confirmResolve=null;$('confirm').classList.remove('open');document.body.classList.remove('asking');if(!$('sheet').classList.contains('open'))$('shade').classList.remove('open');navSync();cueSoon();tourBack();if(r)r(!!v);}
 function downloadFile(name,text,type,okMsg){try{const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);toast(okMsg||t('backup_done'));}catch(e){toast(t('backup_fail'));}}
 function csv(){const rows=[[t('f_date'),t('sh_debt_h'),t('f_total'),t('f_interest'),t('f_ins'),'Capital',t('hrs',{n:''}).trim()]];const PH=payHours(),hr=hourly()>0; /* v7.51 · R6-09 · las horas del CSV salen de payHours(): enteras y la suma cuadra con hoursFloor(); con salario 0 la celda va vacía, nunca «Infinity» ni «NaN» */ S.payments.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const d=S.debts.find(x=>x.id===p.debt);rows.push([p.date,cleanName(d?d.name:p.name),p.total,p.interest,p.ins,principalOf(p),hr?(PH[p.id]||0):'']);});return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
@@ -2027,7 +2029,7 @@ try{history.replaceState({hc:1,h:0},'');if('scrollRestoration' in history)histor
   sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);})();
 let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;} /* v7.29 · durante el recorrido los avisos esperan (6e8 B) */const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}
 /* v7.25 · montos: «60.000» y «1.450.000» son miles; «36,48» o «36.48» son decimales */
-const num=id=>{let v=String($(id).value).trim().replace(/[\s₡¢$€£\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069]/g,''); /* v7.50 · «¢» es como mucha gente escribe el colón: ya no divide entre mil (R8-01) */ /* v7.51 · V750-3 · un invisible pegado (U+200E de WhatsApp, U+202A/202C de Android, U+200B, U+2066/2069, U+00AD) ya no divide entre mil */if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');const x=Number(v.replace(/[^\d.]/g,''));return isFinite(x)?Math.max(0,x):0;}; /* v7.45 · 309 dígitos o más daban infinito */
+const num=id=>numS($(id).value),numS=s=>{let v=String(s).trim().replace(/[\s₡¢$€£\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069]/g,''); /* v7.50 · «¢» es como mucha gente escribe el colón: ya no divide entre mil (R8-01) */ /* v7.51 · V750-3 · un invisible pegado (U+200E de WhatsApp, U+202A/202C de Android, U+200B, U+2066/2069, U+00AD) ya no divide entre mil */if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');const x=Number(v.replace(/[^\d.]/g,''));return isFinite(x)?Math.max(0,x):0;}; /* v7.45 · 309 dígitos o más daban infinito */
 /* v7.43 · ¿la persona cambió este campo desde que se abrió la hoja? (input: contra su valor inicial; select: contra la opción marcada; botones .seg: contra data-o) */
 function edited(id){const e=$(id);if(!e)return false;if(e.classList.contains('seg')){const on=e.querySelector('.on');return !!on&&on.dataset.v!==e.dataset.o;}if(e.tagName==='SELECT'){const o=[...e.options].find(x=>x.defaultSelected)||e.options[0];return !!o&&e.value!==o.value;}return e.value!==e.defaultValue;}
 function field(id,label,val,extra=''){/* v7.51 · EN-06-T6 · si extra trae su propio inputmode (el día de cobro, numérico) no se pone el decimal: con dos, el navegador se queda con el primero */ /* v7.51 · V750-4 · plainIn: con 21 dígitos String() daba «1e+21» y Guardar sin tocar dejaba 121 */return `<div><label for="${id}">${label}</label><input id="${id}" ${/\binputmode=/.test(extra)?'':'inputmode="decimal"'} value="${esc(plainIn(val))}" ${extra}></div>`;}
@@ -2546,9 +2548,12 @@ function shSettings(fo){const c=i18nCheck(),k0=fo&&Object.keys(SET_F).find(k=>SE
 function shSetField(k){const F=SET_F[k];if(!F)return;const L=t(F[0]);let body;
   if(k==='lang')body=`<div class="seg" role="group" aria-label="${L}"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div>`;
   else if(k==='theme')body=`<div class="seg" role="group" aria-label="${L}">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" aria-pressed="${S.theme===x}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div>`;
-  else body=(k==='name'?`<div><label for="sName">${L}</label><input id="sName" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.name)}"></div>`:field(F[1],L,{sal:S.salary,hrs:S.hours,ess:S.essentials,pay:S.payday,fund:S.fund.monthly}[k]))
+  else body=(k==='name'?`<div><label class="sr" for="sName">${L}</label><input id="sName" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.name)}"></div>`:field(F[1],L,{sal:S.salary,hrs:S.hours,ess:S.essentials,pay:S.payday,fund:S.fund.monthly}[k]).replace('<label for=','<label class="sr" for='))
     +(k==='sal'?`<p class="hint">${t('sal_hint')}</p>`:'')+`<div class="btnrow"><button class="btn wide" data-action="set-save" data-k="${k}">${t('save')}</button></div>`;
-  openSheet(`<h3>${L}</h3>${body}`,{k:'set:'+k,f:()=>shSetField(k)});}
+  openSheet(`<h3>${L}</h3>${body}<div class="btnrow set-back"><button class="btn soft wide" data-action="set-back" data-k="${k}">${t('ob_back')}</button></div>`,{k:'set:'+k,f:()=>shSetField(k)});}
+/* spec 6l T4b · «Atrás» de un dato: si el campo cambió (el número, no el texto con formato; el nombre ya limpio), pregunta «¿Salir sin guardar?» con «Salir» y «Seguir aquí»; si no, sale directo */
+function setDirty(k){const id=(SET_F[k]||[])[1],e=id&&$(id);if(!e)return false;if(k==='name')return cleanName(e.value).slice(0,30)!==String(S.name||'');return edited(id)&&numS(e.value)!==numS(e.defaultValue);}
+function setBack(k){if(!setDirty(k)){closeSheet();return;}ask(t('set_leave_q'),t('set_leave'),false,t('set_stay')).then(y=>{if(y)closeSheet();});}
 function setSave(k){
   if(k==='name'){S.name=cleanName(($('sName')||{}).value).slice(0,30);S.nameAsked=true;}
   else if(k==='sal'){if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}}
@@ -2557,7 +2562,8 @@ function setSave(k){
   else if(k==='pay'){if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1));} /* v7.50 · «15,5» daba 15 en Hoy y 16 en el calendario (R8-05) */
   else if(k==='fund'){if(edited('sFund'))S.fund.monthly=Math.round(num('sFund'));}
   save();closeSheet();render(true);}
-function shSync(){openSheet(`<h3>${t('set_sync_door')}</h3>${syncBlock()}`,{k:'sync',f:shSync});}
+function shSync(){const ab=`<div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">${t('ob_back')}</button></div>`,del='<div class="btnrow"><button class="btn soft wide" data-action="sync-del">';let h=syncBlock();h=h.includes(del)?h.replace(del,ab+del):h+ab; /* spec 6l T4b */
+  openSheet(`<h3>${t('set_sync_door')}</h3>${h}`,{k:'sync',f:shSync});}
 function shMore(){openSheet(`<h3>${t('set_more')}</h3>
   <div><label>${t('set_currency')}</label><div class="chips">${['₡','$','€','£','MX$'].map(c=>`<button class="chip ${S.cur===c?'on':''}" aria-pressed="${S.cur===c}" data-action="currency" data-c="${c}">${c}</button>`).join('')}</div><p class="hint">${t('currency_hint')}</p></div>
   <h3 style="margin-top:22px">${t('set_demo_h')}</h3><p class="hint">${t(S.demo?'set_demo_hint':'set_demo_hint_own')}</p><div class="demo-list">${DEMOS.map(k=>`<button class="row-btn" data-action="demo-load" data-k="${k}"${S.demo===k?' aria-current="true"':''}><div class="name">${t('demo_'+k)}<small>${t('demo_'+k+'_b')}</small></div>${S.demo===k?'<span class="ok">✓</span>':'<span class="chev">›</span>'}</button>`).join('')}</div>
@@ -2565,7 +2571,7 @@ function shMore(){openSheet(`<h3>${t('set_more')}</h3>
   <div class="btnrow"><button class="btn soft" data-action="backup">${t('backup')}</button><button class="btn soft" data-action="csv">${t('csv')}</button></div>
   <div class="btnrow"><button class="btn soft wide" data-action="restore">${t('restore_btn')}</button></div>
   <div class="btnrow"><button class="btn soft wide" data-action="tour">${t('tour_btn')}</button></div>
-  <div class="doors"><button class="door danger" data-action="reset">${t('set_reset')}</button></div>`,{k:'more',f:shMore});}
+  <div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">${t('ob_back')}</button></div><div class="doors"><button class="door danger" data-action="reset">${t('set_reset')}</button></div>`,{k:'more',f:shMore});}
 
 /* ---------- respaldo cifrado (spec 6j, v7.37) ----------
    La clave de rescate (20 bytes al azar, 32 letras y números) es la llave: de ella salen con HKDF el número de la bóveda, la contraseña
@@ -2761,6 +2767,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'lang':S.lang=b.dataset.l;save();if(SHCUR&&SHCUR.k==='set:lang')shSetField('lang');else shSettings();render(true);break;
     case 'set-f':shSetField(b.dataset.k);break; /* 16a */
     case 'set-save':setSave(b.dataset.k);break;
+    case 'set-back':setBack(b.dataset.k);break; /* spec 6l T4b */
+    case 'sheet-back':closeSheet();break; /* spec 6l T4b · «Atrás» de «Más» y «Tu respaldo» */
     case 'reset':ask(t(SY?'reset_confirm_sync':'reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.wizPausa');localStorage.removeItem(KEY+'.wiz');}catch(e){} /* revisión tanda N · «Borrar todo» borra también el borrador de Armá tu plan (nombres y montos) */SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);S=sample();S.lang=l;S.onboarded=false;debtNextCuo=false; /* cierre de v7.56 (D7) · «Borrar todo» deja la app como nueva */onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';applyTheme();closeSheet(true);render();}});break;
     case 'confirm-yes':answer(true);break;
     case 'confirm-no':answer(false);break;

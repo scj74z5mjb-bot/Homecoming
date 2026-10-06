@@ -358,7 +358,7 @@ async def q12(nueva):
     await abrir_ajustes(pg); await fila(pg, 'Cómo te llamo')
     R['titulo'] = await titulo(pg)
     R['ok_hoja_chica'] = R['titulo'] == 'Cómo te llamo' and await pg.evaluate("document.querySelectorAll('#sheetBody input').length") == 1 and await pg.locator('#sName').count() == 1
-    R['ok_un_boton'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody button.btn')].map(b=>b.textContent)") == ['Guardar']
+    R['ok_un_boton'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody button.btn')].map(b=>b.textContent)") == ['Guardar', 'Atrás']   # spec 6l T4b: «Atrás» debajo de «Guardar» (antes «un solo botón»)
     await pg.evaluate("document.getElementById('sName').value='  Ana\u200E <b>x</b> 123456789012345678901234567890'")
     await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
     R['vuelve'] = await titulo(pg)
