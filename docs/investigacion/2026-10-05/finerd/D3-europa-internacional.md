@@ -223,9 +223,11 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 | YNAB | 4 | 3 | 4 | 5 | 5 | 5 | 5 | 4 | Home, Card Mode con Deshacer, declaración honesta |
 | Copilot | 4? | 4? | 4? | 5 | 4 | 2 | 4? | 4 | finalista ADA Innovación; sin etiqueta |
 | Monarch | 4 | 3 | 4 | 3? | 4 | 3? | 4? | 4 | panel armable; contraste mejorado [R] |
-| finerd | 3 | 2 | 4 | ? | 2 | 2 | 3? | 2 | imágenes vistas; subtítulo ~2,7:1 |
+| finerd | 3 | 3 | 3 | ? | 2 | 3? | 4 | 2 | 4 capturas de la App Store (Wilmer, 5 oct) y 2 de finerd.ai: 10–14 palabras y 5–15 cifras por pantalla; rótulo y cifra del mismo tamaño, lado a lado, sin cifra grande; gris ≈5,3:1 en la tienda pero ~2,4–3,3:1 en finerd.ai; «se pasó» solo en rojo, sin palabra; solo se ve oscuro; el movimiento no se ve en imágenes fijas |
 
 La accesibilidad pesa la etiqueta oficial más que lo que dicen las empresas en su web.
+
+*Fila de finerd corregida el 6 oct con las 4 capturas de la App Store que mandó Wilmer (`capturas-wilmer/D-interfaz.md`, §7); las demás filas siguen sin capturas.*
 
 ## Lo que estas apps tienen en común (2026)
 
