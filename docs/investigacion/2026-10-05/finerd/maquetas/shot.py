@@ -17,7 +17,7 @@ async def main():
         errs = []
         for W in anchos:
             for tema in temas:
-                ctx = await b.new_context(viewport={'width': W, 'height': 844}, device_scale_factor=2, locale='es-CR', color_scheme=tema)
+                ctx = await b.new_context(viewport={'width': W, 'height': int(os.environ.get('ALTO', '844'))}, device_scale_factor=2, locale='es-CR', color_scheme=tema)
                 pg = await ctx.new_page()
                 pg.on('pageerror', lambda e: errs.append(f'{W}/{tema}: {e}'))
                 pg.on('console', lambda m: errs.append(f'{W}/{tema}: {m.text}') if m.type == 'error' else None)
