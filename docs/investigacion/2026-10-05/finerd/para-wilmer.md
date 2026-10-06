@@ -2,6 +2,8 @@
 
 6 oct 2026. Lo largo está en `SINTESIS.md`; `LEEME.md` dice qué hay. Nada se construyó: `app/` no se tocó. **No comprobado en iPhone ni en Android.** Skills: ninguno aplica (documentos). Toques: siempre contando el de confirmar.
 
+**Actualización 2 (6 oct):** con servidor, qué construir y en qué orden está en `servidor/SINTESIS-servidor.md` (once escenarios, fases y 13 decisiones; revisada por otro modelo). Manda sobre lo de abajo.
+
 **Actualización (6 oct, noche):** dijiste que el servidor sí se puede usar. Entonces el camino principal cambia: ver `A5-camino-por-correo.md` (una página). Lo que más rinde con una sola configuración es el aviso del banco **por correo** → buzón en nuestro servidor → «Por confirmar». Lo de abajo sigue valiendo para todo lo demás.
 
 ## 1. ¿Se puede copiar lo de anotar pagos solo?

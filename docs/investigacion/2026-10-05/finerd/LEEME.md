@@ -3,6 +3,7 @@
 Encargo de Wilmer: `../encargo-finerd.md`. Rama: `claude/investigacion-finerd`. Nada se instaló ni se pagó; `app/`, `pruebas/`, `servidor/` y el spec no se tocaron; las maquetas viven en copias. **Nada comprobado en iPhone ni en Android** (no hay teléfonos en el entorno). Los toques se cuentan siempre con el de confirmar. Marcas en todos los informes: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado.
 
 ## Empezá por aquí
+- **`servidor/SINTESIS-servidor.md`** (6 oct): la app tendrá servidor; qué construir y en qué orden, once escenarios (`servidor/escenarios.json`, que lee la página), fases, costo y 13 decisiones. Detrás: `servidor/S1-buzon-sellado.md` (con prototipo), `S2-atajos-iphone.md`, `S3-correo-reenviado.md`, `S4-avisos-push.md`, `S5-producto-ley-costo.md`, `S6-automatizar-reenvio.md`, cada uno con su escéptico del modelo grande en `servidor/escepticos/`, y la revisión final `servidor/escepticos/revisor-sintesis.md`. Prototipos en el scratchpad de la sesión (`servidor-proto/`), no en git.
 - **`A5-camino-por-correo.md`** (6 oct, noche): después de que Wilmer dijo que el servidor sí se puede usar; qué camino mirar con su criterio (fruto seguro, una sola configuración) y qué decidir sobre privacidad.
 - `para-wilmer.md` — lo corto: una imagen por cosa con su pregunta. Cierra con «Cómo llegué aquí».
 - `SINTESIS.md` — lo esencial de los cinco frentes, recomendaciones en orden, lo que no se sabe, errores de la investigación.

@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module';
+import { par, crudo, firmar } from './muestras.mjs';
+const require = createRequire(import.meta.url);
+const { authenticate } = require('mailauth');
+const b = par();
+const DNS = { 's1._domainkey.banco-demo.example': [b.txt], '_dmarc.banco-demo.example': ['v=DMARC1; p=reject'] };
+const resolver = async (n, rr) => { const v = DNS[n]; if (!v) { const e = new Error('x'); e.code = 'ENOTFOUND'; throw e; } return rr === 'TXT' ? v.map(x => [x]) : v; };
+const m = await firmar(crudo(), 'banco-demo.example', 's1', b.priv);
+const r = await authenticate(m, { mta: 'x', resolver });
+console.log(JSON.stringify({ dmarc: r.dmarc, dkim: r.dkim.results.map(x => ({ r: x.status.result, d: x.signingDomain, al: x.status.aligned })) }, null, 1));
