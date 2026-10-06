@@ -2486,7 +2486,7 @@ function checkAchievements(){if(onb()||wiz)return;const got=achievements().filte
 /* spec 6l T8 E14 (decidido con lo recomendado) · «Logro nuevo» espera a que se cierre la hoja (o la confirmación): no tapa el texto de la hoja. Sale al cerrar
    (navSync lo mira en cada cierre), sin tiempo fijo; el aviso de «Pago registrado» sale como siempre */
 let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}toast(m);}
-function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(()=>{if(sheetOpen()||askOpen())achLater.push(m);else toast(m);},350+i*2800));}
+function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()){achLater.push(m);return;}const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);},350+i*2800));} /* no tapa otro aviso que esté a la vista (por ejemplo «Volvió “Faltan de anotar”» al guardar la deuda): espera a que se vaya */
 function achievementsHTML(){const list=achievements(),done=list.filter(a=>a.ok).length;
   return `<div class="ach"><h3>${t('album_door')}</h3><div class="steps-count"><span>${t('ach_count',{done,total:list.length})}</span><div class="bar"><i style="width:${Math.round(done/list.length*100)}%"></i></div></div><p class="hint" style="margin:0 0 6px">${t('ach_lead')}</p>
   <div class="ach-list">${ACH_GROUPS.map(g=>`<div class="ach-g">${t('grp_'+g)}</div>${list.filter(a=>a.g===g).map(a=>{const drop=achDrop.has(a.id);if(drop)achDrop.delete(a.id);const rot=((a.i*37)%13)-6;

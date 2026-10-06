@@ -60,7 +60,9 @@ async def deudas_S(pg):
 
 async def corregir_saldo(pg, did, saldo):
     """Toca la fila de la deuda en Deudas, «Cambiar», escribe el saldo y «Guardar» (clics de verdad). Devuelve el aviso que salió."""
-    await hoja_deuda(pg, did); await pg.fill('#dBal', saldo); await pg.click('[data-action=debt-save]'); await esperar(pg, 250)
+    await hoja_deuda(pg, did); await pg.fill('#dBal', saldo)
+    await pg.evaluate("()=>{const e=document.getElementById('toast');if(e)e.classList.remove('on')}")   # spec 6l T8 E14: un «Logro nuevo» que esperó a que se cerrara la hoja del pago puede seguir a la vista; se quita para leer solo el aviso de este guardado
+    await pg.click('[data-action=debt-save]'); await esperar(pg, 250)
     aviso = await pg.evaluate("(()=>{const e=document.getElementById('toast');return e&&e.classList.contains('on')?e.textContent:''})()")
     await esperar(pg, 500); await cerrar_hoja(pg)
     return aviso
