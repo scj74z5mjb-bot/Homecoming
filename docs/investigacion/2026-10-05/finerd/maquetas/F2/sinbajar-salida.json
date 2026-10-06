@@ -1,0 +1,872 @@
+{
+ "390x844-dia": {
+  "hoy": {
+   "horas (cifra)": {
+    "top": 203,
+    "bottom": 252,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "horas (cabecera entera)": {
+    "top": 180,
+    "bottom": 278,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "tarjeta del próximo pago": {
+    "top": 288,
+    "bottom": 552,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "botón «Ya pagué»": {
+    "top": 441,
+    "bottom": 493,
+    "left": 41,
+    "right": 349,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "puerta «Ver los 3 pagos»": {
+    "top": 499,
+    "bottom": 543,
+    "left": 41,
+    "right": 349,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "cajita 1 (Horas a casa)": {
+    "top": 564,
+    "bottom": 756,
+    "left": 20,
+    "right": 189,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "cajita 2 (Hasta que te paguen)": {
+    "top": 564,
+    "bottom": 756,
+    "left": 201,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "fila «plata extra»": {
+    "top": 772,
+    "bottom": 816,
+    "left": 20,
+    "right": 370,
+    "entero": false,
+    "parte": false,
+    "nav": 764
+   },
+   "tarjetas/cajitas enteras": 3
+  },
+  "deudas": {
+   "«Debés en total» (cabecera)": {
+    "top": 180,
+    "bottom": 296,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "saldo total (cifra)": {
+    "top": 203,
+    "bottom": 252,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "primer sobre entero": {
+    "top": 314,
+    "bottom": 528,
+    "left": 20,
+    "right": 340,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "saldo del primer sobre": {
+    "top": 363,
+    "bottom": 409,
+    "left": 38,
+    "right": 322,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "botón «Ya pagué» del primer sobre": {
+    "top": 460,
+    "bottom": 512,
+    "left": 38,
+    "right": 322,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "puntitos y «1 de 3»": {
+    "top": 540,
+    "bottom": 560,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "fila «Ver todas en lista»": {
+    "top": 564,
+    "bottom": 608,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "sobres enteros": 1,
+   "sobres que asoman": 1
+  },
+  "errores": []
+ },
+ "390x844-noche": {
+  "hoy": {
+   "horas (cifra)": {
+    "top": 203,
+    "bottom": 252,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "horas (cabecera entera)": {
+    "top": 180,
+    "bottom": 278,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "tarjeta del próximo pago": {
+    "top": 288,
+    "bottom": 552,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "botón «Ya pagué»": {
+    "top": 441,
+    "bottom": 493,
+    "left": 41,
+    "right": 349,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "puerta «Ver los 3 pagos»": {
+    "top": 499,
+    "bottom": 543,
+    "left": 41,
+    "right": 349,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "cajita 1 (Horas a casa)": {
+    "top": 564,
+    "bottom": 756,
+    "left": 20,
+    "right": 189,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "cajita 2 (Hasta que te paguen)": {
+    "top": 564,
+    "bottom": 756,
+    "left": 201,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "fila «plata extra»": {
+    "top": 772,
+    "bottom": 816,
+    "left": 20,
+    "right": 370,
+    "entero": false,
+    "parte": false,
+    "nav": 764
+   },
+   "tarjetas/cajitas enteras": 3
+  },
+  "deudas": {
+   "«Debés en total» (cabecera)": {
+    "top": 180,
+    "bottom": 296,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "saldo total (cifra)": {
+    "top": 203,
+    "bottom": 252,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "primer sobre entero": {
+    "top": 314,
+    "bottom": 528,
+    "left": 20,
+    "right": 340,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "saldo del primer sobre": {
+    "top": 363,
+    "bottom": 409,
+    "left": 38,
+    "right": 322,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "botón «Ya pagué» del primer sobre": {
+    "top": 460,
+    "bottom": 512,
+    "left": 38,
+    "right": 322,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "puntitos y «1 de 3»": {
+    "top": 540,
+    "bottom": 560,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "fila «Ver todas en lista»": {
+    "top": 564,
+    "bottom": 608,
+    "left": 20,
+    "right": 370,
+    "entero": true,
+    "parte": true,
+    "nav": 764
+   },
+   "sobres enteros": 1,
+   "sobres que asoman": 1
+  },
+  "errores": []
+ },
+ "375x667-dia": {
+  "hoy": {
+   "horas (cifra)": {
+    "top": 203,
+    "bottom": 252,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "horas (cabecera entera)": {
+    "top": 180,
+    "bottom": 278,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "tarjeta del próximo pago": {
+    "top": 288,
+    "bottom": 552,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "botón «Ya pagué»": {
+    "top": 441,
+    "bottom": 493,
+    "left": 41,
+    "right": 334,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "puerta «Ver los 3 pagos»": {
+    "top": 499,
+    "bottom": 543,
+    "left": 41,
+    "right": 334,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "cajita 1 (Horas a casa)": {
+    "top": 564,
+    "bottom": 756,
+    "left": 20,
+    "right": 182,
+    "entero": false,
+    "parte": true,
+    "nav": 587
+   },
+   "cajita 2 (Hasta que te paguen)": {
+    "top": 564,
+    "bottom": 756,
+    "left": 194,
+    "right": 355,
+    "entero": false,
+    "parte": true,
+    "nav": 587
+   },
+   "fila «plata extra»": {
+    "top": 772,
+    "bottom": 816,
+    "left": 20,
+    "right": 355,
+    "entero": false,
+    "parte": false,
+    "nav": 587
+   },
+   "tarjetas/cajitas enteras": 1
+  },
+  "deudas": {
+   "«Debés en total» (cabecera)": {
+    "top": 206,
+    "bottom": 321,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "saldo total (cifra)": {
+    "top": 229,
+    "bottom": 277,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "primer sobre entero": {
+    "top": 339,
+    "bottom": 554,
+    "left": 20,
+    "right": 328,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "saldo del primer sobre": {
+    "top": 388,
+    "bottom": 434,
+    "left": 38,
+    "right": 310,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "botón «Ya pagué» del primer sobre": {
+    "top": 486,
+    "bottom": 538,
+    "left": 38,
+    "right": 310,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "puntitos y «1 de 3»": {
+    "top": 566,
+    "bottom": 586,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "fila «Ver todas en lista»": {
+    "top": 590,
+    "bottom": 634,
+    "left": 20,
+    "right": 355,
+    "entero": false,
+    "parte": false,
+    "nav": 587
+   },
+   "sobres enteros": 1,
+   "sobres que asoman": 1
+  },
+  "errores": []
+ },
+ "375x667-noche": {
+  "hoy": {
+   "horas (cifra)": {
+    "top": 203,
+    "bottom": 252,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "horas (cabecera entera)": {
+    "top": 180,
+    "bottom": 278,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "tarjeta del próximo pago": {
+    "top": 288,
+    "bottom": 552,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "botón «Ya pagué»": {
+    "top": 441,
+    "bottom": 493,
+    "left": 41,
+    "right": 334,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "puerta «Ver los 3 pagos»": {
+    "top": 499,
+    "bottom": 543,
+    "left": 41,
+    "right": 334,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "cajita 1 (Horas a casa)": {
+    "top": 564,
+    "bottom": 756,
+    "left": 20,
+    "right": 182,
+    "entero": false,
+    "parte": true,
+    "nav": 587
+   },
+   "cajita 2 (Hasta que te paguen)": {
+    "top": 564,
+    "bottom": 756,
+    "left": 194,
+    "right": 355,
+    "entero": false,
+    "parte": true,
+    "nav": 587
+   },
+   "fila «plata extra»": {
+    "top": 772,
+    "bottom": 816,
+    "left": 20,
+    "right": 355,
+    "entero": false,
+    "parte": false,
+    "nav": 587
+   },
+   "tarjetas/cajitas enteras": 1
+  },
+  "deudas": {
+   "«Debés en total» (cabecera)": {
+    "top": 206,
+    "bottom": 321,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "saldo total (cifra)": {
+    "top": 229,
+    "bottom": 277,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "primer sobre entero": {
+    "top": 339,
+    "bottom": 554,
+    "left": 20,
+    "right": 328,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "saldo del primer sobre": {
+    "top": 388,
+    "bottom": 434,
+    "left": 38,
+    "right": 310,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "botón «Ya pagué» del primer sobre": {
+    "top": 486,
+    "bottom": 538,
+    "left": 38,
+    "right": 310,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "puntitos y «1 de 3»": {
+    "top": 566,
+    "bottom": 586,
+    "left": 20,
+    "right": 355,
+    "entero": true,
+    "parte": true,
+    "nav": 587
+   },
+   "fila «Ver todas en lista»": {
+    "top": 590,
+    "bottom": 634,
+    "left": 20,
+    "right": 355,
+    "entero": false,
+    "parte": false,
+    "nav": 587
+   },
+   "sobres enteros": 1,
+   "sobres que asoman": 1
+  },
+  "errores": []
+ },
+ "320x568-dia": {
+  "hoy": {
+   "horas (cifra)": {
+    "top": 203,
+    "bottom": 252,
+    "left": 20,
+    "right": 300,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "horas (cabecera entera)": {
+    "top": 180,
+    "bottom": 278,
+    "left": 20,
+    "right": 300,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "tarjeta del próximo pago": {
+    "top": 288,
+    "bottom": 524,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": true,
+    "nav": 488
+   },
+   "botón «Ya pagué»": {
+    "top": 413,
+    "bottom": 465,
+    "left": 41,
+    "right": 279,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "puerta «Ver los 3 pagos»": {
+    "top": 471,
+    "bottom": 515,
+    "left": 41,
+    "right": 279,
+    "entero": false,
+    "parte": true,
+    "nav": 488
+   },
+   "cajita 1 (Horas a casa)": {
+    "top": 536,
+    "bottom": 668,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "cajita 2 (Hasta que te paguen)": {
+    "top": 688,
+    "bottom": 842,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "fila «plata extra»": {
+    "top": 858,
+    "bottom": 902,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "tarjetas/cajitas enteras": 0
+  },
+  "deudas": {
+   "«Debés en total» (cabecera)": {
+    "top": 206,
+    "bottom": 315,
+    "left": 20,
+    "right": 300,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "saldo total (cifra)": {
+    "top": 229,
+    "bottom": 271,
+    "left": 20,
+    "right": 300,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "primer sobre entero": {
+    "top": 333,
+    "bottom": 524,
+    "left": 20,
+    "right": 282,
+    "entero": false,
+    "parte": true,
+    "nav": 488
+   },
+   "saldo del primer sobre": {
+    "top": 378,
+    "bottom": 424,
+    "left": 38,
+    "right": 264,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "botón «Ya pagué» del primer sobre": {
+    "top": 468,
+    "bottom": 512,
+    "left": 38,
+    "right": 264,
+    "entero": false,
+    "parte": true,
+    "nav": 488
+   },
+   "puntitos y «1 de 3»": {
+    "top": 536,
+    "bottom": 556,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "fila «Ver todas en lista»": {
+    "top": 560,
+    "bottom": 604,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "sobres enteros": 0,
+   "sobres que asoman": 2
+  },
+  "errores": []
+ },
+ "320x568-noche": {
+  "hoy": {
+   "horas (cifra)": {
+    "top": 203,
+    "bottom": 252,
+    "left": 20,
+    "right": 300,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "horas (cabecera entera)": {
+    "top": 180,
+    "bottom": 278,
+    "left": 20,
+    "right": 300,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "tarjeta del próximo pago": {
+    "top": 288,
+    "bottom": 524,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": true,
+    "nav": 488
+   },
+   "botón «Ya pagué»": {
+    "top": 413,
+    "bottom": 465,
+    "left": 41,
+    "right": 279,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "puerta «Ver los 3 pagos»": {
+    "top": 471,
+    "bottom": 515,
+    "left": 41,
+    "right": 279,
+    "entero": false,
+    "parte": true,
+    "nav": 488
+   },
+   "cajita 1 (Horas a casa)": {
+    "top": 536,
+    "bottom": 668,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "cajita 2 (Hasta que te paguen)": {
+    "top": 688,
+    "bottom": 842,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "fila «plata extra»": {
+    "top": 858,
+    "bottom": 902,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "tarjetas/cajitas enteras": 0
+  },
+  "deudas": {
+   "«Debés en total» (cabecera)": {
+    "top": 206,
+    "bottom": 315,
+    "left": 20,
+    "right": 300,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "saldo total (cifra)": {
+    "top": 229,
+    "bottom": 271,
+    "left": 20,
+    "right": 300,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "primer sobre entero": {
+    "top": 333,
+    "bottom": 524,
+    "left": 20,
+    "right": 282,
+    "entero": false,
+    "parte": true,
+    "nav": 488
+   },
+   "saldo del primer sobre": {
+    "top": 378,
+    "bottom": 424,
+    "left": 38,
+    "right": 264,
+    "entero": true,
+    "parte": true,
+    "nav": 488
+   },
+   "botón «Ya pagué» del primer sobre": {
+    "top": 468,
+    "bottom": 512,
+    "left": 38,
+    "right": 264,
+    "entero": false,
+    "parte": true,
+    "nav": 488
+   },
+   "puntitos y «1 de 3»": {
+    "top": 536,
+    "bottom": 556,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "fila «Ver todas en lista»": {
+    "top": 560,
+    "bottom": 604,
+    "left": 20,
+    "right": 300,
+    "entero": false,
+    "parte": false,
+    "nav": 488
+   },
+   "sobres enteros": 0,
+   "sobres que asoman": 2
+  },
+  "errores": []
+ }
+}
