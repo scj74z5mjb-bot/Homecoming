@@ -6,6 +6,7 @@
 #   u10–u15  T5 recorrido: «Siguiente» (apaga, viaja 450–700 ms, enciende con 0,2 s), «Saltar» (fundido 220 ms), paso 2 (tarjeta entera, círculo que toca
 #            siempre, ct_today2_b), interruptores SW_QUIETA/SW_VIAJE/SW_ACLARA/SW_PUNTITO, 6l S 6 (SW_APOYADO) y 7 (SW_BRINCO)
 #   u16–u17  T8: E01 (Hoy no se anima con una hoja abierta) y E14 («Logro nuevo» espera a que cierre la hoja)
+#   u18      (cierre de v7.57) el paso 3 del recorrido no queda pegado oscuro al volver de «Ya pagué» (8 veces seguidas; falla con 717332f)
 # Qué prueba cada caso, la cita del spec, por qué falla con 1ab6204 (v7.56) y qué ids o atributos espera: tui/LEEME.md.
 # Los casos con lo táctil del candado y del recorrido corren en Chromium con dedo (has_touch, is_mobile) y en WebKit (claves con «_wk»).
 # Los casos fallan con 1ab6204 por el valor que buscan (claves ok_* en false), no por excepción; cada uno trae al menos un control (ok_control_*)

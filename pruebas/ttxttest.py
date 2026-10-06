@@ -8,8 +8,9 @@
 #        shUntil() y sus claves; «−» en las salidas de «Tu mes»; cuando no alcanza, el consejo corto (r_short_b) arriba en Tu plata
 #   q1*  6l Q (1): lo de más NUNCA va a «Faltan de anotar» mientras haya una deuda tuya con saldo (rank/simulate), el paso 4 no la ofrece ni la sugiere
 #        como primera, y mathcheck.py lo verifica
+#   q1d  (v7.57) el paso 4 tampoco la sugiere cuando los mínimos del mes cierran las deudas tuyas;  t6g  claves muertas del recibo
 #   q2*  6l Q (2): el error de dedo trae de vuelta «Faltan de anotar» solo si faltan ₡5,000 o más (en dólares: $10; regla que salió al escribir la prueba)
-# Cada caso falla POR VALOR con 1ab6204 (salvo los controles, marcados «control», que pasan con 1ab6204 y con lo nuevo). LEEME.md tiene caso → cita → por qué falla.
+# Cada caso falla POR VALOR con 1ab6204 (salvo los controles, marcados «control», que pasan con 1ab6204 y con lo nuevo). pruebas/ttxt-LEEME.md tiene caso → cita → por qué falla.
 #
 # Uso:   CHROME=/ruta/chrome python ttxttest.py [carpeta-de-la-app]     (o APP=carpeta; sin nada: ../app desde este archivo)
 #        SOLO=t1a python ttxttest.py      un caso (varios: SOLO=t1a,t6b; un prefijo: SOLO=t6)
