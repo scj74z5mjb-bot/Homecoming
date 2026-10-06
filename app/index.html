@@ -1860,7 +1860,7 @@ function tourPut(e,b,a){let o=e._b;const dy=a&&a.dy||0;if(o&&!dy&&o.x===b.x&&o.y
 let tourSc=0,tourScB=false,tourScA=false,tourKeep=null,tourVp='';
 function tourScroll(to,dur,cb){const D=dur||TMS,from=pgY(),d=to-from,t0=performance.now(),k=++tourSc;let last=from;tourScB=true;
   const fin=()=>{tourScB=false;if(tourI<0)return;if(cb){cb();return;}if(tourScA){tourScA=false;tourGo();}else tourLay();}, /* al llegar (o si otra cosa movió la página), la capa vuelve a la página */
-    f=now=>{if(k!==tourSc)return;if(Math.abs(pgY()-last)>1){fin();return;}const q=Math.max(0,Math.min(1,(now-t0)/D));pgTo(from+d*tourEz(q));last=pgY();
+    f=now=>{if(k!==tourSc)return;if(Math.abs(pgY()-last)>1){fin();return;}const q=Math.max(0,Math.min(1,(now-t0)/D));pgTo(from+d*(cb?(1-Math.cos(Math.PI*q))/2:tourEz(q)));last=pgY(); /* spec 6l T5 · el viaje a oscuras va con una curva suave de ida y vuelta (ninguna parte del camino va mucho más rápido que el promedio; con la de 300 ms la página salía de golpe, ~65 px por cuadro en u15) */
     if(q<1)requestAnimationFrame(f);else fin();};requestAnimationFrame(f);}
 function tourStop(){tourSc++;tourScB=false;tourScA=false;if(tourVjOn)tourVjEnd();}
 /* la tarjeta del paso que se va se desvanece donde estaba (una copia sin ids, fija, que no se toca ni se lee); la nueva aparece donde va */
