@@ -1,0 +1,299 @@
+{
+ "fecha": "6 oct 2026",
+ "premisa": "Wilmer dijo que el app va a tener servidor. Diseño con la opción (b): el servidor ve el aviso un instante y lo guarda sellado con una llave del teléfono; nada se guarda sin un toque de la persona. Nada se probó en iPhone, Android ni Netlify real.",
+ "escenarios": [
+  {
+   "n": 1,
+   "titulo": "«¿Ya pagaste?» el día del vencimiento",
+   "sistema": "iPhone y Android",
+   "captura": "La cuota de una deuda del plan: la app ya sabe monto y fecha; solo falta que confirmés.",
+   "configuracion": "Ninguna.",
+   "pasos_configuracion": 0,
+   "toques_por_pago": "2 (abrir la tarjeta y «Sí, pagué»).",
+   "fruto": "sí",
+   "fruto_por_que": "No depende del banco, del correo ni de permisos. Hoy existe «Ya pagué» (prototipo v7.55, sin aprobar), pero no la pregunta: hay que construirla.",
+   "ve_el_servidor": "Nada.",
+   "costo_mes": "0.",
+   "falta_probar": "La pregunta no existe todavía; probar con 5 personas si abren la app ese día.",
+   "fase": 1,
+   "recomendado": true,
+   "marca": "[I]"
+  },
+  {
+   "n": 2,
+   "titulo": "«Pegar» el aviso del banco, sin servidor",
+   "sistema": "iPhone y Android",
+   "captura": "Lo que copiés de un SMS, correo o aviso, ordenado en «Por confirmar».",
+   "configuracion": "Ninguna.",
+   "pasos_configuracion": 0,
+   "toques_por_pago": "3–4 en iPhone, 4–5 en Android (con el de confirmar).",
+   "fruto": "sí",
+   "fruto_por_que": "Funciona siempre, si la persona lo hace cada vez. El lector por banco todavía no se probó con SMS reales (no hay muestras).",
+   "ve_el_servidor": "Nada.",
+   "costo_mes": "0.",
+   "falta_probar": "Las 15 muestras reales de 5 bancos que pide 6e9 B; en iPhone, qué ve la persona en el globito «Pegar».",
+   "fase": 1,
+   "recomendado": true,
+   "marca": "[I]"
+  },
+  {
+   "n": 3,
+   "titulo": "Android: pegar y, quizá, compartir",
+   "sistema": "Android",
+   "captura": "Lo que copiés de Mensajes o del correo; compartir a Homecoming solo si Mensajes ofrece «Compartir».",
+   "configuracion": "Ninguna para pegar; compartir pide la app instalada desde Chrome o Samsung Internet.",
+   "pasos_configuracion": 0,
+   "toques_por_pago": "4–5 (con el de confirmar).",
+   "fruto": "sí",
+   "fruto_por_que": "Pegar sí: la ayuda de Google confirma «Copiar». Compartir no está confirmado (Mensajes solo trae «Reenviar» y «Copiar»). Lo automático pide MacroDroid o Tasker (14–18 toques) o app nativa: no es para el barbero.",
+   "ve_el_servidor": "Nada.",
+   "costo_mes": "0.",
+   "falta_probar": "Si Mensajes de Google ofrece «Compartir» a otras apps (2 minutos con un Android); arreglar sw.js antes de compartir.",
+   "fase": 1,
+   "recomendado": true,
+   "marca": "[I]"
+  },
+  {
+   "n": 4,
+   "titulo": "Atajo de iPhone con disparador «Mensaje»",
+   "sistema": "iPhone",
+   "captura": "SINPE Móvil (la ley pide SMS) y los SMS que mande el banco.",
+   "configuracion": "Una vez: instalar el atajo, pegar el código y armar la automatización (26 toques en iOS 27, 29 en iOS 26; 3 apps), con guía en la app.",
+   "pasos_configuracion": 29,
+   "toques_por_pago": "2 (abrir la app y «Anotar»); 3 si hay que elegir la deuda.",
+   "fruto": "medio",
+   "fruto_por_que": "Nadie probó qué entrega el disparador ni si el envío corre sin preguntar; no hay SMS ticos reales; es el canal con más riesgo de códigos de seguridad.",
+   "ve_el_servidor": "El SMS entero un instante; guarda solo el sobre sellado hasta 14 días; hora, tamaño e IP.",
+   "costo_mes": "Netlify: lo nuevo suma 22 / 184 / 1.802 créditos al mes con 100 / 1.000 / 10.000 personas (techo, tarifas [R]).",
+   "falta_probar": "Qué entrega «Mensaje», si corre sin preguntar y con el teléfono bloqueado, si la automatización viaja en el enlace de iCloud.",
+   "fase": 2,
+   "recomendado": true,
+   "marca": "[NV]"
+  },
+  {
+   "n": 5,
+   "titulo": "Atajo de iPhone con disparador «Correo»",
+   "sistema": "iPhone",
+   "captura": "Compras y pagos de BAC, SINPE de BAC y BCR; el Popular avisa SINPE solo por correo.",
+   "configuracion": "Una vez: como el de «Mensaje» más elegir la cuenta (28 toques en iOS 27, 31 en iOS 26); la cuenta del banco tiene que estar en Mail de Apple.",
+   "pasos_configuracion": 31,
+   "toques_por_pago": "2 (abrir la app y «Anotar»); 3 si hay que elegir la deuda.",
+   "fruto": "medio",
+   "fruto_por_que": "Depende de que tu banco avise cada pago por correo. Gmail dentro de Mail puede llegar hasta 15 minutos tarde; los correos HTML pesan más de 8 KB; el remitente se puede falsificar.",
+   "ve_el_servidor": "El correo entero un instante; guarda solo el sobre sellado hasta 14 días.",
+   "costo_mes": "Netlify: lo nuevo suma 22 / 184 / 1.802 créditos al mes con 100 / 1.000 / 10.000 personas (techo, tarifas [R]).",
+   "falta_probar": "Qué entrega «Correo» al atajo; si dispara con una cuenta de Gmail; si tu banco manda un correo por cada pago de deuda.",
+   "fase": 2,
+   "recomendado": true,
+   "marca": "[NV]"
+  },
+  {
+   "n": 6,
+   "titulo": "Aviso push: «Hoy vence…» y «Llegó algo por confirmar»",
+   "sistema": "iPhone (app instalada, iOS 16.4+) y Android (Chrome)",
+   "captura": "No captura pagos: lleva a la persona a la app, a «¿Ya pagaste?» o a «Por confirmar».",
+   "configuracion": "Un toque en «Avisarme» y el permiso del sistema.",
+   "pasos_configuracion": 2,
+   "toques_por_pago": "2 (tocar el aviso y «Sí, pagué»).",
+   "fruto": "medio",
+   "fruto_por_que": "Pide un permiso en frío (5–10 % de aceptación en la web, según blogs de vendedores) y Chrome lo retira si no entrás. En iPhone no hay botones.",
+   "ve_el_servidor": "La dirección de push, los días y horas de aviso en claro y cuántos hay. Nada de deuda ni monto. Es más que lo que define (b).",
+   "costo_mes": "Una función por hora en Netlify; Apple y Google no cobran.",
+   "falta_probar": "Qué abre el toque antes de iOS 18.4; cuánta gente acepta; quién cifra el aviso genérico.",
+   "fase": 3,
+   "recomendado": false,
+   "marca": "[I]"
+  },
+  {
+   "n": 7,
+   "titulo": "Correo del banco reenviado desde Gmail",
+   "sistema": "iPhone y Android",
+   "captura": "Todo lo que el banco avise por correo.",
+   "configuracion": "Una vez, en el navegador con «sitio de escritorio» (la app de Gmail no trae reenvío): 27–28 toques y 3 pegadas; 35 o más con inicio de sesión.",
+   "pasos_configuracion": 28,
+   "toques_por_pago": "2 (abrir la app y «Anotar»).",
+   "fruto": "bajo",
+   "fruto_por_que": "Largo, desigual por proveedor y sin prueba con una cuenta real. Si marcás «reenviar copia» se va toda la bandeja. Pasa a medio-bajo solo si pasan las pruebas de 2 minutos.",
+   "ve_el_servidor": "El correo entero un instante; también lo ven Gmail y Cloudflare (registro de 30 días).",
+   "costo_mes": "Cloudflare gratis (US$5 si el CPU del Worker pasa 10 ms, sin medir); dominio entre US$1 y US$6 [R]; más Netlify.",
+   "falta_probar": "DKIM de los bancos ticos; que el reenvío conserve la firma; que Gmail en Safari abra los ajustes completos; si tenés dominio.",
+   "fase": 3,
+   "recomendado": false,
+   "marca": "[I]"
+  },
+  {
+   "n": 8,
+   "titulo": "Correo reenviado desde iCloud u Outlook",
+   "sistema": "iPhone (iCloud); Android sin camino documentado",
+   "captura": "Lo que el banco avise por correo.",
+   "configuracion": "iCloud: Ajustes, tu nombre, iCloud, Mail, «iCloud Mail Rules»: 18–22 toques por regla, con una sola condición por regla.",
+   "pasos_configuracion": 20,
+   "toques_por_pago": "2 (abrir la app y «Anotar»).",
+   "fruto": "bajo",
+   "fruto_por_que": "Con una condición por regla, «es de BAC» deja pasar también los códigos de seguridad. Outlook apaga las reglas de reenvío solo, según hilos de 2026.",
+   "ve_el_servidor": "El correo entero un instante; también lo ven el proveedor de correo y Cloudflare.",
+   "costo_mes": "Igual que Gmail: dominio, Cloudflare y Netlify.",
+   "falta_probar": "Si iCloud conserva la firma del banco al reenviar; si la regla de Outlook dura una semana.",
+   "fase": 3,
+   "recomendado": false,
+   "marca": "[I]"
+  },
+  {
+   "n": 9,
+   "titulo": "Atajo de iPhone con disparador Wallet",
+   "sistema": "iPhone",
+   "captura": "Solo compras con Apple Pay. No son pagos de deuda: sirve para «Tu mes».",
+   "configuracion": "Una vez: atajo más automatización con la tarjeta (unos 24 toques).",
+   "pasos_configuracion": 24,
+   "toques_por_pago": "2 (abrir la app y «Anotar»).",
+   "fruto": "bajo",
+   "fruto_por_que": "Para deudas casi no captura nada; ve Apple Pay y no SINPE ni tarjeta física. Si los bancos ticos mandan comercio y monto a Wallet no se sabe.",
+   "ve_el_servidor": "Comercio, monto y tarjeta.",
+   "costo_mes": "Netlify: lo nuevo suma 22 / 184 / 1.802 créditos al mes con 100 / 1.000 / 10.000 personas (techo, tarifas [R]).",
+   "falta_probar": "Qué mandan los bancos ticos a Wallet; el foro de Apple dice que el atajo se vence sin monto.",
+   "fase": 3,
+   "recomendado": false,
+   "marca": "[NV]"
+  },
+  {
+   "n": 10,
+   "titulo": "Atajo de iPhone con disparador «Notificación» (iOS 27)",
+   "sistema": "iPhone con iOS 27",
+   "captura": "Lo que muestre la app del banco en un aviso.",
+   "configuracion": "Una vez: atajo más automatización con la app y un filtro (unos 24 toques).",
+   "pasos_configuracion": 24,
+   "toques_por_pago": "2 (abrir la app y «Anotar»); +1 si el sistema pide confirmar.",
+   "fruto": "bajo",
+   "fruto_por_que": "La guía de Apple no lo lista entre las automatizaciones que corren solas; solo iOS 27; no se sabe qué entrega.",
+   "ve_el_servidor": "Lo que muestre la app del banco, un instante.",
+   "costo_mes": "Netlify: lo nuevo suma 22 / 184 / 1.802 créditos al mes con 100 / 1.000 / 10.000 personas (techo, tarifas [R]).",
+   "falta_probar": "Si corre sin preguntar; qué avisos manda cada app de banco.",
+   "fase": 3,
+   "recomendado": false,
+   "marca": "[NV]"
+  }
+ ],
+ "fases": [
+  {
+   "n": 0,
+   "titulo": "Decidir y escribir",
+   "que_entra": [
+    "Reescribir 6j: «Nosotros no la podemos abrir» vale solo para el respaldo.",
+    "Reescribir 6e9 B («Nunca… Atajo de iOS», «No entra: push») y la pantalla «Pagos que llegan solos».",
+    "Tus pruebas en el teléfono, las preguntas al abogado y el plan de Netlify."
+   ],
+   "la_destraba": "Tus decisiones 1 a 6."
+  },
+  {
+   "n": 1,
+   "titulo": "Sin servidor nuevo",
+   "que_entra": [
+    "Hoja «Por confirmar»: anotar, descartar, elegir deuda.",
+    "Botón «Pegar» con lector por banco.",
+    "Tarjeta «¿Ya pagaste?» en Hoy.",
+    "Arreglar sw.js si hay compartir en Android (hoy la consulta viaja a Netlify).",
+    "Pruebas que pueden fallar: el lector contra muestras reales, mathcheck con el pago anotado, pegar no cambia saldos hasta anotar."
+   ],
+   "la_destraba": "Las 15 muestras reales de 5 bancos que ya pide 6e9 B."
+  },
+  {
+   "n": 2,
+   "titulo": "Buzón sellado y atajo de iPhone",
+   "que_entra": [
+    "Servidor: 7 rutas (registrar, depositar, listar, borrar avisos, estado, cambiar código, borrar buzón) en función y tienda aparte; list por prefijo; arreglar srv-1; cambiar código con 409; tope atómico; barrido de buzones abandonados.",
+    "App: 6 funciones, 1 sección en Ajustes con guía, «Probar», textos ES y EN, DELETE en «Borrar todo» y «Borrar mi copia».",
+    "Atajo firmado una vez y repartido por enlace de iCloud.",
+    "Pruebas que fallan con los prototipos: 20 depósitos a la vez pasan el tope (119); cambiar código con carrera deja los dos códigos en 401; un correo de 9 KB con monto da 413; de cuatro textos de código, dos pasan y dos caen mal.",
+    "Revisión de criptografía y prueba en Netlify real, en un enlace aparte."
+   ],
+   "la_destraba": "La fase 0, tu prueba de 15 minutos y una corrida en Netlify real."
+  },
+  {
+   "n": 3,
+   "titulo": "Opcionales, cada uno con compuerta",
+   "que_entra": [
+    "Push: 3 rutas, 1 función por hora, llave VAPID, 1 fila en Ajustes, 2 manejadores en sw.js y espejo en IndexedDB con idioma, unas 6 frases ES y EN. Compuerta: 5 personas aceptan «Avisarme».",
+    "Correo reenviado: 1 Worker, 6 rutas, dominio, instrucciones por proveedor. Compuerta: DKIM PASS en tu correo, dominio y abogado.",
+    "Wallet y «Notificación»: no se construyen."
+   ],
+   "la_destraba": "Cada una pasa su compuerta; el push, la aceptación de «Avisarme»; el correo, tus pruebas y el abogado."
+  }
+ ],
+ "decisiones": [
+  {
+   "n": 1,
+   "pregunta": "¿(a) nada, (b) aviso sellado o (c) aviso en claro mientras la app lo recoge?",
+   "recomendacion": "(b).",
+   "por_que": "Cuesta poco más código que (c) y lo guardado queda cerrado. En ninguna se puede decir «el servidor no ve el aviso»."
+  },
+  {
+   "n": 2,
+   "pregunta": "¿Se construye el buzón solo si tu prueba de 15 minutos sale bien?",
+   "recomendacion": "Sí.",
+   "por_que": "Con tu criterio, ningún atajo es fruto seguro hoy: nadie probó qué entrega el disparador."
+  },
+  {
+   "n": 3,
+   "pregunta": "¿SMS o correo primero?",
+   "recomendacion": "El que tu banco avise por cada pago; si los dos, SMS.",
+   "por_que": "No depende de Mail ni del retraso de Gmail, y la ley pide SMS para SINPE."
+  },
+  {
+   "n": 4,
+   "pregunta": "¿Un buzón por teléfono o por plan?",
+   "recomendacion": "Por teléfono, con la llave fuera del respaldo.",
+   "por_que": "En pareja, uno no recoge lo del otro. Costo: sin la llave no se puede borrar el buzón viejo."
+  },
+  {
+   "n": 5,
+   "pregunta": "¿14 días, 100 avisos, sale el más viejo y 64 KiB?",
+   "recomendacion": "Sí, como punto de partida.",
+   "por_que": "Son números del autor, no medidos; con 8 KB se perdería todo correo de banco."
+  },
+  {
+   "n": 6,
+   "pregunta": "¿Qué texto lleva «Pagos que llegan solos» y «Apagar»?",
+   "recomendacion": "El de S1 §6, con la automatización de Atajos y, si hay correo, Gmail y Cloudflare nombrados.",
+   "por_que": "Dejan de ser ciertas tres frases de 6j; el spec va antes que el código."
+  },
+  {
+   "n": 7,
+   "pregunta": "¿Aceptás que el código de seguridad ya salió del teléfono antes de cualquier filtro?",
+   "recomendacion": "Sí, con filtro en el atajo, en la app y uno estrecho en el servidor, y decirlo.",
+   "por_que": "Los filtros del servidor tienen huecos en los dos sentidos: son una capa, no una barrera."
+  },
+  {
+   "n": 8,
+   "pregunta": "¿Quién cifra el aviso genérico del push, el servidor o el teléfono?",
+   "recomendacion": "El servidor, con texto fijo; se decide en la fase 3.",
+   "por_que": "Menos piezas. El riesgo: si roban la tienda y la llave VAPID, mandan texto falso a la pantalla de bloqueo."
+  },
+  {
+   "n": 9,
+   "pregunta": "¿Tenés dominio propio y dónde está su DNS?",
+   "recomendacion": "No comprar uno todavía.",
+   "por_que": "Solo el correo reenviado lo pide, y ese camino es medio-bajo hasta pasar las pruebas."
+  },
+  {
+   "n": 10,
+   "pregunta": "¿Abogado, plan de Netlify y revisión de criptografía antes de ofrecerlo?",
+   "recomendacion": "Las tres, antes de que alguien externo active el buzón.",
+   "por_que": "Hay 14 preguntas nuevas de la Ley 8968; el plan gratis se pausa a los 300 créditos; el sellado está armado a mano y probado por quien lo escribió."
+  }
+ ],
+ "pruebas_telefono": [
+  "2 min: tu versión de iOS (Ajustes, General, Información).",
+  "2 min: ¿tu banco avisa cada pago por SMS, correo o los dos, y en cuánto tiempo? Captura sin montos.",
+  "15 min: atajos con disparador «Mensaje» y «Correo» y «Mostrar notificación» con la entrada. ¿Qué entregan? ¿Corren bloqueados y sin preguntar? Compartilos por enlace de iCloud: ¿trae la automatización? ¿sale la pregunta de importación?",
+  "2 min: Safari, gmail.com, sitio de escritorio: ¿se ve «Reenvío y POP/IMAP»? En Gmail de escritorio, «Mostrar original» de un correo del banco: ¿DKIM PASS?",
+  "1 min, con Android: mantené un SMS: ¿hay «Compartir» a otras apps?"
+ ],
+ "flujo": [
+  "Paso 1: al activar, tu teléfono crea un candado (se reparte) y una llave (no sale nunca). El servidor recibe solo el candado y un código para depositar; el código para recoger se queda en el teléfono.",
+  "Paso 2: pegás el código al instalar el atajo. Cuando llega el aviso del banco, el atajo lo manda al servidor.",
+  "Paso 3: el servidor lo lee un instante, tira lo que parece código de seguridad, lo cierra con el candado y guarda solo el sobre. Nada legible queda guardado.",
+  "Paso 4: al abrir la app, baja los sobres, los abre con tu llave, lee monto, fecha, comercio y referencia, y los pone en «Por confirmar». Guarda eso, no el correo entero.",
+  "Paso 5: vos tocás «Anotar» o «Descartar». Solo ahí entra al plan; el servidor borra el sobre. Si no abrís la app, se borra a los 14 días.",
+  "Paso 6: «Apagar» borra el buzón. Hay que borrar también la automatización en Atajos: si no, el iPhone sigue mandando avisos que nadie guarda."
+ ]
+}

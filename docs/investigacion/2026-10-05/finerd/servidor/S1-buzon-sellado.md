@@ -1,15 +1,17 @@
 # S1 · El buzón sellado en nuestro servidor
 
+*Corregido el 6 oct con el veredicto del escéptico (escepticos/S1-buzon-sellado.md): 22 cambios. El informe pasa el tope de unas 3 500 palabras y no se recortó en esta pasada.*
+
 6 oct 2026 (UTC; noche del 5 en Costa Rica). Frente S1 de «el app va a tener que tener un servidor». Diseño para la opción (b), prototipo que corre y qué cambia con (c). No se tocó `app/`, `servidor/`, `netlify/`, `pruebas/` ni el spec. Marcas: [V] leído en la fuente o comprobado con un prototipo que corrí (digo cuál) · [R] resumen del buscador · [I] inferencia · [NV] no verificado. **No comprobado en iPhone, en Safari ni en Netlify real.**
 
 ## Resumen en 8 líneas
 
-1. **Diseño (b):** el teléfono crea un par de llaves y registra la pública. Cualquier camino (atajo, correo reenviado) hace un POST con **un solo secreto**; el servidor sella el aviso al instante con la pública y guarda solo el sobre. El teléfono lo baja, lo abre, lo guarda y recién entonces lo borra del servidor.
+1. **Diseño (b):** el teléfono crea un par de llaves y registra la pública. Dos caminos: el **atajo** hace un POST con un secreto en el encabezado [NV]; el **correo reenviado** no lleva encabezado, el secreto es la dirección (más un secreto Worker→función, ver S3) y ahí también ven el correo Gmail y Cloudflare. El servidor sella el aviso al instante con la pública y guarda solo el sobre. El teléfono lo baja, lo abre, guarda solo lo leído (monto, fecha, comercio, referencia) y recién entonces lo borra del servidor.
 2. **Sellado:** ECDH efímero + HKDF-SHA256 + AES-GCM, todo WebCrypto. **P-256 y no X25519:** P-256 anda en cualquier Safari con WebCrypto; X25519 pide Safari 17 [V datos de MDN]. Cuesta 33 bytes más por aviso. El prototipo prueba las dos.
 3. **Funciona entre los dos lados** [V corrido hoy en Node 22.22 y Chromium 141]: Node sella y Chromium abre; Chromium sella y un lector hecho con `node:crypto` abre; un servidor HTTP real recibe el POST de un «atajo». 34 pruebas en Node y 27 en Chromium pasan.
 4. **Las pruebas pueden fallar y las vi fallar:** la llave equivocada no abre; un byte cambiado no abre (en cada una de ~2.300 posiciones); otro buzón u otro aviso no abre; 7 averías puestas a propósito en el servidor las notó la prueba.
-5. **Medidas:** un correo de 2.190 bytes queda en 2.272 sellado (+82), 3.032 caracteres en base64. Sellar 0,7–1,2 ms en Node; abrir 0,16–0,30 ms en Chromium. Máquina de pruebas, no un iPhone.
-6. **Topes:** aviso de hasta 64 KiB, 100 esperando por buzón (el 101 saca al más viejo), 14 días de vida. Sin token no se guarda nada. Si se filtra el token de depósito se cambia sin tocar la llave.
+5. **Medidas:** un correo de 2.190 bytes queda en 2.272 sellado (+82), 3.032 caracteres en base64. Sellar 0,7–1,2 ms en Node; abrir 0,16–0,30 ms en Chromium en mi corrida (el escéptico midió 0,11–0,13 ms). Máquina de pruebas, no un iPhone.
+6. **Topes:** aviso de hasta 64 KiB, 100 esperando por buzón si llegan de uno en uno (con avisos a la vez se pasa: 119 con 20 [V escéptico]), 14 días de vida. Sin token no se guarda nada. Si se filtra el token de depósito se cambia sin tocar la llave; el de recoger también borra el buzón y cambia el código del atajo (§4).
 7. **Con 6j:** no reusar la clave de rescate; una llave y un buzón **por teléfono**. Confirma el teléfono dueño del buzón; lo confirmado entra al plan como cualquier pago. Si no abre la app, los avisos esperan 14 días.
 8. **Honesto:** con (b) el servidor **ve el aviso** un instante (TLS termina en Netlify y el texto está en memoria al sellar); (b) protege lo guardado. Con (c) se guarda en claro hasta 14 días. Dejan de ser ciertas tres frases de 6j (§6).
 
@@ -18,8 +20,8 @@
 ### 1.1 Llaves
 
 - **Un par por teléfono**, creado en la app (ECDH P-256). La pública cruda (65 bytes) se registra; la privada queda en el teléfono.
-- **Dónde guardar la privada:** recomiendo JWK en `localStorage`, junto a la clave de rescate (donde «Borrar todo» ya limpia y `storage.persist()` ya cubre). Una copia no exportable en IndexedDB también anda en Chromium (guardar, recargar, abrir: [V `prueba-chromium.py`]), pero en Safari **no está comprobado** y suma una capa de almacenamiento nueva; la ganancia es chica porque la clave de rescate ya está en `localStorage`. La llave cargada desde JWK sin permiso de exportar abre igual y ya no se deja exportar [V].
-- **P-256 o X25519.** MDN (datos de compatibilidad, hoy): importar ECDH Safari 7, `deriveBits` y HKDF Safari 11; X25519 Safari 17, Chrome 133, Firefox 130, Node 16.17 [V]. El repo ya había elegido P-256 por lo mismo (`2026-09-29/seguridad-SINTESIS.md`: «X25519 exige iOS 17») [V]. El primer byte del sobre dice cuál se usó, así que pasar a X25519 después no rompe lo viejo.
+- **Dónde guardar la privada:** recomiendo JWK en `localStorage`, junto a la clave de rescate (donde «Borrar todo» ya limpia y `storage.persist()` ya cubre). Ojo: el JWK queda en texto en `localStorage`, así que «no exportable» no protege de nada ahí. Esta recomendación la probé solo en Node, **no en un navegador** [NV]; en Chromium probé IndexedDB. Una copia no exportable en IndexedDB también anda en Chromium (guardar, recargar, abrir: [V `prueba-chromium.py`]), pero en Safari **no está comprobado** y suma una capa de almacenamiento nueva; la ganancia es chica porque la clave de rescate ya está en `localStorage`. La llave cargada desde JWK sin permiso de exportar abre igual y ya no se deja exportar [V Node].
+- **P-256 o X25519.** MDN (datos de compatibilidad, hoy): importar ECDH Safari 7, `deriveBits` Safari 11 (HKDF en Safari: [I]; en `SubtleCrypto.json` no hay entrada propia); X25519 Safari 17, Chrome 133, Firefox 130, Node 16.17 [V]. El repo ya había elegido P-256 por lo mismo (`2026-09-29/seguridad-SINTESIS.md`: «X25519 exige iOS 17») [V]. El primer byte del sobre dice cuál se usó, así que pasar a X25519 después no rompe lo viejo.
 - **Validación:** el servidor importa la pública al registrar; un punto fuera de la curva o un largo malo da 400 [V]. (X25519 acepta cualquier 32 bytes; solo se mira el largo.)
 
 ### 1.2 Formato del sobre
@@ -50,10 +52,10 @@ Prototipo: `buzon.mjs` 114 líneas, `sellado.mjs` 57. `/api/` ya queda fuera de 
 ### 1.4 Identificador y tokens
 
 - **id:** 16 bytes al azar creados por el teléfono. Va en la URL; no es secreto.
-- **Token de depósito (`dep`):** 32 bytes al azar. Es **el único secreto que lleva el atajo**, en el encabezado y no en la URL (para que no caiga en registros de rutas). Solo permite **agregar** avisos. Un índice `d/<huella>` → id lo hace posible: la configuración única es **pegar un código**, no dos [I]. En el atajo entra por una «pregunta de importación» [V guía, `A2-apple-verificado.md` fila 17]; armar el atajo es de otro frente.
-- **Token de recoger (`rec`):** 32 bytes al azar que nunca salen del teléfono. Baja y borra.
+- **Token de depósito (`dep`):** 32 bytes al azar. Es **el único secreto que lleva el atajo**. Propongo el encabezado y no la URL (para que no caiga en registros de rutas) [NV]: S2 lo puso en la URL porque la guía de Apple no cita el encabezado. Si va en la URL, entra en el registro de rutas de Netlify (§1.6). Solo permite **agregar** avisos. Un índice `d/<huella>` → id lo hace posible: la configuración única es **un secreto que pegar, dentro de una configuración de unos 26–29 toques** en 3 apps (S2 y su escéptico) [I]. Que existan «preguntas de importación» [V guía, `A2-apple-verificado.md` fila 17] no prueba que sirvan para un encabezado [NV]; armar el atajo es de otro frente.
+- **Token de recoger (`rec`):** 32 bytes al azar que el servidor recibe en cada recogida y no guarda (solo la huella). Baja y borra, y también borra el buzón y cambia el código del atajo.
 - El servidor guarda solo huellas, como 6j con su contraseña; con 256 bits al azar la huella simple alcanza.
-- **Si se filtra `dep`:** «Cambiar código del atajo» (`PUT …/dep`): el viejo da 401, el nuevo 202 [V]; no toca llave ni avisos. **Si se filtra `rec`:** buzón nuevo y se borra el viejo; con ese token solo se bajan sobres cerrados y se borran.
+- **Si se filtra `dep`:** «Cambiar código del atajo» (`PUT …/dep`): el viejo da 401, el nuevo 202 [V caso feliz]; no toca llave ni avisos. **Falla conocida (escéptico, probada):** el prototipo no revisa lo que devuelve `set(onlyIfMatch)`: si la escritura falla responde 200 y los dos códigos dan 401; con dos cambios a la vez dan 200 y 200 y solo uno sirve (quedan 2 índices huérfanos). Arreglo: si no se hizo la escritura del registro, borrar `d/<nuevo>` y responder 409. **Si se filtra `rec`:** buzón nuevo y se borra el viejo; con ese token se bajan sobres cerrados, se borran, se borra el buzón y se cambia el código del atajo (el dueño queda en 401 y el atacante deposita [V escéptico]).
 
 ### 1.5 Basura, inundación, vencimiento
 
@@ -61,7 +63,7 @@ Prototipo: `buzon.mjs` 114 líneas, `sellado.mjs` 57. `/api/` ya queda fuera de 
 |---|---|
 | Sin token o con uno malo | 401; no se guarda nada [V] |
 | Aviso de 64 KiB / 64 KiB + 1 byte / vacío | entra / 413 / 413. Se mide en bytes (el tope de 6j cuenta caracteres: srv-6) [V] |
-| 10 000 avisos con el token bueno | quedan 100; cada nuevo borra el más viejo [V con 103]. Peor caso por buzón: 100 × 64 KiB ≈ 8,7 MB; con avisos de 2 KB, ≈ 0,3 MB |
+| 10 000 avisos con el token bueno | quedan 100 si llegan de uno en uno [V con 103]; con 20 depósitos a la vez quedaron 119 [V escéptico]: el tope no es atómico y el tope real no está probado [NV]. Peor caso por buzón: ≈ 8,7 MB si se cumpliera; con avisos de 2 KB, ≈ 0,3 MB |
 | Más de 14 días | no sale y se borra del almacén (se mira el nombre de la clave, que lleva la hora; no se abre nada) [V] |
 | Registros falsos en masa | ~250 bytes cada uno; mismo hueco que crear bóvedas en 6j. Mitigar con barrido a 90 días sin uso y límite de peticiones [NV] |
 | Inundación sin token | no llena el almacén, pero cada petición es una invocación y los planes de Netlify son por créditos [R]. Sin defensa probada [NV] |
@@ -74,11 +76,11 @@ Prototipo: `buzon.mjs` 114 líneas, `sellado.mjs` 57. `/api/` ya queda fuera de 
 
 - **Lo mío:** el código no escribe nada en la consola [V: la prueba captura `console.*` y cuenta cero; un mutante que escribe el aviso la hace fallar]. Ni cuerpo, ni encabezados, ni tokens.
 - **Lo de Netlify por defecto:** método, ruta, ID de petición y código de respuesta; la IP si pasó por un proxy de confianza; 24 horas de retención en el plan gratis [R buscador; `docs.netlify.com` no abrió]. Que **no** guarde cuerpos ni encabezados: [I], no pude leerlo.
-- **Consecuencia:** Netlify ve **cuándo** llega un aviso, el id al recoger y la IP de quien deposita; es lo que 6j ya dice de «cuándo sincronizás». TLS termina en Netlify [I].
+- **Consecuencia:** Si el token va en la URL, Netlify lo registra con la ruta. Netlify ve **cuándo** llega un aviso, el id al recoger y la IP de quien deposita; es lo que 6j ya dice de «cuándo sincronizás». TLS termina en Netlify [I].
 
 ### 1.7 Lo que falta para Netlify de verdad
 
-1. **`list(prefijo)`** en la interfaz de la tienda; `boveda.mjs` no la tiene. Adaptador: `const {blobs} = await s.list({prefix}); return blobs.map(b => b.key)` [V forma de la API, README 11.1.3]. Que sea fuerte con `consistency:'strong'`: [NV].
+1. **`list(prefijo)`** en la interfaz de la tienda; `boveda.mjs` no la tiene. Adaptador: `const {blobs} = await s.list({prefix}); return blobs.map(b => b.key)` [V forma de la API, README 11.1.3]. Que sea fuerte con `consistency:'strong'`: [NV]. Sumar a srv-1 los casos de cambiar código (escritura fallida y dos cambios a la vez).
 2. **srv-1 de la revisión de 6j** (`respaldo-revision-SINTESIS.md`): `@netlify/blobs` 11.1.1 responde `modified:true` ante casi cualquier estado. Aquí sería un 202 con el aviso **perdido** sin que nadie se entere. Mismo arreglo (confirmar con el etag); **va primero**.
 3. **Buzones abandonados.** El README de `@netlify/blobs` no menciona vencimiento [V: busqué «ttl» y «expir»]. Mi purga corre al depositar y al recoger; lo abandonado pide un barrido diario (función programada, ~15 líneas; existen, en UTC, tope de 30 s [R]; el README de GitHub que abrí es de la beta de 2021).
 4. **Función y tienda aparte** (`netlify/functions/buzon.mjs`, `getStore('buzon')`) para no tocar `sync.mjs`. Que `config.path` acepte una lista: [NV].
@@ -132,7 +134,7 @@ Lo que importa en la práctica es el arranque en frío de la función y la red d
 
 **Si el teléfono no abre la app en días:** los avisos esperan sellados 14 días. La app recoge al abrir y al volver al frente (como 6j sincroniza). Pasado ese plazo se pierden; el plan sigue con su «¿Ya pagaste?» del día del vencimiento (camino 1 de A5), que no depende de ningún aviso. Un aviso de empuje («llegó un pago») es posible después, pero pide guardar suscripciones en el servidor (A5 §2): no está aquí.
 
-**Si el teléfono pierde la llave** (datos del sitio borrados, Safari sin instalar tras 7 días): los sobres no abren. La app lo nota, borra ese buzón y ofrece uno nuevo con código nuevo. **«Borrar todo» y «Apagar» tienen que hacer `DELETE` del buzón**; 6j hoy no tiene ese paso.
+**Si el teléfono pierde la llave** (datos del sitio borrados, Safari sin instalar tras 7 días): los sobres no abren. La app lo nota y ofrece un buzón nuevo con código nuevo, pero **no puede borrar el viejo**: el id y el token de recoger se perdieron con los datos del sitio y `DELETE` da 401. El buzón viejo sigue recibiendo y el servidor sigue viendo los correos hasta un barrido [NV]; la persona tiene que borrar el atajo viejo. **«Borrar todo» y el «Apagar» del buzón** (no el del respaldo de 6j, que deja la copia a propósito) tienen que hacer `DELETE`; 6j hoy no tiene ese paso. Frente a S2 y S3: aquí 100 avisos y 14 días, llave por teléfono fuera del respaldo; S3 usa 50 y 7 días con la llave en el respaldo, y S2 la deriva de la clave de rescate. La síntesis tiene que escoger uno.
 
 ## 4. Modelo de amenazas
 
@@ -142,7 +144,8 @@ Lo que importa en la práctica es el arranque en frío de la función y la red d
 | **Netlify** (empleado o falla) | **Sí, en el instante:** TLS termina ahí y el texto pasa por la memoria de la función. En el almacén solo hay sobres. Ve hora, IP e id [R] | Contrato y reputación. (b) no lo evita |
 | **Quien filtra el almacén** | No: solo sobres de ≤ 14 días; abrir pide la privada [V] | AES-GCM con llave de ECDH efímero; la privada no está en el servidor |
 | **Token de depósito filtrado** | No lee. Puede **meter** avisos falsos o basura | Tope de 100 y 64 KiB; cambiar el código. Un aviso falso solo hace una fila «Por confirmar»: nada se guarda sin un toque |
-| **Token de recoger filtrado** | No abre. Puede bajar y **borrar** sobres | Buzón nuevo. Sin la privada solo ve tamaños y horas |
+| **Token de recoger filtrado** | No abre. Puede bajar y **borrar** sobres, **borrar el buzón y cambiar el código del atajo** (el dueño queda en 401 y el atacante deposita) [V escéptico]. Vive junto a la privada | Buzón nuevo. Sin la privada solo ve tamaños y horas |
+| **Quien escribe en el almacén** | No lee, pero mete avisos que abren bien (sella con la pública de `b/<id>`); el AAD no lo frena | Solo el toque de la persona |
 | **Alguien en la red, o que sabe solo el id** | No | TLS; sin token no hay depósito ni recogida |
 | **Alguien con el teléfono desbloqueado** | Sí: ve la app y la llave, como ve todo | Bloqueo del teléfono; protección de datos de iOS para esta llave: [NV] |
 | **Servidor que repite un sobre ya borrado** | Nada nuevo | AAD con el número de aviso y lista de `n` vistos |
@@ -180,13 +183,15 @@ Lo que importa en la práctica es el arranque en frío de la función y la red d
 > **Pagos que llegan solos.** Tu banco te avisa y Homecoming prepara el pago; vos lo confirmás con un toque. Para eso, el aviso del banco pasa un instante por nuestro servidor: una máquina lo lee, lo cierra con la llave de tu teléfono y lo guarda cerrado hasta que abrás la app (máximo 14 días). Nadie lo guarda abierto ni lo usa para otra cosa. Nada se anota sin tu toque.
 
 - **Línea corta:** «El servidor ve el aviso un instante y lo guarda cerrado con la llave de tu teléfono.»
-- **Apagar:** «Se borra tu buzón y los avisos que esperaban. El atajo deja de funcionar. Tu respaldo y tus pagos siguen igual.»
+- **Apagar:** «Se borra tu buzón y los avisos que esperaban. El atajo deja de funcionar. Borrá también la automatización en Atajos: si no, tu iPhone sigue mandando los correos del banco a nuestro servidor, que ya no los guarda. Tu respaldo y tus pagos siguen igual.»
+- **Camino del correo reenviado:** el texto tiene que nombrar al servicio de correo (Gmail) y a Cloudflare como quienes también ven el aviso [I].
 - **Cambiar código del atajo:** «Se crea un código nuevo y el viejo deja de servir. Pegá el nuevo en el atajo.»
 - **Con (c)**, la frase del medio: «…lo guardamos tal cual hasta que abrás la app (máximo 14 días) y después lo borramos.» Más corta y más honesta; asusta más.
 - **Respaldo:** «Nosotros no la podemos abrir» pasa a «**Tu respaldo** lo cierra una llave que solo tienen tus teléfonos. Nosotros no lo podemos abrir.» Y «Qué no se comparte» suma «el buzón de avisos y sus llaves».
 
 ## 7. Esfuerzo, en piezas
 
+- **Costo (conteo sobre `buzon.mjs`):** unas 3 invocaciones y ~7 operaciones de Blobs por aviso, más una invocación por cada apertura de la app; precio por invocación y por operación [NV], no hay ninguna cuenta.
 - **Servidor (bajo):** el núcleo ya existe y está probado (171 líneas). Faltan el adaptador con `list` y el arreglo de srv-1, el barrido y la ruta en `local.mjs`.
 - **App (medio):** 6 funciones (crear y guardar el par, registrar, recoger, abrir con dedupe, borrar, estado), 1 sección en Ajustes, textos ES y EN, y el `DELETE` en «Borrar todo». «Por confirmar» y el lector por banco son de otros frentes.
 - **Pruebas (medio):** falta `pruebas/buzontest.py` y la prueba en Netlify real y en iPhone; eso es lo que lo hace medio.
@@ -225,7 +230,7 @@ Lo que importa en la práctica es el arranque en frío de la función y la red d
 
 ## Cómo llegué aquí
 
-- **Supuse** que Wilmer va a elegir (b) si no pide el aviso en claro, que el atajo puede mandar un POST con encabezado (la guía lo confirma para el cuerpo; el encabezado es [I]), que la persona pega **un** código al instalar, y que el correo de BAC de A4 es el aviso típico.
-- **Pesé más** que no complique al barbero (un secreto, un par de toques) y que cada afirmación de seguridad tenga una prueba que pueda fallar: por eso el control del detector y los mutantes.
+- **Supuse** que Wilmer va a elegir (b) si no pide el aviso en claro, que el atajo puede mandar un POST con encabezado (la guía lo confirma para el cuerpo; el encabezado es [I]), que la persona pega **un** secreto al instalar (dentro de unos 26–29 toques de configuración), y que el correo de BAC de A4 es el aviso típico.
+- **Pesé más** que no complique al barbero (un secreto que pegar, dentro de unos 26–29 toques) y que cada afirmación de seguridad tenga una prueba que pueda fallar: por eso el control del detector y los mutantes.
 - **Dudo** de tres cosas: Netlify real (`list`, srv-1, registros), Safari (llaves y JWK) y mi composición criptográfica, que **escribí y probé yo solo**. Los 14 días y los 100 avisos son números míos.
 - **Sesgos:** me gusta lo que puedo correr, y eso dio más peso al sellado, que se verifica, que al atajo, el iPhone y Netlify, que no. Quise cerrar la puerta de lo guardado en claro y eso me empujó a (b) aunque (c) sea más simple. Elegí P-256 por compatibilidad y descarté X25519 aunque sea el estándar más nuevo.
