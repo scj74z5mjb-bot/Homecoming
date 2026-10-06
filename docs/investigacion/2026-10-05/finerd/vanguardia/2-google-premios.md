@@ -77,11 +77,11 @@ Google dice que las elige «an editorial council» [V].
 
 | Categoría | EE. UU. | Hispana (incluye CR) | Brasil |
 |---|---|---|---|
-| Mejor app | **Imprint: Learn Visually** [V] | **TREBEL** (música) [V; en CR solo el texto, sin la tarjeta] | Texto de TREBEL [V] |
+| Mejor app | **Imprint: Learn Visually** [V] | **TREBEL** (música) [V; en CR solo el texto, sin la tarjeta] | Texto de TREBEL [V, leído en español; ver «Lo que no sé»] |
 | Users' Choice | ChatGPT [V] | TREBEL en México («Más elegida por usuarios») [V]; CR, CO y AR no lo muestran | ChatGPT [V] |
 | Divertirse / Fun | Bumble For Friends [V, texto] | Reelsy [V] | Reelsy [V] |
 | Crecimiento personal | **Voidpet Garden** [V] (mención: Imprint) | Mind Notes [V] | Desrotulando [V] |
-| Con IA | Character AI [V] | no hubo categoría | no aparece |
+| Con IA | Character AI [V] | no aparece | no aparece |
 | Día a día | Artifact (noticias; mención: ReciMe) [V, texto] | TREBEL [V, texto] | [NV] |
 | Descubrimiento | Aware (meditación; mención: Stippl) [V] | Almaya [V] | Remodel AI [V] |
 | Familias | PAW Patrol Academy [V] | no aparece | no aparece |
@@ -93,7 +93,7 @@ Google dice que las elige «an editorial council» [V].
 1. **Simpleza como premio explícito.** Google lo escribe en 2024 y 2025 [V].
 2. **IA en ascenso:** Character AI y ChatGPT (2023), Adobe Express y Firefly, Luminar, Pingo AI (2024–2025) [V]. En la lista hispana 2025, la mejor app es de IA.
 3. **Ninguna de finanzas** en lo visible [V parcial]. El público tico ve en «Lo mejor» edición de fotos, ejercicio, idiomas y música.
-4. **Google premia lo que usa sus aparatos** (relojes, TV, carros, XR, tabletas): la mitad de las categorías [V]. Ahí no hay nada para Homecoming.
+4. **Google premia lo que usa sus aparatos** (multidispositivo, relojes, TV, carros, XR, tabletas): cerca de la mitad de las categorías de 2025 [I, contando lo V y lo R]. Ahí no hay nada para Homecoming.
 5. **Users' Choice y Best for Good desaparecieron** después de 2023 [R + V parcial].
 
 ---
@@ -114,7 +114,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 
 ### 3.2 Partiful · un enlace que funciona sin instalar nada
 
-- **Premio y uso:** Best App 2024, EE. UU. [V]. App Store: 5,0 con 263 mil calificaciones, Editors' Choice, #5 en Estilo de vida [V]. Finalista de Apple en Cultural Impact 2024 [Wikipedia, secundaria]. Empezó en 2019–2020 como sitio web; las apps llegaron en 2024 [Wikipedia, secundaria].
+- **Premio y uso:** Best App 2024, EE. UU. [V]. App Store: 5,0 con 263 mil calificaciones, Editors' Choice, #5 en Estilo de vida [V]. Finalista de Apple en Cultural Impact 2024 [Wikipedia, secundaria]. Fundada en 2019; las apps de iPhone y Android llegaron en 2024 [Wikipedia, secundaria]. Antes funcionaba por enlaces web [I].
 - **Qué se ve y qué pasa al tocar:** armás una página de evento, elegís tema, efectos y póster [V]. La mandás con un enlace: **«guests don't need the app!»**, y el mismo enlace sirve en iPhone y Android [V]. Los invitados ven quién va y comentan con GIF y fotos [V]. Google: «fresh, intuitive design that makes sending invites a snap» [V].
 - **¿Le sirve a Homecoming?** Sí, en la idea, no en lo visual [I]. Homecoming es una PWA: vive de un enlace, igual que Partiful empezó. Partiful demuestra que un producto que nace en la web puede ganar «Mejor app». Su tono juguetón (temas, efectos) es de fiestas; para deudas, no [I].
 - **¿Dura o moda?** «Entrar con un enlace, sin cuenta» dura (es la web) [I]. Los efectos animados y la cultura pop de los temas son moda [I].
@@ -124,7 +124,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 - **Premio y uso:** Best Everyday Essential 2024, EE. UU. [V]. Play: 4,8, 17,1 mil reseñas, más de 1 millón [V]. App Store: 4,8 con 23 mil [V]. Cuesta USD 11,99 al mes [V].
 - **Qué se ve y qué pasa al tocar:** anotás comida en una línea de tiempo (no en «desayuno, almuerzo, cena») [V]. Las metas se muestran como círculos que **nunca se ponen anaranjados ni rojos** [R]. La ficha lo dice así: «You'll never see warnings, red numbers, or shaming when you go over» [V]. Una vez por semana, la app ajusta tu plan «regardless of how close you came to hitting your targets» [V]. El peso se muestra como tendencia que «cuts through the noise of daily fluctuations» [V].
 - **¿Le sirve a Homecoming?** **Sí, es la más cercana** [I]. La gente que lleva sus cuentas «en la mente» se va si la app la regaña. Homecoming ya tiene faltante sin rojo y rachas que no se rompen. Lo nuevo: **escribirlo como principio visible** («aquí no hay números rojos ni regaños») y **que el plan se recalcule solo** si un mes no pudiste pagar lo previsto, sin decirte que fallaste.
-- **¿Dura o moda?** Dura [I]: es un principio, no un estilo. MacroFactor lo usa desde su lanzamiento (2021) [R].
+- **¿Dura o moda?** Dura [I]: es un principio, no un estilo. Desde cuándo lo usa MacroFactor no lo verifiqué [NV].
 
 ### 3.4 Runna · un plan que se acomoda cuando la vida cambia
 
@@ -137,7 +137,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 
 - **Premio y uso:** Mejor app para el día a día 2024, lista hispana [V]. Play: 4,7, 5,13 millones de reseñas, más de 100 millones de descargas [V]. Existe desde 2015 [Wikipedia, secundaria].
 - **Qué se ve:** en el inicio, un círculo con la letra más grande respondiendo «¿cuántos días faltan?» [R, crítica de diseño]. Alrededor, los días del ciclo con colores [R]. Más de 70 síntomas para anotar [V].
-- **Ojo con la privacidad:** la ficha dice «privacy-first» y ofrece «Anonymous Mode» desde 2022 [V]. Pero la FTC la acusó en 2020 de compartir datos de salud con Google y Facebook, y hubo demandas con un arreglo de USD 56 millones [Wikipedia, secundaria]. **Lección:** prometer privacidad sin cumplirla sale caro. Homecoming puede decir «todo vive en tu teléfono» porque es cierto [V CLAUDE.md].
+- **Ojo con la privacidad:** la ficha habla de «privacy-first design» y ofrece «Anonymous Mode» [V], que salió en 2022 [Wikipedia, secundaria]. Pero la FTC la acusó en 2020 de compartir datos de salud con Google y Facebook, y hubo demandas con un arreglo de USD 56 millones [Wikipedia, secundaria]. **Lección:** prometer privacidad sin cumplirla sale caro. Homecoming puede decir «todo vive en tu teléfono» porque es cierto [V CLAUDE.md].
 - **¿Le sirve a Homecoming?** Sí, el patrón [I]: **una cifra que contesta la pregunta con la que abrís la app**. Para Homecoming sería algo como «te faltan N meses» o las horas. D-interfaz §6 ya dijo que las horas van chiquitas (17 px). Flo es el ejemplo con 100 millones de descargas de hacer lo contrario.
 - **¿Dura o moda?** Dura: la cuenta regresiva en el centro lleva años [R].
 
@@ -158,7 +158,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 ### 3.8 Disciplined · el contraejemplo: la racha que duele
 
 - **Premio y uso:** Mejor app para crecimiento personal 2024, lista hispana [V]. Play: 4,3, 11,6 mil, más de 500 mil [V].
-- **Qué se ve y qué pasa al tocar:** una lista del día; marcás y crece la racha. «Your streak counter is visible the moment you open Disciplined». Y lo dicen sin pena: hace que romperla «feel painful… That's intentional» [V].
+- **Qué se ve y qué pasa al tocar:** una lista del día; marcás y crece la racha. «Your streak counter is visible the moment you open Disciplined» [V]. Y lo dicen sin pena: la app «makes breaking it feel painful»; del contador: «The longer it grows, the harder it is to stop. That's intentional» [V].
 - **¿Le sirve a Homecoming?** **No** [I]. El spec prohíbe rachas que se rompen, con evidencia de daño (`2026-09-28/3-enganche.md`, H9). Quien cobra por quincena o tiene ingresos irregulares va a «romper» meses sin culpa propia.
 - **¿Dura o moda?** La racha que castiga funciona para enganchar (Duolingo) [R], pero para plata es mala idea [I]. Que Google la premie no la vuelve buena para este público.
 
@@ -168,7 +168,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 |---|---|---|---|---|
 | Progreso como un lugar que se llena | Focus Friend | 2014 (Forest) [R] | Dura | Sí, sin tristeza como castigo |
 | Entrar con un enlace, sin instalar | Partiful | la web | Dura | Sí (ya es PWA) |
-| Sin números rojos ni regaños | MacroFactor | 2021 [R] | Dura | **Sí, la más cercana** |
+| Sin números rojos ni regaños | MacroFactor | [NV] | Dura (principio) | **Sí, la más cercana** |
 | Plan que se rehace solo | Runna | años | Dura | Sí |
 | Una cifra que contesta la pregunta | Flo | 2015 | Dura | Sí |
 | Explicar con dibujos cortos | Imprint | años | Dura | Sí |
@@ -222,7 +222,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 
 - **Dinámico:** sí. Los resortes hacen que todo responda al dedo [V]. Pero Google mismo limita el rebote a los momentos grandes y deja quieto lo de todos los días [V]. Apple dice lo mismo: «generally avoid adding motion to UI interactions that occur frequently», «Make motion optional» y «Let people cancel motion» [V HIG].
 - **Moderno:** sí, hoy. Formas que se transforman, colores fuertes, botones gorditos [R].
-- **Timeless:** **no, el estilo; sí, los principios** [I]. Material cambió de cara cuatro veces en once años: 2014, 2018, 2021 (Material You) y 2025 [Wikipedia, secundaria · 2014 R]. Lo que sobrevivió a los cuatro: jerarquía por tamaño y grosor de letra, tarjetas redondeadas, barra de abajo con pocas pestañas, superficies de color tranquilo. Las formas «cookie» y la barra ondulada todavía no tienen ni dos años.
+- **Timeless:** **no, el estilo; sí, los principios** [I]. Material tuvo cuatro caras en once años: 2014, 2018, 2021 (Material You) y 2025 [Wikipedia, secundaria · 2014 R]. Una nueva cada 3 o 4 años. Lo que sobrevivió a los cuatro: jerarquía por tamaño y grosor de letra, tarjetas redondeadas, barra de abajo con pocas pestañas, superficies de color tranquilo. Las formas «cookie» y la barra ondulada todavía no tienen ni dos años.
 
 ### 4.6 ¿Choca con una PWA que vive en iPhone?
 
@@ -234,7 +234,7 @@ En lo visual, sí. En los principios, no [I].
 | Respetar «reducir movimiento» | Sí. iOS lo respeta desde 10.3 [V MDN] | **Sí**: 11 reglas `prefers-reduced-motion`, y las transiciones de pantalla se apagan con esa opción [V código] |
 | Resortes de verdad en CSS (`linear()`) | Solo desde iOS 17.2 [V MDN] | No; usa curvas fijas. Las de rebote ya imitan un resorte [V código · I] |
 | Transiciones entre pantallas | `startViewTransition` desde iOS 18 [V MDN] | **Sí**, con respaldo si no existe [V código] |
-| Escala de esquinas fija | Sí, es solo orden | **No**: 17 valores distintos de `border-radius` (9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24 px…) [V código] |
+| Escala de esquinas fija | Sí, es solo orden | **No**: 17 valores distintos de `border-radius`: 12 en px (3, 4, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22), tres formas de redondo (50 %, 99 y 999 px) y dos combinados [V código] |
 | Letra «enfatizada» para la cifra clave | Sí | En parte: D-interfaz §6 vio el título casi igual a la cifra |
 | Botón principal grande, de otro color, cerca del pulgar | Sí | «Ya pagué» grande en Hoy (D-interfaz §6) [V] |
 | Formas que se transforman (cookie, burst) | Se ven «de Android». Y `corner-shape` no existe en Safari de iPhone [V MDN] | No. Y chocaría con los stickers de Astra y la regla 8 [I] |
@@ -333,6 +333,7 @@ No guardé ninguna. Las capturas de Google Play (`play-lh.googleusercontent.com`
 - Qué versión de iOS tienen los usuarios de Homecoming. Eso decide si sirven `linear()` (17.2+) y las transiciones de pantalla (18+).
 - Si Artifact (2023) y Bumble For Friends siguen existiendo: en la página no apareció su tarjeta, solo el texto [V]; puede que hayan salido de la tienda [NV].
 - Si Google Play dejó Users' Choice y Best for Good para siempre o solo esos años [R].
+- La lista de Brasil la leí con interfaz en español. En 2023 mostró el texto de TREBEL, el mismo de la lista hispana; en portugués podría ser otra [NV].
 - **No comprobado en iPhone:** nada de lo de esta página se probó en un teléfono.
 
 ---
