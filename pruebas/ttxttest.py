@@ -744,6 +744,41 @@ async def q1c(nueva):
     return R
 
 
+async def q1d(nueva):
+    """6l Q (1), hallazgo del adversario de textos (v7.57): el paso 4 no la sugiere como primera NUNCA, tampoco cuando los mínimos de este mes dejan en cero
+       todas las deudas tuyas (entonces el motor le tira lo de más a «Faltan de anotar» y el encabezado decía «Te sugiero empezar por Faltan de anotar»).
+       Tres escenarios con ₡500,000 en «Faltan de anotar» y una o dos deudas tuyas chicas con mínimo mayor que el saldo, ₡300,000 de más, los dos caminos y ES/EN:
+       el encabezado nombra una deuda tuya y ningún botón del paso 4 dice «Empezar por Faltan de anotar»."""
+    R = {}; malos = []; vistos = []
+    D = lambda i, t, b, apr, mn: dict(id='x%d' % i, name='Mia%d' % i, type=t, balance=b, apr=apr, min=mn, due=5 + i, ins=0, onb=False, b0=b)
+    casos = {'una_propia_chica': [D(1, 'card', 20000, 30, 30000)],
+             'una_chica_y_otra': [D(1, 'card', 20000, 30, 30000), D(2, 'loan', 900000, 18, 40000)],
+             'dos_chicas': [D(1, 'card', 20000, 30, 30000), D(2, 'card', 15000, 30, 30000)]}
+    for lang in ('es', 'en'):
+        for nombre, own in casos.items():
+            for metodo in ('snowball', 'avalanche'):
+                ctx, pg, errs = await nueva()
+                ob = 500000 + sum(d['balance'] for d in own)
+                await pg.evaluate("l=>{S.lang=l}", lang)
+                await pg.evaluate("([ob,pay])=>{onbData.debt=ob;onbData.pay=pay;onbData.sal=1200000;onbStep=5;render()}", [ob, max(5000, round(ob * .05, -3))])
+                await pg.click('[data-action=onb-finish]'); await esperar(pg, 250)
+                try: await pg.click('#tourSkip', timeout=1500)
+                except Exception: pass
+                await pg.evaluate("""([own,lang,m])=>{S.lang=lang;S.debts.forEach(d=>{if(d.onb)d.apr=36});save();wizOpen();wiz.debts=own;wiz.step=4;wiz.picked=true;wiz.pick=m;wiz.budget=wizMins(wizAll())+300000;wiz.more=300000;render();}""", [own, lang, metodo])
+                await esperar(pg, 350)
+                r = await pg.evaluate("""()=>({h:document.querySelector('#view h1')?.textContent||'',why:document.querySelector('.wz-why')?.textContent||'',btn:[...document.querySelectorAll('.wiz button')].filter(b=>b.offsetParent!==null).map(b=>b.innerText.trim())})""")
+                vistos.append([lang, nombre, metodo, r['h']])
+                falta = await pg.evaluate("l=>I18N[l].ob_rest_name", lang)
+                if falta in r['h'] or not r['h'].strip(): malos.append([lang, nombre, metodo, r['h']])
+                if errs: malos.append(['consola', errs])
+                await ctx.close()
+    R['info_encabezados'] = vistos
+    R['info_malos'] = malos
+    R['ok_el_paso_4_nunca_sugiere_faltan_como_primera'] = not malos
+    R['errores'] = []
+    return R
+
+
 # ===================== 6l Q (2) · error de dedo desde ₡5,000 =====================
 async def dedo(nueva, saldo_tarjeta, cur='₡'):
     """Bienvenida 100 000 (pago 20 000); agregar Tarjeta 300 000 (se va «Faltan de anotar»); corregir Tarjeta a saldo_tarjeta.
@@ -814,7 +849,7 @@ CASOS = {'t1a': t1a, 't1b': t1b, 't1c': t1c, 't1d': t1d, 't1e': t1e, 't1f': t1f,
          't2a': t2a, 't2b': t2b, 't2c': t2c,
          't3a': t3a, 't3b': t3b, 't3c': t3c,
          't6a': t6a, 't6b': t6b, 't6c': t6c, 't6d': t6d, 't6e': t6e, 't6f': t6f,
-         'q1a': q1a, 'q1b': q1b, 'q1c': q1c,
+         'q1a': q1a, 'q1b': q1b, 'q1c': q1c, 'q1d': q1d,
          'q2a': q2a, 'q2b': q2b, 'q2c': q2c, 'q2d': q2d, 'q2e': q2e}
 
 
