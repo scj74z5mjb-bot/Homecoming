@@ -147,7 +147,7 @@ async def main():
       R['recorrido_sigue_al_cerrar']=await pg.evaluate("tourI===2&&!document.getElementById('tour').hidden&&document.getElementById('tourT').textContent===t('ct_today3_t')")
       # una hoja que se abre por fuera de lo iluminado (no la pidió la tarjeta) sí lo deja a medias, en su paso, y no insiste en la misma vez
       await pg.evaluate("shSettings()"); await pg.wait_for_timeout(400)
-      R['recorrido_hoja_por_fuera_a_medias']=await pg.evaluate("tourI<0&&sheetOpen()&&!S.toured&&S.tourStep.i===2")
+      R['recorrido_hoja_por_fuera_a_medias']=await pg.evaluate("tourI<0&&(sheetOpen()||!!setScr)&&!S.toured&&S.tourStep.i===2")   # spec 6l T4d: Ajustes es una pantalla (setScr), no una hoja
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(900)
       R['recorrido_no_insiste']=await pg.evaluate("tourI<0")
       await pg.reload(); await pg.wait_for_timeout(1200)

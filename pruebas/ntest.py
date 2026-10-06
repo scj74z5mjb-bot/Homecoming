@@ -530,6 +530,7 @@ async def n09(nueva):
         await pg.click('#view .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q)
         R['ok_ajustes_campo'] = await pg.evaluate("document.getElementById('sName').value") == raro
         await pg.fill('#sName', 'Wil 😎'); await pg.click('[data-action=set-save]'); await esperar(pg, 500)
+        await pg.click('[data-action=set-close]'); await esperar(pg, 450)   # spec 6l T4d: Ajustes es una pantalla; «‹ Atrás» vuelve a Hoy
         R['ok_ajustes_emoji'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, Wil 😎'
     else:
         for k in ('ok_revelacion_con_el_nombre_como_texto', 'ok_revelacion_sin_html', 'ok_hoy', 'ok_recarga', 'ok_ajustes_campo', 'ok_ajustes_emoji'):
