@@ -2059,7 +2059,7 @@ function pgH(){return LK.on?Math.max(document.body.scrollHeight,innerHeight):doc
 function pgY(){return LK.on?LK.y:window.scrollY;}
 function pgTo(y){y=Math.max(0,Math.round(+y||0));if(LK.on){LK.y=Math.min(y,Math.max(0,pgH()-innerHeight));document.body.style.top=(-LK.y)+'px';}else window.scrollTo({top:y,behavior:'instant'});}
 addEventListener('visibilitychange',lockSync);addEventListener('pageshow',lockSync);
-function navSync(){lockSync();swFresh();if(NAV.quiet||NAV.pop)return;try{const st=history.state;NAV.h=st&&st.hc?st.h:0;const want=navLevels();
+function navSync(){lockSync();achFlush();swFresh();if(NAV.quiet||NAV.pop)return;try{const st=history.state;NAV.h=st&&st.hc?st.h:0;const want=navLevels();
   if(want>NAV.h){while(NAV.h<want){history.pushState({hc:1,h:NAV.h+1},'');const now=history.state;if(!now||now.h!==NAV.h+1)break;NAV.h++;}}
   else if(want<NAV.h){NAV.quiet++;const d=want-NAV.h;NAV.h=want;history.go(d);}}catch(e){}}
 function navBackOne(){if(askOpen()){answer(false);return;}if(sheetOpen()){closeSheet();return;}if(tourI>=0){endTour();return;}if(setScr){setClose();return;} /* spec 6l T4d */
@@ -2482,7 +2482,11 @@ function shStk(id){const a=achievements().find(x=>x.id===id);if(!a)return;
   if(hasImg){const hi=new Image();hi.onload=()=>{const el=$('stkBig');if(el)el.src=hi.src;};hi.src='stk/stk-'+n+'.webp';}}
 let achDrop=new Set(),jarPending=null;
 function checkAchievements(){if(onb()||wiz)return;const got=achievements().filter(a=>a.ok).map(a=>a.id),had=new Set(S.earned||[]),fresh=got.filter(id=>!had.has(id));
-  if(fresh.length){S.earned=Array.from(new Set([...(S.earned||[]),...got]));save();fresh.forEach(id=>achDrop.add(id));const hm=fresh.filter(id=>/^h\d+$/.test(id)).map(id=>+id.slice(1));if(hm.length)jarPending=t('ms_'+Math.max(...hm));if(tab!=='progress')toast(t('ach_new',{name:t('ach_'+fresh[0])}));}}
+  if(fresh.length){S.earned=Array.from(new Set([...(S.earned||[]),...got]));save();fresh.forEach(id=>achDrop.add(id));const hm=fresh.filter(id=>/^h\d+$/.test(id)).map(id=>+id.slice(1));if(hm.length)jarPending=t('ms_'+Math.max(...hm));if(tab!=='progress')achToast(t('ach_new',{name:t('ach_'+fresh[0])}));}}
+/* spec 6l T8 E14 (decidido con lo recomendado) · «Logro nuevo» espera a que se cierre la hoja (o la confirmación): no tapa el texto de la hoja. Sale al cerrar
+   (navSync lo mira en cada cierre), sin tiempo fijo; el aviso de «Pago registrado» sale como siempre */
+let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}toast(m);}
+function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(()=>{if(sheetOpen()||askOpen())achLater.push(m);else toast(m);},350+i*2800));}
 function achievementsHTML(){const list=achievements(),done=list.filter(a=>a.ok).length;
   return `<div class="ach"><h3>${t('album_door')}</h3><div class="steps-count"><span>${t('ach_count',{done,total:list.length})}</span><div class="bar"><i style="width:${Math.round(done/list.length*100)}%"></i></div></div><p class="hint" style="margin:0 0 6px">${t('ach_lead')}</p>
   <div class="ach-list">${ACH_GROUPS.map(g=>`<div class="ach-g">${t('grp_'+g)}</div>${list.filter(a=>a.g===g).map(a=>{const drop=achDrop.has(a.id);if(drop)achDrop.delete(a.id);const rot=((a.i*37)%13)-6;
