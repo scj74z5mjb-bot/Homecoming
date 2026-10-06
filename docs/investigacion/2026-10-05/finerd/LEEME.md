@@ -3,6 +3,7 @@
 Encargo de Wilmer: `../encargo-finerd.md`. Rama: `claude/investigacion-finerd`. Nada se instaló ni se pagó; `app/`, `pruebas/`, `servidor/` y el spec no se tocaron; las maquetas viven en copias. **Nada comprobado en iPhone ni en Android** (no hay teléfonos en el entorno). Los toques se cuentan siempre con el de confirmar. Marcas en todos los informes: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado.
 
 ## Empezá por aquí
+- **`A5-camino-por-correo.md`** (6 oct, noche): después de que Wilmer dijo que el servidor sí se puede usar; qué camino mirar con su criterio (fruto seguro, una sola configuración) y qué decidir sobre privacidad.
 - `para-wilmer.md` — lo corto: una imagen por cosa con su pregunta. Cierra con «Cómo llegué aquí».
 - `SINTESIS.md` — lo esencial de los cinco frentes, recomendaciones en orden, lo que no se sabe, errores de la investigación.
 - `spec-borrador.md` — solo lo que ya está listo para que Wilmer decida (no toca el spec).

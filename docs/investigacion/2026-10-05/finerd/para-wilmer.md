@@ -2,6 +2,8 @@
 
 6 oct 2026. Lo largo está en `SINTESIS.md`; `LEEME.md` dice qué hay. Nada se construyó: `app/` no se tocó. **No comprobado en iPhone ni en Android.** Skills: ninguno aplica (documentos). Toques: siempre contando el de confirmar.
 
+**Actualización (6 oct, noche):** dijiste que el servidor sí se puede usar. Entonces el camino principal cambia: ver `A5-camino-por-correo.md` (una página). Lo seguro con una sola configuración es el aviso del banco **por correo** → buzón en nuestro servidor → «Por confirmar». Lo de abajo sigue valiendo para todo lo demás.
+
 ## 1. ¿Se puede copiar lo de anotar pagos solo?
 
 - **finerd no lee el banco.** Un atajo manda cada pago con Apple Pay (o, desde iOS 27, el aviso del banco) a su servidor y a OpenAI. Pro: USD 14,99 al mes.
