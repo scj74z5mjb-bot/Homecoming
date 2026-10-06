@@ -1200,6 +1200,8 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
 - E12 se descarta: el inglés confirma que las frases van en tercera persona.
 - «5 Oct 2026» en los videos: parece el iPhone de Wilmer en inglés; no comprobado.
 
+**Decidido en el cierre de v7.57 (Wilmer, 6 oct):** (1) paso 4: cuando «Faltan de anotar» se ve y es más pequeña o más cara, los textos dicen «de las que anotaste» (unos 14 textos ES/EN, en v7.58), p. ej. «Es la más pequeña de las que anotaste: la ves en cero en {m}.»; (2) `plan_first_only` aprobado tal cual: «Primero {name}. Queda en cero en unos {months} meses.» / «First {name}. It reaches zero in about {months} months.»; (3) error de dedo en dólares: vuelve con $10 o más; (4) en Ajustes, el atrás del navegador o el gesto del iPhone con un dato sin guardar también pregunta «¿Salir sin guardar?» (en v7.58). Informe: `docs/investigacion/2026-10-06/v757/CIERRE.md`.
+
 ### U. Para la beta: los cinco puntos de T7 y las horas (decidido por Wilmer, 6 oct)
 
 **Decidido (Wilmer, 6 oct):** los cinco puntos de T7 se hacen **antes** de la beta («el beta lo quiero lanzar bien construido») y las horas pasan a ser la última pregunta de la bienvenida. Cada punto dice abajo lo que se decidió. Este bloque reemplaza el borrador con opciones (`docs/investigacion/2026-10-06/beta5/spec-borrador.md`) y lo de `docs/investigacion/2026-10-06/horas/opciones.md` que no es la opción B.
