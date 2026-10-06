@@ -1,5 +1,7 @@
 # B con las capturas de Wilmer · Qué funciones muestran y qué cambia en B
 
+*Corregido el 6 oct con el veredicto del escéptico (`esceptico.md`): 8 correcciones aplicadas, 0 no aplicadas.*
+
 5 oct 2026, noche (hora de Costa Rica). Solo investigación: no toca la app, el spec ni B. Marcas: [V] visto en la imagen o leído en fuente primaria · [I] inferencia mía · [NV] no verificado.
 
 Base: las 4 capturas que Wilmer tomó en su iPhone (5:49–5:50 p. m.) del carrusel de finerd en la App Store, y `../B-funciones.md` **ya corregido** por su escéptico (lo leí dos veces: cambió a las 6:00 p. m. mientras yo trabajaba; todo lo de abajo va contra la versión corregida).
@@ -35,7 +37,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
   - Ampol · $71.38 · «Fuel». [V]
   - Stan · $17.99 · «Subscriptions» (la fila sale cortada abajo). [V]
 - **La «etiqueta» no es una píldora:** es un ícono a color (canasta albaricoque, flor morada, bomba rosada, letrero amarillo) y la palabra en gris, **sin fondo**. [V recorte]
-- El logo de Coles trae una insignia: círculo celeste con una casita y dos personas. [V] Qué significa: [NV]. Puede ser «familia» o «compartido con la pareja» (finerd Pro trae «family finances» [V ficha de la App Store]) [I].
+- El logo de Coles trae una insignia: círculo celeste con una casita y dos personas. [V] Qué significa: [NV]. Puede ser «familia» o «compartido con la pareja» (finerd Pro trae «family finances» [V ficha de la App Store]) [I]. La nota 1.25.0 habla de «family transactions» y la 1.11.0 de filtros «Family (Me)» y «Family (Partner)» [V ficha]: apoya la idea, no la prueba.
 - Las dos etiquetas de Coles pueden ser un movimiento partido por producto («Online orders from email and scanned receipts are split item by item across categories» [V App Store]) o dos etiquetas sueltas. [NV]
 
 ### Imagen 1 · «Find where money leaks»
@@ -66,20 +68,20 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 
 ![finerd, flujo](../imagenes/finerd-tienda-3-flujo.jpg)
 
-- Logo de finerd con su mascota (un bicho verde con anteojos que muerde una tarjeta). [V]
+- Logo de finerd con su mascota (un bicho verde con anteojos que sostiene una tarjeta amarilla con manos azules, delante de la boca). [V] Si la muerde: [I].
 - Pantalla «Cash Flow», un diagrama Sankey (bandas que se reparten). [V]
 - Columna de la izquierda: «Net Change $21,600» (verde), «Expenses $72,000», «Debts $9,600», «Investments $18,000». [V]
 - Columna de la derecha: «Housing $34,800», «Food & Essentials $17,600», «Travel $11,200», «Other $8,400», «Lachie $5,700», «Jack $3,900». [V]
 - Housing + Food & Essentials + Travel + Other = $72,000 = Expenses. Lachie + Jack = $9,600 = Debts. [V aritmética] Las bandas de «Debts» van a Lachie y a Jack. [V]
 - Adónde va «Investments» no se ve (sale cortado). Las bandas entran desde el borde izquierdo: hay otra columna fuera de la imagen, seguramente lo que entra (salario) [I].
 - Lachie y Jack son deudas con personas: finerd arma «friends you owe / who owe you» desde las cuentas de deuda [V data-and-ai]. Si es plata que el usuario les paga o que les prestó: [NV].
-- Housing $34,800 = 12 × $2,900 (lo planeado para Home en la imagen 1): el Sankey parece ser de un año [I].
+- Housing $34,800 = 12 × $2,900 (lo planeado para Home en la imagen 1): el Sankey parece ser de un año [I]. Pero es la única que calza: Food & Essentials $17,600 ≠ 12 × $1,000 y Expenses $72,000 ≠ 12 × $6,500 ($78,000). Indicio débil.
 
 ### Imagen 4 · «Track every Apple Pay tap»
 
 ![finerd, Apple Pay](../imagenes/finerd-tienda-4-applepay.jpg)
 
-- Arriba, un aviso con el logo de CommBank (con la insignia de Wallet): «CommBank / Coles / $118.36», y el ícono de la app Atajos en la esquina. [V]
+- Arriba, una tarjeta con el logo de CommBank y una insignia con la forma del ícono de Wallet: «CommBank / Coles / $118.36»; en la esquina, un ícono con la forma del de Atajos. [V lo dibujado; I fuerte que sea un aviso y que los íconos sean Wallet y Atajos, como en A]
 - Una flecha baja a la fila de finerd: logo de Coles, «Coles», «$118.36», canasta y «Groceries». [V]
 - Aquí la palabra «Groceries» va **en color** (albaricoque); en la imagen 2 va en gris. [V]
 - Abajo, una mano acerca un iPhone (tarjeta Visa en pantalla) a un datáfono. [V]
@@ -97,7 +99,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 | **ADD BY VOICE** | Sí, §1.1 («Say what you bought») | No. Con IA, no: el audio va en vivo a OpenAI [V data-and-ai]. **Adaptar después** con el dictado del teclado | Quizás (manos ocupadas) [I]. El plan de 6l S dice que lo dictado en un campo de monto se lee entero con `num()` [V spec]; si ya está construido: [NV]. Una frase como «cinco mil de luz» pediría un lector propio [I]. No comprobado en iPhone |
 | **ORDERS FROM EMAIL** | Sí, §1.1 (correo) | No. Pide un servidor que lea tu correo [V A1] | No |
 | **LEARNS FROM EDITS** | Sí, §1.2 («Fix a category once…») | No. **Adaptar** (ítem 6), local | Igual que la primera fila |
-| **RECEIPT SCANNER** | Sí, §1.1 (foto de recibo) | El veredicto (no OCR) se queda. **Propongo corregir la fila de B:** dice «Imposible sin OCR pesado o nube», pero el spec 6e9 B ya decidió que el OCR del teléfono (Live Text) sirve para copiar y pegar [V spec]. Sin servidor, ya hoy | Poco: el barbero no guarda tiquetes [I] |
+| **RECEIPT SCANNER** | Sí, §1.1 (foto de recibo) | El veredicto (no OCR) se queda. **Propongo corregir la fila de B:** dice «Imposible sin OCR pesado o nube», pero el spec 6e9 B ya decidió que el OCR del teléfono (Live Text) sirve para copiar y pegar [V spec]. Sin servidor, ya hoy. finerd 1.24.0: en iOS 27, la cámara del sistema lee el recibo (Visual Intelligence) [V ficha] | Poco: el barbero no guarda tiquetes [I] |
 | Lista agrupada por día, logo, nombre, monto | Logos sí (§1.2, No). Agrupar por día, no | No hace falta: Homecoming no tiene lista de gastos; el historial de pagos trae la fecha en palabras en cada fila [V código] y son pocos pagos al mes [I]. **Logos de bancos, no:** piden una biblioteca en un servidor y son marcas registradas (mismo espíritu de la regla 9) [I] | El historial actual alcanza [I] |
 | **Etiqueta con ícono bajo el nombre** | **No** | Nuevo. Ver §3.2 | Poco [I] |
 | Un movimiento con dos etiquetas | Sí, §1.2 («Partir un movimiento») | No. Ya está: «Ya pagué» separa intereses y póliza [V B] | — |
@@ -113,7 +115,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 
 ### 3.1 La barra de avance dentro de la fila
 
-**Qué hace finerd** [V imagen 1]: cada categoría es una fila; un relleno detrás del texto llega hasta donde va lo gastado contra lo planeado; si te pasás, la fila entera se pinta de rojo. Los números «$460 / $400» van siempre escritos.
+**Qué hace finerd** [V imagen 1]: cada categoría es una fila; un relleno detrás del texto llega hasta donde va lo gastado contra lo planeado; Shopping ($460 / $400) va llena y en rojo [V]; que el rojo signifique «te pasaste» es [I fuerte]: las dos filas de color (Fun naranja al 60 % y Shopping) son las dos agrandadas. Los números «$460 / $400» van siempre escritos.
 
 **Qué ya tiene Homecoming** [V código v7.55]: una barra fina de 8 px (pista `--hair`, relleno `--green`) en el ahorro de emergencia, en «Cuánto del camino llevás», en los próximos pasos y en los logros. Siempre **debajo** del texto, nunca detrás.
 
@@ -176,7 +178,7 @@ La frase de Wilmer: «dejar todo lo aburrido para la aplicación». La de finerd
 
 | Lo aburrido | Cómo lo hace finerd | Sin servidor, en Homecoming | Estado |
 |---|---|---|---|
-| Anotar el pago del mes | Atajo de Apple Pay → su app; texto del aviso a OpenAI [V A1, A2] | Hoy muestra «Tu próximo pago» con «Ya pagué», y la hoja viene llena con el monto [V captura D1] | **Ya está** (dos toques). Un «Sí» de un toque es posible, pero deja intereses en 0 [I] |
+| Anotar el pago del mes | Atajo de Apple Pay → su app; en algunos movimientos, descripción, monto y fecha van a OpenAI para categorizar [V data-and-ai]. El texto crudo va a OpenAI con correos o SMS del banco («Raw bank email / SMS») [V data-and-ai] | Hoy muestra «Tu próximo pago» con «Ya pagué», y la hoja viene llena con el monto [V captura D1] | **Ya está** (dos toques). Un «Sí» de un toque es posible, pero deja intereses en 0 [I] |
 | Anotar un aviso del banco | Atajo + servidor + IA [V A2] | Pegar el aviso y «Por confirmar» (ítem 1 de B) | Propuesto; dos o tres toques [V A2]; no comprobado en iPhone |
 | Ponerle categoría | IA en algunos; memoria sin IA para comercios conocidos [V data-and-ai] | Memoria local: «BAC → Tarjeta BAC» al pegar (ítem 6 de B) | Propuesto |
 | Aprender de lo que corregís | IA y memoria [V] | La misma memoria local | Propuesto |
@@ -242,7 +244,7 @@ No consulté nada nuevo en internet: todo salió de las imágenes, del repo y de
 
 - Qué significa la insignia del logo de Coles (casita con dos personas). [NV]
 - Si Coles con dos etiquetas es un movimiento partido o dos etiquetas. [NV]
-- Si el naranja de «Fun» es el color de la categoría o un aviso. Si finerd avisa antes de pasarse. [NV]
+- Si el naranja de «Fun» es el color de la categoría o un aviso. La nota 1.15.0 dice que avisa «when a category goes over budget (or is about to)» [V ficha]; si el naranja de Fun es ese aviso: [NV].
 - Qué hay a la izquierda del Sankey, adónde va «Investments», y si Lachie y Jack reciben o deben. [NV]
 - Si estas pantallas son iguales en la app real. [NV]
 - Si el barbero lee una barra como «lo que llevo» o como «lo que me falta». Si tres barras vacías desaniman a quien empieza. Hay que probarlo con personas. [NV]

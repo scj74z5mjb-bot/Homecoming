@@ -1,5 +1,7 @@
 # Capturas de Wilmer · D. La interfaz de finerd, con capturas reales, al lado de Homecoming
 
+*Corregido el 6 oct con el veredicto del escéptico (`esceptico.md`): 18 correcciones aplicadas, 0 no aplicadas (ver su informe).*
+
 5 oct 2026 (escrito el 6). Solo investigación: no toca la app. Marcas: [V] visto en la imagen o leído en fuente primaria · [I] inferencia mía · [NV] no verificado.
 
 **No comprobado en iPhone.** Las cuatro imágenes de finerd son marketing con datos de ejemplo (marcas australianas), vistas en el visor de la App Store de tu teléfono. Las de Homecoming salen de Chromium (copia v7.55, la que probaste), no de Safari.
@@ -8,10 +10,10 @@
 
 ## 0. En corto
 
-1. **Homecoming no tiene menos texto que finerd. Tiene 3 a 4 veces más palabras.** Primera pantalla: Hoy 42, Deudas 41, Tu plata 58. Los teléfonos dibujados de finerd: 10 a 14. [V conteo] finerd pone cifras donde Homecoming pone frases: hasta 15 cifras en una pantalla. [V]
-2. **Homecoming sí gana en jerarquía.** Cada tarjeta tiene una cifra que manda: 33,6 px contra 17 px del texto, casi el doble. [V estilos medidos] En las cuatro de finerd no hay cifra grande: rótulo gris a la izquierda, cifra blanca a la derecha, del mismo tamaño. Ordenan la vista el color y las barras. [V]
-3. **Lo mejor de finerd para mirar: la fila que es barra.** En el presupuesto, el fondo de cada fila se llena según lo gastado. Medí los rellenos y calzan: Total 81 %, Home 98 %, Fun 60 %. [V medición] En Homecoming, «Tus deudas» no dice cuánto llevás pagado de cada deuda; la única barra de estas tres pestañas es la del ahorro. [V]
-4. **Contraste: los dos pasan el mínimo (4,5:1).** El gris de finerd mide ≈5,2–5,5:1 en estas capturas; el de Homecoming, 6,6:1 de día y 9,1:1 de noche. [I medición] Ojo: en la imagen de finerd.ai que usó D3 el gris es más oscuro (~2,4:1, pico 3,3:1). Son dos grises distintos; no es un error de D3. [I]
+1. **Homecoming no tiene menos texto que finerd. Tiene 3 a 4 veces más palabras.** Primera pantalla: Hoy 42, Deudas 41, Tu plata 58. Los teléfonos dibujados de finerd: 10 a 14. [V conteo] Ojo: no es parejo. En la 2 se ve ≈48 % del alto del teléfono y en la 1 ≈93 %; la 3 sale cortada. La razón compara media pantalla de venta con una pantalla entera. [V medido; I la proporción] finerd pone cifras donde Homecoming pone frases: hasta 15 cifras en una pantalla. [V]
+2. **Homecoming sí gana en jerarquía.** Las tarjetas principales tienen una cifra que manda (Tu próximo pago, Debés en total, Tu plan, Lo que te queda, Ahorro): 33,6 px contra 17 px. Otras siete no tienen ninguna. [V estilos medidos] En las cuatro de finerd no hay cifra grande: en el resumen de la 1, rótulo gris a la izquierda y cifra blanca a la derecha, del mismo tamaño; en el Sankey, el rótulo va arriba de la cifra. Ordenan la vista el color y las barras. [V]
+3. **Lo mejor de finerd para mirar: la fila que es barra.** En el presupuesto, el fondo de cada fila se llena según lo gastado. Medí los rellenos: Total 81 %, Home 98 % y Fun 60 % calzan; Food llena ≈70 % y dice 72 %. [V medición] En Homecoming, «Tus deudas» no dice cuánto llevás pagado de cada deuda; la única barra de estas tres pestañas es la del ahorro. [V]
+4. **Contraste: los dos pasan el mínimo (4,5:1).** El gris de finerd mide ≈5,2–5,5:1 en estas capturas; el de Homecoming, 6,59:1 de día y 9,00:1 de noche. [V CSS] Ojo: en la imagen de finerd.ai que usó D3 el gris es más oscuro (~2,4:1, pico 3,3:1). Son dos grises distintos; no es un error de D3. [I]
 5. **finerd marca «te pasaste» solo con rojo** (Shopping $460 / $400): sin palabra ni ícono. Con daltonismo rojo-verde, el rojo y el verde de las filas se parecen mucho (simulación). Queda la cifra. [V imagen · I simulación]
 6. **Solo se ve modo oscuro.** La ficha habla de un ajuste «Appearance» (modo compacto, esconder montos), pero no encontré «light mode». [V capturas y ficha · NV adentro de la app] Homecoming tiene claro y oscuro. [V]
 7. **Tono de entendido y en inglés**: «money leaks», «boring stuff», «nerd». Le sirve a su público; al de Homecoming no. [V textos · I juicio]
@@ -29,7 +31,7 @@ La 3 parece la primera del carrusel: no asoma otra a la izquierda y trae el logo
 | 1 | `../imagenes/finerd-tienda-1-presupuesto.jpg` | «Find where / money leaks» | «July 2026» con ‹ ›; dona «81%»; Planned $6,500, Spent $5,265, Remaining $1,235 (en verde); «Expenses»; filas Total, Home, Fun, Shopping, Food, cada una con «gastado / tope» y relleno. Fun y Shopping salen del marco, agrandadas. [V] |
 | 2 | `../imagenes/finerd-tienda-2-aburrido.jpg` | «Let finerd do / the boring stuff» y 5 pastillas: CATEGORISATION, ADD BY VOICE, ORDERS FROM EMAIL, LEARNS FROM EDITS, RECEIPT SCANNER | «Transactions»; «Saturday, 26 September»: Coles $84.52 (Groceries, Flowers); «Friday, 25 September»: Ampol $71.38 (Fuel), Stan $17.99 (Subscriptions). [V] |
 | 3 | `../imagenes/finerd-tienda-3-flujo.jpg` | logo + «The most / automated / money tracker» (las dos últimas líneas en verde) | Teléfono inclinado; «Cash Flow»: diagrama de bandas (Sankey). Net Change $21,600; Expenses $72,000 → Housing $34,800, Food & Essentials $17,600, Travel $11,200, Other $8,400; Debts $9,600 → Lachie $5,700, Jack $3,900; Investments $18,000. [V] |
-| 4 | `../imagenes/finerd-tienda-4-applepay.jpg` | «Track every / Apple Pay tap» | No hay pantalla de finerd: un aviso «CommBank / Coles / $118.36» con un ícono morado (Atajos, según A [I fuerte]), una flecha, la fila «Coles · Groceries · $118.36», y la foto de una mano pagando en un datáfono. [V] |
+| 4 | `../imagenes/finerd-tienda-4-applepay.jpg` | «Track every / Apple Pay tap» | No hay pantalla de finerd: una tarjeta dibujada como aviso [I fuerte, A], «CommBank / Coles / $118.36» con un ícono morado (Atajos, según A [I fuerte]), una flecha, la fila «Coles · Groceries · $118.36», y la foto de una mano pagando en un datáfono. [V] |
 
 ![1](../imagenes/finerd-tienda-1-presupuesto.jpg) ![2](../imagenes/finerd-tienda-2-aburrido.jpg) ![3](../imagenes/finerd-tienda-3-flujo.jpg) ![4](../imagenes/finerd-tienda-4-applepay.jpg)
 
@@ -41,9 +43,9 @@ Las cuentas de las imágenes cuadran: 6,500 − 5,265 = 1,235; 5,265 ÷ 6,500 = 
 
 ### Claridad (¿se entiende sin leer?)
 
-- **Sí:** la lista de movimientos (2): logo, comercio, monto a la derecha, categoría con ícono abajo. Y el antes y después de Apple Pay (4): aviso, flecha, fila. [V]
+- **Sí:** la lista de movimientos (2): logo, comercio, monto a la derecha, categoría con ícono abajo. Y el antes y después de Apple Pay (4): tarjeta, flecha, fila. [V]
 - **A medias:** la dona dice «81%», pero no de qué. Hay que leer al lado «Planned» y «Spent». [V] En «$460 / $400» nada dice cuál es lo gastado y cuál el tope. [V]
-- **No, para quien no sabe de finanzas:** el Sankey (3). Bandas que se abren de «Expenses» a cuatro destinos. «Debts» va a dos personas, «Lachie» y «Jack», sin explicar. [V] Leerlo pide práctica. [I]
+- **No, para quien no sabe de finanzas:** el Sankey (3). Bandas que se abren de «Expenses» a cuatro destinos. «Debts» va a «Lachie» y «Jack» [V], que parecen personas [I], sin explicar. Leerlo pide práctica. [I]
 
 ### Cantidad de texto
 
@@ -88,12 +90,12 @@ El carrusel con capturas vecinas asomando es el visor de la App Store, no finerd
 
 | Qué | Ejemplo | Medida | Marca |
 |---|---|---|---|
-| Gris sobre verde oscuro | «Planned», «Expenses», «Saturday, 26 September», «Groceries», «Fuel» | 5,2–5,5:1 (pasa 4,5:1) | [I] medido en la captura |
-| Blanco sobre verde oscuro | «$6,500», «Coles», «$84.52» | 15–17:1 | [I] |
-| Blanco sobre rojo y sobre anaranjado | «Shopping», «Fun» | 10,6:1 y 7,7:1 | [I] |
+| Gris sobre verde oscuro | «Planned», «Expenses», «Saturday, 26 September», «Groceries», «Fuel» | 5,1–5,5:1 (pasa 4,5:1) | [I] medido en la captura |
+| Blanco sobre verde oscuro | «$6,500», «Coles», «$84.52» | 14,9–17:1 | [I] |
+| Blanco sobre rojo y sobre anaranjado | «Shopping», «Fun» | 10,1:1 y 7,6:1 (en P3; 10,3 y 7,6 leído como sRGB) | [I] |
 | Verde de lo que queda | «$1,235» | 14,5:1 | [I] |
 | Tamaño relativo | subtítulo ~14 pt, comercio ~15 pt, fecha ~16 pt, filas del presupuesto ~20 pt | | [I] calibración |
-| Rojo para «se pasó» | Shopping $460 / $400 | Sin palabra ni ícono; quedan la fila llena y la cifra. Simulando daltonismo rojo-verde (Machado 2009), el rojo #682010 y el verde #203828 pasan a dos oliva oscuros: la diferencia baja de ~80 a ~26–35 | [V] · [I] simulación |
+| Rojo para «se pasó» | Shopping $460 / $400 | Sin palabra ni ícono; quedan la fila llena y la cifra. Simulando daltonismo rojo-verde (Machado 2009), el rojo #682010 y el verde #203828 pasan a dos oliva oscuros: la diferencia baja de ~80 a ~26–35 (distancia RGB) | [V] · [I] simulación |
 | Íconos con texto | canasta + «Groceries», bomba + «Fuel», flor + «Flowers» | Todos los de categoría llevan palabra. Las flechas ‹ › del mes van solas | [V] |
 | Etiqueta de accesibilidad de la App Store | | Vacía | [V] D3 |
 | Texto grande del sistema, VoiceOver | | | [NV] |
@@ -145,16 +147,16 @@ Contraste (medido en las capturas; calza con los colores de CSS): [V/I]
 
 | Qué | Día | Noche |
 |---|---|---|
-| Rótulo gris («DEBÉS EN TOTAL», subtítulos) | 6,6:1 | 9,1:1 |
-| «TU PRÓXIMO PAGO» índigo sobre celeste | 5,9:1 | 6,2:1 |
-| Cifras | 11,3–13,4:1 | 9,2:1 |
-| Pestaña sin elegir | 6,3:1 | 9,9:1 |
+| Rótulo gris («DEBÉS EN TOTAL», subtítulos) | 6,59:1 | 9,00:1 |
+| «TU PRÓXIMO PAGO» índigo sobre celeste | 5,78:1 | 6,16:1 |
+| Cifras | 11,10–13,33:1 | 9,21–12,08:1 |
+| Pestaña sin elegir | 6,21:1 | 10,13:1 |
 
 Palabras en la primera pantalla, entre el encabezado y la barra de pestañas, sin «homecoming», sin las pestañas y sin la burbuja «Más abajo» (conteo con script; Hoy revisado a mano): [V]
 
 | Pestaña | Palabras | Cifras | Total | Tapadas por «Más abajo» |
 |---|---|---|---|---|
-| Hoy | 42 | 7 | 49 | 0 |
+| Hoy | 42 | 7 | 49 | 0 enteras (corta el borde de «a ₡8,382 la hora de») |
 | Deudas | 41 | 6 | 47 | 4 («₡520,000 al mes: ₡84,500») |
 | Tu plata | 58 | 3 | 61 | 4 («sencillo para que la») |
 
@@ -175,7 +177,7 @@ Notas de 1 a 5 (5 = mejor). En «Texto», 5 = poco texto, con esta regla: palabr
 | Jerarquía | 3 | 4 | 4 | 4 | finerd: rótulo y cifra iguales, lado a lado; manda el color. Homecoming: rótulo 14 px → cifra 33,6 px → frase 17 px → acción, igual en las tres. Le resta: el título (34,4 px) casi igual a la cifra (33,6 px) compite, y las horas van chiquitas. |
 | Movimiento | ? | ? | ? | ? | No se ve. finerd sugiere tarjetas que saltan, inclinación, flujo. Homecoming tiene carretes de 0,9–1,8 s, pasos que se deslizan, fundido entre pestañas y hojas que se arrastran [V CLAUDE.md], pero las capturas son con reducir movimiento. |
 | Tono | 2 | 4 | 4 | 4 | finerd: inglés, «nerd», superlativos (bien para expertos). Homecoming: voseo y palabras de la casa («Toca pagar el 5.», «¿Te cayó plata extra?», «Un orden sencillo para que la plata alcance.»). No probado con personas. |
-| Accesibilidad | 3? | 4 | 4 | 4 | finerd: gris 5,2–5,5:1, íconos con texto; rojo sin palabra, flechas sin texto, etiqueta de la App Store vacía. Homecoming: 5,9–13,4:1 de día y 6,2–9,9:1 de noche; letra mínima 14 px; «Apartado ✓» y «1 mes / 2 meses / 3 meses» con texto además del color. Le resta: «Más abajo» tapa texto; texto al 200 % y VoiceOver sin probar en iPhone; el botón rojo de confirmar mide 2,4:1 de noche [V CLAUDE.md] (no sale en estas pantallas). |
+| Accesibilidad | 3? | 4 | 4 | 4 | finerd: gris 5,2–5,5:1, íconos con texto; rojo sin palabra, flechas sin texto, etiqueta de la App Store vacía. Homecoming: 5,78–13,33:1 de día y 6,16–12,08:1 de noche; letra mínima 14 px; «Apartado ✓» y «1 mes / 2 meses / 3 meses» con texto además del color. Le resta: «Más abajo» tapa texto; texto al 200 % y VoiceOver sin probar en iPhone; el botón rojo de confirmar mide 2,4:1 de noche [V CLAUDE.md] (no sale en estas pantallas). |
 | Modo oscuro | 4 | 5 | 5 | 5 | finerd: oscuro cuidado, claro no visto. Homecoming: claro y oscuro con arte de noche, contrastes altos de noche. En Chromium. |
 | Primer uso | 2 | ? | ? | ? | finerd: no se ve; ficha: prueba y conectar bancos, ninguno tico [V A1]. Homecoming: bienvenida y 3 preguntas [V CLAUDE.md]; no está en estas capturas y no la miré hoy. |
 
@@ -186,7 +188,7 @@ Notas de 1 a 5 (5 = mejor). En «Texto», 5 = poco texto, con esta regla: palabr
 ## 6. Veredicto honesto
 
 **Homecoming está por encima en:**
-1. **Una cifra que manda** por tarjeta (casi el doble del texto). En finerd no hay cifra dominante en estas pantallas. [V]
+1. **Una cifra que manda** en las tarjetas principales (casi el doble del texto); otras siete no tienen. En finerd no hay cifra dominante en estas pantallas. [V]
 2. **Una acción a la vista**: «Ya pagué» grande en Hoy. En las capturas de finerd no se ve ningún botón de acción; solo el selector del mes («July 2026» con ‹ ›). [V]
 3. **Arte propio** que cuenta algo (ventana, reloj de arena, billetera, chanchito). finerd muestra logos, íconos y gráficos; dibuja solo su ícono. [V]
 4. **Claro y oscuro**. De finerd solo se ve oscuro. [V]
@@ -200,7 +202,7 @@ Notas de 1 a 5 (5 = mejor). En «Texto», 5 = poco texto, con esta regla: palabr
 
 **Homecoming está por debajo en:**
 1. **Palabras por pantalla**: 41–58 contra 10–14. Lo de «menos texto» que traía el encargo no se sostiene. [V conteo]
-2. **Densidad útil**: finerd muestra cinco categorías con su avance en una pantalla; Homecoming, unas dos tarjetas, y hay que bajar para ver cada deuda. [V]
+2. **Densidad útil**: finerd muestra cinco categorías con su avance en una pantalla; Homecoming, unas dos tarjetas, y hay que bajar para ver cada deuda. [V] Ojo: más densidad choca con 6l (simplificar) y con «la simpleza es el secreto del producto». Es un dato, no una meta.
 3. **Barras de avance en fila**: en finerd la fila misma es la barra. En Homecoming, «Tus deudas» y «Cuánto va a cada deuda este mes» no muestran cuánto llevás pagado. [V]
 4. **Consistencia de encabezados**: tres estilos de tarjeta. Solo rótulo («TU PLAN»), solo título en Georgia («Tus deudas», 22 px), y rótulo más título que se repite («TU AGUINALDO» / «Tu aguinaldo»). Dentro del teléfono, finerd parece usar una sola letra. [V encabezados · I letra de finerd] La escala de Homecoming sí es ordenada (14 / 17 / 22 / 33,6 / 34,4 px); el roce es el título casi igual a la cifra. [V]
 5. **Lo propio, chiquito**: las horas, que ninguna otra app muestra (D3), van a 17 px en Hoy. [V]
@@ -236,8 +238,8 @@ Filas de la sección «finerd» de D3 que convendría corregir (texto sugerido):
 
 ## 8. Ideas para el spec (no son cambios; regla 1: spec primero y vos decidís)
 
-1. Una barra por deuda en «Tus deudas»: cuánto llevás pagado. Idea del patrón, sin copiar nada de finerd. [I]
-2. Las horas más grandes en Hoy. [I]
+1. Una barra por deuda: cuánto llevás pagado. B propone empezar en la hoja de cada deuda y en «Lo que debés, deuda por deuda», no en la pestaña. Hay que elegir. Idea del patrón, sin copiar nada de finerd. [I]
+2. Las horas más grandes en Hoy: el spec 6l D2-A ya dice que son «el número grande de Hoy», y la copia v7.55 las muestra a 17 px. Revisar si 6l está construido. [V spec y captura]
 3. Probar con 5 personas sin el subtítulo de pestaña, o con «¿Cómo funciona esta pantalla?» más corto: 13 y 18 palabras en Deudas y Tu plata. [I]
 4. Un solo estilo de encabezado de tarjeta; sacar la repetición «TU AGUINALDO / Tu aguinaldo». [I]
 5. Que «Más abajo» no tape texto al entrar. [I]
@@ -266,7 +268,7 @@ No usé internet: mzstatic.com sigue bloqueado, por eso me sirvieron tus captura
 - Si finerd tiene modo claro.
 - Si el rojo y el anaranjado del presupuesto son «estado» o color de categoría.
 - Qué significa la insignia celeste con una casita sobre el logo de Coles (¿gasto compartido?). [NV]
-- El orden real del carrusel.
+- El orden real del carrusel y cuántas imágenes tiene (la ficha nombra 8 en EE. UU. y 10 en Costa Rica; vimos 4).
 - De Homecoming: cómo se ven estas tres pantallas en Safari del iPhone (letra, tamaños). **No comprobado en iPhone.** Ojo: el `app/` de esta rama dice v7.51; las capturas son de la copia v7.55.
 - Si a tu público le pesan más 50 palabras claras o 15 cifras sin explicar. Eso solo lo dicen las pruebas con personas.
 

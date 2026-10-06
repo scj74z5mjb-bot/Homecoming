@@ -1,5 +1,7 @@
 # Capturas de Wilmer · Contraste medido en píxeles: finerd vs Homecoming
 
+*Corregido el 6 oct con el veredicto del escéptico (`esceptico.md`): 6 correcciones aplicadas, 0 no aplicadas (ver su informe).*
+
 6 oct 2026. Solo investigación: no toca la app. Marcas: **[V medido]** = medido en la captura con Pillow · [V CSS] = calculado de los tokens o estilos reales de Homecoming · [V código] = leído en el código de una fuente primaria · [I] inferencia · [NV] no verificado.
 
 **No comprobado en iPhone.** finerd: tus 4 capturas de su ficha en la App Store (5:49–5:50 p. m.). Son imágenes de venta, no la app. Homecoming: las capturas base a 390 px (Chromium, día y noche).
@@ -10,7 +12,7 @@ Script: `scratchpad/wilmer/contraste.py` (fuera del repo). Recortes de cada par,
 
 ## 0. En corto
 
-1. **Todo el texto medido pasa AA (4,5:1) en los dos.** [V medido] finerd: 45 pares, el peor da **5,10:1** (los chips grises «Groceries» y «Flowers»). Homecoming: 19 pares de texto, de día y de noche. El peor da **5,78:1** de día y 6,16:1 de noche.
+1. **Todo el texto medido pasa AA (4,5:1) en los dos.** [V medido] finerd: 45 pares, el peor da **5,10:1** (las etiquetas grises «Groceries» y «Flowers»; no son chips: no tienen fondo). Homecoming: 19 pares de texto, de día y de noche. El peor da **5,78:1** de día y 6,16:1 de noche.
 2. **El gris de Homecoming es más fuerte que el de finerd.** [V medido] finerd: 5,10–5,54:1. Homecoming: 6,59:1 de día y 9,00:1 de noche.
 3. **Con APCA la diferencia crece.** APCA es un método nuevo, en prueba, y no es norma. [V código] El gris de finerd da Lc ≈ 40. Según la tabla de APCA, para leerlo de corrido haría falta letra de unos 60 px. El gris de Homecoming da Lc 80 de día y 75 de noche. [V medido + V código]
 4. **Lo más débil de Homecoming no es el gris: es el índigo sobre celeste** de la tarjeta «Tu próximo pago», en el rótulo y en «Ver los 3 pagos del mes». Da 5,78:1 de día y 6,16:1 de noche. [V medido]
@@ -67,8 +69,8 @@ Script: `scratchpad/wilmer/contraste.py` (fuera del repo). Recortes de cada par,
 | F25 | «Saturday, 26 September» fecha gris | `#7D918E` / `#011E18` | **5,26:1** | 5,14–5,46 · 5,11 | 12,5 pt (mayúscula 27 px) | 16,5 pt | no | ✓ normal |
 | F26 | «Coles» blanco sobre la tarjeta | `#EEF7F7` / `#0E2521` | **14,89:1** | 14,63–15,26 · 14,41 | 12,5 pt (mayúscula 27 px) | 16,5 pt | no | ✓ normal |
 | F27 | «$84.52» blanco sobre la tarjeta | `#EFF7F7` / `#0E2521` | **14,89:1** | 14,61–15,27 · 14,41 | 12,5 pt (mayúscula 27 px) | 16,5 pt | no | ✓ normal |
-| F28 | Chip «Groceries» gris sobre la tarjeta | `#819290` / `#0D231F` | **5,10:1** | 4,92–5,30 · 4,93 | 11,1 pt (mayúscula 24 px) | 14,7 pt | no | ✓ normal |
-| F29 | Chip «Flowers» gris sobre la tarjeta | `#819391` / `#0D231F` | **5,10:1** | 5,03–5,35 · 4,94 | 10,6 pt (mayúscula 23 px) | 14,1 pt | no | ✓ normal |
+| F28 | Etiqueta «Groceries» gris sobre la tarjeta | `#819290` / `#0D231F` | **5,10:1** | 4,92–5,30 · 4,93 | 11,1 pt (mayúscula 24 px) | 14,7 pt | no | ✓ normal |
+| F29 | Etiqueta «Flowers» gris sobre la tarjeta | `#819391` / `#0D231F` | **5,10:1** | 5,03–5,35 · 4,94 | 10,6 pt (mayúscula 23 px) | 14,1 pt | no | ✓ normal |
 | F30 | «Friday, 25 September» fecha gris | `#7C8B8A` / `#01110E` | **5,46:1** | 5,34–5,60 · 5,38 | 12,0 pt (mayúscula 26 px) | 15,9 pt | no | ✓ normal |
 | F31 | Titular «The most» blanco sobre negro | `#F1F1F1` / `#000000` | **18,59:1** | 18,59–18,93 · 18,59 | 37,0 pt (mayúscula 80 px) | no aplica (texto de la tienda) | sí | ✓ normal |
 | F32 | Titular «automated» verde sobre negro | `#0CBD9B` / `#000000` | **8,75:1** | 8,75–8,94 · 8,75 | — (sin mayúscula) | no aplica (texto de la tienda) | sí, a ojo | ✓ normal |
@@ -81,14 +83,14 @@ Script: `scratchpad/wilmer/contraste.py` (fuera del repo). Recortes de cada par,
 | F39 | Sankey «$8,400» sobre fondo oscuro | `#F3F6F8` / `#181B1C` | **15,96:1** | 15,23–16,65 · 15,49 | — (perspectiva) | — | — | ✓ normal |
 | F40 | Sankey «Debts» sobre la cinta azul | `#A0B2BE` / `#082229` | **7,62:1** | 7,04–8,51 · 7,53 | — (perspectiva) | — | — | ✓ normal |
 | F41 | Sankey «Investments» sobre la cinta morada | `#B3A6B8` / `#211323` | **7,69:1** | 6,83–9,27 · 7,58 | — (perspectiva) | — | — | ✓ normal |
-| F42 | «CommBank» blanco sobre la notificación | `#F4F4F4` / `#212121` | **14,64:1** | 14,51–15,03 · 14,29 | 21,3 pt (mayúscula 46 px) | no aplica (texto de la tienda) | sí | ✓ normal |
+| F42 | «CommBank» blanco sobre la tarjeta de arriba (dibujada como aviso, [I]) | `#F4F4F4` / `#212121` | **14,64:1** | 14,51–15,03 · 14,29 | 21,3 pt (mayúscula 46 px) | no aplica (texto de la tienda) | sí | ✓ normal |
 | F43 | «Coles» blanco negrita sobre la tarjeta | `#F3F3F3` / `#121212` | **16,88:1** | 16,88–17,33 · 16,88 | 23,1 pt (mayúscula 50 px) | no aplica (texto de la tienda) | sí | ✓ normal |
 | F44 | «$118.36» blanco sobre la tarjeta | `#F4F4F4` / `#121212` | **17,03:1** | 16,73–17,49 · 17,03 | 23,1 pt (mayúscula 50 px) | no aplica (texto de la tienda) | no | ✓ normal |
 | F45 | «Groceries» naranja sobre la tarjeta | `#F7BF7F` / `#121212` | **11,35:1** | 10,08–13,04 · 11,35 | 21,3 pt (mayúscula 46 px) | no aplica (texto de la tienda) | no | ✓ normal |
 
 Lo que se lee en la tabla:
 - **finerd tiene tres niveles:** blanco 10,7–17,2:1, color 7,6–14,2:1 y gris 5,1–5,5:1. El gris queda a un tercio del blanco. Más que el tamaño, lo que ordena la vista es el color. [V medido; I la lectura]
-- **El gris va casi pegado al mínimo.** En el chip «Groceries», contra la parte más clara del fondo, baja a 4,93:1. Con el percentil 90, a 4,92:1. Sigue pasando. [V medido]
+- **El gris va casi pegado al mínimo.** En la etiqueta «Groceries», contra la parte más clara del fondo, baja a 4,93:1. Con el percentil 90, a 4,92:1. Sigue pasando. [V medido]
 - **El blanco de finerd no es blanco puro:** ronda `#F0F6F8`. Puede ser diseño o puede ser la compresión. [V medido; I la causa]
 - **El naranja de «Groceries» tiene halos.** Los píxeles más claros llegan a `#F7DCAA`, probablemente por la escala y la compresión de la tienda. Por eso su rango es ancho: 10,1–13,0. [V medido; I la causa]
 - **Las etiquetas del flujo de caja son finas y van en perspectiva.** Solo 10–17 % del recorte es letra, así que el color real se escapa: rango 5,55–9,27. [V medido]
@@ -161,14 +163,14 @@ Qué dice esto:
 
 | | finerd (tienda, 45 pares) | Homecoming de día | Homecoming de noche |
 |---|---|---|---|
-| **Peor texto** | Chips grises «Groceries» / «Flowers»: **5,10:1** (rango 4,92–5,30) | Índigo sobre celeste («TU PRÓXIMO PAGO», «Ver los 3 pagos»): **5,78:1** | Los mismos: **6,16:1** |
+| **Peor texto** | Etiquetas grises «Groceries» / «Flowers»: **5,10:1** (rango 4,92–5,30) | Índigo sobre celeste («TU PRÓXIMO PAGO», «Ver los 3 pagos»): **5,78:1** | Los mismos: **6,16:1** |
 | **Mejor texto** | Dentro de la app: blanco sobre casi negro, 17,2:1 («$1,000»). Titular de la tienda: 18,6:1 | Tinta sobre tarjeta: **13,33:1** | Papel sobre tarjeta: **12,08:1** |
 | **Gris de apoyo** | `#7F8F8D` aprox. sobre verde casi negro: **5,1–5,5:1** · APCA 38–40 | `#53596A` sobre tarjeta: **6,59:1** (6,21 sobre el fondo de página) · APCA 80 | `#CFD2DC` sobre tarjeta: **9,00:1** (10,13 en la barra) · APCA 75 |
 | **Distancia texto principal / gris** | 17 / 5,3 ≈ **3,2×** | 13,3 / 6,6 ≈ **2,0×** | 12,1 / 9,0 ≈ **1,3×** |
 | **Letra sobre color lleno** | «Fun» sobre naranja 7,56; «Shopping» sobre rojo 10,09; pastillas 11–17 | «Ya pagué» 6,54 | «Ya pagué» 8,17 |
 | **Color como letra** | Verde «$1,235» 14,2; naranja 10,1–13,0; verde del titular 8,75 | Verde «58 h» 6,93 | 8,36 |
 | **No es letra** | (no medí) | «›» 3,52 ✓; barra vacía 1,48 ✗ | «›» 4,22 ✓; barra vacía 1,58 ✗ |
-| **Letra más chica** | Chips: 10,6–11,1 pt en tu pantalla, ~14–15 pt en la app [I] | 14 px = 14 pt (rótulos, bajadas, pestañas) | igual |
+| **Letra más chica** | Etiquetas: 10,6–11,1 pt en tu pantalla, ~14–15 pt en la app [I] | 14 px = 14 pt (rótulos, bajadas, pestañas) | igual |
 
 Todo [V medido], salvo los tamaños de finerd dentro de la app [I].
 
@@ -288,7 +290,7 @@ Las cajas están dibujadas en cada recorte de `scratchpad/wilmer/pares/<id>.png`
 | H20 | plata-390-dia.png (y noche) | (205, 2938, 282, 2963) | (100, 2938, 195, 2965) | (205, 2936, 218, 2965) |
 | H21 | plata-390-dia.png (y noche) | (560, 2904, 690, 2916) | (560, 2878, 690, 2893) | — |
 
-Diferencia con `D-interfaz.md` (también de hoy): da índigo sobre celeste 5,9 (el CSS exacto da 5,78), pestaña 6,3 / 9,9 (6,21 / 10,13), «Shopping» 10,6 (10,09; a lo bruto 10,31) y «$1,235» 14,5 (14,20; a lo bruto 14,45). Las diferencias son de hasta 5 % y no cambian ningún veredicto. Parte viene de leer el P3 como sRGB y parte del percentil. [V medido]
+Diferencia con `D-interfaz.md` (también de hoy): da índigo sobre celeste 5,9 (el CSS exacto da 5,78), pestaña 6,3 / 9,9 (6,21 / 10,13), «Shopping» 10,6 (10,09; a lo bruto 10,31) y «$1,235» 14,5 (14,20; a lo bruto 14,45). En los pares de finerd las diferencias son de hasta 5 % y no cambian ningún veredicto; parte viene de leer el P3 como sRGB y parte del percentil. [V medido] En los de Homecoming de noche, D da un rango de 6,2–9,9 contra 6,16–12,08 del CSS, y «cifras de noche 9,2» contra 9,21–12,08: esas diferencias sí pasan del 20 % (D ya quedó corregido con los valores del CSS).
 
 ---
 

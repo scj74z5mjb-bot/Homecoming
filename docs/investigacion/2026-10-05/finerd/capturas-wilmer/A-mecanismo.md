@@ -1,5 +1,7 @@
 # Capturas de Wilmer · A. Qué prueba la imagen de Apple Pay
 
+*Corregido el 6 oct con el veredicto del escéptico (`esceptico.md`): 9 correcciones aplicadas, 0 no aplicadas (ver su informe).*
+
 5 oct 2026. Solo investigación: no toca la app. Marcas: [V] visto en la imagen o leído en fuente primaria · [I] inferencia mía · [NV] no verificado · [R] solo resumen del buscador (heredado de A2).
 
 **No comprobado en iPhone.** Miré tus cuatro capturas de la ficha de finerd en la App Store (5:49–5:50 p. m.). Son marketing de finerd con datos inventados, no la pantalla de alguien configurándolo.
@@ -10,12 +12,12 @@
 
 ## 0. En corto
 
-1. La imagen 4 confirma con un dibujo oficial lo que ya decían las notas: **finerd usa la app Atajos para anotar pagos con Apple Pay**. [V imagen + V notas 1.23.0 y 1.24.0] No es nuevo: ya era [V]. Gana una segunda fuente, y «shortcut» deja de ser ambiguo.
+1. La imagen 4 confirma con un dibujo oficial lo que ya decían las notas: **finerd usa la app Atajos para anotar pagos con Apple Pay**. [I fuerte el ícono de la imagen + V notas 1.23.0 y 1.24.0] No es nuevo: ya era [V]. Gana una segunda fuente, y «shortcut» deja de ser ambiguo.
 2. Lo que entra, según el dibujo: **banco o tarjeta, comercio y monto**. Ni fecha, ni últimos 4 dígitos, ni categoría. [V imagen] Calza con lo que A2 decía del disparador «Transacción» [R]. Sigue sin documento de Apple.
-3. **La categoría y el logo los pone finerd**, no Wallet. [V imagen] Su página de datos dice que ese emparejamiento y categorizado corre siempre, a veces con OpenAI. [V data-and-ai] O sea: el pago sale del teléfono. [I fuerte]
+3. **La categoría y el logo los pone finerd**, no Wallet. [I fuerte: en el dibujo solo la fila de abajo trae logo y categoría] Su página de datos dice que ese emparejamiento y categorizado corre siempre, a veces con OpenAI. [V data-and-ai] O sea: el pago sale del teléfono. [I fuerte]
 4. **El banco del dibujo es australiano (CommBank)**, y Australia no está entre las regiones que finerd conecta. [V descripción de la App Store; I fuerte que no lo conecta] Es el caso de la 1.22.0: «track banks we don't support yet through Apple Wallet». Una tarjeta tica entraría igual **si el banco le manda comercio y monto a Wallet**. Eso sigue [NV].
 5. **No prueba** cómo se configura, qué disparador usa, qué permisos pide, si corre callado, si va por correo o directo, ni nada de iOS 27.
-6. **Para Homecoming no cambia nada.** El problema de una PWA es la entrega del dato (A2 §4), y el dibujo es de una app nativa.
+6. **Para Homecoming no cambia nada.** Un matiz (§5): un toque de Apple Pay es un gasto, y hoy Homecoming no anota gastos (spec 6e9 B, fase 1). El camino (c) de A2 no tendría dónde caer hasta la fase 3. El problema de una PWA es la entrega del dato (A2 §4), y el dibujo es de una app nativa.
 
 ¿Me mandás las capturas de §7? Con tu propio teléfono se cierra casi todo lo [NV].
 
@@ -26,10 +28,10 @@
 | Pieza | Qué se ve | Qué significa |
 |---|---|---|
 | **Título** | «Track every / Apple Pay tap», blanco sobre negro. [V] | Promete que **cada** toque con Apple Pay queda anotado. [V texto] |
-| **Tarjeta de arriba** | Rectángulo oscuro de esquinas redondas. Tres líneas: «CommBank» y «Coles» en negrita, «$118.36» en letra normal. A la izquierda, el rombo amarillo de CommBank en un cuadro blanco redondeado, con un ícono chiquito de Wallet (bolsillo gris con tarjetas azul, amarilla, verde y roja) en la esquina de abajo. Debajo asoma el borde de otra tarjeta igual. No se ve hora ni nombre de app (la esquina donde iría la hora la tapa el ícono de Atajos). [V] | **Está dibujada como un aviso de iOS**: título y subtítulo en negrita, texto normal, imagen grande con la app chiquita en la esquina, avisos apilados. **No como una tarjeta de Wallet**, que tiene forma de tarjeta de crédito con su arte. [I fuerte] Se lee: «Wallet avisa de un pago con la tarjeta CommBank en Coles por $118.36». [I] Si un aviso real de Wallet se ve así (logo del banco grande, Wallet chiquito): [NV]. |
+| **Tarjeta de arriba** | Rectángulo oscuro de esquinas redondas. Tres líneas: «CommBank» y «Coles» en negrita, «$118.36» en letra normal. A la izquierda, el rombo amarillo de CommBank en un cuadro blanco redondeado, con un ícono chiquito de Wallet (bolsillo gris con tarjetas azul, amarilla, verde y roja) en la esquina de abajo. Debajo asoma el borde de otra tarjeta igual. No se ve hora ni nombre de app. [V] Si ahí iría la hora y la tapa el ícono de Atajos: [I]. | **Está dibujada como un aviso de iOS**: título y subtítulo en negrita, texto normal, imagen grande con la app chiquita en la esquina, avisos apilados. **No como una tarjeta de Wallet**, que tiene forma de tarjeta de crédito con su arte. [I fuerte] Se lee: «Wallet avisa de un pago con la tarjeta CommBank en Coles por $118.36». [I] Si un aviso real de Wallet se ve así (logo del banco grande, Wallet chiquito): [NV]. |
 | **Ícono arriba a la derecha** | Cuadro morado con dos capas redondeadas, rosada y lila, montado sobre la esquina de la tarjeta. [V] | Es la forma del ícono de **Atajos**. [I fuerte] Dice: «Atajos agarra este pago». No alcanza para saber la versión de iOS. [I] |
 | **Flecha** | Curva a mano, de la tarjeta de arriba a la fila de abajo. [V] | El dato pasa de Wallet y Atajos a finerd. [I] No hay correo ni nube en el medio. [V] Calza con «directo» (1.24.0), pero un dibujo puede saltarse pasos. [I] |
-| **Fila de abajo** | Círculo rojo con «coles», el nombre «Coles», «$118.36» a la derecha, y debajo una canasta y «Groceries» en anaranjado. [V] | Es una fila de movimientos de finerd: misma forma que la lista de la imagen 2 (logo redondo, nombre, categoría con ícono, monto a la derecha). [I fuerte] El monto es el mismo; se agregan logo y categoría. [V] No dice «vino de Apple Pay». [V] |
+| **Fila de abajo** | Círculo rojo con «coles», el nombre «Coles», «$118.36» a la derecha, y debajo una canasta y «Groceries» en anaranjado. [V] | Es una fila de movimientos de finerd: misma forma que la lista de la imagen 2 (logo redondo, nombre, categoría con ícono, monto a la derecha). [I fuerte] El monto es el mismo; se agregan logo y categoría. [V] No dice «vino de Apple Pay». [V] Su fondo es gris casi negro (#121212), no el verde de la imagen 2 (#132421): está redibujada. [V medido] |
 | **Mano, teléfono y datáfono** | Una mano acerca un iPhone a un datáfono blanco con el símbolo sin contacto. En la pantalla, una tarjeta azul que dice VISA y un texto borroso que parece «Hold Near Reader». El datáfono no muestra monto. [V; el texto, I] | Foto de producto genérica. No se lee el banco ni el número; no es el mismo pago de arriba. [I] |
 | **Barra de estado** | 5:49, 4G, 42 %, botón ✕ y bordes de las capturas vecinas. [V] | Es tu teléfono, en el visor de capturas de la App Store. [I fuerte] No muestra tu versión de iOS. [V] |
 
@@ -40,7 +42,7 @@ Las otras tres no muestran el mecanismo [V]:
 - La 3 dice «The most automated money tracker», sin mostrar cómo.
 - La 1 es un presupuesto de «July 2026».
 
-El 26 set 2026 cae sábado y es el día de la 1.24.0. Las capturas parecen hechas a fines de setiembre de 2026. [V calendario; I débil lo demás] No prueba que la imagen 4 sea de iOS 27.
+El 26 set 2026 cae sábado (también en 2015 y 2020) y es el día de la 1.24.0. Las capturas parecen hechas a fines de setiembre de 2026. [V calendario; I débil lo demás] No prueba que la imagen 4 sea de iOS 27.
 
 ---
 
@@ -81,12 +83,12 @@ Leí el HTML, no el `.txt`: el `.txt` corre las notas un lugar (escéptico de A1
 
 | Afirmación | Antes | Ahora |
 |---|---|---|
-| Interviene la **app** Atajos (no solo «un shortcut») | [V] notas, palabra ambigua | [V] notas + [V] imagen oficial con el ícono |
+| Interviene la **app** Atajos (no solo «un shortcut») | [V] notas, palabra ambigua | [V] notas + [I fuerte] ícono en la imagen oficial |
 | Atajos se usa para Apple Pay | [V] nota 1.24.0 | [V] dos fuentes primarias |
 | Lo que llega: tarjeta, comercio y monto (§2) | [R] Cassinelli | [R] + [V] de lo que dibuja finerd. No es [V] del disparador: la guía de Apple sigue sin abrir. |
 | Una tarjeta de un banco que finerd no conecta entra por Wallet (A1, 1.22.0) | [V] nota | [V] nota + ejemplo con CommBank [I fuerte] |
 
-**Nueva:** finerd le pone categoría y logo al pago de Apple Pay. [V imagen] data-and-ai dice que el emparejamiento de comercios y el categorizado son automáticos, «Always on», y mandan a OpenAI la descripción, el monto, la fecha, la moneda y el código de comercio («on some transactions»). [V página; I que este pago pase por ahí]
+**Nueva:** finerd le pone categoría y logo al pago de Apple Pay. [I fuerte; el dibujo lo sugiere] data-and-ai dice que el emparejamiento de comercios y el categorizado son automáticos, «Always on», y mandan a OpenAI la descripción, el monto, la fecha, la moneda y el código de comercio («on some transactions»). [V página; I que este pago pase por ahí]
 
 **No cambia:**
 - §0.1, qué disparador: «Transacción» en iOS 26 sigue [I fuerte] (la 1.14.0 es de antes de iOS 27); «Notificación» en iOS 27 sigue [R].
@@ -109,7 +111,7 @@ En Costa Rica:
 - **Apple Pay existe** con BAC, BCR, Promerica y Scotiabank/DAVIbank (nov 2021), BN (nov 2023), Davivienda, Coopenae, Coopecaja, BCT y Multimoney (antes de dic 2024) y Popular (jun 2025; débito solo Visa). [V A4 y escéptico de A2]
 - **El dibujo depende de que el banco le mande comercio y monto a Wallet.** CommBank lo hace en el dibujo. Los ticos: [NV]. Si no lo mandan, el atajo se vence sin monto (foro 765516). Es el paso 1 de A2 §7.
 - **Colones:** el dibujo usa «$». Cómo escribe Wallet un monto en colones («₡» o «CRC») y si finerd lo lee bien: [NV].
-- **Ve poco:** solo Apple Pay en ese iPhone. SINPE Móvil (lo usa cerca del 80 % de los adultos [V A4]), transferencias, tarjeta física y efectivo, no. El iPhone es cerca del 31 % del tráfico web en el país [R A4].
+- **Ve poco:** solo Apple Pay en ese iPhone. SINPE Móvil (muy usado; A4 da «cerca del 80 %», pero dice que la base es dudosa y que no se use en pantalla), transferencias, tarjeta física y efectivo, no. El iPhone es cerca del 31 % del tráfico web en el país [R A4].
 - **Para Homecoming [I]:** un pago con Apple Pay es un gasto, como el súper, no el pago de una deuda. Las cuotas casi siempre se pagan por transferencia, SINPE o débito automático, que este camino no ve. Serviría para «Anotar un gasto» (spec, fase 3), no para «Ya pagué».
 
 ---
