@@ -8,8 +8,8 @@
 - **iPhone: cero toques, no.** Lo único sin servidor es un atajo que copia el dato y abre Homecoming: 3 toques, 4 si hay que elegir la deuda. Depende de que «Abrir app» de Atajos liste a Homecoming; la guía no lo dice [NV]. El disparador de Wallet (desde iOS 17) y el de «Mensaje» pueden correr sin preguntar si se activa (y quizá también cada acción); el de «Notificación» (iOS 27) puede pedir un toque por aviso.
 - **Android: sí, sin app nativa.** Copiar el SMS y pegarlo: 4 toques (5 con deuda). «Compartir a Homecoming» desde Mensajes de Google no está confirmado: la ayuda de Google solo habla de Reenviar y Copiar. Solo Chrome o Samsung Internet; antes, arreglar `sw.js`.
 - **Hoy «Ya pagué» ya son 2 toques.** Nada de esto ahorra toques: trae el monto real, la fecha y los pagos que no son la cuota.
-- **Cero toques** solo con app nativa (Apple US$99 al año; Google US$25, 12 probadores por 14 días, un Android físico, quizá cuenta de empresa [NV]) o con un servidor que vea tus montos, que rompe 6j. Un automatizador en Android no es para el barbero.
-- **Cuánto:** días con pruebas, sin plan contra el código.
+- **Cero toques** solo con app nativa (Apple US$99 al año; Google US$25 una vez, 12 probadores por 14 días, un Android físico, quizá cuenta de empresa [NV]) o con un servidor que vea tus montos, que rompe 6j. Un automatizador en Android no es para el barbero.
+- **Cuánto cuesta «Pegar» + «Por confirmar»:** días con pruebas; orden de magnitud mío, sin plan contra el código.
 - Para la gente: **«la app prepara lo aburrido; vos lo confirmás con un toque»**.
 
 ![finerd en la App Store: «Track every Apple Pay tap»](imagenes/finerd-tienda-4-applepay.jpg)
@@ -36,16 +36,16 @@ No traer: conectar bancos, IA, Siri y widgets (imposible en PWA), suscripciones,
 ## 3. Idiomas, en tres líneas
 
 finerd pasó a 29 idiomas el 3 de octubre y no se sabe cómo. Homecoming puede ir a más en el mismo archivo (+16 KB por idioma), pero antes hay que limpiar unos 20 lugares que asumen solo español e inglés.
-Semanas el tercero, días los siguientes; sin plan contra el código.
+Semanas el tercero, días los siguientes: orden de magnitud de C2, sin plan contra el código.
 No se construye nada ahora; solo convenciones para el código nuevo y una decisión: que un respaldo con otro idioma no se rechace entero.
 
 ## 4. ¿Está al nivel? (cinco líneas)
 
-1. Ninguna de las 26 tiene arte tico; las cinco cosas juntas, en ninguna (Tabs y Desdeuda: solo capturas de venta, no por dentro).
+1. Ninguna de las 26 tiene arte tico; las cinco juntas (horas, plan de salida, voseo, sin cuenta, arte), en ninguna (Tabs y Desdeuda: solo capturas de venta, no por dentro).
 2. A la par en jerarquía, contraste, claro/oscuro y primer uso; por encima en acción visible, ✓ con palabra, arte y tono tico.
 3. Por debajo en lo medido: más palabras por pantalla que finerd (2 a 6 veces), pulido, y probablemente el texto grande del iPhone.
 4. El avance por deuda lo muestran Tabs y Desdeuda (apps de deudas, fuera de las 26); ninguna de las 26: patrón para traer.
-5. Competencia cercana: Tabs (tica, voseo, colones, sin cuenta) y Desdeuda (bola de nieve y avalancha, sin cuenta).
+5. Competencia cercana: Tabs (tica; vosea en su ficha de Play y tutea dentro; colones; sin cuenta) y Desdeuda (bola de nieve y avalancha, sin cuenta).
 
 ![Tabs, lista de deudas (captura de venta de la App Store)](imagenes/van-tabs-1.jpg)
 *Pregunta: ¿una barra y una fecha de fin por deuda, como Tabs y Desdeuda?*
@@ -75,7 +75,7 @@ No se construye nada ahora; solo convenciones para el código nuevo y una decisi
 
 Recomendación (criterio, no dato): E1 como base, devolviéndole a Hoy lo que quita; E3 solo con todo el mes pagado; E2 como referencia. Las horas como la cifra grande de Hoy ya lo decidiste (6l D2-A). Probar con 5 personas. Nada va a tu enlace.
 
-Si querés, cinco capturas o grabaciones de 10 segundos de apps que ya tenés: la lista está en `vanguardia/SINTESIS-vanguardia.md` §6.
+Cinco capturas o grabaciones de 10 s de apps que ya tenés ayudarían: lista en `vanguardia/SINTESIS-vanguardia.md` §6.
 
 ## Cómo llegué aquí
 
