@@ -56,14 +56,15 @@ async def main():
     # 5 · hoja con campo: el foco termina en el campo, y Escape también la cierra y devuelve el foco (Ajustes).
     # 16a (6l Q): Ajustes ya no tiene campos (una fila por dato); el campo está en la hoja chica que abre cada fila, con el teclado; Escape vuelve a Ajustes y otro Escape la cierra
     await pg.focus('[data-action=settings]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
-    R['ajustes_foco']=await pg.evaluate(donde); assert R['ajustes_foco']!='BODY' and not R['ajustes_foco'].startswith('fondo:'),R
-    await pg.focus('#sheet .door[data-k=name]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
+    # spec 6l T4d: Ajustes es una pantalla dentro de la página: el foco va a su «‹ Atrás» (en la página, no en una hoja)
+    R['ajustes_foco']=await pg.evaluate(donde); assert R['ajustes_foco']=='fondo:set-close',R
+    await pg.focus('#view .door[data-k=name]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
     R['ajustes_en_campo']=await pg.evaluate("document.activeElement&&document.activeElement.tagName==='INPUT'&&document.getElementById('sheet').contains(document.activeElement)")
     assert R['ajustes_en_campo'],R
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
-    R['hoja_chica_vuelve']=await pg.evaluate("sheetOpen()&&(document.querySelector('#sheet h3')||{}).textContent==='Ajustes'"); assert R['hoja_chica_vuelve'],R
+    R['hoja_chica_vuelve']=await pg.evaluate("!sheetOpen()&&!!setScr&&(document.querySelector('#view h1')||{}).textContent==='Ajustes'"); assert R['hoja_chica_vuelve'],R
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
-    R['ajustes_cierra']=not await pg.evaluate("sheetOpen()"); R['ajustes_vuelve']=await pg.evaluate("document.activeElement&&document.activeElement.dataset.action")
+    R['ajustes_cierra']=not await pg.evaluate("sheetOpen()||!!setScr"); R['ajustes_vuelve']=await pg.evaluate("document.activeElement&&document.activeElement.dataset.action")
     assert R['ajustes_cierra'] and R['ajustes_vuelve']=='settings',R
 
     # 6 · Escape con una confirmación abierta responde «no» (como atrás)

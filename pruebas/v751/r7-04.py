@@ -75,7 +75,7 @@ async def main():
       await pg.click('[data-action=onb-lang][data-l=en]'); await pg.wait_for_timeout(200)
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
-      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.click('#sheet [data-action=more]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.click('#view [data-action=more]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
       antes=await estado(pg); await recargar(pg); despues=await estado(pg)
       R['b4']={'antes':{k:antes[k] for k in ('onb','step','lang')},'despues':{k:despues[k] for k in ('onb','step','lang','html','langOn','data')}}
       assert antes['onb'] and antes['step']==0 and antes['lang']=='en',R['b4']

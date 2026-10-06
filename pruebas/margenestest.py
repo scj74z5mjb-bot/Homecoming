@@ -24,7 +24,7 @@ MED=r"""()=>{const sh=document.getElementById('sheet'),open=sheetOpen(),root=ope
  for(const e of root.querySelectorAll('*')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.right>W+0.5||r.left<-0.5)d.fuera.push((e.id||e.className||e.tagName).toString().slice(0,30));}
  if(root.scrollWidth>root.clientWidth+1)d.fuera.push('scroll-horizontal');
  return d;}"""
-SHEETS=["shSettings()","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shFund('use')","shYearly(S.yearly[0].id)","shYearly('')","shYearlyView(S.yearly[0].id)","shHist('d1')","shUntil()","shTotal()","shSyncJoin()","shSetField('name')","shSetField('sal')","shSetField('pay')","shSetField('lang')","shSetField('theme')"]  # 16a (6l Q): las hojas chicas de Ajustes
+SHEETS=["shSettings();shSetField('sal')","shSettings();shSetField('lang')","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shFund('use')","shYearly(S.yearly[0].id)","shYearly('')","shYearlyView(S.yearly[0].id)","shHist('d1')","shUntil()","shTotal()","shSyncJoin()","shSetField('name')","shSetField('sal')","shSetField('pay')","shSetField('lang')","shSetField('theme')"]  # 16a (6l Q): las hojas chicas de Ajustes
 async def main():
   R={}
   async with async_playwright() as p:
@@ -35,12 +35,18 @@ async def main():
         pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP);await pg.wait_for_timeout(300)
         await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render()"%('dark' if tema=='dark' else 'light'))
-        vistas=[('hoja:'+s,"wiz=null;closeSheet(true);render();"+s) for s in SHEETS]+[('wiz:%d'%i,"closeSheet(true);wiz=null;wizOpen();for(let i=0;i<%d;i++)wizNext();"%i) for i in range(6)]
+        # spec 6l T4d: Ajustes es una pantalla dentro de la página (como Armá tu plan), no una hoja; se mide como pantalla (nada fuera, filas de borde a borde)
+        # y sus hojas chicas (un dato, Idioma) como hojas
+        vistas=[('pantalla:ajustes',"wiz=null;closeSheet(true);setScr=null;render();shSettings()")]+[('hoja:'+s,"wiz=null;closeSheet(true);setScr=null;render();"+s) for s in SHEETS]+[('wiz:%d'%i,"closeSheet(true);wiz=null;wizOpen();for(let i=0;i<%d;i++)wizNext();"%i) for i in range(6)]
         for n,js in vistas:
           try: await pg.evaluate(js)
           except Exception as e: R[f'{nom}-{tema}-{n}']={'error':str(e)[:100]};continue
           await pg.wait_for_timeout(450)
-          if n.startswith('wiz'):
+          if n.startswith('pantalla'):
+            m=await pg.evaluate(MED.replace("const sh=document.getElementById('sheet'),open=sheetOpen(),root=open?sh:document.getElementById('view')","const open=true,root=document.getElementById('view')"))
+            m['filas']=await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door')].filter(d=>{const r=d.getBoundingClientRect(),v=document.getElementById('view').getBoundingClientRect(),cs=getComputedStyle(document.getElementById('view'));return Math.abs(r.left-(v.left+parseFloat(cs.paddingLeft)))>1.5||Math.abs(v.right-parseFloat(cs.paddingRight)-r.right)>1.5}).map(d=>d.innerText.slice(0,20))")
+            if m['filas']: m['anchos']=m['anchos']+[['fila',f] for f in m['filas']]
+          elif n.startswith('wiz'):
             m=await pg.evaluate(MED.replace("const sh=document.getElementById('sheet'),open=sheetOpen(),root=open?sh:document.getElementById('view')","const open=true,root=document.querySelector('.wiz')||document.getElementById('view')"))
           else: m=await pg.evaluate(MED)
           R[f'{nom}-{tema}-{n}']=m

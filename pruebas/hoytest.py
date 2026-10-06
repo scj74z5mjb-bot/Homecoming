@@ -138,7 +138,7 @@ async def main():
       const a=f();endTour();S.essentials=0;save();startTour('today');const b=f();endTour();
       return a.includes('cálculo')&&a.includes('hasta tu día de pago')&&b.includes('Anotá lo básico')&&b.includes('hasta tu día de pago')&&I18N.en.ct_today3_b.includes('until your payday')&&I18N.en.ct_today3n_b.includes('until your payday')})()""")
     await pg.evaluate("tab='today';render()"); await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
-    R['settings_says_your_payday']=await pg.evaluate("document.querySelector('#sheet .door[data-k=pay] .dl').textContent")=='Día de pago' and await pg.evaluate("I18N.en.f_payday")=='Payday'  # ronda 2 (N4): la etiqueta va sin «Tu», como sus vecinas y como la escribe el spec 6l B4b («Día de pago › 15»)
+    R['settings_says_your_payday']=await pg.evaluate("document.querySelector('#view .door[data-k=pay] .dl').textContent")=='Día de pago' and await pg.evaluate("I18N.en.f_payday")=='Payday'  # ronda 2 (N4): la etiqueta va sin «Tu», como sus vecinas y como la escribe el spec 6l B4b («Día de pago › 15»)
     # cierre (M1 del adversario de Hoy A): con una sola deuda, «Recordármelo en el calendario ›» toma el lugar de la puerta a la lista (pendiente, o con su pago del mes
     # anotado y saldo); si esa única deuda ya quedó en ₡0, la tarjeta dice «Todo lo de este mes está pagado» sin la puerta (el .ics saldría vacío)
     await pg.evaluate("closeSheet(true);S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.name='Wilmer';S.nameAsked=true;S.debts=[S.debts[2]];S.debts[0].apr=0;S.budget=S.debts[0].min;S.payments=[];save();tab='today';render()"); await pg.wait_for_timeout(250)

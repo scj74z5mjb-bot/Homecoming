@@ -48,22 +48,22 @@ async def main():
     R['today_greets']=(await pg.evaluate(h1))=='Hola, '+raro and (await pg.evaluate(lead)).startswith('Hoy es ')
     R['today_no_html']=await pg.evaluate("!document.querySelector('#view > h1 b')")
     # 2) Ajustes cambia y borra el nombre
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#sheet .door[data-k=name]'); await pg.wait_for_timeout(450)   # 16a (6l Q): Ajustes es una fila por dato; «Cómo te llamo» abre su hoja chica
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)   # 16a (6l Q): Ajustes es una fila por dato; «Cómo te llamo» abre su hoja chica. spec 6l T4d: Ajustes es una pantalla (#view)
     R['settings_row']=await pg.evaluate("document.querySelector('#sheet h3').textContent")=='Cómo te llamo'
     R['settings_field']=await pg.evaluate("document.getElementById('sName').value")==raro
     R['settings_label']=await pg.evaluate("document.querySelector('label[for=sName]').textContent")=='Cómo te llamo'
     await pg.fill('#sName','  Wilmer  '); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)
-    R['settings_back_to_settings']=await pg.evaluate("document.querySelector('#sheet h3').textContent")=='Ajustes' and await pg.evaluate("document.querySelector('#sheet .door[data-k=name] .val').textContent")=='Wilmer'
-    await pg.click('#shade',position={'x':195,'y':8}); await pg.wait_for_timeout(450)
+    R['settings_back_to_settings']=await pg.evaluate("document.querySelector('#view h1').textContent")=='Ajustes' and not await pg.evaluate("sheetOpen()") and await pg.evaluate("document.querySelector('#view .door[data-k=name] .val').textContent")=='Wilmer'
+    await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)   # spec 6l T4d: «‹ Atrás» de Ajustes
     R['settings_saves_trimmed']=await pg.evaluate("S.name")=='Wilmer' and (await pg.evaluate(h1))=='Hola, Wilmer'
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
     R['english_greets']=(await pg.evaluate(h1))=='Hi, Wilmer' and (await pg.evaluate(lead)).startswith('Today is ')
     await pg.evaluate("S.lang='es';render()"); await pg.wait_for_timeout(200)
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#sheet .door[data-k=name]'); await pg.wait_for_timeout(450)
-    await pg.fill('#sName',''); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.click('#shade',position={'x':195,'y':8}); await pg.wait_for_timeout(450)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)
+    await pg.fill('#sName',''); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
     R['empty_plain_greet']=(await pg.evaluate(h1))=='Hola' and (await pg.evaluate(lead)).startswith('Hoy es ')
     # 3) recargar conserva; borrar todo lo borra
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#sheet .door[data-k=name]'); await pg.wait_for_timeout(450); await pg.fill('#sName','Wilmer'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300); await pg.click('#shade',position={'x':195,'y':8}); await pg.wait_for_timeout(450)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450); await pg.fill('#sName','Wilmer'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
     await pg.reload(); await pg.wait_for_timeout(500)
     R['reload_keeps']=(await pg.evaluate(h1))=='Hola, Wilmer'
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=more]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)

@@ -130,7 +130,7 @@ async def main():
       # unión v7.51 · la hoja pone el foco en su primer campo a los 300 ms: leer a los 200 pasaba por el reloj (con la máquina lenta salía 129). Se mira también después,
       # y lo mismo al volver de «Más ›» (la puerta de abajo de Ajustes) a Ajustes: antes, a los 300 ms Ajustes subía sola hasta «Tu nombre»
       await pg.wait_for_timeout(500); h['ajustes_redibujada_tarde']=await pg.evaluate(SY)
-      await pg.click('#sheet [data-action=more]'); await pg.wait_for_timeout(600); h['mas']=await pg.evaluate("(document.querySelector('#sheet h3')||{}).textContent")
+      await pg.click('#view [data-action=more]'); await pg.wait_for_timeout(600); h['mas']=await pg.evaluate("(document.querySelector('#sheet h3')||{}).textContent")
       # 16a (6l Q): Ajustes ya es corto (una fila por dato; a 390 × 664 no baja); la hoja larga de esa puerta es «Más»: se baja hasta el fondo, se vuelve a dibujar y
       # se queda; al volver a Ajustes, Ajustes queda donde estaba; y el álbum, que se abre después de cerrar «Más» bajada, abre arriba
       await pg.mouse.move(W_/2,H_/2)
@@ -139,7 +139,7 @@ async def main():
       await pg.evaluate("shMore()"); await pg.wait_for_timeout(200); h['mas_redibujada']=await pg.evaluate(SY)
       await pg.wait_for_timeout(500); h['mas_redibujada_tarde']=await pg.evaluate(SY)
       await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(800); h['ajustes_tras_mas']=await pg.evaluate(SY)
-      await pg.click('#sheet [data-action=more]'); await pg.wait_for_timeout(600); await pg.mouse.move(W_/2,H_/2)
+      await pg.click('#view [data-action=more]'); await pg.wait_for_timeout(600); await pg.mouse.move(W_/2,H_/2)
       for _ in range(20): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
       await pg.wait_for_timeout(300); h['mas_abajo_2']=await pg.evaluate(SY)
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(500)

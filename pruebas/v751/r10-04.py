@@ -11,7 +11,8 @@ import asyncio,json
 from playwright.async_api import async_playwright
 
 HOJAS=[('shUntil','shUntil()'),('shTotal','shTotal()'),('shFundLog','shFundLog()'),('shExtra','shExtra()'),
- ('shWhy','shWhy()'),('shBudget','shBudget()'),('shWhatIf','shWhatIf()'),('shSettings','shSettings()'),
+ ('shWhy','shWhy()'),('shBudget','shBudget()'),('shWhatIf','shWhatIf()'),('shSetField',"shSettings();shSetField('sal')"),   # spec 6l T4d: Ajustes es una pantalla; su hoja chica sí es hoja
+ 
  ('shStk','shStk(achievements()[0].id)'),('shHist','shHist(S.debts[0].id)'),('shPay','shPay(S.debts[0].id)'),
  ('shDebt','shDebt(S.debts[0].id)'),('shDebtNew','shDebt()'),('shYearlyView','shYearlyView(S.yearly[0].id)'),('shYearly','shYearly()'),
  ('shEss','shEss()'),('shFund','shFund("add")'),('shSyncConf','shSyncConf()'),('shSyncJoin','shSyncJoin()'),
