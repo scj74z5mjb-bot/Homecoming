@@ -4,12 +4,12 @@
 
 ## 1. ¿Se puede copiar lo de anotar pagos solo?
 
-- **finerd no lee el banco.** En iPhone te instala un atajo de Atajos: cuando pagás con Apple Pay (o, desde iOS 27, cuando llega el aviso del banco) manda el dato a su servidor y a OpenAI. Pro, USD 14,99 al mes. Con el disparador de Wallet solo ve Apple Pay; con el aviso del banco podría ver más, no probado.
-- **iPhone: cero toques, no.** Una web app instalada no recibe nada de otra app. El único camino sin servidor: un atajo que copia el dato y abre Homecoming, y vos tocás «Pegar» y confirmás (2–3 toques más uno). Depende de algo que nadie probó: que «Abrir app» de Atajos liste a Homecoming.
-- **Android: sí, sin app nativa, pero no con menos toques:** mantener el SMS o el aviso, Compartir, Homecoming, confirmar (3–4 más uno). Solo en Chrome o Samsung Internet; antes hay que arreglar el `sw.js`.
-- **Ojo:** hoy pagar la cuota con «Ya pagué» ya son 2 toques. Nada de esto ahorra toques; lo que trae es el monto real, la fecha y los pagos que no son la cuota.
-- **Cero toques** solo con app nativa (iPhone US$99 al año, Mac y revisión de Apple; Android US$25 y 12 probadores) o con un servidor que vea tus montos, que rompe la promesa de 6j.
-- **Cuánto:** «Pegar lo del banco» + lista «Por confirmar» son días con pruebas; horas exactas solo con un plan contra el código. Lo honesto para la gente: **«la app prepara lo aburrido; vos lo confirmás con un toque»**.
+- **finerd no lee el banco.** Un atajo de iPhone manda cada pago con Apple Pay (o, desde iOS 27, el aviso del banco) a su servidor y a OpenAI. Pro, USD 14,99 al mes. Con Wallet solo ve Apple Pay; con el aviso del banco podría ver más: no probado.
+- **iPhone: cero toques, no.** Una web app instalada no recibe nada de otra app. Lo único sin servidor: un atajo que copia el dato y abre Homecoming; vos tocás «Pegar» y confirmás (2–3 toques más uno). Depende de que «Abrir app» de Atajos liste a Homecoming: nadie lo probó.
+- **Android: sí, sin app nativa, pero con 3–4 toques más uno** (mantener el aviso, Compartir, Homecoming, confirmar). Solo Chrome o Samsung Internet; antes, arreglar el `sw.js`.
+- **Hoy «Ya pagué» ya son 2 toques.** Nada de esto ahorra toques: trae el monto real, la fecha y los pagos que no son la cuota.
+- **Cero toques** solo con app nativa (US$99 al año en Apple, US$25 en Google, Mac y revisión) o con un servidor que vea tus montos, que rompe 6j.
+- **Cuánto:** «Pegar lo del banco» + «Por confirmar» son días con pruebas; horas exactas, solo con un plan contra el código. Para la gente: **«la app prepara lo aburrido; vos lo confirmás con un toque»**.
 
 ![finerd en la App Store: «Track every Apple Pay tap»](imagenes/finerd-tienda-4-applepay.jpg)
 *Tu captura 4. Pregunta: ¿me mandás capturas de tu automatización de finerd (disparador y acciones) y la versión de iOS?*
@@ -67,4 +67,4 @@ Mi recomendación, criterio y no dato: E1 como base, devolviéndole a Hoy lo que
 
 ## Cómo llegué aquí
 
-Supuse que lo que más te importa es A y que querés una recomendación con sus dudas, no un catálogo. Pesé más lo medido y lo leído en fuente primaria que lo que dice el buscador, y más a los escépticos y al revisor que a los informes que corrigieron: el de D me quitó el «ninguna otra app hace esto», el de E me quitó el «lo que menos rompe», y el revisor el «Android con dos toques» (son 3–4, y hoy ya son 2). Dudo sobre todo del camino de iPhone (una sola fuente, sin prueba) y de las horas de las maquetas. No vi ni una pantalla de 22 de las 26 apps ni de Tabs: el proxy bloquea las imágenes de las tiendas y no lo rodeé. Sesgos: fuentes en inglés y de EE. UU./Europa, gusto por «menos es más» que empuja a E1, y la presión a quedar bien con el producto, que compensé poniendo el «por debajo» con cifras.
+Supuse que lo que más te importa es A y que querés una recomendación con sus dudas. Pesé más lo medido y la fuente primaria que el buscador, y más a los escépticos y al revisor que a los informes que corrigieron: el de D me quitó «ninguna otra app hace esto», el de E «lo que menos rompe», el revisor «Android con dos toques». Dudo sobre todo del camino de iPhone (una sola fuente, sin prueba) y de las horas de las maquetas. No vi ni una pantalla de 22 de las 26 apps ni de Tabs: el proxy bloquea las imágenes de las tiendas y no lo rodeé. Sesgos: fuentes en inglés y de EE. UU./Europa, gusto por «menos es más» que empuja a E1, y ganas de quedar bien con el producto, que compensé poniendo el «por debajo» con cifras.
