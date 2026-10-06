@@ -79,7 +79,7 @@ Google dice que las elige «an editorial council» [V].
 
 | Categoría | EE. UU. | Hispana (incluye CR) | Brasil |
 |---|---|---|---|
-| Mejor app | **Imprint: Learn Visually** [V] | **TREBEL** (música) [V; en CR solo el texto, sin la tarjeta] | Texto de TREBEL [V, leído en español; ver «Lo que no sé»] |
+| Mejor app | **Imprint: Learn Visually** [V] | **TREBEL** (música) [V; en CR solo el texto, sin la tarjeta] | Texto de TREBEL [V; en portugués sale igual, comprobado por el escéptico] |
 | Users' Choice | ChatGPT [V] | TREBEL en México («Más elegida por usuarios») [V]; CR, CO y AR no lo muestran | ChatGPT [V] |
 | Divertirse / Fun | Bumble, su app aparte para hacer amistades [V texto; el nombre exacto no sale: I] (mención: Reelsy) | Reelsy [V] | Reelsy [V] |
 | Crecimiento personal | **Voidpet Garden** [V] (mención: Imprint) | Mind Notes [V] | Desrotulando [V] |
@@ -299,7 +299,7 @@ No guardé ninguna. Las capturas de Google Play (`play-lh.googleusercontent.com`
 
 | Fuente | Qué es · quién la publica | Sesgo o interés | ¿Primaria? | ¿La abrí? |
 |---|---|---|---|---|
-| play.google.com/store/apps/editorial (Best of 2023, 2024, 2025; EE. UU., MX, CO, AR, CR, BR) | Listas oficiales de Google Play | Google premia lo que usa sus aparatos; solo trae escritas las primeras 5–6 categorías | Sí | **Sí** (HTML con curl) |
+| play.google.com/store/apps/editorial (Best of 2023, 2024, 2025; EE. UU., MX, CO, AR, CR, BR) | Listas oficiales de Google Play | Google premia lo que usa sus aparatos; las páginas de 2024 y 2025 solo muestran 5–6 categorías (no cargan más); las de 2023 tienen páginas propias por aparato | Sí | **Sí** (HTML con curl) |
 | Páginas de categoría 2023 (`mc_bo23_apps_*`, EE. UU. y CR) | Ganador, mención y texto de los editores | Igual | Sí | Sí |
 | Fichas de Google Play de 13 apps (EE. UU.) | Descripción del desarrollador, nota, descargas | Marketing; la nota cambia por país | Sí | Sí |
 | Fichas de la App Store de EE. UU. de 5 apps | Nota, Editors' Choice, ranking, etiqueta de accesibilidad, reseñas, versiones | Marketing; reseñas elegidas por Apple; etiqueta autodeclarada | Sí | Sí |
