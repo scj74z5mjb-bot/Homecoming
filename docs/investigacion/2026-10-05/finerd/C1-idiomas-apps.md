@@ -6,7 +6,7 @@
 
 *Corregido el 6 oct con el veredicto del escéptico (`escepticos/C1-idiomas-apps.md`): Xcode 27, lista de versiones cortada, ruso y tailandés, `okFile` rechaza el archivo, nombres de la deuda de la bienvenida, `t()` sin respaldo, detalles de Intl y de Cashew.*
 
-*Verificado el 7 oct con fuentes que Wilmer abrió (C1-blog-finerd-verificado.md): 9 cambios.*
+*Verificado el 6 oct con fuentes que Wilmer abrió (C1-blog-finerd-verificado.md): 9 cambios.*
 
 - finerd pasó a 29 idiomas en la **versión 1.25.0, del 3 de octubre de 2026** (tres días antes de este informe), no en junio. [V] (App Store: la nota va antes de la etiqueta «1.25.0 · 2d ago»; la que aparece después de «1.7.1 · Jun 8» es el recuadro «What's New» de la versión actual, que en el HTML va después del historial). Ojo: corrige lo que se venía diciendo.
 - **Cómo lo hicieron: no hay rastro público.** Su blog (blog.finerd.ai, leído el 6 oct) no habla de la app ni de cómo la tradujeron. [NV] Lo que sí muestra es cómo tratan su propio contenido: una entrada salió en 24 idiomas entre el 15 y el 16 set, 20 de ellas en 37 minutos, en tandas con 41–42 s entre una y otra, y con errores de letra. [V] Calza con traducción automática publicada con un script y sin revisar, pero es el blog, no la app. [I] Detalle en `C1-blog-finerd-verificado.md`.

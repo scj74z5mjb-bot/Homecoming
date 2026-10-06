@@ -1,6 +1,6 @@
 # C1 · El blog de finerd contra C1 y A1
 
-Leído el 6 oct 2026, 04:20–04:30 UTC según el reloj del contenedor (el encargo dice que hoy es 7 oct; ver «Cómo llegué aquí»). Revisa `C1-idiomas-apps.md` y `A1-finerd-hechos.md` contra blog.finerd.ai. No cambia esos informes: las correcciones van al final, con el texto exacto.
+Leído el 6 oct 2026, 04:20–04:30 UTC según el reloj del contenedor (el encargo dice que hoy es 6 oct; ver «Cómo llegué aquí»). Revisa `C1-idiomas-apps.md` y `A1-finerd-hechos.md` contra blog.finerd.ai. No cambia esos informes: las correcciones van al final, con el texto exacto.
 
 Marcas: [V] fuente primaria leída o imagen vista · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado. Ojo: el blog es de la empresa. Todo lo que dice es marketing; [V] quiere decir «lo publicaron así», no «es cierto».
 
@@ -289,7 +289,7 @@ No guardé ninguna. El encargo no me dio nombre de archivo para este informe, la
   - Que las fechas son de publicación y están en UTC: terminan en «Z».
   - Que el 404 de las traducciones lo causa que el sitio solo tenga inglés y ucraniano. Es inferencia: no vi la configuración por dentro.
   - Que el contador de vistas mide algo real. Es el de Wix y no sé cómo filtra.
-  - Fecha: el reloj del contenedor marcaba 6 oct 2026, 04:20–04:30 UTC. El encargo y `hosts-bloqueados.md` dicen 7 oct. Puse la fecha del reloj porque es la que pude ver.
+  - Fecha: el reloj del contenedor marcaba 6 oct 2026, 04:20–04:30 UTC. El encargo y `hosts-bloqueados.md` dicen 6 oct. Puse la fecha del reloj porque es la que pude ver.
 - **Qué pesé más.** Lo que el blog muestra sin querer (fechas, idiomas, intervalos, errores, configuración) por encima de lo que dice, que es marketing. Por eso la tabla casi no cambia marcas: el blog no habla de lo que A1 y C1 dejaron abierto, y la ausencia de una cosa no la refuta.
 - **Dónde tengo dudas.**
   - Que los 41–42 s vengan de un script es inferencia; también podría ser una persona pegando textos ya listos con un ritmo muy parejo, aunque lo dudo.

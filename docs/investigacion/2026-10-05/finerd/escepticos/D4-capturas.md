@@ -1,6 +1,6 @@
-# Escéptico · D4, sección «Con capturas (7 oct 2026)»
+# Escéptico · D4, sección «Con capturas (6 oct 2026)»
 
-Fecha: 7 oct 2026 (UTC, según el encargo). Reviso la sección «Con capturas» de `D4-sudamerica.md` y lo que tocó en el resto del informe (commit `7dc2668`, comparado con `644d77f`). No cambié el original.
+Fecha: 6 oct 2026 (UTC, según el encargo). Reviso la sección «Con capturas» de `D4-sudamerica.md` y lo que tocó en el resto del informe (commit `7dc2668`, comparado con `644d77f`). No cambié el original.
 Marcas: [V] fuente primaria leída por mí hoy · [V cap] captura de la tienda vista por mí hoy · [R] solo resumen del buscador · [I] inferencia mía · [I medición] medición mía en píxeles · [NV] no verificado.
 
 ## En corto
@@ -46,8 +46,8 @@ Marcas: [V] fuente primaria leída por mí hoy · [V cap] captura de la tienda v
 | Tabla final: puntajes nuevos con [V cap] tienen prueba | Confirmada en parte | Cada celda nueva cita su prueba. Fallas: sin regla para «Accesib.» (ver En corto 8); Nequi usa un error de tipeo como razón de accesibilidad; Mobills «Primer uso» va como [V cap] y en la otra tabla como [I]; QuitaAí «Oscuro 4» rompe la regla del propio informe («mostrar claro no prueba nada» vale al revés: mostrar oscuro no prueba que haya modo para elegir) |
 | Desdeuda: dibujo de bola de nieve y va por quincena | Confirmada con matiz | Captura 1: loma, pinos, sol, bandera, bola; «Quincena del 1 al 15 de octubre». Pero la captura 3 dice «Pago $260 semanal», y el historial muestra pagos de $564 cada 15 días: datos de venta que no cuadran entre sí [V cap] |
 | Desdeuda y QuitaAí: ninguna muestra la deuda en horas | Confirmada en lo visto | Ni en las 8 de Desdeuda ni en las 8 de QuitaAí que miré [V cap] |
-| El informe no borró nada de antes | Refutada en dos celdas | Comparé las 268 líneas de `644d77f` con las de hoy. Cambiadas sin conservar lo viejo: Nu · Accesib. «— (sin declarar; NuDS [R])» → «— → 4 [V cap] (…)»; Nubank · Cajitas «— (Caixinhas [P] en 2026-09-28)» → «— → 4 [V cap] (…)». Lo demás quedó igual o ampliado con notas del 7 oct [V] |
-| «Lo que no sé» ya no dice que no hay capturas de lo que sí hay | Confirmada con matiz | Cada viñeta vieja lleva una nota del 7 oct debajo. Pero la primera sigue empezando «sin capturas»; igual «Ojo con el alcance» («No hay imágenes») y «Hosts bloqueados» («Por eso no hay imágenes»). Se lee bien solo si se lee la nota [V] |
+| El informe no borró nada de antes | Refutada en dos celdas | Comparé las 268 líneas de `644d77f` con las de hoy. Cambiadas sin conservar lo viejo: Nu · Accesib. «— (sin declarar; NuDS [R])» → «— → 4 [V cap] (…)»; Nubank · Cajitas «— (Caixinhas [P] en 2026-09-28)» → «— → 4 [V cap] (…)». Lo demás quedó igual o ampliado con notas del 6 oct [V] |
+| «Lo que no sé» ya no dice que no hay capturas de lo que sí hay | Confirmada con matiz | Cada viñeta vieja lleva una nota del 6 oct debajo. Pero la primera sigue empezando «sin capturas»; igual «Ojo con el alcance» («No hay imágenes») y «Hosts bloqueados» («Por eso no hay imágenes»). Se lee bien solo si se lee la nota [V] |
 | Lo visto va con [V cap] y no se confunde afiche con app | Confirmada en lo grande | El informe avisa que son capturas de venta y casi siempre separa titular de pantalla. Fallas: el crédito «en el inicio» (fila de arriba); la mezcla de Ualá sale de una maqueta regional; [V cap], [I medición] y [P] no están en la leyenda de marcas |
 | El veredicto de la región no cambia | Confirmada | Nada de lo que vi muestra voseo tico, «te queda» restando lo básico, ni deuda en horas [V cap] |
 
@@ -116,8 +116,8 @@ Comprobé con un script que cada texto viejo aparece **una sola vez** en `D4-sud
     - «El texto del recuadro verde en BR mide 1,86:1, pero parece atenuado por el afiche [I].» → «El texto del recuadro verde en BR mide 1,86:1. Está en la parte que el afiche resalta; si la app lo tiene así, no se sabe [I].»
 
 12. **Regla de «Accesib.»** (nota de la Tabla final).
-    «*7 oct: las celdas con [V cap] se puntuaron con las capturas (ver «Con capturas»).»
-    → «*7 oct: las celdas con [V cap] se puntuaron con las capturas (ver «Con capturas»). En «Accesib.», las celdas nuevas miden contraste en imágenes de venta y las viejas (Mercado Pago 5) miden lo declarado: no es la misma escala. Tampoco hay regla escrita: Ualá saca 4 con un texto a 4,17:1 y Organizze 3 con los montos a 2,95:1, mientras DaviPlata (3,22:1) y Desdeuda (3,06:1) sacan 2. Queda para decidir.»
+    «*6 oct: las celdas con [V cap] se puntuaron con las capturas (ver «Con capturas»).»
+    → «*6 oct: las celdas con [V cap] se puntuaron con las capturas (ver «Con capturas»). En «Accesib.», las celdas nuevas miden contraste en imágenes de venta y las viejas (Mercado Pago 5) miden lo declarado: no es la misma escala. Tampoco hay regla escrita: Ualá saca 4 con un texto a 4,17:1 y Organizze 3 con los montos a 2,95:1, mientras DaviPlata (3,22:1) y Desdeuda (3,06:1) sacan 2. Queda para decidir.»
     y en la celda de Nequi:
     «letra grande; un monto mal escrito en Metas)» → «letra grande; el monto mal escrito en Metas es error de tipeo, no de accesibilidad)»
 
@@ -143,7 +143,7 @@ Comprobé con un script que cada texto viejo aparece **una sola vez** en `D4-sud
 
 18. **«Lo que no sé» y leyenda.**
     - «- Cómo se ven y se mueven las pantallas por dentro: sin capturas, sin videos, sin instalar. **No comprobado en iPhone.**» → «- (5–6 oct) Cómo se ven y se mueven las pantallas por dentro: sin capturas, sin videos, sin instalar. **No comprobado en iPhone.**»
-    - «Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado.» → «Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado · [V cap] captura de la tienda vista (7 oct) · [I medición] medición en píxeles · [P] dato de un informe anterior, sin verificar ese día.»
+    - «Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado.» → «Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado · [V cap] captura de la tienda vista (6 oct) · [I medición] medición en píxeles · [P] dato de un informe anterior, sin verificar ese día.»
 
 19. **Scripts.**
     «no están en git.» → «copiados a `herramientas/` para que se puedan repetir.» *(Solo si alguien los copia de verdad. Yo no los copié: no era mi tarea.)*

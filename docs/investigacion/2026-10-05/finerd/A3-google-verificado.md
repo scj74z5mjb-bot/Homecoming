@@ -1,6 +1,6 @@
 # A3 · Lo que dice la ayuda oficial de Google (verificación)
 
-7 oct 2026 (fecha del encargo; el reloj del entorno marcaba 6 oct, 04:07 UTC). Reviso las afirmaciones de `A3-android.md`, de su escéptico (`escepticos/A3-android.md`) y de `A-pagos-solos.md` que dependían de support.google.com, ahora que Wilmer abrió ese host. No cambio los informes: las correcciones van abajo, con el texto exacto.
+6 oct 2026 (fecha del encargo; el reloj del entorno marcaba 6 oct, 04:07 UTC). Reviso las afirmaciones de `A3-android.md`, de su escéptico (`escepticos/A3-android.md`) y de `A-pagos-solos.md` que dependían de support.google.com, ahora que Wilmer abrió ese host. No cambio los informes: las correcciones van abajo, con el texto exacto.
 Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado.
 Nada de esto se probó en un teléfono: **no comprobado en Android**. Leí cada página con curl (navegador de escritorio como User-Agent), en inglés (`hl=en`) y en español (`hl=es-419`) cuando Google tenía la traducción. Google dice que la versión en inglés es la oficial para hacer cumplir sus políticas [V 15633622].
 
@@ -57,7 +57,7 @@ Nada de esto se probó en un teléfono: **no comprobado en Android**. Leí cada 
 - **Share Target y WebAPK:** support.google.com no los trata. Siguen con las fuentes de A3 (web.dev, MDN, Chromium).
 - **Mensajes de Samsung:** es de Samsung, no de Google; no está aquí.
 - **Gmail y la auditoría CASA** (A-pagos §4): fuera de este encargo; no lo revisé.
-- **Fechas de las páginas:** la ayuda de Google no trae la fecha de actualización en el HTML que bajé. Cito todo como leído el 7 oct.
+- **Fechas de las páginas:** la ayuda de Google no trae la fecha de actualización en el HTML que bajé. Cito todo como leído el 6 oct.
 - La ayuda del Android Developer Console no tiene versión en español (con `hl=es-419` sale en inglés). La ayuda de Wallet en español es distinta de la inglesa (más vieja, sin la advertencia de los comercios); me quedo con la inglesa.
 - No guardé imágenes: el encargo no indicó nombre, y el texto citado alcanza.
 
@@ -69,11 +69,11 @@ Cada «texto exacto» aparece **una sola vez** en su archivo. Lo comprobé con u
 
 1. **Línea 16 (Lo esencial, app nativa).**
    Texto exacto: «Cuenta de Google Play US$25 una vez; cuentas personales nuevas necesitan **12 personas probando 14 días** antes de publicar. Leer SMS está prohibido salvo excepciones (hay una para «manejo de plata por SMS») con formulario; leer notificaciones pide «acceso a notificaciones» y Google revisa que sea función central. [V parcial, R el resto]»
-   Texto nuevo: «Cuenta de Google Play US$25 una vez; las cuentas personales creadas después del 13 nov 2023 necesitan **12 personas probando 14 días seguidos** y verificar un Android físico (Android 10 o más) antes de publicar. Ojo: Play pide cuenta de **organización** (número D-U-N-S y documentos de empresa) a quien da «productos y servicios financieros»; si un plan de deudas entra ahí, no lo sé. Leer SMS está prohibido salvo excepciones temporales (hay una para «manejo de plata por SMS») con formulario y una revisión que puede tardar semanas; leer notificaciones pide «acceso a notificaciones»; Play no tiene reglas propias para eso, pero cuenta como software espía robar información de las notificaciones de otras apps. [V ayuda de Play, 7 oct; NV si Homecoming cuenta como servicio financiero]»
+   Texto nuevo: «Cuenta de Google Play US$25 una vez; las cuentas personales creadas después del 13 nov 2023 necesitan **12 personas probando 14 días seguidos** y verificar un Android físico (Android 10 o más) antes de publicar. Ojo: Play pide cuenta de **organización** (número D-U-N-S y documentos de empresa) a quien da «productos y servicios financieros»; si un plan de deudas entra ahí, no lo sé. Leer SMS está prohibido salvo excepciones temporales (hay una para «manejo de plata por SMS») con formulario y una revisión que puede tardar semanas; leer notificaciones pide «acceso a notificaciones»; Play no tiene reglas propias para eso, pero cuenta como software espía robar información de las notificaciones de otras apps. [V ayuda de Play, 6 oct; NV si Homecoming cuenta como servicio financiero]»
 
 2. **Línea 45 (§1, SMS desde Google Mensajes).**
    Texto exacto: «**SMS desde Google Mensajes:** mantener presionado el mensaje → «Reenviar» (o los tres puntos) abre la hoja de compartir de Android; también está «Copiar». [R 9to5google, 2026-10-01]»
-   Texto nuevo: «**SMS desde Google Mensajes:** mantener presionado el mensaje muestra «Reenviar» y «Copiar». Según la ayuda de Google, «Reenviar» comparte el mensaje «con otros contactos o grupos» (se elige un contacto y se envía) y «Copiar» lo pasa al portapapeles; no menciona la hoja de compartir de Android. [V ayuda de Mensajes de Google, 7 oct] Si hay un «Compartir» que lleve a otras apps: [NV], probar en un Android.»
+   Texto nuevo: «**SMS desde Google Mensajes:** mantener presionado el mensaje muestra «Reenviar» y «Copiar». Según la ayuda de Google, «Reenviar» comparte el mensaje «con otros contactos o grupos» (se elige un contacto y se envía) y «Copiar» lo pasa al portapapeles; no menciona la hoja de compartir de Android. [V ayuda de Mensajes de Google, 6 oct] Si hay un «Compartir» que lleve a otras apps: [NV], probar en un Android.»
 
 3. **Línea 105 (tabla de automatizadores, Tasker).**
    Texto exacto: «Tasker fue aprobado por Google para usar SMS (excepción para automatizadores) [R XDA, Android Authority]»
@@ -85,27 +85,27 @@ Cada «texto exacto» aparece **una sola vez** en su archivo. Lo comprobé con u
 
 5. **Línea 140 (§4, excepción de SMS).**
    Texto exacto: «Entre las excepciones aparece «SMS-based money management — apps that track and manage budget», con un formulario de declaración y revisión. [R; support.google.com bloqueado]»
-   Texto nuevo: «Entre las excepciones aparece «SMS-based money management» («For example, apps that track and manage budget»), con permiso para leer y recibir SMS pero no para mandarlos. Es una excepción **temporal**, solo si «there's currently no alternative method to provide the core functionality», con el formulario de declaración de permisos y una revisión que «may require up to several weeks». Aun con la excepción, una app de presupuesto no puede sacar ni compartir el historial de SMS personales o que no sean financieros. [V ayuda de Play, 7 oct]»
+   Texto nuevo: «Entre las excepciones aparece «SMS-based money management» («For example, apps that track and manage budget»), con permiso para leer y recibir SMS pero no para mandarlos. Es una excepción **temporal**, solo si «there's currently no alternative method to provide the core functionality», con el formulario de declaración de permisos y una revisión que «may require up to several weeks». Aun con la excepción, una app de presupuesto no puede sacar ni compartir el historial de SMS personales o que no sean financieros. [V ayuda de Play, 6 oct]»
 
 6. **Línea 141 (§4, notificaciones en Play).**
    Texto exacto: «**Notificaciones en Play:** la política nueva de «Permissions and APIs that Access Sensitive Information» lista usos permitidos del acceso a notificaciones (relojes, agrupar notificaciones, mostrarlas en otra interfaz). Si «anotar gastos desde avisos del banco» entra: **no lo sé**. [R; NV]»
-   Texto nuevo: «**Notificaciones en Play:** la política «Permissions and APIs that Access Sensitive Information» no tiene una sección del acceso a notificaciones, ni la vigente ni la vista previa que rige desde el 27 ene 2027; la lista de usos permitidos (relojes, agrupar, mostrarlas en otra interfaz) que traía el resumen no está ahí. [V ayuda de Play, 7 oct; NV de dónde salió el resumen] Lo que sí dice Play: cuenta como software espía «An application that steals information from other apps' notifications», y el acceso a datos sensibles pide aviso destacado y consentimiento. [V] Si «anotar gastos desde avisos del banco» pasa la revisión: **no lo sé**. [NV]»
+   Texto nuevo: «**Notificaciones en Play:** la política «Permissions and APIs that Access Sensitive Information» no tiene una sección del acceso a notificaciones, ni la vigente ni la vista previa que rige desde el 27 ene 2027; la lista de usos permitidos (relojes, agrupar, mostrarlas en otra interfaz) que traía el resumen no está ahí. [V ayuda de Play, 6 oct; NV de dónde salió el resumen] Lo que sí dice Play: cuenta como software espía «An application that steals information from other apps' notifications», y el acceso a datos sensibles pide aviso destacado y consentimiento. [V] Si «anotar gastos desde avisos del banco» pasa la revisión: **no lo sé**. [NV]»
 
 7. **Línea 142 (§4, declaración de funciones financieras).**
    Texto exacto: «Desde el 30 oct 2025 toda app debe llenar la «declaración de funciones financieras» en Play Console. [R]»
-   Texto nuevo: «Desde el 31 ago 2023 toda app en Play debe llenar la «declaración de funciones financieras» en Play Console, también en prueba cerrada y también si no tiene funciones financieras. [V ayuda de Play, 7 oct; la fecha del 30 oct 2025 era un error]»
+   Texto nuevo: «Desde el 31 ago 2023 toda app en Play debe llenar la «declaración de funciones financieras» en Play Console, también en prueba cerrada y también si no tiene funciones financieras. [V ayuda de Play, 6 oct; la fecha del 30 oct 2025 era un error]»
 
 8. **Línea 146 (§4, cuota).**
    Texto exacto: «Play cobra **US$25** de registro, una vez. [V, citado en la FAQ de verificación de Android: «similar to Play's $25 registration fee»]»
-   Texto nuevo: «Play cobra **US$25** de registro, una vez; no acepta tarjetas prepago. [V ayuda de Play, «Get started with Play Console», 7 oct]»
+   Texto nuevo: «Play cobra **US$25** de registro, una vez; no acepta tarjetas prepago. [V ayuda de Play, «Get started with Play Console», 6 oct]»
 
 9. **Línea 147 (§4, prueba cerrada).**
    Texto exacto: «Cuentas personales creadas después del 13 nov 2023: **prueba cerrada con 12 personas durante 14 días seguidos** antes de pedir acceso a producción (eran 20; bajó a 12 en dic 2024). [R; support.google.com bloqueado]»
-   Texto nuevo: «Cuentas personales creadas después del 13 nov 2023: **prueba cerrada con 12 personas durante 14 días seguidos** antes de pedir acceso a producción; si alguien se sale y vuelve, sus 14 días empiezan de cero; la revisión «usually takes seven days or less». Además, verificar con la app Play Console un Android físico, sin root, con Android 10 o más (Wilmer usa iPhone). [V ayuda de Play, 7 oct] Que antes eran 20: [R]. Ojo: Play pide cuenta de **organización** a quien da «productos y servicios financieros» (bancos, préstamos, inversión «y otros»), con número D-U-N-S y documentos de una empresa inscrita [V]; si un plan de deudas entra: [NV]. Con cuenta de organización la prueba de 12 × 14 no aplicaría, porque es para cuentas personales [I].»
+   Texto nuevo: «Cuentas personales creadas después del 13 nov 2023: **prueba cerrada con 12 personas durante 14 días seguidos** antes de pedir acceso a producción; si alguien se sale y vuelve, sus 14 días empiezan de cero; la revisión «usually takes seven days or less». Además, verificar con la app Play Console un Android físico, sin root, con Android 10 o más (Wilmer usa iPhone). [V ayuda de Play, 6 oct] Que antes eran 20: [R]. Ojo: Play pide cuenta de **organización** a quien da «productos y servicios financieros» (bancos, préstamos, inversión «y otros»), con número D-U-N-S y documentos de una empresa inscrita [V]; si un plan de deudas entra: [NV]. Con cuenta de organización la prueba de 12 × 14 no aplicaría, porque es para cuentas personales [I].»
 
 10. **Línea 148 (§4, distribución limitada; solo la última frase).**
     Texto exacto: «Para una beta de 5–20 personas, la limitada alcanza. [I]»
-    Texto nuevo: «La ayuda del Android Developer Console agrega: pide verificación en dos pasos y perfil de pagos de Google (nombre legal y dirección), solo sirve con nombres de paquete nuevos, **cada teléfono se autoriza** con un código que se genera en ese teléfono (el enlace para hacerlo vence a los 7 días y la persona confirma que conoce al desarrollador), y el plan no se cambia después. [V ayuda de Android Developer Console, 7 oct] Para una beta de 5–20 personas, la limitada alcanza, con ese paso de más por persona. [I]»
+    Texto nuevo: «La ayuda del Android Developer Console agrega: pide verificación en dos pasos y perfil de pagos de Google (nombre legal y dirección), solo sirve con nombres de paquete nuevos, **cada teléfono se autoriza** con un código que se genera en ese teléfono (el enlace para hacerlo vence a los 7 días y la persona confirma que conoce al desarrollador), y el plan no se cambia después. [V ayuda de Android Developer Console, 6 oct] Para una beta de 5–20 personas, la limitada alcanza, con ese paso de más por persona. [I]»
 
 11. **Línea 164 (tabla §5, Web Share Target por GET).**
     Texto exacto: «| 3–4 toques: mantener SMS, Reenviar, Homecoming |»
@@ -121,11 +121,11 @@ Cada «texto exacto» aparece **una sola vez** en su archivo. Lo comprobé con u
 
 14. **Línea 212 (Fuentes evaluadas, n.º 17).**
     Texto exacto: «Primaria de Google, pero **solo resumen** (bloqueado).»
-    Texto nuevo: «Primaria de Google. **Abierta el 7 oct** (ver `A3-google-verificado.md`).»
+    Texto nuevo: «Primaria de Google. **Abierta el 6 oct** (ver `A3-google-verificado.md`).»
 
 15. **Línea 219 (Hosts bloqueados).**
     Texto exacto: «- support.google.com (política de Play, SMS, prueba cerrada) → [R]»
-    Texto nuevo: «- support.google.com (política de Play, SMS, prueba cerrada) → abierto el 7 oct; lo verificado está en `A3-google-verificado.md`»
+    Texto nuevo: «- support.google.com (política de Play, SMS, prueba cerrada) → abierto el 6 oct; lo verificado está en `A3-google-verificado.md`»
 
 16. **Lo que no sé (agregar dos líneas después de esta).**
     Texto exacto: «- Si Google Play acepta el acceso a notificaciones para «anotar gastos desde avisos del banco».»
@@ -137,11 +137,11 @@ Cada «texto exacto» aparece **una sola vez** en su archivo. Lo comprobé con u
 
 1. **Línea 15 (§0, punto 9).**
    Texto exacto: «o con una app nativa (TWA + lector de notificaciones; Google Play, US$25, prueba cerrada con 12 personas; leer SMS casi prohibido). No es para el barbero. [V/R A3]»
-   Texto nuevo: «o con una app nativa (TWA + lector de notificaciones; Google Play, US$25; con cuenta personal, prueba cerrada con 12 personas durante 14 días y un Android físico para verificar; una app de finanzas quizá tenga que ir como organización, con D-U-N-S; leer SMS solo con una excepción temporal que Google revisa). No es para el barbero. [V ayuda de Play, 7 oct; NV si Homecoming cuenta como servicio financiero]»
+   Texto nuevo: «o con una app nativa (TWA + lector de notificaciones; Google Play, US$25; con cuenta personal, prueba cerrada con 12 personas durante 14 días y un Android físico para verificar; una app de finanzas quizá tenga que ir como organización, con D-U-N-S; leer SMS solo con una excepción temporal que Google revisa). No es para el barbero. [V ayuda de Play, 6 oct; NV si Homecoming cuenta como servicio financiero]»
 
 2. **Línea 30 (§1, fila Android).**
    Texto exacto: «| Android | «Google Wallet: transactions are now created automatically from Google Wallet payment notifications» (2 oct 2026): lee la notificación con permiso de acceso a notificaciones | [V] Play; [I] el permiso |»
-   Texto nuevo: «| Android | «Google Wallet: transactions are now created automatically from Google Wallet payment notifications» (2 oct 2026): lee la notificación con permiso de acceso a notificaciones. Wallet avisa los pagos sin contacto con una «notificación de compra» que la persona puede apagar; los detalles «may include the method and device used for payment» y «Sometimes merchants do not share all purchase details». Costa Rica tiene pago sin contacto con Wallet: la ayuda lista 18 entidades (BAC Credomatic, BCR, BN, Popular, Promerica, Davivienda, BCT, Lafise, Scotiabank, cooperativas y financieras) | [V] Play; [V] ayuda de Wallet, 7 oct; [I] el permiso; [NV] qué texto trae la notificación y si la función de finerd anda con bancos ticos |»
+   Texto nuevo: «| Android | «Google Wallet: transactions are now created automatically from Google Wallet payment notifications» (2 oct 2026): lee la notificación con permiso de acceso a notificaciones. Wallet avisa los pagos sin contacto con una «notificación de compra» que la persona puede apagar; los detalles «may include the method and device used for payment» y «Sometimes merchants do not share all purchase details». Costa Rica tiene pago sin contacto con Wallet: la ayuda lista 18 entidades (BAC Credomatic, BCR, BN, Popular, Promerica, Davivienda, BCT, Lafise, Scotiabank, cooperativas y financieras) | [V] Play; [V] ayuda de Wallet, 6 oct; [I] el permiso; [NV] qué texto trae la notificación y si la función de finerd anda con bancos ticos |»
 
 3. **Línea 60 (§3, Web Share Target).**
    Texto exacto: «| 3–4: mantener el mensaje, Compartir, Homecoming |»
@@ -153,7 +153,7 @@ Cada «texto exacto» aparece **una sola vez** en su archivo. Lo comprobé con u
 
 5. **Línea 121 (Hosts bloqueados).**
    Texto exacto: «ayuda.baccredomatic.com, support.google.com, tasker, macrodroid (lista completa en A2, A3 y A4).»
-   Texto nuevo: «ayuda.baccredomatic.com, tasker, macrodroid (lista completa en A2, A3 y A4). support.google.com se abrió el 7 oct: lo verificado está en `A3-google-verificado.md`.»
+   Texto nuevo: «ayuda.baccredomatic.com, tasker, macrodroid (lista completa en A2, A3 y A4). support.google.com se abrió el 6 oct: lo verificado está en `A3-google-verificado.md`.»
 
 6. **Lo que no sé (agregar dos líneas después de esta).**
    Texto exacto: «- Si Netlify guarda la consulta de la URL en algún registro.»
@@ -165,7 +165,7 @@ Nota para quien aplique: la recomendación de A3 («Share Target por GET con el 
 
 ## Fuentes evaluadas
 
-Todas son de Google (support.google.com), primarias para lo que Google exige o hace. Interés: Google escribe sus propias reglas y las presenta como protección; no dicen cómo las aplica caso por caso. Ninguna página mostró su fecha de actualización en el HTML; las cito como leídas el 7 oct.
+Todas son de Google (support.google.com), primarias para lo que Google exige o hace. Interés: Google escribe sus propias reglas y las presenta como protección; no dicen cómo las aplica caso por caso. Ninguna página mostró su fecha de actualización en el HTML; las cito como leídas el 6 oct.
 
 1. **Ayuda de Play Console, «App testing requirements for new personal developer accounts»** (14151465), en inglés y español. La mejor para 12 × 14. Abierta.
 2. **«Get started with Play Console»** (6112435), en y es. Cuota de US$25, tarjetas, verificación de identidad. Abierta.
@@ -197,7 +197,7 @@ Todas son de Google (support.google.com), primarias para lo que Google exige o h
 
 - **Supuestos:** que la ayuda en inglés manda cuando choca con la española (Google lo dice en 15633622); que una página que no menciona algo no prueba que no exista (por eso lo de Google Mensajes y lo de notificaciones quedan en [NV], no en «refutado»); que la página de Wallet con `co=...CR` muestra lo de Costa Rica (lo comprobé comparando con Afganistán: cambia la sección de pago sin contacto).
 - **Qué pesé más:** lo que decide plata o camino para Wilmer. Por eso subí al principio el Android físico y la cuenta de organización, aunque nadie los preguntó. Después, lo que cambia la recomendación de A3: el «Reenviar» de Google Mensajes.
-- **Dudas:** si Play trata a Homecoming como servicio financiero; la definición («management or investment of money») es amplia y no hay ejemplos de apps de presupuesto. Qué muestra la notificación de Wallet. La fecha de hoy: el encargo dice 7 oct y el reloj del entorno 6 oct.
+- **Dudas:** si Play trata a Homecoming como servicio financiero; la definición («management or investment of money») es amplia y no hay ejemplos de apps de presupuesto. Qué muestra la notificación de Wallet. La fecha de hoy: el encargo dice 6 oct y el reloj del entorno 6 oct.
 - **Sesgos:** quería encontrar algo nuevo y lo encontré; pude darle más peso del que merece al requisito de organización, que en inglés dice «should». Como escéptico de mis propias fuentes, también pude ser duro con el [R] de 9to5google: la ayuda de Google puede ir atrasada respecto de la app.
 - **Comprobaciones:** cada cita en inglés salió del texto bajado (las comparé con un script contra los archivos guardados). Las 22 correcciones se comprobaron como únicas, y el script se vio fallar con un texto repetido.
 - **Skills:** revisé la lista; ninguno aplica a un informe en Markdown dentro del repo (no hay página, gráfico, documento de Office ni hoja de cálculo).

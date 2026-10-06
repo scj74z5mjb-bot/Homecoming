@@ -4,7 +4,7 @@ Solo investigación: no toca la app ni cambia los informes. Revisa lo que `A2-ip
 
 **No comprobado en iPhone.** Esto es lo que dice la guía de Apple, no lo que muestra la pantalla. La guía puede ir atrasada respecto del teléfono.
 
-Lectura hecha con el reloj del contenedor en 6 oct 2026, 04:00 UTC (el encargo dice 7 oct).
+Lectura hecha con el reloj del contenedor en 6 oct 2026, 04:00 UTC (el encargo dice 6 oct).
 
 ---
 
@@ -274,6 +274,6 @@ Cada «Exacto» aparece una sola vez en su archivo (lo comprobé con un script).
 - **Qué pesé más:** lo que decide el camino de Homecoming: «Abrir app» con web apps y «Abrir URL». Por eso leí la guía entera y no solo las páginas de automatizaciones, y busqué por palabra en las dos lenguas.
 - **Dudas:** «la guía no lo dice» no es «no se puede». La guía no documenta acciones una por una. La lista de «corren sin preguntar» puede estar vieja (nombra «Do Not Disturb»): lo de «Notificación» puede ser un olvido de la guía, no una regla del sistema. El interruptor de iOS 27 («Allow Running When Locked» para no preguntar) se lee raro; lo cito tal cual.
 - **Sesgos posibles:** buscaba cerrar [R] con [V], y eso empuja a leer de más una cita. Lo compensé citando corto y marcando aparte lo que la guía no dice. Mi conocimiento llega a junio de 2026: de iOS 27 sé lo que leí hoy.
-- **Fecha:** el reloj del contenedor dice 6 oct 2026, 04:00 UTC; el encargo dice 7 oct. Usé lo que vi y no puse día en las correcciones.
+- **Fecha:** el reloj del contenedor dice 6 oct 2026, 04:00 UTC; el encargo dice 6 oct. Usé lo que vi y no puse día en las correcciones.
 - **Imágenes:** ninguna. El encargo no dio un nombre de archivo y el texto de la guía alcanza.
 - **Skills:** ninguno aplicaba (informe en archivo del repo, sin página, gráfico ni documento compartido). No usé `artifact-design`, `dataviz` ni `docs`.

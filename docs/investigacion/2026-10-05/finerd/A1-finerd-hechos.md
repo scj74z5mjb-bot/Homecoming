@@ -6,7 +6,7 @@ Fecha: 2026-10-05. Marcas: [V] fuente primaria leída · [R] solo resumen del bu
 
 *Corregido el 5 oct con el veredicto del escéptico (`escepticos/A1-finerd-hechos.md`): tamaño real en iPhone (Ucrania), fechas de Apple Pay por banco, el camino viejo no sirve para una PWA, y matices de [V] a [I].*
 
-*Verificado el 7 oct con fuentes que Wilmer abrió (C1-blog-finerd-verificado.md): 8 cambios.*
+*Verificado el 6 oct con fuentes que Wilmer abrió (C1-blog-finerd-verificado.md): 8 cambios.*
 
 - finerd es una app de finanzas para gente que ya sabe de finanzas y quiere control total. Es lo contrario del público de Homecoming. [V]
 - La hace Finerd Inc. (dirección en Florida, ley de Delaware), un equipo ucraniano que viene de la app **Saldo**. La web lo dice en ucraniano: «¿Por qué Saldo no se actualiza? Porque estábamos construyendo finerd». [V]

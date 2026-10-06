@@ -10,7 +10,7 @@
 
 *Corregido el 5 oct con el veredicto del escéptico (`escepticos/A2-iphone.md`): «finerd no lee nada solo» acotado a avisos y SMS en iPhone; «Abrir app» con web apps es una sola fuente sin prueba; dos o tres toques; Popular débito solo Visa; sin muestras del SMS de BAC; FinanceKit en Reino Unido; App Intents como posibilidad.*
 
-*Verificado el 7 oct con fuentes que Wilmer abrió (A2-apple-verificado.md): 23 cambios.*
+*Verificado el 6 oct con fuentes que Wilmer abrió (A2-apple-verificado.md): 23 cambios.*
 
 1. **En iPhone, finerd no lee avisos ni SMS por su cuenta** (los bancos sí los conecta por Plaid o Salt Edge, fuera de Costa Rica). Para Apple Pay y avisos usa dos disparadores de la app Atajos que arma la persona: «Transacción» (pagar con Apple Pay) y, desde iOS 27, «Notificación» (aviso de la app del banco). El atajo le pasa el dato a la app de finerd. Hasta la 1.24.0 (26 set 2026) lo mandaba **por correo**, también en iOS 27; en iOS 26 probablemente sigue así [I]. Es función de Pro y la app pide iOS 26.0 o más [V]. [V notas de versión; mecanismo exacto I]
 2. **finerd manda el texto crudo del aviso o SMS del banco a OpenAI** para entenderlo («Raw bank email / SMS — the message, exactly as received»). [V finerd.ai/data-and-ai] Homecoming no puede hacer eso sin romper «todo vive en tu teléfono».

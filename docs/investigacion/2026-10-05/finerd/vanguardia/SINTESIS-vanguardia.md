@@ -181,7 +181,7 @@ Detalle de Tabs que no estaba en los barridos [V captura]: las capturas muestran
 - **Si una versión posterior a la v7.55 ya puso las horas grandes en Hoy** (6l D2-A) [NV].
 - **Si un compañero con «ánimo» ayuda o estorba** cuando se habla de deudas. Hay que probarlo.
 - **Qué hace Tabs por dentro** (bola de nieve o avalancha, ahorro, explicaciones).
-- `hosts-bloqueados.md` fecha en «7 oct» la apertura de hosts; hoy es 6 oct. Puede ser un error de fecha [NV].
+- `hosts-bloqueados.md` fecha en «6 oct» la apertura de hosts; hoy es 6 oct. Puede ser un error de fecha [NV].
 
 ## Cómo llegué aquí
 

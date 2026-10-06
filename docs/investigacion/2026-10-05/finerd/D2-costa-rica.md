@@ -2,36 +2,36 @@
 
 Fecha: 2026-10-05. Autor: agente D2. Para Wilmer.
 
-Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado. · [V cap] (7 oct) visto en las capturas de las tiendas.
+Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado. · [V cap] (6 oct) visto en las capturas de las tiendas.
 
 ## Lo corto
 
 *Corregido el 6 oct con el veredicto del escéptico (`escepticos/D2-costa-rica.md`): el comprobante del Popular se comparte con el menú del teléfono; conviven coma y punto de miles; reseñas viejas fechadas; marcas [V]/[NV] afinadas; cuatro imágenes reducidas.*
 
-*Ampliado el 7 oct con capturas reales de las tiendas (Wilmer abrió los hosts): ver la sección «Con capturas». Corregido el 7 oct con el escéptico de las capturas (`escepticos/D2-capturas.md`): 41 cambios (31 correcciones y 10 ajustes para que el resto cuadre).*
+*Ampliado el 6 oct con capturas reales de las tiendas (Wilmer abrió los hosts): ver la sección «Con capturas». Corregido el 6 oct con el escéptico de las capturas (`escepticos/D2-capturas.md`): 41 cambios (31 correcciones y 10 ajustes para que el resto cuadre).*
 
-1. *(5 oct; superado el 7 oct, ver la nota al final de este punto)* **Las capturas de las tiendas no se pudieron ver.** Apple y Google sirven las imágenes desde `mzstatic.com` y `googleusercontent.com`, y el proxy las bloquea. Lo visual sale de otro lado: guías y páginas de los mismos bancos (Popular, BAC, BCR). De BN, Davivienda, Promerica, DAVIbank (antes Scotiabank) y Coopenae **no vi ni una pantalla**. Lo que digo de su diseño sale solo del texto de la ficha y de las reseñas. *7 oct: ya se vieron las capturas de las tiendas de las 8 apps; ver «Con capturas».*
+1. *(5 oct; superado el 6 oct, ver la nota al final de este punto)* **Las capturas de las tiendas no se pudieron ver.** Apple y Google sirven las imágenes desde `mzstatic.com` y `googleusercontent.com`, y el proxy las bloquea. Lo visual sale de otro lado: guías y páginas de los mismos bancos (Popular, BAC, BCR). De BN, Davivienda, Promerica, DAVIbank (antes Scotiabank) y Coopenae **no vi ni una pantalla**. Lo que digo de su diseño sale solo del texto de la ficha y de las reseñas. *6 oct: ya se vieron las capturas de las tiendas de las 8 apps; ver «Con capturas».*
 2. **Ninguna de las 8 apps declara funciones de accesibilidad en App Store.** Las ocho dicen «El desarrollador aún no ha indicado cuáles funciones de accesibilidad admite esta app» [V, fichas de App Store CR]. Apple dice que estas etiquetas son voluntarias por ahora y solo se ven en iOS 26 o más nuevo [V, developer.apple.com]: no declararlas no prueba que la app no las tenga.
-3. **Modo oscuro:** solo BCR lo anuncia («Modo nocturno», en sus fichas de App Store y Google Play) [V]. En 2023 un cliente se lo pidió a BAC y BAC solo agradeció la idea [V, reseña en App Store]. Si BAC lo tiene hoy: [NV]. *7 oct: las capturas de los 8 bancos son claras, también las de BCR [V cap]; eso no prueba que no lo tengan.*
+3. **Modo oscuro:** solo BCR lo anuncia («Modo nocturno», en sus fichas de App Store y Google Play) [V]. En 2023 un cliente se lo pidió a BAC y BAC solo agradeció la idea [V, reseña en App Store]. Si BAC lo tiene hoy: [NV]. *6 oct: las capturas de los 8 bancos son claras, también las de BCR [V cap]; eso no prueba que no lo tengan.*
 4. **Calificaciones:** BAC gana lejos (4,5 en iOS con 4,5 mil; 4,7 en Play con 112 mil; la de Play puede no ser solo tica: la ficha con `gl=CR` muestra una reseña de Guatemala [V]). Davivienda está en el fondo (1,4 en iOS). BN tiene muchísimos usuarios y nota baja (2,9 iOS / 2,6 Play) [V].
 5. **Lo que más critican las reseñas sobre la interfaz:** demasiados códigos y tokens para algo chiquito (BCR, Davivienda, BN), «hay que adivinar» y menús escondidos (Popular, Coopenae), no ver «lo que gasté hoy» (saldo en tránsito o flotante: Coopenae, Davivienda, Popular), letra grande que tapa pasos (BN), cambios de diseño que empeoran lo que ya funcionaba (BCR, Davivienda, Coopenae) [V].
-6. **Lo que la gente tica ya conoce** (y entonces le parece intuitivo): el **comprobante tipo tiquete** con borde dentado y un botón «Reenviar» que abre el menú del teléfono para mandarlo (WhatsApp, correo u otro); el **✓ verde de «con éxito»**; montos con ₡: en las apps de BAC y Popular, coma de miles y punto decimal; en el BCCR y la web de BAC, punto de miles (₡100.000); el saludo «¡Hola, María!» o «Buenas tardes»; una **barra abajo con un botón grande al centro**; SINPE Móvil por número de teléfono. Detalle en la sección «Lo que la gente ya espera». *7 oct: con capturas cambian tres cosas: BAC sí saluda con el nombre dentro de la app, el botón grande al centro no es la regla y los formatos de monto, y hasta el símbolo (₡ o ¢), conviven hasta dentro de una misma app [V cap].*
+6. **Lo que la gente tica ya conoce** (y entonces le parece intuitivo): el **comprobante tipo tiquete** con borde dentado y un botón «Reenviar» que abre el menú del teléfono para mandarlo (WhatsApp, correo u otro); el **✓ verde de «con éxito»**; montos con ₡: en las apps de BAC y Popular, coma de miles y punto decimal; en el BCCR y la web de BAC, punto de miles (₡100.000); el saludo «¡Hola, María!» o «Buenas tardes»; una **barra abajo con un botón grande al centro**; SINPE Móvil por número de teléfono. Detalle en la sección «Lo que la gente ya espera». *6 oct: con capturas cambian tres cosas: BAC sí saluda con el nombre dentro de la app, el botón grande al centro no es la regla y los formatos de monto, y hasta el símbolo (₡ o ¢), conviven hasta dentro de una misma app [V cap].*
 7. **SINPE Móvil no es una app.** Es un servicio del Banco Central que cada entidad ofrece dentro de su banca (app, web, SMS, cajeros) [V, BCCR]. Davivienda sí tiene una app aparte con ese nombre («Davivienda SINPE Móvil Línea»), pero es del banco, no del BCCR [V, listado de App Store].
 
 ## Qué pude ver y qué no
 
 | App | Ficha App Store CR | Ficha Google Play CR | Pantallas vistas | De dónde salen las pantallas |
 |---|---|---|---|---|
-| BAC Banca Móvil | sí [V] | sí [V] | sí, 7 pasos de SINPE Móvil (marzo 2025); **7 oct: 6 capturas de las tiendas** [V cap] | baccredomatic.com/es-cr, página SINPE Móvil; 7 oct: App Store y Google Play |
-| BCR Móvil | sí [V] | sí [V] | sí, 3 pantallas de Android (inicio de sesión y registro; fecha desconocida, se ven viejas); **7 oct: 6 capturas de las tiendas, también viejas** [V cap] | bancobcr.com, «Afiliación desde BCR Móvil»; 7 oct: App Store y Google Play |
-| BN Móvil | sí [V] | sí [V] | **no** el 5 oct; **7 oct: 8 capturas de las tiendas** (las 3 de Play repiten las de App Store) [V cap] | bncr.fi.cr no responde; 7 oct: App Store y Google Play |
-| Banca Móvil BPDC (Popular) | sí [V] | sí [V] | sí, 8 imágenes de tienda (oct. 2025), 4 guías PDF (dic. 2025), anuncio de comprobante (mar. 2026); **7 oct: 9 capturas de las tiendas, las mismas imágenes de oct. 2025** [V cap] | bancopopular.fi.cr; 7 oct: App Store y Google Play |
-| Davivienda Costa Rica | sí [V] | sí [V] | **no** el 5 oct; **7 oct: 6 capturas de las tiendas, de 2023** [V cap] | davivienda.cr bloqueado; 7 oct: App Store y Google Play |
-| Promerica Móvil | sí, app nueva [V] | sí [V] | **no** el 5 oct; **7 oct: 9 capturas de las tiendas** [V cap] | promerica.fi.cr bloqueado; 7 oct: App Store y Google Play |
-| DAVIbank CR (antes Scotiabank) | sí [V] | sí [V] | **no** el 5 oct; **7 oct: 8 capturas de las tiendas, de 2023** [V cap] | davibank.cr y scotiabankcr.com bloqueados; 7 oct: App Store y Google Play |
-| Coopenae | sí [V] | sí [V] | **no** el 5 oct; **7 oct: 6 capturas de las tiendas, de mayo de 2021** [V cap] | coopenae.fi.cr bloqueado; 7 oct: App Store y Google Play |
+| BAC Banca Móvil | sí [V] | sí [V] | sí, 7 pasos de SINPE Móvil (marzo 2025); **6 oct: 6 capturas de las tiendas** [V cap] | baccredomatic.com/es-cr, página SINPE Móvil; 6 oct: App Store y Google Play |
+| BCR Móvil | sí [V] | sí [V] | sí, 3 pantallas de Android (inicio de sesión y registro; fecha desconocida, se ven viejas); **6 oct: 6 capturas de las tiendas, también viejas** [V cap] | bancobcr.com, «Afiliación desde BCR Móvil»; 6 oct: App Store y Google Play |
+| BN Móvil | sí [V] | sí [V] | **no** el 5 oct; **6 oct: 8 capturas de las tiendas** (las 3 de Play repiten las de App Store) [V cap] | bncr.fi.cr no responde; 6 oct: App Store y Google Play |
+| Banca Móvil BPDC (Popular) | sí [V] | sí [V] | sí, 8 imágenes de tienda (oct. 2025), 4 guías PDF (dic. 2025), anuncio de comprobante (mar. 2026); **6 oct: 9 capturas de las tiendas, las mismas imágenes de oct. 2025** [V cap] | bancopopular.fi.cr; 6 oct: App Store y Google Play |
+| Davivienda Costa Rica | sí [V] | sí [V] | **no** el 5 oct; **6 oct: 6 capturas de las tiendas, de 2023** [V cap] | davivienda.cr bloqueado; 6 oct: App Store y Google Play |
+| Promerica Móvil | sí, app nueva [V] | sí [V] | **no** el 5 oct; **6 oct: 9 capturas de las tiendas** [V cap] | promerica.fi.cr bloqueado; 6 oct: App Store y Google Play |
+| DAVIbank CR (antes Scotiabank) | sí [V] | sí [V] | **no** el 5 oct; **6 oct: 8 capturas de las tiendas, de 2023** [V cap] | davibank.cr y scotiabankcr.com bloqueados; 6 oct: App Store y Google Play |
+| Coopenae | sí [V] | sí [V] | **no** el 5 oct; **6 oct: 6 capturas de las tiendas, de mayo de 2021** [V cap] | coopenae.fi.cr bloqueado; 6 oct: App Store y Google Play |
 
-*7 oct: con las capturas de las tiendas se vieron las 8 apps, más Tabs y Desdeuda (75 capturas en total). Son de venta y varias viejas; detalle en «Con capturas».*
+*6 oct: con las capturas de las tiendas se vieron las 8 apps, más Tabs y Desdeuda (75 capturas en total). Son de venta y varias viejas; detalle en «Con capturas».*
 
 Ojo: las pantallas de BCR vienen de una página de ayuda sin fecha; por la barra de Android y el estilo se ven de hace varios años [I]. No son la app de hoy en parte: la versión 2.35.0 (5 sep. 2025) dice «Se agrega la opción "Regístrese" en la pantalla principal» y «Reorganización de los elementos en la navegación inferior» [V, historial de App Store].
 
@@ -70,7 +70,7 @@ Los puntos rojos en las imágenes de BAC son marcas del tutorial (dónde tocar),
 
 Cada fila: criterio · qué vi · nota de 1 a 5. «s/d» = sin datos para poner nota.
 
-*7 oct: estas tablas quedan como estaban el 6 oct. Lo visto en las capturas de las tiendas, y las notas que eso cambia, está en «Con capturas» y en la Tabla final.*
+*6 oct: estas tablas quedan como estaban el 6 oct. Lo visto en las capturas de las tiendas, y las notas que eso cambia, está en «Con capturas» y en la Tabla final.*
 
 ### BAC Credomatic · Banca Móvil
 
@@ -196,38 +196,38 @@ Cada fila: criterio · qué vi · nota de 1 a 5. «s/d» = sin datos para poner 
 
 | App | Claridad | Texto | Jerarquía | Movimiento | Tono | Accesib. | Oscuro | Primer uso | Reseñas | Evidencia en una línea |
 |---|---|---|---|---|---|---|---|---|---|---|
-| BAC | 4 | 4→3 [V cap] | 3 | s/d | 3 | 2 | s/d | 3 | 5 | Pantallas de una sola pregunta; saldo a la derecha con céntimos chicos; 4,5/4,7 · 7 oct: sin número grande arriba y saluda con el nombre [V cap] |
-| BCR | 2 | 3 | 3 [V cap] | s/d | 3 | 3 | 4 | 1 | 3 | Único con modo nocturno; registro de 6 pasos más otra app de clave · 7 oct: ₡636.676,33 y botón rojo al centro, en capturas viejas [V cap] |
-| BN | 3 [V cap] | 3 [V cap] | 3 [V cap] | s/d | 5→3 [V cap] | 1 | s/d | 2 | 1 | Voseo de punta a punta; letra grande tapa pasos; 2,6 en Play con 46 mil · 7 oct: el voseo es de la ficha; la app habla de usted («¿Olvidó su contraseña?», «Afíliese») [V cap] |
-| Popular | 2 | 2 | 2 | s/d | 3 | 2 | s/d | 2 | 2 | Acordeones y tres puntitos; saldo chico y gris; «hay que adivinar» · 7 oct: las capturas de las tiendas son las mismas ya vistas [V cap] |
-| Davivienda | 3 [V cap] | 2 [V cap] | 3 [V cap] | s/d | 3 | 2 [V cap] | s/d | s/d | 1 | Apps aparte de token y de SINPE Móvil (si hacen falta: [I]); 1,4 en iOS · 7 oct: anuncio con foto en el inicio, ~51–58 palabras; capturas de 2023 [V cap] |
-| Promerica | 4 [V cap] | 3 [V cap] | 4 [V cap] | s/d | 4→3 [V cap] | 3 [V cap] | s/d | 3 | 3 | Voseo, ocultar saldos, gráfico de deudas; 4,2 iOS y 2,0 Play · 7 oct: cifra grande y un solo botón; la app habla de usted [V cap] |
-| DAVIbank | 3 [V cap] | 3 [V cap] | 3 [V cap] | s/d | 3 | 3 [V cap] | s/d | 2 | 3 | Token aparte; etiquetas con la fecha de pago · 7 oct: dos formatos de monto en la misma pantalla; capturas de 2023 [V cap] |
-| Coopenae | 3 [V cap] | 2 [V cap] | 3 [V cap] | s/d | 2 | 3 [V cap] | s/d | s/d (solo se ve el ingreso de 2021) [V cap] | 2 | Usted y tú mezclados; quitó el saldo en tránsito · 7 oct: la app habla de tú; capturas de mayo de 2021 (V. 3.0.0.3) [V cap] |
+| BAC | 4 | 4→3 [V cap] | 3 | s/d | 3 | 2 | s/d | 3 | 5 | Pantallas de una sola pregunta; saldo a la derecha con céntimos chicos; 4,5/4,7 · 6 oct: sin número grande arriba y saluda con el nombre [V cap] |
+| BCR | 2 | 3 | 3 [V cap] | s/d | 3 | 3 | 4 | 1 | 3 | Único con modo nocturno; registro de 6 pasos más otra app de clave · 6 oct: ₡636.676,33 y botón rojo al centro, en capturas viejas [V cap] |
+| BN | 3 [V cap] | 3 [V cap] | 3 [V cap] | s/d | 5→3 [V cap] | 1 | s/d | 2 | 1 | Voseo de punta a punta; letra grande tapa pasos; 2,6 en Play con 46 mil · 6 oct: el voseo es de la ficha; la app habla de usted («¿Olvidó su contraseña?», «Afíliese») [V cap] |
+| Popular | 2 | 2 | 2 | s/d | 3 | 2 | s/d | 2 | 2 | Acordeones y tres puntitos; saldo chico y gris; «hay que adivinar» · 6 oct: las capturas de las tiendas son las mismas ya vistas [V cap] |
+| Davivienda | 3 [V cap] | 2 [V cap] | 3 [V cap] | s/d | 3 | 2 [V cap] | s/d | s/d | 1 | Apps aparte de token y de SINPE Móvil (si hacen falta: [I]); 1,4 en iOS · 6 oct: anuncio con foto en el inicio, ~51–58 palabras; capturas de 2023 [V cap] |
+| Promerica | 4 [V cap] | 3 [V cap] | 4 [V cap] | s/d | 4→3 [V cap] | 3 [V cap] | s/d | 3 | 3 | Voseo, ocultar saldos, gráfico de deudas; 4,2 iOS y 2,0 Play · 6 oct: cifra grande y un solo botón; la app habla de usted [V cap] |
+| DAVIbank | 3 [V cap] | 3 [V cap] | 3 [V cap] | s/d | 3 | 3 [V cap] | s/d | 2 | 3 | Token aparte; etiquetas con la fecha de pago · 6 oct: dos formatos de monto en la misma pantalla; capturas de 2023 [V cap] |
+| Coopenae | 3 [V cap] | 2 [V cap] | 3 [V cap] | s/d | 2 | 3 [V cap] | s/d | s/d (solo se ve el ingreso de 2021) [V cap] | 2 | Usted y tú mezclados; quitó el saldo en tránsito · 6 oct: la app habla de tú; capturas de mayo de 2021 (V. 3.0.0.3) [V cap] |
 
 «s/d» en Movimiento para todas: con imágenes fijas no se puede juzgar una animación. Todo lo visual: **no comprobado en iPhone**.
 
-*7 oct: «[V cap]» = nota puesta o cambiada con las capturas de las tiendas; «5→3» = nota del 6 oct → nota con capturas. Oscuro sigue s/d, salvo el 4 de BCR, que viene de la ficha; ninguna captura muestra su «Modo nocturno». Las capturas de los bancos son todas claras, y eso no prueba que no lo tengan. Las notas de Coopenae (capturas de 2021), Davivienda y DAVIbank (2023) y BCR (viejas, sin fecha) pueden no ser la app de hoy. Tabs y Desdeuda van aparte, en «Con capturas». BAC Texto 4→3: con capturas, el inicio trae ~31 palabras y 10 cifras, como Promerica y BN (3).*
+*6 oct: «[V cap]» = nota puesta o cambiada con las capturas de las tiendas; «5→3» = nota del 6 oct → nota con capturas. Oscuro sigue s/d, salvo el 4 de BCR, que viene de la ficha; ninguna captura muestra su «Modo nocturno». Las capturas de los bancos son todas claras, y eso no prueba que no lo tengan. Las notas de Coopenae (capturas de 2021), Davivienda y DAVIbank (2023) y BCR (viejas, sin fecha) pueden no ser la app de hoy. Tabs y Desdeuda van aparte, en «Con capturas». BAC Texto 4→3: con capturas, el inicio trae ~31 palabras y 10 cifras, como Promerica y BN (3).*
 
 ## Lo que la gente tica ya conoce y espera
 
 Esto define qué le va a parecer «normal» a nuestro público. Para cada cosa digo cómo está Homecoming hoy (copia v7.55).
 
-1. **Montos con ₡, coma de miles y punto decimal** (₡3,584,711.37 en Popular; ₡10,608.45 en BAC) [V]. Homecoming escribe `₡` + `toLocaleString('en-US')` y redondea a colones enteros [V, `money` en la copia de `index.html`]. **Coincide.** Los bancos muestran céntimos; nosotros no, y para horas de vida está bien [I]. *7 oct: dentro de las apps también conviven los dos formatos: BCR escribe ₡636.676,33 y DAVIbank pone «¢1.200.000.00» y «¢383,082.40» en la misma pantalla; BAC, BN, Davivienda, Promerica y Coopenae usan coma de miles [V cap]. «Coincide» vale para la mayoría, no para todos. El símbolo también cambia («¢» en varias apps) y una pantalla que parece la Cartera del iPhone usa punto de miles: ver «Qué cambia respecto a lo que se dijo por texto», punto 4 [V cap; que sea la Cartera: I].*
+1. **Montos con ₡, coma de miles y punto decimal** (₡3,584,711.37 en Popular; ₡10,608.45 en BAC) [V]. Homecoming escribe `₡` + `toLocaleString('en-US')` y redondea a colones enteros [V, `money` en la copia de `index.html`]. **Coincide.** Los bancos muestran céntimos; nosotros no, y para horas de vida está bien [I]. *6 oct: dentro de las apps también conviven los dos formatos: BCR escribe ₡636.676,33 y DAVIbank pone «¢1.200.000.00» y «¢383,082.40» en la misma pantalla; BAC, BN, Davivienda, Promerica y Coopenae usan coma de miles [V cap]. «Coincide» vale para la mayoría, no para todos. El símbolo también cambia («¢» en varias apps) y una pantalla que parece la Cartera del iPhone usa punto de miles: ver «Qué cambia respecto a lo que se dijo por texto», punto 4 [V cap; que sea la Cartera: I].*
 2. **El comprobante tipo tiquete** con borde dentado, y mandarlo por WhatsApp [V]. Es el «papelito» que la gente reconoce como prueba de pago [I]. Homecoming ya tiene un «recibo» y un papelito; ese lenguaje visual va con lo que la gente conoce [I].
-3. **El ✓ verde con «con éxito»** al terminar algo (BAC) [V]. Es la señal de «listo» que la gente espera [I]. *7 oct: también BN, dentro de la app («¡LISTO CARLOS!» con ✓) [V cap]. DAVIbank dibuja un comprobante como tiquete con ✓, pero en una imagen de venta, no en una pantalla de la app [V cap]; su comprobante real: [NV].*
-4. **El saludo con el nombre:** «¡Hola MARIA!» (Popular) [V]; BAC saluda «Buenas tardes», sin nombre [V]. Homecoming: «Hola, {nombre}». **Coincide.** *7 oct: dentro de la app BAC sí saluda con el nombre: «Buenos días, Ana» [V cap, Play]. Davivienda: «Hola, Viviana» [V cap].*
-5. **Una barra abajo con un botón grande al centro** para la acción principal: «Transferir o pagar» (BAC) y «BP+» (Popular) [V]. Homecoming tiene 4 pestañas iguales [V, código de la copia v7.55]. No digo que haya que cambiarlo; digo que la gente está acostumbrada a ese botón central [I]. *7 oct: corregido en parte. El botón grande al centro lo tienen BAC (sitio del banco), BCR, Popular y BN en el ingreso; Davivienda (5), Coopenae (4) y BN adentro (4) usan pestañas iguales, como Homecoming [V cap]. Es una de dos costumbres, no la regla.*
-6. **El saldo a la derecha de cada fila, no un número gigante arriba.** Popular arranca con la lista de cuentas [V, guía]; BAC, [NV] (la imagen solo muestra el final de la lista). El número grande de Homecoming (la deuda en horas) es **distinto** de lo que ven en su banco. Eso puede ser bueno (se nota) o confundir («¿esto es mi saldo?»). Hay que probarlo con personas [I]. *7 oct: BAC visto: saludo y lista, sin número grande arriba [V cap]. Promerica sí pone una cifra grande (₡430,000.00) con rótulo chico, y las dos apps de deudas también: Tabs un monto, Desdeuda una fecha («marzo de 2027») [V cap].*
+3. **El ✓ verde con «con éxito»** al terminar algo (BAC) [V]. Es la señal de «listo» que la gente espera [I]. *6 oct: también BN, dentro de la app («¡LISTO CARLOS!» con ✓) [V cap]. DAVIbank dibuja un comprobante como tiquete con ✓, pero en una imagen de venta, no en una pantalla de la app [V cap]; su comprobante real: [NV].*
+4. **El saludo con el nombre:** «¡Hola MARIA!» (Popular) [V]; BAC saluda «Buenas tardes», sin nombre [V]. Homecoming: «Hola, {nombre}». **Coincide.** *6 oct: dentro de la app BAC sí saluda con el nombre: «Buenos días, Ana» [V cap, Play]. Davivienda: «Hola, Viviana» [V cap].*
+5. **Una barra abajo con un botón grande al centro** para la acción principal: «Transferir o pagar» (BAC) y «BP+» (Popular) [V]. Homecoming tiene 4 pestañas iguales [V, código de la copia v7.55]. No digo que haya que cambiarlo; digo que la gente está acostumbrada a ese botón central [I]. *6 oct: corregido en parte. El botón grande al centro lo tienen BAC (sitio del banco), BCR, Popular y BN en el ingreso; Davivienda (5), Coopenae (4) y BN adentro (4) usan pestañas iguales, como Homecoming [V cap]. Es una de dos costumbres, no la regla.*
+6. **El saldo a la derecha de cada fila, no un número gigante arriba.** Popular arranca con la lista de cuentas [V, guía]; BAC, [NV] (la imagen solo muestra el final de la lista). El número grande de Homecoming (la deuda en horas) es **distinto** de lo que ven en su banco. Eso puede ser bueno (se nota) o confundir («¿esto es mi saldo?»). Hay que probarlo con personas [I]. *6 oct: BAC visto: saludo y lista, sin número grande arriba [V cap]. Promerica sí pone una cifra grande (₡430,000.00) con rótulo chico, y las dos apps de deudas también: Tabs un monto, Desdeuda una fecha («marzo de 2027») [V cap].*
 7. **Ver lo que gasté hoy.** Tres apps reciben quejas por quitar el saldo «en tránsito» o «flotante» [V]. La gente quiere ver al instante cuánto le queda. Calza con «lo que te queda» de Tu plata [I].
 8. **Lo que la gente odia:** códigos y tokens para pagar algo chiquito, otra app aparte para la clave, menús de tres puntitos, cambios de diseño que mueven lo que ya sabían usar [V, reseñas]. Homecoming no pide claves para usarse. Eso es una ventaja real frente a los bancos; cuidarla [I].
-9. **Voseo:** BN, Promerica, la web de BAC y los anuncios de Popular y BCR ya hablan de vos [V]. El voseo de Homecoming no va a sonar raro. Hasta los bancos de «usted» lo usan en sus anuncios [V]. *7 oct: dentro de la app, ninguno de los 8 vosea en lo que se ve. BN y Promerica hablan de usted en sus pantallas («¿Olvidó su contraseña?», «Seleccione su método de ingreso»); Coopenae, de tú [V cap]. El voseo está en las fichas de BN y Promerica y en los títulos de venta de Promerica; los de BN dicen «pensado para usted».*
+9. **Voseo:** BN, Promerica, la web de BAC y los anuncios de Popular y BCR ya hablan de vos [V]. El voseo de Homecoming no va a sonar raro. Hasta los bancos de «usted» lo usan en sus anuncios [V]. *6 oct: dentro de la app, ninguno de los 8 vosea en lo que se ve. BN y Promerica hablan de usted en sus pantallas («¿Olvidó su contraseña?», «Seleccione su método de ingreso»); Coopenae, de tú [V cap]. El voseo está en las fichas de BN y Promerica y en los títulos de venta de Promerica; los de BN dicen «pensado para usted».*
 10. **Recordar la fecha de pago:** DAVIbank ya pone etiquetas con la fecha de pago de préstamos y tarjetas [V]. Los recordatorios de Homecoming van por el mismo lado.
 11. **«Compra aprobada»:** no pude ver el texto real de los avisos de compra (SMS, correo o notificación) de ningún banco. La página de ayuda de BAC está bloqueada. **[NV]**. No lo usés como dato hasta verlo en un teléfono. A4 sí tiene texto real de correos de compra de BAC.
 
-## Con capturas (7 oct 2026)
+## Con capturas (6 oct 2026)
 
-**Qué hice.** El 7 oct bajé otra vez las fichas de App Store CR (`apps.apple.com/cr/app/id…`, 9 apps) y de Google Play (`gl=CR`, `hl=es_419`, 10 apps). De cada ficha saqué las direcciones de las capturas en el orden del carrusel y bajé las tres primeras de cada tienda: 57 imágenes. Donde esas tres no mostraban el inicio, bajé algunas más: BN 4–5, Popular 4–6, Promerica 4–6 y DAVIbank 4–5 en App Store; Tabs 4–5 y Desdeuda 4–9 en Play. Las miré una por una, con acercamientos donde la letra era chica [V cap]. Respondieron `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com`; no hizo falta `is2`, `is5` ni `lh3`.
+**Qué hice.** El 6 oct bajé otra vez las fichas de App Store CR (`apps.apple.com/cr/app/id…`, 9 apps) y de Google Play (`gl=CR`, `hl=es_419`, 10 apps). De cada ficha saqué las direcciones de las capturas en el orden del carrusel y bajé las tres primeras de cada tienda: 57 imágenes. Donde esas tres no mostraban el inicio, bajé algunas más: BN 4–5, Popular 4–6, Promerica 4–6 y DAVIbank 4–5 en App Store; Tabs 4–5 y Desdeuda 4–9 en Play. Las miré una por una, con acercamientos donde la letra era chica [V cap]. Respondieron `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com`; no hizo falta `is2`, `is5` ni `lh3`.
 
 **Ojo con lo que son.** Capturas de venta: datos de ejemplo, camino feliz, casi todas dentro de un teléfono dibujado y con un título de venta encima. Varias son viejas:
 
@@ -310,7 +310,7 @@ No van en la Tabla final: no son bancos y no revisé sus reseñas aquí. Desdeud
 
 ### Imágenes nuevas (recortes de capturas de las tiendas)
 
-Todas JPG, calidad 80, de 420 px de ancho o menos. Las direcciones son las que bajé el 7 oct (pueden cambiar si el banco sube capturas nuevas).
+Todas JPG, calidad 80, de 420 px de ancho o menos. Las direcciones son las que bajé el 6 oct (pueden cambiar si el banco sube capturas nuevas).
 
 | Archivo | Tamaño | Qué muestra | Fuente |
 |---|---|---|---|
@@ -346,13 +346,13 @@ Son material público de venta de cada banco o desarrollador, recortado a la par
 | 10 | La República: «Nueva app de Banco Promerica acelera…» (jun. 2025) | periódico, con datos del banco | Repite cifras del banco sin verificarlas | No | Sí |
 | 11 | Resúmenes del buscador sobre Davivienda y BN | buscador | Mezcla versiones y países | No | No, solo el resumen [R]; no usé nada de ahí que no estuviera en las fichas |
 | 12 | Copia v7.55 de `app/index.html` (función `money`) | Homecoming | — | Sí | Sí, solo las líneas de formato |
-| 13 | Capturas de App Store CR de las 8 apps y de Tabs (`is1-ssl.mzstatic.com`), bajadas el 7 oct: las 3 primeras de cada una y algunas más | Apple; las hace cada banco o desarrollador | Venta: camino feliz, datos de ejemplo, a veces de hace años (Coopenae 2021; Davivienda y DAVIbank 2023) | Sí, para cómo se veía la app al hacerlas | Sí, las miré todas [V cap] |
-| 14 | Capturas de Google Play (`play-lh.googleusercontent.com`, `gl=CR`) de las 8 apps, Tabs y Desdeuda, bajadas el 7 oct | Google; cada banco o desarrollador | Igual. En 5 bancos repiten las de App Store | Sí | Sí, las miré todas [V cap] |
-| 15 | Fichas de App Store CR (9) y de Google Play (10) bajadas otra vez el 7 oct, solo para sacar las direcciones y el orden de las capturas; Tabs `id6794978180` y `co.ripwallet.tabs`; Desdeuda `app.desdeuda` | Apple y Google | Igual que 1 y 2 | Sí | Sí, HTML completo; el texto de Tabs y Desdeuda ya lo habían leído vanguardia 3 y D4 |
+| 13 | Capturas de App Store CR de las 8 apps y de Tabs (`is1-ssl.mzstatic.com`), bajadas el 6 oct: las 3 primeras de cada una y algunas más | Apple; las hace cada banco o desarrollador | Venta: camino feliz, datos de ejemplo, a veces de hace años (Coopenae 2021; Davivienda y DAVIbank 2023) | Sí, para cómo se veía la app al hacerlas | Sí, las miré todas [V cap] |
+| 14 | Capturas de Google Play (`play-lh.googleusercontent.com`, `gl=CR`) de las 8 apps, Tabs y Desdeuda, bajadas el 6 oct | Google; cada banco o desarrollador | Igual. En 5 bancos repiten las de App Store | Sí | Sí, las miré todas [V cap] |
+| 15 | Fichas de App Store CR (9) y de Google Play (10) bajadas otra vez el 6 oct, solo para sacar las direcciones y el orden de las capturas; Tabs `id6794978180` y `co.ripwallet.tabs`; Desdeuda `app.desdeuda` | Apple y Google | Igual que 1 y 2 | Sí | Sí, HTML completo; el texto de Tabs y Desdeuda ya lo habían leído vanguardia 3 y D4 |
 
 ## Hosts bloqueados
 
-*7 oct: `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` ya responden (Wilmer los abrió) y de ahí salen las capturas de «Con capturas». `is2-ssl`, `is5-ssl` y `lh3` conectan (la raíz da un error del propio servidor, no del proxy), pero no hicieron falta. Lo demás de esta lista no lo volví a probar.*
+*6 oct: `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` ya responden (Wilmer los abrió) y de ahí salen las capturas de «Con capturas». `is2-ssl`, `is5-ssl` y `lh3` conectan (la raíz da un error del propio servidor, no del proxy), pero no hicieron falta. Lo demás de esta lista no lo volví a probar.*
 
 - `itunes.apple.com` (búsqueda de Apple): 403.
 - `is1-ssl.mzstatic.com`, `is2-ssl.mzstatic.com`, `is5-ssl.mzstatic.com` (**capturas de App Store**): 403, también por WebFetch.
@@ -367,18 +367,18 @@ Son material público de venta de cada banco o desarrollador, recortado a la par
 
 ## Lo que no sé
 
-- Cómo se ven hoy BN, Davivienda, Promerica, DAVIbank y Coopenae. El 5 oct no vi ni una pantalla. *7 oct: ya se ven en las capturas de las tiendas, pero son de venta y varias viejas (Coopenae de 2021; Davivienda y DAVIbank de 2023). Cómo se ven **hoy** sigue [NV].*
-- Si las pantallas de BCR que vi son de la app actual (parecen viejas). *7 oct: las de la tienda también se ven viejas (iPhone con muesca, la misma foto de Río Celeste) [V cap].*
+- Cómo se ven hoy BN, Davivienda, Promerica, DAVIbank y Coopenae. El 5 oct no vi ni una pantalla. *6 oct: ya se ven en las capturas de las tiendas, pero son de venta y varias viejas (Coopenae de 2021; Davivienda y DAVIbank de 2023). Cómo se ven **hoy** sigue [NV].*
+- Si las pantallas de BCR que vi son de la app actual (parecen viejas). *6 oct: las de la tienda también se ven viejas (iPhone con muesca, la misma foto de Río Celeste) [V cap].*
 - Si las pantallas de Popular de las guías (dic. 2025) son del diseño nuevo de enero 2026. El anuncio de marzo 2026 sí es nuevo y se parece.
-- Animaciones de cualquiera de las apps. *7 oct: las capturas tampoco las muestran.*
-- Tamaño real de los botones (44 px) y contraste medido: solo estimé a ojo en imágenes reducidas. *7 oct: medí cuatro textos en capturas comprimidas (BAC 4,7:1 y 5,5:1; Coopenae 3,7:1; DAVIbank 7,9:1) [I]. No es una medición en el teléfono.*
-- Si BAC tiene modo oscuro hoy. *7 oct: todas sus capturas son claras [V cap]; no prueba que no lo tenga.*
+- Animaciones de cualquiera de las apps. *6 oct: las capturas tampoco las muestran.*
+- Tamaño real de los botones (44 px) y contraste medido: solo estimé a ojo en imágenes reducidas. *6 oct: medí cuatro textos en capturas comprimidas (BAC 4,7:1 y 5,5:1; Coopenae 3,7:1; DAVIbank 7,9:1) [I]. No es una medición en el teléfono.*
+- Si BAC tiene modo oscuro hoy. *6 oct: todas sus capturas son claras [V cap]; no prueba que no lo tenga.*
 - El texto real de «Compra aprobada» y de los avisos de SINPE recibido.
 - Si los números cortos de SMS de 2022 siguen igual.
 - Por qué Promerica tiene 4,2 en iOS y 2,0 en Play.
-- (7 oct) Si la barra de abajo de BCR que sale en la tienda es la de hoy: la versión 2.35.0 la reorganizó.
-- (7 oct) Por qué Tabs escribe los montos con coma de miles en App Store y con punto en Play; supongo que es el idioma del teléfono [I].
-- (7 oct) Qué hacen Tabs y Desdeuda más allá de sus capturas (no las instalé).
+- (6 oct) Si la barra de abajo de BCR que sale en la tienda es la de hoy: la versión 2.35.0 la reorganizó.
+- (6 oct) Por qué Tabs escribe los montos con coma de miles en App Store y con punto en Play; supongo que es el idioma del teléfono [I].
+- (6 oct) Qué hacen Tabs y Desdeuda más allá de sus capturas (no las instalé).
 - Todo lo visual: **no comprobado en iPhone**.
 
 ## Cómo llegué aquí
@@ -389,6 +389,6 @@ Son material público de venta de cada banco o desarrollador, recortado a la par
 - **Sesgos posibles:** Popular quedó como el más revisado solo porque su sitio responde; eso puede hacer que se vea peor que otros que no pude ver. BAC sale bien porque tiene buena nota y buen tutorial: el tutorial es marketing. Y tiendo a premiar el voseo porque es lo que Homecoming usa.
 - **Skills:** no cargué ninguno. Es un informe Markdown dentro de `docs/` para la síntesis del flujo de trabajo, no una página ni un documento para compartir; `artifact-design`, `docx` y `dataviz` no aplicaban (no hay gráfico).
 - **Revisión independiente:** no corrió sobre este informe; queda para el cierre del flujo de trabajo (regla 12).
-- **7 oct, con capturas.** Supuse que el orden de las imágenes en el HTML es el del carrusel (salen así en la página) y que una captura de venta muestra la app de cuando se hizo, no la de hoy. Pesé más lo que se lee en la pantalla del teléfono que el título de venta. Dudas: los conteos de palabras son a mano y aproximados; el contraste salió de JPG comprimidos; tres apps muestran capturas de 2021 a 2023. Sesgos: buscaba diferencias con lo dicho por texto, y eso me hace notar más las correcciones que lo que se confirma. Desdeuda me llamó la atención por lo parecida a Homecoming: puedo estar sobrevalorándola.
-- **Skills (7 oct):** ninguno. Es una edición de un informe Markdown en `docs/`; `dataviz` no aplica (no hay gráfico) y `artifact-design` tampoco (no es una página).
-- **Revisión independiente (7 oct):** tampoco corrió sobre esta ampliación; queda para el cierre (regla 12).
+- **6 oct, con capturas.** Supuse que el orden de las imágenes en el HTML es el del carrusel (salen así en la página) y que una captura de venta muestra la app de cuando se hizo, no la de hoy. Pesé más lo que se lee en la pantalla del teléfono que el título de venta. Dudas: los conteos de palabras son a mano y aproximados; el contraste salió de JPG comprimidos; tres apps muestran capturas de 2021 a 2023. Sesgos: buscaba diferencias con lo dicho por texto, y eso me hace notar más las correcciones que lo que se confirma. Desdeuda me llamó la atención por lo parecida a Homecoming: puedo estar sobrevalorándola.
+- **Skills (6 oct):** ninguno. Es una edición de un informe Markdown en `docs/`; `dataviz` no aplica (no hay gráfico) y `artifact-design` tampoco (no es una página).
+- **Revisión independiente (6 oct):** tampoco corrió sobre esta ampliación; queda para el cierre (regla 12).
