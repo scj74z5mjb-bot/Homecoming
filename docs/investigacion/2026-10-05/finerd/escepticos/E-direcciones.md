@@ -5,7 +5,7 @@ Fecha: 2026-10-06. Revisé `E-direcciones.md` en la versión del commit `a87ef93
 Lo que corrí:
 - `verificar-maq.py` y `medir-maq.py E1 E2 E3`, y `--romper`.
 - Mis medidas en Chromium (`esc-E/medir-esc.py`, `palabras.py`): tamaños calculados, alto de página, dónde empieza la primera deuda, «Ya pagué» a 320 × 568, qué texto tapa «Más abajo» y cuántas palabras hay en la primera pantalla.
-- Las pruebas del repo del commit de la copia (`e6f8b37`, v7.55) contra la base, E1, E2 y E3, en el mismo contenedor: `botonestest`, `margenestest`, `v725test`, `v727test`, `v729test`, `v734test`, `invariantes`, `journey`, `cuotastest`, `hoytest` y `achtest` (base, E1 y E2), y los casos `r7-08` y `r2-04` de `v751`. Salidas en `esc-E/salida/`.
+- Las pruebas del repo del commit de la copia (`e6f8b37`, v7.55) contra la base, E1, E2 y E3, en el mismo contenedor: `botonestest`, `margenestest`, `v725test`, `v727test`, `v729test`, `v734test`, `invariantes`, `journey`, `cuotastest`, `hoytest` y `achtest` (base, E1 y E2), `iniciotest` y `qtest` (E1), y los casos `r7-08` y `r2-04` de `v751`. Salidas en `esc-E/salida/`.
 - Los scripts de `maquetas/E1` y `maquetas/E2` sobre una copia limpia de la v7.55, para ver si reproducen las maquetas.
 
 **No comprobado en iPhone ni en Safari real.** Todo lo mío es Chromium.
@@ -84,6 +84,7 @@ Lo que corrí:
 | `cuotastest` | pasa | **falla** (línea de cuotas en Hoy) | **falla** (ídem) | **falla** (grupo en Deudas) |
 | `hoytest` | pasa | **falla** (`.runway`) | **falla** | pasa (su agente) |
 | `achtest` | pasa | **falla** (`#hoursCard .dato`) | **falla** | pasa (su agente) |
+| `iniciotest` | falla solo k3, por el servidor (su agente) | **falla** 1 caso (c4: «Horas a casa» en Hoy) | — | **falla** 18 casos (su agente) |
 | `v751` `r7-08` | pasa | pasa | **falla** | — |
 | `v751` `r2-04` | pasa | **falla** (« · ») | **falla** | **falla** |
 
