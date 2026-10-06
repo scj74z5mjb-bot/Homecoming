@@ -31,7 +31,7 @@ async def main():
     await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(200); await pg.click('#planCard .wz-tap >> nth=0'); await pg.wait_for_timeout(300)
     s=await atras(pg); R['back_closes_sheet']=s['tab']=='debts' and not s['sheet']
     s=await atras(pg); R['back_tab_to_today']=s['tab']=='today' and s['h']==0
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(300)   # spec 6l T4d: Ajustes es una pantalla; su «‹ Atrás» es el cierre visible (antes la X de la hoja)
     R['x_lowers_history']=(await pg.evaluate(ST))['state']==0
     await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(300); await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300)
     n=await pg.evaluate("S.payments.length"); s=await atras(pg)
@@ -43,7 +43,7 @@ async def main():
     await atras(pg); await atras(pg); s=await atras(pg); R['back_wizard_exits_unchanged']=s['wiz'] is None and s['tab']=='debts'
     await pg.go_forward(); await pg.wait_for_timeout(300); s=await pg.evaluate(ST); R['forward_ignored']=s['wiz'] is None and s['h']==1
     L0=await pg.evaluate("history.length")
-    for i in range(30): await pg.evaluate("shSettings()"); await pg.wait_for_timeout(20); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(50)
+    for i in range(30): await pg.evaluate("shSettings()"); await pg.wait_for_timeout(20); await pg.evaluate("setClose()"); await pg.wait_for_timeout(50)   # spec 6l T4d
     await pg.wait_for_timeout(300); R['history_does_not_grow']=await pg.evaluate("history.length")<=L0
     await pg.reload(); await pg.wait_for_timeout(500); R['reload_at_base']=(await pg.evaluate(ST))['state']==0
     R['errors_nav']=errs; await ctx.close()
