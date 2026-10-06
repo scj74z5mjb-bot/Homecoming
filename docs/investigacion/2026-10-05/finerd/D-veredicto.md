@@ -101,6 +101,7 @@ Lo que se repite en lo premiado por Apple 2023–2026 (en al menos dos de los cu
 | Un botón para salir de las hojas; nada de gestos escondidos (IDEO.org, NN/g, CGAP) | «Ya pagué» se cierra arrastrando, tocando lo oscuro o con atrás; sin «Cancelar» | [V código] |
 | Palabra junto a cada ícono (NN/g, CGAP 7) | El sol y el engranaje van sin palabra | [V capturas] |
 | Esconder los montos con un toque (CGAP 21; Yape, Promerica, Revolut, finerd) | No existe | [V código] |
+| Dónde va el dibujo en las apps de plata (vanguardia 7): en mensajes y momentos, no encima del saldo (Monzo, Nubank [R]); «la marca cede ante el contenido» (Apple [V]); donde el arte manda siempre, el personaje es el producto (Finch, Duolingo); lo que dura: paleta corta más línea, un ancla que no cambia, noche hecha aparte, dibujo que explica o festeja; lo que murió: Corporate Memphis; moda: 3D de plastilina, identidad con IA | Ya cumple lo que dura (6 colores, tinta, casa y tarrito como ancla, noche aparte). Umbral para probar, no hecho: un dibujo por pantalla diaria, ≤ ~20 %; Hoy v7.55 ≈1 %, E3 ≈20 % (toca el techo). El papel y el albaricoque ya los usan Airbnb y Cleo: lo que distingue son los dibujos de la casa tica, no la paleta | [V/R · I umbrales] |
 | Lo que se castiga: rediseños que quitan o mueven cosas, cobros sorpresa, ventas dentro | Sin usuarios no hay prueba; Homecoming ya movió cosas (Ahorro → Tu plata; Hoy en v7.52) y E propone más: cuidarlo cuando haya gente | [I] |
 
 Lo que es moda y no prioridad: Liquid Glass, IA dentro del teléfono, resortes de Material 3 Expressive (no está listo para PWA), estética oscura «premium» (vanguardia 3), gamificar el gasto, pestaña de IA y reordenar pestañas (vanguardia 6) [V · I juicio]. Los premios de diseño externos cobran: Red Dot e iF cobran la inscripción y al ganar; Webby cobra la inscripción (US$495) y la entrada a la ceremonia; los montos son [R] y [W]. Un premio no es gente contenta (my.t money, dos Red Dot, 3,7 estrellas) [V]. **No pagar premios** [I].
@@ -128,6 +129,8 @@ Lo que es moda y no prioridad: Liquid Glass, IA dentro del teléfono, resortes d
 7. **Las cuatro de las guías para este público** (vanguardia 6): Deshacer justo después de anotar («Pago anotado. 17 horas a casa. Deshacer» unos segundos; el texto ya existe), «Cancelar» con palabra en las hojas con formulario, palabra junto al sol y al engranaje si cabe a 320 px, y ocultar montos con un toque (preguntarlo en la beta).
 8. **«Sin Excel» en la primera línea** de la ficha o la bienvenida, si algún día hay ficha: lo dicen 6 de las 26 que suben, y es donde vive este público.
 9. **Los logros «meses al día»** que se cortan si falta un mes: ya está como decisión pendiente en el spec contra el §9.
+10. **El arte ocupa el espacio que lo urgente no usa** (vanguardia 7): con un pago pendiente, Hoy como hoy o como E1 (número y «Ya pagué» primero, dibujo chico); cuando «Todo lo de este mes está pagado», la tarjeta de E3 a todo el ancho. El dibujo grande se vuelve premio y nunca tapa la acción.
+11. **Una guía de arte corta en un solo lugar** (grosor de línea, formas, encuadre 60/40, qué no se repite, cómo se hace la noche, quién aprueba): hoy está repartida entre 6c, 6i y los prompts. Y la regla de siempre: un ancla que no cambia (la casa, la puerta del logo, el tarrito) aunque el estilo se actualice.
 
 ---
 

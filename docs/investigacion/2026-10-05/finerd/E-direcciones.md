@@ -128,6 +128,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 - Teclado y lector: las tarjetas se alcanzan con Tab, pero falta que el carrusel siga al foco y diga «2 de 3» [V].
 - Parallax: sutil, no se ve en capturas, y en iPhone un oyente de scroll puede trabarse; aporta poco [I].
 - Peso: el arte definitivo son 4 imágenes nuevas (ventana y mesa, día y noche) en un `index.html` que ya pesa ~5,3 MB [V ESTADO].
+- Toca el techo de arte en una pantalla diaria: ≈20 % de la pantalla contra ≈1 % en v7.55 (umbral para probar, no hecho; vanguardia 7). Las apps de plata con dibujo lo ponen en mensajes y momentos, no encima del saldo; donde el arte manda siempre, el personaje es el producto (Finch, Duolingo) [R/V · I].
 - `color-mix` pide Safari 16.2 o más; en uno viejo el velo queda al 100 % (se lee igual, se ve menos arte) [V].
 
 **Costo: 14–20 h, más el arte.** Spec 1 h; CSS y dibujo bien hechos 2–3 h; carrusel accesible 2 h; parallax medido o quitado 1 h; arte (pedir, integrar día y noche con `herramientas/noche_nueva.py`, medir peso) 2–3 h más tu tiempo; pruebas 4–6 h; revisores 1–2 h.
@@ -183,7 +184,7 @@ Lo que **no** verifiqué: el táctil, el gesto de atrás, el lector de pantalla 
 
 E1, ahora, como base: es lo más barato, lo que menos rompe, ataca las tres cosas «por debajo» de D y no sacrifica el arte. Antes de cerrarla, tres ajustes que salieron de mirarla: «Tu plan» a 32 px para que no compita con «Debés en total»; decidir qué pasa con el aviso de tasa supuesta; y probar las tarjetas sin borde en tu iPhone con el brillo bajo.
 
-E3 no se descarta: la tarjeta de Hoy con el arte a todo el ancho (sobre todo de noche) es lo más «Homecoming» que salió. Yo la probaría con 5 personas como variante de E1, con arte nuevo hecho para eso, y sin el carrusel (que esconde deudas).
+E3 no se descarta: la tarjeta de Hoy con el arte a todo el ancho (sobre todo de noche) es lo más «Homecoming» que salió. Yo la probaría con 5 personas como variante de E1, con arte nuevo hecho para eso, y sin el carrusel (que esconde deudas). Y hay una forma de tener las dos sin pelear (vanguardia 7, idea para el spec): **el arte ocupa el espacio que lo urgente no usa**. Con un pago pendiente, Hoy como E1; cuando «Todo lo de este mes está pagado», la tarjeta de E3 a todo el ancho. El dibujo grande se vuelve premio y nunca tapa «Ya pagué». En la prueba con personas, medir tareas («anotá el pago», «¿cuánto debés?»), no «¿te gusta?»: lo bonito perdona errores de uso (NN/g [V]).
 
 E2 la dejaría como referencia de filas: enseña que cada cosa secundaria cabe en una línea con el monto a la derecha, y que «Hoy cabe en una pantalla» es posible. Pero sin arte, Homecoming pierde lo que D dice que nadie más tiene.
 

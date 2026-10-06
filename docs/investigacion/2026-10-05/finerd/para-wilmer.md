@@ -58,7 +58,7 @@ Lo único que no vimos en ninguna de 26 apps es el arte tico; horas, plan de sal
 *E2, 22–32 h, cabe todo en una pantalla. Pregunta: ¿preferís todo en lista como WhatsApp, aunque Hoy y Deudas se queden sin dibujos?*
 
 ![E3 · Arte adelante, de noche](imagenes/e3-hoy-390-noche.png)
-*E3, 14–20 h más arte nuevo. Pregunta: ¿querés el arte al frente, aunque haya que pedir dibujos nuevos y la tarjeta crezca?*
+*E3, 14–20 h más arte nuevo. Pregunta: ¿querés el arte al frente, aunque haya que pedir dibujos nuevos y la tarjeta crezca? Una salida intermedia: el arte grande solo cuando todo el mes está pagado; con un pago pendiente, el número y el botón primero.*
 
 ![E3 · Deudas en carrusel](imagenes/e3-deudas-390-dia.png)
 *Pregunta: ¿deudas en tarjetas que se pasan de lado, una por vez, o en lista?*
