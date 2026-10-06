@@ -6,7 +6,7 @@ Marcas: [V] fuente primaria leída o imagen vista · [R] solo resumen del buscad
 
 ## En corto
 
-- **El blog abre**, pero es chico y casi no habla de la app. Está hecho en Wix. Tiene 39 entradas, todas del 15 al 17 set 2026, y ninguna después. Se ven 6: 4 en inglés y 2 en ucraniano. Las otras 33 están en 22 idiomas y dan 404, aunque el feed y la lista de entradas las marcan «published». [V]
+- **El blog abre**, pero es chico y casi no habla de la app. Está hecho en Wix. Tiene 39 entradas, todas del 15 al 17 set 2026, y ninguna después. Se ven 6: 4 en inglés y 2 en ucraniano. Las otras 33 están en 22 idiomas y dan 404, aunque 16 salen en el feed y la lista de entradas las marca «published». [V]
 - **No toca lo que A1 y C1 dejaron en [NV].** No dice nada de cómo tradujeron la app, ni de Atajos, Apple Wallet, Apple Pay, notificaciones del banco, iOS 27, OpenAI, servidores, privacidad, precios ni Pro. Ninguna marca de automatizaciones, privacidad o precio cambia. [V] (lo busqué entrada por entrada; no está)
 - **La página «What's New» existe, pero no carga.** Su contenido viene de servidores de Wix que dan 403. Ahí podría estar el historial de versiones. [NV]
 - **Lo único sobre idiomas es indirecto, y es del blog, no de la app.** Una sola entrada (un «prompt» para calcular la jubilación) salió en 24 idiomas: 23 de las 24 lenguas oficiales de la UE (falta el maltés) más ucraniano. Hubo dos tandas. En la segunda salieron 20 versiones en 37 minutos, en grupos de 4 o 5 con 41–42 segundos entre una y otra. Una se llama `test-hr-structure`. Hay errores de letra: en letón, una «ľ» que es del eslovaco; en finés, «tiettää», que no existe; en rumano, ningún diacrítico. [V] Eso calza con traducción automática publicada con un script y sin revisión. [I] Para la app sigue [NV].
@@ -32,7 +32,7 @@ Marcas: [V] fuente primaria leída o imagen vista · [R] solo resumen del buscad
 | `/blog-feed.xml` | feed RSS (últimas 20; armado el 5 oct 06:18 UTC) | 200 [V] |
 | `/sitemap.xml`, `blog-posts-sitemap.xml`, `uk_uk-*.xml` | mapas del sitio | 200; solo listan las 6 visibles [V] |
 | `/_api/communities-blog-node-api/_api/posts` | la lista de entradas que pide la misma página, con el pase de visitante de `/_api/v1/access-tokens` (mismo host, sin cuenta) | 200; 39 entradas con idioma, fechas, resumen corto y vistas [V]. No bajé el texto completo de las ocultas |
-| las 16 URL de traducciones que trae el feed | entradas en otros idiomas | 404 las 16 [V] |
+| las 33 URL de traducciones (16 del feed y 17 armadas con el «slug» de la lista) | entradas en otros idiomas | 404 las 33 [V] |
 
 `/rss.xml` y `/atom.xml` dan 400, y `/feed`, `/rss` y `/feed.xml` dan 404: no existen. No son bloqueos.
 
@@ -51,7 +51,7 @@ Fechas de entrada: primera publicación, en UTC. «Nada» quiere decir que lo bu
 | C1-7 | Sin ruso aunque traen ucraniano; «lo del ruso no es por diseño» | [I] | El blog tampoco tiene ruso, pero sí ucraniano y búlgaro, que usan la misma letra | [I], con más apoyo |
 | C1-8 | Un solo español («Spanish»), sin variante latinoamericana | [V] (app) | Las dos entradas en español son para España: citan «seg-social.es» y «agenciatributaria.es», y tutean. Feed y lista, 16 set 2026 | App: [V], igual. Blog: español de España, [V]. Que la app apunte a España: [NV] |
 | C1-9 | La app sigue el idioma del iPhone | [I] | Nada | [I] |
-| A1-1 | Equipo ucraniano | [I fuerte] | La primera entrada salió en ucraniano (15 set 19:43), 45 min antes que la inglesa. «5 запитань…» también salió antes que su versión en inglés (16 set 19:50 contra 19:54). Pie y feed: «Аналітика та стратегія для вашого фінансового успіху» | [I fuerte], con más apoyo. El idioma no prueba la nacionalidad |
+| A1-1 | Equipo ucraniano | [I fuerte] | La primera entrada salió en ucraniano (15 set 19:43), 45 min antes que la inglesa. «5 запитань…» también salió antes que su versión en inglés (16 set 19:50 contra 19:54). Pie de página: «Аналітика та стратегія для вашого фінансового успіху»; la descripción del feed también está en ucraniano | [I fuerte], con más apoyo. El idioma no prueba la nacionalidad |
 | A1-2 | Fundador: Radomir Novkovich | [R] | Todas firmadas «media04943», un usuario genérico de Wix | [R], igual |
 | A1-3 | MCP de solo lectura o de lectura y escritura | [V] (página mcp) | «It updates next month's budget, applies the decisions I approved». `/post/every-monday-my-budget-reports-to-me`, 17 set 2026 | [V]; confirmado en uso (lo cuenta la empresa) |
 | A1-4 | Detecta suscripciones («Catch unwanted subscriptions») | [V] (pricing) | «the recurring payments finerd has already detected»; ejemplo: un gimnasio que subió US$19 al mes. Misma entrada, 17 set | [V] (marketing) |
@@ -73,7 +73,7 @@ Fechas de entrada: primera publicación, en UTC. «Nada» quiere decir que lo bu
 
 ## Lo que faltó (lo nuevo que el blog cuenta y los informes no tienen)
 
-1. **Qué es el blog.** Está en Wix y empezó el 15 set 2026. Tiene 39 entradas: 4 en inglés, 2 en ucraniano y 33 en otros 22 idiomas. Las 33 aparecen en el feed y en la lista de entradas como «published», pero dan 404. El sitio solo tiene activados inglés y ucraniano. [V] Lo más probable es que Wix oculte las entradas en idiomas que el sitio no tiene activados. [I] La polaca no trae resumen, y la croata se llama `test-hr-structure`. [V] Parece una prueba que quedó publicada. [I]
+1. **Qué es el blog.** Está en Wix y empezó el 15 set 2026. Tiene 39 entradas: 4 en inglés, 2 en ucraniano y 33 en otros 22 idiomas. Las 33 salen en la lista de entradas como «published» (16 también en el feed), pero las 33 dan 404. El sitio solo tiene activados inglés y ucraniano. [V] Lo más probable es que Wix oculte las entradas en idiomas que el sitio no tiene activados. [I] La polaca no trae resumen, y la croata se llama `test-hr-structure`. [V] Parece una prueba que quedó publicada. [I]
 2. **Cómo salieron las 33 traducciones.** Todas son la misma entrada: el prompt de jubilación. [V]
    - Primera tanda: 13 versiones entre el 15 set 20:36 y el 16 set 03:36 UTC, separadas por minutos u horas (alemán, neerlandés, francés, irlandés, lituano, otra vez francés y alemán, español, neerlandés, italiano, sueco, portugués, danés). [V]
    - Segunda tanda: 20 versiones el 16 set entre las 16:08 y las 16:45 UTC. Salieron en grupos con 41–42 s exactos entre una y otra: checo → eslovaco → húngaro → búlgaro; alemán → neerlandés → sueco → danés → finés; francés → español → italiano → portugués; esloveno → griego → letón → estonio. [V] Un ritmo tan parejo es de script, no de una persona. [I]
@@ -262,9 +262,9 @@ Texto nuevo:
 1. **blog.finerd.ai: índice y 6 entradas visibles** (HTML que arma el servidor, bajado con curl y un User-Agent de Safari). Es de la empresa: marketing escrito en primera persona («I'm 34», «I hired a coach»), sin autor con nombre (todo firmado «media04943»). Primaria para lo que publican y cuándo. No sirve para saber si lo que cuentan es cierto. Abierta y leída entera.
 2. **Feed RSS** (`/blog-feed.xml`, las últimas 20 entradas, armado el 5 oct). Primaria para títulos, resúmenes y fechas. Abierto.
 3. **Mapas del sitio** (`/sitemap.xml` y los cinco que enlaza). Primarios. Solo listan las 6 visibles: lo que no está en el mapa no quiere decir que no exista. Abiertos.
-4. **Lista de entradas que pide la misma página** (`/_api/communities-blog-node-api/_api/posts`, con el pase de visitante de `/_api/v1/access-tokens`; mismo host, sin cuenta ni contraseña). Primaria: trae las 39 entradas con idioma, fecha, estado, resumen de ~500 letras y contador de vistas. El contador de vistas es de Wix y no sé cómo cuenta (si filtra robots, por ejemplo). Abierta, dos consultas.
+4. **Lista de entradas que pide la misma página** (`/_api/communities-blog-node-api/_api/posts`, con el pase de visitante de `/_api/v1/access-tokens`; mismo host, sin cuenta ni contraseña). Primaria: trae las 39 entradas con idioma, fecha, estado, resumen de ~500 letras y contador de vistas. El contador de vistas es de Wix y no sé cómo cuenta (si filtra robots, por ejemplo). Abierta: tres consultas (una con otra ruta dio 400).
 5. **Configuración de Wix dentro del HTML** (`wix-viewer-model`). Primaria para saber qué idiomas tiene activados el sitio: inglés y ucraniano. Abierta.
-6. **URL de las 16 traducciones del feed.** Las 16 dan 404 («We Couldn't Find This Page»). Primaria de que no están a la vista.
+6. **URL de las 33 traducciones** (16 del feed y 17 armadas con el «slug» de la lista). Las 33 dan 404 («We Couldn't Find This Page»). Primaria de que no están a la vista.
 7. **«What's New»** (inglés y ucraniano). Primaria de que existe; el contenido no se pudo leer.
 8. **C1 y A1** (este mismo workflow). Son lo que se verifica; no los tomé como fuente de nada nuevo.
 
@@ -295,7 +295,7 @@ No guardé ninguna. El encargo no me dio nombre de archivo para este informe, la
   - Que los 41–42 s vengan de un script es inferencia; también podría ser una persona pegando textos ya listos con un ritmo muy parejo, aunque lo dudo.
   - Los errores de finés y rumano los juzgo sin ser hablante; solo la «ľ» del letón es un hecho objetivo.
   - Que las traducciones del blog digan algo de cómo tradujeron la app es una inferencia débil: son equipos y procesos que pueden ser distintos.
-  - Usar la lista de entradas que pide la propia página es una lectura más honda que abrir la página. Lo hice en el mismo host abierto, sin cuenta, con dos consultas, y no bajé el texto completo de las entradas ocultas. Si Wilmer prefiere que no se haga, se quita y quedan solo las 20 del feed.
+  - Usar la lista de entradas que pide la propia página es una lectura más honda que abrir la página. Lo hice en el mismo host abierto, sin cuenta, con tres consultas, y no bajé el texto completo de las entradas ocultas. Si Wilmer prefiere que no se haga, se quita y quedan solo las 20 del feed.
 - **Sesgos posibles.** Iba buscando señales de traducción por máquina porque C1 ya la sospechaba, y eso pudo hacerme leer de más el patrón. También soy un sistema de IA, y eso me puede inclinar a ver bien la traducción automática. Por eso dejé dicho que es el blog y no la app, y puse los errores.
 - **Skills.** Revisé la lista y no cargué ninguno. Era un informe en Markdown en una ruta fija, sin página, gráfico ni documento para compartir. Los de artefacto, gráficos y documentos no aplicaban.
 - **Revisión independiente.** Este informe no pasó por `revisor-entrega`: le toca a quien cierre el workflow. No toqué `app/`, `pruebas/`, `servidor/`, el spec ni los informes C1 y A1. No hice commit.
