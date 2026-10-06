@@ -65,7 +65,7 @@ No hay dirección elegida: eso lo decide Wilmer con las imágenes de `para-wilme
 6. «¿Cómo funciona esta pantalla?» arriba o al final.
 7. Las horas más grandes en Hoy (6l D2-A ya lo dice; v7.55 las muestra a 17 px) [V].
 8. Deshacer justo donde pasó: «Pago anotado. 17 horas a casa. **Deshacer**» por unos segundos (vanguardia 6; el texto «Deshacer» ya existe).
-9. Un botón «Cancelar» con palabra en las hojas con formulario (hoy «Ya pagué» solo se cierra arrastrando, tocando lo oscuro o con atrás) (vanguardia 6).
+9. Un botón «Cancelar» con palabra en las hojas con formulario y preguntar antes de cerrar una hoja con algo escrito: hoy 23 de las 27 hojas no tienen botón para salir, ninguna pregunta, y arrastrar más de 90 px desde cualquier punto cierra; quien intenta subir el contenido puede perder el monto escrito en «Ya pagué» [I; no comprobado en iPhone] (vanguardia 6 y su escéptico; Apple, guía de hojas).
 10. El arte ocupa el espacio que lo urgente no usa: con pago pendiente, número y «Ya pagué» primero y dibujo chico; con todo el mes pagado, el dibujo a todo el ancho (vanguardia 7).
 11. Una guía de arte corta en un solo lugar (línea, formas, encuadre 60/40, qué no se repite, noche, quién aprueba), juntando 6c, 6i y los prompts; y el ancla que no cambia: la casa, la puerta del logo, el tarrito (vanguardia 7).
 
