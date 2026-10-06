@@ -63,6 +63,7 @@
 | Resultados de la prueba del prototipo | https://claude.ai/artifact/BZButdaEDYUjUm6kB3gnjf | `docs/investigacion/2026-10-02/prototipo-6l/pagina/gen.py` genera el HTML desde `datos.json`; las imágenes y videos salen de los informes |
 | Abanico de opciones de simplificar | https://claude.ai/artifact/6bbHrxc6VnHYDEmVcHSuRe | versión 2, con imágenes embebidas y zoom |
 | Voces (presupuesto, dos rondas) | https://claude.ai/artifact/6ppsezodMUVsdcLKcfsiYF | versión 4 |
+| Investigación finerd («finerd y Homecoming», 6 oct) | https://claude.ai/artifact/Kw4cUxcE3Uzg1FNuaQTcmX | `docs/investigacion/2026-10-05/finerd/pagina/` (`imgs.py` + `build.py` → HTML con 19 imágenes embebidas; texto en `build.py`; publicar a la misma URL) |
 
 El prototipo publicado es la app misma como página principal (sin iframe ni saltos de archivo: la v2 con iframe se iba para abajo en iPhone y la v3 con salto no cargaba en el visor), sin sus etiquetas doctype/html/head/body, sin service worker ni manifiesto. Arriba lleva una barra «Prototipo · no es tu app», un selector A–E de la forma de destacar el monto (arranca en D) y «De cero» con confirmación propia. Las descargas (CSV, .ics, respaldo) no funcionan dentro del visor. **Pendiente de Wilmer:** confirmar en su iPhone que la v5 carga y ya no se va para abajo (la causa nunca se reprodujo), y ver la etiqueta D en el enlace de prueba antes de pasarla a su enlace.
 
