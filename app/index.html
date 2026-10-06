@@ -1417,8 +1417,10 @@ function monthsText(m){if(m<1)return t('less_month');const r=Math.floor(m*10+1e-
    minimum principal = min - insurance, remainder to one debt by method, unused minimums roll over in the same month). */
 const cents=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
 /* spec 6l (D1 = no): lo de más no va a una compra a cuotas (type:'cuotas') mientras haya otra deuda con interés, en los dos órdenes; si solo quedan compras a cuotas, va a la más chica */
+/* spec 6l Q (decidido 5 oct, «dale a todo»): lo de más nunca va a «Faltan de anotar» (la deuda de la bienvenida, onb:true) mientras quede una deuda tuya con saldo:
+   va de última, después de tus compras a cuotas aunque cobre intereses, y recibe solo su pago (la vuelta de los mínimos). mathcheck.py hace lo mismo */
 function rank(ds,method){const idx=[];for(let i=0;i<ds.length;i++)if(ds[i].balance>.005)idx.push(i);
-  const hot=idx.some(i=>ds[i].apr>0),c=i=>hot&&ds[i].type==='cuotas'?1:0;
+  const hot=idx.some(i=>ds[i].apr>0),c=i=>ds[i].onb===true?2:hot&&ds[i].type==='cuotas'?1:0;
   if(method==='avalanche')return idx.sort((a,b)=>c(a)-c(b)||ds[b].apr-ds[a].apr||ds[a].balance-ds[b].balance);return idx.sort((a,b)=>c(a)-c(b)||ds[a].balance-ds[b].balance);}
 /* spec 6l (B7 de la verificación 5) · las compras a cuotas van al final de rank solo si alguna deuda viva cobra intereses; entonces, y solo entonces, el paso 4 y Tu plan
    dicen «la más pequeña, sin contar las compras a cuotas» (siempre cierto: es lo que hace rank, aunque la sugerida sea un préstamo al 0 %) */
@@ -1606,7 +1608,8 @@ function vDebts(){
      intereses (no «la más pequeña» de la más grande). Por la más cara, si la meta no cobra intereses, ninguna de las que quedan cobra: el motor va por la más pequeña y eso se dice. */
   /* spec 6l T1 (plan_aval con 11b): con lo de arriba no claro (empate o tasa supuesta) y órdenes distintos, no se dice «la más cara» ni «la más pequeña»: solo cuál va primero (plan_first_only; regla que salió al construir) */
   const cuoT=!!tg&&tg.type==='cuotas';
-  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'&&tg.apr>0&&!(topUnclear(S.debts)&&rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join())?(topUnclear(S.debts)?t('plan_first_only',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):t('plan_aval',{name:esc(tg.name),apr:esc(tg.apr)})):cuoLast(S.debts)&&!cuoT?t(hot===1&&tg.apr>0?'plan_cuo_one':'plan_snow_cuo',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):(nxt=>nxt?t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree),next:esc(nxt.name)}):t('plan_snow_last',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}))(cuoN>0?cuoNext(tg,P):rank(S.debts,S.method).map(i=>S.debts[i]).find(o=>o!==tg&&o.balance>.005&&!(P.payoff[o.id]<=P.payoff[tg.id])));
+  const onbHides=!!tg&&!tg.onb&&S.debts.some(o=>o!==tg&&o.onb===true&&o.balance>.005&&(S.method==='avalanche'?(+o.apr||0)>(+tg.apr||0):o.balance<tg.balance)); /* spec 6l Q (1) · «Faltan de anotar» no va primera aunque sea más pequeña (o más cara): Tu plan no dice que la primera lo es (plan_first_only; regla que salió al construir) */
+  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):onbHides?t('plan_first_only',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'&&tg.apr>0&&!(topUnclear(S.debts)&&rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join())?(topUnclear(S.debts)?t('plan_first_only',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):t('plan_aval',{name:esc(tg.name),apr:esc(tg.apr)})):cuoLast(S.debts)&&!cuoT?t(hot===1&&tg.apr>0?'plan_cuo_one':'plan_snow_cuo',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):(nxt=>nxt?t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree),next:esc(nxt.name)}):t('plan_snow_last',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}))(cuoN>0?cuoNext(tg,P):rank(S.debts,S.method).map(i=>S.debts[i]).find(o=>o!==tg&&o.balance>.005&&!(P.payoff[o.id]<=P.payoff[tg.id])));
   let cmp='';if(P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):Math.sign(Math.round(diff));
     /* spec 6l (B8, M18): si la meta del mes es una compra a cuotas, después de los pagos del mes ninguna cobra intereses y los dos órdenes son el mismo (van por la más pequeña);
        «lo de más va a {name}» solo si es la meta del mes; después, a la compra a cuotas más pequeña si el motor le manda lo de más a alguna (cuoGetsExtra, 6l D1). Sin horas en Deudas (spec 6l A, D2) */
@@ -2290,8 +2293,9 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
           if(xi>=0&&P[c]!=null&&O[c]!=null){prev=W[xi];nx=W[P[c]];ox=W[O[c]];}}}
       const gen=ot===me&&!prev&&!tiny,same=ot===me&&!prev&&tiny,isSug=same||pick===sug;
       const plain=me===W[rank(W,'snowball')[0]]&&me===W[rank(W,'avalanche')[0]]; /* a la vista es la más pequeña y la más cara */
+      const onbHides=W.some(o=>o!==me&&o.onb===true&&o.balance>.005&&(o.balance<me.balance||(+o.apr||0)>(+me.apr||0))); /* spec 6l Q (1) · «Faltan de anotar» nunca va primera, pero puede ser más pequeña o más cara: entonces no se dice que esta lo es (regla que salió al construir) */
       const cuo=cuoLast(W); /* spec 6l · con compras a cuotas al final del orden, «la más pequeña, sin contar las compras a cuotas» (B5 de la verificación 4, B7 de la 5) */
-      const why=wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same,nx,prev,plain,gen,cuo,topUnclear(W)),sub=isSug?'':`<small>${t(prev||gen?'wz4_door_sug_then':'wz4_door_sug')}</small>`;let swap='';
+      const why=same&&onbHides?t('wz4_why_either'):wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same,nx,prev,plain,gen,cuo,topUnclear(W)),sub=isSug?'':`<small>${t(prev||gen?'wz4_door_sug_then':'wz4_door_sug')}</small>`;let swap='';
       if(!same&&ot){if(prev)swap=door('wiz-pick',t('wz4_door_then',{name:esc(prev.name),next:esc(ox.name)})+sub,'',` data-m="${other}"`);
         else if(gen)swap=door('wiz-pick',t(other==='avalanche'?'wz4_door_gen_aval':'wz4_door_gen_snow')+sub,'',` data-m="${other}"`);
         else swap=door('wiz-pick',t('wz4_door_other',{name:esc(ot.name)})+sub,'',` data-m="${other}"`);}

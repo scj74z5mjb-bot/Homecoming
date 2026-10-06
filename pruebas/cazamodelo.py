@@ -115,7 +115,7 @@ def round_half_up(x):
 # --- el plan con «Faltan de anotar» (R8) ---
 def eng(d):
     return {'id': d['id'], 'name': d.get('name', ''), 'type': d.get('type'), 'balance': d['balance'], 'apr': d['apr'], 'min': d['min'],
-            'due': d['due'], 'ins': d.get('ins', 0) or 0}
+            'due': d['due'], 'ins': d.get('ins', 0) or 0, 'onb': d.get('onb') is True}   # spec 6l Q (1): «Faltan de anotar» (onb) va de última en rank
 
 
 def plan_ok(W, budget, method):

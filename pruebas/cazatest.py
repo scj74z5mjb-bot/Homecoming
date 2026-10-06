@@ -413,7 +413,7 @@ async def op_wiz(pg, e, M):
     # borrador: copia de las deudas propias
     draft = [dict(d) for d in M.own]
     fal0 = M.faltan_para(draft)
-    W0 = ([dict(id=M.onb_id, name='Faltan de anotar', type='loan', balance=fal0['balance'], apr=20, min=fal0['min'], due=15, ins=0)] if fal0 else []) + [eng(d) for d in draft]
+    W0 = ([dict(id=M.onb_id, name='Faltan de anotar', type='loan', onb=True, balance=fal0['balance'], apr=20, min=fal0['min'], due=15, ins=0)] if fal0 else []) + [eng(d) for d in draft]
     mins0 = sum(due_min(d) for d in W0)
     removed = []
     edits = 0
@@ -463,7 +463,7 @@ async def op_wiz(pg, e, M):
         e.D('wiz_paso2_no', step=w['step'], text=w['text'][:300]); await pg.evaluate("wiz=null;render()"); return
     # el modelo: W = [Faltan (si se queda)] + borrador
     fal = M.faltan_para(draft)
-    W = ([dict(id=M.onb_id, name='Faltan de anotar', type='loan', balance=fal['balance'], apr=20, min=fal['min'], due=15, ins=0)] if fal else []) + [eng(d) for d in draft]
+    W = ([dict(id=M.onb_id, name='Faltan de anotar', type='loan', onb=True, balance=fal['balance'], apr=20, min=fal['min'], due=15, ins=0)] if fal else []) + [eng(d) for d in draft]
     mins = sum(due_min(d) for d in W)
     # paso 2: lo que dice
     lead_n = nums(w['lead'])
@@ -632,7 +632,7 @@ async def op_wiz(pg, e, M):
             await wait(pg, 20)
             e.L(f"  paso 5: «Cambiar» lo de más ahí mismo: {s(more_old)} → {s(more)}")
         fal = M.faltan_para(draft)
-        W = ([dict(id=M.onb_id, name='Faltan de anotar', type='loan', balance=fal['balance'], apr=20, min=fal['min'], due=15, ins=0)] if fal else []) + [eng(d) for d in draft]
+        W = ([dict(id=M.onb_id, name='Faltan de anotar', type='loan', onb=True, balance=fal['balance'], apr=20, min=fal['min'], due=15, ins=0)] if fal else []) + [eng(d) for d in draft]
         mins = sum(due_min(d) for d in W)
         st = await pg.evaluate("wiz.step")
         if st != 5:

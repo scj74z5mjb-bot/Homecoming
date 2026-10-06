@@ -1,4 +1,4 @@
-"""l14 · arreglo 1, filas, con «Faltan de anotar» (spec 6l S): «Con «Todas mis deudas» o «Faltan de anotar», las filas dicen «₡150,000 al mes · 20% ·
+"""(spec 6l Q decidido, 5 oct: lo de más ya no va a «Faltan de anotar»; ver ok_reparto_faltan_solo_su_pago) l14 · arreglo 1, filas, con «Faltan de anotar» (spec 6l S): «Con «Todas mis deudas» o «Faltan de anotar», las filas dicen «₡150,000 al mes · 20% ·
 toca pagar el 15». […] Con lo de más, la fila dice «₡20,000 + ₡5,000», sin palabra.»
 Bienvenida 100,000 (pago 20,000); en Deudas, «+ Agregar una deuda»: Tarjeta 80,000 al 30 %, mínimo 5,000. Queda «Faltan de anotar» 20,000 con su
 pago de 4,000 (6l N, K-2), y es la más pequeña: lo de más (20,000 − 9,000 = 11,000) va a ella. En Deudas su fila dice «₡4,000 al mes · 20% ·
@@ -24,7 +24,9 @@ async def caso(nueva):
     rep = dict(await filas_plan(pg))
     R['cuanto_va'] = rep
     fr = rep.get('Faltan de anotar') or ''
-    R['ok_reparto_faltan_sin_palabra'] = fr.startswith('₡4,000 + ₡11,000') and 'toca pagar el 15' in fr and not PAL.search(fr)
+    # spec 6l Q decidido (5 oct): lo de más nunca va a «Faltan de anotar»; los ₡11,000 van a Tarjeta y ella recibe solo su pago, sin «+» y sin palabra
+    # (antes: ok_reparto_faltan_sin_palabra con «₡4,000 + ₡11,000»)
+    R['ok_reparto_faltan_solo_su_pago'] = '+' not in fr and 'toca pagar el 15' in fr and not PAL.search(fr) and rep.get('Tarjeta', '').startswith('mínimo ₡5,000 + ₡11,000')
     R['ok_reparto_tarjeta_sigue'] = rep.get('Tarjeta', '').startswith('mínimo')
     # paso 5 de Armá tu plan (cuando la muestra)
     await abrir_armar_plan(pg)
