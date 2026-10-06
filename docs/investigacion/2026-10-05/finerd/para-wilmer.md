@@ -5,7 +5,7 @@
 ## 1. ¿Se puede copiar lo de anotar pagos solo?
 
 - **finerd no lee el banco.** Un atajo de iPhone manda cada pago con Apple Pay (o, desde iOS 27, el aviso del banco) a su servidor y a OpenAI. Pro, USD 14,99 al mes. Con Wallet solo ve Apple Pay; con el aviso del banco podría ver más: no probado.
-- **iPhone: cero toques, no.** Una web app instalada no recibe nada de otra app. Lo único sin servidor: un atajo que copia el dato y abre Homecoming; vos tocás «Pegar», el globito y confirmás (3 toques; 4 si hay que elegir la deuda). Depende de que «Abrir app» de Atajos liste a Homecoming: nadie lo probó.
+- **iPhone: cero toques, no.** Una web app instalada no recibe nada de otra app. Lo único sin servidor: un atajo que copia el dato y abre Homecoming; vos tocás «Pegar», el globito y confirmás (3 toques; 4 si hay que elegir la deuda). Depende de que «Abrir app» de Atajos liste a Homecoming: la guía de Atajos no lo dice (la leí entera el 7 oct) y nadie lo probó. Lo que sí dice la guía: «Abrir direcciones URL» abre Safari; el disparador de Wallet existe desde iOS 17 y corre sin preguntar; el de «Notificación» (iOS 27) existe, pero puede pedir un toque por aviso; el de «Mensaje» (SMS) corre sin preguntar.
 - **Android: sí, sin app nativa, pero con 4 o 5 toques y una duda nueva.** Lo seguro es copiar el SMS y pegarlo en Homecoming (copiar, abrir, pegar, confirmar). «Compartir a Homecoming» desde Mensajes de Google no está confirmado: la ayuda de Google solo habla de «Reenviar» a contactos y de «Copiar» (verificado el 7 oct). Solo Chrome o Samsung Internet; antes, arreglar el `sw.js`.
 - **Hoy «Ya pagué» ya son 2 toques** (abrir la hoja llena, «Anotar el pago»). Nada de esto ahorra toques: trae el monto real, la fecha y los pagos que no son la cuota.
 - **Cero toques** solo con app nativa (US$99 al año en Apple; en Google US$25, 12 probadores por 14 días, un Android físico para verificar la cuenta, y quizá cuenta de empresa por ser «producto financiero»: verificado el 7 oct, lo de empresa sin saber si aplica) o con un servidor que vea tus montos, que rompe 6j; en Android también con un automatizador (MacroDroid, Tasker) que lee todas tus notificaciones, 14–18 toques de configuración: no es para el barbero.
@@ -15,7 +15,7 @@
 *Tu captura 4. Pregunta: ¿me mandás capturas de tu automatización de finerd (disparador y acciones) y la versión de iOS?*
 
 ![Camino del portapapeles (esquema; «automático» = si el banco manda el dato; cuenta 2 toques sin el de confirmar)](imagenes/a2-camino-portapapeles.png)
-*Pregunta: ¿hacés en tu iPhone las pruebas 1, 2 y 4 de A §6 (3 minutos, con captura)? La 2 decide: Atajos → «Abrir app» → ¿aparece Homecoming y abre la app o Safari? Las otras tres (pagar con Apple Pay, una página de prueba que hay que construir, mirar finerd) van después.*
+*Pregunta: ¿hacés en tu iPhone las pruebas 1, 2 y 4 de A §6 (3 minutos, con captura)? La 2 decide: Atajos → «Abrir app» → ¿aparece Homecoming y abre la app o Safari? Ojo: en iOS 27 la automatización se arma dentro de un atajo (Editar → Automatización), no en «Automatización → +». Las otras tres (pagar con Apple Pay, una página de prueba que hay que construir, mirar finerd) van después.*
 
 ## 2. Qué más traer (sin servidor, sin cuenta)
 
