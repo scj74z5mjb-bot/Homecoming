@@ -1001,6 +1001,8 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 
 Base: las respuestas de Wilmer del 3 oct (O, P, Q) a los 11 arreglos y a D1–D11, más M. Plan detallado, con cada hallazgo de las dos críticas: `docs/investigacion/2026-10-03/lista-6l/plan-final.md`. Lo marcado **(espera)** no entra al código hasta que Wilmer conteste: textos T1–T9 y preguntas P1–P9 de `para-wilmer.md` en la misma carpeta. Excepción (3 oct, por el plazo del domingo 4): en v7.56, lo que espera solo una confirmación (2, 5 y D2) se construye en el prototipo con lo recomendado, va primero al enlace de prueba y se cambia si Wilmer dice otra cosa.
 
+**Decidido (Wilmer, 6 oct; contesta lo que esperaba de `lista-6l/para-wilmer.md`):** los textos T1–T8 «sí a todos» (T9 entra porque eligió la b de P2); P1 D1: a no pregunta salvo que no alcance, b sí, c no; P2: **b**, lo de más nunca va a una compra a cuotas; P3 D3: **A**, «tu día de pago» (las ~15 frases de la lista); P4 D2: lo cubre W8 (la píldora esquiva el título); P5: la hoja se llama «Anotar un pago extra»; P6 pago a medias: **a**, Hoy pide lo que falta; P7: sin «Guardado.»; P8: **b**, tres números después del punto o la coma son miles (en v7.60, con M); P9: sí a las dos (día 31 y arreglo 5). Ya no queda nada «(espera)» en 6l S.
+
 **Arreglos**
 - **1 · La deuda de la bienvenida no dice «cuota» ni «mínimo».**
   - Con «Todas mis deudas» o «Faltan de anotar», las filas dicen «₡150,000 al mes · 20% · toca pagar el 15». El 20 % supuesto se queda (A F1).
