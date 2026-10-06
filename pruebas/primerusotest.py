@@ -176,9 +176,12 @@ async def main():
         await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(900)
         await pg.click('#tourNext'); await pg.wait_for_timeout(500); await pg.click('#tourNext'); await pg.wait_for_timeout(600)
         q=await pg.evaluate("(()=>{const L=tourEl(),e=L&&L.querySelector('[data-action=until]');if(!e)return null;const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
-        if q: await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(600)
-        abre=await pg.evaluate("sheetOpen()&&tourI<0")
-        await pg.mouse.click(W/2,24); await pg.wait_for_timeout(900)  # tocar el fondo oscuro arriba cierra la hoja
+        if q: await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(900)
+        # spec 6l T6 opción A: «Ver de dónde sale» ya no abre el recibo: lleva a «Tu mes» en Tu plata. El recorrido de Hoy queda guardado en el paso siguiente
+        # (S.tourStep, como con Armá tu plan) y vuelve al abrir la app otra vez (regla que salió al construir; el spec deja abierto este paso 3).
+        # Antes: abría la hoja y, al cerrarla tocando el fondo, el recorrido seguía en Hoy
+        abre=await pg.evaluate("tab==='savings'&&tourI<0&&!sheetOpen()&&!!S.tourStep&&S.tourStep.i===3")
+        await pg.reload(); await pg.wait_for_timeout(1500)
         sigue=await pg.evaluate("tourI===3&&tab==='today'")
         q=await pg.evaluate("(()=>{const e=tourEl();if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
         consejos=False

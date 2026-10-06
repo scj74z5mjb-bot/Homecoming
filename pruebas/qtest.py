@@ -444,11 +444,12 @@ async def q16(nueva):
        ninguna fila de Ajustes se sale ni se corta."""
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, est_ajustes())
-    await pg.evaluate("shUntil()"); await esperar(pg, 500)
-    await pg.click('#sheetBody [data-action=settings][data-f=sSal]'); await esperar(pg, 500)
+    # spec 6l T6 opción A: el recibo se quitó; «Te llega al mes» de «Tu mes» (Tu plata) abre la misma hoja chica
+    await pg.evaluate("tab='savings';render()"); await esperar(pg, 500)
+    await pg.click('#payOrder [data-action=settings][data-f=sSal]'); await esperar(pg, 500)
     R['ok_abre_salario'] = await titulo(pg) == 'Lo que te llega al mes' and await pg.locator('#sSal').count() == 1
     await pg.fill('#sSal', '1300000'); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
-    R['ok_vuelve_al_recibo'] = await pg.locator('#sheetBody .receipt').count() == 1 and '₡1,300,000' in await pg.inner_text('#sheetBody .receipt') and await pg.evaluate("S.salary") == 1300000
+    R['ok_tu_mes_al_dia'] = not await pg.evaluate("sheetOpen()") and '₡1,300,000' in await pg.inner_text('#payOrder') and await pg.evaluate("S.salary") == 1300000   # antes ok_vuelve_al_recibo
     await ctx.close()
     for W in (320, 360, 390):
         for th in ('light', 'dark'):
