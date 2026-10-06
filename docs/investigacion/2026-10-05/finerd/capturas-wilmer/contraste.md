@@ -124,7 +124,7 @@ La letra sale del CSS real. «¿Calza?» es la diferencia contra el color que da
 | H21 | Barra del ahorro: parte vacía sobre la tarjeta (no es letra) | barra de 8 px de alto | `#D3CEC4` / `#FBF8F1` | **1,48:1** ✗ 3:1 | `#424C60` / `#272E3D` | **1,58:1** ✗ 3:1 | sí (0,1 % / 0,2 %) |
 
 Lo que se lee en la tabla:
-- **Hay 5 parejas de color en toda la letra de esas tres pantallas.** Tinta o papel sobre tarjeta, gris sobre tarjeta, índigo sobre celeste, letra del botón y verde. Por eso el contraste es parejo y predecible. [V medido + V CSS]
+- **Toda la letra medida sale de 5 colores de letra sobre 4 fondos.** Letras: tinta o papel, gris, índigo, verde y la del botón. Fondos: tarjeta, celeste, fondo de página y botón. Por eso el contraste es parejo y predecible. [V medido + V CSS]
 - **De día, gris e índigo quedan casi iguales** (6,59 y 5,78). La jerarquía la dan el tamaño y las mayúsculas, no el color. [V medido; I la lectura]
 - **De noche, el gris se acerca al texto principal:** 9,00 contra 12,08, o sea 1,3 veces. En finerd la distancia es de 3 veces. No es un problema de lectura. Sí le quita fuerza a «una cifra manda» de noche. [V medido; I el efecto]
 - **El «›» lleva opacidad 0,75.** De día queda en 3,52:1, apenas sobre el mínimo de 3:1 para íconos. Si fuera letra, no pasaría. [V medido + V CSS]
@@ -142,7 +142,7 @@ APCA es el método que se estudia para WCAG 3. Su README dice que la cuenta de W
 | Blanco de finerd sobre casi negro («$6,500») | 16,93:1 | 100 | 15 / 13,5 px |
 | Verde de finerd «$1,235» | 14,20:1 | 88 | 16,5 / 14,6 px |
 | Naranja de finerd «Groceries» (imagen 4) | 11,35:1 | 74 (p90: 67) | 18,5 / 15,5 px |
-| Etiquetas del flujo de caja | 6,53–7,87:1 | 54–58 | 26–29 / 20–22 px |
+| Etiquetas del flujo de caja | 6,53–7,87:1 | 54–58 | 26–29 / 19,5–22 px |
 | Gris de Homecoming (`--muted`) sobre tarjeta | día 6,59 · noche 9,00 | día 80 · noche 75 | día 17,3 / 14,8 px · noche 18,5 / 15,5 px |
 | Índigo sobre celeste («TU PRÓXIMO PAGO», «Ver los 3 pagos») | día 5,78 · noche 6,16 | día 69 · noche 63 | día 20,3 / 16,5 px · noche 23 / 17,5 px |
 | Tinta o papel sobre tarjeta («Lo básico») | día 13,33 · noche 12,08 | día 97 · noche 94 | día 15,5 / 14 px · noche 16 / 14,5 px |
@@ -178,7 +178,7 @@ Todo [V medido], salvo los tamaños de finerd dentro de la app [I].
 
 ## 6. Qué significa para la dirección E: qué grises evitar
 
-Contrastes calculados de los tokens de `app/index.html` (líneas 17–32). Los que también medí en captura dan lo mismo. [V CSS]
+Contrastes calculados de los tokens de `app/index.html` (líneas 17–32; son iguales en la copia v7.55 de las capturas). Los que también medí en captura dan lo mismo. [V CSS] ✗ = no pasa 4,5:1 como letra normal.
 
 | Token como letra | Sobre papel (`--ink`) | Sobre tarjeta (`--card`) | Sobre celeste (`--accent-soft`) | Sobre verde suave (`--green-soft`) |
 |---|---|---|---|---|
@@ -206,7 +206,7 @@ Qué evitar en las maquetas E1, E2 y E3:
 ## 7. Límites
 
 - **Antialias:** la letra fina casi nunca llega a su color puro en los píxeles. El percentil 95 lo compensa en letra normal. En letra fina y chica, como las etiquetas del flujo (10–17 % del recorte), queda la duda: por eso va el rango. [V medido]
-- **Compresión y escala de la tienda:** la App Store muestra la imagen achicada (la tarjeta ocupa 1089 de 1320 px) y quizá recomprimida. Eso explica los halos del naranja. [V medido el tamaño; I la recompresión]
+- **Compresión y escala de la tienda:** la App Store muestra la imagen achicada (la tarjeta ocupa ≈1090 de 1320 px) y quizá recomprimida. Eso explica los halos del naranja. [V medido el tamaño; I la recompresión]
 - **No es la app de finerd:** son imágenes de venta. El teléfono dibujado va con brillos, degradados y, en la imagen 3, en perspectiva. La app real puede usar otros colores. [I]
 - **No es Homecoming en un iPhone:** las capturas son de Chromium en Linux, con otra letra (no SF Pro). Los colores son los mismos del CSS, así que el contraste debería dar igual en Safari. **No comprobado en iPhone.** Tampoco medí con «Aumentar contraste» ni con True Tone. [I]
 - **Perfil P3:** medí con los primarios P3. Si alguien pasa el cuentagotas de una app cualquiera por tus capturas, le puede dar hasta 2,2 % distinto. [V medido]
@@ -299,7 +299,7 @@ Diferencia con `D-interfaz.md` (también de hoy): da índigo sobre celeste 5,9 (
 | Tus 4 capturas (PNG 1320×2868, perfil Display P3) | Los colores de finerd tal como los mostró tu iPhone | Sí, del marketing de finerd | Sí para lo que muestran | No es la app; la tienda achica y quizá recomprime |
 | Capturas base de Homecoming (`scratchpad/base/`, 780 px, 2x) | Los colores de Homecoming | Sí | Sí: las saqué otra vez desde la copia y salieron idénticas (0 píxeles distintos) | Chromium en Linux, no un iPhone |
 | Estilos calculados de la copia (Playwright, `scratchpad/wilmer/dom/estilos.py`) | Color, fondo, tamaño y peso reales de cada texto | Sí | Sí | Es la copia v7.55, no `app/` publicada (no la toqué) |
-| Tokens CSS de `app/index.html` (líneas 17–32) | La tabla de §6 | Sí | Sí | Solo lo que ya está en el código |
+| Tokens CSS de `app/index.html` (líneas 17–32) | La tabla de §6 | Sí | Sí: comparé esas líneas con las de la copia v7.55 y son iguales | Solo lo que ya está en el código. `app/sw.js` del repo dice v7.51; la copia, v7.55 |
 | `apca-w3` 0.1.9 (código y README, bajados de jsDelivr) | Fórmula APCA, constantes, tabla de letra mínima; matriz P3 → luminancia | Sí | Sí como método en prueba | Beta; no es norma; licencia W3 |
 | WCAG 2 (fórmula de luminancia y umbrales 4,5 / 3 / texto grande / 1.4.11) | La regla que se usa hoy | Norma | Sí | La escribí de memoria; no la bajé hoy. Calza con los valores conocidos (los 6,59 del CSS) |
 | `capturas-wilmer/D-interfaz.md` (hermano de hoy) | Números para comparar | No | Parcial: marcados [I] | Diferencias ≤5 %, explicadas arriba |
@@ -323,5 +323,5 @@ Diferencia con `D-interfaz.md` (también de hoy): da índigo sobre celeste 5,9 (
 - **Qué pesé más:** la comprobación contra el CSS real de Homecoming. Si el método no daba los colores que yo sé que están ahí, no servía para finerd. Por eso corrí también el método malo (mediana), para ver que la prueba sí puede fallar. Falló con 92,5 %.
 - **Dónde dudo:** en finerd no hay contra qué comparar. Las etiquetas finas del flujo y el naranja con halos tienen rangos anchos. APCA está en prueba. Le di espacio porque explica algo que WCAG 2 no ve: el gris de finerd «pasa» pero se ve flojo.
 - **Sesgos posibles:** trabajo para Homecoming, y el resultado favorece a Homecoming. Para compensar, puse el punto débil de Homecoming (índigo sobre celeste, barra vacía, «›») tan arriba como lo de finerd. El método y la prueba los diseñé yo solo, así que falta la revisión independiente que pide la regla 12 (agente `revisor-entrega`). Además, tenía en la mano el borrador de E: puede que haya leído los números pensando en E1, E2 y E3.
-- **Errores míos:** una búsqueda con `grep -n 'const WEBP'` imprimió los primeros caracteres de esa línea (`const WEBP={"chair":{"day"`, sin base64). No lo repetí; después solo usé el número de línea. Las primeras búsquedas de texto en el DOM agarraron mal «LO QUE TE QUEDA» y «Lo básico», porque las encontraba dentro de otra frase. Lo corregí buscando el texto exacto antes de medir.
+- **Errores míos:** una búsqueda con `grep -n 'const WEBP'` imprimió los primeros 30 caracteres de esa línea (solo el nombre, sin datos de imagen). No lo repetí; después solo usé el número de línea. Corrí dos comandos de git que solo leen (`git log -1` y `git branch`) para ubicar la versión; ningún cambio. Las primeras búsquedas de texto en el DOM agarraron mal «LO QUE TE QUEDA» y «Lo básico», porque las encontraba dentro de otra frase. Lo corregí buscando el texto exacto antes de medir.
 - **Skills:** no cargué ninguno. `dataviz` no aplica, porque no hay gráfico, solo tablas. `artifact-design` tampoco, porque es un `.md` del repo y no un Artifact. No instalé nada, no abrí ningún .xlsx y no toqué `app/`, `pruebas/`, `servidor/` ni el spec.
