@@ -6,7 +6,7 @@ Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] infer
 **No comprobado en iPhone.** Lo de Homecoming sale de la copia v7.55 (la que probaste), en Chromium.
 
 Dos avisos antes de leer:
-- **El barrido 7 (ilustración) no trae aplicadas las correcciones de su escéptico.** Los otros seis sí. Uso las del escéptico: Lemonade no tiene «4,8 con 86 mil» (eso es Qapital); las apps de plata no «se venden de noche» (8 de 15 tienen capturas sobre todo claras); Corporate Memphis «pasó de moda», no «murió»; NN/g no dice que repetir un dibujo lo vuelva invisible.
+- **El barrido 7 (ilustración) no traía aplicadas las correcciones de su escéptico cuando se escribió esta síntesis; se aplicaron después (nota al inicio del barrido 7).** Los otros seis ya las tenían. Uso las del escéptico: Lemonade no tiene «4,8 con 86 mil» (eso es Qapital); las apps de plata no «se venden de noche» (8 de 15 tienen capturas sobre todo claras); Corporate Memphis «pasó de moda», no «murió»; NN/g no dice que repetir un dibujo lo vuelva invisible.
 - **Las capturas de las tiendas estuvieron bloqueadas en los 7 barridos.** Hoy `is1-ssl.mzstatic.com` responde (probado a las ~03:00 UTC). Miré las capturas de la App Store de Tabs, YNAB, Copilot, Gentler Streak y MacroFactor para comprobar cinco patrones. Son **capturas de venta**, no la app por dentro. Guardé 7 en `imagenes/van-*` (lista al final).
 
 ---

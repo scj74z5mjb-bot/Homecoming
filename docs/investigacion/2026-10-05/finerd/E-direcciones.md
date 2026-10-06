@@ -204,7 +204,7 @@ E3 aporta lo que E1 no: la primera pantalla con menos palabras (30) y la tarjeta
 
 E2 queda como referencia: enseña que Hoy cabe en una pantalla y que el scroll de Deudas puede ser la mitad. Sin arte, Homecoming pierde lo único que D no vio en ninguna app.
 
-Las horas de cada dirección son estimaciones de cada agente y no las verifiqué. El conteo «E1 6, E3 7» mezcla fuentes (lo de `iniciotest` y `qtest` en E3 lo corrió su agente; en E1, el escéptico): por eso digo «por poco» y la recomendación no se apoya en eso. Nada de esto se construye sin spec y sin tu visto bueno (regla 1), y lo arriesgado va primero a un enlace de prueba aparte (regla 12).
+La síntesis de vanguardia (`vanguardia/SINTESIS-vanguardia.md` §5) llega a lo mismo (E1 de base, filas de E2 en Deudas, arte de E3 como premio) con dos cambios que acepto: las horas como la cifra grande de Hoy (ninguna de las tres lo hace; 6l D2-A ya lo decidió) y Deshacer y «Cancelar» antes que lo visual. Las horas de cada dirección son estimaciones de cada agente y no las verifiqué. El conteo «E1 6, E3 7» mezcla fuentes (lo de `iniciotest` y `qtest` en E3 lo corrió su agente; en E1, el escéptico): por eso digo «por poco» y la recomendación no se apoya en eso. Nada de esto se construye sin spec y sin tu visto bueno (regla 1), y lo arriesgado va primero a un enlace de prueba aparte (regla 12).
 
 ---
 

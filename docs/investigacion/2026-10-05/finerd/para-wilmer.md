@@ -67,7 +67,9 @@ finerd pasó a 29 idiomas el 3 de octubre y no se sabe cómo. Homecoming puede i
 ![E2 · Deudas con barra](imagenes/e2-deudas-390-dia.png)
 *Pregunta: ¿una barra de avance por deuda en la pestaña, aunque el préstamo grande muestre «2 %» (mide desde que lo anotaste), o primero en la hoja de cada deuda, como propone B?*
 
-Mi recomendación, criterio y no dato: E1 como base, devolviéndole a Hoy lo que quita; E3 solo cuando todo el mes está pagado; E2 como referencia. Las horas son estimaciones de los agentes. Nada va a tu enlace: spec primero, después un enlace de prueba aparte.
+Mi recomendación, criterio y no dato: E1 como base, devolviéndole a Hoy lo que quita; E3 solo cuando todo el mes está pagado; E2 como referencia. Una cosa que ninguna de las tres hace y vos ya decidiste (6l D2-A): las horas como la cifra grande de Hoy. Antes de elegir, probar con 5 personas qué pregunta trae la gente al abrir: «¿cuánto pago?» o «¿cuánto me falta?». Las horas son estimaciones de los agentes. Nada va a tu enlace: spec primero, después un enlace de prueba aparte.
+
+Si querés ayudar con cinco capturas o grabaciones de 10 segundos de apps que ya tenés (WhatsApp al borrar un mensaje, tu banco, Tabs si la instalás, una hoja que sube, y Homecoming con el texto del iPhone al máximo), la lista está en `vanguardia/SINTESIS-vanguardia.md` §6.
 
 ## Cómo llegué aquí
 

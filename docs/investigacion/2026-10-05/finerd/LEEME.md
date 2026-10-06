@@ -23,7 +23,7 @@ Encargo de Wilmer: `../encargo-finerd.md`. Rama: `claude/investigacion-finerd`. 
 - `vanguardia/escepticos/`: uno por barrido.
 
 ## Vanguardia de UI/UX (lo que pediste el 6 oct: top de tiendas, tendencias, premios)
-`vanguardia/1-apple-premios.md`, `2-google-premios.md`, `3-top-tiendas.md` (9 países; hallazgo: **Tabs**, app tica), `4-premios-diseno.md`, `5-sistemas-diseno.md`, `6-intuitivo-masivo.md` (WhatsApp, CGAP), `7-ilustracion-identidad.md` y `SINTESIS-vanguardia.md` (la síntesis y los escépticos que falten llegan del workflow; LEEME se actualiza al final). Escépticos en `vanguardia/escepticos/`, uno por barrido; cada barrido lleva arriba una nota con lo que se corrigió.
+`vanguardia/1-apple-premios.md`, `2-google-premios.md`, `3-top-tiendas.md` (9 países; hallazgo: **Tabs**, app tica), `4-premios-diseno.md`, `5-sistemas-diseno.md`, `6-intuitivo-masivo.md` (WhatsApp, CGAP), `7-ilustracion-identidad.md` y `SINTESIS-vanguardia.md` (10 patrones que duran, dónde está Homecoming: 4 ya, 5 a medias, 1 no; 8 «qué traer»; qué no traer; qué cambia en E; con 7 capturas de venta vistas el 7 oct). Escépticos en `vanguardia/escepticos/`, los siete aplicados; cada barrido lleva arriba una nota con lo que se corrigió.
 
 ## Tus capturas del 5 oct
 `capturas-wilmer/`: A (mecanismo), B (funciones), D (interfaz lado a lado), `contraste.md`, y el escéptico. Las copias ≤400 KB están en `imagenes/finerd-tienda-{1..4}-*.jpg`.
@@ -39,6 +39,7 @@ No están las copias enteras (5 MB cada una): están las **notas** de cada agent
 2. (Ya no hace falta: con los hosts abiertos el 7 oct se bajaron 3 capturas de Tabs, `imagenes/van-tabs-*`.) Si la instala, lo útil es ver qué pasa al tocar una deuda y el «¿y si…?».
 3. Si quiere D2–D4 y vanguardia con imágenes: agregar al acceso a red del entorno los hosts de `hosts-bloqueados.md` §1 y §2 (comodines `*.mzstatic.com` y `*.googleusercontent.com` si el campo los acepta; si no, los nombres exactos, con `www.` donde la lista los trae así).
 4. Responder las preguntas de `para-wilmer.md`.
+5. Si quiere ayudar con cinco capturas o grabaciones de 10 s (WhatsApp al borrar, su banco, Tabs, una hoja que sube, Homecoming con el texto del iPhone al máximo): `vanguardia/SINTESIS-vanguardia.md` §6.
 
 ## Marcas y límites
 [V] fuente primaria leída (incluye páginas que solo se pudieron leer por un resumen automático cuando el texto entero no bajaba; donde el informe lo sabe, lo dice) · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado. `imagenes/a2-camino-portapapeles.png` rotula «automático» los pasos 1–3: léase «automático si el banco manda el dato» (el pie dice «No comprobado en iPhone»); el pie también nombra al asistente que lo dibujó. Las `finerd-tienda-*.jpg` son copias a 780 px de las capturas de Wilmer del carrusel de venta de finerd (fuente: App Store, 5 oct). Scripts chicos de las mediciones: `herramientas/` (contraste) y `maquetas/` (maquetas). Skills: revisados en cada entregable; ninguno aplica (documentos Markdown).
