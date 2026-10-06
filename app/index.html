@@ -1936,10 +1936,10 @@ function tourMark(){const x=tourL[tourI],el=x&&x.mark?tourEl():null,m=el?el.quer
 const TMV=550;let tourVj=0,tourVjOn=false;
 function tourFd(els,a,b,ms){return els.map(e=>{e.getAnimations().forEach(x=>{if(x.id==='tv')x.cancel();});return e.animate([{opacity:a},{opacity:b}],{duration:ms,easing:'linear',fill:'forwards',id:'tv'});});}
 function tourVjEnd(){tourVjOn=false;[...$('tourLayer').querySelectorAll('.tour-c,.tour-e'),$('tourVeil')].forEach(e=>e.getAnimations().forEach(x=>{if(x.id==='tv')x.cancel();}));$('tour').style.opacity='';}
-function tourViaje(sy,va,abre){const L=$('tourLayer'),c=$('tour'),k=++tourVj,P=[...L.querySelectorAll('.tour-c,.tour-e')],V=$('tourVeil');tourVjOn=true;tourScB=true;c.style.opacity='0';
+function tourViaje(sy,va,abre){const DV=Math.round(Math.min(700,Math.max(TMV,TMV+(Math.abs(sy-pgY())-250)*.5))),L=$('tourLayer'),c=$('tour'),k=++tourVj, /* el viaje dura 550 ms; si el camino es largo, hasta 700 (spec: 450–700) para que ningún cuadro salte mucho */P=[...L.querySelectorAll('.tour-c,.tour-e')],V=$('tourVeil');tourVjOn=true;tourScB=true;c.style.opacity='0';
   const on=()=>{if(k!==tourVj||tourI<0)return;tourScB=false;if(tourScA){tourScA=false;tourGo();}else tourLay();const A=tourFd(P,0,1,200);tourFd([V],1,0,200);c.style.opacity='';tourIn(c,0);if(A[0])A[0].onfinish=()=>{if(k===tourVj)tourVjEnd();};},
-    go=()=>{if(k!==tourVj||tourI<0)return;tourLay(sy,false,false);if(va)tourScroll(sy,TMV,on);else on();};
-  if(abre){tourLay(sy,false,false);tourFd(P,0,0,1);tourFd([V],1,1,1);[L,$('tourB4')].forEach(x=>{if(!x.hidden&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});});tourScroll(sy,TMV,on);return;}
+    go=()=>{if(k!==tourVj||tourI<0)return;tourLay(sy,false,false);if(va)tourScroll(sy,DV,on);else on();};
+  if(abre){tourLay(sy,false,false);tourFd(P,0,0,1);tourFd([V],1,1,1);[L,$('tourB4')].forEach(x=>{if(!x.hidden&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});});tourScroll(sy,DV,on);return;}
   const A=tourFd(P,1,0,120);tourFd([V],0,1,120);if(A[0])A[0].onfinish=go;else go();}
 /* spec 6l T5 · el círculo del paso 2: dentro de «Ya pagué» (centrado sobre la palabra), no se toca; se pone en cada colocación del paso (el botón se redibuja) y se quita al pasar de paso o cerrar */
 let tourTapStill=false;
