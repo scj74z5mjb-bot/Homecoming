@@ -22,7 +22,7 @@ Encargo de Wilmer: `../encargo-finerd.md`. Rama: `claude/investigacion-finerd`. 
 - `vanguardia/escepticos/`: uno por barrido.
 
 ## Vanguardia de UI/UX (lo que pediste el 6 oct: top de tiendas, tendencias, premios)
-`vanguardia/1-apple-premios.md`, `2-google-premios.md`, `3-top-tiendas.md` (9 países; hallazgo: **Tabs**, app tica), `4-premios-diseno.md`, `5-sistemas-diseno.md`, `6-intuitivo-masivo.md` (WhatsApp, CGAP), `7-…` y `SINTESIS-vanguardia.md`.
+`vanguardia/1-apple-premios.md`, `2-google-premios.md`, `3-top-tiendas.md` (9 países; hallazgo: **Tabs**, app tica), `4-premios-diseno.md`, `5-sistemas-diseno.md`, `6-intuitivo-masivo.md` (WhatsApp, CGAP), `7-ilustracion-identidad.md` y `SINTESIS-vanguardia.md`. Escépticos en `vanguardia/escepticos/`, uno por barrido; cada barrido lleva arriba una nota con lo que se corrigió.
 
 ## Tus capturas del 5 oct
 `capturas-wilmer/`: A (mecanismo), B (funciones), D (interfaz lado a lado), `contraste.md`, y el escéptico. Las copias ≤400 KB están en `imagenes/finerd-tienda-{1..4}-*.jpg`.
