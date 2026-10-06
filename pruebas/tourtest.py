@@ -11,7 +11,10 @@ CHROME=_os.environ.get('CHROME') or None
 #   sigue:  lo de antes no se rompe (la pestaña no iluminada no lo cierra, «Saltar» y «Siguiente» a la vista, foco en «Siguiente»);
 #           y un consejo no se abre mientras la página todavía se mueve (espera a que quede quieta)
 #   animacion: al pasar de paso cada pieza del marco se anima solo con transform, 250–350 ms y curva suave; el marco va de la caja vieja
-#           a la nueva sin saltos (ningún cuadro se come casi todo el camino) y termina pegado; la tarjeta vieja se desvanece y la nueva aparece
+#           a la nueva sin saltos (ningún cuadro se come casi todo el camino) y termina pegado; la tarjeta vieja se desvanece y la nueva aparece.
+#           Con SW_VIAJE (spec 6l T5, Wilmer 6 oct): las piezas se apagan solo con opacidad (100–150 ms) y la tarjeta queda invisible; el marco
+#           nunca se ve encendido fuera de su lugar (cada cuadro con el marco encendido después de apagarse, pegado a lo iluminado); se mueve hasta
+#           el final del viaje (≤ 900 ms) y termina pegado. Sin SW_VIAJE, lo de antes
 #   reducir: con «reducir movimiento» nada se anima: el marco, la tarjeta y la página quedan en su lugar de una vez
 #   tuplan: el consejo «Tu plan» de Deudas ilumina la tarjeta entera (dentro del marco), la tarjeta del recorrido va fija abajo y no tapa
 #           el monto ni la cuenta de arriba; «Lo que te queda» (Tu plata) también entera
@@ -46,7 +49,8 @@ REC="""(()=>{window.__rec=[];window.__on=true;const box=e=>{const q=e.getBoundin
    if(L){if(!L.hidden){const a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();m=[a.left,a.top,b.right,b.bottom];}}
    else if(!h.hidden){const q=h.getBoundingClientRect();m=[q.left-3,q.top-3,q.right+3,q.bottom+3];}
    const big=(el.id==='planCard'||el.id==='planHead')?el.querySelector('.big'):null,tb=document.querySelector('.tabs').getBoundingClientRect();
-   __rec.push({t:performance.now(),sy:scrollY,r:box(el),m,c:c.hidden?null:box(c),side:c.dataset.side||'',big:big?box(big):null,vh:innerHeight,vw:document.documentElement.clientWidth,tabs:tb.top,
+   const E=[...document.querySelectorAll('#tourLayer .tour-e')],op=E.length?Math.max(...E.map(e=>+getComputedStyle(e).opacity)):1;
+   __rec.push({t:performance.now(),sy:scrollY,op,r:box(el),m,c:c.hidden?null:box(c),side:c.dataset.side||'',big:big?box(big):null,vh:innerHeight,vw:document.documentElement.clientWidth,tabs:tb.top,
      sk:box(document.getElementById('tourSkip')),nx:box(document.getElementById('tourNext'))});}}catch(e){__rec.push({err:String(e)});}requestAnimationFrame(loop);})();})()"""
 
 def desfase(f):
@@ -232,7 +236,7 @@ async def main():
       return {piezas:L?[...L.children].flatMap(e=>e.getAnimations().map(info)):[],tarjeta:document.getElementById('tour').getAnimations().map(info),
         fantasma:g?g.getAnimations().map(info):null,fantasma_lee:g?[g.getAttribute('aria-hidden'),g.inert,!!g.querySelector('[id]')]:null}})()"""
     def bordes(rec,t0):
-      return [f for f in rec if 'err' not in f and f['t']>=t0 and f['m'] is not None]
+      return [f for f in rec if 'err' not in f and f['t']>t0 and f['m'] is not None]   # v7.57: «>» y no «>=»: performance.now() viene redondeado (100 µs) y un cuadro tomado justo ANTES del toque podía traer la misma hora que t0 y contarse como del paso nuevo («encendido fuera de lugar» a los 0–16 ms, 3 de cada 8 corridas)
     if not SOLO or SOLO=='animacion':
       res={}
       for W,H,tema in ((390,664,'dark'),(320,568,'light')):
@@ -243,7 +247,9 @@ async def main():
           antes=(await pg.evaluate("__rec.length?__rec[__rec.length-1]:null")) or {}
           t0=await pg.evaluate("(()=>{const t=performance.now();document.getElementById('tourNext').click();return t})()")
           an=await pg.evaluate(ANIMS)
-          await pg.wait_for_timeout(900)
+          viaje=await pg.evaluate("typeof SW_VIAJE!=='undefined'&&SW_VIAJE===true")   # spec 6l T5
+          tarjeta_apagada=await pg.evaluate("+getComputedStyle(document.getElementById('tour')).opacity<=0.05")
+          await pg.wait_for_timeout(1300 if viaje else 900)
           rec=await pg.evaluate("(window.__on=false,__rec)")
           fs=bordes(rec,t0); clave=f'{W}_{tb}{k}_a_{k+1}'
           m0=antes.get('m'); m1=fs[-1]['m'] if fs else None
@@ -259,12 +265,23 @@ async def main():
             for i in range(1,len(fs)):
               if any(abs(fs[i]['m'][j]-fs[i-1]['m'][j])>2 for j in range(4)): mueve_hasta=fs[i]['t']-t0   # 1–2 px después es lo de adentro que cambió (un número que termina de rodar): se vuelve a pegar
           piezas=an['piezas']
-          ok_piezas=len(piezas)>=8 and all(250<=x['d']<=350 and x['ez'] not in ('linear',) and x['props']==['transform'] for x in piezas)
-          ok_tarjeta=any(set(x['props'])<= {'opacity','transform'} and 'opacity' in x['props'] for x in an['tarjeta']) and an['fantasma'] and all(x['props']==['opacity'] for x in an['fantasma']) and an['fantasma_lee']==['true',True,False]
+          if viaje:
+            # spec 6l T5: se apagan (opacidad), viajan apagadas y se encienden pegadas; el marco encendido nunca anda fuera de su lugar
+            ok_piezas=len(piezas)>=8 and all(100<=x['d']<=150 and x['props']==['opacity'] for x in piezas)
+            ok_tarjeta=tarjeta_apagada and an['fantasma'] and all(x['props']==['opacity'] for x in an['fantasma']) and an['fantasma_lee']==['true',True,False]
+            i0=next((i for i,f in enumerate(fs) if f['op']<=0.05),None)
+            # el marco encendido no se mueve: ni con la página (lo iluminado cambia de lugar entre dos cuadros) ni de un salto a la caja nueva
+            encendido_fuera=[round(f['t']-t0) for a,f in zip(fs,fs[1:]) if f['t']-t0<=750 and f['op']>0.05 and a['op']>0.05 and (   # hasta que termina el viaje (120 + 550 ms y un margen); después, lo de adentro que cambia de tamaño se vuelve a pegar como antes
+abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m'][j]) for j in range(4))>2))]
+            if i0 is None or encendido_fuera: saltos=[{'apagado':i0 is not None,'encendido_fuera_de_lugar':encendido_fuera[:6]}]
+            else: saltos=[]
+          else:
+            ok_piezas=len(piezas)>=8 and all(250<=x['d']<=350 and x['ez'] not in ('linear',) and x['props']==['transform'] for x in piezas)
+            ok_tarjeta=any(set(x['props'])<= {'opacity','transform'} and 'opacity' in x['props'] for x in an['tarjeta']) and an['fantasma'] and all(x['props']==['opacity'] for x in an['fantasma']) and an['fantasma_lee']==['true',True,False]
           final=desfase(fs[-1]) if fs else 999
           res[clave]={'piezas':len(piezas),'duraciones':sorted(set(x['d'] for x in piezas)),'curvas':sorted(set(x['ez'] for x in piezas)),'propiedades':sorted(set(p for x in piezas for p in x['props'])),
                       'tarjeta':an['tarjeta'],'fantasma':an['fantasma'],'saltos':saltos,'se_mueve_hasta_ms':round(mueve_hasta),'desfase_final':final,'cuadros':len(fs)}
-          if not ok_piezas or not ok_tarjeta or saltos or final>1 or mueve_hasta>520 or len(fs)<10: malos.append(('animacion',clave,res[clave]))
+          if not ok_piezas or not ok_tarjeta or saltos or final>1 or mueve_hasta>(900 if viaje else 520) or len(fs)<10: malos.append(('animacion',clave,res[clave]))
           await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
         # «Siguiente» dos veces seguidas (la página todavía va al paso de antes): al final todo pegado, lo iluminado a la vista y la tarjeta sin taparlo
         for tb,k in (('today',0),('today',1)):   # Hoy tiene 4 pasos (en las otras pestañas el segundo toque es «Listo»)
@@ -486,7 +503,9 @@ async def main():
     #     Y el espacio de abajo que agregó el recorrido se va al subir sin mover la página de más (cada cuadro sube lo que sube el dedo)
     if not SOLO or SOLO=='final':
       res={}
-      CUADROS="window.__s=[];(function l(){__s.push(scrollY);if(__s.length<70)requestAnimationFrame(l)})()"
+      # spec 6l T5 (SW_QUIETA): con un paso abierto la página queda fija con el candado de T4c (body fijo, scrollY 0): dónde está la página se lee con pgY()
+      PY="(typeof pgY==='function'?pgY():scrollY)"
+      CUADROS="window.__s=[];(function l(){__s.push(%s);if(__s.length<70)requestAnimationFrame(l)})()"%PY
       for W,H in TAMANOS:
         for tema,mov in (('dark','no-preference'),('light','no-preference'),('dark','reduce')):
           if mov=='reduce' and W!=390: continue
@@ -498,7 +517,7 @@ async def main():
             n=await pg.evaluate("tourL.length"); abierto=await pg.evaluate("tourI")==0
             if como=='listo':
               for k in range(n-1): await pg.click('#tourNext'); await pg.wait_for_timeout(700)
-            await pg.evaluate(CUADROS); antes=await pg.evaluate("scrollY")
+            await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
             await pg.click('#tourNext' if como=='listo' else '#tourSkip'); await pg.wait_for_timeout(1300)
             s_=await pg.evaluate("__s"); d=[abs(y-x) for x,y in zip(s_,s_[1:])]
             cerrado=await pg.evaluate("tourI<0&&document.getElementById('tour').hidden")
@@ -512,8 +531,8 @@ async def main():
           # Hoy: desde el paso 3 bajado, «Siguiente» al 4 (la pestaña) y «Listo»
           await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900)
           await pg.click('#tourNext'); await pg.wait_for_timeout(700)
-          await pg.evaluate("scrollTo(0,Math.min(600,document.documentElement.scrollHeight-innerHeight))"); await pg.wait_for_timeout(150)
-          await pg.evaluate(CUADROS); antes=await pg.evaluate("scrollY")
+          await pg.evaluate("(typeof pgTo==='function'?pgTo:(y=>scrollTo(0,y)))(Math.min(600,(typeof pgH==='function'?pgH():document.documentElement.scrollHeight)-innerHeight))"); await pg.wait_for_timeout(150)
+          await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
           await pg.click('#tourNext'); await pg.wait_for_timeout(1300)
           s_=await pg.evaluate("__s"); d=[y-x for x,y in zip(s_,s_[1:])]; mv=[x for x in d if abs(x)>=0.5]
           if mov=='reduce': ok=s_[-1]==0 and len(mv)<=1

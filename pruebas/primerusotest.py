@@ -147,7 +147,7 @@ async def main():
       R['recorrido_sigue_al_cerrar']=await pg.evaluate("tourI===2&&!document.getElementById('tour').hidden&&document.getElementById('tourT').textContent===t('ct_today3_t')")
       # una hoja que se abre por fuera de lo iluminado (no la pidió la tarjeta) sí lo deja a medias, en su paso, y no insiste en la misma vez
       await pg.evaluate("shSettings()"); await pg.wait_for_timeout(400)
-      R['recorrido_hoja_por_fuera_a_medias']=await pg.evaluate("tourI<0&&sheetOpen()&&!S.toured&&S.tourStep.i===2")
+      R['recorrido_hoja_por_fuera_a_medias']=await pg.evaluate("tourI<0&&(sheetOpen()||!!setScr)&&!S.toured&&S.tourStep.i===2")   # spec 6l T4d: Ajustes es una pantalla (setScr), no una hoja
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(900)
       R['recorrido_no_insiste']=await pg.evaluate("tourI<0")
       await pg.reload(); await pg.wait_for_timeout(1200)
@@ -176,9 +176,12 @@ async def main():
         await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(900)
         await pg.click('#tourNext'); await pg.wait_for_timeout(500); await pg.click('#tourNext'); await pg.wait_for_timeout(600)
         q=await pg.evaluate("(()=>{const L=tourEl(),e=L&&L.querySelector('[data-action=until]');if(!e)return null;const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
-        if q: await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(600)
-        abre=await pg.evaluate("sheetOpen()&&tourI<0")
-        await pg.mouse.click(W/2,24); await pg.wait_for_timeout(900)  # tocar el fondo oscuro arriba cierra la hoja
+        if q: await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(900)
+        # spec 6l T6 opción A: «Ver de dónde sale» ya no abre el recibo: lleva a «Tu mes» en Tu plata. El recorrido de Hoy queda guardado en el paso siguiente
+        # (S.tourStep, como con Armá tu plan) y vuelve al abrir la app otra vez (regla que salió al construir; el spec deja abierto este paso 3).
+        # Antes: abría la hoja y, al cerrarla tocando el fondo, el recorrido seguía en Hoy
+        abre=await pg.evaluate("tab==='savings'&&tourI<0&&!sheetOpen()&&!!S.tourStep&&S.tourStep.i===3")
+        await pg.reload(); await pg.wait_for_timeout(1500)
         sigue=await pg.evaluate("tourI===3&&tab==='today'")
         q=await pg.evaluate("(()=>{const e=tourEl();if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
         consejos=False
@@ -208,7 +211,8 @@ async def main():
       await pg.click('#tourNext'); await pg.wait_for_timeout(500)
       R['consejos_listo']=await pg.evaluate("tourI<0&&S.tips.debts===true&&!S.tourStep")
       # en el último consejo, tocar lo iluminado («Deshacer el último pago» en Progreso) los da por vistos, aunque abra una confirmación
-      await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1400); await pg.click('#tourNext'); await pg.wait_for_timeout(500)
+      await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1400); await pg.click('#tourNext')
+      await pg.wait_for_timeout(1100)   # spec 6l T5 (Wilmer, 6 oct: el viaje de 0,5 s): «Siguiente» apaga 120 ms, la página viaja 550 ms y el paso enciende en 200 ms; con 500 ms el toque caía en lo oscuro con la página todavía andando (11 de 16 veces no abría la confirmación)
       q=await pg.evaluate("(()=>{const e=tourEl(),r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [e.dataset.action,r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
       await pg.mouse.click(q[1],q[2]); await pg.wait_for_timeout(500)
       pide=await pg.evaluate("askOpen()&&tourI<0&&S.tips.progress===true&&!S.tourStep")

@@ -519,12 +519,13 @@ async def c10_ingles(b):
         # el idioma se cambia con el botón de Ajustes (no con S.lang)
         await pg.click('[data-action=settings]')
         await pg.wait_for_timeout(400)
-        await pg.click('#sheet .door[data-k=lang]')   # 16a (6l Q): Ajustes tiene una fila por dato; Idioma abre su hoja chica
+        await pg.click('#view .door[data-k=lang]')   # 16a (6l Q): Ajustes tiene una fila por dato; Idioma abre su hoja chica
         await pg.wait_for_timeout(450)
         await pg.click('#sheet [data-action=lang]:has-text("English")')
         await pg.wait_for_timeout(250)
-        for _ in range(2):   # se cierran la hoja de Idioma y Ajustes tocando lo oscuro
-            await pg.click('#shade', position={'x': 195, 'y': 8}); await pg.wait_for_timeout(450)
+        # se cierra la hoja de Idioma tocando lo oscuro y Ajustes con su «‹ Atrás» (spec 6l T4d: Ajustes es una pantalla)
+        await pg.click('#shade', position={'x': 195, 'y': 8}); await pg.wait_for_timeout(450)
+        await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
         info['html_lang'] = await pg.evaluate("document.documentElement.lang")
         await armar(P, deudas=(TARJ, PREST))
         await cambiar(P)
@@ -1166,10 +1167,10 @@ async def c31_noche_y_estilo_igual_al_de_tu_plan(b):
     try:
         await bienvenida(pg)
         await pg.click('[data-action=settings]'); await pg.wait_for_timeout(400)
-        await pg.click('#sheet .door[data-k=theme]'); await pg.wait_for_timeout(450)   # 16a (6l Q): Tema abre su hoja chica
+        await pg.click('#view .door[data-k=theme]'); await pg.wait_for_timeout(450)   # 16a (6l Q): Tema abre su hoja chica
         await pg.click('#sheet [data-action=theme-set]:has-text("Oscuro")'); await pg.wait_for_timeout(250)
-        for _ in range(2):
-            await pg.click('#shade', position={'x': 195, 'y': 8}); await pg.wait_for_timeout(450)
+        await pg.click('#shade', position={'x': 195, 'y': 8}); await pg.wait_for_timeout(450)
+        await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)   # spec 6l T4d: Ajustes es una pantalla; se sale con «‹ Atrás»
         info['fondo_pagina'] = await pg.evaluate("getComputedStyle(document.body).backgroundColor")
         _m = [int(x) for x in re.findall(r'\d+', info['fondo_pagina'])[:3]]
         ok(sum(_m) / 3 < 90, 'el tema oscuro no se aplicó (la página sigue clara)', fondo=info['fondo_pagina'])

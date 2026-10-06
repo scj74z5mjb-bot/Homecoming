@@ -68,8 +68,8 @@ async def main():
     R['download_name']='(skipped: opens in Calendar on iPhone)'
     # --- settings: no debug line, honest reset, reset returns to welcome
     await pg.evaluate("shSettings()"); await pg.wait_for_timeout(250)
-    R['settings_debug_gone']=await pg.evaluate("!document.getElementById('sheetBody').textContent.includes('Textos revisados')")
-    await pg.click('#sheetBody [data-action=more]'); await pg.wait_for_timeout(250)  # v7.52 · Ajustes B: «Borrar todo» vive en «Más ›»
+    R['settings_debug_gone']=await pg.evaluate("!document.getElementById('view').textContent.includes('Textos revisados')")   # spec 6l T4d: Ajustes es una pantalla (#view), no una hoja
+    await pg.click('#view [data-action=more]'); await pg.wait_for_timeout(250)  # v7.52 · Ajustes B: «Borrar todo» vive en «Más ›» (sigue siendo hoja)
     R['reset_label']=await pg.evaluate("document.querySelector('#sheetBody [data-action=reset]').textContent")
     await pg.click('#sheetBody [data-action=reset]'); await pg.wait_for_timeout(200); R['reset_confirm']=await pg.evaluate("document.getElementById('confirm').textContent.trim().slice(0,90)")
     await pg.click('#confirmYes'); await pg.wait_for_timeout(400); R['after_reset_welcome']=(await state())['onb']

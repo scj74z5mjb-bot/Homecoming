@@ -60,7 +60,9 @@ async def deudas_S(pg):
 
 async def corregir_saldo(pg, did, saldo):
     """Toca la fila de la deuda en Deudas, «Cambiar», escribe el saldo y «Guardar» (clics de verdad). Devuelve el aviso que salió."""
-    await hoja_deuda(pg, did); await pg.fill('#dBal', saldo); await pg.click('[data-action=debt-save]'); await esperar(pg, 250)
+    await hoja_deuda(pg, did); await pg.fill('#dBal', saldo)
+    await pg.evaluate("()=>{const e=document.getElementById('toast');if(e)e.classList.remove('on')}")   # spec 6l T8 E14: un «Logro nuevo» que esperó a que se cerrara la hoja del pago puede seguir a la vista; se quita para leer solo el aviso de este guardado
+    await pg.click('[data-action=debt-save]'); await esperar(pg, 250)
     aviso = await pg.evaluate("(()=>{const e=document.getElementById('toast');return e&&e.classList.contains('on')?e.textContent:''})()")
     await esperar(pg, 500); await cerrar_hoja(pg)
     return aviso
@@ -322,15 +324,15 @@ async def abrir_ajustes(pg):
 
 
 async def filas(pg):
-    return await pg.evaluate("""[...document.querySelectorAll('#sheetBody .door')].map(b=>b.innerText.replace(/\s+/g,' ').replace('›','').trim())""")
+    return await pg.evaluate("""[...document.querySelectorAll('#view .set-scr .door')].map(b=>b.innerText.replace(/\s+/g,' ').replace('›','').trim())""")   # spec 6l T4d: Ajustes es una pantalla (#view)
 
 
 async def titulo(pg):
-    return await pg.evaluate("(document.querySelector('#sheetBody h3')||{}).textContent||''")
+    return await pg.evaluate("(sheetOpen()?(document.querySelector('#sheetBody h3')||{}).textContent:(document.querySelector('#view .set-scr h1')||{}).textContent)||''")   # spec 6l T4d: el título de Ajustes va en la pantalla; el de cada dato, en su hoja
 
 
 async def fila(pg, texto):
-    await pg.click(f'#sheetBody .door:has-text("{texto}")'); await esperar(pg, 500)
+    await pg.click(f'#view .set-scr .door:has-text("{texto}")'); await esperar(pg, 500)   # spec 6l T4d
 
 
 async def q11(nueva):
@@ -343,8 +345,8 @@ async def q11(nueva):
     R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡800,000',
                                        'Día de pago 24', 'Ahorro al mes ₡60,000', 'Idioma Español', 'Tema Claro']
     R['ok_respaldo_y_mas'] = len(R['filas']) == 10 and R['filas'][8] == 'Tu respaldo' and R['filas'][9].startswith('Más')
-    R['ok_sin_campos'] = await pg.evaluate("document.querySelectorAll('#sheetBody input').length") == 0
-    R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody .door')].every(b=>b.querySelector('.chev'))")
+    R['ok_sin_campos'] = await pg.evaluate("document.querySelectorAll('#view input').length") == 0 and not await pg.evaluate("sheetOpen()")   # spec 6l T4d
+    R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door')].every(b=>b.querySelector('.chev'))")
     await pg.evaluate("S.theme='dark';save();applyTheme();shSettings()"); await esperar(pg, 400)
     R['ok_noche_tema_oscuro'] = (await filas(pg))[7] == 'Tema Oscuro'
     R['errores'] = errs; await ctx.close(); return R
@@ -358,7 +360,7 @@ async def q12(nueva):
     await abrir_ajustes(pg); await fila(pg, 'Cómo te llamo')
     R['titulo'] = await titulo(pg)
     R['ok_hoja_chica'] = R['titulo'] == 'Cómo te llamo' and await pg.evaluate("document.querySelectorAll('#sheetBody input').length") == 1 and await pg.locator('#sName').count() == 1
-    R['ok_un_boton'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody button.btn')].map(b=>b.textContent)") == ['Guardar']
+    R['ok_un_boton'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody button.btn')].map(b=>b.textContent)") == ['Guardar', 'Atrás']   # spec 6l T4b: «Atrás» debajo de «Guardar» (antes «un solo botón»)
     await pg.evaluate("document.getElementById('sName').value='  Ana\u200E <b>x</b> 123456789012345678901234567890'")
     await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
     R['vuelve'] = await titulo(pg)
@@ -366,7 +368,7 @@ async def q12(nueva):
     R['S_name'] = await pg.evaluate("S.name")
     R['ok_limpio_y_tope_30'] = R['S_name'] == 'Ana <b>x</b> 123456789012345678'[:30] and len(R['S_name']) <= 30
     R['ok_fila_con_nombre'] = (await filas(pg))[0] == 'Cómo te llamo ' + R['S_name'].strip()
-    R['ok_sin_html'] = await pg.evaluate("document.querySelectorAll('#sheetBody .door b').length") == 0
+    R['ok_sin_html'] = await pg.evaluate("document.querySelectorAll('#view .set-scr .door b').length") == 0   # spec 6l T4d
     await cerrar_hoja(pg); await ir(pg, 'today')
     R['ok_hoy_saluda'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, ' + R['S_name']
     R['ok_nameAsked'] = await pg.evaluate("S.nameAsked") is True
@@ -444,20 +446,21 @@ async def q16(nueva):
        ninguna fila de Ajustes se sale ni se corta."""
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, est_ajustes())
-    await pg.evaluate("shUntil()"); await esperar(pg, 500)
-    await pg.click('#sheetBody [data-action=settings][data-f=sSal]'); await esperar(pg, 500)
+    # spec 6l T6 opción A: el recibo se quitó; «Te llega al mes» de «Tu mes» (Tu plata) abre la misma hoja chica
+    await pg.evaluate("tab='savings';render()"); await esperar(pg, 500)
+    await pg.click('#payOrder [data-action=settings][data-f=sSal]'); await esperar(pg, 500)
     R['ok_abre_salario'] = await titulo(pg) == 'Lo que te llega al mes' and await pg.locator('#sSal').count() == 1
     await pg.fill('#sSal', '1300000'); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
-    R['ok_vuelve_al_recibo'] = await pg.locator('#sheetBody .receipt').count() == 1 and '₡1,300,000' in await pg.inner_text('#sheetBody .receipt') and await pg.evaluate("S.salary") == 1300000
+    R['ok_tu_mes_al_dia'] = not await pg.evaluate("sheetOpen()") and '₡1,300,000' in await pg.inner_text('#payOrder') and await pg.evaluate("S.salary") == 1300000   # antes ok_vuelve_al_recibo
     await ctx.close()
     for W in (320, 360, 390):
         for th in ('light', 'dark'):
             ctx, pg, e2 = await nueva(W=W); errs += e2
             await inyectar(pg, est_ajustes(name='Fulanita de Tal Menganita Zeta', salary=123456789, essentials=98765432, theme=th, lang='es'))
             await abrir_ajustes(pg)
-            mal = await pg.evaluate("""(()=>{const W=innerWidth,o=[];document.querySelectorAll('#sheetBody .door').forEach(b=>{const r=b.getBoundingClientRect();
+            mal = await pg.evaluate("""(()=>{const W=innerWidth,o=[];document.querySelectorAll('#view .set-scr .door').forEach(b=>{const r=b.getBoundingClientRect();
               b.querySelectorAll('.dl,.val,.chev').forEach(x=>{const q=x.getBoundingClientRect();if(q.right>W-15.5||q.left<15.5||x.scrollWidth>x.clientWidth+1)o.push(b.innerText.slice(0,30)+' '+x.className);});});
-              const s=document.getElementById('sheet');if(s.scrollWidth>s.clientWidth+1)o.push('sheet scroll');return o})()""")
+              const s=document.documentElement;if(s.scrollWidth>s.clientWidth+1)o.push('page scroll');return o})()""")   # spec 6l T4d: Ajustes es una pantalla
             R[f'ok_{W}_{th}'] = mal == []
             if mal: R[f'mal_{W}_{th}'] = mal
             await ctx.close()
@@ -1017,7 +1020,8 @@ async def q36(nueva):
     R['B_total_tras_pagar'] = await total_ui(pg)
     R['B_aviso'] = await corregir_saldo(pg, tid, '79000')
     R['B_S'] = await deudas_S(pg); R['B_total'] = await total_ui(pg)
-    R['ok_B_total_sigue_80000'] = R['B_total_tras_pagar'] == 80000 and R['B_total'] == 80000
+    # spec 6l Q decidido (2, 5 oct): faltan ₡1,000 (< ₡5,000): «Faltan de anotar» no vuelve y no hay aviso; lo pagado tampoco vuelve (antes ok_B_total_sigue_80000)
+    R['ok_B_total_79000_sin_volver'] = R['B_total_tras_pagar'] == 80000 and R['B_total'] == 79000 and R['B_aviso'] == '' and R['B_S'] == [['Tarjeta', 79000, 10000]]
     R['errores_B'] = errs; await ctx.close()
     return R
 
@@ -1249,7 +1253,7 @@ async def q43(nueva):
     """(revisor-iphone 1, guion de trabajo-iphone/fila1.py) Ajustes en SE, 14, Pro Max y 320, de día y de noche: de la raya al texto, la primera fila
        («Cómo te llamo») queda igual que las demás (antes 31 px contra 9) y el dibujo no cruza la raya."""
     R = {}
-    J = """()=>{const d=document.querySelector('#sheet .doors'),ds=[...d.querySelectorAll('.door')],rd=d.getBoundingClientRect(),art=document.querySelector('#sheet .card-art').getBoundingClientRect();
+    J = """()=>{const d=document.querySelector('#view .set-scr .doors'),ds=[...d.querySelectorAll('.door')],rd=d.getBoundingClientRect(),art=document.querySelector('#view .set-scr .card-art').getBoundingClientRect();
       const o={raya:Math.round(rd.top),arte_abajo:Math.round(art.bottom),filas:[]};let prev=rd.top+1;
       for(const x of ds){const r=x.getBoundingClientRect(),t=x.querySelector('.dl').getBoundingClientRect();o.filas.push(Math.round(t.top-prev));prev=r.bottom+1;}return o;}"""
     malos = []
@@ -1305,7 +1309,7 @@ async def q45(nueva):
     R['S'] = await pg.evaluate("[S.payday,S.hours]")
     await abrir_ajustes(pg)
     R['filas'] = (await filas(pg))[:6]
-    R['ok_sin_null'] = not any('null' in f for f in R['filas']) and 'null' not in await pg.evaluate("document.getElementById('sheetBody').innerText")
+    R['ok_sin_null'] = not any('null' in f for f in R['filas']) and 'null' not in await pg.evaluate("document.getElementById('view').innerText")   # spec 6l T4d
     R['ok_dia_1_y_horas_raya'] = 'Día de pago 1' in R['filas'] and 'Horas que trabajás al mes —' in R['filas']
     R['errores'] = errs; await ctx.close(); return R
 
@@ -1318,11 +1322,11 @@ async def q46(nueva):
         ctx, pg, errs = await nueva(W=W, H=700)
         await inyectar(pg, est_ajustes(name='Ana'))
         await abrir_ajustes(pg)
-        await pg.click('#sheetBody [data-k=sal]'); await esperar(pg, 500)
+        await pg.click('#view .set-scr [data-k=sal]'); await esperar(pg, 500)   # spec 6l T4d
         await pg.fill('#sSal', '1000000000000000000000')
         await pg.click('#sheetBody [data-action=set-save]'); await esperar(pg, 700)
-        m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#sheetBody .door')].map(b=>{const d=b.querySelector('.dl').getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
-          return {filas:o,sw:[document.getElementById('sheet').scrollWidth,document.getElementById('sheet').clientWidth]}}""")
+        m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].map(b=>{const d=b.querySelector('.dl').getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
+          return {filas:o,sw:[document.documentElement.scrollWidth,document.documentElement.clientWidth]}}""")   # spec 6l T4d
         R[f'w{W}'] = m
         R[f'ok_{W}_rotulos_enteros'] = all(f[1] >= 60 for f in m['filas']) and m['sw'][0] <= m['sw'][1] + 1
         R['errores_' + str(W)] = errs; await ctx.close()

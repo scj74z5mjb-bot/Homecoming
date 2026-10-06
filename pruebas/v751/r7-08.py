@@ -5,6 +5,7 @@ CHROME=_os.environ.get('CHROME') or None
 # Escape la cierra (igual que arrastrar) y al cerrar el foco vuelve a lo que la abrió. Falla con v7.50.
 # Unión con el prototipo (spec 6l F4, puerta única): «Hasta que te paguen» ya no es una tarjeta tocable entera; se abre con su
 # fila-puerta (#untilCard [data-action=until], un botón). El foco tiene que volver a esa puerta.
+# spec 6l T6: esa puerta ya no abre hoja (lleva a «Tu mes»); la hoja de Hoy que se abre con puerta es «Debés en total» (#hoursCard [data-action=total]).
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -17,9 +18,9 @@ async def main():
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     await pg.goto(APP); await pg.wait_for_timeout(400)
     await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
-    assert await pg.evaluate("S.essentials>0&&!!document.querySelector('#untilCard [data-action=until]')"),'falta la puerta de «Hasta que te paguen»'
-    PUERTA='#untilCard [data-action=until]'
-    vuelve="(a=>a&&a.closest&&a.closest('#untilCard')&&a.dataset.action==='until'?'untilCard':(a&&(a.id||a.tagName)))(document.activeElement)"
+    assert await pg.evaluate("!!document.querySelector('#hoursCard [data-action=total]')"),'falta la puerta de «Debés en total»'
+    PUERTA='#hoursCard [data-action=total]'
+    vuelve="(a=>a&&a.closest&&a.closest('#hoursCard')&&a.dataset.action==='total'?'hoursCard':(a&&(a.id||a.tagName)))(document.activeElement)"
     donde="(()=>{const a=document.activeElement;if(!a||a===document.body)return 'BODY';if(document.getElementById('sheet').contains(a))return 'sheet';if(a.closest('.app')||a.closest('.tabs'))return 'fondo:'+(a.id||a.dataset.action||a.tagName);return a.id||a.tagName})()"
 
     # 1 · abrir con Enter: el foco entra a la hoja
@@ -43,7 +44,7 @@ async def main():
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
     R['esc_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_al_cerrar']=await pg.evaluate(vuelve)
     assert R['esc_cierra'],R
-    assert R['foco_al_cerrar']=='untilCard',R
+    assert R['foco_al_cerrar']=='hoursCard',R
     R['historial_ok']=await pg.evaluate("navLevels()===0"); assert R['historial_ok'],R
 
     # 4 · abierta con el dedo y cerrada tocando el fondo: el foco también vuelve
@@ -51,19 +52,20 @@ async def main():
     assert await pg.evaluate("sheetOpen()"),'no abrió con clic'
     await pg.mouse.click(195,30); await pg.wait_for_timeout(350)
     R['fondo_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_tras_fondo']=await pg.evaluate(vuelve)
-    assert R['fondo_cierra'] and R['foco_tras_fondo']=='untilCard',R
+    assert R['fondo_cierra'] and R['foco_tras_fondo']=='hoursCard',R
 
     # 5 · hoja con campo: el foco termina en el campo, y Escape también la cierra y devuelve el foco (Ajustes).
     # 16a (6l Q): Ajustes ya no tiene campos (una fila por dato); el campo está en la hoja chica que abre cada fila, con el teclado; Escape vuelve a Ajustes y otro Escape la cierra
     await pg.focus('[data-action=settings]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
-    R['ajustes_foco']=await pg.evaluate(donde); assert R['ajustes_foco']!='BODY' and not R['ajustes_foco'].startswith('fondo:'),R
-    await pg.focus('#sheet .door[data-k=name]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
+    # spec 6l T4d: Ajustes es una pantalla dentro de la página: el foco va a su «‹ Atrás» (en la página, no en una hoja)
+    R['ajustes_foco']=await pg.evaluate(donde); assert R['ajustes_foco']=='fondo:set-close',R
+    await pg.focus('#view .door[data-k=name]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(450)
     R['ajustes_en_campo']=await pg.evaluate("document.activeElement&&document.activeElement.tagName==='INPUT'&&document.getElementById('sheet').contains(document.activeElement)")
     assert R['ajustes_en_campo'],R
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
-    R['hoja_chica_vuelve']=await pg.evaluate("sheetOpen()&&(document.querySelector('#sheet h3')||{}).textContent==='Ajustes'"); assert R['hoja_chica_vuelve'],R
+    R['hoja_chica_vuelve']=await pg.evaluate("!sheetOpen()&&!!setScr&&(document.querySelector('#view h1')||{}).textContent==='Ajustes'"); assert R['hoja_chica_vuelve'],R
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(350)
-    R['ajustes_cierra']=not await pg.evaluate("sheetOpen()"); R['ajustes_vuelve']=await pg.evaluate("document.activeElement&&document.activeElement.dataset.action")
+    R['ajustes_cierra']=not await pg.evaluate("sheetOpen()||!!setScr"); R['ajustes_vuelve']=await pg.evaluate("document.activeElement&&document.activeElement.dataset.action")
     assert R['ajustes_cierra'] and R['ajustes_vuelve']=='settings',R
 
     # 6 · Escape con una confirmación abierta responde «no» (como atrás)

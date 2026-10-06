@@ -5,7 +5,7 @@
 #   su altura; se llena de abajo hacia arriba moneda por moneda, así el borde de arriba no es una raya.
 #   La cara (lentes, nariz, boca) cambia entera cuando el nivel llega a su altura.
 # - Noche (mismo criterio de 6e7): la tinta de afuera pasa a crema; los lentes quedan oscuros con un borde
-#   crema fino; dentro de las monedas todo queda como de día.
+#   crema fino; dentro de las monedas todo queda como de día. Lleno desde 6l T3: la noche de tarrito_niveles.noche.
 # - La moneda sola (coin-day.png, v7.38) es la de las monedas que rebosan; el signo ¢ lo pone la app como texto.
 # Uso (desde la raíz del repo): python herramientas/tarrito_v736.py
 # Se puede correr otra vez: reemplaza las mismas claves y no toca ninguna otra del mapa WEBP.
@@ -105,9 +105,10 @@ def noche_vacio(E, lentes):
 
 
 def noche_lleno(F, dentro):
-    N = devolver_dia(convertir(F), F, nd.binary_dilation(dentro, iterations=4))
-    N[..., 3] = F[..., 3]
-    return N
+    """6l T3 (6 oct): la misma noche que los niveles (tarrito_niveles.noche): el vidrio entre las monedas a noche y el contorno crema.
+    Antes devolvía al día todo lo de adentro, y quedaba la franja celeste."""
+    from tarrito_niveles import noche
+    return noche(F, dentro)
 
 
 _CORTES = None

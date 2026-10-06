@@ -135,8 +135,10 @@ async def cerrar_hoja(pg):
     """Cierra las hojas como una persona: tocando lo oscuro de arriba (una hoja puede volver a la de atrás)."""
     for _ in range(6):
         if not await hoja_abierta(pg):
-            return
+            break
         await pg.click('#shade', position={'x': 100, 'y': 8}); await esperar(pg, 450)
+    if await pg.evaluate("typeof setScr!=='undefined'&&!!setScr&&!document.getElementById('sheet').classList.contains('open')"):
+        await pg.click('[data-action=set-close]'); await esperar(pg, 450)   # spec 6l T4d: Ajustes es una pantalla; antes cerrar las hojas también cerraba Ajustes
 
 
 async def hoja(pg):
@@ -260,12 +262,12 @@ async def abrir_ajustes(pg):
 
 async def fila_ajustes(pg, rotulo):
     """En Ajustes: el texto de la fila que empieza con «rotulo» (p. ej. «Día de pago 31»), o None."""
-    return await pg.evaluate("""(r)=>{const b=[...document.querySelectorAll('#sheet button,#sheet [role=button]')].find(x=>x.innerText.replace(/\\s+/g,' ').trim().startsWith(r));
+    return await pg.evaluate("""(r)=>{const b=[...document.querySelectorAll('#sheet button,#sheet [role=button],#view .set-scr button')].find(x=>x.innerText.replace(/\\s+/g,' ').trim().startsWith(r));
       return b?b.innerText.replace(/\\u203a/g,'').replace(/\\s+/g,' ').trim():null}""", rotulo)
 
 
 async def tocar_fila_ajustes(pg, rotulo):
-    ok = await pg.evaluate("""(r)=>{const b=[...document.querySelectorAll('#sheet button,#sheet [role=button]')].find(x=>x.innerText.replace(/\\s+/g,' ').trim().startsWith(r));
+    ok = await pg.evaluate("""(r)=>{const b=[...document.querySelectorAll('#sheet.open button,#sheet.open [role=button],#view .set-scr button')].find(x=>x.innerText.replace(/\\s+/g,' ').trim().startsWith(r));
       if(b){b.setAttribute('data-l6l','1');return true}return false}""", rotulo)
     if ok:
         await pg.click('[data-l6l="1"]'); await pg.evaluate("()=>document.querySelectorAll('[data-l6l]').forEach(e=>e.removeAttribute('data-l6l'))"); await esperar(pg, 500)

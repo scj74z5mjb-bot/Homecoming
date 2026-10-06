@@ -33,8 +33,8 @@ async def main():
     await pg.click('header [data-action=home]'); await pg.wait_for_timeout(350)
     R['then_logo_today']=await pg.evaluate("tab==='today'")
     # logo durante el recorrido: spec 6l A (F2) · la capa lo bloquea (antes lo cerraba e iba a Hoy); el recorrido sigue en el mismo paso y la tarjeta se mueve
-    await pg.evaluate("startTour()"); await pg.wait_for_timeout(300); await pg.evaluate("tourStep(1)"); await pg.wait_for_timeout(300)
-    await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(150)
+    await pg.evaluate("startTour()"); await pg.wait_for_timeout(300); await pg.evaluate("tourStep(1)"); await pg.wait_for_timeout(1100)   # spec 6l T5: el viaje entre pasos dura 0,5 s y se enciende con 0,2 s (antes 0,3 s)
+    await pg.evaluate("typeof pgTo==='function'?pgTo(0):window.scrollTo(0,0)"); await pg.wait_for_timeout(150)   # spec 6l T5 (SW_QUIETA): con el recorrido abierto la página está fija (candado de T4c); se sube con pgTo
     lg=await pg.evaluate("(()=>{const r=document.querySelector('header [data-action=home]').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
     await pg.mouse.click(lg[0],lg[1]); await pg.wait_for_timeout(350)
     R['logo_blocked_during_tour']=await pg.evaluate("tab==='today'&&tourI===1&&!document.getElementById('tour').hidden&&document.getElementById('tour').classList.contains('nudge')")  # antes logo_ends_tour; spec 6l A (F2): el logo no hace nada durante el recorrido (ronda 1, M1: el nombre decía lo contrario)
@@ -138,7 +138,7 @@ async def main():
       const a=f();endTour();S.essentials=0;save();startTour('today');const b=f();endTour();
       return a.includes('cálculo')&&a.includes('hasta tu día de pago')&&b.includes('Anotá lo básico')&&b.includes('hasta tu día de pago')&&I18N.en.ct_today3_b.includes('until your payday')&&I18N.en.ct_today3n_b.includes('until your payday')})()""")
     await pg.evaluate("tab='today';render()"); await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350)
-    R['settings_says_your_payday']=await pg.evaluate("document.querySelector('#sheet .door[data-k=pay] .dl').textContent")=='Día de pago' and await pg.evaluate("I18N.en.f_payday")=='Payday'  # ronda 2 (N4): la etiqueta va sin «Tu», como sus vecinas y como la escribe el spec 6l B4b («Día de pago › 15»)
+    R['settings_says_your_payday']=await pg.evaluate("document.querySelector('#view .door[data-k=pay] .dl').textContent")=='Día de pago' and await pg.evaluate("I18N.en.f_payday")=='Payday'  # ronda 2 (N4): la etiqueta va sin «Tu», como sus vecinas y como la escribe el spec 6l B4b («Día de pago › 15»)
     # cierre (M1 del adversario de Hoy A): con una sola deuda, «Recordármelo en el calendario ›» toma el lugar de la puerta a la lista (pendiente, o con su pago del mes
     # anotado y saldo); si esa única deuda ya quedó en ₡0, la tarjeta dice «Todo lo de este mes está pagado» sin la puerta (el .ics saldría vacío)
     await pg.evaluate("closeSheet(true);S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.name='Wilmer';S.nameAsked=true;S.debts=[S.debts[2]];S.debts[0].apr=0;S.budget=S.debts[0].min;S.payments=[];save();tab='today';render()"); await pg.wait_for_timeout(250)

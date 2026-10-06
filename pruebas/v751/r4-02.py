@@ -60,7 +60,7 @@ async def main():
       """El camino real: Ajustes → «Tu respaldo ›» → «Sacar a los otros teléfonos» → confirmar → «Ya la guardé» → últimos 4 → «Confirmar».
       Unión con el prototipo (spec 6l F5, Ajustes B): el respaldo vive en su hoja, detrás de la fila-puerta «Tu respaldo ›»."""
       await pg.evaluate("FZ.clean();tab='debts';render();shSettings()"); await pg.wait_for_timeout(200)
-      await pg.click('#sheet [data-action=sync-sheet]'); await pg.wait_for_timeout(200)
+      await pg.click('#view [data-action=sync-sheet]'); await pg.wait_for_timeout(200)
       await pg.click('[data-action=sync-rot]'); await pg.wait_for_timeout(150); await pg.click('#confirmYes'); await pg.wait_for_timeout(200)
       k2=await pg.evaluate("syncPend.r")
       await pg.click('[data-action=sync-saved]'); await pg.wait_for_timeout(200)
@@ -88,7 +88,7 @@ async def main():
       k2,fin=await rotar(A)
       r={'B_respaldo':rb['msg']=='' and rb['on'],'A_saldo_d1':await A.evaluate(BAL%'d1'),'A_pagos':await A.evaluate("S.payments.length"),'pagos_antes':n0}
       r['A_tiene_el_pago_de_B']=await A.evaluate("S.payments.some(p=>p.debt==='d1'&&p.total===30000)")
-      r['pantalla_al_dia']=await A.evaluate("tab==='debts'&&$('view').textContent.includes(money(590000))&&!$('view').textContent.includes(money(620000))")
+      r['pantalla_al_dia']=await A.evaluate("(setScr&&setClose(),tab==='debts'&&$('view').textContent.includes(money(590000))&&!$('view').textContent.includes(money(620000)))")   # spec 6l T4d: al terminar se queda en Ajustes (pantalla); «‹ Atrás» vuelve a Deudas, al día
       await cierre(r,A,B,C,key,k2,fin)
       r['C_saldo_d1']=await C.evaluate(BAL%'d1'); r['C_pagos']=await C.evaluate("S.payments.length")
       R['r1']=r

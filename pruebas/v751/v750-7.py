@@ -56,7 +56,7 @@ async def main(R):
     async def ajustes(pg,puerta=None):
       await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
       # unión con el prototipo (spec 6l F5, Ajustes B): el respaldo está detrás de la fila-puerta «Tu respaldo ›»
-      if puerta: await pg.click(f'#sheet [data-action={puerta}]'); await w(pg)
+      if puerta: await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
     async def raros(pg):
       out=[]
       for tb in ('today','debts','savings','progress'):

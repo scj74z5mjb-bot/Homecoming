@@ -23,28 +23,16 @@ async def main():
     async def st(pg): return await pg.evaluate(ST)
     async def w(pg,ms=350): await pg.wait_for_timeout(ms)
 
-    # 1) recibo: «Cambiar» lleva al campo exacto y guardar vuelve al recibo
+    # 1) spec 6l T6 opción A: el recibo («Hasta que te paguen» con «Cambiar» en cada fila, shUntil) se quitó; sus casos (income_focuses_salary,
+    #    settings/ess/budget_save_returns_to_receipt, fund_focuses_fund, close_child_returns_parent, back_closes_receipt, receipt_texts) salen.
+    #    «Ver de dónde sale ›» lleva a «Tu mes», y desde ahí «Te llega al mes» abre su campo
     ctx,pg,errs=await nueva()
-    await pg.click('#untilCard .door'); await w(pg)
-    await pg.click('.receipt .rc-row:nth-child(1) .rc-edit'); await w(pg,500)
+    await pg.click('#untilCard .door'); await w(pg,900)
+    R['door_goes_to_tu_mes']=await pg.evaluate("tab==='savings'&&!sheetOpen()&&!!document.getElementById('payOrder')")
+    await pg.click('#payOrder [data-f=sSal]'); await w(pg,500)
     R['income_focuses_salary']=await pg.evaluate("document.activeElement&&document.activeElement.id")=='sSal'
-    await pg.click('[data-action=set-save]'); await w(pg)   # 16a (6l Q): la hoja chica del salario
-    s=await st(pg); R['settings_save_returns_to_receipt']=s['sheet'] and s['cur']=='until' and s['stack']==0
-    await pg.click('.receipt .rc-row:nth-child(2) .rc-edit'); await w(pg)
-    await pg.fill('#eEss','810000'); await pg.click('[data-action=ess-save]'); await w(pg)
-    s=await st(pg); R['ess_save_returns_to_receipt']=s['cur']=='until' and '810,000' in await pg.inner_text('#sheetBody')
-    await pg.click('.receipt .rc-row:nth-child(3) .rc-edit'); await w(pg)
-    await pg.click('[data-action=budget-save]'); await w(pg)
-    R['budget_save_returns_to_receipt']=(await st(pg))['cur']=='until'
-    fund=await pg.locator('.receipt .rc-edit[data-f=sFund]').count()
-    if fund:
-      await pg.click('.receipt .rc-edit[data-f=sFund]'); await w(pg,500)
-      R['fund_focuses_fund']=await pg.evaluate("document.activeElement&&document.activeElement.id")=='sFund'
-      await pg.evaluate("closeSheet()"); await w(pg)
-    R['close_child_returns_parent']=(await st(pg))['cur']=='until'
-    await pg.go_back(); await w(pg); R['back_closes_receipt']=not (await st(pg))['sheet']
-    txt=await pg.evaluate("I18N.es.r_left+' | '+I18N.es.r_honest")
-    R['receipt_texts']=txt.startswith('Te quedan hasta') and 'te va a quedar menos de {amount}' in txt
+    await pg.click('[data-action=set-save]'); await w(pg)
+    R['settings_save_closes']=not (await st(pg))['sheet']
     R['errors_receipt']=errs; await ctx.close()
 
     # 2) una sola hoja por deuda, desde todas partes, con «Cambiar» que vuelve
@@ -200,9 +188,9 @@ async def main():
     await pg.click('[data-action=extra-confirm]'); await w(pg)
     R['extra_over_blocked']=await pg.evaluate("S.debts.map(d=>d.balance).join()")==b0 and 'Anotá' in await pg.inner_text('#xPrev')
     # borrar todo desde una hoja encima de otra
-    await pg.evaluate("closeSheet(true);loadDemo('base');save();tab='today';render();shUntil()"); await w(pg)
-    await pg.click('.receipt .rc-edit[data-f=sSal]'); await w(pg)
-    await pg.evaluate("shMore()"); await w(pg)   # 16a (6l Q): «Lo que te llega» abre su hoja chica (sin la puerta «Más»); «Más» se abre encima: tres hojas apiladas
+    await pg.evaluate("closeSheet(true);loadDemo('base');save();tab='savings';render()"); await w(pg)   # spec 6l T6: sin recibo, la hoja de abajo sale de «Tu mes»
+    await pg.click('#payOrder [data-f=sSal]'); await w(pg)
+    await pg.evaluate("shMore()"); await w(pg)   # 16a (6l Q): «Lo que te llega» abre su hoja chica; «Más» se abre encima: dos hojas apiladas
     await pg.click('[data-action=reset]'); await w(pg); await pg.click('#confirmYes'); await w(pg,500)
     R['reset_closes_all']=await pg.evaluate("onb()&&!sheetOpen()&&SH.length===0")
     # abrir una hoja termina el recorrido

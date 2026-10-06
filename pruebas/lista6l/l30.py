@@ -62,14 +62,14 @@ async def caso(nueva):
             await inyectar(pg, INICIO)
             await memoria_puesta(pg, R, k)
             if k == 'borrar':
-                await abrir_ajustes(pg); await pg.click('#sheet [data-action=more]'); await esperar(pg, 450)
+                await abrir_ajustes(pg); await pg.click('#view [data-action=more]'); await esperar(pg, 450)
                 await pg.click('#sheet [data-action=reset]'); await esperar(pg, 450); await confirmar(pg)
                 R['borrar_en_bienvenida'] = await pg.evaluate("()=>onb()")
                 await bienvenida(pg, debt='500000', pay='30000', sal='900000')
                 R['borrar_deudas_despues'] = await pg.evaluate("()=>S.debts.map(d=>[d.name,d.type])")
                 R['ok_borrar_precondicion_datos_nuevos'] = R['borrar_deudas_despues'] == [['Todas mis deudas', 'loan']]
             elif k == 'ejemplo':
-                await abrir_ajustes(pg); await pg.click('#sheet [data-action=more]'); await esperar(pg, 450)
+                await abrir_ajustes(pg); await pg.click('#view [data-action=more]'); await esperar(pg, 450)
                 await pg.click('#sheet [data-action=demo-load][data-k=base]'); await esperar(pg, 450); await confirmar(pg)
                 await cerrar_recorrido(pg); await sin_consejos(pg)
                 R['ejemplo_deudas'] = await pg.evaluate("()=>S.debts.map(d=>[d.name,d.type])")

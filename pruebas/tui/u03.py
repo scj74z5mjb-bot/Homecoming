@@ -1,0 +1,66 @@
+"""u03 · T4b: «Atrás» (ob_back) debajo de «Guardar» en la hoja de cada dato, y en Idioma y Tema (debajo del control). Sin cambios, «Atrás» vuelve a
+Ajustes sin preguntar. En la hoja de un dato, el rótulo que repite el título se esconde a la vista y el lector de pantalla lo sigue leyendo.
+T4a (Wilmer, 6 oct): «Atrás» en --text. Maqueta 06-ajustes-atras.png.
+CONTROL: el título de la hoja es el rótulo del dato y «Guardar» está (pasa con 1ab6204).
+Falla con 1ab6204: la hoja de un dato trae solo «Guardar» (q12: «un solo botón») y el rótulo del campo se ve, repetido bajo el título."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _tui import *
+
+DATOS = [('f_myname', 'sName'), ('f_salary', 'sSal'), ('f_hours', 'sHrs'), ('f_ess', 'sEss'), ('f_payday', 'sPay'), ('f_fundm', 'sFund')]
+CONTROLES = ['set_lang', 'set_theme']
+
+
+async def caso(nueva, motor):
+    R = {}
+    for tema in ('dark', 'light'):
+        ctx, pg, errs = await nueva(oscuro=(tema == 'dark'))
+        await inyectar(pg, estado(tres_deudas(), theme=tema))
+        TXT = await token(pg, '--text')
+        malos_atras, malos_vuelve, malos_rotulo, malos_lector, malos_color, malos_control, malos_lector_arbol = [], [], [], [], [], [], []
+        for k, cid in DATOS + [(c, None) for c in CONTROLES]:
+            tit = await pg.evaluate("(k)=>I18N.es[k]", k)
+            await ajustes_abrir(pg)
+            ok = await tocar_fila_ajuste(pg, tit)
+            d = await dato(pg, tit)
+            R[f'{tema}_{k}'] = d
+            if not ok or not d['titulo'] or (cid and d['guardar'] is None):
+                malos_control.append(k)
+            if not d['atras']:
+                malos_atras.append(k)
+            elif d['atras']['color'] != TXT:
+                malos_color.append(k)
+            if cid:
+                if d['rotuloVisibleRepetido'] or (d['label'] and d['label']['aLaVista']):
+                    malos_rotulo.append(k)
+                if not await nombre_accesible(pg, cid, tit):
+                    malos_lector.append(k)
+                # crítica: Chromium y Playwright dan nombre al campo aunque su <label> esté en display:none; VoiceOver no siempre. Si el nombre sale
+                # del <label> (el campo no trae aria-label ni aria-labelledby), el rótulo tiene que seguir en el árbol de accesibilidad:
+                # escondido a la vista (clip, 1 px), no con display:none, visibility:hidden ni aria-hidden.
+                aria = await pg.evaluate("(id)=>{const e=document.getElementById(id);return !!e&&(!!(e.getAttribute('aria-label')||'').trim()||!!e.getAttribute('aria-labelledby'))}", cid)
+                L = d['label']
+                if not aria and (not L or L['display'] == 'none' or L['visibility'] == 'hidden' or L['ariaHidden'] == 'true'):
+                    malos_lector_arbol.append(k)
+            if d['atras']:
+                await tocar_atras_dato(pg)
+                v = await pg.evaluate("(id)=>{const e=id&&document.getElementById(id);const c=document.getElementById('confirm');return {campo:!!e&&e.getClientRects().length>0,confirm:!!c&&c.classList.contains('open')}}", cid)
+                mas = await fila_ajuste(pg, await pg.evaluate("I18N.es.set_more"))
+                if v['campo'] or v['confirm'] or not mas:
+                    malos_vuelve.append(k)
+            await limpiar(pg)
+            if await boton_por_texto(pg, r'^(Atrás|Back)$', '#view'):
+                await pg.click('[data-tui="1"]'); await esperar(pg, 500)
+        R[f'ok_{tema}_control_titulo_y_guardar'] = not malos_control
+        R[f'ok_{tema}_atras_bajo_guardar_o_bajo_el_selector'] = not malos_atras
+        R[f'ok_{tema}_atras_en_text'] = not malos_atras and not malos_color
+        R[f'ok_{tema}_atras_sin_cambios_vuelve_a_ajustes'] = not malos_atras and not malos_vuelve
+        R[f'ok_{tema}_rotulo_escondido_a_la_vista'] = not malos_rotulo
+        R[f'ok_{tema}_control_lector_lee_el_rotulo'] = not malos_lector
+        R[f'ok_{tema}_rotulo_sigue_para_el_lector'] = not malos_lector_arbol   # crítica: pasa con 1ab6204 (el label se ve); atrapa display:none
+        R[f'{tema}_malos'] = dict(atras=malos_atras, color=malos_color, vuelve=malos_vuelve, rotulo=malos_rotulo, lector=malos_lector, arbol=malos_lector_arbol, control=malos_control)
+        R[f'errores_{tema}'] = errs; await ctx.close()
+    return R
+
+if __name__ == '__main__':
+    correr('u03', caso)

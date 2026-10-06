@@ -200,7 +200,7 @@ const titulo=L=>{const e=L&&L.querySelector('.eyebrow,h2,h3');return e?N(e.textC
 const etiqueta=b=>{const n=b.querySelector('.name')||b;for(const ch of n.childNodes){if(ch.nodeType===1&&(/^(SMALL|SVG)$/i.test(ch.tagName)||ch.classList.contains('amt')||ch.classList.contains('chev')))continue;const s=N(ch.textContent);if(s)return s;}return '';};
 const filas=(L=lista())=>L?[...L.querySelectorAll('button,[role=button],a[href]')].filter(b=>vis(b)&&!b.parentElement.closest('button')).map(b=>{const a=b.querySelector('.amt');const sm=b.querySelector('small');
   let m=a?dinero(a.textContent):null;if(m==null&&!a){const lab=etiqueta(b);const rest=N(b.textContent).replace(lab,'');const all=[...rest.matchAll(new RegExp(MRE.source,'g'))];m=all.length?dinero(all[all.length-1][0]):null;}
-  return {el:b,label:etiqueta(b),sub:sm?N(sm.textContent):'',amt:a?N(a.textContent):'',monto:m,texto:N(b.textContent),caja:caja(b)};}):[];
+  return {el:b,label:etiqueta(b),sub:sm?N(sm.textContent):'',amt:a?N(a.textContent):'',monto:m==null?null:Math.abs(m) /* spec 6l T6 · las salidas llevan «−»: el monto de la fila se lee sin signo */,texto:N(b.textContent),caja:caja(b)};}):[];
 const TRE=/^(Lo que te queda|No alcanza por|What you have left|Short by)\s*:?\s*[−\-]?\s*[₡$]\s*-?\d[\d,]*\s*›?$/i;
 const total=(L=lista())=>{if(!L)return null;const c=[...L.querySelectorAll('*')].filter(e=>TRE.test(N(e.textContent)));const d=c.filter(e=>!c.some(o=>o!==e&&e.contains(o)));const e=d[d.length-1];if(!e)return null;
   const t=N(e.textContent),neg=/^(No alcanza|Short by)/i.test(t),v=dinero(t);return {el:e,texto:t,valor:v==null?null:(neg?-Math.abs(v):Math.abs(v)),caja:caja(e)};};
@@ -230,7 +230,7 @@ const renglonesEtiqueta=(el,re)=>{const w=document.createTreeWalker(el,NodeFilte
   [...g.getClientRects()].filter(q=>q.width>0&&q.height>0).forEach(q=>{const c=(q.top+q.bottom)/2;if(!cs.some(x=>Math.abs(x-c)<4))cs.push(c);});return cs.length;}return null;};
 /* renglones de una fila: la columna del monto (el monto, «al mes» / «a month» o «lo que puedas» / «what you can») y la otra (etiqueta y subtítulo); la fila tiene los de la más alta */
 const renglonesFila=el=>{const map=[];let t='';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){for(let i=0;i<n.nodeValue.length;i++)map.push([n,i]);t+=n.nodeValue;}
-  const der=new Set(),marca=m=>{if(m)for(let i=m.index;i<m.index+m[0].length;i++)der.add(i);};const mm=t.match(/[₡$]\s*\d[\d,]*(\.\d+)?/);marca(mm);
+  const der=new Set(),marca=m=>{if(m)for(let i=m.index;i<m.index+m[0].length;i++)der.add(i);};const mm=t.match(/−?[₡$]\s*\d[\d,]*(\.\d+)?/);marca(mm); /* spec 6l T6 · el «−» es del monto */
   const am=t.match(/\b(al|a)[\s ]+(mes|month)\b/);if(am&&mm&&am.index>mm.index)marca(am);marca(t.match(/lo que puedas|what you can/i));
   const cI=[],cD=[];for(let i=0;i<t.length;i++){if(/[\s ›]/.test(t[i]))continue;const g=document.createRange();g.setStart(map[i][0],map[i][1]);g.setEnd(map[i][0],map[i][1]+1);const q=[...g.getClientRects()].filter(r=>r.width>0&&r.height>0)[0];if(!q)continue;
     const c=(q.top+q.bottom)/2,L=der.has(i)?cD:cI;if(!L.some(x=>Math.abs(x-c)<4))L.push(c);}
@@ -378,8 +378,7 @@ async def leer_todo(pg):
 def cuadra(t, esperado):
     """todas las partes de la pantalla dan el total del modelo"""
     L, rec = t['lista'], t['recibo'] or {}
-    vals = {'lista_resta': L['resta'], 'lista_total': L['total'], 'arriba': L['arriba'], 'hoy': t['hoy'],
-            'recibo_titulo': rec.get('titulo'), 'recibo_total': rec.get('total'), 'recibo_resta': rec.get('resta')}
+    vals = {'lista_resta': L['resta'], 'lista_total': L['total'], 'arriba': L['arriba'], 'hoy': t['hoy']}   # spec 6l T6 opción A: el recibo de Hoy se quitó (antes recibo_titulo, recibo_total, recibo_resta)
     malos = {k: v for k, v in vals.items() if v != esperado}
     return not malos, malos
 
@@ -464,9 +463,9 @@ async def r02(nueva):
     await ir(pg, 'today')
     R['hoy_enlace'] = await pg.evaluate("(()=>{const d=document.querySelector('#untilCard [data-action=until]');return d?__rt.N(d.textContent):null})()")
     R['ok_hoy_lo_conserva'] = bool(R['hoy_enlace']) and 'Ver de dónde sale' in R['hoy_enlace']
-    abrio = await tocar(pg, "document.querySelector('#untilCard [data-action=until]')", 'u')
-    rec = await pg.evaluate("__rt.recibo()") if abrio else None
-    R['ok_hoy_abre_el_recibo'] = bool(rec) and rec['eyebrow'] == 'Hasta que te paguen' and rec['h3'].startswith('Te quedan')
+    abrio = await tocar(pg, "document.querySelector('#untilCard [data-action=until]')", 'u', 1500)
+    # spec 6l T6 opción A (cambia R2): el recibo se quitó; «Ver de dónde sale ›» lleva a «Tu mes» en Tu plata (antes ok_hoy_abre_el_recibo)
+    R['ok_hoy_lleva_a_tu_mes'] = abrio and not await pg.evaluate("__rt.abierta()") and await pg.evaluate("__rt.pestana()") == 'savings' and await pg.evaluate("__rt.titulo(__rt.lista())") == 'Tu mes'
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -490,7 +489,9 @@ async def r03(nueva):
     await ir(pg, 'savings')
     L2 = await leer_lista(pg)
     R['signos_no_alcanza'] = L2['signos']
-    R['ok_sin_signos_menos'] = L['signos'] == [] and L2['signos'] == []
+    # spec 6l T6 (cambia «No entra: signos «−»» de R): «−» en las salidas; «Te llega al mes» y el total, sin signo (antes ok_sin_signos_menos)
+    sal = lambda X: [f['texto'] for f in X['filas'] if f['label'] != 'Te llega al mes' and f['monto'] is not None]
+    R['ok_signos_solo_en_salidas'] = sorted(L['signos']) == sorted(sal(L)) and sorted(L2['signos']) == sorted(sal(L2))
     R['errores'] = errs + errs2; await ctx.close(); return R
 
 
@@ -655,7 +656,7 @@ async def r09(nueva):
     R['ok_511292_en_todas_partes'] = ok and esp == 511292
     pd = [f for f in (t['recibo'] or {}).get('filas', []) if f['lab'] == 'Pago a deudas']
     R['recibo_pago_a_deudas'] = pd[0]['val'] if pd else None
-    R['ok_recibo_resta_50000'] = bool(pd) and abs(pd[0]['val'] or 0) == 50000
+    # spec 6l T6: sin recibo (antes ok_recibo_resta_50000)
     abrio = await tocar(pg, fila_js(DEUDAS_RE), 'h')
     hj = await historial_primero(pg); R['hoja'] = hj
     R['ok_abre_historial_con_ese_pago_primero'] = abrio and hj['abierta'] and hj['h3'] == 'Historial de pagos' and bool(hj['primero']) and 'Carro' in hj['primero'] and '₡50,000' in hj['primero']
@@ -784,8 +785,7 @@ async def r13(nueva):
         R['ok_' + nombre] = ok and t['lista']['ingreso'] == p['ingreso']
         if p['total'] > 0:
             d = dias_del_periodo(HOY_D, e['payday']); dia = p['total'] // d
-            R[nombre]['por_dia'] = [t['por_dia'], dia]
-            R['ok_' + nombre + '_por_dia'] = t['por_dia'] == dia
+            R[nombre]['por_dia'] = [t['por_dia'], dia]   # spec 6l T6: el «por día» era del recibo, que se quitó (antes ok_*_por_dia)
             if e['cur'] == '₡':
                 sem = (7 * dia) // 1000 * 1000
                 R[nombre]['por_semana'] = [t['por_semana'], sem]
@@ -954,16 +954,10 @@ async def r18(nueva):
     L = await leer_lista(pg)
     R['primera_fila'] = L['filas'][0]['label'] if L['filas'] else None
     R['ok_fila_what_comes_in_each_month'] = R['primera_fila'] == 'What comes in each month'
-    await ir(pg, 'today')
-    abrio = await tocar(pg, "document.querySelector('#view [data-action=until]')", 'u')
-    rec = await pg.evaluate("__rt.recibo()") if abrio else None
-    R['recibo_filas'] = [f['lab'] for f in rec['filas']] if rec else None
-    R['recibo_primera'] = R['recibo_filas'][0] if R['recibo_filas'] else None
-    R['ok_recibo_what_comes_in_each_month'] = R['recibo_primera'] == 'What comes in each month'
-    R['ok_recibo_lo_demas_igual'] = bool(rec) and R['recibo_filas'][1:] == RECIBO_EN[1:] and rec['totalLab'].startswith('Left until the')
-    # la hoja del ingreso: desde el «Change» de esa línea del recibo (el mismo camino en 475c08b y después)
+    rec = None   # spec 6l T6 opción A: el recibo de Hoy se quitó (antes ok_recibo_what_comes_in_each_month y ok_recibo_lo_demas_igual)
+    # la hoja del ingreso: desde la fila «What comes in each month» de «Your month» (antes, desde el «Change» del recibo)
     hj = None
-    if rec and await tocar(pg, "(()=>{const r=document.querySelector('#sheetBody .receipt .rc-row');return r?r.querySelector('button'):null})()", 'ch'):
+    if await tocar(pg, "document.querySelector('#payOrder [data-f=sSal]')", 'ch'):
         hj = await pg.evaluate("__rt.hoja()")
     R['hoja_ingreso'] = hj and {'h3': hj['h3'], 'texto': hj['texto'][:100]}
     R['ok_hoja_what_comes_in_each_month'] = bool(hj) and 'What comes in each month' in hj['texto'] and 'Take-home' not in hj['texto']
@@ -1048,10 +1042,7 @@ async def rc1(nueva):
     await tocar(pg, fila_js(r'^Gastos del año$'), 'y', 1500)
     R['ok_gastos_baja_a_su_tarjeta'] = not await pg.evaluate("__rt.abierta()") and await pg.evaluate("""(()=>{const c=document.getElementById('yearlyCard')||__rt.tarjeta(/^(Gastos del año|Yearly costs)$/i);if(!c)return false;const q=c.getBoundingClientRect();return q.top<innerHeight&&q.bottom>0})()""")
     h, rec = await leer_hoy_y_recibo(pg)
-    R['ok_hoy_41292'] = h == 41292
-    R['ok_recibo_conserva'] = bool(rec) and rec['eyebrow'] == 'Hasta que te paguen' and rec['h3'] == 'Te quedan ₡41,292'
-    R['recibo_filas'] = [f['lab'] for f in rec['filas']] if rec else None
-    R['ok_recibo_mismos_nombres'] = bool(rec) and R['recibo_filas'] == RECIBO_ES and rec['totalLab'].startswith('Te quedan hasta el')
+    R['ok_hoy_41292'] = h == 41292   # spec 6l T6 opción A: el recibo se quitó (antes ok_recibo_conserva y ok_recibo_mismos_nombres)
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -1083,7 +1074,7 @@ async def rc3(nueva):
     R['ok_fila_520000'] = bool(f) and f['monto'] == 520000
     R['ok_arriba_41292'] = await pg.evaluate("__rt.arriba()") == 41292
     h, rec = await leer_hoy_y_recibo(pg)
-    R['ok_hoy_y_recibo_41292'] = h == 41292 and bool(rec) and rec['titulo'] == 41292 and rec['total'] == 41292
+    R['ok_hoy_41292'] = h == 41292   # spec 6l T6: sin recibo (antes ok_hoy_y_recibo_41292)
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -1092,9 +1083,9 @@ async def rc4(nueva):
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     t = await leer_todo(pg)
     rec = t['recibo'] or {}
-    vals = [t['lista']['arriba'], t['hoy'], rec.get('titulo'), rec.get('total'), rec.get('resta')]
+    vals = [t['lista']['arriba'], t['hoy'], t['lista']['total'], t['lista']['resta']]   # spec 6l T6: sin recibo; en su lugar, el total y la resta de «Tu mes»
     R['valores'] = vals
-    R['ok_todo_41292'] = vals == [partes(e)['total']] * 5 == [41292] * 5
+    R['ok_todo_41292'] = vals == [partes(e)['total']] * 4 == [41292] * 4
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -1135,8 +1126,8 @@ async def rc8(nueva):
     R['pestana'] = await pg.evaluate("(()=>{const o=document.querySelector('.tabs .tab.on');return o?[__rt.N(o.textContent),__rt.N(o.lastChild&&o.lastChild.textContent)]:null})()")
     R['ok_pestana_money'] = bool(R['pestana']) and R['pestana'][1] == 'Money'
     R['ok_arriba_en_ingles'] = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba();return !!c&&/What you have left/i.test(c.textContent)&&/Per week/.test(c.textContent)})()")
-    h, rec = await leer_hoy_y_recibo(pg)
-    R['ok_recibo_until_payday'] = bool(rec) and rec['eyebrow'] == 'Until payday'
+    await ir(pg, 'today')   # spec 6l T6: sin recibo; «Until payday» queda en la tarjeta de Today (antes ok_recibo_until_payday)
+    R['ok_hoy_until_payday'] = await pg.evaluate("(()=>{const c=document.getElementById('untilCard');return !!c&&__rt.N(c.querySelector('.eyebrow').textContent)==='Until payday'})()")
     R['errores'] = errs; await ctx.close(); return R
 
 

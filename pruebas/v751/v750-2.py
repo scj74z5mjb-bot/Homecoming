@@ -41,7 +41,7 @@ async def main(R):
     async def ajustes(pg,puerta=None):
       await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
       # unión con el prototipo (spec 6l F5, Ajustes B): el respaldo está detrás de «Tu respaldo ›» y los archivos, de «Más ›»
-      if puerta: await pg.click(f'#sheet [data-action={puerta}]'); await w(pg)
+      if puerta: await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
     async def bienvenida(pg):
       await pg.evaluate("onbData.debt=900000;onbData.pay=50000;onbData.sal=700000;onbStep=5;render()")
       await pg.click('[data-action=onb-finish]'); await w(pg,150); await pg.click('#tourSkip'); await w(pg)

@@ -31,7 +31,7 @@ async def main():
     await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(200); await pg.click('#planCard .wz-tap >> nth=0'); await pg.wait_for_timeout(300)
     s=await atras(pg); R['back_closes_sheet']=s['tab']=='debts' and not s['sheet']
     s=await atras(pg); R['back_tab_to_today']=s['tab']=='today' and s['h']==0
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(300)   # spec 6l T4d: Ajustes es una pantalla; su «‹ Atrás» es el cierre visible (antes la X de la hoja)
     R['x_lowers_history']=(await pg.evaluate(ST))['state']==0
     await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(300); await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300)
     n=await pg.evaluate("S.payments.length"); s=await atras(pg)
@@ -43,7 +43,7 @@ async def main():
     await atras(pg); await atras(pg); s=await atras(pg); R['back_wizard_exits_unchanged']=s['wiz'] is None and s['tab']=='debts'
     await pg.go_forward(); await pg.wait_for_timeout(300); s=await pg.evaluate(ST); R['forward_ignored']=s['wiz'] is None and s['h']==1
     L0=await pg.evaluate("history.length")
-    for i in range(30): await pg.evaluate("shSettings()"); await pg.wait_for_timeout(20); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(50)
+    for i in range(30): await pg.evaluate("shSettings()"); await pg.wait_for_timeout(20); await pg.evaluate("setClose()"); await pg.wait_for_timeout(50)   # spec 6l T4d
     await pg.wait_for_timeout(300); R['history_does_not_grow']=await pg.evaluate("history.length")<=L0
     await pg.reload(); await pg.wait_for_timeout(500); R['reload_at_base']=(await pg.evaluate(ST))['state']==0
     R['errors_nav']=errs; await ctx.close()
@@ -166,7 +166,8 @@ async def main():
     # la explicación (sin el título ni «Entendido») tiene 70 palabras como máximo; «%» no es palabra y el nombre de la deuda cuenta como una
     body=await pg.evaluate("[...document.querySelectorAll('#sheetBody .body')].map(p=>p.textContent).join(' ')"); nm=await pg.evaluate("(wizTarget(wiz.pick)||{name:''}).name")
     nwords=len([w for w in body.split() if w.strip('%.;,():')])-max(0,len(nm.split())-1); R['method_sheet_words']=nwords
-    R['method_sheet']=await pg.evaluate("sheetOpen()") and '¿Cuál me conviene?' in sh and '₡360' in sh and 'Te sugiero la más cara' in sh and not any(w in sh for w in ('Bola de nieve','Avalancha','camino','Orden de ataque')) and nwords<=70 and await pg.evaluate("new Set([...document.querySelectorAll('#sheetBody h3,#sheetBody .body')].map(e=>getComputedStyle(e).fontSize)).size")<=2
+    # spec 6l T1 opción A (6 oct): la hoja corta, sin el ejemplo con números (why_ex) ni la regla de la semana; tope 30 palabras con título y botón (antes: '₡360', 'Te sugiero la más cara' y ≤ 70)
+    R['method_sheet']=await pg.evaluate("sheetOpen()") and '¿Cuál me conviene?' in sh and 'Tu plan empieza por' in sh and 'casi siempre pagás menos' in sh and '₡360' not in sh and 'Te sugiero la más cara' not in sh and not any(w in sh for w in ('Bola de nieve','Avalancha','camino','Orden de ataque')) and nwords<=30 and await pg.evaluate("new Set([...document.querySelectorAll('#sheetBody h3,#sheetBody .body')].map(e=>getComputedStyle(e).fontSize)).size")<=2
     R['method_sheet_keeps_pick']=await pg.evaluate("wiz.pick")==other
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
@@ -326,13 +327,14 @@ async def main():
       ctx,pg,errs=await nueva(W,tema)
       await pg.evaluate(f"loadDemo('{demo}');S.toured=true;S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='today';render()"); await pg.wait_for_timeout(400)
       k=f'{demo}_{W}'
-      await pg.click('#untilCard .door'); await pg.wait_for_timeout(400)
-      rc=await pg.evaluate("""(()=>{const f=freeCash(),pd=paydays(),t=document.getElementById('sheetBody').innerText;
-        return {open:sheetOpen()&&!!document.querySelector('#sheetBody .receipt'),f,day:f>0?t.includes(money(Math.floor(f/pd.days))):true,tot:t.includes(money(Math.abs(f))),
-          over:document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#sheet *')].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
-      R[f'receipt_{k}']=rc['open'] and rc['day'] and rc['tot']
-      R[f'receipt_no_overflow_{k}']=not rc['over']
-      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350)
+      await pg.click('#untilCard .door'); await pg.wait_for_timeout(900)
+      # spec 6l T6 opción A: el recibo se fue; «Ver de dónde sale ›» lleva a «Tu mes» en Tu plata (antes: receipt_{k} y receipt_no_overflow_{k} sobre la hoja)
+      rc=await pg.evaluate("""(()=>{const f=freeCash(),p=document.getElementById('payOrder'),t=p?p.innerText:'';
+        return {open:!sheetOpen()&&tab==='savings'&&!!p,tot:t.includes(money(Math.abs(f))),
+          over:document.documentElement.scrollWidth>innerWidth||(p?[...p.querySelectorAll('*')]:[]).some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
+      R[f'tumes_{k}']=rc['open'] and rc['tot']
+      R[f'tumes_no_overflow_{k}']=not rc['over']
+      await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(350)
       hoy=await pg.evaluate("+document.querySelector('#hoursCard [data-roll]').dataset.roll")
       await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(350)
       await pg.click('#totalCard .door'); await pg.wait_for_timeout(400)
@@ -369,8 +371,8 @@ async def main():
     R['debt_hours_one_count']=len(lst)>1 and not any(x['h'] for x in lst) and len(rng)>1 and not any(rng) and dh==tot and bool(hn) and 'debés' in hh_ and ' h)' not in hh_
     # día de pago real: con 31, en setiembre es «hasta el 30»
     await pg.evaluate("S.payday=31;save();tab='today';render()"); await pg.wait_for_timeout(300)
-    hoy=(await pg.inner_text('#untilCard')).replace('\xa0',' '); await pg.click('#untilCard .door'); await pg.wait_for_timeout(400); rc=await pg.inner_text('#sheetBody')  # en Hoy «hasta el 30» va con espacios que no se parten
-    R['payday_real_end']='hasta el 30' in hoy and 'hasta el 30' in rc and 'hasta el 31' not in hoy+rc
+    hoy=(await pg.inner_text('#untilCard')).replace('\xa0',' ')  # en Hoy «hasta el 30» va con espacios que no se parten. spec 6l T6: el recibo se quitó (antes también lo leía)
+    R['payday_real_end']='hasta el 30' in hoy and 'hasta el 31' not in hoy
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     # «Otras N»: su % es la suma de los % de sus filas
     await pg.evaluate("""S.debts=[2490000,2190000,1990000,1790000,550000,330000,330000,330000].map((b,i)=>({id:'o'+i,name:'Deuda '+(i+1),type:'card',balance:b,apr:20,min:20000,due:5,ins:0}));S.payments=[];save();tab='debts';render()"""); await pg.wait_for_timeout(300)
@@ -419,7 +421,7 @@ async def main():
     # teclado: tarjeta «Hasta que te paguen» y cuadros del paso 4
     await pg.evaluate("loadDemo('base');save();closeSheet();tab='today';render()"); await pg.wait_for_timeout(300)
     await pg.focus('#untilCard .door'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
-    R['card_keyboard_opens']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody .receipt')&&document.querySelector('#untilCard .door').tagName==='BUTTON'")
+    R['card_keyboard_opens']=await pg.evaluate("!sheetOpen()&&tab==='savings'&&!!document.getElementById('payOrder')")  # spec 6l T6 · Enter en la puerta lleva a «Tu mes» (antes abría el recibo)
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.evaluate("loadDemo('cards');save();tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(300)  # Camino C: con «base» los dos órdenes son el mismo y no hay fila-puerta; «cards» sí la tiene
     other=await pg.evaluate("document.querySelector('.wz-sug [data-action=wiz-pick]').dataset.m")

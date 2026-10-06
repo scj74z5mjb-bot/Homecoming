@@ -32,8 +32,8 @@ async def main():
       await pg.click('#shade',position={'x':10,'y':10}); await pg.wait_for_timeout(350)
       if await pg.evaluate("sheetOpen()"): await pg.click('#shade',position={'x':10,'y':10}); await pg.wait_for_timeout(350)   # «Más» vuelve a Ajustes; otro toque la cierra
       cerrada=await pg.evaluate("!sheetOpen()")
-      # «Hasta que te paguen» desde Hoy
-      await pg.evaluate("shUntil()"); await pg.wait_for_timeout(350)
+      # spec 6l T6: el recibo («Hasta que te paguen», shUntil) se quitó; la hoja larga que se abre después es la de una deuda (con su historial)
+      await pg.evaluate("shDebt(S.debts[0].id)"); await pg.wait_for_timeout(350)
       until=await medir(pg)
       # «Más» al fondo → «Debés en total» directo, sin cerrar (una hoja desde otra)
       await pg.evaluate("closeSheet(true);shMore()"); await pg.wait_for_timeout(350)
