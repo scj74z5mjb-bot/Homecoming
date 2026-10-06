@@ -4,13 +4,15 @@
 
 ## Lo corto
 
-- finerd pasó a 29 idiomas en la **versión 1.25.0, del 3 de octubre de 2026** (hace dos días), no en junio. [V] (App Store: la nota va antes de la etiqueta «1.25.0 · 2d ago»; la de «1.7.1 · Jun 8» es el carrusel que repite la primera nota). Ojo: corrige lo que se venía diciendo.
+*Corregido el 6 oct con el veredicto del escéptico (`escepticos/C1-idiomas-apps.md`): Xcode 27, lista de versiones cortada, ruso y tailandés, `okFile` rechaza el archivo, nombres de la deuda de la bienvenida, `t()` sin respaldo, detalles de Intl y de Cashew.*
+
+- finerd pasó a 29 idiomas en la **versión 1.25.0, del 3 de octubre de 2026** (hace dos días), no en junio. [V] (App Store: la nota va antes de la etiqueta «1.25.0 · 2d ago»; la que aparece después de «1.7.1 · Jun 8» es el recuadro «What's New» de la versión actual, que en el HTML va después del historial). Ojo: corrige lo que se venía diciendo.
 - **Cómo lo hicieron: no hay rastro público.** Su blog está bloqueado y el buscador no indexa nada. [NV]
-- La pista más fuerte, y es inferencia: Apple publicó en la WWDC26 la sesión «Translate your app using agents in Xcode»: Xcode traduce los String Catalogs con agentes, en lotes, con contexto del código. [V] finerd exige iOS 26, es chico y saltó 20 idiomas de un golpe en otoño de 2026. Encaja, pero **no hay prueba de que lo hayan usado**. [I]
-- Lo que sí se ve en su lista: **no hay árabe ni hebreo** (nada de derecha a izquierda), ni ruso, y el español es uno solo («Spanish», sin variante de Latinoamérica). [V] Es la elección barata: idiomas que no rompen el diseño. [I]
+- Una pista, débil, y es inferencia: Apple presentó en la WWDC26 la sesión «Translate your app using agents in Xcode»: desde **Xcode 27**, Xcode traduce los String Catalogs con agentes, en lotes, con contexto del código. [V] finerd ya compilaba para iOS 27 desde la 1.23.0 (17 set) y sumó 20 idiomas el 3 oct. Calza en fechas, pero desde 2024 hay otras herramientas de IA para eso [R]: **no hay prueba de que lo hayan usado**. [I]
+- Lo que sí se ve en su lista: **no hay árabe ni hebreo** (nada de derecha a izquierda), ni ruso, y el español es uno solo («Spanish», sin variante de Latinoamérica). [V] Evitan derecha a izquierda, lo más caro de diseñar. [I] Pero traen tailandés, que Apple pone de ejemplo de letra que se corta [V], y dejan fuera el ruso aunque traen ucraniano, con la misma letra: lo del ruso no es por diseño. [I]
 - Las apps chicas hacen lo mismo con menos herramienta de lo que uno cree: **Cashew** (46 idiomas en la tienda, un desarrollador) usa **una hoja de Google** y un script de Python que la baja y genera un JSON por idioma. [V] Y se le nota: en hindi tradujeron la variable `{app}` como `{ऐप}` en 6 frases. [V] Error típico de traducción automática sin revisar. [I]
 - Contraste: **Nubank**, enorme, tiene **3 idiomas** (inglés, portugués, español) pero localiza a fondo: «pagos fijos» en México, «cuotas» en Colombia, tú o usted según país. [V] lista · [R] artículo. **Revolut**: 24 idiomas, Lokalise, lingüistas propios más dos agencias. [V] lista · [R] proceso.
-- Para Homecoming: hoy tiene 862 claves, ~6 900 palabras en español, paridad 1:1 de claves. [V] (medido en la copia v7.55). Lo que cerraría la puerta no es el diccionario: son **`toLocaleString('en-US')` fijo en la plata, un `plural()` que arregla «1 meses» con expresiones regulares y 14 lugares con `S.lang==='es'?…:…`**. [V] Ver «Qué deja la puerta abierta».
+- Para Homecoming: hoy tiene 862 claves, ~6 900 palabras en español, paridad 1:1 de claves. [V] (medido en la copia v7.55). Lo que cerraría la puerta no es el diccionario: son **`toLocaleString('en-US')` fijo en la plata, un `plural()` que arregla «1 meses» con expresiones regulares y 14 comparaciones con `S.lang`**. [V] Ver «Qué deja la puerta abierta».
 
 ## 1 · finerd: qué se sabe
 
@@ -18,11 +20,11 @@
 |---|---|---|
 | 29 idiomas: inglés, catalán, croata, checo, danés, neerlandés, finés, francés, alemán, griego, húngaro, indonesio, italiano, japonés, coreano, malayo, noruego bokmål, polaco, portugués, rumano, chino simplificado, eslovaco, español, sueco, tailandés, chino tradicional, turco, ucraniano, vietnamita | [V] | App Store, sección Información |
 | Nota: «finerd is now available in 20 additional languages, including Dutch, Swedish, Turkish, Japanese, Korean, and Chinese — 29 languages in total.» | [V] | App Store, versión 1.25.0 (3 oct 2026) |
-| Primera versión en la lista: 1.7.1, 8 jun 2026; 26 versiones en 4 meses | [V] | App Store, historial |
+| Primera versión en la lista: 1.7.1, 8 jun 2026; la lista trae 25 versiones y está cortada (la app es anterior) | [V] | App Store, historial |
 | El sitio solo tiene EN y UA | [V] | finerd-home.html (botón «EN») |
 | Requiere iOS 26; 1,2 GB | [V] | App Store |
 | Herramienta, proveedor, si hubo revisión humana | [NV] | nada público; blog.finerd.ai bloqueado |
-| Que usaron los agentes de Xcode 26 | [I] | solo coincidencia de fechas y requisitos |
+| Que usaron los agentes de Xcode 27 | [I] | solo coincidencia de fechas y requisitos |
 
 Dato raro: 9 idiomas antes (inglés, ucraniano y 7 más) y 20 de golpe. Con traducción humana eso son semanas y miles de dólares; con un modelo, horas. [I]
 
@@ -33,14 +35,14 @@ Dato raro: 9 idiomas antes (inglés, ucraniano y 7 más) y 20 de golpe. Con trad
 | App | Idiomas (App Store EE. UU., hoy) | Herramienta / proceso | Cómo detecta el idioma | Moneda |
 |---|---|---|---|---|
 | finerd (EE. UU./UA, chica) | 29 [V] | desconocida [NV]; posible Xcode con agentes [I] | idioma del iPhone (lo normal en iOS) [I] | multimoneda [V] |
-| Cashew (1 desarrollador, código abierto) | 46 en tienda [V]; 48 columnas en su hoja, 4 casi vacías [V] | hoja de Google → `generate-translations.py` → un JSON por idioma; celda vacía = se salta (cae al inglés) [V] | [NV] (Flutter; no pude listar el código) | «Multi-Currency… automatic exchange rates» [V] |
+| Cashew (1 desarrollador, código abierto) | 46 en tienda [V]; 48 columnas de idioma; 3 casi vacías (kxd 0, si 166, mk 232 de 1 182) y afrikáans a la mitad (605) [V] | hoja de Google → `generate-translations.py` → un JSON por idioma; celda vacía = se salta (cae al inglés) [V] | [NV] (Flutter; no pude listar el código) | «Multi-Currency… automatic exchange rates» [V] |
 | Ivy Wallet (código abierto, Android) | 13 + inglés [V] | `strings.xml` por carpeta `values-xx`; issues de GitHub por idioma («[TRANSLATION] Spanish») [R]; **sin mantenimiento desde el 5 nov 2024** [V] | idioma del sistema Android (carpetas `values-xx`) [V] | [NV] |
-| Monefy (Dinamarca, chica) | 16 [V] (su sitio dice «25+» [R]) | [NV] | [NV] | «150+ currencies» [R] |
-| Spendee (Chequia) | 27 [V] | [NV] | [NV] | multimoneda [R] |
-| Money Manager (Realbyte, Corea) | 19 [V] | [NV]; tiene artículo «How to change the language» (bloqueado para leer) [R] | sistema + opción en la app [R] | [NV] |
+| Monefy (Dinamarca, chica) | 16 [V] (su sitio dice «25+» [R]) | [NV] | [NV] | «150+ currencies» [V ficha] |
+| Spendee (Chequia) | 27 [V] | [NV] | [NV] | multimoneda [V ficha] |
+| Money Manager (Realbyte, Corea) | 19 [V] | [NV]; tiene artículo «How to change the language» (bloqueado para leer) [R] | sistema + opción en la app [R] | multimoneda [V ficha] |
 | Revolut (grande) | 24 [V] | Lokalise; dos agencias + lingüistas propios («language owners»); ciclo automático de 48 h [R] | [NV] | multimoneda [V] |
 | Nu / Nubank (grande) | 3 [V] | localización profunda por país, no solo traducción [R] | [NV] | BRL, MXN, COP [I] |
-| Homecoming v7.55 | 2 [V] | diccionario `I18N` dentro de `index.html`, 862 claves [V] | **no detecta: siempre español**; «English» a un toque (spec 6l A, decisión D1 b) [V] | `₡` + `toLocaleString('en-US')` → «₡1,234,567» [V] |
+| Homecoming v7.55 | 2 [V] | diccionario `I18N` dentro de `index.html`, 862 claves [V] | **no detecta: siempre español**; «English» a un toque (spec 6l F2, D1 b del abanico); la v7.51 de `app/` sí sigue al teléfono [V] | símbolo elegido en Ajustes (₡, $, €, £, MX$) + `toLocaleString('en-US')` → «₡1,234,567» [V] |
 
 Lectura [I]:
 - Muchos idiomas no significa buena traducción. Cashew tiene 48 columnas y frases con variables rotas.
@@ -61,15 +63,15 @@ Largo de cada idioma contra el inglés (frases de 12 letras o más):
 | japonés | −52 % | −25 % |
 | árabe | −12 % | +21 % |
 
-Frases cortas (menos de 10 letras), alemán y finés: el 10 % más largo **duplica** el inglés. [V]
+Frases cortas (menos de 10 caracteres): en español, francés, alemán y finés el 10 % más largo **duplica** el inglés; en ruso, +124 %. [V]
 
-Conclusión [I]: el «alemán +30 %» de los blogs [R] es regla de bolsillo. Lo que rompe pantallas son los botones cortos, no los párrafos. Y Homecoming parte del español, que ya es largo: su inglés mide +3 % de letras que el español. [V] Pasar de español a alemán creció menos que de inglés a alemán. [I]
+Conclusión [I]: el «alemán +30 %» de los blogs [R] es regla de bolsillo. Lo que rompe pantallas son los botones cortos, no los párrafos. En Homecoming pasa al revés que en Cashew: su inglés mide +4 % de letras que su español. [V] Pasar de español a alemán creció menos que de inglés a alemán. [I]
 
 ## 3 · Las piezas técnicas
 
 ### Detectar el idioma del teléfono
 - Web: `navigator.languages` da la lista en orden de preferencia; `navigator.language` es el primero. Safari «siempre limita» la lista para que no sirva de huella digital. Hay un evento `languagechange`. [V] MDN.
-- iOS nativo: la app usa el idioma del sistema o el que el usuario elige por app en Ajustes. [I] (no leí la página de Apple; support.apple.com bloqueado).
+- iOS nativo: la app usa el idioma del sistema o el que el usuario elige por app en Ajustes. [V] desde iOS 13 (WWDC19, sesión 403, developer.apple.com). Una PWA no tiene ese ajuste [I]: no comprobado en iPhone.
 - Android 13+: idioma por app en Ajustes del sistema; `localeConfig`; AppCompat 1.6 para versiones viejas. [V]
 - Si falta una frase: Android usa la de `res/values/` («falls back to the default»). Si falta un recurso por defecto, la app **no corre** en un idioma no soportado. [V]
 - Homecoming hoy: no detecta, decidió español siempre. [V] Pasa: una PWA tica no tiene por qué seguir el teléfono. [I]
@@ -79,7 +81,7 @@ Probé en Node 22 (ICU 77.1, CLDR 47). [V] En Safari puede salir distinto: **no 
 
 | Llamada | Resultado |
 |---|---|
-| `Intl.NumberFormat('es-CR',{style:'currency',currency:'CRC'})` con 1 234 567,5 | `₡1 234 567,50` (espacio fino, coma decimal, 2 decimales) |
+| `Intl.NumberFormat('es-CR',{style:'currency',currency:'CRC'})` con 1 234 567,5 | `₡1 234 567,50` (espacio duro U+00A0, coma decimal, 2 decimales) |
 | igual con `'en-US'` | `CRC 1,234,567.50` (sin `narrowSymbol` sale «CRC», no «₡») |
 | `'en-US'` + `currencyDisplay:'narrowSymbol'` | `₡1,234,567.50` |
 | `'es'` (sin país) | `1.234.567,50 CRC` |
@@ -89,7 +91,7 @@ Probé en Node 22 (ICU 77.1, CLDR 47). [V] En Safari puede salir distinto: **no 
 | `RelativeTimeFormat('es',{numeric:'auto'})` −1 día | `ayer` |
 | `ListFormat('es')` | `tarjeta, préstamo y marchamo` |
 
-- `currency` es obligatorio con `style:'currency'`; los decimales salen de ISO 4217 (el colón: 2). [V] MDN. Homecoming redondea a entero, así que habría que pedir `maximumFractionDigits:0`. [I]
+- `currency` es obligatorio con `style:'currency'`; los decimales salen de ISO 4217 (el colón: 2). [V] MDN. Homecoming redondea a entero, así que habría que pedir `minimumFractionDigits:0` y `maximumFractionDigits:0` juntos. [I] `narrowSymbol` pide Safari de iOS 14.5 o más [V]. No comprobado en iPhone.
 - `PluralRules`, `ListFormat`, `RelativeTimeFormat`: «widely available» (PluralRules desde sept. 2019). [V] MDN.
 - Ojo tico [I]: el CLDR pone espacio en es-CR; Homecoming muestra «₡1,234,567». Cambiarlo es cambio visual: lo decide Wilmer.
 
@@ -115,7 +117,7 @@ Medido con `Intl.PluralRules`: [V]
 
 ### Qué es «paridad 1:1» en la práctica
 Hoy `i18nCheck()` solo revisa que ES y EN tengan **las mismas claves**. [V] En la práctica son cinco revisiones:
-1. Claves faltantes (lo único que se revisa hoy). En v7.55: 0. [V]
+1. Claves faltantes (lo que revisa `i18nCheck()`; además `invariantes.py` i6 busca inglés en las pestañas en español). En v7.55: 0. [V]
 2. Textos vacíos (Cashew los salta y cae al inglés sin avisar). En Homecoming: 0. [V]
 3. Variables distintas entre idiomas (el `{ऐप}` de Cashew). En Homecoming: 0 de 225. [V]
 4. HTML distinto entre idiomas (`<strong>` que se pierde). En Homecoming: 0. [V]
@@ -151,17 +153,19 @@ Con las ~6 900 palabras de Homecoming [V] (cuenta mía, sin HTML ni variables):
 | IA + revisión completa | US$550–1 050 | 1–2 semanas |
 | Traducción humana | US$1 050–2 100 | 2–4 semanas |
 
-A eso súmele en todos los casos [I]: probar a 320 px en ese idioma, revisar los textos dentro de los stickers de Astra (son imagen: hay que regenerarlos por idioma) y mantenerlo cada versión. Con 862 claves que cambian seguido, mantener cuesta más que traducir la primera vez.
+A eso sumale en todos los casos [I]: probar a 320 px en ese idioma, revisar los textos dentro de los stickers de Astra (son imagen: hay que regenerarlos por idioma) y mantenerlo cada versión. Con 862 claves que cambian seguido, mantener cuesta más que traducir la primera vez.
 
 ## Qué deja la puerta abierta (sin construir nada) [I]
 
 No es propuesta de cambio; es lo que, si se sigue haciendo, cuesta más deshacer después:
 1. `money()` y `hrs()` con `'en-US'` fijo y `₡` pegado. Más adelante: un solo lugar con `Intl.NumberFormat` según idioma y moneda.
 2. `plural()` con expresiones regulares. Más adelante: `Intl.PluralRules` y claves con variantes (`_one`, `_other`).
-3. 14 ternarios `S.lang==='es'?…` (11 con 'es', 3 con 'en') y `'es-CR'`/`'en'` escritos a mano en `lang` y `ListFormat`. [V] Más adelante: una tabla de idioma → locale.
-4. La validación de respaldo acepta solo `es`/`en` (R7-04). [V] Está bien hoy; un tercer idioma tiene que entrar ahí.
-5. Meses en el diccionario (`month_names`). Funciona; `Intl.DateTimeFormat` ya los da, salvo «setiembre», que el CLDR no usa (decisión pendiente de Wilmer en 6e5 D).
+3. 14 comparaciones con `S.lang` (11 con 'es', 3 con 'en'; 11 son ternarios, 1 `if` y 2 `aria-pressed`) y `'es-CR'`/`'en'` escritos a mano en `lang` y `ListFormat`. [V] Más adelante: una tabla de idioma → locale.
+4. El archivo de respaldo (`okFile`, v7.45) acepta solo `es`/`en` y **rechaza el archivo entero** si trae otro; el borrador de la bienvenida (R7-04) lo ignora. [V] Un tercer idioma tiene que entrar en los dos.
+5. Meses en el diccionario (`month_names`). Funciona; `Intl.DateTimeFormat` ya los da, salvo «setiembre»: el CLDR lo usa para Perú y Uruguay (`es-PE`, `es-UY`), no para `es-CR`, que da «septiembre» [V] (decisión pendiente de Wilmer en 6e5 D).
 6. Stickers con texto en la imagen: cada idioma es otro set de Astra (ya decidido: segundo set en inglés).
+7. `onbNames()`, `restIn()` y `restOut()` reconocen la deuda de la bienvenida por su nombre en español o inglés. Con otro idioma, «Todas mis deudas» deja de reconocerse y el total puede contar doble. [V] código · [I] efecto.
+8. `t()` no cae al español: una frase que falta sale como «⟨clave⟩». [V]
 
 ## Imágenes
 
@@ -175,7 +179,7 @@ No guardé capturas. No hacían falta para este tema y así no copio nada de ter
 4. **Repositorio de Ivy Wallet**: README y `strings.xml` de 14 carpetas (raw.githubusercontent.com). Primaria. Abiertos. Que lo archivaron en abril 2026: [R].
 5. **Apple, «Localizing and varying text with a string catalog»** (developer.apple.com, versión JSON). Primaria. Interés: que uses Xcode. Abierta.
 6. **Apple, «Exporting localizations»** (developer.apple.com, JSON). Primaria. Abierta.
-7. **Apple WWDC26 sesión 213, «Translate your app using agents in Xcode»** (developer.apple.com/videos). Primaria, promocional. Abierta con WebFetch (resumen de un modelo chico sobre la transcripción: las citas pueden no ser letra por letra).
+7. **Apple WWDC26 sesión 213, «Translate your app using agents in Xcode»** (developer.apple.com/videos). Primaria, promocional. Abierta con WebFetch; un escéptico revisó la transcripción en el HTML crudo y las citas calzan.
 8. **Apple WWDC25 sesión 225, «Explore localization with Xcode»**. Primaria. Abierta igual que la 7.
 9. **Android, «Localize your app»**, **«String resources»**, **«Per-app language preferences»**, **«Pseudolocales»** (developer.android.com). Primarias de Google. Abiertas con WebFetch (resumen de un modelo chico).
 10. **MDN: `navigator.languages`, `Intl.PluralRules`, `Intl.NumberFormat()`, atributo `dir`** (developer.mozilla.org). Documentación de Mozilla y la comunidad, no es el estándar pero es fiable. Abiertas con WebFetch. tc39.es no respondió.
@@ -194,10 +198,10 @@ No guardé capturas. No hacían falta para este tema y así no copio nada de ter
 - www.getblend.com, locworld.com, www.einnews.com (Revolut)
 - lokalise.com (por regla de la tarea)
 - building.nubank.com
-- google.play (servicio de traducción de Play Console; play.google.com redirige ahí)
+- play.google (servicio de traducción de Play Console; play.google.com redirige ahí)
 - itunes.apple.com (API de búsqueda)
 - tc39.es (sin respuesta), w3.org (sin respuesta), unicode.org / cldr.unicode.org (sin respuesta)
-- support.apple.com, help.realbyteapps.com (no lo intenté: lo vi solo en el buscador)
+- support.apple.com
 
 ## Lo que no sé
 
