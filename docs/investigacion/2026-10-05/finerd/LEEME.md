@@ -14,11 +14,11 @@ Encargo de Wilmer: `../encargo-finerd.md`. Rama: `claude/investigacion-finerd`. 
 | A · pagos que se anotan solos | `A-pagos-solos.md` (veredicto) | `A1-finerd-hechos.md`, `A2-iphone.md`, `A3-android.md`, `A4-bancos-ticos.md`, `capturas-wilmer/A-mecanismo.md` |
 | B · qué más traer | `B-funciones.md` | `capturas-wilmer/B-funciones.md` |
 | C · idiomas | `C1-idiomas-apps.md` (finerd y otras), `C2-idiomas-homecoming.md` (referencia para N idiomas) | — |
-| D · ¿está al nivel? | `D-veredicto.md` | `D1-capturas-prototipo.md`, `D2-costa-rica.md`, `D3-europa-internacional.md`, `D4-sudamerica.md`, `capturas-wilmer/D-interfaz.md`, `capturas-wilmer/contraste.md`, `vanguardia/` |
+| D · ¿está al nivel? | `D-veredicto.md` | `D1-capturas-prototipo.md`, `D2-costa-rica.md`, `D3-europa-internacional.md`, `D4-sudamerica.md` (los tres con una sección «Con capturas (7 oct)», con las capturas de venta de las tiendas), `capturas-wilmer/D-interfaz.md`, `capturas-wilmer/contraste.md`, `vanguardia/` |
 | E · direcciones de interfaz | `E-direcciones.md` | `maquetas/` (brief, notas y scripts de E1, E2, E3), `imagenes/e1-*`, `e2-*`, `e3-*`, `e-comparar-*` |
 
 ## Escépticos (un intento de refutar por informe; sus correcciones ya están aplicadas, con nota al inicio de cada informe)
-- `escepticos/`: A1, A2, A3, A4, B, C1, D2, D3, D4, D-veredicto, E-direcciones. (C2 y D1 no llevan escéptico por diseño: C2 es lectura de código y D1 son capturas.)
+- `escepticos/`: A1, A2, A3, A4, B, C1, D2, D3, D4, D-veredicto, E-direcciones; y del 7 oct, sobre las secciones «Con capturas» de D2–D4: `D2-capturas.md`, `D3-capturas.md`, `D4-capturas.md`; `revisor-entrega-1.md` y `-2.md` (dos pasadas del revisor independiente). (C2 y D1 no llevan escéptico por diseño: C2 es lectura de código y D1 son capturas.)
 - `capturas-wilmer/esceptico.md`: sobre los tres análisis de tus capturas.
 - `vanguardia/escepticos/`: uno por barrido.
 
@@ -29,7 +29,7 @@ Encargo de Wilmer: `../encargo-finerd.md`. Rama: `claude/investigacion-finerd`. 
 `capturas-wilmer/`: A (mecanismo), B (funciones), D (interfaz lado a lado), `contraste.md`, y el escéptico. Las copias ≤400 KB están en `imagenes/finerd-tienda-{1..4}-*.jpg`.
 
 ## Imágenes (`imagenes/`, todas ≤ 400 KB)
-`homecoming-*` (22, v7.55 a 390, día y noche) · `e1-*`, `e2-*`, `e3-*`, `e-comparar-*` (cuatro teléfonos; chicos en un iPhone) y `e-par-hoy-390-dia-1/2` (dos teléfonos) (maquetas) · `cr-*` (guías de bancos ticos) · `eu-*` (finerd y Fintonic) · `finerd-tienda-*` (tus capturas) · `van-*` (vanguardia) · `a2-camino-portapapeles.png`.
+`homecoming-*` (22, v7.55 a 390, día y noche) · `e1-*`, `e2-*`, `e3-*`, `e-comparar-*` (cuatro teléfonos; chicos en un iPhone) y `e-par-hoy-390-dia-1/2` (dos teléfonos) (maquetas) · `cr-*` (guías de bancos ticos) · `eu-*` (finerd y Fintonic) · `finerd-tienda-*` (tus capturas) · `van-*` (vanguardia; `van-tabs-*` son capturas de venta de Tabs) · `cap-cr-*`, `cap-eu-*`, `cap-la-*` (capturas de venta de las tiendas, 7 oct; recortes ≤420 px, con URL en D2–D4) · `a2-camino-portapapeles.png`.
 
 ## Maquetas (`maquetas/`)
 No están las copias enteras (5 MB cada una): están las **notas** de cada agente (`E1/NOTAS.md`, `E2/`, `E3/`), los scripts de edición de cada agente (no reproducen del todo E1 y E2: les faltan los arreglos finales y apuntan a rutas del scratchpad), **un parche por maqueta** (`E1/index.html.patch`, `E2/`, `E3/`) contra el `index.html` de la v7.55 (`git archive e6f8b37 app`) sin la línea `const WEBP=` (para rehacer una maqueta: sacar esa línea del `index.html` de la v7.55, aplicar el parche con `patch`, y volver a meter la línea entre `const ART=` y `const JAR_LV=`; el revisor lo hizo y el md5 coincide en las tres). `verificar-maq.py` y `medir-maq.py` esperan las copias en `copia/app` y `maq-E1/app`, `maq-E2/app`, `maq-E3/app` junto a ellos (así estaban en el scratchpad), el brief (`E-brief.md`), `shot.py` (capturas) y mis dos verificaciones: `verificar-maq.py` (tokens, línea del arte, paridad ES/EN, `sw.js`) y `medir-maq.py` (desbordes y botones a 320/360/390, día y noche; `--romper` demuestra que puede fallar).
@@ -37,7 +37,7 @@ No están las copias enteras (5 MB cada una): están las **notas** de cada agent
 ## Lo que Wilmer tiene que hacer para cerrar lo abierto
 1. Las pruebas 1, 2 y 4 de `A-pagos-solos.md` §6 en su iPhone (3 minutos, con captura) y capturas de su automatización de finerd; las 3, 5 y 6 piden algo más (pagar con Apple Pay; una página de prueba que hay que construir; mirar finerd).
 2. (Ya no hace falta: con los hosts abiertos el 7 oct se bajaron 3 capturas de Tabs, `imagenes/van-tabs-*`.) Si la instala, lo útil es ver qué pasa al tocar una deuda y el «¿y si…?».
-3. Si quiere D2–D4 y vanguardia con imágenes: agregar al acceso a red del entorno los hosts de `hosts-bloqueados.md` §1 y §2 (comodines `*.mzstatic.com` y `*.googleusercontent.com` si el campo los acepta; si no, los nombres exactos, con `www.` donde la lista los trae así).
+3. (Hecho el 7 oct: abrió los hosts de `hosts-bloqueados.md` §1; D2–D4 ya tienen capturas y A2, A3 y C1 se verificaron contra Apple, Google y el blog de finerd.) Para vanguardia siguen cerrados los de §2 (premios, Monzo, Nubank, Material): abrirlos solo si quiere esos [R] en [V].
 4. Responder las preguntas de `para-wilmer.md`.
 5. Si quiere ayudar con cinco capturas o grabaciones de 10 s (WhatsApp al borrar, su banco, Tabs, una hoja que sube, Homecoming con el texto del iPhone al máximo): `vanguardia/SINTESIS-vanguardia.md` §6.
 
