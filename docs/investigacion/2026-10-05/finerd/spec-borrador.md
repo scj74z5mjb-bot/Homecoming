@@ -1,0 +1,70 @@
+# Borrador para el spec · lo que ya está listo para que Wilmer decida
+
+6 oct 2026. Sale de la investigación finerd (`SINTESIS.md`). **No toca el spec ni el código:** el otro chat lo pasa al spec después de que Wilmer decida. Cada punto trae lo que pide decidir. Lo que depende de una prueba en el iPhone (el atajo) o de ver capturas (Tabs) **no** está aquí.
+
+Marcas: [V] verificado en código o fuente · [I] propuesta.
+
+---
+
+## 1. Principio: «La app prepara lo aburrido; vos lo confirmás con un toque» (frente A)
+
+**Qué.** Nada que llegue de afuera (pegado, compartido, de un atajo) se guarda sin un toque de la persona. Es la regla que hace posible todo lo demás sin servidor y sin romper 6j («nosotros no la podemos abrir») [I, A §5].
+
+**Decidir.** Sí o no al principio. Si es sí, descarta por ahora el buzón en servidor y la app nativa (A §2–3).
+
+## 2. «Pegar lo del banco» + lista «Por confirmar» (A §5, B §3 ítem 1)
+
+**Qué.** Un botón «Pegar lo del banco» (Hoy y la hoja «Ya pagué»). La app lee el texto del correo, SMS o aviso: monto (después de la palabra «Monto», 38 de 38 correos de BAC [V A4]), nombre del banco o comercio, fecha si viene. Muestra «Entendí ₡140,000 a Tarjeta BAC el 5 de octubre. ¿Está bien?» con «Sí» y «No es así» (abre «Ya pagué» con lo que entendió). Si no entiende: «No entendí este aviso: escribí el monto», sin anotar nada. El texto pegado **no se guarda**; solo el pago.
+
+**Duplicados.** Guardar con cada pago la referencia del banco (o monto + fecha + comercio) y avisar «Ya anotaste un pago igual hoy».
+
+**Dónde cae.** Pago de deuda → «Ya pagué» (hoja llena con monto y fecha reales). Gasto con tarjeta → **no tiene destino hoy** (Homecoming no anota gastos hasta 6e9 B fase 2–3 o el presupuesto PRO): se dice y no se anota.
+
+**Android (después, misma base).** `share_target` en el manifiesto para recibir el texto compartido, y arreglar `sw.js` para que la consulta `?` no viaje a Netlify (o usar `#`) [V A3]. Solo Chrome con servicios de Google o Samsung Internet.
+
+**Decidir.** (a) Sí o no. (b) Si el aviso trae un gasto que no es pago de deuda: ¿se descarta con un aviso o se guarda para cuando haya gastos? (c) Textos nuevos (van a ES y EN): «Pegar lo del banco», «Entendí {amount} a {name} el {date}. ¿Está bien?», «No es así», «No entendí este aviso: escribí el monto», «Ya anotaste un pago igual hoy».
+
+**Pruebas que tienen que poder fallar.** Correos reales de BAC (A4 tiene 38), un SMS inventado con el formato del Reglamento art. 18, un texto sin monto, un duplicado, un monto mayor que el saldo (ya existe la regla de «Me cayó plata extra»).
+
+## 3. Ocultar montos con un toque (B §3 ítem 4; D4; vanguardia 5 y 6)
+
+**Qué.** Un interruptor en Ajustes y un ícono en Hoy que tapan los montos («₡•••••») y dejan las horas, para enseñar la app, mandar capturas o abrirla en el bus. Lo tienen finerd 1.24, Yape, Promerica, Revolut [V fichas]. CGAP 21 lo pide para gente de pocos ingresos [V vanguardia 6].
+
+**Decidir.** (a) Sí o no. (b) ¿Tapa solo la plata o también las horas? (c) ¿Se guarda entre sesiones? (d) Textos: «Ocultar montos» / «Mostrar montos». Preguntar a la beta antes de construir.
+
+## 4. «Cómo se paga» en cada deuda, con «Copiar» (B §3 ítem 5)
+
+**Qué.** En la hoja de cada deuda, un campo opcional «Cuenta para pagar» (IBAN; el Popular la publica para pagar por SINPE [V folleto]) con un botón «Copiar». Nunca el número de la tarjeta. Cada mes la gente busca a dónde pagar; con esto paga en dos toques desde la app del banco.
+
+**Decidir.** (a) Sí o no. (b) ¿El IBAN viaja en el respaldo cifrado y en el CSV? (c) Textos: «Cuenta para pagar», «Copiar», «Copiado».
+
+## 5. Convenciones para el código nuevo, para no cerrar la puerta a más idiomas (C2 §3)
+
+**Qué.** Sin construir nada y sin cambio visible. Desde el próximo commit:
+1. Plural explícito en la clave (`months_one` / `months_other`), nunca una regla nueva en `plural()`.
+2. Variables con nombre (`{amount}`, `{date}`, `{name}`); nada de `{0}`.
+3. Nada concatenado, ni «₡» + número + « al mes» (ya lo exige la regla 7).
+4. Montos solo por `money()`, fechas por `dateWords()`/`fmtDate()`, horas por `hrs()`.
+5. Nada de `S.lang==='es'?A:B` en código nuevo: una tabla por idioma con respaldo.
+6. No guardar texto traducido en los datos; guardar una marca y traducir al mostrar.
+7. (Cambio de comportamiento, **pide aprobación**) `okFile()` hoy rechaza entero un respaldo con un idioma que no sea `es`/`en` [V]; lo sano es ignorar el idioma desconocido y abrir en español.
+8. Una prueba de seudoidioma (`⟦Hola⟧`) cuando se arme el tercer idioma.
+
+**Decidir.** (a) Adoptar 1–6 y 8 como reglas de CLAUDE.md. (b) Sí o no al 7 (va al spec 6j y a `seguridadtest.py`).
+
+## 6. Interfaz (frente E): lo que piden las tres direcciones
+
+No hay dirección elegida: eso lo decide Wilmer con las imágenes de `para-wilmer.md`. Pero las tres piden las mismas decisiones, que se pueden tomar aparte [I, E]:
+1. Barra de avance por deuda: en la fila, en la hoja de la deuda, o no hasta cuadrar con el estado de cuenta. Mide capital pagado ÷ (capital pagado + saldo) desde que se anotó en la app; el Popular del ejemplo sale «2 %».
+2. Tarjetas sin borde, con raya de 1 px, o como hoy.
+3. Rótulos «Tu próximo pago» o «TU PRÓXIMO PAGO».
+4. Qué baja un toque en Hoy (tarifa por hora, «Horas a casa», aviso de tasa supuesta).
+5. «Ya pagué» en albaricoque o en azul.
+6. «¿Cómo funciona esta pantalla?» arriba o al final.
+7. Las horas más grandes en Hoy (6l D2-A ya lo dice; v7.55 las muestra a 17 px) [V].
+8. Deshacer justo donde pasó: «Pago anotado. 17 horas a casa. **Deshacer**» por unos segundos (vanguardia 6; el texto «Deshacer» ya existe).
+9. Un botón «Cancelar» con palabra en las hojas con formulario (hoy «Ya pagué» solo se cierra arrastrando, tocando lo oscuro o con atrás) (vanguardia 6).
+
+## 7. Lo que NO va al spec por esta investigación
+
+Conectar bancos, IA, Siri, widgets, buzón en servidor, app nativa, premios de diseño pagados, letra propia, tercer idioma, varias monedas (propuesta aparte). Razones en `SINTESIS.md`.
