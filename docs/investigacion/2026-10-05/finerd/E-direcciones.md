@@ -12,7 +12,7 @@ Marcas: [V] medido en la copia o visto en la captura · [V esc] medido por el es
 
 ## Lo esencial
 
-- Las tres direcciones atacan lo que D encontró «por debajo» (palabras y pulido) y traen un patrón que, de las 26 apps, solo Tabs muestra en sus capturas (barra por deuda, fecha de fin): el avance por deuda. Ninguna toca la paleta, el logo, la barra de pestañas ni el motor [V, verificación propia abajo].
+- Las tres direcciones atacan lo que D encontró «por debajo» (palabras y pulido) y traen un patrón que ninguna de las 26 apps muestra, pero sí Tabs y Desdeuda (apps de deudas, fuera de las 26) en sus capturas (barra por deuda, fecha de fin): el avance por deuda. Las dos competidoras cercanas lo tienen, lo que pesa a favor de traerlo. Ninguna toca la paleta, el logo, la barra de pestañas ni el motor [V, verificación propia abajo].
 - **E1 «Un número» (foco y aire)**: el cambio más chico en código y se queda el arte. Pero en la primera pantalla de Hoy muestra **más** palabras que hoy (48 contra 44; menos en la página entera) [V esc], rompe un poco menos que E3 en las pruebas corridas (6 contra 7, contando `iniciotest` y `qtest`; 4 y 4 en las 11 comparables), y la tarifa por hora y el aviso de tasa supuesta se van de la vista.
 - **E2 «Lista» (WhatsApp)**: lo más familiar; Hoy cabe en una pantalla y es la única que corta mucho el scroll (Deudas, de 2401 a 1059 px) [V esc]. Rompe más pruebas (7 de 11 comparables; al menos 9 en total), **pierde el arte en Hoy, Deudas y casi todo en Tu plata**, a propósito, y también pierde la tarifa por hora.
 - **E3 «Arte adelante» (Instagram)**: lo más distinto de cualquier banco, sobre todo de noche, y la que menos palabras muestra en la primera pantalla (30) [V esc]; 7 pruebas rotas (4 de las 11 comparables); el carrusel esconde deudas y «Ya pagué» queda bajo las pestañas en un iPhone SE de 2016. Pide arte nuevo.
@@ -111,7 +111,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 **Idea.** La ilustración manda: el número vive sobre el arte; las deudas son tarjetas que se pasan de lado.
 
 **Qué se ve** (`imagenes/e3-hoy-390-dia.png`, `e3-hoy-390-noche.png`, `e3-deudas-390-dia.png`, `e3-plata-390-dia.png`, `e3-deudas-320-dia.png`):
-- Hoy: la ventana a todo el ancho de la tarjeta, recortada arriba, con un velo que va de transparente a `--hero` al 85 % donde empieza el texto; «TU PRÓXIMO PAGO», ₡140,000 a 56 px (46 a 320), «Ya pagué» en albaricoque (`--apricot`, letra `--on-apricot`), la puerta debajo. **30 palabras en la primera pantalla: la que menos** [V esc]. De noche, el rótulo da 7,3:1 sobre `--hero` y «Ya pagué» 7,8:1 [V esc]; que sea la captura más bonita de las tres es gusto [I].
+- Hoy: la ventana a todo el ancho de la tarjeta, recortada arriba, con un velo que va de transparente a `--hero` al 85 % donde empieza el texto; «TU PRÓXIMO PAGO», ₡140,000 a ≈ 56 px (del CSS de la maqueta; 46 a 320), «Ya pagué» en albaricoque (`--apricot`, letra `--on-apricot`), la puerta debajo. **30 palabras en la primera pantalla: la que menos** [V esc]. De noche, el rótulo da 7,3:1 sobre `--hero` y «Ya pagué» 7,8:1 [V esc]; que sea la captura más bonita de las tres es gusto [I].
 - Deudas: «Debés en total» igual; debajo, «Tus deudas» como carrusel con `scroll-snap`: una tarjeta por deuda al 86 % del ancho (301 px a 390), franja de 6 px con el color de su pedazo del anillo (mismo orden que en `shTotal`), nombre, saldo a 32 px, «toca pagar el 5», barra de 4 px y «28% pagado»; puntitos y «+ Agregar una deuda». La primera deuda sube de y = 1245 a 498 y la página baja de 2401 a 2226 px [V esc].
 - Tu plata: «Lo que te queda» con la mesa y la billetera de fondo; la franja del dibujo es más baja que en Hoy (32 % del ancho; a menos de 360 px, 24 %), para que el consejo del recorrido cupiera. **A 390 la billetera queda cortada arriba, el borde de la mesa pasa debajo de «LO QUE TE QUEDA» y las patas quedan junto a «₡41,292»** [V esc].
 - Parallax de 10 px al bajar (nada con «reducir movimiento»); el arte es provisional (el existente estirado) [V código].
@@ -120,7 +120,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 
 **Pros**
 - Arte propio con historia tica al frente; «bonita, moderna» y distinta de un banco [V/I].
-- La cifra manda (56 px sobre el dibujo) y «Ya pagué» en albaricoque no se confunde con los botones azules [V].
+- La cifra manda (≈ 56 px, del CSS de la maqueta, sobre el dibujo) y «Ya pagué» en albaricoque no se confunde con los botones azules [V].
 - Las deudas suben (498 contra 1245) y cada una trae su saldo grande y su avance [V esc].
 - El color de cada tarjeta es el de su pedazo del anillo: se reconoce de una pantalla a otra [V].
 - Pierde solo un dibujo (el de «Tus deudas» en Deudas: 2/1/4) [V esc]. Casi sin texto nuevo.

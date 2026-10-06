@@ -4,7 +4,7 @@ Sacado de las secciones «Hosts bloqueados» de cada informe. **No se rodeó nin
 
 **Qué vale la pena repetir si se abren:** solo lo que quedó en [R], [NV] o «sin captura»: D2–D4 con imágenes (y sus escépticos), los [R] de vanguardia 1, 4, 5 y 7, y las páginas de Atajos de Apple en A2. Todo lo marcado [V] se queda como está.
 
-**6 oct 2026:** Wilmer agregó hosts al entorno. Respondieron: `is1-ssl.mzstatic.com`, `play-lh.googleusercontent.com`, `lh3.googleusercontent.com`, `support.apple.com`, `discussions.apple.com`, `github.com`, `blog.finerd.ai`, `support.google.com`, `www.nngroup.com`, `www.cgap.org`, `www.mercadopago.com.ar`. Siguen bloqueados (000): los sitios de premios (`www.red-dot.org`, `ifdesign.com`, `www.dandad.org`, `www.fastcompany.com`, `www.ux-design-awards.com`, `www.webbyawards.com`, `www.awwwards.com`), `m3.material.io`, `design.facebook.com`, `blog.whatsapp.com`, `monzo.com`, `blog.nubank.com.br`, `nubank.com.br`, `design.duolingo.com`, `www.apple.com`, `devimages-cdn.apple.com`, `lokalise.com`, `www.revolut.com`, `n26.com`, `www.uala.com.ar`, `www.yape.com`, `ripwallet.co`, `ayuda.baccredomatic.com`, `www.bncr.fi.cr`, `www.promerica.fi.cr`. Con lo abierto se repiten D2–D4 con capturas, A2 con la guía de Atajos, A3 con la ayuda de Google y C1/A1 con el blog de finerd.
+**6 oct 2026:** Wilmer agregó hosts al entorno. Respondieron: `is1-ssl.mzstatic.com`, `play-lh.googleusercontent.com`, `lh3.googleusercontent.com`, `support.apple.com`, `discussions.apple.com`, `github.com` (daba 403 hasta que Wilmer lo abrió), `blog.finerd.ai`, `support.google.com`, `www.nngroup.com`, `www.cgap.org`, `www.mercadopago.com.ar`. Siguen bloqueados (000): los sitios de premios (`www.red-dot.org`, `ifdesign.com`, `www.dandad.org`, `www.fastcompany.com`, `www.ux-design-awards.com`, `www.webbyawards.com`, `www.awwwards.com`), `m3.material.io`, `design.facebook.com`, `blog.whatsapp.com`, `monzo.com`, `blog.nubank.com.br`, `nubank.com.br`, `design.duolingo.com`, `www.apple.com`, `devimages-cdn.apple.com`, `lokalise.com`, `www.revolut.com`, `n26.com`, `www.uala.com.ar`, `www.yape.com`, `ripwallet.co`, `ayuda.baccredomatic.com`, `www.bncr.fi.cr`, `www.promerica.fi.cr`. Con lo abierto se repiten D2–D4 con capturas, A2 con la guía de Atajos, A3 con la ayuda de Google y C1/A1 con el blog de finerd.
 
 ## 1. Los que más cambian la investigación (10)
 
@@ -17,7 +17,7 @@ Sacado de las secciones «Hosts bloqueados» de cada informe. **No se rodeó nin
 | `lh3.googleusercontent.com` | ídem |
 | `support.apple.com` | guía de Atajos de Apple: «Abrir app», disparador «Transacción» de Wallet, notificaciones (A2, A4, B, C1, C2) |
 | `discussions.apple.com` | foros de Apple sobre Atajos y Wallet (A2) |
-| `github.com` | código de referencia (A2, A3, A4, C1, vanguardia 2 y 5); hoy da 403 |
+| `github.com` | código de referencia (A2, A3, A4, C1, vanguardia 2 y 5); daba 403 hasta que Wilmer lo abrió; el 6 oct ~03:00 UTC respondió |
 | `blog.finerd.ai` | cómo hizo finerd los 29 idiomas y sus automatizaciones (A1, C1) |
 | `support.google.com` | ayuda de Android y Google Wallet (A3, A4, vanguardia 2) |
 

@@ -52,7 +52,7 @@ Líneas = las del commit `ce14a4a`. Gravedad: **bloquea** = no se muestra a Wilm
 - «E1 18/18, E2 18/18, E3 18/18» → ahora «12/18; las 6 son las tarjetas 2 y 3 del carrusel» (yo había visto lo mismo: el script imprime 6 fallas para E3, todas en Deudas).
 - Las horas de E dicen «estimadas por cada agente [I]» y la de E3 pasó de 14–20 a 13–18 (las partidas sumaban 13–18).
 - La pregunta de la barra por deuda ya usa `e2-deudas-390-dia.png` (la de E1 no mostraba ni deudas ni barra).
-- «lo escribe Fable» salió de `maquetas/E-brief.md` (queda en las copias que subió el hook en `docs/respaldo-auto/`, igual que en las de otras sesiones; Wilmer decidió no reescribir historia).
+- «lo escribe [nombre de modelo]» salió de `maquetas/E-brief.md` (queda en las copias que subió el hook en `docs/respaldo-auto/`, igual que en las de otras sesiones; Wilmer decidió no reescribir historia).
 - `E-direcciones.md` l.177 ya dice que los scripts de E1 y E2 no reproducen del todo; **falta lo mismo en `LEEME.md` (fila 11).**
 
 ---

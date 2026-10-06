@@ -1,6 +1,6 @@
 # A3 · Lo que dice la ayuda oficial de Google (verificación)
 
-6 oct 2026 (fecha del encargo; el reloj del entorno marcaba 6 oct, 04:07 UTC). Reviso las afirmaciones de `A3-android.md`, de su escéptico (`escepticos/A3-android.md`) y de `A-pagos-solos.md` que dependían de support.google.com, ahora que Wilmer abrió ese host. No cambio los informes: las correcciones van abajo, con el texto exacto.
+6 oct 2026 (el reloj del entorno marcaba 6 oct, 04:07 UTC; noche del 5 en Costa Rica). Reviso las afirmaciones de `A3-android.md`, de su escéptico (`escepticos/A3-android.md`) y de `A-pagos-solos.md` que dependían de support.google.com, ahora que Wilmer abrió ese host. No cambio los informes: las correcciones van abajo, con el texto exacto.
 Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado.
 Nada de esto se probó en un teléfono: **no comprobado en Android**. Leí cada página con curl (navegador de escritorio como User-Agent), en inglés (`hl=en`) y en español (`hl=es-419`) cuando Google tenía la traducción. Google dice que la versión en inglés es la oficial para hacer cumplir sus políticas [V 15633622].
 
@@ -64,6 +64,8 @@ Nada de esto se probó en un teléfono: **no comprobado en Android**. Leí cada 
 ## Correcciones concretas
 
 Cada «texto exacto» aparece **una sola vez** en su archivo. Lo comprobé con un script (`unicos.py`, en el scratchpad de esta sesión) que cuenta cada texto. Lo hice fallar a propósito con un texto repetido (`[V]` aparece 15 veces en A3): marcó FALLA. Las 22 de abajo dieron 1.
+
+*Nota del 6 oct: los bloques «Texto exacto/Texto nuevo» de abajo son la historia de cada corrección. Citan frases viejas («3–4 toques») como el texto que había que reemplazar; ya están superados por la regla de toques (Android: 4, o 5 si hay que elegir la deuda, contando el de confirmar) y por la nota de que «Reenviar» va a contactos y no es un camino. No son afirmaciones vigentes.*
 
 ### En `A3-android.md`
 
@@ -197,7 +199,7 @@ Todas son de Google (support.google.com), primarias para lo que Google exige o h
 
 - **Supuestos:** que la ayuda en inglés manda cuando choca con la española (Google lo dice en 15633622); que una página que no menciona algo no prueba que no exista (por eso lo de Google Mensajes y lo de notificaciones quedan en [NV], no en «refutado»); que la página de Wallet con `co=...CR` muestra lo de Costa Rica (lo comprobé comparando con Afganistán: cambia la sección de pago sin contacto).
 - **Qué pesé más:** lo que decide plata o camino para Wilmer. Por eso subí al principio el Android físico y la cuenta de organización, aunque nadie los preguntó. Después, lo que cambia la recomendación de A3: el «Reenviar» de Google Mensajes.
-- **Dudas:** si Play trata a Homecoming como servicio financiero; la definición («management or investment of money») es amplia y no hay ejemplos de apps de presupuesto. Qué muestra la notificación de Wallet. La fecha de hoy: el encargo dice 6 oct y el reloj del entorno 6 oct.
+- **Dudas:** si Play trata a Homecoming como servicio financiero; la definición («management or investment of money») es amplia y no hay ejemplos de apps de presupuesto. Qué muestra la notificación de Wallet. La fecha: 6 oct UTC, reloj del contenedor; noche del 5 en Costa Rica.
 - **Sesgos:** quería encontrar algo nuevo y lo encontré; pude darle más peso del que merece al requisito de organización, que en inglés dice «should». Como escéptico de mis propias fuentes, también pude ser duro con el [R] de 9to5google: la ayuda de Google puede ir atrasada respecto de la app.
 - **Comprobaciones:** cada cita en inglés salió del texto bajado (las comparé con un script contra los archivos guardados). Las 22 correcciones se comprobaron como únicas, y el script se vio fallar con un texto repetido.
 - **Skills:** revisé la lista; ninguno aplica a un informe en Markdown dentro del repo (no hay página, gráfico, documento de Office ni hoja de cálculo).

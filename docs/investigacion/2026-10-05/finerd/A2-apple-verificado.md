@@ -4,7 +4,7 @@ Solo investigación: no toca la app ni cambia los informes. Revisa lo que `A2-ip
 
 **No comprobado en iPhone.** Esto es lo que dice la guía de Apple, no lo que muestra la pantalla. La guía puede ir atrasada respecto del teléfono.
 
-Lectura hecha con el reloj del contenedor en 6 oct 2026, 04:00 UTC (el encargo dice 6 oct).
+Lectura hecha con el reloj del contenedor en 6 oct 2026, 04:00 UTC (fecha: 6 oct UTC, reloj del contenedor; noche del 5 en Costa Rica).
 
 ---
 
@@ -13,8 +13,8 @@ Lectura hecha con el reloj del contenedor en 6 oct 2026, 04:00 UTC (el encargo d
 1. **«Abrir app» con una web app instalada: la guía no lo dice.** Leí la guía de Atajos entera (95 páginas en inglés para iOS 27 y 101 en español para iOS 26) y la página «Abrir como app web» de la guía del iPhone. «Open App» aparece **una sola vez**, en una lista de acciones que abren otra app. «Web app» o «app web» no aparece en ninguna página de Atajos. Queda **[NV]**: lo cierra el paso 2 de la prueba de Wilmer. La única fuente que lo afirma (PR #294 de GitHub) no se pudo releer: github.com dio 403.
 2. **«Abrir direcciones URL» abre Safari: ahora [V].** La guía: «Open URLs takes any links passed as input and opens them in Safari». De web apps no dice nada.
 3. **«Notificación» existe y es de iOS 27: [V].** Se elige la app y se filtra por mensaje, subtítulo o título. La guía de iOS 26 no lo trae. **Pero la guía no lo pone en la lista de automatizaciones que corren sin preguntar.** Puede que pida un toque por aviso [I]. Eso debilita el camino «aviso del banco».
-4. **«Transacción»: desde iOS 17 [V], y puede correr sin preguntar [V].** Lo único que la guía dice de sus opciones: elegir una tarjeta, «cuando se usa sin contacto». **No dice que entregue comercio ni monto.** Eso sigue [R].
-5. **«Mensaje» (SMS):** remitente y «El mensaje contiene»; corre sin preguntar [V]. **«Correo»:** remitente, asunto, cuenta y destinatario; no filtra por el cuerpo [V].
+4. **«Transacción»: desde iOS 17 [V], y puede correr sin preguntar (hay que activarlo en el atajo, y quizá también cada acción) [V guía].** Lo único que la guía dice de sus opciones: elegir una tarjeta, «cuando se usa sin contacto». **No dice que entregue comercio ni monto.** Eso sigue [R].
+5. **«Mensaje» (SMS):** remitente y «El mensaje contiene»; puede correr sin preguntar (hay que activarlo en el atajo, y quizá también cada acción) [V guía]. **«Correo»:** remitente, asunto, cuenta y destinatario; no filtra por el cuerpo [V].
 6. **«Copiar al portapapeles»** tiene «Local Only» (no pasa a otros aparatos por Handoff) y «Expire At» (se borra solo) [V]. El riesgo del Portapapeles universal tiene arreglo dentro del atajo.
 7. **iOS 27 cambió dónde se arma la automatización:** dentro de un atajo (Editar → Automatización), y el interruptor para no preguntar está en Privacidad («Allow Running When Locked») [V]. Los pasos de prueba que dicen «Automatización → +» pueden no calzar en iOS 27.
 8. **Los hilos 765516, 758053, 767596, 705889 y 733604 son del foro de desarrolladores** (developer.apple.com/forums), no de discussions.apple.com. Los dos foros mandan a «Security Verification»: bloqueados, no los rodeé. Quedan como los leyó el escéptico el 5 oct.
@@ -42,7 +42,7 @@ Abreviaturas: **A2** = `A2-iphone.md` · **AP** = `A-pagos-solos.md` · **Esc** 
 | # | Dónde | Lo que decía | Marca | Lo que dice la fuente | Marca nueva |
 |---|---|---|---|---|---|
 | 1 | A2 §0.4, §4(c), §6; AP §0.6, §2; Esc | «Abrir app» lista las web apps instaladas desde iOS 16.4 | [R], una sola fuente sin prueba | Única mención en toda la guía: «Share actions that launch content in another app include Open URLs, Open App, Open In» (https://support.apple.com/guide/shortcuts/share-actions-apdaf74d75a5/ios). Ninguna página de Atajos dice «web app» ni «app web». La guía del iPhone sobre web apps: «the website opens just like an app. You can receive notifications from the web app and quit the web app like you would any app» (https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios); no nombra Atajos. | **La guía no lo dice. [NV]** hasta la prueba de Wilmer |
-| 2 | A2 §0.3, §1, §4(a), §6; AP §0.5, §2; Esc | «Abrir URL» abre Safari (otro almacenamiento) | [R] / [I] | «Open URLs takes any links passed as input and opens them in Safari» (inglés, iOS 26 y 27). Español: «la acción Abrir direcciones URL toma los enlaces pasados como entrada y los abre en Safari» (https://support.apple.com/es-lamr/guide/shortcuts/apdaf74d75a5/ios) | **[V] que abre en Safari.** Que no abra la web app instalada: [I fuerte] (la guía no habla de web apps). Paso 4 de A2 §7 lo cierra |
+| 2 | A2 §0.3, §1, §4(a), §6; AP §0.5, §2; Esc | «Abrir URL» abre Safari (otro almacenamiento) | [R] / [I] | «Open URLs takes any links passed as input and opens them in Safari. Open URLs also supports URL schemes provided by other apps you’ve installed.» (inglés, iOS 26 y 27; https://support.apple.com/guide/shortcuts/share-actions-apdaf74d75a5/ios). La guía también acepta esquemas de URL de apps instaladas; el esquema `webapp://` sigue en [NV] en A (no documentado por Apple). No leí la versión en español de esta página: [NV]. | **[V] que abre en Safari.** Que no abra la web app instalada: [I fuerte] (la guía no habla de web apps). Paso 4 de A2 §7 lo cierra |
 | 3 | A2 §1, §3; AP §0.1, §1; Esc | Existe el disparador «Notificación» desde iOS 27 | [R] (+ V nota de finerd y WWDC26) | «The Notification trigger has the following options: App: Specify the app a notification will be received from. Add Filter: Specify the Message, Subtitle, or Title to filter for a notification event» (https://support.apple.com/guide/shortcuts/event-triggers-apd932ff833f/10.0/ios/27). La misma página en `…/9.0/ios/26` no lo trae | **[V] iOS 27** |
 | 4 | AP, Fuentes #2 | La numeración iOS 26/27 del disparador queda [R] | [R] | Igual que la fila 3 | **[V] iOS 27** |
 | 5 | A2 §3 | Atajos → Automatización → «Notificación» → app → «Agregar filtro» por título, subtítulo o mensaje | [R] | Filtro: [V] (fila 3). Ruta en iOS 27: «Tap an existing shortcut or create a new shortcut. Tap Edit, then Automation. Choose a trigger» (https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios) | **[V] filtro; ruta distinta en iOS 27 [V]**; nombre en español [NV] (guía sin traducir) |
@@ -91,6 +91,8 @@ Abreviaturas: **A2** = `A2-iphone.md` · **AP** = `A-pagos-solos.md` · **Esc** 
 ## Correcciones concretas
 
 Cada «Exacto» aparece una sola vez en su archivo (lo comprobé con un script). No cambié los informes.
+
+*Nota del 6 oct: los bloques «Exacto/Nuevo» de abajo son la historia de cada corrección. Citan frases viejas («2 toques por tanda», «corre sin preguntar») como el texto que había que reemplazar; ya están superados por la regla de toques (siempre contando el de confirmar) y por «puede correr sin preguntar (hay que activarlo…)» de más arriba. No son afirmaciones vigentes.*
 
 ### Para `A2-iphone.md`
 
@@ -274,6 +276,6 @@ Cada «Exacto» aparece una sola vez en su archivo (lo comprobé con un script).
 - **Qué pesé más:** lo que decide el camino de Homecoming: «Abrir app» con web apps y «Abrir URL». Por eso leí la guía entera y no solo las páginas de automatizaciones, y busqué por palabra en las dos lenguas.
 - **Dudas:** «la guía no lo dice» no es «no se puede». La guía no documenta acciones una por una. La lista de «corren sin preguntar» puede estar vieja (nombra «Do Not Disturb»): lo de «Notificación» puede ser un olvido de la guía, no una regla del sistema. El interruptor de iOS 27 («Allow Running When Locked» para no preguntar) se lee raro; lo cito tal cual.
 - **Sesgos posibles:** buscaba cerrar [R] con [V], y eso empuja a leer de más una cita. Lo compensé citando corto y marcando aparte lo que la guía no dice. Mi conocimiento llega a junio de 2026: de iOS 27 sé lo que leí hoy.
-- **Fecha:** el reloj del contenedor dice 6 oct 2026, 04:00 UTC; el encargo dice 6 oct. Usé lo que vi y no puse día en las correcciones.
+- **Fecha:** el reloj del contenedor dice 6 oct 2026, 04:00 UTC; noche del 5 en Costa Rica. Usé lo que vi y no puse día en las correcciones.
 - **Imágenes:** ninguna. El encargo no dio un nombre de archivo y el texto de la guía alcanza.
 - **Skills:** ninguno aplicaba (informe en archivo del repo, sin página, gráfico ni documento compartido). No usé `artifact-design`, `dataviz` ni `docs`.

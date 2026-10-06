@@ -1,6 +1,6 @@
 # Borrador para el spec · lo que ya está listo para que Wilmer decida
 
-6 oct 2026. Sale de la investigación finerd (`SINTESIS.md`). **No toca el spec ni el código:** el otro chat lo pasa al spec después de que Wilmer decida. Cada punto trae lo que pide decidir. El atajo de iPhone y lo que depende de ver capturas (Tabs) **no** están aquí; el permiso de pegar de Safari sí depende del iPhone y se dice en §2.
+6 oct 2026. Sale de la investigación finerd (`SINTESIS.md`). **No toca el spec ni el código:** el otro chat lo pasa al spec después de que Wilmer decida. Cada punto trae lo que pide decidir. El atajo de iPhone **no** está aquí. Lo de Tabs sí se usa (§6.7, por las capturas de venta [V cap]), pero no se vio por dentro; el permiso de pegar de Safari sí depende del iPhone y se dice en §2.
 
 Marcas: [V] verificado en código o fuente · [I] propuesta.
 
@@ -22,7 +22,7 @@ Marcas: [V] verificado en código o fuente · [I] propuesta.
 
 **Android (después, misma base).** Lo seguro es el mismo botón «Pegar lo del banco» (copiar el SMS, pegar). `share_target` en el manifiesto para recibir texto compartido vale solo si la app de mensajes ofrece «Compartir»: la ayuda de Google Mensajes solo habla de «Reenviar» y «Copiar» (verificado el 6 oct) [NV]; y hay que arreglar `sw.js` para que la consulta `?` no viaje a Netlify (o usar `#`) [V A3]. Solo Chrome con servicios de Google o Samsung Internet.
 
-**Lo que dice la guía de Atajos (6 oct):** «Abrir direcciones URL» abre Safari [V]; si «Abrir app» lista una web app instalada, no lo dice [NV]; «Copiar al portapapeles» tiene «Solo local» y «Caduca» (el atajo puede acotar el dato) [V]; el disparador «Mensaje» (SMS) corre sin preguntar y filtra por remitente y contenido [V]: sirve para los SMS de SINPE si el banco los manda. **No comprobado en iPhone:** cómo pide Safari el permiso de pegar (`navigator.clipboard.readText()` con gesto y globito; lo más simple es pegar en un campo con el menú del sistema). **Antes de aprobar:** lo pegado se valida (`okShared`/`okFile`), el comercio se escapa con `esc()` (regla 6), y el campo nuevo de referencia viaja en el respaldo 6j y pasa por la fusión. Y una cosa que no ahorra: hoy «Ya pagué» ya son 2 toques; esto trae el monto real y lo que no es la cuota, no menos toques.
+**Lo que dice la guía de Atajos (6 oct):** «Abrir direcciones URL» abre Safari [V]; si «Abrir app» lista una web app instalada, no lo dice [NV]; «Copiar al portapapeles» tiene «Solo local» y «Caduca» (el atajo puede acotar el dato) [V]; el disparador «Mensaje» (SMS) puede correr sin preguntar (hay que activarlo en el atajo, y quizá también cada acción) [V guía] y filtra por remitente y contenido [V]: sirve para los SMS de SINPE si el banco los manda. **No comprobado en iPhone:** cómo pide Safari el permiso de pegar (`navigator.clipboard.readText()` con gesto y globito; lo más simple es pegar en un campo con el menú del sistema). **Antes de aprobar:** lo pegado se valida (`okShared`/`okFile`), el comercio se escapa con `esc()` (regla 6), y el campo nuevo de referencia viaja en el respaldo 6j y pasa por la fusión. Y una cosa que no ahorra: hoy «Ya pagué» ya son 2 toques; esto trae el monto real y lo que no es la cuota, no menos toques.
 
 **Decidir.** (a) Sí o no. (b) Si el aviso trae un gasto que no es pago de deuda: ¿se descarta con un aviso o se guarda para cuando haya gastos? (c) Textos nuevos (van a ES y EN): «Pegar lo del banco», «Entendí {amount} a {name} el {date}. ¿Está bien?», «No es así», «No entendí este aviso: escribí el monto», «Ya anotaste un pago igual hoy».
 
@@ -30,7 +30,7 @@ Marcas: [V] verificado en código o fuente · [I] propuesta.
 
 ## 3. Ocultar montos con un toque (B §3 ítem 4; D4; vanguardia 5 y 6)
 
-**Qué.** Un interruptor en Ajustes y un ícono en Hoy que tapan los montos («₡•••••») y dejan las horas, para enseñar la app, mandar capturas o abrirla en el bus. Lo tienen finerd 1.24 [V], Promerica [V ficha], Yape [R] y Revolut (componente `Hideable` de su sistema de diseño [V código]). CGAP 21 lo pide para gente de pocos ingresos [V vanguardia 6].
+**Qué.** Un interruptor en Ajustes y un ícono en Hoy que tapan los montos («₡•••••») y dejan las horas, para enseñar la app, mandar capturas o abrirla en el bus. Lo tienen finerd 1.24 [V], Promerica [V ficha] y Revolut (componente `Hideable` de su sistema de diseño [V código]); las 9 apps de Sudamérica y Tabs traen un ojo [V cap]; que oculte los montos es [I]. CGAP 21 lo pide para gente de pocos ingresos [V vanguardia 6].
 
 **Decidir.** (a) Sí o no. (b) ¿Tapa solo la plata o también las horas? (c) ¿Se guarda entre sesiones? (d) Textos: «Ocultar montos» / «Mostrar montos». Preguntar a la beta antes de construir.
 

@@ -1,4 +1,4 @@
-# E · Direcciones de interfaz: brief para las maquetas (lo escribe Fable; lo construyen agentes en copias)
+# E · Direcciones de interfaz: brief para las maquetas (lo escribe [nombre de modelo]; lo construyen agentes en copias)
 
 Base: la copia de la app que Wilmer probó (v7.55), en `scratchpad/copia/app/`. Capturas base a 390 en `scratchpad/base/`. Cada dirección se construye en SU copia (`scratchpad/maq-E1/app/`, `maq-E2`, `maq-E3`), nunca en `app/` del repo.
 

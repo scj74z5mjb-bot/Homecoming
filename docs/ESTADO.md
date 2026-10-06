@@ -152,6 +152,8 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - Chromium: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. ffmpeg: `pip install imageio-ffmpeg` (binario en `/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/`). El Chromium de Playwright no reproduce h264: en páginas con video, poner también `.webm`.
 - Memoria de trabajo de Claude en esta sesión: ~1 millón de tokens; compacta al 80 % (`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80`).
 
+**Modelos, actualización (Wilmer, 6 oct):** Decisión de Wilmer (6 oct 2026, por el consumo; niveles como en la regla de modelos del 2 oct, sin nombres en el repo): «volvemos a [el grande] comandando y [el rápido] haciendo». Desde ahora el grande dirige (decide, da los briefs, lee el diff) y el rápido ejecuta (escribe, edita, verifica); el revisor-entrega sigue en el rápido. La sesión que ya está abierta sigue con el modelo con que se abrió (el más grande) hasta que Wilmer lo cambie en la app.
+
 ---
 
 ## 7b. Registro de errores (lo que se escapó hasta Wilmer y la regla que lo evita)
