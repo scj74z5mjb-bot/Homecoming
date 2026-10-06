@@ -17,8 +17,8 @@ Para Wilmer. Lo esencial de los cinco frentes, con recomendaciones y lo que no s
 5. **Lo que sirve ya, en los dos sistemas:** «Pegar lo del banco» + lista «Por confirmar» (nada se guarda sin un toque). La ley fija el orden del aviso y el monto va después de «Monto» en 38 de 38 correos de BAC [V]; faltan SMS reales.
 6. **De finerd y parecidas, ocho cosas chicas**, sin servidor ni cuenta (B §3): «Por confirmar», cuadrar con el estado de cuenta, ocultar montos, «cómo se paga» con Copiar, recordar nombres, pegar la lista de deudas, atajos del ícono en Android. Lo demás (banco, IA, Siri, widgets) no se puede o no conviene.
 7. **Idiomas:** finerd pasó a 29 el 3 de octubre, sin rastro público de cómo [NV]. Homecoming puede ir a N en un solo archivo (+16 KB gzip por idioma), pero antes hay que limpiar ~20 lugares que asumen solo `es`/`en` y los plurales con regex; tercer idioma ≈ 1–2 semanas, los siguientes 3–5 días cada uno [V código · I horas].
-8. **¿Está al nivel?** Sí en lo que importa a este público, y por encima en cuatro cosas que ninguna de las 27 tiene juntas (horas, plan al frente, arte tico, sin cuenta). Por debajo en tres medibles: 3–4 veces más palabras por pantalla que finerd, sin avance por deuda, pulido (encabezados, horas a 17 px, «Más abajo» tapa texto). Movimiento y texto al 200 %: [NV].
-9. **La competencia real es Tabs**, app tica de agosto de 2026 (voseo, colones, sin cuenta, local, Pro ₡3 100 pago único), #61 de Finanzas en tu App Store [V ficha de Play, sin capturas].
+8. **¿Está al nivel?** Sí en lo que importa a este público. Lo único que no vimos en ninguna de las 26 apps es el arte tico; las horas (HourSpend), el plan de salida (Tabs, Desdeuda, QuitaAí), el voseo y el «sin cuenta» existen por separado, y las cinco cosas juntas no las vimos en ninguna [I]. A la par en jerarquía, contraste, tono, modo oscuro y primer uso; por encima con prueba en la acción a la vista, el estado con palabra y el arte. Por debajo en lo medido: más palabras por pantalla que las imágenes de finerd (de 2 a 6 veces, según qué se cuente; única comparación medida), pulido (encabezados, 17 esquinas, horas a 17 px en Hoy, «Más abajo» tapa texto) y, probablemente, el texto grande del sistema (letra fija en 16 px) [I/NV]. El avance por deuda no lo mostró nadie: es un patrón para traer. Movimiento: [NV].
+9. **La competencia cercana no es finerd.** Por país, **Tabs**, app tica de agosto de 2026 (voseo en Play, colones, sin cuenta, local, Pro ₡3 100 pago único; habla de «patrimonio neto» y «ROI»), #61 de Finanzas en la lista de tu App Store [V fichas, sin capturas]. Por funciones, **Desdeuda** (Play, en español, bola de nieve y avalancha, sin cuenta, datos en el teléfono; salió el 2 de octubre, 0+ descargas) [V ficha].
 10. **Tres direcciones de interfaz maquetadas en copias** (E): «Un número» (9–13 h, lo que menos rompe), «Lista» tipo WhatsApp (22–32 h, pierde el arte), «Arte adelante» (14–20 h más arte nuevo, esconde deudas). Recomiendo E1 como base y probar la tarjeta de Hoy de E3 con 5 personas. Nada se construye sin spec y sin tu visto bueno.
 
 ---
@@ -71,12 +71,13 @@ Ocho, en orden; todas sin servidor, sin cuenta, sin datos afuera; todas pasan po
 
 ## D · ¿Está al nivel? (`D-veredicto.md`; D1–D4; `capturas-wilmer/D-interfaz.md`; `vanguardia/`)
 
-- **Por encima:** horas de vida, plan de salida al frente, arte propio tico, voseo, sin cuenta ni banco; cifra que manda (33,6 px; finerd no tiene cifra grande); claro y oscuro (en CR solo BCR lo anuncia; finerd solo oscuro); estado con palabra y ✓; primer uso sin lo que la gente odia (tokens, otra app de clave) [V].
-- **A la par:** contraste (6,6:1 día, 9,0:1 noche; finerd ≈5,3:1), tarjetas y listas como todas, íconos con palabra [V].
-- **Por debajo:** 42/41/58 palabras por pantalla contra 10–14; sin avance por deuda; densidad (dato, no meta); tres estilos de encabezado; horas a 17 px; «Más abajo» tapa texto [V].
-- **No sé:** movimiento (nadie se ve en imágenes fijas) y texto al 200 % [NV].
+- **Lo único que no vimos en nadie:** el arte propio tico. Horas (HourSpend), plan de salida (Tabs, Desdeuda, QuitaAí, Ditch), voseo (BN, Promerica, Tabs) y sin cuenta (Tabs, Parker, Spent, tambo., grug) existen por separado; las cinco juntas, en ninguna de las 26 [V fichas · I].
+- **Por encima, con prueba:** una acción a la vista («Ya pagué»; en las capturas de finerd no hay botón de acción), estado con palabra y ✓, y el arte; frente a los bancos ticos, el primer uso sin tokens ni otra app de clave [V].
+- **A la par:** jerarquía (cifra a 33,6 px, como el número grande con rótulo chico que ya es común; en la tienda finerd no lo usa), contraste (todo el texto pasa AA: 6,6:1 día, 9,0:1 noche; finerd 5,1–5,5:1), tono (con las que hablan local; sin probar con personas), modo oscuro (casi todas las internacionales; en CR solo BCR lo anuncia, de los demás no hay dato) [V].
+- **Por debajo:** más palabras que las imágenes de finerd (47–61 con cifras contra 25 en la captura casi entera: unas 2 veces; solo palabras, 4–6; única comparación medida); densidad (dato, no meta); tres estilos de encabezado y 17 esquinas; horas a 17 px en Hoy; «Más abajo» tapa texto; probablemente el texto grande del sistema (letra fija en 16 px) [V · I/NV lo último]. El avance por deuda no lo mostró ninguna otra: patrón para traer, con dos condiciones (después de cuadrar con el estado de cuenta; la barra vacía mide 1,48:1).
+- **No sé:** movimiento (nadie se ve en imágenes fijas), VoiceOver y el tono con personas [NV].
 - **Lo que premian Apple y Google** (vanguardia 1–2) y lo que suben en las tiendas (3): números con lectura humana, personaje que resume cómo vas, tono sin culpa, una pantalla Hoy, accesibilidad dicha, arte local, datos en el teléfono, «sin Excel» en la primera línea, anotar en segundos, pago único. Lo que es moda: Liquid Glass, IA en el teléfono, estética oscura «premium», gamificar el gasto. Los premios externos cobran: **no pagar premios** (4). *Barridos 5–7 y su síntesis: se agregan cuando lleguen.*
-- **Tabs** (RIP Wallet, ago 2026): el espejo tico. Te pido capturas de su ficha (no instalarla).
+- **Tabs** (RIP Wallet, ago 2026) y **Desdeuda** (2 oct 2026): la competencia cercana, ninguna vista por dentro. Te pido capturas de la ficha de Tabs (no instalarla).
 
 ---
 
@@ -111,7 +112,8 @@ Recomendación [I]: E1 base; E3 (solo la tarjeta de Hoy, con arte nuevo) como va
 - Si «Abrir app» de Atajos lista una web app instalada y la abre como app [R, una fuente]. Es la prueba 2.
 - Si un banco tico manda comercio y monto a Wallet [NV]. Prueba 3.
 - Texto real de los SMS de los bancos ticos (ninguno público) [NV].
-- Cómo se ven 24 de las 27 apps, y Tabs [NV, bloqueo].
+- Cómo se ven 23 de las 26 apps, Tabs y Desdeuda [NV, bloqueo].
+- Si Homecoming sigue el texto grande del iPhone (el CSS fija 16 px; se mide en un minuto en un iPhone) y cómo va con VoiceOver [NV].
 - Si finerd tiene modo claro, y cómo hizo los 29 idiomas [NV].
 - Cómo se mueve y se siente cualquier maqueta en un iPhone real; texto al 200 % en Homecoming [NV].
 - Si el número grande de Homecoming (deuda o pago, no saldo) confunde a quien viene del banco: solo con 5 personas.
@@ -122,11 +124,12 @@ Recomendación [I]: E1 base; E3 (solo la tarjeta de Hoy, con arte nuevo) como va
 ## Errores de esta investigación (para el registro de `docs/ESTADO.md`)
 
 1. Versiones de finerd corridas una línea en la primera lectura (el `.txt` aplanado de la App Store pone la nota antes del número): A1 y los escépticos lo corrigieron. Regla: leer el HTML (`<li>`: nota → versión → fecha), nunca el texto aplanado.
-2. Un agente imprimió 40 caracteres de la línea `const WEBP=` en su terminal (no en ningún informe). Regla: en cada prompt, la instrucción de ubicarla con `grep -n | cut -d: -f1` y de nunca usar `cat`/`sed` sobre esa línea; ya iba en los prompts siguientes.
+2. Dos agentes imprimieron el inicio de la línea `const WEBP=` en su terminal (40 y 20 caracteres; solo el nombre, sin datos de imagen; en ningún informe), aunque el prompt decía cómo ubicarla sin mostrarla. Regla: además de la instrucción, dar el comando exacto (`grep -v '^const WEBP='` o rangos de líneas) y pedir que lo digan si pasa; los dos lo dijeron.
 3. Una imagen de 573 KB (> 400 KB) salió de D1; se reemplazó por JPG de 391 KB antes de subirla. Regla: `ls -l` con umbral antes de cada commit de imágenes.
 4. Afirmaciones [V] que eran inferencias (ícono de Atajos, «solo correo» del Popular, categoría puesta por finerd): rebajadas a [I]/[NV] por los escépticos. Regla: [V] solo con la fuente abierta y citada en la misma línea.
 5. El escéptico de D4 agotó su cupo de búsquedas y no verificó los [R]. Regla: pedir primero los [R] y después el resto.
-6. El respaldo automático antes de compactar subió copias de READMEs de terceros (Cashew, APCA, Material) a `docs/respaldo-auto/8abb48eb/`: son material de referencia bajado por agentes, no entregables. Decidís vos si se quedan.
+6. La primera versión del veredicto D decía que Homecoming hace lo que «ninguna otra» app hace, y sus propias fuentes traían apps con horas, con plan, con voseo y sin cuenta; además contaba 27 apps (eran 26) y marcaba [V] seis cosas que en su fuente eran [I] o [R]. Lo encontró el escéptico de D. Regla: antes de escribir «ninguna» o «nadie», buscar la palabra en los informes de origen; [V] solo con la fuente citada en la misma línea.
+7. El respaldo automático antes de compactar subió copias de READMEs de terceros (Cashew, APCA, Material) a `docs/respaldo-auto/8abb48eb/`: son material de referencia bajado por agentes, no entregables. Decidís vos si se quedan.
 
 ---
 
