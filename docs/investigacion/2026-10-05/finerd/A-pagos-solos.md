@@ -8,7 +8,7 @@
 2. Hasta la 1.24.0 (26 set 2026) el atajo **mandaba el pago por correo** a un servidor de finerd; ahora «directo a finerd». El texto crudo del aviso o SMS va a su servidor y a OpenAI. Es función **Pro** (USD 14,99 al mes) y pide iOS 26 o más. [V]
 3. **Lo que entra por Wallet** es poco: banco o tarjeta, comercio y monto. Sin fecha, sin tarjeta, sin categoría; eso lo pone finerd en su servidor. Solo ve Apple Pay: **no ve SINPE Móvil**, ni la tarjeta física, ni transferencias. [V imagen 4; I fuerte lo de SINPE]
 4. **En Costa Rica** Apple Pay existe en BAC, BCR, Promerica, DAVIbank (nov 2021), BN (nov 2023), Davivienda, Coopenae, Coopecaja, BCT, Multimoney (antes de dic 2024) y Popular (jun 2025). Que un banco tico le mande comercio y monto a Wallet: **[NV]**; sin eso, el atajo se vence sin monto (foro de Apple 765516). [V A4; V foro]
-5. **Para Homecoming el problema no es detectar el pago, es entregarlo a la app instalada.** En iPhone, un enlace abierto desde otra app **no** abre la web app instalada (eso solo existe en Mac desde macOS Sequoia); abre Safari, que guarda los datos aparte. [V webkit.org; V verificación del 28 set] El esquema `webapp://` no tiene documentación de Apple. [NV]
+5. **Para Homecoming el problema no es detectar el pago, es entregarlo a la app instalada.** En iPhone, un enlace abierto desde otra app **no** abre la web app instalada (eso solo existe en Mac desde macOS Sequoia); abre Safari, que guarda los datos aparte. [I desde webkit.org 15865 y 17333, que hablan de macOS Sequoia y de iOS 26 sin decir nada de enlaces en iPhone; R la verificación del 28 set; NV en iPhone con iOS 26/27] El esquema `webapp://` no tiene documentación de Apple. [NV]
 6. **El único camino sin servidor en iPhone**, y es de dos o tres toques, no de cero: la automatización **copia** el dato al portapapeles (mejor, lo apunta en una cola en iCloud Drive) y **abre Homecoming** con «Abrir app»; la persona toca «Pegar» y el globito de iOS, y confirma. Que «Abrir app» liste las web apps instaladas sale de **una sola fuente sin prueba**. [R] Es lo primero que hay que probar en tu iPhone.
 7. **Cero toques solo con app nativa** (App Intents: US$99 al año, Mac, revisión de Apple, quizá cuenta de empresa por la guía 5.1.1) **o con un servidor que vea montos y comercios sin cifrar** (rompe la promesa de 6j: «nosotros no la podemos abrir»). [V guías de Apple; V spec 6j]
 8. **En Android se puede más, sin app nativa:** Web Share Target (compartir el SMS o el correo a Homecoming) y «abrir una URL con el dato», porque la PWA instalada desde Chrome comparte el almacenamiento con Chrome. Pero solo con Chrome y servicios de Google o Samsung Internet; Firefox, Edge y Huawei no. Y hoy el `sw.js` manda la consulta de la URL a Netlify: hay que arreglarlo antes (o usar `#`, que no viaja). [V Chrome, web.dev, código de v7.55]
@@ -93,9 +93,9 @@ Detalles que deciden: en iPhone, `navigator.clipboard.readText()` exige un toque
 
 ---
 
-## 6. Lo que decide todo: 10 minutos en tu iPhone
+## 6. Lo que decide todo: tres pruebas de 3 minutos en tu iPhone (y tres que piden algo más)
 
-Antes de diseñar nada, estas pruebas (A2 §7 y `capturas-wilmer/A-mecanismo.md` §7), con captura de cada una:
+Antes de diseñar nada, estas pruebas (A2 §7 y `capturas-wilmer/A-mecanismo.md` §7), con captura de cada una. **Las 1, 2 y 4 son 3 minutos y se pueden hacer ya.** La 3 pide pagar algo con Apple Pay; la 5 pide una página de prueba aparte que **todavía no existe** (hay que construirla, nunca en tu enlace) y solo sirve si la 2 da «sí»; la 6 es mirar finerd con calma. **Ojo con los toques:** hoy «Ya pagué» ya son 2 toques (la hoja viene llena; «Anotar el pago»); ninguno de estos caminos ahorra toques, lo que traen es el monto real, la fecha y los pagos que no son la cuota.
 1. Ajustes → General → Información: **versión de iOS**.
 2. Atajos → + → acción «Abrir app» → ¿aparece **Homecoming** en la lista? Si sí, ▶: ¿abre la app instalada o Safari?
 3. Después de pagar algo con Apple Pay con tu tarjeta tica: Wallet → la tarjeta → ¿sale comercio y monto?

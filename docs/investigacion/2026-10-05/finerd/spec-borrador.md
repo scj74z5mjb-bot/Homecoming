@@ -1,6 +1,6 @@
 # Borrador para el spec · lo que ya está listo para que Wilmer decida
 
-6 oct 2026. Sale de la investigación finerd (`SINTESIS.md`). **No toca el spec ni el código:** el otro chat lo pasa al spec después de que Wilmer decida. Cada punto trae lo que pide decidir. Lo que depende de una prueba en el iPhone (el atajo) o de ver capturas (Tabs) **no** está aquí.
+6 oct 2026. Sale de la investigación finerd (`SINTESIS.md`). **No toca el spec ni el código:** el otro chat lo pasa al spec después de que Wilmer decida. Cada punto trae lo que pide decidir. El atajo de iPhone y lo que depende de ver capturas (Tabs) **no** están aquí; el permiso de pegar de Safari sí depende del iPhone y se dice en §2.
 
 Marcas: [V] verificado en código o fuente · [I] propuesta.
 
@@ -14,7 +14,7 @@ Marcas: [V] verificado en código o fuente · [I] propuesta.
 
 ## 2. «Pegar lo del banco» + lista «Por confirmar» (A §5, B §3 ítem 1)
 
-**Qué.** Un botón «Pegar lo del banco» (Hoy y la hoja «Ya pagué»). La app lee el texto del correo, SMS o aviso: monto (después de la palabra «Monto», 38 de 38 correos de BAC [V A4]), nombre del banco o comercio, fecha si viene. Muestra «Entendí ₡140,000 a Tarjeta BAC el 5 de octubre. ¿Está bien?» con «Sí» y «No es así» (abre «Ya pagué» con lo que entendió). Si no entiende: «No entendí este aviso: escribí el monto», sin anotar nada. El texto pegado **no se guarda**; solo el pago.
+**Qué.** Un botón «Pegar lo del banco» (Hoy y la hoja «Ya pagué»). La app lee el texto del correo, SMS o aviso: monto (después de la palabra «Monto»: 38 de 38 en el conteo del escéptico de A4 sobre correos de BAC de un repositorio ajeno, una sola plantilla, sin script; A4 anota casos `USD .00` / `CRC .00` que esa regla no resuelve), nombre del banco o comercio, fecha si viene. Muestra «Entendí ₡140,000 a Tarjeta BAC el 5 de octubre. ¿Está bien?» con «Sí» y «No es así» (abre «Ya pagué» con lo que entendió). Si no entiende: «No entendí este aviso: escribí el monto», sin anotar nada. El texto pegado **no se guarda**; solo el pago.
 
 **Duplicados.** Guardar con cada pago la referencia del banco (o monto + fecha + comercio) y avisar «Ya anotaste un pago igual hoy».
 
@@ -22,13 +22,15 @@ Marcas: [V] verificado en código o fuente · [I] propuesta.
 
 **Android (después, misma base).** `share_target` en el manifiesto para recibir el texto compartido, y arreglar `sw.js` para que la consulta `?` no viaje a Netlify (o usar `#`) [V A3]. Solo Chrome con servicios de Google o Samsung Internet.
 
+**No comprobado en iPhone:** cómo pide Safari el permiso de pegar (`navigator.clipboard.readText()` con gesto y globito; lo más simple es pegar en un campo con el menú del sistema). **Antes de aprobar:** lo pegado se valida (`okShared`/`okFile`), el comercio se escapa con `esc()` (regla 6), y el campo nuevo de referencia viaja en el respaldo 6j y pasa por la fusión. Y una cosa que no ahorra: hoy «Ya pagué» ya son 2 toques; esto trae el monto real y lo que no es la cuota, no menos toques.
+
 **Decidir.** (a) Sí o no. (b) Si el aviso trae un gasto que no es pago de deuda: ¿se descarta con un aviso o se guarda para cuando haya gastos? (c) Textos nuevos (van a ES y EN): «Pegar lo del banco», «Entendí {amount} a {name} el {date}. ¿Está bien?», «No es así», «No entendí este aviso: escribí el monto», «Ya anotaste un pago igual hoy».
 
-**Pruebas que tienen que poder fallar.** Correos reales de BAC (A4 tiene 38), un SMS inventado con el formato del Reglamento art. 18, un texto sin monto, un duplicado, un monto mayor que el saldo (ya existe la regla de «Me cayó plata extra»).
+**Pruebas que tienen que poder fallar.** Correos inventados con el formato de A4 §4, con variantes (sin monto, `.00`, otra moneda, otro banco; los correos reales de ese repositorio ajeno no están en este repo y usarlos pide decidir privacidad), un SMS inventado con el formato del Reglamento art. 18, un texto sin monto, un duplicado, un monto mayor que el saldo (ya existe la regla de «Me cayó plata extra»).
 
 ## 3. Ocultar montos con un toque (B §3 ítem 4; D4; vanguardia 5 y 6)
 
-**Qué.** Un interruptor en Ajustes y un ícono en Hoy que tapan los montos («₡•••••») y dejan las horas, para enseñar la app, mandar capturas o abrirla en el bus. Lo tienen finerd 1.24, Yape, Promerica, Revolut [V fichas]. CGAP 21 lo pide para gente de pocos ingresos [V vanguardia 6].
+**Qué.** Un interruptor en Ajustes y un ícono en Hoy que tapan los montos («₡•••••») y dejan las horas, para enseñar la app, mandar capturas o abrirla en el bus. Lo tienen finerd 1.24 [V], Promerica [V ficha], Yape [R] y Revolut (componente `Hideable` de su sistema de diseño [V código]). CGAP 21 lo pide para gente de pocos ingresos [V vanguardia 6].
 
 **Decidir.** (a) Sí o no. (b) ¿Tapa solo la plata o también las horas? (c) ¿Se guarda entre sesiones? (d) Textos: «Ocultar montos» / «Mostrar montos». Preguntar a la beta antes de construir.
 
