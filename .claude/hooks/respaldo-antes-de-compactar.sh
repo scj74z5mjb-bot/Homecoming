@@ -24,6 +24,7 @@ while IFS= read -r -d '' f; do
   n=$((n+1))
 done < <(find "$SP" -type f -name '*.md' -size -1024k -not -path '*/pruebas/*' -not -path '*/docs/*' -not -path '*/head/*' \
           -not -path '*/app/*' -not -path '*/arte/*' -not -path '*/.claude/*' -not -path '*/_pages/*' -not -path '*/node_modules/*' -not -path '*/.git/*' \
+          -not -path '*/package/*' -not -iname 'LICENSE*' -not -iname 'CHANGELOG*' -not -iname 'EXAMPLES*' \
           -not -name 'CLAUDE.md' -not -name 'README.md' -print0 2>/dev/null)
 echo "respaldo: $n archivos ($saltados saltados por privacidad) → docs/respaldo-auto/${sid:0:8}" >&2
 [ "${SECO:-0}" = "1" ] && exit 0
