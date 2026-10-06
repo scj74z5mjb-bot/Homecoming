@@ -14,7 +14,7 @@ No instalé ninguna app ni abrí cuentas. **Nada de esto está comprobado en iPh
 1. **Solo tres se pudieron leer por dentro:** Wise, Revolut y Mercado Libre (Andes). Leí el código que publican: tamaños, colores, tiempos y cómo escriben montos [V]. Las otras doce tienen el sitio bloqueado. De ellas solo hay resúmenes [R] y la ficha de la App Store [V].
 2. **Lo que casi todos comparten:** colores con nombre de uso, no de tono («texto secundario», no «gris 50»), siempre en claro y oscuro. Una letra sobria para leer, cuerpo de 14 a 16 px. Un color fuerte de marca y lo demás neutro. Animaciones cortas, de 0,1 a 0,45 s. Botón principal de 48 a 52 px de alto. [V Wise, Revolut, Andes · R los demás]
 3. **Los montos:** Wise no pone decimales si el monto es redondo [V]. Revolut pone los decimales más chicos que el número entero [V]. Nubank mandó a hacer una letra propia (Nu Sans, 2026) con números del mismo ancho, para que las columnas calcen [R]. **Homecoming ya hace las dos cosas que importan:** redondea a colones y alinea las cifras con `tabular-nums` [V].
-4. **El rojo:** casi todos lo guardan para error o para «bajó». Revolut tiene un modo «accesible» con el rojo más oscuro porque el normal no llega a 4,5:1 [V + I cálculo]. **El rojo de Homecoming pasa en claro y en oscuro** (5,8:1 y 6,3:1) [I cálculo]. Falla solo el botón rojo de noche con letra blanca: 2,4:1. Ya estaba en Pendientes.
+4. **El rojo:** casi todos lo guardan para error o para «bajó». Revolut tiene un modo «accesible» con el rojo más oscuro; el rojo normal no llega a 4,5:1 [V + I cálculo]. **El rojo de Homecoming pasa en claro y en oscuro** (5,8:1 y 6,3:1) [I cálculo]. Falla solo el botón rojo de noche con letra blanca: 2,4:1. Ya estaba en Pendientes.
 5. **Accesibilidad dicha:** de 15 fichas de la App Store (Nubank Brasil y Nu México/Colombia aparte; la de Santander no la bajé), solo 3 declaran funciones: Revolut, Robinhood y Mercado Pago [V]. Los sistemas dicen que la traen «de serie» [R], pero casi nadie lo declara.
 6. **Tono escrito:** Monzo tiene la guía más citada (tres principios, voz activa, primero lo que te afecta) [R]. BBVA y Cash App dicen tener reglas de tono en su sistema [R]. Homecoming tiene reglas escritas en el spec: voseo, sin jerga, palabras prohibidas, «sugiere, no ordena» [V]. Le falta juntarlas en una guía corta con ejemplos [I].
 7. **Moda de 2024–2026:** letra propia (Nu Sans, Chime Saans, Capsule Sans de Robinhood, Cash Sans) y verdes eléctricos (Robinhood, Cash App, Wise) [R/V]. Cuesta mucho y es pura marca. A Homecoming no le hace falta [I].
@@ -262,7 +262,7 @@ Contrastes calculados por mí con los colores del código [I]. «Reducido» = re
 6. **Animaciones cortas:** de 0,1 a 0,45 s en lo de todos los días. Lo largo (0,9 s o más) solo para festejar o para números que cambian [V].
 7. **Botón principal de 48 a 52 px** [V].
 8. **Montos limpios:** sin decimales si es redondo (Wise), decimales chicos (Revolut), cifras del mismo ancho (Nubank) [V/R].
-9. **Accesibilidad «en el sistema», pero casi nadie la declara:** 3 de 15 fichas [V]. De las tres que leí por dentro, solo Wise apaga animaciones con «reducir movimiento» en su CSS; Revolut tiene modo de alto contraste [V].
+9. **Accesibilidad «en el sistema», pero casi nadie la declara:** 3 de 15 fichas [V]. Entre Wise y Revolut, solo Wise apaga animaciones con «reducir movimiento» en su CSS; Revolut tiene modo de alto contraste [V]. En Andes no lo revisé [NV].
 10. **Tono escrito:** Monzo lo publica; BBVA y Cash App dicen tenerlo [R].
 
 ---
