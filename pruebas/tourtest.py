@@ -236,7 +236,7 @@ async def main():
       return {piezas:L?[...L.children].flatMap(e=>e.getAnimations().map(info)):[],tarjeta:document.getElementById('tour').getAnimations().map(info),
         fantasma:g?g.getAnimations().map(info):null,fantasma_lee:g?[g.getAttribute('aria-hidden'),g.inert,!!g.querySelector('[id]')]:null}})()"""
     def bordes(rec,t0):
-      return [f for f in rec if 'err' not in f and f['t']>=t0 and f['m'] is not None]
+      return [f for f in rec if 'err' not in f and f['t']>t0 and f['m'] is not None]   # v7.57: «>» y no «>=»: performance.now() viene redondeado (100 µs) y un cuadro tomado justo ANTES del toque podía traer la misma hora que t0 y contarse como del paso nuevo («encendido fuera de lugar» a los 0–16 ms, 3 de cada 8 corridas)
     if not SOLO or SOLO=='animacion':
       res={}
       for W,H,tema in ((390,664,'dark'),(320,568,'light')):
