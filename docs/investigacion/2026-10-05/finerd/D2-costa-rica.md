@@ -31,7 +31,7 @@ Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] infer
 
 Ojo: las pantallas de BCR vienen de una página de ayuda sin fecha; por la barra de Android y el estilo se ven de hace varios años [I]. No son la app de hoy en parte: la versión 2.35.0 (5 sep. 2025) dice «Se agrega la opción "Regístrese" en la pantalla principal» y «Reorganización de los elementos en la navegación inferior» [V, historial de App Store].
 
-## Imágenes (material público del propio banco; `cr-bac-3`, `cr-bcr-1`, `cr-bcr-2` y `cr-bpdc-4` reducidas a 420 px de ancho el 6 oct, a pedido del escéptico)
+## Imágenes (material público del propio banco; `cr-bac-3` reducida a 420 px de ancho el 6 oct a pedido del escéptico; `cr-bcr-1`, `cr-bcr-2` y `cr-bpdc-4` ya medían menos de 400 px de ancho y quedan igual)
 
 | Archivo | Qué muestra | Fuente |
 |---|---|---|
