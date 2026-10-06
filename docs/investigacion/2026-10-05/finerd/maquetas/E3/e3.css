@@ -1,0 +1,36 @@
+/* ===== Maqueta E3 · «Arte adelante» (solo en el scratchpad; no es la app). Solo tokens que ya existen; :root no cambia ===== */
+/* las otras tarjetas, como E1: sin borde (solo en Hoy, Deudas y Tu plata) */
+#view[data-tab="today"] .card,#view[data-tab="debts"] .card,#view[data-tab="savings"] .card{border-color:transparent}
+/* tarjeta con el arte a sangre: el dibujo existente, a todo el ancho y recortado arriba; el velo (--hero al 85 %) va de transparente arriba a lleno donde empieza el texto */
+.e3-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hero);border:0;padding:0}
+.e3-hero .e3-art{position:absolute;top:0;left:-9%;width:118%;margin-top:-21%;z-index:-1;display:block;pointer-events:none;will-change:transform}
+.e3-hero .e3-art img,.e3-hero .e3-art svg{display:block;width:100%;height:auto}
+.e3-hero .e3-art:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,var(--hero) 74%);background:linear-gradient(to bottom,transparent 55%,color-mix(in srgb,var(--hero) 85%,transparent) 74%)}
+.e3-hero .e3-body{padding:43% 22px 18px}
+.e3-hero .eyebrow{color:var(--cta);margin-bottom:2px}
+.e3-hero .big{font-size:min(3.5rem,14.4vw);line-height:1.15;letter-spacing:-.045em;margin:2px 0 6px}
+.e3-hero .big.e3-long{font-size:min(2.75rem,11.2vw)}
+.e3-hero .linea,.e3-hero .body{font-size:var(--t-lectura);line-height:1.5;color:var(--text)}
+.e3-hero .btn{background:var(--apricot);color:var(--on-apricot)}
+/* Tu plata: la mesa con la billetera */
+.e3-hero.e3-mesa .e3-art{left:-4%;width:108%;margin-top:-16%}
+.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 58%,var(--hero) 72%);background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--hero) 85%,transparent) 72%)}
+.e3-hero.e3-mesa .e3-body{padding-top:40%}
+/* Deudas: carrusel de tarjetas que se pasan de lado */
+.e3-deudas{margin:0 0 18px}
+.e3-deudas h2{margin:4px 0 10px}
+.dcar{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px}
+.dcar::-webkit-scrollbar{display:none}
+.dcar-card{position:relative;overflow:hidden;flex:0 0 86%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;background:var(--card);border:0;border-radius:20px;box-shadow:inset 0 0 0 1px var(--hair);padding:24px 20px 16px;text-align:left;color:var(--text);-webkit-tap-highlight-color:transparent}
+.dcar-card:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--rc,var(--line))}
+.dcar-n{font:650 var(--t-lectura)/1.35 var(--ui);overflow-wrap:anywhere}
+.dcar-amt{font:700 2rem/1.2 var(--ui);letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:6px 0 2px}
+.dcar-amt.e3-long{font-size:1.625rem}
+.dcar-sub{font-size:var(--t-rotulo);line-height:1.4;color:var(--muted)}
+.dcar-bar{display:block;height:4px;border-radius:99px;background:var(--hair);overflow:hidden;margin:16px 0 6px}
+.dcar-bar i{display:block;height:100%;background:var(--rc,var(--cta));border-radius:99px}
+.dcar-pct{font-size:var(--t-rotulo);line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+.dcar-dots{display:flex;justify-content:center;gap:6px;margin:8px 0 12px}
+.dcar-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dcar-dots i.on{background:var(--cta)}
+@media (prefers-reduced-motion:reduce){.e3-hero .e3-art{transform:none!important;will-change:auto}}

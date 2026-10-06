@@ -1,0 +1,484 @@
+{
+ "hoy-320-light-no-preference": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "deudas-320-light-no-preference": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 241,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-320-light-no-preference": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "hoy-320-light-reduce": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "deudas-320-light-reduce": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 241,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-320-light-reduce": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "hoy-320-dark-no-preference": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "deudas-320-dark-no-preference": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 241,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-320-dark-no-preference": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "hoy-320-dark-reduce": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "deudas-320-dark-reduce": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 241,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-320-dark-reduce": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "hoy-360-light-no-preference": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "deudas-360-light-no-preference": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 275,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-360-light-no-preference": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "hoy-360-light-reduce": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "deudas-360-light-reduce": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 275,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-360-light-reduce": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "hoy-360-dark-no-preference": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "deudas-360-dark-no-preference": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 275,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-360-dark-no-preference": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "hoy-360-dark-reduce": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "deudas-360-dark-reduce": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 275,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-360-dark-reduce": {
+  "scrollWidth": 360,
+  "innerWidth": 360,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "hoy-390-light-no-preference": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "deudas-390-light-no-preference": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 301,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-390-light-no-preference": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "hoy-390-light-reduce": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "deudas-390-light-reduce": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 301,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-390-light-reduce": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "hoy-390-dark-no-preference": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "deudas-390-dark-no-preference": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 301,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-390-dark-no-preference": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "translate3d(0px, 6px, 0px)",
+   "300": "translate3d(0px, 10px, 0px)"
+  }
+ },
+ "hoy-390-dark-reduce": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ },
+ "deudas-390-dark-reduce": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": {
+   "cards": 3,
+   "primera_visible": true,
+   "ancho_tarjeta": 301,
+   "pct_del_ancho": 86,
+   "contenedor_dentro": true
+  },
+  "puntito_tras_pasar_1": 1,
+  "segunda_alineada": 20,
+  "cuenta_sin_desborde_tras_pasar": true
+ },
+ "plata-390-dark-reduce": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "sin_desborde": true,
+  "cortados": [],
+  "carrusel": null,
+  "parallax": {
+   "0": "",
+   "60": "",
+   "300": ""
+  }
+ }
+}
+PROBLEMAS: ninguno
+errores: ninguno
