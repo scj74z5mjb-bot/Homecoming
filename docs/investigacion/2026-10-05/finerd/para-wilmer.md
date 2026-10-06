@@ -52,21 +52,21 @@ Lo único que no vimos en ninguna de 26 apps es el arte tico; horas, plan de sal
 *Pregunta: de las cuatro, ¿cuál abrirías todos los días?*
 
 ![E1 · Un número](imagenes/e1-hoy-390-dia.png)
-*E1, 9–13 h con pruebas, lo que menos rompe. Pregunta: ¿te sirve que Hoy muestre solo el pago y un botón, y que las horas y lo que te queda bajen a dos tarjetas chicas?*
+*E1, 9–13 h estimadas; el cambio más chico y se queda el arte, pero la tarifa por hora se va de la app y en la primera pantalla hay más palabras que hoy. Pregunta: ¿te sirve que Hoy muestre solo el pago y un botón, y que las horas y lo que te queda bajen a dos tarjetas chicas?*
 
 ![E2 · Lista](imagenes/e2-hoy-390-dia.png)
-*E2, 22–32 h, cabe todo en una pantalla. Pregunta: ¿preferís todo en lista como WhatsApp, aunque Hoy y Deudas se queden sin dibujos?*
+*E2, 22–32 h estimadas; Hoy cabe en una pantalla y el scroll baja a la mitad, pero rompe más pruebas. Pregunta: ¿preferís todo en lista como WhatsApp, aunque Hoy, Deudas y Tu plata se queden sin dibujos?*
 
 ![E3 · Arte adelante, de noche](imagenes/e3-hoy-390-noche.png)
-*E3, 14–20 h más arte nuevo. Pregunta: ¿querés el arte al frente, aunque haya que pedir dibujos nuevos y la tarjeta crezca? Una salida intermedia: el arte grande solo cuando todo el mes está pagado; con un pago pendiente, el número y el botón primero.*
+*E3, 13–18 h estimadas más arte nuevo; la primera pantalla con menos palabras de las cuatro. Pregunta: ¿querés el arte al frente, aunque haya que pedir dibujos nuevos y la tarjeta crezca? Una salida intermedia: el arte grande solo cuando todo el mes está pagado; con un pago pendiente, el número y el botón primero.*
 
 ![E3 · Deudas en carrusel](imagenes/e3-deudas-390-dia.png)
 *Pregunta: ¿deudas en tarjetas que se pasan de lado, una por vez, o en lista?*
 
-![E1 · Deudas con barra](imagenes/e1-deudas-390-dia.png)
-*Pregunta: ¿una barra de avance por deuda, aunque el préstamo grande muestre «2 %» (mide desde que lo anotaste en la app)?*
+![E2 · Deudas con barra](imagenes/e2-deudas-390-dia.png)
+*Pregunta: ¿una barra de avance por deuda en la pestaña, aunque el préstamo grande muestre «2 %» (mide desde que lo anotaste en la app), o primero en la hoja de cada deuda, como propone B?*
 
-Mi recomendación: E1 como base; probar la tarjeta de Hoy de E3 con 5 personas; E2 solo como referencia. Nada va a tu enlace: spec primero, después un enlace de prueba aparte.
+Mi recomendación, que es criterio y no dato: E1 como base, devolviéndole a Hoy lo que quita; E3 solo cuando todo el mes está pagado; E2 como referencia. Las horas son estimaciones de los agentes. Nada va a tu enlace: spec primero, después un enlace de prueba aparte.
 
 ## Cómo llegué aquí
 
