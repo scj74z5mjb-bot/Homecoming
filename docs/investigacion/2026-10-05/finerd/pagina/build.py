@@ -19,8 +19,8 @@ caminos=[
   conf="Ninguna.",fruto="<b>Sí.</b>",cons="Bajo.",priv="Ninguna."),
  dict(n=2,tag="Después de la beta",rec=True,
   t="iPhone: disparador «Correo» → buzón",
-  cap="Lo que el banco avise por correo: compras, transferencias, SINPE. El correo es el canal gratis por ley (Reglamento del Sistema de Pagos, art. 38–39; SINPE, art. 100 e). BAC manda un correo por cada compra (41 correos reales); BCR, BN y Promerica tienen formato conocido; Popular dice que avisa por correo.",
-  conf="Una vez: instalar el atajo y permitir que corra. Necesita la cuenta del banco en Mail de Apple [I].",
+  cap="Lo que el banco avise por correo: compras, transferencias, SINPE. El correo es el canal gratis por ley (Reglamento del Sistema de Pagos, art. 38–39; SINPE, art. 100 e). BAC manda un correo por cada compra (41 correos reales, de compras, no de pagos de deuda); BCR, BN y Promerica tienen formato conocido; Popular dice que avisa por correo.",
+  conf="Una vez: instalar el atajo y permitir que corra. Necesita la cuenta del banco en Mail de Apple [I]. Qué entrega el disparador «Correo» al atajo no está verificado [R].",
   fruto="<b>Medio-alto:</b> depende de que tu banco avise por correo cada pago.",
   cons="<b>Medio:</b> ruta nueva en Netlify, token por teléfono, «Por confirmar», lector por banco.",
   priv="El servidor ve el texto del correo."),
@@ -59,8 +59,8 @@ CAMINOS="\n".join(camino(c) for c in caminos)
 
 # ---------- figuras ----------
 F=dict(
- tienda4=fig("finerd-tienda-4-applepay.jpg","finerd en la App Store: «Track every Apple Pay tap»","¿Me mandás capturas de tu automatización de finerd y la versión de iOS?",cls="ph"),
- a2=fig("a2-camino-portapapeles.png","Camino del portapapeles. Es un esquema, no una captura de una app. «Automático» quiere decir «si el banco manda el dato»; cuenta 2 toques sin el de confirmar. No comprobado en iPhone.","¿Hacés las pruebas 1, 2 y 4 de A-pagos-solos §6 (3 minutos, con captura)? La 2 decide el camino del portapapeles: Atajos → «Abrir app» → ¿aparece Homecoming? En iOS 27 la automatización se arma dentro del atajo.",cls="ph",alt="Esquema del camino del portapapeles, cuatro pasos"),
+ tienda4=fig("finerd-tienda-4-applepay.jpg","finerd en la App Store: «Track every Apple Pay tap»","¿Me mandás capturas de tu automatización de finerd?",cls="ph"),
+ a2=fig("a2-camino-portapapeles.png","Camino del portapapeles. Es un esquema de la opción a, sin servidor; no es una captura de una app. «Automático» quiere decir «si el banco manda el dato»; cuenta 2 toques sin el de confirmar. No comprobado en iPhone.","¿Hacés las pruebas 1, 2 y 4 de A-pagos-solos §6 (3 minutos, con captura)? La prueba 2 («Abrir app» → ¿aparece Homecoming?) decide solo si «Pegar» funciona en iPhone (opción a); la del correo decide el camino 2. En iOS 27 la automatización se arma dentro del atajo.",cls="ph",alt="Esquema del camino del portapapeles, cuatro pasos"),
  tabs=fig("van-tabs-1.jpg","Tabs, lista de deudas (captura de venta de la App Store)","¿Una barra y una fecha de fin por deuda, como Tabs y Desdeuda?",cls="ph"),
  par1=fig("e-par-hoy-390-dia-1.jpg","Hoy de día: v7.55 y E1","¿v7.55 o E1?"),
  par2=fig("e-par-hoy-390-dia-2.jpg","Hoy de día: E2 y E3","De las cuatro Hoy, ¿cuál abrirías todos los días?"),
@@ -100,7 +100,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 <header class="cab">
 <p class="eyebrow">Investigación · 6 oct 2026</p>
 <h1>finerd y Homecoming</h1>
-<p class="aviso"><b>Nada se construyó. No comprobado en iPhone ni en Android. Toques: siempre contando el de confirmar.</b></p>
+<p class="aviso"><b>Nada se construyó. No comprobado en iPhone ni en Android; esta página tampoco está comprobada en el visor de la app de Claude ni en un iPhone. Toques: siempre contando el de confirmar. [NV] = no verificado.</b></p>
 <nav class="indice" aria-label="En esta página">
 <a href="#recomendacion">Recomendación</a>
 <a href="#encontre">Lo que encontré</a>
@@ -117,7 +117,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 <section id="recomendacion">
 <p class="eyebrow">Para decidir</p>
 <h2>Qué te recomiendo mirar</h2>
-<p><b>Actualización (6 oct, noche):</b> dijiste que el servidor sí se puede usar. Yo había tomado 6j («el servidor guarda solo el paquete cerrado») como regla dura y por eso el buzón figuraba como «rompe 6j». Ahora lo seguro con una sola configuración es el aviso del banco por correo → buzón en nuestro servidor → «Por confirmar». Queda por decidir qué puede ver el servidor.</p>
+<p><b>Actualización (6 oct, noche):</b> dijiste que el servidor sí se puede usar. Yo había tomado 6j («el servidor guarda solo el paquete cerrado») como regla dura y por eso el buzón figuraba como «rompe 6j». Ahora lo que más rinde con una sola configuración es el aviso del banco por correo → buzón en nuestro servidor → «Por confirmar». Queda por decidir qué puede ver el servidor.</p>
 
 <ul class="reco">
 <li><b>Mirá el 1 ya.</b> Fruto seguro, cero configuración, en los dos sistemas; ahí cae lo que capture cualquier otro camino.</li>
@@ -163,7 +163,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 <p class="sub">¿Se puede copiar lo de anotar pagos solo? Sigue valiendo para lo que no es el camino del correo.</p>
 <ul>
 <li><b>finerd no lee el banco:</b> un atajo manda cada pago con Apple Pay (o, desde iOS 27, el aviso del banco) a su servidor y a OpenAI. Pro: USD 14,99 al mes.</li>
-<li><b>iPhone, cero toques: no.</b> Sin servidor, lo único es un atajo que copia el dato y abre Homecoming: 3 toques, 4 si hay que elegir la deuda; depende de que «Abrir app» liste a Homecoming [NV]. Wallet y «Mensaje» pueden correr sin preguntar si se activa; «Notificación» (iOS 27) puede pedir un toque por aviso.</li>
+<li><b>iPhone, cero toques: no.</b> Sin servidor, lo único es un atajo que copia el dato y abre Homecoming: 3 toques, 4 si hay que elegir la deuda; depende de que «Abrir app» liste a Homecoming [NV]. Wallet (desde iOS 17) y «Mensaje» pueden correr sin preguntar si se activa (y quizá también cada acción); «Notificación» (iOS 27) puede pedir un toque por aviso.</li>
 <li><b>Android: sí, sin app nativa:</b> copiar el SMS y pegarlo, 4 toques (5 con deuda). «Compartir a Homecoming» desde Mensajes de Google no está confirmado. Solo Chrome o Samsung Internet; antes, arreglar <code>sw.js</code>.</li>
 <li><b>Hoy «Ya pagué» ya son 2 toques.</b> Nada de esto ahorra toques: trae el monto real, la fecha y los pagos que no son la cuota.</li>
 <li><b>Cero toques</b> solo con app nativa (Apple US$99 al año; Google US$25 una vez, 12 probadores por 14 días, un Android físico; quizá cuenta de empresa [NV]) o con un servidor que vea tus montos (ver la decisión de arriba).</li>
@@ -247,8 +247,8 @@ HTML = f'''<title>finerd y Homecoming</title>
 <h2>Lo que te pido</h2>
 <ol class="pido">
 <li>Las pruebas de dos minutos de arriba.</li>
-<li>Las pruebas 1, 2 y 4 de <code>A-pagos-solos.md</code> §6 (3 minutos, con captura); la 2 decide solo el camino del portapapeles; el del correo lo deciden las pruebas de dos minutos.</li>
-<li>Capturas de tu automatización de finerd y tu versión de iOS.</li>
+<li>Las pruebas 1, 2 y 4 de <code>A-pagos-solos.md</code> §6 (3 minutos, con captura): la 2 decide solo si «Pegar» funciona en iPhone (opción a); la prueba del correo decide el camino 2.</li>
+<li>Capturas de tu automatización de finerd.</li>
 <li>Las 8 preguntas de interfaz, una por imagen en «¿Está al nivel?» y «Tres direcciones».</li>
 <li>La decisión a, b o c: qué puede ver el servidor.</li>
 <li>Confirmar la nota de modelos: el grande dirige (decide, da los briefs, lee el diff, hace la revisión final) y el rápido ejecuta (escribe, edita, verifica). La revisión independiente la hace otro modelo que el autor.</li>
@@ -262,7 +262,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 <h2>Dónde está lo largo</h2>
 <p>En el repo Homecoming, rama <code>claude/investigacion-finerd</code>, carpeta:</p>
 <p class="ruta"><code>docs/investigacion/2026-10-05/finerd/</code></p>
-<p><code>LEEME.md</code> dice qué hay: 65 archivos de texto, cuatro pasadas del revisor y 128 imágenes (todas ≤ 400 KB y dentro de los informes). Lo largo está en <code>SINTESIS.md</code>.</p>
+<p><code>LEEME.md</code> dice qué hay: informes, escépticos, cinco pasadas del revisor y 128 imágenes (todas ≤ 400 KB y dentro de los informes). Lo largo está en <code>SINTESIS.md</code>.</p>
 </section>
 
 <section id="como">
@@ -271,7 +271,7 @@ HTML = f'''<title>finerd y Homecoming</title>
 <p><b>Supuse</b> que te importa más A, que querías una recomendación con dudas y que 6j pesaba más para vos que los cero toques; era al revés. Ahora supongo tu criterio: fruto seguro y una sola configuración.</p>
 <p><b>Pesé más</b> lo medido y la fuente primaria que el buscador; la ley tica y la guía de Apple (el POST existe) que las muestras de SMS, que no hay; y a escépticos y revisor.</p>
 <p><b>Dudo</b> del camino de iPhone (una sola fuente, sin prueba), de qué entrega el disparador «Correo», de si corre sin preguntar con el POST, de qué bancos avisan por correo cada pago de deuda y de las horas de las maquetas. Hasta que abriste los hosts no vi pantallas de 22 de las 26 apps ni de Tabs; las capturas de venta que vi después cambian detalles, no el veredicto.</p>
-<p><b>Sesgos:</b> fuentes en inglés y de EE. UU./Europa; gusto por «menos es más», que empuja a E1; ganas de quedar bien con el producto; cautela con la privacidad, que me hizo cerrar una puerta que era tuya; preferencia por lo verificable en documentos, que favorece el correo sobre el SMS.</p>
+<p><b>Sesgos:</b> fuentes en inglés y de EE. UU./Europa; gusto por «menos es más», que empuja a E1; ganas de quedar bien con el producto; cautela con la privacidad, que me hizo cerrar una puerta que era tuya; preferencia por lo verificable en documentos, que favorece el correo sobre el SMS, aunque el SMS pueda ser más común entre la gente a la que va la app.</p>
 </section>
 
 </main>
