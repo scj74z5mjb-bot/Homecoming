@@ -80,6 +80,8 @@ El prototipo publicado es la app misma como página principal (sin iframe ni sal
 
 ---
 
+- **Investigación finerd cerrada (6 oct, rama `claude/investigacion-finerd` @ `ff73ebe`, sesión aparte):** entrega en `docs/investigacion/2026-10-05/finerd/` (empezar por `para-wilmer.md`, 10 imágenes con su pregunta; después `SINTESIS.md` y `LEEME.md`); cuatro pasadas de `revisor-entrega` aplicadas; las 128 imágenes se muestran dentro de los informes. Espera a Wilmer: pruebas 1, 2 y 4 de A §6 en su iPhone (3 minutos; la 2 decide si el atajo abre la app), capturas de su automatización de finerd, las 6 preguntas de E (E1 recomendada como base), confirmar la nota de modelos del 6 oct (§7) y decidir si se borra `docs/respaldo-auto/8abb48eb/` (textos de terceros que subió el hook). `spec-borrador.md` solo tiene 7 puntos listos para pasar al spec cuando él diga.
+
 ## 6. Decisiones de Wilmer pendientes
 
 ### 6.1 No necesitan decisión (arreglan algo que dice una cosa falsa)
