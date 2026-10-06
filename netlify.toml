@@ -2,3 +2,9 @@
 [build]
   publish = "app"
   command = ""
+
+# La beta no se indexa (spec 6l U1, prueba 6). Sin [headers.values] Netlify descarta la regla sin error.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
