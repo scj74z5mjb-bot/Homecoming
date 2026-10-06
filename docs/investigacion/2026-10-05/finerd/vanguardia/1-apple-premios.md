@@ -3,6 +3,8 @@
 Fecha: 2026-10-06. Barrido 1 de «vanguardia de UI/UX».
 Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado.
 
+*Corregido el 6 oct con el veredicto del escéptico (`escepticos/apple-premios.md`): «año tras año» pasa a «seguido» (ningún patrón está probado en los cuatro años salvo accesibilidad, que es categoría fija); How We Feel y Gentler Streak sí recogen datos; IA, retro y widgets salen varios años; entra la bienvenida clara y paciente (cuatro años) y Crayola Adventures; dos íconos no muestran lo que decía el pie; fechas oficiales de 2026.*
+
 Premios revisados: Apple Design Awards (ADA) 2023, 2024, 2025 y 2026, y App Store Awards 2023, 2024 y 2025.
 No instalé ninguna app. Todo lo de la interfaz sale de textos (Apple, fichas de la tienda, entrevistas). **No vi capturas**: el proxy bloquea las imágenes de la App Store (D3 ya lo había visto). **Nada de esto está comprobado en iPhone.**
 
@@ -11,35 +13,35 @@ No instalé ninguna app. Todo lo de la interfaz sale de textos (Apple, fichas de
 ## Lo esencial (1 minuto)
 
 1. **En cuatro años de ADA hay una sola app de finanzas: Copilot Money**, finalista de Innovación en 2024 [V]. En los App Store Awards 2023–2025 no hay ninguna [V 2025 · R 2023–2024]. La vanguardia que le sirve a Homecoming no está en las apps de plata. Está en las de salud mental, hábitos y bienestar.
-2. **Lo que Apple premia año tras año** (sale en 2023, 2024, 2025 y 2026) [I, contado de listas [V]]:
+2. **Lo que Apple premia seguido** (cada punto sale en al menos dos de los cuatro años; ninguno está probado en los cuatro con textos de Apple, salvo accesibilidad, que es una categoría fija) [I, contado de listas [V]]:
    - números con interpretación humana, no números solos;
    - un personaje cuyo ánimo resume cómo vas;
    - tono amable, sin culpa;
    - una pantalla «Hoy» o una sola ruta;
    - accesibilidad dicha y probada;
    - arte propio, a veces local;
-   - datos que se quedan en el teléfono.
+   - datos que se quedan en el teléfono (en textos de Apple, solo en 2026: grug y Harvee).
 3. **La frase que mejor resume esto** es de la directora de Gentler Streak (ganadora 2024): «Statistics are just numbers. Without knowing how to interpret them, they are meaningless.» [V]. Las horas de vida de Homecoming hacen justo eso con la deuda.
 4. **La ganadora de 2026 en «Delight and Fun» es grug** [V]. Es una app chiquita: una frase por día, todo dibujado a mano, «no login. no cloud. no follow» [V]. Se parece mucho a la filosofía de Homecoming.
 5. **Arte local premiado**: Katha Room (India, finalista 2026) arma toda la interfaz con el arte gond [V]. Es justo el hueco que D3 marcó: «nadie cuenta una historia con dibujos de su país».
-6. **Moda de 2025–2026**: Liquid Glass (el vidrio nuevo de Apple, desde 2025 [I]), IA dentro del teléfono, visionOS y estilos retro muy cargados [V listas · I juicio]. Para Homecoming hoy, nada de eso es prioridad.
+6. **Moda de 2025–2026**: Liquid Glass (el vidrio nuevo de Apple, desde 2025 [I]), y la IA de Apple dentro del teléfono (Foundation Models). La IA en general, lo retro y visionOS salen varios años: no son de este año, pero tampoco le sirven a Homecoming [V listas · I juicio]. Para Homecoming hoy, nada de eso es prioridad.
 7. **Ojo con el sesgo**: Apple premia a quien usa sus tecnologías (SwiftUI, widgets, Live Activities, Liquid Glass, Foundation Models) [V textos]. Homecoming es PWA: no puede concursar y no tiene widgets ni Live Activities en iPhone [I]. Copiamos ideas, no tecnología.
 
 ---
 
 ## Cómo lo hice
 
-- Bajé con curl las páginas oficiales `developer.apple.com/design/awards/2023/`, `/2024/`, `/2025/` y `/design/awards/` (la de 2026; `/2026/` da 404) [V].
+- Bajé con curl las páginas oficiales `developer.apple.com/design/awards/2023/`, `/2024/`, `/2025/` y `/design/awards/` (la de 2026; `/2026/` responde 403 «Page Not Found») [V].
 - Bajé `developer.apple.com/app-store/app-store-awards-2025/` [V]. Las de 2023 y 2024 redirigen a la de 2025. La sala de prensa de Apple (`apple.com/newsroom`) está bloqueada: 2023 y 2024 quedan [R].
-- Leí cuatro entrevistas «Behind the Design» de Apple: grug (2026), Gentler Streak (2024), Duolingo y Headspace (2023) [V].
+- Leí cuatro entrevistas de Apple: la «ADA Q&A» de grug (2026) y los «Behind the Design» de Gentler Streak (2024), Duolingo y Headspace (2023) [V].
 - Leí las fichas de la App Store de EE. UU. de 11 apps: calificaciones, descripción, nota de los editores, etiqueta de accesibilidad y privacidad [V]. Y las descargas en Google Play de 6 [V].
-- Las imágenes que bajé son íconos de las apps (300 px), no capturas. Son las únicas que entregan las páginas de premios.
+- Las imágenes que bajé son íconos de las apps (300 px), no capturas. Las entrevistas de Apple sí traen capturas, pero están en devimages-cdn.apple.com, que el proxy bloquea.
 
 ---
 
 ## Imágenes
 
-Íconos recortados de las páginas de premios de Apple. Sirven para ver el estilo de ilustración, no la interfaz.
+Íconos recortados de las páginas de premios de Apple. Cuatro sirven para ver el estilo (grug, Gentler Streak, Bears Gratitude y Duolingo). Los de Katha Room y Harvee son letras: no muestran el arte gond ni el personaje. Ninguno muestra la interfaz.
 
 | Archivo | App | Fuente |
 |---|---|---|
@@ -66,7 +68,7 @@ Lo que Apple dice que premia en cada categoría (2026) [V]:
 - **Social Impact**: «improve lives in a meaningful way».
 - **Visuals and Graphics**: imágenes, interfaces bien dibujadas y animaciones «with a distinctive and cohesive theme».
 
-### 2026 [V] (la entrevista de grug tiene fecha 16 de mayo de 2026)
+### 2026 [V] (finalistas: 18 de mayo de 2026; ganadores: 2 de junio de 2026, según developer.apple.com/news)
 
 | Categoría | Apps: ganadora · finalistas | Juegos: ganador · finalistas |
 |---|---|---|
@@ -160,7 +162,7 @@ Lo que Apple dice que premia en cada categoría (2026) [V]:
 | Apple Arcade Game | **What the Clash?** | Katamari Damacy Rolling LIVE · PGA Tour Pro Golf |
 | Cultural Impact (6 ganadores) | **Art of Fauna · Be My Eyes · Chants of Sennaar · despelote · Focus Friend · StoryGraph** | A Space for the Unbound · Is This Seat Taken? · Retro · Venba · Whoscall · Yuka |
 
-Lo que toca a Homecoming: **Tiimo** (la app del año en iPhone; detalle abajo), **Focus Friend** («adorable cartoon Bean»), **Structured** y **Be My Eyes** (accesibilidad) [V]. **Whoscall** protege de llamadas y mensajes de estafa [V nombre · I función y país, Taiwán]. Es un tema que toca a la plata.
+Lo que toca a Homecoming: **Tiimo** (la app del año en iPhone; detalle abajo), **Focus Friend** («adorable cartoon Bean»), **Structured** y **Be My Eyes** (accesibilidad) [V]. **Whoscall** protege de llamadas y mensajes de estafa [V nombre y función en la ficha · I país, Taiwán]. Es un tema que toca a la plata.
 
 ### 2024 [R] (Apple Newsroom bloqueado; resumen del buscador)
 
@@ -222,10 +224,10 @@ Todo [V] en las páginas de Apple.
   - Una mascota abstracta, **Yorhart** (se lee *your heart*). Su cara cambia según cómo vas: es «what your heart would be telling you» [V entrevista].
   - La meta diaria no es un número fijo. Es una **franja** que sube o baja según lo que hiciste los días anteriores, y la app te dice si estás dentro, arriba o abajo [R].
   - La página «Go Gentler» sugiere qué hacer hoy [V].
-  - Un interruptor para decir «estoy enfermo» o «necesito un día»: pausa las metas sin perder la racha [R].
+  - Un estado que cambiás cuando estás enfermo, lesionado o de vacaciones, para no sentir culpa; la racha sigue con días de descanso [V ficha].
   - Un resumen del mes que te compara con vos mismo, no con otros [V].
   - Con VoiceOver, al tocar a Yorhart te describe su estado en voz alta [V nota de versión].
-- **Accesibilidad declarada**: VoiceOver, texto grande, oscuro, no depender solo del color, contraste suficiente, reducir movimiento [V]. Datos en el teléfono [V].
+- **Accesibilidad declarada**: VoiceOver, texto grande, oscuro, no depender solo del color, contraste suficiente, reducir movimiento [V]. Los datos de salud quedan en el teléfono [V ficha]; igual recoge ubicación aproximada, ID del aparato y uso, sin ligarlos a vos [V etiqueta].
 - **Por qué es vanguardia**: tres premios de Apple en cuatro años. En 2026 el mismo equipo vuelve como finalista con The Outsiders [V].
 - **¿Le sirve a Homecoming?** Sí, mucho [I]. Es el mismo problema: un número que solo no dice nada. La directora lo dijo así: «Statistics are just numbers. Without knowing how to interpret them, they are meaningless.» [V].
 - **Patrón para aprender sin copiar** [I]:
@@ -243,7 +245,7 @@ Todo [V] en las páginas de Apple.
   - «The deeper the color, the more intense the emotion» [V].
   - Son cuatro cuadrantes y 144 palabras [R].
   - Después salen las tendencias en gráficos. Hay widgets [V].
-- **Privacidad**: todo queda en el teléfono, salvo que aceptés mandar datos anónimos para investigación [V].
+- **Privacidad**: la descripción dice que todo queda en el teléfono, salvo que aceptés mandar datos anónimos [V]. Pero la etiqueta de la ficha declara datos ligados a vos (nombre, ID de usuario) y hay una pestaña de amigos para compartir cómo te sentís [V]. No es «sin cuenta».
 - **Por qué es vanguardia**: premiada por Apple, nota altísima, ONG sin anuncios.
 - **¿Le sirve a Homecoming?** El patrón sí [I]: primero lo grueso, después lo fino. Sirve para quien no sabe la palabra técnica. Ojo: Homecoming no tiene registro de ánimo. El «check-in mensual» está en pendientes, para después de la beta y con investigación primero.
 - **Patrón** [I]: preguntar en dos toques, con color y palabra juntos (nunca solo color). Por ejemplo, «¿Cómo te fue este mes?» con tres o cuatro opciones grandes antes de los números.
@@ -326,7 +328,7 @@ Todo [V] en las páginas de Apple.
 
 ### 4.8 Katha Room · una interfaz hecha con arte local
 
-- **Premios y uso**: ADA 2026 finalista Social Impact [V]. No pude abrir su ficha: la App Store da 404 en EE. UU., India y Reino Unido. No sé cuánta gente la usa.
+- **Premios y uso**: ADA 2026 finalista Social Impact [V]. No pude abrir su ficha: la App Store da 404 en EE. UU., India y Reino Unido. El enlace que pone la propia página de Apple (id6463834306) también da 404: puede que ya no esté en la tienda [V 404 · I motivo]. No sé cuánta gente la usa.
 - **Qué se ve** [V solo el texto de Apple]: cuentos del folclor indio para dormir. La interfaz entera está dibujada en el estilo del **arte gond**: «its intricate patterns and vibrant colors bringing warmth to every screen». Mucho diseño de sonido.
 - **Por qué es vanguardia**: Apple premia una interfaz que sale de un arte de su país, no de una plantilla [V].
 - **¿Le sirve a Homecoming?** Sí, como dirección [I]. D3 encontró que ninguna app de finanzas «cuenta una historia con dibujos de su país». Homecoming ya tiene la casa tica.
@@ -336,7 +338,7 @@ Todo [V] en las páginas de Apple.
 ### Otras que vale tener a mano (corto)
 
 - **Harvee** (2026): un personaje en el centro como avatar de tu estado. Declara 5 funciones de accesibilidad: VoiceOver, texto grande, oscuro, contraste y reducir movimiento [V]. 153 calificaciones: muy chica.
-- **Focus Friend** (Cultural Impact 2025): un frijolito teje mientras te concentrás. Si cortás, «they'll be really really sad» [V]. Más de un millón de descargas en Play [V]. Para plata, la tristeza como castigo es riesgosa [I].
+- **Focus Friend** (Cultural Impact 2025): es «by Hank Green», divulgador con mucho público [V nombre · I alcance]; un frijolito teje mientras te concentrás. Si cortás, «they'll be really really sad» [V]. Más de un millón de descargas en Play [V]. Para plata, la tristeza como castigo es riesgosa [I].
 - **Structured** (2026 y 2025): 167 mil calificaciones, las 7 funciones de accesibilidad y letra para dislexia [V].
 - **Mela** y **Crouton**: el paso de ahora, resaltado y a mano [V].
 - **Pine Hearts**: muestra las opciones de accesibilidad antes de empezar [V]. Idea para la bienvenida de Homecoming [I].
@@ -349,22 +351,24 @@ Todo [V] en las páginas de Apple.
 
 | Patrón | Dónde aparece (años) | ¿Le sirve a Homecoming? [I] |
 |---|---|---|
-| Número con interpretación humana | Gentler Streak 2023–2024, How We Feel 2024, Harvee y The Outsiders 2026 | Sí. Es el corazón de las horas de vida |
+| Número con interpretación humana | Any Distance 2023, Gentler Streak 2024, Harvee, The Outsiders y Tide Guide 2026; 2025 sin ejemplo claro | Sí. Es el corazón de las horas de vida |
 | Personaje que refleja tu estado | Duolingo 2023, Gentler Streak 2024, Focus Friend 2025, Harvee 2026 | Sí, sin culpa ni tristeza como castigo |
 | Tono amable, sin presión | Headspace 2023, Gentler Streak 2024, Evolve y Tiimo 2025, Structured 2026 | Sí. Ya es la línea de Homecoming |
-| Una pantalla «Hoy» o una sola ruta | Headspace y Duolingo 2023, Crouton 2024, Mela 2025 | Sí. Ya existe «Hoy» |
-| Accesibilidad dicha y probada | Inclusivity en los cuatro años; Speechify, Structured, Guitar Wiz | Sí. Hueco que D3 ya marcó |
+| Una pantalla «Hoy» o una sola ruta | Headspace y Duolingo 2023; «Go Gentler» de Gentler Streak 2024 | Sí. Ya existe «Hoy». En los premios, solo dos años [I] |
+| El paso de ahora, resaltado | Crouton 2024, Mela 2025 | Sí, para «Armá tu plan» (dos años) [I] |
+| Accesibilidad dicha y probada | Inclusivity en los cuatro años (es una categoría fija: que salga no prueba tendencia); Speechify, Structured, Guitar Wiz | Sí. Hueco que D3 ya marcó |
 | Arte propio, a veces local | Bears Gratitude 2024, Vocabulary 2025, grug y Katha Room 2026 | Sí. Ya existe; es ventaja |
-| Datos en el teléfono, sin cuenta | How We Feel 2024, Gentler Streak, Harvee y grug 2026 | Sí. Ya es así |
-| Cero lectura para entrar | Sago Mini Jinja's Garden 2026, en dos categorías [V]; la marca ya era finalista en 2023 con otra app [V] (que esa también sea sin lectura es [I]) | En parte: menos palabras (D-interfaz: 41–58 por pantalla) |
+| Una bienvenida clara y paciente | Afterplace y stitch. 2023, Rytmos 2024, Skate City 2025, Moonlitt y Pine Hearts 2026 [V] | Sí. Bienvenida y «Armá tu plan» |
+| Datos en el teléfono, sin cuenta | grug 2026 y Bears Gratitude 2024 («Data Not Collected»); Apple lo dice solo en 2026 (grug, Harvee) | Sí, pero no es un patrón de tres años en los premios; es un valor de Homecoming [I] |
+| Cero lectura para entrar | Crayola Adventures 2024 («full narration for non-readers») [V]; Sago Mini Jinja's Garden 2026, en dos categorías [V]; la marca ya era finalista en 2023 con otra app [V] (que esa también sea sin lectura es [I]) | En parte: menos palabras (D-interfaz: 41–58 por pantalla) |
 
 ### Moda de este año (2025–2026)
 
 | Moda | Dónde | ¿Le sirve a Homecoming? [I] |
 |---|---|---|
 | Liquid Glass (vidrio de iOS 26) | Moonlitt y Tide Guide 2026 | No por ahora. En una PWA sería imitación, y el vidrio puede bajar el contraste [NV] |
-| IA dentro del teléfono (Foundation Models) | Hearing Buddy, Structured, Detail, Harvee 2026; Tiimo 2025 | No para los números: la matemática tiene que ser exacta (regla 10) |
-| Retro, «DIY», vibras fuertes | Blippo+, (Not Boring) Camera 2026; Denim 2025 | No. Es estilo, no claridad |
+| IA de Apple dentro del teléfono (Foundation Models, desde 2025; la IA en general sale desde SwingVision 2023) | Hearing Buddy, Structured, Detail, Harvee 2026; Tiimo 2025 | No para los números: la matemática tiene que ser exacta (regla 10) |
+| Retro, «DIY», vibras fuertes | Blippo+, (Not Boring) Camera y Ball x Pit 2026; Rooms 2024; Afterplace 2023 | No. Es estilo, no claridad. Ojo: sale los cuatro años; no es de este año |
 | visionOS y lo espacial | Varias de 2024 a 2026 | No aplica |
 | Widgets, Live Activities, Dynamic Island | Flighty 2023, Lumy, Mela, Tiimo, Structured | Duran en iOS, pero una PWA en iPhone no los tiene [I] |
 
@@ -413,7 +417,7 @@ Lo que **no** conviene traer: rachas que se rompen, personajes que se ponen tris
 
 ## Lo que no sé
 
-- **Cómo se ven de verdad** estas apps por dentro. No vi una sola captura. Lo de la interfaz sale de textos de Apple, de las fichas y de entrevistas. La franja de Gentler Streak, su interruptor de pausa y los 144 nombres de How We Feel son [R].
+- **Cómo se ven de verdad** estas apps por dentro. No vi una sola captura. Lo de la interfaz sale de textos de Apple, de las fichas y de entrevistas. La franja de Gentler Streak y los 144 nombres de How We Feel son [R].
 - Los App Store Awards de 2023 y 2024 son [R]. No vi los finalistas de esos años. No confirmé «Do You Really Want to Know 2».
 - Cuánta gente usa Katha Room, o si sigue en la tienda.
 - Si estos patrones les sirven a personas sin educación financiera en Costa Rica. Los premios los dan editores de Apple en EE. UU., no gente como el público de Homecoming.

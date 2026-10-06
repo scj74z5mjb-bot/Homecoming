@@ -78,7 +78,7 @@ En total, **26 apps distintas** en D2–D4 (Fintonic está en D3 y en D4), más 
 
 ## Lo que dicen los premios, las tiendas, los sistemas y lo masivo (vanguardia 1–6; el 7 y los escépticos se agregan cuando lleguen)
 
-Lo que se repite en lo premiado por Apple 2023–2026 y Google 2023–2025, en las fichas que suben en 9 países, en los sistemas de diseño leídos y en las guías para gente que no sabe de finanzas ni de teléfonos (CGAP 2016, IDEO.org, NN/g) [V listas y guías · I el patrón]:
+Lo que se repite en lo premiado por Apple 2023–2026 (en al menos dos de los cuatro años; ninguno en los cuatro, según su escéptico) y Google 2023–2025, en las fichas que suben en 9 países, en los sistemas de diseño leídos y en las guías para gente que no sabe de finanzas ni de teléfonos (CGAP 2016, IDEO.org, NN/g) [V listas y guías · I el patrón]:
 
 | Patrón | Homecoming hoy | Marca |
 |---|---|---|
@@ -86,9 +86,10 @@ Lo que se repite en lo premiado por Apple 2023–2026 y Google 2023–2025, en l
 | Un personaje que resume cómo vas (Focus Friend, premiada por Apple y Google en 2025). Ojo: se pone «really really sad» si cortás; los dos barridos lo ponen entre lo que no conviene para este público | Tarrito y chanchito, sin «ánimo» | [V/I] |
 | Tono sin culpa, sin rojo (MacroFactor) | Sí: faltante sin rojo. Las rachas: «semanas con pagos» no se rompe; los logros «meses al día» sí se cortan si falta un mes, y el spec lo tiene como decisión pendiente contra el §9 | [V código y spec] |
 | Una pantalla «Hoy» o una sola ruta | Sí: Hoy con el pago del día | [V] |
+| Una bienvenida clara y paciente (Apple la elogia los cuatro años: Rytmos, Skate City, Moonlitt, Pine Hearts) | Bienvenida con 3 preguntas y «Armá tu plan»; no capturada en esta investigación | [V listas · NV capturas] |
 | Accesibilidad dicha y probada | Hecha en parte; no dicha; texto grande del sistema probablemente no | [V/NV] |
 | Arte propio, a veces local (grug, Katha Room) | Sí, y nadie más en finanzas | [V] |
-| Datos que se quedan en el teléfono («no login. no cloud», grug) | Sí, con un respaldo cifrado opcional en servidor (6j): si va a una ficha, decirlo exacto | [V] |
+| Datos que se quedan en el teléfono («no login. no cloud», grug; solo grug y Bears Gratitude declaran «Data Not Collected»; How We Feel y Gentler Streak sí recogen datos) | Sí, con un respaldo cifrado opcional en servidor (6j): si va a una ficha, decirlo exacto. Entre las premiadas es más raro de lo que parece | [V] |
 | «Sin hoja de cálculo» en la ficha (6 de las 26 que suben; que vaya en la primera línea es [I]) | No lo dice en ningún lado | [V] |
 | Anotar en segundos (atajo, voz, foto) | «Ya pagué» en dos toques (abre la hoja llena, después «Anotar el pago»); nada automático (frente A) | [V D1] |
 | Pago único, sin suscripción (las de pago que suben) | No se cobra en la beta; después decide el abogado | [V ESTADO] |
