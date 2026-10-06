@@ -1861,8 +1861,9 @@ function tourPut(e,b,a){let o=e._b;const dy=a&&a.dy||0;if(o&&!dy&&o.x===b.x&&o.y
 let tourSc=0,tourScB=false,tourScA=false,tourKeep=null,tourVp='';
 function tourScroll(to,dur,cb){const D=dur||TMS,from=pgY(),d=to-from,t0=performance.now(),k=++tourSc;let last=from;tourScB=true;
   const fin=()=>{tourScB=false;if(tourI<0)return;if(cb){cb();return;}if(tourScA){tourScA=false;tourGo();}else tourLay();}, /* al llegar (o si otra cosa movió la página), la capa vuelve a la página */
-    f=now=>{if(k!==tourSc)return;if(Math.abs(pgY()-last)>1){fin();return;}const q=Math.max(0,Math.min(1,(now-t0)/D));pgTo(from+d*(cb?(1-Math.cos(Math.PI*q))/2:tourEz(q)));last=pgY(); /* spec 6l T5 · el viaje a oscuras va con una curva suave de ida y vuelta (ninguna parte del camino va mucho más rápido que el promedio; con la de 300 ms la página salía de golpe, ~65 px por cuadro en u15) */
+    f=now=>{if(k!==tourSc)return;if(Math.abs(pgY()-last)>1){fin();return;}const q=Math.max(0,Math.min(1,(now-t0)/D));pgTo(from+d*(cb?tourPar(q):tourEz(q)));last=pgY(); /* spec 6l T5 · el viaje a oscuras va a velocidad pareja: arranca y frena en el primer y el último 20 % y en el medio va a 1,25 veces el promedio (con la curva de 300 ms la página salía de golpe: hasta 80 px por cuadro en u15) */
     if(q<1)requestAnimationFrame(f);else fin();};requestAnimationFrame(f);}
+function tourPar(q){const a=.2;return q<a?q*q/(2*a)/(1-a):q>1-a?1-(1-q)*(1-q)/(2*a)/(1-a):(q-a/2)/(1-a);} /* posición de 0 a 1 con velocidad en trapecio */
 function tourStop(){tourSc++;tourScB=false;tourScA=false;if(tourVjOn)tourVjEnd();}
 /* la tarjeta del paso que se va se desvanece donde estaba (una copia sin ids, fija, que no se toca ni se lee); la nueva aparece donde va */
 function tourGhost(){const c=$('tour');if(c.hidden||!tourMo()||!c.animate)return;const r=c.getBoundingClientRect(),g=c.cloneNode(true);
@@ -1936,7 +1937,7 @@ function tourMark(){const x=tourL[tourI],el=x&&x.mark?tourEl():null,m=el?el.quer
 const TMV=550;let tourVj=0,tourVjOn=false;
 function tourFd(els,a,b,ms){return els.map(e=>{e.getAnimations().forEach(x=>{if(x.id==='tv')x.cancel();});return e.animate([{opacity:a},{opacity:b}],{duration:ms,easing:'linear',fill:'forwards',id:'tv'});});}
 function tourVjEnd(){tourVjOn=false;[...$('tourLayer').querySelectorAll('.tour-c,.tour-e'),$('tourVeil')].forEach(e=>e.getAnimations().forEach(x=>{if(x.id==='tv')x.cancel();}));$('tour').style.opacity='';}
-function tourViaje(sy,va,abre){const DV=Math.round(Math.min(700,Math.max(TMV,TMV+(Math.abs(sy-pgY())-250)*.5))),L=$('tourLayer'),c=$('tour'),k=++tourVj, /* el viaje dura 550 ms; si el camino es largo, hasta 700 (spec: 450–700) para que ningún cuadro salte mucho */P=[...L.querySelectorAll('.tour-c,.tour-e')],V=$('tourVeil');tourVjOn=true;tourScB=true;c.style.opacity='0';
+function tourViaje(sy,va,abre){const DV=abre&&Math.abs(sy-pgY())>400?650:TMV,L=$('tourLayer'),c=$('tour'),k=++tourVj, /* al abrir lejos (volver de «Ya pagué» al paso 3 son unos 630 px) el viaje dura 650 ms para que ningún cuadro salte mucho; «Siguiente» siempre 550 */P=[...L.querySelectorAll('.tour-c,.tour-e')],V=$('tourVeil');tourVjOn=true;tourScB=true;c.style.opacity='0';
   const on=()=>{if(k!==tourVj||tourI<0)return;tourScB=false;if(tourScA){tourScA=false;tourGo();}else tourLay();const A=tourFd(P,0,1,200);tourFd([V],1,0,200);c.style.opacity='';tourIn(c,0);if(A[0])A[0].onfinish=()=>{if(k===tourVj)tourVjEnd();};},
     go=()=>{if(k!==tourVj||tourI<0)return;tourLay(sy,false,false);if(va)tourScroll(sy,DV,on);else on();};
   if(abre){tourLay(sy,false,false);tourFd(P,0,0,1);tourFd([V],1,1,1);[L,$('tourB4')].forEach(x=>{if(!x.hidden&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});});tourScroll(sy,DV,on);return;}
