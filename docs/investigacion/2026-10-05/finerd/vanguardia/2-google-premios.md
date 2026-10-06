@@ -1,5 +1,7 @@
 # Vanguardia 2 · Lo que premia Google (Google Play 2023 a 2025) y Material 3 Expressive
 
+*Corregido el 6 oct con el veredicto del escéptico (`escepticos/google-premios.md`): 30 cambios aplicados. Lo de fondo: Google premió lo simple y cálido en EE. UU., pero la lista que ve Costa Rica fue TREBEL, HBO Max y Firefly; faltaban las categorías por aparato de 2023 (WhatsApp en relojes: un número a la vista sin abrir nada); la explicación de «se cargan con JavaScript» era falsa; Expressive es estable en relojes desde ago 2025; Partiful sí pide cuenta; Homecoming sí usa rojo cuando el pago no cubre mínimos o intereses; y lo que es moda contra lo que dura, ahora con la regla de 3 años.*
+
 Fecha: 2026-10-06. Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado.
 
 Barrido 2 de «vanguardia». El 1 (Apple) está en `1-apple-premios.md`. No repito D3 ni `capturas-wilmer/D-interfaz.md` §6: donde algo ya está ahí, lo cito.
@@ -8,14 +10,14 @@ Barrido 2 de «vanguardia». El 1 (Apple) está en `1-apple-premios.md`. No repi
 
 ## Lo esencial (1 minuto)
 
-- **Google premia lo simple y cálido, no lo vistoso.** 2024: «celebrating the beauty of simplicity» [V]. 2025: Focus Friend, «the cute, simple, and essential app we all needed this year» [V]. 2023: Voidpet, por «game-like elements, vibrant colors, and simple language» [V].
+- **En EE. UU., Google premió lo simple y cálido.** 2024: «celebrating the beauty of simplicity» [V]; la página de CR dice lo mismo: «celebramos la simplicidad» [V]. 2025: Focus Friend, «the cute, simple, and essential app we all needed this year» [V, solo EE. UU.]. 2023: Voidpet [V]. **Pero la mejor app de la lista que ve Costa Rica fue TREBEL (2023), HBO Max (2024) y Adobe Firefly (2025)** [V]: nada de eso es simple y cálido.
 - **Ninguna app de finanzas ganó** en EE. UU. ni en Latinoamérica en 2023, 2024 o 2025, en lo que las páginas muestran [V, lista parcial]. No hay un «modelo de finanzas premiado por Google» que copiar.
 - **Costa Rica ve la misma lista que México, Colombia y Argentina** [V]. En 2025, la mejor app para ellos fue **Adobe Firefly** (IA), no Focus Friend [V].
 - **Focus Friend ganó en Google (Best App 2025, EE. UU.) y en Apple (Cultural Impact 2025, ver `1-apple-premios.md`)** [V]. Es la señal más fuerte de los dos barridos: un personaje que trabaja con vos y un cuarto que se llena.
-- **El patrón que más le sirve a Homecoming viene de MacroFactor** (Best Everyday Essential 2024, EE. UU.): «You'll never see warnings, red numbers, or shaming when you go over your calorie or macro targets» [V]. Es lo mismo que Homecoming ya decidió (faltante sin rojo, rachas que no se rompen), dicho como principio en la ficha.
+- **El patrón que más le sirve a Homecoming viene de MacroFactor** (Best Everyday Essential 2024, EE. UU.): «You'll never see warnings, red numbers, or shaming when you go over your calorie or macro targets» [V]. Se parece a lo que Homecoming ya decidió (faltante del mes en tinta, sin racha que se rompa). Una diferencia: Homecoming sí usa rojo cuando el pago no cubre los mínimos o los intereses (spec) [V].
 - **Material 3 Expressive (mayo 2025)**: resortes en vez de curvas fijas, letra «enfatizada» (más gruesa, mismo tamaño), 35 formas que se transforman una en otra, botones más grandes [V código · R investigación].
-- **Pero no está listo para una PWA**: la librería web de Google está «in maintenance mode» y no trae Expressive [V]. Y en Android, la versión estable de Compose (1.4.0) **quitó** las APIs Expressive; siguen en alfa 16 meses después [V].
-- **Lo que sí dura y sirve en iPhone**: movimiento con resorte **solo en momentos grandes**, quieto en lo que se toca seguido. Lo dicen igual Google y Apple [V los dos]. Homecoming ya lo hace con el tarrito lleno [V código].
+- **Pero no está listo para una PWA**: la librería web de Google está «in maintenance mode» y no trae Expressive [V]. En teléfonos Android, la versión estable de Compose (1.4.0) **quitó** las APIs Expressive. La 1.5 sigue en alfa, aunque en mayo de 2026 Google ya sacó de «experimental» los botones, los menús y el FAB [V]. En relojes sí hay versión estable con Expressive desde el 27 ago 2025 [V].
+- **Lo que sí dura y sirve en iPhone**: movimiento con resorte **solo en momentos grandes**, quieto en lo que se toca seguido. Google y Apple van en la misma dirección; Apple es más estricta: evitar movimiento en lo frecuente [V los dos]. Homecoming ya lo hace con el tarrito lleno [V código].
 - **No comprobado en iPhone**: nada de esto se probó en un teléfono. No vi capturas de ninguna app (las imágenes de las tiendas están bloqueadas).
 
 ---
@@ -23,7 +25,7 @@ Barrido 2 de «vanguardia». El 1 (Apple) está en `1-apple-premios.md`. No repi
 ## 1. Cómo lo hice
 
 - Bajé con curl las páginas editoriales de Google Play de cada año, en EE. UU. (`hl=en_US`) y en México, Colombia, Argentina, Costa Rica y Brasil (`hl=es-419`; Brasil lo leí con interfaz en español) [V].
-- **Límite importante:** esas páginas traen escritas solo las primeras 5 o 6 categorías. El resto (familias, relojes, tabletas, TV, carros, XR) se carga después con JavaScript. Para esas usé el buscador [R].
+- **Límite importante:** las páginas de 2024 y 2025 muestran solo 5 o 6 categorías, y no se carga nada más: un escéptico lo comprobó con Chromium bajando toda la página [V]. Las otras (familias, relojes, tabletas, TV, carros, XR) no están en esa página; salen del buscador [R]. En 2023 sí hay páginas propias para relojes, tabletas, Chromebook, TV y carros [V].
 - Para 2023 abrí también las páginas de cada categoría (`mc_bo23_apps_*`) [V].
 - Fichas de Google Play de 13 apps y de la App Store de EE. UU. de 5 [V].
 - Material: `developer.android.com` (con cookies responde) [V], código fuente de AndroidX y documentación de Material Components en `raw.githubusercontent.com` [V], notas de versión de Compose Material 3 [V], el README de Material Web [V], y los datos de compatibilidad de MDN (paquete npm, 1 oct 2026) [V].
@@ -79,21 +81,26 @@ Google dice que las elige «an editorial council» [V].
 |---|---|---|---|
 | Mejor app | **Imprint: Learn Visually** [V] | **TREBEL** (música) [V; en CR solo el texto, sin la tarjeta] | Texto de TREBEL [V, leído en español; ver «Lo que no sé»] |
 | Users' Choice | ChatGPT [V] | TREBEL en México («Más elegida por usuarios») [V]; CR, CO y AR no lo muestran | ChatGPT [V] |
-| Divertirse / Fun | Bumble For Friends [V, texto] | Reelsy [V] | Reelsy [V] |
+| Divertirse / Fun | Bumble, su app aparte para hacer amistades [V texto; el nombre exacto no sale: I] (mención: Reelsy) | Reelsy [V] | Reelsy [V] |
 | Crecimiento personal | **Voidpet Garden** [V] (mención: Imprint) | Mind Notes [V] | Desrotulando [V] |
 | Con IA | Character AI [V] | no aparece | no aparece |
 | Día a día | Artifact (noticias; mención: ReciMe) [V, texto] | TREBEL [V, texto] | [NV] |
 | Descubrimiento | Aware (meditación; mención: Stippl) [V] | Almaya [V] | Remodel AI [V] |
 | Familias | PAW Patrol Academy [V] | no aparece | no aparece |
 | **Best for Good / Impacto positivo** | **AWorld** (ONU, huella de carbono) [V] | AWorld [V] | Aparece el enlace [V] |
-| Multidispositivo | Spotify [V] | [NV] | [NV] |
+| Multidispositivo | Spotify [V] | Spotify [V] | [NV] |
+| Relojes | WhatsApp [V] | WhatsApp [V] | [NV] |
+| Tabletas | Concepts [V] | Concepts [V] | [NV] |
+| Chromebook | FlipaClip [V] | FlipaClip [V] | [NV] |
+| Google TV | Max (hoy «HBO Max») [V] | no aparece | [NV] |
+| Carros | Prime Video [V] | no aparece | [NV] |
 
 ### Lo que dicen las tres listas juntas [I]
 
-1. **Simpleza como premio explícito.** Google lo escribe en 2024 y 2025 [V].
+1. **Simpleza como premio explícito en 2024** [V], en EE. UU. y en CR. En 2025, «simple» sale solo en la nota de Focus Friend (EE. UU.); la introducción de 2025 habla de «gold standard» [V].
 2. **IA en ascenso:** Character AI y ChatGPT (2023), Adobe Express y Firefly, Luminar, Pingo AI (2024–2025) [V]. En la lista hispana 2025, la mejor app es de IA.
-3. **Ninguna de finanzas** en lo visible [V parcial]. El público tico ve en «Lo mejor» edición de fotos, ejercicio, idiomas y música.
-4. **Google premia lo que usa sus aparatos** (multidispositivo, relojes, TV, carros, XR, tabletas): cerca de la mitad de las categorías de 2025 [I, contando lo V y lo R]. Ahí no hay nada para Homecoming.
+3. **Ninguna de finanzas** en lo visible [V parcial]. El público tico ve en «Lo mejor» edición de fotos, ejercicio, idiomas y música. En 2023, «Best Apps for Good» buscaba apps para «improving financial literacy» (en CR, «desarrollar conocimientos de finanzas») [V]. Ganó AWorld. Esa categoría no aparece en 2024 ni en 2025 [V lo visible].
+4. **Google premia lo que usa sus aparatos** (multidispositivo, relojes, TV, carros, XR, tabletas): cerca de la mitad de las categorías de 2025 [I, contando lo V y lo R], y 6 de 15 en 2023 [V]. Ahí no hay nada para Homecoming.
 5. **Users' Choice y Best for Good desaparecieron** después de 2023 [R + V parcial].
 
 ---
@@ -110,20 +117,20 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 - **Qué se ve y qué pasa al tocar:** ponés un temporizador. Un frijolito («Bean») se pone a tejer. Si apagás el temporizador antes, el frijolito queda «really really sad» [V]. Al terminar te da medias y bufandas, y con eso comprás muebles para su cuarto [V]. El tiempo sigue en la pantalla bloqueada (Live Activity) [V]. Con el uso, el cuarto «come to life» [V Google]. Después agregaron baño, jardín, sala y la calle frente a la casa [V notas de versión].
 - **Lección que nadie más dice:** una reseña cuenta que en pocos días el cuarto quedó completo: «So what now?» [V, reseña 15/09/2025]. El equipo respondió agregando cuartos [V].
 - **¿Le sirve a Homecoming?** Sí, a medias [I]. Homecoming ya tiene casa, tarrito y álbum. Lo que suma: **el progreso como un lugar que se llena**. Lo que no: **la tristeza como castigo** (el spec prohíbe castigar; ver `2026-09-28/3-enganche.md`). Y el aviso de la reseña: salir de deudas dura años; el álbum no puede llenarse en semanas.
-- **¿Dura o moda?** El mecanismo de «algo que crece mientras te concentrás» viene de Forest (2014) [R]: dura. El frijolito triste es de este año.
+- **¿Dura o moda?** El mecanismo de «algo que crece mientras te concentrás» viene de Forest (2014) [R]: dura. El frijolito es de este año; el castigo no: en Forest, «your cute little tree will wither» [V ficha · R año 2014].
 
 ### 3.2 Partiful · un enlace que funciona sin instalar nada
 
 - **Premio y uso:** Best App 2024, EE. UU. [V]. App Store: 5,0 con 263 mil calificaciones, Editors' Choice, #5 en Estilo de vida [V]. Finalista de Apple en Cultural Impact 2024 [Wikipedia, secundaria]. Fundada en 2019; las apps de iPhone y Android llegaron en 2024 [Wikipedia, secundaria]. Antes funcionaba por enlaces web [I].
 - **Qué se ve y qué pasa al tocar:** armás una página de evento, elegís tema, efectos y póster [V]. La mandás con un enlace: **«guests don't need the app!»**, y el mismo enlace sirve en iPhone y Android [V]. Los invitados ven quién va y comentan con GIF y fotos [V]. Google: «fresh, intuitive design that makes sending invites a snap» [V].
 - **¿Le sirve a Homecoming?** Sí, en la idea, no en lo visual [I]. Homecoming es una PWA: vive de un enlace, igual que Partiful empezó. Partiful demuestra que un producto que nace en la web puede ganar «Mejor app». Su tono juguetón (temas, efectos) es de fiestas; para deudas, no [I].
-- **¿Dura o moda?** «Entrar con un enlace, sin cuenta» dura (es la web) [I]. Los efectos animados y la cultura pop de los temas son moda [I].
+- **¿Dura o moda?** «Entrar con un enlace, sin instalar» dura (es la web) [I]. Ojo: Partiful sí pide cuenta; liga a tu identidad el teléfono, el nombre y un ID [V etiqueta de privacidad, App Store]. Los efectos animados y la cultura pop de los temas son moda [I].
 
 ### 3.3 MacroFactor · sin números rojos cuando te pasás
 
 - **Premio y uso:** Best Everyday Essential 2024, EE. UU. [V]. Play: 4,8, 17,1 mil reseñas, más de 1 millón [V]. App Store: 4,8 con 23 mil [V]. Cuesta USD 11,99 al mes [V].
 - **Qué se ve y qué pasa al tocar:** anotás comida en una línea de tiempo (no en «desayuno, almuerzo, cena») [V]. Las metas se muestran como círculos que **nunca se ponen anaranjados ni rojos** [R]. La ficha lo dice así: «You'll never see warnings, red numbers, or shaming when you go over» [V]. Una vez por semana, la app ajusta tu plan «regardless of how close you came to hitting your targets» [V]. El peso se muestra como tendencia que «cuts through the noise of daily fluctuations» [V].
-- **¿Le sirve a Homecoming?** **Sí, es la más cercana** [I]. La gente que lleva sus cuentas «en la mente» se va si la app la regaña. Homecoming ya tiene faltante sin rojo y rachas que no se rompen. Lo nuevo: **escribirlo como principio visible** («aquí no hay números rojos ni regaños») y **que el plan se recalcule solo** si un mes no pudiste pagar lo previsto, sin decirte que fallaste.
+- **¿Le sirve a Homecoming?** **Sí, es la más cercana** [I]. La gente que lleva sus cuentas «en la mente» se va si la app la regaña. Homecoming ya pone el faltante del mes en tinta y no tiene rachas que se rompan (salvo los logros «meses al día», pendientes en el spec); el rojo lo usa solo cuando el pago no cubre mínimos o intereses. Lo nuevo: **escribirlo como principio visible** («el rojo solo aparece cuando la deuda crece; nunca para regañar»), que calza con lo que ya dice el spec y **que el plan se recalcule solo** si un mes no pudiste pagar lo previsto, sin decirte que fallaste.
 - **¿Dura o moda?** Dura [I]: es un principio, no un estilo. Desde cuándo lo usa MacroFactor no lo verifiqué [NV].
 
 ### 3.4 Runna · un plan que se acomoda cuando la vida cambia
@@ -137,13 +144,13 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 
 - **Premio y uso:** Mejor app para el día a día 2024, lista hispana [V]. Play: 4,7, 5,13 millones de reseñas, más de 100 millones de descargas [V]. Existe desde 2015 [Wikipedia, secundaria].
 - **Qué se ve:** en el inicio, un círculo con la letra más grande respondiendo «¿cuántos días faltan?» [R, crítica de diseño]. Alrededor, los días del ciclo con colores [R]. Más de 70 síntomas para anotar [V].
-- **Ojo con la privacidad:** la ficha habla de «privacy-first design» y ofrece «Anonymous Mode» [V], que salió en 2022 [Wikipedia, secundaria]. Pero la FTC la acusó en 2020 de compartir datos de salud con Google y Facebook, y hubo demandas con un arreglo de USD 56 millones [Wikipedia, secundaria]. **Lección:** prometer privacidad sin cumplirla sale caro. Homecoming puede decir «todo vive en tu teléfono» porque es cierto [V CLAUDE.md].
+- **Ojo con la privacidad:** la ficha habla de «privacy-first design» y ofrece «Anonymous Mode» [V], que salió en 2022 [Wikipedia, secundaria]. Pero la FTC la acusó (Wikipedia dice 2020; según el escéptico, el acuerdo se anunció en enero de 2021 [NV]) de compartir datos de salud con Google y Facebook, y hubo demandas con un arreglo de USD 56 millones [Wikipedia, secundaria]. **Lección:** prometer privacidad sin cumplirla sale caro. Homecoming puede decir «todo vive en tu teléfono» porque es cierto [V CLAUDE.md].
 - **¿Le sirve a Homecoming?** Sí, el patrón [I]: **una cifra que contesta la pregunta con la que abrís la app**. Para Homecoming sería algo como «te faltan N meses» o las horas. D-interfaz §6 ya dijo que las horas van chiquitas (17 px). Flo es el ejemplo con 100 millones de descargas de hacer lo contrario.
-- **¿Dura o moda?** Dura: la cuenta regresiva en el centro lleva años [R].
+- **¿Dura o moda?** Probablemente dura, pero no lo vi: no hay captura, y no sé desde cuándo Flo muestra el círculo [R].
 
 ### 3.6 Imprint · explicar una idea difícil con dibujos, en dos minutos
 
-- **Premio y uso:** Best App 2023, EE. UU. [V]. App Store: 4,8 con 57 mil, Editors' Choice, #4 en Educación [V].
+- **Premio y uso:** Best App 2023, EE. UU. [V]. App Store: 4,8 con 57 mil, Editors' Choice, #6 en Educación el 6 oct 2026; el puesto cambia cada día [V].
 - **Qué se ve:** capítulos de «two minutes or less» con «elegant visuals that clarify key ideas» [V]. Google: «a combination of illustrations, animations, and videos to bring concepts to life», pensado para quien «struggle[s] with traditional text-based instruction» [V].
 - **¿Le sirve a Homecoming?** Sí [I]. El público de Homecoming no tiene educación financiera. La hoja «¿Qué es?» de bola de nieve y avalancha ya usa dibujos (dominó, calculadora). Imprint muestra que **explicar con una secuencia de dibujos cortos** gana premios. Encaja con la regla 8: el arte lo hace el modelo de imagen.
 - **¿Dura o moda?** Dura [I]: aprender en pedacitos con ilustración es de hace una década.
@@ -153,13 +160,13 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 - **Premio y uso:** Best for Personal Growth 2023, EE. UU. [V]. Play: 4,5, 15,6 mil, más de 500 mil [V].
 - **Qué se ve:** tus emociones aparecen como criaturitas mágicas; escribís en un diario con preguntas cortas y el jardín crece [V]. Google lo premió por «game-like elements, vibrant colors, and simple language» [V].
 - **¿Le sirve a Homecoming?** A medias [I]. Confirma el camino del álbum de stickers (colección propia, palabras simples). Pero un diario de emociones es otra tarea, y Homecoming no debe pedir más escritura.
-- **¿Dura o moda?** Coleccionar criaturas dura [I]; el diario de salud mental con IA es tendencia [I].
+- **¿Dura o moda?** Coleccionar criaturas dura [I]; el diario de emociones con premio visible dura [I]; Voidpet no usa IA según su ficha [V].
 
 ### 3.8 Disciplined · el contraejemplo: la racha que duele
 
 - **Premio y uso:** Mejor app para crecimiento personal 2024, lista hispana [V]. Play: 4,3, 11,6 mil, más de 500 mil [V].
 - **Qué se ve y qué pasa al tocar:** una lista del día; marcás y crece la racha. «Your streak counter is visible the moment you open Disciplined» [V]. Y lo dicen sin pena: la app «makes breaking it feel painful»; del contador: «The longer it grows, the harder it is to stop. That's intentional» [V].
-- **¿Le sirve a Homecoming?** **No** [I]. El spec prohíbe rachas que se rompen, con evidencia de daño (`2026-09-28/3-enganche.md`, H9). Quien cobra por quincena o tiene ingresos irregulares va a «romper» meses sin culpa propia.
+- **¿Le sirve a Homecoming?** **No** [I]. El spec prohíbe rachas que se rompen. La evidencia de daño es plausible, leída solo en resúmenes (H9, marcada «Plausible» en `2026-09-28/3-enganche.md`). Quien cobra por quincena o tiene ingresos irregulares va a «romper» meses sin culpa propia.
 - **¿Dura o moda?** La racha que castiga funciona para enganchar (Duolingo) [R], pero para plata es mala idea [I]. Que Google la premie no la vuelve buena para este público.
 
 ### Resumen de las ocho
@@ -170,7 +177,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 | Entrar con un enlace, sin instalar | Partiful | la web | Dura | Sí (ya es PWA) |
 | Sin números rojos ni regaños | MacroFactor | [NV] | Dura (principio) | **Sí, la más cercana** |
 | Plan que se rehace solo | Runna | años | Dura | Sí |
-| Una cifra que contesta la pregunta | Flo | 2015 | Dura | Sí |
+| Una cifra que contesta la pregunta | Flo [R, sin captura]; WhatsApp en relojes 2023 [V] | app de 2015; el círculo, sin fecha | Dura [R] | Sí |
 | Explicar con dibujos cortos | Imprint | años | Dura | Sí |
 | Colección propia, palabras simples | Voidpet | años | Dura | A medias |
 | Racha que duele | Disciplined | años | Funciona, pero castiga | **No** |
@@ -183,7 +190,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 
 - Lo anunció Google en mayo de 2025 para Android 16 y Wear OS 6. Llegó a los Pixel desde septiembre de 2025 [Wikipedia, secundaria].
 - Android lo define como «an expansion of Material Design 3, including research-backed updates to theming, components, motion, typography, and more» [V developer.android.com, actualizado 1 oct 2026].
-- Google dejó de hacer sus premios de Material (Material Design Awards) después de 2019 [R]. No hay un premio de diseño de Google vigente fuera de «Lo mejor de Google Play».
+- Google dejó de hacer sus premios de Material (Material Design Awards) después de 2019 [R]. No hay un premio de diseño de Google vigente fuera de «Lo mejor de Google Play». Lo más cercano durante el año es la insignia Editors' Choice de Play (la llevan Voidpet y Forest) [V].
 
 ### 4.2 Qué cambia
 
@@ -199,7 +206,7 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 - La diferencia en números. Resorte rápido espacial: amortiguación 0,9 en el estándar, 0,6 en el expresivo. Un valor menor que 1 rebota: 0,6 rebota a la vista [I]. El de color y opacidad no rebota nunca (1,0 en los dos), porque «a background's alpha shouldn't bounce» [V].
 
 **Formas** [V]
-- Escala de esquinas: 4, 8, 12, 16, 20, 28, 32, 48 dp y redondo. Los pasos 20, 32 y 48 llevan nombre de «aumentado» [V]; parecen ser lo nuevo de Expressive [I].
+- Escala de esquinas: 4, 8, 12, 16, 20, 28, 32, 48 dp y redondo. Los pasos 20 y 32 llevan nombre de «aumentado» (`LargeIncreased`, `ExtraLargeIncreased`); el de 48 se llama «extra extra grande» [V]; parecen ser lo nuevo de Expressive [I].
 - Una librería de **35 formas** (Circle, Pill, Sunny, Cookie de 4 a 12 lados, Clover, Burst, Flower, Puffy, Heart…) que pueden transformarse una en otra [V código · R «shape morph»]. Google las propone para «decorative elements» [R].
 
 **Componentes** [V nombres en notas de versión · R el conteo]
@@ -214,13 +221,13 @@ Ninguna de las cinco que miré en la App Store llenó la etiqueta de accesibilid
 
 ### 4.4 Qué tan listo está (esto pesa más que la publicidad)
 
-- **Android, Compose:** la versión estable es la 1.4.0, del 24 sep 2025 [V]. En la beta de julio de 2025, Google **quitó** de esa versión «all public APIs tagged with ExperimentalMaterial3ExpressiveApi»: había que pasarse a la 1.5.0 alfa [V]. Al 23 sep 2026 van por la 1.5.0-alpha29 [V]. En mayo de 2026 incluso revirtieron la promoción a estable de las formas y del indicador de carga [V]. **Para quien no es Google, Expressive sigue en alfa 16 meses después** [I con base en V].
+- **Android, Compose:** la versión estable es la 1.4.0, del 24 sep 2025 [V]. En la beta de julio de 2025, Google **quitó** de esa versión «all public APIs tagged with ExperimentalMaterial3ExpressiveApi»: había que pasarse a la 1.5.0 alfa [V]. Al 23 sep 2026 van por la 1.5.0-alpha29 [V]. En mayo de 2026 incluso revirtieron la promoción a estable de las formas y del indicador de carga [V]. **En teléfonos, la librería con Expressive sigue en alfa; en relojes es estable desde el 27 ago 2025** [V]. Dentro de la alfa, botones, menús y FAB ya salieron de «experimental» (mayo 2026) [V].
 - **Web:** la librería oficial, Material Web, dice «MWC is in maintenance mode pending new maintainers» [V]. Su hoja de ruta (revisada el 31 jul 2026): «There is no current work planned for new features». Los tokens de forma y movimiento «to support building expressive Material experiences» quedaron como «what used to be planned» [V].
 - **Para Homecoming** [I]: no hay un kit oficial de Expressive para una PWA. Usarlo sería copiarlo a mano.
 
 ### 4.5 Lo que dice sobre «dinámico, moderno, timeless»
 
-- **Dinámico:** sí. Los resortes hacen que todo responda al dedo [V]. Pero Google mismo limita el rebote a los momentos grandes y deja quieto lo de todos los días [V]. Apple dice lo mismo: «generally avoid adding motion to UI interactions that occur frequently», «Make motion optional» y «Let people cancel motion» [V HIG].
+- **Dinámico:** sí. Los resortes hacen que todo responda al dedo [V]. Google limita el rebote visible a los momentos grandes. Lo de todos los días igual se mueve con resorte, pero casi sin rebote: se pasa un 0,15 % [V código · I cálculo]. Apple dice lo mismo: «generally avoid adding motion to UI interactions that occur frequently», «Make motion optional» y «Let people cancel motion» [V HIG].
 - **Moderno:** sí, hoy. Formas que se transforman, colores fuertes, botones gorditos [R].
 - **Timeless:** **no, el estilo; sí, los principios** [I]. Material tuvo cuatro caras en once años: 2014, 2018, 2021 (Material You) y 2025 [Wikipedia, secundaria · 2014 R]. Una nueva cada 3 o 4 años. Lo que sobrevivió a los cuatro: jerarquía por tamaño y grosor de letra, tarjetas redondeadas, barra de abajo con pocas pestañas, superficies de color tranquilo. Las formas «cookie» y la barra ondulada todavía no tienen ni dos años.
 
@@ -230,8 +237,8 @@ En lo visual, sí. En los principios, no [I].
 
 | Idea de Expressive | ¿Sirve en una PWA en iPhone? | ¿Homecoming ya lo tiene? |
 |---|---|---|
-| Resorte solo en momentos grandes | Sí. Apple dice lo mismo [V] | **Sí**: el tarrito lleno rebota (`cubic-bezier(.2,.9,.3,1.4)`); lo demás es suave [V código] |
-| Respetar «reducir movimiento» | Sí. iOS lo respeta desde 10.3 [V MDN] | **Sí**: 11 reglas `prefers-reduced-motion`, y las transiciones de pantalla se apagan con esa opción [V código] |
+| Resorte solo en momentos grandes | Sí. Apple dice lo mismo [V] | **Sí**: rebotan el tarrito lleno (`cubic-bezier(.2,.9,.3,1.4)`) y el sticker que cae (`…1.2`); lo demás es suave [V código] |
+| Respetar «reducir movimiento» | Sí. iOS lo respeta desde 10.3 [V MDN] | **Sí**: `prefers-reduced-motion` en 11 lugares (5 bloques CSS y 6 chequeos en JS), y las transiciones de pantalla se apagan con esa opción [V código] |
 | Resortes de verdad en CSS (`linear()`) | Solo desde iOS 17.2 [V MDN] | No; usa curvas fijas. Las de rebote ya imitan un resorte [V código · I] |
 | Transiciones entre pantallas | `startViewTransition` desde iOS 18 [V MDN] | **Sí**, con respaldo si no existe [V código] |
 | Escala de esquinas fija | Sí, es solo orden | **No**: 17 valores distintos de `border-radius`: 12 en px (3, 4, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22), tres formas de redondo (50 %, 99 y 999 px) y dos combinados [V código] |
@@ -252,19 +259,22 @@ Por qué choca lo visual [I]: en iPhone la gente vive con el lenguaje de Apple. 
 1. **Simpleza: una tarea bien hecha.** Google la premia por escrito en 2024 y 2025 [V]. Es la regla de oro de Homecoming.
 2. **Sin regaño.** MacroFactor, sin números rojos [V]. En Apple, Gentler Streak (barrido 1).
 3. **Plan que se rehace solo** cuando la vida cambia. Runna [V], MacroFactor [V].
-4. **Una cifra que contesta la pregunta de entrada.** Flo, desde 2015 [R].
+4. **Una cifra que contesta la pregunta de entrada.** WhatsApp en el reloj, con los mensajes sin leer en la carátula (premio 2023) [V]; Flo [R, sin captura].
 5. **Progreso que se ve como un lugar que crece.** Forest (2014) [R] → Voidpet (2023) → Focus Friend (2025) [V].
 6. **Explicar con dibujos cortos.** Imprint [V].
 7. **Movimiento con física, pero solo en lo importante.** Google [V] y Apple [V] coinciden.
-8. **Entrar con un enlace, sin cuenta.** Partiful [V], y la web misma.
+8. **Entrar con un enlace, sin instalar.** Partiful [V], y la web misma. (Partiful sí pide cuenta con teléfono [V].)
 
 ### Moda de este año (2025–2026)
 
-1. **IA generativa como la estrella** (Firefly, Luminar, Pingo AI) [V]. Para Homecoming no aplica: no hay servidor ni cuentas.
-2. **Formas que se transforman, barras onduladas, botones que se estiran** (Material 3 Expressive) [V código]. En alfa en Android y sin versión web [V].
-3. **Personaje que se pone triste si fallás** (Focus Friend) [V]. Funciona para enganchar, pero es culpa.
-4. **Racha que duele «a propósito»** (Disciplined) [V].
-5. **Categorías por aparato** (XR, carros, relojes) [V]: es Google empujando su hardware.
+1. **Formas que se transforman, barras onduladas y botones que se estiran** (Material 3 Expressive) [V código]; estables en relojes, en alfa en teléfonos, sin versión web [V].
+
+### Duran, pero no sirven a Homecoming
+
+1. **IA como estrella** (2023–2025) [V].
+2. **Categorías por aparato** (2023–2025) [V].
+3. **Personaje o árbol que sufre si fallás** (Forest 2014 [R] → Focus Friend 2025 [V]).
+4. **Racha que duele a propósito** (Duolingo [R], Disciplined 2024 [V]).
 
 ---
 
@@ -273,7 +283,7 @@ Por qué choca lo visual [I]: en iPhone la gente vive con el lenguaje de Apple. 
 1. **Escribir la regla de movimiento en dos niveles** [I]: quieto y corto en lo frecuente (pestañas, abrir hojas); rebote solo en momentos grandes (deuda pagada, logro, tarrito). Homecoming ya lo hace; falta escribirlo para que no se pierda.
 2. **Una escala de esquinas de 5 o 6 pasos** en vez de 17 valores [I]. No cambia la cara de la app; la ordena. Habría que medir antes y después con `margenestest.py`.
 3. **La cifra principal, más gruesa además de más grande** [I]. Se suma a la idea 2 de D-interfaz §8 (horas más grandes en Hoy).
-4. **«Aquí no hay números rojos ni regaños», como principio escrito en el spec y quizá en la bienvenida** [I]. MacroFactor lo pone en su ficha.
+4. **«El rojo solo aparece cuando la deuda crece; nunca para regañar»**, como principio visible, quizá en la bienvenida [I]. El spec ya lo dice («Rojo solo para lo que bloquea o hace crecer la deuda»); MacroFactor pone su versión en la ficha.
 5. **Que el álbum y la casa no se acaben antes que la deuda** [I]. La lección de Focus Friend: cuarto lleno en días.
 6. **Probar con 5 personas si un enlace es más fácil que el código de 10 caracteres para conectar a la pareja** [I]. Solo como pregunta; toca el respaldo (6j) y su seguridad.
 
@@ -281,7 +291,7 @@ Por qué choca lo visual [I]: en iPhone la gente vive con el lenguaje de Apple. 
 
 ## Imágenes
 
-No guardé ninguna. Las capturas de Google Play (`play-lh.googleusercontent.com`) y de la App Store (`is1-ssl.mzstatic.com`) están bloqueadas. Las figuras de `developer.android.com` son de Material 3 base (la app de ejemplo «Reply»), no de Expressive, y no muestran nada que no diga el texto. Las formas de Expressive solo las vi como nombres en el código.
+No guardé ninguna. Las capturas de Google Play (`play-lh.googleusercontent.com`) y de la App Store (`is1-ssl.mzstatic.com`) están bloqueadas. Las figuras de `developer.android.com` son de Material 3 base (la app de ejemplo «Reply»), no de Expressive, y no muestran nada que no diga el texto. Las formas de Expressive las vi como nombres en el código. Google tiene un video corto en developer.android.com (guía de diseño de Wear, `principle-shape-morphing.mp4`): al tocar el «1» de un teclado de reloj, el botón redondo se vuelve más cuadrado y más claro un instante [V].
 
 ---
 
@@ -326,14 +336,14 @@ No guardé ninguna. Las capturas de Google Play (`play-lh.googleusercontent.com`
 
 ## Lo que no sé
 
-- **Las listas completas.** Las páginas de Google Play traen escritas solo las primeras 5–6 categorías. Familias, relojes, tabletas, TV, carros y XR de EE. UU. salen del buscador [R]; para la lista hispana no las tengo [NV].
+- **Las listas completas.** Las páginas de 2024 y 2025 muestran solo 5–6 categorías y no cargan más (comprobado con Chromium por el escéptico). Familias, relojes, tabletas, TV, carros y XR de EE. UU. salen del buscador [R]; en 2023 sí hay páginas propias para relojes, tabletas, Chromebook, TV y carros, en EE. UU. y en CR [V].
 - Si Costa Rica tiene ganadores propios en las categorías que no se ven. En las que vi, es la misma lista que México, Colombia y Argentina.
 - **Cómo se ven** Focus Friend, Partiful, MacroFactor, Runna, Flo, Imprint, Voidpet y Disciplined. No vi una sola captura. Lo de la interfaz sale de fichas [V], reseñas [V] y resúmenes [R].
 - Si la investigación de Google sobre Expressive (46 estudios, «4 veces más rápido», 45+) se sostiene. No la pude abrir, y la hizo Google sobre su propio producto.
 - Qué versión de iOS tienen los usuarios de Homecoming. Eso decide si sirven `linear()` (17.2+) y las transiciones de pantalla (18+).
-- Si Artifact (2023) y Bumble For Friends siguen existiendo: en la página no apareció su tarjeta, solo el texto [V]; puede que hayan salido de la tienda [NV].
+- Si Artifact (2023) y la app aparte de Bumble para amistades siguen existiendo: en la página no apareció su tarjeta, solo el texto [V]; puede que hayan salido de la tienda [NV].
 - Si Google Play dejó Users' Choice y Best for Good para siempre o solo esos años [R].
-- La lista de Brasil la leí con interfaz en español. En 2023 mostró el texto de TREBEL, el mismo de la lista hispana; en portugués podría ser otra [NV].
+- La lista de Brasil en portugués sale igual que en español (texto de TREBEL, ChatGPT, Reelsy, Desrotulando, Remodel AI) [V, escéptico].
 - **No comprobado en iPhone:** nada de lo de esta página se probó en un teléfono.
 
 ---

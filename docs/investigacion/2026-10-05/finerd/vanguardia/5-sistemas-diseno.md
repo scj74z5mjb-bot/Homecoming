@@ -1,9 +1,12 @@
 # Vanguardia 5 · Sistemas de diseño de fintechs y bancos
 
 Fecha: 2026-10-06. Barrido 5 de «vanguardia de UI/UX».
+
+*Corregido el 6 oct con el veredicto del escéptico (`escepticos/sistemas-diseno.md`): 30 cambios aplicados (lo de fondo: la cifra de ~34 px de Homecoming es el título grande de Apple, no está por debajo; los 40–56 px son de kits web; lo chiquito son las horas; «reducir movimiento» en Wise y Apple cambia el deslizamiento por un fundido y Homecoming apaga todo; la letra fija de 16 px probablemente no sigue el tamaño de letra del iPhone (no comprobado); faltaba Coinbase, el sistema de fintech más al día, con un número que rueda y texto para el lector de pantalla; el verde lima y la letra propia de Wise son de 2022, no moda; fecha del paquete de Wise corregida; qué versión de Homecoming se comparó: la copia v7.55 del scratchpad, no `app/` v7.51).*
+
 Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado.
 
-Revisé 15 marcas: Nubank, Monzo, Revolut, Wise, Cash App, Robinhood, Chime, N26, Mercado Libre/Mercado Pago, Rappi, Ualá, Nequi, BBVA, Santander e Itaú.
+Revisé 15 marcas: Nubank, Monzo, Revolut, Wise, Cash App, Robinhood, Chime, N26, Mercado Libre/Mercado Pago, Rappi, Ualá, Nequi, BBVA, Santander e Itaú. Faltó Coinbase, que publica su sistema al día, con piezas para teléfono (ver escéptico).
 No instalé ninguna app ni abrí cuentas. **Nada de esto está comprobado en iPhone.**
 **No hay imágenes.** Ninguna página con capturas respondió. Los paquetes de código no traen capturas.
 
@@ -12,24 +15,24 @@ No instalé ninguna app ni abrí cuentas. **Nada de esto está comprobado en iPh
 ## Lo esencial (1 minuto)
 
 1. **Solo tres se pudieron leer por dentro:** Wise, Revolut y Mercado Libre (Andes). Leí el código que publican: tamaños, colores, tiempos y cómo escriben montos [V]. Las otras doce tienen el sitio bloqueado. De ellas solo hay resúmenes [R] y la ficha de la App Store [V].
-2. **Lo que casi todos comparten:** colores con nombre de uso, no de tono («texto secundario», no «gris 50»), siempre en claro y oscuro. Una letra sobria para leer, cuerpo de 14 a 16 px. Un color fuerte de marca y lo demás neutro. Animaciones cortas, de 0,1 a 0,45 s. Botón principal de 48 a 52 px de alto. [V Wise, Revolut, Andes · R los demás]
+2. **Lo que casi todos comparten:** colores con nombre de uso, no de tono («texto secundario», no «gris 50»), siempre en claro y oscuro. Una letra sobria para leer, cuerpo de 14 a 16 px. Un color fuerte de marca y lo demás neutro. Animaciones cortas, de 0,1 a 0,45 s. Botón principal de 48 a 52 px de alto. [V Wise y Revolut · de Andes solo colores y letra · R los demás]
 3. **Los montos:** Wise no pone decimales si el monto es redondo [V]. Revolut pone los decimales más chicos que el número entero [V]. Nubank mandó a hacer una letra propia (Nu Sans, 2026) con números del mismo ancho, para que las columnas calcen [R]. **Homecoming ya hace las dos cosas que importan:** redondea a colones y alinea las cifras con `tabular-nums` [V].
 4. **El rojo:** casi todos lo guardan para error o para «bajó». Revolut tiene un modo «accesible» con el rojo más oscuro; el rojo normal no llega a 4,5:1 [V + I cálculo]. **El rojo de Homecoming pasa en claro y en oscuro** (5,8:1 y 6,3:1) [I cálculo]. Falla solo el botón rojo de noche con letra blanca: 2,4:1. Ya estaba en Pendientes.
 5. **Accesibilidad dicha:** de 15 fichas de la App Store (Nubank Brasil y Nu México/Colombia aparte; la de Santander no la bajé), solo 3 declaran funciones: Revolut, Robinhood y Mercado Pago [V]. Los sistemas dicen que la traen «de serie» [R], pero casi nadie lo declara.
 6. **Tono escrito:** Monzo tiene la guía más citada (tres principios, voz activa, primero lo que te afecta) [R]. BBVA y Cash App dicen tener reglas de tono en su sistema [R]. Homecoming tiene reglas escritas en el spec: voseo, sin jerga, palabras prohibidas, «sugiere, no ordena» [V]. Le falta juntarlas en una guía corta con ejemplos [I].
-7. **Moda de 2024–2026:** letra propia (Nu Sans, Chime Saans, Capsule Sans de Robinhood, Cash Sans) y verdes eléctricos (Robinhood, Cash App, Wise) [R/V]. Cuesta mucho y es pura marca. A Homecoming no le hace falta [I].
+7. **Moda de 2024–2026:** letra propia (Nu Sans, Chime Saans, Capsule Sans de Robinhood, Cash Sans) y verdes eléctricos (Robinhood, Cash App [R]; Wise lo usa desde 2022 [V]: ya no es de este año). Cuesta mucho y es pura marca. A Homecoming no le hace falta [I].
 
 ---
 
 ## Cómo lo hice
 
-- **Wise (Neptune):** bajé de `registry.npmjs.org` los paquetes que publica Wise (usuario `npn_ci_wise`): `@transferwise/neptune-tokens` 8.26.0 (5 oct 2026), `neptune-css` 14.29.4, `components` 46.165.2 y `formatting` 2.14.1 [V]. Leí tokens, estilos y componentes.
+- **Wise (Neptune):** bajé de `registry.npmjs.org` los paquetes que publica Wise (usuario `npn_ci_wise`): `@transferwise/neptune-tokens` 8.26.0 (19 jun 2026; el 5 oct salió una versión experimental), `neptune-css` 14.29.4, `components` 46.165.2 y `formatting` 2.14.1 [V]. Leí tokens, estilos y componentes.
 - **Revolut (UI Kit):** `@revolut/ui-kit` 14.16.2 (24 feb 2025, licencia Apache-2.0) [V]. Es la última versión completa pública: la 15.0.0, del día siguiente, dice «Public shim of `@revolut-internal/ui-kit`» y viene vacía [V]. **Ojo: tiene año y medio.** La app de hoy puede ser distinta [NV].
 - **Mercado Libre (Andes UI):** la versión oficial actual es AndesUI 3.169.0 en CocoaPods (MIT, «By Mercado Libre») [V]. Su código está en un servidor de Mercado Libre bloqueado. Leí **copias públicas viejas** en GitHub: la de iOS va por la 3.24.0 y la de Android por la 2.12.0 [V]. Busqué los nombres de archivo con el listado de jsDelivr y leí el contenido en `raw.githubusercontent.com`. **Son datos de hace años** [I por las versiones].
 - **Fichas de la App Store** de Wise, Cash App, Robinhood, Chime, Itaú, BBVA México, Nubank y Monzo, bajadas con curl el 6 oct [V]. Las demás (Revolut, N26, Nu MX/CO, Mercado Pago, Rappi, Ualá, Nequi) ya estaban en D3 y D4.
 - Todo lo demás: buscador [R]. Los sitios de marca y los blogs de diseño están bloqueados (lista al final).
 - Calculé el contraste con la fórmula WCAG sobre los colores del código [I].
-- Los tokens de Homecoming los leí de la copia (`copia/app/index.html`, v7.55, líneas 17–32, sin la línea del arte). Son idénticos a los de `app/index.html` (v7.51) [V, comparados].
+- Los tokens de Homecoming los leí de la copia (`copia/app/index.html`, v7.55, líneas 17–32, sin la línea del arte). Los colores son idénticos a los de `app/index.html` (v7.51) [V, comparados]. Los tres tamaños de letra (14, 17 y 22 px) solo están en la copia v7.55, que vive en el scratchpad y no en git.
 
 ---
 
@@ -57,12 +60,12 @@ No instalé ninguna app ni abrí cuentas. **Nada de esto está comprobado en iPh
 **Movimiento** [V]
 - Cambios de color: 0,15 s. Fundidos: 0,35 s. Paneles que entran: 0,2 s. Hojas que se deslizan: 350 ms.
 - Al escribir un monto, cada cifra aparece con un zoom y un fundido de 0,3 s. Si el número crece y no cabe, la letra se achica en 0,4 s.
-- Con «reducir movimiento», esas animaciones duran 0 s o se apagan (7 reglas en el CSS principal más el componente del número).
+- Con «reducir movimiento», la cifra aparece sin animación (0 s) y la hoja de abajo cambia el deslizamiento por un fundido de 300 ms. Es lo que pide Apple [V HIG].
 
 **Números** [V, código de `formatting`]
 - `formatMoney(1234.56, 'EUR')` → «1,234.56 EUR»: el código de la moneda va después.
 - **Si el monto es redondo, no pone decimales**, salvo que se pida lo contrario (`alwaysShowDecimals`).
-- Tiene una lista de monedas sin decimales (yen, florín húngaro, peso chileno, won…). El colón no está, así que usa 2 decimales cuando el monto no es redondo [V código · I para CRC].
+- Tiene una lista de monedas sin decimales (yen, forinto húngaro, peso chileno, won…). El colón no está, así que usa 2 decimales cuando el monto no es redondo [V código · I para CRC].
 - El CSS no usa `tabular-nums` (0 apariciones) [V]. No sé si Inter trae números del mismo ancho por defecto en su app [NV].
 
 **Accesibilidad** [V código · I cálculo]
@@ -73,7 +76,7 @@ No instalé ninguna app ni abrí cuentas. **Nada de esto está comprobado en iPh
 **Tono:** está en `wise.design`, bloqueado [NV].
 
 **¿Le sirve a Homecoming?**
-- **Dura:** colores de uso en claro y oscuro, montos sin decimales cuando son redondos, número de pantalla grande, animaciones cortas que se apagan con «reducir movimiento».
+- **Dura:** colores de uso en claro y oscuro, montos sin decimales cuando son redondos, número de pantalla grande, animaciones cortas que con «reducir movimiento» cambian el deslizamiento por un fundido.
 - **Moda o marca:** Wise Sans gruesa y el verde lima. Es la cara de Wise, no una regla para otros.
 - **No calza:** cuerpo de 14 px. El público de Homecoming lee mejor más grande [I]. Homecoming ya usa 17 px.
 
@@ -86,15 +89,15 @@ No instalé ninguna app ni abrí cuentas. **Nada de esto está comprobado en iPh
 - Escala: número gigante 56 px y 44 px; títulos 32, 24 y 20; énfasis 16, 14, 12 y 11; cuerpo 16, 14 y 12.
 
 **Color** [V código · I cálculo]
-- Claro: fondo blanco, texto `#191c1f`. **Oscuro: fondo negro puro `#000`** (elevado `#111112`).
+- Claro: fondo blanco, texto `#191c1f`. **Oscuro: fondo negro puro `#000`** (elevado `#111112`). El kit trae selectores para elegir claro, oscuro o el del sistema, y un fondo de noche teñido (azul, verde, morado, «holo») [V código · NV si la app los muestra].
 - **8 acentos extra** además del normal, por atributo: morado, rosado, naranja, «invest», turquesa, azul profundo, azul de antes y rosado profundo [V]. Uno se llama «invest»: parece que van por sección del producto, no por gusto del usuario [I]. No sé si el usuario los elige [NV].
 - **Rojo:** «danger» `#e23b4a` da 4,2:1 sobre blanco; «red» `#f54c3e` da 3,5:1. Los dos quedan **bajo 4,5:1** para texto chico.
-- **Tiene un modo «accesible»** (`data-theme-accessible`). Oscurece el rojo a `#e91f0c` (4,5:1) y el gris a `#505a63` (7,0:1, antes 4,9:1). También el verde y el acento.
+- **Tiene un modo «accesible»** (`data-theme-accessible`). Oscurece el rojo a `#e91f0c` (4,5:1) y el gris a `#505a63` (7,0:1, antes 4,9:1). También el verde y el acento. El rojo de error («danger») no cambia: sigue en 4,2:1. Además, el modo accesible engruesa toda la letra (cuerpo 500, títulos 800) [V].
 
 **Movimiento** [V]
 - Cinco duraciones con nombre: 100, 200, 300, 450 y 900 ms.
 - Curva normal `cubic-bezier(0.15, 0.5, 0.5, 1)`. Los avisos («toast») rebotan al entrar.
-- En el CSS de esta versión no hay `prefers-reduced-motion` (0 apariciones) [V]. Puede que la app nativa sí lo maneje [NV].
+- En esta versión no hay nada para «reducir movimiento», ni en el CSS ni en el JS (0 apariciones) [V]. Puede que la app nativa sí lo maneje [NV].
 
 **Números: el componente `Balance`** [V]
 - El entero va grande; **la coma y los decimales van en letra más chica**.
@@ -107,20 +110,20 @@ No instalé ninguna app ni abrí cuentas. **Nada de esto está comprobado en iPh
 - Botones de 52 px (mediano), 40 px (chico) y 30 px (mínimo).
 - Ficha de la App Store: declara 7 funciones (D3) [V].
 
-**Algo que se parece a Homecoming:** tiene un componente `RewardSticker`, «sticker de premio» [V]. Es una tarjeta de 289 × 362 px con una foto de fondo y un degradado oscuro abajo. No es un sticker recortado como los de Homecoming.
+**Algo que se parece a Homecoming:** tiene un componente `RewardSticker`, «sticker de premio» [V]. Es una tarjeta de 289 × 362 px con una imagen de fondo y un degradado oscuro abajo. No es un sticker recortado como los de Homecoming. El kit también trae `Sticker`, `Story` y `StorySwitcher`: historias con barra de tiempo, como Instagram [V].
 
 **¿Le sirve a Homecoming?**
 - **Dura:** decimales más chicos o ninguno, animar solo lo que cambió, modo de alto contraste, tiempos con nombre.
-- **Moda:** negro puro de noche (gasta menos batería en pantallas OLED, pero cansa la vista con texto blanco [I]). Un acento por sección: le sirve a un banco con muchos productos; Homecoming tiene uno solo [I].
+- **Moda (o no):** negro puro de noche; parece el oscuro del propio iPhone, no una moda [I] (gasta menos batería en pantallas OLED, pero cansa la vista con texto blanco [I]). Un acento por sección: le sirve a un banco con muchos productos; Homecoming tiene uno solo [I].
 - **Idea [I]:** esconder los montos con un toque, como `Hideable`, para enseñarle la app a alguien sin mostrar las deudas. **No comprobado que la gente lo quiera.**
 
 ### 1.3 Mercado Libre y Mercado Pago · Andes UI (copias viejas)
 
-**Quién y cuánto:** Andes es «el lenguaje de diseño de Mercado Libre» y de Mercado Pago [V CocoaPods]. La versión oficial va por la 3.169.0 [V]. Lo que leí es de la 3.24 (iOS) y la 2.12 (Android) [V], de hace años [I].
+**Quién y cuánto:** Andes es «the design language used at Mercado Libre» [V CocoaPods]. El código trae también los colores de Mercado Pago [V]. La versión oficial va por la 3.169.0 [V]. Lo que leí es de la 3.24 (iOS) y la 2.12 (Android) [V], de hace años [I].
 
 **Tipografía** [V, copias viejas]
 - **La letra del sistema** (San Francisco en iPhone).
-- Títulos semibold: 32, 28, 24, 20 y 18. Cuerpo normal: 18, 16, 14 y 12. Interlineado 1,25.
+- Títulos semibold: 32, 28, 24, 20 y 18. Cuerpo normal: 18, 16, 14 y 12. `lineSpacing` 1,25 (en iOS son puntos extra, no 125 %) [I]. Tamaños fijos: no siguen el tamaño de letra del iPhone [V].
 
 **Color** [V código · I cálculo]
 - Tres capas en el código: paleta, intermedia y de uso. Azul de Mercado Libre, azul de Mercado Pago, amarillo de Mercado Libre.
@@ -211,12 +214,12 @@ Para cada uno: lo que dice el buscador [R], la ficha de la App Store [V] y si le
 
 | | Letra | Cuerpo | Cifra grande | Rojo sobre fondo claro | Oscuro | Tiempos | Botón | Montos | Tono escrito |
 |---|---|---|---|---|---|---|---|---|---|
-| **Wise** [V] | Inter + Wise Sans | 14 px (16 grande) | 40 px | 5,4:1 | casi negro verde | 0,15–0,35 s; reducido = 0 | 48 px [I] | sin decimales si es redondo | sí, bloqueado [NV] |
-| **Revolut** [V, 2025] | Inter (+ Aeonik en mercadeo) | 16 / 14 px | 44–56 px | 4,2:1 (modo accesible 4,5:1) | negro puro | 100–900 ms; sin reducido en el CSS | 52 px | decimales chicos; anima solo lo que cambia; se puede esconder | [NV] |
+| **Wise** [V] | Inter + Wise Sans | 14 px (16 grande) | 40 px | 5,4:1 | casi negro verde | 0,15–0,35 s; reducido = fundido (hoja) o 0 (cifra) | 48 px [I] | sin decimales si es redondo | sí, bloqueado [NV] |
+| **Revolut** [V, 2025] | Inter (+ Aeonik en mercadeo) | 16 / 14 px | 44–56 px | danger 4,2:1 (no cambia); red 3,5:1 (4,5:1 en modo accesible) | negro puro | 100–900 ms; sin reducido en CSS ni JS | 52 px | decimales chicos; anima solo lo que cambia; se puede esconder | [NV] |
 | **Andes** [V viejo] | del sistema | 16 px (18 grande) | 32 px (título) | 3,8:1 | [NV] | avisos 3/6/10 s | [NV] | [NV] | [NV] |
 | **Nubank** [R] | Nu Sans (2026) | [NV] | [NV] | «100 % cumple» [R] | sí, con contraste [R] | [NV] | [NV] | números del mismo ancho | [NV] |
 | **Monzo** [R] | [NV] | [NV] | [NV] | [NV] | sí (D3) | [NV] | [NV] | [NV] | **sí, pública** |
-| **Homecoming** [V] | del sistema + Georgia en títulos | 17 px lectura, 15 px cuerpo | ~34 px (D-interfaz) | **5,8:1** | azul tinta `#202532` | 0,26–0,45 s; carretes 0,9–1,8 s; reducido en 15 lugares | 50 px | ₡ y coma de miles, redondeado, `tabular-nums` | reglas en el spec, sin guía aparte |
+| **Homecoming** [V] | del sistema + Georgia en títulos | 17 px lectura y cuerpo (v7.55; `app/` v7.51 usa 15 px) | ~34 px (D-interfaz) | **5,8:1** | azul tinta `#202532` | 0,26–0,45 s; festejos 0,5–0,85 s; carretes 0,9–1,8 s; reducido en 15 lugares (apaga todo, también fundidos) | 50 px | ₡ y coma de miles, redondeado, `tabular-nums` | reglas en el spec, sin guía aparte |
 
 Contrastes calculados por mí con los colores del código [I]. «Reducido» = respeta «reducir movimiento».
 
@@ -228,14 +231,14 @@ Contrastes calculados por mí con los colores del código [I]. «Reducido» = re
 
 | Patrón | Desde cuándo y quién | ¿Le sirve a Homecoming? |
 |---|---|---|
-| Colores con nombre de uso, en claro y oscuro | Revolut 2019, Wise 2020, BBVA 2018, Andes; NuDS [V/R] | Sí. Ya lo tiene [V] |
+| Colores con nombre de uso, en claro y oscuro | Wise jun 2020 [V], Revolut ene 2021 (en 2019 nombraba por tono) [V], BBVA 2018 [R], Andes [V]; NuDS [R] | Sí. Ya lo tiene [V] |
 | Letra sobria de texto; letra de marca solo en títulos | Wise, Revolut, Chime [V/R] | Sí. Ya lo hace: sistema + Georgia [V] |
-| Cuerpo de 14 a 16 px | Wise, Revolut, Andes [V] | Homecoming va más grande (17 px). Para su público, mejor [I] |
-| Cifra grande y rótulo chico | Wise 40 px, Revolut 44–56 px [V]; D3 | Sí. La cifra de Homecoming es más chica (~34 px) [V D-interfaz] |
+| Cuerpo de 14 a 16 px | Wise, Revolut, Andes [V] | Homecoming usa 17 px: el tamaño por defecto de Apple en iPhone [V HIG]. Los 14–16 px son de kits web. |
+| Cifra grande y rótulo chico | Wise 40 px, Revolut 44–56 px [V]; D3 | Sí. La cifra de Homecoming mide ~34 px, como el título grande de Apple (34 pt) [V HIG]. Los 40–56 px de Wise y Revolut son de sus kits web. |
 | Rojo solo para error o «bajó», con versión de alto contraste | Revolut, Wise [V] | Sí. Homecoming ya pasa; falta el botón rojo de noche |
 | Montos sin decimales o con decimales chicos | Wise, Revolut [V] | Sí. Ya redondea a colones [V] |
 | Números del mismo ancho | Nubank 2026 [R]; CSS de Homecoming [V] | Sí. Ya lo usa en recibo y columnas |
-| Animaciones de 0,1 a 0,45 s; «reducir movimiento» | Wise, Revolut [V] | Sí. Ya está en ese rango [V] |
+| Animaciones de 0,1 a 0,45 s; con «reducir movimiento», fundido en vez de deslizar | Wise, Coinbase y Apple [V]; Revolut no lo tiene en su kit [V] | Sí. Ya está en ese rango [V] |
 | Botón de 48 a 52 px | Wise, Revolut [V] | Sí. 50 px [V] |
 | Guía de tono escrita y pública | Monzo desde 2016–2020 [R]; BBVA [R] | Sí. Falta una guía corta [I] |
 | Estado con palabra o forma, no solo color | Robinhood y Mercado Pago lo declaran [V] | Sí. Ya lo hace (D-interfaz) [V] |
@@ -244,9 +247,9 @@ Contrastes calculados por mí con los colores del código [I]. «Reducido» = re
 
 | Patrón | Quién | ¿Le sirve? |
 |---|---|---|
-| Letra propia hecha a la medida | Nubank 2026, Chime 2024, Robinhood 2024, Cash App [R] | No. Cuesta y es marca [I] |
-| Verde eléctrico de marca | Robinhood, Cash App, Wise [R/V] | No. Homecoming tiene su paleta aprobada |
-| Negro puro de noche | Revolut [V] | No. Homecoming usa azul tinta, como Wise y N26 [V/R] |
+| Letra propia hecha a la medida | Nubank 2026, Chime 2024, Robinhood 2024, Cash App [R]; Wise desde dic 2022 [V]. Es práctica de marca de años, no moda | No. Cuesta y es marca [I] |
+| Verde eléctrico de marca | Robinhood, Cash App [R]. (Wise lo usa desde nov 2022 [V]: ya no es de este año) | No. Homecoming tiene su paleta aprobada |
+| Negro puro de noche | Revolut [V], que usa los colores de noche del iPhone [I] | No es moda: parece lo de Apple. A Homecoming no le cambia nada: sigue en azul tinta |
 | Ilustración 3D | Cash App «Evergreen» [R] | No. Homecoming usa arte 2D propio (regla 8) |
 | Un color de acento por sección (o a elección [NV]) | Revolut [V] | No. Homecoming tiene un solo producto [I] |
 
@@ -262,7 +265,7 @@ Contrastes calculados por mí con los colores del código [I]. «Reducido» = re
 6. **Animaciones cortas:** de 0,1 a 0,45 s en lo de todos los días. Lo largo (0,9 s o más) solo para festejar o para números que cambian [V].
 7. **Botón principal de 48 a 52 px** [V].
 8. **Montos limpios:** sin decimales si es redondo (Wise), decimales chicos (Revolut), cifras del mismo ancho (Nubank) [V/R].
-9. **Accesibilidad «en el sistema», pero casi nadie la declara:** 3 de 15 fichas [V]. Entre Wise y Revolut, solo Wise apaga animaciones con «reducir movimiento» en su CSS; Revolut tiene modo de alto contraste [V]. En Andes no lo revisé [NV].
+9. **Accesibilidad «en el sistema», pero casi nadie la declara:** 3 de 15 fichas [V]. Entre Wise y Revolut, solo Wise responde a «reducir movimiento»: cambia el deslizamiento de la hoja por un fundido y quita la animación de la cifra; Revolut tiene modo de alto contraste [V]. En Andes no lo revisé [NV].
 10. **Tono escrito:** Monzo lo publica; BBVA y Cash App dicen tenerlo [R].
 
 ---
@@ -276,20 +279,21 @@ Con los tokens de la copia (líneas 17–32) y lo que medí en su CSS [V]. Contr
 2. **Noche en azul tinta** (`#202532`), no en negro. Igual que Wise (`#121511`) y lo que N26 recomienda; distinto de Revolut (negro puro) [V/R].
 3. **Contraste:** texto 12,6:1 de día y 13,6:1 de noche. Gris secundario 6,2:1 y 10,1:1. Gris tenue 5,3:1 de día y 7,9:1 sobre tarjeta de noche. Botón índigo 6,5:1; de noche 8,2:1 [I]. **Mejor que Revolut y Andes, parejo con Wise.**
 4. **Rojo:** `#B3261E` de día da 5,8:1 sobre el papel; `#F08A82` de noche da 6,3:1 [I]. Mejor que el rojo normal de Revolut (4,2:1) y que el de Andes (3,8:1) [I].
-5. **Letra de lectura más grande:** `--t-lectura` 17 px y cuerpo de 15 px, contra 14 px de Wise y 16 de Revolut [V]. Para gente que no lee finanzas, eso suma [I].
+5. **Letra de lectura más grande:** `--t-lectura` 17 px para todo lo que se lee (prototipo v7.55; `app/` v7.51 todavía usa 15 px). Es el tamaño por defecto de Apple en iPhone [V HIG]. Para gente que no lee finanzas, eso suma [I].
 6. **Montos:** «₡» con coma de miles, redondeados a colones (spec §4) [V]. Tan limpio como Wise. **Cifras del mismo ancho con `tabular-nums` en 12 lugares** (recibo, columnas, álbum) [V]. Wise y Revolut no lo ponen en su CSS (0 y 0) [V]; Nubank necesitó una letra nueva para eso [R].
 7. **Animaciones:** hojas en 0,3–0,32 s, pasos en 0,34 s, fundidos de 0,26 a 0,45 s [V]. Igual que Wise y Revolut. Carretes de 0,9 a 1,8 s, como el 900 ms de Revolut para lo especial [V].
-8. **«Reducir movimiento»:** 7 reglas en el CSS y 8 revisiones en el código [V]. Más que el kit de Revolut (0) y parejo con Wise (7 en su CSS) [V].
+8. **«Reducir movimiento»:** 7 reglas en el CSS y 8 revisiones en el código [V]. Más que el kit de Revolut (0). Pero Homecoming apaga todo, también los fundidos (línea 239). Wise y Apple cambian el deslizamiento por un fundido [V].
 9. **Botón principal de 50 px** (`.btn`); botones chicos y filas de 44 a 48 px [V]. Entre Wise (48) y Revolut (52).
 10. **Pocos colores de texto** (texto, `--muted`, `--faint`) y estado con palabra o ✓, no solo color [V, D-interfaz]. Es lo que Robinhood y Mercado Pago declaran.
 11. **Reglas de tono escritas:** voseo, sin jerga, lista de palabras prohibidas («reserva», «día de pago», «índice», «saldo vinculado»), «la app sugiere, no ordena» [V spec §4 y 6e9]. De las 15 marcas, solo vi algo así publicado por Monzo [R] [I].
+12. **La cifra principal mide ~34 px**, contra 40 (Wise) y 44–56 (Revolut) en sus kits web. Es el título grande de Apple (34 pt) [V HIG]. D-interfaz la pone por encima («una cifra que manda»); lo «chiquito» de D-interfaz son las horas a 17 px.
 
 **Por debajo**
-1. **La cifra principal es más chica:** ~34 px contra 40 (Wise) y 44–56 (Revolut). D-interfaz ya lo dijo: «lo propio, chiquito» [V].
-2. **Botón rojo de noche con letra blanca: 2,4:1** [I]. Ya estaba en Pendientes. Cambiar el token necesita tu aprobación.
-3. **El tono vive en líneas sueltas del spec**, no en una guía con principios y ejemplos, como la de Monzo [I].
-4. **No hay tokens de tiempo** (las duraciones están escritas a mano en el CSS) y solo hay 3 tokens de letra (`--t-rotulo`, `--t-lectura`, `--t-titulo`) [V]. No se ve en pantalla; ayuda a no desordenarse [I].
-5. **No hay modo de alto contraste** como el de Revolut [V]. Hoy no hace falta: todo pasa 4,5:1 salvo el botón rojo [I].
+1. **Botón rojo de noche con letra blanca: 2,4:1** [I]. Ya estaba en Pendientes. Cambiar el token necesita tu aprobación.
+2. **El tono vive en líneas sueltas del spec**, no en una guía con principios y ejemplos, como la de Monzo [I].
+3. **No hay tokens de tiempo** (las duraciones están escritas a mano en el CSS) y solo hay 3 tokens de letra (`--t-rotulo`, `--t-lectura`, `--t-titulo`) [V]. No se ve en pantalla; ayuda a no desordenarse [I].
+4. **No hay modo de alto contraste** como el de Revolut [V]. Hoy no hace falta: todo pasa 4,5:1 salvo el botón rojo [I].
+5. **El tamaño de letra del iPhone:** la raíz está fija en 16 px y no usa `-apple-system-body` [V]; probablemente no sigue el «Tamaño del texto» del teléfono [I, no comprobado en iPhone]. Robinhood y Coinbase declaran «texto más grande» [V].
 
 ---
 
@@ -297,9 +301,11 @@ Con los tokens de la copia (líneas 17–32) y lo que medí en su CSS [V]. Contr
 
 1. **Guía de tono de una página.** Juntar lo que ya está escrito (voseo, palabras prohibidas, «sugiere, no ordena») con 3 principios y 10 ejemplos de antes y después. Inspiración: Monzo, «primero cómo te afecta». Sin cambio visible.
 2. **Tokens de tiempo y de letra** en el CSS (corta, media, larga; rótulo, lectura, título, cifra). Sin cambio visible; ordena el código.
-3. **Cifra principal más grande** (40 px o más), como Wise y Revolut. Choca con 6l («simplificar») solo si agrega cosas; agrandar no agrega [I]. Necesita tu visto bueno.
+3. **Revisar el tamaño de las horas** (17 px en Hoy, D-interfaz §6), no el de la cifra, que ya va al nivel de Apple [I]. Necesita tu visto bueno.
 4. **Arreglar el botón rojo de noche** (letra oscura sobre el rojo, o rojo más oscuro con letra blanca). Necesita tu visto bueno.
 5. **Esconder los montos con un toque** (como `Hideable` de Revolut), para enseñar la app sin mostrar las deudas. Idea sin probar; preguntar a las 5 personas de la beta.
+6. **Respetar el tamaño de letra del iPhone** o dar un control propio de 100 a 200 %, como pide Apple [V HIG]. Probar antes en iPhone. Necesita tu visto bueno.
+7. **Con «reducir movimiento», fundido en vez de nada** (hojas, pasos, pestañas), como Wise, Coinbase y Apple [V]. Necesita tu visto bueno.
 
 ---
 
@@ -359,7 +365,7 @@ Con los tokens de la copia (líneas 17–32) y lo que medí en su CSS [V]. Contr
 
 ## Cómo llegué aquí
 
-- **Supuestos:** que el código que una empresa publica en npm o CocoaPods refleja cómo diseña. Es más confiable que su marketing, pero es la versión web y puede ir atrás de la app. Supuse que la copia de Homecoming (v7.55) tiene los mismos tokens que `app/` (v7.51): lo comprobé y son idénticos.
+- **Supuestos:** que el código que una empresa publica en npm o CocoaPods refleja cómo diseña. Es más confiable que su marketing, pero es la versión web y puede ir atrás de la app. Supuse que la copia de Homecoming (v7.55) tiene los mismos tokens de color que `app/` (v7.51): lo comprobé y son idénticos; los tamaños de letra (14, 17, 22 px) solo están en la v7.55.
 - **Lo que pesé más:** el código leído (Wise, Revolut, Andes) y las fichas de la App Store, porque son primarios. Pesé poco los resúmenes y nada los sitios que «reconstruyen» marcas con IA.
 - **Dudas:** Wise y Revolut salen con mucho detalle y los demás con poco. No es que sean mejores: su código se puede leer. Robinhood sale bien en accesibilidad solo por lo que declaró en la tienda; no lo probé.
 - **Sesgos:** busqué lo que le sirve a Homecoming (contraste, letra grande, montos claros, tono), no lo que cada empresa quiere lograr. Revolut y Wise son bancos de millones de clientes en muchos países: algunas de sus reglas (9 acentos, 13 temas) resuelven problemas que Homecoming no tiene. También pude favorecer a Homecoming al compararlo con kits web y con versiones viejas.
