@@ -13,9 +13,9 @@ Las capturas son **publicidad**: datos de ejemplo, marcas australianas (Coles, A
 1. **Las cinco píldoras de la imagen 2 ya estaban en B.** No cambia ningún veredicto. Un matiz que lo refuerza: para comercios conocidos, finerd mismo reusa tus categorías **sin IA** [V data-and-ai]. Es la idea del ítem 6 de B («recordar nombres»).
 2. **Dos patrones que B no vio:** la **barra de avance dentro de la fila** (gastado contra planeado, y la fila entera en rojo al pasarse) y la **etiqueta con ícono bajo el nombre**. [V]
 3. **La barra sí sirve en Deudas**, con datos que ya existen: lo pagado de cada deuda contra lo que debías al anotarla (la misma cuenta de «Cuánto del camino llevás», pero por deuda). Costo bajo a medio. Va **después** de «cuadrar con el estado de cuenta» (ítem 3 de B): «Ya pagué» arranca con intereses en 0 y la barra avanzaría de más. [V código; I el orden]
-4. **En lo básico no se puede:** Homecoming no anota gastos (spec 6e9 B, fase 1), así que no hay «gastado». En **gastos del año**, solo si Wilmer elige el sobre (6e7 B2, opción A). **El rojo al pasarse no:** el spec usa tinta, no rojo, y en deudas y ahorro pasarse es bueno. [V spec; I el juicio]
+4. **En lo básico no se puede:** Homecoming no anota gastos (spec 6e9 B, fase 1), así que no hay «gastado». Ojo: es justo lo que más pidieron las personas simuladas del presupuesto («Esto es lo que planeé, no lo que gasté», 27 de 36 informes; simulación, no gente real) [V repo]. Traerlo es una decisión de producto, no de diseño. En **«Tu mes»** (6l R, aprobado el 3 oct) Wilmer ya dejó fuera «barra y puntos de color» [V spec]. En **gastos del año**, solo si Wilmer elige el sobre (6e7 B2, opción A). **El rojo al pasarse no:** el spec usa tinta, no rojo, y en deudas y ahorro pasarse es bueno. [V spec; I el juicio]
 5. **La etiqueta con ícono:** el lugar bajo el nombre ya existe en Homecoming («mínimo ₡55,500 · 36 %»). Lo nuevo sería solo el ícono por tipo de deuda. Valor chico; lo pondría solo si la prueba con 5 personas muestra que confunden tarjeta y préstamo. [V código; I el juicio]
-6. **El Sankey («Cash Flow») y la dona del 81 %: no.** Lo que sirve de eso ya está: el recibo de «Lo que te queda». [V captura de v7.55]
+6. **El Sankey («Cash Flow») y la dona del 81 %: no.** Lo que sirve de eso ya está o ya se aprobó: el recibo de «Lo que te queda» y la lista «Tu mes» (6l R: «Lo que te llega, menos lo que sale, es lo que te queda»). Es el mismo flujo, en una lista. [V captura de v7.55 y spec]
 7. **«Let finerd do the boring stuff» sin servidor:** la app puede **preparar** casi todo y la persona **toca una vez**. Cero toques (Apple Pay que se anota solo, correo, recibos en la nube, voz con IA) pide servidor o app nativa. [V A1, A2; I la frase]
 
 ---
@@ -29,13 +29,13 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 ![finerd, lo aburrido](../imagenes/finerd-tienda-2-aburrido.jpg)
 
 - Cinco píldoras en mayúsculas, cada una de un color: «CATEGORISATION» (azul), «ADD BY VOICE» (vino), «ORDERS FROM EMAIL» (verde), «LEARNS FROM EDITS» (morado), «RECEIPT SCANNER» (café). [V]
-- Pantalla «Transactions», agrupada por día: «Saturday, 26 September» y «Friday, 25 September». [V] Las fechas calzan con 2026 (el 5 oct 2026 es lunes). [I, cálculo mío]
+- Pantalla «Transactions», agrupada por día: «Saturday, 26 September» y «Friday, 25 September». [V] Las fechas calzan con 2026: el 5 oct 2026 es lunes [V captura de Hoy en D1], así que el 26 set es sábado [I, cálculo mío].
 - Cada fila: logo redondo del comercio, nombre, monto a la derecha sin signo menos, y debajo la etiqueta. [V]
   - Coles · $84.52 · «Groceries» y «Flowers» (dos etiquetas en la misma fila). [V]
   - Ampol · $71.38 · «Fuel». [V]
   - Stan · $17.99 · «Subscriptions» (la fila sale cortada abajo). [V]
 - **La «etiqueta» no es una píldora:** es un ícono a color (canasta albaricoque, flor morada, bomba rosada, letrero amarillo) y la palabra en gris, **sin fondo**. [V recorte]
-- El logo de Coles trae una insignia: círculo celeste con una casita y dos personas. [V] Qué significa: [NV]. Puede ser «familia» o «compartido con la pareja» (finerd Pro trae «family finances») [I].
+- El logo de Coles trae una insignia: círculo celeste con una casita y dos personas. [V] Qué significa: [NV]. Puede ser «familia» o «compartido con la pareja» (finerd Pro trae «family finances» [V ficha de la App Store]) [I].
 - Las dos etiquetas de Coles pueden ser un movimiento partido por producto («Online orders from email and scanned receipts are split item by item across categories» [V App Store]) o dos etiquetas sueltas. [NV]
 
 ### Imagen 1 · «Find where money leaks»
@@ -60,7 +60,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 - Fun y Shopping están agrandadas y se salen del marco del teléfono: es efecto de la publicidad. [V]
 - Ningún texto dice «te pasaste por $60»; solo el rojo y los números. [V]
 - Las cuatro categorías que se ven suman $4,240 de $4,650; el total dice $5,265 de $6,500. Hay más filas abajo, fuera de la imagen. [V aritmética; I que estén abajo]
-- Esto **contradice** la página de finerd contra Monarch («finerd does not offer category-based budgeting with planned amounts and spending caps» [V, citado en B §1]): su propia ficha muestra presupuesto por categoría con lo planeado. Si la app de hoy lo tiene: [NV].
+- Esto **contradice** la página de finerd contra Monarch («finerd does not offer category-based budgeting with planned amounts and spending caps» [V copia de la página]): su propia ficha muestra presupuesto por categoría con lo planeado. Si la app de hoy lo tiene: [NV].
 
 ### Imagen 3 · «The most automated money tracker»
 
@@ -83,7 +83,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 - Una flecha baja a la fila de finerd: logo de Coles, «Coles», «$118.36», canasta y «Groceries». [V]
 - Aquí la palabra «Groceries» va **en color** (albaricoque); en la imagen 2 va en gris. [V]
 - Abajo, una mano acerca un iPhone (tarjeta Visa en pantalla) a un datáfono. [V]
-- El mecanismo (atajo de Atajos, correo hasta la 1.24.0, iOS 27) está en A2. Para B solo importa que el resultado es **la misma fila con etiqueta**. El seguimiento de Apple Pay es de Pro [V nota 1.21.0, citada por el escéptico de B].
+- El mecanismo (atajo de Atajos, correo hasta la 1.24.0, iOS 27) está en A2. Para B solo importa que el resultado es **la misma fila con etiqueta**. El seguimiento de Apple Pay es de Pro («Pro adds Financial Plan, family finances, email bills, Apple Pay tracking, AI and more» [V ficha de la App Store]).
 
 ---
 
@@ -94,7 +94,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 | Lo que se ve | ¿En B? | ¿Cambia el veredicto? | ¿Sirve al barbero? |
 |---|---|---|---|
 | **CATEGORISATION** | Sí, §1.2 (IA según comercio y monto) | No. Con IA, no; **adaptar** con memoria local (ítem 6). Lo refuerza: finerd usa memoria sin IA para comercios conocidos [V data-and-ai] | Solo cuando anote algo pegado. Hoy Homecoming no anota gastos (6e9 B, fase 1) [V spec]. En Homecoming, «categorizar» sería «¿a qué deuda va este pago?» [I] |
-| **ADD BY VOICE** | Sí, §1.1 («Say what you bought») | No. Con IA, no: el audio va en vivo a OpenAI [V data-and-ai]. **Adaptar después** con el dictado del teclado | Quizás (manos ocupadas) [I]. El plan 6l ya lee entero lo dictado en un campo de monto (`num()`) [V spec]. Una frase como «cinco mil de luz» pediría un lector propio [I]. No comprobado en iPhone |
+| **ADD BY VOICE** | Sí, §1.1 («Say what you bought») | No. Con IA, no: el audio va en vivo a OpenAI [V data-and-ai]. **Adaptar después** con el dictado del teclado | Quizás (manos ocupadas) [I]. El plan de 6l S dice que lo dictado en un campo de monto se lee entero con `num()` [V spec]; si ya está construido: [NV]. Una frase como «cinco mil de luz» pediría un lector propio [I]. No comprobado en iPhone |
 | **ORDERS FROM EMAIL** | Sí, §1.1 (correo) | No. Pide un servidor que lea tu correo [V A1] | No |
 | **LEARNS FROM EDITS** | Sí, §1.2 («Fix a category once…») | No. **Adaptar** (ítem 6), local | Igual que la primera fila |
 | **RECEIPT SCANNER** | Sí, §1.1 (foto de recibo) | El veredicto (no OCR) se queda. **Propongo corregir la fila de B:** dice «Imposible sin OCR pesado o nube», pero el spec 6e9 B ya decidió que el OCR del teléfono (Live Text) sirve para copiar y pegar [V spec]. Sin servidor, ya hoy | Poco: el barbero no guarda tiquetes [I] |
@@ -103,7 +103,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 | Un movimiento con dos etiquetas | Sí, §1.2 («Partir un movimiento») | No. Ya está: «Ya pagué» separa intereses y póliza [V B] | — |
 | Presupuesto del mes: dona 81 %, «Planned / Spent / Remaining», cambiar de mes | En parte: §1 (contradicción) y §1.3 (alertas por categoría, No) | No. «Remaining» ya está: «Lo que te queda» [V captura v7.55]. La dona, no: repite la fila Total, y una proporción contra un tope se lee mejor como barra o número que como dona [V skill dataviz]. Cambiar de mes: el borrador del presupuesto no guarda meses pasados [V spec 6k] | Lo que le sirve ya está: un número [I] |
 | **Barra dentro de la fila y rojo al pasarse** | **No** | Nuevo. Ver §3.1 | La barra en deudas, quizás; el rojo, no [I] |
-| Sankey «Cash Flow» | En parte: §1.4 («reportes de caja», No) | No, y con más razones: a 320 px no caben 10 etiquetas [I]; con más de 7 clases conviene tabla y, para partes de un todo, una barra apilada [V skill dataviz]; y pide gastos con categoría, que no hay. Lo que hace (de dónde sale y adónde va la plata) ya lo dice el recibo de «Lo que te queda» (te llega − lo básico − deudas − ahorro − gastos del año = te queda) [V spec, captura] y el borrador del presupuesto trae una barra apilada [V `presupuesto.html`] | No |
+| Sankey «Cash Flow» | En parte: §1.4 («reportes de caja», No) | No, y con más razones: a 320 px no caben 10 etiquetas [I]; con más de 7 clases conviene tabla y, para partes de un todo, una barra apilada [V skill dataviz]; y pide gastos con categoría, que no hay. Lo que hace (de dónde sale y adónde va la plata) ya lo dice el recibo de «Lo que te queda» (te llega − lo básico − deudas − ahorro − gastos del año = te queda) [V spec, captura] y lo dirá la lista «Tu mes», aprobada en 6l R y en construcción en `proto/l-cambiar` [V spec]. Wilmer ya eligió lista y no gráfico: en «Tu mes» la «barra y puntos de color» no entran [V spec 6l R] | No |
 | Deudas con personas (Lachie, Jack) | Sí, §1.5 («Know who owes what») | No. Lo que yo debo ya está (préstamo familiar en el ejemplo) [V B] | Sí, y ya está |
 | Apple Pay que se anota solo | Sí, §1.1 (A2/A3) | No | Lo ve A2 |
 
@@ -123,8 +123,8 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 |---|---|---|---|
 | **Deudas: lo pagado contra lo que debías** | **Sí.** Lo que debías = saldo + capital pagado de esa deuda. Es la cuenta de `startingDebt()` (que hoy usa «Cuánto del camino llevás» para el total), hecha por deuda [V código]. No hace falta un campo nuevo | **Sí** [I]: dice «voy avanzando» sin leer números; calza con «intuitivo» (6l) | Bajo a medio. La barra ya existe. El texto «{paid} pagados de {total} · {pct}% pagado» ya está en español y en inglés (`prog_paid`) [V]. Falta: spec y visto bueno, una prueba de que el % cuadra con el historial y con «Cuánto del camino llevás» (regla 10), 320/360/390 y noche |
 | Compras a cuotas | Sí: «faltan N» ya sale en la fila (`cuo_row`) [V] | Sí, es la más natural («cuota 4 de 12») [I] | Igual que la de arriba |
-| Tu plata: **lo básico** | **No.** El spec dice «guía; no se marca», y la app no anota gastos (6e9 B, fase 1) [V] | No hoy | Pide anotar gastos: fase 2 o 3 de 6e9 B, o el presupuesto PRO (6k, borrador). Es otro producto [I] |
-| Tu plata: «Tus deudas» y «Apartá…» de «Cuando te pagan» | Sí: lo anotado este mes [V spec] | Poco: el ✓ ya lo dice y es más simple [I] | Bajo, pero suma ruido |
+| Tu plata: **lo básico** | **No.** El spec dice «guía; no se marca», y la app no anota gastos (6e9 B, fase 1) [V] | No hoy. Es lo que más pidieron las 36 personas simuladas de la ronda 2 del presupuesto: «Esto es lo que planeé, no lo que gasté» casi igual en 27 informes; y «anotar gasto real» sale entre las condiciones para usarla [V `2026-09-30/presupuesto-r2/SINTESIS-R2.md`; simulación, no gente real] | Pide anotar gastos: fase 2 o 3 de 6e9 B, o el presupuesto PRO (6k, borrador). Es una decisión de producto que Wilmer no ha tomado, no un detalle de diseño [I] |
+| Tu plata: «Tus deudas» y «Apartá…» de la lista (hoy «Cuando te pagan»; con 6l R, «Tu mes») | Sí: lo anotado este mes [V spec] | **No**: 6l R (aprobado) dice que en «Tu mes» no entran «barra y puntos de color» [V spec]. Esa era una barra apilada del reparto del mes, no una de avance [V `2026-10-03/presupuesto-a/diseno-final.md`], pero meter otra barra ahí va contra esa decisión [I]. El ✓ ya lo dice | — |
 | **Gastos del año** | **Solo con el sobre** (6e7 B2, opción A: guardar lo apartado). Hoy cada gasto tiene monto y mes, nada más [V spec] | Sí, si Wilmer elige A [I] | La opción A ya propone «₡140,000 de ₡210,000» con barra en la hoja [V spec]. Llevarla a la fila es poco más. Sin A, no hay qué medir |
 
 **Cuatro ojos con la barra de Deudas:**
@@ -144,7 +144,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 
 - En Homecoming, pasarse en deudas o en ahorro es **bueno**. Solo un gasto puede pasarse, y no se anota. [I]
 - El spec ya eligió tinta, no rojo: «No alcanza por», «en tinta (no rojo)» (6e7) y «la frase no va en rojo» (6l Q); y «la app no pinta "Debés"» (6l Q). [V spec] La fase 2 de 6e9 B («¿Te alcanzó esta semana? Sí · Justo · Me pasé») es la versión de Homecoming del «te pasaste», **sin categorías y sin castigo** [V spec].
-- Si algún día hay un estado «te pasaste», que lo diga con palabras. Verde contra rojo, con daltonismo protán, queda en el límite (ΔE 8,3 de día; la meta es 8) [V validador del skill dataviz]: el color solo no alcanza.
+- Si algún día hay un estado «te pasaste», que lo diga con palabras. Verde contra rojo, con daltonismo protán, queda en el límite (ΔE 8,3 de día; la meta es 8) [V validador del skill dataviz; es para paletas de gráficos y aquí solo lo usé para medir esa distancia]: el color solo no alcanza.
 
 ### 3.2 La etiqueta con ícono bajo el nombre
 
@@ -163,6 +163,8 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 - Ícono en tinta, **no** en colores por deuda: los seis colores del anillo son solo para «Debés en total» (spec 6e7 D).
 - La palabra nunca en color (lo que hace la imagen 4): el texto va en los tokens de texto.
 - El ícono nunca solo: siempre con la palabra; `aria-hidden` en el ícono.
+- **La palabra en gris chico, no:** en la ronda 2 del presupuesto, 11 de 36 personas simuladas tropezaron con la «letra gris chica junto a los números» (sobre todo mayores, la tester y su hija) [V SINTESIS-R2; simulación]. Y 6l F1 deja el gris solo para rótulos [V spec]. La etiqueta de finerd es exactamente eso: gris y chica.
+- En lo básico no hay partes que etiquetar: 6l R dejó fuera «partes de lo básico» [V spec].
 
 **Mi juicio** [I]: valor chico. Lo pondría solo si la prueba con 5 personas muestra que confunden tarjeta y préstamo.
 
@@ -170,7 +172,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 
 ## 4. «Let finerd do the boring stuff»: qué se puede sin servidor
 
-La frase de Wilmer: «dejar todo lo aburrido para la aplicación». La de finerd no se copia (sus términos prohíben copiar «look and feel» [V, escéptico de A1]); la de Wilmer es suya.
+La frase de Wilmer: «dejar todo lo aburrido para la aplicación». La de finerd no se copia: sus términos dicen que el diseño, el «look and feel», los eslóganes y las frases son de finerd, y prohíben usar lo de su app para dar un servicio que compita [V copia de los términos]. La de Wilmer es suya.
 
 | Lo aburrido | Cómo lo hace finerd | Sin servidor, en Homecoming | Estado |
 |---|---|---|---|
@@ -178,11 +180,12 @@ La frase de Wilmer: «dejar todo lo aburrido para la aplicación». La de finerd
 | Anotar un aviso del banco | Atajo + servidor + IA [V A2] | Pegar el aviso y «Por confirmar» (ítem 1 de B) | Propuesto; dos o tres toques [V A2]; no comprobado en iPhone |
 | Ponerle categoría | IA en algunos; memoria sin IA para comercios conocidos [V data-and-ai] | Memoria local: «BAC → Tarjeta BAC» al pegar (ítem 6 de B) | Propuesto |
 | Aprender de lo que corregís | IA y memoria [V] | La misma memoria local | Propuesto |
-| Anotar con la voz | Audio en vivo a OpenAI [V data-and-ai] | Dictado del teclado en el campo; `num()` lo lee [V spec 6l] | Casi gratis para números; frases, no [I]. No comprobado en iPhone |
+| Anotar con la voz | Audio en vivo a OpenAI [V data-and-ai] | Dictado del teclado en el campo; `num()` lo lee [V plan de 6l S; construido: NV] | Casi gratis para números; frases, no [I]. No comprobado en iPhone |
 | Leer recibos | Foto a OpenAI [V data-and-ai] | Live Text del iPhone para copiar y pegar [V spec 6e9 B] | Decidido en el spec; nunca OCR dentro de la app |
 | Pedidos del correo | Servidor que lee tu correo entero [V data-and-ai] | — | **Imposible** sin romper «todo vive en tu teléfono» |
 | Que el saldo cuadre | Banco conectado [V escéptico de B] | Preguntar «¿Cuánto dice el estado de cuenta?» una vez al mes (ítem 3 de B) | Propuesto |
-| Ver cómo vas | Presupuesto por categoría, dona, Sankey [V imágenes] | Un número («Lo que te queda»), el recibo y, si se aprueba, la barra por deuda | Ya está lo central |
+| Ver cómo vas | Presupuesto por categoría, dona, Sankey [V imágenes] | Un número («Lo que te queda»), el recibo, la lista «Tu mes» (6l R) y, si se aprueba, la barra por deuda | Ya está lo central |
+| Ver cuánto gastaste de verdad | Bancos conectados y categorías [V imágenes, A1] | Solo si la persona anota sus gastos (fase 2 o 3 de 6e9 B) | **Decisión de producto pendiente.** Las personas simuladas lo piden [V SINTESIS-R2]; anotar gastos es justo lo aburrido que la app no puede hacer sola sin banco [I] |
 
 **Lo que no se puede sin servidor o app nativa:** cero toques. Apple Pay que se anota solo, correo, recibos en la nube, voz con IA, logos de comercios, bancos conectados. [V A1, A2; I el resumen]
 
@@ -207,7 +210,9 @@ La frase de Wilmer: «dejar todo lo aburrido para la aplicación». La de finerd
 | **9** | **Nuevo: barra de avance por deuda** | «{paid} pagados de {total}» con la barra de 8 px que ya existe; primero en la hoja de cada deuda y en «Lo que debés, deuda por deuda»; compras a cuotas incluidas. Esfuerzo bajo a medio. Después del 3. Prueba de que el % cuadra (regla 10) | §3.1 |
 | **10** | **Nuevo, condicionado: ícono por tipo de deuda** | Solo si la prueba con 5 personas muestra confusión entre tarjeta y préstamo. Esfuerzo bajo | §3.2 |
 
-**Agregar a «No traer»:** el Sankey, la dona, la fila entera en rojo al pasarse, el presupuesto por categoría con barras (hasta que haya gastos anotados: fase 2 o 3 de 6e9 B, o PRO), logos de bancos y comercios, y la palabra de la etiqueta en color.
+**Agregar a «No traer»:** el Sankey, la dona, la fila entera en rojo al pasarse, barras en las filas de «Tu mes» (6l R), el presupuesto por categoría con barras (hasta que haya gastos anotados: fase 2 o 3 de 6e9 B, o PRO), logos de bancos y comercios, y la etiqueta en gris chico o en color.
+
+**Agregar a «Lo que no sé» de B, como pregunta para Wilmer:** ¿se anota el gasto real algún día? Es lo que destraba la barra de lo básico y lo que más pidieron las personas simuladas; también es lo más aburrido de todo. [I]
 
 **Corregir en B §1.1, fila «Foto de recibo»:** el esfuerzo no es «imposible sin OCR pesado o nube» para todo: Live Text del iPhone ya está decidido en el spec como la forma sin servidor (copiar y pegar).
 
@@ -225,10 +230,11 @@ La frase de Wilmer: «dejar todo lo aburrido para la aplicación». La de finerd
 6. **`../A1-finerd-hechos.md`, `../A2-iphone.md` (resumen) y `../escepticos/A1-finerd-hechos.md`**. Para Pro, Apple Pay, términos.
 7. **`../D1-capturas-prototipo.md` y sus capturas de v7.55** (Hoy, «Ya pagué», Deudas, Tu plata entera, Progreso). Primarias para lo que ya existe. Tomadas en Chromium, no en iPhone.
 8. **`../D3-europa-internacional.md`**: Copilot también usa barras por categoría [marcado como resumen del buscador allá; aquí NV]. Solo para saber que el patrón no es solo de finerd.
-9. **Spec** (`docs/HOMECOMING-v7-SPEC.md`): 6e6, 6e7 B2 y D, 6e9 B (Tu plata, cómo entra un gasto, Live Text, modelo de datos), 6k, 6l (F1, F4, F6, D2-A, Q). Fuente de verdad.
-10. **Copia de la app v7.55** (`scratchpad/idx-nowebp.txt`, sin la línea `const WEBP=`): `.bar`, `startingDebt()`, `principalOf()`, `.row-btn .name small`, `type_*`, `tot_row`, `min_mo_*`, `cuo_row`, `prog_paid`, tokens de color.
-11. **Skill `dataviz`** (forma, medidores, antipatrones) y su validador `validate_palette.js`, corrido con los tokens de Homecoming. Guía de diseño, no evidencia de usuarios.
-12. **Contrastes**: los calculé yo con la fórmula de WCAG 2 sobre los tokens de v7.55. El umbral de 3:1 para gráficos es de WCAG 1.4.11; no abrí la norma hoy [NV].
+9. **Spec** (`docs/HOMECOMING-v7-SPEC.md`): 6e6, 6e7 B2 y D, 6e9 B (Tu plata, cómo entra un gasto, Live Text, modelo de datos), 6k, 6l (F1, F4, F6, D2-A, Q, **R**). Fuente de verdad. La sección R (presupuesto en la app, «Tu mes») la encontré tarde y corregí el informe con ella.
+10. **`docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`** y **`docs/investigacion/2026-10-03/presupuesto-a/diseno-final.md`**. Del repo. La primera es una prueba con 36 personas **simuladas** (el mismo modelo haciendo de personas): sirve como señal, no como evidencia de gente real. La segunda dice qué barra se rechazó en «Tu mes».
+11. **Copia de la app v7.55** (`scratchpad/idx-nowebp.txt`, sin la línea `const WEBP=`): `.bar`, `startingDebt()`, `principalOf()`, `.row-btn .name small`, `type_*`, `tot_row`, `min_mo_*`, `cuo_row`, `prog_paid`, tokens de color.
+12. **Skill `dataviz`** (forma, medidores, antipatrones) y su validador `validate_palette.js`, corrido con los tokens de Homecoming. Guía de diseño, no evidencia de usuarios.
+13. **Contrastes**: los calculé yo con la fórmula de WCAG 2 sobre los tokens de v7.55. El umbral de 3:1 para gráficos es de WCAG 1.4.11; no abrí la norma hoy [NV].
 
 No consulté nada nuevo en internet: todo salió de las imágenes, del repo y de copias ya bajadas.
 
@@ -240,6 +246,7 @@ No consulté nada nuevo en internet: todo salió de las imágenes, del repo y de
 - Qué hay a la izquierda del Sankey, adónde va «Investments», y si Lachie y Jack reciben o deben. [NV]
 - Si estas pantallas son iguales en la app real. [NV]
 - Si el barbero lee una barra como «lo que llevo» o como «lo que me falta». Si tres barras vacías desaniman a quien empieza. Hay que probarlo con personas. [NV]
+- Si la gente real pide «lo gastado contra lo planeado» tanto como las personas simuladas. [NV]
 - Por qué «Food» llena 69 % y no 72 %. [NV]
 - **No comprobado en iPhone:** el dictado en el campo, Live Text, la barra a 320 px y de noche.
 
@@ -247,7 +254,7 @@ No consulté nada nuevo en internet: todo salió de las imágenes, del repo y de
 
 - **Supuestos:** que las capturas son publicidad y no la app. Que «lo aburrido» es escribir montos, elegir categorías y revisar que los números cuadren (como B). Que una idea vale si no pide servidor, cuenta ni datos afuera.
 - **Qué pesé más:** lo que vi y medí en los recortes, por encima de lo que finerd dice de sí. El spec y el código de v7.55, por encima de mi gusto. Las decisiones que Wilmer ya tomó: simplificar (6l), sacar las horas de las filas, tinta y no rojo.
-- **Dudas:** que la barra por deuda le sirva al barbero es inferencia; puede ser ruido. El orden de la tabla es juicio mío. El valor del ícono por tipo es chico y lo dejé condicionado.
+- **Dudas:** que la barra por deuda le sirva al barbero es inferencia; puede ser ruido. El orden de la tabla es juicio mío. El valor del ícono por tipo es chico y lo dejé condicionado. Leí la sección 6l R del spec después de escribir el primer borrador: había puesto una barra posible en las filas de Tu plata, que Wilmer ya había dejado fuera de «Tu mes». Lo corregí; puede haber otra decisión reciente que no vi.
 - **Sesgos:** las imágenes están hechas para vender y son bonitas; pude sobrevalorar la barra por lo bien que se ve. Conozco el código de Homecoming y eso me empuja a decir «ya está». Soy un modelo de Anthropic; nada de esto toca a Anthropic.
 - **Un error mío:** al buscar en qué línea está `const WEBP=` en `app/index.html`, imprimí sus primeros 40 caracteres en mi terminal (no van en este informe). Después usé solo la copia sin esa línea.
 - **Skills:** usé `dataviz` a medias: la elección de forma (dona, Sankey, medidor), las reglas de color y texto, y su validador con los tokens de Homecoming. Dejé fuera lo de construir un gráfico (paleta categórica, capa de hover, leyendas), porque no hice ninguno. `artifact-design` y `docs` no aplicaban: el encargo pide un archivo en el repo y no publicar. No pasé el informe por `revisor-entrega`: lo hace el cierre del workflow (tarea 6).

@@ -8,12 +8,14 @@
 
 ## 0. En corto
 
-1. **La ley ya fija qué trae el aviso de una compra con tarjeta, y en qué orden.** Reglamento del Sistema de Tarjetas de Pago, art. 18: comercio, ciudad, país, fecha, hora, marca y últimos 4 dígitos, autorización, referencia, moneda y monto, «en el orden antes detallado», en menos de un minuto. [V BCCR, vigente desde el 18 dic 2025] El correo real de BAC sigue ese orden al pie de la letra y cita el artículo. [V muestra en GitHub] Eso hace posible **una sola lectura para todos los bancos**, con etiquetas distintas.
-2. **Canal de la compra con tarjeta: el banco escoge uno gratis** (correo, SMS, push u otro); los demás puede cobrarlos (art. 19). [V] En la práctica, **el correo es el canal que más se repite**: BAC, BCR, BN, Popular y Promerica mandan correo por compra. [V Popular; V código de terceros para los otros]
-3. **SINPE Móvil: la ley pide SMS y correo a los dos lados** (art. 100 e del Reglamento del Sistema de Pagos). [V] Pero Banco Popular dice que avisa **solo por correo** [V], y BCR anunció que los SINPE que llegan de otros bancos se avisan **solo por correo** [R]. La ley y lo que hacen los bancos no calzan.
+*Corregido el 6 oct con el veredicto del escéptico (`escepticos/A4-bancos.md`): versiones de las fichas, «solo correo» como inferencia, el monto no viene al final, muestra de BAC (38 compras + 3), costo de leer el correo, marcas [R] para lo leído con WebFetch.*
+
+1. **La ley ya fija qué trae el aviso de una compra con tarjeta, y en qué orden.** Reglamento del Sistema de Tarjetas de Pago, art. 18: comercio, ciudad, país, fecha, hora, marca y últimos 4 dígitos, autorización, referencia, moneda y monto, «en el orden antes detallado», en menos de un minuto. [V BCCR, vigente desde el 18 dic 2025] El correo real de BAC (nov 2025, antes de esta edición) sigue ese orden, con «Tipo de Transacción» antes de «Monto», y cita los art. 18 y 19 [V muestra en GitHub]. Eso ayuda a leer compras con tarjeta con una regla común: el número después de «Monto» o «TOTAL» [I]. No vale para SINPE: el art. 38 no fija orden.
+2. **Canal de la compra con tarjeta: el banco escoge uno gratis** (correo, SMS, push u otro); los demás puede cobrarlos (art. 19). [V] Lo que más se ve en público es el correo: hay código de terceros que lee correos de compra de BAC, BCR, BN y Promerica [V código], y el Popular lo dice en su página [V]. Si es el canal que más usa la gente: [NV]. El código público lee correo porque es lo único que un servidor puede leer [I].
+3. **SINPE Móvil: la ley pide SMS y correo a los dos lados** (art. 100 e del Reglamento del Sistema de Pagos). [V] El Popular dice que avisa al correo [V] y no menciona SMS [I]. El BCR publicó en Facebook, sin fecha visible, que los SINPE que llegan de otros bancos se avisan «únicamente por correo electrónico» [R]. Si eso choca con el reglamento: [NV]; el art. 39 permite correo u otro canal acordado.
 4. **Muestras públicas nuevas:** ya hay texto real del correo de compra de BAC (noviembre 2025), y formatos de correo de BAC (SINPE recibido y transferencia), BN, BCR y Promerica sacados de código de terceros. **Siguen sin aparecer SMS reales** de ningún banco.
 5. **Los montos cambian de formato hasta dentro del mismo banco:** BAC escribe `CRC 22,000.00` en compras, `5.000,00 CRC` en transferencias y `4,000.00 Colones` en SINPE recibido. BN escribe `CRC 3525,00`. [V código de terceros]
-6. **Una PWA no puede leer el correo sola.** Se puede sin servidor propio solo con la API de Gmail o de Microsoft desde el navegador, y eso exige permiso de «leer todo tu correo», revisión de Google y una auditoría que se paga cada año. Corrección: **Atajos sí tiene un disparador «Correo»** que entrega asunto y contenido [R], pero el problema de entregarle el dato a la PWA es el mismo de A2.
+6. **Una PWA no puede leer el correo sola.** Sin servidor propio, solo con la API de Gmail o de Microsoft desde el navegador [I]. Gmail pide permiso de «leer todo tu correo» y la revisión de Google; la auditoría anual es para apps que pasan los datos por un servidor propio, así que quizá no aplique [R]. Microsoft no pide auditoría [V]. Atajos tiene un disparador «Correo» con asunto y contenido, y desde iOS 17 puede correr sin preguntar [R, no comprobado en iPhone]; el problema de entregarle el dato a la PWA es el mismo de A2.
 7. **Coopeservidores ya no existe como opción:** entró en resolución en 2024, el Popular compró su cartera y sus tarjetas ya no sirven. [V PDF del Popular] Scotiabank ahora se llama **DAVIbank** (dic 2025). [R]
 
 ¿Querés que las 15 muestras se pidan ya (plantilla en §9), antes de decidir nada sobre «Pegar»?
@@ -33,8 +35,8 @@
 | «No hay muestras públicas de BNCR, BCR ni Popular» | Hay **formatos** (no textos completos) de BN, BCR y Promerica dentro de código de terceros que dicen leer correos reales. De Popular, solo pruebas con texto inventado. [V código] |
 | «4,5 millones de cuentas activas» | 4,23 millones de suscripciones a dic 2024 [V La Nación]; ~4,6 millones a marzo 2026 [R]. Y el dato que faltaba: **cerca del 80 % de la población mayor de 15 años usaba SINPE Móvil** a dic 2024 (investigación del BCCR). [V La Nación] |
 | «Zaldo necesita servidor y permiso de leer todo el correo» | **A medias.** Un complemento de Gmail que se abre al ver un correo puede pedir permiso **solo para el correo abierto** [I por cómo funcionan los complementos; no abrí la ficha de Zaldo]. Lo que sí necesita servidor es guardar y la «importación automática» del plan Pro. |
-| «En iPhone, Atajos no lee correos» | **Falso.** Hay un disparador «Correo» (por remitente, asunto, cuenta) y la entrada trae asunto y contenido. [R: guía de Apple y foros, sitios bloqueados] Por defecto pide confirmación antes de correr [R]. No comprobado en iPhone. |
-| Lista de bancos del encargo con Coopeservidores y Scotiabank | Coopeservidores salió (resolución 2024). Scotiabank pasó a ser DAVIbank y se va a unir a Davivienda. |
+| (nota nueva; nadie lo había dicho así: el 28 set dijo que una PWA no lee SMS ni notificaciones) | Existe: hay un disparador «Correo» (por remitente, asunto, cuenta) y la entrada trae asunto y contenido. [R: guía de Apple y foros, sitios bloqueados] Por defecto pide confirmación antes de correr [R]. No comprobado en iPhone. |
+| Lista de bancos del encargo con Coopeservidores y Scotiabank | Coopeservidores salió (resolución 2024). Scotiabank pasó a ser DAVIbank el 3 dic 2025 [V ficha]; que se una a Davivienda: [NV]. |
 
 ---
 
@@ -54,7 +56,7 @@
 - **Art. 19:** gratis por **al menos un canal** (correo, SMS, push u otro); otro canal adicional se puede cobrar si la persona lo elige.
 - Agregar una tarjeta a Apple Pay o Google Wallet se avisa en menos de un minuto **por SMS y por correo**.
 
-Qué significa para Homecoming [I]: el monto viene **al final**, después de la palabra «Monto» o de la moneda. Eso arregla el error que encontró la verificación (la expresión regular agarraba la fecha o la referencia): hay que buscar el número que sigue a «Monto», «TOTAL» o «monto de», no el primer número.
+Qué significa para Homecoming [I]: el monto viene **después de la palabra «Monto»** (o «TOTAL», «monto de»), pero **no al final**: el art. 18 pone después el teléfono y el correo del banco, y en los 38 correos de compra de BAC el último número nunca es el monto. Eso arregla el error que encontró la verificación (la expresión regular agarraba la fecha o la referencia): hay que buscar el número que sigue a «Monto», «TOTAL» o «monto de», no el primer número.
 
 ---
 
@@ -63,30 +65,30 @@ Qué significa para Homecoming [I]: el monto viene **al final**, después de la 
 Orden: lo que se avisa por compra, por SINPE Móvil, billeteras, formato conocido, exportar.
 
 ### BAC Credomatic
-- **Compra con tarjeta:** correo por cada compra. Asunto `Notificación de transacción {COMERCIO} DD-MM-AAAA - HH:MM`. [V 41 correos reales, nov 2025] Remitentes vistos: `notificacion@notificacionesbaccr.com` (2025) [V]; `notificacion@baccredomatic.cr` (jul–ago 2026) y `NotificacionBAC@baccredomatic.cr` (desde ago 2026) [V leído con WebFetch]. Push en la app «cada vez que hay una transacción» si se activa [R]. Elegir: en Banca en Línea, «Administrar notificaciones de compras con sus tarjetas» [R]; otro resumen dice que eso no está disponible en Banca en Línea para Costa Rica [R]. **Contradicción sin resolver.**
-- **SINPE Móvil:** SMS desde **7070-1222** al recibir, con monto, nombre, descripción y referencia [R]. Correo: hubo remitente `sinpe@notificacionesbaccr.com` hasta abril 2026 [V vía WebFetch]. Dos formatos de correo de transferencia en código de un tercero (ver §4). [V código]
+- **Compra con tarjeta:** correo por cada compra. Asunto `Notificación de transacción {COMERCIO} DD-MM-AAAA - HH:MM`. [V 38 correos de compra de una muestra de 41, nov 2025] Remitentes vistos: `notificacion@notificacionesbaccr.com` (2025) [V]; `notificacion@baccredomatic.cr` (jul–ago 2026) y `NotificacionBAC@baccredomatic.cr` (desde ago 2026) [R, resumen de WebFetch del PR #301]. Pagos de tarjeta y retiros sin tarjeta salen de `alerta@baccredomatic.com` [V]. Push en la app «cada vez que hay una transacción» si se activa [R]. Elegir: en Banca en Línea, «Administrar notificaciones de compras con sus tarjetas» [R]; otro resumen dice que eso no está disponible en Banca en Línea para Costa Rica [R]. **Contradicción sin resolver.**
+- **SINPE Móvil:** SMS desde **7070-1222** al recibir, con monto, nombre, descripción y referencia [R]. Correo: hubo remitente `sinpe@notificacionesbaccr.com` hasta abril 2026 [R, WebFetch]. Dos formatos de correo de transferencia en código de un tercero (ver §4). [V código]
 - **Apple Pay:** desde el 2 nov 2021 [V respuesta de BAC en su ficha de App Store; V Delfino]. **Google Wallet:** desde el 28 feb 2023 [V La Nación].
-- **Exportar:** en Banca en Línea (web) los movimientos salen en CSV, QIF, RBS, texto, MT940, PDF o Excel (XLS) [R]. Estados de cuenta en PDF: un proyecto los lee por etiquetas [V vía WebFetch]. En la app: [NV].
+- **Exportar:** en Banca en Línea (web) los movimientos salen en CSV, QIF, RBS, texto, MT940, PDF o Excel (XLS) [R]. Estados de cuenta en PDF: un proyecto los lee por etiquetas [R, WebFetch]. En la app: [NV].
 - Otros: la app se usa en toda Centroamérica (10 M+ descargas en Play [V]); «más de 1,6 millones» de clientes la usan en Costa Rica [R].
 
 ### Banco de Costa Rica (BCR)
 - **Compra:** correo desde `bcrtarjestcta@bancobcr.com`, en tabla con fecha `DD/MM/AAAA HH:MM`, monto `1,234.00` y comercio [V código de tercero]. SMS para compras: [NV].
 - **SINPE Móvil:** correo desde `mensajero@bancobcr.com`, con «Nombre cliente Destino:», «Esta transacción fue realizada el DD/MM/AAAA a las…» y «Monto: 1,234.00» [V código]. BCR publicó que los SINPE que **llegan de otras entidades** se notifican «únicamente por correo electrónico» [R, publicación de Facebook, fecha desconocida].
-- **Push de la app:** solo «promocionales e informativas» (versión 2.34.1, 23 may 2025) [V ficha].
+- **Push de la app:** la versión 2.34.0 (9 may 2025) agregó «Notificaciones push promocionales e informativas» [V ficha]. Push por transacción: [NV].
 - **Apple Pay:** 2 nov 2021 [V Delfino]. **Google Wallet:** 28 feb 2023 [V La Nación].
 - **Exportar:** la app ofrece «descarga de movimientos» de cuentas y de tarjetas [V ficha]; formato [NV]. Una reseña de 2025 dice que descargar comprobantes de SINPE «no funciona siempre» [V reseña en Play].
 
 ### Banco Nacional (BN)
-- **Compra:** correo desde `@bncr.fi.cr`: «comprobante de Compra realizada en {COMERCIO} el {D} de {Mes} de {AAAA}», «TOTAL: CRC 3525,00» o «USD 3.39», fecha `Ago 29, 2026 - 08:28` [V código de un complemento de Gmail tico]. Se puede elegir SMS o correo [R]. Los SMS del BN salen con remitente **«BNCR»**, no desde un número [V Delfino 2022]. La versión 98.2 de BN Móvil (10 sep 2026) dice «mejoras… en las notificaciones de transacciones» [V ficha]: puede que ya haya push por compra [I].
+- **Compra:** correo desde `@bncr.fi.cr`: «comprobante de Compra realizada en {COMERCIO} el {D} de {Mes} de {AAAA}», «TOTAL: CRC 3525,00» o «USD 3.39», fecha `Ago 29, 2026 - 08:28` [V código de un complemento de Gmail tico]. Se puede elegir SMS o correo [R]. Los SMS del BN salen con remitente **«BNCR»**, no desde un número [V Delfino 2022]. La versión 98.1 de BN Móvil (18 ago 2026) dice «Mejoras en la autenticación y en las notificaciones de transacciones» [V ficha]: puede que ya haya push por compra [I].
 - **SINPE Móvil:** canal exacto [NV]. Tiene app aparte «BN SINPE Móvil» con bandeja de notificaciones (2019) [V ficha].
-- **Apple Pay:** Mastercard desde el 10 nov 2023 [V Teletica, contenido comercial]; Visa y Mastercard hoy [R]. **Google Wallet:** desde el 25 nov 2024 [V El Financiero]. BN Pay (su billetera propia en Android) dejó de funcionar el 1 ene 2026 [V El Financiero].
+- **Apple Pay:** Mastercard desde el 10 nov 2023 [V Teletica, contenido comercial]; Visa y Mastercard hoy [R]. **Google Wallet:** desde el 25 nov 2024 [V El Financiero]. el BN anunció que BN Pay (su billetera propia en Android) dejaba de funcionar el 1 ene 2026 [V El Financiero].
 - **Exportar:** la app tiene «Historial de comprobantes» y «Gráficas de consumo» [V ficha]; exportar movimientos [NV].
 
 ### Banco Popular
-- **Compra:** «Se notificará **siempre por correo** electrónico y para tarjetas de crédito **también** se notifica con un mensaje SMS», «tratando de que no supere los 5 minutos». [V bancopopular.fi.cr/notificaciones-tarjetas] Remitente: `infopersonal@bancopopular.fi.cr` aparece en pruebas de un tercero [NV: no sé si es real].
-- **SINPE Móvil:** «Cuando el cliente… realiza o recibe una transferencia por SINPE móvil, se le remitirá un mensaje de notificación… al correo electrónico registrado». [V] Solo correo, aunque el art. 100 e) pide SMS también.
-- **Push de la app:** «notificaciones instantáneas» desde oct 2023, para ingresos y pines [V ficha]. Por compra: [NV].
-- **Apple Pay:** desde la app desde el 17 jun 2025 (versión 7.13.74) [V ficha]; el Popular no estaba en la lista de Apple de dic 2024 [V El Financiero]. **Google Wallet:** sí (Mastercard crédito, Visa crédito y débito) [V página del Popular; V El Financiero dic 2024].
+- **Compra:** «Se notificará **siempre por correo** electrónico y para tarjetas de crédito **también** se notifica con un mensaje SMS», «tratando de que no supere los 5 minutos». [V bancopopular.fi.cr/notificaciones-tarjetas] (página del 15 may 2025, antes de la edición 6) [V] Remitente: `infopersonal@bancopopular.fi.cr` aparece en pruebas de un tercero [NV: no sé si es real].
+- **SINPE Móvil:** «Cuando el cliente… realiza o recibe una transferencia por SINPE móvil, se le remitirá un mensaje de notificación… al correo electrónico registrado». [V] La página solo habla de correo (5 ago 2026) [V]; que no haya SMS ni push es [I]. Al afiliarse, el aviso llega «tanto por la aplicación como a su correo» [V].
+- **Push de la app:** «notificaciones instantáneas» desde la 7.10.27 (7 set 2023); en oct–nov 2024 agregaron alertas «cada vez que ingrese a Banca Móvil» (inicio de sesión) y para pedir pines [V ficha]. Por compra o por SINPE: [NV].
+- **Apple Pay:** desde la app desde el 17 jun 2025 (versiones 7.13.63 y 7.13.74, mismo día) [V ficha]; el Popular no estaba en la lista de Apple de dic 2024 [V El Financiero]. **Google Wallet:** sí (Mastercard crédito, Visa crédito y débito) [V página del Popular; V El Financiero dic 2024].
 - **Exportar:** «Descargar el estado de cuenta y los movimientos del mes» en la app [V ficha]; los estados de cuenta solo de meses vencidos; movimientos del mes en Cuentas → movimientos [V preguntas frecuentes]. Formato [NV].
 
 ### Davivienda
@@ -119,7 +121,7 @@ Orden: lo que se avisa por compra, por SINPE Móvil, billeteras, formato conocid
 
 ## 4. Formatos de texto que se conocen
 
-Ninguno trae datos de nadie: cambié comercio, nombres, montos y números por marcadores, y dejé igual las palabras fijas, los separadores y el orden.
+Ninguno trae nombres ni comercios: los cambié por marcadores, igual que tarjeta y autorización; en el ejemplo de BAC el monto y la hora son los del correo publicado. Dejé igual las palabras fijas, los separadores y el orden.
 
 **BAC, compra con tarjeta (correo, nov 2025)** [V 41 correos reales en `sebascrugu/finanzas-email-tracker`]
 ```
@@ -133,7 +135,7 @@ reglamento del sistema de tarjetas de pago establecidos por el BCCR.
 ```
 - Monto siempre `CRC` o `USD` antes del número, coma de miles y punto decimal. Hay casos `USD .00` y `CRC .00` [V]: puede ser un cargo de verificación o un error del extractor [I].
 - «Referencia» puede venir vacía; «Ciudad» también [V].
-- Otros tipos de BAC: `DEVOLUCION`, «Comprobante de Pago de Tarjeta», «Retiro sin tarjeta» [V].
+- Otros tipos en la muestra: `QUASI_CASH` (5 de 38 compras), «Comprobante de Pago de Tarjeta» y «Retiro sin tarjeta», estos dos con la moneda detrás (`99,999.99 CRC`) [V]. `DEVOLUCION`: resumen del PR #301 [R].
 
 **BAC, transferencia recibida (correo)** [V docstring del mismo repositorio; texto completo no visto]
 ```
@@ -146,7 +148,7 @@ por concepto de: {DETALLE}  El número de referencia es {NÚMERO}
 … recibió una transferencia SINPE con el número de referencia {N} a su cuenta IBAN {…}
 por un monto de 4,000.00 Colones por concepto {DETALLE}, … el día DD/MM/AAAA a las HH:MM PM.
 ```
-Ojo: **mismo banco, dos separadores** (`5.000,00` y `4,000.00`) y dos formatos de fecha. La referencia de SINPE tiene 25 dígitos y es la misma en los dos bancos [V vía WebFetch].
+Ojo: **mismo banco, dos separadores** (`5.000,00` y `4,000.00`) y dos formatos de fecha. La referencia de SINPE tiene 25 dígitos y es la misma en los dos bancos [R, WebFetch].
 
 **BN, compra (correo)** [V código de `Leiner117/Aurum`, complemento de Gmail tico]
 ```
@@ -160,7 +162,7 @@ Ago 29, 2026 - 08:28
 
 **SMS:** ningún texto real público de ningún banco. [búsqueda en prensa, foros, GitHub y tiendas: nada]
 
-Formatos de monto vistos en total: `CRC 22,000.00` · `USD 44.52` · `5.000,00 CRC` · `4,000.00 Colones` · `CRC 3525,00` · `CRC: 1,234.00` · `₡25,000.00` (este último en una prueba inventada [NV]). Fechas: `30-11-2025 - 09:09` · `Nov 30, 2025, 09:09` · `DD/MM/AAAA a las HH:MM PM` · `29 de Agosto de 2026` · `Ago 29, 2026 - 08:28`.
+Formatos de monto vistos en total: `CRC 22,000.00` · `USD 44.52` · `99,999.99 CRC` (pagos y retiros de BAC) · `5.000,00 CRC` · `4,000.00 Colones` · `CRC 3525,00` · `CRC: 1,234.00` · `₡25,000.00` (este último en una prueba inventada [NV]). Fechas: `30-11-2025 - 09:09` · `Nov 30, 2025, 09:09` · `DD/MM/AAAA a las HH:MM PM` · `29 de Agosto de 2026` · `Ago 29, 2026 - 08:28`.
 
 ---
 
@@ -173,7 +175,7 @@ Formatos de monto vistos en total: `CRC 22,000.00` · `USD 44.52` · `5.000,00 C
 | Promerica | 2 nov 2021 [V] | 28 feb 2023 [V] |
 | Scotiabank / DAVIbank | 2 nov 2021 [V] | sí, antes de dic 2024 [V] |
 | BN | 10 nov 2023, Mastercard [V]; Visa después [R] | 25 nov 2024 [V] |
-| Popular | jun 2025 [V ficha] | sí, antes de dic 2024 [V] |
+| Popular | entre dic 2024 y jun 2025; desde la app, 17 jun 2025 [V ficha] | sí, antes de dic 2024 [V] |
 | Davivienda | sí, antes de dic 2024 [V] | sí [V] |
 | Coopenae | sí [V] | sí [V] |
 | Coopecaja, BCT, Multimoney | sí [V] | BCT y Multimoney sí [V] |
@@ -189,7 +191,7 @@ Por qué importa [I]: el disparador «Transacción» de Atajos (A2) solo ve pago
 ## 6. Cuántos usan qué
 
 - **Android 69,34 % · iOS 30,66 %** en Costa Rica, septiembre 2026, por páginas vistas [R StatCounter; el sitio no abrió]. Mide tráfico web, no personas [I].
-- **SINPE Móvil:** cerca del **80 %** de la población mayor de 15 años lo usaba a dic 2024; 4,23 millones de suscripciones; usuario promedio de 41 años; 51,4 % mujeres [V La Nación, investigación del BCCR]. En 2025: ~747 millones de transacciones y ₡12,6 billones; hoy más de 2 millones al día [V Teletica, ago 2026]. El BCCR prepara una versión nueva con códigos QR [V Teletica]: los textos de los avisos podrían cambiar [I].
+- **SINPE Móvil:** cerca del **80 %** de la población mayor de 15 años lo usaba a dic 2024; 4,23 millones de suscripciones; usuario promedio de 41 años; 51,4 % mujeres [V La Nación, investigación del BCCR]. Ojo: la verificación del 28 sep dejó la base de ese 80 % como dudosa (suscripciones son teléfonos, no personas); no usarlo en pantalla. El informe 4 del 28 sep da 745,5 millones para 2025. En 2025: ~747 millones de transacciones y ₡12,6 billones; hoy más de 2 millones al día [V Teletica, ago 2026]. El BCCR prepara una versión nueva con códigos QR [V Teletica]: los textos de los avisos podrían cambiar [I].
 
 ---
 
@@ -215,13 +217,13 @@ Sigue en pie lo del 28 sep: es un camino de computadora, no para el público de 
 **¿Puede una PWA leer esos correos sin servidor?**
 
 - **IMAP desde el navegador: no existe.** Una página web no puede abrir conexiones TCP crudas. Chrome tiene «Direct Sockets», pero **solo para Isolated Web Apps** (apps empaquetadas, de escritorio y Chrome OS), no para PWAs ni Safari. [V developer.chrome.com]
-- **API de Gmail desde el navegador: técnicamente sí, sin servidor propio**, con inicio de sesión de Google en la página [I; la documentación de Google no abrió]. Pero `gmail.readonly` es un permiso «restringido»: da **todo** el buzón; para salir de prueba exige verificación de Google y una **auditoría de seguridad CASA que se repite cada año** (US$540–1.800 según un resumen) [R]. En modo prueba: máximo 100 personas y hay que volver a dar permiso cada 7 días [R]. Y Google sigue viendo todo. Rompe la simpleza y el «todo vive en tu teléfono».
-- **Outlook/Hotmail (Microsoft Graph):** el permiso `Mail.Read` existe para cuentas personales [V learn.microsoft.com]; mismo problema: leer todo el correo y revisión de Microsoft [I].
+- **API de Gmail desde el navegador: técnicamente sí, sin servidor propio**, con inicio de sesión de Google en la página [I; la documentación de Google no abrió]. Pero `gmail.readonly` es un permiso «restringido»: da **todo** el buzón; para salir de prueba exige verificación de Google; la **auditoría CASA anual** es para apps que tocan esos datos desde un servidor propio [R], así que una PWA sin servidor quizá no la necesite [I]. Costos según resúmenes: de US$540–1.800 hasta US$15.000–75.000 [R]. En modo prueba: máximo 100 personas y hay que volver a dar permiso cada 7 días [R]. Y Google sigue viendo todo. Rompe la simpleza y el «todo vive en tu teléfono».
+- **Outlook/Hotmail (Microsoft Graph):** el permiso `Mail.Read` existe para cuentas personales [V learn.microsoft.com]; el permiso da todo el correo; no pide administrador ni auditoría anual [V learn.microsoft.com].
 - **iCloud Mail** (lo normal en iPhone): solo IMAP. Desde una página web, nada. [I]
-- **Complemento de Gmail tipo Zaldo:** corre en servidores de Google (Apps Script), no en el teléfono. Si es de los que se abren al ver un correo, puede pedir solo ese correo [I]. Zaldo además guarda en su propio servidor y tiene cuentas [R, informe 6]. Para Homecoming significaría servidor y cuentas.
+- **Complemento de Gmail tipo Zaldo:** corre en servidores de Google (Apps Script), no en el teléfono. Si es de los que se abren al ver un correo, puede pedir solo ese correo [I]. Zaldo además guarda en su propio servidor y tiene cuentas [R, informe 6]. Un complemento propio no necesita servidor de Homecoming: corre en Apps Script con la cuenta de Google de la persona, y el permiso del correo abierto es «sensible», sin CASA [R]. Los datos pasan por Google, y en iPhone la entrega a la PWA choca con lo de A2 [I].
 - **Reglas que reenvían el correo:** ¿a dónde? Una PWA no tiene buzón. Haría falta un servidor que reciba el correo y vea los montos. Igual que finerd antes de iOS 27 (A1, A2).
-- **Atajos en iPhone:** hay disparador «Correo» con remitente y asunto, y la entrada trae «Asunto» y «Contenido» [R]. Por defecto pregunta antes de correr [R]; si se puede «Ejecutar de inmediato» con correo en iOS 26–27: [NV]. Y entregarlo a la PWA choca con lo mismo de A2: «Abrir URL» abre Safari, con otro almacenamiento; lo único que queda es **copiar y abrir la app** para que la persona pegue. No comprobado en iPhone.
-- **Android:** una PWA no puede leer notificaciones, SMS ni correo. Solo recibir lo que la persona comparte (Web Share Target) [V informe 1].
+- **Atajos en iPhone:** hay disparador «Correo» con remitente y asunto, y la entrada trae «Asunto» y «Contenido» [R]. Desde iOS 17 se puede poner en «Ejecutar de inmediato», con un aviso que no se apaga [R]. Si sigue igual en iOS 26–27: [NV]. Y entregarlo a la PWA choca con lo mismo de A2: «Abrir URL» abre Safari, con otro almacenamiento; lo único que queda es **copiar y abrir la app** para que la persona pegue. No comprobado en iPhone.
+- **Android:** una PWA no puede leer notificaciones, SMS ni correo. Solo recibir lo que la persona comparte (Web Share Target) [V Chrome, vía A3]. En Android, abrir una URL sí llega a la PWA, y MacroDroid o Tasker leen avisos (A3).
 
 **Veredicto (5 líneas)**
 1. El correo es el canal más completo y parejo: todos los grandes lo mandan y la ley fija el orden de los datos.
@@ -239,7 +241,7 @@ Sigue en pie lo del 28 sep: es un camino de computadora, no para el público de 
 **Cómo pedirlas:** 5 personas, cada una de un banco distinto (BAC, BN, BCR, Popular y Promerica o Davivienda). 3 mensajes cada una: una compra con tarjeta, un SINPE que mandó y un SINPE que recibió. Texto para mandarles:
 
 > Hola. Estoy probando una app de finanzas que lee el aviso del banco cuando uno lo pega. ¿Me ayudás con 3 avisos tuyos: una compra con tarjeta, un SINPE que mandaste y uno que recibiste?
-> Copiá el texto tal cual (SMS, correo o notificación) y cambiá los datos privados por X, **sin borrar letras, puntos ni comas**: nombres → XXXX; últimos 4 dígitos → XXXX; autorización y referencia → la misma cantidad de X.
+> Copiá el texto tal cual (SMS, correo o notificación) y cambiá los datos privados por X, **sin borrar letras, puntos ni comas**: nombres → XXXX; en tarjeta, autorización y referencia cambiá cada número por otro número (no por X), así la app sigue viendo números que confunden.
 > Decime también: de qué número o correo llegó, por cuál canal (SMS, correo o la app), y a qué hora fue la compra contra la hora del aviso.
 > Si es notificación de la app, mandá una captura de la pantalla bloqueada, con tus datos tapados.
 
@@ -255,7 +257,7 @@ C = correo · S = SMS · P = push de la app · — = no hay · ? = no sé
 |---|---|---|---|---|---|---|---|
 | BAC | C [V]; P [R]; S ? | Orden art. 18; `CRC 22,000.00` [V] | ? | S 7070-1222 [R]; C [V] | 2021 [V] | 2023 [V] | Web CSV/XLS/PDF… [R] |
 | BCR | C [V]; S ? | Tabla, `1,234.00` [V] | C [V] | C solo, de otros bancos [R] | 2021 [V] | 2023 [V] | App, formato ? |
-| BN | C [V]; S «BNCR» [V]; P ? | `TOTAL: CRC 3525,00` [V] | ? | ? | 2023 [V] | 2024 [V] | ? |
+| BN | C [V código]; S para compras [R] (sus SMS salen como «BNCR» [V]); P ? | `TOTAL: CRC 3525,00` [V] | ? | ? | 2023 [V] | 2024 [V] | ? |
 | Popular | C siempre; S en crédito [V] | ? | C solo [V] | C solo [V] | 2025 [V] | sí [V] | App, formato ? |
 | Davivienda | P y C [R] | ? | ? | ? | sí [V] | sí [V] | ? |
 | DAVIbank | ? | ? | ? | ? | sí [V] | sí [V] | ? |
