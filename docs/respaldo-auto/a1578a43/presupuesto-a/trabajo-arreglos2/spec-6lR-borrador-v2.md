@@ -1,0 +1,32 @@
+### R. Presupuesto en la app: A con tres cosas de D (Wilmer, 3 oct: «la a entonces, a ver qué tal nos va»)
+- Base: la recomendación 3 de `docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`. Tu plata sigue siendo la pestaña (A), con estas tres cosas de D: la lista empieza con «Te llega al mes»; una sola pantalla se llama «Tu mes» (el recibo de Hoy conserva «Te quedan…»); la fila «Lo que te queda» deja de tener cuadrito (texto plano). El ahorro se queda a la vista, como tarjeta.
+- Se construye en el prototipo (`proto/l-cambiar`) después de la tanda de 6l Q. Antes: diseño elemento por elemento, textos nuevos en ES y EN (los menos posibles) y maquetas para que Wilmer apruebe. El diseño y las decisiones que salgan se anotan aquí antes del código.
+- No es el presupuesto PRO aparte (6k): ese sigue sin aprobar.
+- **Cómo se lee «una sola pantalla se llama «Tu mes»» (3 oct; espera el visto bueno de Wilmer):** «Tu mes» nombra un solo lugar, la lista de Tu plata, y no una pantalla aparte (ni pestaña, ni hoja, ni enlace «Ver tu mes ›»). En la prueba con agentes simulados (no gente real), una pantalla aparte llamada «Tu mes» fue un segundo «Tu mes» y confundió a 35 de 36.
+- **Diseño (3 oct; se construye con las respuestas de Wilmer a las preguntas 1–9 de `diseno-final.md`, las mismas de `para-wilmer.md`):**
+  - Siguen dos tarjetas. Arriba, «Lo que te queda»: el número y «Por semana: unos {week}…». Sin «Ver de dónde sale ›» (2); la pestaña Hoy lo conserva.
+  - La lista se llama **«Tu mes»** / «Your month» (1 a), sin bajada. Reemplaza «Cuando te pagan, en este orden».
+  - Filas, de arriba abajo:
+    - «Te llega al mes» → la hoja del ingreso (3).
+    - «Lo básico» → igual que hoy.
+    - «Tus deudas · Al mes, en total» → «Pagos de este mes» encima de Tu plata, sin ir a Hoy (5).
+    - «Apartá tu ahorro de emergencia · {monto} al mes» → baja a la tarjeta del ahorro (4 a). El monto va en dos renglones, «al mes» abajo.
+    - «Gastos del año» → igual que hoy.
+  - Al final, el total «Lo que te queda {monto}» / «No alcanza por {monto}». Es texto plano, con una raya más gruesa arriba, y no se toca. Reemplaza «Lo que te queda: unos {week} por semana.» (8; cambia 6e9 B, punto 2).
+  - El consejo del día va debajo del ahorro (9).
+  - Recorrido, paso 2: ilumina la primera fila («Te llega al mes») con «Tu mes» / «Lo que te llega, menos lo que sale, es lo que te queda.» (texto por aprobar).
+- **La cuenta cuadra siempre (regla 10):**
+  - «Te llega al mes» − filas = total = Hoy = recibo = paso 3 de Armá tu plan.
+  - Una sola función da las cinco partes, cada una redondeada como `money()`. Arregla el recibo de hoy, que con céntimos no cuadra por ₡1 (va incluido; no es pregunta).
+  - La parte de deudas: con deudas con saldo, el pago al mes. Sin deudas con saldo (6 a), lo que pagaste (pagos que no son «extra») desde el último día de pago; desde el siguiente día de pago, 0. En Hoy, el recibo y Tu plata.
+  - La fila «Tus deudas» sale solo si la parte de deudas es mayor que 0. Sin deudas con saldo dice «Tus pagos de este mes» con lo pagado, y lleva «Pagadas este mes ✓» solo si lo pagado llega al pago al mes.
+- **Datos de ejemplo:** aguinaldo 0 en los 7 (7). Del 1 de noviembre al 20 de diciembre, Hoy pide el aguinaldo.
+- **Textos (por aprobar):**
+  - Nuevo: «Tu mes» / «Your month».
+  - Recorrido, paso 2: «Tu mes» / «Your month» y «Lo que te llega, menos lo que sale, es lo que te queda.» / «What comes in, minus what goes out, is what you have left.».
+  - Inglés: «Comes in each month» y «What comes in each month» en lugar de «Take-home pay» y «Take-home pay a month».
+  - `per_mo_amt` lleva espacio duro en «al mes» / «a month». No se ve.
+- **No entra:** una sola tarjeta (salvo 1 b), barra y puntos de color, hoja «Tu mes», partes de lo básico, signos «−», nombres nuevos en el recibo, línea que explique «Al mes, en total».
+- **Va en otra tanda:** «Toca pagar el 20» sin mes, con el total en «Pagos de este mes». Adónde va la plata al terminar las deudas (6 b).
+- **Pruebas:** `pruebas/rtest.py`, r01–r15. La escribe un agente que no construye, y cada caso falla contra la punta. Antes de construir, la suite tiene que pasar en la punta. En `475c08b`: `primerusotest` se cae (espera la primera pregunta y sale la pantalla del nombre, 6l N); `v729test` y `v734test` pasan. El resto de la suite, sin correr.
+- **Respuestas de Wilmer:** (por anotar).
