@@ -14,7 +14,7 @@ No instalé ninguna app. **No vi ni una captura**: las imágenes de las dos tien
 2. **En la lista de pago es al revés.** 60 de 135 puestos (44 %) son apps de anotar gastos o de presupuesto, casi todas de **pago único, sin suscripción** [V conteo]. Registro Contable / Money Manager (Realbyte) está entre las 4 primeras de pago en 8 de los 9 países [V]. Ojo: en Costa Rica la #1 de pago tiene 3 calificaciones; unas pocas compras mueven esa lista [I].
 3. **Costa Rica, hoy:** bancos (BAC, BN, BCR, Popular, Davivienda, Promerica, LAFISE), **una app de clave aparte** (BCR Clave Virtual, #5–6), billeteras (Kash, Monis, Wink, BN SINPE Móvil, Google Wallet) y **cripto en el #1 de las dos tiendas** (Trust) [V]. Ninguna app de presupuesto entre las 15 primeras [V].
 4. **Hallazgo nuevo: Tabs, una app tica para salir de deudas.** Habla de vos («cuánto debés», «Simulá»), cobra en colones (Pro: ₡3 100, pago único), guarda todo en el teléfono, no pide cuenta y trae una calculadora «¿y si…?» [V ficha de Play]. Está en el #61 de Finanzas en la App Store de Costa Rica y **en ningún otro de los 9 países** [V]. Salió en agosto de 2026 [V]. Es de RIP Wallet, los mismos de Spent; que sean de San José sale del buscador [R] y del voseo y los colones [I]. **Es la competencia más parecida a Homecoming que ha salido en toda la investigación** [V: no aparece en ningún informe anterior].
-5. **Lo que tienen en común las de presupuesto que suben:** prometen «sin hoja de cálculo» (7 de las fichas lo dicen), anotar en segundos (atajo, voz o foto), pocas cifras en la pantalla principal, y las peores reseñas son por cobros y por rediseños que quitan cosas [V]. **Ninguna de las 26 fichas declara accesibilidad** [V].
+5. **Lo que tienen en común las de presupuesto que suben:** prometen «sin hoja de cálculo» (6 de las fichas lo dicen), anotar en segundos (atajo, voz o foto), pocas cifras en la pantalla principal, y las peores reseñas son por cobros y por rediseños que quitan cosas [V]. **Ninguna de las 26 fichas declara accesibilidad** [V].
 6. **Vanguardia que dura** (3+ años y sigue arriba): billetera por número de teléfono, gastos compartidos, presupuesto de pago único, buscar suscripciones olvidadas. **Moda de 2025–2026:** apuestas de predicción (Kalshi #1 en EE. UU.), IA que anota por vos (foto, PDF, voz) y estética oscura «premium» [V listas · I juicio].
 7. **Para Homecoming** [I]: la pelea no es contra los bancos; es contra el Excel y la cabeza de la gente. Las que suben lo dicen en la primera línea. Homecoming ya tiene lo que se está volviendo tendencia en apps chicas: sin cuenta, sin banco, datos en el teléfono.
 
@@ -38,7 +38,7 @@ No guardé ninguna. Las capturas de las tiendas viven en `is1-ssl.mzstatic.com` 
 ## 1. País por país
 
 Tipos: banco · billetera (pagos, enviar plata, cuenta digital) · presupuesto · inversión · cripto · préstamos · gobierno · seguros · clave (token o confirmación) · puntaje (de crédito) · predicciones (apuestas sobre eventos) · otro.
-Debajo de cada tabla, los 15 primeros **de pago** de la App Store (Play no lo pedí).
+Debajo de cada tabla, los 15 primeros **de pago** de la App Store (los de pago de Play no los bajé).
 
 ### Estados Unidos (`us`)
 
@@ -321,7 +321,7 @@ Todo «qué se ve» sale de la ficha o de reseñas. **No vi la pantalla de ningu
 1. **El enemigo es el Excel.** Parker: «sin necesidad de hojas de cálculo». Tabs: «Olvídate de la hoja de cálculo interminable». Spent: «Olvidate de las apps que parecen una hoja de cálculo interminable». EveryDollar: «Replace your money journal, spreadsheets». Mobills: «Livre-se da planilha de gastos e do caderninho». Ditch: «no spreadsheets». Es exactamente donde vive el público de Wilmer («en la mente, en un Excel y ya») [I].
 2. **Anotar en segundos.** Atajo en la pantalla de inicio (Parker, Spent), voz (Quanto, MonAi), foto (Quanto), «solo es necesario rellenar el importe» (Monefy).
 3. **Pocas cifras en la pantalla principal**: Parker con tres; Lingot, «en una sola pantalla clara». Monarch va al revés: un tablero que el usuario arma.
-4. **El cobro es la queja n.º 1.** Emma, Mobills («tudo te induz a ter uma conta paga»), Ditch y Parker. Las que suben en la lista de pago son de **pago único** (Realbyte, HomeBudget, tambo., Tabs Pro, Cashtra «sin suscripciones»).
+4. **El cobro es la queja n.º 1.** Emma, Mobills («tudo te induz a ter uma conta paga»), Ditch y Parker. Las de la lista de pago se compran **una sola vez** (Realbyte, HomeBudget, tambo., Cashtra «sin suscripciones»), y Tabs cobra su Pro igual.
 5. **El rediseño que quita cosas se castiga**: tricount (2024), Emma («Bad after update»), Spent (sobres que se desordenaron, julio de 2026).
 6. **Accesibilidad declarada: 0 de 26** fichas («El desarrollador aún no ha indicado…»). Apple dice que la etiqueta es voluntaria (D2), así que no prueba que no la tengan [I].
 7. **Privacidad partida en dos:** 11 de 26 dicen «Datos usados para rastrearte» (EveryDollar, Emma, Finanzguru, tricount, Fintonic, Quanto, Pierre, Mobills, Serasa, Ditch, «Gestor de gastos»). **5 dicen «No se recopilan datos»**, todas chicas: Parker, Cashtra, Spent, Tabs, tambo. [V conteo].

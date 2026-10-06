@@ -14,7 +14,7 @@ Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] infer
 2. **Casi no hay apps de finanzas personales.** Lo que aparece son bancos grandes, tarjetas y agencias que inscriben a sus clientes. De las 10 que describo abajo, solo 2 son para ordenar tus cuentas (MeowJot y Pocketnest), y una es un concepto de estudiantes (BankMate).
 3. **Lo premiado que le sirve a Homecoming se resume en tres patrones:**
    - **pasos cortos que esperan, en pocos minutos al mes** (Pocketnest, Fast Company 2023; Guideline, Fast Company 2024) [R premio · V ficha];
-   - **un personaje con racha amable** (MeowJot: un gato que comés salmón si anotás seguido; nominada a UX Design Awards 2025) [V ficha · R nominación];
+   - **un personaje con racha amable** (MeowJot: un gato al que le das salmón si anotás seguido; nominada a UX Design Awards 2025) [V ficha · R nominación];
    - **cuánto y cuándo pagás, arriba** (MyJCB, iF 2025) [V ficha · R premio]. Homecoming ya lo hace en Hoy [I].
 4. **Lo premiado que es moda o hace daño a este público:** convertir el gasto con tarjeta en juego (Avantaj, UX Design Awards 2026), el banco «de lujo» (Liv X, Red Dot 2025), la IA que te cambia el inicio de orden (Shinhan SuperSOL) y la superapp (my.t money, Red Dot 2023) [V fichas · I juicio].
 5. **Un premio no es gente contenta.** my.t money ganó dos Red Dot en 2023 y tiene **3,7 estrellas** en la App Store de Mauricio y 3,8 en Play [V].
@@ -68,7 +68,7 @@ Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] infer
 
 Qué significa [I, con apoyo W]:
 - **Gana quien paga y quien tiene a alguien que inscriba.** Bancos grandes y agencias, no apps chicas. Casi toda la información de Red Dot sobre finanzas que encontré viene del blog de **una sola agencia** (UXDA, de Letonia), que diseñó Liv X y my.t money y se promociona con eso.
-- **Se premia mucho.** Un crítico citado en Wikipedia dice que en Red Dot gana «about every fifth product submitted» [W]. Die Welt lo llamó «una máquina de imprimir plata» (título citado en Wikipedia) [W].
+- **Se premia mucho.** Wikipedia resume así a un crítico (Alan Posener): en Red Dot gana «about every fifth product submitted» [W]. Die Welt lo llamó «una máquina de imprimir plata» (título citado en Wikipedia) [W].
 - **Webby recibe críticas por cobrar para entrar y para ir** [W]. El voto del público premia a quien mueve a su gente, no necesariamente al mejor diseño [I].
 - **Lo más limpio:** D&AD (jurado muy duro, poco premio en finanzas) y los premios sin cobro de Apple y Google [I].
 
