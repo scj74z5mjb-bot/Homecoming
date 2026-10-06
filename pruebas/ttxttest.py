@@ -631,6 +631,16 @@ async def t6f(nueva):
 
 
 # ===================== 6l Q (1) · lo de más nunca a «Faltan de anotar» =====================
+async def t6g(nueva):
+    """6l T6, hallazgo del adversario de textos (v7.57): al quitar el recibo quedaron en el diccionario las claves until_body, until_gap y mn_see, sin uso,
+       en español y en inglés. Ahora no están, y cada clave que se pregunta existe en los dos idiomas (paridad)."""
+    ctx, pg, errs = await nueva(); R = {}
+    R['info_quedan'] = await pg.evaluate("()=>['until_body','until_gap','mn_see'].filter(k=>k in I18N.es||k in I18N.en)")
+    R['ok_sin_claves_muertas'] = R['info_quedan'] == []
+    R['ok_control_la_puerta_de_hoy_usa_until_open'] = await pg.evaluate("()=>I18N.es.until_open==='Ver de dónde sale'&&I18N.en.until_open&&!!I18N.es.mn_month&&!!I18N.en.mn_month")
+    R['errores'] = errs; await ctx.close(); return R
+
+
 def escenarios(n=160, semilla=757):
     rnd = random.Random(semilla); out = []
     for k in range(n):
@@ -848,7 +858,7 @@ async def q2d(nueva):
 CASOS = {'t1a': t1a, 't1b': t1b, 't1c': t1c, 't1d': t1d, 't1e': t1e, 't1f': t1f, 't1g': t1g, 't1h': t1h,
          't2a': t2a, 't2b': t2b, 't2c': t2c,
          't3a': t3a, 't3b': t3b, 't3c': t3c,
-         't6a': t6a, 't6b': t6b, 't6c': t6c, 't6d': t6d, 't6e': t6e, 't6f': t6f,
+         't6a': t6a, 't6b': t6b, 't6c': t6c, 't6d': t6d, 't6e': t6e, 't6f': t6f, 't6g': t6g,
          'q1a': q1a, 'q1b': q1b, 'q1c': q1c, 'q1d': q1d,
          'q2a': q2a, 'q2b': q2b, 'q2c': q2c, 'q2d': q2d, 'q2e': q2e}
 
