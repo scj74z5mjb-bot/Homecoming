@@ -41,8 +41,10 @@ finerd pasó a 29 idiomas el 3 de octubre y no se sabe cómo. Homecoming puede i
 1. Lo único que no vimos en ninguna de 26 apps es el arte tico; horas, plan de salida, voseo y «sin cuenta» existen por separado (HourSpend, Tabs, Desdeuda); las cinco juntas no las vimos en ninguna (Tabs y Desdeuda, solo por la ficha).
 2. A la par en jerarquía, contraste, tono, claro y oscuro y primer uso; por encima en la acción a la vista, el ✓ con palabra y el arte.
 3. Por debajo en lo medido: más palabras por pantalla que las imágenes de finerd (de 2 a 6 veces, según qué se cuente), pulido (encabezados, esquinas, horas chiquitas en Hoy, «Más abajo» tapa texto) y, probablemente, el texto grande del iPhone (letra fija en 16 px; se mide en un minuto).
-4. El avance por deuda no lo muestra ninguna ficha ni reseña que leímos: es un patrón para traer. Movimiento: no sé.
-5. La competencia cercana: **Tabs**, app tica de agosto según su ficha de Play (voseo, colones, sin cuenta, ₡3 100 una vez), y **Desdeuda** (en español, bola de nieve y avalancha, sin cuenta; 2 de octubre). Pregunta: ¿me mandás capturas de la ficha de Tabs en tu App Store (solo la ficha, sin instalar)?
+4. El avance por deuda lo muestra Tabs en sus capturas (barra por deuda y fecha de fin); ninguna otra de las 26: patrón para traer. Movimiento: no sé.
+5. La competencia cercana: **Tabs**, app tica de agosto según su ficha de Play (voseo, colones, sin cuenta, ₡3 100 una vez), y **Desdeuda** (en español, bola de nieve y avalancha, sin cuenta; 2 de octubre). Con los hosts que abriste ya vimos tres capturas de Tabs: oscura con amarillo, tutea, una fila por deuda con barra y fecha de fin. Ya no hace falta que mandés las de la ficha; si la instalás, lo que sirve es ver qué pasa al tocar una deuda y el «¿y si…?».
+
+![Tabs, lista de deudas (captura de venta de la App Store)](imagenes/van-tabs-1.jpg)
 
 ## 5. Tres direcciones de interfaz (maquetas en copia)
 

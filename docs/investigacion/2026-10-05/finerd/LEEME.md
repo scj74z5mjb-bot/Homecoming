@@ -36,7 +36,7 @@ No están las copias enteras (5 MB cada una): están las **notas** de cada agent
 
 ## Lo que Wilmer tiene que hacer para cerrar lo abierto
 1. Las pruebas 1, 2 y 4 de `A-pagos-solos.md` §6 en su iPhone (3 minutos, con captura) y capturas de su automatización de finerd; las 3, 5 y 6 piden algo más (pagar con Apple Pay; una página de prueba que hay que construir; mirar finerd).
-2. Capturas de la ficha de Tabs en su App Store (sin instalar).
+2. (Ya no hace falta: con los hosts abiertos el 7 oct se bajaron 3 capturas de Tabs, `imagenes/van-tabs-*`.) Si la instala, lo útil es ver qué pasa al tocar una deuda y el «¿y si…?».
 3. Si quiere D2–D4 y vanguardia con imágenes: agregar al acceso a red del entorno los hosts de `hosts-bloqueados.md` §1 y §2 (comodines `*.mzstatic.com` y `*.googleusercontent.com` si el campo los acepta; si no, los nombres exactos, con `www.` donde la lista los trae así).
 4. Responder las preguntas de `para-wilmer.md`.
 

@@ -12,7 +12,7 @@ Marcas: [V] medido en la copia o visto en la captura · [V esc] medido por el es
 
 ## Lo esencial
 
-- Las tres direcciones atacan lo que D encontró «por debajo» (palabras y pulido) y traen un patrón que no muestra ninguna ficha ni reseña que leímos (de las apps de deudas no vimos pantallas): el avance por deuda. Ninguna toca la paleta, el logo, la barra de pestañas ni el motor [V, verificación propia abajo].
+- Las tres direcciones atacan lo que D encontró «por debajo» (palabras y pulido) y traen un patrón que, de las 26 apps, solo Tabs muestra en sus capturas (barra por deuda, fecha de fin): el avance por deuda. Ninguna toca la paleta, el logo, la barra de pestañas ni el motor [V, verificación propia abajo].
 - **E1 «Un número» (foco y aire)**: el cambio más chico en código y se queda el arte. Pero en la primera pantalla de Hoy muestra **más** palabras que hoy (48 contra 44; menos en la página entera) [V esc], rompe un poco menos que E3 en las pruebas corridas (6 contra 7, contando `iniciotest` y `qtest`; 4 y 4 en las 11 comparables), y la tarifa por hora y el aviso de tasa supuesta se van de la vista.
 - **E2 «Lista» (WhatsApp)**: lo más familiar; Hoy cabe en una pantalla y es la única que corta mucho el scroll (Deudas, de 2401 a 1059 px) [V esc]. Rompe más pruebas (7 de 11 comparables; al menos 9 en total), **pierde el arte en Hoy, Deudas y casi todo en Tu plata**, a propósito, y también pierde la tarifa por hora.
 - **E3 «Arte adelante» (Instagram)**: lo más distinto de cualquier banco, sobre todo de noche, y la que menos palabras muestra en la primera pantalla (30) [V esc]; 7 pruebas rotas (4 de las 11 comparables); el carrusel esconde deudas y «Ya pagué» queda bajo las pestañas en un iPhone SE de 2016. Pide arte nuevo.
