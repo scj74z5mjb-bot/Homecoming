@@ -1,6 +1,8 @@
 # Vanguardia 3 · El top de Finanzas en las tiendas, hoy, por país
 
 Fecha: 2026-10-06. Barrido 3 de «vanguardia de UI/UX». Para Wilmer.
+*Corregido el 6 oct con el veredicto del escéptico (`escepticos/top-tiendas.md`): las listas y cifras calzan; lo que cambió: «pago único» no es lección de precio (las dos de pago más vistas venden suscripción adentro; Spent cobra por mes o año); Kash no es SINPE; «sin Excel» lo dicen 6 de 26; Tabs es la más parecida por país e idioma [I], Desdeuda por funciones; dos apps ticas de Play con señales de alerta ya no cuentan como señal; y lo que faltaba de fondo: estas listas miden descargas, no diseño (0 «Editors' Choice» en el top 25 de 14 países; Copilot e YNAB fuera del top 200 de EE. UU.).*
+
 Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado.
 
 Hora de la foto: App Store, 2026-10-06 00:57 UTC; Google Play, 00:59 UTC. En Costa Rica era el **5 de octubre, ~18:57**. Los tops cambian todos los días: esto es una foto de una noche.
@@ -10,20 +12,21 @@ No instalé ninguna app. **No vi ni una captura**: las imágenes de las dos tien
 
 ## Lo esencial (1 minuto)
 
-1. **Arriba mandan bancos y billeteras.** En los 15 primeros gratis de 9 países y 2 tiendas (270 puestos), 164 son bancos o billeteras (61 %) [V conteo]. Apps de presupuesto personal: **3** (Rocket Money, Finanzguru, Parker). Gastos compartidos: 3 puestos más (Splitwise, tricount dos veces). **Apps para salir de deudas: 0** [V].
-2. **En la lista de pago es al revés.** 60 de 135 puestos (44 %) son apps de anotar gastos o de presupuesto, casi todas de **pago único, sin suscripción** [V conteo]. Registro Contable / Money Manager (Realbyte) está entre las 4 primeras de pago en 8 de los 9 países [V]. Ojo: en Costa Rica la #1 de pago tiene 3 calificaciones; unas pocas compras mueven esa lista [I].
+1. **Arriba mandan bancos y billeteras.** En los 15 primeros gratis de 9 países y 2 tiendas (270 puestos), 164 son bancos o billeteras (61 %) [V conteo]. Apps de presupuesto personal: **3** (Rocket Money, Finanzguru, Parker). Gastos compartidos: 3 puestos más (Splitwise, tricount dos veces). **Apps que ayuden a pagar deudas por tu cuenta: 0** [V]. Serasa (#8 Brasil) negocia deudas con los acreedores.
+2. **En la lista de pago es al revés.** 60 de 135 puestos (44 %) son apps de anotar gastos o de presupuesto, se compran de entrada; pero las dos más vistas, Registro Contable y Money Pro, además venden suscripción adentro [V fichas]. Registro Contable / Money Manager (Realbyte) está entre las 4 primeras de pago en 8 de los 9 países [V]. Ojo: en Costa Rica la #1 de pago tiene 3 calificaciones; unas pocas compras mueven esa lista [I].
 3. **Costa Rica, hoy:** bancos (BAC, BN, BCR, Popular, Davivienda, Promerica, LAFISE), **una app de clave aparte** (BCR Clave Virtual, #5–6), billeteras (Kash, Monis, Wink, BN SINPE Móvil, Google Wallet) y **cripto en el #1 de las dos tiendas** (Trust) [V]. Ninguna app de presupuesto entre las 15 primeras [V].
-4. **Hallazgo nuevo: Tabs, una app tica para salir de deudas.** Habla de vos («cuánto debés», «Simulá»), cobra en colones (Pro: ₡3 100, pago único), guarda todo en el teléfono, no pide cuenta y trae una calculadora «¿y si…?» [V ficha de Play]. Está en el #61 de Finanzas en la App Store de Costa Rica y **en ningún otro de los 9 países** [V]. Salió en agosto de 2026 [V]. Es de RIP Wallet, los mismos de Spent; que sean de San José sale del buscador [R] y del voseo y los colones [I]. **Es la competencia más parecida a Homecoming que ha salido en toda la investigación** [V: no aparece en ningún informe anterior].
+4. **Hallazgo nuevo: Tabs, una app tica para salir de deudas.** Habla de vos («cuánto debés», «Simulá»), cobra en colones (Pro: ₡3 100 en Play; «compra única, sin suscripción» según la App Store), guarda todo en el teléfono, no pide cuenta y trae una calculadora «¿y si…?» [V ficha de Play]. Está en el #61 de Finanzas en la App Store de Costa Rica y **en ningún otro de los 9 países** [V]. Salió en agosto de 2026 [V]. Es de RIP Wallet, los mismos de Spent; que sean de San José sale del buscador [R] y del voseo y los colones [I]. **Es la competencia más parecida por país e idioma** [I]. Por funciones se parece más Desdeuda (D4: bola de nieve y avalancha) [V D4].
 5. **Lo que tienen en común las de presupuesto que suben:** prometen «sin hoja de cálculo» (6 de las fichas lo dicen), anotar en segundos (atajo, voz o foto), pocas cifras en la pantalla principal, y las peores reseñas son por cobros y por rediseños que quitan cosas [V]. **Ninguna de las 26 fichas declara accesibilidad** [V].
 6. **Vanguardia que dura** (3+ años y sigue arriba): billetera por número de teléfono, gastos compartidos, presupuesto de pago único, buscar suscripciones olvidadas. **Moda de 2025–2026:** apuestas de predicción (Kalshi #1 en EE. UU.), IA que anota por vos (foto, PDF, voz) y estética oscura «premium» [V listas · I juicio].
-7. **Para Homecoming** [I]: la pelea no es contra los bancos; es contra el Excel y la cabeza de la gente. Las que suben lo dicen en la primera línea. Homecoming ya tiene lo que se está volviendo tendencia en apps chicas: sin cuenta, sin banco, datos en el teléfono.
+8. **Estas listas miden descargas, no diseño.** En el top 25 de Finanzas de 14 países no hay ni una app con «Editors' Choice»; Copilot e YNAB no están en el top 200 de EE. UU. [V escéptico].
+7. **Para Homecoming** [I]: la pelea no es contra los bancos; es contra el Excel y la cabeza de la gente. Varias apps chicas lo dicen de entrada (Tabs, Spent) [V]. Homecoming ya tiene lo que se está volviendo tendencia en apps chicas: sin cuenta, sin banco, datos en el teléfono.
 
 ---
 
 ## Cómo lo hice
 
 - **App Store:** bajé con curl `https://apps.apple.com/<país>/iphone/charts/6015` para los 9 países. La ruta vieja (`/charts/iphone/finance-apps/6015`) redirige ahí [V]. Cada página trae las dos listas (gratis y de pago): 25 con nombre y 175 números de app más, o sea el top 200 [V]. La API RSS de Apple está bloqueada.
-- **Google Play:** la página de la categoría responde, pero la lista del top no viene en el HTML (la pide aparte); `/collection/topselling_free` llegó vacía [V]. Usé `google-play-scraper` 10.1.3 (librería abierta de npm, no oficial), que le pide a `play.google.com` lo mismo que pide la página. Marco esos datos [V] con esa salvedad. La lista de Costa Rica sale tica (BAC, BCR, Kash, Monis): el país sí se respeta [I].
+- **Google Play:** la página de la categoría responde, pero la lista del top no viene en el HTML (la pide aparte); `/collection/topselling_free` llegó vacía [V]. Usé `google-play-scraper` 10.1.3 (librería abierta de npm, no oficial), que le pide a `play.google.com` lo mismo que pide la página. Marco esos datos [V] con esa salvedad. Ojo: la librería no distingue listas; pedida por «más ingresos» devuelve la misma que «gratis» en 6 de 9 países [V escéptico]. La lista de Costa Rica sale tica (BAC, BCR, Kash, Monis): el país sí se respeta [I].
 - **Apps de presupuesto en el top 200:** busqué en la App Store de cada país «presupuesto», «gastos», «deudas» y «finanzas personales» (y sus equivalentes en inglés, alemán y portugués) y crucé los resultados con el top 200 [V]. Es un **piso**: una app de presupuesto con otro nombre se me escapa.
 - **Fichas:** leí 26 fichas de la App Store (más 2 sueltas: Lingot y la otra «RIP Wallet») y 21 de Google Play, sobre todo de Costa Rica [V].
 - **Tipos:** los puse yo con el nombre, el subtítulo y la ficha [I]. «Préstamos» incluye compra a cuotas, tarjetas de crédito de tienda y adelantos de salario.
@@ -261,7 +264,7 @@ Lo que dice la tabla:
 - **Gratis:** 6 de 270 puestos son de presupuesto, y la mitad son para dividir cuentas entre amigos. **De deudas, ninguna** [V].
 - **De pago:** casi la mitad son de anotar gastos [V]. La gente sí paga por eso, una vez [I]. Pero las cuentas de calificaciones son chicas (Cashtra, #1 de pago en España, tiene **0**), así que pocas ventas las mueven [V cifras · I lectura].
 - **Deudas cerca del top:** solo apps que **venden algo** (Serasa negocia deudas, Brasil #8; Digitt refinancia tarjetas, México #138; Anyfin, Alemania #66) o apps chicas (Ditch, EE. UU. #159; Updraft, Reino Unido #162; **Tabs, Costa Rica #61**) [V].
-- **Préstamos en Play latino:** del 16 al 50, los nombres de 19 a 23 apps prometen «préstamo» o «crédito» en Colombia, México y Argentina [V nombres · I conteo]. En Costa Rica, casi ninguna (EMMA, crédito de tienda de Unicomer) [V]. D4 ya advirtió de esto.
+- **Préstamos en Play latino:** del 16 al 50, con «préstamo», «crédito» o «loan» en el nombre hay 20 en México, 11 en Argentina y 10 en Colombia [V nombres]; con nombres que lo sugieren sin decirlo, más [I]. En Costa Rica, casi ninguna (EMMA, crédito de tienda de Unicomer) [V]. D4 ya advirtió de esto.
 
 ---
 
@@ -293,8 +296,8 @@ Todo «qué se ve» sale de la ficha o de reseñas. **No vi la pantalla de ningu
 
 **Registro Contable / Money Manager (Realbyte)** · #1 de pago en EE. UU., México y Colombia; #2 Argentina; #3 Alemania, España y Costa Rica; #4 Reino Unido; #8 Brasil. La gratis está en Play desde marzo de 2013, con 10 M+ descargas [V].
 - Interfaz: calendario, estadísticas por semana, mes y año, presupuesto semanal, mensual o anual, cambiar el día en que empieza el mes, varias monedas [V ficha]. Capturas claras (gris #f4f4f4) [V dato].
-- Por qué arriba: la versión de pago solo quita anuncios; el subtítulo presume «20M+» descargas [V].
-- ¿Le sirve? El **modelo de precio** sí: pago único. La interfaz es de contador; para nuestro público es demasiado [I].
+- Por qué arriba: la versión de pago quita anuncios y además vende la sincronización por suscripción (US$2,49 al mes o US$19,99 al año) [V]; el subtítulo presume «20M+» descargas [V].
+- ¿Le sirve? El precio sirve a medias: la app se compra una vez, pero sincronizar se cobra por mes o por año [V]. La interfaz es de contador; para nuestro público es demasiado [I].
 
 **Money Pro** · entre las 9 primeras de pago en 6 países [V].
 - Interfaz: «calendario de gran tamaño» con las fechas de vencimiento; «Vista del día actual» con las facturas pendientes, y aprobar una transacción rápido [V].
@@ -335,9 +338,9 @@ Todo «qué se ve» sale de la ficha o de reseñas. **No vi la pantalla de ningu
 
 | Patrón | Qué se ve (según fichas y D2/D4) | Quién y desde cuándo | ¿Le sirve a Homecoming? |
 |---|---|---|---|
-| **Billetera por número de teléfono** | Saldo arriba, botón de enviar, comprobante, ✓ de listo | Venmo (Play, 2010; 15 M calif. en iOS EE. UU.), Cash App (2013), Mercado Pago (2014; #1 Brasil y México), Nequi (2016), **SINPE Móvil** vía Kash (2019) y BN SINPE Móvil (2017) [V] | Como **lenguaje** sí: comprobante y ✓ ya son conocidos (D2). Como función, no: Homecoming no mueve plata [I] |
+| **Billetera por número de teléfono** | Saldo arriba, botón de enviar, comprobante, ✓ de listo | Venmo (Play, 2010; 15 M calif. en iOS EE. UU.), Cash App (2013), Mercado Pago (2014; #1 Brasil y México), Nequi (2016), SINPE Móvil, dentro de cada banco y en BN SINPE Móvil (2017) [V]. Kash (2019) pasa plata entre tarjetas con «Kashtag»; no es SINPE [V ficha] | Como **lenguaje** sí: comprobante y ✓ ya son conocidos (D2). Como función, no: Homecoming no mueve plata [I] |
 | **Gastos compartidos** | Quién le debe a quién, en un balance | tricount (2011–2012; 21 M), Splitwise (2011) [V] | A medias: la pareja ya comparte el plan con el respaldo (6j) [I] |
-| **Presupuesto de pago único** | Calendario, estadísticas, categorías | Realbyte (2013; 10 M+), Money Pro, HomeBudget, iXpenseIt [V] | El **precio** sí sirve de referencia para PRO; la interfaz es de contador [I] |
+| **Presupuesto que se compra de entrada** | Calendario, estadísticas, categorías | Realbyte (2013; 10 M+), Money Pro e iXpenseIt venden además suscripción; HomeBudget no [V] | El precio sirve a medias como referencia para PRO (la app se compra una vez, sincronizar se cobra por mes o año); la interfaz es de contador [I] |
 | **Cobros que vuelven** | Lista de suscripciones, aviso antes, cancelar | Rocket Money (2016), Finanzguru (2018) [V] | Sí, como idea; Homecoming ya tiene «gastos del año» y lo de suscripciones está en PRO-IDEAS [I] |
 | **Compra a cuotas** | Pagar en partes desde la app | Klarna (2018; top 15 en 4 países), Addi, GOcuotas, Plazo [V] | **No copiar**: empuja a endeudarse [I] |
 | **Puntaje de crédito** | Un número de 0 a 1000 con consejos | Serasa (806 528 calif.), Experian, Midatacrédito, Zenfi [V] | Ahora no. En el top tico no hay app de puntaje [V listas] |
@@ -346,9 +349,9 @@ Todo «qué se ve» sale de la ficha o de reseñas. **No vi la pantalla de ningu
 
 | Patrón | Qué es | Quién | ¿Le sirve? |
 |---|---|---|---|
-| **Apuestas de predicción** | Comprar «sí» o «no» sobre un partido o una elección | Kalshi #1 en las dos tiendas de EE. UU. (Play desde 2022); Polymarket (Play desde 2024); KLS #92 en Costa Rica [V] | No. Es apuesta con cara de finanzas [I] |
-| **IA que anota por vos** | Foto del recibo, PDF del banco, voz; «agentes» que responden | Quanto, MonAi, Pierre, Rocket Money «Rowan», Ditch [V] | A medias. Sin servidor no hay IA en una PWA [I]; «pegar el mensaje del banco» ya está en PRO-IDEAS |
-| **Estética oscura «premium»** | Fondo casi negro, acentos de color | Lingot lo dice: «Una estética oscura y premium» [V]. Capturas casi todas oscuras en 6 de 26 fichas (Emma, Finanzguru, Cashtra, Quanto, Tabs, Pierre); 4 de esas 6 son de 2025–2026 [V dato · I fechas] | No hace falta: Homecoming ya tiene claro y oscuro |
+| **Apuestas de predicción** | Comprar «sí» o «no» sobre un partido o una elección | Kalshi #1 en las dos tiendas de EE. UU. (Play desde 2022); Polymarket (Play desde 2024); KLS (de Voris B.V., otra empresa) #92 en Costa Rica [V] | No. Es apuesta con cara de finanzas [I] |
+| **IA que anota por vos** | Foto del recibo, PDF del banco, voz; «agentes» que responden | Quanto, MonAi, Pierre, Rocket Money «Rowan», Ditch [V] | A medias. Homecoming usa su servidor solo para el respaldo cerrado; mandar datos a una IA rompería esa promesa [I]; «pegar el mensaje del banco» ya está en PRO-IDEAS |
+| **Estética oscura «premium»** | Fondo casi negro, acentos de color | Lingot lo dice: «Una estética oscura y premium» [V]. No sé si es moda. El color de fondo de las capturas mezcla marco y pantalla (Finanzguru sale con su morado de marca), y Emma y Finanzguru son de 2017–2018 [V dato · I lectura] | No hace falta: Homecoming ya tiene claro y oscuro |
 | **Ganar plata jugando o con encuestas** | «Gana dinero jugando» | Freecash en el top 15 de Play en 4 países; Testerup [V] | No. Es ruido en la categoría [I] |
 | **Tarjetas para compartir el progreso** | Una imagen del avance para redes, «con o sin cifras» | Lingot [V]; RIP Wallet (otra empresa) «Designed for the 'gram» [V] | Tal vez. Ya se habló de celebrar (D3) [I] |
 
@@ -388,12 +391,12 @@ Los tops miden **descargas recientes**, no lo que la gente ya tiene. BN Móvil n
 2. **Apps de clave aparte**: BCR Clave Virtual (#5–6), y en el top 100 de la App Store, 7 más: DAVIbank Token, Promerica Token (lo publica Promerica de Honduras), Llave Digital (Caja de ANDE; que sea de clave lo deduzco del nombre [I]), Mucap Token, BCT Code+, Davivienda Token Virtual y Código MiCredix [V]. D2 vio que la gente las odia [V]. Homecoming no pide claves: **ventaja real** [I].
 3. **Cripto arriba**: Trust #1 en las dos tiendas, Binance #3 y #7; en el top 100 hay 7 más (OKX, Lulubit, RedotPay, SafePal, Coinbase, Cake Wallet, HashKey) [V]. En los otros 8 países, cripto no entra al top 15 [V]. **No sé por qué** [NV].
 4. **Tocar para pagar**: Google Wallet #2 en Play [V]. Según A4, Apple Pay llegó con BAC, BCR y Promerica el 2 de noviembre de 2021, y Google Wallet el 28 de febrero de 2023; BN y Popular entraron después (2023–2025).
-5. **Calcular el préstamo**: «Calculadora de préstamos Ultra» está en el #12 de Play [V]. Hay gente buscando «¿cuánto me sale la cuota?» [I].
+5. **Calcular el préstamo**: «Calculadora de préstamos Ultra» está en el #12 de Play [V]. Ojo: salió en marzo de 2026, tiene 1 M+ descargas sin calificaciones visibles y un vendedor genérico. Puede ser instalación comprada; no la uso como señal [I].
 6. **Pagar el bus con SINPE**: «SINPE-TP: Pasajero», del BCCR, #39 en la App Store [V]. No sé desde cuándo [NV].
 
 ### Apps de presupuesto y deudas en Costa Rica
 
-En la App Store tica (top 200 gratis): Parker #22, Quanto #32, Gestor de gastos #35, Wallet (BudgetBakers) #51, **Spent #54**, Monefy #57, **Tabs #61**, Registro Contable #75, Lingot #79 (de España, por el idioma [I]), Control de gastos #99 [V]. En Play (top 50): Daily Loan (en realidad, un registro de gastos) #30, Money Manager #34, Money Tracker #37, MoneyWise #41 [V]. **Ninguna llega al top 15.** Los puestos ticos se mueven con poco: Tabs, en el #61, tiene 26 calificaciones; Quanto, en el #32, tiene 4 [V].
+En la App Store tica (top 200 gratis): Parker #22, Quanto #32, Gestor de gastos #35, Wallet (BudgetBakers) #51, **Spent #54**, Monefy #57, **Tabs #61**, Registro Contable #75, Lingot #79 (de España, por el idioma [I]), Control de gastos #99 [V]. En Play (top 50): Daily Loan (en realidad, un registro de gastos) #30, Money Manager #34, Money Tracker #37, MoneyWise #41 [V] (dos tienen vendedores que no calzan con la app: una empresa de prótesis y un colectivo de danza; no las cuento como señal) [V vendedor · I lectura]. **Ninguna llega al top 15.** Los puestos ticos se mueven con poco: Tabs, en el #61, tiene 26 calificaciones; Quanto, en el #32, tiene 4 [V].
 
 ### Tabs y Spent: competencia local
 
@@ -402,8 +405,9 @@ En la App Store tica (top 200 gratis): Parker #22, Quanto #32, Gestor de gastos 
 | Qué hace (ficha) | «agrega tus deudas, y Tabs te dice cuánto falta para terminar de pagarlas»; tasa y plazo; fecha de fin «según tu ritmo actual»; calculadora «¿y si...?» para abonar extra; patrimonio con gráfica mes a mes; «Desbloqueá niveles y metas»; recordatorios que no anotan solos («siempre sos vos quien confirma»); varias monedas con tipo de cambio [V Play] | Sobres que se reinician; cómo pagaste cada gasto; metas de ahorro; avisos [V]. PRO-IDEAS (28 sep.) ya la reseñó |
 | Puesto | Costa Rica #61; en ningún otro de los 9 países [V] | Costa Rica #54; en ningún otro [V] |
 | Gente | iOS 26 calif., 4,9; Play 1 000+ (≈1 186) [V] | iOS 66 calif., 4,5; Play 5 000+ (≈7 203) [V] |
-| Desde | Play 1 de agosto de 2026; iOS 1.0 el 25 de agosto [V] | Play febrero de 2025 [V] |
-| Precio | Gratis; Pro de pago único, ₡3 100 en Play [V] | ₡620 a ₡5 400 por compra en Play [V] |
+| Desde | Play 1 de agosto de 2026; iOS 1.0 el 25 de agosto [V] | Play febrero de 2025; en iPhone, «© 2023» [V] |
+| iPhone | pide iOS 26 o posterior [V] | — |
+| Precio | Gratis; Pro ₡3 100 en Play; «compra única (sin suscripción)» según la App Store: US$6,99, o US$8,99 con Compartir en familia [V] | suscripción: US$1,39 al mes o US$11,99 al año en la App Store; ₡620–₡5 400 en Play [V] |
 | Datos | «se guarda localmente en tu dispositivo. No necesitás crear una cuenta ni conectar tu banco» [V] | «No se recopilan datos» [V] |
 | Tono | Voseo en Play; tuteo en la App Store [V] | Tuteo y voseo mezclados; una reseña dice «está muy chiva» [V] |
 | Capturas | Casi todas oscuras, con un amarillo (#F5DC47) [V dato] | Verde claro (#79EE9E) [V dato] |
@@ -428,9 +432,9 @@ D2 ya lo detalló; aquí va en corto, más lo nuevo de este barrido:
 ## 6. Ideas para el spec (no son cambios; regla 1: spec primero y vos decidís)
 
 1. **Mirá Tabs vos mismo** en tu iPhone (es gratis). Yo no puedo instalar apps. Preguntas: ¿cómo muestra la fecha de fin?, ¿se entiende sin saber finanzas?, ¿qué pasa al tocar una deuda?, ¿qué trae el «¿y si…?»?
-2. **Decir «sin Excel» desde el primer momento**: en la bienvenida, en la página que se comparta y en una ficha si un día hay tienda. Todas las que suben lo dicen [V]. Textos nuevos: ES y EN, con tu visto bueno.
-3. **«¿Y si…?» con número escrito**, no solo arrastrando. Antes hay que revisar cómo está hoy en Homecoming: [NV].
-4. **Precio de PRO**: pago único en colones. Referencia local: ₡620–₡5 400 (Spent) y ₡3 100 (Tabs) [V].
+2. **Decir «sin Excel» desde el primer momento**: en la bienvenida, en la página que se comparta y en una ficha si un día hay tienda. Lo dicen 6 de 26 fichas, casi todas chicas; Rocket Money, Finanzguru, Emma y Monarch no [V]. Textos nuevos: ES y EN, con tu visto bueno.
+3. **«¿Y si…?» con número escrito**, no solo arrastrando. En el código de Homecoming no hay ningún control deslizante: los montos se escriben [V código; no comprobado en iPhone].
+4. **Precio de PRO**: pago único en colones. Referencia local de pago único: ₡3 100 (Tabs) [V]. Spent no sirve: cobra por mes o por año [V].
 5. **Declarar la accesibilidad en palabras**: 0 de 26 lo hacen [V]. Es una diferencia fácil (D3 y D4 ya lo dijeron).
 6. **No mover las cosas de lugar sin aviso**: lo de tricount en 2024 [V].
 
