@@ -40,6 +40,24 @@ Dos avisos antes de leer:
 | 9 | **Sin cuenta, datos en el teléfono, dicho en una línea** | Abrís y usás; una frase dice qué se guarda y dónde. | **grug**, Apple 2026: «no login. no cloud. no follow.» y «Data Not Collected» [V]. **Tabs**: «se guarda localmente… No necesitás crear una cuenta» [V ficha]. **Gentler Streak**: «Processed on-device. No user accounts. No servers.» [V captura], aunque su etiqueta declara ubicación aproximada e ID del aparato [V]. | Nueva: Apple lo premia por escrito solo en 2026; 5 apps chicas de 2025–2026 [V]. Con pinta de durar [I] |
 | 10 | **Movimiento que responde, fuerte solo en lo grande** | Lo de todos los días casi quieto; el rebote solo al terminar algo grande; el número rueda solo en las cifras que cambian, con texto aparte para el lector de pantalla. | Apple: «generally avoid adding motion to UI interactions that occur frequently» [V]. **Material 3 Expressive**: el resorte que rebota, solo para «hero interactions» [V código]. **Coinbase** (sistema del 2 oct 2026): número que rueda con texto para el lector [V código]. **Revolut**: anima solo las cifras que cambiaron [V código, kit de feb. 2025]. | Dura el principio; el estilo de Expressive es nuevo |
 
+![Gentler Streak](../imagenes/van-gentler-1.jpg)
+*Gentler Streak, «Sleep Quality · Excellent» con frase y «Normal / As Usual» · captura de la ficha en la App Store · [V captura]*
+
+![Copilot](../imagenes/van-copilot-1.jpg)
+*Copilot, «$477 left» con rótulo chico · captura de la ficha en la App Store · [V captura]*
+
+![YNAB, filas con barra](../imagenes/van-ynab-1.jpg)
+*YNAB, filas con barra y palabra de estado · captura de la ficha en la App Store · [V captura]*
+
+![Tabs, lista de deudas](../imagenes/van-tabs-1.jpg)
+*Tabs, lista de deudas con barra, mes de fin y saldo · captura de la ficha en la App Store · [V captura]*
+
+![YNAB, meta cumplida](../imagenes/van-ynab-2.jpg)
+*YNAB, meta cumplida con ✓ grande · captura de la ficha en la App Store · [V captura]*
+
+![Tabs, calculadora en hoja](../imagenes/van-tabs-3.jpg)
+*Tabs, calculadora en una hoja con «Cancelar» y «Aplicar» · captura de la ficha en la App Store · [V captura]*
+
 ### Moda de 2025–2026 (o sin fecha clara)
 
 | Moda | Quién | Por qué no la cuento como vanguardia que dura |
@@ -68,6 +86,9 @@ Dos avisos antes de leer:
 | 8 | **Ya lo hace, por encima** | 20 ilustraciones propias con historia tica, día y noche: lo único que no vimos en ninguna app de D2–D4 [V]. Matices: en Hoy el dibujo ocupa ≈1 % de la pantalla [I medida]; la guía de arte está repartida entre 6c, 6i y los prompts. |
 | 9 | **Ya lo hace** (1 matiz) | Sin cuenta, todo en el teléfono [V CLAUDE.md]. Matiz: con el respaldo 6j encendido, el paquete sale cerrado a un servidor; la frase tiene que decir las dos cosas. El peso (~5,3 MB) choca con «abre rápido» [V]. |
 | 10 | **A medias** | Carretes de 0,9–1,8 s, tarrito y sticker que rebotan, hojas de 0,3 s: el principio ya está [V código]. Los carretes **ya traen** el número entero para el lector de pantalla y esconden las cifras que giran (`<span class="sr">`, `aria-hidden`), igual que Coinbase [V código; no probado con VoiceOver]. Falta el fundido en vez de nada con «reducir movimiento». |
+
+![Tabs, detalle de deuda](../imagenes/van-tabs-2.jpg)
+*Tabs, detalle con «Pagado / Restante» y «Julio 2036» · captura de la ficha en la App Store · [V captura]*
 
 ---
 
@@ -111,7 +132,7 @@ El orden es criterio mío [I]: primero lo que evita perder datos o confundir, de
 **Lo nuevo:** ninguna de las tres pone **las horas** como la cifra de Hoy. E1 las baja a una tarjeta chica a 22 px; E2 las vuelve una fila; en E3 la cifra grande sigue siendo ₡140,000 [V E-direcciones]. El patrón 1 y tu decisión 6l D2-A piden lo contrario. Antes de elegir, hay que saber qué pregunta trae la gente al abrir: «¿cuánto pago?» o «¿cuánto me falta?». Eso se prueba con 5 personas, no se adivina.
 
 - **E1 · foco.** Calza con los patrones 1 y 5 (una cifra, un botón). Choca con el 1 porque saca la tarifa por hora y la línea de cuotas, que explican las horas; con el 7 (tarjetas sin borde, 1,06:1 de día); y con el 10 (cambia el fundido entre pestañas y, con «reducir movimiento», no queda nada) [V E-direcciones]. Con la vanguardia: E1 más las horas grandes, más los puntos 1 y 2 de «Qué traer».
-- **E2 · lista.** Calza con el 2 y el 6: filas con avance a la vista. Tabs y YNAB usan justo eso, lista con barra [V capturas]. Choca con el 8 (pierde el arte, lo único que nadie tiene) y con «nada escondido» (deslizar). Sirve de modelo para la lista de Deudas, no para toda la app.
+- **E2 · lista.** Calza con el 2 y el 6: filas con avance a la vista. Tabs y Desdeuda usan justo eso, lista con barra por deuda [V capturas]; las barras de YNAB son por categoría, no por deuda. Choca con el 8 (pierde el arte, lo único que nadie tiene) y con «nada escondido» (deslizar). Sirve de modelo para la lista de Deudas, no para toda la app.
 - **E3 · arte.** Calza con el 8 en identidad: Apple 2026 premia dibujo a mano y arte local [V]. Choca con el 8 en el lugar: el dibujo va en momentos, no encima del saldo («branding always defers to content») [V]. Y con el 2: el carrusel muestra una deuda por vez, mientras Tabs y YNAB muestran todas en lista [V capturas]. Va como premio cuando el mes está pagado.
 
 **Sale lo mismo que en `E-direcciones.md`** (E1 de base, filas de E2 en Deudas, arte de E3 como premio), **con dos cambios:** las horas como cifra grande, y Deshacer y «Cancelar» antes que lo visual.

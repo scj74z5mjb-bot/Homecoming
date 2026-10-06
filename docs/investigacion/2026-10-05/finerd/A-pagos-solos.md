@@ -52,6 +52,8 @@ Lo que el disparador de Wallet **no** ve y a nosotros nos importa: SINPE Móvil 
 | Correo a un servidor (lo que hacía finerd) | 0 | Igual | Proveedor de correo y servidor lo ven | Sí | No |
 | App nativa o envoltura con App Intents | **0** | Igual | Local, si guarda local | No en datos; sí en costo y en «un solo archivo» | US$99/año, Mac, guías 4.2 y 5.1.1(ix), mudanza de datos de la PWA [V] |
 
+*«0» toques = se anota sin que nadie confirme: rompe «nada se guarda sin un toque» (6j). Los demás caminos cuentan siempre el toque de confirmar.*
+
 Detalles que deciden: en iPhone, `navigator.clipboard.readText()` exige un toque y muestra un globito «Pegar» (WebKit 2020; Safari 27 cambió cómo lo pide: [NV] qué ve la persona hoy). Pegar en un campo de texto con el menú del sistema (mantener el dedo → Pegar) evita la API y funciona desde siempre; es la opción más simple para el barbero. [V/I A2 y su escéptico]
 
 ---

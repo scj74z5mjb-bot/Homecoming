@@ -70,7 +70,7 @@ RappiCard queda casi fuera: es una línea dentro de una app de comida («Rappi B
 - Mobills deja que cada persona arme su pantalla de inicio («dashboard personalizado») [V]. Es lo contrario de la simpleza de Homecoming.
 
 ### 4. Movimiento
-- No pude ver animaciones (sin capturas ni videos). **[NV] para todas.**
+- No pude ver animaciones (sin videos; las capturas de venta del 6 oct son fijas). **[NV] para todas.**
   - *6 oct: las capturas son imágenes fijas; el movimiento sigue [NV]. Las fichas de la App Store que bajé no traen video [V]; en Play no lo busqué.*
 - La única pista es una reseña de Nu Colombia: «carga muy rápido y navegar entre los menús es fluido» (Play, septiembre 2026) [V]. **No comprobado en iPhone.**
 
@@ -291,6 +291,9 @@ Todo lo de las tablas es [V cap], salvo los juicios de claridad [I] y las medici
 
 Recortes chicos (≤420 px de ancho, JPG calidad 80), solo para referencia. No van a Homecoming. Desdeuda «Mi plan» ya estaba en `imagenes/cap-cr-desdeuda-1.jpg` (D2); acá va otra pantalla.
 
+![Desdeuda, Mi plan](imagenes/cap-cr-desdeuda-1.jpg)
+*Desdeuda, pantalla «Mi plan» · captura de la tienda citada en D2 · [V cap]*
+
 | Archivo | Tamaño | Qué es | Fuente |
 |---|---|---|---|
 | `imagenes/cap-la-nu-1.jpg` | 420×768 · 34 KB | Nu Colombia: «Hola, Tatiana», «Tu dinero» chico sobre «$457.350,62», 4 botones, «Detalles de mi cuenta», «Beneficios Nu Plus». App Store, captura 3. | https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b0/8b/8f/b08b8f39-8760-726a-e364-ba24c400d5c1/ES-03.png/1170x2532bb.jpg |
@@ -309,6 +312,54 @@ Recortes chicos (≤420 px de ancho, JPG calidad 80), solo para referencia. No v
 | `imagenes/cap-la-organizze-1.jpg` | 420×706 · 30 KB | Organizze: «Boa tarde, Bety», «Saldo geral R$ 3.785,26» sin número grande, cuentas con montos azules a la derecha, «Criar categorias». Play BR, captura 2. | https://play-lh.googleusercontent.com/Xr-mQxtZRVWRCl_IMMv_Tijn3cXmYrxAc58UCEPv9qK2QpXjh-6cASYJUdiyvhfje2PdGHODTrlSWUiJiO2vZQ=w1440-h3200 |
 | `imagenes/cap-la-desdeuda-1.jpg` | 420×698 · 32 KB | Desdeuda: una deuda («Lavadora a crédito»), «$6,219.71», «Pagado el 24%», «Tasa anual 63% (estimada)», «Registrar pago», historial. Play, captura 3. | https://play-lh.googleusercontent.com/7lgpQJ3MxKN9NPL_OvResL6zboP7-4mBwCanjNqDCtooalNQ-dibG3L2IvqbTqxRMdI3rGXgx7RR-w9jXW5JRBo=w1440-h3200 |
 | `imagenes/cap-la-quitaai-1.jpg` | 420×854 · 37 KB | QuitaAí: oscura, «AMANHECER», «FALTA QUITAR R$ 35.900,00» sobre un amanecer, «Jornada de quitação 35,9%». Play BR, captura 1. | https://play-lh.googleusercontent.com/RKmhRTnGsBU-6CJiv6C27xObRK1-FZ5-D__v1m5p2B-OkNrap9l4FabAxRJy8eh-1jlufzSubfjkJCym8Tbs=w1440-h3200 |
+
+![Nu Colombia](imagenes/cap-la-nu-1.jpg)
+*Nu Colombia, pantalla de la tienda · App Store, captura 3 · [V cap]*
+
+![Nubank Brasil](imagenes/cap-la-nubank-1.jpg)
+*Nubank Brasil, pantalla de la tienda · App Store BR, captura 7 · [V cap]*
+
+![Mercado Pago Argentina](imagenes/cap-la-mercadopago-1.jpg)
+*Mercado Pago Argentina, pantalla de la tienda · Play AR, captura 2 · [V cap]*
+
+![Mercado Pago Brasil](imagenes/cap-la-mercadopago-2.jpg)
+*Mercado Pago Brasil, pantalla de la tienda · App Store BR, captura 2 · [V cap]*
+
+![Ualá Argentina](imagenes/cap-la-uala-1.jpg)
+*Ualá Argentina, pantalla de la tienda · App Store AR, captura 1 (el archivo se llama «…julio26…») · [V cap]*
+
+![Nequi](imagenes/cap-la-nequi-1.jpg)
+*Nequi, pantalla de la tienda · App Store CO, captura 1 · [V cap]*
+
+![Nequi](imagenes/cap-la-nequi-2.jpg)
+*Nequi, pantalla de la tienda · App Store CO, captura 4 · [V cap]*
+
+![Yape](imagenes/cap-la-yape-1.jpg)
+*Yape, pantalla de la tienda · App Store PE, captura 1 · [V cap]*
+
+![Yape](imagenes/cap-la-yape-2.jpg)
+*Yape, pantalla de la tienda · App Store PE, captura 3 · [V cap]*
+
+![DaviPlata](imagenes/cap-la-daviplata-1.jpg)
+*DaviPlata, pantalla de la tienda · App Store CO, captura 1 · [V cap]*
+
+![DaviPlata](imagenes/cap-la-daviplata-2.jpg)
+*DaviPlata, pantalla de la tienda · App Store CO, captura 2 · [V cap]*
+
+![Mobills](imagenes/cap-la-mobills-1.jpg)
+*Mobills, pantalla de la tienda · App Store BR, captura 2 · [V cap]*
+
+![Mobills](imagenes/cap-la-mobills-2.jpg)
+*Mobills, pantalla de la tienda · App Store BR, captura 4 · [V cap]*
+
+![Organizze](imagenes/cap-la-organizze-1.jpg)
+*Organizze, pantalla de la tienda · Play BR, captura 2 · [V cap]*
+
+![Desdeuda](imagenes/cap-la-desdeuda-1.jpg)
+*Desdeuda, pantalla de la tienda · Play, captura 3 · [V cap]*
+
+![QuitaAí](imagenes/cap-la-quitaai-1.jpg)
+*QuitaAí, pantalla de la tienda · Play BR, captura 1 · [V cap]*
 
 Fichas de donde salen (bajadas con curl el 6 oct): apps.apple.com/mx, /co y /br/app/id814456780 (Nu); /ar, /mx y /br/app/id925436649 (Mercado Pago); /ar/app/id1279808159 (Ualá); /co/app/id1075378688 (Nequi); /pe/app/id1147249919 (Yape); /co/app/id1100731780 (DaviPlata); /br/app/id921838244 (Mobills); /br/app/id677699286 (Organizze). play.google.com/store/apps/details?id=: com.nu.production (gl=MX, CO, BR), com.mercadopago.wallet (gl=AR, MX), ar.com.bancar.uala (gl=AR), com.nequi.MobileApp (gl=CO), com.bcp.innovacxion.yapeapp (gl=PE), com.davivienda.daviplataapp (gl=CO), br.com.gerenciadorfinanceiro.controller, com.organizze.android y com.rafadevssa.quitaai (gl=BR), app.desdeuda (gl=CR). Las mediciones de contraste y los recortes salen de `scratchpad/d4cap/` (`contraste_d4.py`, `recortes_d4.py`); no están en git. El escéptico de las capturas pide copiarlos a `herramientas/` para que se puedan repetir; queda pendiente (también leen imágenes y listas que solo están en el scratchpad).
 

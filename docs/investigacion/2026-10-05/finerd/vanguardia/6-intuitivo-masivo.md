@@ -35,6 +35,15 @@ Base de Homecoming: capturas de la copia v7.55 a 390 px, de día (`scratchpad/ba
 | `imagenes/van-intuitivo-2.jpg` | CGAP, principio 17. El error sale mientras escribís el monto, en rojo debajo del campo («Your current balance is 2,500. Please send a smaller amount»), sin sacarte del paso. | mismo PDF, p. 28 |
 | `imagenes/van-intuitivo-3.jpg` | Idea que CGAP propone probar: mostrar el monto con billetes dibujados para quien se enreda con puntos, comas y ceros (Karandaaz, Pakistán). | mismo PDF, p. 36 |
 
+![Wave Money: revisar y recibo](../imagenes/van-intuitivo-1.jpg)
+*Wave Money (Myanmar), revisar el envío y recibo con ✓ · CGAP 2016, p. 24 · [V]*
+
+![Error mientras escribís el monto](../imagenes/van-intuitivo-2.jpg)
+*Error en rojo bajo el campo mientras se escribe el monto · CGAP 2016, p. 28 · [V]*
+
+![Monto con billetes dibujados](../imagenes/van-intuitivo-3.jpg)
+*Monto con billetes dibujados (Karandaaz, Pakistán), idea que CGAP propone probar · CGAP 2016, p. 36 · [V]*
+
 Recortes chicos (27–57 KB), solo de referencia. No van a Homecoming.
 
 ---

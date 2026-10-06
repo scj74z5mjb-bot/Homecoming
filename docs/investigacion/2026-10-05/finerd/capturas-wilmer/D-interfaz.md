@@ -34,6 +34,7 @@ La 3 parece la primera del carrusel: no asoma otra a la izquierda y trae el logo
 | 4 | `../imagenes/finerd-tienda-4-applepay.jpg` | «Track every / Apple Pay tap» | No hay pantalla de finerd: una tarjeta dibujada como aviso [I fuerte, A], «CommBank / Coles / $118.36» con un ícono morado (Atajos, según A [I fuerte]), una flecha, la fila «Coles · Groceries · $118.36», y la foto de una mano pagando en un datáfono. [V] |
 
 ![1](../imagenes/finerd-tienda-1-presupuesto.jpg) ![2](../imagenes/finerd-tienda-2-aburrido.jpg) ![3](../imagenes/finerd-tienda-3-flujo.jpg) ![4](../imagenes/finerd-tienda-4-applepay.jpg)
+*Las cuatro imágenes de la ficha de finerd en la App Store, en orden (1 presupuesto, 2 lo aburrido, 3 flujo, 4 Apple Pay) · capturas que mandó Wilmer*
 
 Las cuentas de las imágenes cuadran: 6,500 − 5,265 = 1,235; 5,265 ÷ 6,500 = 81 %; 34,800 + 17,600 + 11,200 + 8,400 = 72,000; 5,700 + 3,900 = 9,600. [V]
 
@@ -59,6 +60,9 @@ Conté palabras (todo lo que tiene letras) y cifras aparte. Sin la barra de esta
 | 4 Apple Pay | 4 (en las dos tarjetas; no hay teléfono de finerd) | 2 | 6 | 5 |
 
 Ojo con comparar: son imágenes de venta, elegidas y recortadas. Una pantalla real de finerd puede tener más. [I] La imagen de finerd.ai (D3, `eu-finerd-1.jpg`) sí es más densa: patrimonio, gráfico, gasto, dona y cuatro categorías juntas. [V]
+
+![finerd.ai, imagen más densa](../imagenes/eu-finerd-1.jpg)
+*Imagen de la web de finerd.ai, recorte de 300 px · D3 · [V]*
 
 ### Jerarquía
 
@@ -101,6 +105,9 @@ El carrusel con capturas vecinas asomando es el visor de la App Store, no finerd
 | Texto grande del sistema, VoiceOver | | | [NV] |
 
 Sobre el ~2,7:1 de D3: medí la misma imagen de finerd.ai (`eu-finerd-2.jpg`) y da ~2,4:1, con pico 3,3:1. Probé el medidor con letra de 10 px reducida: el pico queda cerca del real. O sea, ese gris de la web sí es más oscuro que el de la tienda. [I]
+
+![finerd.ai, medida de contraste](../imagenes/eu-finerd-2.jpg)
+*La misma imagen de la web de finerd.ai que se midió, recorte de 300 px · D3 · [I]*
 
 ### Modo oscuro
 

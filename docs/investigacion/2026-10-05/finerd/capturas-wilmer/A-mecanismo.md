@@ -7,6 +7,7 @@
 **No comprobado en iPhone.** Miré tus cuatro capturas de la ficha de finerd en la App Store (5:49–5:50 p. m.). Son marketing de finerd con datos inventados, no la pantalla de alguien configurándolo.
 
 ![Imagen 4: «Track every Apple Pay tap»](../imagenes/finerd-tienda-4-applepay.jpg)
+*Imagen 4 de la ficha de finerd en la App Store: «Track every Apple Pay tap» · captura que mandó Wilmer*
 
 ---
 

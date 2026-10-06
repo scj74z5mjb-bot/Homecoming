@@ -6,7 +6,7 @@ Fecha: 2026-10-06. Escrito por el modelo que dirige la investigación, a partir 
 
 Marcas: [V] fuente primaria leída o medido en la copia · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado. [W] = Wikipedia.
 
-**Antes de leer, dos límites.** Primero: de casi todas las apps comparadas **no vi ni una pantalla** (hasta el 6 oct; ahora hay capturas de venta de todas, ver la actualización de abajo y D2–D4, sección «Con capturas»). Las imágenes de la App Store y de Google Play viven en `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com`, y el proxy las bloquea; no rodeé el bloqueo. Lo visual sale de texto (fichas, reseñas, guías de los bancos) salvo en dos casos: finerd (4 capturas de la App Store que mandaste y 2 imágenes de finerd.ai) y Popular, BAC y BCR (páginas de ayuda de los propios bancos). Segundo: lo de Homecoming sale de la copia v7.55 en Chromium; **no comprobado en iPhone ni en Safari**.
+**Antes de leer, dos límites.** Primero: de casi todas las apps comparadas **no vi ni una pantalla** (hasta que Wilmer abrió los hosts el 6 oct; ahora hay capturas de venta de todas, ver la actualización de abajo y D2–D4, sección «Con capturas»). Las imágenes de la App Store y de Google Play viven en `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com`, y el proxy las bloquea; no rodeé el bloqueo. Lo visual sale de texto (fichas, reseñas, guías de los bancos) salvo en dos casos: finerd (4 capturas de la App Store que mandaste y 2 imágenes de finerd.ai) y Popular, BAC y BCR (páginas de ayuda de los propios bancos). Segundo: lo de Homecoming sale de la copia v7.55 en Chromium; **no comprobado en iPhone ni en Safari**.
 
 **Actualización del 6 oct.** Wilmer abrió los servidores de imágenes de las tiendas. D2, D3 y D4 traen ahora una sección «Con capturas (6 oct 2026)» con las capturas de venta de las 26 apps (más Tabs, Desdeuda y QuitaAí), vistas una por una por un agente y revisadas por un escéptico cada una (`escepticos/D2-capturas.md`, `D3-capturas.md`, `D4-capturas.md`). Son **capturas de venta con datos de ejemplo**: muestran lo que cada empresa quiere mostrar, no la app con los datos de alguien; ninguna muestra la bienvenida, los errores, las hojas ni el movimiento, y varias son viejas (Coopenae 2021; DAVIbank y Davivienda 2023). Lo que cambia con ellas va marcado **[V cap]** en este veredicto.
 
@@ -26,14 +26,41 @@ Marcas: [V] fuente primaria leída o medido en la copia · [R] solo resumen del 
 
 Los criterios del encargo (§5 D): claridad, cantidad de texto, jerarquía, movimiento, tono, accesibilidad (contraste y tamaño), modo oscuro, primer uso. Para cada uno, la evidencia de cada región está en su informe:
 
-| Región | Informe | Apps | Qué se vio de verdad (hasta el 6 oct; ahora, capturas de venta de todas: D2–D4, sección «Con capturas») |
+| Región | Informe | Apps | Qué se vio de verdad (hasta que Wilmer abrió los hosts el 6 oct; ahora, capturas de venta de todas: D2–D4, sección «Con capturas») |
 |---|---|---|---|
 | Costa Rica | `D2-costa-rica.md` | BAC, BCR, BN, Popular, Davivienda, Promerica, DAVIbank, Coopenae (8) | Guías públicas de Popular, BAC y BCR (9 recortes en `imagenes/cr-*.jpg`); fichas y reseñas de todas (hasta el 6 oct) |
 | Europa e internacional | `D3-europa-internacional.md` | Revolut, Monzo, N26, Emma, Fintonic, YNAB, Copilot, Monarch, finerd (9) | Hasta el 6 oct: solo finerd y un gráfico de marketing de Fintonic; el resto, texto. Ahora, capturas de venta de las 9 |
 | Sudamérica | `D4-sudamerica.md` | Nu (MX/CO), Nubank (BR), Mercado Pago, Ualá, Nequi, Yape, DaviPlata, Mobills, Organizze, Fintonic (10; RappiCard casi fuera) | Hasta el 6 oct: nada visual; fichas, reseñas y páginas de Nequi y Mercado Pago. Ahora, capturas de venta de las 10 |
 | finerd con capturas reales | `capturas-wilmer/D-interfaz.md`, `contraste.md`, `B-funciones.md` | finerd × Homecoming | Tus 4 capturas, medidas (palabras, cifras, contraste con WCAG 2 y APCA, rellenos de barras) |
 | Homecoming | `D1-capturas-prototipo.md` | v7.55 | 22 capturas a 390, día y noche, 0 errores de consola (`imagenes/homecoming-*`); la bienvenida con sus 3 preguntas **no** se capturó |
-| Premios, tiendas, sistemas, lo masivo | `vanguardia/1` a `7`, con sus escépticos | Apple Design Awards 2023–26, App Store Awards, Google Play 2023–25, Material 3 Expressive, top de Finanzas en 9 países (26 fichas), Red Dot, iF, D&AD, Fast Company, UX Design Awards, Webby, 15 sistemas de diseño, WhatsApp/Instagram/Facebook, CGAP | Listas, fichas y código publicado (Wise, Revolut, Andes); ninguna captura (hasta el 6 oct; la síntesis vio 5 apps en capturas de venta) |
+| Premios, tiendas, sistemas, lo masivo | `vanguardia/1` a `7`, con sus escépticos | Apple Design Awards 2023–26, App Store Awards, Google Play 2023–25, Material 3 Expressive, top de Finanzas en 9 países (26 fichas), Red Dot, iF, D&AD, Fast Company, UX Design Awards, Webby, 15 sistemas de diseño, WhatsApp/Instagram/Facebook, CGAP | Listas, fichas y código publicado (Wise, Revolut, Andes); ninguna captura (hasta que Wilmer abrió los hosts el 6 oct; la síntesis vio 5 apps en capturas de venta) |
+
+![Guía pública de BAC](imagenes/cr-bac-1.jpg)
+*Recorte de la guía pública de BAC · imágenes de la guía pública*
+
+![Guía pública de BAC](imagenes/cr-bac-2.jpg)
+*Recorte de la guía pública de BAC · imágenes de la guía pública*
+
+![Guía pública de BAC](imagenes/cr-bac-3.jpg)
+*Recorte de la guía pública de BAC · imágenes de la guía pública*
+
+![Guía pública de BCR](imagenes/cr-bcr-1.jpg)
+*Recorte de la guía pública de BCR · imágenes de la guía pública*
+
+![Guía pública de BCR](imagenes/cr-bcr-2.jpg)
+*Recorte de la guía pública de BCR · imágenes de la guía pública*
+
+![Guía pública de Popular](imagenes/cr-bpdc-1.jpg)
+*Recorte de la guía pública de Popular · imágenes de la guía pública*
+
+![Guía pública de Popular](imagenes/cr-bpdc-2.jpg)
+*Recorte de la guía pública de Popular · imágenes de la guía pública*
+
+![Guía pública de Popular](imagenes/cr-bpdc-3.jpg)
+*Recorte de la guía pública de Popular · imágenes de la guía pública*
+
+![Guía pública de Popular](imagenes/cr-bpdc-4.jpg)
+*Recorte de la guía pública de Popular · imágenes de la guía pública*
 
 En total, **26 apps distintas** en D2–D4 (Fintonic está en D3 y en D4), más las 26 fichas de vanguardia 3. Puntajes de 1 a 5 por app y criterio: tablas finales de D2, D3 y D4. Son puntajes **de lo que se pudo leer**, y cada uno lleva su prueba; los que no tienen prueba están en «s/d», «?» o «—».
 
@@ -58,6 +85,12 @@ En total, **26 apps distintas** en D2–D4 (Fintonic está en D3 y en D4), más 
 | **Primer uso** | **Por encima de los bancos; a la par de las apps chicas sin cuenta** | Sin cuenta, sin banco, 3 preguntas, nombre opcional, recorrido que sale una vez [V CLAUDE.md]; **la bienvenida no se capturó en esta investigación** (D1 arranca en el paso 1 con «Deuda 4») [V]. Lo que la gente tica odia de los bancos (tokens, otra app de clave, verificación) no existe acá [V reseñas · I la ventaja] | BCR: 6 pasos más otra app de clave (1 de 5) [V]; Revolut y Monzo: verificación rechazada sin explicación [V reseñas]; Emma: cobra el año al terminar la prueba [V]; Tabs, Parker, Cashtra, Spent, tambo.: «No se recopilan datos» [V fichas]. Ninguna de las capturas de venta de las 26 muestra la bienvenida [V cap] |
 | **Arte** | **Por encima, y es lo único que no vimos en nadie** | 20 ilustraciones propias con historia tica, día y noche [V] | Fotos de modelos en la web de Fintonic (la app, [NV]); logos y gráficos en finerd [V]; Copilot [R]; BAC tiene un dibujo y una frase en la pantalla vacía y BCR una foto de Río Celeste [V D2]. En capturas de venta: fotos y logos en Revolut, N26, Emma y Fintonic; YNAB es la única europea o internacional con dibujo propio (billetes que vuelan) [V cap]. Katha Room (finalista Apple 2026) arma toda la interfaz con arte local: es el hueco [V vanguardia 1] |
 
+![Captura de Tabs 1](imagenes/van-tabs-1.jpg)
+*Captura de venta de Tabs en la tienda de aplicaciones · vista el 6 oct · [V cap]*
+
+![Captura de Tabs 2](imagenes/van-tabs-2.jpg)
+*Captura de venta de Tabs en la tienda de aplicaciones · vista el 6 oct · [V cap]*
+
 ---
 
 ## Por región, en una línea cada una
@@ -75,6 +108,9 @@ En total, **26 apps distintas** en D2–D4 (Fintonic está en D3 y en D4), más 
 - **Desdeuda** (Google Play, 2 oct 2026, 0+ descargas): «tu plan para salir de deudas», bola de nieve, avalancha, «Tu orden», días de pago, sin cuenta, «Todo se guarda en tu teléfono», respaldo en archivo, Pro de un solo pago [V ficha]. Por funciones se parece más a Homecoming que Tabs; por uso, todavía no es competencia [I].
 - **Precio:** la única referencia local de pago único es Tabs, ₡3 100 [V]; Spent no sirve de referencia porque cobra por mes o por año [V]. Una app con 26 calificaciones no fija «el precio de referencia», pero es la única señal local [I].
 - **Capturas de Tabs, vistas el 6 oct** (`imagenes/van-tabs-1.jpg`, `-2.jpg`, `-3.jpg`, con los hosts que abriste): fondo oscuro con amarillo, tuteo en el marketing («Conoce Tabs», «Si continúas así»), montos en dólares; una fila por deuda con ícono, fecha de fin, saldo y barra de avance; la hoja de cada deuda con pagado y restante, cuota, plazo, tasa, «Si continúas así: Julio 2036», «Si dejas los abonos extra: Octubre 2038», historial y «+ Registrar pago» [V cap]. Es una lista de deudas con avance y fecha de fin: lo más cercano a «Tus deudas» de Homecoming más la barra que las maquetas de E proponen, y la proyección de fecha que el spec 6e5 D deja como decisión («mostrar o no la fecha de fin») [I]. Lo que no se ve: si hay plan por orden (bola de nieve o avalancha), horas, ahorro, arte. Ya no te pido las capturas de la ficha; si la instalás, lo que sirve es ver qué pasa al tocar una deuda y el «¿y si…?».
+
+![Captura de Tabs 3](imagenes/van-tabs-3.jpg)
+*Captura de venta de Tabs en la tienda de aplicaciones · vista el 6 oct · [V cap]*
 
 ---
 
@@ -160,9 +196,9 @@ Este informe no consulta fuentes nuevas: junta y pesa las de los informes de aba
 | Informe | Autor | Escéptico | Confianza | Por qué |
 |---|---|---|---|---|
 | `D1-capturas-prototipo.md` | agente D1 | no (son capturas) | alta en Chromium; ninguna en iPhone | 22 capturas, 0 errores; reloj fijo; sin la bienvenida |
-| `D2-costa-rica.md` | agente D2 | `escepticos/D2-costa-rica.md`, correcciones aplicadas | media | hasta el 6 oct, 3 bancos con imágenes propias y 5 solo por texto; ahora, capturas de venta de los 8 (sección «Con capturas»); reseñas con fecha; lo que «la gente ya espera» es [I] |
-| `D3-europa-internacional.md` | agente D3 | `escepticos/D3-europa-intl.md`, aplicadas | media-baja en lo visual | hasta el 6 oct, sin capturas salvo finerd; ahora, capturas de venta de las 9 (sección «Con capturas»); etiquetas de accesibilidad voluntarias |
-| `D4-sudamerica.md` | agente D4 | `escepticos/D4-sudamerica.md`, aplicadas; el escéptico agotó sus búsquedas y no verificó los [R] | media-baja | hasta el 6 oct, sin imágenes; ahora, capturas de venta de las 10 (sección «Con capturas»); notas de Play cambian por país |
+| `D2-costa-rica.md` | agente D2 | `escepticos/D2-costa-rica.md`, correcciones aplicadas | media | hasta que Wilmer abrió los hosts (6 oct), 3 bancos con imágenes propias y 5 solo por texto; ahora, capturas de venta de los 8 (sección «Con capturas»); reseñas con fecha; lo que «la gente ya espera» es [I] |
+| `D3-europa-internacional.md` | agente D3 | `escepticos/D3-europa-intl.md`, aplicadas | media-baja en lo visual | hasta que Wilmer abrió los hosts (6 oct), sin capturas salvo finerd; ahora, capturas de venta de las 9 (sección «Con capturas»); etiquetas de accesibilidad voluntarias |
+| `D4-sudamerica.md` | agente D4 | `escepticos/D4-sudamerica.md`, aplicadas; el escéptico agotó sus búsquedas y no verificó los [R] | media-baja | hasta que Wilmer abrió los hosts (6 oct), sin imágenes; ahora, capturas de venta de las 10 (sección «Con capturas»); notas de Play cambian por país |
 | `capturas-wilmer/D-interfaz.md`, `contraste.md`, `B-funciones.md` | 3 agentes | `capturas-wilmer/esceptico.md`, 41 correcciones aplicadas | alta en lo medido | mediciones sobre tus 4 capturas y la copia v7.55; las capturas son marketing con datos de ejemplo |
 | `vanguardia/1-apple-premios.md` … `7-ilustracion-identidad.md` y `SINTESIS-vanguardia.md` | 8 agentes | uno por barrido en `vanguardia/escepticos/`, los siete aplicados (nota al inicio de cada barrido); la síntesis vio 5 apps en capturas de venta | media | listas oficiales y código leídos; interfaces solo por texto; sesgo: Apple y Google premian a quien usa sus tecnologías; los sitios de los premios estaban bloqueados ([R]/[W]) |
 | `escepticos/D-veredicto.md` | escéptico (otro modelo) | — | alta en lo que cruzó con código | 19 errores, 20 marcas, 19 faltas; verificó tamaños, `money()`, `onTimeStreak()`, `inputmode`, barras |
@@ -177,6 +213,6 @@ Sesgos de las fuentes que pesan en el veredicto: las reseñas de tiendas sobre-r
 - **Supuse** que «al nivel» significa «al nivel de las mejores apps que usa o conoce la gente de Costa Rica», no «al nivel de un banco grande»: Homecoming no es banco y la comparación de funciones (conectar banco, pagar) no aplica. Si querías la otra lectura, el veredicto cambia: contra un banco, Homecoming no compite en nada que no sea tono y claridad.
 - **Pesé más** lo medido (palabras, píxeles, contraste, rellenos de barras, etiquetas de accesibilidad leídas) que lo leído en reseñas, y lo leído en reseñas más que los resúmenes del buscador. Por eso el «por debajo» está en cosas con número y el «por encima» en cosas que están o no están en una ficha.
 - **Me corrigió el escéptico en lo más importante:** la primera versión decía que Homecoming hace lo que «ninguna otra» hace, y las propias fuentes traían apps con horas, con plan, con voseo y sin cuenta. Era el sesgo a favor del producto operando; quedó dicho con sus nombres. También bajé jerarquía, tono y modo oscuro a «a la par», porque la definición que yo mismo puse pide una prueba contra la mayoría y no la había.
-- **Dudo** del veredicto sobre toda app de la que no vi pantalla (hasta el 6 oct, la mitad de la tabla; ahora hay capturas de venta, no de adentro). Y dudo de mí mismo al juzgar «pulido»: es gusto, aunque lo apoye en tres estilos de encabezado y 17 esquinas.
+- **Dudo** del veredicto sobre toda app de la que no vi pantalla (hasta que Wilmer abrió los hosts el 6 oct, la mitad de la tabla; ahora hay capturas de venta, no de adentro). Y dudo de mí mismo al juzgar «pulido»: es gusto, aunque lo apoye en tres estilos de encabezado y 17 esquinas.
 - **Skills:** revisé la lista; ninguno aplica (es un informe Markdown, sin página ni gráfico).
 - **Sesgos que pudieron operar:** las fuentes son casi todas en inglés y de EE. UU. y Europa (Apple, Google, blogs de diseño); lo tico y lo latino entró por fichas y reseñas, no por premios ni prensa de diseño, porque eso casi no existe para la región. Mi formación empuja a valorar «menos texto» y «número grande» (estética de Silicon Valley); lo compensé poniendo la densidad como dato y no como meta, y recordando que a tu público le sirve más una frase clara que una cifra sola. Y hay presión a ser agradable con el producto del que trabajo: por eso el «por debajo» va con cifras, el «no sé» va dicho, y el escéptico va citado donde me corrigió.

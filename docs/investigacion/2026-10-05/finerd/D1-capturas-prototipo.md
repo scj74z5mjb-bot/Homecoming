@@ -29,6 +29,72 @@ Todas a 780×1688 px (390×844 con escala 2), salvo las dos de Tu plata entera.
 | `homecoming-ajustes-dia.png` / `-noche.png` | Hoja Ajustes: Cómo te llamo, Lo que te llega al mes, Horas, Lo básico, Día de pago, Ahorro al mes, Idioma, Tema, Tu respaldo, Más. |
 | `homecoming-yapague-dia.png` / `-noche.png` | Hoja «Ya pagué» abierta tocando el botón real de Hoy: monto 140000 ya puesto, intereses 0, fecha, «Bajan ₡140,000 de Tarjeta BAC. Eso son 17 horas a casa.», Anotar el pago. |
 
+![Bienvenida, día](imagenes/homecoming-bienvenida-dia.png)
+*Bienvenida, primera pantalla sin datos, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Bienvenida, noche](imagenes/homecoming-bienvenida-noche.png)
+*Bienvenida, primera pantalla sin datos, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Hoy, día](imagenes/homecoming-hoy-dia.png)
+*Hoy, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Hoy, noche](imagenes/homecoming-hoy-noche.png)
+*Hoy, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Deudas, día](imagenes/homecoming-deudas-dia.png)
+*Deudas, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Deudas, noche](imagenes/homecoming-deudas-noche.png)
+*Deudas, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Tu plata, día](imagenes/homecoming-tuplata-dia.png)
+*Tu plata, primera pantalla, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Tu plata, noche](imagenes/homecoming-tuplata-noche.png)
+*Tu plata, primera pantalla, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Tu plata completa, día](imagenes/homecoming-tuplata-completa-dia.jpg)
+*Tu plata de arriba abajo, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Tu plata completa, noche](imagenes/homecoming-tuplata-completa-noche.jpg)
+*Tu plata de arriba abajo, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Progreso, día](imagenes/homecoming-progreso-dia.png)
+*Progreso, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Progreso, noche](imagenes/homecoming-progreso-noche.png)
+*Progreso, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Armá tu plan, portada, día](imagenes/homecoming-armatuplan-inicio-dia.png)
+*Armá tu plan, portada, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Armá tu plan, portada, noche](imagenes/homecoming-armatuplan-inicio-noche.png)
+*Armá tu plan, portada, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Armá tu plan, paso 1, día](imagenes/homecoming-armatuplan-paso1-dia.png)
+*Armá tu plan, paso 1 de 4, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Armá tu plan, paso 1, noche](imagenes/homecoming-armatuplan-paso1-noche.png)
+*Armá tu plan, paso 1 de 4, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![¿Cuál me conviene?, día](imagenes/homecoming-cualmeconviene-dia.png)
+*Hoja «¿Cuál me conviene?», día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![¿Cuál me conviene?, noche](imagenes/homecoming-cualmeconviene-noche.png)
+*Hoja «¿Cuál me conviene?», noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Ajustes, día](imagenes/homecoming-ajustes-dia.png)
+*Hoja Ajustes, día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Ajustes, noche](imagenes/homecoming-ajustes-noche.png)
+*Hoja Ajustes, noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Ya pagué, día](imagenes/homecoming-yapague-dia.png)
+*Hoja «Ya pagué», día · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
+![Ya pagué, noche](imagenes/homecoming-yapague-noche.png)
+*Hoja «Ya pagué», noche · captura del prototipo v7.55 en Chromium de escritorio · [V]*
+
 Pesos (ls -l, bytes):
 
 ```

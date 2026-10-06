@@ -35,6 +35,15 @@ Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] infer
 - **Wikipedia** (texto crudo con curl): Corporate Memphis, Duolingo, Dave, Yotta, Synapse, Qapital, Flat design, Airbnb, Mailchimp [W].
 - **Buscador**: rediseños de Monzo, Nubank, Cleo, Headspace, Duolingo, Airbnb, Lemonade y Finch [R]. Todos los sitios de origen están bloqueados.
 - **Homecoming**: medí a ojo cuánto ocupa el arte en las capturas de la copia v7.55 y de la maqueta E3 a 390 px (`imagenes/e-comparar-hoy-390-dia.jpg`, `homecoming-bienvenida-dia.png`, `homecoming-progreso-dia.png`) [I medición a ojo].
+
+![Hoy a 390 px, de día](../imagenes/e-comparar-hoy-390-dia.jpg)
+*Hoy de la maqueta E3 a 390 px, de día · captura de Homecoming (Chromium) · [I medición a ojo]*
+
+![Bienvenida de día](../imagenes/homecoming-bienvenida-dia.png)
+*Bienvenida de Homecoming, de día · captura de la copia v7.55 · [I medición a ojo]*
+
+![Progreso de día](../imagenes/homecoming-progreso-dia.png)
+*Progreso de Homecoming, de día · captura de la copia v7.55 · [I medición a ojo]*
 - No instalé apps ni abrí cuentas. No toqué `app/`, `pruebas/`, `servidor/` ni el spec.
 
 ## Imágenes
@@ -43,6 +52,12 @@ Marcas: [V] fuente primaria leída · [R] solo resumen del buscador · [I] infer
 |---|---|---|
 | `imagenes/van-ilustracion-1.jpg` | El ícono de Headspace en los ADA 2023: un punto naranja **un poco irregular**, no un círculo perfecto. Es el ancla que sobrevivió a sus rediseños. | https://developer.apple.com/design/awards/2023/images/headspace_2x.jpg |
 | `imagenes/van-ada-5.jpg` (ya estaba, barrido 1) | Duolingo en los ADA 2023 (ganadora en Delight and Fun y finalista en Social Impact) | https://developer.apple.com/design/awards/2023/images/duolingo_2x.jpg |
+
+![Ícono de Headspace](../imagenes/van-ilustracion-1.jpg)
+*Ícono de Headspace en los ADA 2023, punto naranja un poco irregular · página de premios de Apple*
+
+![Duolingo (ADA 2023)](../imagenes/van-ada-5.jpg)
+*Duolingo en los ADA 2023 · página de premios de Apple*
 
 Las capturas de las apps no se pudieron bajar (`is1-ssl.mzstatic.com`, `play-lh.googleusercontent.com` y `devimages-cdn.apple.com` bloqueados). Son marcas de terceros: solo referencia interna.
 

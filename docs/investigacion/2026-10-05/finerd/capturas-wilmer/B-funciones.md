@@ -29,6 +29,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 ### Imagen 2 · «Let finerd do the boring stuff»
 
 ![finerd, lo aburrido](../imagenes/finerd-tienda-2-aburrido.jpg)
+*Imagen 2 de la ficha de finerd en la App Store: «Let finerd do the boring stuff» · captura que mandó Wilmer*
 
 - Cinco píldoras en mayúsculas, cada una de un color: «CATEGORISATION» (azul), «ADD BY VOICE» (vino), «ORDERS FROM EMAIL» (verde), «LEARNS FROM EDITS» (morado), «RECEIPT SCANNER» (café). [V]
 - Pantalla «Transactions», agrupada por día: «Saturday, 26 September» y «Friday, 25 September». [V] Las fechas calzan con 2026: el 5 oct 2026 es lunes [V captura de Hoy en D1], así que el 26 set es sábado [I, cálculo mío].
@@ -43,6 +44,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 ### Imagen 1 · «Find where money leaks»
 
 ![finerd, presupuesto](../imagenes/finerd-tienda-1-presupuesto.jpg)
+*Imagen 1 de la ficha de finerd en la App Store: «Find where money leaks» · captura que mandó Wilmer*
 
 - Arriba, «July 2026» con flechas a los lados y un menú. [V]
 - Dona verde con «81%». Al lado: «Planned $6,500», «Spent $5,265», «Remaining $1,235» (este en verde). [V] La cuenta cuadra: 5,265 ÷ 6,500 = 81 % y 6,500 − 5,265 = 1,235. [V aritmética]
@@ -67,6 +69,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 ### Imagen 3 · «The most automated money tracker»
 
 ![finerd, flujo](../imagenes/finerd-tienda-3-flujo.jpg)
+*Imagen 3 de la ficha de finerd en la App Store: «The most automated money tracker» · captura que mandó Wilmer*
 
 - Logo de finerd con su mascota (un bicho verde con anteojos que sostiene una tarjeta amarilla con manos azules, delante de la boca). [V] Si la muerde: [I].
 - Pantalla «Cash Flow», un diagrama Sankey (bandas que se reparten). [V]
@@ -80,6 +83,7 @@ Miré cada imagen entera y después recortes a resolución completa (1320×2868)
 ### Imagen 4 · «Track every Apple Pay tap»
 
 ![finerd, Apple Pay](../imagenes/finerd-tienda-4-applepay.jpg)
+*Imagen 4 de la ficha de finerd en la App Store: «Track every Apple Pay tap» · captura que mandó Wilmer*
 
 - Arriba, una tarjeta con el logo de CommBank y una insignia con la forma del ícono de Wallet: «CommBank / Coles / $118.36»; en la esquina, un ícono con la forma del de Atajos. [V lo dibujado; I fuerte que sea un aviso y que los íconos sean Wallet y Atajos, como en A]
 - Una flecha baja a la fila de finerd: logo de Coles, «Coles», «$118.36», canasta y «Groceries». [V]

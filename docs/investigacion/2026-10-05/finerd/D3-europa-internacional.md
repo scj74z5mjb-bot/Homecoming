@@ -49,6 +49,15 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 | `imagenes/eu-finerd-2.jpg` | finerd, deudas entre personas: tarjeta roja «Owes me $103.44» y lista con logo, comercio, subtítulo gris y monto a la derecha | https://finerd.ai/home/shared/feature-debts-tracking.png |
 | `imagenes/eu-fintonic-1.jpg` | Fintonic, anillo del FinScore «700 de 900» en verde | https://www.fintonic.com/src/images/es-ES/finscore-section.png (marketing de Fintonic) |
 
+![finerd Dashboard](imagenes/eu-finerd-1.jpg)
+*finerd, «Dashboard» · imagen de marketing de finerd, no captura de la tienda*
+
+![finerd deudas](imagenes/eu-finerd-2.jpg)
+*finerd, deudas entre personas · finerd.ai*
+
+![Fintonic FinScore](imagenes/eu-fintonic-1.jpg)
+*Fintonic, anillo del FinScore · marketing de Fintonic*
+
 *6 oct: se suman 13 recortes de las capturas de las tiendas (`imagenes/cap-eu-*.jpg`); la lista con su fuente está en «Con capturas».*
 
 ## App por app
@@ -235,7 +244,7 @@ Solo dos apps, porque las demás estaban bloqueadas. Recortes chicos (≤16 KB),
 
 La accesibilidad pesa la etiqueta de la App Store (voluntaria, la llena el desarrollador) y las quejas de las reseñas. Una etiqueta vacía cuenta como «?», no como mala nota.
 
-*Fila de finerd corregida el 6 oct con las 4 capturas de la App Store que mandó Wilmer (`capturas-wilmer/D-interfaz.md`, §7); las demás filas siguen sin capturas.*
+*Fila de finerd corregida el 6 oct con las 4 capturas de la App Store que mandó Wilmer (`capturas-wilmer/D-interfaz.md`, §7); las demás filas siguieron sin capturas hasta el 6 oct; desde entonces, ver la sección «Con capturas».*
 
 *6 oct: las celdas con [V cap] se puntuaron con 3 capturas de la App Store y 3 de Google Play por app (Copilot, solo App Store). Movimiento y primer uso siguen sin verse. Las celdas sin «?» no las cambié, pero las capturas dicen otra cosa en algunas (queda para decidir): con la regla de conteo de «Con capturas», Texto daría Revolut 3 (hoy 2), Monzo 1 (hoy 4: su inicio es el más cargado, 37 palabras y 15 cifras), N26 5 (hoy 3; la cuenta de ahorro da 15 y el inicio, leído a 1290 px en la captura 1 del iPhone, 13), Emma 3 (hoy 2), Fintonic 4 (hoy 3), Monarch 2 (hoy 3), finerd 4 (hoy 3); YNAB queda igual. Fintonic «Jerarquía 2»: el inicio está ordenado y lo grande es el FinScore, no la plata; daría 3. Fintonic «Accesibilidad 1»: las capturas lo apoyan (verde 2,42:1, gris 3,9:1). Monzo, N26, Emma, Fintonic y Monarch solo muestran claro: su «Oscuro» sigue sin verse.*
 
@@ -306,7 +315,7 @@ Todo lo de las dos tablas es [V cap] (visto en las capturas), salvo los juicios 
 | YNAB | Personal: «Never worry about money again», «Find your "Cost to Be Me"», «Make a plan for your spending». | Grises ≥6,9:1 («Funded»); el avance va con palabra además del color. Una captura de Play dice «$4,0000» (error en la venta). | Mezcla: Home claro con degradé, «Edit Plan» oscuro, plan claro. | La única con dibujo propio: billetes verdes que vuelan y trazos; emoji por categoría. |
 | Copilot | Sobrio: «Private. Safe. Smart.», «powered by AI». | «out of $4,120 budgeted» 4,8:1 (pasa); «View all» y «Categories» 3,1:1 (fallan); pestañas sin elegir («Investments») 2,3:1; rótulos en mayúscula diminutos. | Las 3 oscuras (azul marino). | Píldoras de categoría flotando, emoji en los anillos, sellos de premios. |
 | Monarch | Calmo, con letra con serifa: «Your entire financial life. One clear view.», «A budget that flexes with your life.». | Grises 4,6:1 sobre blanco (pasa) y 4,2:1 sobre crema («CASH», «1 month»: falla); verde del cambio 4,3:1; etiquetas del diagrama de flujo diminutas; barras con palabra («spent», «remaining»). | Las 6 claras (crema y blanco). | Ninguna: logos de bancos y gráficos. |
-| finerd | Para expertos: «The nerdiest way to track your money»; en Play, «The most obsessive finance tracking app». | Subtítulo gris («Electronics», «Fuel or Charging») 1,8:1 en el set de EE. UU. (falla); en las capturas de Wilmer, 5,2–5,5:1. | Las 6 oscuras (verde petróleo). | Logos de comercios, foto de un recibo, fondo de cuadrícula; la mascota solo en el logo. |
+| finerd | Para expertos: «The nerdiest way to track your money»; en Play, «The most obsessive finance tracking app». | Subtítulo gris («Electronics», «Fuel or Charging») 1,8:1 en el set de EE. UU. (falla); en las capturas de Wilmer, 5,1–5,5:1 (el peor par medido en `capturas-wilmer/contraste.md` da 5,10:1). | Las 6 oscuras (verde petróleo). | Logos de comercios, foto de un recibo, fondo de cuadrícula; la mascota solo en el logo. |
 
 ### Qué cambia respecto a lo que se había dicho por texto
 
@@ -317,7 +326,7 @@ Todo lo de las dos tablas es [V cap] (visto en las capturas), salvo los juicios 
 5. **Fintonic:** la letra gris pálida y el verde de 2,4:1 ya no son solo de la web. Dentro de la captura de la app, el «548» usa el mismo verde (2,42:1) y la fecha gris mide 3,9:1 [V cap · I medición]. Y la tienda empuja financiación en 2 de 3 capturas de iPhone.
 6. **Contraste:** los grises de Monzo y Monarch sobre blanco pasan con lo justo (4,6:1), pero no todo pasa: en Monzo, los montos verdes sobre blanco miden 2,2:1 y «Balance» sobre rojo 2,8:1; en Monarch, el gris sobre crema baja a 4,2:1 [I medición]. Emma (montos de colores 2,1–2,4:1 y pestañas 2,2:1), Copilot («View all», 3,1:1; pestañas sin elegir, 2,3:1), Revolut («House deposit» sobre la foto, 3,1:1), Fintonic (punto 5; además el enlace azul «+ Información», 3,9:1), finerd EE. UU. (1,8:1) y el verde de Monzo sobre verde pálido (1,5:1) fallan en algo visible [I medición; el celeste de Emma, las pestañas de Copilot, Revolut y el enlace de Fintonic los midió el escéptico]. Antes no había medición de ninguna, salvo Fintonic (web) y finerd (web y capturas de Wilmer, ≈5,3:1).
 7. **Ilustración:** antes «no visto» en Monzo, Emma y Monarch. Ahora: Monzo, fotos y chispitas; Emma, logos y el osito; Monarch, nada. YNAB es la única con dibujo propio (billetes que vuelan). Ninguna cuenta una historia con dibujos [V cap].
-8. **finerd tiene más de un set.** El de la App Store de EE. UU. (marcas de EE. UU., «$4,620» grande, gris 1,8:1) no es el que vio Wilmer (marcas australianas, rótulo y cifra del mismo tamaño, gris 5,2–5,5:1). En Play salen pantallas en ucraniano con el sello «Від розробників Saldo Finance» («de los creadores de Saldo Finance») [V cap]. Lo que se diga de la jerarquía de finerd depende del set. El set cambia con el idioma de la ficha: la App Store de Costa Rica en inglés muestra el de Australia y Reino Unido (el que vio Wilmer); en español muestra otro, con marcas mexicanas (BBVA, Soriana, OXXO Gas) [V cap, escéptico].
+8. **finerd tiene más de un set.** El de la App Store de EE. UU. (marcas de EE. UU., «$4,620» grande, gris 1,8:1) no es el que vio Wilmer (marcas australianas, rótulo y cifra del mismo tamaño, gris 5,1–5,5:1). En Play salen pantallas en ucraniano con el sello «Від розробників Saldo Finance» («de los creadores de Saldo Finance») [V cap]. Lo que se diga de la jerarquía de finerd depende del set. El set cambia con el idioma de la ficha: la App Store de Costa Rica en inglés muestra el de Australia y Reino Unido (el que vio Wilmer); en español muestra otro, con marcas mexicanas (BBVA, Soriana, OXXO Gas) [V cap, escéptico].
 9. **N26:** botones y pestañas solo con íconos, sin nombre [V cap]. No se sabía.
 10. **YNAB:** una captura de Play dice «$4,0000» [V cap]; a ellos también se les pasan errores en la venta.
 
@@ -340,6 +349,45 @@ Recortes chicos (≤420 px de ancho, JPG calidad 80), solo para referencia. No v
 | `imagenes/cap-eu-monarch-1.jpg` | 376×670 · 27 KB | Monarch: «Accounts» claro, «$748,606», gráfico de área, cuentas con logos de bancos. App Store US, captura 1. | https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4b/ed/3e/4bed3e57-9102-9dca-f510-34b59f343870/Frame_1400002678.jpg/600x1299bb.jpg |
 | `imagenes/cap-eu-finerd-1.jpg` | 420×727 · 30 KB | finerd, set de EE. UU.: «Expenses» oscuro, «$4,620» con «↘ 2%», dona con 9 porcentajes. App Store US, captura 1. | https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/82/1f/0a/821f0a1e-17d4-47da-e5d8-cfa7aa83f0f9/Screen_1.jpg/600x1298bb.jpg |
 | `imagenes/cap-eu-finerd-2.jpg` | 420×750 · 29 KB | finerd, set de EE. UU.: «Transactions», logos, comercio, categoría en gris muy oscuro (1,8:1) y monto a la derecha. App Store US, captura 2. | https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/0d/06/100d0679-5f8d-3d8e-b0a4-d2b42b8670fd/Screen_2.jpg/600x1298bb.jpg |
+
+![Revolut](imagenes/cap-eu-revolut-1.jpg)
+*Revolut, inicio con «House deposit» · captura de la tienda App Store UK*
+
+![Monzo](imagenes/cap-eu-monzo-1.jpg)
+*Monzo, inicio claro con tarjeta roja · captura de la tienda App Store UK*
+
+![N26](imagenes/cap-eu-n26-1.jpg)
+*N26, «Dein Kontostand» · captura de la tienda Google Play DE*
+
+![Emma](imagenes/cap-eu-emma-1.jpg)
+*Emma, inicio «Feed» · capturas 1 y 2 de la tienda App Store UK*
+
+![Emma](imagenes/cap-eu-emma-2.jpg)
+*Emma, «Subscriptions» · captura de la tienda App Store UK*
+
+![Fintonic](imagenes/cap-eu-fintonic-1.jpg)
+*Fintonic, inicio con FinScore · captura de la tienda App Store ES*
+
+![Fintonic](imagenes/cap-eu-fintonic-2.jpg)
+*Fintonic, «¿Cuánto quieres?» · captura de la tienda App Store ES*
+
+![YNAB](imagenes/cap-eu-ynab-1.jpg)
+*YNAB, plan de agosto · captura de la tienda App Store US*
+
+![YNAB](imagenes/cap-eu-ynab-2.jpg)
+*YNAB, «Edit Plan» oscuro · captura de la tienda App Store US*
+
+![Copilot](imagenes/cap-eu-copilot-1.jpg)
+*Copilot, Dashboard oscuro · captura de la tienda App Store US*
+
+![Monarch](imagenes/cap-eu-monarch-1.jpg)
+*Monarch, «Accounts» · captura de la tienda App Store US*
+
+![finerd](imagenes/cap-eu-finerd-1.jpg)
+*finerd, «Expenses» oscuro · captura de la tienda App Store US*
+
+![finerd](imagenes/cap-eu-finerd-2.jpg)
+*finerd, «Transactions» · captura de la tienda App Store US*
 
 Fichas de donde salen (bajadas con curl el 6 oct): apps.apple.com/gb (Revolut id932493382, Monzo id1052238659, Emma id1270062373), /de (N26 id956857223), /es (Fintonic id672220319), /us (YNAB id1010865877, Copilot id1447330651, Monarch id1459319842, finerd id6743011710); play.google.com: com.revolut.revolut, co.uk.getmondo, com.emmaprod (gl=gb), de.number26.android (gl=de), com.fintonic (gl=es), com.youneedabudget.evergreen.app, com.monarchmoney.mobile, com.finerd.app (gl=us).
 
@@ -391,7 +439,7 @@ Fichas de donde salen (bajadas con curl el 6 oct): apps.apple.com/gb (Revolut id
 - Si los botones miden 44 px: no lo pude medir en ninguna. No comprobado en iPhone.
   - *6 oct: las capturas no sirven para medirlo: vienen escaladas y metidas en afiches.*
 - Las mediciones de contraste de finerd y Fintonic son sobre imágenes de marketing, no sobre la app.
-  - *6 oct: ahora hay mediciones en capturas de las tiendas de las nueve. Siguen siendo imágenes de venta, no la app en un teléfono; y el gris de finerd cambia según el set (1,8:1 en EE. UU., 5,2–5,5:1 en las de Wilmer).*
+  - *6 oct: ahora hay mediciones en capturas de las tiendas de las nueve. Siguen siendo imágenes de venta, no la app en un teléfono; y el gris de finerd cambia según el set (1,8:1 en EE. UU., 5,1–5,5:1 en las de Wilmer).*
 - La nota de Monarch en Play: la página no la mostró en el lugar de siempre.
 - Si Fintonic tiene modo oscuro.
   - *6 oct: sus 6 capturas son claras; sigue sin saberse.*

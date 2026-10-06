@@ -2,7 +2,7 @@
 
 Para Wilmer. Lo esencial de los cinco frentes, con recomendaciones y lo que no se sabe. Cada afirmación tiene su informe de origen; acá no hay fuentes nuevas. Marcas: [V] fuente primaria leída o medido · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado.
 
-**Cómo se hizo.** Un encargo tuyo (`../encargo-finerd.md`), cinco frentes, 20 agentes en la primera tanda (un informe por tema y un escéptico por informe que intentó refutarlo; sus correcciones ya están aplicadas), 5 para las capturas, 3 para las maquetas, 7 barridos de «vanguardia» con un escéptico cada uno (los siete aplicados) y su síntesis, un escéptico más para D y para E, y dos pasadas del revisor de entrega. Nada se instaló, ninguna cuenta, ningún pago; `app/`, `pruebas/`, `servidor/` y el spec no se tocaron; las maquetas viven en copias. Skills: revisé la lista en cada entregable; ninguno aplica (documentos Markdown, sin página, gráfico ni artefacto). Sobre las marcas: [V] incluye páginas que solo se pudieron leer por un resumen automático cuando el texto entero no bajaba; donde el informe lo sabe, lo dice.
+**Cómo se hizo.** Un encargo tuyo (`../encargo-finerd.md`), cinco frentes, 20 agentes en la primera tanda (un informe por tema y un escéptico por informe que intentó refutarlo; sus correcciones ya están aplicadas), 5 para las capturas, 3 para las maquetas, 7 barridos de «vanguardia» con un escéptico cada uno (los siete aplicados) y su síntesis, un escéptico más para D y para E, y cuatro pasadas del revisor de entrega. Nada se instaló, ninguna cuenta, ningún pago; `app/`, `pruebas/`, `servidor/` y el spec no se tocaron; las maquetas viven en copias. Skills: revisé la lista en cada entregable; ninguno aplica (documentos Markdown, sin página, gráfico ni artefacto). Sobre las marcas: [V] incluye páginas que solo se pudieron leer por un resumen automático cuando el texto entero no bajaba; donde el informe lo sabe, lo dice.
 
 **Dos límites que pesan en todo.** (1) **Hasta que abriste los hosts (6 oct, ~03:00 UTC) no vi ni una captura de las tiendas** (los servidores de imágenes estaban bloqueados y no rodeé el bloqueo): lo visual de 26 apps salió de texto, salvo finerd (tus 4 capturas) y tres bancos ticos (sus guías). Después, capturas de venta de todas: D2, D3 y D4 traen una sección «Con capturas» con las 26 apps (más Tabs, Desdeuda y QuitaAí), con un escéptico por región; lo que cambió va marcado [V cap] en `D-veredicto.md`. Son afiches con datos de ejemplo: no muestran la app por dentro, ni la bienvenida ni el movimiento. (2) **Nada está comprobado en iPhone ni en Android** (no hay teléfonos acá): las automatizaciones, las maquetas y las capturas de Homecoming son de Chromium y del WebKit de Playwright.
 
@@ -35,6 +35,8 @@ Para Wilmer. Lo esencial de los cinco frentes, con recomendaciones y lo que no s
 | Android · MacroDroid/Tasker que lee la notificación y comparte | 0 después de 14–18 toques de configuración | La app de automatización lee **todas** tus notificaciones | Depende de la regla | No | [V/R] no es para el barbero |
 | Android · App nativa (TWA + lector de notificaciones) | 0 | Google y vos | Sí | No | [V ayuda de Google, 6 oct] Play US$25 (cuota única), 12 personas × 14 días para cuentas personales nuevas, verificación con un Android físico (Wilmer usa iPhone), y quizá cuenta de organización por «productos financieros» (si aplica a un plan de deudas: [NV]); leer notificaciones de otras apps cuenta como software espía para Play |
 | Correo | — | Sin servidor nadie puede leer tu correo desde una PWA; con servidor, rompe 6j | — | — | [V] |
+
+*«0» toques = se anota sin que nadie confirme: rompe «nada se guarda sin un toque» (6j); por eso esos caminos se descartan aunque sean los únicos con cero. Los demás cuentan siempre el toque de confirmar.*
 
 **Ojo con los toques** (siempre contando el de confirmar): hoy «Ya pagué» ya son 2 toques (la hoja viene llena; «Anotar el pago»). Ninguno de estos caminos ahorra toques; lo que traen es el monto real, la fecha y los pagos que no son la cuota.
 
@@ -92,6 +94,18 @@ Ocho, numeradas como en `B-funciones.md` §3; todas sin servidor, sin cuenta, si
 | Lo peor | más palabras que hoy en la primera pantalla (48); la tarifa por hora se va; tarjetas casi invisibles de día; su CSS toca toda la app | pierde el arte (0/0/1 dibujos); rompe más pruebas (al menos 9); gesto escondido | esconde deudas; «Ya pagué» bajo las pestañas en SE 2016; pide arte |
 | Horas, estimadas por cada agente [I] | 9–13 | 22–32 | 13–18 + arte |
 | Verificado [V, y repetido por el escéptico] | tokens, arte, paridad, sw.js intactos; 18/18 sin desborde ni errores; pruebas del repo: fallan 4 de 11 comparables (6 en total) | igual; fallan 7 de 11 (al menos 9 en total) | igual; 12/18 (las 6 son las tarjetas 2 y 3 del carrusel, a propósito); fallan 4 de 11 (7 en total) |
+
+![Comparar: Deudas, 390, día](imagenes/e-comparar-deudas-390-dia.jpg)
+*Comparación de las tres direcciones, pantalla Deudas a 390 px de día · maqueta propia*
+
+![Comparar: Hoy, 390, día](imagenes/e-comparar-hoy-390-dia.jpg)
+*Comparación de las tres direcciones, pantalla Hoy a 390 px de día · maqueta propia*
+
+![Comparar: Hoy, 390, noche](imagenes/e-comparar-hoy-390-noche.jpg)
+*Comparación de las tres direcciones, pantalla Hoy a 390 px de noche · maqueta propia*
+
+![Comparar: Tu plata, 390, día](imagenes/e-comparar-plata-390-dia.jpg)
+*Comparación de las tres direcciones, pantalla Tu plata a 390 px de día · maqueta propia*
 
 Recomendación (criterio, no dato) [I]: E1 base, con condiciones (devolverle a Hoy la tarifa por hora, el aviso de tasa y la línea de cuotas; limitar su CSS a las tres pestañas; «Tu plan» a 32 px; y las horas como la cifra grande de Hoy, que ninguna de las tres maqueta y 6l D2-A ya decidió: antes de elegir, probar con 5 personas qué pregunta trae la gente al abrir); E3 solo cuando todo el mes está pagado (vanguardia 7: el arte ocupa el espacio que lo urgente no usa); E2 como referencia de filas. Las tres pierden una línea de cuotas y muestran un «% pagado» nuevo que nadie reimplementó aparte (regla 10). Decisiones que piden: barra de avance por deuda en la pestaña o, como propone B, primero en la hoja y después de cuadrar con el estado de cuenta; tarjetas sin borde (1,06:1 de día); rótulos en minúscula o mayúscula; qué se va de la vista en Hoy; iconos dibujados en código (regla 8); «Ya pagué» albaricoque o azul; «¿Cómo funciona?» arriba o al final; regla de redondeo del porcentaje.
 

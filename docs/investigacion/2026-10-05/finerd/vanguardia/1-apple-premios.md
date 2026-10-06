@@ -52,6 +52,24 @@ No instalé ninguna app. Todo lo de la interfaz sale de textos (Apple, fichas de
 | `imagenes/van-ada-5.jpg` | Duolingo (ADA 2023) | https://developer.apple.com/design/awards/2023/images/duolingo_2x.jpg |
 | `imagenes/van-ada-6.jpg` | Harvee (ADA 2026) | https://developer.apple.com/design/awards/2026/images/harvee_2x.png |
 
+![ADA grug (ADA 2026)](../imagenes/van-ada-1.jpg)
+*grug (ADA 2026) · ícono de la página de premios de Apple Design Awards*
+
+![ADA Gentler Streak, Yorhart (ADA 2024)](../imagenes/van-ada-2.jpg)
+*Gentler Streak, Yorhart (ADA 2024) · ícono de la página de premios de Apple Design Awards*
+
+![ADA Bears Gratitude (ADA 2024)](../imagenes/van-ada-3.jpg)
+*Bears Gratitude (ADA 2024) · ícono de la página de premios de Apple Design Awards*
+
+![ADA Katha Room (ADA 2026)](../imagenes/van-ada-4.jpg)
+*Katha Room (ADA 2026) · ícono de la página de premios de Apple Design Awards*
+
+![ADA Duolingo (ADA 2023)](../imagenes/van-ada-5.jpg)
+*Duolingo (ADA 2023) · ícono de la página de premios de Apple Design Awards*
+
+![ADA Harvee (ADA 2026)](../imagenes/van-ada-6.jpg)
+*Harvee (ADA 2026) · ícono de la página de premios de Apple Design Awards*
+
 Son marcas de terceros. Quedan solo como referencia interna; no van a la app.
 
 ---

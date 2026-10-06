@@ -49,6 +49,33 @@ Ojo: las pantallas de BCR vienen de una página de ayuda sin fecha; por la barra
 | `imagenes/cr-bcr-1.jpg` | BCR: inicio de sesión con foto de Río Celeste de fondo; abajo «Informativo · Ingreso · SINPE Móvil» | https://www.bancobcr.com/wps/portal/bcr/bancobcr/soporte/ayuda/afiliacion_desde_bcrmovil/ |
 | `imagenes/cr-bcr-2.jpg` | BCR: formulario de registro (tipo de identificación, IBAN, reglamento) | misma página |
 
+![Popular: inicio](imagenes/cr-bpdc-1.jpg)
+*Popular: inicio con la lista de cuentas y la barra con BP+ · guía «Transferencias a Cuentas Propias», p. 2 · [V]*
+
+![Popular: comprobante](imagenes/cr-bpdc-2.jpg)
+*Popular: comprobante de transferencia tipo tiquete · misma guía, p. 5 · [V]*
+
+![Popular: anuncio del comprobante](imagenes/cr-bpdc-3.jpg)
+*Popular: anuncio del comprobante de SINPE Móvil con el menú de compartir · sitio del banco, 13/03/2026 · [V]*
+
+![Popular: inicio de sesión](imagenes/cr-bpdc-4.jpg)
+*Popular: inicio de sesión · sitio del banco · [V]*
+
+![BAC: elegir cuenta](imagenes/cr-bac-1.jpg)
+*BAC: elegir cuenta, monto grande con céntimos chiquitos · página de SINPE Móvil de BAC, paso 5 · [V]*
+
+![BAC: inicio](imagenes/cr-bac-2.jpg)
+*BAC: inicio con productos y barra abajo · misma página, paso 2 · [V]*
+
+![BAC: asociado con éxito](imagenes/cr-bac-3.jpg)
+*BAC: «SINPE Móvil asociado con éxito» · misma página, paso 7 · [V]*
+
+![BCR: inicio de sesión](imagenes/cr-bcr-1.jpg)
+*BCR: inicio de sesión con foto de Río Celeste · ayuda de afiliación desde BCR Móvil · [V, imagen vieja]*
+
+![BCR: registro](imagenes/cr-bcr-2.jpg)
+*BCR: formulario de registro · misma página · [V]*
+
 Los puntos rojos en las imágenes de BAC son marcas del tutorial (dónde tocar), no parte de la app.
 
 ## Calificaciones (leídas hoy, 2026-10-05)
@@ -261,6 +288,36 @@ Esto define qué le va a parecer «normal» a nuestro público. Para cada cosa d
 | DAVIbank | Formularios de una cosa por pantalla: «Retiro sin tarjeta»; «Seleccione el propósito de su cuenta» con 3 opciones e íconos [V cap]. En el detalle de la tarjeta, **dos formatos de monto en la misma pantalla**: «¢1.200.000.00» y «¢383,082.40»; fechas en estilo inglés, «Feb.09, 2023» (`cap-cr-davibank-1.jpg`) [V cap] | Retiro sin tarjeta: ~34 palabras y 3 cifras, con un aviso de 19 palabras [V cap] | «Total adeudado» arriba, centrado, sobre rojo; el monto va en negrita y del mismo tamaño que el nombre; lo demás en filas, rótulo a la izquierda y dato a la derecha [V cap] | Usted. En la pantalla: «Ingrese el detalle», «Seleccione el propósito de su cuenta» [V cap]. En los títulos de venta, usted («Comparta», «Retire», «Ponga su tarjeta en espera», «Construya sus sueños») y uno en tú: «Con nuestra app, lleva el banco en el bolsillo» [V cap] |
 | Coopenae | Lista de productos, nombre a la izquierda y saldo a la derecha; menú en lista simple con letra grande (`cap-cr-coopenae-1.jpg`) [V cap, captura de 2021] | «Mis Productos»: ~51 palabras y 15 cifras; cada fila trae colones, dólares y cuántas activas e inactivas [V cap] | Saldo a la derecha en negrita, rótulo gris debajo («Total en Colones») [V cap]. Nada grande | **Tú**, pero sale de una sola frase: «¿Olvidaste tu contraseña?»; «Bienvenidos a Coopenae Virtual» es neutro [V cap, captura de 2021] |
 
+![BAC: inicio](imagenes/cap-cr-bac-1.jpg)
+*BAC: inicio con saldos a la derecha · Google Play, captura 2 · [V cap]*
+
+![BCR: inicio](imagenes/cap-cr-bcr-1.jpg)
+*BCR: inicio con ₡636.676,33 (recorte, captura vieja) · App Store, captura 2 · [V cap]*
+
+![BCR: sobres](imagenes/cap-cr-bcr-2.jpg)
+*BCR: sobres y barra con botón rojo al centro · App Store, captura 3 · [V cap]*
+
+![BN: comprobante](imagenes/cap-cr-bn-1.jpg)
+*BN: comprobante con ✓ · App Store, captura 5 · [V cap]*
+
+![BN: ingreso](imagenes/cap-cr-bn-2.jpg)
+*BN: ingreso con «¿Olvidó su contraseña?» y «Afíliese» · App Store, captura 1 · [V cap]*
+
+![Popular: inicio](imagenes/cap-cr-bpdc-1.jpg)
+*Popular: inicio con acordeones · Google Play, captura 3 · [V cap]*
+
+![Davivienda: inicio](imagenes/cap-cr-davivienda-1.jpg)
+*Davivienda: inicio con anuncio con foto y tipo de cambio · App Store, captura 1 · [V cap]*
+
+![Promerica: inicio](imagenes/cap-cr-promerica-1.jpg)
+*Promerica: cifra grande y «Transferir o pagar» · App Store, captura 1 · [V cap]*
+
+![DAVIbank: detalle de tarjeta](imagenes/cap-cr-davibank-1.jpg)
+*DAVIbank: detalle de tarjeta con dos formatos de monto · App Store, captura 5 · [V cap]*
+
+![Coopenae: Mis Productos](imagenes/cap-cr-coopenae-1.jpg)
+*Coopenae: «Mis Productos» con saldos a la derecha (2021) · App Store, captura 2 · [V cap]*
+
 ### Lo que se ve en los bancos (2 de 2: accesibilidad, oscuro, primer uso, barra, ilustración)
 
 El contraste lo medí en la captura comprimida, tomando el 5 % más oscuro del texto contra la mediana del fondo; no es una medición en el teléfono [I]. El escéptico repitió la medida con el mismo método y le dio 5,0 y 5,6 (BAC), 3,7 (Coopenae) y 7,7 (DAVIbank): cambia según el recuadro que se elija [I, medido].
@@ -275,6 +332,9 @@ El contraste lo medí en la captura comprimida, tomando el 5 % más oscuro del t
 | Promerica | Negro sobre blanco, cifra grande, letra mediana [V cap] | Claras [V cap] | Ingreso: «Bienvenido a Promerica Móvil», contraseña o firma digital, interruptor de Face ID [V cap] | No sale; el botón principal va en el contenido [V cap] | Imagen de la tarjeta; íconos de línea verdes; sin personas [V cap] |
 | DAVIbank | Gris oscuro con buen contraste (7,9:1 en el aviso [I, medido]), pero letra chica en los formularios [V cap] | Claras [V cap] | «Creación de cuenta» con tres opciones e íconos de color (un chanchito rosado para «Cuenta personal») [V cap] | No sale [V cap] | Foto grande de una mujer en la venta; en una imagen de venta (no en una pantalla de la app), un comprobante dibujado como tiquete con borde dentado y ✓ verde, con una falta: «éxitoso» (`cap-cr-davibank-2.jpg`) [V cap]; su comprobante real: [NV] |
 | Coopenae | Menú con letra grande; rótulos grises a 3,7:1, debajo de lo que se pide para texto chico (4,5:1) [I, medido] | Claras [V cap] | Ingreso con cédula y contraseña, «CREAR USUARIO» y un acceso a «Sinpe Movil» en la misma pantalla de ingreso [V cap] | **4 pestañas iguales** (Productos, Transferencias, Pagos, Más) [V cap] | Foto de una mujer comiendo en el ingreso; íconos de línea [V cap] |
+
+![DAVIbank: imagen de venta](imagenes/cap-cr-davibank-2.jpg)
+*DAVIbank: imagen de venta (no es una pantalla de la app) con comprobante dibujado como tiquete · App Store, captura 2 · [V cap]*
 
 ### Tabs y Desdeuda (la competencia cercana; no son bancos)
 
@@ -292,6 +352,12 @@ No van en la Tabla final: no son bancos y no revisé sus reseñas aquí. Desdeud
 | Barra de abajo | 4 pestañas iguales (Home, Deudas, Inversiones, Ajustes) [V cap] | 4 pestañas iguales (Mi plan, Deudas, Progreso, Ajustes) [V cap] |
 | Ilustración | Ninguna: íconos en cuadritos amarillos [V cap] | **Dibujo de una loma con una bola de nieve que baja hacia una bandera**; «LIQUIDADA» con confeti al pagar una deuda [V cap] |
 | Montos | «¢» (no «₡») y $. Coma de miles en App Store ($135,767.55) y punto de miles en Play (¢192.005.117,76) [V cap]; por qué: [I, el idioma del teléfono] | Solo $, con coma de miles ($31,018.74) [V cap] |
+
+![Desdeuda: Mi plan](imagenes/cap-cr-desdeuda-1.jpg)
+*Desdeuda: «Mi plan» con la fecha de libertad · Google Play, captura 1 · [V cap]*
+
+![Tabs: Deudas](imagenes/cap-cr-tabs-1.jpg)
+*Tabs: «Deudas» en oscuro con número grande amarillo · Google Play, captura 3 · [V cap]*
 
 ### Qué cambia respecto a lo que se dijo por texto
 

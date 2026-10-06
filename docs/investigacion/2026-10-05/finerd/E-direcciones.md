@@ -30,6 +30,18 @@ Las reglas del brief, una por una [V salvo marca]: tokens de `:root` intactos (c
 
 Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.jpg`, `e-comparar-deudas-390-dia.jpg`, `e-comparar-plata-390-dia.jpg` (v7.55 · E1 · E2 · E3, lado a lado, 390 px).
 
+![Hoy a 390 px, día](imagenes/e-comparar-hoy-390-dia.jpg)
+*Hoy a 390 px de día: v7.55, E1, E2 y E3 lado a lado · capturas de las maquetas*
+
+![Hoy a 390 px, noche](imagenes/e-comparar-hoy-390-noche.jpg)
+*Hoy a 390 px de noche: v7.55, E1, E2 y E3 lado a lado · capturas de las maquetas*
+
+![Deudas a 390 px, día](imagenes/e-comparar-deudas-390-dia.jpg)
+*Deudas a 390 px de día: v7.55, E1, E2 y E3 lado a lado · capturas de las maquetas*
+
+![Tu plata a 390 px, día](imagenes/e-comparar-plata-390-dia.jpg)
+*Tu plata a 390 px de día: v7.55, E1, E2 y E3 lado a lado · capturas de las maquetas*
+
 ---
 
 ## E1 · «Un número» (foco y aire)
@@ -41,6 +53,30 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 - Deudas: «Debés en total» a 40 px (no cabe a 56 con 8 cifras), «Tu plan» a 55; las filas de deudas con una barra fina de avance debajo del nombre. **La lista empieza en y = 1315 a 390 (hoy en 1245): en la primera pantalla no se ve ninguna deuda ni ninguna barra**, y Deudas se alarga de 2401 a 2505 px [V esc]. En el repo no hay captura de la barra de E1: se ve en `e-comparar-deudas-390-dia.jpg` solo en E2 y E3.
 - Tu plata: «Lo que te queda» a 56 [V].
 - Rótulos sin mayúsculas sostenidas ni espaciado (ya eran de 14 px); tarjetas sin borde ni sombra, radio 20, 24 px de aire; entrada con fundido de 160 ms escalonado, nada con «reducir movimiento» [V código].
+
+![E1 Hoy 390 día](imagenes/e1-hoy-390-dia.png)
+*Hoy a 390 px de día · maqueta E1 sobre la v7.55*
+
+![E1 Hoy 390 noche](imagenes/e1-hoy-390-noche.png)
+*Hoy a 390 px de noche · maqueta E1 sobre la v7.55*
+
+![E1 Deudas 390 día](imagenes/e1-deudas-390-dia.png)
+*Deudas a 390 px de día · maqueta E1 sobre la v7.55*
+
+![E1 Tu plata 390 día](imagenes/e1-plata-390-dia.png)
+*Tu plata a 390 px de día · maqueta E1 sobre la v7.55*
+
+![E1 Hoy 320 día](imagenes/e1-hoy-320-dia.png)
+*Hoy a 320 px de día · maqueta E1 sobre la v7.55*
+
+![E1 Deudas 320 día](imagenes/e1-deudas-320-dia.png)
+*Deudas a 320 px de día · maqueta E1 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
+
+![E1 Deudas 390 noche](imagenes/e1-deudas-390-noche.png)
+*Deudas a 390 px de noche · maqueta E1 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
+
+![E1 Tu plata 390 noche](imagenes/e1-plata-390-noche.png)
+*Tu plata a 390 px de noche · maqueta E1 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
 
 **Qué cambió.** Un bloque de CSS al final del `<style>` y unas 15 líneas en las funciones que dibujan (`vToday`, `vDebts`, `moneyTop`, `vSavings`); dos ayudantes que solo leen datos. Sin claves nuevas (862/862) [V]. **Ojo: el CSS no está limitado a las tres pestañas**: `.card`, `.eyebrow` y `#view.view-in` cambian toda la app. Progreso pierde los bordes, los rótulos de las hojas pasan a minúscula y el fundido entre pestañas (diseño aprobado en CLAUDE.md) se cambia por la entrada de las tarjetas. Las medidas no se rompen (`margenestest` idéntico, `botonestest` pasa), pero **nadie miró Progreso ni las hojas** [V esc]. E2 y E3 sí limitaron su CSS (`.lstv`, `data-tab`). Detalle: `maquetas/E1/NOTAS.md`.
 
@@ -79,6 +115,30 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 - Tu plata: «Lo que te queda» a 44; «Cuando te pagan» con icono y ✓ en círculo; el ahorro es una fila con el chanchito a 40 px [V].
 - Deslizar una fila de deuda a la izquierda muestra «Ya pagué» (funciona con mouse en Chromium; con dedo, [NV]) [V].
 
+![E2 Hoy 390 día](imagenes/e2-hoy-390-dia.png)
+*Hoy a 390 px de día · maqueta E2 sobre la v7.55*
+
+![E2 Deudas 390 día](imagenes/e2-deudas-390-dia.png)
+*Deudas a 390 px de día · maqueta E2 sobre la v7.55*
+
+![E2 Tu plata 390 noche](imagenes/e2-plata-390-noche.png)
+*Tu plata a 390 px de noche · maqueta E2 sobre la v7.55*
+
+![E2 Hoy 320 día](imagenes/e2-hoy-320-dia.png)
+*Hoy a 320 px de día · maqueta E2 sobre la v7.55*
+
+![E2 Deudas 320 día](imagenes/e2-deudas-320-dia.png)
+*Deudas a 320 px de día · maqueta E2 sobre la v7.55*
+
+![E2 Hoy 390 noche](imagenes/e2-hoy-390-noche.png)
+*Hoy a 390 px de noche · maqueta E2 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
+
+![E2 Deudas 390 noche](imagenes/e2-deudas-390-noche.png)
+*Deudas a 390 px de noche · maqueta E2 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
+
+![E2 Tu plata 390 día](imagenes/e2-plata-390-dia.png)
+*Tu plata a 390 px de día · maqueta E2 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
+
 **Qué cambió.** CSS al final del `<style>`, limitado a `.lstv`; 11 iconos de trazo en `LICO` (3 son los de la barra, **8 nuevos dibujados en código**: reloj, calendario, más, ayuda, billetera, lista, pastel, check); `lrow()` y `debtPct()`; `vToday`, `vDebts`, `moneyTop`, `vSavings`; un oyente de `pointerdown/move`. Una clave nueva en los dos idiomas (`until_to`, 863/863) [V]. Pega pedazos en dos lugares: la fila de deuda (`due_day` · `per_mo_amt`) y la fila de gastos del año (mes · «₡X al mes») [V esc]. Detalle: `maquetas/E2/NOTAS.md`.
 
 **Pros**
@@ -115,6 +175,30 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 - Deudas: «Debés en total» igual; debajo, «Tus deudas» como carrusel con `scroll-snap`: una tarjeta por deuda al 86 % del ancho (301 px a 390), franja de 6 px con el color de su pedazo del anillo (mismo orden que en `shTotal`), nombre, saldo a 32 px, «toca pagar el 5», barra de 4 px y «28% pagado»; puntitos y «+ Agregar una deuda». La primera deuda sube de y = 1245 a 498 y la página baja de 2401 a 2226 px [V esc].
 - Tu plata: «Lo que te queda» con la mesa y la billetera de fondo; la franja del dibujo es más baja que en Hoy (32 % del ancho; a menos de 360 px, 24 %), para que el consejo del recorrido cupiera. **A 390 la billetera queda cortada arriba, el borde de la mesa pasa debajo de «LO QUE TE QUEDA» y las patas quedan junto a «₡41,292»** [V esc].
 - Parallax de 10 px al bajar (nada con «reducir movimiento»); el arte es provisional (el existente estirado) [V código].
+
+![E3 Hoy 390 día](imagenes/e3-hoy-390-dia.png)
+*Hoy a 390 px de día · maqueta E3 sobre la v7.55*
+
+![E3 Hoy 390 noche](imagenes/e3-hoy-390-noche.png)
+*Hoy a 390 px de noche · maqueta E3 sobre la v7.55*
+
+![E3 Deudas 390 día](imagenes/e3-deudas-390-dia.png)
+*Deudas a 390 px de día · maqueta E3 sobre la v7.55*
+
+![E3 Tu plata 390 día](imagenes/e3-plata-390-dia.png)
+*Tu plata a 390 px de día · maqueta E3 sobre la v7.55*
+
+![E3 Deudas 320 día](imagenes/e3-deudas-320-dia.png)
+*Deudas a 320 px de día · maqueta E3 sobre la v7.55*
+
+![E3 Hoy 320 día](imagenes/e3-hoy-320-dia.png)
+*Hoy a 320 px de día · maqueta E3 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
+
+![E3 Deudas 390 noche](imagenes/e3-deudas-390-noche.png)
+*Deudas a 390 px de noche · maqueta E3 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
+
+![E3 Tu plata 390 noche](imagenes/e3-plata-390-noche.png)
+*Tu plata a 390 px de noche · maqueta E3 sobre la v7.55 · sin cita en el texto; se muestra por completitud*
 
 **Qué cambió.** CSS al final del `<style>`, limitado por `data-tab`; `v.dataset.tab` en `render()`; un oyente de scroll pasivo; `vToday`, `vDebts`, `moneyTop`. Una clave nueva en los dos idiomas: `e3_pct` «{pct}% pagado» / «{pct}% paid» (863/863) [V]. Pega `cuo_row · due_day` en las cuotas del carrusel, igual que la base [V esc]. Detalle y prompt de arte: `maquetas/E3/NOTAS.md`.
 
