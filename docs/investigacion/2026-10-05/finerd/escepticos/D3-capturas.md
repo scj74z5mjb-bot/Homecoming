@@ -1,6 +1,6 @@
-# Escéptico · D3, sección «Con capturas (6 oct 2026)»
+# Escéptico · D3, sección «Con capturas (7 oct 2026)»
 
-Fecha: 6 oct 2026 (UTC, según el encargo). Reviso la sección «Con capturas» de `D3-europa-internacional.md` y lo que tocó en el resto del informe (sin commit todavía). No cambié el original.
+Fecha: 7 oct 2026 (UTC, según el encargo). Reviso la sección «Con capturas» de `D3-europa-internacional.md` y lo que tocó en el resto del informe (sin commit todavía). No cambié el original.
 Marcas: [V] fuente primaria leída por mí hoy · [V cap] captura de la tienda vista por mí hoy · [R] solo resumen del buscador · [I] inferencia mía · [I medición] medición mía en píxeles · [NV] no verificado.
 
 ## En corto
@@ -12,7 +12,7 @@ Marcas: [V] fuente primaria leída por mí hoy · [V cap] captura de la tienda v
 5. **Emma en Play: lo de «dólares» y «Budgeting» sale de pedir la ficha en inglés genérico (`hl=en`).** Con inglés británico (`hl=en_GB`, Reino Unido) sale en libras, con la barra Feed, Save, Invest, Credit. Esa barra tampoco tiene «Budgeting» y refuerza la queja de la reseña. [V cap]
 6. **finerd: el set cambia con el idioma de la ficha, no con el país.** La App Store de Costa Rica en inglés muestra el mismo set que Australia y Reino Unido, el que vio Wilmer. En español muestra otro, con marcas mexicanas (BBVA, Soriana, OXXO Gas, Rappi, DiDi). El informe no lo vio. [V cap]
 7. **Tabla final:** son 14 celdas y no se borró nada. Tres notas no tienen prueba suficiente: Revolut Accesibilidad 5 (hay texto chico sobre la foto a 3,1:1), Copilot Jerarquía 4 (no calza con Monzo 3) y finerd «2–3», que es un rango y no una nota.
-8. **Lo de antes sigue ahí, pero confunde.** La primera viñeta de «Lo esencial» sigue abriendo con «**No pude ver las capturas de las tiendas.**» y «Lo que no sé» con «no vi una sola captura de ellas». Hay una nota del 6 oct debajo, pero quien lee rápido entiende lo contrario. Falta marcarlas como del 5–6 oct.
+8. **Lo de antes sigue ahí, pero confunde.** La primera viñeta de «Lo esencial» sigue abriendo con «**No pude ver las capturas de las tiendas.**» y «Lo que no sé» con «no vi una sola captura de ellas». Hay una nota del 7 oct debajo, pero quien lee rápido entiende lo contrario. Falta marcarlas como del 5–6 oct.
 9. Imágenes: las 13 miden ≤420 px de ancho, pesan 25–48 KB, son JPG de calidad 80 y tienen URL de origen. [V]
 
 ## Tabla: afirmación por afirmación
@@ -42,7 +42,7 @@ Marcas: [V] fuente primaria leída por mí hoy · [V cap] captura de la tienda v
 | 21 | Copilot sigue sin ficha en Play | confirmada | Búsqueda en Play «copilot money budget» (`hl=en&gl=us`): no sale. Sale `de.finanzfluss.copilot`, que es otra app alemana. [V] |
 | 22 | Tabla final: 14 celdas «?» puntuadas como «antes → ahora [V cap]» | confirmada en forma; tres sin prueba suficiente | Son 14: Revolut 3, Monzo 1, N26 2, Emma 1, Copilot 5, Monarch 1, finerd 1. Sin prueba suficiente: **Revolut Accesibilidad 5** (en la captura hay «House deposit» blanco sobre la foto a 3,1:1 y letra legal diminuta; con eso no da la nota máxima); **Copilot Jerarquía 4** (su cifra es relativamente más chica que la de Monzo, que se queda en 3); **finerd «2–3»** (es un rango). Las demás tienen prueba. [V cap · I] |
 | 23 | Lo visto va con [V cap] y no se confunde venta con app | confirmada en general | El aviso «Son capturas de venta» está, y casi todo dice «captura de la app». Se escapa «dentro de la app» en la fila de Fintonic de la tabla final y en «Qué cambia» 1. [V] |
-| 24 | «Lo que no sé» ya no dice que no hay capturas | **refutada en parte** | Las notas del 6 oct están, pero la viñeta sigue abriendo con «no vi una sola captura de ellas». En «Lo esencial» pasa lo mismo con la primera viñeta. «Cómo llegué aquí» también conserva «hace falta ver capturas reales… con un host que sí deje pasar las imágenes» sin marca. [V] |
+| 24 | «Lo que no sé» ya no dice que no hay capturas | **refutada en parte** | Las notas del 7 oct están, pero la viñeta sigue abriendo con «no vi una sola captura de ellas». En «Lo esencial» pasa lo mismo con la primera viñeta. «Cómo llegué aquí» también conserva «hace falta ver capturas reales… con un host que sí deje pasar las imágenes» sin marca. [V] |
 | 25 | No se borró nada de antes | confirmada | `git diff`: 19 líneas quitadas. Las 19 siguen enteras dentro de las nuevas (las filas de la tabla final, celda por celda: el valor viejo queda antes de la «→»). [V] |
 | 26 | Imágenes ≤400 KB, ≤420 px, JPG 80, con URL | confirmada | 13 de 13: 376–420 px de ancho, 25–48 KB, calidad 80 (estimada por la tabla de cuantización). Ojo: las 13 ya están en git desde el commit `7b93ad2`, pero sus URL solo viven en este D3 sin commit. [V] |
 
@@ -78,8 +78,8 @@ Mismo método que el informe: texto = mediana del 5 % de píxeles más alejados 
 Cada texto de la izquierda aparece **una sola vez** en `D3-europa-internacional.md` (lo comprobé con un script). Lo del 5–6 oct no se borra: se marca.
 
 1. «Lo esencial», viñeta del patrón de inicio.
-   - Cambiar: `*6 oct, con las capturas de las tiendas: sí aparece en Revolut, N26, YNAB, Copilot y el FinScore de Fintonic; no en Monzo, Emma ni Monarch [V cap].*`
-   - Por: `*6 oct, con las capturas de las tiendas: sí aparece en Revolut, Monzo, N26, YNAB («Edit Plan») y el FinScore de Fintonic; Copilot y Monarch, a medias (la cifra mide 1,3–1,5 veces la letra de la lista); Emma no en la App Store, sí en el puntaje de crédito de su set de Play del Reino Unido [V cap · I medición del alto de dígito, escéptico D3-capturas].*`
+   - Cambiar: `*7 oct, con las capturas de las tiendas: sí aparece en Revolut, N26, YNAB, Copilot y el FinScore de Fintonic; no en Monzo, Emma ni Monarch [V cap].*`
+   - Por: `*7 oct, con las capturas de las tiendas: sí aparece en Revolut, Monzo, N26, YNAB («Edit Plan») y el FinScore de Fintonic; Copilot y Monarch, a medias (la cifra mide 1,3–1,5 veces la letra de la lista); Emma no en la App Store, sí en el puntaje de crédito de su set de Play del Reino Unido [V cap · I medición del alto de dígito, escéptico D3-capturas].*`
 2. «Lo que se ve», fila de Monzo.
    - Cambiar: `No hay número grande: «£1,234.56» mediano a la derecha de la tarjeta y «Balance» chico debajo.`
    - Por: `Sí: «£1,234.56» es lo más grande del inicio (alto de dígito ≈2,4 veces el de los nombres de la lista y 1,6 veces el de los montos), con «Balance» chico debajo [I medición].`
@@ -138,11 +138,11 @@ Cada texto de la izquierda aparece **una sola vez** en `D3-europa-internacional.
     - Cambiar: `Lo que se diga de la jerarquía de finerd depende del set.`
     - Por: `Lo que se diga de la jerarquía de finerd depende del set. El set cambia con el idioma de la ficha: la App Store de Costa Rica en inglés muestra el de Australia y Reino Unido (el que vio Wilmer); en español muestra otro, con marcas mexicanas (BBVA, Soriana, OXXO Gas) [V cap, escéptico].`
 21. «Lo que estas apps tienen en común», punto 1.
-    - Cambiar: `*6 oct [V cap]: sí lo usan Revolut, N26, YNAB («Edit Plan»), Copilot y el FinScore de Fintonic; no Monzo, Emma ni Monarch.`
-    - Por: `*6 oct [V cap]: sí lo usan Revolut, Monzo, N26, YNAB («Edit Plan») y el FinScore de Fintonic; Copilot y Monarch, a medias; Emma no en la App Store (sí en el puntaje de crédito de su set de Play del Reino Unido).`
+    - Cambiar: `*7 oct [V cap]: sí lo usan Revolut, N26, YNAB («Edit Plan»), Copilot y el FinScore de Fintonic; no Monzo, Emma ni Monarch.`
+    - Por: `*7 oct [V cap]: sí lo usan Revolut, Monzo, N26, YNAB («Edit Plan») y el FinScore de Fintonic; Copilot y Monarch, a medias; Emma no en la App Store (sí en el puntaje de crédito de su set de Play del Reino Unido).`
 22. «Lo que estas apps tienen en común», punto 3.
-    - Cambiar: `*6 oct: visto en las nueve [V cap].*`
-    - Por: `*6 oct: visto en siete de las nueve [V cap]; Copilot usa nombre, etiqueta con emoji y monto, y Fintonic, logo y monto sin subtítulo.*`
+    - Cambiar: `*7 oct: visto en las nueve [V cap].*`
+    - Por: `*7 oct: visto en siete de las nueve [V cap]; Copilot usa nombre, etiqueta con emoji y monto, y Fintonic, logo y monto sin subtítulo.*`
 23. Tabla final, fila de Revolut (Accesibilidad).
     - Cambiar: `| 3 | 5? → 5 [V cap] | 5? → 5 [V cap] | 2 |`
     - Por: `| 3 | 5? → 4 [V cap] | 5? → 5 [V cap] | 2 |` y agregar en su evidencia: «"House deposit" sobre la foto 3,1:1».
@@ -163,13 +163,13 @@ Cada texto de la izquierda aparece **una sola vez** en `D3-europa-internacional.
     - Por: `el set lo decide el idioma pedido (hl), no solo el país: Emma con hl=en salió en dólares y con hl=en_GB, en libras`
 29. «Lo esencial», primera viñeta (marcar, no borrar).
     - Cambiar: `- **No pude ver las capturas de las tiendas.**`
-    - Por: `- *(5–6 oct; superado el 6 oct, ver la nota al final de esta viñeta)* **No pude ver las capturas de las tiendas.**`
+    - Por: `- *(5–6 oct; superado el 7 oct, ver la nota al final de esta viñeta)* **No pude ver las capturas de las tiendas.**`
 30. «Lo que no sé», primera viñeta (marcar, no borrar).
     - Cambiar: `- Cómo se ven de verdad Revolut, Monzo, N26, Emma, YNAB, Copilot y Monarch hoy: no vi una sola captura de ellas.`
-    - Por: `- *(5–6 oct; superado el 6 oct, ver abajo)* Cómo se ven de verdad Revolut, Monzo, N26, Emma, YNAB, Copilot y Monarch hoy: no vi una sola captura de ellas.`
+    - Por: `- *(5–6 oct; superado el 7 oct, ver abajo)* Cómo se ven de verdad Revolut, Monzo, N26, Emma, YNAB, Copilot y Monarch hoy: no vi una sola captura de ellas.`
 31. «Lo que no sé», última viñeta (agregar respuesta parcial).
-    - Cambiar: `- *(6 oct)* Por qué finerd muestra sets distintos según la tienda (EE. UU., el que vio Wilmer, Play en ucraniano) y cuál se parece más a la app de hoy.`
-    - Por: `- *(6 oct)* Por qué finerd muestra sets distintos según la tienda (EE. UU., el que vio Wilmer, Play en ucraniano) y cuál se parece más a la app de hoy. *Respuesta parcial del escéptico: cambia con el idioma de la ficha (Costa Rica en inglés = set de Australia y Reino Unido; Costa Rica en español = set con marcas mexicanas). Cuál se parece más a la app de hoy sigue sin saberse.*`
+    - Cambiar: `- *(7 oct)* Por qué finerd muestra sets distintos según la tienda (EE. UU., el que vio Wilmer, Play en ucraniano) y cuál se parece más a la app de hoy.`
+    - Por: `- *(7 oct)* Por qué finerd muestra sets distintos según la tienda (EE. UU., el que vio Wilmer, Play en ucraniano) y cuál se parece más a la app de hoy. *Respuesta parcial del escéptico: cambia con el idioma de la ficha (Costa Rica en inglés = set de Australia y Reino Unido; Costa Rica en español = set con marcas mexicanas). Cuál se parece más a la app de hoy sigue sin saberse.*`
 
 Si se aplican 1, 15 y 21, conviene revisar que `SINTESIS.md`, `para-wilmer.md` y `D-veredicto.md` no repitan «no en Monzo» ni «en las nueve» (no los revisé: fuera del encargo).
 
@@ -202,6 +202,6 @@ Ninguno en esta revisión. `is1-ssl.mzstatic.com`, `apps.apple.com`, `play.googl
 - **Lo que pesé más.** Lo que se puede repetir con una URL y un recuadro: conteos, contraste y alto. Por eso lo de Monzo, Copilot y la lista de Copilot pesa más que los juicios de claridad.
 - **Dudas.** Los recuadros los elegí a ojo sobre una cuadrícula; mover un recuadro cambia una décima. En los teléfonos inclinados el alto sale inflado. La regla del alto (2,4 contra 1,5) no dice dónde está el corte entre «sí» y «a medias»; lo que sí muestra es que Monzo no puede quedar fuera si N26 y Copilot están dentro. Que Wilmer vea el set en inglés porque su iPhone está en inglés es inferencia [I]. No comprobado en un iPhone real: todo es imagen de venta.
 - **Sesgos.** Como escéptico busqué fallas, y eso pudo llevarme a pedir precisión de más (por ejemplo, en «No hay» → «No se ve»). Repetí el método de contraste del informe, así que comparto sus límites (compresión, antialias). Pesé el set de finerd de Costa Rica porque Homecoming es para Costa Rica; para comparar con Europa importa menos.
-- **Fecha.** El encargo dice 6 oct 2026 (UTC); el reloj del contenedor decía 6 oct. Usé la del encargo.
+- **Fecha.** El encargo dice 7 oct 2026 (UTC); el reloj del contenedor decía 6 oct. Usé la del encargo.
 - **Skills.** Revisé la lista: ninguno aplicaba a un informe en Markdown dentro del repo (no es página publicada, documento compartido, gráfico ni hoja de cálculo). No pasé esto por `revisor-entrega`: es una revisión intermedia del flujo y el que arma el entregable lo hace.
 - No abrí ningún .xlsx, no toqué `app/`, `pruebas/`, `servidor/` ni el spec, no copié nada de otras apps a Homecoming y no hice commit.

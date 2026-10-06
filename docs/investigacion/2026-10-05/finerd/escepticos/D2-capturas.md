@@ -1,6 +1,6 @@
-# Escéptico · D2, sección «Con capturas (6 oct 2026)»
+# Escéptico · D2, sección «Con capturas (7 oct 2026)»
 
-Fecha: 6 oct 2026 según el encargo. Ojo: el reloj del contenedor marca **6 oct 2026, 03:47 UTC** y las 13 imágenes `cap-cr-*.jpg` tienen fecha del 6 oct a las 03:07 UTC. Revisa la sección «Con capturas» de `../D2-costa-rica.md` y lo que esa sección cambió en el resto del informe. No cambié el original.
+Fecha: 7 oct 2026 según el encargo. Ojo: el reloj del contenedor marca **6 oct 2026, 03:47 UTC** y las 13 imágenes `cap-cr-*.jpg` tienen fecha del 6 oct a las 03:07 UTC. Revisa la sección «Con capturas» de `../D2-costa-rica.md` y lo que esa sección cambió en el resto del informe. No cambié el original.
 
 Marcas: [V] fuente primaria leída o imagen vista por mí · [R] solo resumen del buscador · [I] inferencia mía · [NV] no verificado.
 
@@ -13,7 +13,7 @@ Marcas: [V] fuente primaria leída o imagen vista por mí · [R] solo resumen de
 - **El símbolo también cambia y el informe no lo dice.** BAC (en el simulador), DAVIbank (en el detalle de la tarjeta), Coopenae y Tabs escriben «¢», no «₡» [V cap]; DAVIbank usa los dos. El informe copia «₡119,809.66» y «₡192.005.117,76» donde la imagen dice «¢». Y en el carrusel de Promerica hay una pantalla que parece la Cartera del iPhone con «₡30.310,00», punto de miles [V cap; que sea la Cartera: I].
 - **El ✓ de DAVIbank es venta, no app.** El «comprobante dibujado como tiquete» está en una imagen de venta, sostenido sobre una foto. El informe lo pone junto al ✓ de BN como algo que la gente ya ve en su banco.
 - **Notas con poca prueba:** Primer uso 3 de Coopenae sale solo de una pantalla de ingreso de 2021. Texto 4 de BAC no se revisó: con capturas, BAC tiene ~31 palabras y 10 cifras, lo mismo que Promerica y BN, que quedaron en 3.
-- **No borró nada de antes** [V, diff]. Lo de «Lo que no sé» y «Lo corto» está corregido con notas del 6 oct, pero las frases viejas siguen antes de la nota (en «Lo corto», en negrita).
+- **No borró nada de antes** [V, diff]. Lo de «Lo que no sé» y «Lo corto» está corregido con notas del 7 oct, pero las frases viejas siguen antes de la nota (en «Lo corto», en negrita).
 
 ## Afirmación por afirmación
 
@@ -52,9 +52,9 @@ Marcas: [V] fuente primaria leída o imagen vista por mí · [R] solo resumen de
 | Popular: las capturas son las de oct. 2025 | confirmada en la que comparé | `cr-bpdc-4.jpg` (sitio del Popular, oct. 2025) es la misma imagen que la captura 2 de App Store: misma hora 8:54, misma foto [V]. Las otras 5 no las comparé. |
 | Promerica «Pago al día» en verde con ✓; sobres en BCR y Coopenae; los números de BAC no suman | confirmada | Captura 6 de Promerica; captura 3 de BCR; «Sobres de ahorro» de Coopenae; simulador de BAC: 160,666.67 + 3,143.7 ≠ 119,809.66 [V cap]. |
 | Respondieron `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` | confirmada | 200 en los dos hoy [V]. |
-| «Lo que no sé» ya no dice que no hay capturas | a medias | Sigue «No vi ni una pantalla.» con la nota del 6 oct después [V]. En «Lo corto» sigue en negrita «Las capturas de las tiendas no se pudieron ver.». Quien lea solo la negrita entiende lo contrario. |
-| No borró nada de antes | confirmada | El diff quita 31 líneas. 18 quedan enteras al principio de la línea nueva, con la nota del 6 oct agregada. Las otras 13 son filas de tabla: celdas ampliadas o «s/d» cambiadas a nota. Las tablas «App por app» del 6 oct quedan iguales [V, `git diff`]. |
-| Fecha «6 oct» | no pude verificar | Reloj del contenedor: 6 oct 03:47 UTC. Fecha de las imágenes: 6 oct 03:07 UTC (5 oct 21:07 en Costa Rica) [V]. Puede venir del encargo. |
+| «Lo que no sé» ya no dice que no hay capturas | a medias | Sigue «No vi ni una pantalla.» con la nota del 7 oct después [V]. En «Lo corto» sigue en negrita «Las capturas de las tiendas no se pudieron ver.». Quien lea solo la negrita entiende lo contrario. |
+| No borró nada de antes | confirmada | El diff quita 31 líneas. 18 quedan enteras al principio de la línea nueva, con la nota del 7 oct agregada. Las otras 13 son filas de tabla: celdas ampliadas o «s/d» cambiadas a nota. Las tablas «App por app» del 6 oct quedan iguales [V, `git diff`]. |
+| Fecha «7 oct» | no pude verificar | Reloj del contenedor: 6 oct 03:47 UTC. Fecha de las imágenes: 6 oct 03:07 UTC (5 oct 21:07 en Costa Rica) [V]. Puede venir del encargo. |
 | Nada comprobado en iPhone | confirmada | Vale también para esta revisión. |
 
 ## Lo que faltó
@@ -82,7 +82,7 @@ Comprobé con un script que cada texto de la izquierda aparece **una sola vez** 
 9. «Usted: «Le puede interesar», «Aplique ya», «Haga transferencias», «Realice movimientos» [V cap]» → «Usted: «Le puede interesar», «Aplique ya», «Realice movimientos» en la pantalla; «Haga transferencias» es título de venta [V cap]»
 10. «Tú y vos mezclados: «Conoce Tabs: tu ruta para salir de deudas», «Mirá exactamente cuándo terminas de pagar» [V cap].» → «En la app, tú: «Si continúas así», «Si dejas los abonos extra» [V cap]. Tú y vos mezclados solo en los títulos de venta: «Conoce Tabs: tu ruta para salir de deudas», «Mirá exactamente cuándo terminas de pagar» [V cap].»
 11. «Tú: «Debes en total», «Si no sabes la tasa, la estimamos con tus abonos», «Elige tu método» [V cap]» → «Tú: «Debes en total», «Elige tu método», «¿Qué pasa si abonas un poco más?» en la app; «Si no sabes la tasa, la estimamos con tus abonos» es subtítulo de venta [V cap]»
-12. «*6 oct: también BN («¡LISTO CARLOS!» con ✓) y DAVIbank (comprobante dibujado como tiquete con ✓) [V cap].*» → «*6 oct: también BN, dentro de la app («¡LISTO CARLOS!» con ✓) [V cap]. DAVIbank dibuja un comprobante como tiquete con ✓, pero en una imagen de venta, no en una pantalla de la app [V cap]; su comprobante real: [NV].*»
+12. «*7 oct: también BN («¡LISTO CARLOS!» con ✓) y DAVIbank (comprobante dibujado como tiquete con ✓) [V cap].*» → «*7 oct: también BN, dentro de la app («¡LISTO CARLOS!» con ✓) [V cap]. DAVIbank dibuja un comprobante como tiquete con ✓, pero en una imagen de venta, no en una pantalla de la app [V cap]; su comprobante real: [NV].*»
 13. «El ✓ verde de «listo» se repite en BN y DAVIbank, y DAVIbank también dibuja el comprobante como tiquete con borde dentado [V cap].» → «El ✓ verde de «listo» se repite dentro de la app de BN [V cap]. DAVIbank dibuja un comprobante como tiquete con borde dentado y ✓, pero en una imagen de venta, no en una pantalla de su app [V cap].»
 14. «DAVIbank: comprobante dibujado como tiquete, ✓ y «éxitoso»» → «DAVIbank: imagen de venta (no es una pantalla de la app) con un comprobante dibujado como tiquete, ✓ y «éxitoso»»
 15. «El número grande solo sale en el simulador de extrafinanciamiento: «Cuota mensual ₡119,809.66»» → «El número grande solo sale en el simulador de extrafinanciamiento: «Cuota mensual ¢119,809.66», con «¢» y no «₡»»
@@ -96,7 +96,7 @@ Comprobé con un script que cada texto de la izquierda aparece **una sola vez** 
 23. «(Sobres, Transferencias, Tarjetas, Pagos, SINPE Móvil, Depósitos Judiciales) (`cap-cr-bcr-1.jpg`) [V cap, captura vieja]» → «(Sobres, Transferencias, Tarjetas, Pagos, SINPE Móvil, Depósitos Judiciales; entera en la captura original, el recorte `cap-cr-bcr-1.jpg` solo muestra la parte de arriba) [V cap, captura vieja]»
 24. «Desdeuda no parece tica: usa $, quincenas y un «crédito de tienda» al 63 % [I].» → «Desdeuda no parece tica: usa $, un «crédito de tienda» al 63 % y «Compra en cuotas sin intereses» [I]. Las quincenas no son pista: aquí también se paga por quincena.»
 25. «y bola de nieve y avalancha con su fecha y sus intereses [V cap]» → «y cuatro métodos con su fecha y sus intereses: bola de nieve, avalancha, «Libera pagos» y «Tu orden» [V cap]; además, una pantalla «Mi progreso» con lo que falta, el porcentaje y una curva [V cap]»
-26. «1. **Las capturas de las tiendas no se pudieron ver.**» → «1. *(5 oct; superado el 6 oct, ver la nota al final de este punto)* **Las capturas de las tiendas no se pudieron ver.**»
+26. «1. **Las capturas de las tiendas no se pudieron ver.**» → «1. *(5 oct; superado el 7 oct, ver la nota al final de este punto)* **Las capturas de las tiendas no se pudieron ver.**»
 27. «- Cómo se ven hoy BN, Davivienda, Promerica, DAVIbank y Coopenae. No vi ni una pantalla.» → «- Cómo se ven hoy BN, Davivienda, Promerica, DAVIbank y Coopenae. El 5 oct no vi ni una pantalla.»
 28. «Lo de «sin nombre» era la pantalla de ingreso.» → «Lo de «sin nombre» era la pantalla de ingreso, con el campo «Usuario» [V, escéptico del 6 oct, paso 1 de la página SINPE de BAC].»
 29. «Saludar con el nombre es común.» → «Saludar con el nombre es común [I].»
@@ -144,7 +144,7 @@ Ninguno bloqueado hoy. `apps.apple.com` (301 y luego 200), `play.google.com`, `i
 
 - **Supuestos:** que el orden de las capturas en el HTML de la ficha es el del carrusel (lo mismo supuso el informe; las 13 citas caen en la posición que dice). Que lo que está dentro del teléfono dibujado es la app y lo de afuera es venta. Que «¢» con una sola raya vertical es el signo de centavo y no una forma de «₡»: lo marqué [I].
 - **Qué pesé más:** lo que se lee dentro de la pantalla del teléfono. Busqué a propósito citas de tono que fueran títulos de venta, porque la regla del encargo es no confundirlas. Medí el contraste y conté palabras otra vez para no aceptar números sin repetirlos.
-- **Dudas:** la Cartera de Promerica la reconozco por la forma (botón «Listo», «Transacciones recientes», el reloj); no lo puedo probar sin un iPhone. El símbolo de BCR no lo distingo bien. Los conteos de palabras dependen de qué se cuenta; mis números difieren poco, salvo Davivienda. La fecha «6 oct» no cuadra con el reloj del contenedor; puede ser del encargo, no del informe.
+- **Dudas:** la Cartera de Promerica la reconozco por la forma (botón «Listo», «Transacciones recientes», el reloj); no lo puedo probar sin un iPhone. El símbolo de BCR no lo distingo bien. Los conteos de palabras dependen de qué se cuenta; mis números difieren poco, salvo Davivienda. La fecha «7 oct» no cuadra con el reloj del contenedor; puede ser del encargo, no del informe.
 - **Sesgos posibles:** como escéptico, tiendo a pesar más lo que falla que lo que se confirma; la mayoría de la sección sí se confirma. Conozco bien el voseo y por eso noto rápido el error de «tu cuenta». También me pesa que BAC es el banco más usado; por eso la omisión del botón central me parece importante, y puede que lo esté agrandando.
 - **Skills:** revisé la lista. Ninguno aplica: es un informe Markdown en `docs/` que pidió el encargo, no una página ni un documento para compartir; no hay gráfico (`dataviz` no aplica) ni página (`artifact-design` no aplica).
 - **Revisión independiente:** no pasé esto por `revisor-entrega`; queda para el cierre del flujo (regla 12). Nada de esto está comprobado en un iPhone.
