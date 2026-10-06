@@ -1,38 +1,40 @@
 # Para Wilmer · finerd y Homecoming, en corto
 
-6 oct 2026. Lo largo está en `SINTESIS.md` y en los informes; `LEEME.md` dice qué hay. Nada se construyó: `app/` no se tocó. **No comprobado en iPhone.** Skills: ninguno aplica (documentos).
+6 oct 2026. Lo largo está en `SINTESIS.md` y en los informes; `LEEME.md` dice qué hay. Nada se construyó: `app/` no se tocó. **No comprobado en iPhone ni en Android** (no hay teléfonos acá: todo es documentación y Chromium). Skills: ninguno aplica (documentos). Toques: siempre contando el de confirmar.
 
 ## 1. ¿Se puede copiar lo de anotar pagos solo?
 
 - **finerd no lee el banco.** Un atajo de iPhone manda cada pago con Apple Pay (o, desde iOS 27, el aviso del banco) a su servidor y a OpenAI. Pro, USD 14,99 al mes. Con Wallet solo ve Apple Pay; con el aviso del banco podría ver más: no probado.
-- **iPhone: cero toques, no.** Una web app instalada no recibe nada de otra app. Lo único sin servidor: un atajo que copia el dato y abre Homecoming; vos tocás «Pegar» y confirmás (2–3 toques más uno). Depende de que «Abrir app» de Atajos liste a Homecoming: nadie lo probó.
-- **Android: sí, sin app nativa, pero con 3–4 toques más uno** (mantener el aviso, Compartir, Homecoming, confirmar). Solo Chrome o Samsung Internet; antes, arreglar el `sw.js`.
-- **Hoy «Ya pagué» ya son 2 toques.** Nada de esto ahorra toques: trae el monto real, la fecha y los pagos que no son la cuota.
-- **Cero toques** solo con app nativa (US$99 al año en Apple, US$25 en Google, Mac y revisión) o con un servidor que vea tus montos, que rompe 6j.
-- **Cuánto:** «Pegar lo del banco» + «Por confirmar» son días con pruebas; horas exactas, solo con un plan contra el código. Para la gente: **«la app prepara lo aburrido; vos lo confirmás con un toque»**.
+- **iPhone: cero toques, no.** Una web app instalada no recibe nada de otra app. Lo único sin servidor: un atajo que copia el dato y abre Homecoming; vos tocás «Pegar», el globito y confirmás (3 toques; 4 si hay que elegir la deuda). Depende de que «Abrir app» de Atajos liste a Homecoming: nadie lo probó.
+- **Android: sí, sin app nativa, pero con 4 toques** (mantener el SMS o el correo, Compartir, Homecoming, confirmar; 5 si hay que elegir la deuda). Solo Chrome o Samsung Internet; antes, arreglar el `sw.js`.
+- **Hoy «Ya pagué» ya son 2 toques** (abrir la hoja llena, «Anotar el pago»). Nada de esto ahorra toques: trae el monto real, la fecha y los pagos que no son la cuota.
+- **Cero toques** solo con app nativa (US$99 al año en Apple, US$25 en Google, Mac y revisión) o con un servidor que vea tus montos, que rompe 6j; en Android también con un automatizador (MacroDroid, Tasker) que lee todas tus notificaciones, 14–18 toques de configuración: no es para el barbero.
+- **Cuánto:** «Pegar lo del banco» + «Por confirmar» son días con pruebas (orden de magnitud mío, sin plan contra el código; horas exactas solo con ese plan). Para la gente: **«la app prepara lo aburrido; vos lo confirmás con un toque»**.
 
 ![finerd en la App Store: «Track every Apple Pay tap»](imagenes/finerd-tienda-4-applepay.jpg)
 *Tu captura 4. Pregunta: ¿me mandás capturas de tu automatización de finerd (disparador y acciones) y la versión de iOS?*
 
-![Camino del portapapeles (esquema; «automático» = si el banco manda el dato)](imagenes/a2-camino-portapapeles.png)
+![Camino del portapapeles (esquema; «automático» = si el banco manda el dato; cuenta 2 toques sin el de confirmar)](imagenes/a2-camino-portapapeles.png)
 *Pregunta: ¿hacés en tu iPhone las pruebas 1, 2 y 4 de A §6 (3 minutos, con captura)? La 2 decide: Atajos → «Abrir app» → ¿aparece Homecoming y abre la app o Safari? Las otras tres (pagar con Apple Pay, una página de prueba que hay que construir, mirar finerd) van después.*
 
 ## 2. Qué más traer (sin servidor, sin cuenta)
 
+Numerados como en `B-funciones.md` §3.
+
 1. «Por confirmar»: lo pegado queda listo; un toque guarda, otro descarta.
-2. Cuadrar con el estado de cuenta una vez al mes, sin culpa (toca el motor: spec y `mathcheck` antes).
-3. Ocultar montos con un toque.
-4. «Cómo se paga» en cada deuda: IBAN con «Copiar».
-5. Recordar nombres («Automercado → comida»), local.
-6. Pegar tu lista de deudas desde Excel, Notas o WhatsApp para arrancar.
-7. Atajos del ícono en Android («Ya pagué», «Pegar aviso»).
-8. Ya está: «Ya pagué» lleno en Hoy; si querés, «¿Ya pagaste? Sí / Otro monto» el día que vence.
+2. Ya está: «Ya pagué» lleno en Hoy; si querés, «¿Ya pagaste? Sí / Otro monto» el día que vence.
+3. Cuadrar con el estado de cuenta una vez al mes, sin culpa (toca el motor: spec y `mathcheck` antes).
+4. Ocultar montos con un toque.
+5. «Cómo se paga» en cada deuda: IBAN con «Copiar».
+6. Recordar nombres («Automercado → comida»), local.
+7. Pegar tu lista de deudas desde Excel, Notas o WhatsApp para arrancar.
+8. Atajos del ícono en Android («Ya pagué», «Pegar aviso»).
 
 No traer: conectar bancos, IA, Siri y widgets (imposible en PWA), suscripciones, inversiones, crédito, varias monedas (propuesta aparte).
 
 ## 3. Idiomas, en tres líneas
 
-finerd pasó a 29 idiomas el 3 de octubre y no se sabe cómo. Homecoming puede ir a más en el mismo archivo (+16 KB por idioma), pero antes hay que limpiar unos 20 lugares que asumen solo español e inglés y los plurales con regex: tercer idioma ≈ 1–2 semanas, los siguientes 3–5 días cada uno. No se construye nada ahora; solo convenciones para el código nuevo (C2 §3) y una decisión: que un respaldo con otro idioma no se rechace entero.
+finerd pasó a 29 idiomas el 3 de octubre y no se sabe cómo. Homecoming puede ir a más en el mismo archivo (+16 KB por idioma), pero antes hay que limpiar unos 20 lugares que asumen solo español e inglés y los plurales con regex: tercer idioma ≈ 1–2 semanas, los siguientes 3–5 días cada uno (estimación de C2, sin plan contra el código). No se construye nada ahora; solo convenciones para el código nuevo (C2 §3) y una decisión: que un respaldo con otro idioma no se rechace entero.
 
 ## 4. ¿Está al nivel? (cinco líneas)
 
@@ -49,13 +51,13 @@ finerd pasó a 29 idiomas el 3 de octubre y no se sabe cómo. Homecoming puede i
 *Pregunta: de las cuatro Hoy, ¿cuál abrirías todos los días? (Las cuatro juntas, más chicas: `e-comparar-hoy-390-dia.jpg`; el texto se lee en las imágenes sueltas.)*
 
 ![E1 · Un número](imagenes/e1-hoy-390-dia.png)
-*E1, 9–13 h estimadas: el cambio más chico y se queda el arte; pero en la primera pantalla hay más palabras que hoy y la tarifa por hora se va de la app. Pregunta: ¿te sirve que Hoy muestre solo el pago y un botón, y que las horas y lo que te queda bajen a dos tarjetas chicas?*
+*E1, 9–13 h estimadas: el cambio más chico y se queda el arte; pero en la primera pantalla hay más palabras que hoy, la tarifa por hora se va de la app y se pierde la línea de cuotas de Hoy. Pregunta: ¿te sirve que Hoy muestre solo el pago y un botón, y que las horas y lo que te queda bajen a dos tarjetas chicas?*
 
 ![E2 · Lista](imagenes/e2-hoy-390-dia.png)
-*E2, 22–32 h estimadas: Hoy cabe en una pantalla y el scroll baja a la mitad; rompe más pruebas. Pregunta: ¿preferís todo en lista como WhatsApp, aunque Hoy, Deudas y Tu plata se queden sin dibujos?*
+*E2, 22–32 h estimadas: Hoy cabe en una pantalla y el scroll baja a la mitad; rompe más pruebas y también pierde la tarifa por hora y la línea de cuotas de Hoy. Pregunta: ¿preferís todo en lista como WhatsApp, aunque Hoy, Deudas y Tu plata se queden sin dibujos?*
 
 ![E3 · Arte adelante, de noche](imagenes/e3-hoy-390-noche.png)
-*E3, 13–18 h estimadas más arte nuevo: la primera pantalla con menos palabras; pero el carrusel esconde deudas, «Ya pagué» queda bajo las pestañas en un iPhone SE de 2016 y se pierde la línea de cuotas. Pregunta: ¿querés el arte al frente, o solo cuando todo el mes está pagado?*
+*E3, 13–18 h estimadas más arte nuevo: la primera pantalla con menos palabras; pero el carrusel esconde deudas, «Ya pagué» queda bajo las pestañas en un iPhone SE de 2016 y se pierde la línea de cuotas de Deudas. Pregunta: ¿querés el arte al frente, o solo cuando todo el mes está pagado?*
 
 ![E3 · Deudas en carrusel](imagenes/e3-deudas-390-dia.png)
 *Pregunta: ¿deudas en tarjetas que se pasan de lado, una por vez, o en lista?*

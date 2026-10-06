@@ -2,9 +2,9 @@
 
 Para Wilmer. Lo esencial de los cinco frentes, con recomendaciones y lo que no se sabe. Cada afirmación tiene su informe de origen; acá no hay fuentes nuevas. Marcas: [V] fuente primaria leída o medido · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado.
 
-**Cómo se hizo.** Un encargo tuyo (`../encargo-finerd.md`), cinco frentes, 20 agentes en la primera tanda (un informe por tema y un escéptico por informe que intentó refutarlo; sus correcciones ya están aplicadas), 5 para las capturas, 3 para las maquetas, 7 barridos de «vanguardia» con sus escépticos, y un escéptico más para D y para E. Nada se instaló, ninguna cuenta, ningún pago; `app/`, `pruebas/`, `servidor/` y el spec no se tocaron; las maquetas viven en copias. Skills: revisé la lista en cada entregable; ninguno aplica (documentos Markdown, sin página, gráfico ni artefacto). Sobre las marcas: [V] incluye páginas que solo se pudieron leer por un resumen automático cuando el texto entero no bajaba; donde el informe lo sabe, lo dice.
+**Cómo se hizo.** Un encargo tuyo (`../encargo-finerd.md`), cinco frentes, 20 agentes en la primera tanda (un informe por tema y un escéptico por informe que intentó refutarlo; sus correcciones ya están aplicadas), 5 para las capturas, 3 para las maquetas, 7 barridos de «vanguardia» con un escéptico cada uno (se aplican a medida que llegan; `LEEME.md` dice cuáles faltan), un escéptico más para D y para E, y dos pasadas del revisor de entrega. Nada se instaló, ninguna cuenta, ningún pago; `app/`, `pruebas/`, `servidor/` y el spec no se tocaron; las maquetas viven en copias. Skills: revisé la lista en cada entregable; ninguno aplica (documentos Markdown, sin página, gráfico ni artefacto). Sobre las marcas: [V] incluye páginas que solo se pudieron leer por un resumen automático cuando el texto entero no bajaba; donde el informe lo sabe, lo dice.
 
-**Dos límites que pesan en todo.** (1) **No vi ni una captura de las tiendas**: `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` están bloqueados y no rodeé el bloqueo; lo visual de 26 apps sale de texto, salvo finerd (tus 4 capturas) y tres bancos ticos (sus guías). (2) **Nada está comprobado en iPhone**: las automatizaciones, las maquetas y las capturas de Homecoming son de Chromium y del WebKit de Playwright.
+**Dos límites que pesan en todo.** (1) **No vi ni una captura de las tiendas**: `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` están bloqueados y no rodeé el bloqueo; lo visual de 26 apps sale de texto, salvo finerd (tus 4 capturas) y tres bancos ticos (sus guías). (2) **Nada está comprobado en iPhone ni en Android** (no hay teléfonos acá): las automatizaciones, las maquetas y las capturas de Homecoming son de Chromium y del WebKit de Playwright.
 
 ---
 
@@ -27,20 +27,20 @@ Para Wilmer. Lo esencial de los cinco frentes, con recomendaciones y lo que no s
 
 | Camino | Toques por pago | Qué ve quién | Robusto si el banco cambia el texto | Choca con 6j («nosotros no la podemos abrir») | Marca |
 |---|---|---|---|---|---|
-| **iPhone · Atajo que copia y abre Homecoming, vos tocás «Pegar»** | 2–3, más el toque de confirmar | Nadie afuera; el texto queda en tu portapapeles un momento | Sí: la app lee monto y nombre; si no entiende, pide el monto | No | [R] que «Abrir app» liste la PWA; probar |
-| iPhone · Atajo que abre un enlace con el dato | — | — | — | — | **Refutado**: abre Safari, no la app instalada [V] |
+| **iPhone · Atajo que copia y abre Homecoming, vos tocás «Pegar»** | 3 contando el de confirmar (botón «Pegar», globito, confirmar); 4 si hay que elegir la deuda | Nadie afuera; el texto queda en tu portapapeles un momento | Sí: la app lee monto y nombre; si no entiende, pide el monto | No | [R] que «Abrir app» liste la PWA; probar |
+| iPhone · Atajo que abre un enlace con el dato | — | — | — | — | **Descartado**: abre Safari, no la app instalada [I desde webkit.org; R la verificación del 28 set; NV en iPhone con iOS 26/27] |
 | iPhone · App nativa con App Intents | 0 | Apple y vos | Sí | No, pero es otro producto: US$99/año, Mac, revisión, quizá cuenta de empresa | [V guías] |
 | iPhone o Android · Buzón en un servidor | 0 | **El servidor ve montos y comercios sin cifrar** | Sí | **Sí**: rompe 6j | [V spec] |
-| **Android · Compartir el SMS o aviso a Homecoming (Web Share Target)** | 3–4 (mantener el mensaje, Compartir, Homecoming), más confirmar | Nadie afuera | Sí | No | [V Chrome/web.dev]; solo Chrome con GMS o Samsung; `sw.js` por arreglar |
+| **Android · Compartir el SMS o el correo a Homecoming (Web Share Target)** | 4 contando el de confirmar (mantener el SMS, Compartir, Homecoming, confirmar); 5 si hay que elegir la deuda | Nadie afuera | Sí | No | [V Chrome/web.dev]; solo Chrome con GMS o Samsung; `sw.js` por arreglar |
 | Android · MacroDroid/Tasker que lee la notificación y comparte | 0 después de 14–18 toques de configuración | La app de automatización lee **todas** tus notificaciones | Depende de la regla | No | [V/R] no es para el barbero |
 | Android · App nativa (TWA + lector de notificaciones) | 0 | Google y vos | Sí | No | [R; support.google.com bloqueado] Play US$25, 12 personas × 14 días |
 | Correo | — | Sin servidor nadie puede leer tu correo desde una PWA; con servidor, rompe 6j | — | — | [V] |
 
-**Ojo con los toques:** hoy «Ya pagué» ya son 2 toques (la hoja viene llena; «Anotar el pago»). Ninguno de estos caminos ahorra toques; lo que traen es el monto real, la fecha y los pagos que no son la cuota.
+**Ojo con los toques** (siempre contando el de confirmar): hoy «Ya pagué» ya son 2 toques (la hoja viene llena; «Anotar el pago»). Ninguno de estos caminos ahorra toques; lo que traen es el monto real, la fecha y los pagos que no son la cuota.
 
 **Dónde cae en Homecoming** (6l R, 6k): un pago de deuda es un «Ya pagué» (la hoja ya viene llena; lo pegado pone monto y fecha reales). Un gasto con Apple Pay **no tiene dónde caer** hoy: Homecoming no anota gastos hasta la fase 2–3 de 6e9 B o el presupuesto PRO. Duplicados: guardar la referencia del banco o monto+fecha+comercio y avisar «Ya anotaste un pago igual hoy». El texto pegado no se guarda; solo el pago.
 
-**Lo que decide todo: 10 minutos en tu iPhone** (A §6): versión de iOS; Atajos → «Abrir app» → ¿aparece Homecoming y abre la app instalada o Safari?; Wallet tras pagar con tu tarjeta tica → ¿comercio y monto?; Automatización → ¿«Transacción», «Notificación», «Mensaje»?; un atajo «Texto → Copiar → Abrir app Homecoming» → ¿sale el globito «Pegar»?; y las capturas de tu automatización de finerd. Si «Abrir app» falla, en iPhone no hay camino sin servidor y la decisión es buzón (rompe 6j), app nativa, o «Pegar».
+**Lo que decide todo: tres pruebas de 3 minutos en tu iPhone, y tres que piden algo más** (A §6; las 1, 2 y 4 se pueden hacer ya; la 3 pide pagar con Apple Pay, la 5 una página de prueba aparte que todavía no existe y la 6 mirar finerd con calma): versión de iOS; Atajos → «Abrir app» → ¿aparece Homecoming y abre la app instalada o Safari?; Wallet tras pagar con tu tarjeta tica → ¿comercio y monto?; Automatización → ¿«Transacción», «Notificación», «Mensaje»?; un atajo «Texto → Copiar → Abrir app Homecoming» → ¿sale el globito «Pegar»?; y las capturas de tu automatización de finerd. Si «Abrir app» falla, en iPhone no hay camino sin servidor y la decisión es buzón (rompe 6j), app nativa, o «Pegar».
 
 **Lo honesto para decirle a la gente:** «La app prepara lo aburrido; vos lo confirmás con un toque.»
 
@@ -48,16 +48,16 @@ Para Wilmer. Lo esencial de los cinco frentes, con recomendaciones y lo que no s
 
 ## B · Qué más traer (`B-funciones.md`)
 
-Ocho, en orden; todas sin servidor, sin cuenta, sin datos afuera; todas pasan por el spec (regla 1):
+Ocho, numeradas como en `B-funciones.md` §3; todas sin servidor, sin cuenta, sin datos afuera; todas pasan por el spec (regla 1):
 
 1. **«Por confirmar»**: lo pegado o compartido queda listo; un toque guarda, otro descarta (la mitad que falta de A). Medio.
-2. **Cuadrar con el estado de cuenta** una vez al mes: «¿Cuánto dice el banco que debés?»; la app corrige sin culpa. Medio; toca el motor (spec y `mathcheck.py` antes).
-3. **Ocultar montos** con un toque (enseñar la app, capturas para la beta, usarla en el bus). Bajo.
-4. **«Cómo se paga» en cada deuda**: IBAN con «Copiar» (nunca el número de tarjeta); si viaja en respaldo y CSV lo decidís vos. Bajo.
-5. **Recordar nombres** («Automercado → comida») local, sin IA. Bajo, después del 1.
-6. **Pegar tu lista de deudas** desde Excel, Notas o WhatsApp para arrancar. Medio; probar con 5 personas.
-7. **Atajos del ícono en Android** (mantener apretado → «Ya pagué» / «Pegar aviso»). Bajo; en iPhone no existe.
-8. (Ya está en v7.55) Hoy con «Ya pagué» lleno; si querés, «¿Ya pagaste? Sí / Otro monto» el día que vence.
+2. (Ya está en v7.55) Hoy con «Ya pagué» lleno; si querés, «¿Ya pagaste? Sí / Otro monto» el día que vence.
+3. **Cuadrar con el estado de cuenta** una vez al mes: «¿Cuánto dice el banco que debés?»; la app corrige sin culpa. Medio; toca el motor (spec y `mathcheck.py` antes).
+4. **Ocultar montos** con un toque (enseñar la app, capturas para la beta, usarla en el bus). Bajo.
+5. **«Cómo se paga» en cada deuda**: IBAN con «Copiar» (nunca el número de tarjeta); si viaja en respaldo y CSV lo decidís vos. Bajo.
+6. **Recordar nombres** («Automercado → comida») local, sin IA. Bajo, después del 1.
+7. **Pegar tu lista de deudas** desde Excel, Notas o WhatsApp para arrancar. Medio; probar con 5 personas.
+8. **Atajos del ícono en Android** (mantener apretado → «Ya pagué» / «Pegar aviso»). Bajo; en iPhone no existe.
 
 **No traer:** conectar bancos, IA para categorías o recibos, Siri/widgets (imposible en PWA), detectar suscripciones, patrimonio e inversiones, adelantos y «construir crédito», negociar cobros, varias monedas (propuesta aparte), cuenta obligatoria. Lección de las reseñas: la automatización que adivina mal da más trabajo.
 
@@ -75,7 +75,7 @@ Ocho, en orden; todas sin servidor, sin cuenta, sin datos afuera; todas pasan po
 
 - **Lo único que no vimos en nadie:** el arte propio tico. Horas (HourSpend), plan de salida (Tabs, Desdeuda, QuitaAí, Ditch), voseo (BN, Promerica, Tabs) y sin cuenta (Tabs, Parker, Spent, tambo., grug) existen por separado; las cinco juntas, en ninguna de las 26 [V fichas · I].
 - **Por encima, con prueba:** una acción a la vista («Ya pagué»; en las capturas de finerd no hay botón de acción), estado con palabra y ✓, y el arte; frente a los bancos ticos, el primer uso sin tokens ni otra app de clave [V].
-- **A la par:** jerarquía (cifra a 33,6 px, como el número grande con rótulo chico que ya es común; en la tienda finerd no lo usa), contraste (todo el texto pasa AA: 6,6:1 día, 9,0:1 noche; finerd 5,1–5,5:1), tono (con las que hablan local; sin probar con personas), modo oscuro (casi todas las internacionales; en CR solo BCR lo anuncia, de los demás no hay dato) [V].
+- **A la par:** jerarquía (cifra a 33,6 px, como el número grande con rótulo chico que ya es común; en la tienda finerd no lo usa), contraste (todo el texto medido pasa AA: 6,6:1 día, 9,0:1 noche; finerd 5,1–5,5:1), tono (con las que hablan local; sin probar con personas), modo oscuro (casi todas las internacionales; en CR solo BCR lo anuncia, de los demás no hay dato) [V].
 - **Por debajo:** más palabras que las imágenes de finerd (47–61 con cifras contra 25 en la captura casi entera: unas 2 veces; solo palabras, 4–6; única comparación medida); densidad (dato, no meta); tres estilos de encabezado y 17 esquinas; horas a 17 px en Hoy; «Más abajo» tapa texto; probablemente el texto grande del sistema (letra fija en 16 px) [V · I/NV lo último]. El avance por deuda no lo muestra ninguna ficha ni reseña que leímos (de las apps de deudas no vimos pantallas): patrón para traer, con dos condiciones (después de cuadrar con el estado de cuenta; la barra vacía mide 1,48:1).
 - **No sé:** movimiento (nadie se ve en imágenes fijas), VoiceOver y el tono con personas [NV].
 - **Lo que premian Apple y Google** (vanguardia 1–2; «seguido», no «cada año»: ningún patrón está probado en los cuatro años de Apple) y lo que suben en las tiendas (3): números con lectura humana, personaje que resume cómo vas, tono sin culpa, una pantalla Hoy, una bienvenida clara y paciente, accesibilidad dicha, arte local, datos en el teléfono (más raro de lo que parece entre las premiadas), «sin Excel» en la ficha (6 de 26), anotar en segundos, apps que se compran de entrada (aunque las más vistas venden suscripción adentro). Ojo: el top de las tiendas mide descargas, no diseño (0 «Editors' Choice» en el top 25 de 14 países). Lo que es moda: Liquid Glass, IA en el teléfono, estética oscura «premium», gamificar el gasto, letra propia y verdes eléctricos (5), 3D de plastilina e identidad con IA (7). Los premios externos cobran: **no pagar premios** (4). Sistemas de diseño (5): Homecoming está igual o mejor en tokens, contraste, letra de lectura y «reducir movimiento»; por debajo en la cifra principal (34 px contra 40–56) y en una guía de tono junta. Lo masivo (6): ya habla el idioma de WhatsApp (5 de 5); le faltan Deshacer donde pasó, un botón para salir de las hojas, palabra junto al sol y al engranaje, y ocultar montos. Ilustración (7): lo que dura es paleta corta más línea, un ancla que no cambia y noche aparte (ya cumple); el dibujo va en momentos, no encima del saldo; umbral para probar: un dibujo por pantalla diaria, ≤ ~20 % (E3 lo toca). *Los escépticos de vanguardia y su síntesis: se aplican cuando lleguen.*
@@ -87,7 +87,7 @@ Ocho, en orden; todas sin servidor, sin cuenta, sin datos afuera; todas pasan po
 
 | | E1 · Un número | E2 · Lista | E3 · Arte adelante |
 |---|---|---|---|
-| Qué | número a 56 px, un botón, lo demás en filas y tarjetas chicas, sin bordes | todo filas tipo WhatsApp; Hoy cabe en una pantalla | arte a todo el ancho en Hoy y Tu plata; deudas en carrusel |
+| Qué | número a 55 px a 390 (se achica con el ancho), un botón, lo demás en filas y tarjetas chicas, sin bordes | todo filas tipo WhatsApp; Hoy cabe en una pantalla | arte a todo el ancho en Hoy y Tu plata; deudas en carrusel |
 | Lo mejor | cambio chico; se queda el arte | familiar; Hoy en una pantalla; scroll a la mitad | identidad; menos palabras en la primera pantalla (30 contra 44) |
 | Lo peor | más palabras que hoy en la primera pantalla (48); la tarifa por hora se va; tarjetas casi invisibles de día; su CSS toca toda la app | pierde el arte (0/0/1 dibujos); rompe más pruebas (al menos 9); gesto escondido | esconde deudas; «Ya pagué» bajo las pestañas en SE 2016; pide arte |
 | Horas, estimadas por cada agente [I] | 9–13 | 22–32 | 13–18 + arte |
@@ -99,11 +99,11 @@ Recomendación (criterio, no dato) [I]: E1 base, con condiciones (devolverle a H
 
 ## Recomendaciones, en orden
 
-1. **Hacé las 6 pruebas de tu iPhone** (A §6) con captura de cada una, y mandá las capturas de tu automatización de finerd. Sin eso, el frente A no se cierra.
-2. **Decidí el principio:** «la app prepara, vos confirmás con un toque». Si lo aceptás, el spec recibe «Pegar lo del banco» + «Por confirmar» (B 1) y, en Android, compartir a Homecoming; el buzón en servidor y la app nativa quedan descartados hasta nuevo aviso.
-3. **Tres cosas chicas para el spec ya** (B 3, 4 y las convenciones de C2 §3): ocultar montos, «cómo se paga» con Copiar, y que el código nuevo no cierre la puerta a más idiomas. Y una decisión de comportamiento: que un respaldo con otro idioma no se rechace entero.
+1. **Hacé las pruebas 1, 2 y 4 de tu iPhone** (A §6; 3 minutos, con captura), y mandá las capturas de tu automatización de finerd. Las otras tres piden algo más (pagar con Apple Pay; una página de prueba que hay que construir; mirar finerd). Sin la 2, el frente A no se cierra.
+2. **Decidí el principio:** «la app prepara, vos confirmás con un toque». Si lo aceptás, el spec recibe «Pegar lo del banco» + «Por confirmar» (ítem 1 de `B-funciones.md`) y, en Android, compartir a Homecoming; el buzón en servidor y la app nativa quedan descartados hasta nuevo aviso.
+3. **Tres cosas chicas para el spec ya** (ítems 4 y 5 de `B-funciones.md` y las convenciones de C2 §3): ocultar montos, «cómo se paga» con Copiar, y que el código nuevo no cierre la puerta a más idiomas. Y una decisión de comportamiento: que un respaldo con otro idioma no se rechace entero.
 4. **Interfaz:** mirá las cuatro imágenes `e-comparar-*` y respondé las 6 preguntas de E. Si E1 te convence, va a spec (6l, nota nueva), después a un enlace de prueba aparte, nunca a tu enlace.
-5. **Capturas de Tabs** y, si querés que D2–D4 tengan imágenes, agregá al acceso a red del entorno `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` (y para vanguardia: `support.apple.com`, `red-dot.org`, `ifdesign.com`, `dandad.org`, `fastcompany.com`, `ux-design-awards.com`, `webbyawards.com`, `awwwards.com`, `m3.material.io`). Se repiten solo los barridos que quedaron en [R].
+5. **Capturas de Tabs** y, si querés que D2–D4 tengan imágenes, agregá al acceso a red del entorno los hosts de `hosts-bloqueados.md` §1 y §2 (si acepta comodines, `*.mzstatic.com` y `*.googleusercontent.com`; si no, los nombres exactos con `www.` donde la lista los trae así). Se repiten solo D2–D4 y los barridos que quedaron en [R].
 6. **No pagar premios de diseño.** Si hay plata para eso, que vaya a probar con 5 personas (D y E lo piden en cuatro lugares).
 7. **Idiomas: nada que construir.** Solo las convenciones, y un tercer idioma cuando haya una persona nativa que lo revise.
 
@@ -126,7 +126,7 @@ Recomendación (criterio, no dato) [I]: E1 base, con condiciones (devolverle a H
 ## Errores de esta investigación (para el registro de `docs/ESTADO.md`)
 
 1. Versiones de finerd corridas una línea en la primera lectura (el `.txt` aplanado de la App Store pone la nota antes del número): A1 y los escépticos lo corrigieron. Regla: leer el HTML (`<li>`: nota → versión → fecha), nunca el texto aplanado.
-2. Tres agentes imprimieron el inicio de la línea `const WEBP=` en su terminal (40, 30 y 20 caracteres; solo el nombre, sin datos de imagen; en ningún informe), aunque el prompt decía cómo ubicarla sin mostrarla. Regla: además de la instrucción, dar el comando exacto (`grep -v '^const WEBP='` o rangos de líneas) y pedir que lo digan si pasa; los tres lo dijeron.
+2. Tres agentes imprimieron el inicio de la línea `const WEBP=` en su terminal (40, 30 y 20 caracteres; solo el nombre, sin datos de imagen; en ningún informe, salvo una cita de 20 caracteres en el escéptico de D), aunque el prompt decía cómo ubicarla sin mostrarla. Regla: además de la instrucción, dar el comando exacto (`grep -v '^const WEBP='` o rangos de líneas) y pedir que lo digan si pasa; los tres lo dijeron.
 3. Una imagen de 573 KB (> 400 KB) salió de D1; se reemplazó por JPG de 391 KB antes de subirla. Regla: `ls -l` con umbral antes de cada commit de imágenes.
 4. Afirmaciones [V] que eran inferencias (ícono de Atajos, «solo correo» del Popular, categoría puesta por finerd): rebajadas a [I]/[NV] por los escépticos. Regla: [V] solo con la fuente abierta y citada en la misma línea.
 5. El escéptico de D4 agotó su cupo de búsquedas y no verificó los [R]. Regla: pedir primero los [R] y después el resto.

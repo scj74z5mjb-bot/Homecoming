@@ -13,7 +13,7 @@ No instalé ninguna app. Todo lo de la interfaz sale de textos (Apple, fichas de
 ## Lo esencial (1 minuto)
 
 1. **En cuatro años de ADA hay una sola app de finanzas: Copilot Money**, finalista de Innovación en 2024 [V]. En los App Store Awards 2023–2025 no hay ninguna [V 2025 · R 2023–2024]. La vanguardia que le sirve a Homecoming no está en las apps de plata. Está en las de salud mental, hábitos y bienestar.
-2. **Lo que Apple premia seguido** (cada punto sale en al menos dos de los cuatro años; ninguno está probado en los cuatro con textos de Apple, salvo accesibilidad, que es una categoría fija) [I, contado de listas [V]]:
+2. **Lo que Apple premia seguido** (cada punto sale en al menos dos de los cuatro años; ninguno está probado en los cuatro con textos de Apple, salvo accesibilidad, que es una categoría fija, y la bienvenida clara y paciente, que sale los cuatro años por la lista de nombres) [I, contado de listas [V]]:
    - números con interpretación humana, no números solos;
    - un personaje cuyo ánimo resume cómo vas;
    - tono amable, sin culpa;

@@ -150,7 +150,7 @@ Para comparar: `imagenes/e-comparar-hoy-390-dia.jpg`, `e-comparar-hoy-390-noche.
 
 | | E1 · Un número | E2 · Lista | E3 · Arte adelante |
 |---|---|---|---|
-| Palabras en la primera pantalla de Hoy a 390 × 844 (hoy 44) [V esc] | **48** | 39 | **30** |
+| Palabras en la primera pantalla de Hoy a 390 × 844 (hoy ≈44; el valor cambia con el método, el orden no) [V esc] | **≈48** | ≈39 | **≈30** |
 | Alto de página a 390 (hoy 1181 / 2401 / 2829) [V esc] | 999 / 2505 / 3003 | **844 / 1059 / 2292** | 1332 / 2226 / 2926 |
 | Hoy cabe en una pantalla a 390 | casi (faltan las dos tarjetas chicas) | sí | no |
 | Dibujos visibles Hoy/Deudas/Tu plata (hoy 2/2/4) [V esc] | 1/2/4 | **0/0/1** | 2/1/4, al frente; pide arte nuevo |
@@ -175,7 +175,7 @@ Dos scripts míos, en `maquetas/`, corridos sobre las tres copias finales [V, co
 - `verificar-maq.py`: la línea `const WEBP=` tiene el mismo md5 que en la v7.55 (ninguna maqueta tocó el arte); los 70 tokens CSS (claro y oscuro) tienen los mismos valores y no hay tokens nuevos ni colores a mano; `I18N.es` e `I18N.en` tienen el mismo número de claves y ninguna suelta (E1 862/862, E2 863/863, E3 863/863); no hay `(?<`; `sw.js` y los demás archivos de `app/` son idénticos (el escéptico revisó también `icons/` y `stk/`). Las tres pasan.
 - `medir-maq.py`: Hoy, Deudas y Tu plata a 320, 360 y 390, día y noche (18 casos por maqueta): `scrollWidth <= innerWidth`, ningún botón, puerta, fila ni número grande fuera de la pantalla, ningún `.big` recortado, cero errores de consola. E1 18/18, E2 18/18, **E3 12/18**: las 6 fallas son Deudas en los tres anchos y los dos temas, por las tarjetas 2 y 3 del carrusel, que viven a la derecha dentro de su contenedor; la medición no sabe distinguirlas (el `botonestest` del repo tampoco).
 - **La medición puede fallar, pero solo se demostró con `.big`:** con `--romper` (número grande a 90 px sin partir), E1 da `scrollWidth` 407, 521 y 474 a 320. En E2 solo falla en 8 de 18 casos, porque el Hoy de E2 no tiene ningún `.big`: para ese Hoy la medición nunca se vio fallar [V esc]. Los agentes también la vieron fallar en lo suyo (E1 56 px fijos → 341; E2 botones 16 px afuera dentro de `<details>`, que después arregló; E3 `overflow:visible` → 766).
-- **Los scripts de `maquetas/` no reproducen las maquetas del todo** [V esc]: `E1/e1edit.py` sobre una copia limpia deja 4 diferencias (factor 0,6 en vez de 0,68, sin `container-type:normal`, sin el rótulo al pie del dibujo, otra barra); los `edit*.py` de E2 dejan fuera el arreglo de `box-sizing`, `.lstv .eyebrow` y `text-wrap`; los de E2 y E3 escriben en rutas absolutas del scratchpad. Las copias completas (5 MB cada una) no están en git. Si una dirección sigue, el primer paso es rehacer su script hasta que reproduzca la copia exacta.
+- **Los scripts de `maquetas/` no reproducen las maquetas del todo** [V esc]: `E1/e1edit.py` sobre una copia limpia deja 4 diferencias (factor 0,6 en vez de 0,68, sin `container-type:normal`, sin el rótulo al pie del dibujo, otra barra); los `edit*.py` de E2 dejan fuera el arreglo de `box-sizing`, `.lstv .eyebrow` y `text-wrap`; los de E2 y E3 escriben en rutas absolutas del scratchpad. Las copias completas (5 MB cada una) no están en git. Los parches `maquetas/E*/index.html.patch` sí reproducen las tres copias (md5 igual, comprobado por el revisor de entrega): si una dirección sigue, se parte del parche, no de los scripts.
 
 `medir-maq.py` solo mide a 844 px de alto: no ve lo de 320 × 568 («Ya pagué» bajo las pestañas), que midieron el agente de E3 y el escéptico a mano. Lo que **no** verifiqué ni el escéptico: el táctil, el gesto de atrás, el lector de pantalla, la letra del iPhone [NV]. Y una cosa que vi y los agentes no: E1 pasa los rótulos a minúsculas con la primera en mayúscula (el brief lo pedía) y E3 los deja en mayúsculas sostenidas; si se mezclan ideas de las dos, hay que elegir una [V capturas].
 
@@ -204,7 +204,7 @@ E3 aporta lo que E1 no: la primera pantalla con menos palabras (30) y la tarjeta
 
 E2 queda como referencia: enseña que Hoy cabe en una pantalla y que el scroll de Deudas puede ser la mitad. Sin arte, Homecoming pierde lo único que D no vio en ninguna app.
 
-Las horas de cada dirección son estimaciones de cada agente y no las verifiqué. Nada de esto se construye sin spec y sin tu visto bueno (regla 1), y lo arriesgado va primero a un enlace de prueba aparte (regla 12).
+Las horas de cada dirección son estimaciones de cada agente y no las verifiqué. El conteo «E1 6, E3 7» mezcla fuentes (lo de `iniciotest` y `qtest` en E3 lo corrió su agente; en E1, el escéptico): por eso digo «por poco» y la recomendación no se apoya en eso. Nada de esto se construye sin spec y sin tu visto bueno (regla 1), y lo arriesgado va primero a un enlace de prueba aparte (regla 12).
 
 ---
 

@@ -1,3 +1,6 @@
+# Necesita, junto a este archivo o en las rutas que trae adentro: las 4 capturas originales de Wilmer (PNG, no están en git),
+# `pares/` con los recortes y `dom/estilos.json` con los estilos de la copia v7.55. Sin eso no corre: queda como registro
+# de cómo se midió (WCAG 2 y APCA) y del control negativo MALO=1. Las rutas absolutas son del scratchpad de la sesión.
 # Contraste WCAG medido en píxeles: capturas de finerd (App Store, iPhone de Wilmer) y de Homecoming (base/, Chromium).
 # Uso: python3 contraste.py            -> imprime JSON y guarda recortes en pares/
 #      MALO=1 python3 contraste.py     -> control negativo: toma el color del texto con la MEDIANA del recorte (método malo);

@@ -2,7 +2,7 @@
 
 Fecha: 2026-10-06. Escrito por el modelo que dirige la investigación, a partir de D1–D4, `capturas-wilmer/D-interfaz.md`, `capturas-wilmer/contraste.md`, `capturas-wilmer/B-funciones.md`, los barridos 1–6 de `vanguardia/` y los escépticos de D2, D3 y D4. Para Wilmer.
 
-*Corregido el 6 oct con el veredicto del escéptico (`escepticos/D-veredicto.md`): 19 errores (6 de lógica), 20 marcas o citas y 19 faltas aplicados. Lo que cambió de fondo: «lo que ninguna otra hace» pasa a «lo único que no vimos en ninguna es el arte tico»; «27 apps» son 26; jerarquía, tono y modo oscuro bajan a «a la par» con la prueba que hay; «avance por deuda» es un patrón para traer, no una falta frente a la mayoría; el Colchón de Nequi sale (ya estaba descartado); «Ya pagué» son dos toques; las rachas «meses al día» sí se rompen; entran HourSpend, Desdeuda, el texto grande del sistema y el teclado de montos. Los barridos de vanguardia todavía no tienen escéptico.*
+*Corregido el 6 oct con el veredicto del escéptico (`escepticos/D-veredicto.md`) y con los de vanguardia a medida que llegan (`LEEME.md` dice cuáles faltan): 19 errores (6 de lógica), 20 marcas o citas y 19 faltas aplicados. Lo que cambió de fondo: «lo que ninguna otra hace» pasa a «lo único que no vimos en ninguna es el arte tico»; «27 apps» son 26; jerarquía, tono y modo oscuro bajan a «a la par» con la prueba que hay; «avance por deuda» es un patrón para traer, no una falta frente a la mayoría; el Colchón de Nequi sale (ya estaba descartado); «Ya pagué» son dos toques; las rachas «meses al día» sí se rompen; entran HourSpend, Desdeuda, el texto grande del sistema y el teclado de montos. *
 
 Marcas: [V] fuente primaria leída o medido en la copia · [R] solo resumen del buscador · [I] inferencia · [NV] no verificado. [W] = Wikipedia.
 
@@ -14,7 +14,7 @@ Marcas: [V] fuente primaria leída o medido en la copia · [R] solo resumen del 
 
 1. **Lo único que no vimos en ninguna de las 26 apps es el arte propio con historia tica** [V fichas]. Lo demás que distingue a Homecoming existe por separado: la deuda en horas (HourSpend, EE. UU. [V]), el plan para salir de la deuda (Tabs en Costa Rica, Desdeuda en español, QuitaAí en Brasil, Ditch y el «Debt Reset» de Cleo en inglés [V fichas]), el voseo (BN, Promerica, Tabs en Play, tambo. [V]) y nada de cuenta ni banco (Tabs, Parker, Spent, tambo., grug, Diquis [V]). **Las cinco cosas juntas no las vimos en ninguna** [I; Tabs y Desdeuda sin ver por dentro].
 2. **Está a la par con las buenas** en jerarquía (una cifra que manda a 33,6 px, como el número grande con rótulo chico que ya es común), contraste (todo el texto medido pasa AA: 6,6:1 de día y 9,0:1 de noche; el gris de finerd 5,1–5,5:1), modo oscuro (casi todas las internacionales lo tienen; de finerd solo se ve oscuro), tono (con las que hablan local) y primer uso (con las apps chicas sin cuenta; por encima de los bancos). Por encima, con prueba: una acción a la vista («Ya pagué»; en las capturas de finerd no hay ningún botón de acción), estado con palabra o ✓, y el arte [V].
-3. **Está por debajo en lo que se pudo medir:** **más palabras por pantalla** que las imágenes de venta de finerd (entre 2 y 6 veces, según qué se cuente y cuánto teléfono muestra cada imagen; contra las demás apps no hay medida) y **pulido** (tres estilos de encabezado, 17 valores de esquinas, las horas a 17 px en Hoy, «Más abajo» que tapa texto) [V]. **Avance por deuda** no lo mostró ninguna otra app: es un patrón para traer, no una falta frente a la mayoría; Homecoming ya muestra el avance total en Progreso [V].
+3. **Está por debajo en lo que se pudo medir:** **más palabras por pantalla** que las imágenes de venta de finerd (entre 2 y 6 veces, según qué se cuente y cuánto teléfono muestra cada imagen; en Hoy, ≈42–46 palabras según el método; contra las demás apps no hay medida) y **pulido** (tres estilos de encabezado, 17 valores de esquinas, las horas a 17 px en Hoy, «Más abajo» que tapa texto) [V]. **Avance por deuda** no lo mostró ninguna otra app: es un patrón para traer, no una falta frente a la mayoría; Homecoming ya muestra el avance total en Progreso [V].
 4. **Probablemente por debajo en texto grande:** la copia fija la letra en 16 px y no sigue el tamaño que la persona elige en el iPhone [I desde el CSS; NV en iPhone]. Y **no sé** cómo está en movimiento (no vi el de nadie: imágenes fijas) [NV].
 5. **La competencia cercana no es finerd.** Por país: **Tabs**, app tica de agosto de 2026 (voseo en Play, colones, sin cuenta, local, Pro ₡3 100 de compra única, «¿y si…?»; #61 de Finanzas en la App Store de Costa Rica a las 18:57 del 5 oct, #72 una hora después; pide iOS 26; habla de «patrimonio neto» y «ROI», o sea, a quien ya sabe algo) [V fichas · I público]. Por funciones: **Desdeuda** (Google Play, en español, bola de nieve y avalancha, «Tu orden», días de pago, sin cuenta, datos en el teléfono; salió el 2 de octubre, 0+ descargas) [V ficha]. Ninguna vista por dentro.
 
@@ -76,9 +76,9 @@ En total, **26 apps distintas** en D2–D4 (Fintonic está en D3 y en D4), más 
 
 ---
 
-## Lo que dicen los premios, las tiendas, los sistemas y lo masivo (vanguardia 1–6; el 7 y los escépticos se agregan cuando lleguen)
+## Lo que dicen los premios, las tiendas, los sistemas, lo masivo y la ilustración (vanguardia 1–7; los escépticos se aplican a medida que llegan)
 
-Lo que se repite en lo premiado por Apple 2023–2026 (en al menos dos de los cuatro años; ninguno en los cuatro, según su escéptico) y Google 2023–2025, en las fichas que suben en 9 países, en los sistemas de diseño leídos y en las guías para gente que no sabe de finanzas ni de teléfonos (CGAP 2016, IDEO.org, NN/g) [V listas y guías · I el patrón]:
+Lo que se repite en lo premiado por Apple 2023–2026 (en al menos dos de los cuatro años; ninguno probado en los cuatro con textos de Apple, salvo accesibilidad, que es categoría fija, y la bienvenida, que sale los cuatro años por la lista de nombres; así lo dejó su escéptico) y Google 2023–2025, en las fichas que suben en 9 países, en los sistemas de diseño leídos y en las guías para gente que no sabe de finanzas ni de teléfonos (CGAP 2016, IDEO.org, NN/g) [V listas y guías · I el patrón]:
 
 | Patrón | Homecoming hoy | Marca |
 |---|---|---|
@@ -121,7 +121,7 @@ Lo que es moda y no prioridad: Liquid Glass, IA dentro del teléfono, resortes d
 
 ## Ideas para el spec (no son cambios; regla 1: spec primero y vos decidís)
 
-1. **Una barra por deuda** (cuánto llevás pagado), en la fila o en la hoja de la deuda (`capturas-wilmer/B-funciones.md`, ítem 9; E1 y E3 la maquetan). Con dos condiciones que trae la fuente: va **después** de cuadrar con el estado de cuenta (porque «Ya pagué» arranca con intereses en 0 y la barra avanzaría de más), y el gris de la barra vacía (1,48:1) no sirve para esto. Mide capital pagado desde que se anotó en la app; el Popular sale «2 %» después de dos cuotas, y tres barras vacías pueden desanimar a quien empieza. Probar con personas antes de ponerla en la pestaña.
+1. **Una barra por deuda** (cuánto llevás pagado), en la fila o en la hoja de la deuda (`capturas-wilmer/B-funciones.md`, ítem 9; las tres maquetas de E la ponen en la pestaña). Con dos condiciones que trae la fuente: va **después** de cuadrar con el estado de cuenta (porque «Ya pagué» arranca con intereses en 0 y la barra avanzaría de más), y el gris de la barra vacía (1,48:1) no sirve para esto. Mide capital pagado desde que se anotó en la app; el Popular sale «2 %» después de dos cuotas, y tres barras vacías pueden desanimar a quien empieza. Probar con personas antes de ponerla en la pestaña.
 2. **Las horas más grandes en Hoy**, como ya dice el spec 6l D2-A; la copia v7.55 las muestra a 17 px (en Progreso ya van grandes).
 3. **Menos palabras antes de la primera tarjeta**: probar con 5 personas sin el subtítulo de pestaña o con «¿Cómo funciona esta pantalla?» al final (E1 lo baja).
 4. **Un solo estilo de encabezado**, una escala de esquinas de 5 o 6 pasos en vez de 17, y que «Más abajo» no tape texto.
@@ -137,7 +137,7 @@ Lo que es moda y no prioridad: Liquid Glass, IA dentro del teléfono, resortes d
 
 ## Lo que no sé
 
-- Cómo se ven Revolut, Monzo, N26, Emma, Nu, Nequi, Yape, Ualá, BN, Davivienda, Promerica, Tabs, Desdeuda y 12 más: sin capturas [NV]. Si agregás `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` al acceso a red del entorno, se repiten solo D2–D4 con imágenes.
+- Cómo se ven Revolut, Monzo, N26, Emma, Nu, Nequi, Yape, Ualá, BN, Davivienda, Promerica, Tabs, Desdeuda y 11 más: sin capturas [NV]. Si agregás `is1-ssl.mzstatic.com` y `play-lh.googleusercontent.com` al acceso a red del entorno, se repiten solo D2–D4 con imágenes.
 - Si finerd tiene modo claro [NV].
 - Cómo se mueve cualquiera de ellas, y cómo se siente el movimiento de Homecoming en un iPhone real [NV].
 - Si Homecoming sigue el texto grande del sistema (inferencia del CSS; se mide en un iPhone en un minuto) y cómo se comporta con VoiceOver [NV].
@@ -157,7 +157,7 @@ Este informe no consulta fuentes nuevas: junta y pesa las de los informes de aba
 | `D3-europa-internacional.md` | agente D3 | `escepticos/D3-europa-intl.md`, aplicadas | media-baja en lo visual | sin capturas salvo finerd; etiquetas de accesibilidad voluntarias |
 | `D4-sudamerica.md` | agente D4 | `escepticos/D4-sudamerica.md`, aplicadas; el escéptico agotó sus búsquedas y no verificó los [R] | media-baja | sin imágenes; notas de Play cambian por país |
 | `capturas-wilmer/D-interfaz.md`, `contraste.md`, `B-funciones.md` | 3 agentes | `capturas-wilmer/esceptico.md`, 41 correcciones aplicadas | alta en lo medido | mediciones sobre tus 4 capturas y la copia v7.55; las capturas son marketing con datos de ejemplo |
-| `vanguardia/1-apple-premios.md` … `6-intuitivo-masivo.md` | 6 agentes | **en camino** (`vanguardia/escepticos/`): todo lo de Tabs, premios, sistemas y CGAP está sin revisión independiente | media | listas oficiales y código leídos; interfaces solo por texto; sesgo: Apple y Google premian a quien usa sus tecnologías; los sitios de los premios estaban bloqueados ([R]/[W]) |
+| `vanguardia/1-apple-premios.md` … `7-ilustracion-identidad.md` | 7 agentes | uno por barrido en `vanguardia/escepticos/`; los que ya llegaron están aplicados (nota al inicio de cada barrido) y `LEEME.md` dice cuáles faltan | media | listas oficiales y código leídos; interfaces solo por texto; sesgo: Apple y Google premian a quien usa sus tecnologías; los sitios de los premios estaban bloqueados ([R]/[W]) |
 | `escepticos/D-veredicto.md` | escéptico (otro modelo) | — | alta en lo que cruzó con código | 19 errores, 20 marcas, 19 faltas; verificó tamaños, `money()`, `onTimeStreak()`, `inputmode`, barras |
 
 Sesgos de las fuentes que pesan en el veredicto: las reseñas de tiendas sobre-representan a la gente enojada; las fichas son marketing; los premios cobran o premian tecnología propia; las capturas de finerd son de venta, con datos de ejemplo; y los informes y sus escépticos son del mismo tipo de agente: si un error viene de la fuente, se hereda.
