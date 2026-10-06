@@ -7,6 +7,7 @@ Encargo de Wilmer: `../encargo-finerd.md`. Rama: `claude/investigacion-finerd`. 
 - `SINTESIS.md` — lo esencial de los cinco frentes, recomendaciones en orden, lo que no se sabe, errores de la investigación.
 - `spec-borrador.md` — solo lo que ya está listo para que Wilmer decida (no toca el spec).
 - `hosts-bloqueados.md` — todos los hosts que algún informe listó como bloqueados, por prioridad, y qué abre cada uno.
+- `A2-apple-verificado.md`, `A3-google-verificado.md`, `C1-blog-finerd-verificado.md` — verificaciones del 7 oct, con los hosts que Wilmer abrió, contra la guía de Atajos de Apple, la ayuda de Google y el blog de finerd: afirmación por afirmación, marca vieja y nueva; sus correcciones ya están aplicadas en A2, A3, A-pagos-solos, C1 y A1 (nota en cursiva en cada uno).
 
 ## Un informe por frente
 | Frente | Informe | De qué sale |

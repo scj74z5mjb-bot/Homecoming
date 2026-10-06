@@ -7,13 +7,15 @@ Nada de esto se probó en un Android real. Wilmer usa iPhone; todo lo de abajo e
 
 *Corregido el 5 oct con el veredicto del escéptico (`escepticos/A3-android.md`): Share Target no puede usar `#`; la verificación de desarrolladores fuera de Play; Samsung Internet como navegador por defecto; marcas [V]/[I] afinadas.*
 
+*Verificado el 7 oct con fuentes que Wilmer abrió (A3-google-verificado.md): 16 cambios.*
+
 - **Compartir a Homecoming sí se puede en Android sin app nativa**, con Web Share Target. Pero solo si la PWA quedó instalada «de verdad» (WebAPK): Chrome con servicios de Google o Samsung Internet en un Samsung. Firefox, Edge, Opera o Chrome sin servicios de Google (Huawei, por ejemplo) solo ponen un acceso directo y **no aparecen en Compartir**. [V MDN y web.dev que solo WebAPK recibe; V BCD para Firefox; I para Edge, Opera y Huawei; BCD dice que Opera Android sí lo soporta desde la 63, sin probar]
 - Lo que llega al compartir un SMS es **solo texto** (campo `text`). El campo `url` llega vacío en Android. [V Chrome]
 - **Una notificación del banco no se puede «compartir»** desde la cortina de notificaciones de Android. Habría que abrir el SMS en Mensajes (o la app del banco) y compartir desde ahí. Muchas apps de banco comparten el comprobante como **imagen**, no como texto. [I]
 - **Riesgo de privacidad que ya existe en el código:** el `sw.js` de v7.55 pide la página a la red primero. Si el texto del banco viene en la dirección (`?text=…` o `?pegar=…`), **ese texto viaja a Netlify** antes de que la app lo lea. Choca con «todo vive en el teléfono». Se arregla en el service worker o usando `#` en vez de `?`. Vale igual para el Atajo de iPhone. [V del código; I la consecuencia]
 - **Abrir una URL con el dato** sirve en Android aunque abra en una pestaña de Chrome y no en la PWA: la PWA instalada y Chrome **comparten el mismo almacenamiento** (localStorage incluido). [V web.dev] Que el enlace abra la PWA y no Chrome en Android 12 o más nuevo: **no lo sé** (ver punto 2). [NV] Ojo: eso vale si el navegador por defecto es Chrome. En un Samsung con Samsung Internet por defecto, el enlace abre ahí, con otro almacenamiento, y la PWA de Chrome no lo ve. [I] Probar.
 - **Automático de verdad** (sin tocar nada) solo con un automatizador (MacroDroid, Tasker) o con una app nativa. Los automatizadores leen la notificación del banco con «acceso a notificaciones». Funcionan, pero **no son para gente común**: unos 14–18 toques de configuración (estimado, sin medir), permisos con advertencias del sistema, y en MacroDroid gratis máximo 5 macros con anuncios. [R los límites de MacroDroid ([V] Play); I los toques]
-- **App nativa (TWA con Bubblewrap + un servicio que lee notificaciones):** posible. Cuenta de Google Play US$25 una vez; cuentas personales nuevas necesitan **12 personas probando 14 días** antes de publicar. Leer SMS está prohibido salvo excepciones (hay una para «manejo de plata por SMS») con formulario; leer notificaciones pide «acceso a notificaciones» y Google revisa que sea función central. [V parcial, R el resto]
+- **App nativa (TWA con Bubblewrap + un servicio que lee notificaciones):** posible. Cuenta de Google Play US$25 una vez; las cuentas personales creadas después del 13 nov 2023 necesitan **12 personas probando 14 días seguidos** y verificar un Android físico (Android 10 o más) antes de publicar. Ojo: Play pide cuenta de **organización** (número D-U-N-S y documentos de empresa) a quien da «productos y servicios financieros»; si un plan de deudas entra ahí, no lo sé. Leer SMS está prohibido salvo excepciones temporales (hay una para «manejo de plata por SMS») con formulario y una revisión que puede tardar semanas; leer notificaciones pide «acceso a notificaciones»; Play no tiene reglas propias para eso, pero cuenta como software espía robar información de las notificaciones de otras apps. [V ayuda de Play, 7 oct; NV si Homecoming cuenta como servicio financiero]
 - Recomendación honesta: en Android, **Share Target por GET con el service worker arreglado** (Share Target no puede usar `#`; el `#` sirve solo para Atajo y automatizadores), o por POST atendido en el service worker, es lo único barato y con las promesas intactas. Lo automático se deja para después de la beta, y solo si la gente lo pide.
 
 ---
@@ -42,7 +44,7 @@ Las páginas de Chrome son viejas: la de Share Target es de 2019-11-08 y la de W
 
 ### Qué llega cuando se comparte un SMS o una notificación
 
-- **SMS desde Google Mensajes:** mantener presionado el mensaje → «Reenviar» (o los tres puntos) abre la hoja de compartir de Android; también está «Copiar». [R 9to5google, 2026-10-01] Lo que llega a la PWA es el cuerpo del mensaje en `text`. [I, por cómo arma Chromium el intento `SEND` con `text/plain`]
+- **SMS desde Google Mensajes:** mantener presionado el mensaje muestra «Reenviar» y «Copiar». Según la ayuda de Google, «Reenviar» comparte el mensaje «con otros contactos o grupos» (se elige un contacto y se envía) y «Copiar» lo pasa al portapapeles; no menciona la hoja de compartir de Android. [V ayuda de Mensajes de Google, 7 oct] Si hay un «Compartir» que lleve a otras apps: [NV], probar en un Android. Lo que llega a la PWA es el cuerpo del mensaje en `text`. [I, por cómo arma Chromium el intento `SEND` con `text/plain`]
 - La plantilla del WebAPK en Chromium registra, por cada `share_target`, un `intent-filter` con `android.intent.action.SEND` y `text/plain` (o los tipos de archivo si se declaran). [V Chromium, `shell_apk/AndroidManifest.xml`]
 - **Notificación del banco:** Android no trae botón «Compartir» en las notificaciones. Hay que abrir el SMS o la app. [I] Si la app del banco comparte el comprobante, casi siempre es una imagen; recibir imágenes obliga a `POST` + `multipart/form-data` y no sirve sin leer la imagen (OCR), que el informe 2026-09-28 ya descartó. [I]
 
@@ -102,13 +104,13 @@ Sitios oficiales bloqueados (macrodroid.com, wiki.macrodroid.com, tasker.joaoapp
 | Descargas | 10 M+, 4,5★, actualizada 8 set 2026 [V Play] | 1 M+, 4,8★, actualizada 24 feb 2026 [V Play] |
 | Disparador por notificación del banco | Sí: «Notification» (filtra por app y por texto); variables `{notification}`, `{not_title}` [R wiki] | Sí: evento «Notification» o el complemento AutoNotification (`%antext`) [R] |
 | Permiso | «Acceso a notificaciones» (pantalla del sistema con advertencia) [R; V que el acceso se da en Ajustes, NotificationListenerService] | Igual [R] |
-| Disparador por SMS | «SMS Received», pide permiso de SMS [R wiki] | «Received Text»; Tasker fue aprobado por Google para usar SMS (excepción para automatizadores) [R XDA, Android Authority] |
+| Disparador por SMS | «SMS Received», pide permiso de SMS [R wiki] | «Received Text»; la política de Play tiene una excepción de SMS para «Device automation» [V ayuda de Play]; que Tasker la tenga aprobada: [R XDA, Android Authority] |
 | Entregar el texto | Abrir sitio web, «HTTP Request», «Send Intent», portapapeles [R] | «Browse URL», «HTTP Request», «Send Intent», «Set Clipboard» [R] |
 
 Notas:
 - **No hace falta el permiso de SMS:** los SMS de Google Mensajes también salen como notificación; con el disparador de notificaciones filtrando por la app de Mensajes y por «SINPE» o el número del banco alcanza. [I] Evita la advertencia de SMS.
 - **Android 15:** apps no confiables que leen notificaciones reciben el contenido **tapado** cuando el sistema detecta un código de un solo uso (OTP). [V Android 15] Un aviso de compra no debería traer OTP; uno de SINPE con código de verificación, sí. [I]
-- **Android 13+ con apps instaladas fuera de una tienda:** el acceso a notificaciones queda bloqueado («Restricted setting») hasta que la persona lo desbloquee en la info de la app. MacroDroid y Tasker desde Play no tienen ese problema. [R]
+- **Android 13+ con apps instaladas fuera de una tienda:** el acceso a notificaciones queda bloqueado («Restricted setting») hasta que la persona lo desbloquee en la info de la app (Ajustes → Apps → la app → Más → «Permitir configuración restringida», Android 13 o más [V ayuda de Android]). Que toque justo el acceso a notificaciones y solo a apps de fuera de una tienda: la ayuda no lo dice [R]. MacroDroid y Tasker desde Play no tienen ese problema. [R]
 - En equipos con poca RAM y Android 10 o anterior, las apps no pueden recibir acceso a notificaciones. [V NotificationListenerService]
 
 **Qué acción sirve para Homecoming:**
@@ -137,15 +139,15 @@ Notas:
 ### Leer notificaciones o SMS desde la app
 
 - **Notificaciones:** `NotificationListenerService`, declarado con el permiso `BIND_NOTIFICATION_LISTENER_SERVICE`. La persona lo enciende en Ajustes del sistema; la app no puede darse el permiso sola. [V Android] El texto viene en los extras de la notificación. [V Android] OTP tapados en Android 15. [V]
-- **SMS:** Google Play limita los permisos de SMS y registro de llamadas: la app tiene que ser la de SMS por defecto, «unless your app satisfies one of the exception cases that appear in the Play Console Help Center». [V Android, «Permissions used only in default handlers»] Entre las excepciones aparece «SMS-based money management — apps that track and manage budget», con un formulario de declaración y revisión. [R; support.google.com bloqueado]
-- **Notificaciones en Play:** la política nueva de «Permissions and APIs that Access Sensitive Information» lista usos permitidos del acceso a notificaciones (relojes, agrupar notificaciones, mostrarlas en otra interfaz). Si «anotar gastos desde avisos del banco» entra: **no lo sé**. [R; NV]
-- Desde el 30 oct 2025 toda app debe llenar la «declaración de funciones financieras» en Play Console. [R]
+- **SMS:** Google Play limita los permisos de SMS y registro de llamadas: la app tiene que ser la de SMS por defecto, «unless your app satisfies one of the exception cases that appear in the Play Console Help Center». [V Android, «Permissions used only in default handlers»] Entre las excepciones aparece «SMS-based money management» («For example, apps that track and manage budget»), con permiso para leer y recibir SMS pero no para mandarlos. Es una excepción **temporal**, solo si «there's currently no alternative method to provide the core functionality», con el formulario de declaración de permisos y una revisión que «may require up to several weeks». Aun con la excepción, una app de presupuesto no puede sacar ni compartir el historial de SMS personales o que no sean financieros. [V ayuda de Play, 7 oct]
+- **Notificaciones en Play:** la política «Permissions and APIs that Access Sensitive Information» no tiene una sección del acceso a notificaciones, ni la vigente ni la vista previa que rige desde el 27 ene 2027; la lista de usos permitidos (relojes, agrupar, mostrarlas en otra interfaz) que traía el resumen no está ahí. [V ayuda de Play, 7 oct; NV de dónde salió el resumen] Lo que sí dice Play: cuenta como software espía «An application that steals information from other apps' notifications», y el acceso a datos sensibles pide aviso destacado y consentimiento. [V] Si «anotar gastos desde avisos del banco» pasa la revisión: **no lo sé**. [NV]
+- Desde el 31 ago 2023 toda app en Play debe llenar la «declaración de funciones financieras» en Play Console, también en prueba cerrada y también si no tiene funciones financieras. [V ayuda de Play, 7 oct; la fecha del 30 oct 2025 era un error]
 
 ### Cuenta, revisión y distribución
 
-- Play cobra **US$25** de registro, una vez. [V, citado en la FAQ de verificación de Android: «similar to Play's $25 registration fee»]
-- Cuentas personales creadas después del 13 nov 2023: **prueba cerrada con 12 personas durante 14 días seguidos** antes de pedir acceso a producción (eran 20; bajó a 12 en dic 2024). [R; support.google.com bloqueado]
-- **Fuera de Play (APK suelto):** desde el 30 set 2026 la verificación se exige solo para instalar desde ciertas tiendas en Brasil, Indonesia, Singapur y Tailandia; el APK suelto y ADB todavía no [V FAQ, 15 jul 2026]; **en 2027 se amplía a todo el mundo** (incluye Costa Rica). Hay cuenta de «distribución limitada» gratis para compartir con **hasta 20 dispositivos** sin identificación; la completa cuesta US$25. [V developer.android.com/developer-verification, FAQ actualizada 2026-06-18] Para una beta de 5–20 personas, la limitada alcanza. [I]
+- Play cobra **US$25** de registro, una vez; no acepta tarjetas prepago. [V ayuda de Play, «Get started with Play Console», 7 oct]
+- Cuentas personales creadas después del 13 nov 2023: **prueba cerrada con 12 personas durante 14 días seguidos** antes de pedir acceso a producción; si alguien se sale y vuelve, sus 14 días empiezan de cero; la revisión «usually takes seven days or less». Además, verificar con la app Play Console un Android físico, sin root, con Android 10 o más (Wilmer usa iPhone). [V ayuda de Play, 7 oct] Que antes eran 20: [R]. Ojo: Play pide cuenta de **organización** a quien da «productos y servicios financieros» (bancos, préstamos, inversión «y otros»), con número D-U-N-S y documentos de una empresa inscrita [V]; si un plan de deudas entra: [NV]. Con cuenta de organización la prueba de 12 × 14 no aplicaría, porque es para cuentas personales [I].
+- **Fuera de Play (APK suelto):** desde el 30 set 2026 la verificación se exige solo para instalar desde ciertas tiendas en Brasil, Indonesia, Singapur y Tailandia; el APK suelto y ADB todavía no [V FAQ, 15 jul 2026]; **en 2027 se amplía a todo el mundo** (incluye Costa Rica). Hay cuenta de «distribución limitada» gratis para compartir con **hasta 20 dispositivos** sin identificación; la completa cuesta US$25. [V developer.android.com/developer-verification, FAQ actualizada 2026-06-18] La ayuda del Android Developer Console agrega: pide verificación en dos pasos y perfil de pagos de Google (nombre legal y dirección), solo sirve con nombres de paquete nuevos, **cada teléfono se autoriza** con un código que se genera en ese teléfono (el enlace para hacerlo vence a los 7 días y la persona confirma que conoce al desarrollador), y el plan no se cambia después. [V ayuda de Android Developer Console, 7 oct] Para una beta de 5–20 personas, la limitada alcanza, con ese paso de más por persona. [I]
 
 ### ¿Choca con «todo vive en el teléfono» y con el respaldo cifrado?
 
@@ -161,7 +163,7 @@ Notas:
 | Camino | Qué configura la persona | Automático o un toque | Qué datos trae | Privacidad | Robustez | Choca con las promesas | Esfuerzo en código | Marca |
 |---|---|---|---|---|---|---|---|---|
 | Pegar (botón «Pegar» + portapapeles) | Nada | 3–4 toques: copiar SMS, abrir, Pegar | Texto que copió | Total | Alta; depende de la regex por banco | No | Bajo (ya estudiado en 2026-09-28) | [I] |
-| Web Share Target por GET | Instalar la PWA desde Chrome o Samsung Internet | 3–4 toques: mantener SMS, Reenviar, Homecoming | Texto del SMS (`text`); `url` vacío | **Hoy no:** el texto va a Netlify por la regla de red primero. Con `sw.js` arreglado: total | Media: no aparece con Firefox, Edge, Huawei ni acceso directo; Samsung Internet con un reporte de bloqueo en Android 14+ | Solo si no se arregla el service worker | Bajo: manifiesto + leer `?text` + arreglo en `sw.js` + pruebas | [V] mecanismo; [I] toques |
+| Web Share Target por GET | Instalar la PWA desde Chrome o Samsung Internet | 3–4 toques: mantener SMS, Reenviar, Homecoming (si Google Mensajes ofrece compartir a otras apps: la ayuda dice que «Reenviar» va a contactos [V]; el resto [NV]) | Texto del SMS (`text`); `url` vacío | **Hoy no:** el texto va a Netlify por la regla de red primero. Con `sw.js` arreglado: total | Media: no aparece con Firefox, Edge, Huawei ni acceso directo; Samsung Internet con un reporte de bloqueo en Android 14+ | Solo si no se arregla el service worker | Bajo: manifiesto + leer `?text` + arreglo en `sw.js` + pruebas | [V] mecanismo; [I] toques |
 | Web Share Target por POST (texto o archivos) | Igual | Igual | Texto o archivos (imagen del comprobante, XML) | Total si el service worker lo atiende | Media-baja: más código en `sw.js`, que ya tuvo regresiones | No | Medio | [V] mecanismo |
 | Abrir URL con el dato (`#pegar=`) desde otra app | Depende de quién abra la URL (automatizador) | — | Texto | Total con `#` | Alta en almacenamiento (compartido con Chrome); si abre PWA o pestaña en Android 12+: [NV] | No | Bajo: leer `location.hash` | [V] almacenamiento; [NV] destino |
 | MacroDroid: notificación → Abrir URL | Instalar MacroDroid, acceso a notificaciones, macro con dirección (14–18 toques) | **Automático**, pero abre la app en cada aviso | Texto de la notificación del banco o de Mensajes | Total con `#`; MacroDroid ve todas las notificaciones (app de terceros con anuncios) | Media: Android mata apps en segundo plano, OTP tapados en Android 15, cambia si el banco cambia el aviso | No en Homecoming; sí suma un tercero que lee todo | Bajo para Homecoming; alto para la persona | [R] |
@@ -169,8 +171,8 @@ Notas:
 | Tasker | Pagar ₡2.200, perfil + tarea + variables | Automático | Igual | Igual | Igual | No | Bajo para Homecoming; muy alto para la persona | [V] precio; [R] resto |
 | Automatizador → HTTP a un servidor | Igual + servidor | Automático, sin abrir nada | Texto | **No**: el texto del banco queda en claro en un servidor | Media | **Sí** («no hay servidor que vea tus datos») | Alto | [I] |
 | TWA (Bubblewrap) sin nada nativo | Instalar desde Play | Igual que Share Target | Igual que Share Target | Total | Alta; si no hay Chrome cae a pestaña o WebView (WebView = otros datos) | No, pero suma una tienda | Medio: Play, firmas, `assetlinks.json` | [V] |
-| TWA + `NotificationListenerService` | Instalar desde Play o APK, acceso a notificaciones | **Automático** | Texto de la notificación | Total si solo pasa el texto a la PWA | Media: OTP tapados, poca RAM con Android ≤10, revisión de Play incierta | No en datos; sí en «la simpleza» y en mantener dos productos | Alto: código Android, US$25, 12 personas × 14 días | [V] API; [R] política |
-| App nativa con permiso de SMS | Igual + aceptar permiso de SMS | Automático | Texto del SMS | Igual | Baja en Play: exige formulario y excepción «money management» | Igual | Alto | [R] |
+| TWA + `NotificationListenerService` | Instalar desde Play o APK, acceso a notificaciones | **Automático** | Texto de la notificación | Total si solo pasa el texto a la PWA | Media: OTP tapados, poca RAM con Android ≤10, revisión de Play incierta | No en datos; sí en «la simpleza» y en mantener dos productos | Alto: código Android, US$25, 12 personas × 14 días y un Android físico (cuenta personal) o D-U-N-S (cuenta de organización) | [V] API; [V] cuota y prueba; [NV] si Play acepta leer avisos del banco |
+| App nativa con permiso de SMS | Igual + aceptar permiso de SMS | Automático | Texto del SMS | Igual | Baja en Play: exige formulario, la excepción temporal «SMS-based money management» y que no haya otra forma | Igual | Alto | [V] política |
 
 ---
 
@@ -209,14 +211,14 @@ Hace falta: un Android con Chrome y servicios de Google (ideal Android 14 o 15; 
 14. **Código de Homecoming v7.55** (`copia/app/sw.js`, `manifest.webmanifest`). Primaria. **Abierto.**
 15. **Wiki de MacroDroid** (trigger Notification, SMS Received, HTTP Request). Del desarrollador. Solo **resumen del buscador** (bloqueado).
 16. **XDA y Android Authority sobre Tasker y permisos de SMS** (2018–2019). Prensa tecnológica, viejo. Solo **resumen**.
-17. **Play Console Help: permisos sensibles, prueba con 12 personas, SMS** (support.google.com). Primaria de Google, pero **solo resumen** (bloqueado). Blogs que repiten la regla de 12 × 14: interés comercial (venden testers).
+17. **Play Console Help: permisos sensibles, prueba con 12 personas, SMS** (support.google.com). Primaria de Google. **Abierta el 7 oct** (ver `A3-google-verificado.md`). Blogs que repiten la regla de 12 × 14: interés comercial (venden testers).
 18. **9to5Google, menú de Google Mensajes (2026-10-01)**. Prensa. Solo **resumen**.
 19. **Notas de prensa sobre «Restricted settings» de Android 13** (XDA, 9to5Google). Solo **resumen**.
 20. **Informe propio 2026-09-28 (`1-captura-y-ocr.md`)**. Base de contexto. Confirmado: Chrome Android 76+, sin Safari. Corregido: «Samsung Internet sigue a Chrome» es un «mirror» de datos, no una prueba; y Share Target exige WebAPK, no basta «agregar a inicio» en cualquier navegador. Corregido también: la línea 148 de ese informe decía que una notificación se puede compartir desde la app del banco; Android no trae Compartir en notificaciones [I]. Y su tabla decía privacidad total: con el `sw.js` de v7.55 no, cuando hay red.
 
 ## Hosts bloqueados
 
-- support.google.com (política de Play, SMS, prueba cerrada) → [R]
+- support.google.com (política de Play, SMS, prueba cerrada) → abierto el 7 oct; lo verificado está en `A3-google-verificado.md`
 - play.google (redirección de play.google.com/about) → [R]
 - chromium.googlesource.com (lo leí por el espejo raw.githubusercontent.com)
 - wiki.macrodroid.com, macrodroidforum.com → [R]
@@ -231,6 +233,8 @@ Hace falta: un Android con Chrome y servicios de Google (ideal Android 14 o 15; 
 - Si Netlify guarda la consulta de la dirección en algún registro visible.
 - El texto exacto que llega al compartir un SMS desde Google Mensajes y desde Samsung Mensajes (¿solo el cuerpo? ¿con remitente?).
 - Si Google Play acepta el acceso a notificaciones para «anotar gastos desde avisos del banco».
+- Si Play cuenta un plan de deudas como «productos y servicios financieros» (cuenta de organización, D-U-N-S).
+- Si Google Mensajes deja compartir un SMS a otra app (la ayuda solo trae «Reenviar» a contactos y «Copiar»).
 - Si MacroDroid codifica el texto para una dirección (tildes, ₡, espacios, `&`).
 - Si el bloqueo de Samsung Internet en Android 14+ sigue hoy.
 - Cuántos Android en Costa Rica no tienen servicios de Google (Huawei) y quedan sin Share Target.
