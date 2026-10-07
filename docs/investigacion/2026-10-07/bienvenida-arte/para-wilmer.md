@@ -30,8 +30,8 @@ Marcas: [V] verificado en la fuente · [V\*] leído con una herramienta que resu
 ![Moodboard tico de F5](imagenes/f5-moodboard-tico.jpg)
 *Arriba, lo aprobado; abajo, referencias de prensa (© de cada medio, solo como referencia). La foto de la romería está como referencia del «caminar a casa», no como imagen para la app: es religiosa y no la pediste.*
 
-![Prueba de tamaño del escéptico de F6](imagenes/f6-esceptico-tamano.jpg)
-*El tarrito y el chanchito a 60, 40 y 29 px, en color, en grises y en silueta. Las filas «mock» son recolores para la prueba, no propuestas. Los lentes se siguen viendo a 29 px; un chanchito pintado también. La juzgó una sola persona.*
+![Tus dos fotos de chanchitos](imagenes/wilmer-chanchitos-1.jpg)
+*Tu foto. Amarillo casi limpio, cara y orejas en rojo anaranjado, y pocas líneas sueltas a mano en verde, rojo y a veces azul oscuro. Las pruebas de la imagen de tamaño del escéptico (bandas diagonales, «rastas») estaban mal: eran recolores por código, hechos sin ver estas fotos. Los prompts nuevos están en `prompts-chanchito.md`.*
 
 ![Chancho de barro del Museo Banco Central](imagenes/f6-nacion-chancho-pintado-castro.jpg)
 *El chanchito «quizá más conocido», según La Nación. Tus dos fotos no están en el repo y nadie las vio.*
