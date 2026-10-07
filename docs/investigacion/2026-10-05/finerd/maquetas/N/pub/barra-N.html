@@ -1,0 +1,97 @@
+<div id="mqBar" role="region" aria-label="Maqueta N"><span class="mq-t"><b>Maqueta N</b> · no es tu app</span><button type="button" id="mqOpen" aria-expanded="false" aria-controls="mqPanel">Variantes</button></div>
+<div id="mqCopia" hidden><span>Estás viendo la bienvenida. Tus datos de antes están guardados aparte.</span><button type="button" id="mqVolver">Volver a mis datos</button></div>
+<div id="mqVeil" hidden></div>
+<div id="mqPanel" role="dialog" aria-label="Variantes de la maqueta" hidden>
+<div class="mq-h"><b>Variantes</b><button type="button" id="mqCerrar">Cerrar</button></div>
+<div class="mq-b">
+<div class="mq-g"><div class="mq-l" id="mqL-caja">Cajitas</div><div class="mq-o mq-2x" role="radiogroup" aria-labelledby="mqL-caja"><button type="button" role="radio" data-g="caja" data-i="0">Celeste (M)</button><button type="button" role="radio" data-g="caja" data-i="1">1 · blanca con borde</button><button type="button" role="radio" data-g="caja" data-i="2">2 · solo líneas</button><button type="button" role="radio" data-g="caja" data-i="3">3 · tono cálido</button></div><p class="mq-n">Se ven en «Ya pagué» y en «Sus datos» de un gasto del año.</p></div>
+<div class="mq-g"><div class="mq-l" id="mqL-aj">Ajustes</div><div class="mq-o mq-2x" role="radiogroup" aria-labelledby="mqL-aj"><button type="button" role="radio" data-g="aj" data-i="0">1 · ejemplos aparte</button><button type="button" role="radio" data-g="aj" data-i="1">2 · más corta</button></div><p class="mq-n">La 1 es la de la maqueta por defecto.</p></div>
+<div class="mq-g"><div class="mq-l" id="mqL-fl">Flechitas en «Pagos de este mes»</div><div class="mq-o mq-col" role="radiogroup" aria-labelledby="mqL-fl"><button type="button" role="radio" data-g="fl" data-i="0">Como M</button><button type="button" role="radio" data-g="fl" data-i="1">1 · en la línea del nombre</button><button type="button" role="radio" data-g="fl" data-i="2">2 · sin flecha</button></div></div>
+<div class="mq-g"><div class="mq-l" id="mqL-bv">Bienvenida</div><div class="mq-o" role="radiogroup" aria-labelledby="mqL-bv"><button type="button" role="radio" data-g="bv" data-i="0">Hoy</button><button type="button" role="radio" data-g="bv" data-i="1">1</button><button type="button" role="radio" data-g="bv" data-i="2">2</button><button type="button" role="radio" data-g="bv" data-i="3">3</button></div><button type="button" class="mq-w" id="mqBienv">Ver la bienvenida</button>
+<div id="mqAsk" role="group" aria-label="Confirmar" hidden><p>Para verla, tus datos se guardan aparte y la bienvenida empieza de cero. Cuando quieras, «Volver a mis datos» los trae de vuelta.</p><div class="mq-r"><button type="button" id="mqAskNo">Cancelar</button><button type="button" id="mqAskYes" class="mq-go">Sí, verla</button></div></div></div>
+<div class="mq-g"><div class="mq-l" id="mqL-at">Botón «‹ Atrás» arriba en la pantalla del respaldo</div><div class="mq-o" role="radiogroup" aria-labelledby="mqL-at"><button type="button" role="radio" data-g="at" data-i="0">Sí</button><button type="button" role="radio" data-g="at" data-i="1">No</button></div></div>
+<div class="mq-g"><button type="button" class="mq-w" id="mqDemo">Cargar datos de ejemplo</button></div>
+<p class="mq-n mq-f">Si el visor lo permite, lo que elegís se recuerda en este teléfono.</p>
+</div></div>
+<style>
+#mqBar{display:flex;align-items:center;gap:8px;padding:4px 12px;min-height:52px;background:var(--nav);color:var(--text);border-bottom:1px solid var(--hair);font:14px/1.25 var(--ui);box-sizing:border-box}
+#mqBar .mq-t{flex:1;min-width:0}
+#mqCopia{display:flex;align-items:center;gap:8px;padding:4px 12px;background:var(--accent-soft);color:var(--text);border-bottom:1px solid var(--hair);font:14px/1.25 var(--ui);box-sizing:border-box}
+#mqCopia span{flex:1;min-width:0}
+#mqBar button,#mqCopia button,#mqPanel button{font:600 14px/1.2 var(--ui);min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+#mqBar button[aria-expanded=true]{background:var(--accent-soft);border-color:var(--accent)}
+#mqVeil{position:fixed;left:0;right:0;top:0;bottom:0;z-index:59;background:rgba(0,0,0,.28)}
+#mqPanel{position:fixed;left:8px;right:8px;max-width:440px;margin:0 auto;z-index:60;display:flex;flex-direction:column;max-height:70vh;background:var(--card);color:var(--text);border:1px solid var(--hair);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.28);font:14px/1.35 var(--ui);box-sizing:border-box;overflow:hidden}
+#mqPanel .mq-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--hair);font-size:16px}
+#mqPanel .mq-b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 12px;overscroll-behavior:contain}
+#mqPanel .mq-g{margin-top:12px}
+#mqPanel .mq-l{font-weight:600;margin-bottom:6px}
+#mqPanel .mq-o{display:flex;gap:8px}
+#mqPanel .mq-o.mq-2x{flex-wrap:wrap}
+#mqPanel .mq-o.mq-2x button{flex:1 1 calc(50% - 4px)}
+#mqPanel .mq-o.mq-col{flex-direction:column}
+#mqPanel .mq-o button{flex:1 1 0;padding:0 4px}
+#mqPanel .mq-o button[aria-checked=true]{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
+#mqPanel .mq-n{margin:6px 0 0;color:var(--muted);font-size:14px}
+#mqPanel .mq-f{margin-top:14px}
+#mqPanel .mq-w{display:block;width:100%;margin-top:8px;border-radius:14px}
+#mqPanel .mq-g>.mq-w:only-child{margin-top:0}
+#mqAsk{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft)}
+#mqAsk p{margin:0 0 8px}
+#mqAsk .mq-r{display:flex;gap:8px}
+#mqAsk .mq-r button{flex:1 1 0}
+#mqAsk .mq-go,#mqPanel .mq-go{background:var(--apricot);border-color:var(--apricot);color:var(--on-apricot)}
+#mqBar[hidden],#mqCopia[hidden],#mqVeil[hidden],#mqPanel[hidden],#mqAsk[hidden]{display:none}
+@media (min-height:560px){#mqPanel{max-height:calc(100vh - 140px)}}
+@supports (height:1dvh){@media (min-height:560px){#mqPanel{max-height:calc(100dvh - 140px)}}}
+</style>
+<script>
+document.body.classList.add('menos-texto');
+(function(){
+  var ST='maqM.variantes',CP='maqM.copia',mem={};   /* mismas llaves que M: se sigue en el mismo enlace */
+  function lget(k){try{var v=localStorage.getItem(k);if(v!=null)return v;}catch(e){}return mem[k]==null?null:mem[k];}
+  function lset(k,v){mem[k]=v;try{localStorage.setItem(k,v);}catch(e){}}
+  function ldel(k){delete mem[k];try{localStorage.removeItem(k);}catch(e){}}
+  var G={caja:['','caja-1','caja-2','caja-3'],aj:['aj-1','aj-2'],fl:['','fl-1','fl-2'],bv:['','bienv-1','bienv-2','bienv-3'],at:['atras-arriba','']};
+  var DEF={caja:0,aj:0,fl:0,bv:0,at:1},V={};
+  var B=document.body,$=function(i){return document.getElementById(i);};
+  try{var o=JSON.parse(lget(ST)||'{}');for(var g in G){var n=o&&o[g];V[g]=(typeof n==='number'&&n>=0&&n<G[g].length&&n%1===0)?n:DEF[g];}}catch(e){for(var g2 in G)V[g2]=DEF[g2];}
+  function aplicar(){
+    for(var g in G){G[g].forEach(function(c){if(c)B.classList.remove(c);});var c=G[g][V[g]];if(c)B.classList.add(c);}
+    var bs=document.querySelectorAll('#mqPanel [data-g]');
+    for(var i=0;i<bs.length;i++){var b=bs[i];b.setAttribute('aria-checked',V[b.dataset.g]===+b.dataset.i?'true':'false');}
+  }
+  function guardar(){lset(ST,JSON.stringify(V));}
+  function app(f){try{if(typeof f==='function')return f();}catch(e){}}
+  function copiaVisible(){$('mqCopia').hidden=lget(CP)==null;}
+  function abrir(){window.scrollTo(0,0);var r=$('mqBar').getBoundingClientRect(),c=$('mqCopia');var t=Math.max(r.bottom,c.hidden?0:c.getBoundingClientRect().bottom);$('mqPanel').style.top=Math.round(t+6)+'px';$('mqVeil').hidden=false;$('mqPanel').hidden=false;$('mqOpen').setAttribute('aria-expanded','true');$('mqAsk').hidden=true;try{$('mqCerrar').focus({preventScroll:true});}catch(e){}}
+  function cerrar(){$('mqPanel').hidden=true;$('mqVeil').hidden=true;$('mqAsk').hidden=true;$('mqOpen').setAttribute('aria-expanded','false');}
+  $('mqOpen').onclick=function(){$('mqPanel').hidden?abrir():cerrar();};
+  $('mqCerrar').onclick=cerrar;$('mqVeil').onclick=cerrar;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mqPanel').hidden)cerrar();});
+  $('mqPanel').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;var g=b.dataset.g;V[g]=+b.dataset.i;guardar();aplicar();
+    if(g==='bv')app(function(){if(onb())render();});});
+  /* ver la bienvenida: con datos propios se guardan aparte (nunca se pisa una copia que ya está), la bienvenida empieza de cero y «Volver a mis datos» los trae */
+  function verBienvenida(){
+    app(function(){
+      if(!onb()&&lget(CP)==null){lset(CP,JSON.stringify(S,restOut));}
+      var l=S.lang,th=S.theme;S=sample();S.lang=l;S.theme=th;S.onboarded=false;debtNextCuo=false;onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';
+      try{localStorage.removeItem(KEY+'.onb');localStorage.removeItem(KEY+'.wiz');localStorage.removeItem(KEY+'.wizPausa');}catch(e){}
+      closeSheet(true);applyTheme();render();
+    });copiaVisible();
+  }
+  $('mqBienv').onclick=function(){var hay=false;app(function(){hay=!onb();});if(!hay){cerrar();verBienvenida();return;}$('mqAsk').hidden=false;try{$('mqAskYes').focus({preventScroll:true});}catch(e){}};
+  $('mqAskNo').onclick=function(){$('mqAsk').hidden=true;};
+  $('mqAskYes').onclick=function(){cerrar();verBienvenida();};
+  $('mqVolver').onclick=function(){
+    var raw=lget(CP);if(raw==null)return;var ok=false;
+    app(function(){S=restIn(normPlan(cleanPays(JSON.parse(raw))));ok=true;});
+    if(!ok)return;ldel(CP);
+    app(function(){onbStep=0;onbWarned=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';tab='today';save();closeSheet(true);applyTheme();render();});
+    copiaVisible();
+  };
+  /* datos de ejemplo: el mismo botón de la app (demo-load); si cambiaste datos, la app pregunta con su propia confirmación */
+  $('mqDemo').onclick=function(){cerrar();var b=document.createElement('button');b.hidden=true;b.dataset.action='demo-load';b.dataset.k='base';B.appendChild(b);b.click();B.removeChild(b);};
+  aplicar();copiaVisible();
+})();
+</script>
