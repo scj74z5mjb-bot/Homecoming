@@ -363,6 +363,7 @@ async def c4(nueva):
     await bienvenida(pg, '100000', '50000', '900000')
     await ir(pg, 'today')
     await pg.click('#view [data-action=pay]'); await esperar(pg, 500)
+    await pg.fill('#pInt', '0')   # v7.59 (U2): «Intereses incluidos» trae el interés del mes (₡1,667 al 20 %); aquí los ₡50,000 van enteros a capital
     await pg.click('[data-action=pay-confirm]'); await esperar(pg, 1500)
     await cerrar_hoja(pg)
     R['historial_antes'] = await historial_ui(pg)
