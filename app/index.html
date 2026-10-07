@@ -1495,8 +1495,8 @@ function cuoEnd(due,left,paid){const n=today();let m=n.getMonth()+(paid?1:0)+Mat
    terminás una» y todo lo demás, el mes que viene. Al anotar la otra mitad queda en cero y el aviso sale */
 function andList(a){return a.length<2?(a[0]||''):t('list_and',{a:a.slice(0,-1).join(', '),b:a[a.length-1]});} /* v7.58 · nombres unidos con una frase del diccionario (regla 7): «A y B», «A, B y C» / «A and B», «A, B and C»; sin Intl.ListFormat, que en español pone «e» antes de «i» */
 function cuoEnding(){const ym=localISO().slice(0,7);let mp=null;return S.debts.filter(d=>{if(d.type!=='cuotas'||!(d.min>0))return false;const reg=monthRegular(d,ym);
-  if(d.balance<=.005)return reg.length>0;if(reg.length)return false;if(cents(d.balance)<=d.min+.005)return true;
-  if(!mp)mp=monthPayments();return mp.some(x=>x.d===d&&x.clears);});} /* M3 de la verificación 7: o el plan de este mes la deja en cero con lo de más («con esto queda en cero» en la lista del mes) */
+  if(d.balance<=.005)return reg.length>0;if(!mp)mp=monthPayments();if(monthDone(d,mp))return false;if(cents(d.balance)<=d.min+.005)return true; /* v7.59 · P6: con la última cuota a medias el resto es de este mes, así que también avisa */
+  return mp.some(x=>x.d===d&&x.clears);});} /* M3 de la verificación 7: o el plan de este mes la deja en cero con lo de más («con esto queda en cero» en la lista del mes) */
 function monthInterest(){return S.debts.reduce((s,d)=>s+d.balance*(d.apr||0)/1200,0);}
 /* v7.25 · lo que cuesta un mes sin bajar nada: intereses + pólizas de las deudas con saldo */
 function monthCost(ds=S.debts){return ds.reduce((s,d)=>s+(d.balance>.005?d.balance*(d.apr||0)/1200+(d.ins||0):0),0);}
@@ -1508,6 +1508,8 @@ function monthSplit(debts,budget,method){const R=simulate(debts,budget,method,{t
   return{short:false,amount:r,target:R.target,clears:debts.map(d=>d.balance>.005&&R.payoff[d.id]===1)};}
 /* saldos al inicio del mes: lo de hoy + lo que bajaron los pagos del mes (los extra no, porque van aparte del pago mensual) */
 function monthRegular(d,ym=localISO().slice(0,7)){return S.payments.filter(p=>p.debt===d.id&&!p.extra&&p.date.startsWith(ym));}
+/* v7.59 · ¿el pago de este mes de la deuda está completo (o cubierto, D1)? Con un pago a medias (P6) no: lo que falta es de este mes. mp: las filas de monthPayments si ya se calcularon */
+function monthDone(d,mp){if(!d)return false;const m=mp||monthPayments();return !!m.done&&m.done.has(d.id);}
 function monthStart(){return S.debts.map(d=>({...d,balance:cents(d.balance+monthRegular(d).reduce((t,p)=>t+principalOf(p),0))}));}
 /* la meta del mes (6e5 B): la que el motor ataca con los saldos del inicio del mes; si esa ya quedó en cero, la siguiente con los saldos de hoy; sin deudas con saldo, ninguna */
 function targetDebt(){const sp=monthSplit(monthStart(),S.budget,S.method),tg=sp.target!=null?S.debts[sp.target]:null;if(tg&&tg.balance>.005)return tg;
@@ -1515,13 +1517,22 @@ function targetDebt(){const sp=monthSplit(monthStart(),S.budget,S.method),tg=sp.
 /* lo que el plan le da cada mes a d (6e5 B, «libera»): el pago del mes menos lo que se cobra en las otras deudas con saldo que no quedan en cero antes que ella */
 function planPay(ds,budget,d,R){return Math.max(0,Math.round(budget-ds.reduce((a,o)=>a+(o!==d&&!(R.payoff[o.id]<R.payoff[d.id])?dueMin(o):0),0)));}
 function monthPayments(debts=S.debts,budget=S.budget,method=S.method){ /* this month's payment per debt, in due-day order; v7.25 · también para el resultado de Armá tu plan */
-  /* v7.25 · lo ya pagado este mes queda como se pagó; lo que falta del pago mensual se reparte con el motor entre las deudas sin pagar. La suma es el pago del mes. */
+  /* v7.59 · spec 6l S «Pago a medias» (P6 a, Wilmer 6 oct) y 6l U2 regla 2 (b): el plan del mes se calcula una vez, con los saldos de INICIO del mes (lo de hoy + el capital de lo pagado este mes), y a cada deuda
+     le toca su parte. Lo que falta de una deuda = su parte − la suma del total de sus pagos regulares de este mes (no los «extra»), sin bajar de 0. Una deuda que no recibió nada pide su parte; una que recibió
+     menos queda pendiente por lo que falta (amount) y guarda lo ya pagado en part; con su parte cubierta (o pagada de más) sale pagada, con lo que se pagó. La suma de las filas (amount + part) es el pago del mes.
+     Antes (v7.25–v7.58) cualquier pago del mes cerraba la fila, y lo que sobraba o faltaba se repartía otra vez entre las demás: una deuda a medias saltaba a «pagada» y las otras cambiaban de monto. */
   /* lo pagado se redondea a colones antes de repartir el resto (la suma queda exacta con céntimos); los pagos del mes de una deuda que se quitó siguen contando, como pagados con su nombre */
-  const ym=localISO().slice(0,7),reg=debts.map(d=>monthRegular(d,ym)),paidR=reg.map(r=>Math.round(r.reduce((t,p)=>t+p.total,0))),open=debts.filter((d,i)=>!reg[i].length),gone=Object.create(null); /* v7.46 · un id como «constructor» ya no confunde el reparto (T1) */
+  const ym=localISO().slice(0,7),own=debts.map(d=>monthRegular(d,ym)),reg=own,paidR=reg.map(r=>Math.round(r.reduce((t,p)=>t+p.total,0))),gone=Object.create(null); /* v7.46 · un id como «constructor» ya no confunde el reparto (T1) */
   S.payments.forEach(p=>{if(!p.extra&&p.date.startsWith(ym)&&!debts.some(d=>d.id===p.debt))(gone[p.debt]=gone[p.debt]||[]).push(p);});
-  const goneRows=Object.keys(gone).map(id=>{const L=gone[id],tot=Math.round(L.reduce((t,p)=>t+p.total,0));return{d:{id,name:(L.find(p=>p.name)||S.debts.find(d=>d.id===id)||{}).name||t('dh_gone_name'),due:+L[0].date.slice(8,10),min:0,balance:0,gone:true},amount:tot,paid:L[0],paidTotal:tot,target:false,clears:false};});
-  const sp=monthSplit(open,Math.max(0,Math.round(budget)-paidR.reduce((a,x)=>a+x,0)-goneRows.reduce((a,x)=>a+x.amount,0)),method);
-  return debts.map((d,i)=>{if(reg[i].length)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],target:false,clears:false};const k=open.indexOf(d);return{d,amount:sp.amount[k],paid:undefined,paidTotal:0,target:sp.target===k,clears:sp.clears[k]};}).concat(goneRows).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
+  const goneRows=Object.keys(gone).map(id=>{const L=gone[id],tot=Math.round(L.reduce((t,p)=>t+p.total,0));return{d:{id,name:(L.find(p=>p.name)||S.debts.find(d=>d.id===id)||{}).name||t('dh_gone_name'),due:+L[0].date.slice(8,10),min:0,balance:0,gone:true},amount:tot,paid:L[0],paidTotal:tot,part:0,target:false,clears:false};});
+  const start=debts.map((d,i)=>({...d,balance:cents(d.balance+own[i].reduce((t,p)=>t+principalOf(p),0))})),cov=new Set(),
+    idx=debts.map((d,i)=>i).filter(i=>!cov.has(debts[i].id)),E=idx.map(i=>start[i]),
+    sp=E.length?monthSplit(E,Math.max(0,Math.round(budget)-goneRows.reduce((a,x)=>a+x.amount,0)),method):{amount:[],target:null,clears:[]};
+  const rows=idx.map((i,k)=>{const d=debts[i],plan=sp.amount[k],pend=Math.max(0,plan-paidR[i]);
+    if(reg[i].length&&pend<=0)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],part:0,target:false,clears:false};
+    return{d,amount:pend,paid:undefined,paidTotal:0,part:paidR[i],target:sp.target===k&&!reg[i].length,clears:sp.clears[k]};}).concat(goneRows).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
+  rows.done=new Set(rows.filter(x=>x.paid).map(x=>x.d.id)); /* v7.59 · las deudas con su pago del mes completo: las fechas del paso 2, del paso 5 y del calendario corren un mes con ellas */
+  return rows;
 }
 /* spec 6l R («La cuenta cuadra siempre», regla 10) · una sola función da las cinco partes de la cuenta del mes, cada una redondeada como money() (Math.round),
    y todas restan esas mismas partes: Hoy, el recibo, Tu plata y el paso 3 de Armá tu plan. Así «Te llega al mes» menos las filas que se ven es lo que te queda.
@@ -1617,7 +1628,7 @@ function vDebts(){
   const mi=monthCost(),under=S.debts.some(d=>d.balance>.005)&&S.budget<=mi;if(under&&extra>=0)budgetLine=t(S.debts.some(d=>d.balance>.005&&d.ins>0)?'plan_under_ins':'plan_under',{pay:money(S.budget),interest:money(mi)});
   const tgFree=tg&&P.ok?planPay(S.debts,S.budget,tg,P):0,live=S.debts.filter(d=>d.balance>.005).length; /* v7.25 · lo que el plan le da cada mes (mínimo + extra), no lo que se pagó este mes */
   /* v7.25 · cuánto va a cada deuda este mes (pedido 5): las mismas filas de Hoy */
-  const split=P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1?monthPayments():[],splitSum=split.reduce((a,x)=>a+x.amount,0),B=Math.round(S.budget);
+  const split=P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1?monthPayments():[],splitSum=split.reduce((a,x)=>a+x.amount+(x.part||0),0),B=Math.round(S.budget); /* v7.59 · P6: lo ya pagado de una fila a medias (part) también es del pago del mes */
   /* la frase de la suma dice la verdad: «terminás todo» solo si todas quedan en cero este mes; si no suma el pago del mes, dice por qué */
   const splitAll=S.debts.every(d=>{if(d.balance<=.005)return true;const x=split.find(y=>y.d===d);return !!x&&!x.paid&&x.clears;}),splitKey=splitSum===B?(split.length>1?'plan_split_sum':'plan_split_sum_one'):splitSum>B?'plan_split_over':splitAll?'plan_split_last':'plan_split_left';
   const hot=S.debts.filter(d=>d.balance>.005&&d.type!=='cuotas').length,cuoN=live-hot,hotD=S.debts.find(d=>d.balance>.005&&d.type!=='cuotas'); /* spec 6l · con compras a cuotas al final del orden (cuoLast), «la más pequeña» es la más pequeña sin contar las compras a cuotas */
@@ -2180,10 +2191,10 @@ function needsPlan(){if(!S.debts.length)return true;if(S.planDone===true)return 
 function monthsLabel(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}
 /* spec 6l (B5, con el pago anotado) · el mes 1 del motor es este mes. Si el pago de este mes de una deuda ya está anotado, su mes 1 es el que viene:
    la fecha corre un mes, igual que «Termina en» y el .ics de una compra a cuotas. «N meses» siguen siendo los pagos que le faltan */
-function debtEndLabel(d,R){return monthsLabel(R.payoff[d.id],monthRegular(d).length?1:0);}
+function debtEndLabel(d,R,mp){return monthsLabel(R.payoff[d.id],monthDone(d,mp)?1:0);} /* v7.59 · P6: solo con el pago del mes completo (mp: las filas del mismo plan que se está mirando) */
 /* B6 (verificación 3 del paso de cuotas) · una deuda que ya quedó en cero este mes no corre la fecha: terminó este mes. Para el motor entra con payoff 1 y,
    con su pago anotado, «Terminás todo» decía el mes que viene cuando todo lo demás terminaba este mes */
-function planEndLabel(ds,R){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(d.balance>.005&&p>0&&monthRegular(d).length&&p+1>m+sh){m=p;sh=1;}});return monthsLabel(m,sh);}
+function planEndLabel(ds,R,mp){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(d.balance>.005&&p>0&&monthDone(d,mp)&&p+1>m+sh){m=p;sh=1;}});return monthsLabel(m,sh);}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
 function stepsList(){const L=[],mp=monthPayments(),pend=mp.filter(x=>!x.paid),mi=monthInterest(),now=today(),mo=now.getMonth(),dm=S.dismissed||{};
   if(S.debts.some(d=>d.balance>.005)&&S.budget<=monthCost())L.push({k:'under',t:t('st_under_t'),b:t('st_under_b'),a:'data-action="tab" data-tab="debts"'});
@@ -2231,9 +2242,9 @@ function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.d
    cambia, el saldo es el guardado (puede no ser múltiplo de la cuota, por un pago de más o una cuota a medias): «Guardar cambios» sin tocar nada le subía el saldo */
 const wizCuoSame=()=>!!wiz&&wiz.edit!=null&&!!wiz.fill&&Math.abs(num('wMin')-wiz.fill.min)<.005&&Math.round(num('wLeft'))===wiz.fill.left;
 function cuoCalc(r,C,q,n,due,amt,o){if(!r)return;if(!C||!(q>0)||!(n>=1)||!isFinite(amt)){r.style.display='none';r.innerHTML='';return;}
-  const e=cuoEnd(due>=1&&due<=31?due:1,n,!!o&&monthRegular(o).length>0);r.style.display='';r.innerHTML=t('wz_cuo_calc',{amount:money(amt),month:monthName(e.m),year:e.y});}
+  const e=cuoEnd(due>=1&&due<=31?due:1,n,!!o&&monthDone(o));r.style.display='';r.innerHTML=t('wz_cuo_calc',{amount:money(amt),month:monthName(e.m),year:e.y});}
 function wizCuoPreview(){const q=num('wMin'),n=Math.round(num('wLeft')),o=wiz&&wiz.edit!=null?wiz.debts[wiz.edit]:null;cuoCalc($('wCuoR'),(document.querySelector('#wType .on')||{dataset:{}}).dataset.v==='cuotas',q,n,Math.round(num('wDue')),wizCuoSame()?wiz.fill.bal:q*n,o);
-  if($('wLeftL'))$('wLeftL').textContent=t(o&&monthRegular(o).length?'wz_cuo_left_l':'wz_cuo_left_now_l');} /* spec 6l (B5) · sin la cuota de este mes anotada, las que faltan la cuentan; con la de este mes anotada, ya no */
+  if($('wLeftL'))$('wLeftL').textContent=t(o&&monthDone(o)?'wz_cuo_left_l':'wz_cuo_left_now_l');} /* spec 6l (B5) · sin la cuota de este mes anotada, las que faltan la cuentan; con la de este mes anotada, ya no */
 /* spec 6l (B4 y M5 de la verificación 7) · la hoja de la deuda dice lo mismo que el paso 1: cuánto falta y en qué mes termina, antes de guardar. El saldo se recalcula
    (cuota × cuotas que faltan) solo si cambió la cuota, las cuotas que faltan o el tipo; si no, es el guardado, aunque no sea múltiplo de la cuota. Se compara con lo que la hoja
    mostró al abrir (data-min, data-left), no con la deuda de ahora: un pago que llega de otro teléfono con la hoja abierta no se deshace (v7.43, syn-06) */
@@ -2273,11 +2284,11 @@ function wizNeed(W=wizAll()){if(!wiz||!W.some(d=>d.balance>.005)||wizOk(0,W))ret
 const wizNeedHtml=(n,f)=>n>0||f?`<p class="brk-note">${t('wz2_need',{need:money(n)})}</p><button class="btn small" style="margin-top:10px" data-action="wiz-use-need" data-v="${n}">${t('wz2_use',{need:money(n)})}</button>`:'';
 function wizBudgetPreview(){const we=$('wErr');if(we)we.innerHTML='';const raw=String($('wBudget').value||'').trim(),v=Math.max(0,num('wBudget')),W=wizAll(),m=wizMins(W),mt=wiz.method||'snowball',M=money(m);let x='';
   if(!raw){$('wBudgetR').innerHTML='';return;}
-  const R=simulate(W,m+v,mt),R0=simulate(W,m,mt),need=wizOk(v,W)?0:wizNeed(W);
+  const R=simulate(W,m+v,mt),R0=simulate(W,m,mt),need=wizOk(v,W)?0:wizNeed(W),mp=R.ok?monthPayments(W,m+v,mt):null; /* v7.59 · las fechas corren un mes con las deudas de pago completo (P6) */
   if(need>0)x=wizNeedHtml(need); /* 12.1 · en el lugar del «Ojo: con eso la deuda no termina de bajar» (wz2_never) */
   else if(m>0&&v>=m)x=`<p class="brk-note">${t('wz2_total_q',{mins:M})}</p>`;
-  else if(v<1)x=`<p class="brk-note">${t('wz2_zero',{mins:M,m:planEndLabel(W,R)})}</p>`;
-  else if(!R0.ok)x=`<p class="brk-note">${t('wz2_ends',{m:planEndLabel(W,R)})}</p>`;
+  else if(v<1)x=`<p class="brk-note">${t('wz2_zero',{mins:M,m:planEndLabel(W,R,mp)})}</p>`;
+  else if(!R0.ok)x=`<p class="brk-note">${t('wz2_ends',{m:planEndLabel(W,R,mp)})}</p>`;
   else{const n=R0.months-R.months;x=`<p class="brk-note">${n>=1?t('wz2_sooner',{n,mins:M}):t('wz2_same')}</p>`;}
   $('wBudgetR').innerHTML=x;}
 function wizFundPreview(){const f=num('wFund');let x='';
@@ -2374,14 +2385,14 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       <div class="doors">${door('method-info',t('why_h'))}</div></section>`;}}
   else{const W=wizAll(),R=simulate(W,wiz.budget,wiz.method),sp=monthSplit(W,wiz.budget,wiz.method),tg=sp.target!=null?W[sp.target]:null,f=R.ok?firstToFall(W,R,wiz.method):null; /* revisión de v7.55 (k22-01) · W con «Faltan de anotar»: el paso 5 es lo que se guarda */
     /* v7.25 · el resultado sale del mismo cálculo que Hoy y Tu plan (con los pagos de este mes); el encabezado es la suma de las filas; «su pago» es el monto del plan */
-    const mp=R.ok?monthPayments(W,wiz.budget,wiz.method):[],mpSum=mp.reduce((a,x)=>a+x.amount,0),fPay=f?(f===tg?planPay(W,wiz.budget,f,R):sp.amount[W.indexOf(f)]):0;
+    const mp=R.ok?monthPayments(W,wiz.budget,wiz.method):[],mpSum=mp.reduce((a,x)=>a+x.amount+(x.part||0),0),fPay=f?(f===tg?planPay(W,wiz.budget,f,R):sp.amount[W.indexOf(f)]):0;
     if(!R.ok||!f)x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1><div class="result">${wizNeedHtml(wizNeed(W),true)}</div></section>`;
     else{const rows=mp.map(x=>{const tap=wiz.debts.some(d=>d.id===x.d.id); /* una deuda quitada con un pago de este mes (D1) sale en la lista pero no se puede cambiar aquí; «Faltan de anotar» tampoco (revisión de v7.55: fila fija con su pago, sin texto nuevo) */return `<${tap?`button class="wz-row wz-tap" data-action="wiz-edit5" data-id="${esc(x.d.id)}"`:'div class="wz-row wz-still"'}><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):x.clears?t('plan_split_zero'):payWord(x.d,x.amount)}</small></span><strong>${money(x.amount)}</strong>${tap?'<span class="chev" aria-hidden="true">›</span></button>':'<span class="chev" aria-hidden="true">›</span></div>'}`;}).join(''); /* spec 6l L · cada deuda del paso 5 se toca para cambiarla y vuelve al paso 5 */
       x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1><p class="lead wz-starts">${t('wz4_mine_h',{name:esc((wizTarget(wiz.method,W)||f).name)})}</p>
       <div class="brk receipt" id="wSum">${brkRow((o=>t(wizLive(W)>1||isOnbDebt(o)?'wz5_row_mins':payKey('row_mins',o)))(W.find(d=>d.balance>.005)||W[0]),money(wizMins(W)))}<div class="brk-row rc-row"><span>${t('row_more')}</span>${wiz.moreEdit?`<input id="wMore5" class="rc-in" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="${t('row_more')}" placeholder="${esc(plainIn(Math.max(0,wiz.budget-wizMins(W))))}" value="">`:`<button class="rc-edit" data-action="wiz-more5">${t('r_change')}</button><strong>${money(Math.max(0,wiz.budget-wizMins(W)))}</strong>`}</div>${brkRow(t('wz5_row_total'),money(wiz.budget),'tot')}</div>
       <p class="body">${Math.round(mpSum)===Math.round(wiz.budget)||!S.payments.some(p=>!p.extra&&p.date.startsWith(localISO().slice(0,7)))?t('wz5_month',{budget:money(mpSum)}):t('wz5_month_diff',{amount:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
-      <p class="body">${(nx=>wizLive(W)>1&&nx?t('wz5_first',{name:esc(f.name),m:debtEndLabel(f,R),min:money(fPay),next:esc(nx.name)}):t('wz5_one',{name:esc(f.name),m:debtEndLabel(f,R)}))(rank(W,wiz.method).map(i=>W[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])))}</p>
-      ${wizLive(W)>1?`<p class="body">${t('wz_all',{m:planEndLabel(W,R)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
+      <p class="body">${(nx=>wizLive(W)>1&&nx?t('wz5_first',{name:esc(f.name),m:debtEndLabel(f,R,mp),min:money(fPay),next:esc(nx.name)}):t('wz5_one',{name:esc(f.name),m:debtEndLabel(f,R,mp)}))(rank(W,wiz.method).map(i=>W[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])))}</p>
+      ${wizLive(W)>1?`<p class="body">${t('wz_all',{m:planEndLabel(W,R,mp)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
   v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
   if(st===1){['wMin','wLeft','wDue'].forEach(k=>$(k).addEventListener('input',wizCuoPreview));if(wiz.edit==null&&wiz.nextType==='cuotas'){const c=document.querySelector('#wType [data-v="cuotas"]');document.querySelectorAll('#wType button').forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c);});wizTypeUI('cuotas');}} /* spec 6l S (D7) */
@@ -2394,10 +2405,10 @@ function icsEsc(s){return String(s).replace(/[\u0000-\u0009\u000B-\u001F\u007F\u
 function icsFold(line){const enc=new TextEncoder();let out='',part='',bytes=0;for(const c of line){const n=enc.encode(c).length;if(bytes+n>73){out+=part+'\r\n ';part='';bytes=1;}part+=c;bytes+=n;}return out+part;}
 function daysIn(y,m){return new Date(y,m+1,0).getDate();}
 function dueThisMonth(d){const n=today();return Math.min(d.due,daysIn(n.getFullYear(),n.getMonth()));} /* spec 6l S (2) · también las filas de Deudas, «Tus cuotas» y la hoja de la deuda: en un mes de 30, la deuda del 31 dice 30 en toda la app. El dato guardado sigue en 31: el campo del formulario, el del paso 1 y Ajustes lo muestran tal cual */ /* v7.51 · R2-04 · «vence el 31» en setiembre o «vence el 30» en febrero: el día de vencimiento se acota al último día del mes de hoy, como ya hace el día de pago (spec 6e7 E); el dato guardado no cambia */
-function remindersICS(){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length){toast(t('rem_none'));return '';}
+function remindersICS(){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length){toast(t('rem_none'));return '';}const mp0=monthPayments();
   const now=new Date(),today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Homecoming//Recordatorios//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
   ds.forEach(d=>{const day=Math.min(31,Math.max(1,Math.round(d.due)||1));let y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,Math.min(day,daysIn(y,m)));
-    const C=d.type==='cuotas'&&cuoLeft(d)>0,paidM=d.type==='cuotas'&&monthRegular(d).length>0,past=first<today0,cnt=C?cuoLeft(d)-(past&&!paidM?1:0):0;
+    const C=d.type==='cuotas'&&cuoLeft(d)>0,paidM=d.type==='cuotas'&&monthDone(d,mp0),past=first<today0,cnt=C?cuoLeft(d)-(past&&!paidM?1:0):0;
     if(C&&cnt<1)return; /* spec 6l (B5) · la única cuota que falta es la de este mes y su día ya pasó: no queda ninguna que recordar */
     if(past||paidM){m++;if(m>11){m=0;y++;}first=new Date(y,m,Math.min(day,daysIn(y,m)));} /* spec 6l (B2) · si la cuota de este mes ya está anotada, una compra a cuotas empieza a avisar el mes que viene: si no, COUNT se comía la última */
     const ymd=first.getFullYear()+String(first.getMonth()+1).padStart(2,'0')+String(first.getDate()).padStart(2,'0');
@@ -2528,7 +2539,7 @@ function shDebt(id,fo){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:d
   <div><label for="dName">${t('f_name')}</label><input id="dName" value="${esc(d.name)}" placeholder="${t('name_ph')}" maxlength="40"></div>
   <div><label>${t('f_type')}</label><div class="seg" id="dType" data-o="${esc(ty)}"><button class="${ty==='card'?'on':''}" aria-pressed="${ty==='card'}" data-action="dtype" data-v="card">${t('type_card')}</button><button class="${ty==='loan'?'on':''}" aria-pressed="${ty==='loan'}" data-action="dtype" data-v="loan">${t('type_loan')}</button><button class="${ty==='cuotas'?'on':''}" aria-pressed="${ty==='cuotas'}" data-action="dtype" data-v="cuotas">${t('type_cuotas')}</button></div><p class="hint" id="dCuoT" style="display:${ty==='cuotas'?'':'none'}">${t('wz_type_cuo_h')}</p><p class="hint" id="dCuoH" style="display:${ty==='cuotas'?'':'none'}">${t('wz_cuo_note')}</p></div>
   <div class="two" id="dBalRow" style="display:${ty==='cuotas'?'none':''}">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
-  <div class="two"><div><label for="dMin" id="dMinL">${t(ty==='cuotas'?'wz_cuo_l':d.id&&isOnbDebt(d)?'f_min_onb':payKey('f_min',d))}</label><input id="dMin" inputmode="decimal" value="${esc(plainIn(d.min))}"></div><div id="dLeftWrap" style="display:${ty==='cuotas'?'':'none'}">${field('dLeft',t(d.id&&monthRegular(d).length?'wz_cuo_left_l':'wz_cuo_left_now_l'),d.id&&ty==='cuotas'?cuoLeft(d):'','inputmode="numeric"')}</div>${field('dDue',t(ty==='cuotas'?'wz_cuo_due_l':'f_due'),d.due,'inputmode="numeric"')}</div><div class="result" id="dCuoR" data-id="${esc(d.id)}" data-min="${esc(d.min??'')}" data-left="${d.id&&ty==='cuotas'?cuoLeft(d):''}" style="display:none"></div>
+  <div class="two"><div><label for="dMin" id="dMinL">${t(ty==='cuotas'?'wz_cuo_l':d.id&&isOnbDebt(d)?'f_min_onb':payKey('f_min',d))}</label><input id="dMin" inputmode="decimal" value="${esc(plainIn(d.min))}"></div><div id="dLeftWrap" style="display:${ty==='cuotas'?'':'none'}">${field('dLeft',t(d.id&&monthDone(d)?'wz_cuo_left_l':'wz_cuo_left_now_l'),d.id&&ty==='cuotas'?cuoLeft(d):'','inputmode="numeric"')}</div>${field('dDue',t(ty==='cuotas'?'wz_cuo_due_l':'f_due'),d.due,'inputmode="numeric"')}</div><div class="result" id="dCuoR" data-id="${esc(d.id)}" data-min="${esc(d.min??'')}" data-left="${d.id&&ty==='cuotas'?cuoLeft(d):''}" style="display:none"></div>
   <div id="dInsWrap" style="display:${ty==='loan'?'':'none'}">${field('dIns',t('f_insm'),d.ins||0)}</div>
   ${d.id?'':`<p class="hint" id="dBudNote" style="display:none"></p>`}<p class="onb-err" id="dErr" role="alert" style="display:none"></p><div class="btnrow"><button class="btn wide" data-action="debt-save" data-id="${esc(d.id)}">${t('save')}</button></div>
   ${d.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="debt-remove" data-id="${esc(d.id)}">${t('remove')}</button></div>`:''}`,null,fo?'#'+fo:null);
