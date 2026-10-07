@@ -13,7 +13,7 @@
 > - **Hosts bloqueados:** 94 en la lista final (74 del investigador y 20 más del escéptico, sin repetir).
 > - **No comprobado en iPhone ni con personas.** Tampoco en Android. Nadie vio las dos fotos de Wilmer. La prueba de tamaño es de un solo observador.
 
-Notas del investigador del 2026-10-07, revisadas por el escéptico el mismo día. Convenciones de esta versión: ~~tachado~~ es lo que el escéptico dio por falso; «[corregido: …]» es lo que queda en su lugar; «[V escéptico]» es lo que abrió el escéptico y yo tomé de su informe (para armar esta versión no abrí ninguna fuente nueva).
+Notas del investigador del 2026-10-07, revisadas por el escéptico el mismo día. Convenciones de esta versión: ~~tachado~~ es lo que el escéptico dio por falso o no pudo sostener, y «[corregido: …]» es lo que queda en su lugar; «[matiz: …]» es lo que se sostiene, reescrito con el matiz del escéptico; «[V escéptico]» es lo que abrió el escéptico y yo tomé de su informe (para armar esta versión no abrí ninguna fuente nueva).
 
 Etiquetas: **[V]** se abrió la fuente primaria y se vio; **[R]** solo el resumen de un buscador; **[I]** inferencia; **[NV]** no verificado (página bloqueada, solo resumen del buscador o dato de segunda mano; donde sé que es solo el resumen del buscador, lo marco [R]). Lo que ya está en `tarrito-companero.md` (compañero dentro de la app, culpa, patrones oscuros, NN/g sobre tono) no se repite.
 
@@ -65,7 +65,7 @@ Es cultura de todos los días, no un recuerdo para turistas: un objeto de infanc
 - **Auténtico y cotidiano.** Ningún medio lo llama souvenir; lo llaman infancia y ahorro. Que compren turistas no cambia eso [I].
 - **El amarillo es decisión comercial.** Si antes mandaba el barro natural y se pintó para vender, repintarlo en la paleta de Homecoming sigue la lógica del oficio. Matices: el motivo lo da un solo medio [V escéptico]; y el barro natural es terracota café en las fotos, no durazno, así que traducirlo a durazno o albaricoque es una decisión de paleta, no un hecho [V, mirado por el escéptico de F5; lo repite el de F6]. Lo que sí pesa es el pintado a mano de cada taller [I].
 - **«Romper el chanchito» era una fiesta.** Calza con la regla del spec «usarlo no es fallar» y sirve de gancho de contenido [I]. **Doble filo (escéptico):** también es destruir el recipiente para sacar la plata; con el ahorro de emergencia («usarlo no es fallar») puede ser una imagen demasiado fuerte [I].
-- ~~El amarillo con rojo y verde que describe Wilmer corresponde al estilo más conocido en La Nación; no es el único~~ [corregido: corresponde al estilo más fotografiado de esa nota, que ni siquiera lo da por «el más conocido» sin un «quizá». No es *el* chanchito tico. Wilmer dijo «multicolores», y eso calza con la frase de La Nación sobre los colores].
+- **El amarillo con rojo y verde que describe Wilmer** corresponde al estilo más conocido en La Nación; no es el único [matiz: es el estilo más fotografiado de esa nota, que ni siquiera lo da por «el más conocido» sin un «quizá». No es *el* chanchito tico. Wilmer dijo «multicolores», y eso calza con la frase de La Nación sobre los colores].
 
 ### Gaps
 - Museo de Cultura Popular (UNA), Ministerio de Cultura y revistas UCR/UNA bloqueados: nada sobre el origen exacto en Costa Rica, el pintado rojo y verde ni cifras de venta.
