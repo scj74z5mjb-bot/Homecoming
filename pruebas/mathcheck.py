@@ -169,6 +169,22 @@ for k in range(80):
             if random.random()<.3: pays.append({'id':f'o{i}','debt':d['id'],'date':'@antes','total':9999,'interest':0,'ins':0})            # de otro mes: no cuenta
         today_ds.append(dict(d,balance=d['balance']-(paid-(min(paid,round(d['balance']*d['apr']/1200)) if paid else 0))))
     p6_cases.append((today_ds,pays,budget,method,ds))
+# v7.59 (6l S, D1) · un pago a la deuda de la bienvenida anotado antes de armar el plan (pre:1) cuyo débito ya se fue. B = pago del mes, NC = B − lo que cobran las compras a cuotas (el pago de antes no las cubre, P1 c),
+# P = lo pagado, R = NC − P, A = deudas vivas que no son compras a cuotas. R ≤ 0: A queda cubierta (no pide nada); R ≥ lo que cobra A: el plan reparte B − P entre todas (P1 a); si no, sin respuesta cada una pide su
+# pago completo, y con la respuesta (to) ese pago cuenta como de esa deuda: el plan de B se calcula completo y a ella le falta su parte − P (sin bajar de 0). Colones y dólares; P de 0,2 a 1,5 veces el pago. Escrito aparte del código
+random.seed(31); d1_cases=[]
+for k in range(300):
+    cur='₡' if k%3 else '$'; sc=1 if cur=='₡' else .01; ds=[]
+    for j in range(random.randint(1,3)):
+        bal=random.randint(150,2500)*1000*sc; mn=round(max(8000*sc,bal*random.uniform(.03,.06)),2 if cur=='$' else -3)
+        ds.append({'id':f'd{j}','name':f'D{j}','type':random.choice(['card','loan']),'balance':round(bal,2),'apr':round(random.uniform(8,40),2),'min':mn,'due':random.randint(1,28),'ins':0})
+    if random.random()<.4:
+        cuota=random.randint(5,60)*1000*sc; ds.append({'id':'q0','name':'Q0','type':'cuotas','balance':cuota*random.randint(2,10),'apr':0,'min':cuota,'due':random.randint(1,28),'ins':0})
+    mas=random.choice([0,0,15000*sc,60000*sc,250000*sc]); budget=sum(due_min(d) for d in ds)+mas; method=random.choice(['snowball','avalanche'])
+    P=round(budget*random.choice([.05,.1,.2,.35,.5,.75,1.0,1.5]),0); 
+    if cur=='$': P=round(P,0)
+    a=[d for d in ds if d['type']!='cuotas']; to=random.choice(a)['id'] if random.random()<.5 else None
+    d1_cases.append((cur,ds,budget,method,P,to))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME); pg=await b.new_page()
@@ -182,6 +198,8 @@ async def main():
         res5=await pg.evaluate("cs=>{S.lang='es';const keep=S.payments,ym=localISO().slice(0,7),out=cs.map(([d,b,pd])=>['snowball','avalanche'].map(m=>{S.payments=d.map((x,i)=>pd[i]?{id:'pm'+i,debt:x.id,date:ym+'-01',total:1e9,interest:1e9,ins:0}:null).filter(Boolean);const R=simulate(d,b,m),L=R.ok?planEndLabel(d,R,monthPayments(d,b,m)):null;S.payments=keep;return [R.ok,L];}));return [today().getFullYear(),today().getMonth(),t('month_names').split(','),out];}",fin_cases)
         res6=await pg.evaluate("cs=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const h=[],R=simulate(d,b,m,{trace:true,hits:h});return [R.ok,R.ok?R.months:null,R.interest,R.payoff,R.alloc,R.target,h,rank(d,m)];}))",faltan_cases)
         res7=await pg.evaluate("cs=>{const ym=localISO().slice(0,7),prev=ym.slice(0,4)+'-01-15';const out=cs.map(([ds,ps,b,m])=>{S.debts=ds;S.budget=b;S.method=m;S.payments=ps.map(p=>({...p,date:p.date==='@mes'?ym+'-02':prev}));return monthPayments().map(x=>[x.d.id,x.amount,!!x.paid,x.part||0]);});S.payments=[];return out;}",[[a,b,c,d] for a,b,c,d,e in p6_cases])
+        res10=await pg.evaluate("""cs=>{const ym=localISO().slice(0,7),out=[];for(const [cur,ds,b,m,P,to] of cs){S.cur=cur;S.debts=ds.map(d=>({...d}));S.budget=b;S.method=m;S.planDone=true;S.payments=[{id:'g1',debt:'gone',date:ym+'-02',total:P,interest:0,ins:0,pre:1,...(to?{to}:{})}];
+          out.push(monthPayments().map(x=>[x.d.id,x.amount,!!x.paid,x.part||0]));}S.payments=[];S.cur='₡';return out;}""",d1_cases)
         await b.close()
     bad=0; worst=0; checked=0; okcount=0
     for (debts,budget),r in zip(cases,res):
@@ -261,9 +279,31 @@ async def main():
             elif T>0: good=r is not None and r[2]
             else: good=r is None or r[1]<=1
             if not good: p6_bad+=1
-    out={'p6_debts':p6_n,'p6_partial':p6_partial,'p6_mismatches':p6_bad,'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
+    # D1: lo que pide cada deuda este mes contra el modelo de arriba
+    d1_n=0; d1_bad=0; d1_modes={'covered':0,'share':0,'ask':0,'ask_to':0}; d1_ex=[]
+    for (cur,ds,budget,method,P,to),rows in zip(d1_cases,res10):
+        d1_n+=1; B=round(budget); cu=[d for d in ds if d['type']=='cuotas']; A=[d for d in ds if d['type']!='cuotas']
+        NC=B-sum(due_min(d) for d in cu); sumA=sum(due_min(d) for d in A); R=NC-P; got={r[0]:r for r in rows}; want={}
+        if to:
+            d1_modes['ask_to']+=1; ref=sim(ds,B,method); plan=split(ref[5]) if ref[5] else [due_min(d) for d in ds]
+            for i,d in enumerate(ds): want[d['id']]=max(0,plan[i]-(P if d['id']==to else 0))
+        elif R<=0:
+            d1_modes['covered']+=1
+            for d in cu: want[d['id']]=due_min(d)
+            for d in A: want[d['id']]=0
+        elif R>=sumA:
+            d1_modes['share']+=1; bud=B-P; ref=sim(ds,bud,method)
+            plan=split(ref[5]) if ref[5] else [due_min(d) for d in ds]
+            for i,d in enumerate(ds): want[d['id']]=plan[i]
+        else:
+            d1_modes['ask']+=1
+            for d in ds: want[d['id']]=due_min(d)
+        for d in ds:
+            g=got.get(d['id']); a=0 if g is None or g[2] else g[1]   # una fila pagada (la parte cubierta, o pagada de más) no pide nada
+            if abs(a-want[d['id']])>1: d1_bad+=1; d1_ex.append([cur,d['id'],a,want[d['id']],R,sumA,P,to]) if len(d1_ex)<3 else None
+    out={'d1_scenarios':d1_n,'d1_mismatches':d1_bad,'d1_modes':d1_modes,'d1_examples':d1_ex,'p6_debts':p6_n,'p6_partial':p6_partial,'p6_mismatches':p6_bad,'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
          'faltan_scenarios':faltan_n,'faltan_mismatches':faltan_bad,'faltan_first_in_rank':faltan_first,'faltan_extra_while_own_debts':faltan_extra,
          'plan_end_scenarios':fin_n,'plan_end_mismatches':fin_bad,'plan_end_zero_paid_ends_this_month':fin_b6,'plan_end_examples':fin_ex}
     print(json.dumps(out,ensure_ascii=False))
-    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fin_bad==0 and fin_b6>0 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6_partial>20, out
+    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fin_bad==0 and fin_b6>0 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6_partial>20 and d1_bad==0 and min(d1_modes.values())>10, out
 asyncio.run(main())
