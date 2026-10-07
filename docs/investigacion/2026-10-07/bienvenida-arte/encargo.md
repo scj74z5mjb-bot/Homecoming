@@ -22,6 +22,7 @@
     - referencias visuales ticas actuales, sin postal de turista;
     - escenas para la bienvenida, el camino y las poses del tarrito;
     - un paquete de prompts.
+  - **F6 · Personaje de marca: el tarrito o el chanchito tico** (agregado el 7 oct). Wilmer aclaró: «el tarrito mi idea es poder usarlo en redes sociales en su momento o como una pequeña animación… no que todo gire alrededor de él, pero sí que cuando piensen en el compañero financiero, pueden pensar en él como loguito, o worst case scenario en vez del tarrito podemos también pensar en los chanchitos multicolores ticos». Mandó dos fotos de las alcancías de barro amarillas con rojo y verde.
 - Los tres primeros frentes tienen además una sección «Caminos nuevos», con direcciones que Wilmer no pidió.
 - **Un escéptico por frente** intenta refutar los hallazgos clave. Sus correcciones se aplican, con una nota al inicio del informe del frente.
 - **Al final:** `SINTESIS.md`, `para-wilmer.md` (lo corto, con imágenes y preguntas) y `LEEME.md`. Después, una revisión independiente (`revisor-entrega`) y una página en claude.ai.
