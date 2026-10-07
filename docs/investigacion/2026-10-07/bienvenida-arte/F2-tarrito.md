@@ -298,61 +298,107 @@ Los personajes publicitarios ticos son de comida y comercio, con humor y mucha n
 
 Carpeta: `/home/user/Homecoming/docs/investigacion/2026-10-07/bienvenida-arte/imagenes/`. Son capturas de la ficha de la App Store (alojadas en `is1-ssl.mzstatic.com`), descargadas el 2026-10-07 a 600 px de ancho, JPG de 59 a 218 KB. **Solo referencia interna de investigación: no se integran ni se reutilizan en la app.** Ningún sitio negó la imagen.
 
-| archivo | qué muestra | URL de origen (ficha · imagen) | fecha |
+| ruta (desde este informe) | qué muestra | URL de origen (ficha · imagen) | fecha |
 |---|---|---|---|
-| `f2-finch-aventura.jpg` | Pájaros «de aventura, vuelven en 7:36» y 3 metas del día | [ficha](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/01/f7/19/01f7194f-379f-5b81-bb5d-e05a30711938/iPhone_social_large_04.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-finch-animo.jpg` | Pájaro regando una flor, globo «Nourish what matters to you, cheep!», progreso de autocuidado | [ficha](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bf/c4/59/bfc45963-b7a0-97e2-39c1-da95a3059a3c/iPhone_social_large_06.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-finch-amigos.jpg` | «Goal Buddies»: dos pájaros con pompones y «Send encouragement» | [ficha](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/79/1d/c2/791dc207-24ec-5d17-ae7f-2faafaf7bdbc/iPhone_social_large_05.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-duolingo-racha.jpg` | Duo con llama, «Keep it up! I'm off to brag about your streak», racha de 3 días | [ficha](https://apps.apple.com/us/app/duolingo-language-lessons/id570060128) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/b0/99/37b099cd-086d-b920-2ed3-0be6507353c4/V2_iOS6.5_06.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-duolingo-personajes.jpg` | Lección con un personaje y globo de diálogo | [ficha](https://apps.apple.com/us/app/duolingo-language-lessons/id570060128) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c2/f5/5c/c2f55ce1-38da-64cc-a7ec-af549fd053e6/V2_iOS6.5_04.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-cleo-deuda.jpg` | «End the debt spiral»: fecha sin deudas, interés evitado, «Smallest amount first» | [ficha](https://apps.apple.com/us/app/cleo-ai-cash-advance-budget/id1447274646) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1d/f4/ca/1df4ca24-66ae-dcdc-ffd2-f865ebb606c5/ASO_CPP_JulyGTM-Consumer-AI-Owned_CRID2164.3.png/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-cleo-habla.jpg` | «Cleo talks back — You've been warned», chat con la burla «So is your willpower, apparently» | [ficha](https://apps.apple.com/us/app/cleo-ai-cash-advance-budget/id1447274646) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dd/f1/a4/ddf1a497-32af-0e47-e38e-9c8deb41901e/ASO_CPP_JulyGTM-Consumer-AI-Owned_CRID2164.2.png/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-forest-marchita.jpg` | Bosque joven con globo «Stay focused, or I'll wither!» | [ficha](https://apps.apple.com/us/app/forest-focus-for-productivity/id866450515) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3a/01/d8/3a01d8d7-5aab-30eb-0063-fb946b406f88/en-1.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-forest-bosque.jpg` | Bosque isométrico crecido, resumen del año | [ficha](https://apps.apple.com/us/app/forest-focus-for-productivity/id866450515) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/97/0d/83/970d8367-8531-fd46-8249-dbc44951770d/en-3.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-habitica-mascotas.jpg` | Colección de mascotas y monturas (pixel art) | [ficha](https://apps.apple.com/us/app/habitica-gamified-taskmanager/id994882113) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/6a/57/616a57c1-7ed4-0afe-bb9d-3726ad246d4b/101c1417-db8d-4b21-bb62-58e0896c6689_6_pets_6.5.png/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-habitica-salud.jpg` | Avatar con barras de salud, experiencia y maná sobre la lista de tareas diarias | [ficha](https://apps.apple.com/us/app/habitica-gamified-taskmanager/id994882113) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/90/93/93/90939344-d4f8-fe62-e394-ca90c1d35af2/3ba5d260-29bd-405e-a800-12f961ab8b53_1_mockup_6.5.png/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-fortune-ciudad.jpg` | Ciudad que crece con cada gasto anotado, «Watch the City Flourish» | [ficha](https://apps.apple.com/us/app/fortune-city-expense-tracker/id1172713884) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/44/10/374410d3-5d2a-c97f-27fa-cb71d2d012d5/iphone-6-en.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-fortune-animales.jpg` | Presupuesto con tarro al 75 % y una criatura azul peluda con lentes de asesor | [ficha](https://apps.apple.com/us/app/fortune-city-expense-tracker/id1172713884) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1f/85/ed/1f85edde-628c-7c59-ee9b-a262f06fb323/iphone-5-en.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-puerquito-metas.jpg` | «Mis metas»: cerditos con lentes; «META LOGRADA» con el cerdito sobre monedas y banderita | [ficha](https://apps.apple.com/pe/app/puerquito-alcanc%C3%ADa-de-ahorros/id1458428639) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/df/ed/f1/dfedf1ec-7834-8d64-0157-4a65b631f3f0/pr_source.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-puerquito-chanchito.jpg` | Pantalla de meta con el cerdito grande y «Ahorro total» | [ficha](https://apps.apple.com/pe/app/puerquito-alcanc%C3%ADa-de-ahorros/id1458428639) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/4d/e0/32/4de032ca-3f31-88d9-cb1d-908948a5c053/pr_source.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-monobank-gatos.jpg` | «11 000 000+ customers» con una multitud de gatos de distintas expresiones | [ficha](https://apps.apple.com/ua/app/monobank-digital-mobile-bank/id1287005205) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ee/44/63/ee446366-d32f-d514-b0ef-d70ec801e861/app_store_screen_6-9_03.jpg/600x1300bb-60.jpg) | 2026-10-07 |
-| `f2-monobank-gato-mercado.jpg` | Mercado con pagos a cuotas y el gato en el banner «Split everything into 10+ payments» | [ficha](https://apps.apple.com/ua/app/monobank-digital-mobile-bank/id1287005205) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/34/a7/b9/34a7b951-7d2b-2012-d4e5-4512c8b7e402/app_store_screen_6-9_05.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-finch-aventura.jpg` | Pájaros «de aventura, vuelven en 7:36» y 3 metas del día | [ficha](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/01/f7/19/01f7194f-379f-5b81-bb5d-e05a30711938/iPhone_social_large_04.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-finch-animo.jpg` | Pájaro regando una flor, globo «Nourish what matters to you, cheep!», progreso de autocuidado | [ficha](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bf/c4/59/bfc45963-b7a0-97e2-39c1-da95a3059a3c/iPhone_social_large_06.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-finch-amigos.jpg` | «Goal Buddies»: dos pájaros con pompones y «Send encouragement» | [ficha](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/79/1d/c2/791dc207-24ec-5d17-ae7f-2faafaf7bdbc/iPhone_social_large_05.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-duolingo-racha.jpg` | Duo con llama, «Keep it up! I'm off to brag about your streak», racha de 3 días | [ficha](https://apps.apple.com/us/app/duolingo-language-lessons/id570060128) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/b0/99/37b099cd-086d-b920-2ed3-0be6507353c4/V2_iOS6.5_06.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-duolingo-personajes.jpg` | Lección con un personaje y globo de diálogo | [ficha](https://apps.apple.com/us/app/duolingo-language-lessons/id570060128) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c2/f5/5c/c2f55ce1-38da-64cc-a7ec-af549fd053e6/V2_iOS6.5_04.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-cleo-deuda.jpg` | «End the debt spiral»: fecha sin deudas, interés evitado, «Smallest amount first» | [ficha](https://apps.apple.com/us/app/cleo-ai-cash-advance-budget/id1447274646) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1d/f4/ca/1df4ca24-66ae-dcdc-ffd2-f865ebb606c5/ASO_CPP_JulyGTM-Consumer-AI-Owned_CRID2164.3.png/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-cleo-habla.jpg` | «Cleo talks back — You've been warned», chat con la burla «So is your willpower, apparently» [matiz del escéptico: no hay mascota; hay un círculo vacío y un ícono «C»] | [ficha](https://apps.apple.com/us/app/cleo-ai-cash-advance-budget/id1447274646) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dd/f1/a4/ddf1a497-32af-0e47-e38e-9c8deb41901e/ASO_CPP_JulyGTM-Consumer-AI-Owned_CRID2164.2.png/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-forest-marchita.jpg` | Bosque joven con globo «Stay focused, or I'll wither!» | [ficha](https://apps.apple.com/us/app/forest-focus-for-productivity/id866450515) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3a/01/d8/3a01d8d7-5aab-30eb-0063-fb946b406f88/en-1.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-forest-bosque.jpg` | Bosque isométrico crecido, resumen del año | [ficha](https://apps.apple.com/us/app/forest-focus-for-productivity/id866450515) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/97/0d/83/970d8367-8531-fd46-8249-dbc44951770d/en-3.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-habitica-mascotas.jpg` | Colección de mascotas y monturas (pixel art) | [ficha](https://apps.apple.com/us/app/habitica-gamified-taskmanager/id994882113) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/6a/57/616a57c1-7ed4-0afe-bb9d-3726ad246d4b/101c1417-db8d-4b21-bb62-58e0896c6689_6_pets_6.5.png/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-habitica-salud.jpg` | Avatar con barras de salud, experiencia y maná sobre la lista de tareas diarias | [ficha](https://apps.apple.com/us/app/habitica-gamified-taskmanager/id994882113) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/90/93/93/90939344-d4f8-fe62-e394-ca90c1d35af2/3ba5d260-29bd-405e-a800-12f961ab8b53_1_mockup_6.5.png/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-fortune-ciudad.jpg` | Ciudad que crece con cada gasto anotado, «Watch the City Flourish» | [ficha](https://apps.apple.com/us/app/fortune-city-expense-tracker/id1172713884) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/44/10/374410d3-5d2a-c97f-27fa-cb71d2d012d5/iphone-6-en.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-fortune-animales.jpg` | Presupuesto con tarro al 75 % y una criatura azul peluda con lentes de asesor | [ficha](https://apps.apple.com/us/app/fortune-city-expense-tracker/id1172713884) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1f/85/ed/1f85edde-628c-7c59-ee9b-a262f06fb323/iphone-5-en.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-puerquito-metas.jpg` | «Mis metas»: cerditos ~~con lentes~~ [corregido: con monóculo; `cruces.md`, punto 3]; «META LOGRADA» con el cerdito sobre monedas y banderita | [ficha](https://apps.apple.com/pe/app/puerquito-alcanc%C3%ADa-de-ahorros/id1458428639) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/df/ed/f1/dfedf1ec-7834-8d64-0157-4a65b631f3f0/pr_source.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-puerquito-chanchito.jpg` | Pantalla de meta con el cerdito grande y «Ahorro total» | [ficha](https://apps.apple.com/pe/app/puerquito-alcanc%C3%ADa-de-ahorros/id1458428639) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/4d/e0/32/4de032ca-3f31-88d9-cb1d-908948a5c053/pr_source.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-monobank-gatos.jpg` | «11 000 000+ customers» con una multitud de gatos de distintas expresiones | [ficha](https://apps.apple.com/ua/app/monobank-digital-mobile-bank/id1287005205) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ee/44/63/ee446366-d32f-d514-b0ef-d70ec801e861/app_store_screen_6-9_03.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+| `imagenes/f2-monobank-gato-mercado.jpg` | Mercado con pagos a cuotas y el gato en el banner «Split everything into 10+ payments» [matiz del escéptico: el gato aparece asombrado con fajos de billetes] | [ficha](https://apps.apple.com/ua/app/monobank-digital-mobile-bank/id1287005205) · [imagen](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/34/a7/b9/34a7b951-7d2b-2012-d4e5-4512c8b7e402/app_store_screen_6-9_05.jpg/600x1300bb-60.jpg) | 2026-10-07 |
+
+Imagen de otro frente que respalda una corrección de este: `imagenes/f1-finch-tienda-7-racha.jpg` (Finch con «30 DAY STREAK»; ver la tabla de F1). No se integra ni se reutiliza en la app.
 
 ## Hosts bloqueados
 
+Junto la lista del investigador y la del escéptico, sin repetir. La columna «Quién» dice quién encontró el bloqueo: el *investigador*, el *escéptico* o *los dos*. Se le pasan a Wilmer para que los habilite (Network access → Allowed domains), y después se verifica, como en la investigación anterior.
+
 No rodeé ningún bloqueo. **Abrieron:** `apps.apple.com`, `is1-ssl.mzstatic.com` (abierto por Wilmer el 6 oct), `www.nber.org`, `www.nngroup.com`, `web.dev`, `developer.mozilla.org`, `webkit.org`, `www.nacion.com`, `www.elfinancierocr.com`, `ideas.repec.org`, `en.wikipedia.org`, `es.wikipedia.org`. `pubmed.ncbi.nlm.nih.gov` responde con una pared de cookies que impide leer los resúmenes; `developer.apple.com` abre pero la guía de movimiento no entrega texto (carga con JavaScript); `www.theguardian.com` fue rechazado por la propia herramienta de lectura. `nngroup.com/articles/mascots/` dio 404 (no existe; no es bloqueo).
 
-**Bloqueados al abrir la página (error de salida de red o 403), y qué iba a buscar:**
+El escéptico abrió los mismos sitios que ya abrían (`apps.apple.com` con ocho fichas y las ocho tiendas de Puerquito, `is1-ssl.mzstatic.com`, `www.nngroup.com`, `www.nber.org`, `en.wikipedia.org`, `www.nacion.com`, `ideas.repec.org`, `developer.mozilla.org`, `web.dev`, `webkit.org`) y no sumó ninguno.
 
-| Host | Qué sitio es | Qué iba a buscar |
+### A. Bloqueados al abrir la página (error de salida de red o 403)
+
+| Host | Qué se iba a verificar | Quién lo encontró |
 |---|---|---|
-| `arxiv.org` | preprints | FocusBuddy (2609.00412); «When Gamification Spoils Your Learning» (2203.16175); patrones oscuros (1907.07032) |
-| `sifted.eu` | prensa de startups europeas | Artículo sobre los comediantes que escriben a Cleo |
-| `research.chalmers.se` | repositorio de la universidad Chalmers | La autoetnografía de 9 meses con mascota de autocuidado (título, método) |
-| `cepr.org` | centro de investigación económica (VoxEU) | Resumen de «The Ostrich in Us» con cifras de Meniga |
-| `blog.duolingo.com` | blog de Duolingo | Racha, notificaciones y cifras propias sobre Duo |
-| `www.sec.gov` | EDGAR (regulador de EE. UU.) | Cartas a accionistas de Duolingo sobre usuarios activos y Duo |
-| `www.deceptive.design` | catálogo de patrones engañosos | Definición y ejemplos de «confirmshaming» |
-| `www.ftc.gov` | regulador de consumo de EE. UU. | Comunicado de Cleo (17 millones de dólares) |
-| `www.w3.org` | estándares web | WCAG 2.2: 2.3.3 «Animation from Interactions» y 2.2.2 |
-| `www.meltwater.com` | consultora de monitoreo de medios | Cifras de la campaña «Duo ha muerto» |
-| `wlu.ca` | Universidad Wilfrid Laurier | Comunicado sobre estigma de la deuda y apoyo entre pares |
-| `www.frontiersin.org` | revista Frontiers | Estudio de agentes pedagógicos (10.3389/fpsyg.2025.1635465) |
-| `pages.stern.nyu.edu`, `www.stern.nyu.edu` | NYU Stern | PDF y resumen de Hershfield (futuro yo) |
-| `pmc.ncbi.nlm.nih.gov` | texto completo de artículos biomédicos | Estigma de deuda (PMC13038143), agentes conversacionales (PMC12491886), gamificación y depresión (PMC8669581), deuda y salud mental (PMC13089121) |
-| `journals.sagepub.com` | editorial SAGE (403) | Resumen del artículo de estigma de deuda en *JMR* |
-| `revistas.uned.ac.cr` | revista de la UNED de Costa Rica | Estudio de la mascota «El Verdugo» (1983–2025) |
-| `crhoy.com` | prensa de Costa Rica | Texto completo de Monetarium y educación financiera con personajes |
-| `delfino.cr` | prensa de Costa Rica | Artículo de «pura vida» y tarjeta BP Pets |
-| `www.colorado.edu`, `udspace.udel.edu` | universidades | Resumen de Silverman y Barasch (rachas rotas) |
-| `www.ivey.uwo.ca` | escuela de negocios Ivey | Cifras de Moorhouse y otros (estigma y encubrimiento) |
-| `tawannadillahunt.com` | página de la autora | PDF del oso polar virtual (Dillahunt) |
-| `proceedings.emac-online.org` | congreso de marketing europeo | Resumen de Zehnle y Hildebrand |
-| `www.kellogg.northwestern.edu` | escuela de negocios Kellogg | Gal y McShane (pagar primero la deuda chica) |
-| `www.psychologytoday.com`, `www.psychologicalscience.org` | revista y asociación de psicología | Breines y Chen (autocompasión); efecto de empezar de cero |
-| `faculty.wharton.upenn.edu` | profesores de Wharton | PDF de Dai, Milkman y Riis |
-| `cgap.org` | grupo de inclusión financiera | Gamificación y diseño para personas de bajos ingresos |
-| `www.bostonfed.org`, `www.newyorkfed.org` | Reserva Federal de Boston y Nueva York | «The Gamification Effect» y el informe D2D de juegos y capacidad financiera |
-| `itunes.apple.com` | API de búsqueda de la tienda de Apple | Encontrar apps con personajes por país (CR, MX, CL) |
+| `arxiv.org` | *preprints.* FocusBuddy (2609.00412); «When Gamification Spoils Your Learning» (2203.16175); patrones oscuros (1907.07032) El escéptico también lo necesitaba. | los dos |
+| `sifted.eu` | *prensa de startups europeas.* Artículo sobre los comediantes que escriben a Cleo | investigador |
+| `research.chalmers.se` | *repositorio de la universidad Chalmers.* La autoetnografía de 9 meses con mascota de autocuidado (título, método) El escéptico también lo necesitaba. | los dos |
+| `cepr.org` | *centro de investigación económica (VoxEU).* Resumen de «The Ostrich in Us» con cifras de Meniga | investigador |
+| `blog.duolingo.com` | *blog de Duolingo.* Racha, notificaciones y cifras propias sobre Duo El escéptico: las cifras de 2,4 y 3,6 veces de la racha de 7 días. | los dos |
+| `www.sec.gov` | *EDGAR (regulador de EE. UU.).* Cartas a accionistas de Duolingo sobre usuarios activos y Duo El escéptico: usuarios activos de 2026. | los dos |
+| `www.deceptive.design` | *catálogo de patrones engañosos.* Definición y ejemplos de «confirmshaming» | investigador |
+| `www.ftc.gov` | *regulador de consumo de EE. UU..* Comunicado de Cleo (17 millones de dólares) El escéptico también lo necesitaba. | los dos |
+| `www.w3.org` | *estándares web.* WCAG 2.2: 2.3.3 «Animation from Interactions» y 2.2.2 El escéptico también lo necesitaba. | los dos |
+| `www.meltwater.com` | *consultora de monitoreo de medios.* Cifras de la campaña «Duo ha muerto» | investigador |
+| `wlu.ca` | *Universidad Wilfrid Laurier.* Comunicado sobre estigma de la deuda y apoyo entre pares | investigador |
+| `www.frontiersin.org` | *revista Frontiers.* Estudio de agentes pedagógicos (10.3389/fpsyg.2025.1635465) | investigador |
+| `pages.stern.nyu.edu`, `www.stern.nyu.edu` | *NYU Stern.* PDF y resumen de Hershfield (futuro yo) | investigador |
+| `pmc.ncbi.nlm.nih.gov` | *texto completo de artículos biomédicos.* Estigma de deuda (PMC13038143), agentes conversacionales (PMC12491886), gamificación y depresión (PMC8669581), deuda y salud mental (PMC13089121) El escéptico también lo necesitaba. | los dos |
+| `journals.sagepub.com` | *editorial SAGE (403).* Resumen del artículo de estigma de deuda en *JMR* El escéptico también lo necesitaba, para los mismos datos de Moorhouse (403). | los dos |
+| `revistas.uned.ac.cr` | *revista de la UNED de Costa Rica.* Estudio de la mascota «El Verdugo» (1983–2025) | investigador |
+| `crhoy.com` | *prensa de Costa Rica.* Texto completo de Monetarium y educación financiera con personajes | investigador |
+| `delfino.cr` | *prensa de Costa Rica.* Artículo de «pura vida» y tarjeta BP Pets | investigador |
+| `www.colorado.edu`, `udspace.udel.edu` | *universidades.* Resumen de Silverman y Barasch (rachas rotas) | investigador |
+| `www.ivey.uwo.ca` | *escuela de negocios Ivey.* Cifras de Moorhouse y otros (estigma y encubrimiento) El escéptico: el ~20 %, la muestra y la diferencia entre la condición comunitaria y la privada. | los dos |
+| `tawannadillahunt.com` | *página de la autora.* PDF del oso polar virtual (Dillahunt) | investigador |
+| `proceedings.emac-online.org` | *congreso de marketing europeo.* Resumen de Zehnle y Hildebrand El escéptico también lo necesitaba. | los dos |
+| `www.kellogg.northwestern.edu` | *escuela de negocios Kellogg.* Gal y McShane (pagar primero la deuda chica) | investigador |
+| `www.psychologytoday.com`, `www.psychologicalscience.org` | *revista y asociación de psicología.* Breines y Chen (autocompasión); efecto de empezar de cero | investigador |
+| `faculty.wharton.upenn.edu` | *profesores de Wharton.* PDF de Dai, Milkman y Riis | investigador |
+| `cgap.org` | *grupo de inclusión financiera.* Gamificación y diseño para personas de bajos ingresos | investigador |
+| `www.bostonfed.org`, `www.newyorkfed.org` | *Reserva Federal de Boston y Nueva York.* «The Gamification Effect» y el informe D2D de juegos y capacidad financiera | investigador |
+| `itunes.apple.com` | *API de búsqueda de la tienda de Apple.* Encontrar apps con personajes por país (CR, MX, CL) | investigador |
+| `techcrunch.com` | Charlie (escéptico): el pingüino, el tono, la fecha, la tracción y si sigue activa. El investigador ya lo tenía en la lista B (prensa sobre Duo, Cleo y Finch, consulta de cabecera); pasa acá porque el escéptico lo encontró bloqueado. | los dos |
+| `wealthprofessional.ca`, `winnipeg.ctvnews.ca` | Moorhouse y otros: el ~20 %, la muestra y la diferencia entre la condición comunitaria y la privada. | escéptico |
+| `www.aol.com`, `www.builtinsf.com`, `inverse.com`, `americanbanker.com`, `www.badcredit.org`, `www.finextra.com`, `www.goodmans.ca` | Charlie: el pingüino, el tono, la fecha, la tracción y si sigue activa. | escéptico |
+| `feedbagel.com`, `hunted.space`, `finkitty.com` | FinKitty: si de verdad tiene mascota y deuda. | escéptico |
+| `www.globenewswire.com` | Duolingo: usuarios activos de 2026. | escéptico |
+| `repository.lib.ncsu.edu` | Michnowicz, Despain y Gorham (2016): resultados por edad y contexto. | escéptico |
+| `library.iated.org` | Qué es exactamente «PENG2020AME». | escéptico |
+| `repository.lsu.edu` | Garretson y Niedrich (2004): los rasgos del personaje que medió la confianza. | escéptico |
+| `abr.journals.publicknowledgeproject.org` | «Brand Personification and Money» (marcas colectivas contra solitarias en pagar después). | escéptico |
+| `www.fintechfutures.com`, `stories.logrocket.com` | «Debt, shame, and the promise of AI» y «cortisol UI». | escéptico |
+| `mwm.ai` (CONNECT 403) | Ficha de «Owed+» (mascota «Gus», cerdito, deudas entre personas). | escéptico |
+| `emerald.com`, `research.hanken.fi` (solo vía buscador) | Pitardi y otros: el texto completo. | escéptico |
 
-**Probados solo con una consulta de cabecera, sin respuesta (000) o 403; probablemente bloqueados, no abrí sus páginas** (qué buscaba): `investors.duolingo.com`, `www.duolingo.com`, `research.duolingo.com` (cartas, eficacia y ciencia de Duolingo); `medium.com`, `uxdesign.cc`, `www.smashingmagazine.com` (casos de diseño); `www.businessinsider.com`, `www.npr.org`, `www.bbc.com`, `www.wired.com`, `www.theverge.com`, `techcrunch.com`, `hbr.org` (prensa sobre Duo, Cleo y Finch); `journals.plos.org`, `www.jmir.org`, `mhealth.jmir.org`, `games.jmir.org`, `www.mdpi.com`, `www.nature.com`, `www.tandfonline.com`, `www.sciencedirect.com` (403), `dl.acm.org` (403; CHI y CSCW), `academic.oup.com` (403), `onlinelibrary.wiley.com` (403), `www.pnas.org`, `www.science.org`, `www.cambridge.org`, `www.researchgate.net`, `ssrn.com`, `osf.io`, `doi.org`, `api.crossref.org`, `openalex.org` (revistas y buscadores de artículos); `www.cfpb.gov`, `www.moneyandmentalhealth.org`, `www.stepchange.org` (deuda y salud mental); `finchcare.com`, `www.forestapp.cc`, `habitica.com`, `www.meetcleo.com` (sitios de las apps); `www.nubank.com.br`, `www.bncr.fi.cr`, `www.bn.com.cr`, `www.popular.cr` (bancos); `www.interaction-design.org`, `www.apple.com`, `www.youtube.com`, `www.tiktok.com`, `archive.org`, `web.archive.org` (diseño, video y archivo).
+### B. Probados solo con una consulta de cabecera, sin respuesta (000) o 403 (probablemente bloqueados; no se abrieron sus páginas)
+
+| Hosts | Qué se buscaba | Quién lo encontró |
+|---|---|---|
+| `investors.duolingo.com`, `www.duolingo.com`, `research.duolingo.com` | cartas, eficacia y ciencia de Duolingo | investigador |
+| `medium.com`, `uxdesign.cc`, `www.smashingmagazine.com` | casos de diseño | investigador |
+| `www.businessinsider.com`, `www.npr.org`, `www.bbc.com`, `www.wired.com`, `www.theverge.com`, `hbr.org` | prensa sobre Duo, Cleo y Finch | investigador |
+| `journals.plos.org`, `www.jmir.org`, `mhealth.jmir.org`, `games.jmir.org`, `www.mdpi.com`, `www.nature.com`, `www.tandfonline.com`, `www.sciencedirect.com` (403), `dl.acm.org` (403; CHI y CSCW), `academic.oup.com` (403), `onlinelibrary.wiley.com` (403), `www.pnas.org`, `www.science.org`, `www.cambridge.org`, `www.researchgate.net`, `ssrn.com`, `osf.io`, `doi.org`, `api.crossref.org`, `openalex.org` | revistas y buscadores de artículos | investigador |
+| `www.cfpb.gov`, `www.moneyandmentalhealth.org`, `www.stepchange.org` | deuda y salud mental | investigador |
+| `finchcare.com`, `www.forestapp.cc`, `habitica.com`, `www.meetcleo.com` | sitios de las apps | investigador |
+| `www.nubank.com.br`, `www.bncr.fi.cr`, `www.bn.com.cr`, `www.popular.cr` | bancos | investigador |
+| `www.interaction-design.org`, `www.apple.com`, `www.youtube.com`, `www.tiktok.com`, `archive.org`, `web.archive.org` | diseño, video y archivo | investigador |
+
+**Cuenta final: 104 hosts bloqueados** (55 en la lista A y 49 en la B), sin repetir. Salen del investigador 71, del escéptico 22 y de los dos 11. No cuentan `pubmed.ncbi.nlm.nih.gov`, `developer.apple.com` ni `www.theguardian.com` (abren o los rechaza la herramienta, pero no están bloqueados) ni `nngroup.com/articles/mascots/` (404). El escéptico habló también de TikTok e Instagram («bloqueadas o no abiertas»): solo `www.tiktok.com` figura arriba; Instagram no se probó y no se cuenta.
+
+## Preguntas para Wilmer
+
+Salen de este frente. Cada una lleva mi recomendación y el porqué. Todas son tuyas para decidir.
+
+1. **¿Separamos las dos funciones del tarrito: indicador de progreso en la app y personaje de marca para redes?** *Recomiendo:* sí, como dos decisiones. *Por qué:* piden cosas distintas. El indicador pide niveles que se alineen; el logo pide un maestro limpio y poses que no deriven. El informe las mezclaba.
+2. **Dentro de la app, ¿dejamos el tarrito con 3 estados (Hola, Celebrando, Callado), sin nombre, sin frase por «cambio desde la última visita» y sin cameo en «Ya pagué»?** *Recomiendo:* sí. *Por qué:* es lo que la evidencia sostiene. Los otros estados piden campos nuevos que entran en el respaldo y en la validación, y los niveles de 12 % y 87 % siguen pendientes. Con una sola pose nueva (Celebrando) el costo es bajo.
+3. **¿El tarrito nunca reacciona a lo malo y, en un tropiezo, habla el texto de la app?** *Recomiendo:* sí. *Por qué:* que una cara se sienta juez es hipótesis [I], pero la regla no cuesta nada y evita la culpa que viene de las mecánicas de pérdida. Saca el estado «Acompañando» y las reglas 4 y 6, que lo hacían hablar o asentir ante un tropiezo.
+4. **En redes, ¿el tarrito sigue la misma regla (no opina de la conducta de la persona) y usa humor seco y poco?** *Recomiendo:* sí. *Por qué:* NN/g advierte que el humor es riesgoso cuando falla, y Cleo y Dave son financieras con personaje y problemas de transparencia: lo que una mascota dice tiene que cumplirse.
+5. **¿Probamos el voseo con tres grupos de edad (18 a 29, 30 a 50, más de 50), con «usted» como alternativa?** *Recomiendo:* sí, dentro de la beta. *Por qué:* el único dato (2016, autodeclarado) dice que el voseo cae entre los menores de 30, y los bancos ticos cambian de registro según el canal.
+6. **¿Pedimos una búsqueda de marcas («tarro con lentes») en el Registro Nacional y en EE. UU. antes de gastar en arte para redes?** *Recomiendo:* sí, como pregunta para el abogado. *Por qué:* Dave ya usa un oso con anteojos, Puerquito un cerdito con monóculo (y está en la tienda de Costa Rica), y este frente no buscó marcas.
+7. **¿Esperamos a F6 (tarrito o chanchito tico) antes de pedir arte nuevo del tarrito? ¿Subís al repo las fotos de las alcancías amarillas con rojo y verde?** *Recomiendo:* sí a las dos. *Por qué:* si el personaje cambia, se paga el arte dos veces; ningún agente vio las fotos; y el paso a noche lava los colores ajenos (el verde sale menta, el rojo salmón), así que un chanchito multicolor necesita una excepción de paleta que solo vos podés aprobar.
+8. **¿Abrimos un frente corto sobre qué publican en redes las mascotas de marca (Duolingo, monobank, Charlie, Dave)?** *Recomiendo:* sí, con TikTok e Instagram habilitados. *Por qué:* es lo que querés hacer con el tarrito y nadie lo miró; la «muerte» de Duo fue una campaña en redes.
+9. **¿Habilitás estos 12 hosts?** `techcrunch.com`, `www.builtinsf.com`, `inverse.com`, `americanbanker.com` (Charlie); `www.ivey.uwo.ca`, `journals.sagepub.com` (Moorhouse); `blog.duolingo.com`, `www.sec.gov`, `www.globenewswire.com` (Duolingo); `www.ftc.gov`, `www.w3.org`, `repository.lib.ncsu.edu` (FTC, WCAG y la encuesta de «vos»). *Recomiendo:* sí. *Por qué:* con ellos Charlie, Moorhouse y las cifras de 2026 de Duolingo pasan de [R] a [V].
+10. **Mientras el producto siga como PWA, ¿las poses nuevas van en archivos aparte y no en `index.html`?** *Recomiendo:* sí. *Por qué:* el tarrito ya ocupa el 21 % del archivo con los dos temas dentro, y la primera apertura en 4G sigue sin medirse. En la app nativa esta pregunta se reabre con F7.
