@@ -899,7 +899,7 @@ es:{
   wz_cuo_due_l:"¿Qué día te la cobran?",
   wz_cuo_calc:"Te faltan <strong>{amount}</strong>. Termina en <strong>{month} de {year}</strong>.",
   wz_err_left:"Falta cuántas cuotas quedan.",
-  cuo_group:"Tus cuotas · {amount} al mes", cuo_row:"{cuota} al mes · faltan {n}", cuo_done:"ya la terminaste",
+  cuo_group:"Tus cuotas · {amount} al mes", cuo_next:"La próxima termina en {month}", cuo_row:"{cuota} al mes · faltan {n}", cuo_done:"ya la terminaste",
   cuo_eb:"Tus cuotas", cuo_end_one:"{name}: última cuota este mes. Desde {month} te quedan {amount} más al mes.", cuo_end_many:"{names}: últimas cuotas este mes. Desde {month} te quedan {amount} más al mes.",list_and:"{a} y {b}", 
   hours_cuo:"Más {amount} en compras a cuotas, sin intereses: no entran en estas horas.",
   dv_cuota:"Cuota al mes", dv_left:"Cuotas que faltan",
@@ -1298,7 +1298,7 @@ en:{
   wz_cuo_due_l:"What day are you charged?",
   wz_cuo_calc:"You still owe <strong>{amount}</strong>. It ends in <strong>{month} {year}</strong>.",
   wz_err_left:"Add how many installments are left.",
-  cuo_group:"Your installments · {amount} a month", cuo_row:"{cuota} a month · {n} left", cuo_done:"already finished",
+  cuo_group:"Your installments · {amount} a month", cuo_next:"The next one ends in {month}", cuo_row:"{cuota} a month · {n} left", cuo_done:"already finished",
   cuo_eb:"Your installments", cuo_end_one:"{name}: last installment this month. From {month} on you have {amount} more a month.", cuo_end_many:"{names}: last installments this month. From {month} on you have {amount} more a month.",list_and:"{a} and {b}", 
   hours_cuo:"Plus {amount} in installment purchases, no interest: they are not counted in these hours.",
   dv_cuota:"Installment a month", dv_left:"Installments left",
@@ -1636,6 +1636,14 @@ const TIP_T='csvcsvcscvscsvcscvcsvcscvscsvcscvscvcscvscsvcscvscvscscv';
 function tipOfDay(){const n=today(),d=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5),i=((d%TIP_T.length)+TIP_T.length)%TIP_T.length;return {k:TIP_T[i],txt:t('tip'+String(i+1).padStart(2,'0'))};}
 function transition(fn){if(sheetOpen()||askOpen()||tourI>=0){fn();return;} /* spec 6l T8 E01 · con una hoja, una confirmación o el recorrido abiertos no se anima: las tarjetas de Hoy se dibujaban medio segundo encima de la hoja (error 15). Sin cambio visible */if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.startViewTransition(fn);}else fn();}
 
+/* v7.59 · spec 6l S (D7, T6) · con 2 o más compras a cuotas, Deudas las junta en una fila «Tus cuotas · {amount} al mes» con «La próxima termina en {month}»; abre una hoja con las compras ordenadas por cuál termina primero.
+   El mes sale de la misma cuenta que las cuotas que faltan, el .ics y «Terminás todo» (cuoEnd, con la cuota de este mes anotada o no, 6l S 8) */
+const cuoMonthly=cu=>cu.reduce((s,d)=>s+(d.balance>.005?dueMin(d):0),0);
+function cuoEndOf(d,mp){const e=cuoEnd(d.due,cuoLeft(d),monthDone(d,mp));return e.y*12+e.m;}
+function cuoNextEnd(cu){const mp=monthPayments(),L=cu.filter(d=>d.balance>.005&&d.min>0);if(!L.length)return null;const k=Math.min(...L.map(d=>cuoEndOf(d,mp)));return{m:k%12,y:Math.floor(k/12)};}
+const cuoRow=d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${t('cuo_row',{cuota:money(d.min),n:cuoLeft(d)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('cuo_done')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`;
+function shCuotas(){const cu=S.debts.filter(d=>d.type==='cuotas');if(!cu.length)return;const mp=monthPayments(),L=cu.map((d,i)=>({d,i,k:d.balance>.005&&d.min>0?cuoEndOf(d,mp):1e9})).sort((a,b)=>a.k-b.k||a.i-b.i).map(o=>o.d);
+  openSheet(`<span class="card-art">${art('cards')}</span><h3>${t('cuo_eb')}</h3><p class="hint">${t('cuo_group',{amount:money(cuoMonthly(cu))})}</p><div id="cuoList">${L.map(cuoRow).join('')}</div><div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`,{k:'cuotas',f:shCuotas});}
 function vDebts(){
   const total=totalDebt(),P=plan(),tg=targetDebt(),m=mins(),extra=S.budget-m; /* v7.52 · las horas solo en Hoy y Progreso (spec 6l A, D2) */
   const one=soloOne(S.debts.filter(d=>d.balance>.005)); /* spec 6l A, D1: con una sola deuda, su palabra (cuota o mínimo); «pagos» solo con varias */
@@ -1674,7 +1682,7 @@ function vDebts(){
     <div class="btnrow col"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
     ${S.debts.filter(d=>d.type!=='cuotas').map(d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${isOnbDebt(d)?t('per_mo_amt',{amount:money(d.min)})+' · '+t('dv_apr_v',{apr:esc(d.apr)}):t(payKey('min_mo',d),{min:money(d.min),apr:esc(d.apr)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('dh_zero')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('')}
-    ${(cu=>cu.length?`<div class="eyebrow" id="cuoGroup" style="margin-top:18px">${(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cu.reduce((s,d)=>s+(d.balance>.005?dueMin(d):0),0))}</div>${cu.map(d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${t('cuo_row',{cuota:money(d.min),n:cuoLeft(d)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('cuo_done')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('')}`:'')(S.debts.filter(d=>d.type==='cuotas'))}
+    ${(cu=>cu.length>1?`<div style="margin-top:18px">${door('cuotas',t('cuo_group',{amount:money(cuoMonthly(cu))})+(cuoNextEnd(cu)?`<small>${t('cuo_next',{month:monthName(cuoNextEnd(cu).m)})}</small>`:''),'',' id="cuoGroup"')}</div>`:cu.length?`<div class="eyebrow" id="cuoGroup" style="margin-top:18px">${(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cuoMonthly(cu))}</div>${cu.map(cuoRow).join('')}`:'')(S.debts.filter(d=>d.type==='cuotas'))}
     <button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button></section>`;
 }
 
@@ -2861,6 +2869,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'wiz-to-pay':if(wiz){wizDir='back';if(wiz.step===5){wiz.ret=5;wiz.ch0=wizChoice();}wiz.step=2;wiz.edit=null;render();}break;
     case 'wiz-fund-max':{const i=$('wFund');if(i){i.value=b.dataset.v;wizFundPreview();}break;}
     case 'method-info':shWhy();break;
+    case 'cuotas':shCuotas();break; /* v7.59 · D7 */
     case 'demo-load':{const k=b.dataset.k,go=()=>{loadDemo(k);save();closeSheet(true);setScr=null;tab='debts';applyTheme();render();toast(t('demo_loaded',{name:t('demo_'+k)}));};
       if(S.demoSig===dataSig())go();else ask(t('demo_confirm',{name:t('demo_'+k)}),t('demo_confirm_ok'),true).then(y=>{if(y)go();});break;}
     case 'stk-zoom':shStk(id);break;
