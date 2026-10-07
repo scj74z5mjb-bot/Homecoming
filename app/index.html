@@ -725,7 +725,7 @@ es:{
   f_type:"Tipo",
   type_card:"Tarjeta",
   type_loan:"Préstamo",
-  sh_extra_h:"Anotar un pago extra",
+  sh_extra_h:"Anotar un pago extra", sh_debt_budget_up:"Tu pago al mes pasa a {amount}.",
   sh_extra_sub:"Para un pago extra que ya hiciste. Guardar plata para lo básico también es una decisión válida.",
   f_extra_to:"¿A qué deuda fue?",
   extra_tip:"Tu plan sugiere {name}: con esa terminás antes.",
@@ -1123,7 +1123,7 @@ en:{
   f_type:"Type",
   type_card:"Card",
   type_loan:"Loan",
-  sh_extra_h:"Log an extra payment",
+  sh_extra_h:"Log an extra payment", sh_debt_budget_up:"Your monthly payment becomes {amount}.",
   sh_extra_sub:"For an extra payment you already made. Keeping money for essentials is a valid choice too.",
   f_extra_to:"Which debt did it go to?",
   extra_tip:"Your plan suggests {name}: with that one you finish sooner.",
@@ -2233,7 +2233,7 @@ function wizCuoPreview(){const q=num('wMin'),n=Math.round(num('wLeft')),o=wiz&&w
    (cuota × cuotas que faltan) solo si cambió la cuota, las cuotas que faltan o el tipo; si no, es el guardado, aunque no sea múltiplo de la cuota. Se compara con lo que la hoja
    mostró al abrir (data-min, data-left), no con la deuda de ahora: un pago que llega de otro teléfono con la hoja abierta no se deshace (v7.43, syn-06) */
 const debtCuoSame=()=>{const r=$('dCuoR');return !!r&&r.dataset.left!==''&&$('dType').dataset.o==='cuotas'&&!edited('dType')&&Math.abs(num('dMin')-(+r.dataset.min||0))<.005&&Math.round(num('dLeft'))===+r.dataset.left;};
-function debtCuoPreview(){const r=$('dCuoR');if(!r)return;const o=S.debts.find(x=>x.id===r.dataset.id),q=num('dMin'),n=Math.round(num('dLeft'));
+function debtCuoPreview(){debtBudNote();const r=$('dCuoR');if(!r)return;const o=S.debts.find(x=>x.id===r.dataset.id),q=num('dMin'),n=Math.round(num('dLeft'));
   cuoCalc(r,(document.querySelector('#dType .on')||{dataset:{}}).dataset.v==='cuotas',q,n,Math.round(num('dDue')),o&&debtCuoSame()?o.balance:q*n,o);}
 function wizFill(d){if(!d)return;const ty=debtType(d),tb=document.querySelector(`#wType [data-v="${ty}"]`);if(tb)tb.click();$('wName').value=d.name||'';$('wBal').value=fmtIn(d.balance);$('wLeft').value=ty==='cuotas'?plainIn(cuoLeft(d)):''; /* unión v7.51 · V750-4 en el campo nuevo de compra a cuotas: con 1e21 cuotas String() daba «1e+21» */const u=$('wUnk');u.checked=!!d.aprUnknown;$('wApr').disabled=u.checked;$('wApr').value=u.checked?'':fmtIn(d.apr);$('wUnkH').style.display=u.checked?'':'none';$('wMin').value=d.min?fmtIn(d.min):'';$('wDue').value=d.due||'';if($('wIns'))$('wIns').value=d.ins?fmtIn(d.ins):'';wiz.fill=ty==='cuotas'?{min:d.min||0,left:cuoLeft(d),bal:d.balance}:null;wizCuoPreview();window.scrollTo(0,0);}
 function wizErr(m){const e=$('wErr');if(e){e.textContent=m;e.scrollIntoView({block:'center'});}}
@@ -2522,9 +2522,12 @@ function shDebt(id,fo){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:d
   <div class="two" id="dBalRow" style="display:${ty==='cuotas'?'none':''}">${field('dBal',t('f_balance'),d.balance)}${field('dApr',t('f_apr'),d.apr)}</div>
   <div class="two"><div><label for="dMin" id="dMinL">${t(ty==='cuotas'?'wz_cuo_l':d.id&&isOnbDebt(d)?'f_min_onb':payKey('f_min',d))}</label><input id="dMin" inputmode="decimal" value="${esc(plainIn(d.min))}"></div><div id="dLeftWrap" style="display:${ty==='cuotas'?'':'none'}">${field('dLeft',t(d.id&&monthRegular(d).length?'wz_cuo_left_l':'wz_cuo_left_now_l'),d.id&&ty==='cuotas'?cuoLeft(d):'','inputmode="numeric"')}</div>${field('dDue',t(ty==='cuotas'?'wz_cuo_due_l':'f_due'),d.due,'inputmode="numeric"')}</div><div class="result" id="dCuoR" data-id="${esc(d.id)}" data-min="${esc(d.min??'')}" data-left="${d.id&&ty==='cuotas'?cuoLeft(d):''}" style="display:none"></div>
   <div id="dInsWrap" style="display:${ty==='loan'?'':'none'}">${field('dIns',t('f_insm'),d.ins||0)}</div>
-  <p class="onb-err" id="dErr" role="alert" style="display:none"></p><div class="btnrow"><button class="btn wide" data-action="debt-save" data-id="${esc(d.id)}">${t('save')}</button></div>
+  ${d.id?'':`<p class="hint" id="dBudNote" style="display:none"></p>`}<p class="onb-err" id="dErr" role="alert" style="display:none"></p><div class="btnrow"><button class="btn wide" data-action="debt-save" data-id="${esc(d.id)}">${t('save')}</button></div>
   ${d.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="debt-remove" data-id="${esc(d.id)}">${t('remove')}</button></div>`:''}`,null,fo?'#'+fo:null);
-  ['dMin','dLeft','dDue'].forEach(k=>{if($(k))$(k).addEventListener('input',debtCuoPreview);});debtCuoPreview();}
+  ['dMin','dLeft','dDue'].forEach(k=>{if($(k))$(k).addEventListener('input',debtCuoPreview);});['dBal','dApr','dIns'].forEach(k=>{if($(k))$(k).addEventListener('input',debtBudNote);});debtCuoPreview();}
+/* spec 6l S (D8) · al agregar una deuda desde Deudas, lo de más se queda: el pago al mes es el mayor entre el de antes y los pagos nuevos más lo de más (nunca baja, K) */
+function budgetAfterAdd(o){const ex=Math.max(0,S.budget-mins());S.debts.push(o);try{return Math.max(S.budget,cents(mins()+ex));}finally{S.debts.pop();}}
+function debtBudNote(){const el=$('dBudNote');if(!el)return;const type=(document.querySelector('#dType .on')||{dataset:{v:'loan'}}).dataset.v,C=type==='cuotas',left=C?Math.max(0,Math.round(num('dLeft'))):0,min=num('dMin'),balance=C?cents(min*left):num('dBal'),apr=C?0:num('dApr'),ins=type==='loan'?Math.min(min,num('dIns')):0;let nb=S.budget;if([balance,apr,min,ins].every(x=>isFinite(cents(x))))nb=budgetAfterAdd({id:'~',onb:false,name:'',type,balance,apr,min,due:1,ins,b0:Math.max(0,balance)});const up=nb>S.budget+.005;el.textContent=up?t('sh_debt_budget_up',{amount:money(nb)}):'';el.style.display=up?'':'none';}
 function debtSave(id){const name=cleanName($('dName').value)||t('sh_debt_new'),type=(document.querySelector('#dType .on')||{dataset:{v:'loan'}}).dataset.v,C=type==='cuotas',left=C?Math.max(0,Math.round(num('dLeft'))):0,min=num('dMin'),balance=C?cents(min*left):num('dBal'),apr=C?0:num('dApr'),due=Math.min(31,Math.max(1,Math.round(num('dDue'))||1)),ins=type==='loan'?Math.min(min,num('dIns')):0;
   const fin=x=>isFinite(cents(x)); /* v7.50 · un saldo de 300 dígitos desbordaba al pasar a céntimos (g8-A4): ese campo no se guarda */
   /* spec 6l (B3 de la verificación 7) · una compra a cuotas se revisa con las reglas del paso 1 (wizRead): sin cuota o sin cuotas que faltan no se guarda y la hoja lo dice.
@@ -2532,13 +2535,13 @@ function debtSave(id){const name=cleanName($('dName').value)||t('sh_debt_new'),t
   if(C){const o0=id?S.debts.find(x=>x.id===id):null,paid0=!!o0&&o0.balance<=.005&&left===0&&$('dLeft').value.trim()!=='',
     err=!(min>0)?'wz_err_min':!(left>=1)&&!paid0||!fin(min*left)?'wz_err_left':'';
     if(err){const e=$('dErr');e.textContent=t(err);e.style.display='';e.scrollIntoView({block:'center'});return;}}
-  let mine=null,fixed=false;if(id){const o=S.debts.find(x=>x.id===id),same=debtCuoSame(),b0=o?o.balance:0,wasOnb=!!o&&isOnbDebt(o);if(!o){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */ /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
+  let mine=null,fixed=false,addNb=null;if(id){const o=S.debts.find(x=>x.id===id),same=debtCuoSame(),b0=o?o.balance:0,wasOnb=!!o&&isOnbDebt(o);if(!o){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */ /* v7.43 · solo se escribe lo que cambiaste: un pago que llegó de otro teléfono con la hoja abierta no se pisa (syn-06) */
     if(edited('dName'))o.name=name;if(edited('dType'))o.type=type;if(o.onb&&(edited('dName')||edited('dBal')))o.onb=false; /* spec 6l K · si a la de la bienvenida le cambiás el nombre o el saldo, ya es tuya y no se quita sola */if(edited('dMin')&&fin(min))o.min=min;if(edited('dDue'))o.due=due;
     if(C){o.apr=0;o.aprUnknown=false;o.aprAssumed=false;if(!same&&fin(o.min*left))o.balance=cents(o.min*left);} /* spec 6l · compra a cuotas: el saldo sale de cuota × cuotas que faltan; tasa 0, que no es supuesta (F1) */
     else{if(edited('dBal')&&fin(balance))o.balance=balance;if(edited('dApr')&&fin(apr)){o.aprUnknown=!!o.aprUnknown&&apr===o.apr;o.aprAssumed=false;o.apr=apr;}}
     o.ins=debtType(o)==='loan'?Math.min(o.min,edited('dIns')?num('dIns'):(o.ins||0)):0;if(o.onb&&(o.balance!==b0||edited('dType')&&type==='cuotas'))o.onb=false;if(!isOnbDebt(o)&&o.balance!==b0){const a=typeof o.b0==='number'&&isFinite(o.b0)?o.b0:b0;o.b0=Math.max(0,cents(a+o.balance-b0));fixed=o.b0<a-.005;} /* spec 6l N · corregir el saldo en la hoja cambia lo anotado. Revisión de v7.55 (k22-05, k22-06, e23-01, indep 1) · lo corre lo mismo que se movió el saldo, no lo pone igual al saldo de hoy: lo que ya le pagaste sigue contando como anotado y nunca vuelve como deuda. El error de dedo (23) solo mira si lo anotado bajó: subir un saldo no puede hacer que vuelva a faltar plata (e23-03) */if(wasOnb&&!isOnbDebt(o)){o.b0=o.balance;mine=o.name;}if(isOnbDebt(o)&&edited('dMin'))o.minFix=true; /* revisión tanda N · el pago que pongas a «Lo que falta anotar» se respeta */ /* aviso de K-5 */} /* revisión K5 · pasarla a compra a cuotas cambia el saldo sin tocar el campo: también la hace tuya. Revisión 2 · cambiarle solo el tipo (tarjeta, préstamo) no: si no, el total doble volvía */
-  else if([balance,apr,min,ins].every(fin)){S.debts.push({id:uid(),onb:false,name,type,balance,apr,min,due,ins,b0:Math.max(0,balance)});debtNextCuo=C;} /* spec 6l S (D7) */
-  dropOnb(); /* revisión 2 · también al editar una deuda que pasa a tener saldo */const back=fixed?onbBack():0; /* 23 */if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);if(mine)toast(t('own_toast',{name:mine}));else if(back)toast(t('onb_back_toast',{amt:money(back)})); /* 23 · el aviso aprobado (6l Q); lo apaga el mismo interruptor */}
+  else if([balance,apr,min,ins].every(fin)){const nd={id:uid(),onb:false,name,type,balance,apr,min,due,ins,b0:Math.max(0,balance)};addNb=budgetAfterAdd(nd);S.debts.push(nd);debtNextCuo=C;} /* spec 6l S (D7) */
+  dropOnb(); /* revisión 2 · también al editar una deuda que pasa a tener saldo */const back=fixed?onbBack():0; /* 23 */if(addNb!=null&&addNb>S.budget)S.budget=addNb; /* spec 6l S (D8) */if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);if(mine)toast(t('own_toast',{name:mine}));else if(back)toast(t('onb_back_toast',{amt:money(back)})); /* 23 · el aviso aprobado (6l Q); lo apaga el mismo interruptor */}
 async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · «Quitar» en la hoja de una deuda que ya quitaron desde otro teléfono: se cierra sin preguntar y sin error */if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});if(isOnbDebt(d)){delete S.onbGone;if(SW_DEDO)S.onbNo=true;} /* 23 · la quitaste vos: no vuelve. Revisión de v7.55 (e23-05) · y queda una marca que viaja en el respaldo: si el otro teléfono la había dejado ir sola (onbGone) al mismo tiempo, al juntarse la marca gana */S.debts=S.debts.filter(x=>x.id!==id);dropOnb(); /* spec 6l N · 1 b */if(S.budget<mins())S.budget=mins(); /* revisión final H5 */save();closeSheet(true);render(true);}
 
 function shBudget(){const m=mins(),z=S.debts.filter(d=>d.balance<=.005&&d.min>0),fr=Math.min(z.reduce((a,d)=>a+d.min,0),Math.max(0,Math.round(S.budget-m))); /* v7.33 · se pregunta lo de más, igual que el paso 2 (6e9 A) */
