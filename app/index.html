@@ -691,7 +691,7 @@ es:{
   wz4_why_equal:"Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en {m}.",
   wz4_why_snow_cuo:"Es la más pequeña, sin contar las compras a cuotas: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.", wz4_why_snow_costs_cuo:"Es la más pequeña, sin contar las compras a cuotas: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses.",
   wz4_why_snow_cheaper_cuo:"Sin contar las compras a cuotas, es la más pequeña y además te ahorra {amount} de intereses frente a empezar por la más cara.", wz4_why_equal_cuo:"Da casi igual por cuál empecés. Es la más pequeña, sin contar las compras a cuotas: la ves en cero en {m}.", wz4_why_first_cuo:"Sin contar las compras a cuotas, es la más pequeña y también la que cobra más intereses.",
-  wz4_why_first:"Es la más pequeña y también la que cobra más intereses.", wz4_why_first_month:"Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara.", wz4_why_either:"Se empieza por ella de cualquier forma.",
+  wz4_why_first:"Es la más pequeña y también la que cobra más intereses.", wz4_why_first_small:"Es la más pequeña.", wz4_why_first_small_cuo:"Sin contar las compras a cuotas, es la más pequeña.", wz4_why_first_month:"Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara.", wz4_why_either:"Se empieza por ella de cualquier forma.",
   wz4_why_then_aval:"Después de {prev}, seguir por {next} te ahorra {amount} de intereses frente a seguir por la más pequeña.",
   wz4_why_then_aval_costs:"Después de {prev}, seguir por la más pequeña te ahorraría {amount} de intereses.",
   wz4_why_then_tiny:"Después de {prev} da casi igual por cuál sigás.",
@@ -1089,7 +1089,7 @@ en:{
   wz4_why_equal:"It hardly matters which one you start with. It is the smallest: you see it at zero in {m}.",
   wz4_why_snow_cuo:"It is the smallest, not counting installment purchases: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.", wz4_why_snow_costs_cuo:"It is the smallest, not counting installment purchases: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest.",
   wz4_why_snow_cheaper_cuo:"Not counting installment purchases, it is the smallest and it also saves you {amount} in interest compared with starting with the most expensive.", wz4_why_equal_cuo:"It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero in {m}.", wz4_why_first_cuo:"Not counting installment purchases, it is the smallest and also the one that charges the most interest.",
-  wz4_why_first:"It is the smallest and also the one that charges the most interest.", wz4_why_first_month:"After this month's payments, it comes first both as the smallest and as the most expensive.", wz4_why_either:"You start with it either way.",
+  wz4_why_first:"It is the smallest and also the one that charges the most interest.", wz4_why_first_small:"It is the smallest.", wz4_why_first_small_cuo:"Not counting installment purchases, it is the smallest.", wz4_why_first_month:"After this month's payments, it comes first both as the smallest and as the most expensive.", wz4_why_either:"You start with it either way.",
   wz4_why_then_aval:"After {prev}, continuing with {next} saves you {amount} in interest compared with continuing with the smallest.",
   wz4_why_then_aval_costs:"After {prev}, continuing with the smallest would save you {amount} in interest.",
   wz4_why_then_tiny:"After {prev}, it hardly matters which one you continue with.",
@@ -2291,7 +2291,7 @@ function wizTarget(m,W=wizAll()){const sp=monthSplit(W,wiz.budget,m);let i=sp.ta
 function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,gen,cuo,vago){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'}),K=k=>cuo?k+'_cuo':k; /* cuo: hay compras a cuotas vivas y van al final (cuoLast); «la más pequeña» es la más pequeña sin contar las compras a cuotas (como Tu plan, plan_snow_cuo) */
   /* 6l · los dos órdenes empiezan por la misma deuda: dos frases enteras, cada una del diccionario. La primera dice por qué es ella: a la vista (la más pequeña y la más cara, «plain»)
      o solo con los pagos de este mes (una cuota final o un mínimo grande la dejan de primera aunque en Deudas se vea más grande). La segunda, qué pasa después. */
-  const first=t(plain?K('wz4_why_first'):'wz4_why_first_month');
+  const first=t(plain?K(vago?'wz4_why_first_small':'wz4_why_first'):'wz4_why_first_month'); /* v7.58 · 6l S 11 (T7) y W4 · con la tasa de arriba poco clara (empate o supuesta) no se dice «la que cobra más intereses»: «Es la más pequeña.» con 2 deudas o más */
   if(same)return vago&&plain?t(K('wz4_why_equal'),{m}):first+' '+t('wz4_why_either'); /* spec 6l S (11) · vago: lo de arriba no es claro (topUnclear) */
   /* …y se separan cuando «prev» ya está en cero con los dos (la última que pagaban juntos): el ahorro viene de la que sigue (nx), no de empezar por otra */
   if(nx){const next=esc(nx.name),p=esc(prev.name);let rest;if(tiny)rest=t('wz4_why_then_tiny',{prev:p});
