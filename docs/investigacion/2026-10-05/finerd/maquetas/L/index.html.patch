@@ -1,0 +1,342 @@
+--- a/index.sinwebp.html
++++ b/index.sinwebp.html
+@@ -464,6 +464,31 @@
+ }
+ /* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
+ input,select{padding:11px 12px}
++/* L · cajitas (el componente de H2, sin flechita: estas no se tocan) y bienvenida en tres opciones */
++.e1-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
++.e1-duo>.card{position:relative;width:100%;min-width:0;margin:0;padding:20px;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;text-align:left}
++.e1-duo.one{grid-template-columns:minmax(0,1fr)}
++.e1-duo>.card:last-child:nth-child(odd){grid-column:1/-1}
++.mini .eyebrow{display:block;margin:0 0 4px;text-transform:none;letter-spacing:0;font-size:var(--t-rotulo);font-weight:650}
++.mini .num{display:block;font:700 1.375rem/1.25 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;margin:2px 0 2px;color:var(--text)}.mini .num.lg{font-size:1.125rem}.mini .num.xl{font-size:1rem}
++.mini .sub{display:block;font-size:var(--t-rotulo);line-height:1.4;color:var(--muted);margin:0}
++@media (max-width:359px){.e1-duo:not(.bv-duo){grid-template-columns:minmax(0,1fr);gap:12px}.e1-duo:not(.bv-duo)>.card{grid-row:auto;grid-template-rows:none;display:block}}
++.result.px-plain{background:none;border:0;padding:0;margin-top:14px}.result.px-plain .e1-duo{margin:0}.result.px-plain .body,.result.px-plain .hint{margin:0 0 12px}
++.onb-reveal .e1-duo{margin:4px 0 16px}
++.onb p:empty{display:none}
++/* bienvenida · opción 1: casa grande, de borde a borde, y casi nada de texto */
++.bv1 .bv-art{max-width:none;margin:-8px -20px 10px}.bv1 h1{text-align:center;margin-bottom:18px}.bv1 .onb-priv{text-align:center}
++/* opción 2: la casa en franja (se recorta el cielo) y cuatro cajitas con cifras */
++.bv2 .bv-strip{max-width:none;margin:2px 0 16px;aspect-ratio:2.5/1;overflow:hidden;border-radius:20px;background:var(--card);border:1px solid var(--hair)}.bv2 .bv-strip .house-r{margin-top:-28%}
++.bv2 h1{margin-bottom:14px}.bv-duo{gap:10px;margin:0 0 14px}.bv-duo>.card{padding:14px 16px}.bv-duo .mini .eyebrow{margin-bottom:0}
++.bv-duo .mini .num,.bv-duo .mini .num.lg,.bv-duo .mini .num.xl{font-size:1.125rem}.bv .onb-priv{text-wrap:balance}
++@media (max-width:359px){.bv-duo>.card{padding:12px 12px}.bv-duo .mini .num,.bv-duo .mini .num.lg,.bv-duo .mini .num.xl{font-size:.9375rem}}
++/* opción 3: primero la pregunta y los botones; la casa queda abajo */
++.bv3 h1{font-size:2.15rem;margin-top:10px}.bv3 .lead{font-size:var(--t-lectura);color:var(--text);margin:6px 0 20px}.bv3 .bv-art{max-width:320px;margin:22px auto 0}
++.onb-q+.lead:empty+label{margin-top:18px} /* sin la frase de ayuda, el campo no se pega al título */
++/* flechitas a 347 (a 390 de ancho), el borde de adentro de las tarjetas: las filas del paso 4 se meten 23 px; la tarjeta del paso 5 deja 22 + 1 de borde */
++.wiz .doors .door{padding-right:23px}
++.wiz .wz-rows{padding-right:22px}
+ </style>
+ </head>
+ <body>
+@@ -733,6 +758,77 @@
+   plan_under:"Con <strong>{pay}</strong> al mes, los intereses (unos <strong>{interest}</strong>) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con el banco cambia eso.",
+   until_need_ess:"Anotá lo básico para ver cuánto te queda.",
+   until_add_ess:"Anotar lo básico",
++  px_priv:"Sin cuenta. Tus datos se quedan en tu teléfono.",
++  px_b2_a_l:"Para empezar",
++  px_b2_a_n:"3 preguntas",
++  px_b2_b_l:"Tarda",
++  px_b2_b_n:"2 minutos",
++  px_b2_c_l:"Cuenta",
++  px_b2_c_n:"No hace falta",
++  px_b2_d_l:"Tus datos",
++  px_b2_d_n:"En tu teléfono",
++  px_b3_h:"¿Cuántas horas de tu vida debés?",
++  px_b3_b:"Tres preguntas y lo sabés.",
++  px_ob_name_q:"¿Cómo te llamo?",
++  px_ob_name_hint:"",
++  px_ob_h1hint:"Tarjetas, préstamos, todo junto. Aproximado sirve.",
++  px_ob_q2:"¿Cuánto pagás al mes a tus deudas?",
++  px_ob_h2hint:"Todas juntas, en un mes normal.",
++  px_ob_h3hint:"Salario, pensión, alquileres o tu negocio.",
++  px_ob_h3note:"Quincena: sumá las dos. Si cambia, poné un mes flojo.",
++  px_ob_reveal_hint:"Empezamos con un solo total y una tasa de 20 % al año. Después lo separás en Deudas.",
++  px_ob_reveal_worth:"Tu saldo es información, no tu valor. Cada pago trae horas de vuelta a casa.",
++  px_ob_reveal_worth_name:"{name}, tu saldo es información, no tu valor. Cada pago trae horas de vuelta a casa.",
++  px_rev_hour:"Tu hora de trabajo",
++  px_wz0_b:"4 pasos, unos 5 minutos.",
++  px_wz0_need:"Tené a mano tu estado de cuenta.",
++  px_wz0_safe:"Si salís antes, no se cambia nada.",
++  px_wz1_sub:"Una por una. Redondeado sirve.",
++  px_wz_list_edit_h:"Tocá una para editarla.",
++  px_wz_type_h:"Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.",
++  px_wz_bal_h:"Aparece como «saldo actual» o «saldo total».",
++  px_wz_min_card_h:"El mínimo que te piden este mes.",
++  px_wz_min_loan_h:"Tu cuota de cada mes.",
++  px_wz2_h:"¿Cuánto más podés pagar cada mes?",
++  px_wz2_b:"Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0.",
++  px_wz2_b_one:"Baja tu deuda más rápido. Si ahora no podés, poné 0.",
++  px_wz2_b_nz:"Va a una sola deuda a la vez y terminás antes.",
++  px_wz2_b_one_nz:"Baja tu deuda más rápido.",
++  px_wz2_counted:"al mes, ya está contado",
++  px_wz3_b:"Plata guardada para un imprevisto, para que no se vuelva deuda nueva. Empezá con poco; cero también vale.",
++  px_wz4_why_aval:"Cobra más intereses ({apr} % al año). Ahorrás {amount} de intereses frente a empezar por la más pequeña.",
++  px_wz4_why_aval_tiny:"Cobra más intereses ({apr} % al año). Da casi igual por cuál empecés.",
++  px_wz4_why_aval_costs:"Cobra más intereses ({apr} % al año), pero empezar por la más pequeña te ahorraría {amount} de intereses.",
++  px_wz4_why_snow:"Es la más pequeña: la ves en cero en {m}. La más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.",
++  px_wz4_why_snow_costs:"Es la más pequeña: la ves en cero en {m}. La más cara te ahorraría {amount} de intereses.",
++  px_wz4_why_snow_cheaper:"Es la más pequeña y además te ahorra {amount} de intereses frente a la más cara.",
++  px_wz4_why_equal:"Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en {m}.",
++  px_wz4_why_first:"Es la más pequeña y la que cobra más intereses.",
++  px_wz5_change:"Todo se cambia después, en Deudas.",
++  px_why_aval_a:"<strong>Primero la más cara:</strong> casi siempre pagás menos.",
++  px_sh_whatif_sub:"Nada se guarda.",
++  px_wi_extra_how:"Anotalo en Hoy, en «¿Te cayó plata extra?», una vez por deuda: {parts}.",
++  px_wi_goes:"Va a <strong>{name}</strong>.",
++  px_wi_paid1:"<strong>{name}</strong> queda pagada.",
++  px_wi_paidn:"Quedan pagadas <strong>{names}</strong>.",
++  px_wi_spill:"Los otros <strong>{rest}</strong> van a <strong>{next}</strong>.",
++  px_wi_all:"Quedan pagadas todas tus deudas.",
++  px_wi_all_rest:"Los otros <strong>{rest}</strong> son tuyos: ponelos en tu ahorro.",
++  px_wi_sooner:"Terminás antes",
++  px_wi_int:"Menos intereses",
++  px_wi_same:"El mes en que terminás todo no cambia.",
++  px_wi_more:"Más al mes",
++  px_wi_plan:"Va al plan",
++  px_wi_yours:"Para vos",
++  px_wi_cover:"Tu ahorro cubre",
++  px_wi_rest:"Sale de tus pagos",
++  px_wi_later:"Terminás después",
++  px_wi_left:"Te quedan",
++  px_wi_lasts:"Alcanzan para",
++  px_wi_of_ess:"de lo básico",
++  px_wi_cover_t:"Tu ahorro lo cubre entero. El plan no se mueve.",
++  px_wi_job_sub:"lo básico y tus pagos",
++  px_wi_job_t:"Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones.",
+   ob_eyebrow:"Tu compañero financiero",
+   ob_h1:"Tu ritmo. Tu plan.",
+   ob_lead:"Entendé tu deuda, planeá según tu vida y mirá tu progreso. Sin juicios, sean como sean tus números.",
+@@ -1131,6 +1227,77 @@
+   plan_under:"With <strong>{pay}</strong> a month, the interest (about <strong>{interest}</strong>) is more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.",
+   until_need_ess:"Add your essentials to see what you have left.",
+   until_add_ess:"Add essentials",
++  px_priv:"No account. Your data stays on your phone.",
++  px_b2_a_l:"To start",
++  px_b2_a_n:"3 questions",
++  px_b2_b_l:"Takes",
++  px_b2_b_n:"2 minutes",
++  px_b2_c_l:"Account",
++  px_b2_c_n:"Not needed",
++  px_b2_d_l:"Your data",
++  px_b2_d_n:"On your phone",
++  px_b3_h:"How many hours of your life do you owe?",
++  px_b3_b:"Three questions and you will know.",
++  px_ob_name_q:"What should I call you?",
++  px_ob_name_hint:"",
++  px_ob_h1hint:"Cards, loans, everything together. A rough number works.",
++  px_ob_q2:"How much do you pay toward your debts each month?",
++  px_ob_h2hint:"All together, in a normal month.",
++  px_ob_h3hint:"Salary, pension, rent or your business.",
++  px_ob_h3note:"Paid every two weeks: add both. If it changes, use a slow month.",
++  px_ob_reveal_hint:"We start with one total and a 20% yearly rate. You can split it later in Debts.",
++  px_ob_reveal_worth:"Your balance is information, not your worth. Every payment brings hours back home.",
++  px_ob_reveal_worth_name:"{name}, your balance is information, not your worth. Every payment brings hours back home.",
++  px_rev_hour:"Your hour of work",
++  px_wz0_b:"4 steps, about 5 minutes.",
++  px_wz0_need:"Keep your statement at hand.",
++  px_wz0_safe:"If you leave early, nothing changes.",
++  px_wz1_sub:"One at a time. Rounded is fine.",
++  px_wz_list_edit_h:"Tap one to edit it.",
++  px_wz_type_h:"Card: minimum payment. Loan: fixed installment. Installment purchase: no interest.",
++  px_wz_bal_h:"It shows as “current balance” or “total balance”.",
++  px_wz_min_card_h:"The minimum they ask this month.",
++  px_wz_min_loan_h:"Your installment each month.",
++  px_wz2_h:"How much more can you pay each month?",
++  px_wz2_b:"It goes to one debt at a time, so you finish sooner. If you can't right now, enter 0.",
++  px_wz2_b_one:"It pays your debt down faster. If you can't right now, enter 0.",
++  px_wz2_b_nz:"It goes to one debt at a time, so you finish sooner.",
++  px_wz2_b_one_nz:"It pays your debt down faster.",
++  px_wz2_counted:"a month, already counted",
++  px_wz3_b:"Money kept for a surprise, so it does not turn into new debt. Start small; zero is fine too.",
++  px_wz4_why_aval:"It charges the most interest ({apr}% a year). You save {amount} in interest compared with starting with the smallest.",
++  px_wz4_why_aval_tiny:"It charges the most interest ({apr}% a year). It hardly matters which one you start with.",
++  px_wz4_why_aval_costs:"It charges the most interest ({apr}% a year), but starting with the smallest would save you {amount} in interest.",
++  px_wz4_why_snow:"It is the smallest: you see it at zero in {m}. The most expensive would save you {amount} in interest, less than a week of your work.",
++  px_wz4_why_snow_costs:"It is the smallest: you see it at zero in {m}. The most expensive would save you {amount} in interest.",
++  px_wz4_why_snow_cheaper:"It is the smallest and it also saves you {amount} in interest compared with the most expensive.",
++  px_wz4_why_equal:"It hardly matters which one you start with. It is the smallest: you see it at zero in {m}.",
++  px_wz4_why_first:"It is the smallest and the one that charges the most interest.",
++  px_wz5_change:"You can change all of this later in Debts.",
++  px_why_aval_a:"<strong>Most expensive first:</strong> you usually pay less.",
++  px_sh_whatif_sub:"Nothing is saved.",
++  px_wi_extra_how:"Log it on Today, under “Did extra money come in?”, once per debt: {parts}.",
++  px_wi_goes:"It goes to <strong>{name}</strong>.",
++  px_wi_paid1:"<strong>{name}</strong> gets paid off.",
++  px_wi_paidn:"<strong>{names}</strong> get paid off.",
++  px_wi_spill:"The other <strong>{rest}</strong> goes to <strong>{next}</strong>.",
++  px_wi_all:"All your debts get paid off.",
++  px_wi_all_rest:"The other <strong>{rest}</strong> is yours: put it in your savings.",
++  px_wi_sooner:"You finish sooner",
++  px_wi_int:"Less interest",
++  px_wi_same:"The month you finish everything stays the same.",
++  px_wi_more:"More a month",
++  px_wi_plan:"Goes to the plan",
++  px_wi_yours:"For you",
++  px_wi_cover:"Your savings cover",
++  px_wi_rest:"Comes out of your payments",
++  px_wi_later:"You finish later",
++  px_wi_left:"You have left",
++  px_wi_lasts:"Enough for",
++  px_wi_of_ess:"of essentials",
++  px_wi_cover_t:"Your savings cover it all. The plan does not move.",
++  px_wi_job_sub:"essentials and your payments",
++  px_wi_job_t:"You pay only essentials and your payments, nothing extra. Talk to your bank before you miss a payment: there are almost always more options.",
+   ob_eyebrow:"Your financial companion",
+   ob_h1:"Your pace. Your plan.",
+   ob_lead:"Understand your debt, plan around your life, and see your progress. No judgment, whatever your numbers look like.",
+@@ -1541,20 +1708,40 @@
+ /* ---------- render ---------- */
+ let tab='today',countedUp=false,justPaid=false,rollNext=false,lastDay='';const rolled={}; /* v7.51 · R2-03 · lastDay: el día que se dibujó */
+ const $=id=>document.getElementById(id);
++/* L · parte L del encargo JKL (maqueta, 7 oct) · helpers: clase menos-texto (pt), cajitas sin toque (pxMini, pxDuo) y las tres bienvenidas (bienv-1, bienv-2, bienv-3) */
++function MT(){return document.body.classList.contains('menos-texto');}
++function pt(k,v){return MT()&&I18N[S.lang]['px_'+k]!==undefined?t('px_'+k,v):t(k,v);} /* con menos-texto, px_<clave> reemplaza a <clave> si existe */
++function pxMini(lab,num,sub){const L=String(num).replace(/<[^>]*>/g,'').length,cl=L>=13?' xl':L>=11?' lg':'';return `<section class="card mini"><span class="eyebrow">${lab}</span><span class="num${cl}">${num}</span>${sub?`<span class="sub">${sub}</span>`:''}</section>`;}
++function pxDuo(a,cls){return `<div class="e1-duo px-duo${a.length===1?' one':''}${cls?' '+cls:''}">${a.join('')}</div>`;}
++function pxPlain(el,html){if(!el)return;el.classList.toggle('px-plain',html.indexOf('px-duo')>=0);}
++function bvOpt(){const c=document.body.classList;return c.contains('bienv-1')?1:c.contains('bienv-2')?2:c.contains('bienv-3')?3:0;}
++function bvBtns(){return `<button class="btn wide" data-action="onb-next">${t('ob_start')}</button><button class="btn soft wide onb-2nd" data-action="onb-demo">${t('ob_demo')}</button>${/^https?:/.test(API)?`<button class="linkbtn" data-action="sync-join">${t('ob_join')}</button>`:''}`;}
++function bvHtml(n){const d=`data-dir="${onbDir}"`;
++  if(n===1)return `<section class="onb bv bv1" ${d}><div class="onb-art bv-art">${houseArt()}</div><h1>${t('ob_h1')}</h1>${bvBtns()}<p class="hint onb-priv">${t('px_priv')}</p></section>`;
++  if(n===2)return `<section class="onb bv bv2" ${d}><div class="onb-art bv-strip">${houseArt()}</div><h1>${t('ob_h1')}</h1>${pxDuo(['a','b','c','d'].map(x=>pxMini(t('px_b2_'+x+'_l'),t('px_b2_'+x+'_n'))),'bv-duo')}${bvBtns()}</section>`;
++  return `<section class="onb bv bv3" ${d}><h1>${t('px_b3_h')}</h1><p class="lead">${t('px_b3_b')}</p>${bvBtns()}<p class="hint onb-priv">${t('px_priv')}</p><div class="onb-art bv-art">${houseArt()}</div></section>`;}
++/* ¿Y si… un pago extra? con menos-texto: qué deuda queda pagada (una línea) y los números en cajitas */
++function pxExtra(c,nx,rest,names,dm,di,mo,how,tg){let line,A=[];
++  if(c&&nx==null)return `<p class="body">${t('px_wi_all')}${rest>=1?' '+t('px_wi_all_rest',{rest:money(rest)}):''}</p>${how}`;
++  if(c)line=t(c>1?'px_wi_paidn':'px_wi_paid1',{name:names,names})+(rest>=1&&nx!=null?' '+t('px_wi_spill',{rest:money(rest),next:esc(S.debts[nx].name)}):'');
++  else line=t('px_wi_goes',{name:tg?esc(tg.name):'—'});
++  if(dm>0)A.push(pxMini(t('px_wi_sooner'),mo));A.push(pxMini(t('px_wi_int'),money(di)));
++  return `<p class="body">${line}</p>${pxDuo(A)}${dm>0?'':`<p class="hint">${t('px_wi_same')}</p>`}${how}`;}
+ function renderOnb(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode','onb-first');{const lp=$('langPill'),o=S.lang==='es'?'en':'es';if(lp){lp.textContent=t('ob_lang_pill');lp.dataset.l=o;lp.lang=o==='es'?'es-CR':'en';}} /* spec 6l A (F2) · la píldora dice el otro idioma */headLabels();const v=$('view');
+   /* spec 6l N (Wilmer, 3 oct: «volvamos a poner la pantalla del nombre en la bienvenida») · 0 bienvenida, 1 nombre (opcional, como en v7.51), 2–4 preguntas de plata, 5 tus horas */
+   const Q=[null,null,['ob_q1','ob_h1hint','debt'],['ob_q2','ob_h2hint','pay'],['ob_q3','ob_h3hint','sal']];
+-  if(onbStep===0){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><div class="onb-art">${houseArt()}</div><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
++  if(onbStep===0&&bvOpt()){v.innerHTML=bvHtml(bvOpt());}
++  else if(onbStep===0){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><div class="onb-art">${houseArt()}</div><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
+     <button class="btn wide" data-action="onb-next">${t('ob_start')}</button><button class="btn soft wide onb-2nd" data-action="onb-demo">${t('ob_demo')}</button>${/^https?:/.test(API)?`<button class="linkbtn" data-action="sync-join">${t('ob_join')}</button>`:''}
+     <p class="hint onb-priv">${t('ob_privacy')}</p></section>`;}
+-  else if(onbStep===1){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><h1 class="onb-q">${t('ob_name_q')}</h1><p class="lead">${t('ob_name_hint')}</p>
++  else if(onbStep===1){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><h1 class="onb-q">${pt('ob_name_q')}</h1><p class="lead">${pt('ob_name_hint')}</p>
+     <label for="onbName">${t('ob_name_label')}</label><input id="onbName" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="next" value="${esc(onbData.name)}">
+     <button class="btn wide" data-action="onb-next">${t('ob_next')}</button><button class="btn soft wide onb-2nd" data-action="onb-skip">${t('ob_skip')}</button></section>`;setTimeout(()=>{const f=$('onbName');if(f)f.focus();},250);}
+-  else if(onbStep<=4){const [q,hint,k]=Q[onbStep];v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><div class="eyebrow">${t('ob_step',{n:onbStep-1,total:3})}</div><h1 class="onb-q">${q?t(q):''}</h1><p class="lead">${t(hint)}</p>
+-    <label for="onbIn">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="onbIn" inputmode="numeric" autocomplete="off" value="${plainIn(onbData[k]||'')}">${k==='sal'?`<p class="onb-note3">${t('ob_h3note')}</p>`:''}<p class="onb-err" id="onbErr" role="alert"></p>
++  else if(onbStep<=4){const [q,hint,k]=Q[onbStep];v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><div class="eyebrow">${t('ob_step',{n:onbStep-1,total:3})}</div><h1 class="onb-q">${q?pt(q):''}</h1><p class="lead">${pt(hint)}</p>
++    <label for="onbIn">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="onbIn" inputmode="numeric" autocomplete="off" value="${plainIn(onbData[k]||'')}">${k==='sal'?`<p class="onb-note3">${pt('ob_h3note')}</p>`:''}<p class="onb-err" id="onbErr" role="alert"></p>
+     <button class="btn wide" data-action="onb-next">${t(onbStep<4?'ob_next':'ob_see')}</button></section>`;setTimeout(()=>{const f=$('onbIn');if(f)f.focus();},250);}
+   else{const hr=onbData.sal/173,h=hr>0?onbData.debt/hr:0;v.innerHTML=`<section class="onb onb-reveal" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><div class="onb-art onb-door">${art('door')}</div><div class="eyebrow">${t('ob_reveal_eb')}</div><div class="big"><span id="revealNum" data-roll="${Math.round(h)}">${hrs(h)}</span> h</div>
+-    <p class="lead">${t('ob_reveal_body',{debt:money(onbData.debt),hourly:money(hr)})}</p><p class="body">${onbData.name?t('ob_reveal_worth_name',{name:esc(onbData.name)}):t('ob_reveal_worth')}</p><p class="hint onb-note">${t('ob_reveal_hint')}</p><button class="btn wide" data-action="onb-finish">${t('ob_enter')}</button></section>`;}
++    ${pxDuo([pxMini(t('eb_total'),money(onbData.debt)),pxMini(t('px_rev_hour'),money(hr))])}<p class="body">${onbData.name?pt('ob_reveal_worth_name',{name:esc(onbData.name)}):pt('ob_reveal_worth')}</p><p class="hint onb-note">${pt('ob_reveal_hint')}</p><button class="btn wide" data-action="onb-finish">${t('ob_enter')}</button></section>`;}
+   window.scrollTo(0,0);onbDir='none';const rv=$('revealNum');if(rv)slotRoll(rv,+rv.dataset.roll);}
+ function onbNext(){onbDir='fwd';if(onbStep===1){const f=$('onbName');onbData.name=cleanName(f?f.value:onbData.name).slice(0,30);}else if(onbStep>=2&&onbStep<=4){const k=['','','debt','pay','sal'][onbStep],x=num('onbIn');if(!(x>0)){$('onbErr').textContent=t('ob_err');$('onbIn').focus();return;}onbData[k]=x;if(onbStep===4&&!onbWarned){const hr=onbData.sal/173,low=hr<((S.cur||'₡')==='₡'?500:1);if(onbData.sal<onbData.pay||low){onbWarned=true;$('onbErr').textContent=onbData.sal<onbData.pay?t('ob_warn_pay'):t('ob_warn_low',{hourly:money(hr)});return;}}}onbStep++;render();}
+ function onbFinish(){try{localStorage.removeItem(KEY+'.wizPausa');}catch(e){}const l=S.lang,th=S.theme,cur=S.cur||'₡';S={lang:l,theme:th,cur,onboarded:true,name:cleanName(onbData.name).slice(0,30),nameAsked:true,salary:onbData.sal,hours:173,essentials:0,payday:30,budget:onbData.pay,method:'snowball',planDone:false,
+@@ -2217,7 +2404,7 @@
+ /* v7.51 · V750-4 · a9 arregló solo wizFill y el aguinaldo. Con 21 dígitos justos String() da «1e+21» y num() lo lee 121: Guardar sin tocar dejaba 121 (en Lo básico regalaba fund1–fund3). plainIn escribe igual que antes y solo pasa por fmtIn lo que String() pondría con «e»; así no redondea nada más. Va en field(), la bienvenida (onbIn), los pasos 2 y 3 de Armá tu plan (wBudget, wFund) y el botón del máximo del paso 3. */
+ const plainIn=x=>{const s=String(x??'');return s.indexOf('e')<0?s:fmtIn(x);};
+ function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.display=C?'none':'';$('wAprWrap').style.display=C?'none':'';$('wLeftWrap').style.display=C?'':'none';$('wInsWrap').style.display=L?'':'none';$('wCuoNote').style.display=C?'':'none';
+-  $('wTypeH').textContent=t(C?'wz_type_cuo_h':'wz_type_h');$('wMinL').textContent=t(C?'wz_cuo_l':L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=t(C?'wz_cuo_h':L?'wz_min_loan_h':'wz_min_card_h');$('wDueL').textContent=t(C?'wz_cuo_due_l':'f_due');wizCuoPreview();}
++  $('wTypeH').textContent=pt(C?'wz_type_cuo_h':'wz_type_h');$('wMinL').textContent=t(C?'wz_cuo_l':L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=pt(C?'wz_cuo_h':L?'wz_min_loan_h':'wz_min_card_h');$('wDueL').textContent=t(C?'wz_cuo_due_l':'f_due');wizCuoPreview();}
+ /* la línea calculada de la compra a cuotas: cuánto falta y en qué mes cae la última */
+ /* spec 6l (B4 de la verificación 7) · al editar una compra a cuotas en el paso 1, wizFill escribe la cuota y las cuotas que faltan (redondeadas hacia arriba). Si la persona no las
+    cambia, el saldo es el guardado (puede no ser múltiplo de la cuota, por un pago de más o una cuota a medias): «Guardar cambios» sin tocar nada le subía el saldo */
+@@ -2275,17 +2462,17 @@
+ function wizFundPreview(){const f=num('wFund');let x='';
+   if(S.essentials>0){const P=monthParts({budget:wiz.budget,fund:f}),inc=P.inc,ess=P.ess,yr=P.yr,pay=P.debt,room=inc-ess-yr,free=room-pay-P.fund; /* spec 6l R · las mismas partes redondeadas que Hoy, el recibo y Tu plata */
+     x=''; /* v7.33 · paso 3 en una línea: el recibo completo está en «Hasta que te paguen» (6e9 A) */
+-    if(free>=0)x+=`<p class="brk-note">${t('wz3_free',{free:money(free)})}</p>`;
++    if(free>=0)x+=pxDuo([pxMini(t('mn_left_eb'),money(free),t('per_mo_short'))]);
+     else if(room-pay>=0){const max=Math.floor(room-pay);x+=`<p class="brk-note">${t('wz3_gap',{gap:money(-free),max:money(max)})}</p><button class="btn soft small" data-action="wiz-fund-max" data-v="${plainIn(max)}">${t('wz3_use_max',{max:money(max)})}</button>`;}
+     else if(room-wizMins()>=0)x+=`<p class="brk-note">${t('wz3_gap_pay',{gap:money(pay-room),maxmore:money(Math.max(0,Math.floor(room)-wizMins()))})}</p>`;
+     else x+=`<p class="brk-note">${t('wz3_gap_tight',{gap:money(wizMins()-room)})}</p>`;}
+-  else x=t('wz3_no_ess');$('wFundR').innerHTML=x;}
++  else x=t('wz3_no_ess');$('wFundR').innerHTML=x;pxPlain($('wFundR'),x);}
+ function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filter(d=>d.balance>.005&&R.payoff[d.id]).sort((a,b)=>R.payoff[a.id]-R.payoff[b.id]||o.indexOf(ds.indexOf(a))-o.indexOf(ds.indexOf(b)))[0]||(o.length?ds[o[0]]:null);} /* v7.25 · solo deudas con saldo; null si no hay */
+ /* 6l · Camino C (spec 6l A, F4): la deuda a la que va lo de más con cada orden (la misma meta que Tu plan y el paso 5) */
+ function wizTarget(m,W=wizAll()){const sp=monthSplit(W,wiz.budget,m);let i=sp.target!=null?sp.target:rank(W,m)[0];if(i!=null&&W[i].onb===true){const r=rank(W,m)[0];if(r!=null&&W[r].onb!==true)i=r;} /* spec 6l Q · el paso 4 no sugiere «Faltan de anotar» como primera mientras quede una deuda tuya con saldo, aunque los mínimos de este mes dejen en cero las tuyas y el motor le tire lo de más a ella (rank la deja de última) */return i!=null?W[i]:null;} /* revisión de v7.55 · con «Faltan de anotar» (wizAll); quien compara deudas pasa la misma W */
+ /* la línea del porqué, en plata y comparada con el otro orden; nunca dice un ahorro que no existe. La regla de 40 horas sigue en el motor (recA); aquí se dice en colones.
+    «Casi igual»: menos de una hora de tu trabajo de diferencia (sin salario, menos de ₡1,000). */
+-function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,gen,cuo,vago){const H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'}),K=k=>cuo?k+'_cuo':k; /* cuo: hay compras a cuotas vivas y van al final (cuoLast); «la más pequeña» es la más pequeña sin contar las compras a cuotas (como Tu plan, plan_snow_cuo) */
++function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,gen,cuo,vago){const t=pt,H=hourly()>0,tiny=H?Math.abs(dh)<1:Math.abs(diff)<1000,m=t('wi_months',{n:R.payoff[me.id]||'?'}),K=k=>cuo?k+'_cuo':k; /* cuo: hay compras a cuotas vivas y van al final (cuoLast); «la más pequeña» es la más pequeña sin contar las compras a cuotas (como Tu plan, plan_snow_cuo) */
+   /* 6l · los dos órdenes empiezan por la misma deuda: dos frases enteras, cada una del diccionario. La primera dice por qué es ella: a la vista (la más pequeña y la más cara, «plain»)
+      o solo con los pagos de este mes (una cuota final o un mínimo grande la dejan de primera aunque en Deudas se vea más grande). La segunda, qué pasa después. */
+   const first=t(plain?K('wz4_why_first'):'wz4_why_first_month');
+@@ -2306,25 +2493,25 @@
+    Dice con qué deuda empieza el orden que tenés elegido ahora (en Armá tu plan, el de arriba; en Deudas, el de Tu plan). La regla de 40 horas se dice en plata. */
+ /* spec 6l T1 opción A: why_mine primero (con el camino guardado, o el elegido en el paso 4), después una línea por camino; la negrita viene del diccionario; sin why_ex ni la regla de la semana (el motor la sigue aplicando) */
+ function shWhy(){const first=wiz?wizTarget(wiz.pick||wiz.method||'snowball'):targetDebt(),live=(wiz?wizAll():S.debts).filter(d=>d.balance>.005).length;
+-  openSheet(`<span class="card-art">${art('calc')}</span><h3>${t('why_h')}</h3>${first&&live>1?`<p class="body">${t('why_mine',{name:esc(first.name)})}</p>`:''}<p class="body">${t('why_aval_a')}</p><p class="body">${t('why_snow_a')}</p>
++  openSheet(`<span class="card-art">${art('calc')}</span><h3>${t('why_h')}</h3>${first&&live>1?`<p class="body">${t('why_mine',{name:esc(first.name)})}</p>`:''}<p class="body">${pt('why_aval_a')}</p><p class="body">${t('why_snow_a')}</p>
+   <div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`);}
+ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode');document.body.classList.remove('onb-first');headLabels();const v=$('view'),st=wiz.step;
+   const back=`<button class="onb-back" data-action="wiz-back">‹ ${t('ob_back')}</button>`;let x='';
+   if(st>=4){const W=wizAll(),m=wizMins(W);if(wiz.budget<m-.005)wiz.budget=m+(wiz.more||0);} /* revisión de v7.55 (indep 8) · lo que pagás al mes nunca queda por debajo de los pagos: así los pasos 4 y 5 siempre dicen algo y tienen botón (y si el motor igual no termina, la frase con «Usar» sale aunque sea 0) */
+-  if(st===0){x=`<section class="onb wiz" data-dir="${wizDir}"><div class="onb-art">${art('cards')}</div><div class="eyebrow">${t('wz0_eb')}</div><h1>${t('wz0_h')}</h1><p class="lead">${t('wz0_b')}</p><p class="body">${t('wz0_need')}</p><p class="hint">${t('wz0_safe')}</p>
++  if(st===0){x=`<section class="onb wiz" data-dir="${wizDir}"><div class="onb-art">${art('cards')}</div><div class="eyebrow">${t('wz0_eb')}</div><h1>${t('wz0_h')}</h1><p class="lead">${pt('wz0_b')}</p><p class="body">${pt('wz0_need')}</p><p class="hint">${pt('wz0_safe')}</p>
+     <button class="btn wide" data-action="wiz-next">${t('wz_start')}</button><button class="btn soft wide onb-2nd" data-action="wiz-exit">${t('wz_later')}</button></section>`;}
+-  else if(st===1){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz1_eb')}</div><h1 class="onb-q">${wiz.edit!=null?t('wz1_edit_h'):t('wz1_h',{n:wiz.debts.length+1})}</h1><p class="lead">${t('wz1_sub')}</p>
+-    ${wiz.debts.length?`<div class="wz-list"><div class="hint" style="margin-top:0">${t('wz_list_h')}</div>${wiz.debts.map((d,i)=>`<div class="wz-item${wiz.edit===i?' on':''}"><button class="wz-ed" data-action="wiz-edit" data-i="${i}"><span>${esc(d.name)} · ${money(d.balance)}</span></button><button class="wz-rm" data-action="wiz-rm" data-i="${i}">${t('wz_remove')}</button></div>`).join('')}<p class="hint" style="margin:4px 0 2px">${t('wz_list_edit_h')}</p></div>`:''}
+-    <div><label>${t('f_type')}</label><div class="seg" id="wType"><button class="on" aria-pressed="true" data-action="wiz-type" data-v="card">${t('type_card')}</button><button aria-pressed="false" data-action="wiz-type" data-v="loan">${t('type_loan')}</button><button aria-pressed="false" data-action="wiz-type" data-v="cuotas">${t('type_cuotas')}</button></div><p class="hint" id="wTypeH">${t('wz_type_h')}</p><p class="hint" id="wCuoNote" style="display:none">${t('wz_cuo_note')}</p></div>
++  else if(st===1){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz1_eb')}</div><h1 class="onb-q">${wiz.edit!=null?t('wz1_edit_h'):t('wz1_h',{n:wiz.debts.length+1})}</h1><p class="lead">${pt('wz1_sub')}</p>
++    ${wiz.debts.length?`<div class="wz-list"><div class="hint" style="margin-top:0">${t('wz_list_h')}</div>${wiz.debts.map((d,i)=>`<div class="wz-item${wiz.edit===i?' on':''}"><button class="wz-ed" data-action="wiz-edit" data-i="${i}"><span>${esc(d.name)} · ${money(d.balance)}</span></button><button class="wz-rm" data-action="wiz-rm" data-i="${i}">${t('wz_remove')}</button></div>`).join('')}<p class="hint" style="margin:4px 0 2px">${pt('wz_list_edit_h')}</p></div>`:''}
++    <div><label>${t('f_type')}</label><div class="seg" id="wType"><button class="on" aria-pressed="true" data-action="wiz-type" data-v="card">${t('type_card')}</button><button aria-pressed="false" data-action="wiz-type" data-v="loan">${t('type_loan')}</button><button aria-pressed="false" data-action="wiz-type" data-v="cuotas">${t('type_cuotas')}</button></div><p class="hint" id="wTypeH">${pt('wz_type_h')}</p><p class="hint" id="wCuoNote" style="display:none">${t('wz_cuo_note')}</p></div>
+     <div><label for="wName">${t('f_name')}</label><input id="wName" placeholder="${t('name_ph')}" autocomplete="off" maxlength="40"></div>
+-    <div id="wBalWrap"><label for="wBal">${t('wz_bal_l')}</label><input id="wBal" inputmode="decimal" autocomplete="off"><p class="hint">${t('wz_bal_h')}</p></div>
++    <div id="wBalWrap"><label for="wBal">${t('wz_bal_l')}</label><input id="wBal" inputmode="decimal" autocomplete="off"><p class="hint">${pt('wz_bal_h')}</p></div>
+     <div id="wAprWrap"><label for="wApr">${t('wz_rate_l')}</label><input id="wApr" inputmode="decimal" autocomplete="off"><label class="wz-check"><input type="checkbox" id="wUnk"><span>${t('wz_rate_unknown')}</span></label><p class="hint" id="wUnkH" style="display:none">${t('wz_rate_unknown_h',{rate:String(capRate())})}</p><details class="wz-help"><summary>${t('wz_rate_where')}</summary><p class="hint">${t('wz_rate_help')}</p></details></div>
+-    <div class="two"><div><label for="wMin" id="wMinL">${t('wz_min_card_l')}</label><input id="wMin" inputmode="decimal" autocomplete="off"></div><div id="wLeftWrap" style="display:none"><label for="wLeft" id="wLeftL">${t('wz_cuo_left_now_l')}</label><input id="wLeft" inputmode="numeric" autocomplete="off"></div><div><label for="wDue" id="wDueL">${t('f_due')}</label><input id="wDue" inputmode="numeric" autocomplete="off"></div></div><p class="hint" id="wMinH">${t('wz_min_card_h')}</p><div class="result" id="wCuoR" style="display:none"></div>
++    <div class="two"><div><label for="wMin" id="wMinL">${t('wz_min_card_l')}</label><input id="wMin" inputmode="decimal" autocomplete="off"></div><div id="wLeftWrap" style="display:none"><label for="wLeft" id="wLeftL">${t('wz_cuo_left_now_l')}</label><input id="wLeft" inputmode="numeric" autocomplete="off"></div><div><label for="wDue" id="wDueL">${t('f_due')}</label><input id="wDue" inputmode="numeric" autocomplete="off"></div></div><p class="hint" id="wMinH">${pt('wz_min_card_h')}</p><div class="result" id="wCuoR" style="display:none"></div>
+     <div id="wInsWrap" style="display:none"><label for="wIns">${t('f_insm')}</label><input id="wIns" inputmode="decimal" autocomplete="off"><p class="hint">${t('wz_ins_h')}</p></div>
+     <p class="onb-err" id="wErr" role="alert"></p>${wiz.edit!=null?`<button class="btn wide" data-action="wiz-add">${t('wz_save_edit')}</button><button class="btn soft wide onb-2nd" data-action="wiz-cancel-edit">${t('cancel')}</button>`:`<button class="btn wide" data-action="wiz-add">${t('wz_add_more')}</button><button class="btn soft wide onb-2nd" data-action="wiz-next">${t('wz_done_debts')}</button>`}</section>`;}
+-  else if(st===2){const W=wizAll(),M2=money(wizMins(W)),z=!wizOk(0,W); /* revisión de v7.55 · con «Faltan de anotar». z (indep 3): 0 no deja pasar, así que no se ofrece «Nada por ahora» ni «poné 0» (wz2_b_nz: la primera frase de la misma pista, sin texto nuevo) */x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz2_eb')}</div><p class="lead">${(o=>t(wizLive(W)>1||isOnbDebt(o)?'wz2_fact':payKey('wz2_fact_one',o),{mins:M2}))(W.find(d=>d.balance>.005)||W[0])}</p><h1 class="onb-q">${t('wz2_h',{mins:M2})}</h1><p class="hint">${t((wizLive(W)>1?'wz2_b':'wz2_b_one')+(z?'_nz':''))}</p>
++  else if(st===2){const W=wizAll(),M2=money(wizMins(W)),z=!wizOk(0,W); /* revisión de v7.55 · con «Faltan de anotar». z (indep 3): 0 no deja pasar, así que no se ofrece «Nada por ahora» ni «poné 0» (wz2_b_nz: la primera frase de la misma pista, sin texto nuevo) */x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz2_eb')}</div>${(o=>pxDuo([pxMini(t(wizLive(W)>1||isOnbDebt(o)?'wz5_row_mins':payKey('row_mins',o)),M2,t('px_wz2_counted'))]))(W.find(d=>d.balance>.005)||W[0])}<h1 class="onb-q">${pt('wz2_h',{mins:M2})}</h1><p class="hint">${pt((wizLive(W)>1?'wz2_b':'wz2_b_one')+(z?'_nz':''))}</p>
+     <label for="wBudget">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="wBudget" inputmode="numeric" autocomplete="off" value="${plainIn(wiz.more)}">${z?'':`<button class="btn soft small" style="margin-top:10px" data-action="wiz-more-zero">${t('wz2_none')}</button>`}<div class="result" id="wBudgetR"></div><p class="onb-err" id="wErr" role="alert"></p><button class="btn wide" data-action="wiz-next">${t(wiz.ret===5?'wz_back_plan':'ob_next')}</button></section>`;}
+-  else if(st===3){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz3_eb')}</div><h1 class="onb-q">${t('wz3_h')}</h1><p class="lead">${t('wz3_b')}</p>
++  else if(st===3){x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz3_eb')}</div><h1 class="onb-q">${t('wz3_h')}</h1><p class="lead">${pt('wz3_b')}</p>
+     <label for="wFund">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="wFund" inputmode="numeric" autocomplete="off" value="${esc(plainIn(wiz.fund||''))}"><div class="result" id="wFundR"></div><button class="btn wide" data-action="wiz-next">${t('ob_next')}</button></section>`;}
+   else if(st>=4&&!wizAll().some(d=>d.balance>.005))x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t(st===4?'wz4_eb':'wz5_eb')}</div><h1 class="onb-q">${t(st===4?'wz4_h':'wz5_h')}</h1><div class="result">${t('wz_nothing')}</div></section>`; /* v7.25 · todo en cero: no hay plan que armar */
+   else if(st===4){const W=wizAll(),A=simulate(W,wiz.budget,'avalanche'),Sn=simulate(W,wiz.budget,'snowball'); /* revisión de v7.55 (k22-04) · W con «Faltan de anotar»: el camino se elige con lo que se va a guardar */
+@@ -2370,7 +2557,7 @@
+       <div class="brk receipt" id="wSum">${brkRow((o=>t(wizLive(W)>1||isOnbDebt(o)?'wz5_row_mins':payKey('row_mins',o)))(W.find(d=>d.balance>.005)||W[0]),money(wizMins(W)))}<div class="brk-row rc-row"><span>${t('row_more')}</span>${wiz.moreEdit?`<input id="wMore5" class="rc-in" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="${t('row_more')}" placeholder="${esc(plainIn(Math.max(0,wiz.budget-wizMins(W))))}" value="">`:`<button class="rc-edit" data-action="wiz-more5">${t('r_change')}</button><strong>${money(Math.max(0,wiz.budget-wizMins(W)))}</strong>`}</div>${brkRow(t('wz5_row_total'),money(wiz.budget),'tot')}</div>
+       <p class="body">${Math.round(mpSum)===Math.round(wiz.budget)||!S.payments.some(p=>!p.extra&&p.date.startsWith(localISO().slice(0,7)))?t('wz5_month',{budget:money(mpSum)}):t('wz5_month_diff',{amount:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
+       <p class="body">${(nx=>wizLive(W)>1&&nx?t('wz5_first',{name:esc(f.name),m:debtEndLabel(f,R),min:money(fPay),next:esc(nx.name)}):t('wz5_one',{name:esc(f.name),m:debtEndLabel(f,R)}))(rank(W,wiz.method).map(i=>W[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])))}</p>
+-      ${wizLive(W)>1?`<p class="body">${t('wz_all',{m:planEndLabel(W,R)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
++      ${wizLive(W)>1?`<p class="body">${t('wz_all',{m:planEndLabel(W,R)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${pt('wz5_change')}</p>
+       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
+   v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
+   if(st===1){['wMin','wLeft','wDue'].forEach(k=>$(k).addEventListener('input',wizCuoPreview));if(wiz.edit==null&&wiz.nextType==='cuotas'){const c=document.querySelector('#wType [data-v="cuotas"]');document.querySelectorAll('#wType button').forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c);});wizTypeUI('cuotas');}} /* spec 6l S (D7) */
+@@ -2543,7 +2730,7 @@
+   const i=$('bAmt');if(i)i.addEventListener('input',()=>{$('bTot').innerHTML=t('sh_budget_total',{budget:money(m+Math.max(0,num('bAmt')))});});}
+ 
+ function shWhatIf(k='extra'){const tg=targetDebt();
+-  openSheet(`<span class="card-art">${art('umbrella')}</span><h3>${t('sh_whatif_h')}</h3><p class="hint">${t('sh_whatif_sub')}</p>
++  openSheet(`<span class="card-art">${art('umbrella')}</span><h3>${t('sh_whatif_h')}</h3><p class="hint">${pt('sh_whatif_sub')}</p>
+   <div class="chips" style="margin-top:12px">${['extra','raise','surprise','job'].map(x=>`<button class="chip ${x===k?'on':''}" aria-pressed="${x===k}" data-action="whatif" data-k="${x}">${t('wi_'+x)}</button>`).join('')}</div>
+   ${k==='extra'?field('wAmt',t('wi_extra_amt'),300000):k==='raise'?field('wAmt',t('wi_raise_pct'),10):k==='surprise'?field('wAmt',t('wi_surprise_amt'),450000):''}
+   <div class="result" id="wRes"></div>`);
+@@ -2560,16 +2747,16 @@
+       /* v7.30 · la instrucción dice cuánto a cada deuda, una vez por deuda (6e8 F) */
+       const lst=arr=>{try{return new Intl.ListFormat(S.lang==='es'?'es':'en',{type:'conjunction'}).format(arr);}catch(e){return arr.join(', ');}};
+       const parts=clr.map(i=>t('wi_part',{amount:money(nds[i]),name:esc(S.debts[i].name)})).concat(nx!=null&&rest>=1?[t('wi_part',{amount:money(rest),name:esc(S.debts[nx].name)})]:[]);
+-      const how=clr.length?`<p class="hint" style="margin:10px 0 0">${t('wi_extra_how',{parts:lst(parts)})}</p>`:'',gain=dm>0?t('wi_extra_gain',{months:mo,interest:money(di)}):t('wi_extra_gain_same',{interest:money(di)});
++      const how=clr.length?`<p class="hint" style="margin:10px 0 0">${pt('wi_extra_how',{parts:lst(parts)})}</p>`:'',gain=dm>0?t('wi_extra_gain',{months:mo,interest:money(di)}):t('wi_extra_gain_same',{interest:money(di)});
+       if(clr.length&&nx==null)out=(rest>=1?t('wi_extra_all',{need:money(need),rest:money(rest)}):t('wi_extra_all_exact',{need:money(need)}))+how;
+       else if(clr.length&&rest>=1){const o={need:money(need),name:names,names,rest:money(rest),next:esc(S.debts[nx].name),months:mo,interest:money(di)};
+         out=t(clr.length>1?(dm>0?'wi_extra_spill_n':'wi_extra_spill_n_same'):(dm>0?'wi_extra_spill':'wi_extra_spill_same'),o)+how;}
+       else if(clr.length)out=t(clr.length>1?'wi_extra_paidn':'wi_extra_paid1',{need:money(need),name:names,names})+' '+gain+how;
+-      else out=dm>0?t('wi_extra_r',{name:tg?esc(tg.name):'—',months:mo,interest:money(di)}):t('wi_extra_none',{name:tg?esc(tg.name):'—',interest:money(di)});}}
+-    else if(k==='raise'){const amt=S.salary*v/100,half=amt/2;const R=simulate(S.debts,S.budget+half,S.method);out=!P.ok||!R.ok?t('wi_no_plan'):t('wi_raise_r',{pct:v,amount:money(amt),half:money(half),months:Math.max(0,P.months-R.months)});}
+-    else if(k==='surprise'){const f=S.fund.balance;if(f>=v)out=S.essentials>0?t('wi_surprise_cover',{left:money(f-v),months:monthsText((f-v)/S.essentials)}):t('until_need_ess');else if(!P.ok)out=t('wi_no_plan');else{const rest=v-f;const R=simulate(S.debts,S.budget,S.method,{oneTime:-rest});const dm=R.ok?R.months-P.months:0;out=!R.ok?t('wi_no_plan'):dm>0?t('wi_surprise_part',{cover:money(f),rest:money(rest),months:dm}):t('wi_surprise_same',{cover:money(f),rest:money(rest)});}}
+-    else{const need=S.essentials+mins();out=!(S.essentials>0)?t('until_need_ess'):S.fund.balance>0?t('wi_job_r',{months:monthsText(S.fund.balance/need)}):t('wi_job_zero');}
+-    $('wRes').innerHTML=out;};
++      else out=dm>0?t('wi_extra_r',{name:tg?esc(tg.name):'—',months:mo,interest:money(di)}):t('wi_extra_none',{name:tg?esc(tg.name):'—',interest:money(di)});if(MT())out=pxExtra(clr.length,nx,rest,names,dm,di,mo,how,tg);}}
++    else if(k==='raise'){const amt=S.salary*v/100,half=amt/2;const R=simulate(S.debts,S.budget+half,S.method);out=!P.ok||!R.ok?t('wi_no_plan'):MT()?pxDuo([pxMini(t('px_wi_more'),money(amt)),pxMini(t('px_wi_plan'),money(half)),pxMini(t('px_wi_yours'),money(half)),pxMini(t('px_wi_sooner'),t('wi_months',{n:Math.max(0,P.months-R.months)}))]):t('wi_raise_r',{pct:v,amount:money(amt),half:money(half),months:Math.max(0,P.months-R.months)});}
++    else if(k==='surprise'){const f=S.fund.balance;if(f>=v)out=S.essentials>0?(MT()?`<p class="body">${t('px_wi_cover_t')}</p>`+pxDuo([pxMini(t('px_wi_left'),money(f-v)),pxMini(t('px_wi_lasts'),monthsText((f-v)/S.essentials),t('px_wi_of_ess'))]):t('wi_surprise_cover',{left:money(f-v),months:monthsText((f-v)/S.essentials)})):t('until_need_ess');else if(!P.ok)out=t('wi_no_plan');else{const rest=v-f;const R=simulate(S.debts,S.budget,S.method,{oneTime:-rest});const dm=R.ok?R.months-P.months:0;out=!R.ok?t('wi_no_plan'):MT()?pxDuo([pxMini(t('px_wi_cover'),money(f)),pxMini(t('px_wi_rest'),money(rest))].concat(dm>0?[pxMini(t('px_wi_later'),t('wi_months',{n:dm}))]:[]))+(dm>0?'':`<p class="hint">${t('px_wi_same')}</p>`):dm>0?t('wi_surprise_part',{cover:money(f),rest:money(rest),months:dm}):t('wi_surprise_same',{cover:money(f),rest:money(rest)});}}
++    else{const need=S.essentials+mins();out=!(S.essentials>0)?t('until_need_ess'):S.fund.balance>0?(MT()?pxDuo([pxMini(t('px_wi_cover'),monthsText(S.fund.balance/need),t('px_wi_job_sub'))])+`<p class="body">${t('px_wi_job_t')}</p>`:t('wi_job_r',{months:monthsText(S.fund.balance/need)})):t('wi_job_zero');}
++    $('wRes').innerHTML=out;pxPlain($('wRes'),out);};
+   const inp=$('wAmt');if(inp)inp.addEventListener('input',run);run();}
+ 
+ function shFund(k){openSheet(`<h3>${k==='add'?t('sh_fund_add'):t('sh_fund_use')}</h3>${k==='use'?`<p class="hint">${t('sh_fund_use_sub')}</p>`:''}${field('fAmt',t('f_amount'),'')}<p class="onb-err" id="fErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="fund-save" data-k="${k}">${t('save')}</button></div>`);}
