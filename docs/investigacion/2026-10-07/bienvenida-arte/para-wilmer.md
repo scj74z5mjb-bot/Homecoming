@@ -10,15 +10,17 @@ Marcas: [V] verificado en la fuente · [V\*] leído con una herramienta que resu
 2. **Una corriente de diseñadores ticos prefiere objetos de barrio a la fauna:** reja, corredor, zinc, pulpería, el bus y las direcciones por referencias [V prensa, notas de 2014–2015 sobre diseño para viajeros, de San José]. Que eso sea lo que hoy le suena tico a la gente no está probado [I]. La fauna no es un cliché: evitarla es un gusto de marca [I]. **Ojo:** las fuentes son casi todas de San José. Limón, Puntarenas y Guanacaste son el 27 % del país y casi no aparecen.
 3. **Tarrito o chanchito: no hay ganador probado.** Los dos tienen raíz tica.
    - La Nación 2023 cuenta que los ticos guardaban la plata en «vasijas, cajitas de metal, frascos…» y que las primeras alcancías de banco eran «cajitas fuertes, tarritos o cajas de seguridad» [V]. La misma nota llama al chanchito de barro «el tradicional»: su raíz es más clara que la del tarrito.
-   - El chanchito multicolor es auténtico, pero de noche el script lava sus colores [V, probado en una copia].
+   - El chanchito multicolor es auténtico: un taller pinta «el rojo, verde o azul con pistola» sobre el amarillo [V, La Teja, dic 2024; verificado 7 oct]. Pero de noche el script lava sus colores [V, probado en una copia]. El mismo taller dice que desde el SINPE bajaron las ventas de chanchitos [V].
+   - **El Banco Central ya tiene un chanchito personaje, «Papudo»** [V, La Teja 2022; no sé si lo sigue usando]. Antes de elegir el chanchito como marca, eso va al abogado.
    - Hace falta una prueba a ciegas con 5 ticos, y un abogado antes del arte final.
 4. **El camino no se lee donde vive hoy:** un hueco de 96 × 72 px [V código], donde la casa saldría de unos 27 px [I, aritmética]. Primero se decide en el spec un espacio más grande.
-5. **«Ya pagué» tiene un problema de matemática, no de redacción.** En una tarjeta tica, el pago incluye intereses, **comisiones y cargos** [V, folletos del Popular y del BCR], pero la hoja solo pregunta «Pólizas y cargos» en los préstamos. Las 4 frases de la maqueta M, y también la de hoy, son falsas si hubo comisión.
+5. **«Ya pagué» tiene un problema de matemática, no de redacción.** En una tarjeta tica, el pago incluye intereses, **comisiones y cargos** [V, folletos del Popular y del BCR], pero la hoja solo pregunta «Pólizas y cargos» en los préstamos. Las 4 frases de la maqueta M, y también la de hoy, son falsas si hubo comisión. Además, los contratos de BAC y del BCR aplican el pago primero a cargos y comisiones, después a intereses y al final al principal, y el «abono al principal» del estado de cuenta de BAC incluye la «gestión de cobro» [V, verificado 7 oct].
 6. **«Tus datos se quedan en tu teléfono» deja de ser cierto con el respaldo encendido.** Ajustes ya lo maneja bien: con el respaldo encendido cambia a «Además del respaldo automático, podés descargar un archivo…» [V código]. Lo que queda sin condición es la guía de prueba (`app/guia.html`: «Tus números se quedan en tu celular; nadie más los ve»), una opción nueva de bienvenida de la maqueta M y, después, las etiquetas de privacidad de las tiendas. Hoy no se invita a la beta a encender el respaldo [I], pero el botón ya está en Ajustes [V código]: quien lo encienda deja de tener cierta la frase de la guía.
 7. **App nativa.** Lo primero son el aviso local del día de pago con botones (sin servidor) y un widget con el próximo pago. Live Activity, no.
-   - **Quién puede publicar** es para el abogado. La guía 3.2.1(viii) de Apple dice que una app de «money management» «should» (debería) venir de la institución financiera y «must» (debe) tener las licencias y permisos necesarios donde se ofrece [V, texto de Apple de hoy]. En un rechazo real por la 5.1.1(ix), Apple escribió «must» [V\*]. Hay 5 planificadores de deudas publicados por personas, uno en la tienda de Costa Rica [V\*], pero son los que pasaron: los rechazados no se ven.
-   - Google Play parece **exigir** cuenta de empresa para servicios financieros [R].
-8. **Captura automática:** posible en Android, a medias en iPhone (un atajo que arma la persona) y **sin una sola prueba tica.** En el repo no hay ni un SMS ni un aviso real de un banco de Costa Rica.
+   - **Quién puede publicar** es para el abogado. La guía 3.2.1(viii) de Apple dice que una app de «money management» «should» (debería) venir de la institución financiera y «must» (debe) tener las licencias y permisos necesarios donde se ofrece [V, texto de Apple de hoy]. En un rechazo real por la 5.1.1(ix), Apple escribió «must» [V\*]. En la tienda de Costa Rica hay unos 110 planificadores de deudas cuyo vendedor parece ser una persona [I, por el nombre; verificado 7 oct], pero son los que pasaron: los rechazados no se ven.
+   - **Google Play exige cuenta de organización** («must register as an Organization») a quien ofrece «financial products and services», en una política vigente desde el 30 sep 2026 [V, verificado 7 oct]. Si un planificador de deudas entra ahí no lo dice: es para el abogado.
+8. **Ley de datos (8968).** La ley cuenta la «condición socioeconómica» como dato sensible (art. 3 e). Para datos sensibles, recolectarlos, guardarlos o transmitirlos sin cumplir la ley es falta gravísima (art. 31 a), con multa de 15 a 30 salarios base [V, en una copia de la ley de un tercero; SINALEVI no abre]. Si deudas y salario cuentan como «condición socioeconómica» lo decide un abogado. **Por eso el abogado va antes de ofrecer el respaldo fuera de la beta cercana.**
+9. **Captura automática:** posible en Android, a medias en iPhone (un atajo que arma la persona) y **sin una sola prueba tica.** En el repo no hay ni un SMS ni un aviso real de un banco de Costa Rica.
 
 ## Imágenes
 
@@ -38,9 +40,7 @@ Marcas: [V] verificado en la fuente · [V\*] leído con una herramienta que resu
 
 Cada una lleva mi recomendación. El número es el de `SINTESIS.md` §3.
 
-1. **Comisiones en tarjeta (22 y 25).** Recomiendo no elegir ninguna frase de «Ya pagué» todavía. Hay dos opciones para probar con 5 personas:
-   - un solo campo «Intereses, comisiones y cargos»;
-   - preguntar «¿Cuánto fue a capital?».
+1. **Comisiones en tarjeta (22 y 25).** Recomiendo no elegir ninguna frase de «Ya pagué» todavía, y probar con 5 personas **un solo campo «Intereses, comisiones y cargos»**. La otra opción, preguntar «¿Cuánto fue a capital?», quedó más débil con la verificación: en el estado de cuenta de BAC el «abono al principal» incluye la gestión de cobro, así que la persona copiaría un número que no es solo capital.
 
    Toca la matemática (regla 10).
 2. **¿Qué te «no cierra» de «Ya pagué»? (23)** Puede ser que, con intereses en 0, la hoja dé a entender que todo el pago baja la deuda. Si es otra cosa, decime cuál. De los tres rediseños recomiendo la **disposición** de `yp-1`, con el monto grande arriba, **sin su frase F1** (24).
@@ -50,50 +50,32 @@ Cada una lleva mi recomendación. El número es el de `SINTESIS.md` §3.
 6. **El camino (15 y 16).** Recomiendo decidir en el spec un espacio grande en Progreso o en Hoy, y pedir una sola imagen de prueba con piezas sueltas.
 7. **La libreta de fiado (21).** Recomiendo la pulpería, sí; la libreta, solo después de probarla con 5 personas. Puede leerse como confianza o como «la solución más desesperada».
 8. **La promesa de privacidad (49).** Recomiendo que antes de ofrecer el respaldo en la beta se cambien la guía de prueba y la opción nueva de bienvenida por una frase para cada caso (sin respaldo, con respaldo), y que la frase del respaldo pase por el abogado. Ajustes ya está bien.
-9. **Abogado (50 a 55).** Recomiendo verlo antes de abrir cuentas de desarrollador. Los temas:
-   - quién publica (Apple y Google);
-   - la Ley 8968 con el respaldo;
-   - las marcas del tarrito y del chanchito;
+9. **Abogado (50 a 55).** Recomiendo verlo antes de abrir cuentas de desarrollador y antes de ofrecer el respaldo fuera de la beta cercana. Los temas:
+   - quién publica (Apple; Google ya exige cuenta de organización para productos financieros);
+   - la Ley 8968: si deudas y salario son «condición socioeconómica» (dato sensible);
+   - las marcas del tarrito y del chanchito, incluido «Papudo» del Banco Central;
    - de quién es un dibujo hecho con un modelo de imagen.
 10. **Para comparar costos de la app nativa (38).** ¿Tenés una Mac? ¿Usaste Xcode o Android Studio? ¿Podés conseguir un Android con versión 15 o más? Pesa más que el lenguaje que se elija.
 
 **También, aunque no están entre las 10:**
 - **Regla 8 (14):** ¿recortar y ordenar capas que generó el modelo cuenta como «integrar»? Las decisiones 3 y 6 de esta lista (bienvenida y camino) dependen de esto. Recomiendo que sí, mientras el código no dibuje.
 - **La carga de hoy (R12):** en Chromium, los botones de la bienvenida responden a los 3,4 s con 10 Mbps y a los 19 s con 1,6 Mbps; sin el arte en el script, a los 0,2 s y 0,9 s. Toca a la beta mientras siga siendo PWA.
+- **Pruebas en los anchos reales:** en Costa Rica los anchos más comunes son 414 y 384–385 px [V, StatCounter, verificado 7 oct]. Las pruebas del repo miden 390, 360 y 320 (que pesa 1 %). Conviene sumar 414 y 384.
 - **Consejos (R9), barato:** 3 frases suponen un pago reciente y salen sin pago (14, 36 y 48), y la frase 5 vence en enero de 2027.
 
 **Sobre «probar con 5 personas»:** aparece en casi todo; son al menos nueve pruebas distintas. Con 5 personas se descarta lo que confunde o incomoda. No alcanza para decir quién gana entre dos opciones parecidas.
 
-## Sitios bloqueados
+## Verificación con los sitios que abriste
 
-Probé los 360 sitios que nombran los informes, uno por uno. La red cierra 341. Los demás los rechaza la herramienta de lectura de los agentes o el propio sitio.
+Abriste 52 sitios. La red deja pasar 47; los otros fallan desde el propio sitio. Siete agentes revisaron unas 250 afirmaciones que estaban sin fuente primaria. Más de la mitad subió a verificada y una docena resultó falsa. Lo que cambia decisiones está arriba: Google Play, la Ley 8968, Papudo, el orden del pago de BAC y los anchos de pantalla.
 
-**Corrección mía:** `support.google.com` y `support.apple.com` no están bloqueados. Los abriste el 6 de octubre. Lo que los rechazaba era la herramienta de lectura de los agentes, no la red, así que se pueden leer con `curl`.
+**Sigue sin verificarse:** el texto oficial de las leyes (SINALEVI da 403), la búsqueda de marcas (el Registro Nacional no responde y WIPO pide resolver un reto: la tiene que hacer una persona en un navegador), la ficha de la carreta en la UNESCO y los estudios de PMC (piden un reto), las bienvenidas reales de Mobbin (pide cuenta), y los folletos de Promerica, DAVIbank y Undebt.it.
 
-**Los 15 que más cambian la investigación**, por si querés abrirlos. Están listos para copiar en Acceso a red → Dominios permitidos; los pasos están en `hosts-bloqueados.md`:
-
-```
-play.google
-sinalevi.go.cr
-www.prodhab.go.cr
-itunes.apple.com
-ich.unesco.org
-crhoy.com
-mobbin.com
-rive.app
-lottiefiles.com
-gs.statcounter.com
-www.registronacional.go.cr
-techcrunch.com
-pmc.ncbi.nlm.nih.gov
-www.mcj.go.cr
-teletica-static.ray.media
-```
-
-Los primeros cinco cubren quién puede publicar (Google Play), las leyes (8968, 7978 y 6683), la lista de apps por país y la ficha de la carreta en la UNESCO. Cuando los abrás, se repasa lo que quedó en [R] o [NV]; la lista de qué se repasa está en `hosts-bloqueados.md` §5. No comprobé que abrir un sitio alcance para que lo lea la herramienta de los agentes. Si no alcanza, queda `curl`.
+El detalle está en `verificacion/` (siete archivos) y en cada informe, marcado «[verificado 7 oct]».
 
 ## Cómo llegué aquí
 
+- **Verificación:** después de que abriste los sitios, siete agentes revisaron lo que estaba sin fuente primaria y otro aplicó los cambios. Los agentes leyeron con `curl` cuando su herramienta rechazaba un sitio que la red ya dejaba pasar.
 - **De dónde sale:** 8 frentes, cada uno con su investigador y un escéptico que intentó refutarlo. Después, un informe final por frente con las correcciones aplicadas, un archivo de cruces (lo que un frente corrige de otro) y una síntesis. A la síntesis le hice tres correcciones, y el revisor independiente encontró que una era falsa:
   - los sitios de ayuda que no estaban bloqueados (cierta);
   - una regla que ya había anotado (cierta);
