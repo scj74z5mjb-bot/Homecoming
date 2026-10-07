@@ -1,0 +1,25 @@
+/* L · cajitas (el componente de H2, sin flechita: estas no se tocan) y bienvenida en tres opciones */
+.e1-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.e1-duo>.card{position:relative;width:100%;min-width:0;margin:0;padding:20px;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;text-align:left}
+.e1-duo.one{grid-template-columns:minmax(0,1fr)}
+.e1-duo>.card:last-child:nth-child(odd){grid-column:1/-1}
+.mini .eyebrow{display:block;margin:0 0 4px;text-transform:none;letter-spacing:0;font-size:var(--t-rotulo);font-weight:650}
+.mini .num{display:block;font:700 1.375rem/1.25 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;margin:2px 0 2px;color:var(--text)}.mini .num.lg{font-size:1.125rem}.mini .num.xl{font-size:1rem}
+.mini .sub{display:block;font-size:var(--t-rotulo);line-height:1.4;color:var(--muted);margin:0}
+@media (max-width:359px){.e1-duo:not(.bv-duo){grid-template-columns:minmax(0,1fr);gap:12px}.e1-duo:not(.bv-duo)>.card{grid-row:auto;grid-template-rows:none;display:block}}
+.result.px-plain{background:none;border:0;padding:0;margin-top:14px}.result.px-plain .e1-duo{margin:0}.result.px-plain .body,.result.px-plain .hint{margin:0 0 12px}
+.onb-reveal .e1-duo{margin:4px 0 16px}
+.onb p:empty{display:none}
+/* bienvenida · opción 1: casa grande, de borde a borde, y casi nada de texto */
+.bv1 .bv-art{max-width:none;margin:-8px -20px 10px}.bv1 h1{text-align:center;margin-bottom:18px}.bv1 .onb-priv{text-align:center}
+/* opción 2: la casa en franja (se recorta el cielo) y cuatro cajitas con cifras */
+.bv2 .bv-strip{max-width:none;margin:2px 0 16px;aspect-ratio:2.5/1;overflow:hidden;border-radius:20px;background:var(--card);border:1px solid var(--hair)}.bv2 .bv-strip .house-r{margin-top:-28%}
+.bv2 h1{margin-bottom:14px}.bv-duo{gap:10px;margin:0 0 14px}.bv-duo>.card{padding:14px 16px}.bv-duo .mini .eyebrow{margin-bottom:0}
+.bv-duo .mini .num,.bv-duo .mini .num.lg,.bv-duo .mini .num.xl{font-size:1.125rem}.bv .onb-priv{text-wrap:balance}
+@media (max-width:359px){.bv-duo>.card{padding:12px 12px}.bv-duo .mini .num,.bv-duo .mini .num.lg,.bv-duo .mini .num.xl{font-size:.9375rem}}
+/* opción 3: primero la pregunta y los botones; la casa queda abajo */
+.bv3 h1{font-size:2.15rem;margin-top:10px}.bv3 .lead{font-size:var(--t-lectura);color:var(--text);margin:6px 0 20px}.bv3 .bv-art{max-width:320px;margin:22px auto 0}
+.onb-q+.lead:empty+label{margin-top:18px} /* sin la frase de ayuda, el campo no se pega al título */
+/* flechitas a 347 (a 390 de ancho), el borde de adentro de las tarjetas: las filas del paso 4 se meten 23 px; la tarjeta del paso 5 deja 22 + 1 de borde */
+.wiz .doors .door{padding-right:23px}
+.wiz .wz-rows{padding-right:22px}
