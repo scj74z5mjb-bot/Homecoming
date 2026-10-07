@@ -64,6 +64,7 @@
 | Abanico de opciones de simplificar | https://claude.ai/artifact/6bbHrxc6VnHYDEmVcHSuRe | versión 2, con imágenes embebidas y zoom |
 | Voces (presupuesto, dos rondas) | https://claude.ai/artifact/6ppsezodMUVsdcLKcfsiYF | versión 4 |
 | Investigación finerd y servidor («finerd y Homecoming», versión 3, 6 oct) | https://claude.ai/artifact/Kw4cUxcE3Uzg1FNuaQTcmX | `docs/investigacion/2026-10-05/finerd/pagina/`: `build.py` lee `../servidor/escenarios.json` y «En corto» de `../servidor/SINTESIS-servidor.md` (`FINERD_SERVIDOR` si se corre fuera del repo); `verificar.py` y `prueba_visor.py` tienen que dar OK; publicar a la misma URL |
+| Opciones de interfaz F1–F3 (7 oct) | https://claude.ai/artifact/5o5xrqbCRB8MvHZPcpJV5u | `docs/investigacion/2026-10-05/finerd/pagina-f/build_f.py <salida.html>` (imágenes de `../imagenes/f*-*.jpg`); publicar a la misma URL |
 
 El prototipo publicado es la app misma como página principal (sin iframe ni saltos de archivo: la v2 con iframe se iba para abajo en iPhone y la v3 con salto no cargaba en el visor), sin sus etiquetas doctype/html/head/body, sin service worker ni manifiesto. Arriba lleva una barra «Prototipo · no es tu app», un selector A–E de la forma de destacar el monto (arranca en D) y «De cero» con confirmación propia. Las descargas (CSV, .ics, respaldo) no funcionan dentro del visor. **Pendiente de Wilmer:** confirmar en su iPhone que la v5 carga y ya no se va para abajo (la causa nunca se reprodujo), y ver la etiqueta D en el enlace de prueba antes de pasarla a su enlace.
 
