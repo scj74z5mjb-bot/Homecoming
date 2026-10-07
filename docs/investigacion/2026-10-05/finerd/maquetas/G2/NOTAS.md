@@ -2,6 +2,8 @@
 
 Copia: `scratchpad/maq-G2/app/` (sale de `maq-E3/app`, que sale de la v7.55; `app/` del repo no se tocó). Solo cambió `index.html`; `sw.js` y lo demás quedaron igual (`verificar-maq.py` lo confirma y la línea `const WEBP=` tiene el mismo md5). Capturas: `capturas/` (390×844, día y noche, Hoy, Deudas y Tu plata, más `deudas-otro-modo-390-*`: Deudas en lista) y `capturas-se/` (375×667). Parche contra la v7.55: `index.html.patch` (comprobado con `patch --dry-run`: aplicado a la base da exactamente la maqueta).
 
+**Ajuste del 7 oct** (aprobado por Wilmer): en Hoy, «¿Cómo funciona esta pantalla?» baja al final y «¿Te cayó plata extra?» es una fila, como en E1; ver su sección más abajo. Las tablas y números de las secciones anteriores son de antes del ajuste.
+
 **No comprobado en iPhone ni en Safari real.** Todo se midió en Chromium (`color-mix` necesita Safari 16.2 o más nuevo; sin él el velo del arte queda al 100 %, que es justo lo que se ve acá en Hoy).
 
 ## Qué es
@@ -71,6 +73,39 @@ Mismo guion para E2, E3, G1 y G2: `scratchpad/g-sinbajar.py`. Un elemento cuenta
 
 - **El objetivo no se logra solo con el arte.** A 375×667 G2 muestra entero el pago, «Ya pagué» (476–527) y «Ver los 3 pagos del mes» (537–581; en E3 estaba fuera), pero «¿Te cayó plata extra?» y las dos cajitas quedan abajo de la barra: las cajitas empiezan en y=699 y terminan en 933, con la barra en 587 (faltan 346 px). **Medido sin dibujo alguno** (solo 22 px de aire arriba del texto), las cajitas empezarían en y=634: ni siquiera arriba cabrían. A 390×844 las cajitas asoman (706–939 contra 764). Lo que ocupa el lugar es lo de E3 que no se tocó: «¿Cómo funciona esta pantalla?» arriba (58 px con su aire), el pago (367 px), «¿Te cayó plata extra?» (62 + 20 px) y las cajitas (234 px, porque las puertas se parten en dos renglones). Palancas medidas, que no se aplicaron porque no estaban pedidas: bajar «¿Cómo funciona esta pantalla?» al final como en E1 y E2 (58 px), y que «¿Te cayó plata extra?» sea fila como en E1 (hoy es una tarjeta de 62 px).
 - **Carrusel de Deudas, como en E3:** a 390×844 se ve una tarjeta entera y la segunda asoma; a 375×667 ninguna está entera (el saldo de la primera asoma: 577–615 contra la barra en 587). La fila «Ver todas en lista» cuesta 44 px más: en E3 «+ Agregar una deuda» estaba entero a 390×844 y ahora asoma.
+
+## Ajuste del 7 oct (aprobado por Wilmer): «¿Cómo funciona esta pantalla?» al final y «¿Te cayó plata extra?» como fila
+Solo Hoy. Nada más cambió (Deudas, Tu plata, el arte, las cajitas, el carrusel y la matemática quedan igual; las tablas de arriba son de **antes** del ajuste).
+
+**Qué se movió** (las piezas salen de `maq-E1/app`, tal cual):
+- **«¿Cómo funciona esta pantalla?»** sale de debajo de «Hoy es lunes…» y baja al final de la pestaña, después de las cajitas (`door('tour',…,'how e1-end',' data-tt="today"')`; regla `.how.e1-end{margin:4px 0 0}`). Sigue siendo la misma puerta: tocarla abre el recorrido de Hoy (probado con un toque real). Las demás pestañas no se tocaron: ahí sigue arriba.
+- **«¿Te cayó plata extra?»** deja de ser `<section class="card fila">` (62 px) y pasa a `<div class="e1-row" id="extraCard">` con la fila-puerta de texto con chevrón de E1 (44 px, sin fondo ni borde; reglas `.e1-row{margin:-4px 0 16px}.e1-row .door{padding:8px 0}`). Tocarla abre la hoja de siempre (probado). La regla vieja `.card.fila` quedó sin uso, como en E1 (no se borró).
+- **Dónde quedó** (`index.html` de la copia sin la línea WEBP): CSS nuevo en 538–539, `vToday()` en 1644 (fila extra en 1656, puerta del recorrido en 1662), `vDebts()` en 1672. Cuatro ediciones exactas, cada una sobre texto que aparecía una sola vez. Sin textos nuevos (las claves ya existían: 865 y 865).
+
+**Qué se ve entero sin bajar en Hoy** (mismo guion `g-sinbajar.py`; día y noche dan lo mismo; arriba de la barra de pestañas, que empieza en y=764 a 844 de alto y en y=587 a 667). Cada celda: antes → después.
+
+| Elemento | 390×844 | 375×667 |
+|---|---|---|
+| título «Hola, Wilmer» | sí → sí (91–131) | sí → sí (91–131) |
+| pago que sigue: cifra ₡140,000 | sí → sí (346–411 → 294–359) | sí → sí (343–405 → 291–353) |
+| botón «Ya pagué» | sí → sí (482–534 → 430–482) | sí → sí (476–527 → 424–475) |
+| puerta «Ver los 3 pagos del mes» | sí → sí (544–588 → 492–536) | sí → sí (537–581 → 485–529) |
+| «¿Te cayó plata extra?» | sí → sí (626–688 → 570–614) | **no → en parte** (619–681 → 563–607) |
+| «Tu deuda en horas» (cajita) | en parte → en parte (706–939 → 630–863) | no → no (699–933 → 623–857) |
+| «Hasta que te paguen» (cajita) | en parte → en parte (706–939 → 630–863) | no → no (699–933 → 623–857) |
+| «¿Cómo funciona esta pantalla?» | **sí → no** (174–218 → 883–927) | **sí → no** (174–218 → 877–921) |
+
+- **Enteros:** a 390×844 de 6 a 5 de 8 (se va «¿Cómo funciona…?», a propósito) y a 375×667 de 5 a 4 de 8 (igual). Todo lo demás de Hoy subió 76 px (52 de la puerta que se fue de arriba, 18 de la fila más baja y 6 de aire).
+- **Las cajitas siguen sin verse enteras sin bajar.** A 390×844 asoman 134 px de 233 (antes 58 de 233; barra en 764). A 375×667 empiezan en y=623 con la barra en 587: no se ve ni el rótulo (antes 112 px debajo de la barra, ahora 36). El ajuste las acerca, no las trae. «¿Te cayó plata extra?» a 375×667 asoma (563–607 contra 587: se ven 24 de 44 px, la puerta cortada).
+- **Deudas no cambió** (mismas medidas que arriba: 1 entera, 1 asoma, de 3 a 390×844; 0 enteras, 2 asoman a 375×667).
+
+**Medido de nuevo con el ajuste (Chromium; ninguna prueba del repo corrió):**
+- `verificar-maq.py G2`: igual que antes (tokens de `:root` iguales a la base, `I18N` 865 = 865, sin `(?<`, `WEBP` con el mismo md5, `sw.js` y demás archivos iguales).
+- `medir-maq.py G2` (18 casos): 0 errores de consola; Hoy y Tu plata sin nada cortado y 0 desborde horizontal en los 18. **Marca 6 «cortados» y es a propósito, igual que antes:** son las tarjetas 2 y 3 del carrusel de Deudas («Préstamo Popular» y «Carro»), 2 por caso en los 6 casos de Deudas (320, 360 y 390 × día y noche): están a la derecha dentro del contenedor que se desliza. No se escondió ni se cambió la medición.
+- Con toques reales a 390 y 320 px: el orden de Hoy es título, frase, pago, fila extra, cajitas, «¿Cómo funciona…?»; al final del scroll la puerta queda entera encima de la barra (732 contra 764 a 390×844); tocarla abre el recorrido y tocar la fila extra abre su hoja; 0 errores de consola.
+- Capturas rehechas (`capturas/`, `capturas-se/`, `deudas-otro-modo` incluido): las cuatro de Hoy cambiaron y se miraron una por una; las de Deudas y Tu plata salieron idénticas píxel a píxel a las de antes (comparadas con las anteriores). Parche `index.html.patch` rehecho (`patch --dry-run` contra la v7.55 sin la línea WEBP, y aplicado da exactamente la maqueta). Imágenes comparativas rehechas: `g-hoy-390-dia.jpg`, `g-hoy-375x667-dia.jpg` y `g-hoy-390-noche.jpg` (mismos rótulos; el de G2 sigue diciendo «E3 con arte más bajo + cajitas»).
+- **No comprobado en iPhone ni en Safari real.** `scratchpad/g-build.py` no se actualizó: si se vuelve a correr, rehace G2 sin este ajuste.
+- **Pruebas del repo que además se tocan:** `#extraCard` ya no es una tarjeta (`.card`) sino una fila, y «¿Cómo funciona esta pantalla?» de Hoy ya no es el primer elemento después de la frase (lo que busque eso en `iniciotest`, `v729test` o `hoytest` se puede romper; no se corrieron ni se revisó cuáles lo buscan).
 
 ## Medido (Chromium; ninguna prueba del repo corrió)
 - `verificar-maq.py G2`: tokens de `:root` iguales a la base, `I18N` 865 = 865 sin claves sueltas, sin `(?<`, `WEBP` con el mismo md5, `sw.js` y demás archivos iguales.
