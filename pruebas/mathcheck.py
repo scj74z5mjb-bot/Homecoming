@@ -1,5 +1,5 @@
 import os as _os
-APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+APP='file://'+_os.path.abspath(_os.environ.get('APP_HTML') or _os.path.join(_os.path.dirname(__file__),'..','app','index.html'))   # APP_HTML=ruta: correrla contra otra copia (para ver que falla con la versión anterior)
 CHROME=_os.environ.get('CHROME') or None
 # Independent re-implementation of the engine rules (spec §3 / v6.15 port) to cross-check the app's simulate()
 import asyncio,json,random,math
@@ -14,6 +14,10 @@ def rank(ds,method):
     c=lambda i: 2 if ds[i].get('onb') is True else (1 if hot and ds[i].get('type')=='cuotas' else 0)
     if method=='avalanche': return sorted(idx,key=lambda i:(c(i),-ds[i]['apr'],ds[i]['balance']))
     return sorted(idx,key=lambda i:(c(i),ds[i]['balance']))
+def rank_x(ds,method):
+    # spec 6l S (8, P2 b, Wilmer 6 oct, v7.59) · el reparto de lo de más nunca incluye una compra a cuotas (type 'cuotas'): si solo quedan compras a cuotas, lo de más queda libre.
+    # rank (arriba) sigue ordenando para decir cuál va primera; solo el reparto las deja fuera. «Faltan de anotar» sigue de última (6l Q)
+    return [i for i in rank(ds,method) if ds[i].get('type')!='cuotas']
 def due_min(d):
     """Lo que el banco puede cobrar este mes (6e5 B): el mínimo, o lo que se debe si es menos."""
     if d['balance']<=.005: return 0
@@ -40,7 +44,7 @@ def sim(debts,budget,method,one_time=0,seq=None,hits=None):
         for i,d in enumerate(ds):
             p=cents(min(d['balance'],max(0,d['min']-d['ins']),pot)); d['balance']=cents(d['balance']-p); pot=cents(pot-p)
             if month==1: alloc[i]=cents(alloc[i]+p)
-        order=rank(ds,method); hit=[]
+        order=rank_x(ds,method); hit=[]
         if month==1: target=order[0] if order else None
         for i in order:
             if pot<=.005: break
@@ -105,6 +109,17 @@ for k in range(44):
         debts.append({'id':f'h{j}','name':f'H{j}','type':random.choice(['card','loan']),'balance':bal,'apr':apr,'min':max(5000,round(bal*random.uniform(.02,.08),-3)),'due':random.randint(1,28),'ins':0})
     random.shuffle(debts); mins=sum(d['min'] for d in debts)
     cuotas_cases.append((debts,mins+random.choice([0,10000,20000,50000,150000])))
+# v7.59 (P2 b) · un préstamo al 0 % (type 'loan') no es compra a cuotas: SÍ recibe lo de más. Compras a cuotas con tarjeta, préstamo al 0 % y «Faltan de anotar»
+random.seed(29)
+for k in range(40):
+    debts=[]
+    for j in range(random.randint(1,3)):
+        cuota=random.randint(5,60)*1000; left=random.randint(1,24)
+        debts.append({'id':f'c{j}','name':f'C{j}','type':'cuotas','balance':cuota*left,'apr':0,'min':cuota,'due':random.randint(1,28),'ins':0})
+    bal=random.randint(50,900)*1000; debts.append({'id':'z0','name':'Z0','type':'loan','balance':bal,'apr':0,'min':max(5000,round(bal*.05,-3)),'due':random.randint(1,28),'ins':0})
+    if k%2: debts.append({'id':'h9','name':'H9','type':'card','balance':random.randint(100,900)*1000,'apr':round(random.uniform(8,40),2),'min':20000,'due':9,'ins':0})
+    random.shuffle(debts); mins=sum(due_min(d) for d in debts)
+    cuotas_cases.append((debts,mins+random.choice([0,10000,30000,80000,200000])))
 # spec 6l Q (1) · «Faltan de anotar» (onb:true) con tus deudas: tarjetas, préstamos y compras a cuotas; ella cobra intereses (a veces la más cara o la más pequeña)
 random.seed(23); faltan_cases=[]
 for k in range(120):
@@ -168,12 +183,14 @@ async def main():
         for m,(ok,months,interest,payoff,alloc,target) in zip(['snowball','avalanche'],r):
             pok,pm,pi,pp,ps,pa,pt=sim(debts,budget,m); n3+=1
             if ok!=pok or (ok and (months!=pm or payoff!=pp or abs(interest-pi)>.5)) or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)): bad3+=1
-            hot=[d for d in debts if d['apr']>0 and d['balance']>.005]
-            if hot and target is not None and debts[target].get('type')=='cuotas' and budget>sum(due_min(d) for d in debts)+.005: extra_to_cuota+=1
-            if not hot and target is not None:   # solo cuotas: lo de más va a la más chica (lo que queda después de la cuota del mes)
-                rem=lambda d: d['balance']-min(d['min'],d['balance'])
-                live=[rem(d) for d in debts if rem(d)>.005]
-                if live and abs(rem(debts[target])-min(live))>.005: only_cuotas_smallest+=1
+            # v7.59 (P2 b): lo de más NUNCA llega a una compra a cuotas (haya o no deudas con intereses): la meta no es una compra a cuotas, y si solo quedan compras a cuotas no hay meta
+            if target is not None and debts[target].get('type')=='cuotas': extra_to_cuota+=1
+            if all(d.get('type')=='cuotas' for d in debts if d['balance']>.005):
+                if target is not None: only_cuotas_smallest+=1
+                if ok and any(abs(a-min(d['min'],d['balance']))>.005 for a,d in zip(alloc,debts)): only_cuotas_smallest+=1   # cada una paga su cuota y nada más
+            if ok:   # cada compra a cuotas termina en ceil(saldo ÷ cuota) meses
+                for d in debts:
+                    if d.get('type')=='cuotas' and d['balance']>.005 and payoff.get(d['id'])!=math.ceil(d['balance']/d['min']-1e-9): extra_to_cuota+=1
     # 6l · orden de ataque: coincide con la reimplementación y pedirlo no cambia ningún número
     seq_bad=0; seq_changes=0; hits_bad=0; hits_months=0
     for (debts,budget),r in zip(cases+cuotas_cases,res4):
@@ -192,7 +209,8 @@ async def main():
             ph=[]; pok,pm,pi,pp,ps,pa,pt=sim(debts,budget,m,hits=ph); faltan_n+=1
             if ok!=pok or (ok and (months!=pm or payoff!=pp or abs(interest-pi)>.5)) or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)) or h!=ph or rk!=rank(debts,m): faltan_bad+=1
             if len(rk)>1 and rk[0]==k: faltan_first+=1
-            last=max(payoff.get(d['id'],10**6) for d in debts if not d.get('onb'))
+            own=[d for d in debts if not d.get('onb') and d.get('type')!='cuotas']   # v7.59 (P2 b): las compras a cuotas no reciben lo de más, así que no lo frenan; solo cuentan tus deudas que sí lo reciben
+            last=max([payoff.get(d['id'],10**6) for d in own] or [0])
             if any(k in l and j+1<last for j,l in enumerate(h)): faltan_extra+=1
     # cierre (B6) · «Terminás todo»: N = el mes en que la última deuda con saldo queda en cero; la fecha corre un mes si esa deuda ya tiene anotado su pago de este mes.
     # Una deuda en cero no cuenta, aunque tenga su pago anotado (antes corría la fecha cuando todo lo demás terminaba este mes)
