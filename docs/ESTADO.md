@@ -153,6 +153,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - Al relanzar, un paso ya terminado puede repetirse (pasó con «recorrido:construir»).
 - Los agentes que corren pruebas desde la raíz dejan capturas sueltas (`a1.png`…): moverlas al scratchpad, no subirlas.
 - Que la suite pase no alcanza: las personas encontraron el doble conteo que ninguna prueba ve. Leer cada valor.
+- Lo que dice un revisor también se comprueba en el código antes de cambiar el entregable (7 oct: el revisor dijo que la lista del mes en G3 solo se abría desde Hoy; era falso, se copió a la página y lo cazó la segunda pasada).
 
 **Contenedor y archivos**
 - El scratchpad es temporal (llegó a 9 GB, con copias del repo de los agentes). Lo importante va a `docs/` a mano; el hook PreCompact copia los `.md`.
