@@ -18,7 +18,7 @@ CHROME=_os.environ.get('CHROME') or None
 #   reducir: con «reducir movimiento» nada se anima: el marco, la tarjeta y la página quedan en su lugar de una vez
 #   tuplan: el consejo «Tu plan» de Deudas ilumina la tarjeta entera (dentro del marco), la tarjeta del recorrido va fija abajo y no tapa
 #           el monto ni la cuenta de arriba; «Lo que te queda» (Tu plata) también entera
-#   formas: el monto de «Tu plan» con cada forma A–E (localStorage 'homecoming.proto.resalte'; sin valor u otra letra, A): se ve, va dentro
+#   formas: el monto de «Tu plan» con cada forma A–E (localStorage 'homecoming.proto.resalte'; sin valor u otra letra, D): se ve, va dentro
 #           del marco y no tapa nada; D con su texto de dos líneas en español y en inglés, a la derecha del número (375 px o más) o abajo en lugar de «al mes» (320) (spec 6l J); con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
 #   chica:  a 320 × 568 y acostado (932 × 430), cada paso y consejo: la tarjeta no tapa lo iluminado salvo que sea muy alto de verdad (no caben
 #           juntos ni con la tarjeta compacta); «Ver de dónde sale» entero a la vista a 320 (ronda 1 del adversario)
@@ -405,7 +405,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
               medio=await pg.evaluate(FORMA)
               if sh: await pg.screenshot(path=_os.path.join(sh,f'forma-{f}-{W}-{tema}-en-movimiento.png'))
             await pg.wait_for_timeout(2400 if f=='E' else 1400)
-            q=await pg.evaluate(FORMA); letra=f if f in 'ABCDE' and f else 'A'
+            q=await pg.evaluate(FORMA); letra=f if f in 'ABCDE' and f else 'D'  # spec 6l J: sin valor, D
             tapa_tarjeta=q['big'][3]>q['tarjeta'][1]-2 or (q['tag'] and q['tag']['box'][3]>q['tarjeta'][1]-2)
             fuera=not dentro(q['big'],q['marco'],1) or (q['tag'] and not dentro(q['tag']['box'],q['marco'],1))
             ok=('rs-'+letra) in q['cls'] and 'tour-mark' in q['cls'] and not tapa_tarjeta and not fuera and q['corren']==0 and q['texto']==q['esperado']
