@@ -82,7 +82,7 @@
 +.e3-hero.e3-mesa .e3-body{padding-top:24%} /* más baja que Hoy: con 40 % el consejo «Lo que te queda» del recorrido no cabía entero a 390 × 664 ni a 320 × 568 (tourtest, parte tuplan) */
 +/* M · Deudas: «Debés en total» con el reloj de arena en franja, como «Lo que te queda» (punto 17). El velo llega lleno donde empieza el texto (el rótulo) */
 +.e3-hero.e3-reloj .e3-art{left:0;width:100%;margin-top:-10%}
-+.e3-hero.e3-reloj .e3-art:after{background:linear-gradient(to bottom,transparent 42%,var(--hero) 57%)} /* lleno a 114 px de la tarjeta (a 350 de ancho), antes de que empiece el rótulo (119) */
++.e3-hero.e3-reloj .e3-art:after{background:linear-gradient(to bottom,transparent 42%,var(--hero) 52%)} /* revisión 7 oct: lleno al 52 % del dibujo (antes 57 %), antes de la punta de la llama (53 %) y de que empiece el rótulo */
 +.e3-hero.e3-reloj .e3-body{padding-top:34%}
 +.e3-hero .big.e3-xlong{font-size:min(2.25rem,9vw)}
 +/* Deudas: carrusel de tarjetas que se pasan de lado */
@@ -186,7 +186,7 @@
 +.yp-more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 0;list-style:none;cursor:pointer;font-size:var(--t-lectura);font-weight:600;color:var(--accent)}
 +.yp-more>summary::-webkit-details-marker{display:none}
 +.yp-more .yp-mt{display:block;min-width:0}.yp-more .yp-mt small{display:block;font-size:var(--t-rotulo);font-weight:400;color:var(--muted);margin-top:1px}
-+.yp-more .chev{flex:none;font-size:1.375rem;line-height:1;color:var(--accent);opacity:.75;transition:transform .2s}
++.yp-more .chev{flex:none;width:1em;margin-right:20px;text-align:right;font-size:1.375rem;line-height:1;color:var(--accent);opacity:.75;transition:transform .2s} /* revisión 7 oct: la flecha termina en 347 a 390 como las demás; caja cuadrada para que girada tampoco pase de ahí */
 +.yp-more[open] .chev{transform:rotate(90deg)}
 +.yp-more .yp-in{padding:4px 0 12px}
 +body.yp-1 #sheet [data-action=pay-confirm],body.yp-2 #sheet [data-action=pay-confirm],body.yp-3 #sheet [data-action=pay-confirm]{background:var(--apricot);color:var(--on-apricot)}
@@ -748,7 +748,7 @@
  function tourBack(){const q=tourAfter;if(!q)return;setTimeout(()=>tourQuieta(()=>{if(tourAfter!==q||sheetOpen()||askOpen())return;tourAfter=null;const s=S.tourStep;if(tourI<0&&!wiz&&!onb()&&tab===q.tb&&s&&s.t===tipKey(q.tb)&&s.i===q.i)startTour(q.tb,q.i,SW_BRINCO);}),400);} /* spec 6l A (F2) · al cerrar la hoja que abrió lo iluminado, el recorrido sigue en el paso siguiente */
  /* ---------- v7.27 · atrás con el historial del navegador (6e7) ----------
     Una entrada por cada cosa abierta (confirmación, hoja, recorrido, paso de Armá tu plan o de la bienvenida, pestaña distinta de Hoy), creada solo
-@@ -2083,13 +2504,35 @@
+@@ -2083,13 +2504,37 @@
  function edited(id){const e=$(id);if(!e)return false;if(e.classList.contains('seg')){const on=e.querySelector('.on');return !!on&&on.dataset.v!==e.dataset.o;}if(e.tagName==='SELECT'){const o=[...e.options].find(x=>x.defaultSelected)||e.options[0];return !!o&&e.value!==o.value;}return e.value!==e.defaultValue;}
  function field(id,label,val,extra=''){/* v7.51 · EN-06-T6 · si extra trae su propio inputmode (el día de cobro, numérico) no se pone el decimal: con dos, el navegador se queda con el primero */ /* v7.51 · V750-4 · plainIn: con 21 dígitos String() daba «1e+21» y Guardar sin tocar dejaba 121 */return `<div><label for="${id}">${label}</label><input id="${id}" ${/\binputmode=/.test(extra)?'':'inputmode="decimal"'} value="${esc(plainIn(val))}" ${extra}></div>`;}
  
@@ -779,19 +779,21 @@
 +  else h=`<h3>${t('sh_pay_h')}</h3>${hero}<div class="e1-duo">${mini('ypB',t('dh_principal'))}${mini('ypH',t('dh_hours'))}</div><details class="yp-more"><summary><span class="yp-mt">${t(ty==='cuotas'?'px_yp_more_cuo':'px_yp_more')}<small id="ypSum"></small></span><span class="chev" aria-hidden="true">›</span></summary><div class="yp-in">${fI}${hint}${dateF}</div></details>${btn}${note}`;
 +  openSheet(h);
 +  const setN=(i,x)=>{const e=$(i);if(!e)return;e.textContent=x;e.className='num'+(x.length>=13?' xl':x.length>=11?' lg':'');};
++  let tch=false; /* revisión 7 oct: F1 no dice nada hasta que la persona toca o escribe en intereses (o en pólizas) */
 +  const upd=()=>{const tot=num('pTotal'),i=$('pInt')?num('pInt'):0,ins=$('pIns')?num('pIns'):0,pr=tot-i-ins,k=Math.min(pr,d.balance),bad=pr<0,hh=hrs(hoursAdd(k));
 +    if($('pWarn'))$('pWarn').textContent=bad?t('pay_bad'):'';
 +    if($('pPrev'))$('pPrev').innerHTML=bad?(v?'':`<span class=warn>${t('pay_bad')}</span>`):v?`<div class="runway"><span>${t('dh_hours')}</span><strong>${hh} h</strong></div>`:px('pay_preview',{principal:money(k),name:esc(d.name),hours:hh});
 +    setN('ypB',bad?'—':money(k));setN('ypH',bad?'—':hh+' h');
-+    if($('pHint'))$('pHint').innerHTML=bad?'':f?ypPhrase(f,ty,tot,tot-k,k,ins):'';
++    if($('pHint'))$('pHint').innerHTML=bad?'':f&&!(f===1&&ty!=='cuotas'&&(!tch||pr>d.balance))?ypPhrase(f,ty,tot,tot-k,k,ins):''; /* F1: sin tocar intereses no hay frase; con el pago mayor que el saldo tampoco (lo que sobra no son intereses) */
 +    if($('ypSum')){const dt=($('pDate')||{}).value||today;$('ypSum').textContent=t(ty==='cuotas'?'px_yp_sum_cuo':ins>0?'px_yp_sum_ins':'px_yp_sum',{interes:money(i+ins),date:fmtLong(dt)});}};
 +  ['pTotal','pInt','pIns','pDate'].forEach(k=>{if($(k)){$(k).addEventListener('input',upd);$(k).addEventListener('change',upd);}});
++  ['pInt','pIns'].forEach(k=>{if($(k)){const m=()=>{if(!tch){tch=true;upd();}};$(k).addEventListener('focus',m);$(k).addEventListener('input',m);}});
 +  document.querySelectorAll('#sheet .mini-in').forEach(c=>c.addEventListener('click',e=>{const i=c.querySelector('input');if(i&&e.target!==i)i.focus();}));
 +  upd();}
  function payConfirm(id){const tot=num('pTotal'),i=$('pInt')?num('pInt'):0,ins=$('pIns')?num('pIns'):0,pr=tot-i-ins,d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la deuda ya la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */if(pr<0||tot<=0)return;if(!(Math.max(tot,i,ins)<1e19)||['pTotal','pInt','pIns'].some(k=>$(k)&&$(k).value.replace(/\D/g,'').length>=20))return; /* v7.51 · V750-5 · 20 dígitos o más (o un IBAN pegado, aunque empiece con 0) no se guarda, ni con intereses o póliza igual de grandes: capital 0 regalaba pay1 y ontime1 (nota v7.50 a2) */
    /* v7.25 · lo que baja la deuda no pasa del saldo; lo que sobra se cuenta como intereses (así las horas y «Deshacer» cuadran) */
    /* v7.50 · con 20 dígitos o más la resta pierde precisión: el pago no se guarda si «Deshacer» no podría devolver lo mismo (g3-X1) o el saldo no es finito (g8-A4) */
-@@ -2101,11 +2544,11 @@
+@@ -2101,11 +2546,11 @@
  function okDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')&&v<=localISO()?v:localISO();}
  
  function shExtra(){const live=S.debts.filter(d=>d.balance>.005);if(!live.length)return;const tg=targetDebt()||live[0],today=localISO(); /* v7.25 · la sugerencia es una de las opciones: una deuda con saldo */
@@ -806,7 +808,7 @@
    $('xAmt').addEventListener('input',upd);$('xDebt').addEventListener('change',upd);upd();}
  function extraConfirm(){const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);if(!d){closeSheet(true);render(true);return;} /* v7.51 · F6 · la deuda elegida la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar, como «Ya pagué» (R4-03); antes el botón no hacía nada */if(!(v>0)||!isFinite(cents(v)))return;if(v>d.balance+.5){$('xPrev').innerHTML=`<span class=warn>${t('extra_over',{name:esc(d.name),balance:money(d.balance),rest:money(v-d.balance)})}</span>`;return;} /* v7.30 · no se pierde plata en silencio (6e8 F) */const pr=Math.min(v,d.balance);
    const pid=uid(),h0=hoursFloor();S.payments.push({id:pid,debt:d.id,date:okDate($('xDate').value),total:pr,interest:0,ins:0,extra:true});d.balance=cents(Math.max(0,d.balance-pr));dropOnb();markGave();const ph=hoursFloor()-h0;rollNext=true;save();closeSheet();setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}
-@@ -2113,13 +2556,13 @@
+@@ -2113,13 +2558,13 @@
  function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i)=>({p,i})).filter(o=>o.p.debt===id).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p),PH=payHours(),hr=hourly()>0;
    const name=d?d.name:((L.find(p=>p.name)||{}).name||t('dh_gone_name'));let T=0,K=0,C=0,H=0,ins=false;
    const rows=L.map(p=>{const tt=Math.round(p.total),k=Math.round(principalOf(p)),c=tt-k,ph=PH[p.id]||0;T+=tt;K+=k;C+=c;H+=ph;if(p.ins>0)ins=true;
@@ -825,7 +827,7 @@
    <div id="dhList" style="margin-top:8px">${rows}</div>`:`<p class="body" style="margin-top:14px">${t('dh_empty')}</p>`}`,{k:'hist:'+id,f:()=>shHist(id,pid)});
    const sh=$('sheet');sh.scrollTop=0;const on=sh.querySelector('[aria-current]');if(on)setTimeout(()=>{sh.scrollTop=Math.max(0,on.offsetTop-120);},340);}
  /* ---------- v7.11 · próximos pasos dinámicos + Armá tu plan ---------- */
-@@ -2217,7 +2660,7 @@
+@@ -2217,7 +2662,7 @@
  /* v7.51 · V750-4 · a9 arregló solo wizFill y el aguinaldo. Con 21 dígitos justos String() da «1e+21» y num() lo lee 121: Guardar sin tocar dejaba 121 (en Lo básico regalaba fund1–fund3). plainIn escribe igual que antes y solo pasa por fmtIn lo que String() pondría con «e»; así no redondea nada más. Va en field(), la bienvenida (onbIn), los pasos 2 y 3 de Armá tu plan (wBudget, wFund) y el botón del máximo del paso 3. */
  const plainIn=x=>{const s=String(x??'');return s.indexOf('e')<0?s:fmtIn(x);};
  function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.display=C?'none':'';$('wAprWrap').style.display=C?'none':'';$('wLeftWrap').style.display=C?'':'none';$('wInsWrap').style.display=L?'':'none';$('wCuoNote').style.display=C?'':'none';
@@ -834,7 +836,7 @@
  /* la línea calculada de la compra a cuotas: cuánto falta y en qué mes cae la última */
  /* spec 6l (B4 de la verificación 7) · al editar una compra a cuotas en el paso 1, wizFill escribe la cuota y las cuotas que faltan (redondeadas hacia arriba). Si la persona no las
     cambia, el saldo es el guardado (puede no ser múltiplo de la cuota, por un pago de más o una cuota a medias): «Guardar cambios» sin tocar nada le subía el saldo */
-@@ -2275,17 +2718,17 @@
+@@ -2275,17 +2720,17 @@
  function wizFundPreview(){const f=num('wFund');let x='';
    if(S.essentials>0){const P=monthParts({budget:wiz.budget,fund:f}),inc=P.inc,ess=P.ess,yr=P.yr,pay=P.debt,room=inc-ess-yr,free=room-pay-P.fund; /* spec 6l R · las mismas partes redondeadas que Hoy, el recibo y Tu plata */
      x=''; /* v7.33 · paso 3 en una línea: el recibo completo está en «Hasta que te paguen» (6e9 A) */
@@ -855,7 +857,7 @@
    /* 6l · los dos órdenes empiezan por la misma deuda: dos frases enteras, cada una del diccionario. La primera dice por qué es ella: a la vista (la más pequeña y la más cara, «plain»)
       o solo con los pagos de este mes (una cuota final o un mínimo grande la dejan de primera aunque en Deudas se vea más grande). La segunda, qué pasa después. */
    const first=t(plain?K('wz4_why_first'):'wz4_why_first_month');
-@@ -2311,20 +2754,20 @@
+@@ -2311,20 +2756,20 @@
  function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode');document.body.classList.remove('onb-first');headLabels();const v=$('view'),st=wiz.step;
    const back=`<button class="onb-back" data-action="wiz-back">‹ ${t('ob_back')}</button>`;let x='';
    if(st>=4){const W=wizAll(),m=wizMins(W);if(wiz.budget<m-.005)wiz.budget=m+(wiz.more||0);} /* revisión de v7.55 (indep 8) · lo que pagás al mes nunca queda por debajo de los pagos: así los pasos 4 y 5 siempre dicen algo y tienen botón (y si el motor igual no termina, la frase con «Usar» sale aunque sea 0) */
@@ -884,7 +886,7 @@
      <label for="wFund">${t('ob_amount')} (${esc(S.cur||'₡')})</label><input id="wFund" inputmode="numeric" autocomplete="off" value="${esc(plainIn(wiz.fund||''))}"><div class="result" id="wFundR"></div><button class="btn wide" data-action="wiz-next">${t('ob_next')}</button></section>`;}
    else if(st>=4&&!wizAll().some(d=>d.balance>.005))x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t(st===4?'wz4_eb':'wz5_eb')}</div><h1 class="onb-q">${t(st===4?'wz4_h':'wz5_h')}</h1><div class="result">${t('wz_nothing')}</div></section>`; /* v7.25 · todo en cero: no hay plan que armar */
    else if(st===4){const W=wizAll(),A=simulate(W,wiz.budget,'avalanche'),Sn=simulate(W,wiz.budget,'snowball'); /* revisión de v7.55 (k22-04) · W con «Faltan de anotar»: el camino se elige con lo que se va a guardar */
-@@ -2370,7 +2813,7 @@
+@@ -2370,7 +2815,7 @@
        <div class="brk receipt" id="wSum">${brkRow((o=>t(wizLive(W)>1||isOnbDebt(o)?'wz5_row_mins':payKey('row_mins',o)))(W.find(d=>d.balance>.005)||W[0]),money(wizMins(W)))}<div class="brk-row rc-row"><span>${t('row_more')}</span>${wiz.moreEdit?`<input id="wMore5" class="rc-in" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="${t('row_more')}" placeholder="${esc(plainIn(Math.max(0,wiz.budget-wizMins(W))))}" value="">`:`<button class="rc-edit" data-action="wiz-more5">${t('r_change')}</button><strong>${money(Math.max(0,wiz.budget-wizMins(W)))}</strong>`}</div>${brkRow(t('wz5_row_total'),money(wiz.budget),'tot')}</div>
        <p class="body">${Math.round(mpSum)===Math.round(wiz.budget)||!S.payments.some(p=>!p.extra&&p.date.startsWith(localISO().slice(0,7)))?t('wz5_month',{budget:money(mpSum)}):t('wz5_month_diff',{amount:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
        <p class="body">${(nx=>wizLive(W)>1&&nx?t('wz5_first',{name:esc(f.name),m:debtEndLabel(f,R),min:money(fPay),next:esc(nx.name)}):t('wz5_one',{name:esc(f.name),m:debtEndLabel(f,R)}))(rank(W,wiz.method).map(i=>W[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])))}</p>
@@ -893,7 +895,7 @@
        <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
    v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
    if(st===1){['wMin','wLeft','wDue'].forEach(k=>$(k).addEventListener('input',wizCuoPreview));if(wiz.edit==null&&wiz.nextType==='cuotas'){const c=document.querySelector('#wType [data-v="cuotas"]');document.querySelectorAll('#wType button').forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c);});wizTypeUI('cuotas');}} /* spec 6l S (D7) */
-@@ -2489,7 +2932,7 @@
+@@ -2489,7 +2934,7 @@
  let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}toast(m);}
  function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()){achLater.push(m);return;}const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);},350+i*2800));} /* no tapa otro aviso que esté a la vista (por ejemplo «Volvió “Faltan de anotar”» al guardar la deuda): espera a que se vaya */
  function achievementsHTML(){const list=achievements(),done=list.filter(a=>a.ok).length;
@@ -902,7 +904,7 @@
    <div class="ach-list">${ACH_GROUPS.map(g=>`<div class="ach-g">${t('grp_'+g)}</div>${list.filter(a=>a.g===g).map(a=>{const drop=achDrop.has(a.id);if(drop)achDrop.delete(a.id);const rot=((a.i*37)%13)-6;
      const slot=a.ok?`<button class="ach-slot on" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria',{name:t('ach_'+a.id)})}"><span class="ach-stk ${drop?'drop':''}" style="--r:${rot}deg">${stickerFR(a,a.i)}</span></button>`:`<button class="ach-slot" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria_empty',{name:a.secret?t('ach_secret'):t('ach_'+a.id)})}"><span class="slot-wm">homecoming</span><span class="slot-no">${t('ach_no',{n:String(a.i+1).padStart(2,'0')})}</span></button>`;
      const prt=a.ok?'':achProgText(a);
-@@ -2515,9 +2958,9 @@
+@@ -2515,9 +2960,9 @@
  function shDebt(id,fo){const d=S.debts.find(x=>x.id===id)||{id:'',name:'',type:debtNextCuo?'cuotas':'card',balance:'',apr:'',min:'',due:1,ins:0};const ty=debtType(d);
    openSheet(`<h3>${d.id?t('sh_debt_h'):t('sh_debt_new')}</h3>
    <div><label for="dName">${t('f_name')}</label><input id="dName" value="${esc(d.name)}" placeholder="${t('name_ph')}" maxlength="40"></div>
@@ -914,7 +916,7 @@
    <div id="dInsWrap" style="display:${ty==='loan'?'':'none'}">${field('dIns',t('f_insm'),d.ins||0)}</div>
    <p class="onb-err" id="dErr" role="alert" style="display:none"></p><div class="btnrow"><button class="btn wide" data-action="debt-save" data-id="${esc(d.id)}">${t('save')}</button></div>
    ${d.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="debt-remove" data-id="${esc(d.id)}">${t('remove')}</button></div>`:''}`,null,fo?'#'+fo:null);
-@@ -2538,12 +2981,17 @@
+@@ -2538,12 +2983,17 @@
    dropOnb(); /* revisión 2 · también al editar una deuda que pasa a tener saldo */const back=fixed?onbBack():0; /* 23 */if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);if(mine)toast(t('own_toast',{name:mine}));else if(back)toast(t('onb_back_toast',{amt:money(back)})); /* 23 · el aviso aprobado (6l Q); lo apaga el mismo interruptor */}
  async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · «Quitar» en la hoja de una deuda que ya quitaron desde otro teléfono: se cierra sin preguntar y sin error */if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});if(isOnbDebt(d)){delete S.onbGone;if(SW_DEDO)S.onbNo=true;} /* 23 · la quitaste vos: no vuelve. Revisión de v7.55 (e23-05) · y queda una marca que viaja en el respaldo: si el otro teléfono la había dejado ir sola (onbGone) al mismo tiempo, al juntarse la marca gana */S.debts=S.debts.filter(x=>x.id!==id);dropOnb(); /* spec 6l N · 1 b */if(S.budget<mins())S.budget=mins(); /* revisión final H5 */save();closeSheet(true);render(true);}
  
@@ -934,7 +936,7 @@
    <div class="chips" style="margin-top:12px">${['extra','raise','surprise','job'].map(x=>`<button class="chip ${x===k?'on':''}" aria-pressed="${x===k}" data-action="whatif" data-k="${x}">${t('wi_'+x)}</button>`).join('')}</div>
    ${k==='extra'?field('wAmt',t('wi_extra_amt'),300000):k==='raise'?field('wAmt',t('wi_raise_pct'),10):k==='surprise'?field('wAmt',t('wi_surprise_amt'),450000):''}
    <div class="result" id="wRes"></div>`);
-@@ -2560,25 +3008,25 @@
+@@ -2560,25 +3010,25 @@
        /* v7.30 · la instrucción dice cuánto a cada deuda, una vez por deuda (6e8 F) */
        const lst=arr=>{try{return new Intl.ListFormat(S.lang==='es'?'es':'en',{type:'conjunction'}).format(arr);}catch(e){return arr.join(', ');}};
        const parts=clr.map(i=>t('wi_part',{amount:money(nds[i]),name:esc(S.debts[i].name)})).concat(nx!=null&&rest>=1?[t('wi_part',{amount:money(rest),name:esc(S.debts[nx].name)})]:[]);
@@ -970,7 +972,7 @@
    <div class="btnrow"><button class="btn wide${done?' soft':''}" data-action="${done?'yearly-unpaid':'yearly-paid'}" data-id="${esc(y.id)}">${t(done?'yv_unpaid_btn':'yv_paid_btn')}</button></div>`,{k:'yv:'+id,f:()=>shYearlyView(id)});}
  function shYearly(id){const y=S.yearly.find(x=>x.id===id)||{id:'',name:'',amount:'',month:12};
    openSheet(`<h3>${t('sh_yearly_h')}</h3><div><label for="yName">${t('f_name')}</label><input id="yName" value="${esc(y.name)}" maxlength="40"></div>
-@@ -2587,7 +3035,7 @@
+@@ -2587,7 +3037,7 @@
    <div class="btnrow"><button class="btn wide" data-action="yearly-save" data-id="${esc(y.id)}">${t('save')}</button></div>${y.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="yearly-remove" data-id="${esc(y.id)}">${t('remove')}</button></div>`:''}`);}
  
  /* v7.24 · hoja corta de gastos básicos (antes abría Ajustes completo) */
@@ -979,7 +981,7 @@
    ${field('eEss',t('f_ess'),S.essentials||'')}
    <div class="btnrow"><button class="btn wide" data-action="ess-save">${t('save')}</button></div>`);setTimeout(()=>{const f=$('eEss');if(f)f.focus();},300);}
  
-@@ -2602,13 +3050,28 @@
+@@ -2602,13 +3052,28 @@
     y nada detrás (sin pestañas). Cada dato, «Tu respaldo» y «Más» siguen abriendo su hoja encima. «‹ Atrás», el atrás del navegador y Escape vuelven a la pestaña
     donde estabas y al lugar donde la dejaste. El tema y el idioma se cambian sin salir de Ajustes */
  let setScr=null,setKeep=false;
@@ -1011,7 +1013,7 @@
  function shSetField(k){const F=SET_F[k];if(!F)return;const L=t(F[0]);let body;
    if(k==='lang')body=`<div class="seg" role="group" aria-label="${L}"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div>`;
    else if(k==='theme')body=`<div class="seg" role="group" aria-label="${L}">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" aria-pressed="${S.theme===x}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div>`;
-@@ -2626,16 +3089,8 @@
+@@ -2626,16 +3091,8 @@
    else if(k==='pay'){if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1));} /* v7.50 · «15,5» daba 15 en Hoy y 16 en el calendario (R8-05) */
    else if(k==='fund'){if(edited('sFund'))S.fund.monthly=Math.round(num('sFund'));}
    save();closeSheet();render(true);}
@@ -1030,7 +1032,7 @@
  
  /* ---------- respaldo cifrado (spec 6j, v7.37) ----------
     La clave de rescate (20 bytes al azar, 32 letras y números) es la llave: de ella salen con HKDF el número de la bóveda, la contraseña
-@@ -2716,11 +3171,11 @@
+@@ -2716,11 +3173,11 @@
    finally{syncBusy=false;syncSave();syncShow();if(syncAgain){syncAgain=false;syncSoon(300);}}}
  function syncStatus(){if(!SY)return'';if(syncMsg)return t(syncMsg==='off'?'sy_st_off':'sy_st_err');if(!SY.at)return'';const d=new Date(SY.at),loc=S.lang==='es'?'es-CR':'en-US';
    if(Date.now()-SY.at<90000)return t('sy_st_now');if(d.toDateString()===new Date().toDateString())return t('sy_st_at',{time:d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'})});return t('sy_st_day',{date:d.toLocaleDateString(loc,{day:'numeric',month:'long'})});}
@@ -1045,7 +1047,7 @@
  const keyBox=r=>`<p class="sync-key" id="syncKey">${esc(groups(r,4))}</p><div class="btnrow"><button class="btn soft wide" data-action="sync-copy" data-v="${esc(groups(r,4))}">${t('sy_copy')}</button></div>`;
  function shSyncKey(r,show){openSheet(`<h3>${t('sy_key_h')}</h3><p class="body">${t('sy_key_b')}</p>${keyBox(r)}<div class="btnrow"><button class="btn wide" data-action="${show?'close':'sync-saved'}">${t(show?'sheet_ok':'sy_saved_btn')}</button></div>`);}
  function shSyncConf(){openSheet(`<h3>${t('sy_conf_h')}</h3><p class="body">${t('sy_conf_b')}</p><div><input id="syConf" maxlength="48" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${t('sy_conf_h')}"></div><p class="onb-err" id="syErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="sync-confirm">${t('sy_conf_btn')}</button></div>`,null,'#syConf');}
-@@ -2763,9 +3218,16 @@
+@@ -2763,9 +3220,16 @@
  document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='wMore5'&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();if(e.key==='Escape'){wiz.moreEdit=false;e.target.dataset.cancel='1';e.target.blur();wizDir='none';render();return;}wizMore5(true);return;}/* v7.28 · las tarjetas que se tocan también responden al teclado (6e7 E); la fila-puerta del paso 4 (6l) ya es un botón */if((e.key===' '||e.key==='Enter')&&e.target&&e.target.matches&&e.target.matches('.card-tap[data-action]')){e.preventDefault();e.target.click();return;}if(e.key==='Enter'&&e.target&&(e.target.id==='onbIn'||e.target.id==='onbName')){e.preventDefault();onbNext();}if(e.key==='Enter'&&e.target&&e.target.id==='hName'){e.preventDefault();const b=document.querySelector('#view [data-action=name-save]');if(b)b.click();}if(e.key==='Enter'&&e.target&&e.target.id==='eEss'){e.preventDefault();const b=document.querySelector('[data-action=ess-save]');if(b)b.click();}if(e.key==='Enter'&&e.target&&(e.target.id==='wBudget'||e.target.id==='wFund')){e.preventDefault();wizNext();}if(e.key==='Enter'&&e.target&&e.target.id==='syConf'){e.preventDefault();syncConfirm();}if(e.key==='Enter'&&e.target&&e.target.id==='syIn'){e.preventDefault();syncJoin();}if(e.key==='Escape'&&(sheetOpen()||askOpen()||tourI>=0||setScr)){e.preventDefault();navBackOne();navSync();} /* v7.51 · R7-08 · Escape = atrás: cierra la hoja (igual que arrastrar), la confirmación o el recorrido */});
  document.addEventListener('input',e=>{if(e.target&&e.target.id==='onbIn'){const r=$('onbErr');if(r)r.textContent='';const k=['','','debt','pay','sal'][onbStep];if(k){onbData[k]=num('onbIn');onbDraft();}}if(e.target&&e.target.id==='onbName'){onbData.name=e.target.value.slice(0,30);onbDraft();} /* v7.51 · R7-04 en la bienvenida del prototipo: el nombre ya no se pregunta aquí (spec 6l F2); lo que escribís a medias en una pregunta vuelve al recargar, como volvía el nombre. «Siguiente» lo sigue revisando */if(e.target&&e.target.closest&&e.target.closest('.wiz')){const r=$('wErr');if(r)r.textContent='';}if(e.target&&e.target.closest&&e.target.closest('#sheet')){const r=$('dErr');if(r)r.style.display='none';}});
  document.addEventListener('change',e=>{if(e.target&&e.target.id==='wUnk'){const on=e.target.checked;$('wApr').disabled=on;if(on)$('wApr').value='';$('wUnkH').style.display=on?'':'none';const r=$('wErr');if(r)r.textContent='';}});
@@ -1062,7 +1064,7 @@
      case 'onb-next':onbNext();break;
      case 'onb-skip':onbData.name='';onbDir='fwd';onbStep=2;render();break;
      case 'onb-back':onbDir='back';onbStep=Math.max(0,onbStep-1);render();break;
-@@ -2819,17 +3281,16 @@
+@@ -2819,17 +3283,16 @@
      case 'album':shAlbum();break;
      case 'pays':shPays();break;
      case 'way':shWay();break;
@@ -1083,7 +1085,7 @@
      case 'set-f':shSetField(b.dataset.k);break; /* 16a */
      case 'set-save':setSave(b.dataset.k);break;
      case 'set-back':setBack(b.dataset.k);break; /* spec 6l T4b */
-@@ -2854,7 +3315,7 @@
+@@ -2854,7 +3317,7 @@
      case 'extra':shExtra();break;
      case 'extra-confirm':extraConfirm();break;
      case 'yrep':document.querySelectorAll('#yRep button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});break;
