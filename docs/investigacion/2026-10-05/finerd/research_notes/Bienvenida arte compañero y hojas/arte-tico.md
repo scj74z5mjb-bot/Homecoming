@@ -1,10 +1,12 @@
 # Dirección de arte tica para Homecoming: moodboard, personaje de marca y pack de prompts
 
-Fecha de las notas: 2026-10-07. Quien lee: el redactor del informe. No investigó nadie más sobre este tema.
+Fecha de las notas: 2026-10-07. Quien lee: el redactor del informe. Otros investigadores cubren los patrones de bienvenida, la evidencia sobre compañeros y las pantallas; estas notas cubren solo la dirección de arte.
 
 **Cómo leer las marcas.** [V] = abrí la fuente con WebFetch (que la resume con un modelo chico; no leí el HTML crudo, salvo metadatos de fecha y crédito) o miré yo mismo la imagen o el código del repo. [I] = lo infiero de lo anterior. [NV] = no lo pude verificar (la página está bloqueada o solo vi el resumen del buscador).
 
 **Lo que no se comprobó.** Ningún prompt de este documento se probó en ChatGPT: [NV] en el lugar real de uso. No vi las dos fotos de chanchitos que mandó Wilmer (no están en el repo). Las páginas oficiales (UNESCO, Ministerio de Cultura, Museo de Arte Costarricense, MADC, Behance, Instagram, Wikimedia) están bloqueadas: ver «Hosts bloqueados».
+
+**Aviso posterior de Wilmer (mismo día):** «esto se va a volver un app nativo entonces no pensemos solo en web app». Cambia dos cosas: el peso del archivo único deja de mandar (aunque conviene que cada escena siga liviana) y las animaciones pueden hacerse con Lottie o Rive. Por eso agregué la sección 7 (qué capas hacen falta, con pesos medidos) y una línea «Capas para animar» en cada prompt, más un prompt de piezas sueltas del tarrito (T0) y un bloque de capas. Las cifras de «≤ 960 px» de las secciones 2 y 3 y de los prompts son para la versión web; en nativo ver la sección 7.
 
 **Evaluación rápida de las fuentes.**
 - La Nación (diario grande): sirve para hechos, fechas y créditos; las fotos son © del medio. Fuente principal.
@@ -13,6 +15,7 @@ Fecha de las notas: 2026-10-07. Quien lee: el redactor del informe. No investig�
 - El Financiero (semanario de negocios): confiable en lo suyo.
 - Wikipedia (terciaria): solo para orientar; la dejé donde no hubo mejor.
 - Cuaderno de OpenAI (el repositorio de ejemplos de OpenAI, abierto en `raw.githubusercontent.com`): documentación del fabricante, fechada «a abril de 2026». No sé qué modelo usa hoy el ChatGPT de Wilmer [NV].
+- Documentación de Rive (repositorio `rive-app/rive-docs`) y especificación de Lottie (`lottie/lottie-spec`), también por `raw.githubusercontent.com`: documentación de los propios fabricantes, fuente primaria; las páginas web de ambos están bloqueadas.
 
 ---
 
@@ -32,7 +35,7 @@ Lo que los ticos reconocen hoy como «de aquí» son objetos y costumbres de bar
 - [V] Edo Brenes (1985): ilustrador, escritor y animador; «Puerto Langosta» (2019), «Memorias de Limón» (2021), «Aparthotel Deluxe» (2024), «Turistas en La Habana» (2025); exposición en el Museo de Arte Costarricense del 9 de octubre al 30 de noviembre de 2025 — [Delfino, 2025-10-07](https://delfino.cr/2025/10/edo-brenes-llega-al-museo-de-arte-costarricense-con-turistas-en-la-habana-una-mirada-ilustrada-a-la-vida-cotidiana). Homenaje en la Fiesta de la Lectura 2026 (12 de setiembre) y sello propio Pulpo Press — [Delfino, 2026-09-11](https://delfino.cr/2026/09/fiesta-de-la-lectura-2026-inicia-con-homenaje-a-edo-brenes-y-nuevos-libros-para-las-bibliotecas-publicas). Su dibujo no lo pude ver [NV].
 - [V] Día Nacional de la Historieta (1 de setiembre; decreto 44686-C, octubre de 2024) con el MCJ, el MADC, el Archivo Nacional y el SINABI; la muestra «Viñetas desde adentro» reúne a Quel, Gomaloca, Chabela Sancocho, Condimiento Sabroso y Ocho Doodles — [Delfino, 2026-09-01](https://delfino.cr/2026/09/costa-rica-celebra-el-dia-nacional-de-la-historieta-con-actividades-durante-septiembre). No encontré portafolios abiertos de ellos [NV].
 - [V] Ilustración de píxeles de Carlos Zhou (Colorblind Pixel) y diseño de la editorial Pupila en «Costa Rica Curiosa» (2025) — [Delfino, 2025-12-19](https://delfino.cr/2025/12/libro-costa-rica-curiosa-recopila-100-historias-insolitas-que-retratan-la-identidad-nacional).
-- [V] Hugo Díaz (1930–2001), caricaturista: miré una caricatura grupal de 1946 en tinta china, línea gruesa y rellenos planos (`f5-hugo-diaz-caricatura-1946.jpg`); la nota es de [La Nación Áncora, 2025-11-04](https://www.nacion.com/ancora/hugo-diaz-fue-cronista-de-la-costa-rica-del-siglo/HBQSBLKWI5EE5EBDVGBH6GEE3U/story/) (solo titular y pie de foto).
+- [V] Hugo Díaz, caricaturista (1930–2001 según el resumen del buscador [NV]): miré una caricatura grupal de 1946 en tinta china, línea gruesa y rellenos planos (`f5-hugo-diaz-caricatura-1946.jpg`); la nota es de [La Nación Áncora, 2025-11-04](https://www.nacion.com/ancora/hugo-diaz-fue-cronista-de-la-costa-rica-del-siglo/HBQSBLKWI5EE5EBDVGBH6GEE3U/story/) (solo titular y pie de foto).
 - [I] Priscilla Aguirre ilustró las etiquetas «Rica Inspiración» de Salsa Lizano, premiadas con bronce en los Latin American Design Awards: lo vi solo en resúmenes del buscador de [Revista Estrategia y Negocios](https://www.revistaeyn.com/empresasymanagement/etiquetas-de-salsa-lizano-ganan-bronce-en-premios-de-diseno-latinoamericano-DREN1289183) y de [La República](https://www.larepublica.net/noticia/artista-que-ilustro-botellas-de-lizano-representara-a-costa-rica-en-competencia-latina); las páginas completas no abrieron. Si se confirma, es la campaña de marca de consumo más visible con ilustración «tica» de barrio.
 - [NV] Dan Mora (DC Comics) aparece como «ilustrador tico» en un titular de [La Nación](https://www.nacion.com/viva/entretenimiento/dan-mora-ilustrador-tico-que-trabaja-en-dc-comics/KWMVITYAP5DLXGPXBIWPZCHH6U/story/); no abrí la nota.
 
@@ -78,7 +81,7 @@ Lo que los ticos reconocen hoy como «de aquí» son objetos y costumbres de bar
 ### Inferences
 - [I] El estilo aprobado (línea tinta uniforme, plano, 3/4, índigo grande) calza con lo que hacen hoy Holalola (línea fina más un color) y los murales de La Luisa y Tríclope (plano, colorido, contorno claro). No hace falta cambiar de estilo para sonar tico: hace falta elegir bien los objetos.
 - [I] La casa aprobada ya tiene lo que las fotos de La Luisa muestran: zinc azul, reja con arabescos, corredor con columnas, acera, azulejo en la entrada. La paleta tiene un solo azul (índigo) y ningún verde: el zinc turquesa de las fotos queda traducido a índigo y celeste.
-- [I] El libreto del fiado es el objeto más propio para una app de deudas: es la deuda de barrio por excelencia y la fuente la presenta como confianza, no como culpa. Encaja con el tono «sin juicios».
+- [I] La libreta de fiado es el objeto más propio para una app de deudas: es la deuda de barrio por excelencia y la fuente la presenta como confianza, no como culpa. Encaja con el tono «sin juicios».
 
 ### Gaps
 - No pude abrir UNESCO, MCJ, MAC, MADC, Museos del Banco Central, Behance, Instagram ni Wikimedia: no hay portafolios ni textos oficiales de primera mano.
@@ -108,7 +111,7 @@ La recomendación es la escena 1: la misma casa, igual de grande, dentro de su c
 - Qué es: vertical 4:5. La casa igual de grande (88 % del ancho), cerros del Valle Central detrás, sol bajo albaricoque, calle de asfalto celeste con línea discontinua, poste con cables, un bus de ruta y una pulpería de esquina chiquitos al fondo.
 - Día y noche: de día, cielo durazno y papel con sol bajo; de noche, luna, estrellas, ventanas albaricoque y farol encendido. La noche se hace en dos pasos, igual que la ventana con luna: primero el código convierte el día, luego ChatGPT cambia solo sol por luna y enciende luces (precedente: `prompt-ventana-luna.md`).
 - Piezas que se mueven: las tres que ya existen (mecedora, arbusto, agave) más el bus que cruza el fondo y el farol que se enciende de noche [I]. Cada pieza nueva ronda 10 a 20 KB.
-- Peso [I]: una imagen de 960×1200 tiene casi la misma cantidad de píxeles que la casa actual (1200×900), así que se espera algo parecido a `house` (155 KB base64 por variante), con más elementos quizás 190 a 200 KB; día más noche, cerca de 0,4 MB base64.
+- Peso para la web [I] (en nativo ver la sección 7): una imagen de 960×1200 tiene casi la misma cantidad de píxeles que la casa actual (1200×900), así que se espera algo parecido a `house` (155 KB base64 por variante), con más elementos quizás 190 a 200 KB; día más noche, cerca de 0,4 MB base64.
 - Pros: la casa no cambia; sube la sensación de lugar; se entiende solo, sin texto. Contras: más elementos en 390 px de ancho; si se hace chico, se pierde lo que le gustó a Wilmer; hay que decidir si cabe el formato vertical con los botones.
 
 **Escena 2. «La casa en las épocas de los ticos»**
@@ -150,7 +153,7 @@ El mejor para el nombre «Homecoming» es el concepto 1, un camino de lastre que
 | Qué se ve | Una curva de lastre (durazno con piedritas albaricoque) de la esquina de abajo a la casa de arriba; cinco hitos parejos; cerros | Dos bueyes blancos con yugo y una carreta índigo con ruedas de estrella en 6 colores, sobre un camino | Poste, techito de zinc, banca; un bus llega; la casa en una loma al fondo |
 | Cómo marca el avance | Un marcador (el tarrito) sobre el camino; los hitos ya pasados quedan «prendidos» | La carreta se mueve | El bus se acerca a la parada |
 | Lo mejor | Es la misma casa de la bienvenida: «volver a casa» literal. Los hitos son la forma tica de dar una dirección. El camino de lastre es cotidiano, no souvenir | Muy reconocible y con orgullo. Calza con «paciencia y constancia». La rueda es arte propio de verdad | Es el viaje diario a casa de muchísima gente. Se entiende sin explicar |
-| Lo peor | Hay que cuidar el ancho del camino para que el marcador quepa en cualquier punto. El lastre dibujado puede verse vacío | Es postal: se parece al souvenir y a las etiquetas turísticas. Es historia, no el día de hoy. Los bueyes van lento, y lento aquí suena a atraso. No lleva a la casa | Una parada bonita con techo es un deseo, no un recuerdo; la espera es pasiva y el avance lo hace el bus, no la persona. Pocas fotos propias para guiar el dibujo |
+| Lo peor | Hay que cuidar el ancho del camino para que el marcador quepa en cualquier punto. El lastre dibujado puede verse vacío | Es postal: se parece al souvenir y a las etiquetas turísticas. Es historia, no el día de hoy. Los bueyes van lento: puede leerse como constancia (así lo dice el titular de la romería) o como atraso; hay que probarlo. No lleva a la casa | Una parada bonita con techo es un deseo, no un recuerdo; la espera es pasiva y el avance lo hace el bus, no la persona. Pocas fotos propias para guiar el dibujo |
 | Lazo con «Homecoming» | Fuerte | Débil | Medio |
 | Día y noche | Se convierte bien; de noche el poste y la casa se encienden | Se convierte bien (6 colores) | Se convierte bien; de noche la parada con farol |
 | Peso [I] | Una imagen 4:3; las piezas del camino se reusan de la escena 3 | Una imagen; el detalle de la rueda pesa | Una imagen; el bus es pieza móvil |
@@ -168,7 +171,7 @@ El mejor para el nombre «Homecoming» es el concepto 1, un camino de lastre que
 ## 4. El tarrito como compañero: poses y expresiones
 
 ### Takeaway
-Lo que se puede pedir al modelo es solo la cara: el tarrito no tiene brazos ni cejas, y la tapa ya se anima por código. Con boca, lentes y una moneda o un paraguas alcanzan seis expresiones y tres escenas.
+Lo que se puede pedir al modelo es solo la cara: el tarrito no tiene brazos ni cejas, y la tapa ya salta por código (en nativo la moverá la animación). Con boca, lentes y una moneda o un paraguas alcanzan seis expresiones y tres escenas.
 
 ### Cited Findings
 - [V] Miré el tarrito aprobado: frasco de vidrio celeste con reflejo blanco a la izquierda, tapa índigo con perilla y ranura, lentes ovalados oscuros con puente fino, nariz en forma de C, sonrisa chica, sombra elíptica albaricoque; sin cejas, brazos ni ojos visibles (`jar-empty-day.png`, `jar-full-day.png`, `nivel-34-day.png`).
@@ -180,7 +183,7 @@ Lo que se puede pedir al modelo es solo la cara: el tarrito no tiene brazos ni c
 - [I] Los lentes tapan los ojos: el tarrito comunica con boca, inclinación de lentes y accesorios. Eso lo hace distinto, pero también más limitado que un personaje de ojos grandes.
 - [I] Seis caras bastan: reposo, contento, tranquilo (lentes un poco abajo, boca recta; es la cara de «seguimos», sin tristeza ni culpa), sorpresa linda (lentes arriba con dos puntitos como ojos; ojo: es el único caso que inventa ojos), dormido (lunita) y pensando (moneda flotando).
 - [I] Escenas con accesorio: recibe una moneda (la acción más repetida de la app), celebra un nivel (chispas), bajo el aguacero (paraguas índigo) y frente a la casa (arte para redes, sin texto).
-- [I] Para animar, se piden las poses como una hoja y el código las recorta; las monedas del nivel van por detrás como hoy. Cada cara nueva pesa unos 15 a 30 KB base64 si solo cambia la zona de la cara [I].
+- [I] Para animar en nativo conviene no pedir seis tarritos completos sino piezas sueltas: el vidrio, el reflejo, la tapa, los lentes, la nariz, varias bocas, las monedas y la sombra (prompt T0 y sección 7). Con las piezas, una cara nueva es solo una boca nueva (unos pocos KB), y los lentes pueden resbalar sin redibujar nada.
 - [I] Riesgo de tono: en una app de deudas, un tarrito triste castiga. La cara «tranquilo» es la de un respiro, no la de un fracaso. Otros investigadores cubren la evidencia de compañeros; yo solo fijo la regla de arte.
 
 ### Gaps
@@ -256,11 +259,62 @@ Las hojas ya tienen arte chico lindo; lo que hay que cuidar es que las nuevas pi
 
 ---
 
-## 7. Pack de prompts (en español)
+## 7. App nativa: peso, resolución y piezas separadas para animar con Lottie o Rive
+
+### Takeaway
+Con app nativa se cae el límite del archivo único de la web, pero conviene no gastarlo: una escena completa pesa 60 a 115 KB en WebP. Lo que sí cambia es que el arte tiene que llegar en **piezas sueltas, registradas y completas por detrás**, para poder moverlas; una imagen plana no sirve para animar.
+
+### Cited Findings
+- [V] Pedido de Wilmer: «esto se va a volver un app nativo entonces no pensemos solo en web app». La coordinación agrega: el arte puede ir dentro de la app instalada, y las animaciones del personaje y de la casa pueden hacerse con Lottie o Rive; hay que listar las capas necesarias.
+- [V] **Pesos medidos** con Pillow en esta sesión, sobre arte aprobado (PNG original → WebP calidad 80 → PNG-8 de 64 colores; no revisé a ojo la calidad del PNG-8):
+
+| Pieza aprobada | PNG original | a 960 px: WebP / PNG-8 | a 1440 px: WebP / PNG-8 |
+|---|---|---|---|
+| Casa (`house-fondo-day.png`) | 857 KB | 69 KB / 31 KB | 115 KB / 56 KB |
+| Tarrito vacío (`jar-empty-day.png`) | 724 KB | 33 KB / 17 KB | 57 KB / 32 KB |
+| Tendedero (`tendedero-day.png`) | 539 KB | 61 KB / 21 KB | 99 KB / 34 KB |
+| Ventana (`window-day.png`) | 302 KB | 23 KB / 13 KB | 38 KB / 25 KB |
+
+  El WebP sin pérdida de la casa a 960 px pesa 350 KB: con seis colores planos conviene el WebP con pérdida o el PNG-8, no el sin pérdida.
+- [V] Rive: una malla deforma una imagen raster moviendo vértices; los huesos pueden mover una imagen entera (pieza rígida, sin deformarla) o deformar una imagen con malla; el contorno de la malla se traza con un umbral de alfa y «solo se renderiza el área dentro del contorno» — [Rive docs, Meshes](https://raw.githubusercontent.com/rive-app/rive-docs/main/editor/manipulating-shapes/meshes.mdx) y [Bones](https://raw.githubusercontent.com/rive-app/rive-docs/main/editor/manipulating-shapes/bones.mdx) (leídos en el repositorio de documentación; el sitio rive.app está bloqueado).
+- [V] Lottie: la especificación tiene el activo «Image» y la capa «Image Layer», y dice que los formatos de imagen soportados dependen del reproductor, con JPEG, GIF, PNG y SVG como comunes — [lottie-spec, assets](https://raw.githubusercontent.com/lottie/lottie-spec/main/docs/specs/assets.md) y [layers](https://raw.githubusercontent.com/lottie/lottie-spec/main/docs/specs/layers.md).
+- [NV] Lottie con imágenes embebidas en base64 infla el JSON, y lottie-ios no soporta algunas funciones de After Effects (expresiones, 3D, etc.): solo resúmenes del buscador; `docs.lottiefiles.com` está bloqueado.
+- [NV] Rive tiene runtime nativo para iOS y Android y máquinas de estado con entradas: solo resumen del buscador de [Rive Docs](https://rive.app/docs/editor/manipulating-shapes/meshes).
+- [V] El arte de hoy ya se arma con piezas: la casa es un fondo «sin piezas» más tres piezas aisladas por diferencia de píxeles (`herramientas/casa_v740.py`); el tarrito tiene la tapa aparte y los niveles alineados por escala y corrimiento (`herramientas/tarrito_niveles.py`).
+- [V] OpenAI: para ediciones, repetir lo que no cambia y pedir el fondo transparente otra vez; el PNG o WebP conserva el alfa y el JPEG no — [OpenAI cookbook](https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/multimodal/image-gen-models-prompting-guide.ipynb).
+
+### Inferences
+- **Resolución [I].** Un iPhone muestra 390 pt con 3× = 1170 px de ancho. Conviene generar a 1448 (como hoy) y entregar entre 1170 y 1440 px de ancho. Los 960 px eran por el archivo único.
+- **Peso [I].** Una escena completa ronda 60 a 115 KB (WebP). Un juego de 10 a 20 capas planas debería caber entre 150 y 400 KB por escena; no lo medí.
+- **Lottie o Rive [I].** Rive calza mejor con el tarrito y el chanchito: cambiar de boca con entradas de la máquina de estados, tocar al personaje, y (si se quiere) una malla para un respiro suave. Lottie calza con escenas pasivas y en bucle: viento en la casa, bus que cruza, lluvia. Ninguna de las dos es obligatoria; la elección es de Wilmer y de quien programe. No probé ningún runtime.
+- **Regla 8 [I].** Recortar, ordenar y mover capas que generó el modelo es integrar. Convertir el arte en vectores con un trazador automático, o dibujar piezas con código, sería otra cosa: que lo decida Wilmer antes.
+- **Qué cambia en cada prompt [I]:** (1) piezas sueltas, cada una en su PNG; (2) todas registradas: mismo lienzo y misma posición, para que apiladas den la imagen completa; (3) cada pieza completa por detrás (el sol entero aunque los cerros lo tapen, el vidrio liso detrás de los lentes) y con un borde extra de unos 12 px donde se superpone; (4) sombras y reflejos en su propia capa; (5) las piezas rígidas se mueven enteras (mover, rotar, escalar, mostrar u ocultar), y lo orgánico (el chanchito) puede usar malla en Rive; (6) un solo juego de partes de cara en vez de seis tarritos completos.
+- **Capas por personaje o escena [I]:**
+
+| Qué | Capas mínimas | Cómo se mueve |
+|---|---|---|
+| Tarrito | vidrio, reflejo, tapa, lentes, nariz, 6 bocas, sombra, monedas (montón y una suelta de frente y de canto) | tapa salta; lentes resbalan o suben; la boca cambia; la moneda cae; el montón sube de nivel |
+| Escena de la casa | cielo, sol entero, 2 nubes, cerros de atrás y de adelante, casa sin piezas, mecedora, arbusto, agave, calle, poste, cables, luz del farol, bus, pulpería | mecedora, arbusto y agave se mecen (ya existe); nubes y bus cruzan; el sol baja; el farol y las ventanas se encienden |
+| Camino | cinta del camino (con su trayecto), 5 hitos sueltos, casa, cerros, cielo, nubes | el marcador (el tarrito) recorre el trayecto; los hitos pasados se «prenden» |
+| Chanchito tico | cuerpo liso, pintura (flores y puntos), 2 orejas, ojos abiertos y cerrados, cola, moneda, sombra | saltito, orejas, ojos que se cierran al recibir la moneda |
+| Hoja «Ya pagué» | libreta, raya tachada aparte, lápiz, 2 monedas | la raya se dibuja de izquierda a derecha |
+
+- **La prueba que puede fallar [I].** Apilar todas las capas de una pieza y restarlas contra la imagen completa aprobada: si se ve a ojo una línea corrida o un hueco, esa capa se repite. Hay que verla fallar al menos una vez antes de confiar. ChatGPT casi siempre redibuja al editar [V] (`arte-v729.md`), así que el registro perfecto no está garantizado: el código alinea por escala y corrimiento [V], pero no corrige líneas redibujadas ni inventa lo que está escondido.
+- **Noche [I].** Cada capa pasa por el mismo mapa de paleta que hoy (`noche_nueva.py`), una por una; las reglas del tarrito (contorno, nariz y boca en crema; lentes oscuros con borde crema fino) valen por capa. Ningún color fuera de los seis.
+
+### Gaps
+- No probé Lottie ni Rive con arte raster de este tipo; no sé cuánto pesa un `.riv` o un `.json` armado con estas capas.
+- No sé si ChatGPT entrega 9 capas del tarrito que calcen entre sí; es lo primero que hay que probar (T0).
+- No sé qué motor elegirá el equipo de la app nativa ni si habrá un diseñador de movimiento.
+- Las páginas de Lottie y de Rive en la web están bloqueadas; cité la especificación y el repositorio de documentación.
+
+---
+
+## 8. Pack de prompts (en español)
 
 Los prompts siguen el patrón de OpenAI: estructura fija (escena, sujeto, detalles, restricciones), cada imagen adjunta nombrada por número y función, «cambiá solo X y mantené todo lo demás» en las ediciones, repetir lo que no cambia en cada intento, pedir de nuevo el fondo transparente en cada edición, y cambios de a uno en las iteraciones — [OpenAI cookbook](https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/multimodal/image-gen-models-prompting-guide.ipynb) [V]. Los prompts anteriores del repo estaban en inglés; el de la ventana con luna ya está en español: no sé si el español rinde igual [NV].
 
-**Cómo usarlos.** 1) Pegá el BLOQUE COMÚN. 2) Pegá el prompt de la pieza. 3) Adjuntá las imágenes que dice cada uno. 4) Mirá el resultado a 96×72 y contra la referencia. 5) Si la tinta o la casa cambió, repetí con la lista de «no cambia» arriba. El día se genera; la noche la hace el código (`noche_nueva.py`), salvo donde se dice.
+**Cómo usarlos.** (Si la pieza se va a animar en la app nativa, además de lo de abajo pedí las capas: pegá el BLOQUE DE CAPAS y leé la línea «Capas para animar» de cada prompt.) 1) Pegá el BLOQUE COMÚN. 2) Pegá el prompt de la pieza. 3) Adjuntá las imágenes que dice cada uno. 4) Mirá el resultado a 96×72 y contra la referencia. 5) Si la tinta o la casa cambió, repetí con la lista de «no cambia» arriba. El día se genera; la noche la hace el código (`noche_nueva.py`), salvo donde se dice.
 
 ### BLOQUE COMÚN (se pega primero, siempre)
 
@@ -281,6 +335,23 @@ SOLO DE DÍA. La versión de noche la hace el código.
 NO PONGAS: tucanes, perezosos, ranas, mariposas, volcanes, palmeras, personas con cara, ni objetos de otras ilustraciones salvo los que el prompt pide. Nada de etiquetas ovaladas ni de calcomanías.
 ```
 
+### BLOQUE DE CAPAS (para las piezas que se van a animar en la app nativa)
+
+Se usa después de que la imagen completa quedó aprobada, una pieza por mensaje. Cada prompt trae su lista en «Capas para animar». El bloque sirve para Rive y para Lottie por igual.
+
+```
+La imagen 1 es la imagen completa aprobada. Voy a animar cada pieza por separado en una app, así que necesito la pieza suelta, no una imagen plana.
+
+Quiero SOLO la pieza «[PIEZA]», en su propio PNG con fondo transparente, del MISMO tamaño de lienzo que la imagen 1 y en el MISMO lugar exacto: si pongo todas las piezas una encima de otra, tienen que dar otra vez la imagen 1.
+
+- Dibujá la pieza completa, incluso la parte que otra pieza tapa en la imagen 1 (por ejemplo, el sol entero aunque los cerros lo tapen, o el vidrio liso detrás de los lentes). Agregá un borde extra de unos 12 px por donde se superpone con otra pieza, para que no aparezcan rendijas al moverla.
+- Sin sombra pegada ni reflejo pegado: van en su propia pieza. Sin ninguna otra pieza ni fondo.
+- Mismo contorno tinta #252B3A, mismo grosor, mismos seis colores, sin degradados, sin texto.
+- Las piezas son rígidas: no las deformes ni las cambies de forma.
+```
+
+**Reglas del bloque [I]:** pedir una pieza por mensaje; adjuntar siempre la imagen completa aprobada como imagen 1; si una pieza sale corrida, repetirla con «mismo lugar exacto que en la imagen 1»; al final apilar y restar contra la imagen completa (sección 7). No está probado en ChatGPT [NV].
+
 ---
 
 ### BIENVENIDA
@@ -290,6 +361,7 @@ NO PONGAS: tucanes, perezosos, ranas, mariposas, volcanes, palmeras, personas co
 - **Tamaño y formato:** vertical 4:5, por ejemplo 1024×1280 (si el modelo solo da 2:3, 1024×1536, que deje aire arriba y abajo; se recorta al integrar). Se usa a ≤ 960 px de ancho. PNG con alfa.
 - **Adjuntar:** imagen 1 = `arte/aprobadas/casa-v740/house-fondo-day.png` (la casa con arbusto, agave y mecedora).
 - **Día y noche:** el día se genera. La noche, en dos pasos: el código convierte el día; después se le pasan a ChatGPT las dos y se pide solo la luna y las luces (segundo mensaje).
+- **Capas para animar:** cielo (las dos franjas), sol entero (el disco completo, sin cerros delante), nube 1, nube 2, cerros de atrás, cerros de adelante, la casa «sin piezas» (el fondo aprobado), mecedora, arbusto, agave, calle, poste, cables, la luz del farol, bus, pulpería, y las sombras. Se mueven: el sol baja, las nubes y el bus cruzan, la mecedora, el arbusto y el agave se mecen, el farol y las ventanas se encienden. Pedir cada una con el BLOQUE DE CAPAS.
 
 ```
 La imagen 1 es la casa aprobada. NO se toca: misma casa, mismos colores, misma línea, mismas rejas, mismo portón azul, mismo piso de azulejo, misma acera, mismo arbusto, agave y mecedora, misma vista desde arriba.
@@ -328,6 +400,7 @@ Sin texto. El fondo, transparente.
 - **Tamaño y formato:** el mismo de B1, con el mismo encuadre píxel por píxel en lo posible (para que las capas calcen).
 - **Adjuntar:** imagen 1 = la salida aprobada de B1 (día).
 - **Día y noche:** el día se genera; la noche se convierte con el código (la lluvia en índigo se ve en noche).
+- **Capas para animar:** las de B1 y además: las nubes de lluvia, una sola rayita de lluvia que se repite en bucle, cada charco por separado, el paraguas y las botas. La lluvia es una capa que se desplaza en diagonal.
 
 ```
 La imagen 1 es la escena aprobada de la casa en su calle. Quiero la MISMA imagen en época de lluvia: un aguacero de la tarde en el Valle Central.
@@ -353,6 +426,7 @@ No cambies nada más. Sin texto, sin personas, sin relámpagos. Fondo transparen
 - **Tamaño y formato:** horizontal 3:2, por ejemplo 1536×1024; se reduce a ≤ 960 px. PNG con alfa.
 - **Adjuntar:** imagen 1 = `arte/aprobadas/casa-v740/house-fondo-day.png`.
 - **Día y noche:** día; la noche por código; las luces de noche (poste, pulpería) se piden aparte como en B1.
+- **Capas para animar:** ya salen separadas por diseño la pulpería, la parada, el árbol y el poste con el farol; la casa y el fondo «sin piezas» son la base. El árbol, en dos capas: copa y tronco, para que la copa se mueva con el viento.
 
 ```
 La imagen 1 es la casa aprobada. NO se toca: misma casa, mismos colores, misma línea, misma vista 3/4.
@@ -385,6 +459,7 @@ No cambies nada más: el mismo encuadre, la misma casa, la misma línea y los mi
 - **Tamaño y formato:** 4:3, por ejemplo 1448×1086; se usa a ≤ 960 px. PNG con alfa. El camino va de la esquina de abajo a la izquierda hasta la casa arriba a la derecha.
 - **Adjuntar:** imagen 1 = `arte/aprobadas/casa-v740/house-fondo-day.png`; imagen 2 = `arte/aprobadas/tarrito-v736/jar-empty-day.png` (solo como escala del marcador).
 - **Día y noche:** día; la noche por código; de noche el poste y la casa se encienden (aparte).
+- **Capas para animar:** la cinta del camino (una sola pieza, con el trayecto medido por el código para mover el marcador), los cinco hitos sueltos, la casa, los cerros, el cielo, las nubes y las sombras. El marcador es el tarrito de T0.
 
 ```
 La imagen 1 es la casa aprobada. NO se toca: misma casa, mismos colores, misma línea, misma vista 3/4. La imagen 2 es el tarrito; NO lo dibujes en la escena: solo te sirve para saber qué tan ancho tiene que ser el camino.
@@ -413,6 +488,7 @@ No pongas personas ni animales. Una sola sombra plana albaricoque bajo cada hito
 - **Tamaño y formato:** 4:3, 1448×1086.
 - **Adjuntar:** `arte/aprobadas/4-nuevas-v732/tendedero-day.png` (de línea y color) y, si querés, `f5-carreta-pintando-rueda.jpg` solo como guía de la rueda.
 - **Día y noche:** día; noche por código.
+- **Capas para animar:** cada buey en tres piezas (cuerpo, cabeza, cola), el yugo, la caja de la carreta, cada rueda entera (para que gire), el camino, los cerros y las nubes.
 
 ```
 SUJETO: una carreta típica costarricense tirada por dos bueyes, vista de perfil en 3/4 desde un poco arriba, yendo hacia la derecha por un camino de lastre en durazno. Sin boyero ni personas.
@@ -428,6 +504,7 @@ Tono: paciente y orgulloso, no souvenir. Nada de ramos de café, canastos ni som
 - **Tamaño y formato:** 4:3, 1448×1086.
 - **Adjuntar:** `arte/aprobadas/casa-v740/house-fondo-day.png` y `arte/aprobadas/1-nuevas-11-dia/umbrella-day.png` (por la lluvia).
 - **Día y noche:** día; noche por código.
+- **Capas para animar:** la parada (poste, techito y banca), el bus (cuerpo y cada rueda aparte, para que giren), el paraguas, la casa, los cerros, el sol, el camino y la calle.
 
 ```
 La imagen 1 es la casa aprobada; NO se toca. Aparece chiquita (cerca del 22 % del ancho) en una loma al fondo a la derecha. La imagen 2 es el estilo de la lluvia y el paraguas.
@@ -445,11 +522,37 @@ Tono: calma, volver a casa. Sin personas, sin letras, sin marcas de buses reales
 
 ### TARRITO COMPAÑERO
 
+#### T0 · El tarrito por capas (el esqueleto del compañero)
+- **Para qué:** piezas sueltas del tarrito para Rive o Lottie. Con estas capas, una cara nueva es solo una boca nueva y no hace falta dibujar el tarrito entero otra vez.
+- **Tamaño y formato:** una imagen por pieza, todas de 1254×1254 (el mismo lienzo que el tarrito aprobado), misma posición, transparentes. La hoja de bocas es 3:2.
+- **Adjuntar:** imagen 1 = `arte/aprobadas/tarrito-v736/jar-empty-day.png` (completo y vacío); imagen 2 = `jar-full-day.png`; imagen 3 = `coin-day.png`.
+- **Día y noche:** día; la noche por código, pieza por pieza (contorno, nariz y boca pasan a crema; lentes oscuros con borde crema fino: regla de `tarrito_niveles.py`).
+- **Capas para animar:** las nueve de abajo. La tapa salta; los lentes resbalan, suben o se ladean; la boca se cambia por otra; la moneda cae; el montón sube de nivel.
+- **Verificación (puede fallar):** apilar las nueve y restar contra la imagen 1; si se ve una línea corrida o un hueco, repetir esa pieza. No probado [NV].
+
+```
+La imagen 1 es el tarrito aprobado, completo y vacío; la imagen 2 es el mismo tarrito lleno y la imagen 3 es su moneda. Voy a animarlo pieza por pieza, así que te pido las piezas sueltas, una por mensaje, empezando por la 1. Cada pieza va en su propio PNG transparente, del MISMO tamaño de lienzo que la imagen 1 (1254×1254) y en el MISMO lugar exacto: si pongo todas las piezas una encima de otra, tienen que dar otra vez la imagen 1.
+
+Para todas: mismo contorno tinta #252B3A, mismo grosor, mismos colores, sin degradados, sin texto. Cada pieza completa, incluso la parte que otra pieza tapa en la imagen 1, y con un borde extra de unos 12 px por donde se superpone con otra pieza. Sin sombra pegada, sin ninguna otra pieza, sin fondo.
+
+LAS PIEZAS:
+1. EL VIDRIO: el frasco celeste sin tapa, sin lentes, sin nariz, sin boca y sin reflejo: vidrio liso con su contorno tinta y la boca del frasco completa (su borde de arriba).
+2. EL REFLEJO: solo la franja blanca curva de la izquierda.
+3. LA TAPA: la tapa índigo con su perilla y su ranura, completa, incluido el borde de abajo que el frasco tapa.
+4. LOS LENTES: solo los dos lentes ovalados con su puente fino, completos, sin la nariz.
+5. LA NARIZ: solo la nariz en forma de C.
+6. LAS BOCAS: una hoja 3:2 con seis bocas en cuadrícula de 3×2 (sonrisa chica, sonrisa grande, boca chiquita y recta, óvalo chiquito, boca relajada, línea ondulada corta), cada una del tamaño que tiene en el tarrito, fondo transparente. Aquí no hace falta el lugar exacto: el código las pone donde va la boca.
+7. LA SOMBRA: solo la elipse albaricoque del piso, en su lugar.
+8. EL MONTÓN DE MONEDAS: monedas albaricoque amontonadas como el fondo del tarrito de la imagen 2, sin vidrio ni cara, cada moneda completa (sin cortarse).
+9. LA MONEDA SUELTA: la moneda de la imagen 3, completa, una vez de frente y otra de canto (dos imágenes).
+```
+
 #### T1 · Hoja de seis caras
 - **Para qué:** las expresiones del tarrito para redes y animación chica (modelo de cara).
 - **Tamaño y formato:** 3:2, 1536×1024, cuadrícula de 3 columnas × 2 filas, transparente. Cada celda se recorta a 1254×1254 al integrar.
 - **Adjuntar:** imagen 1 = `arte/aprobadas/tarrito-v736/jar-empty-day.png`; imagen 2 = `arte/aprobadas/tarrito-v736/jar-full-day.png`.
 - **Día y noche:** día; en noche, contorno, nariz y boca pasan a crema y los lentes quedan oscuros con borde crema fino (regla ya usada en `tarrito_niveles.py`).
+- **Capas para animar:** esta hoja muestra las caras ya terminadas, sirve para decidir. Para animar se piden las piezas con T0 (vidrio, tapa, lentes, nariz, bocas, sombra).
 
 ```
 La imagen 1 es el tarrito aprobado, vacío; la imagen 2 es el mismo tarrito lleno (solo para ver las monedas). Es el MISMO personaje en las dos: un frasco de vidrio celeste, con tapa índigo, lentes oscuros ovalados, nariz y sonrisa chica.
@@ -473,6 +576,7 @@ Sin texto, sin letras, sin signos de pregunta.
 - **Tamaño y formato:** cuadrado 1254×1254, transparente.
 - **Adjuntar:** imagen 1 = `jar-empty-day.png`; imagen 2 = `arte/aprobadas/tarrito-v736/coin-day.png`.
 - **Día y noche:** día; noche por código (la moneda se queda como de día).
+- **Capas para animar:** la moneda suelta (una sola pieza que cae), las dos rayitas de movimiento aparte y el tarrito por capas de T0.
 
 ```
 La imagen 1 es el tarrito aprobado, vacío; la imagen 2 es su moneda. Quiero el MISMO tarrito en la misma posición y con el mismo tamaño, recibiendo una moneda.
@@ -490,6 +594,7 @@ Sin texto. Fondo transparente.
 - **Tamaño y formato:** cuadrado 1254×1254, transparente.
 - **Adjuntar:** `jar-empty-day.png` y `arte/aprobadas/tarrito-niveles/nivel-63-day.png`.
 - **Día y noche:** día; noche por código.
+- **Capas para animar:** la tapa, cada moneda que salta, una sola chispa (que se duplica y parpadea) y el tarrito por capas de T0.
 
 ```
 La imagen 1 es el tarrito aprobado, vacío; la imagen 2 es el tarrito con el 63 % de monedas. Quiero el MISMO tarrito, mismo tamaño y misma posición, celebrando.
@@ -508,6 +613,7 @@ Sin texto. Fondo transparente.
 - **Tamaño y formato:** cuadrado 1254×1254, transparente.
 - **Adjuntar:** `jar-empty-day.png` y `arte/aprobadas/1-nuevas-11-dia/umbrella-day.png`.
 - **Día y noche:** día; noche por código.
+- **Capas para animar:** el paraguas entero (con su mango), una sola gota que se repite, cada charco y el tarrito por capas de T0.
 
 ```
 La imagen 1 es el tarrito aprobado, vacío; la imagen 2 trae el paraguas aprobado. Quiero el MISMO tarrito, mismo tamaño y misma posición, esperando un aguacero.
@@ -526,6 +632,7 @@ Sin texto. Fondo transparente.
 - **Tamaño y formato:** cuadrado 1254×1254, transparente.
 - **Adjuntar:** `jar-empty-day.png` y `arte/aprobadas/casa-v740/house-fondo-day.png`.
 - **Día y noche:** día; noche por código.
+- **Capas para animar:** el tarrito por capas de T0, la casa (fondo «sin piezas» más mecedora, arbusto y agave), la moneda y las sombras.
 
 ```
 La imagen 1 es el tarrito aprobado; la imagen 2, la casa aprobada. Los dos se quedan tal cual: mismo dibujo, misma línea, mismos colores.
@@ -546,6 +653,7 @@ Sin texto, sin personas, sin cerros ni cielo. Fondo transparente.
 - **Tamaño y formato:** 4:3, 1448×1086 (se baja a 480×360 en la app). PNG con alfa.
 - **Adjuntar:** `arte/aprobadas/4-nuevas-v732/tendedero-day.png`, `arte/aprobadas/4-nuevas-v732/calc-day.png` y `arte/aprobadas/1-nuevas-11-dia/hourglass-day.png`.
 - **Día y noche:** día; noche por código.
+- **Capas para animar:** la libreta (con su tapa índigo), la raya albaricoque en una pieza aparte (se dibuja de izquierda a derecha al marcar «pagado»), el lápiz (se mueve) y cada moneda.
 
 ```
 SUJETO: una libreta de fiado de pulpería, abierta, en vista 3/4 desde arriba, con una línea ya tachada.
@@ -563,6 +671,7 @@ NO PONGAS objetos de otras ilustraciones: calculadora, billetera, reloj de arena
 - **Tamaño y formato:** 3:2, 1536×1024, cuadrícula de 4 columnas × 2 filas, transparente. Cada objeto en su celda, sin tocar los bordes.
 - **Adjuntar:** las mismas tres de H1 y `arte/aprobadas/1-nuevas-11-dia/key-day.png`.
 - **Día y noche:** día; noche por código.
+- **Capas para animar:** ya sale como atlas: cada objeto de su celda es una pieza. Ninguno se anima salvo un cambio de opacidad o un movimiento chico; en el farolito, la luz va aparte.
 
 ```
 Hacé una hoja de 8 objetos chicos de uso diario en una casa tica, en cuadrícula de 4 columnas por 2 filas, fondo transparente. Cada objeto del mismo tamaño aproximado (cerca del 60 % de su celda), centrado, con su sombra plana albaricoque; celdas bien separadas, nada se toca. Mismo estilo de las imágenes adjuntas.
@@ -589,6 +698,7 @@ Para los cuatro: adjuntar las dos fotos de chanchitos de barro que mandó Wilmer
 - **Para qué:** versión «en casa»: sirve en la app, pasa a noche por código y calza con el índigo y el albaricoque.
 - **Tamaño y formato:** cuadrado 1254×1254, transparente.
 - **Día y noche:** día; noche por código (hay que revisar que las flores índigo no se pierdan).
+- **Capas para animar:** el cuerpo liso (barro sin pintura), la pintura (flores y puntos en una pieza aparte), las dos orejas, los ojos abiertos y los ojos cerrados (dos piezas), la cola, la moneda y la sombra. El cuerpo es rígido: se mueve entero.
 
 ```
 Las imágenes 1 y 2 son fotos reales de chanchitos de barro de Costa Rica; la imagen 3 es el chanchito aprobado de la app. Quiero UN chanchito de barro tico dibujado en el estilo de la imagen 3: no un cerdito rosado genérico.
@@ -610,6 +720,7 @@ No agregues texto, monedas de fondo, mesas ni plantas. Fondo transparente.
 - **Para qué:** redes y material impreso, donde el color tradicional es la gracia. **No pasa a noche con el código** (usa colores fuera de la paleta) y no entra en la app tal cual.
 - **Tamaño y formato:** cuadrado 1254×1254, transparente.
 - **Día y noche:** solo día; para noche habría que hacer una propia.
+- **Capas para animar:** las mismas piezas que P1, con los colores de la artesanía.
 
 ```
 Las imágenes 1 y 2 son fotos reales de chanchitos de barro de Costa Rica; la imagen 3 solo te da el estilo de línea. Quiero el chanchito de las fotos, fiel a su artesanía, pero dibujado con línea limpia y colores planos.
@@ -625,6 +736,7 @@ Fondo transparente.
 - **Para qué:** animación chica: reposo, recibe una moneda, saltito.
 - **Tamaño y formato:** 3:2, 1536×1024, tres celdas en fila (cada una recorta a 1254×1254), transparente.
 - **Día y noche:** día; noche por código.
+- **Capas para animar:** no se piden tres dibujos completos: las tres poses reusan las piezas de P1 y solo cambian la posición del cuerpo, los ojos y la moneda. Esta hoja sirve de guía de movimiento.
 
 ```
 La imagen 1 es el chanchito de barro tico en versión de paleta (el resultado aprobado de P1). Es el MISMO personaje en las tres poses, sin rediseñarlo.
@@ -644,6 +756,7 @@ Sin texto. Fondo transparente.
 - **Para qué:** decidir con una prueba barata (3 personas, a 48 px) cuál sirve de loguito. Es solo para decidir; no entra en la app.
 - **Tamaño y formato:** 3:2, 1536×1024, dos símbolos lado a lado, mismo tamaño, sobre papel #F6F1E7 (aquí sí fondo papel).
 - **Adjuntar:** `jar-empty-day.png` (imagen 1) y el chanchito de P1 (imagen 2).
+- **Capas para animar:** ninguna: es una prueba de silueta.
 
 ```
 La imagen 1 es el tarrito aprobado; la imagen 2 es el chanchito de barro tico. Quiero una prueba de loguito: los dos como símbolos de una sola tinta.
@@ -678,9 +791,10 @@ Registrados sin rodearlos. Lo que buscaba en cada uno:
 | `www.ticotimes.net`, `semanariouniversidad.com`, `observador.cr`, `www.elobservador.cr`, `www.revistaeyn.com`, `www.timeoutmexico.mx`, `www.repretel.com` | notas sobre Holalola, Lizano, Día de la Historieta y el pabellón de Costa Rica en CDMX |
 | `revistas.ucr.ac.cr`, `revistas.utn.ac.cr`, `kimuk.conare.ac.cr`, `www.kerwa.ucr.ac.cr`, `www.researchgate.net`, `old.lambiek.net`, `nobrow.net`, `pupila.co` | los estudios sobre «pura vida» y marca país, el catálogo de ilustración científica y los portafolios de Edo Brenes y Pupila |
 | `www.ice.go.cr`, `www.visitcostarica.com`, `www.britannica.com`, `www.loc.gov`, `www.atlasobscura.com`, `ticotimes.net` | imagen turística oficial y notas sobre la carreta |
-| `github.com` | daba 403; `raw.githubusercontent.com` sí abrió |
+| `rive.app`, `help.rive.app`, `docs.lottiefiles.com`, `lottiefiles.com`, `lottie.github.io`, `airbnb.io` | la documentación de Rive y de Lottie sobre imágenes, mallas y funciones no soportadas (se resolvió con los repositorios `rive-app/rive-docs` y `lottie/lottie-spec` en `raw.githubusercontent.com`) |
+| `github.com`, `api.github.com` | daba 403; `raw.githubusercontent.com` sí abrió |
 
-Abiertos y usados: `www.nacion.com`, `delfino.cr`, `www.teletica.com`, `www.elfinancierocr.com`, `es.wikipedia.org`, `en.wikipedia.org`, `raw.githubusercontent.com`.
+Abiertos y usados: `www.nacion.com`, `delfino.cr`, `www.teletica.com`, `www.elfinancierocr.com`, `es.wikipedia.org`, `en.wikipedia.org`, `raw.githubusercontent.com` (cuaderno de OpenAI, documentación de Rive, especificación de Lottie).
 
 ---
 
@@ -689,6 +803,7 @@ Abiertos y usados: `www.nacion.com`, `delfino.cr`, `www.teletica.com`, `www.elfi
 - **Qué supuse:** que «arte tico» quiere decir objetos y costumbres de barrio de hoy, no fauna; que la paleta de seis colores se respeta por la conversión a noche (lo confirmé en el código); que las fotos de La Nación sirven como referencia interna.
 - **Qué pesé más:** lo que se puede verificar en el repo (código de noche, pesos, tamaños) y las fuentes abiertas de La Nación y Teletica; después, mi juicio de arte, siempre marcado [I].
 - **Dónde tengo dudas:** si ChatGPT mantiene el tarrito idéntico en seis caras a la vez; si el español rinde igual que el inglés en los prompts; cómo es de verdad el chanchito de Wilmer (no vi sus fotos); las dos notas de Teletica sobre talleres distintos de chanchitos; si el atardecer dorado es lo que quiere Wilmer.
+- **Lo que cambió a mitad de trabajo:** Wilmer avisó que la app será nativa y que el tarrito sirve para redes y animaciones chicas; moví el criterio de peso (ya no es el archivo único) y agregué capas para animar, el prompt T0 y la sección del chanchito tico. No probé ningún runtime de animación ni ninguno de los prompts.
 - **Sesgos posibles:** me apoyé en una sola fuente grande (La Nación), que es de San José y del Valle Central; no vi nada de Guanacaste, Limón ni la zona sur como arte visual propio; me atrajo la libreta de fiado por lo que encaja con una app de deudas, y puede ser que a una persona con deudas el objeto le pese más de lo que yo supongo; las fotos son de medios, no de vecinos.
 - **Skills:** usé las instrucciones del skill de investigación profunda (`researcher.md`). No apliqué `artifact-design` ni `docs`: el entregable es un archivo `.md` en la ruta pedida, no una página publicada. No pasó por `revisor-entrega` (regla 12 de CLAUDE.md): lo hace la coordinación antes de llevárselo a Wilmer.
 
