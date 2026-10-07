@@ -22,6 +22,7 @@ assert len(re.findall(r'<title>[^<]*</title>', s)) == 1
 s = re.sub(r'<title>[^<]*</title>', '<title>Homecoming maqueta M</title>', s, count=1)
 assert '<body class' not in s and '</body' not in s and '<html' not in s and '<head>' not in s and 'rel="manifest"' not in s   # '<body>' sí queda dentro de dos comentarios (CSS y JS): no es una etiqueta
 assert s.count('(?<') == 0
+assert s.count('homecoming.v7.proto') == 1; s = s.replace('homecoming.v7.proto', 'homecoming.v7.maqM')  # llave propia: que la maqueta no toque los datos del prototipo (revisión REVISION-pub.md, hallazgo 1)
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(s)
 for d in ('stk', 'icons'):
     shutil.rmtree(f'{OUT}/{d}', ignore_errors=True); shutil.copytree(f'{SRC}/{d}', f'{OUT}/{d}')
