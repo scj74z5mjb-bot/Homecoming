@@ -200,7 +200,7 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | Host | Qué abre | Frentes |
 |---|---|---|
 | `armor-aml.com` | demanda de empresarios por una norma de banca abierta pendiente | F8 |
-| `baccredomatic.com` | folleto de tarjeta de BAC: pago mínimo, intereses y capital; regla del 3,5 % de amortización mínima **[7 oct: abre. El 3,5 % es de BAC Nicaragua, no de Costa Rica; el contrato v03 de BAC CR da el orden del pago: cargos y comisiones, intereses, principal]** | F3 |
+| `baccredomatic.com` | folleto de tarjeta de BAC: pago mínimo, intereses y capital; regla del 3,5 % de amortización mínima **[7 oct: abre. El 3,5 % es de BAC Nicaragua, no de Costa Rica; el contrato v03 de BAC CR da el orden del pago: cargos y comisiones, intereses, y al final el principal (el BCR pone otro orden, pero también el principal al final) [corregido tras la tercera revisión]]** | F3 |
 | `bncontrol.bncr.fi.cr` | avisos del BN | F8 |
 | `cdn.agilitycms.com` | folleto «Super Club» de Scotiabank CR: orden en que se aplica un pago | F3 |
 | `davibank.cr` | avisos de DAVIbank | F8 |

@@ -493,7 +493,7 @@ Nadie rodeó ningún bloqueo. El investigador usó hosts que el proxy dejó pasa
 - **Foros de Apple:** reportes de desarrolladores; uno trae respuesta de un ingeniero (64 notificaciones). Los hilos 703944 y 750018 traen el texto que escribe App Review al rechazar.
 - **Fichas públicas de la App Store (`apps.apple.com`):** datos públicos de vendedor, categoría y última versión. No muestran apps rechazadas: sesgo del sobreviviente. La ficha da el mes sin año en varios casos.
 - **READMEs, `npm`, `pub.dev`, fuentes de Flutter y docs de React Native en GitHub:** primarios de lo que dicen de sí mismos, pero de proveedores; las cifras de tamaño de LottieFiles y Rive son comerciales.
-- **Búsquedas:** resúmenes automáticos usados como pista y marcados [R] o [NV]; uno (rechazos de apps de presupuesto) no lo respaldaron los hilos y se descartó. **Terceros sobre Play** (12 testers durante 14 días; anuncio de julio de 2024): [R]. **Repo:** primario para lo que existe.
+- **Búsquedas:** resúmenes automáticos usados como pista y marcados [R] o [NV]; uno (rechazos de apps de presupuesto) no lo respaldaron los hilos y se descartó. **Terceros sobre Play** (12 testers durante 14 días; anuncio de julio de 2024): ~~[R]~~ [corregido tras la tercera revisión: el 12 × 14 es [V] (ver arriba) y el anuncio de julio de 2024 es [NV]]. **Repo:** primario para lo que existe.
 - **Límites del escéptico:** toda su lectura web pasó por la herramienta que resume; la tabla de Dynamic Type salió de un resumen, no de la tabla entera; su lectura de 5.1.1(ix) y de «money management» no es legal; vino a refutar y puede haber dado menos espacio a lo que el informe acierta.
 
 ### Imágenes
