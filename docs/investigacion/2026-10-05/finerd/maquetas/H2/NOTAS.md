@@ -76,3 +76,20 @@ Las de la dona y las cajitas son las mismas que en `H1/NOTAS.md` §5 (contraste 
 
 ## 6. No comprobado en iPhone ni en Safari real
 Todo se midió en Chromium (y una captura de control en WebKit de Playwright para Linux, hecha en H1: ni es Safari ni usa la letra del iPhone). No comprobado en iPhone: la letra de San Francisco (más angosta que la de acá: cambia dónde se parten los rótulos y cuánto sobra en el aro), el botón con subcuadrícula en iOS 16, `overflow:visible` en el dibujo, `getComputedStyle` de las variables para el contraste, el velo del arte (`color-mix`, Safari 16.2) y el toque con el dedo.
+
+## 7. Densidad dinámica (7 oct, decidido por Wilmer)
+
+«h2 es mi gallo, hagámoslo dinámico, siempre normal, si detectamos letra grande del usuario o pantalla pequeña, que se compacte». Se hizo solo lo de la pantalla; la letra del iPhone es una decisión aparte, porque hoy la app no la sigue.
+
+- **Qué cambió:** antes de `hoyCajitas()` (l.1648) hay un JS de una línea que pone o quita `body.h-compacta` con `innerHeight < 700 || innerWidth < 375`. Corre al abrir y en `resize` solo si cambió el ancho, o sea al girar. Así, cuando Safari esconde sus barras al bajar, las cajitas no saltan. Primero se probó con un `@media (max-height…)`, pero se cambió por ese riesgo. Parche aparte: `dinamico.patch`, que va de H2 antes a H2 dinámica, sin la línea WEBP, y aplicado da la copia exacta.
+- **Medido** (Chromium, `scratchpad/tmpg/dinamico.py`):
+  - normal a 390 × 844 y 430 × 932;
+  - compacta a 390 × 664, 375 × 667, 360 × 740 y 320 × 568;
+  - de día y de noche, sin desborde ni errores de consola.
+  
+  Además:
+  - 390 × 664 → alto 750 (Safari esconde las barras) sigue compacta;
+  - 390 × 844 → alto 664 sigue normal;
+  - al girar se recalcula.
+- **La prueba falla con la versión anterior:** 11 fallas.
+- **No comprobado en iPhone ni en Safari real.**
