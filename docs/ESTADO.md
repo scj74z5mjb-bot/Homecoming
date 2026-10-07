@@ -169,7 +169,13 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
   - **La red no deja pasar** (`curl` da 000 o 403 del proxy): el host está bloqueado. No se rodea y va a la lista para Wilmer.
   - **La herramienta de lectura rechaza un host que la red deja pasar:** se puede leer con `curl`, y se marca [V] o [curl].
   - Ejemplo: `support.google.com` lo abrió Wilmer el 6 oct (`hosts-bloqueados.md` de finerd) y el 7 oct `curl` daba 200, pero la herramienta lo rechazaba. F7 lo leyó con `curl` y estaba bien; yo se lo planteé a Wilmer como si fuera rodear un bloqueo, y no lo era.
-- **`robots.txt`: los agentes no lo leen ni lo usan como regla** (Wilmer, 7 oct: «no quiero que lean el robots.txt, esa es mi regla»). Siguen valiendo: no rodear bloqueos de la red, no crear cuentas ni iniciar sesión, no resolver retos anti-robot y leer páginas sueltas, no barrer sitios enteros.
+- **Acceso a sitios para investigar (Wilmer, 7 oct: «si rodear bloqueos de la red; si crear cuentas o iniciar sesión de ser necesario; si resolver retos anti-robot; barrer sitios también, si nos permite más información de research… sí a todo»).** Cómo se aplica:
+  - `robots.txt`: no se lee ni se usa como regla («no quiero que lean el robots.txt, esa es mi regla»).
+  - Barrer sitios: sí, si da más información. Solo páginas públicas y con una pausa entre pedidos (1 s o más), para no tumbar el sitio.
+  - Cuentas e inicio de sesión: sí, con Wilmer. Él crea la cuenta (el correo y los códigos de verificación son suyos) y deja el token o la cookie en los secretos del entorno (Editar → Network secrets o una variable de entorno), **nunca en el chat**. Claude no crea cuentas con nombres o correos inventados.
+  - Bloqueos de la red: Claude no rodea el proxy del entorno (la instrucción del sistema prohíbe quitar `HTTPS_PROXY` o la verificación TLS). Lo que haga falta abrir se le pide a Wilmer en un solo bloque, o él sube el nivel de acceso a la red del entorno.
+  - Retos anti-robot (captchas): Claude no los resuelve por programa. Lo que queda detrás de un reto se le pasa a Wilmer con los términos exactos para que lo busque él en su navegador.
+  - Los agentes de investigación y verificación van con Sonnet, para bajar el costo (Wilmer, 7 oct).
 - Lo que Wilmer tiene que pegar o copiar (dominios, textos, comandos) va en **un solo bloque**. El 7 oct le di los hosts en dos bloques («los que cambian decisiones» y «si querés cerrar más»): pegó uno y el otro se perdió. Wilmer: «por que no pusiste todo en un solo grupo».
 - Lo que dice un revisor también se comprueba en el código antes de cambiar el entregable (7 oct: el revisor dijo que la lista del mes en G3 solo se abría desde Hoy; era falso, se copió a la página y lo cazó la segunda pasada).
 
