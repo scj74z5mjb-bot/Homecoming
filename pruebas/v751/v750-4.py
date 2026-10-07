@@ -204,7 +204,7 @@ async def main():
         # la deuda que todavía tiene «Ya pagué» este mes en Hoy (en el ejemplo, el Carro)
         did=await pg.evaluate("(document.querySelector('#view [data-action=pay]')||{dataset:{}}).dataset.id")
         assert did,'sin botón «Ya pagué» en Hoy'
-        await pg.evaluate("id=>{const d=S.debts.find(x=>x.id===id);d.balance=5e21;d.min=1e21;S.debts.forEach(x=>{if(x.id!==id)x.balance=0;});S.payments=[];S.budget=mins()+100000;save();closeSheet(true);tab='today';render();}",did)   # v7.59 (P6 a): con los pagos del ejemplo la tarjeta queda pendiente por lo que falta y su botón va antes; aquí solo importa el de la deuda de 1e21; await pg.wait_for_timeout(300)
+        await pg.evaluate("id=>{const d=S.debts.find(x=>x.id===id);d.balance=5e21;d.min=1e21;S.debts.forEach(x=>{if(x.id!==id)x.balance=0;});S.payments=[];S.budget=mins()+100000;save();closeSheet(true);tab='today';render();}",did); await pg.wait_for_timeout(300)   # v7.59 (P6 a): con los pagos del ejemplo la tarjeta queda pendiente por lo que falta y su botón va antes; aquí solo importa el de la deuda de 1e21
         btn=await pg.evaluate("id=>{const b=[...document.querySelectorAll('#view [data-action=pay]')].find(x=>x.dataset.id===id);if(!b)return null;b.click();return b.dataset.amount;}",did)
         await pg.wait_for_timeout(400)
         assert btn is not None,'el botón «Ya pagué» desapareció con el mínimo de 1e21'
