@@ -1,4 +1,6 @@
-# G2 · E3 sin perder información: notas de la maqueta
+# G2 · E3 con el arte más bajo: notas de la maqueta
+
+(Antes se llamaba «E3 sin perder información»; el nombre se cambió porque sí pierde cosas de Hoy: ver «Contras».)
 
 Copia: `scratchpad/maq-G2/app/` (sale de `maq-E3/app`, que sale de la v7.55; `app/` del repo no se tocó). Solo cambió `index.html`; `sw.js` y lo demás quedaron igual (`verificar-maq.py` lo confirma y la línea `const WEBP=` tiene el mismo md5). Capturas: `capturas/` (390×844, día y noche, Hoy, Deudas y Tu plata, más `deudas-otro-modo-390-*`: Deudas en lista) y `capturas-se/` (375×667). Parche contra la v7.55: `index.html.patch` (comprobado con `patch --dry-run`: aplicado a la base da exactamente la maqueta).
 

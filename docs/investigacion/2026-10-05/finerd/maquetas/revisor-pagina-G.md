@@ -49,3 +49,14 @@ Revisor: agente `revisor-entrega` (otro modelo que el autor), sobre `pagina-f/bu
 - **6.** Fila nueva 390 × 664 (supuesto, Safari con barras). Repetida por el autor con `g-sinbajar.py` y `sinbajar-g3.py` puestos a 390 × 664: G1 4, G2 3, G3 3, igual que el revisor. Las otras dos filas dicen «pantalla completa».
 - **7.** Dicho en la página: G3 esconde la fecha bajo 700 px (G1 y G2 no; comprobado en los parches); G2, velo lleno (gusto) y rótulos en dos estilos; G3 de noche se muestra (imagen nueva `g3-hoy-390-noche.jpg`, de `maq-G3/capturas/hoy-390-noche.png`, mirada). Los skills se nombran en el mensaje a Wilmer.
 - **Notas:** la frase «Solo con piezas del primer borrador» se rehízo: separa lo del primer borrador de lo de la ronda F.
+
+---
+
+# Segunda pasada (sobre 8e25927)
+
+Veredicto del revisor: no se entrega todavía. 1 bloquea, 2 para arreglar, 5 notas. Resumen y qué se hizo:
+
+- **Bloquea:** «en G3 esa es la única puerta a la lista de pagos del mes» era falso. En las tres maquetas, Tu plata trae la fila «Tus pagos de este mes», que abre la misma hoja (`data-tab="today" data-sheet="month"`: G1 l.1765, G2 l.1779 y G3 l.1814 de las copias sin la línea WEBP). El revisor lo tocó en el navegador. El error venía de su primera pasada, punto 3 («lleva a la pestaña Deudas»), y el autor lo copió sin comprobar. **Hecho:** la pregunta 3 dice que la lista se seguiría abriendo desde Tu plata; también la fila de ESTADO. *Lección:* lo que dice un revisor también se comprueba antes de cambiar la página.
+- **Arreglar 1:** Hoy también deja de mostrar el aviso de compras a cuotas (`hours_cuo`) y lo que vale la hora (`hours_sub`). Comprobado: 0 usos en G1, G2 y G3, 1 en E3. **Hecho:** van en «Lo que Hoy deja de mostrar», sin decir que están en otro lado.
+- **Arreglar 2:** «Cómo llegué aquí» decía que todo lo no escogido se preguntó. **Hecho:** nombra lo que decidió el autor (velo lleno de G2; en G3, fecha escondida y título más chico bajo 700 px). La viñeta de G3 dice que achica el título y el espacio de arriba, también en Deudas y Tu plata (parche de G3, l.54 y l.105).
+- **Notas:** el margen de las cajitas sin la puerta se midió aparte (375 × 667: 581 contra 587; 390 × 664: 581 contra 584) y la página dice «justo (sobran 6 px, medido en Chromium)». La cita completa de Wilmer va en la página. Se cambió el título de `G2/NOTAS.md`. La tabla tiene su propio título («Lo que se ve sin bajar»). «Sobres de F2» se queda: es el nombre de las tarjetas de F2; el BCR no se nombra a propósito (fue un comentario, no un pedido).
