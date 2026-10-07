@@ -1,0 +1,307 @@
+--- v7.55/app/index.html (sin la línea const WEBP=)
++++ maq-G3/app/index.html (sin la línea const WEBP=)
+@@ -451,6 +451,105 @@
+ }
+ /* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
+ input,select{padding:11px 12px}
++/* ===== Maqueta F3 · «Arte que se encoge» (solo en el scratchpad; no es la app). Solo tokens que ya existen; :root no cambia ===== */
++/* Hoy, Deudas y Tu plata: tarjetas sin borde y rótulos de 14 px sin mayúsculas sostenidas (como E1) */
++#view[data-tab="today"] .card,#view[data-tab="debts"] .card,#view[data-tab="savings"] .card{border-color:transparent}
++#view[data-tab="today"] .eyebrow,#view[data-tab="debts"] .eyebrow,#view[data-tab="savings"] .eyebrow{text-transform:none;letter-spacing:0;font-size:var(--t-rotulo)}
++/* el título de Hoy y de Tu plata queda justo arriba de la banda; con menos de 700 px de alto la fecha («Hoy es lunes…») se esconde para que quepa lo importante */
++#view[data-tab="today"],#view[data-tab="savings"]{padding-top:12px}
++#view[data-tab="today"]>.lead,#view[data-tab="savings"]>.lead{margin-bottom:12px}
++@media (max-height:699.98px){#view[data-tab="today"]>.lead{display:none}#view[data-tab="today"]>h1{margin-bottom:10px}} /* misma regla en las tres: con menos de 700 px de alto se esconde la fecha de Hoy; nada más se esconde por la altura */
++.how.f3-end{margin:4px 0 0}
++/* LA BANDA: el arte existente de fondo, 200 px a 390 (160 a 320 y en pantallas bajas). Pegada arriba (sticky), al bajar se encoge hasta 64 px: --p va de 0 a 1 con el scroll (un solo oyente, ver f3par) */
++.f3-band{--hf:max(160px,min(51.3vw,24vh,200px));--h:var(--hf);--min:64px;--p:0;--fs:min(3.5rem,14.4vw);--k:.55;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--min) - var(--h));z-index:6;display:block;width:calc(100% + 40px);height:var(--h);margin:0 -20px 12px;padding:0;border:0;border-radius:0 0 22px 22px;overflow:hidden;isolation:isolate;background:var(--hero);color:var(--text);text-align:left;font:inherit;cursor:default}
++button.f3-band{cursor:pointer;-webkit-tap-highlight-color:transparent}
++.f3-art{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
++.f3-pic{position:absolute;display:block;width:calc(var(--hf)*2.6);left:calc(75% - var(--hf)*1.58);top:calc(var(--hf)*-.69);--dy:calc(var(--hf)*.65 - 32px);transform:translate3d(0,calc(var(--p)*var(--dy)),0);will-change:transform}
++.f3-pic img,.f3-pic svg{display:block;width:100%;height:auto}
++.f3-mesa .f3-pic{width:calc(var(--hf)*2);left:calc(70% - var(--hf)*.97);top:calc(var(--hf)*-.3);--dy:calc(var(--hf)*.6 - 32px)}
++/* el velo: arriba del todo transparente, abajo (donde va el texto) casi lleno; al achicarse se vuelve de izquierda a derecha para que el dibujo se asome a la derecha */
++.f3-art:before,.f3-art:after{content:"";position:absolute;inset:0;z-index:1}
++.f3-art:after{background:linear-gradient(to bottom,transparent 14%,var(--hero) 58%);background:linear-gradient(to bottom,transparent 14%,color-mix(in srgb,var(--hero) 92%,transparent) 58%,color-mix(in srgb,var(--hero) 96%,transparent));opacity:calc(1 - var(--p))}
++.f3-art:before{background:linear-gradient(to right,var(--hero) 75%,transparent 100%);background:linear-gradient(to right,color-mix(in srgb,var(--hero) 94%,transparent) 75%,color-mix(in srgb,var(--hero) 15%,transparent) 100%);opacity:var(--p)}
++.f3-txt{position:absolute;left:20px;right:calc(48px + var(--p)*(25% - 48px));bottom:calc(12px - var(--p)*6px);display:block} /* al encogerse, el texto no pasa del 75 % del ancho (ahí termina el velo sólido) */
++.f3-band .eyebrow{display:block;margin:0 0 2px;color:var(--text);font-weight:600;transform:translateY(calc(var(--p)*var(--k)*var(--fs)*1.15))}
++.f3-band .big{display:block;margin:0;font-size:var(--fs);line-height:1.15;letter-spacing:-.045em;transform-origin:0 100%;transform:scale(calc(1 - var(--p)*var(--k)))}
++.f3-band .linea{display:flex;margin:0;font-size:var(--t-lectura);line-height:1.4;color:var(--text);overflow:hidden;height:max(0px,calc(1.4*var(--t-lectura)*(1 - var(--p)*2)))} /* G3 · «Tarjeta BAC · Toca pagar el 5.»: una sola línea; al encogerse la banda se recoge, sin volverse transparente (a la mitad del encogimiento ya no está y queda el rótulo y el monto) */
++.f3-band .linea .ln{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f3-band .linea .ld{flex:none;white-space:pre} /* un nombre largo se corta con «…» y el día de pago se queda */
++.g3-hoy .f3-art:after{background:linear-gradient(to bottom,transparent calc(100% - 188px),var(--hero) calc(100% - 94px));background:linear-gradient(to bottom,transparent calc(100% - 188px),color-mix(in srgb,var(--hero) 80%,transparent) calc(100% - 124px),color-mix(in srgb,var(--hero) 92%,transparent) calc(100% - 94px),color-mix(in srgb,var(--hero) 96%,transparent))} /* G3 · el velo de F3 medido desde abajo (no en %): el rótulo, lo más alto del texto, queda siempre sobre un velo del 80 % o más, también a 160 px de banda */
++.f3-band .big.g3-done{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;white-space:normal} /* sin pagos pendientes: «Todo lo de este mes está pagado» en dos renglones, no a 56 px */
++.f3-chev{position:absolute;right:16px;bottom:calc(14px + var(--p)*2px);font-size:1.5rem;line-height:1;color:var(--accent);opacity:.8}
++.f3-week{margin:0 0 16px;font-size:var(--t-lectura);color:var(--text)}
++/* el recorrido pone su capa en la página y la mueve con lo iluminado; una banda pegada se mueve distinto (queda quieta arriba) y el marco se desfasaba hasta 178 px (tourtest, parte «pegado»): mientras dura el recorrido la banda no se pega */
++body.touring .f3-band{position:relative;top:0}
++/* con «reducir movimiento» la banda nace chica y no se mueve (sigue pegada arriba: la cifra siempre a la vista) */
++@media (prefers-reduced-motion:reduce){.f3-band{--h:64px;--p:1}.f3-pic{--dy:calc(32px - var(--hf)*.35);will-change:auto}.f3-mesa .f3-pic{--dy:calc(32px - var(--hf)*.39)}}
++/* G3 · Hoy: «Ya pagué» justo debajo de la banda (el botón normal, --cta); debajo, «Ver los 3 pagos del mes» */
++.g3-pay{margin:0 0 12px}.g3-pay .btn{margin:0}.g3-pay .door{margin:2px 0 0}.g3-pay .focus-body{margin:0 0 4px}
++/* --- E1-MINI:inicio · las dos cajitas de Hoy, tal cual estaban en E1 (CSS de .e1-duo y .mini copiado de maq-E1; la tarjeta sin borde y de 20 px de radio es la misma que E1 ponía a todo .card) --- */
++.e1-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
++.e1-duo>.card{margin:0;padding:20px;container-type:normal;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start;border-color:transparent;box-shadow:none;border-radius:20px}
++.mini .eyebrow{margin:0 0 4px}
++.mini .num{font:700 1.375rem/1.25 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;margin:2px 0 2px;color:var(--text)}
++.mini .sub{font-size:var(--t-rotulo);line-height:1.4;color:var(--muted);margin:0}
++.mini .door{align-self:end;margin-top:12px}
++@media (max-width:359px){.e1-duo{grid-template-columns:minmax(0,1fr);gap:20px}.e1-duo>.card{grid-row:auto;grid-template-rows:none;display:block}}
++/* --- E1-MINI:fin --- */
++.f3-row{margin:-4px 0 14px}.f3-row .door{padding:8px 0}
++.f3-band.f3-long{--fs:min(2.75rem,11.2vw)}
++/* pantallas bajas (iPhone SE 375 × 667, 320 × 568): todo un poco más apretado para que quepan la banda, el pago y las cajitas sin bajar */
++@media (max-height:700px){#view[data-tab="today"],#view[data-tab="savings"]{padding-top:6px}#view[data-tab="today"]>h1,#view[data-tab="savings"]>h1{font-size:1.625rem;margin-bottom:8px}.f3-band{margin-bottom:10px}}
++/* Deudas: «Debés en total» arriba (sin tarjeta, 44 px) y los sobres que se pasan de lado: 82 % del ancho, la siguiente asoma */
++.f3-total{margin:0 0 14px;container-type:inline-size}
++.f3-total .big{display:block;font-size:2.25rem;font-size:min(2.75rem,calc(100cqi / (var(--n,9) * .68)));line-height:1.15;letter-spacing:-.045em;margin:2px 0 2px}
++.f3-total-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:12px}
++.f3-total-row .money{margin:0}
++.f3-total-row .door{width:auto;margin:0 0 0 auto;padding:0}
++/* --- F2-SOBRE:inicio · el sobre de una deuda y el carrusel (la maqueta F3 los reusa tal cual: CSS + f2Sobre()) --- */
++.f2-deudas{margin:0 0 20px}
++.f2-car{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px}
++.f2-car::-webkit-scrollbar{display:none}
++.f2-car:focus-visible{outline:2px solid var(--cta);outline-offset:-2px;border-radius:20px}
++.f2-sobre{position:relative;overflow:hidden;flex:0 0 calc(82% + 32.8px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border-radius:20px;box-shadow:inset 0 0 0 1px var(--hair);padding:22px 18px 16px;container-type:inline-size}
++.f2-car.one .f2-sobre{flex-basis:100%}
++.f2-sobre:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--rc,var(--line))}
++.f2-top{display:block;width:100%;color:var(--text);-webkit-tap-highlight-color:transparent}
++.f2-n{display:block;font:650 var(--t-lectura)/1.35 var(--ui);overflow-wrap:anywhere}
++.f2-amt{display:block;font-weight:700;font-family:var(--ui);font-size:min(2.5rem,calc(100cqi/(var(--n,8)*.66)));line-height:1.15;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:4px 0 2px}
++.f2-sub{display:block;font-size:var(--t-rotulo);line-height:1.4;color:var(--muted)}
++.f2-bar{display:block;height:4px;border-radius:99px;background:var(--hair);overflow:hidden;margin:12px 0 14px}
++.f2-bar i{display:block;height:100%;background:var(--rc,var(--cta));border-radius:99px}
++.f2-sobre .btn{margin-top:auto}
++.f2-top+.btn,.f2-top+.f2-done{margin-top:auto}
++.f2-done{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;font-weight:650;color:var(--green);margin-top:auto}
++.f2-pos{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px;min-height:20px}
++.f2-dots{display:flex;gap:6px}.f2-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.f2-dots i.on{background:var(--cta)}
++.f2-count{font-size:var(--t-rotulo);line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
++.f2-deudas .f2-tog{margin-top:4px}
++@media (prefers-reduced-motion:reduce){.f2-car{scroll-behavior:auto}}
++@media (max-height:600px){.f2-sobre{padding:18px 18px 12px}.f2-bar{margin:8px 0 10px}.f2-sobre .btn{min-height:44px;padding:10px 16px}.f2-done{min-height:44px}} /* 320 × 568: el sobre más bajo */
++/* --- F2-SOBRE:fin --- */
++/* --- F2-LISTA:inicio · «Ver todas en lista»: la lista de E2 (círculo con icono, nombre, bajada, saldo, flecha, barra fina) --- */
++.f2-lst{border-top:1px solid var(--hair);margin:0 0 4px}
++.f2-lrow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 0;border-bottom:1px solid var(--hair);color:var(--text);text-align:left;-webkit-tap-highlight-color:transparent}
++.f2-lico{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
++.f2-lico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
++.f2-lico svg .sym{fill:currentColor;stroke:none;font:700 8px/1 var(--ui)}
++.f2-lt{flex:1;min-width:0;display:block}
++.f2-ltt{display:block;font-size:var(--t-lectura);line-height:1.3;font-weight:600;overflow-wrap:anywhere}
++.f2-lt small{display:block;font-size:var(--t-rotulo);line-height:1.35;color:var(--muted);margin-top:2px;font-weight:400}
++.f2-lamt{flex:none;font-size:var(--t-lectura);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
++.f2-lrow .chev{flex:none;font-size:1.375rem;line-height:1;color:var(--muted);margin-left:-4px}
++.f2-lst .f2-bar{height:2px;margin:8px 0 0}.f2-lst .f2-bar i{background:var(--cta)}
++.f2-lrow.done .f2-ltt,.f2-lrow.done .f2-lamt{color:var(--muted)}
++/* --- F2-LISTA:fin --- */
++/* --- F3-ARTE:inicio · el arte chico de cada deuda (el que F3 ya tenía) dentro del sobre de F2 --- */
++.f3-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
++.f3-top .f2-n{flex:1;min-width:0}
++.f3-ico{flex:none;width:52px;margin:-8px -2px -8px 0}.f3-ico img,.f3-ico svg{display:block;width:100%;height:auto}
++/* --- F3-ARTE:fin --- */
++/* pantallas bajas: Deudas también un poco más apretada para que quepan el total y el primer sobre entero */
++@media (max-height:700px){#view[data-tab="debts"]{padding-top:6px}#view[data-tab="debts"]>h1{font-size:1.625rem;margin-bottom:8px}.f3-total{margin-bottom:10px}}
+ </style>
+ </head>
+ <body>
+@@ -816,7 +915,7 @@
+   prog_paid:"<strong>{paid}</strong> pagados de <strong>{total}</strong> · {pct}% pagado",
+   milestones:"Logros", next_ms:"Siguiente: {name}, a {left} horas.",
+   history:"Historial de pagos", history_empty:"Tu primer pago anotado empieza el historial.",
+-  pays_all:"Ver los {n} pagos", album_door:"Tu álbum", stk_have:"Ya lo tenés", way_pct:"{pct}%", date_dmy:"{day} de {month} de {year}",
++  pays_all:"Ver los {n} pagos", album_door:"Tu álbum", stk_have:"Ya lo tenés", way_pct:"{pct}%", f2_due_mo:"toca pagar el {day} · {amount} al mes", f2_list:"Ver todas en lista", f2_one:"Ver de a una", date_dmy:"{day} de {month} de {year}",
+    dh_paid:"Pagaste en total", dh_principal:"Bajó la deuda", dh_cost:"Intereses", dh_cost_ins:"Intereses y pólizas", dh_hours:"Horas a casa",
+   dh_row:"A la deuda {principal} · intereses {cost}", dh_row_ins:"A la deuda {principal} · intereses y pólizas {cost}", dh_row_extra:"Pago extra: todo fue a la deuda",
+   dh_left:"Hoy todavía debés <strong>{balance}</strong>.", dh_zero:"Esta deuda ya está en cero.", dh_gone:"Ya la quitaste de tu plan. Sus pagos siguen contando en tus horas a casa.", dh_gone_name:"Deuda que quitaste", dh_empty:"Todavía no anotaste pagos de esta deuda.",
+@@ -1215,7 +1314,7 @@
+   prog_paid:"<strong>{paid}</strong> paid of <strong>{total}</strong> · {pct}% paid",
+   milestones:"Milestones", next_ms:"Next: {name}, {left} hours away.",
+   history:"Payment history", history_empty:"Your first saved payment starts the history.",
+-  pays_all:"See all {n} payments", album_door:"Your album", stk_have:"You have it", way_pct:"{pct}%", date_dmy:"{month} {day}, {year}",
++  pays_all:"See all {n} payments", album_door:"Your album", stk_have:"You have it", way_pct:"{pct}%", f2_due_mo:"due on the {day} · {amount} a month", f2_list:"See all as a list", f2_one:"See one at a time", date_dmy:"{month} {day}, {year}",
+    dh_paid:"Total paid", dh_principal:"Lowered the debt", dh_cost:"Interest", dh_cost_ins:"Interest and insurance", dh_hours:"Hours home",
+   dh_row:"To the debt {principal} · interest {cost}", dh_row_ins:"To the debt {principal} · interest and insurance {cost}", dh_row_extra:"Extra payment: all of it went to the debt",
+   dh_left:"You still owe <strong>{balance}</strong> today.", dh_zero:"This debt is already at zero.", dh_gone:"You removed it from your plan. Its payments still count toward your hours home.", dh_gone_name:"A debt you removed", dh_empty:"You have not saved any payments for this debt yet.",
+@@ -1533,7 +1632,7 @@
+ function headLabels(){$('themeIcon').innerHTML=isDark()?ICON_MOON:ICON_SUN;const th=document.querySelector('[data-action=theme]'),st=document.querySelector('[data-action=settings]');if(th)th.setAttribute('aria-label',t('aria_theme',{state:t(isDark()?'th_dark':'th_light')}));if(st)st.setAttribute('aria-label',t('aria_settings'));}
+ function wizDraft(){try{if(wiz)localStorage.setItem(KEY+'.wiz',JSON.stringify(wiz));else localStorage.removeItem(KEY+'.wiz');}catch(e){}} /* v7.34 · recargar no saca de Armá tu plan (6e9 D) */
+ function onbDraft(){try{if(onb())localStorage.setItem(KEY+'.onb',JSON.stringify({s:onbStep,d:onbData,l:S.lang}));else localStorage.removeItem(KEY+'.onb');}catch(e){}} /* v7.51 · R7-04 · recargar en la bienvenida no vuelve al paso 0: paso, respuestas e idioma se guardan como el borrador de Armá tu plan y se retoman al arrancar */
+-function render(keep){wizDraft();onbDraft();cueSoon(400);if(onb()){renderOnb();navSync();return;}if(wiz){renderWiz();navSync();return;}document.body.classList.remove('onb-mode','onb-first');const _v=$('view');if(lastTab&&lastTab!==tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches){_v.classList.remove('view-in');void _v.offsetWidth;_v.classList.add('view-in');}if(lastTab!==tab)justPaid=false; /* v7.51 · EN-03-T1 · el consejo del pago dura mientras sigás en Hoy (el tema o el respaldo no lo borran); al volver de otra pestaña, «Lo que sigue» y «Me cayó plata extra» regresan sin recargar */lastTab=tab;lastDay=localISO(); /* v7.51 · R2-03 · el día que se dibujó, para volver a dibujar si cambia */document.documentElement.lang=S.lang==='es'?'es-CR':'en';renderNav();headLabels();const v=$('view'),fr=SHRET&&SHRET.el===document.activeElement?SHRET:null;SHRET=null;v.innerHTML=({today:vToday,debts:vDebts,savings:vSavings,progress:vProgress})[tab]();if(fr){const n=focTwin(fr);if(n&&n!==document.activeElement)n.focus({preventScroll:true});} /* v7.51 · F2 · el foco que closeSheet devolvió pasa al gemelo del botón (ver focKey) */if(keep!==true)window.scrollTo(0,0);checkAchievements(); /* v7.25 · render(true) deja la página donde estaba */if(tab==='progress'&&jarPending){const n=jarPending;jarPending=null;setTimeout(()=>jarDemo(n,jarState().fill),600);}if(!rolled[tab]||rollNext){ /* v7.51 · F5 · sin «||justPaid»: payConfirm ya vacía rolled, así que Hoy rueda una vez por pago; el tema, el respaldo o el cambio de día con el consejo en pantalla ya no lo vuelven a rodar (spec 6h) */rolled[tab]=true;rollNext=false;v.querySelectorAll('[data-roll]').forEach(el=>slotRoll(el,+el.dataset.roll));}requestAnimationFrame(()=>v.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w));navSync();tipsMaybe();}
++function render(keep){wizDraft();onbDraft();cueSoon(400);if(onb()){renderOnb();navSync();return;}if(wiz){renderWiz();navSync();return;}document.body.classList.remove('onb-mode','onb-first');const _v=$('view');if(lastTab&&lastTab!==tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches){_v.classList.remove('view-in');void _v.offsetWidth;_v.classList.add('view-in');}if(lastTab!==tab)justPaid=false; /* v7.51 · EN-03-T1 · el consejo del pago dura mientras sigás en Hoy (el tema o el respaldo no lo borran); al volver de otra pestaña, «Lo que sigue» y «Me cayó plata extra» regresan sin recargar */lastTab=tab;lastDay=localISO(); /* v7.51 · R2-03 · el día que se dibujó, para volver a dibujar si cambia */document.documentElement.lang=S.lang==='es'?'es-CR':'en';renderNav();headLabels();const v=$('view'),fr=SHRET&&SHRET.el===document.activeElement?SHRET:null;SHRET=null;v.dataset.tab=tab;v.innerHTML=({today:vToday,debts:vDebts,savings:vSavings,progress:vProgress})[tab]();f3par();if(fr){const n=focTwin(fr);if(n&&n!==document.activeElement)n.focus({preventScroll:true});} /* v7.51 · F2 · el foco que closeSheet devolvió pasa al gemelo del botón (ver focKey) */if(keep!==true)window.scrollTo(0,0);checkAchievements(); /* v7.25 · render(true) deja la página donde estaba */if(tab==='progress'&&jarPending){const n=jarPending;jarPending=null;setTimeout(()=>jarDemo(n,jarState().fill),600);}if(!rolled[tab]||rollNext){ /* v7.51 · F5 · sin «||justPaid»: payConfirm ya vacía rolled, así que Hoy rueda una vez por pago; el tema, el respaldo o el cambio de día con el consejo en pantalla ya no lo vuelven a rodar (spec 6h) */rolled[tab]=true;rollNext=false;v.querySelectorAll('[data-roll]').forEach(el=>slotRoll(el,+el.dataset.roll));}requestAnimationFrame(()=>v.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w));navSync();tipsMaybe();}
+ /* v7.52 · puerta única (spec 6l, F4): fila azul con flecha; dice qué hay detrás. extra: atributos data-* ya escapados. */
+ const door=(act,label,cls,extra,val)=>`<button class="door${cls?' '+cls:''}" data-action="${act}"${extra||''}><span class="dl">${label}</span>${val?`<span class="val">${val}</span>`:''}<span class="chev" aria-hidden="true">›</span></button>`; /* val: el dato junto a la flecha («Tu álbum › 9 de 26», Progreso B) */
+ /* v7.52 · bolsa de plata (spec 6l, F6): el ícono de Tu plata lleva el símbolo de tu moneda en la panza, como texto (regla 8): «¢» con colones;
+@@ -1542,26 +1641,71 @@
+ function renderNav(){/* v7.51 · R10-06 · el lector sabe qué quedó elegido: aria-current en la pestaña, aria-pressed en .seg y .chip */const items=[['today','tab_today','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['debts','tab_debts','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],['savings','tab_savings',`<path d="M9.5 3h5l-2 3.5h-1z"/><path d="M11.5 6.5h1c3.8 3.4 6 6.5 6 9.4A4.8 4.8 0 0 1 13.7 21h-3.4A4.8 4.8 0 0 1 5.5 15.9c0-2.9 2.2-6 6-9.4z"/><text class="sym" x="12" y="17.6" text-anchor="middle">${esc(curSym())}</text>`],['progress','tab_progress','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
+   $('nav').innerHTML=items.map(([k,l,p])=>`<button class="tab ${tab===k?'on':''}"${tab===k?' aria-current="page"':''} data-action="tab" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${t(l)}</button>`).join('');}
+ 
++/* F3 (maqueta) · la banda se encoge con el scroll: --p va de 0 (200 px) a 1 (64 px). Un solo oyente, pasivo, con requestAnimationFrame. Con «reducir movimiento» no hace nada (la banda nace chica por CSS). Los puntitos del carrusel de Deudas son los de F2 (F2-SOBRE). */
++function f3par(){const b=document.querySelector('#view .f3-band');if(!b)return;
++  if(document.body.classList.contains('touring')){b.style.removeProperty('--p');return;} /* durante el recorrido la banda no se pega ni se encoge (ver CSS) */
++  if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.style.removeProperty('--p');return;}
++  const h=b.offsetHeight,cs=getComputedStyle(b),mn=parseFloat(cs.getPropertyValue('--min'))||64,top=parseFloat(cs.top)||0,safe=top+h-mn,
++    p=Math.min(1,Math.max(0,(h-b.getBoundingClientRect().bottom+safe)/Math.max(1,h-mn)));
++  b.style.setProperty('--p',p.toFixed(3));}
++(function(){let q=0;
++  const par=()=>{q=0;f3par();};
++  document.addEventListener('scroll',e=>{const tg=e.target;if(tg&&tg.id==='f2Car')return;if(!q)q=requestAnimationFrame(par);},{capture:true,passive:true});
++  window.addEventListener('resize',()=>{if(!q)q=requestAnimationFrame(par);});
++  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(par);}).observe(document.body,{attributes:true,attributeFilter:['class']});})(); /* al empezar o terminar el recorrido */
++/* E1 · cuántos caracteres tiene el número grande, para que quepa a 56 px o se achique (CSS: --n) */
++const bigN=h=>` style="--n:${String(h).replace(/<[^>]*>/g,'').replace(/&[a-z#0-9]+;/g,'x').length}"`;
++/* ===== F3-ARTE:inicio · arte provisional por tipo de deuda: los tres dibujos que ya existen (tarjeta, recibo, calendario) ===== */
++const f3Art=d=>d.type==='card'?'cards':d.type==='cuotas'?'calendar':'receipt';
++/* ===== F3-ARTE:fin ===== */
++/* ===== F2-SOBRE:inicio · el sobre de una deuda (el CSS está en el bloque F2-SOBRE del <style>; la maqueta F3 lo reusa) ===== */
++let f2List=false; /* F2 · «Ver todas en lista»: false = sobres, true = lista; solo en memoria (recargar vuelve a los sobres) */
++const f2Rank=()=>S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.balance-a.balance); /* el mismo orden del anillo de «Debés en total» (shTotal) */
++function f2Color(d,rk){const i=rk.indexOf(d);return i>=0&&(i<5||rk.length<=6)?'var(--ring-'+(i+1)+')':'var(--line)';} /* el color de su pedazo del anillo; con más de 6, las pequeñas son gris como «Otras» */
++function f2Pct(d){const p=S.payments.filter(x=>x.debt===d.id).reduce((a,x)=>a+principalOf(x),0),tt=p+Math.max(0,d.balance);return tt>0?Math.max(0,Math.min(100,p/tt*100)):0;} /* capital pagado ÷ (capital pagado + saldo); solo lee */
++function f2Sub(d,x){const live=d.balance>.005;return !live?t(d.type==='cuotas'?'cuo_done':'dh_zero'):x&&x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):d.type==='cuotas'?`${t('cuo_row',{cuota:money(d.min),n:cuoLeft(d)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('f2_due_mo',{day:ordDay(dueThisMonth(d)),amount:money(x?x.amount:dueMin(d))});}
++/* x = el pago de este mes de esa deuda (monthPayments); d = la deuda; rk = f2Rank() */
++function f2Sobre(d,rk,x){const live=d.balance>.005,m=money(d.balance);
++  const act=live&&x?(x.paid?`<div class="f2-done"><span aria-hidden="true">✓</span> ${t('paid_done')}</div>`:`<button class="btn wide" data-action="pay" data-id="${esc(d.id)}" data-amount="${Math.round(x.amount)}">${t('paid_btn')}</button>`):'';
++  return `<article class="f2-sobre" style="--rc:${f2Color(d,rk)}"><button class="f2-top" data-action="dhist" data-id="${esc(d.id)}"><span class="f3-top"><span class="f2-n">${esc(d.name)}</span><span class="f3-ico" aria-hidden="true">${art(f3Art(d))}</span></span><span class="f2-amt"${bigN(m)}>${m}</span><span class="f2-sub">${f2Sub(d,x)}</span><span class="f2-bar" aria-hidden="true"><i style="width:${f2Pct(d).toFixed(1)}%"></i></span></button>${act}</article>`;}
++/* el carrusel entero: los sobres, los puntitos con «1 de 3», la fila para cambiar a lista y «Agregar una deuda» */
++function f2Deudas(){const rk=f2Rank(),mp=monthPayments(),ord=S.debts.filter(d=>d.type!=='cuotas').concat(S.debts.filter(d=>d.type==='cuotas')),n=ord.length,add=`<button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button>`;
++  if(!n)return add;
++  const body=f2List?`<div class="f2-lst">${ord.map(d=>f2Lrow(d,rk,mp.find(y=>y.d===d))).join('')}</div>`
++    :`<div class="f2-car${n>1?'':' one'}" id="f2Car" role="region" tabindex="0" aria-label="${t('your_debts')}">${ord.map(d=>f2Sobre(d,rk,mp.find(y=>y.d===d))).join('')}</div>${n>1?`<div class="f2-pos"><span class="f2-dots" id="f2Dots" aria-hidden="true">${ord.map((d,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span><span class="f2-count" id="f2Count" aria-live="polite">${t('tour_count',{n:1,total:n})}</span></div>`:''}`;
++  return `<section class="f2-deudas" aria-label="${t('your_debts')}">${body}${n>1?door('f2list',t(f2List?'f2_one':'f2_list'),'f2-tog',' id="f2Tog"'):''}${add}</section>`;}
++/* los puntitos y el «1 de 3» siguen al carrusel (un solo oyente de scroll, pasivo, en captura porque scroll no sube) */
++(function(){const upd=c=>{const f=c.firstElementChild;if(!f)return;const n=c.children.length,w=f.getBoundingClientRect().width+12,mx=c.scrollWidth-c.clientWidth,i=c.scrollLeft>=mx-2?n-1:Math.min(n-1,Math.round(c.scrollLeft/w));
++  document.querySelectorAll('#f2Dots i').forEach((d,k)=>d.classList.toggle('on',k===i));const ct=document.getElementById('f2Count');if(ct)ct.textContent=t('tour_count',{n:i+1,total:n});};
++  document.addEventListener('scroll',e=>{const g=e.target;if(g&&g.id==='f2Car')upd(g);},{capture:true,passive:true});})();
++/* ===== F2-SOBRE:fin ===== */
++/* ===== F2-LISTA:inicio · la fila de la lista (E2): círculo con icono, nombre, bajada, saldo, flecha y barra fina ===== */
++const F2ICO={card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',bag:()=>`<path d="M9.5 3h5l-2 3.5h-1z"/><path d="M11.5 6.5h1c3.8 3.4 6 6.5 6 9.4A4.8 4.8 0 0 1 13.7 21h-3.4A4.8 4.8 0 0 1 5.5 15.9c0-2.9 2.2-6 6-9.4z"/><text class="sym" x="12" y="17.6" text-anchor="middle">${esc(curSym())}</text>`}; /* los mismos trazos de la barra de pestañas */
++function f2Lrow(d,rk,x){const live=d.balance>.005,k=d.type==='cuotas'?'bag':debtType(d)==='card'?'card':'home',ic=typeof F2ICO[k]==='function'?F2ICO[k]():F2ICO[k];
++  return `<button class="f2-lrow${live?'':' done'}" data-action="dhist" data-id="${esc(d.id)}"><span class="f2-lico" aria-hidden="true"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="f2-lt"><span class="f2-ltt">${esc(d.name)}</span><small>${f2Sub(d,x)}</small>${live?`<span class="f2-bar" aria-hidden="true"><i style="width:${f2Pct(d).toFixed(1)}%"></i></span>`:''}</span><span class="f2-lamt">${money(d.balance)}</span><span class="chev" aria-hidden="true">›</span></button>`;}
++/* ===== F2-LISTA:fin ===== */
+ function vToday(){
+   const mp=monthPayments(),pend=mp.filter(x=>!x.paid),next=pend[0],nPaid=mp.length-pend.length,live=S.debts.some(d=>d.balance>.005);
+   const free=freeCash(),h=hoursFloor(),td=S.debts.reduce((s,d)=>s+(d.type==='cuotas'?0:d.balance),0),cuoT=totalDebt()-td,th=hourly()>0?td/hourly():0; /* spec 6l (D2): las compras a cuotas no entran en las horas de Hoy; sí en Deudas y en el tarrito */
+   /* v7.52 · Hoy A, «primero el pago» (spec 6l A, F4): lo grande es el pago que sigue con un solo botón; la lista del mes queda a un toque (con una deuda, sin puerta a la lista: el recordatorio toma su lugar). La tarjeta grande no se esconde después de «Ya pagué»: es el único lugar de Hoy con el pago que sigue (ronda 1 del adversario); la frase del día sale debajo. Las puertas son la puerta única de door() (spec 6l A, F4) */
+   const listDoor=mp.length>1?door('month',t('focus_list',{n:mp.length})+(nPaid?`<small>${t(nPaid===1?'focus_list_paid1':'focus_list_paid',{n:nPaid})}</small>`:'')):mp.length===1&&live?door('reminders',t('rem_btn_one')):''; /* M1 del adversario de Hoy A: con la única deuda ya en ₡0 no hay nada que recordar (el .ics sale vacío y decía «Primero anotá tus deudas.»): sin puerta */
+-  const focus=next?`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="big">${money(next.amount)}</div><p class="linea">${esc(next.d.name)}<br>${t('focus_body',{day:ordDay(dueThisMonth(next.d))})}</p><button class="btn wide" data-action="pay" data-id="${esc(next.d.id)}" data-amount="${Math.round(next.amount)}">${t('paid_btn')}</button>${listDoor}</div>`
+-    :`<div class="focus-card"><span class="card-art">${art('sunrise')}</span><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${t('focus_done_t')}</div><p class="focus-body">${t('focus_done_b',{total:money(mp.reduce((s,x)=>s+(x.paid?x.paidTotal:x.amount),0)),payday:ordDay(paydays().next.getDate())})}</p>${listDoor}</div>`;
++  /* G3 · la banda (la ventana de F3, que se encoge al bajar) lleva el próximo pago: rótulo, monto y «Tarjeta BAC · Toca pagar el 5.»; no se toca. «Ya pagué» va justo debajo, del color normal (--cta), con la puerta a la lista del mes. */
++  const mAmt=next?money(next.amount):'',
++    bandIn=`<span class="f3-art" aria-hidden="true"><span class="f3-pic">${art('sunrise')}</span></span><span class="f3-txt"><span class="eyebrow">${t('eb_next')}</span>${next?`<span class="big">${mAmt}</span><span class="linea"><span class="ln">${esc(next.d.name)}</span><span class="ld"> · ${t('focus_body',{day:ordDay(dueThisMonth(next.d))})}</span></span>`:`<span class="big g3-done">${t('focus_done_t')}</span>`}</span>`;
++  const band=`<div class="f3-band g3-hoy${mAmt.length>9?' f3-long':''}" id="payCard">${bandIn}</div>`;
++  const focus=`<div class="g3-pay">${next?`<button class="btn wide" data-action="pay" data-id="${esc(next.d.id)}" data-amount="${Math.round(next.amount)}">${t('paid_btn')}</button>`:`<p class="focus-body">${t('focus_done_b',{total:money(mp.reduce((s,x)=>s+(x.paid?x.paidTotal:x.amount),0)),payday:ordDay(paydays().next.getDate())})}</p>`}${listDoor}</div>`;
+   const ce=cuoEnding(),cuo=ce.length?`<section class="card" id="cuoCard"><div class="eyebrow">${t('cuo_eb')}</div><p class="body">${t(ce.length===1?'cuo_end_one':'cuo_end_many',{n:ce.length,name:esc(ce[0].name),names:ce.map(d=>esc(d.name)).join(', '),month:monthName((today().getMonth()+1)%12),amount:money(ce.reduce((s,d)=>s+d.min,0))})}</p></section>`:'';
+   /* la tarjeta chica del nombre, una sola vez, cuando no hay nombre (spec 6l A, F2 · D2) */
+   const nameCard=!S.name&&!S.nameAsked?`<section class="card" id="nameCard"><label for="hName">${t('ob_name_q')}</label><input id="hName" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="done"><div class="btnrow"><button class="btn small" data-action="name-save">${t('name_ok')}</button><button class="btn soft small" data-action="name-later">${t('name_later')}</button></div></section>`:'';
+-  return `<h1>${S.name?t('hello_name',{name:esc(S.name)}):t('hello')}</h1><p class="lead">${t('today_is',{date:fmtDate(today())})}</p>${door('tour',t('ct_help'),'how',' data-tt="today"')}
+-  ${nameCard}${focus}
+-  ${live?`<section class="card fila" id="extraCard">${door('extra',t('extra_door'))}</section>`:''}${cuo}
+-  <section class="card" id="hoursCard"><div class="eyebrow">${t('eb_hours')}</div><p class="dato"><span data-roll="${Math.round(th)}">${hrs(th)}</span> h</p><p class="money">${money(td)} · ${t('hours_sub',{hourly:money(hourly())})}</p>${cuoT>.005?`<p class="hint" style="margin-bottom:10px">${t('hours_cuo',{amount:money(cuoT)})}</p>`:''}${(a=>a?`<p class="body" style="margin:-4px 0 14px">${t('apr_note',{rate:esc(a.apr)})}</p>`:'')(S.debts.find(d=>d.balance>.005&&aprAssumed(d)))}
+-    <div class="runway"><span>${t('hours_home_l')}</span><strong class="ok"><span data-roll="${Math.round(h)}">${hrs(h)}</span> h</strong></div>${td+cuoT>.005?door('total',t('hours_open')):''}</section>
+-  <section class="card" id="untilCard"><span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('eb_until')}</div>
+-    ${!(S.essentials>0)?`<p class="dato">${t('until_need_ess')}</p>${door('ess',t('until_add_ess'))}`:`<p class="dato">${free>=0?t('until_left',{amount:money(free),payday:ordDay(paydays().next.getDate())}):t('r_h_short',{amount:money(-free)})}</p>${door('until',t('until_open'))}`}</section>
++  return `<h1>${S.name?t('hello_name',{name:esc(S.name)}):t('hello')}</h1><p class="lead">${t('today_is',{date:fmtDate(today())})}</p>
++  ${band}${focus}
++  <div class="e1-duo"><section class="card mini" id="hoursCard"><div class="eyebrow">${t('eb_hours')}</div><p class="num"><span data-roll="${Math.round(th)}">${hrs(th)}</span> h</p><p class="sub"></p>${td+cuoT>.005?door('total',t('hours_open')):''}</section>
++  <section class="card mini" id="untilCard">${!(S.essentials>0)?`<div class="eyebrow">${t('eb_until')}</div><p class="num"></p><p class="sub">${t('until_need_ess')}</p>${door('ess',t('until_add_ess'))}`:free>=0?`<div class="eyebrow">${t('eb_until')}</div><p class="num">${money(free)}</p><p class="sub">${t('r_left',{payday:ordDay(paydays().next.getDate())})}</p>${door('until',t('until_open'))}`:`<div class="eyebrow">${t('mn_short')}</div><p class="num">${money(-free)}</p><p class="sub"></p>${door('until',t('until_open'))}`}</section></div>
++  ${live?`<div class="f3-row" id="extraCard">${door('extra',t('extra_door'))}</div>`:''}${cuo}${nameCard}
+   ${stepsHTML()}
+ 
+-  ${justPaid?`<section class="tip-card" id="tipCard"><span class="card-art">${art('mug')}</span>${(tp=>`<div class="eyebrow">${t(tp.k==='s'?'tip_eb_s':tp.k==='v'?'tip_eb_v':'tip_eb')}</div><p class="body">${tp.txt}</p>`)(tipOfDay())}</section>`:''}`;
++  ${justPaid?`<section class="tip-card" id="tipCard"><span class="card-art">${art('mug')}</span>${(tp=>`<div class="eyebrow">${t(tp.k==='s'?'tip_eb_s':tp.k==='v'?'tip_eb_v':'tip_eb')}</div><p class="body">${tp.txt}</p>`)(tipOfDay())}</section>`:''}
++  ${door('tour',t('ct_help'),'how f3-end',' data-tt="today"')}`;
+ }
+ /* la lista del mes, en su hoja: las mismas filas que salen del motor (monthPayments) y el recordatorio del calendario */
+ function shMonth(){const mp=monthPayments();if(!mp.length)return;
+@@ -1594,9 +1738,10 @@
+     /* v7.29 · cuál queda en cero primero con cada camino (6e8 B) */
+     if(!cuoT&&!(cuoN>0&&hot<=1)&&rank(S.debts,'snowball').join()!==rank(S.debts,'avalanche').join()&&A.ok&&Sn.ok){const fS=firstToFall(S.debts,Sn,'snowball'),fA=firstToFall(S.debts,A,'avalanche'),m1=fS?t('wi_months',{n:Sn.payoff[fS.id]}):'',m2=fA?t('wi_months',{n:A.payoff[fA.id]}):'';
+       if(fS&&fA)cmp+=' '+(fS===fA?t('cmp_first_same',{name:esc(fS.name),m1,m2}):t('cmp_first',{a:esc(fS.name),m1,b:esc(fA.name),m2}));}}
+-  return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>${door('tour',t('ct_help'),'how',' data-tt="debts"')}
++  return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>
+   ${needsPlan()?`<div class="focus-card" id="wizBanner"><span class="card-art">${art('cards')}</span><div class="eyebrow">${t('st_plan_t')}</div><p class="focus-body">${t(S.debts.some(isOnbDebt)&&!S.debts.some(d=>!isOnbDebt(d)&&d.balance>.005)?'wz_banner':'st_plan_b')}</p><button class="btn small" data-action="wiz-open">${t('wz_start')}</button></div>`:''}
+-  <section class="card" id="totalCard"><span class="card-art">${art('hourglass')}</span><div class="eyebrow">${t('eb_total')}</div><div class="big">${money(total)}</div>${S.debts.length>1?`<p class="money">${t('debts_hero',{count:S.debts.length})}</p>`:''}${total>.005?door('total',t('tot_open')):''}</section>
++  <section class="f3-total" id="totalCard"><div class="eyebrow">${t('eb_total')}</div><div class="big" style="--n:${money(total).length}">${money(total)}</div><div class="f3-total-row">${S.debts.length>1?`<p class="money">${t('debts_hero',{count:S.debts.length})}</p>`:''}${total>.005?door('total',t('tot_open')):''}</div></section>
++  ${f2Deudas()}
+   <section class="card" id="planCard"><div id="planHead"><div class="eyebrow">${t('plan_h')}</div><div class="big">${money(S.budget)}</div><p class="money">${t('per_month')}</p>
+     ${live&&extra>=0&&!under?`<div class="brk receipt" id="planSum">${brkRow(t(one?payKey('row_mins',one):'wz5_row_mins'),money(m))}${brkRow(t('row_more'),money(extra))}${brkRow(t('wz5_row_total'),money(S.budget),'tot')}</div>`:''}<p class="body">${budgetLine}</p></div>${order?`<p class="body" id="planOrder">${order}</p>`:''}
+     <div class="eyebrow" style="margin-top:18px">${t('plan_first_eb')}</div>
+@@ -1605,10 +1750,7 @@
+     ${door('method-info',t('why_order_door'))}
+     ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="dhist" data-id="${esc(x.d.id)}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):(x.clears?t('plan_split_zero'):x.amount>dueMin(x.d)?t(payKey('pay_more',x.d),{min:money(dueMin(x.d)),more:money(x.amount-dueMin(x.d))}):t(payKey('pay_w',x.d)))+' · '+t('due_on',{day:ordDay(dueThisMonth(x.d))})}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B),n:split.length})}</p>`:''}
+     <div class="btnrow col"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
+-  <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
+-    ${S.debts.filter(d=>d.type!=='cuotas').map(d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${t(payKey('min_mo',d),{min:money(d.min),apr:esc(d.apr)})} · ${t('due_day',{day:ordDay(d.due)})}`:t('dh_zero')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('')}
+-    ${(cu=>cu.length?`<div class="eyebrow" id="cuoGroup" style="margin-top:18px">${(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cu.reduce((s,d)=>s+(d.balance>.005?dueMin(d):0),0))}</div>${cu.map(d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${t('cuo_row',{cuota:money(d.min),n:cuoLeft(d)})} · ${t('due_day',{day:ordDay(d.due)})}`:t('cuo_done')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('')}`:'')(S.debts.filter(d=>d.type==='cuotas'))}
+-    <button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button></section>`;
++  ${door('tour',t('ct_help'),'how f3-end',' data-tt="debts"')}`;
+ }
+ 
+ /* v7.25 · ahorro de emergencia: marcas de 1, 2 y 3 meses; entradas y salidas (se anotan desde esta versión; lo de antes es «Lo que ya tenías») */
+@@ -1663,8 +1805,7 @@
+ function moneyTop(){const e=S.essentials,free=freeCash(),pd=paydays(),wk=weekAmount();
+   let top;
+   if(!(e>0))top=`<section class="card" id="moneyCard"><span class="card-art">${art('wallet')}</span><div class="eyebrow">${t('mn_left_eb')}</div><p class="body">${t('until_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button></section>`;
+-  else top=`<section class="card" id="moneyCard"><span class="card-art">${art('wallet')}</span><div class="eyebrow">${free>=0?t('mn_left_eb'):t('mn_short')}</div><div class="big">${money(Math.abs(free))}</div>
+-    ${wk>0?`<p class="body" id="mnWeek">${t('mn_week',{week:money(wk)})}</p>`:''}${door('until',t('mn_see'))}</section>`; /* v7.34 · simple (pedido de Wilmer): número, una línea y el enlace; lo demás está en el recibo */
++  else top=`<button class="f3-band f3-mesa${money(Math.abs(free)).length>9?' f3-long':''}" id="moneyCard" data-action="until"><span class="f3-art" aria-hidden="true"><span class="f3-pic">${art('wallet')}</span></span><span class="f3-txt"><span class="eyebrow">${free>=0?t('mn_left_eb'):t('mn_short')}</span><span class="big">${money(Math.abs(free))}</span></span><span class="f3-chev" aria-hidden="true">›</span></button>${wk>0?`<p class="body f3-week" id="mnWeek">${t('mn_week',{week:money(wk)})}</p>`:''}`; /* v7.34 · simple (pedido de Wilmer): número, una línea y el enlace; lo demás está en el recibo */
+   const live=S.debts.filter(d=>d.balance>.005),mp=live.length?monthPayments():[],debtsDone=mp.length>0&&mp.every(x=>x.paid)&&mp.reduce((a,x)=>a+(x.paidTotal||0),0)>=Math.round(S.budget)-.5;
+   const fm0=S.fund.monthly||0,since=localISO(pd.last),fundDone=(ap=>fm0>0?ap>=fm0-.5:ap>0)(fundLog().filter(x=>x.amount>0&&x.date>=since).reduce((a,x)=>a+x.amount,0)),ym=yearlyMonthly(),fm=S.fund.monthly||0;
+   const row=(act,lab,sub,amt,done)=>`<button class="row-btn${done?' ok':''}" ${act}><div class="name">${lab}<small>${sub}</small></div><div class="amt">${amt}</div><span class="chev">›</span></button>`;
+@@ -1683,7 +1824,7 @@
+   let goalLine='';if(f>=goal&&goal>0)goalLine=t('sav_goal_done');else if(e>0&&nxt){const miss=Math.ceil(nxt[0]-f);const n=S.fund.monthly>=1?Math.ceil(miss/S.fund.monthly):Infinity,d=today();d.setDate(1);if(n<=600)d.setMonth(d.getMonth()+n); /* v7.50 · con ₡0,01 al mes o una meta enorme salía «undefined NaN» o un año de 5 cifras (g4-A4, g5-A4): más de 50 años se dice como sin monto al mes */
+     if(n<=600&&isFinite(d.getTime()))goalLine=t('sav_goal',{missing:money(miss),monthly:money(S.fund.monthly),when:t('date_my_plain',{month:monthName(d.getMonth()),year:d.getFullYear()}) /* v7.51 · R2-10 */});else goalLine=t('sav_goal_nomo',{missing:money(miss)});}
+   const ym=yearlyMonthly(),ag=S.aguinaldo;let agi='';if(ag>0){const toFund=Math.min(Math.max(0,goal-f),Math.round(ag*.5)),tg=targetDebt(),toDebt=tg?Math.min(tg.balance,Math.round((ag-toFund)*.7)):0,you=ag-toFund-toDebt;agi=t('agui_plan',{amount:money(ag),fund:money(toFund),debt:money(toDebt),name:tg?esc(tg.name):'—',you:money(you)});}
+-  return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p>${door('tour',t('ct_help'),'how',' data-tt="savings"')}
++  return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p>
+   ${moneyTop()}
+   <section class="card" id="fundCard"><span class="card-art">${art('piggy')}</span><div class="eyebrow">${t('eb_fund')}</div><div class="big">${money(f)}</div><p class="money">${f>0&&e>0?t('sav_months',{months:monthsText(months)}):f>0?'':t('sav_hero_zero')}</p>
+     ${e>0?`<div class="bar fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}<div class="runway"><span>${t(nxt?nxt[1]:'goal_done')}</span><strong>${money(Math.ceil(nxt?nxt[0]:goal))}</strong></div>`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
+@@ -1693,7 +1834,8 @@
+     ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${gone?t('yv_once'):t('per_mo_amt',{amount:money(y.amount/12)}) /* v7.51 · R2-10 · R6-06 */}</small></div><span class="chev">›</span></button>`;}).join('')}
+     <button class="add" data-action="yearly" data-id="">+ ${t('add_yearly')}</button></section>
+   <section class="card"><span class="card-art">${art('wings')}</span><div class="eyebrow">${t('agui_h')}</div><h2>${t('agui_t')}</h2><p class="body">${t('agui_sub')}</p>
+-    <label for="agui">${t('agui_amount')}</label><input inputmode="numeric" id="agui" value="${esc(ag?fmtIn(ag):'')}">${agi?`<p class="body" style="margin-top:14px">${agi}</p>`:''}</section>`;
++    <label for="agui">${t('agui_amount')}</label><input inputmode="numeric" id="agui" value="${esc(ag?fmtIn(ag):'')}">${agi?`<p class="body" style="margin-top:14px">${agi}</p>`:''}</section>
++  ${door('tour',t('ct_help'),'how f3-end',' data-tt="savings"')}`;
+ }
+ 
+ function vProgress(){
+@@ -1760,7 +1902,7 @@
+ /* v7.29 · recorrido nuevo (6e8 B/C): 4 tarjetas en Hoy una sola vez, y 2 consejos la primera vez que se abre cada otra pestaña.
+    Una ventana oscurece todo menos lo que dice el texto; la tarjeta va del lado contrario y nunca tapa las pestañas. Nunca pide tocar algo que cambie datos. */
+ const TIPS={
+-  today:()=>[{sel:'#hoursCard',t:'ct_today1_t',b:'ct_today1_b'},{sel:'#view [data-action=pay]',alt:'.focus-card',t:'ct_today2_t',b:'ct_today2_b'},{sel:'#untilCard',t:'ct_today3_t',b:S.essentials>0?'ct_today3_b':'ct_today3n_b'},{sel:'.tabs [data-tab=debts]',t:'ct_today4_t',b:'ct_today4_b'}],
++  today:()=>[{sel:'#hoursCard',t:'ct_today1_t',b:'ct_today1_b'},{sel:'#view [data-action=pay]',alt:'#payCard',t:'ct_today2_t',b:'ct_today2_b'},{sel:'#untilCard',t:'ct_today3_t',b:S.essentials>0?'ct_today3_b':'ct_today3n_b'},{sel:'.tabs [data-tab=debts]',t:'ct_today4_t',b:'ct_today4_b'}],
+   /* spec 6l G · «Tu plan» ilumina la cajita (#planHead: de «TU PLAN» a «Pagás…», ronda 2), no solo el monto (mark: lo que se destaca adentro); «Lo que te queda» la tarjeta entera: su texto habla de la línea de la semana */
+   debts:()=>S.debts.filter(d=>d.balance>.005).length>1?[{sel:'#planHead',alt:'#planCard',mark:'.big',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#planOrder',t:'ct_debts2_t',b:'ct_debts2_b'}]:[{sel:'#planHead',alt:'#planCard',mark:'.big',t:'ct_debts1_t',b:'ct_debts1_b'},{sel:'#view [data-action=whatif]',t:'ct_debts2one_t',b:'ct_debts2one_b'}],
+   savings:()=>[{sel:'#moneyCard',t:'ct_mn1_t',b:S.essentials>0?'ct_mn1_b':'ct_mn1n_b'},{sel:'#payOrder .row-btn',alt:'#payOrder',t:'ct_mn2_t',b:'ct_mn2_b'}], /* v7.34 · Tu plata (6e9 B) */
+@@ -1910,13 +2052,16 @@
+ /* spec 6l A (F2) · «Más abajo»: solo arriba de la pantalla, si queda página por ver con algún botón fuera de la vista, y nunca encima de nada que se toque.
+    Se va apenas bajás y vuelve si regresás arriba. Tocarla baja más o menos media pantalla. */
+ var cueT=null;function cueSoon(ms){clearTimeout(cueT);cueT=setTimeout(()=>{cueCheck();cueT=setTimeout(cueCheck,900);},ms==null?150:ms);} /* se mira dos veces: los números que ruedan y el arte pueden mover la página */
+-function cueCheck(){const c=$('moreCue');if(!c)return;const off=()=>{c.hidden=true;c.style.visibility='';};if(tourI>=0||sheetOpen()||askOpen()||window.scrollY>24)return off();
++/* spec 6l D2 · «Más abajo» se va sola a los 6,5 s y no vuelve en esa pantalla. El reloj cuenta desde la primera vez que sale en esa pantalla; bajar y subir no lo reinicia; si un render deja la misma pestaña (tema, idioma, otro teléfono) sigue el mismo reloj; al salir de la pantalla y volver, cuenta de nuevo. Con una hoja abierta que se cumple, al cerrarla ya no sale. */
++var cueK='',cueGone=false,cueArm=null;
++function cueKey(){return String(tab)+(onb()?'|onb'+onbStep:'')+(wiz?'|wiz'+wiz.step:'');}
++function cueCheck(){const c=$('moreCue');if(!c)return;const off=()=>{c.hidden=true;c.style.visibility='';};const kk=cueKey();if(kk!==cueK){cueK=kk;cueGone=false;clearTimeout(cueArm);cueArm=null;}if(cueGone||tourI>=0||sheetOpen()||askOpen()||window.scrollY>24)return off();
+   const tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,vb=innerHeight-tbh;if(document.documentElement.scrollHeight-(window.scrollY+innerHeight)<24)return off();
+   const all=[...document.querySelectorAll('#view button,#view input,#view select,#view textarea,#view a[href],#view [data-action],#view [role=button]')].map(e=>{const q=e.getBoundingClientRect();q.box=!/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.tagName)&&q.height>100;return q;}).filter(q=>q.width>0&&q.height>0);
+   if(!all.some(q=>q.bottom>vb+1))return off();
+   /* lo que se toca y se ve; una tarjeta entera que se toca (no un botón, más de 100 px de alto) no cuenta: se puede tocar en otro lado. Si abajo hay un botón, la píldora sube hasta un hueco libre en la parte de abajo de la pantalla; si no hay hueco, no sale */
+   const hit=all.filter(q=>!q.box&&q.bottom>0&&q.top<vb).concat([...document.querySelectorAll('#wBudgetR .brk-note')].map(e=>e.getBoundingClientRect()).filter(q=>q.width>0&&q.height>0&&q.bottom>0&&q.top<vb)); /* revisión de v7.55 (revisor-iphone 2) · la frase del paso 2 («Con {need} al mes…») tampoco se tapa */$('moreCueT').textContent=t('more_below');const was=c.hidden;if(was){c.style.visibility='hidden';c.hidden=false;}
+-  const r=c.getBoundingClientRect(),h=r.height,M=4,lim=vb*.6;for(let y=vb-14;y-h>=lim;y-=6){const y0=y-h;if(!hit.some(q=>q.bottom>y0-M&&q.top<y+M&&q.right>r.left-M&&q.left<r.right+M)){c.style.bottom=(innerHeight-y)+'px';c.style.visibility='';return;}}
++  const r=c.getBoundingClientRect(),h=r.height,M=4,lim=vb*.6;for(let y=vb-14;y-h>=lim;y-=6){const y0=y-h;if(!hit.some(q=>q.bottom>y0-M&&q.top<y+M&&q.right>r.left-M&&q.left<r.right+M)){c.style.bottom=(innerHeight-y)+'px';c.style.visibility='';if(!cueArm)cueArm=setTimeout(()=>{if(cueKey()!==cueK)return;cueGone=true;const g=$('moreCue');if(g){g.hidden=true;g.style.visibility='';}},6500);return;}}
+   off();}
+ addEventListener('scroll',()=>{if(window.scrollY>24){const c=$('moreCue');if(c&&!c.hidden)c.hidden=true;}else cueSoon(150);},{passive:true});addEventListener('resize',()=>cueSoon(200));addEventListener('load',()=>cueSoon(100));try{new ResizeObserver(()=>{if(window.scrollY<=24)cueSoon(120);}).observe(document.getElementById('view'));}catch(e){}
+ function tourNudge(){const c=$('tour');if(!c||c.hidden)return;c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');const n=$('tourNext');if(n)n.focus({preventScroll:true});}
+@@ -2689,6 +2834,7 @@
+     case 'tour-skip':endTour(true);break;
+     case 'tour-nudge':tourNudge();break;
+     case 'more-cue':{const tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0;b.hidden=true;window.scrollBy({top:Math.round((innerHeight-tbh)*.6),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});break;}
++    case 'f2list':f2List=!f2List;render(true);{const g=document.getElementById('f2Tog');if(g)g.focus({preventScroll:true});}break; /* F2 · sobres ⇄ lista */
+     case 'until':shUntil();break;
+     case 'month':shMonth();break;
+     case 'name-save':S.name=cleanName(($('hName')||{}).value).slice(0,30);S.nameAsked=true;save();transition(()=>render(true));break;
