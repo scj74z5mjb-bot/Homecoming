@@ -164,7 +164,10 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - Que la suite pase no alcanza: las personas encontraron el doble conteo que ninguna prueba ve. Leer cada valor.
 - Esfuerzo de los agentes (7 oct, con Wilmer): heredan xhigh de la sesión. Lo que más gasta no es el esfuerzo sino los turnos × el tamaño del contexto (el agente H: 232 turnos, ~55 M leídos de caché). Por eso: «high» para trabajos mecánicos (portar, capturar, medir); xhigh para decisiones de diseño (opciones, bienvenida) y para revisores. No está medido: la próxima ronda mecánica con «high» sirve de comparación (tokens y errores que encuentre el revisor).
 - Versiones y fechas de apps: leer el JSON de la ficha de la tienda, no el texto aplanado. En el texto aplanado de la App Store, cada nota de versión queda corrida un lugar. Pasó el 7 oct: F8 «corrigió» dos datos buenos de informes anteriores (Effective Expenses 2026.4.0 y BN Móvil 98.1); lo cazó el escéptico de F8.
-- La herramienta de lectura web resume con otro modelo: lo leído con ella va como [V*], no como [V]. Si la herramienta rechaza un host, se anota como bloqueado; no se rodea con `curl`. F7 lo hizo una vez con `support.google.com`, y la pregunta quedó para Wilmer.
+- La herramienta de lectura web resume con otro modelo: lo leído con ella va como [V*], no como [V]. **Hay dos rechazos distintos:**
+  - **La red no deja pasar** (`curl` da 000 o 403 del proxy): el host está bloqueado. No se rodea y va a la lista para Wilmer.
+  - **La herramienta de lectura rechaza un host que la red deja pasar:** se puede leer con `curl`, y se marca [V] o [curl].
+  - Ejemplo: `support.google.com` lo abrió Wilmer el 6 oct (`hosts-bloqueados.md` de finerd) y el 7 oct `curl` daba 200, pero la herramienta lo rechazaba. F7 lo leyó con `curl` y estaba bien; yo se lo planteé a Wilmer como si fuera rodear un bloqueo, y no lo era.
 - Lo que dice un revisor también se comprueba en el código antes de cambiar el entregable (7 oct: el revisor dijo que la lista del mes en G3 solo se abría desde Hoy; era falso, se copió a la página y lo cazó la segunda pasada).
 
 **Contenedor y archivos**
