@@ -823,7 +823,7 @@ async def p19(nueva, mo):
     ruta = os.path.join(os.path.dirname(os.path.abspath(os.environ['APP'])) if os.environ['APP'].endswith('.html') else os.path.abspath(os.environ['APP']), 'sw.js')
     s = open(ruta, encoding='utf-8').read()
     R['info_cache'] = re.findall(r'homecoming-v7\.\d+', s)
-    R['ok_sw_cache_v7_58'] = 'homecoming-v7.58' in s and 'homecoming-v7.57' not in s
+    R['ok_sw_cache_v7_58'] = bool(re.search(r'homecoming-v7\.(58|59|[6-9]\d)', s)) and 'homecoming-v7.57' not in s   # v7.59: el caché sube con cada versión, así que esta prueba acepta v7.58 o una posterior (no la de antes de v7.58)
     return R
 
 
