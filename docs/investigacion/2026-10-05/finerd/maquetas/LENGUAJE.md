@@ -61,6 +61,15 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
 - **Rótulos de las demás tarjetas** (LO QUE TE QUEDA, TU MES, AHORRO DE EMERGENCIA…): siguen en mayúscula hasta que Wilmer diga otra cosa.
 - **Letra del iPhone (tamaño de texto):** hoy la app no lo sigue. ¿Debería?
 
+### Del inventario de v7.57 (7 oct; `imagenes/inventario-v757-1..4.jpg`)
+Con las reglas decididas, a las hojas y pantallas que faltan les toca poco: sobre todo alinear las flechitas. El cambio grande depende de estas preguntas:
+- **Datos en cajitas:** los bloques de 2 a 4 números, como los totales del historial de una deuda, el camino o «Tenés hoy» del ahorro. ¿Van en cajitas 2 × 2, como en Hoy? Recomendado: sí en esos. «Sus datos», que se edita con «Cambiar», sigue como lista.
+- **Arte en las hojas:** ¿sigue chico, arriba a la derecha, o va en franja como en Hoy? Recomendado: chico. Las hojas son tareas, y la franja empuja los campos hacia abajo.
+- **Barras de avance** (camino, álbum, ahorro): ¿más grandes, como la dona?
+- **«Ya pagué» en «Pagos de este mes»:** son pastillas azul claro con las mismas palabras que el botón albaricoque de Hoy. Recomendado: albaricoque, porque es la misma acción con las mismas palabras.
+- **«Atrás»:** Ajustes y Armá tu plan lo llevan arriba («‹ Atrás»); la hoja del respaldo lo lleva abajo, como botón grande. Recomendado: «‹ Atrás» arriba en todas.
+- **Flechitas en «Pagos de este mes»:** van pegadas al nombre de la deuda («Tarjeta BAC ›»), no en la línea de 347.
+
 ## Cómo se mide (aprendido)
 
 - **iPhone con la app instalada:** 47 px arriba (barra de estado) y 34 abajo (rayita), según los valores de Apple; no medidos en un teléfono. Las capturas sin esas barras se rotulan como tales.
