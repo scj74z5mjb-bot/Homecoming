@@ -240,6 +240,8 @@ async def op_pay(pg, e, M, extra=False):
         if tot <= 0:
             tot = 1000 if M.cur == '₡' else 10
         ty = 'loan' if kind == 'onb' else [d for d in M.own if d['id'] == did][0]['type']
+        if ty == 'cuotas':
+            tot = min(tot, bal)   # v7.58 · arreglo 9 (6l S): en una compra a cuotas «Ya pagué» no deja anotar más que el saldo (la hoja avisa y no guarda)
         it = 0 if r.random() < .6 or ty == 'cuotas' else rnd_amount(r, M.cur, 0, tot * .3)
         await pg.evaluate("""a=>{H.click('pay',{id:a.id,amount:a.t});if(document.getElementById('pInt'))H.set('pInt',a.i);H.q('[data-action=pay-confirm]');}""", {'id': did, 't': s(tot), 'i': s(it)})
         await wait(pg, 320); await close_sheets(pg)
@@ -543,10 +545,10 @@ async def op_wiz(pg, e, M):
         if w4['useneed'] is not None:
             e.D('paso4_need', app=w4['useneed'], budget=budget)
             await pg.evaluate("H.q('[data-action=wiz-use-need]')"); await wait(pg, 20)
-        if r.random() < .3 and await pg.evaluate("!!document.querySelector('.wiz [data-action=wiz-pick]')"):
-            await pg.evaluate("H.q('.wiz [data-action=wiz-pick]')"); await wait(pg, 10)
-        method = await pg.evaluate("wiz.pick")
-        await pg.evaluate("H.q('.wiz [data-action=wiz-choose]')"); await wait(pg, 20)
+        # v7.58 · D5: un botón por camino; el segundo es el otro camino y un toque lo elige
+        otro = r.random() < .3 and await pg.evaluate("document.querySelectorAll('.wiz [data-action=wiz-choose]').length>1")
+        method = await pg.evaluate("document.querySelectorAll('.wiz [data-action=wiz-choose]')[%d].dataset.m" % (1 if otro else 0))
+        await pg.evaluate("document.querySelectorAll('.wiz [data-action=wiz-choose]')[%d].click()" % (1 if otro else 0)); await wait(pg, 20)
         e.L(f"  paso 4: {method}")
     else:
         method = await pg.evaluate("wiz.method")

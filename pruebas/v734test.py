@@ -72,7 +72,7 @@ async def main():
     R['ess_examples']='pulpería' in te and 'ya están en Deudas' in te and 'lo de vez en cuando' in te
     await pg.evaluate("closeSheet(true);shSettings('sSal')"); await w(pg); R['settings_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#sheetBody')
     await pg.evaluate("closeSheet(true)")
-    ics=await pg.evaluate("remindersICS()"); R['ics_payday']='UID:homecoming-payday' in ics and 'Hoy te pagan' in ics and ics.count('BEGIN:VEVENT')==await pg.evaluate("S.debts.filter(d=>d.balance>0).length")+1
+    ics=await pg.evaluate("remindersICS()"); R['ics_payday']='UID:homecoming-payday' in ics and 'SUMMARY:Día de pago' in ics and ics.count('BEGIN:VEVENT')==await pg.evaluate("S.debts.filter(d=>d.balance>0).length")+1
     await pg.evaluate("S.tips={debts:1,progress:1,savings:true};save();tab='today';render()"); await w(pg)
     await pg.evaluate("tab='savings';render();tipsMaybe()"); await w(pg,1500)
     R['new_tips_even_if_old_seen']='Lo que te queda' in await pg.evaluate("(document.getElementById('tour')||{}).innerText||''")

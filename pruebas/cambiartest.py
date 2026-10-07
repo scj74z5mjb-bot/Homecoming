@@ -204,10 +204,9 @@ async def armar(P, deudas=(TARJ, PREST), mas=200000, eleccion=None, desde='today
     await pg.wait_for_timeout(350)
     p = await P.paso()
     if p == 4:
-        if eleccion == 'otra':
-            await pg.click('#view [data-action=wiz-pick]')
-            await pg.wait_for_timeout(300)
-        await pg.click('#view [data-action=wiz-choose]')
+        # v7.58 · D5: un botón por camino; un toque elige y pasa al paso 5 (el primero es el tuyo o el sugerido; el segundo, el otro camino)
+        bs = pg.locator('#view [data-action=wiz-choose]')
+        await (bs.nth(1) if eleccion == 'otra' and await bs.count() > 1 else bs.first).click()
         await pg.wait_for_timeout(300)
     ok(await P.espera(5) == 5, 'armar: no llegó al paso 5', **await P.contexto())
     return p == 4   # había elección de camino
@@ -639,14 +638,13 @@ async def c13_el_camino_elegido_no_se_pierde(b):
         await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(400)
         ok(await P.paso() == 4, 'no hay elección de camino', **await P.contexto())
         sugerido = await pg.evaluate("document.querySelector('#view [data-action=wiz-choose]').dataset.m")
-        puerta = await pg.locator('#view [data-action=wiz-pick]').count()
-        info['sugerido'] = sugerido; info['hay_puerta_a_la_otra'] = puerta
-        ok(puerta == 1, 'con estos dos órdenes distintos tiene que haber una fila-puerta a la otra', puerta=puerta)
-        await pg.click('#view [data-action=wiz-pick]'); await pg.wait_for_timeout(350)
-        elegido = await pg.evaluate("document.querySelector('#view [data-action=wiz-choose]').dataset.m")
+        botones = await pg.locator('#view [data-action=wiz-choose]').count()
+        info['sugerido'] = sugerido; info['botones'] = botones
+        ok(botones == 2, 'con estos dos órdenes distintos tiene que haber un botón por camino (v7.58, D5)', botones=botones)
+        elegido = await pg.evaluate("document.querySelectorAll('#view [data-action=wiz-choose]')[1].dataset.m")
         info['elegido'] = elegido
-        ok(elegido != sugerido, 'la fila-puerta no cambió el camino', sugerido=sugerido, elegido=elegido)
-        await pg.click('#view [data-action=wiz-choose]'); await pg.wait_for_timeout(350)
+        ok(elegido != sugerido, 'el segundo botón no es el otro camino', sugerido=sugerido, elegido=elegido)
+        await pg.locator('#view [data-action=wiz-choose]').nth(1).click(); await pg.wait_for_timeout(350)
         ok(await P.espera(5) == 5, 'no llegó al 5', **await P.contexto())
         base = await P.l5(); info['filas_base'] = [(r['name'], r['amt']) for r in base['rows']]
         await cambiar_a(P, '150000')      # 6l N: ahí mismo, en el 5

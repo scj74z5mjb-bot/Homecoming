@@ -38,7 +38,7 @@ async def main():
         if 'wiz-finish' in acts: await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500); return
         if 'wiz-choose' in acts:
           if await pg.evaluate("!!document.querySelector('.wz-opt.sel')"): await pg.click('.wz-opt.sel .wz-opt-t')
-          else: await pg.click('[data-action=wiz-pick]')
+          else: pass   # v7.58 · D5: ya no hay fila-puerta; el botón de abajo elige
           await pg.click('[data-action=wiz-choose]')
         elif 'wiz-next' in acts: await pg.click('#view [data-action=wiz-next]')
         else: raise AssertionError(('wizard sin salida',acts,await pg.evaluate("wiz&&wiz.step")))

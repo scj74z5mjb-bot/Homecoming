@@ -534,7 +534,7 @@ async def c7(nueva):
 
 
 async def c8(nueva):
-    """(8) el pago al mes de la bienvenida no cambia al quitarla, salvo que quede por debajo de la suma de mínimos (entonces sube a los mínimos)."""
+    """(8) el pago al mes de la bienvenida no cambia al quitarla, salvo que quede por debajo de la suma de mínimos (entonces sube a los mínimos); v7.58 · D8: al agregar una deuda lo de más se queda (nunca baja)."""
     ctx, pg, errs = await nueva(); R = {}
     await bienvenida(pg, '600000', '80000', '900000')
     e = await estado(pg)
@@ -548,14 +548,14 @@ async def c8(nueva):
     R['ok_1ra_pago_se_queda_en_80000'] = e['S']['budget'] == 80000
     R['plan_ui_tras_1ra'] = await plan_ui(pg)
     R['ok_1ra_plan_ui_80000'] = R['plan_ui_tras_1ra'] == 80000
-    await agregar_deuda(pg, 'Préstamo B', '300000', '80000', '20', '20', 'loan')         # suma de mínimos propios: 90 000 > 80 000
+    await agregar_deuda(pg, 'Préstamo B', '300000', '80000', '20', '20', 'loan')         # suma de mínimos propios: 90 000 (v7.58 · D8: más los 30 000 de lo de más)
     e = await estado(pg)
     R['tras_2da'] = {'nombres': nombres(e['S']), 'budget': e['S']['budget']}
-    R['ok_2da_sube_a_los_minimos_90000'] = e['S']['budget'] == 90000
+    R['ok_2da_lo_de_mas_se_queda_120000'] = e['S']['budget'] == 120000   # v7.58 · D8: mínimos 90 000 + los 30 000 de lo de más que dejó la 1ra (antes: sube a los mínimos, 90 000)
     R['plan_ui_tras_2da'] = await plan_ui(pg)
-    R['ok_2da_plan_ui_90000'] = R['plan_ui_tras_2da'] == 90000
+    R['ok_2da_plan_ui_120000'] = R['plan_ui_tras_2da'] == 120000
     await pg.reload(); await esperar(pg, 800)
-    R['ok_recarga_90000'] = (await estado(pg))['S']['budget'] == 90000
+    R['ok_recarga_120000'] = (await estado(pg))['S']['budget'] == 120000
     R['errores'] = errs; await ctx.close(); return R
 
 

@@ -518,7 +518,7 @@ def est_plata(short=False):
 async def tarjeta_hasta(pg):
     """La tarjeta de Hoy con el rótulo «Hasta que te paguen» (por el texto, no por el id)."""
     await ir(pg, 'today')
-    return await pg.evaluate("""()=>{const c=[...document.querySelectorAll('#view .card')].find(s=>{const e=s.querySelector('.eyebrow');return e&&/hasta que te paguen|until payday/i.test(e.innerText)});
+    return await pg.evaluate("""()=>{const c=[...document.querySelectorAll('#view .card')].find(s=>{const e=s.querySelector('.eyebrow');return e&&/hasta que te paguen|hasta tu día de pago|until payday/i.test(e.innerText)});
       if(!c)return null;return {txt:c.innerText.replace(/\\s+/g,' ').trim(),arte:[...c.querySelectorAll('.card-art,img,svg:not(.chev)')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').length}}""")
 
 
