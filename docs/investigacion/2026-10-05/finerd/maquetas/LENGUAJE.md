@@ -42,7 +42,26 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
 12. **Botón principal: albaricoque solo en «Ya pagué» de Hoy.** El resto de los botones principales sigue azul (opción A). Consecuencia aceptada: la hoja que abre «Ya pagué» tiene «Anotar el pago» en azul.
     - «hoy - a».
 13. **«¿Cómo funciona esta pantalla?» va al final de cada pestaña.** En Hoy lo aprobó Wilmer (ajuste de G2). En las otras pestañas se aplica por coherencia, y hay que confirmarlo con él.
-14. **Rechazado:**
+15. **«Ya pagué» en albaricoque en toda la app** (reemplaza al 12): es el único botón con resaltado. Los demás botones principales siguen azules.
+    - «el boton de ya pague en albaricoque me gusta, mantengamoslo system wide, es el unico con un highlight».
+16. **En las hojas, el arte va chico, nunca en franja.** «Hoja» (en inglés *bottom sheet*) es lo que sube desde abajo, como «Ya pagué» o «Lo básico». La franja se queda solo en las tarjetas grandes de las pestañas.
+    - «innecesario poner las imagenes tan grandes en estos toast o tabs».
+17. **Franja también en Deudas,** en la tarjeta «Debés en total», como en Tu plata. Con el velo lleno donde empieza el texto, para que el contraste llegue a 4,5:1.
+    - «me gusta esto de la imagen, entonces podríamos agregarlo a deudas también que veo que no lo aplicaste».
+18. **Cajitas aprobadas en las hojas:**
+    - el historial de una deuda: «esa otra de la deuda me gusta mucho como se ve»;
+    - entradas y salidas: «todo bien»;
+    - ¿Y si…?: «me encanta como se ve».
+    
+    En las hojas van celestes (`--accent-soft`); en las pestañas, blancas. Además, «Sus datos» de un gasto del año pasa a cajitas: «la cajita de marchamo está muy para abajo no sigue el diseño de cajitas».
+19. **Menos texto aprobado en todas las hojas, la bienvenida y Armá tu plan**, salvo «¿Cuál me conviene?», que queda como en la v7.57.
+    - «los textos reducidos todos queda super».
+    - «la de cual me conviene no necesita cambios».
+20. **Ajustes en una sola página.** Lo de «Más» (moneda, datos de ejemplo, archivos, recorrido) va adentro de Ajustes. Solo sale a una hoja lo que pide interacción directa: escribir un valor, el flujo de la clave del respaldo o confirmar un borrado. Ajustes en grande, como está.
+    - «todo lo de ajustes debería de quedar a una sola página, excepto si hay necesidad de una interacción directa con lo principal».
+    - «ajustes queda bien así en grande».
+21. **La hoja «Ya pagué» se rediseña** («hay algo que no me cierra… intentemoslo y si no lo dejamos como tal»). Además, «el resto» se cambia por una frase más clara: «solo el resto no es muy claro ni para mí». Es el único «resto» de la app (`pay_hint`).
+22. **Rechazado:**
    - Las horas como cifra gigante en Hoy (ronda F).
    - Los «sobres» del BCR como dirección de diseño: fue un comentario, no un pedido.
    - Los porcentajes dentro del aro de la dona: con los colores de ahora no se leen.
@@ -56,6 +75,10 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
   
   Hoy solo están en la hoja de cada deuda o en ninguna parte.
 - **Cajita de ahorro con ₡0:** hoy abre una lista vacía.
+- **Barras de avance:** hoy de 14 px. Wilmer: «la barrita a 18 px es bien, tal vez a 14 o queda rara?». Hay que mostrar 12, 14 y 18.
+- **¿«Ya lo pagué» (gasto del año) y «Anotar el pago» (la hoja de «Ya pagué») también en albaricoque?**
+- **Bienvenida:** opina después del research. «me gustó es ver la casa más grande, tengo el sentimiento que le falta mas arte».
+- **El tarrito como compañero de la persona**, el arte nuevo del camino («el del hoodie creo que no promete tanto… algo tico no suena mal») y el dibujo chico de las hojas («hay arte muy lindo que no me gustaría perder»): van al research.
 - **¿Cajitas 2 × 2 también en Tu plata y Progreso?** Por ejemplo «Lo que te queda» y «Por semana» en Tu plata. No se han hecho: hay que preguntar.
 - **El tarrito de Progreso** sigue grande; no se recorta en franja, porque es arte aprobado y se llena por niveles.
 - **Rótulos de las demás tarjetas** (LO QUE TE QUEDA, TU MES, AHORRO DE EMERGENCIA…): siguen en mayúscula hasta que Wilmer diga otra cosa.
