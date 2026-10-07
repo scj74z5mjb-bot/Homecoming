@@ -1,0 +1,1 @@
+{"maqueta": "F3", "casos": 18, "fallas": [], "errores_consola": [], "borde_del_2.º_sobre_que_asoma_px": {"320": 26, "360": 33, "390": 38}}

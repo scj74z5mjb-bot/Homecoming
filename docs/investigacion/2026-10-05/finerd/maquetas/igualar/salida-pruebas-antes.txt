@@ -1,0 +1,111 @@
+{
+ "contra": "ANTES (orig)",
+ "resumen": {
+  "cajitas-existen": "4/12",
+  "cajitas-sin-horas-a-casa": "4/4",
+  "cajita-boton-entero": "8/8",
+  "cajitas-textos": "4/4",
+  "hasta-el-24-una-linea": "0/24",
+  "pildora-bajar-esconde-subir-trae": "9/9",
+  "pildora-se-va-a-los-6,5-s": "4/9",
+  "pildora-no-vuelve-en-la-misma-pantalla": "4/9",
+  "pildora-se-va-otra-vez": "4/9",
+  "pildora-pantalla-nueva-cuenta-de-nuevo": "5/5",
+  "horas-frase": "0/18",
+  "ya-pague-hay-botones": "12/12",
+  "ya-pague-color-cta": "10/12",
+  "baja-solo-la-fecha-de-hoy": "45/81",
+  "fecha-hoy-visible-a-700": "24/27",
+  "lead-otras-pantallas-visible-a-568": "15/27",
+  "f2-ventanita-del-pago-visible-a-568": "0/1",
+  "caja-hasta-abre-su-hoja": "1/2",
+  "caja-debes-abre-su-hoja": "1/1",
+  "f1-cabecera-abre-el-anillo": "1/1",
+  "claves-viejas-fuera": "1/7",
+  "sin-lookbehind": "3/3",
+  "hrs_left-en-es-y-en": "0/3",
+  "sin-claves-pegadas-de-horas": "1/3"
+ },
+ "otros": {
+  "pildora-linea": [
+   {
+    "F1 debts 375x667": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F1 today 390x664": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F2 today 375x667": "sale",
+    "visible_a_los_7s": true
+   },
+   {
+    "F2 debts 375x667": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F3 today 320x568": "sale",
+    "visible_a_los_7s": true
+   },
+   {
+    "F3 debts 375x667": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F1 debts 390x844": "sale",
+    "visible_a_los_7s": true
+   },
+   {
+    "F2 debts 390x844": "sale",
+    "visible_a_los_7s": true
+   },
+   {
+    "F3 debts 390x844": "sale",
+    "visible_a_los_7s": true
+   }
+  ]
+ },
+ "errores_consola": []
+}
+FALLAS: 133
+ - cajitas-existen: F2 390: faltan #untilCard o #owedCard
+ - cajitas-existen: F3 390: faltan #untilCard o #owedCard
+ - cajitas-existen: F2 375: faltan #untilCard o #owedCard
+ - cajitas-existen: F3 375: faltan #untilCard o #owedCard
+ - cajitas-existen: F2 360: faltan #untilCard o #owedCard
+ - cajitas-existen: F3 360: faltan #untilCard o #owedCard
+ - cajitas-existen: F2 320: faltan #untilCard o #owedCard
+ - cajitas-existen: F3 320: faltan #untilCard o #owedCard
+ - hasta-el-24-una-linea: F1 es 390: {'txt': 'hasta el 24', 'lineas': 1, 'ws': 'normal'}
+ - hasta-el-24-una-linea: F2 es 390: None
+ - hasta-el-24-una-linea: F3 es 390: None
+ - hasta-el-24-una-linea: F1 es 375: {'txt': 'hasta el 24', 'lineas': 1, 'ws': 'normal'}
+ - hasta-el-24-una-linea: F2 es 375: None
+ - hasta-el-24-una-linea: F3 es 375: None
+ - hasta-el-24-una-linea: F1 es 360: {'txt': 'hasta el 24', 'lineas': 1, 'ws': 'normal'}
+ - hasta-el-24-una-linea: F2 es 360: None
+ - hasta-el-24-una-linea: F3 es 360: None
+ - hasta-el-24-una-linea: F1 es 320: {'txt': 'hasta el 24', 'lineas': 1, 'ws': 'normal'}
+ - hasta-el-24-una-linea: F2 es 320: None
+ - hasta-el-24-una-linea: F3 es 320: None
+ - hasta-el-24-una-linea: F1 en 390: {'txt': 'until the 24th', 'lineas': 1, 'ws': 'normal'}
+ - hasta-el-24-una-linea: F2 en 390: None
+ - hasta-el-24-una-linea: F3 en 390: None
+ - hasta-el-24-una-linea: F1 en 375: {'txt': 'until the 24th', 'lineas': 1, 'ws': 'normal'}
+ - hasta-el-24-una-linea: F2 en 375: None
+ - hasta-el-24-una-linea: F3 en 375: None
+ - hasta-el-24-una-linea: F1 en 360: {'txt': 'until the 24th', 'lineas': 1, 'ws': 'normal'}
+ - hasta-el-24-una-linea: F2 en 360: None
+ - hasta-el-24-una-linea: F3 en 360: None
+ - hasta-el-24-una-linea: F1 en 320: {'txt': 'until the 24th', 'lineas': 1, 'ws': 'normal'}
+ - hasta-el-24-una-linea: F2 en 320: None
+ - hasta-el-24-una-linea: F3 en 320: None
+ - pildora-se-va-a-los-6,5-s: F2 today 375x667: sigue visible a los [7.6, 8.1, 8.6, 9.1] s: [(0.5, True), (1.0, True), (1.5, True), (2.0, True), (2.5, True), (3.0, True), (4.6, True), (5.1, True), (5.6, True), (6.1, True), (6.6, True), (7.1, True), (7.6, True), (8.1, True), (8.6, True), (9.1, True)]
+ - pildora-no-vuelve-en-la-misma-pantalla: F2 today 375x667: volvió al subir
+ - pildora-se-va-otra-vez: F2 today 375x667: la segunda vez no se fue
+ - pildora-se-va-a-los-6,5-s: F3 today 320x568: sigue visible a los [7.6, 8.1, 8.6, 9.1] s: [(0.5, True), (1.0, True), (1.5, True), (2.0, True), (2.5, True), (3.0, True), (4.6, True), (5.1, True), (5.6, True), (6.1, True), (6.6, True), (7.1, True), (7.6, True), (8.1, True), (8.6, True), (9.1, True)]
+ - pildora-no-vuelve-en-la-misma-pantalla: F3 today 320x568: volvió al subir
+ - pildora-se-va-otra-vez: F3 today 320x568: la segunda vez no se fue
+ - pildora-se-va-a-los-6,5-s: F1 debts 390x844: sigue visible a los [7.6, 8.1, 8.6, 9.1] s: [(0.5, True), (1.0, True), (1.5, True), (2.0, True), (2.5, True), (3.0, True), (4.6, True), (5.1, True), (5.6, True), (6.1, True), (6.6, True), (7.1, True), (7.6, True), (8.1, True), (8.6, True), (9.1, True)]
+ - pildora-no-vuelve-en-la-misma-pantalla: F1 debts 390x844: volvió al subir

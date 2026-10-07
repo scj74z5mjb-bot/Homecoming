@@ -1,4 +1,5 @@
 # Capturas de una copia de la app (no de app/): python3 shot.py <carpeta_app> <salida> [anchos] [claro,oscuro] [pantallas]
+# ESPERA=7500 (ms): espera después de dibujar cada pantalla; la píldora «Más abajo» se va a los 6,5 s.
 # Usa la misma receta que las pruebas del repo: file://, sample()/loadDemo('base'), tab=..., render().
 import sys, os, asyncio
 from playwright.async_api import async_playwright
@@ -26,7 +27,7 @@ async def main():
                 await pg.evaluate("loadDemo('base');S.lang='es';S.name='Wilmer';S.toured=true;S.tips={debts:1,progress:1,money:1};S.theme='%s';save();applyTheme();tab='today';render()" % tema)
                 await pg.wait_for_timeout(600)
                 for pant in pantallas:
-                    await pg.evaluate("tab='%s';render();window.scrollTo(0,0)" % TABS[pant]); await pg.wait_for_timeout(2500)
+                    await pg.evaluate("tab='%s';render();window.scrollTo(0,0)" % TABS[pant]); await pg.wait_for_timeout(int(os.environ.get('ESPERA', '2500')))  # ESPERA=7500: después de que «Más abajo» se fue (6,5 s)
                     full = os.environ.get('FULL') == '1'
                     await pg.screenshot(path=f'{salida}/{pant}-{W}-{"dia" if tema=="light" else "noche"}.png', full_page=full)
                 await ctx.close()

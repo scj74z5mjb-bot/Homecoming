@@ -1,5 +1,7 @@
 # F1 · «Todo a la vista» (E2 + cajitas de E1): notas de la maqueta
 
+> **Ojo (6 oct):** esta nota se escribió **antes** de igualar las tres maquetas. La sección «Igualada el 6 oct», al final, manda donde se contradice con lo de arriba; lo que ya no vale está listado ahí.
+
 Copia: `scratchpad/maq-F1/app/` (base: `maq-E2/app`, que a su vez es la v7.55; `app/` del repo no se tocó). Solo cambió `index.html`; `sw.js` y lo demás quedaron idénticos (lo comprueba `verificar-maq.py F1`). Capturas en `capturas/` (390/360/320 de ancho, 844 de alto, día y noche), `capturas-se/` (375×667, el iPhone SE) y `capturas-568/` (320×568).
 
 **No comprobado en iPhone ni en Safari real.** Casi todo se midió en Chromium para Linux (más unas capturas y una medición en el WebKit de Playwright), con la letra de repuesto del sistema (no San Francisco). Los anchos de los números pueden variar unos píxeles en el teléfono.
@@ -116,3 +118,45 @@ Entre 25 y 35 horas: lo de E2 (22–32 h, que ya cuenta el gesto de deslizar y l
 - `maq-F1/app/` (la copia), `capturas/`, `capturas-se/`, `capturas-568/`, `capturas-webkit/`, `estados/` (capturas de los casos raros), `interac/` (carrete, hojas y recorrido).
 - Herramientas, solo en el scratchpad: `f1edit.py` (primera tanda de ediciones exactas; después hice a mano, con la misma regla de «una sola aparición», los arreglos que salieron de mirar las capturas), `sinbajar.py`, `estados.py`, `interac.py`, `zindex.py` y `zindex2.py`, `medir-f1-romper.py`.
 - En el repo: `docs/investigacion/2026-10-05/finerd/maquetas/F1/index.html.patch` (contra la v7.55 sin la línea `const WEBP=`; comprobado con `patch --dry-run` y aplicado sobre una copia, da exactamente la maqueta) y este `NOTAS.md`.
+
+## Igualada el 6 oct
+Se le aplicaron a F1, F2 y F3 los **mismos 8 cambios** (decididos por el modelo que dirige) para que la comparación sea justa. El resumen de los tres, la tabla única «qué se ve sin bajar», el contraste de F3 y las pruebas están en [`../F-comparacion.md`](../F-comparacion.md). Todo se hizo con un solo guion de ediciones exactas (`../igualar/igualar.py`; cada texto a cambiar aparece una sola vez o para) sobre la copia de antes (`scratchpad/bak-igualar/`). **No comprobado en iPhone ni en Safari real**; 375×647 y 390×664 son alturas supuestas.
+
+### Qué cambió en F1 (`app/index.html`)
+1. **Dos cajitas en Hoy:** ya eran «Hasta que te paguen» y «Debés en total». Ahora «hasta el 24» va en `<span class="nw">` con `white-space:nowrap` (no se parte, ES y EN a 390/375/360/320). El CSS de la cajita (`.f1-duo`…`.f1-mini .sub .chev`) quedó entre las marcas `F1-CAJITA`, y las funciones `f1mini` y la nueva `f1cajas(free)` (que arma las dos cajitas) también; F2 y F3 copian esos bloques tal cual.
+2. **La cajita:** sin cambios de diseño (es el modelo: `<button>` entero, «›», sin puerta). Medida: 169×103 px a 390, cifra de 21,8 px; igual en F2 y F3.
+3. *(no aplica: F1 no tiene sobres)*
+4. **«Más abajo»:** `cueCheck` con el reloj de 6,5 s de la spec 6l D2 (`cueK`, `cueGone`, `cueArm`, `cueKey()`).
+5. **Pantallas bajas:** `@media (max-height:600px){.f1 .lead{display:none}}` pasó a `@media (max-height:699.98px){.f1-hoy .lead{display:none}}`: solo la fecha de Hoy y con menos de 700. Deudas y Tu plata ya no pierden la frase de bajo el título. La compactación a 700 o menos (menos aire, cifra de 36 px, fila y botón más bajos) no se tocó.
+6. **La frase de las horas:** `f1hours()` + `hrsFrase()` (una clave, con plural); «Te faltan» y la cifra de 44 px van en una fila (`.f1p`, flex con salto) y el resto de la frase baja si no cabe: la cabecera mide lo mismo que antes. Claves: `hrs_left`, `hrs_left_1`; **borradas** `f1_faltan` y `f1_horas`. `f1_week` se queda.
+7. «Ya pagué» ya era el botón normal; comprobado.
+8. *(no aplica: es de F3)*
+
+### Lo de arriba que ya no vale
+- «Qué cambió»: `f1head()` ya no dibuja la cabecera de horas (la dibuja `f1hours()`); `f1head()` sigue en «Debés en total» de Deudas.
+- «Dónde me aparté», punto 6, y el CSS de `@media (max-height:600px)`: ya no valen. La fecha de Hoy se esconde a menos de 700 y nada más se esconde por la altura.
+- La tabla «¿Qué se ve sin bajar?» de arriba: la reemplaza esta, medida con el mismo guion que F2 y F3 (`../igualar/medir-igual.py`):
+
+| Entero sin bajar | 390x844 | 375x667 | 375x647 | 390x664 | 320x568 |
+|---|---|---|---|---|---|
+| *Pestañas empiezan en (y)* | 764 | 587 | 567 | 584 | 488 |
+| **Hoy** | | | | | |
+| La frase de las horas | sí | sí | sí | sí | sí |
+| El próximo pago | sí | sí | sí | sí | sí |
+| «Ya pagué» del pago | sí | sí | sí | sí | sí |
+| Caja «Hasta que te paguen» | sí | sí | sí | sí | sí |
+| Caja «Debés en total» | sí | sí | sí | sí | sí |
+| «¿Te cayó plata extra?» | sí | sí | no | sí | no |
+| **Deudas** | | | | | |
+| «Debés en total» (cabecera) | sí | sí | sí | sí | sí |
+| Fila 1 entera | sí | sí | sí | sí | sí |
+| Saldo de la fila 1 | sí | sí | sí | sí | sí |
+| Fila 2 entera | sí | sí | sí | sí | no |
+| Fila 3 entera | sí | no | no | sí | no |
+| «+ Agregar una deuda» | sí | no | no | no | no |
+
+  A 320×568, Deudas pasó de 2 filas enteras a 1: ya no se esconde la frase de bajo el título.
+- «Textos nuevos»: ahora son `hrs_left`, `hrs_left_1` y `f1_week` (las dos primeras, con la cifra en un `<span>`; la de una hora lleva `{hours}` en vez de un «1» fijo). `I18N` queda en 866 y 866.
+- «Errores de consola y desbordes»: `verificar-maq.py F1` da `WEBP` igual, 0 tokens cambiados, sin `(?<`, `I18N` 866/866; `medir-maq.py F1`: 18 casos, 0 fallas, sin errores de consola. El `--romper` de siempre sigue sin fallar en F1 (ya no usa `.big`); `medir-f1-romper.py` (ahora también agranda la cifra de la frase) falla los 18 casos.
+- Las pruebas nuevas (`../igualar/pruebas-igualar.py`: 485 comprobaciones pasan, con las copias de antes fallan 133), el recorrido (los pasos de Hoy, Deudas y Tu plata a 3 tamaños, día y noche) y `invariantes`/`journey` de la v7.55 (JSON igual al de la base salvo la cuenta de claves) pasan con F1.
+- Capturas nuevas (con «Más abajo» ya ida, esperando 7,5 s): `capturas/`, `capturas-se/` y `capturas-568/` en el scratchpad; las de antes están en `antes-6oct/`.

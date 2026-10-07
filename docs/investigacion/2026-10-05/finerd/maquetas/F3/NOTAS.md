@@ -1,5 +1,7 @@
 # Maqueta F3 · «Arte que se encoge» (E3 sin perder información)
 
+> **Ojo (6 oct):** esta nota se escribió **antes** de igualar las tres maquetas. La sección «Igualada el 6 oct», al final, manda donde se contradice con lo de arriba; lo que ya no vale está listado ahí.
+
 Copia: `scratchpad/maq-F3/app/` (sale de `maq-E3/app`, que sale de `copia/app`, v7.55). El `app/` del repo no se tocó. Sin git, sin publicar.
 Parche contra v7.55 sin la línea `const WEBP=`: `index.html.patch` (comprobado: aplicado a la base da la copia exacta; `patch --dry-run` limpio).
 **No comprobado en iPhone ni en Safari real.** El WebKit de Playwright da lo mismo que Chromium en la banda (sticky, 200 → 64 px), pero no es el iPhone.
@@ -204,3 +206,45 @@ Cuatro dibujos: ventana (Hoy) y mesa (Tu plata), cada uno de día y de noche. 15
 - `capturas-banda/`: Hoy y Tu plata a 390 × 844, 375 × 667 y 320 × 568, día y noche, en reposo, a la mitad y pegada arriba (Hoy con más contenido, ver arriba). `capturas-reducir/`: con «reducir movimiento», en reposo y después de bajar.
 - `pruebas-salida/` (primera tanda de las pruebas del repo, antes del arreglo del recorrido), `pruebas-salida-final/` (la F3 definitiva; las salidas son iguales, salvo `tourtest` parte `pegado`, que ahora pasa), `pruebas-salida-extra/` (`tourtest` parte `pegado` contra la base, que pasa, y contra la F3 con el arreglo). `pruebas/` es la copia de las pruebas del repo que se usó.
 - `medidas/`: las salidas de las mediciones. `tools/`: `f3edit.py` (arma `app/index.html` desde `maq-E3/app` con ediciones exactas: cada texto aparece una sola vez o para; se puede correr de nuevo), `f3.css`, `f3-deudas.css`, `f3*.js`, `banda.py`, `visible.py`, `visible-e3.py`, `extras.py`, `lista.py`, `interaccion.py`, `medir-f3.py`, `shot-limpio.py`, `correr.sh`, `correr-final.sh`, `tabla.py`, `prompt-arte.md`.
+
+## Igualada el 6 oct
+Se le aplicaron a F1, F2 y F3 los **mismos 8 cambios** (decididos por el modelo que dirige) para que la comparación sea justa. El resumen de los tres, la tabla única «qué se ve sin bajar», el contraste de F3 y las pruebas están en [`../F-comparacion.md`](../F-comparacion.md). Todo se hizo con un solo guion de ediciones exactas (`../igualar/igualar.py`; cada texto a cambiar aparece una sola vez o para) sobre la copia de antes (`scratchpad/bak-igualar/`). **No comprobado en iPhone ni en Safari real**; 375×647 y 390×664 son alturas supuestas.
+
+### Qué cambió en F3 (`app/index.html`)
+1. **Dos cajitas en Hoy:** «Hasta que te paguen» (₡41,292, «hasta el 24») y «Debés en total» (₡16,220,000, «En 3 deudas.»). Sale «Horas a casa» (`#homeCard`). Hubo que agregar `until_to` al diccionario (F1 y F2 ya la tenían).
+2. **La cajita de F1, tal cual** (`F1-CAJITA`, CSS y funciones). Se borraron `.f3-duo`, `.f3-duo>.card` y `.mini …` de F3. Margen: `.f3-pay+.f1-duo{margin:0 0 12px}` (10 px a 700 o menos).
+3. **Sobres de F2 tal cual** (`F2-SOBRE` y `F2-LISTA`, CSS y JS, y el `case 'f2list'` del clic) + el arte chico por deuda que F3 ya tenía (`F3-ARTE`: `f3Art(d)`, `.f3-top`, `.f3-ico`; es lo único en que `f2Sobre` de F3 difiere de la de F2). `bigN` de E1, que F3 no tenía, se agregó (la usa el sobre). **Borrado el carrusel propio:** `.e3-deudas`, `.dcar*`, `.f3-open`, `.f3-paid`, `.f3-dots`, `.f3-n`, `.f3-toggle`, `.f3-lbar`, `f3List`, la lista propia, el oyente de los puntitos y las claves `f3_list`/`f3_one`. Los puntitos usan `tour_count` («1 de 3»), no `ach_prog_n`.
+4. **«Más abajo»:** igual que F1 y F2.
+5. **Pantallas bajas:** `@media (max-height:700px){… .lead{display:none}}` para Hoy, Tu plata y Deudas pasó a `@media (max-height:699.98px){#view[data-tab="today"]>.lead{display:none}}`: solo la fecha de Hoy y con menos de 700. La frase de Deudas y la de Tu plata ya no se esconden. Lo que sigue apretándose a 700 o menos (título de 26 px, banda de 160 px, tarjeta del pago más apretada) no esconde nada.
+6. **La frase de las horas** en la banda: `<span class="hh">` con `hrsFrase(th)` (una clave, con plural), la cifra en un `<span>` que se achica con `--p` (de 56 a 25 px) y la frase se acomoda sola en dos o tres renglones. **Borradas** `f3_list` y `f3_one`; entran `hrs_left`, `hrs_left_1`, `f2_due_mo`, `f2_list`, `f2_one` y `until_to`. Ya no se usa `eb_hours` en la banda de Hoy (sigue en el diccionario de la app).
+7. **«Ya pagué»:** `.f3-pay .btn` ya no es albaricoque; es el botón normal (`--cta`).
+8. **Contraste de la banda a medio encoger** (calculado con tokens, ver `../igualar/contraste-f3.py` y `../F-comparacion.md`): de día, **antes 2,56:1** en el peor caso (rótulo azul sobre el velo con tinta debajo; 3,09:1 sobre el índigo del arte) y **ahora 5,86:1** (mínimo del barrido de 10 % a 100 %, español e inglés, tres pantallas). Cambios: letra de tinta (`--text`); el velo de izquierda a derecha, sólido hasta el 75 % del ancho (antes el 30 %); la caja del texto se angosta con `--p` hasta ese 75 % (`right:calc(48px + var(--p)*(25% - 48px))`). **La banda de Tu plata** (la mesa) comparte velo y su rótulo «Lo que te queda» era azul: ahora también de tinta (`.f3-band .eyebrow{color:var(--text)}`); peor caso del día 4,91:1 en todo el barrido (antes 2,53) y 6,07 a la mitad (antes 2,98). De noche el peor caso teórico (papel puro debajo, que el arte de noche no tiene ahí) es 4,21:1 en Hoy y 3,42:1 en Tu plata en reposo; no era lo pedido.
+
+### Lo de arriba que ya no vale
+- «Respuesta corta» y las tres tablas de «¿Qué se ve sin bajar?»: las reemplaza esta (`../igualar/medir-igual.py`, mismo guion que F1 y F2). A 375×667 las cajitas terminan en 557 (antes 579: sobraban 8 px, ahora 30) y a 375×647 también caben:
+
+| Entero sin bajar | 390x844 | 375x667 | 375x647 | 390x664 | 320x568 |
+|---|---|---|---|---|---|
+| *Pestañas empiezan en (y)* | 764 | 587 | 567 | 584 | 488 |
+| **Hoy** | | | | | |
+| La frase de las horas | sí | sí | sí | sí | sí |
+| El próximo pago | sí | sí | sí | sí | sí |
+| «Ya pagué» del pago | sí | sí | sí | sí | sí |
+| Caja «Hasta que te paguen» | sí | sí | sí | sí | no |
+| Caja «Debés en total» | sí | sí | sí | sí | no |
+| «¿Te cayó plata extra?» | sí | no | no | no | no |
+| **Deudas** | | | | | |
+| «Debés en total» (cabecera) | sí | sí | sí | sí | sí |
+| Sobre 1 entero | sí | sí | sí | sí | no |
+| Saldo del sobre 1 | sí | sí | sí | sí | sí |
+| «Ya pagué» del sobre 1 | sí | sí | sí | sí | no |
+| Puntitos y «1 de 3» | sí | sí | sí | sí | no |
+| «Ver todas en lista» | sí | no | no | no | no |
+| «+ Agregar una deuda» | sí | no | no | no | no |
+
+  Alturas de la banda (visibles), sin cambios: 200 → 132 → 64 px a 390×844; 160 → 112 → 64 px a 375×667 y a 320×568. Con «reducir movimiento» nace de 64 px y la frase cabe en dos renglones (`capturas-reducir/`).
+- «Qué cambió», «Hoy», «Deudas», «Lo que el brief pedía…», «Pros» y «Contras» en lo que hablan de: las cajitas «Horas a casa» y «Te quedan hasta el 24»; los sobres armados por F3 y su lista propia («Ver una por una»); el reloj de arena quitado; «Ya pagué» albaricoque; la fecha y la frase de Deudas escondidas a 700 o menos; «Ya pagué» del sobre que dependía de `.dcar`. «El texto “Te quedan hasta el 24” se parte en dos renglones»: resuelto (nowrap).
+- «Textos nuevos»: ahora `hrs_left`, `hrs_left_1`, `f2_due_mo`, `f2_list`, `f2_one`, `until_to`; ya no `f3_list` ni `f3_one`. `I18N`: 868 y 868 (la misma cuenta que F2).
+- «Errores de consola y desbordes»: `verificar-maq.py F3` da `WEBP` igual, 0 tokens cambiados, sin `(?<`, 868/868 (los 13 «tokens_nuevos» son los mismos medidas locales de la banda de antes, ningún color). `medir-maq.py F3` tal cual marca los sobres 2 y 3 (están a la derecha a propósito) y `tools/medir-f3.py` **ya no sirve** (miraba `.dcar`): se usa `maq-F2/medir-carrusel.py F3` (18 casos, 0 fallas, sin errores de consola; `--romper` falla). Los guiones de `tools/` que miran `.eyebrow`/`.big` de la banda de Hoy o las cajitas viejas (`banda.py`, `visible.py`, `tabla.py`, `f3edit.py`, `capturas.sh`…) describen la versión de antes; valen `../igualar/banda-igual.py` y `../igualar/medir-igual.py`.
+- «Pruebas del repo»: `tourtest` partes `pegado`, `quieto`, `sigue` y `tuplan` pasan (`malos: []`) con la F3 igualada; **no se corrió** `chica` (busca «Ver de dónde sale» en la cajita; ya no está desde F1). Se rompen, además de lo que ya decía: `hoytest`/`v725test`/`v727test`/`v729test`/`v734test` por `#homeCard` (ya no existe) y por la puerta de la cajita. `invariantes` y `journey` pasan con la JSON igual a la de la base salvo la cuenta de claves.
+- Capturas nuevas (con la píldora ya ida): `capturas/`, `capturas-se/`, `capturas-568/`, `capturas-reducir/`, y los estados de la banda en `../imagenes/f3-banda-3-estados-375x667-dia.jpg`. Las de antes, en `antes-6oct/`.

@@ -1,12 +1,14 @@
 # Igual que ../medir-maq.py (desborde horizontal, botones y números cortados; 320/360/390 × día/noche × Hoy/Deudas/Tu plata, Chromium),
 # con UNA diferencia: lo que está dentro de un contenedor que se desliza de lado (el carrusel de sobres) se compara con ese contenedor y no con la pantalla,
 # porque los sobres 2 y 3 están fuera de la pantalla a propósito. Además comprueba que el contenedor mismo cabe y que el primer sobre se ve entero.
-# python3 medir-carrusel.py [--romper] [--romper-carrusel]   (la carpeta es ./app)
+# python3 medir-carrusel.py [F2|F3] [--romper] [--romper-carrusel]   (F2 por defecto; la carpeta es SP/maq-F2/app o SP/maq-F3/app; desde el 6 oct F3 usa los mismos sobres de F2, así que el mismo medidor sirve para las dos)
 #   --romper            mismo CSS que usa ../medir-maq.py (.big a 90 px): tiene que fallar
 #   --romper-carrusel   quita el overflow del carrusel (.f2-car{overflow:visible}): tiene que fallar por el desborde horizontal de la página
 import sys, os, asyncio, json
 from playwright.async_api import async_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__))
+MAQ = next((a for a in sys.argv[1:] if a in ('F2', 'F3')), 'F2')
+SP = os.path.dirname(AQUI) if os.path.basename(AQUI).startswith('maq-') else '/tmp/claude-0/-home-user-Homecoming/8abb48eb-2946-53e9-a508-ca3b46e3a957/scratchpad'
 CHROME = os.environ.get('CHROME') or '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
 TABS = {'hoy': 'today', 'deudas': 'debts', 'plata': 'savings'}
 JS = """()=>{const W=innerWidth;const out={scrollW:document.documentElement.scrollWidth,W,cortados:[],enCarrusel:0};
@@ -25,7 +27,7 @@ async def main():
     romper = '--romper' in sys.argv; romperC = '--romper-carrusel' in sys.argv
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
-        app = 'file://' + os.path.join(AQUI, 'app', 'index.html'); fallas = []; errs = []; casos = 0; asoma = {}
+        app = 'file://' + os.path.join(SP, 'maq-' + MAQ, 'app', 'index.html'); fallas = []; errs = []; casos = 0; asoma = {}
         for W in (320, 360, 390):
             for tema in ('light', 'dark'):
                 ctx = await b.new_context(viewport={'width': W, 'height': 844}, device_scale_factor=2, locale='es-CR', color_scheme=tema)
@@ -42,5 +44,5 @@ async def main():
                     if r['scrollW'] > r['W'] or r['cortados']: fallas.append({'caso': f'{pant}-{W}-{tema}', 'scrollW': r['scrollW'], 'cortados': r['cortados'][:4]})
                 await ctx.close()
         await b.close()
-    print(json.dumps({'maqueta': 'F2', 'casos': casos, 'fallas': fallas, 'errores_consola': sorted(set(errs))[:3], 'borde_del_2.º_sobre_que_asoma_px': asoma}, ensure_ascii=False))
+    print(json.dumps({'maqueta': MAQ, 'casos': casos, 'fallas': fallas, 'errores_consola': sorted(set(errs))[:3], 'borde_del_2.º_sobre_que_asoma_px': asoma}, ensure_ascii=False))
 asyncio.run(main())

@@ -1,0 +1,3 @@
+9d7ed27bce4805ea44893ecce58f9591  maq-F1/app/index.html
+30e6d4f5c88ffc24b5be8059c238654c  maq-F2/app/index.html
+5d714dece9253d4f934b83790823c72e  maq-F3/app/index.html

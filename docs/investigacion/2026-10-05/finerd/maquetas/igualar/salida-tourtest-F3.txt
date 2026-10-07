@@ -1,0 +1,12 @@
+== tourtest parte pegado (F3)
+1215: "malos": []
+salida=0
+== tourtest parte quieto (F3)
+129: "malos": []
+salida=0
+== tourtest parte sigue (F3)
+52: "malos": []
+salida=0
+== tourtest parte tuplan (F3)
+433: "malos": []
+salida=0

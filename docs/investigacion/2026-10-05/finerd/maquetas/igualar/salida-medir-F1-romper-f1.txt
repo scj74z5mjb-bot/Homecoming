@@ -1,0 +1,1 @@
+F1 --romper (medir-f1-romper.py): 18 casos, 18 fallas; scrollW de 496 a 712 ; consola []

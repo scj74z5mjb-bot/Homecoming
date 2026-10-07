@@ -1,5 +1,7 @@
 # F2 · «Sobres» (carrusel tipo BCR + cajitas de E1): notas de la maqueta
 
+> **Ojo (6 oct):** esta nota se escribió **antes** de igualar las tres maquetas. La sección «Igualada el 6 oct», al final, manda donde se contradice con lo de arriba; lo que ya no vale está listado ahí.
+
 Copia: `scratchpad/maq-F2/app/` (sale de `maq-E1/app`, que sale de la v7.55). El `app/` del repo no se tocó. Sin git, sin publicar.
 Solo cambió `index.html`; `sw.js` y los demás archivos de `app/` quedaron igual (lo comprobó `verificar-maq.py`). La línea `const WEBP=` no se tocó y no se imprimió en ningún momento.
 El parche (`index.html.patch`) es contra la v7.55 sin esa línea y trae **E1 más F2**, porque F2 parte de la copia de E1. Se aplica limpio (`patch --dry-run` y el resultado es byte por byte el archivo de la maqueta).
@@ -236,3 +238,48 @@ Los guiones (`.py`) leen `./app` y están pensados para correr desde `scratchpad
 - `medir-carrusel.py`: el medidor de desbordes que entiende el carrusel (con `--romper` y `--romper-carrusel`).
 - `capturas-extra.py`, `casos-extra.py`, `interacciones.py`, `recorrido.py`: las demás comprobaciones.
 - Las capturas están en `scratchpad/maq-F2/` (`capturas/`: hoy, deudas y plata a 390/360/320, día y noche, más `deudas-sobre2-…` con el carrusel corrido al 2.º sobre, `deudas-sobre3-…` y `deudas-lista-…` con «Ver todas en lista»; `capturas-se/`: Hoy y Deudas a 375 × 667; `capturas-extra/`: los casos extra). No se copiaron al repo por peso (~11 MB).
+
+## Igualada el 6 oct
+Se le aplicaron a F1, F2 y F3 los **mismos 8 cambios** (decididos por el modelo que dirige) para que la comparación sea justa. El resumen de los tres, la tabla única «qué se ve sin bajar», el contraste de F3 y las pruebas están en [`../F-comparacion.md`](../F-comparacion.md). Todo se hizo con un solo guion de ediciones exactas (`../igualar/igualar.py`; cada texto a cambiar aparece una sola vez o para) sobre la copia de antes (`scratchpad/bak-igualar/`). **No comprobado en iPhone ni en Safari real**; 375×647 y 390×664 son alturas supuestas.
+
+### Qué cambió en F2 (`app/index.html`)
+1. **Dos cajitas en Hoy:** «Hasta que te paguen» (₡41,292, «hasta el 24») y «Debés en total» (₡16,220,000, «En 3 deudas.»), las mismas de F1. **Sale «Horas a casa»** (`#homeCard`); `#untilCard` y `#owedCard` son botones. Las dos van en `f1cajas(free)`.
+2. **La cajita de F1, tal cual:** CSS y funciones entre las marcas `F1-CAJITA` (copiados de F1; la prueba compara los bloques). Se quitó la regla de F2 que apretaba las cajitas de E1 (`.e1-duo>.card{padding:14px 16px}…`), que ya no se usa; el CSS base de E1 (`.e1-duo`, `.mini`) queda sin uso. Margen debajo de la tarjeta del pago: `.f2-pay+.f1-duo{margin:0 0 20px}`.
+3. *(no aplica: F2 es de donde salen los sobres)*
+4. **«Más abajo»:** igual que F1.
+5. **Pantallas bajas:** se quitó `@media (max-height:600px){.f2-pay .card-art{display:none}…}`: la ventanita del pago ya no se esconde. Entró `@media (max-height:699.98px){.f2-date{display:none}}` (la fecha de Hoy lleva ahora la clase `f2-date`). Lo que sigue apretándose a 600 o menos es el sobre (padding, botón de 44 px), no esconde nada.
+6. **La frase de las horas:** `f2hours` ahora es `<p class="hh">` con `hrsFrase(th)`: tres renglones como antes («Te faltan» / cifra de 44 px en bloque / «horas de trabajo para salir»). **Borradas** `f2_falta` y `f2_salir`; entran `hrs_left` y `hrs_left_1`.
+7. «Ya pagué» ya era el botón normal; comprobado.
+8. *(no aplica: es de F3)*
+
+### Lo de arriba que ya no vale
+- «Decisiones», 1 («Horas a casa» en vez de la deuda en colones): ahora la segunda cajita es **«Debés en total»** en colones, como pidió el modelo que dirige. «Con cuatro cifras en la pantalla…»: ya no hay «Horas a casa».
+- «Decisiones», 4 y «Dos reglas de poca altura»: la ventanita del pago **ya no se esconde** a 600 o menos.
+- «Decisiones», 5 (cajitas con 14/16 px de aire) y 2 de «Contras» sobre la puerta «Progreso»: ya no aplica; la cajita es la de F1.
+- «Qué cambió», líneas de CSS y de JS y `vToday()`: son de antes; el parche nuevo (`index.html.patch`) es el que vale. El bloque `F2-HOY` cambió; `F2-TOTAL`, `F2-SOBRE` y `F2-LISTA` **no cambiaron** (por eso el código de «Para la maqueta F3: el sobre, aparte» sigue siendo el de F3).
+- La tabla «¿Qué se ve sin bajar?» de arriba: la reemplaza esta (`../igualar/medir-igual.py`, mismo guion que F1 y F3):
+
+| Entero sin bajar | 390x844 | 375x667 | 375x647 | 390x664 | 320x568 |
+|---|---|---|---|---|---|
+| *Pestañas empiezan en (y)* | 764 | 587 | 567 | 584 | 488 |
+| **Hoy** | | | | | |
+| La frase de las horas | sí | sí | sí | sí | sí |
+| El próximo pago | sí | sí | sí | sí | no |
+| «Ya pagué» del pago | sí | sí | sí | sí | sí |
+| Caja «Hasta que te paguen» | sí | no | no | no | no |
+| Caja «Debés en total» | sí | no | no | no | no |
+| «¿Te cayó plata extra?» | sí | no | no | no | no |
+| **Deudas** | | | | | |
+| «Debés en total» (cabecera) | sí | sí | sí | sí | sí |
+| Sobre 1 entero | sí | sí | sí | sí | no |
+| Saldo del sobre 1 | sí | sí | sí | sí | sí |
+| «Ya pagué» del sobre 1 | sí | sí | sí | sí | no |
+| Puntitos y «1 de 3» | sí | sí | no | sí | no |
+| «Ver todas en lista» | sí | no | no | no | no |
+| «+ Agregar una deuda» | sí | no | no | no | no |
+
+  A 375×667 la fecha de Hoy ya no se ve (se esconde a menos de 700) y aun así las cajitas no caben: terminan 52 px más abajo de las pestañas.
+- «Textos nuevos»: `hrs_left` y `hrs_left_1` en lugar de `f2_falta` y `f2_salir`; siguen `f2_due_mo`, `f2_list`, `f2_one` y `until_to`. `I18N`: 868 y 868.
+- «Errores de consola y desbordes»: `verificar-maq.py F2` da `WEBP` igual, 0 tokens cambiados, sin `(?<`, 868/868. `medir-carrusel.py F2` (ahora recibe `F2` o `F3`): 18 casos, 0 fallas; `--romper` falla. Los guiones de esta carpeta anteriores al 6 oct (`f2edit.py`, `sinbajar.py`, `interacciones.py`, `casos-extra.py`, `capturas-extra.py`, `recorrido.py`, `sinbajar-salida.json`) describen la versión de antes (algunos buscan `#homeCard`); los que valen son los de `../igualar/`.
+- Pruebas nuevas, recorrido, `invariantes` y `journey`: pasan, igual que en F1 y F3 (ver `../F-comparacion.md`).
+- Capturas nuevas (con la píldora ya ida): `capturas/`, `capturas-se/`, `capturas-568/`; las de antes en `antes-6oct/`.

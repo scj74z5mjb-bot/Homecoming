@@ -1,0 +1,1536 @@
+{
+ "medidas": {
+  "F1 hoy 390x844": {
+   "tabsTop": 764,
+   "docH": 844,
+   "sw": 390,
+   "W": 390,
+   "horas": [
+    172,
+    253,
+    20,
+    370
+   ],
+   "horas_entero": true,
+   "pago": [
+    253,
+    317,
+    20,
+    370
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    331,
+    383,
+    20,
+    370
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    397,
+    500,
+    20,
+    189
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    397,
+    500,
+    201,
+    370
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    579,
+    643,
+    20,
+    370
+   ],
+   "extra_entero": true
+  },
+  "F1 deudas 390x844": {
+   "tabsTop": 764,
+   "docH": 937,
+   "sw": 390,
+   "W": 390,
+   "total": [
+    172,
+    275,
+    20,
+    370
+   ],
+   "total_entero": true,
+   "item1": [
+    331,
+    414,
+    20,
+    370
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    343,
+    370,
+    252,
+    344
+   ],
+   "saldo1_entero": true,
+   "item2": [
+    414,
+    496,
+    20,
+    370
+   ],
+   "item2_entero": true,
+   "item3": [
+    496,
+    578,
+    20,
+    370
+   ],
+   "item3_entero": true,
+   "agregar": [
+    590,
+    636,
+    20,
+    370
+   ],
+   "agregar_entero": true,
+   "filas_enteras": 3
+  },
+  "F1 hoy 375x667": {
+   "tabsTop": 587,
+   "docH": 762,
+   "sw": 375,
+   "W": 375,
+   "horas": [
+    131,
+    198,
+    20,
+    355
+   ],
+   "horas_entero": true,
+   "pago": [
+    198,
+    254,
+    20,
+    355
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    266,
+    312,
+    20,
+    355
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    322,
+    443,
+    20,
+    182
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    322,
+    443,
+    194,
+    355
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    518,
+    582,
+    20,
+    355
+   ],
+   "extra_entero": true
+  },
+  "F1 deudas 375x667": {
+   "tabsTop": 587,
+   "docH": 955,
+   "sw": 375,
+   "W": 375,
+   "total": [
+    186,
+    275,
+    20,
+    355
+   ],
+   "total_entero": true,
+   "item1": [
+    332,
+    414,
+    20,
+    355
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    344,
+    370,
+    237,
+    329
+   ],
+   "saldo1_entero": true,
+   "item2": [
+    414,
+    514,
+    20,
+    355
+   ],
+   "item2_entero": true,
+   "item3": [
+    514,
+    596,
+    20,
+    355
+   ],
+   "item3_entero": false,
+   "agregar": [
+    608,
+    654,
+    20,
+    355
+   ],
+   "agregar_entero": false,
+   "filas_enteras": 2
+  },
+  "F1 hoy 375x647": {
+   "tabsTop": 567,
+   "docH": 762,
+   "sw": 375,
+   "W": 375,
+   "horas": [
+    131,
+    198,
+    20,
+    355
+   ],
+   "horas_entero": true,
+   "pago": [
+    198,
+    254,
+    20,
+    355
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    266,
+    312,
+    20,
+    355
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    322,
+    443,
+    20,
+    182
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    322,
+    443,
+    194,
+    355
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    518,
+    582,
+    20,
+    355
+   ],
+   "extra_entero": false
+  },
+  "F1 deudas 375x647": {
+   "tabsTop": 567,
+   "docH": 955,
+   "sw": 375,
+   "W": 375,
+   "total": [
+    186,
+    275,
+    20,
+    355
+   ],
+   "total_entero": true,
+   "item1": [
+    332,
+    414,
+    20,
+    355
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    344,
+    370,
+    237,
+    329
+   ],
+   "saldo1_entero": true,
+   "item2": [
+    414,
+    514,
+    20,
+    355
+   ],
+   "item2_entero": true,
+   "item3": [
+    514,
+    596,
+    20,
+    355
+   ],
+   "item3_entero": false,
+   "agregar": [
+    608,
+    654,
+    20,
+    355
+   ],
+   "agregar_entero": false,
+   "filas_enteras": 2
+  },
+  "F1 hoy 390x664": {
+   "tabsTop": 584,
+   "docH": 727,
+   "sw": 390,
+   "W": 390,
+   "horas": [
+    131,
+    180,
+    20,
+    370
+   ],
+   "horas_entero": true,
+   "pago": [
+    180,
+    236,
+    20,
+    370
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    248,
+    294,
+    20,
+    370
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    304,
+    408,
+    20,
+    189
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    304,
+    408,
+    201,
+    370
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    483,
+    547,
+    20,
+    370
+   ],
+   "extra_entero": true
+  },
+  "F1 deudas 390x664": {
+   "tabsTop": 584,
+   "docH": 912,
+   "sw": 390,
+   "W": 390,
+   "total": [
+    160,
+    250,
+    20,
+    370
+   ],
+   "total_entero": true,
+   "item1": [
+    306,
+    388,
+    20,
+    370
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    318,
+    345,
+    252,
+    344
+   ],
+   "saldo1_entero": true,
+   "item2": [
+    388,
+    471,
+    20,
+    370
+   ],
+   "item2_entero": true,
+   "item3": [
+    471,
+    553,
+    20,
+    370
+   ],
+   "item3_entero": true,
+   "agregar": [
+    565,
+    611,
+    20,
+    370
+   ],
+   "agregar_entero": false,
+   "filas_enteras": 3
+  },
+  "F1 hoy 320x568": {
+   "tabsTop": 488,
+   "docH": 756,
+   "sw": 320,
+   "W": 320,
+   "horas": [
+    131,
+    198,
+    20,
+    300
+   ],
+   "horas_entero": true,
+   "pago": [
+    198,
+    254,
+    20,
+    300
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    266,
+    312,
+    20,
+    300
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    322,
+    437,
+    20,
+    154
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    322,
+    437,
+    166,
+    300
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    512,
+    576,
+    20,
+    300
+   ],
+   "extra_entero": false
+  },
+  "F1 deudas 320x568": {
+   "tabsTop": 488,
+   "docH": 975,
+   "sw": 320,
+   "W": 320,
+   "total": [
+    186,
+    275,
+    20,
+    300
+   ],
+   "total_entero": true,
+   "item1": [
+    332,
+    414,
+    20,
+    300
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    344,
+    370,
+    182,
+    274
+   ],
+   "saldo1_entero": true,
+   "item2": [
+    414,
+    514,
+    20,
+    300
+   ],
+   "item2_entero": false,
+   "item3": [
+    514,
+    596,
+    20,
+    300
+   ],
+   "item3_entero": false,
+   "agregar": [
+    608,
+    654,
+    20,
+    300
+   ],
+   "agregar_entero": false,
+   "filas_enteras": 1
+  },
+  "F2 hoy 390x844": {
+   "tabsTop": 764,
+   "docH": 900,
+   "sw": 390,
+   "W": 390,
+   "horas": [
+    180,
+    278,
+    20,
+    370
+   ],
+   "horas_entero": true,
+   "pago": [
+    288,
+    553,
+    20,
+    370
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    442,
+    494,
+    41,
+    349
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    565,
+    668,
+    20,
+    189
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    565,
+    668,
+    201,
+    370
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    684,
+    728,
+    20,
+    370
+   ],
+   "extra_entero": true
+  },
+  "F2 deudas 390x844": {
+   "tabsTop": 764,
+   "docH": 2213,
+   "sw": 390,
+   "W": 390,
+   "total": [
+    180,
+    296,
+    20,
+    370
+   ],
+   "total_entero": true,
+   "item1": [
+    314,
+    528,
+    20,
+    340
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    363,
+    409,
+    38,
+    322
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    460,
+    512,
+    38,
+    322
+   ],
+   "ya_pague1_entero": true,
+   "puntitos": [
+    540,
+    560,
+    20,
+    370
+   ],
+   "puntitos_entero": true,
+   "lista": [
+    564,
+    608,
+    20,
+    370
+   ],
+   "lista_entero": true,
+   "agregar": [
+    620,
+    666,
+    20,
+    370
+   ],
+   "agregar_entero": true
+  },
+  "F2 hoy 375x667": {
+   "tabsTop": 587,
+   "docH": 871,
+   "sw": 375,
+   "W": 375,
+   "horas": [
+    135,
+    233,
+    20,
+    355
+   ],
+   "horas_entero": true,
+   "pago": [
+    243,
+    507,
+    20,
+    355
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    396,
+    448,
+    41,
+    334
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    519,
+    639,
+    20,
+    182
+   ],
+   "caja_hasta_entero": false,
+   "caja_debes": [
+    519,
+    639,
+    194,
+    355
+   ],
+   "caja_debes_entero": false,
+   "extra": [
+    655,
+    699,
+    20,
+    355
+   ],
+   "extra_entero": false
+  },
+  "F2 deudas 375x667": {
+   "tabsTop": 587,
+   "docH": 2256,
+   "sw": 375,
+   "W": 375,
+   "total": [
+    206,
+    321,
+    20,
+    355
+   ],
+   "total_entero": true,
+   "item1": [
+    339,
+    554,
+    20,
+    328
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    388,
+    434,
+    38,
+    310
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    486,
+    538,
+    38,
+    310
+   ],
+   "ya_pague1_entero": true,
+   "puntitos": [
+    566,
+    586,
+    20,
+    355
+   ],
+   "puntitos_entero": true,
+   "lista": [
+    590,
+    634,
+    20,
+    355
+   ],
+   "lista_entero": false,
+   "agregar": [
+    646,
+    692,
+    20,
+    355
+   ],
+   "agregar_entero": false
+  },
+  "F2 hoy 375x647": {
+   "tabsTop": 567,
+   "docH": 871,
+   "sw": 375,
+   "W": 375,
+   "horas": [
+    135,
+    233,
+    20,
+    355
+   ],
+   "horas_entero": true,
+   "pago": [
+    243,
+    507,
+    20,
+    355
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    396,
+    448,
+    41,
+    334
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    519,
+    639,
+    20,
+    182
+   ],
+   "caja_hasta_entero": false,
+   "caja_debes": [
+    519,
+    639,
+    194,
+    355
+   ],
+   "caja_debes_entero": false,
+   "extra": [
+    655,
+    699,
+    20,
+    355
+   ],
+   "extra_entero": false
+  },
+  "F2 deudas 375x647": {
+   "tabsTop": 567,
+   "docH": 2256,
+   "sw": 375,
+   "W": 375,
+   "total": [
+    206,
+    321,
+    20,
+    355
+   ],
+   "total_entero": true,
+   "item1": [
+    339,
+    554,
+    20,
+    328
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    388,
+    434,
+    38,
+    310
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    486,
+    538,
+    38,
+    310
+   ],
+   "ya_pague1_entero": true,
+   "puntitos": [
+    566,
+    586,
+    20,
+    355
+   ],
+   "puntitos_entero": false,
+   "lista": [
+    590,
+    634,
+    20,
+    355
+   ],
+   "lista_entero": false,
+   "agregar": [
+    646,
+    692,
+    20,
+    355
+   ],
+   "agregar_entero": false
+  },
+  "F2 hoy 390x664": {
+   "tabsTop": 584,
+   "docH": 855,
+   "sw": 390,
+   "W": 390,
+   "horas": [
+    135,
+    233,
+    20,
+    370
+   ],
+   "horas_entero": true,
+   "pago": [
+    243,
+    507,
+    20,
+    370
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    396,
+    448,
+    41,
+    349
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    519,
+    623,
+    20,
+    189
+   ],
+   "caja_hasta_entero": false,
+   "caja_debes": [
+    519,
+    623,
+    201,
+    370
+   ],
+   "caja_debes_entero": false,
+   "extra": [
+    639,
+    683,
+    20,
+    370
+   ],
+   "extra_entero": false
+  },
+  "F2 deudas 390x664": {
+   "tabsTop": 584,
+   "docH": 2213,
+   "sw": 390,
+   "W": 390,
+   "total": [
+    180,
+    296,
+    20,
+    370
+   ],
+   "total_entero": true,
+   "item1": [
+    314,
+    528,
+    20,
+    340
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    363,
+    409,
+    38,
+    322
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    460,
+    512,
+    38,
+    322
+   ],
+   "ya_pague1_entero": true,
+   "puntitos": [
+    540,
+    560,
+    20,
+    370
+   ],
+   "puntitos_entero": true,
+   "lista": [
+    564,
+    608,
+    20,
+    370
+   ],
+   "lista_entero": false,
+   "agregar": [
+    620,
+    666,
+    20,
+    370
+   ],
+   "agregar_entero": false
+  },
+  "F2 hoy 320x568": {
+   "tabsTop": 488,
+   "docH": 866,
+   "sw": 320,
+   "W": 320,
+   "horas": [
+    135,
+    233,
+    20,
+    300
+   ],
+   "horas_entero": true,
+   "pago": [
+    243,
+    507,
+    20,
+    300
+   ],
+   "pago_entero": false,
+   "ya_pague": [
+    396,
+    448,
+    41,
+    279
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    519,
+    634,
+    20,
+    154
+   ],
+   "caja_hasta_entero": false,
+   "caja_debes": [
+    519,
+    634,
+    166,
+    300
+   ],
+   "caja_debes_entero": false,
+   "extra": [
+    650,
+    694,
+    20,
+    300
+   ],
+   "extra_entero": false
+  },
+  "F2 deudas 320x568": {
+   "tabsTop": 488,
+   "docH": 2431,
+   "sw": 320,
+   "W": 320,
+   "total": [
+    206,
+    315,
+    20,
+    300
+   ],
+   "total_entero": true,
+   "item1": [
+    333,
+    524,
+    20,
+    282
+   ],
+   "item1_entero": false,
+   "saldo1": [
+    378,
+    424,
+    38,
+    264
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    468,
+    512,
+    38,
+    264
+   ],
+   "ya_pague1_entero": false,
+   "puntitos": [
+    536,
+    556,
+    20,
+    300
+   ],
+   "puntitos_entero": false,
+   "lista": [
+    560,
+    604,
+    20,
+    300
+   ],
+   "lista_entero": false,
+   "agregar": [
+    616,
+    662,
+    20,
+    300
+   ],
+   "agregar_entero": false
+  },
+  "F3 hoy 390x844": {
+   "tabsTop": 764,
+   "docH": 867,
+   "sw": 390,
+   "W": 390,
+   "horas": [
+    162,
+    362,
+    0,
+    390
+   ],
+   "horas_entero": true,
+   "pago": [
+    374,
+    529,
+    20,
+    370
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    393,
+    445,
+    238,
+    349
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    541,
+    645,
+    20,
+    189
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    541,
+    645,
+    201,
+    370
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    653,
+    697,
+    20,
+    370
+   ],
+   "extra_entero": true
+  },
+  "F3 deudas 390x844": {
+   "tabsTop": 764,
+   "docH": 2193,
+   "sw": 390,
+   "W": 390,
+   "total": [
+    180,
+    305,
+    20,
+    370
+   ],
+   "total_entero": true,
+   "item1": [
+    321,
+    535,
+    20,
+    340
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    370,
+    416,
+    38,
+    322
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    468,
+    519,
+    38,
+    322
+   ],
+   "ya_pague1_entero": true,
+   "puntitos": [
+    547,
+    567,
+    20,
+    370
+   ],
+   "puntitos_entero": true,
+   "lista": [
+    571,
+    615,
+    20,
+    370
+   ],
+   "lista_entero": true,
+   "agregar": [
+    627,
+    673,
+    20,
+    370
+   ],
+   "agregar_entero": true
+  },
+  "F3 hoy 375x667": {
+   "tabsTop": 587,
+   "docH": 777,
+   "sw": 375,
+   "W": 375,
+   "horas": [
+    113,
+    273,
+    0,
+    375
+   ],
+   "horas_entero": true,
+   "pago": [
+    283,
+    427,
+    20,
+    355
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    298,
+    349,
+    223,
+    334
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    437,
+    557,
+    20,
+    182
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    437,
+    557,
+    194,
+    355
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    563,
+    607,
+    20,
+    355
+   ],
+   "extra_entero": false
+  },
+  "F3 deudas 375x667": {
+   "tabsTop": 587,
+   "docH": 2193,
+   "sw": 375,
+   "W": 375,
+   "total": [
+    184,
+    309,
+    20,
+    355
+   ],
+   "total_entero": true,
+   "item1": [
+    321,
+    535,
+    20,
+    328
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    370,
+    416,
+    38,
+    310
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    467,
+    519,
+    38,
+    310
+   ],
+   "ya_pague1_entero": true,
+   "puntitos": [
+    547,
+    567,
+    20,
+    355
+   ],
+   "puntitos_entero": true,
+   "lista": [
+    571,
+    615,
+    20,
+    355
+   ],
+   "lista_entero": false,
+   "agregar": [
+    627,
+    673,
+    20,
+    355
+   ],
+   "agregar_entero": false
+  },
+  "F3 hoy 375x647": {
+   "tabsTop": 567,
+   "docH": 777,
+   "sw": 375,
+   "W": 375,
+   "horas": [
+    113,
+    273,
+    0,
+    375
+   ],
+   "horas_entero": true,
+   "pago": [
+    283,
+    427,
+    20,
+    355
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    298,
+    349,
+    223,
+    334
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    437,
+    557,
+    20,
+    182
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    437,
+    557,
+    194,
+    355
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    563,
+    607,
+    20,
+    355
+   ],
+   "extra_entero": false
+  },
+  "F3 deudas 375x647": {
+   "tabsTop": 567,
+   "docH": 2193,
+   "sw": 375,
+   "W": 375,
+   "total": [
+    184,
+    309,
+    20,
+    355
+   ],
+   "total_entero": true,
+   "item1": [
+    321,
+    535,
+    20,
+    328
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    370,
+    416,
+    38,
+    310
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    467,
+    519,
+    38,
+    310
+   ],
+   "ya_pague1_entero": true,
+   "puntitos": [
+    547,
+    567,
+    20,
+    355
+   ],
+   "puntitos_entero": true,
+   "lista": [
+    571,
+    615,
+    20,
+    355
+   ],
+   "lista_entero": false,
+   "agregar": [
+    627,
+    673,
+    20,
+    355
+   ],
+   "agregar_entero": false
+  },
+  "F3 hoy 390x664": {
+   "tabsTop": 584,
+   "docH": 760,
+   "sw": 390,
+   "W": 390,
+   "horas": [
+    113,
+    273,
+    0,
+    390
+   ],
+   "horas_entero": true,
+   "pago": [
+    283,
+    427,
+    20,
+    370
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    298,
+    349,
+    238,
+    349
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    437,
+    540,
+    20,
+    189
+   ],
+   "caja_hasta_entero": true,
+   "caja_debes": [
+    437,
+    540,
+    201,
+    370
+   ],
+   "caja_debes_entero": true,
+   "extra": [
+    546,
+    590,
+    20,
+    370
+   ],
+   "extra_entero": false
+  },
+  "F3 deudas 390x664": {
+   "tabsTop": 584,
+   "docH": 2168,
+   "sw": 390,
+   "W": 390,
+   "total": [
+    159,
+    283,
+    20,
+    370
+   ],
+   "total_entero": true,
+   "item1": [
+    295,
+    510,
+    20,
+    340
+   ],
+   "item1_entero": true,
+   "saldo1": [
+    344,
+    390,
+    38,
+    322
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    442,
+    494,
+    38,
+    322
+   ],
+   "ya_pague1_entero": true,
+   "puntitos": [
+    522,
+    542,
+    20,
+    370
+   ],
+   "puntitos_entero": true,
+   "lista": [
+    546,
+    590,
+    20,
+    370
+   ],
+   "lista_entero": false,
+   "agregar": [
+    602,
+    648,
+    20,
+    370
+   ],
+   "agregar_entero": false
+  },
+  "F3 hoy 320x568": {
+   "tabsTop": 488,
+   "docH": 831,
+   "sw": 320,
+   "W": 320,
+   "horas": [
+    113,
+    273,
+    0,
+    320
+   ],
+   "horas_entero": true,
+   "pago": [
+    283,
+    486,
+    20,
+    300
+   ],
+   "pago_entero": true,
+   "ya_pague": [
+    384,
+    435,
+    41,
+    279
+   ],
+   "ya_pague_entero": true,
+   "caja_hasta": [
+    496,
+    611,
+    20,
+    154
+   ],
+   "caja_hasta_entero": false,
+   "caja_debes": [
+    496,
+    611,
+    166,
+    300
+   ],
+   "caja_debes_entero": false,
+   "extra": [
+    617,
+    661,
+    20,
+    300
+   ],
+   "extra_entero": false
+  },
+  "F3 deudas 320x568": {
+   "tabsTop": 488,
+   "docH": 2401,
+   "sw": 320,
+   "W": 320,
+   "total": [
+    184,
+    325,
+    20,
+    300
+   ],
+   "total_entero": true,
+   "item1": [
+    337,
+    528,
+    20,
+    282
+   ],
+   "item1_entero": false,
+   "saldo1": [
+    382,
+    428,
+    38,
+    264
+   ],
+   "saldo1_entero": true,
+   "ya_pague1": [
+    472,
+    516,
+    38,
+    264
+   ],
+   "ya_pague1_entero": false,
+   "puntitos": [
+    540,
+    560,
+    20,
+    300
+   ],
+   "puntitos_entero": false,
+   "lista": [
+    564,
+    608,
+    20,
+    300
+   ],
+   "lista_entero": false,
+   "agregar": [
+    620,
+    666,
+    20,
+    300
+   ],
+   "agregar_entero": false
+  }
+ },
+ "errores": {
+  "F1 390x844": [],
+  "F1 375x667": [],
+  "F1 375x647": [],
+  "F1 390x664": [],
+  "F1 320x568": [],
+  "F2 390x844": [],
+  "F2 375x667": [],
+  "F2 375x647": [],
+  "F2 390x664": [],
+  "F2 320x568": [],
+  "F3 390x844": [],
+  "F3 375x667": [],
+  "F3 375x647": [],
+  "F3 390x664": [],
+  "F3 320x568": []
+ }
+}

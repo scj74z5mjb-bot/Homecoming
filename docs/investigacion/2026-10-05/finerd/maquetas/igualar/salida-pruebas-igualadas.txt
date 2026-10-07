@@ -1,0 +1,160 @@
+{
+ "contra": "igualadas",
+ "resumen": {
+  "cajitas-existen": "12/12",
+  "cajitas-sin-horas-a-casa": "12/12",
+  "cajita-boton-entero": "24/24",
+  "cajitas-textos": "12/12",
+  "cajitas-iguales-entre-maquetas": "144/144",
+  "hasta-el-24-una-linea": "24/24",
+  "pildora-bajar-esconde-subir-trae": "9/9",
+  "pildora-se-va-a-los-6,5-s": "9/9",
+  "pildora-no-vuelve-en-la-misma-pantalla": "9/9",
+  "pildora-se-va-otra-vez": "9/9",
+  "pildora-pantalla-nueva-cuenta-de-nuevo": "4/4",
+  "horas-frase": "18/18",
+  "ya-pague-hay-botones": "12/12",
+  "ya-pague-color-cta": "12/12",
+  "baja-solo-la-fecha-de-hoy": "81/81",
+  "fecha-hoy-visible-a-700": "27/27",
+  "lead-otras-pantallas-visible-a-568": "27/27",
+  "f2-ventanita-del-pago-visible-a-568": "1/1",
+  "caja-hasta-abre-su-hoja": "3/3",
+  "caja-debes-abre-su-hoja": "3/3",
+  "f1-cabecera-abre-el-anillo": "1/1",
+  "sobres-3": "2/2",
+  "lista-3-filas": "2/2",
+  "puntitos-1-de-3": "2/2",
+  "ya-pague-del-sobre-abre-el-pago": "2/2",
+  "banda-abre-el-anillo": "1/1",
+  "claves-viejas-fuera": "7/7",
+  "sin-lookbehind": "3/3",
+  "hrs_left-en-es-y-en": "3/3",
+  "sin-claves-pegadas-de-horas": "3/3",
+  "f3-usa-el-bloque-de-f2-tal-cual": "3/3",
+  "f3-sobre-js-solo-suma-el-arte": "1/1",
+  "f3-sin-carrusel-propio": "1/1",
+  "f3-cajita-y-cajas-iguales-a-f1": "1/1",
+  "cajita-css-igual-en-las-tres": "1/1"
+ },
+ "otros": {
+  "cajitas-medidas": [
+   {
+    "390": {
+     "F1": [
+      169,
+      103.4,
+      "21.7868px"
+     ],
+     "F2": [
+      169,
+      103.4,
+      "21.7868px"
+     ],
+     "F3": [
+      169,
+      103.4,
+      "21.7868px"
+     ]
+    }
+   },
+   {
+    "375": {
+     "F1": [
+      161.5,
+      120.1,
+      "20.6113px"
+     ],
+     "F2": [
+      161.5,
+      120.1,
+      "20.6113px"
+     ],
+     "F3": [
+      161.5,
+      120.1,
+      "20.6113px"
+     ]
+    }
+   },
+   {
+    "360": {
+     "F1": [
+      154,
+      118.7,
+      "19.4357px"
+     ],
+     "F2": [
+      154,
+      118.7,
+      "19.4357px"
+     ],
+     "F3": [
+      154,
+      118.7,
+      "19.4357px"
+     ]
+    }
+   },
+   {
+    "320": {
+     "F1": [
+      134,
+      114.8,
+      "16.3009px"
+     ],
+     "F2": [
+      134,
+      114.8,
+      "16.3009px"
+     ],
+     "F3": [
+      134,
+      114.8,
+      "16.3009px"
+     ]
+    }
+   }
+  ],
+  "pildora-linea": [
+   {
+    "F1 debts 375x667": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F1 today 390x664": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F2 today 375x667": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F2 debts 375x667": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F3 today 320x568": "sale",
+    "visible_a_los_7s": false
+   },
+   {
+    "F3 debts 375x667": "no sale (no hay hueco libre)",
+    "visible_a_los_7s": false
+   },
+   {
+    "F1 debts 390x844": "sale",
+    "visible_a_los_7s": false
+   },
+   {
+    "F2 debts 390x844": "sale",
+    "visible_a_los_7s": false
+   },
+   {
+    "F3 debts 390x844": "sale",
+    "visible_a_los_7s": false
+   }
+  ]
+ },
+ "errores_consola": []
+}
+FALLAS: 0
