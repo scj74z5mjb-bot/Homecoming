@@ -74,9 +74,12 @@ pw = open(os.path.join(BASE, 'para-wilmer.md'), encoding='utf-8').read()
 sint = open(os.path.join(BASE, 'SINTESIS.md'), encoding='utf-8').read()
 titulo_md, resto = pw.split('\n', 1)
 antes, despues = resto.split('\n## Cómo llegué aquí', 1)
-antes, sitios = antes.split('\n## Sitios bloqueados', 1)
+m = re.search(r'\n(## (?:Sitios bloqueados|Verificación)[^\n]*)', antes)  # esta sección va después de las decisiones
+if m:
+    sitios_pw = md(antes[m.start()+1:], BASE); antes = antes[:m.start()]
+else:
+    sitios_pw = ''
 cuerpo_pw = md(antes, BASE)
-sitios_pw = md('## Sitios bloqueados' + sitios, BASE)
 cierre_pw = md('## Cómo llegué aquí' + despues, BASE)  # va al final de la página
 
 recs = re.findall(r'^### (R\d+)\. (.*)$', sint, re.M)
