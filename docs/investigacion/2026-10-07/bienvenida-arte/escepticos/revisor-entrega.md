@@ -1,5 +1,7 @@
 # Revisión independiente del research del 7 oct (bienvenida, arte, personaje, pantallas, app nativa)
 
+> Nota: este informe cita `cruces.md` con la numeración anterior al renumerado del 7 oct (17 = Navidad, 19 = iOS 27; hoy son 19 y 17).
+
 Revisor: `revisor-entrega` (regla 12). Solo leí y medí; no cambié nada del paquete salvo este archivo. Todo lo que probé con `curl` salió de la red del entorno, en vivo, el 7 oct.
 
 **Veredicto: no se entrega todavía.** Hay 2 bloqueos de una o dos frases cada uno, ambos en `para-wilmer.md`. Con eso arreglado y los puntos de «Arreglar» que tocan `para-wilmer.md` y `SINTESIS.md`, se puede entregar diciendo lo que no se pudo comprobar (última sección).

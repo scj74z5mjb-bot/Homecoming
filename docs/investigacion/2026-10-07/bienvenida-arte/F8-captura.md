@@ -11,7 +11,7 @@
   3. **«Mensaje»/«Correo» → App Intent propio no tiene ninguna prueba.** Era la «ruta principal» de iPhone; queda como hipótesis [NV] hasta la prueba (b).
   4. **No hay lista de bancos.** No hay un solo SMS ni push real de un banco tico en el repo.
   5. **Las cuatro pruebas «de 5 minutos» no cierran lo que dicen y ninguna dura 5 minutos.** Se suman dos (§10).
-  6. **La guía 3.2.1(viii) dice «should», no «must»** (cruces 20): riesgo para el abogado, sin prueba de rechazos de planificadores.
+  6. **La guía 3.2.1(viii) dice «should» para quién presenta la app; «must» para tener licencias y permisos [corregido tras la segunda revisión]** (cruces 20): riesgo para el abogado, sin prueba de rechazos de planificadores.
   7. **Play:** hay dos apps grandes que leen avisos, no cinco; «temporal» queda sin releer; Accesibilidad no está «prohibida».
   8. **Faltaban** los duplicados que la ley exige, los códigos de un solo uso (OTP) en el mismo remitente, los cambios frecuentes en las apps de los bancos y un Android para probar.
 - **No comprobado en iPhone ni en Android.** Nada de esto se probó en un teléfono, ni el investigador ni el escéptico. `support.apple.com` y `support.google.com` estaban bloqueados para el lector del escéptico.
