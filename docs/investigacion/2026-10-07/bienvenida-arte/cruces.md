@@ -52,3 +52,9 @@ Son hallazgos de un frente o de un escéptico que cambian lo que dice otro frent
 19. **iOS 27 salió el 14 set 2026 y Android 17 en junio.** Ninguna cifra clave de widgets ni de avisos cambia. Android 17 limita la memoria de los widgets con target 37. [V* escéptico F7]
 16. **La Ley 10.693 declara símbolo a la casa de adobe y bahareque,** no a la casa de barrio. La casa aprobada tiene cemento y techo de lámina; solo calza el corredor. [V escéptico F1]
 17. **Navidad sin portal ni figuras religiosas.** Lo decidió el investigador de F5, no Wilmer: no aparece en ESTADO, BITACORA ni el spec. Va como pregunta. Responde a la preferencia de Wilmer de no suponer su religión, pero no es una decisión suya.
+20. **La 3.2.1(viii) dice «should», no «must».** F7 y F8 la tradujeron como «deben»: es una recomendación fuerte, no una prohibición. F7 no encontró rechazos de planificadores; F8 lo llamó «riesgo real». Queda: riesgo para el abogado, sin prueba de rechazos. [V escéptico F8]
+21. **«Nada sale del teléfono» es falso con el respaldo cifrado encendido.** El respaldo sube los datos cerrados al servidor, y el spec 6j lo admite. La promesa de la beta tiene que decir eso. Falta decidir si la lista «Por confirmar» se sincroniza. [V escéptico F8]
+22. **Dos de las cinco correcciones de F8 a informes anteriores eran falsas.** [V escéptico F8, en el HTML y el JSON de la ficha]
+    - Effective Expenses importó Wallet en la 2026.4.0 (20 abr), no en la 2026.7.0.
+    - La mejora de notificaciones del BN Móvil es de la 98.1 (18 ago), como decía A4.
+    - La causa: en el texto aplanado de la ficha de la App Store, cada nota queda corrida un lugar respecto de su versión. La regla nueva es leer el JSON de la ficha, no el texto aplanado.
