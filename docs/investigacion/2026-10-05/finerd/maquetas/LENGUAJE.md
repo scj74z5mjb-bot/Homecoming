@@ -30,16 +30,25 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
    - «podríamos generar una imagen de noche igual pero con la luna en vez del sol».
 7. **En pantallas pequeñas se baja, y está bien.** Lo que importa es que el pago y «Ya pagué» se vean sin bajar.
    - «en iphone se pues que tengan que scrollear, no?».
-8. **Rechazado:**
+8. **Rótulos (7 oct).** Los de las cajitas («Tu deuda, en horas de trabajo», «Hasta que te paguen») van en minúscula: solo la primera letra de la frase en mayúscula. «TU PRÓXIMO PAGO» sigue en mayúscula. Los demás rótulos de tarjetas y hojas quedan como están.
+   - «cajitas como tu deuda o hasta que te paguen, ese tipo de cajitas, en minuscula, solo la primera letra de la primera palabra de la oración en mayuscula, el resto no».
+   - «en tu proximo pago si en mayuscula».
+9. **Sin rótulos que repiten el título.** La hoja de la dona pierde «DEBÉS EN TOTAL» arriba de «Lo que debés, deuda por deuda».
+   - «remueve el texto de debes en total, ya se entiende con lo que debes».
+10. **Íconos en filas: solo en «¿Cómo funciona esta pantalla?»** (el «?»). Las demás filas van sin ícono.
+    - «solo dejale el signo a como funciona la pantalla, a te cayó una plata no me atrae».
+11. **Flechitas «›» alineadas.** En cada columna, todas las flechitas terminan en la misma línea: a 347 px del borde izquierdo en una pantalla de 390, que es el borde de adentro de las tarjetas. Las filas que no están dentro de una tarjeta se meten hasta esa línea. Las cajitas llevan la flechita a la misma distancia de su borde derecho. En H2 terminaban en 348, 370 y 362: eso es lo que Wilmer vio desalineado.
+    - «revisa la alineación de las flechitas».
+12. **Botón principal: albaricoque solo en «Ya pagué» de Hoy.** El resto de los botones principales sigue azul (opción A). Consecuencia aceptada: la hoja que abre «Ya pagué» tiene «Anotar el pago» en azul.
+    - «hoy - a».
+13. **«¿Cómo funciona esta pantalla?» va al final de cada pestaña.** En Hoy lo aprobó Wilmer (ajuste de G2). En las otras pestañas se aplica por coherencia, y hay que confirmarlo con él.
+14. **Rechazado:**
    - Las horas como cifra gigante en Hoy (ronda F).
    - Los «sobres» del BCR como dirección de diseño: fue un comentario, no un pedido.
    - Los porcentajes dentro del aro de la dona: con los colores de ahora no se leen.
 
 ## Abierto (decide Wilmer)
 
-- **Rótulos:** H2 mezcla dos estilos. Las tarjetas de E3 los llevan en MAYÚSCULA chica y las cajitas de E1 en minúscula. Hay que escoger uno para toda la app.
-- **Filas con ícono o sin ícono:** en G1 («las opciones horizontales») las filas llevan ícono. En H2 «¿Te cayó plata extra?» no lo lleva.
-- **«Ya pagué» en albaricoque** (H2, como E3) o en azul, el botón principal del resto de la app.
 - **Avisos que salieron de Hoy:**
   - la tasa supuesta;
   - las compras a cuotas;
@@ -47,6 +56,9 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
   
   Hoy solo están en la hoja de cada deuda o en ninguna parte.
 - **Cajita de ahorro con ₡0:** hoy abre una lista vacía.
+- **¿Cajitas 2 × 2 también en Tu plata y Progreso?** Por ejemplo «Lo que te queda» y «Por semana» en Tu plata. No se han hecho: hay que preguntar.
+- **El tarrito de Progreso** sigue grande; no se recorta en franja, porque es arte aprobado y se llena por niveles.
+- **Rótulos de las demás tarjetas** (LO QUE TE QUEDA, TU MES, AHORRO DE EMERGENCIA…): siguen en mayúscula hasta que Wilmer diga otra cosa.
 - **Letra del iPhone (tamaño de texto):** hoy la app no lo sigue. ¿Debería?
 
 ## Cómo se mide (aprendido)
