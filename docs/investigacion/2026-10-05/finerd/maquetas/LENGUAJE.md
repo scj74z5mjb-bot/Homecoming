@@ -61,6 +61,17 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
     - «todo lo de ajustes debería de quedar a una sola página, excepto si hay necesidad de una interacción directa con lo principal».
     - «ajustes queda bien así en grande».
 21. **La hoja «Ya pagué» se rediseña** («hay algo que no me cierra… intentemoslo y si no lo dejamos como tal»). Además, «el resto» se cambia por una frase más clara: «solo el resto no es muy claro ni para mí». Es el único «resto» de la app (`pay_hint`).
+23. **Barras de avance a 18 px** (camino, ahorro de Tu plata, álbum). Reemplaza el «14 por defecto» de la ronda M.
+    - «y la barra de 18px queda aprobada».
+24. **«Ya pagué»: el rediseño yp-3** (monto grande, dos cajitas «Bajó la deuda» y «Horas a casa», intereses y fecha detrás de «Cambiar intereses o fecha»). La frase sigue sin elegir hasta resolver las comisiones (síntesis del research, R1).
+    - «yp-3 es la que me gusta pero lo mismo con las cajitas celestes, opciones?».
+25. **Deudas: «Tu plan» y «Cuánto va a cada deuda este mes» en dos tarjetas separadas.** Lo demás de Deudas en M, aprobado.
+    - «en lo que quedó puesto me gusta, solo que sí quiero que dividamos en dos cajitas tu plan y cuánto va a deuda este mes, porque está muy largo».
+26. **Ajustes en una página se queda, pero más corta.** «Datos de ejemplo» pasa a ser una fila que abre su propia pantalla. Wilmer abre la puerta a rediseñar Ajustes para acortarla.
+    - «pantalla completa es la que vive pero siento que es demasiado largo, como podemos reducirlo? creo que los datos de ejemplo me quedaría mejor que los metas en una de las opciones de ajustes y yo tocarlo para que me abra otra pantalla, así me puedes mejorar y rediseñar esos ajustes».
+27. **Cajitas de las hojas: buscar otro color.** El celeste de «Sus datos» del gasto del año y de yp-3 «no me mata»; quiere opciones. En el gasto del año, «Cambiar» choca con las cajitas.
+    - «gasto del año me gusta pero podemos buscar otras opciones de colores para las cajas, no me mata y el botón de cambiar está chocando».
+28. **Flechitas en filas con botón** («Pagos de este mes»): se ven raras arriba de la pastilla. Wilmer pregunta cómo lo hacen otras apps: «¿no debería ser en la misma línea del texto pero a la derecha?».
 22. **Rechazado:**
    - Las horas como cifra gigante en Hoy (ronda F).
    - Los «sobres» del BCR como dirección de diseño: fue un comentario, no un pedido.
@@ -75,7 +86,7 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
   
   Hoy solo están en la hoja de cada deuda o en ninguna parte.
 - **Cajita de ahorro con ₡0:** hoy abre una lista vacía.
-- **Barras de avance:** hoy de 14 px. Wilmer: «la barrita a 18 px es bien, tal vez a 14 o queda rara?». Hay que mostrar 12, 14 y 18.
+- ~~**Barras de avance:** 12, 14 o 18~~ → decidido: 18 px (punto 23).
 - **¿«Ya lo pagué» (gasto del año) y «Anotar el pago» (la hoja de «Ya pagué») también en albaricoque?**
 - **Bienvenida:** opina después del research. «me gustó es ver la casa más grande, tengo el sentimiento que le falta mas arte».
 - **El tarrito como compañero de la persona**, el arte nuevo del camino («el del hoodie creo que no promete tanto… algo tico no suena mal») y el dibujo chico de las hojas («hay arte muy lindo que no me gustaría perder»): van al research.
