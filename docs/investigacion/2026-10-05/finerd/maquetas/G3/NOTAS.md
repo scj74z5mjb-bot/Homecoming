@@ -1,5 +1,7 @@
 # Maqueta G3 · «F2 híbrido con el arte de F3», con el próximo pago en la banda
 
+**De dónde sale (palabras de Wilmer, 7 oct):** «un f2 híbrido con el arte del f3 es algo que podemos también darle al cliente» y enseguida «digo, agente» (o sea, para que lo armara el agente). Por eso G3 trae los sobres de F2, aunque el resto de F2 se descartó.
+
 Copia: `scratchpad/maq-G3/app/` (sale de `maq-F3/app`, la F3 igualada del 6 oct, que sale de v7.55). El `app/` del repo no se tocó. Sin git, sin publicar.
 Parche contra v7.55 sin la línea `const WEBP=`: `index.html.patch` (comprobado: aplicado a la base da la copia exacta; `patch --dry-run` limpio).
 **No comprobado en iPhone ni en Safari real.** El WebKit de Playwright (una captura de Hoy a 375 × 667) dibuja la banda y el velo bien, pero no es el iPhone: usa una letra de repuesto más ancha y las cajitas le quedan más altas.
