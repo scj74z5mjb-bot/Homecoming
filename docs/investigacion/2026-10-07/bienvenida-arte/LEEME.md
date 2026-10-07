@@ -50,4 +50,5 @@ Cada uno trae arriba una nota con lo que corrigió su escéptico. Lo falso queda
 2. **Escépticos.** Un escéptico por frente intentó refutar los 10 a 12 hallazgos que más pesan y midió en el repo lo que se podía medir.
 3. **Informes finales.** Un informe por frente, con las correcciones aplicadas y `cruces.md`.
 4. **Síntesis.** La escribió un agente con el método del skill. La coordinación le corrigió tres cosas, y están marcadas en el texto.
-5. **Revisión.** Pasó por el revisor independiente (`revisor-entrega`, regla 12). Sus hallazgos y lo que se arregló van en `escepticos/revisor-entrega.md`.
+5. **Revisión.** Pasó dos veces por el revisor independiente (`revisor-entrega`, regla 12): `escepticos/revisor-entrega.md` y `escepticos/revisor-entrega-2.md`. Lo que encontraron está arreglado y marcado en el texto («[corregido tras la revisión…]»).
+6. **Página.** `pagina/build.py` arma la página de claude.ai (https://claude.ai/artifact/5me4ZTSMYboPnDzepoYLob) con `para-wilmer.md`, las 12 recomendaciones y las 55 decisiones de `SINTESIS.md`.
