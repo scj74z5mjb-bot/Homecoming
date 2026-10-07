@@ -74,7 +74,9 @@ pw = open(os.path.join(BASE, 'para-wilmer.md'), encoding='utf-8').read()
 sint = open(os.path.join(BASE, 'SINTESIS.md'), encoding='utf-8').read()
 titulo_md, resto = pw.split('\n', 1)
 antes, despues = resto.split('\n## Cómo llegué aquí', 1)
+antes, sitios = antes.split('\n## Sitios bloqueados', 1)
 cuerpo_pw = md(antes, BASE)
+sitios_pw = md('## Sitios bloqueados' + sitios, BASE)
 cierre_pw = md('## Cómo llegué aquí' + despues, BASE)  # va al final de la página
 
 recs = re.findall(r'^### (R\d+)\. (.*)$', sint, re.M)
@@ -86,6 +88,7 @@ dec_html = '<p class="muted">%s</p>' % inline(intro3.strip().split('\n')[0])
 for g in grupos:
     nombre, cuerpo = g.split('\n', 1)
     cuenta = len(re.findall(r'^\d+\. ', cuerpo, re.M))
+    cuerpo = re.sub(r' \[(?:F\d(?:-\d+)?|M-\d+)(?:, (?:F\d(?:-\d+)?|M-\d+))*\]', '', cuerpo)  # quita las etiquetas de origen [F1-1, M-2]: en la página son ruido
     dec_html += '<details><summary>%s <span class="muted">(%d)</span></summary>%s</details>' % (inline(nombre), cuenta, md(cuerpo, BASE))
 
 CSS = """
@@ -130,19 +133,21 @@ if(bc){bc.addEventListener('click',()=>{const t=document.getElementById('hosts')
 const elegir=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('hosts'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);s.textContent='Seleccionada: copiala a mano.';};
 try{navigator.clipboard.writeText(t).then(()=>{s.textContent='Copiada.';},elegir);}catch(e){elegir();}});}
 """
-pagina = f"""<title>Bienvenida y arte tico</title>
+pagina = f"""<meta charset="utf-8">
+<title>Bienvenida y arte tico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
 <style>{CSS}</style>
 <div class="wrap">
 <p class="muted">Homecoming · research del 7 oct 2026</p>
 <h1>Bienvenida, arte tico, personaje y app nativa</h1>
-<p class="aviso"><b>Ocho frentes, cada uno revisado por un escéptico, y todo el paquete por un revisor independiente. No comprobado en iPhone, en Android, con personas, en ChatGPT ni en el visor de la app de Claude.</b> Las fotos de prensa son de cada medio y van solo como referencia. Tocá una imagen para verla grande.</p>
+<p class="aviso"><b>Ocho frentes, cada uno revisado por un escéptico, y todo el paquete por un revisor independiente. No comprobado en iPhone, en Android, con personas, en ChatGPT ni en el visor de claude.ai.</b> Las fotos de prensa son de cada medio y van solo como referencia. Tocá una imagen para verla grande.</p>
 {cuerpo_pw}
 <h2>Las 12 recomendaciones, en orden</h2>
 <p class="muted">El orden va por riesgo: primero lo que puede dar una cuenta o una promesa falsa, después el arte, las pantallas y lo nativo. El detalle de cada una, con su evidencia y lo que la haría cambiar, está en <code>SINTESIS.md</code> §2.</p>
 {recs_html}
 <h2>Las 55 decisiones, por tema</h2>
 {dec_html}
+{sitios_pw}
 <p class="muted">Todo está en <code>docs/investigacion/2026-10-07/bienvenida-arte/</code>: empezá por <code>LEEME.md</code>.</p>
 {cierre_pw}
 </div>
