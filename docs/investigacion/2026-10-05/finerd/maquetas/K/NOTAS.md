@@ -132,3 +132,27 @@ Todo se midió y se vio en Chromium (Playwright de Python, sin WebKit). No compr
 - la rayita de la hoja sobre la franja, y cómo se ve el borde redondeado de la hoja;
 - el tamaño real de las barras en la pantalla del teléfono y el gesto de atrás con «‹ Atrás» arriba;
 - el 347 ± 1 contra un iPhone con letra grande (la app hoy no la sigue).
+
+## Revisión independiente (7 oct)
+Revisor: `revisor-entrega`, dentro del workflow wf_39ad580a-62c; guiones en `scratchpad/rev-K/`. **No bloquea nada.** Midió con su propio guion: flechitas a 347, barras de 14/12/14 px y ningún desborde en 3 anchos × día y noche × es y en.
+
+**Correcciones a estas notas:**
+- **`hoja-franja` toca más hojas de las que dice §1.** La regla es general. Con la clase prendida pasan a franja también «Debés en total», «Pagos de este mes», «Me cayó plata extra», el historial de una deuda, «¿Cuál me conviene?» y «¿Y si…?», con el recorte por defecto. Si se elige franja, hay que acotar la regla a cada dibujo.
+- **WebKit sí corre en el contenedor** (`/opt/pw-browsers/webkit-2359`):
+  - `subgrid`, `mask-image` y `object-fit` funcionan ahí.
+  - Sigue sin comprobar en iPhone y en Safari de iOS.
+- **K no entra limpio encima de la ronda I.** Chocan el trozo de CSS y `vSavings`. Hay que unirlos a mano.
+
+**Agujero de antes de K:** «Cambiar» en «Sus datos» de un gasto del año mide 74 × 26 px, menos de los 44 de alto. Igual que en v7.57.
+
+**Lo que `menos-texto` quita además de lo preguntado** (preguntas para Wilmer):
+- `px_demo_cuotas_b` pierde «lo de más va a la tarjeta y una compra termina este mes».
+- `px_demo_hint` pierde «por qué se sugiere cada orden».
+- `px_yv_paid_year` pierde «para el próximo».
+
+**El respaldo con «‹ Atrás» arriba:**
+- Sin el botón grande, «Apagar en este teléfono» queda donde estaba «Atrás».
+- «Borrar mi copia del servidor» sigue abajo, al lado.
+- Los dos piden confirmación.
+
+**Revisar con regla 7:** `px_way_paid` y `px_way_of` se leen juntos («Pagado ₡492,000 de ₡16,712,000 · 3%»), pero van en líneas separadas.

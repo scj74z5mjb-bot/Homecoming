@@ -93,3 +93,10 @@ Líneas de la copia sin la línea `const WEBP=` (las del parche; 74 líneas camb
 
 ## 7. No comprobado en iPhone ni en Safari real
 Todo se midió en Chromium (Playwright de Python, `/opt/pw-browsers/chromium-1194`); sin WebKit. No comprobado en iPhone ni en Safari real: la cuadrícula secundaria (`subgrid`) de la fila de «Pagos de este mes» y de las cajitas (Safari 16 en adelante; en iOS 15 la fila y las cajitas se desarmarían), el recorte y el desvanecido con `mask-image` (se usan las dos formas, con y sin prefijo), `object-fit:cover` en el dibujo, la letra de San Francisco (más angosta: cambia dónde se parten los textos), el toque con el dedo en la pastilla sobre el botón del nombre, y que la franja se vea igual con el dibujo de noche en el teléfono (de noche se miró una captura en Chromium).
+
+## Revisión independiente (7 oct)
+Revisor: `revisor-entrega`, dentro del workflow wf_39ad580a-62c; guiones en `scratchpad/rev-J/`. **No bloquea nada.** Midió con su propio guion: flechitas, desbordes, letra, botones, `esc()` y el parche, y coincide. Lo que hay que decir o arreglar:
+- **`subgrid` sin respaldo.** Sin `subgrid` (Safari 15), la flechita de «Pagos de este mes» queda tapada por la pastilla y «Préstamo Popular» toca el monto. Antes de pasar a `app/` hay que poner un `@supports not (grid-template-rows:subgrid)`.
+- **Las cajitas no son idénticas a las de Hoy.** Llevan fondo `--accent-soft`, relleno de 14 × 16 y `span 2`. Hoy las tiene blancas, con relleno de 20. **Pregunta para Wilmer:** ¿iguales a Hoy?
+- **La tasa supuesta pierde «de interés»** en `menos-texto`: queda «Supuse 36 % al año». En inglés, «17 h home» suena raro. **Pregunta para Wilmer.**
+- **Faltaba decir:** no comprobado en el visor de claude.ai. Skills: ninguno aplicaba (HTML en una copia).
