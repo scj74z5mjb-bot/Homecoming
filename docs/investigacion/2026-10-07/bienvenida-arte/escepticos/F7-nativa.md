@@ -104,18 +104,18 @@ Datos de «Seller», categoría y última versión leídos en cada ficha [V\*]. 
 
 | App | Seller | Tipo | Categoría | Última versión | Nota |
 |---|---|---|---|---|---|
-| Control de Deudas: Mis deudas (tienda **CR**) | David Serrano Canales | persona | Finanzas | 1.19.0, «hace 4 días» | 18 calificaciones; etiqueta con identificadores y publicidad |
-| Debt Payoff Planner: Tracker | Linas Nutautas | persona | Finance | 1.1.6, 26 sep | «no account, no bank link»; datos en el teléfono; etiqueta: sin vínculo a identidad salvo compras |
-| Debt Payoff Tracker & Planner | Alona Nesterenko | persona | Finance | 1.3, 13 ago | «The developer does not collect any data from this app» |
-| PayAway: Debt Payoff Planner | Jack Maloney | persona | Finance | 1.1.4, 23 jul 2025 | recopila info financiera y de contacto |
-| Planara: Debt Payoff Planner | Charles Jack Miller | persona | Finance | 2.2.0, 7 jun | recopila datos vinculados |
+| Control de Deudas: Mis deudas (tienda **CR**) | (persona natural) | persona | Finanzas | 1.19.0, «hace 4 días» | 18 calificaciones; etiqueta con identificadores y publicidad |
+| Debt Payoff Planner: Tracker | (persona natural) | persona | Finance | 1.1.6, 26 sep | «no account, no bank link»; datos en el teléfono; etiqueta: sin vínculo a identidad salvo compras |
+| Debt Payoff Tracker & Planner | (persona natural) | persona | Finance | 1.3, 13 ago | «The developer does not collect any data from this app» |
+| PayAway: Debt Payoff Planner | (persona natural) | persona | Finance | 1.1.4, 23 jul 2025 | recopila info financiera y de contacto |
+| Planara: Debt Payoff Planner | (persona natural) | persona | Finance | 2.2.0, 7 jun | recopila datos vinculados |
 | Debt Payoff Planner & Tracker | OxbowSoft LLC | empresa | Finance | 2.3.4, 26 sep | 7,3 mil calificaciones |
 | Gestor de gastos, ingresos (tienda CR) | Orange dog d.o.o. | empresa | Finanzas | 1.15.0, 4 sep | 838 calificaciones |
 | YNAB | You Need A Budget LLC | empresa | Finance | 26.37 | 62 mil calificaciones |
 
 - **Undebt.it:** según el buscador no tiene app nativa, solo web [R]; su sitio está bloqueado para mí. **Snowball** (por ese nombre): no encontré una ficha concreta [NV].
 - **Lectura:** cinco de las ocho apps de la tabla son de personas, están en «Finance» o «Finanzas» y varias recibieron versiones hace pocas semanas o días. Eso dice que **en la práctica Apple no está cerrando la puerta a individuos con planificadores locales**. No dice que no pueda rechazar a uno (es caso por caso y el foro muestra revisores que no son parejos).
-- **Parecido con Homecoming:** la ficha de Linas Nutautas («Private, no account, no bank link … all data locally on your device») es casi el mismo modelo.
+- **Parecido con Homecoming:** la ficha de esa app («Private, no account, no bank link … all data locally on your device») es casi el mismo modelo.
 
 ### 3.4 Qué le toca a un abogado (no es consejo legal)
 

@@ -12,6 +12,7 @@ def inline(t):
     t = html.escape(t, quote=False)
     t = t.replace('\\*', '&#42;')
     t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+    t = re.sub(r'~~(.+?)~~', r'<s>\1</s>', t)  # tachado: lo que la verificación dio por falso
     t = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
     t = re.sub(r'\*([^*]+)\*', r'<i>\1</i>', t)
     t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2">\1</a>', t)

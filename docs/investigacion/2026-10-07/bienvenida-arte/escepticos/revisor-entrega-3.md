@@ -47,7 +47,7 @@ Revisor: `revisor-entrega`, tercera pasada. Solo leí y medí; no cambié nada d
 - #32 (l.75) rotula «StatCounter (setiembre 2026, móvil, CR): … 414 (14,6 %) y 384–385 (14,1 %)». Esos porcentajes son los de 12 meses (set 2025 a set 2026); setiembre 2026 solo da 17,51 % y 13,33 %. `F4` l.140 lo dice bien.
 
 ### A3. `verificacion/VA-bancos-apps.md` l.35 (VA-15): el nombre de una persona que vende una app
-- Dice dos veces «Linas Nutautas». La regla es: sin nombres de personas vendedoras de apps. En los F y en la síntesis no está (la tabla de F7 ya los sacó; `F7` l.114).
+- Dice dos veces el nombre de la persona. La regla es: sin nombres de personas vendedoras de apps. En los F y en la síntesis no está (la tabla de F7 ya los sacó; `F7` l.114).
 - **Arreglo:** dejar «Debt Payoff Planner: Tracker (id 6744280524)» y quitar el nombre.
 
 ### A4. Marcas viejas que quedaron
