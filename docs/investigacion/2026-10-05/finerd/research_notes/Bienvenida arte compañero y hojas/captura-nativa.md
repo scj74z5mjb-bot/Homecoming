@@ -54,7 +54,7 @@ FinanceKit no sirve en Costa Rica y no hay señal de que vaya a servir: está li
 ## 3. iPhone nativo: otras rutas (Mensaje, Correo, Notificación, extensiones, cámara)
 
 ### Takeaway
-Una app nativa no puede leer SMS, correos ni notificaciones de otras apps en iPhone. Lo que sí puede es recibirlas por Atajos (Mensaje y Correo ya; Notificación en iOS 27 con dudas), y mejorar el «pegar»/«compartir» con OCR local.
+Por lo que dicen las páginas de Apple, una app nativa no tiene API para leer SMS, correos ni notificaciones de otras apps en iPhone [I, por ausencia]. Lo que sí puede es recibirlas por Atajos (Mensaje y Correo ya; Notificación en iOS 27 con dudas), y mejorar el «pegar»/«compartir» con OCR local.
 
 ### Cited Findings
 - «Mensaje» filtra por remitente y por «El mensaje contiene»; «Correo» por remitente, asunto, cuenta y destinatario; los dos pueden correr sin preguntar. [V] — [Guía de Atajos: Communication triggers](https://support.apple.com/guide/shortcuts/communication-triggers-apdd711f9dff/ios)
@@ -144,7 +144,7 @@ Leer avisos del banco es lo más delicado que la app haría. Se vuelve defendibl
 ### Cited Findings
 - Apple: lo que se procesa solo en el dispositivo «is not "collected"» y no se declara; y su lista de «Financial Info» incluye «salary, income, assets, debts». Google: igual para lo procesado en el teléfono. [V] — [Apple: App privacy details](https://developer.apple.com/app-store/app-privacy-details/), [Play: Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)
 - Reglas de Apple para una app nativa de finanzas: 3.2.1(viii) dice que las apps de «financial trading, investing, or money management» deben presentarse por la institución financiera que presta el servicio y tener «licensing and permissions»; 5.1.1(ix) pide entidad legal (no persona individual) para servicios en campos regulados «or that require sensitive user information». Guías actualizadas el 8 jun 2026. [V] — [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
-- Cuenta de Apple de organización: persona con autoridad legal, entidad legal, número D-U-N-S, sitio web y correo de la organización; US$99 al año. TestFlight: hasta 10.000 externos y 100 internos, el primer build externo se revisa, los builds duran 90 días. [V] — [Apple: enroll](https://developer.apple.com/programs/enroll/), [TestFlight](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview)
+- Cuenta de Apple de organización: persona con autoridad legal, entidad legal, número D-U-N-S, sitio web y correo de la organización; US$99 al año. TestFlight: hasta 10.000 externos y 100 internos, el build para externos puede requerir revisión, y los builds duran 90 días. [V] — [Apple: enroll](https://developer.apple.com/programs/enroll/), [TestFlight](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview)
 - Ejemplo de lo que se le muestra a la persona: PennyWise («Auto-capture is off by default», «Every captured transaction is a draft you approve, edit, or reject», «masked snippet… never stored»). [V] — [Ficha de PennyWise](https://play.google.com/store/apps/details?id=app.taaqat.expense_tracker_penny_wise)
 - Ley 8968, según un diario de 2017 (resumen, no el texto): quien guarda datos personales necesita el consentimiento del titular, «libre, específico, informado, inequívoco e individualizado»; hay que tener medidas mínimas de seguridad; la persona debe autorizar si sus datos se transfieren a terceros; PRODHAB inspecciona y sanciona. [V que el diario lo dice; NV como derecho vigente] — [La República, 2017](https://www.larepublica.net/noticia/el-tratamiento-de-datos-personales-en-costa-rica)
 - Otros detalles de la ley que solo vi en resúmenes del buscador: consentimiento expreso por escrito físico o electrónico y revocable (art. 5), y el art. 2 que excluye las bases de datos de uso «exclusivamente interno, personal o doméstico» si no se venden ni comercializan. [NV]
@@ -196,55 +196,53 @@ Una app nativa sí cambia la respuesta: desaparece el servidor intermedio, y el 
 
 ## Evaluación de las fuentes
 
-1. **developer.apple.com** (FinanceKit, documentación, WWDC, guías): primaria, fuerte. Dice qué existe y qué exige; no dice qué pasa en un teléfono. Para Costa Rica, solo por omisión.
-2. **support.apple.com, guía de Atajos**: primaria. Explica el uso, no lo que cada disparador entrega.
-3. **Foros de desarrolladores de Apple** (797233, 773797, 765516, 773745, 746889, 746890, 705659, 713012): mensajes de usuarios, con respuesta de DTS solo en uno. Muy útiles como evidencia de uso real; no son confirmación de Apple. Leí cada hilo con el lector de páginas (un resumen del contenido), porque el HTML crudo pide verificación; dos hilos (797233 y 773797) los vi además en pantalla con Chromium y coinciden.
-4. **Fichas de la App Store y de Play** (Effective Expenses, Walletry, Bluecoins, FinArt, PennyWise, Kake, Auto Expense Tracker, apps de bancos): lo que el desarrollador dice de sí mismo; prueban que existe y está publicado, no cómo pasó la revisión. Las de Play las leí en HTML directo.
-5. **support.google.com (Play Console Help) y developer.android.com**: primarias, fuertes. Leídas en HTML directo. Cambian seguido (hay avisos de cambios desde el 27 ene 2027).
-6. **BCCR (reglamentos en PDF, página de servicios)**: primaria, la mejor para Costa Rica. Texto leído del PDF.
-7. **Páginas y folletos de bancos** (Popular, BCR, BAC CR): primarias del emisor; el PDF de BAC `es-ni` es de otro país.
-8. **Prensa** (La Nación, Delfino, Teletica, La República): secundaria; La Nación es la fuente del 2028. La República (2017) resume la ley sin ser el texto.
-9. **Resúmenes del buscador**: solo [NV]; los usé para saber dónde mirar.
-10. **Reportes propios anteriores** (`A1`–`A5`, `A2-apple-verificado`, `A3-google-verificado`): ya evaluados allí; corregí tres cosas (campos de «Transacción», nota 1.22.0 de finerd, el PDF de BAC de Nicaragua).
+1. **developer.apple.com y support.apple.com** (FinanceKit, documentación, WWDC, guías, Atajos): primarias, fuertes. Dicen qué existe y qué exige, no qué pasa en un teléfono; sobre Costa Rica hablan solo por omisión.
+2. **Foros de desarrolladores de Apple** (797233, 773797, 765516, 773745, 746889, 746890, 705659, 713012): mensajes de usuarios, con respuesta de DTS en uno. Son evidencia de uso real, no confirmación de Apple. Los leí con el lector de páginas (resumen); dos (797233, 773797) los vi además en pantalla con Chromium y coinciden.
+3. **Fichas de la App Store y de Play**: lo que el desarrollador dice de sí mismo. Prueban que la app existe publicada, no cómo pasó la revisión. Las leí en HTML directo.
+4. **support.google.com (Play Console Help) y developer.android.com**: primarias, fuertes, HTML directo; cambian seguido (hay avisos desde el 27 ene 2027).
+5. **BCCR (reglamentos en PDF y página de servicios)**: primaria, la mejor para Costa Rica. **Folletos y páginas de bancos** (Popular, BCR, BAC CR): primarias del emisor; el PDF de BAC con `es-ni` es de otro país.
+6. **Prensa** (La Nación, Delfino, Teletica, La República): secundaria; La Nación es la única fuente del plan 2028 y La República (2017) resume la ley sin ser el texto.
+7. **Resúmenes del buscador**: solo [NV]; sirvieron para saber dónde mirar.
+8. **Informes previos** (`A1`–`A5`, `A2-apple-verificado`, `A3-google-verificado`): ya evaluados allí; corregí tres cosas (campos de «Transacción», la nota 1.22.0 de finerd, el PDF de BAC de Nicaragua).
 
 ## Hosts bloqueados
 
-Para la red de este entorno (los dos primeros grupos se bloquearon al leerlos; algunos abrían con `curl` y no con el lector, o al revés):
-- **Leyes y reguladores ticos**: `prodhab.go.cr` (la ley 8968 y su reglamento), `sinalevi.go.cr`, `sutel.go.cr`, `micitt.go.cr`, `archivonacional.go.cr`, `tse.go.cr`, `pgr.go.cr`, `devmep.mep.go.cr`, `bufetedecostarica.com`, `pwc.com`, `consentstack.io`, `iapp.org`, `www.delfino.cr` (con www; sin www abrió), `proyectos.conare.ac.cr` y `d1qqtien6gys07.cloudfront.net` (texto del proyecto 24.429), `transparencia.munigoicoechea.go.cr`, `formatos.inamu.go.cr`, `scielo.sa.cr`, `bioethics.miami.edu`. Quería el texto de los arts. 2, 5, 9 y 10 de la Ley 8968 y la inscripción en PRODHAB.
-- **Bancos**: `www.bncr.fi.cr` (503 al lector y bloqueado para `curl`; quería los términos de BN Alertas Financieras), `bncontrol.bncr.fi.cr`, `promerica.fi.cr`, `davivienda.cr`, `davibank.cr`.
-- **Prensa y datos**: `crhoy.com`, `observador.cr`, `diarioextra.com`, `elmundo.cr`, `canaltech.com.br` (SINPE 2028 y Organizze), `gs.statcounter.com` (cuota por sistema y versión de iOS), `armor-aml.com` (estado de la ley Fintech), `fiskil.com` (banca abierta CR), `tilopay.com` (API de SINPE para empresas).
-- **Apps y Atajos**: `help.finerd.ai`, `help.travel-spend.com`, `getfinny.app`, `www.idropnews.com`, `discussions.apple.com`, `ram.bluecoinsapp.com`, `new.bluecoinsapp.com`, `support.budgetbakers.com`, `apt.izzysoft.de`, `dontkillmyapp.com`, `onesignal.com`.
-- **Google**: `developers.google.com` (verificación de ámbitos de Gmail y ML Kit) y `support.google.com` (bloqueado para el lector, abierto con `curl`).
-- **Detrás de inicio de sesión**: el formulario de FinanceKit (`idmsa.apple.com`): no lo abrí.
+No rodeé ningún bloqueo. Algunos abrían con `curl` y no con el lector, o al revés.
+- **Ley 8968 y reguladores ticos** (quería el texto de los arts. 2, 5, 9 y 10 y la inscripción en PRODHAB): `prodhab.go.cr`, `sinalevi.go.cr`, `sutel.go.cr`, `micitt.go.cr`, `archivonacional.go.cr`, `tse.go.cr`, `pgr.go.cr`, `devmep.mep.go.cr`, `pwc.com`, `bufetedecostarica.com`, `consentstack.io`, `iapp.org`, `scielo.sa.cr`, `www.delfino.cr` (sin `www` abrió), `proyectos.conare.ac.cr` y `d1qqtien6gys07.cloudfront.net` (texto del proyecto 24.429).
+- **Bancos** (términos de BN Alertas Financieras y avisos de Davivienda, DAVIbank y Promerica): `www.bncr.fi.cr` (503 al lector, bloqueado a `curl`), `bncontrol.bncr.fi.cr`, `promerica.fi.cr`, `davivienda.cr`, `davibank.cr`.
+- **Prensa y datos** (SINPE 2028, banca abierta, cuota por sistema): `crhoy.com`, `observador.cr`, `diarioextra.com`, `elmundo.cr`, `canaltech.com.br`, `gs.statcounter.com`, `armor-aml.com`, `fiskil.com`, `tilopay.com`.
+- **Apps y Atajos** (campos de «Transacción», Bluecoins, Wallet de BudgetBakers): `help.finerd.ai`, `help.travel-spend.com`, `getfinny.app`, `www.idropnews.com`, `discussions.apple.com`, `ram.bluecoinsapp.com`, `new.bluecoinsapp.com`, `support.budgetbakers.com`, `apt.izzysoft.de`, `dontkillmyapp.com`, `onesignal.com`.
+- **Google**: `developers.google.com` (verificación de ámbitos de Gmail); `support.google.com` está bloqueado para el lector pero abre con `curl`.
+- **Con inicio de sesión**: el formulario de FinanceKit (`idmsa.apple.com`); no lo abrí.
 
 ## Imágenes de referencia
 
-Carpeta: `docs/investigacion/2026-10-07/bienvenida-arte/imagenes/` (JPG, todas ≤ 400 KB; recortes propios de páginas oficiales y de PDFs del BCCR, para consulta interna). Capturas hechas el 7 oct 2026 con Chromium; los resaltados naranja los puse yo.
+Carpeta `docs/investigacion/2026-10-07/bienvenida-arte/imagenes/`: JPG de 32 a 224 KB, recortes míos de páginas oficiales y de PDFs del BCCR, para consulta interna. Capturas con Chromium el 7 oct 2026; los marcos naranja son míos.
 
 | archivo | qué muestra | URL | fecha |
 |---|---|---|---|
-| `f8-financekit-requisitos-us-uk.jpg` | Requisitos y disponibilidad de FinanceKit (EE. UU., Reino Unido) y criterios de la app | https://developer.apple.com/financekit/ | 7 oct 2026 |
-| `f8-atajos-transaccion-y-lista-sin-preguntar.jpg` | Guía de Atajos: «Transaction» solo ofrece «When I tap»; abajo, automatizaciones que corren sin preguntar (iOS 27) | https://support.apple.com/guide/shortcuts/transaction-trigger-apd65c67538a/ios · https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios | 7 oct 2026 |
-| `f8-foro-apple-merchant-amount-vacios.jpg` | Hilo 797233: intent con comercio vacío y monto 0.0; respuesta de DTS | https://developer.apple.com/forums/thread/797233 | 7 oct 2026 (hilo de ago–oct 2025) |
-| `f8-foro-apple-appintent-solo-nombre.jpg` | Hilo 773797: el App Intent solo recibe el nombre; campos Card, Merchant, Amount, Name | https://developer.apple.com/forums/thread/773797 | 7 oct 2026 (hilo de feb 2025) |
-| `f8-apple-guia-3-2-1-viii-money-management.jpg` | Regla 3.2.1(viii): apps de «money management» y la institución financiera | https://developer.apple.com/app-store/review/guidelines/ | 7 oct 2026 (guías del 8 jun 2026) |
+| `f8-financekit-requisitos-us-uk.jpg` | FinanceKit: requisitos, EE. UU., Reino Unido y criterios de la app | https://developer.apple.com/financekit/ | 7 oct 2026 |
+| `f8-atajos-transaccion-y-lista-sin-preguntar.jpg` | Atajos: «Transaction» solo ofrece «When I tap»; abajo, las automatizaciones que corren sin preguntar (iOS 27) | https://support.apple.com/guide/shortcuts/transaction-trigger-apd65c67538a/ios · https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios | 7 oct 2026 |
+| `f8-foro-apple-merchant-amount-vacios.jpg` | Hilo 797233: comercio vacío y monto 0.0; respuesta de DTS | https://developer.apple.com/forums/thread/797233 | 7 oct 2026 (hilo ago–oct 2025) |
+| `f8-foro-apple-appintent-solo-nombre.jpg` | Hilo 773797: el intent recibe solo el nombre; campos Card, Merchant, Amount, Name | https://developer.apple.com/forums/thread/773797 | 7 oct 2026 (hilo feb 2025) |
+| `f8-apple-guia-3-2-1-viii-money-management.jpg` | Regla 3.2.1(viii): apps de «money management» | https://developer.apple.com/app-store/review/guidelines/ | 7 oct 2026 (guías del 8 jun 2026) |
 | `f8-apple-filtro-sms-no-escribe-contenedor.jpg` | Filtro de mensajes: sin red y sin escribir en contenedores compartidos | https://developer.apple.com/documentation/identitylookup/sms-and-mms-message-filtering | 7 oct 2026 |
-| `f8-play-aviso-destacado-consentimiento.jpg` | Play, Datos de usuario: requisitos de aviso destacado y consentimiento | https://support.google.com/googleplay/android-developer/answer/10144311 | 7 oct 2026 |
-| `f8-play-sms-excepcion-money-management.jpg` | Play, SMS: fila «SMS-based money management» de la tabla de excepciones | https://support.google.com/googleplay/android-developer/answer/10208820 | 7 oct 2026 |
-| `f8-play-accesibilidad-automatizacion-no-es-herramienta.jpg` | Play, Accesibilidad: las herramientas de automatización no son de accesibilidad; requisitos de aviso | https://support.google.com/googleplay/android-developer/answer/10964491 | 7 oct 2026 |
-| `f8-android15-otp-notificaciones.jpg` | Android 15: los lectores de notificaciones no ven el contenido con OTP | https://developer.android.com/about/versions/15/behavior-changes-all | 7 oct 2026 |
+| `f8-play-aviso-destacado-consentimiento.jpg` | Play, Datos de usuario: aviso destacado y consentimiento | https://support.google.com/googleplay/android-developer/answer/10144311 | 7 oct 2026 |
+| `f8-play-sms-excepcion-money-management.jpg` | Play, SMS: fila «SMS-based money management» | https://support.google.com/googleplay/android-developer/answer/10208820 | 7 oct 2026 |
+| `f8-play-accesibilidad-automatizacion-no-es-herramienta.jpg` | Play, Accesibilidad: la automatización no es herramienta de accesibilidad | https://support.google.com/googleplay/android-developer/answer/10964491 | 7 oct 2026 |
+| `f8-android15-otp-notificaciones.jpg` | Android 15: los lectores de notificaciones no ven contenido con OTP | https://developer.android.com/about/versions/15/behavior-changes-all | 7 oct 2026 |
 | `f8-android17-sms-otp-tres-horas.jpg` | Android 17: SMS con OTP estándar demorados 3 horas | https://developer.android.com/about/versions/17/behavior-changes-17 | 7 oct 2026 |
-| `f8-play-pennywise-borradores-notificaciones.jpg` | Ficha de Play de PennyWise: captura desde notificaciones y etiqueta de seguridad | https://play.google.com/store/apps/details?id=app.taaqat.expense_tracker_penny_wise | 7 oct 2026 (ficha del 18 set 2026) |
-| `f8-bccr-tarjetas-art18-19.jpg` | Reglamento de Tarjetas de Pago, arts. 18–19: aviso de cada compra y canales | https://www.bccr.fi.cr/content/dam/bccr/sobre-bccr/gobierno-corporativo/reglamentos/reglamento-sistemas-tarjetas-de-pago.pdf | 7 oct 2026 (ed. 6, 18/12/2025) |
-| `f8-bccr-pagos-art38-39-y-100e.jpg` | Reglamento del Sistema de Pagos: arts. 38–39 y 100 e) (SMS y correo en SINPE Móvil) | https://www.bccr.fi.cr/content/dam/bccr/sobre-bccr/gobierno-corporativo/reglamentos/reglamento-sistema-pagos.pdf | 7 oct 2026 (ed. 24, 12/12/2025) |
-| `f8-popular-notificaciones-tarjetas.jpg` | Banco Popular: compras por correo siempre y SMS en crédito | https://www.bancopopular.fi.cr/notificaciones-tarjetas | 7 oct 2026 |
+| `f8-play-pennywise-borradores-notificaciones.jpg` | Ficha de PennyWise: captura desde notificaciones y etiqueta de seguridad | https://play.google.com/store/apps/details?id=app.taaqat.expense_tracker_penny_wise | 7 oct 2026 (ficha del 18 set 2026) |
+| `f8-bccr-tarjetas-art18-19.jpg` | Reglamento de Tarjetas de Pago, arts. 18–19 | https://www.bccr.fi.cr/content/dam/bccr/sobre-bccr/gobierno-corporativo/reglamentos/reglamento-sistemas-tarjetas-de-pago.pdf | 7 oct 2026 (ed. 6, 18/12/2025) |
+| `f8-bccr-pagos-art38-39-y-100e.jpg` | Reglamento del Sistema de Pagos, arts. 38–39 y 100 e) | https://www.bccr.fi.cr/content/dam/bccr/sobre-bccr/gobierno-corporativo/reglamentos/reglamento-sistema-pagos.pdf | 7 oct 2026 (ed. 24, 12/12/2025) |
+| `f8-popular-notificaciones-tarjetas.jpg` | Banco Popular: compras siempre por correo, SMS en crédito | https://www.bancopopular.fi.cr/notificaciones-tarjetas | 7 oct 2026 |
 
-No guardé ejemplos de un SMS ni de un push de banco tico: no hay ninguno público (ver sección 5).
+No guardé ejemplos de un SMS ni de un push de banco tico: no hay ninguno público (sección 5).
 
 ## Cómo llegué aquí
 
-- **Supuse** que Homecoming será una app nativa o una envoltura con módulos nativos, que el almacén sigue siendo local, y que Wilmer quiere captura con confirmación, no sin ella. Si el plan es 100 % nativo, el análisis de almacenamiento cambia poco.
-- **Pesé más** lo que Apple y Google escriben (documentación y políticas) y las fichas de apps reales publicadas, sobre los resúmenes del buscador. Los hilos de foros pesan como evidencia de uso, no como garantía.
-- **Dudo** de tres cosas: que los bancos ticos manden comercio y monto a Wallet; que Google acepte este permiso en una app de finanzas sin cuenta de organización; y la parte legal, porque no abrí el texto de la ley.
-- **Sesgos**: me gustan las rutas que se pueden documentar (por eso Android sale con más certeza que iPhone); busqué activamente lo que frena (foros de fallas, reglas de Apple 3.2.1) para compensar. Corregí datos con una segunda lectura del HTML crudo: la versión de Effective Expenses es 2026.7.0 y no 2026.4.0 (como decía un resumen), y la mejora de «notificaciones de transacciones» del BN Móvil es la 98.2 (10 set), no la 98.1 que cita `A4`.
-- **Skills**: ninguno aplicaba (notas de investigación en un archivo); usé el método del skill `deep-research`.
+- **Supuse** una app nativa (o envoltura con módulos nativos), almacén local y captura con confirmación, no sin ella.
+- **Pesé más** la documentación y las políticas de Apple y Google y las fichas de apps publicadas que los resúmenes del buscador; los foros cuentan como evidencia de uso, no como garantía.
+- **Dudo** de tres cosas: que los bancos ticos manden comercio y monto a Wallet; que Google acepte el permiso en una app de finanzas sin cuenta de organización; y toda la parte legal, porque no abrí el texto de la ley.
+- **Sesgos**: me inclinan las rutas que se pueden documentar (por eso Android sale con más certeza que iPhone); busqué a propósito lo que frena (foros de fallas, regla 3.2.1). Releí el HTML crudo y corregí dos datos: Effective Expenses es la versión 2026.7.0 (no 2026.4.0) y la mejora de notificaciones del BN Móvil es la 98.2 del 10 set (no la 98.1 que cita `A4`).
+- **Skills**: ninguno aplicaba (notas de investigación en un archivo); seguí el método del skill `deep-research`.
