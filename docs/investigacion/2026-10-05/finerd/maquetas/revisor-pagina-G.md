@@ -60,3 +60,13 @@ Veredicto del revisor: no se entrega todavía. 1 bloquea, 2 para arreglar, 5 not
 - **Arreglar 1:** Hoy también deja de mostrar el aviso de compras a cuotas (`hours_cuo`) y lo que vale la hora (`hours_sub`). Comprobado: 0 usos en G1, G2 y G3, 1 en E3. **Hecho:** van en «Lo que Hoy deja de mostrar», sin decir que están en otro lado.
 - **Arreglar 2:** «Cómo llegué aquí» decía que todo lo no escogido se preguntó. **Hecho:** nombra lo que decidió el autor (velo lleno de G2; en G3, fecha escondida y título más chico bajo 700 px). La viñeta de G3 dice que achica el título y el espacio de arriba, también en Deudas y Tu plata (parche de G3, l.54 y l.105).
 - **Notas:** el margen de las cajitas sin la puerta se midió aparte (375 × 667: 581 contra 587; 390 × 664: 581 contra 584) y la página dice «justo (sobran 6 px, medido en Chromium)». La cita completa de Wilmer va en la página. Se cambió el título de `G2/NOTAS.md`. La tabla tiene su propio título («Lo que se ve sin bajar»). «Sobres de F2» se queda: es el nombre de las tarjetas de F2; el BCR no se nombra a propósito (fue un comentario, no un pedido).
+
+---
+
+# Tercera pasada (sobre 276d12e, solo lo que cambió)
+
+Veredicto del revisor: se entrega después de dos arreglos de texto. Confirmó con sus propios guiones: «sobran 6 px» (580,6 contra 587 a 375 × 667), que la lista del mes se abre desde Tu plata en G1, G2 y G3 con la puerta oculta, que G3 achica título y espacio bajo 700 px en Hoy, Deudas y Tu plata, y que `hours_cuo`/`hours_sub` tienen 0 usos en las tres. **Hecho:**
+- «Lo que vale tu hora» sí aparece una vez, en la bienvenida (`ob_reveal_body`, `ob_warn_low`): la frase lo dice.
+- Faltaban decisiones del autor en G3: velo de la banda más oscuro (contraste calculado 2,1:1 y 3,0:1 con el de F3), la banda ya no es botón, la línea de la tarjeta se recoge al bajar. Van en «Lo que conviene que sepás» y en «Cómo llegué aquí».
+- La primera frase ya no dice «solo con lo que escogiste»: dice que lo decidido por el autor va en «Lo que conviene que sepás».
+- Se agregó que el carrusel de Deudas de G1 y G2 (el de E3) no trae «₡140,000 al mes» ni el grupo de cuotas (G1/NOTAS l.24; ya pasaba en E3).
