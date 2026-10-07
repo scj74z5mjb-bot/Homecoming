@@ -182,6 +182,11 @@ for k in range(40):
         bal=_r.randint(20,300)*1000; ds.append({'id':f'd{j}','name':f'D{j}','type':_r.choice(['card','loan']),'balance':bal,'apr':round(_r.uniform(12,40),2),'min':max(8000,round(bal*.05,-3)),'due':_r.randint(1,28),'ins':0})
     budget=sum(due_min(d) for d in ds)+_r.choice([0,20000,100000]); z=_r.randrange(len(ds))
     p6_zero.append((ds,budget,_r.choice(['snowball','avalanche']),z))
+# v7.59 (revisión del adversario, hallazgo 4) · dos trampas de 6l U2 que solo cubría v759test: (1) con la fecha de un mes pasado, el saldo de inicio suma el capital de TODOS los pagos regulares desde el día 1
+# de ese mes, también los de meses después (con monthRegular, que da solo los de ese mes, falta el de este mes); (2) «No la sé» (d.aprUnknown) se revisa antes que la tasa supuesta (aprAssumed también es verdadera para «No la sé»)
+_r2=random.Random(5); u2b_cases=[]
+for k in range(24):
+    u2b_cases.append((_r2.randint(100,900)*1000,_r2.choice([18,24,30,36]),k%2==0,_r2.randint(5,60)*1000,_r2.randint(5,60)*1000,200000))
 # v7.59 (6l U2, prueba 19) · el campo «Intereses incluidos» de «Ya pagué» contra est_interest, en cinco monedas; el empate fijo ₡123,450 al 12 % (x = 1234.5) sin tolerancia; y anotar cada fila de
 # «Pagos de este mes» sin tocar la hoja deja los saldos del mes 1 de la reimplementación (±₡1 en colones, exactos al céntimo en las demás monedas). En dólares se descartan los empates exactos de medio céntimo
 # (ni la app y cents() de aquí redondean igual en ellos: es el flotante)
@@ -232,6 +237,12 @@ async def main():
           S.cur='₡';S.debts=[{id:'t1',name:'T',type:'card',balance:123450,apr:12,min:5000,due:15,ins:0}];shPay('t1',5000);o.push(['fijo',num('pInt')]);closeSheet(true);
           for(const [cur,bal,apr,ty,monto] of cs){S.cur=cur;S.debts=[{id:'t1',name:'T',type:ty,balance:bal,apr,min:Math.max(1,Math.round(bal*.03)),due:15,ins:0}];shPay('t1',monto);o.push([cur,bal,apr,num('pInt')]);closeSheet(true);}
           return o;}""",u2_cases)
+        res8b=await pg.evaluate("""cs=>{const o=[],now=new Date(),ym=localISO().slice(0,7),pm=new Date(now.getFullYear(),now.getMonth()-1,1),prev=pm.getFullYear()+'-'+String(pm.getMonth()+1).padStart(2,'0');S.lang='es';S.cur='₡';
+          for(const [bal,apr,unk,pThis,pPrev,monto] of cs){S.debts=[{id:'t1',name:'T',type:'card',balance:bal,apr,min:5000,due:15,ins:0,...(unk?{aprUnknown:true,aprAssumed:true}:{})}];
+            S.payments=[{id:'p1',debt:'t1',date:ym+'-02',total:pThis,interest:0,ins:0},{id:'p2',debt:'t1',date:prev+'-20',total:pPrev,interest:0,ins:0}];
+            shPay('t1',monto);const d=$('pDate');d.value=prev+'-28';d.dispatchEvent(new Event('input'));const h=$('pHint').innerHTML;
+            o.push([num('pInt'),h===t(unk?'pay_int_est_guess':'pay_int_est_card',{apr:String(apr),date:'',interest:money(estInterest(bal+pThis+pPrev,apr,'₡'))}),h===t('pay_int_est_assumed',{apr:String(apr),date:'',interest:money(estInterest(bal+pThis+pPrev,apr,'₡'))})]);closeSheet(true);}
+          S.payments=[];return o;}""",u2b_cases)
         res9=await pg.evaluate("""cs=>{const out=[];for(const [cur,ds,b] of cs){S.cur=cur;S.debts=ds.map(d=>({...d}));S.budget=b;S.method='snowball';S.payments=[];S.planDone=true;const rows=monthPayments().map(x=>[x.d.id,x.amount]),antes={};ds.forEach(d=>antes[d.id]=d.balance);
           const done=[];for(const [id,m] of rows){const d=S.debts.find(x=>x.id===id);if(m<=estInterest(d.balance,d.apr,cur))continue;shPay(id,m);payConfirm(id);done.push([id,m]);}
           out.push([cur,antes,done,S.debts.map(d=>[d.id,d.balance])]);}return out;}""",u2_rows)
@@ -326,6 +337,9 @@ async def main():
     for (cur,bal,apr,ty,monto),(c2,b2,a2,got) in zip(u2_cases,res8[1:]):
         u2_n+=1
         if abs(got-est_interest(bal,apr,cur))>(0 if cur=='₡' else 1e-6): u2_bad+=1
+    u2b_bad=0
+    for (bal,apr,unk,pT,pP,monto),(campo,okk,mal) in zip(u2b_cases,res8b):
+        if campo!=est_interest(bal+pT+pP,apr,'₡') or not okk or (unk and mal): u2b_bad+=1
     u2_rows_bad=0; u2_rows_n=0
     for (cur,ds,b),(c2,antes,done,after) in zip(u2_rows,res9):
         fin=dict(after); apr={d['id']:d['apr'] for d in ds}
@@ -354,9 +368,9 @@ async def main():
         for d in ds:
             g=got.get(d['id']); a=0 if g is None or g[2] else g[1]   # una fila pagada (la parte cubierta, o pagada de más) no pide nada
             if abs(a-want[d['id']])>1: d1_bad+=1; d1_ex.append([cur,d['id'],a,want[d['id']],R,sumA,P,to]) if len(d1_ex)<3 else None
-    out={'d1_scenarios':d1_n,'d1_mismatches':d1_bad,'d1_modes':d1_modes,'d1_examples':d1_ex,'u2_fields':u2_n,'u2_field_mismatches':u2_bad,'u2_rows':u2_rows_n,'u2_row_mismatches':u2_rows_bad,'p6_debts':p6_n,'p6_partial':p6_partial,'p6_mismatches':p6_bad,'p6_zero_mismatches':p6z_bad,'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
+    out={'d1_scenarios':d1_n,'d1_mismatches':d1_bad,'d1_modes':d1_modes,'d1_examples':d1_ex,'u2_fields':u2_n,'u2_field_mismatches':u2_bad,'u2_trap_mismatches':u2b_bad,'u2_rows':u2_rows_n,'u2_row_mismatches':u2_rows_bad,'p6_debts':p6_n,'p6_partial':p6_partial,'p6_mismatches':p6_bad,'p6_zero_mismatches':p6z_bad,'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
          'faltan_scenarios':faltan_n,'faltan_mismatches':faltan_bad,'faltan_first_in_rank':faltan_first,'faltan_extra_while_own_debts':faltan_extra,
          'plan_end_scenarios':fin_n,'plan_end_mismatches':fin_bad,'plan_end_zero_paid_ends_this_month':fin_b6,'plan_end_examples':fin_ex}
     print(json.dumps(out,ensure_ascii=False))
-    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fin_bad==0 and fin_b6>0 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6z_bad==0 and p6_partial>20 and u2_bad==0 and u2_rows_bad==0 and d1_bad==0 and min(d1_modes.values())>10 and u2_n>60 and u2_rows_n>20, out
+    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fin_bad==0 and fin_b6>0 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6z_bad==0 and p6_partial>20 and u2_bad==0 and u2b_bad==0 and u2_rows_bad==0 and d1_bad==0 and min(d1_modes.values())>10 and u2_n>60 and u2_rows_n>20, out
 asyncio.run(main())
