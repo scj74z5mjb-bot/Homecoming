@@ -58,16 +58,17 @@ cuerpo = f"""
 <div class="toca"><b>Te toca, tres cosas:</b><ol><li><b>Base:</b> ¿H1 o H2?</li><li><b>Cajitas:</b> ¿normales o compactas?</li><li><b>Dona:</b> ¿los porcentajes afuera o adentro? (abajo te explico por qué recomiendo afuera)</li></ol></div>
 
 <h2>Hoy, en un iPhone 13 o 14</h2>
+<p class="muted">Ojo: estas capturas no tienen la barra de estado de arriba ni la rayita de abajo del iPhone. En tu teléfono se ve unos 80 px menos: mirá la tabla de abajo.</p>
 {fig('h1-hoy-390-dia.jpg','H1 a 390 × 844, de día: G1 como estaba, H1 normal y H1 compacta.','Cajitas: ¿normales o compactas?')}
 {fig('h2-hoy-390-dia.jpg','H2 a 390 × 844, de día: G2 como estaba, H2 normal y H2 compacta.','Base: ¿H1 o H2?')}
 
 <h2>Cuántas cajitas se ven sin bajar</h2>
 <div class="tabla"><table><thead><tr><th>Cajitas enteras sin bajar (de 4)</th><th>H1 normal</th><th>H1 compacta</th><th>H2 normal</th><th>H2 compacta</th></tr></thead><tbody>
-<tr><td>iPhone 13/14, pantalla completa (390 × 844)</td><td>2</td><td>4</td><td>0</td><td>2</td></tr>
+<tr><td>iPhone 13/14 con la app instalada (390 × 844, menos 47 px arriba y 34 abajo)</td><td>2</td><td>2</td><td>0</td><td>0</td></tr>
 <tr><td>iPhone 13/14 en Safari con las barras (390 × 664, supuesto)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>iPhone SE, pantalla completa (375 × 667)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>iPhone SE (375 × 667)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
 </tbody></table></div>
-<p class="muted">Solo H1 compacta muestra las cuatro enteras, y solo en el iPhone grande a pantalla completa: la fila de abajo termina 18 px antes de la barra. En las pantallas bajas se ve la fila de arriba cortada (el rótulo y el número, no la línea de abajo). En las cuatro variantes el pago y «Ya pagué» se ven enteros sin bajar, en las tres pantallas. Lo midió el agente que las armó y lo repetí yo con otro guion: dan lo mismo.</p>
+<p class="muted">En un iPhone real ninguna muestra las cuatro enteras. H1 muestra la primera fila entera y la segunda asoma: 37 px en la normal y 69 en la compacta. H2 no muestra ninguna entera. O sea, la compacta no cambia cuántas se ven; las junta más. En las pantallas bajas, H1 deja ver la fila de arriba cortada (el rótulo y el número) y H2 no deja ver ninguna. En las cuatro variantes, el pago y «Ya pagué» se ven enteros sin bajar. La barra de estado (47 px) y la rayita de abajo (34 px) son las medidas que Apple da para el iPhone 13 y 14; no las medí en tu teléfono. Contadas así, coinciden el revisor y yo, con guiones distintos.</p>
 
 <h2>Hoy, en un iPhone SE</h2>
 <p>Ahí se baja para ver las cajitas, como dijiste.</p>
@@ -85,12 +86,11 @@ cuerpo = f"""
 
 <h2>La dona, más grande</h2>
 {fig('h-dona-390.jpg','La hoja de «Debés en total» a 390 × 844. Arriba de día y abajo de noche: la de ahora, la grande con los % afuera y la grande con los % adentro.','Dona: ¿afuera o adentro?')}
-<p>El aro pasa de unos 150 px a 278 px de ancho en el iPhone 13 (225 px a 320). El total del centro y los porcentajes también crecen. Del tamaño de finerd tomé solo eso, el tamaño; no los colores ni la forma de las etiquetas.</p>
-<p><b>Por qué recomiendo los % afuera:</b> adentro, cada porcentaje queda sobre el color de su pedazo, y con los colores de ahora la mayoría no llega al contraste mínimo (4,5:1). Con tus tres deudas de ejemplo, de día solo llega el azul; de noche, ninguno. Por eso en la versión «adentro» los que no llegan quedan afuera: es una mezcla. Para que todos vayan adentro habría que hacer una de estas tres cosas:</p>
+<p>El aro pasa de unos 150 px a 278 px de ancho en el iPhone 13 (225 px a 320). El total del centro y los porcentajes también crecen. Vos pediste solo «más grande»: la opción de los % adentro, que es como lo hace finerd, la agregué yo al encargo para que la vieras.</p>
+<p><b>Por qué recomiendo los % afuera:</b> adentro, cada porcentaje queda sobre el color de su pedazo, y con los colores de ahora la mayoría no llega al contraste mínimo (4,5:1). Con tus tres deudas de ejemplo, de día solo llega el azul; de noche, ninguno. Por eso en la versión «adentro» los que no llegan quedan afuera: es una mezcla. Para que todos vayan adentro habría que hacer una de estas dos cosas:</p>
 <ul>
 <li>Cambiar los seis colores del anillo, que es una decisión tuya pendiente.</li>
 <li>Usar porcentajes de 19 px o más en negrita, que cuentan como «texto grande», donde basta un contraste de 3:1. Ahí pasan todos, pero a 320 px la letra baja de ese tamaño.</li>
-<li>Hacer el aro más grueso, como el de finerd. Eso achica el hueco del centro, y los totales largos ya no caben.</li>
 </ul>
 
 <h2>Lo que conviene que sepás</h2>
@@ -104,6 +104,8 @@ cuerpo = f"""
   Las tres se pueden cambiar.</li>
 <li><b>Las cajitas 3 y 4:</b> «Ahorro de emergencia» muestra el monto y «2.2 meses de lo básico», lo mismo que Tu plata. Si el ahorro es ₡0, la cajita queda sin línea de abajo, porque la frase de la app no cabe. «Cuánto del camino llevás» muestra solo el porcentaje, igual que Progreso.</li>
 <li><b>Un error mío en el encargo:</b> pedí que, para el lector de pantalla del iPhone (VoiceOver), las cajitas 1 y 2 dijeran solo el enlace («Ver deuda por deuda»). Así, quien no ve no oye el número. Lo correcto es que lea lo que se ve: el rótulo y el número. Lo arreglo al pasar a la app.</li>
+<li><b>La cajita de ahorro con ₡0:</b> si no hay ahorro ni movimientos, al tocarla abre la lista de entradas y salidas vacía (visto en H2). En Tu plata ese botón ni aparece en ese caso. Hay que decidir qué hace ahí.</li>
+<li><b>Una corrección de lo que te mandé antes:</b> las tablas de G y de F medían el iPhone 13 a 390 × 844 sin la barra de estado ni la rayita de abajo. En un iPhone real se ve menos. Por ejemplo, G1 decía 2 cajitas enteras sin bajar y en el teléfono son 0: asoman. Desde ahora mido con esas barras.</li>
 <li><b>Al pasar a la app:</b> cambian siete pruebas que buscan las cajitas de antes (están en las notas de H1). Va primero al spec y a un enlace de prueba aparte.</li>
 </ul>
 
@@ -112,7 +114,7 @@ cuerpo = f"""
 <p class="muted">En el repo: <code>docs/investigacion/2026-10-05/finerd/maquetas/</code> (H1 y H2 con sus notas y parches; el encargo en <code>H-brief.md</code>), rama <code>claude/investigacion-finerd</code>.</p>
 
 <h2>Cómo llegué aquí</h2>
-<p>Las armó un solo agente del modelo rápido, desde las copias de G1 y G2, con el encargo escrito antes. Las variantes son interruptores de estilo en la misma copia, para no gastar en cuatro copias. Lo que se ve sin bajar lo medimos el agente y yo, por separado, y coincide. Las capturas las miré una por una. Supuse que «todas las opciones» eran estas cuatro. Dudo de que la compacta se vea apretada en un iPhone y de que la dona grande empuje la tabla de deudas muy abajo. Sesgo: la dona grande es un patrón de apps de presupuesto de afuera; puede verse más «financiera» de lo que pide la simpleza.</p>
+<p>Las armó un solo agente del modelo rápido, desde las copias de G1 y G2, con el encargo escrito antes. Las variantes son interruptores de estilo en la misma copia, para no gastar en cuatro copias. Lo que se ve sin bajar lo midieron el agente y el revisor, y yo lo repetí. El revisor encontró que medíamos sin la barra de estado ni la rayita de abajo del iPhone; lo confirmé y corregí la tabla. Las capturas las miré una por una. Supuse que «todas las opciones» eran estas cuatro. Dudo de que la compacta se vea apretada en un iPhone y de que la dona grande empuje la tabla de deudas muy abajo. Sesgo: la dona grande es un patrón de apps de presupuesto de afuera; puede verse más «financiera» de lo que pide la simpleza.</p>
 </div>
 <div id="visor" hidden tabindex="-1" role="dialog" aria-label="Imagen grande"><img alt=""></div>
 <script>{JS}</script>
