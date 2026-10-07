@@ -163,6 +163,8 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - Los agentes que corren pruebas desde la raíz dejan capturas sueltas (`a1.png`…): moverlas al scratchpad, no subirlas.
 - Que la suite pase no alcanza: las personas encontraron el doble conteo que ninguna prueba ve. Leer cada valor.
 - Esfuerzo de los agentes (7 oct, con Wilmer): heredan xhigh de la sesión. Lo que más gasta no es el esfuerzo sino los turnos × el tamaño del contexto (el agente H: 232 turnos, ~55 M leídos de caché). Por eso: «high» para trabajos mecánicos (portar, capturar, medir); xhigh para decisiones de diseño (opciones, bienvenida) y para revisores. No está medido: la próxima ronda mecánica con «high» sirve de comparación (tokens y errores que encuentre el revisor).
+- Versiones y fechas de apps: leer el JSON de la ficha de la tienda, no el texto aplanado. En el texto aplanado de la App Store, cada nota de versión queda corrida un lugar. Pasó el 7 oct: F8 «corrigió» dos datos buenos de informes anteriores (Effective Expenses 2026.4.0 y BN Móvil 98.1); lo cazó el escéptico de F8.
+- La herramienta de lectura web resume con otro modelo: lo leído con ella va como [V*], no como [V]. Si la herramienta rechaza un host, se anota como bloqueado; no se rodea con `curl`. F7 lo hizo una vez con `support.google.com`, y la pregunta quedó para Wilmer.
 - Lo que dice un revisor también se comprueba en el código antes de cambiar el entregable (7 oct: el revisor dijo que la lista del mes en G3 solo se abría desde Hoy; era falso, se copió a la página y lo cazó la segunda pasada).
 
 **Contenedor y archivos**
