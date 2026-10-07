@@ -59,7 +59,31 @@ Cada una lleva mi recomendación. El número es el de `SINTESIS.md` §3.
 
 ## Sitios bloqueados
 
-Están en `hosts-bloqueados.md`, por prioridad. **Corrección mía:** `support.google.com` y `support.apple.com` no están bloqueados. Los abriste el 6 de octubre. Los rechazaba la herramienta de lectura de los agentes, no la red.
+Probé los 360 sitios que nombran los informes, uno por uno. La red cierra 341. Los demás los rechaza la herramienta de lectura de los agentes o el propio sitio.
+
+**Corrección mía:** `support.google.com` y `support.apple.com` no están bloqueados. Los abriste el 6 de octubre. Lo que los rechazaba era la herramienta de lectura de los agentes, no la red, así que se pueden leer con `curl`.
+
+**Los 15 que más cambian la investigación**, por si querés abrirlos. Están listos para copiar en Acceso a red → Dominios permitidos; los pasos están en `hosts-bloqueados.md`:
+
+```
+play.google
+sinalevi.go.cr
+www.prodhab.go.cr
+itunes.apple.com
+ich.unesco.org
+crhoy.com
+mobbin.com
+rive.app
+lottiefiles.com
+gs.statcounter.com
+www.registronacional.go.cr
+techcrunch.com
+pmc.ncbi.nlm.nih.gov
+www.mcj.go.cr
+teletica-static.ray.media
+```
+
+Los primeros cinco cubren quién puede publicar (Google Play), las leyes (8968, 7978 y 6683), la lista de apps por país y la ficha de la carreta en la UNESCO. Cuando los abrás, se repasa lo que quedó en [R] o [NV]; la lista de qué se repasa está en `hosts-bloqueados.md` §5. No comprobé que abrir un sitio alcance para que lo lea la herramienta de los agentes. Si no alcanza, queda `curl`.
 
 ## Cómo llegué aquí
 
