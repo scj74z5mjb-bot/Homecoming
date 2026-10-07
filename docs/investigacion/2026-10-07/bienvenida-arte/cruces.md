@@ -41,6 +41,14 @@ Son hallazgos de un frente o de un escéptico que cambian lo que dice otro frent
     - El BCR dice «amortización» y «capital»; el Popular, «principal».
 13. **El servidor ya existe:** el respaldo cifrado, `servidor/boveda.mjs` y `netlify/functions/sync.mjs`. «Push sin servidor» es falso; lo que falta es otra función, claves VAPID y el manejador en el service worker. En app nativa, los avisos locales no necesitan servidor. [V escéptico F3; F7]
 14. **El escéptico de F2 se equivocó en un punto.** Hoy Wikipedia sí dice que usuarios de Duolingo «end their learning streaks in protest». [V escéptico F6]
-15. **Las guías 3.2.1(viii) y 5.1.1(ix) de la App Store** (apps de «money management» de la institución financiera y de una entidad legal) aparecen en F7 y en F8. El escéptico de F7 las está verificando; hasta que entregue, van como [R] y como pregunta para el abogado.
+15. **Las guías 3.2.1(viii) y 5.1.1(ix) de la App Store** aparecen en F7 y en F8. Escéptico de F7 [V*, lectura resumida]:
+    - La 3.2.1(viii) está bien citada. Apple la aplica en rechazos de apps de préstamos, no de planificadores.
+    - A la 5.1.1(ix) el informe le quitó «or that require sensitive user information». Apple usa esa parte para rechazar apps que no son financieras. Ese es el riesgo real.
+    - En la App Store hay 5 planificadores de deudas publicados por personas, no por empresas. Uno está en la tienda de Costa Rica («Control de Deudas», actualizado hace 4 días). Son sobrevivientes, no prueba.
+    - Google Play: varias vías dicen que el anuncio del 17 jul 2024 **exige** cuenta de organización para «productos y servicios financieros» («must register as an Organization»). No es una recomendación, como decía F7. Es [R]: `support.google.com` estaba bloqueado para el escéptico.
+    - Las dos cosas son para el abogado antes de publicar.
+18. **Pruebas del repo:** no son «27 scripts Playwright», como decía F7. Son 24 `.py` en `pruebas/` (23 con Playwright) más 38 en `pruebas/v751/`: 61 con Playwright en total. [V escéptico F7]
+    - `mathcheck.py` sirve de oráculo para un motor nuevo, pero solo cubre `simulate` y `monthSplit` y tolera 0,5 colones.
+19. **iOS 27 salió el 14 set 2026 y Android 17 en junio.** Ninguna cifra clave de widgets ni de avisos cambia. Android 17 limita la memoria de los widgets con target 37. [V* escéptico F7]
 16. **La Ley 10.693 declara símbolo a la casa de adobe y bahareque,** no a la casa de barrio. La casa aprobada tiene cemento y techo de lámina; solo calza el corredor. [V escéptico F1]
 17. **Navidad sin portal ni figuras religiosas.** Lo decidió el investigador de F5, no Wilmer: no aparece en ESTADO, BITACORA ni el spec. Va como pregunta. Responde a la preferencia de Wilmer de no suponer su religión, pero no es una decisión suya.
