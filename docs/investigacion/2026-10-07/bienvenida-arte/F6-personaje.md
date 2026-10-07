@@ -2,7 +2,7 @@
 
 > **Nota del informe**
 > - **Fecha y origen:** 7 oct 2026. Sale de las notas del investigador (`research_notes/Bienvenida arte compañero y hojas/personaje-de-marca.md`), de `cruces.md` (puntos 1 a 6 y 14) y de lo que Wilmer aclaró después de lanzar el frente.
-> - **Revisión:** la hizo un escéptico (`escepticos/F6-personaje.md`). Revisó 12 hallazgos: 5 se sostienen, 6 se sostienen con matices y 1 no se pudo verificar (las leyes). Ninguno es falso de punta a punta. Apliqué las 12 correcciones y otras 5 sobre conclusiones del informe. Lo tachado va en su lugar, con «[corregido: …]».
+> - **Revisión:** la hizo un escéptico (`escepticos/F6-personaje.md`). Revisó 12 hallazgos: 5 se sostienen, 6 se sostienen con matices y 1 no se pudo verificar (las leyes). Ninguno es falso de punta a punta. Apliqué las 12 correcciones y otras 5 sobre conclusiones del informe. Lo tachado va en su lugar, con «[corregido: …]»; lo que se sostiene con matices, con «[matiz: …]».
 > - **Lo más importante:** el ranking no queda probado. c2 (tarrito con tapa tricolor), que iba primero, es el que peor aguanta.
 > - **Prueba de tamaño:** comparaba un personaje con un recorte de escena y con una foto. Los lentes del tarrito sí sobreviven a 29 px y a grises (medido), pero «gana el tarrito» no está probado.
 > - **c2:** de noche el rojo sale salmón y el verde menta; a 29 y 40 px las rayas se vuelven oliva; dos herramientas encuentran la tapa por el color índigo; rojo, amarillo y verde juntos son la bandera de Bolivia, no un código tico. Pide una excepción de paleta o una regla por pieza, y las dos las decide Wilmer.
@@ -44,7 +44,7 @@ Es cultura de todos los días, no un recuerdo para turistas: un objeto de infanc
   - Según Madrigal, «En 1985 había 35 talleres en Santa Ana; ahora hay unos seis o siete tallercitos» [matiz: es el recuerdo de un alfarero, no un censo, y habla de talleres de alfarería en general, no de talleres de chanchitos]. Madrigal agrega que los chanchitos son «el producto más buscado en todos los talleres desde hace unas tres décadas»: el auge de ventas es de hacia 1990, no de 1950. Escribir «según un alfarero de Santa Ana» y «según el curador del Museo del Banco Central».
   - Otras formas de ahorrar eran botijas, libros huecos, cajas de banco y jícaras (La Nación pone las botijas en el siglo XIX, antes del chanchito [V escéptico]). Romper el chanchito «era toda una fiesta».
   - ~~El cerdo era inversión de familias pobres.~~ [corregido: en la nota es una de las **teorías del origen** del cerdo-alcancía, junto a la del cerdo chino de la abundancia y la de Indonesia. No es un hecho de Costa Rica.]
-  - — [La Nación, D. Díaz, 2023-02-05](https://www.nacion.com/revista-dominical/como-han-guardado-los-ticos-su-platita-historia-de/L7RSXE7EP5B7RIGVJVUDQA24RA/story/) [V]
+  - Fuente de las viñetas de arriba: [La Nación, D. Díaz, 2023-02-05](https://www.nacion.com/revista-dominical/como-han-guardado-los-ticos-su-platita-historia-de/L7RSXE7EP5B7RIGVJVUDQA24RA/story/) [V]
 - Esa nota muestra cuatro estilos: el amarillo con vetas rojo-naranja y una franja verde-turquesa, envuelto en plástico (ninguna nota de prensa menciona rojo ni verde: eso sale de la foto [V escéptico, mirada]), «quizá la imagen de la alcancía de chancho más conocida en Costa Rica» [matiz: es una duda de la redacción («quizá»), sobre una pieza de colección que su dueño tiene hace 33 años, hacia 1990; es el estilo más fotografiado de esa nota, no *el* chanchito tico]; uno manchado de unos 100 años; uno de barro natural con flores pintadas; y uno de cerámica blanca con el logo viejo del Banco Nacional, que un coleccionista recibió de su papá hacia mediados de los 90 [matiz: ninguna nota dice que el banco lo repartiera; eso lo sugiere el logo [I]] (`f6-nacion-chancho-pintado-castro.jpg`, `-manchado-100-anos`, `-barro-flores`, `f6-nacion-chanchito-banco-nacional.jpg`) [V, mirado; fotos del Museo Banco Central]
 - **Agregado por el escéptico: los ticos sí guardaban en frascos y tarritos.** La Nación 2023: «los ticos seguían guardando su dinero en vasijas, cajitas de metal, frascos y cualquier recipiente que estuviera a mano». El curador: «Las primeras alcancías para promover el ahorro eran cajitas fuertes, tarritos o cajas de seguridad. Estaban hechas para que usted las pudiera identificar o relacionar con el banco» [V escéptico] (`cruces.md` punto 5). Es el ancla cultural que el investigador decía que le faltaba al tarrito.
 - **Agregado por el escéptico:** La Nación dice que «ahora hay infinidad de chanchos en todos los materiales, colores y tipos» [V escéptico]. Lo «multicolor» de Wilmer es auténtico.
@@ -313,7 +313,7 @@ Todo el cuadro es lectura del investigador [I], armada con las secciones 1 a 5, 
 - **Tres versiones de cada una:** en color, en grises y en silueta.
 - **Con el chanchito dibujado como personaje**, no con el recorte de la escena.
 - **Se agregan** (del investigador, sin que el escéptico las tocara): la pregunta por la palabra «chancho» y el video de 6 s con «¿te da confianza?» y «¿te acordaste de algo?».
-- **Qué mide y qué no:** reconocer, recordar y confiar son juicios de personas; esta es la prueba que puede fallar. Una de 5 personas no es una muestra estadística: sirve para descartar y para ver patrones fuertes [I].
+- **Qué mide y qué no:** reconocer, recordar y confiar son juicios de personas; esta es la prueba que puede fallar, porque no la diseña ni la juzga quien dibuja.
 
 ### Supuestos, dudas y sesgos (Cómo llegué aquí)
 **Del investigador**
@@ -401,19 +401,22 @@ Notas que no son bloqueos: `github.com` responde 400 (se usó `raw.githubusercon
 
 1. **Colores fuera de la paleta del arte: ¿excepción o regla por pieza?** Vale para la tapa tricolor del tarrito (c2) y para un chanchito con sus colores reales.
    - **Recomendación:** no aprobar nada todavía. Si la prueba con personas pide esos colores, aprobar la **regla por pieza** («esta pieza queda como de día; solo el contorno pasa a crema») y no ampliar la paleta.
-   - **Porqué:** ampliar la paleta cambia la noche del arte ya aprobado (el 8,4 % de los píxeles del tarrito lleno cambia en más de 12 niveles) y obliga a repasar las 20 ilustraciones. La regla por pieza tiene precedentes en el spec y el escéptico la simuló. En los dos casos, el spec se actualiza antes del código (regla 1), y la tapa nueva exige tocar dos herramientas que hoy la buscan por el color índigo.
+   - **Por qué:** ampliar la paleta cambia la noche del arte ya aprobado (el 8,4 % de los píxeles del tarrito lleno cambia en más de 12 niveles) y obliga a repasar las 20 ilustraciones. La regla por pieza tiene precedentes en el spec y el escéptico la simuló. En los dos casos el spec se actualiza antes del código (regla 1), y la tapa nueva exige tocar dos herramientas que hoy la buscan por el color índigo.
 2. **¿Hacemos la prueba con 5 ticos antes de dibujar nada nuevo?**
-   - **Recomendación:** sí, a ciegas (que no prepare las tarjetas quien dibuja), a tamaños reales en un iPhone y en un Android, en color, grises y silueta. Para cada una: «¿qué es?», «¿qué te dice de la app?», «¿cuál de estos nueve íconos ya viste?» diez minutos después, y la palabra «chancho». El chanchito va dibujado como personaje, no recortado de la escena.
-   - **Porqué:** lo medido solo descarta; reconocer, recordar y confiar son juicios de personas, y la regla 12 pide una prueba que pueda fallar. Hoy el ranking no se sostiene sin ella.
-3. **Lo legal va para un abogado costarricense.** No es consejo legal; son preguntas para la consulta que ya está prevista antes de cobrar.
-   - **Recomendación:** llevar la lista tal cual y no invertir en el arte final del personaje hasta tener la respuesta de la primera. (a) Búsqueda de anterioridades: ¿se puede registrar el tarrito o el chanchito como marca figurativa y hay algo igual o parecido? (clases 9, 36 y 42 [I]). (b) **De quién es un personaje hecho con un modelo de imagen** y qué dice la Ley 6683. (c) Qué permiten las condiciones del modelo de imagen para uso comercial. (d) Cómo se hace una colaboración con un taller de Alajuelita. (e) El uso de «chorotega».
-   - **Porqué:** las leyes citadas nunca se verificaron (todos los hosts estaban bloqueados), el investigador sacó conclusiones legales de una regla que parece de otra cosa, y el informe omitía quién es dueño de lo que genera un modelo de imagen (en EE. UU., según una fuente terciaria, una obra con elementos expresivos determinados por una máquina no se registra; en Costa Rica no se sabe).
-4. **¿Podés subir al repo las dos fotos de las alcancías amarillas con rojo y verde?**
+   - **Recomendación:** sí, a ciegas (que no prepare las tarjetas quien dibuja), a tamaños reales en un iPhone y en un Android, en color, grises y silueta. Para cada una: «¿qué es?», «¿qué te dice de la app?» y, diez minutos después, «¿cuál de estos nueve íconos ya viste?». Se suma la palabra «chancho». El chanchito va dibujado como personaje, no recortado de la escena.
+   - **Por qué:** lo medido solo descarta; reconocer, recordar y confiar son juicios de personas, y la regla 12 pide una prueba que pueda fallar. Hoy el ranking no se sostiene sin ella.
+3. **Anterioridades: ¿se lo pasamos a un abogado costarricense?** No es consejo legal: es la búsqueda que ni el investigador ni el escéptico pudieron hacer.
+   - **Recomendación:** sí, en la revisión con abogado que el proyecto ya prevé antes de cobrar, y antes de invertir en el arte final del personaje. Preguntar si se puede registrar el tarrito o el chanchito como marca figurativa y si hay algo igual o parecido (clases 9, 36 y 42 [I]).
+   - **Por qué:** el Registro Nacional y WIPO no abrieron, y las leyes citadas nunca se verificaron. Ya existen un cerdo con monóculo, un oso con anteojos y una app «Jar», así que «el tarrito es más fácil de hacer propio» queda sin probar.
+4. **¿De quién es un personaje hecho con un modelo de imagen?** También para el abogado; no es consejo legal.
+   - **Recomendación:** llevar la pregunta junto con tres más: qué dice la Ley 6683, qué permiten las condiciones del modelo de imagen para uso comercial y cómo se hace una colaboración con un taller de Alajuelita (y el uso de «chorotega»).
+   - **Por qué:** el informe omitía este punto. En EE. UU., según una fuente terciaria, una obra cuyos elementos expresivos los determina una máquina no se registra; en Costa Rica no se sabe. Toca la premisa de «lo poseíble».
+5. **¿Podés subir al repo las dos fotos de las alcancías amarillas con rojo y verde?**
    - **Recomendación:** sí.
-   - **Porqué:** ningún agente las vio. Todo el color se midió con una foto de prensa de otra pieza.
-5. **¿Un personaje de marca o dos?** El chanchito tico como sello secundario (F5) contra un solo personaje (F6).
+   - **Por qué:** ningún agente las vio. Todo el color se midió con una foto de prensa.
+6. **¿Un personaje de marca o dos?** El chanchito tico como sello secundario (F5) contra un solo personaje (F6).
    - **Recomendación:** dejarlo abierto hasta la prueba; mientras, el chanchito se queda en el ahorro de emergencia y en los stickers.
-   - **Porqué:** no hay evidencia a favor de ninguno de los dos lados.
-6. **¿El ícono de la app sigue siendo la «h» con la puerta, y el personaje entra como ícono alterno?**
+   - **Por qué:** no hay evidencia a favor de ninguno de los dos lados.
+7. **¿El ícono de la app sigue siendo la «h» con la puerta, y el personaje entra como ícono alterno?**
    - **Recomendación:** sí, y probar el personaje como alterno solo después de la prueba con personas.
-   - **Porqué:** Apple permite el ícono alterno pero pide que siga muy relacionado con el contenido de la app y que las variantes no cambien elementos; eso pega más a una tapa tricolor que a un personaje entero. No comprobado en iPhone.
+   - **Por qué:** Apple permite el ícono alterno, pero pide que siga muy relacionado con el contenido de la app y que las variantes no cambien elementos. Si el personaje es la cara de la marca, hay que ver si cuenta como «muy relacionado» [I]. No comprobado en iPhone ni en la revisión de la tienda.
