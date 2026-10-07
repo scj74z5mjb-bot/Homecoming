@@ -147,29 +147,29 @@ def need(W, mins, method, cur):
 
 
 def mes_pagos(W, budget, method, pays, ym):
-    """Lo de este mes, deuda por deuda (6e5): lo ya pagado este mes queda como se pagó; el resto del pago del mes lo reparte el motor
-       entre las que no tienen pago; lo pagado este mes a deudas que ya no están sale con su monto. Suma = pago del mes."""
+    """Lo de este mes, deuda por deuda. v7.59 (6l S, pago a medias P6 a): el plan del mes se calcula una vez con los saldos de INICIO del mes (lo de hoy + el
+       capital de lo pagado este mes) y a cada deuda le toca su parte; lo que falta = su parte - la suma del total de sus pagos regulares del mes, sin bajar de 0.
+       Con su parte cubierta (o de más) la fila sale pagada con lo pagado; si no, queda pendiente por lo que falta ('part' = lo ya pagado). Lo pagado este mes a
+       deudas que ya no están sale con su monto y baja el pago del mes. Suma de amount + part = pago del mes (si nadie pagó de más)."""
     reg = [[p for p in pays if p['debt'] == d['id'] and not p.get('extra') and p['date'].startswith(ym)] for d in W]
     paidR = [round_half_up(sum(p['total'] for p in r)) for r in reg]
-    opn = [d for d, r in zip(W, reg) if not r]
     ids = {d['id'] for d in W}
     gone = {}
     for p in pays:
         if not p.get('extra') and p['date'].startswith(ym) and p['debt'] not in ids:
             gone.setdefault(p['debt'], []).append(p)
-    gone_rows = [{'id': k, 'amount': round_half_up(sum(p['total'] for p in L)), 'paid': True, 'due': int(L[0]['date'][8:10])} for k, L in gone.items()]
-    B = max(0, round_half_up(budget) - sum(paidR) - sum(r['amount'] for r in gone_rows))
-    R = sim(opn, B, method)
-    if R[4]:   # short
-        amt = [due_min(d) for d in opn]
-    else:
-        amt = split(R[5]) if opn else []
+    gone_rows = [{'id': k, 'amount': round_half_up(sum(p['total'] for p in L)), 'paid': True, 'part': 0, 'due': int(L[0]['date'][8:10])} for k, L in gone.items()]
+    start = [dict(d, balance=cents(d['balance'] + sum(max(0, p['total'] - p['interest'] - p['ins']) for p in r))) for d, r in zip(W, reg)]
+    B = max(0, round_half_up(budget) - sum(r['amount'] for r in gone_rows))
+    R = sim(start, B, method)
+    amt = [due_min(d) for d in start] if R[4] else split(R[5])
     rows = []
-    for d, r, pr in zip(W, reg, paidR):
-        if r:
-            rows.append({'id': d['id'], 'amount': pr, 'paid': True, 'due': d['due']})
+    for d, r, pr, plan in zip(W, reg, paidR, amt):
+        pend = max(0, plan - pr)
+        if r and pend <= 0:
+            rows.append({'id': d['id'], 'amount': pr, 'paid': True, 'part': 0, 'due': d['due']})
         else:
-            rows.append({'id': d['id'], 'amount': amt[opn.index(d)], 'paid': False, 'due': d['due']})
+            rows.append({'id': d['id'], 'amount': pend, 'paid': False, 'part': pr, 'due': d['due']})
     rows += gone_rows
     rows = [x for x in rows if x['amount'] > 0 or x['paid']]
     rows.sort(key=lambda x: x['due'])
@@ -182,9 +182,10 @@ def fin_plan(W, budget, method, pays, ym, hoy):
     if not R[0]:
         return None
     m, sh = R[1], 0
+    hechas = {x['id'] for x in mes_pagos(W, budget, method, pays, ym) if x['paid']}   # v7.59 (P6 a): la fecha corre un mes solo con el pago del mes completo
     for d in W:
         p = R[3].get(d['id'])
-        regd = any(q['debt'] == d['id'] and not q.get('extra') and q['date'].startswith(ym) for q in pays)
+        regd = d['id'] in hechas
         if d['balance'] > .005 and p and regd and p + 1 > m + sh:
             m, sh = p, 1
     k = hoy.month - 1 + m - 1 + sh

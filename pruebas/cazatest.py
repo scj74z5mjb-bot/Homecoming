@@ -243,7 +243,7 @@ async def op_pay(pg, e, M, extra=False):
         if ty == 'cuotas':
             tot = min(tot, bal)   # v7.58 · arreglo 9 (6l S): en una compra a cuotas «Ya pagué» no deja anotar más que el saldo (la hoja avisa y no guarda)
         it = 0 if r.random() < .6 or ty == 'cuotas' else rnd_amount(r, M.cur, 0, tot * .3)
-        await pg.evaluate("""a=>{H.click('pay',{id:a.id,amount:a.t});if(document.getElementById('pInt'))H.set('pInt',a.i);H.q('[data-action=pay-confirm]');}""", {'id': did, 't': s(tot), 'i': s(it)})
+        await pg.evaluate("""a=>{H.click('pay',{id:a.id,amount:a.t});if(document.getElementById('pInt'))H.set('pInt',a.i);H.q('[data-action=pay-confirm]');S.payments.forEach(p=>{delete p.pre;});}""", {'id': did, 't': s(tot), 'i': s(it)})   # v7.59: el modelo es anterior a 6l S D1 (un pago antes del plan marcado pre:1 cubre el mes o pregunta «¿A qué deuda fue?»); D1 lo prueban v759test.py y mathcheck.py. Aquí el pago cuenta como siempre
         await wait(pg, 320); await close_sheets(pg)
         pr = tot - it
         k = min(pr, bal)
@@ -585,7 +585,7 @@ async def op_wiz(pg, e, M):
         app_rows = sorted([(n, nums(a)[0]) for n, a, _ in w5['rows'] if n in names.values()])
         if want_rows != app_rows:
             e.D('paso5_filas', donde=tag, app=w5['rows'], modelo=want_rows, budget=budget, method=method, W=W)
-        msum = sum(x['amount'] for x in rows_m)
+        msum = sum(x['amount'] + x.get('part', 0) for x in rows_m)   # v7.59 (P6 a): lo ya pagado de una fila a medias cuenta en lo que pagás este mes
         mt = [b_ for b_ in w5['body'] if b_.startswith('Este mes pagás')]
         if not mt or not nums(mt[0]) or nums(mt[0])[0] != msum:
             e.D('paso5_este_mes', donde=tag, app=mt, modelo=msum)

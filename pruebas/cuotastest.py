@@ -50,8 +50,9 @@ async def main():
     assert '₡1,810,920' in R['deudas_hours'] and str(tot) not in R['deudas_hours'] and not __import__('re').search(r'\d\s*h\b',R['deudas_hours']), (R['deudas_hours'],tot)
     # grupo «Tus cuotas · {al mes}» con una fila por compra
     R['grupo']=await pg.evaluate("($('cuoGroup')||{}).textContent||''")
-    assert R['grupo']=='Tus cuotas · ₡115,000 al mes', R['grupo']
-    rows=await pg.evaluate("[...document.querySelectorAll('#cuoGroup ~ .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
+    # v7.59 (6l S, D7): con 2 o más compras, una sola fila-puerta «Tus cuotas · {al mes}» con «La próxima termina en {mes}»; las filas, ordenadas por cuál termina primero, viven en la hoja
+    assert R['grupo'].startswith('Tus cuotas · ₡115,000 al mes') and 'La próxima termina en ' in R['grupo'], R['grupo']
+    rows=await pg.evaluate("(shCuotas(),(r=>(closeSheet(true),r))([...document.querySelectorAll('#cuoList .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())))")
     R['filas']=rows
     assert len(rows)==4 and any(r.startswith('Zapatos₡15,000 al mes · falta 1 ·') for r in rows) and any('faltan 10' in r for r in rows), rows
     # la fila de la tarjeta queda arriba, fuera del grupo
@@ -365,13 +366,14 @@ async def main():
     async def media(pg,monto=7500):
       await pg.evaluate("closeSheet(true);tab='today';render();shPay('k4',15000)"); await pg.wait_for_timeout(400)
       await pg.fill('#pTotal',str(monto)); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
-    for lang,aviso,mes5,hoja in [('es','Zapatos: última cuota este mes.','1 mes (noviembre de 2026)','Te faltan ₡7,500. Termina en noviembre de 2026.'),
-                                 ('en','Zapatos: last installment this month.','1 month (November 2026)','You still owe ₡7,500. It ends in November 2026.')]:
+    # v7.59 (6l S, P6 a, cambia 6l F): con la última cuota pagada a medias, el resto es de ESTE mes: Hoy sigue avisando que termina este mes, y la hoja, el motor, el .ics y el paso 5 dicen octubre
+    for lang,aviso,mes5,hoja in [('es','Zapatos: última cuota este mes.','1 mes (octubre de 2026)','Te faltan ₡7,500. Termina en octubre de 2026.'),
+                                 ('en','Zapatos: last installment this month.','1 month (October 2026)','You still owe ₡7,500. It ends in October 2026.')]:
       ctx,pg,errs=await nueva(430,900,lang,clock='2026-10-15T10:00:00-06:00')
       r=await leer_b7(pg); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
       await media(pg); r=await leer_b7(pg); R['b7_media_'+lang]=r
-      assert r['saldo']==[7500,1,1] and 'Zapatos' not in r['hoy'], r
-      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any(mes5 in s for s in r['paso5']), r
+      assert r['saldo']==[7500,1,1] and aviso in r['hoy'], r
+      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261028T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any(mes5 in s for s in r['paso5']), r
       if lang=='es':
         await media(pg); r=await leer_b7(pg); R['b7_entera']=r   # la otra mitad: queda en cero y ahora sí termina este mes
         assert r['saldo']==[0,0,2] and aviso in r['hoy'] and r['ics']=='', r
@@ -498,7 +500,7 @@ async def main():
     R['sheet_edit']=await pg.evaluate(f"S.debts.find(x=>x.id==='{d['id']}').balance"); assert R['sheet_edit']==330000
     assert await pg.evaluate(OKF), 'okFile después de cambiar las cuotas de Sofa'
     R['en_group']=await pg.evaluate("($('cuoGroup')||{}).textContent||''"); assert R['en_group'].startswith('Your installments · '), R['en_group']
-    R['en_rows']=await pg.evaluate("[...document.querySelectorAll('#cuoGroup ~ .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
+    R['en_rows']=await pg.evaluate("(shCuotas(),(r=>(closeSheet(true),r))([...document.querySelectorAll('#cuoList .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())))")   # v7.59 (D7): las filas viven en la hoja «Your installments"
     assert any('1 left' in r for r in R['en_rows']) and any('11 left' in r for r in R['en_rows']), R['en_rows']
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     R['en_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Zapatos: last installment this month. From November on you have ₡15,000 more a month.' in R['en_aviso'], R['en_aviso']
@@ -567,7 +569,7 @@ async def main():
     assert R['b3_terminada']==[False,['Zapatos de Ana',0,15000],True], (R['b3_terminada_campos'],R['b3_terminada'])
     # M7 (verificación 7): con todas las compras a cuotas terminadas, el grupo dice «Tus cuotas», sin «₡0 al mes»
     await pg.evaluate("S.debts.filter(d=>d.type==='cuotas').forEach(d=>d.balance=0);save();tab='debts';render()"); await pg.wait_for_timeout(200)
-    R['m7_grupo']=await pg.evaluate("($('cuoGroup')||{}).textContent||''"); assert R['m7_grupo']=='Tus cuotas', R['m7_grupo']
+    R['m7_grupo']=await pg.evaluate("($('cuoGroup')||{}).textContent||''"); assert R['m7_grupo'].replace('›','').strip()=='Tus cuotas', R['m7_grupo']   # v7.59 (D7): con 2 o más es una fila-puerta, con su flecha
     R['errs_b3']=errs; assert not errs, errs
     await ctx.close()
     # (c) «Tarjeta cara»: la tarjeta principal pasa a compra a cuotas sin decir cuántas faltan → no guarda: ni saldo en cero, ni logro, ni tasa 0
