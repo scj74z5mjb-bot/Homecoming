@@ -91,7 +91,7 @@ async def main():
       R['B']={'deudas':await B.ev("S.debts.map(d=>d.id)"),'gastos':await B.ev("S.yearly.map(y=>y.id)"),'pagos':await B.ev("S.payments.length")}
 
       # control · con la deuda o el gasto vivos, guardar sigue guardando y cerrando
-      await A.ev("FZ.clean();shPay('d3',0)"); await A.pg.wait_for_timeout(300); await A.pg.fill('#pTotal','40000')
+      await A.ev("FZ.clean();shPay('d3',0)"); await A.pg.wait_for_timeout(300); await A.pg.fill('#pTotal','40000'); await A.pg.fill('#pInt','0')   # v7.59 (U2): «Intereses incluidos» trae el interés del mes; aquí se quiere solo póliza y capital
       bal0=await A.ev("S.debts.find(d=>d.id==='d3').balance"); ins0=await A.ev("S.debts.find(d=>d.id==='d3').ins||0")   # d3 es préstamo: la hoja trae la póliza
       r=await guardar(A,'[data-action=pay-confirm]')
       r.update({'pagos':await A.ev("S.payments.length"),'baja':bal0-await A.ev("S.debts.find(d=>d.id==='d3').balance"),'poliza':ins0})
