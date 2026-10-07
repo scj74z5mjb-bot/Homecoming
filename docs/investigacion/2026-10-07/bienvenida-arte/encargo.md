@@ -23,6 +23,17 @@
     - escenas para la bienvenida, el camino y las poses del tarrito;
     - un paquete de prompts.
   - **F6 · Personaje de marca: el tarrito o el chanchito tico** (agregado el 7 oct). Wilmer aclaró: «el tarrito mi idea es poder usarlo en redes sociales en su momento o como una pequeña animación… no que todo gire alrededor de él, pero sí que cuando piensen en el compañero financiero, pueden pensar en él como loguito, o worst case scenario en vez del tarrito podemos también pensar en los chanchitos multicolores ticos». Mandó dos fotos de las alcancías de barro amarillas con rojo y verde.
+  - **F7 · App nativa: qué cambia** (agregado el 7 oct). Wilmer: «recuerda que esto se va a volver un app nativo entonces no pensemos solo en web app». Cubre:
+    - superficies como widgets, Live Activities, notificaciones con botones y App Intents;
+    - qué pasa con lo decidido para la web;
+    - animación con Lottie o Rive;
+    - las políticas de las tiendas;
+    - el stack, sin decidirlo.
+  - **F8 · Captura automática en una app nativa:**
+    - en iPhone, el disparador «Transacción» hacia un App Intent propio y FinanceKit;
+    - en Android, `NotificationListenerService` y las políticas de Play;
+    - bancos ticos y SINPE;
+    - privacidad (Ley 8968).
 - Los tres primeros frentes tienen además una sección «Caminos nuevos», con direcciones que Wilmer no pidió.
 - **Un escéptico por frente** intenta refutar los hallazgos clave. Sus correcciones se aplican, con una nota al inicio del informe del frente.
 - **Al final:** `SINTESIS.md`, `para-wilmer.md` (lo corto, con imágenes y preguntas) y `LEEME.md`. Después, una revisión independiente (`revisor-entrega`) y una página en claude.ai.
