@@ -1,6 +1,6 @@
 # M · J, K, L e I en una sola copia, con lo que Wilmer decidió el 7 oct (maqueta)
 
-Copia de trabajo: `scratchpad/maq-M/app/` (sale de `maq-I`, con J, K y L juntados encima; la base de todas es la v7.57, `proto/l-cambiar` @ 10ded26). No se tocó `app/`, `pruebas/`, `servidor/` ni el spec del repo. Sin commit ni push (un commit automático del 7 oct, `f18d171`, se llevó las imágenes `m-*` que ya estaban hechas en ese momento; no lo hice yo). La línea `const WEBP=` nunca se imprimió: se buscó y se editó en `maq-M/index.sinwebp.html` y la línea se volvió a poner con el mismo md5 (`843b34cf…`, igual a la de v7.57). `sw.js` sigue en `homecoming-v7.57` (es una maqueta). Guiones, salidas y capturas sueltas: `scratchpad/maq-M/guiones/` y `maq-M/capturas-webkit/` (no están en el repo).
+Copia de trabajo: `scratchpad/maq-M/app/` (sale de `maq-I`, con J, K y L juntados encima; la base de todas es la v7.57, `proto/l-cambiar` @ 10ded26). No se tocó `app/`, `pruebas/`, `servidor/` ni el spec del repo. Sin commit ni push de mi parte (el commit `f18d171` del 7 oct, hecho fuera de esta ronda, ya incluyó las imágenes `m-*` que existían en ese momento; las imágenes finales son las que están en la carpeta ahora). La línea `const WEBP=` nunca se imprimió: se buscó y se editó en `maq-M/index.sinwebp.html` y la línea se volvió a poner con el mismo md5 (`843b34cf…`, igual a la de v7.57). `sw.js` sigue en `homecoming-v7.57` (es una maqueta). Guiones, salidas y capturas sueltas: `scratchpad/maq-M/guiones/` y `maq-M/capturas-webkit/` (no están en el repo).
 
 Al lado va `index.html.patch`, de `maq-v757/index.sinwebp.html` a la maqueta sin la línea WEBP: 41 bloques, 203 KB. Comprobado con `patch --dry-run` y con `patch` + `cmp`: da la copia exacta (md5 `55ffd6e5…`). También aplica limpio sobre `maq-v757/app/index.html` (con la línea) y da exactamente `maq-M/app/index.html`.
 
@@ -37,13 +37,13 @@ Nada de lo de I, J, K y L se perdió: todo lo que no estaba en el encargo como c
 
 1. **Menos texto en todas las pantallas de J, K y L** (`<body class="menos-texto">`). Excepción: «¿Cuál me conviene?» como en v7.57 (choque 4).
 2. **«Ya pagué» en albaricoque en toda la app**: botón de Hoy, pastillas de «Pagos de este mes» y el botón que sale al deslizar una fila en la lista de Deudas. «Ya lo pagué» (gasto del año) y «Anotar el pago» quedan **azules** (pregunta 2).
-3. **Arte chico en todas las hojas; `hoja-franja` ya no existe.** Las hojas que tienen dibujo (pagos del mes, historial de una deuda, plata extra, ¿Y si…?, entradas y salidas, gasto del año, camino, ¿Cuál me conviene?, Ajustes) lo llevan chico a la derecha, como en v7.57. Las que no tenían (Ya pagué, editar una deuda, historial de pagos, cuánto pago al mes, lo básico, álbum) siguen sin dibujo: no hay arte para ellas y no se agrega arte nuevo (pregunta 9).
+3. **Arte chico en todas las hojas; `hoja-franja` ya no existe.** Las hojas que tienen dibujo lo llevan chico a la derecha, como en v7.57: pagos del mes (calendario), «Lo que debés, deuda por deuda» (tendedero), entradas y salidas (chanchito), camino (lámpara), plata extra (alas), historial de una deuda (sobre), ¿Cuál me conviene? (calculadora), ¿Y si…? (paraguas), gasto del año (recibo) y lo básico (cartera). Las que no tenían siguen sin dibujo: Ya pagué, editar una deuda, historial de pagos, cuánto pago al mes, ahorro (agregué y usé), editar un gasto del año, el álbum y su sticker, cada dato de Ajustes y el respaldo. No hay arte para ellas y no se agrega arte nuevo (pregunta 9).
 4. **Franja en Deudas.** «Debés en total» lleva el reloj de arena en franja, como «Lo que te queda» (`.e3-hero.e3-reloj`). El velo llega lleno a 114 px de la tarjeta (a 350 de ancho), antes de donde empieza el rótulo (119 px). Contraste medido píxel por píxel (§5). Para que ₡16,220,000 y montos más grandes quepan se agregó `e3-xlong` (12 caracteres o más).
 5. **Cajitas.** Las del historial de una deuda (J), las de entradas y salidas (K) y las de ¿Y si…? (L), ahora siempre. **Nuevo:** «Sus datos» de un gasto del año en 2 × 2 (monto, mes, ¿cada cuánto?, apartá al mes): el título y «Cambiar» arriba, a la vista, y las cuatro cajitas debajo; sin franja, así el bloque sube (`m-gasto-anio.jpg`). En las hojas son celestes (`--accent-soft`); en las pestañas, blancas. Debajo de 360 px van en columna. **También quedaron** las cajitas del camino (K) y las de «Tus horas», paso 2 y paso 3 de Armá tu plan (L), que no estaban en la lista del encargo: reemplazan frases que el menos texto ya quitó (pregunta 1).
 6. **Ajustes en una sola página.** De arriba abajo, cada una con su título (`m-ajustes.jpg`):
    - **Tus datos**: nombre, lo que te llega, horas, lo básico, día de pago y ahorro. Cada fila abre su hojita para escribir el valor, igual que antes.
    - **Cómo se ve**: idioma (Español | English), tema (Auto | Claro | Oscuro) y moneda (₡ $ € £ MX$), tocables en la página, sin hoja. Al tocar no sube la página y el foco queda en la opción tocada.
-   - **Tu respaldo**: apagado: la explicación y los dos botones («Activar respaldo automático», «Tengo un código o una clave»). Encendido: el estado («Respaldado hoy a las 2:00…»), el botón principal («Conectar otro teléfono») y una puerta «Más opciones del respaldo».
+   - **Tu respaldo**: apagado: la explicación y los dos botones («Activar respaldo automático», «Tengo un código o una clave»). Encendido: el estado («Respaldado hoy a las…»), el botón principal («Conectar otro teléfono») y una puerta «Más opciones del respaldo».
    - **Datos de ejemplo**: el aviso (que dice cómo no perder lo tuyo: «Descargar respaldo» y «Restaurar») y la lista de 7 casos.
    - **Archivos**: descargar respaldo, exportar pagos (CSV), restaurar.
    - **El recorrido**: «Ver el recorrido otra vez».
@@ -75,7 +75,7 @@ Todas se prenden con una clase en `<body>` y están **apagadas**. `document.body
 | F3 | «Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.» | Cierra la idea de «resto» sin la palabra | Es la más abstracta; no dice dónde ver los intereses |
 | F4 | «Tu comprobante dice cuánto fue de intereses. Eso no baja la deuda; lo demás, sí.» | Dice dónde mirar | «Eso» tiene que adivinarse (los intereses); «lo demás» queda cerca del «resto» que Wilmer no entendía |
 
-Mejoré una cosa sin cambiar la idea: F1 sale en tres versiones completas (con intereses, con intereses y pólizas, y sin intereses) en vez de pegar pedazos, y «a la deuda» pasó a «tu deuda» en las cuatro.
+Mejoré una cosa sin cambiar la idea: F1 sale en tres versiones completas (con intereses, con intereses y pólizas, y sin intereses) en vez de pegar pedazos. Las otras tres quedaron con tus palabras.
 
 **Otras clases que ya existían y no se tocan** (apagadas): `bienv-1`, `bienv-2` y `bienv-3` (las tres bienvenidas de L, tal cual; todas llevan a «Empezar» y a «Ver con datos de ejemplo»: probado) y `atras-arriba` (K: «‹ Atrás» arriba en el respaldo; probado que con la clase hay botón arriba y sin ella el de abajo; pregunta 6).
 
@@ -263,7 +263,7 @@ Lo que **no** necesitó texto nuevo: las secciones «Tus datos», «Tu respaldo�
 - **Revisión independiente (regla 12):** no pasó por el agente `revisor-entrega`. Esta ronda se hizo con un solo agente y sin subagentes, como se pidió. Las pruebas las escribí yo, lo que pesa menos que si las hubiera escrito otro; por eso cada una se vio fallar una vez (§5) y las rondas I, J y K ya traían las suyas revisadas.
 - **«Cuánto va a cada deuda este mes» (Deudas, tarjeta «Tu plan»):** sus 3 flechitas terminan 15 px adentro (332 / 302 / 262 a 390 / 360 / 320) porque van dentro de una caja con borde y relleno propios. Ya estaban así en v7.57 y la pregunta de la ronda I (quitar el borde y el relleno o dejarlas) sigue sin respuesta; no lo toqué (pregunta 8). Es la única excepción a «347».
 - **Cajitas sin bajar en Hoy:** 0 de 4 enteras en las tres pantallas (el pago y «Ya pagué» sí se ven enteros). Es lo que ya decían H2 e I.
-- **Hojas sin dibujo:** siguen sin dibujo (punto 3 de §3).
+- **Hojas sin dibujo:** siguen sin dibujo (lista en el punto 3 de §3).
 - **Respaldo:** probado con `servidor/local.mjs` (la misma lógica de la función de Netlify, en memoria). No probado con Netlify real.
 - **Pruebas del repo (`pruebas/`)** no se corrieron: tocan textos y marcado que cambian (Ajustes sin «Más», `hoytest`, `journey`, `nametest`, `v725test`, `v729test`, `v734test`, `v751/*`). Si esto pasa a `app/`, hay que actualizarlas.
 - **Inglés:** las 15 frases nuevas y las 116 de J, K y L en inglés no las revisó una persona.
@@ -281,9 +281,9 @@ Lo que **no** necesitó texto nuevo: las secciones «Tus datos», «Tu respaldo�
 6. **«‹ Atrás» arriba en el respaldo** (`atras-arriba`, de K): quedó apagado porque el encargo no lo dijo. ¿Lo prendemos?
 7. **Ajustes, respaldo encendido:** dejé el estado, «Conectar otro teléfono» y una puerta «Más opciones del respaldo» para ver la clave, sacar teléfonos, apagar y borrar. ¿Preferís los 5 botones en la página?
 8. **«Cuánto va a cada deuda este mes»:** ¿quitamos el borde y el relleno de esa caja para que sus flechitas terminen en 347?
-9. **Hojas sin dibujo** (Ya pagué, editar una deuda, historial de pagos, cuánto pago al mes, lo básico, álbum): ¿alguna lleva un dibujo chico de los que ya existen? Va al research del arte.
-10. **Reloj de arena en franja:** el recorte muestra la tapa, las patas y la parte de arriba del reloj; la base y la vela quedan debajo del velo. Si preferís verlo entero, la tarjeta sube unos 60 px. ¿Así?
-11. **Pendientes de I, J, K y L que el encargo no resolvió** (siguen valiendo): I 1 a 4, 6 y 8 (`r_left`, «¿Cómo funciona…?» al final de Deudas, Tu plata sin lo básico, cajitas sin bajar, avisos que salieron de Hoy); J 1, 4, 5, 6 y 7 (flechitas más grandes en las filas de las hojas, «TU DEUDA» y el saldo quitados del historial, «(1–31)», «Cambiar» a 44 px de alto, una cajita en el recuadro de «Ya pagué»); K 5 a 11 (ejemplos de lo básico, «No es un retroceso», álbum, «Más»…); L 1 a 5, 9 a 13 (cuál bienvenida, el lema, «2 minutos», la tasa supuesta…). Están en `I/`, `J/`, `K/` y `L/NOTAS.md`.
+9. **Hojas sin dibujo** (Ya pagué, editar una deuda, historial de pagos, cuánto pago al mes, ahorro, álbum): ¿alguna lleva un dibujo chico de los que ya existen? Va al research del arte.
+10. **Reloj de arena en franja:** el recorte muestra la tapa, las patas y la parte de arriba del reloj; la base y la vela quedan debajo del velo. Si preferís verlo entero, la tarjeta tiene que ser más alta (y baja todo lo de abajo). ¿Así?
+11. **Pendientes de I, J, K y L que el encargo no resolvió** (siguen valiendo): I 1, 2 y 4 a 8 (`r_left`, «¿Cómo funciona…?» al final de Deudas, Tu plata sin lo básico, cajitas en Tu plata y Progreso, cajitas sin bajar, los 16 px bajo «Progreso», avisos que salieron de Hoy); J 1, 2, 4, 5, 6 y 7 (flechitas más grandes en las filas de las hojas, «Pagos de este mes» en dos líneas, «TU DEUDA» y el saldo quitados del historial, «(1–31)», «Cambiar» a 44 px de alto, una cajita en el recuadro de «Ya pagué»); K 1, 5, 6, 7, 8, 10 y 11 (camino en 3 o 4 cajitas, «‹ Atrás» arriba, ejemplos de lo básico, «No es un retroceso», el álbum, Ajustes a 320, cajitas en «Cuánto pago al mes»); L 1 a 6 y 8 a 13 (cuál bienvenida, el lema, «2 minutos», la privacidad, cajitas que no se tocan, las frases del paso 1 y del paso 4, la tasa supuesta, «Cambiar» del paso 5, la cajita del paso 2). Están en `I/`, `J/`, `K/` y `L/NOTAS.md`. Las que esta ronda resolvió con tus palabras (franja en las hojas, color de las cajitas, grosor de las barras, «Ya pagué» en pagos del mes) ya no cuentan.
 
 ## 9. No comprobado en iPhone ni en Safari de iOS
 
@@ -298,4 +298,4 @@ Todo se midió en Chromium, más las capturas de control del WebKit de Playwrigh
 - los valores de las áreas seguras (47 y 34 px son los de Apple, no medidos en un teléfono);
 - el gesto de atrás y el toque con el dedo en las pastillas de «Pagos de este mes»;
 - la estimación «2 minutos» y las 131 frases nuevas: no las vio ninguna persona;
-- el visor de claude.ai.
+- el visor de artefactos de la web (la maqueta no se publicó).
