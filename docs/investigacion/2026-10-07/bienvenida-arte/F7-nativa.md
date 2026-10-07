@@ -1,7 +1,7 @@
 # F7 · App nativa (iOS y Android): qué cambia en el diseño de Homecoming
 
 - **Fecha:** 7 oct 2026. Informe final del frente F7.
-- **Sale de:** las notas del investigador (`docs/investigacion/2026-10-05/finerd/research_notes/Bienvenida arte compañero y hojas/app-nativa.md`), el escéptico (`docs/investigacion/2026-10-07/bienvenida-arte/escepticos/F7-nativa.md`) y `cruces.md` (puntos 1, 2, 13, 15, 18 y 19).
+- **Sale de:** las notas del investigador (`docs/investigacion/2026-10-05/finerd/research_notes/Bienvenida arte compañero y hojas/app-nativa.md`), el escéptico (`docs/investigacion/2026-10-07/bienvenida-arte/escepticos/F7-nativa.md`) y `cruces.md` (puntos 1, 2, 13, 15, 16 y 17).
 - **Revisión:** un escéptico revisó 16 hallazgos. Dio 1 por falso, 1 por incompleto en el sentido que asusta de menos, 8 con matices, 4 que se sostienen con algo que agregar y 1 que se sostiene sin cambio (el manifiesto web no declara `shortcuts`). Uno más, un [NV] del investigador, lo cerró. Corregí o completé 15. No revisó punto por punto las secciones 3, 4 y 7.
 - **Lo más importante que cambió:**
   - Apple 5.1.1(ix) se citaba sin «or that require sensitive user information». Esa cláusula es el riesgo real de Apple. 3.2.1(viii) se usa contra apps de préstamos y dice «should»: F7 la había traducido ~~«deben»~~ [corregido: «deberían»], una recomendación fuerte y no una prohibición (`cruces.md` #20).
@@ -40,7 +40,7 @@
 - Los demás puntos de `cruces.md` (incluido el #22, que es de F8) no cambian nada de F7.
 
 **Dónde se contradicen las fuentes** (dicho en el lugar, resumido acá):
-- `cruces.md` #19 marca [V\*] «iOS 27 salió el 14 set 2026 y Android 17 en junio». El escéptico marca la fecha de Android 17 [R] y los cambios de la documentación [V\*]. Sigo al escéptico.
+- `cruces.md` #17 marca [V\*] «iOS 27 salió el 14 set 2026 y Android 17 en junio». El escéptico marca la fecha de Android 17 [R] y los cambios de la documentación [V\*]. Sigo al escéptico.
 - El escéptico escribe [V] para la página de requisitos de target de Google (`developer.android.com`) y [V\*] para el mismo dato en otra parte. Por su propia definición, toda su lectura web es [V\*]. Va [V\*].
 - Otro escéptico citó «Display only one sheet at a time» y este citó la excepción «si hace falta». Las dos son ciertas y van juntas (sección 2, Hojas).
 - `cruces.md` #13 dice que el servidor ya existe; el investigador escribió que el push de widgets «exige APNs, o sea servidor». No chocan: el servidor del respaldo existe y no envía push (secciones 1 y 7).
@@ -101,23 +101,23 @@ Foro de Apple [V\*]:
 
 ### 5. Planificadores y gestores publicados por personas
 
-Datos de «Seller», categoría y última versión, leídos en cada ficha pública de `apps.apple.com` [V\*]. Las fichas dan el mes sin año en varios casos; «hace 4 días» es relativo al 7 oct.
+Datos de «Seller», categoría y última versión, leídos en cada ficha pública de `apps.apple.com` [V\*]. [corregido tras la revisión: se sacaron los nombres de las personas que venden las cinco apps; lo que importa es «persona natural». La tabla no trae enlaces ni ids de ficha, así que no se puede reproducir tal cual: faltan los enlaces (el único que otros informes citan es el de Debt Payoff Planner: Tracker, `id6744280524`).] Las fichas dan el mes sin año en varios casos; «hace 4 días» es relativo al 7 oct.
 
 | App | Seller | Tipo | Categoría | Última versión | Nota |
 |---|---|---|---|---|---|
-| Control de Deudas: Mis deudas (tienda **CR**) | David Serrano Canales | persona | Finanzas | 1.19.0, «hace 4 días» | 18 calificaciones; etiqueta con identificadores y publicidad |
-| Debt Payoff Planner: Tracker | Linas Nutautas | persona | Finance | 1.1.6, 26 sep | «no account, no bank link»; datos en el teléfono; etiqueta: sin vínculo a identidad salvo compras |
-| Debt Payoff Tracker & Planner | Alona Nesterenko | persona | Finance | 1.3, 13 ago | «The developer does not collect any data from this app» |
-| PayAway: Debt Payoff Planner | Jack Maloney | persona | Finance | 1.1.4, 23 jul 2025 | recopila info financiera y de contacto |
-| Planara: Debt Payoff Planner | Charles Jack Miller | persona | Finance | 2.2.0, 7 jun | recopila datos vinculados |
+| Control de Deudas: Mis deudas (tienda **CR**) | persona natural | persona | Finanzas | 1.19.0, «hace 4 días» | 18 calificaciones; etiqueta con identificadores y publicidad |
+| Debt Payoff Planner: Tracker | persona natural | persona | Finance | 1.1.6, 26 sep | «no account, no bank link»; datos en el teléfono; etiqueta: sin vínculo a identidad salvo compras |
+| Debt Payoff Tracker & Planner | persona natural | persona | Finance | 1.3, 13 ago | «The developer does not collect any data from this app» |
+| PayAway: Debt Payoff Planner | persona natural | persona | Finance | 1.1.4, 23 jul 2025 | recopila info financiera y de contacto |
+| Planara: Debt Payoff Planner | persona natural | persona | Finance | 2.2.0, 7 jun | recopila datos vinculados |
 | Debt Payoff Planner & Tracker | OxbowSoft LLC | empresa | Finance | 2.3.4, 26 sep | 7,3 mil calificaciones |
 | Gestor de gastos, ingresos (tienda CR) | Orange dog d.o.o. | empresa | Finanzas | 1.15.0, 4 sep | 838 calificaciones; es de gastos, no de deudas |
 | YNAB | You Need A Budget LLC | empresa | Finance | 26.37 | 62 mil calificaciones; es de presupuesto |
 
 - **Undebt.it:** según el buscador no tiene app nativa, solo web [R]; su sitio está bloqueado. **Snowball** (por ese nombre): no encontré una ficha concreta [NV].
-- **Lectura:** cinco de las ocho son de personas y están en Finance o Finanzas. Cuatro tienen versiones recientes; la ficha da día y mes, no siempre el año. Eso dice que **en la práctica Apple no está cerrando la puerta a individuos con planificadores locales**. No dice que no pueda rechazar a uno: es caso por caso y el foro muestra revisores que no son parejos.
+- **Lectura:** cinco de las ocho son de personas y están en Finance o Finanzas. Cuatro tienen versiones recientes; la ficha da día y mes, no siempre el año. Eso dice que **en la práctica Apple no está cerrando la puerta a individuos con planificadores locales**, pero son sobrevivientes, no prueba [corregido tras la revisión: la frase no debe leerse como garantía]. No dice que no pueda rechazar a uno: es caso por caso y el foro muestra revisores que no son parejos.
 - **Sesgo del sobreviviente:** veo lo que sigue publicado. Lo rechazado no deja ficha. La muestra es de cinco personas, algunas con pocas calificaciones.
-- **Parecido con Homecoming:** la ficha de Linas Nutautas («Private, no account, no bank link … all data locally on your device») es casi el mismo modelo.
+- **Parecido con Homecoming:** la ficha de Debt Payoff Planner: Tracker («Private, no account, no bank link … all data locally on your device») es casi el mismo modelo.
 
 ### 6. Google Play
 
@@ -269,7 +269,7 @@ Se vuelve **más fácil** lo que hoy se improvisa (letra grande, áreas seguras,
 | Caché `homecoming-v7.N` | Cada versión pasa revisión | Se pierde el despliegue inmediato |
 | ~~27 scripts Playwright~~ [corregido: 24 `.py` en `pruebas/` (23 con Playwright) y 38 en `pruebas/v751/`: 62 `.py`, 61 con Playwright] | No ven vistas nativas | ~~Se reescriben~~ [corregido: en nativo puro, sí. Con Capacitor la capa web sigue corriendo en un navegador y esas pruebas siguen sirviendo. **`mathcheck.py` sigue sirviendo** con matices, abajo] |
 
-- **`mathcheck.py`** reimplementa el motor con 240 + 400 escenarios (120 × 2 métodos y 200 × 2) [V repo]. Un portado a Swift o Kotlin se compara contra él y contra `simulate` [I]. **Matices** (escéptico #13 y `cruces.md` #18):
+- **`mathcheck.py`** reimplementa el motor con 240 + 400 escenarios (120 × 2 métodos y 200 × 2) [V repo]. Un portado a Swift o Kotlin se compara contra él y contra `simulate` [I]. **Matices** (escéptico #13 y `cruces.md` #16):
   - cubre `simulate` y `monthSplit`, 2 de unas 186 funciones declaradas. No cubre `plan`, `monthPayments`, `freeCash`, ahorro, aguinaldo, fechas ni el cifrado del respaldo (WebCrypto: AES-GCM, HKDF, PBKDF2) [V];
   - no exige «al centavo». Tolera 0,5 colones. En los 240 escenarios base solo exige meses y mes de pago de cada deuda; los intereses solo se registran. Los 400 exigen intereses con esa tolerancia [V];
   - corre dentro de Chromium vía Playwright contra la app, y los escenarios se generan con `random.seed` dentro del script: no hay archivo de casos que se pueda llevar a otro lenguaje [V];

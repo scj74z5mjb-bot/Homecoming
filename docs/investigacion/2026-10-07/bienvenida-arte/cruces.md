@@ -15,7 +15,7 @@ Son hallazgos de un frente o de un escéptico que cambian lo que dice otro frent
    - El ícono no lleva lentes; tiene cejas gruesas.
    - Tiene 29 calificaciones en Costa Rica (4,9), 2 927 en EE. UU. y 1 339 en México.
    - F5 y F6 tenían cada uno media razón. [V escéptico F6; escéptico F2]
-4. **«No hay app de deudas con mascota» es falso.** Charlie (2021) tiene un pingüino, hace planes de deuda y la compró Chime. [R: solo resúmenes de buscador de 5 medios bloqueados; escéptico F2]
+4. **«No hay app de deudas con mascota» es falso.** Charlie (2021) tuvo un pingüino y hacía planes de deuda. Hay dos versiones del final y los resúmenes no las distinguen: «la compró Chime» y «el equipo pasó a Chime». [R: solo resúmenes de buscador de 5 medios bloqueados; escéptico F2] [corregido tras la revisión: la versión anterior traía una sola, en presente]
    - Dave tiene un oso con anteojos, pero es de adelantos de salario.
 5. **Tarro y ahorro en Costa Rica.** La Nación 2023 dice que los ticos guardaban la plata en «frascos» y que las primeras alcancías de banco eran «tarritos». Eso pesa contra «el tarrito no tiene identidad tica». [V escéptico F6]
 6. **`herramientas/noche_nueva.py`** proyecta cada píxel entre **dos** colores de la paleta del arte y le suma el residuo. [V escépticos F5 y F6; los dos corrieron la función en una copia]
@@ -27,8 +27,8 @@ Son hallazgos de un frente o de un escéptico que cambian lo que dice otro frent
    - A 390 px de ancho mide unos 203 px de alto, el 24 % de la pantalla, no 335 px.
    - La bienvenida vertical 4:5 (B1 de F5) empuja «Empezar» unos 170 px hacia abajo. Se sale de la primera pantalla en 375 × 667 y en 360 × 740, y la casa queda un 9 % más chica que hoy.
    - **Una casa más grande necesita arte nuevo con otra proporción.**
-8. **El arte del camino vive hoy en un hueco de 96 × 72 px.** [V escépticos F1 y F5]
-   - Un camino con hitos ahí no se lee: la casa mide 27 px y el marcador 13 × 19.
+8. **El arte del camino vive hoy en un hueco de 96 × 72 px [V].** [V escépticos F1 y F5]
+   - Un camino con hitos ahí no se lee: la casa mediría 27 px [I] y el marcador 13 × 19 [I]. [corregido tras la revisión: el 27 px sale de un parámetro de prompt que nadie corrió, así que es aritmética, no medida; el 96 × 72 sí es [V] (`.card-art` en `app/index.html`)]
    - Un hueco más grande es cambio de pantalla, y va primero al spec.
 9. **Los prompts.** [V escépticos F1 y F5]
    - Los prompts aprobados de `arte/prompts/` están en inglés y piden PNG transparente y naturaleza muerta. Los nuevos están en español; hay un solo precedente en español, sin prueba.
@@ -47,12 +47,12 @@ Son hallazgos de un frente o de un escéptico que cambian lo que dice otro frent
     - En la App Store hay 5 planificadores de deudas publicados por personas, no por empresas. Uno está en la tienda de Costa Rica («Control de Deudas», actualizado hace 4 días). Son sobrevivientes, no prueba.
     - Google Play: varias vías dicen que el anuncio del 17 jul 2024 **exige** cuenta de organización para «productos y servicios financieros» («must register as an Organization»). No es una recomendación, como decía F7. Es [R]: `support.google.com` estaba bloqueado para el escéptico.
     - Las dos cosas son para el abogado antes de publicar.
-18. **Pruebas del repo:** no son «27 scripts Playwright», como decía F7. Son 24 `.py` en `pruebas/` (23 con Playwright) más 38 en `pruebas/v751/`: 61 con Playwright en total. [V escéptico F7]
+16. **Pruebas del repo:** no son «27 scripts Playwright», como decía F7. Son 24 `.py` en `pruebas/` (23 con Playwright) más 38 en `pruebas/v751/`: 61 con Playwright en total. [V escéptico F7]
     - `mathcheck.py` sirve de oráculo para un motor nuevo, pero solo cubre `simulate` y `monthSplit` y tolera 0,5 colones.
-19. **iOS 27 salió el 14 set 2026 y Android 17 en junio.** Ninguna cifra clave de widgets ni de avisos cambia. Android 17 limita la memoria de los widgets con target 37. [V* escéptico F7]
-16. **La Ley 10.693 declara símbolo a la casa de adobe y bahareque,** no a la casa de barrio. La casa aprobada tiene cemento y techo de lámina; solo calza el corredor. [V escéptico F1]
-17. **Navidad sin portal ni figuras religiosas.** Lo decidió el investigador de F5, no Wilmer: no aparece en ESTADO, BITACORA ni el spec. Va como pregunta. Responde a la preferencia de Wilmer de no suponer su religión, pero no es una decisión suya.
-20. **La 3.2.1(viii) dice «should», no «must».** F7 y F8 la tradujeron como «deben»: es una recomendación fuerte, no una prohibición. F7 no encontró rechazos de planificadores; F8 lo llamó «riesgo real». Queda: riesgo para el abogado, sin prueba de rechazos. [V escéptico F8]
+17. **iOS 27 salió el 14 set 2026 y Android 17 en junio.** Ninguna cifra clave de widgets ni de avisos cambia. Android 17 limita la memoria de los widgets con target 37. [V* escéptico F7]
+18. **La Ley 10.693 declara símbolo a la casa de adobe y bahareque,** no a la casa de barrio. La casa aprobada tiene cemento y techo de lámina; solo calza el corredor. [V escéptico F1]
+19. **Navidad sin portal ni figuras religiosas.** Lo decidió el investigador de F5, no Wilmer: no aparece en ESTADO, BITACORA ni el spec. Va como pregunta. [corregido tras la revisión: antes decía «responde a la preferencia de Wilmer de no suponer su religión», y esa preferencia no consta en `docs/`.] Calza con la instrucción de Wilmer a Claude de no suponer su religión (está en sus preferencias de la sesión, no en `docs/`), pero no es una decisión de producto suya.
+20. **La 3.2.1(viii) usa «should» para quién presenta la app y «must» para tener licencias y permisos.** F7 y F8 la tradujeron como «deben». [corregido tras la revisión: la versión anterior decía solo «dice «should», no «must»», y eso deja afuera el «must».] El texto de Apple: las apps de «financial trading, investing, or money management» «**should** be submitted by the financial institution performing such services and **must** have necessary licensing and permissions in the locations where you make them available». Presentarla por la institución es una recomendación fuerte, no una prohibición; tener licencias y permisos sí es obligatorio. En un rechazo real por 5.1.1(ix), Apple escribió «must» [V*, foro 703944; la página pide verificación humana y nadie la leyó entera]. F7 no encontró rechazos de planificadores; F8 lo llamó «riesgo real». Queda: riesgo para el abogado, sin prueba de rechazos. [V escéptico F8; la fuente primaria la releyó el revisor el 7 oct]
 21. **«Nada sale del teléfono» es falso con el respaldo cifrado encendido.** El respaldo sube los datos cerrados al servidor, y el spec 6j lo admite. La promesa de la beta tiene que decir eso. Falta decidir si la lista «Por confirmar» se sincroniza. [V escéptico F8]
 22. **Dos de las cinco correcciones de F8 a informes anteriores eran falsas.** [V escéptico F8, en el HTML y el JSON de la ficha]
     - Effective Expenses importó Wallet en la 2026.4.0 (20 abr), no en la 2026.7.0.

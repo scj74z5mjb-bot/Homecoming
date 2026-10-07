@@ -210,7 +210,7 @@ Un intento anterior con limitación de CDP dio 0,3 s en todas porque CDP no limi
 ## 4. Identidad visual costarricense: motivos auténticos y clichés
 
 ### Takeaway
-Auténtico y vigente, con respaldo institucional: ~~la casa de barrio con corredor (símbolo nacional por ley en 2025)~~ [corregido: la ley de 2025 declara símbolo a la **casa de adobe y bahareque**; la casa aprobada de Homecoming es de barrio, de cemento, con rejas y techo de lámina acanalada. Solo el corredor calza. El «respaldo institucional» de nuestra casa baja a «misma familia cultural». Cruces, hecho 16, lo confirma], la carreta pintada de Sarchí (UNESCO) y la pulpería con libreta de fiado (exposición nacional, setiembre de 2026). Rana, tucán y perezoso son identidad local, pero también el set de souvenir [I; ver matiz de «Fauna Tica»]: el riesgo es la repetición, no la autenticidad.
+Auténtico y vigente, con respaldo institucional: ~~la casa de barrio con corredor (símbolo nacional por ley en 2025)~~ [corregido: la ley de 2025 declara símbolo a la **casa de adobe y bahareque**; la casa aprobada de Homecoming es de barrio, de cemento, con rejas y techo de lámina acanalada. Solo el corredor calza. El «respaldo institucional» de nuestra casa baja a «misma familia cultural». Cruces, hecho 18, lo confirma], la carreta pintada de Sarchí (UNESCO) y la pulpería con libreta de fiado (exposición nacional, setiembre de 2026). Rana, tucán y perezoso son identidad local, pero también el set de souvenir [I; ver matiz de «Fauna Tica»]: el riesgo es la repetición, no la autenticidad.
 
 ### Cited Findings
 - **Casas de adobe y bahareque**: símbolo nacional por la Ley 10.693 (30 de mayo de 2025), con «gruesas paredes, techos de teja y corredores». — [Teletica, 14 set. 2026](https://www.teletica.com/masqn/casas-de-adobe-el-simbolo-nacional-que-mantiene-viva-la-costa-rica-de-antano_417243) [V*]
@@ -366,7 +366,7 @@ Seis ideas con evidencia y contra. Las de mejor relación evidencia/costo: sacar
 6. **Fechas y estaciones ticas** (verano o invierno, 15 de setiembre, Navidad con el aguinaldo).
    - *Evidencia*: solo la lógica de aguinaldo que la app ya tiene ([CLAUDE.md](/home/user/Homecoming/CLAUDE.md)) y Tide Guide.
    - *Contra*: sin estudio; una variante por fecha; un dibujo festivo junto al gasto de diciembre puede empujar a gastar [I]. La de menor prioridad.
-   - [Cruces, hecho 17: «Navidad sin portal ni figuras religiosas» lo decidió el investigador de F5, no Wilmer; no aparece en ESTADO, BITACORA ni el spec. Va como pregunta en F5, no en este frente.]
+   - [Cruces, hecho 19: «Navidad sin portal ni figuras religiosas» lo decidió el investigador de F5, no Wilmer; no aparece en ESTADO, BITACORA ni el spec. Va como pregunta en F5, no en este frente.]
 
 ### Inferences
 - Arreglar *cuándo* se ve el arte (sección 3) rinde más que sumar arte: sin eso, cada idea suma segundos a la primera apertura [I; ahora con medición del escéptico, en la PWA]. En nativo, la premisa cambia.
