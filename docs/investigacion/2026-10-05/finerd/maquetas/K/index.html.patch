@@ -1,0 +1,193 @@
+--- a/index.sinwebp.html
++++ b/index.sinwebp.html
+@@ -464,6 +464,30 @@
+ }
+ /* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
+ input,select{padding:11px 12px}
++/* K · maqueta de hojas de plata, avance y ajustes (7 oct). Las variantes se prenden con una clase en <body>: hoja-franja, menos-texto, atras-arriba.
++   Cajitas 2 × 2 = el componente de H2 (.e1-duo / .mini), sin flecha porque en las hojas se leen, no se tocan; fondo azul claro como los demás bloques de datos de una hoja. */
++.e1-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 8px;clear:both}
++.e1-duo>.card{position:relative;width:100%;min-width:0;margin:0;padding:16px;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;background:var(--accent-soft);border-color:var(--hero-line)}
++.e1-duo>.card.wide{grid-column:1/-1}
++.mini .eyebrow{display:block;margin:0 0 4px;text-transform:none;letter-spacing:0;font-size:var(--t-rotulo);font-weight:650}
++.mini .num{display:block;font:700 1.375rem/1.25 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;margin:2px 0 2px;color:var(--text)}.mini .num.lg{font-size:1.125rem}.mini .num.xl{font-size:1rem}.mini .num.xx{font-size:.875rem}
++.mini .sub{display:block;font-size:var(--t-rotulo);line-height:1.4;color:var(--muted);margin:0}
++@media (max-width:359px){.e1-duo{grid-template-columns:minmax(0,1fr)}.e1-duo>.card{grid-row:auto;grid-template-rows:none;display:block}}
++/* K · barras de avance más gruesas (camino y ahorro: de 8 a 14 px; álbum: de 6 a 12 px) */
++.bar.thick{height:14px}
++.ach .steps-count .bar{height:12px}
++/* K · flechitas en la línea de 347 px (a 390 de ancho): Ajustes y «Más» no están dentro de una tarjeta, así que se meten hasta esa línea */
++.set-scr .set-rows .door{padding-right:23px}
++.sheet .set-rows .door,.sheet .demo-list .row-btn{padding-right:20px}
++/* K · hoja-franja: el mismo dibujo de cada hoja, recortado en franja justo debajo de la rayita y desvanecido hacia el contenido (como la tarjeta del pago en Hoy).
++   Los dibujos son objetos sueltos, no escenas: cada uno lleva su punto de recorte (--fy) para que se vea lo que lo hace reconocible */
++body.hoja-franja #sheetBody>.card-art:first-child{float:none;display:block;width:calc(100% + 44px);height:104px;margin:-10px -22px 4px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 60%,transparent 100%)}
++body.hoja-franja #sheetBody>.card-art:first-child img,body.hoja-franja #sheetBody>.card-art:first-child svg{width:100%;height:100%;object-fit:cover;object-position:50% var(--fy,30%)}
++body.hoja-franja .set-scr .card-art{float:none;display:block;width:100%;height:104px;margin:0 0 6px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 60%,transparent 100%)}
++body.hoja-franja .set-scr .card-art img,body.hoja-franja .set-scr .card-art svg{width:100%;height:100%;object-fit:cover;object-position:50% var(--fy,30%)}
++.a-wallet{--fy:40%}.a-piggy{--fy:26%}.a-receipt{--fy:20%}.a-lamp{--fy:8%}.a-key{--fy:8%}
++/* K · atras-arriba: «‹ Atrás» arriba en el respaldo, igual que en Ajustes */
++.set-sh .onb-back{color:var(--text)}.sheet .onb-back{display:block}
+ </style>
+ </head>
+ <body>
+@@ -906,6 +930,17 @@
+   cmp_cuo_one_then:"Con tus deudas, los dos órdenes dan lo mismo: lo de más va a {name} hasta que quede en cero, y después a la compra a cuotas más pequeña que te quede.",
+   cmp_equal_cuo:"Con tus deudas, los dos órdenes dan lo mismo: sin contar las compras a cuotas, la más pequeña también es la más cara. Elegí cualquiera.",
+   cmp_cuo_none:"Tus compras a cuotas no cobran intereses: los dos órdenes dan lo mismo y lo de más va a la más pequeña.",
++  px_way_paid:"Pagado", px_way_of:"de {total} · {pct}%",
++  px_budget_sub:"Tus pagos suman {mins} al mes. ¿Cuánto más podés pagar?", px_budget_sub_one_card:"Tu mínimo es {mins} al mes. ¿Cuánto más podés pagar?", px_budget_sub_one_loan:"Tu cuota es {mins} al mes. ¿Cuánto más podés pagar?",
++  px_budget_freed:"Incluye {freed} de {name}, que ya está en cero. Bajarlo alarga el plan.", px_budget_freed_many:"Incluye {freed} de deudas que ya están en cero. Bajarlo alarga el plan.",
++  px_ess_b:"Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda.", px_ess_help:"Lo que ya está en Deudas, no lo sumés aquí.", px_ess_help2:"Lo de vez en cuando va en los gastos del año.",
++  px_fund_use_sub:"Para eso está.", px_fl_start_sub:"Antes de anotar", px_fl_empty:"Nada anotado todavía.",
++  px_yv_start:"Si empezás hoy de cero: {amount} al mes hasta {month}.", px_yv_paid_once:"Pagado ✓ el {date}. Ya no hay que apartar.", px_yv_paid_year:"Pagado ✓ el {date}. Volvés a apartar desde {month}.",
++  px_prog_sub:"Solo cuenta lo que baja tu saldo, sin intereses ni pólizas.",
++  px_demo_hint:"Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan. Lo que cambiaste en el ejemplo se reemplaza.", px_demo_hint_own:"Cargar un ejemplo reemplaza tus datos: antes tocá «Descargar respaldo», más abajo. Con «Restaurar un respaldo» volvés a lo tuyo.",
++  px_demo_base_b:"La más pequeña es también la más cara.", px_demo_cards_b:"Una tarjeta al 36 % y un préstamo sin intereses: primero la más cara.", px_demo_small_b:"Cinco deudas pequeñas: la más pequeña primero da victorias rápidas.", px_demo_house_b:"Con pólizas y un microcrédito al 51,5 %.", px_demo_tight_b:"Apenas alcanza para los pagos.", px_demo_split_b:"El orden cambia cuál cae primero. Miralo en «Revisar mi plan».", px_demo_cuotas_b:"Una tarjeta al 36 % y cuatro compras a cuotas sin intereses.",
++  px_sy_na:"Necesita internet y abrir la app desde su dirección web.", px_sy_install:"En iPhone, agregá Homecoming a tu pantalla de inicio: en Safari, Compartir › Agregar a inicio.",
++  px_sy_off_hint:"Tus números se guardan cerrados en nuestro servidor; la llave solo la tienen tus teléfonos y nosotros no podemos abrirlos. Sirve si perdés el teléfono, usás dos o llevan las cuentas en pareja.",
+   days:"lunes,martes,miércoles,jueves,viernes,sábado,domingo"
+ },
+ en:{
+@@ -1304,6 +1339,17 @@
+   cmp_cuo_one_then:"With your debts both orders come out the same: what you add on top goes to {name} until it reaches zero, and then to the smallest installment purchase you have left.",
+   cmp_equal_cuo:"With your debts both orders come out the same: not counting installment purchases, the smallest one is also the most expensive. Pick either.",
+   cmp_cuo_none:"Your installment purchases charge no interest: both orders come out the same and what you add on top goes to the smallest.",
++  px_way_paid:"Paid", px_way_of:"of {total} · {pct}%",
++  px_budget_sub:"Your payments add up to {mins} a month. How much more can you pay?", px_budget_sub_one_card:"Your minimum payment is {mins} a month. How much more can you pay?", px_budget_sub_one_loan:"Your installment is {mins} a month. How much more can you pay?",
++  px_budget_freed:"It includes {freed} from {name}, now at zero. Lowering it makes the plan longer.", px_budget_freed_many:"It includes {freed} from debts now at zero. Lowering it makes the plan longer.",
++  px_ess_b:"Home, food, transport, bills, health, school and childcare. With that we know what you have left.", px_ess_help:"Whatever is already in Debts, do not add it here.", px_ess_help2:"Once-in-a-while costs go in your yearly costs.",
++  px_fund_use_sub:"That is what it is for.", px_fl_start_sub:"Before logging", px_fl_empty:"Nothing logged yet.",
++  px_yv_start:"If you start from zero today: {amount} a month until {month}.", px_yv_paid_once:"Paid ✓ on {date}. Nothing more to set aside.", px_yv_paid_year:"Paid ✓ on {date}. You start setting aside again from {month}.",
++  px_prog_sub:"Only what lowers your balance counts, not interest or insurance.",
++  px_demo_hint:"You are looking at sample data. Pick another case to see how the plan changes. Whatever you changed in the sample is replaced.", px_demo_hint_own:"Loading a sample replaces your data: first tap “Download backup”, below. With “Restore a backup” you get yours back.",
++  px_demo_base_b:"The smallest is also the most expensive.", px_demo_cards_b:"A card at 36% and an interest-free loan: most expensive first.", px_demo_small_b:"Five small debts: smallest first gives quick wins.", px_demo_house_b:"With insurance and a microloan at 51.5%.", px_demo_tight_b:"It barely covers the payments.", px_demo_split_b:"The order changes which one falls first. See it in “Review my plan”.", px_demo_cuotas_b:"A card at 36% and four interest-free installment purchases.",
++  px_sy_na:"It needs internet and opening the app from its web address.", px_sy_install:"On iPhone, add Homecoming to your Home Screen: in Safari, Share › Add to Home Screen.",
++  px_sy_off_hint:"Your numbers are stored locked on our server; only your phones have the key and we cannot open them. It helps if you lose your phone, use two, or keep the accounts as a couple.",
+   days:"Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"
+ }};
+ 
+@@ -1683,9 +1729,9 @@
+   <div class="ring-rows">${rows}<div class="ring-total">${t('tot_total',{amount:money(total)})}</div></div><p class="hint">${t('tot_tap')}</p>`,{k:'total',f:shTotal});}
+ function shFundLog(){const L=fundLog(),sum=L.reduce((t,x)=>t+x.amount,0),before=Math.round(S.fund.balance-sum);
+   const rows=L.map((x,i)=>({x,i})).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.i-a.i).map(({x})=>`<div class="row-btn"><div class="name">${t(x.amount>=0?'sav_add':'sav_use')}<small>${fmtLong(x.date)}</small></div><div class="amt ${x.amount>=0?'ok':''}">${x.amount>=0?'+':'−'}${money(Math.abs(x.amount))}</div></div>`).join('');
+-  openSheet(`<span class="card-art">${art('piggy')}</span><h3>${t('fl_h')}</h3><p class="hint">${t('fl_sub')}</p>
+-  <div style="margin-top:8px">${rows||`<p class="body">${t('fl_empty')}</p>`}${before>0?`<div class="row-btn"><div class="name">${t('fl_start')}<small>${t('fl_start_sub')}</small></div><div class="amt">${money(before)}</div></div>`:''}</div>
+-  <div class="runway" style="margin-top:12px"><span>${t('fl_now')}</span><strong>${money(S.fund.balance)}</strong></div>
++  openSheet(`<span class="card-art a-piggy">${art('piggy')}</span><h3>${t('fl_h')}</h3>${kMT()?'':`<p class="hint">${t('fl_sub')}</p>`}
++  <div class="e1-duo">${before>0?kMini(t('fl_start'),money(before),tm('fl_start_sub','px_fl_start_sub')):''}${kMini(t('fl_now'),money(S.fund.balance),'',before>0?'':'wide')}</div>
++  <div style="margin-top:8px">${rows||`<p class="body">${tm('fl_empty','px_fl_empty')}</p>`}</div>
+   ${L.length?`<div class="btnrow"><button class="btn soft wide" data-action="fund-undo">${t('fl_undo')}</button></div>`:''}`);}
+ /* v7.34 · «Tu plata» (6e9 B, fase 1): lo que te queda y por semana (los mismos números del recibo), y el orden de lo que se hace cuando te pagan; los ✓ salen de lo anotado */
+ function weekAmount(){const free=freeCash(),pd=paydays(),st=(S.cur||'₡')==='₡'?1000:1;return free>0?Math.floor(7*Math.floor(free/pd.days)/st)*st:0;}
+@@ -1722,7 +1768,7 @@
+   return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p>${door('tour',t('ct_help'),'how',' data-tt="savings"')}
+   ${moneyTop()}
+   <section class="card" id="fundCard"><span class="card-art">${art('piggy')}</span><div class="eyebrow">${t('eb_fund')}</div><div class="big">${money(f)}</div><p class="money">${f>0&&e>0?t('sav_months',{months:monthsText(months)}):f>0?'':t('sav_hero_zero')}</p>
+-    ${e>0?`<div class="bar fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}<div class="runway"><span>${t(nxt?nxt[1]:'goal_done')}</span><strong>${money(Math.ceil(nxt?nxt[0]:goal))}</strong></div>`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
++    ${e>0?`<div class="bar fundbar thick"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}<div class="runway"><span>${t(nxt?nxt[1]:'goal_done')}</span><strong>${money(Math.ceil(nxt?nxt[0]:goal))}</strong></div>`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
+     ${goalLine?`<p class="body" style="margin-top:12px">${goalLine}</p>`:''}
+     <div class="btnrow" id="fundBtns"><button class="btn soft" data-action="fund" data-k="add">${t('sav_add')}</button><button class="btn soft" data-action="fund" data-k="use">${t('sav_use')}</button></div>${fundLog().length||f>0?`<button class="btn soft wide small fl-open" data-action="fund-log">${t('fl_open')}</button>`:''}</section>
+   ${moneyTip()}
+@@ -1747,7 +1793,7 @@
+ }
+ /* «Cuánto del camino llevás», en su hoja: lo que antes era la tarjeta de Progreso, igual */
+ function shWay(){const paid=principalPaid(),start=startingDebt(),pct=start>0?paid/start*100:0;
+-  openSheet(`<span class="card-art">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="runway" style="margin-top:12px"><span>${t('active_weeks')}</span><strong>${activeWeeks()}</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${S.payments.length}</strong></div><p class="hint">${t('prog_sub')}</p>`,{k:'way',f:shWay});}
++  openSheet(`<span class="card-art a-lamp">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar thick"><i style="width:${pct.toFixed(1)}%"></i></div><div class="e1-duo">${kMini(t('px_way_paid'),money(paid),t('px_way_of',{total:money(start),pct:pct.toFixed(0)}),'wide')}${kMini(t('active_weeks'),activeWeeks(),'')}${kMini(t('pay_count'),S.payments.length,'')}</div><p class="hint">${tm('prog_sub','px_prog_sub')}</p>`,{k:'way',f:shWay});}
+ /* los pagos, del más nuevo al más viejo (el mismo día: el último anotado primero, como en el historial de cada deuda) */
+ function paysSorted(){return S.payments.map((p,i)=>({p,i})).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p);}
+ function payRow(p,PH){const d=S.debts.find(x=>x.id===p.debt);return `<button class="row-btn" data-action="dhist" data-id="${esc(p.debt)}" data-p="${esc(p.id)}"><div class="name">${esc(d?d.name:(p.name||t('dh_gone_name')))}<small>${dateWords(p.date)}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div><span class="chev">›</span></button>`;}
+@@ -2489,7 +2535,7 @@
+ let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}toast(m);}
+ function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()){achLater.push(m);return;}const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);},350+i*2800));} /* no tapa otro aviso que esté a la vista (por ejemplo «Volvió “Faltan de anotar”» al guardar la deuda): espera a que se vaya */
+ function achievementsHTML(){const list=achievements(),done=list.filter(a=>a.ok).length;
+-  return `<div class="ach"><h3>${t('album_door')}</h3><div class="steps-count"><span>${t('ach_count',{done,total:list.length})}</span><div class="bar"><i style="width:${Math.round(done/list.length*100)}%"></i></div></div><p class="hint" style="margin:0 0 6px">${t('ach_lead')}</p>
++  return `<div class="ach"><h3>${t('album_door')}</h3><div class="steps-count"><span>${t('ach_count',{done,total:list.length})}</span><div class="bar"><i style="width:${Math.round(done/list.length*100)}%"></i></div></div>${kMT()?'':`<p class="hint" style="margin:0 0 6px">${t('ach_lead')}</p>`}
+   <div class="ach-list">${ACH_GROUPS.map(g=>`<div class="ach-g">${t('grp_'+g)}</div>${list.filter(a=>a.g===g).map(a=>{const drop=achDrop.has(a.id);if(drop)achDrop.delete(a.id);const rot=((a.i*37)%13)-6;
+     const slot=a.ok?`<button class="ach-slot on" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria',{name:t('ach_'+a.id)})}"><span class="ach-stk ${drop?'drop':''}" style="--r:${rot}deg">${stickerFR(a,a.i)}</span></button>`:`<button class="ach-slot" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria_empty',{name:a.secret?t('ach_secret'):t('ach_'+a.id)})}"><span class="slot-wm">homecoming</span><span class="slot-no">${t('ach_no',{n:String(a.i+1).padStart(2,'0')})}</span></button>`;
+     const prt=a.ok?'':achProgText(a);
+@@ -2538,8 +2584,13 @@
+   dropOnb(); /* revisión 2 · también al editar una deuda que pasa a tener saldo */const back=fixed?onbBack():0; /* 23 */if(S.budget<mins())S.budget=mins();save();closeSheet();render(true);if(mine)toast(t('own_toast',{name:mine}));else if(back)toast(t('onb_back_toast',{amt:money(back)})); /* 23 · el aviso aprobado (6l Q); lo apaga el mismo interruptor */}
+ async function debtRemove(id){const d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · «Quitar» en la hoja de una deuda que ya quitaron desde otro teléfono: se cierra sin preguntar y sin error */if(!await ask(t('remove_confirm',{name:d.name}),t('remove_short'),true))return;S.payments.forEach(p=>{if(p.debt===id&&!p.name)p.name=d.name;});if(isOnbDebt(d)){delete S.onbGone;if(SW_DEDO)S.onbNo=true;} /* 23 · la quitaste vos: no vuelve. Revisión de v7.55 (e23-05) · y queda una marca que viaja en el respaldo: si el otro teléfono la había dejado ir sola (onbGone) al mismo tiempo, al juntarse la marca gana */S.debts=S.debts.filter(x=>x.id!==id);dropOnb(); /* spec 6l N · 1 b */if(S.budget<mins())S.budget=mins(); /* revisión final H5 */save();closeSheet(true);render(true);}
+ 
++/* K · ayudas de la maqueta: kMT() = clase menos-texto, kAA() = clase atras-arriba; tm() elige el texto de hoy o el propuesto (px_); kMini() = una cajita de una hoja */
++function kMT(){return document.body.classList.contains('menos-texto');}
++function kAA(){return document.body.classList.contains('atras-arriba');}
++function tm(k,n,v){return kMT()?t(n,v):t(k,v);}
++function kMini(lab,num,sub,cls){const L=String(num).replace(/<[^>]*>/g,'').length;return `<section class="card mini${cls?' '+cls:''}"><span class="eyebrow">${lab}</span><span class="num${L>=15?' xx':L>=13?' xl':L>=11?' lg':''}">${num}</span><span class="sub">${sub||''}</span></section>`;}
+ function shBudget(){const m=mins(),z=S.debts.filter(d=>d.balance<=.005&&d.min>0),fr=Math.min(z.reduce((a,d)=>a+d.min,0),Math.max(0,Math.round(S.budget-m))); /* v7.33 · se pregunta lo de más, igual que el paso 2 (6e9 A) */
+-  openSheet(`<h3>${t('sh_budget_h')}</h3><p class="hint">${(lv=>t(soloOne(lv)?payKey('sh_budget_sub_one',lv[0]):'sh_budget_sub',{mins:money(m)}))(S.debts.filter(d=>d.balance>.005))}</p>${field('bAmt',t('f_budget'),Math.max(0,(S.cur&&S.cur!=='₡'?cents:Math.round)(S.budget-m)))}<p class="brk-note" id="bTot">${t('sh_budget_total',{budget:money(S.budget)})}</p>${fr>0?`<p class="hint">${z.length===1?t('sh_budget_freed',{freed:money(fr),name:esc(z[0].name)}):t('sh_budget_freed_many',{freed:money(fr)})}</p>`:''}<div class="btnrow"><button class="btn wide" data-action="budget-save">${t('save')}</button></div>`);
++  openSheet(`<h3>${t('sh_budget_h')}</h3><p class="hint">${(lv=>t(soloOne(lv)?payKey(kMT()?'px_budget_sub_one':'sh_budget_sub_one',lv[0]):(kMT()?'px_budget_sub':'sh_budget_sub'),{mins:money(m)}))(S.debts.filter(d=>d.balance>.005))}</p>${field('bAmt',t('f_budget'),Math.max(0,(S.cur&&S.cur!=='₡'?cents:Math.round)(S.budget-m)))}<p class="brk-note" id="bTot">${t('sh_budget_total',{budget:money(S.budget)})}</p>${fr>0?`<p class="hint">${z.length===1?tm('sh_budget_freed','px_budget_freed',{freed:money(fr),name:esc(z[0].name)}):tm('sh_budget_freed_many','px_budget_freed_many',{freed:money(fr)})}</p>`:''}<div class="btnrow"><button class="btn wide" data-action="budget-save">${t('save')}</button></div>`);
+   const i=$('bAmt');if(i)i.addEventListener('input',()=>{$('bTot').innerHTML=t('sh_budget_total',{budget:money(m+Math.max(0,num('bAmt')))});});}
+ 
+ function shWhatIf(k='extra'){const tg=targetDebt();
+@@ -2572,13 +2623,13 @@
+     $('wRes').innerHTML=out;};
+   const inp=$('wAmt');if(inp)inp.addEventListener('input',run);run();}
+ 
+-function shFund(k){openSheet(`<h3>${k==='add'?t('sh_fund_add'):t('sh_fund_use')}</h3>${k==='use'?`<p class="hint">${t('sh_fund_use_sub')}</p>`:''}${field('fAmt',t('f_amount'),'')}<p class="onb-err" id="fErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="fund-save" data-k="${k}">${t('save')}</button></div>`);}
++function shFund(k){openSheet(`<h3>${k==='add'?t('sh_fund_add'):t('sh_fund_use')}</h3>${k==='use'?`<p class="hint">${tm('sh_fund_use_sub','px_fund_use_sub')}</p>`:''}${field('fAmt',t('f_amount'),'')}<p class="onb-err" id="fErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="fund-save" data-k="${k}">${t('save')}</button></div>`);}
+ /* v7.29 · gasto del año como las deudas (6e8 B): cuándo se paga, sus datos con «Cambiar», la línea honesta y «Ya lo pagué» */
+ function shYearlyView(id){const y=S.yearly.find(x=>x.id===id);if(!y)return;const done=yrDone(y),left=yrMonthsLeft(y),mn=monthName(y.month-1),per=y.once&&y.paid?0:Math.round(y.amount/12),start=Math.ceil(y.amount/(left+1));
+-  const st=done?(y.once?t('yv_paid_once',{date:fmtLong(y.paid)}):t('yv_paid_year',{date:fmtLong(y.paid),month:monthName(y.month%12)})):left===0?t('yv_due_now'):t('yv_due',{month:mn,n:left});
+-  openSheet(`<span class="card-art">${art('receipt')}</span><div class="eyebrow">${t('yv_eb')}</div><h3>${esc(y.name)}</h3><p class="hint">${st}</p>
++  const st=done?(y.once?tm('yv_paid_once','px_yv_paid_once',{date:fmtLong(y.paid)}):tm('yv_paid_year','px_yv_paid_year',{date:fmtLong(y.paid),month:monthName(y.month%12)})):left===0?t('yv_due_now'):t('yv_due',{month:mn,n:left});
++  openSheet(`<span class="card-art a-receipt">${art('receipt')}</span><div class="eyebrow">${t('yv_eb')}</div><h3>${esc(y.name)}</h3><p class="hint">${st}</p>
+   <div class="result dv"><div class="dv-h"><strong>${t('dv_data')}</strong><button class="rc-edit" data-action="yearly" data-id="${esc(y.id)}">${t('r_change')}</button></div>${[[t('yv_amount'),money(y.amount)],[t('yv_month'),mn],[t('yv_repeat'),t(y.once?'yv_once':'yv_yearly')],[t('yv_monthly'),money(per)]].map(r=>`<div class="runway" style="margin-top:6px"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}</div>
+-  ${!done&&left>0&&start>per?`<p class="body">${t('yv_start',{amount:money(start),month:mn})}</p>`:''}
++  ${!done&&left>0&&start>per?`<p class="body">${tm('yv_start','px_yv_start',{amount:money(start),month:mn})}</p>`:''}
+   <div class="btnrow"><button class="btn wide${done?' soft':''}" data-action="${done?'yearly-unpaid':'yearly-paid'}" data-id="${esc(y.id)}">${t(done?'yv_unpaid_btn':'yv_paid_btn')}</button></div>`,{k:'yv:'+id,f:()=>shYearlyView(id)});}
+ function shYearly(id){const y=S.yearly.find(x=>x.id===id)||{id:'',name:'',amount:'',month:12};
+   openSheet(`<h3>${t('sh_yearly_h')}</h3><div><label for="yName">${t('f_name')}</label><input id="yName" value="${esc(y.name)}" maxlength="40"></div>
+@@ -2587,7 +2638,7 @@
+   <div class="btnrow"><button class="btn wide" data-action="yearly-save" data-id="${esc(y.id)}">${t('save')}</button></div>${y.id?`<div class="btnrow"><button class="btn soft wide" style="color:var(--red);background:transparent;border:1px solid var(--line)" data-action="yearly-remove" data-id="${esc(y.id)}">${t('remove')}</button></div>`:''}`);}
+ 
+ /* v7.24 · hoja corta de gastos básicos (antes abría Ajustes completo) */
+-function shEss(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>${t('st_ess_t')}</h3><p class="body">${t('st_ess_b')}</p><p class="hint">${t('ess_help')}</p><p class="hint">${t('ess_help2')}</p>
++function shEss(){openSheet(`<span class="card-art a-wallet">${art('wallet')}</span><h3>${t('st_ess_t')}</h3><p class="body">${tm('st_ess_b','px_ess_b')}</p><p class="hint">${tm('ess_help','px_ess_help')}</p><p class="hint">${tm('ess_help2','px_ess_help2')}</p>
+   ${field('eEss',t('f_ess'),S.essentials||'')}
+   <div class="btnrow"><button class="btn wide" data-action="ess-save">${t('save')}</button></div>`);setTimeout(()=>{const f=$('eEss');if(f)f.focus();},300);}
+ 
+@@ -2602,12 +2653,12 @@
+    y nada detrás (sin pestañas). Cada dato, «Tu respaldo» y «Más» siguen abriendo su hoja encima. «‹ Atrás», el atrás del navegador y Escape vuelven a la pestaña
+    donde estabas y al lugar donde la dejaste. El tema y el idioma se cambian sin salir de Ajustes */
+ let setScr=null,setKeep=false;
+-function vSettings(){return `<section class="set-scr"><button class="onb-back" data-action="set-close">‹ ${t('ob_back')}</button><span class="card-art">${art('key')}</span><h1>${t('sh_settings_h')}</h1>
++function vSettings(){return `<section class="set-scr"><button class="onb-back" data-action="set-close">‹ ${t('ob_back')}</button><span class="card-art a-key">${art('key')}</span><h1>${t('sh_settings_h')}</h1>
+   <div class="doors set-rows">${Object.keys(SET_F).map(k=>door('set-f',t(SET_F[k][0]),'wrapv',` data-k="${k}"`,setVal(k))).join('')}${door('sync-sheet',t('set_sync_door'))}${door('more',`${t('set_more')}<small>${t('set_more_sub')}</small>`)}</div></section>`;}
+ function setClose(){const f=setScr;if(!f)return;setScr=null;render(true);pgTo(f.y);const g=document.querySelector('header [data-action=settings]');if(g&&f.foc)g.focus({preventScroll:true});}
+ function shSettings(fo){const c=i18nCheck(),k0=fo&&Object.keys(SET_F).find(k=>SET_F[k][1]===fo);if(k0){shSetField(k0);return;}
+   if(!onb()&&!wiz){if(tourI>=0)endTour();if(sheetOpen()){setKeep=true;try{closeSheet(true);}finally{setKeep=false;}}const a=document.activeElement,foc=!!a&&!!a.dataset&&a.dataset.action==='settings';if(!setScr)setScr={y:pgY(),foc};render();const b=document.querySelector('#view [data-action=set-close]');if(b&&foc)b.focus({preventScroll:true});return;} /* 16a · «Lo que te llega» o «Ahorro» desde el recibo de Tu plata abren directo la hoja chica de ese dato, que vuelve al recibo */
+-  openSheet(`<span class="card-art">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
++  openSheet(`<span class="card-art a-key">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
+   <div class="doors set-rows">${Object.keys(SET_F).map(k=>door('set-f',t(SET_F[k][0]),'wrapv',` data-k="${k}"`,setVal(k))).join('')}${door('sync-sheet',t('set_sync_door'))}${door('more',`${t('set_more')}<small>${t('set_more_sub')}</small>`)}</div>`,{k:'settings',f:()=>shSettings()});}
+ function shSetField(k){const F=SET_F[k];if(!F)return;const L=t(F[0]);let body;
+   if(k==='lang')body=`<div class="seg" role="group" aria-label="${L}"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div>`;
+@@ -2626,11 +2677,11 @@
+   else if(k==='pay'){if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1));} /* v7.50 · «15,5» daba 15 en Hoy y 16 en el calendario (R8-05) */
+   else if(k==='fund'){if(edited('sFund'))S.fund.monthly=Math.round(num('sFund'));}
+   save();closeSheet();render(true);}
+-function shSync(){const ab=`<div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">${t('ob_back')}</button></div>`,del='<div class="btnrow"><button class="btn soft wide" data-action="sync-del">';let h=syncBlock();h=h.includes(del)?h.replace(del,ab+del):h+ab; /* spec 6l T4b */
+-  openSheet(`<h3>${t('set_sync_door')}</h3>${h}`,{k:'sync',f:shSync});}
++function shSync(){const AA=kAA(),ab=AA?'':`<div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">${t('ob_back')}</button></div>`,del='<div class="btnrow"><button class="btn soft wide" data-action="sync-del">';let h=syncBlock();h=h.includes(del)?h.replace(del,ab+del):h+ab; /* spec 6l T4b */
++  openSheet(`${AA?`<button class="onb-back" data-action="sheet-back">‹ ${t('ob_back')}</button>`:''}<h3>${t('set_sync_door')}</h3>${h}`,{k:'sync',f:shSync});}
+ function shMore(){openSheet(`<h3>${t('set_more')}</h3>
+   <div><label>${t('set_currency')}</label><div class="chips">${['₡','$','€','£','MX$'].map(c=>`<button class="chip ${S.cur===c?'on':''}" aria-pressed="${S.cur===c}" data-action="currency" data-c="${c}">${c}</button>`).join('')}</div><p class="hint">${t('currency_hint')}</p></div>
+-  <h3 style="margin-top:22px">${t('set_demo_h')}</h3><p class="hint">${t(S.demo?'set_demo_hint':'set_demo_hint_own')}</p><div class="demo-list">${DEMOS.map(k=>`<button class="row-btn" data-action="demo-load" data-k="${k}"${S.demo===k?' aria-current="true"':''}><div class="name">${t('demo_'+k)}<small>${t('demo_'+k+'_b')}</small></div>${S.demo===k?'<span class="ok">✓</span>':'<span class="chev">›</span>'}</button>`).join('')}</div>
++  <h3 style="margin-top:22px">${t('set_demo_h')}</h3><p class="hint">${kMT()?t(S.demo?'px_demo_hint':'px_demo_hint_own'):t(S.demo?'set_demo_hint':'set_demo_hint_own')}</p><div class="demo-list">${DEMOS.map(k=>`<button class="row-btn" data-action="demo-load" data-k="${k}"${S.demo===k?' aria-current="true"':''}><div class="name">${t('demo_'+k)}<small>${tm('demo_'+k+'_b','px_demo_'+k+'_b')}</small></div>${S.demo===k?'<span class="ok">✓</span>':'<span class="chev">›</span>'}</button>`).join('')}</div>
+   <h3 style="margin-top:22px">${t('set_data')}</h3><p class="hint">${t(SY?'data_hint_sync':'data_hint')}</p>
+   <div class="btnrow"><button class="btn soft" data-action="backup">${t('backup')}</button><button class="btn soft" data-action="csv">${t('csv')}</button></div>
+   <div class="btnrow"><button class="btn soft wide" data-action="restore">${t('restore_btn')}</button></div>
+@@ -2718,9 +2769,9 @@
+   if(Date.now()-SY.at<90000)return t('sy_st_now');if(d.toDateString()===new Date().toDateString())return t('sy_st_at',{time:d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'})});return t('sy_st_day',{date:d.toLocaleDateString(loc,{day:'numeric',month:'long'})});}
+ function syncShow(){const e=$('syncSt');if(e)e.textContent=syncStatus();}
+ function syncBlock(){const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone,na=!/^https?:/.test(API);
+-  return `${na?`<p class="hint">${t('sy_na')}</p>`:''}${!inst&&!na?`<p class="hint">${t('sy_install')}</p>`:''}`+(SY?
++  return `${na?`<p class="hint">${tm('sy_na','px_sy_na')}</p>`:''}${!inst&&!na?`<p class="hint">${tm('sy_install','px_sy_install')}</p>`:''}`+(SY?
+   `<p class="hint" id="syncSt" aria-live="polite">${syncStatus()}</p><div class="btnrow"><button class="btn soft wide" data-action="sync-pair">${t('sy_pair_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-show">${t('sy_show_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-rot">${t('sy_rot_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-stop">${t('sy_stop_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-del">${t('sy_del_btn')}</button></div>`:
+-  `<p class="hint">${t('sy_off_hint')}</p><div class="btnrow"><button class="btn wide" data-action="sync-on"${na?' disabled':''}>${t('sy_on_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-join"${na?' disabled':''}>${t('sy_join_btn')}</button></div>`);}
++  `<p class="hint">${tm('sy_off_hint','px_sy_off_hint')}</p><div class="btnrow"><button class="btn wide" data-action="sync-on"${na?' disabled':''}>${t('sy_on_btn')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sync-join"${na?' disabled':''}>${t('sy_join_btn')}</button></div>`);}
+ const keyBox=r=>`<p class="sync-key" id="syncKey">${esc(groups(r,4))}</p><div class="btnrow"><button class="btn soft wide" data-action="sync-copy" data-v="${esc(groups(r,4))}">${t('sy_copy')}</button></div>`;
+ function shSyncKey(r,show){openSheet(`<h3>${t('sy_key_h')}</h3><p class="body">${t('sy_key_b')}</p>${keyBox(r)}<div class="btnrow"><button class="btn wide" data-action="${show?'close':'sync-saved'}">${t(show?'sheet_ok':'sy_saved_btn')}</button></div>`);}
+ function shSyncConf(){openSheet(`<h3>${t('sy_conf_h')}</h3><p class="body">${t('sy_conf_b')}</p><div><input id="syConf" maxlength="48" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${t('sy_conf_h')}"></div><p class="onb-err" id="syErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="sync-confirm">${t('sy_conf_btn')}</button></div>`,null,'#syConf');}
