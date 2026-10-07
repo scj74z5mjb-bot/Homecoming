@@ -72,7 +72,7 @@ Con las reglas decididas, a las hojas y pantallas que faltan les toca poco: sobr
 
 ## Cómo se mide (aprendido)
 
-- **iPhone con la app instalada:** 47 px arriba (barra de estado) y 34 abajo (rayita), según los valores de Apple; no medidos en un teléfono. Las capturas sin esas barras se rotulan como tales.
+- **iPhone con la app instalada:** 47 px arriba (barra de estado) y 34 abajo (rayita), según los valores de Apple; no medidos en un teléfono. Las capturas sin esas barras se rotulan como tales. Para simularlas: `:root{padding-top:47px!important} nav.tabs{padding-bottom:calc(6px + 34px)}`. Con `html{…}` y sin `!important` no se mueve nada.
 - **Base de las maquetas nuevas:** la versión más nueva del prototipo, v7.57 en `proto/l-cambiar`, no la v7.55. En v7.57:
   - Tu plata trae «Tu mes».
   - «Hasta que te paguen» lleva a Tu plata, a «Cuando te pagan, en este orden». El recibo se fue.

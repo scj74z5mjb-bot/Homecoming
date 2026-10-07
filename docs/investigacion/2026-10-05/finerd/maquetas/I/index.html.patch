@@ -1,5 +1,5 @@
---- v7.57/app/index.html (sin la línea const WEBP=)
-+++ maq-I/app/index.html (sin la línea const WEBP=)
+--- v7.57 (sin la línea const WEBP=)
++++ maq-I (sin la línea const WEBP=)
 @@ -315,9 +315,9 @@
  /* v7.27 · anillo de «Debés en total»: colores solo para este gráfico, por puesto (6e7 D) */
  :root{--ring-1:#4F72E8;--ring-2:#D66A33;--ring-3:#16997B;--ring-4:#B25CA8;--ring-5:#BA870F;--ring-6:#C95C94}
@@ -55,7 +55,7 @@
 +.e3-hero .btn{background:var(--apricot);color:var(--on-apricot)}
 +/* Tu plata: la mesa con la billetera */
 +.e3-hero.e3-mesa .e3-art{left:2%;width:96%;margin-top:-17%}
-+.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 38%,var(--hero) 57%);background:linear-gradient(to bottom,transparent 38%,color-mix(in srgb,var(--hero) 85%,transparent) 57%)}
++.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 38%,var(--hero) 57%)} /* revisión de I · el velo llega lleno, como en Hoy: con 85 % el rótulo «LO QUE TE QUEDA» quedaba en 4,23:1 de día sobre la mesa */
 +.e3-hero.e3-mesa .e3-body{padding-top:24%} /* más baja que Hoy: con 40 % el consejo «Lo que te queda» del recorrido no cabía entero a 390 × 664 ni a 320 × 568 (tourtest, parte tuplan) */
 +/* Deudas: carrusel de tarjetas que se pasan de lado */
 +.e3-deudas{margin:0 0 18px}
@@ -75,7 +75,7 @@
 +.dcar-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 +.dcar-dots i.on{background:var(--cta)}
 +/* a menos de 360 px la mesa va más chica y la franja del dibujo más baja: así el consejo «Lo que te queda» del recorrido deja ver «Por semana…» entero a 320 × 568 (tourtest, parte tuplan) */
-+@media (max-width:359px){.e3-hero.e3-mesa .e3-art{left:10%;width:80%;margin-top:-12%}.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 35%,var(--hero) 53%);background:linear-gradient(to bottom,transparent 35%,color-mix(in srgb,var(--hero) 85%,transparent) 53%)}.e3-hero.e3-mesa .e3-body{padding-top:20%}}
++@media (max-width:359px){.e3-hero.e3-mesa .e3-art{left:10%;width:80%;margin-top:-12%}.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 35%,var(--hero) 53%)}.e3-hero.e3-mesa .e3-body{padding-top:20%}}
 +@media (prefers-reduced-motion:reduce){.e3-hero .e3-art{transform:none!important;will-change:auto}}
 +/* ===== G2 · E3 con las dos cajitas de E1, el arte más bajo y el cambio carrusel ⇄ lista (filas de E2). Solo tokens que ya existen; :root no cambia ===== */
 +.lst{border-top:1px solid var(--hair);margin:0 0 4px}

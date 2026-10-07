@@ -65,6 +65,13 @@ A 360 la regla da lo mismo (317). Lo que queda fuera: las 3 flechitas de «Cuán
 | Pantalla | Barra de pestañas | Cajitas enteras | Pago (monto) y tarjeta | «Ya pagué» | «Ver los 3 pagos» |
 |---|---|---|---|---|---|
 | 390 × 844 con áreas seguras (`html{padding-top:47px} nav.tabs{padding-bottom:calc(6px + 34px)}`), densidad normal | y = 730 | **0 de 4** (la fila de arriba, 630–788, asoma 100 de 158 px; la de abajo, 800–959, no) | sí | sí (430–482) | sí |
+
+**Corrección (revisión de I, 7 oct):** esa inyección no movía nada arriba. `html{padding-top:47px}` pierde contra `:root{padding-top:env(…)}`, que es más específico. El error estaba en el encargo, que escribió el autor. Medido de nuevo con `:root{padding-top:47px!important}` a 390 × 844:
+- «Ya pagué» va de 477 a 529 y «Ver los 3 pagos» de 539 a 583;
+- la barra empieza en 730;
+- la primera fila de cajitas va de 677 a 835: asoma 53 px, no 100.
+
+El pago y «Ya pagué» siguen enteros. Con las barras del iPhone a 390 × 664, «Ver los 3 pagos» (539–583) queda cortado por la barra, que empieza en 550.
 | 390 × 664, compacta | y = 584 | **0 de 4** (empiezan en 630, bajo la barra) | sí | sí (430–482) | sí |
 | 375 × 667, compacta | y = 587 | **0 de 4** (empiezan en 623) | sí | sí (424–475) | sí |
 
@@ -103,3 +110,16 @@ A 360 la regla da lo mismo (317). Lo que queda fuera: las 3 flechitas de «Cuán
 
 ## 6. No comprobado en iPhone ni en Safari real
 Todo se midió en Chromium, más una captura de control en el WebKit de Playwright para Linux, que no es Safari y no usa la letra del iPhone. No comprobado en iPhone ni en Safari real: la letra de San Francisco (más angosta: cambia dónde parten los rótulos de las cajitas y cuánto sobra junto a la flecha), los valores de las áreas seguras (47 y 34 px son los de Apple, no medidos en un teléfono), el espaciador `:before` flotante del rótulo y la subcuadrícula de las cajitas en iOS 16, `color-mix` del velo (Safari 16.2), el nombre accesible con VoiceOver (se midió con el árbol de accesibilidad de Chromium, no con VoiceOver), el gesto de atrás y el toque con el dedo. Las capturas no llevan barra de estado ni rayita de iPhone.
+
+
+## Revisión independiente (7 oct) y lo que se hizo
+Revisor: `revisor-entrega`; guiones en `scratchpad/rev-I/`.
+- **Bloqueaba: el rótulo «LO QUE TE QUEDA» de Tu plata daba 4,23:1 de día** (peor píxel sobre la mesa).
+  - **Hecho:** el velo de la mesa llega lleno (`var(--hero)` al 100 %), como en Hoy, también bajo 360 px.
+  - **Medido otra vez** con `rev-I/contraste3b.py` a 390, 360 y 320: 5,78 de día y 7,26 de noche. La prueba fallaba antes del arreglo (4,23).
+- **La medida con áreas seguras:** corregida arriba.
+- **«Más abajo» no sale a 390 × 844 ni a 430 × 932.**
+  - **La causa:** la lógica de v7.57 (`cueCheck`) busca un hueco sin botones en el 40 % de abajo de la pantalla. Las 4 cajitas son botones y llenan ese espacio, así que «si no hay hueco, no sale». A 390 × 664 sí sale.
+  - **No se cambió:** la fila de cajitas cortada ya avisa que hay más.
+  - **Pregunta para Wilmer:** ¿la queremos igual, encima de las cajitas?
+- **`until_left` quedó sin uso:** solo está en el diccionario. La cajita usa `r_left`. Se queda así en la maqueta: borrar claves es cosa de la app.
