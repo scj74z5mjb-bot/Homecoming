@@ -1084,7 +1084,7 @@ Registrados sin rodearlos. Lo que buscaba en cada uno:
 |---|---|---|
 | `ich.unesco.org` | la ficha de la tradición de la carreta y el boyeo (fechas, descripción, créditos de foto). [7 oct: responde 200 pero pone una prueba de «soy humano»; no se resolvió] | investigador; el escéptico también la encontró bloqueada (`EGRESS_BLOCKED`) |
 | `commons.wikimedia.org`, `upload.wikimedia.org` | fotos con licencia libre de carretas, pulperías, casas de barrio y paradas | investigador |
-| `www.mcj.go.cr`, `www.musarco.go.cr`, `www.madc.cr`, `www.museosdelbancocentral.org` | textos oficiales sobre ilustración, historieta y patrimonio. [7 oct: `www.mcj.go.cr` abrió con `curl` (cinco páginas sueltas y su mapa); su `robots.txt` dice `Disallow: /` para los programas; los otros siguen sin probar] | investigador |
+| `www.mcj.go.cr`, `www.musarco.go.cr`, `www.madc.cr`, `www.museosdelbancocentral.org` | textos oficiales sobre ilustración, historieta y patrimonio. [7 oct: `www.mcj.go.cr` abrió con `curl` (cinco páginas sueltas y su mapa); los otros siguen sin probar] | investigador |
 | `www.behance.net`, `www.instagram.com`, `www.pinterest.com`, `www.flickr.com` | portafolios de ilustradores y estudios ticos. [7 oct: Instagram abre con `curl` solo el perfil, sin lista de publicaciones] | investigador |
 | `unsplash.com`, `www.pexels.com`, `pixabay.com` | fotos libres de lugares de Costa Rica | investigador |
 | `openai.com`, `platform.openai.com`, `cookbook.openai.com`, `developers.openai.com` | la guía oficial de prompts (se resolvió con `raw.githubusercontent.com`) | investigador |

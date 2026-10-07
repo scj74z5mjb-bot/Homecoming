@@ -434,7 +434,7 @@ No se rodeó ningún bloqueo. Algunos abrían con `curl` y no con el lector, o a
 
 | Host | Qué se iba a verificar | Quién |
 |---|---|---|
-| `prodhab.go.cr` | Ley 8968 y su reglamento: texto de los arts. 2, 5, 9 y 10; inscripción en PRODHAB. [7 oct: abrió sin `www` y, según una de las dos verificaciones, también con `www` (200); la otra lo vio rechazado con `www` (CONNECT 403): no se eligió; su `robots.txt` prohíbe a los programas y se leyeron páginas sueltas] | investigador |
+| `prodhab.go.cr` | Ley 8968 y su reglamento: texto de los arts. 2, 5, 9 y 10; inscripción en PRODHAB. [7 oct: abrió sin `www` y, según una de las dos verificaciones, también con `www` (200); la otra lo vio rechazado con `www` (CONNECT 403): no se eligió; se leyeron páginas sueltas] | investigador |
 | `sinalevi.go.cr` | ídem. [7 oct: sigue en 403 (CONNECT rechazado)] | investigador |
 | `sutel.go.cr` | ídem | investigador |
 | `micitt.go.cr` | ídem | investigador |
