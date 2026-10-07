@@ -38,7 +38,7 @@ async def main():
 
     # 3 · Hoy: aviso de la que termina este mes (una clave, frase de Wilmer) y horas sin las cuotas; Deudas con todas
     R['hoy_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''")
-    assert 'Este mes terminás una: Zapatos. Desde noviembre te quedan ₡15,000 más al mes.' in R['hoy_aviso'], R['hoy_aviso']
+    assert 'Zapatos: última cuota este mes. Desde noviembre te quedan ₡15,000 más al mes.' in R['hoy_aviso'], R['hoy_aviso']
     R['hoy_hours']=await pg.evaluate("+$('hoursCard').querySelector('[data-roll]').dataset.roll")
     R['hoy_cuo_line']=await pg.evaluate("$('hoursCard').textContent.includes('en compras a cuotas')")
     exp=await pg.evaluate("Math.round(S.debts.filter(d=>d.type!=='cuotas').reduce((s,d)=>s+d.balance,0)/hourly())")
@@ -154,7 +154,7 @@ async def main():
     R['errs_1b']=errs; assert not errs, errs
     await ctx.close()
 
-    # 6c · B2 (verificación 7): anotar la cuota del penúltimo mes no hace decir «Este mes terminás una», y el .ics avisa la última cuota
+    # 6c · B2 (verificación 7): anotar la cuota del penúltimo mes no hace decir «última cuota este mes», y el .ics avisa la última cuota
     ICS="(n=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);return (ev.find(x=>x.includes('SUMMARY:Pagar '+n))||'').split('\\r\\n').filter(l=>l.startsWith('DTSTART:')||l.startsWith('RRULE:')).join(' ');})"
     async def pagar(pg,did,amt,fecha=None):
       await pg.evaluate(f"shPay('{did}',{amt})"); await pg.wait_for_timeout(300)
@@ -176,10 +176,10 @@ async def main():
     await pg.clock.set_system_time('2026-11-02T10:00:00-06:00'); await pg.evaluate("render()"); await pg.wait_for_timeout(200)
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     R['b2_a_nov']=await pg.evaluate("($('cuoCard')||{}).textContent||''")
-    assert 'Este mes terminás una: Tele. Desde diciembre te quedan ₡15,000 más al mes.' in R['b2_a_nov'], R['b2_a_nov']
+    assert 'Tele: última cuota este mes. Desde diciembre te quedan ₡15,000 más al mes.' in R['b2_a_nov'], R['b2_a_nov']
     await pagar(pg,'q1',15000)
     R['b2_a_nov_pagada']=await pg.evaluate("[(S.debts.find(d=>d.id==='q1')||{}).balance,($('cuoCard')||{}).textContent||'']")
-    assert R['b2_a_nov_pagada'][0]==0 and 'Este mes terminás una: Tele.' in R['b2_a_nov_pagada'][1], R['b2_a_nov_pagada']
+    assert R['b2_a_nov_pagada'][0]==0 and 'Tele: última cuota este mes.' in R['b2_a_nov_pagada'][1], R['b2_a_nov_pagada']
     R['errs_b2a']=errs; assert not errs, errs
     await ctx.close()
     # (b) 10 de octubre, ejemplo + Tele (2 cuotas, día 20) pagada antes de su día: Hoy nombra solo a Zapatos; el .ics de Tele empieza el 20 de noviembre
@@ -187,7 +187,7 @@ async def main():
     await pg.evaluate("S.debts.push({id:'q9',name:'Tele',type:'cuotas',balance:30000,apr:0,min:15000,due:20,ins:0});S.budget+=15000;save();tab='today';render()"); await pg.wait_for_timeout(300)
     await pagar(pg,'q9',15000)
     R['b2_b']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); R['b2_b_ics']=await pg.evaluate(ICS+"('Tele')")
-    assert 'Este mes terminás una: Zapatos. Desde noviembre te quedan ₡15,000 más al mes.' in R['b2_b'] and 'Tele' not in R['b2_b'], R['b2_b']
+    assert 'Zapatos: última cuota este mes. Desde noviembre te quedan ₡15,000 más al mes.' in R['b2_b'] and 'Tele' not in R['b2_b'], R['b2_b']
     assert R['b2_b_ics']=='DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=1', R['b2_b_ics']
     # sin anotar la cuota de este mes, el .ics de una compra a cuotas empieza este mes, como antes (Lentes, día 20: 4 cuotas desde el 20 de octubre);
     # Refri (día 5) ya tiene anotada la de octubre: 7 cuotas desde el 5 de noviembre
@@ -199,10 +199,10 @@ async def main():
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.debts=S.debts.filter(d=>d.id==='k4'||d.id==='k5');S.payments=S.payments.filter(p=>p.debt==='k4'||p.debt==='k5');S.budget=mins()+75000;save();tab='today';render()"); await pg.wait_for_timeout(300)
     R['m3']=await pg.evaluate("[($('cuoCard')||{}).textContent||'',monthPayments().filter(x=>x.clears).map(x=>x.d.name)]")
-    assert 'Este mes terminás 2: Zapatos, Lentes. Desde noviembre te quedan ₡40,000 más al mes.' in R['m3'][0] and sorted(R['m3'][1])==['Lentes','Zapatos'], R['m3']
+    assert 'Zapatos y Lentes: últimas cuotas este mes. Desde noviembre te quedan ₡40,000 más al mes.' in R['m3'][0] and sorted(R['m3'][1])==['Lentes','Zapatos'], R['m3']
     # sin lo de más, solo Zapatos
     await pg.evaluate("S.budget=mins();save();render()"); await pg.wait_for_timeout(200)
-    R['m3_sin_mas']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Este mes terminás una: Zapatos.' in R['m3_sin_mas'], R['m3_sin_mas']
+    R['m3_sin_mas']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Zapatos: última cuota este mes.' in R['m3_sin_mas'], R['m3_sin_mas']
     R['errs_m3']=errs; assert not errs, errs
     await ctx.close()
 
@@ -244,8 +244,8 @@ async def main():
     await ctx.close()
     # (b) hoja de Deudas el 10 de octubre: Tele, ₡15,000, falta 1, día 5, sin anotar → termina este mes en todas partes; el .ics no la avisa. En español y en inglés
     # unión con el carril 1: la lista del mes vive en su hoja (Hoy A, shMonth) y la fila dice «toca pagar el 5» (G0)
-    for lang,linea,aviso,lista,rotulo in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Este mes terminás una: Tele. Desde noviembre te quedan ₡15,000 más al mes.','toca pagar el 5','¿Cuántas cuotas faltan, contando la de este mes?'),
-                                   ('en','You still owe ₡15,000. It ends in October 2026.','This month you finish one: Tele. From November on you have ₡15,000 more a month.','due on the 5th',"How many installments are left, counting this month's?")]:
+    for lang,linea,aviso,lista,rotulo in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Tele: última cuota este mes. Desde noviembre te quedan ₡15,000 más al mes.','toca pagar el 5','¿Cuántas cuotas faltan, contando la de este mes?'),
+                                   ('en','You still owe ₡15,000. It ends in October 2026.','Tele: last installment this month. From November on you have ₡15,000 more a month.','due on the 5th',"How many installments are left, counting this month's?")]:
       ctx,pg,errs=await nueva(390,844,lang,clock='2026-10-10T10:00:00-06:00')
       await pg.evaluate("S.debts=[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}];S.payments=[];S.budget=25000;S.planDone=true;save();tab='debts';render()"); await pg.wait_for_timeout(250)
       await pg.click('#view .add[data-action=edit]'); await pg.wait_for_timeout(400)
@@ -362,8 +362,8 @@ async def main():
     async def media(pg,monto=7500):
       await pg.evaluate("closeSheet(true);tab='today';render();shPay('k4',15000)"); await pg.wait_for_timeout(400)
       await pg.fill('#pTotal',str(monto)); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
-    for lang,aviso,mes5,hoja in [('es','Este mes terminás una: Zapatos.','1 mes (noviembre de 2026)','Te faltan ₡7,500. Termina en noviembre de 2026.'),
-                                 ('en','This month you finish one: Zapatos.','1 month (November 2026)','You still owe ₡7,500. It ends in November 2026.')]:
+    for lang,aviso,mes5,hoja in [('es','Zapatos: última cuota este mes.','1 mes (noviembre de 2026)','Te faltan ₡7,500. Termina en noviembre de 2026.'),
+                                 ('en','Zapatos: last installment this month.','1 month (November 2026)','You still owe ₡7,500. It ends in November 2026.')]:
       ctx,pg,errs=await nueva(430,900,lang,clock='2026-10-15T10:00:00-06:00')
       r=await leer_b7(pg); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
       await media(pg); r=await leer_b7(pg); R['b7_media_'+lang]=r
@@ -377,7 +377,7 @@ async def main():
     ctx,pg,errs=await nueva(430,900,clock='2026-10-15T10:00:00-06:00')
     await media(pg); await pg.clock.set_system_time('2026-11-03T10:00:00-06:00'); await pg.evaluate("render()"); await pg.wait_for_timeout(200)
     r=await leer_b7(pg); R['b7_noviembre']=r   # la otra mitad no se anotó: en noviembre es la última, en todas partes
-    assert r['saldo']==[7500,1,0] and 'Este mes terminás una: Zapatos. Desde diciembre' in r['hoy'] and r['hoja']=='Te faltan ₡7,500. Termina en noviembre de 2026.' and r['motor']=='1 mes (noviembre de 2026)', r
+    assert r['saldo']==[7500,1,0] and 'Zapatos: última cuota este mes. Desde diciembre' in r['hoy'] and r['hoja']=='Te faltan ₡7,500. Termina en noviembre de 2026.' and r['motor']=='1 mes (noviembre de 2026)', r
     assert r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any('1 mes (noviembre de 2026)' in s for s in r['paso5']), r
     R['errs_b7_nov']=errs; assert not errs, errs
     await ctx.close()
@@ -498,7 +498,7 @@ async def main():
     R['en_rows']=await pg.evaluate("[...document.querySelectorAll('#cuoGroup ~ .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
     assert any('1 left' in r for r in R['en_rows']) and any('11 left' in r for r in R['en_rows']), R['en_rows']
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
-    R['en_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'This month you finish one: Zapatos. From November on you have ₡15,000 more a month.' in R['en_aviso'], R['en_aviso']
+    R['en_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Zapatos: last installment this month. From November on you have ₡15,000 more a month.' in R['en_aviso'], R['en_aviso']
     R['errs_sheet']=errs; assert not errs, errs
     await ctx.close()
 
