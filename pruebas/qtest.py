@@ -586,7 +586,8 @@ async def q20(nueva):
     n = R['f']['v'] if R['f'] else 0
     R['ok_frase'] = bool(R['f']) and R['f']['frase'] == f'Con ₡{n:,} al mes ya empieza a bajar.'
     await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 500)
-    R['ok_caminos_en_el_4'] = await paso(pg) == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count() == 1 and await pg.evaluate("wiz.more") == n
+    # v7.58 · D5: un botón por camino (uno solo si los dos órdenes son el mismo)
+    R['ok_caminos_en_el_4'] = await paso(pg) == 4 and await pg.locator('.wiz [data-action=wiz-choose]').count() in (1, 2) and await pg.evaluate("wiz.more") == n
     R['errores'] = errs; await ctx.close(); return R
 
 

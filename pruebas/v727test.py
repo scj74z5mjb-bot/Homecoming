@@ -144,22 +144,22 @@ async def main():
       await pg.evaluate(f"closeSheet();loadDemo('{demo}');save();tab='debts';render()"); await pg.wait_for_timeout(300)
       await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
       for i in range(4): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      # Camino C (spec 6l A, F4): el paso 4 propone una deuda (title «Te sugiero…»), la otra queda en una fila-puerta; la pantalla guarda el sugerido y el elegido en data-sug y data-pick
-      return await pg.evaluate("(()=>{const s=document.querySelector('.wz-sug')||{dataset:{}};return {step:wiz.step,rec:s.dataset.sug?[s.dataset.sug]:[],badges:[...document.querySelectorAll('.wz-sug h1')].filter(h=>/Te sugiero/.test(h.textContent)).length+[...document.querySelectorAll('.wz-sug [data-action=wiz-pick] small')].filter(e=>/sugiero/.test(e.textContent)).length,sel:s.dataset.pick?[s.dataset.pick]:[],btn:(document.querySelector('.wiz [data-action=wiz-choose]')||{textContent:''}).textContent,why:(document.querySelector('.wz-why')||{textContent:''}).textContent,doors:document.querySelectorAll('.wz-sug [data-action=wiz-pick]').length};})()")
+      # v7.58 · D5 (6l S): el paso 4 propone una deuda (título «Te sugiero…» la primera vez, «Tu plan empieza por…» con el plan armado) y ofrece dos botones del mismo tamaño, uno por camino; la pantalla guarda el sugerido y el elegido en data-sug y data-pick
+      return await pg.evaluate("(()=>{const s=document.querySelector('.wz-sug')||{dataset:{}};return {step:wiz.step,rec:s.dataset.sug?[s.dataset.sug]:[],badges:[...document.querySelectorAll('.wz-sug h1')].filter(h=>/Te sugiero/.test(h.textContent)).length,h1:(document.querySelector('.wz-sug h1')||{textContent:''}).textContent,sel:s.dataset.pick?[s.dataset.pick]:[],btn:(document.querySelector('.wiz [data-action=wiz-choose]')||{textContent:''}).textContent,btn2:(document.querySelectorAll('.wiz [data-action=wiz-choose]')[1]||{textContent:''}).textContent,why:(document.querySelector('.wz-why')||{textContent:''}).textContent,doors:Math.max(0,document.querySelectorAll('.wz-sug [data-action=wiz-choose]').length-1)};})()")
+    async def verotro():   # v7.58 · D5: ver el otro camino sin elegirlo (solo las pruebas)
+      await pg.evaluate("wiz.pick=wiz.pick==='avalanche'?'snowball':'avalanche';wiz.picked=true;render()"); await pg.wait_for_timeout(350)
     # el ejemplo ya trae plan armado (6e7 A): arriba va tu orden y la sugerencia (una sola marca «sugiero») va en el título o en la fila-puerta
-    r=await paso4('cards'); R['cards_recommends_avalanche']=r['step']==4 and r['rec']==['avalanche'] and r['badges']==1 and (('Dale' in r['btn'] and 'frente a empezar por la más pequeña' in r['why']) if r['sel']==['avalanche'] else ('Seguir con' in r['btn'] and 'te ahorraría' in r['why']))
+    r=await paso4('cards'); R['cards_recommends_avalanche']=r['step']==4 and r['rec']==['avalanche'] and r['doors']==1 and r['h1'].startswith('Tu plan empieza por') and r['btn'].startswith('Por ') and r['btn2'].startswith('Por ') and ('frente a empezar por la más pequeña' in r['why'] if r['sel']==['avalanche'] else 'te ahorraría' in r['why'])
     other='snowball' if r['sel']==['avalanche'] else 'avalanche'
-    await pg.locator(f'[data-action=wiz-pick][data-m={other}]').scroll_into_view_if_needed(); await pg.wait_for_timeout(150); y0=await pg.evaluate("scrollY")
-    await pg.click(f'[data-action=wiz-pick][data-m={other}]'); await pg.wait_for_timeout(350)
-    r2=await pg.evaluate("({sel:[document.querySelector('.wz-sug').dataset.pick],aria:document.querySelectorAll('.wz-sug[data-pick='+JSON.stringify(document.querySelector('.wz-sug').dataset.pick)+']').length,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent,h1:document.querySelector('.wz-sug h1').textContent,doorSug:(document.querySelector('.wz-sug [data-action=wiz-pick] small')||{textContent:''}).textContent,y:scrollY})")
-    # tocar la fila-puerta pone esa deuda arriba («Tu plan empieza por…», «Seguir con…») y la sugerida baja a la fila-puerta con «Es la que te sugiero»
-    sug=r['rec'][0]
-    R['pick_highlights_card']=r2['sel']==[other] and r2['aria']==1 and r2['y']==0 and (('Dale' in r2['btn'] and 'Te sugiero' in r2['h1'] and r2['doorSug']=='') if other==sug else ('Seguir con' in r2['btn'] and 'Te sugiero' not in r2['h1'] and 'sugiero' in r2['doorSug']))
-    # y tocarla otra vez vuelve a la de antes
-    await pg.click(f'[data-action=wiz-pick]'); await pg.wait_for_timeout(350)
-    r3=await pg.evaluate("({pick:document.querySelector('.wz-sug').dataset.pick,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent})")
-    R['pick_swaps_back']=r3['pick']!=other and (('Dale' in r3['btn']) if r3['pick']==sug else ('Seguir con' in r3['btn']))
-    await pg.click(f'[data-action=wiz-pick][data-m={other}]'); await pg.wait_for_timeout(350)
+    # un toque en el botón del otro camino lo elige y pasa al paso 5, que abre con «Tu plan empieza por…»; atrás vuelve al 4 con el camino de antes
+    await pg.click(f'.wz-sug [data-action=wiz-choose][data-m={other}]'); await pg.wait_for_timeout(350)
+    r2=await pg.evaluate("({step:wiz.step,method:wiz.method,txt:document.querySelector('.wiz').textContent})")
+    R['pick_highlights_card']=r2['step']==5 and r2['method']==other and 'Tu plan empieza por' in r2['txt']
+    await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(350)
+    r3=await pg.evaluate("({step:wiz.step,pick:document.querySelector('.wz-sug').dataset.pick})")
+    R['pick_swaps_back']=r3['step']==4 and r3['pick']==r['sel'][0]
+    # para mirar el otro camino sin elegirlo (la pantalla ya no lo ofrece): las pruebas fijan wiz.pick
+    await pg.evaluate(f"wiz.pick='{other}';wiz.picked=true;render()"); await pg.wait_for_timeout(350)
     await pg.click('.wz-sug [data-action=method-info]'); await pg.wait_for_timeout(400)
     sh=await pg.inner_text('#sheetBody')
     # D3-A (spec 6l): una sola hoja «¿Cuál me conviene?», sin apodos, con el ejemplo de números redondos y la regla en plata; sugiere, no ordena (6e9 E)
@@ -173,42 +173,42 @@ async def main():
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
     R['choose_goes_step5']=await pg.evaluate("[wiz.step,wiz.method]")==[5,other]
     await pg.evaluate("wiz=null;render()")
-    r=await paso4('base'); R['tie_without_badge']=r['doors']==0 and 'también la que cobra más intereses' in r['why']  # Camino C: con el mismo orden por los dos lados no hay otra deuda que ofrecer, y se dice sin inventar un ahorro
+    r=await paso4('base'); R['tie_without_badge']=r['doors']==0 and r['btn2']=='' and 'también la que cobra más intereses' in r['why']  # Camino C: con el mismo orden por los dos lados no hay otra deuda que ofrecer, y se dice sin inventar un ahorro
     await pg.evaluate("wiz=null;render()")
     r=await paso4('small'); R['small_recommends_snowball']=r['rec']==['snowball']
     await pg.evaluate("wiz=null;render()")
     # Camino C, ronda 1 (B1): los dos órdenes empiezan por la misma deuda (la más pequeña es también la más cara) y se separan después;
     # el porqué no puede decir «frente a empezar por la más pequeña» ni «empezar por la más cara te ahorraría» (sería ella misma): habla de la segunda
     await pg.evaluate("""closeSheet();loadDemo('cards');S.debts=[{id:'a',name:'Tarjeta chica',type:'card',balance:200000,apr:40,min:12000,due:5,ins:0},{id:'b',name:'Préstamo mediano',type:'loan',balance:900000,apr:30,min:30000,due:10,ins:0},{id:'c',name:'Préstamo grande',type:'loan',balance:600000,apr:12,min:20000,due:15,ins:0}];S.payments=[];S.budget=150000;S.planDone=false;save();tab='debts';render();wizOpen();wiz.step=4;render()"""); await pg.wait_for_timeout(350)
-    sf=await pg.evaluate("(()=>{const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');return {same:rank(wiz.debts,'snowball')[0]===rank(wiz.debts,'avalanche')[0]&&rank(wiz.debts,'snowball').join()!==rank(wiz.debts,'avalanche').join(),diff:money(Sn.interest-A.interest),h1:document.querySelector('.wz-sug h1').textContent,why:document.querySelector('.wz-why').textContent,door:document.querySelector('.wz-sug [data-action=wiz-pick]').textContent,sub:(document.querySelector('.wz-sug [data-action=wiz-pick] small')||{textContent:''}).textContent};})()")
-    R['same_first_why_is_true']=sf['same'] and 'Tarjeta chica' in sf['h1'] and sf['why'].startswith('Es la más pequeña y también la que cobra más intereses. Después de Tarjeta chica, seguir por la más cara te ahorraría '+sf['diff']) and 'empezar por' not in sf['why'] and sf['door'].startswith('Después de Tarjeta chica, mejor seguir por Préstamo mediano') and sf['sub']==''
-    await pg.click('.wz-sug [data-action=wiz-pick]'); await pg.wait_for_timeout(350)
-    sf2=await pg.evaluate("({pick:document.querySelector('.wz-sug').dataset.pick,h1:document.querySelector('.wz-sug h1').textContent,why:document.querySelector('.wz-why').textContent,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent,door:document.querySelector('.wz-sug [data-action=wiz-pick]').textContent,sub:(document.querySelector('.wz-sug [data-action=wiz-pick] small')||{textContent:''}).textContent})")
-    R['same_first_swap_why_is_true']=sf2['pick']=='avalanche' and sf2['h1']=='Tu plan empieza por Tarjeta chica' and sf2['why']=='Es la más pequeña y también la que cobra más intereses. Después de Tarjeta chica, seguir por Préstamo mediano te ahorra '+sf['diff']+' de intereses frente a seguir por la más pequeña.' and sf2['btn']=='Seguir con Tarjeta chica' and sf2['door'].startswith('Después de Tarjeta chica, mejor seguir por Préstamo grande') and sf2['sub']=='Es el orden que te sugiero'
+    sf=await pg.evaluate("(()=>{const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');return {same:rank(wiz.debts,'snowball')[0]===rank(wiz.debts,'avalanche')[0]&&rank(wiz.debts,'snowball').join()!==rank(wiz.debts,'avalanche').join(),diff:money(Sn.interest-A.interest),h1:document.querySelector('.wz-sug h1').textContent,why:document.querySelector('.wz-why').textContent,door:document.querySelectorAll('.wz-sug [data-action=wiz-choose]')[1].textContent};})()")
+    R['same_first_why_is_true']=sf['same'] and 'Tarjeta chica' in sf['h1'] and sf['why'].startswith('Es la más pequeña y también la que cobra más intereses. Después de Tarjeta chica, seguir por la más cara te ahorraría '+sf['diff']) and 'empezar por' not in sf['why'] and sf['door']=='Después, por Préstamo mediano'
+    await verotro()
+    sf2=await pg.evaluate("({pick:document.querySelector('.wz-sug').dataset.pick,h1:document.querySelector('.wz-sug h1').textContent,why:document.querySelector('.wz-why').textContent,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent,door:document.querySelectorAll('.wz-sug [data-action=wiz-choose]')[1].textContent})")
+    R['same_first_swap_why_is_true']=sf2['pick']=='avalanche' and sf2['h1']=='Te sugiero empezar por Tarjeta chica' and sf2['why']=='Es la más pequeña y también la que cobra más intereses. Después de Tarjeta chica, seguir por Préstamo mediano te ahorra '+sf['diff']+' de intereses frente a seguir por la más pequeña.' and sf2['btn']=='Después, por Préstamo mediano' and sf2['door']=='Después, por Préstamo grande'
     await pg.evaluate("wiz=null;render()")
     # Camino C, ronda 2 (B2): los dos órdenes coinciden en los dos primeros blancos y se separan en el tercero; el porqué y la fila-puerta hablan de la primera deuda
     # donde se separan («Después de Tarjeta grande…»), no de la segunda, y el ahorro es el del motor
-    READ4="(()=>{const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');const q=s=>document.querySelector(s);return {diff:money(Sn.interest-A.interest),pick:q('.wz-sug').dataset.pick,h1:q('.wz-sug h1').textContent,why:q('.wz-why').textContent,btn:q('.wiz [data-action=wiz-choose]').textContent,doors:document.querySelectorAll('.wz-sug [data-action=wiz-pick]').length,door:(q('.wz-sug [data-action=wiz-pick]')||{textContent:''}).textContent,sub:(q('.wz-sug [data-action=wiz-pick] small')||{textContent:''}).textContent};})()"
+    READ4="(()=>{const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');const q=s=>document.querySelector(s);return {diff:money(Sn.interest-A.interest),pick:q('.wz-sug').dataset.pick,h1:q('.wz-sug h1').textContent,why:q('.wz-why').textContent,btn:q('.wiz [data-action=wiz-choose]').textContent,doors:Math.max(0,document.querySelectorAll('.wz-sug [data-action=wiz-choose]').length-1),door:(document.querySelectorAll('.wz-sug [data-action=wiz-choose]')[1]||{textContent:''}).textContent};})()"
     async def paso4con(debts,budget,lang='es'):
         await pg.evaluate("closeSheet();wiz=null;loadDemo('cards');S.lang='"+lang+"';S.debts="+json.dumps(debts,ensure_ascii=False)+";S.payments=[];S.budget="+str(budget)+";S.planDone=false;save();tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(350)
         return await pg.evaluate(READ4)
     Dd=lambda i,n,bal,apr,mn,tp='card':{'id':i,'name':n,'type':tp,'balance':bal,'apr':apr,'min':mn,'due':5,'ins':0}
     c2=await paso4con([Dd('a','Tarjeta chica',100000,45,6000),Dd('b','Tarjeta grande',300000,35,15000),Dd('c','Préstamo carro',500000,15,20000,'loan'),Dd('d','Préstamo personal',800000,25,30000,'loan')],150000)
-    R['two_same_then_split_why_is_true']=c2['pick']=='snowball' and c2['h1']=='Te sugiero empezar por Tarjeta chica' and c2['why']=='Es la más pequeña y también la que cobra más intereses. Después de Tarjeta grande, seguir por la más cara te ahorraría '+c2['diff']+' de intereses, menos de una semana de tu trabajo.' and c2['door'].startswith('Después de Tarjeta grande, mejor seguir por Préstamo personal') and c2['sub']=='' and c2['diff']!='₡0'
-    await pg.click('.wz-sug [data-action=wiz-pick]'); await pg.wait_for_timeout(350)
+    R['two_same_then_split_why_is_true']=c2['pick']=='snowball' and c2['h1']=='Te sugiero empezar por Tarjeta chica' and c2['why']=='Es la más pequeña y también la que cobra más intereses. Después de Tarjeta grande, seguir por la más cara te ahorraría '+c2['diff']+' de intereses, menos de una semana de tu trabajo.' and c2['door']=='Después, por Préstamo personal' and c2['diff']!='₡0'
+    await verotro()
     c2s=await pg.evaluate(READ4)
-    R['two_same_then_split_swap_why_is_true']=c2s['pick']=='avalanche' and c2s['h1']=='Tu plan empieza por Tarjeta chica' and c2s['why']=='Es la más pequeña y también la que cobra más intereses. Después de Tarjeta grande, seguir por Préstamo personal te ahorra '+c2['diff']+' de intereses frente a seguir por la más pequeña.' and c2s['btn']=='Seguir con Tarjeta chica' and c2s['door'].startswith('Después de Tarjeta grande, mejor seguir por Préstamo carro') and c2s['sub']=='Es el orden que te sugiero'
+    R['two_same_then_split_swap_why_is_true']=c2s['pick']=='avalanche' and c2s['h1']=='Te sugiero empezar por Tarjeta chica' and c2s['why']=='Es la más pequeña y también la que cobra más intereses. Después de Tarjeta grande, seguir por Préstamo personal te ahorra '+c2['diff']+' de intereses frente a seguir por la más pequeña.' and c2s['btn']=='Después, por Préstamo personal' and c2s['door']=='Después, por Préstamo carro'
     # dos deudas y la más cara es un préstamo en su última cuota (C3) o con un mínimo grande (C4): el motor empieza por ella con los dos órdenes y no queda otra por la que seguir;
     # cuenta como el mismo orden (sin fila-puerta, sin ahorro) y la frase no dice «la más pequeña» de una deuda que en Deudas se ve más grande;
     # con varias deudas la palabra es «pagos», no «cuotas» (6l F3 D1 y 6e9 A: tarjeta = mínimo; B6 de la verificación 4: C4 son dos tarjetas)
     c3=await paso4con([Dd('a','Tarjeta',50000,20,5000),Dd('b','Préstamo (última cuota)',60000,40,60000,'loan')],80000)
-    R['last_cuota_no_door_no_saving']=c3['h1']=='Te sugiero empezar por Préstamo (última cuota)' and c3['why']=='Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma.' and c3['btn']=='Dale, por esa' and c3['doors']==0 and '₡' not in c3['why']
+    R['last_cuota_no_door_no_saving']=c3['h1']=='Te sugiero empezar por Préstamo (última cuota)' and c3['why']=='Con los pagos de este mes, queda de primera tanto por la más pequeña como por la más cara. Se empieza por ella de cualquier forma.' and c3['doors']==0 and '₡' not in c3['why']
     c4=await paso4con([Dd('a','Tarjeta A',100000,20,5000),Dd('b','Tarjeta B',105000,30,20000)],60000)
     R['big_min_no_door_no_saving']=c4['h1']=='Te sugiero empezar por Tarjeta B' and c4['why']==c3['why'] and c4['doors']==0
     # Camino C, verificación 4 (B5): con compras a cuotas vivas, «la más pequeña» del paso 4 no cuenta las compras a cuotas y lo dice, lo mismo que Tu plan en Deudas
     # (verificación 5, B7: «sin contar las compras a cuotas», no «de las que cobran intereses», que es falso de un préstamo al 0 %)
     c5=await paso4con([Dd('a','Tarjeta',500000,36,25000),Dd('b','Préstamo',300000,18,20000,'loan'),Dd('c','Zapatos',30000,0,10000,'cuotas'),Dd('d','Tele',120000,0,20000,'cuotas')],100000)
-    R['cuotas_mix_smallest_with_interest']=c5['h1']=='Te sugiero empezar por Préstamo' and c5['why'].startswith('Es la más pequeña, sin contar las compras a cuotas: la ves en cero en ') and c5['why'].endswith('Empezar por la más cara te ahorraría '+c5['diff']+' de intereses, menos de una semana de tu trabajo.') and c5['door'].startswith('Mejor empezar por Tarjeta') and c5['diff']!='₡0'
+    R['cuotas_mix_smallest_with_interest']=c5['h1']=='Te sugiero empezar por Préstamo' and c5['why'].startswith('Es la más pequeña, sin contar las compras a cuotas: la ves en cero en ') and c5['why'].endswith('Empezar por la más cara te ahorraría '+c5['diff']+' de intereses, menos de una semana de tu trabajo.') and c5['door']=='Por Tarjeta' and c5['diff']!='₡0'
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(600)
     R['cuotas_mix_matches_deudas']=(await pg.evaluate("$('planOrder').textContent")).startswith('Primero Préstamo, la más pequeña sin contar las compras a cuotas:')
     # …y si la primera es a la vista la más pequeña y la más cara sin contar las compras a cuotas, la frase lo dice así (no «Es la más pequeña» con una compra a cuotas más chica)
@@ -219,7 +219,7 @@ async def main():
     Z1=[Dd('a','Mamá',200000,0,6549,'loan'),Dd('b','Tarjeta',1200000,32,81366),Dd('c','Zapatos',240000,0,40000,'cuotas')]
     MESES="t('wi_months',{n:simulate(wiz.debts,wiz.budget,'snowball').payoff.a})"
     z1=await paso4con(Z1,131805); z1m=await pg.evaluate(MESES)
-    R['b7_mama_0_cuotas_step4']=z1['pick']=='snowball' and z1['h1']=='Te sugiero empezar por Mamá' and z1['why']=='Es la más pequeña, sin contar las compras a cuotas: la ves en cero en '+z1m+'. Empezar por la más cara te ahorraría '+z1['diff']+' de intereses, menos de una semana de tu trabajo.' and z1['diff']=='₡28,753' and z1['door'].startswith('Mejor empezar por Tarjeta') and 'cobran intereses' not in z1['why']
+    R['b7_mama_0_cuotas_step4']=z1['pick']=='snowball' and z1['h1']=='Te sugiero empezar por Mamá' and z1['why']=='Es la más pequeña, sin contar las compras a cuotas: la ves en cero en '+z1m+'. Empezar por la más cara te ahorraría '+z1['diff']+' de intereses, menos de una semana de tu trabajo.' and z1['diff']=='₡28,753' and z1['door']=='Por Tarjeta' and 'cobran intereses' not in z1['why']
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(600)
     z1d=await pg.evaluate("[$('planOrder').textContent,(document.querySelector('#planCard .hint')||{textContent:''}).textContent]")
     R['b7_mama_0_cuotas_deudas']=z1d[0].startswith('Primero Mamá, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses.') and 'cobran intereses' not in z1d[0] and '₡28,753' in z1d[1]
@@ -234,10 +234,11 @@ async def main():
     # Camino C, ronda 3 (B3): el orden en que quedan en cero no es el plan. Dos deudas que los mínimos dejan en cero en el mismo orden, pero lo de más va a deudas distintas:
     # el paso 4 dice el ahorro (₡387,918, 56 horas) y ofrece la otra; nunca «de cualquier forma»
     b3=await paso4con([Dd('a','Préstamo del carro',900000,12,21048,'loan'),Dd('b','Tarjeta',1500000,30,37212)],67424)
-    R['b3_two_debts_says_saving']=b3['h1']=='Te sugiero empezar por Tarjeta' and b3['why'].startswith('Es la que cobra más intereses (30') and b3['why'].endswith('al año). Te ahorra '+b3['diff']+' de intereses frente a empezar por la más pequeña.') and b3['door'].startswith('Mejor empezar por Préstamo del carro') and b3['btn']=='Dale, por esa' and b3['diff']=='₡387,918'
+    R['b3_two_debts_says_saving']=b3['h1']=='Te sugiero empezar por Tarjeta' and b3['why'].startswith('Es la que cobra más intereses (30') and b3['why'].endswith('al año). Te ahorra '+b3['diff']+' de intereses frente a empezar por la más pequeña.') and b3['door']=='Por Préstamo del carro' and b3['btn']=='Por Tarjeta' and b3['diff']=='₡387,918'
     # …y si otra deuda queda en cero el mismo mes que la primera (empate del mes 1), la separación es la siguiente deuda atacada, no «el mismo orden»
     b4=await paso4con([Dd('a','Préstamo pequeño',20000,8,1069,'loan'),Dd('b','Préstamo personal',900000,25,32196,'loan'),Dd('c','Tarjeta 1',1500000,35,90166),Dd('d','Tarjeta 2',1500000,40,53307),Dd('e','Cuota del cel',3000,40,1500,'loan')],249839)
-    R['b3_tie_month1_says_saving']=b4['h1']=='Te sugiero empezar por Cuota del cel' and b4['why']=='Es la más pequeña y también la que cobra más intereses. Después de Cuota del cel, seguir por la más cara te ahorraría '+b4['diff']+' de intereses, menos de una semana de tu trabajo.' and b4['door'].startswith('Después de Cuota del cel, mejor seguir por Tarjeta 2') and b4['diff']=='₡194,914'
+    # v7.58 · T7/W4: la tasa de arriba empata (Cuota del cel y Tarjeta 2, 40 %), así que no se dice «la que cobra más intereses»
+    R['b3_tie_month1_says_saving']=b4['h1']=='Te sugiero empezar por Cuota del cel' and b4['why']=='Es la más pequeña. Después de Cuota del cel, seguir por la más cara te ahorraría '+b4['diff']+' de intereses, menos de una semana de tu trabajo.' and b4['door']=='Después, por Tarjeta 2' and b4['diff']=='₡194,914'
     # barrido con semilla fija (2–5 deudas, mínimos normales, de media cuota y de cuota final): sin fila-puerta solo si la diferencia es menor de una hora;
     # si los dos caminos empiezan por deudas distintas, hay «Mejor empezar por»; el monto dicho es el del motor; nunca «mejor seguir por» la misma deuda
     # verificación 4 (B4): si dice «Después de X», X está en cero con los dos órdenes en o antes del primer mes en que el primero de cada orden es distinto
@@ -246,12 +247,12 @@ async def main():
       for(let it=0;it<400;it++){const nd=2+Math.floor(r()*4),debts=[];for(let i=0;i<nd;i++){const bal=[3000,5000,20000,50000,80000,100000,200000,300000,500000,900000,1500000][Math.floor(r()*11)],apr=[8,12,18,20,25,30,35,36,40,45][Math.floor(r()*10)],kd=r(),min=kd<.15?bal:kd<.3?Math.round(bal*.5):Math.max(1000,Math.round(bal*(.02+r()*.06)));debts.push({id:'d'+i,name:'D'+i,type:'card',balance:bal,apr,min,due:5,ins:0});}
         const mins=debts.reduce((t,d)=>t+Math.min(d.min,d.balance),0),budget=Math.round(mins*(1.05+r()*1.5));
         wiz=null;S.debts=debts;S.payments=[];S.budget=budget;S.planDone=false;wizOpen();wiz.step=4;render();const sec=document.querySelector('.wz-sug');if(!sec)continue;n++;
-        const A=simulate(debts,budget,'avalanche'),Sn=simulate(debts,budget,'snowball'),diff=Sn.interest-A.interest,dh=diff/hourly(),why=document.querySelector('.wz-why').textContent,dr=document.querySelector('.wz-sug [data-action=wiz-pick]'),dt=dr?dr.firstChild.textContent:'';
+        const A=simulate(debts,budget,'avalanche'),Sn=simulate(debts,budget,'snowball'),diff=Sn.interest-A.interest,dh=diff/hourly(),why=document.querySelector('.wz-why').textContent,dr=document.querySelectorAll('.wz-sug [data-action=wiz-choose]')[1],dt=dr?dr.textContent:'';
         const tS=wizTarget('snowball'),tA=wizTarget('avalanche');if(dr)doors++;else same++;
-        const m=dt.match(/Después de (D[0-9]), mejor seguir por (D[0-9])/);const amt=why.match(/₡[0-9,]+/);
+        const m=why.match(/Después de (D[0-9]), seguir por (D[0-9]) te ahorra/);const amt=why.match(/₡[0-9,]+/);
         const la=log(debts,budget,'avalanche'),ls=log(debts,budget,'snowball');let mdiv=-1;for(let i=0;i<Math.min(la.L.length,ls.L.length);i++)if(la.L[i]!==ls.L[i]){mdiv=i+1;break;}
         const ax=(why+' '+dt).match(/Después de (D[0-9])/),falseAfter=!!ax&&mdiv>0&&!(la.R.payoff[ax[1].toLowerCase()]<=mdiv&&ls.R.payoff[ax[1].toLowerCase()]<=mdiv);
-        if((!dr&&Math.abs(dh)>=1)||(tS!==tA&&!dt.startsWith('Mejor empezar por'))||(amt&&amt[0]!==money(Math.abs(diff)))||(m&&m[1]===m[2])||(why.includes('de cualquier forma')&&Math.abs(dh)>=1)||falseAfter)bad.push({it,budget,dh:Math.round(dh),why,dt,falseAfter});}
+        if((!dr&&Math.abs(dh)>=1)||(tS!==tA&&!dt.startsWith('Por '))||(amt&&amt[0]!==money(Math.abs(diff)))||(m&&m[1]===m[2])||(why.includes('de cualquier forma')&&Math.abs(dh)>=1)||falseAfter)bad.push({it,budget,dh:Math.round(dh),why,dt,falseAfter});}
       wiz=null;return {n,doors,same,bad:bad.slice(0,5),nbad:bad.length};})()""")
     R['b3_sweep']={k:sweep[k] for k in ('n','doors','same','nbad')}; R['b3_sweep_bad']=sweep['bad']
     R['b3_sweep_ok']=sweep['nbad']==0 and sweep['n']>=300 and sweep['same']>0 and sweep['doors']>0
@@ -261,10 +262,10 @@ async def main():
     eng=await pg.evaluate("(()=>{const h=m=>{const q=[];simulate(wiz.debts,wiz.budget,m,{hits:q});return q;},s=h('snowball'),a=h('avalanche');let d=-1;for(let j=0;j<Math.max(s.length,a.length);j++)if((s[j]||[]).join()!==(a[j]||[]).join()){d=j;break;}const A=simulate(wiz.debts,wiz.budget,'avalanche'),Sn=simulate(wiz.debts,wiz.budget,'snowball');return {month:d+1,snow:(s[d]||[]).map(i=>wiz.debts[i].name),aval:(a[d]||[]).map(i=>wiz.debts[i].name),cardEndS:Sn.payoff.b,cardEndA:A.payoff.b};})()")
     R['b4_engine_story']=eng
     R['b4_loan_card_engine']=eng['snow'][:1]==['Préstamo del carro'] and eng['aval'][:1]==['Tarjeta'] and eng['cardEndS']>eng['month'] and eng['cardEndA']>eng['month']
-    R['b4_loan_card_no_false_after']=b4l['pick']=='snowball' and b4l['h1']=='Te sugiero empezar por Tarjeta' and b4l['why']=='Es la más pequeña y también la que cobra más intereses. Con los meses otra queda más pequeña y te pasás a ella. Seguir siempre por la más cara te ahorraría '+b4l['diff']+' de intereses, menos de una semana de tu trabajo.' and b4l['diff']=='₡7,816' and b4l['door'].startswith('Mejor seguir siempre por la más cara') and b4l['sub']=='' and 'Después de' not in b4l['why']+b4l['door']
-    await pg.click('.wz-sug [data-action=wiz-pick]'); await pg.wait_for_timeout(350)
+    R['b4_loan_card_no_false_after']=b4l['pick']=='snowball' and b4l['h1']=='Te sugiero empezar por Tarjeta' and b4l['why']=='Es la más pequeña y también la que cobra más intereses. Con los meses otra queda más pequeña y te pasás a ella. Seguir siempre por la más cara te ahorraría '+b4l['diff']+' de intereses, menos de una semana de tu trabajo.' and b4l['diff']=='₡7,816' and b4l['door']=='Siempre por la más cara' and b4l['btn']=='Pasarme a la más pequeña' and 'Después de' not in b4l['why']+b4l['door']
+    await verotro()
     b4s=await pg.evaluate(READ4)
-    R['b4_loan_card_swap_no_false_after']=b4s['pick']=='avalanche' and b4s['h1']=='Tu plan empieza por Tarjeta' and b4s['why']=='Es la más pequeña y también la que cobra más intereses. Con los meses otra queda más pequeña, pero seguir siempre por la más cara te ahorra ₡7,816 de intereses frente a pasarte a la más pequeña.' and b4s['btn']=='Seguir con Tarjeta' and b4s['door'].startswith('Mejor pasarme a la que quede más pequeña') and b4s['sub']=='Es el orden que te sugiero' and 'Después de' not in b4s['why']+b4s['door']
+    R['b4_loan_card_swap_no_false_after']=b4s['pick']=='avalanche' and b4s['h1']=='Te sugiero empezar por Tarjeta' and b4s['why']=='Es la más pequeña y también la que cobra más intereses. Con los meses otra queda más pequeña, pero seguir siempre por la más cara te ahorra ₡7,816 de intereses frente a pasarte a la más pequeña.' and b4s['btn']=='Siempre por la más cara' and b4s['door']=='Pasarme a la más pequeña' and 'Después de' not in b4s['why']+b4s['door']
     # barrido con semilla fija: préstamo de cuota grande (2,5–8,5 %) + una o dos tarjetas, y lo mismo con compras a cuotas; plan sin armar y revisando con cada orden.
     # Además de lo de b3_sweep: «Después de X» solo si X ya está en cero cuando se separan (antes de repartir lo de más de ese mes: rank ya no la lista);
     # «otra queda más pequeña» solo si la de antes sigue viva (rank la lista) cuando el orden por la más pequeña se pasa a otra; con compras a cuotas, nunca «Es la más pequeña» a secas; nunca «cuotas de este mes»; nunca la fila vieja «mejor seguir por la más cara/pequeña»
@@ -278,12 +279,12 @@ async def main():
       S=JSON.parse(keep);S.salary=[450000,700000,1200000][Math.floor(r()*3)];S.hours=173;S.debts=debts;S.payments=[];S.budget=Math.round(debts.reduce((t,d)=>t+dueMin(d),0)*(1.02+r()*.6));
       for(const mode of ['nuevo','snowball','avalanche']){wiz=null;S.planDone=mode!=='nuevo';if(mode!=='nuevo')S.method=mode;wizOpen();wiz.step=4;render();const sec=document.querySelector('.wz-sug');if(!sec)continue;res.n++;
        const A=log(debts,S.budget,'avalanche'),Sn=log(debts,S.budget,'snowball'),diff=Sn.R.interest-A.R.interest,dh=diff/hourly();let mdiv=-1;for(let i=0;i<Math.min(A.L.length,Sn.L.length);i++)if(A.L[i]!==Sn.L[i]){mdiv=i+1;break;}
-       const why=document.querySelector('.wz-why').textContent,dr=document.querySelector('.wz-sug [data-action=wiz-pick]'),dt=dr?dr.querySelector('.dl').firstChild.textContent:'';if(dr)res.doors++;else res.same++;
+       const why=document.querySelector('.wz-why').textContent,dr=document.querySelectorAll('.wz-sug [data-action=wiz-choose]')[1],dt=dr?dr.textContent:'';if(dr)res.doors++;else res.same++;
        const bad=x=>{res.nbad++;if(res.bad.length<5)res.bad.push({x,mode,debts:debts.map(d=>[d.name,d.balance,d.apr,d.min,d.type]),budget:S.budget,why,dt,mdiv});};
        const m=(why+' | '+dt).match(/Después de (.+?)(, | da casi igual)/);
-       if(m){res.named++;const X=debts.find(d=>d.name===m[1]);if(!X)bad('sin X');else if(mdiv>0&&!(A.R.payoff[X.id]<=mdiv&&Sn.R.payoff[X.id]<=mdiv&&!A.F[mdiv-1].includes(X.id)&&!Sn.F[mdiv-1].includes(X.id)))bad('después falso');const mm=dt.match(/Después de (.+), mejor seguir por (.+)$/);if(mm&&mm[1]===mm[2])bad('la misma');}
-       if(/^Mejor (seguir siempre por la más cara|pasarme a la que quede más pequeña)$/.test(dt)){res.gen++;const pid=Sn.L[mdiv-2],X=debts.find(d=>d.id===pid);if(!(mdiv>1&&X&&Sn.L[mdiv-1]!==pid&&Sn.F[mdiv-1].includes(X.id)))bad('no se pasa');if(m)bad('gen con después');}
-       if(wizTarget('snowball')!==wizTarget('avalanche')&&!dt.startsWith('Mejor empezar por'))bad('sin puerta');
+       if(m){res.named++;const X=debts.find(d=>d.name===m[1]);if(!X)bad('sin X');else if(mdiv>0&&!(A.R.payoff[X.id]<=mdiv&&Sn.R.payoff[X.id]<=mdiv&&!A.F[mdiv-1].includes(X.id)&&!Sn.F[mdiv-1].includes(X.id)))bad('después falso');const mm=why.match(/Después de (.+?), seguir por (.+?) te ahorra/);if(mm&&mm[1]===mm[2])bad('la misma');}
+       if(/^(Siempre por la más cara|Pasarme a la más pequeña)$/.test(dt)){res.gen++;const pid=Sn.L[mdiv-2],X=debts.find(d=>d.id===pid);if(!(mdiv>1&&X&&Sn.L[mdiv-1]!==pid&&Sn.F[mdiv-1].includes(X.id)))bad('no se pasa');if(m)bad('gen con después');}
+       if(wizTarget('snowball')!==wizTarget('avalanche')&&!dt.startsWith('Por '))bad('sin puerta');
        if(!dr&&Math.abs(dh)>=1)bad('escondido');const amt=why.match(/₡[0-9,]+/);if(amt&&amt[0]!==money(Math.abs(diff)))bad('monto');
        if(/de cualquier forma/.test(why)&&Math.abs(dh)>=1)bad('de cualquier forma');if(/mejor seguir por la más (cara|pequeña)$/.test(dt))bad('fila vieja');if(/cuotas de este mes/.test(why))bad('cuotas');
        if(debts.some(d=>d.type==='cuotas'&&d.balance>.005)&&/Es la más pequeña(:|\.| y )/.test(why))bad('pequeña con cuotas');
@@ -401,8 +402,10 @@ async def main():
       r1=await a_paso4(bs[0]); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
       r2=await a_paso4(bs[1])
       R['step4_pick_follows_rec']=r1['step']==4 and r1['sel']==r1['rec']==['snowball'] and r2['sel']==r2['rec']==['avalanche']
-      await pg.click('[data-action=wiz-pick][data-m=snowball]'); await pg.wait_for_timeout(300); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
-      r3=await a_paso4(bs[1]); R['step4_tap_is_kept']=r3['sel']==['snowball']
+      # v7.58 · D5: elegir el otro camino pasa al 5; al volver, el paso 4 vuelve a proponer lo suyo (ya no se «queda tocada» una deuda)
+      await pg.click('.wz-sug [data-action=wiz-choose][data-m=snowball]'); await pg.wait_for_timeout(300); R['step4_choice_goes_5']=await pg.evaluate("[wiz.step,wiz.method]")==[5,'snowball']
+      for _ in range(3): await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
+      r3=await a_paso4(bs[1]); R['step4_after_choice_follows_rec']=r3['sel']==r3['rec']==['avalanche']
     else: R['step4_budgets_found']=False
     R['errors_fixes']=errs; await ctx.close()
 
@@ -424,9 +427,9 @@ async def main():
     R['card_keyboard_opens']=await pg.evaluate("!sheetOpen()&&tab==='savings'&&!!document.getElementById('payOrder')")  # spec 6l T6 · Enter en la puerta lleva a «Tu mes» (antes abría el recibo)
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.evaluate("loadDemo('cards');save();tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(300)  # Camino C: con «base» los dos órdenes son el mismo y no hay fila-puerta; «cards» sí la tiene
-    other=await pg.evaluate("document.querySelector('.wz-sug [data-action=wiz-pick]').dataset.m")
-    await pg.focus(f'[data-action=wiz-pick][data-m={other}]'); await pg.keyboard.press(' '); await pg.wait_for_timeout(300)
-    R['step4_keyboard_selects']=await pg.evaluate("wiz.pick")==other
+    other=await pg.evaluate("document.querySelectorAll('.wz-sug [data-action=wiz-choose]')[1].dataset.m")
+    await pg.focus(f'.wz-sug [data-action=wiz-choose][data-m={other}]'); await pg.keyboard.press(' '); await pg.wait_for_timeout(300)
+    R['step4_keyboard_selects']=await pg.evaluate("[wiz.step,wiz.method]")==[5,other]
     await pg.evaluate("wiz=null;render()")
     # la hoja del camino nombra la misma primera deuda que Tu plan
     await pg.evaluate("""S=sample();S.onboarded=true;S.toured=true;S.method='snowball';S.budget=100000;S.debts=[{id:'a',name:'Tarjeta A',type:'card',balance:500000,apr:24,min:20000,due:25,ins:0},{id:'b',name:'Préstamo B',type:'loan',balance:495000,apr:24,min:20000,due:5,ins:0}];
