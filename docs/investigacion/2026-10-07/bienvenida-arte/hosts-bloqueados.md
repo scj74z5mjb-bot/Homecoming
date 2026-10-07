@@ -27,7 +27,7 @@ Menú del entorno en la barra del título de la sesión → Editar → Acceso a 
 | `*.go.cr` | 20 | abre todo el gobierno de Costa Rica, más de lo que pide el research |
 | `*.ac.cr` | 12 | abre todas las universidades públicas |
 | `*.wipo.int` | 4 |  |
-| `rive.app y *.rive.app` | 4 | el comodín puede no cubrir el dominio sin subdominio: poner los dos |
+| `rive.app` y `*.rive.app` | 4 | el comodín puede no cubrir el dominio sin subdominio: poner los dos |
 | `*.lottiefiles.com` | 2 | poner también `lottiefiles.com` |
 | `*.duolingo.com` | 4 |  |
 | `*.wikimedia.org` | 2 |  |
@@ -40,17 +40,17 @@ Menú del entorno en la barra del título de la sesión → Editar → Acceso a 
 
 ### Qué cambia frente a lo que dijeron los informes
 
-- `support.google.com`, `support.apple.com` y `discussions.apple.com` responden (200, 200 y 301). F8 pensó que esta ronda no traía la lista que Wilmer abrió el 6 oct: la red sí la trae; lo que los rechazó fue el lector.
+- `support.google.com`, `support.apple.com` y `discussions.apple.com` responden (200, 200 y 301). F8 sospechó que esta ronda no traía la lista que Wilmer abrió el 6 oct: la red sí la trae; lo que los rechazó fue el lector.
 - `github.com` da 400 y `api.github.com` da 200. F5 y F7 vieron 403; F1 y F6 lo vieron abrir. Un 400 en la raíz cuenta como abierto.
 - `delfino.cr` responde 200. F2 lo anotó bloqueado; F1, F5 y F6 lo leyeron. `www.delfino.cr` sí está cerrado.
 - `idmsa.apple.com` (F8: «no está bloqueado») y `www.theguardian.com` (F2: «rechazado por la herramienta de lectura») están bloqueados en la red.
-- Ocho sitios (siete de editoriales y revistas, más el INEC) dan 403 desde el propio sitio (Cloudflare, Akamai), y el Banco Nacional corta la conexión. Abrirlos no sirve. F2 pidió abrir `journals.sagepub.com` en su pregunta 9: no ayuda.
+- Ocho sitios (seis de editoriales y repositorios de artículos, `www.npmjs.com` y el INEC) dan 403 desde el propio sitio (Cloudflare, Akamai), y el Banco Nacional corta la conexión. Abrirlos no sirve. F2 pidió abrir `journals.sagepub.com` en su pregunta 9: no ayuda.
 - `baccredomatic.com`, `itunes.apple.com` y `www.facebook.com` figuraban como «respondieron» en la lista del 5 oct (era una lista mecánica). Hoy están cerrados.
 - Ninguno de los hosts que Wilmer abrió el 6 oct figura como bloqueado en esta ronda. De los 341 cerrados, 44 ya estaban en la lista del 5 oct y siguen cerrados.
 
 ## 2. Los que más cambian la investigación (15)
 
-Ordenados por cuánto tocan decisiones de Wilmer: quién puede publicar en las tiendas, las leyes, la cultura tica, el arte de la bienvenida, Rive y Lottie. Cada host está una sola vez en el archivo: los de su misma familia están en la sección 3. Las marcas [R], [NV], [V] y [I] son las de los informes; «§» es la sección del informe del frente.
+Ordenados por cuánto tocan decisiones de Wilmer: quién puede publicar en las tiendas, las leyes, la cultura tica, el arte de la bienvenida, Rive y Lottie. Cada host tiene una sola fila en el archivo: los de su misma familia están en la sección 3. Las marcas [R], [NV], [V] y [I] son las de los informes; «§» es la sección del informe del frente.
 
 Los dos hosts que más pesan para las tiendas, `support.google.com` y `support.apple.com`, **no están acá porque ya abren con `curl`** (sección 4).
 
@@ -58,10 +58,10 @@ Los dos hosts que más pesan para las tiendas, `support.google.com` y `support.a
 |---|---|---|---|
 | 1 | `play.google` | La política de Google Play sobre servicios financieros (`/privacy-security-deception/financial-services/`): la definición de «productos y servicios financieros», la declaración de funciones financieras y qué dice de la cuenta de organización. | F7, «Quién puede publicar» (subsección 6, Google Play) y §5 (Políticas de las tiendas); F8 §4: si Google «recomienda» o «exige» cuenta de organización (hoy es una lectura por `curl` contra resúmenes [R], sin fuente primaria que se reproduzca); qué casilla de la declaración le toca a un planificador de deudas [NV]; si «asesoría personalizada» alcanza a un plan que sugiere qué deuda pagar primero [I]. Las páginas de `support.google.com` ya se leen con `curl` (sección 4): `play.google` es la política misma. |
 | 2 | `sinalevi.go.cr` | El texto oficial de leyes y decretos (Procuraduría). `pgrweb.go.cr` y `pgr.go.cr` redirigen o apuntan ahí (sección 3). | F6 §1 y §3: Decreto 37824-C (cerámica chorotega) y Leyes 7978 (art. 7) y 6683 [NV]. F8 §6: Ley 8968 y su reglamento, arts. 2, 5, 9 y 10 [NV]. F3 §2: Decreto 35867 (qué debe traer el estado de cuenta), hoy solo en una copia de terceros. Lo que se le lleva al abogado deja de ser de segunda mano; la lectura legal sigue siendo suya. |
-| 3 | `www.prodhab.go.cr` | PRODHAB (protección de datos): Ley 8968 y el registro de bases de datos. `prodhab.go.cr`, sin `www`, también está cerrado (sección 3). | F7, «Quién puede publicar» (subsección 7, qué le toca a un abogado) y §5 Huecos; F8 §6 Gaps: si hay que inscribir la base de datos (el respaldo cifrado sube paquetes) y qué significa «uso personal» cuando el desarrollador provee la app [NV]; art. 2 («uso exclusivamente interno, personal o doméstico») y art. 5 (consentimiento por escrito) [NV]. Toca la promesa de la beta (`cruces.md` 21). F7 lo marca como uno de los dos que pueden frenar la publicación. |
+| 3 | `www.prodhab.go.cr` | PRODHAB (protección de datos): Ley 8968 y el registro de bases de datos. `prodhab.go.cr`, sin `www`, también está cerrado (sección 3). | F7, «Quién puede publicar» (subsección 7, qué le toca a un abogado) y §5 Huecos; F8 §6 Gaps: si hay que inscribir la base de datos (el respaldo cifrado sube paquetes) y qué significa «uso personal» cuando el desarrollador provee la app [NV]; art. 2 («uso exclusivamente interno, personal o doméstico») y art. 5 (consentimiento por escrito) [NV]. Toca la promesa de la beta (`cruces.md` 21). F7 (pregunta 1) dice que los hosts de Google y este son los que pueden frenar la publicación. |
 | 4 | `itunes.apple.com` | La API de búsqueda de la App Store por país (Costa Rica, México, Chile): lista de apps, vendedor, categoría e ícono. | Cuatro frentes la pidieron (F2, F3, F6, F7). F7 «Quién puede publicar» §5: cuántos planificadores de deuda hay en la tienda de CR y si los publican personas o sociedades (hoy cinco fichas sueltas, «sobrevivientes»). F6 §2 y F3 §1: qué apps de CR y México usan tarro, alcancía o cerdito en el ícono; si Desdeuda es tica [NV]. Hoy se lee ficha por ficha en `apps.apple.com`, que sí abre. La lista del 5 oct la daba por abierta: hoy está cerrada. |
 | 5 | `ich.unesco.org` | La ficha de la UNESCO «Oxherding and oxcart traditions in Costa Rica». | F1 §4 y F5 §1 (carreta): el año de inscripción en la Lista Representativa (2008) frente a la proclamación de 2005, y la descripción oficial de la pintura y los estilos regionales [R]. Los dos escépticos la toparon cerrada. Sostiene o tumba el candidato «carreta» para el camino y el sticker. |
-| 6 | `crhoy.com` | La prensa tica con más pedidos de este research (cinco frentes). La nota «Costa Rica tiene un nuevo símbolo nacional: las casas de adobe y bahareque»; el informe de apps de la UCR; Monetarium; SINPE 2028. | F1 §4: fecha de sanción y artículos de la Ley 10.693, y si describe la casa como la describe Teletica («paredes gruesas, techo de teja, corredores» hoy [NV]; la casa aprobada tiene cemento y lámina). F4 §2: la base del 98 % de WhatsApp (adultos o personas con teléfono, muestra, año) [NV]. F2 §5: personajes bancarios «para niños» (Leoncitos de BAC, Monetarium) [NV]. F8 §5: SINPE 2028 y banca abierta. El texto íntegro de la ley está en `bufetedecostarica.com` (sección 3). |
+| 6 | `crhoy.com` | Una de las dos más pedidas de este research (cinco frentes; la otra es `observador.cr`). La nota «Costa Rica tiene un nuevo símbolo nacional: las casas de adobe y bahareque»; el informe de apps de la UCR; Monetarium; SINPE 2028. | F1 §4: fecha de sanción y artículos de la Ley 10.693, y si describe la casa como la describe Teletica («paredes gruesas, techo de teja, corredores» hoy [NV]; la casa aprobada tiene cemento y lámina). F4 §2: la base del 98 % de WhatsApp (adultos o personas con teléfono, muestra, año) [NV]. F2 §5: personajes bancarios «para niños» (Leoncitos de BAC, Monetarium) [NV]. F8 §5: SINPE 2028 y banca abierta. El texto íntegro de la ley está en `bufetedecostarica.com` (sección 3). |
 | 7 | `mobbin.com` | Pantallas de bienvenida reales de apps de finanzas (palabras y área de arte de adentro). Puede pedir cuenta para ver todo; no comprobado. | F1 §1: «Bienvenidas reales» [R] (Duolingo, Headspace, Finch, Nubank, Copilot, YNAB) y el hueco «sin bienvenida real vista, ni por el investigador ni por el escéptico»; sirve también para recontar las palabras de la bienvenida de hoy (47 contra 53). Los teardowns de apps están en la sección 3 (`screensdesign.com`, `lazyweb.com`, `goodux.appcues.com`, `tearthemdown.substack.com`, `craftinnovations.global`). |
 | 8 | `rive.app` | La documentación y el sitio de Rive: imágenes raster con mallas, tamaño de los runtimes, licencia y precio del editor, máquinas de estado. `help.rive.app`, `docs.rive.app` y `playground.rive.app` están en la sección 3. | F5 §7 [NV] (Rive tiene runtime nativo para iOS y Android y máquinas de estado con entradas); F6 §5 [NV] (Duolingo animaría con Rive; archivos «10 a 15 veces más chicos», cifras de quien vende Rive); F7 §3 Huecos [NV] (licencia, precio, tamaño de los runtimes). Pesa para elegir entre Rive y Lottie cuando se decida la tecnología. |
 | 9 | `lottiefiles.com` | El sitio y la documentación de Lottie: imágenes embebidas, funciones de After Effects que no soporta cada reproductor, tamaños de `.lottie`. `docs.lottiefiles.com`, `lottie.github.io`, `airbnb.io` y `dotlottie.io` están en la sección 3. | F5 §7 [NV] (Lottie con imágenes en base64 infla el JSON; lottie-ios no soporta algunas funciones; la especificación sí se leyó en `raw.githubusercontent.com` y no lista WebP); F6 §5 [NV] (comparación de tamaños); F7 §3 Huecos [NV] (documentación de `airbnb.io`). |
@@ -76,7 +76,7 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 
 ## 3. Red bloqueada, el resto
 
-326 hosts en 14 temas. Dentro de cada tema van en orden alfabético. «ídem» repite lo que dice la fila de arriba. La columna «Frentes» dice qué informes lo nombraron en su sección de hosts.
+326 hosts en 14 temas. Dentro de cada tema van en orden alfabético. La columna «Frentes» dice qué informes lo nombraron en su sección de hosts. En el tema B, F8 no separó qué buscaba en cada host del grupo de la Ley 8968: esas filas dicen solo «Ley 8968».
 
 ### A. Tiendas, políticas y sistemas operativos (13)
 
@@ -84,9 +84,9 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 |---|---|---|
 | `bugfender.com` | resumen de los cambios de política de Play de 2024 | F7 |
 | `developer-mdn.apple.com` | espejo de la guía de diseño de Apple (ajustes) | F3 |
-| `developer.huawei.com` | ídem (Huawei) | F7 |
+| `developer.huawei.com` | alarmas y avisos con ahorro de batería agresivo (Huawei) | F7 |
 | `developers.google.com` | ahorro de WebP frente a PNG y JPEG (F1); verificación de ámbitos de Gmail (F8) | F1, F8 |
-| `dontkillmyapp.com` | ídem (Samsung, Xiaomi, Huawei) | F7, F8 |
+| `dontkillmyapp.com` | alarmas y avisos con ahorro de batería agresivo (Samsung, Xiaomi, Huawei) | F7, F8 |
 | `groups.google.com` | correo de la actualización de política de Play de julio de 2024 | F7 |
 | `idmsa.apple.com` | formulario de FinanceKit (pide iniciar sesión en Apple); F8 dijo que no estaba bloqueado, la red dice que sí | F8 |
 | `macrumors.com` | fecha de salida de iOS 27 (se usó la página de lanzamientos de Apple) | F7 |
@@ -105,31 +105,31 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | `bufetedecostarica.com` | facsímil del texto íntegro de la Ley 10.693 (casa de adobe y bahareque); Ley 8968 (F8) | F1, F8 |
 | `cdn.nestjs.wipolex.wji.prd.web1.wipo.int` | WIPO Lex: textos de leyes | F6 |
 | `cijulenlinea.ucr.ac.cr` | textos de leyes y decretos (CIJUL) | F6 |
-| `consentstack.io` | ídem | F8 |
+| `consentstack.io` | Ley 8968 | F8 |
 | `costarica.eregulations.org` | trámites y regulaciones (marcas) | F6 |
-| `devmep.mep.go.cr` | ídem | F8 |
+| `devmep.mep.go.cr` | Ley 8968 | F8 |
 | `es.wikisource.org` | texto de las leyes | F6 |
 | `faolex.fao.org` | textos de leyes (FAOLEX) | F6 |
-| `iapp.org` | ídem | F8 |
-| `micitt.go.cr` | ídem | F8 |
+| `iapp.org` | Ley 8968 | F8 |
+| `micitt.go.cr` | Ley 8968 | F8 |
 | `patentscope.wipo.int` | búsqueda de patentes y diseños de la OMPI | F6 |
 | `pgr.go.cr` | Ley 8968 y su reglamento (F8 no separó qué buscaba en cada host) | F8 |
 | `pgrweb.go.cr` | redirige a `sinalevi.go.cr`: leyes 7978 y 6683, decretos 35867 y 37824-C | F3, F6 |
 | `prodhab.go.cr` | Ley 8968 y registro de bases de datos (sin `www`) | F8 |
 | `proyectos.conare.ac.cr` | texto del proyecto de ley 24.429 (F8); textos de leyes y del decreto 37824-C (F6) | F6, F8 |
-| `pwc.com` | ídem (resumen de la ley por una consultora) | F8 |
-| `scielo.sa.cr` | ídem (revista) | F8 |
-| `sutel.go.cr` | ídem | F8 |
-| `tse.go.cr` | ídem | F8 |
+| `pwc.com` | Ley 8968 (resumen de la ley por una consultora) | F8 |
+| `scielo.sa.cr` | Ley 8968 (revista) | F8 |
+| `sutel.go.cr` | Ley 8968 | F8 |
+| `tse.go.cr` | Ley 8968 | F8 |
 | `www.asamblea.go.cr` | texto de las leyes y expedientes | F6 |
 | `www.copyright.gov` | informe de la Oficina de Derechos de Autor de EE. UU. sobre obras hechas con modelos de imagen | F6 |
 | `www.leybook.com` | copia del reglamento de tarjetas y del decreto 35867 | F3 |
 | `www.leyes.go.cr` | texto de las leyes | F6 |
 | `www.mag.go.cr` | Ley 7978 en PDF (MAG) | F6 |
-| `www.ompi.int` | ídem (versión en español de la OMPI) | F6 |
+| `www.ompi.int` | texto de las leyes 7978 y 6683; búsqueda de marcas (versión en español de la OMPI) | F6 |
 | `www.rnpdigital.com` | Registro Nacional digital (marcas) | F6 |
 | `www.wipo.int` | texto de las leyes 7978 y 6683; búsqueda de marcas | F6 |
-| `www.wipo.org` | ídem | F6 |
+| `www.wipo.org` | texto de las leyes 7978 y 6683; búsqueda de marcas | F6 |
 
 ### C. Cultura, patrimonio e imagen de Costa Rica (23)
 
@@ -137,27 +137,27 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 |---|---|---|
 | `kimuk.conare.ac.cr` | repositorio de CONARE: «Costa Rican green exceptionality», estampillas, pulperías | F1, F5, F6 |
 | `nobrow.net` | portafolios de ilustradores ticos (Edo Brenes, Pupila) | F5 |
-| `old.lambiek.net` | ídem | F5 |
-| `pupila.co` | ídem | F5 |
+| `old.lambiek.net` | portafolios de ilustradores ticos | F5 |
+| `pupila.co` | portafolios de ilustradores ticos | F5 |
 | `repositorio.una.ac.cr` | Museo de Cultura Popular (UNA): cerámica y alcancías | F6 |
 | `repositoriotec.tec.ac.cr` | tesis del TEC sobre carretas y arquitectura en tierra y madera | F1 |
 | `revista.drclas.harvard.edu` | «Behold the Tropical Arcadia»: cómo se construyó la imagen turística | F1 |
 | `revistas.ucr.ac.cr` | crítica del «excepcionalismo verde» y del «pura vida»; carreta pintada; pulperías | F1, F5, F6 |
 | `revistas.uned.ac.cr` | estudio de la mascota «El Verdugo» (1983–2025) | F2 |
 | `revistas.utn.ac.cr` | estudios sobre «pura vida» y marca país | F5 |
-| `www.atlasobscura.com` | ídem | F5 |
+| `www.atlasobscura.com` | notas sobre la carreta | F5 |
 | `www.britannica.com` | notas sobre la carreta | F5 |
 | `www.dircultura.go.cr` | Dirección de Cultura (MCJ): documento sobre boyeo y carreta | F1 |
 | `www.ice.go.cr` | imagen turística oficial | F5 |
 | `www.kerwa.ucr.ac.cr` | catálogo de ilustración científica | F5 |
-| `www.loc.gov` | ídem | F5 |
-| `www.madc.cr` | ídem | F5 |
+| `www.loc.gov` | notas sobre la carreta | F5 |
+| `www.madc.cr` | textos oficiales sobre ilustración, historieta y patrimonio | F5 |
 | `www.mep.go.cr` | «Diseños con identidad cultural» (jul. 2026), inspirado en la carreta | F1 |
 | `www.musarco.go.cr` | textos oficiales sobre ilustración, historieta y patrimonio | F5 |
-| `www.museocultura.una.ac.cr` | ídem | F6 |
-| `www.museosdelbancocentral.org` | ídem | F5 |
+| `www.museocultura.una.ac.cr` | Museo de Cultura Popular (UNA): cerámica y alcancías | F6 |
+| `www.museosdelbancocentral.org` | textos oficiales sobre ilustración, historieta y patrimonio | F5 |
 | `www.ucr.ac.cr` | estudios de la UCR sobre cerámica y alcancías | F6 |
-| `www.visitcostarica.com` | ídem | F5 |
+| `www.visitcostarica.com` | imagen turística oficial | F5 |
 
 ### D. Prensa de Costa Rica y sus imágenes (23)
 
@@ -184,8 +184,8 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | `www.latercera.com` | prensa de Chile: nombres regionales de la alcancía y fotos de chanchitos | F6 |
 | `www.repretel.com` | pabellón de Costa Rica en Ciudad de México | F5 |
 | `www.revistaeyn.com` | notas sobre Holalola y Lizano | F5 |
-| `www.ticotimes.net` | ídem | F5 |
-| `www.timeoutmexico.mx` | ídem | F5 |
+| `www.ticotimes.net` | notas sobre la carreta y chanchitos | F5 |
+| `www.timeoutmexico.mx` | pabellón de Costa Rica en Ciudad de México | F5 |
 
 ### E. Bancos ticos, pagos y banca abierta (14)
 
@@ -197,7 +197,7 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | `cdn.agilitycms.com` | folleto «Super Club» de Scotiabank CR: orden en que se aplica un pago | F3 |
 | `davibank.cr` | avisos de DAVIbank | F8 |
 | `davivienda.cr` | avisos de Davivienda | F8 |
-| `fiskil.com` | ídem | F8 |
+| `fiskil.com` | banca abierta y SINPE | F8 |
 | `promerica.fi.cr` | folleto de tarjetas y reglamentos («abono extraordinario»); avisos de Promerica | F3, F8 |
 | `somos.bancobcr.com` | blog del BCR sobre pago mínimo y abono | F3 |
 | `tilopay.com` | banca abierta y SINPE (prensa y datos) | F8 |
@@ -211,18 +211,18 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | Host | Qué abre | Frentes |
 |---|---|---|
 | `apt.izzysoft.de` | repositorio de apps Android | F8 |
-| `getfinny.app` | ídem | F8 |
+| `getfinny.app` | Atajos y pagos automáticos | F8 |
 | `help.finerd.ai` | campos de «Transacción» y ayuda de finerd | F8 |
 | `help.monarch.com` | ayuda de Monarch: metas de pago de deuda y cuentas manuales | F3 |
 | `help.travel-spend.com` | Atajos y pagos automáticos | F8 |
-| `new.bluecoinsapp.com` | ídem | F8 |
+| `new.bluecoinsapp.com` | Bluecoins: captura desde notificaciones | F8 |
 | `onesignal.com` | avisos en la app | F8 |
 | `ram.bluecoinsapp.com` | Bluecoins: captura desde notificaciones | F8 |
 | `support.budgetbakers.com` | Wallet de BudgetBakers | F8 |
 | `support.ynab.com` | ayuda de YNAB: cuentas de préstamo, interés calculado y su corrección | F3 |
 | `undebt.it` | Undebt.it: cómo se anota un pago y cómo trata los intereses | F3 |
 | `www.debtpayoffplanner.com` | cómo registra un pago Debt Payoff Planner (capital y estimación del plan) | F3 |
-| `www.idropnews.com` | ídem | F8 |
+| `www.idropnews.com` | Atajos y pagos automáticos | F8 |
 | `www.undebt.it` | si Undebt.it tiene app nativa y quién la opera | F7 |
 
 ### G. Animación y tecnología para la app nativa (26)
@@ -230,7 +230,7 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | Host | Qué abre | Frentes |
 |---|---|---|
 | `airbnb.io` | documentación de Lottie (Airbnb) | F5, F6, F7 |
-| `api.flutter.dev` | ídem | F7 |
+| `api.flutter.dev` | documentación de Flutter | F7 |
 | `blog.jetbrains.com` | anuncio de Compose Multiplatform 1.8.0 estable en iOS (número y fecha) | F7 |
 | `callstack.com` | comparación de Lottie y Rive (tamaños, Metal y Core Animation) | F6 |
 | `calmtech.com` | principios de tecnología calmada | F4 |
@@ -243,9 +243,9 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | `docs.netlify.com` | funciones programadas: límites y cron | F3 |
 | `docs.rive.app` | documentación de Rive | F6 |
 | `dotlottie.io` | formato dotLottie | F7 |
-| `expo.dev` | ídem | F7 |
+| `expo.dev` | documentación de Expo | F7 |
 | `firt.dev` | notas de compatibilidad de PWA (Firtman) | F4 |
-| `flutter.dev` | ídem | F7 |
+| `flutter.dev` | documentación de Flutter | F7 |
 | `help.rive.app` | ayuda de Rive (imágenes con mallas, tamaños, licencia) | F5, F7 |
 | `ionic.io` | documentación de Ionic | F7 |
 | `lottie.github.io` | especificación y documentación de Lottie | F5, F7 |
@@ -254,28 +254,28 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | `react.dev` | documentación de React | F7 |
 | `reactnative.dev` | documentación de React Native | F7 |
 | `spine.esotericsoftware.com` | animación 2D con capas | F7 |
-| `www.jetbrains.com` | ídem | F7 |
+| `www.jetbrains.com` | anuncio de Compose Multiplatform 1.8.0 estable en iOS | F7 |
 
 ### H. Bienvenidas reales y sistemas de diseño (17)
 
 | Host | Qué abre | Frentes |
 |---|---|---|
 | `atlassian.design` | reglas de ilustración en modales | F1 |
-| `carbondesignsystem.com` | ídem | F1 |
+| `carbondesignsystem.com` | reglas de ilustración en modales | F1 |
 | `craftinnovations.global` | bienvenidas de apps, entre ellas Nubank | F1 |
-| `goodux.appcues.com` | ídem | F1 |
-| `horizon.servicenow.com` | ídem | F1 |
+| `goodux.appcues.com` | bienvenidas de apps | F1 |
+| `horizon.servicenow.com` | reglas de ilustración en modales | F1 |
 | `lazyweb.com` | bienvenidas de apps (palabras y arte reales) | F1 |
 | `m3.material.io` | Material 3: hojas inferiores, diálogos, indicadores de progreso, tarjetas | F1, F3, F7 |
-| `material.io` | ídem | F7 |
-| `medium.com` | ídem | F2 |
+| `material.io` | Material 3: hojas inferiores, diálogos, indicadores de progreso, tarjetas | F7 |
+| `medium.com` | casos de diseño | F2 |
 | `primer.style` | barra de progreso del sistema de diseño de GitHub (alturas) | F3 |
 | `screensdesign.com` | bienvenidas de Duolingo y Finch (palabras y arte reales de adentro) | F1 |
 | `tearthemdown.substack.com` | bienvenida de Headspace (carrusel de ventajas y 17 pasos) | F1 |
 | `uxdesign.cc` | casos de diseño | F2 |
 | `w3c.github.io` | WCAG 2.2: los mismos «Understanding» | F3 |
 | `www.interaction-design.org` | diseño | F2 |
-| `www.smashingmagazine.com` | ídem | F2 |
+| `www.smashingmagazine.com` | casos de diseño | F2 |
 | `www.w3.org` | WCAG 2.2: animación (2.3.3, 2.2.2) y contraste de 1.4.11 / tamaño de 2.5.8 | F2, F3 |
 
 ### I. Mascotas y marcas: prensa, redes y empresas (58)
@@ -283,63 +283,63 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | Host | Qué abre | Frentes |
 |---|---|---|
 | `americanbanker.com` | Charlie: pingüino, tono, fecha, tracción y si sigue activa | F2, F6 |
-| `api.vam.ac.uk` | ídem | F6 |
+| `api.vam.ac.uk` | cerdos de NatWest, mascotas de bancos y pato de Aflac | F6 |
 | `blog.duolingo.com` | racha, avisos y cifras propias de Duo (2,4 y 3,6 veces con racha de 7 días); si anima con Rive | F2, F6 |
-| `blog.hubspot.com` | ídem | F6 |
-| `campaignlive.com` | ídem | F6 |
+| `blog.hubspot.com` | estrategia social de Duolingo y otras marcas | F6 |
+| `campaignlive.com` | estrategia social de Duolingo y otras marcas | F6 |
 | `chocale.cl` | Juemes, el perro de Fintual: fecha, qué publica, qué vende | F6 |
-| `collections.hampshireculture.org.uk` | ídem (cerdos de NatWest) | F6 |
-| `collectusall.substack.com` | ídem | F6 |
-| `digiday.com` | ídem | F6 |
-| `fabrikbrands.com` | ídem | F6 |
+| `collections.hampshireculture.org.uk` | cerdos de NatWest, mascotas de bancos y pato de Aflac (cerdos de NatWest) | F6 |
+| `collectusall.substack.com` | cerdos de NatWest, mascotas de bancos y pato de Aflac | F6 |
+| `digiday.com` | estrategia social de Duolingo y otras marcas | F6 |
+| `fabrikbrands.com` | cerdos de NatWest, mascotas de bancos y pato de Aflac | F6 |
 | `feedbagel.com` | FinKitty: si de verdad tiene mascota y deuda | F2 |
 | `finchcare.com` | Finch (sitio de la app) | F2 |
-| `finkitty.com` | ídem | F2 |
+| `finkitty.com` | FinKitty: si de verdad tiene mascota y deuda | F2 |
 | `habitica.com` | Habitica (sitio de la app) | F2 |
-| `hbr.org` | ídem | F2 |
-| `hunted.space` | ídem | F2 |
-| `inverse.com` | ídem | F2, F6 |
+| `hbr.org` | prensa sobre Duo, Cleo y Finch | F2 |
+| `hunted.space` | FinKitty: si de verdad tiene mascota y deuda | F2 |
+| `inverse.com` | Charlie: pingüino, tono, fecha, tracción y si sigue activa | F2, F6 |
 | `investors.duolingo.com` | cartas a accionistas de Duolingo | F2 |
-| `kvia.com` | ídem | F6 |
+| `kvia.com` | cerdos de NatWest, mascotas de bancos y pato de Aflac | F6 |
 | `mwm.ai` | ficha de «Owed+» (mascota «Gus», cerdito, deudas entre personas) | F2 |
-| `nubank.com.br` | ídem | F6 |
+| `nubank.com.br` | sitios de marcas financieras: si usan personaje | F6 |
 | `research.duolingo.com` | investigación de Duolingo | F2 |
 | `sifted.eu` | artículo sobre los comediantes que escriben a Cleo | F2 |
 | `stories.logrocket.com` | «cortisol UI» | F2 |
 | `system1group.com` | estudios de mascotas y confianza (Wood) | F6 |
-| `thefinancialbrand.com` | ídem | F6 |
+| `thefinancialbrand.com` | cerdos de NatWest, mascotas de bancos y pato de Aflac | F6 |
 | `thefinanser.com` | cerdos de NatWest, mascotas de bancos y pato de Aflac | F6 |
-| `thehustle.co` | ídem | F6 |
-| `www.aol.com` | ídem | F2 |
-| `www.badcredit.org` | ídem | F2 |
+| `thehustle.co` | estrategia social de Duolingo y otras marcas | F6 |
+| `www.aol.com` | Charlie: pingüino, tono, fecha, tracción y si sigue activa | F2 |
+| `www.badcredit.org` | Charlie: pingüino, tono, fecha, tracción y si sigue activa | F2 |
 | `www.bbc.com` | prensa sobre Duo, Cleo y Finch | F2 |
-| `www.builtinsf.com` | ídem | F2 |
-| `www.businessinsider.com` | ídem | F2 |
-| `www.businesswire.com` | ídem | F6 |
+| `www.builtinsf.com` | Charlie: pingüino, tono, fecha, tracción y si sigue activa | F2 |
+| `www.businessinsider.com` | prensa sobre Duo, Cleo y Finch | F2 |
+| `www.businesswire.com` | Charlie: pingüino, tono, fecha, tracción y si sigue activa | F6 |
 | `www.deceptive.design` | catálogo de patrones engañosos («confirmshaming») | F2 |
 | `www.duolingo.com` | Duolingo (sitio): eficacia y ciencia | F2 |
-| `www.finextra.com` | ídem | F2 |
+| `www.finextra.com` | Charlie: pingüino, tono, fecha, tracción y si sigue activa | F2 |
 | `www.fintechfutures.com` | «Debt, shame, and the promise of AI» | F2 |
 | `www.forestapp.cc` | Forest (sitio de la app) | F2 |
 | `www.ftc.gov` | comunicado de Cleo (17 millones de dólares) | F2 |
 | `www.globenewswire.com` | Duolingo: usuarios activos de 2026 | F2 |
-| `www.goodmans.ca` | ídem | F2 |
+| `www.goodmans.ca` | Charlie: pingüino, tono, fecha, tracción y si sigue activa | F2 |
 | `www.meetcleo.com` | Cleo (sitio de la app) | F2 |
 | `www.meltwater.com` | cifras de la campaña «Duo ha muerto» | F2 |
 | `www.mercadopago.com` | sitios de marcas financieras: si usan personaje | F6 |
-| `www.modip.ac.uk` | ídem | F6 |
+| `www.modip.ac.uk` | cerdos de NatWest, mascotas de bancos y pato de Aflac | F6 |
 | `www.natwest.com` | NatWest (sitio) | F6 |
-| `www.npr.org` | ídem | F2 |
-| `www.nubank.com.br` | ídem | F2 |
-| `www.nubank.com.mx` | ídem | F6 |
+| `www.npr.org` | prensa sobre Duo, Cleo y Finch | F2 |
+| `www.nubank.com.br` | sitios de marcas financieras: si usan personaje | F2 |
+| `www.nubank.com.mx` | sitios de marcas financieras: si usan personaje | F6 |
 | `www.sec.gov` | cartas a accionistas de Duolingo: usuarios activos de 2026 | F2 |
 | `www.thedrum.com` | estrategia social de Duolingo y otras marcas | F6 |
-| `www.theguardian.com` | ídem (F2 creyó que solo la herramienta de lectura lo rechazaba: la red también) | F2 |
-| `www.theverge.com` | ídem | F2 |
-| `www.uala.com.ar` | ídem | F6 |
-| `www.warc.com` | ídem (campañas con personaje y cuota de mercado) | F6 |
-| `www.wired.com` | ídem | F2 |
-| `www.wral.com` | ídem | F6 |
+| `www.theguardian.com` | prensa sobre Duo, Cleo y Finch (F2 creyó que solo la herramienta de lectura lo rechazaba: la red también) | F2 |
+| `www.theverge.com` | prensa sobre Duo, Cleo y Finch | F2 |
+| `www.uala.com.ar` | sitios de marcas financieras: si usan personaje | F6 |
+| `www.warc.com` | cerdos de NatWest, mascotas de bancos y pato de Aflac (campañas con personaje y cuota de mercado) | F6 |
+| `www.wired.com` | prensa sobre Duo, Cleo y Finch | F2 |
+| `www.wral.com` | cerdos de NatWest, mascotas de bancos y pato de Aflac | F6 |
 
 ### J. Estudios sobre deuda, vergüenza, confianza y personajes (48)
 
@@ -352,70 +352,70 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | `ejournal-social.upi.edu` | confianza visual en apps fintech de Indonesia | F1 |
 | `emerald.com` | Pitardi y otros: texto completo | F2 |
 | `faculty.wharton.upenn.edu` | Dai, Milkman y Riis (empezar de cero) | F2 |
-| `games.jmir.org` | ídem | F2 |
+| `games.jmir.org` | revistas científicas | F2 |
 | `journal.asia.edu.tw` | estudios de mascotas y confianza | F6 |
 | `journals.plos.org` | revistas científicas | F2 |
-| `jsm.ut.ac.ir` | ídem | F6 |
+| `jsm.ut.ac.ir` | estudios de mascotas y confianza | F6 |
 | `library.iated.org` | qué es exactamente «PENG2020AME» | F2 |
 | `makeabilitylab.cs.washington.edu` | PDF de UbiFit Garden (CHI 2008) | F1 |
-| `mhealth.jmir.org` | ídem | F2 |
+| `mhealth.jmir.org` | revistas científicas | F2 |
 | `msbfile03.usc.edu` | PDF de Nunes y Drèze (progreso regalado) | F1 |
 | `pages.stern.nyu.edu` | Hershfield (futuro yo), PDF | F2 |
 | `proceedings.emac-online.org` | Zehnle y Hildebrand | F2 |
 | `repository.lib.ncsu.edu` | Michnowicz, Despain y Gorham (2016): el voseo por edad y contexto | F2 |
 | `repository.lsu.edu` | Garretson y Niedrich (2004): rasgos del personaje y confianza | F2, F6 |
 | `research.chalmers.se` | autoetnografía de 9 meses con una mascota de autocuidado (Finch) | F2 |
-| `research.hanken.fi` | ídem | F2 |
+| `research.hanken.fi` | Pitardi y otros: texto completo | F2 |
 | `tawannadillahunt.com` | PDF del oso polar virtual (Dillahunt) | F2 |
-| `udspace.udel.edu` | ídem | F2 |
+| `udspace.udel.edu` | Silverman y Barasch | F2 |
 | `wealthprofessional.ca` | Moorhouse y otros (prensa) | F2 |
-| `winnipeg.ctvnews.ca` | ídem | F2 |
+| `winnipeg.ctvnews.ca` | Moorhouse y otros | F2 |
 | `wlu.ca` | comunicado sobre estigma de la deuda y apoyo entre pares | F2 |
 | `www.arxiv.org` | `arxiv.org/abs/2204.10858` (el buscador lo traía junto a confianza e interfaces) | F1 |
 | `www.bostonfed.org` | «The Gamification Effect» (Reserva Federal de Boston) | F2 |
-| `www.cambridge.org` | ídem | F2 |
+| `www.cambridge.org` | revistas científicas | F2 |
 | `www.cfpb.gov` | deuda y salud mental | F2 |
 | `www.chicagobooth.edu` | Aggarwal y McGill (personajes y marcas) | F6 |
 | `www.colorado.edu` | Silverman y Barasch (rachas rotas) | F2 |
-| `www.emerald.com` | ídem | F6 |
+| `www.emerald.com` | Pitardi y otros: texto completo | F6 |
 | `www.frontiersin.org` | estudio de agentes pedagógicos | F2 |
 | `www.ivey.uwo.ca` | Moorhouse y otros: el ~20 % preocupado, la muestra, comunitaria contra privada | F2 |
-| `www.jmir.org` | ídem | F2 |
+| `www.jmir.org` | revistas científicas | F2 |
 | `www.kellogg.northwestern.edu` | Gal y McShane (pagar primero la deuda chica); Hershfield y Roese (2015) | F2, F4 |
-| `www.mdpi.com` | ídem | F2 |
-| `www.moneyandmentalhealth.org` | ídem | F2 |
-| `www.nature.com` | ídem | F2 |
+| `www.mdpi.com` | revistas científicas | F2 |
+| `www.moneyandmentalhealth.org` | deuda y salud mental | F2 |
+| `www.nature.com` | revistas científicas | F2 |
 | `www.newyorkfed.org` | informe de juegos y capacidad financiera (Reserva Federal de Nueva York) | F2 |
-| `www.pnas.org` | ídem | F2 |
+| `www.pnas.org` | revistas científicas | F2 |
 | `www.psychologicalscience.org` | efecto de empezar de cero | F2 |
 | `www.psychologytoday.com` | Breines y Chen (autocompasión) | F2 |
-| `www.science.org` | ídem | F2 |
-| `www.stepchange.org` | ídem | F2 |
+| `www.science.org` | revistas científicas | F2 |
+| `www.stepchange.org` | deuda y salud mental | F2 |
 | `www.stern.nyu.edu` | Hershfield (futuro yo), resumen | F2 |
-| `www.tandfonline.com` | ídem | F2 |
+| `www.tandfonline.com` | revistas científicas | F2 |
 
 ### K. Estudios sobre educación financiera, números y recordatorios (20)
 
 | Host | Qué abre | Frentes |
 |---|---|---|
 | `blogs.worldbank.org` | Berg y Zia (blog) | F4 |
-| `bps.org.uk` | ídem | F4 |
+| `bps.org.uk` | efecto unidad, Peters, Stewart 2009, Bartels 2018 | F4 |
 | `business.columbia.edu` | Kivetz, Urminsky y Zheng 2006: «illusionary goal progress» | F3 |
 | `cgap.org` | gamificación y diseño para personas de bajos ingresos | F2 |
 | `csd.wustl.edu` | página del experimento de Colombia (se usó RePEc) | F3 |
 | `cutimes.com` | encuesta de 2019 sobre avisos y borrado de apps | F3 |
-| `dspace.mit.edu` | ídem | F4 |
-| `home.uchicago.edu` | ídem | F4 |
-| `povertyactionlab.org` | ídem | F4 |
+| `dspace.mit.edu` | Berg y Zia | F4 |
+| `home.uchicago.edu` | efecto unidad, Peters, Stewart 2009, Bartels 2018 | F4 |
+| `povertyactionlab.org` | Berg y Zia | F4 |
 | `repository.essex.ac.uk` | Navarro-Martinez y otros (2011): el abstract original | F4 |
 | `repository.tilburguniversity.edu` | efecto unidad, Peters, Stewart 2009, Bartels 2018 | F4 |
 | `researchonline.lse.ac.uk` | Drexler, Fischer y Schoar (PDF) | F4 |
 | `ssir.org` | Financial Diaries: 2,2 y 2,4 meses contra 2,5 y 2,6 | F4 |
 | `static.usc.edu` | documento de trabajo del mismo experimento (WP_2015_018) | F3 |
-| `warwick.ac.uk` | ídem | F4 |
+| `warwick.ac.uk` | Stewart (2009): el resumen original y la metodología | F4 |
 | `wrap.warwick.ac.uk` | Stewart (2009): el resumen original y la metodología | F4 |
 | `www.centerforfinancialinclusion.org` | IA generativa e inclusión | F4 |
-| `www.decisionresearch.org` | ídem | F4 |
+| `www.decisionresearch.org` | efecto unidad, Peters, Stewart 2009, Bartels 2018 | F4 |
 | `www.hks.harvard.edu` | ficha del experimento de Colombia (recordatorios de ahorro) | F3 |
 | `www.netspar.nl` | Kettle y otros (se abrió en RePEc) | F4 |
 
@@ -423,16 +423,16 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 
 | Host | Qué abre | Frentes |
 |---|---|---|
-| `api.crossref.org` | ídem | F2, F4 |
-| `api.openalex.org` | ídem | F4 |
-| `api.semanticscholar.org` | ídem | F4, F6 |
-| `core.ac.uk` | ídem | F4 |
-| `doi.org` | ídem | F2, F4 |
-| `europepmc.org` | ídem | F4 |
-| `eutils.ncbi.nlm.nih.gov` | ídem (resúmenes de Galesic 2009 y Houts 2006) | F4 |
-| `openalex.org` | ídem (mismo servicio, otro nombre de host) | F2, F4 |
-| `osf.io` | ídem | F2 |
-| `ssrn.com` | ídem | F2 |
+| `api.crossref.org` | artículos y resúmenes alternativos | F2, F4 |
+| `api.openalex.org` | artículos y resúmenes alternativos | F4 |
+| `api.semanticscholar.org` | artículos y resúmenes alternativos | F4, F6 |
+| `core.ac.uk` | artículos y resúmenes alternativos | F4 |
+| `doi.org` | artículos y resúmenes alternativos | F2, F4 |
+| `europepmc.org` | artículos y resúmenes alternativos | F4 |
+| `eutils.ncbi.nlm.nih.gov` | artículos y resúmenes alternativos (resúmenes de Galesic 2009 y Houts 2006) | F4 |
+| `openalex.org` | artículos y resúmenes alternativos (mismo servicio, otro nombre de host) | F2, F4 |
+| `osf.io` | artículos y resúmenes alternativos | F2 |
+| `ssrn.com` | artículos y resúmenes alternativos | F2 |
 | `www.ebi.ac.uk` | Europe PMC (lentes de sol y confianza; Galesic y Houts) | F4, F6 |
 | `www.researchgate.net` | artículos y resúmenes alternativos | F2, F4, F5, F6 |
 
@@ -445,7 +445,7 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 | `datareportal.com` | WhatsApp, velocidad móvil y redes en Costa Rica | F4 |
 | `mobiletime.la` | encuesta MICITT (celular propio, internet móvil) | F4 |
 | `telecomlead.com` | datos de Omdia (envíos de teléfonos) | F4 |
-| `www.oecd-ilibrary.org` | ídem | F4 |
+| `www.oecd-ilibrary.org` | ficha PISA 2022 de Costa Rica | F4 |
 | `www.oecd.org` | ficha PISA 2022 de Costa Rica (educación financiera) | F1, F4 |
 | `www.speedtest.net` | velocidad móvil mediana (para pesar los 5,3 MB) | F4 |
 | `www.sutel.go.cr` | informe anual de SUTEL | F4 |
@@ -456,20 +456,20 @@ Se sacó de esta tabla, por quedar en la sección 3 con su familia: `bufetedecos
 |---|---|---|
 | `archive.org` | páginas archivadas | F2 |
 | `commons.wikimedia.org` | fotos con licencia libre (carretas, pulperías, casas de barrio, chanchitos) | F5, F6 |
-| `cookbook.openai.com` | ídem | F5 |
-| `developers.openai.com` | ídem | F5 |
+| `cookbook.openai.com` | guía oficial de prompts de imagen del fabricante del generador | F5 |
+| `developers.openai.com` | guía oficial de prompts de imagen del fabricante del generador | F5 |
 | `openai.com` | guía oficial de prompts de imagen del fabricante del generador (se resolvió con `raw.githubusercontent.com`) | F5 |
-| `pixabay.com` | ídem | F5 |
-| `platform.openai.com` | ídem | F5 |
+| `pixabay.com` | fotos libres de lugares de Costa Rica | F5 |
+| `platform.openai.com` | guía oficial de prompts de imagen del fabricante del generador | F5 |
 | `unsplash.com` | fotos libres de lugares de Costa Rica | F5 |
-| `upload.wikimedia.org` | ídem | F5, F6 |
-| `web.archive.org` | ídem | F2 |
+| `upload.wikimedia.org` | fotos con licencia libre | F5, F6 |
+| `web.archive.org` | páginas archivadas | F2 |
 | `www.behance.net` | portafolios de ilustradores y estudios ticos | F5 |
 | `www.etsy.com` | fotos de chanchitos y talleres | F6 |
 | `www.facebook.com` | cuentas de marcas | F6 |
 | `www.flickr.com` | fotos de chanchitos y talleres | F5, F6 |
 | `www.instagram.com` | portafolios y cuentas de marcas | F5, F6 |
-| `www.pexels.com` | ídem | F5 |
+| `www.pexels.com` | fotos libres de lugares de Costa Rica | F5 |
 | `www.pinterest.com` | portafolios, fotos de chanchitos y talleres | F5, F6 |
 | `www.tiktok.com` | cuentas de marcas (Duolingo y otras) | F2, F6 |
 | `www.youtube.com` | videos | F2, F6 |
