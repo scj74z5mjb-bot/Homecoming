@@ -102,3 +102,5 @@ Página mínima (`critica/chg/t.py`): un `<input>` cuyo manejador de `input` hac
 ## 9. No comprobado
 
 iPhone real (cursor, tecla de coma según la región, dictado, sugerencias de QuickType); Safari instalado; el visor de claude.ai. Las pruebas corren en el Chromium y el WebKit de Playwright.
+
+**Nota del 8 oct (commit 9f72bc7, «M (P8 b): tres números después del punto o la coma son miles en todas las monedas, no solo en colones»):** lo de arriba que dice que P8 b vale solo en colones (la fila de m-04 en §3, «Dólares: lo dice la tarea, no el spec», y el punto 5 de §8, donde `1500.505` se dejó sin probar) quedó viejo: P8 b cambió a **todas las monedas**. Wilmer lo aclaró el 8 oct (spec, «Decidido en el cierre de v7.60», punto 5): su respuesta P8 b no distingue moneda, y la restricción a colones salió de la tarea que armó el guion de v7.60. Ahora, en dólares también, «1,500» es 1,500 y no 1.50, y `v760test.py` m-03 y m-04 cambiaron a eso. Lo que esta crítica dice del dólar fue cierto para la tarea de entonces y ya no lo es; no se borra para que se vea qué se supuso.
