@@ -71,7 +71,19 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
     - «pantalla completa es la que vive pero siento que es demasiado largo, como podemos reducirlo? creo que los datos de ejemplo me quedaría mejor que los metas en una de las opciones de ajustes y yo tocarlo para que me abra otra pantalla, así me puedes mejorar y rediseñar esos ajustes».
 27. **Cajitas de las hojas: buscar otro color.** El celeste de «Sus datos» del gasto del año y de yp-3 «no me mata»; quiere opciones. En el gasto del año, «Cambiar» choca con las cajitas.
     - «gasto del año me gusta pero podemos buscar otras opciones de colores para las cajas, no me mata y el botón de cambiar está chocando».
+    - → Resuelto en el punto 29: al ver las opciones, se queda el celeste.
 28. **Flechitas en filas con botón** («Pagos de este mes»): se ven raras arriba de la pastilla. Wilmer pregunta cómo lo hacen otras apps: «¿no debería ser en la misma línea del texto pero a la derecha?».
+    - → Resuelto en el punto 29: al ver las opciones, se quedan como en M.
+29. **Lo que eligió Wilmer en el panel de la maqueta N** (8 oct, captura del panel):
+    - **Cajitas de las hojas: celeste, como en M.** El arreglo de «Cambiar» del gasto del año (44 px de alto, 6 px hasta las cajitas) se queda.
+    - **Ajustes: aj-2, la más corta.** «El recorrido» pierde su título; las filas van en una lista sin títulos; el estado del respaldo se ve al entrar.
+    - **Flechitas en «Pagos de este mes»: como en M.**
+    - **«‹ Atrás» arriba en la pantalla del respaldo: sí.**
+    - **Bienvenida: la de hoy** hasta el research nuevo (punto 30).
+    - «para lo de mis selecciones, es correcto lo que decís, cambié de opinión al verla».
+30. **Bienvenida nueva: research** (8 oct; encargo en `docs/investigacion/2026-10-08/bienvenida-viva/encargo.md`). Una escena que siempre esté corriendo, con cosas que pasan en loop, para renovar la bienvenida. Un carrito tico de los 90 que llega y se parquea, genérico, sin marca.
+    - «La B no me mata, pensemos en algo similar y dinámico. sería bueno que sea siempre un loop de cosas que pasen, como para que siempre esté corriendo. recordá que es para renovar».
+    - «lo del tercel podés hacerlo más genérico, todo bien así no hay issues, inspirarse en algo no es delito».
 22. **Rechazado:**
    - Las horas como cifra gigante en Hoy (ronda F).
    - Los «sobres» del BCR como dirección de diseño: fue un comentario, no un pedido.
@@ -88,7 +100,7 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
 - **Cajita de ahorro con ₡0:** hoy abre una lista vacía.
 - ~~**Barras de avance:** 12, 14 o 18~~ → decidido: 18 px (punto 23).
 - **¿«Ya lo pagué» (gasto del año) y «Anotar el pago» (la hoja de «Ya pagué») también en albaricoque?**
-- **Bienvenida:** opina después del research. «me gustó es ver la casa más grande, tengo el sentimiento que le falta mas arte».
+- **Bienvenida:** opina después del research. «me gustó es ver la casa más grande, tengo el sentimiento que le falta mas arte». → Research nuevo en curso (punto 30).
 - **El tarrito como compañero de la persona**, el arte nuevo del camino («el del hoodie creo que no promete tanto… algo tico no suena mal») y el dibujo chico de las hojas («hay arte muy lindo que no me gustaría perder»): van al research.
 - **¿Cajitas 2 × 2 también en Tu plata y Progreso?** Por ejemplo «Lo que te queda» y «Por semana» en Tu plata. No se han hecho: hay que preguntar.
 - **El tarrito de Progreso** sigue grande; no se recorta en franja, porque es arte aprobado y se llena por niveles.
@@ -101,7 +113,7 @@ Con las reglas decididas, a las hojas y pantallas que faltan les toca poco: sobr
 - **Arte en las hojas:** ¿sigue chico, arriba a la derecha, o va en franja como en Hoy? Recomendado: chico. Las hojas son tareas, y la franja empuja los campos hacia abajo.
 - **Barras de avance** (camino, álbum, ahorro): ¿más grandes, como la dona?
 - **«Ya pagué» en «Pagos de este mes»:** son pastillas azul claro con las mismas palabras que el botón albaricoque de Hoy. Recomendado: albaricoque, porque es la misma acción con las mismas palabras.
-- **«Atrás»:** Ajustes y Armá tu plan lo llevan arriba («‹ Atrás»); la hoja del respaldo lo lleva abajo, como botón grande. Recomendado: «‹ Atrás» arriba en todas.
+- ~~**«Atrás»**~~ → decidido para el respaldo: arriba (punto 29). Ajustes y Armá tu plan lo llevan arriba («‹ Atrás»); la hoja del respaldo lo lleva abajo, como botón grande. Recomendado: «‹ Atrás» arriba en todas.
 - **Flechitas en «Pagos de este mes»:** van pegadas al nombre de la deuda («Tarjeta BAC ›»), no en la línea de 347.
 
 ## Cómo se mide (aprendido)
