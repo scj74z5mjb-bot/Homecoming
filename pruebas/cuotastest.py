@@ -227,8 +227,8 @@ async def main():
       b5['paso1_'+nm]=await pg.evaluate("$('wCuoR').textContent")
       await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(250)
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
-    await pg.click('.wiz [data-action=wiz-more-zero]'); await pg.wait_for_timeout(150)
-    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    # cierre de v7.59 (A, 8 oct): con solo compras a cuotas Armá tu plan no pregunta cuánto más se puede pagar: del paso 1 pasa al 3 (antes: paso 2, «Nada por ahora», paso 3)
+    assert await pg.evaluate("wiz.step")==3 and await pg.evaluate("!document.getElementById('wBudget')"), await pg.evaluate("wiz.step")
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
     if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
     b5['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero/.test(s)).join(' ')")
@@ -334,13 +334,17 @@ async def main():
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       r={}
-      await pg.fill('#wBudget','0'); await pg.wait_for_timeout(200); r['paso2']=await pg.evaluate("($('wBudgetR')||{}).textContent||''")
-      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+      if await pg.evaluate("wiz.step")==2:
+        await pg.fill('#wBudget','0'); await pg.wait_for_timeout(200); r['paso2']=await pg.evaluate("($('wBudgetR')||{}).textContent||''")
+        await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      else: r['paso2']=None   # cierre de v7.59 (A, 8 oct): con solo compras a cuotas Armá tu plan no pasa por el paso 2: del 1 al 3
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
       if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
       r['step']=await pg.evaluate("wiz&&wiz.step")
       r['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero|Terminás todo/.test(s))")
       R['b6_'+caso]=r
-      assert r['step']==5 and r['paso2']==f'Pagando ₡{budget:,} al mes, terminás en 1 mes ({mes} de 2026).', r
+      solo_cuotas=caso in ('cuotas_cero','cuotas_cero_una','tarjeta_cero','control_con_saldo')   # tarjeta_cero: la tarjeta ya está en ₡0, lo único vivo son compras a cuotas
+      assert r['step']==5 and (r['paso2'] is None if solo_cuotas else r['paso2']==f'Pagando ₡{budget:,} al mes, terminás en 1 mes ({mes} de 2026).'), r
       assert all(any(x in s for s in r['paso5']) for x in esp5) and (len(esp5)>1 or not any('Terminás todo' in s for s in r['paso5'])), r
       await pg.evaluate("wiz=null;render()")
     R['errs_b6']=errs; assert not errs, errs
