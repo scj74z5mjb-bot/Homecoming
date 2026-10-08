@@ -2903,9 +2903,9 @@ function isDark(){return S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefe
    El texto de antes sale de beforeinput (o del último que dejó este oyente); tres números después del punto son miles (6l S, P8 b, en todas las monedas), salvo que el campo ya traiga céntimos.
    WebKit no dispara «change» al salir de un campo cuyo valor se reescribió en «input» (el aguinaldo se guarda con change): al salir, la app lo dispara ella si el valor cambió. Un punto que quedó al final se quita */
 {const amtF=e=>{const f=e.target;return f&&f.tagName==='INPUT'&&f.hasAttribute('data-amt')?f:null;};
-document.addEventListener('focusin',e=>{const f=amtF(e);if(f){f._av=f._cv=f.value;f._co=null;}},true);
+document.addEventListener('focusin',e=>{const f=amtF(e);if(f){f._av=f._cv=f.value;f._co=null;f._cts=f.value.indexOf('.')>=0;}},true); /* cierre de v7.60 (R3, regla 3 de M) · ¿el campo ya traía céntimos cuando lo tocaste? Se mira aquí y no en defaultValue: wizFill llena con .value y deja defaultValue vacío, y una hoja con céntimos que se reescribe entera («1,500» sobre «1,500.50») también cuenta */
 document.addEventListener('beforeinput',e=>{const f=amtF(e);if(f)f._bv=f.value;},true);
-const amtApply=(f,old,kind)=>{const r=amtEdit(old,f.value,f.selectionStart,kind,f.defaultValue.indexOf('.')<0);
+const amtApply=(f,old,kind)=>{const r=amtEdit(old,f.value,f.selectionStart,kind,!(f._cts&&String(old||'').indexOf('.')>=0));if(r.t.indexOf('.')<0)f._cts=false; /* con céntimos de un dato (regla 3 de M) un tercer número después del punto no entra; si el punto se borra o se escribe todo de nuevo, vuelve P8 b */
   if(r.t!==f.value){f.value=r.t;if(r.c<r.t.length){try{f.setSelectionRange(r.c,r.c);}catch(x){}}}f._av=f.value;};
 /* un teclado que compone los dígitos (Samsung, SwiftKey, dictado) pierde la composición si el campo se reescribe a media composición, y el texto que confirma se inserta otra vez («1234» → «12,341,234»): mientras compone, el campo no se toca; la coma se pone al terminar (compositionend) o al salir del campo */
 document.addEventListener('input',e=>{const f=amtF(e);if(!f)return;if(e.isComposing){if(f._co==null)f._co=f._bv!=null?f._bv:(f._av||'');return;}
