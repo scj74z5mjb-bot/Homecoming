@@ -60,8 +60,9 @@ async def main():
       plan=await pg.evaluate(f"(()=>{{const m={MONEY};return [...document.querySelectorAll('#planCard .wz-row')].map(r=>[r.querySelector('span').firstChild.textContent,m(r.querySelector('strong').textContent)])}})()")
       vivas=await pg.evaluate("S.debts.filter(d=>d.balance>.005).length")
       limpio=await pg.evaluate(LIMPIO)
+      parts=await pg.evaluate("monthPayments().reduce((a,x)=>a+(x.part||0),0)") # v7.59 (P6 a): una fila a medias muestra lo que falta; lo ya pagado (part) completa el pago del mes
       suma=sum(a for _,a in hoy)
-      ok_sum=suma==budget
+      ok_sum=suma+parts==budget
       ok_same=[list(x) for x in hoy]==[[n,a] for n,a,_ in mp] and (plan==hoy or vivas<2)
       ok_cero=all(v or a>0 for _,a,v in mp) and not any(n=='Tarjeta BAC' for n,_ in hoy) if k in('deuda_en_cero','casi_cero') else True
       ok_poliza=not any(n=='Carro' for n,_ in hoy) if k=='prestamo_poliza_en_cero' else True
@@ -69,11 +70,14 @@ async def main():
     R['inv1']=inv; R['inv1_ok']=all(v['ok'] for v in inv.values())
     # el texto de la suma dice la verdad: «terminás de pagar todo» solo si todo queda en cero este mes
     await estado(pg,'S.debts[2].balance=0',tb='debts')
+    txt0=await pg.evaluate("document.getElementById('planCard').textContent")
+    # v7.59 (P6 a y 6l S 8): lo que sobra solo queda libre si lo de más no tiene adónde ir (solo compras a cuotas); una tarjeta pagada a medias con la deuda del carro en cero quedaría pendiente
+    await estado(pg,'S.debts[2].balance=0;S.debts[0].type="cuotas";S.debts[0].apr=0;S.debts[0].ins=0;S.debts[1].type="cuotas";S.debts[1].apr=0;S.debts[1].ins=0;S.payments.find(p=>p.id==="p6").total=55500',tb='debts')
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
-    R['split_last_only_if_true']=('terminás de pagar todo' not in txt) and 'Tus deudas ya tienen su pago de este mes; los otros ₡215,000' in txt
+    R['split_last_only_if_true']=('terminás de pagar todo' not in txt) and 'Tus deudas ya tienen su pago de este mes; los otros ₡299,500' in txt
     # dice dónde anotar lo que sobra (Hoy A, spec 6l B.2 a): la frase nombra la puerta de Hoy y esa puerta está en Hoy con estos datos
     R['split_left_says_where']='podés anotarlos en Hoy, con «Anotar un pago extra»' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#extraCard .door')||{}).textContent||'').includes('Anotar un pago extra')")  # v7.58 · D10 and await pg.evaluate("(tab='debts',render(),true)")
-    R['libera_plan_amount']='libera ₡355,000 al mes' in txt   # 520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron
+    R['libera_plan_amount']='libera ₡355,000 al mes' in txt0   # 520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron
     await estado(pg,'S.payments.find(p=>p.id==="p6").total=400000',tb='debts')
     txt=await pg.evaluate("document.getElementById('planCard').textContent")
     R['split_over_says_why']='Suman ₡780,000: más que tu pago del mes (₡520,000)' in txt
@@ -270,7 +274,7 @@ async def main():
     R['rev_removed_debt_counts']=sum(r[1] for r in rows)==520000 and ['Tarjeta BAC',140000,True] in rows
     # céntimos: la suma no se pasa por ₡1
     await estado(pg,SIN_SEP+";S.payments.push({id:'pc',debt:'d1',date:'2026-09-05',total:55500.5,interest:17000,ins:0})")
-    R['rev_cents_sum']=await pg.evaluate("monthPayments().reduce((a,x)=>a+x.amount,0)")==520000
+    R['rev_cents_sum']=await pg.evaluate("monthPayments().reduce((a,x)=>a+x.amount+(x.part||0),0)")==520000   # v7.59 (P6 a): la tarjeta queda pendiente por lo que falta (amount) y lo ya pagado (part, redondeado) completa el pago del mes
     # la meta que ya quedó en cero pasa a la siguiente; la sugerencia de «Me cayó plata extra» es una de las opciones
     await estado(pg,SIN_SEP+";S.payments.push({id:'px',debt:'d1',date:'2026-09-20',total:620000,interest:0,ins:0,extra:true});S.debts[0].balance=0")
     await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300)
@@ -342,7 +346,7 @@ async def main():
     R['rev_wiz_all_zero']='no hay plan que armar' in s5[1]
     b2,s4,s5=await wiz("S.payments.find(p=>p.id==='p6').total=55500")
     await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
-    R['rev_wiz_rows_match_today']='pagado el 5' in s5[1] and '₡299,500' in s5[1] and await pg.evaluate("monthPayments().map(x=>x.amount).join()")=='55500,165000,299500'
+    R['rev_wiz_rows_match_today']='pagado el 15' in s5[1] and '₡84,500' in s5[1] and '₡215,000' in s5[1] and await pg.evaluate("monthPayments().map(x=>x.amount).join()")=='84500,165000,215000'   # v7.59 (P6 a): la tarjeta pagó ₡55,500 de su parte de ₡140,000 y queda pendiente por ₡84,500; el carro ya no absorbe lo que sobra
     b2,s4,s5=await wiz(SIN_SEP+";S.debts[0].balance=90000")
     R['rev_wiz_su_pago_plan']='los ₡140,000 que le pagabas' in s5[1] and 'con esto queda en cero' in s5[1]
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];save();tab='debts';render();wizOpen();wiz.debts=[{id:'b',name:'Tarjeta BCR',type:'card',balance:40000,apr:36,min:50000,due:5,ins:0}];wiz.budget=60000;wiz.method='snowball';wiz.step=5;render()"); await pg.wait_for_timeout(250)

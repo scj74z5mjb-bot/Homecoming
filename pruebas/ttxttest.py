@@ -665,7 +665,7 @@ async def q1a(nueva):
        y en ningún mes le llega plata de más (opts.hits) antes del mes en que la última deuda tuya queda en cero."""
     ctx, pg, errs = await nueva(); R = {}
     res = await pg.evaluate("""(cs)=>cs.map(([d,b])=>['snowball','avalanche'].map(m=>{const k=d.findIndex(x=>x.onb),r=rank(d,m),h=[],T=simulate(d,b,m,{trace:true}),Z=simulate(d,b,m,{hits:h});
-        const own=d.filter(x=>!x.onb).map(x=>Z.payoff[x.id]||Infinity),last=Math.max(...own);let antes=-1;h.forEach((l,j)=>{if(antes<0&&l.includes(k)&&j+1<last)antes=j+1;});
+        const own=d.filter(x=>!x.onb&&x.type!=='cuotas').map(x=>Z.payoff[x.id]||Infinity),last=Math.max(...own); /* v7.59 (6l S 8, P2 b): las compras a cuotas no reciben lo de más, así que no lo frenan: solo cuentan tus deudas que sí lo reciben */let antes=-1;h.forEach((l,j)=>{if(antes<0&&l.includes(k)&&j+1<last)antes=j+1;});
         let despues=0;h.forEach((l,j)=>{if(l.includes(k)&&j+1>=last)despues++;});
         return {primera:r[0]===k,a1:T.alloc?T.alloc[k]:null,min:d[k].min,antes,despues,vivas1:own.some(p=>p>1),ok:T.ok}}))""", escenarios())
     pri = sum(1 for r in res for x in r if x['primera'])

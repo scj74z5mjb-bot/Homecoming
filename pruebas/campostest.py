@@ -70,7 +70,7 @@ async def main():
         await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
       R['a2_malos']=malos
       for k,m in malos.items(): assert m['n']==antes['n'] and m['bal']==antes['bal'] and m['earned']==antes['earned'] and m['w'],(k,m,antes)
-      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','100000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','100000'); await pg.fill('#pInt','0'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)   # v7.59 (U2): «Intereses incluidos» trae el interés del mes; aquí se quiere todo a capital
       pagado=await pg.evaluate("S.debts[0].balance")
       await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(400)
       await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)

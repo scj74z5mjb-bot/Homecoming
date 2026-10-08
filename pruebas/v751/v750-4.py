@@ -204,7 +204,7 @@ async def main():
         # la deuda que todavía tiene «Ya pagué» este mes en Hoy (en el ejemplo, el Carro)
         did=await pg.evaluate("(document.querySelector('#view [data-action=pay]')||{dataset:{}}).dataset.id")
         assert did,'sin botón «Ya pagué» en Hoy'
-        await pg.evaluate("id=>{const d=S.debts.find(x=>x.id===id);d.balance=5e21;d.min=1e21;S.budget=mins()+100000;save();closeSheet(true);tab='today';render();}",did); await pg.wait_for_timeout(300)
+        await pg.evaluate("id=>{const d=S.debts.find(x=>x.id===id);d.balance=5e21;d.min=1e21;S.debts.forEach(x=>{if(x.id!==id)x.balance=0;});S.payments=[];S.budget=mins()+100000;save();closeSheet(true);tab='today';render();}",did); await pg.wait_for_timeout(300)   # v7.59 (P6 a): con los pagos del ejemplo la tarjeta queda pendiente por lo que falta y su botón va antes; aquí solo importa el de la deuda de 1e21
         btn=await pg.evaluate("id=>{const b=[...document.querySelectorAll('#view [data-action=pay]')].find(x=>x.dataset.id===id);if(!b)return null;b.click();return b.dataset.amount;}",did)
         await pg.wait_for_timeout(400)
         assert btn is not None,'el botón «Ya pagué» desapareció con el mínimo de 1e21'
@@ -248,7 +248,8 @@ async def main():
       await campos("shPay('dn','45000')",['pTotal','pInt','pIns'])
       await campos("shYearly('yn')",['yAmt'])
       await campos("shFund('add')",['fAmt'])
-      espera={'sSal':'950000','sHrs':'173','sEss':'400000.125','sPay':'15','sFund':'25000','eEss':'400000.125','bAmt':'15000','dBal':'620000.5','dApr':'36.485','dMin':'45000','dDue':'10','dIns':'1250.25','pTotal':'45000','pInt':'0','pIns':'1250.25','yAmt':'210000','fAmt':'','ess_guardado_sin_tocar':400000.125}
+      # v7.59 (U2): «Intereses incluidos» trae el interés del mes: ₡620,000.5 al 36,485 % = 18850,6 → ₡18,851 (Math.round); el resto de los campos, igual que antes
+      espera={'sSal':'950000','sHrs':'173','sEss':'400000.125','sPay':'15','sFund':'25000','eEss':'400000.125','bAmt':'15000','dBal':'620000.5','dApr':'36.485','dMin':'45000','dDue':'10','dIns':'1250.25','pTotal':'45000','pInt':'18851','pIns':'1250.25','yAmt':'210000','fAmt':'','ess_guardado_sin_tocar':400000.125}
       # Armá tu plan: lo de más y el ahorro al mes, como vienen de lo guardado
       await al_paso(pg,2); vistos['wBudget']=await pg.evaluate("$('wBudget').value"); espera['wBudget']=await pg.evaluate("String(wiz.more)")
       await al_paso(pg,3); vistos['wFund']=await pg.evaluate("$('wFund').value"); espera['wFund']='25000'
