@@ -114,6 +114,7 @@ with sync_playwright() as p:
     out['val'] = pg.evaluate(JS_VALORES)
     # el aguinaldo (si el ejemplo lo trae) y el nombre de la deuda mayor
     out['val']['agui'] = pg.evaluate("()=>S.aguinaldo||0")
+    out['val']['fundLogN'] = pg.evaluate("()=>fundLog().length")
     out['val']['debts'] = pg.evaluate("()=>S.debts.map(d=>({id:d.id,name:d.name,min:d.min,due:d.due,balance:d.balance,apr:d.apr,type:d.type}))")
     out['val']['yearly'] = pg.evaluate("()=>S.yearly.map(y=>({name:y.name,amount:y.amount,month:y.month}))")
     out['val']['pagos'] = pg.evaluate("()=>paysSorted().slice(0,5).map(x=>({debt:(S.debts.find(d=>d.id===x.debt)||{}).name,date:dateWords(x.date),total:x.total}))")
@@ -127,6 +128,16 @@ with sync_playwright() as p:
         pg.get_by_role('button', name=tab, exact=True).first.click(); pg.wait_for_timeout(500)
         pro[tab] = pg.evaluate("()=>document.querySelector('#app').innerText.replace(/\\n+/g,' | ')")
     out['pro'] = pro
+    # el ejemplo «justo» de la app (tight): el único que no alcanza; sirve para mostrar «No alcanza por…»
+    pg.goto('file://' + os.path.abspath(args.app)); pg.wait_for_timeout(800)
+    pg.evaluate("()=>{loadDemo('tight');S.lang='es';S.theme='light';S.toured=true;S.tips={money:true,savings:true,progress:true,debts:true,today:true};S.nameAsked=true;save(true);}")
+    pg.reload(); pg.wait_for_timeout(900)
+    pg.evaluate(JS_LIMPIAR)
+    pg.evaluate("()=>{tab='savings';render();}"); pg.wait_for_timeout(1500)
+    out['frag_tight'] = {k: pg.evaluate("(s)=>__limpiar(document.querySelector(s))", sel) for k, sel in (('moneyCard', '#moneyCard'), ('payOrder', '#payOrder'))}
+    out['frag_tight']['tip'] = pg.evaluate("()=>{const e=document.querySelector('#mnShortTip');return e?e.textContent:''}")
+    out['val_tight'] = pg.evaluate("()=>{const p=monthParts();return {left:money(freeCash()),leftN:freeCash(),inc:money(p.inc),ess:money(p.ess),debt:money(p.debt),fund:p.fund,yr:p.yr,essN:p.ess,debtN:p.debt,incN:p.inc}}")
+    out['usadas'] = sorted(set(out['usadas']) | set(pg.evaluate("()=>__usadas()")))
     b.close()
 
 # nunca queda una línea de imagen en base64 en el archivo

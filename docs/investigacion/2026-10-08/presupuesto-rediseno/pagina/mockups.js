@@ -1,0 +1,349 @@
+/* Las maquetas de cada opcion. Se incluyen dentro de plantilla.html (build.py).
+   Reglas:
+   - el marcado es el de la app v7.60 (datos-app.json lo saca de la app de verdad); lo nuevo usa las clases del lenguaje aprobado (franja, cajitas, barras de 18 px);
+   - los montos son los de loadDemo('base'); donde hace falta un monto que no existe (los grupos de lo basico, el colchon) se dice «de ejemplo»;
+   - arte: solo el que ya existe en la app. Lo que no existe va en una caja punteada con su nombre (regla 8);
+   - los textos nuevos que propone el informe salen de decisiones.json (T), asi un cambio del informe toca solo ese archivo. */
+var V=DATA.val, F=DATA.frag, FT=DATA.frag_tight, VT=DATA.val_tight, PRO=DATA.pro;
+var MINUS='−', CHEV='›', COL='₡';
+
+function T(code,id,vars){
+  var op=opOf(code),t=null;
+  if(op&&op.textos){for(var i=0;i<op.textos.length;i++){if(op.textos[i].id===id){t=op.textos[i].es;break;}}}
+  if(t===null)return '[falta el texto '+code+'/'+id+']';
+  if(vars){Object.keys(vars).forEach(function(k){t=t.split('{'+k+'}').join(vars[k]);});}
+  return esc(t);
+}
+function money(n){var s=String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,',');return COL+s;}
+function art(k,cls){return '<img data-art="'+k+'" alt=""'+(cls?' class="'+cls+'"':'')+'>';}
+function eb(t){return '<div class="eyebrow">'+t+'</div>';}
+function bigN(t,cls){return '<div class="big'+(cls?' '+cls:'')+'">'+t+'</div>';}
+function bodyP(t,cls){return '<p class="body'+(cls?' '+cls:'')+'">'+t+'</p>';}
+function neg(m){return '<span class="nw">'+MINUS+m+'</span>';}
+function rowB(lab,sub,amt,o){o=o||{};return '<button class="row-btn'+(o.ok?' ok':'')+'"><div class="name">'+lab+(sub?'<small>'+sub+'</small>':'')+'</div><div class="amt'+(o.cls?' '+o.cls:'')+'">'+amt+'</div>'+(o.nochev?'':'<span class="chev">'+CHEV+'</span>')+'</button>';}
+function card(inner,cls,id){return '<section class="card'+(cls?' '+cls:'')+(id?' i-'+id:'')+'">'+inner+'</section>';}
+function franja(artKey,inner,mod){return '<section class="card e3-hero e3-mesa'+(mod?' '+mod:'')+' i-moneyCard"><span class="e3-art" aria-hidden="true">'+art(artKey)+'</span><div class="e3-body">'+inner+'</div></section>';}
+function mini(lab,num,sub,tap){var tg=tap?'button':'section';return '<'+tg+' class="card mini"><span class="eyebrow">'+lab+'</span><span class="num">'+num+'</span><span class="sub">'+(sub||'')+'</span>'+(tap?'<span class="chev" aria-hidden="true">'+CHEV+'</span>':'')+'</'+tg+'>';}
+function duo(items,cls){return '<div class="e1-duo'+(cls?' '+cls:'')+'">'+items.join('')+'</div>';}
+function door(label,val){return '<button class="door"><span class="dl">'+label+'</span>'+(val?'<span class="val">'+val+'</span>':'')+'<span class="chev" aria-hidden="true">'+CHEV+'</span></button>';}
+function pdoor(label,cls,extra){return '<div class="p-door'+(cls?' '+cls:'')+'"><span>'+label+'</span>'+(extra||'')+'<span class="chev">'+CHEV+'</span></div>';}
+function sheet(inner){return '<div class="sheet open sheet-m"><div class="sheet-handle"></div><div>'+inner+'</div></div>';}
+function withSheet(main,sh){return '<div class="mk-dim">'+main+'</div>'+sheet(sh);}
+function caja(nombre,alto){return '<div class="noart" style="min-height:'+(alto||80)+'px">'+esc(nombre)+'</div>';}
+function bar18(pct,cls){return '<div class="bar thick'+(cls?' '+cls:'')+'"><i style="width:'+pct+'%"></i></div>';}
+function q(frag,sel){var d=document.createElement('div');d.innerHTML=frag;var e=d.querySelector(sel);return e?e.innerHTML:'';}
+function noHint(frag){return frag.replace(/<p class="hint"[^>]*>.*?<\/p>/,'');}
+function fix(h){return h.replace(/@@(\w+)@@/g,function(m,k){return (ART[k]&&ART[k].day)||'';});}
+function lrRound(vals){ /* porcentajes enteros que suman 100 (resto mayor) */
+  var tot=vals.reduce(function(a,b){return a+b;},0),raw=vals.map(function(v){return v/tot*100;}),fl=raw.map(Math.floor);
+  var rest=100-fl.reduce(function(a,b){return a+b;},0);
+  raw.map(function(r,i){return {i:i,r:r-fl[i]};}).sort(function(a,b){return b.r-a.r||a.i-b.i;}).slice(0,rest).forEach(function(o){fl[o.i]++;});
+  return fl;
+}
+
+/* los grupos de lo basico (8b, 10): nombres de la propuesta del informe, montos de ejemplo que suman lo basico del ejemplo */
+function grupos(){
+  var op=opOf('8b'),g=op&&op.extra&&op.extra.grupos||[];
+  return g;
+}
+function tabsRow(items,on){return '<div class="p-chips" aria-hidden="true">'+items.map(function(t,i){return '<span'+(i===on?' class="on"':'')+'>'+t+'</span>';}).join('')+'</div>';}
+
+/* Tu mes de la app, con cada pedazo cambiable */
+function payOrder(o){
+  o=o||{};
+  var h=noHint(F.payOrder);
+  if(o.pagadas)h=h.replace('Al mes, en total',o.pagadas);
+  if(o.porPagar)h=h.replace('Una parte cada mes',o.porPagar);
+  return h;
+}
+
+var M={};
+
+/* ===== 1 · Lo que te queda ===== */
+M['1a']=function(){
+  return franja('wallet',eb('Lo que te queda')+bigN(V.left)+bodyP(q(F.moneyCard,'.i-mnWeek')));
+};
+M['1b']=function(){
+  var main=franja('wallet',eb('Lo que te queda')+bigN(V.left))
+    +duo([mini(T('1b','mini1'),'unos '+V.week,'',1),mini(T('1b','mini2'),V.daysToPay+' días','hasta el '+V.payday,1)]);
+  var sh='<h3>'+T('1b','mini1')+'</h3>'+bodyP(T('1b','hoja'))
+    +'<div class="p-sheetrow"><div class="name">Lo que te queda</div><div class="amt">'+V.left+'</div></div>'
+    +'<div class="p-sheetrow"><div class="name">'+T('1b','mini1')+'</div><div class="amt">unos '+V.week+'</div></div>';
+  return {h:withSheet(main,sh),max:900};
+};
+M['1c']=function(){
+  return franja('wallet','<div class="p-top-row">'+eb('Lo que te queda')+'<span class="pill">'+T('1c','pastilla',{week:V.week})+'</span></div>'+bigN(V.left));
+};
+
+/* ===== 2 · Tu mes ===== */
+M['2a']=function(){return payOrder();};
+M['2b']=function(){
+  var h=payOrder().replace('<div class="eyebrow">Tu mes</div>','<div class="eyebrow">Tu mes</div>'+duo([mini(T('2b','entra'),V.inc),mini(T('2b','sale'),V.salida)],'nest'));
+  return h;
+};
+M['2c']=function(){return payOrder({pagadas:T('2c','pagadas',{n:2,m:3}),porPagar:T('2c','porpagar')});};
+
+/* ===== 3 · Rotulos ===== */
+function rotulos(cls){
+  var hoy='<section class="focus-card"><div class="eyebrow">Tu próximo pago</div><div class="big">'+V.mp[0].amountTxt+'</div><p class="body">'+V.mp[0].name+'</p><button class="btn wide">Ya pagué</button></section>';
+  var a=card(eb('Lo que te queda')+bigN(V.left));
+  var b=card(eb('Tu mes')+rowB('Te llega al mes','',V.inc)+rowB('Lo básico','Casa, comida, pasajes y recibos',neg(V.ess)));
+  var c=card(eb('Ahorro de emergencia')+bigN(V.fundBal));
+  return '<div class="'+cls+'">'+hoy+a+b+c+'</div>';
+}
+M['3a']=function(){return {h:rotulos(''),max:900};};
+M['3b']=function(){return {h:rotulos('lower'),max:900};};
+
+/* ===== 4 · Ahorro ===== */
+function fundMarks(){return q(F.fundCard,'.fundmarks')?'<div class="fundmarks">'+q(F.fundCard,'.fundmarks')+'</div>':'';}
+M['4a']=function(){return F.fundCard.replace('class="bar fundbar"','class="bar fundbar thick"');};
+M['4b']=function(){
+  var top='<span class="card-art">'+art('piggy')+'</span>'+eb('Ahorro de emergencia')+bigN(V.fundBal)+'<p class="money">'+q(F.fundCard,'.money')+'</p>'
+    +'<div class="bar fundbar thick"><i style="width:75%"></i></div>'+fundMarks();
+  return card(top)+duo([mini(T('4b','mini1'),V.months3,T('4b','mini1sub',{missing:V.missing}),1),mini(T('4b','mini2'),V.fundLogN,'',1)])
+    +'<div class="btnrow"><button class="btn soft">Agregué</button><button class="btn soft">Usé</button></div>';
+};
+M['4c']=function(){
+  var inner=eb('Ahorro de emergencia')+bigN(V.fundBal)+'<p class="money">'+q(F.fundCard,'.money')+'</p>'
+    +'<div class="bar fundbar thick"><i style="width:75%"></i></div>'+fundMarks()
+    +'<div class="runway"><span>Siguiente paso: tres meses</span><strong>'+V.months3+'</strong></div>'
+    +'<p class="body" style="margin-top:12px">'+q(F.fundCard,'p.body')+'</p>'
+    +'<div class="btnrow"><button class="btn soft">Agregué</button><button class="btn soft">Usé</button></div>'
+    +'<button class="btn soft wide small fl-open">Entradas y salidas</button>';
+  return {h:'<section class="card e3-hero e3-mesa e3-pig i-fundCard"><span class="e3-art" aria-hidden="true">'+art('piggy')+'</span><div class="e3-body">'+inner+'</div></section>',max:900};
+};
+
+/* ===== 5 · Ya pague ===== */
+M['5a']=function(){
+  var h=F.sheetMes.replace(/<p class="hint">.*?<\/p>/,'<p class="hint">'+T('5a','recordatorio')+'</p>');
+  return {h:'<div class="alb">'+sheet(h)+'</div>',max:900};
+};
+M['5b']=function(){return {h:sheet(F.sheetMes),max:900};};
+
+/* ===== 6 · Cuando no alcanza ===== */
+M['6a']=function(){return {h:FT.moneyCard+FT.payOrder.replace(/<p class="hint"[^>]*>.*?<\/p>/,''),max:900};};
+M['6b']=function(){
+  var money0=FT.moneyCard.replace(/<p class="body i-mnShortTip">.*?<\/p>/,'');
+  var ord=FT.payOrder.replace(/<p class="hint"[^>]*>.*?<\/p>/,'').replace(/<\/section>\s*$/,pdoor(T('6b','puerta'))+'</section>');
+  var sh='<h3>'+T('6b','puerta')+'</h3>'
+    +'<div class="p-sheetrow"><div class="name">'+T('6b','f1')+'</div><span class="chev">'+CHEV+'</span></div>'
+    +'<div class="p-sheetrow"><div class="name">'+T('6b','f2')+'</div><span class="chev">'+CHEV+'</span></div>'
+    +'<div class="p-sheetrow"><div class="name">'+T('6b','f3')+'</div><span class="chev">'+CHEV+'</span></div>'
+    +'<p class="hint">'+T('6b','cierre')+'</p>';
+  return {h:withSheet(money0+ord,sh),max:900};
+};
+M['6c']=function(){
+  var colchon=30000, falta=-VT.leftN-colchon;
+  var ord=FT.payOrder.replace(/<p class="hint"[^>]*>.*?<\/p>/,'');
+  ord=ord.replace(/(<div class="mn-tot)/,rowB(T('6c','imprevistos'),'',money(colchon))+'$1')
+         .replace('<span class="name">No alcanza por</span><span class="amt">'+VT.left.replace(/^₡-/,COL)+'</span>','<span class="name">No alcanza por</span><span class="amt">'+money(falta)+'</span>');
+  return {h:FT.moneyCard.replace(/<div class="big">[^<]*<\/div>/,'<div class="big">'+money(falta)+'</div>')+ord,max:900};
+};
+
+/* ===== 7 · Gastos del año y aguinaldo ===== */
+M['7a']=function(){return {h:F.yearlyCard+F.aguiCard,max:900};};
+function hojaIngreso(extra){
+  return '<h3>Te llega al mes</h3><div class="p-field"><label>Salario</label><div class="in">'+V.inc+'</div>'+extra+'</div>';
+}
+M['7b']=function(){
+  var main=F.yearlyCard;
+  var sh=hojaIngreso('<label>Monto del aguinaldo</label><div class="in">&nbsp;</div>');
+  return {h:withSheet(main,sh),max:900};
+};
+M['7c']=function(){
+  var main=F.yearlyCard;
+  var sh=hojaIngreso('<label>Monto del aguinaldo</label><div class="in">&nbsp;</div><label>'+T('7c','escolar')+'</label><div class="in">&nbsp;</div>');
+  return {h:withSheet(main,sh),max:900};
+};
+
+/* ===== 8 · Que es el PRO ===== */
+var PAREJA={ana:425000,luis:620000};
+function pareja(){
+  var a=PAREJA.ana,l=PAREJA.luis;
+  return card('<div class="eyebrow">¿Quiénes?</div><div class="seg" style="margin:0 0 10px"><div>Solo yo</div><div class="on">En pareja</div></div>'
+    +rowB('Salario','Ana · por quincena',money(a),{nochev:1})+rowB('Salario','Luis · al mes',money(l),{nochev:1}));
+}
+M['8a']=function(){
+  return tabsRow(['Armar','El mes','6 meses'],0)+pareja()
+    +card(eb('Lo básico')+rowB('Lo básico (lo que anotaste en Homecoming)','Mitad y mitad',money(V.essN),{nochev:1}))
+    +card(eb('6 meses')+'<table class="lines" style="width:100%;font-size:.875rem;border-collapse:collapse"><tr><td>nov</td><td style="text-align:right">'+V.inc+'</td><td style="text-align:right">'+V.left+'</td></tr><tr><td>dic</td><td style="text-align:right">'+V.inc+'</td><td style="text-align:right">'+V.left+'</td></tr></table>');
+};
+function filasGrupos(conBarras){
+  var g=grupos(),tot=g.reduce(function(a,x){return a+x.monto;},0);
+  return g.map(function(x){return rowB(esc(x.es),x.sub?esc(x.sub):'',money(x.monto));}).join('')
+    +'<div class="mn-tot" style="border-top:2px solid var(--line);margin-top:4px;padding-top:12px;display:flex;font-weight:700"><span class="name" style="flex:1">Lo básico</span><span class="amt">'+money(tot)+'</span></div>';
+}
+M['8b']=function(){
+  return {h:tabsRow(['Armar','El mes','6 meses'],0)+pareja()+card(eb('Lo básico, en grupos')+filasGrupos()),max:900};
+};
+M['8c']=function(){
+  var g=grupos().slice(0,5);
+  var gasto=(opOf('8c').extra||{}).gastado||[];
+  var rows=g.map(function(x,i){var gs=gasto[i]||0,p=Math.min(100,Math.round(gs/x.monto*100));
+    return '<div class="p-barrow"><div class="t"><span class="name">'+esc(x.es)+'</span><span class="amt">'+money(gs)+'</span></div><small>'+T('8c','planeado',{monto:money(x.monto)})+'</small>'+bar18(p)+'</div>';}).join('');
+  return {h:tabsRow(['Armar','El mes','6 meses'],1)+card(eb(T('8c','titulo'))+rows),max:900};
+};
+M['8d']=function(){
+  var filas=[['Armar','¿Quiénes?, lo que entra, lo que sale'],['El mes','Lo que te queda por grupo'],['Quincenas','Entra, sale y queda'],['6 meses','Diciembre y enero distintos']];
+  return tabsRow(['Armar','El mes','Quincenas','6 meses'],0)
+    +card(eb('Todo el borrador')+filas.map(function(f){return rowB(f[0],f[1],'');}).join(''))
+    +'<section class="card p-coachcard"><div class="eyebrow">Te sugiero</div><p class="body">'+esc((/TE SUGIERO \| ([^|]*)\|/.exec(PRO['El mes'])||[0,''])[1].trim())+'</p></section>'
+    +'<button class="btn wide">Descargar para Excel</button>';
+};
+
+/* ===== 9 · Quincena ===== */
+function mitades(){
+  var inc=V.incN/2, ess=V.essN/2, yr=V.yrN/2, deb1=0,deb2=0;
+  V.debts.forEach(function(d){var m=V.mp.filter(function(x){return x.id===d.id;})[0];var amt=m?m.amount:d.min;if(d.due<=15)deb1+=amt;else deb2+=amt;});
+  var s1=ess+deb1+yr, s2=ess+deb2+yr+V.fundMoN;
+  return {inc:inc,ess:ess,yr:yr,deb1:deb1,deb2:deb2,q1:inc-s1,q2:inc-s2};
+}
+M['9a']=function(){
+  var m=mitades();
+  function bloque(t,deb,fund,q){
+    return '<div class="p-split"><div class="hd">'+t+'</div>'
+      +rowB('Te llega','',money(m.inc),{nochev:1})
+      +rowB('Lo básico','',neg(money(m.ess)))
+      +rowB('Tus deudas','',neg(money(deb)))
+      +(fund?rowB('Apartá tu ahorro de emergencia','',neg(money(V.fundMoN))):'')
+      +rowB('Gastos del año','',neg(money(m.yr)))
+      +'<div class="tot"><span>Lo que te queda</span><span>'+money(q)+'</span></div></div>';
+  }
+  var hoja=hojaIngreso('<div class="p-sheetrow" style="padding:10px 0"><div class="name">'+T('9a','toggle')+'</div><span class="pill">Sí</span></div>');
+  var tu='<section class="card i-payOrder">'+eb('Tu mes')+bloque(T('9a','q1'),m.deb1,false,m.q1)+bloque(T('9a','q2'),m.deb2,true,m.q2)+'</section>';
+  return {h:withSheet(tu,hoja),max:1200};
+};
+M['9b']=function(){
+  var nums=/Del 1 al 15 \| Entra\s+(\S+) \| Sale\s+(\S+) \| Queda\s+(\S+) \| Del 16 al fin de mes \| Entra\s+(\S+) \| Sale\s+(\S+) \| Queda\s+(\S+)/.exec(PRO['Quincenas']);
+  var n=nums||[];
+  function bloque(t,e,s,qq,aviso){
+    return '<div class="p-split"><div class="hd">'+t+'</div>'+rowB('Entra','',e,{nochev:1})+rowB('Sale','',s,{nochev:1})
+      +'<div class="tot"><span>Queda</span><span>'+qq+'</span></div>'+(aviso?'<p class="body" style="margin-top:8px">'+aviso+'</p>':'')+'</div>';
+  }
+  var falta=n[3]?n[3].replace(/^−/,''):'';
+  return tabsRow(['Armar','El mes','Quincenas','6 meses'],2)
+    +card(eb('Por quincena')+bloque('Del 1 al 15',n[1],n[2],n[3],T('9b','aviso',{amount:falta}))+bloque('Del 16 al fin de mes',n[4],n[5],n[6]));
+};
+M['9c']=function(){
+  return {h:'<div style="opacity:.55">'+payOrder()+'</div>'+caja('Sin cambios: la quincena espera a la beta',70),max:900};
+};
+
+/* ===== 10 · El mes del PRO ===== */
+function listaMes(conBarras){
+  var g=grupos(),inc=V.incN;
+  var filas=[];
+  filas.push({n:'Entra',m:V.incN,pos:true});
+  g.forEach(function(x){filas.push({n:x.es,m:x.monto});});
+  filas.push({n:'Deudas',m:V.debtN});
+  filas.push({n:'Ahorro',m:V.fundMoN});
+  filas.push({n:T('10a','apartado'),m:V.yrN});
+  var h='';
+  filas.forEach(function(f){
+    if(conBarras&&!f.pos){
+      var p=f.m/inc*100;
+      h+='<div class="p-barrow"><div class="t"><span class="name">'+esc(f.n)+'</span><span class="amt">'+neg(money(f.m))+'</span><span class="pc">'+(p<1?'<1':Math.round(p))+' %</span></div>'+bar18(Math.max(1,p).toFixed(1))+'</div>';
+    }else{
+      h+=rowB(esc(f.n),'',f.pos?money(f.m):neg(money(f.m)));
+    }
+  });
+  h+='<div class="mn-tot" style="display:flex;border-top:2px solid var(--line);margin-top:4px;padding-top:12px;font-weight:700"><span class="name" style="flex:1">Te queda</span><span class="amt">'+V.left+'</span></div>';
+  return h;
+}
+M['10a']=function(){
+  return {h:tabsRow(['Armar','El mes','6 meses'],1)+card('<div class="eyebrow">El mes</div><div class="big" style="margin-top:0">'+V.left+'</div><p class="money" style="margin-bottom:6px">Te queda</p>'+listaMes(false)),max:1000};
+};
+M['10b']=function(){
+  return {h:tabsRow(['Armar','El mes','6 meses'],1)+card('<div class="eyebrow">El mes</div><div class="big" style="margin-top:0">'+V.left+'</div><p class="money" style="margin-bottom:6px">Te queda</p>'+listaMes(true)),max:1100};
+};
+function ringSVG(parts,centro){
+  var R=64,C=2*Math.PI*R,GAP=2,tot=parts.reduce(function(a,x){return a+x.v;},0),pct=lrRound(parts.map(function(x){return x.v;}));
+  var fr=parts.map(function(x){return Math.max(x.v/tot,.015);}),fs=fr.reduce(function(a,b){return a+b;},0),acc=0,s='';
+  parts.forEach(function(x,k){
+    var f=fr[k]/fs,len=Math.max(1,f*C-GAP),off=-acc*C,mid=(acc+f/2)*2*Math.PI;acc+=f;
+    var sn=Math.sin(mid),cs=Math.cos(mid),anc=sn>.35?'start':sn<-.35?'end':'middle',lr=anc==='middle'?86:81;
+    s+='<circle cx="125" cy="95" r="'+R+'" fill="none" stroke="var(--ring-'+(k+1)+')" stroke-width="22" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+off.toFixed(2)+'" transform="rotate(-90 125 95)"/>';
+    if(x.v/tot>=.08)s+='<text x="'+(125+lr*sn).toFixed(1)+'" y="'+(95-lr*cs+4).toFixed(1)+'" text-anchor="'+anc+'" class="ring-pct">'+pct[k]+'%</text>';
+  });
+  s+='<text x="125" y="93" text-anchor="middle" class="ring-tot" style="font-size:16px">'+V.inc+'</text><text x="125" y="110" text-anchor="middle" class="ring-sub">'+centro+'</text>';
+  return {svg:'<svg class="ring" viewBox="0 0 250 190" aria-hidden="true">'+s+'</svg>',pct:pct};
+}
+M['10c']=function(){
+  var g=grupos(),casa=0,comida=0;
+  g.forEach(function(x){if(/Casa/.test(x.es))casa+=x.monto;else if(/Comida/.test(x.es))comida+=x.monto;});
+  var tot=g.reduce(function(a,x){return a+x.monto;},0);
+  var parts=[{n:'Deudas',v:V.debtN},{n:'Casa',v:casa},{n:'Comida',v:comida},{n:T('10c','resto'),v:tot-casa-comida},{n:T('10c','ahorros'),v:V.fundMoN+V.yrN},{n:'Te queda',v:V.leftN}];
+  var r=ringSVG(parts,T('10c','centro'));
+  var legend=parts.map(function(x,i){return '<button class="row-btn"><span class="ring-dot" style="background:var(--ring-'+(i+1)+')"></span><div class="name">'+esc(x.n)+'<small>'+r.pct[i]+' %</small></div><div class="amt">'+money(x.v)+'</div></button>';}).join('');
+  var main=tabsRow(['Armar','El mes','6 meses'],1)+card('<div class="eyebrow">El mes</div><div class="big" style="margin-top:0">'+V.left+'</div>'+pdoor(T('10c','puerta')));
+  var sh='<h3>'+T('10c','puerta')+'</h3><div class="p-donut">'+r.svg+'</div><div class="p-legend">'+legend+'</div>';
+  return {h:withSheet(main,sh),max:1100};
+};
+
+/* ===== 11 · Como se ofrece el PRO ===== */
+M['11a']=function(){
+  return card(eb('Ajustes')+rowB('Datos de ejemplo','','')+rowB('Presupuesto PRO','',''));
+};
+M['11b']=function(){
+  var ord=noHint(F.payOrder).replace(/<\/section>\s*$/,pdoor(T('11b','puerta'))+'</section>');
+  var sh='<h3>Presupuesto PRO</h3><div class="p-3l"><p>'+T('11b','l1')+'</p><p>'+T('11b','l2')+'</p><p>'+T('11b','l3')+'</p></div>'+caja('precio en colones, en grande (por definir)',64)
+    +'<div class="p-pair" style="margin-top:14px"><button class="btn">'+T('11b','ver')+'</button><button class="btn">'+T('11b','ahora')+'</button></div>';
+  return {h:withSheet(ord,sh),max:1000};
+};
+M['11c']=function(){
+  var ord=noHint(F.payOrder).replace(/<\/section>\s*$/,pdoor(T('11c','puerta'),'pro','<span class="pill">PRO</span>')+'</section>');
+  return {h:ord,max:900};
+};
+
+/* ===== 12 · Progreso arriba de los pagos ===== */
+M['12a']={tab:'progress',h:function(){return F.jarHero;}};
+M['12b']={tab:'progress',h:function(){
+  var parts=F.jarHero;
+  var frase=T('12b','frase',{h:V.hours,n:V.jarLeft,name:V.jarNext});
+  parts=parts.replace(/<p class="body" style="margin-top:10px">.*?<\/p>/s,'<p class="body" style="margin-top:10px">'+frase+'</p>');
+  parts=parts.replace(/<button class="door".*?<\/button>/s,'<div class="p-wayrow"><div class="top"><span>Cuánto del camino llevás</span><span class="val">'+V.pct+'%</span><span class="chev">'+CHEV+'</span></div>'+bar18(V.pct)+'</div>');
+  return parts;
+}};
+M['12c']={tab:'progress',h:function(){
+  var parts=F.jarHero.replace(/<p class="body" style="margin-top:10px">.*?<\/p>/s,'').replace(/<button class="door".*?<\/button>/s,'');
+  return parts+duo([mini(T('12c','mini1'),T('12c','mini1num',{n:V.jarLeft}),V.jarNext,1),mini('Cuánto del camino llevás',V.pct+'%',bar18(V.pct),1)],'prog-duo');
+}};
+
+/* ===== 13 · Cajitas de los stickers ===== */
+M['13a']={tab:'progress',h:function(){return fix(F.stkCard);}};
+M['13b']={tab:'progress',h:function(){
+  var h=fix(F.stkCard),p=V.stkNext;
+  h=h.replace(p[0].prog,T('13b','fund',{amount:V.missing})).replace(p[1].prog,T('13b','horas',{n:V.jarLeft}));
+  return h;
+}};
+M['13c']={tab:'progress',h:function(){
+  var h=fix(F.stkCard),p=V.stkNext;
+  h=h.replace(/<figcaption>([^<]*)<span>[^<]*<\/span><\/figcaption>/g,function(m,n){return /Ya lo ten/.test(m)?m:'<figcaption>'+n+'</figcaption>';});
+  return h;
+}};
+
+/* ===== 14 · Historial de pagos ===== */
+function stkMini(){
+  var m=/<svg viewBox="0 0 160 110" class="stk-fr".*?<\/svg>/s.exec(fix(F.stkCard));
+  return m?'<span class="stk-mini">'+m[0]+'</span>':'';
+}
+M['14a']={tab:'progress',h:function(){return F.paysCard;}};
+M['14b']={tab:'progress',h:function(){
+  var h=F.paysCard.replace(/<button class="btn soft small"[^>]*>Deshacer el último pago<\/button>/,'');
+  h=h.replace('<button class="row-btn" data-action="dhist" data-id="d2" data-p="p4">','<button class="row-btn p-hasstk" data-action="dhist" data-id="d2" data-p="p4">'+stkMini());
+  h=h.replace(/<\/section>\s*$/,pdoor(UNDO)+'</section>');
+  return h;
+}};
+M['14c']={tab:'progress',h:function(){
+  return F.paysCard.replace(/<button class="btn soft small"[^>]*>Deshacer el último pago<\/button>/,'');
+}};
+var UNDO='Deshacer el último pago';
+
+function MOCK(code){
+  var m=M[code];
+  if(!m){var op=opOf(code);return {tab:'savings',max:0,h:caja('Falta dibujar '+code+(op&&op.dibuja?': '+op.dibuja:''),120)};}
+  var r=typeof m==='function'?m():m;
+  if(typeof r==='string')return {tab:'savings',h:fix(r)};
+  var out={tab:r.tab||'savings',max:r.max||0};
+  out.h=fix(typeof r.h==='function'?r.h():r.h);
+  return out;
+}
