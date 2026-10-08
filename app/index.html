@@ -916,6 +916,7 @@ es:{
   cmp_cuo_one:"Con tus deudas, los dos órdenes dan lo mismo: lo de más va a {name} hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.",
   cmp_equal_cuo:"Con tus deudas, los dos órdenes dan lo mismo: sin contar las compras a cuotas, la más pequeña también es la más cara. Elegí cualquiera.",
   cmp_cuo_none:"Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.",
+  plan_cuo_zero:"Primero {name}, la más pequeña. Ninguna cobra intereses.",
   plan_budget_cuo:"Pagás <strong>{budget}</strong> al mes: <strong>{extra}</strong> más que tus pagos.",
   plan_budget_cuo_one:"Pagás <strong>{budget}</strong> al mes: <strong>{extra}</strong> más que tu cuota.",
   days:"lunes,martes,miércoles,jueves,viernes,sábado,domingo"
@@ -1324,6 +1325,7 @@ en:{
   cmp_cuo_one:"With your debts both orders come out the same: what you add on top goes to {name} until it reaches zero, and your installment purchases end on their own, with their installment.",
   cmp_equal_cuo:"With your debts both orders come out the same: not counting installment purchases, the smallest one is also the most expensive. Pick either.",
   cmp_cuo_none:"Your installment purchases charge no interest: they end on their own, with their installment.",
+  plan_cuo_zero:"First {name}, the smallest. None charge interest.",
   plan_budget_cuo:"You pay <strong>{budget}</strong> a month: <strong>{extra}</strong> more than your payments.",
   plan_budget_cuo_one:"You pay <strong>{budget}</strong> a month: <strong>{extra}</strong> more than your installment.",
   days:"Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"
@@ -1684,8 +1686,10 @@ function vDebts(){
      intereses (no «la más pequeña» de la más grande). Por la más cara, si la meta no cobra intereses, ninguna de las que quedan cobra: el motor va por la más pequeña y eso se dice. */
   /* spec 6l T1 (plan_aval con 11b): con lo de arriba no claro (empate o tasa supuesta) y órdenes distintos, no se dice «la más cara» ni «la más pequeña»: solo cuál va primero (plan_first_only; regla que salió al construir) */
   const cuoT=!!tg&&tg.type==='cuotas';
+  /* cierre de v7.59 (C, Wilmer 8 oct) · la única deuda que no es compra a cuotas está al 0 %: ninguna cobra intereses, y se dice así en vez de «Queda en cero en…» sin contexto. No mira el tipo: una tarjeta al 0 % con compras a cuotas es el mismo caso */
+  const cuoZero=!!tg&&!cuoT&&hot===1&&cuoN>0&&tg===hotD&&!tg.aprUnknown&&!(+tg.apr>0);
   const onbHides=!!tg&&!tg.onb&&S.debts.some(o=>o!==tg&&o.onb===true&&o.balance>.005&&(S.method==='avalanche'?(+o.apr||0)>(+tg.apr||0):o.balance<tg.balance)); /* spec 6l Q (1) · «Faltan de anotar» no va primera aunque sea más pequeña (o más cara): Tu plan no dice que la primera lo es (plan_first_only; regla que salió al construir) */
-  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):onbHides?t('plan_first_only',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'&&tg.apr>0&&!(topUnclear(S.debts)&&rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join())?(topUnclear(S.debts)?(topTie(S.debts)&&!aprAssumed(tg)?t('plan_aval_tie',{name:esc(tg.name),apr:esc(tg.apr)}):t('plan_first_only',{name:esc(tg.name),months:P.payoff[tg.id]||'?'})):t('plan_aval',{name:esc(tg.name),apr:esc(tg.apr)})):cuoLast(S.debts)&&!cuoT?t(hot===1&&tg.apr>0?'plan_cuo_one':'plan_snow_cuo',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):(nxt=>nxt?t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree),next:esc(nxt.name)}):t('plan_snow_last',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}))(cuoN>0?cuoNext(tg,P):rank(S.debts,S.method).map(i=>S.debts[i]).find(o=>o!==tg&&o.balance>.005&&!(P.payoff[o.id]<=P.payoff[tg.id])));
+  let order='';if(tg&&P.ok&&extra>=0&&!under)order=live===1?t('plan_one',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):onbHides?t('plan_first_only',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):S.method==='avalanche'&&tg.apr>0&&!(topUnclear(S.debts)&&rank(S.debts,'snowball').join()===rank(S.debts,'avalanche').join())?(topUnclear(S.debts)?(topTie(S.debts)&&!aprAssumed(tg)?t('plan_aval_tie',{name:esc(tg.name),apr:esc(tg.apr)}):t('plan_first_only',{name:esc(tg.name),months:P.payoff[tg.id]||'?'})):t('plan_aval',{name:esc(tg.name),apr:esc(tg.apr)})):cuoZero?t('plan_cuo_zero',{name:esc(tg.name)}):cuoLast(S.debts)&&!cuoT?t(hot===1&&tg.apr>0?'plan_cuo_one':'plan_snow_cuo',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}):(nxt=>nxt?t('plan_snow',{name:esc(tg.name),months:P.payoff[tg.id]||'?',min:money(tgFree),next:esc(nxt.name)}):t('plan_snow_last',{name:esc(tg.name),months:P.payoff[tg.id]||'?'}))(cuoN>0?cuoNext(tg,P):rank(S.debts,S.method).map(i=>S.debts[i]).find(o=>o!==tg&&o.balance>.005&&!(P.payoff[o.id]<=P.payoff[tg.id])));
   let cmp='';if(P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):Math.sign(Math.round(diff));
     /* spec 6l (B8, M18): si la meta del mes es una compra a cuotas, después de los pagos del mes ninguna cobra intereses y los dos órdenes son el mismo (van por la más pequeña);
        «lo de más va a {name}» solo si es la meta del mes; las compras a cuotas se terminan solas, con su cuota (6l S 8, P2 b). Sin horas en Deudas (spec 6l A, D2) */
