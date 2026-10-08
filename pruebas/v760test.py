@@ -1065,10 +1065,10 @@ def prest0(bal, mn, **k):
     d = deuda('l0', 'Prestamo', 'loan', bal, mn, 10, apr=0); d.update(k); return d
 
 
-C_FRASE = {'es': 'Primero Prestamo, la más pequeña. Ninguna cobra intereses.', 'en': 'First Prestamo, the smallest. None charge interest.'}
+C_FRASE = {'es': 'Primero Prestamo. Ninguna cobra intereses.', 'en': 'First Prestamo. None charge interest.'}   # cierre de v7.60 (D2, 8 oct): sin «la más pequeña» / «the smallest» (era falso si el préstamo es mayor que las cuotas); antes: «Primero Prestamo, la más pequeña. Ninguna cobra intereses.»
 
 
-@caso('c-01', 'Decidido 8 oct (C) · Tu plan con un préstamo al 0 % y compras a cuotas dice exactamente «Primero {name}, la más pequeña. Ninguna cobra intereses.» / «First {name}, the smallest. None charge interest.» (préstamo chico o grande, una o dos compras, con o sin plata de más); con intereses de verdad o sin compras a cuotas la frase de siempre se queda')
+@caso('c-01', 'Decidido 8 oct (C, cambiada por D2 del cierre de v7.60) · Tu plan con un préstamo al 0 % y compras a cuotas dice exactamente «Primero {name}. Ninguna cobra intereses.» / «First {name}. None charge interest.» (préstamo chico o grande, una o dos compras, con o sin plata de más); con intereses de verdad o sin compras a cuotas la frase de siempre se queda')
 async def c_01(E, o):
     variantes = (('préstamo chico + 2 cuotas', [prest0(100000, 10000)] + CUO2, 200000), ('préstamo más grande que las cuotas', [prest0(900000, 30000)] + CUO2, 200000),
                  ('préstamo + 1 cuota', [prest0(100000, 10000)] + CUO1, 200000), ('préstamo + 2 cuotas, sin plata de más', [prest0(100000, 10000)] + CUO2, 80000))

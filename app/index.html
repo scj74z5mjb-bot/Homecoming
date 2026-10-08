@@ -915,7 +915,7 @@ es:{
   cmp_cuo_one:"Con tus deudas, los dos órdenes dan lo mismo: lo de más va a {name} hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.",
   cmp_equal_cuo:"Con tus deudas, los dos órdenes dan lo mismo: sin contar las compras a cuotas, la más pequeña también es la más cara. Elegí cualquiera.",
   cmp_cuo_none:"Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.",
-  plan_cuo_zero:"Primero {name}, la más pequeña. Ninguna cobra intereses.",
+  plan_cuo_zero:"Primero {name}. Ninguna cobra intereses.", /* cierre de v7.60 (D2, Wilmer 8 oct) · sin «la más pequeña»: era falso si el préstamo es mayor que las cuotas (cambia C del cierre de v7.59) */
   plan_budget_cuo:"Pagás <strong>{budget}</strong> al mes: <strong>{extra}</strong> más que tus pagos.",
   plan_budget_cuo_one:"Pagás <strong>{budget}</strong> al mes: <strong>{extra}</strong> más que tu cuota.",
   plan_budget_min_cuo:"Pagás <strong>{budget}</strong> al mes: justo lo necesario.", /* cierre de v7.60 (D1, Wilmer 8 oct) · con solo compras a cuotas y lo de más en 0: la primera mitad de plan_budget_min, sin «Si algún mes podés pagar más, vas a terminar antes» (lo de más no va a ninguna deuda, P2 b) */
@@ -1325,7 +1325,7 @@ en:{
   cmp_cuo_one:"With your debts both orders come out the same: what you add on top goes to {name} until it reaches zero, and your installment purchases end on their own, with their installment.",
   cmp_equal_cuo:"With your debts both orders come out the same: not counting installment purchases, the smallest one is also the most expensive. Pick either.",
   cmp_cuo_none:"Your installment purchases charge no interest: they end on their own, with their installment.",
-  plan_cuo_zero:"First {name}, the smallest. None charge interest.",
+  plan_cuo_zero:"First {name}. None charge interest.",
   plan_budget_cuo:"You pay <strong>{budget}</strong> a month: <strong>{extra}</strong> more than your payments.",
   plan_budget_cuo_one:"You pay <strong>{budget}</strong> a month: <strong>{extra}</strong> more than your installment.",
   plan_budget_min_cuo:"You pay <strong>{budget}</strong> a month: just what is needed.",

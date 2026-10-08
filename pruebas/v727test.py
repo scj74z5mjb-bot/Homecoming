@@ -233,7 +233,8 @@ async def main():
     # v7.59 (6l S 8, P2 b): lo de más nunca va a una compra a cuotas, así que va al préstamo al 0 % (Mamá) y las compras a cuotas «se terminan solas, con su cuota» (T9). Ojo: Tu plan sigue diciendo «la más pequeña» a secas (sin la salvedad
     # de las compras a cuotas, que solo sale con una deuda que cobra intereses): queda anotado en el informe de v7.59.
     # Cierre de v7.59 (C, Wilmer 8 oct): con un préstamo al 0 % y compras a cuotas, Tu plan dice «Primero {name}, la más pequeña. Ninguna cobra intereses.»
-    R['cuo_one_loan_at_0']=d1[0]=='Primero Mamá, la más pequeña. Ninguna cobra intereses.' and d1[1]=='Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' and 'es la única que cobra intereses' not in d1[1]
+    # Cierre de v7.60 (D2, Wilmer 8 oct): sin «la más pequeña» (era falso si el préstamo es mayor que las cuotas): «Primero {name}. Ninguna cobra intereses.»
+    R['cuo_one_loan_at_0']=d1[0]=='Primero Mamá. Ninguna cobra intereses.' and d1[1]=='Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' and 'es la única que cobra intereses' not in d1[1]
     # Camino C, ronda 3 (B3): el orden en que quedan en cero no es el plan. Dos deudas que los mínimos dejan en cero en el mismo orden, pero lo de más va a deudas distintas:
     # el paso 4 dice el ahorro (₡387,918, 56 horas) y ofrece la otra; nunca «de cualquier forma»
     b3=await paso4con([Dd('a','Préstamo del carro',900000,12,21048,'loan'),Dd('b','Tarjeta',1500000,30,37212)],67424)
