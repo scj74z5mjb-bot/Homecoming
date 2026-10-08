@@ -408,7 +408,13 @@ async def m_02(E, o):
     o.eq(f'{et} · sin errores de consola', P.errs, [])
     await P.cerrar()
     # «Fuera: … el presupuesto aparte» (app/presupuesto.html): M no lo toca. sha256 del archivo de la base (v7.59, 46f5f1d); si cambia en v7.60, que sea a propósito
-    o.eq('app/presupuesto.html no cambia', hashlib.sha256(open(os.path.join(CARPETA, 'presupuesto.html'), 'rb').read()).hexdigest(), PRESUPUESTO_SHA256)
+    # cierre de v7.60 (T1, 8 oct): la rama beta-prueba no trae app/presupuesto.html (la beta sale sin el presupuesto PRO). Sin el archivo no hay nada que comparar: se salta y se dice,
+    # como hacen presupuestotest.py y v751/v750-1.py. Con el archivo presente y cambiado, sigue fallando
+    ruta_pres = os.path.join(CARPETA, 'presupuesto.html')
+    if os.path.exists(ruta_pres):
+        o.eq('app/presupuesto.html no cambia', hashlib.sha256(open(ruta_pres, 'rb').read()).hexdigest(), PRESUPUESTO_SHA256)
+    else:
+        print('            (m-02: no hay app/presupuesto.html en esta app, se omite la revisión de su sha256)'); sys.stdout.flush()
 
 
 # ---------------------------------------------------------------- dónde se prueban las reglas de escritura (decimales, P8 b, borrar, cursor, pegar)
