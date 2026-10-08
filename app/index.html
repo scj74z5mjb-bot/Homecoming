@@ -1655,6 +1655,8 @@ function transition(fn){if(sheetOpen()||askOpen()||tourI>=0){fn();return;} /* sp
 /* v7.59 · spec 6l S (D7, T6) · con 2 o más compras a cuotas, Deudas las junta en una fila «Tus cuotas · {amount} al mes» con «La próxima termina en {month}»; abre una hoja con las compras ordenadas por cuál termina primero.
    El mes sale de la misma cuenta que las cuotas que faltan, el .ics y «Terminás todo» (cuoEnd, con la cuota de este mes anotada o no, 6l S 8) */
 const cuoMonthly=cu=>cu.reduce((s,d)=>s+(d.balance>.005?dueMin(d):0),0);
+/* v7.59 (revisión) · «La próxima termina en {month}»: si el mes cae en otro año, lleva el año (con 14 cuotas, «noviembre» es el de 2027, no el que viene); la misma frase date_my que ya usa «Terminás en…» */
+const cuoMonthText=e=>e.y===today().getFullYear()?monthName(e.m):t('date_my',{month:monthName(e.m),year:e.y});
 function cuoEndOf(d,mp){const e=cuoEnd(d.due,cuoLeft(d),monthDone(d,mp));return e.y*12+e.m;}
 function cuoNextEnd(cu){const mp=monthPayments(),L=cu.filter(d=>d.balance>.005&&d.min>0);if(!L.length)return null;const k=Math.min(...L.map(d=>cuoEndOf(d,mp)));return{m:k%12,y:Math.floor(k/12)};}
 const cuoRow=d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${t('cuo_row',{cuota:money(d.min),n:cuoLeft(d)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('cuo_done')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`;
@@ -1698,7 +1700,7 @@ function vDebts(){
     <div class="btnrow col"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
     ${S.debts.filter(d=>d.type!=='cuotas').map(d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${isOnbDebt(d)?t('per_mo_amt',{amount:money(d.min)})+' · '+t('dv_apr_v',{apr:esc(d.apr)}):t(payKey('min_mo',d),{min:money(d.min),apr:esc(d.apr)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('dh_zero')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('')}
-    ${(cu=>cu.length>1?`<div style="margin-top:18px">${door('cuotas',(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cuoMonthly(cu))+(cuoNextEnd(cu)?`<small>${t('cuo_next',{month:monthName(cuoNextEnd(cu).m)})}</small>`:''),'',' id="cuoGroup"')}</div>`:cu.length?`<div class="eyebrow" id="cuoGroup" style="margin-top:18px">${(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cuoMonthly(cu))}</div>${cu.map(cuoRow).join('')}`:'')(S.debts.filter(d=>d.type==='cuotas'))}
+    ${(cu=>cu.length>1?`<div style="margin-top:18px">${door('cuotas',(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cuoMonthly(cu))+(cuoNextEnd(cu)?`<small>${t('cuo_next',{month:cuoMonthText(cuoNextEnd(cu))})}</small>`:''),'',' id="cuoGroup"')}</div>`:cu.length?`<div class="eyebrow" id="cuoGroup" style="margin-top:18px">${(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cuoMonthly(cu))}</div>${cu.map(cuoRow).join('')}`:'')(S.debts.filter(d=>d.type==='cuotas'))}
     <button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button></section>`;
 }
 

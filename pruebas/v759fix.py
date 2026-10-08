@@ -1,9 +1,10 @@
-# v759fix.py · arreglos de la revisión de v7.59 (cada caso falla con 57e22d8). Usa assert. SOLO=caso para uno.
+# v759fix.py · arreglos de la revisión de v7.59 (cada caso falla con 57e22d8). Usa assert. SOLO=caso para uno. APP_DIR=carpeta para probar otra versión de la app.
 # 1 · una deuda que quedó en 0 con un pago anotado con 0 de interés no vuelve como pago pendiente (la parte del mes llevaba el interés que nunca se anotó)
+# 2 · «La próxima termina en {mes}» lleva el año cuando el mes cae en otro año (con 14 cuotas, «noviembre» es el de 2027)
 import asyncio, os, sys, json, re, random, socket, threading, functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
-AQUI = os.path.dirname(os.path.abspath(__file__)); CARPETA = os.path.join(AQUI, '..', 'app')
+AQUI = os.path.dirname(os.path.abspath(__file__)); CARPETA = os.environ.get('APP_DIR') or os.path.join(AQUI, '..', 'app')
 KEY = re.search(r"const KEY='([^']+)'", open(os.path.join(CARPETA, 'index.html'), encoding='utf8').read()).group(1)
 class H(SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -31,11 +32,23 @@ async def c1(b, lang):
     assert tar and tar[0][2] and tar[0][1] == 50000, ('la tarjeta en 0 debe salir pagada con lo que se pagó', r)
     car = [x for x in r[1] if x[0] == 'Carro'][0]; assert not car[2] and 0 < car[1] <= 50000, ('el Carro sigue pendiente', r)
     assert not pg.errs, pg.errs; print('c1', lang, 'PASA', r)
+async def c2(b, lang):
+    # hoy 3 oct 2026; dos compras con muchas cuotas (14 y 20) terminan en nov. 2027; otra con 4 (ene. 2027) y otra con 3 (dic. 2026, este año) son los controles
+    esp = {'es': ('La próxima termina en ', 'noviembre de 2027', 'enero de 2027', 'diciembre'), 'en': ('The next one ends in ', 'November 2027', 'January 2027', 'December')}[lang]
+    casos = [('14 y 20 cuotas: noviembre del año que viene', [deuda('c1', 'Celular', 'cuotas', 140000, 10000, 10, 0), deuda('c2', 'Moto', 'cuotas', 200000, 10000, 20, 0)], esp[1]),
+             ('4 y 20 cuotas: enero del año que viene', [deuda('c1', 'Celular', 'cuotas', 40000, 10000, 10, 0), deuda('c2', 'Moto', 'cuotas', 200000, 10000, 20, 0)], esp[2]),
+             ('3 y 20 cuotas: diciembre de este año, sin año', [deuda('c1', 'Celular', 'cuotas', 30000, 10000, 10, 0), deuda('c2', 'Moto', 'cuotas', 200000, 10000, 20, 0)], esp[3])]
+    for etq, ds, quiero in casos:
+        pg = await pagina(b, estado(ds, lang)); await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(500)
+        fila = await pg.evaluate("()=>document.querySelector('#cuoGroup').innerText.replace(/\\s+/g,' ').trim()")
+        assert fila.replace(' ›', '').endswith(esp[0] + quiero), (lang, etq, fila)
+        assert not pg.errs, pg.errs; print('c2', lang, etq, 'PASA', fila)
 async def main():
     solo = os.environ.get('SOLO', '')
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ['CHROME'])
         for lang in ['es', 'en']:
             if not solo or 'c1' in solo: await c1(b, lang)
+            if not solo or 'c2' in solo: await c2(b, lang)
         await b.close()
 asyncio.run(main())
