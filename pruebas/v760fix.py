@@ -9,6 +9,8 @@
 # ime-*   H2 (adversario): un teclado que compone los dígitos (Samsung, SwiftKey, IME asiáticos, dictado) perdía la composición cuando la app ponía la coma de miles
 #         en medio de ella, y el texto que confirmaba el teclado se insertaba otra vez («1234» quedaba «12,341,234»). Ahora la coma se pone al terminar la composición.
 #         Se simula con CDP (Input.imeSetComposition + Input.insertText). No comprobado en un teclado real de Android ni en Safari.
+# ime-08  lo mismo en la bienvenida (onbIn guarda el borrador en cada input; con la versión anterior el borrador guardaba 520052000520000500000).
+# ime-07  el orden de los eventos al confirmar (Safari: compositionend antes del último input; Chromium: después): la coma no se deshace.
 # fill-*  hueco de v760test que el revisor y el constructor señalaron: escribir o pegar «18000» sobre «18,000» ya formateado. Con la regla de «Borrar sobre una coma se
 #         lleva el número de al lado» corriendo sin mirar el inputType quedaba «1,000» (v750-5 lo veía; v760test no). Falla si la regla se quita de su guarda.
 import asyncio, functools, json, os, random, re, socket, sys, threading, traceback
@@ -167,6 +169,51 @@ async def ime_06(b, errs_out):
     assert durante == '1234', f'durante la composición el campo no se toca: {durante!r}'
     assert despues['v'] == '1,234' and despues['n'] == 1234, f'al salir: {despues}'
     return {'durante': durante, 'despues': despues}
+
+
+@caso('ime-07')
+async def ime_07(b, errs_out):
+    """El orden de los eventos al confirmar cambia de un navegador a otro (Safari manda compositionend ANTES del último input, que ya no es de composición;
+    Chromium, después). Con los dos órdenes el campo queda «1,234» y la coma no se deshace (un oyente que compara «1234» con «1,234» ve una coma tecleada).
+    Eventos escritos a mano (InputEvent/CompositionEvent), por eso corre también en WebKit. No comprobado en Safari real.
+    Ojo: Chromium no acepta «insertFromComposition» en un InputEvent escrito a mano (queda sin inputType) y WebKit sí; con ese tipo la app lo lee como pegado y no deshace la coma,
+    así que el mutante «compositionend sin f._bv=null» solo lo atrapa Chromium (visto)."""
+    r = {}
+    for orden in ('antes_beforeinput_compositionend_input', 'compositionend_beforeinput_input', 'chromium_input_compositionend'):
+        ctx, pg, errs = await abrir(b, estado()); errs_out.extend(errs)
+        await campo(pg)
+        r[orden] = await pg.evaluate("""(orden)=>{const e=document.getElementById('fAmt');
+          const bi=(c)=>e.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,inputType:c?'insertCompositionText':'insertFromComposition',data:'1234',isComposing:c}));
+          const inp=(c)=>e.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:c?'insertCompositionText':'insertFromComposition',data:'1234',isComposing:c}));
+          const fin=()=>e.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'1234'}));
+          for(const t of ['1','12','123','1234']){bi(true);e.value=t;inp(true);}
+          if(orden==='antes_beforeinput_compositionend_input'){bi(false);fin();inp(false);}
+          else if(orden==='compositionend_beforeinput_input'){fin();bi(false);inp(false);}
+          else{fin();}
+          return {v:e.value,n:num('fAmt')};}""", orden)
+        await ctx.close()
+    for orden, x in r.items():
+        assert x['v'] == '1,234' and x['n'] == 1234, f'{orden}: {x}'
+    return r
+
+
+@caso('ime-08', True)
+async def ime_08(b, errs_out):
+    """El mismo teclado que compone en la bienvenida (otro camino: onbIn guarda el borrador en cada input) y en Armá tu plan (wBudget): «520000» queda «520,000», el borrador guarda 520000 y al recargar el campo trae «520,000»."""
+    r = {}
+    ctx, pg, errs = await abrir(b, estado(onboarded=False, debts=[], planDone=False)); errs_out.extend(errs)
+    cdp = await ctx.new_cdp_session(pg)
+    await pg.evaluate("()=>{onbStep=2;render();}"); await pg.wait_for_timeout(600)
+    await pg.evaluate("()=>{const e=document.getElementById('onbIn');e.focus();e.value='';}")
+    await componer(cdp, pg, ['5', '52', '520', '5200', '52000', '520000'], '520000')
+    r['bienvenida'] = await leer(pg, 'onbIn'); r['borrador'] = await pg.evaluate("()=>onbData.debt")
+    await pg.reload(); await pg.wait_for_function(LISTA_JS); await pg.wait_for_timeout(900)
+    r['recargado'] = await pg.evaluate("()=>[onbStep,document.getElementById('onbIn')&&document.getElementById('onbIn').value]")
+    await ctx.close()
+    assert r['bienvenida']['v'] == '520,000' and r['bienvenida']['n'] == 520000, r
+    assert r['borrador'] == 520000, r
+    assert r['recargado'] == [2, '520,000'], r
+    return r
 
 
 @caso('ime-05', True)
