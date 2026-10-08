@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><body>
+<input id=a><input id=b><input id=c>
+<script>
+window.LOG=[];
+const grp=s=>s.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');
+// a: reescribe el value en input (como hará M); b: no toca el value; c: reescribe con setRangeText? (solo cambia si hace falta)
+a.addEventListener('input',()=>{a.value=grp(a.value);});
+c.addEventListener('input',()=>{const f=grp(c.value);if(f!==c.value)c.value=f;});
+for(const e of [a,b,c]){e.addEventListener('change',()=>LOG.push(e.id+':change:'+e.value));}
+</script>
