@@ -1719,3 +1719,33 @@ Lo que se desprende de esta parte. Complementa lo que ya dice `CLAUDE.md`.
 - **La causa de los cortes del contenedor:** no se sabe.
 - **El origen de la rama `claude/keen-newton-oi0v5e`:** no se sabe.
 - **Por qué se repitió «recorrido:construir»:** no se verificó.
+
+---
+
+## 2026-10-08
+
+(Los días del 3 al 7 de octubre todavía no están en esta bitácora; están en `docs/ESTADO.md` y en los informes de `docs/investigacion/2026-10-0*/`. Falta pasarlos.)
+
+**Lo que pasó**
+- Wilmer confirmó en su iPhone los arreglos del doble toque y de la flecha («ya revisé, arreglado, sigamos adelante»).
+- Terminó el workflow de v7.60 (coma de miles al escribir, cierre de v7.59). Al leer su cierre encontré un **error mío**: el guion limitó P8 b a colones; Wilmer no dijo eso. Lo corregí (9f72bc7). El revisor de entrega halló además que en Armá tu plan un saldo con céntimos más una tecla quedaba 1000 veces más grande.
+- La unión local de v7.60 en `beta-prueba` no se subió (traía ese error); se deshizo y se rehace al terminar.
+- Wilmer decidió con tres fotos: esconder «Primero…» con solo compras a cuotas; «Primero {name}. Ninguna cobra intereses.»; quitar el cero de la izquierda; «¿Por qué este orden?» sigue escondida.
+- Pidió rediseñar Tu plan: «quiero que revisemos cómo podemos rediseñar esa parte de Tu plan. Revisa el otro chat y pon a un Opus a ver qué opciones tenemos de rediseño». El agente del modelo grande leyó el chat de interfaz (maqueta N, LENGUAJE.md) y trajo 5 opciones; dos revisiones independientes encontraron 9 y 3 cosas que arreglar antes de mostrarlas.
+- La revisión confirmó dos errores que ya estaban en `beta-prueba`: la fecha de fin del paso 5 se mueve según lo que pagaste este mes (la regla 4 de v7.59 falla con pagos mezclados) y el paso 4 dice «Es la que cobra más intereses» con dos tarjetas a la misma tasa.
+
+**Decisiones de Wilmer (sus palabras)**
+- Fecha de fin: «Sí, quieta».
+- Cómo decir el fin en Tu plan: «Sin el mes».
+- Paso 4 con empate: «solo el ahorro, creo que el por qué debería de estar en una zona más detallada».
+- Rediseño de Tu plan: «B recomendada» (dos frases fijas: a dónde va lo de más y cuándo terminás).
+- Sobre cómo le presento las cosas: «de esta dame pantallazos, no entiendo sin imagenes»; «Entonces como respondo? Está un toque desordenado»; «dame las fotos con las preguntas porfa». Lo que funcionó: una foto por opción con la pregunta y la letra dentro de la foto, y contestar con una letra.
+- «Espero lo guardes en tus notas» (sobre la lección del workflow trabado).
+
+**Errores y lecciones**
+- **Agregar una restricción propia a una decisión de Wilmer** (P8 b solo en colones). Regla: toda condición de un guion que no esté en el spec va marcada como supuesto mío, y el cierre compara el guion contra el spec.
+- **Aplicar una decisión a la frase nombrada sin leer las demás frases del mismo caso** (solo compras a cuotas). Regla: cuando una decisión esconde o cambia algo en un caso, se abre cada pantalla en ese caso y se leen todas las frases.
+- **Una prueba que no puede ver el error** (`mathcheck.py` marcaba «pagada» sin bajar el saldo, así que no vio el cobro doble de la fecha de fin). Regla: la prueba de una regla de fechas con pagos tiene que bajar el saldo de lo pagado.
+- **Escribirle a un agente de un workflow mientras corre lo separa del workflow**: el agente me contestó a mí y el workflow se quedó esperando para siempre (3 horas perdidas en la crítica de pruebas de v7.60b). Regla: no escribirle a un agente de un workflow; si se alarga, detener el workflow, reemplazar su llamada por su informe y retomar con `resumeFromRunId`. A los críticos de pruebas: no correr las pruebas viejas contra una implementación (eso es del constructor).
+- **Preguntas con fotos dentro de la ventana de preguntas**: en el teléfono la ventana tapa las fotos. Regla: la pregunta y la letra van dentro de cada foto, y Wilmer contesta en texto.
+- **Subir `beta-prueba` porque lo pide el aviso de commits sin subir**: no; subir publica en Netlify. Si la unión local no está lista, se regresa `beta-prueba` local al commit publicado.
