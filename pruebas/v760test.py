@@ -428,7 +428,7 @@ async def campo_bienvenida(E, lang='es', W=390, tema='light', cur='₡'):
 DONDE = (('hoja', campo_hoja), ('bienvenida', campo_bienvenida))
 
 
-@caso('m-03', '6l M 2 y 3 · decimales: «1500.50» se ve «1,500.50» tecla a tecla (el punto que tocás es el decimal, dos números como máximo, nunca se agrega «.00»); la coma tocada también es el decimal; con dólares el tercer decimal no entra')
+@caso('m-03', '6l M 2 y 3 · decimales: «1500.50» se ve «1,500.50» tecla a tecla (el punto que tocás es el decimal, dos números como máximo, nunca se agrega «.00»); la coma tocada también es el decimal; con dólares, igual que en colones, un tercer número después del punto lo vuelve miles (P8 b en todas las monedas, Wilmer 6 oct; corregido el 8 oct)')
 async def m_03(E, o):
     for donde, abrir_campo in DONDE:
         P, sel = await abrir_campo(E)
@@ -448,14 +448,14 @@ async def m_03(E, o):
         P, sel = await abrir_campo(E, cur='$')
         et = f'{donde} · $'
         vistos = await teclear(P, sel, '1500.505')
-        o.eq(f'{et} · con dólares el tercer decimal no entra (1500.505)', vistos[-1], '1,500.50')
-        o.eq(f'{et} · 1500.505 · la app lo lee', await numero(P, sel[1:]), 1500.5)
+        o.eq(f'{et} · con dólares, como en colones, el tercer número vuelve miles (1500.505 queda 1,500,505)', vistos[-1], '1,500,505')
+        o.eq(f'{et} · 1500.505 · la app lo lee', await numero(P, sel[1:]), 1500505)
         vistos = await teclear(P, sel, '1500.50')
         o.eq(f'{et} · 1500.50 tecla a tecla (con dólares también)', '|'.join(vistos), '|'.join(['1', '15', '150', '1,500', '1,500.', '1,500.5', '1,500.50']))
         await P.cerrar()
 
 
-@caso('m-04', '6l S P8 b (v7.60, con M) · en colones tres números después del punto o la coma son miles: «520.000» y «520,000» quedan ₡520,000; «1,500» es 1500; «1,50» sigue siendo decimal y un 0 después lo vuelve 1,500; en dólares «1.50» y un 0 sigue en 1.50 (spec 6l M 3)')
+@caso('m-04', '6l S P8 b (v7.60, con M) · en colones tres números después del punto o la coma son miles: «520.000» y «520,000» quedan ₡520,000; «1,500» es 1500; «1,50» sigue siendo decimal y un 0 después lo vuelve 1,500; en dólares igual (P8 b no distingue moneda; corregido el 8 oct)')
 async def m_04(E, o):
     for donde, abrir_campo in DONDE:
         P, sel = await abrir_campo(E)
@@ -473,11 +473,14 @@ async def m_04(E, o):
         await P.cerrar()
         P, sel = await abrir_campo(E, cur='$')
         et = f'{donde} · $'
+        for texto, campo, n in (('520.000', '520,000', 520000), ('1,500', '1,500', 1500), ('45,000', '45,000', 45000)):
+            vistos = await teclear(P, sel, texto)
+            o.eq(f'{et} · «{texto}» queda (P8 b también en dólares)', vistos[-1], campo)
+            o.eq(f'{et} · «{texto}» la app lo lee', await numero(P, sel[1:]), n)
         vistos = await teclear(P, sel, '1,50')
         o.eq(f'{et} · «1,50» es decimal (1.5)', await numero(P, sel[1:]), 1.5)
         vistos = await teclear(P, sel, '0', vaciando=False)
-        o.eq(f'{et} · «1,50» y después un 0 NO se convierte en 1,500 (spec 6l M 3): la app lee 1.5', await numero(P, sel[1:]), 1.5)
-        o.si(f'{et} · «1,50» y después un 0 no se ve como «1,500» (visto «{vistos[-1]}»)', vistos[-1] != '1,500', vistos[-1])
+        o.eq(f'{et} · «1,50» y después un 0 queda 1,500, como en colones', [vistos[-1], await numero(P, sel[1:])], ['1,500', 1500])
         await P.cerrar()
 
 
