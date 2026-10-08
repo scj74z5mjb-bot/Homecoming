@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # Arma la página de decisiones del presupuesto y de Progreso (un solo HTML para el visor de artefactos).
 #
-#   python build.py SALIDA.html --app RUTA/presu-v760.html [--datos datos-app.json] [--informe RUTA.md]
+#   python build.py SALIDA.html
 #
-# De dónde sale cada cosa (solo se lee; no se toca app/, arte/, pruebas/, servidor/ ni el spec):
-# - Las decisiones y las opciones: decisiones.json. Si el informe cambia, se toca ese archivo y se vuelve a correr.
-# - El CSS y los tokens de las maquetas: la app v7.60 (--app, la copia que trae la línea «const WEBP=»: esa línea
-#   se lee en memoria para sacar el arte y nunca se imprime). Todo el CSS de la app queda dentro de «.dev» (el teléfono)
-#   y las medidas «vw» y las reglas de ancho se calculan como si la pantalla midiera 390 px.
-# - Encima, lenguaje.css: las reglas del lenguaje de diseño que Wilmer ya aprobó (franja, cajitas, barras de 18 px).
-# - El marcado y los montos de los datos de ejemplo («base»): datos-app.json, que saca capturar.py de la app de verdad.
-# - El arte: solo el que ya existe en la app (mesa con la billetera, chanchito, tarrito, reloj de arena, ...), achicado.
-#   Lo que no existe va en cajas punteadas con su nombre (regla 8). Nada se dibuja con código.
-# - Las capturas «Así está hoy»: las f1-*.jpg de la v7.60 (docs/investigacion/2026-10-08/presupuesto-rediseno/imagenes).
+# Todo lo que necesita está en esta carpeta (no depende del scratchpad ni de otras ramas):
+# - decisiones.json: las decisiones y las opciones. Si el informe cambia, se toca ese archivo y se vuelve a correr.
+# - datos/app-v760.css y datos/arte-v760.json: el CSS de la app v7.60 y el arte que ya existe, achicado (los saca
+#   extraer_app.py de la app completa; la línea «const WEBP=» se lee en memoria y nunca se imprime ni se guarda entera).
+#   Todo el CSS de la app queda dentro de «.dev» (el teléfono); las medidas «vw» y las reglas de ancho se calculan como si
+#   la pantalla midiera 390 px.
+# - lenguaje.css: las reglas del lenguaje de diseño que Wilmer ya aprobó (franja, cajitas, barras de 18 px), de la maqueta N.
+# - datos/datos-app.json: el marcado y los montos de los datos de ejemplo («base»), que saca capturar.py de la app de verdad.
+# - datos/antes/ y ../imagenes/: las capturas «Así está hoy» de la v7.60.
+# Solo se lee; no se toca app/, arte/, pruebas/, servidor/ ni el spec.
 import argparse, base64, io, json, os, re, sys
 sys.dont_write_bytecode = True
 from PIL import Image
@@ -238,13 +238,13 @@ def bloque(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('salida')
-    ap.add_argument('--app', required=True)
-    ap.add_argument('--datos', default=os.path.join(AQUI, 'datos-app.json'))
+    ap.add_argument('--datos', default=os.path.join(AQUI, 'datos', 'datos-app.json'))
     ap.add_argument('--decisiones', default=os.path.join(AQUI, 'decisiones.json'))
-    ap.add_argument('--imagenes-extra', default=None, help='carpeta con capturas que no están en imagenes/ (las de noche que faltan)')
+    ap.add_argument('--imagenes-extra', default=os.path.join(AQUI, 'datos', 'antes'), help='carpeta con las capturas que no están en imagenes/')
     a = ap.parse_args()
 
-    css_app, webp = leer_app(a.app)
+    css_app = open(os.path.join(AQUI, 'datos', 'app-v760.css'), encoding='utf-8').read()
+    imgs = json.load(open(os.path.join(AQUI, 'datos', 'arte-v760.json'), encoding='utf-8'))
     css_dev, oscuras, claras = ambito(css_app)
     css_len, o2, c2 = ambito(open(os.path.join(AQUI, 'lenguaje.css'), encoding='utf-8').read())
     oscuras.update(o2)
@@ -255,11 +255,10 @@ def main():
     dec = json.load(open(a.decisiones, encoding='utf-8'))
     mocks = open(os.path.join(AQUI, 'mockups.js'), encoding='utf-8').read()
     plantilla = open(os.path.join(AQUI, 'plantilla.html'), encoding='utf-8').read()
-
-    # arte: el que usan los pedazos capturados y el que piden las maquetas (decisiones.json: «arte»)
-    claves = sorted(set(datos['usadas']) | set(dec.get('arte', [])))
-    anchos = {'wallet': 720, 'piggy': 720, 'jarL1': 460, 'jarLid': 460, 'jarE': 460, 'jarF': 460}
-    imgs, pesos = arte(webp, claves, anchos)
+    faltan = sorted(set(datos['usadas']) - set(imgs))
+    if faltan:
+        raise SystemExit('falta arte en datos/arte-v760.json: %s (correr extraer_app.py)' % faltan)
+    pesos = {k: sum(len(v) for v in m.values()) // 1 for k, m in imgs.items()}
     # las capturas de la v7.60 («Así está hoy»); si una no tiene versión de noche se usa la de día
     antes = {}
     for sec in dec['secciones']:

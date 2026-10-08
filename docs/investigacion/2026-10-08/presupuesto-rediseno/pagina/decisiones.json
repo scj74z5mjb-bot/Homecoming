@@ -1,11 +1,11 @@
 {
  "informe": "docs/investigacion/2026-10-05/finerd/reports/Rediseño del presupuesto y Progreso.md",
- "version_informe": "8 oct 2026, corregido tras la revisión (commit ca2311f): 15 decisiones, 46 opciones",
+ "version_informe": "informe del 8 oct 2026, commit 6bfc17e: 15 decisiones y 46 opciones",
  "titulo": "Decisiones del presupuesto",
  "como_usar": "Tocá la maqueta que más te guste en cada decisión. Al final copiás todo.",
  "recomendacion": "1a · 2a · 3b · 4a · 5a · 6b · 7b · 8b · 9b · 10a · 11b · 12b · 13b · 14b · 15a",
- "nota_top": "Las maquetas son la pantalla de la app v7.60 con los datos de ejemplo. Los rótulos de las tarjetas se ven en mayúscula en todas; solo la decisión 3 los cambia. Lo que se ve en las maquetas es lo que dice cada opción, no más.",
- "pie": "Nada de esto se probó en un iPhone: las maquetas se ven en el navegador donde abrís esta página. Los montos son los de los datos de ejemplo de la app. Donde hizo falta un monto que no existe (los grupos de lo básico, el colchón) está dicho. Lo que no tiene arte todavía va en una caja punteada.",
+ "nota_top": "Las maquetas son la pantalla de la app v7.60 con los datos de ejemplo, más el lenguaje de diseño que ya aprobaste (la franja, las cajitas y las barras de 18 px), que sale de la maqueta N. Los rótulos de las tarjetas se ven en mayúscula en todas; solo la decisión 3 los cambia. Lo que se ve en las maquetas es lo que dice cada opción, no más.",
+ "pie": "Nada de esto se probó en un iPhone, en Safari ni en el visor de claude.ai: las maquetas se ven en el navegador donde abrís esta página. Los montos son los de los datos de ejemplo de la app. Donde hizo falta un monto que no existe (los grupos de lo básico, lo gastado, el colchón, los dos pagos de la quincena) está dicho en la nota de la opción. Lo que no tiene arte todavía va en una caja punteada.",
  "arte": [],
  "secciones": [
   {
@@ -334,7 +334,7 @@
       }
      ],
      "rediseno": true,
-     "nota": "Dos cajitas dentro de una tarjeta no existen todavía en ninguna maqueta: pide medirse a 320 px."
+     "nota": "Dos cajitas dentro de una tarjeta no existen todavía en ninguna maqueta: pide medirse a 320 px. Suma un número nuevo (lo que sale, en total) que tiene que cuadrar."
     },
     {
      "c": "2c",
@@ -385,7 +385,8 @@
      "linea": "Minúscula de oración en los seis rótulos de Tu plata.",
      "dibuja": "Las mismas seis tarjetas con el rótulo en minúscula de oración. «Tu próximo pago» de Hoy queda en mayúscula. Es un cambio de estilo, no del diccionario.",
      "textos": [],
-     "rediseno": true
+     "rediseno": true,
+     "nota": "Es un cambio de estilo, no del diccionario: no pide inglés."
     }
    ]
   },
@@ -444,7 +445,8 @@
      "linea": "Como 4a, con el chanchito en franja arriba de la tarjeta.",
      "dibuja": "La tarjeta de 4a con el chanchito recortado en franja, como la mesa en «Lo que te queda». Dos franjas en la misma pestaña; pide medir el contraste a 4,5:1.",
      "textos": [],
-     "rediseno": true
+     "rediseno": true,
+     "nota": "Dos franjas en la misma pestaña: pide medir el contraste a 4,5:1."
     }
    ]
   },
@@ -495,7 +497,7 @@
      "rediseno": true,
      "linea": "La hoja se rediseña: cada deuda con su estado y un solo botón albaricoque.",
      "dibuja": "Cada deuda es una fila con su estado a la derecha, «toca pagar el 5» o «Por pagar», y abajo un solo botón albaricoque «Ya pagué» para la deuda que toca primero. Tocar otra fila la selecciona. Un resaltado en vez de tres.",
-     "nota": "Pide medirse a 320 px con nombres largos.",
+     "nota": "Pide medirse a 320 px con nombres largos. Se muestra un pago ya anotado para que se vea «Pagado ✓».",
      "textos": [
       {
        "id": "porpagar",
@@ -578,8 +580,8 @@
      "rec": false,
      "cambia": true,
      "linea": "Una fila opcional «Imprevistos»: primero se come el colchón.",
-     "dibuja": "Tu mes con una fila «Imprevistos» con un monto que pone la persona. «No alcanza» sale solo cuando se pasa del colchón. Cambia el motor. Se muestra con un colchón de ejemplo de ₡30,000.",
-     "nota": "El colchón de ₡30,000 es de ejemplo: el ejemplo de la app no trae uno.",
+     "dibuja": "Tu mes con una fila «Imprevistos» con un monto que pone la persona. Primero se come el colchón, y «No alcanza» sale solo cuando se pasa de él.",
+     "nota": "Cambia el motor (monthParts). El colchón de ₡30,000 es de ejemplo: el informe no da el monto. Regla que supone la maqueta: el colchón cubre primero lo que falta. A los ₡43,000 que faltan se les suma el colchón (+₡30,000) y «No alcanza» sale por lo que queda sin cubrir, ₡13,000. Esa regla del motor todavía no existe.",
      "textos": [
       {
        "id": "imprevistos",
@@ -632,7 +634,8 @@
        "en": "Salario escolar (January bonus)"
       }
      ],
-     "rediseno": true
+     "rediseno": true,
+     "nota": "Cambia el spec y el motor. Se pregunta; nunca se supone: solo para el sector público y el privado que se apuntó."
     }
    ]
   },
@@ -651,7 +654,7 @@
      "cambia": false,
      "linea": "Pareja, 6 meses y CSV. Lo básico sigue en un solo monto.",
      "dibuja": "Tres pantallas (Armar, El mes, 6 meses). En Armar: «En pareja» con quién pone qué y lo básico en un solo monto. Abajo, un pedazo de «6 meses».",
-     "nota": "La pareja del ejemplo (Ana y Luis) es la del borrador del PRO.",
+     "nota": "Pareja de ejemplo: Ana ₡425,000 por quincena (₡850,000 al mes) y Luis ₡600,000 al mes suman los ₡1,450,000 del ejemplo. El borrador del PRO trae a Luis con ₡620,000; aquí se ajustó para que cuadre. La tabla de 6 meses es la del borrador.",
      "textos": []
     },
     {
@@ -661,7 +664,7 @@
      "cambia": true,
      "linea": "8a más lo básico partido en grupos con palabras ticas, un monto por grupo.",
      "dibuja": "En Armar, lo básico en nueve grupos con un monto cada uno, sin anotar movimientos. Los nombres son propuesta sin fuente; se prueban con 5 personas.",
-     "nota": "Los montos de cada grupo son de ejemplo: suman los ₡800,000 de lo básico del ejemplo.",
+     "nota": "Los montos de cada grupo son de ejemplo: suman los ₡800,000 de lo básico del ejemplo. Los nombres son propuesta sin fuente: se prueban con 5 personas.",
      "extra": {
       "grupos": [
        {
@@ -670,7 +673,7 @@
         "en": "Food",
         "sub": "súper, feria, pulpe",
         "sub_en": "supermarket, farmers' market, corner store",
-        "monto": 200000
+        "monto": 210000
        },
        {
         "clave": "pasajes",
@@ -721,14 +724,14 @@
         "es": "Lo que mando a la familia",
         "en": "Money I send to family",
         "sub": "",
-        "monto": 30000
+        "monto": 25000
        },
        {
         "clave": "gustitos",
         "es": "Gustitos",
         "en": "Little treats",
         "sub": "",
-        "monto": 20000
+        "monto": 15000
        }
       ]
      },
@@ -747,15 +750,15 @@
      "rec": false,
      "cambia": true,
      "linea": "8b más anotar gastos: lo gastado de verdad contra lo planeado.",
-     "dibuja": "Cada grupo con una barra de 18 px que muestra lo gastado contra lo planeado. Cuesta 3 o 4 toques por gasto, y el sinpe no dice qué fue.",
-     "nota": "Los montos gastados son de ejemplo.",
+     "dibuja": "Cada grupo con una barra de 18 px que muestra lo gastado contra lo planeado.",
+     "nota": "Los montos gastados son de ejemplo. Cuesta 3 o 4 toques por gasto sin banco, y el sinpe no dice qué fue.",
      "extra": {
       "gastado": [
-       310000,
        150000,
-       60000,
-       60000,
-       35000
+       85000,
+       45000,
+       300000,
+       20000
       ]
      },
      "textos": [
@@ -783,10 +786,18 @@
      "c": "8d",
      "corto": "PRO como el borrador",
      "rec": false,
-     "cambia": false,
+     "cambia": true,
      "linea": "Todo el borrador 6k, con los arreglos D1 a D15.",
      "dibuja": "Las cuatro pestañas del borrador (Armar, El mes, Quincenas, 6 meses), el coach «Te sugiero» y «Descargar para Excel». Es el flujo largo que el research del 29 de septiembre dijo no armar.",
-     "textos": []
+     "textos": [
+      {
+       "id": "aviso",
+       "es": "Pasá {amount} de la otra quincena.",
+       "en": "Move {amount} from your other paycheck.",
+       "nota": "El arreglo D1 del borrador: la quincena que no alcanza no sale en rojo; dice qué pasar."
+      }
+     ],
+     "nota": "Es el flujo largo que el research del 29 de septiembre dijo no armar (14 pantallas)."
     }
    ]
   },
@@ -804,8 +815,8 @@
      "rec": false,
      "cambia": true,
      "linea": "Gratis y en Tu plata: «Me pagan dos veces al mes» parte «Tu mes» en dos bloques.",
-     "dibuja": "En la hoja del ingreso, «Me pagan dos veces al mes». «Tu mes» se parte en «Del 1 al 15» y «Del 16 al fin de mes», cada uno con sus pagos y su «Lo que te queda». Grande: cambia el motor, Hoy y Armá tu plan.",
-     "nota": "Ejemplo: el sueldo del ejemplo en dos pagos iguales, lo básico mitad y mitad y cada deuda en la quincena de su día.",
+     "dibuja": "En la hoja del ingreso, «Me pagan dos veces al mes». «Tu mes» se parte en «Del 1 al 15» y «Del 16 al fin de mes», cada uno con sus pagos y su «Lo que te queda».",
+     "nota": "Cambio grande: toca el motor, Hoy y el paso 3 de Armá tu plan. Ejemplo: dos pagos, ₡800,000 y ₡650,000 (suman el sueldo del ejemplo); lo básico y los gastos del año mitad y mitad; cada deuda en la quincena de su día; el ahorro en la segunda. Con eso la segunda quincena no alcanza.",
      "textos": [
       {
        "id": "toggle",
@@ -851,7 +862,8 @@
        "es": "Pasá {amount} de la otra quincena.",
        "en": "Move {amount} from your other paycheck."
       }
-     ]
+     ],
+     "nota": "Mismo ejemplo que 9a, en el PRO. La segunda quincena no alcanza y no se pinta de rojo: dice qué pasar de la primera, que cobra antes. Pasar plata de la segunda a la primera no se puede en el tiempo."
     },
     {
      "c": "9c",
@@ -944,8 +956,8 @@
      "rec": false,
      "cambia": true,
      "linea": "10a más una dona grande en una hoja «¿En qué se va?».",
-     "dibuja": "Una hoja con el aro al 72 % del ancho, el total en el centro, los porcentajes afuera en tinta y el color de cada grupo al lado de su número. Coherente con Deudas; un aro de seis colores es un pastel.",
-     "nota": "La dona de Deudas ya está decidida y choca con la misma evidencia: es una pregunta aparte.",
+     "dibuja": "La lista de 10a y, encima, una hoja con el aro al 72 % del ancho, el total en el centro, los porcentajes afuera en tinta y el color de cada grupo al lado de su número.",
+     "nota": "Choca con la evidencia sobre quien maneja poco los números: un aro de seis colores es un pastel. La dona de Deudas ya está decidida y choca con lo mismo: es una pregunta aparte. Los montos de cada grupo son de ejemplo.",
      "textos": [
       {
        "id": "queda",
@@ -1018,7 +1030,8 @@
        "en": null,
        "nota": "El informe no lo lista como texto nuevo ni trae el inglés."
       }
-     ]
+     ],
+     "nota": "Lo más limpio y lo que menos gente encuentra."
     },
     {
      "c": "11b",
@@ -1078,7 +1091,7 @@
      "rec": false,
      "cambia": true,
      "linea": "Etiqueta «PRO» o candado sobre las funciones dentro de Tu plata.",
-     "dibuja": "La fila de grupos con una etiqueta «PRO» que, al tocarla, pide pagar. Es lo que hacen Mobills y Goodbudget. No se recomienda: es la trampa suave que más pega en este público.",
+     "dibuja": "La fila de grupos con una etiqueta «PRO» que, al tocarla, pide pagar.",
      "textos": [
       {
        "id": "puerta",
@@ -1090,7 +1103,8 @@
        "es": "PRO",
        "en": "PRO"
       }
-     ]
+     ],
+     "nota": "No se recomienda: pone un candado sobre lo que ya funciona y es la trampa suave que más pega en este público. Es lo que hacen Mobills y Goodbudget."
     }
    ]
   },
@@ -1153,8 +1167,7 @@
        "en": null,
        "nota": "El informe no trae el inglés."
       }
-     ],
-     "rediseno": true
+     ]
     }
    ]
   },
@@ -1208,7 +1221,8 @@
        "es": "faltan {n} h",
        "en": "{n} h to go"
       }
-     ]
+     ],
+     "nota": "Hay que medir que quepa a 320 px con letra grande."
     },
     {
      "c": "13c",
@@ -1216,8 +1230,9 @@
      "rec": false,
      "cambia": false,
      "linea": "Solo la cajita y el nombre, sin número, y «Tu álbum ›» sin «8 de 26».",
-     "dibuja": "Las cajitas punteadas con solo el nombre, y la puerta «Tu álbum ›» sin la cuenta «8 de 26». Con 12b, la pantalla queda en tres números: 58 h, 115 h y 3 %. Pierde el «me falta poquito».",
-     "textos": []
+     "dibuja": "Las cajitas punteadas vacías con solo el nombre debajo, y la puerta «Tu álbum ›» sin la cuenta «8 de 26». Con 12b, la pantalla queda en tres números: 58 h, 115 h y 3 %.",
+     "textos": [],
+     "nota": "Pierde el «me falta poquito»."
     }
    ]
   },
@@ -1245,7 +1260,7 @@
      "cambia": false,
      "linea": "«Deshacer» pasa al final de la tarjeta, y el pago que cierra una deuda lleva su sticker.",
      "dibuja": "Tres pagos y «Ver los 5 pagos ›». «Deshacer el último pago» pasa a fila-puerta al final, con la misma confirmación de hoy. El pago que dejó una deuda en cero lleva su sticker chico, de unos 32 px, a la izquierda.",
-     "nota": "Aquí el sticker se pone en un pago solo para que se vea: en el ejemplo ningún pago cerró una deuda.",
+     "nota": "El sticker es «Una deuda menos». Se pone en un pago solo para que se vea: en el ejemplo ningún pago cerró una deuda. Pide medir a 320 con nombres largos.",
      "textos": []
     },
     {
@@ -1283,7 +1298,8 @@
      "cambia": false,
      "linea": "Arriba, como en la v7.60, debajo del título.",
      "dibuja": "La fila debajo del título, antes de la primera tarjeta. La persona nueva la ve antes de los números. Cuesta una fila de alto y deja a Hoy distinto de las otras.",
-     "textos": []
+     "textos": [],
+     "nota": "Cuesta una fila de alto antes de «Lo que te queda» y del tarrito, y deja a Hoy distinto de las otras."
     },
     {
      "c": "15c",
@@ -1292,7 +1308,8 @@
      "cambia": false,
      "linea": "Arriba solo hasta que el recorrido se vea; después, al final.",
      "dibuja": "Dos lugares para la misma fila: arriba la primera vez y al final después. Pide lógica nueva y confunde a quien la buscó arriba la segunda vez.",
-     "textos": []
+     "textos": [],
+     "nota": "Pide lógica nueva y confunde a quien la buscó arriba la segunda vez."
     }
    ]
   }

@@ -28,15 +28,12 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--html', required=True)
 ap.add_argument('--informe', default=os.path.join(RAIZ, 'docs', 'investigacion', '2026-10-05', 'finerd', 'reports', 'Rediseño del presupuesto y Progreso.md'))
 ap.add_argument('--decisiones', default=os.path.join(AQUI, 'decisiones.json'))
-ap.add_argument('--dic', default=None)
-ap.add_argument('--pro', default=None)
+ap.add_argument('--dic', default=os.path.join(AQUI, 'datos', 'diccionario-es.json'))
+ap.add_argument('--pro', default=os.path.join(AQUI, 'datos', 'presupuesto-v760.html'))
 ap.add_argument('--capturas', default=None)
 ap.add_argument('--sin-sabotaje', action='store_true')
 ap.add_argument('--solo', default=None)
 ap.add_argument('--sab', default=None, help='correr solo el sabotaje de esa prueba')
-ap.add_argument('--app', default=None, help='la app v7.60 completa (para el sabotaje que reconstruye la página)')
-ap.add_argument('--datos', default=None)
-ap.add_argument('--imagenes-extra', default=None)
 args = ap.parse_args()
 
 from playwright.sync_api import sync_playwright  # noqa: E402
@@ -380,6 +377,8 @@ class Corrida:
         for pat in (r'~~', r'\[corregido', r'\[agregado', r'tras la revisi', r'\[V\*?\]', r'\[R\]', r'\[I\]', r'\[V repo'):
             if re.search(pat, txt):
                 malas.append('queda %r en lo que ve Wilmer' % pat)
+        if re.search(r'corregido tras|agregado tras|tras la revisi', self.txt):
+            malas.append('queda una frase de revisión en el código de la página (el HTML lleva decisiones.json adentro)')
         crudo = open(args.decisiones, encoding='utf-8').read()
         for pat in (r'~~', r'\[corregido', r'\[agregado'):
             if re.search(pat, crudo):
@@ -391,40 +390,115 @@ class Corrida:
         malas = []
         ctx, pg, errs = self.pagina(b, 390, 'dia')
         t = pg.evaluate(JS_TEXTOS)
-        def montos(code):
-            return [dinero(x) for x in t[code] if re.fullmatch(r'[−-]?₡[\d,]+', x)]
         left = 41292
+
+        def es_monto(x):
+            return re.fullmatch(r'[+−-]?₡[\d,]+', x) is not None
+
+        def montos(code):
+            return [dinero(x) for x in t[code] if es_monto(x)]
+
+        # 2b: entra menos sale es lo que te queda
         m2b = montos('2b')
         if not (m2b[0] == 1450000 and m2b[1] == 1408708 and m2b[0] - m2b[1] == left):
             malas.append('2b: entra %s, sale %s, queda %s' % (m2b[0], m2b[1], left))
-        m9a = montos('9a'); q = [m9a[i] for i, x in enumerate(t['9a']) if False]
-        # «Lo que te queda» de cada bloque es el número que sigue a ese texto
-        quedas = []
-        for i, x in enumerate(t['9a']):
-            if x == 'Lo que te queda' and i + 1 < len(t['9a']):
-                quedas.append(dinero(t['9a'][i + 1]))
-        if len(quedas) != 2 or sum(quedas) != left:
-            malas.append('9a: las dos quincenas dan %s y tienen que sumar %s' % (quedas, left))
+        # 6c: te llega - salidas + colchón = lo que falta; el número grande y el total dicen lo mismo
+        m6 = montos('6c')
+        if len(m6) < 6:
+            malas.append('6c: faltan montos (%s)' % m6)
+        else:
+            grande, ingreso, items, total = m6[0], m6[1], m6[2:-1], m6[-1]
+            if ingreso + sum(items) != -total or grande != total:
+                malas.append('6c: %s + %s no da -%s (grande %s)' % (ingreso, sum(items), total, grande))
+            if not any(x.startswith('+') for x in t['6c'] if es_monto(x)):
+                malas.append('6c: el colchón tiene que verse con su signo (+)')
+        # 9a: cada quincena cuadra y las dos suman lo que te queda
+        tq = t['9a']
+        seg, actual = {}, None
+        for x in tq:
+            if x in ('Del 1 al 15', 'Del 16 al fin de mes'):
+                actual = x; seg[actual] = {'m': [], 'et': None}; continue
+            if x == 'Te llega al mes':
+                actual = None
+            if actual:
+                if es_monto(x):
+                    seg[actual]['m'].append(dinero(x))
+                if x in ('Lo que te queda', 'No alcanza por'):
+                    seg[actual]['et'] = x
+        if len(seg) != 2:
+            malas.append('9a: no encontré las dos quincenas')
+        else:
+            quedas, pagos = [], 0
+            for k, v in seg.items():
+                pago, items, total = v['m'][0], v['m'][1:-1], v['m'][-1]
+                q9 = total if v['et'] == 'Lo que te queda' else -total
+                if pago + sum(items) != q9:
+                    malas.append('9a %s: %s + %s no da %s' % (k, pago, sum(items), q9))
+                quedas.append(q9); pagos += pago
+            if sum(quedas) != left or pagos != 1450000:
+                malas.append('9a: las quincenas suman %s y los pagos %s (tienen que dar %s y 1450000)' % (sum(quedas), pagos, left))
+            if not any(q9 < 0 for q9 in quedas):
+                malas.append('9a: una quincena tiene que no alcanzar')
+        # 9b: el mismo ejemplo; Entra + Sale = Queda; el aviso dice lo que falta; nada en rojo
+        tb = t['9b']
+        monto_b = [dinero(x) for x in tb if es_monto(x)]
+        if len(monto_b) != 6:
+            malas.append('9b: esperaba 6 montos y hay %s' % monto_b)
+        else:
+            e1, s1, q1, e2, s2, q2 = monto_b
+            if e1 + s1 != q1 or e2 + s2 != q2 or q1 + q2 != left:
+                malas.append('9b: %s y %s no cuadran con %s' % ((e1, s1, q1), (e2, s2, q2), left))
+            if (e1, e2) != tuple(v['m'][0] for v in seg.values()) and len(seg) == 2:
+                malas.append('9b no usa los mismos pagos que 9a')
+            aviso = [x for x in tb if x.startswith('Pasá')]
+            if len(aviso) != 1 or dinero(re.search(r'₡[\d,]+', aviso[0]).group(0)) != max(-q1, -q2, 0) or max(-q1, -q2) <= 0:
+                malas.append('9b: el aviso %s no dice lo que falta (%s)' % (aviso, (q1, q2)))
+            if q1 < 0:
+                malas.append('9b: la que no alcanza tiene que ser la segunda: pasar plata de la 2.ª a la 1.ª no se puede en el tiempo')
+        rojo = pg.evaluate("""()=>{const d=document.querySelector('.p-opt[data-code="9b"] .dev'),p=document.createElement('span');p.style.color='var(--red)';d.appendChild(p);
+          const r=getComputedStyle(p).color;p.remove();return [...d.querySelectorAll('*')].filter(e=>{const c=getComputedStyle(e);return c.color===r||c.backgroundColor===r||c.borderTopColor===r&&parseFloat(c.borderTopWidth)>0}).length}""")
+        if rojo:
+            malas.append('9b: %d elementos en rojo' % rojo)
+        # 8a: la pareja suma lo que entra y diciembre y enero son distintos
+        t8 = t['8a']
+        m8 = montos('8a')
+        if not (m8[0] * 2 + m8[1] == m8[2] == 1450000):
+            malas.append('8a: Ana x 2 + Luis = %s y la línea de lo que entra dice %s (tienen que ser 1450000)' % (m8[0] * 2 + m8[1], m8[2]))
+        fil = {}
+        for i, x in enumerate(t8):
+            if x in ('nov', 'dic', 'ene') and i + 3 < len(t8):
+                fil[x] = t8[i + 1:i + 4]
+        if len(fil) != 3 or fil.get('dic') == fil.get('ene'):
+            malas.append('8a: diciembre y enero tienen que verse distintos (%s)' % fil)
+        # 8b, 10a y 10b
         for code in ('8b', '10a', '10b'):
             tt = t[code]
-            # suma de los grupos de lo básico
             if code == '8b':
                 filas = [dinero(x) for x in tt if re.fullmatch(r'₡[\d,]+', x)]
-                grupos = filas[2:-1]  # después de los dos salarios y antes del total
+                grupos = filas[3:-1]  # después de los dos salarios, el total de lo que entra y antes del total
                 if sum(grupos) != 800000 or filas[-1] != 800000:
                     malas.append('8b: los grupos suman %s y el total dice %s (tienen que ser 800000)' % (sum(grupos), filas[-1]))
             else:
-                nums = [dinero(x) for x in tt if re.fullmatch(r'[−-]?₡[\d,]+', x)]
-                # nums: [te queda grande, entra, ...salidas negativas..., te queda total]
-                entra = [n for n in nums if n == 1450000]
+                nums = [dinero(x) for x in tt if es_monto(x)]
                 salidas = [-n for n in nums if n < 0]
                 if sum(salidas) != 1450000 - left:
                     malas.append('%s: las salidas suman %s y entra menos queda es %s' % (code, sum(salidas), 1450000 - left))
-        pcs = [int(m.group(1)) for x in t['10c'] for m in [re.fullmatch(r'(\d+) %', x)] if m]
+        # 10c: la dona: suman 100 y dos montos iguales no pueden tener distinto %
+        t10 = t['10c']
+        pares = []
+        for i, x in enumerate(t10):
+            m = re.fullmatch(r'(\d+) %', x)
+            if m and i + 1 < len(t10) and es_monto(t10[i + 1]):
+                pares.append((dinero(t10[i + 1]), int(m.group(1))))
+        pcs = [int(m.group(1)) for x in t10 for m in [re.fullmatch(r'(\d+) %', x)] if m]
         if sum(pcs) != 100:
             malas.append('10c: los porcentajes de la dona suman %s' % sum(pcs))
+        for a1, p1 in pares:
+            for a2, p2 in pares:
+                if (a1 == a2 and p1 != p2) or (a1 > a2 and p1 < p2):
+                    malas.append('10c: ₡%s sale con %s %% y ₡%s con %s %%' % (a1, p1, a2, p2))
         ctx.close()
-        return (not malas, malas or 'las cuentas de las maquetas cuadran: 2b, 9a, 8b, 10a, 10b y 10c')
+        return (not malas, malas or 'las cuentas cuadran: 2b, 6c, 8a, 8b, 9a, 9b, 10a, 10b y 10c; 9b sin rojo y con la quincena que no alcanza en la segunda')
 
     def t_almacenamiento(self, b):
         malas = []
@@ -586,12 +660,20 @@ def sabotajes(base_txt, dec_path, run0, b):
         ('textos', '6b sin la marca «Cambia texto»', None, lambda d: d['decisiones'][5]['opciones'][1].__setitem__('cambia', False)),
         ('contrato', 'un <body> que el visor no quiere', lambda t: '<body>' + t, None),
         ('almacenamiento', 'lo recordado se aplica sin revisar', lambda t: t.replace("if(decOf(n)&&op&&op.c.indexOf(String(n))===0)choice[n]=o[k];", "choice[n]=o[k];"), None),
+        ('cuentas', 'el total de 6c con el colchón sumado al revés (₡73,000)', lambda t: t.replace("falta=-VT.leftN-colchon", "falta=-VT.leftN+colchon"), None),
+        ('cuentas', 'el colchón de 6c sin signo, como si entrara sin decirlo', lambda t: t.replace("'+'+money(colchon)", "''+money(colchon)"), None),
+        ('cuentas', '9b con la quincena que no alcanza en la primera', lambda t: t.replace("var p1=800000, p2=V.incN-p1", "var p1=600000, p2=V.incN-p1"), None),
+        ('cuentas', 'la pareja de 8a que no suma el sueldo del ejemplo', lambda t: t.replace("var PAREJA={ana:425000,luis:600000}", "var PAREJA={ana:425000,luis:620000}"), None),
         ('cuentas', 'un monto de 2b que no cuadra', lambda t: t.replace('"salidaN":1408708', '"salidaN":1408000').replace('"salida":"\\u20a11,408,708"', '"salida":"\\u20a11,408,000"'), None),
     ]
-    out = {}
+    out, pend = {}, set()
     for prueba, que, f_html, f_dec in casos:
         if args.sab and prueba != args.sab:
             continue
+        clave, k = prueba, 2
+        while clave in out or clave in pend:
+            clave = '%s %d' % (prueba, k); k += 1
+        pend.add(clave)
         tmpdir = tempfile.mkdtemp(prefix='presu-sab-')
         html = base_txt
         dpath = dec_path
@@ -600,22 +682,17 @@ def sabotajes(base_txt, dec_path, run0, b):
             f_dec(d)
             dpath = os.path.join(tmpdir, 'decisiones.json')
             json.dump(d, open(dpath, 'w', encoding='utf-8'), ensure_ascii=False)
-            if not args.app:
-                out[prueba] = (None, 'saltado: para este sabotaje hace falta --app y --datos (reconstruye la página)')
-                continue
             sal = os.path.join(tmpdir, 'index.html')
             import subprocess
-            cmd = [sys.executable, '-I', os.path.join(AQUI, 'build.py'), sal, '--app', args.app, '--datos', args.datos, '--decisiones', dpath]
-            if args.imagenes_extra:
-                cmd += ['--imagenes-extra', args.imagenes_extra]
+            cmd = [sys.executable, '-I', os.path.join(AQUI, 'build.py'), sal, '--decisiones', dpath]
             r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode:
-                out[prueba] = (None, 'no se pudo armar: ' + r.stderr[-200:]); continue
+                out[clave] = (None, 'no se pudo armar: ' + r.stderr[-200:]); continue
             html = open(sal, encoding='utf-8').read()
         if f_html:
             nuevo = f_html(html)
             if nuevo == html:
-                out[prueba] = (None, 'el sabotaje no cambió nada (revisar el guion)'); continue
+                out[clave] = (None, 'el sabotaje no cambió nada (revisar el guion)'); continue
             html = nuevo
         hp = os.path.join(tmpdir, 'sab.html')
         open(hp, 'w', encoding='utf-8').write(html)
@@ -625,7 +702,7 @@ def sabotajes(base_txt, dec_path, run0, b):
         finally:
             run.cerrar()
         ok, det = res[prueba]
-        out[prueba] = (not ok, '%s -> %s' % (que, (det if isinstance(det, str) else json.dumps(det, ensure_ascii=False))[:160]))
+        out[clave] = (not ok, '%s -> %s' % (que, (det if isinstance(det, str) else json.dumps(det, ensure_ascii=False))[:160]))
         shutil.rmtree(tmpdir, ignore_errors=True)
     return out
 

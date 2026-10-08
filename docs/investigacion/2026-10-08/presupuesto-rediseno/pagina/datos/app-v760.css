@@ -1,0 +1,452 @@
+
+/* Homecoming: Ink & apricot. Tokens copied from v6.15 verbatim. */
+:root{
+  --ink:#202532;--ink-2:#2A3141;--card:#272E3D;--line:#657084;--hair:#424C60;
+  --text:#F6F1E7;--muted:#CFD2DC;--faint:#BDC5D6;--accent:#B5C6FF;--accent-soft:#343F60;
+  --cta:#B5C6FF;--on-cta:#202B52;--green:#A8D4C8;--on-green:#203B35;--green-soft:#2B413E;
+  --hero:#2C354C;--hero-line:#596882;--nav:#202532;
+  --apricot:#F1B38C;--on-apricot:#252B3A;--paper:#F6F1E7;--red:#F08A82;
+  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+  --ill-ink:#F6F1E7;--ill-a:#F1B38C;--ill-b:#B5C6FF;--ill-paper:#31405E;--ill-soft:#343F60;--ill-shadow:rgba(241,179,140,.22);
+  color-scheme:dark; box-sizing:border-box; padding-top:env(safe-area-inset-top,0px);
+}
+:root[data-theme="light"], :root.light{
+  --ink:#F6F1E7;--ink-2:#ECE7DD;--card:#FBF8F1;--line:#9D9FAD;--hair:#D3CEC4;
+  --text:#252B3A;--muted:#53596A;--faint:#5D6372;--accent:#304DB5;--accent-soft:#DBE5F1;
+  --cta:#304DB5;--on-cta:#F6F1E7;--green:#285F55;--on-green:#F6F1E7;--green-soft:#E1EBE6;
+  --hero:#DBE5F1;--hero-line:#ABBBD2;--nav:#F6F1E7;--red:#B3261E;--ill-ink:#252B3A;--ill-b:#304DB5;--ill-paper:#FBF8F1;--ill-soft:#DBE5F1;--ill-shadow:rgba(241,179,140,.45);color-scheme:light;
+}
+*{box-sizing:inherit;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+html,body{height:100%;font-size:16px}
+body{background:var(--ink);color:var(--text);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.brand-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 12px;border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.65rem/1.15 var(--serif);letter-spacing:-.045em}
+button.brand{background:none;border:0;padding:0;margin:0;color:inherit;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+.brand i{width:26px;height:30px;position:relative;display:inline-block}
+.brand i:before{content:"";position:absolute;left:0;top:0;width:12px;height:30px;background:var(--cta);border-radius:3px}
+.brand i:after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:var(--apricot);border-radius:3px 3px 8px 3px}
+.icons{display:flex;gap:8px}
+.icon{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--text)}
+/* spec 6l A (F2) · el idioma a un toque: una píldora arriba con el nombre del otro idioma, en la bienvenida y las tres preguntas; después vive en Ajustes */
+.langpill{display:none;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--cta);font:650 var(--t-lectura)/1 var(--ui);cursor:pointer;white-space:nowrap} /* unión · letra B: lo que se toca va a 17 px, también a 320 */
+main{flex:1;padding:22px 20px 112px}
+h1{font:700 2.15rem/1.16 var(--serif);letter-spacing:-.035em;margin:0 0 4px}
+.lead{color:var(--muted);font-size:.9375rem;margin:0 0 20px}
+h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margin:0 0 12px}
+.eyebrow{font-size:.75rem;line-height:1.5;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:22px;margin:0 0 18px}
+.card-art{float:right;width:96px;height:72px;margin:-6px -8px 4px 12px}.card-art svg,.card-art img{width:100%;height:100%;display:block;object-fit:contain}
+.stkboard{position:relative;min-height:120px;margin:4px 0 6px}.stkboard [data-stk]{position:absolute;width:118px}.stkboard [data-stk] svg{width:100%;height:auto;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.08))}.stk-empty{font-size:.9rem;color:var(--muted);padding:8px 0}
+.focus-card{background:var(--accent-soft);border:1px solid var(--cta);border-radius:20px;padding:20px 22px;margin:0 0 20px}
+.focus-card .eyebrow{color:var(--cta);margin-bottom:6px}
+.focus-title{font:700 1.3rem/1.3 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.focus-body{font-size:.9375rem;line-height:1.55;color:var(--muted);margin:0 0 16px}
+.focus-body strong,.body strong{color:var(--text);font-weight:650}
+.body{font-size:.9375rem;line-height:1.55;color:var(--muted)}
+.body+.body{margin-top:10px}
+.big{font:700 clamp(2.1rem,5vw,3rem)/1.2 var(--ui);letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:14px 0 4px;white-space:nowrap} /* v7.25 · un número nunca se parte en dos líneas */
+.big.green{color:var(--green)}
+/* v7.25 · en las tarjetas con dibujo, un número que no cabe al lado del dibujo baja entero (una tabla se encoge a su contenido y no se monta sobre el float) */
+.card .big{display:table}
+/* v7.25 · un nombre de deuda largo de una sola palabra se parte en vez de salirse de la pantalla (los números grandes siguen sin partirse: .big es nowrap) */
+#view,#sheet{overflow-wrap:break-word}
+.money{font:600 1rem/1.4 var(--ui);color:var(--muted);margin:0 0 14px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;background:var(--cta);color:var(--on-cta);border-radius:13px;padding:14px 18px;min-height:50px;font:600 1rem/1.4 var(--ui);transition:transform .15s}
+.btn.soft{background:var(--accent-soft);border:1px solid transparent;color:var(--cta);padding:13px 17px}.btn.soft.small{padding:9px 15px} /* v7.52 · el borde de 1 px va dentro: mismo alto que .btn (52) y .btn.small (44) */
+.btn.small{min-height:44px;padding:10px 16px;font-size:.9375rem}
+.btn.wide{width:100%}
+.btn.danger{background:var(--red);color:#fff}
+.sync-key{font:600 1.1875rem/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;text-align:center;padding:14px 10px;margin:12px 0 4px;border:1.5px dashed var(--hair);border-radius:14px;word-break:break-word;user-select:all;-webkit-user-select:all;color:var(--text)}
+.linkbtn{display:block;margin:10px auto 0;min-height:44px;padding:10px 12px;background:none;border:0;color:var(--cta);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:center}
+.btn:active{transform:scale(.99)}
+.btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btnrow .btn{flex:1;min-width:140px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips.order .chip{flex:1 1 auto;justify-content:center;text-align:center} /* v7.48 · orden de ataque: llenan el ancho; apilados, del mismo ancho */
+.chip{border:1px solid var(--line);background:var(--card);font-size:.875rem;padding:9px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;color:var(--muted)}
+.chip.on{color:var(--cta);background:var(--accent-soft);border-color:var(--cta)}
+.step-row{border-bottom:1px solid var(--hair)}.step-row:last-child{border:0}
+.step{display:flex;align-items:flex-start;gap:13px;padding:18px 0;width:100%}
+.step .n{font-size:.75rem;line-height:1.5;color:var(--cta);font-weight:650;flex:none;margin-top:3px}
+.step .c{flex:1;min-width:0}
+.step .c strong{display:block;font-size:1.0625rem;font-weight:600;line-height:1.35}
+.step .c span{display:block;font-size:.9375rem;color:var(--muted);line-height:1.55;margin-top:6px}
+.step .v{font-weight:650;font-variant-numeric:tabular-nums;text-align:right;flex:none}
+.step .v small{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
+.step .chev{color:var(--muted);margin-top:2px}
+.row-btn{display:flex;align-items:center;gap:12px;padding:14px 0;min-height:48px;width:100%;border-bottom:1px solid var(--hair);font-size:.9375rem}
+.row-btn:last-of-type{border-bottom:0}
+.row-btn .name{flex:1;min-width:0}
+.row-btn button.name{padding:0;min-height:44px} .dh-on{background:var(--accent-soft);border-radius:12px;padding-left:10px;padding-right:10px}.row-btn .name small{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
+.row-btn .amt{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}.row-btn .amt small{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
+.row-btn.done{color:var(--muted)}.row-btn.done .amt{text-decoration:line-through;font-weight:500}
+/* spec 6l R · el total de «Tu mes»: texto plano (no es fila ni se toca), raya de 2 px arriba (las filas se separan con 1 px) y el monto en la columna de las filas: la flecha guarda su lugar sin verse */
+#payOrder .nw{white-space:nowrap} /* spec 6l T6 · el «−» no se separa del monto */
+#payOrder .amt .nw{margin-left:-.6em} /* spec 6l T6 · el «−» cuelga en el espacio entre columnas: las etiquetas conservan su ancho y sus renglones de antes (R4 a; a 320 en inglés «Each month, in total» bajaba de renglón; regla que salió al construir) */
+#payOrder .mn-tot{display:flex;align-items:center;gap:12px;padding:12px 0 2px;border-top:2px solid var(--line);font-weight:700;font-size:var(--t-lectura)}
+#payOrder .amt.mo{width:min-content}#payOrder .amt.mo.any{min-width:5em} /* spec 6l R (R4 a) · la fila del ahorro: el monto arriba y «al mes» abajo (el espacio duro los junta); «lo que puedas» no sale una palabra por renglón */
+#payOrder .mn-tot .name{flex:1;min-width:0}#payOrder .mn-tot .amt{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}#payOrder .mn-tot .chev{visibility:hidden;font-weight:400}
+.ok{color:var(--green);font-weight:700}
+.add{width:100%;border:1px solid var(--line);border-radius:13px;min-height:46px;font-size:.875rem;color:var(--cta);margin-top:12px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.bar{height:8px;border-radius:999px;background:var(--hair);overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+/* v7.25 · marcas de 1 y 2 meses en la barra del ahorro */
+.bar.fundbar{position:relative}.bar.fundbar:before,.bar.fundbar:after{content:"";position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--card);z-index:1}.bar.fundbar:before{left:33.333%}.bar.fundbar:after{left:66.667%}
+.fundmarks{display:grid;grid-template-columns:repeat(3,1fr);margin:-2px 0 10px;font-size:.75rem;line-height:1.5;color:var(--muted);text-align:right}.fundmarks span{padding-right:3px;white-space:nowrap}.fundmarks .on{color:var(--green);font-weight:650}
+.fl-open{margin-top:10px}
+.runway{display:flex;justify-content:space-between;align-items:baseline;font-size:.9375rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.runway strong{font-weight:650}
+.warn{color:var(--red)}
+.miles-hero{background:var(--ink-2);border:1px solid var(--hair);border-radius:22px;padding:18px;display:grid;gap:6px;margin-bottom:22px;text-align:center;position:relative;overflow:hidden}
+.miles-hero img{width:100%;max-width:220px;height:auto;justify-self:center;position:relative}
+.miles-hero .glow{position:absolute;left:50%;top:18px;width:200px;height:200px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(241,179,140,.75),rgba(241,179,140,0));filter:blur(8px);transition:opacity .8s}
+.ms{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}.ms:last-child{border:0}
+.ms .dot{width:12px;height:12px;border-radius:50%;background:var(--hair);flex:none}
+.ms.done .dot{background:var(--apricot)}.ms.next .dot{background:var(--cta)}
+.ms .l{flex:1}.ms .h{color:var(--muted);font-size:.8125rem;font-variant-numeric:tabular-nums}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--hair);padding:8px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 8px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;font-size:.8125rem;color:var(--muted);border-radius:14px}
+.tab svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tab svg .sym{fill:currentColor;stroke:none;font:700 9.5px/1 var(--ui)} /* v7.52 · el símbolo de la moneda en la bolsa (spec 6l, F6) */
+.tab.on{color:var(--cta);background:var(--accent-soft);font-weight:600}
+.shade{position:fixed;inset:0;background:rgba(32,37,50,.55);display:none;z-index:20}.shade.open{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border:1px solid var(--hair);border-bottom:0;border-radius:24px 24px 0 0;max-width:560px;margin:0 auto;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto}
+.sheet.open{transform:none}
+.sheet-handle{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font:700 1.5rem/1.2 var(--serif);letter-spacing:-.03em;margin-bottom:6px}
+label{display:block;font-size:.875rem;line-height:1.5;color:var(--text);font-weight:550;margin:18px 0 7px}
+input,select{font:400 1rem/1.4 var(--ui);border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);min-height:48px;padding:12px;width:100%;font-variant-numeric:tabular-nums}
+input:focus,select:focus{border-color:var(--cta);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+input::placeholder{color:var(--faint)}
+.hint{font-size:.8125rem;color:var(--muted);margin-top:8px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{margin-top:18px;padding:16px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--hero-line);font-size:.9375rem;line-height:1.55}
+.result strong{font-weight:700}
+.seg{display:flex;background:var(--ink-2);border-radius:12px;padding:3px;margin-top:4px}
+.seg button{flex:1;padding:9px;border-radius:9px;font-size:.9375rem;color:var(--muted);text-align:center}
+.seg button.on{background:var(--card);color:var(--cta);font-weight:600;border:1px solid var(--hair)}
+.confirm{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:26;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:12px 22px 20px;max-width:520px;margin:0 auto;transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.8,.2,1);font-size:1.0625rem;line-height:1.45}.confirm.open{transform:none}.confirm p{margin:6px 0 4px}
+/* v7.52 · puerta única (spec 6l, F4): toda puerta a más información es una fila de 44 px, azul, 17 px, con flecha; se toca la fila, no la tarjeta */
+.door{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:6px 0;background:none;border:0;font:inherit;font-size:1.0625rem;line-height:1.35;font-weight:600;color:var(--accent);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.door .dl{flex:1;min-width:0}.door .chev{flex:none;font-size:1.375rem;line-height:1;color:var(--accent);opacity:.75}
+.door small{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:1px}
+.door.danger{color:var(--red)}.door.danger .chev{color:var(--red)}
+.card .door{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px}
+.how{margin:-6px 0 14px}
+.doors{margin-top:22px;border-top:1px solid var(--hair)}.doors .door{border-bottom:1px solid var(--hair);padding:10px 0}
+body.touring{overflow-anchor:none}
+/* spec 6l G · quieto y pegado: la capa del recorrido va en la página (se mueve con lo iluminado sin escuchar el desplazamiento, que en el iPhone avisa tarde); con la pestaña iluminada, fija.
+   El marco son piezas que se mueven solo con transform: cuatro paños oscuros (#tourB0–3, que también paran los toques), cuatro esquinas y cuatro rayas por dentro de la caja
+   (la caja es lo iluminado + 9 px; la raya de 3 px queda donde antes la ponía la sombra). #tourHole es la caja: no se pinta */
+.tour-layer{position:absolute;left:0;top:0;z-index:28;overflow:hidden;pointer-events:none}.tour-layer.fx{position:fixed}.tour-layer[hidden]{display:none}
+.tour-layer>*{position:absolute;left:0;top:0;transform-origin:0 0}.tour-layer>[hidden]{display:none}
+.tour-c{--dim:rgba(12,15,24,.62)}.tour-c0{background:radial-gradient(circle at 100% 100%,transparent 17.5px,var(--cta) 18px,var(--cta) 20.5px,var(--dim) 21px)}.tour-c1{background:radial-gradient(circle at 0 100%,transparent 17.5px,var(--cta) 18px,var(--cta) 20.5px,var(--dim) 21px)}.tour-c2{background:radial-gradient(circle at 100% 0,transparent 17.5px,var(--cta) 18px,var(--cta) 20.5px,var(--dim) 21px)}.tour-c3{background:radial-gradient(circle at 0 0,transparent 17.5px,var(--cta) 18px,var(--cta) 20.5px,var(--dim) 21px)}
+.tour-e{background:var(--cta)}
+.tap-host{position:relative}.tour-tap{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(140,144,152,.55);pointer-events:none;animation:tourTap 1.8s ease-in-out infinite}.tour-tap.still{animation:none}
+@keyframes tourTap{0%,100%{transform:scale(1);opacity:.6}35%,50%{transform:scale(.78);opacity:.9}75%{transform:scale(1.06);opacity:.45}} /* spec 6l T5 · el círculo que «toca» «Ya pagué»: control de interfaz (no ilustración); con «reducir movimiento» la regla de todo lo deja quieto */
+.tour-veil{background:rgba(12,15,24,.62);opacity:0;pointer-events:none}.tour-layer.out,.tour-layer.out *,.tour.out,.tour.out *{pointer-events:none!important} /* spec 6l T5 · #tourVeil oscurece lo de adentro de la caja mientras el paso está apagado (igual que los paños de afuera); .out: «Saltar» se desvanece sin parar toques */
+/* spec 6l G · el monto de «Tu plan» destacado dentro de la tarjeta entera; la forma se elige solo en el prototipo (localStorage 'homecoming.proto.resalte'):
+   A raya que se dibuja; B resaltador; C crece y vuelve; D etiqueta con flecha (debajo: al lado no cabe a 320–390 ni en inglés); E el monto rueda en carretes.
+   Con «reducir movimiento» C y E no tienen nada quieto que mostrar: queda la raya de A, quieta (rs-line). Colores de la interfaz, no del arte */
+.tour-mark{position:relative;z-index:0}
+.tour-mark.rs-A::after,.tour-mark.rs-line::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:2px;background:var(--cta);transform-origin:0 50%;animation:rsDraw .45s cubic-bezier(.25,.8,.25,1) .3s both}
+.tour-mark.rs-B::before{content:'';position:absolute;left:-.1em;right:-.1em;bottom:.23em;height:.38em;border-radius:.1em;background:var(--apricot);opacity:.35;z-index:-1;transform-origin:0 50%;animation:rsDraw .4s cubic-bezier(.25,.8,.25,1) .3s both}
+:root[data-theme="light"] .tour-mark.rs-B::before,:root.light .tour-mark.rs-B::before{opacity:.45}
+.tour-mark.rs-E .reel,.tour-mark.rs-E .reel-sep{margin-top:-.1em} /* ronda 3 · el carrete (1,15 em, alineado abajo) agrandaba la línea 1 px mientras rodaba y el marco bajaba y subía 1 px; con el margen de arriba negativo la línea no crece y el número queda donde estaba */
+.tour-mark.rs-C{transform-origin:0 60%;animation:rsGrow .6s ease-in-out .35s both}
+@keyframes rsDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes rsGrow{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+.tour-tag{display:table;position:relative;margin:8px 0 4px;padding:5px 12px;border-radius:999px;background:var(--cta);color:var(--on-cta);font:650 var(--t-rotulo)/1.25 var(--ui);animation:rsTag .3s ease-out .3s both}
+.tour-tag::before{content:'';position:absolute;left:16px;top:-6px;border:6px solid transparent;border-top:0;border-bottom:8px solid var(--cta)} /* 8 oct · la base de la flecha entra 2 px en la burbuja redonda: con 6 px quedaba una rendija («está separado», Wilmer); la punta queda donde estaba */
+@keyframes rsTag{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* spec 6l J (Wilmer, 2 oct) · la etiqueta de D a la derecha del número, en dos líneas, sin texto compitiendo abajo; la balanza ya no va en esta tarjeta.
+   A 320 no cabe (faltan 4–43 px, medido): baja y la flecha apunta arriba */
+.card .big.rs-D{display:inline-block;vertical-align:middle}
+.card .big.rs-D+.tour-tag{display:inline-block;vertical-align:middle;margin:8px 0 0 12px;white-space:pre-line;line-height:1.2;text-align:left}
+.card .big.rs-D+.tour-tag::before{left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right:8px solid var(--cta)}
+.card .big.rs-D+.tour-tag.tag-below{display:table;margin:8px 0 4px}
+.card .big.rs-D+.tour-tag.tag-below+.money{display:none} /* a 320 la etiqueta baja: la línea «al mes, a tus deudas» dice lo mismo y se esconde mientras dura el paso (lo que pidió Wilmer: nada compitiendo abajo) */
+.card .big.rs-D+.tour-tag.tag-below::before{left:16px;top:-6px;margin-top:0;border:6px solid transparent;border-top:0;border-bottom:8px solid var(--cta)}
+@media (prefers-reduced-motion:reduce){.tour-mark::after,.tour-mark::before{animation:none!important}} /* la regla de todo (*) no alcanza a ::before ni ::after: sin esto la raya se dibujaba igual */
+.tour.fx{position:fixed}.tour.ghost{pointer-events:none}
+.tour-layer.nf .tour-c,.tour-layer.nf .tour-e{display:none}.tour[data-side=none]{max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain} /* ronda 3 · pantalla muy baja: sin marco, la tarjeta sola en el medio */
+/* spec 6l G · tarjeta compacta: cuando la tarjeta de siempre no cabe con lo iluminado entero en la pantalla (a 320 × 568 las horas de Hoy y «Hasta que te paguen»;
+   acostado), el título con letra de lectura, menos aire, y «1 de 4» en la línea de los botones, que miden 44 px (los puntitos dicen lo mismo: no van).
+   Las mismas frases y los tres tamaños de letra (6l A, F1) */
+.tour[hidden]{display:none}.tour.cmp{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:12px 16px;border-radius:18px}.tour.cmp .tour-art,.tour.cmp .tour-dots{display:none}
+.tour.cmp h3{grid-column:1/-1;grid-row:1;font-size:var(--t-lectura);line-height:1.3;margin:0 0 2px}.tour.cmp p{grid-column:1/-1;grid-row:2;line-height:1.4}
+.tour.cmp .tour-n{grid-column:1;grid-row:3;margin-top:10px;white-space:nowrap}.tour.cmp .btnrow{grid-column:2;grid-row:3;margin-top:10px;flex-wrap:nowrap;gap:8px;justify-content:flex-end}
+.tour.cmp .btn{min-height:44px;padding:9px 12px;white-space:nowrap}.tour.cmp1 .btnrow .btn{flex:none;padding-left:22px;padding-right:22px}
+.tour{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:18px 22px 20px;max-width:520px;margin:0 auto}.tour .tour-art{float:right;width:72px;height:54px;margin:-4px -6px 4px 12px}.tour .tour-art svg,.tour .tour-art img{width:100%;height:100%;object-fit:contain;display:block}
+/* spec 6l A (F2) · la capa del recorrido bloquea los toques fuera de lo iluminado; «Saltar» y «Siguiente» lado a lado también a 320 */
+/* spec 6l A (F2) · «Más abajo»: sale cuando la pantalla sigue y hay botones fuera de la vista; se va al bajar y nunca se pone encima de un botón */
+.more-cue{position:fixed;left:0;right:0;margin:0 auto;width:max-content;z-index:15;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);font:650 var(--t-lectura)/1 var(--ui);box-shadow:0 6px 18px rgba(12,15,24,.16);white-space:nowrap;animation:softIn .3s ease-out}.more-cue[hidden]{display:none}
+.tour-block{background:rgba(12,15,24,.62);pointer-events:auto;-webkit-tap-highlight-color:transparent}.tour .btnrow .btn{min-width:0}
+#tourB4{position:fixed;bottom:0;z-index:28} /* spec 6l G · lo iluminado muy alto sigue debajo de la tarjeta fija: este paño oscurece y bloquea, a lo ancho de la caja, de la tarjeta para abajo (pestañas incluidas); a los lados ya oscurecen los paños de la capa */
+@keyframes tourNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.tour.nudge{animation:tourNudge .32s ease}
+.chev-in{color:var(--muted);font-weight:400}
+.dv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}.tour-n{font-size:.75rem;color:var(--muted);font-weight:650;letter-spacing:.07em}.tour h3{font:700 1.3rem/1.25 var(--serif);letter-spacing:-.02em;margin:4px 0 8px}.tour p{color:var(--muted);font-size:.9375rem;margin:0}.tour-dots{display:flex;gap:6px;margin-top:14px}.tour-dots i{width:8px;height:8px;border-radius:4px;background:var(--hair)}.tour-dots i.on{width:24px;background:var(--cta)}.tour-hi{outline:3px solid var(--cta);outline-offset:4px;border-radius:22px}
+.touring .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--text);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:.875rem;opacity:0;transition:.3s;z-index:30;pointer-events:none;width:max-content;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast:not(.on){visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s} /* v7.51 · R10-03 · el aviso se anuncia (role=status) y al irse sale del árbol de accesibilidad, como .sheet:not(.open) */
+.link{color:var(--cta);font-weight:600}
+
+/* view transitions: named groups move; old focus card leaves */
+.focus-card{view-transition-name:vt-focus}
+#hoursCard{view-transition-name:vt-hours}#untilCard{view-transition-name:vt-until}#stepsCard{view-transition-name:vt-steps}#payList{view-transition-name:vt-pay}#tipCard{view-transition-name:vt-tip}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(vt-focus){animation:vtOut .28s ease-in both}
+::view-transition-new(vt-tip){animation:vtIn .36s .2s ease-out both}
+@keyframes vtOut{to{opacity:0;transform:scale(.96) translateY(-8px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+.tip-card{background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:20px 22px;margin:0 0 18px}
+.tip-card .eyebrow{color:var(--apricot)}
+/* coin jar */
+.jar-hero{background:var(--ink-2);border:1px solid var(--hair);border-radius:22px;padding:18px 18px 14px;margin-bottom:22px;text-align:center;position:relative;overflow:hidden}
+.jar-hero>svg{width:190px;height:auto;display:block;margin:0 auto}
+.jar-r{position:relative;width:190px;margin:0 auto}.jar-r .jar-body{display:block;width:100%;height:auto}.jar-r .jar-lid{position:absolute;left:0;top:0;width:100%;height:auto}
+.jar-hero .coins-fill{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.jar-hero .coin-lines{transition:opacity .4s}
+.burst{position:absolute;left:50%;top:80px;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;left:-14px;top:-9px;width:28px;height:18px;opacity:0;animation:coinSpill 1.25s linear forwards;animation-delay:var(--d)}
+/* v7.27 · subir frenando y caer acelerando (como algo que se tira) */
+@keyframes coinSpill{0%{opacity:0;transform:translate(0,0) scale(.5);animation-timing-function:cubic-bezier(.2,.7,.4,1)}10%{opacity:1}38%{transform:translate(calc(var(--x)*.45),var(--up)) rotate(calc(var(--r)*.4)) scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}88%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--down)) rotate(var(--r)) scale(1)}}
+.jar-in path{fill:#252B3A}
+/* v7.29 · la cara dentro de las monedas lleva un borde del color de las monedas: la boca no se pierde entre sus rayas (6e8 A) */
+.jar-in.jar-face path{paint-order:stroke fill;stroke:var(--ill-a);stroke-width:7px;stroke-linejoin:round}.jar-in.jar-mouth path{stroke-width:16px;stroke-linecap:round}.jar-in .jar-lens{stroke:none}
+.jar-hero>svg{overflow:visible}
+.jar-lid{transform-box:fill-box;transform-origin:50% 100%}
+.jar-hero svg.jar-pop .jar-lid,.jar-r.jar-pop .jar-lid{animation:lidOff 1.5s forwards}
+@keyframes lidOff{0%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.2,.7,.4,1)}22%{transform:translate(-8px,-38px) rotate(16deg);opacity:1;animation-timing-function:cubic-bezier(.45,0,.85,.55)}88%{opacity:1}100%{transform:translate(-120px,236px) rotate(-160deg);opacity:0}}
+.jar-hero svg.jar-out,.jar-r.jar-out{animation:jarOut .6s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes jarOut{to{transform:translateX(125%) rotate(12deg);opacity:0}}
+.jar-hero svg.jar-new,.jar-r.jar-new{animation:jarNew .85s linear}
+@keyframes jarNew{0%{transform:translateY(-135%) rotate(-5deg);opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.6)}55%{transform:translateY(0) rotate(0);opacity:1;animation-timing-function:cubic-bezier(.2,.7,.4,1)}70%{transform:translateY(-7%) rotate(1.5deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}85%{transform:translateY(0)}92%{transform:translateY(-1.5%)}100%{transform:none}}.burst i svg{width:28px;height:18px;display:block}
+.bcoin{position:relative;display:block;width:26px;height:26px;margin:-4px 0 0 1px}.bcoin img{width:100%;height:auto;display:block}.bcoin b{position:absolute;left:48%;top:48%;transform:translate(-50%,-52%);font:800 14px/1 system-ui,sans-serif;color:#252B3A}
+.burst path,.burst text{fill:#252B3A}
+@keyframes coinFly{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1;transform:translate(calc(var(--x)*.25),calc(var(--y)*.6)) scale(1)}100%{transform:translate(var(--x),calc(var(--y)*-.2 + 120px)) rotate(var(--r));opacity:0}}
+.jar-hero.full{animation:jarPop .5s cubic-bezier(.2,.9,.3,1.4)}body.touring .jar-hero.full{animation:none} /* spec 6l G · con el recorrido abierto el tarrito no salta: el marco lo sigue al píxel */
+@keyframes jarPop{40%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.burst,.jar-hero.full{animation:none;display:none}.jar-hero .coins-fill{transition:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* v7.27 · si el gesto del sistema ya animó el «atrás», la app cambia sin su propia animación */
+.nav-instant *,.nav-instant *::before,.nav-instant *::after{transition:none!important;animation:none!important}
+
+/* v7.8 · bienvenida y onboarding */
+body.onb-mode .tabs{display:none}
+body.onb-mode .icons [data-action=settings]{visibility:hidden}
+body.onb-first .icons [data-action=settings]{display:none}
+body.onb-first .langpill{display:inline-flex}
+@media(max-width:359px){body.onb-first .brand{font-size:1.3rem;gap:8px}body.onb-first .icons{gap:6px}body.onb-first .langpill{padding:0 8px}} /* a 320 el nombre, el tema y la píldora caben sin tocarse */
+.onb{padding:4px 0 32px}
+.onb-art{max-width:340px;margin:0 auto 14px}
+.onb-art img,.onb-art svg{width:100%;height:auto;display:block}
+/* v7.40 · la casa se mueve (6e9 H): la mecedora se mece desde los balancines y se recorta en la baranda; el arbusto y el agave, con viento suave */
+.house-r{position:relative}.house-r .hp{position:absolute;display:block}.house-r .hp img{width:100%;height:100%}
+.house-r .hp-chair{-webkit-clip-path:inset(-40% -25% 0 -25%);clip-path:inset(-40% -25% 0 -25%)}
+.house-r .hp-chair img{animation:hcRock 3.2s ease-in-out infinite}
+.house-r .hp-bush img{transform-origin:50% 100%;animation:hcSway 4.6s ease-in-out infinite}
+.house-r .hp-agave img{transform-origin:50% 100%;animation:hcSway2 3.8s ease-in-out -1.1s infinite}
+@keyframes hcRock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes hcSway{0%,100%{transform:skewX(-1deg)}50%{transform:skewX(1deg)}}
+@keyframes hcSway2{0%,100%{transform:skewX(2deg)}50%{transform:skewX(-2deg)}}
+@media (prefers-reduced-motion:reduce){.house-r .hp img{animation:none}}
+.onb-door{max-width:260px}
+.onb .btn.wide{margin-top:8px}
+.onb .onb-2nd{margin-top:10px}
+.onb-promise{margin:0 0 18px}
+.onb-priv,.onb-note{margin-top:14px}
+.onb-q{font-size:1.85rem}
+.onb-back{background:none;border:0;color:var(--cta);font:600 .9375rem/1 var(--ui);min-height:44px;padding:0;margin:0 0 6px;cursor:pointer}
+.onb-err{color:var(--red);min-height:1.3em;font-size:.875rem;margin:6px 0 4px}
+.onb-note3{color:var(--muted);font-size:.875rem;line-height:1.45;margin:8px 0 0} /* spec 6l A (F2) · la pregunta 3: quincena y mes flojo en una línea corta debajo del campo; los avisos de «Ver mis horas» siguen debajo */
+
+/* v7.10 · formularios alineados, sin desbordes (iPhone) */
+.two{align-items:end}
+.two>div{min-width:0}
+input,select{box-sizing:border-box;max-width:100%;min-width:0}
+.sheet input,.sheet select{width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:48px;height:48px;text-align:left;line-height:1.4} /* v7.49 · la fecha mide 48 como los demás campos (medía 50) */
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.75}
+.focus-card .btn+.btn{margin-left:8px}
+.focus-card .btn{margin-top:6px}
+#dType{margin-top:0}
+.result:empty{display:none}
+.focus-card .btn.soft{background:var(--card);border:1px solid var(--hero-line)}
+
+/* v7.11 · próximos pasos dinámicos + Armá tu plan */
+.steps-count{display:flex;align-items:center;gap:12px;font-size:.8125rem;color:var(--muted);margin:4px 0 4px}
+.steps-count .bar{flex:1;height:6px;border-radius:99px;background:var(--hair);overflow:hidden}
+.steps-count .bar i{display:block;height:100%;background:var(--cta);border-radius:99px}
+.step-no{display:block;background:none;border:0;color:var(--muted);font:600 .8125rem/1 var(--ui);min-height:44px;padding:0 0 12px 30px;margin-top:-10px;cursor:pointer;text-decoration:underline}
+.wz-list{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:10px 14px;margin:6px 0 4px}
+.wz-item{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font-size:.9375rem}
+.wz-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wz-ed{flex:1;min-width:0;display:flex;align-items:center;min-height:44px;background:none;border:0;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.wz-item.on{background:var(--accent-soft);border-radius:10px;margin:0 -8px;padding:0 8px}
+.wz-rm{background:none;border:0;color:var(--red);font:600 .875rem/1 var(--ui);min-height:44px;padding:0 4px;flex:none;cursor:pointer}
+label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-weight:500;min-height:44px;cursor:pointer}
+.wz-check input{width:22px!important;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--cta)}
+.wz-help summary{color:var(--cta);font-weight:600;font-size:.875rem;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.wz-help .hint{margin-top:0}
+/* v7.27 · tarjetas que abren su detalle */
+.card-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* v7.27 · recibo de «Hasta que te paguen» */
+@keyframes hcShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}input.shake{animation:hcShake .32s ease}@media (prefers-reduced-motion:reduce){input.shake{animation:none}} /* spec 6l N · la cajita se sacude al pasar el tope */
+.receipt .rc-row{align-items:center}.rc-in{flex:none;width:9.5em;max-width:55%;text-align:right;font-variant-numeric:tabular-nums} /* spec 6l N · «Lo de más» se cambia en el mismo paso 5 */.receipt .rc-row span{flex:1}.receipt .rc-row strong{min-width:var(--rcw,0);text-align:right;font-variant-numeric:tabular-nums} /* v7.47 · los montos del mismo ancho: los «Cambiar» quedan en columna */.rc-edit{flex:none;margin:0 10px 0 8px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--cta);font:650 .75rem/1.4 var(--ui)}.receipt .brk-row{font-size:.9rem} /* cierre de v7.56 · a 320 en inglés «Essentials» y «payments» no se parten y empujaban el «Change» fuera de la columna y el monto al margen: con menos aire a los lados del botón, los «Cambiar» del recibo siguen en columna (v7.47) */@media (max-width:359px){#sheet .receipt .rc-row .rc-edit{margin:0 4px 0 2px}} /* solo el recibo de la hoja: el paso 5 de Armá tu plan tiene un solo «Cambiar» y no lo necesita */
+/* v7.27 · anillo de «Debés en total»: colores solo para este gráfico, por puesto (6e7 D) */
+:root{--ring-1:#4F72E8;--ring-2:#D66A33;--ring-3:#16997B;--ring-4:#B25CA8;--ring-5:#BA870F;--ring-6:#C95C94}
+:root[data-theme="light"],:root.light{--ring-1:#304DB5;--ring-2:#DC6E36;--ring-3:#0E9A7C;--ring-4:#9B4F96;--ring-5:#B98510;--ring-6:#C2578F}
+.ring{display:block;width:250px;max-width:100%;height:auto;margin:4px auto 0}.ring-pct{font:700 11px var(--ui);fill:var(--text)}.ring-tot{font-family:var(--ui);font-weight:700;fill:var(--text);letter-spacing:-.02em}.ring-sub{font:600 10px var(--ui);fill:var(--muted)}
+/* v7.53 · el anillo se dibuja al aparecer: un solo barrido de ~1 s que frena al final; cada % aparece cuando llega su pedazo; con reducir movimiento sale quieto (regla global) */
+@keyframes ringDraw{from{stroke-dasharray:0 420}}@keyframes ringFade{from{opacity:0}}.ring-seg{animation:ringDraw var(--d) linear var(--w) backwards}.ring .ring-pct,.ring .ring-tot,.ring .ring-sub{animation:ringFade 300ms ease-out var(--w,0ms) backwards}
+.ring-say{margin:4px 0 8px}.ring-dot{flex:none;width:12px;height:12px;border-radius:50%;margin:5px 10px 0 0;align-self:flex-start}
+.ring-other{display:flex;margin-top:2px}.ring-other .ring-dot{margin:3px 8px 0 0}.ring-total{padding:12px 0 2px;font-weight:700;border-top:1px solid var(--hair)}
+/* v7.27 · desglose en filas (paso 2, paso 3, hoja de «Hasta que te paguen») */
+.brk{margin:0 0 8px}.brk-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.9375rem}.brk-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.brk-row.tot{border-top:1px solid var(--hair);margin-top:4px;padding-top:9px;font-weight:700}
+.brk-note{margin:6px 0 0}.brk-note+.btn{margin-top:10px}.brk-lab{margin:12px 0 -8px;color:var(--muted);font-weight:650}
+.wz-why{color:var(--text);font-size:1.0625rem;line-height:1.5} /* 6l · Camino C: el porqué es lectura, no rótulo */
+.wz-sug .doors{margin-top:18px}
+.wz-two{display:grid;grid-auto-rows:1fr;gap:10px;margin-top:8px}.wz-two .btn.wide,.onb .wz-two .btn.wide{margin-top:0;text-align:center;overflow-wrap:anywhere} /* v7.58 · D5 · los dos botones del paso 4 miden lo mismo aunque un texto baje de renglón */
+.wz-rows{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:4px 14px;margin:10px 0 14px}
+.wz-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:.9375rem}
+.wz-row:last-child{border:0}
+/* v7.27 · filas de «Cuánto va a cada deuda» que se tocan (abren la deuda, como en «Tus deudas») */
+button.wz-tap{width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}button.wz-tap>span:first-child,.wz-still>span:first-child{flex:1}button.wz-tap .chev,.wz-still .chev{flex:none;margin-left:-4px;color:var(--muted)}.wz-still .chev{visibility:hidden} /* spec 6l L · en el paso 5 una fila que no se toca (deuda quitada con pago de este mes) deja el monto en la misma columna */
+.wz-row span{min-width:0;overflow-wrap:anywhere} /* v7.25 · un nombre largo de una sola palabra no se monta sobre el monto */
+.wz-row strong{flex:none;font-variant-numeric:tabular-nums}
+.wiz .result{margin-top:12px}
+input:disabled{opacity:.5}
+
+/* v7.12 · sin zoom por doble toque en iPhone */
+html,body,*,*::before,*::after{touch-action:manipulation} /* doble toque sin acercar (v7.12; Wilmer vio la pantalla acercada otra vez el 8 oct, en la etiqueta del recorrido). La causa no está confirmada: Safari debería cruzar el valor de html con los de adentro; por las dudas va en todos (no se hereda) y hay un respaldo en JS (touchend). .sheet sigue con pan-y */
+
+/* v7.13 · transiciones, hoja arrastrable, revelación centrada */
+@keyframes stepIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes softIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.onb[data-dir=fwd]{animation:stepIn .34s cubic-bezier(.2,.8,.2,1)}
+.onb[data-dir=back]{animation:stepBack .34s cubic-bezier(.2,.8,.2,1)}
+.onb[data-dir=fade]{animation:softIn .45s ease-out}
+.onb[data-dir=none]{animation:none}
+#view.view-in{animation:softIn .26s ease-out}
+@media(prefers-reduced-motion:reduce){.onb,#view.view-in{animation:none!important}}
+.sheet:not(.open){visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
+.confirm:not(.open){visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+body.asking .shade{z-index:22} /* v7.51 · R7-06 · con la confirmación abierta el fondo sube sobre la hoja: no se escribe, arrastra ni toca lo de abajo; tocar el fondo sigue respondiendo «no» */
+.sheet{overscroll-behavior:contain;touch-action:pan-y}
+#sheet:focus{outline:0} /* v7.51 · R7-08 · la hoja recibe el foco al abrirse (teclado y lector de pantalla); sin anillo para que se vea igual */
+html,body{overscroll-behavior-y:none}
+.onb-reveal{text-align:center}
+.onb-reveal .onb-back{display:block;text-align:left}
+.onb-reveal .onb-art{margin:4px auto 10px}
+.onb-reveal .eyebrow{margin-bottom:4px}
+.onb-reveal .big{margin:4px 0 8px}
+.onb-reveal .lead{margin:0 0 16px}
+.onb-reveal .body{margin:0 0 14px}
+.onb-reveal .onb-note{margin:0 0 22px}
+.onb-reveal .btn.wide{margin-top:4px}
+
+/* v7.14 · logros de colección + carretes de números */
+.ach-list{max-height:460px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 8px;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.ach-g{font-size:.75rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.ach-row{display:flex;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}
+.ach-row:last-child{border:0}
+.ach-slot{flex:none;width:96px;height:68px;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--muted);font:700 1.2rem var(--ui);position:relative}
+.ach-slot.on{border-style:solid;border-color:var(--hair);background:var(--bg)}
+.ach-stk{position:absolute;inset:-8px -6px;transform:rotate(var(--r));filter:drop-shadow(0 1.5px 0 rgba(37,43,58,.25))}
+.ach-row{align-items:center}
+.ach-stk svg{width:100%;height:100%;display:block}
+.ach-stk img{width:100%;height:100%;display:block;object-fit:contain}
+.ach-stk.drop{animation:stkDrop .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes stkDrop{0%{opacity:0;transform:translateY(-46px) rotate(calc(var(--r) - 14deg)) scale(1.25)}60%{opacity:1;transform:translateY(3px) rotate(calc(var(--r) + 3deg)) scale(.98)}100%{transform:rotate(var(--r))}}
+.ach-t{min-width:0;display:grid;gap:2px}
+.ach-t strong{font-size:.95rem}
+.ach-t span{font-size:.8125rem;color:var(--muted);line-height:1.4}
+.ach-t em{font-style:normal;font-size:.75rem;font-weight:650;color:var(--cta)}
+.ach-row.ok .ach-t strong{color:var(--text)}
+.reel{display:inline-block;height:1.15em;overflow:hidden;vertical-align:text-bottom;line-height:1.15em}
+.reel .strip{display:block;will-change:transform}
+.reel i{display:block;height:1.15em;line-height:1.15em;font-style:normal}
+.reel-sep{display:inline-block;vertical-align:text-bottom;line-height:1.15em}
+@media(prefers-reduced-motion:reduce){.ach-stk.drop{animation:none}}
+/* v7.25 · cajita vacía tipo álbum y sticker de cerca (spec 6e5 A6) */
+.ach-slot:not(.on){align-content:center;gap:4px}
+.slot-wm{font:700 .8125rem/1 var(--serif);letter-spacing:-.03em;color:var(--muted)}
+.slot-no{font:700 .6875rem/1 var(--ui);letter-spacing:.12em;color:var(--muted)}
+button.ach-slot{padding:0;margin:0;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.stk-zoom{display:grid;place-items:center;width:min(100%,320px);aspect-ratio:1;margin:0 auto 12px}
+.stk-zoom.code{aspect-ratio:160/110}
+.slot-big{width:100%;height:100%;border:3px dashed var(--line);border-radius:22px;display:grid;place-content:center;gap:10px;text-align:center}.slot-big .slot-wm{font-size:1.6rem}.slot-big .slot-no{font-size:1rem}
+.stk-zoom img,.stk-zoom svg{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(37,43,58,.28))}
+.stk-meta{text-align:center;font-size:.75rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.stk-zoom-t{text-align:center}
+/* v7.25 · tarrito de noche: los lentes quedan en tinta (de noche se aclaraban y parecían monedas), con borde crema fino para leerse sobre el fondo (spec 6e5 A1) */
+.jar-lens{fill:#252B3A;stroke:var(--ill-ink);stroke-width:2.5;stroke-linejoin:round}
+:root.light .jar-lens,:root[data-theme="light"] .jar-lens{stroke:none}
+/* v7.52 · letra B, «tres tamaños» (spec 6l A, F1): 14 px rótulos, 17 px lectura, 22 px títulos de tarjeta. Nada bajo 14; gris (--muted) solo en rótulos. El título de pantalla (h1), el número grande (.big) y la clave de rescate (.sync-key) quedan fuera de la regla. */
+:root{--t-rotulo:.875rem;--t-lectura:1.0625rem;--t-titulo:1.375rem}
+/* lectura: todo lo que se lee o se toca */
+.lead,.focus-body,.body,.step .c span,.step .c strong,.tour p,.result,.row-btn,.runway,.wz-item,.wz-row,.brk-row,.receipt .brk-row,.card-link,.seg button,.how,.hint,.btn,.btn.small,.onb-back,.ach-t span,.ach-t strong,.stk-empty,.confirm,.chip,.add,label,input,select,.money,.linkbtn,.wz-rm,.wz-help summary,.toast,.onb-err{font-size:var(--t-lectura)}
+.ach-t span{line-height:1.5}
+/* rótulos y datos secundarios: el único tamaño pequeño */
+.eyebrow,.tour-n,.ach-g,.stk-meta,.fundmarks,.step .n,.step .v small,.row-btn .name small,.row-btn .amt small,.ms .h,.tab,.steps-count,.step-no,.ach-t em,.rc-edit,.wz-badge,.slot-wm,.slot-no{font-size:var(--t-rotulo)}
+.ring-pct,.ring-sub{font-size:14px} /* las etiquetas del anillo de «Debés en total» tampoco bajan de 14 */
+/* títulos de tarjeta y de hoja: un solo tamaño */
+h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-titulo)}
+/* gris solo en rótulos; la cifra bajo el número grande (.money) sigue gris para no competir con el número (arreglo 4) */
+.lead,.focus-body,.body,.hint,.step .c span,.tour p,.ach-t span,.stk-empty,.brk-lab,.seg button,.chip,.result{color:var(--text)}
+.chip.on,.seg button.on{color:var(--cta)}
+.wz-row small.hint{font-size:var(--t-rotulo);color:var(--muted)} /* la segunda línea de «Cuánto va a cada deuda» es un rótulo, igual que en «Tus deudas» */
+/* arreglo 1: «¿Qué es?» y toda puerta de texto se ven como puerta: azul */
+.term-q{font-size:inherit;color:var(--accent);font-weight:600}
+/* arreglo 2: «Cambiar mi pago» y «¿Y si…?» en columna (a 17 px se partían a 430) */
+.btnrow.col{flex-direction:column}.btnrow.col .btn{width:100%;flex:none}
+/* unión · Hoy A y Progreso B usan la puerta única de door() (spec 6l A, F4) con la escala B: 17 px la puerta, 14 px su segunda línea */
+.door{font-size:var(--t-lectura)}.door small{font-size:var(--t-rotulo)}
+.door .val{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums} /* «Tu álbum › 9 de 26»: el valor va junto a la flecha */
+.door.wrapv .val{flex:0 1 auto;min-width:0;max-width:55%;white-space:normal;overflow-wrap:anywhere;text-align:right}
+.door .val{color:var(--text)} /* spec 6l T4a (Wilmer, 6 oct) · el dato de la fila va en --text (blanco de noche, tinta de día), en Ajustes y en Progreso; el rótulo y la flecha siguen en azul */
+.set-sh .btn.soft,.set-scr .btn.soft{color:var(--text)}
+body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:none}body.set-mode .icons [data-action=settings]{visibility:hidden} /* spec 6l T4d · Ajustes en pantalla completa, como Armá tu plan: sin pestañas ni engranaje; el logo y el tema siguen */
+.set-scr .onb-back{color:var(--text)}.set-scr .card-art{margin-top:4px} /* spec 6l T4a · «‹ Atrás» en --text */ /* spec 6l T4a · en Ajustes y sus pantallas, «Atrás» y los botones secundarios van en --text; fuera de Ajustes siguen en --cta */ /* 16a · tu nombre en la fila de Ajustes: si es largo, baja de renglón en vez de salirse a 320 px */
+.set-rows{clear:both} /* revisión de v7.55 (revisor-iphone 1) · la primera fila de Ajustes empieza debajo del dibujo que flota: antes quedaba 22 px más abajo que las demás y el dibujo cruzaba la raya */
+.focus-card .door{margin-top:10px}
+.card.fila{padding:8px 22px}.card.fila .door{margin-top:0;border-top:0;padding-top:6px} /* «¿Te cayó plata extra?»: la tarjeta es solo la puerta, sin raya arriba */
+/* Hoy A: el número grande es el pago que sigue; las tarjetas chicas llevan un dato de lectura en negrita (no compite con el grande) */
+.focus-card .big{margin:6px 0 2px}
+.focus-card .linea{font-size:var(--t-lectura);line-height:1.5;color:var(--text);margin:0}
+.focus-card .btn.wide{margin-top:14px}
+.dato{font:650 var(--t-lectura)/1.4 var(--ui);font-variant-numeric:tabular-nums;margin:4px 0 0;color:var(--text)}
+#hoursCard .money{margin:2px 0 12px}#hoursCard .runway{margin-bottom:0}
+#nameCard label{margin:0 0 10px;font-weight:650}#nameCard .btnrow{margin-top:12px}#nameCard .btnrow .btn{min-width:0} /* tarjeta chica (spec 6l A, F2 · D2): la pregunta es la etiqueta del campo y los dos botones van lado a lado también a 320 */
+/* «Pagos de este mes» en teléfonos angostos: con la letra de 17 px la columna del nombre quedaba en 30–94 px y las palabras se partían letra por letra; la fila va en dos renglones (nombre a todo el ancho; monto a la izquierda y «Ya pagué» o ✓ a la derecha) */
+@media (max-width:389px){#payList .row-btn{flex-wrap:wrap;row-gap:4px}#payList .row-btn .name{flex:1 1 100%}#payList .row-btn .amt{flex:1;text-align:left}}
+/* v7.52 · Progreso B (spec 6l A, F4): la puerta del camino dentro del tarrito; tres stickers en fila con su nombre debajo (rótulo de 14); el álbum en su hoja, sin barra propia */
+#jarHero .door{margin-top:12px}
+.stk-tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 4px}
+.stk-tira figure{margin:0;min-width:0}
+.stk-tira .ach-slot{width:100%;height:auto;min-height:56px;aspect-ratio:96/68}
+.stk-tira figcaption{margin-top:12px;font:650 var(--t-rotulo)/1.35 var(--ui);color:var(--text)}
+.stk-tira figcaption span{display:block;margin-top:2px;font-weight:400;color:var(--muted)}
+#stkCard .stk-empty{margin:8px 0 0;padding:0}
+@media (max-width:359px){.stk-tira .slot-wm{display:none}} /* a 320 la cajita mide 66 px y «homecoming» 72: queda «No. 12» solo */
+#sheet .ach-list{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
+/* v7.52 · Progreso B a 320 (spec 6l A, F4: «a 320 tiene que haber algo tocable al abrir»). A 320 × 568 el tarrito de 190 px llenaba la primera pantalla y lo primero
+   tocable quedaba 250 px más abajo. Solo a menos de 360 px de ancho el tarrito va a la derecha, más chico (el mismo dibujo, a 104 px), con el número y la frase a su lado,
+   y la puerta «Cuánto del camino llevás» queda en la primera pantalla. En los demás tamaños, también en Safari con sus barras, el tarrito queda de 190 px, el aprobado.
+   Achicar el tarrito a 320 es decisión de Wilmer (ABANICO §4): sin su sí, se quita esta regla */
+@media (max-width:359px){
+  #jarHero{text-align:left;padding:8px 16px 10px}
+  #jarHero p.body{margin-top:6px!important}
+  #jarHero .jar-r,#jarHero>svg{float:right;width:104px;margin:-4px -6px 2px 6px}
+  #jarHero .burst{left:auto;right:62px;top:56px}
+  #jarHero .door{clear:both;margin-top:6px;padding:0} /* unión · la puerta única trae 6 px arriba y abajo y «¿Cómo funciona esta pantalla?» es puerta de 44 px: sin esto, con «El de siempre» la puerta quedaba 15 px bajo las pestañas a 320 × 568 */
+}
+/* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
+input,select{padding:11px 12px}

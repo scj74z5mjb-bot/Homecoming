@@ -30,7 +30,7 @@ JS_LIMPIAR = r'''
   window.__limpiar = (el) => {
     const c = el.cloneNode(true);
     const todos = [c, ...c.querySelectorAll('[id]')];
-    todos.forEach(e => { if (e.id) { e.classList.add('i-' + e.id); e.removeAttribute('id'); } });
+    todos.forEach(e => { if (e.id && !e.closest('svg')) { e.classList.add('i-' + e.id); e.removeAttribute('id'); } });   // los id de adentro de un SVG se quedan: los clip-path los nombran
     c.querySelectorAll('img').forEach(i => {
       const k = rev[i.getAttribute('src')];
       if (!k) throw new Error('imagen sin clave: ' + (i.className || i.parentElement.className));
@@ -116,6 +116,9 @@ with sync_playwright() as p:
         out['frag'][k] = pg.evaluate("(s)=>__limpiar(document.querySelector(s))", sel)
     # la hoja del camino y la del ahorro (por si una opción las muestra)
     pg.evaluate("()=>{shWay();}"); pg.wait_for_timeout(700)
+    # el sticker de «Una deuda menos» (debt1): el que se gana al dejar una deuda en cero; el mismo dibujo que la app le pone
+    out['frag']['stickerDeuda'] = pg.evaluate("()=>{const a=ACH.find(x=>x.id==='debt1'),i=ACH.indexOf(a),d=document.createElement('div');d.innerHTML='<span class=\"ach-stk\">'+stickerFR(a,i,'m')+'</span>';return __limpiar(d.firstElementChild)}")
+    out['titulos']['stickerDeuda'] = pg.evaluate("()=>t('ach_debt1')")
     out['frag']['sheetWay'] = pg.evaluate("()=>__limpiar(document.querySelector('#sheetBody'))")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
     out['titulos']['progreso'] = pg.evaluate("()=>document.querySelector('#view h1').textContent")

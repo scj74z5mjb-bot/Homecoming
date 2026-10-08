@@ -1,0 +1,215 @@
+{
+ "frag": {
+  "moneyCard": "<section class=\"card i-moneyCard\"><span class=\"card-art\"><img alt=\"\" data-art=\"wallet\"></span><div class=\"eyebrow\">Lo que te queda</div><div class=\"big\">₡41,292</div>\n    <p class=\"body i-mnWeek\">Por semana: unos ₡9,000, para lo que no está en lo básico.</p></section>",
+  "payOrder": "<section class=\"card i-payOrder\"><div class=\"eyebrow\">Tu mes</div>\n    <button class=\"row-btn\" data-action=\"settings\" data-f=\"sSal\"><div class=\"name\">Te llega al mes</div><div class=\"amt\">₡1,450,000</div><span class=\"chev\">›</span></button>\n    <button class=\"row-btn\" data-action=\"ess\"><div class=\"name\">Lo básico<small>Casa, comida, pasajes y recibos</small></div><div class=\"amt\"><span class=\"nw\">−₡800,000</span></div><span class=\"chev\">›</span></button>\n    <button class=\"row-btn\" data-action=\"month\"><div class=\"name\">Tus deudas<small>Al mes, en total</small></div><div class=\"amt\"><span class=\"nw\">−₡520,000</span></div><span class=\"chev\">›</span></button>\n    <button class=\"row-btn ok\" data-action=\"tab\" data-tab=\"savings\" data-scroll=\"fundCard\"><div class=\"name\">Apartá tu ahorro de emergencia<small>Apartado ✓</small></div><div class=\"amt mo\"><span class=\"nw\">−₡60,000</span> al&nbsp;mes</div><span class=\"chev\">›</span></button>\n    <button class=\"row-btn\" data-action=\"tab\" data-tab=\"savings\" data-scroll=\"yearlyCard\"><div class=\"name\">Gastos del año<small>Una parte cada mes</small></div><div class=\"amt\"><span class=\"nw\">−₡28,708</span></div><span class=\"chev\">›</span></button>\n    <div class=\"mn-tot i-mnTot\"><span class=\"name\">Lo que te queda</span><span class=\"amt\">₡41,292</span><span class=\"chev\" aria-hidden=\"true\">›</span></div><p class=\"hint\" style=\"margin-top:8px\">El ✓ aparece solo cuando anotás el pago o lo que apartaste.</p></section>",
+  "fundCard": "<section class=\"card i-fundCard\"><span class=\"card-art\"><img alt=\"\" data-art=\"piggy\"></span><div class=\"eyebrow\">Ahorro de emergencia</div><div class=\"big\">₡1,800,000</div><p class=\"money\">2.2 meses de lo básico</p>\n    <div class=\"bar fundbar\"><i style=\"width: 75%;\"></i></div><div class=\"fundmarks\"><span class=\"on\">1 mes</span><span class=\"on\">2 meses</span><span>3 meses</span></div><div class=\"runway\"><span>Siguiente paso: tres meses</span><strong>₡2,400,000</strong></div>\n    <p class=\"body\" style=\"margin-top:12px\">Te faltan <strong>₡600,000</strong> para el siguiente paso. Guardando <strong>₡60,000</strong> al mes, llegás en agosto 2027.</p>\n    <div class=\"btnrow i-fundBtns\"><button class=\"btn soft\" data-action=\"fund\" data-k=\"add\">Agregué</button><button class=\"btn soft\" data-action=\"fund\" data-k=\"use\">Usé</button></div><button class=\"btn soft wide small fl-open\" data-action=\"fund-log\">Entradas y salidas</button></section>",
+  "moneyTip": "<section class=\"card i-moneyTip\"><div class=\"eyebrow\">Un consejo</div><p class=\"body\">Los intereses y las pólizas no bajan tu deuda. Revisá el comprobante y anotá solo lo que fue al capital.</p></section>",
+  "yearlyCard": "<section class=\"card i-yearlyCard\"><span class=\"card-art\"><img alt=\"\" data-art=\"receipt\"></span><div class=\"eyebrow\">Gastos del año</div><h2>Los que llegan una vez al año</h2><p class=\"body\" style=\"margin-bottom:8px\">Apartá <strong>₡28,708</strong> al mes y ninguno te agarra desprevenido.</p>\n    <button class=\"row-btn\" data-action=\"yearly-view\" data-id=\"y2\"><div class=\"name\">Riteve<small>marzo</small></div><div class=\"amt\">₡14,500<small>₡1,208 al&nbsp;mes</small></div><span class=\"chev\">›</span></button><button class=\"row-btn\" data-action=\"yearly-view\" data-id=\"y1\"><div class=\"name\">Marchamo<small>diciembre</small></div><div class=\"amt\">₡210,000<small>₡17,500 al&nbsp;mes</small></div><span class=\"chev\">›</span></button><button class=\"row-btn\" data-action=\"yearly-view\" data-id=\"y3\"><div class=\"name\">Regalos de diciembre<small>diciembre</small></div><div class=\"amt\">₡120,000<small>₡10,000 al&nbsp;mes</small></div><span class=\"chev\">›</span></button>\n    <button class=\"add\" data-action=\"yearly\" data-id=\"\">+ Agregar un gasto del año</button></section>",
+  "aguiCard": "<section class=\"card\"><span class=\"card-art\"><img alt=\"\" data-art=\"wings\"></span><div class=\"eyebrow\">Tu aguinaldo</div><h2>Tu aguinaldo</h2><p class=\"body\">Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés.</p>\n    <label for=\"agui\">Monto del aguinaldo</label><input inputmode=\"decimal\" data-amt=\"\" value=\"\" class=\"i-agui\"></section>",
+  "sheetMes": "<div class=\"i-sheetBody\"><span class=\"card-art\"><img alt=\"\" data-art=\"calendar\"></span><h3 class=\"i-sheetT\">Pagos de este mes</h3><div class=\"i-payList\"><div class=\"row-btn \"><button class=\"name\" data-action=\"dhist\" data-id=\"d1\">Tarjeta BAC<span class=\"chev-in\" aria-hidden=\"true\"> ›</span><small>toca pagar el 5</small></button><div class=\"amt\">₡140,000</div><button class=\"btn soft small\" data-action=\"pay\" data-id=\"d1\" data-amount=\"140000\">Ya pagué</button></div><div class=\"row-btn \"><button class=\"name\" data-action=\"dhist\" data-id=\"d2\">Préstamo Popular<span class=\"chev-in\" aria-hidden=\"true\"> ›</span><small>toca pagar el 15</small></button><div class=\"amt\">₡165,000</div><button class=\"btn soft small\" data-action=\"pay\" data-id=\"d2\" data-amount=\"165000\">Ya pagué</button></div><div class=\"row-btn \"><button class=\"name\" data-action=\"dhist\" data-id=\"d3\">Carro<span class=\"chev-in\" aria-hidden=\"true\"> ›</span><small>toca pagar el 20</small></button><div class=\"amt\">₡215,000</div><button class=\"btn soft small\" data-action=\"pay\" data-id=\"d3\" data-amount=\"215000\">Ya pagué</button></div></div><button class=\"btn soft wide\" style=\"margin-top:14px\" data-action=\"reminders\">Recordármelos en el calendario</button><p class=\"hint\">Agrega a tu calendario un recordatorio para cada deuda (2 días antes y el mismo día, todos los meses) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez.</p></div>",
+  "sheetEss": "<div class=\"i-sheetBody\"><span class=\"card-art\"><img alt=\"\" data-art=\"wallet\"></span><h3 class=\"i-sheetT\">Lo básico</h3><p class=\"body\">Casa, comida, pasajes y recibos. Con eso sabemos cuánto te queda.</p><p class=\"hint\">Por ejemplo: comida de la casa (súper, pulpería, feria), casa (alquiler), pasajes y gasolina, recibos (luz, agua, internet, celular), salud, estudio y cuido. Si la casa o algún préstamo ya están en Deudas, no los sumés aquí.</p><p class=\"hint\">¿Y lo de vez en cuando? Si querés, sumalo a lo básico, o anotá los regalos de diciembre en los gastos del año.</p>\n  <div><label for=\"eEss\">Lo básico al mes</label><input inputmode=\"decimal\" value=\"800,000\" data-amt=\"\" class=\"i-eEss\"></div>\n  <div class=\"btnrow\"><button class=\"btn wide\" data-action=\"ess-save\">Guardar</button></div></div>",
+  "tourTop": "<button class=\"door how\" data-action=\"tour\" data-tt=\"savings\"><span class=\"dl\">¿Cómo funciona esta pantalla?</span><span class=\"chev\" aria-hidden=\"true\">›</span></button>",
+  "jarHero": "<section class=\"jar-hero i-jarHero\"><div class=\"jar-r\" aria-hidden=\"true\" data-lv=\"1\"><img class=\"jar-body\" alt=\"\" data-art=\"jarL1\"><img class=\"jar-lid\" alt=\"\" data-art=\"jarLid\"></div><div class=\"burst i-burst\"></div><div class=\"big green\" style=\"margin:6px 0 0\"><span>58</span> h</div><div class=\"body\">horas a casa</div>\n    <p class=\"body\" style=\"margin-top:10px\"><strong>Tu tarrito hacia Un mes de trabajo</strong><br>Faltan 115 h. Cuando se llena, se celebra y empieza el siguiente.</p>\n    <button class=\"door\" data-action=\"way\"><span class=\"dl\">Cuánto del camino llevás</span><span class=\"val\">3%</span><span class=\"chev\" aria-hidden=\"true\">›</span></button></section>",
+  "stkCard": "<section class=\"card i-stkCard\"><h2>Logros</h2><div class=\"stk-tira\"><figure><button class=\"ach-slot on\" data-action=\"stk-zoom\" data-id=\"h40\" aria-label=\"Ver de cerca el sticker «Una semana de trabajo»\"><span class=\"ach-stk\" style=\"--r:3deg\"><svg viewBox=\"0 0 160 110\" class=\"stk-fr\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cph40t\"><path d=\"M100.6 9.3 L101.1 9.9 L101.3 10.9 L101.4 12.4 L101.5 14.2 L101.6 16.3 L101.8 18.4 L102.2 20.5 L102.9 22.4 L104.0 24.1 L105.6 25.1 L107.5 25.3 L109.7 25.0 L112.1 24.4 L114.6 23.5 L117.3 22.6 L119.8 21.8 L122.2 21.1 L124.2 20.7 L125.7 20.7 L126.6 21.2 L126.8 22.2 L126.4 23.8 L125.5 25.7 L124.3 28.0 L122.9 30.4 L121.5 32.9 L120.2 35.3 L119.3 37.6 L118.7 39.5 L118.8 40.9 L119.4 41.9 L120.6 42.8 L122.2 43.6 L124.1 44.3 L126.2 44.9 L128.3 45.5 L130.3 46.1 L132.0 46.8 L133.4 47.6 L134.2 48.9 L134.2 50.4 L133.4 51.8 L132.3 53.1 L130.9 54.4 L129.3 55.6 L127.6 56.8 L126.0 58.0 L124.5 59.1 L123.3 60.3 L122.5 61.4 L122.1 62.8 L122.1 64.3 L122.4 65.9 L123.0 67.5 L123.7 69.0 L124.4 70.3 L125.0 71.6 L125.5 72.6 L125.8 73.4 L125.9 74.0 L125.6 74.7 L124.9 75.4 L123.7 76.0 L122.3 76.6 L120.7 77.1 L119.1 77.6 L117.6 78.1 L116.2 78.8 L115.1 79.6 L114.3 80.7 L113.8 82.1 L113.8 83.9 L114.1 86.0 L114.5 88.1 L115.1 90.3 L115.7 92.5 L116.1 94.5 L116.4 96.3 L116.4 97.9 L115.9 99.1 L114.8 99.9 L113.3 100.1 L111.6 99.9 L109.8 99.5 L107.9 98.9 L105.9 98.2 L104.0 97.6 L102.2 97.1 L100.7 96.9 L99.4 96.9 L98.3 97.3 L97.3 97.9 L96.4 98.7 L95.4 99.7 L94.5 100.7 L93.5 101.7 L92.5 102.5 L91.4 103.2 L90.2 103.5 L89.1 103.4 L88.2 102.9 L87.3 102.0 L86.4 100.9 L85.5 99.7 L84.6 98.4 L83.5 97.1 L82.3 95.9 L81.0 94.8 L79.6 94.1 L78.0 93.8 L76.4 94.0 L75.0 94.7 L73.7 95.6 L72.4 96.6 L71.2 97.7 L69.9 98.7 L68.6 99.6 L67.3 100.3 L66.1 100.7 L65.0 100.7 L64.1 100.3 L63.3 99.6 L62.6 98.7 L61.9 97.6 L61.3 96.5 L60.5 95.3 L59.7 94.2 L58.7 93.2 L57.7 92.4 L56.5 92.0 L55.1 91.8 L53.3 91.9 L51.3 92.2 L49.2 92.5 L47.0 92.9 L44.9 93.1 L43.0 93.3 L41.2 93.1 L39.8 92.6 L38.8 91.3 L38.8 89.6 L39.7 87.7 L41.0 85.7 L42.6 83.4 L44.4 81.1 L46.2 78.8 L47.7 76.5 L48.8 74.5 L49.5 72.8 L49.4 71.4 L48.3 70.1 L46.2 69.1 L43.4 68.2 L40.3 67.6 L36.9 67.1 L33.6 66.7 L30.6 66.3 L28.0 65.9 L26.3 65.5 L25.6 65.2 L25.5 65.0 L25.8 64.1 L26.8 62.8 L28.3 61.3 L30.2 59.7 L32.1 58.1 L34.0 56.6 L35.7 55.0 L37.0 53.6 L37.8 52.2 L37.9 50.7 L37.6 49.1 L36.8 47.4 L35.9 45.7 L34.8 44.1 L33.7 42.5 L32.7 41.1 L31.9 39.7 L31.5 38.5 L31.6 37.4 L32.4 36.3 L33.7 35.5 L35.5 34.9 L37.5 34.4 L39.6 34.0 L41.8 33.7 L43.8 33.4 L45.7 33.0 L47.2 32.6 L48.2 32.0 L48.9 31.2 L49.4 30.1 L49.7 28.8 L49.9 27.2 L50.0 25.6 L50.1 24.0 L50.2 22.6 L50.6 21.3 L51.2 20.3 L52.1 19.7 L53.2 19.8 L54.5 20.3 L56.0 21.2 L57.6 22.3 L59.3 23.5 L61.1 24.6 L62.9 25.5 L64.8 26.2 L66.7 26.3 L68.4 25.6 L69.7 24.1 L70.4 22.1 L70.9 19.7 L71.2 17.0 L71.4 14.3 L71.7 11.6 L72.0 9.2 L72.5 7.2 L73.1 5.8 L74.0 5.2 L75.0 5.5 L76.0 6.7 L77.0 8.5 L78.0 10.7 L79.2 13.1 L80.4 15.5 L81.7 17.7 L83.1 19.6 L84.5 20.9 L85.9 21.4 L87.2 21.0 L88.5 20.0 L90.0 18.5 L91.4 16.7 L92.9 14.7 L94.5 12.7 L96.0 10.9 L97.5 9.4 L99.0 8.3Z\"></path></clipPath><clipPath id=\"cwh40t\"><circle cx=\"80\" cy=\"55\" r=\"18\"></circle></clipPath>\n  <linearGradient id=\"glh40t\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".42\"></stop><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".04\"></stop><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\".14\"></stop></linearGradient>\n  <linearGradient id=\"fdh40t\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fff\"></stop><stop offset=\"1\" stop-color=\"#d9d3c6\"></stop></linearGradient></defs>\n  <g><path d=\"M100.6 9.3 L101.1 9.9 L101.3 10.9 L101.4 12.4 L101.5 14.2 L101.6 16.3 L101.8 18.4 L102.2 20.5 L102.9 22.4 L104.0 24.1 L105.6 25.1 L107.5 25.3 L109.7 25.0 L112.1 24.4 L114.6 23.5 L117.3 22.6 L119.8 21.8 L122.2 21.1 L124.2 20.7 L125.7 20.7 L126.6 21.2 L126.8 22.2 L126.4 23.8 L125.5 25.7 L124.3 28.0 L122.9 30.4 L121.5 32.9 L120.2 35.3 L119.3 37.6 L118.7 39.5 L118.8 40.9 L119.4 41.9 L120.6 42.8 L122.2 43.6 L124.1 44.3 L126.2 44.9 L128.3 45.5 L130.3 46.1 L132.0 46.8 L133.4 47.6 L134.2 48.9 L134.2 50.4 L133.4 51.8 L132.3 53.1 L130.9 54.4 L129.3 55.6 L127.6 56.8 L126.0 58.0 L124.5 59.1 L123.3 60.3 L122.5 61.4 L122.1 62.8 L122.1 64.3 L122.4 65.9 L123.0 67.5 L123.7 69.0 L124.4 70.3 L125.0 71.6 L125.5 72.6 L125.8 73.4 L125.9 74.0 L125.6 74.7 L124.9 75.4 L123.7 76.0 L122.3 76.6 L120.7 77.1 L119.1 77.6 L117.6 78.1 L116.2 78.8 L115.1 79.6 L114.3 80.7 L113.8 82.1 L113.8 83.9 L114.1 86.0 L114.5 88.1 L115.1 90.3 L115.7 92.5 L116.1 94.5 L116.4 96.3 L116.4 97.9 L115.9 99.1 L114.8 99.9 L113.3 100.1 L111.6 99.9 L109.8 99.5 L107.9 98.9 L105.9 98.2 L104.0 97.6 L102.2 97.1 L100.7 96.9 L99.4 96.9 L98.3 97.3 L97.3 97.9 L96.4 98.7 L95.4 99.7 L94.5 100.7 L93.5 101.7 L92.5 102.5 L91.4 103.2 L90.2 103.5 L89.1 103.4 L88.2 102.9 L87.3 102.0 L86.4 100.9 L85.5 99.7 L84.6 98.4 L83.5 97.1 L82.3 95.9 L81.0 94.8 L79.6 94.1 L78.0 93.8 L76.4 94.0 L75.0 94.7 L73.7 95.6 L72.4 96.6 L71.2 97.7 L69.9 98.7 L68.6 99.6 L67.3 100.3 L66.1 100.7 L65.0 100.7 L64.1 100.3 L63.3 99.6 L62.6 98.7 L61.9 97.6 L61.3 96.5 L60.5 95.3 L59.7 94.2 L58.7 93.2 L57.7 92.4 L56.5 92.0 L55.1 91.8 L53.3 91.9 L51.3 92.2 L49.2 92.5 L47.0 92.9 L44.9 93.1 L43.0 93.3 L41.2 93.1 L39.8 92.6 L38.8 91.3 L38.8 89.6 L39.7 87.7 L41.0 85.7 L42.6 83.4 L44.4 81.1 L46.2 78.8 L47.7 76.5 L48.8 74.5 L49.5 72.8 L49.4 71.4 L48.3 70.1 L46.2 69.1 L43.4 68.2 L40.3 67.6 L36.9 67.1 L33.6 66.7 L30.6 66.3 L28.0 65.9 L26.3 65.5 L25.6 65.2 L25.5 65.0 L25.8 64.1 L26.8 62.8 L28.3 61.3 L30.2 59.7 L32.1 58.1 L34.0 56.6 L35.7 55.0 L37.0 53.6 L37.8 52.2 L37.9 50.7 L37.6 49.1 L36.8 47.4 L35.9 45.7 L34.8 44.1 L33.7 42.5 L32.7 41.1 L31.9 39.7 L31.5 38.5 L31.6 37.4 L32.4 36.3 L33.7 35.5 L35.5 34.9 L37.5 34.4 L39.6 34.0 L41.8 33.7 L43.8 33.4 L45.7 33.0 L47.2 32.6 L48.2 32.0 L48.9 31.2 L49.4 30.1 L49.7 28.8 L49.9 27.2 L50.0 25.6 L50.1 24.0 L50.2 22.6 L50.6 21.3 L51.2 20.3 L52.1 19.7 L53.2 19.8 L54.5 20.3 L56.0 21.2 L57.6 22.3 L59.3 23.5 L61.1 24.6 L62.9 25.5 L64.8 26.2 L66.7 26.3 L68.4 25.6 L69.7 24.1 L70.4 22.1 L70.9 19.7 L71.2 17.0 L71.4 14.3 L71.7 11.6 L72.0 9.2 L72.5 7.2 L73.1 5.8 L74.0 5.2 L75.0 5.5 L76.0 6.7 L77.0 8.5 L78.0 10.7 L79.2 13.1 L80.4 15.5 L81.7 17.7 L83.1 19.6 L84.5 20.9 L85.9 21.4 L87.2 21.0 L88.5 20.0 L90.0 18.5 L91.4 16.7 L92.9 14.7 L94.5 12.7 L96.0 10.9 L97.5 9.4 L99.0 8.3Z\" fill=\"none\" stroke=\"#F6F1E7\" stroke-width=\"7\" stroke-linejoin=\"round\"></path><path d=\"M100.6 9.3 L101.1 9.9 L101.3 10.9 L101.4 12.4 L101.5 14.2 L101.6 16.3 L101.8 18.4 L102.2 20.5 L102.9 22.4 L104.0 24.1 L105.6 25.1 L107.5 25.3 L109.7 25.0 L112.1 24.4 L114.6 23.5 L117.3 22.6 L119.8 21.8 L122.2 21.1 L124.2 20.7 L125.7 20.7 L126.6 21.2 L126.8 22.2 L126.4 23.8 L125.5 25.7 L124.3 28.0 L122.9 30.4 L121.5 32.9 L120.2 35.3 L119.3 37.6 L118.7 39.5 L118.8 40.9 L119.4 41.9 L120.6 42.8 L122.2 43.6 L124.1 44.3 L126.2 44.9 L128.3 45.5 L130.3 46.1 L132.0 46.8 L133.4 47.6 L134.2 48.9 L134.2 50.4 L133.4 51.8 L132.3 53.1 L130.9 54.4 L129.3 55.6 L127.6 56.8 L126.0 58.0 L124.5 59.1 L123.3 60.3 L122.5 61.4 L122.1 62.8 L122.1 64.3 L122.4 65.9 L123.0 67.5 L123.7 69.0 L124.4 70.3 L125.0 71.6 L125.5 72.6 L125.8 73.4 L125.9 74.0 L125.6 74.7 L124.9 75.4 L123.7 76.0 L122.3 76.6 L120.7 77.1 L119.1 77.6 L117.6 78.1 L116.2 78.8 L115.1 79.6 L114.3 80.7 L113.8 82.1 L113.8 83.9 L114.1 86.0 L114.5 88.1 L115.1 90.3 L115.7 92.5 L116.1 94.5 L116.4 96.3 L116.4 97.9 L115.9 99.1 L114.8 99.9 L113.3 100.1 L111.6 99.9 L109.8 99.5 L107.9 98.9 L105.9 98.2 L104.0 97.6 L102.2 97.1 L100.7 96.9 L99.4 96.9 L98.3 97.3 L97.3 97.9 L96.4 98.7 L95.4 99.7 L94.5 100.7 L93.5 101.7 L92.5 102.5 L91.4 103.2 L90.2 103.5 L89.1 103.4 L88.2 102.9 L87.3 102.0 L86.4 100.9 L85.5 99.7 L84.6 98.4 L83.5 97.1 L82.3 95.9 L81.0 94.8 L79.6 94.1 L78.0 93.8 L76.4 94.0 L75.0 94.7 L73.7 95.6 L72.4 96.6 L71.2 97.7 L69.9 98.7 L68.6 99.6 L67.3 100.3 L66.1 100.7 L65.0 100.7 L64.1 100.3 L63.3 99.6 L62.6 98.7 L61.9 97.6 L61.3 96.5 L60.5 95.3 L59.7 94.2 L58.7 93.2 L57.7 92.4 L56.5 92.0 L55.1 91.8 L53.3 91.9 L51.3 92.2 L49.2 92.5 L47.0 92.9 L44.9 93.1 L43.0 93.3 L41.2 93.1 L39.8 92.6 L38.8 91.3 L38.8 89.6 L39.7 87.7 L41.0 85.7 L42.6 83.4 L44.4 81.1 L46.2 78.8 L47.7 76.5 L48.8 74.5 L49.5 72.8 L49.4 71.4 L48.3 70.1 L46.2 69.1 L43.4 68.2 L40.3 67.6 L36.9 67.1 L33.6 66.7 L30.6 66.3 L28.0 65.9 L26.3 65.5 L25.6 65.2 L25.5 65.0 L25.8 64.1 L26.8 62.8 L28.3 61.3 L30.2 59.7 L32.1 58.1 L34.0 56.6 L35.7 55.0 L37.0 53.6 L37.8 52.2 L37.9 50.7 L37.6 49.1 L36.8 47.4 L35.9 45.7 L34.8 44.1 L33.7 42.5 L32.7 41.1 L31.9 39.7 L31.5 38.5 L31.6 37.4 L32.4 36.3 L33.7 35.5 L35.5 34.9 L37.5 34.4 L39.6 34.0 L41.8 33.7 L43.8 33.4 L45.7 33.0 L47.2 32.6 L48.2 32.0 L48.9 31.2 L49.4 30.1 L49.7 28.8 L49.9 27.2 L50.0 25.6 L50.1 24.0 L50.2 22.6 L50.6 21.3 L51.2 20.3 L52.1 19.7 L53.2 19.8 L54.5 20.3 L56.0 21.2 L57.6 22.3 L59.3 23.5 L61.1 24.6 L62.9 25.5 L64.8 26.2 L66.7 26.3 L68.4 25.6 L69.7 24.1 L70.4 22.1 L70.9 19.7 L71.2 17.0 L71.4 14.3 L71.7 11.6 L72.0 9.2 L72.5 7.2 L73.1 5.8 L74.0 5.2 L75.0 5.5 L76.0 6.7 L77.0 8.5 L78.0 10.7 L79.2 13.1 L80.4 15.5 L81.7 17.7 L83.1 19.6 L84.5 20.9 L85.9 21.4 L87.2 21.0 L88.5 20.0 L90.0 18.5 L91.4 16.7 L92.9 14.7 L94.5 12.7 L96.0 10.9 L97.5 9.4 L99.0 8.3Z\" fill=\"#F2A97E\"></path>\n  <g clip-path=\"url(#cph40t)\"><rect width=\"160\" height=\"110\" fill=\"url(#glh40t)\"></rect><ellipse cx=\"52\" cy=\"26\" rx=\"38\" ry=\"8\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-20 52 26)\"></ellipse>\n  \n  <text x=\"80\" y=\"33\" text-anchor=\"middle\" font-family=\"-apple-system,'Segoe UI',system-ui,sans-serif\" font-weight=\"800\" font-size=\"8.5\" fill=\"#252B3A\" letter-spacing=\".8\">1 SEMANA</text>\n  <circle cx=\"80\" cy=\"55\" r=\"20\" fill=\"#F6F1E7\" stroke=\"#252B3A\" stroke-width=\"1.6\"></circle><image href=\"@@hourglass@@\" x=\"60\" y=\"40\" width=\"40\" height=\"30\" preserveAspectRatio=\"xMidYMid meet\" clip-path=\"url(#cwh40t)\"></image>\n  <text x=\"80\" y=\"86\" text-anchor=\"middle\" font-family=\"var(--serif)\" font-weight=\"700\" font-size=\"10\" fill=\"#252B3A\" letter-spacing=\"-.2\">homecoming</text><text x=\"80\" y=\"95\" text-anchor=\"middle\" font-family=\"-apple-system,'Segoe UI',system-ui,sans-serif\" font-weight=\"700\" font-size=\"5.5\" fill=\"#252B3A\" letter-spacing=\"1.4\" opacity=\".8\">No. 16</text>\n  </g></g></svg></span></button><figcaption>Una semana de trabajo<span>Ya lo tenés</span></figcaption></figure><figure><button class=\"ach-slot\" data-action=\"stk-zoom\" data-id=\"fund3\" aria-label=\"Ver cómo se gana «Tres meses de ahorro»\"><span class=\"slot-wm\">homecoming</span><span class=\"slot-no\">No. 12</span></button><figcaption>Tres meses de ahorro<span>2.2 de 3 meses</span></figcaption></figure><figure><button class=\"ach-slot\" data-action=\"stk-zoom\" data-id=\"h173\" aria-label=\"Ver cómo se gana «Un mes de trabajo»\"><span class=\"slot-wm\">homecoming</span><span class=\"slot-no\">No. 17</span></button><figcaption>Un mes de trabajo<span>58 de 173&nbsp;h</span></figcaption></figure></div><button class=\"door\" data-action=\"album\"><span class=\"dl\">Tu álbum</span><span class=\"val\">8 de 26</span><span class=\"chev\" aria-hidden=\"true\">›</span></button></section>",
+  "paysCard": "<section class=\"card i-paysCard\"><h2>Historial de pagos</h2><button class=\"btn soft small\" style=\"margin-bottom:12px\" data-action=\"undo-pay\">Deshacer el último pago</button><button class=\"row-btn\" data-action=\"dhist\" data-id=\"d2\" data-p=\"p4\"><div class=\"name\">Préstamo Popular<small>15 de septiembre</small></div><div class=\"amt\">₡165,000<small>8 h</small></div><span class=\"chev\">›</span></button><button class=\"row-btn\" data-action=\"dhist\" data-id=\"d1\" data-p=\"p6\"><div class=\"name\">Tarjeta BAC<small>5 de septiembre</small></div><div class=\"amt\">₡140,000<small>15 h</small></div><span class=\"chev\">›</span></button><button class=\"row-btn\" data-action=\"dhist\" data-id=\"d3\" data-p=\"p2\"><div class=\"name\">Carro<small>20 de agosto</small></div><div class=\"amt\">₡215,000<small>13 h</small></div><span class=\"chev\">›</span></button><button class=\"door\" data-action=\"pays\"><span class=\"dl\">Ver los 5 pagos</span><span class=\"chev\" aria-hidden=\"true\">›</span></button></section>",
+  "stickerDeuda": "<span class=\"ach-stk\"><svg viewBox=\"0 0 160 110\" class=\"stk-fr\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cpdebt1m\"><path d=\"M100.8 8.8 L101.4 9.3 L101.9 10.2 L102.3 11.6 L102.7 13.2 L103.1 15.1 L103.4 17.0 L103.9 18.9 L104.6 20.6 L105.5 22.1 L107.0 23.3 L108.9 23.8 L111.1 23.8 L113.5 23.4 L116.0 22.9 L118.5 22.1 L120.9 21.4 L123.0 20.8 L124.8 20.5 L126.1 20.4 L127.0 20.9 L127.3 22.1 L126.8 24.0 L125.7 26.2 L124.2 28.6 L122.5 31.2 L120.7 33.7 L119.1 36.1 L117.8 38.3 L117.1 40.1 L117.0 41.6 L117.7 42.8 L119.3 43.9 L121.5 44.6 L124.1 45.2 L126.9 45.6 L129.7 45.9 L132.2 46.1 L134.5 46.5 L136.3 47.1 L137.6 48.2 L137.6 50.0 L136.7 51.6 L135.3 52.9 L133.6 54.3 L131.6 55.6 L129.6 56.8 L127.7 58.1 L126.1 59.3 L124.9 60.5 L124.3 61.7 L124.3 62.9 L124.8 64.5 L125.8 66.2 L127.2 68.0 L128.6 69.7 L130.0 71.4 L131.2 73.0 L132.0 74.4 L132.3 75.6 L132.1 76.4 L131.2 76.8 L129.6 77.0 L127.5 77.0 L125.1 76.9 L122.4 76.7 L119.6 76.6 L117.0 76.6 L114.5 76.7 L112.5 77.2 L110.9 78.0 L110.0 79.3 L109.7 80.7 L109.7 82.3 L110.0 84.1 L110.3 85.9 L110.6 87.7 L110.8 89.4 L110.8 90.8 L110.6 91.8 L110.2 92.3 L109.7 92.4 L109.0 92.3 L107.9 92.1 L106.5 91.8 L105.0 91.4 L103.4 91.1 L101.7 91.0 L100.1 91.2 L98.7 91.7 L97.7 92.6 L97.0 94.0 L96.4 95.9 L95.9 98.1 L95.3 100.7 L94.8 103.2 L94.2 105.8 L93.5 108.1 L92.8 110.0 L91.8 111.4 L90.4 112.1 L89.0 111.5 L87.8 110.2 L86.6 108.3 L85.4 106.1 L84.1 103.7 L82.8 101.2 L81.4 98.9 L80.1 97.0 L78.8 95.7 L77.8 95.1 L76.7 95.1 L75.3 95.8 L73.7 97.0 L72.0 98.6 L70.4 100.3 L68.7 102.1 L67.2 103.7 L65.7 105.0 L64.4 105.9 L63.0 106.0 L61.9 105.1 L61.4 103.6 L61.2 101.7 L61.1 99.4 L61.2 97.1 L61.3 94.7 L61.3 92.4 L61.2 90.4 L60.7 88.7 L59.7 87.3 L57.9 86.7 L55.7 86.6 L53.2 87.1 L50.5 87.8 L47.8 88.8 L45.2 89.8 L42.9 90.7 L40.8 91.4 L39.3 91.7 L38.5 91.7 L38.0 91.2 L37.7 90.1 L37.9 88.5 L38.5 86.6 L39.2 84.5 L40.1 82.4 L40.9 80.3 L41.6 78.3 L42.1 76.4 L42.1 74.7 L41.6 73.2 L40.7 71.9 L39.5 70.8 L38.2 69.8 L36.9 69.0 L35.5 68.2 L34.2 67.4 L33.2 66.6 L32.3 65.8 L31.8 64.7 L31.7 63.6 L31.8 62.3 L32.3 61.0 L32.9 59.6 L33.6 58.3 L34.4 57.0 L35.1 55.6 L35.8 54.3 L36.3 53.1 L36.6 51.9 L36.7 50.7 L36.8 49.6 L36.7 48.4 L36.7 47.1 L36.6 45.9 L36.7 44.7 L36.8 43.4 L37.1 42.2 L37.5 41.0 L38.1 39.9 L38.9 39.0 L39.9 38.2 L41.0 37.6 L42.1 37.0 L43.2 36.4 L44.2 35.7 L45.2 34.8 L46.0 33.9 L46.7 32.8 L47.0 31.5 L47.1 30.0 L46.9 28.1 L46.6 25.9 L46.1 23.5 L45.7 21.1 L45.4 18.7 L45.4 16.6 L45.5 14.8 L46.1 13.7 L46.7 13.3 L47.6 13.6 L49.1 14.4 L51.0 15.7 L53.2 17.4 L55.7 19.2 L58.2 21.0 L60.8 22.6 L63.2 23.8 L65.5 24.5 L67.5 24.3 L69.1 23.0 L70.0 21.1 L70.7 18.7 L71.2 16.0 L71.6 13.2 L71.9 10.3 L72.2 7.8 L72.7 5.6 L73.2 4.1 L73.8 3.3 L74.6 3.3 L75.8 4.0 L77.0 5.3 L78.4 7.0 L79.7 9.0 L81.1 11.0 L82.5 13.0 L83.9 14.6 L85.2 15.9 L86.4 16.5 L87.8 16.5 L89.3 16.0 L90.9 15.1 L92.5 13.8 L94.0 12.4 L95.5 11.0 L96.9 9.6 L98.3 8.5 L99.6 7.6Z\"></path></clipPath><clipPath id=\"cwdebt1m\"><circle cx=\"80\" cy=\"54\" r=\"17\"></circle></clipPath>\n  <linearGradient id=\"gldebt1m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".42\"></stop><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".04\"></stop><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\".14\"></stop></linearGradient>\n  <linearGradient id=\"fddebt1m\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fff\"></stop><stop offset=\"1\" stop-color=\"#d9d3c6\"></stop></linearGradient></defs>\n  <g transform=\"translate(80 55) scale(.94) translate(-80 -57.7)\"><path d=\"M100.8 8.8 L101.4 9.3 L101.9 10.2 L102.3 11.6 L102.7 13.2 L103.1 15.1 L103.4 17.0 L103.9 18.9 L104.6 20.6 L105.5 22.1 L107.0 23.3 L108.9 23.8 L111.1 23.8 L113.5 23.4 L116.0 22.9 L118.5 22.1 L120.9 21.4 L123.0 20.8 L124.8 20.5 L126.1 20.4 L127.0 20.9 L127.3 22.1 L126.8 24.0 L125.7 26.2 L124.2 28.6 L122.5 31.2 L120.7 33.7 L119.1 36.1 L117.8 38.3 L117.1 40.1 L117.0 41.6 L117.7 42.8 L119.3 43.9 L121.5 44.6 L124.1 45.2 L126.9 45.6 L129.7 45.9 L132.2 46.1 L134.5 46.5 L136.3 47.1 L137.6 48.2 L137.6 50.0 L136.7 51.6 L135.3 52.9 L133.6 54.3 L131.6 55.6 L129.6 56.8 L127.7 58.1 L126.1 59.3 L124.9 60.5 L124.3 61.7 L124.3 62.9 L124.8 64.5 L125.8 66.2 L127.2 68.0 L128.6 69.7 L130.0 71.4 L131.2 73.0 L132.0 74.4 L132.3 75.6 L132.1 76.4 L131.2 76.8 L129.6 77.0 L127.5 77.0 L125.1 76.9 L122.4 76.7 L119.6 76.6 L117.0 76.6 L114.5 76.7 L112.5 77.2 L110.9 78.0 L110.0 79.3 L109.7 80.7 L109.7 82.3 L110.0 84.1 L110.3 85.9 L110.6 87.7 L110.8 89.4 L110.8 90.8 L110.6 91.8 L110.2 92.3 L109.7 92.4 L109.0 92.3 L107.9 92.1 L106.5 91.8 L105.0 91.4 L103.4 91.1 L101.7 91.0 L100.1 91.2 L98.7 91.7 L97.7 92.6 L97.0 94.0 L96.4 95.9 L95.9 98.1 L95.3 100.7 L94.8 103.2 L94.2 105.8 L93.5 108.1 L92.8 110.0 L91.8 111.4 L90.4 112.1 L89.0 111.5 L87.8 110.2 L86.6 108.3 L85.4 106.1 L84.1 103.7 L82.8 101.2 L81.4 98.9 L80.1 97.0 L78.8 95.7 L77.8 95.1 L76.7 95.1 L75.3 95.8 L73.7 97.0 L72.0 98.6 L70.4 100.3 L68.7 102.1 L67.2 103.7 L65.7 105.0 L64.4 105.9 L63.0 106.0 L61.9 105.1 L61.4 103.6 L61.2 101.7 L61.1 99.4 L61.2 97.1 L61.3 94.7 L61.3 92.4 L61.2 90.4 L60.7 88.7 L59.7 87.3 L57.9 86.7 L55.7 86.6 L53.2 87.1 L50.5 87.8 L47.8 88.8 L45.2 89.8 L42.9 90.7 L40.8 91.4 L39.3 91.7 L38.5 91.7 L38.0 91.2 L37.7 90.1 L37.9 88.5 L38.5 86.6 L39.2 84.5 L40.1 82.4 L40.9 80.3 L41.6 78.3 L42.1 76.4 L42.1 74.7 L41.6 73.2 L40.7 71.9 L39.5 70.8 L38.2 69.8 L36.9 69.0 L35.5 68.2 L34.2 67.4 L33.2 66.6 L32.3 65.8 L31.8 64.7 L31.7 63.6 L31.8 62.3 L32.3 61.0 L32.9 59.6 L33.6 58.3 L34.4 57.0 L35.1 55.6 L35.8 54.3 L36.3 53.1 L36.6 51.9 L36.7 50.7 L36.8 49.6 L36.7 48.4 L36.7 47.1 L36.6 45.9 L36.7 44.7 L36.8 43.4 L37.1 42.2 L37.5 41.0 L38.1 39.9 L38.9 39.0 L39.9 38.2 L41.0 37.6 L42.1 37.0 L43.2 36.4 L44.2 35.7 L45.2 34.8 L46.0 33.9 L46.7 32.8 L47.0 31.5 L47.1 30.0 L46.9 28.1 L46.6 25.9 L46.1 23.5 L45.7 21.1 L45.4 18.7 L45.4 16.6 L45.5 14.8 L46.1 13.7 L46.7 13.3 L47.6 13.6 L49.1 14.4 L51.0 15.7 L53.2 17.4 L55.7 19.2 L58.2 21.0 L60.8 22.6 L63.2 23.8 L65.5 24.5 L67.5 24.3 L69.1 23.0 L70.0 21.1 L70.7 18.7 L71.2 16.0 L71.6 13.2 L71.9 10.3 L72.2 7.8 L72.7 5.6 L73.2 4.1 L73.8 3.3 L74.6 3.3 L75.8 4.0 L77.0 5.3 L78.4 7.0 L79.7 9.0 L81.1 11.0 L82.5 13.0 L83.9 14.6 L85.2 15.9 L86.4 16.5 L87.8 16.5 L89.3 16.0 L90.9 15.1 L92.5 13.8 L94.0 12.4 L95.5 11.0 L96.9 9.6 L98.3 8.5 L99.6 7.6Z\" fill=\"none\" stroke=\"#F6F1E7\" stroke-width=\"7\" stroke-linejoin=\"round\"></path><path d=\"M100.8 8.8 L101.4 9.3 L101.9 10.2 L102.3 11.6 L102.7 13.2 L103.1 15.1 L103.4 17.0 L103.9 18.9 L104.6 20.6 L105.5 22.1 L107.0 23.3 L108.9 23.8 L111.1 23.8 L113.5 23.4 L116.0 22.9 L118.5 22.1 L120.9 21.4 L123.0 20.8 L124.8 20.5 L126.1 20.4 L127.0 20.9 L127.3 22.1 L126.8 24.0 L125.7 26.2 L124.2 28.6 L122.5 31.2 L120.7 33.7 L119.1 36.1 L117.8 38.3 L117.1 40.1 L117.0 41.6 L117.7 42.8 L119.3 43.9 L121.5 44.6 L124.1 45.2 L126.9 45.6 L129.7 45.9 L132.2 46.1 L134.5 46.5 L136.3 47.1 L137.6 48.2 L137.6 50.0 L136.7 51.6 L135.3 52.9 L133.6 54.3 L131.6 55.6 L129.6 56.8 L127.7 58.1 L126.1 59.3 L124.9 60.5 L124.3 61.7 L124.3 62.9 L124.8 64.5 L125.8 66.2 L127.2 68.0 L128.6 69.7 L130.0 71.4 L131.2 73.0 L132.0 74.4 L132.3 75.6 L132.1 76.4 L131.2 76.8 L129.6 77.0 L127.5 77.0 L125.1 76.9 L122.4 76.7 L119.6 76.6 L117.0 76.6 L114.5 76.7 L112.5 77.2 L110.9 78.0 L110.0 79.3 L109.7 80.7 L109.7 82.3 L110.0 84.1 L110.3 85.9 L110.6 87.7 L110.8 89.4 L110.8 90.8 L110.6 91.8 L110.2 92.3 L109.7 92.4 L109.0 92.3 L107.9 92.1 L106.5 91.8 L105.0 91.4 L103.4 91.1 L101.7 91.0 L100.1 91.2 L98.7 91.7 L97.7 92.6 L97.0 94.0 L96.4 95.9 L95.9 98.1 L95.3 100.7 L94.8 103.2 L94.2 105.8 L93.5 108.1 L92.8 110.0 L91.8 111.4 L90.4 112.1 L89.0 111.5 L87.8 110.2 L86.6 108.3 L85.4 106.1 L84.1 103.7 L82.8 101.2 L81.4 98.9 L80.1 97.0 L78.8 95.7 L77.8 95.1 L76.7 95.1 L75.3 95.8 L73.7 97.0 L72.0 98.6 L70.4 100.3 L68.7 102.1 L67.2 103.7 L65.7 105.0 L64.4 105.9 L63.0 106.0 L61.9 105.1 L61.4 103.6 L61.2 101.7 L61.1 99.4 L61.2 97.1 L61.3 94.7 L61.3 92.4 L61.2 90.4 L60.7 88.7 L59.7 87.3 L57.9 86.7 L55.7 86.6 L53.2 87.1 L50.5 87.8 L47.8 88.8 L45.2 89.8 L42.9 90.7 L40.8 91.4 L39.3 91.7 L38.5 91.7 L38.0 91.2 L37.7 90.1 L37.9 88.5 L38.5 86.6 L39.2 84.5 L40.1 82.4 L40.9 80.3 L41.6 78.3 L42.1 76.4 L42.1 74.7 L41.6 73.2 L40.7 71.9 L39.5 70.8 L38.2 69.8 L36.9 69.0 L35.5 68.2 L34.2 67.4 L33.2 66.6 L32.3 65.8 L31.8 64.7 L31.7 63.6 L31.8 62.3 L32.3 61.0 L32.9 59.6 L33.6 58.3 L34.4 57.0 L35.1 55.6 L35.8 54.3 L36.3 53.1 L36.6 51.9 L36.7 50.7 L36.8 49.6 L36.7 48.4 L36.7 47.1 L36.6 45.9 L36.7 44.7 L36.8 43.4 L37.1 42.2 L37.5 41.0 L38.1 39.9 L38.9 39.0 L39.9 38.2 L41.0 37.6 L42.1 37.0 L43.2 36.4 L44.2 35.7 L45.2 34.8 L46.0 33.9 L46.7 32.8 L47.0 31.5 L47.1 30.0 L46.9 28.1 L46.6 25.9 L46.1 23.5 L45.7 21.1 L45.4 18.7 L45.4 16.6 L45.5 14.8 L46.1 13.7 L46.7 13.3 L47.6 13.6 L49.1 14.4 L51.0 15.7 L53.2 17.4 L55.7 19.2 L58.2 21.0 L60.8 22.6 L63.2 23.8 L65.5 24.5 L67.5 24.3 L69.1 23.0 L70.0 21.1 L70.7 18.7 L71.2 16.0 L71.6 13.2 L71.9 10.3 L72.2 7.8 L72.7 5.6 L73.2 4.1 L73.8 3.3 L74.6 3.3 L75.8 4.0 L77.0 5.3 L78.4 7.0 L79.7 9.0 L81.1 11.0 L82.5 13.0 L83.9 14.6 L85.2 15.9 L86.4 16.5 L87.8 16.5 L89.3 16.0 L90.9 15.1 L92.5 13.8 L94.0 12.4 L95.5 11.0 L96.9 9.6 L98.3 8.5 L99.6 7.6Z\" fill=\"#304DB5\"></path>\n  <g clip-path=\"url(#cpdebt1m)\"><rect width=\"160\" height=\"110\" fill=\"url(#gldebt1m)\"></rect><ellipse cx=\"52\" cy=\"26\" rx=\"38\" ry=\"8\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-20 52 26)\"></ellipse>\n  \n  <text x=\"80\" y=\"32\" text-anchor=\"middle\" font-family=\"-apple-system,'Segoe UI',system-ui,sans-serif\" font-weight=\"800\" font-size=\"7.75\" fill=\"#F6F1E7\" letter-spacing=\".8\">UNA MENOS</text>\n  <circle cx=\"80\" cy=\"54\" r=\"19\" fill=\"#F6F1E7\" stroke=\"#F6F1E7\" stroke-width=\"1.6\"></circle><image href=\"@@door@@\" x=\"61\" y=\"39.75\" width=\"38\" height=\"28.5\" preserveAspectRatio=\"xMidYMid meet\" clip-path=\"url(#cwdebt1m)\"></image>\n  <text x=\"80\" y=\"84\" text-anchor=\"middle\" font-family=\"var(--serif)\" font-weight=\"700\" font-size=\"10\" fill=\"#F6F1E7\" letter-spacing=\"-.2\">homecoming</text><text x=\"80\" y=\"93\" text-anchor=\"middle\" font-family=\"-apple-system,'Segoe UI',system-ui,sans-serif\" font-weight=\"700\" font-size=\"5.5\" fill=\"#F6F1E7\" letter-spacing=\"1.4\" opacity=\".8\">No. 22</text>\n  </g></g></svg></span>",
+  "sheetWay": "<div class=\"i-sheetBody\"><span class=\"card-art\"><img alt=\"\" data-art=\"lamp\"></span><h3 class=\"i-sheetT\">Cuánto del camino llevás</h3><div class=\"bar\"><i style=\"width:2.9%\"></i></div><p class=\"body\"><strong>₡492,000</strong> pagados de <strong>₡16,712,000</strong> · 3% pagado</p><div class=\"runway\" style=\"margin-top:12px\"><span>Semanas con pagos</span><strong>5</strong></div><div class=\"runway\" style=\"margin-top:6px\"><span>Pagos anotados</span><strong>5</strong></div><p class=\"hint\">Cada colón que baja tu saldo trae horas a casa. Los intereses y las pólizas no cuentan.</p></div>",
+  "tourEnd": "<div class=\"lst e1-endrow\"><button class=\"lrow door-row\" data-action=\"tour\" data-tt=\"savings\"><span class=\"lico\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.4v.6M12 17.2v.1\"></path></svg></span><span class=\"lt\"><span class=\"ltt\">¿Cómo funciona esta pantalla?</span></span><span class=\"chev\" aria-hidden=\"true\">›</span></button></div>"
+ },
+ "titulos": {
+  "plata": "Tu plata",
+  "plataLead": "Lo que te queda, qué hacer el día de pago, y tu ahorro de emergencia.",
+  "stickerDeuda": "Una deuda menos",
+  "progreso": "Progreso"
+ },
+ "val": {
+  "left": "₡41,292",
+  "leftN": 41292,
+  "week": "₡9,000",
+  "weekN": 9000,
+  "inc": "₡1,450,000",
+  "incN": 1450000,
+  "ess": "₡800,000",
+  "essN": 800000,
+  "debt": "₡520,000",
+  "debtN": 520000,
+  "fundMo": "₡60,000",
+  "fundMoN": 60000,
+  "yr": "₡28,708",
+  "yrN": 28708,
+  "salida": "₡1,408,708",
+  "salidaN": 1408708,
+  "fundBal": "₡1,800,000",
+  "fundBalN": 1800000,
+  "monthsTxt": "2.2 meses",
+  "months3": "₡2,400,000",
+  "months3N": 2400000,
+  "missing": "₡600,000",
+  "missingN": 600000,
+  "daysToPay": 16,
+  "payday": 24,
+  "hours": 58,
+  "jarNext": "Un mes de trabajo",
+  "jarLeft": 115,
+  "jarNeed": 133,
+  "jarHave": 18,
+  "jarPrev": 40,
+  "jarFill": 0.13533834586466165,
+  "jarNextH": 173,
+  "pct": "3",
+  "paid": "₡492,000",
+  "start": "₡16,712,000",
+  "album": "8 de 26",
+  "pays": 5,
+  "mp": [
+   {
+    "name": "Tarjeta BAC",
+    "amount": 140000,
+    "amountTxt": "₡140,000",
+    "due": 5,
+    "paid": null,
+    "id": "d1"
+   },
+   {
+    "name": "Préstamo Popular",
+    "amount": 165000,
+    "amountTxt": "₡165,000",
+    "due": 15,
+    "paid": null,
+    "id": "d2"
+   },
+   {
+    "name": "Carro",
+    "amount": 215000,
+    "amountTxt": "₡215,000",
+    "due": 20,
+    "paid": null,
+    "id": "d3"
+   }
+  ],
+  "lang": "es",
+  "hourly": 8381.502890173411,
+  "stkNext": [
+   {
+    "id": "fund3",
+    "name": "Tres meses de ahorro",
+    "prog": "2.2 de 3 meses"
+   },
+   {
+    "id": "h173",
+    "name": "Un mes de trabajo",
+    "prog": "58 de 173 h"
+   }
+  ],
+  "agui": 0,
+  "fundLogN": 4,
+  "debts": [
+   {
+    "id": "d1",
+    "name": "Tarjeta BAC",
+    "min": 55500,
+    "due": 5,
+    "balance": 620000,
+    "apr": 36,
+    "type": "card"
+   },
+   {
+    "id": "d2",
+    "name": "Préstamo Popular",
+    "min": 165000,
+    "due": 15,
+    "balance": 6400000,
+    "apr": 18,
+    "type": "loan"
+   },
+   {
+    "id": "d3",
+    "name": "Carro",
+    "min": 215000,
+    "due": 20,
+    "balance": 9200000,
+    "apr": 11.5,
+    "type": "loan"
+   }
+  ],
+  "yearly": [
+   {
+    "name": "Marchamo",
+    "amount": 210000,
+    "month": 12
+   },
+   {
+    "name": "Riteve",
+    "amount": 14500,
+    "month": 3
+   },
+   {
+    "name": "Regalos de diciembre",
+    "amount": 120000,
+    "month": 12
+   }
+  ],
+  "pagos": [
+   {
+    "debt": "Préstamo Popular",
+    "date": "15 de septiembre",
+    "total": 165000
+   },
+   {
+    "debt": "Tarjeta BAC",
+    "date": "5 de septiembre",
+    "total": 140000
+   },
+   {
+    "debt": "Carro",
+    "date": "20 de agosto",
+    "total": 215000
+   },
+   {
+    "debt": "Préstamo Popular",
+    "date": "15 de agosto",
+    "total": 165000
+   },
+   {
+    "debt": "Tarjeta BAC",
+    "date": "5 de agosto",
+    "total": 140000
+   }
+  ]
+ },
+ "usadas": [
+  "calendar",
+  "door",
+  "hourglass",
+  "jarL1",
+  "jarLid",
+  "lamp",
+  "piggy",
+  "receipt",
+  "wallet",
+  "wings"
+ ],
+ "errores_consola": [],
+ "pro": {
+  "El mes": "Tu presupuesto | Borrador para ver. No es parte de la app todavía y no cambia tus datos de Homecoming. | Armar | El mes | Quincenas | 6 meses | Te queda | ₡41,292 | Gastos 55 % | Deudas 36 % | Ahorro 6 % | Entra\t₡1,450,000 | Gastos | 55 % de lo que entra | \t−₡800,000 | Deudas | 36 % de lo que entra | \t−₡520,000 | Ahorro | 6 % de lo que entra | \t−₡88,708 | Te queda\t₡41,292 | TE SUGIERO | En diciembre el sobre de los gastos del año queda en −₡272,584 por Marchamo y Regalos de diciembre. Te sugiero apartar ₡137,000 más cada mes desde ahora. | Descargar para Excel | Un archivo CSV que Excel abre en español, con cada fila y el resumen. | Empezar de nuevo",
+  "Quincenas": "Tu presupuesto | Borrador para ver. No es parte de la app todavía y no cambia tus datos de Homecoming. | Armar | El mes | Quincenas | 6 meses | Por quincena | Del 1 al 15 | Entra\t₡0 | Sale\t−₡677,104 | Queda\t−₡677,104 | Del 16 al fin de mes | Entra\t₡1,450,000 | Sale\t−₡731,604 | Queda\t₡718,396 | Lo que llega por semana se cuenta mitad y mitad. Lo que sale «mitad y mitad» se aparta en las dos. | TE SUGIERO | En diciembre el sobre de los gastos del año queda en −₡272,584 por Marchamo y Regalos de diciembre. Te sugiero apartar ₡137,000 más cada mes desde ahora. | Empezar de nuevo",
+  "6 meses": "Tu presupuesto | Borrador para ver. No es parte de la app todavía y no cambia tus datos de Homecoming. | Armar | El mes | Quincenas | 6 meses | Próximos 6 meses | Mes\tEntra\tQueda\tSobre del año | nov\t₡1,450,000\t₡41,292\t₡28,708 | dic\t₡1,450,000\t₡41,292\t−₡272,584 | ene\t₡1,450,000\t₡41,292\t−₡243,876 | feb\t₡1,450,000\t₡41,292\t−₡215,168 | mar\t₡1,450,000\t₡41,292\t−₡200,960 | abr\t₡1,450,000\t₡41,292\t−₡172,252 | Sale lo mismo todos los meses: ₡1,408,708. El sobre es lo apartado para los gastos del año menos lo que se paga ese mes. Todavía no sabe cuándo termina cada deuda. | TE SUGIERO | En diciembre el sobre de los gastos del año queda en −₡272,584 por Marchamo y Regalos de diciembre. Te sugiero apartar ₡137,000 más cada mes desde ahora. | Empezar de nuevo"
+ },
+ "frag_tight": {
+  "moneyCard": "<section class=\"card i-moneyCard\"><span class=\"card-art\"><img alt=\"\" data-art=\"wallet\"></span><div class=\"eyebrow\">No alcanza por</div><div class=\"big\">₡43,000</div>\n    <p class=\"body i-mnShortTip\">Podés bajar el ahorro o lo de más, o revisar lo básico. Si ni así alcanza, hablá con quien te prestó antes de atrasarte.</p></section>",
+  "payOrder": "<section class=\"card i-payOrder\"><div class=\"eyebrow\">Tu mes</div>\n    <button class=\"row-btn\" data-action=\"settings\" data-f=\"sSal\"><div class=\"name\">Te llega al mes</div><div class=\"amt\">₡650,000</div><span class=\"chev\">›</span></button>\n    <button class=\"row-btn\" data-action=\"ess\"><div class=\"name\">Lo básico<small>Casa, comida, pasajes y recibos</small></div><div class=\"amt\"><span class=\"nw\">−₡450,000</span></div><span class=\"chev\">›</span></button>\n    <button class=\"row-btn\" data-action=\"month\"><div class=\"name\">Tus deudas<small>Al mes, en total</small></div><div class=\"amt\"><span class=\"nw\">−₡243,000</span></div><span class=\"chev\">›</span></button>\n    <button class=\"row-btn\" data-action=\"tab\" data-tab=\"savings\" data-scroll=\"fundCard\"><div class=\"name\">Apartá tu ahorro de emergencia<small>En otra cuenta o en un bolsillo de tu banco</small></div><div class=\"amt mo any\">lo que puedas</div><span class=\"chev\">›</span></button>\n    \n    <div class=\"mn-tot i-mnTot\"><span class=\"name\">No alcanza por</span><span class=\"amt\">₡43,000</span><span class=\"chev\" aria-hidden=\"true\">›</span></div><p class=\"hint\" style=\"margin-top:8px\">El ✓ aparece solo cuando anotás el pago o lo que apartaste.</p></section>",
+  "tip": "Podés bajar el ahorro o lo de más, o revisar lo básico. Si ni así alcanza, hablá con quien te prestó antes de atrasarte."
+ },
+ "val_tight": {
+  "left": "₡-43,000",
+  "leftN": -43000,
+  "inc": "₡650,000",
+  "ess": "₡450,000",
+  "debt": "₡243,000",
+  "fund": 0,
+  "yr": 0,
+  "essN": 450000,
+  "debtN": 243000,
+  "incN": 650000
+ }
+}

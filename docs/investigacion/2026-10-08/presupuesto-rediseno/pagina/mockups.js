@@ -123,12 +123,14 @@ M['5b']=function(){
   return {h:'<div class="alb">'+sheet(h+cadena(true))+'</div>',max:1100};
 };
 M['5c']=function(){
+  /* la primera es la que toca (seleccionada); la segunda sigue por pagar; la tercera se muestra ya anotada para que se vea «Pagado ✓» */
+  var estados=[null,T('5c','porpagar'),'Pagado \u2713'];
   var rows=V.mp.map(function(m,i){
-    var st=i===0?'toca pagar el '+m.due:T('5c','porpagar');
-    return '<div class="p-payrow'+(i===0?' on':'')+'"><div class="name">'+esc(m.name)+'<small>'+m.amountTxt+'</small></div><div class="st">'+st+'</div></div>';
+    var st=i===0?'toca pagar el '+m.due:estados[i];
+    return '<div class="p-payrow'+(i===0?' on':'')+(i===2?' done':'')+'"><div class="name">'+esc(m.name)+'<span class="chev-in" aria-hidden="true"> \u203a</span><small>'+m.amountTxt+'</small></div><div class="st">'+st+'</div></div>';
   }).join('');
   var h='<span class="card-art">'+art('calendar')+'</span><h3>Pagos de este mes</h3><div class="p-payrows">'+rows+'</div>'
-    +'<button class="btn wide alb-btn" style="margin-top:14px">Ya pagué</button>';
+    +'<button class="btn wide alb-btn" style="margin-top:14px">Ya pagu\u00e9</button>';
   return {h:'<div class="alb">'+sheet(h)+'</div>',max:1100};
 };
 M['5d']=function(){
@@ -148,11 +150,12 @@ M['6b']=function(){
   return {h:withSheet(money0+ord,sh),max:1300};
 };
 M['6c']=function(){
+  /* la cuenta se ve entera: faltan 43,000; el colchon cubre 30,000 (+); queda sin cubrir 13,000 */
   var colchon=30000, falta=-VT.leftN-colchon;
   var ord=noHint(FT.payOrder);
-  ord=ord.replace(/(<div class="mn-tot)/,rowB(T('6c','imprevistos'),'',money(colchon))+'$1')
-         .replace('<span class="name">No alcanza por</span><span class="amt">'+VT.left.replace(/^₡-/,COL)+'</span>','<span class="name">No alcanza por</span><span class="amt">'+money(falta)+'</span>');
-  return {h:FT.moneyCard.replace(/<div class="big">[^<]*<\/div>/,'<div class="big">'+money(falta)+'</div>')+ord,max:900};
+  ord=ord.replace(/(<div class="mn-tot)/,rowB(T('6c','imprevistos'),'','+'+money(colchon))+'$1')
+         .replace('<span class="name">No alcanza por</span><span class="amt">'+VT.left.replace(/^\u20a1-/,COL)+'</span>','<span class="name">No alcanza por</span><span class="amt">'+money(falta)+'</span>');
+  return {h:FT.moneyCard.replace(/<div class="big">[^<]*<\/div>/,'<div class="big">'+money(falta)+'</div>')+ord,max:1000};
 };
 
 /* ===== 7 · Gastos del año y aguinaldo ===== */
@@ -168,15 +171,26 @@ M['7c']=function(){
 };
 
 /* ===== 8 · Que es el PRO ===== */
-var PAREJA={ana:425000,luis:620000};
+var PAREJA={ana:425000,luis:600000};   /* por quincena y al mes: 850,000 + 600,000 = 1,450,000, el sueldo del ejemplo */
 function pareja(){
-  return card('<div class="eyebrow">¿Quiénes?</div><div class="seg" style="margin:0 0 10px"><button>Solo yo</button><button class="on">En pareja</button></div>'
-    +rowB('Salario','Ana · por quincena',money(PAREJA.ana),{nochev:1})+rowB('Salario','Luis · al mes',money(PAREJA.luis),{nochev:1}));
+  var total=PAREJA.ana*2+PAREJA.luis;
+  return card('<div class="eyebrow">\u00bfQui\u00e9nes?</div><div class="seg" style="margin:0 0 10px"><button>Solo yo</button><button class="on">En pareja</button></div>')
+    +card(eb('Lo que entra')+rowB('Salario','Ana \u00b7 por quincena',money(PAREJA.ana),{nochev:1})+rowB('Salario','Luis \u00b7 al mes',money(PAREJA.luis),{nochev:1})
+      +'<div class="mn-tot" style="display:flex;border-top:2px solid var(--line);margin-top:4px;padding-top:12px;font-weight:700"><span class="name" style="flex:1">Entra</span><span class="amt">'+money(total)+'</span></div>');
+}
+function card6meses(n){
+  /* la tabla del borrador (6 meses), con sus montos: diciembre y enero salen distintos */
+  var txt=PRO['6 meses'],filas=[];
+  ['nov','dic','ene','feb','mar','abr'].slice(0,n||3).forEach(function(m){
+    var r=new RegExp(m+'\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)').exec(txt);
+    if(r)filas.push('<tr><td>'+m+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td><td class="r">'+r[3]+'</td></tr>');
+  });
+  return card(eb('6 meses')+'<table class="lines p-6m"><tr><th>Mes</th><th class="r">Entra</th><th class="r">Queda</th><th class="r">Sobre del a\u00f1o</th></tr>'+filas.join('')+'</table>');
 }
 M['8a']=function(){
-  return tabsRow(['Armar','El mes','6 meses'],0)+pareja()
-    +card(eb('Lo básico')+rowB('Lo básico (lo que anotaste en Homecoming)','Mitad y mitad',money(V.essN),{nochev:1}))
-    +card(eb('6 meses')+'<table class="lines" style="width:100%;font-size:.875rem;border-collapse:collapse"><tr><td>nov</td><td style="text-align:right">'+V.inc+'</td><td style="text-align:right">'+V.left+'</td></tr><tr><td>dic</td><td style="text-align:right">'+V.inc+'</td><td style="text-align:right">'+V.left+'</td></tr></table>');
+  return {h:tabsRow(['Armar','El mes','6 meses'],0)+pareja()
+    +card(eb('Lo b\u00e1sico')+rowB('Lo b\u00e1sico (lo que anotaste en Homecoming)','Mitad y mitad',money(V.essN),{nochev:1}))
+    +card6meses(3),max:1400};
 };
 function filasGrupos(){
   var g=grupos(),tot=g.reduce(function(a,x){return a+x.monto;},0);
@@ -192,51 +206,48 @@ M['8c']=function(){
     return '<div class="p-barrow"><div class="t"><span class="name">'+esc(x.es)+'</span><span class="amt">'+money(gs)+'</span></div><small>'+T('8c','planeado',{monto:money(x.monto)})+'</small>'+bar18(p)+'</div>';}).join('');
   return {h:tabsRow(['Armar','El mes','6 meses'],1)+card(eb(T('8c','titulo'))+rows),max:900};
 };
-function cardQuincena(conAviso){
-  var n=/Del 1 al 15 \| Entra\s+(\S+) \| Sale\s+(\S+) \| Queda\s+(\S+) \| Del 16 al fin de mes \| Entra\s+(\S+) \| Sale\s+(\S+) \| Queda\s+(\S+)/.exec(PRO['Quincenas'])||[];
-  function bloque(t,e,s,qq,aviso){
-    return '<div class="p-split"><div class="hd">'+t+'</div>'+rowB('Entra','',e,{nochev:1})+rowB('Sale','',s,{nochev:1})
-      +'<div class="tot"><span>Queda</span><span>'+qq+'</span></div>'+(aviso?'<p class="body" style="margin-top:8px">'+aviso+'</p>':'')+'</div>';
-  }
-  var falta=n[3]?n[3].replace(/^\u2212/,''):'';
-  return card(eb('Por quincena')+bloque('Del 1 al 15',n[1],n[2],n[3],conAviso?T('9b','aviso',{amount:falta}):'')+bloque('Del 16 al fin de mes',n[4],n[5],n[6]));
-}
-function card6meses(){
-  var filas=(/nov \|[^|]*\|/.exec(PRO['6 meses'])||[''])[0];
-  var meses=['nov','dic','ene'],tabla=meses.map(function(m){return '<tr><td>'+m+'</td><td style="text-align:right">'+V.inc+'</td><td style="text-align:right">'+V.left+'</td></tr>';}).join('');
-  return card(eb('6 meses')+'<table class="lines" style="width:100%;font-size:.875rem;border-collapse:collapse">'+tabla+'</table>');
-}
 M['8d']=function(){
   var coach=(/TE SUGIERO \| ([^|]*)\|/.exec(PRO['El mes'])||[0,''])[1].trim();
-  return {h:tabsRow(['Armar','El mes','Quincenas','6 meses'],0)+pareja()+cardQuincena(false)+card6meses()
+  return {h:tabsRow(['Armar','El mes','Quincenas','6 meses'],0)+pareja()+cardQuincena(true)+card6meses(3)
     +'<section class="card p-coachcard"><div class="eyebrow">Te sugiero</div><p class="body">'+esc(coach)+'</p></section>'
-    +'<button class="btn wide">Descargar para Excel</button>',max:1500};
+    +'<button class="btn wide">Descargar para Excel</button>',max:1900};
 };
 
 /* ===== 9 · Quincena ===== */
+/* El mismo ejemplo para 9a y 9b: dos pagos (800,000 y 650,000: suman el sueldo del ejemplo); lo basico y los gastos del
+   año, mitad y mitad; cada deuda en la quincena de su dia; el ahorro en la segunda. La segunda quincena no alcanza. */
 function mitades(){
-  var inc=V.incN/2, ess=V.essN/2, yr=V.yrN/2, deb1=0,deb2=0;
+  var p1=800000, p2=V.incN-p1, ess=V.essN/2, yr=V.yrN/2, deb1=0, deb2=0;
   V.debts.forEach(function(d){var m=V.mp.filter(function(x){return x.id===d.id;})[0];var amt=m?m.amount:d.min;if(d.due<=15)deb1+=amt;else deb2+=amt;});
   var s1=ess+deb1+yr, s2=ess+deb2+yr+V.fundMoN;
-  return {inc:inc,ess:ess,yr:yr,deb1:deb1,deb2:deb2,q1:inc-s1,q2:inc-s2};
+  return {p1:p1,p2:p2,ess:ess,yr:yr,deb1:deb1,deb2:deb2,s1:s1,s2:s2,q1:p1-s1,q2:p2-s2};
 }
 M['9a']=function(){
   var m=mitades();
-  function bloque(t,deb,fund,qq){
+  function total(qq){return '<div class="tot"><span>'+(qq<0?'No alcanza por':'Lo que te queda')+'</span><span>'+money(qq)+'</span></div>';}
+  function bloque(t,pago,deb,fund,qq){
     return '<div class="p-split"><div class="hd">'+t+'</div>'
-      +rowB(T('9a','llega'),'',money(m.inc),{nochev:1})
-      +rowB('Lo básico','',neg(money(m.ess)))
+      +rowB(T('9a','llega'),'',money(pago),{nochev:1})
+      +rowB('Lo b\u00e1sico','',neg(money(m.ess)))
       +rowB('Tus deudas','',neg(money(deb)))
-      +(fund?rowB('Apartá tu ahorro de emergencia','',neg(money(V.fundMoN))):'')
-      +rowB('Gastos del año','',neg(money(m.yr)))
-      +'<div class="tot"><span>Lo que te queda</span><span>'+money(qq)+'</span></div></div>';
+      +(fund?rowB('Apart\u00e1 tu ahorro de emergencia','',neg(money(V.fundMoN))):'')
+      +rowB('Gastos del a\u00f1o','',neg(money(m.yr)))
+      +total(qq)+'</div>';
   }
   var hoja=hojaIngreso('<div class="p-sheetrow" style="padding:10px 0"><div class="name">'+T('9a','toggle')+'</div><span class="pill">'+T('9a','si')+'</span></div>');
-  var tu='<section class="card i-payOrder">'+eb('Tu mes')+bloque(T('9a','q1'),m.deb1,false,m.q1)+bloque(T('9a','q2'),m.deb2,true,m.q2)+'</section>';
-  return {h:withSheet(tu,hoja),max:1200};
+  var tu='<section class="card i-payOrder">'+eb('Tu mes')+bloque(T('9a','q1'),m.p1,m.deb1,false,m.q1)+bloque(T('9a','q2'),m.p2,m.deb2,true,m.q2)+'</section>';
+  return {h:withSheet(tu,hoja),max:1300};
 };
+function cardQuincena(conAviso){
+  var m=mitades();
+  function bloque(t,e,s,qq,aviso){
+    return '<div class="p-split"><div class="hd">'+t+'</div>'+rowB('Entra','',money(e),{nochev:1})+rowB('Sale','',neg(money(s)),{nochev:1})
+      +'<div class="tot"><span>Queda</span><span>'+(qq<0?MINUS:'')+money(qq)+'</span></div>'+(aviso?'<p class="body" style="margin-top:8px">'+aviso+'</p>':'')+'</div>';
+  }
+  return card(eb('Por quincena')+bloque('Del 1 al 15',m.p1,m.s1,m.q1)+bloque('Del 16 al fin de mes',m.p2,m.s2,m.q2,conAviso&&m.q2<0?T('9b','aviso',{amount:money(-m.q2)}):''));
+}
 M['9b']=function(){
-  return tabsRow(['Armar','El mes','Quincenas','6 meses'],2)+cardQuincena(true);
+  return {h:tabsRow(['Armar','El mes','Quincenas','6 meses'],2)+cardQuincena(true),max:1100};
 };
 M['9c']=function(){
   return {h:'<div style="opacity:.55">'+payOrder()+'</div>'+caja('Sin cambios: la quincena espera a la beta',70),max:900};
@@ -285,9 +296,9 @@ M['10c']=function(){
   var parts=[{n:'Deudas',v:V.debtN},{n:nombre('casa'),v:casa},{n:nombre('comida'),v:comida},{n:T('10c','resto'),v:tot-casa-comida},{n:T('10c','ahorros'),v:V.fundMoN+V.yrN},{n:T('10a','queda'),v:V.leftN}];
   var r=ringSVG(parts,T('10c','centro'));
   var legend=parts.map(function(x,i){return '<button class="row-btn"><span class="ring-dot" style="background:var(--ring-'+(i+1)+')"></span><div class="name">'+x.n+'<small>'+r.pct[i]+' %</small></div><div class="amt">'+money(x.v)+'</div></button>';}).join('');
-  var main=tabsRow(['Armar','El mes','6 meses'],1)+card('<div class="eyebrow">El mes</div><div class="big" style="margin-top:0">'+V.left+'</div>'+pdoor(T('10c','puerta')));
+  var main=tabsRow(['Armar','El mes','6 meses'],1)+card(cabezaMes()+listaMes(false)+pdoor(T('10c','puerta')));
   var sh='<h3>'+T('10c','puerta')+'</h3><div class="p-donut">'+r.svg+'</div><div class="p-legend">'+legend+'</div>';
-  return {h:withSheet(main,sh),max:1200};
+  return {h:withSheet(main,sh),max:2200};
 };
 
 /* ===== 11 · Como se ofrece el PRO ===== */
@@ -334,14 +345,15 @@ M['13c']={tab:'progress',h:function(){
     fs[1].querySelector('figcaption span').remove();
     fs[2].querySelector('figcaption span').remove();
     var v=d.querySelector('.door .val');if(v)v.remove();
+    d.querySelectorAll('.slot-wm,.slot-no').forEach(function(e){e.remove();});
   });
 }};
 
 /* ===== 14 · Historial de pagos ===== */
 var UNDO='Deshacer el último pago';
 function stkMini(){
-  var m=/<svg viewBox="0 0 160 110" class="stk-fr".*?<\/svg>/s.exec(fix(F.stkCard));
-  return m?'<span class="stk-mini">'+m[0]+'</span>':'';
+  var m=/<svg viewBox="0 0 160 110" class="stk-fr".*?<\/svg>/s.exec(fix(F.stickerDeuda));
+  return m?'<span class="stk-mini" title="'+esc(TIT.stickerDeuda)+'">'+m[0]+'</span>':'';
 }
 M['14a']={tab:'progress',h:function(){return F.paysCard;}};
 M['14b']={tab:'progress',h:function(){
