@@ -916,6 +916,8 @@ es:{
   cmp_cuo_one:"Con tus deudas, los dos órdenes dan lo mismo: lo de más va a {name} hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.",
   cmp_equal_cuo:"Con tus deudas, los dos órdenes dan lo mismo: sin contar las compras a cuotas, la más pequeña también es la más cara. Elegí cualquiera.",
   cmp_cuo_none:"Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.",
+  plan_budget_cuo:"Pagás <strong>{budget}</strong> al mes: <strong>{extra}</strong> más que tus pagos.",
+  plan_budget_cuo_one:"Pagás <strong>{budget}</strong> al mes: <strong>{extra}</strong> más que tu cuota.",
   days:"lunes,martes,miércoles,jueves,viernes,sábado,domingo"
 },
 en:{
@@ -1322,6 +1324,8 @@ en:{
   cmp_cuo_one:"With your debts both orders come out the same: what you add on top goes to {name} until it reaches zero, and your installment purchases end on their own, with their installment.",
   cmp_equal_cuo:"With your debts both orders come out the same: not counting installment purchases, the smallest one is also the most expensive. Pick either.",
   cmp_cuo_none:"Your installment purchases charge no interest: they end on their own, with their installment.",
+  plan_budget_cuo:"You pay <strong>{budget}</strong> a month: <strong>{extra}</strong> more than your payments.",
+  plan_budget_cuo_one:"You pay <strong>{budget}</strong> a month: <strong>{extra}</strong> more than your installment.",
   days:"Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"
 }};
 
@@ -1665,7 +1669,9 @@ function shCuotas(){const cu=S.debts.filter(d=>d.type==='cuotas');if(!cu.length)
 function vDebts(){
   const total=totalDebt(),P=plan(),tg=targetDebt(),m=mins(),extra=S.budget-m; /* v7.52 · las horas solo en Hoy y Progreso (spec 6l A, D2) */
   const one=soloOne(S.debts.filter(d=>d.balance>.005)); /* spec 6l A, D1: con una sola deuda, su palabra (cuota o mínimo); «pagos» solo con varias */
-  let budgetLine=extra>0?t(one?payKey('plan_budget_one',one):'plan_budget',{budget:money(S.budget),extra:money(extra)}):extra===0?t('plan_budget_min',{budget:money(S.budget)}):t(one?payKey('plan_budget_short_one',one):'plan_budget_short',{budget:money(S.budget),mins:money(m),gap:money(-extra)});
+  /* cierre de v7.59 (A, Wilmer 8 oct) · con solo compras a cuotas, lo de más no va a ninguna deuda (6l S 8, P2 b): la frase dice solo lo cierto, y no hay orden que elegir */
+  const cuoSolo=S.debts.some(d=>d.balance>.005)&&S.debts.every(d=>d.balance<=.005||d.type==='cuotas');
+  let budgetLine=extra>0?t(cuoSolo?(one?'plan_budget_cuo_one':'plan_budget_cuo'):one?payKey('plan_budget_one',one):'plan_budget',{budget:money(S.budget),extra:money(extra)}):extra===0?t('plan_budget_min',{budget:money(S.budget)}):t(one?payKey('plan_budget_short_one',one):'plan_budget_short',{budget:money(S.budget),mins:money(m),gap:money(-extra)});
   const mi=monthCost(),under=S.debts.some(d=>d.balance>.005)&&S.budget<=mi;if(under&&extra>=0)budgetLine=t(S.debts.some(d=>d.balance>.005&&d.ins>0)?'plan_under_ins':'plan_under',{pay:money(S.budget),interest:money(mi)});
   const tgFree=tg&&P.ok?planPay(S.debts,S.budget,tg,P):0,live=S.debts.filter(d=>d.balance>.005).length; /* v7.25 · lo que el plan le da cada mes (mínimo + extra), no lo que se pagó este mes */
   /* v7.25 · cuánto va a cada deuda este mes (pedido 5): las mismas filas de Hoy */
@@ -1692,10 +1698,10 @@ function vDebts(){
   <section class="card" id="totalCard"><span class="card-art">${art('hourglass')}</span><div class="eyebrow">${t('eb_total')}</div><div class="big">${money(total)}</div>${S.debts.length>1?`<p class="money">${t('debts_hero',{count:S.debts.length})}</p>`:''}${total>.005?door('total',t('tot_open')):''}</section>
   <section class="card" id="planCard"><div id="planHead"><div class="eyebrow">${t('plan_h')}</div><div class="big">${money(S.budget)}</div><p class="money">${t('per_month')}</p>
     ${live&&extra>=0&&!under?`<div class="brk receipt" id="planSum">${brkRow(t(one?payKey('row_mins',one):'wz5_row_mins'),money(m))}${brkRow(t('row_more'),money(extra))}${brkRow(t('wz5_row_total'),money(S.budget),'tot')}</div>`:''}<p class="body">${budgetLine}</p></div>${order?`<p class="body" id="planOrder">${order}</p>`:''}
-    <div class="eyebrow" style="margin-top:18px">${t('plan_first_eb')}</div>
-    <div class="chips order"><button class="chip ${S.method==='snowball'?'on':''}" aria-pressed="${S.method==='snowball'}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" aria-pressed="${S.method==='avalanche'}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>
+    ${cuoSolo?'':`<div class="eyebrow" style="margin-top:18px">${t('plan_first_eb')}</div>`}
+    ${cuoSolo?'':`<div class="chips order"><button class="chip ${S.method==='snowball'?'on':''}" aria-pressed="${S.method==='snowball'}" data-action="method" data-m="snowball">${t('order_snow')}</button><button class="chip ${S.method==='avalanche'?'on':''}" aria-pressed="${S.method==='avalanche'}" data-action="method" data-m="avalanche">${t('order_aval')}</button></div>`}
     ${cmp?`<p class="hint">${cmp}</p>`:''}
-    ${door('method-info',t('why_order_door'))}
+    ${cuoSolo?'':door('method-info',t('why_order_door'))}
     ${split.length?`<div class="eyebrow" style="margin-top:18px">${t('plan_split_h')}</div><div class="wz-rows">${split.map(x=>`<button class="wz-row wz-tap" data-action="dhist" data-id="${esc(x.d.id)}"><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):(w=>(w?w+' · ':'')+t('due_on',{day:ordDay(dueThisMonth(x.d))}))(x.clears?t('plan_split_zero'):payWord(x.d,x.amount))}</small></span><strong>${money(x.paid?x.paidTotal:x.amount)}</strong><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div><p class="hint">${t(splitKey,{total:money(splitSum),rest:money(B-splitSum),budget:money(B),n:split.length})}</p>`:''}
     <div class="btnrow col"><button class="btn soft" data-action="budget">${t('change_budget')}</button><button class="btn" data-action="whatif">${t('whatif')}</button></div>${needsPlan()?'':`<div class="btnrow"><button class="btn soft wide" data-action="wiz-open">${t('wz_redo')}</button></div>`}</section>
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
