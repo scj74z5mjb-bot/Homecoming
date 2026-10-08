@@ -73,15 +73,31 @@ JS_BOTONES = '''() => { const out = [], n = { total: 0 };
     if (r.width < 43.99 || r.height < 43.99) out.push((e.id || e.className || e.tagName) + ' ' + Math.round(r.width * 10) / 10 + 'x' + Math.round(r.height * 10) / 10); });
   return { bad: out, total: n.total }; }'''
 
-JS_CAJAS = '''() => { const bad = [], n = { total: 0, minfs: 99 };
+JS_CAJAS = '''() => { const bad = [], n = { total: 0, minfs: 99, dentro: 0, fuera: 0 };
   document.querySelectorAll('.dev .box').forEach(b => { if (!b.offsetWidth) return; n.total++;
+    const bl = b.firstElementChild; if (!bl || !bl.classList.contains('bl')) { bad.push(b.dataset.box + ' sin nombre'); return; }
     const s = parseFloat(b.closest('.dev').getAttribute('data-s'));
-    const fs = parseFloat(getComputedStyle(b).fontSize) * s; n.minfs = Math.min(n.minfs, fs);
+    const fs = parseFloat(getComputedStyle(bl).fontSize) * s; n.minfs = Math.min(n.minfs, fs);
     if (fs < 11.95) bad.push(b.dataset.box + ' letra ' + fs.toFixed(2) + ' px');
-    const tn = Array.prototype.find.call(b.childNodes, x => x.nodeType === 3);
-    if (tn) { const rg = document.createRange(); rg.selectNodeContents(tn); const rr = rg.getBoundingClientRect(), br = b.getBoundingClientRect(), tol = 1.5;
-      if (rr.left < br.left - tol || rr.right > br.right + tol || rr.top < br.top - tol || rr.bottom > br.bottom + tol) bad.push(b.dataset.box + ' texto fuera de la caja'); } });
-  return { bad, total: n.total, minfs: n.minfs }; }'''
+    const br = b.getBoundingClientRect(), lr = bl.getBoundingClientRect(), tol = 1.5;
+    if (!b.classList.contains('lo')) { n.dentro++;
+      if (lr.left < br.left - tol || lr.right > br.right + tol || lr.top < br.top - tol || lr.bottom > br.bottom + tol) bad.push(b.dataset.box + ': el nombre va adentro y se sale de la caja'); }
+    else { n.fuera++;
+      if (Math.abs(lr.bottom - br.top) > 3 || lr.left > br.right || lr.right < br.left) bad.push(b.dataset.box + ': el nombre va afuera y no queda pegado a la caja'); } });
+  return { bad, total: n.total, minfs: n.minfs, dentro: n.dentro, fuera: n.fuera }; }'''
+
+JS_TAMANOS = '''() => { const out = { bad: [], cars: [] };
+  document.querySelectorAll('.dev .scene').forEach(sc => { const car = sc.querySelector('[data-e="car"]'); if (!car) return;
+    const sw = sc.getBoundingClientRect().width, cw = car.getBoundingClientRect().width, r = cw / sw; out.cars.push(Math.round(r * 1000) / 1000);
+    if (Math.abs(r - 0.2) > 0.03) out.bad.push('carrito ' + (r * 100).toFixed(1) + ' % de la escena');
+    ['bird', 'tucan', 'sloth'].forEach(k => { const e = sc.querySelector('[data-e="' + k + '"]'); if (e && e.getBoundingClientRect().width >= cw * 0.5) out.bad.push(k + ' mide ' + (e.getBoundingClientRect().width / cw * 100).toFixed(0) + ' % del carrito'); });
+    ['dog', 'bike'].forEach(k => { const e = sc.querySelector('[data-e="' + k + '"]'); if (e && e.getBoundingClientRect().width >= cw) out.bad.push(k + ' es igual o más grande que el carrito'); }); });
+  return out; }'''
+
+JS_JERGA = '''() => { const re = /(--[a-z]|#[0-9a-f]{3,8}\\b|\\btoken\\b|\\bcss\\b|opacidad|accent|\\bhex\\b)/i, bad = [], raiz = document.querySelector('.wrap');
+  const m = raiz.innerText.match(re); if (m) bad.push('texto: ' + m[0]);
+  raiz.querySelectorAll('[title],[aria-label]').forEach(e => { const v = (e.getAttribute('title') || '') + ' ' + (e.getAttribute('aria-label') || ''); const m2 = v.match(re); if (m2) bad.push('atributo: ' + m2[0] + ' en ' + v.slice(0, 60)); });
+  return bad; }'''
 
 JS_MARCO = '''() => { const bad = []; document.querySelectorAll('.ph-fit').forEach(f => { const m = f.closest('.ph-bez').getBoundingClientRect(), r = f.getBoundingClientRect();
   if (r.right > m.right - 7.5 || r.left < m.left + 7.5 || r.right > innerWidth - 0.5) bad.push(Math.round(r.left) + '..' + Math.round(r.right) + ' en ' + Math.round(m.left) + '..' + Math.round(m.right)); }); return bad; }'''
@@ -145,9 +161,12 @@ def p_estaticas(pg, errs, w, tema, F):
     if m:
         F['marco'].append(f'{w}/{tema}: el teléfono se sale de su marco: {m[:4]}')
     c = pg.evaluate(JS_CAJAS)
-    if c['bad'] or c['total'] < 8:
-        F['cajas'].append(f'{w}/{tema}: {c["total"]} cajas; {c["bad"]}')
-    F['_info'].append(f'{w}/{tema}: {b["total"]} controles de 44 o más, {c["total"]} cajas punteadas, letra mínima {c["minfs"]:.2f} px')
+    if c['bad'] or c['total'] < 8 or c['fuera'] < 3 or c['dentro'] < 3:
+        F['cajas'].append(f'{w}/{tema}: {c["total"]} cajas ({c["dentro"]} con el nombre adentro, {c["fuera"]} afuera); {c["bad"]}')
+    z = pg.evaluate(JS_TAMANOS)
+    if z['bad'] or not z['cars']:
+        F['tamanos'].append(f'{w}/{tema}: {z["bad"]}; carritos {z["cars"]}')
+    F['_info'].append(f'{w}/{tema}: {b["total"]} controles de 44 o más, {c["total"]} cajas punteadas ({c["dentro"]} con el nombre adentro, {c["fuera"]} pegado afuera), letra mínima {c["minfs"]:.2f} px; carrito = {min(z["cars"])*100:.1f}-{max(z["cars"])*100:.1f} % de la escena')
 
 
 def p_tema(pg, tema, F):
@@ -252,6 +271,7 @@ def p_eventos(pg, tema, F, info):
         sel = f'[data-q="{6 if i == idx else 7}"] .scene [data-e="{k}"]'
         sel = '#q6 .opt[data-v="b"] .scene [data-e="%s"]' % k if i == idx else '#q7 .scene [data-e="%s"]' % k
         ir(pg, '#q6 .opt[data-v="b"] .ph' if i == idx else '#q7 .ph')
+        pg.wait_for_function('i => bv.scenes[i].started', arg=i)
         pg.wait_for_timeout(250)
         pg.evaluate('([i,k]) => { bv.fire(i, k).catch(() => {}); }', [i, k])
         t = {'bird': [200, 900, 1700], 'curtain': [350, 800, 1300], 'dog': [800, 2500, 4500], 'tucan': [400, 1500, 2600],
@@ -269,20 +289,6 @@ def p_eventos(pg, tema, F, info):
     if abs(m[1]['x'] - m[0]['x']) < 2:
         F['eventos_se_mueven'].append(f'la nube no se mueve: {m}')
     info.append(f'nube x: {m[0]["x"]} → {m[1]["x"]} en 3 s')
-    # el programador: nunca lo mismo dos veces seguidas, nunca dos grandes seguidos
-    r = pg.evaluate('''() => { const s = bv.scenes.find(x => x.q === 7); const out = { bad: [], vistos: {} };
-      for (const modo of ['day', 'night']) { s.root.closest('.dev').setAttribute('data-mode', modo);
-        s.things = ['bird','cloud','bike','dog','curtain','luz','truck','tucan','sloth','cart','pura'];
-        s.prev = null; s.prevBig = false;
-        for (let i = 0; i < 600; i++) { const k = s.pick(); if (!k) { out.bad.push('nada ' + modo); break; }
-          if (k === s.prev) out.bad.push('repite ' + k); if (s.prevBig && bv.BIG[k]) out.bad.push('dos grandes ' + s.prev + ' ' + k);
-          if (k === 'bike' && modo === 'night') out.bad.push('bici de noche'); if (k === 'luz' && modo === 'day') out.bad.push('luz de día');
-          out.vistos[k] = (out.vistos[k] || 0) + 1; s.prev = k; s.prevBig = !!bv.BIG[k]; } }
-      return out; }''')
-    if r['bad'] or len(r['vistos']) < 9:
-        F['programador'].append(f'reglas del loop: {r["bad"][:5]}; cosas distintas: {sorted(r["vistos"])}')
-    info.append('programador: 1200 elecciones, ' + str(len(r['vistos'])) + ' cosas distintas, sin repetir ni dos grandes seguidas')
-    pg.evaluate('() => { const s = bv.scenes.find(x => x.q === 7); s.root.closest(".dev").setAttribute("data-mode", "' + ('day' if dia else 'night') + '"); s.things = ["bird","cloud","curtain","luz","bike","dog"]; }')
 
 
 def p_q4(pg, F, info):
@@ -302,6 +308,9 @@ def p_q4(pg, F, info):
         info.append(f'4{v}: logo opacidad {ops}, escala de la escena {escalas}')
         if not (ops[0] < 0.1 and ops[2] > 0.9):
             F['q4'].append(f'4{v}: el logo debería aparecer al final: {ops}')
+        puerta = float(muestra(pg, base + '[data-e="door"]', [0])[0]['op'])
+        if puerta < 0.99:
+            F['q4'].append(f'4{v}: la puerta abierta debería quedar al final: {puerta}')
         if v == 'a' and max(escalas) > 1.001:
             F['q4'].append(f'4a no debería acercarse: {escalas}')
         if v == 'b' and not (max(escalas) > 1.5):
@@ -353,15 +362,145 @@ def p_quieto(pg, F, info):
         vivos = [v for v in vivos if v != 'luz']   # de noche la ventana ya está encendida: es el cuadro final
     if vivos:
         F['reducir_movimiento'].append(f'quedaron cosas visibles del loop con el movimiento reducido: {vivos}')
-    # pregunta 4: cuadro final con la puerta y el logo, sin acercamiento
+    p_cuadros_finales(pg, F, info, 'reducir movimiento (sistema)')
+
+
+def op(pg, sel):
+    return float(pg.evaluate('s => getComputedStyle(document.querySelector(s)).opacity', sel))
+
+
+def p_cuadros_finales(pg, F, info, quien):
+    """Cuadro final de cada opción cuando todo está quieto: 3a con la ventana encendida, 4a con la puerta abierta y el logo, 4b acercada y con el logo."""
+    ir(pg, '#q3')
+    pg.wait_for_timeout(900)
+    va, vb = op(pg, '#q3 .opt[data-v="a"] [data-e="luz"]'), op(pg, '#q3 .opt[data-v="b"] [data-e="luz"]')
+    if va < 0.99 or vb > 0.01:
+        F['reducir_movimiento'].append(f'{quien}: 3a debería tener la ventana encendida ({va}) y 3b no ({vb})')
     ir(pg, '#q4')
-    repetir(pg, 4)
-    pg.wait_for_timeout(400)
-    lg = muestra(pg, '#q4 .opt[data-v="b"] [data-e="logo"]', [300])
-    tr = muestra(pg, '#q4 .opt[data-v="b"] .scene', [300])[0]['tr']
-    if float(lg[0]['op']) < 0.99 or tr not in ('none', 'matrix(1, 0, 0, 1, 0, 0)'):
-        F['reducir_movimiento'].append(f'4b con el movimiento reducido: logo {lg[0]["op"]}, escena {tr}')
-    info.append(f'reducir movimiento: 4b logo {lg[0]["op"]} sin acercamiento ({tr})')
+    pg.wait_for_timeout(900)
+    for v in 'ab':
+        base = f'#q4 .opt[data-v="{v}"] '
+        logo, puerta = op(pg, base + '[data-e="logo"]'), op(pg, base + '[data-e="door"]')
+        tr = pg.evaluate('s => getComputedStyle(document.querySelector(s)).transform', base + '.scene')
+        esc = 1.0 if tr == 'none' else float(tr.split('(')[1].split(',')[0])
+        if logo < 0.99 or puerta < 0.99:
+            F['reducir_movimiento'].append(f'{quien}: 4{v} sin el logo ({logo}) o sin la puerta abierta ({puerta})')
+        if (v == 'a' and esc > 1.001) or (v == 'b' and esc < 1.5):
+            F['reducir_movimiento'].append(f'{quien}: 4{v} con escala {esc} (4a sin acercamiento, 4b acercada a la puerta)')
+        info.append(f'{quien}: 4{v} logo {logo}, puerta {puerta}, escala {esc}')
+    info.append(f'{quien}: 3a ventana {va}, 3b ventana {vb}')
+
+
+def p_quieto_chk(pg, F, info):
+    """«Ver quieto» de la página (sin cambiar el ajuste del sistema): mismos cuadros finales, y al apagarlo todo vuelve a moverse."""
+    pg.evaluate('document.getElementById("rmchk").click()')
+    pg.wait_for_timeout(300)
+    p_cuadros_finales(pg, F, info, '«Ver quieto»')
+    ir(pg, '#q2')
+    repetir(pg, 2)
+    xs = [r['x'] for r in muestra(pg, '#q2 .opt[data-v="a"] [data-e="car"]', [250, 1500])]
+    if max(xs) - min(xs) > 0.6:
+        F['reducir_movimiento'].append(f'«Ver quieto»: el carrito se mueve: {xs}')
+    pg.evaluate('document.getElementById("rmchk").click()')
+    pg.wait_for_timeout(300)
+    repetir(pg, 2)
+    xs = [r['x'] for r in muestra(pg, '#q2 .opt[data-v="a"] [data-e="car"]', [700, 1500])]
+    if not xs[1] > xs[0] + 3:
+        F['reducir_movimiento'].append(f'al apagar «Ver quieto» el carrito no vuelve a moverse: {xs}')
+
+
+def p_textos(pg, F, info):
+    t = pg.evaluate('''() => { const q = n => document.querySelector('#q' + n); const g = (n, s) => { const e = q(n).querySelector(s); return e ? e.innerText.trim() : ''; };
+      return { q1nota: g(1, '#q1nota'), q3top: g(3, '.alerta'), q4extra: g(4, '.rec2'), q5b: g(5, '.opt[data-v="b"] .line'), q5rec: g(5, '.rec'),
+        q5sky: !!q(5).querySelector('.opt[data-v="b"] [data-box="cielo \u00b7 lo pinta ChatGPT"]'), q5skyA: !!q(5).querySelector('.opt[data-v="a"] [data-e="sky"]'),
+        q6a: g(6, '.opt[data-v="a"] .line'), q6note: g(6, '.note'), fast: g(6, '[data-fast]'), fastp: q(6).querySelector('[data-fast]').getAttribute('aria-pressed'), fast7: !!q(7).querySelector('[data-fast]') }; }''')
+    # lo que se pasa a 320, medido aparte de la página
+    pg.click('#wseg button[data-w="320"]')
+    pg.wait_for_timeout(250)
+    dev = pg.locator('#q1 .opt[data-v="a"] .dev').bounding_box()
+    btn = pg.locator('#q1 .opt[data-v="a"] .btn.start').bounding_box()
+    s = float(pg.get_attribute('#q1 .opt[data-v="a"] .dev', 'data-s'))
+    sobre = round((btn['y'] + btn['height'] - dev['y']) / s - ALTOS[320])
+    pg.click('#wseg button[data-w="390"]')
+    esp1 = f'Las tres caben igual: solo cambia qué tan grande se ve la casa. Los {sobre} px que se pasan a 320 ya pasan hoy.'
+    pedidos = [
+        ('1', t['q1nota'] == esp1, f'{t["q1nota"]!r} y se esperaba {esp1!r}'),
+        ('3', 'Ojo: la casa de noche aprobada es el mismo archivo que la de día, así que acá de noche la casa se ve de día. Se lo pregunto aparte' in t['q3top'], t['q3top']),
+        ('4', '4b es lo que dice el encargo (la escena se acerca a la puerta). La 4a se recomienda por menos movimiento' in t['q4extra'], t['q4extra']),
+        ('5b', 'Cielo pintado por ChatGPT dentro de la escena (acá se ve con un color plano solo para mostrar el lugar)' in t['q5b'], t['q5b']),
+        ('5 recomendación', t['q5rec'] == 'Recomendada: que lo pinte ChatGPT. Ojo: los prompts piden fondo transparente; pintarlo sería una excepción.', t['q5rec']),
+        ('5 etiqueta del cielo', t['q5sky'] and not t['q5skyA'], f'cielo en 5b {t["q5sky"]}, en 5a {t["q5skyA"]}'),
+        ('6 corto', 'propuesta' in t['q6a'] and 'propuesta' in t['q6note'] and '8 a 16' in t['q6note'] and '30 a 60' in t['q6note'], t['q6a'] + ' | ' + t['q6note'][:160]),
+        ('6 botón', t['fast'] == 'Ver más rápido (×4)' and t['fastp'] == 'false' and t['fast7'], f'{t["fast"]!r}, pressed {t["fastp"]}, en la 7 {t["fast7"]}'),
+    ]
+    for nombre, ok, det in pedidos:
+        if not ok:
+            F['textos'].append(f'pregunta {nombre}: {det}')
+    jerga = pg.evaluate(JS_JERGA)
+    if jerga:
+        F['jerga'].append(str(jerga))
+    info.append(f'textos pedidos de la 1, 3, 4, 5 y 6 en su lugar; sin jerga en la página; «{t["q1nota"]}»')
+
+
+def p_programador(pg, F, info):
+    """Los tiempos del informe, simulados una hora de loop por modo (sin esperar): chicas 8-16 s, grandes 30-60 s, 6 s de calma, sin repetir ni dos grandes seguidas."""
+    r = pg.evaluate('''() => { const todas = ['bird','tucan','curtain','luz','pura','bike','dog','truck','cart','sloth']; const out = { bad: [], vistos: {}, n: {} };
+      for (const modo of ['day', 'night']) {
+        const s = new bv.Sched({ things: () => todas, avail: k => modo === 'day' ? k !== 'luz' : k !== 'bike' });
+        const evs = []; for (let i = 0; i < 1500; i++) { const ev = s.next(); if (!ev) { out.bad.push('nada ' + modo); break; } evs.push(ev); s.done(ev); }
+        let ps = null, pb = null; const si = [], bi = [];
+        evs.forEach((e, i) => { out.vistos[e.k] = (out.vistos[e.k] || 0) + 1;
+          if (i > 0) { const p = evs[i - 1]; if (e.k === p.k) out.bad.push('repite ' + e.k); if (e.big && p.big) out.bad.push('dos grandes ' + p.k + ' ' + e.k);
+            if (e.start - (p.start + p.dur) < 5999) out.bad.push('calma de ' + Math.round(e.start - (p.start + p.dur)) + ' ms'); }
+          if (e.big) { if (pb !== null) { const g = e.start - pb; if (g < 29999 || g > 75000) out.bad.push('grandes a ' + Math.round(g) + ' ms'); bi.push(g); } pb = e.start; if (e.dur < 4000 || e.dur > 6000) out.bad.push('duración grande ' + e.k + ' ' + e.dur); }
+          else { if (ps !== null) { const g = e.start - ps; if (g < 7999 || g > 30000) out.bad.push('chicas a ' + Math.round(g) + ' ms'); si.push(g); } ps = e.start; if (e.dur < 1000 || e.dur > 4000) out.bad.push('duración chica ' + e.k + ' ' + e.dur); }
+          if (e.k === 'bike' && modo === 'night') out.bad.push('bici de noche'); if (e.k === 'luz' && modo === 'day') out.bad.push('luz de día'); });
+        const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+        out.n[modo] = { chicas: Math.round(avg(si) / 100) / 10, grandes: Math.round(avg(bi) / 100) / 10, eventos: evs.length }; }
+      return out; }''')
+    d, n = r['n']['day'], r['n']['night']
+    medias = (11 <= d['chicas'] <= 18 and 40 <= d['grandes'] <= 56 and 11 <= n['chicas'] <= 18 and 40 <= n['grandes'] <= 56)   # 8-16 s da una media cerca de 12 más las esperas; 30-60 s, cerca de 45
+    if r['bad'] or len(r['vistos']) < 10 or not medias:
+        F['programador'].append(f'reglas del loop: {r["bad"][:5]}; cosas distintas: {sorted(r["vistos"])}; medias {r["n"]}')
+    info.append(f'programador (3000 eventos simulados): chicas cada {d["chicas"]}/{n["chicas"]} s, grandes cada {d["grandes"]}/{n["grandes"]} s (día/noche); sin repetir, sin dos grandes seguidas, 6 s de calma, {len(r["vistos"])} cosas distintas')
+
+
+def p_rapido(pg, F, info):
+    """«Ver más rápido (×4)»: apagado al abrir; prendido, el yigüirro (3,1 s) termina en menos de 1,5 s."""
+    ir(pg, '#q6 .opt[data-v="b"] .ph')
+    off = pg.get_attribute('#q6 [data-fast]', 'aria-pressed')
+    v0 = pg.evaluate('bv.scenes.filter(s => s.q === 6).map(s => s.speed)')
+    if off != 'false' or any(x != 1 for x in v0):
+        F['rapido'].append(f'al abrir debería estar apagado: {off}, velocidades {v0}')
+    idx = pg.evaluate('bv.scenes.findIndex(s => s.q === 6 && s.v === "b")')
+    pg.wait_for_function('i => bv.scenes[i].started', arg=idx)
+    pg.wait_for_timeout(200)
+    medir = '''async (sel) => { const el = document.querySelector(sel); const t0 = performance.now(); let alto = false;
+      while (performance.now() - t0 < 6000) { const o = parseFloat(getComputedStyle(el).opacity); if (o > 0.5) alto = true; if (alto && o < 0.05) return performance.now() - t0; await new Promise(r => setTimeout(r, 30)); } return null; }'''
+    sel = '#q6 .opt[data-v="b"] [data-e="bird"]'
+    pg.evaluate('([i]) => bv.scenes[i].reset()', [idx])
+    pg.evaluate('([i]) => { bv.fire(i, "bird").catch(() => {}); }', [idx])
+    normal = pg.evaluate(medir, sel)
+    pg.evaluate('([i]) => bv.scenes[i].reset()', [idx])
+    pg.click('#q6 [data-fast]')
+    pg.wait_for_timeout(200)
+    on = pg.get_attribute('#q6 [data-fast]', 'aria-pressed')
+    v1 = pg.evaluate('bv.scenes.filter(s => s.q === 6).map(s => s.speed)')
+    ir(pg, '#q6 .opt[data-v="b"] .ph')   # el botón queda arriba de la tarjeta: se vuelve a ver el teléfono para que no quede en pausa
+    pg.wait_for_function('i => !bv.scenes[i].paused', arg=idx)
+    pg.evaluate('([i]) => bv.scenes[i].reset()', [idx])
+    pg.evaluate('([i]) => { bv.fire(i, "bird").catch(() => {}); }', [idx])
+    rapido = pg.evaluate(medir, sel)
+    if on != 'true' or any(x != 4 for x in v1):
+        F['rapido'].append(f'prendido debería dar velocidad 4: {on}, {v1}')
+    if normal is None or rapido is None or not (normal > 2300 and rapido < 1500):
+        F['rapido'].append(f'el yigüirro tardó {normal} ms a velocidad normal y {rapido} ms a ×4 (esperado: más de 2300 y menos de 1500)')
+    pg.click('#q6 [data-fast]')
+    pg.wait_for_timeout(200)
+    v2 = pg.evaluate('bv.scenes.filter(s => s.q === 6).map(s => s.speed)')
+    if any(x != 1 for x in v2) or pg.get_attribute('#q6 [data-fast]', 'aria-pressed') != 'false':
+        F['rapido'].append(f'al apagarlo debería volver a 1: {v2}')
+    info.append(f'«Ver más rápido (×4)»: apagado al abrir; el yigüirro tarda {normal:.0f} ms normal y {rapido:.0f} ms a ×4')
 
 
 def p_respuestas(pg, F, info):
@@ -453,6 +592,10 @@ def correr(p, url, navegador, F, filas, info, completo=True):
                 p_eventos(pg, tema, F, info)
                 p_q4(pg, F, info)
                 p_camino(pg, F, info)
+                p_textos(pg, F, info)
+                p_programador(pg, F, info)
+                p_rapido(pg, F, info)
+                p_quieto_chk(pg, F, info)
                 p_respuestas(pg, F, info)
             if errs:
                 F['consola'].append(f'{w}/{tema}: {errs[:4]}')
@@ -471,7 +614,7 @@ def correr(p, url, navegador, F, filas, info, completo=True):
 def nuevo():
     return {k: [] for k in ('desborde', 'botones', 'cajas', 'tema', 'q1_consistencia', 'q1_empezar', 'carrito_se_mueve', 'carrito_lugar',
                             'faros', 'eventos_se_mueven', 'programador', 'q4', 'reducir_movimiento', 'respuestas', 'copiar', 'copiar_respaldo',
-                            'consola', 'fidelidad', 'marco', 'persistencia', '_info')}
+                            'consola', 'fidelidad', 'marco', 'persistencia', 'tamanos', 'textos', 'jerga', 'rapido', '_info')}
 
 
 def fidelidad(p, url, navegador, F, info):
@@ -521,7 +664,18 @@ SABOTAJES = [
     ('fondo_ignorado', 'el fondo no sigue al tema', {'css': 'body{background:#fff!important}'}, ['tema']),
     ('fidelidad_rota', 'la bienvenida de la maqueta no se parece a la real', {'html': ('.dev .btn{width:100%}', '.dev .btn{width:100%}.dev .lead{font-size:1.2rem!important}')}, ['fidelidad']),
     ('tabla_mal', 'la tabla de la pregunta 1 mide mal', {'html': ('res[w][c]=Math.round(b*10)/10;', 'res[w][c]=Math.round(b*10)/10+50;')}, ['q1_consistencia']),
-    ('programador_malo', 'el programador puede repetir la misma cosa', {'html': ('var c=pool.filter(function(k){return k!==self.prev;});', 'var c=pool.slice();')}, ['programador']),
+    ('programador_malo', 'el programador puede repetir la misma cosa', {'html': ('k!==self.prev', 'true')}, ['programador']),
+    ('tiempos_malos', 'las cosas chicas pasan cada 1-2 s en vez de cada 8-16 s', {'html': ('rnd(8000,16000)', 'rnd(1000,2000)')}, ['programador']),
+    ('caja_inflada', 'las cajas vuelven al tamaño mínimo de antes', {'css': '.dev .box{min-width:calc(66px*var(--inv,1))!important;min-height:calc(35px*var(--inv,1))!important}'}, ['tamanos']),
+    ('nombre_lejos', 'el nombre de afuera se separa de su caja', {'css': '.dev .box.lo > .bl{bottom:auto!important;top:180%!important}'}, ['cajas']),
+    ('rm_ventana', 'con el movimiento reducido 3a no enciende la ventana', {'html': ("F(this.e('luz'),{opacity:1});this.lit=true;", 'this.lit=true;')}, ['reducir_movimiento']),
+    ('rm_logo', 'con el movimiento reducido 4a y 4b no muestran el logo', {'html': ("F(this.root.closest('.zoomclip').querySelector('.logo-ov'),{opacity:1});", '')}, ['reducir_movimiento']),
+    ('rm_sin_acercar', 'con el movimiento reducido 4b no queda acercada', {'html': ("var z=cfg.q4==='b'?'scale(2.6)':'none';", "var z='none';")}, ['reducir_movimiento']),
+    ('texto_q1', 'el texto de la pregunta 1 dice otra cosa', {'html': ('Las tres caben igual', 'Las tres cambian')}, ['textos']),
+    ('texto_q4', 'falta la línea de la pregunta 4', {'html': ('4b es lo que dice el encargo', '4a es lo que dice el encargo')}, ['textos']),
+    ('texto_q5', 'la 5 recomienda otra cosa', {'html': ('Recomendada: que lo pinte ChatGPT.', 'Recomiendo la 5b: asi no se abre la duda.')}, ['textos']),
+    ('jerga', 'se cuela un nombre de código en un texto', {'html': ('El acercamiento usa la casa aprobada real.', 'El acercamiento usa la casa aprobada real (--accent-soft).')}, ['jerga']),
+    ('rapido_roto', 'el botón ×4 no acelera nada', {'html': ('o.duration=o.duration/this.speed', 'o.duration=o.duration')}, ['rapido']),
     ('sin_respaldo_de_copia', 'si falla el portapapeles no se selecciona el texto', {'html': ('function manual(){out.focus();out.select();try{out.setSelectionRange(0,t.length);}catch(e){}', 'function manual(){')}, ['copiar_respaldo']),
 ]
 
@@ -544,10 +698,10 @@ def sabotear(p, srv, navegador, solo=None):
         F, filas, info = nuevo(), [], []
         # corrida completa en un solo ancho/tema por sabotaje, lo justo para activar la prueba que tiene que fallar
         tema = 'light'
-        w = 320 if nombre in ('desborde', 'boton_chico', 'letra_chica', 'veredicto_falso') else 390
-        ctx, pg, errs = abrir(p, url, w, tema, rm=(nombre == 'ignora_reducir'), init=mod.get('init'), css=mod.get('css'), navegador=navegador)
+        w = 320 if nombre in ('desborde', 'boton_chico', 'letra_chica', 'veredicto_falso', 'nombre_lejos') else 390
+        ctx, pg, errs = abrir(p, url, w, tema, rm=(nombre in ('ignora_reducir', 'rm_ventana', 'rm_logo', 'rm_sin_acercar')), init=mod.get('init'), css=mod.get('css'), navegador=navegador)
         try:
-            if nombre in ('desborde', 'boton_chico', 'letra_chica', 'marco_roto'):
+            if nombre in ('desborde', 'boton_chico', 'letra_chica', 'marco_roto', 'caja_inflada', 'nombre_lejos'):
                 p_estaticas(pg, errs, w, tema, F)
             elif nombre == 'error_consola':
                 pg.wait_for_timeout(500)
@@ -557,16 +711,20 @@ def sabotear(p, srv, navegador, solo=None):
                 p_carrito(pg, tema, F, info)
                 p_eventos(pg, tema, F, info)
                 p_q4(pg, F, info)
-            elif nombre == 'ignora_reducir':
+            elif nombre in ('ignora_reducir', 'rm_ventana', 'rm_logo', 'rm_sin_acercar'):
                 p_quieto(pg, F, info)
+            elif nombre in ('texto_q1', 'texto_q4', 'texto_q5', 'jerga'):
+                p_textos(pg, F, info)
+            elif nombre == 'rapido_roto':
+                p_rapido(pg, F, info)
             elif nombre in ('texto_mal', 'sin_guardar', 'copiar_mal'):
                 p_respuestas(pg, F, info)
             elif nombre == 'fondo_ignorado':
                 p_tema(pg, tema, F)
             elif nombre == 'fidelidad_rota':
                 fidelidad(p, url, navegador, F, info)
-            elif nombre == 'programador_malo':
-                p_eventos(pg, tema, F, info)
+            elif nombre in ('programador_malo', 'tiempos_malos'):
+                p_programador(pg, F, info)
             elif nombre == 'sin_respaldo_de_copia':
                 ctx.close()
                 p_copiar_falla(p, url, F, info, navegador)
@@ -620,6 +778,11 @@ def capturas(p, url, navegador, destino):
             pg.evaluate('document.querySelector(\'.pick[data-q="1"][data-v="b"]\').click();document.querySelector(\'.pick[data-q="2"][data-v="a"]\').click();document.getElementById("q7ok").click()')
             ir(pg, '#sum')
             pg.locator('#sum').screenshot(path=os.path.join(destino, f'resumen-{w}-{"dia" if tema == "light" else "noche"}.png'))
+            pg.evaluate('document.getElementById("rmchk").click()')
+            for q in (3, 4):
+                ir(pg, f'#q{q}')
+                pg.wait_for_timeout(900)
+                pg.locator(f'#q{q}').screenshot(path=os.path.join(destino, f'q{q}-quieto-{w}-{"dia" if tema == "light" else "noche"}.png'))
             ctx.close()
     return n
 
