@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Saca de la maqueta N (el lenguaje de diseño que Wilmer ya aprobó, LENGUAJE.md) solo las reglas de CSS que la página
-# necesita encima de la v7.60: la franja del arte, las cajitas 2 x 2, las barras de 18 px, el «Ya pagué» en
-# albaricoque y las flechitas de las tarjetas. Se corre una vez; lo que sale (lenguaje.css) es lo que se guarda.
+# necesita encima de la v7.60: la franja del arte, las cajitas 2 x 2, las barras de 18 px, la fila del «?»
+# y las flechitas de las tarjetas. («Ya pagué» en albaricoque lo pone la página, porque es una de las decisiones.) Se corre una vez; lo que sale (lenguaje.css) es lo que se guarda.
 #
 #   python extraer_lenguaje.py --v760 presu-v760.sinwebp.html --maqN maq-N/index.sinwebp.html
 #
@@ -25,7 +25,7 @@ PREFIJOS = (
     '.e3-hero{', '.e3-hero .', '.e3-hero.e3-mesa',                              # la franja
     '.e1-duo', '.mini ', 'button.mini', '#sheet .e1-duo', '#sheet .sh-duo',                          # las cajitas
     '.bar.thick', '.ach .steps-count .bar',                                                         # barras de 18 px
-    '#payList .btn.soft{', '#sheet [data-action=pay-confirm]',                                       # «Ya pagué» en albaricoque
+    '.lst{', '.lrow', '.lico', '.lt{', '.ltt{', '.lt small{',                                       # la fila «¿Cómo funciona…?» con el «?»
     '#jarHero .door{', 'h1+.jar-hero', '.e1-row', '.e1-endrow',                                      # flechitas y márgenes
 )
 sal = []

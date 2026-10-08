@@ -18,6 +18,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--app', required=True)
 ap.add_argument('--pro', required=True)
 ap.add_argument('--salida', default=os.path.join(AQUI, 'datos-app.json'))
+ap.add_argument('--maqN', default=None, help='copia de la app de la maqueta N (lenguaje aprobado): de ahí salen la fila «¿Cómo funciona…?» al final y las frases que la v7.60 todavía no trae')
+ap.add_argument('--dic', default=None, help='dónde guardar el diccionario en español (v7.60 y maqueta N)')
 args = ap.parse_args()
 
 JS_LIMPIAR = r'''
@@ -104,6 +106,11 @@ with sync_playwright() as p:
     pg.locator('#payOrder button[data-action="month"]').first.click(); pg.wait_for_timeout(900)
     out['frag']['sheetMes'] = pg.evaluate("()=>__limpiar(document.querySelector('#sheetBody'))")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    pg.evaluate("()=>{shEss()}"); pg.wait_for_timeout(700)
+    out['frag']['sheetEss'] = pg.evaluate("()=>__limpiar(document.querySelector('#sheetBody'))")
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    out['frag']['tourTop'] = pg.evaluate("()=>__limpiar(document.querySelector('#view .door.how'))")
+    out['titulos'] = {'plata': pg.evaluate("()=>document.querySelector('#view h1').textContent"), 'plataLead': pg.evaluate("()=>document.querySelector('#view .lead').textContent")}
     pg.evaluate("()=>{tab='progress';render();}"); pg.wait_for_timeout(1500)
     for k, sel in (('jarHero', '#jarHero'), ('stkCard', '#stkCard'), ('paysCard', '#paysCard')):
         out['frag'][k] = pg.evaluate("(s)=>__limpiar(document.querySelector(s))", sel)
@@ -111,6 +118,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{shWay();}"); pg.wait_for_timeout(700)
     out['frag']['sheetWay'] = pg.evaluate("()=>__limpiar(document.querySelector('#sheetBody'))")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    out['titulos']['progreso'] = pg.evaluate("()=>document.querySelector('#view h1').textContent")
     out['val'] = pg.evaluate(JS_VALORES)
     # el aguinaldo (si el ejemplo lo trae) y el nombre de la deuda mayor
     out['val']['agui'] = pg.evaluate("()=>S.aguinaldo||0")
@@ -138,6 +146,19 @@ with sync_playwright() as p:
     out['frag_tight']['tip'] = pg.evaluate("()=>{const e=document.querySelector('#mnShortTip');return e?e.textContent:''}")
     out['val_tight'] = pg.evaluate("()=>{const p=monthParts();return {left:money(freeCash()),leftN:freeCash(),inc:money(p.inc),ess:money(p.ess),debt:money(p.debt),fund:p.fund,yr:p.yr,essN:p.ess,debtN:p.debt,incN:p.inc}}")
     out['usadas'] = sorted(set(out['usadas']) | set(pg.evaluate("()=>__usadas()")))
+    # el diccionario en español (v7.60) y, si se da, el de la maqueta N (lenguaje aprobado, todavía sin construir)
+    dic = {'v760': pg.evaluate("()=>I18N.es")}
+    if args.maqN:
+        pg.goto('file://' + os.path.abspath(args.maqN)); pg.wait_for_timeout(800)
+        dic['maqN'] = pg.evaluate("()=>I18N.es")
+        pg.evaluate("""()=>{loadDemo('base');S.lang='es';S.theme='light';S.toured=true;S.tips={money:true,savings:true,progress:true,debts:true,today:true};S.nameAsked=true;save(true);}""")
+        pg.reload(); pg.wait_for_timeout(900)
+        pg.evaluate(JS_LIMPIAR)
+        pg.evaluate("()=>{tab='savings';render();}"); pg.wait_for_timeout(1200)
+        out['frag']['tourEnd'] = pg.evaluate("()=>__limpiar(document.querySelector('#view .e1-endrow'))")
+    out['usadas'] = sorted(set(out['usadas']) | set(pg.evaluate("()=>__usadas()")))
+    if args.dic:
+        json.dump(dic, open(args.dic, 'w', encoding='utf-8'), ensure_ascii=False)
     b.close()
 
 # nunca queda una línea de imagen en base64 en el archivo
