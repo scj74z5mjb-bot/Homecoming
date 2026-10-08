@@ -322,6 +322,8 @@ function build(){
   });
   $('#nav').innerHTML=nav;
   $('#secs').innerHTML=h;
+  /* los teléfonos son dibujos: nada de adentro se alcanza con el teclado (Safari viejo no entiende «inert») */
+  $$('.dev button,.dev a,.dev input,.dev select,.dev textarea').forEach(function(e){e.setAttribute('tabindex','-1');});
   $('#foot').textContent=DEC.pie||'';
   paintAntes();
   paintArt();

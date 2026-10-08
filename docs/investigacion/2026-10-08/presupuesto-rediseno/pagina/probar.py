@@ -33,6 +33,7 @@ ap.add_argument('--pro', default=None)
 ap.add_argument('--capturas', default=None)
 ap.add_argument('--sin-sabotaje', action='store_true')
 ap.add_argument('--solo', default=None)
+ap.add_argument('--sab', default=None, help='correr solo el sabotaje de esa prueba')
 ap.add_argument('--app', default=None, help='la app v7.60 completa (para el sabotaje que reconstruye la página)')
 ap.add_argument('--datos', default=None)
 ap.add_argument('--imagenes-extra', default=None)
@@ -437,8 +438,9 @@ class Corrida:
             malas.append('después de recargar quedó %s' % ch)
         # un valor viejo o roto no tumba la página
         pg.evaluate("()=>localStorage.setItem('homecoming.presu-decisiones.v1','{\"3\":\"9z\",\"99\":\"1a\",\"x\":1}')"); pg.reload(); pg.wait_for_timeout(700)
-        if pg.evaluate("()=>window.__presu.choice()") != {}:
-            malas.append('un valor roto en localStorage se aplicó')
+        v = pg.evaluate("()=>window.__presu?window.__presu.choice():'la página no arrancó'")
+        if v != {}:
+            malas.append('un valor roto en localStorage se aplicó o tumbó la página: %r' % (v,))
         ctx.close()
         ctx, pg, errs = self.pagina(b, 390, 'dia', almacenamiento=False)
         pg.locator('.p-opt[data-code="2a"] .p-pick').evaluate("e=>{e.scrollIntoView({block:'center'});e.click()}")
@@ -582,10 +584,14 @@ def sabotajes(base_txt, dec_path, run0, b):
         ('informe', 'falta la opción 7c', None, lambda d: d['decisiones'][6]['opciones'].pop()),
         ('limpio', 'una tachadura del informe en una línea', None, lambda d: d['decisiones'][0]['opciones'][0].__setitem__('linea', '~~Como está~~ Como 6l R [corregido tras la revisión]')),
         ('textos', '6b sin la marca «Cambia texto»', None, lambda d: d['decisiones'][5]['opciones'][1].__setitem__('cambia', False)),
+        ('contrato', 'un <body> que el visor no quiere', lambda t: '<body>' + t, None),
+        ('almacenamiento', 'lo recordado se aplica sin revisar', lambda t: t.replace("if(decOf(n)&&op&&op.c.indexOf(String(n))===0)choice[n]=o[k];", "choice[n]=o[k];"), None),
         ('cuentas', 'un monto de 2b que no cuadra', lambda t: t.replace('"salidaN":1408708', '"salidaN":1408000').replace('"salida":"\\u20a11,408,708"', '"salida":"\\u20a11,408,000"'), None),
     ]
     out = {}
     for prueba, que, f_html, f_dec in casos:
+        if args.sab and prueba != args.sab:
+            continue
         tmpdir = tempfile.mkdtemp(prefix='presu-sab-')
         html = base_txt
         dpath = dec_path
@@ -640,7 +646,7 @@ def main():
             if args.capturas:
                 capturas(run, b, args.capturas)
                 print('capturas en ' + args.capturas)
-            if not args.sin_sabotaje and not args.solo:
+            if not args.sin_sabotaje and (not args.solo or args.sab):
                 sab = sabotajes(run.txt, args.decisiones, run, b)
                 print('== sabotajes: cada prueba tiene que fallar')
                 for n, (vio, det) in sab.items():
