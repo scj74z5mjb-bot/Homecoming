@@ -1,6 +1,14 @@
 # Encargo: rediseño del presupuesto (8 oct 2026)
 
-**Estado:** en planeamiento. Faltan las respuestas de Wilmer a las preguntas de abajo. No se lanzó ningún agente.
+**Estado:** respuestas de Wilmer recibidas (8 oct, en la ventanita de preguntas). Research lanzado.
+
+## Respuestas de Wilmer (8 oct)
+1. **Alcance:** «Todo, con el PRO aparte».
+2. **Equipo:** «4 del grande + síntesis» (y una revisión).
+3. **Entregable:** «Página + maqueta final».
+4. **Progreso:** primero preguntó: «Será buena idea de meterlo en este Research el gasto va a ser el mismo no si lo dejo. Aparte». Se le explicó que meterlo cuesta un poco menos que hacerlo aparte y queda coherente con el presupuesto. Eligió «Sí, quinto frente chico».
+5. **Guardar elecciones:** «Solo copiar».
+6. **Otros chats:** «Creo que todo está en el repo, una barridita no queda mal para que revises y pues a empezar por fuera». El frente 1 barre todas las ramas.
 
 ## Lo que pidió Wilmer, con sus palabras
 8 oct, 17:53:
