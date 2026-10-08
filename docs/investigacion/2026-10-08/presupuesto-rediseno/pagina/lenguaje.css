@@ -1,0 +1,36 @@
+/* Lenguaje de diseño aprobado por Wilmer (LENGUAJE.md), sacado de la maqueta N con extraer_lenguaje.py.
+   No es la app: es lo que la v7.60 todavía no trae. Solo tokens que ya existen. */
+#payList .btn.soft{background:var(--apricot);color:var(--on-apricot);border-color:transparent}
+#jarHero .door{margin-top:12px;padding-right:4px} /* I · la tarjeta del tarrito deja 1 + 18; con 4 más, la flechita termina en 347 como las demás (a 390) */
+#view[data-tab="today"] .card,#view[data-tab="debts"] .card,#view[data-tab="savings"] .card{border-color:transparent}
+.e3-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hero);border:0;padding:0}
+.e3-hero .e3-art{position:absolute;top:0;left:-9%;width:118%;margin-top:-36%;z-index:-1;display:block;pointer-events:none;will-change:transform}
+.e3-hero .e3-art img,.e3-hero .e3-art svg{display:block;width:100%;height:auto}
+.e3-hero .e3-art:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 54%,var(--hero) 69%);background:linear-gradient(to bottom,transparent 54%,color-mix(in srgb,var(--hero) 100%,transparent) 69%)}
+.e3-hero .e3-body{padding:26% 23px 18px 22px} /* I · 23 a la derecha: las tarjetas con borde dejan 1 + 22; así «Ver los 3 pagos del mes ›» termina en 347 como las demás flechitas */
+.e3-hero .eyebrow{color:var(--cta);margin-bottom:2px}
+.e3-hero .big{font-size:min(3.5rem,14.4vw);line-height:1.15;letter-spacing:-.045em;margin:2px 0 6px}
+.e3-hero .big.e3-long{font-size:min(2.75rem,11.2vw)}
+.e3-hero .linea,.e3-hero .body{font-size:var(--t-lectura);line-height:1.5;color:var(--text)}
+.e3-hero .btn{background:var(--apricot);color:var(--on-apricot)}
+.e3-hero.e3-mesa .e3-art{left:2%;width:96%;margin-top:-17%}
+.e3-hero.e3-mesa .e3-art:after{background:linear-gradient(to bottom,transparent 38%,var(--hero) 57%)} /* revisión de I · el velo llega lleno, como en Hoy: con 85 % el rótulo «LO QUE TE QUEDA» quedaba en 4,23:1 de día sobre la mesa */
+.e3-hero.e3-mesa .e3-body{padding-top:24%} /* más baja que Hoy: con 40 % el consejo «Lo que te queda» del recorrido no cabía entero a 390 × 664 ni a 320 × 568 (tourtest, parte tuplan) */
+.e3-hero .big.e3-xlong{font-size:min(2.25rem,9vw)}
+.e1-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.e1-duo>.card{position:relative;width:100%;min-width:0;margin:0;padding:20px;container-type:normal;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;text-align:left}
+.e1-duo>.card.wide{grid-column:1/-1}.e1-duo.one{grid-template-columns:minmax(0,1fr)}.px-duo>.card:last-child:nth-child(odd){grid-column:1/-1}
+.mini .eyebrow{display:block;margin:0 0 4px;text-transform:none;letter-spacing:0;font-size:var(--t-rotulo);font-weight:650}
+.mini .num{display:block;font:700 1.375rem/1.25 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;margin:2px 0 2px;color:var(--text)}.mini .num.lg{font-size:1.125rem}.mini .num.xl{font-size:1rem}.mini .num.xx{font-size:.875rem;white-space:normal;overflow-wrap:anywhere} /* M · con 15 cifras o más (prueba de estrés a 360) el número baja de renglón en vez de salirse de su cajita */.mini .num.ok{color:var(--green)} /* número largo (₡12,345,678): más chico para que no se salga de la cajita */
+.mini .sub{display:block;font-size:var(--t-rotulo);line-height:1.4;color:var(--muted);margin:0}
+.mini .chev{position:absolute;top:16px;right:22px;font-size:1.375rem;line-height:1;color:var(--accent);opacity:.75} /* la flecha de las puertas (.door .chev: mismo carácter, tamaño y color), arriba a la derecha. I · a 22 px del borde de la cajita: en la columna de la derecha termina en la misma línea que todas las flechitas (347 a 390 de ancho, el borde de adentro de las tarjetas) y las dos cajitas la llevan a la misma distancia de su borde */
+button.mini .eyebrow:before{content:"";float:right;width:18px;height:1px} /* I · deja libre el lugar de la flecha solo en la primera línea del rótulo (la flecha ya no está en el relleno); ocupa 1 px de alto, así las demás líneas no se acortan */
+#sheet .e1-duo{margin:16px 0 8px;clear:both}
+#sheet .e1-duo>.card{padding:16px;background:var(--accent-soft);border:1px solid var(--hero-line)}
+#sheet .e1-duo.sh-duo{margin:14px 0 12px}#sheet .sh-duo>.card{grid-row:span 2;padding:14px 16px} /* el historial: rótulo y número, sin línea de abajo */
+.e1-row{margin:-4px 0 16px}.e1-row .door{padding:8px 23px 8px 0} /* I · la fila suelta se mete 23 px: su flechita termina en 347 (a 390), como las de las tarjetas */
+.e1-endrow{margin:8px 0 4px} /* I · «¿Cómo funciona esta pantalla?» al final, con el «?» */
+h1+.jar-hero{margin-top:16px} /* I · Progreso no tiene bajada: sin la fila de arriba el tarrito quedaba a 4 px del título */
+#sheet [data-action=pay-confirm]{background:var(--apricot);color:var(--on-apricot)} /* N · el botón de anotar en albaricoque queda como lo mostró M; si es el único con resaltado es pregunta abierta */
+.bar.thick{height:18px}
+.ach .steps-count .bar{height:18px}
