@@ -345,7 +345,11 @@ async def main():
       R['b6_'+caso]=r
       solo_cuotas=caso in ('cuotas_cero','cuotas_cero_una','tarjeta_cero','control_con_saldo')   # tarjeta_cero: la tarjeta ya está en ₡0, lo único vivo son compras a cuotas
       assert r['step']==5 and (r['paso2'] is None if solo_cuotas else r['paso2']==f'Pagando ₡{budget:,} al mes, terminás en 1 mes ({mes} de 2026).'), r
-      assert all(any(x in s for s in r['paso5']) for x in esp5) and (len(esp5)>1 or not any('Terminás todo' in s for s in r['paso5'])), r
+      # cierre de v7.60 (D1, 8 oct): con solo compras a cuotas y DOS que quedan en cero el mismo mes, ninguna es «la primera»: «{name} queda en cero en…» no sale (solo «Terminás todo…»).
+      # Con una sola viva (cuotas_cero_una) se queda; el empate se mira en el motor, no en el orden en que aparecen
+      empate=caso in ('cuotas_cero','tarjeta_cero','control_con_saldo'); esp=[x for x in esp5 if not empate or 'Terminás todo' in x]
+      assert all(any(x in s for s in r['paso5']) for x in esp) and (len(esp)>1 or empate or not any('Terminás todo' in s for s in r['paso5'])), r
+      assert not empate or not any('queda en cero' in s for s in r['paso5']), r
       await pg.evaluate("wiz=null;render()")
     R['errs_b6']=errs; assert not errs, errs
     await ctx.close()
