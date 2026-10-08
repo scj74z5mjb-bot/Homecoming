@@ -107,6 +107,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 .dev .box.sky::before{display:none}
 .dev .box.hid{opacity:0}
 .dev .box.ctr{translate:-50% -50%}
+/* revisión: la pestaña del carrito tapaba «calle» a 320; el nombre de la calle va a la derecha, sobre la casa y debajo del carrito */
+.dev .b-street{justify-content:flex-end;padding-right:calc(6px*var(--inv,1));z-index:2}
+.dev .b-street.lo > .bl{left:auto;right:3%;transform:none}
+.dev .box[data-e="car"]{z-index:3}
 .dev .geo-b .b-street{left:0;top:89%;width:100%;height:11%;border-radius:0 0 calc(10px*var(--inv,1)) calc(10px*var(--inv,1))}
 .dev .geo-c .b-street{left:0;top:93%;width:100%;height:7%;border-radius:0 0 calc(10px*var(--inv,1)) calc(10px*var(--inv,1))}
 .dev .logo-ov{position:absolute;left:0;top:0;width:100%;height:100%;display:grid;justify-items:center;align-items:start;padding-top:5%;opacity:0;pointer-events:none}
