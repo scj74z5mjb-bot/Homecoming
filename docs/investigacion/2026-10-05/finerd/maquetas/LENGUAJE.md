@@ -84,6 +84,8 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
 30. **Bienvenida nueva: research** (8 oct; encargo en `docs/investigacion/2026-10-08/bienvenida-viva/encargo.md`). Una escena que siempre esté corriendo, con cosas que pasan en loop, para renovar la bienvenida. Un carrito tico de los 90 que llega y se parquea, genérico, sin marca.
     - «La B no me mata, pensemos en algo similar y dinámico. sería bueno que sea siempre un loop de cosas que pasen, como para que siempre esté corriendo. recordá que es para renovar».
     - «lo del tercel podés hacerlo más genérico, todo bien así no hay issues, inspirarse en algo no es delito».
+31. **Bienvenida: el loop largo (6b), unas 8 cosas** (8 oct, en la página de preguntas). Las otras siete preguntas siguen abiertas. Lo que hace falta para que se vea natural: `docs/investigacion/2026-10-08/bienvenida-viva/animacion-natural.md`.
+    - «6b creo que es el camino a elegir, revisa como con nuestros skills o si hay que buscar me confirmas, todo lo que necesitamos para que se vea natural y fluida la animación».
 22. **Rechazado:**
    - Las horas como cifra gigante en Hoy (ronda F).
    - Los «sobres» del BCR como dirección de diseño: fue un comentario, no un pedido.
