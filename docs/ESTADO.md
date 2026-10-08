@@ -153,6 +153,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - El scratchpad es temporal (llegó a 9 GB, con copias del repo de los agentes). Lo importante va a `docs/` a mano; el hook PreCompact copia los `.md`.
 - Chromium: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. ffmpeg: `pip install imageio-ffmpeg` (binario en `/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/`). El Chromium de Playwright no reproduce h264: en páginas con video, poner también `.webm`.
 - Memoria de trabajo de Claude en esta sesión: ~1 millón de tokens; compacta al 80 % (`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80`).
+- **No escribirle (SendMessage) a un agente de un workflow mientras corre** (8 oct): el agente contesta aparte y el workflow se queda esperando su resultado para siempre (pasó con la crítica de v7.60b: 3 h y el guion no avanzó). Si un agente se alarga, se detiene el workflow, se reemplaza su llamada en el guion por su informe (o se le pone un tope en el prompt) y se retoma con `resumeFromRunId`. A los críticos de pruebas: «no corras las pruebas viejas contra una implementación; eso es del constructor».
 
 ---
 
