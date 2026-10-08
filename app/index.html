@@ -2317,9 +2317,10 @@ const amtIn=x=>x==null||x===''||!isFinite(+x)?'':Number(x).toLocaleString('en-US
 function amtNorm(raw){let v=String(raw).trim().replace(/[\s₡¢$€£\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069]/g,'');
   if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');
   if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return v;}
-/* old: el texto del campo antes del cambio · raw: el de ahora · caret: dónde quedó el cursor · kind: el inputType del navegador · col: (P8 b, en todas las monedas) tres números después del punto son miles.
+/* old: el texto del campo antes del cambio · raw: el de ahora · caret: dónde quedó el cursor · kind: el inputType del navegador · col: (P8 b, en todas las monedas) tres números después del punto son miles ·
+   sel: antes del cambio había texto seleccionado (lo que entra reemplaza la selección: D3 no cuenta el 0 como «todavía ahí» aunque el texto nuevo termine en 0).
    Devuelve {t: el texto que debe tener el campo, c: dónde va el cursor} */
-function amtEdit(old,raw,caret,kind,col){old=String(old||'');raw=String(raw);caret=Math.max(0,Math.min(caret==null?raw.length:caret,raw.length));kind=kind||'';
+function amtEdit(old,raw,caret,kind,col,sel){old=String(old||'');raw=String(raw);caret=Math.max(0,Math.min(caret==null?raw.length:caret,raw.length));kind=kind||'';
   const split=s=>{s=s.replace(/[^\d.]/g,'');const p=s.indexOf('.');return p<0?[s,null]:[s.slice(0,p),s.slice(p+1).replace(/\./g,'')];};
   const after=(t,k)=>{if(k<=0)return 0;let d=0;for(let p=0;p<t.length;p++)if(/\d/.test(t[p])&&++d===k)return p+1;return t.length;};
   /* arma el texto del campo y busca el cursor: cc(t,int) recibe el texto armado y los dígitos de la parte entera. No se quitan ceros de la izquierda: un campo con 20 dígitos (un IBAN pegado) tiene que seguir contando 20 (6l S, V750-5) */
@@ -2339,7 +2340,7 @@ function amtEdit(old,raw,caret,kind,col){old=String(old||'');raw=String(raw);car
     return mk(bf.replace(/\D/g,''),af.replace(/\D/g,''),t=>t.indexOf('.')+1);}
   /* cierre de v7.60 (D3, Wilmer 8 oct) · cero a la izquierda: si el campo dice exactamente «0» y se teclea un número, el 0 se va («5,000», no «05,000»); con el cursor antes o después del 0. Solo una inserción pura
      de dígitos que no es pegar: lo pegado no cambia (un número de 20 dígitos sigue contando 20, V750-5), y «0» y otro 0 queda «0», nunca «00». Un teclado que compone los dígitos entrega varios juntos al terminar: entran igual */
-  if(old==='0'&&rem===''&&/^\d+$/.test(ins)&&!paste)return mk(ins,null,t=>t.length);
+  if(old==='0'&&rem===''&&/^\d+$/.test(ins)&&!paste&&!sel)return mk(ins,null,t=>t.length); /* con el 0 seleccionado, «100000» sobre «0» se ve como «10000» antes de un 0 que sigue ahí: sin mirar la selección el 0 «se iba» y el monto quedaba en ₡10,000 (campostest a2) */
   const bulk=/[.,]/.test(ins)&&(ins.length>1||paste);
   let int,frac;
   if(bulk){[int,frac]=split(amtNorm(raw));if(frac!=null)frac=frac.slice(0,2);}
@@ -2904,15 +2905,15 @@ function isDark(){return S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefe
    WebKit no dispara «change» al salir de un campo cuyo valor se reescribió en «input» (el aguinaldo se guarda con change): al salir, la app lo dispara ella si el valor cambió. Un punto que quedó al final se quita */
 {const amtF=e=>{const f=e.target;return f&&f.tagName==='INPUT'&&f.hasAttribute('data-amt')?f:null;};
 document.addEventListener('focusin',e=>{const f=amtF(e);if(f){f._av=f._cv=f.value;f._co=null;f._cts=f.value.indexOf('.')>=0;}},true); /* cierre de v7.60 (R3, regla 3 de M) · ¿el campo ya traía céntimos cuando lo tocaste? Se mira aquí y no en defaultValue: wizFill llena con .value y deja defaultValue vacío, y una hoja con céntimos que se reescribe entera («1,500» sobre «1,500.50») también cuenta */
-document.addEventListener('beforeinput',e=>{const f=amtF(e);if(f)f._bv=f.value;},true);
-const amtApply=(f,old,kind)=>{const r=amtEdit(old,f.value,f.selectionStart,kind,!(f._cts&&String(old||'').indexOf('.')>=0));if(r.t.indexOf('.')<0)f._cts=false; /* con céntimos de un dato (regla 3 de M) un tercer número después del punto no entra; si el punto se borra o se escribe todo de nuevo, vuelve P8 b */
+document.addEventListener('beforeinput',e=>{const f=amtF(e);if(f){f._bv=f.value;f._bs=f.selectionEnd>f.selectionStart;}},true);
+const amtApply=(f,old,kind,sel)=>{const r=amtEdit(old,f.value,f.selectionStart,kind,!(f._cts&&String(old||'').indexOf('.')>=0),sel);if(r.t.indexOf('.')<0)f._cts=false; /* con céntimos de un dato (regla 3 de M) un tercer número después del punto no entra; si el punto se borra o se escribe todo de nuevo, vuelve P8 b */
   if(r.t!==f.value){f.value=r.t;if(r.c<r.t.length){try{f.setSelectionRange(r.c,r.c);}catch(x){}}}f._av=f.value;};
 /* un teclado que compone los dígitos (Samsung, SwiftKey, dictado) pierde la composición si el campo se reescribe a media composición, y el texto que confirma se inserta otra vez («1234» → «12,341,234»): mientras compone, el campo no se toca; la coma se pone al terminar (compositionend) o al salir del campo */
-document.addEventListener('input',e=>{const f=amtF(e);if(!f)return;if(e.isComposing){if(f._co==null)f._co=f._bv!=null?f._bv:(f._av||'');return;}
-  const old=f._co!=null?f._co:f._bv!=null?f._bv:(f._av||'');f._co=null;f._bv=null;amtApply(f,old,e.inputType||'');},true);
-document.addEventListener('compositionend',e=>{const f=amtF(e);if(!f||f._co==null)return;const old=f._co;f._co=null;f._bv=null;amtApply(f,old,'insertCompositionText');},true);
+document.addEventListener('input',e=>{const f=amtF(e);if(!f)return;if(e.isComposing){if(f._co==null){f._co=f._bv!=null?f._bv:(f._av||'');f._cs=!!f._bs;}return;}
+  const old=f._co!=null?f._co:f._bv!=null?f._bv:(f._av||''),sel=f._co!=null?!!f._cs:!!f._bs;f._co=null;f._bv=null;amtApply(f,old,e.inputType||'',sel);},true);
+document.addEventListener('compositionend',e=>{const f=amtF(e);if(!f||f._co==null)return;const old=f._co;f._co=null;f._bv=null;amtApply(f,old,'insertCompositionText',!!f._cs);},true);
 document.addEventListener('change',e=>{const f=amtF(e);if(f)f._cv=f.value;},true);
-document.addEventListener('focusout',e=>{const f=amtF(e);if(!f)return;if(f._co!=null){const old=f._co;f._co=null;f._bv=null;amtApply(f,old,'insertCompositionText');}if(/\.$/.test(f.value))f.value=f.value.slice(0,-1);if(f.value!==f._cv){f._cv=f.value;f.dispatchEvent(new Event('change',{bubbles:true}));}},true);}
+document.addEventListener('focusout',e=>{const f=amtF(e);if(!f)return;if(f._co!=null){const old=f._co;f._co=null;f._bv=null;amtApply(f,old,'insertCompositionText',!!f._cs);}if(/\.$/.test(f.value))f.value=f.value.slice(0,-1);if(f.value!==f._cv){f._cv=f.value;f.dispatchEvent(new Event('change',{bubbles:true}));}},true);}
 document.addEventListener('beforeinput',e=>{const f=e.target;if(!f||f.tagName!=='INPUT'||!(f.maxLength>0)||!/^insert/.test(e.inputType||''))return;const sel=(f.selectionEnd||0)-(f.selectionStart||0),add=(e.data||(e.dataTransfer&&e.dataTransfer.getData('text'))||'').length;if(f.value.length-sel+add>f.maxLength){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');}});
 document.addEventListener('animationend',e=>{if(e.target&&e.target.classList)e.target.classList.remove('shake');});
 /* spec 6l N · «Lo de más» en el paso 5 (Wilmer, 3 oct: «al darle enter desaparezca el teclado y quedemos en esa misma última pregunta»): se guarda con Intro, con «Listo» del teclado del iPhone o al salir del campo; vacío deja lo que había; Escape no cambia nada */
