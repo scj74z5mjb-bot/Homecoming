@@ -1,410 +1,1300 @@
 {
-  "informe": "docs/investigacion/2026-10-05/finerd/reports/Rediseño del presupuesto y Progreso.md",
-  "version_informe": "8 oct 2026, antes de la revisión independiente",
-  "titulo": "Decisiones del presupuesto",
-  "como_usar": "Tocá la maqueta que más te guste en cada decisión. Al final copiás todo.",
-  "recomendacion": "1a · 2a · 3b · 4a · 5a · 6b · 7b · 8b · 9b · 10a · 11b · 12b · 13b · 14b",
-  "nota_top": "Las maquetas son la pantalla de la app v7.60 con los datos de ejemplo. Los rótulos de las tarjetas se ven en mayúscula en todas; solo la decisión 3 los cambia. Lo que se ve en las maquetas es lo que dice cada opción, no más.",
-  "pie": "Nada de esto se probó en un iPhone: las maquetas se ven en el navegador donde abrís esta página. Los montos son los de los datos de ejemplo de la app. Donde hizo falta un monto que no existe (los grupos de lo básico, el colchón) está dicho. Lo que no tiene arte todavía va en una caja punteada.",
-  "arte": [],
-  "secciones": [
+ "informe": "docs/investigacion/2026-10-05/finerd/reports/Rediseño del presupuesto y Progreso.md",
+ "version_informe": "8 oct 2026, corregido tras la revisión (commit ca2311f): 15 decisiones, 46 opciones",
+ "titulo": "Decisiones del presupuesto",
+ "como_usar": "Tocá la maqueta que más te guste en cada decisión. Al final copiás todo.",
+ "recomendacion": "1a · 2a · 3b · 4a · 5a · 6b · 7b · 8b · 9b · 10a · 11b · 12b · 13b · 14b · 15a",
+ "nota_top": "Las maquetas son la pantalla de la app v7.60 con los datos de ejemplo. Los rótulos de las tarjetas se ven en mayúscula en todas; solo la decisión 3 los cambia. Lo que se ve en las maquetas es lo que dice cada opción, no más.",
+ "pie": "Nada de esto se probó en un iPhone: las maquetas se ven en el navegador donde abrís esta página. Los montos son los de los datos de ejemplo de la app. Donde hizo falta un monto que no existe (los grupos de lo básico, el colchón) está dicho. Lo que no tiene arte todavía va en una caja punteada.",
+ "arte": [],
+ "secciones": [
+  {
+   "id": "plata",
+   "titulo": "Tu plata",
+   "sub": "Para todos. Siete decisiones sobre la pestaña que ya existe.",
+   "antes": [
     {
-      "id": "plata",
-      "titulo": "Tu plata",
-      "sub": "Para todos. Siete decisiones sobre la pestaña que ya existe.",
-      "antes": [
-        {"id": "plata1", "grupo": "plata", "etiqueta": "Tu plata entera, en cuatro columnas", "pie": "Tu plata, parte 1 de 4", "alt": "Captura de Tu plata en la v7.60, parte 1 de 4: lo que te queda y el inicio de Tu mes", "dia": {"archivo": "f1-tuplata-v760-dia.jpg", "recorte": [0, 0, 780, 1313], "ancho": 300}, "noche": {"archivo": "f1-tuplata-v760-noche.jpg", "recorte": [0, 0, 780, 1313], "ancho": 300}},
-        {"id": "plata2", "grupo": "plata", "pie": "parte 2: Tu mes y el ahorro", "alt": "Captura de Tu plata en la v7.60, parte 2 de 4: el final de Tu mes y el ahorro de emergencia", "dia": {"archivo": "f1-tuplata-v760-dia.jpg", "recorte": [800, 0, 1580, 1313], "ancho": 300}, "noche": {"archivo": "f1-tuplata-v760-noche.jpg", "recorte": [800, 0, 1580, 1313], "ancho": 300}},
-        {"id": "plata3", "grupo": "plata", "pie": "parte 3: el consejo y los gastos del año", "alt": "Captura de Tu plata en la v7.60, parte 3 de 4: el ahorro, el consejo y los gastos del año", "dia": {"archivo": "f1-tuplata-v760-dia.jpg", "recorte": [1600, 0, 2380, 1313], "ancho": 300}, "noche": {"archivo": "f1-tuplata-v760-noche.jpg", "recorte": [1600, 0, 2380, 1313], "ancho": 300}},
-        {"id": "plata4", "grupo": "plata", "pie": "parte 4: gastos del año y aguinaldo", "alt": "Captura de Tu plata en la v7.60, parte 4 de 4: gastos del año y aguinaldo", "dia": {"archivo": "f1-tuplata-v760-dia.jpg", "recorte": [2400, 0, 3180, 1313], "ancho": 300}, "noche": {"archivo": "f1-tuplata-v760-noche.jpg", "recorte": [2400, 0, 3180, 1313], "ancho": 300}}
-      ]
+     "id": "plata1",
+     "grupo": "plata",
+     "etiqueta": "Tu plata entera, en cuatro columnas",
+     "pie": "Tu plata, parte 1 de 4",
+     "alt": "Captura de Tu plata en la v7.60, parte 1 de 4: lo que te queda y el inicio de Tu mes",
+     "dia": {
+      "archivo": "f1-tuplata-v760-dia.jpg",
+      "recorte": [
+       0,
+       0,
+       780,
+       1313
+      ],
+      "ancho": 300
+     },
+     "noche": {
+      "archivo": "f1-tuplata-v760-noche.jpg",
+      "recorte": [
+       0,
+       0,
+       780,
+       1313
+      ],
+      "ancho": 300
+     }
     },
     {
-      "id": "pro",
-      "titulo": "El PRO",
-      "sub": "Aparte de la app. Cuatro decisiones sobre el borrador que todavía no se aprobó. En la beta no se cobra nada.",
-      "antes": [
-        {"id": "pro1", "grupo": "pro", "etiqueta": "El PRO de hoy, pestaña «El mes»", "pie": "El mes: barra apilada, porcentajes por fila y tarjeta celeste", "alt": "Captura del borrador del PRO en la v7.60, pestaña El mes: barra apilada de colores, porcentaje en cada fila y tarjeta celeste", "dia": {"archivo": "f1-presupuesto-pro-mis-2-v760-dia.jpg", "ancho": 300}},
-        {"id": "pro2", "grupo": "pro", "pie": "Quincenas: el faltante sale en rojo", "alt": "Captura del borrador del PRO en la v7.60, pestaña Quincenas: el faltante de la primera quincena en rojo", "dia": {"archivo": "f1-presupuesto-pro-mis-3-v760-dia.jpg", "ancho": 300}}
-      ]
+     "id": "plata2",
+     "grupo": "plata",
+     "pie": "parte 2: Tu mes y el ahorro",
+     "alt": "Captura de Tu plata en la v7.60, parte 2 de 4: el final de Tu mes y el ahorro de emergencia",
+     "dia": {
+      "archivo": "f1-tuplata-v760-dia.jpg",
+      "recorte": [
+       800,
+       0,
+       1580,
+       1313
+      ],
+      "ancho": 300
+     },
+     "noche": {
+      "archivo": "f1-tuplata-v760-noche.jpg",
+      "recorte": [
+       800,
+       0,
+       1580,
+       1313
+      ],
+      "ancho": 300
+     }
     },
     {
-      "id": "progreso",
-      "titulo": "Progreso",
-      "sub": "Tres decisiones para que la pestaña cuente menos números antes del primer pago.",
-      "antes": [
-        {"id": "prog1", "grupo": "prog", "etiqueta": "Progreso hoy: seis números antes del primer pago", "pie": "Progreso, parte de arriba: tarrito, 58 h, 3 %, tres stickers", "alt": "Captura de Progreso en la v7.60, parte de arriba: el tarrito, 58 horas, el 3 por ciento y tres stickers", "dia": {"archivo": "f1-progreso-v760-dia.jpg", "recorte": [0, 0, 780, 1900], "ancho": 300}, "noche": {"archivo": "f1-progreso-v760-noche.jpg", "recorte": [0, 0, 780, 1900], "ancho": 300}},
-        {"id": "prog2", "grupo": "prog", "pie": "parte de abajo: logros e historial de pagos", "alt": "Captura de Progreso en la v7.60, parte de abajo: logros e historial de pagos", "dia": {"archivo": "f1-progreso-v760-dia.jpg", "recorte": [0, 1900, 780, 3212], "ancho": 300}, "noche": {"archivo": "f1-progreso-v760-noche.jpg", "recorte": [0, 1900, 780, 3212], "ancho": 300}}
-      ]
+     "id": "plata3",
+     "grupo": "plata",
+     "pie": "parte 3: el consejo y los gastos del año",
+     "alt": "Captura de Tu plata en la v7.60, parte 3 de 4: el ahorro, el consejo y los gastos del año",
+     "dia": {
+      "archivo": "f1-tuplata-v760-dia.jpg",
+      "recorte": [
+       1600,
+       0,
+       2380,
+       1313
+      ],
+      "ancho": 300
+     },
+     "noche": {
+      "archivo": "f1-tuplata-v760-noche.jpg",
+      "recorte": [
+       1600,
+       0,
+       2380,
+       1313
+      ],
+      "ancho": 300
+     }
+    },
+    {
+     "id": "plata4",
+     "grupo": "plata",
+     "pie": "parte 4: gastos del año y aguinaldo",
+     "alt": "Captura de Tu plata en la v7.60, parte 4 de 4: gastos del año y aguinaldo",
+     "dia": {
+      "archivo": "f1-tuplata-v760-dia.jpg",
+      "recorte": [
+       2400,
+       0,
+       3180,
+       1313
+      ],
+      "ancho": 300
+     },
+     "noche": {
+      "archivo": "f1-tuplata-v760-noche.jpg",
+      "recorte": [
+       2400,
+       0,
+       3180,
+       1313
+      ],
+      "ancho": 300
+     }
     }
-  ],
-  "decisiones": [
+   ]
+  },
+  {
+   "id": "pro",
+   "titulo": "El PRO",
+   "sub": "Aparte de la app. Cuatro decisiones sobre el borrador que todavía no se aprobó. En la beta no se cobra nada.",
+   "antes": [
     {
-      "n": 1, "seccion": "plata",
-      "titulo": "¿Cómo se ve «Lo que te queda»?",
-      "decidido": "El número grande y, debajo, «Por semana». La franja de arte con el velo lleno donde empieza el texto. Hoy conserva «Te quedan ₡41,292 hasta el 24».",
-      "rec": "1a",
-      "porque": "Un número grande con una sola referencia es lo que mejor lee quien maneja poco los números. Con 1b serían ocho números antes de bajar, y «por semana» fue lo que 6 de 36 simulados no cuadraron.",
-      "opciones": [
-        {"c": "1a", "corto": "como está, con la franja", "rec": true, "cambia": false,
-         "linea": "Como está, con la franja de la mesa y la billetera arriba.",
-         "dibuja": "Tarjeta con la mesa y la billetera recortada en franja, el rótulo, ₡41,292 grande y la frase de «Por semana». Sin cajitas ni barra.",
-         "textos": []},
-        {"c": "1b", "corto": "franja y dos cajitas", "rec": false, "cambia": true,
-         "linea": "Número grande y dos cajitas debajo: «Por semana» y los días hasta que te paguen.",
-         "dibuja": "La tarjeta con franja y el número; debajo, dos cajitas blancas 2 × 2: Por semana (unos ₡9,000) y Hasta que te paguen (16 días, hasta el 24). Al tocar «Por semana» abre una hoja chica con la cuenta.",
-         "nota": "La frase «Por semana…» sale de la tarjeta y pasa a la cajita. Abajo, la hoja que abre.",
-         "textos": [
-           {"id": "hoja", "es": "Lo que te queda, repartido en las semanas hasta que te paguen.", "en": "What you have left, spread over the weeks until payday."},
-           {"id": "mini1", "es": "Por semana", "en": null, "nota": "Rótulo de la cajita. El informe no lo lista como texto nuevo."},
-           {"id": "mini2", "es": "Hasta que te paguen", "en": null, "nota": "Rótulo de la cajita (lenguaje de Hoy). El informe no lo lista como texto nuevo."}
-         ]},
-        {"c": "1c", "corto": "número y una pastilla", "rec": false, "cambia": true,
-         "linea": "Número grande y una pastilla al lado del rótulo: «unos ₡9,000 por semana».",
-         "dibuja": "La tarjeta con franja; al lado del rótulo, una pastilla en celeste con «unos ₡9,000 por semana». Sin la frase larga y sin cajitas.",
-         "textos": [{"id": "pastilla", "es": "unos {week} por semana", "en": "about {week} a week"}]}
-      ]
+     "id": "pro1",
+     "grupo": "pro",
+     "etiqueta": "El PRO de hoy, pestaña «El mes»",
+     "pie": "El mes: barra apilada, porcentajes por fila y tarjeta celeste",
+     "alt": "Captura del borrador del PRO en la v7.60, pestaña El mes: barra apilada de colores, porcentaje en cada fila y tarjeta celeste",
+     "dia": {
+      "archivo": "f1-presupuesto-pro-mis-2-v760-dia.jpg",
+      "ancho": 300
+     },
+     "noche": {
+      "archivo": "f1-presupuesto-pro-mis-2-v760-noche.jpg",
+      "ancho": 300
+     }
     },
     {
-      "n": 2, "seccion": "plata",
-      "titulo": "¿Cómo se ve la lista «Tu mes»?",
-      "decidido": "Las cinco filas en ese orden, el total en texto plano con raya gruesa, los signos «−» en las salidas y las flechitas a 347.",
-      "rec": "2a",
-      "porque": "Simplifi muestra la cuenta completa en cinco filas sin pedir un toque, y las cinco suman exacto. Es «Tu mes». No hay nada en las apps top que «Tu mes» no tenga, salvo el ritmo, que necesita el gasto real.",
-      "opciones": [
-        {"c": "2a", "corto": "lista como está", "rec": true, "cambia": false,
-         "linea": "La lista en tarjeta blanca, como está.",
-         "dibuja": "Tarjeta con el rótulo Tu mes, las cinco filas con flechita (Te llega, Lo básico, Tus deudas, ahorro, Gastos del año), la raya gruesa y Lo que te queda ₡41,292. Sin la nota del ✓, que se acorta o se va.",
-         "textos": []},
-        {"c": "2b", "corto": "entra y sale arriba", "rec": false, "cambia": true,
-         "linea": "Dos cajitas arriba de la lista: lo que entra y lo que sale.",
-         "dibuja": "La misma tarjeta con dos cajitas arriba de la lista: Te llega (₡1,450,000) y Sale (₡1,408,708). Suma un número nuevo que tiene que cuadrar.",
-         "textos": [
-           {"id": "entra", "es": "Te llega", "en": null, "nota": "El informe no trae el inglés."},
-           {"id": "sale", "es": "Sale", "en": null, "nota": "El informe no trae el inglés."}
-         ]},
-        {"c": "2c", "corto": "estado en cada salida", "rec": false, "cambia": true,
-         "linea": "Cada salida dice su estado: «Pagadas 2 de 3», «Apartado ✓», «Por pagar».",
-         "dibuja": "Igual que 2a, con la bajada de cada salida cambiada por su estado. Se muestra con 2 de 3 pagos anotados para que se vea el estado.",
-         "nota": "Lo básico no tiene estado, así que conserva su bajada.",
-         "textos": [
-           {"id": "pagadas", "es": "Pagadas {n} de {m}", "en": "Paid {n} of {m}"},
-           {"id": "porpagar", "es": "Por pagar", "en": "To pay"}
-         ]}
-      ]
-    },
-    {
-      "n": 3, "seccion": "plata",
-      "titulo": "¿Los rótulos de las tarjetas van en mayúscula o en minúscula?",
-      "decidido": "Los rótulos de las cajitas van en minúscula de oración y «TU PRÓXIMO PAGO» en mayúscula. Para las demás tarjetas quedaba abierto.",
-      "rec": "3b",
-      "porque": "No hay evidencia sobre mayúsculas: es coherencia y gusto. La regla sería una sola: en cada pestaña, una cosa en mayúscula y una en albaricoque.",
-      "opciones": [
-        {"c": "3a", "corto": "mayúscula en todas", "rec": false, "cambia": false,
-         "linea": "Mayúscula en todas las tarjetas, como hoy. Solo las cajitas van en minúscula.",
-         "dibuja": "Una pila de tarjetas con todos los rótulos en mayúscula: Tu próximo pago, Lo que te queda, Tu mes, Ahorro de emergencia.",
-         "textos": []},
-        {"c": "3b", "corto": "minúscula de oración", "rec": true, "cambia": false,
-         "linea": "Minúscula de oración en todos los rótulos. Solo «TU PRÓXIMO PAGO» grita.",
-         "dibuja": "La misma pila con los rótulos en minúscula de oración y solo «Tu próximo pago» en mayúscula. Es un cambio de estilo, no del diccionario.",
-         "textos": []}
-      ]
-    },
-    {
-      "n": 4, "seccion": "plata",
-      "titulo": "¿Cómo se ve el ahorro de emergencia?",
-      "decidido": "El ahorro queda a la vista como tarjeta. La barra va a 18 px y las cajitas, blancas. «Usé» ya dice «Para eso está. No es un retroceso.».",
-      "rec": "4a",
-      "porque": "Qapital, Monarch y las caixinhas de Nubank hacen imagen, monto, «X de Y» y una frase de proyección. 4a ya es eso, y la proyección es la única línea que todas repiten.",
-      "opciones": [
-        {"c": "4a", "corto": "ahorro como hoy", "rec": true, "cambia": false,
-         "linea": "Como hoy, con la barra a 18 px.",
-         "dibuja": "Rótulo, ₡1,800,000 grande, «2.2 meses de lo básico», la barra de 18 px con las marcas de 1, 2 y 3 meses, el siguiente paso, la frase de «llegás en agosto 2027», los botones y el chanchito chico en la esquina.",
-         "textos": []},
-        {"c": "4b", "corto": "ahorro con dos cajitas", "rec": false, "cambia": false,
-         "linea": "Número, barra y dos cajitas: «Siguiente paso» y «Entradas y salidas».",
-         "dibuja": "₡1,800,000 grande, la barra de 18 px y, debajo, dos cajitas 2 × 2: Siguiente paso (₡2,400,000, faltan ₡600,000) y Entradas y salidas (con la cuenta). Debajo, «Agregué» y «Usé». La frase de la fecha sale de la tarjeta.",
-         "nota": "El informe dice que son 3 entradas y salidas; el ejemplo de la app trae 4.",
-         "textos": [
-           {"id": "mini1", "es": "Siguiente paso", "en": null, "nota": "Sale de «Siguiente paso: tres meses» (goal_3)."},
-           {"id": "mini1sub", "es": "faltan {missing}", "en": null, "nota": "Sale de «Te faltan {missing} para el siguiente paso»."},
-           {"id": "mini2", "es": "Entradas y salidas", "en": "Inflows and outflows", "nota": "Ya existe en el diccionario."}
-         ]},
-        {"c": "4c", "corto": "ahorro con chanchito en franja", "rec": false, "cambia": false,
-         "linea": "Como 4a, con el chanchito en franja arriba de la tarjeta.",
-         "dibuja": "La tarjeta de 4a con el chanchito recortado en franja, como la mesa en «Lo que te queda». Dos franjas en la misma pestaña; pide medir el contraste a 4,5:1.",
-         "textos": []}
-      ]
-    },
-    {
-      "n": 5, "seccion": "plata",
-      "titulo": "¿«Ya pagué» en albaricoque en «Pagos de este mes»?",
-      "decidido": "«Ya pagué» en albaricoque en toda la app: es el único botón con resaltado. Hoy son tres pastillas azul claro con las mismas palabras que el botón de Hoy.",
-      "rec": "5a",
-      "porque": "Es lo que el lenguaje ya recomendaba: misma acción, mismas palabras, mismo color. Solo falta tu sí.",
-      "opciones": [
-        {"c": "5a", "corto": "Ya pagué en albaricoque", "rec": true, "cambia": true,
-         "linea": "Las tres pastillas en albaricoque, de 44 px de alto, en la misma columna.",
-         "dibuja": "La hoja «Pagos de este mes» con las tres pastillas «Ya pagué» en albaricoque y el párrafo del calendario reducido a una línea.",
-         "textos": [{"id": "recordatorio", "es": "Un recordatorio por deuda y otro el día de pago.", "en": "One reminder per debt and one on payday."}]},
-        {"c": "5b", "corto": "azul claro, como hoy", "rec": false, "cambia": false,
-         "linea": "Azul claro, como hoy. Nada cambia.",
-         "dibuja": "La hoja «Pagos de este mes» como está en la v7.60: tres pastillas azul claro y el párrafo largo del calendario.",
-         "nota": "Choca con la regla de «Ya pagué»: misma acción, mismas palabras, otro color.",
-         "textos": []}
-      ]
-    },
-    {
-      "n": 6, "seccion": "plata",
-      "titulo": "¿Qué pasa cuando no alcanza?",
-      "decidido": "El total «No alcanza por ₡X» en texto plano, sin rojo. El consejo corto arriba de Tu plata.",
-      "rec": "6b",
-      "porque": "Es la frase de hoy partida en tres toques: la app dice qué mover y lo abre. Más del 85 % hace algo cuando se pasa, y 15 de 36 simulados no supieron qué hacer.",
-      "opciones": [
-        {"c": "6a", "corto": "no alcanza como está", "rec": false, "cambia": false,
-         "linea": "Como está: «No alcanza por…» al final de Tu mes y el consejo como párrafo arriba.",
-         "dibuja": "Con el ejemplo «justo» de la app, el único que no alcanza: la tarjeta de arriba con el consejo como párrafo y Tu mes con «No alcanza por ₡43,000» sin rojo.",
-         "textos": []},
-        {"c": "6b", "corto": "tres puertas", "rec": true, "cambia": true,
-         "linea": "El consejo se vuelve tres puertas que abren una hoja.",
-         "dibuja": "El total no se toca; debajo, dentro de la tarjeta, la fila «Qué podés mover ›». Abre una hoja con tres filas tocables y, al final, la frase de «hablá con quien te prestó». El párrafo de arriba se va.",
-         "textos": [
-           {"id": "puerta", "es": "Qué podés mover", "en": "What you can move"},
-           {"id": "f1", "es": "Bajar el ahorro al mes", "en": "Lower monthly savings"},
-           {"id": "f2", "es": "Bajar lo de más", "en": "Lower what you add on top"},
-           {"id": "f3", "es": "Revisar lo básico", "en": "Review your essentials"},
-           {"id": "cierre", "es": "Si ni así alcanza, hablá con quien te prestó antes de atrasarte.", "en": "If it still isn't enough, talk to whoever lent you the money before you fall behind.", "nota": "Ya existe en el diccionario (r_short_b)."}
-         ]},
-        {"c": "6c", "corto": "colchón de imprevistos", "rec": false, "cambia": true,
-         "linea": "Una fila opcional «Imprevistos»: primero se come el colchón.",
-         "dibuja": "Tu mes con una fila «Imprevistos» con un monto que pone la persona. «No alcanza» sale solo cuando se pasa del colchón. Cambia el motor. Se muestra con un colchón de ejemplo de ₡30,000.",
-         "nota": "El colchón de ₡30,000 es de ejemplo: el ejemplo de la app no trae uno.",
-         "textos": [{"id": "imprevistos", "es": "Imprevistos", "en": "Unexpected costs"}]}
-      ]
-    },
-    {
-      "n": 7, "seccion": "plata",
-      "titulo": "¿Qué hacemos con «Gastos del año» y «Tu aguinaldo»?",
-      "decidido": "El aguinaldo viene en blanco y del 1 de noviembre al 20 de diciembre Hoy lo pide. Hoy Tu plata mide cuatro columnas de alto a 390 px.",
-      "rec": "7b",
-      "porque": "32 de 36 simulados desconfiaron del aguinaldo prellenado. No se sugiere nada: se pregunta cuando toca. El salario escolar, después de la beta si alguien lo pide.",
-      "opciones": [
-        {"c": "7a", "corto": "tarjetas como hoy", "rec": false, "cambia": false,
-         "linea": "Como hoy: Gastos del año y Tu aguinaldo, cada uno en su tarjeta.",
-         "dibuja": "La tarjeta de Gastos del año (Riteve, Marchamo, Regalos de diciembre) y la de Tu aguinaldo con su campo.",
-         "textos": []},
-        {"c": "7b", "corto": "aguinaldo en la hoja del ingreso", "rec": true, "cambia": false,
-         "linea": "El aguinaldo deja de ser tarjeta: su campo vive en la hoja del ingreso.",
-         "dibuja": "Tu plata con solo la tarjeta de Gastos del año. El campo «Monto del aguinaldo» vive en la hoja de «Te llega al mes», que se muestra abajo.",
-         "textos": []},
-        {"c": "7c", "corto": "aguinaldo y salario escolar", "rec": false, "cambia": true,
-         "linea": "7b más una fila opcional de salario escolar, que entra en enero.",
-         "dibuja": "La hoja del ingreso con el aguinaldo y, debajo, una fila opcional de salario escolar. Cambia el spec y el motor. Se pregunta; nunca se supone.",
-         "textos": [{"id": "escolar", "es": "Salario escolar (llega en enero)", "en": "Salario escolar (January bonus)"}]}
-      ]
-    },
-    {
-      "n": 8, "seccion": "pro",
-      "titulo": "¿Qué es el PRO?",
-      "decidido": "El borrador no está aprobado y salió de la beta. Lo que la app no tiene y la ronda 2 pide: meses por delante y la pareja. En la beta no se cobra nada.",
-      "rec": "8b",
-      "porque": "Es «más de lo mismo» (lo que el mercado cobra) sin pedir lo que nadie hace: anotar cada sinpe. 8c solo si la beta lo pide; 8a si querés el PRO más chico posible.",
-      "opciones": [
-        {"c": "8a", "corto": "PRO mínimo", "rec": false, "cambia": false,
-         "linea": "Pareja, 6 meses y CSV. Lo básico sigue en un solo monto.",
-         "dibuja": "Tres pantallas (Armar, El mes, 6 meses). En Armar: «En pareja» con quién pone qué y lo básico en un solo monto. Abajo, un pedazo de «6 meses».",
-         "nota": "La pareja del ejemplo (Ana y Luis) es la del borrador del PRO.",
-         "textos": []},
-        {"c": "8b", "corto": "PRO con lo básico en grupos", "rec": true, "cambia": true,
-         "linea": "8a más lo básico partido en grupos con palabras ticas, un monto por grupo.",
-         "dibuja": "En Armar, lo básico en nueve grupos con un monto cada uno, sin anotar movimientos. Los nombres son propuesta sin fuente; se prueban con 5 personas.",
-         "nota": "Los montos de cada grupo son de ejemplo: suman los ₡800,000 de lo básico del ejemplo.",
-         "extra": {"grupos": [
-           {"es": "Casa", "sub": "alquiler o cuota", "monto": 300000},
-           {"es": "Comida", "sub": "súper, feria, pulpe", "monto": 200000},
-           {"es": "Pasajes o gasolina", "sub": "", "monto": 70000},
-           {"es": "Recibos", "sub": "luz, agua, internet, cel", "monto": 60000},
-           {"es": "Cuotas de la tienda", "sub": "", "monto": 50000},
-           {"es": "Lo de los güilas o el cole", "sub": "", "monto": 40000},
-           {"es": "Salud y farmacia", "sub": "", "monto": 30000},
-           {"es": "Lo que mando a la familia", "sub": "", "monto": 30000},
-           {"es": "Gustitos", "sub": "", "monto": 20000}
-         ]},
-         "textos": [{"id": "nombres", "es": "Casa · Comida · Pasajes o gasolina · Recibos · Cuotas de la tienda · Lo de los güilas o el cole · Salud y farmacia · Lo que mando a la familia · Gustitos", "en": null, "nota": "Propuesta sin fuente. El informe no trae el inglés."}]},
-        {"c": "8c", "corto": "PRO que anota lo gastado", "rec": false, "cambia": true,
-         "linea": "8b más anotar gastos: lo gastado de verdad contra lo planeado.",
-         "dibuja": "Cada grupo con una barra de 18 px que muestra lo gastado contra lo planeado. Cuesta 3 o 4 toques por gasto, y el sinpe no dice qué fue.",
-         "nota": "Los montos gastados son de ejemplo.",
-         "extra": {"gastado": [310000, 150000, 60000, 60000, 35000]},
-         "textos": [
-           {"id": "titulo", "es": "Lo gastado, grupo por grupo", "en": null, "nota": "Texto de la maqueta; el informe no lo da."},
-           {"id": "planeado", "es": "de {monto} planeados", "en": null, "nota": "Texto de la maqueta; el informe no lo da."}
-         ]},
-        {"c": "8d", "corto": "PRO como el borrador", "rec": false, "cambia": false,
-         "linea": "Todo el borrador 6k, con los arreglos D1 a D15.",
-         "dibuja": "Las cuatro pestañas del borrador (Armar, El mes, Quincenas, 6 meses), el coach «Te sugiero» y «Descargar para Excel». Es el flujo largo que el research del 29 de septiembre dijo no armar.",
-         "textos": []}
-      ]
-    },
-    {
-      "n": 9, "seccion": "pro",
-      "titulo": "¿Dónde vive la quincena?",
-      "decidido": "El PRO trae «Quincenas» y el faltante sale en rojo, sin decidir. «Sin día de pago fijo» (gratis) está por construir.",
-      "rec": "9b",
-      "porque": "Se puede contar en la beta cuántos cobran por quincena. Si son muchos, 9a es la función gratis que ninguna app top da, y cobrarla en Costa Rica choca con «lo gratis alcanza».",
-      "opciones": [
-        {"c": "9a", "corto": "quincena gratis en Tu plata", "rec": false, "cambia": true,
-         "linea": "Gratis y en Tu plata: «Me pagan dos veces al mes» parte «Tu mes» en dos bloques.",
-         "dibuja": "En la hoja del ingreso, «Me pagan dos veces al mes». «Tu mes» se parte en «Del 1 al 15» y «Del 16 al fin de mes», cada uno con sus pagos y su «Lo que te queda». Grande: cambia el motor, Hoy y Armá tu plan.",
-         "nota": "Ejemplo: el sueldo del ejemplo en dos pagos iguales, lo básico mitad y mitad y cada deuda en la quincena de su día.",
-         "textos": [
-           {"id": "toggle", "es": "Me pagan dos veces al mes", "en": "I get paid twice a month"},
-           {"id": "q1", "es": "Del 1 al 15", "en": "1st to 15th", "nota": "Ya existe en el PRO."},
-           {"id": "q2", "es": "Del 16 al fin de mes", "en": "16th to end of month", "nota": "Ya existe en el PRO."}
-         ]},
-        {"c": "9b", "corto": "quincena en el PRO, sin rojo", "rec": true, "cambia": true,
-         "linea": "En el PRO, como hoy, pero sin rojo: se dice qué pasar de la otra quincena.",
-         "dibuja": "La pestaña «Quincenas» con Entra, Sale y Queda por quincena. Cuando una no alcanza no se pinta de rojo: dice qué pasar.",
-         "textos": [{"id": "aviso", "es": "Pasá {amount} de la otra quincena.", "en": "Move {amount} from your other paycheck."}]},
-        {"c": "9c", "corto": "quincena después", "rec": false, "cambia": false,
-         "linea": "En ninguno por ahora: la quincena espera a que la beta la pida.",
-         "dibuja": "Tu mes sin cambios y una nota: la quincena espera.",
-         "textos": []}
-      ]
-    },
-    {
-      "n": 10, "seccion": "pro",
-      "titulo": "¿Cómo se ve «El mes» del PRO?",
-      "decidido": "Para la app: sin barra apilada ni puntos de color, y la dona grande de Deudas con los porcentajes afuera, en tinta.",
-      "rec": "10a",
-      "porque": "Las barras simples se entienden mucho más fácil que los pasteles, y un porcentaje solo se presta al error. Colones antes que porcentajes. Si querés un dibujo, 10b.",
-      "opciones": [
-        {"c": "10a", "corto": "El mes como Tu mes", "rec": true, "cambia": true,
-         "linea": "«El mes» igual que «Tu mes»: sin barra apilada y sin porcentajes.",
-         "dibuja": "Tarjeta blanca con «Te queda ₡41,292» grande y la lista: Entra, cada grupo de lo básico, Deudas, Ahorro, lo apartado para los gastos del año y el total con raya. Cada grupo se abre con ›.",
-         "nota": "Los montos de cada grupo son de ejemplo (los mismos de 8b).",
-         "textos": [{"id": "apartado", "es": "Lo apartado para los gastos del año", "en": "What you set aside for yearly costs", "nota": "Reemplaza «el sobre»: en Costa Rica «sobre» es plata separada en el banco."}]},
-        {"c": "10b", "corto": "El mes con una barra por grupo", "rec": false, "cambia": false,
-         "linea": "10a más una barra simple de 18 px por grupo.",
-         "dibuja": "Debajo de cada fila, una barra de 18 px que muestra qué parte de lo que entra se va en ese grupo; el monto en colones a la derecha y el porcentaje chico al lado, nunca solo.",
-         "nota": "Barras, no pastel. Los montos de cada grupo son de ejemplo.",
-         "textos": []},
-        {"c": "10c", "corto": "El mes con dona en una hoja", "rec": false, "cambia": true,
-         "linea": "10a más una dona grande en una hoja «¿En qué se va?».",
-         "dibuja": "Una hoja con el aro al 72 % del ancho, el total en el centro, los porcentajes afuera en tinta y el color de cada grupo al lado de su número. Coherente con Deudas; un aro de seis colores es un pastel.",
-         "nota": "Choca con la evidencia de numeracia para este público.",
-         "textos": [
-           {"id": "puerta", "es": "¿En qué se va?", "en": null, "nota": "El informe no trae el inglés."},
-           {"id": "centro", "es": "Entra al mes", "en": null, "nota": "Texto de la maqueta."},
-           {"id": "resto", "es": "Resto de lo básico", "en": null, "nota": "Texto de la maqueta."},
-           {"id": "ahorros", "es": "Ahorro y gastos del año", "en": null, "nota": "Texto de la maqueta."}
-         ]}
-      ]
-    },
-    {
-      "n": 11, "seccion": "pro",
-      "titulo": "¿Cómo se ofrece el PRO?",
-      "decidido": "Aparte de la app, fuera de la beta y sin cobro antes del abogado. Nada preseleccionado y «Ahora no» del mismo peso que «Ver el PRO» (ley 10946).",
-      "rec": "11b",
-      "porque": "Una puerta en contexto es lo que piden Apple y la ley. 11b va después del abogado y de la beta; durante la beta, 11a. 11c pone un candado sobre lo que ya funciona.",
-      "opciones": [
-        {"c": "11a", "corto": "solo una fila en Ajustes", "rec": false, "cambia": false,
-         "linea": "Solo una fila en Ajustes: «Presupuesto PRO ›». Nada en Tu plata.",
-         "dibuja": "Una lista de Ajustes con la fila «Presupuesto PRO ›». Lo más limpio y lo que menos gente encuentra.",
-         "textos": []},
-        {"c": "11b", "corto": "puerta en contexto", "rec": true, "cambia": true,
-         "linea": "11a más una puerta al final de «Tu mes» que abre una pantalla con dos botones iguales.",
-         "dibuja": "Al final de la tarjeta Tu mes, debajo del total, una fila-puerta. Abre una pantalla con tres líneas de qué trae el PRO, el precio en colones en grande y dos botones del mismo tamaño y color. Nunca sale al pasarse ni con una deuda atrasada.",
-         "nota": "El precio todavía no existe: va en una caja punteada. Las tres líneas son de la maqueta.",
-         "textos": [
-           {"id": "puerta", "es": "Partir lo básico en grupos", "en": "Split your essentials into groups"},
-           {"id": "l1", "es": "Quién pone qué, si son dos.", "en": null, "nota": "Texto de la maqueta; el informe no lo da."},
-           {"id": "l2", "es": "Seis meses por delante, con diciembre y enero.", "en": null, "nota": "Texto de la maqueta; el informe no lo da."},
-           {"id": "l3", "es": "Lo básico en grupos, con un monto cada uno.", "en": null, "nota": "Texto de la maqueta; el informe no lo da."},
-           {"id": "ver", "es": "Ver el PRO", "en": null, "nota": "El informe no trae el inglés."},
-           {"id": "ahora", "es": "Ahora no", "en": null, "nota": "El informe no trae el inglés."}
-         ]},
-        {"c": "11c", "corto": "etiqueta PRO dentro de Tu plata", "rec": false, "cambia": true,
-         "linea": "Etiqueta «PRO» o candado sobre las funciones dentro de Tu plata.",
-         "dibuja": "La fila de grupos con una etiqueta «PRO» que, al tocarla, pide pagar. Es lo que hacen Mobills y Goodbudget. No se recomienda: es la trampa suave que más pega en este público.",
-         "textos": [{"id": "puerta", "es": "Partir lo básico en grupos", "en": "Split your essentials into groups"}]}
-      ]
-    },
-    {
-      "n": 12, "seccion": "progreso",
-      "titulo": "¿Qué va arriba de los pagos en Progreso?",
-      "decidido": "El tarrito sigue grande y se llena por niveles. Tres stickers, tres pagos con la fecha en palabras y «Cuánto del camino llevás» como fila. Barra de 18 px en el camino.",
-      "rec": "12b",
-      "porque": "Quedan dos números (58 h y 3 %) y una frase. Las apps top ponen dos o tres antes de lo tocable. 12c si querés cajitas en Progreso.",
-      "opciones": [
-        {"c": "12a", "corto": "Progreso como hoy", "rec": false, "cambia": false,
-         "linea": "Como hoy: seis números antes del primer pago.",
-         "dibuja": "El tarrito, 58 h «horas a casa», «Tu tarrito hacia Un mes de trabajo», «Faltan 115 h…» y la fila «Cuánto del camino llevás 3 %».",
-         "textos": []},
-        {"c": "12b", "corto": "una frase y la barra en la fila", "rec": true, "cambia": true,
-         "linea": "Una frase con el número más chico, y la barra de 18 px dentro de la fila del camino.",
-         "dibuja": "El tarrito y 58 h. Una sola frase: «Ya trajiste 58 horas a casa.» Cerca de la marca diría «Faltan 23 h para Un mes de trabajo.». La fila del camino lleva la barra adentro, el 3 % a la derecha y la flecha a 347.",
-         "nota": "Se muestra el número menor de los dos: aquí 58 h contra 115 h que faltan.",
-         "textos": [
-           {"id": "frase", "es": "Ya trajiste {h} horas a casa.", "en": "You have already brought {h} hours home."},
-           {"id": "frase2", "es": "Faltan {n} h para {name}.", "en": "{n} h to go for {name}."}
-         ]},
-        {"c": "12c", "corto": "Progreso con dos cajitas", "rec": false, "cambia": true,
-         "linea": "El tarrito y dos cajitas: «Siguiente marca» y «Cuánto del camino llevás».",
-         "dibuja": "El tarrito y 58 h, y debajo dos cajitas 2 × 2: Siguiente marca (faltan 115 h, Un mes de trabajo) y Cuánto del camino llevás (3 % con la barra de 18 px). Sin frase.",
-         "textos": [
-           {"id": "mini1", "es": "Siguiente marca", "en": null, "nota": "El informe no trae el inglés."},
-           {"id": "mini1num", "es": "faltan {n} h", "en": null, "nota": "El informe no trae el inglés."}
-         ]}
-      ]
-    },
-    {
-      "n": 13, "seccion": "progreso",
-      "titulo": "¿Qué dicen las cajitas de los stickers que siguen?",
-      "decidido": "Los dos que están más cerca, cajita punteada con «homecoming No. NN». Las sorpresas van sin nombre al final.",
-      "rec": "13b",
-      "porque": "«Dos cajitas vacías me muestran lo que no tengo» pasa a «me falta poquito». Es el mismo dato, con el número más chico.",
-      "opciones": [
-        {"c": "13a", "corto": "cajitas como hoy", "rec": false, "cambia": false,
-         "linea": "Como hoy: cajita punteada, número de sticker, nombre y «X de Y».",
-         "dibuja": "Tres stickers: el último ganado y las dos cajitas punteadas, con su nombre y «2.2 de 3 meses» y «58 de 173 h».",
-         "textos": []},
-        {"c": "13b", "corto": "lo que falta, en minúscula", "rec": true, "cambia": true,
-         "linea": "Una línea corta con el número más chico: «faltan ₡600,000», «faltan 115 h».",
-         "dibuja": "Las mismas cajitas punteadas, con el nombre y una línea corta con lo que falta, en minúscula. Sin «X de Y». Hay que medir que quepa a 320 px con letra grande.",
-         "textos": [
-           {"id": "fund", "es": "faltan {amount}", "en": "{amount} to go"},
-           {"id": "horas", "es": "faltan {n} h", "en": "{n} h to go"},
-           {"id": "uno", "es": "falta 1 pago", "en": "1 payment to go"},
-           {"id": "pagos", "es": "faltan {n} pagos", "en": "{n} payments to go"}
-         ]},
-        {"c": "13c", "corto": "solo la cajita y el nombre", "rec": false, "cambia": false,
-         "linea": "Solo la cajita y el nombre, sin número.",
-         "dibuja": "Las cajitas punteadas con solo el nombre, como el progreso por área de Finch. Menos números; pierde el «me falta poquito».",
-         "textos": []}
-      ]
-    },
-    {
-      "n": 14, "seccion": "progreso",
-      "titulo": "¿Y el historial de pagos?",
-      "decidido": "Tres pagos con la fecha en palabras y «Ver los N pagos ›». «Deshacer» tiene que quedar a mano (v7.50).",
-      "rec": "14b",
-      "porque": "Deshacer no puede quedar lejos, pero tampoco tiene que ser lo primero que ves en una tarjeta que celebra. El sticker en la fila pide medir a 320 con nombres largos.",
-      "opciones": [
-        {"c": "14a", "corto": "historial como hoy", "rec": false, "cambia": false,
-         "linea": "Como hoy: «Deshacer el último pago» arriba, tres pagos y «Ver los 5 pagos ›».",
-         "dibuja": "La tarjeta de historial como está: la pastilla de deshacer arriba, tres pagos y la puerta.",
-         "textos": []},
-        {"c": "14b", "corto": "deshacer al final y sticker", "rec": true, "cambia": false,
-         "linea": "«Deshacer» pasa al final de la tarjeta, y el pago que cierra una deuda lleva su sticker.",
-         "dibuja": "Tres pagos y «Ver los 5 pagos ›». «Deshacer el último pago» pasa a fila-puerta al final, con la misma confirmación de hoy. El pago que dejó una deuda en cero lleva su sticker chico, de unos 32 px, a la izquierda.",
-         "nota": "Aquí el sticker se pone en un pago solo para que se vea: en el ejemplo ningún pago cerró una deuda.",
-         "textos": []},
-        {"c": "14c", "corto": "deshacer solo en la hoja", "rec": false, "cambia": false,
-         "linea": "14b sin «Deshacer» en Progreso: vive solo en la hoja del historial completo.",
-         "dibuja": "La tarjeta con tres pagos y sin deshacer. Un toque más para deshacer.",
-         "textos": []}
-      ]
+     "id": "pro2",
+     "grupo": "pro",
+     "pie": "Quincenas: el faltante sale en rojo",
+     "alt": "Captura del borrador del PRO en la v7.60, pestaña Quincenas: el faltante de la primera quincena en rojo",
+     "dia": {
+      "archivo": "f1-presupuesto-pro-mis-3-v760-dia.jpg",
+      "ancho": 300
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "progreso",
+   "titulo": "Progreso",
+   "sub": "Cuatro decisiones: tres de Progreso y una que toca también a Tu plata.",
+   "antes": [
+    {
+     "id": "prog1",
+     "grupo": "prog",
+     "etiqueta": "Progreso hoy: seis números antes del primer pago",
+     "pie": "Progreso, parte de arriba: tarrito, 58 h, 3 %, tres stickers",
+     "alt": "Captura de Progreso en la v7.60, parte de arriba: el tarrito, 58 horas, el 3 por ciento y tres stickers",
+     "dia": {
+      "archivo": "f1-progreso-v760-dia.jpg",
+      "recorte": [
+       0,
+       0,
+       780,
+       1900
+      ],
+      "ancho": 300
+     },
+     "noche": {
+      "archivo": "f1-progreso-v760-noche.jpg",
+      "recorte": [
+       0,
+       0,
+       780,
+       1900
+      ],
+      "ancho": 300
+     }
+    },
+    {
+     "id": "prog2",
+     "grupo": "prog",
+     "pie": "parte de abajo: logros e historial de pagos",
+     "alt": "Captura de Progreso en la v7.60, parte de abajo: logros e historial de pagos",
+     "dia": {
+      "archivo": "f1-progreso-v760-dia.jpg",
+      "recorte": [
+       0,
+       1900,
+       780,
+       3212
+      ],
+      "ancho": 300
+     },
+     "noche": {
+      "archivo": "f1-progreso-v760-noche.jpg",
+      "recorte": [
+       0,
+       1900,
+       780,
+       3212
+      ],
+      "ancho": 300
+     }
+    }
+   ]
+  }
+ ],
+ "decisiones": [
+  {
+   "n": 1,
+   "seccion": "plata",
+   "titulo": "¿Cómo se ve «Lo que te queda»?",
+   "decidido": "6l R: el número y «Por semana». LENGUAJE 17: la franja de arte con el velo lleno donde empieza el texto. Hoy conserva «Te quedan ₡41,292 hasta el 24».",
+   "rec": "1a",
+   "porque": "Un número grande con una sola referencia es lo que mejor lee quien maneja poco los números. Con 1b son ocho números antes de bajar, y «por semana» fue lo que 6 de 36 simulados no cuadraron.",
+   "opciones": [
+    {
+     "c": "1a",
+     "corto": "como está, con la franja",
+     "rec": true,
+     "cambia": false,
+     "linea": "Como 6l R, más la franja de arte ya decidida arriba.",
+     "dibuja": "Tarjeta con la mesa y la billetera recortada en franja, el rótulo, ₡41,292 grande y la frase de «Por semana». Sin cajitas ni barra.",
+     "textos": [],
+     "nota": "La v7.60 todavía no tiene la franja: la billetera va chica en la esquina. Esta opción sí cambia lo que se ve."
+    },
+    {
+     "c": "1b",
+     "corto": "franja y dos cajitas",
+     "rec": false,
+     "cambia": true,
+     "linea": "Número grande y dos cajitas debajo: «Por semana» y los días hasta que te paguen.",
+     "dibuja": "La tarjeta con franja y el número; debajo, dos cajitas blancas 2 × 2: Por semana (unos ₡9,000) y Hasta que te paguen (16 días, hasta el 24). Al tocar «Por semana» abre una hoja chica con la cuenta.",
+     "nota": "La frase «Por semana…» sale de la tarjeta y pasa a la cajita. Abajo, la hoja que abre.",
+     "textos": [
+      {
+       "id": "hoja",
+       "es": "Lo que te queda, repartido en las semanas hasta que te paguen.",
+       "en": "What you have left, spread over the weeks until payday."
+      },
+      {
+       "id": "mini1",
+       "es": "Por semana",
+       "en": null,
+       "nota": "Rótulo de la cajita. El informe no lo lista como texto nuevo."
+      },
+      {
+       "id": "mini2",
+       "es": "Hasta que te paguen",
+       "en": null,
+       "nota": "Rótulo de la cajita (lenguaje de Hoy). El informe no lo lista como texto nuevo."
+      },
+      {
+       "id": "unos",
+       "es": "unos {week}",
+       "en": null,
+       "nota": "El informe lo usa sin listarlo como texto nuevo."
+      },
+      {
+       "id": "dias",
+       "es": "{n} días",
+       "en": null,
+       "nota": "El informe lo usa sin listarlo como texto nuevo."
+      },
+      {
+       "id": "hasta",
+       "es": "hasta el {day}",
+       "en": null,
+       "nota": "El informe lo usa sin listarlo como texto nuevo."
+      }
+     ],
+     "rediseno": true
+    },
+    {
+     "c": "1c",
+     "corto": "número y una pastilla",
+     "rec": false,
+     "cambia": true,
+     "linea": "Número grande y una pastilla al lado del rótulo: «unos ₡9,000 por semana».",
+     "dibuja": "La tarjeta con franja; al lado del rótulo, una pastilla en celeste con «unos ₡9,000 por semana». Sin la frase larga y sin cajitas.",
+     "textos": [
+      {
+       "id": "pastilla",
+       "es": "unos {week} por semana",
+       "en": "about {week} a week"
+      }
+     ],
+     "rediseno": true
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "seccion": "plata",
+   "titulo": "¿Cómo se ve la lista «Tu mes»?",
+   "decidido": "Las cinco filas en ese orden, el total en texto plano con raya gruesa, los signos «−» en las salidas y las flechitas a 347.",
+   "rec": "2a",
+   "porque": "Simplifi muestra la cuenta completa en cinco filas sin pedir un toque, y las cinco suman exacto. Es «Tu mes». No hay nada en las apps top que «Tu mes» no tenga, salvo el ritmo, que necesita el gasto real.",
+   "opciones": [
+    {
+     "c": "2a",
+     "corto": "lista como está",
+     "rec": true,
+     "cambia": false,
+     "linea": "La lista en tarjeta blanca, como está.",
+     "dibuja": "Tarjeta con el rótulo Tu mes, las cinco filas con flechita (Te llega, Lo básico, Tus deudas, ahorro, Gastos del año), la raya gruesa y Lo que te queda ₡41,292. Sin la nota del ✓, que se acorta o se va.",
+     "textos": []
+    },
+    {
+     "c": "2b",
+     "corto": "entra y sale arriba",
+     "rec": false,
+     "cambia": true,
+     "linea": "Dos cajitas arriba de la lista: lo que entra y lo que sale.",
+     "dibuja": "La misma tarjeta con dos cajitas arriba de la lista: Te llega (₡1,450,000) y Sale (₡1,408,708). Suma un número nuevo que tiene que cuadrar.",
+     "textos": [
+      {
+       "id": "entra",
+       "es": "Te llega",
+       "en": "Comes in"
+      },
+      {
+       "id": "sale",
+       "es": "Sale",
+       "en": "Goes out"
+      }
+     ],
+     "rediseno": true,
+     "nota": "Dos cajitas dentro de una tarjeta no existen todavía en ninguna maqueta: pide medirse a 320 px."
+    },
+    {
+     "c": "2c",
+     "corto": "estado en cada salida",
+     "rec": false,
+     "cambia": true,
+     "linea": "Cada salida dice su estado: «Pagadas 2 de 3», «Apartado ✓», «Por pagar».",
+     "dibuja": "Igual que 2a, con la bajada de cada salida cambiada por su estado. Se muestra con 2 de 3 pagos anotados para que se vea el estado.",
+     "nota": "Lo básico no tiene estado, así que conserva su bajada.",
+     "textos": [
+      {
+       "id": "pagadas",
+       "es": "Pagadas {n} de {m}",
+       "en": "Paid {n} of {m}"
+      },
+      {
+       "id": "porpagar",
+       "es": "Por pagar",
+       "en": "To pay"
+      }
+     ],
+     "rediseno": true
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "seccion": "plata",
+   "titulo": "¿Los seis rótulos de Tu plata van en mayúscula o en minúscula?",
+   "decidido": "LENGUAJE 8: las cajitas van en minúscula de oración y «TU PRÓXIMO PAGO» en mayúscula; los demás rótulos «quedan como están». Esta decisión es solo para los seis rótulos de Tu plata.",
+   "rec": "3b",
+   "porque": "No hay evidencia sobre mayúsculas: es coherencia y gusto. La mayúscula queda para lo que ya la tiene en Hoy y Deudas, igual que el albaricoque queda solo para «Ya pagué».",
+   "opciones": [
+    {
+     "c": "3a",
+     "corto": "mayúscula en todas",
+     "rec": false,
+     "cambia": false,
+     "linea": "Mayúscula en las seis tarjetas de Tu plata, como hoy.",
+     "dibuja": "Las seis tarjetas de Tu plata con su rótulo en mayúscula, debajo de «Tu próximo pago» de Hoy: Lo que te queda, Tu mes, Ahorro de emergencia, Un consejo, Gastos del año y Tu aguinaldo.",
+     "textos": []
+    },
+    {
+     "c": "3b",
+     "corto": "minúscula de oración",
+     "rec": true,
+     "cambia": false,
+     "linea": "Minúscula de oración en los seis rótulos de Tu plata.",
+     "dibuja": "Las mismas seis tarjetas con el rótulo en minúscula de oración. «Tu próximo pago» de Hoy queda en mayúscula. Es un cambio de estilo, no del diccionario.",
+     "textos": [],
+     "rediseno": true
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "seccion": "plata",
+   "titulo": "¿Cómo se ve el ahorro de emergencia?",
+   "decidido": "El ahorro queda a la vista como tarjeta. La barra va a 18 px y las cajitas, blancas. «Usé» ya dice «Para eso está. No es un retroceso.».",
+   "rec": "4a",
+   "porque": "Qapital, Monarch y las caixinhas de Nubank hacen imagen, monto, «X de Y» y una frase de proyección. 4a ya es eso, y la proyección es la única línea que todas repiten.",
+   "opciones": [
+    {
+     "c": "4a",
+     "corto": "ahorro como hoy",
+     "rec": true,
+     "cambia": false,
+     "linea": "Como hoy, con la barra a 18 px.",
+     "dibuja": "Rótulo, ₡1,800,000 grande, «2.2 meses de lo básico», la barra de 18 px con las marcas de 1, 2 y 3 meses, el siguiente paso, la frase de «llegás en agosto 2027», los botones y el chanchito chico en la esquina.",
+     "textos": []
+    },
+    {
+     "c": "4b",
+     "corto": "ahorro con dos cajitas",
+     "rec": false,
+     "cambia": true,
+     "linea": "Número, barra y dos cajitas: «Siguiente paso» y «Entradas y salidas».",
+     "dibuja": "₡1,800,000 grande, la barra de 18 px y, debajo, dos cajitas 2 × 2: Siguiente paso (₡2,400,000, faltan ₡600,000) y Entradas y salidas (con la cuenta). Debajo, «Agregué» y «Usé». La frase de la fecha sale de la tarjeta.",
+     "nota": "El informe dice que son 3 entradas y salidas; el ejemplo de la app trae 4.",
+     "textos": [
+      {
+       "id": "mini1",
+       "es": "Siguiente paso",
+       "en": null,
+       "nota": "Ya existe: sale de «Siguiente paso: tres meses» (goal_3)."
+      },
+      {
+       "id": "mini1sub",
+       "es": "faltan {missing}",
+       "en": "{missing} to go",
+       "nota": "La misma clave que 13b."
+      },
+      {
+       "id": "mini2",
+       "es": "Entradas y salidas",
+       "en": "Inflows and outflows",
+       "nota": "Ya existe en el diccionario."
+      }
+     ],
+     "rediseno": true
+    },
+    {
+     "c": "4c",
+     "corto": "ahorro con chanchito en franja",
+     "rec": false,
+     "cambia": false,
+     "linea": "Como 4a, con el chanchito en franja arriba de la tarjeta.",
+     "dibuja": "La tarjeta de 4a con el chanchito recortado en franja, como la mesa en «Lo que te queda». Dos franjas en la misma pestaña; pide medir el contraste a 4,5:1.",
+     "textos": [],
+     "rediseno": true
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "seccion": "plata",
+   "titulo": "¿«Ya pagué» en albaricoque en toda la cadena?",
+   "decidido": "«Ya pagué» en albaricoque en toda la app: es el único botón con resaltado. Esta decisión confirma eso y resuelve lo que queda abierto: «Ya lo pagué» del gasto del año y «Anotar el pago» de la hoja.",
+   "rec": "5a",
+   "porque": "Es lo que LENGUAJE ya recomendaba; solo falta tu sí. 5c es la opción si tres botones albaricoque en una hoja te parecen mucho.",
+   "opciones": [
+    {
+     "c": "5a",
+     "corto": "albaricoque en las pastillas y en «Ya lo pagué»",
+     "rec": true,
+     "cambia": true,
+     "linea": "Albaricoque en las pastillas y en «Ya lo pagué»; «Anotar el pago» sigue azul.",
+     "dibuja": "La hoja «Pagos de este mes» con las tres pastillas «Ya pagué» en albaricoque de 44 px y el párrafo del calendario reducido a una línea. Abajo, «Ya lo pagué» del gasto del año en albaricoque y «Anotar el pago» en azul.",
+     "textos": [
+      {
+       "id": "recordatorio",
+       "es": "Un recordatorio por deuda y otro el día de pago.",
+       "en": "One reminder per debt and one on payday."
+      }
+     ]
+    },
+    {
+     "c": "5b",
+     "corto": "albaricoque en toda la cadena",
+     "rec": false,
+     "cambia": true,
+     "linea": "Igual que 5a, pero «Anotar el pago» también en albaricoque.",
+     "dibuja": "La hoja «Pagos de este mes» con las tres pastillas en albaricoque, y abajo «Ya lo pagué» y «Anotar el pago», los dos en albaricoque. Toda la cadena de «pagué» del mismo color.",
+     "nota": "Son dos botones albaricoque en la misma cadena: Hoy y la hoja.",
+     "textos": [
+      {
+       "id": "recordatorio",
+       "es": "Un recordatorio por deuda y otro el día de pago.",
+       "en": "One reminder per debt and one on payday."
+      }
+     ]
+    },
+    {
+     "c": "5c",
+     "corto": "la hoja rediseñada, un solo botón",
+     "rec": false,
+     "cambia": true,
+     "rediseno": true,
+     "linea": "La hoja se rediseña: cada deuda con su estado y un solo botón albaricoque.",
+     "dibuja": "Cada deuda es una fila con su estado a la derecha, «toca pagar el 5» o «Por pagar», y abajo un solo botón albaricoque «Ya pagué» para la deuda que toca primero. Tocar otra fila la selecciona. Un resaltado en vez de tres.",
+     "nota": "Pide medirse a 320 px con nombres largos.",
+     "textos": [
+      {
+       "id": "porpagar",
+       "es": "Por pagar",
+       "en": "To pay"
+      }
+     ]
+    },
+    {
+     "c": "5d",
+     "corto": "azul claro, como hoy",
+     "rec": false,
+     "cambia": false,
+     "linea": "Azul claro, como hoy. Nada cambia.",
+     "dibuja": "La hoja «Pagos de este mes» como está en la v7.60: tres pastillas azul claro y el párrafo largo del calendario.",
+     "nota": "Contradice la regla de «Ya pagué» en toda la app.",
+     "textos": []
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "seccion": "plata",
+   "titulo": "¿Qué pasa cuando no alcanza?",
+   "decidido": "El total «No alcanza por ₡X» en texto plano, sin rojo. El consejo corto arriba de Tu plata.",
+   "rec": "6b",
+   "porque": "Es la frase de hoy partida en tres toques: la app dice qué mover y lo abre. Más del 85 % hace algo cuando se pasa, y 15 de 36 simulados no supieron qué hacer.",
+   "opciones": [
+    {
+     "c": "6a",
+     "corto": "no alcanza como está",
+     "rec": false,
+     "cambia": false,
+     "linea": "Como está: «No alcanza por…» al final de Tu mes y el consejo como párrafo arriba.",
+     "dibuja": "Con el ejemplo «justo» de la app, el único que no alcanza: la tarjeta de arriba con el consejo como párrafo y Tu mes con «No alcanza por ₡43,000» sin rojo.",
+     "textos": [],
+     "nota": "El informe usa ₡35,000 de ejemplo; aquí sale el ejemplo «justo» de la app, el único que no alcanza (₡43,000)."
+    },
+    {
+     "c": "6b",
+     "corto": "tres puertas",
+     "rec": true,
+     "cambia": true,
+     "linea": "El consejo se vuelve tres puertas que abren una hoja, con una fila bajo el total.",
+     "dibuja": "El total no se toca; debajo, dentro de la tarjeta, la fila «Qué podés mover ›», que sale solo cuando no alcanza. Abre una hoja con tres filas tocables y, al final, la frase de «hablá con quien te prestó». El párrafo de arriba se va.",
+     "textos": [
+      {
+       "id": "puerta",
+       "es": "Qué podés mover",
+       "en": "What you can move"
+      },
+      {
+       "id": "f1",
+       "es": "Bajar el ahorro al mes",
+       "en": "Lower monthly savings"
+      },
+      {
+       "id": "f2",
+       "es": "Bajar lo de más",
+       "en": "Lower what you add on top"
+      },
+      {
+       "id": "f3",
+       "es": "Revisar lo básico",
+       "en": "Review your essentials"
+      },
+      {
+       "id": "cierre",
+       "es": "Si ni así alcanza, hablá con quien te prestó antes de atrasarte.",
+       "en": "If it still falls short, talk to whoever lent you the money before you fall behind.",
+       "nota": "Clave propia y entera: ya no es un pedazo de r_short_b."
+      }
+     ],
+     "rediseno": true,
+     "nota": "Cambia 6l R (una fila nueva bajo el total) y T6 A (el consejo de arriba)."
+    },
+    {
+     "c": "6c",
+     "corto": "colchón de imprevistos",
+     "rec": false,
+     "cambia": true,
+     "linea": "Una fila opcional «Imprevistos»: primero se come el colchón.",
+     "dibuja": "Tu mes con una fila «Imprevistos» con un monto que pone la persona. «No alcanza» sale solo cuando se pasa del colchón. Cambia el motor. Se muestra con un colchón de ejemplo de ₡30,000.",
+     "nota": "El colchón de ₡30,000 es de ejemplo: el ejemplo de la app no trae uno.",
+     "textos": [
+      {
+       "id": "imprevistos",
+       "es": "Imprevistos",
+       "en": "Unexpected costs"
+      }
+     ],
+     "rediseno": true
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "seccion": "plata",
+   "titulo": "¿Qué hacemos con «Gastos del año» y «Tu aguinaldo»?",
+   "decidido": "El aguinaldo viene en blanco y del 1 de noviembre al 20 de diciembre Hoy lo pide. Hoy Tu plata mide cuatro columnas de alto a 390 px.",
+   "rec": "7b",
+   "porque": "32 de 36 simulados desconfiaron del aguinaldo prellenado. No se sugiere nada: se pregunta cuando toca. El salario escolar, después de la beta si alguien lo pide.",
+   "opciones": [
+    {
+     "c": "7a",
+     "corto": "tarjetas como hoy",
+     "rec": false,
+     "cambia": false,
+     "linea": "Como hoy: Gastos del año y Tu aguinaldo, cada uno en su tarjeta.",
+     "dibuja": "La tarjeta de Gastos del año (Riteve, Marchamo, Regalos de diciembre) y la de Tu aguinaldo con su campo.",
+     "textos": []
+    },
+    {
+     "c": "7b",
+     "corto": "aguinaldo en la hoja del ingreso",
+     "rec": true,
+     "cambia": false,
+     "linea": "El aguinaldo deja de ser tarjeta: su campo vive en la hoja del ingreso.",
+     "dibuja": "Tu plata queda en cinco bloques; aquí, solo la tarjeta de Gastos del año. El campo «Monto del aguinaldo» vive en la hoja de «Te llega al mes», que se muestra abajo. Hoy lo sigue pidiendo del 1 de noviembre al 20 de diciembre.",
+     "textos": [],
+     "rediseno": true
+    },
+    {
+     "c": "7c",
+     "corto": "aguinaldo y salario escolar",
+     "rec": false,
+     "cambia": true,
+     "linea": "7b más una fila opcional de salario escolar, que entra en enero.",
+     "dibuja": "La hoja del ingreso con el aguinaldo y, debajo, una fila opcional de salario escolar. Cambia el spec y el motor. Se pregunta; nunca se supone.",
+     "textos": [
+      {
+       "id": "escolar",
+       "es": "Salario escolar (llega en enero)",
+       "en": "Salario escolar (January bonus)"
+      }
+     ],
+     "rediseno": true
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "seccion": "pro",
+   "titulo": "¿Qué es el PRO?",
+   "decidido": "El borrador no está aprobado y salió de la beta. Lo que la app no tiene y la ronda 2 pide: meses por delante y la pareja. En la beta no se cobra nada.",
+   "rec": "8b",
+   "porque": "Es «más de lo mismo» (lo que el mercado cobra) sin pedir lo que nadie hace: anotar cada sinpe. 8c solo si la beta lo pide; 8a si querés el PRO más chico posible.",
+   "opciones": [
+    {
+     "c": "8a",
+     "corto": "PRO mínimo",
+     "rec": false,
+     "cambia": false,
+     "linea": "Pareja, 6 meses y CSV. Lo básico sigue en un solo monto.",
+     "dibuja": "Tres pantallas (Armar, El mes, 6 meses). En Armar: «En pareja» con quién pone qué y lo básico en un solo monto. Abajo, un pedazo de «6 meses».",
+     "nota": "La pareja del ejemplo (Ana y Luis) es la del borrador del PRO.",
+     "textos": []
+    },
+    {
+     "c": "8b",
+     "corto": "PRO con lo básico en grupos",
+     "rec": true,
+     "cambia": true,
+     "linea": "8a más lo básico partido en grupos con palabras ticas, un monto por grupo.",
+     "dibuja": "En Armar, lo básico en nueve grupos con un monto cada uno, sin anotar movimientos. Los nombres son propuesta sin fuente; se prueban con 5 personas.",
+     "nota": "Los montos de cada grupo son de ejemplo: suman los ₡800,000 de lo básico del ejemplo.",
+     "extra": {
+      "grupos": [
+       {
+        "clave": "comida",
+        "es": "Comida",
+        "en": "Food",
+        "sub": "súper, feria, pulpe",
+        "sub_en": "supermarket, farmers' market, corner store",
+        "monto": 200000
+       },
+       {
+        "clave": "pasajes",
+        "es": "Pasajes o gasolina",
+        "en": "Bus fares or gas",
+        "sub": "",
+        "monto": 70000
+       },
+       {
+        "clave": "recibos",
+        "es": "Recibos",
+        "en": "Bills",
+        "sub": "luz, agua, internet, cel",
+        "sub_en": "power, water, internet, phone",
+        "monto": 60000
+       },
+       {
+        "clave": "casa",
+        "es": "Casa",
+        "en": "Home",
+        "sub": "alquiler o cuota",
+        "sub_en": "rent or house payment",
+        "monto": 300000
+       },
+       {
+        "clave": "tienda",
+        "es": "Cuotas de la tienda",
+        "en": "Store installments",
+        "sub": "",
+        "monto": 50000
+       },
+       {
+        "clave": "guilas",
+        "es": "Lo de los güilas o el cole",
+        "en": "The kids and school",
+        "sub": "",
+        "monto": 40000
+       },
+       {
+        "clave": "salud",
+        "es": "Salud y farmacia",
+        "en": "Health and pharmacy",
+        "sub": "",
+        "monto": 30000
+       },
+       {
+        "clave": "familia",
+        "es": "Lo que mando a la familia",
+        "en": "Money I send to family",
+        "sub": "",
+        "monto": 30000
+       },
+       {
+        "clave": "gustitos",
+        "es": "Gustitos",
+        "en": "Little treats",
+        "sub": "",
+        "monto": 20000
+       }
+      ]
+     },
+     "textos": [
+      {
+       "id": "nombres",
+       "es": "Comida (súper, feria, pulpe) · Pasajes o gasolina · Recibos (luz, agua, internet, cel) · Casa (alquiler o cuota) · Cuotas de la tienda · Lo de los güilas o el cole · Salud y farmacia · Lo que mando a la familia · Gustitos",
+       "en": "Food (supermarket, farmers' market, corner store) · Bus fares or gas · Bills (power, water, internet, phone) · Home (rent or house payment) · Store installments · The kids and school · Health and pharmacy · Money I send to family · Little treats",
+       "nota": "Propuesta sin fuente: se prueba con 5 personas."
+      }
+     ]
+    },
+    {
+     "c": "8c",
+     "corto": "PRO que anota lo gastado",
+     "rec": false,
+     "cambia": true,
+     "linea": "8b más anotar gastos: lo gastado de verdad contra lo planeado.",
+     "dibuja": "Cada grupo con una barra de 18 px que muestra lo gastado contra lo planeado. Cuesta 3 o 4 toques por gasto, y el sinpe no dice qué fue.",
+     "nota": "Los montos gastados son de ejemplo.",
+     "extra": {
+      "gastado": [
+       310000,
+       150000,
+       60000,
+       60000,
+       35000
+      ]
+     },
+     "textos": [
+      {
+       "id": "titulo",
+       "es": "Lo gastado, grupo por grupo",
+       "en": null,
+       "nota": "Texto de la maqueta; el informe no lo da."
+      },
+      {
+       "id": "planeado",
+       "es": "de {monto} planeados",
+       "en": null,
+       "nota": "Texto de la maqueta; el informe no lo da."
+      },
+      {
+       "id": "nombres",
+       "es": "Los mismos grupos de 8b",
+       "en": null,
+       "nota": "Los nombres vienen de 8b."
+      }
+     ]
+    },
+    {
+     "c": "8d",
+     "corto": "PRO como el borrador",
+     "rec": false,
+     "cambia": false,
+     "linea": "Todo el borrador 6k, con los arreglos D1 a D15.",
+     "dibuja": "Las cuatro pestañas del borrador (Armar, El mes, Quincenas, 6 meses), el coach «Te sugiero» y «Descargar para Excel». Es el flujo largo que el research del 29 de septiembre dijo no armar.",
+     "textos": []
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "seccion": "pro",
+   "titulo": "¿Dónde vive la quincena?",
+   "decidido": "El PRO trae «Quincenas» y el faltante sale en rojo, sin decidir. «Sin día de pago fijo» (gratis) está por construir.",
+   "rec": "9b",
+   "porque": "Se puede contar en la beta cuántos cobran por quincena. Si son muchos, 9a es la función gratis que ninguna app top da, y cobrarla en Costa Rica choca con «lo gratis alcanza».",
+   "opciones": [
+    {
+     "c": "9a",
+     "corto": "quincena gratis en Tu plata",
+     "rec": false,
+     "cambia": true,
+     "linea": "Gratis y en Tu plata: «Me pagan dos veces al mes» parte «Tu mes» en dos bloques.",
+     "dibuja": "En la hoja del ingreso, «Me pagan dos veces al mes». «Tu mes» se parte en «Del 1 al 15» y «Del 16 al fin de mes», cada uno con sus pagos y su «Lo que te queda». Grande: cambia el motor, Hoy y Armá tu plan.",
+     "nota": "Ejemplo: el sueldo del ejemplo en dos pagos iguales, lo básico mitad y mitad y cada deuda en la quincena de su día.",
+     "textos": [
+      {
+       "id": "toggle",
+       "es": "Me pagan dos veces al mes",
+       "en": "I get paid twice a month"
+      },
+      {
+       "id": "q1",
+       "es": "Del 1 al 15",
+       "en": "1st to 15th",
+       "nota": "Ya existe en el PRO."
+      },
+      {
+       "id": "q2",
+       "es": "Del 16 al fin de mes",
+       "en": "16th to end of month",
+       "nota": "Ya existe en el PRO."
+      },
+      {
+       "id": "llega",
+       "es": "Te llega",
+       "en": null,
+       "nota": "Texto de la maqueta (en la lista de hoy dice «Te llega al mes»)."
+      },
+      {
+       "id": "si",
+       "es": "Sí",
+       "en": null,
+       "nota": "Texto de la maqueta."
+      }
+     ]
+    },
+    {
+     "c": "9b",
+     "corto": "quincena en el PRO, sin rojo",
+     "rec": true,
+     "cambia": true,
+     "linea": "En el PRO, como hoy, pero sin rojo: se dice qué pasar de la otra quincena.",
+     "dibuja": "La pestaña «Quincenas» con Entra, Sale y Queda por quincena. Cuando una no alcanza no se pinta de rojo: dice qué pasar.",
+     "textos": [
+      {
+       "id": "aviso",
+       "es": "Pasá {amount} de la otra quincena.",
+       "en": "Move {amount} from your other paycheck."
+      }
+     ]
+    },
+    {
+     "c": "9c",
+     "corto": "quincena después",
+     "rec": false,
+     "cambia": false,
+     "linea": "En ninguno por ahora: la quincena espera a que la beta la pida.",
+     "dibuja": "Tu mes sin cambios y una nota: la quincena espera.",
+     "textos": []
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "seccion": "pro",
+   "titulo": "¿Cómo se ve «El mes» del PRO?",
+   "decidido": "Para la app: sin barra apilada ni puntos de color, y la dona grande de Deudas con los porcentajes afuera, en tinta.",
+   "rec": "10a",
+   "porque": "Las barras simples se entienden mucho más fácil que los pasteles, y un porcentaje solo se presta al error. Colones antes que porcentajes. Si querés un dibujo, 10b.",
+   "opciones": [
+    {
+     "c": "10a",
+     "corto": "El mes como Tu mes",
+     "rec": true,
+     "cambia": true,
+     "linea": "«El mes» igual que «Tu mes»: sin barra apilada y sin porcentajes.",
+     "dibuja": "Tarjeta blanca con «Te queda ₡41,292» grande y la lista: Entra, cada grupo de lo básico, Deudas, Ahorro, lo apartado para los gastos del año y el total con raya. Cada grupo se abre con ›.",
+     "nota": "Los montos de cada grupo son de ejemplo (los mismos de 8b).",
+     "textos": [
+      {
+       "id": "queda",
+       "es": "Te queda",
+       "en": "You have left"
+      },
+      {
+       "id": "entra",
+       "es": "Entra",
+       "en": "Comes in"
+      },
+      {
+       "id": "apartado",
+       "es": "Lo apartado para los gastos del año",
+       "en": "What you set aside for yearly costs",
+       "nota": "Reemplaza «el sobre»: en Costa Rica «sobre» es plata separada en el banco."
+      },
+      {
+       "id": "quien",
+       "es": "Ana · Luis · de los dos",
+       "en": "Ana · Luis · both",
+       "nota": "Solo en pareja: cada fila dice quién."
+      }
+     ]
+    },
+    {
+     "c": "10b",
+     "corto": "El mes con una barra por grupo",
+     "rec": false,
+     "cambia": true,
+     "linea": "10a más una barra simple de 18 px por grupo.",
+     "dibuja": "Debajo de cada fila, una barra de 18 px que muestra qué parte de lo que entra se va en ese grupo; el monto en colones a la derecha y el porcentaje chico al lado, nunca solo.",
+     "nota": "Barras, no pastel. Los montos de cada grupo son de ejemplo. Usa los mismos textos nuevos que 10a.",
+     "textos": [
+      {
+       "id": "queda",
+       "es": "Te queda",
+       "en": "You have left"
+      },
+      {
+       "id": "entra",
+       "es": "Entra",
+       "en": "Comes in"
+      },
+      {
+       "id": "apartado",
+       "es": "Lo apartado para los gastos del año",
+       "en": "What you set aside for yearly costs",
+       "nota": "Reemplaza «el sobre»: en Costa Rica «sobre» es plata separada en el banco."
+      },
+      {
+       "id": "quien",
+       "es": "Ana · Luis · de los dos",
+       "en": "Ana · Luis · both",
+       "nota": "Solo en pareja: cada fila dice quién."
+      }
+     ]
+    },
+    {
+     "c": "10c",
+     "corto": "El mes con dona en una hoja",
+     "rec": false,
+     "cambia": true,
+     "linea": "10a más una dona grande en una hoja «¿En qué se va?».",
+     "dibuja": "Una hoja con el aro al 72 % del ancho, el total en el centro, los porcentajes afuera en tinta y el color de cada grupo al lado de su número. Coherente con Deudas; un aro de seis colores es un pastel.",
+     "nota": "La dona de Deudas ya está decidida y choca con la misma evidencia: es una pregunta aparte.",
+     "textos": [
+      {
+       "id": "queda",
+       "es": "Te queda",
+       "en": "You have left"
+      },
+      {
+       "id": "entra",
+       "es": "Entra",
+       "en": "Comes in"
+      },
+      {
+       "id": "apartado",
+       "es": "Lo apartado para los gastos del año",
+       "en": "What you set aside for yearly costs",
+       "nota": "Reemplaza «el sobre»: en Costa Rica «sobre» es plata separada en el banco."
+      },
+      {
+       "id": "quien",
+       "es": "Ana · Luis · de los dos",
+       "en": "Ana · Luis · both",
+       "nota": "Solo en pareja: cada fila dice quién."
+      },
+      {
+       "id": "puerta",
+       "es": "¿En qué se va?",
+       "en": "Where does it go?"
+      },
+      {
+       "id": "centro",
+       "es": "Entra al mes",
+       "en": null,
+       "nota": "Texto de la maqueta."
+      },
+      {
+       "id": "resto",
+       "es": "Resto de lo básico",
+       "en": null,
+       "nota": "Texto de la maqueta."
+      },
+      {
+       "id": "ahorros",
+       "es": "Ahorro y gastos del año",
+       "en": null,
+       "nota": "Texto de la maqueta."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "seccion": "pro",
+   "titulo": "¿Cómo se ofrece el PRO?",
+   "decidido": "Aparte de la app, fuera de la beta (U1) y sin cobro antes del abogado. Nada preseleccionado y «Ahora no» del mismo peso que «Ver el PRO» (ley 10946).",
+   "rec": "11b",
+   "porque": "Una puerta en contexto es lo que piden Apple y la ley, y en la hoja de lo básico la persona ya está tocando lo básico. Durante la beta, nada: la beta sale sin el PRO. Después del abogado, 11a o 11b.",
+   "opciones": [
+    {
+     "c": "11a",
+     "corto": "solo una fila en Ajustes",
+     "rec": false,
+     "cambia": true,
+     "linea": "Solo una fila en Ajustes: «Presupuesto PRO ›». Nada en Tu plata.",
+     "dibuja": "Una lista de Ajustes con la fila «Presupuesto PRO ›». Lo más limpio y lo que menos gente encuentra.",
+     "textos": [
+      {
+       "id": "fila",
+       "es": "Presupuesto PRO",
+       "en": null,
+       "nota": "El informe no lo lista como texto nuevo ni trae el inglés."
+      }
+     ]
+    },
+    {
+     "c": "11b",
+     "corto": "puerta en contexto",
+     "rec": true,
+     "cambia": true,
+     "linea": "11a más una puerta en la hoja «Lo básico» que abre una pantalla con dos botones iguales. No sale si «Tu mes» dice «No alcanza», ni si la hoja se abrió desde 6b.",
+     "dibuja": "Dentro de la hoja «Lo básico», donde la persona escribe o cambia su monto, una fila al final. Abre una pantalla con tres líneas de qué trae el PRO, el precio en colones en grande y dos botones del mismo tamaño y color. Nunca sale al pasarse ni con una deuda atrasada. La fila no sale si «Tu mes» dice «No alcanza», ni si la hoja se abrió desde la puerta de 6b («Revisar lo básico ›»).",
+     "nota": "No cambia «Tu mes». El precio todavía no existe: va en una caja punteada. Las tres líneas son de la maqueta. Pregunta para el abogado: ¿una puerta de pago dentro de lo gratis choca con «Lo gratis alcanza»?",
+     "textos": [
+      {
+       "id": "puerta",
+       "es": "Partir lo básico en grupos",
+       "en": "Split your essentials into groups"
+      },
+      {
+       "id": "l1",
+       "es": "Quién pone qué, si son dos.",
+       "en": null,
+       "nota": "Texto de la maqueta; el informe no lo da."
+      },
+      {
+       "id": "l2",
+       "es": "Seis meses por delante, con diciembre y enero.",
+       "en": null,
+       "nota": "Texto de la maqueta; el informe no lo da."
+      },
+      {
+       "id": "l3",
+       "es": "Lo básico en grupos, con un monto cada uno.",
+       "en": null,
+       "nota": "Texto de la maqueta; el informe no lo da."
+      },
+      {
+       "id": "ver",
+       "es": "Ver el PRO",
+       "en": null,
+       "nota": "El informe no trae el inglés."
+      },
+      {
+       "id": "ahora",
+       "es": "Ahora no",
+       "en": null,
+       "nota": "El informe no trae el inglés."
+      },
+      {
+       "id": "titulo",
+       "es": "Presupuesto PRO",
+       "en": null,
+       "nota": "Título de la pantalla; el informe no lo da."
+      }
+     ]
+    },
+    {
+     "c": "11c",
+     "corto": "etiqueta PRO dentro de Tu plata",
+     "rec": false,
+     "cambia": true,
+     "linea": "Etiqueta «PRO» o candado sobre las funciones dentro de Tu plata.",
+     "dibuja": "La fila de grupos con una etiqueta «PRO» que, al tocarla, pide pagar. Es lo que hacen Mobills y Goodbudget. No se recomienda: es la trampa suave que más pega en este público.",
+     "textos": [
+      {
+       "id": "puerta",
+       "es": "Partir lo básico en grupos",
+       "en": "Split your essentials into groups"
+      },
+      {
+       "id": "pill",
+       "es": "PRO",
+       "en": "PRO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "seccion": "progreso",
+   "titulo": "¿Qué va arriba de los pagos en Progreso?",
+   "decidido": "El tarrito sigue grande y se llena por niveles. Tres stickers, tres pagos con la fecha en palabras y «Cuánto del camino llevás» como fila. Barra de 18 px en el camino.",
+   "rec": "12b",
+   "porque": "En la tarjeta del tarrito quedan tres números: 58 h, 115 h y 3 %. Con 13b, la pantalla queda en cinco de los seis de hoy. 12c si querés cajitas en Progreso.",
+   "opciones": [
+    {
+     "c": "12a",
+     "corto": "Progreso como hoy",
+     "rec": false,
+     "cambia": false,
+     "linea": "Como hoy: seis números antes del primer pago.",
+     "dibuja": "El tarrito, 58 h «horas a casa», «Tu tarrito hacia Un mes de trabajo», «Faltan 115 h…» y la fila «Cuánto del camino llevás 3 %».",
+     "textos": []
+    },
+    {
+     "c": "12b",
+     "corto": "una frase con lo que falta y la barra en la fila",
+     "rec": true,
+     "cambia": true,
+     "linea": "Una frase que dice solo lo que falta, y la barra de 18 px dentro de la fila del camino.",
+     "dibuja": "El tarrito y 58 h «horas a casa». Una sola frase: «Faltan 115 h para Un mes de trabajo.» «Cuando se llena, se celebra…» se va. La fila del camino lleva la barra de 18 px adentro, el 3 % a la derecha y la flecha a 347.",
+     "textos": [
+      {
+       "id": "frase",
+       "es": "Faltan {n} h para {name}.",
+       "en": "{n} h to go for {name}.",
+       "nota": "Reemplaza a jar_sub, que ya trae el singular."
+      },
+      {
+       "id": "frase1",
+       "es": "Falta 1 h para {name}.",
+       "en": "1 h to go for {name}.",
+       "nota": "Reemplaza a jar_sub_one."
+      }
+     ]
+    },
+    {
+     "c": "12c",
+     "corto": "Progreso con dos cajitas",
+     "rec": false,
+     "cambia": true,
+     "linea": "El tarrito y dos cajitas: «Siguiente marca» y «Cuánto del camino llevás».",
+     "dibuja": "El tarrito y 58 h, y debajo dos cajitas 2 × 2: Siguiente marca (faltan 115 h, Un mes de trabajo) y Cuánto del camino llevás (3 % con la barra de 18 px). Sin frase.",
+     "textos": [
+      {
+       "id": "mini1",
+       "es": "Siguiente marca",
+       "en": null,
+       "nota": "El informe no trae el inglés."
+      },
+      {
+       "id": "mini1num",
+       "es": "faltan {n} h",
+       "en": null,
+       "nota": "El informe no trae el inglés."
+      }
+     ],
+     "rediseno": true
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "seccion": "progreso",
+   "titulo": "¿Qué dicen las cajitas de los stickers que siguen?",
+   "decidido": "Los dos que están más cerca, cajita punteada con «homecoming No. NN». Las sorpresas van sin nombre al final.",
+   "rec": "13b",
+   "porque": "«Dos cajitas vacías me muestran lo que no tengo» pasa a «me falta poquito». Cuesta dos números más que 13c; si preferís la pantalla más limpia, 13c.",
+   "opciones": [
+    {
+     "c": "13a",
+     "corto": "cajitas como hoy",
+     "rec": false,
+     "cambia": false,
+     "linea": "Como hoy: cajita punteada, número de sticker, nombre y «X de Y».",
+     "dibuja": "Tres stickers: el último ganado y las dos cajitas punteadas, con su nombre y «2.2 de 3 meses» y «58 de 173 h».",
+     "textos": []
+    },
+    {
+     "c": "13b",
+     "corto": "lo que falta, en minúscula",
+     "rec": true,
+     "cambia": true,
+     "linea": "Una línea corta con lo que falta: «falta 1 pago», «faltan ₡600,000».",
+     "dibuja": "Las mismas cajitas punteadas, con el nombre y una línea corta con lo que falta, en minúscula. Sin «X de Y». El sticker que es la misma marca del tarrito («Un mes de trabajo») no lleva línea: el tarrito ya dice «Faltan 115 h».",
+     "textos": [
+      {
+       "id": "fund",
+       "es": "faltan {amount}",
+       "en": "{amount} to go"
+      },
+      {
+       "id": "uno",
+       "es": "falta 1 pago",
+       "en": "1 payment to go"
+      },
+      {
+       "id": "pagos",
+       "es": "faltan {n} pagos",
+       "en": "{n} payments to go"
+      },
+      {
+       "id": "hora1",
+       "es": "falta 1 h",
+       "en": "1 h to go"
+      },
+      {
+       "id": "horas",
+       "es": "faltan {n} h",
+       "en": "{n} h to go"
+      }
+     ]
+    },
+    {
+     "c": "13c",
+     "corto": "solo la cajita y el nombre, y «Tu álbum» sin la cuenta",
+     "rec": false,
+     "cambia": false,
+     "linea": "Solo la cajita y el nombre, sin número, y «Tu álbum ›» sin «8 de 26».",
+     "dibuja": "Las cajitas punteadas con solo el nombre, y la puerta «Tu álbum ›» sin la cuenta «8 de 26». Con 12b, la pantalla queda en tres números: 58 h, 115 h y 3 %. Pierde el «me falta poquito».",
+     "textos": []
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "seccion": "progreso",
+   "titulo": "¿Y el historial de pagos?",
+   "decidido": "Tres pagos con la fecha en palabras y «Ver los N pagos ›». «Deshacer» tiene que quedar a mano (v7.50).",
+   "rec": "14b",
+   "porque": "Deshacer no puede quedar lejos, pero tampoco tiene que ser lo primero que ves en una tarjeta que celebra. El sticker en la fila pide medir a 320 con nombres largos.",
+   "opciones": [
+    {
+     "c": "14a",
+     "corto": "historial como hoy",
+     "rec": false,
+     "cambia": false,
+     "linea": "Como hoy: «Deshacer el último pago» arriba, tres pagos y «Ver los 5 pagos ›».",
+     "dibuja": "La tarjeta de historial como está: la pastilla de deshacer arriba, tres pagos y la puerta.",
+     "textos": []
+    },
+    {
+     "c": "14b",
+     "corto": "deshacer al final y sticker",
+     "rec": true,
+     "cambia": false,
+     "linea": "«Deshacer» pasa al final de la tarjeta, y el pago que cierra una deuda lleva su sticker.",
+     "dibuja": "Tres pagos y «Ver los 5 pagos ›». «Deshacer el último pago» pasa a fila-puerta al final, con la misma confirmación de hoy. El pago que dejó una deuda en cero lleva su sticker chico, de unos 32 px, a la izquierda.",
+     "nota": "Aquí el sticker se pone en un pago solo para que se vea: en el ejemplo ningún pago cerró una deuda.",
+     "textos": []
+    },
+    {
+     "c": "14c",
+     "corto": "deshacer solo en la hoja",
+     "rec": false,
+     "cambia": false,
+     "linea": "14b sin «Deshacer» en Progreso: vive solo en la hoja del historial completo.",
+     "dibuja": "La tarjeta con tres pagos y sin deshacer. Un toque más para deshacer.",
+     "textos": []
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "seccion": "progreso",
+   "titulo": "¿Dónde va «¿Cómo funciona esta pantalla?» en Tu plata y en Progreso?",
+   "decidido": "LENGUAJE 13 lo pone al final de cada pestaña; en Hoy lo aprobaste. En las otras pestañas quedó «por coherencia, y hay que confirmarlo con él». En la v7.60 va arriba, debajo del título.",
+   "rec": "15a",
+   "porque": "Es la regla de LENGUAJE 13 aplicada igual en las cuatro pestañas, y el recorrido ya sale solo la primera vez, así que arriba no hace falta. No hay evidencia sobre dónde rinde más una fila de ayuda: es coherencia.",
+   "opciones": [
+    {
+     "c": "15a",
+     "corto": "al final, con el «?»",
+     "rec": true,
+     "cambia": false,
+     "linea": "Al final, en las dos pestañas, con el «?».",
+     "dibuja": "Tu plata (y Progreso) con la fila «¿Cómo funciona esta pantalla?» como última fila de la pestaña, con el «?» y la flechita a 347. La persona ve primero sus números.",
+     "textos": []
+    },
+    {
+     "c": "15b",
+     "corto": "arriba, como en la v7.60",
+     "rec": false,
+     "cambia": false,
+     "linea": "Arriba, como en la v7.60, debajo del título.",
+     "dibuja": "La fila debajo del título, antes de la primera tarjeta. La persona nueva la ve antes de los números. Cuesta una fila de alto y deja a Hoy distinto de las otras.",
+     "textos": []
+    },
+    {
+     "c": "15c",
+     "corto": "arriba hasta ver el recorrido, después al final",
+     "rec": false,
+     "cambia": false,
+     "linea": "Arriba solo hasta que el recorrido se vea; después, al final.",
+     "dibuja": "Dos lugares para la misma fila: arriba la primera vez y al final después. Pide lógica nueva y confunde a quien la buscó arriba la segunda vez.",
+     "textos": []
+    }
+   ]
+  }
+ ]
 }
