@@ -127,3 +127,9 @@
 - **Sesgos:** como revisor busco fallas, y puedo pesar de más los detalles de forma. Comprobé con curl solo 8 fuentes de unas 40.
 
 Archivos: el informe es `/home/user/Homecoming/docs/investigacion/2026-10-05/finerd/reports/Rediseño del presupuesto y Progreso.md`. El spec que usé de referencia y las páginas que bajé están en `/tmp/claude-0/-home-user-Homecoming/8abb48eb-2946-53e9-a508-ca3b46e3a957/scratchpad/rev-presu/` (`spec.md` y la carpeta `dl/`).
+
+## Segunda pasada (confirmación, 4 pasos, sobre ca2311f)
+Veredicto: se puede entregar después de dos arreglos chicos. Los 4 de «Bloquea» y los de «Arreglar» quedaron bien.
+- **11b en la hoja «Lo básico» choca con 6b:** arreglado. La fila no sale con «No alcanza» ni cuando la hoja se abre desde 6b.
+- **«8b sin inglés»:** no se cambió. El inglés de los nueve grupos ya está en la línea 97 («En inglés [agregado tras la revisión]: Food…»); el revisor lo leyó mal.
+- **Las tachaduras no pasan a la página de decisiones:** se le dijo al que arma la página.
