@@ -1,0 +1,4 @@
+d {"simulacion": ["Ropa 3 meses (diciembre de 2026)", "Tele 2 meses (noviembre de 2026)"], "proxima": "La próxima termina en noviembre", "fila": ["Tus cuotas · ₡70,000 al mes | La próxima termina en noviembre | ›"]}
+e {"simulacion": ["Ropa 3 meses (diciembre de 2026)", "Tele 2 meses (noviembre de 2026)"], "proxima": "La próxima termina en noviembre", "fila": ["Tus cuotas · ₡70,000 al mes | La próxima termina en noviembre | ›"]}
+g {"simulacion": ["Ropa 3 meses (diciembre de 2026)", "Tele 2 meses (noviembre de 2026)"], "proxima": "La próxima termina en noviembre", "fila": ["Tus cuotas · ₡70,000 al mes | La próxima termina en noviembre | ›"]}
+h {"simulacion": ["Ropa 3 meses (diciembre de 2026)", "Tele 2 meses (noviembre de 2026)"], "proxima": "La próxima termina en noviembre", "fila": ["Tus cuotas · ₡70,000 al mes | La próxima termina en noviembre | ›"]}
