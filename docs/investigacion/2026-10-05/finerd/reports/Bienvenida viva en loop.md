@@ -1,6 +1,6 @@
 # La casa con calle: un loop chico que llega a casa
 
-> **Nota del informe.** Fecha: 8 oct 2026. Encargo: `docs/investigacion/2026-10-08/bienvenida-viva/encargo.md`. Notas: `docs/investigacion/2026-10-05/finerd/research_notes/Bienvenida viva en loop/notas.md`. Un solo agente, 39 pasos de ~100. Construye sobre F1, F5, F7 y la SINTESIS del 7 oct; no los repite. **Cambio de alcance:** la pregunta 4 (WCAG 2.2.2, pausa y mareo) quedó fuera por decisión de Wilmer (8 oct); queda solo «reducir movimiento». **No comprobado en iPhone, Android ni Safari de iOS;** nada se midió en teléfono. No se generó arte. No se tocó `app/`, `pruebas/`, `servidor/`, `arte/` ni el spec. **Skill:** `deep-research`, a medias: un solo agente hizo de investigador y de redactor, sin subagentes.
+> **Nota del informe.** Fecha: 8 oct 2026. Encargo: `docs/investigacion/2026-10-08/bienvenida-viva/encargo.md`. Notas: `docs/investigacion/2026-10-05/finerd/research_notes/Bienvenida viva en loop/notas.md`. Un solo agente, 39 pasos de ~100. Construye sobre F1, F5, F7 y la SINTESIS del 7 oct; no los repite. **Cambio de alcance:** la pregunta 4 (WCAG 2.2.2, pausa y mareo) quedó fuera por decisión de Wilmer (8 oct); queda solo «reducir movimiento». **No comprobado en iPhone, Android ni Safari de iOS;** nada se midió en teléfono. No se generó arte. No se tocó `app/`, `pruebas/`, `servidor/`, `arte/` ni el spec. **Skill:** `deep-research`, a medias: un solo agente hizo de investigador y de redactor, sin subagentes. No aplicaban: los de documentos (Word, PDF, PowerPoint), el de gráficos (no hay datos que graficar) ni los de páginas (no es una página) [corregido tras la segunda revisión]. **Pasos:** el agente contó 39; la herramienta contó 44 llamadas.
 >
 > **Revisión independiente** (`docs/investigacion/2026-10-08/bienvenida-viva/revision.md`): encontró tres cosas que bloqueaban (el 47 % de la OCF, el cierre D incompleto y el prompt 1, que decidía antes que Wilmer) y 16 arreglos. Están aplicados y marcados «[corregido tras la revisión]»; lo falso queda tachado.
 >
@@ -9,11 +9,11 @@
 ## Lo esencial en 10 líneas
 
 1. La bienvenida **se ve una vez** por instalación [V repo]. Un loop infinito se justifica solo si la escena se reusa (ficha de tienda, redes, Hoy, el camino) o si los primeros 15 s ya se ven vivos. Diseñar para los primeros 15 s; el resto, barato.
-2. Ninguna idea sola cumple «loop + renovar + carrito». La combinación que sí: **A + B dinámica + C-lite, cerrar con D, y el carro diseñado para E**. Ojo con «renovar»: es la B más una calle y el carro, en la misma caja. Si querés algo más grande, la alternativa es C completa: escena nueva de ~150–200 KB por variante, 10–20 capas que ChatGPT no entrega registradas y casa a la mitad o formato vertical que saca «Empezar» de pantalla [V, F5]. Pide una maqueta aparte. [corregido tras la revisión]
+2. Ninguna idea sola cumple «loop + renovar + carrito». La combinación que sí: **A + B dinámica + C-lite, cerrar con D, y el carro diseñado para E**. Ojo con «renovar»: es la B más una calle y el carro, en la misma caja. Si querés algo más grande, la alternativa es C completa: pesa parecido (escena nueva de ~150–200 KB por variante), pero pide 10–20 capas que ChatGPT no entrega registradas y casa a la mitad o formato vertical que saca «Empezar» de pantalla [V, F5]. Pide una maqueta aparte. [corregido tras la revisión]
 3. El lienzo no cambia: 4:3 en el hueco de 340×255 px. Hoy el 25 % de arriba del lienzo está vacío [V imagen] y el formato vertical saca «Empezar» de pantalla [V, F5]. La vida cabe en el cielo (poste, cables, nube, pájaro) y en una franja de calle abajo.
 4. Para la calle, la casa baja al 92–95 % de su tamaño [I]. Es la única decisión visual grande: **la decide Wilmer**.
 5. El loop no tiene ciclo fijo: base continua (mecedora, plantas, nube) + eventos cortos al azar con mínimo y máximo, sin repetir el anterior. Así lo hacen los juegos [R] y Rive lo trae de fábrica («Randomize Exit») [V].
-6. El carrito: no hallé **ninguna fuente tica** sobre el Tercel [NV]. Sí: la flota tica promedia 16 años [V] y ~~el 47 % de las personas tiene crédito de vehículo (OCF 2025) [V\*]~~ el 47 % de quienes tienen deudas dijo tener crédito de vehículo, según la prensa (OCF 2025); la base exacta no está clara [V\* prensa, NV base] [corregido tras la revisión]. Un carro de los 90 lee «viejo pero pagado»; uno nuevo lee «cuota».
+6. El carrito: no hallé **ninguna fuente tica** sobre el Tercel [NV]. Sí: la flota tica promediaba 16 años en 2019 [V] y ~~el 47 % de las personas tiene crédito de vehículo (OCF 2025) [V\*]~~ el 47 % de las personas encuestadas dijo tener crédito de vehículo, según la prensa (OCF 2025). Parece ser entre quienes tienen deudas, pero la base no está clara [V\* prensa, I base] [corregido tras las dos revisiones]. Un carro de los 90 lee «viejo pero pagado»; uno nuevo lee «cuota».
 7. Riesgo que no estaba en el encargo: un carro parqueado frente a *esta* casa dice «familia con carro». Muchos ticos no tienen [R]. Probar con 5 personas, una sin carro.
 8. Regla 8: todo lo dibuja ChatGPT; el código traslada, rota ruedas, cambia opacidad. Lo que funcionó en la v7.40 (imagen con y sin piezas, diferencia por código) se repite para la escena; el carro, el pájaro, la bici y el perro van aislados porque nunca tienen que calzar con la casa [I].
 9. Peso [I, por analogía con las piezas de hoy, de 11–17 KB por modo]: unos 530–570 KB base64 en bruto. Si la escena nueva reemplaza la casa de hoy (2 × 137 KB) y sus piezas, el aumento neto ronda los +200 KB. En la PWA, en la primera apertura: +0,16 s neto (0,4 s bruto) a 10 Mbps, y +1 s neto (2,7 s bruto) a 1,6 Mbps. En nativo va en el paquete. [corregido tras la revisión]
@@ -21,17 +21,17 @@
 
 ## Recomendación
 
-**Una sola escena 4:3, misma caja de hoy: la casa aprobada un poco más chica, con una calle delante y el cielo arriba. Loop de cosas chicas que ya existen o cuestan una pieza (mecedora, plantas, nube, yigüirro, cortina y luz de ventana, bici del panadero, zaguate). La primera vez, el carrito llega por la calle y se parquea frente a la casa; después queda ahí. Al tocar «Empezar», la puerta se abre y queda el logo.** El carrito se dibuja de perfil 3/4, pensado para servir después en el camino (E), pero E no se construye ahora.
+**Una sola escena 4:3, misma caja de hoy: la casa aprobada un poco más chica, con una calle delante y el cielo arriba. Loop de cosas chicas que ya existen o cuestan una pieza (mecedora, plantas, nube, yigüirro, cortina y luz de ventana, bici del panadero, zaguate). La primera vez que se instala la app, el carrito llega por la calle y se parquea frente a la casa; después queda ahí (la marca va en los datos de la app y se guarda al empezar la llegada; ver el guion) [corregido tras la segunda revisión]. Al tocar «Empezar», la puerta se abre y queda el logo.** El carrito se dibuja de perfil 3/4, pensado para servir después en el camino (E), pero E no se construye ahora.
 
 Por qué esta y no otra:
 - **B sola** es lo que Wilmer ~~ya vio~~ leyó en la propuesta escrita y «no le mata» (no vio ninguna imagen) [corregido tras la revisión]. **C completa** (barrio, ciudad) pide encoger la casa a la mitad o un formato vertical que no cabe [V, F5 §2], y 10–20 capas que ChatGPT no entrega registradas [V, F5 §7]. **A sola** dura 4 s y se acaba. **E** es la que más significa, pero son tres escenas y el camino no tiene lugar decidido (SINTESIS R6).
-- La combinación mantiene la casa que a Wilmer le gustó, cabe en 320/360/390 sin mover «Empezar», y es la única que «renueva» con cosas que pasan.
+- La combinación mantiene la casa aprobada (Wilmer: «me gustó es ver la casa más grande») [corregido tras la segunda revisión], cabe en 320/360/390 sin mover «Empezar», y es la única que «renueva» con cosas que pasan.
 - Es compatible con la regla 8 pieza por pieza (sección 5).
 
 ## Preguntas para Wilmer (cada una con mi recomendación)
 
 1. **¿Aceptás la casa al 92–95 % de su tamaño para que quepa la calle?** Recomiendo que sí, con maqueta a 390/360/320 antes de pedir el arte. Alternativa: calle sin acera a cambio de no encoger nada (pierde profundidad). [I] Otra, que propuso la revisión: achicar por código la casa aprobada (es integrar, no dibujar) y pedirle a ChatGPT solo la calle y el poste, en vez de que redibuje la casa (en la v7.40 eso costó dos descartes). [corregido tras la revisión]
-2. **¿El carrito se parquea en la casa (es «tu carro») o pasa de largo (es del barrio)?** Recomiendo que se parquee la primera vez, porque es el significado de «Homecoming», y probar con 5 personas, una sin carro. Si la prueba lo lee como «esta app es para gente con carro», pasa a «pasa de largo». [I]
+2. **¿El carrito se parquea en la casa (es «tu carro») o pasa de largo (es del barrio)?** Y llega solo la primera vez que se instala la app, no cada vez que se abre la bienvenida (recomendado) [corregido tras la segunda revisión]. Recomiendo que se parquee la primera vez, porque es el significado de «Homecoming», y probar con 5 personas, una sin carro. Si la prueba lo lee como «esta app es para gente con carro», pasa a «pasa de largo». [I]
 3. **¿Hacemos solo la bienvenida ahora y dejamos E (el carro en el camino) para después?** Recomiendo que sí: el carro se dibuja ya en una pose que sirva en las dos. [I]
 4. **¿Qué pasa de noche: el carro llega con faros encendidos y la ventana se enciende al parquear?** Recomiendo que sí; son dos piezas de opacidad y es lo que más «llegar a casa» dice. [I]
 5. **¿El cierre D se acerca a la puerta, como dice el encargo, o solo abre la puerta?** El encargo dice: «la escena se acerca a la puerta y queda el logo 01». Mi recomendación: abrir la puerta (0,4 s) y que aparezca el logo, **sin** acercamiento, porque es menos movimiento y menos riesgo de mareo [I, F1 §7]. El acercamiento se puede hacer moviendo la imagen aprobada (es integrar), y con «reducir movimiento» se apaga siempre (lo pide Apple [V]). Decidís vos. [corregido tras la revisión: antes el informe quitaba el acercamiento por su cuenta y el logo no estaba en el guion]
@@ -63,7 +63,7 @@ Tres capas, de abajo hacia arriba:
 
 - **Base continua (siempre):** mecedora (3,2 s), arbusto (4,6 s) y agave (3,8 s) como hoy [V repo]; una nube que cruza el cielo de lado a lado en 80–120 s y vuelve a entrar por el otro lado (translate, sin escala).
 - **Eventos chicos (cada 8–16 s, 1–4 s de duración):** el yigüirro aterriza en la baranda o en el cable, salta dos veces, se va (dos piezas: alas arriba y abajo, alternadas 3 veces por segundo al volar); la cortina de la ventana se mueve (skewX ±1°); de noche, la luz de la ventana sube o baja de intensidad una vez (opacity).
-- **Eventos grandes (cada 30–60 s, 4–6 s):** la bici del panadero cruza de izquierda a derecha (solo de día; ruedas rotan); el zaguate cruza de derecha a izquierda y se detiene 1 s a oler (translate, pausa); el carrito llega **solo la primera vez** y se queda.
+- **Eventos grandes (cada 30–60 s, 4–6 s):** la bici del panadero cruza de izquierda a derecha (solo de día; ruedas rotan); el zaguate cruza de derecha a izquierda y se detiene 1 s a oler (translate, pausa); el carrito llega **solo la primera vez que se instala la app** y se queda [corregido tras la segunda revisión].
 
 Lo que queda fuera y por qué: lluvia (muchas piezas, y el aguacero de tarde es del Valle Central [V, F5 §10]); bus al fondo (no hay fondo donde pase sin encoger la casa); personas con cara (regla del repo en los prompts [V repo]); camión del gas con música (no hallé fuente tica; solo México [R]).
 
@@ -126,7 +126,7 @@ Lo que hace la escena con el ajuste encendido: **un solo cuadro quieto, con el c
 | Zaguate de perfil | 1 | aislado | — | ~12 KB |
 | Luz de ventana | por diferencia entre la escena base y un render con la ventana apagada (prompt 11, agregado tras la revisión: antes no había prompt y el código habría tenido que pintar el brillo, contra la regla 8) | igual que la base | — | ~6 KB |
 
-Total nuevo: ~~unos 450–500 KB~~ unos 530–570 KB base64 en bruto con la escena base. Si reemplaza la casa de hoy (`houseBase`, 136,9 KB por modo) y sus tres piezas, el aumento neto ronda los +200 KB [I, cuenta de la revisión]. Unos 150 KB brutos si la escena base se arma sobre `house-fondo` actual sin calle (opción de la pregunta 1). [corregido tras la revisión] En la PWA, cada 100 KB suman ~0,08 s a 10 Mbps y ~0,5 s a 1,6 Mbps en la primera apertura ([F1 §3](/home/user/Homecoming/docs/investigacion/2026-10-07/bienvenida-arte/F1-bienvenida.md) [V escéptico]); en nativo el arte va en el paquete (F7).
+Total nuevo: ~~unos 450–500 KB~~ unos 530–570 KB base64 en bruto con la escena base. Si reemplaza la casa de hoy (`houseBase`, 136,9 KB por modo) y sus tres piezas, el aumento neto ronda los +200 KB [I, cuenta de la revisión]. ~~Unos 150 KB brutos si la escena base se arma sobre `house-fondo` actual sin calle~~ Unos 150–200 KB brutos [I] si no se hace escena nueva: la casa de hoy, achicada por código, con la calle y el poste como piezas aparte (la otra opción de la pregunta 1) [corregido tras la segunda revisión]. [corregido tras la revisión] En la PWA, cada 100 KB suman ~0,08 s a 10 Mbps y ~0,5 s a 1,6 Mbps en la primera apertura ([F1 §3](/home/user/Homecoming/docs/investigacion/2026-10-07/bienvenida-arte/F1-bienvenida.md) [V escéptico]); en nativo el arte va en el paquete (F7).
 
 **Qué mueve el código y cómo:** solo `transform` (translate, rotate, skewX) y `opacity`, que corren en el compositor ([web.dev](https://web.dev/articles/animations-guide) [V, F1]). ~~Nada de escala ni zoom~~ Escala solo si Wilmer elige el acercamiento de D (pregunta 5), y nunca con «reducir movimiento» [corregido tras la revisión]. En web no hace falta pausar a mano: la mayoría de los navegadores dejan de pedir cuadros de animación en las pestañas de fondo y frenan los temporizadores como `setTimeout` (original: «Most browsers stop sending requestAnimationFrame() callbacks to background tabs… Timers such as setTimeout() are throttled in background/inactive tabs»; [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API) [V]); las animaciones CSS se pausan en pestañas de fondo (MDN y web.dev por buscador [R]). El programador de eventos sí debe leer `document.visibilityState` para no acumular eventos al volver [I]. Capas: cada pieza en movimiento es una capa; a 340×255 pt y 3×, una capa del tamaño de la escena ronda 3 MB de GPU, y las piezas son mucho más chicas [I, aritmética; sin medir en teléfono, NV]. Tope: 5 capas en movimiento a la vez.
 
@@ -136,7 +136,7 @@ Total nuevo: ~~unos 450–500 KB~~ unos 530–570 KB base64 en bruto con la esce
 
 ### Prompts para ChatGPT (en inglés, convenciones de `arte/prompts/`)
 
-> Antes de usarlos: el bloque común es el de `plan-v753.md` [V repo] con dos cambios para escenas (fondo y sombra), como pidió el escéptico de F5 (bloque común, punto 3). **Adjuntos, una sola lista** [corregido tras la revisión: no calzaba con el bloque común]: siempre `arte/aprobadas/casa-v740/house-fondo-day.png`, `arte/aprobadas/casa-v740/house-sin-piezas-day.png`, `arte/aprobadas/1-nuevas-11-dia/hourglass-day.png` y `arte/aprobadas/4-nuevas-v732/tendedero-day.png` (las dos últimas, solo para el estilo). Una pieza por mensaje. **Lo que va entre corchetes `[ ]` se llena con lo que decida Wilmer** (preguntas 1 y 6) antes de usar el prompt. No están probados en ChatGPT [NV].
+> Antes de usarlos: el bloque común es el de `plan-v753.md` [V repo] con dos cambios para escenas (fondo y sombra), como pidió el escéptico de F5 (bloque común, punto 3). **Adjuntos, una sola lista** [corregido tras la revisión: no calzaba con el bloque común]: siempre `arte/aprobadas/casa-v740/house-fondo-day.png`, `arte/aprobadas/casa-v740/house-sin-piezas-day.png`, `arte/aprobadas/1-nuevas-11-dia/hourglass-day.png` y `arte/aprobadas/4-nuevas-v732/tendedero-day.png` (las dos últimas, solo para el estilo). Una pieza por mensaje. En los prompts que dicen «Image 1», adjuntá **primero** esa imagen y después las referencias [corregido tras la segunda revisión]. **Lo que va entre corchetes `[ ]` se llena con lo que decida Wilmer** (preguntas 1 y 6) antes de usar el prompt. No están probados en ChatGPT [NV].
 
 **Bloque común (pegar primero, siempre):**
 
@@ -159,7 +159,7 @@ AVOID
 ```
 [COMMON BLOCK]
 
-FORMAT: landscape 4:3, 1448×1086 px, PNG with real transparent alpha outside the drawing. No paper rectangle. Nothing cropped.
+FORMAT: landscape 4:3, 1448×1086 px, PNG with [real transparent alpha outside the drawing, no paper rectangle — or a painted sky if Wilmer chooses it, question 6]. Nothing cropped.
 
 SUBJECT: the attached house (house-fondo-day.png) redrawn EXACTLY as it is — same shapes, same colours, same rocking chair, bush, agave, plant pot and window curtain — scaled to [93% — or the size Wilmer decides, question 1] of its current size and placed so that:
 - Below the sidewalk there is a street: a flat light-blue #DBE5F1 asphalt strip across the full width, with an off-white #F6F1E7 curb line, about 11% of the canvas height. Empty: no cars, no people.
@@ -238,7 +238,7 @@ FORMAT: landscape 3:2, PNG, TRANSPARENT background, subject alone, centred, abou
 10. [COMMON BLOCK] Image 1 is the scene with pieces (render A). Redraw it EXACTLY identical, only with the front door OPEN inward about 70 degrees, showing a plain flat peach #F8DCC8 interior and a warm apricot #F2A97E light shape on the floor of the corridor. Nothing else changes.
 ```
 
-**11. Ventana apagada (para recortar la luz de la ventana por diferencia)** [agregado tras la revisión; no probado: depende de cómo venga la ventana en el render A]:
+**11. Ventana apagada (para recortar la luz de la ventana por diferencia)** [agregado tras la revisión; no probado: depende de cómo venga la ventana en el render A]. Ojo: en `house-fondo-day.png` la ventana grande tiene un tinte durazno que puede ser la cortina; si es así, el 11 puede salir igual que el 2 [I] [corregido tras la segunda revisión]:
 
 ```
 11. [COMMON BLOCK] Image 1 is the scene with pieces (render A). Redraw it EXACTLY identical, only with the window light OFF: window glass flat light blue #DBE5F1, no warm apricot glow inside. Nothing else changes.
@@ -248,7 +248,7 @@ FORMAT: landscape 3:2, PNG, TRANSPARENT background, subject alone, centred, abou
 
 **Escena:** la casa con calle y cielo, 340×255 px a 390, tema de día o de noche según la app. Tiempos en segundos desde que la bienvenida se pinta. Duraciones con `ease-in-out` salvo donde dice.
 
-**Primera vez (instalación nueva, `onbStep===0`, sin marca `house.arrived` en `sessionStorage`):**
+**Primera vez (instalación nueva, `onbStep===0`, sin la marca de llegada en los datos de la app):** [corregido tras la segunda revisión]
 
 | t | Qué pasa | Cómo |
 |---|---|---|
@@ -259,11 +259,11 @@ FORMAT: landscape 3:2, PNG, TRANSPARENT background, subject alone, centred, abou
 | 4,0–∞ | Arranca el programador de eventos: espera 6–10 s y elige al azar entre pájaro, cortina o luz (chicos) y bici o zaguate (grandes), con las reglas de la sección 2. Nube en movimiento continuo desde t = 0. | reloj con `setTimeout`/`TimelineView`; sin repetir el anterior; máximo 5 capas |
 | al tocar «Empezar» | La puerta se abre (0,4 s). Aparece el logo 01, la «h» con la puerta (0,3 s). Si Wilmer elige el acercamiento (pregunta 5), la escena se acerca a la puerta mientras tanto (≤ 0,6 s). Después, la vista se desliza al paso siguiente como hoy. [corregido tras la revisión: faltaba el logo] | se cambia la zona de la puerta por la pieza «puerta abierta» con fundido corto; el logo es el SVG que ya usa la app, por opacidad; el acercamiento, `transform` sobre la imagen aprobada; el deslizamiento ya existe |
 
-**Las siguientes veces** (recargar durante la bienvenida, volver atrás) [corregido tras la revisión: ~~«Datos de ejemplo», «borrar todo»~~ salen de esta lista; «Datos de ejemplo» no vuelve a la bienvenida y «borrar todo» la empieza de cero]: el carro ya está parqueado desde t = 0 (la marca `house.arrived` se guarda en `sessionStorage` al terminar la llegada); el loop arranca a los 2 s. Nunca se repite la llegada en la misma sesión. La regla de CLAUDE.md dice: «Tocar el tema o recargar nunca saca al usuario de la bienvenida» [V repo] (~~«ni la reinicia»~~ no está en CLAUDE.md).
+**Las siguientes veces** (recargar durante la bienvenida, volver atrás) [corregido tras la revisión: ~~«Datos de ejemplo», «borrar todo»~~ salen de esta lista; «Datos de ejemplo» no vuelve a la bienvenida y «borrar todo» la empieza de cero]: el carro ya está parqueado desde t = 0; el loop arranca a los 2 s. ~~La marca `house.arrived` se guarda en `sessionStorage` al terminar la llegada~~ La marca se guarda en los datos de la app **al empezar** la llegada, así no se repite ni al recargar, ni al cerrar y abrir, ni al tocar el tema a mitad [corregido tras la segunda revisión]. La regla de CLAUDE.md dice: «Tocar el tema o recargar nunca saca al usuario de la bienvenida» [V repo] (~~«ni la reinicia»~~ no está en CLAUDE.md).
 
-**Dos puntos abiertos que encontró la revisión:**
-- `sessionStorage` se borra al cerrar la app: el carro volvería a llegar en cada apertura en frío mientras la persona siga en la bienvenida. Si se quiere «solo la primera vez por instalación», la marca va en los datos de la app, y hay que revisarla contra `reset`, `loadDemo`, `restoreFromFile` y `syncJoin` (ESTADO 7b, 5 oct).
-- Si se toca el tema a mitad de la llegada, la bienvenida se dibuja de nuevo y el carro arrancaría otra vez desde la izquierda. La marca tendría que guardarse al empezar la llegada, no al terminarla.
+**Por qué la marca va así (lo encontró la revisión):**
+- `sessionStorage` se borra al cerrar la app: el carro volvería a llegar en cada apertura en frío mientras la persona siga en la bienvenida. Por eso la marca va en los datos de la app, y hay que revisarla contra `reset`, `loadDemo`, `restoreFromFile` y `syncJoin` (ESTADO 7b, 5 oct).
+- Si se toca el tema a mitad de la llegada, la bienvenida se dibuja de nuevo y el carro arrancaría otra vez desde la izquierda. Por eso se guarda al empezar la llegada, no al terminarla.
 
 **Con «reducir movimiento»:** un solo cuadro, el carro parqueado, nube quieta, de noche la ventana encendida; sin programador; «Empezar» cambia la puerta y el logo ~~por fundido de 0,3 s~~ sin animación. Igual que hoy: la regla global `*{transition:none!important;animation:none!important}` ya apaga todo, también las transiciones [V repo] [corregido tras la revisión]; el programador tiene que leer `matchMedia('(prefers-reduced-motion: reduce)')` y no arrancar.
 
@@ -279,6 +279,7 @@ FORMAT: landscape 3:2, PNG, TRANSPARENT background, subject alone, centred, abou
 - Si ChatGPT entrega el render «sin piezas» idéntico al «con piezas» en una escena nueva (en la v7.40 costó dos descartes) [NV]; y si el carro sale en la perspectiva de la casa [NV].
 - Si la escena viva cambia algo de lo que la gente hace (tocar «Empezar», completar la primera pregunta): ningún estudio [NV, igual que F1].
 - Cómo recibe un tico sin carro una bienvenida con carro propio [NV]: prueba con 5 personas.
+- Cuántos hogares ticos tienen carro: no se buscó el dato del INEC (la ENAHO lo pregunta [I]); la señal de clase se apoya en Tico Times [R] [corregido tras la segunda revisión].
 - El sonido del barrio (panadero, gas) solo tiene una fuente tica cerrada (Revista Herencia, UCR) [R]; la escena no lleva sonido, así que no bloquea.
 
 ## Fuentes, evaluadas

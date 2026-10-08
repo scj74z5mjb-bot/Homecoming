@@ -173,3 +173,14 @@ Revisé `/home/user/Homecoming/docs/investigacion/2026-10-05/finerd/reports/Bien
 | 18 · Puntero | `LEEME.md` en esta carpeta. |
 | 19 · Modelos en encargo | Cambiados por niveles en `encargo.md` y en `docs/ESTADO.md`. |
 | Preguntas (sesión, tema, redibujar la casa) | En el guion («Dos puntos abiertos») y en la pregunta 1 (achicar por código). |
+
+## Segunda revisión (confirmación de los arreglos, el rápido, 9 de ~15 pasos)
+Veredicto: «falta poco»; ningún retoque cambia lo que se le pregunta a Wilmer. Lo que encontró y cómo quedó (marcado «[corregido tras la segunda revisión]» en el informe):
+- Prompt 1: el FORMAT también entre corchetes (fondo transparente o cielo pintado, pregunta 6).
+- OCF: «el 47 % de las personas encuestadas… parece ser entre quienes tienen deudas» (la base es inferencia, no [NV]); la flota de 16 años es «en 2019».
+- «150 KB brutos… sin calle» (texto del autor sin marca): ahora 150–200 KB [I], con la casa de hoy achicada por código y la calle y el poste aparte.
+- La marca de llegada: en los datos de la app, guardada al empezar la llegada; «solo la primera vez que se instala la app» en la recomendación, el loop, el guion y la pregunta 2.
+- Prompt 11: aviso de que puede salir igual que el 2; «Image 1» se adjunta primero.
+- Pasos (39 del agente, 44 de la herramienta), skills que no aplicaban, el dato del INEC que no se buscó, la cita «me gustó es ver la casa más grande» y C completa «pesa parecido».
+- Las notas del investigador no se corrigen (lo dice `LEEME.md`).
+- No se cambió: «Lo esencial» sigue en párrafos largos. La página de preguntas con maquetas es lo que Wilmer va a usar.

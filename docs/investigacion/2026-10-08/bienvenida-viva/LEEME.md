@@ -6,4 +6,4 @@
 - **Revisión independiente y qué se hizo con cada punto:** `revision.md`.
 - **Decisiones de Wilmer que le dieron origen:** `../../2026-10-05/finerd/maquetas/LENGUAJE.md`, puntos 29 y 30.
 
-Lo hizo un solo agente, el más grande, con esfuerzo `high` y tope de ~100 pasos (usó 44). Lo revisó el grande. **No comprobado en iPhone, en ChatGPT ni en maqueta.**
+Lo hizo un solo agente, el más grande, con esfuerzo `high` y tope de ~100 pasos (la herramienta contó 44 llamadas; el agente contó 39). Lo revisó el grande, y los arreglos los confirmó un segundo revisor (el rápido). **Las notas no se corrigen** (son el registro de lo que encontró el investigador; por ejemplo, la línea de «Datos de ejemplo» sigue con el error): cuando chocan, manda el informe. **No comprobado en iPhone, en ChatGPT ni en maqueta.**
