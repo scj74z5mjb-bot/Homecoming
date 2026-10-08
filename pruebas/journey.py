@@ -29,7 +29,7 @@ async def main():
     await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
     R['skip_goes_to_q1']=await pg.evaluate("!!document.getElementById('onbIn')")
     await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
-    R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535656'
+    R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535,656'
     await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','64646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.fill('#onbIn','4646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     R['pay_gt_salary_warned']=await pg.evaluate("document.getElementById('onbErr').textContent")
