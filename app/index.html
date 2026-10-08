@@ -173,16 +173,16 @@ body.touring{overflow-anchor:none}
 .tour-mark.rs-C{transform-origin:0 60%;animation:rsGrow .6s ease-in-out .35s both}
 @keyframes rsDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes rsGrow{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
 .tour-tag{display:table;position:relative;margin:8px 0 4px;padding:5px 12px;border-radius:999px;background:var(--cta);color:var(--on-cta);font:650 var(--t-rotulo)/1.25 var(--ui);animation:rsTag .3s ease-out .3s both}
-.tour-tag::before{content:'';position:absolute;left:16px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--cta)}
+.tour-tag::before{content:'';position:absolute;left:16px;top:-6px;border:6px solid transparent;border-top:0;border-bottom:8px solid var(--cta)} /* 8 oct · la base de la flecha entra 2 px en la burbuja redonda: con 6 px quedaba una rendija («está separado», Wilmer); la punta queda donde estaba */
 @keyframes rsTag{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 /* spec 6l J (Wilmer, 2 oct) · la etiqueta de D a la derecha del número, en dos líneas, sin texto compitiendo abajo; la balanza ya no va en esta tarjeta.
    A 320 no cabe (faltan 4–43 px, medido): baja y la flecha apunta arriba */
 .card .big.rs-D{display:inline-block;vertical-align:middle}
 .card .big.rs-D+.tour-tag{display:inline-block;vertical-align:middle;margin:8px 0 0 12px;white-space:pre-line;line-height:1.2;text-align:left}
-.card .big.rs-D+.tour-tag::before{left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--cta)}
+.card .big.rs-D+.tour-tag::before{left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right:8px solid var(--cta)}
 .card .big.rs-D+.tour-tag.tag-below{display:table;margin:8px 0 4px}
 .card .big.rs-D+.tour-tag.tag-below+.money{display:none} /* a 320 la etiqueta baja: la línea «al mes, a tus deudas» dice lo mismo y se esconde mientras dura el paso (lo que pidió Wilmer: nada compitiendo abajo) */
-.card .big.rs-D+.tour-tag.tag-below::before{left:16px;top:-6px;margin-top:0;border:6px solid transparent;border-top:0;border-bottom-color:var(--cta)}
+.card .big.rs-D+.tour-tag.tag-below::before{left:16px;top:-6px;margin-top:0;border:6px solid transparent;border-top:0;border-bottom:8px solid var(--cta)}
 @media (prefers-reduced-motion:reduce){.tour-mark::after,.tour-mark::before{animation:none!important}} /* la regla de todo (*) no alcanza a ::before ni ::after: sin esto la raya se dibujaba igual */
 .tour.fx{position:fixed}.tour.ghost{pointer-events:none}
 .tour-layer.nf .tour-c,.tour-layer.nf .tour-e{display:none}.tour[data-side=none]{max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain} /* ronda 3 · pantalla muy baja: sin marco, la tarjeta sola en el medio */
