@@ -1,5 +1,5 @@
 // Homecoming v7 service worker: works offline, updates when online.
-const CACHE='homecoming-v7.59';
+const CACHE='homecoming-v7.60';
 const CORE=["./guia.html","./encuesta.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon-180.png"];
 /* v7.51 · R9-05 · la app (5,3 MB) solo se vuelve a guardar en la caché si cambió: con el mismo ETag (o misma fecha y mismo tamaño) que la copia guardada no se escribe otra vez en cada apertura */
 const mismaCopia=(h,res)=>{if(!h)return false;const g=n=>[h.headers.get(n),res.headers.get(n)];const [a,b]=g('etag');if(a&&b)return a===b;const [c,d]=g('last-modified'),[e,f]=g('content-length');return !!(c&&d&&e&&f&&c===d&&e===f);};
