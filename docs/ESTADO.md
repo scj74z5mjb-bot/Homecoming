@@ -243,6 +243,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 
 ## 9. Riesgos y bugs conocidos
 
+- **La casa de noche es la de día** (hallado el 8 oct por el revisor de la página de preguntas; verificado): `arte/aprobadas/2-nuevas-11-noche/house-night.png` tiene el mismo md5 que `1-nuevas-11-dia/house-day.png` desde la subida ccc7fa1 del 26 sep. Es la única de las 11 parejas día/noche que es igual (`door-night` sí es más oscura). Como `herramientas/casa_v740.py` corta de ahí, `house-fondo-night.png` también es de día (mismo color medio) y la app de noche muestra la casa de día. Preguntarle a Wilmer si la subida estuvo mal; no se oscurece por código (regla 8).
 - **«Todas mis deudas» se suma a las deudas agregadas desde Deudas** (total doble; spec 6l K, propuesta).
 - **Doble conteo de «Todas mis deudas»** al armar el plan (v7.51 y prototipo; `monthPayments`). Es D1.
 - **«Más abajo» tapa la fecha del pago** en Hoy (9 de 10 personas) y a medias un botón a 320.
