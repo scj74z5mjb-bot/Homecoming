@@ -2337,6 +2337,9 @@ function amtEdit(old,raw,caret,kind,col){old=String(old||'');raw=String(raw);car
   else if(ins.length===1&&(ins==='.'||ins===',')&&!paste){const bf=raw.slice(0,i),af=raw.slice(raw.length-j);
     if(old.slice(0,i).indexOf('.')>=0||old.slice(old.length-j).indexOf('.')>=0||af.replace(/\D/g,'').length>2)return{t:old,c:Math.max(0,caret-1)};
     return mk(bf.replace(/\D/g,''),af.replace(/\D/g,''),t=>t.indexOf('.')+1);}
+  /* cierre de v7.60 (D3, Wilmer 8 oct) · cero a la izquierda: si el campo dice exactamente «0» y se teclea un número, el 0 se va («5,000», no «05,000»); con el cursor antes o después del 0. Solo una inserción pura
+     de dígitos que no es pegar: lo pegado no cambia (un número de 20 dígitos sigue contando 20, V750-5), y «0» y otro 0 queda «0», nunca «00». Un teclado que compone los dígitos entrega varios juntos al terminar: entran igual */
+  if(old==='0'&&rem===''&&/^\d+$/.test(ins)&&!paste)return mk(ins,null,t=>t.length);
   const bulk=/[.,]/.test(ins)&&(ins.length>1||paste);
   let int,frac;
   if(bulk){[int,frac]=split(amtNorm(raw));if(frac!=null)frac=frac.slice(0,2);}
