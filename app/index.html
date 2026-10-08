@@ -338,8 +338,7 @@ button.wz-tap{width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 input:disabled{opacity:.5}
 
 /* v7.12 · sin zoom por doble toque en iPhone */
-html{touch-action:manipulation}
-button,a,input,select,label,summary{touch-action:manipulation}
+html,body,*,*::before,*::after{touch-action:manipulation} /* doble toque sin acercar (v7.12; Wilmer vio la pantalla acercada otra vez el 8 oct, en la etiqueta del recorrido). La causa no está confirmada: Safari debería cruzar el valor de html con los de adentro; por las dudas va en todos (no se hereda) y hay un respaldo en JS (touchend). .sheet sigue con pan-y */
 
 /* v7.13 · transiciones, hoja arrastrable, revelación centrada */
 @keyframes stepIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
@@ -2072,6 +2071,8 @@ const tipKey=x=>x==='savings'?'money':x; /* v7.34 · Tu plata tiene consejos nue
    agregada más tarde puede quedar fuera del «atrás» del navegador (lo vio v729test: atrás ya no cerraba los consejos) */
 let tourMovio=0;addEventListener('scroll',()=>{tourMovio=performance.now();},{passive:true});
 function tourQuieta(f){const t0=performance.now(),g=()=>{const n=performance.now();if(n-tourMovio>=120||n-t0>1500)return f();setTimeout(g,60);};g();}
+/* doble toque sin acercar, respaldo de la regla de arriba: el segundo toque rápido (< 350 ms) sobre algo que no es botón, enlace, campo ni fila tocable se cancela; así Safari no acerca la pantalla. Los botones no se tocan */
+let toqueT=0;addEventListener('touchend',e=>{if(e.touches&&e.touches.length)return;const n=Date.now(),t=e.target,ctl=t&&t.closest?t.closest('button,a,input,select,textarea,label,summary,[contenteditable],[data-action],[role="button"]'):null;if(!ctl&&n-toqueT<350&&e.cancelable)e.preventDefault();toqueT=n;},{passive:false});
 /* spec 6l S 6 (SW_APOYADO) · cuántos dedos hay en la pantalla; el consejo espera a que no haya ninguno, o 6 s desde que se pidió aunque el teléfono no avise que lo soltaste.
    Al abrir, startTour sube la página (lo iluminado que quedó fuera se trae) */
 let dedoN=0;addEventListener('touchstart',e=>{dedoN=e.touches.length;},{passive:true,capture:true});['touchend','touchcancel'].forEach(n=>addEventListener(n,e=>{dedoN=e.touches?e.touches.length:0;},{passive:true,capture:true}));
