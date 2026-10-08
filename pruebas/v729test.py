@@ -234,7 +234,7 @@ async def main():
     # v7.33 (6e9 A): el paso 2 pregunta lo de más; la cuenta sale una vez en el paso 5
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.lang='es';save();wizOpen();wiz.step=2;render()"); await w(pg)
-    R['p2_prefill_more']=await pg.evaluate("$('wBudget').value==String(Math.round(S.budget-wizMins()))")
+    R['p2_prefill_more']=await pg.evaluate("num('wBudget')===Math.round(S.budget-wizMins())")
     txt=await pg.inner_text('.wiz'); R['p2_asks_more']='Cuánto más podés pagar' in txt and 'xtra' not in txt and 'en total' not in txt
     await pg.click('[data-action=wiz-more-zero]'); await w(pg,150)
     R['p2_zero_button']=await pg.evaluate("$('wBudget').value==='0'&&$('wBudgetR').textContent.includes('terminás en')")

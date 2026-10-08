@@ -53,7 +53,7 @@ async def main():
           # un toque: todo en inglés, se guarda, y no se pierde lo que ya escribiste
           await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
           await pg.fill('#onbIn','190000'); await pg.click('#langPill'); await pg.wait_for_timeout(300)
-          R['idioma_toque']=await pg.evaluate("[S.lang,document.getElementById('langPill').textContent,document.querySelector('.onb-q').textContent,document.getElementById('onbIn').value,JSON.parse(localStorage.getItem(KEY)).lang]")==['en','Español','How much reaches you each month?','190000','en']
+          R['idioma_toque']=await pg.evaluate("[S.lang,document.getElementById('langPill').textContent,document.querySelector('.onb-q').textContent,document.getElementById('onbIn').value,JSON.parse(localStorage.getItem(KEY)).lang]")==['en','Español','How much reaches you each month?','190,000','en']
           await pg.reload(); await pg.wait_for_timeout(500)
           R['idioma_recarga']=await pg.evaluate("onb()&&S.lang==='en'&&document.getElementById('langPill').textContent==='Español'")
           await pg.click('#langPill'); await pg.wait_for_timeout(300)
@@ -95,7 +95,7 @@ async def main():
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
       despues=await pg.evaluate("[onbStep,($('onbErr')||{}).textContent||'',($('onbIn')||{}).value||'']")
       if despues[0]==4: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
-      R['q3_aviso_tras_idioma']=antes.startswith('Pagás más') and despues[0]==4 and despues[1].startswith('You pay more') and despues[2]=='100000' and await pg.evaluate("onbStep===5")
+      R['q3_aviso_tras_idioma']=antes.startswith('Pagás más') and despues[0]==4 and despues[1].startswith('You pay more') and despues[2]=='100,000' and await pg.evaluate("onbStep===5")
       if not R['q3_aviso_tras_idioma']: R['q3_aviso_tras_idioma_detalle']=[antes,despues]
       R['q3_errores_idioma']=errs; await ctx.close()
 

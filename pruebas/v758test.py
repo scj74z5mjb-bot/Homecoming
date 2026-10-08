@@ -451,7 +451,7 @@ async def p09(nueva, mo):
         if pr['ask']:
             await pg.click('#confirmNo'); await esperar(pg, 600)
             pr2 = await pg.evaluate(ASK); R[f'{lang}_seguir'] = pr2
-            R[f'ok_{lang}_seguir_aqui_la_deja_con_lo_escrito'] = (not pr2['ask']) and pr2['sheet'] and pr2['v'] == '950000' and pr2['sal'] == 900000
+            R[f'ok_{lang}_seguir_aqui_la_deja_con_lo_escrito'] = (not pr2['ask']) and pr2['sheet'] and pr2['v'] == '950,000' and pr2['sal'] == 900000
             await pg.go_back(); await esperar(pg, 800)
             pr3 = await pg.evaluate(ASK)
             R[f'ok_{lang}_atras_otra_vez_pregunta_de_nuevo'] = pr3['ask'] and pr3['txt'] == pregunta

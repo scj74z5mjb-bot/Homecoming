@@ -42,7 +42,7 @@ async def main():
       R['c1']={'orig':orig,'antes':antes,'despues':despues,'guardada':guardada,'n0':n0,'n':n}
       assert despues['h']==antes['h'] and despues['cancel'] and despues['edit']==i and despues['on']==[i],R['c1']
       for k in ('type','name','bal','apr','aprOff','unk','unkH','min','due','ins','insWrap'): assert despues[k]==antes[k],(k,R['c1'])
-      assert despues['type']=='loan' and despues['insWrap'] and despues['bal']==str(orig['balance']),R['c1']
+      assert despues['type']=='loan' and despues['insWrap'] and despues['bal'].replace(',','')==str(orig['balance']),R['c1']
       assert guardada==orig and n==n0,R['c1']
       allerr+=errs; await ctx.close()
 
@@ -58,7 +58,7 @@ async def main():
       guardada=await pg.evaluate(f"{DEBT}(wiz.debts[{i}])")
       R['c2']={'orig':orig,'antes':antes,'despues':despues,'guardada':guardada,'tope':tope}
       assert orig['type']=='loan' and orig['aprUnknown'] and orig['apr']==tope and orig['ins']==20000,R['c2']
-      assert despues['cancel'] and despues['edit']==i and despues['type']=='loan' and despues['unk'] and despues['aprOff'] and despues['apr']=='' and despues['unkH'] and despues['ins']=='20000' and despues['insWrap'],R['c2']
+      assert despues['cancel'] and despues['edit']==i and despues['type']=='loan' and despues['unk'] and despues['aprOff'] and despues['apr']=='' and despues['unkH'] and despues['ins']=='20,000' and despues['insWrap'],R['c2']
       for k in ('type','name','bal','apr','aprOff','unk','unkH','min','due','ins','insWrap'): assert despues[k]==antes[k],(k,R['c2'])
       assert guardada=={**orig,'name':'Préstamo Coope Ande'},R['c2']
       allerr+=errs; await ctx.close()
@@ -71,7 +71,7 @@ async def main():
       await editar(pg,i); antes=await pg.evaluate(FORM); await pg.fill('#wBal','123456')
       await recargar(pg); despues=await pg.evaluate(FORM)
       R['c3']={'orig':orig,'antes':antes,'despues':despues}
-      assert despues==antes and despues['type']=='card' and not despues['insWrap'] and despues['bal']==str(orig['balance']) and despues['on']==[i],R['c3']
+      assert despues==antes and despues['type']=='card' and not despues['insWrap'] and despues['bal'].replace(',','')==str(orig['balance']) and despues['on']==[i],R['c3']
       allerr+=errs; await ctx.close()
 
     # c4 · borrador con una edición que ya no cuadra (deuda que no existe, o edición fuera del paso 1): se sale de la edición sin errores

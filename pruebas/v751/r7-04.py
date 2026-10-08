@@ -47,7 +47,7 @@ async def main():
       assert despues['onb'] and despues['step']==4 and despues['data']==antes['data'] and despues['eyebrow']==antes['eyebrow'] and R['b2']['campo']=='',R['b2']
       await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
       R['b2_atras']=await pg.evaluate("({step:onbStep,campo:document.getElementById('onbIn').value})")
-      assert R['b2_atras']=={'step':3,'campo':'60000'},R['b2_atras']
+      assert R['b2_atras']=={'step':3,'campo':'60,000'},R['b2_atras']
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
       await pg.fill('#onbIn','950000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
       R['b2_final']=await pg.evaluate("({step:onbStep,horas:+document.getElementById('revealNum').dataset.roll,nombre:document.querySelector('.onb-reveal').textContent.includes('Ana')})")
@@ -66,7 +66,7 @@ async def main():
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','500000'); await pg.wait_for_timeout(100)
       await recargar(pg)
       R['b3']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),step:onbStep,campo:(document.getElementById('onbIn')||{}).value,debt:onbData.debt})")
-      assert R['b3']=={'onb':True,'step':2,'campo':'500000','debt':500000},R['b3']
+      assert R['b3']=={'onb':True,'step':2,'campo':'500,000','debt':500000},R['b3']
       allerr+=errs; await ctx.close()
 
     # b4 · con la app en inglés, «Borrar todo» y recargar: la bienvenida sigue en inglés (R3-06)

@@ -85,7 +85,7 @@ async def main():
           e2=await pg.evaluate("(S.earned||[]).slice()"); sal2=await pg.evaluate("S.salary")
           r={'campo':repr(campo),'salario':sal,'hoy_antes':h0,'hoy_despues':h1,'stickers_antes':e0,'stickers_despues':e1,'recargar':e2,'salario_recargar':sal2}
           R['salario'][f'{W}_{modo}']=r
-          assert LRM in campo,r   # el invisible sí llegó al campo
+          assert campo=='950,000',r   # 6l M (v7.60): el campo ya no guarda el invisible pegado; lo muestra con coma de miles y la app lo lee entero (el salario de abajo)
           assert sal==950000 and sal2==950000,r
           assert h0 and h1==h0 and 'a ₡5 la hora' not in ' '.join(h1),r
           assert e1==e0 and e2==e0 and not any(x in e1 for x in ('h40','h173','h346','h519','h1038','h2076')),r
@@ -105,7 +105,7 @@ async def main():
           r=await pg.evaluate("({n:S.payments.length,total:S.payments[S.payments.length-1].total,bal:S.debts.find(d=>d.id==='d1').balance})")
           r['campo']=repr(campo); r['bal_antes']=bal0
           R['pago'][f'{W}_{modo}']=r
-          assert LRM in campo and r['total']==150000,r
+          assert r['campo']==repr('150,000') and r['total']==150000,r   # 6l M (v7.60): el campo se ve con coma y sin el invisible
           allerr+=errs; await ctx.close()
 
     # Presupuesto (borrador): numD lee igual; y escribir el monto en una fila guarda 400.000, no 400

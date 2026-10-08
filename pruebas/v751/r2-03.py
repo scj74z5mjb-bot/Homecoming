@@ -43,7 +43,7 @@ async def main():
     await pg.fill('#pTotal','12345')
     await pg.clock.set_system_time('2026-10-01T00:05:00-06:00'); await pg.evaluate(vis); await pg.wait_for_timeout(200)
     R['2_hoja']={'abierta':await pg.evaluate("sheetOpen()"),'escrito':await pg.input_value('#pTotal'),'lead':await lead(pg)}
-    assert R['2_hoja']['abierta'] and R['2_hoja']['escrito']=='12345',R['2_hoja']
+    assert R['2_hoja']['abierta'] and R['2_hoja']['escrito']=='12,345',R['2_hoja']
     await pg.evaluate("closeSheet(true)"); await pg.clock.run_for(40000); await pg.wait_for_timeout(200)
     R['2_cerrada']=await lead(pg); assert '1 de octubre' in R['2_cerrada'],R['2_cerrada']
     allerr+=errs; await ctx.close()

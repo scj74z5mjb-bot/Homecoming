@@ -9,7 +9,7 @@ CHROME=_os.environ.get('CHROME') or None
 # SOLO=basico corre un caso.
 # Unión con el prototipo (spec 6l F2): la bienvenida ya no tiene el paso del nombre («Omitir»); la primera pregunta (la deuda)
 # es el paso 1 y la del pago el 2.
-import asyncio,json
+import asyncio,json,re
 from playwright.async_api import async_playwright
 SOLO=_os.environ.get('SOLO')
 N21='9'*21   # Number('999…9') con 21 nueves es 1e21, y String(1e21) es «1e+21»
@@ -19,7 +19,7 @@ FUND=['fund1','fund2','fund3']
 
 def sin_e(v):
   """El campo trae solo dígitos (y a lo sumo un punto): nada de «1e+21»."""
-  return isinstance(v,str) and v!='' and 'e' not in v.lower() and v.replace('.','',1).isdigit()
+  return isinstance(v,str) and v!='' and 'e' not in v.lower() and re.fullmatch(r'\d+(,\d{3})*(\.\d+)?',v) is not None   # 6l M (v7.60): dígitos con coma de miles y a lo sumo un punto
 
 def cerca(a,b):
   return a is not None and b is not None and abs(a-b)<=abs(b)*1e-12
@@ -43,7 +43,7 @@ async def main():
         await pg.evaluate("v=>navigator.clipboard.writeText(v)",v)
         await pg.click(sel); await pg.keyboard.press('Control+A'); await pg.keyboard.press('Control+V')
       await pg.wait_for_timeout(60)
-      assert await pg.evaluate("s=>document.querySelector(s).value",sel)==v,(sel,modo)
+      assert (await pg.evaluate("s=>document.querySelector(s).value",sel)).replace(',','')==v,(sel,modo)   # 6l M (v7.60): el campo trae los mismos dígitos con coma de miles
     async def bienvenida(pg):
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
@@ -221,9 +221,9 @@ async def main():
         nuevos2=await pg.evaluate("S.payments.slice(%d).map(p=>p.total)"%n1)
         r['tarjeta_minimo_justo']={'campo':campo2,'pagos_nuevos':nuevos2}
         assert monto>=1e21,r
-        assert sin_e(campo) and await pg.evaluate("v=>Number(v)",campo)==monto,r
+        assert sin_e(campo) and await pg.evaluate("v=>Number(v.replace(/,/g,''))",campo)==monto,r
         assert all(x==monto for x in nuevos),r   # se guarda el número que se ve, o no se guarda; nunca ₡121
-        assert sin_e(campo2) and await pg.evaluate("v=>Number(v)",campo2)==1e21,r
+        assert sin_e(campo2) and await pg.evaluate("v=>Number(v.replace(/,/g,''))",campo2)==1e21,r
         assert all(x==1e21 for x in nuevos2),r
         allerr+=errs; await ctx.close()
       R['pago']=res
@@ -249,17 +249,17 @@ async def main():
       await campos("shYearly('yn')",['yAmt'])
       await campos("shFund('add')",['fAmt'])
       # v7.59 (U2): «Intereses incluidos» trae el interés del mes: ₡620,000.5 al 36,485 % = 18850,6 → ₡18,851 (Math.round); el resto de los campos, igual que antes
-      espera={'sSal':'950000','sHrs':'173','sEss':'400000.125','sPay':'15','sFund':'25000','eEss':'400000.125','bAmt':'15000','dBal':'620000.5','dApr':'36.485','dMin':'45000','dDue':'10','dIns':'1250.25','pTotal':'45000','pInt':'18851','pIns':'1250.25','yAmt':'210000','fAmt':'','ess_guardado_sin_tocar':400000.125}
+      espera={'sSal':'950,000','sHrs':'173','sEss':'400,000.125','sPay':'15','sFund':'25,000','eEss':'400,000.125','bAmt':'15,000','dBal':'620,000.5','dApr':'36.485','dMin':'45,000','dDue':'10','dIns':'1,250.25','pTotal':'45,000','pInt':'18,851','pIns':'1,250.25','yAmt':'210,000','fAmt':'','ess_guardado_sin_tocar':400000.125}   # 6l M (v7.60): los montos con coma de miles; las tasas y los días, como siempre
       # Armá tu plan: lo de más y el ahorro al mes, como vienen de lo guardado
-      await al_paso(pg,2); vistos['wBudget']=await pg.evaluate("$('wBudget').value"); espera['wBudget']=await pg.evaluate("String(wiz.more)")
-      await al_paso(pg,3); vistos['wFund']=await pg.evaluate("$('wFund').value"); espera['wFund']='25000'
+      await al_paso(pg,2); vistos['wBudget']=await pg.evaluate("$('wBudget').value"); espera['wBudget']=await pg.evaluate("amtIn(wiz.more)")
+      await al_paso(pg,3); vistos['wFund']=await pg.evaluate("$('wFund').value"); espera['wFund']='25,000'
       await pg.evaluate("closeSheet(true);wiz=null;render()"); await pg.wait_for_timeout(200)
       # bienvenida: el monto que ya habías puesto, al volver con Atrás
       ctx2,pg2,e2=await nueva()
       await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300); await pg2.click('[data-action=onb-skip]'); await pg2.wait_for_timeout(300)
       await pg2.fill('#onbIn','3.500.000'); await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300)
       await pg2.click('[data-action=onb-back]'); await pg2.wait_for_timeout(300)
-      vistos['onbIn']=await pg2.evaluate("$('onbIn').value"); espera['onbIn']='3500000'
+      vistos['onbIn']=await pg2.evaluate("$('onbIn').value"); espera['onbIn']='3,500,000'
       # y si todavía no habías puesto nada, el campo sale vacío (no «0»)
       await pg2.evaluate("onbData.debt=0;render()"); await pg2.wait_for_timeout(250)
       vistos['onbIn_vacio']=await pg2.evaluate("$('onbIn').value"); espera['onbIn_vacio']=''
@@ -282,7 +282,7 @@ async def main():
         await pg.evaluate("closeSheet(true);wiz=null;render();shDebt('dq')"); await pg.wait_for_timeout(350)
         dl=await pg.evaluate("$('dLeft').value")
         res[nom]={'wLeft':wl,'dLeft':dl}
-        assert sin_e(wl) and sin_e(dl) and cerca(await pg.evaluate("v=>Number(v)",wl),esp) and cerca(await pg.evaluate("v=>Number(v)",dl),esp),(nom,res[nom])
+        assert sin_e(wl) and sin_e(dl) and cerca(await pg.evaluate("v=>Number(v.replace(/,/g,''))",wl),esp) and cerca(await pg.evaluate("v=>Number(v.replace(/,/g,''))",dl),esp),(nom,res[nom])
         if nom=='normal': assert wl=='6' and dl=='6',(nom,res[nom])
         await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
       R['cuotas']=res; res['errores']=errs

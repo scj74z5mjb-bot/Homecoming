@@ -38,7 +38,7 @@ async def main():
       await tema(pg)
       despues=await pg.evaluate("[document.getElementById('onbErr').textContent,onbStep,document.getElementById('onbIn').value]")
       R['t4a_'+loc]={'aviso':aviso[0][:40],'despues_tema':despues[0][:40],'paso':despues[1],'campo':despues[2]}
-      assert despues[0]==aviso[0] and despues[1]==4 and despues[2]=='300000',R['t4a_'+loc]
+      assert despues[0]==aviso[0] and despues[1]==4 and despues[2]=='300,000',R['t4a_'+loc]
       # el aviso sigue borrándose al escribir
       await pg.type('#onbIn','0'); await pg.wait_for_timeout(100)
       R['t4a_'+loc]['al_escribir']=await pg.evaluate("document.getElementById('onbErr').textContent")
