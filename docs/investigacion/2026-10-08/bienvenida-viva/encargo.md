@@ -16,6 +16,12 @@ Claude propuso cinco ideas (A a E, abajo). Wilmer contestó:
 - tope de unos 100 pasos;
 - un revisor al final (lo hace Opus, con el agente `revisor-entrega`).
 
+Después, mientras corría el research:
+> «podemos ignorarlo por ahora, lo de la wcag.»
+> «lo del limite de fable, decile que todo bien, yo voy a irlo monitoreando tambien espero no se pase»
+
+WCAG 2.2.2 queda fuera; «reducir movimiento» se mantiene. Se le avisó al agente.
+
 ## Las ideas, ajustadas a lo que dijo
 - **A. El carrito llega y se parquea.**
   - Un carro pequeño de los 90, genérico, inspirado en el Tercel de 1990: sin marca, sin logo y sin el nombre del modelo en los prompts.
