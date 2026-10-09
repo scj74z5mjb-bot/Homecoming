@@ -84,5 +84,25 @@ Capturas antes (N, izquierda) y después (O, derecha), a 390, día y noche, mira
 ## 6. Dónde está todo
 - Maqueta navegable (sin publicar): `scratchpad/maq-O-pub/` (`index.html`, `stk/`, `icons/`; barra «Maqueta O · no es tu app»; misma llave de datos que M y N, `homecoming.v7.maqM`; panel «Ejemplos» con «Cargar datos de ejemplo» y **«Ejemplo que no alcanza»**, que es el «Pago apretado» de la app y sirve para ver 6b). Se rearma con `pub/armar_pub.py` desde `scratchpad/maq-O-pub-guiones/`.
 - Copia de trabajo: `scratchpad/maq-O/app/index.html` (con WEBP) y `scratchpad/maq-O/index.sinwebp.html`.
-- `index.html.patch`: de `maq-v757/index.sinwebp.html` a `maq-O/index.sinwebp.html`, 43 bloques, 241 144 bytes. Comprobado con `patch --dry-run`, con `patch` + `cmp` (da la copia exacta, md5 `ed5809e0…`) y sobre `maq-v757/app/index.html` con la línea WEBP (da exactamente `maq-O/app/index.html`); md5 de la línea WEBP igual a la de v757.
+- `index.html.patch`: de `maq-v757/index.sinwebp.html` a `maq-O/index.sinwebp.html`, 44 bloques, 245 221 bytes (después de los arreglos del 9 oct). Comprobado con `patch --dry-run`, con `patch` + `cmp` (da la copia exacta, md5 `e639afc7…`) y sobre `maq-v757/app/index.html` con la línea WEBP (da exactamente `maq-O/app/index.html`); md5 de la línea WEBP igual a la de v757.
 - `pub/` (armar, barra, prueba) y `pub/guiones/` (ediciones exactas en `ed_o.py`, que parte de la copia de N y se puede repetir; medidas; capturas; parche).
+
+## 7. Arreglos de la revisión (9 oct)
+
+Medidas en `pub/guiones/o2-medidas.py` (1 a 4), `o2-recorrido.py` (6) y `o2-capturas.py`. Todas se vieron fallar con la copia anterior y pasar con la nueva. Ediciones en `ed_o.py` (se puede repetir desde N).
+
+| # | Arreglo | Medida | Antes | Después |
+|---|---|---|---|---|
+| 1 | «Pagos de este mes»: `#payList .prow{width:calc(100% + 24px)}` | `.pnw` con el título y `.pamt` con el borde de «Ya pagué» (< 1 px), 5 anchos (320, 360, 384, 390, 414) × día y noche × fila 1 elegida, fila 2 elegida y nombre largo = 30 casos | monto 24 px corrido en 30 de 30 (nombre 0) | 0 px en 30 de 30 |
+| 2 | Una sola raya: `.card .doors .door{margin-top:0;border-top:0}` | distancia mínima entre dos rayas horizontales sobre «Qué podés mover» y «Ver los N pagos» (5 anchos, día y noche); y puertas de las 4 pestañas con raya arriba | 13 px (doble raya); 0 puertas sin raya | 44 px; 50 de 50 puertas vistas con su raya |
+| 3 | «faltan ₡600,000 · ago 2027»: cuando no cabe, dos renglones sin punto (la misma clave `px_miss_when`, partida en « · » con `pxMW`; decide `pxFitDuo`) | el «·» queda al final o al principio de un renglón, o algo se sale; 5 anchos × día y noche × es y en × ejemplo base y que no alcanza | 12 fallos (punto colgado a 360, 384, 390 y 414) | 0 fallos; 320: una línea con «·»; 360 a 414: dos renglones sin punto |
+| 4 | `pxMini` saca la clase de tamaño solo del monto; `pxFitDuo` baja un escalón lo que no cabe y deja a las dos cajitas de `#mnDuo` del mismo tamaño | tamaño de letra de «Por semana» y «Hasta que te paguen»; nada fuera de la cajita con ₡1,771,000 y ₡13,671,000 por semana; 5 anchos × día y noche × es y en | 20 fallos (18 px contra 22 px a 390; 16 contra 20 a 320) | 0 fallos. A 390 son 22 px los dos con ₡9,000; si el monto no cabe a 22 px (384, o «about» en inglés) los dos bajan juntos a 18 px |
+| 5 | `barra-O.html`: «Mira» → «Mirá» | búsqueda de verbos en tú en `barra-O.html`, `armar_pub.py`, `comun.py` y las 29 claves `px_` | 1 («Mira») | 0 |
+| 6 | Recorrido de Tu plata: un contenedor `<div id="mnTop">` (sin estilo) con la tarjeta y las cajitas; el paso 1 ilumina `#mnTop` (`alt: #moneyCard`) | el marco del recorrido contiene a `#moneyCard` y a `#mnDuo` (4 anchos × ejemplo base y que no alcanza); y que el diseño no se movió (posición y tamaño de las 4 piezas, 8 casos) | `#mnDuo` fuera del marco en 8 de 8 | dentro en 8 de 8; diseño idéntico en 8 de 8 |
+
+Corridas completas después de los arreglos: `o-desbordes.py` 360 casos, 0 fallas, consola limpia; `o-func.py` 87 de 87 (14 de 14 en matemática N/O; la comprobación de «Siguiente paso» acepta ahora la línea con «·» o los dos renglones sin él); `o-gap.py` 12 px en las cuatro cajitas (pasa); `probar_O.py` sobre la navegable rearmada, 87 de 87, Chromium y WebKit. Sin errores de consola en ninguna. Claves del diccionario: 1014 en español y en inglés, sin textos nuevos.
+
+Sin hacer o pendiente:
+- Sigue la pregunta para Wilmer del punto 3: «una línea» no cabe con dos cajitas y 14 px; lo de arriba es solo un arreglo mientras tanto.
+- Del punto 6 de la revisión queda sin tocar lo de la frase: «cuánto es por semana» ahora sí está dentro del marco, pero la cuenta de «Por semana» (lo que te queda ÷ 30 × 7) sigue sin mostrarse en la hoja; eso necesita texto nuevo y lo decide Wilmer.
+- Capturas a 390 (`imagenes/o2-*.jpg`): se miraron las 12. No se probó en iPhone real ni en el visor de la plataforma.

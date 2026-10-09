@@ -33,7 +33,7 @@ async def main(b):
         chk(f'4b[{L}] sin espacio de más arriba del monto: del borde de la caja al monto, quitando el relleno y las líneas del rótulo, sobran ≤ 14 px (lo de siempre son 12; una línea de rótulo de más suma 21) en las 4 cajitas', max(r['gaps']) <= 14, r['gaps'])
         chk(f'4b[{L}] orden: barra, Agregué/Usé justo debajo, luego las dos cajitas', r['order']['barBottom'] < r['order']['btnTop'] < r['order']['btnBottom'] <= r['order']['duoTop'], r['order'])
         f0 = r['fduo']
-        chk(f'4b[{L}] «Siguiente paso ›» con ₡2,400,000 y «faltan ₡600,000 · ago 2027» (en inglés, «Aug 2027»)', len(f0) == 2 and '₡2,400,000' in f0[0]['txt'] and ('faltan ₡600,000 · ago 2027' if L == 'es' else '₡600,000 to go · Aug 2027') in f0[0]['txt'], f0[0]['txt'] if f0 else '')
+        chk(f'4b[{L}] «Siguiente paso ›» con ₡2,400,000 y «faltan ₡600,000 · ago 2027» (en inglés, «Aug 2027»)', len(f0) == 2 and '₡2,400,000' in f0[0]['txt'] and ('faltan ₡600,000 ago 2027' if L == 'es' else '₡600,000 to go Aug 2027') in re.sub(r'\s*·\s*', ' ', f0[0]['txt']), f0[0]['txt'] if f0 else '')  # O2: una línea con «·» o dos renglones sin él (px-mw)
         chk(f'4b[{L}] «Entradas y salidas ›» con su número', len(f0) == 2 and re.search(r'\d+ ›$', f0[1]['txt']) is not None and f0[1]['chev'], f0[1]['txt'] if f0 else '')
         chk(f'4b[{L}] sin la fila «Siguiente paso: …», sin el botón ancho «Entradas y salidas», sin la tarjeta del aguinaldo', not r['runway'] and not r['flopen'] and not r['aguiCard'])
         errs = list(pg.errs)
