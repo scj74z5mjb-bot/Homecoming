@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+# Arma la pagina «Lo que espera tu decision» (un solo HTML para el visor) y lista.md.
+#   SP=... python build.py [SALIDA.html]      (por defecto $SP/pendientes-wilmer/index.html)
+# Las capturas salen de $SP/pendientes-wilmer/img/*.webp (las prepara imagenes.py a partir de capturas que ya existen).
+# La salida queda en ASCII puro (entidades en el HTML, \uXXXX en el JS).
+import os, sys, re, json, base64, html
+sys.dont_write_bytecode = True
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
+import datos as D
+SP = os.environ['SP']; IMG = f'{SP}/pendientes-wilmer/img'
+H = html.escape
+def b64(n): return 'data:image/webp;base64,' + base64.b64encode(open(f'{IMG}/{n}.webp', 'rb').read()).decode('ascii')
+
+# ---- numeracion: W para preguntas (q y viejas), T para tareas
+W = []; T = []; wn = tn = 0
+for it in D.ITEMS:
+    if it['k'] == 'q': wn += 1; it['code'] = f'W{wn}'; W.append(it)
+    elif it['k'] == 't': tn += 1; it['code'] = f'T{tn}'; T.append(it)
+VIEJAS = []
+for v in D.VIEJAS:
+    wn += 1
+    ops = [('a', 'ya la contesté', 'Ya la contesté (decime cómo).', False)]
+    if v[3]: ops += [('b', 'sigue abierta: la recomendada', 'Sigue abierta: seguí con la recomendada.', True), ('c', 'sigue abierta: mostrámela', 'Sigue abierta: mostrámela con captura antes.', False)]
+    else: ops += [('b', 'sigue abierta: mostrámela', 'Sigue abierta: mostrámela con captura antes.', False)]
+    VIEJAS.append(dict(k='v', code=f'W{wn}', t=v[0], fecha=v[1], ctx=v[2], rec=v[3], src=v[4], ops=ops, g='v'))
+TV = []
+for x in D.TAREAS_VIEJAS:
+    tn += 1; TV.append(dict(k='t', code=f'T{tn}', t=x[0], ctx=x[1], src=x[2], de=x[3], g='v'))
+
+def src_html(src):
+    return '<p class="p-src">Fuente: ' + ' · '.join(f'<code>{H(f)}</code>: <q>{H(q)}</q>' for f, q in src) + '</p>'
+
+def fig(k, cap): return f'<figure class="p-fig"><img class="p-shot2" src="{b64(k)}" alt="{H(cap)}" loading="lazy" decoding="async"><figcaption>{H(cap)}</figcaption></figure>'
+
+def opts(it, fila=False):
+    s = f'<div class="p-opts{" p-fila" if fila else ""}" role="radiogroup" aria-labelledby="{it["code"]}-h">'
+    for l, nom, d, rec in it['ops']:
+        tag = ' <span class="p-tag rec">Recomendada</span>' if rec else ''
+        s += (f'<div class="p-opt" data-q="{it["code"]}" data-c="{l}" data-on="0"><div class="p-cap"><span class="p-code">{it["code"]}{l}</span>{tag}</div>'
+              f'<p class="p-desc">{H(d)}</p><button type="button" class="p-pick" role="radio" aria-checked="false">Elijo {it["code"]}{l}</button></div>')
+    return s + '</div>'
+
+def q_html(it):
+    c = it['code']
+    s = f'<section class="p-q" id="{c}" aria-labelledby="{c}-h"><div class="p-qh"><span class="p-qn">{c}</span><h3 id="{c}-h" style="margin:0;font:700 1.2rem/1.25 var(--serif);letter-spacing:-.02em;overflow-wrap:anywhere">{H(it["t"])}</h3></div>'
+    s += f'<p class="p-ctx">{H(it["ctx"])}</p>'
+    if it.get('pasos'): s += f'<p class="p-pasos"><b>Para verlo:</b> {H(it["pasos"])}</p>'
+    for k, cap in it.get('img', []): s += fig(k, cap)
+    if it.get('rec'): s += f'<p class="p-nota">{H(it["rec"])}</p>'
+    if it.get('flag'): s += f'<p class="p-flag">{H(it["flag"])}</p>'
+    s += opts(it) + src_html(it['src'])
+    return s + '</section>'
+
+def v_html(it):
+    c = it['code']
+    s = f'<section class="p-q p-v" id="{c}" aria-labelledby="{c}-h"><div class="p-qh"><span class="p-qn">{c}</span><h3 id="{c}-h" style="margin:0;font:700 1.05rem/1.3 var(--serif);overflow-wrap:anywhere">{H(it["t"])}<span class="p-fecha">{H(it["fecha"])}</span></h3></div>'
+    s += f'<p class="p-ctx">{H(it["ctx"])}</p>'
+    if it['rec']: s += f'<p class="p-nota">{H(it["rec"])}</p>'
+    s += opts(it, True) + src_html(it['src'])
+    return s + '</section>'
+
+def n_html(it):
+    return f'<section class="p-q"><div class="p-qh"><h3 style="margin:0;font:700 1.2rem/1.25 var(--serif)">{H(it["t"])}</h3></div><p class="p-ctx">{H(it["ctx"])}</p>{src_html(it["src"])}</section>'
+
+def t_html(it):
+    c = it['code']
+    s = f'<section class="p-q p-task" id="{c}"><div class="p-qh"><span class="p-qn">{c}</span><h3 style="margin:0;font:700 1.1rem/1.3 var(--serif);overflow-wrap:anywhere">{H(it["t"])}</h3></div><p class="p-ctx" style="margin:0">{H(it["ctx"])}</p>'
+    if it.get('donde'): s += f'<p class="p-pasos"><b>Dónde está el prompt:</b></p><p class="p-donde">{H(it["donde"])}</p>'
+    if it.get('de'): s += f'<p class="p-nota">{H(it["de"])}</p>'
+    for k, cap in it.get('img', []): s += fig(k, cap)
+    if it.get('enlace'): s += f'<a class="p-link" href="{H(it["enlace"][0])}" target="_blank" rel="noopener">{H(it["enlace"][1])}</a>'
+    s += f'<button type="button" class="p-pick p-tk" data-t="{c}" aria-pressed="false">Ya lo hice</button>' + src_html(it['src']) + '</section>'
+    return s
+
+def ascii_seguro(h):
+    def u(c):
+        o = ord(c)
+        if o < 0x10000: return '\\u%04x' % o
+        o -= 0x10000
+        return '\\u%04x\\u%04x' % (0xD800 + (o >> 10), 0xDC00 + (o & 0x3FF))
+    out = []
+    for parte in re.split(r'(<script>.*?</script>)', h, flags=re.S):
+        out.append(''.join(c if ord(c) < 128 else u(c) for c in parte) if parte.startswith('<script>') else ''.join(c if ord(c) < 128 else '&#%d;' % ord(c) for c in parte))
+    return ''.join(out)
+
+def construir():
+    body = '<h2 class="p-sec" id="preguntas">Preguntas</h2><p class="p-gd">Elegís una opción. Cada una dice de dónde sale.</p>'
+    nav = ['<a href="#preguntas">Preguntas (%d)</a>' % len(W + VIEJAS), '<a href="#tareas">Tareas tuyas (%d)</a>' % len(T + TV), '<a href="#fin">Copiar</a>']
+    for gid, gn, gd in D.GRUPOS:
+        its = [i for i in D.ITEMS if i['g'] == gid and i['k'] in ('q', 'n')] + (VIEJAS if gid == 'v' else [])
+        if not its: continue
+        body += f'<h3 class="p-gh" id="g-{gid}">{H(gn)}</h3>' + (f'<p class="p-gd">{H(gd)}</p>' if gd else '')
+        for i in its: body += {'q': q_html, 'n': n_html, 'v': v_html}[i['k']](i)
+    body += '<h2 class="p-sec" id="tareas">Tareas tuyas</h2><p class="p-gd">Cosas que tenés que hacer vos. Tocá «Ya lo hice» cuando las hagas.</p>'
+    for gid, gn, gd in D.GRUPOS:
+        its = [i for i in D.ITEMS if i['g'] == gid and i['k'] == 't'] + (TV if gid == 'v' else [])
+        if not its: continue
+        body += f'<h3 class="p-gh">{H(gn)}</h3>' + ''.join(t_html(i) for i in its)
+    body += '<div class="p-box"><b>Lo que no pude confirmar:</b><ul>' + ''.join(f'<li>{H(x)}</li>' for x in D.NO_CONFIRMADO) + '</ul></div>'
+    aviso = ('Cada pregunta trae su captura cuando hace falta, los pasos para verla y de qué documento sale. '
+             'Los pasos salen de las notas; no los probé en el enlace publicado. «Por semana» va en una página aparte.')
+    t = open(f'{AQUI}/plantilla.html', encoding='utf-8').read()
+    data = {i['code']: [o[0] for o in i['ops']] for i in W + VIEJAS}
+    names = {i['code'] + o[0]: o[1] for i in W + VIEJAS for o in i['ops']}
+    for marca, v in (('<!--@QUESTIONS@-->', body), ('<!--@NAV@-->', ''.join(nav)), ('<!--@AVISO@-->', H(aviso)),
+                     ('/*@DATA@*/', json.dumps(data)), ('/*@TASKS@*/', json.dumps([i['code'] for i in T + TV])), ('/*@NAMES@*/', json.dumps(names, ensure_ascii=False))):
+        assert t.count(marca) == 1, marca
+        t = t.replace(marca, v)
+    t = ascii_seguro(t)
+    assert 'const WEBP' not in t and all(ord(c) < 128 for c in t)
+    return t
+
+def lista_md():
+    L = ['# Lo que espera tu decisión: lista con fuentes (9 oct 2026)', '',
+         'Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archivo y frase entre comillas). La página es `$SP/pendientes-wilmer/index.html`. '
+         'Esta lista la genera `build.py` desde `datos.py`; `probar.py` comprueba que cada frase exista en su archivo.', '', '## Preguntas', '']
+    def ops(i): return ' / '.join(f'({o[0]}) {o[1]}' + (' [recomendada]' if o[3] else '') for o in i['ops'])
+    def fu(i): return '; '.join(f'`{f}`: «{q}»' for f, q in i['src'])
+    for gid, gn, gd in D.GRUPOS:
+        its = [i for i in D.ITEMS if i['g'] == gid and i['k'] in ('q', 'n')] + (VIEJAS if gid == 'v' else [])
+        if not its: continue
+        L += [f'### {gn}', '']
+        for i in its:
+            if i['k'] == 'n': L.append(f'- **(nota)** {i["t"]}. Fuente: {fu(i)}')
+            else: L.append(f'- **{i["code"]}** {i["t"]}{" (" + i["fecha"] + ")" if i.get("fecha") else ""} → {ops(i)}. Fuente: {fu(i)}' + (f' Aviso: {i["flag"]}' if i.get('flag') else ''))
+        L.append('')
+    L += ['## Tareas tuyas', '']
+    for i in [x for x in D.ITEMS if x['k'] == 't'] + TV:
+        L.append(f'- **{i["code"]}** {i["t"]}' + (f' (prompt: `{i["donde"]}`)' if i.get('donde') else '') + f'. Fuente: {fu(i)}')
+    L += ['', '## Lo que no pude confirmar', ''] + [f'- {x}' for x in D.NO_CONFIRMADO]
+    L += ['', f'Totales: {len(W)} preguntas nuevas, {len(VIEJAS)} viejas, {len(T) + len(TV)} tareas ({len(TV)} viejas).', '']
+    return '\n'.join(L)
+
+def main():
+    salida = sys.argv[1] if len(sys.argv) > 1 else f'{SP}/pendientes-wilmer/index.html'
+    open(salida, 'w', encoding='utf-8').write(construir())
+    open(f'{AQUI}/lista.md', 'w', encoding='utf-8').write(lista_md())
+    print(salida, os.path.getsize(salida), 'bytes;', len(W), 'preguntas,', len(VIEJAS), 'viejas,', len(T) + len(TV), 'tareas')
+main()

@@ -19,6 +19,7 @@ pesos = {}
 
 def guardar(png, nombre, calidad=72):
     im = Image.open(io.BytesIO(png)).convert('RGB')
+    if nombre.endswith('-hoja'): im = im.crop((0, 6, im.width, im.height))  # 3 px de arriba: a veces se cuela lo que hay detrás del borde de la hoja
     b = io.BytesIO(); im.save(b, 'WEBP', quality=calidad, method=6)
     open(f'{OUT}/{nombre}.webp', 'wb').write(b.getvalue()); pesos[nombre] = (im.width, im.height, len(b.getvalue()))
 
@@ -40,7 +41,8 @@ CALC = """()=>{const f=freeCash(),pd=paydays(),C=pd.days,d=daysToPay(),dia=Math.
  return {free:f,ciclo:C,dias:d,payday:S.payday,diaPago:ordDay(pd.next.getDate()),partes:monthParts(),real:weekAmount(),
   S1a:{dia:dia,raw:7*dia,sem:mil(7*dia)}, S1b:{dia:dia,cen:cen(dia)}, S1c:{dia:dia,raw:dia*d,mil:mil(dia*d),pasados:C-d},
   S1d:{N:N,dias:d,porDia:nd,raw:7*nd,sem:mil(7*nd)}, S2a:{G:G,queda:q,porDia:qd,raw:7*qd,sem:mil(7*qd)},
-  O2c:{porDia:od,raw:7*od,sem:mil(7*od),promete:Math.floor(7*od/7*d)} }}"""
+  O2c:{porDia:od,raw:7*od,sem:mil(7*od),promete:od*d,queda:q},
+  borde:{dias:3,queda:q,porDia:Math.floor(q/3),raw:7*Math.floor(q/3),sem:mil(7*Math.floor(q/3)),tope:mil(q)} }}"""
 FMT = """(c)=>{const o={};for(const k of Object.keys(c)){const v=c[k];if(typeof v==='number')o[k]=money(v);else if(v&&typeof v==='object'&&!('inc' in v))for(const j of Object.keys(v))o[k+'.'+j]=money(v[j]);}return o}"""
 
 # --- la cajita «Por semana» de cada opción: eyebrow, número, línea chica (se escribe en #wkMini de la captura)
@@ -51,7 +53,7 @@ def cajas(F, c):
      'S1b': ('Por día', 'unos ' + F['S1b.cen'], 'del mes, parejo'),
      'S1c': (f'Hasta el {p}', 'unos ' + F['S1c.mil'], 'si gastaste parejo'),
      'S1d': ('Por semana', 'unos ' + F['S1d.sem'], 'con lo anotado hoy'),
-     'S2a': ('Por semana', 'unos ' + F['S2a.sem'], 'con lo que gastaste'),
+     'S2a': ('Por semana', 'unos ' + F['S2a.sem'], 'con lo anotado'),
     }
 
 def hojas(F, c):
@@ -75,7 +77,7 @@ def hojas(F, c):
         nota='La cuenta es tan buena como el número que anotes. Si pasan 7 días sin cambiarlo, la cajita te pide el número de hoy en vez de mostrar uno viejo.', boton='Cambiar lo que me queda hoy'),
      'S2a': dict(titulo='Por semana', duo=[('Te queda hoy', F['S2a.queda'], ''), ('Por semana', 'unos ' + F['S2a.sem'], '')],
         cuerpo='Lo que te queda en el mes, menos lo que ya gastaste, repartido entre los días que faltan y multiplicado por 7.',
-        filas=[('Lo que te queda en el mes', F['free']), ('Lo que ya gastaste (gasto de ejemplo)', '−' + F['S2a.G']), ('Te queda hoy', F['S2a.queda']), (f'Entre {D} días, hasta el {p}', F['S2a.porDia'] + ' por día'), ('Por 7 días', F['S2a.raw']), ('Hacia abajo, al millar', 'unos ' + F['S2a.sem'])],
+        filas=[('Lo que te queda en el mes', F['free']), ('Lo gastado que anotaste (ejemplo)', '−' + F['S2a.G']), ('Te queda hoy', F['S2a.queda']), (f'Entre {D} días, hasta el {p}', F['S2a.porDia'] + ' por día'), ('Por 7 días', F['S2a.raw']), ('Hacia abajo, al millar', 'unos ' + F['S2a.sem'])],
         nota='Solo cuenta lo que gastaste fuera de lo básico, las deudas, el ahorro y los gastos del año, que ya están restados arriba.'),
     }
 
@@ -87,7 +89,7 @@ PONER_HOJA = """(a)=>{const s=document.querySelector('#sheet');s.querySelector('
  const w=document.createElement('div');w.style.margin='10px 0 4px';w.innerHTML=a.filas.map(r=>fila(r[0],r[1])).join('');body.after(w);
  let last=w;if(a.nota){const p=document.createElement('p');p.className='body';p.style.cssText='margin-top:10px';p.textContent=a.nota;w.after(p);last=p;}
  if(a.boton){const bt=document.createElement('button');bt.className='btn soft small';bt.style.marginTop='12px';bt.textContent=a.boton;last.after(bt);}
- return [...s.querySelectorAll('h3,.eyebrow,.num,.sub,p.body')].map(e=>e.textContent.trim())}"""
+ return {texto:[...s.querySelectorAll('h3,.eyebrow,.num,.sub,p.body')].map(e=>e.textContent.trim()),filas:[...s.querySelectorAll('div[style*=space-between] b')].map(e=>e.textContent.trim())}}"""
 MEDIR = """()=>{const b=document.querySelector('#wkMini'),r=b.getBoundingClientRect();
  const o={W:innerWidth,sw:document.documentElement.scrollWidth,minfs:99,clip:[],boxW:Math.round(r.width),boxH:Math.round(r.height)};
  if(b.scrollHeight>b.clientHeight+1)o.clip.push('card alto');
@@ -129,6 +131,7 @@ async def main():
                     open(f'{CHK}/{k}-{w}.png', 'wb').write(await pg.screenshot(full_page=True, clip={'x': 0, 'y': r['y'] - 12, 'width': w, 'height': r['h'] + 24}))
                 await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)
             if w == 390:
+                await pg.evaluate('shWeek()'); await pg.wait_for_timeout(1400); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(700)
                 for k, h in HOJ.items():
                     await pg.evaluate('shWeek()'); await pg.wait_for_timeout(1400)
                     info['hoja_dom'][k] = await pg.evaluate(PONER_HOJA, h); await pg.wait_for_timeout(250)

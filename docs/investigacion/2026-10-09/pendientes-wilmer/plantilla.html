@@ -1,0 +1,137 @@
+<title>Lo que espera tu decisión</title>
+<style>
+/* Tokens de color: los del :root de la app (claro por defecto; oscuro con prefers-color-scheme y con data-theme="dark"). Nada de colores nuevos. */
+:root{--ink:#F6F1E7;--ink-2:#ECE7DD;--card:#FBF8F1;--line:#9D9FAD;--hair:#D3CEC4;--text:#252B3A;--muted:#53596A;--accent:#304DB5;--accent-soft:#DBE5F1;--cta:#304DB5;--on-cta:#F6F1E7;--green:#285F55;--on-green:#F6F1E7;--hero-line:#ABBBD2;--apricot:#F1B38C;--on-apricot:#252B3A;--ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#202532;--ink-2:#2A3141;--card:#272E3D;--line:#657084;--hair:#424C60;--text:#F6F1E7;--muted:#CFD2DC;--accent:#B5C6FF;--accent-soft:#343F60;--cta:#B5C6FF;--on-cta:#202B52;--green:#A8D4C8;--on-green:#203B35;--hero-line:#596882;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#202532;--ink-2:#2A3141;--card:#272E3D;--line:#657084;--hair:#424C60;--text:#F6F1E7;--muted:#CFD2DC;--accent:#B5C6FF;--accent-soft:#343F60;--cta:#B5C6FF;--on-cta:#202B52;--green:#A8D4C8;--on-green:#203B35;--hero-line:#596882;color-scheme:dark}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:400 1rem/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+.p-wrap{max-width:1040px;margin:0 auto;padding:24px 16px 56px}
+.p-wrap>*{min-width:0}
+.p-wrap :where(p,h1,h2,h3,ul,figure){margin:0}
+.p-wrap :where(ul){padding:0;list-style:none}
+button,a{font:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.p-top{display:grid;gap:10px;margin-bottom:22px}
+.p-top h1{font:700 2rem/1.16 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.p-lead{color:var(--muted)}
+.p-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--cta);font-weight:600;text-decoration:none;justify-self:start;max-width:100%}
+.p-count{font-size:.875rem;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.p-q{background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:18px 16px;margin-bottom:18px}
+.p-qh{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.p-qn{flex:none;min-width:34px;height:34px;border-radius:17px;background:var(--accent-soft);color:var(--cta);font:700 1.1rem/34px var(--serif);text-align:center}
+.p-qh h2{font:700 1.3rem/1.25 var(--serif);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.p-ctx{color:var(--muted);font-size:.9375rem;margin-bottom:14px;overflow-wrap:anywhere}
+.p-box{background:var(--ink-2);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.9375rem;display:grid;gap:8px;overflow-wrap:anywhere}
+.p-box b{font-weight:650}
+.p-box .p-es,.p-box .p-en{border-left:3px solid var(--line);padding-left:10px}
+.p-box .p-en{color:var(--muted)}
+.p-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:start}
+.p-opt{min-width:0;display:flex;flex-direction:column;gap:10px;border:2px solid var(--hair);border-radius:18px;padding:10px;background:var(--ink)}
+.p-opt[data-on="1"]{border-color:var(--cta);background:var(--accent-soft)}
+.p-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;line-height:1.4}
+.p-code{font-weight:700;color:var(--cta);font-size:1.0625rem}
+.p-tag{display:inline-block;font-size:.75rem;font-weight:650;letter-spacing:.04em;border-radius:999px;padding:1px 9px;line-height:1.5}
+.p-tag.rec{color:var(--on-green);background:var(--green)}
+.p-tag.red{color:var(--text);background:var(--ink-2);border:1px solid var(--line)}
+.p-nombre{font-weight:650;overflow-wrap:anywhere}
+.p-shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer}
+.p-desc{font-size:.9375rem;color:var(--text);overflow-wrap:anywhere}
+.p-nota{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
+.p-pick{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;line-height:1.3;cursor:pointer;padding:10px 14px}
+.p-opt[data-on="1"] .p-pick{background:var(--cta);color:var(--on-cta);border-color:var(--cta)}
+.p-after{margin-top:14px;font-size:.9375rem;color:var(--muted);border-top:1px solid var(--hair);padding-top:12px;overflow-wrap:anywhere}
+.p-end{background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:18px 16px;display:grid;gap:12px}
+.p-end h2{font:700 1.3rem/1.25 var(--serif);letter-spacing:-.025em}
+.p-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:10px 18px;border-radius:13px;background:var(--cta);color:var(--on-cta);font-weight:600;line-height:1.4;border:1px solid var(--cta);cursor:pointer;width:100%}
+.p-out{width:100%;min-height:170px;resize:none;border:1px solid var(--line);border-radius:12px;background:var(--ink);color:var(--text);padding:10px 12px;font:.9375rem/1.5 var(--ui)}
+.p-msg{font-size:.9375rem;color:var(--muted);min-height:1.5em}
+.p-links{display:flex;flex-wrap:wrap;gap:10px}
+.p-nav{display:flex;flex-wrap:wrap;gap:8px}
+.p-nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--hair);background:var(--card);color:var(--cta);text-decoration:none;font-size:.9375rem;font-weight:600}
+.p-sec{font:700 1.5rem/1.2 var(--serif);letter-spacing:-.03em;margin:30px 0 6px;overflow-wrap:anywhere}
+.p-gh{font:700 1.15rem/1.25 var(--serif);margin:22px 0 4px;color:var(--cta);overflow-wrap:anywhere}
+.p-gd{color:var(--muted);font-size:.9375rem;margin-bottom:12px}
+.p-src{font-size:.75rem;color:var(--muted);overflow-wrap:anywhere;border-top:1px solid var(--hair);padding-top:8px;margin-top:12px}
+.p-src q{quotes:"\00ab" "\00bb"}
+.p-pasos{font-size:.9375rem;overflow-wrap:anywhere}
+.p-flag{font-size:.875rem;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.p-fecha{display:inline-block;font-size:.75rem;font-weight:650;border-radius:999px;padding:1px 9px;background:var(--ink-2);border:1px solid var(--line);color:var(--text);margin-left:6px;vertical-align:middle}
+.p-shot2{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 auto}
+.p-fig{display:grid;gap:6px;margin-bottom:14px;justify-items:center}
+.p-fig figcaption{font-size:.875rem;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.p-opts.p-fila{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.p-q.p-v{padding:14px 14px}
+.p-q.p-v .p-qh h2{font-size:1.05rem}
+.p-code{margin-right:2px}
+.p-task{display:grid;gap:10px}
+.p-task .p-pick[aria-pressed="true"]{background:var(--cta);color:var(--on-cta);border-color:var(--cta)}
+.p-donde{font-family:ui-monospace,Menlo,monospace;font-size:.8125rem;overflow-wrap:anywhere;background:var(--ink-2);border:1px solid var(--hair);border-radius:10px;padding:6px 10px}
+</style>
+<div class="p-wrap" id="top">
+<header class="p-top">
+<h1>Lo que espera tu decisión</h1>
+<p class="p-lead">Tocá la opción que elegís en cada pregunta. Al final copiás todo junto y me lo pegás en el chat.</p>
+<div class="p-links"><a class="p-link" href="https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k" target="_blank" rel="noopener">Abrir la maqueta O</a><a class="p-link" href="https://claude.ai/artifact/9mEC5vMm1nsZdnXz6y2qKR" target="_blank" rel="noopener">Preguntas de la bienvenida</a></div>
+<p class="p-count" id="cuenta" aria-live="polite"></p>
+<nav class="p-nav" aria-label="Ir a"><!--@NAV@--></nav>
+<div class="p-box"><!--@AVISO@--></div>
+</header>
+<main>
+<!--@QUESTIONS@-->
+</main>
+<section class="p-end" aria-labelledby="fin">
+<h2 id="fin">Copiar mis respuestas</h2>
+<p class="p-msg" id="resumen"></p>
+<textarea class="p-out" id="salida" readonly aria-label="Tus respuestas"></textarea>
+<button type="button" class="p-btn" id="copiar">Copiar mis respuestas</button>
+<p class="p-msg" id="aviso" role="status"></p>
+</section>
+</div>
+<script>
+(function(){
+var DATA=/*@DATA@*/;
+var TASKS=/*@TASKS@*/;
+var NAMES=/*@NAMES@*/;
+var KEY='pendientesWilmer.v1', sel={}, done={};
+function ls(f){try{return f(window.localStorage)}catch(e){return null}}
+try{var g=ls(function(s){return s.getItem(KEY)});if(g){var o=JSON.parse(g);if(o&&typeof o==='object'){
+  var s0=o.s||{},t0=o.t||{};
+  for(var q in DATA){var c=s0[q];if(typeof c==='string'&&DATA[q].indexOf(c)>=0)sel[q]=c}
+  for(var i=0;i<TASKS.length;i++){if(t0[TASKS[i]]===true)done[TASKS[i]]=true}
+}}}catch(e){}
+function nQ(){var n=0;for(var q in DATA)n++;return n}
+function pintar(){
+  var n=0,out=[],miss=[],nom=[];
+  document.querySelectorAll('.p-opt').forEach(function(el){var on=sel[el.getAttribute('data-q')]===el.getAttribute('data-c');el.setAttribute('data-on',on?'1':'0');var b=el.querySelector('.p-pick');b.setAttribute('aria-checked',on?'true':'false');b.textContent=on?'Elegida \u2713':'Elijo '+el.getAttribute('data-q')+el.getAttribute('data-c')});
+  document.querySelectorAll('.p-tk').forEach(function(b){var on=done[b.getAttribute('data-t')]===true;b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Hecho \u2713':'Ya lo hice'});
+  for(var q in DATA){if(sel[q]){n++;out.push(q+sel[q]);nom.push(q+' '+NAMES[q+sel[q]])}else miss.push(q)}
+  var dn=[];for(var i=0;i<TASKS.length;i++)if(done[TASKS[i]])dn.push(TASKS[i]);
+  document.getElementById('cuenta').textContent=n+' de '+nQ()+' preguntas respondidas \u00b7 '+dn.length+' de '+TASKS.length+' tareas hechas';
+  var txt=out.length?out.join(' \u00b7 '):'(todav\u00eda nada)';
+  if(miss.length)txt+='\nSin elegir: '+miss.join(' \u00b7 ');
+  if(dn.length)txt+='\nTareas hechas: '+dn.join(' \u00b7 ');
+  if(nom.length)txt+='\n'+nom.join(' \u00b7 ');
+  document.getElementById('resumen').textContent=n?(n+' respondidas, '+miss.length+' sin elegir.'):'Todav\u00eda no elegiste nada.';
+  document.getElementById('salida').value=txt;
+}
+function guardar(){ls(function(s){s.setItem(KEY,JSON.stringify({s:sel,t:done}))})}
+document.querySelectorAll('.p-opt').forEach(function(el){
+  el.querySelector('.p-pick').addEventListener('click',function(){sel[el.getAttribute('data-q')]=el.getAttribute('data-c');guardar();pintar()});
+});
+document.querySelectorAll('.p-tk').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-t');if(done[k])delete done[k];else done[k]=true;guardar();pintar()})});
+var btn=document.getElementById('copiar'),aviso=document.getElementById('aviso'),sal=document.getElementById('salida');
+function seleccionado(){sal.focus();sal.select();try{sal.setSelectionRange(0,sal.value.length)}catch(e){}aviso.textContent='No se pudo copiar solo. El texto qued\u00f3 seleccionado: copialo con tu tel\u00e9fono.'}
+btn.addEventListener('click',function(){
+  var texto=sal.value,ok=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texto).then(function(){aviso.textContent='Copiado. Pegalo en el chat.'},seleccionado);ok=true;
+    }
+  }catch(e){ok=false}
+  if(!ok)seleccionado();
+});
+pintar();
+})();
+</script>
