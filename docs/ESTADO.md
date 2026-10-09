@@ -145,6 +145,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 ---
 
 ## 7. Reglas de trabajo vigentes (además de CLAUDE.md)
+- **Haiku fuera** (Wilmer, 9 oct, después de la auditoría de Haiku con 2 errores de 4: «haiku come errores y muchos, confío más en sonnet 5.5… entre sonnet, opus y fable logramos las tareas entonces dejemos a haiku»). Solo para algo «sumamente general»; en la práctica no se usa: el trabajo chico va al rápido.
 - **No ser complaciente, siempre** (Wilmer, 9 oct, después de la advertencia sobre O2c: «gracias por no ser complaciente por que es parte de nuestros acuerdos, hacer push cuando lo veas necesario, todas las veces»). Si una elección suya rompe la matemática, la regla de lo gratis o algo ya decidido, se le dice antes de construirlo, con el número.
 
 **Con Wilmer**
