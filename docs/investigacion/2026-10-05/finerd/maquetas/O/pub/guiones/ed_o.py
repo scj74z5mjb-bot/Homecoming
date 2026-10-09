@@ -28,10 +28,13 @@ EN = '''px_wk_eb:"Per week", px_wk_about:"about {amount}", px_days_n:"{n} days",
 rep('px_yv_start:"Si empezás hoy de cero', ES + 'px_yv_start:"Si empezás hoy de cero')
 rep('px_yv_start:"If you start from zero', EN + 'px_yv_start:"If you start from zero')
 
+# ---------------------------------------------------------------- 1b. O3 (9 oct) · P1: shMonth de N se quita (la de O la reemplazaba en silencio: la última definición gana); así no queda ninguna función repetida
+bloque('function shMonth(){const mp=monthPayments();if(!mp.length)return;', "f:shMonth});}", '')
+
 # ---------------------------------------------------------------- 2. Tu plata: la tarjeta y las dos cajitas (1b), estados (2c), tres puertas (6b)
 rep('''    ${wk>0?`<p class="body" id="mnWeek">${t('mn_week',{week:money(wk)})}</p>`:''}${free<0?`<p class="body" id="mnShortTip">${t('r_short_b')}</p>`:'' /* spec 6l T6 · cuando no alcanza, el consejo corto va arriba en Tu plata (maqueta 14) */}</div></section>`;''',
     '''    </div></section>`; /* O · 1b: la frase de la semana pasa a una cajita debajo; 6b: el consejo corto pasa a la hoja «Qué podés mover» */''')
-rep("  return top+order;}", "  return (e>0?`<div id=\"mnTop\">${top}${pxDuo(free,wk,pd)}</div>`:top)+order;}")  # O2 · 6: un contenedor sin estilo con la tarjeta y las cajitas, para que el recorrido ilumine las dos
+rep("  return top+order;}", "  return (e>0?`<div id=\"mnTop\">${top}${pxDuoO(free,wk,pd)}</div>`:top)+order;}")  # O2 · 6: un contenedor sin estilo con la tarjeta y las cajitas, para que el recorrido ilumine las dos
 rep("savings:()=>[{sel:'#moneyCard',t:'ct_mn1_t'", "savings:()=>[{sel:'#mnTop',alt:'#moneyCard',t:'ct_mn1_t'")
 rep("t('mn_o_debts'),debtsDone?t('mn_o_debts_done'):live?t('wz5_row_total'):t('mn_o_debts_s'),neg(p.debt)",
     "t('mn_o_debts'),debtsDone?t('mn_o_debts_done'):live?(mp.length?(mp.some(x=>x.paid)?t('px_o_paid_n',{n:mp.filter(x=>x.paid).length,m:mp.length}):t('px_to_pay')):t('wz5_row_total')):t('mn_o_debts_s'),neg(p.debt)")  # 2c
@@ -39,11 +42,11 @@ rep("t('mn_o_fund'),fundDone?t('mn_o_fund_done'):t('mn_o_fund_s')", "t('px_o_fun
 rep(''':''}<p class="hint" style="margin-top:8px">${t('mn_o_hint')}</p></section>`;''',
     ''':''}${e>0&&free<0?`<div class="doors px-move">${door('move',t('px_move_h'))}</div>`:''}<p class="hint" style="margin-top:8px">${t('mn_o_hint')}</p></section>`;''')  # 6b
 
-NUEVAS_TUPLATA = r'''/* O · piezas nuevas de Tu plata y Progreso (LENGUAJE 32, 9 oct). Solo tokens y clases que ya existen. */
-function pxMini(id,act,lab,num,sub,ex,amt){const L=String(amt!=null?amt:num).replace(/<[^>]*>/g,'').length,cl=L>=15?' xx':L>=13?' xl':L>=11?' lg':'';return `<button class="card mini" id="${id}" data-action="${act}"${ex||''}><span class="eyebrow">${lab}</span><span class="num${cl}">${num}</span><span class="sub">${sub||''}</span><span class="chev" aria-hidden="true">›</span></button>`;}
+NUEVAS_TUPLATA = r'''/* O · piezas nuevas de Tu plata y Progreso (LENGUAJE 32, 9 oct). Solo tokens y clases que ya existen. Los helpers de O llevan sufijo O (pxMiniO, pxDuoO): pxMini y pxDuo ya son de N (L) y tienen otra firma. */
+function pxMiniO(id,act,lab,num,sub,ex,amt){const L=String(amt!=null?amt:num).replace(/<[^>]*>/g,'').length,cl=L>=15?' xx':L>=13?' xl':L>=11?' lg':'';return `<button class="card mini" id="${id}" data-action="${act}"${ex||''}><span class="eyebrow">${lab}</span><span class="num${cl}">${num}</span><span class="sub">${sub||''}</span><span class="chev" aria-hidden="true">›</span></button>`;}
 function daysToPay(){const n=today(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.max(1,Math.round((paydays().next-t0)/864e5));}
 /* 1b · «Por semana» (abre la cuenta) y «Hasta que te paguen» (abre la hoja del ingreso); sin lo que te queda positivo no hay «Por semana» y la otra va sola */
-function pxDuo(free,wk,pd){const d=daysToPay();return `<div class="e1-duo px-duo" id="mnDuo">${wk>0?pxMini('wkMini','week',t('px_wk_eb'),t('px_wk_about',{amount:money(wk)}),'','',money(wk)):''}${pxMini('dayMini','settings',t('eb_until'),t(d===1?'px_days_one':'px_days_n',{n:d}),t('px_until_day',{payday:ordDay(pd.next.getDate())}),' data-f="sSal"')}</div>`;}
+function pxDuoO(free,wk,pd){const d=daysToPay();return `<div class="e1-duo px-duo" id="mnDuo">${wk>0?pxMiniO('wkMini','week',t('px_wk_eb'),t('px_wk_about',{amount:money(wk)}),'','',money(wk)):''}${pxMiniO('dayMini','settings',t('eb_until'),t(d===1?'px_days_one':'px_days_n',{n:d}),t('px_until_day',{payday:ordDay(pd.next.getDate())}),' data-f="sSal"')}</div>`;}
 function shWeek(){const free=freeCash(),wk=weekAmount();openSheet(`<span class="card-art">${art('wallet')}</span><h3>${t('px_wk_eb')}</h3><div class="e1-duo">${kMini(t('mn_left_eb'),money(Math.max(0,free)),'')}${kMini(t('px_wk_eb'),t('px_wk_about',{amount:money(wk)}),'')}</div><p class="body">${t('px_wk_sheet')}</p>`,{k:'week',f:shWeek});}
 /* 6b · tres puertas; cada una abre la hoja de siempre y, al cerrarla, se vuelve aquí */
 function shMove(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>${t('px_move_h')}</h3><div class="doors px-doors">${door('settings',t('px_move_fund'),'',' data-f="sFund"')}${door('budget',t('px_move_budget'))}${door('ess',t('px_move_ess'))}</div><p class="hint">${t('px_move_talk')}</p>`,{k:'move',f:shMove});}
@@ -61,13 +64,13 @@ function fundGoal(){let GW=null;
   return {f,e,months,goal,pct,nxt,goalLine,GW};}
 /* O2 (9 oct) · «faltan ₡600,000 · ago 2027»: si cabe en una línea sale con el «·»; si no, en dos renglones y sin el punto (la misma clave px_miss_when, partida en el « · »). pxFitDuo decide al pintar y al cambiar el ancho; también baja un escalón el monto que no cabe en su cajita. */
 function pxMW(s){const i=s.indexOf(' · ');return i<0?s:`<span class="px-mw"><span class="px-m">${s.slice(0,i)}</span> <span class="px-w"><i class="px-dot">· </i>${s.slice(i+3)}</span></span>`;}
-function pxFitDuo(){document.querySelectorAll('.px-mw').forEach(e=>{e.classList.remove('two');const m=e.firstElementChild,w=e.lastElementChild;if(w.getBoundingClientRect().top-m.getBoundingClientRect().top>4)e.classList.add('two');});
+function pxFitDuo(){document.querySelectorAll('.px-mw').forEach(e=>{e.classList.remove('px-two');const m=e.firstElementChild,w=e.lastElementChild;if(w.getBoundingClientRect().top-m.getBoundingClientRect().top>4)e.classList.add('px-two');});
   document.querySelectorAll('.px-duo>.mini .num').forEach(n=>{if(n.dataset.b==null)n.dataset.b=n.className;n.className=n.dataset.b;const R=['lg','xl','xx'],cur=R.findIndex(c=>n.classList.contains(c));for(let k=cur+1;k<R.length&&n.scrollWidth>n.clientWidth+.5;k++){n.classList.remove('lg','xl','xx');n.classList.add(R[k]);}});
   const dd=document.getElementById('mnDuo');if(dd){const ns=[...dd.querySelectorAll('.num')],R=['lg','xl','xx'],rk=n=>R.findIndex(c=>n.classList.contains(c)),mx=Math.max(...ns.map(rk));ns.forEach(n=>{if(rk(n)<mx){n.classList.remove('lg','xl','xx');n.classList.add(R[mx]);}});}}
 try{const v=document.getElementById('view');new MutationObserver(pxFitDuo).observe(v,{childList:true,subtree:true});new ResizeObserver(pxFitDuo).observe(v);addEventListener('resize',pxFitDuo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pxFitDuo);}catch(e){}
 function fundDuo(G){const {f,e,goal,nxt,GW}=G,n=fundLog().length,miss=nxt?Math.ceil(nxt[0]-f):0;
-  const nextBox=e>0?(nxt?pxMini('goalMini','goal',t('px_next_eb'),money(Math.ceil(nxt[0])),GW?pxMW(t('px_miss_when',{amount:money(miss),when:abbrMY(GW)})):t('px_miss',{amount:money(miss)})):pxMini('goalMini','goal',t('goal_done'),money(goal),'')):'';
-  const logBox=n||f>0?pxMini('logMini','fund-log',t('fl_open'),n,''):'';
+  const nextBox=e>0?(nxt?pxMiniO('goalMini','goal',t('px_next_eb'),money(Math.ceil(nxt[0])),GW?pxMW(t('px_miss_when',{amount:money(miss),when:abbrMY(GW)})):t('px_miss',{amount:money(miss)})):pxMiniO('goalMini','goal',t('goal_done'),money(goal),'')):'';
+  const logBox=n||f>0?pxMiniO('logMini','fund-log',t('fl_open'),n,''):'';
   return nextBox||logBox?`<div class="e1-duo px-duo px-fduo">${nextBox}${logBox}</div>`:'';}
 function shGoal(){const G=fundGoal(),{f,e,goal,nxt,goalLine}=G;if(!(e>0))return;
   openSheet(`<span class="card-art">${art('piggy')}</span><h3>${t('px_next_eb')}</h3><div class="e1-duo">${kMini(t('eb_fund'),money(f),'')}${kMini(t(nxt?nxt[1]:'goal_done'),money(Math.ceil(nxt?nxt[0]:goal)),'')}</div><p class="body">${goalLine||''}</p>`,{k:'goal',f:shGoal});}
@@ -179,7 +182,7 @@ CSS = '''
 .stk-tira figure{flex:0 0 calc((100% - 44px)/3);min-width:0;scroll-snap-align:start}
 .doors.px-doors{margin-top:40px}
 .card .doors .door{margin-top:0;border-top:0} /* O2 · una sola raya: la de .doors */
-.px-mw .px-m,.px-mw .px-w{white-space:nowrap}.px-mw .px-dot{font-style:normal}.px-mw.two .px-m,.px-mw.two .px-w{white-space:normal}.px-mw.two,.px-mw.two .px-w{display:block}.px-mw.two .px-dot{display:none} /* O2 · «faltan · fecha»: una línea con el punto, o dos renglones sin él */
+.px-mw .px-m,.px-mw .px-w{white-space:nowrap}.px-mw .px-dot{font-style:normal}.px-mw.px-two .px-m,.px-mw.px-two .px-w{white-space:normal}.px-mw.px-two,.px-mw.px-two .px-w{display:block}.px-mw.px-two .px-dot{display:none} /* O2 · «faltan · fecha»: una línea con el punto, o dos renglones sin él */
 #paysCard .doors{margin-top:8px}
 .px-extra label{display:block;margin-top:14px}
 '''

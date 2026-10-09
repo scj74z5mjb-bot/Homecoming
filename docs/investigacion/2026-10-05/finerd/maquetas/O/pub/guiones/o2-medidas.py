@@ -18,7 +18,7 @@ J_FALTAN = """()=>{const c=$('goalMini');if(!c)return {no:1};const sb=c.querySel
 const tw=document.createTreeWalker(sb,NodeFilter.SHOW_TEXT);const ch=[];let n;while(n=tw.nextNode()){for(let i=0;i<n.data.length;i++){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const q=r.getClientRects();if(!q.length)continue;ch.push({c:n.data[i],t:Math.round(q[0].top),r:q[0].right})}}
 const vis=ch.filter(x=>x.c.trim());let cuelga=false;const k=vis.findIndex(x=>x.c==='\\u00b7');if(k>=0){if((k>0&&vis[k-1].t!==vis[k].t)||(k<vis.length-1&&vis[k+1].t!==vis[k].t)||k===0||k===vis.length-1)cuelga=true}
 const lineas=new Set(vis.map(x=>x.t)).size;let fuera=false;for(const e of c.querySelectorAll('*')){const b=e.getBoundingClientRect();if(b.width&&b.right>cr.right+.5)fuera=true}
-if(sb.scrollWidth>sb.clientWidth+1)fuera=true;return {txt:sb.innerText.replace(/\\s+/g,' '),lineas,punto:k>=0,cuelga,fuera,dos:!!c.querySelector('.px-mw.two')}}"""
+if(sb.scrollWidth>sb.clientWidth+1)fuera=true;return {txt:sb.innerText.replace(/\\s+/g,' '),lineas,punto:k>=0,cuelga,fuera,dos:!!c.querySelector('.px-mw.px-two')}}"""
 J_TAM = """()=>{const o={};for(const id of ['wkMini','dayMini']){const c=$(id);if(!c){continue}const n=c.querySelector('.num'),cr=c.getBoundingClientRect();o[id]={fs:getComputedStyle(n).fontSize,txt:n.textContent,fuera:n.scrollWidth>n.clientWidth+1||n.getBoundingClientRect().right>cr.right+.5}}return o}"""
 
 async def m1(b, res):
