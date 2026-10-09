@@ -99,6 +99,7 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
     - «13b lo que falta, en minúscula y recordar que se puedan mover los stickers en carrusel».
     - «14b deshacer al final y sin stickers» · «15a al final, con el «?»».
     - Lo que cambia de lo recomendado: 1b, 2c, 3a, 4b, 5c, 7c, 8c y 10b; 14b va **sin** el sticker del pago que cierra una deuda. Texto aprobado por Wilmer: la fila «Apartá tu ahorro de emergencia» pasa a «Ahorro de emergencia» (falta su inglés).
+    - Respuestas a las dudas (9 oct, en la ventanita): 4b, la cajita «Siguiente paso» con una línea, «faltan ₡600,000 · ago 2027», y Agregué/Usé suben debajo de la barra; 5c, tocar una fila la selecciona para «Ya pagué» y la flechita del nombre abre la hoja de esa deuda; el calendario se queda; con 5c, «Ya lo pagué» (gasto del año) y «Anotar el pago» van los dos en albaricoque. 10b: barras de 12 px para empezar, con los colores del carrusel de Deudas.
 22. **Rechazado:**
    - Las horas como cifra gigante en Hoy (ronda F).
    - Los «sobres» del BCR como dirección de diseño: fue un comentario, no un pedido.
