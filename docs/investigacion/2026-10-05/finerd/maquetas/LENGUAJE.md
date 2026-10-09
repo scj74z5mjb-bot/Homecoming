@@ -86,6 +86,19 @@ Lo que Wilmer fue decidiendo en las rondas de maquetas E, F, G y H, con sus pala
     - «lo del tercel podés hacerlo más genérico, todo bien así no hay issues, inspirarse en algo no es delito».
 31. **Bienvenida: el loop largo (6b), unas 8 cosas** (8 oct, en la página de preguntas). Las otras siete preguntas siguen abiertas. Lo que hace falta para que se vea natural: `docs/investigacion/2026-10-08/bienvenida-viva/animacion-natural.md`.
     - «6b creo que es el camino a elegir, revisa como con nuestros skills o si hay que buscar me confirmas, todo lo que necesitamos para que se vea natural y fluida la animación».
+32. **Presupuesto y Progreso: lo que eligió Wilmer en la página de decisiones** (9 oct; https://claude.ai/artifact/NXcC4Q7Tum8U1AKPwxK2kp; informe `finerd/reports/Rediseño del presupuesto y Progreso.md`). Sus palabras:
+    - «1b · 2c · 3a · 4b · 5c · 6b · 7c · 8c · 9b · 10b · 11b · 12b · 13b · 14b · 15a».
+    - «1b franja y dos cajitas».
+    - «2c estado en cada salida y cambiemos el texto de aparta y mejor que sea solo Ahorro de emergencia».
+    - «3a mayúscula en todas».
+    - «4b ahorro con dos cajitas, subir las cajitas de agregué y usé y si en la cajita de siguiente paso no alcanzará la explicación con palabras y monto pero reducida? o sea algo similar? es que ese siguiente paso y los 2,4M se ven muy abajo, mucho espacio arribita del monto principal».
+    - «5c la hoja rediseñada, un solo botón, se pierde el calendario y las hojas? por que en ese caso si me confunde un poco».
+    - «6b tres puertas» · «7c aguinaldo y salario escolar» · «8c PRO que anota lo gastado» · «9b quincena en el PRO, sin rojo».
+    - «10b El mes con una barra por grupo pero tal vez con menos px para las barras y que los colores matcheen los colores que tienen en el carrusel no?».
+    - «11b puerta en contexto» · «12b una frase con lo que falta y la barra en la fila».
+    - «13b lo que falta, en minúscula y recordar que se puedan mover los stickers en carrusel».
+    - «14b deshacer al final y sin stickers» · «15a al final, con el «?»».
+    - Lo que cambia de lo recomendado: 1b, 2c, 3a, 4b, 5c, 7c, 8c y 10b; 14b va **sin** el sticker del pago que cierra una deuda. Texto aprobado por Wilmer: la fila «Apartá tu ahorro de emergencia» pasa a «Ahorro de emergencia» (falta su inglés).
 22. **Rechazado:**
    - Las horas como cifra gigante en Hoy (ronda F).
    - Los «sobres» del BCR como dirección de diseño: fue un comentario, no un pedido.
