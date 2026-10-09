@@ -84,7 +84,7 @@ Capturas antes (N, izquierda) y después (O, derecha), a 390, día y noche, mira
 ## 6. Dónde está todo
 - Maqueta navegable (sin publicar): `scratchpad/maq-O-pub/` (`index.html`, `stk/`, `icons/`; barra «Maqueta O · no es tu app»; misma llave de datos que M y N, `homecoming.v7.maqM`; panel «Ejemplos» con «Cargar datos de ejemplo» y **«Ejemplo que no alcanza»**, que es el «Pago apretado» de la app y sirve para ver 6b). Se rearma con `pub/armar_pub.py` desde `scratchpad/maq-O-pub-guiones/`.
 - Copia de trabajo: `scratchpad/maq-O/app/index.html` (con WEBP) y `scratchpad/maq-O/index.sinwebp.html`.
-- `index.html.patch`: de `maq-v757/index.sinwebp.html` a `maq-O/index.sinwebp.html`, 44 bloques, 245 221 bytes (después de los arreglos del 9 oct). Comprobado con `patch --dry-run`, con `patch` + `cmp` (da la copia exacta, md5 `e639afc7…`) y sobre `maq-v757/app/index.html` con la línea WEBP (da exactamente `maq-O/app/index.html`); md5 de la línea WEBP igual a la de v757.
+- `index.html.patch`: de `maq-v757/index.sinwebp.html` a `maq-O/index.sinwebp.html`, 45 bloques, 248 594 bytes (después de la segunda revisión y los comentarios de Wilmer, 9 oct, §9). Comprobado con `patch --dry-run`, con `patch` + `cmp` (da la copia exacta, md5 `5dd3fea8…`) y sobre `maq-v757/app/index.html` con la línea WEBP (da exactamente `maq-O/app/index.html`); md5 de la línea WEBP igual a la de v757.
 - `pub/` (armar, barra, prueba) y `pub/guiones/` (ediciones exactas en `ed_o.py`, que parte de la copia de N y se puede repetir; medidas; capturas; parche).
 
 ## 7. Arreglos de la revisión (9 oct)
@@ -151,3 +151,7 @@ No se tocó la hoja del ingreso (la rediseña Wilmer después del 12 de octubre)
 
 ### Skills (regla 11)
 - Usados: ninguno cargado en esta ronda (no hubo página nueva ni gráfico). `artifact-design` aplica a la página de preguntas (ya cumplida en la ronda anterior: título, tokens de la app, sin recursos externos); en esta ronda se mantuvo el contrato y `probar.py` lo comprueba. No aplican: `dataviz`, `docx`, `pptx`, `xlsx`, `pdf`.
+
+### Corridas completas de la ronda §9
+`o-desbordes.py` 360 casos, 0 fallas, consola limpia; `o-func.py` 87 de 87; `o-gap.py` 12 px en las cuatro cajitas; `o2-medidas.py` (1 a 4) pasa; `o2-recorrido.py` diseño igual y marco con las dos piezas; `o3-duplicadas.py` 72 casos, 0 fallas; `o3-subrayado.py` 96 pasos, 0 con raya; `o3-barra.py` OK; `o3-medidas.py` 164 casos, 0 fallas; navegable rearmada con `armar_pub.py` y `probar_O.py` 87 de 87 (5,97 MiB); página de preguntas con `probar.py` 12 de 12 y 12 sabotajes vistos fallar. Parche: la línea WEBP tiene el mismo md5 que en v757 (`196524d9`), 0 `(?<`, los bloques `:root` iguales. Nota: a 320 con un monto de 8 cifras («₡38,143,526») el texto de las otras filas queda más angosto y un nombre largo («Microcrédito») se parte; ya pasaba con nombres largos como «Asociación solidarista».
+
