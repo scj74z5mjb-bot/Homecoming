@@ -17,3 +17,8 @@ Sus palabras, tal cual:
 - **Para después del 12 oct, con el límite renovado:** rediseñar la hoja del ingreso («mucho texto y no hay cajitas»).
 - **Ahora, el rápido en la maqueta O:** leyenda de «Agregué» como la de «Usé»; meses con mayúscula en «Gastos del año» (lo pidió él); la barra del ahorro que «se reinicia» al tocar «Ya pagué» (ver si es de la maqueta o de la app); «pagos anotados» con el «1» largo (raya fina entre conceptos); filas y montos disparejos en la lista de deudas; el monto de «Tu plan» subrayado en el recorrido (**ya lo había dicho: error que se escapó**).
 - **Texto que decide él:** «lo de más, al mes» → algo como «lo de más, al interés» o «al plan». Se le proponen opciones en español e inglés.
+
+## Agregado después (9 oct)
+> aparte que me di cuenta que en tu plan los botones de cual va primero, se hace uno mas pequeño que el otro dependiendo de la cantidad de texto, eso se ve raro, arreglalo
+
+Pasado al rápido como parte de la prioridad 2 (los dos botones del mismo ancho, medido de 320 a 414 en español e inglés). En la v7.48 de la app ya se había igualado «Orden de ataque»: revisar si se perdió en N u O.
