@@ -106,3 +106,8 @@ Sin hacer o pendiente:
 - Sigue la pregunta para Wilmer del punto 3: «una línea» no cabe con dos cajitas y 14 px; lo de arriba es solo un arreglo mientras tanto.
 - Del punto 6 de la revisión queda sin tocar lo de la frase: «cuánto es por semana» ahora sí está dentro del marco, pero la cuenta de «Por semana» (lo que te queda ÷ 30 × 7) sigue sin mostrarse en la hoja; eso necesita texto nuevo y lo decide Wilmer.
 - Capturas a 390 (`imagenes/o2-*.jpg`): se miraron las 12. No se probó en iPhone real ni en el visor de la plataforma.
+
+## 8. Skills (regla 11)
+- **Usados:** `artifact-design`, cargado por la coordinación antes de publicar (contrato del visor: título, tamaño, tokens de la app sin colores nuevos).
+- **No cargados:** el constructor no cargó ninguno; `dataviz` aplicaría a medias a la barra de 18 px, que ya venía de N sin cambios de forma. Los demás (documentos, investigación, código) no aplican.
+- **Publicada:** https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k (9 oct, enlace nuevo, aparte de los de Wilmer). Las descargas (calendario, CSV) no funcionan en el visor, como en N.
