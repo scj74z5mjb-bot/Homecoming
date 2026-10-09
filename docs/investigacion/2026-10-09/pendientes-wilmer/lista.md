@@ -18,8 +18,8 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - **W10** Avisos que salieron de Hoy: la tasa supuesta, las compras a cuotas y lo que vale tu hora → (a) vuelven a Hoy / (b) quedan en la hoja de cada deuda. Fuente: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md`: «Hoy solo están en la hoja de cada deuda o en ninguna parte.» Aviso: Las opciones las armé yo desde la pregunta; la fuente no trae opciones.
 - **W11** Cajita de ahorro con ₡0: ¿qué muestra y qué abre? → (a) como hoy / (b) con la frase. Fuente: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md`: «hoy abre una lista vacía» Aviso: Las opciones las armé yo desde la pregunta; la fuente no trae opciones. Sin captura: no tengo una con ₡0.
 - **W12** La letra del iPhone: ¿la app debe seguir el tamaño de texto del teléfono? → (a) como hoy / (b) que la siga. Fuente: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md`: «hoy la app no lo sigue. ¿Debería?» Aviso: Las opciones las armé yo desde la pregunta; la fuente no trae opciones.
-- **W13** Textos nuevos de «Siguiente paso»: «falta 1 mes» y «faltan {n} meses» → (a) aprobados / (b) otros. Fuente: `docs/investigacion/2026-10-05/finerd/maquetas/O/NOTAS.md`: «tres textos que hay que aprobar» Aviso: Sin captura: no hace falta (son frases cortas).
-- **(nota)** «Por semana» va en una página aparte. Fuente: `docs/ESTADO.md`: «página de opciones «Por semana» en construcción»
+- **W13** Textos nuevos bajo los stickers de Progreso (13b): «falta 1 mes» y «faltan {n} meses» → (a) aprobados / (b) otros. Fuente: `docs/investigacion/2026-10-05/finerd/maquetas/O/NOTAS.md`: «tres textos que hay que aprobar» Aviso: Sin captura: no hace falta (son frases cortas).
+- **(nota)** «Por semana» va en una página aparte: https://claude.ai/artifact/VptQwM7QvPCK7JunKUuxWV. Fuente: `docs/ESTADO.md`: «O2c en pausa»; `docs/ESTADO.md`: «página de opciones «Por semana» en construcción»
 
 ### Bienvenida y animación
 
@@ -82,7 +82,7 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - **T1** Contestar las 7 preguntas que siguen abiertas de la bienvenida. Fuente: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md`: «Las otras siete preguntas siguen abiertas.»; `docs/investigacion/2026-10-08/bienvenida-viva/maqueta-brief.md`: «Mis recomendaciones»
 - **T2** Generar en ChatGPT la ventana con luna (la noche en vez del sol) (prompt: `docs/investigacion/2026-10-05/finerd/maquetas/prompt-ventana-luna.md`). Fuente: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md`: «la ventana con luna (`prompt-ventana-luna.md`, por generar)»
 - **T3** Generar la balanza de «Tu plan» y elegir (chorreador o balanza redibujada) (prompt: `arte/prompts/plan-v753.md`). Fuente: `docs/ESTADO.md`: «generar en ChatGPT el chorreador (recomendado) o la balanza redibujada»
-- **T4** La foto del estado de cuenta de tu hija (para las minicuotas). Fuente: `docs/ESTADO.md`: «la foto del estado de cuenta de la hija»
+- **T4** La foto del estado de cuenta de la hija (la de la prueba con personas), para las minicuotas. Fuente: `docs/ESTADO.md`: «la foto del estado de cuenta de la hija»
 - **T5** Probar en el iPhone, 2 minutos. Fuente: `CLAUDE.md`: «**Probar en iPhone (2 minutos):** instalada, abrir Ajustes y deslizar desde el borde izquierdo»
 - **T6** Las pruebas 1, 2 y 4 de finerd en tu iPhone, y las capturas de tu automatización. Fuente: `docs/ESTADO.md`: «pruebas 1, 2 y 4 de A §6 en su iPhone (3 minutos; la 2 decide si el atajo abre la app)»
 - **T7** Generar los stickers con Astra. Fuente: `CLAUDE.md`: «Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`»

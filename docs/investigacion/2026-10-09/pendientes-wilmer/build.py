@@ -8,7 +8,7 @@ sys.dont_write_bytecode = True
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 import datos as D
 SP = os.environ['SP']; IMG = f'{SP}/pendientes-wilmer/img'
-H = html.escape
+H = lambda s: html.escape(s.replace('`', ''))
 def b64(n): return 'data:image/webp;base64,' + base64.b64encode(open(f'{IMG}/{n}.webp', 'rb').read()).decode('ascii')
 
 # ---- numeracion: W para preguntas (q y viejas), T para tareas
@@ -60,7 +60,7 @@ def v_html(it):
     return s + '</section>'
 
 def n_html(it):
-    return f'<section class="p-q"><div class="p-qh"><h3 style="margin:0;font:700 1.2rem/1.25 var(--serif)">{H(it["t"])}</h3></div><p class="p-ctx">{H(it["ctx"])}</p>{src_html(it["src"])}</section>'
+    return f'<section class="p-q"><div class="p-qh"><h3 style="margin:0;font:700 1.2rem/1.25 var(--serif)">{H(it["t"])}</h3></div><p class="p-ctx">{H(it["ctx"])}</p>' + (f'<a class="p-link" href="{H(it["enlace"][0])}" target="_blank" rel="noopener">{H(it["enlace"][1])}</a>' if it.get('enlace') else '') + src_html(it["src"]) + '</section>'
 
 def t_html(it):
     c = it['code']
@@ -86,6 +86,8 @@ def ascii_seguro(h):
 def construir():
     body = '<h2 class="p-sec" id="preguntas">Preguntas</h2><p class="p-gd">Elegís una opción. Cada una dice de dónde sale.</p>'
     nav = ['<a href="#preguntas">Preguntas (%d)</a>' % len(W + VIEJAS), '<a href="#tareas">Tareas tuyas (%d)</a>' % len(T + TV), '<a href="#fin">Copiar</a>']
+    for gid, gn, gd in D.GRUPOS:
+        if any(i['g'] == gid and i['k'] in ('q', 'n') for i in D.ITEMS) or gid == 'v': nav.insert(-2, f'<a href="#g-{gid}">{H(gn.split(":")[0])}</a>')
     for gid, gn, gd in D.GRUPOS:
         its = [i for i in D.ITEMS if i['g'] == gid and i['k'] in ('q', 'n')] + (VIEJAS if gid == 'v' else [])
         if not its: continue
@@ -121,7 +123,7 @@ def lista_md():
         if not its: continue
         L += [f'### {gn}', '']
         for i in its:
-            if i['k'] == 'n': L.append(f'- **(nota)** {i["t"]}. Fuente: {fu(i)}')
+            if i['k'] == 'n': L.append(f'- **(nota)** {i["t"]}: {i["enlace"][0]}. Fuente: {fu(i)}')
             else: L.append(f'- **{i["code"]}** {i["t"]}{" (" + i["fecha"] + ")" if i.get("fecha") else ""} → {ops(i)}. Fuente: {fu(i)}' + (f' Aviso: {i["flag"]}' if i.get('flag') else ''))
         L.append('')
     L += ['## Tareas tuyas', '']
