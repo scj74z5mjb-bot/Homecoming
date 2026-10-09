@@ -1,0 +1,88 @@
+# O · Tu plata y Progreso con lo que eligió Wilmer (maqueta, 9 oct)
+
+Encargo: `docs/investigacion/2026-10-08/presupuesto-rediseno/maqueta-O-brief.md`. Lo que eligió Wilmer: `LENGUAJE.md`, punto 32. Alcance (Wilmer, 9 oct: «Opcion uno y el abogado puede esperar al final»): **solo Tu plata y Progreso**. El PRO (8c, 9b, 10b, 11b) queda para después del domingo 12 de octubre.
+
+Copia de trabajo: `scratchpad/maq-O/app/` (sale de `maq-N` tal cual; la base es la v7.57 más lo de N). No se tocó `app/`, `pruebas/`, `servidor/`, `arte/` ni el spec del repo. Sin commit y sin publicar. `sw.js` sigue en `homecoming-v7.57` (es una maqueta). La línea `const WEBP=` nunca se imprimió: se buscó y se editó en `maq-O/index.sinwebp.html` y la línea se volvió a poner con el mismo md5 (`843b34cf…`; con su salto de línea, `196524d9…`, igual a la de v7.57 y a la de N). No se abrió ningún `.xlsx`.
+
+**No comprobado en iPhone ni en Safari de iOS.** Sí en Chromium (320, 360, 384, 390 y 414; día y noche; español e inglés) y en el WebKit de Playwright a 390. **La revisión independiente (agente `revisor-entrega`) no se pudo correr** desde esta sesión: queda pendiente (regla 12).
+
+## 1. Qué se construyó, punto por punto
+
+**Tu plata**
+- **1b.** La tarjeta «Lo que te queda» con la franja de arte, sin la frase `mn_week`. Debajo, dos cajitas «›» (botones enteros, como las de Hoy): **«Por semana» · unos ₡9,000** (abre una hoja chica con la cuenta y el texto del informe) y **«Hasta que te paguen» · 19 días · hasta el 24** (abre la hoja del ingreso). Si no sobra plata, «Por semana» no sale y la otra va sola, ancha.
+- **2c.** Cada salida con estado, en vez de la bajada: **«Tus deudas»**: «Por pagar» (ninguna pagada), «Pagadas 2 de 3» o «Pagadas este mes ✓» (la que ya existía); **ahorro**: «Apartado ✓» o «Por pagar». La fila «Apartá tu ahorro de emergencia» pasa a **«Ahorro de emergencia»** (inglés «Emergency savings»).
+- **3a.** Los rótulos siguen en mayúscula. No se tocó nada.
+- **4b.** ₡1,800,000 grande, «2.2 meses de lo básico», la barra de 18 px con sus marcas; **«Agregué» y «Usé» justo debajo de la barra**; debajo, dos cajitas con borde: **«Siguiente paso ›» · ₡2,400,000 · «faltan ₡600,000 · ago 2027»** (en inglés «₡600,000 to go · Aug 2027») y **«Entradas y salidas ›» · 4** (el número de entradas y salidas). Sin la fila «Siguiente paso: …», sin la frase larga y sin el botón ancho. «Siguiente paso ›» abre una hoja con el ahorro, el siguiente paso y la frase de siempre con la fecha completa («llegás en agosto 2027»). **Sin espacio de más arriba del monto** (ver §3).
+- **5c.** «Pagos de este mes»: cada deuda es una fila con su estado (**«toca pagar el 5»** a la izquierda, **«Por pagar» / «Pagado ✓»** a la derecha). **Tocar la fila la elige** (resaltado con borde `--accent` y `--accent-soft`; al abrir viene elegida la que toca primero). **La flechita pegada al nombre abre la hoja de esa deuda** (es un botón aparte de 44 × 44; al cerrarla se vuelve a la lista con la misma fila elegida). **Un solo «Ya pagué»** albaricoque para la elegida; al anotar, esa fila queda «Pagado ✓» y la elegida pasa a la que toca. **El botón del calendario y el dibujo se quedan.** «Ya lo pagué» (gasto del año) y «Anotar el pago» van los dos en albaricoque (el segundo ya lo estaba en N).
+- **6b.** Cuando no alcanza: el total sigue («No alcanza por ₡43,000»), el párrafo del consejo sale y dentro de la tarjeta «Tu mes» queda la fila-puerta **«Qué podés mover ›»**. Abre una hoja con tres puertas (**«Bajar el ahorro al mes»** abre «Ahorro al mes»; **«Bajar lo de más»** abre «Cuánto pago al mes»; **«Revisar lo básico»** abre lo básico; al cerrar cada una se vuelve a «Qué podés mover») y la frase «Si ni así alcanza, hablá con quien te prestó antes de atrasarte.». Si alcanza, no hay fila.
+- **7c.** La tarjeta «Tu aguinaldo» ya no está en Tu plata. La hoja del ingreso («Lo que te llega al mes») trae el **monto del aguinaldo** (con su frase y la sugerencia de siempre cuando hay monto) y la fila opcional **«Salario escolar (llega en enero)»** (inglés «Salario escolar (January bonus)»). El paso «Tu aguinaldo» de Hoy ahora abre esa hoja. **La matemática no cambia en la maqueta**: el salario escolar se guarda (`S.escolar`) y no entra en ninguna cuenta; **el motor, la sincronización (`SH_KEYS`) y el spec quedan pendientes.**
+
+**Progreso**
+- **12b.** «Faltan 115 h para Un mes de trabajo.» (singular: «Falta 1 h para …»). Sale «Tu tarrito hacia…» y «Cuando se llena, se celebra…». La barra de 18 px va dentro de la fila «Cuánto del camino llevás › 3 %».
+- **13b.** Bajo cada sticker que sigue: «falta 1 pago», «faltan ₡600,000», «faltan 23 h», en minúscula. Sin línea el sticker que es la misma meta del tarrito (`h173` en el ejemplo). **La tira se desliza de lado**: 26 stickers, los tres de siempre primero y un cuarto asomado (ver duda 1).
+- **14b.** «Deshacer el último pago» pasa al final de la tarjeta, como fila con «›» y la misma confirmación de hoy. Sin stickers en los pagos.
+- **15a.** «¿Cómo funciona esta pantalla?» ya era la última fila de Tu plata y de Progreso (con el «?»); se comprobó que siga ahí.
+
+## 2. Textos nuevos (29 claves `px_`, español e inglés; 985 → 1014 en cada idioma, paridad 1 a 1 y mismos `{marcadores}`)
+
+| Clave | Español | Inglés |
+|---|---|---|
+| `px_wk_eb` | Por semana | Per week |
+| `px_wk_about` | unos {amount} | about {amount} |
+| `px_days_n` / `px_days_one` | {n} días / 1 día | {n} days / 1 day |
+| `px_until_day` | hasta el {payday} | until the {payday} |
+| `px_wk_sheet` | Lo que te queda, repartido en las semanas hasta que te paguen. | What you have left, spread over the weeks until payday. |
+| `px_o_paid_n` | Pagadas {n} de {m} | Paid {n} of {m} |
+| `px_to_pay` | Por pagar | To pay |
+| `px_paid_state` | Pagado ✓ | Paid ✓ |
+| `px_o_fund` | Ahorro de emergencia | Emergency savings |
+| `px_next_eb` | Siguiente paso | Next step |
+| `px_miss` / `px_miss_when` | faltan {amount} / faltan {amount} · {when} | {amount} to go / {amount} to go · {when} |
+| `px_miss_pay_one` / `px_miss_pay` | falta 1 pago / faltan {n} pagos | 1 payment to go / {n} payments to go |
+| `px_miss_h_one` / `px_miss_h` | falta 1 h / faltan {n} h | 1 h to go / {n} h to go |
+| `px_miss_mo_one` / `px_miss_mo` | falta 1 mes / faltan {n} meses | 1 month to go / {n} months to go |
+| `px_move_h` | Qué podés mover | What you can move |
+| `px_move_fund` / `px_move_budget` / `px_move_ess` | Bajar el ahorro al mes / Bajar lo de más / Revisar lo básico | Lower monthly savings / Lower what you add on top / Review your essentials |
+| `px_move_talk` | Si ni así alcanza, hablá con quien te prestó antes de atrasarte. | If it still falls short, talk to whoever lent you the money before you fall behind. |
+| `px_esc_l` | Salario escolar (llega en enero) | Salario escolar (January bonus) |
+| `px_jar_left` / `px_jar_left_one` | Faltan {n} h para {name}. / Falta 1 h para {name}. | {n} h to go for {name}. / 1 h to go for {name}. |
+| `px_pick_row` / `px_open_debt` | Elegir {name} para anotar el pago / Abrir {name} | Choose {name} to record the payment / Open {name} |
+
+Fuera del informe, **tres textos que hay que aprobar**: `px_miss_mo_one` y `px_miss_mo` («falta 1 mes», «faltan {n} meses»: los logros de «a tiempo» cuentan meses, y «pago» no sería cierto) y las dos de lector de pantalla `px_pick_row` y `px_open_debt` (no se ven). «ago 2027» sale de las tres primeras letras del mes (en inglés, «Aug 2027»).
+
+## 3. Medidas (cada una falla cuando se rompe lo que mide; se vio fallar)
+
+Guiones en `pub/guiones/` (copias; corren con la carpeta `maq-O` al lado de `maq-N` y `maq-v757`).
+
+| Medida | Resultado | La vi fallar así |
+|---|---|---|
+| **Desbordes, letra de 14 px o más, botones de 44 × 44 o más, texto fuera de su cajita** (`o-desbordes.py`): Tu plata (ejemplo base y «justo»), Progreso, «Pagos de este mes» (normal, con la segunda fila elegida, con un nombre largo y en el «justo»), hoja del ingreso, «Qué podés mover», «Por semana», «Siguiente paso», hoja del ahorro («Agregué») y «Entradas y salidas», gasto del año, «Ya pagué» y álbum; a 320, 360, 384, 390 y 414; día y noche; español e inglés | **360 casos, 0 fallas, consola sin errores.** Corrida entera (y `o-func.py`, 87 de 87) antes del último ajuste de espaciado (el margen de las puertas de «Historial de pagos»); después se repitió Tu plata y Progreso (60 casos): 0 fallas, y la maqueta navegable se probó ya con ese ajuste | Con `--romper` (letra de 70 px en los números, 11 px en los textos, puertas de 30 px): **160 de 160 casos con falla** (en las ocho pantallas que se probaron así) |
+| **Espacio de más arriba del monto en las 4 cajitas** (`o-gap.py`; del borde de la caja al monto, quitando el relleno y las líneas del rótulo): 64 cajitas | **12 px en las cuatro (lo de siempre; límite 14)**. Una línea de rótulo de más suma 21 | Volviendo a alinear las filas de las dos cajitas (como en N): **33 px** en «Por semana» y en «Siguiente paso» → falla |
+| **Comprobaciones punto por punto** (`o-func.py`, 87): 1b, 2c, 4b, 5c, 6b, 7c, 12b, 13b, 14b, 15a, hojas, guardar y recargar, confirmación de deshacer, paridad del diccionario | **87 de 87** (en español y en inglés donde hay texto) | La primera pasada dio 7 fallas, **todas de la prueba** (coma de miles, coma final en la expresión) y se corrigieron; con la caja de un botón tapada por otro, la prueba se quedó esperando: eso destapó que tocar el centro de la fila abría la deuda en vez de elegirla (arreglado: la flechita es un botón aparte) |
+| **Matemática, los mismos datos en N y en O** (7 ejemplos: base, cards, small, house, tight, split, cuotas): `monthParts`, lo que te queda, por semana, tarrito, horas, capital pagado, pagos del mes, `plan()` y logros iguales; cada monto de Tu plata y de Progreso de N sigue en O (en la pantalla o en su hoja) | **14 de 14 iguales** | Con `freeCash()` roto a propósito en O (`--romper`): **14 de 14 fallan** |
+| **Paridad del diccionario y consola** | 1014 claves en cada idioma; las 29 nuevas con los mismos `{marcadores}`; sin errores de consola en ninguna corrida | — |
+| **:root, colores, lookbehind** | Los 7 bloques `:root` de v757 y de O son iguales; 70 variables definidas en el CSS, las mismas; 0 colores escritos a mano en el CSS nuevo (solo `--accent`, `--accent-soft`, `--apricot`, `--card`, `--green`, `--hair`, `--ink`, `--ink-2`, `--line`, `--muted`, `--on-apricot`, `--text`, `--t-lectura`, `--t-rotulo`, `--ui`); `(?<` en el parche y en la copia: 0 | — |
+| **Maqueta navegable** (`pub/probar_O.py`): Chromium a 5 anchos × día/noche, en un marco con sandbox, peso y WebKit a 390 | **87 de 87.** Peso 5,97 MiB (index.html 5,29 MiB, `stk/` 0,64, `icons/` 0,04) | Cambiando el id del botón «Ejemplo que no alcanza» en la copia armada: falla «el panel ofrece…» y la parte de datos se queda esperando el botón |
+
+Capturas antes (N, izquierda) y después (O, derecha), a 390, día y noche, miradas una por una: `docs/investigacion/2026-10-05/finerd/imagenes/o-antes-despues-*.jpg` (plata, plata-justo, progreso, pagos), `o-hojas-O-ingreso-mover-*.jpg` y `o-recorte-ahorro-cajitas.jpg`. Las capturas sueltas y las salidas están en `scratchpad/maq-O/cap/`.
+
+## 4. Lo que se encontró al mirar (y se arregló)
+- Las cajitas de Hoy son botones y los botones centran su contenido hacia abajo: «Por semana» quedaba con espacio arriba. Con filas alineadas, el rótulo de dos renglones de «Hasta que te paguen» empujaba el monto de la otra: justo lo que dijo Wilmer. Ahora cada cajita se arma sola (rótulo y monto arriba, lo que sobra abajo).
+- Dentro de Tu plata las tarjetas tienen el borde transparente (regla de N), así que las cajitas del ahorro no se veían: llevan borde `--hair` y fondo `--ink`.
+- En el centro de una fila de «Pagos de este mes» había que tocar la flechita o el nombre: el nombre ya no es botón, solo la flechita.
+
+## 5. Dudas y cosas que el revisor debería mirar
+1. **El carrusel no existía.** El brief dice «se sigue deslizando», pero en v7.57 y en N la tira de logros es una grilla fija de 3. Se construyó el carrusel (26 stickers, un cuarto asomado para que se note, `scroll-snap`). El asomado achica los stickers a 87 px a 390 (63 a 320, 77 a 360, 95 a 414) y deslizar 260 px mueve la tira de 0 a 296. Si Wilmer prefiere los tres justos, es un cambio de una regla de CSS.
+2. **«Por semana» y «hasta que te paguen».** La cuenta de la app es lo que te queda del período ÷ los días entre un pago y el siguiente × 7. El texto aprobado para la hoja dice «repartido en las semanas hasta que te paguen». La hoja muestra «Lo que te queda» y «Por semana» sin días, para que no se pueda dividir mal. Conviene revisar la frase.
+3. **2c no cubre las cinco salidas.** «Lo básico» y «Gastos del año» conservan su bajada («Casa, comida, pasajes y recibos», «Una parte cada mes») porque la app no anota nada que dé un estado. «Por pagar» para el ahorro se lee raro («Por apartar» sería más claro, pero no es un texto aprobado).
+4. **«Siguiente paso» y «faltan ₡600,000 · ago 2027» no caben en una línea** en media pantalla: a 390 el rótulo baja a dos renglones y la línea de abajo parte en «faltan ₡600,000 ·» y «ago 2027». «Entradas y salidas» también baja a dos renglones. Nada queda con espacio de más arriba del monto.
+5. **Recorrido de Tu plata.** El primer consejo ilumina `#moneyCard` y habla de «cuánto es por semana»: esa cifra ahora está en una cajita debajo de la tarjeta, fuera de lo iluminado. No se tocó el recorrido.
+6. **Aguinaldo.** El paso de Hoy abre la hoja del ingreso y, si ya hay monto, lo cuenta como revisado este año (igual que antes). No hay «cada año» nuevo. El salario escolar no viaja en el respaldo ni entra en las cuentas.
+7. **Sin día de pago fijo (U5)** no existe en la app, así que la regla «la primera cajita va sola» solo se probó con «no alcanza».
+8. **Lector de pantalla y teclado:** la fila elegida usa `aria-pressed` y un botón que ocupa la fila entera; no se probó con VoiceOver. No comprobado en iPhone.
+
+## 6. Dónde está todo
+- Maqueta navegable (sin publicar): `scratchpad/maq-O-pub/` (`index.html`, `stk/`, `icons/`; barra «Maqueta O · no es tu app»; misma llave de datos que M y N, `homecoming.v7.maqM`; panel «Ejemplos» con «Cargar datos de ejemplo» y **«Ejemplo que no alcanza»**, que es el «Pago apretado» de la app y sirve para ver 6b). Se rearma con `pub/armar_pub.py` desde `scratchpad/maq-O-pub-guiones/`.
+- Copia de trabajo: `scratchpad/maq-O/app/index.html` (con WEBP) y `scratchpad/maq-O/index.sinwebp.html`.
+- `index.html.patch`: de `maq-v757/index.sinwebp.html` a `maq-O/index.sinwebp.html`, 43 bloques, 241 144 bytes. Comprobado con `patch --dry-run`, con `patch` + `cmp` (da la copia exacta, md5 `ed5809e0…`) y sobre `maq-v757/app/index.html` con la línea WEBP (da exactamente `maq-O/app/index.html`); md5 de la línea WEBP igual a la de v757.
+- `pub/` (armar, barra, prueba) y `pub/guiones/` (ediciones exactas en `ed_o.py`, que parte de la copia de N y se puede repetir; medidas; capturas; parche).
