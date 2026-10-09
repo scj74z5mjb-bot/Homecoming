@@ -17,12 +17,11 @@ for it in D.ITEMS:
     if it['k'] == 'q': wn += 1; it['code'] = f'W{wn}'; W.append(it)
     elif it['k'] == 't': tn += 1; it['code'] = f'T{tn}'; T.append(it)
 VIEJAS = []
-for v in D.VIEJAS:
-    wn += 1
+for v, cod in zip(D.VIEJAS, D.VIEJAS_COD):   # codigos estables (no se renumeran al sacar las contestadas)
     ops = [('a', 'ya la contesté', 'Ya la contesté (decime cómo).', False)]
     if v[3]: ops += [('b', 'sigue abierta: la recomendada', 'Sigue abierta: seguí con la recomendada.', True), ('c', 'sigue abierta: mostrámela', 'Sigue abierta: mostrámela con captura antes.', False)]
     else: ops += [('b', 'sigue abierta: mostrámela', 'Sigue abierta: mostrámela con captura antes.', False)]
-    VIEJAS.append(dict(k='v', code=f'W{wn}', t=v[0], fecha=v[1], ctx=v[2], rec=v[3], src=v[4], ops=ops, g='v'))
+    VIEJAS.append(dict(k='v', code=cod, t=v[0], fecha=v[1], ctx=v[2], rec=v[3], src=v[4], ops=ops, g='v'))
 TV = []
 for x in D.TAREAS_VIEJAS:
     tn += 1; TV.append(dict(k='t', code=f'T{tn}', t=x[0], ctx=x[1], src=x[2], de=x[3], g='v'))
@@ -93,6 +92,7 @@ def construir():
         if not its: continue
         body += f'<h3 class="p-gh" id="g-{gid}">{H(gn)}</h3>' + (f'<p class="p-gd">{H(gd)}</p>' if gd else '')
         for i in its: body += {'q': q_html, 'n': n_html, 'v': v_html}[i['k']](i)
+        if gid == 'v': body += f'<p class="p-gd">{H(D.NOTA_RESUELTAS)}</p>'
     body += '<h2 class="p-sec" id="tareas">Tareas tuyas</h2><p class="p-gd">Cosas que tenés que hacer vos. Tocá «Ya lo hice» cuando las hagas.</p>'
     for gid, gn, gd in D.GRUPOS:
         its = [i for i in D.ITEMS if i['g'] == gid and i['k'] == 't'] + (TV if gid == 'v' else [])
@@ -125,12 +125,13 @@ def lista_md():
         for i in its:
             if i['k'] == 'n': L.append(f'- **(nota)** {i["t"]}: {i["enlace"][0]}. Fuente: {fu(i)}')
             else: L.append(f'- **{i["code"]}** {i["t"]}{" (" + i["fecha"] + ")" if i.get("fecha") else ""} → {ops(i)}. Fuente: {fu(i)}' + (f' Aviso: {i["flag"]}' if i.get('flag') else ''))
+        if gid == 'v': L += ['', f'*{D.NOTA_RESUELTAS}*']
         L.append('')
     L += ['## Tareas tuyas', '']
     for i in [x for x in D.ITEMS if x['k'] == 't'] + TV:
         L.append(f'- **{i["code"]}** {i["t"]}' + (f' (prompt: `{i["donde"]}`)' if i.get('donde') else '') + f'. Fuente: {fu(i)}')
     L += ['', '## Lo que no pude confirmar', ''] + [f'- {x}' for x in D.NO_CONFIRMADO]
-    L += ['', f'Totales: {len(W)} preguntas nuevas, {len(VIEJAS)} viejas, {len(T) + len(TV)} tareas ({len(TV)} viejas).', '']
+    L += ['', f'Totales: {len(W)} preguntas nuevas, {len(VIEJAS)} viejas (más {len(D.RESUELTAS)} ya contestadas, en docs/DECISIONES.md), {len(T) + len(TV)} tareas ({len(TV)} viejas).', '']
     return '\n'.join(L)
 
 def main():

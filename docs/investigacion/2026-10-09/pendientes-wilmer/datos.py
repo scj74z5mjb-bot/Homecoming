@@ -21,7 +21,7 @@ GRUPOS = [
  ('a', 'Ajustes y respaldo', ''),
  ('r', 'Arte', 'Lo que genera Wilmer en ChatGPT o Astra, y lo que decide sobre arte.'),
  ('s', 'La app real y el spec', 'Pasar lo de las maquetas a la app, y errores que se ven en la app.'),
- ('v', 'Viejas: ¿siguen abiertas?', 'Salen de documentos de antes. No sé si ya las contestaste: marcá «Ya la contesté» si es así. Las fechas son de donde salen.'),
+ ('v', 'Viejas: ¿siguen abiertas?', 'Salen de documentos de antes. Las que ya estaban contestadas en el otro chat se sacaron (están en docs/DECISIONES.md). De las demás no hay respuesta escrita: marcá «Ya la contesté» si es así. Las fechas son de donde salen.'),
 ]
 
 # tipo q = pregunta con captura; tipo v = vieja (opciones fijas); tipo t = tarea
@@ -199,28 +199,36 @@ VIEJAS = [
  ('D9 · Solo compras a cuotas: «₡0» en Hoy', '2 oct', 'Que las horas cuenten las cuotas si no hay deudas con interés.', 'La síntesis recomienda contarlas.', [(E, 'Solo compras a cuotas: «₡0» en Hoy (que las horas cuenten las cuotas si no hay deudas con interés).')]),
  ('D10 · «¿Te cayó plata extra?» contra «un pago que ya hiciste»', '2 oct', 'Que el botón diga lo que hace.', 'La síntesis recomienda que lo diga.', [(E, '(que el botón diga lo que hace)')]),
  ('D11 · Píldora del idioma «siempre visible»', '2 oct', 'Dejarla como está.', 'La síntesis recomienda dejarla.', [(E, 'Píldora del idioma «siempre visible» (dejarla como está).')]),
- ('Lo que se ve de la v7.51', '2 oct', 'Oscurecer la hoja bajo la confirmación, «vence el 30», fecha larga en el historial, letra de los stickers de código, aguinaldo cada año, recarga sola con versión nueva; y las correcciones de a3. Esperan tu visto bueno.', None, [(E, 'oscurecer la hoja bajo la confirmación, «vence el 30», fecha larga en el historial')]),
+ ('Lo que se ve de la v7.51', '2 oct', 'Oscurecer la hoja bajo la confirmación, fecha larga en el historial, letra de los stickers de código, aguinaldo cada año, recarga sola con versión nueva; y las correcciones de a3. «vence el 30» ya la contestaste (3 oct: «si, solo usa el día que es»). Lo demás espera tu visto bueno.', None, [(E, 'oscurecer la hoja bajo la confirmación, «vence el 30», fecha larga en el historial')]),
  ('F7 y F9 de la v7.51', '2 oct', 'F7: volver a donde estabas en la hoja madre (el prototipo ya lo hace). F9: pegar un IBAN sin aviso; necesita texto nuevo.', None, [(E, '(IBAN sin aviso; necesita texto nuevo)')]),
- ('«setiembre» o «septiembre»', '28 set (6e5 D)', 'El spec 6l F4 escribe «setiembre»; la app dice «septiembre».', None, [(E, '(6e5 D; el spec 6l F4 escribe «setiembre», la app dice «septiembre»)')]),
- ('La palabra para «lo de más» y dónde va «Me cayó plata extra»', '2 oct (spec 6l B.1 y B.2)', 'Lo de más / El empujón / El extra. En O6c ya elegiste «Lo de más, a tus deudas»: puede estar resuelta la palabra.', None, [(E, '(Lo de más / El empujón / El extra)')]),
+ ('«setiembre» o «septiembre»', '28 set (6e5 D)', 'El spec 6l F4 escribe «setiembre»; la app dice «septiembre». La otra rama la dejó para después de la primera tanda de la beta.', None, [(E, '(6e5 D; el spec 6l F4 escribe «setiembre», la app dice «septiembre»)')]),
+ ('La palabra para «lo de más» y dónde va «Me cayó plata extra»', '2 oct (spec 6l B.1 y B.2)', 'Lo de más / El empujón / El extra. El «dónde» ya quedó: Hoy H2 lleva «¿Te cayó plata extra?» como fila (7 oct, «h2 es mi gallo»). Falta la palabra; en O6c ya escribiste «Lo de más, a tus deudas».', None, [(E, '(Lo de más / El empujón / El extra)'), (LG, 'h2 es mi gallo')]),
  ('Lista b de campos', '30 set (v7.50)', 'Textos de la revisión de campos con letras y números raros. Cambian textos, esperan tu decisión.', None, [(E, 'Lista b de campos')]),
  ('Recorrido: opciones 0–4', '28 set (6e7 B y D)', 'Es de antes del recorrido nuevo (spec 6l G), que puede haber reemplazado esta pregunta.', 'La recomendada era mostrarla desde Safari con «Tarjeta cara», después consejos por pestaña.', [(CL, 'recorrido (opciones 0–4; recomendado: esta semana mostrarla desde Safari con «Tarjeta cara», después consejos por pestaña)')]),
  ('Gastos del año: sobre con lo apartado, o solo fecha y ✓', '28 set (6e6 y 6e7)', 'Sobre con lo apartado (6e6 corregido) o solo fecha y ✓.', None, [(CL, 'gastos del año (sobre con lo apartado, 6e6 corregido, o solo fecha y ✓)')]),
- ('Seis colores del anillo y barra del salario', '28 set (6e7 D)', 'El anillo se rehízo después (H2, 7 oct, «h2 es mi gallo»): puede estar superada.', None, [(CL, 'seis colores del anillo; barra del salario')]),
+ ('Seis colores del anillo y barra del salario', '28 set (6e7 D)', 'Son de 6e7 D (28 set). No encontré respuesta en ninguna de las dos ramas.', None, [(CL, 'seis colores del anillo; barra del salario')]),
  ('«Me cayó plata extra» para lo que sobra del pago del mes, y «mínimos y cuotas»', '28 set (6e7 D)', 'Además: probar con 5 personas «la más cara» y «más que los mínimos».', None, [(CL, '«Me cayó plata extra» para lo que sobra del pago del mes; «mínimos y cuotas»')]),
- ('6e5 D: intereses estimados en «Ya pagué», fecha de fin, horas por pago, aguinaldo', '26 set (6e5 D)', 'Mostrar o no la fecha de fin; horas con el salario de cada pago; aguinaldo; «La siguiente meta son 6»; pólizas en la comparación de órdenes.', None, [(CL, 'intereses estimados en «Ya pagué»; mostrar o no la fecha de fin; horas con el salario de cada pago')]),
- ('v7.29: que «Me cayó plata extra» reparta sola, el ₡ de las monedas, la semana', '29 set (v7.29)', 'Semana = lo básico × 12 ÷ 52. Ojo: «Por semana» está en pausa y tiene su propia página.', None, [(CL, 'semana = lo básico × 12 ÷ 52')]),
- ('Respaldo (6j): decisiones antes de ofrecer «Conectar otro teléfono» a la beta', '30 set', 'Datos de ejemplo y restaurar con el respaldo encendido; textos nuevos; próximos pasos cerrados compartidos o no; y la CSP.', None, [(CL, 'datos de ejemplo y restaurar con el respaldo encendido, textos nuevos, próximos pasos cerrados compartidos o no'), (CL, 'la CSP, que decide Wilmer')]),
+ ('6e5 D: horas con el salario de cada pago, aguinaldo, «La siguiente meta son 6», pólizas en la comparación de órdenes', '26 set (6e5 D)', 'Los intereses estimados en «Ya pagué» ya los contestaste (6 oct, opción A). La fecha de fin: 8 oct «Sí, quieta» y «Sin el mes». Quedan estas cuatro.', None, [(CL, 'intereses estimados en «Ya pagué»; mostrar o no la fecha de fin; horas con el salario de cada pago')]),
+ ('v7.29: que «Me cayó plata extra» reparta sola, el ₡ de las monedas, la semana', '29 set (v7.29)', 'Semana = lo básico × 12 ÷ 52. Ojo: «Por semana» está en pausa y tiene su propia página. El ₡ de las monedas pasó a ¢ en la v7.31.', None, [(CL, 'semana = lo básico × 12 ÷ 52')]),
+ ('Respaldo (6j): decisiones antes de ofrecer «Conectar otro teléfono» a la beta', '30 set', 'Datos de ejemplo y restaurar con el respaldo encendido; textos nuevos; próximos pasos cerrados compartidos o no; y la CSP. En la otra rama sigue pendiente y «no es de la beta».', None, [(CL, 'datos de ejemplo y restaurar con el respaldo encendido, textos nuevos, próximos pasos cerrados compartidos o no'), (CL, 'la CSP, que decide Wilmer')]),
  ('Peso de la app: 5,3 MB', '1 oct', 'Opción medida: reducir las imágenes a 480×360 sin cambiar los dibujos.', None, [(CL, 'Opción medida: reducir a 480×360 sin cambiar dibujos. Decide Wilmer.')]),
  ('Contraste del botón rojo de noche (2,4:1)', '28 set', 'Cambiar el token rojo de noche requiere tu aprobación.', None, [(CL, 'cambiar el token requiere aprobación de Wilmer.')]),
- ('Dominó, bolinchas o piedras en la quebrada', '29 set (6e8 G)', 'Probar con 5 personas.', None, [(CL, 'El dominó queda hasta decidir entre dominó, bolinchas o piedras en la quebrada (probar con 5 personas).')]),
- ('Cinco preguntas abiertas al final de 6e9 B (Tu plata)', '28 set (6e9)', 'Están al final de la propuesta 6e9 B del spec.', None, [(CL, 'Cinco preguntas abiertas al final de 6e9 B.')]),
+ ('Dominó, bolinchas o piedras en la quebrada', '29 set (6e8 G)', 'Probar con 5 personas. La otra rama la dejó para después de la primera tanda de la beta.', None, [(CL, 'El dominó queda hasta decidir entre dominó, bolinchas o piedras en la quebrada (probar con 5 personas).')]),
+ ('Cinco preguntas abiertas al final de 6e9 B (Tu plata)', '28 set (6e9)', 'Están al final de la propuesta 6e9 B del spec. La 2 (¿se mantiene el total o lo de más al agregar una deuda?) ya la contestaste con D8 (3 oct: «sí a las recomendadas»). Quedan las otras cuatro.', None, [(CL, 'Cinco preguntas abiertas al final de 6e9 B.')]),
  ('Servidor: decisiones 1 (a/b/c), 2 y 12, dominio propio, gratis o PRO', '6 oct', 'Las opciones están en `docs/investigacion/2026-10-05/finerd/servidor/SINTESIS-servidor.md`; no las copié aquí.', None, [(E, 'Esperan a Wilmer: decisiones 1 (a/b/c), 2 y 12 (26–31 toques), dominio propio, gratis o PRO.')]),
  ('Investigación finerd: las 6 preguntas de E', '6 oct', 'E1 recomendada como base. Las preguntas están en `docs/investigacion/2026-10-05/finerd/E-direcciones.md`.', 'E1 como base.', [(E, 'las 6 preguntas de E (E1 recomendada como base)')]),
  ('¿Se borra `docs/respaldo-auto/8abb48eb/`?', '6 oct', 'Son textos de terceros que subió el hook automático.', None, [(E, 'decidir si se borra `docs/respaldo-auto/8abb48eb/`')]),
  ('Confirmar la nota de modelos del 6 oct (ESTADO §7)', '6 oct', 'La regla de quién dirige y quién ejecuta, sin nombres en el repo.', None, [(E, 'confirmar la nota de modelos del 6 oct (§7)')]),
  ('Computadora propia y GitHub Pro', '2 oct', 'Computadora propia (ESTADO §8) y, opcional, GitHub Pro para proteger `main`.', None, [(E, 'opcional, **GitHub Pro** para proteger `main` en GitHub')]),
 ]
+
+# Codigos estables: las viejas se numeran W24.. en el orden de arriba y NO se renumeran al sacar las contestadas.
+RESUELTAS = ['W%d' % n for n in range(24, 34)]   # D1..D11 (menos D4): contestadas por Wilmer en el otro chat; estan en docs/DECISIONES.md
+VIEJAS_COD = ['W%d' % (24 + i) for i in range(len(VIEJAS))]
+_k = [(v, c) for v, c in zip(VIEJAS, VIEJAS_COD) if c not in RESUELTAS]
+assert len(VIEJAS) - len(_k) == len(RESUELTAS), 'las resueltas tienen que ser las primeras de la lista'
+VIEJAS = [v for v, c in _k]; VIEJAS_COD = [c for v, c in _k]
+NOTA_RESUELTAS = '%d de las viejas ya estaban contestadas en el otro chat; están en docs/DECISIONES.md.' % len(RESUELTAS)
 
 # tareas viejas (sin opciones; se marcan como hechas)
 TAREAS_VIEJAS = [
@@ -233,7 +241,8 @@ TAREAS_VIEJAS = [
 ]
 
 NO_CONFIRMADO = [
- 'Las «W1–W11 del cierre de v7.56» (ESTADO, encabezado) y las «propuestas de sus comentarios del 5 oct»: el archivo `scratchpad/build756/CIERRE.md` no está y no pude leerlas. No las incluí.',
+ 'Las respuestas de Wilmer en el otro chat las tomé de lo que quedó escrito en esa rama (spec, cierres, bitácora, estado) hasta su último commit del 8 oct. Si contestó algo que no se escribió, no lo vi.',
+ 'Que lo contestado esté construido en la app lo tomé del plan y de los cierres de esa rama; no lo verifiqué en el código.',
  'Los pasos para verlo en el enlace salen de las notas y de las capturas; no los probé en la maqueta publicada.',
- 'No sé cuáles de las «viejas» ya contestaste: BITACORA.md no trae esas respuestas, pero tampoco las descarta.',
+ 'No sé qué marcaste ya en esta página (se guarda en tu teléfono, no en el repo).',
 ]

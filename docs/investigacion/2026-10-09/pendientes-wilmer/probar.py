@@ -58,7 +58,8 @@ def t_imagenes(b, base, f):
     if len(r) < 10 or malas: return '%d imagenes, rotas: %s' % (len(r), malas[:3])
 def t_opciones(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html'); malas = []; todas = codigos(pg)
-    if len(todas) < 120: return 'hay solo %d opciones' % len(todas)
+    esperadas = sum(len(i['ops']) for i in D.ITEMS if i['k'] == 'q') + sum(3 if v[3] else 2 for v in D.VIEJAS)
+    if len(todas) != esperadas: return 'hay %d opciones, esperaba %d' % (len(todas), esperadas)
     for c in todas:
         clic(pg, c)
         r = pg.evaluate("(c)=>{const e=document.querySelector('.p-opt[data-q=\"'+c[0]+'\"][data-c=\"'+c[1]+'\"]');return [e.dataset.on,e.querySelector('.p-pick').getAttribute('aria-checked'),[...document.querySelectorAll('.p-opt[data-q=\"'+c[0]+'\"][data-on=\"1\"]')].length]}", [c[:-1], c[-1]])
@@ -136,8 +137,19 @@ def t_lista(b, base, f):
     pw = set(pg.evaluate("[...new Set([...document.querySelectorAll('.p-opt')].map(e=>e.dataset.q))]")); pt = set(pg.evaluate("[...document.querySelectorAll('.p-tk')].map(e=>e.dataset.t)")); ctx.close()
     if ws != pw or ts != pt: return 'lista.md y la pagina no coinciden: %s %s' % (sorted(ws ^ pw)[:4], sorted(ts ^ pt)[:4])
 
+def t_libro(b, base, f):
+    # DECISIONES.md es la fuente unica: todo codigo de la pagina tiene su fila; las contestadas tienen fila y no estan en la pagina; los codigos de las viejas no se renumeran
+    L = open(f'{RAIZ}/docs/DECISIONES.md', encoding='utf-8').read(); ctx, pg = pagina(b, f'{base}/{f}.html')
+    cods = set(pg.evaluate("[...new Set([...document.querySelectorAll('.p-opt')].map(e=>e.dataset.q))]")) | set(pg.evaluate("[...document.querySelectorAll('.p-tk')].map(e=>e.dataset.t)")); ctx.close()
+    sin = sorted(c for c in cods if ('| %s |' % c) not in L and ('| %sa |' % c) not in L)
+    if sin: return 'codigos de la pagina sin fila en DECISIONES.md: %s' % sin[:5]
+    faltan = [c for c in D.RESUELTAS if ('| %s |' % c) not in L]
+    if faltan: return 'contestadas sin fila en DECISIONES.md: %s' % faltan[:5]
+    if cods & set(D.RESUELTAS): return 'la pagina trae preguntas ya contestadas: %s' % sorted(cods & set(D.RESUELTAS))[:5]
+    viejas = sorted(c for c in cods if c.startswith('W') and int(c[1:]) >= 24)
+    if viejas != sorted(D.VIEJAS_COD): return 'codigos de las viejas renumerados: %s' % viejas[:4]
 PRUEBAS = [('desborde', t_desborde), ('botones', t_botones), ('consola', t_consola), ('imagenes', t_imagenes), ('opciones', t_opciones), ('copiar', t_copiar), ('copiar_falla', t_copiar_falla),
-           ('tareas', t_tareas), ('noche', t_noche), ('peso', t_peso), ('contrato', t_contrato), ('recomendadas', t_recomendadas), ('recordar', t_recordar), ('sin_ls', t_sin_ls), ('fuentes', t_fuentes), ('lista', t_lista)]
+           ('tareas', t_tareas), ('noche', t_noche), ('peso', t_peso), ('contrato', t_contrato), ('recomendadas', t_recomendadas), ('recordar', t_recordar), ('sin_ls', t_sin_ls), ('fuentes', t_fuentes), ('lista', t_lista), ('libro', t_libro)]
 
 def sab(txt):
     j = lambda a, c: (lambda s: (s.count(a) >= 1 or (_ for _ in ()).throw(SystemExit('el sabotaje no encontro: ' + a)), s.replace(a, c, 1))[1])(txt)
@@ -158,6 +170,7 @@ def sab(txt):
      'sin_ls': j('function ls(f){try{return f(window.localStorage)}catch(e){return null}}', 'function ls(f){return f(window.localStorage)}'),
      'fuentes': txt.replace('Fuente: ', 'Fuente '),
      'lista': j('data-q="W2" data-c="a"', 'data-q="W2x" data-c="a"'),
+     'libro': j('data-q="W34" data-c="a"', 'data-q="W24" data-c="a"'),
     }
 
 def main():

@@ -45,26 +45,16 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 
 ### Viejas: ¿siguen abiertas?
 
-- **W24** D1 · Pagos anotados a «Todas mis deudas» al armar el plan: el doble conteo (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(b: lo pagado este mes cuenta como el pago del mes del plan nuevo; cambia lo decidido en 6e5)»
-- **W25** D2 · «Más abajo» tapa la fecha del pago (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(que esquive el texto de la tarjeta principal y los avisos, y se vaya sola a los 3 s o al primer movimiento)»
-- **W26** D3 · Palabras para quien no tiene salario (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «Palabras para quien no tiene salario (neutras: «el día en que te llega la plata»; las horas se quedan).»
-- **W27** D5 · Camino C (spec 6l B.3) (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).»
-- **W28** D6 · Ajustes (spec 6l B.4) (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).»
-- **W29** D7 · Compra a cuotas (spec 6l B.5) (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(b)+(c) y la frase (ii) «Zapatos: última cuota este mes»; la (i) actual es falsa»
-- **W30** D8 · Lo de más al agregar una deuda desde Deudas (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «Lo de más al agregar una deuda (mantenerlo y avisar «Tu pago al mes pasa a ₡X» antes de guardar).»; `CLAUDE.md`: «falta decidir qué pasa con lo de más al agregar una deuda desde Deudas»
-- **W31** D9 · Solo compras a cuotas: «₡0» en Hoy (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «Solo compras a cuotas: «₡0» en Hoy (que las horas cuenten las cuotas si no hay deudas con interés).»
-- **W32** D10 · «¿Te cayó plata extra?» contra «un pago que ya hiciste» (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(que el botón diga lo que hace)»
-- **W33** D11 · Píldora del idioma «siempre visible» (2 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «Píldora del idioma «siempre visible» (dejarla como está).»
 - **W34** Lo que se ve de la v7.51 (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «oscurecer la hoja bajo la confirmación, «vence el 30», fecha larga en el historial»
 - **W35** F7 y F9 de la v7.51 (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(IBAN sin aviso; necesita texto nuevo)»
 - **W36** «setiembre» o «septiembre» (28 set (6e5 D)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(6e5 D; el spec 6l F4 escribe «setiembre», la app dice «septiembre»)»
-- **W37** La palabra para «lo de más» y dónde va «Me cayó plata extra» (2 oct (spec 6l B.1 y B.2)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(Lo de más / El empujón / El extra)»
+- **W37** La palabra para «lo de más» y dónde va «Me cayó plata extra» (2 oct (spec 6l B.1 y B.2)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(Lo de más / El empujón / El extra)»; `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md`: «h2 es mi gallo»
 - **W38** Lista b de campos (30 set (v7.50)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «Lista b de campos»
 - **W39** Recorrido: opciones 0–4 (28 set (6e7 B y D)) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: «recorrido (opciones 0–4; recomendado: esta semana mostrarla desde Safari con «Tarjeta cara», después consejos por pestaña)»
 - **W40** Gastos del año: sobre con lo apartado, o solo fecha y ✓ (28 set (6e6 y 6e7)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: «gastos del año (sobre con lo apartado, 6e6 corregido, o solo fecha y ✓)»
 - **W41** Seis colores del anillo y barra del salario (28 set (6e7 D)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: «seis colores del anillo; barra del salario»
 - **W42** «Me cayó plata extra» para lo que sobra del pago del mes, y «mínimos y cuotas» (28 set (6e7 D)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: ««Me cayó plata extra» para lo que sobra del pago del mes; «mínimos y cuotas»»
-- **W43** 6e5 D: intereses estimados en «Ya pagué», fecha de fin, horas por pago, aguinaldo (26 set (6e5 D)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: «intereses estimados en «Ya pagué»; mostrar o no la fecha de fin; horas con el salario de cada pago»
+- **W43** 6e5 D: horas con el salario de cada pago, aguinaldo, «La siguiente meta son 6», pólizas en la comparación de órdenes (26 set (6e5 D)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: «intereses estimados en «Ya pagué»; mostrar o no la fecha de fin; horas con el salario de cada pago»
 - **W44** v7.29: que «Me cayó plata extra» reparta sola, el ₡ de las monedas, la semana (29 set (v7.29)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: «semana = lo básico × 12 ÷ 52»
 - **W45** Respaldo (6j): decisiones antes de ofrecer «Conectar otro teléfono» a la beta (30 set) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: «datos de ejemplo y restaurar con el respaldo encendido, textos nuevos, próximos pasos cerrados compartidos o no»; `CLAUDE.md`: «la CSP, que decide Wilmer»
 - **W46** Peso de la app: 5,3 MB (1 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `CLAUDE.md`: «Opción medida: reducir a 480×360 sin cambiar dibujos. Decide Wilmer.»
@@ -76,6 +66,8 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - **W52** ¿Se borra `docs/respaldo-auto/8abb48eb/`? (6 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «decidir si se borra `docs/respaldo-auto/8abb48eb/`»
 - **W53** Confirmar la nota de modelos del 6 oct (ESTADO §7) (6 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «confirmar la nota de modelos del 6 oct (§7)»
 - **W54** Computadora propia y GitHub Pro (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «opcional, **GitHub Pro** para proteger `main` en GitHub»
+
+*10 de las viejas ya estaban contestadas en el otro chat; están en docs/DECISIONES.md.*
 
 ## Tareas tuyas
 
@@ -92,8 +84,9 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 
 ## Lo que no pude confirmar
 
-- Las «W1–W11 del cierre de v7.56» (ESTADO, encabezado) y las «propuestas de sus comentarios del 5 oct»: el archivo `scratchpad/build756/CIERRE.md` no está y no pude leerlas. No las incluí.
+- Las respuestas de Wilmer en el otro chat las tomé de lo que quedó escrito en esa rama (spec, cierres, bitácora, estado) hasta su último commit del 8 oct. Si contestó algo que no se escribió, no lo vi.
+- Que lo contestado esté construido en la app lo tomé del plan y de los cierres de esa rama; no lo verifiqué en el código.
 - Los pasos para verlo en el enlace salen de las notas y de las capturas; no los probé en la maqueta publicada.
-- No sé cuáles de las «viejas» ya contestaste: BITACORA.md no trae esas respuestas, pero tampoco las descarta.
+- No sé qué marcaste ya en esta página (se guarda en tu teléfono, no en el repo).
 
-Totales: 23 preguntas nuevas, 31 viejas, 10 tareas (6 viejas).
+Totales: 23 preguntas nuevas, 21 viejas (más 10 ya contestadas, en docs/DECISIONES.md), 10 tareas (6 viejas).
