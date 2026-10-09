@@ -12,8 +12,8 @@ ESQ = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" c
        '<style>body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#fafaf7}img{max-width:100%}</style></head><body>')
 TOKENS = {'--ink': '#202532', '--card': '#272E3D'}
 DIR = [None]
-ELEGIR = ['O1a', 'O2b', 'O3c', 'O4c', 'O5a']
-REC = ['O1a', 'O2b', 'O3c', 'O4c']
+ELEGIR = ['O1a', 'O2b', 'O3c', 'O4c', 'O5a', 'O6c']
+REC = ['O1a', 'O2b', 'O3c', 'O4c', 'O6c']
 
 def servir(raiz):
     class H(http.server.SimpleHTTPRequestHandler):
@@ -55,10 +55,10 @@ def t_botones(b, base, f):
 def t_consola(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html'); elegir_todas(pg); pg.wait_for_timeout(200); e = pg.errs; ctx.close()
     if e: return 'consola: %s' % e[:2]
-def t_catorce(b, base, f):
+def t_opciones(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html'); malas = []
     todas = pg.evaluate("[...document.querySelectorAll('.p-opt')].map(e=>e.dataset.q+e.dataset.c)")
-    if len(todas) != 14: return 'hay %d opciones, no 14' % len(todas)
+    if len(todas) != 17: return 'hay %d opciones, no 17' % len(todas)
     for c in todas:
         pg.locator('.p-opt[data-q="%s"][data-c="%s"] .p-pick' % (c[0], c[1])).click()
         r = pg.evaluate("(c)=>{const e=document.querySelector('.p-opt[data-q=\"'+c[0]+'\"][data-c=\"'+c[1]+'\"]');return [e.dataset.on,e.querySelector('.p-pick').getAttribute('aria-checked'),[...document.querySelectorAll('.p-opt[data-q=\"'+c[0]+'\"]')].filter(x=>x.dataset.on==='1').length]}", c)
@@ -74,7 +74,7 @@ def t_copiar(b, base, f):
     try: txt = pg.evaluate("navigator.clipboard.readText()")
     except Exception as e: ctx.close(); return 'no se pudo leer el portapapeles: %s' % str(e)[:80]
     ctx.close()
-    esperado = 'O1a · O2b · O3c · O4c · O5a'
+    esperado = 'O1a · O2b · O3c · O4c · O5a · O6c'
     l = txt.split('\n')
     if l[0] != esperado or len(l) != 2 or not l[1].startswith('1 dos renglones'): return 'lo copiado sale asi: %r' % txt
 def t_copiar_falla(b, base, f):
@@ -122,9 +122,9 @@ def t_recordar(b, base, f):
 def t_sin_ls(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', antes="Object.defineProperty(window,'localStorage',{get(){throw new Error('SecurityError')}})")
     elegir_todas(pg); r = pg.evaluate("document.querySelectorAll('.p-opt[data-on=\"1\"]').length"); e = pg.errs; ctx.close()
-    if e or r != 5: return 'sin localStorage: %d elegidas, errores %s' % (r, e[:1])
+    if e or r != 6: return 'sin localStorage: %d elegidas, errores %s' % (r, e[:1])
 
-PRUEBAS = [('desborde', t_desborde), ('botones', t_botones), ('consola', t_consola), ('catorce', t_catorce), ('copiar', t_copiar), ('copiar_falla', t_copiar_falla),
+PRUEBAS = [('desborde', t_desborde), ('botones', t_botones), ('consola', t_consola), ('opciones', t_opciones), ('copiar', t_copiar), ('copiar_falla', t_copiar_falla),
            ('noche', t_noche), ('peso', t_peso), ('contrato', t_contrato), ('recomendadas', t_recomendadas), ('recordar', t_recordar), ('sin_ls', t_sin_ls)]
 
 def sab(txt):
@@ -133,7 +133,7 @@ def sab(txt):
      'desborde': j('<div class="p-wrap" id="top">', '<div class="p-wrap" id="top"><div style="width:600px;height:5px"></div>'),
      'botones': j('</style>', '.p-pick{min-height:30px!important;padding:2px!important}</style>'),
      'consola': j('<script>\n(function(){', '<script>throw new Error("roto a proposito")</script><script>\n(function(){'),
-     'catorce': j("el.querySelector('.p-pick').addEventListener('click',function(){elegir(el)});", ''),
+     'opciones': j("el.querySelector('.p-pick').addEventListener('click',function(){elegir(el)});", ''),
      'copiar': j("out.join(' \\u00b7 ')", "out.join(', ')"),
      'copiar_falla': j("function seleccionado(){sal.focus();sal.select();", "function seleccionado(){"),
      'noche': j('@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){', '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not(html){'),

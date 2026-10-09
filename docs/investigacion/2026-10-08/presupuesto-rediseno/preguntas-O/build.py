@@ -24,10 +24,9 @@ Q = [
  dict(n=2, t='«Por semana»: qué dice y qué cuenta hace',
   ctx='Hoy la hoja dice «Lo que te queda, repartido en las semanas hasta que te paguen» y al lado está la cajita «19 días».',
   box=('<b>La cuenta de verdad (leída en el código, <code>weekAmount</code>):</b> '
-       'lo que te queda en el mes, entre los días que hay de un pago al siguiente, redondeado hacia abajo; eso por 7; y el resultado, redondeado hacia abajo al millar (al colon entero en dólares).'
+       'lo que te queda en el mes, entre los días que hay de un pago al siguiente, redondeado hacia abajo; eso por 7; y el resultado, redondeado hacia abajo al millar (al dólar entero si usás dólares).'
        f'<br><b>Con el ejemplo base:</b> {mon(o2["free"])} ÷ {o2["cycleDays"]} días = {mon(o2["perDay"])} por día. × 7 = {mon(o2["raw"])}. Hacia abajo al millar: unos {mon(o2["week"])}.'
-       f'<br><b>Los {o2["daysToPay"]} días de la cajita no entran en la cuenta.</b> Los {o2["cycleDays"]} son los días entre el último día de pago ({o2["payday"]} de setiembre) y el siguiente ({o2["payday"]} de octubre); en otros meses son 28 a 31. '
-       'Quien dijo «÷ 30 días × 7» acertó solo porque este mes tiene 30; quien dijo «÷ días entre pagos × 7» tenía la cuenta exacta.'),
+       f'<br><b>Los {o2["daysToPay"]} días de la cajita no entran en la cuenta.</b> Los {o2["cycleDays"]} son los días entre el último día de pago ({o2["payday"]} de setiembre) y el siguiente ({o2["payday"]} de octubre); en otros meses son 28 a 31.'),
   ops=[
    dict(c='a', nom='Dejarlo como está', img='o2a', d='La hoja sigue diciendo «hasta que te paguen», aunque la cuenta no usa esos días.'),
    dict(c='b', nom='Que el texto diga lo que hace la cuenta', rec=True, img='o2b', d='La hoja muestra la cuenta con los números. No cambia la matemática.',
@@ -42,15 +41,15 @@ Q = [
   box='Ojo con lo que vas a ver: la diferencia de tamaño es de %d px contra %d px, así que a simple vista a, b y c se parecen mucho. Lo que cambia de verdad es si hay carrusel (a y c) o no (b).' % (round(M['o_slot']), round(M['n_slot'])),
   ops=[
    dict(c='a', nom='Carrusel con los 26, como está', img='o3a', d='Stickers de %d px; se ve más del cuarto.' % round(M['o_slot'])),
-   dict(c='b', nom='Los tres de siempre, grandes, sin carrusel', img='o3b', d='Como en la maqueta N: %d px, sin moverlos.' % round(M['n_slot'])),
-   dict(c='c', nom='Carrusel con el tamaño de antes', rec=True, img='o3c', d='Respeta el carrusel que pediste sin achicarlos: %d px, como en N, con un pedacito del cuarto asomado (unos 13 px).' % round(M['o3c_slot'])),
+   dict(c='b', nom='Los tres de siempre, grandes, sin carrusel', img='o3b', tag='Quita el carrusel que pediste', d='Como en la maqueta N: %d px, sin moverlos.' % round(M['n_slot'])),
+   dict(c='c', nom='Carrusel con el tamaño de antes', rec=True, img='o3c', d='Respeta el carrusel que pediste sin achicarlos: %d px, como en N, con un pedacito del cuarto asomado (unos 13 px). El recuadro de la captura lo marca.' % round(M['o3c_slot'])),
   ]),
  dict(n=4, t='«Por pagar» en «Ahorro de emergencia», en Tu mes',
   ctx='Se ve con el ejemplo «Ejemplo que no alcanza». Se lee raro: el ahorro no se paga, se aparta.',
   ops=[
    dict(c='a', nom='«Por pagar», como está', img='o4a', d='La fila dice «Por pagar» cuando no apartaste.'),
-   dict(c='b', nom='Sin estado: la bajada de antes', img='o4b', d='Dice «En otra cuenta o en un bolsillo de tu banco».'),
-   dict(c='c', nom='«Por apartar»', rec=True, img='o4c', d='Dice lo que falta con la palabra correcta.', nota='Texto nuevo. Inglés: «To set aside».'),
+   dict(c='b', nom='Sin estado: la bajada de antes', img='o4b', tag='Deshace lo que elegiste en 2c', d='Dice «En otra cuenta o en un bolsillo de tu banco».'),
+   dict(c='c', nom='«Por apartar»', rec=True, img='o4c', d='Dice lo que falta con la palabra correcta.', nota='Texto nuevo. Inglés: «To set aside». Ojo: vuelve a usar «apartar»; pediste cambiar el título «Apartá tu ahorro de emergencia» por solo «Ahorro de emergencia», y esto es el estado de la fila, no el título.'),
   ], after='«Lo básico» y «Gastos del año» siguen sin estado porque la app no anota nada que lo dé.'),
  dict(n=5, t='Tu frase: «mucho espacio arribita del monto principal»',
   ctx='En 4b dijiste: «ese siguiente paso y los 2,4M se ven muy abajo, mucho espacio arribita del monto principal». Se arregló el espacio dentro de las cajitas. ¿Hablabas de eso o del espacio arriba de ₡1,800,000? Esta no tiene recomendada: solo vos lo sabés.',
@@ -58,6 +57,18 @@ Q = [
    dict(c='a', nom='Dentro de las cajitas', img='o5a', d='Ya está arreglado. El recuadro marca el espacio de arriba en la cajita «Siguiente paso».'),
    dict(c='b', nom='Arriba de ₡1,800,000', img='o5b', d='El recuadro marca todo lo que hay entre el borde de arriba de la tarjeta y el monto.'),
   ]),
+ dict(n=6, t='«Lo de más, al mes»: otra frase',
+  ctx='Está en la hoja «Cuánto pago al mes» (Deudas, «Cambiar mi pago»). Dijiste: «cambiar la frase de lo de más, al mes a algo como lo de más, al interés o al plan». No la cambié en la maqueta: elegí vos. El texto de cada opción está puesto solo en su captura.',
+  box=('<b>Lo que hace ese dinero (leído en el código):</b> es lo que pagás por encima de los mínimos. El motor lo manda a una sola deuda, la primera del orden que elegiste, y le baja el saldo; '
+       'los intereses de esa deuda ya los cubre el mínimo. Así que no va «al interés»: baja la deuda y, por eso, después se paga menos interés.'),
+  ops=[
+   dict(c='a', nom='«Lo de más, al interés»', img='o6a', d='Como lo dijiste. Suena bien, pero no es exacto: ese dinero baja el saldo de una deuda; no paga intereses.',
+        txt=('Texto nuevo, español: «Lo de más, al interés».', 'English: “Extra, toward interest”.')),
+   dict(c='b', nom='«Lo de más, al plan»', img='o6b', d='Es cierto (va a donde manda tu plan) y es corto, pero no dice a qué: a tus deudas.',
+        txt=('Texto nuevo, español: «Lo de más, al plan».', 'English: “Extra, to the plan”.')),
+   dict(c='c', nom='«Lo de más, a tus deudas»', rec=True, img='o6c', d='Recomendada: dice lo que hace ese dinero, que baja el saldo de tus deudas empezando por la primera de tu orden. Corta y se entiende sin saber qué es un plan.',
+        txt=('Texto nuevo, español: «Lo de más, a tus deudas».', 'English: “Extra, toward your debts”.')),
+  ], extra_img=('o6', 'Así aparece hoy, en la hoja «Cuánto pago al mes» (inglés: «On top, a month»). Es el único lugar donde sale.')),
 ]
 
 def b64(n):
@@ -111,7 +122,8 @@ def main():
                'O2a': 'como está', 'O2b': 'texto y cuenta con números', 'O2c': 'cuenta con los días que faltan',
                'O3a': 'carrusel de 26 chico', 'O3b': 'los tres grandes', 'O3c': 'carrusel grande',
                'O4a': 'Por pagar', 'O4b': 'la bajada de antes', 'O4c': 'Por apartar',
-               'O5a': 'dentro de las cajitas', 'O5b': 'arriba de ₡1,800,000'}
+               'O5a': 'dentro de las cajitas', 'O5b': 'arriba de ₡1,800,000',
+               'O6a': 'al interés', 'O6b': 'al plan', 'O6c': 'a tus deudas'}
     assert set(NOMBRES) == set(nombres)
     for marca, v in (('<!--@QUESTIONS@-->', '\n'.join(q_html(q) for q in Q)), ('/*@DATA@*/', json.dumps(data)), ('/*@NAMES@*/', json.dumps(NOMBRES, ensure_ascii=False))):
         assert t.count(marca) == 1, marca

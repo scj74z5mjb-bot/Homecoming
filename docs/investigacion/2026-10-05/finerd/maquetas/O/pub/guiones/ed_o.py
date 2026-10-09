@@ -47,6 +47,9 @@ rep("<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small>", "<small>${d?t('
 rep("[t('yv_month'),mn]", "[t('yv_month'),capM(mn)]")
 rep("function monthName(i){return t('month_names').split(',')[i];}", "function monthName(i){return t('month_names').split(',')[i];}\nfunction capM(s){s=String(s);return s.charAt(0).toUpperCase()+s.slice(1);} /* O3 · «Marzo» solo, como etiqueta; «en marzo» dentro de una frase se queda como estaba */")
 
+# ---------------------------------------------------------------- 1g. O3 (9 oct) · P2-5: «Pagos anotados» con raya fina arriba y abajo (la misma --hair de las demás filas), para que el número no quede suelto al otro extremo
+rep('<div class="runway"><span>${t(\'pay_count\')}</span><strong>${L.length}</strong></div>', '<div class="runway px-runway"><span>${t(\'pay_count\')}</span><strong>${L.length}</strong></div>')
+
 # ---------------------------------------------------------------- 2. Tu plata: la tarjeta y las dos cajitas (1b), estados (2c), tres puertas (6b)
 rep('''    ${wk>0?`<p class="body" id="mnWeek">${t('mn_week',{week:money(wk)})}</p>`:''}${free<0?`<p class="body" id="mnShortTip">${t('r_short_b')}</p>`:'' /* spec 6l T6 · cuando no alcanza, el consejo corto va arriba en Tu plata (maqueta 14) */}</div></section>`;''',
     '''    </div></section>`; /* O · 1b: la frase de la semana pasa a una cajita debajo; 6b: el consejo corto pasa a la hoja «Qué podés mover» */''')
@@ -80,7 +83,9 @@ function fundGoal(){let GW=null;
   return {f,e,months,goal,pct,nxt,goalLine,GW};}
 /* O2 (9 oct) · «faltan ₡600,000 · ago 2027»: si cabe en una línea sale con el «·»; si no, en dos renglones y sin el punto (la misma clave px_miss_when, partida en el « · »). pxFitDuo decide al pintar y al cambiar el ancho; también baja un escalón el monto que no cabe en su cajita. */
 function pxMW(s){const i=s.indexOf(' · ');return i<0?s:`<span class="px-mw"><span class="px-m">${s.slice(0,i)}</span> <span class="px-w"><i class="px-dot">· </i>${s.slice(i+3)}</span></span>`;}
-function pxFitDuo(){document.querySelectorAll('.px-mw').forEach(e=>{e.classList.remove('px-two');const m=e.firstElementChild,w=e.lastElementChild;if(w.getBoundingClientRect().top-m.getBoundingClientRect().top>4)e.classList.add('px-two');});
+/* O3 · P2-6 · la lista de deudas: los montos de un mismo bloque miden lo mismo (el más ancho manda), así el texto de cada fila y su barrita terminan en la misma x */
+function pxFitList(){document.querySelectorAll('#view .e3-deudas .lst').forEach(l=>{const a=[...l.querySelectorAll('.lamt')];a.forEach(x=>{x.style.minWidth='';});const w=Math.max(0,...a.map(x=>x.getBoundingClientRect().width));if(w>0)a.forEach(x=>{x.style.minWidth=w+'px';x.style.textAlign='right';});});}
+function pxFitDuo(){pxFitList();document.querySelectorAll('.px-mw').forEach(e=>{e.classList.remove('px-two');const m=e.firstElementChild,w=e.lastElementChild;if(w.getBoundingClientRect().top-m.getBoundingClientRect().top>4)e.classList.add('px-two');});
   document.querySelectorAll('.px-duo>.mini .num').forEach(n=>{if(n.dataset.b==null)n.dataset.b=n.className;n.className=n.dataset.b;const R=['lg','xl','xx'],cur=R.findIndex(c=>n.classList.contains(c));for(let k=cur+1;k<R.length&&n.scrollWidth>n.clientWidth+.5;k++){n.classList.remove('lg','xl','xx');n.classList.add(R[k]);}});
   const dd=document.getElementById('mnDuo');if(dd){const ns=[...dd.querySelectorAll('.num')],R=['lg','xl','xx'],rk=n=>R.findIndex(c=>n.classList.contains(c)),mx=Math.max(...ns.map(rk));ns.forEach(n=>{if(rk(n)<mx){n.classList.remove('lg','xl','xx');n.classList.add(R[mx]);}});}}
 try{const v=document.getElementById('view');new MutationObserver(pxFitDuo).observe(v,{childList:true,subtree:true});new ResizeObserver(pxFitDuo).observe(v);addEventListener('resize',pxFitDuo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pxFitDuo);}catch(e){}
@@ -201,6 +206,8 @@ CSS = '''
 .px-mw .px-m,.px-mw .px-w{white-space:nowrap}.px-mw .px-dot{font-style:normal}.px-mw.px-two .px-m,.px-mw.px-two .px-w{white-space:normal}.px-mw.px-two,.px-mw.px-two .px-w{display:block}.px-mw.px-two .px-dot{display:none} /* O2 · «faltan · fecha»: una línea con el punto, o dos renglones sin él */
 #paysCard .doors{margin-top:8px}
 .px-extra label{display:block;margin-top:14px}
+.px-runway{padding:12px 0;margin:14px 0 4px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)} /* O3 · P2-5 */
+.chips.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:8px}.chips.order .chip{min-width:0;flex:none;justify-content:center;text-align:center;overflow-wrap:anywhere} /* O3 · P2 nuevo: «cuál va primero», siempre del mismo ancho: uno debajo del otro en el teléfono (como v7.48) y dos columnas iguales si hay lugar; el texto no se parte */
 '''
 rep("\n.bar.thick{height:18px}", "\n.bar.thick{height:18px}" + CSS)
 

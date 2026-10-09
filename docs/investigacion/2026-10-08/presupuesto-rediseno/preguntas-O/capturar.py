@@ -55,7 +55,7 @@ async def main():
         # ---------- 1. «Siguiente paso» (Tu plata, ejemplo base)
         ctx, pg = await abrir(b, O, 'base', 'savings')
         d = await rect(pg, '.px-fduo'); card = await rect(pg, '#fundCard')
-        info['o1'] = {'duo': d, 'dosRenglones': await pg.evaluate("document.querySelector('.px-mw').classList.contains('two')"), 'texto': await pg.evaluate("document.querySelector('#goalMini').innerText")}
+        info['o1'] = {'duo': d, 'dosRenglones': await pg.evaluate("document.querySelector('.px-mw').classList.contains('px-two')"), 'texto': await pg.evaluate("document.querySelector('#goalMini').innerText")}
         await recorte(pg, 'o1a', d['y'] - 14, d['y'] + d['h'] + 14)
         await pg.add_style_tag(content='.px-mw .px-w,.px-mw .px-dot{display:none!important}')
         await pg.wait_for_timeout(300)
@@ -66,7 +66,7 @@ async def main():
         await pg.add_style_tag(content='.px-fduo{grid-template-columns:minmax(0,1fr)!important}.px-fduo>.card:last-child:nth-child(odd){grid-column:auto}')
         await pg.evaluate('pxFitDuo()'); await pg.wait_for_timeout(500)
         d = await rect(pg, '.px-fduo'); await recorte(pg, 'o1c', d['y'] - 14, d['y'] + d['h'] + 14)
-        info['o1c'] = {'dosRenglones': await pg.evaluate("document.querySelector('.px-mw').classList.contains('two')"), 'texto': await pg.evaluate("document.querySelector('#goalMini').innerText")}
+        info['o1c'] = {'dosRenglones': await pg.evaluate("document.querySelector('.px-mw').classList.contains('px-two')"), 'texto': await pg.evaluate("document.querySelector('#goalMini').innerText")}
         await ctx.close()
 
         # ---------- 5. espacio (mismo ejemplo)
@@ -125,7 +125,12 @@ async def main():
             ctx, pg = await abrir(b, O, 'base', 'progress')
             await pg.add_style_tag(content=css); await pg.wait_for_timeout(400)
             s = await rect(pg, '#stkCard'); info[nom + '_slot'] = await pg.evaluate("document.querySelector('#stkCard .ach-slot').getBoundingClientRect().width")
-            await recorte(pg, nom, s['y'] - 8, s['y'] + s['h'] + 8)
+            if nom == 'o3c':  # B2 · un recuadro marca el pedacito del cuarto sticker que asoma (como el de O5)
+                a = await pg.evaluate("""()=>{const t=document.querySelector('.stk-tira').getBoundingClientRect(),f=document.querySelectorAll('.stk-tira figure')[3].getBoundingClientRect();const w=Math.min(f.right,innerWidth)-f.left;return {x:f.left+scrollX,y:f.top+scrollY,w:w,h:f.height,vis:w}}""")
+                info['o3c_asoma'] = a
+                await caja(pg, a, None, pad=3)
+                await pg.evaluate("""(a)=>{const g=document.createElement('div');g.className='pq-tag';g.textContent='asoma el cuarto';g.style.left=Math.round(innerWidth-110)+'px';g.style.top=Math.round(a.y-24)+'px';document.body.appendChild(g)}""", a)
+            await recorte(pg, nom, s['y'] - 8 - (28 if nom == 'o3c' else 0), s['y'] + s['h'] + 8)
             await ctx.close()
 
         # ---------- 4. «Por pagar» en Tu mes (ejemplo que no alcanza)
@@ -139,6 +144,13 @@ async def main():
             await caja(pg, sm, None, pad=4)
             top = await pg.evaluate("(()=>{const r=[...document.querySelectorAll('.row-btn')].find(x=>/Tus deudas/.test(x.innerText)).getBoundingClientRect();return r.top+scrollY-4})()")
             await recorte(pg, nom, top, sm['bot'] + 105)
+            await ctx.close()
+        # ---------- 6. «Lo de más, al mes»: el campo de la hoja «Cuánto pago al mes» (Deudas, «Cambiar mi pago»); el texto de cada opción se inyecta solo en la captura
+        for nom, txt in (('o6', None), ('o6a', 'Lo de m\u00e1s, al inter\u00e9s'), ('o6b', 'Lo de m\u00e1s, al plan'), ('o6c', 'Lo de m\u00e1s, a tus deudas')):
+            ctx, pg = await abrir(b, O, 'base', 'debts', extra='shBudget()')
+            info[nom] = await pg.evaluate("""(txt)=>{const l=document.querySelector('#sheet label[for=bAmt]');if(!l)return null;const antes=l.textContent;if(txt!==null)l.textContent=txt;return {antes,ahora:l.textContent}}""", txt)
+            await pg.wait_for_timeout(300)
+            png = await pg.locator('#sheet').first.screenshot(); guardar(png, nom)
             await ctx.close()
         await b.close()
     info['pesos'] = pesos

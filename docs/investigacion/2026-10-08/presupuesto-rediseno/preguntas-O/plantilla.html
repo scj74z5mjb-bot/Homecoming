@@ -78,7 +78,7 @@ function pintar(){
   document.querySelectorAll('.p-opt').forEach(function(el){var on=sel[el.getAttribute('data-q')]===el.getAttribute('data-c');el.setAttribute('data-on',on?'1':'0');var b=el.querySelector('.p-pick');b.setAttribute('aria-checked',on?'true':'false');b.textContent=on?'Elegida ✓':'Elijo '+'O'+el.getAttribute('data-q')+el.getAttribute('data-c')});
   for(var q in DATA)if(sel[q])n++;
   var c=codes();
-  document.getElementById('cuenta').textContent=n+' de 5 respondidas';
+  document.getElementById('cuenta').textContent=n+' de '+Object.keys(DATA).length+' respondidas';
   var nom=[];for(var q2 in DATA){if(sel[q2])nom.push(q2+' '+NAMES['O'+q2+sel[q2]])}
   document.getElementById('resumen').textContent=nom.length?nom.join(' · '):'Todavía no elegiste nada.';
   document.getElementById('salida').value=c.txt+(nom.length?'\n'+nom.join(' · '):'');
