@@ -13,8 +13,18 @@ A = ap.parse_args()
 ESQ = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
        '<style>body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#fafaf7}img{max-width:100%}</style></head><body>')
 DIR = [None]
+REF = 'origin/claude/dreamy-faraday-wt46rh'
 import datos as D
 HEX_APP = set(h.upper() for h in re.findall(r'#[0-9a-fA-F]{6}\b', open(f'{RAIZ}/docs/investigacion/2026-10-08/presupuesto-rediseno/preguntas-O/plantilla.html', encoding='utf-8').read().split('</style>')[0]))
+
+def leer_fuente(arch):
+    # archivo de esta rama, o de la otra (prefijo @otra:) leido con git show; None si no existe
+    import subprocess
+    if arch.startswith('@otra:'):
+        r = subprocess.run(['git', '-C', RAIZ, 'show', f'{REF}:{arch[6:]}'], capture_output=True)
+        return r.stdout.decode('utf-8') if r.returncode == 0 else None
+    ruta = f'{RAIZ}/{arch}'
+    return open(ruta, encoding='utf-8').read() if os.path.exists(ruta) else None
 
 def servir(raiz):
     class H(http.server.SimpleHTTPRequestHandler):
@@ -81,7 +91,7 @@ def t_tareas(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', permisos=True); n = pg.evaluate("document.querySelectorAll('.p-tk').length")
     pg.locator('.p-tk').nth(0).click(); pg.locator('.p-tk').nth(2).click(); pg.reload(); pg.wait_for_timeout(300)
     est = pg.evaluate("[...document.querySelectorAll('.p-tk')].map(e=>e.getAttribute('aria-pressed'))"); salida = pg.evaluate("document.getElementById('salida').value"); ctx.close()
-    if n != 10 or est[0] != 'true' or est[2] != 'true' or est[1] != 'false' or 'Tareas hechas: T1 · T3' not in salida: return 'tareas: %d, estados %s, salida %r' % (n, est[:4], salida[:120])
+    if n != sum(1 for i in D.ITEMS if i['k'] == 't') + len(D.TAREAS_VIEJAS) or est[0] != 'true' or est[2] != 'true' or est[1] != 'false' or 'Tareas hechas: T1 · T3' not in salida: return 'tareas: %d, estados %s, salida %r' % (n, est[:4], salida[:120])
 def t_noche(b, base, f):
     def bg(tema, attr=None):
         ctx, pg = pagina(b, f'{base}/{f}.html', tema=tema)
@@ -110,7 +120,7 @@ def t_recomendadas(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html')
     r = pg.evaluate("[...document.querySelectorAll('.p-opt')].filter(e=>e.querySelector('.p-tag.rec')).map(e=>e.dataset.q+e.dataset.c)")
     pre = pg.evaluate("document.querySelectorAll('.p-opt[data-on=\"1\"]').length"); ctx.close()
-    esperadas = 2 + sum(1 for v in D.VIEJAS if v[3])
+    esperadas = sum(1 for i in D.ITEMS if i['k'] == 'q' for o in i['ops'] if o[3]) + sum(1 for v in D.VIEJAS if v[3])
     if len(r) != esperadas: return 'recomendadas: %d, esperaba %d (%s)' % (len(r), esperadas, r[:4])
     if pre: return 'hay %d opciones preseleccionadas' % pre
 def t_recordar(b, base, f):
@@ -126,14 +136,14 @@ def t_fuentes(b, base, f):
     malas = []; pag = open(f'{DIR[0]}/{f}.html', encoding='utf-8').read()
     tods = [s for i in D.ITEMS for s in i['src']] + [s for v in D.VIEJAS for s in v[4]] + [s for x in D.TAREAS_VIEJAS for s in x[2]]
     for arch, frase in tods:
-        ruta = f'{RAIZ}/{arch}'
-        if not os.path.exists(ruta): malas.append(('no existe', arch)); continue
-        if frase not in open(ruta, encoding='utf-8').read(): malas.append((arch, frase[:50]))
+        txt = leer_fuente(arch)
+        if txt is None: malas.append(('no existe', arch)); continue
+        if frase not in txt: malas.append((arch, frase[:50]))
     if malas: return 'fuentes que no cuadran: %s' % malas[:3]
     if pag.count('Fuente:') < len(D.ITEMS) + len(D.VIEJAS): return 'faltan rotulos de fuente en la pagina'
 def t_lista(b, base, f):
     lm = open(f'{AQUI}/lista.md', encoding='utf-8').read(); ctx, pg = pagina(b, f'{base}/{f}.html')
-    ws = set(re.findall(r'\*\*(W\d+)\*\*', lm)); ts = set(re.findall(r'\*\*(T\d+)\*\*', lm))
+    ws = set(re.findall(r'\*\*([WN][\w-]*)\*\*', lm)); ts = set(re.findall(r'\*\*([TX]\d+)\*\*', lm))
     pw = set(pg.evaluate("[...new Set([...document.querySelectorAll('.p-opt')].map(e=>e.dataset.q))]")); pt = set(pg.evaluate("[...document.querySelectorAll('.p-tk')].map(e=>e.dataset.t)")); ctx.close()
     if ws != pw or ts != pt: return 'lista.md y la pagina no coinciden: %s %s' % (sorted(ws ^ pw)[:4], sorted(ts ^ pt)[:4])
 

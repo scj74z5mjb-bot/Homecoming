@@ -14,8 +14,12 @@ def b64(n): return 'data:image/webp;base64,' + base64.b64encode(open(f'{IMG}/{n}
 # ---- numeracion: W para preguntas (q y viejas), T para tareas
 W = []; T = []; wn = tn = 0
 for it in D.ITEMS:
-    if it['k'] == 'q': wn += 1; it['code'] = f'W{wn}'; W.append(it)
-    elif it['k'] == 't': tn += 1; it['code'] = f'T{tn}'; T.append(it)
+    if it['k'] == 'q':
+        if 'code' not in it: wn += 1; it['code'] = f'W{wn}'
+        W.append(it)
+    elif it['k'] == 't':
+        if 'code' not in it: tn += 1; it['code'] = f'T{tn}'
+        T.append(it)
 VIEJAS = []
 for v, cod in zip(D.VIEJAS, D.VIEJAS_COD):   # codigos estables (no se renumeran al sacar las contestadas)
     ops = [('a', 'ya la contesté', 'Ya la contesté (decime cómo).', False)]
@@ -26,8 +30,10 @@ TV = []
 for x in D.TAREAS_VIEJAS:
     tn += 1; TV.append(dict(k='t', code=f'T{tn}', t=x[0], ctx=x[1], src=x[2], de=x[3], g='v'))
 
+def nf(f): return f.replace(D.OT, '[otra rama] ')
+def nq(q): return q.replace('**', '')
 def src_html(src):
-    return '<p class="p-src">Fuente: ' + ' · '.join(f'<code>{H(f)}</code>: <q>{H(q)}</q>' for f, q in src) + '</p>'
+    return '<p class="p-src">Fuente: ' + ' · '.join(f'<code>{H(nf(f))}</code>: <q>{H(nq(q))}</q>' for f, q in src) + '</p>'
 
 def fig(k, cap): return f'<figure class="p-fig"><img class="p-shot2" src="{b64(k)}" alt="{H(cap)}" loading="lazy" decoding="async"><figcaption>{H(cap)}</figcaption></figure>'
 
@@ -117,7 +123,7 @@ def lista_md():
          'Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archivo y frase entre comillas). La página es `$SP/pendientes-wilmer/index.html`. '
          'Esta lista la genera `build.py` desde `datos.py`; `probar.py` comprueba que cada frase exista en su archivo.', '', '## Preguntas', '']
     def ops(i): return ' / '.join(f'({o[0]}) {o[1]}' + (' [recomendada]' if o[3] else '') for o in i['ops'])
-    def fu(i): return '; '.join(f'`{f}`: «{q}»' for f, q in i['src'])
+    def fu(i): return '; '.join(f'`{nf(f)}`: «{nq(q)}»' for f, q in i['src'])
     for gid, gn, gd in D.GRUPOS:
         its = [i for i in D.ITEMS if i['g'] == gid and i['k'] in ('q', 'n')] + (VIEJAS if gid == 'v' else [])
         if not its: continue
@@ -131,7 +137,7 @@ def lista_md():
     for i in [x for x in D.ITEMS if x['k'] == 't'] + TV:
         L.append(f'- **{i["code"]}** {i["t"]}' + (f' (prompt: `{i["donde"]}`)' if i.get('donde') else '') + f'. Fuente: {fu(i)}')
     L += ['', '## Lo que no pude confirmar', ''] + [f'- {x}' for x in D.NO_CONFIRMADO]
-    L += ['', f'Totales: {len(W)} preguntas nuevas, {len(VIEJAS)} viejas (más {len(D.RESUELTAS)} ya contestadas, en docs/DECISIONES.md), {len(T) + len(TV)} tareas ({len(TV)} viejas).', '']
+    L += ['', f'Totales: {len([i for i in W if i["g"] != "x"])} preguntas nuevas, {len([i for i in W if i["g"] == "x"])} del otro chat, {len(VIEJAS)} viejas (más {len(D.RESUELTAS)} ya contestadas, en docs/DECISIONES.md), {len(T) + len(TV)} tareas ({len(TV)} viejas).', '']
     return '\n'.join(L)
 
 def main():

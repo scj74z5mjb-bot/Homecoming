@@ -105,7 +105,7 @@ Se llaman V56 para no chocar con los W de la página. La página de pendientes n
 | V56-W11 | De gusto (revisor de iPhone, cinco puntos) | contestada | 6 oct: «todas las recomendadas, las «a»» («voy a confiarte»). | [otra] `docs/HOMECOMING-v7-SPEC.md` «#### U7 · W1–W11: las once «a»»; [otra] `docs/investigacion/2026-10-05/v756/CIERRE.md` «## Lo que necesita a Wilmer (opciones; la recomendada primero y marcada)» | Se toma lo recomendado en cada punto, después de la primera tanda de la beta: sin construir. |
 
 ## 5. Abiertas que solo viven en la otra rama (según sus cierres y su spec)
-Nadie las había pasado a la página. Sin respuesta de Wilmer en lo que leí.
+Ya están en la página de pendientes, en el grupo «Del otro chat (v7.57 a v7.60): parecen abiertas», con el mismo código. Sin respuesta de Wilmer en lo que leí.
 
 | Código | Pregunta | Estado | Respuesta de Wilmer | Fuente | Qué sigue |
 |---|---|---|---|---|---|
@@ -126,6 +126,7 @@ Nadie las había pasado a la página. Sin respuesta de Wilmer en lo que leí.
 | N-T6 | Tu plan: «Atrás» vuelve a Hoy arriba, ¿o a la tarjeta? | abierta | — (el cierre de v7.57 lo lista en N57-6) | [otra] `docs/HOMECOMING-v7-SPEC.md` «Atrás vuelve a Hoy arriba; ¿a la tarjeta?» | Se contesta con N57-6. |
 
 ## 6. Tareas de Wilmer anotadas en la otra rama
+También están en la página, entre las tareas.
 
 | Código | Pregunta | Estado | Respuesta de Wilmer | Fuente | Qué sigue |
 |---|---|---|---|---|---|

@@ -43,6 +43,24 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - **W22** La barra del ahorro de emergencia se reinicia al tocar «Ya pagué»: ¿se arregla en la app? → (a) sí, arreglarla en la app ya / (b) esperar al pase de las maquetas. Fuente: `docs/investigacion/2026-10-08/presupuesto-rediseno/comentarios-wilmer-maqueta-O.md`: «cuando toco ya pagué, como que se reinicia la barra de ahorro de emergencia y vuelve donde estaba»; `docs/investigacion/2026-10-08/presupuesto-rediseno/auditoria-feedback.md`: «Sin verificar la causa.» Aviso: Sin captura: no tengo una que lo muestre; solo sale en tu iPhone.
 - **W23** La raya bajo el monto de «Tu plan» en el recorrido: ¿se arregla en la app? → (a) sí, arreglarla en la app ya / (b) esperar al pase de las maquetas. Fuente: `docs/investigacion/2026-10-08/presupuesto-rediseno/comentarios-wilmer-maqueta-O.md`: «sigues mostrando el monto en tu plan subrayado cuando hago el tour, wtf»; `docs/ESTADO.md`: «El monto de «Tu plan» sale subrayado en el recorrido»
 
+### Del otro chat (v7.57 a v7.60): parecen abiertas
+
+- **N57-5** Gusto del revisor de iPhone en v7.57 (G1–G3, D1–D3) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/investigacion/2026-10-06/v757/CIERRE.md`: «5. Gusto del revisor de iPhone» Aviso: Sin captura: no hay una en la otra rama.
+- **N57-6** Cambios de v7.57 que ningún texto tuyo pide literalmente → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/investigacion/2026-10-06/v757/CIERRE.md`: «6. Cambios de comportamiento que ningún texto de Wilmer pide literalmente» Aviso: Sin captura: no hay una en la otra rama.
+- **N57-iPhone** Probar v7.57 en tu iPhone: 6, 7, 10, la tira de 4, T4c, T4d, instalar, sin internet, subir de versión, atrás, 4G → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/HOMECOMING-v7-SPEC.md`: «6, 7, 10, la tira de 4, T4c, T4d, instalar, sin internet, subir de versión, atrás, 4G»; `[otra rama] docs/ESTADO.md`: «ya revisé, arreglado» Aviso: Sin captura: no hay una en la otra rama.
+- **N58-1** Textos «de las que anotaste» (14 en español, 15 en inglés): ¿los leés antes de `beta`? → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/investigacion/2026-10-07/v758/CIERRE.md`: «1. Textos «de las que anotaste» (14 en ES, 15 en EN)» Aviso: Sin captura: no hay una en la otra rama.
+- **N58-2** Tres nombres en inglés: ¿con coma o sin coma? → (a) «A, B and C», como hoy [recomendada] / (b) «A, B, and C» / (c) ya la contesté. Fuente: `[otra rama] docs/investigacion/2026-10-07/v758/CIERRE.md`: «2. Tres nombres en inglés» Aviso: Sin captura: no hay una en la otra rama.
+- **N58-3** «El día de pago, en este orden»: ¿se queda o vuelve «Cuando te pagan, en este orden»? → (a) dejarlo [recomendada] / (b) volver a «Cuando te pagan, en este orden» / (c) ya la contesté. Fuente: `[otra rama] docs/investigacion/2026-10-07/v758/CIERRE.md`: «3. D3 «El día de pago, en este orden»» Aviso: Sin captura: no hay una en la otra rama.
+- **N58-4** «Todas mis deudas»: tocar el tipo cambia «Pago al mes» a «Cuota al mes» o «Pago mínimo al mes» → (a) dejarlo [recomendada] / (b) fijar «Pago al mes» para esa deuda / (c) ya la contesté. Fuente: `[otra rama] docs/investigacion/2026-10-07/v758/CIERRE.md`: «4. «Todas mis deudas»: tocar el tipo cambia «Pago al mes»» Aviso: Sin captura: no hay una en la otra rama.
+- **N58-5** «36 %» (paso 4) y «36%» (Tu plan): ¿unificamos? → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/investigacion/2026-10-07/v758/CIERRE.md`: «5. «36 %» (paso 4) y «36%» (Tu plan)» Aviso: Sin captura: no hay una en la otra rama.
+- **N58-6** Hoja «Anotar un pago extra» a 320: el título se parte en dos; botones de «¿Salir sin guardar?» en columna a 360 y 320 → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/investigacion/2026-10-07/v758/CIERRE.md`: «6. Hoja «Anotar un pago extra» a 320 px» Aviso: Sin captura: no hay una en la otra rama.
+- **N59-F** «Más abajo» tapa el final del texto del paso 4 a 320 px (de antes) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/investigacion/2026-10-08/v759/CIERRE.md`: «F. «Más abajo» tapa el final del texto del paso 4 a 320 px» Aviso: Sin captura: no hay una en la otra rama.
+- **N60-6** De gusto, de antes de v7.60: «Más abajo» a 320×568 y «Each month, in total» partiendo la línea en inglés → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/investigacion/2026-10-08/v760/CIERRE.md`: «6. De gusto, de antes de v7.60:» Aviso: Sin captura: no hay una en la otra rama.
+- **N60-7** Probar en tu iPhone el miles al escribir (M): 520000 en la bienvenida, borrar en medio, pegar «520.000», salir del aguinaldo → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/investigacion/2026-10-08/v760/CIERRE.md`: «7. Cosas de M que el constructor ya dejó pendientes:» Aviso: Sin captura: no hay una en la otra rama.
+- **N60-9** El consejo del recorrido de Deudas dice «el mes en que terminás» y Tu plan ya no dirá el mes → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/HOMECOMING-v7-SPEC.md`: «Pendiente de Wilmer: el consejo del recorrido de Deudas dice «el mes en que terminás»» Aviso: Sin captura: no hay una en la otra rama.
+- **N-T8** E14: el aviso de logro espera a que cierre la hoja → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/HOMECOMING-v7-SPEC.md`: «E14: el aviso de logro espera a que cierre la hoja. Espera decisión.» Aviso: Sin captura: no hay una en la otra rama.
+- **N-T6** Tu plan: «Atrás» vuelve a Hoy arriba, ¿o a la tarjeta? → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `[otra rama] docs/HOMECOMING-v7-SPEC.md`: «Atrás vuelve a Hoy arriba; ¿a la tarjeta?» Aviso: Sin captura: no hay una en la otra rama.
+
 ### Viejas: ¿siguen abiertas?
 
 - **W34** Lo que se ve de la v7.51 (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «oscurecer la hoja bajo la confirmación, «vence el 30», fecha larga en el historial»
@@ -65,7 +83,7 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - **W51** Investigación finerd: las 6 preguntas de E (6 oct) → (a) ya la contesté / (b) sigue abierta: la recomendada [recomendada] / (c) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «las 6 preguntas de E (E1 recomendada como base)»
 - **W52** ¿Se borra `docs/respaldo-auto/8abb48eb/`? (6 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «decidir si se borra `docs/respaldo-auto/8abb48eb/`»
 - **W53** Confirmar la nota de modelos del 6 oct (ESTADO §7) (6 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «confirmar la nota de modelos del 6 oct (§7)»
-- **W54** Computadora propia y GitHub Pro (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «opcional, **GitHub Pro** para proteger `main` en GitHub»
+- **W54** Computadora propia y GitHub Pro (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «opcional, GitHub Pro para proteger `main` en GitHub»
 
 *10 de las viejas ya estaban contestadas en el otro chat; están en docs/DECISIONES.md.*
 
@@ -75,12 +93,16 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - **T2** Generar en ChatGPT la ventana con luna (la noche en vez del sol) (prompt: `docs/investigacion/2026-10-05/finerd/maquetas/prompt-ventana-luna.md`). Fuente: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md`: «la ventana con luna (`prompt-ventana-luna.md`, por generar)»
 - **T3** Generar la balanza de «Tu plan» y elegir (chorreador o balanza redibujada) (prompt: `arte/prompts/plan-v753.md`). Fuente: `docs/ESTADO.md`: «generar en ChatGPT el chorreador (recomendado) o la balanza redibujada»
 - **T4** La foto del estado de cuenta de la hija (la de la prueba con personas), para las minicuotas. Fuente: `docs/ESTADO.md`: «la foto del estado de cuenta de la hija»
-- **T5** Probar en el iPhone, 2 minutos. Fuente: `CLAUDE.md`: «**Probar en iPhone (2 minutos):** instalada, abrir Ajustes y deslizar desde el borde izquierdo»
+- **X1** El cuadro 5508 del BCCR, fila «II semestre 2026», desde tu teléfono (para el tope de la tasa). Fuente: `[otra rama] docs/HOMECOMING-v7-SPEC.md`: «El cuadro 5508 del BCCR, fila «II semestre 2026», desde su teléfono (U2)»
+- **X2** Mandarte el enlace por WhatsApp y tocarlo: ¿abre Safari o se queda en WhatsApp? (prueba 2 de U3). Fuente: `[otra rama] docs/HOMECOMING-v7-SPEC.md`: «Prueba 2 de U3: mandarse el enlace por WhatsApp y tocarlo»
+- **X3** Las respuestas del barbero sobre el local y la Caja (ingreso sin día fijo, U5). Fuente: `[otra rama] docs/HOMECOMING-v7-SPEC.md`: «Las respuestas del barbero sobre el local y la Caja (U5)»
+- **X4** Los nombres de los botones de iOS al agregar a inicio, con captura (U3). Fuente: `[otra rama] docs/HOMECOMING-v7-SPEC.md`: «Los nombres de los botones de iOS al agregar a inicio, con captura (U3)»
+- **T5** Probar en el iPhone, 2 minutos. Fuente: `CLAUDE.md`: «Probar en iPhone (2 minutos): instalada, abrir Ajustes y deslizar desde el borde izquierdo»
 - **T6** Las pruebas 1, 2 y 4 de finerd en tu iPhone, y las capturas de tu automatización. Fuente: `docs/ESTADO.md`: «pruebas 1, 2 y 4 de A §6 en su iPhone (3 minutos; la 2 decide si el atajo abre la app)»
 - **T7** Generar los stickers con Astra. Fuente: `CLAUDE.md`: «Wilmer los genera con Astra (`arte/prompts/stickers-astra.md`) y los sube a `arte/stickers/`»
 - **T8** Revisar los 6 consejos con ojo tico. Fuente: `CLAUDE.md`: «Revisar los 6 consejos con ojo tico»
-- **T9** Prueba con 5 personas reales. Fuente: `docs/ESTADO.md`: «**Prueba con 5 personas reales**, incluidas la tester y su hija.»
-- **T10** Actualizar la tasa «No la sé» en enero 2027. Fuente: `CLAUDE.md`: «**Actualizar en enero 2027.**»
+- **T9** Prueba con 5 personas reales. Fuente: `docs/ESTADO.md`: «Prueba con 5 personas reales, incluidas la tester y su hija.»
+- **T10** Actualizar la tasa «No la sé» en enero 2027. Fuente: `CLAUDE.md`: «Actualizar en enero 2027.»
 
 ## Lo que no pude confirmar
 
@@ -89,4 +111,4 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - Los pasos para verlo en el enlace salen de las notas y de las capturas; no los probé en la maqueta publicada.
 - No sé qué marcaste ya en esta página (se guarda en tu teléfono, no en el repo).
 
-Totales: 23 preguntas nuevas, 21 viejas (más 10 ya contestadas, en docs/DECISIONES.md), 10 tareas (6 viejas).
+Totales: 23 preguntas nuevas, 15 del otro chat, 21 viejas (más 10 ya contestadas, en docs/DECISIONES.md), 14 tareas (6 viejas).
