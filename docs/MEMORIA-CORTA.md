@@ -16,10 +16,11 @@
 - **La memoria no se cargaba** (hasta el 10 oct): el hook imprimía 270 KB y el sistema solo pasa 2,000 caracteres de vista previa si se pasa de 10,000. Arreglado con esta hoja.
 
 ## Programado
-- **Lunes 12 oct, 7:10 a. m. Costa Rica** (recordatorio `trig_01DEPw5KWzx7SFsBskZHNEG8`): despierta este chat solo para **abrir un chat nuevo** con `create_session` (el más grande como modelo del chat, rama `claude/investigacion-finerd`) cuyo primer mensaje es `docs/investigacion/2026-10-12/arranque-lunes.md` (Wilmer, 10 oct: «abras ese prompt en un chat nuevo… con fable dirigiendo»). El esfuerzo xhigh se revisa a mano en el chat nuevo.
+- **Lunes 12 oct, 7:10 a. m. Costa Rica:** el recordatorio `trig_01ETzjbMqttFRPWjSTF9LUAr` le escribe al **chat nuevo de diseño ya abierto** (`session_01Ji4mBPuEw9zsZC5VddVTLb`, «Homecoming · diseño · desde el lunes 12 oct», el más grande como modelo, rama `claude/investigacion-finerd`); su encargo es `docs/investigacion/2026-10-12/arranque-lunes.md`. Wilmer revisa antes que el esfuerzo de ese chat esté en xhigh. Este chat viejo ya no hace nada el lunes.
 - **Además el lunes (respuestas del 10 oct, `docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md`):** el resultado del día va en un resumen gráfico con caja para comentar cada cambio (W37); el más grande decide con la coordinación si se borra `docs/respaldo-auto/8abb48eb/` (W52); proponer en el spec el tipo de cambio diario del BCCR (X1; ojo: la app no tiene servidor propio salvo la función del respaldo); prompts de la casa con vecinos, calle, acera y cables, de lado y de frente (T1); mandarle al otro chat el parche W23, el hook de memoria y el espacio de más en «36 %» (N58-5).
 
 ## Reglas que más se olvidan
+- Usar siempre las guías de Anthropic para gastar menos tokens y escribir mejores encargos (Wilmer, 10 oct).
 - No ser complaciente: si algo rompe la matemática o lo decidido, decirlo antes, con el número.
 - Modelos (Wilmer, 10 oct, W53): «el director y organizador - fable / el que construye lo pesado y complejo - opus / y para programatico, repetitivo y código que luego opus va a revisar - sonnet». Haiku fuera. Esfuerzo xhigh si hay saldo. Según Anthropic (`docs/investigacion/2026-10-10/orquestacion-anthropic.md`): el director es el modelo del chat; el revisor arranca sin contexto y marca solo lo que rompe la corrección o lo pedido; un arreglo chico lo hace un solo agente.
 - **Prompts siempre en el chat, listos para copiar** (Wilmer: «dame los prompts siempre para copiar, soy vago y no voy al md si uso el gui»). Nunca solo la ruta del archivo.

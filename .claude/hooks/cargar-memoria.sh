@@ -15,8 +15,8 @@ echo "# Memoria de Homecoming (hook SessionStart: $fuente)"
 if [ -f docs/MEMORIA-CORTA.md ]; then cat docs/MEMORIA-CORTA.md; else echo "(Falta docs/MEMORIA-CORTA.md: leé docs/ESTADO.md con Read.)"; fi
 echo
 if [ -f docs/DECISIONES.md ]; then
-  ab=$(grep -c '^| [^|]* | [^|]* | abierta |' docs/DECISIONES.md 2>/dev/null)
-  pa=$(grep -c '^| [^|]* | [^|]* | en pausa |' docs/DECISIONES.md 2>/dev/null)
+  ab=$(awk -F' [|] ' '/^[|] / && $3 ~ /^abierta/' docs/DECISIONES.md 2>/dev/null | wc -l)
+  pa=$(awk -F' [|] ' '/^[|] / && $3 ~ /^en pausa/' docs/DECISIONES.md 2>/dev/null | wc -l)
   echo "Libro de decisiones: ${ab:-0} abiertas y ${pa:-0} en pausa (leelo entero)."
 fi
 yo=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
