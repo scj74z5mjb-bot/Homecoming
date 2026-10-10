@@ -21,7 +21,7 @@
 
 ## Reglas que más se olvidan
 - No ser complaciente: si algo rompe la matemática o lo decidido, decirlo antes, con el número.
-- Modelos (Wilmer, 10 oct, W53): «el director y organizador - fable / el que construye lo pesado y complejo - opus / y para programatico, repetitivo y código que luego opus va a revisar - sonnet». Haiku fuera. Esfuerzo xhigh si hay saldo.
+- Modelos (Wilmer, 10 oct, W53): «el director y organizador - fable / el que construye lo pesado y complejo - opus / y para programatico, repetitivo y código que luego opus va a revisar - sonnet». Haiku fuera. Esfuerzo xhigh si hay saldo. Según Anthropic (`docs/investigacion/2026-10-10/orquestacion-anthropic.md`): el director es el modelo del chat; el revisor arranca sin contexto y marca solo lo que rompe la corrección o lo pedido; un arreglo chico lo hace un solo agente.
 - **Prompts siempre en el chat, listos para copiar** (Wilmer: «dame los prompts siempre para copiar, soy vago y no voy al md si uso el gui»). Nunca solo la ruta del archivo.
 - **Resultados en resumen gráfico con espacio para comentar cada cambio** (W37: «dámelo en un resumen gráfico como este que tenga espacio para poder comentar los cambios»).
 - Regla 12: revisión independiente antes de entregar; prueba de humo que abra todas las pantallas; lo que reporta Wilmer se vuelve medida.
