@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 RAIZ = os.path.normpath(os.path.join(AQUI, '../../../..'))
 SP = os.environ['SP']; CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
-ap = argparse.ArgumentParser(); ap.add_argument('--html', default=f'{SP}/pendientes-wilmer/index.html'); ap.add_argument('--sin-sabotaje', action='store_true'); ap.add_argument('--capturas', default=None)
+ap = argparse.ArgumentParser(); ap.add_argument('--html', default=f'{SP}/pendientes-wilmer/index.html'); ap.add_argument('--sin-sabotaje', action='store_true'); ap.add_argument('--capturas', default=None); ap.add_argument('--antes', default=f'{SP}/pendientes-wilmer/index.antes.html')
 A = ap.parse_args()
 ESQ = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
        '<style>body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#fafaf7}img{max-width:100%}</style></head><body>')
@@ -58,7 +58,7 @@ def servir(raiz):
 def preparar(texto, d, nombre): open(f'{d}/{nombre}.html', 'w', encoding='utf-8').write(ESQ + texto + '</body></html>')
 def pagina(b, url, w=390, tema='light', antes=None, permisos=False):
     ctx = b.new_context(viewport={'width': w, 'height': 800}, device_scale_factor=1, color_scheme=tema, permissions=['clipboard-read', 'clipboard-write'] if permisos else [])
-    pg = ctx.new_page(); pg.errs = []
+    pg = ctx.new_page(); pg.errs = []; pg.set_default_timeout(5000)
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
     pg.on('console', lambda m: pg.errs.append(m.text) if m.type == 'error' else None)
     pg.on('dialog', lambda d: (pg.errs.append('dialogo: ' + d.type), d.dismiss()))
@@ -288,8 +288,15 @@ def t_indice(b, base, f):
     if c1['o'] != 'faltan %d' % (e['o'] - 2): return 'al responder W1 y W2 el grupo dice %r' % c1['o']
     if c2['b'] != esp['b']: return 'responder una contestada cambia la cuenta: %r' % c2['b']
     if c2['t'] != 'faltan %d' % (e['t'] - 1): return 'tareas: %r' % c2['t']
+def t_migra_real(b, base, f):
+    # con la pagina ANTERIOR de verdad (copia en --antes): se marca ahi y se abre la nueva en el mismo origen
+    if not os.path.exists(A.antes): return None
+    ctx, pg = pagina(b, f'{base}/viejo.html'); clic(pg, 'W1b'); clic(pg, 'W5c'); pg.locator('.p-tk').nth(0).click(); pg.locator('.p-tk').nth(2).click()
+    pg.goto(f'{base}/{f}.html'); pg.wait_for_timeout(300)
+    r = pg.evaluate("""()=>({on:[...document.querySelectorAll('.p-opt[data-on="1"]')].map(e=>e.dataset.q+e.dataset.c),sal:document.getElementById('salida').value})"""); ctx.close()
+    if r['on'] != ['W1b', 'W5c'] or r['sal'] != 'W1 b\nW5 c\nT1 hecho\nT3 hecho': return 'lo marcado con la version anterior no aparece: %s' % r
 PRUEBAS = [('desborde', t_desborde), ('botones', t_botones), ('consola', t_consola), ('imagenes', t_imagenes), ('opciones', t_opciones), ('copiar', t_copiar), ('copiar_falla', t_copiar_falla),
-           ('tareas', t_tareas), ('noche', t_noche), ('peso', t_peso), ('contrato', t_contrato), ('recomendadas', t_recomendadas), ('recordar', t_recordar), ('sin_ls', t_sin_ls), ('fuentes', t_fuentes), ('lista', t_lista), ('libro', t_libro), ('copiar_ya', t_copiar_ya), ('cajas', t_cajas), ('caja_guarda', t_caja_guarda), ('caja_crece', t_caja_crece), ('migra', t_migra), ('barra', t_barra), ('barra_no_tapa', t_barra_no_tapa), ('contestadas', t_contestadas), ('indice', t_indice)]
+           ('tareas', t_tareas), ('noche', t_noche), ('peso', t_peso), ('contrato', t_contrato), ('recomendadas', t_recomendadas), ('recordar', t_recordar), ('sin_ls', t_sin_ls), ('fuentes', t_fuentes), ('lista', t_lista), ('libro', t_libro), ('copiar_ya', t_copiar_ya), ('cajas', t_cajas), ('caja_guarda', t_caja_guarda), ('caja_crece', t_caja_crece), ('migra', t_migra), ('barra', t_barra), ('barra_no_tapa', t_barra_no_tapa), ('contestadas', t_contestadas), ('indice', t_indice), ('migra_real', t_migra_real)]
 
 def sab(txt):
     j = lambda a, c: (lambda s: (s.count(a) >= 1 or (_ for _ in ()).throw(SystemExit('el sabotaje no encontro: ' + a)), s.replace(a, c, 1))[1])(txt)
@@ -301,7 +308,7 @@ def sab(txt):
      'opciones': j("sel[q]=el.getAttribute('data-c');", ''),
      'copiar': j("(t?' \\u2014 '+t:'')", "(t?' - '+t:'')"),
      'copiar_ya': j("&&(!esYa(c)||reab[c]))e=sel[c]", ")e=sel[c]"),
-     'copiar_falla': j("function seleccionado(){sal.focus();sal.select();", "function seleccionado(){"),
+     'copiar_falla': j("sal.focus();sal.select();", ""),
      'tareas': j("if(done[k])delete done[k];else done[k]=true;guardar();", "if(done[k])delete done[k];else done[k]=true;"),
      'noche': j('@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){', '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not(html){'),
      'peso': txt + '<!--' + 'x' * (3 * 1024 * 1024) + '-->',
@@ -311,6 +318,7 @@ def sab(txt):
      'cajas': j('<textarea class="p-nt" id="n-W3"', '<input class="p-nt" id="n-W3"'),
      'caja_guarda': j('JSON.stringify({s:sel,t:done,n:n,r:reab})', 'JSON.stringify({s:sel,t:done,r:reab})'),
      'caja_crece': j('function crecer(t){if(!visible(t))return;', 'function crecer(t){return;'),
+     'migra_real': j("var KEY='pendientesWilmer.v1'", "var KEY='pendientesWilmer.v2'"),
      'migra': j("var KEY='pendientesWilmer.v1'", "var KEY='pendientesWilmer.v2'"),
      'barra': j('.p-bar{position:fixed;', '.p-bar{position:static;'),
      'barra_no_tapa': j('padding:24px 16px calc(var(--barra,96px) + 28px)', 'padding:24px 16px 8px'),
@@ -322,15 +330,21 @@ def sab(txt):
      'libro': j('data-q="W34" data-c="a"', 'data-q="W24" data-c="a"'),
     }
 
+def correr(fn, b, base, f):
+    # una prueba que revienta (p. ej. no encuentra la caja de texto) cuenta como fallo, no como cierre del programa
+    try: return fn(b, base, f)
+    except Exception as e: return 'reventó: ' + str(e).split('\n')[0][:120]
+
 def main():
     d = tempfile.mkdtemp(prefix='pend-'); DIR[0] = d
     bruto = open(A.html, encoding='utf-8').read(); preparar(bruto, d, 'bueno')
+    if os.path.exists(A.antes): preparar(open(A.antes, encoding='utf-8').read(), d, 'viejo')
     srv = servir(d); base = f'http://127.0.0.1:{srv.server_address[1]}'; malas = 0
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME)
         print('--- pagina buena')
         for nom, fn in PRUEBAS:
-            r = fn(b, base, 'bueno'); print(('OK    ' if r is None else 'FALLA ') + nom + ('' if r is None else ': ' + r)); malas += r is not None
+            r = correr(fn, b, base, 'bueno'); print(('OK    ' if r is None else 'FALLA ') + nom + ('' if r is None else ': ' + r)); malas += r is not None
         if A.capturas:
             os.makedirs(A.capturas, exist_ok=True)
             for w in (320, 390):
@@ -340,7 +354,7 @@ def main():
             print('--- sabotajes: cada prueba tiene que fallar con la pagina rota')
             S = sab(bruto); fn = dict(PRUEBAS)
             for nom, roto in S.items():
-                preparar(roto, d, 'roto-' + nom); r = fn[nom](b, base, 'roto-' + nom)
+                preparar(roto, d, 'roto-' + nom); r = correr(fn[nom], b, base, 'roto-' + nom)
                 print(('VISTA FALLAR ' if r else 'NO FALLO     ') + nom + (': ' + r[:110] if r else '')); malas += r is None
         b.close()
     srv.shutdown(); shutil.rmtree(d, ignore_errors=True)
