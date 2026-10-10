@@ -163,3 +163,8 @@ Con las reglas decididas, a las hojas y pantallas que faltan les toca poco: sobr
     - **O4c:** «Por apartar» (inglés «To set aside») en la fila del ahorro cuando no apartaste.
     - **O5a:** el espacio era el de dentro de las cajitas (ya arreglado).
     - **O6c:** «Lo de más, a tus deudas» en vez de «Lo de más, al mes» (con su inglés de la página).
+
+34. **Respuestas de Wilmer del 10 oct** (página «Por semana» y lista de pendientes). Sus palabras: «S1b · S2a / 1 por día · 2 con lo gastado»; «Lo de hacia abajo a la centena, apesta, pensemos cambiar el wording y buscar algo como: redondeado. Con lo del texto pensá que el app va a ir nativa a futuro y va procesar o por lo menos ver lo que la gente gasta con su apple pay»; «s2a veo demasiado texto, no sé si con cajitas se puede simplificar»; «w14 que la bici este solo apoyada en la pared y que pase otro carro y se vaya en un hueco que está en la calle. pon lo del hueco en datos»; «w17 lo del codigo no dibuja es claude no sos el mejor haciendo imagenes, conectarse a figma o algun plugin o skill ayudaria o mejor seguir usando a gpt astra»; «w23 se arregla ya, es algo pequeño»; «necesito que arreglemos el artifact… mejor que haya una caja de texto para yo responder y así al final solo copio todo».
+    - **El hueco en la calle (datos):** en la escena de la bienvenida, otro carro pasa y cae en un hueco de la calle; la bici queda apoyada en la pared, quieta. Arte de ChatGPT (regla 8).
+    - **Textos:** «redondeado» en vez de «hacia abajo a la centena»; nada de «la app no ve lo que gastás» como si fuera para siempre (la app nativa podrá ver gastos).
+
