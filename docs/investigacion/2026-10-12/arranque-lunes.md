@@ -26,7 +26,8 @@ Tu rama es `claude/investigacion-finerd` (si no estás en ella: `git fetch origi
 4. **La bienvenida** (LENGUAJE 35 y T1): prompts para ChatGPT, listos para copiar en el chat, de la casa con vecinos, calle, acera, cables con pájaros, el hueco y la bici apoyada, de lado y de frente.
 5. **Plan para pasar las maquetas a la app**, punto por punto, para tachar; spec primero (regla 1); la línea 73 del spec la decide Wilmer (W21 dijo «a»). Propuesta de spec del tipo de cambio diario del BCCR (X1), con el problema del servidor.
 6. **Decidir con la coordinación** si se borra `docs/respaldo-auto/8abb48eb/` (W52).
-7. **Mensaje para el chat de la app** (cuando esté listo): el parche W23 (`docs/investigacion/2026-10-10/w23-raya-recorrido/`), el hook de memoria (`.claude/hooks/cargar-memoria.sh` y `docs/MEMORIA-CORTA.md` como modelo) y el espacio de más en «36 %» (N58-5).
+7. **Texto para las instrucciones personales de Wilmer** (10 oct: «cuando lo revises y tengas todas la información, me los das para agregarlo en mis instrucciones a claude»): reglas para pedir mejor y gastar menos tokens, sacadas de las guías oficiales de Anthropic (docs.claude.com sobre cómo escribir pedidos; code.claude.com/docs best-practices, costs, memory, sub-agents), con cita y enlace, revisadas, y entregadas en el chat listas para copiar. El agente que lo buscaba el 10 oct se cortó por el límite semanal.
+8. **Mensaje para el chat de la app** (cuando esté listo): el parche W23 (`docs/investigacion/2026-10-10/w23-raya-recorrido/`), el hook de memoria (`.claude/hooks/cargar-memoria.sh` y `docs/MEMORIA-CORTA.md` como modelo) y el espacio de más en «36 %» (N58-5).
 
 ## Cómo le entregás a Wilmer
 - **Un resumen gráfico con caja para comentar cada cambio** (W37: «dámelo en un resumen gráfico como este que tenga espacio para poder comentar los cambios»), con «Copiar mis comentarios».
