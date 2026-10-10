@@ -16,7 +16,7 @@
 - **La memoria no se cargaba** (hasta el 10 oct): el hook imprimía 270 KB y el sistema solo pasa 2,000 caracteres de vista previa si se pasa de 10,000. Arreglado con esta hoja.
 
 ## Programado
-- **Lunes 12 oct, 7:10 a. m. Costa Rica** (recordatorio `trig_01DEPw5KWzx7SFsBskZHNEG8`, despierta este chat): paso 0 volver a tirar pruebas y cruzar comentarios; paso 1 el más grande escribe el plan; cerrar O; maqueta del PRO; hoja del ingreso; plan para pasar las maquetas a la app; página con lo que espera a Wilmer. Después de esa tanda: chat nuevo para diseño, con mensaje de arranque.
+- **Lunes 12 oct, 7:10 a. m. Costa Rica** (recordatorio `trig_01DEPw5KWzx7SFsBskZHNEG8`): despierta este chat solo para **abrir un chat nuevo** con `create_session` (el más grande como modelo del chat, rama `claude/investigacion-finerd`) cuyo primer mensaje es `docs/investigacion/2026-10-12/arranque-lunes.md` (Wilmer, 10 oct: «abras ese prompt en un chat nuevo… con fable dirigiendo»). El esfuerzo xhigh se revisa a mano en el chat nuevo.
 - **Además el lunes (respuestas del 10 oct, `docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md`):** el resultado del día va en un resumen gráfico con caja para comentar cada cambio (W37); el más grande decide con la coordinación si se borra `docs/respaldo-auto/8abb48eb/` (W52); proponer en el spec el tipo de cambio diario del BCCR (X1; ojo: la app no tiene servidor propio salvo la función del respaldo); prompts de la casa con vecinos, calle, acera y cables, de lado y de frente (T1); mandarle al otro chat el parche W23, el hook de memoria y el espacio de más en «36 %» (N58-5).
 
 ## Reglas que más se olvidan
