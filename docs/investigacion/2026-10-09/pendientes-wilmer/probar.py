@@ -188,7 +188,7 @@ def t_fuentes(b, base, f):
 def t_lista(b, base, f):
     lm = open(f'{AQUI}/lista.md', encoding='utf-8').read(); ctx, pg = pagina(b, f'{base}/{f}.html')
     ws = set(re.findall(r'\*\*([WN][\w-]*)\*\*', lm)); ts = set(re.findall(r'\*\*([TX]\d+)\*\*', lm))
-    pw = set(pg.evaluate("[...new Set([...document.querySelectorAll('.p-opt')].map(e=>e.dataset.q))]")); pt = set(pg.evaluate("[...document.querySelectorAll('.p-tk')].map(e=>e.dataset.t)")); ctx.close()
+    pw = set(pg.evaluate("[...new Set([...document.querySelectorAll('.p-opt')].map(e=>e.dataset.q))]")) | set(pg.evaluate("[...document.querySelectorAll('details[data-ya]')].map(e=>e.id).filter(c=>/^[WN]/.test(c))")); pt = set(pg.evaluate("[...document.querySelectorAll('.p-tk')].map(e=>e.dataset.t)")); ctx.close()
     if ws != pw or ts != pt: return 'lista.md y la pagina no coinciden: %s %s' % (sorted(ws ^ pw)[:4], sorted(ts ^ pt)[:4])
 
 def t_libro(b, base, f):
@@ -199,13 +199,17 @@ def t_libro(b, base, f):
     if sin: return 'codigos de la pagina sin fila en DECISIONES.md: %s' % sin[:5]
     faltan = [c for c in D.RESUELTAS if ('| %s |' % c) not in L]
     if faltan: return 'contestadas sin fila en DECISIONES.md: %s' % faltan[:5]
-    if cods & set(D.RESUELTAS): return 'la pagina trae preguntas ya contestadas: %s' % sorted(cods & set(D.RESUELTAS))[:5]
+    if cods & set(D.RESUELTAS): return 'las contestadas del otro chat traen opciones para elegir: %s' % sorted(cods & set(D.RESUELTAS))[:5]
     ya = dict(D.YA); ya.update({i['code']: i['ya'] for i in D.ITEMS if i['k'] == 'c'})
-    for c, (fecha, resp, frase) in ya.items():
+    for c, yy in ya.items():
+        fecha, resp, frase = yy[:3]
         fila = [l for l in L.split('\n') if l.startswith('| %s |' % c)]
         if not fila: return 'contestada %s sin fila en DECISIONES.md' % c
-        if '| contestada |' not in fila[0]: return '%s no figura como contestada en el libro' % c
+        if fila[0].split('|')[3].strip() in ('abierta', 'en pausa'): return '%s figura como %s en el libro' % (c, fila[0].split('|')[3].strip())
         if frase not in fila[0]: return 'la respuesta de %s no esta en su fila del libro: %r' % (c, frase[:50])
+    ctx, pg = pagina(b, f'{base}/{f}.html'); plegadas = pg.evaluate("[...document.querySelectorAll('details[data-ya]')].map(e=>e.id+(e.open?'!':'')+'|'+(e.querySelector('.p-tag.ya')||{}).textContent)"); ctx.close()
+    esperadas = sorted('%s|%s' % (c, yy[3] if len(yy) > 3 else 'Contestada el ' + yy[0]) for c, yy in ya.items())
+    if sorted(plegadas) != esperadas: return 'contestadas plegadas en la pagina: %s; esperaba %s' % (sorted(plegadas)[:3], esperadas[:3])
     viejas = sorted(c for c in cods if c.startswith('W') and int(c[1:]) >= 24)
     if viejas != sorted(D.VIEJAS_COD): return 'codigos de las viejas renumerados: %s' % viejas[:4]
 def t_cajas(b, base, f):

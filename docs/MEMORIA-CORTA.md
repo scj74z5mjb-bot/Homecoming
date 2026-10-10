@@ -1,0 +1,26 @@
+# Memoria corta de Homecoming (la carga el hook en cada sesión; tope del hook: 10,000 caracteres)
+
+**Antes de hacer nada: leé enteros, con Read, `docs/ESTADO.md` y `docs/DECISIONES.md`.** La bitácora (`docs/BITACORA.md`) solo cuando haga falta historia. El resumen de un compactado no reemplaza esos archivos. Esta hoja se actualiza en cada hito (la coordinación la mantiene corta).
+
+## Dos chats, dos ramas, trabajos separados (Wilmer, 10 oct)
+- **App** (código, spec, versiones): chat de la rama `claude/dreamy-faraday-wt46rh`. La app más nueva es `origin/proto/v760` (v7.60).
+- **Diseño e investigación** (maquetas, páginas de decisión): chat de la rama `claude/investigacion-finerd`.
+- Ninguno escribe en la rama del otro. Cada uno lee la memoria del otro (`git show origin/<rama>:docs/ESTADO.md`). Cuando un chat se pone muy largo, se cierra (ESTADO, bitácora y libro al día, commit, push) y se abre uno nuevo en un punto natural.
+
+## Dónde estamos (10 oct)
+- **Libro de decisiones** `docs/DECISIONES.md`: fuente única de lo que espera a Wilmer. Se actualiza en el mismo turno en que él contesta, con sus palabras. Los códigos no se renumeran.
+- **Maqueta O** (Tu plata y Progreso) versión 2: https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k. Respuestas O1a, O3c, O4c, O5a, O6c (LENGUAJE 33) por aplicar el lunes.
+- **«Por semana»:** eligió S1b (por día, gratis) y S2a (PRO con lo gastado) (LENGUAJE 34). S1b choca con 6e9 B y con el recibo (₡1,376): spec primero. «Redondeado» en vez de «hacia abajo a la centena». S2a con cajitas, en la maqueta del PRO.
+- **Página de pendientes** con cajas de texto y barra «Copiar»: https://claude.ai/artifact/1RhHXg8HNn2xSGNs8Tb6AW. **No volver a publicarla sin avisarle y esperar su «dale».** Las contestadas no se borran: quedan plegadas.
+- **W23** (raya bajo el monto del recorrido): parche y prueba en `docs/investigacion/2026-10-10/w23-raya-recorrido/`; en la v7.60 la raya solo sale con una forma guardada vieja. Se le pasa al otro chat cuando esté listo. Pregunta abierta: etiqueta «Esto pagás al mes» o monto sin marca.
+- **La memoria no se cargaba** (hasta el 10 oct): el hook imprimía 270 KB y el sistema solo pasa 2,000 caracteres de vista previa si se pasa de 10,000. Arreglado con esta hoja.
+
+## Programado
+- **Lunes 12 oct, 7:10 a. m. Costa Rica** (recordatorio `trig_01DEPw5KWzx7SFsBskZHNEG8`, despierta este chat): paso 0 volver a tirar pruebas y cruzar comentarios; paso 1 el más grande escribe el plan; cerrar O; maqueta del PRO; hoja del ingreso; plan para pasar las maquetas a la app; página con lo que espera a Wilmer. Después de esa tanda: chat nuevo para diseño, con mensaje de arranque.
+
+## Reglas que más se olvidan
+- No ser complaciente: si algo rompe la matemática o lo decidido, decirlo antes, con el número.
+- Modelos: el más grande planea y revisa al final; el grande construye y revisa; el rápido hace lo chico. Haiku fuera. Esfuerzo xhigh si hay saldo.
+- Regla 12: revisión independiente antes de entregar; prueba de humo que abra todas las pantallas; lo que reporta Wilmer se vuelve medida.
+- Fechas con el día de la semana sacado de `TZ=America/Costa_Rica date`.
+- La línea `const WEBP=` nunca se imprime. Ningún `.xlsx`. Sin nombres de modelos en archivos del repo. Push solo a la rama propia, nunca `main`.

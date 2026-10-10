@@ -24,7 +24,7 @@ GRUPOS = [
  ('r', 'Arte', 'Lo que genera Wilmer en ChatGPT o Astra, y lo que decide sobre arte.'),
  ('s', 'La app real y el spec', 'Pasar lo de las maquetas a la app, y errores que se ven en la app.'),
  ('x', 'Del otro chat (v7.57 a v7.60): parecen abiertas', 'Las encontré en los cierres y el spec de la otra rama (cada una dice de cuál). Nadie te las había pasado y no hay respuesta tuya escrita: marcá «Ya la contesté» si ya lo hiciste. Ninguna tiene captura en esa rama.'),
- ('v', 'Viejas: ¿siguen abiertas?', 'Salen de documentos de antes. Las que ya estaban contestadas en el otro chat se sacaron (están en docs/DECISIONES.md). De las demás no hay respuesta escrita: marcá «Ya la contesté» si es así. Las fechas son de donde salen.'),
+ ('v', 'Viejas: ¿siguen abiertas?', 'Salen de documentos de antes. Las que ya estaban contestadas en el otro chat quedan arriba, plegadas, con tu respuesta (también están en docs/DECISIONES.md). De las demás no hay respuesta escrita: marcá «Ya la contesté» si es así. Las fechas son de donde salen.'),
 ]
 
 # tipo q = pregunta con captura; tipo v = vieja (opciones fijas); tipo t = tarea
@@ -257,10 +257,25 @@ VIEJAS = [
 # Codigos estables: las viejas se numeran W24.. en el orden de arriba y NO se renumeran al sacar las contestadas.
 RESUELTAS = ['W%d' % n for n in range(24, 34)]   # D1..D11 (menos D4): contestadas por Wilmer en el otro chat; estan en docs/DECISIONES.md
 VIEJAS_COD = ['W%d' % (24 + i) for i in range(len(VIEJAS))]
+_V_TODAS = list(VIEJAS)
 _k = [(v, c) for v, c in zip(VIEJAS, VIEJAS_COD) if c not in RESUELTAS]
 assert len(VIEJAS) - len(_k) == len(RESUELTAS), 'las resueltas tienen que ser las primeras de la lista'
 VIEJAS = [v for v, c in _k]; VIEJAS_COD = [c for v, c in _k]
-NOTA_RESUELTAS = '%d de las viejas ya estaban contestadas en el otro chat; están en docs/DECISIONES.md.' % len(RESUELTAS)
+NOTA_RESUELTAS = '%d de las viejas ya estaban contestadas en el otro chat: están arriba, plegadas, y en docs/DECISIONES.md.' % len(RESUELTAS)
+# Las contestadas del otro chat (D1..D11 sin D4) vuelven a la pagina como k='c': plegadas, con su respuesta (fecha, texto, frase EXACTA de su fila del libro, etiqueta).
+_TODAS = list(zip(_V_TODAS, ['W%d' % (24 + i) for i in range(len(_V_TODAS))]))
+_RESP = {
+ 'W24': ('3 oct: «sería un b+c»; 6 oct: «a no pregunta salvo que no alcance, b sí, c no».', 'sería un b+c'),
+ 'W25': ('3 oct: «Más abajo» se va solo a los 6–7 s, no a los 3; 6 oct: «lo cubre W8».', 'se va solo a los 6–7 s, no a los 3'),
+ 'W26': ('3 oct: «intentemos pero dejémoslo fácil de quitar si no me gusta»; 6 oct: opción A, «tu día de pago».', 'intentemos pero dejémoslo fácil de quitar si no me gusta'),
+ 'W27': ('3 oct: «sí»; 6 oct: los textos T1–T8, «sí a todos».', '3 oct: «sí» (D5, 15)'),
+ 'W28': ('3 oct: opción a, «definitivamente»; 6 oct: «hoja completa».', '«definitivamente»'),
+ 'W29': ('3 oct: sí, «pensando en cuotas y con mate que matchee»; 6 oct: los textos T1–T8, «sí a todos».', 'pensando en cuotas y con mate que matchee'),
+}
+for _c in ('W30', 'W31', 'W32', 'W33'): _RESP[_c] = ('3 oct: «sí a las recomendadas».', 'sí a las recomendadas')
+for _v, _c in _TODAS:
+    if _c in RESUELTAS:
+        ITEMS.append(dict(g='v', k='c', code=_c, t=_v[0], ctx=_v[2], src=_v[4], ya=('3 o 6 oct', _RESP[_c][0], _RESP[_c][1], 'Contestada (otro chat)')))
 
 # Preguntas de arriba que Wilmer ya contesto (por codigo): (fecha, su respuesta como se muestra, frase EXACTA del libro que la respalda).
 # Siguen en la pagina, plegadas; probar.py comprueba que el libro las tenga como «contestada» con esa frase.

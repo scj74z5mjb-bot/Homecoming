@@ -53,9 +53,9 @@ def caja(c, tarea=False):
 
 def ya_html(it, titulo, cuerpo, k='q'):
     # contestada: plegada, con la etiqueta y su respuesta en una linea; las opciones solo se ven al desplegar
-    fecha, resp, _ = it['ya']; c = it['code']
+    fecha, resp, _ = it['ya'][:3]; c = it['code']; etq = it['ya'][3] if len(it['ya']) > 3 else 'Contestada el ' + fecha
     return (f'<details class="p-q p-ya" id="{c}" data-code="{c}" data-g="{it["g"]}" data-k="{k}" data-ya="1"><summary class="p-sum"><span class="p-qn">{c}</span>'
-            f'<span class="p-sumt">{titulo}<span class="p-tag ya">Contestada el {H(fecha)}</span><span class="p-r1">Tu respuesta: {H(resp)}</span></span></summary>'
+            f'<span class="p-sumt">{titulo}<span class="p-tag ya">{H(etq)}</span><span class="p-r1">Tu respuesta: {H(resp)}</span></span></summary>'
             f'<div class="p-ya-body">{cuerpo}</div></details>')
 
 def q_html(it):
@@ -152,7 +152,7 @@ def lista_md():
         if not its: continue
         L += [f'### {gn}', '']
         for i in its:
-            if i['k'] == 'c': L.append(f'- **{i["code"]}** {i["t"]} (contestada el {i["ya"][0]}: {i["ya"][1]}) Fuente: {fu(i)}')
+            if i['k'] == 'c': L.append(f'- **{i["code"]}** {i["t"]} ({i["ya"][3] if len(i["ya"]) > 3 else "contestada el " + i["ya"][0]}: {i["ya"][1]}) Fuente: {fu(i)}')
             elif i['k'] == 'n': L.append(f'- **(nota)** {i["t"]}: {i["enlace"][0]}. Fuente: {fu(i)}')
             else: L.append(f'- **{i["code"]}** {i["t"]}{" (" + i["fecha"] + ")" if i.get("fecha") else ""}{" (contestada el " + i["ya"][0] + ": " + i["ya"][1] + ")" if i.get("ya") else ""} → {ops(i)}. Fuente: {fu(i)}' + (f' Aviso: {i["flag"]}' if i.get('flag') else ''))
         if gid == 'v': L += ['', f'*{D.NOTA_RESUELTAS}*']
@@ -161,7 +161,7 @@ def lista_md():
     for i in [x for x in D.ITEMS if x['k'] == 't'] + TV:
         L.append(f'- **{i["code"]}** {i["t"]}' + (f' (prompt: `{i["donde"]}`)' if i.get('donde') else '') + f'. Fuente: {fu(i)}')
     L += ['', '## Lo que no pude confirmar', ''] + [f'- {x}' for x in D.NO_CONFIRMADO]
-    L += ['', f'Totales: {len([i for i in W if i["g"] != "x"])} preguntas nuevas, {len([i for i in W if i["g"] == "x"])} del otro chat, {len(VIEJAS)} viejas (más {len(D.RESUELTAS)} ya contestadas, en docs/DECISIONES.md), {len(T) + len(TV)} tareas ({len(TV)} viejas).', '']
+    L += ['', f'Totales: {len([i for i in W if i["g"] != "x"])} preguntas nuevas, {len([i for i in W if i["g"] == "x"])} del otro chat, {len(VIEJAS) + len(D.RESUELTAS)} viejas ({len(D.RESUELTAS)} ya contestadas: plegadas en la página y en docs/DECISIONES.md), {len(T) + len(TV)} tareas ({len(TV)} viejas).', '']
     return '\n'.join(L)
 
 def main():

@@ -65,6 +65,16 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 
 ### Viejas: ¿siguen abiertas?
 
+- **W24** D1 · Pagos anotados a «Todas mis deudas» al armar el plan: el doble conteo (Contestada (otro chat): 3 oct: «sería un b+c»; 6 oct: «a no pregunta salvo que no alcance, b sí, c no».) Fuente: `docs/ESTADO.md`: «(b: lo pagado este mes cuenta como el pago del mes del plan nuevo; cambia lo decidido en 6e5)»
+- **W25** D2 · «Más abajo» tapa la fecha del pago (Contestada (otro chat): 3 oct: «Más abajo» se va solo a los 6–7 s, no a los 3; 6 oct: «lo cubre W8».) Fuente: `docs/ESTADO.md`: «(que esquive el texto de la tarjeta principal y los avisos, y se vaya sola a los 3 s o al primer movimiento)»
+- **W26** D3 · Palabras para quien no tiene salario (Contestada (otro chat): 3 oct: «intentemos pero dejémoslo fácil de quitar si no me gusta»; 6 oct: opción A, «tu día de pago».) Fuente: `docs/ESTADO.md`: «Palabras para quien no tiene salario (neutras: «el día en que te llega la plata»; las horas se quedan).»
+- **W27** D5 · Camino C (spec 6l B.3) (Contestada (otro chat): 3 oct: «sí»; 6 oct: los textos T1–T8, «sí a todos».) Fuente: `docs/ESTADO.md`: «Camino C, B.3 (b: frase y dos botones, nombrando la otra opción).»
+- **W28** D6 · Ajustes (spec 6l B.4) (Contestada (otro chat): 3 oct: opción a, «definitivamente»; 6 oct: «hoja completa».) Fuente: `docs/ESTADO.md`: «Ajustes, B.4 (b: una fila por dato, más un aviso al guardar).»
+- **W29** D7 · Compra a cuotas (spec 6l B.5) (Contestada (otro chat): 3 oct: sí, «pensando en cuotas y con mate que matchee»; 6 oct: los textos T1–T8, «sí a todos».) Fuente: `docs/ESTADO.md`: «(b)+(c) y la frase (ii) «Zapatos: última cuota este mes»; la (i) actual es falsa»
+- **W30** D8 · Lo de más al agregar una deuda desde Deudas (Contestada (otro chat): 3 oct: «sí a las recomendadas».) Fuente: `docs/ESTADO.md`: «Lo de más al agregar una deuda (mantenerlo y avisar «Tu pago al mes pasa a ₡X» antes de guardar).»; `CLAUDE.md`: «falta decidir qué pasa con lo de más al agregar una deuda desde Deudas»
+- **W31** D9 · Solo compras a cuotas: «₡0» en Hoy (Contestada (otro chat): 3 oct: «sí a las recomendadas».) Fuente: `docs/ESTADO.md`: «Solo compras a cuotas: «₡0» en Hoy (que las horas cuenten las cuotas si no hay deudas con interés).»
+- **W32** D10 · «¿Te cayó plata extra?» contra «un pago que ya hiciste» (Contestada (otro chat): 3 oct: «sí a las recomendadas».) Fuente: `docs/ESTADO.md`: «(que el botón diga lo que hace)»
+- **W33** D11 · Píldora del idioma «siempre visible» (Contestada (otro chat): 3 oct: «sí a las recomendadas».) Fuente: `docs/ESTADO.md`: «Píldora del idioma «siempre visible» (dejarla como está).»
 - **W34** Lo que se ve de la v7.51 (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «oscurecer la hoja bajo la confirmación, «vence el 30», fecha larga en el historial»
 - **W35** F7 y F9 de la v7.51 (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(IBAN sin aviso; necesita texto nuevo)»
 - **W36** «setiembre» o «septiembre» (28 set (6e5 D)) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «(6e5 D; el spec 6l F4 escribe «setiembre», la app dice «septiembre»)»
@@ -87,7 +97,7 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - **W53** Confirmar la nota de modelos del 6 oct (ESTADO §7) (6 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «confirmar la nota de modelos del 6 oct (§7)»
 - **W54** Computadora propia y GitHub Pro (2 oct) → (a) ya la contesté / (b) sigue abierta: mostrámela. Fuente: `docs/ESTADO.md`: «opcional, GitHub Pro para proteger `main` en GitHub»
 
-*10 de las viejas ya estaban contestadas en el otro chat; están en docs/DECISIONES.md.*
+*10 de las viejas ya estaban contestadas en el otro chat: están arriba, plegadas, y en docs/DECISIONES.md.*
 
 ## Tareas tuyas
 
@@ -113,4 +123,4 @@ Cada ítem en una línea: código, pregunta, opciones y la fuente exacta (archiv
 - Los pasos para verlo en el enlace salen de las notas y de las capturas; no los probé en la maqueta publicada.
 - No sé qué marcaste ya en esta página (se guarda en tu teléfono, no en el repo).
 
-Totales: 23 preguntas nuevas, 15 del otro chat, 21 viejas (más 10 ya contestadas, en docs/DECISIONES.md), 14 tareas (6 viejas).
+Totales: 23 preguntas nuevas, 15 del otro chat, 31 viejas (10 ya contestadas: plegadas en la página y en docs/DECISIONES.md), 14 tareas (6 viejas).
