@@ -20,7 +20,9 @@
 
 ## Reglas que más se olvidan
 - No ser complaciente: si algo rompe la matemática o lo decidido, decirlo antes, con el número.
-- Modelos: el más grande planea y revisa al final; el grande construye y revisa; el rápido hace lo chico. Haiku fuera. Esfuerzo xhigh si hay saldo.
+- Modelos (Wilmer, 10 oct, W53): «el director y organizador - fable / el que construye lo pesado y complejo - opus / y para programatico, repetitivo y código que luego opus va a revisar - sonnet». Haiku fuera. Esfuerzo xhigh si hay saldo.
+- **Prompts siempre en el chat, listos para copiar** (Wilmer: «dame los prompts siempre para copiar, soy vago y no voy al md si uso el gui»). Nunca solo la ruta del archivo.
+- **Resultados en resumen gráfico con espacio para comentar cada cambio** (W37: «dámelo en un resumen gráfico como este que tenga espacio para poder comentar los cambios»).
 - Regla 12: revisión independiente antes de entregar; prueba de humo que abra todas las pantallas; lo que reporta Wilmer se vuelve medida.
 - Fechas con el día de la semana sacado de `TZ=America/Costa_Rica date`.
 - La línea `const WEBP=` nunca se imprime. Ningún `.xlsx`. Sin nombres de modelos en archivos del repo. Push solo a la rama propia, nunca `main`.
