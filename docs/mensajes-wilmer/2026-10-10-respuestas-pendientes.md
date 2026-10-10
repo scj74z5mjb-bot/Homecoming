@@ -70,3 +70,7 @@ T7 — mira la nota que dice soy vago para los prompts
 T8 — no me los diste, dame los que tengan para descargarlo y no ir a buscar el md
 T9 — not yet por que no hemos terminado la beta si te das cuenta
 T10 — pensemos en como se lo explicamos a la gente no? luego la mate no se ve bien. pensemos.
+
+## Después: respuestas a las preguntas de la bienvenida viva (10 oct), tal cual
+1b · 2b · 3b · 4b · 5b · 6b · 7abcdef · 8a
+7: Yigüirro, Nube, Bici del panadero, Zaguate, Cortina, Luz de ventana
