@@ -1,0 +1,11 @@
+--- a/index.html
++++ b/index.html
+@@ -1981,7 +1981,7 @@
+   if(want>max){const pb=parseFloat(getComputedStyle(v).paddingBottom);if(!v.style.paddingBottom)v.dataset.padBase=pb;v.style.paddingBottom=(pb+want-max)+'px';}
+   return Math.max(0,want);}
+ /* spec 6l G · la forma de destacar el monto de «Tu plan» (solo en el prototipo: localStorage 'homecoming.proto.resalte' = A, B, C, D o E; sin valor u otro, D: la decidida, spec 6l J) */
+-function tourRs(){let v='';try{v=localStorage.getItem('homecoming.proto.resalte')||'';}catch(e){}v=String(v).trim().toUpperCase();return /^[A-E]$/.test(v)?v:'D';} /* spec 6l J: D es la decidida; sin valor, D (antes A: fuera del prototipo salía la raya) */
++function tourRs(){return 'D';} /* W23 (Wilmer, 10 oct: «w23 se arregla ya») · en la app el monto de «Tu plan» solo lleva la etiqueta D (spec 6l J): un valor guardado en 'homecoming.proto.resalte' (A, B, C o E: la raya de 3 px, el fondo, el crecimiento, los carretes) ya no se lee; antes un A guardado dibujaba la raya bajo el monto */
+ const RSC=['tour-mark','rs-A','rs-B','rs-C','rs-D','rs-E','rs-line'];
+ function tourUnmark(keep){document.querySelectorAll('.tour-mark').forEach(e=>{if(e!==keep)e.classList.remove(...RSC);});document.querySelectorAll('.tour-tag').forEach(e=>{if(!keep||e.previousElementSibling!==keep)e.remove();});}
+ /* se pone antes de medir (la etiqueta de D agranda la tarjeta) y otra vez si la pantalla se volvió a dibujar; una sola vez por paso */
