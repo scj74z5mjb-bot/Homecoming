@@ -7,7 +7,7 @@
 html{font-size:16px;-webkit-text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--text);font:400 1rem/1.5 var(--ui);-webkit-font-smoothing:antialiased}
-.p-wrap{max-width:1040px;margin:0 auto;padding:24px 16px 56px}
+.p-wrap{max-width:1040px;margin:0 auto;padding:24px 16px calc(var(--barra,96px) + 28px)}
 .p-wrap>*{min-width:0}
 .p-wrap :where(p,h1,h2,h3,ul,figure){margin:0}
 .p-wrap :where(ul){padding:0;list-style:none}
@@ -68,66 +68,117 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .p-task{display:grid;gap:10px}
 .p-task .p-pick[aria-pressed="true"]{background:var(--cta);color:var(--on-cta);border-color:var(--cta)}
 .p-donde{font-family:ui-monospace,Menlo,monospace;font-size:.8125rem;overflow-wrap:anywhere;background:var(--ink-2);border:1px solid var(--hair);border-radius:10px;padding:6px 10px}
+.p-nav a{gap:6px}
+.p-chc{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.p-resp{display:grid;gap:4px;margin-top:14px}
+.p-task .p-resp{margin-top:0}
+.p-lab{font-size:.875rem;font-weight:600;color:var(--muted)}
+.p-nt{display:block;width:100%;min-height:4.5rem;resize:none;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--ink);color:var(--text);padding:10px 12px;font:400 1rem/1.5 var(--ui);scroll-margin-bottom:calc(var(--barra,96px) + 16px)}
+details.p-q{padding:0}
+.p-sum{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:14px 16px;cursor:pointer;list-style:none;border-radius:20px}
+.p-sum::-webkit-details-marker{display:none}
+.p-sum::after{content:"\25BE";flex:none;margin-left:auto;font-size:1.25rem;line-height:34px;color:var(--cta);transition:transform .2s}
+details[open]>.p-sum::after{transform:rotate(180deg)}
+.p-sumt{display:grid;gap:5px;min-width:0;flex:1}
+.p-sumh{margin:0;font:700 1.05rem/1.3 var(--serif);overflow-wrap:anywhere}
+.p-tag.ya{color:var(--text);background:var(--accent-soft);border:1px solid var(--line);justify-self:start}
+.p-r1{font-size:.9375rem;overflow-wrap:anywhere}
+.p-ya-body{padding:0 16px 18px}
+.p-ya-body>*:first-child{margin-top:0}
+.p-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;gap:4px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.p-bar>*{width:100%;max-width:1008px;margin:0 auto}
+.p-barmsg{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
+.p-barmsg:empty{display:none}
+@media (prefers-reduced-motion:reduce){.p-sum::after{transition:none}}
 </style>
 <div class="p-wrap" id="top">
 <header class="p-top">
 <h1>Lo que espera tu decisión</h1>
-<p class="p-lead">Tocá la opción que elegís en cada pregunta. Al final copiás todo junto y me lo pegás en el chat.</p>
+<p class="p-lead">Tocá la opción que elegís y, si querés, escribí lo que quieras en la caja de cada pregunta. El botón de abajo siempre copia todo junto para pegarlo en el chat.</p>
 <div class="p-links"><a class="p-link" href="https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k" target="_blank" rel="noopener">Abrir la maqueta O</a><a class="p-link" href="https://claude.ai/artifact/9mEC5vMm1nsZdnXz6y2qKR" target="_blank" rel="noopener">Preguntas de la bienvenida</a></div>
 <p class="p-count" id="cuenta" aria-live="polite"></p>
-<nav class="p-nav" aria-label="Ir a"><!--@NAV@--></nav>
+<nav class="p-nav" aria-label="Ir a un grupo"><!--@NAV@--></nav>
 <div class="p-box"><!--@AVISO@--></div>
 </header>
 <main>
 <!--@QUESTIONS@-->
 </main>
 <section class="p-end" aria-labelledby="fin">
-<h2 id="fin">Copiar mis respuestas</h2>
+<h2 id="fin">Lo que se va a copiar</h2>
 <p class="p-msg" id="resumen"></p>
 <textarea class="p-out" id="salida" readonly aria-label="Tus respuestas"></textarea>
-<button type="button" class="p-btn" id="copiar">Copiar mis respuestas</button>
-<p class="p-msg" id="aviso" role="status"></p>
 </section>
+<div class="p-bar" id="barra"><p class="p-barmsg" id="aviso" role="status"></p><button type="button" class="p-btn" id="copiar">Copiar mis respuestas (0)</button></div>
 </div>
 <script>
 (function(){
 var DATA=/*@DATA@*/;
 var TASKS=/*@TASKS@*/;
-var NAMES=/*@NAMES@*/;
-var KEY='pendientesWilmer.v1', sel={}, done={};
+var YA=/*@YA@*/;
+var KEY='pendientesWilmer.v1', MAXN=4000, sel={}, done={}, nota={}, reab={};
 function ls(f){try{return f(window.localStorage)}catch(e){return null}}
+var wrap=document.getElementById('top'), secs=[].slice.call(document.querySelectorAll('[data-code]')), por={};
+secs.forEach(function(el){por[el.getAttribute('data-code')]=el});
+function esYa(c){return YA.indexOf(c)>=0}
+function vacio(s){return typeof s!=='string'||!/\S/.test(s)}
 try{var g=ls(function(s){return s.getItem(KEY)});if(g){var o=JSON.parse(g);if(o&&typeof o==='object'){
-  var s0=o.s||{},t0=o.t||{};
+  var s0=o.s||{},t0=o.t||{},n0=o.n||{},r0=o.r||{};
   for(var q in DATA){var c=s0[q];if(typeof c==='string'&&DATA[q].indexOf(c)>=0)sel[q]=c}
   for(var i=0;i<TASKS.length;i++){if(t0[TASKS[i]]===true)done[TASKS[i]]=true}
+  for(var k in n0){if(Object.prototype.hasOwnProperty.call(por,k)&&!vacio(n0[k]))nota[k]=n0[k].slice(0,MAXN)}
+  for(var j=0;j<YA.length;j++){if(r0[YA[j]]===true)reab[YA[j]]=true}
 }}}catch(e){}
-function nQ(){var n=0;for(var q in DATA)n++;return n}
-function pintar(){
-  var n=0,out=[],miss=[],nom=[];
-  document.querySelectorAll('.p-opt').forEach(function(el){var on=sel[el.getAttribute('data-q')]===el.getAttribute('data-c');el.setAttribute('data-on',on?'1':'0');var b=el.querySelector('.p-pick');b.setAttribute('aria-checked',on?'true':'false');b.textContent=on?'Elegida \u2713':'Elijo '+el.getAttribute('data-q')+el.getAttribute('data-c')});
-  document.querySelectorAll('.p-tk').forEach(function(b){var on=done[b.getAttribute('data-t')]===true;b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Hecho \u2713':'Ya lo hice'});
-  for(var q in DATA){if(sel[q]){n++;out.push(q+sel[q]);nom.push(q+' '+NAMES[q+sel[q]])}else miss.push(q)}
-  var dn=[];for(var i=0;i<TASKS.length;i++)if(done[TASKS[i]])dn.push(TASKS[i]);
-  document.getElementById('cuenta').textContent=n+' de '+nQ()+' preguntas respondidas \u00b7 '+dn.length+' de '+TASKS.length+' tareas hechas';
-  var txt=out.length?out.join(' \u00b7 '):'(todav\u00eda nada)';
-  if(miss.length)txt+='\nSin elegir: '+miss.join(' \u00b7 ');
-  if(dn.length)txt+='\nTareas hechas: '+dn.join(' \u00b7 ');
-  if(nom.length)txt+='\n'+nom.join(' \u00b7 ');
-  document.getElementById('resumen').textContent=n?(n+' respondidas, '+miss.length+' sin elegir.'):'Todav\u00eda no elegiste nada.';
-  document.getElementById('salida').value=txt;
+function guardar(){ls(function(s){var n={};for(var k in nota)if(!vacio(nota[k]))n[k]=nota[k];s.setItem(KEY,JSON.stringify({s:sel,t:done,n:n,r:reab}))})}
+function visible(t){return t.checkVisibility?t.checkVisibility():t.getClientRects().length>0}
+function crecer(t){if(!visible(t))return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+function lineas(){
+  var out=[];
+  secs.forEach(function(el){
+    var c=el.getAttribute('data-code'),k=el.getAttribute('data-k'),e='',t=(nota[c]||'').replace(/\s*[\r\n]+\s*/g,' / ').replace(/\s+/g,' ').trim();
+    if(k==='t'){if(done[c])e='hecho'}else if(k==='q'&&sel[c]&&(!esYa(c)||reab[c]))e=sel[c];
+    if(e||t)out.push(c+(e?' '+e:'')+(t?' — '+t:''));
+  });
+  return out;
 }
-function guardar(){ls(function(s){s.setItem(KEY,JSON.stringify({s:sel,t:done}))})}
+var btn=document.getElementById('copiar'),aviso=document.getElementById('aviso'),sal=document.getElementById('salida'),barra=document.getElementById('barra');
+function medir(){try{wrap.style.setProperty('--barra',barra.offsetHeight+'px')}catch(e){}}
+function pintar(){
+  document.querySelectorAll('.p-opt').forEach(function(el){var q=el.getAttribute('data-q');var on=sel[q]===el.getAttribute('data-c')&&(!esYa(q)||reab[q]===true);el.setAttribute('data-on',on?'1':'0');var b=el.querySelector('.p-pick');b.setAttribute('aria-checked',on?'true':'false');b.textContent=on?'Elegida ✓':'Elijo '+el.getAttribute('data-q')+el.getAttribute('data-c')});
+  document.querySelectorAll('.p-tk').forEach(function(b){var on=done[b.getAttribute('data-t')]===true;b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Hecho ✓':'Ya lo hice'});
+  var tot=0,ans=0,ya=0,falta={},tf=0,dn=0;
+  secs.forEach(function(el){
+    var c=el.getAttribute('data-code'),k=el.getAttribute('data-k'),gr=el.getAttribute('data-g');
+    if(el.getAttribute('data-ya')){ya++;return}
+    if(k==='t'){if(done[c])dn++;else tf++;return}
+    tot++;if(sel[c]||!vacio(nota[c]))ans++;else falta[gr]=(falta[gr]||0)+1;
+  });
+  document.querySelectorAll('[data-gn]').forEach(function(s){var n=s.getAttribute('data-gn')==='t'?tf:(falta[s.getAttribute('data-gn')]||0);s.textContent=n?'faltan '+n:'al día'});
+  document.getElementById('cuenta').textContent=ans+' de '+tot+' preguntas respondidas · '+dn+' de '+TASKS.length+' tareas hechas'+(ya?' · '+ya+' ya contestadas':'');
+  var L=lineas();
+  document.getElementById('resumen').textContent=L.length?(L.length+' '+(L.length===1?'línea':'líneas')+' para copiar.'):'Todavía no hay nada para copiar.';
+  sal.value=L.join('\n');sal.style.height='auto';sal.style.height=Math.max(170,sal.scrollHeight+2)+'px';
+  btn.textContent='Copiar mis respuestas ('+L.length+')';
+  aviso.textContent='';
+  medir();
+}
 document.querySelectorAll('.p-opt').forEach(function(el){
-  el.querySelector('.p-pick').addEventListener('click',function(){sel[el.getAttribute('data-q')]=el.getAttribute('data-c');guardar();pintar()});
+  el.querySelector('.p-pick').addEventListener('click',function(){var q=el.getAttribute('data-q');sel[q]=el.getAttribute('data-c');if(esYa(q))reab[q]=true;guardar();pintar()});
 });
 document.querySelectorAll('.p-tk').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-t');if(done[k])delete done[k];else done[k]=true;guardar();pintar()})});
-var btn=document.getElementById('copiar'),aviso=document.getElementById('aviso'),sal=document.getElementById('salida');
-function seleccionado(){sal.focus();sal.select();try{sal.setSelectionRange(0,sal.value.length)}catch(e){}aviso.textContent='No se pudo copiar solo. El texto qued\u00f3 seleccionado: copialo con tu tel\u00e9fono.'}
+var cajas=[].slice.call(document.querySelectorAll('.p-nt'));
+cajas.forEach(function(t){
+  var c=t.getAttribute('data-n');if(nota[c])t.value=nota[c];crecer(t);
+  t.addEventListener('input',function(){nota[c]=t.value;crecer(t);guardar();pintar()});
+});
+[].slice.call(document.querySelectorAll('details')).forEach(function(d){d.addEventListener('toggle',function(){[].slice.call(d.querySelectorAll('.p-nt')).forEach(crecer)})});
+window.addEventListener('resize',function(){cajas.forEach(crecer);medir()});
+function seleccionado(){try{sal.scrollIntoView({block:'center'})}catch(e){}sal.focus();sal.select();try{sal.setSelectionRange(0,sal.value.length)}catch(e){}aviso.textContent='No se pudo copiar solo. El texto quedó seleccionado más arriba: copialo con tu teléfono.';medir()}
 btn.addEventListener('click',function(){
   var texto=sal.value,ok=false;
+  if(!texto){aviso.textContent='Todavía no hay nada para copiar.';medir();return}
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(texto).then(function(){aviso.textContent='Copiado. Pegalo en el chat.'},seleccionado);ok=true;
+      navigator.clipboard.writeText(texto).then(function(){aviso.textContent='Copiado. Pegalo en el chat.';medir()},seleccionado);ok=true;
     }
   }catch(e){ok=false}
   if(!ok)seleccionado();

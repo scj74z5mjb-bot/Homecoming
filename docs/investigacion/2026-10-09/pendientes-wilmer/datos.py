@@ -12,6 +12,7 @@ CM = PR + 'comentarios-wilmer-maqueta-O.md'
 AU = PR + 'auditoria-feedback.md'
 BV = 'docs/investigacion/2026-10-08/bienvenida-viva/maqueta-brief.md'
 AN = 'docs/investigacion/2026-10-08/bienvenida-viva/animacion-natural.md'
+LB = 'docs/DECISIONES.md'   # el libro de decisiones: manda sobre esta pagina
 
 MAQ_O = 'https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k'
 PAG_BV = 'https://claude.ai/artifact/9mEC5vMm1nsZdnXz6y2qKR'
@@ -110,10 +111,20 @@ ITEMS = [
   ops=[('a', 'aprobados', 'Se quedan: «falta 1 mes» / «faltan {n} meses» y los dos del lector.', False), ('b', 'otros', 'Los cambio: escribime cuáles.', False)],
   flag='Sin captura: no hace falta (son frases cortas).',
   src=[(ON, 'tres textos que hay que aprobar')]),
- dict(g='o', k='n', t='«Por semana» va en una página aparte',
-  ctx='La pregunta de «Por semana» (S1 gratis, S2 PRO) está en otra página, con sus opciones. La opción O2c que elegiste quedó en pausa hasta que elijas ahí.',
+ # contestadas (10 oct): quedan en la pagina, plegadas, con su respuesta (YA, abajo). No se borra nada: regla de ESTADO 7b.
+ dict(g='o', k='c', code='O2', t='«Por semana»: ¿con cuántos días se divide?',
+  ctx='Elegiste la O2c el 9 oct y quedó en pausa por la matemática. El 10 oct la reemplazaron S1b (gratis) y S2a (PRO). Lo que falta de «Por semana» se ve en su página.',
   enlace=('https://claude.ai/artifact/VptQwM7QvPCK7JunKUuxWV', 'Abrir «Por semana»'),
-  src=[(E, 'O2c en pausa'), (E, 'página de opciones «Por semana» en construcción')]),
+  ya=('10 oct', 'reemplazada por S1b (gratis) y S2a (PRO).', 'reemplazada por S1b (gratis) y S2a (PRO)'),
+  src=[(E, 'O2c en pausa'), (LB, '9 oct eligió 2c; en pausa por la matemática')]),
+ dict(g='o', k='c', code='S1', t='«Por semana» gratis: ¿qué cuenta y qué unidad?',
+  ctx='Elegiste S1b (1 por día). Del lado mío queda: pasarlo al spec primero y cambiar «hacia abajo a la centena» por «redondeado» (la cuenta sigue redondeando hacia abajo).',
+  ya=('10 oct', '«S1b · 1 por día».', 'S1b · 1 por día'),
+  src=[(LB, 'Lo de hacia abajo a la centena, apesta')]),
+ dict(g='o', k='c', code='S2', t='«Por semana» en el PRO, con lo gastado',
+  ctx='Elegiste S2a (2 con lo gastado). Del lado mío queda: rehacer la hoja con cajitas y menos texto, spec primero (cambia la matemática del PRO).',
+  ya=('10 oct', '«S2a · 2 con lo gastado».', 'S2a · 2 con lo gastado'),
+  src=[(LB, 'Rehacer la hoja de S2a con cajitas y menos texto')]),
  # ------------------------------------------------------------------ bienvenida
  dict(g='b', k='t', t='Contestar las 7 preguntas que siguen abiertas de la bienvenida',
   ctx='Ya contestaste la 6 (6b, el loop largo). Faltan la 1 (tamaño de la casa), 2 (el carrito), 3 (de noche), 4 (al tocar «Empezar»), 5 (el cielo), 7 (qué cosas pasan) y 8 (el carrito en toda la app). Están en su propia página, con las opciones animadas; ahí copiás tus respuestas y me las pegás.',
@@ -250,6 +261,14 @@ _k = [(v, c) for v, c in zip(VIEJAS, VIEJAS_COD) if c not in RESUELTAS]
 assert len(VIEJAS) - len(_k) == len(RESUELTAS), 'las resueltas tienen que ser las primeras de la lista'
 VIEJAS = [v for v, c in _k]; VIEJAS_COD = [c for v, c in _k]
 NOTA_RESUELTAS = '%d de las viejas ya estaban contestadas en el otro chat; están en docs/DECISIONES.md.' % len(RESUELTAS)
+
+# Preguntas de arriba que Wilmer ya contesto (por codigo): (fecha, su respuesta como se muestra, frase EXACTA del libro que la respalda).
+# Siguen en la pagina, plegadas; probar.py comprueba que el libro las tenga como «contestada» con esa frase.
+YA = {
+ 'W14': ('10 oct', '«que la bici este solo apoyada en la pared y que pase otro carro y se vaya en un hueco que está en la calle».', 'que la bici este solo apoyada en la pared y que pase otro carro y se vaya en un hueco que está en la calle'),
+ 'W17': ('10 oct', '«lo del codigo no dibuja es claude no sos el mejor haciendo imagenes, conectarse a figma o algun plugin o skill ayudaria o mejor seguir usando a gpt astra».', 'conectarse a figma o algun plugin o skill ayudaria o mejor seguir usando a gpt astra'),
+ 'W23': ('10 oct', '«w23 se arregla ya, es algo pequeño».', 'w23 se arregla ya, es algo pequeño'),
+}
 
 # tareas viejas (sin opciones; se marcan como hechas)
 TAREAS_VIEJAS = [

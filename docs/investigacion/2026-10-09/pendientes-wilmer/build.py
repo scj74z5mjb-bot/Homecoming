@@ -20,6 +20,7 @@ for it in D.ITEMS:
     elif it['k'] == 't':
         if 'code' not in it: tn += 1; it['code'] = f'T{tn}'
         T.append(it)
+for it in W: it['ya'] = D.YA.get(it['code'])   # contestadas: siguen en la pagina, plegadas
 VIEJAS = []
 for v, cod in zip(D.VIEJAS, D.VIEJAS_COD):   # codigos estables (no se renumeran al sacar las contestadas)
     ops = [('a', 'ya la contesté', 'Ya la contesté (decime cómo).', False)]
@@ -45,36 +46,55 @@ def opts(it, fila=False):
               f'<p class="p-desc">{H(d)}</p><button type="button" class="p-pick" role="radio" aria-checked="false">Elijo {it["code"]}{l}</button></div>')
     return s + '</div>'
 
+def caja(c, tarea=False):
+    rot = 'Una nota (opcional)' if tarea else 'En tus palabras (opcional)'
+    return (f'<div class="p-resp"><label class="p-lab" for="n-{c}">{rot}</label>'
+            f'<textarea class="p-nt" id="n-{c}" data-n="{c}" rows="2" autocomplete="off" placeholder="Escribí lo que quieras."></textarea></div>')
+
+def ya_html(it, titulo, cuerpo, k='q'):
+    # contestada: plegada, con la etiqueta y su respuesta en una linea; las opciones solo se ven al desplegar
+    fecha, resp, _ = it['ya']; c = it['code']
+    return (f'<details class="p-q p-ya" id="{c}" data-code="{c}" data-g="{it["g"]}" data-k="{k}" data-ya="1"><summary class="p-sum"><span class="p-qn">{c}</span>'
+            f'<span class="p-sumt">{titulo}<span class="p-tag ya">Contestada el {H(fecha)}</span><span class="p-r1">Tu respuesta: {H(resp)}</span></span></summary>'
+            f'<div class="p-ya-body">{cuerpo}</div></details>')
+
 def q_html(it):
     c = it['code']
-    s = f'<section class="p-q" id="{c}" aria-labelledby="{c}-h"><div class="p-qh"><span class="p-qn">{c}</span><h3 id="{c}-h" style="margin:0;font:700 1.2rem/1.25 var(--serif);letter-spacing:-.02em;overflow-wrap:anywhere">{H(it["t"])}</h3></div>'
-    s += f'<p class="p-ctx">{H(it["ctx"])}</p>'
+    h3 = f'<h3 id="{c}-h" class="p-sumh" style="font-size:1.2rem;letter-spacing:-.02em">{H(it["t"])}</h3>'
+    s = f'<p class="p-ctx">{H(it["ctx"])}</p>'
     if it.get('pasos'): s += f'<p class="p-pasos"><b>Para verlo:</b> {H(it["pasos"])}</p>'
     for k, cap in it.get('img', []): s += fig(k, cap)
     if it.get('rec'): s += f'<p class="p-nota">{H(it["rec"])}</p>'
     if it.get('flag'): s += f'<p class="p-flag">{H(it["flag"])}</p>'
-    s += opts(it) + src_html(it['src'])
-    return s + '</section>'
+    s += opts(it) + caja(c) + src_html(it['src'])
+    if it.get('ya'): return ya_html(it, h3, '<p class="p-nota">Si querés cambiarla, elegí otra opción o escribí en la caja.</p>' + s)
+    return (f'<section class="p-q" id="{c}" data-code="{c}" data-g="{it["g"]}" data-k="q" aria-labelledby="{c}-h"><div class="p-qh"><span class="p-qn">{c}</span>{h3}</div>' + s + '</section>')
 
 def v_html(it):
     c = it['code']
-    s = f'<section class="p-q p-v" id="{c}" aria-labelledby="{c}-h"><div class="p-qh"><span class="p-qn">{c}</span><h3 id="{c}-h" style="margin:0;font:700 1.05rem/1.3 var(--serif);overflow-wrap:anywhere">{H(it["t"])}<span class="p-fecha">{H(it["fecha"])}</span></h3></div>'
+    s = f'<section class="p-q p-v" id="{c}" data-code="{c}" data-g="v" data-k="q" aria-labelledby="{c}-h"><div class="p-qh"><span class="p-qn">{c}</span><h3 id="{c}-h" style="margin:0;font:700 1.05rem/1.3 var(--serif);overflow-wrap:anywhere">{H(it["t"])}<span class="p-fecha">{H(it["fecha"])}</span></h3></div>'
     s += f'<p class="p-ctx">{H(it["ctx"])}</p>'
     if it['rec']: s += f'<p class="p-nota">{H(it["rec"])}</p>'
-    s += opts(it, True) + src_html(it['src'])
+    s += opts(it, True) + caja(c) + src_html(it['src'])
     return s + '</section>'
+
+def c_html(it):
+    c = it['code']
+    h3 = f'<h3 id="{c}-h" class="p-sumh">{H(it["t"])}</h3>'
+    s = f'<p class="p-ctx">{H(it["ctx"])}</p>' + (f'<a class="p-link" href="{H(it["enlace"][0])}" target="_blank" rel="noopener">{H(it["enlace"][1])}</a>' if it.get('enlace') else '')
+    return ya_html(it, h3, s + caja(c) + src_html(it['src']), 'c')
 
 def n_html(it):
     return f'<section class="p-q"><div class="p-qh"><h3 style="margin:0;font:700 1.2rem/1.25 var(--serif)">{H(it["t"])}</h3></div><p class="p-ctx">{H(it["ctx"])}</p>' + (f'<a class="p-link" href="{H(it["enlace"][0])}" target="_blank" rel="noopener">{H(it["enlace"][1])}</a>' if it.get('enlace') else '') + src_html(it["src"]) + '</section>'
 
 def t_html(it):
     c = it['code']
-    s = f'<section class="p-q p-task" id="{c}"><div class="p-qh"><span class="p-qn">{c}</span><h3 style="margin:0;font:700 1.1rem/1.3 var(--serif);overflow-wrap:anywhere">{H(it["t"])}</h3></div><p class="p-ctx" style="margin:0">{H(it["ctx"])}</p>'
+    s = f'<section class="p-q p-task" id="{c}" data-code="{c}" data-g="{it["g"]}" data-k="t"><div class="p-qh"><span class="p-qn">{c}</span><h3 style="margin:0;font:700 1.1rem/1.3 var(--serif);overflow-wrap:anywhere">{H(it["t"])}</h3></div><p class="p-ctx" style="margin:0">{H(it["ctx"])}</p>'
     if it.get('donde'): s += f'<p class="p-pasos"><b>Dónde está el prompt:</b></p><p class="p-donde">{H(it["donde"])}</p>'
     if it.get('de'): s += f'<p class="p-nota">{H(it["de"])}</p>'
     for k, cap in it.get('img', []): s += fig(k, cap)
     if it.get('enlace'): s += f'<a class="p-link" href="{H(it["enlace"][0])}" target="_blank" rel="noopener">{H(it["enlace"][1])}</a>'
-    s += f'<button type="button" class="p-pick p-tk" data-t="{c}" aria-pressed="false">Ya lo hice</button>' + src_html(it['src']) + '</section>'
+    s += f'<button type="button" class="p-pick p-tk" data-t="{c}" aria-pressed="false">Ya lo hice</button>' + caja(c, True) + src_html(it['src']) + '</section>'
     return s
 
 def ascii_seguro(h):
@@ -90,14 +110,17 @@ def ascii_seguro(h):
 
 def construir():
     body = '<h2 class="p-sec" id="preguntas">Preguntas</h2><p class="p-gd">Elegís una opción. Cada una dice de dónde sale.</p>'
-    nav = ['<a href="#preguntas">Preguntas (%d)</a>' % len(W + VIEJAS), '<a href="#tareas">Tareas tuyas (%d)</a>' % len(T + TV), '<a href="#fin">Copiar</a>']
+    # indice: un enlace por grupo con cuantas faltan (el JS completa el numero al responder)
+    chip = lambda href, nom, g: f'<a href="{href}"><span>{H(nom)}</span><span class="p-chc" data-gn="{g}"></span></a>'
+    nav = []
     for gid, gn, gd in D.GRUPOS:
-        if any(i['g'] == gid and i['k'] in ('q', 'n') for i in D.ITEMS) or gid == 'v': nav.insert(-2, f'<a href="#g-{gid}">{H(gn.split(":")[0])}</a>')
+        if any(i['g'] == gid and i['k'] in ('q', 'n') for i in D.ITEMS) or gid == 'v': nav.append(chip(f'#g-{gid}', gn.split(':')[0], gid))
+    nav += [chip('#tareas', 'Tareas tuyas', 't'), '<a href="#fin"><span>Lo que se copia</span></a>']
     for gid, gn, gd in D.GRUPOS:
-        its = [i for i in D.ITEMS if i['g'] == gid and i['k'] in ('q', 'n')] + (VIEJAS if gid == 'v' else [])
+        its = [i for i in D.ITEMS if i['g'] == gid and i['k'] in ('q', 'n', 'c')] + (VIEJAS if gid == 'v' else [])
         if not its: continue
         body += f'<h3 class="p-gh" id="g-{gid}">{H(gn)}</h3>' + (f'<p class="p-gd">{H(gd)}</p>' if gd else '')
-        for i in its: body += {'q': q_html, 'n': n_html, 'v': v_html}[i['k']](i)
+        for i in its: body += {'q': q_html, 'n': n_html, 'v': v_html, 'c': c_html}[i['k']](i)
         if gid == 'v': body += f'<p class="p-gd">{H(D.NOTA_RESUELTAS)}</p>'
     body += '<h2 class="p-sec" id="tareas">Tareas tuyas</h2><p class="p-gd">Cosas que tenés que hacer vos. Tocá «Ya lo hice» cuando las hagas.</p>'
     for gid, gn, gd in D.GRUPOS:
@@ -105,13 +128,13 @@ def construir():
         if not its: continue
         body += f'<h3 class="p-gh">{H(gn)}</h3>' + ''.join(t_html(i) for i in its)
     body += '<div class="p-box"><b>Lo que no pude confirmar:</b><ul>' + ''.join(f'<li>{H(x)}</li>' for x in D.NO_CONFIRMADO) + '</ul></div>'
-    aviso = ('Cada pregunta trae su captura cuando hace falta, los pasos para verla y de qué documento sale. '
+    aviso = ('Las preguntas que ya contestaste (10 oct) quedan plegadas, con tu respuesta. Cada pregunta trae su captura cuando hace falta, los pasos para verla y de qué documento sale. '
              'Los pasos salen de las notas; no los probé en el enlace publicado. «Por semana» va en una página aparte.')
     t = open(f'{AQUI}/plantilla.html', encoding='utf-8').read()
     data = {i['code']: [o[0] for o in i['ops']] for i in W + VIEJAS}
-    names = {i['code'] + o[0]: o[1] for i in W + VIEJAS for o in i['ops']}
+    YAS = [i['code'] for i in D.ITEMS if i['k'] == 'c' or i.get('ya')]
     for marca, v in (('<!--@QUESTIONS@-->', body), ('<!--@NAV@-->', ''.join(nav)), ('<!--@AVISO@-->', H(aviso)),
-                     ('/*@DATA@*/', json.dumps(data)), ('/*@TASKS@*/', json.dumps([i['code'] for i in T + TV])), ('/*@NAMES@*/', json.dumps(names, ensure_ascii=False))):
+                     ('/*@DATA@*/', json.dumps(data)), ('/*@TASKS@*/', json.dumps([i['code'] for i in T + TV])), ('/*@YA@*/', json.dumps(YAS))):
         assert t.count(marca) == 1, marca
         t = t.replace(marca, v)
     t = ascii_seguro(t)
@@ -125,12 +148,13 @@ def lista_md():
     def ops(i): return ' / '.join(f'({o[0]}) {o[1]}' + (' [recomendada]' if o[3] else '') for o in i['ops'])
     def fu(i): return '; '.join(f'`{nf(f)}`: «{nq(q)}»' for f, q in i['src'])
     for gid, gn, gd in D.GRUPOS:
-        its = [i for i in D.ITEMS if i['g'] == gid and i['k'] in ('q', 'n')] + (VIEJAS if gid == 'v' else [])
+        its = [i for i in D.ITEMS if i['g'] == gid and i['k'] in ('q', 'n', 'c')] + (VIEJAS if gid == 'v' else [])
         if not its: continue
         L += [f'### {gn}', '']
         for i in its:
-            if i['k'] == 'n': L.append(f'- **(nota)** {i["t"]}: {i["enlace"][0]}. Fuente: {fu(i)}')
-            else: L.append(f'- **{i["code"]}** {i["t"]}{" (" + i["fecha"] + ")" if i.get("fecha") else ""} → {ops(i)}. Fuente: {fu(i)}' + (f' Aviso: {i["flag"]}' if i.get('flag') else ''))
+            if i['k'] == 'c': L.append(f'- **{i["code"]}** {i["t"]} (contestada el {i["ya"][0]}: {i["ya"][1]}) Fuente: {fu(i)}')
+            elif i['k'] == 'n': L.append(f'- **(nota)** {i["t"]}: {i["enlace"][0]}. Fuente: {fu(i)}')
+            else: L.append(f'- **{i["code"]}** {i["t"]}{" (" + i["fecha"] + ")" if i.get("fecha") else ""}{" (contestada el " + i["ya"][0] + ": " + i["ya"][1] + ")" if i.get("ya") else ""} → {ops(i)}. Fuente: {fu(i)}' + (f' Aviso: {i["flag"]}' if i.get('flag') else ''))
         if gid == 'v': L += ['', f'*{D.NOTA_RESUELTAS}*']
         L.append('')
     L += ['## Tareas tuyas', '']
