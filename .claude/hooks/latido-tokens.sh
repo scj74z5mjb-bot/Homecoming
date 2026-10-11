@@ -73,7 +73,7 @@ jq -n --arg a "$aviso" '{
   systemMessage: $a,
   hookSpecificOutput: {
     hookEventName: "UserPromptSubmit",
-    additionalContext: ("Aviso del latido de tokens. Wilmer no ve el aviso del sistema en el celular: decíselo en una línea al inicio de tu respuesta. Aviso: " + $a)
+    additionalContext: ("Aviso del latido de tokens. Wilmer no ve el aviso del sistema en el celular: decíselo en una línea al inicio de tu respuesta. Si el aviso es rojo, al terminar la tarea en curso seguí «Pase automático» de docs/ARRANQUE-CHAT-NUEVO.md. Aviso: " + $a)
   }
 }' 2>/dev/null
 exit 0

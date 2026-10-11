@@ -23,6 +23,7 @@
 - Usar siempre las guías de Anthropic para gastar menos tokens y escribir mejores encargos (Wilmer, 10 oct).
 - **Prompt Fixer** (plugin de la comunidad, Wilmer 11 oct: «Sí súmalo, el plugin»): antes de una tarea grande, usarlo para aclarar el pedido con pocas preguntas. Solo si está instalado (revisar con ListPlugins); para lo chico no se usa (gasta una vuelta más).
 - No ser complaciente: si algo rompe la matemática o lo decidido, decirlo antes, con el número. Llevar la contraria eligiendo la opción con más confianza, exponerla y discutirla.
+- **Pase automático:** si el latido da rojo (más de 500 mil tokens), terminar la tarea, cerrar y abrir el chat nuevo solo, según «Pase automático» de `docs/ARRANQUE-CHAT-NUEVO.md` (Wilmer, 11 oct).
 - «Cómo llegué aquí» corto; sesgos o conflictos solo si son pesados; en logística, una línea o nada (Wilmer, 10 oct).
 - Modelos (Wilmer, 10 oct, W53): «el director y organizador - fable / el que construye lo pesado y complejo - opus / y para programatico, repetitivo y código que luego opus va a revisar - sonnet». Haiku fuera. Esfuerzo xhigh si hay saldo. Según Anthropic (`docs/investigacion/2026-10-10/orquestacion-anthropic.md`): el director es el modelo del chat; el revisor arranca sin contexto y marca solo lo que rompe la corrección o lo pedido; un arreglo chico lo hace un solo agente.
 - **Prompts siempre en el chat, listos para copiar** (Wilmer: «dame los prompts siempre para copiar, soy vago y no voy al md si uso el gui»). Nunca solo la ruta del archivo.
