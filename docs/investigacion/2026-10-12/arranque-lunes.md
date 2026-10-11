@@ -15,6 +15,7 @@ Tu rama es `claude/investigacion-finerd` (si no estás en ella: `git fetch origi
 - **Esfuerzo:** xhigh para vos y para el grande; el rápido en xhigh cuando construye algo con matemática o diseño, y en high para lo mecánico.
 - **Decidí según la complejidad:** un arreglo chico lo hace un solo agente; varios agentes solo para lo grande (Anthropic: hasta 15 veces más tokens). Antes de lanzar algo grande, decí en una línea cuánto creés que cuesta y por qué vale.
 - **Revisión (regla 12):** el revisor arranca sin el contexto de quien hizo el trabajo, recibe lo entregado y los criterios, y marca solo lo que rompe la corrección o lo pedido. Prueba de humo que abra todas las pantallas. Cada prueba vista fallar.
+- **Prompt Fixer** (Wilmer, 11 oct: «Sí súmalo, el plugin»): si está instalado, usalo antes de cada tarea grande para aclarar el pedido; para lo chico, no.
 - **Encargos completos:** objetivo, archivos, formato de salida, límites y reglas repetidas (los agentes no ven esta conversación).
 - **Usá siempre las guías de Anthropic para gastar menos tokens y escribir mejores encargos** (Wilmer, 10 oct: «quiero que siempre uses las guías de anthropic para mejorar el uso de tokens y la mejor forma de promptear»). Resumen en `docs/investigacion/2026-10-10/guias-anthropic.md` cuando exista.
 
