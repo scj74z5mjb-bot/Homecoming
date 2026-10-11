@@ -15,6 +15,13 @@
 - **W23** (raya bajo el monto del recorrido): parche y prueba en `docs/investigacion/2026-10-10/w23-raya-recorrido/`; en la v7.60 la raya solo sale con una forma guardada vieja. Wilmer (10 oct): «maqueta, la raya se va con la etiqueta»: queda «Esto pagás al mes» sin raya. El parche se le pasa al otro chat; en la maqueta O, el lunes, poner esa etiqueta.
 - **La memoria no se cargaba** (hasta el 10 oct): el hook imprimía 270 KB y el sistema solo pasa 2,000 caracteres de vista previa si se pasa de 10,000. Arreglado con esta hoja.
 
+## Lo último (11 oct, cierre del chat viejo)
+- Latido de tokens (`.claude/hooks/latido-tokens.sh`, 24 pruebas): avisa en amarillo y rojo; en el celular Wilmer no ve el aviso del sistema, así que el chat se lo dice en una línea. En rojo, «Pase automático» de `docs/ARRANQUE-CHAT-NUEVO.md`.
+- Prompt Fixer: Wilmer quiere usarlo («Sí súmalo, el plugin»), pero **no está instalado**: el botón de instalar no le salió en el celular. Instalarlo desde claude.ai en una computadora.
+- Instrucciones personales nuevas de Wilmer (llevar la contraria con la opción de más confianza, «How I got here» corto, sin la línea de Sonnet): se las di para pegar en claude.ai; la prueba con Sonnet pasó con el texto nuevo y falló con el viejo.
+- Compu: Mac (Xcode), Mac mini o MacBook Air, 16 GB o más; GitHub Pro no urge (W54).
+- El chat viejo (`session_019RneYDSAYs98XyRqCZuzyd`) quedó cerrado el 11 oct; lo que sigue va en este chat de diseño.
+
 ## Programado
 - **Lunes 12 oct, 7:30 a. m. Costa Rica (media hora después del reinicio del límite):** el recordatorio `trig_01ETzjbMqttFRPWjSTF9LUAr` le escribe al **chat nuevo de diseño ya abierto** (`session_01Ji4mBPuEw9zsZC5VddVTLb`, «Homecoming · diseño · desde el lunes 12 oct», el más grande como modelo, rama `claude/investigacion-finerd`); su encargo es `docs/investigacion/2026-10-12/arranque-lunes.md`. Wilmer revisa antes que el esfuerzo de ese chat esté en xhigh. Este chat viejo ya no hace nada el lunes.
 - **Además el lunes (respuestas del 10 oct, `docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md`):** el resultado del día va en un resumen gráfico con caja para comentar cada cambio (W37); el más grande decide con la coordinación si se borra `docs/respaldo-auto/8abb48eb/` (W52); proponer en el spec el tipo de cambio diario del BCCR (X1; ojo: la app no tiene servidor propio salvo la función del respaldo); prompts de la casa con vecinos, calle, acera y cables, de lado y de frente (T1); mandarle al otro chat el parche W23, el hook de memoria y el espacio de más en «36 %» (N58-5).
