@@ -1,0 +1,159 @@
+{
+  "ejemplo": "Datos de ejemplo para probar el tablero. Cada tarjeta dice «Ejemplo». La siembra real la hace el chat Tablero en la base de la página.",
+  "meta": {
+    "tablero": {
+      "fecha": "2026-10-13T03:45:00Z",
+      "choque": ""
+    },
+    "camino": {
+      "versiones": [
+        {"v": "v7.60", "nombre": "Montos con miles", "estado": "en-curso"},
+        {"v": "v7.61", "nombre": "Tu plan", "estado": "falta"},
+        {"v": "v7.62", "nombre": "No perder datos", "estado": "falta"},
+        {"v": "v7.63", "nombre": "Piel", "estado": "falta"},
+        {"v": "v7.64", "nombre": "Pantallas", "estado": "falta"},
+        {"v": "v7.65", "nombre": "Textos", "estado": "falta"},
+        {"v": "v7.66", "nombre": "Tu mes", "estado": "falta"},
+        {"v": "v7.67", "nombre": "Ingreso sin día fijo", "estado": "falta"},
+        {"v": "v7.68", "nombre": "¿Ya pagaste?", "estado": "falta"},
+        {"v": "v7.69", "nombre": "Horas", "estado": "falta"},
+        {"v": "v7.70", "nombre": "PRO", "estado": "falta"},
+        {"v": "v7.72", "nombre": "Bienvenida viva", "estado": "falta"},
+        {"v": "v7.73", "nombre": "Dólares", "estado": "flexible"},
+        {"v": "v7.74", "nombre": "Lista para la beta", "estado": "falta"},
+        {"v": "Beta", "nombre": "Abre con 5 a 8 personas", "estado": "falta"}
+      ]
+    },
+    "chats": {
+      "chats": [
+        {"titulo": "Homecoming · Tablero (empezá aquí)", "para": "Qué falta, quién lleva qué y el camino a la beta."},
+        {"titulo": "Homecoming · App", "para": "La app: código, spec, versiones y beta-prueba."},
+        {"titulo": "Homecoming · Diseño", "para": "Maquetas, páginas de decisión, el libro y los prompts del arte."},
+        {"titulo": "Dudas de Claude Code", "para": "Tus dudas sobre Claude Code. No es de Homecoming."}
+      ]
+    }
+  },
+  "tarjetas": [
+    {
+      "id": "app-ej-pegar-montos",
+      "chat": "App",
+      "columna": "te-toca",
+      "orden": 10,
+      "titulo": "Ejemplo · Pegar un monto con céntimos",
+      "contexto": "Tarjeta de ejemplo para probar el tablero. Cuando pegás un monto con punto, la app mira cuántos números siguen al punto.",
+      "ejemplos": [
+        {"escribis": "1500.50", "queda": "1,500.50", "nota": "Dos números después del punto: céntimos."},
+        {"escribis": "1500.505", "queda": "1,500,505", "nota": "Tres números después del punto: miles."}
+      ],
+      "fotos": [
+        {"src": "/_blob/ejemplo-pegar-antes", "pie": "Ejemplo · El campo antes de pegar."},
+        {"src": "/_blob/ejemplo-pegar-despues", "pie": "Ejemplo · El campo después de pegar «1500.505»."}
+      ],
+      "pregunta": "¿Así está bien?",
+      "opciones": [
+        {"letra": "A", "texto": "Sí, así.", "recomendada": true, "porque": "Es la regla de los montos que ya aprobaste."},
+        {"letra": "B", "texto": "No: tres números después del punto también son céntimos."}
+      ],
+      "version": "v7.61",
+      "codigo": "M",
+      "fecha": "2026-10-13T03:10:00Z"
+    },
+    {
+      "id": "tab-ej-iphone",
+      "chat": "Tablero",
+      "columna": "te-toca",
+      "orden": 20,
+      "titulo": "Ejemplo · ¿Se ve bien este tablero en tu iPhone?",
+      "contexto": "Tarjeta de ejemplo. Mirá las pestañas, el camino de versiones y esta tarjeta, de día y de noche.",
+      "pregunta": "¿Cómo se ve?",
+      "opciones": [
+        {"letra": "A", "texto": "Bien: se lee y los botones responden.", "recomendada": true, "porque": "Si es A, el tablero queda así."},
+        {"letra": "B", "texto": "Algo se ve mal. Te lo cuento en la nota."}
+      ],
+      "fecha": "2026-10-13T03:20:00Z"
+    },
+    {
+      "id": "dis-ej-cambiar",
+      "chat": "Diseño",
+      "columna": "te-toca",
+      "orden": 30,
+      "titulo": "Ejemplo · Dónde va «Cambiar» en Tu plan",
+      "contexto": "Tarjeta de ejemplo. En la maqueta, «Cambiar» puede ir junto al título o debajo del número.",
+      "pregunta": "¿Dónde lo ponemos?",
+      "opciones": [
+        {"letra": "A", "texto": "Arriba, junto al título."},
+        {"letra": "B", "texto": "Abajo, después del número.", "recomendada": true, "porque": "Leés el número antes de cambiarlo."},
+        {"letra": "C", "texto": "En los dos lugares."}
+      ],
+      "enlace": {"url": "https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k", "texto": "Abrir la maqueta"},
+      "version": "v7.64",
+      "codigo": "PM6",
+      "fecha": "2026-10-13T03:25:00Z"
+    },
+    {
+      "id": "app-ej-resumen",
+      "chat": "App",
+      "columna": "te-toca",
+      "orden": 40,
+      "titulo": "Ejemplo · Leé el resumen del cierre de la v7.60",
+      "contexto": "Tarjeta de ejemplo sin pregunta: no tiene botones, solo la nota. Si algo no te cuadra, escribilo.",
+      "version": "v7.60",
+      "fecha": "2026-10-13T03:30:00Z"
+    },
+    {
+      "id": "app-ej-v761",
+      "chat": "App",
+      "columna": "construccion",
+      "orden": 10,
+      "titulo": "Ejemplo · v7.61 · Tu plan con dos frases",
+      "contexto": "Tarjeta de ejemplo. La fecha de fin queda quieta al pagar y el empate solo se muestra con el ahorro.",
+      "version": "v7.61",
+      "codigo": "PM14",
+      "fecha": "2026-10-13T02:00:00Z"
+    },
+    {
+      "id": "dis-ej-maqueta-p",
+      "chat": "Diseño",
+      "columna": "construccion",
+      "orden": 20,
+      "titulo": "Ejemplo · Maqueta del PRO",
+      "contexto": "Tarjeta de ejemplo. Diseño la arma con vos, paso por paso.",
+      "codigo": "PF2",
+      "fecha": "2026-10-13T01:00:00Z"
+    },
+    {
+      "id": "app-ej-v760-beta",
+      "chat": "App",
+      "columna": "iphone",
+      "orden": 10,
+      "titulo": "Ejemplo · v7.60 en beta-prueba: montos con miles",
+      "contexto": "Tarjeta de ejemplo. Escribí 520000 en cualquier monto: tiene que quedar 520,000 mientras escribís.",
+      "pregunta": "¿Lo probaste?",
+      "opciones": [
+        {"letra": "A", "texto": "Sí, todo bien."},
+        {"letra": "B", "texto": "Encontré algo. Te lo cuento en la nota."}
+      ],
+      "version": "v7.60",
+      "fecha": "2026-10-13T00:30:00Z"
+    },
+    {
+      "id": "tab-ej-archivar",
+      "chat": "Tablero",
+      "columna": "hecho",
+      "orden": 10,
+      "titulo": "Ejemplo · Chats viejos archivados",
+      "contexto": "Tarjeta de ejemplo. Quedan abiertos Tablero, App, Diseño y tus dudas de Claude Code.",
+      "fecha": "2026-10-12T21:00:00Z"
+    },
+    {
+      "id": "app-ej-reglas",
+      "chat": "App",
+      "columna": "hecho",
+      "orden": 20,
+      "titulo": "Ejemplo · Reglas de los montos: «Sí, todas»",
+      "contexto": "Tarjeta de ejemplo. Ya está en el spec.",
+      "codigo": "M",
+      "fecha": "2026-10-12T18:00:00Z"
+    }
+  ]
+}

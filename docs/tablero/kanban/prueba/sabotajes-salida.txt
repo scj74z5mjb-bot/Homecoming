@@ -1,0 +1,246 @@
+
+== S01 · no escribe en la base (finge que guardó)
+  FALLA K02-tocar-letra-escribe (0.4 s)  -> AssertionError: no se escribió el documento
+  FALLA K03-recarga-marca-letra (0.9 s)  -> AssertionError: la letra tiene que venir de la base
+  FALLA K04-nota-se-guarda (0.4 s)  -> KeyError: 'respuestas/app-ej-pegar-montos'
+  FALLA K14-dibuja-antes-de-conectar (0.4 s)  -> AssertionError: lo que tocó mientras conectaba le gana a la base
+  FALLA K17-sube-lo-que-quedo-sin-subir (0.6 s)  -> KeyError: 'respuestas/app-ej-pegar-montos'
+
+== S02 · textos con innerHTML
+  FALLA K11-copia-como-texto (0.6 s)  -> AssertionError: se ejecutó código que venía en los datos
+  FALLA K29-datos-malos-de-la-base (0.6 s)  -> AssertionError: se ejecutó código que venía en los datos
+
+== S03 · localStorage sin try/catch
+  FALLA K16-sin-localstorage (6.2 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+
+== S04 · no guarda la copia local
+  FALLA K06-falla-tarjeta-y-copia-local (1.1 s)  -> AssertionError: None
+  FALLA K17-sube-lo-que-quedo-sin-subir (0.4 s)  -> KeyError: 'app-ej-pegar-montos'
+
+== S05 · no muestra el aviso de «No se guardó»
+  FALLA K05-sin-base-aviso-y-copia (0.5 s)  -> AssertionError: en: assert guardado(p, ID_GUARDAR) == TXT_FALLA_TARJETA, guardado(p, ID_GUARDAR)
+  FALLA K06-falla-tarjeta-y-copia-local (0.8 s)  -> AssertionError: en: assert guardado(p, ID_GUARDAR) == TXT_FALLA_TARJETA
+
+== S06 · pide el portapapeles después de un await
+  FALLA K23-copiar-y-respaldo-manual (0.7 s)  -> AssertionError: writeText se llamó fuera de la tarea del clic
+
+== S07 · sin texto de respaldo manual
+  FALLA K23-copiar-y-respaldo-manual (7.0 s)  -> TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded. Call log:
+
+== S08 · foto de 900 px fija (desborda)
+  FALLA K08-sin-desborde (1.2 s)  -> AssertionError: desplazamiento horizontal a 320: {'w': 320, 'sw': 933, 'bw': 933, 'malos': ['IMG. 33..933', 'FIGCAPTION. 33..933', 'IMG. 33..933', 'FIGCAPTION. 33..933'], 'izq': 16, 'der': 16}
+
+== S09 · sin bloques oscuros
+  FALLA K09-tema-claro-oscuro (0.6 s)  -> AssertionError: {'light': {'bg': 'rgb(246, 241, 231)', 'fg': 'rgb(37, 43, 58)', 'card': 'rgb(251, 248, 241)', 'cs': 'light'}, 'dark': {'bg': 'rgb(246, 241, 231)', 'fg': 'rgb(37, 43, 58)', 'card': 'rgb(251, 248, 241)', 'cs': 'light'}}
+  FALLA K18-contrato-del-visor (0.0 s)  -> ValueError: substring not found
+  PASA  K33-dia-y-noche (0.5 s)
+
+== S10 · sin cola: escrituras a la vez
+  FALLA K13-escrituras-ordenadas (0.6 s)  -> AssertionError: ['dos escrituras a la vez en respuestas/app-ej-pegar-montos', 'dos escrituras a la vez en respuestas/app-ej-pegar-montos']
+
+== S11 · escribe aunque no cambie nada
+  FALLA K13-escrituras-ordenadas (0.7 s)  -> AssertionError: ['A', 'A']
+
+== S12 · no revisa que use('db') dé null
+  FALLA K05-sin-base-aviso-y-copia (6.3 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+  FALLA K30-sin-base-se-ve-la-copia (6.2 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+
+== S13 · dibuja solo cuando use() contesta
+  FALLA K14-dibuja-antes-de-conectar (6.2 s)  -> TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded. Call log:
+
+== S14 · botones de 30 px
+  FALLA K20-botones-44 (0.4 s)  -> AssertionError: botones o campos de menos de 44 px a 320: [['BUTTON.btn btn-sec', 30, 152.5], ['BUTTON.btn btn-sec', 30, 152.5], ['BUTTON.btn btn-sec', 30, 152.5], ['BUTTON.btn btn-sec', 30, 152.5], ['BUTTON.btn btn-pri', 30, 288]]
+
+== S15 · sin anillo de foco
+  FALLA K21-foco-visible (0.4 s)  -> AssertionError: {'tag': 'DIV', 'id': 'paradas-caja', 'clase': 'paradas-caja', 'visible': True, 'estilo': 'none', 'ancho': 0}
+  FALLA K32-pestanas-con-teclado (0.4 s)  -> AssertionError: en: assert pg.locator("#tab-hecho").evaluate("e => e.matches(':focus-visible') && parseFloat(getComputedStyle(e).outlineWidth) >= 2")
+
+== S16 · no respeta reduced-motion
+  FALLA K22-reducir-movimiento (0.7 s)  -> AssertionError: ['0.15s, 0.15s, 0.15s', '0.15s, 0.15s, 0.15s', '0.15s, 0.15s, 0.15s', '0.15s, 0.15s, 0.15s', '0.15s, 0.15s', '0.15s, 0.15s', '0.15s, 0.15s', '0.15s, 0.15s', '0.15s', '0.15s, 0.15s', '0.15s, 0.15s', '0.15s, 0.15s', '0.15s, 0.15s', '0.15s, 0.15s', '0.15s', '0.15
+
+== S17 · reintenta con cualquier error
+  FALLA K07-sin-reintento-si-no-sirve (2.1 s)  -> AssertionError: 2
+
+== S18 · ignora user.can('data.write') = false
+  FALLA K15-sin-permiso-de-escribir (6.3 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+
+== S19 · acepta cualquier letra que venga de respuestas/
+  FALLA K24-respuestas-raras-de-la-base (1.1 s)  -> AssertionError: {'letra': 'Z', 'nota': 'una nota', 'fecha': '2026-10-12T21:38:13.613Z', 'titulo': 'Ejemplo · ¿Se ve bien este tablero en tu iPhone?'}
+
+== S20 · orden al revés dentro de la columna
+  FALLA K01-estructura (0.5 s)  -> AssertionError: ('te-toca', ['app-ej-resumen', 'dis-ej-cambiar', 'tab-ej-iphone', 'app-ej-pegar-montos'])
+  FALLA K26-orden-y-contestadas (0.3 s)  -> AssertionError: ['app-ej-pegar-montos', 'tab-ej-iphone']
+
+== S21 · foto rota sin aviso
+  FALLA K12-foto-que-no-carga (1.0 s)  -> AssertionError: la imagen rota sigue visible
+
+== S22 · con doctype y alert()
+  FALLA K18-contrato-del-visor (0.0 s)  -> AssertionError: <!doctype html><title>Tablero de Homecoming</title> <style>
+
+== S23 · armar.py sin escapar «<»
+  FALLA K11-copia-como-texto (6.2 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+  FALLA K19-armar (0.0 s)  -> JSONDecodeError: Unterminated string starting at: line 1 column 1463 (char 1462)
+
+== S24 · separador distinto en la copia
+  FALLA K05-sin-base-aviso-y-copia (0.6 s)  -> AssertionError: Tablero de Homecoming (2026-10-12) - app-ej-pegar-montos - A - una nota con dos líneas
+  FALLA K23-copiar-y-respaldo-manual (0.4 s)  -> AssertionError: Tablero de Homecoming (2026-10-12) - app-ej-pegar-montos - A
+
+== S25 · «Te toca» cuenta todas, no las que faltan
+  FALLA K25-columnas-y-numero (0.5 s)  -> AssertionError: ['Te toca · 4', 'En construcción · 2', 'Para mirar en el iPhone · 1', 'Hecho · 2']
+  FALLA K26-orden-y-contestadas (0.3 s)  -> AssertionError: en: assert pestanas(p)[0] == "Te toca · 2"
+
+== S26 · llama algo que no existe en db
+  FALLA K02-tocar-letra-escribe (0.4 s)  -> AssertionError: el falso vio llamadas fuera del contrato: ['db.leerTodo no existe en el contrato']
+  FALLA K10-consola-limpia (1.7 s)  -> AssertionError: el falso vio llamadas fuera del contrato: ['db.leerTodo no existe en el contrato']
+
+== S27 · la línea de arriba no avisa de la falla
+  FALLA K06-falla-tarjeta-y-copia-local (0.9 s)  -> AssertionError: en: assert p.page.locator("#estado-guardado").get_attribute("data-estado") == "falla"
+
+== S28 · lo tocado antes de conectar se pierde
+  FALLA K14-dibuja-antes-de-conectar (0.3 s)  -> AssertionError: en: assert guardado(p, ID_GUARDAR) == "Guardando…", guardado(p, ID_GUARDAR)
+
+== S29 · la base pisa lo tocado mientras conectaba
+  FALLA K14-dibuja-antes-de-conectar (0.4 s)  -> AssertionError: lo que tocó mientras conectaba le gana a la base
+
+== S30 · no sube lo que quedó sin subir
+  FALLA K17-sube-lo-que-quedo-sin-subir (2.1 s)  -> AssertionError: en: assert R.db["respuestas/" + ID_GUARDAR]["letra"] == "A" and presionado(q3, ID_GUARDAR, "A") == "true"
+
+== S31 · «Guardar nota» lanza un error
+  FALLA K04-nota-se-guarda (6.4 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+  FALLA K10-consola-limpia (6.6 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+
+== S32 · lee las tarjetas una vez (sin onSnapshot)
+  FALLA K27-tarjeta-nueva-en-vivo (6.4 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+  FALLA K28-tarjeta-se-mueve (6.2 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+
+== S33 · se suscribe otra vez en cada pintado
+  FALLA K10-consola-limpia (1.8 s)  -> AssertionError: ['tarjetas', 'meta/tablero', 'meta/camino', 'meta/chats', 'tarjetas', 'tarjetas']
+  FALLA K27-tarjeta-nueva-en-vivo (0.7 s)  -> AssertionError: se suscribe una vez por cosa: ['tarjetas', 'meta/tablero', 'meta/camino', 'meta/chats', 'tarjetas', 'tarjetas', 'tarjetas', 'tarjetas']
+
+== S34 · las contestadas no bajan
+  FALLA K26-orden-y-contestadas (0.3 s)  -> AssertionError: ['tab-ej-iphone', 'dis-ej-cambiar', 'app-ej-resumen', 'app-ej-pegar-montos']
+
+== S35 · la tarjeta salta apenas la contestás
+  FALLA K26-orden-y-contestadas (0.6 s)  -> AssertionError: ['app-ej-pegar-montos']
+
+== S36 · acepta una columna inventada (la manda a «Te toca»)
+  FALLA K29-datos-malos-de-la-base (0.7 s)  -> AssertionError: app-columna-rara tenía que ignorarse
+
+== S37 · enlace sin revisar
+  FALLA K29-datos-malos-de-la-base (0.7 s)  -> AssertionError: app-enlace-js: un enlace que no es https:// limpio no se pone
+
+== S38 · foto sin revisar el src
+  FALLA K29-datos-malos-de-la-base (0.7 s)  -> AssertionError: ['http://otro.sitio/x.png', '//otro.sitio/x.png', 'data:image/png;base64,iVBORw0KGgo=', 'javascript:window.__xss=6', '/_blob/foto-buena', 'fotos/relativa.png']
+
+== S39 · sin base no se ve la copia
+  FALLA K05-sin-base-aviso-y-copia (0.3 s)  -> AssertionError: Al día: sin fecha todavía
+  FALLA K30-sin-base-se-ve-la-copia (0.2 s)  -> AssertionError: en: assert al_dia(p) == COPIA_DEL + " Aquí la base no está disponible."
+
+== S40 · sin tope: la base que no contesta deja «Buscando…» para siempre
+  FALLA K30-sin-base-se-ve-la-copia (14.9 s)  -> TimeoutError: Page.wait_for_function: Timeout 14000ms exceeded.
+
+== S41 · una entrega vacía de la caché borra la copia
+  FALLA K30-sin-base-se-ve-la-copia (13.5 s)  -> AssertionError: la entrega de caché vacía no borra la copia
+
+== S42 · base vacía sin explicación
+  FALLA K30-sin-base-se-ve-la-copia (13.0 s)  -> AssertionError: en: assert s.page.locator("#sin-tarjetas").is_visible()
+
+== S43 · la tira con ancho fijo (desborda a 320)
+  FALLA K08-sin-desborde (1.1 s)  -> AssertionError: desplazamiento horizontal a 320: {'w': 320, 'sw': 616, 'bw': 616, 'malos': ['DIV.sec-cab 16..616', 'P.resumen 274..616', 'DIV.tira 16..616', 'SPAN.seg 298..336', 'SPAN.seg 338..376', 'SPAN.seg 378..416'], 'izq': 16, 'der': 16}
+  FALLA K31-camino-a-320 (0.3 s)  -> AssertionError: {'tl': 16, 'tr': 616, 'segs': [[16, 54, 38], [56, 94, 38], [96, 134, 38], [136, 174, 38], [176, 214, 38], [216, 254, 38], [256, 294, 38], [296, 334, 38], [336, 376, 40], [378, 416, 38], [418, 456, 38], [458, 496, 38], [498, 536, 38], [538, 576, 38], [578, 616,
+
+== S44 · las paradas sin caja propia (mueven la página)
+  FALLA K08-sin-desborde (1.1 s)  -> AssertionError: desplazamiento horizontal a 320: {'w': 320, 'sw': 1760, 'bw': 1760, 'malos': ['DIV.sec-cab 16..1760', 'P.resumen 1418..1760', 'DIV.tira 16..1760', 'SPAN.seg 251..365', 'SPAN.seg 367..481', 'SPAN.seg 483..597'], 'izq': 16, 'der': 16}
+  FALLA K31-camino-a-320 (0.3 s)  -> AssertionError: {'tl': 16, 'tr': 1760, 'segs': [[16, 130.265625, 114.265625], [132.265625, 246.53125, 114.265625], [248.53125, 362.796875, 114.265625], [364.796875, 479.0625, 114.265625], [481.0625, 595.328125, 114.265625], [597.328125, 711.59375, 114.265625], [713.59375, 827
+
+== S45 · la caja no lleva a la parada de ahora
+  FALLA K31-camino-a-320 (0.3 s)  -> AssertionError: la parada de ahora tiene que verse: {'tl': 16, 'tr': 304, 'segs': [[16, 33.203125, 17.203125], [35.203125, 52.40625, 17.203125], [54.40625, 71.609375, 17.203125], [73.609375, 90.8125, 17.203125], [92.8125, 110.015625, 17.203125], [112.015625, 129.21875, 17.203
+
+== S46 · pestañas sin flechas
+  FALLA K32-pestanas-con-teclado (0.4 s)  -> AssertionError: [['tab-te-toca', 0, True]]
+
+== S47 · no recuerda la pestaña
+  FALLA K32-pestanas-con-teclado (0.7 s)  -> AssertionError: la pestaña elegida se recuerda
+
+== S48 · Diseño con el color de App
+  FALLA K33-dia-y-noche (0.3 s)  -> AssertionError: light: cada chat con su color: {'app': ['rgb(219, 229, 241)', 'rgb(48, 77, 181)'], 'dis': ['rgb(219, 229, 241)', 'rgb(241, 179, 140)'], 'tab': ['rgb(225, 235, 230)', 'rgb(40, 95, 85)']}
+
+== S49 · texto tenue de noche
+  FALLA K18-contrato-del-visor (0.0 s)  -> AssertionError: ('--muted', '#5A6275', '#5A6275')
+  FALLA K33-dia-y-noche (0.6 s)  -> AssertionError: dark: contraste bajo {'.al-dia': 2.51, '#camino-resumen': 2.51, '.parada .e': 2.51, '.lista-chats .para': 2.51, '.contexto': 2.23, '.datos': 2.23, '.porque': 2.23}
+
+== S50 · el choque no sale
+  FALLA K11-copia-como-texto (0.7 s)  -> AssertionError: en: assert malo in (pg.locator("#choque-texto").text_content() or "") and pg.locator("#choque").is_visible()
+  FALLA K34-choque (0.3 s)  -> AssertionError: en: assert pg.locator("#choque").is_visible()
+
+== S51 · la copia no se ve mientras conecta
+  FALLA K14-dibuja-antes-de-conectar (6.2 s)  -> TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded. Call log:
+  FALLA K30-sin-base-se-ve-la-copia (0.3 s)  -> AssertionError: en: assert p.page.locator("article.tarjeta").count() == len(TS)
+
+== S52 · a 900 px las columnas siguen una debajo de otra
+  FALLA K25-columnas-y-numero (1.2 s)  -> AssertionError: las cuatro columnas arrancan a la misma altura
+
+== S53 · la fecha en UTC, no en hora de Costa Rica
+  FALLA K01-estructura (0.3 s)  -> AssertionError: Al día: 13 oct, 3:45 a. m.
+  FALLA K27-tarjeta-nueva-en-vivo (6.5 s)  -> TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+
+== S54 · letras de la A a la Z
+  PASA  K24-respuestas-raras-de-la-base (1.0 s)
+  FALLA K29-datos-malos-de-la-base (0.6 s)  -> AssertionError: ['Z', 'A', 'B']
+
+== S55 · acepta tarjetas sin título
+  FALLA K29-datos-malos-de-la-base (0.8 s)  -> AssertionError: app-sin-titulo tenía que ignorarse
+
+== S56 · rehace todas las tarjetas en cada entrega (se pierde lo que escribís)
+  FALLA K28-tarjeta-se-mueve (0.5 s)  -> AssertionError: lo que escribías no se pierde
+
+== S57 · Te toca no está primero al abrir
+  FALLA K01-estructura (0.3 s)  -> AssertionError: se abre en «Te toca»
+  FALLA K32-pestanas-con-teclado (0.2 s)  -> AssertionError: [['tab-te-toca', 0, True]]
+
+== S58 · el camino dibuja igual los cuatro estados
+  FALLA K31-camino-a-320 (0.4 s)  -> AssertionError: cada estado se dibuja distinto: {'hecha|rgb(37, 43, 58)|solid', 'falta|rgb(251, 248, 241)|solid', 'flexible|rgb(251, 248, 241)|solid', 'en-curso|rgb(241, 179, 140)|solid'}
+
+== S59 · sin tope de tiempo para el visor
+  FALLA K35-visor-que-no-contesta (13.2 s)  -> TimeoutError: Page.wait_for_function: Timeout 12000ms exceeded.
+
+== S60 · si no pudo leer las respuestas, no sube lo pendiente
+  FALLA K35-visor-que-no-contesta (4.6 s)  -> TimeoutError: Page.wait_for_function: Timeout 4000ms exceeded.
+
+== Qué casos se vieron fallar
+  K01-estructura: falla con S20, S53, S57
+  K02-tocar-letra-escribe: falla con S01, S26
+  K03-recarga-marca-letra: falla con S01
+  K04-nota-se-guarda: falla con S01, S31
+  K05-sin-base-aviso-y-copia: falla con S05, S12, S24, S39
+  K06-falla-tarjeta-y-copia-local: falla con S04, S05, S27
+  K07-sin-reintento-si-no-sirve: falla con S17
+  K08-sin-desborde: falla con S08, S43, S44
+  K09-tema-claro-oscuro: falla con S09
+  K10-consola-limpia: falla con S26, S31, S33
+  K11-copia-como-texto: falla con S02, S23, S50
+  K12-foto-que-no-carga: falla con S21
+  K13-escrituras-ordenadas: falla con S10, S11
+  K14-dibuja-antes-de-conectar: falla con S01, S13, S28, S29, S51
+  K15-sin-permiso-de-escribir: falla con S18
+  K16-sin-localstorage: falla con S03
+  K17-sube-lo-que-quedo-sin-subir: falla con S01, S04, S30
+  K18-contrato-del-visor: falla con S09, S22, S49
+  K19-armar: falla con S23
+  K20-botones-44: falla con S14
+  K21-foco-visible: falla con S15
+  K22-reducir-movimiento: falla con S16
+  K23-copiar-y-respaldo-manual: falla con S06, S07, S24
+  K24-respuestas-raras-de-la-base: falla con S19
+  K25-columnas-y-numero: falla con S25, S52
+  K26-orden-y-contestadas: falla con S20, S25, S34, S35
+  K27-tarjeta-nueva-en-vivo: falla con S32, S33, S53
+  K28-tarjeta-se-mueve: falla con S32, S56
+  K29-datos-malos-de-la-base: falla con S02, S36, S37, S38, S54, S55
+  K30-sin-base-se-ve-la-copia: falla con S12, S39, S40, S41, S42, S51
+  K31-camino-a-320: falla con S43, S44, S45, S58
+  K32-pestanas-con-teclado: falla con S15, S46, S47, S57
+  K33-dia-y-noche: falla con S48, S49
+  K34-choque: falla con S50
+  K35-visor-que-no-contesta: falla con S59, S60
+salida: 0

@@ -1,0 +1,5 @@
+# Lo que crea la prueba al correr; no se sube.
+__pycache__/
+prueba/relleno/
+prueba/saboteadas/
+prueba/xss/
