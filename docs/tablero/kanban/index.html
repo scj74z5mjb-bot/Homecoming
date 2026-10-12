@@ -264,6 +264,7 @@ transition: background-color .15s, border-color .15s;
 <h2 id="h-choque">Choque entre chats</h2>
 <p id="choque-texto"></p>
 </section>
+<p class="estado-guardado" id="aviso-tarjetas" role="status" data-estado="falla" hidden></p>
 <section class="camino" aria-labelledby="h-camino">
 <div class="sec-cab">
 <h2 id="h-camino">El camino a la beta</h2>
@@ -365,7 +366,9 @@ todoContestado: 'No te queda nada por contestar.',
 buscando: 'Buscando lo de hoy…',
 sinBase: 'Aquí la base no está disponible.',
 fallaBase: 'La base no respondió.',
-cortada: 'La base dejó de contestar: volvé a abrir la página para ver lo nuevo.'
+cortada: 'La base dejó de contestar: volvé a abrir la página para ver lo nuevo.',
+malaUna: '1 tarjeta no se pudo leer. Tablero la revisa.',
+malasVarias: ' tarjetas no se pudieron leer. Tablero las revisa.'
 };
 function $(id) { return document.getElementById(id); }
 function el(tag, clase, texto) {
@@ -521,7 +524,7 @@ function guardarPestana(p) {
 try { localStorage.setItem(LS_PESTANA, p); } catch (x) {  }
 }
 var COPIA = leerCopia();
-var S = { conn: 'conectando', db: null, fuente: 'copia', cortada: false };
+var S = { conn: 'conectando', db: null, fuente: 'copia', cortada: false, malas: 0 };
 var M = { tablero: COPIA.tablero, camino: COPIA.camino, chats: COPIA.chats };
 var MB = { tablero: undefined };
 var T = COPIA.tarjetas;
@@ -808,6 +811,11 @@ var tab = deLaBase() ? MB.tablero : M.tablero;
 var choque = (tab && tab.choque) || '';
 $('choque').hidden = !choque;
 $('choque-texto').textContent = choque;
+var nm = deLaBase() ? S.malas : 0;
+var aviso = $('aviso-tarjetas');
+var txt = nm < 1 ? '' : (nm === 1 ? TXT.malaUna : nm + TXT.malasVarias);
+aviso.hidden = nm < 1;
+if (aviso.textContent !== txt) { aviso.textContent = txt; }
 }
 function pintarCamino() {
 var vs = (M.camino && M.camino.versiones) || [];
@@ -966,13 +974,15 @@ pintarEstado();
 }
 }
 function recibirTarjetas(snap) {
-var lista = [], vistos = {};
+var lista = [], vistos = {}, malas = 0;
 snap.docs.forEach(function (d) {
 var t = limpiarTarjeta(d.data(), d.id);
 if (t && !vistos[t.id]) { vistos[t.id] = true; lista.push(t); }
+else { malas++; }
 });
 if (!lista.length && snap.metadata && snap.metadata.fromCache && !deLaBase()) { return; }
 T = lista;
+S.malas = malas;
 S.fuente = lista.length ? 'base' : 'vacia';
 pintarCabecera();
 pintarColumnas();

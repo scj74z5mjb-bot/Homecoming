@@ -1656,6 +1656,115 @@ def k39(R):
     p.fin(); q.fin()
 
 
+def aviso_malas(p):
+    """La línea de «tarjetas que no se pudieron leer»: None si la página ni la tiene; si no, si se ve y qué dice."""
+    return p.page.evaluate("""() => { const n = document.getElementById('aviso-tarjetas');
+      return n ? { visible: !n.hidden && n.getClientRects().length > 0, texto: n.textContent } : null; }""")
+
+
+def esperar_aviso(p, texto):
+    """Espera la línea con ese texto (None: que no se vea). Si no llega, el error dice cómo estaba."""
+    try:
+        p.page.wait_for_function(
+            """t => { const n = document.getElementById('aviso-tarjetas'); const ve = !!n && !n.hidden && n.getClientRects().length > 0;
+              return t === null ? !ve : (ve && n.textContent === t); }""", arg=texto, timeout=4000)
+    except Exception:
+        raise AssertionError(f"la línea tenía que decir {texto!r} y está así: {aviso_malas(p)}")
+
+
+@caso("K40-tarjetas-que-no-se-pudieron-leer", "una tarjeta de la base que no se puede leer no desaparece en silencio: una línea arriba las cuenta y se va en vivo cuando se arreglan o se borran")
+def k40(R):
+    buena = tarjeta_nueva("app-k40-buena", orden=1, titulo="Prueba · la buena")
+    sin_enie = tarjeta_nueva("dis-k40-sin-enie", chat="Diseno", titulo="Prueba · chat sin ñ")
+    col_mala = tarjeta_nueva("app-k40-columna", columna="te toca", titulo="Prueba · columna con espacio")
+    id_malo = tarjeta_nueva("app-v7.61-x", titulo="Prueba · id con punto")
+    todas = (buena, sin_enie, col_mala, id_malo)
+    TRES = "3 tarjetas no se pudieron leer. Tablero las revisa."
+    # Tres malas y una buena: la buena sale, las malas no, y la línea las cuenta.
+    sembrar(R)
+    for t in todas:
+        R.db["tarjetas/" + t["id"]] = t
+    p = abrir(R)
+    pg = p.page
+    pg.evaluate("window.__marca = 'misma página'")
+    esperar_aviso(p, TRES)
+    assert tarjeta(p, buena["id"]).count() == 1, "la buena sale"
+    for t in (sin_enie, col_mala, id_malo):
+        assert tarjeta(p, t["id"]).count() == 0, f"{t['id']} no se puede leer: no sale"
+    assert pg.locator("article.tarjeta").count() == len(TS) + 1
+    assert pg.locator("#sin-tarjetas").is_hidden()
+    y = pg.evaluate("() => ['#al-dia', '#aviso-tarjetas', '#h-camino', '#pestanas'].map(s => document.querySelector(s).getBoundingClientRect().top)")
+    assert y == sorted(y), f"la línea va arriba, antes del camino: {y}"
+    assert pg.locator("#aviso-tarjetas").get_attribute("role") == "status"
+    # En vivo y sin recargar: arreglar baja la cuenta (y la tarjeta aparece); con una sola, singular; borrar la última la quita.
+    R.db["tarjetas/" + sin_enie["id"]] = dict(sin_enie, chat="Diseño")
+    esperar_aviso(p, "2 tarjetas no se pudieron leer. Tablero las revisa.")
+    pg.wait_for_selector(f'article[data-id="{sin_enie["id"]}"]')
+    R.db["tarjetas/" + col_mala["id"]] = dict(col_mala, columna="construccion")
+    esperar_aviso(p, "1 tarjeta no se pudo leer. Tablero la revisa.")
+    pg.wait_for_selector(f'#lista-construccion > article[data-id="{col_mala["id"]}"]', state="attached")   # su pestaña no está abierta
+    with R.est.lock:
+        del R.db["tarjetas/" + id_malo["id"]]
+    esperar_aviso(p, None)
+    assert pg.evaluate("window.__marca") == "misma página", "no tiene que recargar"
+    assert pg.locator("article.tarjeta").count() == len(TS) + 3
+    p.fin()
+    # Mientras la base no contesta se ve la copia y la línea no sale (la copia la revisa armar.py).
+    R.reset()
+    sembrar(R)
+    for t in todas:
+        R.db["tarjetas/" + t["id"]] = t
+    c = abrir(R, snap="error", fuente="copia-falla")
+    assert aviso_malas(c) is not None and not aviso_malas(c)["visible"], aviso_malas(c)
+    assert c.page.locator("article.tarjeta").count() == len(TS)
+    c.fin()
+    # A 320 px, de día y de noche: sin desplazamiento horizontal, con el margen de 16 px y legible.
+    CONTRASTE = CONTRASTE_JS.replace("'#estado-guardado'];", "'#estado-guardado', '#aviso-tarjetas'];")
+    assert CONTRASTE != CONTRASTE_JS
+    for esquema in ("light", "dark"):
+        R.reset()
+        sembrar(R, choque="Ejemplo · App y Diseño anotaron cosas distintas.")
+        for t in todas:
+            R.db["tarjetas/" + t["id"]] = t
+        q = abrir(R, ancho=320, alto=700, esquema=esquema)
+        esperar_aviso(q, TRES)
+        medir_desborde(q, 320)
+        res = q.page.evaluate(CONTRASTE)
+        assert res["r"]["#aviso-tarjetas"] is not None and res["r"]["#aviso-tarjetas"] >= 4.5, (esquema, res["r"]["#aviso-tarjetas"])
+        y = q.page.evaluate("() => ['#choque', '#aviso-tarjetas', '#h-camino'].map(s => document.querySelector(s).getBoundingClientRect().top)")
+        assert y == sorted(y), f"{esquema}: el choque va primero y la línea después, antes del camino: {y}"
+        q.fin()
+        R.cerrar_contextos()
+    # Si son todas malas la página sigue diciendo que no hay tarjetas, y además sale la línea (de dos cifras).
+    R.reset()
+    vacio = json.loads(json.dumps(DATOS))
+    vacio["tarjetas"] = []
+    sembrar(R, vacio)
+    for i in range(12):
+        R.db[f"tarjetas/app-k40-mala-{i:02d}"] = tarjeta_nueva(f"app-k40-mala-{i:02d}", columna="mañana")
+    s = abrir(R, fuente="vacia")
+    esperar_aviso(s, "12 tarjetas no se pudieron leer. Tablero las revisa.")
+    assert s.page.locator("article.tarjeta").count() == 0
+    assert s.page.locator("#sin-tarjetas").is_visible() and "Todavía no hay tarjetas" in s.page.locator("#sin-tarjetas").text_content()
+    for i in range(12):
+        R.db[f"tarjetas/app-k40-mala-{i:02d}"] = tarjeta_nueva(f"app-k40-mala-{i:02d}", columna="hecho")
+    esperar_aviso(s, None)
+    s.page.wait_for_function("() => document.getElementById('sin-tarjetas').hidden && document.querySelectorAll('article.tarjeta').length === 12")
+    s.fin()
+    # Un id con el nombre de algo interno (__proto__, constructor) se descarta y se cuenta; no rompe nada.
+    R.reset()
+    sembrar(R)
+    R.db["tarjetas/" + buena["id"]] = buena
+    R.db["tarjetas/__proto__"] = tarjeta_nueva("__proto__", titulo="Prueba · id __proto__")
+    R.db["tarjetas/constructor"] = tarjeta_nueva("constructor", titulo="Prueba · id constructor")
+    u = abrir(R)
+    esperar_aviso(u, "2 tarjetas no se pudieron leer. Tablero las revisa.")
+    assert tarjeta(u, buena["id"]).count() == 1 and u.page.locator("article.tarjeta").count() == len(TS) + 1
+    boton(u, buena["id"], "A").click()
+    esperar_guardada(u, buena["id"])
+    u.fin()
+
+
 # --------------------------------------------------------------------------- sabotajes
 def reemplazar(html, viejo, nuevo, veces=1):
     assert html.count(viejo) == veces, f"el texto a sabotear aparece {html.count(viejo)} veces (esperaba {veces}): {viejo[:70]!r}"
@@ -1744,6 +1853,7 @@ SABOTAJES = [
     ("S67", "la página no escribe el chat en la respuesta", r("titulo: titulo, chat: chat });", "titulo: titulo });"), ["K02", "K39"]),
     ("S68", "una respuesta de una tarjeta que ya no está sale sin chat", r("var chat = porId[e.id] ? porId[e.id].chat : e.chat;", "var chat = porId[e.id] ? porId[e.id].chat : '';"), ["K39"]),
     ("S69", "el chat no se guarda en la copia local", r("titulo: e.titulo, chat: e.chat, subido: e.subido };", "titulo: e.titulo, subido: e.subido };"), ["K39"]),
+    ("S70", "la línea de «tarjetas que no se pudieron leer» no se muestra", r("aviso.hidden = nm < 1;", "aviso.hidden = true;"), ["K40"]),
 ]
 
 # Sabotajes que no tocan la plantilla sino armar.py (fn = None): cada uno recibe el texto de armar.py.

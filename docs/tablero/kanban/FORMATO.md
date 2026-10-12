@@ -34,7 +34,7 @@ Para los chats App y Diseño (y Tablero). El tablero es una sola página; cada c
 
 | Campo | Obligatorio | Qué es |
 |---|---|---|
-| `id`, `chat`, `columna`, `titulo` | sí | Sin alguno de estos, o con `chat` o `columna` que no existen, la página ignora la tarjeta. |
+| `id`, `chat`, `columna`, `titulo` | sí | Sin alguno de estos, o con `chat` o `columna` que no existen, la página no muestra la tarjeta y arriba dice «1 tarjeta no se pudo leer. Tablero la revisa.». Si la ves contada ahí, revisá la tuya. |
 | `chat` | sí | `"App"`, `"Diseño"` o `"Tablero"`, escrito así. |
 | `columna` | sí | `"te-toca"` (espera su respuesta), `"construccion"`, `"iphone"` (para mirar en el iPhone) o `"hecho"`. |
 | `orden` | no | Número; menor va primero dentro de la columna. Sin orden, va al final. |
