@@ -81,3 +81,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Tablero: el tope es del sistema de chats en la nube, no de Homecoming; no hay ajuste para quitarlo. Prueba (4:51 p. m.): un chat creado por un Routine no tiene padre (etiqueta `config:routine-lineage-none`): empieza una cadena nueva. Arranca sin el repositorio y, si no se dice otro, con el modelo rápido. Se prueba el arranque completo antes de cambiar el pase automático.
 - «listo tablero» es la señal de Wilmer de que revisó el kanban.
 
+## 12 oct 2026, ~5:01 p. m. · el tope de la cadena y la noche (ventanita, chat Tablero)
+- Probado antes (4:51 y 4:58 p. m.): un Routine creado desde un chat arranca sin repositorio, sin `add_repo` y sin las herramientas de chats; solo puede escribir en el kanban. No hereda la cadena.
+- **Tope.** Pregunta: «El tope de 8 chats en cadena no se puede quitar. ¿Cómo lo saltamos?». Opciones: abrís vos el chat (recomendada), un Routine de pase creado por Wilmer, dejarlo así. Wilmer: «Abrís vos el chat (Recomendada)». Queda: cuando un pase falla por el tope, el chat se lo dice a Wilmer y le deja el mensaje de arranque listo para copiar; él abre el chat nuevo y lo pega.
+- **Noche.** Pregunta: «La noche no puede correr desde un Routine que cree yo: arranca sin el repo. ¿Qué hacemos?». Opciones: lo crea Wilmer en claude.ai con el repo (recomendada), sin noche, noche solo del kanban. Wilmer: «Lo creás vos (Recomendada)». Queda: Tablero arregla los 5 bloqueos de la revisión de la noche y le da a Wilmer los pasos y el texto listos para copiar; él crea el Routine en claude.ai con el repo.
+

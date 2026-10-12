@@ -143,7 +143,7 @@ deja() { # $1 nombre, $2 archivo, $3 sesión, $4 stop_hook_active, $5 background
 MARCA() { echo "$LATIDO_ESTADO_DIR/$1.traspasado"; }
 
 bloquea "Stop con 700 mil: bloquea y manda el Pase automático" "$TMP/t700.jsonl" p1 false \
-  "Pase automático" "ARRANQUE-CHAT-NUEVO.md" "create_session" "700 mil" "handoff" "auditoría" "lo pesado y complejo" "$(MARCA p1)"
+  "Pase automático" "ARRANQUE-CHAT-NUEVO.md" "create_session" "700 mil" "handoff" "auditoría" "lo pesado y complejo" "listo para copiar" "$(MARCA p1)"
 deja "Stop con 700 mil y stop_hook_active=true: deja parar (sin bucle)" "$TMP/t700.jsonl" p2 true
 deja "Stop con 100 mil: deja parar" "$TMP/t100.jsonl" p3 false
 deja "Stop con 300 mil (amarillo): deja parar" "$TMP/t300.jsonl" p4 false
