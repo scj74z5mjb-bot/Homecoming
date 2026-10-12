@@ -13,6 +13,8 @@
 8. Hallazgo del 12 oct: el contenedor dibuja con Inter y las notas del 9 oct se midieron con Liberation Sans; cuatro cifras de O cambian por eso (pruebas-O/RESULTADO.md). El iPhone usa otra fuente: nada de esto está comprobado ahí.
 9. Prompt Fixer no está instalado (ListPlugins vacío). WebKit de Playwright se instaló a mano en el contenedor (no persiste).
 10. Pendientes de memoria: la bitácora de esta rama no tiene entradas del 3 al 12 oct; la sección 1 de este archivo es del 2 oct.
+11. **12 oct, ~10:30 a. m. (chat sucesor, `session_018s9qsLi3RdSA7qL2qUr8qq`):** la maqueta P no había quedado subida (ni el encargo; el contenedor viejo se perdió). Wilmer: «dale, armá P ya con la marca de O10». Encargo nuevo en git: `docs/investigacion/2026-10-12/P-brief.md`; lo construye un agente del grande, push por commit. Corrección: el pase del chat viejo fue el 12 oct en la mañana (10:11 a. m. en Costa Rica), no «en la noche».
+12. **Página «Lo que me preguntaste» (10 oct):** https://claude.ai/artifact/McmPZ79WuTFnis4w4YTZ6X (guiones `docs/investigacion/2026-10-10/lo-que-preguntaste/`). No estaba anotada; explica W35, W38, W42, W44–W47, W49, W50, N-T6, N-T8, X2–X4, T6, T10 y BV. Sus respuestas van a este chat (libro §3).
 
 ---
 
