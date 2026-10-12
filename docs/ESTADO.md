@@ -10,7 +10,7 @@
 5. El lunes 12 oct: el recordatorio `trig_01ETzjbMqttFRPWjSTF9LUAr` despierta al chat de diseño; su encargo es `docs/investigacion/2026-10-12/arranque-lunes.md`.
 6. Pase de chat: el latido de tokens (`.claude/hooks/latido-tokens.sh`) pide el pase a los 500 mil; los pasos están en `docs/ARRANQUE-CHAT-NUEVO.md`, ahora con el handoff y la auditoría de decisiones.
 7. Skills de Matt Pocock instalados en `.claude/skills/` (ver `LEEME.md` ahí). Sin probar `/handoff` en vivo.
-8. Pendientes de memoria: la bitácora de esta rama no tiene entradas del 3 al 11 oct (ver su sección «Hueco 3–11 oct»); las secciones 1 a 6 de este archivo son del 5 oct y no se reescribieron.
+8. Pendientes de memoria: la bitácora de esta rama no tiene entradas del 3 al 11 oct (ver su sección «Hueco 3–11 oct»). La sección 1 de este archivo («en diez líneas») es del 2 oct y está vieja; las secciones 4 a 6 sí llegan hasta el 9 oct.
 
 ---
 
@@ -304,4 +304,4 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - Hooks: `.claude/hooks/latido-tokens.sh` (UserPromptSubmit y Stop; Pase automático a los 500 mil, `docs/ARRANQUE-CHAT-NUEVO.md`; prueba `probar-latido.sh`), `no-main.sh`, `cargar-memoria.sh`, `respaldo-antes-de-compactar.sh`; configurados en `.claude/settings.json`.
 - Respaldo automático de informes: `docs/respaldo-auto/<sesión>/`.
 
-- **Skills de Matt Pocock (12 oct, pedido de Wilmer):** los 27 están copiados en `.claude/skills/` (MIT, v1.3.1; ver `.claude/skills/LEEME.md`). Solo `handoff` se cambió: guarda en `docs/handoff/` y en español. Sin comprobar que una sesión nueva los liste. `setup-matt-pocock-skills` no se ha corrido; `pr`, `implement*`, `to-spec` y `to-tickets` chocan con CLAUDE.md (reglas 1 y de PR): no usarlos sin avisarle.
+- **Skills de Matt Pocock (12 oct, pedido de Wilmer):** los 27 están copiados en `.claude/skills/` (MIT, v1.3.1; ver `.claude/skills/LEEME.md`). Solo `handoff` se cambió: guarda en `docs/handoff/` y en español. Sin comprobar que una sesión nueva los liste. `setup-matt-pocock-skills` no se ha corrido; `pr`, `implement*`, `to-spec` y `to-tickets` chocan con CLAUDE.md (regla 1) y con la instrucción de no crear PR sin pedido: no usarlos sin avisarle.

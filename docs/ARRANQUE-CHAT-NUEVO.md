@@ -10,7 +10,7 @@ Antes de hacer nada:
 1. Leé enteros, con Read: `docs/MEMORIA-CORTA.md`, `docs/ESTADO.md` y `docs/DECISIONES.md`. La bitácora (`docs/BITACORA.md`) solo cuando necesités historia.
 2. Leé la memoria del otro chat: `git fetch origin [la otra rama]` y `git show origin/[la otra rama]:docs/ESTADO.md`.
 3. Si es el chat de diseño: leé `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md` (sobre todo 29 a 34).
-4. Decime en cinco líneas dónde estamos, qué está programado y qué espera mi decisión, con los códigos del libro. No empieces a construir hasta que te diga.
+4. Leé el handoff más nuevo de `docs/handoff/` si existe. Decime en cinco líneas dónde estamos, qué está programado y qué espera mi decisión, con los códigos del libro. No empieces a construir hasta que te diga.
 
 Reglas que no se negocian: no ser complaciente; el libro se actualiza en el mismo turno en que contesto; avisarme antes de volver a publicar una página que estoy usando; revisión independiente antes de entregar; nada en `main`.
 
@@ -29,7 +29,7 @@ Wilmer (11 oct): «Añade el task o nota que automáticamente vas abrir y mover 
 **Pasos para Claude (sin pedir permiso):**
 1. **Terminá la tarea en curso** hasta un punto estable (nada a medias sin commit).
 2. **Cierre:** ESTADO, `docs/DECISIONES.md` y `docs/MEMORIA-CORTA.md` al día. Después el handoff (2b). Commit y push a la rama del chat.
-2b. **Handoff** (skill `handoff`, `.claude/skills/handoff/SKILL.md`). El skill no se puede invocar con la herramienta Skill (`disable-model-invocation`): leelo con Read y seguilo. Wilmer también puede pedirlo con `/handoff <foco>`. Escribí `docs/handoff/AAAA-MM-DD-tema.md` en español, corto, **sin copiar** lo que ya está en ESTADO, libro, spec o commits (rutas y códigos). Tiene estas secciones:
+2b. **Handoff** (skill `handoff`, `.claude/skills/handoff/SKILL.md`). El skill no se puede invocar con la herramienta Skill (`disable-model-invocation`): leelo con Read y seguilo. Wilmer también puede pedirlo con `/handoff <foco>` (no comprobado en claude.ai ni en el celular); en ese caso el skill apunta a este paso para que la auditoría no se salte. Escribí `docs/handoff/AAAA-MM-DD-tema.md` en español, corto, **sin copiar** lo que ya está en ESTADO, libro, spec o commits (rutas y códigos). Tiene estas secciones:
    - **Foco de la próxima sesión** (el argumento de `/handoff`, o lo que sigue según el libro).
    - **En curso:** qué se hacía, en qué punto quedó, qué archivos tienen cambios sin commit.
    - **Probado y descartado:** lo que se intentó y no sirvió, para no repetirlo.
@@ -37,16 +37,16 @@ Wilmer (11 oct): «Añade el task o nota que automáticamente vas abrir y mover 
    - **Auditoría de decisiones (obligatoria):** repasá los mensajes de Wilmer de este chat. Cada decisión, preferencia o corrección tiene que estar en `docs/DECISIONES.md`, ESTADO o el spec. Lo que falte, escribilo ahí en este mismo cierre (con sus palabras y la fecha) y listá aquí qué agregaste. Si no podés releer el chat completo (se compactó), decilo con esas palabras.
    - **Skills sugeridos** (incluidos `revisor-entrega` y `revisor-iphone`).
    - **Sin datos privados:** nada de claves, `.xlsx`, la línea `const WEBP=` ni nombres de modelos.
-   Solo el handoff más nuevo queda en `docs/handoff/`; los anteriores se mueven a `docs/handoff/viejos/` en el mismo commit.
+   Solo el handoff más nuevo queda en `docs/handoff/`; los anteriores (todo `.md` menos `LEEME.md`) se mueven a `docs/handoff/viejos/` en el mismo commit.
 3. **Abrí el chat nuevo** con `create_session` (servidor claude-code-remote; cargala con ToolSearch si hace falta):
-   - `model`: **omitilo**; según la descripción de la herramienta hereda el modelo de este chat (el director). Es un supuesto: se comprueba en el paso 4;
+   - `model`: el de «el que construye lo pesado y complejo» (W53 en `docs/MEMORIA-CORTA.md`, el segundo nivel), con el ID exacto de la lista de modelos de tu entorno; no lo copies a archivos del repo. Wilmer (12 oct): «que los próximos chat sean con opus»; antes se omitía y heredaba el del director. Se comprueba en el paso 4;
    - `source_url`: `https://github.com/scj74z5mjb-bot/Homecoming`;
    - `source_revision` y `outcome_branch`: la rama de este chat (`claude/investigacion-finerd` para diseño; la del chat de la app para la app);
    - `title`: `Homecoming · <diseño o app> · desde el <fecha de hoy>`;
    - `prompt`: el mensaje de arriba con los corchetes llenos, más «Lo último»: la ruta del handoff nuevo y 3 líneas (qué estaba en curso, qué sigue, qué espera a Wilmer). El detalle va en el handoff, no en el prompt.
 4. **Comprobá** con `get_session` que existe, que el modelo es el correcto y que la rama es la de este chat. Comprobá también que el handoff está en el commit que sube la rama (`git log -1 --stat`).
 5. **Marcá el pase** con el comando exacto que trae el aviso del hook (`printf "%s\n" "<id del chat nuevo>" > …traspasado`). Si `create_session` falló, **no marques**: decile a Wilmer qué falló.
-6. **Avisale a Wilmer** en dos líneas: el nombre del chat nuevo, que revise que el esfuerzo esté en xhigh (la herramienta no lo fija), y que este chat queda cerrado.
+6. **Avisale a Wilmer** en dos líneas: el nombre del chat nuevo, que ponga el esfuerzo en xhigh (la herramienta no lo fija; Wilmer, 12 oct: «dale con xhigh todo bien, vos sabes mas que yo»), y que este chat queda cerrado.
 7. **No sigas trabajando en el chat viejo.** Si Wilmer escribe ahí, recordale en una línea que siga en el nuevo.
 Si el chat ya tiene un sucesor abierto (por ejemplo, el de diseño del lunes 12), no abras otro: marcá con el id del que existe y decíselo a Wilmer.
 

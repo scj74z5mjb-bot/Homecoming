@@ -17,6 +17,8 @@ If the user passed arguments, treat them as a description of what the next sessi
 
 ## Homecoming adaptations (not in Matt Pocock's original)
 
+**Read `docs/ARRANQUE-CHAT-NUEVO.md`, step 2b, first: it defines the required sections, including the mandatory audit of Wilmer's decisions against `docs/DECISIONES.md`, and where old handoffs go. This skill alone does not do the audit.**
+
 - Write the handoff in Spanish (Costa Rica, voseo), short sentences.
 - Point to `docs/ESTADO.md` and `docs/DECISIONES.md` instead of copying them; list only what is new since they were last updated, and update them if they are stale.
 - Quote Wilmer's decisions with his own words and the date.
