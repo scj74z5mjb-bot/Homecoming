@@ -2,7 +2,7 @@
 
 Leé este archivo completo antes de tocar nada. Después leé `docs/HOMECOMING-v7-SPEC.md`: es la fuente de verdad del producto.
 
-**Memoria entre sesiones:** `docs/ESTADO.md` (dónde estamos hoy: ramas, artefactos, próximos pasos, decisiones pendientes, reglas de trabajo) y `docs/BITACORA.md` (historia día por día, decisiones con las palabras de Wilmer, errores y lecciones). Se cargan solos al empezar y después de cada compactado (hook `.claude/hooks/cargar-memoria.sh`; `HOMECOMING_MEMORIA=corto` carga solo ESTADO). Si no los ves en el contexto, leélos antes de empezar. Actualizá ESTADO.md en cada hito; a BITACORA.md solo se le agrega.
+**Memoria entre sesiones:** `docs/ESTADO.md` (dónde estamos hoy: ramas, artefactos, próximos pasos, decisiones pendientes, reglas de trabajo) y `docs/BITACORA.md` (historia día por día, decisiones con las palabras de Wilmer, errores y lecciones). La memoria corta `docs/MEMORIA-CORTA.md` es lo que carga el hook `.claude/hooks/cargar-memoria.sh` al empezar y después de cada compactado (menos de 10,000 caracteres, el tope de salida de un hook; `HOMECOMING_MEMORIA=no` no carga nada); ESTADO se lee entero con Read; el pase de chat sigue `docs/ARRANQUE-CHAT-NUEVO.md`. Si no ves la memoria corta en el contexto, leéla antes de empezar. Actualizá ESTADO.md en cada hito; a BITACORA.md solo se le agrega.
 
 ## Qué es
 App de finanzas personales (PWA) para Costa Rica. Muestra la deuda en horas de vida (deuda ÷ (salario ÷ 173)), arma un plan para pagarla (bola de nieve o avalancha) y un ahorro de emergencia. Público: personas sin educación financiera. **La simpleza es el secreto del producto.** Todo vive en el teléfono del usuario (localStorage); no hay servidor ni cuentas.
