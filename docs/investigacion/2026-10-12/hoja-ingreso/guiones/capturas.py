@@ -28,11 +28,13 @@ async def main(b):
                 hechas.append((f'ing-{v}-toque',) + jpg(await pg.locator('#sheet').screenshot(), f'ing-{v}-toque'))
             assert not pg.errs, pg.errs
             await ctx.close()
-    # para la pregunta de cierre: las 4 cajitas que Hoy ya tiene (aprobadas), de día
+    # las 4 cajitas que Hoy ya tiene (aprobadas), de día; de referencia (la pregunta de Hoy salió de la página)
     ctx, pg = await abrir(b, 'O', 390, 1000, 'light', 'es', 'hoy', datos=DAT)
     await pg.add_style_tag(content='nav.tabs{display:none!important}')   # la barra de pestañas tapaba la fila de abajo
     await pg.evaluate("tab='today';render();window.scrollTo(0,0)"); await pg.wait_for_timeout(1800)
-    hechas.append(('ing-hoy-cajitas-de-hoy',) + jpg(await pg.locator('#view .e1-duo').first.screenshot(), 'ing-hoy-cajitas-de-hoy'))
+    # la caja de la grilla mide menos que sus cajitas (la segunda fila salía cortada): se recorta por la unión de las cuatro, con 8 px de aire
+    r = await pg.evaluate("""()=>{const c=[...document.querySelector('#view .e1-duo').children].map(e=>e.getBoundingClientRect());const x0=Math.min(...c.map(r=>r.left))-8,y0=Math.min(...c.map(r=>r.top))-8,x1=Math.max(...c.map(r=>r.right))+8,y1=Math.max(...c.map(r=>r.bottom))+8;return {x:Math.max(0,x0),y:y0+scrollY,width:Math.min(innerWidth,x1)-Math.max(0,x0),height:y1-y0}}""")
+    hechas.append(('ing-hoy-cajitas-de-hoy',) + jpg(await pg.screenshot(clip=r, full_page=True), 'ing-hoy-cajitas-de-hoy'))
     assert not pg.errs, pg.errs
     await ctx.close()
     for h in hechas: print(h)

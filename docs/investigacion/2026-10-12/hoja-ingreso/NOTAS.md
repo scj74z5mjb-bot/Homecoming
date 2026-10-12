@@ -1,6 +1,6 @@
 # Hoja «Lo que te llega al mes»: tres variantes con cajitas (12 oct)
 
-Wilmer, sobre la hoja del ingreso de la maqueta O: «mucho texto y no hay cajitas». Se armaron tres variantes sobre la maqueta O, se midieron contra la hoja de hoy y se juntaron en una página de opciones para que elija viendo. **Nada publicado; sin commit.** No se tocó `app/`, `pruebas/`, `servidor/`, `arte/` ni el spec. La línea `const WEBP=` nunca se imprimió: se trabajó en `index.sinwebp.html` y se volvió a poner con el mismo md5 que en O (`843b34cf`). No se abrió ningún `.xlsx`.
+Wilmer, sobre la hoja del ingreso de la maqueta O: «mucho texto y no hay cajitas». Se armaron tres variantes sobre la maqueta O, se midieron contra la hoja de hoy y se juntaron en una página de opciones para que elija viendo. **Nada publicado.** La primera versión está en el commit `e48453d` (lo hizo el director); los arreglos de la revisión (§9) todavía no tienen commit. No se tocó `app/`, `pruebas/`, `servidor/`, `arte/` ni el spec. La línea `const WEBP=` nunca se imprimió: se trabajó en `index.sinwebp.html` y se volvió a poner con el mismo md5 que en O (`843b34cf`). No se abrió ningún `.xlsx`.
 
 **No comprobado en: iPhone, Safari de iOS, visor de claude.ai.** Todo se midió en Chromium (Playwright), con el reloj fijo en el 5 oct 2026. **La revisión independiente (agente `revisor-entrega`, regla 12) no se corrió**: desde este agente no se puede lanzar otro. Queda para el director antes de mostrársela a Wilmer. Además, las medidas y las pruebas las diseñó el mismo que hizo las variantes: falta que otro las mire.
 
@@ -27,7 +27,7 @@ python guiones/medir.py           # todas las medidas (≈ 25 min); --solo=desbo
 python guiones/medir.py --romper  # cada medida tiene que fallar
 python guiones/capturas.py        # imagenes/ing-*.jpg (JPG 80, 780 px)
 python build.py                   # $SP/ingreso/pagina/index.html (necesita conteo.json, que escribe medir.py --solo=menos)
-python probar.py                  # 18 pruebas de la página y 18 sabotajes
+python probar.py                  # 20 pruebas de la página y 20 sabotajes
 ```
 `index.html.patch` es el parche de `maq-O/index.sinwebp.html` a `maq-Oing/index.sinwebp.html` (7 bloques, 22 984 bytes; aplicado con `patch` da la copia exacta, md5 `3cf4c425`; sin `const WEBP`, sin `(?<`, sin colores escritos a mano: solo `--muted`, `--t-rotulo` y `--t-lectura` nuevos, más las clases que ya existían).
 
@@ -64,15 +64,16 @@ En B y C la hoja principal baja más porque la sugerencia del aguinaldo se fue a
 
 ## 4. Página de opciones
 
-`build.py` + `plantilla.html` → `$SP/ingreso/pagina/index.html` (un solo archivo, **capturas adentro en base64**, ≈ 1 MB, ASCII puro). Modelo: `preguntas-O` y `pendientes-wilmer` (tokens de la app, día y noche, barra fija «Copiar mis respuestas (n)», caja de texto que crece). Título «Hoja del ingreso». Contenido: «Así está hoy» (captura, la de noche al tocar, conteo y la lista de lo que cambia en las tres); «¿Cuál hoja querés?» con la recomendación en una línea y A, B y C lado a lado (captura de día; «De noche» y «Al tocar…» se abren; tres puntos de qué cambia; conteo; «Texto nuevo, lo aprueba Wilmer» con español, inglés y la clave); una caja de comentario por opción; y la pregunta de cierre «¿Qué cajitas querés ver en Hoy sobre tu ingreso?» (a ninguna nueva, recomendada; b el aguinaldo solo en su temporada; c «Cada mes» siempre), con la captura de las cuatro cajitas de Hoy y su caja de comentario. Lo que se copia, por ejemplo:
+`build.py` + `plantilla.html` → `$SP/ingreso/pagina/index.html` (un solo archivo, **capturas adentro en base64**, ≈ 0,96 MB, ASCII puro). Modelo: `preguntas-O` y `pendientes-wilmer` (tokens de la app, día y noche, barra fija «Copiar mis respuestas (n)», caja de texto que crece). Título «Hoja del ingreso». Arriba: «Tres formas… con menos texto: A y B con cajitas; C con filas.» Contenido: «Así está hoy» (captura, la de noche al tocar, conteo y lo que cambia en las tres); «¿Cuál hoja querés?» con la recomendación en una línea y A, B y C lado a lado (captura de día; «De noche» y «Al tocar…» se abren; tres puntos de qué cambia; conteo; alto de la hoja a 390 —A 578, B 573, C 421, hoy 734 px—; «10 frases nuevas · las aprobás vos» con español, inglés y la clave; una caja de comentario por opción); y «Textos que salen de la hoja: los aprobás vos» (la cita del spec de cada uno, lo que sigue en la bienvenida, tres opciones: que salgan —recomendada—, que se queden, solo el de diciembre; y su caja de comentario). La página le habla de vos: no dice «Wilmer». Lo que se copia, por ejemplo:
 ```
 Hoja del ingreso: B (monto grande y cajitas)
 A — me gusta el 2 × 2
-Cajitas en Hoy: c (cada mes siempre) — solo en diciembre
+C — más corta todavía
+Textos que salen: se quedan los dos — el de diciembre me gusta
 ```
-`probar.py`: 18 pruebas y 18 sabotajes, como en `pendientes-wilmer`: desborde a 320, 360 y 390 con todo abierto (y margen de 16 px), botones de 44 px, letra de 14 px o más, consola, las 12 imágenes cargadas, la de noche solo al tocar «De noche», elegir (una por pregunta), recomendadas (A y a; nada elegido de entrada), copiar (el texto exacto), copiar que falla (el texto queda seleccionado), cajas (4, con etiqueta, letra de 16 px para que el iPhone no haga zoom), recordar al recargar, sin `localStorage`, colores de día y de noche (sistema y `data-theme`), contrato del visor (título, sin html/head/body, sin recursos externos ni `alert`, sin WEBP, solo colores de la app, menos de 3 MB), conteo (los números de la página son los de `conteo.json` y cada variante tiene menos que hoy), textos (los de la página son los del diccionario de la copia) y la barra fija que no tapa el final. **18 de 18 pasan; los 18 sabotajes se vieron fallar.**
+`probar.py`: **20 pruebas y 20 sabotajes**, como en `pendientes-wilmer`: desborde a 320, 360 y 390 con todo abierto (y margen de 16 px), botones de 44 px, letra de 14 px o más, consola, las 11 imágenes cargadas, la de noche solo al tocar «De noche», elegir (una por pregunta), recomendadas (A y «que salgan»; nada elegido de entrada), copiar (el texto exacto), copiar que falla (el texto queda seleccionado), cajas (4, con etiqueta, letra de 16 px para que el iPhone no haga zoom), recordar al recargar, sin `localStorage`, colores de día y de noche (sistema y `data-theme`), contrato del visor (título, sin html/head/body, sin recursos externos ni `alert`, sin WEBP, solo colores de la app, menos de 3 MB), conteo (los de `conteo.json`, cada variante con menos que hoy), alto (el de cada captura entre 2), textos (los del diccionario de la copia; la página no dice «Wilmer»; el párrafo de arriba dice «A y B con cajitas; C con filas»; no está la pregunta de Hoy), salen (el bloque cita las líneas 513 y 554 del spec y esas líneas dicen eso hoy; lo que sigue en la bienvenida es el texto de la copia) y la barra fija que no tapa el final. **20 de 20 pasan; los 20 sabotajes se vieron fallar.**
 
-## 5. Textos nuevos (10 claves `ing_`, español e inglés; 1015 → 1025 en cada idioma; mismos `{marcadores}`)
+## 5. Textos nuevos, los aprueba Wilmer (10 claves `ing_`, español e inglés; 1015 → 1025 en cada idioma; mismos `{marcadores}`)
 
 | Clave | Español | Inglés | Dónde |
 |---|---|---|---|
@@ -87,7 +88,7 @@ Cajitas en Hoy: c (cada mes siempre) — solo en diciembre
 | `ing_sug_debt` | A {name} | To {name} | la sugerencia (el nombre va con `esc()`) |
 | `ing_sug_you` | Para vos | For you | la sugerencia |
 
-**Salen de la hoja** (decisión de Wilmer al elegir): «Si lo que te entra cambia, poné lo de un mes flojo.» y «Si tenés negocio, poné lo que sacás para la casa.» (lo del negocio sigue en la bienvenida, `ob_h3hint`); «Diciembre también es para vivir.»; y en A, «Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés.» (en B y C queda en la hoja del aguinaldo). **Entra** el día de pago, que hoy se cambia aparte, en Ajustes.
+**Salen de la hoja (los aprueba Wilmer en la pregunta 2 de la página):** «Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa.» (spec l.513, la guía de la beta para quien cobra irregular; en la bienvenida de O siguen, más cortos: «Quincena: sumá las dos. Si cambia, poné un mes flojo.», `ob_h3note`, y «Salario, pensión, alquileres o tu negocio.», `ob_h3hint`) y «Diciembre también es para vivir.» (spec l.554, «La app sugiere, no ordena»; no está en otra parte de la app). **Si elige que salgan, el spec l.513 y l.554 cambian antes que el código (regla 1).** En A, además, sale «Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés.» (en B y C queda en la hoja del aguinaldo). **Entra** el día de pago, que hoy se cambia aparte, en Ajustes.
 
 ## 6. Dudas
 
@@ -108,4 +109,16 @@ Cajitas en Hoy: c (cada mes siempre) — solo en diciembre
 ## 8. Dónde está todo
 - Página generada: `$SP/ingreso/pagina/index.html` (sin publicar).
 - Copia con las variantes: `$SP/ingreso/maq-Oing/app/index.html` (con WEBP) y `index.sinwebp.html`.
-- En el repo, esta carpeta: `guiones/` (`ed_ing.py`, `comun.py`, `medir.py`, `capturas.py`), `imagenes/ing-*.jpg` (12), `conteo.json`, `build.py`, `plantilla.html`, `probar.py`, `index.html.patch`.
+- En el repo, esta carpeta: `guiones/` (`ed_ing.py`, `comun.py`, `medir.py`, `capturas.py`), `imagenes/ing-*.jpg` (11 en la página; `ing-hoy-cajitas-de-hoy.jpg` queda de referencia, recapturada entera), `conteo.json`, `build.py`, `plantilla.html`, `probar.py`, `index.html.patch`.
+
+## 9. Arreglos de la revisión independiente (12 oct)
+El revisor corrió `probar.py`, `medir.py` (flujo, intactas, diccionario), rehízo valores y guardar con su propio guion y miró las 12 imágenes y la página a 390 y 320, de día y de noche. Lo que encontró, arreglado:
+1. Lo que sale de la hoja no se presentaba como cambio que Wilmer aprueba. Ahora es la pregunta 2 de la página («Textos que salen de la hoja: los aprobás vos»), con la cita del spec (l.513 y l.554), lo que sigue en la bienvenida, la opción de conservarlos y su propia caja de comentario. Arriba, en §5, la regla 1.
+2. El párrafo de arriba decía «Tres formas… con cajitas»: C son filas. Ahora: «A y B con cajitas; C con filas».
+3. Salió la pregunta «¿Qué cajitas querés ver en Hoy sobre tu ingreso?» (la agregó la coordinación; Wilmer no la pidió y b y c no tenían imagen). Con eso se fueron los botones «Elijo b» y «Elijo B», que solo cambiaban en la mayúscula; los de la pregunta nueva dicen la acción («Elijo que salgan»).
+4. §5 se llama «Textos nuevos, los aprueba Wilmer»; la línea 3 dice el commit.
+5. `ing-hoy-cajitas-de-hoy.jpg` recapturada entera (la caja de la grilla mide menos que sus cajitas; se recorta por la unión de las cuatro); el rótulo pasa a «10 frases nuevas · las aprobás vos» (ya no parte la línea a 390); la página le habla de vos; cada opción dice el alto de la hoja a 390.
+6. Nota de abajo.
+
+**Ojo al elegir: la O cambia en paralelo.** Las variantes se construyeron sobre la O con `index.sinwebp.html` de md5 `5dd3fea8`. La O se está cerrando en paralelo (otro agente cambia su `index.html.patch`). Cuando Wilmer elija, hay que volver a aplicar `index.html.patch` (o `guiones/ed_ing.py`, que falla si un texto a reemplazar ya no aparece una sola vez) sobre la O cerrada y volver a correr `medir.py` completo.
+

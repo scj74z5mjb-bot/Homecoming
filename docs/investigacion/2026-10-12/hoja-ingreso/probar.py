@@ -5,6 +5,7 @@
 import os, sys, re, json, shutil, tempfile, threading, http.server, socketserver, argparse
 sys.dont_write_bytecode = True
 from playwright.sync_api import sync_playwright
+from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SP = os.environ['SP']; CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
 ap = argparse.ArgumentParser(); ap.add_argument('--html', default=f'{SP}/ingreso/pagina/index.html'); ap.add_argument('--sin-sabotaje', action='store_true'); ap.add_argument('--capturas', default=None)
@@ -68,7 +69,7 @@ def t_imagenes(b, base, f):
     pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('img').forEach(i=>{i.loading='eager'})"); pg.evaluate("window.scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(900)
     r = pg.evaluate("[...document.querySelectorAll('img')].map(i=>[i.alt.slice(0,30),i.complete,i.naturalWidth])"); ctx.close()
     malas = [x for x in r if not x[1] or x[2] < 300]
-    if len(r) != 12 or malas: return '%d imágenes (esperaba 12), rotas: %s' % (len(r), malas[:3])
+    if len(r) != 11 or malas: return '%d imágenes (esperaba 11), rotas: %s' % (len(r), malas[:3])
 def t_noche_al_tocar(b, base, f):
     # la captura de noche de cada opción está debajo de «De noche» y se ve solo al tocarlo
     ctx, pg = pagina(b, f'{base}/{f}.html')
@@ -78,7 +79,7 @@ def t_noche_al_tocar(b, base, f):
     if r != [[True, False]] * 3 or not vis: return 'de noche: %s; al tocar se ve: %s' % (r, vis)
 def t_opciones(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html'); malas = []
-    for q, c in (('IN', 'a'), ('IN', 'b'), ('IN', 'c'), ('HOY', 'a'), ('HOY', 'b'), ('HOY', 'c')):
+    for q, c in (('IN', 'a'), ('IN', 'b'), ('IN', 'c'), ('SAL', 'a'), ('SAL', 'b'), ('SAL', 'c')):
         elegir(pg, q, c)
         r = pg.evaluate("([q,c])=>{const e=document.querySelector('.p-opt[data-q=\"'+q+'\"][data-c=\"'+c+'\"]');return [e.dataset.on,e.querySelector('.p-pick').getAttribute('aria-checked'),document.querySelectorAll('.p-opt[data-q=\"'+q+'\"][data-on=\"1\"]').length]}", [q, c])
         if r != ['1', 'true', 1]: malas.append((q + c, r))
@@ -90,20 +91,20 @@ def t_recomendadas(b, base, f):
     r = pg.evaluate("[...document.querySelectorAll('.p-opt')].filter(e=>e.querySelector('.p-tag.rec')).map(e=>e.dataset.q+e.dataset.c)")
     pre = pg.evaluate("document.querySelectorAll('.p-opt[data-on=\"1\"]').length")
     linea = pg.evaluate("[...document.querySelectorAll('.p-rec')].map(p=>p.textContent.slice(0,14))"); ctx.close()
-    if r != ['INa', 'HOYa']: return 'recomendadas: %s (esperaba A y a)' % r
+    if r != ['INa', 'SALa']: return 'recomendadas: %s (esperaba A y «que salgan»)' % r
     if pre: return 'hay %d opciones elegidas de entrada' % pre
-    if linea != ['Recomiendo A: ', 'Recomiendo a: ']: return 'la línea de recomendación: %s' % linea
+    if linea != ['Recomiendo A: ', 'Recomiendo que']: return 'la línea de recomendación: %s' % linea
 def t_copiar(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', permisos=True)
     if pg.evaluate("document.getElementById('copiar').textContent") != 'Copiar mis respuestas (0)': ctx.close(); return 'sin nada, el botón dice otra cosa'
     pg.locator('#copiar').click(); pg.wait_for_timeout(200)
     if 'nada para copiar' not in pg.evaluate("document.getElementById('aviso').textContent"): ctx.close(); return 'sin nada, no avisa'
-    elegir(pg, 'IN', 'b'); nota(pg, 'A', 'me gusta el 2 × 2'); nota(pg, 'C', 'primera línea\nsegunda'); nota(pg, 'B', '   '); elegir(pg, 'HOY', 'c'); nota(pg, 'HOY', 'solo en diciembre')
+    elegir(pg, 'IN', 'b'); nota(pg, 'A', 'me gusta el 2 × 2'); nota(pg, 'C', 'primera línea\nsegunda'); nota(pg, 'B', '   '); elegir(pg, 'SAL', 'b'); nota(pg, 'SAL', 'el de diciembre me gusta')
     btn = pg.evaluate("document.getElementById('copiar').textContent")
     pg.locator('#copiar').click(); pg.wait_for_timeout(300)
     try: txt = pg.evaluate("navigator.clipboard.readText()")
     except Exception as e: ctx.close(); return 'no se pudo leer el portapapeles: %s' % str(e)[:80]
-    ctx.close(); esp = ['Hoja del ingreso: B (monto grande y cajitas)', 'A — me gusta el 2 × 2', 'C — primera línea / segunda', 'Cajitas en Hoy: c (cada mes siempre) — solo en diciembre']
+    ctx.close(); esp = ['Hoja del ingreso: B (monto grande y cajitas)', 'A — me gusta el 2 × 2', 'C — primera línea / segunda', 'Textos que salen: se quedan los dos — el de diciembre me gusta']
     if txt.split('\n') != esp: return 'lo copiado sale así: %r' % txt[:300]
     if btn != 'Copiar mis respuestas (4)': return 'el botón dice %r' % btn
 def t_copiar_falla(b, base, f):
@@ -115,12 +116,12 @@ def t_cajas(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html')
     r = pg.evaluate("""()=>{const t=[...document.querySelectorAll('textarea.p-nt')];return {ids:t.map(x=>x.id),sinlab:t.filter(x=>!document.querySelector('label[for="'+x.id+'"]')).map(x=>x.id),
       dentro:['A','B','C'].map(n=>!!document.querySelector('.p-opt[data-n="'+n+'"] #n-'+n)),fs:t.map(x=>parseFloat(getComputedStyle(x).fontSize)),alto:t.map(x=>x.getBoundingClientRect().height)}}"""); ctx.close()
-    if r['ids'] != ['n-A', 'n-B', 'n-C', 'n-HOY'] or r['sinlab'] or not all(r['dentro']): return 'cajas: %s' % r
+    if r['ids'] != ['n-A', 'n-B', 'n-C', 'n-SAL'] or r['sinlab'] or not all(r['dentro']): return 'cajas: %s' % r
     if min(r['fs']) < 16 or min(r['alto']) < 60: return 'letra de la caja < 16 px (el iPhone hace zoom) o caja baja: %s %s' % (r['fs'], r['alto'])
 def t_recordar(b, base, f):
-    ctx, pg = pagina(b, f'{base}/{f}.html'); elegir(pg, 'IN', 'c'); nota(pg, 'B', 'con el monto más chico'); elegir(pg, 'HOY', 'b'); pg.reload(); pg.wait_for_timeout(300)
+    ctx, pg = pagina(b, f'{base}/{f}.html'); elegir(pg, 'IN', 'c'); nota(pg, 'B', 'con el monto más chico'); elegir(pg, 'SAL', 'c'); pg.reload(); pg.wait_for_timeout(300)
     r = pg.evaluate("({on:[...document.querySelectorAll('.p-opt[data-on=\"1\"]')].map(e=>e.dataset.q+e.dataset.c),b:document.getElementById('n-B').value})"); ctx.close()
-    if r != {'on': ['INc', 'HOYb'], 'b': 'con el monto más chico'}: return 'al recargar quedó %s' % r
+    if r != {'on': ['INc', 'SALc'], 'b': 'con el monto más chico'}: return 'al recargar quedó %s' % r
 def t_sin_ls(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', antes="Object.defineProperty(window,'localStorage',{get(){throw new Error('SecurityError')}})")
     elegir(pg, 'IN', 'a'); nota(pg, 'A', 'sin guardado'); r = pg.evaluate("document.querySelectorAll('.p-opt[data-on=\"1\"]').length"); e = pg.errs; s = salida(pg); ctx.close()
@@ -149,7 +150,7 @@ def t_contrato(b, base, f):
 def t_conteo(b, base, f):
     # los números de la página son los de conteo.json (lo que midió medir.py), y cada variante tiene menos que hoy
     ctx, pg = pagina(b, f'{base}/{f}.html')
-    r = pg.evaluate("[...document.querySelectorAll('.p-opt[data-q=\"IN\"] .p-cuenta')].map(p=>p.textContent)"); hoy = pg.evaluate("document.querySelector('.p-q figcaption').textContent"); ctx.close()
+    r = pg.evaluate("[...document.querySelectorAll('.p-opt[data-q=\"IN\"] .p-cuenta:not(.p-alto)')].map(p=>p.textContent)"); hoy = pg.evaluate("document.querySelector('.p-q figcaption').textContent"); ctx.close()
     h = C['es/hoy']
     if f'{h["chars"]} caracteres y {h["words"]} palabras' not in hoy: return 'la captura de hoy dice %r' % hoy
     for v, txt in zip('abc', r):
@@ -157,16 +158,40 @@ def t_conteo(b, base, f):
         if not txt.startswith(f'{x["chars"]} caracteres y {x["words"]} palabras (hoy: {h["chars"]} y {h["words"]})'): return '%s dice %r' % (v, txt[:90])
         if not (x['chars'] < h['chars'] and x['words'] < h['words']): return '%s no tiene menos texto que hoy' % v
     if len(r) != 3: return 'hay %d conteos' % len(r)
+def t_alto(b, base, f):
+    # el alto de cada hoja a 390 que dice la página es el de su captura (entre 2), y el de hoy también
+    alto = lambda n: Image.open(f'{AQUI}/imagenes/{n}.jpg').height // 2
+    ctx, pg = pagina(b, f'{base}/{f}.html'); al = pg.evaluate("[...document.querySelectorAll('.p-opt[data-q=\"IN\"] .p-alto')].map(p=>p.textContent)"); ctx.close()
+    esp = ['Alto de la hoja a 390: %d px (hoy %d).' % (alto(f'ing-{v}-dia'), alto('ing-hoy-dia')) for v in 'abc']
+    if al != esp: return 'el alto dice %s; esperaba %s' % (al, esp)
 def t_textos(b, base, f):
     # los textos nuevos de cada opción (español e inglés) son los del diccionario de la copia, y van marcados «Texto nuevo, lo aprueba Wilmer»
     ctx, pg = pagina(b, f'{base}/{f}.html')
     r = pg.evaluate("""()=>[...document.querySelectorAll('.p-opt[data-q="IN"]')].map(o=>{const d=[...o.querySelectorAll('details')].find(x=>x.querySelector('.p-tag.nuevo'));if(!d)return null;
-       return {tag:d.querySelector('.p-tag.nuevo').textContent,li:[...d.querySelectorAll('.p-tx li')].map(l=>[l.querySelector('code').textContent,l.children[0].textContent,l.children[1].textContent])}})"""); ctx.close()
+       return {tag:d.querySelector('.p-sumt').textContent,li:[...d.querySelectorAll('.p-tx li')].map(l=>[l.querySelector('code').textContent,l.children[0].textContent,l.children[1].textContent])}})"""); ctx.close()
     if None in r: return 'una opción sin la lista de textos nuevos'
+    ctx, pg = pagina(b, f'{base}/{f}.html'); pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+    w = pg.evaluate("({wil:/Wilmer/.test(document.body.innerText),lead:document.querySelector('.p-lead').textContent,hoy:document.querySelectorAll('[data-q=\"HOY\"],#n-HOY').length})"); ctx.close()
+    if w['wil']: return 'la página habla de Wilmer en tercera persona (le habla de vos)'
+    if 'A y B con cajitas; C con filas' not in w['lead']: return 'el párrafo de arriba dice %r' % w['lead'][:90]
+    if w['hoy']: return 'sigue la pregunta de Hoy'
     for v, x in zip('abc', r):
-        if x['tag'] != 'Texto nuevo, lo aprueba Wilmer': return '%s: la marca dice %r' % (v, x['tag'])
+        if x['tag'] != '%d frases nuevas las aprobás vos' % len(x['li']): return '%s: la marca dice %r' % (v, x['tag'])
         malos = [k for k, es, en in x['li'] if ES.get(k) != es or EN.get(k) != en]
         if malos or len(x['li']) < 9: return '%s: textos que no son los del diccionario: %s (%d)' % (v, malos[:3], len(x['li']))
+SPEC = open(f'{RAIZ}/docs/HOMECOMING-v7-SPEC.md', encoding='utf-8').read().split('\n')
+def t_salen(b, base, f):
+    ctx, pg = pagina(b, f'{base}/{f}.html')
+    r = pg.evaluate("""()=>{const q=document.getElementById('q2'),s=q&&q.closest('section');if(!s)return null;return {h:q.textContent,txt:s.innerText.replace(/\\s+/g,' '),ops:s.querySelectorAll('.p-opt[data-q="SAL"]').length,caja:!!s.querySelector('textarea#n-SAL'),lab:!!document.querySelector('label[for="n-SAL"]')}}"""); ctx.close()
+    if not r: return 'no está el bloque de los textos que salen'
+    if r['h'] != 'Textos que salen de la hoja: los aprobás vos' or r['ops'] != 3 or not r['caja'] or not r['lab']: return 'bloque: %s' % {k: r[k] for k in ('h', 'ops', 'caja', 'lab')}
+    citas = [(513, 'Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa.'), (554, 'Diciembre también es para vivir.'), (554, 'La app sugiere, no ordena')]
+    for n, frase in citas:
+        if frase not in SPEC[n - 1]: return 'la línea %d del spec ya no dice %r' % (n, frase[:40])
+        if 'línea %d' % n not in r['txt'] or frase not in r['txt']: return 'la página no cita la línea %d: %r' % (n, frase[:40])
+    PX = dict(re.findall(r'\b(px_ob_h3(?:note|hint)):"([^"]*)"', SRC)[:2])
+    for k in ('ob_h3note', 'ob_h3hint'):
+        if PX.get('px_' + k, '¿?') not in r['txt'] or k not in r['txt']: return 'lo que sigue en la bienvenida no es el texto de la copia: %s %r' % (k, PX.get('px_' + k))
 def t_barra(b, base, f):
     for w in (320, 390):
         ctx, pg = pagina(b, f'{base}/{f}.html', w); elegir(pg, 'IN', 'a'); malos = []
@@ -181,7 +206,7 @@ def t_barra(b, base, f):
 
 PRUEBAS = [('desborde', t_desborde), ('botones', t_botones), ('letra', t_letra), ('consola', t_consola), ('imagenes', t_imagenes), ('noche_al_tocar', t_noche_al_tocar),
            ('opciones', t_opciones), ('recomendadas', t_recomendadas), ('copiar', t_copiar), ('copiar_falla', t_copiar_falla), ('cajas', t_cajas), ('recordar', t_recordar),
-           ('sin_ls', t_sin_ls), ('noche', t_noche), ('contrato', t_contrato), ('conteo', t_conteo), ('textos', t_textos), ('barra', t_barra)]
+           ('sin_ls', t_sin_ls), ('noche', t_noche), ('contrato', t_contrato), ('conteo', t_conteo), ('alto', t_alto), ('textos', t_textos), ('salen', t_salen), ('barra', t_barra)]
 
 def sab(txt):
     def j(a, c, s=None):
@@ -207,6 +232,8 @@ def sab(txt):
      'contrato': '<html><body>' + txt,
      'conteo': j('<b>%d</b> caracteres' % C['es/b']['chars'], '<b>%d</b> caracteres' % (C['es/b']['chars'] + 7)),
      'textos': j('<span class="en">' + EN['ing_quin'], '<span class="en">' + 'If paid twice a month, add both.'),
+     'salen': j('Quincena: sum', 'Quincena, sum'),
+     'alto': j('Alto de la hoja a 390: <b>%d</b>' % (Image.open(f'{AQUI}/imagenes/ing-b-dia.jpg').height // 2), 'Alto de la hoja a 390: <b>%d</b>' % (Image.open(f'{AQUI}/imagenes/ing-b-dia.jpg').height // 2 - 40)),
      'barra': j('.p-bar{position:fixed;', '.p-bar{position:static;'),
     }
 

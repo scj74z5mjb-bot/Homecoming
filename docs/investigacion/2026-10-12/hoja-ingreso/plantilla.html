@@ -28,6 +28,7 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px so
 .p-hoy>*{min-width:0}
 .p-box{background:var(--ink-2);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;font-size:.9375rem;display:grid;gap:8px;overflow-wrap:anywhere}
 .p-box b{font-weight:650}
+.p-box code{font:.875rem/1.3 ui-monospace,Menlo,monospace;color:var(--muted)}
 .p-box li{padding-left:14px;position:relative}
 .p-box li::before{content:"";position:absolute;left:2px;top:.65em;width:5px;height:5px;border-radius:3px;background:var(--muted)}
 .p-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
@@ -83,7 +84,7 @@ details.p-mas>.p-in{padding:0 10px 10px;display:grid;gap:8px}
 <header class="p-top">
 <h1>¿Cómo querés la hoja del ingreso?</h1>
 <p class="p-dijo">«mucho texto y no hay cajitas»</p>
-<p class="p-lead">Tres formas de la hoja «Lo que te llega al mes», con cajitas y menos texto. Tocá la que elegís y, si querés, escribí en la caja de cada una. El botón de abajo copia todo junto para pegarlo en el chat.</p>
+<p class="p-lead">Tres formas de la hoja «Lo que te llega al mes», con menos texto: A y B con cajitas; C con filas. Tocá la que elegís y, si querés, escribí en la caja de cada una. El botón de abajo copia todo junto para pegarlo en el chat.</p>
 <p class="p-count" id="cuenta" aria-live="polite"></p>
 </header>
 <main>
@@ -115,7 +116,7 @@ function lineas(){
   var out=[];
   for(var i=0;i<NOTAS.length;i++){
     var k=NOTAS[i][0],q=NOTAS[i][1],pre=NOTAS[i][2],t=limpio(nota[k]),e='';
-    if(q&&sel[q])e=(q==='IN'?sel[q].toUpperCase():sel[q])+' ('+NOMBRES[q+sel[q]]+')';
+    if(q&&sel[q])e=q==='IN'?sel[q].toUpperCase()+' ('+NOMBRES[q+sel[q]]+')':NOMBRES[q+sel[q]];
     if(e||t)out.push(pre+(e?': '+e:'')+(t?' — '+t:''));
   }
   return out;
