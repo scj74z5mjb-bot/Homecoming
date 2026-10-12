@@ -183,7 +183,7 @@ cmd_base() {
   [ -d "$carpeta" ] || { echo "Falta la carpeta con lo leído (la de out_dir): noche.sh base CARPETA"; exit 2; }
   necesita_python base
   python3 - "$carpeta" "$BASE" <<'PY'
-import datetime, glob, json, os, sys
+import datetime, glob, json, os, re, sys
 
 carpeta, destino = sys.argv[1], sys.argv[2]
 salida = {}
@@ -201,6 +201,29 @@ for k in ('tablero', 'camino', 'chats'):
 if not salida['tarjetas']:
     print('AVISO: no hay ninguna tarjeta en lo que leíste; ¿la lectura falló? No toco base.json.')
     sys.exit(1)
+
+# Lo que escribe una persona puede nombrar un modelo (hablan de modelos); «revisar» no deja subir ningún id ni nombre,
+# y base.json es una copia que no se edita a mano: se cambian aquí, en todos los textos, por [modelo].
+ids_modelo = re.compile(r'claude-[a-z0-9]+-[0-9][a-z0-9.-]*')
+nombres_modelo = re.compile(r'(?i)\b(opus|sonnet|haiku|fable)\b')   # la misma lista de nombre de modelo que usa «revisar»
+cambiados = 0
+
+def limpiar(v):
+    global cambiados
+    if isinstance(v, str):
+        v, n1 = ids_modelo.subn('[modelo]', v)
+        v, n2 = nombres_modelo.subn('[modelo]', v)
+        cambiados += n1 + n2
+        return v
+    if isinstance(v, dict):
+        return {k: limpiar(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [limpiar(x) for x in v]
+    return v
+
+salida = limpiar(salida)
+if cambiados:
+    print('base.json: %d nombres de modelo cambiados por [modelo] (la regla no deja subirlos)' % cambiados)
 
 texto = json.dumps(salida, ensure_ascii=False, indent=2, sort_keys=True) + '\n'
 json.loads(texto)

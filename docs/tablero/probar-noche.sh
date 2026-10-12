@@ -334,6 +334,47 @@ mkdir -p "$CLON/docs/tablero/kanban/lectura/meta"; echo '{}' > "$CLON/docs/table
 SAL=$(git -C "$CLON" status --porcelain 2>&1)
 si '! tiene "lectura"' "git status no muestra docs/tablero/kanban/lectura"
 
+caso "9b. base.json no trae nombres ni ids de modelos que escribió una persona"
+# Una nota del kanban puede hablar de modelos; «revisar» no deja subirlos, y base.json no se edita a mano: «base» los cambia por [modelo].
+entorno bmod
+poner_lectura
+IDA="clau""de-$(printf '%s' "$M3" | tr '[:upper:]' '[:lower:]')-4-5"; IDB="clau""de-$(printf '%s' "$M1" | tr '[:upper:]' '[:lower:]')-5-5-x"
+M4U=$(printf '%s' "$M4" | tr '[:lower:]' '[:upper:]')
+mkdir -p "$L/respuestas"
+printf '%s\n' "{\"columna\":\"te-toca\",\"chat\":\"App\",\"titulo\":\"Probar $M1 y $M2 hoy\",\"nota\":\"Con $IDA anda; también $M4 sirve, y $M4U.\"}" > "$L/tarjetas/t002.json"
+printf '%s\n' "{\"fecha\":\"2026-10-12T21:00:00Z\",\"letra\":\"B\",\"nota\":\"Prefiero $M3 y no $IDB, gracias\",\"extra\":{\"otra\":[\"sin nada\",\"y $M2 aquí\"],\"n\":3}}" > "$L/respuestas/t002.json"
+si 'grep -qiE "$PAT" "$L/tarjetas/t002.json" "$L/respuestas/t002.json" && grep -q "claude-[a-z]*-[0-9]" "$L/respuestas/t002.json"' "(la lectura de la prueba sí trae nombres e ids de modelos)"
+correr base "$L"
+BJ="$CLON/docs/tablero/kanban/base.json"
+si '[ $RC -eq 0 ] && tiene "^base.json: 8 nombres de modelo cambiados por \[modelo\] \(la regla no deja subirlos\)$"' "base: avisa cuántos cambió (8: 2 + 3 en la tarjeta, 3 en la respuesta)"
+si '! grep -qiE "$PAT" "$BJ" && ! grep -q "claude-[a-z0-9]*-[0-9]" "$BJ" && grep -q "\[modelo\]" "$BJ"' "base.json no trae ningún nombre ni id de modelo y sí trae [modelo]"
+si '[ "$(pj "$BJ" "d[\"tarjetas\"][\"t002\"][\"titulo\"]")" = "Probar [modelo] y [modelo] hoy" ] && [ "$(pj "$BJ" "d[\"tarjetas\"][\"t002\"][\"nota\"]")" = "Con [modelo] anda; también [modelo] sirve, y [modelo]." ]' "el resto del texto de la tarjeta queda igual (también con otras mayúsculas)"
+si '[ "$(pj "$BJ" "d[\"respuestas\"][\"t002\"][\"nota\"]")" = "Prefiero [modelo] y no [modelo], gracias" ] && [ "$(pj "$BJ" "d[\"respuestas\"][\"t002\"][\"extra\"][\"otra\"][1]")" = "y [modelo] aquí" ] && [ "$(pj "$BJ" "d[\"respuestas\"][\"t002\"][\"extra\"][\"n\"]")" = 3 ] && [ "$(pj "$BJ" "d[\"respuestas\"][\"t002\"][\"letra\"]")" = B ]' "la respuesta también (texto, listas anidadas, y lo que no es texto intacto)"
+si '[ "$(pj "$BJ" "d[\"tarjetas\"][\"t001\"][\"titulo\"]")" = "Una pregunta" ]' "una tarjeta sin nombres no cambia"
+si '[ "$(pj "$L/tarjetas/t002.json" "d[\"titulo\"]")" = "Probar $M1 y $M2 hoy" ]' "lo leído (lectura/) no se toca: solo la copia"
+diario_de "# Noche $HOY" "App: v7.60 en su rama." "Sesión: desconocida"
+correr revisar
+si '[ $RC -eq 0 ] && tiene "revisar: todo bien"' "revisar dice «todo bien» con el base.json limpio y un diario válido"
+correr base "$L"
+si '[ $RC -eq 0 ] && tiene "base.json: sin cambios" && tiene "nombres de modelo cambiados"' "base repetida: sin cambios, y el aviso sigue saliendo mientras la lectura traiga nombres"
+# sin nombres: base.json queda exactamente como lo armaba «base» antes del arreglo (sin [modelo], sin el aviso)
+entorno bsin
+poner_lectura
+mkdir -p "$L/respuestas"
+printf '%s\n' "{\"columna\":\"te-toca\",\"chat\":\"App\",\"titulo\":\"Lo opuesto es fabuloso\",\"nota\":\"Los ${M3}s de Wilmer; claude/tablero y claude-code no son ids; ñandú ¢5 000\"}" > "$L/tarjetas/t002.json"
+echo '{"fecha":"2026-10-12T21:00:00Z","letra":"A","nota":"Dale, así"}' > "$L/respuestas/t002.json"
+python3 - "$L" "$T/esperado.json" <<'PY'
+import glob, json, os, sys
+c, d = sys.argv[1:3]
+s = {}
+for col in ('meta', 'tarjetas', 'respuestas'):
+    s[col] = {os.path.basename(f)[:-5]: json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(c, col, '*.json')))}
+open(d, 'w', encoding='utf-8').write(json.dumps(s, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
+PY
+correr base "$L"
+BJ="$CLON/docs/tablero/kanban/base.json"
+si '[ $RC -eq 0 ] && ! tiene "nombres de modelo" && cmp -s "$BJ" "$T/esperado.json" && ! grep -q "\[modelo\]" "$BJ"' "una lectura sin nombres de modelo: base.json idéntico a lo de siempre, sin [modelo] ni aviso (palabras parecidas y claude-code quedan)"
+
 caso "10. Sin nombres de modelos"
 SAL=$(grep -niE "$PAT" "$MD" "$SH" "$ESTE" "$GI" | grep -v "nombre de modelo")
 si '[ -z "$SAL" ]' "ni NOCHE.md, ni noche.sh (salvo la expresión que los busca), ni esta prueba, ni .gitignore nombran un modelo"
