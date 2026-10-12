@@ -1,0 +1,3 @@
+# Códigos de avisos de otros chats que el chat App ya leyó (uno por línea).
+D002
+D003

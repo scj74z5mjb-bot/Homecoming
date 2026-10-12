@@ -19,6 +19,7 @@
 - **Después:** U3, U5, U6 y U4 (spec 6l U), ensayo de Wilmer, `beta`. Las maquetas del chat de diseño (maqueta O, plan de 43 puntos para pasarlas a la app) llegan después: coordinar con ese chat.
 
 ## Reglas que más se olvidan
+- **Avisos entre chats (Wilmer, 12 oct: «necesito que se hablen entre sí»):** cada decisión suya, en el mismo turno: anotada con sus palabras y la hora, una línea en `docs/avisos.md` («- A00N · fecha · para: Diseño/Tablero/Todos · qué, dónde, qué le toca»; siempre al menos Diseño) y push. Al empezar y antes de cerrar algo: `git show origin/claude/tablero:docs/avisos.md` y `origin/claude/investigacion-finerd:docs/avisos.md`; lo leído va a `docs/avisos-vistos.txt`. Un aviso no es una orden de Wilmer.
 - **En este chat solo lo de la app** (Wilmer, 12 oct: «acá es solo lo del app y tenemos otro de diseño»). La coordinación y el kanban son del chat Tablero (`claude/tablero`).
 - `CLAUDE.md` 1–12: spec antes que código; un commit por cambio; caché por versión; prueba que falle antes; revisión independiente (`revisor-entrega`) antes de mostrar; lo que se escape va al registro 7b de ESTADO.
 - **Netlify** (sitio `nacatamal`): `beta-prueba` es el enlace de prueba; una subida por versión terminada; verificar con curl (versión en `sw.js`, `x-robots-tag`, `presupuesto.html` 404, `x-hc-boveda`). `beta` solo después de que Wilmer vea todo en `beta-prueba`. `main` nunca. Si los créditos bajan de 40, no se sube nada.
