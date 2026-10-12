@@ -92,7 +92,7 @@ CITAS = [  # (frase de Wilmer, archivo donde está)
  ('dame los prompts siempre para copiar, soy vago y no voy al md si uso el gui', 'docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md'),
  ('no me los diste, dame los que tengan para descargarlo y no ir a buscar el md', 'docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md'),
  ('esta decisión la ibas a tomar en conjunto con el director', 'docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md'),
- ('dale con xhigh todo bien, vos sabes mas que yo', 'docs/MEMORIA-CORTA.md'),
+ ('dale con xhigh todo bien, vos sabes mas que yo', 'docs/ARRANQUE-CHAT-NUEVO.md'),
  ('otro carro', 'docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md'),
  ('dame los prompts siempre para copiar, soy vago y no voy al md', 'docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md'),
  ('Revisar los 6 consejos con ojo tico', 'CLAUDE.md'),
@@ -261,6 +261,13 @@ def t_enlace_ingreso(b, base, f):
     if '__ENLACE_INGRESO__' in html_ or '__PRO__' in html_: return 'quedan marcadores sin completar en la página'
     bs = open(f'{AQUI}/build.py', encoding='utf-8').read()
     if "ENLACE_INGRESO = os.environ.get('ENLACE_INGRESO', '%s')" % URL_INGRESO not in bs: return 'build.py no deja el enlace como variable'
+LINEA_PRUEBA_O = 'La O cerrada se puede ver ya en un enlace de prueba: https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P. El de siempre se actualiza solo con tu «dale».'
+def t_enlace_prueba(b, base, f):
+    ctx, pg = pagina(b, f'{base}/{f}.html', 390)
+    r = pg.evaluate("(()=>{const p=document.getElementById('enlace-prueba');return {t:p&&p.textContent,a:p&&[...p.querySelectorAll('a')].map(a=>a.getAttribute('href')),b1:p&&p.closest('section').id,box:p&&!!p.closest('.p-box'),o:[...document.querySelectorAll('#b1 .p-box a')].map(a=>a.getAttribute('href'))}})()"); ctx.close()
+    if plano(r['t'] or '') != LINEA_PRUEBA_O: return 'la línea del enlace de prueba no es la pedida: %r' % (r['t'] or '')[:140]
+    if r['a'] != ['https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P'] or r['b1'] != 'b1' or not r['box']: return 'el enlace de prueba no está (como enlace) junto al aviso del enlace de O: %s' % r
+    if 'https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k' not in r['o']: return 'el enlace de O de siempre ya no está en el bloque 1'
 def t_bloque3(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', 390)
     r = pg.evaluate("({t:document.getElementById('b3-texto')&&document.getElementById('b3-texto').textContent,cajas:document.querySelectorAll('#b3 textarea').length,todo:document.getElementById('b3').innerText,pro:!!document.getElementById('pro')})"); ctx.close()
@@ -467,7 +474,7 @@ def t_barra(b, base, f):
         if t['endBottom'] > t['barTop'] + 1: return 'a %d px la barra tapa el final: %s' % (w, t)
 
 PRUEBAS = [('desborde', t_desborde), ('botones', t_botones), ('letra', t_letra), ('consola', t_consola), ('origen', t_origen), ('imagenes', t_imagenes), ('imagenes_cargan', t_imagenes_cargan), ('cajas', t_cajas), ('marcas', t_marcas),
-           ('copiar', t_copiar), ('copiar_falla', t_copiar_falla), ('bloques_exactos', t_bloques_exactos), ('frases', t_frases), ('enlace_ingreso', t_enlace_ingreso), ('bloque3', t_bloque3), ('w6_botones', t_w6_botones), ('prompts_orden', t_prompts_orden), ('textos_revisor', t_textos_revisor), ('dudas_notas', t_dudas_notas), ('sin_recomendacion', t_sin_recomendacion),
+           ('copiar', t_copiar), ('copiar_falla', t_copiar_falla), ('bloques_exactos', t_bloques_exactos), ('frases', t_frases), ('enlace_ingreso', t_enlace_ingreso), ('enlace_prueba', t_enlace_prueba), ('bloque3', t_bloque3), ('w6_botones', t_w6_botones), ('prompts_orden', t_prompts_orden), ('textos_revisor', t_textos_revisor), ('dudas_notas', t_dudas_notas), ('sin_recomendacion', t_sin_recomendacion),
            ('sin_recursos', t_sin_recursos), ('sin_modelos', t_sin_modelos), ('noche', t_noche), ('contrato', t_contrato),
            ('citas', t_citas), ('no_comprobado', t_no_comprobado), ('cobertura', t_cobertura), ('toggle', t_toggle), ('recordar', t_recordar), ('sin_ls', t_sin_ls), ('ls_roto', t_ls_roto), ('barra', t_barra)]
 
@@ -491,6 +498,7 @@ def sab(txt):
      'bloques_exactos': j(ent('Cómo pedir y gastar menos'), ent('Como pedir y gastar menos')),
      'frases': j(ent('Interest and insurance do not lower your debt.'), ent('Interest and insurance do lower your debt.')),
      'enlace_ingreso': j('href="%s"' % URL_INGRESO, 'href="#"'),
+     'enlace_prueba': j('GqTeETmvDhNEdukXnhDh9P</a>', 'GqTeETmvDhNEdukXnhDh9Q</a>'),
      'bloque3': j(ent('sin revisar todavía'), ent('ya revisada')),
      'w6_botones': j('data-v="antes" aria-pressed="false">La nueva</button>', 'data-v="antes" aria-pressed="false">Antes</button>'),
      'prompts_orden': j('P2 &#183; La misma escena', 'P7 &#183; La misma escena'),

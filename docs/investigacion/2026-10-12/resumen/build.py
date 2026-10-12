@@ -15,6 +15,7 @@ RAIZ = os.path.normpath(os.path.join(AQUI, '../../../..'))
 SP = os.environ['SP']
 ENLACE_INGRESO = os.environ.get('ENLACE_INGRESO', 'https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm')
 ENLACE_O = 'https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k'
+ENLACE_PRUEBA_O = 'https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P'
 IMG_SRC = f'{RAIZ}/docs/investigacion/2026-10-05/finerd/imagenes'
 SALIDA = f'{SP}/resumen/pagina'
 
@@ -50,7 +51,7 @@ CITAS = {
  'lenguaje': ('docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md', None),
  'decisiones': ('docs/DECISIONES.md', None),
  'ingreso': ('docs/investigacion/2026-10-12/hoja-ingreso/NOTAS.md', None),
- 'memoria': ('docs/MEMORIA-CORTA.md', None),
+ 'memoria': ('docs/ARRANQUE-CHAT-NUEVO.md', None),
  'luna': ('docs/investigacion/2026-10-05/finerd/maquetas/prompt-ventana-luna.md', None),
  'claude': ('CLAUDE.md', None),
 }
@@ -185,7 +186,8 @@ CAMBIOS = [
 
 def b1():
     s = ('<div class="p-box"><b>Es el mismo enlace de O de siempre.</b>'
-         f'<p>Muestra la versión del 9 oct hasta que des el «dale». Ahí se vuelve a publicar solo con tu «dale»; te lo pido en el chat.</p>'
+         '<p>Muestra la versión del 9 oct hasta que des el «dale».</p>'
+         f'<p id="enlace-prueba">La O cerrada se puede ver ya en un enlace de prueba: <a href="{ENLACE_PRUEBA_O}" target="_blank" rel="noopener">{ENLACE_PRUEBA_O}</a>. El de siempre se actualiza solo con tu «dale».</p>'
          f'<a class="p-link" href="{ENLACE_O}" target="_blank" rel="noopener">Abrir la maqueta O</a>'
          '<p>Capturas de Chromium a 390 px, con el reloj fijo. Medidas: 13 secciones, 0 fallas en la maqueta nueva (143 en la del 9 oct). No se probó en iPhone.</p></div>')
     s += '<h3 class="p-sub">13 cambios: marcá «Bien» o «Cambiar»</h3>'

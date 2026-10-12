@@ -8,7 +8,7 @@
 3. **Maqueta O cerrada** (NOTAS §10): prueba en https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P; el enlace de siempre (7XPmSz1Tq3Vy8ocBWuza6k) sigue en la versión del 9 oct hasta el «dale». La publica el agente que la arma (5,5 MB; el publicador no la puede leer).
 4. **Hoja del ingreso** (H1): https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm (A recomendada; textos que salen, l.513 y l.554 del spec, los aprueba Wilmer).
 5. Lo que espera a Wilmer vive en `docs/DECISIONES.md` (24 abiertas el 12 oct; filas nuevas T1b, H1, PM, I1, O10).
-6. Documentos del 12 oct en `docs/investigacion/2026-10-12/`: plan-maquetas-a-app.md, propuesta-spec-X1-tipo-de-cambio.md, prompts-casa.md, instrucciones-wilmer.md, mensaje-chat-app.md, hoja-ingreso/, resumen/, pruebas-O/.
+6. Resumen gráfico del 12 oct: https://claude.ai/artifact/DGgTLSGg5uEvy3WKP7nE63. Documentos del 12 oct en `docs/investigacion/2026-10-12/`: plan-maquetas-a-app.md, propuesta-spec-X1-tipo-de-cambio.md, prompts-casa.md, instrucciones-wilmer.md, mensaje-chat-app.md, hoja-ingreso/, resumen/, pruebas-O/.
 7. Pase de chat: latido a los 500 mil, `docs/ARRANQUE-CHAT-NUEVO.md`; el handoff del 12 oct está en `docs/handoff/`.
 8. Hallazgo del 12 oct: el contenedor dibuja con Inter y las notas del 9 oct se midieron con Liberation Sans; cuatro cifras de O cambian por eso (pruebas-O/RESULTADO.md). El iPhone usa otra fuente: nada de esto está comprobado ahí.
 9. Prompt Fixer no está instalado (ListPlugins vacío). WebKit de Playwright se instaló a mano en el contenedor (no persiste).
