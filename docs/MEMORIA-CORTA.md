@@ -1,6 +1,6 @@
 # Memoria corta de Homecoming · chat de la app (la carga el hook en cada sesión; tope del hook: 10,000 caracteres)
 
-**Antes de hacer nada:** leé enteros, con Read, `docs/ESTADO.md` y el handoff más nuevo de `docs/handoff/`. El spec (`docs/HOMECOMING-v7-SPEC.md`) es la fuente de verdad. El libro de decisiones lo lleva el chat de diseño: `git show origin/claude/investigacion-finerd:docs/DECISIONES.md`. La bitácora (`docs/BITACORA.md`) solo cuando haga falta historia. El resumen de un compactado no reemplaza esos archivos.
+**Antes de hacer nada:** leé enteros, con Read, `docs/ESTADO.md` y el handoff más nuevo de `docs/handoff/` (hoy `2026-10-12-app-noche.md`). El spec (`docs/HOMECOMING-v7-SPEC.md`) es la fuente de verdad. El libro de decisiones lo lleva el chat de diseño: `git show origin/claude/investigacion-finerd:docs/DECISIONES.md`. La bitácora (`docs/BITACORA.md`) solo cuando haga falta historia. El resumen de un compactado no reemplaza esos archivos.
 
 ## Dos chats, dos ramas (Wilmer, 10 oct)
 - **App** (código, spec, versiones, Netlify): esta rama, `claude/dreamy-faraday-wt46rh`.
@@ -19,6 +19,7 @@
 - **Después:** U3, U5, U6 y U4 (spec 6l U), ensayo de Wilmer, `beta`. Las maquetas del chat de diseño (maqueta O, plan de 43 puntos para pasarlas a la app) llegan después: coordinar con ese chat.
 
 ## Reglas que más se olvidan
+- **En este chat solo lo de la app** (Wilmer, 12 oct: «acá es solo lo del app y tenemos otro de diseño»). La coordinación y el kanban son del chat Tablero (`claude/tablero`).
 - `CLAUDE.md` 1–12: spec antes que código; un commit por cambio; caché por versión; prueba que falle antes; revisión independiente (`revisor-entrega`) antes de mostrar; lo que se escape va al registro 7b de ESTADO.
 - **Netlify** (sitio `nacatamal`): `beta-prueba` es el enlace de prueba; una subida por versión terminada; verificar con curl (versión en `sw.js`, `x-robots-tag`, `presupuesto.html` 404, `x-hc-boveda`). `beta` solo después de que Wilmer vea todo en `beta-prueba`. `main` nunca. Si los créditos bajan de 40, no se sube nada.
 - **Un aviso que pide push no autoriza subir `beta-prueba`:** subir publica. Si la unión local no está lista, `beta-prueba` local vuelve al commit publicado.
