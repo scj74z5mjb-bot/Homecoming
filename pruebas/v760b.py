@@ -451,7 +451,7 @@ async def d1_03(E, o):
                 # cierre de la tanda 2 (12 oct, H6a): «pasan a {next}» nombra la deuda a la que el motor le da esa plata. Con la tarjeta + Celular (sin plata de más) la tarjeta queda
                 # en cero primero y después solo queda una compra a cuotas, que nunca recibe lo de más (P2 b): no hay «pasan a» (antes «pasan a Celular», falso). Con «Faltan de anotar»
                 # y dos compras a cuotas, el motor le da lo de Tele a «Faltan de anotar» (regla 2 de v7.59), no a Ropa. pasa_a None = sin «pasan a», solo «{name} queda en cero en…»
-                for nombre, ds, presu, nombre_primera, pasa_a in (('tarjeta + cuota', TARJ_CUO, 55000, 'Tarjeta', None), ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 200000, 'Ropa', 'Faltan de anotar')):
+                for nombre, ds, presu, nombre_primera, pasa_a in (('tarjeta + cuota', TARJ_CUO, 55000, 'Tarjeta', None), ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 200000, 'Faltan de anotar', 'Faltan de anotar')):  # H6b (12 oct): el plan empieza por la que recibe lo de más según el motor, como dice Deudas (antes «Ropa»)
                     P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
                     vistos = await recorrer_wiz(P, lang)
                     nom = 'control · ' + nombre
