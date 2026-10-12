@@ -92,3 +92,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Tarjeta de los stickers, nota (5:07 p. m.): «Esperemos a la noche y yo te pido los prompts».
 - En el chat (5:08 p. m.): «listo el tablero 7.60». Tablero le manda el enlace y el formato a App y Diseño (T014). Qué quiso decir con «7.60» se le preguntó.
 
+## 12 oct 2026, 5:15 a 5:17 p. m. · tarjetas de App en el kanban (las anota App; aquí, lo que toca a Tablero)
+- p11 «A»: la matemática la construye el grande; lo demás, el rápido; el grande revisa todo. Excepción a «[el rápido] construye, [el grande] revisa» (3:25 p. m.).
+- p10, nota: «prefiero que diga lo que hace pero explicado sencillo en cajas, esto no estaba rediseñado ya? revisa». Tablero revisó: ¿Y si…? con cajitas está aprobado (LENGUAJE 18) y entra en la v7.64 (P22). Aviso T015.
+- p13 «B» con nota «no entiendo, explicame». App la vuelve a preguntar, explicada (T015).
+- Wilmer en el chat Tablero (5:18 p. m.): «espero le pases las informaciones a app y diseño, que tu falta de claridad me hizo mandarte lo del tablero en el mensaje pasado ugh». Falla de Tablero: no dijo que las respuestas del kanban le llegan solas a cada chat.
+
