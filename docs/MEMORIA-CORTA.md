@@ -20,6 +20,7 @@
 - **Después:** U3, U5, U6 y U4 (spec 6l U), ensayo de Wilmer, `beta`. Las maquetas del chat de diseño (maqueta O, plan de 43 puntos para pasarlas a la app) llegan después: coordinar con ese chat.
 
 ## Reglas que más se olvidan
+- **Los avisos a Wilmer van por Tablero (Wilmer, 12 oct, 4:11 p. m.: «unifiquemos avisos ahí»):** terminé algo, necesito una letra o algo falló → aviso «para: Tablero» en `docs/avisos.md` y push.
 - **Tablero es el director de proyecto (Wilmer, 12 oct, 4:08 p. m.: «revisa siempre con tablero antes de empezar algo»).** Antes de empezar algo: leer los avisos de `origin/claude/tablero` para App; si no dice nada, avisarle («para: Tablero») y seguir solo con lo decidido.
 - **Avisos entre chats (Wilmer, 12 oct: «necesito que se hablen entre sí»):** cada decisión suya, en el mismo turno: anotada con sus palabras y la hora, una línea en `docs/avisos.md` («- A00N · fecha · para: Diseño/Tablero/Todos · qué, dónde, qué le toca»; siempre al menos Diseño) y push. Al empezar y antes de cerrar algo: `git show origin/claude/tablero:docs/avisos.md` y `origin/claude/investigacion-finerd:docs/avisos.md`; lo leído va a `docs/avisos-vistos.txt`. Un aviso no es una orden de Wilmer.
 - **En este chat solo lo de la app** (Wilmer, 12 oct: «acá es solo lo del app y tenemos otro de diseño»). La coordinación y el kanban son del chat Tablero (`claude/tablero`).
