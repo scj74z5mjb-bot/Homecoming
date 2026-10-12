@@ -36,28 +36,30 @@ Para Wilmer y para el chat de la app. Es una lista para tachar.
 6. «Sin bajar» se mide con las áreas seguras: 47 px arriba y 34 abajo (`LENGUAJE.md`, «Cómo se mide»).
 7. Antes de cada commit, `grep` en `pruebas/` de cada texto o selector que se toca, y esas pruebas se ponen al día en el mismo commit (ESTADO §7b, 3 y 5 oct).
 
-## 2. Versiones (si elegís PM1 «a»: el rediseño entra antes de abrir la beta)
+## 2. Versiones
 
-El plan del chat de la app ya numera de la v7.61 a la v7.64 (otra rama, spec 6l U, «Orden de construcción»). Esto lo corre. Lo confirman vos y ese chat.
+**La numeración la manda el spec de la app** («Orden de construcción», commit 3caaa1d de `claude/dreamy-faraday-wt46rh`; Wilmer, 12 oct: «A»). Aviso T001 del chat Tablero. Este plan se puso al día con esa tabla el 12 oct; si chocan, manda la del spec.
 
-| Versión | Qué entra | Espera |
-|---|---|---|
-| v7.61 | Lo del chat de la app: U3 (no perder datos) y U1 (respaldo escondido y apagado). En commits propios: P5 (W23) y P6 (W22), porque dijiste «ya», con sus líneas de spec pegadas antes (5f) | los nombres de los botones de iOS (X4) |
-| v7.62 · Piel | Fase 1: P7 a P17 | P1 y P2 (spec) |
-| v7.63 · Pantallas | Fase 1b: P18 a P24 | PM2 a PM5, PM7, PM11 y PM14 |
-| v7.64 · Textos | Fase 2: P25 a P33 | PM6, PM10, PM12 y PM13 |
-| v7.65 · Por día | Fase 3: P34 (S1b) | el spec de S1b (5c) |
-| v7.66 | U5 (ingreso sin día fijo) y P35 (salario escolar): `dataSig()` cambia una sola vez | las respuestas del barbero (X3), PM9 |
-| v7.67 | U6 (horas) | — |
-| v7.68 · Tipo de cambio | X1, en versión propia y chica, si elegís X1-a y X1-c «a» (`propuesta-spec-X1-tipo-de-cambio.md`) | los términos y el token del BCCR |
-| v7.69 | U4 («Contanos», guía y encuesta): va de última porque describe la app terminada | todo lo de arriba |
-
-Si elegís PM1 «b» (después de la primera tanda de la beta), las fases 1 a 3 van de la v7.65 en adelante y U4 se rehace después.
+| Versión (spec de la app) | Qué entra de este plan |
+|---|---|
+| v7.61 · Tu plan | P5 (W23) y P6 (W22), con sus líneas de spec (5f); el «36%» del paso 4; «twice a month» |
+| v7.62 · No perder datos | U3 y U1 (de la app); no trae nada de este plan |
+| v7.63 · Piel | Fase 1: P7 a P17 (espera P1 y P2, y el formato de los montos: aviso T002) |
+| v7.64 · Pantallas | Fase 1b: P18 a P24; Tu plan opción 1 pasa a la tarjeta nueva (C25) |
+| v7.65 · Textos | Fase 2: P25 a P33, con la hoja «Ya pagué» (P33) |
+| v7.66 · Tu mes | Fase 3: P34 (S1b, «Por día») y la hoja «Lo que te llega al mes» (H1 «A», con PF5) |
+| v7.67 · Ingreso sin día fijo | U5 y P35 (salario escolar): `dataSig()` cambia una sola vez |
+| v7.68 · ¿Ya pagaste? | — (BETA-YAPAGASTE) |
+| v7.69 · Horas | U6 |
+| v7.70 · PRO | PF1 a PF4 (página de opciones del PRO) |
+| v7.72 · Bienvenida viva | — (arte de Wilmer, T1b) |
+| v7.73 · Dólares (flexible) | X1 (`propuesta-spec-X1-tipo-de-cambio.md`) |
+| v7.74 · Lista para la beta | U4 («Contanos», guía y encuesta) |
 
 **Dependencias de orden:**
-- **S1b (v7.65) y U5 (v7.66).** S1b no necesita a U5 para construirse: usa `paydays().days`, y U5 hace que en el modo sin día fijo esa función devuelva el mes del calendario. La dependencia va al revés: el spec de U5 (otra rama, 6l U5, «No cambia la fórmula de `weekAmount()`») y sus pruebas 2 y 3 hablan de «Por semana», y se ponen al día con S1b. Si U5 saliera antes, S1b se construye igual después.
-- **P5 y P6 (v7.61)** entran solo si antes se pegan sus líneas de spec (5f, W23 y W22).
-- **X1 (v7.68)** no depende del rediseño; va antes de U4 porque la guía de la beta tiene que nombrarlo si se ve en Ajustes.
+- **S1b (v7.66) y U5 (v7.67).** S1b no necesita a U5 para construirse: usa `paydays().days`, y U5 hace que en el modo sin día fijo esa función devuelva el mes del calendario. La dependencia va al revés: el spec de U5 (otra rama, 6l U5, «No cambia la fórmula de `weekAmount()`») y sus pruebas 2 y 3 hablan de «Por semana», y se ponen al día con S1b.
+- **P5 y P6 (v7.61)** entran solo si antes se pegan sus líneas de spec (5f, W23 y W22). El spec de la app ya las trae (ee16ede).
+- **X1 (v7.73)** no depende del rediseño; es flexible: si no está listo, se salta sin atrasar la beta.
 
 ---
 
@@ -98,39 +100,39 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - Queda sin respuesta si las barras del carrusel de Deudas (4 px) suben (`M/NOTAS.md` §10 e): PM13.
   - Texto: no. Matemática: no.
   - Pruebas: `margenestest.py`, `botonestest.py` y una medida nueva del alto.
-  - Versión: v7.62. Tamaño: sin plan contra el código todavía.
+  - Versión: v7.63. Tamaño: sin plan contra el código todavía.
 - [ ] **P8 · LENGUAJE 11 y W8 «a»: flechitas en una sola línea.**
   - Qué cambia: el `.chev` de filas, cajitas y hojas termina en ancho − 43 (347 a 390, 277 a 320). La caja de «Cuánto va a cada deuda este mes» pierde borde y relleno: era la excepción, en 332.
   - En «Pagos de este mes» la flechita va pegada al nombre (LENGUAJE 29).
   - Maqueta: N. La medida de las flechitas no está en el repo: se reescribe.
   - Texto: no. Matemática: no.
   - Pruebas: una nueva, de otro agente; `botonestest.py`.
-  - Versión: v7.62. Tamaño: sin plan contra el código todavía.
-- [ ] **P9 · W7 «a»: las monedas de Ajustes pasan de 35,5 a 44 px de ancho.** CSS de los chips. Pruebas: `botonestest.py`. Versión: v7.62.
+  - Versión: v7.63. Tamaño: sin plan contra el código todavía.
+- [ ] **P9 · W7 «a»: las monedas de Ajustes pasan de 35,5 a 44 px de ancho.** CSS de los chips. Pruebas: `botonestest.py`. Versión: v7.63.
 - [ ] **P10 · LENGUAJE 15 y L32 5c: albaricoque.**
   - Qué cambia: van en albaricoque «Ya pagué» en toda la app, «Ya lo pagué» (gasto del año) y «Anotar el pago». Los demás botones principales siguen azules.
   - El token `--apricot` no cambia (CLAUDE.md, «Diseño»).
   - Contraste: el texto de «Ya pagué» es `--on-apricot` (#252B3A) sobre `--apricot` (#F1B38C): 7,79:1 con la fórmula de WCAG. Los dos tokens están una sola vez, en el `:root` de l. 22, y el tema claro no los cambia: vale de día y de noche, y pasa 4,5:1. Es cuenta sobre los tokens, no medido en pantalla.
   - Texto: no. Matemática: no.
   - Pruebas: `botonestest.py` y una de contraste.
-  - Versión: v7.62. Tamaño: sin plan contra el código todavía.
+  - Versión: v7.63. Tamaño: sin plan contra el código todavía.
 - [ ] **P11 · LENGUAJE 8 y L32 3a: rótulos.**
   - Los de las cajitas van en minúscula (solo la primera letra en mayúscula). «TU PRÓXIMO PAGO» y los rótulos de tarjetas siguen en mayúscula.
   - Es CSS (`text-transform`): el diccionario no cambia.
   - Pruebas: `grep` en `pruebas/` de las que comparan rótulos.
-  - Versión: v7.62.
-- [ ] **P12 · LENGUAJE 10: íconos en filas, solo el «?» de «¿Cómo funciona esta pantalla?».** La auditoría lo deja «sin verificar» (`auditoria-feedback.md`, fila 10): primero se cuenta qué filas llevan ícono hoy. Versión: v7.62.
+  - Versión: v7.63.
+- [ ] **P12 · LENGUAJE 10: íconos en filas, solo el «?» de «¿Cómo funciona esta pantalla?».** La auditoría lo deja «sin verificar» (`auditoria-feedback.md`, fila 10): primero se cuenta qué filas llevan ícono hoy. Versión: v7.63.
 - [ ] **P13 · LENGUAJE 13, W9 «a» y L32 15a: «¿Cómo funciona esta pantalla?» al final de las cuatro pestañas.**
   - Hoy va arriba: `door('tour',t('ct_help')…)`, en `vToday` (l. 1640), `vDebts` (l. 1701), `vSavings` (l. 1789) y `vProgress` (l. 1808).
   - Texto: ya existe (`ct_help`).
   - Pruebas: `tourtest.py` y `hoytest.py`.
-  - Versión: v7.62.
-- [ ] **P14 · LENGUAJE 16: en las hojas, arte chico y nunca en franja.** Es como en la v7.57 (`M/NOTAS.md` §3, punto 3): queda como regla con su prueba. La franja va con cada pantalla (P18, P19 y P21). Versión: v7.62.
+  - Versión: v7.63.
+- [ ] **P14 · LENGUAJE 16: en las hojas, arte chico y nunca en franja.** Es como en la v7.57 (`M/NOTAS.md` §3, punto 3): queda como regla con su prueba. La franja va con cada pantalla (P18, P19 y P21). Versión: v7.63.
 - [ ] **P15 · LENGUAJE 3: densidad dinámica.**
   - Normal; se compacta con alto menor de 700 o ancho menor de 375. Se decide al abrir y al girar (`h-compacta`, `H2/NOTAS.md` §7). No achica la letra.
   - La parte de «letra grande» espera P38 (W12).
   - Pruebas: `margenestest.py` (SE) y una nueva que gira la pantalla.
-  - Versión: v7.62.
+  - Versión: v7.63.
 - [ ] **P16 · LENGUAJE 2, 18 y 29: la cajita, como pieza.**
   - Toda la cajita es un botón, con «›» arriba a la derecha y sin texto de enlace.
   - Rótulo arriba y número debajo, sin espacio de más (`o-gap.py`: 12 px).
@@ -138,11 +140,11 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - Blancas en las pestañas; celestes (`--accent-soft`) en las hojas.
   - Solo la pieza y su CSS; cada pantalla la usa en Fase 1b.
   - Pruebas: pasar `O/pub/guiones/o-gap.py` y `o-desbordes.py`; `botonestest.py`.
-  - Versión: v7.62. Tamaño: sin plan contra el código todavía.
+  - Versión: v7.63. Tamaño: sin plan contra el código todavía.
 - [ ] **P17 · LENGUAJE 29: «‹ Atrás» arriba en la pantalla del respaldo.**
   - Queda detrás de `SW_RESPALDO` (U1): en la beta no se ve.
   - Pruebas: `synctest.py` (con `window.HC_RESPALDO=true`) y `tuitest.py`.
-  - Versión: v7.62.
+  - Versión: v7.63.
 
 ### Fase 1b · Pantallas (con textos que ya existen o que viste en la maqueta)
 
@@ -152,13 +154,13 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - **Las 4 cajitas** (P16): horas, hasta tu día de pago, ahorro de emergencia y cuánto del camino llevás.
   - **Se van** la tarjeta de horas (`#hoursCard`, l. 1643) y la de «Hasta…» (`#untilCard`, l. 1645–1646).
   - **Se quedan:** la tarjeta del nombre, el aviso de compras a cuotas, los próximos pasos y el consejo después de pagar.
-  - Las tarjetas de U3 (v7.61) no tienen lugar diseñado (choque C16).
+  - Las tarjetas de U3 (v7.62) no tienen lugar diseñado (choque C16).
   - Antes hay que decidir C13 (el texto de la fila), C14 (el rótulo), W10 (los avisos) y W11 (el ahorro en ₡0): PM2 a PM5.
   - Texto: ninguno nuevo si se usan `eb_until` y `until_left`. La maqueta usa `r_left` «Te quedan hasta el {payday}», que es nueva y choca con D3.
   - De noche la franja sigue con el sol hasta que exista la ventana con luna (P40).
   - Matemática: no. Los números ya existen: `hoursFloor()`, `freeCash()`, el ahorro y el capital pagado.
   - Pruebas: `hoytest.py`, `journey.py`, `tourtest.py`, `botonestest.py`, `margenestest.py`, `v727test.py`, `v729test.py`, `listatest.py` (l01 y l32), `v758test.py`, `v759test.py` (W1) y `v760test.py`. Otra mide «sin bajar»: el pago y «Ya pagué» enteros a 320 con áreas seguras.
-  - Versión: v7.63. Tamaño: sin plan contra el código todavía.
+  - Versión: v7.64. Tamaño: sin plan contra el código todavía.
 - [ ] **P19 · Deudas (LENGUAJE 4, 5, 9, 17 y 25; W8).** Cambian `vDebts()` (l. 1672) y `shTotal()` (l. 1732).
   - «Debés en total» con franja (el reloj de arena) y velo.
   - Al abrir, carrusel; se cambia con «Ver todas en lista» / «Ver de a una» (`f2_list` y `f2_one`: nuevas, las viste en la maqueta, sin aprobar aparte).
@@ -169,7 +171,7 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - **Dependencia:** el rediseño de Tu plan «opción 1» (decidido el 8 oct; otra rama, 6l T, cierre de v7.60, punto 9) no está en la v7.60: no existen `plan_more_to` ni `plan_end_about`. Se construye dentro de la tarjeta nueva, en el mismo paso (C25).
   - Matemática: no.
   - Pruebas: `anillotest.py`, `v758test.py`, `v759test.py`, `v760b.py`, `lista6l` (l06, l08, l09, l12, l24 y l26), `etiquetadtest.py`, `flechatest.py`, `tourtest.py`, `zoomtest.py` y `cuotastest.py`.
-  - Versión: v7.63. Tamaño: sin plan contra el código todavía.
+  - Versión: v7.64. Tamaño: sin plan contra el código todavía.
 - [ ] **P20 · Progreso: estructura (L32 12b, 14b y O3c).** Cambian `vProgress()` (l. 1803), `stkCardHTML()` (l. 2643) y `paysCardHTML()`.
   - La barra de 18 px va dentro de la fila «Cuánto del camino llevás › {pct}%».
   - **La tira de stickers** pasa de grilla fija de 3 (CSS, l. 446: tres columnas con 12 px entre ellas) a carrusel de 26 con el cuarto asomado (O3c). A 390, la tarjeta deja 304 px útiles (`main` con 20 px de cada lado, l. 49; `.card` con 22 px de relleno y su borde, l. 54): cada sticker de la grilla mide unos 93 px ((304 − 24) ÷ 3). Con tres de 93 no hay lugar para que asome un cuarto dentro de la tarjeta; la maqueta O lo resolvió achicándolos a 87. Hay que decidir si la tira puede salir del borde de la tarjeta (PM15).
@@ -178,7 +180,7 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - Sin stickers en los pagos (14b).
   - Texto: lo de 12b y 13b va en P28.
   - Pruebas: `achtest.py`, `stktest.py`, `v725test.py`, `v727test.py`, `v729test.py`, `lista6l/l10.py`, `tourtest.py` y `wiztest.py`.
-  - Versión: v7.63.
+  - Versión: v7.64.
 - [ ] **P21 · Tu plata: estructura (L32 1b y 4b; 7c, el aguinaldo).** Cambian `moneyTop()` (l. 1759) y la tarjeta del ahorro.
   - «Lo que te queda» con franja. Debajo, la cajita «{eb_until}» (días que faltan y el día).
   - **La cajita «Por semana» no se construye:** la reemplaza «Por día» en P34. Mientras, queda la línea `mn_week` de hoy (l. 1763).
@@ -187,12 +189,12 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - **El recorrido:** el paso 1 ilumina la tarjeta y las cajitas juntas (`#mnTop`, `O/NOTAS.md` §7, punto 6).
   - Matemática: no.
   - Pruebas: `rtest.py`, `v734test.py`, `paso3test.py`, `qtest.py`, `v727test.py`, `v729test.py`, `hoytest.py`, `tourtest.py` y `v760test.py`.
-  - Versión: v7.63.
+  - Versión: v7.64.
 - [ ] **P22 · Hojas con cajitas (LENGUAJE 18 y 29).**
   - El historial de una deuda (`shHist`, l. 2197), las entradas y salidas (`shFundLog`, l. 1751), ¿Y si…? (`shWhatIf`, l. 2689) y el camino (`shWay`, l. 1816) llevan cajitas celestes.
   - «Sus datos» del gasto del año (`shYearly`, l. 2728) va en 2 × 2, con «Cambiar» de 44 px a 6 px de las cajitas.
   - Pruebas: `v725test.py`, `v729test.py`, `v710.py`, `botonestest.py` y `margenestest.py`.
-  - Versión: v7.63 (estructura) y v7.64 (textos).
+  - Versión: v7.64 (estructura) y v7.65 (textos).
 - [ ] **P23 · «Pagos de este mes» (L32 5c; LENGUAJE 29).** Cambia `shMonth()` (l. 1655).
   - Una fila por deuda: «toca pagar el {día}» a la izquierda y su estado a la derecha.
   - Tocar la fila la elige. La flechita pegada al nombre abre la deuda (botón aparte, de 44 × 44).
@@ -200,7 +202,7 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - **Falta un estado:** una deuda pagada a medias (6l S P6, v7.59: `amount` y `part`). La maqueta no lo tiene (C20).
   - Texto: los estados van en P26. Hay dos textos para lector de pantalla sin aprobar (`px_pick_row` y `px_open_debt`).
   - Pruebas: `v759test.py` (P6), `listatest.py`, `ntest.py`, `qtest.py`, `botonestest.py`, `margenestest.py` y `v751/en-03-t1.py`.
-  - Versión: v7.63.
+  - Versión: v7.64.
 - [ ] **P24 · Ajustes aj-2 (LENGUAJE 20, 26 y 29; W18 «b»; W19 «a»).** Cambia `vSettings()` (l. 2750).
   - Una página, sin títulos de grupo.
   - «Datos de ejemplo» es una fila que abre su propia pantalla.
@@ -208,7 +210,7 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - Al terminar de activar el respaldo quedás en «Tu respaldo» (W19 a).
   - Va junto con tres cosas del chat de la app: U1 esconde el respaldo, U4 agrega «Contanos ›» y U5 agrega el `.seg` del día de pago (C26).
   - Pruebas: `tuitest.py` (u03 y u04), `qtest.py`, `nametest.py`, `journey.py`, `margenestest.py`, `botonestest.py`, `v760test.py`, `seguridadtest.py` y `synctest.py`.
-  - Versión: v7.63.
+  - Versión: v7.64.
 
 ### Fase 2 · Textos que ya aprobaste
 
@@ -219,7 +221,7 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - `px_wi_extra_how` nombra «¿Te cayó plata extra?» (C13).
   - El inglés de las 131 no lo revisó una persona (`M/NOTAS.md` §7).
   - Pruebas: `invariantes.py` (paridad), `ttxttest.py`, `v758test.py`, `v758b.py`, `wiztest.py`, `onbtest.py`, `primerusotest.py` y `v729test.py`; `botonestest.py` y `margenestest.py` en los dos idiomas.
-  - Versión: v7.64. Tamaño: sin plan contra el código todavía.
+  - Versión: v7.65. Tamaño: sin plan contra el código todavía.
 - [ ] **P26 · L32 2c y O4c: el estado de cada salida en «Tu mes».**
   - Deudas: «Por pagar» / «Pagadas {n} de {m}» / «Pagadas este mes ✓».
   - Ahorro: «Por apartar» / «Apartado ✓».
@@ -227,7 +229,7 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - **Regla que falta (propuesta):** una deuda cuenta como pagada con el pago del mes completo (`monthDone`, otra rama 6l T, regla 4); a medias, no.
   - Matemática: no. Cuenta lo que `monthPayments()` (l. 1555) ya da.
   - Pruebas: `rtest.py`, `v734test.py` y `v759test.py`.
-  - Versión: v7.64.
+  - Versión: v7.65.
 - [ ] **P27 · L32 4b, O1a y W3 «a»: la cajita «Siguiente paso».**
   - Dice «faltan {amount}» y debajo el mes en tres letras y el año, sin punto: «ago 2027»; en inglés, «Aug 2027». Con W36 «a» (septiembre), setiembre se escribe «sep».
   - La frase larga va en su hoja.
@@ -235,36 +237,36 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - A 320 la maqueta lo deja en una línea con «·» (`O/NOTAS.md` §7, punto 3): PM13.
   - Matemática: no. Sale de la cuenta de `sav_goal`.
   - Pruebas: `O/pub/guiones/o2-medidas.py` (3), `v729test.py` y `rtest.py`.
-  - Versión: v7.64.
+  - Versión: v7.65.
 - [ ] **P28 · L32 12b, 13b y W13 «a»: lo que falta, en Progreso.**
   - El tarrito dice «Faltan {n} h para {name}.» (en singular, «Falta 1 h para {name}.»).
   - Debajo de cada sticker que sigue va lo que falta, en minúscula: «falta 1 pago», «faltan {amount}», «faltan {n} h», «falta 1 mes» / «faltan {n} meses».
   - El sticker que es la misma meta del tarrito no lleva línea.
   - Hoy dice lo que llevás («{have} de {need} h», `ach_prog_h`, l. 529): C8.
   - Pruebas: `achtest.py`, `v727test.py` y `lista6l` (l10 y l11).
-  - Versión: v7.64.
+  - Versión: v7.65.
 - [ ] **P29 · L32 6b: «Qué podés mover ›».**
   - Cuando no alcanza, una fila-puerta dentro de «Tu mes» abre tres puertas: bajar el ahorro al mes, bajar lo de más y revisar lo básico. Termina con «Si ni así alcanza, hablá con quien te prestó antes de atrasarte.».
   - Se va el consejo corto de arriba (`r_short_b`, que puso ahí 6l T6).
   - Pruebas: `rtest.py`, `v734test.py` y `paso3test.py`.
-  - Versión: v7.64.
+  - Versión: v7.65.
 - [ ] **P30 · O6c: `f_budget` «Lo de más, al mes» pasa a «Lo de más, a tus deudas».**
   - Es la hoja «Cuánto pago al mes» (l. 865).
   - El inglés que viste choca con 6l F (C29): PM10.
   - Pruebas: `cambiartest.py`, `v758test.py` y `v760test.py` (antes, `grep`).
-  - Versión: v7.64.
+  - Versión: v7.65.
 - [ ] **P31 · N58-5 «b»: «36%» sin espacio.**
   - En español hay 19 claves con espacio antes del %, entre ellas 4 textos de U2 que aprobaste el 6 oct y la frase de 6l A F1. Lista en C5.
   - Pruebas: las que buscan « %»: `v758b.py`, `lista6l` (l09 y l26), `ttxttest.py`, `v759test.py`, `cuotastest.py`, `tui/u18.py`, `cambiartest.py`, `modelosindependientes.py`, `tuitest.py` y `listatest.py`.
-  - Versión: v7.64, o sola antes.
-- [ ] **P32 · W2 «b»: «Esta deuda ya está en cero.» en un renglón a 390.** La empuja la columna de montos de la lista de Deudas. Prueba nueva en los dos idiomas. Versión: v7.64.
+  - Versión: v7.65, o sola antes.
+- [ ] **P32 · W2 «b»: «Esta deuda ya está en cero.» en un renglón a 390.** La empuja la columna de montos de la lista de Deudas. Prueba nueva en los dos idiomas. Versión: v7.65.
 - [ ] **P33 · «Ya pagué» yp-3 (LENGUAJE 21 y 24; W4 «c»; W5 «a»).** Cambia `shPay()` (l. 2157).
   - Monto grande; dos cajitas, «Bajó la deuda» y «Horas a casa»; los intereses y la fecha detrás de «Cambiar intereses o fecha»; «Anotar el pago» en albaricoque.
   - **No se construye hasta resolver C18 y C19.** U2 (v7.59) ya trae el campo de intereses con el interés calculado, y eso cambia lo que decidiste sobre la v7.57.
   - W6 «a» era para el panel de la maqueta: no entra a la app.
   - Texto (W4 c): «Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.» / «What you pay above the interest lowers your debt and brings hours home.». Es falsa en un préstamo con pólizas y en una tarjeta con comisión (C19). Propuesta, para todos los tipos: «Lo que pagás por encima de los intereses, comisiones y cargos baja tu deuda y trae horas a casa.» / «What you pay above interest, fees and charges lowers your debt and brings hours home.» (texto nuevo, lo aprueba Wilmer).
   - Pruebas: `v759test.py` (U2), `modelo_ind_u2.py`, `campostest.py`, `achtest.py`, `stktest.py`, `botonestest.py`, `margenestest.py` y `N/pub/cierre/g_a1.py`.
-  - Versión: v7.64 si se decide; si no, después.
+  - Versión: v7.65 si se decide; si no, después.
 
 ### Fase 3 · Lo que cambia matemática o datos (spec primero y modelo independiente)
 
@@ -275,7 +277,7 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - Matemática: la cuenta es nueva, pero no toca `simulate`, `freeCash()` ni `paydays()`. `mathcheck.py` no cambia; cambia el modelo independiente de `rtest.py`.
   - Texto nuevo, sin aprobar: el rótulo «Por día», «Redondeado», la hoja y el recorrido, con su inglés (5c).
   - Pruebas: una nueva, `pruebas/pordiatest.py`, de otro agente. Se ponen al día `v734test.py`, `rtest.py` y `tourtest.py`, y las pruebas 2 y 3 de U5 (otra rama, 6l U5).
-  - Versión: v7.65. Tamaño: sin plan contra el código todavía.
+  - Versión: v7.66. Tamaño: sin plan contra el código todavía.
 - [ ] **P35 · L32 7c: el salario escolar.**
   - Hoy, en O, se guarda (`S.escolar`) pero no viaja ni cuenta.
   - Para que sea un dato de verdad: va con su año, como `S.aguinaldo`, en `SH_KEYS` (l. 2790), `dataSig()` (l. 1402), `okShared`/`okFile` (l. 2815 y 2829), «Borrar todo» y quizá un paso en enero, como el del aguinaldo (l. 2273).
@@ -283,11 +285,11 @@ Cada punto dice: código; qué cambia (pantalla y pieza); maqueta; texto nuevo; 
   - Cambiar `dataSig()` cuesta una vez: se pierde un borrador pausado de Armá tu plan y «Datos de ejemplo» vuelve a preguntar (otra rama, U5, «`dataSig()` cambia una vez»). Por eso va junto con U5.
   - Matemática: no toca `simulate` ni `freeCash()`.
   - Pruebas: `seguridadtest.py`, `synctest.py`, `syncfix.py`, `journey.py` y `v751/r2-08.py`.
-  - Versión: v7.66.
+  - Versión: v7.67.
 
 ### Fase 4 · Espera diseño, arte o tu decisión (no entra en el pase)
 
-- [ ] **P36 · W10 «a»: alguno o todos los avisos vuelven a Hoy** (la tasa supuesta, las compras a cuotas y lo que vale tu hora). La opción «a» decía «Alguno o todos regresan a Hoy (decime cuáles)» (`docs/investigacion/2026-10-09/pendientes-wilmer/datos.py`, l. 93): falta que digás cuáles. En la v7.60 están en la tarjeta de horas (`hours_sub`, l. 781; `hours_cuo`, l. 910). H2 los sacó. No hay maqueta de dónde van: la hace este chat antes de la v7.63 (PM4).
+- [ ] **P36 · W10 «a»: alguno o todos los avisos vuelven a Hoy** (la tasa supuesta, las compras a cuotas y lo que vale tu hora). La opción «a» decía «Alguno o todos regresan a Hoy (decime cuáles)» (`docs/investigacion/2026-10-09/pendientes-wilmer/datos.py`, l. 93): falta que digás cuáles. En la v7.60 están en la tarjeta de horas (`hours_sub`, l. 781; `hours_cuo`, l. 910). H2 los sacó. No hay maqueta de dónde van: la hace este chat antes de la v7.64 (PM4).
 - [ ] **P37 · W11 «b»: la cajita de ahorro con ₡0, con la frase** «Todavía no tenés ahorro de emergencia. Empezá con lo que puedas…» (`datos.py`, l. 99). La frase ya está; falta dónde va, porque entera no cabe en la cajita (l. 97): PM5.
 - [ ] **P38 · W12 «b»: la app sigue el tamaño de letra del iPhone.** Choca con 6l A F1 (14, 17 y 22 px fijos) y con LENGUAJE 3. Pide investigar y una maqueta. Sin plan contra el código todavía.
 - [ ] **P39 · W41: la dona.** Falta el % en los pedazos chicos (hoy sale solo desde el 8 %), y en tu iPhone la animación «se detenía, cargaba lento o a medias» (6l H). Se mide en el iPhone antes de tocar nada.
@@ -317,7 +319,7 @@ Lo decidido en maquetas que choca con algo escrito en el spec o con la app de ho
 | C13 | H2 (7 oct): la fila «¿Te cayó plata extra?» | D10 y T3 (6 oct, «sí a todos»), construidos en la v7.58: `extra_door` «Anotar un pago extra» (l. 779) y la hoja con el mismo nombre. `px_wi_extra_how` cita el texto viejo | Recomiendo «Anotar un pago extra» en la fila de H2: D10 fue una decisión de texto, después de medir la confusión; H2 decidió el lugar. PM2 |
 | C14 | La cajita con «Hasta que te paguen» | D3 (P3 A, v7.58): `eb_until` y `ct_today3_t` dicen «Hasta tu día de pago» (l. 782). En U5, sin día fijo: «Lo que te queda este mes». `r_left` y `px_until_day` de la maqueta dicen «hasta el {payday}» | El rótulo de D3. PM3 |
 | C15 | LENGUAJE 2: la cajita sin texto de enlace | 6l A F4, l. 756: «Toda puerta … dice qué hay detrás. Se toca la fila, no la tarjeta entera» | Una excepción escrita: la cajita entera es puerta y su rótulo dice qué es (5b, 6m.2) |
-| C16 | H2: pago, fila de plata extra, cajitas 2 × 2 | 6l F, l. 802, el orden de Hoy (el nombre, el pago, la plata extra, cuotas, horas, «Hasta…»). U3 (v7.61) agrega dos tarjetas en Hoy («Ponela en tu inicio» y la copia cada 30 días) que H2 no tiene | Orden nuevo en 6m.1; maqueta con las tarjetas de U3 antes de la v7.63 |
+| C16 | H2: pago, fila de plata extra, cajitas 2 × 2 | 6l F, l. 802, el orden de Hoy (el nombre, el pago, la plata extra, cuotas, horas, «Hasta…»). U3 (v7.62) agrega dos tarjetas en Hoy («Ponela en tu inicio» y la copia cada 30 días) que H2 no tiene | Orden nuevo en 6m.1; maqueta con las tarjetas de U3 antes de la v7.63 |
 | C17 | H2: lo grande es el pago y las horas van en una cajita | 6l A D2-A, l. 753: las horas son «el número grande de Hoy (la cara del producto)». Ya lo había cambiado 6l A F4 (Hoy A, «primero el pago») | Corregir l. 753 |
 | C18 | W5 «a»: «—» en las cajitas de yp-3 hasta tocar intereses | U2 (v7.59): el campo de intereses ya arranca con el interés calculado (`payInt`, l. 2170; `pay_int_est_*`). El «—» tapaba un dato falso con intereses en 0 (`N/NOTAS.md` §9.1), y con U2 ese dato ya no es 0 | Volver a preguntarte: recomiendo los números calculados, con la línea de U2 debajo. PM6 |
 | C19 | W4 «c»: la frase F3, «por encima de los intereses» | U2, regla 8: cuando hay interés calculado, `pay_int_est_*` reemplaza a `pay_hint`, así que F3 casi no saldría. Además F3 es falsa en un préstamo con pólizas y en una tarjeta con comisión: la hoja solo pregunta «Pólizas y cargos» en préstamos (`M/NOTAS.md` §10 b, l. 344). `N/NOTAS.md` l. 98 ya pedía «intereses, comisiones y cargos» | F3 debajo de las cajitas, con una frase cierta para todos: «Lo que pagás por encima de los intereses, comisiones y cargos baja tu deuda y trae horas a casa.» / «What you pay above interest, fees and charges lowers your debt and brings hours home.» (texto nuevo, lo aprueba Wilmer). PM6 |
@@ -327,7 +329,7 @@ Lo decidido en maquetas que choca con algo escrito en el spec o con la app de ho
 | C23 | W10 «a»: alguno o todos los avisos vuelven a Hoy (falta cuáles) | H2 los sacó; no hay maqueta | P36 |
 | C24 | LENGUAJE 19: menos texto (161 `px_` sobre la v7.57) | La v7.58 a la v7.60 cambiaron 23 claves, quitaron 9 y agregaron 40, entre ellas las ramas del paso 4 y «de las que anotaste». El inglés de 131 no lo leyó una persona | P25: una por una |
 | C25 | LENGUAJE 25: «Tu plan» y «Cuánto va» en dos tarjetas | Tu plan «opción 1» (otra, 6l T, cierre de v7.60, punto 9; decidido el 8 oct) cambia el contenido de esa tarjeta y no está en la v7.60 | Construir las dos juntas (P19) |
-| C26 | Ajustes aj-2 | U1 (otra, 6l U1): `SW_RESPALDO=false` esconde «Tu respaldo» en la beta. U4: «Contanos ›» al final de Ajustes. U5: el `.seg` del día de pago | La maqueta de aj-2 se rehace con esas tres cosas antes de la v7.63 |
+| C26 | Ajustes aj-2 | U1 (otra, 6l U1): `SW_RESPALDO=false` esconde «Tu respaldo» en la beta. U4: «Contanos ›» al final de Ajustes. U5: el `.seg` del día de pago | La maqueta de aj-2 se rehace con esas tres cosas antes de la v7.64 |
 | C27 | S1b y las cajitas de Tu plata | U5 sin día fijo: `paydays()` devuelve el mes del calendario y el rótulo es `eb_until_nf` | 5c lo cubre: en ese modo, ÷ los días del mes |
 | C28 | LENGUAJE 34: nada de «la app no ve lo que gastás» como si fuera para siempre | Spec 6e9 B, l. 501 («la app no ve lo que gastás»). En la app solo queda `ct_today2_b` «La app no ve tu banco.» (l. 774; T5, aprobado) | Borrar la frase del spec. `ct_today2_b`: te pregunto si pasa a «Por ahora, la app no ve tu banco.» (leve) |
 | C29 | O6c en inglés | La página de preguntas mostró «Extra, toward your debts» (`preguntas-O/build.py`, l. 70). 6l F: en inglés, lo de más es «what you add on top», nunca «extra». Hoy `f_budget` en inglés es «On top, a month» | «On top, toward your debts» (sin aprobar). PM10 |
