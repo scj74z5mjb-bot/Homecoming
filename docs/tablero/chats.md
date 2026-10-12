@@ -1,6 +1,6 @@
 # Quién lleva qué · chats de Homecoming
 
-Lo lleva el chat «Homecoming · Tablero». Fuente: `list_sessions` (`mine: true`), `get_session` y la memoria de cada rama, 12 oct 2026, mediodía; puesto al día a la 1 p. m. (hora de Costa Rica). Cuando exista el Routine de cada noche (paso 4 del encargo), también pone al día este archivo.
+Lo lleva el chat «Homecoming · Tablero». Fuente: `list_sessions` (`mine: true`), `get_session` y la memoria de cada rama, 12 oct 2026, mediodía; puesto al día a la 1 p. m. y a las 3 p. m. (hora de Costa Rica). Cuando exista el Routine de cada noche (paso 4 del encargo), también pone al día este archivo.
 
 **Títulos antes que etiquetas.** A «¿ves las etiquetas de tus chats o podés filtrar por ellas?», Wilmer contestó «siempre veo lo que dicen los chats» (12 oct). Lo leo como que ve los títulos. Por eso el orden va en los títulos y en archivar.
 
@@ -8,9 +8,10 @@ Lo lleva el chat «Homecoming · Tablero». Fuente: `list_sessions` (`mine: true
 
 | Chat | Rama donde escribe | Para qué es | No toca |
 |---|---|---|---|
-| **Homecoming · Tablero (empezá aquí)** · `session_01GnBdPktucBwWWrWjBMCbDv` (desde el 12 oct, 12:51 p. m.) | `claude/tablero` | El mapa hacia la beta (wayfinder), este registro, la página liviana y la noche. | La app, las maquetas, el libro, el spec, `proto/*`, `beta-prueba`, `main`. No decide ni construye. |
+| **Homecoming · Tablero (empezá aquí)** · `session_01U7gk2sY5HVFB3jrAtVLZxP` (desde el 12 oct, 2:51 p. m.) | `claude/tablero` | El mapa hacia la beta (wayfinder), este registro, la página liviana y la noche. | La app, las maquetas, el libro, el spec, `proto/*`, `beta-prueba`, `main`. No decide ni construye. |
 | **Homecoming · Diseño** · `session_01JHfGst4AfQhV7TDpv7DL6y` (desde el 12 oct, 12:40 p. m.) | `claude/investigacion-finerd` | Maquetas, páginas de decisión, investigación, el libro `docs/DECISIONES.md`, los prompts del arte. | `app/`, el spec, `proto/*`, `beta-prueba`. Lee `proto/l-cambiar` como base de la maqueta O; no escribe ahí. |
-| **Homecoming · App** · `session_01LhMkepjuwvJXwMSKtTcKAN` | `claude/dreamy-faraday-wt46rh`, `proto/*`, `beta-prueba` y `beta` (Netlify) | Código, spec, versiones, subir a Netlify, su propia página de preguntas. | Las maquetas, el libro, las páginas de decisión de Diseño. |
+| **Homecoming · app · desde el 12 oct (noche)** · `session_01BRFfcjcRxf33B8VtmW71o2` (desde el 12 oct, 2:50 p. m.; sin etiquetas todavía) | `claude/dreamy-faraday-wt46rh`, `proto/*`, `beta-prueba` y `beta` (Netlify) | Código, spec, versiones, subir a Netlify, su propia página de preguntas. Pase: `docs/handoff/2026-10-12-app-noche.md` de su rama. | Las maquetas, el libro, las páginas de decisión de Diseño. |
+| **Homecoming · App** · `session_01LhMkepjuwvJXwMSKtTcKAN` (el anterior; 525 mil tokens) | la misma | Cerró con el pase de las 2:50 p. m. Puede tener corriendo el agente del cierre de la v7.60b (pase de App, punto 1): no se archiva hasta que App diga que terminó. | — |
 | **Dudas de Claude Code (Wilmer)** · `session_014y3JaA7i1seqDi6nAXTXJW` | ninguna (sin repositorio) | Las dudas de Wilmer sobre Claude Code y la app de Claude. Pidió «un proyecto aparte» el 12 oct; desde aquí solo se pueden abrir chats, así que es un chat. | Homecoming. |
 
 - Qué está haciendo cada uno hoy: su memoria corta (`git show origin/<rama>:docs/MEMORIA-CORTA.md`). Este registro no la copia.
@@ -34,9 +35,9 @@ Los enlaces son de Wilmer, no del chat. No comprobado en el iPhone de Wilmer, ni
 | https://claude.ai/artifact/1RhHXg8HNn2xSGNs8Tb6AW | «Lo que espera tu decisión» (pendientes del 9 oct) | Diseño | sí (cfca0b0) |
 | https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P | Maqueta O cerrada, de prueba | Diseño | no hace falta |
 | https://claude.ai/artifact/HAQonpgCrsLSvKrkt6cg1r | Maqueta P (PRO) | Diseño | — |
-| https://claude.ai/artifact/DGgTLSGg5uEvy3WKP7nE63 | Resumen del lunes 12 oct | Diseño | — |
-| https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm | Hoja del ingreso | Diseño | — |
-| https://claude.ai/artifact/McmPZ79WuTFnis4w4YTZ6X | «Lo que me preguntaste»; se contesta en el chat de Diseño | Diseño | — |
+| https://claude.ai/artifact/DGgTLSGg5uEvy3WKP7nE63 | Resumen del lunes 12 oct | Diseño | sí (lista de Diseño) |
+| https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm | Hoja del ingreso | Diseño | sí (lista de Diseño) |
+| https://claude.ai/artifact/McmPZ79WuTFnis4w4YTZ6X | «Lo que me preguntaste»; se contesta en el chat de Diseño | Diseño | sí (lista de Diseño) |
 | https://claude.ai/artifact/CK7ei7Vd3XkQqp75rb82nx | Prototipo, el de Wilmer | App | sí |
 | https://claude.ai/artifact/Pq23PKGVgP7S62pxtwghxU | Prototipo de prueba (todo cambio va aquí antes) | App | no hace falta |
 | https://claude.ai/artifact/Fdiw4S8Bb7A8jd4fkR4bqe | «Tu turno en Homecoming», preguntas de la app | App | — |
@@ -51,6 +52,8 @@ Los chats archivados publicaron 20 enlaces en total (lista en `get_session` de c
 | Un chat que no es de Homecoming · `session_01WavBqnKfpjFNJYJx2uXqci` | Wilmer dijo «archivarlos». El sistema de permisos frenó el archivo; no lo reintento sin que Wilmer lo diga. Lo puede archivar él desde la app. |
 
 ## Archivados el 12 oct por Tablero
+- «Homecoming · viejo · tablero 12 oct, tarde (cerrado)» (`session_01GnBdPktucBwWWrWjBMCbDv`), a las 2:55 p. m., por el chat Tablero que lo siguió. Pase: `docs/handoff/2026-10-12-tablero-tarde.md`. Al archivarlo decía «idle» y su pase, «Nada corriendo. Todo en git».
+- «Homecoming · viejo · tablero 12 oct (cerrado)» (`session_012gbMEwutP3KeQWGbiZwxsi`), el primer chat Tablero, archivado por el segundo en la tarde del 12 oct.
 - «Homecoming · viejo · diseño 12 oct, tarde (cerrado)» (`session_018s9qsLi3RdSA7qL2qUr8qq`), a la 1 p. m. Su único trabajo después del pase, el research de la captura, ya estaba en git (0f38d1c), y el chat nuevo de Diseño ya había subido trabajo (8d19f24).
 Wilmer contestó «si se archiva se pierde todo o solo se guarda? me gustaría que haya orden entonces creo que es una buena idea». Tablero hizo la prueba de enlaces y archivó antes de que Wilmer leyera la respuesta. Si quiere alguno de vuelta, se desarchiva.
 - «Homecoming · viejo · app 26 set–12 oct (cerrado)» (se llamaba «Homecoming»). Pase: `docs/handoff/2026-10-12-app.md` de la rama de la app. Su pase dice que los informes de v7.60b «no existen» y que el trabajo a medias «quedó en la carpeta temporal del chat viejo y no se recupera».
@@ -64,7 +67,7 @@ Wilmer contestó «si se archiva se pierde todo o solo se guarda? me gustaría q
 
 - «PRUEBA 500k · nieto (borrable)» y «Prueba de esfuerzo xhigh 2 · variable · 12 oct» (12 oct, tarde). Esperaban la prueba de `/effort`, que ya no hace falta: `get_session` de App y de Diseño dice `effort_level: xhigh`. Tablero no muestra su nivel. Wilmer preguntó «¿en cuál prueba de esfuerzo? o no pongo nada aún?»; se le dijo que no pusiera nada.
 
-En total, 12: 10 de Homecoming, la prueba de enlaces y «Cloud vs local».
+En total, 14: 12 de Homecoming, la prueba de enlaces y «Cloud vs local».
 
 Archivar se puede deshacer (`unarchive_session`). Según la herramienta, la conversación queda «read-only» (para leer) y se libera el contenedor: lo que no esté en git se puede perder. Al momento de archivar, `get_session` decía «disconnected» en todos, salvo la prueba de enlaces.
 
@@ -84,6 +87,7 @@ Ya archivados antes: «PRUEBA 500k · pase real», «PRUEBA latido · nieto» y 
   - Memoria corta y pase de la app, y el libro (PM14 «a»): Tu plan opción 1, fecha quieta y empate.
   - Además, el plan de Diseño construye Tu plan opción 1 en la v7.63 (choque C25, l. 169), y PM14 la puso en la v7.61.
   - En la sincronización del 12 oct, Diseño escribió que la app mande su numeración y que Diseño corrige su plan (`sincronizacion-chats.md`, punto 10).
-  - **12 oct, 1 p. m.:** App mandó la numeración. Su orden de versiones resuelve el choque por fecha: Tu plan en la v7.61, U3 y U1 en la v7.62. Espera el sí de Wilmer (mapa: «Orden de versiones», 01).
+  - **12 oct, 1 p. m.:** App mandó la numeración. Su orden de versiones resuelve el choque por fecha: Tu plan en la v7.61, U3 y U1 en la v7.62.
+  - **Resuelto:** Wilmer dijo «A» y App lo pegó en el spec (3caaa1d; mapa: «Orden de versiones», 01). Falta que Diseño corrija su plan §2 (aviso T001).
 - **Dos páginas de preguntas** («Tu turno» de App y las de Diseño). Hoy no se pisan: la tanda 1 de «Tu turno» (`p0-prueba`, `p2-reglas-montos`) no está en el libro. El riesgo es que una pregunta salga en las dos.
 - **El candado de enlaces:** arreglado por Diseño (cfca0b0).
