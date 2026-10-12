@@ -61,6 +61,7 @@
 
 | Qué | Enlace | Cómo se actualiza |
 |---|---|---|
+| **Tu turno en Homecoming** (página de preguntas para Wilmer, 12 oct; sus respuestas se guardan en la página) | https://claude.ai/artifact/Fdiw4S8Bb7A8jd4fkR4bqe (versión 1, tanda 1) | `docs/investigacion/2026-10-12/pagina-preguntas/LEEME.md`: cambiar `datos.json`, `armar.py`, `prueba/correr.py`, publicar `index.html` en la misma URL; respuestas con ArtifactData `list` de `respuestas` |
 | **Enlace de prueba** del prototipo (aquí va todo cambio antes del de Wilmer; regla 12) | https://claude.ai/artifact/Pq23PKGVgP7S62pxtwghxU (versión 5, 1ab6204: v7.56, 5 oct) | igual que el de abajo, sin `url` la primera vez y con la misma ruta después; título «Homecoming prototipo prueba» |
 | Prototipo de Wilmer (protegido: publicar pide su permiso) | https://claude.ai/artifact/CK7ei7Vd3XkQqp75rb82nx (versión 5, d6efcec, app como página principal) | `bash herramientas/prototipo/armar.sh proto/union <carpeta>`, probar con `herramientas/prototipo/probar.py`, publicar `index.html` con `files` = app.html, stk/*, icons/* en la misma URL |
 | Resultados de la prueba del prototipo | https://claude.ai/artifact/BZButdaEDYUjUm6kB3gnjf | `docs/investigacion/2026-10-02/prototipo-6l/pagina/gen.py` genera el HTML desde `datos.json`; las imágenes y videos salen de los informes |

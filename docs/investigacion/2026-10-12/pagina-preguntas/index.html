@@ -1,0 +1,685 @@
+<title>Tu turno en Homecoming</title>
+<style>
+/* Una sola columna hecha para el pulgar: arriba lo que hago, en medio una tarjeta por pregunta, al final el respaldo. */
+:root {
+  --ink: #F6F1E7;
+  --card: #FBF8F1;
+  --text: #252B3A;
+  --muted: #53596A;
+  --accent: #304DB5;
+  --accent-soft: #DBE5F1;
+  --apricot: #F1B38C;
+  --on-apricot: #252B3A;
+  --hair: #D3CEC4;
+  --red: #B3261E;
+  --on-accent: #F6F1E7;
+  --apricot-soft: #FBE6D6;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #202532;
+    --card: #272E3D;
+    --text: #F6F1E7;
+    --muted: #CFD2DC;
+    --accent: #B5C6FF;
+    --accent-soft: #343F60;
+    --apricot: #F1B38C;
+    --on-apricot: #252B3A;
+    --hair: #424C60;
+    --red: #F08A82;
+    --on-accent: #202532;
+    --apricot-soft: #4B3C38;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #202532;
+  --card: #272E3D;
+  --text: #F6F1E7;
+  --muted: #CFD2DC;
+  --accent: #B5C6FF;
+  --accent-soft: #343F60;
+  --apricot: #F1B38C;
+  --on-apricot: #252B3A;
+  --hair: #424C60;
+  --red: #F08A82;
+  --on-accent: #202532;
+  --apricot-soft: #4B3C38;
+  color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+:root { background: var(--ink); }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font: 1.0625rem/1.5 var(--font);
+  padding-block: 20px 56px;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  -webkit-text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+.pagina { max-width: 40rem; margin-inline: auto; display: grid; gap: 28px; min-width: 0; }
+.pagina > * { min-width: 0; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
+h1 { font-size: 1.625rem; line-height: 1.2; font-weight: 750; text-wrap: balance; }
+h2 { font-size: 1.125rem; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 1.1875rem; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+p, li, h1, h2, h3, figcaption { overflow-wrap: break-word; word-break: break-word; }
+.actualizado { color: var(--muted); font-size: .9375rem; margin-top: 4px; }
+
+/* Línea de estado del guardado */
+.estado-guardado {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 12px;
+  background: var(--accent-soft); color: var(--text);
+  font-size: .9375rem; line-height: 1.4;
+}
+.estado-guardado::before {
+  content: "…"; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  display: grid; place-items: center; line-height: 1; font-weight: 700; font-size: .95rem;
+  background: var(--accent); color: var(--on-accent);
+}
+.estado-guardado[data-estado="ok"]::before { content: "✓"; }
+.estado-guardado[data-estado="sin"], .estado-guardado[data-estado="falla"] { background: var(--apricot-soft); }
+.estado-guardado[data-estado="sin"]::before, .estado-guardado[data-estado="falla"]::before {
+  content: "!"; background: var(--apricot); color: var(--on-apricot);
+}
+
+/* Lo que hago */
+.bloque { display: grid; gap: 10px; }
+.bloque > p { font-size: 1.0625rem; }
+.lista-num, .lista-punto { padding: 0; list-style: none; display: grid; gap: 10px; }
+.lista-num { counter-reset: paso; }
+.lista-num li { counter-increment: paso; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 10px; align-items: start; }
+.lista-num li::before {
+  content: counter(paso); width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: .875rem; font-weight: 700; line-height: 1;
+  background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.lista-punto li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 10px; align-items: start; }
+.lista-punto li::before { content: "✓"; text-align: center; color: var(--accent); font-weight: 700; }
+
+/* Preguntas */
+.cab-preguntas { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.avance { color: var(--muted); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+#tarjetas { display: grid; gap: 16px; }
+.tarjeta {
+  background: var(--card); border: 1px solid var(--hair); border-radius: 16px;
+  padding: 16px; display: grid; gap: 14px; min-width: 0;
+}
+.tarjeta > * { min-width: 0; }
+.contexto { color: var(--muted); font-size: 1rem; }
+.pregunta { font-size: 1.125rem; line-height: 1.35; }
+
+/* Ejemplos: lo que escribís y lo que queda */
+.ejemplos { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ejemplo { background: var(--ink); border: 1px solid var(--hair); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; }
+.par { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.celda { display: grid; gap: 2px; min-width: 0; }
+.etq { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.val { font-family: var(--mono); font-size: .9375rem; overflow-wrap: break-word; word-break: break-word; font-variant-numeric: tabular-nums; }
+.celda-queda .val { color: var(--accent); font-weight: 700; }
+.flecha { display: none; color: var(--muted); }
+.nota-ej { font-size: .9375rem; color: var(--muted); }
+@media (min-width: 30rem) {
+  .par { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: end; }
+  .flecha { display: block; }
+}
+
+/* Fotos */
+.foto { display: grid; gap: 6px; max-width: 390px; }
+.foto img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--hair); background: var(--accent-soft); }
+.foto figcaption { font-size: .9375rem; color: var(--muted); }
+.aviso-foto { padding: 10px 12px; border: 1px dashed var(--muted); border-radius: 10px; color: var(--muted); font-size: .9375rem; }
+
+/* Opciones */
+.opciones { display: grid; gap: 12px; }
+.opcion { display: grid; gap: 6px; }
+.opcion-btn {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 56px;
+  padding: 10px 12px; text-align: left; font: inherit; color: var(--text);
+  background: var(--card); border: 2px solid var(--hair); border-radius: 14px;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s, border-color .15s;
+}
+.letra {
+  flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  font-size: 1.375rem; font-weight: 750; line-height: 1;
+  background: var(--accent-soft); color: var(--accent); transition: background-color .15s, color .15s;
+}
+.opt-texto { flex: 1; min-width: 0; display: grid; gap: 4px; padding-top: 2px; align-self: center; }
+.opt-linea { display: block; line-height: 1.35; }
+.pill {
+  justify-self: start; padding: 1px 10px; border-radius: 999px; font-size: .8125rem; font-weight: 700;
+  background: var(--apricot); color: var(--on-apricot); line-height: 1.5;
+}
+.marca-elegida { flex: none; display: none; align-self: center; font-weight: 800; color: var(--accent); font-size: 1.25rem; }
+.opcion-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opcion-btn[aria-pressed="true"] .letra { background: var(--accent); color: var(--on-accent); }
+.opcion-btn[aria-pressed="true"] .marca-elegida { display: block; }
+.porque { color: var(--muted); font-size: .9375rem; padding-inline: 4px; }
+
+/* Nota */
+.nota { display: grid; gap: 8px; }
+.nota label { font-weight: 600; }
+textarea {
+  width: 100%; min-height: 5.5rem; padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.4;
+  color: var(--text); background: var(--ink); border: 2px solid var(--hair); border-radius: 12px; resize: vertical;
+  transition: border-color .15s;
+}
+.btn {
+  min-height: 44px; padding: 0 20px; font: inherit; font-weight: 650; border-radius: 12px; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s, border-color .15s;
+}
+.btn-sec { justify-self: start; background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn-pri { width: 100%; background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); }
+.btn-pri.resaltado { background: var(--apricot); color: var(--on-apricot); border-color: var(--text); }
+@media (hover: hover) {
+  .opcion-btn:hover { border-color: var(--accent); }
+  .btn-sec:hover { background: var(--accent-soft); }
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Estado de cada tarjeta */
+.guardado { min-height: 1.5em; font-size: .9375rem; font-weight: 600; }
+.guardado[data-fase="ok"] { color: var(--accent); }
+.guardado[data-fase="ok"]::before { content: "✓ "; }
+.guardado[data-fase="falla"] { color: var(--red); }
+.guardado[data-fase="falla"]::before { content: "! "; }
+.guardado[data-fase="guardando"], .guardado[data-fase="borrador"], .guardado[data-fase="vacio"] { color: var(--muted); font-weight: 500; }
+
+/* Respaldo */
+.copiar { display: grid; gap: 10px; }
+.pista, .msg { font-size: .9375rem; color: var(--muted); }
+.msg { min-height: 1.5em; color: var(--text); font-weight: 600; }
+#respaldo { display: grid; gap: 8px; }
+#respaldo-texto { min-height: 9rem; font-family: var(--mono); font-size: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+
+<div class="pagina" id="pagina">
+  <header>
+    <h1>Tu turno en Homecoming</h1>
+    <p class="actualizado" id="actualizado"></p>
+  </header>
+
+  <p class="estado-guardado" id="estado-guardado" role="status" data-estado="conectando">Conectando…</p>
+
+  <section class="bloque" aria-labelledby="h-ahora">
+    <h2 id="h-ahora">En qué estoy</h2>
+    <p id="ahora"></p>
+  </section>
+
+  <section class="bloque" aria-labelledby="h-sigue">
+    <h2 id="h-sigue">Lo que sigue</h2>
+    <ol class="lista-num" id="sigue" role="list"></ol>
+  </section>
+
+  <section class="bloque" aria-labelledby="h-decidido">
+    <h2 id="h-decidido">Lo que ya contestaste</h2>
+    <ul class="lista-punto" id="decidido" role="list"></ul>
+  </section>
+
+  <section class="bloque" aria-labelledby="h-preguntas">
+    <div class="cab-preguntas">
+      <h2 id="h-preguntas">Preguntas para vos</h2>
+      <p class="avance" id="avance"></p>
+    </div>
+    <div id="tarjetas"></div>
+  </section>
+
+  <section class="copiar" aria-labelledby="h-copiar">
+    <h2 id="h-copiar">Tus respuestas</h2>
+    <p class="pista" id="pista-copiar"></p>
+    <button type="button" class="btn btn-pri" id="copiar">Copiar mis respuestas</button>
+    <p class="msg" id="msg-copiar" role="status"></p>
+    <div id="respaldo" hidden>
+      <p class="pista" id="pista-respaldo">Tocá el texto, después «Seleccionar todo» y «Copiar».</p>
+      <textarea id="respaldo-texto" readonly rows="6" aria-labelledby="pista-respaldo"></textarea>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="datos">{"actualizado":"2026-10-12","estado":{"ahora":"Cierro la v7.60. Tres revisores la están probando: uno trata de romperla, otro revisa cada cambio contra lo que decidiste y otro mira las pantallas.","sigue":["Arreglo lo que encuentren, cada arreglo con su prueba.","Uno la v7.60 con lo que está en beta-prueba y corro todas las pruebas una vez.","Te aviso antes de subirla a beta-prueba.","La raya bajo el monto en el recorrido (W23) y «36%» sin espacio en el paso 4.","La barra del ahorro que se reinicia al tocar «Ya pagué» (W22).","v7.61: Tu plan sin el mes, la fecha quieta y el empate.","Después: la letra del iPhone (W12), lo que se ve de la v7.51 (W34) y «septiembre» (W36)."],"decidido":["«Más abajo» tapa una línea a 320 px: se queda así y se va sola a los 6,5 segundos (1 y 10 oct: «dejémoslo como está y venimos de vuelta»).","La prueba de 2 minutos de los montos en tu iPhone: no hace falta (10 oct: «todo funciona bien»).","El consejo «el mes en que terminás» se queda (10 oct). Lo dijiste antes de ver Tu plan sin el mes: cuando esté la v7.61 te lo muestro una vez, con foto, y decidís.","«36%» sin espacio en el paso 4 de Armá tu plan y en Tu plan (10 oct). Los otros 14 textos con «36 %» esperan tu respuesta en el chat de diseño (O10): no los toco."]},"preguntas":[{"id":"p0-prueba","tanda":1,"titulo":"Prueba: ¿me llega tu respuesta?","contexto":"Esta pregunta es solo para probar la página en tu iPhone.","pregunta":"Tocá A. Después escribime «listo» en el chat y te digo si me llegó.","opciones":[{"letra":"A","texto":"Listo, la toqué."}],"fotos":[]},{"id":"p2-reglas-montos","tanda":1,"titulo":"Cómo se escriben los montos","contexto":"Al construir la coma de miles de la v7.60 salieron reglas que nadie había escrito. Estas son las que se ven. Las demás son internas y no cambian nada que veás.","ejemplos":[{"escribis":"520000","queda":"520,000","nota":"La coma sale sola."},{"escribis":"520.000","queda":"520,000","nota":"Tres números después del punto son miles, en todas las monedas."},{"escribis":"1500.50","queda":"1,500.50","nota":"Dos números después del punto son céntimos. Nunca se agrega «.00»."},{"escribis":"1500.505","queda":"1,500,505","nota":"Raro, pero sigue la regla de arriba."},{"escribis":"Un saldo guardado de 4,876.32 y un 5 al final","queda":"4,876.32","nota":"No se vuelve 4,876,325."},{"escribis":"El campo dice 0 y tecleás 5","queda":"5","nota":"Ya lo decidiste el 8 oct."},{"escribis":"Pegás un número de cuenta de 20 dígitos","queda":"01,234,567,890,123,456,789","nota":"Se quedan los 20 dígitos, con el cero de la izquierda. La app les pone comas."},{"escribis":"Borrás el punto de 1,500.50","queda":"1,500","nota":"Al borrar el punto se van los céntimos."}],"pregunta":"¿Les das el visto bueno?","opciones":[{"letra":"A","texto":"Sí, todas.","recomendada":true,"porque":"Son las que hacen que un saldo guardado nunca cambie solo y que «520.000» quede como lo escribiste."},{"letra":"B","texto":"Hay una que no me gusta. Te escribo cuál."}],"fotos":[{"src":"fotos/p2-520.png","pie":"Tecleaste «520.000»: queda «520,000»."},{"src":"fotos/p2-centimos.png","pie":"Saldo guardado 4,876.32 y un 5 al final: sigue 4,876.32."},{"src":"fotos/p2-1500505.png","pie":"Tecleaste «1500.505»: queda «1,500,505»."}]}]}</script>
+<script>
+(function () {
+  'use strict';
+
+  var RUTA = 'respuestas/';
+  var LS_CLAVE = 'tth.respuestas.v1';
+  var MAX_NOTA = 2000;
+  var TXT = {
+    conectando: 'Conectando…',
+    ok: 'Tus respuestas se guardan aquí y Claude las lee. Cuando termines, escribí «listo» en el chat.',
+    sin: 'Aquí no se pueden guardar tus respuestas. Contestá igual y, al final, tocá «Copiar mis respuestas».',
+    falla: 'Algo no se guardó. Seguí contestando y, al final, tocá «Copiar mis respuestas».',
+    fallaTarjeta: 'No se guardó. Al final, tocá «Copiar mis respuestas» y pegalas en el chat.',
+    guardando: 'Guardando…',
+    borrador: 'Tu nota todavía no está guardada. Tocá «Guardar nota».',
+    vacio: 'No hay nada que guardar.',
+    pistaNormal: 'Sirve de respaldo. Si algo no se guardó, pegalo en el chat.',
+    pistaFalla: 'Algo no se guardó. Copiá tus respuestas y pegalas en el chat.',
+    copiado: 'Copiado. Pegalo en el chat.',
+    nadaQueCopiar: 'Todavía no contestaste nada.',
+    fotoRota: 'La foto no cargó. Lo que muestra está en el pie.',
+    sinDatos: 'No se pudieron leer las preguntas. Avisame en el chat.'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, clase, texto) {
+    var n = document.createElement(tag);
+    if (clase) { n.className = clase; }
+    if (texto !== undefined && texto !== null) { n.textContent = texto; }
+    return n;
+  }
+  function pausa(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var TOPE_MS = 8000;
+  // Si el visor no contesta, la página no se queda «Conectando…» ni «Guardando…» para siempre.
+  function conTope(p) {
+    return Promise.race([p, pausa(TOPE_MS).then(function () { throw { code: 'tope', message: 'sin respuesta' }; })]);
+  }
+  var CODIGOS_FIJOS = ['invalid_argument', 'resource_exhausted', 'quota_exceeded', 'revoked', 'not_granted', 'capability_disabled', 'capability_removed', 'transform_error', 'tope'];
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  function fechaValida(iso) { return typeof iso === 'string' && !isNaN(Date.parse(iso)); }
+  function hora(iso) {
+    if (!fechaValida(iso)) { return ''; }
+    var d = new Date(iso);
+    return dos(d.getHours()) + ':' + dos(d.getMinutes());
+  }
+  function fechaLocal(d) { return d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate()); }
+
+  try { document.documentElement.setAttribute('lang', 'es'); } catch (x) { /* el visor manda */ }
+
+  var D = null;
+  try { D = JSON.parse($('datos').textContent); } catch (x) { D = null; }
+  if (!D || !D.preguntas || !D.estado) { $('estado-guardado').textContent = TXT.sinDatos; return; }
+
+  /* ---------- copia local (nunca debe romper la página) ---------- */
+  function lsLeer() {
+    try {
+      var r = localStorage.getItem(LS_CLAVE);
+      var o = r ? JSON.parse(r) : null;
+      return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    } catch (x) { return {}; }
+  }
+  function lsGuardar(e) {
+    try {
+      var o = lsLeer();
+      o[e.id] = { letra: e.letra, nota: e.nota, fecha: e.fecha, subido: e.subido };
+      localStorage.setItem(LS_CLAVE, JSON.stringify(o));
+    } catch (x) { /* sin almacenamiento: el respaldo sigue con lo que hay en pantalla */ }
+  }
+
+  /* ---------- estado de cada pregunta ---------- */
+  var S = { conn: 'conectando', db: null };
+  var est = {};
+  var nodos = {};
+
+  function letrasDe(q) { return q.opciones.map(function (o) { return o.letra; }); }
+  function limpiarNota(t) { return (typeof t === 'string' ? t : '').trim().slice(0, MAX_NOTA); }
+  function limpiarDoc(q, d) {
+    if (!d || typeof d !== 'object') { return null; }
+    var letra = (typeof d.letra === 'string' && letrasDe(q).indexOf(d.letra) >= 0) ? d.letra : '';
+    return { letra: letra, nota: limpiarNota(d.nota), fecha: fechaValida(d.fecha) ? d.fecha : '' };
+  }
+
+  var local = lsLeer();
+  D.preguntas.forEach(function (q) {
+    var d = limpiarDoc(q, local[q.id]) || { letra: '', nota: '', fecha: '' };
+    var crudo = local[q.id];
+    est[q.id] = {
+      id: q.id, q: q,
+      letra: d.letra, nota: d.nota, fecha: d.fecha,
+      subido: !!(crudo && crudo.subido === true),
+      escrito: null,      // lo último que la base confirmó
+      enVuelo: false, sucio: false,
+      fase: 'nada', hora: '', vacio: false
+    };
+  });
+
+  /* ---------- dibujo ---------- */
+  function ejemplos(lista) {
+    var ul = el('ul', 'ejemplos'); ul.setAttribute('role', 'list');
+    lista.forEach(function (x) {
+      var li = el('li', 'ejemplo');
+      var par = el('div', 'par');
+      var a = el('div', 'celda'); a.appendChild(el('span', 'etq', 'Escribís')); a.appendChild(el('span', 'val', x.escribis));
+      var f = el('span', 'flecha', '→'); f.setAttribute('aria-hidden', 'true');
+      var b = el('div', 'celda celda-queda'); b.appendChild(el('span', 'etq', 'Queda')); b.appendChild(el('span', 'val', x.queda));
+      par.appendChild(a); par.appendChild(f); par.appendChild(b);
+      li.appendChild(par);
+      li.appendChild(el('p', 'nota-ej', x.nota));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function foto(f) {
+    var fig = el('figure', 'foto');
+    var img = document.createElement('img');
+    var cap = el('figcaption', '', f.pie);
+    img.alt = '';
+    img.setAttribute('loading', 'lazy');
+    img.setAttribute('decoding', 'async');
+    img.addEventListener('error', function () {
+      img.hidden = true;
+      if (!fig.querySelector('.aviso-foto')) { fig.insertBefore(el('p', 'aviso-foto', TXT.fotoRota), cap); }
+    });
+    img.src = f.src;
+    fig.appendChild(img);
+    fig.appendChild(cap);
+    return fig;
+  }
+
+  function opcion(q, o, i, j) {
+    var caja = el('div', 'opcion');
+    var b = el('button', 'opcion-btn');
+    b.type = 'button';
+    b.id = 'q' + i + '-o' + j;
+    b.dataset.letra = o.letra;
+    b.setAttribute('aria-pressed', 'false');
+    b.appendChild(el('span', 'letra', o.letra));
+    var t = el('span', 'opt-texto');
+    if (o.recomendada) { t.appendChild(el('span', 'pill', 'Recomendada')); }
+    t.appendChild(el('span', 'opt-linea', o.texto));
+    b.appendChild(t);
+    var ck = el('span', 'marca-elegida', '✓'); ck.setAttribute('aria-hidden', 'true');
+    b.appendChild(ck);
+    b.addEventListener('click', function () { elegir(q, o.letra); });
+    caja.appendChild(b);
+    if (o.recomendada && o.porque) {
+      var p = el('p', 'porque', o.porque);
+      p.id = 'q' + i + '-o' + j + '-porque';
+      b.setAttribute('aria-describedby', p.id);
+      caja.appendChild(p);
+    }
+    return caja;
+  }
+
+  function tarjeta(q, i) {
+    var e = est[q.id];
+    var n = nodos[q.id] = {};
+    var art = el('article', 'tarjeta');
+    art.dataset.id = q.id;
+    var h = el('h3', 'titulo', q.titulo); h.id = 'q' + i + '-titulo';
+    art.setAttribute('aria-labelledby', h.id);
+    art.appendChild(h);
+    if (q.contexto) { art.appendChild(el('p', 'contexto', q.contexto)); }
+    if (q.ejemplos && q.ejemplos.length) { art.appendChild(ejemplos(q.ejemplos)); }
+    (q.fotos || []).forEach(function (f) { art.appendChild(foto(f)); });
+
+    var p = el('p', 'pregunta'); p.id = 'q' + i + '-pregunta';
+    p.appendChild(el('strong', '', q.pregunta));
+    art.appendChild(p);
+
+    var grupo = el('div', 'opciones');
+    grupo.setAttribute('role', 'group');
+    grupo.setAttribute('aria-labelledby', p.id);
+    q.opciones.forEach(function (o, j) { grupo.appendChild(opcion(q, o, i, j)); });
+    art.appendChild(grupo);
+
+    var nota = el('div', 'nota');
+    var lab = el('label', '', '¿Algo más? (opcional)'); lab.htmlFor = 'q' + i + '-nota';
+    var ta = el('textarea'); ta.id = 'q' + i + '-nota'; ta.rows = 3; ta.maxLength = MAX_NOTA;
+    ta.value = e.nota;
+    ta.addEventListener('input', function () { e.vacio = false; pintarTarjeta(q); });
+    var gb = el('button', 'btn btn-sec', 'Guardar nota'); gb.type = 'button'; gb.id = 'q' + i + '-guardar';
+    gb.addEventListener('click', function () { guardarNota(q); });
+    nota.appendChild(lab); nota.appendChild(ta); nota.appendChild(gb);
+    art.appendChild(nota);
+
+    var st = el('p', 'guardado'); st.setAttribute('role', 'status');
+    art.appendChild(st);
+
+    n.art = art; n.ta = ta; n.st = st;
+    n.botones = Array.prototype.slice.call(grupo.querySelectorAll('.opcion-btn'));
+    return art;
+  }
+
+  function dibujar() {
+    $('actualizado').textContent = 'Actualizado: ' + D.actualizado;
+    $('ahora').textContent = D.estado.ahora;
+    D.estado.sigue.forEach(function (t) { $('sigue').appendChild(el('li', '', t)); });
+    D.estado.decidido.forEach(function (t) { $('decidido').appendChild(el('li', '', t)); });
+    D.preguntas.forEach(function (q, i) { $('tarjetas').appendChild(tarjeta(q, i)); });
+    $('copiar').addEventListener('click', copiar);
+    pintarTodo();
+  }
+
+  /* ---------- pintar ---------- */
+  function notaEscrita(q) { return limpiarNota(nodos[q.id].ta.value); }
+
+  function mensajeTarjeta(q, e) {
+    if (e.sucio || e.enVuelo) { return 'guardando'; }
+    if (e.fase === 'falla') { return 'falla'; }
+    if (notaEscrita(q) !== e.nota) { return 'borrador'; }
+    if (e.vacio) { return 'vacio'; }
+    if (e.fase === 'ok') { return 'ok'; }
+    return '';
+  }
+
+  function pintarTarjeta(q) {
+    var e = est[q.id], n = nodos[q.id];
+    n.botones.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.letra === e.letra ? 'true' : 'false'); });
+    var fase = mensajeTarjeta(q, e);
+    var texto = '';
+    if (fase === 'ok') { texto = 'Guardada' + (e.hora ? ' · ' + e.hora : ''); }
+    else if (fase === 'falla') { texto = TXT.fallaTarjeta; }
+    else if (fase) { texto = TXT[fase]; }
+    n.st.dataset.fase = fase;
+    n.st.textContent = texto;
+    pintarAvance();
+  }
+
+  function hayFallas() { return D.preguntas.some(function (q) { return est[q.id].fase === 'falla'; }); }
+
+  function pintarAvance() {
+    var hechas = D.preguntas.filter(function (q) { return est[q.id].letra !== ''; }).length;
+    $('avance').textContent = 'Contestaste ' + hechas + ' de ' + D.preguntas.length;
+  }
+
+  function pintarEstado() {
+    var k;
+    if (S.conn === 'conectando') { k = 'conectando'; }
+    else if (S.conn === 'sin') { k = 'sin'; }
+    else if (hayFallas()) { k = 'falla'; }
+    else { k = 'ok'; }
+    var nodo = $('estado-guardado');
+    nodo.dataset.estado = k;
+    nodo.textContent = TXT[k];
+    var aviso = (k === 'sin' || k === 'falla');
+    $('copiar').classList.toggle('resaltado', aviso);
+    $('pista-copiar').textContent = aviso ? TXT.pistaFalla : TXT.pistaNormal;
+  }
+
+  function pintarTodo() {
+    D.preguntas.forEach(pintarTarjeta);
+    pintarEstado();
+  }
+
+  /* ---------- acciones ---------- */
+  function elegir(q, letra) {
+    var e = est[q.id];
+    var nota = notaEscrita(q);
+    var cambio = e.letra !== letra || e.nota !== nota;
+    e.vacio = false;
+    e.letra = letra;
+    e.nota = nota;
+    if (cambio) { e.fecha = new Date().toISOString(); e.subido = false; lsGuardar(e); }
+    pedirGuardado(e);
+  }
+
+  function guardarNota(q) {
+    var e = est[q.id];
+    var nota = notaEscrita(q);
+    if (!e.letra && !nota && !e.escrito) { e.vacio = true; pintarTarjeta(q); return; }
+    e.vacio = false;
+    if (e.nota !== nota) { e.nota = nota; e.fecha = new Date().toISOString(); e.subido = false; lsGuardar(e); }
+    pedirGuardado(e);
+  }
+
+  function pedirGuardado(e) {
+    if (S.conn === 'sin') { e.fase = 'falla'; pintarTarjeta(e.q); pintarEstado(); return; }
+    e.sucio = true;
+    pintarTarjeta(e.q);
+    if (S.conn === 'ok') { escribir(e); }   // mientras conecta, se guarda cuando conteste el visor
+  }
+
+  function iguales(e, snap) {
+    if (!e.escrito) { return snap.letra === '' && snap.nota === ''; }
+    return e.escrito.letra === snap.letra && e.escrito.nota === snap.nota;
+  }
+
+  async function escribirDoc(ref, doc) {
+    try { await conTope(ref.set(doc)); }
+    catch (err) {
+      // db.d.ts: «unavailable» se reintenta una vez; un código desconocido cuenta como «unavailable».
+      var codigo = err && err.code;
+      if (CODIGOS_FIJOS.indexOf(codigo) < 0) { await pausa(300 + Math.random() * 400); await conTope(ref.set(doc)); }
+      else { throw err; }
+    }
+  }
+
+  // Una escritura a la vez por documento, y solo si algo cambió.
+  async function escribir(e) {
+    if (e.enVuelo) { return; }
+    e.enVuelo = true;
+    try {
+      while (e.sucio) {
+        e.sucio = false;
+        var snap = { letra: e.letra, nota: e.nota, fecha: e.fecha };
+        if (iguales(e, snap)) { if (e.escrito) { e.fase = 'ok'; } continue; }
+        try {
+          var ref = S.db.doc(RUTA + e.id);
+          await escribirDoc(ref, { letra: snap.letra, nota: snap.nota, fecha: snap.fecha, titulo: e.q.titulo });
+          e.escrito = { letra: snap.letra, nota: snap.nota };
+          e.fase = 'ok';
+          e.hora = hora(snap.fecha);
+          if (e.letra === snap.letra && e.nota === snap.nota) { e.subido = true; lsGuardar(e); }
+        } catch (err) {
+          e.fase = 'falla';
+        }
+      }
+    } finally {
+      e.enVuelo = false;
+      pintarTarjeta(e.q);
+      pintarEstado();
+    }
+  }
+
+  /* ---------- conexión con el visor ---------- */
+  async function tomar(c, nombre) {
+    try { return await c.use(nombre); } catch (x) { return null; }
+  }
+
+  function sinGuardar() {
+    S.conn = 'sin';
+    D.preguntas.forEach(function (q) {
+      var e = est[q.id];
+      if (e.sucio || ((e.letra || e.nota) && !e.subido)) { e.fase = 'falla'; }
+      e.sucio = false;
+    });
+    pintarTodo();
+  }
+
+  async function leerRespuestas(db) {
+    await Promise.all(D.preguntas.map(async function (q) {
+      var e = est[q.id], n = nodos[q.id], doc = null;
+      try {
+        var s = await conTope(db.doc(RUTA + q.id).get());
+        if (s && s.exists) { doc = limpiarDoc(q, s.data()); }
+      } catch (x) {
+        // No se pudo leer: lo que quedó sin subir se intenta subir igual, y si falla la tarjeta lo dice.
+        if ((e.letra || e.nota) && !e.subido) { e.sucio = true; }
+        return;
+      }
+      if (doc) { e.escrito = { letra: doc.letra, nota: doc.nota }; }
+      if (e.sucio) { return; }                       // tocó mientras conectaba: gana lo suyo
+      var hayLocal = !!(e.letra || e.nota);
+      if (doc) {
+        var gana = hayLocal && !e.subido && (!doc.fecha || !e.fecha || Date.parse(e.fecha) >= Date.parse(doc.fecha));
+        if (gana) { e.sucio = true; return; }        // quedó sin subir: se sube ahora
+        var tocada = n.ta.value.trim() !== e.nota;
+        e.letra = doc.letra; e.nota = doc.nota; e.fecha = doc.fecha; e.subido = true;
+        if (!tocada) { n.ta.value = e.nota; }
+        e.hora = hora(doc.fecha);
+        e.fase = (doc.letra || doc.nota) ? 'ok' : 'nada';
+        lsGuardar(e);
+      } else if (hayLocal) {
+        e.sucio = true;                              // lo que se ve tiene que estar en la base
+      }
+    }));
+  }
+
+  async function conectar() {
+    var db = null, user = null;
+    try {
+      var c = window.claude;
+      if (!c || typeof c.use !== 'function') { throw new Error('sin visor'); }
+      var r = await Promise.all([tomar(c, 'db'), tomar(c, 'user')]);
+      db = r[0]; user = r[1];
+    } catch (x) { db = null; }
+    if (!db) { sinGuardar(); return; }
+    var puede = null;
+    if (user) { try { puede = await user.can('data.write'); } catch (x) { puede = null; } }
+    if (puede === false) { sinGuardar(); return; }
+    S.db = db;
+    await leerRespuestas(db);
+    S.conn = 'ok';
+    pintarTodo();
+    D.preguntas.forEach(function (q) { if (est[q.id].sucio) { escribir(est[q.id]); } });
+  }
+
+  /* ---------- respaldo ---------- */
+  function armarTexto() {
+    var hoy = fechaLocal(new Date());
+    var lineas = [];
+    D.preguntas.forEach(function (q) {
+      var e = est[q.id];
+      var nota = notaEscrita(q).replace(/\s+/g, ' ');
+      if (!e.letra && !nota) { return; }
+      var f = fechaValida(e.fecha) ? fechaLocal(new Date(e.fecha)) : hoy;
+      var partes = ['Tu turno en Homecoming (' + f + ')', q.id, e.letra || 'sin letra'];
+      if (nota) { partes.push(nota); }
+      lineas.push(partes.join(' · '));
+    });
+    return lineas.join('\n');
+  }
+
+  function mostrarManual(texto) {
+    var caja = $('respaldo'), ta = $('respaldo-texto');
+    caja.hidden = false;
+    ta.value = texto;
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, texto.length); } catch (x) { /* ya quedó seleccionado */ }
+    try { caja.scrollIntoView({ block: 'nearest' }); } catch (x) { /* sin desplazamiento */ }
+  }
+
+  function copiar() {
+    var texto = armarTexto();
+    var msg = $('msg-copiar');
+    if (!texto) { msg.textContent = TXT.nadaQueCopiar; $('respaldo').hidden = true; return; }
+    var p;
+    try { p = navigator.clipboard.writeText(texto); } catch (x) { p = null; }   // dentro del clic, sin esperar nada antes
+    if (!p || typeof p.then !== 'function') { msg.textContent = ''; mostrarManual(texto); return; }
+    p.then(function () {
+      msg.textContent = TXT.copiado;
+      $('respaldo').hidden = true;
+    }, function () {
+      msg.textContent = '';
+      mostrarManual(texto);
+    });
+  }
+
+  dibujar();
+  conectar();
+})();
+</script>
