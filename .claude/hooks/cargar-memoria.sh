@@ -24,7 +24,10 @@ yo=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 if [ -f .claude/ramas-de-memoria.txt ]; then
   while read -r otra; do
     [ -z "$otra" ] && continue; [ "$otra" = "$yo" ] && continue
-    timeout 8 git fetch -q origin "$otra" 2>/dev/null
+    # Refspec explícito: en un clon de una sola rama, «git fetch origin <rama>» no crea origin/<rama>.
+    # En un clon superficial (el de la nube) se trae solo la punta: el fetch entero pasaba de 8 s y el timeout lo mataba.
+    prof=""; [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ] && prof="--depth=1"
+    timeout 12 git fetch -q $prof origin "+refs/heads/$otra:refs/remotes/origin/$otra" 2>/dev/null
     ult=$(git log -1 --format='%h %cd %s' --date=short "origin/$otra" 2>/dev/null | cut -c1-160)
     echo "Otra rama ($otra): último commit ${ult:-desconocido}. Su memoria: git show origin/$otra:docs/ESTADO.md (y docs/DECISIONES.md si existe)."
   done < .claude/ramas-de-memoria.txt
