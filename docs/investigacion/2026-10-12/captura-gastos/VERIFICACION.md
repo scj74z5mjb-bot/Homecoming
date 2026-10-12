@@ -1,0 +1,44 @@
+# Verificación: captura de gastos (12 oct 2026)
+
+Verificador independiente; no escribí el informe. Todo leído con curl [V] el 12 oct 2026 (18:51–19:00 UTC); nada con WebFetch. 15 pedidos web (2 dieron 403 y 2 dieron 000) y 1 búsqueda (solo para hallar URLs). Copias en `web/` junto a este archivo.
+
+| # | Dato | Veredicto | Cita exacta | URL | Fecha de la página |
+|---|---|---|---|---|---|
+| P1 | YNAB cuenta lo importado sin aprobar | **Con matiz:** lo pendiente no cuenta hasta liquidarse | «Even if you don't approve an imported transaction right away, whether income or spending, it still impacts your plan. The exception is pending transactions, which are not reflected in your plan until they clear.» | support.ynab.com/en_us/approving-and-matching-transactions-a-guide-ByYNZaQ1i | Last updated 2026-09-28 |
+| P2 | YNAB recuerda el grupo por comercio; 2 de 3; sugiere 5 | **Con matiz:** las 5 son las que *ya usaste con ese comercio*; con un comercio nuevo no hay sugerencias y la app pregunta | «YNAB remembers the most recently used category… YNAB updates the default category when 2 of the 3 most recent transactions use a different category.» · «the mobile app also suggests the next five categories you've recently used with that payee» · «They aren't available for new payees, payees that have only ever been used with one category» · «The first time a payee enters… you'll be prompted to assign a category» | support.ynab.com/en_us/categorizing-transactions-a-guide-HyRl60sks | Last updated 2026-10-11 |
+| P3 | PayShare: «Skip the question… do not always run» | **Confirmado** (la cita junta dos frases con «…»; el texto está entero) | «When Wallet reports a payment, PayShare asks for a category and saves the expense. Skip the question and it is saved as Uncategorized, ready to edit later. Wallet notifications can arrive a few seconds late and Apple's automations do not always run, so a payment may still need to be added by hand.» | itunes.apple.com/lookup?id=6757592649&country=us | v1.3.0 del 2026-10-05; 1 calificación |
+| P4 | Copilot predice tras 30 revisadas y pide «To Review» en 0 | **No se pudo verificar:** la ayuda y la página de Copilot Intelligence dan 403. El buscador repite lo mismo, pero eso es [R] | — | help.copilot.money (403), intelligence.copilot.money (403) | — |
+| P5 | BAC «Mis finanzas»: solo BAC, sin efectivo ni presupuesto | **Con matiz (parcial):** la página web dio 000 dos veces. Lo confirma la ficha [V]. «Partir un gasto» no se pudo verificar | «Mis Finanzas: [+] Revise los gastos e ingresos de sus productos. [+] Recategorice los pagos de acuerdo a sus preferencias.» No menciona efectivo, presupuesto, Apple Pay ni Wallet | itunes.apple.com/lookup?id=465508552&country=cr | v5.53.0 del 2026-09-23 |
+| a | YNAB iPhone: derecha aprueba, izquierda salta, hay Deshacer | **Con matiz:** Deshacer vale solo en esa sesión y solo para aprobar o saltar. El modo Tarjetas es solo de iOS | «Swipe right to approve the transaction as shown. Swipe left to skip the transaction for now.» · «Undo only works within the current session, and it only affects the approval status of the card» | (misma de P1) | 2026-09-28 |
+| b | YNAB: lo rechazado no vuelve a entrar | **Confirmado.** Solo se rechaza antes de aprobar; en Tarjetas se hace con Edit → Delete | «Once a transaction is rejected or deleted, it won't import again.» | (misma de P1) | 2026-09-28 |
+| c | YNAB «Reconcile»: ajuste con el saldo real, «at least once a week» | **Con matiz pesado:** antes de cuadrar, YNAB pide meter cada movimiento. En cuentas de efectivo el ajuste va a «Ready to Assign», no a un grupo de gasto, y que salga un ajuste cada vez «not expected» | «Tap Next and then Create Adjustment and Finish.» · «We recommend reconciling your spending accounts at least once a week.» · «Import and approve or manually enter transactions that appear at the bank but aren't in YNAB yet.» · «the adjustment amount will be added to or deducted from your Ready to Assign amount» · «repeatedly needing to make a Reconciliation Balance Adjustment… that's not expected» | support.ynab.com/en_us/reconciling-accounts-a-guide-BJFE3fHys · …/balance-adjustments-a-guide-rko4OwILs | 2026-09-14 · 2026-07-10 |
+| d | Tabla §2: versiones, fechas y calificaciones | **Confirmado, las 9.** finerd 1.25.2 (09-10, 0) · YNAB 26.38 (07-10, 61 854) · Copilot 8.5.0 (08-10, 30 609) · Monarch 2.0.121 (12-10, 113 648) · Organizze 7.4.40 (06-10, 46 035) · Mobills 169 288 · BAC 5.53.0 (23-09) · BCR 2.43.0 · PayShare 1.3.0 (05-10, 1). Organizze y Mobills son de la tienda de **Brasil** (el informe no dice cuál). También aparecen «10,000+, US only», «Venmo, Apple Card, and Coinbase», «Apple account syncing», «automatically import», «Sobres» y «Conexão Bancária via Open Finance» | — | itunes.apple.com/lookup (us: 6743011710, 1010865877, 1447330651, 1459319842, 6757592649; cr: 465508552, 583646267) · /search?term=organizze&country=br | 12 oct 2026 |
+| e | PayShare: la ficha dice lo citado y tiene 1 calificación | **Confirmado.** También dice «No ads and no account to create» y «your own iCloud». Hay que armar la automatización a mano: «Set up a personal automation in the Shortcuts app once» | (ver P3) | (misma de P3) | 2026-10-05 |
+
+Resumen: 4 confirmados (P3, b, d, e), 5 con matiz (P1, P2, P5, a, c), 0 falsos entre los datos y 1 sin verificar (P4). Dos frases que el informe saca de esos datos sí quedan mal (abajo).
+
+## Lo que cambia en el informe
+
+- **§3.1 (falso para PayShare):** «Solo Organizze… y PayShare… lo ponen detrás de un toque». PayShare guarda el gasto aunque saltés la pregunta. Debería decir: «Solo Organizze lo pone detrás de un toque ("Importar") [R]. PayShare pregunta el grupo, pero si saltás la pregunta lo guarda igual como "Uncategorized": cuenta primero, como YNAB [V]». Esto **refuerza** «pegar ya cuenta; lo abierto es el grupo», con dos precedentes en vez de uno.
+- **§3.3 (falso para YNAB):** «Nadie le pide a la persona que anote cada gasto: le piden un número cada tanto». YNAB pide importar o meter cada movimiento antes de cuadrar. El ajuste es un último recurso: va a «Ready to Assign» y, si sale cada vez, «that's not expected». Debería decir: «YNAB cuadra con el saldo real al menos una vez por semana, pero después de meter los movimientos; el ajuste corrige el saldo, no reemplaza anotar [V]».
+- **§4(a), tercera viñeta:** quitar «(YNAB, …)» como respaldo de «da el resto como "otros gastos"». En YNAB ese resto no se muestra como gasto. La Opción 3 de §5 («Cuadre de la semana») queda como **idea propia [I], sin precedente verificado**. Sigue siendo defendible, pero no es «el patrón de YNAB».
+- **§4(a), primera viñeta:** «Es el patrón de YNAB [V]» → «Es el patrón de YNAB con lo que llega del banco ya liquidado (lo pendiente no cuenta) y el de PayShare con Wallet [V]». Ojo [I]: un aviso de compra pegado se parece más a una transacción pendiente que a una liquidada. Hay que decidir si se cuenta igual; PayShare dice que sí.
+- **§1.1:** «En YNAB revisar corrige el grupo; no decide si cuenta» → añadir «salvo rechazar, que lo saca y no vuelve a entrar; y lo pendiente cuenta cuando se liquida».
+- **§3.2 y §4(a), segunda viñeta:** «El último grupo usado alcanza; así lo hace YNAB» → «YNAB usa el último la segunda vez, después lo cambia solo si 2 de las 3 últimas difieren, y con un comercio nuevo siempre pregunta». Para 3 a 5 grupos, «el último» sigue siendo un buen arranque [I].
+- **§2, fila YNAB:** «hay Deshacer» → «hay Deshacer, solo en esa sesión y solo para aprobar o saltar». «Cambiarlo: tocar otro grupo en la tarjeta y deslizar» coincide con la fuente («edit the transaction by tapping any of the card's category options»). Contar el deslizar como «toque» es inferencia.
+- **§2, fila Copilot, y §1.2:** «Copilot pide 30 revisados» sigue siendo [R]. No apoyar la página de opciones en ese número.
+- **§2 y §1.6, BAC:** «partir un gasto» y «trasladarlos» no se verificaron: la página no cargó. La ficha dice «Recategorice los pagos». Marcar «partir» como [NV].
+- **§4(c):** «PayShare prueba que se hace sin servidor propio» queda en pie. Pero no prueba «cero toques»: la persona arma la automatización en Atajos una vez, y en cada pago PayShare pregunta el grupo (se puede saltar).
+- **§2, Organizze y Mobills:** decir «App Store Brasil».
+
+## Hosts bloqueados
+
+```
+help.copilot.money          403 al CONNECT (registrado en el estado del proxy)
+intelligence.copilot.money  403 al CONNECT
+www.baccredomatic.com       000 «Empty reply from server», dos intentos; el proxy no registró rechazo (puede ser el servidor del BAC). No se rodeó con WebFetch.
+```
+No probé de nuevo los otros hosts que el autor ya listó como bloqueados.
+
+No comprobado en: iPhone, Safari, visor de claude.ai.
+No pude verificar: lo de Copilot (30 revisadas, «To Review» en 0, punto celeste), la página web de BAC «Mis finanzas» («partir un gasto») ni los [R] de Monarch y Organizze, que no estaban en el encargo.
