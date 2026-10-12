@@ -219,7 +219,7 @@ def sab(txt):
      'botones': j('</style>', '.p-pick{min-height:30px!important;padding:2px!important}</style>'),
      'letra': j('</style>', '.p-nota{font-size:12px}</style>'),
      'consola': j('<script>\n(function(){', '<script>throw new Error("roto a propósito")</script><script>\n(function(){'),
-     'imagenes': j('src="data:image/jpeg;base64,', 'src="data:image/jpeg;base64,AAAA'),
+     'imagenes': j('src="imagenes/', 'src="imagenes/no-esta-') if 'src="imagenes/' in txt else j('src="data:image/jpeg;base64,', 'src="data:image/jpeg;base64,AAAA'),
      'noche_al_tocar': j('<details class="p-mas"><summary>De noche</summary>', '<details class="p-mas" open><summary>De noche</summary>', j('<details class="p-mas"><summary>De noche</summary>', '<details class="p-mas" open><summary>De noche</summary>')),
      'opciones': j("sel[el.getAttribute('data-q')]=el.getAttribute('data-c');", ''),
      'recomendadas': j('<span class="p-tag rec">Recomendada</span>', ''),
@@ -244,6 +244,8 @@ def correr(fn, b, base, f):
 def main():
     d = tempfile.mkdtemp(prefix='ing-'); DIR[0] = d
     bruto = open(A.html, encoding='utf-8').read(); preparar(bruto, d, 'bueno')
+    im = os.path.join(os.path.dirname(os.path.abspath(A.html)), 'imagenes')   # la versión con las capturas aparte: imagenes/ al lado, servida por el mismo http
+    if 'src="imagenes/' in bruto: os.symlink(im, f'{d}/imagenes')
     srv = servir(d); base = f'http://127.0.0.1:{srv.server_address[1]}'; malas = 0; vistas = 0
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME)

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # Arma la página «Hoja del ingreso» (un solo HTML para el visor, con las capturas adentro en base64).
 #   SP=... python build.py [SALIDA.html]      (por defecto $SP/ingreso/pagina/index.html)
+#   SP=... python build.py --imagenes-aparte  (escribe $SP/ingreso/pagina-aparte/index.html con las capturas como archivos: imagenes/ing-*.jpg, copiadas al lado)
 # Lee: imagenes/ing-*.jpg (las saca guiones/capturas.py), conteo.json (lo escribe guiones/medir.py --solo=menos)
 # y los textos nuevos del diccionario de $SP/ingreso/maq-Oing/index.sinwebp.html (la copia sin la línea WEBP).
 # La salida queda en ASCII puro (entidades en el HTML, \uXXXX en el JS), como las páginas de preguntas de antes.
-import os, sys, re, json, base64, html
+import os, sys, re, json, base64, html, shutil
 from PIL import Image
 sys.dont_write_bytecode = True
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -21,7 +22,10 @@ ES = dict(pares[:len(pares) // 2]); EN = dict(pares[len(pares) // 2:])
 assert list(ES) == list(EN) and len(ES) == 10, (list(ES), list(EN))
 USA = {'a': list(ES), 'b': [k for k in ES if k != 'ing_month'], 'c': list(ES)}
 
-def b64(n): return 'data:image/jpeg;base64,' + base64.b64encode(open(f'{IMG}/{n}.jpg', 'rb').read()).decode('ascii')
+APARTE = '--imagenes-aparte' in sys.argv; USADAS = []   # con --imagenes-aparte, la captura va como archivo relativo (sin barra inicial)
+def b64(n):
+    if APARTE: USADAS.append(f'{n}.jpg'); return f'imagenes/{n}.jpg'
+    return 'data:image/jpeg;base64,' + base64.b64encode(open(f'{IMG}/{n}.jpg', 'rb').read()).decode('ascii')
 def fig(n, cap, alt=None): return f'<figure class="p-fig"><img class="p-shot" src="{b64(n)}" alt="{H(alt or cap)}" decoding="async"><figcaption>{H(cap)}</figcaption></figure>'
 def mas(titulo, cuerpo, cls=''): return f'<details class="p-mas{cls}"><summary>{titulo}</summary><div class="p-in">{cuerpo}</div></details>'
 def alto(n): return Image.open(f'{IMG}/{n}.jpg').height // 2   # alto de la hoja a 390, en px (las capturas son a 2×)
@@ -126,7 +130,14 @@ def ascii_seguro(h):
     return ''.join(out)
 
 if __name__ == '__main__':
-    salida = sys.argv[1] if len(sys.argv) > 1 else f'{ING}/pagina/index.html'
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    salida = args[0] if args else f'{ING}/pagina-aparte/index.html' if APARTE else f'{ING}/pagina/index.html'
     os.makedirs(os.path.dirname(salida), exist_ok=True)
     open(salida, 'w', encoding='utf-8').write(construir())
     print(salida, os.path.getsize(salida), 'bytes')
+    if APARTE:
+        dst = os.path.join(os.path.dirname(salida), 'imagenes')
+        if os.path.isdir(dst): shutil.rmtree(dst)   # solo las que la página usa
+        os.makedirs(dst)
+        for n in sorted(set(USADAS)):
+            shutil.copy(f'{IMG}/{n}', f'{dst}/{n}'); print(' imagenes/' + n, os.path.getsize(f'{dst}/{n}'), 'bytes')
