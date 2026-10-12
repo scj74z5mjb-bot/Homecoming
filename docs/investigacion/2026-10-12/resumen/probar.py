@@ -14,7 +14,7 @@ ap.add_argument('--solo', default=None); ap.add_argument('--capturas', default=N
 A = ap.parse_args()
 ESQ = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
        '<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>')
-DIR = [None]; BUILDDIR = [AQUI]
+DIR = [None]
 def fuente(r): return open(f'{RAIZ}/{r}', encoding='utf-8').read()
 def plano(s): return re.sub(r'\s+', ' ', s).strip()
 def ent(s): return ''.join(c if ord(c) < 128 else '&#%d;' % ord(c) for c in s)   # cómo queda un texto en el HTML (ASCII con entidades)
@@ -49,10 +49,17 @@ CHOQUES_PLAN = set(re.findall(r'^\| (C\d+) \|', PLAN, re.M))
 def f_instr(): return re.search(r'## A\. Texto para pegar\n\n```\n(.*?)\n```', INSTR, re.S).group(1)
 def f_mens():
     ls = MENS.split('\n'); i = ls.index('---'); return '\n'.join(ls[i + 1:]).strip()
-def f_p1(): return re.search(r'## P1\. .*?\n```\n(.*?)\n```', PC, re.S).group(1)
+_SEC_P = PC[PC.index('## P0.'):PC.index('**Plan B')]
+def f_prompts():   # (P, título del encabezado, texto del bloque), con una expresión regular que recorre encabezados y bloques en orden
+    out = []; cab = None
+    for m in re.finditer(r'^## (P\d+)\. ([^\n]*)$|^```\n(.*?)\n```$', _SEC_P, re.M | re.S):
+        if m.group(1): cab = (m.group(1), m.group(2))
+        else: out.append((cab[0], cab[1], m.group(3)))
+    return out
+PROMPTS_FUENTE = f_prompts()
 def f_luna(): return '\n'.join(l[2:] if l.startswith('> ') else l[1:] for l in LUNA.split('\n') if l.startswith('>')).strip()
 def f_bal(i): return re.findall(r'```\n(.*?)\n```', BAL, re.S)[i]
-BLOQUES = [('c-instr', f_instr), ('c-msg', f_mens), ('c-p1', f_p1), ('c-luna', f_luna), ('c-bal0', lambda: f_bal(0)), ('c-bal1', lambda: f_bal(1)), ('c-bal2', lambda: f_bal(2))]
+BLOQUES = [('c-instr', f_instr), ('c-msg', f_mens)] + [('c-pr%02d' % (i + 1), (lambda i=i: PROMPTS_FUENTE[i][2])) for i in range(19)] + [('c-luna', f_luna), ('c-bal0', lambda: f_bal(0)), ('c-bal1', lambda: f_bal(1)), ('c-bal2', lambda: f_bal(2))]
 def f_frases():
     sec = {}
     for nom, h in (('f1', '## Consejos'), ('f2', '## ¿Sabías que'), ('f3', '## Para vos')):
@@ -87,7 +94,12 @@ CITAS = [  # (frase de Wilmer, archivo donde está)
  ('esta decisión la ibas a tomar en conjunto con el director', 'docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md'),
  ('dale con xhigh todo bien, vos sabes mas que yo', 'docs/MEMORIA-CORTA.md'),
  ('otro carro', 'docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md'),
+ ('dame los prompts siempre para copiar, soy vago y no voy al md', 'docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md'),
+ ('Revisar los 6 consejos con ojo tico', 'CLAUDE.md'),
 ]
+URL_INGRESO = 'https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm'
+TEXTO_PRO = ('La maqueta del PRO (8c anotar lo gastado, 9b quincena sin rojo, 10b «El mes» con una barra por grupo, 11b puerta en contexto, S2a con cajitas) '
+             'está en construcción sobre la O cerrada, sin revisar todavía. El enlace te llega en el chat cuando esté revisada.')
 STEMS = ['o3c', 'o4c', 'o6c', 's1b-cajita', 's1b-hoja', 'w23', 'w2', 'w4', 'w6', 'w6-panel', 'w7', 'w8', 'w11', 'w19', 'n585']
 IMG_ESPERADAS = sorted(f'o4-{s}-{a}-{d}.jpg' for s in STEMS for a in ('antes', 'despues') for d in ('dia', 'noche'))
 IMG_ORIGEN = f'{RAIZ}/docs/investigacion/2026-10-05/finerd/imagenes'
@@ -174,7 +186,7 @@ def t_cajas(b, base, f):
     r = pg.evaluate("""()=>{const o={};document.querySelectorAll('section[data-block]').forEach(s=>{o[s.dataset.block]={cajas:s.querySelectorAll('textarea.p-nt').length,titulo:s.querySelector('h2').textContent}});
       const t=[...document.querySelectorAll('textarea.p-nt')];return {o,ids:t.map(x=>x.id),sinlab:t.filter(x=>!document.querySelector('label[for="'+x.id+'"]')).length,alto:t.map(x=>x.getBoundingClientRect().height),orden:[...document.querySelectorAll('section[data-block]')].map(s=>s.id)}}""")
     ctx.close()
-    esp = {'b1': len(COD_CAMBIOS) + N_DUDAS, 'b2': 0, 'b3': 1, 'b4': N_PREG, 'b5': len(COD_PLAN) + len(COD_X1), 'b6': 3, 'b7': 1, 'b8': 1, 'b9': 4}
+    esp = {'b1': len(COD_CAMBIOS) + N_DUDAS, 'b2': 0, 'b3': 0, 'b4': N_PREG, 'b5': len(COD_PLAN) + len(COD_X1), 'b6': 3, 'b7': 1, 'b8': 1, 'b9': 4}
     cuenta = {k: v['cajas'] for k, v in r['o'].items()}
     if r['orden'] != ['b%d' % i for i in range(1, 10)]: return 'los bloques no son b1 a b9 en orden: %s' % r['orden']
     if cuenta != esp: return 'cajas por bloque %s; esperaba %s' % (cuenta, esp)
@@ -184,10 +196,10 @@ def t_marcas(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', 390)
     r = pg.evaluate("""()=>[...document.querySelectorAll('article.p-item')].map(a=>({k:a.dataset.key,rec:!!a.querySelector('.p-rec:not(.p-sin)'),sin:!!a.querySelector('.p-rec.p-sin'),marks:a.querySelectorAll('.p-mk').length,solo:a.classList.contains('p-solo'),blk:a.closest('section').id}))""")
     ctx.close()
-    mal = [x['k'] for x in r if (x['sin'] and x['marks'] and x['k'] not in ('enl', 'w52')) or (x['solo'] and x['marks']) or (not x['sin'] and not x['solo'] and x['marks'] != 2 and x['blk'] != 'b9')]
+    mal = [x['k'] for x in r if (x['sin'] and x['marks'] and x['k'] not in ('enl', 'w52', 'w21')) or (x['solo'] and x['marks']) or (not x['sin'] and not x['solo'] and x['marks'] != 2 and x['blk'] != 'b9')]
     if mal: return 'marcas mal puestas en: %s' % mal[:4]
     con = sum(1 for x in r if x['marks']);
-    if con != 44: return 'hay %d tarjetas con marcas (esperaba 44: 13 cambios, 5 dudas con recomendación, 6 preguntas de la casa, 16 decisiones, 3 de instrucciones y W52)' % con
+    if con != 45: return 'hay %d tarjetas con marcas (esperaba 45: 13 cambios, 6 dudas con recomendación, 6 preguntas de la casa, 16 decisiones, 3 de instrucciones y W52)' % con
 def t_copiar(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', permisos=True)
     if pg.evaluate("document.getElementById('copiar').textContent") != 'Copiar mis comentarios (0)': ctx.close(); return 'sin nada, el botón dice otra cosa'
@@ -195,7 +207,7 @@ def t_copiar(b, base, f):
     if 'nada para copiar' not in pg.evaluate("document.getElementById('aviso').textContent"): ctx.close(); return 'sin nada, no avisa'
     # a propósito en orden inverso al de la página
     nota(pg, 'f2', 'la 23 dice 36 con espacio'); nota(pg, 'w52', 'sí, sacala'); marcar(pg, 'w52', 'sí, sacarla'); nota(pg, 'msg', 'listo\npara pegar'); marcar(pg, 'c1', 'va la propuesta')
-    marcar(pg, 'pm1', 'va la recomendada'); nota(pg, 'pro', 'con captura'); marcar(pg, 'd1', 'otra cosa'); nota(pg, 'd1', 'dos números no'); marcar(pg, 'o3c', 'cambiar'); nota(pg, 'o3c', 'me gusta más antes')
+    marcar(pg, 'pm1', 'va la recomendada'); nota(pg, 'q1', 'con captura'); marcar(pg, 'd1', 'otra cosa'); nota(pg, 'd1', 'dos números no'); marcar(pg, 'o3c', 'cambiar'); nota(pg, 'o3c', 'me gusta más antes')
     nota(pg, 'o4c', '   '); marcar(pg, 'w2', 'bien'); marcar(pg, 'w2', 'bien')
     btn = pg.evaluate("document.getElementById('copiar').textContent")
     pg.locator('#copiar').click(); pg.wait_for_timeout(300)
@@ -203,12 +215,12 @@ def t_copiar(b, base, f):
     except Exception as e: ctx.close(); return 'no se pudo leer el portapapeles: %s' % str(e)[:80]
     chips = pg.evaluate("Object.fromEntries([...document.querySelectorAll('[data-bn]')].map(s=>[s.dataset.bn,s.textContent]))")
     ctx.close()
-    esp = ['O3c Carrusel de logros: cambiar — me gusta más antes', 'Duda 1 (S1b, dos números): otra cosa — dos números no', 'Maqueta del PRO — con captura',
+    esp = ['Resumen del lunes 12 oct', 'O3c Carrusel de logros: cambiar — me gusta más antes', 'Duda 1 (S1b, dos números): otra cosa — dos números no', 'Casa, pregunta 1 (carro en el hueco) — con captura',
            'PM1 ¿El rediseño entra antes de abrir la beta?: va la recomendada', 'Instrucciones C.1 (esfuerzo xhigh): va la propuesta', 'Mensaje para el chat de la app — listo / para pegar',
            'W52 (a1578a43): sí, sacarla — sí, sacala', 'Frases: Sabías que — la 23 dice 36 con espacio']
     if txt.split('\n') != esp: return 'lo copiado sale así: %r' % txt[:400]
-    if btn != 'Copiar mis comentarios (8)': return 'el botón dice %r' % btn
-    if chips != {'b1': '2', 'b2': '', 'b3': '1', 'b4': '', 'b5': '1', 'b6': '1', 'b7': '1', 'b8': '1', 'b9': '1'}: return 'las cuentas de la barra de bloques: %s' % chips
+    if btn != 'Copiar mis comentarios (8)': return 'el botón dice %r' % btn   # 8 líneas; el encabezado no cuenta
+    if chips != {'b1': '2', 'b2': '', 'b3': '', 'b4': '1', 'b5': '1', 'b6': '1', 'b7': '1', 'b8': '1', 'b9': '1'}: return 'las cuentas de la barra de bloques: %s' % chips
 def t_copiar_falla(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', antes="Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('no'))}})"); marcar(pg, 'o3c', 'bien'); nota(pg, 'd2', 'algo escrito')
     pg.locator('#copiar').click(); pg.wait_for_timeout(400)
@@ -241,25 +253,86 @@ def t_frases(b, base, f):
     if [len(esp[k]) for k in ('f1', 'f2', 'f3')] != [22, 19, 15] or sum(len(v) for v in esp.values()) != 56: return 'el archivo ya no tiene 22, 19 y 15 frases'
     if col[0] == col[1]: return 'el inglés no va en gris (mismo color que el español): %s' % col
     if not all(ab): return 'las listas no están abiertas'
-def t_marcadores(b, base, f):
+def t_enlace_ingreso(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', 390)
-    r = pg.evaluate("""()=>({enl:[...document.querySelectorAll('#b2 a')].map(a=>a.getAttribute('href')),pro:document.getElementById('pro')&&document.getElementById('pro').textContent,pro_blk:document.getElementById('pro')&&document.getElementById('pro').closest('section').id,cajas2:document.querySelectorAll('#b2 textarea').length,ca3:document.querySelectorAll('#b3 textarea').length})"""); ctx.close()
-    t = open(f'{DIR[0]}/{f}.html', encoding='utf-8').read()
-    if t.count('__ENLACE_INGRESO__') != 1 or '__ENLACE_INGRESO__' not in r['enl']: return 'el marcador __ENLACE_INGRESO__ no está una vez como enlace del bloque 2: %s' % r['enl']
-    if t.count('__PRO__') != 1 or r['pro'] != '__PRO__' or r['pro_blk'] != 'b3': return 'el marcador __PRO__ no está una vez en el bloque 3: %r %r' % (r['pro'], r['pro_blk'])
-    if r['cajas2'] or not r['ca3']: return 'el bloque 2 no debe tener cajas y el 3 sí: %s %s' % (r['cajas2'], r['ca3'])
+    r = pg.evaluate("[...document.querySelectorAll('#b2 a')].map(a=>[a.getAttribute('href'),a.getAttribute('target'),a.getAttribute('rel'),a.textContent])"); ctx.close()
+    html_ = open(f'{DIR[0]}/{f}.html', encoding='utf-8').read()
+    if r != [[URL_INGRESO, '_blank', 'noopener', 'Abrir la hoja del ingreso']]: return 'el enlace del bloque 2 no es el de la hoja del ingreso publicada: %s' % r
+    if '__ENLACE_INGRESO__' in html_ or '__PRO__' in html_: return 'quedan marcadores sin completar en la página'
     bs = open(f'{AQUI}/build.py', encoding='utf-8').read()
-    if "ENLACE_INGRESO = os.environ.get('ENLACE_INGRESO', '__ENLACE_INGRESO__')" not in bs or "PRO = '__PRO__'" not in bs: return 'build.py no deja los marcadores como variables'
-def t_marcadores_se_reemplazan(b, base, f):
-    # el director reemplaza los marcadores: se arma otra vez en una carpeta aparte con los dos reemplazos y ya no quedan
-    tmp = tempfile.mkdtemp(prefix='mk-', dir=f'{SP}/resumen'); pro = f'{tmp}/pro.html'; open(pro, 'w', encoding='utf-8').write('<p id="pro-listo">Maqueta del PRO lista</p>')
-    try:
-        env = dict(os.environ, SP=tmp, ENLACE_INGRESO='https://example.test/ingreso', PRO_HTML=pro, PYTHONDONTWRITEBYTECODE='1')
-        p = subprocess.run([sys.executable, f'{BUILDDIR[0]}/build.py'], env=env, capture_output=True, text=True)
-        if p.returncode: return 'build.py con los marcadores reemplazados falló: %s' % p.stderr[-200:]
-        t = open(f'{tmp}/resumen/pagina/index.html', encoding='utf-8').read()
-        if '__ENLACE_INGRESO__' in t or '__PRO__' in t or 'href="https://example.test/ingreso"' not in t or 'id="pro-listo"' not in t: return 'los marcadores no se reemplazaron bien'
-    finally: shutil.rmtree(tmp, ignore_errors=True)
+    if "ENLACE_INGRESO = os.environ.get('ENLACE_INGRESO', '%s')" % URL_INGRESO not in bs: return 'build.py no deja el enlace como variable'
+def t_bloque3(b, base, f):
+    ctx, pg = pagina(b, f'{base}/{f}.html', 390)
+    r = pg.evaluate("({t:document.getElementById('b3-texto')&&document.getElementById('b3-texto').textContent,cajas:document.querySelectorAll('#b3 textarea').length,todo:document.getElementById('b3').innerText,pro:!!document.getElementById('pro')})"); ctx.close()
+    if plano(r['t'] or '') != plano(TEXTO_PRO): return 'el texto del bloque 3 no es el pedido: %r' % (r['t'] or '')[:120]
+    if r['cajas'] or r['pro']: return 'el bloque 3 no debe tener caja ni marcador'
+    if re.search(r'chat nuevo|se construy', r['todo'], re.I): return 'el bloque 3 dice «chat nuevo» o «se construyó»'
+def t_w6_botones(b, base, f):
+    ctx, pg = pagina(b, f'{base}/{f}.html', 390)
+    r = pg.evaluate("[...document.querySelectorAll('#i-w6 .p-ba')].map(ba=>[...ba.querySelectorAll('.p-sg')].map(b=>b.textContent))")
+    otros = pg.evaluate("[...document.querySelectorAll('#i-o3c .p-ba .p-sg')].map(b=>b.textContent)")
+    pg.locator('#i-w6 .p-ba').first.locator('.p-sg[data-v="antes"]').click()
+    cap = pg.evaluate("(()=>{const ba=document.querySelector('#i-w6 .p-ba');return [ba.querySelector('.p-fa figcaption').checkVisibility(),ba.querySelector('.p-fa figcaption').textContent,ba.querySelector('.p-fd figcaption').checkVisibility()]})()"); ctx.close()
+    if r != [['La nueva', 'Como hoy'], ['La nueva', 'Como hoy'], ['Antes', 'Después'], ['Antes', 'Después']]: return 'los botones de W6: %s' % r
+    if otros != ['Antes', 'Después', 'Antes', 'Después']: return 'las otras tarjetas ya no dicen Antes/Después: %s' % otros
+    if cap != [True, 'La nueva (la única que había)', False]: return 'al tocar «La nueva» no se ve su captura: %s' % cap
+def t_prompts_orden(b, base, f):
+    ctx, pg = pagina(b, f'{base}/{f}.html', 390)
+    r = pg.evaluate("[...document.querySelectorAll('#b4 .p-code')].map(c=>[c.id,c.querySelector('.p-codet').textContent,!!c.querySelector('.p-cp'),c.querySelector('.p-cp').textContent])"); ctx.close()
+    esp = PROMPTS_FUENTE
+    if len(r) != 19 or len(esp) != 19: return 'hay %d bloques en la página y %d en el archivo (esperaba 19)' % (len(r), len(esp))
+    cuenta = {}
+    for pn, _, _ in esp: cuenta[pn] = cuenta.get(pn, 0) + 1
+    vistos = {}
+    for k, ((cid, tit, tiene, btn), (pn, cab, _)) in enumerate(zip(r, esp), 1):
+        vistos[pn] = vistos.get(pn, 0) + 1
+        suf = ' · %d de %d' % (vistos[pn], cuenta[pn]) if cuenta[pn] > 1 else ''
+        if cid != 'c-pr%02d' % k or tit != '%s · %s%s' % (pn, cab.replace('`', ''), suf) or not tiene or btn != 'Copiar': return 'el bloque %d es %r; esperaba %s · %s%s' % (k, tit, pn, cab, suf)
+    if [int(pn[1:]) for pn, _, _ in esp] != sorted(int(pn[1:]) for pn, _, _ in esp): return 'los prompts del archivo ya no van en orden'
+def t_textos_revisor(b, base, f):
+    ctx, pg = pagina(b, f'{base}/{f}.html', 390); abrir_todo(pg); vis = plano(pg.evaluate("document.body.innerText")); ctx.close()
+    fs = subprocess.run(['git', '-C', RAIZ, 'ls-files', '-z', 'docs/respaldo-auto/a1578a43'], capture_output=True, text=True).stdout.split('\0'); fs = [x for x in fs if x]
+    mb = ('%.1f' % (sum(os.path.getsize(f'{RAIZ}/{x}') for x in fs) / 1e6)).replace('.', ',')
+    kbd = ('%.1f' % (os.path.getsize(f'{RAIZ}/docs/DECISIONES.md') / 1000)).replace('.', ','); kbe = ('%.1f' % (os.path.getsize(f'{RAIZ}/docs/ESTADO.md') / 1000)).replace('.', ',')
+    nl = open(f'{RAIZ}/docs/ESTADO.md', encoding='utf-8').read().count('\n')
+    debe = ['%d archivos .md, %s MB (suma del tamaño de los archivos, no del disco)' % (len(fs), mb), 'DECISIONES.md (%s KB; tamaños medidos hoy)' % kbd, 'ESTADO.md (%d líneas, %s KB)' % (nl, kbe),
+            'Muestra la versión del 9 oct hasta que des el «dale»', 'ya contestaste «a» el 10 oct; falta pegar el texto', 'no hay servidor, pero Hacienda ve quién usa la app',
+            'Hoy esos consejos son las 56 frases que rotan en Tu plata']
+    for s in debe:
+        if s not in vis: return 'la página no dice: %s' % s
+    if len(fs) < 100 or not mb.startswith('7,'): return 'a1578a43 ya no pesa lo esperado (%s MB en %d archivos): revisar el texto' % (mb, len(fs))
+def t_dudas_notas(b, base, f):
+    ctx, pg = pagina(b, f'{base}/{f}.html', 390)
+    r = pg.evaluate("""()=>[...document.querySelectorAll('#b1 article.p-item')].slice(13).map(a=>({k:a.dataset.key,t:a.querySelector('.p-qt').textContent,o:[...a.querySelectorAll('.p-orig')].map(p=>p.textContent),rec:a.querySelector('.p-rec').textContent,tag:!!a.querySelector('.p-rec .p-tag')}))""")
+    pm6 = pg.evaluate("document.querySelector('#i-pm6 .p-rec').textContent"); pm6_otras = pg.evaluate("document.querySelectorAll('#i-pm6 .p-otras').length"); ctx.close()
+    sec = NOTAS_O.split('### Dudas para Wilmer')[1].split('### Corridas completas (12 oct')[0]
+    lin = [l for l in sec.split('\n') if re.match(r'^\d+\. \*\*', l)]
+    if len(r) != len(lin): return 'hay %d dudas en la página y %d en las NOTAS' % (len(r), len(lin))
+    opc = re.search(r'No dijo cuáles de los tres \([^)]*\)\.', NOTAS_O).group(0)
+    for l, x in zip(lin, r):
+        n = int(l.split('.')[0]); partes = l.split('**'); tit = partes[1].strip().rstrip('.:'); resto = plano(''.join(partes[2:]).replace('`', ''))
+        if plano(x['t']) != tit: return 'duda %d: el título es %r; en las NOTAS %r' % (n, x['t'], tit)
+        if resto[:1].islower() or resto[:1] == '(': resto = plano(partes[1]) + ' ' + resto
+        if plano(x['o'][0]) != resto: return 'duda %d: el texto no es el de las NOTAS (tal cual): %r' % (n, x['o'][0][:80])
+        if n == 12 and (len(x['o']) != 2 or plano(x['o'][1]) != plano(opc)): return 'duda 12: falta la frase de las tres opciones de las NOTAS'
+        sin = n in (2, 6, 8, 9, 11, 12) or n > 12
+        if sin and not x['rec'].startswith('Sin recomendación escrita todavía'): return 'duda %d debería decir «Sin recomendación escrita todavía»: %r' % (n, x['rec'][:50])
+        if not sin and x['rec'].startswith('Sin recomendación'): return 'duda %d tiene recomendación del plan y la página no la trae' % n
+    d3 = next(x for x in r if x['k'] == 'd3'); d7 = next(x for x in r if x['k'] == 'd7')
+    if not d3['tag'] or 'l. 441' not in d3['rec'] or 'quien gana al día tiene su propio modo' not in d3['rec']: return 'la duda 3 no trae la propuesta del plan marcada: %r' % d3['rec'][:80]
+    plan441 = PLAN.split('\n')[440]
+    if 'es para todas las personas, y quien gana al día tiene su propio modo' not in plan441: return 'la línea 441 del plan ya no dice eso'
+    for nombre, x, c19 in (('duda 7', d7['rec'], 'comisiones y cargos baja tu deuda'), ('PM6', pm6, 'intereses, comisiones y cargos')):
+        if c19 not in x or 'Calculado con tu tasa' not in x or 'las dos' not in x: return '%s: las dos propuestas de C18 y C19 no van juntas en la recomendación: %r' % (nombre, x[:100])
+    if pm6_otras: return 'PM6 sigue con una segunda propuesta aparte (como alternativa)'
+def t_sin_recomendacion(b, base, f):
+    ctx, pg = pagina(b, f'{base}/{f}.html', 390); abrir_todo(pg)
+    r = pg.evaluate("({vis:document.body.innerText,sin:[...document.querySelectorAll('.p-rec.p-sin')].map(p=>[p.closest('article').dataset.key,p.textContent])})"); ctx.close()
+    if re.search(r'no está en el archivo', r['vis'], re.I): return 'sigue diciendo «no está en el archivo»'
+    mal = [k for k, tx in r['sin'] if k != 'w21' and not tx.startswith('Sin recomendación escrita todavía')]
+    if mal: return 'sin recomendación mal escrito en: %s' % mal
+    n = len([1 for k, _ in r['sin'] if k != 'w21'])
+    if n < 12 or r['vis'].count('Sin recomendación escrita todavía') != n: return '%d textos «Sin recomendación…» de %d tarjetas sin recomendación (son al menos 12: 6 dudas, 4 del plan, enlaces, W52 y las dudas nuevas)' % (r['vis'].count('Sin recomendación escrita todavía'), n)
 def t_sin_recursos(b, base, f):
     t = open(f'{DIR[0]}/{f}.html', encoding='utf-8').read()[len(ESQ):]
     if re.search(r'<script[^>]+src=|<link\b|@import|url\(\s*[\'"]?https?:|<iframe|<object|<embed|<form\b|\bfetch\s*\(|XMLHttpRequest|<img[^>]+src="(https?:|//)', t, re.I): return 'usa recursos externos, formularios o red'
@@ -312,6 +385,11 @@ FRASES_FUENTE = [  # lo que el bloque 2 dice de la hoja del ingreso tiene que es
  ('deja el 2 × 2 y es la única donde la sugerencia del aguinaldo se ve sin tocar nada', 'docs/investigacion/2026-10-12/hoja-ingreso/build.py'),
  ('un toque más para cambiar el monto, y es la que más texto deja de las tres', 'docs/investigacion/2026-10-12/hoja-ingreso/build.py'),
  ('Cuatro cajitas (lo que te llega cada mes, día de pago, aguinaldo, salario escolar)', None),
+ ('Hay que probarlo con el gesto de atrás del iPhone', 'docs/investigacion/2026-10-12/plan-maquetas-a-app.md'),
+ ('Te armo opciones con maqueta', 'docs/investigacion/2026-10-12/plan-maquetas-a-app.md'),
+ ('se lo puedo pasar a un revisor de inglés', 'docs/investigacion/2026-10-12/plan-maquetas-a-app.md'),
+ ('Hacienda ve quién usa la app', 'docs/investigacion/2026-10-12/propuesta-spec-X1-tipo-de-cambio.md'),
+ ('es la que más texto deja de las tres', None),
 ]
 def t_no_comprobado(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', 390)
@@ -375,7 +453,7 @@ def t_sin_ls(b, base, f):
 def t_ls_roto(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', antes="localStorage.setItem('resumenLunes.v1','{\"m\":{\"o3c\":\"<img src=x onerror=alert(1)>\",\"__proto__\":\"x\"},\"n\":{\"d1\":\"hola\",\"constructor\":\"y\"}}')")
     r = pg.evaluate("({n:document.getElementById('n-d1').value,m:document.querySelectorAll('.p-mk[aria-pressed=\"true\"]').length,s:document.getElementById('salida').value})"); e = pg.errs; ctx.close()
-    if e or r['n'] != 'hola' or r['m'] != 0 or r['s'] != 'Duda 1 (S1b, dos números) — hola': return 'con datos guardados raros (marca inventada, __proto__): %s %s' % (r, e[:1])
+    if e or r['n'] != 'hola' or r['m'] != 0 or r['s'] != 'Resumen del lunes 12 oct\nDuda 1 (S1b, dos números) — hola': return 'con datos guardados raros (marca inventada, __proto__): %s %s' % (r, e[:1])
 def t_barra(b, base, f):
     for w in (320, 390):
         ctx, pg = pagina(b, f'{base}/{f}.html', w); marcar(pg, 'o3c', 'bien'); malos = []
@@ -389,8 +467,8 @@ def t_barra(b, base, f):
         if t['endBottom'] > t['barTop'] + 1: return 'a %d px la barra tapa el final: %s' % (w, t)
 
 PRUEBAS = [('desborde', t_desborde), ('botones', t_botones), ('letra', t_letra), ('consola', t_consola), ('origen', t_origen), ('imagenes', t_imagenes), ('imagenes_cargan', t_imagenes_cargan), ('cajas', t_cajas), ('marcas', t_marcas),
-           ('copiar', t_copiar), ('copiar_falla', t_copiar_falla), ('bloques_exactos', t_bloques_exactos), ('frases', t_frases), ('marcadores', t_marcadores),
-           ('marcadores_se_reemplazan', t_marcadores_se_reemplazan), ('sin_recursos', t_sin_recursos), ('sin_modelos', t_sin_modelos), ('noche', t_noche), ('contrato', t_contrato),
+           ('copiar', t_copiar), ('copiar_falla', t_copiar_falla), ('bloques_exactos', t_bloques_exactos), ('frases', t_frases), ('enlace_ingreso', t_enlace_ingreso), ('bloque3', t_bloque3), ('w6_botones', t_w6_botones), ('prompts_orden', t_prompts_orden), ('textos_revisor', t_textos_revisor), ('dudas_notas', t_dudas_notas), ('sin_recomendacion', t_sin_recomendacion),
+           ('sin_recursos', t_sin_recursos), ('sin_modelos', t_sin_modelos), ('noche', t_noche), ('contrato', t_contrato),
            ('citas', t_citas), ('no_comprobado', t_no_comprobado), ('cobertura', t_cobertura), ('toggle', t_toggle), ('recordar', t_recordar), ('sin_ls', t_sin_ls), ('ls_roto', t_ls_roto), ('barra', t_barra)]
 
 def sab(txt):
@@ -412,8 +490,13 @@ def sab(txt):
      'copiar_falla': j('sal.focus();sal.select();', ''),
      'bloques_exactos': j(ent('Cómo pedir y gastar menos'), ent('Como pedir y gastar menos')),
      'frases': j(ent('Interest and insurance do not lower your debt.'), ent('Interest and insurance do lower your debt.')),
-     'marcadores': j('href="__ENLACE_INGRESO__"', 'href="#"'),
-     'marcadores_se_reemplazan': None,
+     'enlace_ingreso': j('href="%s"' % URL_INGRESO, 'href="#"'),
+     'bloque3': j(ent('sin revisar todavía'), ent('ya revisada')),
+     'w6_botones': j('data-v="antes" aria-pressed="false">La nueva</button>', 'data-v="antes" aria-pressed="false">Antes</button>'),
+     'prompts_orden': j('P2 &#183; La misma escena', 'P7 &#183; La misma escena'),
+     'textos_revisor': j('7,6 MB', '9,1 MB'),
+     'dudas_notas': j(ent('₡3,100 con 31)'), ent('₡3,100 con 30)')),
+     'sin_recomendacion': j('Sin recomendaci&#243;n escrita todav&#237;a.', 'Recomendaci&#243;n: no est&#225; en el archivo.'),
      'sin_recursos': j('</main>', '<link rel="stylesheet" href="https://example.com/x.css"></main>'),
      'sin_modelos': j('Resumen del lunes</h1>', 'Resumen del lunes ' + codecs.decode('Fbaarg', 'rot13') + '</h1>'),
      'noche': j('@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){', '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not(html){'),
@@ -458,18 +541,6 @@ def main():
                 if roto is None: continue
                 preparar(roto, d, 'roto-' + nom); r = correr(fn[nom], b, base, 'roto-' + nom)
                 print(('VISTA FALLAR ' if r else 'NO FALLÓ     ') + nom + (': ' + r[:110] if r else '')); malas += r is None; vistas += bool(r)
-            # sabotaje de la prueba que arma otra vez la página: se deja fijo el marcador en una copia de build.py y debe fallar
-            if not A.solo or A.solo == 'marcadores_se_reemplazan':
-                bs = open(f'{AQUI}/build.py', encoding='utf-8').read(); tmpb = tempfile.mkdtemp(prefix='bs-', dir=f'{SP}/resumen')
-                try:
-                    a = "href=\"{ENLACE_INGRESO}\""; assert a in bs
-                    bs = bs.replace(a, 'href=\"__ENLACE_INGRESO__\"').replace("RAIZ = os.path.normpath(os.path.join(AQUI, '../../../..'))", "RAIZ = %r" % RAIZ)
-                    open(f'{tmpb}/build.py', 'w', encoding='utf-8').write(bs); shutil.copy(f'{AQUI}/plantilla.html', f'{tmpb}/plantilla.html')
-                    BUILDDIR[0] = tmpb
-                    try: r = correr(t_marcadores_se_reemplazan, b, base, 'bueno')
-                    finally: BUILDDIR[0] = AQUI
-                finally: shutil.rmtree(tmpb, ignore_errors=True)
-                print(('VISTA FALLAR ' if r else 'NO FALLO     ') + 'marcadores_se_reemplazan' + (': ' + r[:110] if r else '')); malas += r is None; vistas += bool(r)
         b.close()
     srv.shutdown(); shutil.rmtree(d, ignore_errors=True)
     print('PRUEBAS:', len(pr), '| sabotajes vistos fallar:', vistas, 'de', len(pr) if not A.sin_sabotaje else 0)

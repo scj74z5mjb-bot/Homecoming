@@ -114,7 +114,7 @@ details.p-mas>.p-in{padding:0 10px 12px;display:grid;gap:12px}
 .p-fr .en{grid-column:2;color:var(--muted);font-size:.9375rem}
 .p-nota{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
 .p-nocomp{margin-bottom:18px}
-.p-pro{border:2px dashed var(--line);border-radius:14px;padding:14px;min-height:3.5rem;display:grid;align-items:center;overflow-wrap:anywhere}
+.p-orig{font-size:.9375rem;overflow-wrap:anywhere}
 /* fin y barra */
 .p-end{background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:18px 16px;display:grid;gap:12px}
 .p-end h2{font:700 1.3rem/1.25 var(--serif);letter-spacing:-.025em}
@@ -187,7 +187,7 @@ function pintar(){
   [].slice.call(document.querySelectorAll('[data-bn]')).forEach(function(s){s.textContent=por_b[s.getAttribute('data-bn')]||''});
   document.getElementById('cuenta').textContent=nn+' de '+items.length+' cajas con comentario · '+mm+' marcas';
   document.getElementById('resumen').textContent=L.length?(L.length+' '+(L.length===1?'línea':'líneas')+' para copiar.'):'Todavía no hay nada para copiar.';
-  sal.value=L.map(function(x){return x.s}).join('\n');sal.style.height='auto';sal.style.height=Math.max(140,sal.scrollHeight+2)+'px';
+  sal.value=L.length?'Resumen del lunes 12 oct\n'+L.map(function(x){return x.s}).join('\n'):'';sal.style.height='auto';sal.style.height=Math.max(140,sal.scrollHeight+2)+'px';
   btn.textContent='Copiar mis comentarios ('+L.length+')';
   aviso.textContent='';medir();
 }

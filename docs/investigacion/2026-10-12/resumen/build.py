@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
 # Arma «Resumen del lunes» (12 oct): una página con las capturas como archivos aparte (imagenes/), sin base64.
 #   SP=... python build.py            escribe $SP/resumen/pagina/index.html y copia a $SP/resumen/pagina/imagenes/ solo las capturas que usa
-# Marcadores que completa el director antes de publicar (variables de abajo; también por entorno):
-#   ENLACE_INGRESO=https://...   reemplaza __ENLACE_INGRESO__ (el enlace de la página de la hoja del ingreso)
-#   PRO_HTML=ruta.html           reemplaza __PRO__ por ese HTML (la maqueta del PRO)
+# El enlace de la página de la hoja del ingreso es una variable (ENLACE_INGRESO, también por entorno): por defecto, el publicado el 12 oct.
 # Lee (todo textual sale de estos archivos; cada «Copiar» copia el texto tal cual del archivo):
 #   docs/investigacion/2026-10-12/{prompts-casa,instrucciones-wilmer,mensaje-chat-app,plan-maquetas-a-app,propuesta-spec-X1-tipo-de-cambio}.md
 #   docs/investigacion/2026-10-05/finerd/{maquetas/O/NOTAS.md, maquetas/prompt-ventana-luna.md, frases-consejos-v757.md, imagenes/o4-*.jpg}
 #   arte/prompts/plan-v753.md
 # La salida queda en ASCII puro (entidades en el HTML, \uXXXX en el JS).
-import os, sys, re, html, shutil
+import os, sys, re, html, shutil, subprocess
 from PIL import Image
 sys.dont_write_bytecode = True
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.normpath(os.path.join(AQUI, '../../../..'))
 SP = os.environ['SP']
-ENLACE_INGRESO = os.environ.get('ENLACE_INGRESO', '__ENLACE_INGRESO__')
-PRO = '__PRO__'
-PRO_HTML = os.environ.get('PRO_HTML')
+ENLACE_INGRESO = os.environ.get('ENLACE_INGRESO', 'https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm')
 ENLACE_O = 'https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k'
 IMG_SRC = f'{RAIZ}/docs/investigacion/2026-10-05/finerd/imagenes'
 SALIDA = f'{SP}/resumen/pagina'
 
 def leer(ruta): return open(f'{RAIZ}/{ruta}', encoding='utf-8').read()
+def kb(ruta): return f'{os.path.getsize(f"{RAIZ}/{ruta}") / 1000:.1f}'.replace('.', ',')
+def lineas(ruta): return leer(ruta).count('\n')
+def mb_carpeta(ruta):   # suma del tamaño de los archivos de git de una carpeta (no el espacio en disco)
+    fs = subprocess.run(['git', '-C', RAIZ, 'ls-files', '-z', ruta], capture_output=True, text=True, check=True).stdout.split('\0')
+    return sum(os.path.getsize(f'{RAIZ}/{f}') for f in fs if f), len([f for f in fs if f])
 def esc(s, q=False): return html.escape(s, quote=q)
 def md(s):
     s = esc(s)
@@ -37,6 +38,11 @@ PLAN = leer('docs/investigacion/2026-10-12/plan-maquetas-a-app.md')
 LUNA = leer('docs/investigacion/2026-10-05/finerd/maquetas/prompt-ventana-luna.md')
 BALANZA = leer('arte/prompts/plan-v753.md')
 FRASES = leer('docs/investigacion/2026-10-05/finerd/frases-consejos-v757.md')
+NOTAS_O = leer('docs/investigacion/2026-10-05/finerd/maquetas/O/NOTAS.md')
+_d = NOTAS_O.split('### Dudas para Wilmer')[1].split('### Corridas completas (12 oct')[0]
+DUDAS_N = {int(m.group(1)): (m.group(2).strip().rstrip('.:'), m.group(3).replace('**', '').strip(), m.group(2).strip()) for m in re.finditer(r'^(\d+)\. \*\*(.+?)\*\*(.*)$', _d, re.M)}
+assert len(DUDAS_N) >= 12 and sorted(DUDAS_N) == list(range(1, len(DUDAS_N) + 1)), sorted(DUDAS_N)   # NOTAS puede sumar dudas (hoy hay una 13, sin commit de otro agente): las que no están acá salen sin recomendación
+W10_OPC = re.search(r'No dijo cuáles de los tres \([^)]*\)\.', NOTAS_O).group(0)
 
 # citas de Wilmer (cada una tiene que estar en su archivo; si no, el armado para)
 CITAS = {
@@ -46,6 +52,7 @@ CITAS = {
  'ingreso': ('docs/investigacion/2026-10-12/hoja-ingreso/NOTAS.md', None),
  'memoria': ('docs/MEMORIA-CORTA.md', None),
  'luna': ('docs/investigacion/2026-10-05/finerd/maquetas/prompt-ventana-luna.md', None),
+ 'claude': ('CLAUDE.md', None),
 }
 def cita(fuente, frase):
     t = re.sub(r'\s+', ' ', leer(CITAS[fuente][0]))
@@ -61,22 +68,24 @@ def img(nombre, alt):
     USADAS.append(f'{nombre}.jpg')
     return f'<img class="p-shot" src="imagenes/{nombre}.jpg" alt="{esc(alt, True)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
 
-def par(stem, sufijo, desc, tema, cap_a, cap_d):
+def par(stem, sufijo, desc, tema, cap_a, cap_d, lab=None):
     a, d = f'o4-{stem}-antes-{sufijo}', f'o4-{stem}-despues-{sufijo}'
-    alt_a = desc + ', antes, ' + tema
-    alt_d = desc + ', despu\u00e9s, ' + tema
-    return ('<div class="p-ba" data-ver="despues"><div class="p-seg" role="group" aria-label="Ver antes o despu&eacute;s">'
-            '<button type="button" class="p-sg" data-v="antes" aria-pressed="false">Antes</button>'
-            '<button type="button" class="p-sg" data-v="despues" aria-pressed="true">Despu&eacute;s</button></div>'
+    la, ld = lab or ('Antes', 'Después')
+    alt_a = desc + ', ' + (lab[0].lower() if lab else 'antes') + ', ' + tema
+    alt_d = desc + ', ' + (lab[1].lower() if lab else 'despu\u00e9s') + ', ' + tema
+    ar = 'Ver ' + la.lower() + ' o ' + ld.lower() if lab else 'Ver antes o despu\u00e9s'
+    return (f'<div class="p-ba" data-ver="despues"><div class="p-seg" role="group" aria-label="{esc(ar, True)}">'
+            f'<button type="button" class="p-sg" data-v="antes" aria-pressed="false">{esc(la)}</button>'
+            f'<button type="button" class="p-sg" data-v="despues" aria-pressed="true">{esc(ld)}</button></div>'
             '<div class="p-pair">'
             f'<figure class="p-fig p-fa">{img(a, alt_a)}<figcaption>{esc(cap_a)}</figcaption></figure>'
             f'<figure class="p-fig p-fd">{img(d, alt_d)}<figcaption>{esc(cap_d)}</figcaption></figure>'
             '</div></div>')
 
-def vista(stem, desc, cap_a='Antes', cap_d='Después'):
-    return (f'<p class="p-vd">{esc(desc)}</p>' + par(stem, 'dia', desc, 'de día', cap_a, cap_d)
+def vista(stem, desc, cap_a='Antes', cap_d='Después', lab=None):
+    return (f'<p class="p-vd">{esc(desc)}</p>' + par(stem, 'dia', desc, 'de día', cap_a, cap_d, lab)
             + '<details class="p-mas"><summary>De noche (antes y después)</summary><div class="p-in">'
-            + par(stem, 'noche', desc, 'de noche', cap_a, cap_d) + '</div></details>')
+            + par(stem, 'noche', desc, 'de noche', cap_a, cap_d, lab) + '</div></details>')
 
 # ---------------------------------------------------------------- piezas
 M_CAMBIO = [('Bien', 'bien', 'ok'), ('Cambiar', 'cambiar', 'no')]
@@ -99,7 +108,10 @@ def item(bloque, key, label, code, titulo, cuerpo, ms=None, rotulo='Tu comentari
 def bloque(n, titulo, cuerpo):
     return (f'<section class="p-blk" id="b{n}" data-block="b{n}" aria-labelledby="h{n}"><div class="p-bh"><span class="p-qn">{n}</span><h2 id="h{n}">{md(titulo)}</h2></div>{cuerpo}</section>')
 def lista(xs, cls='p-hizo'): return f'<ul class="{cls}">' + ''.join(f'<li>{md(x)}</li>' for x in xs) + '</ul>'
-def rec(texto, sin=False): return f'<p class="p-rec{" p-sin" if sin else ""}"><b>Recomendación:</b> {md(texto)}</p>'
+def rec(texto, sin=False, rot='Recomendación', tag=None):
+    tg = f' <span class="p-tag nuevo">{esc(tag)}</span>' if tag else ''
+    lab = '' if (sin and texto.startswith('Sin recomendación')) else f'<b>{esc(rot)}:</b>{tg} '
+    return f'<p class="p-rec{" p-sin" if sin else ""}">{lab}{md(texto)}</p>'
 def codigo(cid, titulo, texto):
     return (f'<div class="p-code" id="{cid}"><div class="p-codebar"><span class="p-codet">{md(titulo)}</span>'
             f'<button type="button" class="p-cp" data-for="{cid}-t" aria-live="polite">Copiar</button></div>'
@@ -127,9 +139,9 @@ CAMBIOS = [
  dict(k='s1b', code='S1b', t='«Por día», con «Redondeado»',
       ped=f'S1b · {q("lenguaje", "1 por día")}. Y: {q("lenguaje", "Lo de hacia abajo a la centena, apesta, pensemos cambiar el wording y buscar algo como: redondeado")}',
       hizo=['«Por semana» pasa a «Por día»: «unos ₡1,300 · del mes, parejo».',
-            'La hoja muestra lo que te queda, «Entre 30 días, de un pago al siguiente · ₡1,376 por día», «Redondeado · unos ₡1,300» y «Si un día gastás más, a los otros les toca menos.»',
+            'La hoja muestra lo que te queda, «Entre 30 días, de un pago al siguiente · ₡1,376 por día» y «Redondeado · unos ₡1,300»; abajo va un cierre (mirá la captura).',
             'Función nueva y aparte: lo que te queda ÷ los días de un pago al siguiente, hacia abajo a la centena. `simulate` no se tocó. Sin cajita si da menos de ₡100 por día.',
-            'Va al spec primero (regla 1): dudas 1 a 4, abajo.'],
+            'Va al spec primero (regla 1): dudas 1 a 4' + (' y 13' if 13 in DUDAS_N else '') + ', abajo.'],
       vistas=[('s1b-cajita', 'Tu plata: la cajita', 'Antes: «Por semana · unos ₡9,000»', 'Después: «Por día · unos ₡1,300»'),
               ('s1b-hoja', 'La hoja de la cajita', 'Antes: «Por semana»', 'Después: «Por día» con «Redondeado»')]),
  dict(k='w23', code='W23', t='Etiqueta «Esto pagás al mes», sin raya',
@@ -149,7 +161,7 @@ CAMBIOS = [
  dict(k='w6', code='W6', t='«Como hoy» en el panel de la maqueta', ped='W6 · tu letra: a (sí, dejarla en el panel)',
       hizo=['El panel de la maqueta suma «Hoja “Ya pagué”»: «La nueva» / «Como hoy». «Como hoy» es la hoja de la v7.57, para comparar.',
             'Es solo de la maqueta: no entra a la app. Duda 8.'],
-      vistas=[('w6', 'La hoja «Ya pagué»', 'Antes: la nueva (la única que había)', 'Después: «Como hoy»'),
+      vistas=[('w6', 'La hoja «Ya pagué»', 'La nueva (la única que había)', '«Como hoy»', ('La nueva', 'Como hoy')),
               ('w6-panel', 'El panel de la maqueta (Ejemplos)', 'Antes: sin el grupo', 'Después: con «La nueva» / «Como hoy»')]),
  dict(k='w7', code='W7', t='Monedas de Ajustes a 44 px', ped='W7 · tu letra: a (ensanchar a 44)',
       hizo=['₡ $ € £ pasan de 36,4–38,4 px a 44 px de ancho. MX$ queda en 63,7.', '40 de 40 casos medidos.'],
@@ -173,7 +185,7 @@ CAMBIOS = [
 
 def b1():
     s = ('<div class="p-box"><b>Es el mismo enlace de O de siempre.</b>'
-         f'<p>Se vuelve a publicar ahí solo con tu «dale»; te lo pido en el chat.</p>'
+         f'<p>Muestra la versión del 9 oct hasta que des el «dale». Ahí se vuelve a publicar solo con tu «dale»; te lo pido en el chat.</p>'
          f'<a class="p-link" href="{ENLACE_O}" target="_blank" rel="noopener">Abrir la maqueta O</a>'
          '<p>Capturas de Chromium a 390 px, con el reloj fijo. Medidas: 13 secciones, 0 fallas en la maqueta nueva (143 en la del 9 oct). No se probó en iPhone.</p></div>')
     s += '<h3 class="p-sub">13 cambios: marcá «Bien» o «Cambiar»</h3>'
@@ -197,51 +209,33 @@ def b1():
         'N58-3 a: la v7.58 ya dice «El día de pago, en este orden»; la maqueta dice «Cuando te pagan, en este orden».',
         'N58-4 a, N58-6 a, N59-F a, N60-6 a y N60-9 a: «dejarlo como está». No se tocó nada.',
         'W14, W15, W16, W17, W20 y W21: bienvenida, arte y spec.'], 'p-lista-pts') + '</div>'
-    s += '<h3 class="p-sub">12 dudas, con la recomendación primero</h3>'
+    s += f'<h3 class="p-sub">{len(DUDAS)} dudas, con la recomendación primero</h3>'
     for d in DUDAS:
-        cuerpo = rec(d['rec'], d.get('sin', False)) + lista(d['hecho'])
-        s += item(1, d['k'], f'Duda {d["n"]} ({d["corto"]})', f'D{d["n"]}', d['t'], cuerpo, M_REC if not d.get('sin') else None)
+        ti, resto, crudo = DUDAS_N[d['n']]
+        if resto[:1].islower() or resto[:1] == '(': resto = crudo + ' ' + resto   # el texto de las NOTAS empieza en el título: se lee entero
+        cuerpo = rec(d['rec'], d.get('sin', False), tag=d.get('tag')) + f'<p class="p-orig">{md(resto)}</p>' + (f'<p class="p-orig">{md(W10_OPC)}</p>' if d['n'] == 12 else '')
+        s += item(1, d['k'], f'Duda {d["n"]} ({d["corto"]})', f'D{d["n"]}', ti, cuerpo, M_REC if not d.get('sin') else None)
     return bloque(1, 'Maqueta O cerrada', s)
 
-SIN = 'no está en el archivo.'
+SIN = 'Sin recomendación escrita todavía.'
+C19 = '«Lo que pagás por encima de los intereses, comisiones y cargos baja tu deuda y trae horas a casa.» / “What you pay above interest, fees and charges lowers your debt and brings hours home.” (texto nuevo: lo aprobás vos)'
+C18 = 'las cajitas muestran los números calculados con el interés de U2, con la línea «Calculado con tu tasa…» debajo, y ya no el «—» de W5'
 DUDAS = [
- dict(n=1, k='d1', corto='S1b, dos números', t='S1b: dos números para lo mismo',
-      rec='un solo número en toda la app, el redondeado (plan, 5c).',
-      hecho=['El spec dice «unos ₡1,376 por día» en el recibo; la cajita dice «unos ₡1,300». En O el recibo no existe.',
-             'La hoja de «Por día» muestra los dos (mirá la captura). El plan propone que muestre solo el redondeado.']),
- dict(n=2, k='d2', corto='S1b, cuando da 0', t='S1b: cuando da 0', rec=SIN, sin=True,
-      hecho=['Con menos de ₡100 por día (₡3,000 con 30 días) la cajita no sale y «Hasta que te paguen» queda sola y ancha.',
-             'Medido: ₡2,999 sin cajita; ₡3,000 «unos ₡100». Eso lo hizo la maqueta, no lo decidiste vos.']),
- dict(n=3, k='d3', corto='S1b, 30 contra 19', t='S1b: 30 días contra 19', rec=SIN, sin=True,
-      hecho=['La hoja dice «Entre 30 días, de un pago al siguiente» y la cajita de al lado «19 días» (los que faltan). Es lo que pide S1b, pero puede confundir.',
-             'Tu pregunta de quien gana al día sigue sin responder. El plan propone: «por día» es para todos y quien gana al día tiene su propio modo (U5).']),
- dict(n=4, k='d4', corto='S1b al spec', t='S1b va al spec primero',
-      rec='pegar 5c en el spec antes del código; está listo en el plan (plan, 5c).',
-      hecho=['Reemplaza «Por semana», que estaba decidido en 6e9 B (regla 1).',
-             'El consejo del recorrido (`ct_mn1_b`: «…y cuánto es por día.») espera tu visto bueno. «La app no ve tu banco.» no se tocó.']),
- dict(n=5, k='d5', corto='O3c asoma poco', t='O3c asoma poco',
-      rec='(a) la tira sale del borde de la tarjeta hasta el borde de la pantalla, con los stickers del tamaño de hoy (plan, PM15). No está dibujado todavía.',
-      hecho=['Asoman 10 px del cuarto (22 px de margen menos 12 entre stickers). Para que asome más hay que achicar los stickers, que no quisiste, o el espacio entre ellos.',
-             'Es la misma pregunta que PM15 en el bloque 5.']),
- dict(n=6, k='d6', corto='W2 a 320', t='W2 a 320 px', rec=SIN, sin=True,
-      hecho=['A 320 sigue en dos líneas, como en N: la columna de texto no alcanza para la frase. De 360 a 414, una línea.']),
- dict(n=7, k='d7', corto='W4 con pólizas', t='W4: la frase no es cierta con pólizas',
-      rec='«Lo que pagás por encima de los intereses, comisiones y cargos baja tu deuda y trae horas a casa.» / “What you pay above interest, fees and charges lowers your debt and brings hours home.” Texto nuevo: lo aprobás vos (plan, C19).',
-      hecho=['La póliza no baja la deuda ni es interés. La pregunta ya lo advertía y la elegiste así.', 'Es la misma pregunta que PM6 en el bloque 5.']),
- dict(n=8, k='d8', corto='W6, «Como hoy»', t='W6: «Como hoy» trae la frase que no se entiende', rec=SIN, sin=True,
-      hecho=['«Como hoy» es la hoja de la v7.57 tal cual, con «Solo el resto baja la deuda» (la que dijiste que no se entiende).',
-             '«Anotar el pago» sale albaricoque en las dos: esa regla vale para todo «Anotar el pago».']),
- dict(n=9, k='d9', corto='W19, cambiar la clave', t='W19: también al cambiar la clave', rec=SIN, sin=True,
-      hecho=['Al cambiar la clave también te deja en «Tu respaldo» (es la misma función).', 'Conectarte desde la bienvenida sigue yendo a Hoy.']),
- dict(n=10, k='d10', corto='N58-5, otros textos', t='N58-5: ¿la misma regla en los otros textos?',
-      rec='sin espacio en todos (plan, C5: 19 claves en español en la v7.60; en inglés ya no hay ninguna con espacio).',
-      hecho=['En la maqueta quedan con espacio 14 textos que no son del paso 4 ni de Tu plan: «Supuse {rate} % al año», «al 36 %» de los ejemplos, «36,48 %» y «36 %» de los consejos, «20 % al año» de la bienvenida, entre otros.']),
- dict(n=11, k='d11', corto='W23, marco cortado', t='W23: el marco corta la frase', rec=SIN, sin=True,
-      hecho=['En el paso 1 de Deudas el marco termina a media línea («Primero Tarjeta BAC, la más pequeña.»). Pasa igual en la del 9 oct.',
-             'Con la etiqueta el marco mide 345 px contra 338.']),
- dict(n=12, k='d12', corto='W10, qué avisos', t='W10: falta decir cuáles avisos vuelven a Hoy', rec=SIN + ' El plan (PM4) dice que arma opciones con maqueta.', sin=True,
-      hecho=['Dijiste «a»: alguno o todos vuelven a Hoy. Falta cuáles: la tasa supuesta, las compras a cuotas o lo que vale tu hora.']),
+ dict(n=1, k='d1', corto='S1b, dos números', rec='un solo número en toda la app, el redondeado (plan, 5c). Para la hoja, el plan propone que muestre solo el redondeado.'),
+ dict(n=2, k='d2', corto='S1b, cuando da 0', rec=SIN, sin=True),
+ dict(n=3, k='d3', corto='S1b, 30 contra 19', tag='propuesta del plan',
+      rec='«por día» es para todas las personas, y quien gana al día tiene su propio modo (6l U5), donde «por día» usa los días del mes (plan, l. 441). Responde a la pregunta de quien gana al día.'),
+ dict(n=4, k='d4', corto='S1b al spec', rec='pegar 5c en el spec antes del código; está listo en el plan (plan, 5c).'),
+ dict(n=5, k='d5', corto='O3c asoma poco', rec='(a) la tira sale del borde de la tarjeta hasta el borde de la pantalla, con los stickers del tamaño de hoy (plan, PM15). No está dibujado todavía. Es la misma pregunta que PM15 en el bloque 5.'),
+ dict(n=6, k='d6', corto='W2 a 320', rec=SIN, sin=True),
+ dict(n=7, k='d7', corto='W4 con pólizas', rec='las dos propuestas del plan, juntas (C19 y C18): la frase ' + C19 + '; y ' + C18 + '. Es la misma pregunta que PM6 en el bloque 5.'),
+ dict(n=8, k='d8', corto='W6, «Como hoy»', rec=SIN, sin=True),
+ dict(n=9, k='d9', corto='W19, cambiar la clave', rec=SIN, sin=True),
+ dict(n=10, k='d10', corto='N58-5, otros textos', rec='sin espacio en todos (plan, C5: 19 claves en español en la v7.60; en inglés ya no hay ninguna con espacio).'),
+ dict(n=11, k='d11', corto='W23, marco cortado', rec=SIN, sin=True),
+ dict(n=12, k='d12', corto='W10, qué avisos', rec=SIN, sin=True),
 ]
+DUDAS += [dict(n=n, k=f'd{n}', corto=DUDAS_N[n][0], rec=SIN, sin=True) for n in sorted(DUDAS_N) if n > 12]
 
 # ================================================================ BLOQUE 2
 def b2():
@@ -256,14 +250,27 @@ def b2():
     return bloque(2, 'Hoja del ingreso', s)
 
 # ================================================================ BLOQUE 3
+TEXTO_PRO = ('La maqueta del PRO (8c anotar lo gastado, 9b quincena sin rojo, 10b «El mes» con una barra por grupo, 11b puerta en contexto, S2a con cajitas) '
+             'está en construcción sobre la O cerrada, sin revisar todavía. El enlace te llega en el chat cuando esté revisada.')
 def b3():
-    pro = open(PRO_HTML, encoding='utf-8').read() if PRO_HTML else PRO
-    s = ('<p class="p-ctx">Sobre la O, en un enlace nuevo: 8c, 9b, 10b y 11b (LENGUAJE 32) y S2a con cajitas y menos texto. En construcción al cerrar este resumen.</p>'
-         + f'<div class="p-pro" id="pro">{pro}</div>')
-    s += item(3, 'pro', 'Maqueta del PRO', None, None, '', None, 'Tu comentario sobre la maqueta del PRO (opcional)')
-    return bloque(3, 'Maqueta del PRO', s)
+    return bloque(3, 'Maqueta del PRO', f'<p class="p-ctx" id="b3-texto">{md(TEXTO_PRO)}</p>')
 
 # ================================================================ BLOQUE 4
+def bloques_prompts():
+    # cada bloque de código de los prompts (P0 a P12, sin el plan B), con su título y lo que el archivo dice justo antes
+    sec = PROMPTS[PROMPTS.index('## P0.'):PROMPTS.index('**Plan B')]
+    out = []; head = None; notas = []; ls = sec.split('\n'); i = 0
+    while i < len(ls):
+        l = ls[i]; m = re.match(r'^## (P\d+)\. (.*)$', l)
+        if m: head = (m.group(1), m.group(2)); notas = []; i += 1; continue
+        if l.startswith('```'):
+            j = i + 1
+            while not ls[j].startswith('```'): j += 1
+            out.append(dict(p=head[0], t=head[1], notas=notas, texto='\n'.join(ls[i + 1:j]))); notas = []; i = j + 1; continue
+        if l.strip(): notas.append(l.strip())
+        i += 1
+    return out
+
 def b4():
     ids = re.findall(r'^## (P\d+)\.', PROMPTS, re.M)
     assert ids == [f'P{i}' for i in range(13)], ids
@@ -271,15 +278,13 @@ def b4():
     nfen = len(fences(cuerpo_prompts))
     adj = re.findall(r'^\| (A|B) \| (.+?) \| (.+?) \|$', seccion(PROMPTS, '## Qué adjuntar', '## P0.'), re.M)
     assert len(adj) == 5, adj
-    p1 = seccion(PROMPTS, '## P1.', '## P2.'); p1 = fences(p1)[0]
     s = (f'<div class="p-box"><b>{len(ids)} prompts, P0 a P12, en inglés</b>'
          f'<p>Son {nfen} bloques para copiar, más un plan B sin probar. Reemplazan a los dos del 10 oct (de lado y de frente). Conservan la puerta despejada, el cielo sin nubes ni sol y los tres tramos de cable para pájaros; cambian la calle (celeste) y el lienzo (1536×1024, la casa al 60 %).</p>'
-         '<p>Los prompts completos van en el chat. Aquí solo P1 de muestra.</p></div>')
+         f'<p>{q("respuestas", "dame los prompts siempre para copiar, soy vago y no voy al md")} (T2 y T3, 10 oct). Los {nfen} bloques van abajo, en orden, cada uno con «Copiar». Antes, las 6 preguntas: algunas cambian un renglón.</p></div>')
     s += '<h3 class="p-sub">Qué adjuntar, en este orden</h3><ul class="p-adj p-box">'
     for chat, pr, ad in adj:
         s += f'<li><b>Chat {esc(chat)} · {md(pr)}</b><span>{md(ad)}</span></li>'
     s += '</ul>'
-    s += codigo('c-p1', 'P1 · Casa de lado (como está), con vecinos. Va después de P0 en el mismo mensaje.', p1)
     s += '<h3 class="p-sub">6 preguntas, con la recomendación primero</h3>'
     Q4 = [
      ('q1', 'carro en el hueco', '¿El carro que cae en el hueco es el mismo carrito que pasa de largo (2b)?',
@@ -303,6 +308,16 @@ def b4():
     ]
     for k, corto, t, r, h in Q4:
         s += item(4, k, f'Casa, pregunta {k[1]} ({corto})', f'{k[1]}', t, rec(r) + f'<p class="p-otras">{md(h)}</p>', M_REC)
+    s += f'<h3 class="p-sub">Los {nfen} bloques, en orden</h3>'
+    bl = bloques_prompts(); assert len(bl) == nfen == 19, (len(bl), nfen)
+    cuenta = {}
+    for b_ in bl: cuenta[b_['p']] = cuenta.get(b_['p'], 0) + 1
+    vistos = {}
+    for k_, b_ in enumerate(bl, 1):
+        vistos[b_['p']] = vistos.get(b_['p'], 0) + 1
+        suf = f' · {vistos[b_["p"]]} de {cuenta[b_["p"]]}' if cuenta[b_['p']] > 1 else ''
+        if b_['notas']: s += '<p class="p-nota">' + ' '.join(md(n_) for n_ in b_['notas']) + '</p>'
+        s += codigo(f'c-pr{k_:02d}', f'{b_["p"]} · {b_["t"]}{suf}', b_['texto'])
     return bloque(4, 'Prompts de la casa', s)
 
 # ================================================================ BLOQUE 5
@@ -334,29 +349,31 @@ def b5():
         ('C21', 'El carrusel de 26 stickers nunca entró al código: la app tiene una grilla fija de 3. Propuesta: que P20 construya las dos cosas.')]) + '</ul>'
     s += '<h3 class="p-sub">17 decisiones del plan, con la recomendación primero</h3>'
     D = [
-     ('w21', 'W21', '¿Pego 5a en el spec?', 'sí. Lo de fondo ya lo dijiste («a»); falta tu sí al texto, que reemplaza la regla de la línea 73.', None, True),
+     ('w21', 'W21', '¿Pego 5a en el spec?', 'ya contestaste «a» el 10 oct; falta pegar el texto (reemplaza la regla de la línea 73).', None, True),
      ('pm1', 'PM1', '¿El rediseño entra antes de abrir la beta?', '(a) sí, después de la v7.61 y antes de U4. La primera impresión de cada persona se mide una sola vez.', '(b) No: después de la primera tanda.', True),
      ('pm2', 'PM2', 'La fila de plata extra en Hoy', '(a) «Anotar un pago extra» (tu D10).', '(b) «¿Te cayó plata extra?», como en la maqueta.', True),
      ('pm3', 'PM3', 'El rótulo de la cajita de Hoy', '(a) «Hasta tu día de pago» (tu D3; sin día fijo, «Lo que te queda este mes»).', '(b) «Hasta que te paguen».', True),
-     ('pm4', 'PM4', 'W10: ¿cuáles avisos vuelven a Hoy?', SIN + ' El plan arma opciones con maqueta.', 'La tasa supuesta, las compras a cuotas y lo que vale tu hora.', False),
+     ('pm4', 'PM4', 'W10: ¿cuáles avisos vuelven a Hoy?', SIN, 'Pregunta del plan: ¿cuáles vuelven —la tasa supuesta, las compras a cuotas, lo que vale tu hora— y dónde van en H2? Te armo opciones con maqueta.', False),
      ('pm5', 'PM5', 'W11: ¿dónde va la frase del ahorro en ₡0?', 'en la cajita solo el número; la frase, al abrirla.', 'Entera no cabe en la cajita.', True),
-     ('pm6', 'PM6', '«Ya pagué» con los intereses de U2', '(1) las cajitas muestran los números calculados con el interés de U2, con «Calculado con tu tasa…» debajo, y ya no el «—» de W5.', '(2) La frase va debajo de las cajitas, con «intereses, comisiones y cargos» (texto nuevo).', True),
+     ('pm6', 'PM6', '«Ya pagué» con los intereses de U2', 'las dos propuestas del plan, juntas: (1) ' + C18 + '; (2) la frase de W4 va debajo de las cajitas, con «intereses, comisiones y cargos» (texto nuevo).', None, True),
      ('pm7', 'PM7', 'Pagos del mes: una deuda pagada a medias', '«Faltan {amount}» (texto nuevo).', 'O «Por pagar», como las demás.', True),
      ('s1', 'S1', 'Los textos de «Por día» (5c)', 'un solo número, el redondeado; en inglés «Per day» y «Rounded».', 'A aprobar: «Por día», «Redondeado», la hoja de tres filas y su cierre.', True),
      ('pm9', 'PM9', 'El salario escolar', '(a) solo guardarlo y que viaje, y en enero un paso como el del aguinaldo (si lo querés útil).', '(b) Que entre al PRO (próximos 6 meses). (c) Quitar la fila.', True),
      ('pm10', 'PM10', 'O6c en inglés', '«On top, toward your debts».', 'O el de la página: «Extra, toward your debts».', True),
      ('n585d', 'N58-5', '«36%» en las 19 claves', 'sin espacio en las 19, incluidas las 4 de U2 que aprobaste con espacio.', None, True),
-     ('pm11', 'PM11', 'Deslizar una fila de Deudas para «Ya pagué»', SIN + ' Hay que probarlo con el gesto de atrás del iPhone.', '¿Se queda?', False),
-     ('pm12', 'PM12', 'Textos sin aprobar', SIN + ' El plan ofrece pasar el inglés de las 131 frases a un revisor de inglés.', '«Por pagar», «Pagadas {n} de {m}», los de 13b que no son de meses, los de lector de pantalla, los de 6b, «Siguiente paso ›», los de 12b y los de la hoja de «Por día».', False),
-     ('pm13', 'PM13', 'Detalles chicos', SIN, 'Las barras del carrusel de Deudas (4 px o 18) y O1a a 320 px (una línea con «·» o dos).', False),
+     ('pm11', 'PM11', 'Deslizar una fila de Deudas para «Ya pagué»', SIN, 'Pregunta del plan: ¿se queda? Hay que probarlo con el gesto de atrás del iPhone.', False),
+     ('pm12', 'PM12', 'Textos sin aprobar', SIN, '`f2_list` / `f2_one`, `e3_pct`; «Por pagar», «Pagadas {n} de {m}»; los de 13b que no son de meses; `px_pick_row` y `px_open_debt` (lector de pantalla); `px_move_*` (6b), «Siguiente paso ›», los de 12b y los de la hoja de «Por día» (5c); el inglés de las 131 de menos texto (se lo puedo pasar a un revisor de inglés).', False),
+     ('pm13', 'PM13', 'Detalles chicos', SIN, 'Las barras del carrusel de Deudas (4 px o 18), y O1a a 320 (una línea con «·» o dos).', False),
      ('pm14', 'PM14', 'Tu plan «opción 1»', 'construirla junto con las dos tarjetas de LENGUAJE 25 (plan, C25 y P19).', None, True),
      ('pm15', 'PM15', 'O3c: el cuarto sticker', '(a) la tira sale del borde de la tarjeta hasta el borde de la pantalla, con los stickers del tamaño de hoy. No está dibujado.', '(b) Se achican a unos 87 px, como en la maqueta O. Es la duda 5 del bloque 1.', True),
-     ('x1a', 'X1-a', 'Tipo de cambio: ¿por dónde llega?', '(a) una función propia en Netlify, a pedido: le pide al BCCR y, si falla, a Hacienda.', '(b) Lo mismo más una función con reloj en producción. (c) El teléfono le pide directo a Hacienda (tu caso A del 2 oct). (d) Un valor fijo por versión. (e) Lo escribe la persona.', True),
+     ('x1a', 'X1-a', 'Tipo de cambio: ¿por dónde llega?', '(a) una función propia en Netlify, a pedido: le pide al BCCR y, si falla, a Hacienda.', '(b) Lo mismo más una función con reloj en producción. (c) El teléfono le pide directo a Hacienda (tu caso A del 2 oct): no hay servidor, pero Hacienda ve quién usa la app. (d) Un valor fijo por versión. (e) Lo escribe la persona.', True),
      ('x1b', 'X1-b', 'Tipo de cambio: ¿dónde se ve antes de lo de dólares?', '(a) una línea en Ajustes, debajo de las monedas.', '(b) En ningún lado: solo la función.', True),
      ('x1c', 'X1-c', 'Tipo de cambio: ¿cuándo?', '(a) en una versión propia y chica, después de la v7.61 y antes de abrir la beta (la v7.68 del plan).', '(b) Junto con colones y dólares, cuando lo decidás.', True),
     ]
     for k, code, t, r, o, con in D:
         sin = r.startswith(SIN)
+        if k == 'w21':
+            s += item(5, k, f'{code} {t}', code, t, rec(r, True, 'Estado'), [('Sí, pegalo', 'sí, pegalo', 'n'), ('Todavía no', 'todavía no', 'n')]); continue
         cuerpo = rec(r, sin) + (f'<p class="p-otras">{md(o)}</p>' if o else '')
         s += item(5, k, f'{code} {t}', code, t, cuerpo, M_REC if con else None)
     s += ('<div class="p-box"><b>Tarea tuya, no decisión (con X1-a «a» o «b»)</b>' + lista([
@@ -380,7 +397,7 @@ def b6():
               '<p class="p-otras">Aplicarlo pide tocar `settings.json`: hoy todo corre en xhigh. Confianza media: no hay medición propia.</p>'.replace('`settings.json`', '<code>settings.json</code>'),
               [('Va la propuesta', 'va la propuesta', 'n'), ('Sigo con xhigh', 'sigo con xhigh', 'n')])
     s += item(6, 'c2', 'Instrucciones C.2 (memoria que se lee siempre)', 'C.2', 'Memoria que se lee siempre',
-              '<p class="p-ped">El arranque lee enteros ESTADO.md (307 líneas, 73 KB) y DECISIONES.md (44 KB) en cada sesión y después de cada compactado: unos 30 mil tokens, estimados, no medidos.</p>'
+              f'<p class="p-ped">El arranque lee enteros ESTADO.md ({lineas("docs/ESTADO.md")} líneas, {kb("docs/ESTADO.md")} KB) y DECISIONES.md ({kb("docs/DECISIONES.md")} KB; tamaños medidos hoy) en cada sesión y después de cada compactado: unos 30 mil tokens, estimados, no medidos.</p>'
               '<p class="p-rec"><b>Propuesta del documento:</b> adelgazar ESTADO a lo vigente y mover la historia a la bitácora.</p>'
               '<p class="p-otras">Confianza alta en el costo; no está medido cuánto se pierde con menos. Es inferencia por analogía: las 200 líneas de las guías son para CLAUDE.md, no para archivos que un hook manda leer.</p>',
               [('Va la propuesta', 'va la propuesta', 'n'), ('Dejarlo así', 'dejarlo así', 'n')])
@@ -396,10 +413,12 @@ def b7():
 
 # ================================================================ BLOQUE 8
 def b8():
+    global A_N, A_MB
+    n_bytes, A_N = mb_carpeta('docs/respaldo-auto/a1578a43'); A_MB = f'{n_bytes / 1e6:.1f}'.replace('.', ',')
     s = ('<div class="p-box"><b>Ya hecho</b><p>Se sacó <code>docs/respaldo-auto/8abb48eb/</code> de la rama (commit 4747df8). Tenía 93 mensajes tuyos tal cual y documentación de terceros copiada. Queda en la historia (0835b56).</p></div>'
          '<p class="p-ped">Lo que dijiste (10 oct): ' + q('respuestas', 'esta decisión la ibas a tomar en conjunto con el director') + '.</p>')
     s += item(8, 'w52', 'W52 (a1578a43)', 'W52', '¿Sacar también `a1578a43/`?',
-              rec('ninguna escrita todavía.', True) + '<p class="p-otras">Es otra carpeta del mismo respaldo automático: 521 archivos .md, 9,1 MB. Trae <code>mensaje-wilmer-k-d1.md</code> (un mensaje tuyo). No la revisé archivo por archivo. Sacarla solo la quita de la rama; queda en la historia.</p>',
+              rec(SIN, True) + f'<p class="p-otras">Es otra carpeta del mismo respaldo automático: {A_N} archivos .md, {A_MB} MB (suma del tamaño de los archivos, no del disco). Trae <code>mensaje-wilmer-k-d1.md</code> (un mensaje tuyo). No la revisé archivo por archivo. Sacarla solo la quita de la rama; queda en la historia.</p>',
               [('Sí, sacarla', 'sí, sacarla', 'n'), ('Dejarla', 'dejarla', 'n')])
     return bloque(8, 'W52: el respaldo automático', s)
 
@@ -427,7 +446,8 @@ def b9():
     s += codigo('c-bal0', 'Bloque común', bl[0]) + codigo('c-bal1', '1 · Chorreador de café (recomendado)', bl[1]) + codigo('c-bal2', '2 · Rediseño de la balanza', bl[2])
     s += item(9, 'prompts', 'Prompts de la luna y la balanza', None, None, '', None, 'Tu comentario sobre estos prompts (opcional)')
     s += '<h3 class="p-sub">T8 · Las 56 frases que rotan en Tu plata</h3>'
-    s += '<p class="p-ctx">Una por día, con la fecha de Costa Rica. Español arriba, inglés debajo en gris. Tarea tuya: <b>revisar con ojo tico</b>.</p>'
+    s += ('<p class="p-ctx">T8 pedía «' + cita('claude', 'Revisar los 6 consejos con ojo tico') + '». Hoy esos consejos son las 56 frases que rotan en Tu plata: una por día, con la fecha de Costa Rica. '
+          'Español arriba, inglés debajo en gris. Tarea tuya: <b>revisar con ojo tico</b>.</p>')
     claves = [('f1', 'Consejos'), ('f2', 'Sabías que'), ('f3', 'Para vos')]
     tot = 0
     for (nom, fr), (k, corto) in zip(parse_frases(), claves):
@@ -463,7 +483,7 @@ def construir():
         t = t.replace(marca, v)
     t = ascii_seguro(t)
     assert all(ord(c) < 128 for c in t) and '(?<' not in t and 'data:image' not in t
-    assert t.count('__PRO__') == (0 if PRO_HTML else 1) and t.count('__ENLACE_INGRESO__') == (0 if os.environ.get('ENLACE_INGRESO') else 1)
+    assert '__PRO__' not in t and '__ENLACE_INGRESO__' not in t and t.count(f'href="{ENLACE_INGRESO}"') == 1
     assert len(set(k for k, _, _ in CAJAS)) == len(CAJAS)
     return t
 
