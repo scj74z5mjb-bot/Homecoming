@@ -22,7 +22,7 @@
 - **Pruebas de O del 9 oct repetidas**: 10 guiones, 0 fallas; cuatro cifras cambian por la fuente del contenedor (Inter contra Liberation Sans; el iPhone usa otra). `docs/investigacion/2026-10-12/pruebas-O/RESULTADO.md`.
 
 ## Chats
-- El chat del arranque del 12 oct (`session_01Ji4mBPuEw9zsZC5VddVTLb`) se cerró esa noche por el latido (612 mil tokens). Su sucesor es `session_018s9qsLi3RdSA7qL2qUr8qq` («Homecoming · diseño · desde el 12 oct (noche)», el grande como modelo, xhigh por settings.json). Si el latido pide otro pase, primero ver si ese sucesor sigue abierto. **Antes de rehacer trabajo de otro chat, mirar `list_sessions`: el 12 oct se creyó perdida una P que seguía en marcha.**
+- El chat del arranque del 12 oct (`session_01Ji4mBPuEw9zsZC5VddVTLb`) se cerró esa noche por el latido (612 mil tokens). Su sucesor es `session_018s9qsLi3RdSA7qL2qUr8qq` (se llama «Homecoming · Diseño» desde el 12 oct, 11 a. m.; el grande como modelo, xhigh por settings.json). Los chats activos llevan la etiqueta `hc-activo`: «Homecoming · Tablero (empezá aquí)» (`session_012gbMEwutP3KeQWGbiZwxsi`, rama `claude/tablero`), «Homecoming · App» y «Homecoming · Diseño»; el viejo, `hc-viejo`. Si el latido pide otro pase, primero ver si ese sucesor sigue abierto. **Antes de rehacer trabajo de otro chat, mirar `list_sessions`: el 12 oct se creyó perdida una P que seguía en marcha.**
 
 ## Reglas que más se olvidan
 - Usar siempre las guías de Anthropic para gastar menos tokens y escribir mejores encargos (Wilmer, 10 oct). Prompt Fixer **no está instalado** (ListPlugins vacío el 12 oct).
