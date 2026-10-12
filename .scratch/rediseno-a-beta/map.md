@@ -31,7 +31,7 @@ Del trazado (12 oct, con Wilmer en Tablero; ya en el libro, ac97a0a):
 - El PRO entra: libro **BETA-PRO**. «¿Ya pagaste?» entra: **BETA-YAPAGASTE**. Los dólares, flexibles: **BETA-USD**. La bienvenida viva, obligatoria: **BETA-BV**. Cuatro stickers: **BETA-STK**. La letra del iPhone, después: **W12**.
 
 Pasos cerrados:
-- [Quién revisa el inglés](issues/10-quien-revisa-el-ingles.md): una persona que Wilmer conoce, después de una pasada con el modelo grande; una vez, al final (v7.74, antes del ensayo).
+- [Quién revisa el inglés](issues/10-quien-revisa-el-ingles.md): Marco, primo de Wilmer, después de una pasada con el modelo grande; una vez, al final (v7.74, antes del ensayo).
 
 Contestadas fuera del mapa que destraban pasos:
 - Tu plan opción 1 va en la v7.61: libro **PM14 «a»** (Diseño).

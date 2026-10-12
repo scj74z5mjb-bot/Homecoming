@@ -19,4 +19,4 @@ Frena: el ensayo (pulido).
 
 ## Answer
 
-12 oct, 1:15 p. m. (ventanita, chat Tablero): una persona que Wilmer conoce, y antes una pasada con el modelo grande (lo decidió Tablero porque Wilmer dijo «decide»). Una sola vez, al final: con la v7.74 lista y antes del ensayo. Falta el nombre de la persona. Palabras de Wilmer en `docs/tablero/para-el-libro.md`.
+12 oct, 1:15 p. m. (ventanita, chat Tablero): una persona que Wilmer conoce, y antes una pasada con el modelo grande (lo decidió Tablero porque Wilmer dijo «decide»). Una sola vez, al final: con la v7.74 lista y antes del ensayo. La persona es Marco, primo de Wilmer (1:25 p. m.). Palabras de Wilmer en `docs/tablero/para-el-libro.md`.

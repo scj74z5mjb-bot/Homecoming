@@ -30,12 +30,11 @@ Del segundo chat del tablero (`session_01GnBdPktucBwWWrWjBMCbDv`, se cerró por 
 - **No le volví a preguntar a Wilmer si la captura es flexible** (lo pedía la revisión anterior): ya lo dijo en Diseño (libro PF2). El revisor del mapa opina en su «supuesto 8».
 
 ## Espera a Wilmer
-- El nombre de la persona que revisa el inglés.
 - Los 4 stickers en Astra; archivar él «Análisis de stocks WDAY».
 - Pegar el pedido del buzón en App y en Diseño (cuando el buzón pase la revisión).
 
 ## Auditoría de decisiones
-Mensajes de Wilmer en este chat: solo la ventanita de la 1:15 p. m. (kanban, quién revisa el inglés, cuándo). Las tres, con sus palabras, en `docs/tablero/para-el-libro.md` (última sección). Falta que Diseño las pase al libro.
+Mensajes de Wilmer en este chat: la ventanita de la 1:15 p. m. (kanban, quién revisa el inglés, cuándo) y «la persona del inglés es mi primo, dale con el pase, Marco se llama» (1:25 p. m.). Todo, con sus palabras, en `docs/tablero/para-el-libro.md` (última sección). Falta que Diseño las pase al libro.
 
 ## Sin datos privados
 Sin claves, sin `.xlsx`, sin la línea `const WEBP=`, sin nombres de modelos.
