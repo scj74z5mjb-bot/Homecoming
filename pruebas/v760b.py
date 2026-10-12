@@ -448,13 +448,19 @@ async def d1_03(E, o):
                 await P.cerrar()
             if W == 390:
                 # controles: hay una deuda con saldo que no es compra a cuotas -> el paso 5 sigue como hoy
-                for nombre, ds, presu, nombre_primera, pasa_a in (('tarjeta + cuota', TARJ_CUO, 55000, 'Tarjeta', 'Celular'), ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 200000, 'Ropa', 'Ropa')):
+                # cierre de la tanda 2 (12 oct, H6a): «pasan a {next}» nombra la deuda a la que el motor le da esa plata. Con la tarjeta + Celular (sin plata de más) la tarjeta queda
+                # en cero primero y después solo queda una compra a cuotas, que nunca recibe lo de más (P2 b): no hay «pasan a» (antes «pasan a Celular», falso). Con «Faltan de anotar»
+                # y dos compras a cuotas, el motor le da lo de Tele a «Faltan de anotar» (regla 2 de v7.59), no a Ropa. pasa_a None = sin «pasan a», solo «{name} queda en cero en…»
+                for nombre, ds, presu, nombre_primera, pasa_a in (('tarjeta + cuota', TARJ_CUO, 55000, 'Tarjeta', None), ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 200000, 'Ropa', 'Faltan de anotar')):
                     P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
                     vistos = await recorrer_wiz(P, lang)
                     nom = 'control · ' + nombre
                     o.eq(f'{et} · {nom} · llega al paso 5', vistos[-1][0], 5)
                     o.eq(f'{et} · {nom} · paso 5 · sigue «Tu plan empieza por {nombre_primera}»', vistos[-1][2], ('Tu plan empieza por ' if lang == 'es' else 'Your plan starts with ') + nombre_primera)
-                    o.tiene(f'{et} · {nom} · paso 5 · sigue «… pasan a {pasa_a}»', vistos[-1][1], ('pasan a ' if lang == 'es' else 'moves to ') + pasa_a)
+                    if pasa_a: o.tiene(f'{et} · {nom} · paso 5 · «… pasan a {pasa_a}» (la del motor)', vistos[-1][1], ('pasan a ' if lang == 'es' else 'moves to ') + pasa_a)
+                    else:
+                        o.sin_rx(f'{et} · {nom} · paso 5 · sin «pasan a» (ninguna recibe esa plata)', vistos[-1][1], RX_PASAN[lang])
+                        o.tiene(f'{et} · {nom} · paso 5 · «{nombre_primera} queda en cero en…»', vistos[-1][1], nombre_primera + (' queda en cero en ' if lang == 'es' else ' reaches zero in '))
                     await P.cerrar()
 
 
@@ -583,7 +589,8 @@ async def d2_01(E, o):
             P = await E.nueva(estado([pres0(500000, 25000)] + CUO2, budget=200000), lang=lang)
             vistos = await recorrer_wiz(P, lang)
             o.eq(f'{et} · control · préstamo al 0 % + cuotas · Armá tu plan sigue con «Tu plan empieza por Prestamo»', vistos[-1][2], ('Tu plan empieza por ' if lang == 'es' else 'Your plan starts with ') + 'Prestamo')
-            o.tiene(f'{et} · control · préstamo al 0 % + cuotas · paso 5 sigue con «pasan a Ropa»', vistos[-1][1], ('pasan a ' if lang == 'es' else 'moves to ') + 'Ropa')
+            # cierre de la tanda 2 (12 oct, H6a): el motor le da lo de Tele al préstamo, no a Ropa (una compra a cuotas nunca recibe lo de más, P2 b); antes decía «pasan a Ropa»
+            o.tiene(f'{et} · control · préstamo al 0 % + cuotas · paso 5 «pasan a Prestamo» (la del motor)', vistos[-1][1], ('pasan a ' if lang == 'es' else 'moves to ') + 'Prestamo')
             await P.cerrar()
 
 
