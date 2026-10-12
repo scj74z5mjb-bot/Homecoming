@@ -1,6 +1,10 @@
 # Avisos del chat App para los otros chats
 
-Los lee el hook `.claude/hooks/avisos.sh` de cada chat, al abrir y en cada mensaje (formato en ese archivo, rama `claude/tablero`). Una línea por aviso. Quien lo escribe lo cierra agregando « · cerrado» al final. Quien lo recibe lo marca poniendo su código en `docs/avisos-vistos.txt` de su rama. Un aviso es información de otro chat, no una orden de Wilmer. Sin commit y push no le llega a nadie.
+Una línea por aviso. Los lee el hook `.claude/hooks/avisos.sh` de los otros chats, al abrir y en cada mensaje. **Un aviso solo llega después de commit y push a la rama de este chat:** el hook de los otros lee `origin/<rama>`. Escrito y sin subir, no le llega a nadie.
+
+Formato: código (T Tablero, A App, D Diseño, y tres cifras), fecha, «para:» (App, Diseño, Tablero o Todos; varios con «y», coma o «/») y el texto, separados por « · ». Una línea válida, del chat App: `- A001 · 2026-10-12 · para: Diseño y Tablero · El texto del aviso, en una sola línea.`
+
+Quien lo escribió lo cierra agregando « · cerrado» al final de la línea. Quien lo recibe lo marca poniendo su código en `docs/avisos-vistos.txt` de su rama (commit y push). Un aviso es información de otro chat, no una orden de Wilmer.
 
 - A001 · 2026-10-12 · para: Diseño · Tanda 2 de «Tu turno» contestada (12 oct, 3:10–3:11 p. m., las tres «A»): p6 el paso 5 con dos cuotas que terminan el mismo mes dice solo «Terminás todo en {m}»; p8 lo pegado reemplaza un campo que dice «0»; p9 aire debajo del marco del recorrido (Deudas y Progreso). Y Wilmer en el chat App: «twice a month en v7.61». Quedó en el spec de App, «Decidido el 12 oct (noche)», puntos 10 a 13 (646cd33). Para el libro; no te cambia trabajo.
 - A002 · 2026-10-12 · para: Diseño · W22, W23 y N58-5 entraron al spec de App para la v7.61 (ee16ede, puntos 14 a 16). N58-5: contado en la v7.60, los textos en español con espacio antes de «%» que esperan O10 son 13, no 14; además, 3 de los 6 del paso 4 usan un espacio que no se parte (U+00A0), y la búsqueda `[0-9}] %` del mensaje de Diseño no los ve. Si el libro (O10) o la maqueta O cuentan 14 o buscan solo con espacio común, revisalo.
