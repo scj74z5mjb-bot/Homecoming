@@ -1,0 +1,18 @@
+# O10: ¿qué decide Wilmer de las dudas del cierre de la maqueta O («por día» contra el recibo, su inglés, F3, los «36 %» que quedan y el cuarto sticker)?
+
+Nombre: O10
+Type: grilling
+Blocked by: —
+Lo lleva: Diseño, con Wilmer.
+Frena: v7.66 Tu mes («por día» contra el recibo) y los textos con «36 %» (v7.65).
+
+## Question
+
+O10: ¿qué decide Wilmer de las dudas del cierre de la maqueta O («por día» contra el recibo, su inglés, F3, los «36 %» que quedan y el cuarto sticker)?
+
+## Contexto
+
+- Libro O10: «por día» ₡1,300 contra el recibo ₡1,376 y los 30 días junto a «19 días»; inglés de `px_day_*`; F3 con pólizas y comisiones; 14 textos con «36 %»; 10 px del cuarto sticker.
+- N58-5: Wilmer quiere «36%» sin espacio («36% es lo que habíamos decidido»). App lo pone solo en el paso 4 y en Tu plan (v7.61); el resto espera O10. El plan (§6, punto 12) cuenta 19 claves, incluidas 4 de U2 que se aprobaron con espacio.
+- La maqueta P lleva sus cuentas marcadas como dependientes de O10.
+- El cuarto sticker se cruza con PM15, en «Pantallas (v7.64)» (08).

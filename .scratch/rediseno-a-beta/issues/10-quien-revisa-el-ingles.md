@@ -1,9 +1,10 @@
 # ¿Quién revisa el inglés antes de abrir la beta, y cuándo?
 
+Nombre: Quién revisa el inglés
 Type: grilling
-Status: open
 Blocked by: —
-Lo lleva: Tablero, con Wilmer
+Lo lleva: Tablero, con Wilmer.
+Frena: el ensayo (pulido).
 
 ## Question
 
@@ -11,5 +12,6 @@ Lo lleva: Tablero, con Wilmer
 
 ## Contexto
 
-- Wilmer, 12 oct: el pulido incluye «el inglés revisado» por una persona.
-- Son unas 131 frases nuevas del rediseño más las de siempre (plan de Diseño, P25).
+- Libro BETA-PULIDO: «Más el inglés revisado» (una persona).
+- Son unas 131 frases nuevas del rediseño más las de siempre (plan de Diseño, P25). El plan (PM12) ofrece pasar ese inglés a un revisor: esa parte de PM12 se decide aquí, no en «Textos e ingreso» (11).
+- Cuanto más tarde se revise, menos se repite: el inglés cambia con la v7.65 (Textos) y con lo que entre después.
