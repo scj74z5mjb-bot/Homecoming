@@ -4,7 +4,7 @@ Nombre: Maquetas de H2 y Ajustes
 Type: prototype
 Blocked by: —
 Lo lleva: Diseño, con Wilmer.
-Frena: v7.63 y v7.64: las maquetas H2 y aj-2 se rehacen antes de construir la piel.
+Frena: v7.64 Pantallas: Hoy H2 es P18 y Ajustes aj-2 es P24 (plan de Diseño, fase 1b).
 
 ## Question
 
@@ -13,5 +13,5 @@ Frena: v7.63 y v7.64: las maquetas H2 y aj-2 se rehacen antes de construir la pi
 ## Contexto
 
 - Plan de Diseño, tabla de choques: C16 (H2 y U3) y C26 (aj-2 con U1, U4 y U5).
-- App, orden de versiones: «las maquetas H2 y aj-2 se rehacen con las tarjetas de U3 y el respaldo escondido antes de la v7.63 (choques C16 y C26)».
+- App, orden de versiones (fila v7.62): «las maquetas H2 y aj-2 se rehacen antes de la versión de Pantallas (su v7.63, aquí v7.64) con las tarjetas de U3, el respaldo escondido, «Contanos» (U4) y el día de pago de U5 (choques C16 y C26)».
 - U3 y U1 se construyen en la v7.62 sobre la app de hoy. Esta maqueta es para que el rediseño no los borre.

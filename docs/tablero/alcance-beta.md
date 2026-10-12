@@ -4,9 +4,9 @@
 
 **Destino** (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.» La beta abre con 5 a 8 personas.
 
-**Fecha:** meta blanda el 31 oct («si hay que moverla, todo bien»). Hoy no hay una cuenta de cuánto tarda: App lo dice en su orden de versiones («Esto no es una estimación»; 14 versiones hasta la beta). La cuenta la hace App contra el código, después del orden de versiones (mapa: «La fecha», paso 02).
+**Fecha:** meta blanda el 31 oct («si hay que moverla, todo bien»). Hoy no hay una cuenta de cuánto tarda: App lo dice en su orden de versiones, ya aprobado («Esto no es una estimación»; 13 versiones hasta la beta, 14 si el PRO se parte). La cuenta la hace App contra el código (mapa: «La fecha», paso 02).
 
-**Flexible** (12 oct): entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta. Confirmado aquí: los dólares. Dicho en el chat de Diseño (libro PF2): la captura total de Apple Pay y Google Pay pasa a meta flexible si el research confirma que hoy no se puede.
+**Flexible** (12 oct): entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta. Confirmado aquí: los dólares. Dicho en el chat de Diseño (libro PF2): la captura total de Apple Pay y Google Pay pasa a meta flexible si el research confirma que hoy no se puede. *Al día (12 oct, noche):* el research está verificado y dice que sin servidor ni app nativa no se puede; pegar el aviso del banco sí se puede. Con servidor sí se podría, pero cambia la promesa del respaldo (6j): eso lo decidís vos en la página de opciones del PRO.
 
 **Fecha que no se mueve:** la tasa «No la sé» vence el 31 dic 2026 (`RATE_CAP_HASTA`). Desde el 1 ene 2027 una prueba falla sola. Si la beta sigue abierta en enero, hay que actualizar la tasa antes (T10).
 
@@ -33,7 +33,7 @@
    - **«¿Ya pagaste?» el día de pago** (la opción 1 del 6 oct). Abierto: ¿pregunta el día que te pagan o el día que vence cada deuda? Va al spec antes que al código.
    - **Deudas en dólares con el tipo de cambio del día. Flexible** (Wilmer: «Solo los dólares»). Hay 10 decisiones abiertas antes de construir:
      - 7 de la idea de colones y dólares (`docs/propuestas/2026-10-02-colones-dolares.md` §0.3). Entre ellas, si toda la app pasa de «₡1,234,568» a «₡1.234.567,89», y si los montos pasan a céntimos, lo que toca el motor de la matemática, `mathcheck.py`, los pagos y el respaldo;
-     - 3 del tipo de cambio (X1-a, X1-b y X1-c). Antes, leer los términos de uso del BCCR: si no dejan usarlo, se usa solo Hacienda, sin token.
+     - 3 del tipo de cambio (X1-a, X1-b y X1-c). Después, si X1-a es «a» o «b», leer los términos de uso del BCCR: si no dejan usarlo, se usa solo Hacienda, sin token. *(Corregido el 12 oct, noche: decía «Antes»; la propuesta X1 §6 pone los términos después de decidir.)*
      - Cambia la matemática (regla 10).
    - **La bienvenida viva:** la casa con vecinos, cables, el carrito y el zaguate (T1, T1b, W14 a W16). Obligatoria. Espera tu arte.
    - **El PRO** (Wilmer: «Entra»; libro BETA-PRO): anotar lo que gastás y ver cuánto te queda con eso. Se rediseña: libro P1 y PF1 a PF6 (PF5 y PF6 ya contestadas). La pregunta más grande es cómo se anotan los gastos (PF2). Cambia la matemática del PRO (spec 6k) y lo decidido el 6 oct («sin el presupuesto PRO»).
@@ -57,11 +57,11 @@
 - **Cobrar:** nada antes del abogado.
 
 ## Lo que esto necesita de Wilmer (no es construir)
-Lo lleva el mapa: `.scratch/rediseno-a-beta/map.md` y sus 26 pasos en `issues/`. Cada paso dice qué chat te lo pregunta y qué versión frena. Ahí está cada fila abierta del libro (29 el 12 oct, Diseño 8d19f24), el arte y las tareas cortas. Aquí no se repite.
+Lo lleva el mapa: `.scratch/rediseno-a-beta/map.md` y sus 27 pasos en `issues/`. Cada paso dice qué chat te lo pregunta y qué versión frena. Ahí está cada fila abierta del libro, lo contestado que todavía te pide algo, el arte y las tareas cortas (la prueba `cobertura.py` lo comprueba contra el libro). Aquí no se repite.
 
-## Lo que hacen los otros chats (12 oct, 1 p. m.)
-- **App:** cierra la v7.60. Armó el orden de versiones de la v7.61 a la beta (`docs/investigacion/2026-10-12/orden-de-versiones.md`, versión 2 en revisión); espera tu sí.
-- **Diseño:** contestaste H1 (A) y PF6. Llegó el research chico de la captura (PF2), sin verificar todavía. Sigue la página de opciones del PRO.
+## Lo que hacen los otros chats (12 oct, 3 p. m.)
+- **App:** cierra la v7.60. Tu orden de versiones está aprobado («A») y pegado en el spec. App se pasó a un chat nuevo a las 2:50 p. m.
+- **Diseño:** H1 cerrada (A, las 10 frases y «twice a month»). Subió la hoja A sobre la O (sin revisión independiente todavía) y arma la página de opciones del PRO. El research de la captura está verificado.
 - No encontré nada que choque con esta lista.
 
 ## No comprobado
