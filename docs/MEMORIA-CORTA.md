@@ -2,9 +2,10 @@
 
 **Antes de hacer nada:** leé enteros, con Read, `docs/ESTADO.md` y el handoff más nuevo de `docs/handoff/` (hoy `2026-10-12-app-noche.md`). El spec (`docs/HOMECOMING-v7-SPEC.md`) es la fuente de verdad. El libro de decisiones lo lleva el chat de diseño: `git show origin/claude/investigacion-finerd:docs/DECISIONES.md`. La bitácora (`docs/BITACORA.md`) solo cuando haga falta historia. El resumen de un compactado no reemplaza esos archivos.
 
-## Dos chats, dos ramas (Wilmer, 10 oct)
+## Tres chats, tres ramas (Wilmer, 10 y 12 oct)
 - **App** (código, spec, versiones, Netlify): esta rama, `claude/dreamy-faraday-wt46rh`.
 - **Diseño e investigación** (maquetas, páginas de decisión, libro): `claude/investigacion-finerd`.
+- **Tablero** (coordinación, mapa, kanban, alcance de la beta): `claude/tablero`. Los tres se hablan por `docs/avisos.md` de cada rama.
 - Ninguno escribe en la rama del otro. Leer su memoria: `git fetch origin claude/investigacion-finerd` y `git show origin/claude/investigacion-finerd:docs/MEMORIA-CORTA.md`.
 
 ## Dónde estamos (12 oct)
