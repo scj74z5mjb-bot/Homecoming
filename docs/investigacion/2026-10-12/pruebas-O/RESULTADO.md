@@ -101,4 +101,4 @@ Nota: el código de salida no sirve de alarma en todos. `o-desbordes.py` y `o-ga
 - `liberation/`: lo mismo con Liberation Sans, más las pruebas contra copias rotas (`o3-duplicadas--sin-A1.txt`, `o2-medidas--sin-*.txt`, `o2-recorrido--contra-N.txt`).
 - `fuentes/` (configuraciones de fuente, `sincorte.py`, `quefuente.py`), `cap/` (4 capturas a 360 y 390 con las dos fuentes), `armar_N.py`, `armar_rotas.py`, `correr.sh` en `liberation/`.
 - `maq-N/` (reconstruida) junto a `maq-O/`; `pw-webkit/` (WebKit descargado).
-- Un descuido mío: al mirar `maq-O/webp.line.txt` imprimí sus primeros 60 caracteres (`const WEBP={"chair":{"day":"data:image/webp;base64,UklGRnDbA`). No se imprimió nada más de esa línea.
+- Un descuido mío: al mirar `maq-O/webp.line.txt` imprimí sus primeros 60 caracteres en la terminal (el fragmento se quitó de este informe); nada más de esa línea.
