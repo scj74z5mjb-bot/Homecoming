@@ -28,7 +28,7 @@ async def main(b):
         L = lang
         chk(f'1b[{L}] la frase de la semana salió de la tarjeta (sin #mnWeek)', not r['week'] and 'unos' not in r['moneyHero'] and 'about' not in r['moneyHero'], r['moneyHero'])
         chk(f'1b[{L}] dos cajitas, las dos botones con «›»', len(r['duo']) == 2 and all(c['tag'] == 'BUTTON' and c['chev'] for c in r['duo']), r['duo'])
-        chk(f'1b[{L}] «Por semana» con «unos/about ₡»', re.search(r'(unos|about) ₡[\d,]+', r['duo'][0]['txt']) is not None and r['duo'][0]['txt'].startswith('Por semana' if L == 'es' else 'Per week'), r['duo'][0]['txt'])
+        chk(f'1b/S1b[{L}] «Por día» con «unos/about ₡» y «del mes, parejo» (O4 · S1b, 10 oct: antes «Por semana»)', re.search(r'(unos|about) ₡[\d,]+', r['duo'][0]['txt']) is not None and r['duo'][0]['txt'].startswith('Por día' if L == 'es' else 'Per day') and ('del mes, parejo' if L == 'es' else 'of the month, evenly') in r['duo'][0]['txt'], r['duo'][0]['txt'])
         chk(f'1b[{L}] «Hasta que te paguen» con días y «hasta el»', re.search(r'\d+ (días|day)', r['duo'][1]['txt']) is not None and ('hasta el' in r['duo'][1]['txt'] or 'until the' in r['duo'][1]['txt']), r['duo'][1]['txt'])
         chk(f'4b[{L}] sin espacio de más arriba del monto: del borde de la caja al monto, quitando el relleno y las líneas del rótulo, sobran ≤ 14 px (lo de siempre son 12; una línea de rótulo de más suma 21) en las 4 cajitas', max(r['gaps']) <= 14, r['gaps'])
         chk(f'4b[{L}] orden: barra, Agregué/Usé justo debajo, luego las dos cajitas', r['order']['barBottom'] < r['order']['btnTop'] < r['order']['btnBottom'] <= r['order']['duoTop'], r['order'])
@@ -42,7 +42,7 @@ async def main(b):
     # ---------------- hojas de 1b, 4b, 7c
     ctx, pg = await abrir(b, 'O', 390, 844, 'light'); await ir(pg, 'savings', 700)
     await pg.click('#wkMini'); await pg.wait_for_timeout(600); h = await hoja(pg)
-    chk('1b hoja «Por semana» con el texto del informe', h['open'] and 'Por semana' in h['h3'] and 'Lo que te queda, repartido en las semanas hasta que te paguen.' in h['txt'], h)
+    chk('1b/S1b hoja «Por día» con los textos de S1b y «Redondeado» (O4, 10 oct: antes «Por semana»)', h['open'] and 'Por día' in h['h3'] and 'Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente.' in h['txt'] and 'Redondeado' in h['txt'] and 'Si un día gastás más, a los otros les toca menos.' in h['txt'], h)
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(400)
     await pg.click('#goalMini'); await pg.wait_for_timeout(600); h = await hoja(pg)
     chk('4b hoja «Siguiente paso» trae la fecha completa («llegás en agosto 2027»)', h['open'] and 'Siguiente paso' in h['h3'] and 'agosto 2027' in h['txt'], h)
@@ -72,9 +72,9 @@ async def main(b):
         j = ' | '.join(rows)
         if lang == 'es':
             chk('2c[es] «Tus deudas» dice «Pagadas 2 de 3» (o «Por pagar», o «Pagadas este mes ✓»)', re.search(r'Tus deudas (Pagadas \d de \d|Por pagar|Pagadas este mes ✓)', j) is not None, j)
-            chk('2c[es] la fila pasa a «Ahorro de emergencia» y dice «Apartado ✓» o «Por pagar»', 'Ahorro de emergencia' in j and 'Apartá tu ahorro' not in j and re.search(r'Ahorro de emergencia (Apartado ✓|Por pagar)', j) is not None, j)
+            chk('2c[es] la fila pasa a «Ahorro de emergencia» y dice «Apartado ✓» o «Por apartar» (O4 · O4c, 9 oct: antes «Por pagar»)', 'Ahorro de emergencia' in j and 'Apartá tu ahorro' not in j and re.search(r'Ahorro de emergencia (Apartado ✓|Por apartar)', j) is not None, j)
         else:
-            chk('2c[en] «Emergency savings» y «Set aside ✓»/«To pay»', re.search(r'Emergency savings (Set aside ✓|To pay)', j) is not None and 'Set aside your' not in j, j)
+            chk('2c[en] «Emergency savings» y «Set aside ✓»/«To set aside» (O4 · O4c)', re.search(r'Emergency savings (Set aside ✓|To set aside)', j) is not None and 'Set aside your' not in j, j)
         await ctx.close()
     # 2c: tres estados de «Tus deudas» con datos reales (cero pagadas, una, todas)
     ctx, pg = await abrir(b, 'O', 390, 844, 'light'); await ir(pg, 'savings', 700)
@@ -183,7 +183,7 @@ async def main(b):
     await ctx.close()
     # ---------------- paridad del diccionario
     ctx, pg = await abrir(b, 'O', 390, 844, 'light')
-    par = await pg.evaluate("""()=>{const c=i18nCheck(),px=Object.keys(I18N.es).filter(k=>/^px_(wk_|days_|until_day|o_|to_pay|paid_state|next_eb|miss|move_|esc_l|jar_left|pick_row)/.test(k));return {c,nuevas:px.length,faltaEn:px.filter(k=>!(k in I18N.en)),vaciasEs:px.filter(k=>!I18N.es[k]),vaciasEn:px.filter(k=>!I18N.en[k]),
+    par = await pg.evaluate("""()=>{const c=i18nCheck(),px=Object.keys(I18N.es).filter(k=>/^px_(wk_|days_|until_day|o_|to_pay|to_set_aside|day_|paid_state|next_eb|miss|move_|esc_l|jar_left|pick_row)/.test(k));return {c,nuevas:px.length,faltaEn:px.filter(k=>!(k in I18N.en)),vaciasEs:px.filter(k=>!I18N.es[k]),vaciasEn:px.filter(k=>!I18N.en[k]),
       llavesEs:Object.keys(I18N.es).length,llavesEn:Object.keys(I18N.en).length,
       marcas:px.filter(k=>(I18N.es[k].match(/\\{\\w+\\}/g)||[]).sort().join()!==(I18N.en[k].match(/\\{\\w+\\}/g)||[]).sort().join())}}""")
     chk('paridad: las mismas llaves en español y en inglés; las nuevas con los mismos {marcadores}', par['c']['ok'] and par['llavesEs'] == par['llavesEn'] and not par['faltaEn'] and not par['marcas'] and not par['vaciasEs'] and not par['vaciasEn'], par)
@@ -198,7 +198,7 @@ async def main(b):
         for dm in DEMOS:
             await cargar(pg, dm, 'es', 'light', 'savings')
             if app == 'O' and ROMPER: await pg.evaluate("window.freeCash=()=>0;render(true)")
-            k = {'mate': await pg.evaluate(MATE)}
+            k = {'mate': await pg.evaluate(MATE), 'semana': await pg.evaluate('money(weekAmount())')}   # O4 · S1b: «Por semana» ya no se muestra (la cajita dice «Por día»); ese monto de N no se busca en O
             textos = []
             for tab_ in ('savings', 'progress'):
                 await pg.evaluate(f"tab='{tab_}';render(true)"); await pg.wait_for_timeout(500)
@@ -213,7 +213,7 @@ async def main(b):
     for dm in DEMOS:
         n, o = todo['N'][dm], todo['O'][dm]
         chk(f'matemática[{dm}] el motor da lo mismo en N y en O (monthParts, lo que te queda, por semana, tarrito, horas, pagos del mes, plan, logros)', n['mate'] == o['mate'], '' if n['mate'] == o['mate'] else 'distinto')
-        faltan = [x for x in n['money'] if x not in o['money']]
+        faltan = [x for x in n['money'] if x not in o['money'] and x != n['semana']]
         extras = [x for x in o['money'] if x not in n['money']]
         chk(f'matemática[{dm}] cada monto que mostraba N en Tu plata y Progreso sigue en O (en la pantalla o en su hoja)', not faltan, {'faltan': faltan, 'extras_en_O': extras})
     json.dump({'extras': {dm: [x for x in todo['O'][dm]['money'] if x not in todo['N'][dm]['money']] for dm in DEMOS}}, open(f'{os.path.dirname(os.path.abspath(__file__))}/salida-extras.json', 'w'), ensure_ascii=False)

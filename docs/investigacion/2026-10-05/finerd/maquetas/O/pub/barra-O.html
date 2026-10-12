@@ -5,6 +5,7 @@
 <div class="mq-b">
 <div class="mq-g"><button type="button" class="mq-w" id="mqDemo">Cargar datos de ejemplo</button><p class="mq-n">Mirá Tu plata y Progreso.</p></div>
 <div class="mq-g"><button type="button" class="mq-w" id="mqTight">Ejemplo que no alcanza</button><p class="mq-n">En Tu plata sale «No alcanza por» y la puerta «Qué podés mover».</p></div>
+<div class="mq-g"><div class="mq-l" id="mqYpL">Hoja «Ya pagué»</div><div class="mq-o" role="radiogroup" aria-labelledby="mqYpL"><button type="button" role="radio" aria-checked="true" data-yp="">La nueva</button><button type="button" role="radio" aria-checked="false" data-yp="hoy">Como hoy</button></div><p class="mq-n">«Como hoy» es la hoja de la v7.57, para comparar. Se abre al tocar «Ya pagué».</p></div>
 <p class="mq-n mq-f">Si ya cambiaste datos, la app pregunta antes de cargar un ejemplo.</p>
 </div></div>
 <style>
@@ -52,5 +53,10 @@ document.body.classList.add('menos-texto','aj-2','atras-arriba');
   function cargar(k){cerrar();var b=document.createElement('button');b.hidden=true;b.dataset.action='demo-load';b.dataset.k=k;B.appendChild(b);b.click();B.removeChild(b);}
   $('mqDemo').onclick=function(){cargar('base');};
   $('mqTight').onclick=function(){cargar('tight');};
+  /* W6 a (Wilmer, 10 oct) · la hoja «Ya pagué» de la v7.57 («como hoy») para comparar con la nueva: pone o quita yp-hoy en <body>; se recuerda en este navegador */
+  var YK='homecoming.maqO.yp',YB=document.querySelectorAll('#mqPanel [data-yp]');
+  function yp(v){B.classList.toggle('yp-hoy',v==='hoy');for(var i=0;i<YB.length;i++)YB[i].setAttribute('aria-checked',String(YB[i].getAttribute('data-yp')===v));try{localStorage.setItem(YK,v);}catch(e){}}
+  for(var i=0;i<YB.length;i++)YB[i].onclick=function(){yp(this.getAttribute('data-yp'));};
+  var y0='';try{y0=localStorage.getItem(YK)||'';}catch(e){}if(y0==='hoy')yp('hoy');
 })();
 </script>

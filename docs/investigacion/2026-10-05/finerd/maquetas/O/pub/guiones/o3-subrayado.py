@@ -1,4 +1,5 @@
 # O3 (9 oct) · P2-1: en ningún paso del recorrido un monto lleva raya (text-decoration, borde de abajo, la raya dibujada de .tour-mark ni un ::before/::after fino).
+# O4 (12 oct) · W23: la etiqueta D (.tour-mark.rs-D + .tour-tag) ya no cuenta como falla; la etiqueta se mide en o4-etiqueta.py.
 # Recorre todos los pasos de las 4 pestañas (Deudas con varias deudas y con una sola), 320/390, día y noche, es y en. Uso: python3 o3-subrayado.py [APP=O|N|v757]
 import sys, os, asyncio, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -7,7 +8,7 @@ APP = os.environ.get('APP', 'O')
 J = """()=>{const out=[],hole=$('tourHole').getBoundingClientRect();
  const money=/[₡$€£]\\s?\\d|\\d[\\d,.]*\\s?(h|%)/;
  const els=[...document.querySelectorAll('#view *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&r.right>hole.left&&r.left<hole.right&&r.bottom>hole.top&&r.top<hole.bottom});
- const marcados=document.querySelectorAll('.tour-mark,.tour-tag').length; if(marcados)out.push('hay '+marcados+' elemento(s) .tour-mark/.tour-tag');
+ const marcados=[...document.querySelectorAll('.tour-mark')].filter(e=>[...e.classList].filter(c=>/^rs-/.test(c)).join()!=='rs-D').length+[...document.querySelectorAll('.tour-tag')].filter(g=>!(g.previousElementSibling&&g.previousElementSibling.matches('.tour-mark.rs-D'))).length; if(marcados)out.push('hay '+marcados+' elemento(s) .tour-mark/.tour-tag que no son la etiqueta D'); /* O4 · W23 (Wilmer, 10 oct: «la raya se va con la etiqueta»): la etiqueta D («Esto pagás al mes») vuelve; se sigue contando como falla cualquier otra marca (A, B, C, E, rs-line) o una etiqueta suelta. La raya, el fondo y el subrayado se miden abajo igual que antes */
  for(const e of els){const cs=getComputedStyle(e),txt=(e.innerText||'').trim();
   const esMonto=e.matches('.big,.num,.pamt,.amt,.money,.reel')||(e.children.length===0&&money.test(txt)&&txt.length<24);
   if(!esMonto)continue;
