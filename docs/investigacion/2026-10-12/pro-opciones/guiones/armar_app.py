@@ -1,0 +1,23 @@
+# Rearma maq-X/app/index.html = maq-X/index.sinwebp.html + la línea const WEBP= justo después de la línea que empieza con «const ART={».
+# La línea sale de webp.line.txt (md5 con su salto 196524d9). No imprime nunca su contenido.  Uso: python3 armar_app.py O P PF ...
+import os, sys, hashlib, shutil
+SP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+w = open(f'{SP}/webp.line.txt', encoding='utf-8').read()
+assert w.startswith('const WEBP=') and w.endswith('\n') and w.count('\n') == 1
+assert hashlib.md5(w.encode()).hexdigest().startswith('196524d9'), 'la línea WEBP cambió'
+for m in sys.argv[1:]:
+    D = f'{SP}/maq-{m}'
+    L = open(f'{D}/index.sinwebp.html', encoding='utf-8').read().split('\n')
+    assert not any(l.startswith('const WEBP=') for l in L), 'la copia sin WEBP trae una línea WEBP'
+    ia = [k for k, l in enumerate(L) if l.startswith('const ART={')]
+    assert len(ia) == 1, ia
+    L.insert(ia[0] + 1, w[:-1])
+    os.makedirs(f'{D}/app', exist_ok=True)
+    for x in os.listdir(f'{SP}/maq-v757/app'):
+        if x == 'index.html': continue
+        s, d = f'{SP}/maq-v757/app/{x}', f'{D}/app/{x}'
+        if os.path.isdir(s):
+            if not os.path.exists(d): shutil.copytree(s, d)
+        else: shutil.copy(s, d)
+    open(f'{D}/app/index.html', 'w', encoding='utf-8').write('\n'.join(L))
+    print(m, '| línea', ia[0] + 2, '| bytes app', os.path.getsize(f'{D}/app/index.html'))
