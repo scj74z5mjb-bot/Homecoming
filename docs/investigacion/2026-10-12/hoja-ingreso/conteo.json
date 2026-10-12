@@ -1,0 +1,110 @@
+{
+ "es/hoy": {
+  "txt": "Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa. Monto del aguinaldo Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés. Con ₡650,000 , te sugiero: ₡325,000 a tu ahorro, ₡227,500 a Tarjeta BAC, y ₡97,500 para vos. Diciembre también es para vivir. Salario escolar (llega en enero) Guardar Atrás 1450000 650000",
+  "chars": 356,
+  "words": 83,
+  "cajitas": 0
+ },
+ "es/a": {
+  "txt": "Lo que te llega al mes Cambiar Cada mes ₡1,450,000 Día de pago 24 Aguinaldo ₡650,000 llega en diciembre Salario escolar — llega en enero Si te pagan por quincena, sumá las dos. Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 A Tarjeta BAC ₡227,500 Para vos ₡97,500 Atrás",
+  "chars": 223,
+  "words": 49,
+  "cajitas": 5
+ },
+ "es/a-editar": {
+  "txt": "Lo que te llega al mes Si te pagan por quincena, sumá las dos. Día de pago Monto del aguinaldo Salario escolar (llega en enero) Guardar Atrás 1450000 24 650000",
+  "chars": 130,
+  "words": 30,
+  "cajitas": 0
+ },
+ "es/b": {
+  "txt": "Lo que te llega al mes ₡ Si te pagan por quincena, sumá las dos. Día de pago 24 Aguinaldo ₡650,000 llega en diciembre Salario escolar — llega en enero Guardar Atrás 1450000",
+  "chars": 140,
+  "words": 31,
+  "cajitas": 3
+ },
+ "es/b-agui": {
+  "txt": "Tu aguinaldo Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés. Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 A Tarjeta BAC ₡227,500 Para vos ₡97,500 Guardar Atrás 650000",
+  "chars": 156,
+  "words": 35,
+  "cajitas": 1
+ },
+ "es/b-esc": {
+  "txt": "Salario escolar Salario escolar (llega en enero) Guardar Atrás",
+  "chars": 54,
+  "words": 9,
+  "cajitas": 0
+ },
+ "es/c": {
+  "txt": "Lo que te llega al mes Cada mes Si te pagan por quincena, sumá las dos. ₡1,450,000 Día de pago 24 Aguinaldo llega en diciembre ₡650,000 Salario escolar llega en enero — Atrás",
+  "chars": 142,
+  "words": 32,
+  "cajitas": 4
+ },
+ "es/c-sal": {
+  "txt": "Lo que te llega al mes Si te pagan por quincena, sumá las dos. Guardar Atrás 1450000",
+  "chars": 68,
+  "words": 17,
+  "cajitas": 0
+ },
+ "es/c-agui": {
+  "txt": "Tu aguinaldo Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés. Con tu aguinaldo, te sugiero A tu ahorro ₡325,000 A Tarjeta BAC ₡227,500 Para vos ₡97,500 Guardar Atrás 650000",
+  "chars": 156,
+  "words": 35,
+  "cajitas": 1
+ },
+ "en/hoy": {
+  "txt": "What comes in each month If you are paid every two weeks, add both. If what comes in changes, use a slow month. If you run a business, use what you take home. Aguinaldo amount It arrives by 20 December. Enter the amount you already know. With ₡650,000 , I suggest: ₡325,000 to your savings, ₡227,500 to Tarjeta BAC, and ₡97,500 for you. December is for living too. Salario escolar (January bonus) Save Back 1450000 650000",
+  "chars": 346,
+  "words": 75,
+  "cajitas": 0
+ },
+ "en/a": {
+  "txt": "What comes in each month Change Each month ₡1,450,000 Payday 24 Aguinaldo ₡650,000 arrives in December Salario escolar — arrives in January If you are paid every two weeks, add both. With your aguinaldo, I suggest To your savings ₡325,000 To Tarjeta BAC ₡227,500 For you ₡97,500 Back",
+  "chars": 236,
+  "words": 47,
+  "cajitas": 5
+ },
+ "en/a-editar": {
+  "txt": "What comes in each month If you are paid every two weeks, add both. Payday Aguinaldo amount Salario escolar (January bonus) Save Back 1450000 24 650000",
+  "chars": 126,
+  "words": 26,
+  "cajitas": 0
+ },
+ "en/b": {
+  "txt": "What comes in each month ₡ If you are paid every two weeks, add both. Payday 24 Aguinaldo ₡650,000 arrives in December Salario escolar — arrives in January Save Back 1450000",
+  "chars": 143,
+  "words": 29,
+  "cajitas": 3
+ },
+ "en/b-agui": {
+  "txt": "Your aguinaldo It arrives by 20 December. Enter the amount you already know. With your aguinaldo, I suggest To your savings ₡325,000 To Tarjeta BAC ₡227,500 For you ₡97,500 Save Back 650000",
+  "chars": 158,
+  "words": 32,
+  "cajitas": 1
+ },
+ "en/b-esc": {
+  "txt": "Salario escolar Salario escolar (January bonus) Save Back",
+  "chars": 50,
+  "words": 8,
+  "cajitas": 0
+ },
+ "en/c": {
+  "txt": "What comes in each month Each month If you are paid every two weeks, add both. ₡1,450,000 Payday 24 Aguinaldo arrives in December ₡650,000 Salario escolar arrives in January — Back",
+  "chars": 150,
+  "words": 30,
+  "cajitas": 4
+ },
+ "en/c-sal": {
+  "txt": "What comes in each month If you are paid every two weeks, add both. Save Back 1450000",
+  "chars": 69,
+  "words": 17,
+  "cajitas": 0
+ },
+ "en/c-agui": {
+  "txt": "Your aguinaldo It arrives by 20 December. Enter the amount you already know. With your aguinaldo, I suggest To your savings ₡325,000 To Tarjeta BAC ₡227,500 For you ₡97,500 Save Back 650000",
+  "chars": 158,
+  "words": 32,
+  "cajitas": 1
+ }
+}
