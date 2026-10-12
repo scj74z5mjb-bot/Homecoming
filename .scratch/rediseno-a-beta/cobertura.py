@@ -33,6 +33,19 @@ PENDIENTES = {
     "T3": "Tarea de Wilmer (arte)",
     "T8": "Tarea de Wilmer (consejos)",
     "X1": "X1-a, X1-b y X1-c",
+    "W2": "dale para publicar la O en su enlace",
+    "W4": "dale para publicar la O en su enlace",
+    "W6": "dale para publicar la O en su enlace",
+    "W7": "dale para publicar la O en su enlace",
+    "W8": "dale para publicar la O en su enlace",
+    "W11": "dale para publicar la O en su enlace",
+    "W19": "dale para publicar la O en su enlace",
+    "N58-5": "dale para publicar la O en su enlace",
+}
+# Pedidos que no tienen código propio en el libro: el texto tiene que aparecer en algún paso.
+TEXTOS = {
+    "5508": "la tasa máxima del BCCR (fila X1 del libro: «Preguntarle si ya lo mandó»)",
+    "7XPmSz1Tq3Vy8ocBWuza6k": "el enlace de siempre de la O, que espera el «dale»",
 }
 # Filas abiertas que no son de este mapa (no son de la app) o que son el tablero mismo.
 NO_SON_DEL_MAPA = {"TB": "es este tablero"}
@@ -47,7 +60,7 @@ FRASES_VIEJAS = [
     "210 de 300",
     "sin verificar todavía",
 ]
-ARCHIVOS_FRASES = ["map.md", "../../docs/tablero/alcance-beta.md", "../../docs/tablero/chats.md"]
+ARCHIVOS_FRASES = ["map.md", "../../docs/tablero/alcance-beta.md", "../../docs/tablero/chats.md", "../../docs/tablero/kanban/tarjetas.json"]
 
 CAMPOS = ["Nombre:", "Type:", "Blocked by:", "Lo lleva:", "Frena:"]
 
@@ -76,6 +89,11 @@ def aparece(codigo, texto):
 
 def main():
     fallas = []
+    if not os.environ.get("SIN_FETCH"):
+        rama = LIBRO_REF.split(":")[0].split("/", 1)[1]
+        f = subprocess.run(["git", "fetch", "-q", "origin", rama], capture_output=True, text=True, timeout=60)
+        if f.returncode != 0:
+            print("AVISO: no se pudo hacer git fetch; el libro puede estar viejo")
     libro = subprocess.run(["git", "show", LIBRO_REF], capture_output=True, text=True, check=True).stdout
     filas = filas_del_libro(libro)
     codigos_libro = {c for c, _ in filas}
@@ -103,6 +121,9 @@ def main():
     sin_paso = sorted(c for c in requeridos if not aparece(c, todo))
     for c in sin_paso:
         fallas.append(f"sin paso: {c} ({requeridos[c]})")
+    for texto, motivo in TEXTOS.items():
+        if texto not in "\n".join(pasos.values()):
+            fallas.append(f"sin paso: {texto} ({motivo})")
 
     # Formato de cada paso
     numeros = {n[:2] for n in pasos}
@@ -145,6 +166,8 @@ def main():
     # Frases viejas
     for rel in ARCHIVOS_FRASES:
         ruta = os.path.normpath(os.path.join(RAIZ, rel))
+        if not os.path.exists(ruta):
+            continue
         texto = leer(ruta)
         for frase in FRASES_VIEJAS:
             if frase in texto:
