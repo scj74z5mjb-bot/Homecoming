@@ -1037,13 +1037,14 @@ def k19(R):
     versiones = [(v["v"], v["estado"]) for v in real["meta"]["camino"]["versiones"]]
     assert [v for v, e in versiones if e == "en-curso"] == ["v7.60"] and [v for v, e in versiones if e == "flexible"] == ["v7.73"], versiones
     assert all(e == "falta" for v, e in versiones if v not in ("v7.60", "v7.73")) and versiones[-1][0] == "Beta" and len(versiones) == 15, versiones
-    assert len(real["meta"]["chats"]["chats"]) == 4 and real["meta"]["tablero"]["choque"] == ""
+    assert len(real["meta"]["chats"]["chats"]) == 3 and real["meta"]["tablero"]["choque"] == ""
     assert es_iso_utc(real["meta"]["tablero"]["fecha"]), real["meta"]["tablero"]["fecha"]
     h_real = m.armar(RAIZ / "tarjetas-real.json", R.plantilla_ruta, tmp / "real.html", real=True)
     publicada = R.publicar_ruta.read_text(encoding="utf-8")
     assert h_real == publicada, "publicar.html no está al día: corré python3 armar.py --real"
     assert len(publicada.encode("utf-8")) < 60 * 1024 and publicada.startswith("<title>Tablero de Homecoming</title>\n<style>")
-    copia_real = re.search(r'<script type="application/json" id="copia">(.*?)</script>', publicada, re.S).group(1)
+    assert "Wilmer" not in publicada, "publicar.html: la página le habla de vos; no dice el nombre (K18 solo mira index.html)"
+    copia_real =re.search(r'<script type="application/json" id="copia">(.*?)</script>', publicada, re.S).group(1)
     assert json.loads(copia_real)["tarjetas"] == [] and "jemplo" not in copia_real, "la copia que se publica no trae ejemplos"
     assert not re.search(r"[A-Za-z_\])]\?\.[A-Za-z_\[(]|\?\?|\(\?<", publicada.replace(copia_real, "")), "sin ?., ?? ni lookbehind"
     bien = json.loads(json.dumps(real))

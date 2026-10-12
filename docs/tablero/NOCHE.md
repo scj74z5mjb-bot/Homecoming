@@ -17,7 +17,7 @@ Lo corre un chat nuevo cada noche a las 9:45 p. m. (hora de Costa Rica), con el 
 2. **Desde dónde.** Leé `docs/tablero/ULTIMA.txt`: el último commit visto de cada rama.
 3. **Qué cambió.** `git fetch origin claude/dreamy-faraday-wt46rh claude/investigacion-finerd beta-prueba` y las `proto/*` que existan (`git ls-remote --heads origin 'proto/*'`; bajalas con `git fetch origin <rama>`). Para cada una, `git log --stat --format='%h %ad %s' --date=short <último visto>..origin/<rama>`. Con `list_sessions` (`mine: true`) mirá qué chats trabajaron hoy (título, estado, tokens).
 4. **Avisos para Tablero.** `git show origin/<rama>:docs/avisos.md` de App y de Diseño. Los que digan «para: Tablero» o «Todos» y no estén en `docs/avisos-vistos.txt`: listalos en el diario. No los marques como vistos: los atiende el chat Tablero de día.
-5. **El kanban** (`<URL del kanban>`, con `ArtifactData`):
+5. **El kanban** (https://claude.ai/artifact/66DCi7Eqmaq4UVhErgvzX7, con `ArtifactData`):
    - `list` de `tarjetas` y de `respuestas` (`query.limit` 1000), y `get` de `meta/tablero`, `meta/camino` y `meta/chats`. Guardá lo que leíste en `docs/tablero/kanban/base.json` (copia en git).
    - **El camino** (`meta/camino`): la versión publicada en `beta-prueba` es la de `git show origin/beta-prueba:app/sw.js | grep -o "homecoming-v7[.0-9]*"`. Esa y las anteriores: `hecha`. La siguiente con commits nuevos en `proto/*` o en la rama de App: `en-curso`. La v7.73: `flexible` mientras no esté hecha. El resto: `falta`. Cambiá solo las que cambien.
    - **Qué chat abrir** (`meta/chats`): los chats abiertos de Homecoming según `list_sessions`, con su título exacto y para qué es (`docs/tablero/chats.md`). Cambialo solo si cambió.

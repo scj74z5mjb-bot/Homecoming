@@ -1,0 +1,73 @@
+{
+  "nota": "Tarjetas que sembró el chat Tablero al publicar (12 oct, 4:39 p. m.). Copia en git de lo que fue a la base; la base manda. La foto es fotos/tab-tarjeta-pregunta.png.",
+  "tarjetas": [
+    {
+      "id": "tab-tarjeta-mal-escrita",
+      "chat": "Tablero",
+      "columna": "te-toca",
+      "orden": 30,
+      "titulo": "Cuando un chat escribe mal una tarjeta",
+      "contexto": "Si un chat se equivoca al escribir una tarjeta (por ejemplo, pone «Diseno» sin ñ), hoy la tarjeta no sale aquí y nadie se entera. El chat se queda esperando una respuesta que nunca llega.",
+      "pregunta": "¿Qué hago?",
+      "opciones": [
+        {
+          "letra": "A",
+          "texto": "Que salga una línea arriba: «1 tarjeta no se pudo leer. Tablero la revisa.»",
+          "recomendada": true,
+          "porque": "La página es la única que sabe cuál falló. Te enterás el mismo día y yo la arreglo con el chat. Es una frase nueva, por eso te pregunto."
+        },
+        {
+          "letra": "B",
+          "texto": "Que aquí no salga nada; Tablero las busca cada noche y le avisa al chat."
+        },
+        {
+          "letra": "C",
+          "texto": "Las dos cosas."
+        }
+      ],
+      "fecha": "2026-10-12T22:40:00Z"
+    },
+    {
+      "id": "tab-stickers-astra",
+      "chat": "Tablero",
+      "columna": "te-toca",
+      "orden": 40,
+      "titulo": "Los 4 stickers de la beta en Astra",
+      "contexto": "09 PRIMER AHORRO, 13 PLATA EXTRA, 15 8 HORAS y 16 1 SEMANA. Cuando los vayas a hacer, decime en el chat de Tablero y te doy el prompt corregido, listo para copiar.",
+      "fecha": "2026-10-12T22:40:00Z"
+    },
+    {
+      "id": "tab-mirar-tablero",
+      "chat": "Tablero",
+      "columna": "iphone",
+      "orden": 10,
+      "titulo": "Mirá este tablero en tu iPhone",
+      "contexto": "Tres cosas. Arriba tiene que decir «Al día», no «Copia guardada». Tocá una letra en «Te toca», cerrá la página y volvé a abrirla: la letra tiene que seguir marcada. Y de noche se tiene que leer igual de bien. Si algo no está así, contámelo en la nota.",
+      "fecha": "2026-10-12T22:40:00Z",
+      "fotos": [
+        {
+          "src": "/_blob/3a529a07f72d57614e1a700cc0c79307",
+          "pie": "Así se ve en la computadora la tarjeta de «Te toca». Es solo una foto: las letras de verdad están en «Te toca». Si esta foto no te carga, contámelo en la nota."
+        }
+      ]
+    },
+    {
+      "id": "tab-noche",
+      "chat": "Tablero",
+      "columna": "construccion",
+      "orden": 10,
+      "titulo": "La revisión de cada noche",
+      "contexto": "Un chat nuevo a las 9:45 p. m. mira qué hizo cada chat, pone al día este tablero y archiva la noche anterior. Lo programo hoy, ahora que el tablero tiene enlace.",
+      "fecha": "2026-10-12T22:40:00Z"
+    },
+    {
+      "id": "tab-buzon",
+      "chat": "Tablero",
+      "columna": "construccion",
+      "orden": 20,
+      "titulo": "El buzón entre chats",
+      "contexto": "Para que App y Diseño lean solos los avisos de los otros. Faltan dos arreglos chicos; después te doy el pedido para pegar en cada chat, listo para copiar.",
+      "fecha": "2026-10-12T22:40:00Z"
+    }
+  ]
+}

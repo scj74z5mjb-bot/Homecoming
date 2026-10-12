@@ -8,7 +8,7 @@ Lo lleva el chat «Homecoming · Tablero». Fuente: `list_sessions` (`mine: true
 
 | Chat | Rama donde escribe | Para qué es | No toca |
 |---|---|---|---|
-| **Homecoming · Tablero (empezá aquí)** · `session_01U7gk2sY5HVFB3jrAtVLZxP` (desde el 12 oct, 2:51 p. m.) | `claude/tablero` | El mapa hacia la beta (wayfinder), este registro, la página liviana y la noche. | La app, las maquetas, el libro, el spec, `proto/*`, `beta-prueba`, `main`. No decide ni construye. |
+| **Homecoming · Tablero (empezá aquí)** · `session_01HXwBj1SaNLnY7zDpuhypHa` (desde el 12 oct, 4:33 p. m.) | `claude/tablero` | El director de proyecto: el mapa hacia la beta (wayfinder), este registro, el kanban y la noche. | La app, las maquetas, el libro, el spec, `proto/*`, `beta-prueba`, `main`. No decide ni construye. |
 | **Homecoming · Diseño** · `session_01JHfGst4AfQhV7TDpv7DL6y` (desde el 12 oct, 12:40 p. m.) | `claude/investigacion-finerd` | Maquetas, páginas de decisión, investigación, el libro `docs/DECISIONES.md`, los prompts del arte. | `app/`, el spec, `proto/*`, `beta-prueba`. Lee `proto/l-cambiar` como base de la maqueta O; no escribe ahí. |
 | **Homecoming · app · desde el 12 oct (noche)** · `session_01BRFfcjcRxf33B8VtmW71o2` (desde el 12 oct, 2:50 p. m.; etiqueta `hc-activo`) | `claude/dreamy-faraday-wt46rh`, `proto/*`, `beta-prueba` y `beta` (Netlify) | Código, spec, versiones, subir a Netlify, su propia página de preguntas. Pase: `docs/handoff/2026-10-12-app-noche.md` de su rama. | Las maquetas, el libro, las páginas de decisión de Diseño. |
 | **Dudas de Claude Code (Wilmer)** · `session_014y3JaA7i1seqDi6nAXTXJW` | ninguna (sin repositorio) | Las dudas de Wilmer sobre Claude Code y la app de Claude. Pidió «un proyecto aparte» el 12 oct; desde aquí solo se pueden abrir chats, así que es un chat. | Homecoming. |
@@ -37,6 +37,7 @@ Los enlaces son de Wilmer, no del chat. No comprobado en el iPhone de Wilmer, ni
 | https://claude.ai/artifact/DGgTLSGg5uEvy3WKP7nE63 | Resumen del lunes 12 oct | Diseño | sí (lista de Diseño) |
 | https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm | Hoja del ingreso | Diseño | sí (lista de Diseño) |
 | https://claude.ai/artifact/McmPZ79WuTFnis4w4YTZ6X | «Lo que me preguntaste»; se contesta en el chat de Diseño | Diseño | sí (lista de Diseño) |
+| https://claude.ai/artifact/66DCi7Eqmaq4UVhErgvzX7 | Kanban: las preguntas y avisos de todos los chats (publicado el 12 oct, 4:39 p. m.; formato en `docs/tablero/kanban/FORMATO.md`) | Tablero (la página); App, Diseño y Tablero ponen tarjetas en su base | después de que Wilmer lo use |
 | https://claude.ai/artifact/CK7ei7Vd3XkQqp75rb82nx | Prototipo, el de Wilmer | App | sí |
 | https://claude.ai/artifact/Pq23PKGVgP7S62pxtwghxU | Prototipo de prueba (todo cambio va aquí antes) | App | no hace falta |
 | https://claude.ai/artifact/Fdiw4S8Bb7A8jd4fkR4bqe | «Tu turno en Homecoming», preguntas de la app | App | — |
@@ -54,6 +55,7 @@ Los chats archivados publicaron 20 enlaces en total (lista en `get_session` de c
 - «Homecoming · App - VIEJO» (`session_01LhMkepjuwvJXwMSKtTcKAN`), con el sí de Wilmer («sí, cerralo cuando suba el informe»), después de subir el cierre de la v7.60 (`proto/v760` @ de7990f). Fuente: aviso A004 de App.
 
 ## Archivados el 12 oct por Tablero
+- «Homecoming · viejo · tablero 12 oct, noche (cerrado)» (`session_01U7gk2sY5HVFB3jrAtVLZxP`), entre las 4:34 y las 4:38 p. m. (no se anotó la hora exacta), por el chat Tablero que lo siguió, con el sí de Wilmer para los chats cerrados. Pase: `docs/handoff/2026-10-12-tablero-noche.md`. Al archivarlo decía «idle» y «completed».
 - «Homecoming · viejo · tablero 12 oct, tarde (cerrado)» (`session_01GnBdPktucBwWWrWjBMCbDv`), poco antes de las 3 p. m. (hora sin medir), por el chat Tablero que lo siguió. Pase: `docs/handoff/2026-10-12-tablero-tarde.md`. Al archivarlo decía «idle» y su pase, «Nada corriendo. Todo en git».
 - «Homecoming · viejo · tablero 12 oct (cerrado)» (`session_012gbMEwutP3KeQWGbiZwxsi`), el primer chat Tablero, archivado por el segundo en la tarde del 12 oct.
 - «Homecoming · viejo · diseño 12 oct, tarde (cerrado)» (`session_018s9qsLi3RdSA7qL2qUr8qq`), a la 1 p. m. Su único trabajo después del pase, el research de la captura, ya estaba en git (0f38d1c), y el chat nuevo de Diseño ya había subido trabajo (8d19f24).

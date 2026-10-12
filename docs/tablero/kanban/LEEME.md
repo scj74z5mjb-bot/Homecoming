@@ -10,7 +10,7 @@ Una sola página donde los tres chats (App, Diseño y Tablero) ponen tarjetas y 
 | `armar.py` | Revisa los datos, compacta la plantilla (sin sangrías ni comentarios) y escribe la página con la copia adentro. Repetible. Con `--real` se detiene si la copia trae algo de ejemplo. |
 | `index.html` | La página armada con los datos de ejemplo (52 KB): es la que usan las pruebas. **No se publica.** Tope: 60 KB (`armar.py` se detiene si lo pasa). |
 | `tarjetas.json` | Datos de ejemplo para probar: 9 tarjetas que dicen «Ejemplo», el camino de v7.60 a la beta (del orden de construcción del spec de App) y los chats. |
-| `tarjetas-real.json` | Lo que va en la copia que se publica: las tres `meta` reales (el camino con v7.60 en curso y v7.73 flexible, los cuatro chats, sin choque) y **ninguna tarjeta**. Las tarjetas las siembra Tablero en la base. Los títulos de los chats son los nombres reales: «Dudas de Claude Code (Wilmer)» lleva el nombre, así que `publicar.html` lo dice en esa línea (K18 revisa la plantilla y `index.html`, no la copia real). |
+| `tarjetas-real.json` | Lo que va en la copia que se publica: las tres `meta` reales (el camino con v7.60 en curso y v7.73 flexible, los tres chats de Homecoming, sin choque) y **ninguna tarjeta**. Las tarjetas las siembra Tablero en la base. «Dudas de Claude Code (Wilmer)» no va en «Qué chat abrir»: no es de Homecoming y su título lleva el nombre (K19 revisa que `publicar.html` no diga «Wilmer»). |
 | `publicar.html` | La página que se publica (48 KB), armada con `tarjetas-real.json` y `--real`. Está en git a propósito. |
 | `FORMATO.md` | Para App y Diseño: cómo se escribe, se mueve y se lee una tarjeta. |
 | `prueba/correr.py` | 39 casos (Playwright y `assert`) y 69 sabotajes. |
@@ -135,11 +135,11 @@ python3 prueba/correr.py --sabotaje S32  # una sola copia saboteada
 - **iPhone, Safari y el visor real de claude.ai.** Todo se probó en Chromium (Linux) con un `window.claude` falso que sigue los `.d.ts`, no el real.
 - **`onSnapshot` real:** cuándo llega la primera entrega, si la primera viene de la caché vacía, cada cuánto refresca sin tiempo real. El falso pregunta cada 120 ms.
 - **`Query.get()` real con `limit(1000)`** para leer las respuestas, y qué devuelve sin documentos.
-- **Las fotos subidas:** `FORMATO.md` manda guardar `"/_blob/" + id` (lo durable según `assets.d.ts`), no el `url`. No lo vi andar en el visor real: la primera foto que se suba hay que mirarla en la página. Una foto `https://` de otro sitio la bloquea el visor (CSP).
+- **Las fotos subidas en el iPhone:** la subida real (12 oct, 4:40 p. m.) devolvió `"/_blob/" + id` como `url`, y la foto quedó en la tarjeta `tab-mirar-tablero`. Que se vea en el visor del iPhone no está comprobado: esa tarjeta le pide a Wilmer que avise si no carga. Una foto `https://` de otro sitio la bloquea el visor (CSP).
 - **`color-mix()`** (fondo de las columnas a 900 px o más): Safari viejo lo ignora y usa `--hair`.
-- **Que los chats puedan escribir sin que Wilmer apruebe** cada `batch`: depende de los permisos de cada sesión.
-- **Revisión independiente:** la página y las pruebas las hizo un agente; `revisor-entrega` la revisó una vez (a42ebce) y sus arreglos están hechos aquí (B1, A1, A3 a A6), pero esta versión no se le volvió a mostrar. Falta eso (regla 12) antes de publicar.
-- **Que el chat Tablero siembre y los demás lean con `where`:** la consulta de `FORMATO.md` (`query` con `where chat == …` y `fecha >`) sale del esquema de `ArtifactData`; no corrió contra una base real.
+- **Que los chats puedan escribir sin que Wilmer apruebe** cada `batch`: el chat Tablero sembró 8 documentos en un `batch` sin que se pidiera aprobación (modo automático). En App y Diseño depende de los permisos de cada sesión.
+- **Revisión independiente:** `revisor-entrega` revisó la primera versión (a42ebce); los arreglos los hizo un agente del modelo rápido y los revisaron el chat Tablero y `revisor-entrega` otra vez antes de mostrársela a Wilmer (`docs/tablero/revisiones/2026-10-12-kanban-2.md`).
+- **Lectura con `where` en la base real (12 oct):** `query` con `[["chat","==","Tablero"],["fecha",">",…]]` devolvió las 5 tarjetas de Tablero; con la fecha igual a la de las tarjetas, 0 (el `>` es estricto); con `chat == "App"`, 0; sobre `respuestas` con `"Diseño"` (con ñ), 0 sin error. Falta verla con respuestas de verdad.
 
 ## Pendiente (espera decisión de Wilmer)
 

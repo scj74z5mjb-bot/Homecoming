@@ -1,7 +1,7 @@
 {
   "meta": {
     "tablero": {
-      "fecha": "2026-10-12T22:17:00Z",
+      "fecha": "2026-10-12T22:37:00Z",
       "choque": ""
     },
     "camino": {
@@ -27,8 +27,7 @@
       "chats": [
         {"titulo": "Homecoming · Tablero (empezá aquí)", "para": "El director: el mapa, quién lleva qué, este tablero y la revisión de cada noche."},
         {"titulo": "Homecoming · app · desde el 12 oct (noche)", "para": "La app: código, versiones y beta-prueba."},
-        {"titulo": "Homecoming · Diseño", "para": "Maquetas, páginas de decisión, el libro y los prompts del arte."},
-        {"titulo": "Dudas de Claude Code (Wilmer)", "para": "Tus dudas sobre Claude Code. No es de Homecoming."}
+        {"titulo": "Homecoming · Diseño", "para": "Maquetas, páginas de decisión, el libro y los prompts del arte."}
       ]
     }
   },
