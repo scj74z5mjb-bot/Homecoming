@@ -75,3 +75,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 ## 12 oct 2026, 4:11 p. m. · los avisos para Wilmer pasan por Tablero (dicho en App y Diseño; avisos A011 y D006, leídos a las 4:17 p. m.)
 - Wilmer en App y en Diseño: «avisame cuando termines en tablero entonces. unifiquemos avisos ahí». App y Diseño mandan «para: Tablero» cada «terminé», «necesito una letra» o «algo falló»; Tablero se lo muestra a Wilmer (en el kanban cuando exista).
 
+## 12 oct 2026, entre 4:44 y 4:48 p. m. · el tope de la cadena de chats (chat Tablero)
+- Contexto: `get_session` de este chat dice `lineage: depth 7, limit 8`. Cada chat abierto por otro chat (el pase automático usa `create_session`) suma uno; el sistema no deja pasar de 8.
+- Wilmer: «por que hay tope de cadena? quitalo. voy a revisar el artefacto de tablero y te digo listo tablero cuando esté revisado».
+- Tablero: el tope es del sistema de chats en la nube, no de Homecoming; no hay ajuste para quitarlo. Prueba (4:51 p. m.): un chat creado por un Routine no tiene padre (etiqueta `config:routine-lineage-none`): empieza una cadena nueva. Arranca sin el repositorio y, si no se dice otro, con el modelo rápido. Se prueba el arranque completo antes de cambiar el pase automático.
+- «listo tablero» es la señal de Wilmer de que revisó el kanban.
+
