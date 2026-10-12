@@ -17,7 +17,7 @@ Del tercer chat del tablero (`session_01U7gk2sY5HVFB3jrAtVLZxP`, cerrado por el 
 4. **El prompt de stickers corregido** (las formas sin letras, 3f55877): dárselo a Wilmer en el chat, listo para copiar, cuando vaya a hacerlos (espera suya).
 
 ## En curso al cerrar
-- El agente del modelo rápido con los arreglos del kanban corría en el chat viejo. El chat viejo hace el commit cuando termine, antes de cerrar. Si no ves ese commit, relanzalo (punto 1).
+- Nada corriendo. Los arreglos del kanban están en git (commit «Kanban: arreglos de la revisión…»), sin revisar: revisalos vos antes de publicar. Notas del agente: `publicar.html` dice «Dudas de Claude Code (Wilmer)» en «Qué chat abrir» (choca con «no decir Wilmer» de `FORMATO.md`; cambialo a «Tus dudas de Claude Code» o similar) y el tramo «Beta» no tiene nombre.
 
 ## Probado y descartado
 - **Escribirle directo a otro chat** (`SendMessage` a la sesión de Diseño): «No agent … is reachable». Solo se puede con los agentes propios. El canal es el buzón.
