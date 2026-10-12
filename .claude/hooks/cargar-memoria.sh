@@ -1,24 +1,33 @@
 #!/bin/bash
-# Carga la memoria del proyecto en el contexto de Claude al empezar una sesión y después de cada compactado.
-# Lo que imprime este script lo lee Claude como contexto (hook SessionStart).
-# Acordado con Wilmer el 2026-10-02: docs/ESTADO.md (dónde estamos) + docs/BITACORA.md (historia, decisiones, lecciones), tope 100k tokens entre los dos.
-# Modo corto (para sesiones con poca memoria): HOMECOMING_MEMORIA=corto carga solo ESTADO.md. HOMECOMING_MEMORIA=no no carga nada.
+# Carga la memoria del proyecto en el contexto de Claude al empezar una sesión y después de cada compactado (hook SessionStart).
+# Límite documentado: la salida de un hook se corta a 10,000 caracteres; si se pasa, Claude solo recibe 2,000 de vista previa
+# (code.claude.com/docs/en/hooks). Por eso este script imprime poco y pide leer enteros ESTADO y DECISIONES con Read.
+# Hasta el 10 oct imprimía ESTADO + BITÁCORA enteros (270 KB) y casi nada llegaba.
+# HOMECOMING_MEMORIA=no no carga nada.
 R="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 MODO="${HOMECOMING_MEMORIA:-completo}"
 [ "$MODO" = "no" ] && exit 0
 in=$(cat 2>/dev/null || true)
 fuente=$(printf '%s' "$in" | jq -r '.source // "?"' 2>/dev/null || echo "?")
-echo "# Memoria del proyecto Homecoming (cargada sola por el hook SessionStart: $fuente; modo $MODO)"
-echo "Esto es el estado y la historia escritos y verificados. Mandan sobre cualquier resumen de compactado. Si algo de aquí choca con el repo, el repo manda y ESTADO.md se corrige."
+cd "$R" 2>/dev/null || exit 0
+{
+echo "# Memoria de Homecoming (hook SessionStart: $fuente)"
+if [ -f docs/MEMORIA-CORTA.md ]; then cat docs/MEMORIA-CORTA.md; else echo "(Falta docs/MEMORIA-CORTA.md: leé docs/ESTADO.md con Read.)"; fi
 echo
-for f in docs/ESTADO.md docs/BITACORA.md; do
-  [ "$MODO" = "corto" ] && [ "$f" = "docs/BITACORA.md" ] && { echo "(BITACORA.md no se cargó: modo corto. Leéla con Read si hace falta.)"; continue; }
-  if [ -f "$R/$f" ]; then
-    echo "=================== $f ==================="
-    cat "$R/$f"
-    echo
-  else
-    echo "(Falta $f en $R.)"
-  fi
-done
+# Solo si es el libro de decisiones (tabla con «| Código |»). En la rama de la app docs/DECISIONES.md es un registro viejo de arte, sin tabla: contarlo daría «0 abiertas» y engaña.
+if [ -f docs/DECISIONES.md ] && grep -q '^| Código |' docs/DECISIONES.md 2>/dev/null; then
+  ab=$(awk -F' [|] ' '/^[|] / && $3 ~ /^abierta/' docs/DECISIONES.md 2>/dev/null | wc -l)
+  pa=$(awk -F' [|] ' '/^[|] / && $3 ~ /^en pausa/' docs/DECISIONES.md 2>/dev/null | wc -l)
+  echo "Libro de decisiones: ${ab:-0} abiertas y ${pa:-0} en pausa (leelo entero)."
+fi
+yo=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
+if [ -f .claude/ramas-de-memoria.txt ]; then
+  while read -r otra; do
+    [ -z "$otra" ] && continue; [ "$otra" = "$yo" ] && continue
+    timeout 8 git fetch -q origin "$otra" 2>/dev/null
+    ult=$(git log -1 --format='%h %cd %s' --date=short "origin/$otra" 2>/dev/null | cut -c1-160)
+    echo "Otra rama ($otra): último commit ${ult:-desconocido}. Su memoria: git show origin/$otra:docs/ESTADO.md (y docs/DECISIONES.md si existe)."
+  done < .claude/ramas-de-memoria.txt
+fi
+} | head -c 9500
 exit 0
