@@ -106,3 +106,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer: «por cierto pasemos todos los chats a high, veo que entre high y xhigh no hay tanto problema o si? y me avisas cuando mueves a otro chat saluditos».
 - Hecho en Tablero: `.claude/settings.json` con `effortLevel` y `CLAUDE_CODE_EFFORT_LEVEL` en `high`; el latido y `ARRANQUE-CHAT-NUEVO.md` dicen high. Aviso T016 a App y Diseño para lo mismo en sus ramas. Opinión de Tablero dada: sin medición propia; el riesgo de bajar está en revisar la matemática.
 
+
+## 12 oct 2026, ~5:51 p. m. · la revisión de la matemática corre en xhigh (chat Tablero)
+- Wilmer: «ok para cuando hagamos revisión de mate, setea un recordatorio para subir a xhigh» y, enseguida, «sin eso, no corre esa revisión ok?».
+- Queda: ninguna revisión de la matemática (motor `simulate` contra `mathcheck.py`, el presupuesto contra `presupuestocheck.py`, la matemática del PRO, spec 6k, o cualquier revisión adversarial de cuentas) arranca en high. Antes de empezarla, el chat corre `get_session` sin id y mira `effort_level`: si no dice `xhigh`, para y le pide a Wilmer que suba el esfuerzo de ese chat; sigue solo cuando `get_session` dice `xhigh`. Al terminar, vuelve a high (T016). Excepción a «pasemos todos los chats a high» (~5:47 p. m.).
+- Probado (5:52 p. m.): `get_session` sin id muestra `effort_level` de la sesión (en este chat, `high`). No comprobado: si los agentes que lanza el chat heredan el xhigh.
