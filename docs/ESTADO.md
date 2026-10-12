@@ -6,7 +6,7 @@
 1. La app publicada sigue siendo la **v7.16** (`main`). La más nueva es la **v7.60**, en la rama del chat de la app (`origin/proto/v760`). Su estado está en la memoria de esa rama: `git show origin/claude/dreamy-faraday-wt46rh:docs/ESTADO.md`.
 2. Este chat (rama `claude/investigacion-finerd`) es el de diseño e investigación: maquetas, páginas de decisión, libro.
 3. Lo que espera a Wilmer vive en `docs/DECISIONES.md` (la memoria corta dice cuántas abiertas hay). Sus respuestas del 10 oct están ahí con sus palabras.
-4. Maqueta O (Tu plata y Progreso) versión 2: https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k. Respuestas O1a, O3c, O4c, O5a, O6c y «Por semana» (S1b, S2a) por aplicar; la matemática de S1b va al spec primero.
+4. Maqueta O (Tu plata y Progreso) versión 2: https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k. Respuestas ya vistas en la maqueta: O1a y O5a. Por ajustar y pasar al spec: O3c, O4c y O6c. «Por semana» (S1b, S2a): la matemática de S1b va al spec primero.
 5. El lunes 12 oct: el recordatorio `trig_01ETzjbMqttFRPWjSTF9LUAr` despierta al chat de diseño; su encargo es `docs/investigacion/2026-10-12/arranque-lunes.md`.
 6. Pase de chat: el latido de tokens (`.claude/hooks/latido-tokens.sh`) pide el pase a los 500 mil; los pasos están en `docs/ARRANQUE-CHAT-NUEVO.md`, ahora con el handoff y la auditoría de decisiones.
 7. Skills de Matt Pocock instalados en `.claude/skills/` (ver `LEEME.md` ahí). Sin probar `/handoff` en vivo.

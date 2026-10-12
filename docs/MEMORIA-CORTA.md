@@ -9,7 +9,7 @@
 
 ## Dónde estamos (10 oct)
 - **Libro de decisiones** `docs/DECISIONES.md`: fuente única de lo que espera a Wilmer. Se actualiza en el mismo turno en que él contesta, con sus palabras. Los códigos no se renumeran.
-- **Maqueta O** (Tu plata y Progreso) versión 2: https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k. Respuestas O1a, O3c, O4c, O5a, O6c (LENGUAJE 33) por aplicar el lunes.
+- **Maqueta O** (Tu plata y Progreso) versión 2: https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k. Respuestas (LENGUAJE 33): O1a y O5a ya están en la maqueta; O3c, O4c y O6c por aplicar el lunes.
 - **«Por semana»:** eligió S1b (por día, gratis) y S2a (PRO con lo gastado) (LENGUAJE 34). S1b choca con 6e9 B y con el recibo (₡1,376): spec primero. «Redondeado» en vez de «hacia abajo a la centena». S2a con cajitas, en la maqueta del PRO.
 - **Página de pendientes** con cajas de texto y barra «Copiar»: https://claude.ai/artifact/1RhHXg8HNn2xSGNs8Tb6AW. **No volver a publicarla sin avisarle y esperar su «dale».** Las contestadas no se borran: quedan plegadas.
 - **W23** (raya bajo el monto del recorrido): parche y prueba en `docs/investigacion/2026-10-10/w23-raya-recorrido/`; en la v7.60 la raya solo sale con una forma guardada vieja. Wilmer (10 oct): «maqueta, la raya se va con la etiqueta»: queda «Esto pagás al mes» sin raya. El parche se le pasa al otro chat; en la maqueta O, el lunes, poner esa etiqueta.

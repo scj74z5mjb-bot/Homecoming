@@ -1731,5 +1731,5 @@ Lo que se desprende de esta parte. Complementa lo que ya dice `CLAUDE.md`.
 
 ## Hueco 3–11 oct (declarado el 12 oct)
 - En esta rama no hay entradas de día para el 3 al 11 oct. La otra rama (`claude/dreamy-faraday-wt46rh`) tiene el 8 oct (v7.60). Ninguna de las dos tiene el registro crudo del chat: no se sube a git (regla de Wilmer).
-- Lo que sí quedó escrito de esos días: `docs/ESTADO.md` sección 5 (viñetas del 6 al 9 oct, con palabras de Wilmer), `docs/DECISIONES.md` (respuestas del 10 oct con sus palabras), `docs/MEMORIA-CORTA.md` (11 oct), `docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md` y los informes de `docs/investigacion/2026-10-05` a `2026-10-12`.
+- Lo que sí quedó escrito de esos días: `docs/ESTADO.md` sección 5 (viñetas del 6 al 8 oct, y el 9 oct en la sección 4, con palabras de Wilmer), `docs/DECISIONES.md` (respuestas del 10 oct con sus palabras), `docs/MEMORIA-CORTA.md` (11 oct), `docs/mensajes-wilmer/2026-10-10-respuestas-pendientes.md` y los informes de `docs/investigacion/2026-10-05` a `2026-10-12`.
 - No se reconstruyó la bitácora de esos días: sin el registro del chat sería inventar. Lo que Wilmer dijo y no llegó a ninguno de esos archivos no se puede recuperar. Desde ahora, el handoff de cada pase incluye una auditoría de sus decisiones contra el libro (`docs/ARRANQUE-CHAT-NUEVO.md`, paso 2b).
