@@ -72,3 +72,6 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer: «si escojo el 2 cuanto gastaría en promedio? hay forma de minimizar el gasto? … El 1 me suena … La 1 me permitiría tenerte como orquestrador?». Después: «sí, la 1, dejala así, le indiqué a los otros dos, diseño y app, que te informaran cualquier notificación, lo van a hacer de ahora en adelante».
 - Queda: los chats no esperan a Tablero; antes de empezar algo leen el mapa y los avisos de Tablero y avisan «para: Tablero» lo que empiezan y cualquier notificación. Tablero los lee en cada mensaje de Wilmer (hook) y cada noche. Si se escapan choques, se agrega la revisión por hora con el modelo rápido en un chat chico.
 
+## 12 oct 2026, 4:11 p. m. · los avisos para Wilmer pasan por Tablero (dicho en App y Diseño; avisos A011 y D006, leídos a las 4:17 p. m.)
+- Wilmer en App y en Diseño: «avisame cuando termines en tablero entonces. unifiquemos avisos ahí». App y Diseño mandan «para: Tablero» cada «terminé», «necesito una letra» o «algo falló»; Tablero se lo muestra a Wilmer (en el kanban cuando exista).
+
