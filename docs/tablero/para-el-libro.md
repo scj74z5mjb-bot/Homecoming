@@ -44,3 +44,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Probado: `ListAgents` no ve a App ni a Diseño. Un Routine atado a otro chat (`persistent_session_id` y `fire_trigger`) no entregó el mensaje en varios minutos (prueba con el chat de dudas; Routine desactivado, no borrado).
 - Propuesta: un buzón en git (`docs/tablero/avisos.md`) que el hook de cada chat muestra al abrir y en cada mensaje; lo urgente, por Routine, si funciona.
 - Wilmer: «cuanto dura con buzon y urgentes? y tengo que estar vigilando los que no son urgentes o como lo solucionariamos?» y, sobre cómo llega el pedido del hook: «es mínimo el gasto, prefiero que lo automaticemos, el error humano se reduce».
+
+## 12 oct 2026, 1:15 p. m. · el kanban y el inglés (ventanita)
+- **Kanban.** El pedido llegó por App (`docs/investigacion/2026-10-12/mensaje-para-tablero.md` de su rama), con sus palabras: «así me dan lo que necesiten que revise en orden, bien bonito, decile a tablero que hasta funciona hacerlo tipo kanban, bello bello y económico de tokens». Pregunta: ¿un kanban para todo (los tres chats ponen tarjetas y contestás con una letra en la tarjeta; «Tu turno» deja de publicar tandas), solo para ver, o primero el tablero de antes? Wilmer: «Un kanban para todo (Recomendado)».
+- **Quién revisa el inglés** (mapa, paso 10). Wilmer: «alguien que conozco y aparte pongamos [un modelo]? decide» (nombró dos modelos; aquí no van nombres). Tablero decidió: primero una pasada con el modelo grande (el inglés pide criterio, W53) y después la persona, sobre lo ya limpio. Falta el nombre de la persona.
+- **Cuándo.** Wilmer: «Una vez, al final (Recomendado)»: cuando la v7.74 esté lista y antes del ensayo.
