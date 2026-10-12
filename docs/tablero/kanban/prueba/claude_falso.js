@@ -19,7 +19,7 @@
  * Configuración, antes de la página:  window.__CFG = {modo, codigo, can, portapapeles, ls, snap, get, poll}
  *  modo:  ok | nulo | falla | lectura | lento | sinclaude
  *  codigo (modo falla): code con que rechaza set(); por omisión "unavailable"
- *  can: true | false | null  (respuesta de user.can("data.write")); lectura implica false
+ *  can: true | false | null | "cuelga"  (respuesta de user.can("data.write")); lectura implica false; cuelga: can() nunca contesta
  *  portapapeles: ok | rechaza | ausente
  *  ls: "lanza" hace que localStorage lance SecurityError
  *  snap: ok | error (cada suscripción muere con «revoked») | mudo (nunca entrega) | cache-vacio
@@ -248,6 +248,7 @@
     canEdit: function () { return Promise.resolve(true); },
     can: function (nombre) {
       if (typeof nombre !== 'string') { return Promise.resolve(false); }
+      if (cfg.can === 'cuelga') { return new Promise(function () {}); }
       if (modo === 'lectura' || cfg.can === false) { return Promise.resolve(false); }
       if (cfg.can === null) { return Promise.resolve(null); }
       return Promise.resolve(true);

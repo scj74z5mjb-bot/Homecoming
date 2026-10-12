@@ -2,11 +2,14 @@
 """Mete tarjetas.json dentro de plantilla.html (como copia) y escribe index.html.
 
 Uso:
-    python3 armar.py                                   # tarjetas.json + plantilla.html -> index.html
+    python3 armar.py                                   # tarjetas.json + plantilla.html -> index.html (para las pruebas)
     python3 armar.py --datos otro.json --salida /ruta/otro.html   # para pruebas
+    python3 armar.py --real                            # tarjetas-real.json + plantilla.html -> publicar.html (lo que se publica)
 
 Se puede correr las veces que haga falta: con los mismos archivos da el mismo index.html.
 La copia es lo que la página muestra hasta que llega la base y cuando la base no está.
+Con --real, armar se detiene si en la copia queda algo de ejemplo (la palabra «Ejemplo» en el título o el
+contexto de una tarjeta, o una foto /_blob/ejemplo…): lo de ejemplo es para probar, no para publicar.
 """
 import argparse
 import json
@@ -110,6 +113,31 @@ def revisar(datos):
         raise SystemExit("tarjetas.json no sirve:\n  - " + "\n  - ".join(errores))
 
 
+PALABRA_EJEMPLO = re.compile(r"\bejemplo\b", re.I)
+POR_EJEMPLO = re.compile(r"\bpor\s+ejemplo\b", re.I)
+
+
+def dice_ejemplo(v):
+    """«Ejemplo ·», «Tarjeta de ejemplo». La frase «por ejemplo» es castellano normal y no cuenta."""
+    return isinstance(v, str) and PALABRA_EJEMPLO.search(POR_EJEMPLO.sub("", v)) is not None
+
+
+def revisar_real(datos):
+    """Para --real: la copia que se publica no puede traer tarjetas de ejemplo."""
+    errores = []
+    for i, t in enumerate(datos.get("tarjetas", [])):
+        donde = f"tarjetas[{i}] «{t.get('id')}»"
+        for campo in ("titulo", "contexto"):
+            if dice_ejemplo(t.get(campo)):
+                errores.append(f"{donde}.{campo} dice «Ejemplo»")
+        for f in t.get("fotos", []):
+            src = f.get("src")
+            if isinstance(src, str) and src.startswith("/_blob/ejemplo"):
+                errores.append(f"{donde}: la foto {src} es de ejemplo (no existe en el Artifact)")
+    if errores:
+        raise SystemExit("--real: la copia que se publica trae datos de ejemplo:\n  - " + "\n  - ".join(errores))
+
+
 def compactar(html):
     """Quita sangrías, líneas vacías y comentarios. Solo cosas seguras:
     - comentarios /* ... */ (en el CSS y en el JS de la plantilla ninguno está dentro de un texto);
@@ -126,9 +154,11 @@ def compactar(html):
     return "\n".join(lineas) + "\n"
 
 
-def armar(datos_ruta, plantilla_ruta, salida_ruta):
+def armar(datos_ruta, plantilla_ruta, salida_ruta, real=False):
     datos = json.loads(Path(datos_ruta).read_text(encoding="utf-8"))
     revisar(datos)
+    if real:
+        revisar_real(datos)
     plantilla = Path(plantilla_ruta).read_text(encoding="utf-8")
     if compactar(plantilla).count(MARCADOR) != 1:
         raise SystemExit(f"la plantilla tiene que tener {MARCADOR} una sola vez (tiene {plantilla.count(MARCADOR)})")
@@ -148,12 +178,15 @@ def armar(datos_ruta, plantilla_ruta, salida_ruta):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--datos", default=str(AQUI / "tarjetas.json"))
+    ap.add_argument("--datos", default=None, help="por omisión tarjetas.json (con --real, tarjetas-real.json)")
     ap.add_argument("--plantilla", default=str(AQUI / "plantilla.html"))
-    ap.add_argument("--salida", default=str(AQUI / "index.html"))
+    ap.add_argument("--salida", default=None, help="por omisión index.html (con --real, publicar.html)")
+    ap.add_argument("--real", action="store_true", help="la página que se publica: se detiene si la copia trae algo de ejemplo")
     a = ap.parse_args()
-    html = armar(a.datos, a.plantilla, a.salida)
-    print(f"{a.salida}: {len(html.encode('utf-8')) / 1024:.1f} KB")
+    datos = a.datos or str(AQUI / ("tarjetas-real.json" if a.real else "tarjetas.json"))
+    salida = a.salida or str(AQUI / ("publicar.html" if a.real else "index.html"))
+    html = armar(datos, a.plantilla, salida, real=a.real)
+    print(f"{salida}: {len(html.encode('utf-8')) / 1024:.1f} KB")
 
 
 if __name__ == "__main__":

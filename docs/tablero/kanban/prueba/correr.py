@@ -15,6 +15,7 @@ import json
 import os
 import random
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -165,11 +166,12 @@ def hacer_handler(est):
 
 
 class Corredor:
-    def __init__(self, pw, index_ruta, armar_ruta=None, plantilla_ruta=None):
+    def __init__(self, pw, index_ruta, armar_ruta=None, plantilla_ruta=None, publicar_ruta=None):
         self.est = Estado(index_ruta)
         self.armar_ruta = armar_ruta or (RAIZ / "armar.py")
         self.plantilla_ruta = Path(plantilla_ruta or (RAIZ / "plantilla.html"))
         self.index_ruta = Path(index_ruta)
+        self.publicar_ruta = Path(publicar_ruta or (RAIZ / "publicar.html"))
         for _ in range(100):
             self.puerto = random.randint(20000, 60000)
             try:
@@ -465,7 +467,7 @@ def k01(R):
     p.fin()
 
 
-@caso("K02-tocar-letra-escribe", "tocar A escribe {letra, nota, fecha, titulo} en respuestas/{id} y marca el botón")
+@caso("K02-tocar-letra-escribe", "tocar A escribe {letra, nota, fecha, titulo, chat} en respuestas/{id} y marca el botón")
 def k02(R):
     sembrar(R)
     p = abrir(R)
@@ -476,12 +478,26 @@ def k02(R):
     assert d is not None, "no se escribió el documento"
     assert d["letra"] == "A" and d["nota"] == "" and d["titulo"] == POR_ID[ID_GUARDAR]["titulo"], d
     assert re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}", d["fecha"]), d
-    assert set(d) == {"letra", "nota", "fecha", "titulo"}, d
+    assert set(d) == {"letra", "nota", "fecha", "titulo", "chat"}, d
+    assert d["chat"] == POR_ID[ID_GUARDAR]["chat"] == "App", d
     assert presionado(p, ID_GUARDAR, "A") == "true" and presionado(p, ID_GUARDAR, "B") == "false"
     assert re.match(r"^Guardada · \d\d:\d\d$", guardado(p, ID_GUARDAR)), guardado(p, ID_GUARDAR)
     assert len(p.log()["intentos"]) == 1
     assert "respuestas/" + ID_PRUEBA not in R.db
     assert linea_estado(p) == TXT_OK
+    # Cada respuesta lleva el chat de su tarjeta: así cada chat pide solo las suyas (where chat == «App»).
+    boton(p, ID_PRUEBA, "A").click()
+    esperar_guardada(p, ID_PRUEBA)
+    boton(p, ID_ENLACE, "B").click()
+    esperar_guardada(p, ID_ENLACE)
+    nota(p, ID_SIN).fill("Leído.")
+    tarjeta(p, ID_SIN).get_by_role("button", name="Guardar nota").click()
+    esperar_guardada(p, ID_SIN)
+    por_chat = {}
+    for k, v in R.db.items():
+        if k.startswith("respuestas/"):
+            por_chat.setdefault(v["chat"], []).append(k[len("respuestas/"):])
+    assert {c: sorted(v) for c, v in por_chat.items()} == {"App": sorted([ID_GUARDAR, ID_SIN]), "Tablero": [ID_PRUEBA], "Diseño": [ID_ENLACE]}, por_chat
     p.fin()
 
 
@@ -897,6 +913,10 @@ def k17(R):
         x.fin()
 
 
+def es_iso_utc(v):
+    return isinstance(v, str) and re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", v) is not None
+
+
 def leer_css(html):
     return re.search(r"<style>(.*?)</style>", html, re.S).group(1)
 
@@ -919,7 +939,7 @@ def variables(txt):
     return dict(re.findall(r"(--[a-z-]+):\s*([^;]+);", txt))
 
 
-ENTREGABLES = ["plantilla.html", "index.html", "armar.py", "tarjetas.json", "FORMATO.md", "LEEME.md",
+ENTREGABLES = ["plantilla.html", "index.html", "publicar.html", "armar.py", "tarjetas.json", "tarjetas-real.json", "FORMATO.md", "LEEME.md",
                "prueba/correr.py", "prueba/claude_falso.js"]
 
 
@@ -1011,6 +1031,53 @@ def k19(R):
             assert "no sirve" in str(e), (nombre, str(e))
         else:
             raise AssertionError(f"armar aceptó: {nombre}")
+    # --real: lo que se publica no puede traer nada de ejemplo, y publicar.html está al día.
+    real = json.loads((RAIZ / "tarjetas-real.json").read_text(encoding="utf-8"))
+    assert real["tarjetas"] == [], "la copia que se publica no lleva tarjetas: las siembra el chat Tablero en la base"
+    versiones = [(v["v"], v["estado"]) for v in real["meta"]["camino"]["versiones"]]
+    assert [v for v, e in versiones if e == "en-curso"] == ["v7.60"] and [v for v, e in versiones if e == "flexible"] == ["v7.73"], versiones
+    assert all(e == "falta" for v, e in versiones if v not in ("v7.60", "v7.73")) and versiones[-1][0] == "Beta" and len(versiones) == 15, versiones
+    assert len(real["meta"]["chats"]["chats"]) == 4 and real["meta"]["tablero"]["choque"] == ""
+    assert es_iso_utc(real["meta"]["tablero"]["fecha"]), real["meta"]["tablero"]["fecha"]
+    h_real = m.armar(RAIZ / "tarjetas-real.json", R.plantilla_ruta, tmp / "real.html", real=True)
+    publicada = R.publicar_ruta.read_text(encoding="utf-8")
+    assert h_real == publicada, "publicar.html no está al día: corré python3 armar.py --real"
+    assert len(publicada.encode("utf-8")) < 60 * 1024 and publicada.startswith("<title>Tablero de Homecoming</title>\n<style>")
+    copia_real = re.search(r'<script type="application/json" id="copia">(.*?)</script>', publicada, re.S).group(1)
+    assert json.loads(copia_real)["tarjetas"] == [] and "jemplo" not in copia_real, "la copia que se publica no trae ejemplos"
+    assert not re.search(r"[A-Za-z_\])]\?\.[A-Za-z_\[(]|\?\?|\(\?<", publicada.replace(copia_real, "")), "sin ?., ?? ni lookbehind"
+    bien = json.loads(json.dumps(real))
+    bien["tarjetas"] = [tarjeta_nueva("app-real-uno", titulo="Una pregunta de verdad", contexto="Mirá esto, por ejemplo, y decime.",
+                                     fotos=[{"src": "/_blob/0123456789abcdef0123456789abcdef", "pie": "Así se ve."}])]
+    (tmp / "bien.json").write_text(json.dumps(bien, ensure_ascii=False), encoding="utf-8")
+    m.armar(tmp / "bien.json", R.plantilla_ruta, tmp / "bien.html", real=True)     # «por ejemplo» es castellano normal
+    de_ejemplo = {
+        "«Ejemplo» en el título": lambda x: x["tarjetas"][0].__setitem__("titulo", "Ejemplo · otra pregunta"),
+        "«ejemplo» en el contexto": lambda x: x["tarjetas"][0].__setitem__("contexto", "Tarjeta de ejemplo."),
+        "foto /_blob/ejemplo": lambda x: x["tarjetas"][0]["fotos"][0].__setitem__("src", "/_blob/ejemplo-pegar-antes"),
+    }
+    for nombre, romper in de_ejemplo.items():
+        x = json.loads(json.dumps(bien))
+        romper(x)
+        (tmp / "ej.json").write_text(json.dumps(x, ensure_ascii=False), encoding="utf-8")
+        m.armar(tmp / "ej.json", R.plantilla_ruta, tmp / "ej.html")                # sin --real, para probar, se arma
+        try:
+            m.armar(tmp / "ej.json", R.plantilla_ruta, tmp / "ej-real.html", real=True)
+        except SystemExit as e:
+            assert "ejemplo" in str(e).lower(), (nombre, str(e))
+        else:
+            raise AssertionError(f"armar --real aceptó: {nombre}")
+    try:
+        m.armar(RAIZ / "tarjetas.json", R.plantilla_ruta, tmp / "ej-real.html", real=True)
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("armar --real aceptó tarjetas.json, que son todas de ejemplo")
+    salida_cli = tmp / "cli.html"
+    salida_cli.unlink(missing_ok=True)
+    cli = subprocess.run([sys.executable, str(R.armar_ruta), "--real", "--datos", str(RAIZ / "tarjetas.json"),
+                          "--plantilla", str(R.plantilla_ruta), "--salida", str(salida_cli)], capture_output=True, text=True)
+    assert cli.returncode != 0 and "ejemplo" in (cli.stderr + cli.stdout).lower() and not salida_cli.exists(), (cli.returncode, cli.stderr[:200])
     grande = json.loads(json.dumps(DATOS))
     grande["tarjetas"] = [dict(DATOS["tarjetas"][0], id=f"app-relleno-{i}", contexto="x" * 900) for i in range(80)]
     (tmp / "grande.json").write_text(json.dumps(grande, ensure_ascii=False), encoding="utf-8")
@@ -1488,6 +1555,106 @@ def k35(R):
     s.fin()
 
 
+TOKENS_LARGOS = {
+    "url": "https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k",
+    "ruta": "docs/tablero/kanban/prueba/claude_falso.js",
+    "300 letras": "abcdefghij" * 30,
+    "300 W (las letras más anchas)": "W" * 300,
+}
+
+
+def tarjeta_larga(tid, columna, tok):
+    """Una tarjeta con la misma palabra larga (sin espacios) en cada campo de texto."""
+    return tarjeta_nueva(
+        tid, columna=columna, orden=1, titulo=tok, contexto=tok, pregunta=tok, version=tok, codigo=tok,
+        opciones=[{"letra": "A", "texto": tok, "recomendada": True, "porque": tok}, {"letra": "B", "texto": "Usar " + tok + " aquí"}],
+        ejemplos=[{"escribis": tok, "queda": tok, "nota": tok}],
+        fotos=[{"src": "/_blob/foto-larga", "pie": tok}],
+        enlace={"url": "https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k", "texto": tok})
+
+
+@caso("K36-textos-largos-sin-espacios", "una URL, una ruta o 300 letras seguidas en cualquier campo de texto no ensanchan la página (320, 390 y 1000 px)")
+def k36(R):
+    for nombre, tok in TOKENS_LARGOS.items():
+        R.reset()
+        sembrar(R, choque=tok)
+        R.db["meta/chats"] = {"chats": [{"titulo": tok, "para": tok}]}
+        R.db["meta/camino"] = {"versiones": [{"v": tok, "nombre": tok, "estado": "en-curso"}, {"v": "v7.99", "nombre": tok, "estado": "falta"}]}
+        for i, col in enumerate(COLUMNAS):
+            R.db[f"tarjetas/app-larga-{i}"] = tarjeta_larga(f"app-larga-{i}", col, tok)
+        for ancho in (320, 390, 1000):
+            p = abrir(R, ancho=ancho, alto=800, portapapeles="rechaza", permitir=["Failed to load resource"])
+            cargar_fotos(p)
+            for col in (COLUMNAS if ancho < 900 else [None]):
+                if col:
+                    ir_a(p, col)
+                try:
+                    r = medir_desborde(p, ancho)
+                except AssertionError as e:
+                    raise AssertionError(f"{nombre} a {ancho} px ({col or 'las cuatro columnas'}): {e}")
+                assert r["sw"] <= ancho, (nombre, ancho, r)
+            p.fin()
+            R.cerrar_contextos()
+
+
+@caso("K37-espacios-sin-fin", "100 000 espacios en medio de un contexto y de una nota no congelan la página: abre en menos de 2 s")
+def k37(R):
+    sembrar(R)
+    raro = "a" + " " * 100000 + "b"
+    R.db["tarjetas/app-espacios"] = tarjeta_nueva("app-espacios", orden=1, contexto=raro)
+    R.db["respuestas/app-espacios"] = {"letra": "A", "nota": raro, "fecha": "2026-10-12T20:00:00.000Z", "titulo": "x"}
+    t0 = time.time()
+    p = abrir(R, esperar=False)
+    p.page.wait_for_function("() => document.getElementById('estado-guardado').dataset.estado === 'ok'", timeout=90000)
+    p.page.wait_for_selector('article[data-id="app-espacios"]', timeout=90000)
+    dt = time.time() - t0
+    assert dt < 2, f"abrir con 100 000 espacios tardó {dt:.1f} s"
+    assert presionado(p, "app-espacios", "A") == "true"
+    assert len(tarjeta(p, "app-espacios").locator(".contexto").text_content()) <= 1500
+    assert len(nota(p, "app-espacios").input_value()) <= 2000
+    p.fin()
+
+
+@caso("K38-can-que-no-contesta", "user.can() que nunca contesta: no queda «Conectando…» ni «Guardando…» para siempre; sigue como si diera null y escribe")
+def k38(R):
+    sembrar(R)
+    p = abrir(R, can="cuelga", esperar=False)
+    p.page.wait_for_selector("article.tarjeta")
+    assert linea_estado(p) == "Conectando…"
+    boton(p, ID_GUARDAR, "A").click()
+    assert guardado(p, ID_GUARDAR) == "Guardando…"
+    p.page.wait_for_function(
+        "id => { const n = document.querySelector('article[data-id=\"' + id + '\"] .guardado'); return n && (n.dataset.fase === 'ok' || n.dataset.fase === 'falla'); }",
+        arg=ID_GUARDAR, timeout=14000)
+    assert guardado(p, ID_GUARDAR).startswith("Guardada"), guardado(p, ID_GUARDAR)
+    assert R.db["respuestas/" + ID_GUARDAR]["letra"] == "A", "tras el tope intentó escribir como si can() diera null"
+    assert linea_estado(p) == TXT_OK, linea_estado(p)
+    esperar_fuente(p, "base")
+    p.fin()
+
+
+@caso("K39-respuesta-de-tarjeta-que-ya-no-esta", "una respuesta sin subir de una tarjeta que ya no está se sube con su título y su chat")
+def k39(R):
+    p = abrir(R, modo="nulo")
+    boton(p, ID_GUARDAR, "A").click()
+    g = ls_leer(p)[ID_GUARDAR]
+    assert g["subido"] is False and g["chat"] == "App", g
+    sin = json.loads(json.dumps(DATOS))
+    sin["tarjetas"] = [t for t in sin["tarjetas"] if t["id"] != ID_GUARDAR]
+    destino = AQUI / "xss"
+    destino.mkdir(exist_ok=True)
+    (destino / "sin-tarjeta.json").write_text(json.dumps(sin, ensure_ascii=False), encoding="utf-8")
+    cargar_armar(R.armar_ruta).armar(destino / "sin-tarjeta.json", R.plantilla_ruta, destino / "sin-tarjeta.html")
+    R.est.paginas["/sin"] = SKELETON_ARRIBA + (destino / "sin-tarjeta.html").read_text(encoding="utf-8") + SKELETON_ABAJO
+    sembrar(R, sin)
+    q = abrir(R, modo="ok", ctx=p.ctx, ruta="/sin")
+    q.page.wait_for_function("id => !!window.__fake.log.escrituras.find(e => e.path === 'respuestas/' + id)", arg=ID_GUARDAR)
+    d = R.db["respuestas/" + ID_GUARDAR]
+    assert d["letra"] == "A" and d["chat"] == "App" and d["titulo"] == POR_ID[ID_GUARDAR]["titulo"], d
+    assert q.page.locator(f'article[data-id="{ID_GUARDAR}"]').count() == 0
+    p.fin(); q.fin()
+
+
 # --------------------------------------------------------------------------- sabotajes
 def reemplazar(html, viejo, nuevo, veces=1):
     assert html.count(viejo) == veces, f"el texto a sabotear aparece {html.count(viejo)} veces (esperaba {veces}): {viejo[:70]!r}"
@@ -1507,7 +1674,7 @@ def varios(*fs):
 
 
 SABOTAJES = [
-    ("S01", "no escribe en la base (finge que guardó)", r("await escribirDoc(ref, { letra: snap.letra, nota: snap.nota, fecha: snap.fecha, titulo: titulo });", "await Promise.resolve();"), ["K02", "K03", "K04", "K14", "K17"]),
+    ("S01", "no escribe en la base (finge que guardó)", r("await escribirDoc(ref, { letra: snap.letra, nota: snap.nota, fecha: snap.fecha, titulo: titulo, chat: chat });", "await Promise.resolve();"), ["K02", "K03", "K04", "K14", "K17"]),
     ("S02", "textos con innerHTML", r("{ n.textContent = texto; }", "{ n.innerHTML = texto; }"), ["K11", "K29"]),
     ("S03", "localStorage sin try/catch", varios(r("} catch (x) { return {}; }", "} catch (x) { throw x; }"), r("} catch (x) { /* sin almacenamiento: el respaldo sigue con lo que hay en pantalla */ }", "} catch (x) { throw x; }")), ["K16"]),
     ("S04", "no guarda la copia local", r("localStorage.setItem(LS_CLAVE, JSON.stringify(o));", "void o;"), ["K06", "K17"]),
@@ -1567,7 +1734,22 @@ SABOTAJES = [
     ("S58", "el camino dibuja igual los cuatro estados", r('.parada[data-estado="flexible"] .mk { border-style: dashed; }', ""), ["K31"]),
     ("S59", "sin tope de tiempo para el visor", r("return Promise.race([p, pausa(TOPE_MS).then(function () { throw { code: 'tope', message: 'sin respuesta' }; })]);", "return p;"), ["K35"]),
     ("S60", "si no pudo leer las respuestas, no sube lo pendiente", r("Object.keys(est).forEach(function (id) { var e = est[id]; if ((e.letra || e.nota) && !e.subido) { e.sucio = true; } });", ""), ["K35"]),
+    ("S61", "las reglas de B1: la opción con texto largo sin espacios no se parte ni se acota", varios(r(".opt-linea { display: block; line-height: 1.35; overflow-wrap: break-word; word-break: break-word; }", ".opt-linea { display: block; line-height: 1.35; }"), r(".opciones { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }", ".opciones { display: grid; gap: 12px; }")), ["K36"]),
+    ("S62", "versión y código no cortan palabras largas", r("font-variant-numeric: tabular-nums; overflow-wrap: break-word; word-break: break-word; }", "font-variant-numeric: tabular-nums; }"), ["K36"]),
+    ("S63", "títulos, contexto, pregunta, porqué, pies y enlaces no cortan palabras largas", r("p, li, h1, h2, h3, figcaption, a { overflow-wrap: break-word; word-break: break-word; }", "p, li, h1, h2, h3, figcaption, a { }"), ["K36"]),
+    ("S64", "recorte con expresión regular cuadrática (corto y limpiarNota)", varios(r("var t = v.trim();", "var t = v.replace(/^\\s+|\\s+$/g, '');"), r("return (typeof t === 'string' ? t : '').trim().slice(0, MAX_NOTA);", "return (typeof t === 'string' ? t : '').replace(/^\\s+|\\s+$/g, '').slice(0, MAX_NOTA);")), ["K37"]),
+    ("S65", "user.can() sin tope de tiempo", r("puede = await conTope(user.can('data.write'));", "puede = await user.can('data.write');"), ["K38"]),
+    ("S66", "armar --real no revisa los ejemplos", None, ["K19"]),
+    ("S67", "la página no escribe el chat en la respuesta", r("titulo: titulo, chat: chat });", "titulo: titulo });"), ["K02", "K39"]),
+    ("S68", "una respuesta de una tarjeta que ya no está sale sin chat", r("var chat = porId[e.id] ? porId[e.id].chat : e.chat;", "var chat = porId[e.id] ? porId[e.id].chat : '';"), ["K39"]),
+    ("S69", "el chat no se guarda en la copia local", r("titulo: e.titulo, chat: e.chat, subido: e.subido };", "titulo: e.titulo, subido: e.subido };"), ["K39"]),
 ]
+
+# Sabotajes que no tocan la plantilla sino armar.py (fn = None): cada uno recibe el texto de armar.py.
+SABOTAJES_ARMAR = {
+    "S23": lambda fuente: reemplazar(fuente, 'texto_json = texto_json.replace("<", "\\\\u003c")\n    assert "</" not in texto_json and "<!--" not in texto_json', "pass"),
+    "S66": lambda fuente: reemplazar(fuente, "    if real:\n        revisar_real(datos)\n", ""),
+}
 
 
 # --------------------------------------------------------------------------- ejecución
@@ -1637,16 +1819,18 @@ def main():
                 plantilla = carpeta / "plantilla.html"
                 armar_ruta = RAIZ / "armar.py"
                 texto_plantilla = (RAIZ / "plantilla.html").read_text(encoding="utf-8")
-                if sid == "S23":      # el que se sabotea es armar.py: sin escapar «<»
+                if fn is None:        # el que se sabotea es armar.py (S23: sin escapar «<»; S66: sin revisar --real)
                     fuente = (RAIZ / "armar.py").read_text(encoding="utf-8")
                     armar_ruta = carpeta / "armar.py"
-                    armar_ruta.write_text(reemplazar(fuente, 'texto_json = texto_json.replace("<", "\\\\u003c")\n    assert "</" not in texto_json and "<!--" not in texto_json', "pass"), encoding="utf-8")
+                    armar_ruta.write_text(SABOTAJES_ARMAR[sid](fuente), encoding="utf-8")
                 else:
                     texto_plantilla = fn(texto_plantilla)
                 plantilla.write_text(texto_plantilla, encoding="utf-8")
                 index_saboteado = carpeta / "index.html"
                 cargar_armar(armar_ruta).armar(RAIZ / "tarjetas.json", plantilla, index_saboteado)
-                R = Corredor(pw, index_saboteado, armar_ruta, plantilla)
+                publicar_saboteado = carpeta / "publicar.html"
+                cargar_armar(armar_ruta).armar(RAIZ / "tarjetas-real.json", plantilla, publicar_saboteado, real=True)
+                R = Corredor(pw, index_saboteado, armar_ruta, plantilla, publicar_saboteado)
                 try:
                     res = ejecutar(R, casos)
                 finally:

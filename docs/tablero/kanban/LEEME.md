@@ -7,11 +7,13 @@ Una sola página donde los tres chats (App, Diseño y Tablero) ponen tarjetas y 
 | Archivo | Para qué |
 |---|---|
 | `plantilla.html` | La página, legible, con `__COPIA__` donde va la copia. Es la fuente: los cambios se hacen aquí. |
-| `armar.py` | Revisa `tarjetas.json`, compacta la plantilla (sin sangrías ni comentarios) y escribe `index.html` con la copia adentro. Repetible. |
-| `index.html` | La página armada (52 KB). Es lo que se publica. Tope: 60 KB (`armar.py` se detiene si lo pasa). |
+| `armar.py` | Revisa los datos, compacta la plantilla (sin sangrías ni comentarios) y escribe la página con la copia adentro. Repetible. Con `--real` se detiene si la copia trae algo de ejemplo. |
+| `index.html` | La página armada con los datos de ejemplo (52 KB): es la que usan las pruebas. **No se publica.** Tope: 60 KB (`armar.py` se detiene si lo pasa). |
 | `tarjetas.json` | Datos de ejemplo para probar: 9 tarjetas que dicen «Ejemplo», el camino de v7.60 a la beta (del orden de construcción del spec de App) y los chats. |
+| `tarjetas-real.json` | Lo que va en la copia que se publica: las tres `meta` reales (el camino con v7.60 en curso y v7.73 flexible, los cuatro chats, sin choque) y **ninguna tarjeta**. Las tarjetas las siembra Tablero en la base. Los títulos de los chats son los nombres reales: «Dudas de Claude Code (Wilmer)» lleva el nombre, así que `publicar.html` lo dice en esa línea (K18 revisa la plantilla y `index.html`, no la copia real). |
+| `publicar.html` | La página que se publica (48 KB), armada con `tarjetas-real.json` y `--real`. Está en git a propósito. |
 | `FORMATO.md` | Para App y Diseño: cómo se escribe, se mueve y se lee una tarjeta. |
-| `prueba/correr.py` | 35 casos (Playwright y `assert`) y 60 sabotajes. |
+| `prueba/correr.py` | 39 casos (Playwright y `assert`) y 69 sabotajes. |
 | `prueba/claude_falso.js` | El `window.claude` falso, estricto, hecho con `claude.d.ts`, `db.d.ts` y `user.d.ts` (contrato 0.2.75). |
 | `prueba/capturas/` | 390 claro, 390 oscuro, 320 claro y 1000 claro. |
 | `prueba/sabotajes-salida.txt` | La salida completa de la última corrida con copias saboteadas. |
@@ -32,19 +34,22 @@ Una sola página donde los tres chats (App, Diseño y Tablero) ponen tarjetas y 
 ## Cómo se arma
 
 ```
-python3 armar.py                                     # tarjetas.json + plantilla.html -> index.html
+python3 armar.py                                     # tarjetas.json + plantilla.html -> index.html (para las pruebas)
 python3 armar.py --datos otro.json --salida /ruta/otro.html
+python3 armar.py --real --datos tarjetas-real.json --salida publicar.html   # la página que se publica
+python3 armar.py --real                              # lo mismo: --real usa esos dos por omisión
 ```
 
 - La copia va en `<script type="application/json" id="copia">`, con cada `<` escrito `<`: un `</script>` dentro de un texto no corta el bloque.
 - `armar.py` se detiene si un id no sirve o está repetido, si no empieza con el prefijo de su chat, si una letra no es de la A a la F, si la columna, el chat o el estado del camino no existen, si una foto no empieza con `/_blob/` o `https://`, si un enlace no es `https://`, o si la página pasa de 60 KB.
-- **Antes de publicar**, el chat Tablero cambia `tarjetas.json` por las tarjetas reales (o la deja con `"tarjetas": []`) y vuelve a armar: la copia es lo que Wilmer ve si la base no contesta. Las fotos de ejemplo (`/_blob/ejemplo-…`) no existen en el Artifact: con la base caída saldrían con «La foto no cargó».
+- **`--real`** arma lo que se publica y se detiene si alguna tarjeta de la copia dice «Ejemplo» (o «ejemplo», salvo en «por ejemplo») en el título o el contexto, o si una foto empieza con `/_blob/ejemplo`: la copia es lo que Wilmer ve si la base no contesta, y esas fotos no existen en el Artifact. `tarjetas.json` se queda como está para las pruebas; con `--real` no pasa. `tarjetas-real.json` ya trae `"tarjetas": []`; si el chat Tablero le agrega tarjetas, tienen que ser reales.
+- **Cuando cambie `meta/tablero.fecha`** o el camino en la base, la copia queda vieja: se actualiza `tarjetas-real.json` y se vuelve a armar y a publicar solo si hace falta (la copia solo se ve si la base no contesta).
 
 ## Cómo se prueba
 
 ```
 export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome   # en el contenedor de la web; no hace falta playwright install
-python3 prueba/correr.py                 # 35 casos contra index.html, y las 4 capturas
+python3 prueba/correr.py                 # 39 casos contra index.html, y las 4 capturas
 python3 prueba/correr.py --solo K27 K28  # algunos casos
 python3 prueba/correr.py --sabotajes     # cada caso tiene que FALLAR con alguna copia saboteada (unos 10 minutos)
 python3 prueba/correr.py --sabotaje S32  # una sola copia saboteada
@@ -58,7 +63,7 @@ python3 prueba/correr.py --sabotaje S32  # una sola copia saboteada
 | Caso | Qué comprueba |
 |---|---|
 | K01 | Título, «Al día», camino, chats, pestañas con su número, cada tarjeta con todos sus campos, en orden; «Copiar» al final. |
-| K02–K04 | Tocar una letra escribe `{letra, nota, fecha, titulo}` en `respuestas/{id}`; recargar y otro teléfono la traen; «Guardar nota» (también en tarjetas sin pregunta). |
+| K02–K04 | Tocar una letra escribe `{letra, nota, fecha, titulo, chat}` en `respuestas/{id}` (con el chat de la tarjeta, para que cada chat pida solo las suyas); recargar y otro teléfono la traen; «Guardar nota» (también en tarjetas sin pregunta). |
 | K05 | Sin `db` (`null` o sin `window.claude`): la copia, «Copia guardada en la página, del 12 oct, 9:45 p. m. Aquí la base no está disponible.», el aviso y el texto de «Copiar». |
 | K06–K07 | Escritura rechazada: aviso, copia local, un solo reintento con `unavailable`, ninguno con otro código. |
 | K08 | Sin desplazamiento horizontal y con margen de 16 px a 320, 390 y 700, en cada pestaña. |
@@ -72,7 +77,7 @@ python3 prueba/correr.py --sabotaje S32  # una sola copia saboteada
 | K16 | `localStorage` que lanza: guarda, cambia de pestaña y copia igual. |
 | K17 | Lo que no llegó a la base se sube al reabrir; si la base es más nueva, gana la base. |
 | K18 | Contrato del visor, < 60 KB, sin `?.`, `??` ni lookbehind, tokens claro y oscuro iguales a los de la app, colores solo por tokens, sin nombres de modelos en los archivos, sin `.xlsx`, sin «Wilmer» en la página. |
-| K19 | `armar.py`: escapa `<`, es repetible, rechaza 8 clases de datos malos y lo que pasa de 60 KB; `index.html` al día. |
+| K19 | `armar.py`: escapa `<`, es repetible, rechaza 8 clases de datos malos y lo que pasa de 60 KB; `index.html` y `publicar.html` al día; `--real` acepta «por ejemplo» y rechaza «Ejemplo» en título o contexto, una foto `/_blob/ejemplo` y `tarjetas.json` entero (también desde la línea de comandos); `tarjetas-real.json` sin tarjetas y con el camino pedido. |
 | K20–K22 | 44 px, anillo de foco, `reduced-motion`. |
 | K23 | «Copiar mis respuestas (n)»: `writeText` dentro del clic; si falla, el texto seleccionado. |
 | K24 | Respuestas raras en la base (letra Z o F que la tarjeta no tiene, HTML, nota de 100 000, fecha rota): no marcan nada, no se ejecutan, y la Z no vuelve a la base al guardar una nota. |
@@ -87,15 +92,19 @@ python3 prueba/correr.py --sabotaje S32  # una sola copia saboteada
 | K33 | De día y de noche, 20 tipos de texto con contraste de 4,5:1 o más y un color por chat. |
 | K34 | El choque sale arriba, antes del camino, y se va en vivo cuando se vacía. |
 | K35 | Lectura de respuestas que rechaza o no contesta, escritura que no contesta: la página no se queda pegada (tope de 8 s) y sube lo pendiente. |
+| K36 | Una URL, una ruta o 300 letras (también 300 «W») seguidas en cada campo de texto (título, contexto, pregunta, opciones y su «porque», ejemplos, pie, texto del enlace, versión, código, choque, chats y camino), a 320, 390 y 1000 px, en las cuatro columnas: sin desplazamiento horizontal y con margen de 16 px. |
+| K37 | 100 000 espacios en medio de un contexto y de una nota: la página abre en menos de 2 s (el recorte con `/^\s+\|\s+$/` tardaba 17 s). |
+| K38 | `user.can()` que nunca contesta: la tarjeta no se queda en «Guardando…» ni arriba en «Conectando…»; pasado el tope sigue como con `null` y escribe. |
+| K39 | Una respuesta que quedó sin subir de una tarjeta que ya no está se sube con su título y su chat (los guarda la copia local). |
 
 ### Cada caso se vio fallar
 
-`--sabotajes` hace 60 copias de la plantilla con un daño cada una (y una de `armar.py`) y corre los casos que deberían romperse. Se detiene con error si algún caso nunca falla. El resultado está en `prueba/sabotajes-salida.txt`; la tabla de qué sabotaje hace fallar cada caso está al final de ese archivo.
+`--sabotajes` hace 69 copias de la plantilla con un daño cada una (y dos de `armar.py`: S23 y S66) y corre los casos que deberían romperse. Se detiene con error si algún caso nunca falla. El resultado está en `prueba/sabotajes-salida.txt`; la tabla de qué sabotaje hace fallar cada caso está al final de ese archivo.
 
 ## Cómo se publica (lo hace el chat Tablero, después de `revisor-entrega`)
 
-1. `tarjetas.json` con lo real, `python3 armar.py`, `python3 prueba/correr.py` (35 de 35).
-2. Artifact `publish` de `docs/tablero/kanban/index.html`, en un enlace nuevo, con
+1. `python3 armar.py --real` (arma `publicar.html` con `tarjetas-real.json` y se detiene si queda algo de ejemplo), `python3 armar.py` y `python3 prueba/correr.py` (39 de 39; K19 revisa que `index.html` y `publicar.html` estén al día).
+2. Artifact `publish` de `docs/tablero/kanban/publicar.html` (**no** `index.html`, que trae las tarjetas de ejemplo), en un enlace nuevo, con
    `capabilities: {"db": {}, "user": {}, "assets": {}}` e `icon: "board"`.
    - `db`: las reglas por omisión (lee quien puede abrirla; escribe Contributor o más). Wilmer es el dueño y `ArtifactData` escribe como él.
    - `user`: la página solo usa `user.can("data.write")`, que no necesita la declaración; se deja porque el encargo lo pide y no cambia nada.
@@ -113,20 +122,25 @@ python3 prueba/correr.py --sabotaje S32  # una sola copia saboteada
 - **Base vacía ≠ base caída.** Si la base contesta sin tarjetas, sale el vacío explicado («Todavía no hay tarjetas. Las ponen los chats…»), no la copia. La copia sale mientras la base no contesta, sin `db`, con error o pasados 12 s. Una primera entrega vacía «de la caché» (`fromCache`) no borra la copia.
 - **Meta que falta en la base.** Sin `meta/camino` o `meta/chats`, se quedan los de la copia. Sin `meta/tablero`, «Al día» usa la `fecha` más nueva de las tarjetas y no hay choque.
 - **Si la suscripción muere después de haber llegado**, la página se queda con lo último y lo dice («La base dejó de contestar: volvé a abrir la página para ver lo nuevo.»). No se vuelve a suscribir sola.
-- **Respuestas:** una lectura al abrir (`collection("respuestas").limit(1000).get()`), con la misma lógica de App por documento. No son en vivo: otro teléfono las ve al recargar.
+- **Respuestas:** una lectura al abrir (`collection("respuestas").limit(1000).get()`), con la misma lógica de App por documento. No son en vivo: otro teléfono las ve al recargar. Cada respuesta que escribe la página lleva también `chat` (el de la tarjeta), para que App, Diseño y Tablero lean solo las suyas con `where` (ver `FORMATO.md`).
 - **Hecho** se dibuja igual que las otras columnas (con su nota): los chats deciden qué ponen.
 - **Hora.** «Al día» en hora de Costa Rica (UTC−6, calculada sin `Intl`). «Guardada · hh:mm» en la hora del teléfono, como App. Meses abreviados con «set» (setiembre).
 - **Colores.** Cada chat con un token de la app: App `--accent`, Diseño `--apricot`, Tablero `--green` (agregué `--green`, `--green-soft` y `--line` con los valores de `app/index.html`). El camino no usa colores de chat: llena, a medias (albaricoque con borde), vacía, punteada, y el estado en palabras.
 - **Textos míos:** «Choque entre chats», «El camino a la beta», «n de m hechas · ahora: …», «Qué chat abrir», «Frena v7.61», «Tu nota (opcional)» (tarjetas sin pregunta), los vacíos de cada columna, «No te queda nada por contestar.», «Todavía no hay tarjetas…», «Buscando lo de hoy…», «Aquí la base no está disponible.», «La base no respondió.», «Tus respuestas se guardan aquí y cada chat lee las suyas.», «Abrir el enlace» (enlace sin texto). La línea de «Copiar» empieza con «Tablero de Homecoming (fecha)» en vez de «Tu turno en Homecoming».
 - **Límites:** título 200, contexto 1500, pregunta 400, opción 300, pie 300 caracteres; 8 fotos, 12 ejemplos, 60 versiones, 12 chats. La página no exige el prefijo del id (lo exige `armar.py`); acepta ids de hasta 120 caracteres con letras, números, `-` y `_`.
-- **Peso.** La plantilla legible pesa 55 KB; `armar.py` la compacta (sangrías y comentarios) y la página armada queda en 52 KB con las 9 tarjetas de ejemplo. Caben unas 10 a 15 tarjetas más en la copia antes del tope.
+- **Peso.** La plantilla legible pesa 55 KB; `armar.py` la compacta (sangrías y comentarios) y `index.html` queda en 52 KB con las 9 tarjetas de ejemplo; `publicar.html`, sin tarjetas, en 48 KB. Caben unas 10 a 15 tarjetas más en la copia antes del tope.
 
 ## No comprobado
 
 - **iPhone, Safari y el visor real de claude.ai.** Todo se probó en Chromium (Linux) con un `window.claude` falso que sigue los `.d.ts`, no el real.
 - **`onSnapshot` real:** cuándo llega la primera entrega, si la primera viene de la caché vacía, cada cuánto refresca sin tiempo real. El falso pregunta cada 120 ms.
 - **`Query.get()` real con `limit(1000)`** para leer las respuestas, y qué devuelve sin documentos.
-- **El `url` que devuelve subir una foto** con `asset: true`: la página acepta `/_blob/…` y `https://…`; no vi cuál da la herramienta. Una foto `https://` de otro sitio la bloquea el visor (CSP).
+- **Las fotos subidas:** `FORMATO.md` manda guardar `"/_blob/" + id` (lo durable según `assets.d.ts`), no el `url`. No lo vi andar en el visor real: la primera foto que se suba hay que mirarla en la página. Una foto `https://` de otro sitio la bloquea el visor (CSP).
 - **`color-mix()`** (fondo de las columnas a 900 px o más): Safari viejo lo ignora y usa `--hair`.
 - **Que los chats puedan escribir sin que Wilmer apruebe** cada `batch`: depende de los permisos de cada sesión.
-- **Revisión independiente:** la página y las pruebas las hizo el mismo agente. Falta `revisor-entrega` (regla 12), antes de mostrarla.
+- **Revisión independiente:** la página y las pruebas las hizo un agente; `revisor-entrega` la revisó una vez (a42ebce) y sus arreglos están hechos aquí (B1, A1, A3 a A6), pero esta versión no se le volvió a mostrar. Falta eso (regla 12) antes de publicar.
+- **Que el chat Tablero siembre y los demás lean con `where`:** la consulta de `FORMATO.md` (`query` con `where chat == …` y `fecha >`) sale del esquema de `ArtifactData`; no corrió contra una base real.
+
+## Pendiente (espera decisión de Wilmer)
+
+- **Una tarjeta mal escrita desaparece sin avisar (A2 de la revisión).** Si un chat escribe `chat: "Diseno"` (sin ñ), una `columna` que no existe o un `id` con punto, la página la descarta en silencio, y si son todas dice «Todavía no hay tarjetas». Arreglo posible: contar lo descartado y mostrar una línea («n tarjetas de la base no se pudieron leer: revisá chat, columna e id»). Es texto nuevo en la página: no se agregó. `FORMATO.md` ya dice qué hace que se ignore.

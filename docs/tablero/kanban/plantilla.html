@@ -185,7 +185,7 @@ p, li, h1, h2, h3, figcaption, a { overflow-wrap: break-word; word-break: break-
 .tarjeta[data-chat="dis"] .chat .punto { background: var(--apricot); box-shadow: inset 0 0 0 1px var(--text); }
 .tarjeta[data-chat="tab"] .chat { background: var(--green-soft); }
 .tarjeta[data-chat="tab"] .chat .punto { background: var(--green); }
-.datos { color: var(--muted); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.datos { color: var(--muted); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: break-word; word-break: break-word; }
 .contexto { color: var(--muted); font-size: 1rem; }
 .pregunta { font-size: 1.125rem; line-height: 1.35; }
 
@@ -211,7 +211,7 @@ p, li, h1, h2, h3, figcaption, a { overflow-wrap: break-word; word-break: break-
 .aviso-foto { padding: 10px 12px; border: 1px dashed var(--muted); border-radius: 10px; color: var(--muted); font-size: .9375rem; }
 
 /* Opciones */
-.opciones { display: grid; gap: 12px; }
+.opciones { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 .opcion { display: grid; gap: 6px; }
 .opcion-btn {
   display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 56px;
@@ -226,7 +226,7 @@ p, li, h1, h2, h3, figcaption, a { overflow-wrap: break-word; word-break: break-
   background: var(--accent-soft); color: var(--accent); transition: background-color .15s, color .15s;
 }
 .opt-texto { flex: 1; min-width: 0; display: grid; gap: 4px; padding-top: 2px; align-self: center; }
-.opt-linea { display: block; line-height: 1.35; }
+.opt-linea { display: block; line-height: 1.35; overflow-wrap: break-word; word-break: break-word; }
 .pill {
   justify-self: start; padding: 1px 10px; border-radius: 999px; font-size: .8125rem; font-weight: 700;
   background: var(--apricot); color: var(--on-apricot); line-height: 1.5;
@@ -439,7 +439,7 @@ textarea {
   /* ---------- lo que llega (de la copia o de la base) es dato, no código ---------- */
   function corto(v, max) {
     if (typeof v !== 'string') { return ''; }
-    var t = v.replace(/^\s+|\s+$/g, '');
+    var t = v.trim();
     if (t.length > max) { t = t.slice(0, max - 1).replace(/\s+$/, '') + '…'; }
     return t;
   }
@@ -553,7 +553,7 @@ textarea {
   function lsGuardar(e) {
     try {
       var o = lsLeer();
-      o[e.id] = { letra: e.letra, nota: e.nota, fecha: e.fecha, titulo: e.titulo, subido: e.subido };
+      o[e.id] = { letra: e.letra, nota: e.nota, fecha: e.fecha, titulo: e.titulo, chat: e.chat, subido: e.subido };
       localStorage.setItem(LS_CLAVE, JSON.stringify(o));
     } catch (x) { /* sin almacenamiento: el respaldo sigue con lo que hay en pantalla */ }
   }
@@ -583,7 +583,7 @@ textarea {
   var local = lsLeer();
 
   function letrasDe(t) { return t.opciones.map(function (o) { return o.letra; }); }
-  function limpiarNota(t) { return (typeof t === 'string' ? t : '').replace(/^\s+|\s+$/g, '').slice(0, MAX_NOTA); }
+  function limpiarNota(t) { return (typeof t === 'string' ? t : '').trim().slice(0, MAX_NOTA); }
   function limpiarDoc(id, d) {
     if (!d || typeof d !== 'object' || Array.isArray(d)) { return null; }
     var t = porId[id];
@@ -597,6 +597,7 @@ textarea {
       est[id] = {
         id: id, letra: d.letra, nota: d.nota, fecha: d.fecha,
         titulo: (crudo && typeof crudo.titulo === 'string') ? crudo.titulo.slice(0, 200) : '',
+        chat: (crudo && typeof crudo.chat === 'string' && tiene(CHATS, crudo.chat)) ? crudo.chat : '',
         subido: !!(crudo && crudo.subido === true),
         escrito: null,      // lo último que la base confirmó
         enVuelo: false, sucio: false,
@@ -979,6 +980,7 @@ textarea {
     e.letra = letra;
     e.nota = nota;
     e.titulo = t.titulo;
+    e.chat = t.chat;
     if (cambio) { e.fecha = new Date().toISOString(); e.subido = false; lsGuardar(e); }
     pedirGuardado(e);
   }
@@ -992,6 +994,7 @@ textarea {
     if (!contestada(t)) { fijas[id] = true; }
     e.vacio = false;
     e.titulo = t.titulo;
+    e.chat = t.chat;
     if (e.nota !== nota) { e.nota = nota; e.fecha = new Date().toISOString(); e.subido = false; lsGuardar(e); }
     pedirGuardado(e);
   }
@@ -1030,7 +1033,8 @@ textarea {
         try {
           var ref = S.db.doc(RUTA + e.id);
           var titulo = porId[e.id] ? porId[e.id].titulo : e.titulo;
-          await escribirDoc(ref, { letra: snap.letra, nota: snap.nota, fecha: snap.fecha, titulo: titulo });
+          var chat = porId[e.id] ? porId[e.id].chat : e.chat;   // para que cada chat pida solo las suyas (where chat == …)
+          await escribirDoc(ref, { letra: snap.letra, nota: snap.nota, fecha: snap.fecha, titulo: titulo, chat: chat });
           e.escrito = { letra: snap.letra, nota: snap.nota };
           e.fase = 'ok';
           e.hora = hora(snap.fecha);
@@ -1158,7 +1162,7 @@ textarea {
     if (!db) { S.fuente = 'copia-sin'; pintarCabecera(); sinGuardar(); return; }
     suscribir(db);
     var puede = null;
-    if (user) { try { puede = await user.can('data.write'); } catch (x) { puede = null; } }
+    if (user) { try { puede = await conTope(user.can('data.write')); } catch (x) { puede = null; } }   // si el visor no contesta, se intenta escribir como con null
     if (puede === false) { sinGuardar(); return; }
     S.db = db;
     await leerRespuestas(db);
