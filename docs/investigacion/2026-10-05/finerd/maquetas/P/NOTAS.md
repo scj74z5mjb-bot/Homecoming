@@ -108,6 +108,9 @@ Ninguna de estas cuentas toca `weekAmount`, `simulate`, `freeCash` ni `paydays`:
 5. **La quincena reparte por su cuenta.** Lo básico y los gastos del año van mitad y mitad, cada deuda por su día y el ahorro en la segunda (el ejemplo del informe); y «Hasta que te paguen» y S2a siguen contando hasta un solo día de pago al mes. **Recomiendo**, al pasarlo al spec, que con quincena S2a cuente hasta la próxima quincena con lo que queda de esa quincena, y que la persona pueda mover lo básico de quincena (como 6k). En la maqueta no se hizo para no tocar `paydays`.
 6. **11b: el texto de la puerta y la oferta.** El informe decía «Partir lo básico en grupos ›», pero la P no parte lo básico (eso es 8b): usé «Anotar lo que gastás ›». El precio no existe (caja punteada) y la pregunta 10 del abogado sigue abierta (¿una puerta de pago dentro de lo gratis choca con «Lo gratis alcanza»?). **Recomiendo** «Anotar lo que gastás» mientras el PRO sea esto, y nada de cobro antes del abogado. «Ver el PRO» en la maqueta prende el PRO; en la app abriría la pantalla del PRO.
 
+7. **Marca de O10 (pedida por Wilmer: «dale, armá P ya con la marca de O10»).** Las cuentas de «Por día» (gratis, O) y «Por semana» (PRO, P) son solo de maqueta y dependen de O10. La gratis divide entre los días del ciclo (30: ₡1,300) y la hoja de S2a muestra «Por día ₡1,120 (entre 19 días)», con los días que faltan. Hay dos «por día» con divisores distintos. **Pregunta:** ¿el PRO también cuenta «por día»? Y ¿con qué divisor cuenta cada uno? Va con O10 (libro), no se decide aquí.
+8. **Con el PRO, Hoy y Tu plata dicen cosas distintas.** Con ₡20,000 anotados de lo que te queda, Hoy dice «Hasta que te paguen ₡41,292» y Tu plata dice «Te queda hoy ₡21,292». **Recomiendo** que, con el PRO, Hoy use lo mismo que Tu plata («te queda hoy»). Va al spec junto con S2a.
+
 ## 7. Dónde está todo
 - Navegable (sin publicar): `scratchpad/pro/maq-P-pub/` (`index.html`, `stk/`, `icons/`; barra «Maqueta P · PRO · no es tu app»; título «Homecoming maqueta P»). Se arma con `pub/armar_pub.py`.
 - Copia de trabajo: `scratchpad/pro/maq-P/index.sinwebp.html` (sin la línea WEBP) y `scratchpad/pro/maq-P/app/index.html` (con ella; `pub/guiones/armar_app.py`).
@@ -130,3 +133,15 @@ A 390 px, día y noche (`-dia`, `-noche`), con el ejemplo del PRO; miradas una p
 - **No aplicaban:** `artifact-capabilities` (la navegable no se publica ni guarda nada fuera del navegador), `artifact-diagramming` (no hay diagrama), `docx`, `pptx`, `xlsx`, `pdf`, `theme-factory` (la app ya tiene sus tokens) y los demás.
 
 **No comprobado en: iPhone, Safari de iOS, visor de claude.ai.**
+
+## 10. Revisión independiente (12 oct, `revisor-entrega`) y lo que cambia de lo que elegiste
+- **Veredicto:** «se puede entregar diciendo «P es la versión corta del PRO»». La matemática se comprobó con un modelo aparte del revisor, que no leyó el JS: 200 escenarios al azar (1, 3, 6, 7, 8, 19 y 31 días; ₡ y $; lo que te queda ≤ 0; justo en el millar). Salió **0 distintos**, y con el doble conteo de lo básico a propósito, **98 de 200 distintos**. «PRO apagado = O»: `p-igual.py` 260 de 260 (con `--romper`, 144 distintos); `p-func.py` 43 de 43; `p-s2a.py` 40 de 40. La P armada con el parche da md5 `1179a92a…` y `ed_p.py` reproduce el mismo.
+- **Lo que P hace distinto de lo que Wilmer vio en la página** (`presupuesto-rediseno/pagina/mockups.js` y `decisiones.json`). Lo dice la revisión; no lo decidió Wilmer:
+  - **11b** es «11a más una puerta». P no tiene la fila «Presupuesto PRO ›» de Ajustes (11a): solo la puerta en «Lo básico».
+  - **10b:** en la página, la barra mostraba qué parte de lo que entra se va en cada grupo, con el % chico al lado. En P la barra pinta lo gastado contra lo planeado, sin %.
+  - **9b:** en la página era una pestaña «Quincenas» dentro del PRO (₡800,000 y ₡650,000, la segunda no alcanza). En P es una tarjeta debajo de «Tu mes» (₡700,000 y ₡750,000, la primera no alcanza), y se prende con una pregunta nueva en la hoja del ingreso, «¿Cada cuánto te pagan?», que Wilmer no vio.
+  - **8c:** dos grupos (lo básico · lo que te queda) en vez de los grupos de la página; está en la duda 1. «Quitar» un gasto pregunta, pero no tiene Deshacer.
+  - **Pantalla del PRO:** la página mostraba pestañas «Armar / El mes / Quincenas / 6 meses». P pone todo dentro de Tu plata.
+- **Menores:** en dólares, un gasto se guarda en unidades enteras («3.75» guarda $4; «0.40» no se anota). `p-s2a.py` prueba 19, 10, 25, 20 y 5 días; el modelo del revisor cubrió 1, 6, 7 y 31.
+- **Arreglos después de la revisión (sin tocar código):** la marca de O10 en el panel («Cuentas de maqueta: «Por día» y «Por semana» dependen de O10.») y las dudas 7 y 8.
+- **No comprobado en: iPhone, Safari de iOS, visor de claude.ai.**
