@@ -289,3 +289,5 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - Herramientas: `herramientas/espejo.sh`, `herramientas/prototipo/` (armar, envoltura, probar), scripts de arte y noche.
 - Hooks: `.claude/hooks/latido-tokens.sh` (UserPromptSubmit y Stop; Pase automático a los 500 mil, `docs/ARRANQUE-CHAT-NUEVO.md`; prueba `probar-latido.sh`), `no-main.sh`, `cargar-memoria.sh`, `respaldo-antes-de-compactar.sh`; configurados en `.claude/settings.json`.
 - Respaldo automático de informes: `docs/respaldo-auto/<sesión>/`.
+
+- **Skills de Matt Pocock (12 oct, pedido de Wilmer):** los 27 están copiados en `.claude/skills/` (MIT, v1.3.1; ver `.claude/skills/LEEME.md`). Solo `handoff` se cambió: guarda en `docs/handoff/` y en español. Sin comprobar que una sesión nueva los liste. `setup-matt-pocock-skills` no se ha corrido; `pr`, `implement*`, `to-spec` y `to-tickets` chocan con CLAUDE.md (reglas 1 y de PR): no usarlos sin avisarle.
