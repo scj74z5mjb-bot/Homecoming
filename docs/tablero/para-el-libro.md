@@ -86,3 +86,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - **Tope.** Pregunta: «El tope de 8 chats en cadena no se puede quitar. ¿Cómo lo saltamos?». Opciones: abrís vos el chat (recomendada), un Routine de pase creado por Wilmer, dejarlo así. Wilmer: «Abrís vos el chat (Recomendada)». Queda: cuando un pase falla por el tope, el chat se lo dice a Wilmer y le deja el mensaje de arranque listo para copiar; él abre el chat nuevo y lo pega.
 - **Noche.** Pregunta: «La noche no puede correr desde un Routine que cree yo: arranca sin el repo. ¿Qué hacemos?». Opciones: lo crea Wilmer en claude.ai con el repo (recomendada), sin noche, noche solo del kanban. Wilmer: «Lo creás vos (Recomendada)». Queda: Tablero arregla los 5 bloqueos de la revisión de la noche y le da a Wilmer los pasos y el texto listos para copiar; él crea el Routine en claude.ai con el repo.
 
+## 12 oct 2026, 5:06 a 5:08 p. m. · el kanban, revisado por Wilmer (kanban y chat Tablero)
+- Tarjeta «Mirá este tablero en tu iPhone», nota (5:07 p. m.): «Todo perfecto». Comprueba en su iPhone lo que no se había comprobado: «Al día», la letra guardada en la base (llegó con `chat: "Tablero"`), la foto y la noche.
+- Tarjeta «Cuando un chat escribe mal una tarjeta» (5:06 p. m.): «A». Que salga una línea arriba: «1 tarjeta no se pudo leer. Tablero la revisa.» (con varias: «3 tarjetas no se pudieron leer…»). Texto nuevo de la página, aprobado (A2 de la primera revisión del kanban).
+- Tarjeta de los stickers, nota (5:07 p. m.): «Esperemos a la noche y yo te pido los prompts».
+- En el chat (5:08 p. m.): «listo el tablero 7.60». Tablero le manda el enlace y el formato a App y Diseño (T014). Qué quiso decir con «7.60» se le preguntó.
+
