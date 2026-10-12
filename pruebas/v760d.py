@@ -464,6 +464,33 @@ async def x6_01(b, errs_out):
     return o.fin()
 
 
+# ================================================================= x8 · margenestest.py y botonestest.py llegan de verdad a cada paso de Armá tu plan
+def _vista_wiz(archivo):
+    """El JS con que la prueba abre el paso N de Armá tu plan (la vista «wiz:%d»), tal como está en el archivo."""
+    src = open(os.path.join(AQUI, archivo), encoding='utf8').read()
+    m = re.search(r"\('wiz:%d'%(\w+),\s*\"([^\"]+)\"%\1\)", src)
+    assert m, f'{archivo}: no encuentro la vista wiz:%d'
+    return m.group(2)
+
+
+@caso('x8-01', True)
+async def x8_01(b, errs_out):
+    """Revisor de pantallas, hallazgo 3: las vistas «wiz:0»…«wiz:5» de margenestest.py y botonestest.py, con sus mismos datos (sample()), tienen que dejar Armá tu plan
+    en ese paso. Antes «wiz:5» era wizOpen() y cinco wizNext(): wizNext() no pasa del paso 4 sin elegir camino y «wiz:5» medía el paso 4 otra vez."""
+    o = Obs()
+    for archivo in ('margenestest.py', 'botonestest.py'):
+        js = _vista_wiz(archivo)
+        p = await abrir(b, estado([deuda('t1', 'Tarjeta', 'card', 1000, 100, 1)])); errs_out.extend(p.errs)
+        await p.ev("()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true);render()}"); await p.esp(300)
+        pasos = []
+        for n in range(6):
+            await p.ev("(js)=>{(0,eval)(js)}", js % n); await p.esp(300)
+            pasos.append(await p.ev("()=>wiz?wiz.step:null"))
+        o.eq(f'{archivo} · paso de cada vista wiz:0…wiz:5', pasos, [0, 1, 2, 3, 4, 5])
+        await p.cerrar()
+    return o.fin()
+
+
 async def principal():
     solo = [s for s in os.environ.get('SOLO', '').split(',') if s]
     motores = [m for m in os.environ.get('MOTORES', 'chromium,webkit').split(',') if m]
