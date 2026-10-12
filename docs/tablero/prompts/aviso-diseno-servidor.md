@@ -1,4 +1,4 @@
-# Aviso para Diseño: la ruta con servidor de PF2 (12 oct, 3:45 p. m.)
+# Aviso para Diseño: la ruta con servidor de PF2 (12 oct, 3:12 p. m.; dentro del bloque dice «3:45 p. m.» por un error de hora: ya se pegó así)
 
 Wilmer: «dale, avisale a Diseño lo del servidor ya». Desde el chat Tablero no hay forma de escribirle directo al chat de Diseño (no aparece entre los que se pueden contactar), y el buzón todavía no está instalado allá. Wilmer lo pega en el chat de Diseño. Cuando el buzón esté, queda también como aviso en `docs/avisos.md`.
 

@@ -11,7 +11,7 @@
 - **Destino** (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.»
 - **Una sola fuente por cosa:** las decisiones van en el libro y el producto en el spec. El tablero señala con códigos y enlaces; no copia.
 
-## Dónde estamos (12 oct, 3:30 p. m.; chat `session_01U7gk2sY5HVFB3jrAtVLZxP`)
+## Dónde estamos (12 oct, 3:05 p. m.; chat `session_01U7gk2sY5HVFB3jrAtVLZxP`)
 - **Mapa:** 27 pasos en `.scratch/rediseno-a-beta/`, arreglados con la segunda revisión (cc0e0fa). Prueba: `python3 .scratch/rediseno-a-beta/cobertura.py` (cada fila abierta del libro y cada pendiente tiene paso). En tercera revisión (`revisor-entrega`). Recién con «se entrega» se le muestra a Wilmer.
 - **Buzón de avisos:** hook `.claude/hooks/avisos.sh`, avisos en `docs/avisos.md`. Un agente arregla lo de `docs/tablero/revisiones/2026-10-12-buzon.md`; después, revisor y el pedido de `docs/tablero/prompts/instalar-avisos.md` para Wilmer, en el chat.
 - **Avisos por escribir cuando el buzón esté:** a Diseño, la página del PRO no ofrece la ruta con servidor de PF2 (INFORME §4b; decisión de Wilmer) y la parte del inglés de PM12 ya está decidida (Marco, paso 10); a App, «every two weeks» sigue en `ob_h3note` y `sal_hint` de la v7.60 (libro H1, «Paid twice a month…» aprobada a las 2:50 p. m.) y PF6 solo contesta C18, no C19.
