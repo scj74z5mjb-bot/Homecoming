@@ -1,0 +1,57 @@
+{
+ "caso": "A30",
+ "lang": "es",
+ "extra": 30000,
+ "plan_antes": {
+  "ok": true,
+  "months": 3,
+  "interest": 0,
+  "payoff": {
+   "tele": 2,
+   "ropa": 3
+  }
+ },
+ "motor_oneTime": {
+  "months": 3,
+  "interest": 0
+ },
+ "ysi_frase": "Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia.",
+ "ysi_how": "",
+ "partes_leidas": [],
+ "partes_manuales": [
+  [
+   "Ropa",
+   30000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Ropa",
+   30000
+  ],
+  [
+   "Tele",
+   100000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 2,
+  "interest": 0,
+  "payoff": {
+   "ropa": 2,
+   "tele": 2
+  }
+ },
+ "ysi_despues": "Con ₡10,000, Ropa queda pagada. Los otros ₡20,000 van a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡10,000 a Ropa y ₡20,000 a Tele.",
+ "errores_consola": [],
+ "dice_no_cambia": true,
+ "meses_antes_despues": [
+  3,
+  2
+ ],
+ "interes_antes_despues": [
+  0,
+  0
+ ]
+}

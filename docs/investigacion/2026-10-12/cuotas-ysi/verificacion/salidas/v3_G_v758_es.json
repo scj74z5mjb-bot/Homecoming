@@ -1,0 +1,66 @@
+{
+ "caso": "G_v758",
+ "lang": "es",
+ "extra": 100000,
+ "plan_antes": {
+  "ok": true,
+  "months": 3,
+  "interest": 6545.7,
+  "payoff": {
+   "tele": 2,
+   "tj": 3,
+   "ropa": 3
+  }
+ },
+ "motor_oneTime": {
+  "months": 2,
+  "interest": 3000
+ },
+ "ysi_frase": "Con ₡73,000, Tarjeta queda pagada. Los otros ₡27,000 van a Ropa. Terminás 1 mes antes y pagás ₡3,546 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡73,000 a Tarjeta y ₡27,000 a Ropa.",
+ "ysi_how": "Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡73,000 a Tarjeta y ₡27,000 a Ropa.",
+ "partes_leidas": [
+  [
+   "Tarjeta",
+   73000
+  ],
+  [
+   "Ropa",
+   27000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Tarjeta",
+   27000
+  ],
+  [
+   "Ropa",
+   33000
+  ],
+  [
+   "Tele",
+   100000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 2,
+  "interest": 810,
+  "payoff": {
+   "tj": 1,
+   "ropa": 2,
+   "tele": 2
+  }
+ },
+ "ysi_despues": "Con ₡60,810 quedan pagadas todas tus deudas. Los otros ₡39,190 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡10,810 a Ropa y ₡50,000 a Tele.",
+ "errores_consola": [],
+ "dice_no_cambia": false,
+ "meses_antes_despues": [
+  3,
+  2
+ ],
+ "interes_antes_despues": [
+  6545.7,
+  810
+ ]
+}

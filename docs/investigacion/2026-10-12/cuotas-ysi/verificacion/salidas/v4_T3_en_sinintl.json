@@ -1,0 +1,70 @@
+{
+ "caso": "T3",
+ "lang": "en",
+ "extra": 300000,
+ "plan_antes": {
+  "ok": true,
+  "months": 9,
+  "interest": 0,
+  "payoff": {
+   "tele": 2,
+   "ropa": 3,
+   "cel": 9
+  }
+ },
+ "motor_oneTime": {
+  "months": 9,
+  "interest": 0
+ },
+ "ysi_frase": "With ₡90,000, Ropa, Tele are paid off. The other ₡210,000 goes to Celular. You pay ₡0 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa, ₡50,000 to Tele, ₡210,000 to Celular.",
+ "ysi_how": "If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa, ₡50,000 to Tele, ₡210,000 to Celular.",
+ "partes_leidas": [
+  [
+   "Ropa",
+   40000
+  ],
+  [
+   "Tele",
+   50000
+  ],
+  [
+   "Celular",
+   210000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Ropa",
+   20000
+  ],
+  [
+   "Tele",
+   50000
+  ],
+  [
+   "Celular",
+   150000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 4,
+  "interest": 0,
+  "payoff": {
+   "ropa": 1,
+   "tele": 1,
+   "cel": 4
+  }
+ },
+ "ysi_despues": "With ₡110,000 all your debts are paid off. The other ₡190,000 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡110,000 to Celular.",
+ "errores_consola": [],
+ "dice_no_cambia": true,
+ "meses_antes_despues": [
+  9,
+  4
+ ],
+ "interes_antes_despues": [
+  0,
+  0
+ ]
+}

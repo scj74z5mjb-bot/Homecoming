@@ -1,0 +1,50 @@
+{
+ "caso": "TJ",
+ "lang": "es",
+ "extra": 73000,
+ "plan_antes": {
+  "ok": true,
+  "months": 4,
+  "interest": 7042.07,
+  "payoff": {
+   "tj": 4
+  }
+ },
+ "motor_oneTime": {
+  "months": 1,
+  "interest": 3000
+ },
+ "ysi_frase": "Con ₡73,000 quedan pagadas todas tus deudas. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡73,000 a Tarjeta.",
+ "ysi_how": "Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡73,000 a Tarjeta.",
+ "partes_leidas": [
+  [
+   "Tarjeta",
+   73000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Tarjeta",
+   27000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 1,
+  "interest": 810,
+  "payoff": {
+   "tj": 1
+  }
+ },
+ "ysi_despues": "Esa plata va a Tarjeta. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia.",
+ "errores_consola": [],
+ "dice_no_cambia": false,
+ "meses_antes_despues": [
+  4,
+  1
+ ],
+ "interes_antes_despues": [
+  7042.07,
+  810
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "caso": "A65",
+ "lang": "en",
+ "extra": 65000,
+ "plan_antes": {
+  "ok": true,
+  "months": 3,
+  "interest": 0,
+  "payoff": {
+   "tele": 2,
+   "ropa": 3
+  }
+ },
+ "motor_oneTime": {
+  "months": 3,
+  "interest": 0
+ },
+ "ysi_frase": "With ₡40,000, Ropa is paid off. The other ₡25,000 goes to Tele. You pay ₡0 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa and ₡25,000 to Tele.",
+ "ysi_how": "If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa and ₡25,000 to Tele.",
+ "partes_leidas": [
+  [
+   "Ropa",
+   40000
+  ],
+  [
+   "Tele",
+   25000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Ropa",
+   20000
+  ],
+  [
+   "Tele",
+   75000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 2,
+  "interest": 0,
+  "payoff": {
+   "ropa": 1,
+   "tele": 2
+  }
+ },
+ "ysi_despues": "With ₡25,000 all your debts are paid off. The other ₡40,000 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡25,000 to Tele.",
+ "errores_consola": [],
+ "dice_no_cambia": true,
+ "meses_antes_despues": [
+  3,
+  2
+ ],
+ "interes_antes_despues": [
+  0,
+  0
+ ]
+}

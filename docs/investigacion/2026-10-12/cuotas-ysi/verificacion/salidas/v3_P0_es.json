@@ -1,0 +1,60 @@
+{
+ "caso": "P0",
+ "lang": "es",
+ "extra": 100000,
+ "plan_antes": {
+  "ok": true,
+  "months": 9,
+  "interest": 0,
+  "payoff": {
+   "ropa": 3,
+   "pr": 9
+  }
+ },
+ "motor_oneTime": {
+  "months": 7,
+  "interest": 0
+ },
+ "ysi_frase": "Con ₡40,000, Ropa queda pagada. Los otros ₡60,000 van a Prestamo. Terminás 2 meses antes y pagás ₡0 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡60,000 a Prestamo.",
+ "ysi_how": "Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡60,000 a Prestamo.",
+ "partes_leidas": [
+  [
+   "Ropa",
+   40000
+  ],
+  [
+   "Prestamo",
+   60000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Prestamo",
+   240000
+  ],
+  [
+   "Ropa",
+   20000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 7,
+  "interest": 0,
+  "payoff": {
+   "ropa": 1,
+   "pr": 7
+  }
+ },
+ "ysi_despues": "Esa plata va a Prestamo. Terminás 3 meses antes y pagás ₡0 menos de intereses.",
+ "errores_consola": [],
+ "dice_no_cambia": false,
+ "meses_antes_despues": [
+  9,
+  7
+ ],
+ "interes_antes_despues": [
+  0,
+  0
+ ]
+}

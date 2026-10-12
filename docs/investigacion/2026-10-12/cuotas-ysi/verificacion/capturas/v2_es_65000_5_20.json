@@ -1,0 +1,83 @@
+{
+ "dias": [
+  5,
+  20
+ ],
+ "extra": 65000,
+ "lang": "es",
+ "hoy_reloj": "2026-10-03",
+ "plan_antes": {
+  "ok": true,
+  "months": 3,
+  "interest": 0,
+  "payoff": {
+   "tele": 2,
+   "ropa": 3
+  }
+ },
+ "motor_oneTime_antes": {
+  "ok": true,
+  "months": 3,
+  "interest": 0,
+  "payoff": {
+   "tele": 2,
+   "ropa": 3
+  }
+ },
+ "hoy_antes": "homecoming Hola Hoy es sábado 3 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡20,000 Ropa Toca pagar el 5. Ya pagué Ver los 2 pagos del mes › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 31 h ₡160,000 · a ₡5,202 la hora de trabajo Horas a casa 0 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡430,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. › Hoy Deudas ¢ Tu plata Progreso Logro nuevo: Tu plan armado Más abajo",
+ "deudas_antes": "homecoming Deudas Todo lo que estás pagando, en un solo lugar. ¿Cómo funciona esta pantalla? › DEBÉS EN TOTAL ₡160,000 En 2 deudas. Ver deuda por deuda › TU PLAN ₡70,000 al mes, a tus deudas Tus pagos ₡70,000 Lo de más ₡0 Al mes, en total ₡70,000 Pagás ₡70,000 al mes: justo lo necesario. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota. CUÁNTO VA A CADA DEUDA ESTE MES Ropa cuota · toca pagar el 5 ₡20,000 › Tele cuota · toca pagar el 20 ₡50,000 › Suman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes». Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Tus deudas Tus cuotas · ₡70,000 al mes La próxima termina en noviembre › + Agregar una deuda Hoy Deudas ¢ Tu plata Progreso Logro nuevo: Tu plan armado Más abajo",
+ "ysi_default_300000": "Con ₡90,000 quedan pagadas todas tus deudas. Los otros ₡210,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡50,000 a Tele.",
+ "ysi_valor_campo": "65,000",
+ "ysi_frase": "Con ₡40,000, Ropa queda pagada. Los otros ₡25,000 van a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡25,000 a Tele.",
+ "cuotas_hoja_antes": "Tus cuotas Tus cuotas · ₡70,000 al mes Tele ₡50,000 al mes · faltan 2 · toca pagar el 20 ₡100,000 › Ropa ₡20,000 al mes · faltan 3 · toca pagar el 5 ₡60,000 › Entendido",
+ "anotado": [
+  {
+   "a": "Ropa",
+   "monto": 40000,
+   "vista_previa": "Bajan ₡40,000 de Ropa. Eso son 7 horas a casa."
+  },
+  {
+   "a": "Tele",
+   "monto": 25000,
+   "vista_previa": "Bajan ₡25,000 de Tele. Eso son 5 horas a casa."
+  }
+ ],
+ "saldos_despues": [
+  [
+   "Ropa",
+   20000,
+   1
+  ],
+  [
+   "Tele",
+   75000,
+   2
+  ]
+ ],
+ "pagos_guardados": [
+  [
+   "ropa",
+   40000,
+   true
+  ],
+  [
+   "tele",
+   25000,
+   true
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 2,
+  "interest": 0,
+  "payoff": {
+   "ropa": 1,
+   "tele": 2
+  }
+ },
+ "hoy_despues": "homecoming Hola Hoy es sábado 3 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡20,000 Ropa Toca pagar el 5. Ya pagué Ver los 2 pagos del mes › Anotar un pago extra › TUS CUOTAS Ropa: última cuota este mes. Desde noviembre te quedan ₡20,000 más al mes. TU DEUDA, EN HORAS DE TRABAJO 18 h ₡95,000 · a ₡5,202 la hora de trabajo Horas a casa 12 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡430,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. › Hoy Deudas ¢ Tu plata Progreso Pago anotado. 5 horas a casa. Más abajo",
+ "cuotas_hoja_despues": "Tus cuotas Tus cuotas · ₡70,000 al mes Ropa ₡20,000 al mes · falta 1 · toca pagar el 5 ₡20,000 › Tele ₡50,000 al mes · faltan 2 · toca pagar el 20 ₡75,000 › Entendido",
+ "deudas_despues": "homecoming Deudas Todo lo que estás pagando, en un solo lugar. ¿Cómo funciona esta pantalla? › DEBÉS EN TOTAL ₡95,000 En 2 deudas. Ver deuda por deuda › TU PLAN ₡70,000 al mes, a tus deudas Tus pagos ₡70,000 Lo de más ₡0 Al mes, en total ₡70,000 Pagás ₡70,000 al mes: justo lo necesario. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota. CUÁNTO VA A CADA DEUDA ESTE MES Ropa con esto queda en cero · toca pagar el 5 ₡20,000 › Tele cuota · toca pagar el 20 ₡50,000 › Suman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes». Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Tus deudas Tus cuotas · ₡70,000 al mes La próxima termina en octubre › + Agregar una deuda Hoy Deudas ¢ Tu plata Progreso",
+ "ysi_despues_de_anotar": "Con ₡25,000 quedan pagadas todas tus deudas. Los otros ₡40,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡25,000 a Tele.",
+ "errores_consola": []
+}

@@ -1,0 +1,60 @@
+{
+ "caso": "A65d20_5",
+ "lang": "es",
+ "extra": 65000,
+ "plan_antes": {
+  "ok": true,
+  "months": 3,
+  "interest": 0,
+  "payoff": {
+   "tele": 2,
+   "ropa": 3
+  }
+ },
+ "motor_oneTime": {
+  "months": 3,
+  "interest": 0
+ },
+ "ysi_frase": "Con ₡40,000, Ropa queda pagada. Los otros ₡25,000 van a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡25,000 a Tele.",
+ "ysi_how": "Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡25,000 a Tele.",
+ "partes_leidas": [
+  [
+   "Ropa",
+   40000
+  ],
+  [
+   "Tele",
+   25000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Ropa",
+   20000
+  ],
+  [
+   "Tele",
+   75000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 2,
+  "interest": 0,
+  "payoff": {
+   "ropa": 1,
+   "tele": 2
+  }
+ },
+ "ysi_despues": "Con ₡25,000 quedan pagadas todas tus deudas. Los otros ₡40,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡25,000 a Tele.",
+ "errores_consola": [],
+ "dice_no_cambia": true,
+ "meses_antes_despues": [
+  3,
+  2
+ ],
+ "interes_antes_despues": [
+  0,
+  0
+ ]
+}
