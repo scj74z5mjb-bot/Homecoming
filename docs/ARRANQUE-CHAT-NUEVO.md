@@ -28,17 +28,28 @@ Wilmer (11 oct): «Añade el task o nota que automáticamente vas abrir y mover 
 
 **Pasos para Claude (sin pedir permiso):**
 1. **Terminá la tarea en curso** hasta un punto estable (nada a medias sin commit).
-2. **Cierre:** ESTADO, `docs/DECISIONES.md` y `docs/MEMORIA-CORTA.md` al día; commit y push a la rama del chat.
+2. **Cierre:** ESTADO, `docs/DECISIONES.md` y `docs/MEMORIA-CORTA.md` al día. Después el handoff (2b). Commit y push a la rama del chat.
+2b. **Handoff** (skill `handoff`, `.claude/skills/handoff/SKILL.md`). El skill no se puede invocar con la herramienta Skill (`disable-model-invocation`): leelo con Read y seguilo. Wilmer también puede pedirlo con `/handoff <foco>`. Escribí `docs/handoff/AAAA-MM-DD-tema.md` en español, corto, **sin copiar** lo que ya está en ESTADO, libro, spec o commits (rutas y códigos). Tiene estas secciones:
+   - **Foco de la próxima sesión** (el argumento de `/handoff`, o lo que sigue según el libro).
+   - **En curso:** qué se hacía, en qué punto quedó, qué archivos tienen cambios sin commit.
+   - **Probado y descartado:** lo que se intentó y no sirvió, para no repetirlo.
+   - **Espera a Wilmer:** códigos del libro, en el orden que él los quiere.
+   - **Auditoría de decisiones (obligatoria):** repasá los mensajes de Wilmer de este chat. Cada decisión, preferencia o corrección tiene que estar en `docs/DECISIONES.md`, ESTADO o el spec. Lo que falte, escribilo ahí en este mismo cierre (con sus palabras y la fecha) y listá aquí qué agregaste. Si no podés releer el chat completo (se compactó), decilo con esas palabras.
+   - **Skills sugeridos** (incluidos `revisor-entrega` y `revisor-iphone`).
+   - **Sin datos privados:** nada de claves, `.xlsx`, la línea `const WEBP=` ni nombres de modelos.
+   Solo el handoff más nuevo queda en `docs/handoff/`; los anteriores se mueven a `docs/handoff/viejos/` en el mismo commit.
 3. **Abrí el chat nuevo** con `create_session` (servidor claude-code-remote; cargala con ToolSearch si hace falta):
    - `model`: **omitilo**; según la descripción de la herramienta hereda el modelo de este chat (el director). Es un supuesto: se comprueba en el paso 4;
    - `source_url`: `https://github.com/scj74z5mjb-bot/Homecoming`;
    - `source_revision` y `outcome_branch`: la rama de este chat (`claude/investigacion-finerd` para diseño; la del chat de la app para la app);
    - `title`: `Homecoming · <diseño o app> · desde el <fecha de hoy>`;
-   - `prompt`: el mensaje de arriba con los corchetes llenos, más una sección «Lo último» de 5 a 10 líneas: qué estaba en curso, qué sigue y qué espera a Wilmer (con códigos del libro).
-4. **Comprobá** con `get_session` que existe, que el modelo es el correcto y que la rama es la de este chat.
+   - `prompt`: el mensaje de arriba con los corchetes llenos, más «Lo último»: la ruta del handoff nuevo y 3 líneas (qué estaba en curso, qué sigue, qué espera a Wilmer). El detalle va en el handoff, no en el prompt.
+4. **Comprobá** con `get_session` que existe, que el modelo es el correcto y que la rama es la de este chat. Comprobá también que el handoff está en el commit que sube la rama (`git log -1 --stat`).
 5. **Marcá el pase** con el comando exacto que trae el aviso del hook (`printf "%s\n" "<id del chat nuevo>" > …traspasado`). Si `create_session` falló, **no marques**: decile a Wilmer qué falló.
 6. **Avisale a Wilmer** en dos líneas: el nombre del chat nuevo, que revise que el esfuerzo esté en xhigh (la herramienta no lo fija), y que este chat queda cerrado.
 7. **No sigas trabajando en el chat viejo.** Si Wilmer escribe ahí, recordale en una línea que siga en el nuevo.
 Si el chat ya tiene un sucesor abierto (por ejemplo, el de diseño del lunes 12), no abras otro: marcá con el id del que existe y decíselo a Wilmer.
 
 **Límites conocidos:** el hook vive en la rama de diseño; el chat de la app no lo tiene hasta que se le pase. Hay otros hooks `Stop` en el entorno (por ejemplo, el que pide commit y push) y no se comprobó cómo se juntan sus avisos. No se sabe si el celular muestra el bloqueo como error. El hook solo corre cuando termina una respuesta o llega un mensaje; un turno muy largo (un workflow de horas) puede pasar de 500 mil sin que nada lo frene hasta que termine. El tamaño sale del archivo de la conversación, que puede ir un mensaje atrasado. Probado con conversaciones falsas (`.claude/hooks/probar-latido.sh`, 55 casos) y **en vivo el 12 oct** (rama `claude/latido-pase-prueba`, umbral en 1): el chat hijo recibió el bloqueo del `Stop`, abrió el chat nieto con `create_session` sin `model` (heredó el modelo), lo comprobó con `get_session` y marcó el pase con el comando del aviso; todo en 25 segundos. El nieto, con el mismo umbral, **se negó** a hacer el pase porque el aviso decía «84 mil… el tope es 500 mil» (ya arreglado: el aviso dice el umbral real). O sea, Claude puede negarse si el aviso no le cuadra; el bloqueo no se repite (`stop_hook_active`).
+
+**Qué tapa el handoff (12 oct, Wilmer: «usemos lo que handoff da para tapar nuestras falencias»):** antes «Lo último» eran 5 a 10 líneas escritas de memoria. Ahora hay estructura fija, un foco, lo descartado y una auditoría contra el libro. No probado en vivo todavía: la primera vez que corra el pase, mirar si el handoff salió completo y si el chat nuevo lo usó.
