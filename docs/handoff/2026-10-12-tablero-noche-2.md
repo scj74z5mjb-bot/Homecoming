@@ -6,7 +6,7 @@ Del cuarto chat del tablero (`session_01HXwBj1SaNLnY7zDpuhypHa`, pase por el lat
 `get_session` decía `lineage: depth 7, limit 8` en este chat; el que sigue es el 8. Tu pase automático va a fallar por el tope. Wilmer eligió «Abrís vos el chat» (para-el-libro, ~5:01 p. m.): cuando llegue, dale en el chat el mensaje de arranque completo, listo para copiar, y él abre el chat nuevo (el latido de esta rama ya lo dice, c1c5f10). Ese chat nuevo empieza una cadena nueva.
 
 ## Foco de la próxima sesión, en orden
-1. **La noche.** La segunda revisión dijo «se programa» con 4 arreglos (`docs/tablero/revisiones/2026-10-12-noche-2.md`). El 4 está hecho (9e2f5db). Los 1, 2, 3 y 5 a 8, más `docs/tablero/probar-noche.sh`, los estaba haciendo un agente del modelo rápido al cerrar (ver «En curso»). Revisalos vos (sos el grande): `git diff`, `bash docs/tablero/probar-noche.sh`, y que falle con el `noche.sh` viejo. Después dale a Wilmer, en el chat y listo para copiar:
+1. **La noche.** La segunda revisión dijo «se programa» con 4 arreglos (`docs/tablero/revisiones/2026-10-12-noche-2.md`). El 4 está hecho (9e2f5db). Los 1, 2, 3 y 5 a 8, más `docs/tablero/probar-noche.sh`, los hizo un agente del modelo rápido y están en git **sin revisar** (62 de 62; con los archivos viejos fallan 30). Revisalos vos (sos el grande): `git diff`, `bash docs/tablero/probar-noche.sh`, y que falle con el `noche.sh` viejo. Después dale a Wilmer, en el chat y listo para copiar:
    - los pasos de la documentación oficial (code.claude.com/docs/en/routines): claude.ai/code/routines → **New routine**; nombre «Homecoming · Tablero · noche»; el prompt de arriba de `NOCHE.md`; en el selector de modelo del prompt, el rápido; repositorio Homecoming; environment **Default**; **Select a trigger** → Schedule → diario, 9:45 p. m. (hora local, la convierte sola); **Connectors**: dejar solo el de Claude Code Remote si aparece (sirve para archivar y poner título), quitar los demás; **Create**;
    - la primera corrida, a mano y mirada: **Run now** con este chat abierto, y leer su diario.
    No comprobado: que la corrida tenga las herramientas de chats, que `ArtifactData` escriba sin pedir permiso y que pueda hacer push a `claude/tablero`. La doc dice que un Routine corre sin pedir aprobación «apart from some artifact actions».
@@ -16,7 +16,7 @@ Del cuarto chat del tablero (`session_01HXwBj1SaNLnY7zDpuhypHa`, pase por el lat
 5. **«listo el tablero 7.60»** (5:08 p. m.): se le preguntó qué quería decir «7.60» y no contestó. Lo más probable es la p12 de App (subir la v7.60), que contestó «A» a las 5:15 p. m. No lo volvás a preguntar salvo que haga falta.
 
 ## En curso al cerrar
-- Un agente del modelo rápido arreglando la noche (arreglos 1, 2, 3, 5 a 8 y `probar-noche.sh`). Si al pasar el chat ya terminó, sus archivos están en el último commit con «sin revisar» en el mensaje. Si no terminó, lo que haya en disco se pierde con el contenedor: relanzalo con `model: "sonnet"` desde la revisión `2026-10-12-noche-2.md` (el encargo completo está en ese informe).
+- Nada corriendo. La noche, en git sin revisar (arriba). Esfuerzo: Wilmer pidió high en todos los chats (5:47 p. m., T016); esta rama ya lo tiene.
 - El kanban: https://claude.ai/artifact/66DCi7Eqmaq4UVhErgvzX7, versión 2 (con la línea «N tarjetas no se pudieron leer»). En la base: 5 tarjetas de Tablero, 4 de App; Diseño prepara las del PRO (D007, D008).
 
 ## Probado y descartado

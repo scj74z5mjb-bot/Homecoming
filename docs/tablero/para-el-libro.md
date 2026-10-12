@@ -102,3 +102,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - «como va todo? veo app detenido, te veo en esto y no sé si ya puedo ir respondiendo el artifact y diseño está trabajando. dame updates ordenaditos». Queda: los estados se le dan ordenados por chat (kanban, App, Diseño, Tablero, lo que espera de él).
 - «borré el chat de wday y el resto voy a ponerme con eso, los prompts puedes írmelos dando todo bien». Queda: cada prompt listo se le da en el chat, listo para copiar, apenas pasa revisión, sin esperar a juntarlos.
 
+## 12 oct 2026, ~5:47 p. m. · esfuerzo high en todos los chats (chat Tablero)
+- Wilmer: «por cierto pasemos todos los chats a high, veo que entre high y xhigh no hay tanto problema o si? y me avisas cuando mueves a otro chat saluditos».
+- Hecho en Tablero: `.claude/settings.json` con `effortLevel` y `CLAUDE_CODE_EFFORT_LEVEL` en `high`; el latido y `ARRANQUE-CHAT-NUEVO.md` dicen high. Aviso T016 a App y Diseño para lo mismo en sus ramas. Opinión de Tablero dada: sin medición propia; el riesgo de bajar está en revisar la matemática.
+
