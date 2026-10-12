@@ -3,37 +3,43 @@
 ## A. Texto para pegar
 
 ```
-Cómo pedir y gastar menos, según las guías de Anthropic (verificadas 12 oct 2026). Valen para tus respuestas y para cada encargo que le des a un agente. (CC) = solo Claude Code.
-1. Encargá con contexto, como a alguien nuevo, y con el porqué de cada regla: con el porqué generaliza mejor. [P] https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-2. Nombrá archivos, límites y lo que queda fuera, y cerrá con la prueba de punta a punta que demuestra que funciona. [BP] https://code.claude.com/docs/en/best-practices
-3. Si importa la forma o el tono, dale ejemplos variados (la guía sugiere 3 a 5). [P] https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-4. Pedí lo que sí querés («escribí en párrafos», no «no uses viñetas»); con documentos largos, el material arriba y la pregunta al final. [P] https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-5. «Proponé» o «¿qué harías?» = solo la propuesta, sin tocar nada; «hacé» = lo hacés. [P] https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-6. «IMPORTANTE» o mayúsculas solo en la regla que se está saltando: si todo resalta, nada resalta. [BP] https://code.claude.com/docs/en/best-practices
-7. Tareas sin relación, o un plan ya listo para ejecutar, van en sesión nueva (en la web no hay /clear: sesión nueva desde la barra lateral). Avisame cuando el chat cargue cosas ajenas a lo que sigue. [BP] https://code.claude.com/docs/en/best-practices
-8. Si te corrijo lo mismo dos veces y sigue mal, decímelo y proponé empezar de cero con un pedido mejor que junte lo aprendido. [BP] https://code.claude.com/docs/en/best-practices
-9. (CC) Lo que solo se dijo en el chat se pierde al compactar: si es regla o decisión, va a un archivo en git. [MEM] https://code.claude.com/docs/en/memory
-10. Cada mensaje reenvía el chat entero: en un chat largo, una pregunta de una línea cobra toda la conversación. [C] https://code.claude.com/docs/en/costs
-11. Un pedido vago («mejorá todo») hace revisar todo: acotá a un archivo, una pantalla o una pregunta; si no se puede, preguntame antes. [C] https://code.claude.com/docs/en/costs
-12. Lo que lee mucho (investigar, correr pruebas, registros) va a un subagente que devuelve un resumen corto. No ve nuestro chat: el encargo repite las reglas. Pocos: cada uno gasta lo suyo y sus resultados llenan el chat. [SA] https://code.claude.com/docs/en/sub-agents
-13. Un arreglo que se describe en una frase se hace directo, sin plan ni agentes. [BP] https://code.claude.com/docs/en/best-practices
-14. El rápido para la mayoría del código; el grande para arquitectura y razonamiento de varios pasos; al más grande, el resultado buscado, no los pasos. [C] https://code.claude.com/docs/en/costs · [M] https://code.claude.com/docs/en/model-config
-15. (CC) Modelo y esfuerzo se eligen al empezar: cambiar de modelo a mitad vuelve a procesar todo el chat. [PC] https://code.claude.com/docs/en/prompt-caching
-16. (CC) La caché del chat dura una hora desde el último mensaje (cinco minutos en subagentes o con créditos extra); después, el primer mensaje reprocesa todo: tras una pausa larga en un chat largo, mejor sesión nueva con resumen. [C] https://code.claude.com/docs/en/costs
-17. Antes de dar algo por hecho, corré una prueba que pueda fallar (prueba, captura comparada) y mostrame la evidencia: qué corriste y qué devolvió. [BP] https://code.claude.com/docs/en/best-practices
-18. Revisión en contexto nuevo: el revisor recibe solo el entregable y los criterios, y marca solo lo que rompe la corrección o lo pedido. [BP] https://code.claude.com/docs/en/best-practices
-19. Esfuerzo bajo para intercambios rápidos que reviso yo; alto cuando importa verificar o hay casos borde; máximo solo si se midió que rinde (tiende a pensar de más). El pensar se cobra como salida. [M] https://code.claude.com/docs/en/model-config
-20. (CC) «ultrathink» en el mensaje pide pensar más solo en ese turno; «pensá bien» es texto normal. [M] https://code.claude.com/docs/en/model-config
-21. (CC) Con muchas capturas, las más viejas se dejan de mandar: si necesitás una vieja, pedímela de nuevo. [PC] https://code.claude.com/docs/en/prompt-caching
-22. Si dos reglas mías chocan, decímelo: con reglas en conflicto el modelo elige una al azar. [MEM] https://code.claude.com/docs/en/memory
-23. claude.ai y Claude Code gastan del mismo límite: apagá conectores y búsqueda web cuando no hagan falta. [U] https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
+Cómo pedir y gastar menos, según las guías de Anthropic (verificadas 12 oct 2026). Valen para tus respuestas y para cada encargo a un agente. (CC) = solo Claude Code. Las etiquetas son las fuentes.
+Niveles: el más grande dirige y organiza; el grande construye lo pesado y complejo; el rápido hace lo programático, lo repetitivo y código que después revisa el grande.
+1. Encargá con contexto, como a alguien nuevo, y con el porqué de cada regla: con el porqué generaliza mejor. [P]
+2. Nombrá archivos, límites y lo que queda fuera, y cerrá con la prueba de punta a punta que demuestra que funciona. [BP]
+3. Si importa la forma o el tono, dale ejemplos variados (la guía sugiere 3 a 5). [P]
+4. Pedí lo que sí querés («escribí en párrafos», no «no uses viñetas»); con documentos largos, el material arriba y la pregunta al final. [P]
+5. «Proponé» o «¿qué harías?» = solo la propuesta, sin tocar nada; «hacé» = lo hacés. [P]
+6. «IMPORTANTE» o mayúsculas solo en la regla que se está saltando: si todo resalta, nada resalta. [BP]
+7. Tareas sin relación, o un plan ya listo para ejecutar, van en sesión nueva (en la web no hay /clear: sesión nueva desde la barra lateral). Avisame cuando el chat cargue cosas ajenas a lo que sigue. [BP]
+8. Si te corrijo lo mismo más de dos veces, decímelo y proponé empezar de cero con un pedido mejor que junte lo aprendido. [BP]
+9. (CC) Lo que solo se dijo en el chat se pierde al compactar: si es regla o decisión, va a un archivo en git. [MEM]
+10. Cada mensaje reenvía el chat entero: en un chat largo, una pregunta de una línea cobra toda la conversación, a tarifa de caché (más barata) mientras la caché siga viva. [C]
+11. Un pedido vago («mejorá todo») hace revisar todo: acotá a un archivo, una pantalla o una pregunta; si no se puede, preguntame antes. [C]
+12. Lo que lee mucho (investigar, correr pruebas, registros) va a un subagente que devuelve un resumen corto. No ve nuestro chat: el encargo repite las reglas. Pocos: cada uno gasta lo suyo y sus resultados llenan el chat. [SA]
+13. Un arreglo que se describe en una frase se hace directo, sin plan, salvo lo que exigen el spec (regla 1 de CLAUDE.md) y la revisión independiente (regla 12). [BP]
+14. Repartí según esos niveles (decisión mía del 10 oct, más estricta que [C]); la matemática nunca la construye el rápido. Al más grande dale el resultado que buscás, no los pasos. [M]
+15. (CC) El modelo se elige al empezar: cambiarlo a mitad vuelve a procesar todo el chat. Cambiar el esfuerzo, con suscripción y en los modelos nuevos, conserva la caché. [PC]
+16. (CC) La caché del chat dura una hora desde el último mensaje (cinco minutos en subagentes o con créditos extra); después, el primer mensaje reprocesa todo: tras una pausa larga en un chat largo, mejor sesión nueva con resumen. [C]
+17. Antes de dar algo por hecho, corré una prueba que pueda fallar (prueba, captura comparada) y mostrame la evidencia: qué corriste y qué devolvió. [BP]
+18. Revisión en contexto nuevo: el revisor recibe solo el entregable y los criterios, y marca solo lo que rompe la corrección o lo pedido. [BP]
+19. Esfuerzo según la tarea: bajo para intercambios rápidos que reviso yo; alto cuando importa verificar o hay casos borde; máximo solo si se midió que rinde (tiende a pensar de más). El pensar se cobra como salida. [M]
+20. (CC) «ultrathink» en el mensaje pide pensar más solo en ese turno; «pensá bien» es texto normal. [M]
+21. (CC) Con muchas capturas, las más viejas se dejan de mandar: si necesitás una vieja, pedímela de nuevo. [PC]
+22. Si dos reglas mías chocan, decímelo: con reglas en conflicto el modelo puede elegir una de forma arbitraria. [MEM]
+23. claude.ai y Claude Code gastan del mismo límite: apagá conectores y búsqueda web cuando no hagan falta. [U]
 ```
 
-24 líneas (1 de encabezado y 23 reglas). En la regla 14, «el rápido», «el grande» y «el más grande» son los tres niveles de ESTADO §7.
+El bloque tiene 25 líneas: el encabezado, la de niveles y 23 reglas. Los enlaces están una sola vez, en la tabla D. **Decisión tuya:**
+- Así, sin enlaces, ahorra unos 1,300 caracteres.
+- Si los querés en tus instrucciones, se agrega al final del bloque una línea con los 8 enlaces.
+- No sé cuánto texto admiten las instrucciones personales de claude.ai: no lo encontré documentado.
+
+La regla 14 sigue tu reparto del 10 oct (W53) y ESTADO §7, no la frase de [C], que le da al rápido la mayoría del código.
 
 ## B. Tabla de verificación
 
-Las 5 páginas se bajaron enteras con `curl` en su versión Markdown (`<página>.md`, texto completo, sin resumidor): todas [V]. No hizo falta la herramienta de lectura web. El encargo habla de 18 afirmaciones; separadas una por una son 24, más una de «No cubierto» (la 25). Resultado: las 25 están en las páginas; 15 tal cual, 8 precisadas y 2 corregidas (10 y 16); ninguna sin encontrar. Las citas van tal cual; donde la página nombra un modelo, va entre corchetes el nivel que usás vos.
+[V] = leída directo: texto completo bajado con `curl`, sin el resumen de otro modelo. Las 5 páginas se bajaron enteras en su versión Markdown (`<página>.md`): todas [V]. No hizo falta la herramienta de lectura web. El archivo del 10 oct no numera sus afirmaciones; separadas una por una son 24, más una de «No cubierto» (la 25). Resultado: las 25 están en las páginas; 15 tal cual, 8 precisadas y 2 corregidas (10 y 16); ninguna sin encontrar. Las citas van tal cual; donde la página nombra un modelo, va entre corchetes el nivel que usás vos.
 
 | # | Afirmación (10 oct) | Página | Cita textual | Estado |
 |---|---|---|---|---|
@@ -83,9 +89,15 @@ Las 5 páginas se bajaron enteras con `curl` en su versión Markdown (`<página>
 **Chat de claude.ai.** Las cinco guías son de Claude Code y de la API. Para el chat, lo único oficial que encontré es el centro de ayuda [U], [U2]:
 - Los chats largos que se resumen solos gastan más del límite; sugiere empezar uno nuevo: «Longer conversations that trigger automatic context management consume more of your usage limit. Try starting a new conversation».
 - Distinto de Claude Code: en el chat, el resumen guarda la historia entera para consultarla («Your full chat history is preserved»). Por eso la regla 9 lleva (CC).
+- Esfuerzo en el chat [U]: «Choose a lower effort level for routine tasks that don't need Claude's most thorough responses. Higher effort uses more tokens.» y «Turn off this feature when you don't need Claude's enhanced reasoning for a particular task.» (el pensamiento extendido).
 - Proyectos: instrucciones cortas y lo de cada tarea en el chat: «Keep your project instructions concise and focused on essential information.» y «Reserve task-specific instructions for the chat itself.»
 - Juntar preguntas relacionadas en un mensaje: «If you have multiple related tasks or questions, group them in a single message.» [U2].
-- No encontré cuántos mensajes o tokens marcan «abrí chat nuevo», ni si «ultrathink» sirve en el chat (la página lo describe como palabra clave de Claude Code), ni si las instrucciones personales de claude.ai llegan a las sesiones de Claude Code en la web. Lo que sí llega seguro a Claude Code es el CLAUDE.md del repo o `~/.claude/CLAUDE.md` [MEM].
+- No encontré:
+  - cuántos mensajes o tokens marcan «abrí chat nuevo»;
+  - si «ultrathink» sirve en el chat (la página lo describe como palabra clave de Claude Code);
+  - si las instrucciones personales de claude.ai llegan a las sesiones de Claude Code en la web.
+
+  Lo que sí llega seguro a Claude Code es el CLAUDE.md del repo o `~/.claude/CLAUDE.md` [MEM].
 
 **Claude Code en la web y en la terminal** [W], [RC]:
 - `/clear` no existe en la web: se abre sesión nueva desde la barra lateral. `/compact` y `/context` sí funcionan.
@@ -96,14 +108,40 @@ Las 5 páginas se bajaron enteras con `curl` en su versión Markdown (`<página>
 **Lo que la app del celular no muestra** [MOB], [RC]:
 - La app es cliente, no corre código. No permite elegir «Bypass permissions».
 - Los comandos solo de terminal no funcionan.
-- La página de control remoto dice que `/context` y `/usage` salen como texto desde el celular; en las sesiones de la nube, `/context` está confirmado y `/usage` no lo encontré.
+- La página de control remoto dice que `/context` y `/usage` salen como texto desde el celular. En las sesiones de la nube, `/context` está confirmado; `/usage` no lo encontré.
 - El contador de tokens junto al indicador de trabajo y la línea de estado son de la terminal. La documentación no dice si la app los muestra: para ver el consumo, `/context` o Ajustes > Uso en claude.ai.
-- El esfuerzo que se elige desde el celular vale solo para esa sesión.
+- El esfuerzo que se elige desde el celular vale solo para esa sesión [M]: «The level applies to the current session only.»
 
-**Aplicado a este proyecto (te llevo la contraria en las dos primeras):**
-1. **Esfuerzo.** ESTADO §7 (9 oct, recomendación mía, no tuya) dice xhigh para el más grande y el grande, y xhigh para el rápido cuando hay saldo. Las guías dicen otra cosa: empezar en el valor por defecto (medio en el rápido y el grande nuevos; alto en el más grande) y subir solo donde se mida mejora. Para lo mecánico, el medio «fits day-to-day engineering work with a clear scope» [M]. Para matemática, diseño y revisión, xhigh se defiende: a más esfuerzo «tested more edge cases and verified more of its work» [M]. Mi propuesta: valor por defecto para lo mecánico; xhigh solo para matemática, decisiones y revisores. Confianza media: no hay medición propia.
-2. **Memoria que se carga siempre.** El arranque (MEMORIA-CORTA.md) pide leer enteros ESTADO.md (307 líneas, 73 KB) y DECISIONES.md (44 KB), en cada sesión y después de cada compactado: unos 30 mil tokens (estimado a unos 4 caracteres por token, no medido). Las guías piden lo de siempre corto (menos de 200 líneas [MEM]) y lo de a veces a demanda [C]. Propuesta: dejar en ESTADO solo lo vigente (la sección 0) y mover la historia a la bitácora. Confianza alta en el costo; no está medido cuánto se pierde si no se carga.
-3. Además: editar CLAUDE.md a mitad de sesión no cambia nada hasta sesión nueva o compactado («Editing them mid-session does not invalidate the cache, but the edit also doesn't apply.» [PC]).
+**Aplicado a este proyecto:**
+
+1. **Esfuerzo: te contradigo lo que decidiste el 12 oct.**
+   - Lo que decidiste: «dale con xhigh todo bien, vos sabes mas que yo» (MEMORIA-CORTA). `.claude/settings.json` fija xhigh con `effortLevel` y con la variable `CLAUDE_CODE_EFFORT_LEVEL` (commits 4a38c2c y ec6e19d).
+   - Lo que dicen las tres guías por modelo [G]:
+     - El grande: «Start at `medium`, the default on [el grande]» y «Reserve `xhigh` and `max` for work where you've measured a quality gain.»
+     - El rápido: la misma frase de reservar xhigh, y «run routine work at `high` or below, where it's rare.»
+     - El más grande: «Start at the default effort level, `high`, then test the other levels».
+   - Donde xhigh sí se defiende: en matemática, diseño y revisión. Con más esfuerzo el modelo «tested more edge cases and verified more of its work» [M].
+   - Mi propuesta: xhigh solo para eso, y high para lo mecánico del rápido. `arranque-lunes.md` ya lo dice en la línea 15 («en high para lo mecánico»).
+   - Para aplicarlo hay que tocar settings.json; hoy no se cumple y todo corre en xhigh. Con la variable fijada:
+     - desde el celular no se puede elegir otro nivel: «Claude Code refuses a different pick from the effort control» [RC];
+     - el esfuerzo de un subagente no la pisa: «overriding the session level but not the environment variable» [M]; «environment variable takes precedence over both» [SA].
+   - Cómo se haría: quitar la variable y fijar el esfuerzo de cada agente al encargarlo. No está probado: con solo `effortLevel`, la prueba del 12 oct arrancó en medium. Si aceptás, la regla 19 suma «xhigh y máximo solo donde se midió que mejoran».
+   - Confianza media: no hay medición propia.
+
+2. **Memoria que se lee siempre (inferencia por analogía).**
+   - Lo que pasa: el arranque (MEMORIA-CORTA.md) pide leer enteros ESTADO.md (307 líneas, 73 KB) y DECISIONES.md (44 KB), en cada sesión y después de cada compactado. Son unos 30 mil tokens, estimados a unos 4 caracteres por token; no está medido.
+   - Por qué es analogía: las 200 líneas de [MEM] son para CLAUDE.md, no para archivos que un hook manda leer. Lo que sí aplica directo es [C]: el contexto que sobra cuesta en cada mensaje.
+   - Esa lectura entera es el arreglo del error del 10 oct «La memoria no se cargaba» (ESTADO §7b). No hay que quitarla.
+   - Propuesta: adelgazar ESTADO a lo vigente (la sección 0 y las reglas) y mover la historia a la bitácora.
+   - Confianza alta en el costo; no está medido cuánto se pierde con menos.
+
+3. **Verificar contra no recargar al más grande.** La regla 17 choca con dos consejos:
+   - [M], para el más grande: «Skip the verification reminders».
+   - [P]: «verification instructions carried over from prompts tuned for earlier models can cause over-verification, adding tokens and latency».
+
+   Se queda: tu prioridad es errores antes que costo (regla 12).
+
+4. Además: editar CLAUDE.md a mitad de sesión no cambia nada hasta sesión nueva o compactado («Editing them mid-session does not invalidate the cache, but the edit also doesn't apply.» [PC]).
 
 ## D. Fuentes
 
@@ -123,21 +161,24 @@ Todas son documentación oficial de Anthropic, o sea del fabricante. Sesgo: desc
 | [MOB] | https://code.claude.com/docs/en/mobile | 7 oct 2026 | [V] curl, .md completo | La app del celular. |
 | [U] | https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work | 8 oct 2026 | [V] curl, HTML, texto del artículo | Centro de ayuda: límites del chat y de Claude Code. |
 | [U2] | https://support.claude.com/en/articles/9797557-usage-limit-best-practices | 22 sep 2026 | [V] curl, HTML, texto del artículo | Centro de ayuda: cómo rendir el límite. |
-| — | Guía del modelo más grande (se llega desde la tabla «Model-specific guidance» de [P]; sin enlace aquí porque la dirección lleva el nombre del modelo) | no trae | [V] curl, .md (secciones de esfuerzo, escritura y entrega) | Específica de ese modelo. Dice empezar en esfuerzo alto y subir solo con mejora medida. No se usó en el texto para pegar. |
+| [G] | Guías por modelo: la del rápido, la del grande y la del más grande (se llega desde la tabla «Model-specific guidance» de [P]; sin enlace aquí porque cada dirección lleva el nombre del modelo) | no traen | [V] curl, .md (sección «Calibrate effort» de cada una; en la del más grande, también escritura y entrega) | Cada una vale para su modelo. Las tres piden empezar en el esfuerzo por defecto y subir solo con mejora medida (C.1). No se usan en el texto para pegar. |
 | — | Skill `claude-api` (referencia empaquetada, en caché del 6 oct 2026) | 6 oct 2026 | leída en la sesión | Es de la API, no de Claude Code. Solo sirvió para cruzar datos: la caché se lee a cerca de 0,1 del precio y el esfuerzo se juzga por tarea terminada, no por pedido. |
 
-Cómo se probó que las citas existen: un script sacó de este archivo todo lo que va entre comillas (83 frases) y buscó cada una, letra por letra, en el texto bajado. Las 68 en inglés aparecen tal cual (los corchetes marcan los nombres de modelo cambiados por el nivel); las 15 que no aparecen son frases de ejemplo en español, no citas. Dos búsquedas puestas a propósito para fallar (la cita de la fila 5 buscada en [P] y la cita «You are charged for all thinking tokens generated» buscada en [C]) fallaron, como se esperaba.
+Cómo se probó que las citas existen: un script sacó de este archivo todo lo que va entre comillas (96 frases) y buscó cada una, letra por letra, en el texto bajado (en las guías por modelo, también sin el formato de los enlaces). Las 80 en inglés aparecen tal cual; los corchetes marcan los nombres de modelo cambiados por el nivel. De las 16 en español, 3 son citas de archivos del repo y aparecen tal cual en MEMORIA-CORTA, arranque-lunes y ESTADO; las otras son frases de ejemplo o texto propuesto. Dos búsquedas puestas a propósito para fallar (la cita de la fila 5 buscada en [P] y la cita «You are charged for all thinking tokens generated» buscada en [C]) fallaron, como se esperaba.
 
 ## Cómo llegué aquí
 
-- Supuse que tus instrucciones personales las lee el chat de claude.ai y quizá Claude Code en la web. Por eso marqué con (CC) lo que solo vale en Claude Code.
-- Separé las 18 afirmaciones en 24 para verificar una por una.
-- Dudas: si «ultrathink» sirve fuera de la terminal y si las instrucciones personales llegan a Claude Code.
-- Sesgo pesado: todas las fuentes son del fabricante; no hay medición independiente de nada de esto.
+- **Supuesto:** tus instrucciones personales las lee el chat de claude.ai y quizá Claude Code en la web. Por eso marqué con (CC) lo que solo vale en Claude Code.
+- **Cómo verifiqué:** separé una por una las afirmaciones del 10 oct; son 24.
+- **Dudas:** si «ultrathink» sirve fuera de la terminal; si las instrucciones personales llegan a Claude Code; cómo queda el esfuerzo en la nube sin la variable.
+- **Sesgo pesado:** todas las fuentes son del fabricante. No hay medición independiente de nada de esto.
+- **Skills (regla 11):** usé `claude-api` para cruzar caché y esfuerzo; ninguno más aplicaba.
 
 No comprobado:
-- Nada se probó en el iPhone ni en la app. Lo de la app sale de la documentación.
-- No comprobado en la web ni en el chat: «ultrathink»; `/usage` en sesiones de la nube; si las instrucciones personales de claude.ai llegan a Claude Code.
-- Sin página abierta para: cuándo abrir chat nuevo en claude.ai (número o señal); cuánto espacio admiten las instrucciones personales.
+- No probado pegado en claude.ai ni en el iPhone.
+- No comprobado que las instrucciones personales de claude.ai lleguen a Claude Code en la web (las reglas marcadas CC dependen de eso).
+- No comprobado en la web ni en el chat: «ultrathink»; `/usage` en sesiones de la nube; el esfuerzo sin `CLAUDE_CODE_EFFORT_LEVEL` (C.1).
+- Sin página que lo diga:
+  - cuándo abrir chat nuevo en claude.ai (número o señal);
+  - cuánto texto admiten las instrucciones personales.
 - Ninguna página quedó bloqueada por la red.
-- No pasó por el agente `revisor-entrega` (regla 12): este agente no puede lanzar otros. Queda para quien lo encargó.
