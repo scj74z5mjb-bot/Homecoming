@@ -4,7 +4,7 @@
 # Sale con 0 si todo pasa. PARAR=1 corta en la primera falla.
 # MUTANTES=1: además corre la prueba contra copias del hook rotas a propósito, una por cosa que el hook tiene que
 # hacer; cada copia tiene que fallar. Al final dice «fallas con mutantes: 0» si todo pasa y se atrapan todas.
-# Tarda unos 15 s sola y unos 4 minutos con mutantes.
+# Tarda unos 15 s sola y unos 6 minutos con mutantes.
 set -u
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1   # sin la configuración del contenedor (push.negotiate imprimía «fatal»)
 export GIT_AUTHOR_NAME=p GIT_AUTHOR_EMAIL=p@p GIT_COMMITTER_NAME=p GIT_COMMITTER_EMAIL=p@p GIT_TERMINAL_PROMPT=0
@@ -300,6 +300,77 @@ s=$(AVISOS_ESTADO=1 correr $APP UserPromptSubmit); b=$(printf '%s' "$s" | wc -c 
 si '[ "$b" -le 10000 ] && grep -q "(32 nuevos; 40 sin marcar en total)" <<<"$s" && grep -q "^- … y 24 más" <<<"$s"' "66 tampoco en un mensaje: $b bytes"
 si 'utf8_bien "$s"' "67 y sigue siendo UTF-8 válido"
 
+# ---------- Si la bajada falla, el chat se entera ----------
+nuevo_origen "$T/d"
+poner $TAB docs/avisos.md "- T001 · 2026-10-12 · para: App · Uno de Tablero."
+poner $DIS docs/avisos.md "- D001 · 2026-10-12 · para: App · Uno de Diseño."
+poner $APP docs/avisos.md "- A001 · 2026-10-12 · para: Tablero · Uno de App."
+git clone -q "$O" "$T/d/app" 2>/dev/null; cd "$T/d/app"; git checkout -q $APP
+gd=$(git rev-parse --git-dir); sello="$gd/avisos-ultimo-fetch"
+hace() { echo $(( $(date +%s) - $1 )) > "$sello"; }   # hace SEG: el último fetch bueno fue hace SEG segundos
+s=$(correr $APP)
+si '! grep -qE "No pude|no está bajada" <<<"$s" && grep -q "T001" <<<"$s"' "68 con la bajada bien no dice nada de fallas"
+git remote set-url origin "$T/d/no-existe.git"   # de aquí en adelante, bajar falla
+hace 120; s=$(correr $APP); rc=$?
+si '[ $rc -eq 0 ] && ! grep -q "No pude" <<<"$s" && grep -q "T001" <<<"$s"' "69 una falla con el último fetch bueno de hace 2 min: callado, y sigue mostrando lo bajado"
+hace 1700; s=$(correr $APP)
+si '! grep -q "No pude" <<<"$s"' "70 hace 28 min todavía no avisa (el tope es 30)"
+hace 2700; s=$(correr $APP); rc=$?
+si '[ $rc -eq 0 ] && grep -qx "No pude actualizar los avisos de claude/tablero desde hace 45 min." <<<"$s" && grep -qx "No pude actualizar los avisos de claude/investigacion-finerd desde hace 45 min." <<<"$s" && ! grep -q "dreamy" <<<"$s"' \
+   "71 con el último fetch bueno de hace 45 min, una línea por cada otra rama (no la propia)"
+hace 1900; s=$(correr $APP)
+si 'grep -q "desde hace 31 min" <<<"$s"' "72 hace 31 min ya avisa"
+s=$(correr $APP UserPromptSubmit)
+si 'grep -qx "No pude actualizar los avisos de claude/tablero desde hace 31 min." <<<"$s" && grep -q "^Avisos de otros chats: 2 sin marcar" <<<"$s"' "73 en un mensaje también avisa, además de la línea de los avisos"
+s=$(correr $TAB)
+si 'grep -qx "No pude actualizar los avisos de claude/dreamy-faraday-wt46rh desde hace 31 min." <<<"$s" && ! grep -q "de claude/tablero" <<<"$s"' "74 Tablero lo dice de las ramas de App y Diseño, no de la suya"
+rm -f "$sello"; s=$(correr $APP)
+si 'grep -qx "No pude actualizar los avisos de claude/tablero: no hay ningún fetch bueno anotado." <<<"$s"' "75 sin ningún fetch bueno anotado, lo dice"
+git update-ref -d refs/remotes/origin/claude/investigacion-finerd; hace 120; s=$(correr $APP)
+si 'grep -q "^claude/investigacion-finerd no está bajada" <<<"$s" && ! grep -q "No pude actualizar los avisos de claude/investigacion-finerd" <<<"$s" && ! grep -q "No pude actualizar los avisos de claude/tablero" <<<"$s"' \
+   "76 una rama que nunca se bajó dice «no está bajada» (aunque el último fetch bueno sea reciente)"
+git remote set-url origin "$O"; s=$(correr $APP)
+si '! grep -qE "No pude|no está bajada" <<<"$s" && grep -q "D001" <<<"$s" && [ "$(git rev-parse -q --verify refs/remotes/origin/claude/investigacion-finerd)" = "$(git -C "$S" rev-parse $DIS)" ]' \
+   "77 al volver la red baja, y las líneas de falla dejan de salir"
+
+# ---------- «para:» que no se entiende ----------
+# una LECTOR LÍNEAS: Diseño deja LÍNEAS como su docs/avisos.md y el hook corre como LECTOR; la salida queda en $s.
+una() { poner $DIS docs/avisos.md "$2"; s=$(correr "$1"); }
+una $APP '- D002 · 2026-10-12 · para: Diseño (no App) · Paréntesis y no.'
+si '! grep -q "Paréntesis y no" <<<"$s" && grep -q "^1 línea con formato raro en claude/investigacion-finerd (D002):" <<<"$s"' "78 «para: Diseño (no App)» no le llega a App y se avisa como formato raro"
+una $TAB '- D003 · 2026-10-12 · para: Todos menos Tablero · Menos.'; s1=$s; s2=$(correr $APP)
+si '! grep -q "Menos\." <<<"$s1" && ! grep -q "Menos\." <<<"$s2" && grep -q "^1 línea con formato raro en claude/investigacion-finerd (D003):" <<<"$s1"' "79 «Todos menos Tablero» no le llega a Tablero ni a nadie, y se avisa"
+malos=""
+for p in 'App, no Tablero' 'Todos sin Tablero' 'Todos excepto Tablero' 'Todos salvo App' 'NO App' 'Todos MENOS Tablero' 'Diseño y Tablero (menos App)' 'Todos. No App'; do
+  una $APP "- D004 · 2026-10-12 · para: $p · Excluye."
+  s1=$s; s2=$(correr $TAB)
+  if grep -q "Excluye" <<<"$s1$s2" || ! grep -q "^1 línea con formato raro en claude/investigacion-finerd (D004):" <<<"$s1"; then malos="$malos «$p»"; fi
+done
+si '[ -z "$malos" ]' "80 «no», «sin», «excepto», «salvo», «menos» y «(» en «para:» dan formato raro y no le llegan a nadie:$malos"
+una $APP '- D006 · 2026-10-12 · para: App · Con (paréntesis), un no y un menos en el texto, sin problema.'
+si 'grep -q "D006.*Con (paréntesis), un no y un menos" <<<"$s" && ! grep -q "formato raro" <<<"$s"' "81 «(», «no» y «menos» en el texto (no en «para:») no molestan"
+una $APP '- **D007** · 2026-10-12 · para: App · Con negritas.'
+si '! grep -q "Con negritas" <<<"$s" && grep -q "^1 línea con formato raro en claude/investigacion-finerd (D007):" <<<"$s"' "82 una línea con «para:» y el código entre negritas no se pierde en silencio: se avisa con su código"
+una $APP 'D-008 · 2026-10-12 · para: App · Guion en el código.'
+si '! grep -q "Guion" <<<"$s" && grep -q "^1 línea con formato raro en claude/investigacion-finerd (D008):" <<<"$s"' "83 «D-008» (sin viñeta) también se avisa, con su código"
+una $APP '- · 2026-10-12 · para: App · Sin código.'
+si 'grep -q "^1 línea con formato raro en claude/investigacion-finerd (sin código):" <<<"$s"' "84 sin código, dice «sin código»"
+una $APP 'Ejemplo: `- D099 · 2026-10-12 · para: App · No es un aviso: está en un párrafo.`
+- Una viñeta cualquiera, sin nada de avisos.
+# Título · con puntos'
+si '! grep -q "formato raro" <<<"$s" && ! grep -q "D099" <<<"$s"' "85 un ejemplo dentro de un párrafo y una viñeta sin «para:» no son líneas rotas"
+t=""; for i in 1 2 3 4 5 6 7; do t="$t- **D01$i** · 2026-10-12 · para: App · Roto $i.
+"; done
+una $APP "$t"
+si 'grep -q "^7 líneas con formato raro en claude/investigacion-finerd (D011, D012, D013, D014, D015 y 2 más):" <<<"$s"' "86 con muchas líneas rotas, nombra las primeras 5 y cuenta las demás: $(grep 'formato raro' <<<"$s" | cut -c1-120)"
+una $APP '- D020 · 2026-10-12 · para: App y Diseño · Un aviso bueno.'
+si 'grep -q "D020" <<<"$s" && ! grep -q "formato raro" <<<"$s"' "87 un aviso bueno sigue llegando, sin avisos de líneas rotas"
+printf -- '- **A010** · 2026-10-12 · para: Tablero · Con negritas.\n' >> docs/avisos.md
+s=$(correr $APP UserPromptSubmit)
+si 'grep -q "^Tus avisos: 1 línea con formato raro en docs/avisos.md (A010):" <<<"$s"' "88 una línea propia ilegible con «para:» también se avisa, con su código"
+git checkout -q docs/avisos.md
+si 'utf8_bien "$s"' "89 y sigue siendo UTF-8 válido"
+
 echo "fallas: $fallas"
 if [ "${MUTANTES:-0}" = "1" ] && [ "$#" -eq 0 ]; then
   echo "== mutantes (cada uno tiene que fallar)"
@@ -348,7 +419,7 @@ s/-mmin +15 -exec rm -f {} +/-mmin +15 -print/
 s/if command -v timeout >\/dev\/null 2>\&1; then timeout "$s" "$@"; return; fi/timeout "$s" "$@"; return/
 s/( sleep "$s"; kill "$p" )/( sleep 0 )/
 s/^shopt -s nocasematch$/shopt -u nocasematch/
-s/d=${d\/\/\[,\\\/+;.\&:()!\]\/ }/d=${d\/\/,\/ }/
+s/d=${d\/\/\[,\\\/+;.\&:)!\]\/ }/d=${d\/\/,\/ }/
 s/\[ ${#cod} -ge 4 \] \&\& \[ ${#cod} -le 7 \] || return/[ ${#cod} -eq 4 ] || return/
 s/l=${l#"${l%%\[!\[:space:\]\]\*}"}                                            # sin sangría/true/
 s/raros="$raros$q con formato raro/raros="$raros/
@@ -356,10 +427,27 @@ s/elif \[ $n -gt 0 \]; then/elif false; then/
 s/\[ "$evento" = "SessionStart" \] || mostrados=/mostrados=/
 s/case $'\\n'"$mostrados"$'\\n' in \*$'\\n'"$cod"$'\\n'\*) continue ;; esac/true/
 s/sin_push=$((sin_push+1))/true/
-s/raro) propio_raro=$((propio_raro+1)) ;;/raro) ;;/
+s/raro) propio_raro=$((propio_raro+1));/raro) true;/
 s/\[ "$ref" != "$mio" \]/false/
 s/^mia=0; \[ "$(chat_de "$cabeza")" = "$letra" \] \&\& mia=1$/mia=1/
 s/{ \[ $mia -eq 1 \] \&\& cat docs/{ cat docs/
+# Si la bajada falla el chat se entera (tope de 30 min, sin fetch anotado, rama no bajada, la línea sale) y «para:» raro
+# («(», «no», «menos»…, línea ilegible con su código, tope de 5 códigos).
+s/elif \[ "$edad" -gt 1800 \]/elif [ "$edad" -gt 999999 ]/
+s/elif \[ "$edad" -gt 1800 \]/elif [ "$edad" -gt 60 ]/
+s/edad=$(( $(date +%s) - ult ))/edad=0/
+s/if \[ "$edad" = nunca \]; then viejas=/if false; then viejas=/
+/viejas="$viejas$b no está bajada/d
+s/printf '%s' "$viejas"/true/
+s/case "$d" in \*"("\*) return ;; esac/true/
+s/no|menos|sin|excepto|salvo) return ;;/nunca) return ;;/
+s/no|menos|sin|excepto|salvo) return ;;/no|menos) return ;;/
+s/if \[ $bullet -eq 1 \] || \[\[ $l =~ $RE_INICIO \]\]; then/if [[ $l =~ $RE_INICIO ]]; then/
+s/if \[ $bullet -eq 1 \] || \[\[ $l =~ $RE_INICIO \]\]; then/if [ $bullet -eq 1 ]; then/
+s/if \[ $bullet -eq 1 \] || \[\[ $l =~ $RE_INICIO \]\]; then/if true; then/
+s/if \[\[ $l =~ $RE_CODIGO \]\]; then/if false; then/
+s/\[ $r -gt 5 \] \&\& rcods=/true \&\& rcods=/
+s/\[ $r -le 5 \] \&\& { c1=/true \&\& { c1=/
 s/^if \[ $mia -eq 1 \] \&\& \[ -f docs\/avisos.md \]; then$/if [ -f docs\/avisos.md ]; then/
 MUTANTES
   fallas=$((fallas + m))

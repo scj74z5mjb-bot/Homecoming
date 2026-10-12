@@ -6,7 +6,10 @@
 # Cada chat escribe sus avisos en docs/avisos.md de SU rama, una línea por aviso. Una línea válida:
 #   - T001 · 2026-10-12 · para: App y Diseño · El texto del aviso, en una sola línea.
 # Código: T (Tablero), A (App) o D (Diseño) y de 3 a 6 cifras. «para:» acepta App, Diseño, Tablero o Todos, varios
-# con «y», coma o «/». Da igual mayúsculas, «Diseno» sin tilde, sangría o un punto al final.
+# con «y», coma o «/». Da igual mayúsculas, «Diseno» sin tilde, sangría o un punto al final. Si «para:» trae
+# un paréntesis o «no», «menos», «sin», «excepto», «salvo» (excluir a alguien: «Todos menos Tablero»), el hook no
+# sabe a quién va: es formato raro, no se le entrega a nadie y se avisa. Una línea con «para:» que empieza con viñeta
+# o con una letra de código pero no se lee («**T128**», «T-128») también se avisa, con su código si se le ve.
 # UN AVISO SOLO LLEGA DESPUÉS DE COMMIT Y PUSH a la rama de quien lo escribe: este hook lee origin/<rama>.
 # Quien lo escribió lo cierra agregando « · cerrado» al final de la línea.
 # Quien lo recibe lo marca poniendo su código en docs/avisos-vistos.txt de su rama (una línea por código,
@@ -15,7 +18,9 @@
 # Qué muestra: al abrir (SessionStart), los avisos para este chat abiertos y sin marcar, cada uno hasta 700 bytes
 # (si es más largo, dice que se cortó y cómo leerlo entero). En cada mensaje, solo los nuevos enteros; los que ya
 # salieron, en una línea. También: líneas que parecen avisos y no se entienden (en las otras ramas y en la propia),
-# avisos propios sin push y, al abrir, si esta copia del hook no es la de claude/tablero.
+# avisos propios sin push y, al abrir, si esta copia del hook no es la de claude/tablero. Si la bajada falla, el chat
+# se entera: «No pude actualizar los avisos de <rama> desde hace N min» cuando el último fetch bueno tiene más de
+# 30 minutos (o no hay ninguno anotado), y «<rama> no está bajada» si esa rama nunca se bajó. Con todo bien, calla.
 # La salida no pasa de unos 9 mil bytes (el tope de Claude Code es 10 mil caracteres): lo mide probar-avisos.sh.
 # Nunca frena al chat: siempre sale con 0. En git solo escribe origin/<otra rama> (con sus objetos) y archivos
 # avisos-* dentro de .git. En un clon superficial baja con --depth=1, salvo que ya tenga ese commit: así nunca
@@ -136,17 +141,33 @@ if [ "${AVISOS_SIN_FETCH:-0}" != "1" ]; then
 fi
 
 shopt -s nocasematch
+RE_INICIO='^[TAD][-_#*[:space:]]{1,3}[0-9]'                            # «T-128», «T 128»: arranque de un código mal escrito
+RE_CODIGO='(^|[^0-9a-zA-Z])([TAD])[^0-9a-zA-Z]{0,3}([0-9]{3,6})'      # el código que se le ve a una línea ilegible
 # leer LÍNEA: deja tipo=aviso (con cod, fecha, dest, texto y cerrado), tipo=raro (parece un aviso, porque empieza
-# con un código, y no se entiende) o tipo=nada (título, párrafo, línea vacía).
+# con un código, o con viñeta y un «para:», y no se entiende; deja el código que se le vea en cod) o tipo=nada
+# (título, párrafo, línea vacía).
 leer() {
-  local l=$1 resto campo x d w hay_para=0 cola=""
+  local l=$1 resto campo x d w hay_para=0 cola="" bullet=0 m
   tipo=nada; cod=""; fecha=""; dest=" "; texto=""; cerrado=0
   # Una línea enorme se mira solo hasta 1200 bytes (el renglón igual se corta a 700): con textos de megas,
   # los recortes de bash tardan minutos. «· cerrado» se busca entonces en la cola de la línea entera.
   if [ ${#l} -gt 1200 ]; then cola=${l: -40}; l=${l:0:1200}; fi
   l=${l#"${l%%[![:space:]]*}"}                                            # sin sangría
-  case "$l" in [-*+]*) l=${l#?}; l=${l#"${l%%[![:space:]]*}"} ;; esac    # sin viñeta
-  case "$l" in [TAD][0-9]*) ;; *) return ;; esac
+  case "$l" in [-*+]*) bullet=1; l=${l#?}; l=${l#"${l%%[![:space:]]*}"} ;; esac    # sin viñeta
+  case "$l" in [TAD][0-9]*) ;; *)
+    # No empieza con un código. Con «para:» y viñeta (o una letra de código suelta: «T-128»), es un aviso mal
+    # escrito: se cuenta como raro, con el código que se le vea. Un párrafo que cita un ejemplo no cuenta.
+    case "$l" in *para:*)
+      if [ $bullet -eq 1 ] || [[ $l =~ $RE_INICIO ]]; then
+        tipo=raro
+        if [[ $l =~ $RE_CODIGO ]]; then
+          m=${BASH_REMATCH[2]}; case "$m" in t) m=T ;; a) m=A ;; d) m=D ;; esac
+          cod="$m${BASH_REMATCH[3]}"
+        fi
+      fi ;;
+    esac
+    return ;;
+  esac
   tipo=raro
   resto=${l#?}; cod=${resto%%[!0-9]*}; resto=${resto#"$cod"}
   case "${l:0:1}" in t) cod="T$cod" ;; a) cod="A$cod" ;; *) cod="D$cod" ;; esac
@@ -168,9 +189,11 @@ leer() {
     case "$cola" in cerrado|cerrada|cerrado.|cerrada.) cerrado=1; tipo=aviso; return ;; esac ;; esac
   case "${texto##* · }" in cerrado|cerrada|cerrado.|cerrada.) cerrado=1; tipo=aviso; return ;; esac
   [ -n "$texto" ] || return
-  d=${d//[,\/+;.&:()!]/ }
+  case "$d" in *"("*) return ;; esac                  # «Diseño (no App)»: no se sabe a quién va → raro
+  d=${d//[,\/+;.&:)!]/ }
   for w in $d; do
     case "$w" in
+      no|menos|sin|excepto|salvo) return ;;           # «Todos menos Tablero» excluye a alguien → raro
       app) dest="$dest App " ;;
       diseño|diseÑo|diseno) dest="$dest Diseño " ;;
       tablero) dest="$dest Tablero " ;;
@@ -210,16 +233,24 @@ vistos=$( { [ $mia -eq 1 ] && cat docs/avisos-vistos.txt 2>/dev/null; echo
 mostrados=""
 [ "$evento" = "SessionStart" ] || mostrados=$(cat "$gd/avisos-mostrados-$letra" 2>/dev/null)
 
-nuevos=""; mostrar=""; codigos=""; raros=""; estado=""; n=0; k=0
+nuevos=""; mostrar=""; codigos=""; raros=""; estado=""; viejas=""; n=0; k=0
+# Hace cuánto fue el último fetch bueno (el sello es de todas las otras ramas juntas): si falla la bajada, el chat se entera.
+ult=$(cat "$sello" 2>/dev/null); case "$ult" in ''|*[!0-9]*) edad=nunca ;; *) edad=$(( $(date +%s) - ult )) ;; esac
 for b in $otras; do
   case "$b" in claude/tablero) de="Tablero" ;; claude/dreamy-faraday-wt46rh) de="App" ;; *) de="Diseño" ;; esac
-  if ! git rev-parse -q --verify "refs/remotes/$ORIGEN/$b" >/dev/null 2>&1; then estado="$estado $b: no está bajada;"; continue; fi
+  if ! git rev-parse -q --verify "refs/remotes/$ORIGEN/$b" >/dev/null 2>&1; then
+    estado="$estado $b: no está bajada;"
+    viejas="$viejas$b no está bajada: no veo sus avisos (¿sin red, o esa rama no está en $ORIGEN?)."$'\n'
+    continue
+  fi
+  if [ "$edad" = nunca ]; then viejas="${viejas}No pude actualizar los avisos de $b: no hay ningún fetch bueno anotado."$'\n'
+  elif [ "$edad" -gt 1800 ]; then viejas="${viejas}No pude actualizar los avisos de $b desde hace $(( edad / 60 )) min."$'\n'; fi
   if ! git cat-file -e "$ORIGEN/$b:docs/avisos.md" 2>/dev/null; then estado="$estado $b: sin docs/avisos.md;"; continue; fi
   lineas=$(git show "$ORIGEN/$b:docs/avisos.md" 2>/dev/null | tr -d '\000-\010\013-\037\177')
-  r=0; t=0
+  r=0; t=0; rcods=""
   while IFS= read -r l; do
     leer "$l"
-    [ "$tipo" = raro ] && { r=$((r+1)); continue; }
+    [ "$tipo" = raro ] && { r=$((r+1)); [ $r -le 5 ] && { c1=${cod:0:10}; rcods="$rcods${rcods:+, }${c1:-sin código}"; }; continue; }
     [ "$tipo" = aviso ] || continue
     t=$((t+1))
     [ $cerrado -eq 1 ] && continue
@@ -234,18 +265,19 @@ for b in $otras; do
   estado="$estado $b: $t avisos;"
   if [ $r -gt 0 ]; then
     [ $r -eq 1 ] && q="1 línea" || q="$r líneas"
-    raros="$raros$q con formato raro en $b: parecen avisos y no se entienden, así que no le llegan a nadie (verlas: git show $ORIGEN/$b:docs/avisos.md). Avisale a ese chat con un aviso tuyo, o a Wilmer."$'\n'
+    [ $r -gt 5 ] && rcods="$rcods y $((r - 5)) más"
+    raros="$raros$q con formato raro en $b ($rcods): parecen avisos y no se entienden, así que no le llegan a nadie (verlas: git show $ORIGEN/$b:docs/avisos.md). Avisale a ese chat con un aviso tuyo, o a Wilmer."$'\n'
   fi
 done
 
 # Los avisos propios: líneas que no se entienden y avisos que todavía no están en origin/<rama propia>.
-propio_raro=0; sin_push=0
+propio_raro=0; sin_push=0; pcods=""
 if [ $mia -eq 1 ] && [ -f docs/avisos.md ]; then
   subidos=$(git show "$ORIGEN/$propia:docs/avisos.md" 2>/dev/null | while IFS= read -r l; do leer "$l"; [ -n "$cod" ] && echo "$cod"; done)
   while IFS= read -r l || [ -n "$l" ]; do
     leer "$l"
     case "$tipo" in
-      raro) propio_raro=$((propio_raro+1)) ;;
+      raro) propio_raro=$((propio_raro+1)); [ $propio_raro -le 5 ] && { c1=${cod:0:10}; pcods="$pcods${pcods:+, }${c1:-sin código}"; } ;;
       aviso) case $'\n'"$subidos"$'\n' in *$'\n'"$cod"$'\n'*) ;; *) sin_push=$((sin_push+1)) ;; esac ;;
     esac
   done < docs/avisos.md
@@ -268,13 +300,15 @@ marcar="Cuando leás un aviso, poné su código en una línea de docs/avisos-vis
     echo "Avisos de otros chats: $n sin marcar ($codigos), ya mostrados más arriba en esta conversación. $marcar"
   fi
   if [ "$evento" = "SessionStart" ] || [ -n "$nuevos" ]; then printf '%s' "$raros"; fi
+  printf '%s' "$viejas"   # bajada fallida (más de 30 min sin un fetch bueno, o rama sin bajar): en cada mensaje, hasta que se arregle
   if [ $sin_push -gt 0 ]; then
     echo "Tus avisos: $sin_push de docs/avisos.md todavía no le llegan a nadie. Falta commit y push a $propia."
   fi
   if [ $propio_raro -gt 0 ]; then
     [ $propio_raro -eq 1 ] && q="1 línea" || q="$propio_raro líneas"
+    [ $propio_raro -gt 5 ] && pcods="$pcods y $((propio_raro - 5)) más"
     case "$letra" in T) q2="App y Diseño" ;; A) q2="Diseño y Tablero" ;; *) q2="App y Tablero" ;; esac
-    echo "Tus avisos: $q con formato raro en docs/avisos.md: parecen avisos y no se entienden, así que no le llegan a nadie. Una línea válida: - ${letra}001 · 2026-10-12 · para: $q2 · El texto, en una línea."
+    echo "Tus avisos: $q con formato raro en docs/avisos.md ($pcods): parecen avisos y no se entienden, así que no le llegan a nadie. Una línea válida: - ${letra}001 · 2026-10-12 · para: $q2 · El texto, en una línea."
   fi
   if [ "$evento" = "SessionStart" ] && [ "$propia" != "claude/tablero" ]; then
     ref=$(git rev-parse -q --verify "$ORIGEN/claude/tablero:.claude/hooks/avisos.sh" 2>/dev/null)
