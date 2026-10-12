@@ -11,14 +11,15 @@
 - **Destino** (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.»
 - **Una sola fuente por cosa:** las decisiones van en el libro y el producto en el spec. El tablero señala con códigos y enlaces; no copia.
 
-## Dónde estamos (12 oct, 3:05 p. m.; chat `session_01U7gk2sY5HVFB3jrAtVLZxP`)
-- **Mapa:** 28 pasos en `.scratch/rediseno-a-beta/`. Tercera revisión: «se entrega» (`docs/tablero/revisiones/2026-10-12-mapa-3.md`); sus arreglos, de 133cf9b a ec34fba. Prueba: `python3 .scratch/rediseno-a-beta/cobertura.py` (piso mecánico: el código aparece en algún paso; no mira versiones ni el paso correcto). Se le mostró a Wilmer en resumen el 12 oct, ~3:30 p. m.
-- **Regla de Wilmer (12 oct): «necesito que se hablen entre sí».** Cada decisión suya: `para-el-libro.md` + aviso en `docs/avisos.md` (al menos «para: Diseño») + commit y push, en el mismo turno. Al empezar y antes de cerrar algo, leer los avisos de las otras ramas. Leídos: D001, D002, A004. Escritos: T003 a T007.
-- **Modelos (Wilmer, 12 oct, 3:25 p. m.): «[el rápido] construye, [el grande] revisa, no quiero estar gastando de forma innecesaria».** Cada agente que construye se lanza con el modelo rápido (parámetro `model` del agente), y se le dice a Wilmer el modelo al lanzarlo. El grande solo revisa (`revisor-entrega` ya trae el suyo). El kanban y el buzón se lanzaron con el grande por herencia sin decírselo; Wilmer dijo que terminen así.
-- **Buzón de avisos:** hook `.claude/hooks/avisos.sh`, avisos en `docs/avisos.md`. Un agente arregla lo de `docs/tablero/revisiones/2026-10-12-buzon.md`; después, revisor y el pedido de `docs/tablero/prompts/instalar-avisos.md` para Wilmer, en el chat.
-- **Kanban:** encargo en `docs/tablero/kanban/ENCARGO-constructor.md` (3c4a64c); lo construye un agente sobre la página «Tu turno» de App. Después: `revisor-entrega`, publicar en un enlace nuevo, sembrar `meta` y las tarjetas de Tablero, y darle a App y Diseño la URL y `FORMATO.md`.
-- **Falta:** la noche (encargo, paso 4): `docs/tablero/NOCHE.md` y el Routine, cuando el kanban tenga URL.
-- **Chats:** App es «Homecoming · app · desde el 12 oct (noche)» (`session_01BRFfcjcRxf33B8VtmW71o2`); el viejo lo archivó App con el sí de Wilmer (aviso A004). La v7.60 está cerrada en `proto/v760` @ de7990f, en revisión antes de `beta-prueba`. Tablero anterior archivado.
+## Dónde estamos (12 oct, ~4:20 p. m.; pase en `docs/handoff/2026-10-12-tablero-noche.md`)
+- **Rol:** Tablero es el director de proyecto (Wilmer, 4:08 p. m.). App y Diseño revisan con Tablero antes de empezar y le avisan todo «para: Tablero»; Tablero se lo muestra a Wilmer. Tablero lee los avisos en cada mensaje de Wilmer y cada noche; nadie lo espera («sí, la 1»).
+- **Regla de avisos (Wilmer, 12 oct: «necesito que se hablen entre sí»):** cada decisión de Wilmer en este chat va a `docs/tablero/para-el-libro.md` (sus palabras y la hora) y a un aviso en `docs/avisos.md` (al menos «para: Diseño»), con commit y push en el mismo turno. Cada aviso leído: hacer lo que toca, su código en `docs/avisos-vistos.txt`, y contestar con otro aviso si algo cambió.
+- **Modelos (Wilmer, 3:25 p. m.): «[el rápido] construye, [el grande] revisa».** Cada agente que construye sale con el modelo rápido (parámetro `model`) y se le dice a Wilmer al lanzarlo.
+- **Mapa:** 28 pasos en `.scratch/rediseno-a-beta/`, tercera revisión «se entrega»; prueba `python3 .scratch/rediseno-a-beta/cobertura.py`.
+- **Kanban:** `docs/tablero/kanban/`. Revisado («no se publica todavía», `docs/tablero/revisiones/2026-10-12-kanban.md`); arreglos del modelo rápido. Sigue: revisar, publicar en enlace nuevo, sembrar `meta`, URL a App y Diseño. Wilmer: «avisame cuando esté publicado».
+- **Buzón:** hook `.claude/hooks/avisos.sh` (47d878c), segunda revisión «se entrega» con arreglos antes de pegarlo (`docs/tablero/revisiones/2026-10-12-buzon-2.md`).
+- **Noche:** `docs/tablero/NOCHE.md` y `docs/tablero/ULTIMA.txt` escritos; falta la URL del kanban y crear el Routine.
+- **Chats:** App es «Homecoming · app · desde el 12 oct (noche)» (`session_01BRFfcjcRxf33B8VtmW71o2`); Diseño, `session_01JHfGst4AfQhV7TDpv7DL6y`. Los tableros viejos, archivados.
 - **Wilmer (12 oct):** revisar lo que hacen App y Diseño antes de cada tanda de preguntas, «para cuando armes tu decisión, estén en la misma página».
 
 ## Lo que quedó de la rama de diseño
