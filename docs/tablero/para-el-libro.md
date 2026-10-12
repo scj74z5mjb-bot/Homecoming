@@ -4,16 +4,22 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 
 ## 12 oct 2026, mediodía · orden de los chats (paso 1 del encargo)
 - **Archivar los cerrados y las pruebas de Homecoming.** Wilmer: «si se archiva se pierde todo o solo se guarda? me gustaría que haya orden entonces creo que es una buena idea».
-  - Se le contestó: la conversación queda para leer y se puede desarchivar; los enlaces siguen vivos (probado con un enlace de prueba).
-  - Hecho: 9 archivados. Lista en `docs/tablero/chats.md`.
+  - Se le contestó: la conversación queda para leer y se puede desarchivar; los enlaces siguen vivos (probado una vez con un enlace de prueba); se libera el contenedor, y lo que no esté en git se puede perder.
+  - Se archivó antes de que leyera esa respuesta: 9 (7 de Homecoming, la prueba de enlaces y «Cloud vs local»). Lista en `docs/tablero/chats.md`.
 - **La noche archiva la noche anterior.** Wilmer: «si, que se cierre cuando el otro se genere, así me da chance de verlo.»
 - **Los chats que no son de Homecoming.** Wilmer: «archivarlos y puedes abrirme un proyecto aparte para cualquier duda que yo tenga en code porfa».
   - «Cloud vs local» se archivó. El sistema de permisos frenó «Análisis de stocks WDAY».
   - Se abrió el chat «Dudas de Claude Code (Wilmer)», sin repositorio.
-- **Etiquetas.** Wilmer: «siempre veo lo que dicen los chats». Él ve los títulos. El orden va en los títulos y en archivar.
+- **Etiquetas.** Pregunta: «¿ves las etiquetas de tus chats o podés filtrar por ellas?». Wilmer: «siempre veo lo que dicen los chats». Leído como: ve los títulos. El orden va en los títulos y en archivar.
 
 ## 12 oct 2026, mediodía · destino del mapa (paso 2, grilling, tanda 1)
 - **Destino y PM1 «a».** Pregunta: «¿Así termina el mapa? La beta abre cuando el rediseño (maquetas N y O, el plan de 43 puntos) y lo ya planeado (no perder datos, ingreso sin día fijo, horas, «Contanos») están en la app, pulidos, vistos por vos en tu iPhone y con el ensayo hecho. Eso contesta también PM1: el rediseño va antes de la beta.» Wilmer: «Sí, así (Recomendado)». Para el libro: **PM1 «a»** (el rediseño entra antes de abrir la beta).
 - **Alcance.** Pregunta: ¿qué tan grande es la beta?; hoy no están en el plan: el PRO, la bienvenida viva, «¿Ya pagaste?», los 18 stickers que faltan, la letra del iPhone, conectar otro teléfono y la app nativa. Wilmer: «Agregar algunas». Se le pregunta cuáles, una por una.
 - **Pulido.** Propuesta: cada pantalla vista en su iPhone de día y de noche; ningún texto en español sin su visto bueno; pruebas en verde y revisores sin bloqueos; el ensayo completo y un Android prestado. Wilmer: «Más el inglés revisado» (las cuatro y, además, una persona revisa el inglés antes de abrir).
 - **Fecha.** Wilmer: «voy con opción 1, pero gustaría tenerla a fin de mes, si hay que moverla, todo bien». Opción 1: la fecha se propone con su cuenta cuando el mapa esté trazado. Meta blanda: 31 oct 2026.
+
+## 12 oct 2026, mediodía · alcance de la beta (paso 2, grilling, tanda 2)
+- **«¿Ya pagaste?» el día de pago** (la opción 1 del 6 oct). Wilmer: «Sí, entra (Recomendado)». Falta decidir si pregunta el día que le pagan a la persona o el día que vence cada deuda.
+- **Deudas en dólares con el tipo de cambio del BCCR del día** (X1 y `docs/propuestas/2026-10-02-colones-dolares.md`). Wilmer: «Sí, entra». Se le recomendó «después de la beta» (cambia la matemática de todo y pide servidor con el token del BCCR). Para el libro: la idea de colones y dólares deja de ser «sin decidir»: entra en la beta.
+- **Bienvenida viva** (casa con vecinos, cables, carrito, zaguate; arte nuevo de Wilmer y T1b). Wilmer: «Sí, entra». Se le recomendó «después de la beta».
+- **Los 18 stickers que faltan.** Wilmer: «dame unos cuantos mas para poder pedirlos a Astar». Leído como: entran algunos más en la beta; él los genera con Astra y pide los prompts.
