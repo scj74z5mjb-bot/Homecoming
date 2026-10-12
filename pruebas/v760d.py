@@ -364,6 +364,80 @@ async def x3_01(b, errs_out):
     return o.fin()
 
 
+# ================================================================= x4 y x5 · H6 · paso 5 de Armá tu plan con compras a cuotas: lo que dice sale del motor
+ROPA = deuda('c1', 'Ropa', 'cuotas', 60000, 20000, 5)
+TELE = deuda('c2', 'Tele', 'cuotas', 100000, 50000, 20)
+PREST0 = deuda('l0', 'Prestamo', 'loan', 500000, 25000, 10, apr=0)
+TARJ = deuda('t1', 'Tarjeta', 'card', 60000, 15000, 15, apr=36)
+TARJ1 = deuda('t1', 'Tarjeta', 'card', 30000, 15000, 15, apr=36)    # queda en cero en 2 meses, el mismo mes que Tele; después solo quedan compras a cuotas
+ONB = deuda('o1', 'Faltan de anotar', 'loan', 500000, 30000, 15, apr=20, onb=True)
+
+
+async def paso5(p):
+    """Deudas → Revisar mi plan → siguiente (o el camino) hasta el paso 5 «Así arrancás»."""
+    await p.ir('debts')
+    await p.pg.click('#planCard [data-action=wiz-open]'); await p.esp(600)
+    for _ in range(8):
+        if await p.ev("()=>wiz?wiz.step:null") == 5: break
+        if await p.pg.locator('.wiz [data-action=wiz-choose]').count(): await p.pg.click('.wiz [data-action=wiz-choose]')
+        else: await p.pg.click('.wiz [data-action=wiz-next]')
+        await p.esp(450)
+    return await p.ev("()=>wiz?wiz.step:null")
+
+
+# a qué deudas les da el motor lo de más, mes a mes (opts.hits), con lo que muestra el paso 5
+RECIBEN_JS = "()=>{const W=wizAll(),h=[];simulate(W,wiz.budget,wiz.method,{hits:h});return [...new Set(h.flat().map(i=>W[i].name))].sort()}"
+FRASE5_JS = "()=>[...document.querySelectorAll('.wiz p.body')].map(e=>e.innerText.replace(/\\s+/g,' ').trim()).filter(x=>/queda en cero en|reaches zero in/.test(x))"
+STARTS_JS = "()=>{const e=document.querySelector('.wiz .wz-starts');return e&&e.offsetParent!==null?e.innerText.replace(/\\s+/g,' ').trim():null}"
+
+
+@caso('x4-01', True)
+async def x4_01(b, errs_out):
+    """H6a: en el paso 5, «Ahí los {min} que le pagabas pasan a {next}» nombra la deuda que de verdad recibe esa plata según el motor (guion del adversario: sweep.py
+    «prest0+cuotas», misc2.py). Préstamo al 0 % + Ropa + Tele, ₡145,000: el motor le da lo de más solo al préstamo y Ropa sigue con su cuota → «pasan a Prestamo»
+    (antes «pasan a Ropa»). Tarjeta que queda en cero con Tele y después solo quedan compras a cuotas: el motor no le da lo de más a ninguna → solo «Tarjeta queda en cero…»
+    (antes «pasan a Ropa»). Control: tarjeta + compras a cuotas, la tarjeta recibe lo de Tele → «pasan a Tarjeta», como antes. ES y EN."""
+    o = Obs()
+    CASOS5 = (
+        ('prestamo0', [PREST0, ROPA, TELE], 145000, ['Prestamo'],
+         {'es': ['Tele queda en cero en 2 meses (noviembre de 2026). Ahí los ₡50,000 que le pagabas pasan a Prestamo.'],
+          'en': ['Tele reaches zero in 2 months (November 2026). Then the ₡50,000 you were paying it moves to Prestamo.']}),
+        ('tarjeta primero', [TARJ1, ROPA, TELE], 100000, ['Tarjeta'],
+         {'es': ['Tarjeta queda en cero en 2 meses (noviembre de 2026).'], 'en': ['Tarjeta reaches zero in 2 months (November 2026).']}),
+        ('control tarjeta', [TARJ, ROPA, TELE], 100000, ['Tarjeta'],
+         {'es': ['Tele queda en cero en 2 meses (noviembre de 2026). Ahí los ₡50,000 que le pagabas pasan a Tarjeta.'],
+          'en': ['Tele reaches zero in 2 months (November 2026). Then the ₡50,000 you were paying it moves to Tarjeta.']}),
+    )
+    for nom, ds, bu, reciben, esperado in CASOS5:
+        for lang in ('es', 'en'):
+            p = await abrir(b, estado(ds, budget=bu), lang=lang); errs_out.extend(p.errs)
+            o.eq(f'{nom}/{lang} · paso', await paso5(p), 5)
+            o.eq(f'{nom}/{lang} · el motor le da lo de más a', await p.ev(RECIBEN_JS), reciben)
+            o.eq(f'{nom}/{lang} · frase del paso 5', await p.ev(FRASE5_JS), esperado[lang])
+            await p.cerrar()
+    return o.fin()
+
+
+@caso('x5-01', True)
+async def x5_01(b, errs_out):
+    """H6b: «Faltan de anotar» + Ropa + Tele (₡150,000). El motor le da lo de más a «Faltan de anotar» (regla 2 de v7.59; regla 14 del cierre de v7.60: cuenta como deuda
+    que recibe lo de más) y Deudas dice «Primero Faltan de anotar…»; el paso 5 decía «Tu plan empieza por Ropa», una compra a cuotas que nunca recibe lo de más. Ahora
+    dice «Tu plan empieza por Faltan de anotar», con la misma clave (wz4_mine_h). Control: con una tarjeta tuya, el plan sigue empezando por la tarjeta (6l Q). ES y EN."""
+    o = Obs()
+    for nom, ds, bu, reciben, nombre in (('onb+cuotas', [ONB, ROPA, TELE], 150000, ['Faltan de anotar'], 'Faltan de anotar'),
+                                         ('control onb+tarjeta+cuotas', [ONB, TARJ, ROPA, TELE], 170000, ['Faltan de anotar', 'Tarjeta'], 'Tarjeta')):
+        for lang in ('es', 'en'):
+            p = await abrir(b, estado(ds, budget=bu), lang=lang); errs_out.extend(p.errs)
+            await p.ir('debts')
+            orden = limpio(await p.ev("()=>{const e=document.getElementById('planOrder');return e&&e.offsetParent!==null?e.innerText:''}"))
+            o.si(f'{nom}/{lang} · Deudas dice primero {nombre}', orden.startswith(('Primero ' if lang == 'es' else 'First ') + nombre), orden)
+            o.eq(f'{nom}/{lang} · paso', await paso5(p), 5)
+            o.eq(f'{nom}/{lang} · el motor le da lo de más a', await p.ev(RECIBEN_JS), reciben)
+            o.eq(f'{nom}/{lang} · encabezado del paso 5', await p.ev(STARTS_JS), ('Tu plan empieza por ' if lang == 'es' else 'Your plan starts with ') + nombre)
+            await p.cerrar()
+    return o.fin()
+
+
 async def principal():
     solo = [s for s in os.environ.get('SOLO', '').split(',') if s]
     motores = [m for m in os.environ.get('MOTORES', 'chromium,webkit').split(',') if m]
