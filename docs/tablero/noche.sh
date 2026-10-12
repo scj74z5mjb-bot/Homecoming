@@ -3,11 +3,14 @@
 #   inicio          fecha y hora de Costa Rica, el título de la noche, la hora en UTC para el kanban y la carpeta de lectura (la deja vacía)
 #   git             baja las ramas e imprime, por rama, los commits nuevos desde docs/tablero/ULTIMA.txt
 #   avisos          avisos de App y de Diseño para Tablero que nadie atendió
+#   anterior        la sesión de la noche anterior, leída de la línea «Sesión:» del último diario que no es de hoy
 #   base CARPETA    arma docs/tablero/kanban/base.json con lo que ArtifactData guardó en CARPETA (out_dir)
 #   camino CARPETA  calcula el camino de versiones con la regla de NOCHE.md; si cambia algo, deja CARPETA/escribir-camino.json
+#   chats CARPETA [N "título nuevo"]...  muestra los chats de meta/chats; con N y título, deja la lista completa en CARPETA/escribir-chats.json
 #   ultima          pone al día docs/tablero/ULTIMA.txt con las ramas que «git» miró
 #   revisar         comprueba lo que se va a subir
-# Sin orden hace «git». Solo escribe dentro de docs/tablero/ y de .git/. Nunca hace commit ni push.
+# Sin orden hace «git». Solo escribe dentro de docs/tablero/, de .git/ y de un archivo temporal. Nunca hace commit ni push.
+# Se prueba con docs/tablero/probar-noche.sh (origin local de mentira).
 # Un clon de una sola rama (el de una sesión nueva) no trae las otras ramas: «git» ensancha el refspec y baja cada una.
 export PYTHONIOENCODING=utf-8
 # cut y awk cuentan letras, no bytes, para no partir una «ñ» o una tilde
@@ -29,11 +32,16 @@ necesita_python() {
 }
 visto() { awk -v r="$1" '$1 == r { print $2; exit }' "$ULT" 2>/dev/null; }
 grupo() { case "$1" in "$DIS") echo D ;; "$TAB") echo T ;; *) echo A ;; esac; }
-hoy_cr() { TZ=America/Costa_Rica date +%Y-%m-%d; }
+# Costa Rica es UTC-6 todo el año. Si esta máquina no tiene la zona (sin tzdata), date contesta +0000 sin avisar:
+# se comprueba y, si no da -0600, se usa CST6, que no necesita tzdata.
+TZCR=America/Costa_Rica
+[ "$(TZ=$TZCR date +%z)" = "-0600" ] || TZCR=CST6
+cr() { TZ=$TZCR date "$@"; }
+hoy_cr() { cr +%Y-%m-%d; }
 
 cmd_inicio() {
   local m=(ene feb mar abr may jun jul ago set oct nov dic) dia mes hora
-  read -r dia mes hora < <(TZ=America/Costa_Rica date '+%d %m %H:%M')
+  read -r dia mes hora < <(cr '+%d %m %H:%M')
   echo "hoy_cr=$(hoy_cr)   hora_cr=$hora   (diario: docs/tablero/diario/$(hoy_cr).md)"
   echo "titulo=Homecoming · Tablero · noche $((10#$dia)) ${m[$((10#$mes - 1))]}"
   echo "iso_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)   (para meta/tablero.fecha)"
@@ -51,7 +59,11 @@ cmd_git() {
     echo "AVISO: no pude listar las ramas proto/* de origin (¿sin red?). Uso solo las ramas fijas."
   fi
   : > "$ESTADO"
-  [ $protos_ok -eq 1 ] && echo "#protos-ok" >> "$ESTADO"
+  if [ $protos_ok -eq 1 ]; then
+    echo "#protos-ok" >> "$ESTADO"
+    # las proto/* que origin dice tener (aunque su bajada falle): «ultima» solo quita de ULTIMA.txt las que no están aquí
+    printf '%s\n' "$protos" | grep -v '^$' | sed 's/^/#remoto /' >> "$ESTADO"
+  fi
   fallaron=" "
   for r in $APP $DIS $TAB $BETA $protos; do
     git fetch -q --depth=100 origin "$r" 2>/dev/null || { echo "NO BAJÓ $r"; fallaron="$fallaron$r "; }
@@ -304,19 +316,24 @@ PY
 cmd_ultima() {
   [ -s "$ESTADO" ] || { echo "Falta correr «git» antes (no sé qué ramas miré)."; exit 1; }
   necesita_python ultima
-  python3 - "$ESTADO" "$ULT" "$(TZ=America/Costa_Rica date '+%Y-%m-%d %H:%M')" <<'PY'
+  python3 - "$ESTADO" "$ULT" "$(cr '+%Y-%m-%d %H:%M')" <<'PY'
 import sys
 
 estado, ult, ahora = sys.argv[1:4]
-nuevo, orden, protos_ok = {}, [], False
+nuevo, orden, remoto, protos_ok = {}, [], set(), False
 for l in open(estado, encoding='utf-8'):
     l = l.strip()
     if l == '#protos-ok':
         protos_ok = True
+    elif l.startswith('#remoto '):
+        remoto.add(l.split(None, 1)[1])
     elif l and not l.startswith('#'):
         r, h = l.split()[:2]
         nuevo[r] = h
         orden.append(r)
+if not nuevo:
+    print('No miré ninguna rama (todas las bajadas fallaron): no toco ULTIMA.txt. Anotalo en el diario.')
+    sys.exit(1)
 viejo = []
 try:
     for l in open(ult, encoding='utf-8'):
@@ -330,9 +347,11 @@ for r, h in viejo:
     if r in nuevo:
         salida.append((r, nuevo[r]))
         usados.add(r)
-    elif r.startswith('proto/') and protos_ok:
-        print('quito %s: ya no existe en origin' % r)
+    elif r.startswith('proto/') and protos_ok and r not in remoto:
+        # origin la lista y esta no está: ya no existe (no es que la bajada falló)
+        print('quito %s: origin ya no la lista' % r)
     else:
+        print('dejo %s como estaba (%s): esta noche no la miré' % (r, h))
         salida.append((r, h))
 for r in orden:
     if r not in usados:
@@ -362,6 +381,12 @@ else:
         fallas.append('el diario de hoy está vacío')
     elif n > 30:
         fallas.append('el diario tiene %d líneas; el tope es 30' % n)
+    # la noche siguiente archiva esta sesión con el id de esta línea (noche.sh anterior)
+    ses = [l for l in open(diario, encoding='utf-8').read().splitlines() if l.startswith('Sesión:')]
+    if not ses:
+        fallas.append('al diario le falta la línea «Sesión: session_…» (o «Sesión: desconocida» si no hay get_session)')
+    elif not re.match(r'^Sesión: *(session_[A-Za-z0-9_-]+|desconocida) *$', ses[0]):
+        fallas.append('la línea «Sesión:» del diario está mal escrita: %s' % ses[0][:60])
 if os.path.exists(base):
     try:
         json.load(open(base, encoding='utf-8'))
@@ -371,7 +396,9 @@ for i, l in enumerate(open(ult, encoding='utf-8').read().splitlines(), 1):
     if l.strip() and not l.startswith('#') and not re.match(r'^\S+ [0-9a-f]{7,40}$', l):
         fallas.append('ULTIMA.txt línea %d no es «rama commit»: %s' % (i, l[:60]))
 # lo que nunca debe llegar al repo: la línea de arte en base64 y los ids de modelos (los trae get_session)
-prohibidos = [(r'const WEBP=', 'la línea const WEBP='), (r'claude-[a-z0-9]+-[0-9]', 'un id de modelo')]
+# y los nombres de los modelos, en cualquier mayúscula (la regla es no escribir ni el id ni el nombre: «el rápido», «el grande»)
+prohibidos = [(r'const WEBP=', 'la línea const WEBP='), (r'claude-[a-z0-9]+-[0-9]', 'un id de modelo'),
+              (r'(?i)\b(opus|sonnet|haiku|fable)\b', 'un nombre de modelo')]
 for ruta in [diario, base, ult]:
     if os.path.isfile(ruta):
         txt = open(ruta, encoding='utf-8').read()
@@ -395,13 +422,86 @@ print('revisar: todo bien')
 PY
 }
 
+cmd_anterior() {
+  local hoy g b f="" l re_id='^Sesión: *(session_[A-Za-z0-9_-]+) *$' re_des='^Sesión: *desconocida *$'
+  hoy=$(hoy_cr)
+  for g in docs/tablero/diario/*.md; do
+    [ -f "$g" ] || continue
+    b=${g##*/}
+    [[ $b =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\.md$ ]] || continue
+    [[ $b < "$hoy.md" ]] || continue
+    if [ -z "$f" ] || [[ $b > $f ]]; then f=$b; fi
+  done
+  if [ -z "$f" ]; then
+    echo "diario_anterior=ninguno"
+    echo "sesion_anterior=ninguna   (no hay diario de una noche anterior: no archivés nada)"
+    return 0
+  fi
+  echo "diario_anterior=docs/tablero/diario/$f"
+  l=$(grep -m1 '^Sesión:' "docs/tablero/diario/$f" 2>/dev/null | tr -d '\r')
+  if [[ $l =~ $re_id ]]; then
+    echo "sesion_anterior=${BASH_REMATCH[1]}"
+    echo "(Falta comprobar con get_session de ese id: el título empieza por «Homecoming · Tablero · noche », no está en working y no es la tuya. Si algo no calza, no archivés nada y anotalo.)"
+  elif [[ $l =~ $re_des ]]; then
+    echo "sesion_anterior=ninguna   (ese diario dice «Sesión: desconocida»: no archivés nada y anotalo)"
+  else
+    echo "sesion_anterior=ninguna   (ese diario no trae una línea «Sesión: session_…» bien escrita: no archivés nada y anotalo)"
+  fi
+}
+
+cmd_chats() {
+  local carpeta="$1"; shift
+  [ -f "$carpeta/meta/chats.json" ] || { echo "Falta $carpeta/meta/chats.json: leé meta con out_dir primero. noche.sh chats CARPETA [N \"título nuevo\"]..."; exit 2; }
+  necesita_python chats
+  python3 - "$carpeta" "$@" <<'PY'
+import json, os, sys
+
+carpeta, args = sys.argv[1], sys.argv[2:]
+salida = os.path.join(carpeta, 'escribir-chats.json')
+if os.path.exists(salida):
+    os.remove(salida)
+chats = json.load(open(os.path.join(carpeta, 'meta', 'chats.json'), encoding='utf-8')).get('chats')
+if not isinstance(chats, list) or not chats or not all(isinstance(c, dict) and isinstance(c.get('titulo'), str) for c in chats):
+    print('FALLA: meta/chats no trae la lista «chats» con un titulo en cada uno. No escribas los chats.')
+    sys.exit(1)
+if len(chats) != 3:
+    print('AVISO: meta/chats trae %d chats y el encargo dice tres (Tablero, App, Diseño). Anotalo en el diario.' % len(chats))
+print('chats, en el orden que están:')
+for i, c in enumerate(chats, 1):
+    print('  %d. %s' % (i, c['titulo']))
+if len(args) % 2:
+    print('FALLA: cada cambio lleva el número y el título nuevo: noche.sh chats CARPETA N "título nuevo"')
+    sys.exit(2)
+cambios = []
+for k in range(0, len(args), 2):
+    n, nuevo = args[k], args[k + 1].strip()
+    if not n.isdigit() or not 1 <= int(n) <= len(chats):
+        print('FALLA: el número %s no es de ningún chat (1 a %d).' % (n, len(chats)))
+        sys.exit(2)
+    if not nuevo.startswith('Homecoming · ') or nuevo.lower().startswith('homecoming · tablero · noche') or len(nuevo) > 120:
+        print('FALLA: «%s» no es el título de uno de los chats de Homecoming (empieza por «Homecoming · », no es la noche).' % nuevo[:60])
+        sys.exit(2)
+    if chats[int(n) - 1]['titulo'] != nuevo:
+        cambios.append('  %s: %s -> %s' % (n, chats[int(n) - 1]['titulo'], nuevo))
+        chats[int(n) - 1]['titulo'] = nuevo
+if not cambios:
+    print('chats: SIN CAMBIOS. No escribas meta/chats.')
+else:
+    json.dump({'chats': chats}, open(salida, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    print('chats: CAMBIA. La lista completa quedó en %s (usala con file_path en el batch):' % salida)
+    print('\n'.join(cambios))
+PY
+}
+
 case "${1:-git}" in
   inicio)  cmd_inicio ;;
   git)     cmd_git ;;
   avisos)  cmd_avisos ;;
+  anterior) cmd_anterior ;;
   base)    cmd_base "${2:-}" ;;
   camino)  cmd_camino "${2:-}" ;;
+  chats)   shift; cmd_chats "${1:-}" "${@:2}" ;;
   ultima)  cmd_ultima ;;
   revisar) cmd_revisar ;;
-  *) sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

@@ -3,3 +3,5 @@ __pycache__/
 prueba/relleno/
 prueba/saboteadas/
 prueba/xss/
+# Lo que lee la noche del kanban (out_dir de ArtifactData); no se sube.
+lectura/
