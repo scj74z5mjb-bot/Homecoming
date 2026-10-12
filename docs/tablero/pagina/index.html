@@ -1,0 +1,448 @@
+<title>Tablero de Homecoming</title>
+<style>
+/* Una columna de teléfono; en pantalla ancha, los carriles van de a dos. El camino es una vía vertical con paradas. Colores: los de la interfaz de Homecoming. */
+:root{
+  --bg:#F6F1E7;--card:#FBF8F1;--ink:#252B3A;--muted:#53596A;--hair:#D3CEC4;--rail:#9D9FAD;
+  --accent:#304DB5;--accent-soft:#DBE5F1;--on-accent:#F6F1E7;
+  --green:#285F55;--green-soft:#E1EBE6;
+  --apricot:#F1B38C;--on-apricot:#252B3A;
+  --red:#B3261E;--red-soft:#F7E1DD;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#202532;--card:#272E3D;--ink:#F6F1E7;--muted:#CFD2DC;--hair:#424C60;--rail:#7A849A;
+  --accent:#B5C6FF;--accent-soft:#343F60;--on-accent:#202B52;
+  --green:#A8D4C8;--green-soft:#2B413E;
+  --apricot:#F1B38C;--on-apricot:#252B3A;
+  --red:#F08A82;--red-soft:#3D2A30;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#202532;--card:#272E3D;--ink:#F6F1E7;--muted:#CFD2DC;--hair:#424C60;--rail:#7A849A;
+  --accent:#B5C6FF;--accent-soft:#343F60;--on-accent:#202B52;
+  --green:#A8D4C8;--green-soft:#2B413E;
+  --apricot:#F1B38C;--on-apricot:#252B3A;
+  --red:#F08A82;--red-soft:#3D2A30;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--ui);-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+.hoja{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:20px 48px;display:grid;gap:28px}
+.hoja>*{min-width:0}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:1.75rem;line-height:1.15}
+h2{font-size:1.25rem;line-height:1.25}
+h3{font-size:1.0625rem;line-height:1.3}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+section{display:grid;gap:12px}
+.marca{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cab{display:grid;gap:6px}
+.origen{font-size:.875rem;color:var(--muted)}
+[data-origen="copia"] .origen{color:var(--ink)}
+.sub{font-size:.875rem;color:var(--muted)}
+
+/* Aviso de choque */
+.choque{background:var(--red-soft);border:1px solid var(--red);border-radius:12px;padding:14px 16px;gap:8px}
+.choque h2{font-family:var(--ui);font-size:.9375rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.choque ul{display:grid;gap:10px}
+.choque li{display:grid;gap:2px;min-width:0}
+.choque .quien{font-size:.8125rem;color:var(--muted)}
+
+/* Qué chat abrir */
+.chats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.chat{background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;display:grid;gap:4px;min-width:0}
+.chat:first-child{border-color:var(--accent)}
+.chat strong{font-size:1rem}
+.chat p{font-size:.9375rem}
+
+/* Estados */
+.estados{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.estados li{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.estado{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent;flex:none}
+.estado i{width:9px;height:9px;border-radius:50%;flex:none;background:currentColor}
+.e-hecho{background:var(--green-soft);color:var(--green)}
+.e-curso{background:var(--accent-soft);color:var(--accent)}
+.e-curso i{background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1.5px solid currentColor}
+.e-falta{background:transparent;color:var(--muted);border-color:var(--rail)}
+.e-falta i{background:transparent;border:1.5px solid currentColor}
+.e-espera{background:var(--apricot);color:var(--on-apricot)}
+.e-espera i{border-radius:1px;width:8px;height:8px;transform:rotate(45deg)}
+.e-logro{background:var(--accent);color:var(--on-accent)}
+.e-logro i{background:transparent;border:3px double currentColor;width:11px;height:11px}
+.e-otro{background:var(--card);color:var(--ink);border-color:var(--hair)}
+.leyenda summary{cursor:pointer;font-size:.875rem;color:var(--accent)}
+.leyenda dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:.875rem}
+.leyenda dd{margin:0;color:var(--muted)}
+
+/* El camino: una vía con paradas */
+.camino{display:grid}
+.parada,.grupo{position:relative;padding:0 0 20px 32px;display:grid;gap:4px;min-width:0}
+.parada::before,.grupo::before{content:"";position:absolute;left:8px;top:8px;bottom:-8px;width:2px;background:var(--rail)}
+.camino>:last-child::before{display:none}
+.nodo{position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;border:2px solid var(--rail);background:var(--bg)}
+.nodo[data-e="hecho"]{background:var(--green);border-color:var(--green)}
+.nodo[data-e="curso"]{background:linear-gradient(90deg,var(--accent) 50%,var(--bg) 50%);border-color:var(--accent)}
+.nodo[data-e="espera"]{background:var(--apricot);border-color:var(--apricot);border-radius:3px;transform:rotate(45deg) scale(.82)}
+.grupo>.nodo{width:12px;height:12px;left:3px;top:6px;background:var(--rail);border-color:var(--rail)}
+.caja{border:1.5px dashed var(--rail);border-radius:12px;padding:10px 12px 0;display:grid}
+.caja .rotulo{font-size:.8125rem;color:var(--muted);padding-bottom:10px}
+.caja .parada:last-child::before{display:none}
+.cabeza{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.cabeza>*{min-width:0}
+.det{font-size:.9375rem;overflow-wrap:anywhere}
+.frena{font-size:.8125rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.frena a{background:var(--card);border:1px solid var(--hair);border-radius:6px;padding:1px 6px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.destino .nodo{width:22px;height:22px;left:-2px;top:2px;border-width:3px}
+.destino h3{font-size:1.25rem}
+
+/* Carriles */
+.carriles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+.carril{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:14px;display:grid;gap:10px;min-width:0}
+.carril.wilmer{border-color:var(--apricot)}
+.carril h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.carril h3 span{font-family:var(--ui);font-size:.8125rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.filas{display:grid;gap:10px}
+.fila{display:grid;gap:4px;min-width:0;padding-top:10px;border-top:1px solid var(--hair)}
+.filas>.fila:first-child{border-top:0;padding-top:0}
+.titulo{font-weight:600}
+.meta{font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}
+.vacio{font-size:.875rem;color:var(--muted)}
+.tambien{display:grid;gap:4px;border-top:1px dashed var(--apricot);padding-top:10px;font-size:.875rem}
+.tambien ul{display:grid;gap:4px}
+.logros{display:grid;gap:12px}
+.pie{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--hair);padding-top:14px}
+</style>
+
+<main class="hoja" id="tablero" data-origen="copia">
+  <header class="cab">
+    <p class="marca">Homecoming · del rediseño a la beta</p>
+    <h1>Tablero</h1>
+    <p class="origen" id="origen" role="status" aria-live="polite">Cargando las filas…</p>
+  </header>
+
+  <section class="choque" id="choque" aria-labelledby="choque-t" hidden>
+    <h2 id="choque-t">Choque</h2>
+    <p>Dos chats llevan lo mismo:</p>
+    <ul id="choque-lista"></ul>
+  </section>
+
+  <section aria-labelledby="chats-t">
+    <h2 id="chats-t">Qué chat abrir</h2>
+    <ul class="chats" id="chats"></ul>
+  </section>
+
+  <section aria-labelledby="resumen-t">
+    <h2 id="resumen-t">Pasos por estado</h2>
+    <ul class="estados" id="resumen"></ul>
+    <details class="leyenda">
+      <summary>Qué quiere decir cada estado</summary>
+      <dl>
+        <dt><span class="estado e-hecho"><i aria-hidden="true"></i>Hecho</span></dt><dd>Terminado.</dd>
+        <dt><span class="estado e-curso"><i aria-hidden="true"></i>En curso</span></dt><dd>Alguien lo está trabajando.</dd>
+        <dt><span class="estado e-falta"><i aria-hidden="true"></i>Falta</span></dt><dd>Nadie lo empezó, o no se sabe en qué va.</dd>
+        <dt><span class="estado e-espera"><i aria-hidden="true"></i>Espera a Wilmer</span></dt><dd>No avanza hasta que contestés o hagás algo.</dd>
+        <dt><span class="estado e-logro"><i aria-hidden="true"></i>Logro</span></dt><dd>Algo que ya se logró.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section aria-labelledby="camino-t">
+    <h2 id="camino-t">Camino a la beta</h2>
+    <p class="sub">De arriba abajo. «Lo frena» lleva al paso que tiene que moverse antes.</p>
+    <ol class="camino" id="camino"></ol>
+  </section>
+
+  <section aria-labelledby="carriles-t">
+    <h2 id="carriles-t">Quién lleva qué</h2>
+    <div class="carriles" id="carriles"></div>
+  </section>
+
+  <section aria-labelledby="logros-t">
+    <h2 id="logros-t">Logros</h2>
+    <ul class="logros" id="logros"></ul>
+  </section>
+
+  <p class="pie">Cada fila dice de qué archivo sale. La página se publica una vez; cada noche cambian solo las filas.</p>
+</main>
+
+<script type="application/json" id="copia">{"fecha":"2026-10-12","hora":"12:40","filas":[{"id":"chat-tablero","tipo":"chat","carril":"Chats","orden":1,"titulo":"Homecoming · Tablero (empezá aquí)","estado":"En curso","detalle":"Qué falta, quién lleva qué y el camino a la beta. Esta página.","enlace":"https://claude.ai/code/session_012gbMEwutP3KeQWGbiZwxsi","fuente":"docs/tablero/chats.md · Abiertos","fecha":"2026-10-12"},{"id":"chat-app","tipo":"chat","carril":"Chats","orden":2,"titulo":"Homecoming · App","estado":"En curso","detalle":"Código, spec, versiones, subir a Netlify y su página «Tu turno».","enlace":"https://claude.ai/code/session_01LhMkepjuwvJXwMSKtTcKAN","fuente":"docs/tablero/chats.md · Abiertos","fecha":"2026-10-12"},{"id":"chat-diseno","tipo":"chat","carril":"Chats","orden":3,"titulo":"Homecoming · Diseño","estado":"En curso","detalle":"Maquetas, páginas de decisión, el libro de decisiones y los prompts del arte.","enlace":"https://claude.ai/code/session_018s9qsLi3RdSA7qL2qUr8qq","fuente":"docs/tablero/chats.md · Abiertos","fecha":"2026-10-12"},{"id":"chat-dudas","tipo":"chat","carril":"Chats","orden":4,"titulo":"Dudas de Claude Code (Wilmer)","estado":"En curso","detalle":"Tus dudas sobre Claude Code y la app de Claude. No es de Homecoming.","enlace":"https://claude.ai/code/session_014y3JaA7i1seqDi6nAXTXJW","fuente":"docs/tablero/chats.md · Abiertos","fecha":"2026-10-12"},{"id":"choque-v761","tipo":"choque","carril":"App y Diseño","orden":1,"titulo":"¿Qué entra en la v7.61?","estado":"Falta","detalle":"El spec y el plan de Diseño dicen U3 y U1; la memoria de App y PM14 dicen Tu plan opción 1, fecha quieta y empate. La numeración la manda App.","fuente":"docs/tablero/chats.md · Choques","fecha":"2026-10-12"},{"id":"choque-preguntas","tipo":"choque","carril":"App y Diseño","orden":2,"titulo":"Dos páginas de preguntas","estado":"Falta","detalle":"«Tu turno» de App y las de Diseño. Hoy no se pisan; el riesgo es que una pregunta salga en las dos.","fuente":"docs/tablero/chats.md · Choques","fecha":"2026-10-12"},{"id":"etapa-hecho","tipo":"etapa","carril":"Camino","orden":1,"titulo":"Lo ya hecho (v7.16 a v7.60)","estado":"En curso","detalle":"Falta cerrar la v7.60 (App).","frenan":["app-v760"],"fuente":"docs/tablero/alcance-beta.md · Entra 1","fecha":"2026-10-12"},{"id":"etapa-planeado","tipo":"etapa","carril":"Camino","orden":2,"grupo":"Se construye en el orden que decida el paso 01","titulo":"Lo que App ya tenía planeado","estado":"Falta","detalle":"No perder datos (U3, U1), Tu plan con dos frases, ingreso sin día fijo (U5), horas (U6), «Contanos» (U4).","frenan":["p01","p09"],"fuente":"docs/tablero/alcance-beta.md · Entra 2, .scratch/rediseno-a-beta/issues/09-tareas-cortas-de-wilmer.md","fecha":"2026-10-12"},{"id":"etapa-rediseno","tipo":"etapa","carril":"Camino","orden":3,"grupo":"Se construye en el orden que decida el paso 01","titulo":"El rediseño (maquetas N y O)","estado":"Espera a Wilmer","detalle":"P1 a P35 del plan de Diseño. App no lo arranca sin las decisiones del paso 06.","frenan":["p06","p08"],"fuente":"docs/tablero/alcance-beta.md · Entra 3, .scratch/rediseno-a-beta/issues/06-decisiones-del-rediseno.md","fecha":"2026-10-12"},{"id":"etapa-yapagaste","tipo":"etapa","carril":"Camino","orden":4,"grupo":"Se construye en el orden que decida el paso 01","titulo":"«¿Ya pagaste?» el día de pago","estado":"Falta","detalle":"Va al spec antes que al código.","frenan":["p03"],"fuente":"docs/tablero/alcance-beta.md · Entra 4, .scratch/rediseno-a-beta/issues/03-ya-pagaste-que-dia.md","fecha":"2026-10-12"},{"id":"etapa-bienvenida","tipo":"etapa","carril":"Camino","orden":5,"grupo":"Se construye en el orden que decida el paso 01","titulo":"La bienvenida viva","estado":"Espera a Wilmer","detalle":"Obligatoria. Espera tu arte.","frenan":["p07"],"fuente":"docs/tablero/alcance-beta.md · Entra 4, .scratch/rediseno-a-beta/issues/07-bienvenida-viva.md","fecha":"2026-10-12"},{"id":"etapa-pro","tipo":"etapa","carril":"Camino","orden":6,"grupo":"Se construye en el orden que decida el paso 01","titulo":"El PRO","estado":"En curso","detalle":"Diseño lo rediseña con vos (PF1 a PF6). En la app, falta.","frenan":["p04","p05"],"fuente":"docs/tablero/alcance-beta.md · Entra 4, .scratch/rediseno-a-beta/issues/05-pro-rediseno.md","fecha":"2026-10-12"},{"id":"etapa-stickers","tipo":"etapa","carril":"Camino","orden":7,"grupo":"Se construye en el orden que decida el paso 01","titulo":"4 stickers nuevos (09, 13, 15, 16)","estado":"Espera a Wilmer","detalle":"Los generás en Astra; después App los integra.","frenan":["p08"],"fuente":"docs/tablero/alcance-beta.md · Entra 4, .scratch/rediseno-a-beta/issues/08-arte-de-wilmer.md","fecha":"2026-10-12"},{"id":"etapa-dolares","tipo":"etapa","carril":"Camino","orden":8,"grupo":"Se construye en el orden que decida el paso 01","titulo":"Dólares (flexible)","estado":"Espera a Wilmer","detalle":"Entra si está listo cuando lo obligatorio esté listo; si no, sale después.","frenan":["p12","p11"],"fuente":"docs/tablero/alcance-beta.md · Flexible, .scratch/rediseno-a-beta/issues/11-dolares.md","fecha":"2026-10-12"},{"id":"etapa-pulido","tipo":"etapa","carril":"Camino","orden":9,"titulo":"Pulido","estado":"Falta","detalle":"Cada pantalla en tu iPhone de día y de noche, textos con tu visto bueno, pruebas en verde, ensayo con un Android, inglés revisado por una persona.","frenan":["p10"],"fuente":"docs/tablero/alcance-beta.md · Entra 5","fecha":"2026-10-12"},{"id":"etapa-destino","tipo":"etapa","carril":"Camino","orden":10,"titulo":"La beta abre con 5 a 8 personas","estado":"Falta","detalle":"Meta blanda: 31 oct («si hay que moverla, todo bien»). La tasa «No la sé» vence el 31 dic 2026.","frenan":["p02"],"fuente":"docs/tablero/alcance-beta.md · Destino y Fecha","fecha":"2026-10-12"},{"id":"app-v760","tipo":"paso","carril":"App","orden":1,"titulo":"Cerrar la v7.60","estado":"En curso","detalle":"Espera su último revisor.","fuente":"docs/tablero/alcance-beta.md · Lo que hacen los otros chats","fecha":"2026-10-12"},{"id":"p01","tipo":"paso","carril":"App","orden":2,"titulo":"01 · Orden de versiones, de la v7.61 a la beta","estado":"Falta","detalle":"La v7.61 tiene dos contenidos (ver Choque). Necesita tu sí.","fuente":".scratch/rediseno-a-beta/issues/01-orden-de-versiones.md","fecha":"2026-10-12"},{"id":"p03","tipo":"paso","carril":"App","orden":3,"titulo":"03 · «¿Ya pagaste?»: ¿qué día pregunta?","estado":"Falta","detalle":"¿El día que te pagan o el día que vence cada deuda? Va al spec antes.","fuente":".scratch/rediseno-a-beta/issues/03-ya-pagaste-que-dia.md","fecha":"2026-10-12"},{"id":"p05","tipo":"paso","carril":"Diseño","orden":1,"titulo":"05 · Cómo se ve el PRO rediseñado","estado":"En curso","detalle":"PF1 y PF3 a PF6. Lo estás trabajando en Diseño.","enlace":"https://claude.ai/artifact/HAQonpgCrsLSvKrkt6cg1r","fuente":".scratch/rediseno-a-beta/issues/05-pro-rediseno.md","fecha":"2026-10-12"},{"id":"p04","tipo":"paso","carril":"Diseño","orden":2,"titulo":"04 · Cómo anotan sus gastos los testers del PRO","estado":"Espera a Wilmer","detalle":"PF2, la pregunta más grande del PRO. Sin ella, el PRO no se construye.","fuente":".scratch/rediseno-a-beta/issues/04-pro-como-se-anotan-los-gastos.md, docs/tablero/alcance-beta.md · Lo que esto necesita de Wilmer","fecha":"2026-10-12"},{"id":"p06","tipo":"paso","carril":"Diseño","orden":3,"titulo":"06 · Decisiones que frenan el rediseño","estado":"Espera a Wilmer","detalle":"PM2 a PM7, PM9 a PM13, PM15, H1, O10, W10, W11 y W41. Sin ellas, App no arranca el rediseño.","fuente":".scratch/rediseno-a-beta/issues/06-decisiones-del-rediseno.md, docs/tablero/alcance-beta.md · Lo que esto necesita de Wilmer","fecha":"2026-10-12"},{"id":"p07","tipo":"paso","carril":"Diseño","orden":4,"titulo":"07 · La bienvenida viva: escenas, arte y orden","estado":"Espera a Wilmer","detalle":"T1, T1b (6 preguntas de la casa) y W14 a W16.","fuente":".scratch/rediseno-a-beta/issues/07-bienvenida-viva.md, docs/tablero/alcance-beta.md · Lo que esto necesita de Wilmer","fecha":"2026-10-12"},{"id":"p11","tipo":"paso","carril":"Diseño","orden":5,"titulo":"11 · Dólares: 10 decisiones antes de construir","estado":"Falta","detalle":"Flexible. Espera el paso 12.","fuente":".scratch/rediseno-a-beta/issues/11-dolares.md","fecha":"2026-10-12"},{"id":"d-libro","tipo":"paso","carril":"Diseño","orden":6,"titulo":"Pasar al libro tus respuestas del 12 oct","estado":"Falta","detalle":"PM1 «a», el PRO entra, dólares flexibles, bienvenida obligatoria. App lo necesita antes del orden de versiones.","fuente":"docs/handoff/2026-10-12-tablero.md · Espera a Wilmer, docs/tablero/para-el-libro.md","fecha":"2026-10-12"},{"id":"d-candado","tipo":"paso","carril":"Diseño","orden":7,"titulo":"Candado de enlaces: maqueta O y pendientes","estado":"Falta","detalle":"No cubre 7XPmSz ni 1RhHXg8. Lo agrega Diseño o App.","fuente":"docs/tablero/chats.md · Enlaces","fecha":"2026-10-12"},{"id":"t-paso1","tipo":"paso","carril":"Tablero","orden":1,"titulo":"Quién lleva qué (chats.md)","estado":"Hecho","detalle":"Títulos en orden y 11 chats archivados.","fuente":"docs/MEMORIA-CORTA.md · Dónde estamos, docs/tablero/chats.md","fecha":"2026-10-12"},{"id":"t-paso2","tipo":"paso","carril":"Tablero","orden":2,"titulo":"El mapa a la beta","estado":"Hecho","detalle":"Destino, alcance y 12 pasos, cada uno con su dueño.","fuente":"docs/MEMORIA-CORTA.md · Dónde estamos, .scratch/rediseno-a-beta/map.md","fecha":"2026-10-12"},{"id":"t-revision-mapa","tipo":"paso","carril":"Tablero","orden":3,"titulo":"Revisión independiente del mapa","estado":"En curso","detalle":"Quedó corriendo el 12 oct. Si su informe no llega, se corre otra vez.","fuente":"docs/handoff/2026-10-12-tablero.md · Foco","fecha":"2026-10-12"},{"id":"t-paso3","tipo":"paso","carril":"Tablero","orden":4,"titulo":"Esta página","estado":"En curso","detalle":"Se publica después de la revisión.","fuente":"docs/tablero/ENCARGO.md · Paso 3","fecha":"2026-10-12"},{"id":"t-paso4","tipo":"paso","carril":"Tablero","orden":5,"titulo":"La noche: cada día a las 9:45 p. m.","estado":"Falta","detalle":"El Routine y NOCHE.md, por hacer.","fuente":"docs/tablero/ENCARGO.md · Paso 4","fecha":"2026-10-12"},{"id":"p10","tipo":"paso","carril":"Tablero","orden":6,"titulo":"10 · ¿Quién revisa el inglés?","estado":"Falta","detalle":"Unas 131 frases nuevas más las de siempre.","fuente":".scratch/rediseno-a-beta/issues/10-quien-revisa-el-ingles.md","fecha":"2026-10-12"},{"id":"p02","tipo":"paso","carril":"Tablero","orden":7,"titulo":"02 · ¿Cuándo abre la beta, con cuenta?","estado":"Falta","detalle":"Espera el paso 01.","fuente":".scratch/rediseno-a-beta/issues/02-fecha-con-base.md","fecha":"2026-10-12"},{"id":"p08","tipo":"paso","carril":"Espera a Wilmer","orden":1,"titulo":"08 · El arte que solo vos podés generar","estado":"Espera a Wilmer","detalle":"4 stickers en Astra (09, 13, 15, 16), la ventana con luna, la balanza y la casa de noche.","fuente":".scratch/rediseno-a-beta/issues/08-arte-de-wilmer.md","fecha":"2026-10-12"},{"id":"p09","tipo":"paso","carril":"Espera a Wilmer","orden":2,"titulo":"09 · Tareas cortas","estado":"Espera a Wilmer","detalle":"X2 enlace por WhatsApp, X3 el barbero, X4 botones de iOS, T4 foto del estado de cuenta, T10 la tasa «No la sé».","fuente":".scratch/rediseno-a-beta/issues/09-tareas-cortas-de-wilmer.md, docs/handoff/2026-10-12-tablero.md · Probado y descartado","fecha":"2026-10-12"},{"id":"p12","tipo":"paso","carril":"Espera a Wilmer","orden":3,"titulo":"12 · Términos de uso del BCCR","estado":"Espera a Wilmer","detalle":"Leerlos y decidir si se pide el token. Si no dejan, solo Hacienda.","fuente":".scratch/rediseno-a-beta/issues/12-terminos-del-bccr.md","fecha":"2026-10-12"},{"id":"w-archivar","tipo":"paso","carril":"Espera a Wilmer","orden":4,"titulo":"Archivar vos un chat que no es de Homecoming","estado":"Espera a Wilmer","detalle":"El sistema de permisos no dejó archivarlo desde aquí.","fuente":"docs/tablero/chats.md · Esperan a Wilmer antes de archivar","fecha":"2026-10-12"},{"id":"l-alcance","tipo":"logro","carril":"Tablero","orden":1,"titulo":"Alcance de la beta confirmado","estado":"Logro","detalle":"Lo que entra y lo que no. Vos: «confirmo».","fuente":"docs/tablero/alcance-beta.md","fecha":"2026-10-12"},{"id":"l-p1","tipo":"logro","carril":"Diseño","orden":2,"titulo":"P1 contestada: el PRO se rediseña","estado":"Logro","detalle":"PF1 a PF6.","fuente":"docs/tablero/alcance-beta.md · Lo que hacen los otros chats","fecha":"2026-10-12"},{"id":"l-montos","tipo":"logro","carril":"App","orden":3,"titulo":"Reglas de los montos de v7.60 aprobadas","estado":"Logro","detalle":"Vos: «A: Sí, todas».","fuente":"docs/tablero/alcance-beta.md · Lo que hacen los otros chats","fecha":"2026-10-12"},{"id":"l-maqueta-p","tipo":"logro","carril":"Diseño","orden":4,"titulo":"Maqueta P publicada","estado":"Logro","detalle":"La del PRO, en su enlace.","enlace":"https://claude.ai/artifact/HAQonpgCrsLSvKrkt6cg1r","fuente":"docs/tablero/chats.md · Archivados","fecha":"2026-10-12"}]}</script>
+<script>
+(function(){
+  'use strict';
+  var ESTADOS={'hecho':['Hecho','hecho'],'en curso':['En curso','curso'],'falta':['Falta','falta'],'espera a wilmer':['Espera a Wilmer','espera'],'logro':['Logro','logro'],'logros':['Logro','logro']};
+  var RANGO={espera:0,curso:1,falta:2,otro:3,hecho:4,logro:5};
+  var TIPOS={chat:1,etapa:1,paso:1,choque:1,logro:1};
+  var CARRILES=['Diseño','App','Tablero','Espera a Wilmer'];
+  var MESES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
+  var ESPERA=12000;
+  function $(id){return document.getElementById(id);}
+
+  function txt(v,max){
+    if(typeof v==='number'&&isFinite(v)) v=String(v);
+    if(typeof v!=='string') return '';
+    v=v.trim();
+    return v.length>max?v.slice(0,max-1)+'…':v;
+  }
+  function seguro(u){
+    u=txt(u,500);
+    if(u.indexOf('https://')!==0) return '';
+    try{return new URL(u).href;}catch(e){return '';}
+  }
+  function normEstado(v){
+    var t=txt(v,40);
+    return ESTADOS[t.toLowerCase()]||(t?[t,'otro']:['Falta','falta']);
+  }
+  function limpiar(lista){
+    if(!Array.isArray(lista)) return [];
+    var out=[],vistos={};
+    lista.slice(0,400).forEach(function(f){
+      if(!f||typeof f!=='object') return;
+      var tipo=txt(f.tipo,20).toLowerCase();
+      var titulo=txt(f.titulo,200);
+      if(!TIPOS.hasOwnProperty(tipo)||!titulo) return;
+      var id=txt(f.id,80).replace(/[^A-Za-z0-9_-]/g,'')||('f'+out.length);
+      if(vistos.hasOwnProperty(id)) return;
+      vistos[id]=1;
+      var e=normEstado(f.estado);
+      out.push({
+        id:id,tipo:tipo,carril:txt(f.carril,40),titulo:titulo,estado:e[0],clase:e[1],
+        detalle:txt(f.detalle,400),enlace:seguro(f.enlace),fuente:txt(f.fuente,300),fecha:txt(f.fecha,10),
+        orden:(typeof f.orden==='number'&&isFinite(f.orden))?f.orden:999,grupo:txt(f.grupo,120),
+        frenan:Array.isArray(f.frenan)?f.frenan.filter(function(x){return typeof x==='string';}).slice(0,10):[]
+      });
+    });
+    return out;
+  }
+  function leerCopia(){
+    try{var c=JSON.parse($('copia').textContent);return {fecha:txt(c.fecha,10),hora:txt(c.hora,5),filas:limpiar(c.filas)};}
+    catch(e){return {fecha:'',hora:'',filas:[]};}
+  }
+  function fechaLarga(fecha,hora){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(fecha||'');
+    if(!m||+m[2]<1||+m[2]>12) return 'fecha desconocida';
+    var s=(+m[3])+' '+MESES[+m[2]-1]+' '+m[1];
+    var h=/^(\d{1,2}):(\d{2})$/.exec(hora||'');
+    if(h&&+h[1]<24) s+=', '+((+h[1])%12||12)+':'+h[2]+' '+(+h[1]<12?'a. m.':'p. m.');
+    return s;
+  }
+  function fechaCorta(fecha){
+    var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(fecha||'');
+    return (m&&+m[1]>=1&&+m[1]<=12)?(+m[2])+' '+MESES[+m[1]-1]:'';
+  }
+  function maxFecha(filas){
+    return filas.reduce(function(a,f){return /^\d{4}-\d{2}-\d{2}$/.test(f.fecha)&&f.fecha>a?f.fecha:a;},'');
+  }
+  function porOrden(a,b){return a.orden-b.orden||(a.id<b.id?-1:1);}
+  function porEstado(a,b){return (RANGO[a.clase]-RANGO[b.clase])||porOrden(a,b);}
+  function de(filas,tipo){return filas.filter(function(f){return f.tipo===tipo;});}
+
+  function el(tag,cls,texto){
+    var n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(texto!=null) n.textContent=texto;
+    return n;
+  }
+  function pill(f){
+    var s=el('span','estado e-'+f.clase),i=el('i');
+    i.setAttribute('aria-hidden','true');
+    s.appendChild(i);
+    s.appendChild(document.createTextNode(f.estado));
+    return s;
+  }
+  function enlace(href,texto){
+    var a=el('a',null,texto);
+    a.href=href;a.target='_blank';a.rel='noopener';
+    return a;
+  }
+  function llenar(nodo,hijos){
+    nodo.textContent='';
+    hijos.forEach(function(h){nodo.appendChild(h);});
+  }
+  function nombreCorto(f){
+    var m=/^(\d{2}) · /.exec(f.titulo);
+    var quien=f.carril==='Espera a Wilmer'?'vos':f.carril;
+    return (m?m[1]:f.titulo)+(quien?' · '+quien:'');
+  }
+  function fila(f,conCarril){
+    var li=el('li','fila');
+    li.id='f-'+f.id;
+    li.setAttribute('data-fila',f.id);
+    var c=el('div','cabeza');
+    c.appendChild(pill(f));
+    c.appendChild(el('span','titulo',f.titulo));
+    li.appendChild(c);
+    if(f.detalle) li.appendChild(el('p','det',f.detalle));
+    var partes=[];
+    if(conCarril&&f.carril) partes.push(f.carril);
+    if(f.fuente) partes.push('Fuente: '+f.fuente);
+    if(f.fecha) partes.push(fechaCorta(f.fecha));
+    var m=el('p','meta',partes.join(' · '));
+    if(f.enlace){m.appendChild(document.createTextNode(partes.length?' · ':''));m.appendChild(enlace(f.enlace,'Abrir'));}
+    if(m.childNodes.length) li.appendChild(m);
+    return li;
+  }
+
+  function parada(f,porId,esDestino){
+    var li=el('li','parada'+(esDestino?' destino':''));
+    li.id='f-'+f.id;
+    li.setAttribute('data-fila',f.id);
+    var n=el('span','nodo');
+    n.setAttribute('data-e',f.clase);
+    n.setAttribute('aria-hidden','true');
+    li.appendChild(n);
+    var c=el('div','cabeza');
+    c.appendChild(el('h3',null,f.titulo));
+    c.appendChild(pill(f));
+    li.appendChild(c);
+    if(f.detalle) li.appendChild(el('p','det',f.detalle));
+    var refs=f.frenan.filter(function(id){return porId.hasOwnProperty(id)&&porId[id].clase!=='hecho';});
+    if(refs.length){
+      var p=el('p','frena');
+      p.appendChild(el('span',null,'Lo frena:'));
+      refs.forEach(function(id){p.appendChild(enlace('#f-'+id,nombreCorto(porId[id]))).removeAttribute('target');});
+      li.appendChild(p);
+    }
+    return li;
+  }
+
+  function pintarCamino(filas,porId){
+    var etapas=de(filas,'etapa').sort(porOrden),nodos=[],grupo=null,ultimo=etapas[etapas.length-1];
+    etapas.forEach(function(f){
+      if(f.grupo){
+        if(!grupo||grupo.nombre!==f.grupo){
+          var li=el('li','grupo'),n=el('span','nodo'),caja=el('div','caja');
+          n.setAttribute('aria-hidden','true');
+          caja.appendChild(el('p','rotulo',f.grupo));
+          var ol=el('ol','camino');
+          caja.appendChild(ol);
+          li.appendChild(n);li.appendChild(caja);
+          nodos.push(li);
+          grupo={nombre:f.grupo,ol:ol};
+        }
+        grupo.ol.appendChild(parada(f,porId,false));
+      }else{
+        grupo=null;
+        nodos.push(parada(f,porId,f===ultimo));
+      }
+    });
+    llenar($('camino'),nodos.length?nodos:[el('li','vacio','Sin etapas todavía.')]);
+  }
+
+  function pintarCarriles(filas,porId){
+    var pasos=de(filas,'paso'),nombres=CARRILES.slice();
+    pasos.forEach(function(f){if(nombres.indexOf(f.carril)<0) nombres.push(f.carril||'Sin carril');});
+    llenar($('carriles'),nombres.map(function(nombre){
+      var mias=pasos.filter(function(f){return (f.carril||'Sin carril')===nombre;}).sort(porEstado);
+      var s=el('section','carril'+(nombre==='Espera a Wilmer'?' wilmer':''));
+      var h=el('h3',null,nombre);
+      h.appendChild(el('span',null,mias.length===1?'1 fila':mias.length+' filas'));
+      s.appendChild(h);
+      var ul=el('ul','filas');
+      llenar(ul,mias.length?mias.map(function(f){return fila(f,false);}):[el('li','vacio','Nada por ahora.')]);
+      s.appendChild(ul);
+      if(nombre==='Espera a Wilmer'){
+        var otras=pasos.filter(function(f){return f.clase==='espera'&&f.carril!=='Espera a Wilmer';}).sort(porOrden);
+        if(otras.length){
+          var t=el('div','tambien');
+          t.appendChild(el('p',null,'En otros carriles también esperan tu respuesta:'));
+          var lista=el('ul');
+          otras.forEach(function(f){
+            var li=el('li');
+            li.appendChild(enlace('#f-'+f.id,f.titulo)).removeAttribute('target');
+            li.appendChild(document.createTextNode(' ('+f.carril+')'));
+            lista.appendChild(li);
+          });
+          t.appendChild(lista);
+          s.appendChild(t);
+        }
+      }
+      return s;
+    }));
+  }
+
+  function pintar(filas,origen){
+    var raiz=$('tablero'),porId={};
+    filas.forEach(function(f){porId[f.id]=f;});
+    raiz.setAttribute('data-origen',origen.tipo);
+    raiz.setAttribute('data-motivo',origen.motivo||'');
+    var cuando=fechaLarga(origen.fecha,origen.hora);
+    $('origen').textContent=origen.tipo==='base'
+      ?'Datos del '+cuando+'.'
+      :'Copia guardada en la página, del '+cuando+'. '+({buscando:'Buscando los datos de hoy…','sin-base':'Aquí la base no está disponible.','no-responde':'La base no respondió.',vacia:'La base está vacía.'}[origen.motivo]||'');
+
+    var choques=de(filas,'choque').filter(function(f){return f.clase!=='hecho';}).sort(porOrden);
+    $('choque').hidden=choques.length===0;
+    llenar($('choque-lista'),choques.map(function(f){
+      var li=el('li');
+      li.setAttribute('data-choque',f.id);
+      li.appendChild(el('strong',null,f.titulo));
+      if(f.carril) li.appendChild(el('span','quien',f.carril));
+      if(f.detalle) li.appendChild(el('p','det',f.detalle));
+      return li;
+    }));
+
+    var chats=de(filas,'chat').filter(function(f){return f.clase!=='hecho';}).sort(porOrden);
+    llenar($('chats'),chats.length?chats.map(function(f){
+      var li=el('li','chat');
+      li.setAttribute('data-chat',f.id);
+      li.appendChild(el('strong',null,f.titulo));
+      if(f.detalle) li.appendChild(el('p',null,f.detalle));
+      if(f.enlace){var p=el('p');p.appendChild(enlace(f.enlace,'Abrir el chat'));li.appendChild(p);}
+      return li;
+    }):[el('li','vacio','Sin chats anotados.')]);
+
+    var cuenta={espera:0,curso:0,falta:0,hecho:0};
+    de(filas,'paso').forEach(function(f){if(cuenta.hasOwnProperty(f.clase)) cuenta[f.clase]++;});
+    var resumen=[['espera','Espera a Wilmer'],['curso','En curso'],['falta','Falta'],['hecho','Hecho']].map(function(par){
+      var li=el('li');
+      li.appendChild(pill({clase:par[0],estado:par[1]}));
+      li.appendChild(el('span',null,String(cuenta[par[0]])));
+      return li;
+    });
+    var logros=de(filas,'logro');
+    var li=el('li');
+    li.appendChild(pill({clase:'logro',estado:'Logro'}));
+    li.appendChild(el('span',null,String(logros.length)));
+    resumen.push(li);
+    llenar($('resumen'),resumen);
+
+    pintarCamino(filas,porId);
+    pintarCarriles(filas,porId);
+    llenar($('logros'),logros.length?logros.sort(function(a,b){return (a.fecha<b.fecha?1:a.fecha>b.fecha?-1:0)||porOrden(a,b);}).map(function(f){return fila(f,true);}):[el('li','vacio','Todavía no hay logros anotados.')]);
+  }
+
+  var COPIA=leerCopia(),hayBase=false;
+  function usarCopia(motivo){
+    if(hayBase) return;
+    pintar(COPIA.filas,{tipo:'copia',motivo:motivo,fecha:COPIA.fecha,hora:COPIA.hora});
+  }
+  usarCopia('buscando');
+
+  (async function(){
+    var db=null;
+    try{db=(window.claude&&typeof window.claude.use==='function')?await window.claude.use('db'):null;}catch(e){db=null;}
+    if(!db){usarCopia('sin-base');return;}
+    var filas=null,meta=null;
+    var reloj=setTimeout(function(){if(filas===null) usarCopia('no-responde');},ESPERA);
+    function mostrar(){
+      if(filas===null) return;
+      if(!filas.length){hayBase=false;usarCopia('vacia');return;}
+      hayBase=true;
+      pintar(filas,{tipo:'base',fecha:(meta&&meta.fecha)||maxFecha(filas),hora:(meta&&meta.hora)||''});
+    }
+    try{
+      db.doc('meta/tablero').onSnapshot(function(s){
+        var d=s&&s.exists?s.data():null;
+        meta=d?{fecha:txt(d.fecha,10),hora:txt(d.hora,5)}:null;
+        mostrar();
+      },function(){meta=null;});
+      db.collection('filas').onSnapshot(function(s){
+        clearTimeout(reloj);
+        filas=limpiar(((s&&s.docs)||[]).map(function(d){return Object.assign({},d.data()||{},{id:d.id});}));
+        mostrar();
+      },function(){clearTimeout(reloj);usarCopia('no-responde');});
+    }catch(e){clearTimeout(reloj);usarCopia('no-responde');}
+  })();
+})();
+</script>

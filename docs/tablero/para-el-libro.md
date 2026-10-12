@@ -38,3 +38,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 
 ## 12 oct 2026, tarde · la lista confirmada
 - Pregunta: «¿Confirmás la lista con estos cambios? Entra: lo hecho, lo planeado por App, el rediseño, «¿Ya pagaste?», la bienvenida viva, el PRO (PF1–PF6) y 4 stickers. Flexibles: los dólares. Fuera: la letra del iPhone, otro teléfono, la app nativa, 14 stickers, los stickers en inglés, el pen test, cobrar.» Wilmer: «confirmo, solo dame chance para terminar lo que estoy haciendo en diseño o ya eso entra?». Se le contestó: ya entra (es el rediseño del PRO, PF1–PF6); el mapa lo señala en el libro.
+
+## 12 oct 2026, tarde · avisos entre chats
+- Wilmer: «ya se lo mandé a los dos, como podemos hacer para evitar que esto esté pasando, hay chance de poder hacer que les pases updates a los chats cada vez que hacemos cosas o estoy hilando muy delgado?».
+- Probado: `ListAgents` no ve a App ni a Diseño. Un Routine atado a otro chat (`persistent_session_id` y `fire_trigger`) no entregó el mensaje en varios minutos (prueba con el chat de dudas; Routine desactivado, no borrado).
+- Propuesta: un buzón en git (`docs/tablero/avisos.md`) que el hook de cada chat muestra al abrir y en cada mensaje; lo urgente, por Routine, si funciona.
+- Wilmer: «cuanto dura con buzon y urgentes? y tengo que estar vigilando los que no son urgentes o como lo solucionariamos?» y, sobre cómo llega el pedido del hook: «es mínimo el gasto, prefiero que lo automaticemos, el error humano se reduce».
