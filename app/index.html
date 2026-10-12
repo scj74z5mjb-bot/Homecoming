@@ -335,6 +335,7 @@ button.wz-tap{width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wz-row span{min-width:0;overflow-wrap:anywhere} /* v7.25 · un nombre largo de una sola palabra no se monta sobre el monto */
 .wz-row strong{flex:none;font-variant-numeric:tabular-nums}
 .wiz .result{margin-top:12px}
+.wiz .onb-q+#wSum{margin-top:20px} /* cierre de v7.60 (revisor de pantallas, hallazgo 2) · con solo compras a cuotas D1 esconde «Tu plan empieza por {name}» (.wz-starts, que daba 20 px abajo) y el recibo quedaba a 4 px de «Así arrancás»: vuelve a 20 px. Con la frase a la vista no aplica */
 input:disabled{opacity:.5}
 
 /* v7.12 · sin zoom por doble toque en iPhone */

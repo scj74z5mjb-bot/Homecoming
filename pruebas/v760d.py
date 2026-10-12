@@ -438,6 +438,32 @@ async def x5_01(b, errs_out):
     return o.fin()
 
 
+# ================================================================= x6 · pantalla · paso 5 con solo compras a cuotas: el recibo a 20 px del título
+CEL = deuda('c3', 'Celular', 'cuotas', 360000, 40000, 5)
+GAP5_JS = """()=>{const h=document.querySelector('.wiz h1.onb-q'),s=document.querySelector('.wiz .wz-starts'),w=document.getElementById('wSum');const r=e=>e.getBoundingClientRect(),q=x=>Math.round(x*10)/10;
+ return {titulo_recibo:h&&w&&!s?q(r(w).top-r(h).bottom):null,titulo_frase:h&&s?q(r(s).top-r(h).bottom):null,frase_recibo:s&&w?q(r(w).top-r(s).bottom):null,ancho:document.documentElement.scrollWidth}}"""
+
+
+@caso('x6-01', True)
+async def x6_01(b, errs_out):
+    """Revisor de pantallas, hallazgo 2: con solo compras a cuotas D1 esconde «Tu plan empieza por {name}» y su espacio de 20 px se fue con ella: el recibo quedaba a 4 px
+    de «Así arrancás». Ahora a 20 px, a 320, 360 y 390, de día y de noche (y en inglés a 320), con dos cuotas y con una. Control: con una tarjeta y cuotas la frase sigue a 4 px
+    del título y el recibo a 20 px de la frase, como antes. Sin desborde."""
+    o = Obs()
+    for nom, ds, bu in (('dos cuotas', [ROPA, TELE], 70000), ('dos cuotas, plata de más', [ROPA, TELE], 100000), ('una cuota', [CEL], 40000), ('control tarjeta+cuotas', [TARJ, ROPA, TELE], 100000)):
+        for W, tema, lang in ((320, 'light', 'es'), (360, 'dark', 'es'), (390, 'light', 'es'), (390, 'dark', 'es'), (320, 'dark', 'en')):
+            p = await abrir(b, estado(ds, budget=bu), lang=lang, W=W, tema=tema); errs_out.extend(p.errs)
+            o.eq(f'{nom}/{W}/{tema}/{lang} · paso', await paso5(p), 5)
+            g = await p.ev(GAP5_JS)
+            if nom.startswith('control'):
+                o.eq(f'{nom}/{W}/{tema}/{lang} · espacios', [g['titulo_frase'], g['frase_recibo']], [4, 20])
+            else:
+                o.eq(f'{nom}/{W}/{tema}/{lang} · título → recibo', g['titulo_recibo'], 20)
+            o.eq(f'{nom}/{W}/{tema}/{lang} · sin desborde', g['ancho'], W)
+            await p.cerrar()
+    return o.fin()
+
+
 async def principal():
     solo = [s for s in os.environ.get('SOLO', '').split(',') if s]
     motores = [m for m in os.environ.get('MOTORES', 'chromium,webkit').split(',') if m]
