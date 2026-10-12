@@ -22,15 +22,15 @@ Wilmer (11 oct): «Añade el task o nota que automáticamente vas abrir y mover 
 
 **Cómo se dispara (hook `.claude/hooks/latido-tokens.sh`, dos eventos):**
 - En cada mensaje de Wilmer, con más de 500 mil tokens y sin marca, el hook le recuerda a Claude el pase (antes: cada 5 mensajes).
-- Cuando Claude va a terminar su respuesta (evento `Stop`), el hook lo **obliga a seguir** con el pase. Así ocurre aunque Wilmer no escriba otra vez. Una sola vez por cadena (`stop_hook_active`), y no corta un workflow o tarea en segundo plano que siga corriendo (se pide el pase cuando termine).
+- Cuando Claude va a terminar su respuesta (evento `Stop`), el hook **frena el cierre una vez** y lo manda a hacer el pase. Así ocurre aunque Wilmer no escriba otra vez. Solo una vez por turno (`stop_hook_active`): si Claude no completa el pase en esa vuelta, el turno termina igual y el próximo mensaje de Wilmer vuelve a pedirlo. No frena si hay cualquier tarea en segundo plano en curso (workflow, agente): se pide el pase cuando termine. Si hay una tarea olvidada (por ejemplo un `tail -f`), el pase de `Stop` no se dispara y solo queda el recordatorio de cada mensaje.
 - Un hook no puede abrir el chat: lo abre Claude con `create_session`. «Automático» quiere decir que no hace falta pedírselo.
-- Con la marca `~/.claude/latido-tokens/<sesión>.traspasado` el hook calla y cada mensaje manda a Wilmer al chat nuevo.
+- Con la marca `~/.claude/latido-tokens/<sesión>.traspasado` el hook calla, y mientras el chat siga sobre 500 mil cada mensaje manda a Wilmer al chat nuevo. Si el contenedor reinicia y borra la marca, el hook también da el pase por hecho cuando ve en la conversación un comando de Claude (Bash) que nombra esa marca.
 
 **Pasos para Claude (sin pedir permiso):**
 1. **Terminá la tarea en curso** hasta un punto estable (nada a medias sin commit).
 2. **Cierre:** ESTADO, `docs/DECISIONES.md` y `docs/MEMORIA-CORTA.md` al día; commit y push a la rama del chat.
 3. **Abrí el chat nuevo** con `create_session` (servidor claude-code-remote; cargala con ToolSearch si hace falta):
-   - `model`: **omitilo**: hereda el modelo de este chat (el director);
+   - `model`: **omitilo**; según la descripción de la herramienta hereda el modelo de este chat (el director). Es un supuesto: se comprueba en el paso 4;
    - `source_url`: `https://github.com/scj74z5mjb-bot/Homecoming`;
    - `source_revision` y `outcome_branch`: la rama de este chat (`claude/investigacion-finerd` para diseño; la del chat de la app para la app);
    - `title`: `Homecoming · <diseño o app> · desde el <fecha de hoy>`;
@@ -41,4 +41,4 @@ Wilmer (11 oct): «Añade el task o nota que automáticamente vas abrir y mover 
 7. **No sigas trabajando en el chat viejo.** Si Wilmer escribe ahí, recordale en una línea que siga en el nuevo.
 Si el chat ya tiene un sucesor abierto (por ejemplo, el de diseño del lunes 12), no abras otro: marcá con el id del que existe y decíselo a Wilmer.
 
-**Límites conocidos:** el hook solo corre cuando termina una respuesta o llega un mensaje; un turno muy largo (un workflow de horas) puede pasar de 500 mil sin que nada lo frene hasta que termine. El tamaño sale del archivo de la conversación, que puede ir un mensaje atrasado. Probado con conversaciones falsas (`.claude/hooks/probar-latido.sh`); **no comprobado en un chat real** hasta el primer pase.
+**Límites conocidos:** el hook vive en la rama de diseño; el chat de la app no lo tiene hasta que se le pase. Hay otros hooks `Stop` en el entorno (por ejemplo, el que pide commit y push) y no se comprobó cómo se juntan sus avisos. No se sabe si el celular muestra el bloqueo como error. El hook solo corre cuando termina una respuesta o llega un mensaje; un turno muy largo (un workflow de horas) puede pasar de 500 mil sin que nada lo frene hasta que termine. El tamaño sale del archivo de la conversación, que puede ir un mensaje atrasado. Probado con conversaciones falsas (`.claude/hooks/probar-latido.sh`); **no comprobado en un chat real** hasta el primer pase.

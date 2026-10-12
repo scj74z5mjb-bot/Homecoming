@@ -1719,3 +1719,11 @@ Lo que se desprende de esta parte. Complementa lo que ya dice `CLAUDE.md`.
 - **La causa de los cortes del contenedor:** no se sabe.
 - **El origen de la rama `claude/keen-newton-oi0v5e`:** no se sabe.
 - **Por qué se repitió «recorrido:construir»:** no se verificó.
+
+---
+
+## 12 oct: el latido pasa a abrir el chat nuevo solo
+
+- Wilmer: «cambiemos el monitor de tokens que esté haciendo el handoff, cuando lleguemos como a 500k mejor hacer ese passdown a otro chat automáticamente». Y pidió que el modelo grande revisara al terminar.
+- Se hizo: `latido-tokens.sh` maneja también el evento `Stop` (pasados 500 mil, frena el cierre una vez y manda a Claude abrir el chat nuevo con `create_session`); el aviso rojo sale en cada mensaje; marca `<sesión>.traspasado`. Un hook no puede abrir el chat: lo abre Claude.
+- Pruebas: `probar-latido.sh` pasó de 24 a 53 casos; se vieron fallar contra el hook anterior y con 6 sabotajes. El revisor encontró 4 bloqueantes y 10 menores; se arreglaron la marca perdida al reiniciar, el filtro de tareas y la ruta sin escapar. Sin comprobar en un chat real, ni cómo se muestra el bloqueo en el celular.

@@ -150,7 +150,9 @@ deja "Stop con 300 mil (amarillo): deja parar" "$TMP/t300.jsonl" p4 false
 deja "Stop con 500,000 exactos: deja parar" "$TMP/b3.jsonl" p5 false
 bloquea "Stop con 500,001: bloquea" "$TMP/b4.jsonl" p6 false "Pase automático"
 deja "Stop con un workflow o tarea en segundo plano corriendo: no corta, deja parar" "$TMP/t700.jsonl" p7 false '[{"id":"t1","type":"workflow","status":"running"}]'
-s=$(parar "$TMP/t700.jsonl" p8b false '[{"id":"t1","status":"completed"}]'); [ "$(printf '%s' "$s" | jq -r .decision 2>/dev/null)" = "block" ] && ok "Stop con tarea terminada en segundo plano: bloquea" || mal "Stop con tarea terminada" "salió: $s"
+deja "Stop con una tarea en segundo plano de cualquier estado (pending): deja parar" "$TMP/t700.jsonl" p7b false '[{"id":"t1","status":"pending"}]'
+deja "Stop con una tarea en segundo plano sin estado: deja parar" "$TMP/t700.jsonl" p7c false '[{"id":"t1"}]'
+bloquea "Stop con lista de tareas en segundo plano vacía: bloquea" "$TMP/t700.jsonl" p8 false "Pase automático"
 deja "Stop sin archivo de conversación: deja parar" "$TMP/no-existe.jsonl" p9 false
 deja "Stop con archivo roto: deja parar" "$TMP/basura.jsonl" p10 false
 
@@ -175,6 +177,41 @@ bloquea "la marca de otra sesión no silencia a esta" "$TMP/t700.jsonl" q3 false
 # Por debajo de 500 mil la marca no cambia nada (el aviso amarillo sigue siendo el amarillo)
 echo "x" > "$(MARCA q4)"
 avisa "con marca pero 300 mil: sigue siendo el amarillo" "$TMP/t300.jsonl" q4 "unos 300 mil"
+
+# 10e. El comando del aviso se ejecuta de verdad, y después todo calla
+cmd_de() { jq -r .reason | grep -o 'printf "%s\\n" "<id del chat nuevo>" > .* ; (5)' | sed 's/ ; (5)$//; s/<id del chat nuevo>/session_NUEVO01/'; }
+cmd=$(parar "$TMP/t700.jsonl" e1 false | cmd_de)
+if [ -n "$cmd" ] && bash -c "$cmd" 2>/dev/null && [ "$(cat "$LATIDO_ESTADO_DIR/e1.traspasado" 2>/dev/null)" = "session_NUEVO01" ]; then
+  ok "el comando del aviso crea la marca con el id"
+else mal "el comando del aviso" "no creó la marca: cmd=[$cmd]"; fi
+deja "después de correr el comando: Stop calla" "$TMP/t700.jsonl" e1 false
+s=$(correr "$TMP/t700.jsonl" e1); printf '%s' "$s" | jq -r .systemMessage 2>/dev/null | grep -qF "session_NUEVO01" && ok "después del comando: el mensaje de Wilmer lo manda a session_NUEVO01" || mal "mensaje tras el comando" "$s"
+# Con espacios en la carpeta del estado (sin comillas rotas)
+(
+  export LATIDO_ESTADO_DIR="$TMP/con espacios/estado"
+  cmd=$(parar "$TMP/t700.jsonl" e2 false | cmd_de)
+  mkdir -p "$LATIDO_ESTADO_DIR"
+  if [ -n "$cmd" ] && bash -c "$cmd" 2>/dev/null && [ -e "$LATIDO_ESTADO_DIR/e2.traspasado" ]; then echo "SI"; else echo "NO: $cmd"; fi
+) > "$TMP/esp.txt"
+grep -q '^SI' "$TMP/esp.txt" && ok "el comando funciona con espacios en la carpeta del estado" || mal "carpeta con espacios" "$(cat "$TMP/esp.txt")"
+# Un session_id hostil no ejecuta nada ni se sale de la carpeta
+for raro in '$(touch '"$TMP"'/PWNED)";x' '../../etc/passwd' 'ñandú 💥'; do
+  s=$(printf '{"session_id":%s,"transcript_path":"%s","hook_event_name":"Stop"}' "$(jq -Rn --arg x "$raro" '$x')" "$TMP/t700.jsonl" | "$LATIDO")
+  c=$(printf '%s' "$s" | jq -r .reason | grep -o 'printf "%s\\n" "<id del chat nuevo>" > .* ; (5)' | sed 's/ ; (5)$//')
+  [ -n "$c" ] && bash -c "$c" 2>/dev/null
+done
+[ ! -e "$TMP/PWNED" ] && [ -z "$(find "$TMP" -maxdepth 1 -name 'passwd*' 2>/dev/null)" ] && ok "session_id hostil: no ejecuta nada ni se sale de la carpeta" || mal "session_id hostil" "se creó un archivo fuera de lugar"
+
+# 10f. Si la marca se perdió (reinicio del contenedor) pero Claude sí corrió el comando, el hook lo ve en la conversación
+rm -f "$LATIDO_ESTADO_DIR/f1.traspasado"
+{ hacer "$TMP/conv-f1.jsonl" 2 690000 10000
+  printf '{"type":"assistant","isSidechain":false,"message":{"role":"assistant","content":[{"type":"tool_use","name":"Bash","input":{"command":"printf \\"%%s\\\\n\\" \\"session_Z\\" > %s/f1.traspasado"}}],"usage":{"input_tokens":2,"cache_read_input_tokens":690000,"cache_creation_input_tokens":10000}}}\n' "$LATIDO_ESTADO_DIR"; } > "$TMP/conv-f1b.jsonl"
+deja "marca perdida pero el comando está en la conversación: Stop calla" "$TMP/conv-f1b.jsonl" f1 false
+# La misma ruta nombrada solo por el hook (mensaje de usuario o texto del asistente) NO cuenta como traspaso
+{ hacer "$TMP/conv-f2.jsonl" 2 690000 10000
+  printf '{"type":"user","message":{"role":"user","content":"Stop hook feedback: ... > %s/f2.traspasado"}}\n' "$LATIDO_ESTADO_DIR"
+  printf '{"type":"assistant","isSidechain":false,"message":{"role":"assistant","content":[{"type":"text","text":"voy a marcar %s/f2.traspasado"}],"usage":{"input_tokens":2,"cache_read_input_tokens":690000,"cache_creation_input_tokens":10000}}}\n' "$LATIDO_ESTADO_DIR"; } > "$TMP/conv-f2b.jsonl"
+bloquea "la ruta solo en un mensaje de usuario o en texto del asistente no cuenta: bloquea" "$TMP/conv-f2b.jsonl" f2 false "Pase automático"
 
 # 10d. El Stop está registrado en la configuración (si no, todo lo anterior no sirve de nada)
 CONF="$AQUI/../settings.json"
