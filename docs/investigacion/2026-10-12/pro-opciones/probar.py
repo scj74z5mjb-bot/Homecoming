@@ -19,9 +19,9 @@ HEX_APP = set(h.upper() for h in re.findall(r'#[0-9a-fA-F]{6}\b', open(f'{RAIZ}/
 SRC = open(f'{SP}/maq-PF/index.sinwebp.html', encoding='utf-8').read()
 PARES = re.findall(r'\b((?:pf|pay_int)_\w+):"((?:[^"\\]|\\.)*)"', SRC); ES = dict(PARES[:len(PARES) // 2]); EN = dict(PARES[len(PARES) // 2:])
 ALTO = json.load(open(f'{SP}/salidas/pf-alto.json', encoding='utf-8'))
-PREG = {'PF1': ['a', 'b', 'c'], 'PF2a': ['a', 'b'], 'PF2b': ['1', '2', '3'], 'PF3': ['a', 'b', 'c'], 'PF4': ['a', 'b', 'c']}
-REC = ['PF1a', 'PF2aa', 'PF2b1', 'PF3a', 'PF4b']
-CAJAS = ['n-PF1-a', 'n-PF1-b', 'n-PF1-c', 'n-PF2a-a', 'n-PF2a-b', 'n-PF2b-1', 'n-PF2b-2', 'n-PF2b-3', 'n-PF3-a', 'n-PF3-b', 'n-PF3-c', 'n-PF4-a', 'n-PF4-b', 'n-PF4-c', 'n-PF6']
+PREG = {'PF1': ['a', 'b', 'c'], 'PF2c': ['1', '2', '3'], 'PF2a': ['a', 'b'], 'PF2b': ['1', '2', '3'], 'PF3': ['a', 'b', 'c'], 'PF4': ['a', 'b', 'c']}
+REC = ['PF1a', 'PF2c1', 'PF2aa', 'PF2b1', 'PF3a', 'PF4b']
+CAJAS = ['n-PF1-a', 'n-PF1-b', 'n-PF1-c', 'n-PF2c-1', 'n-PF2c-2', 'n-PF2c-3', 'n-PF2a-a', 'n-PF2a-b', 'n-PF2b-1', 'n-PF2b-2', 'n-PF2b-3', 'n-PF3-a', 'n-PF3-b', 'n-PF3-c', 'n-PF4-a', 'n-PF4-b', 'n-PF4-c', 'n-PF6']
 def servir(raiz):
     class Hd(http.server.SimpleHTTPRequestHandler):
         def __init__(s, *a, **k): super().__init__(*a, directory=raiz, **k)
@@ -58,7 +58,7 @@ def t_botones(b, base, f):
         ctx, pg = pagina(b, f'{base}/{f}.html', w); abrir_todo(pg)
         r = pg.evaluate("""()=>[...document.querySelectorAll('button,summary,textarea')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [e.className||e.tagName,Math.round(r.width),Math.round(r.height)]}).filter(x=>x[1]<44||x[2]<44)""")
         n = pg.evaluate("document.querySelectorAll('.p-pick').length"); ctx.close()
-        if r or n != 14: return 'a %d px: botones chicos %s (botones de elegir: %d, tienen que ser 14)' % (w, r[:3], n)
+        if r or n != 17: return 'a %d px: botones chicos %s (botones de elegir: %d, tienen que ser 17)' % (w, r[:3], n)
 def t_letra(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', 390); abrir_todo(pg)
     r = pg.evaluate("""()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,m=[];while(n=w.nextNode()){if(!n.textContent.trim())continue;const el=n.parentElement;if(!el||el.closest('script,style,title'))continue;const fs=parseFloat(getComputedStyle(el).fontSize);if(fs<13.99&&el.getClientRects().length)m.push(el.tagName+'.'+el.className+' '+fs)}return m.slice(0,4)}""")
@@ -91,7 +91,7 @@ def t_opciones(b, base, f):
             if r != ['1', 'true', 1]: malas.append((q + c, r))
     cuenta = pg.evaluate("document.getElementById('cuenta').textContent"); ctx.close()
     if malas: return 'no se pueden elegir: %s' % malas[:3]
-    if cuenta != '5 de 5 preguntas respondidas': return 'la cuenta dice %r' % cuenta
+    if cuenta != '6 de 6 preguntas respondidas': return 'la cuenta dice %r' % cuenta
 def t_recomendadas(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html')
     r = pg.evaluate("[...document.querySelectorAll('.p-opt')].filter(e=>e.querySelector('.p-tag.rec')).map(e=>e.dataset.q+e.dataset.c)")
@@ -99,22 +99,22 @@ def t_recomendadas(b, base, f):
     linea = pg.evaluate("[...document.querySelectorAll('.p-rec b')].map(p=>p.textContent)"); ctx.close()
     if r != REC: return 'recomendadas: %s (esperaba %s)' % (r, REC)
     if pre: return 'hay %d opciones elegidas de entrada' % pre
-    if linea != ['Recomiendo A:', 'Recomiendo A:', 'Recomiendo 1:', 'Recomiendo A:', 'Recomiendo B']: return 'las líneas de recomendación: %s' % linea
+    if linea != ['Recomiendo A:', 'Recomiendo 1 para la beta:', 'Recomiendo A:', 'Recomiendo 1:', 'Recomiendo A:', 'Recomiendo B']: return 'las líneas de recomendación: %s' % linea
 def t_copiar(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', permisos=True)
     if pg.evaluate("document.getElementById('copiar').textContent") != 'Copiar mis respuestas (0)': ctx.close(); return 'sin nada, el botón dice otra cosa'
     pg.locator('#copiar').click(); pg.wait_for_timeout(200)
     if 'nada para copiar' not in pg.evaluate("document.getElementById('aviso').textContent"): ctx.close(); return 'sin nada, no avisa'
     elegir(pg, 'PF1', 'a'); nota(pg, 'n-PF1-a', 'me gusta la de Ajustes'); nota(pg, 'n-PF1-c', 'primera línea\nsegunda')
-    elegir(pg, 'PF2a', 'a'); elegir(pg, 'PF2b', '1'); nota(pg, 'n-PF2b-1', 'con el sin grupo'); nota(pg, 'n-PF2b-3', '   ')
+    elegir(pg, 'PF2c', '1'); nota(pg, 'n-PF2c-2', 'el buzón después'); elegir(pg, 'PF2a', 'a'); elegir(pg, 'PF2b', '1'); nota(pg, 'n-PF2b-1', 'con el sin grupo'); nota(pg, 'n-PF2b-3', '   ')
     elegir(pg, 'PF3', 'a'); elegir(pg, 'PF4', 'b'); nota(pg, 'n-PF6', 'perfecto así')
     btn = pg.evaluate("document.getElementById('copiar').textContent")
     pg.locator('#copiar').click(); pg.wait_for_timeout(300)
     try: txt = pg.evaluate("navigator.clipboard.readText()")
     except Exception as e: ctx.close(); return 'no se pudo leer el portapapeles: %s' % str(e)[:80]
-    ctx.close(); esp = ['PF1: A — me gusta la de Ajustes', 'PF1 C — primera línea / segunda', 'PF2a: A', 'PF2b: 1 — con el sin grupo', 'PF3: A', 'PF4: B', 'PF6: — perfecto así']
+    ctx.close(); esp = ['PF1: A — me gusta la de Ajustes', 'PF1 C — primera línea / segunda', 'PF2c: 1', 'PF2c 2 — el buzón después', 'PF2a: A', 'PF2b: 1 — con el sin grupo', 'PF3: A', 'PF4: B', 'PF6: — perfecto así']
     if txt.split('\n') != esp: return 'lo copiado sale así: %r' % txt[:400]
-    if btn != 'Copiar mis respuestas (7)': return 'el botón dice %r' % btn
+    if btn != 'Copiar mis respuestas (9)': return 'el botón dice %r' % btn
 def t_copiar_falla(b, base, f):
     ctx, pg = pagina(b, f'{base}/{f}.html', antes="Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('no'))}})"); elegir(pg, 'PF3', 'b'); nota(pg, 'n-PF3-b', 'algo escrito')
     pg.locator('#copiar').click(); pg.wait_for_timeout(400)
@@ -160,17 +160,17 @@ def t_peso(b, base, f):
     if h >= 200 * 1024: return 'el HTML pesa %d bytes (tope 200 KB)' % h
     if img > 4 * 1024 * 1024: return 'las capturas pesan %d bytes (tope 4 MB)' % img
 def t_solo_lo_pedido(b, base, f):
-    # la página trae solo lo del §2 del encargo: PF1, PF2 (2a y 2b), PF3, PF4 y PF6, con esas opciones y esas cajas; nada más que se elija
+    # la página trae solo lo del §2 del encargo: PF1, PF2 (2c, 2a y 2b), PF3, PF4 y PF6, con esas opciones y esas cajas; nada más que se elija
     ctx, pg = pagina(b, f'{base}/{f}.html')
     r = pg.evaluate("""()=>({sec:[...document.querySelectorAll('main > section.p-q')].map(s=>s.id),grupos:[...document.querySelectorAll('[role=radiogroup]')].map(g=>g.getAttribute('aria-label')),
        ops:[...document.querySelectorAll('.p-opt')].map(o=>o.dataset.q+o.dataset.c),wil:/Wilmer/.test(document.body.innerText),preg:[...document.querySelectorAll('main h2, main h3')].map(h=>h.textContent),
        otros:[...document.querySelectorAll('input,select,[contenteditable]')].length})"""); ctx.close()
     if r['sec'] != ['PF1', 'PF2', 'PF3', 'PF4', 'PF6']: return 'temas: %s' % r['sec']
-    if r['grupos'] != ['PF1', 'PF2a', 'PF2b', 'PF3', 'PF4']: return 'preguntas con opciones: %s' % r['grupos']
+    if r['grupos'] != ['PF1', 'PF2c', 'PF2a', 'PF2b', 'PF3', 'PF4']: return 'preguntas con opciones: %s' % r['grupos']
     if r['ops'] != [q + c for q, ops in PREG.items() for c in ops]: return 'opciones: %s' % r['ops']
     if r['otros']: return 'hay %d campos que no son cajas de comentario' % r['otros']
     if r['wil']: return 'la página dice «Wilmer» (le habla de vos)'
-    if r['preg'] != ['Entrada al PRO', 'Lo gastado, sin «Gasto de hoy»', '2a · ¿Cuenta de una o espera tu toque?', '2b · ¿Cómo se ve lo gastado en Tu plata?', '«Por quincena»', 'Tu plata más corta', '«Ya pagué»: las cajitas se llenan solas']: return 'títulos: %s' % r['preg']
+    if r['preg'] != ['Entrada al PRO', 'Lo gastado, sin «Gasto de hoy»', '2c · ¿Cómo llega el gasto?', '2a · ¿Cuenta de una o espera tu toque?', '2b · ¿Cómo se ve lo gastado en Tu plata?', '«Por quincena»', 'Tu plata más corta', '«Ya pagué»: las cajitas se llenan solas']: return 'títulos: %s' % r['preg']
 def t_textos(b, base, f):
     # los textos nuevos de cada opción (español e inglés) son los del diccionario de la copia, con su clave
     ctx, pg = pagina(b, f'{base}/{f}.html')

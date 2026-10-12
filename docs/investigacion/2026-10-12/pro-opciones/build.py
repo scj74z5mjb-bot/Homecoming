@@ -69,6 +69,20 @@ def construir():
     comun2 = ('<div class="p-box"><b>Hoy, en la app web:</b> pegás lo del banco (el aviso o el mensaje que te llega). <b>Meta flexible:</b> que llegue solo (atajo del iPhone, app nativa). El campo «Gasto de hoy» sale en todas.'
               '<ul><li>Grupos para tocar: Comida, Pasajes o gasolina, Recibos y Gustitos (nombres de 8b). Sin tocar, queda «Sin grupo». Para la cuenta, los tres primeros salen de lo básico; Gustitos y «Sin grupo», de lo que te queda. Los nombres son de 8b; elegirlos para esta maqueta fue cosa mía.</li>'
               '<li>En la maqueta, «Pegar lo del banco» pega un aviso inventado («SUPER EL EJEMPLO», ₡6,450). Los comercios del ejemplo son inventados.</li></ul></div>')
+    def ruta(c, nombre, pasos, costo, beta, rec=False, tags=()):
+        cuerpo = ('<ol class="p-pasos">' + ''.join(f'<li>{x}</li>' for x in pasos) + '</ol>'
+                  + f'<p class="p-desc"><b>Costo:</b> {costo}</p><p class="p-desc"><b>¿Entra en la beta?</b> {beta}</p>')
+        return opcion('PF2c', c, nombre, cuerpo, [], [], rec=rec, tags=tags, nota_tx='Sin textos nuevos: los de pegar están en 2a y 2b.' if c == '1' else 'Sin maqueta: todavía no existe.')
+    o2c = [
+     ruta('1', 'Pegar', ['Te llega el aviso del banco (el mensaje o la notificación).', 'Lo copiás.', 'En Tu plata tocás «Pegar lo del banco» y, si querés, elegís el grupo.'],
+          'un toque más por compra. El efectivo y lo que el banco no avisa, a mano. Sin servidor: la promesa del respaldo no cambia.', 'Sí, hoy.', rec=True),
+     ruta('2', 'Con servidor (buzón)', ['Pagás con Apple Pay.', 'Un atajo del iPhone manda el pago a un buzón en el servidor.', 'Homecoming lo baja a la lista y cuenta de una.'],
+          'el servidor ve comercio y monto, y eso cambia la promesa del respaldo («no la podemos abrir», spec 6j), salvo que el atajo lo cifre (sin verificar). En Android no sirve sin app nativa. Depende del servidor (W50) y de tus pruebas en el iPhone (T6). Es lo más parecido a finerd.',
+          'Meta flexible: si sale, entra; la beta no depende de eso.', tags=('Meta flexible',)),
+     ruta('3', 'App nativa', ['Pagás con Apple Pay o Google Pay.', 'La app lo recibe sola (atajos de Apple; el aviso de Google Wallet en Android).', 'Lo ves en la lista sin tocar nada.'],
+          'la app nativa: US$99 al año y una Mac para el iPhone; en Android, US$25 y 12 personas probándola 14 días (research del 5 oct). Ni así es seguro: «Apple\'s automations do not always run» (PayShare).',
+          'No: después de la beta (la app nativa está fuera de la beta).'),
+    ]
     o2a = [
      opcion('PF2a', 'a', 'Cuenta de una', '<div class="p-shots">' + fig('pf2a-a-dia', 'La hoja después de pegar, de día') + '</div>' + noche(('pf2a-a', 'La hoja después de pegar')),
             ['Al pegar, el gasto ya cuenta en lo gastado y en «Por semana».', 'Lo abierto es el grupo: viene marcado el último de ese comercio; si no tocás, «Sin grupo».', 'Así lo hacen YNAB (con lo que llega del banco ya liquidado) y PayShare (Apple Pay).'],
@@ -90,7 +104,9 @@ def construir():
             ['pf_k_eb', 'pf_k_q', 'pf_k_res', 'pf_k_det'], tags=('Idea nuestra, sin una app que lo haga así', 'Solo maqueta: toca el motor')),
     ]
     b += seccion('PF2', 'PF2', 'Lo gastado, sin «Gasto de hoy»', ['eso de gasto de hoy se complica, por que nadie va a tener el hábito de estarlo metiendo a diario… como lo manejan otras apps', 'si es casi que imposible en este momento, lo podemos dejar en metas flexibles'],
-                 comun2 + '<h3 class="p-sub" id="h-PF2a">2a · ¿Cuenta de una o espera tu toque?</h3>'
+                 comun2 + '<h3 class="p-sub" id="h-PF2c">2c · ¿Cómo llega el gasto?</h3><p class="p-dijo">«Por que la idea de nosotros que nos va a diferenciar en CR es poder capturar todo lo de ApplePay y googlepay con lo que hace finerd»</p>'
+                 + grupo('PF2c', '<b>Recomiendo 1 para la beta:</b> funciona hoy, sin servidor, y no cambia la promesa del respaldo. La 2 queda como meta flexible y la 3, para después de la beta.', o2c)
+                 + '<h3 class="p-sub" id="h-PF2a">2a · ¿Cuenta de una o espera tu toque?</h3>'
                  + grupo('PF2a', '<b>Recomiendo A:</b> con B, lo que no confirmás no cuenta y «Por semana» promete plata que ya gastaste. Ojo: un aviso pegado se parece más a un gasto pendiente que a uno liquidado; PayShare lo cuenta igual.', o2a)
                  + '<h3 class="p-sub" id="h-PF2b">2b · ¿Cómo se ve lo gastado en Tu plata?</h3><p class="p-ctx">Las tres con «Cuenta de una» (2a A) y el «Ejemplo del PRO» (lunes 5 oct).</p>'
                  + grupo('PF2b', '<b>Recomiendo 1:</b> una línea, sin juicio. La 2 necesita dos cifras de «por semana» y la 3 toca el motor.', o2b))
@@ -138,7 +154,7 @@ def construir():
                  '<div class="p-resp"><label class="p-lab" for="n-PF6">Tu comentario (opcional)</label><textarea class="p-nt" id="n-PF6" data-n="PF6" rows="2" autocomplete="off" placeholder="Escribí lo que quieras."></textarea></div>')
     b += '<p class="p-nota">No comprobado en: iPhone, Safari de iOS ni el visor de claude.ai. Las capturas son de Chromium a 390 px, con el reloj fijo en el lunes 5 de octubre de 2026 y el «Ejemplo del PRO».</p>'
     t = open(f'{AQUI}/plantilla.html', encoding='utf-8').read()
-    data = {'PF1': ['a', 'b', 'c'], 'PF2a': ['a', 'b'], 'PF2b': ['1', '2', '3'], 'PF3': ['a', 'b', 'c'], 'PF4': ['a', 'b', 'c'], 'PF6': []}
+    data = {'PF1': ['a', 'b', 'c'], 'PF2c': ['1', '2', '3'], 'PF2a': ['a', 'b'], 'PF2b': ['1', '2', '3'], 'PF3': ['a', 'b', 'c'], 'PF4': ['a', 'b', 'c'], 'PF6': []}
     for marca, v in (('<!--@CUERPO@-->', b), ('/*@DATA@*/', json.dumps(data)), ('/*@ORDEN@*/', json.dumps(list(data)))):
         assert t.count(marca) == 1, marca
         t = t.replace(marca, v)
