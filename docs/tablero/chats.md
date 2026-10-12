@@ -48,8 +48,6 @@ Los chats archivados publicaron 20 enlaces en total (lista en `get_session` de c
 
 | Chat | Qué espera |
 |---|---|
-| «PRUEBA 500k · nieto (borrable)» · `session_01Xf6dnFjqnDzKCG18uAGw8H` | Su último mensaje: «En el chat «Prueba de esfuerzo xhigh 2», escribe solo /effort y dime qué nivel muestra». Es la prueba de si los chats nuevos corren en xhigh. |
-| «Prueba de esfuerzo xhigh 2 · variable · 12 oct» · `session_01SVQvnjqbRCqLeoTDTsFCVQ` | Es donde se escribe ese `/effort`. |
 | Un chat que no es de Homecoming · `session_01WavBqnKfpjFNJYJx2uXqci` | Wilmer dijo «archivarlos». El sistema de permisos frenó el archivo; no lo reintento sin que Wilmer lo diga. Lo puede archivar él desde la app. |
 
 ## Archivados el 12 oct por Tablero
@@ -63,7 +61,9 @@ Wilmer contestó «si se archiva se pierde todo o solo se guarda? me gustaría q
 - «Cloud vs local usage y procesadores». No era de Homecoming: su resumen dice que explicó dónde corre Claude, y su rama nunca se subió.
 - «PRUEBA tablero · enlace y archivar (borrable)»: la prueba de los enlaces de arriba.
 
-En total, 9: 7 de Homecoming, la prueba de enlaces y «Cloud vs local».
+- «PRUEBA 500k · nieto (borrable)» y «Prueba de esfuerzo xhigh 2 · variable · 12 oct» (12 oct, tarde). Esperaban la prueba de `/effort`, que ya no hace falta: `get_session` de App y de Diseño dice `effort_level: xhigh`. Tablero no muestra su nivel. Wilmer preguntó «¿en cuál prueba de esfuerzo? o no pongo nada aún?»; se le dijo que no pusiera nada.
+
+En total, 11: 9 de Homecoming, la prueba de enlaces y «Cloud vs local».
 
 Archivar se puede deshacer (`unarchive_session`). Según la herramienta, la conversación queda «read-only» (para leer) y se libera el contenedor: lo que no esté en git se puede perder. Al momento de archivar, `get_session` decía «disconnected» en todos, salvo la prueba de enlaces.
 

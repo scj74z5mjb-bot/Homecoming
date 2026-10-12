@@ -12,7 +12,7 @@
 - **Una sola fuente por cosa:** las decisiones van en el libro y el producto en el spec. El tablero señala con códigos y enlaces; no copia.
 
 ## Dónde estamos (12 oct, tarde)
-- **Paso 1 hecho:** `docs/tablero/chats.md` (quién lleva qué, enlaces y su candado, choques). Wilmer aprobó archivar: 9 archivados; la noche nueva archiva la anterior. Se abrió «Dudas de Claude Code (Wilmer)», sin repositorio. Pendientes de Wilmer: la prueba de `/effort` (dos chats de prueba esperan) y archivar él un chat que el sistema de permisos no dejó.
+- **Paso 1 hecho:** `docs/tablero/chats.md` (quién lleva qué, enlaces y su candado, choques). Wilmer aprobó archivar; la noche nueva archiva la anterior. Se abrió «Dudas de Claude Code (Wilmer)», sin repositorio. Archivados 11 en total. Pendiente de Wilmer: archivar él un chat que el sistema de permisos no dejó.
 - **Paso 2, trazado hecho:** destino, alcance y pulido confirmados por Wilmer (`docs/tablero/alcance-beta.md`, «confirmo»). Mapa en `.scratch/rediseno-a-beta/map.md`, 12 pasos en `issues/`, cada uno con el chat que lo lleva. Sus palabras para el libro: `docs/tablero/para-el-libro.md` (Diseño las pasa).
 - **Hallazgo para Diseño o App:** el candado de enlaces no tiene la maqueta O de siempre (7XPmSz) ni la página de pendientes (1RhHXg8).
 - **Sigue:** paso 3 (la página liviana: cargar `artifact-design`, `artifact-capabilities` y `dataviz`; datos en la base de la página; copia en `docs/tablero/filas.json`) y paso 4 (Routine de cada noche y `docs/tablero/NOCHE.md`, que también pone al día `chats.md` y archiva la noche anterior).
