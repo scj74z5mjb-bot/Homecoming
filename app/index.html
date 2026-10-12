@@ -2350,7 +2350,11 @@ function amtEdit(old,raw,caret,kind,col,sel){old=String(old||'');raw=String(raw)
   const bulk=/[.,]/.test(ins)&&(ins.length>1||paste);
   let int,frac;
   if(bulk){[int,frac]=split(amtNorm(raw));if(frac!=null)frac=frac.slice(0,2);}
-  else{[int,frac]=split(raw);if(frac!=null){if(col&&frac.length===3){int+=frac;frac=null;}else frac=frac.slice(0,2);}}
+  else{[int,frac]=split(raw);if(frac!=null){if(col&&frac.length===3){int+=frac;frac=null;}else{const po=old.indexOf('.');
+    /* cierre de v7.60 (H8, regla 3 de M) · con céntimos de un dato (col apagado), un número que entra dentro de los céntimos no entra: el campo queda igual y el cursor donde estaba.
+       Antes se cortaba al segundo decimal: «4,876.32» con un 5 después del punto quedaba «4,876.53» (se perdía el 2). En la parte entera sí entra, y ahí los céntimos se cortan a dos como siempre */
+    if(!col&&frac.length>2&&po>=0&&i>po&&/^\d+$/.test(ins))return{t:old,c:Math.max(0,Math.min(old.length,caret-(raw.length-old.length)))};
+    frac=frac.slice(0,2);}}}
   const L=raw.slice(0,caret),pi=raw.indexOf('.'),lp=!bulk&&pi>=0&&pi<caret,dI=(lp?L.slice(0,pi):L).replace(/\D/g,'').length,dF=lp?L.slice(pi+1).replace(/\D/g,'').length:0;
   return mk(int,frac,(t,iz)=>{if(bulk)return t.length;const tp=t.indexOf('.');if(tp>=0&&lp)return tp+1+Math.min(dF,frac.length);let k=dI+(lp?dF:0);if(tp>=0)k=Math.min(k,iz.length);return after(t,k);});}
 function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.display=C?'none':'';$('wAprWrap').style.display=C?'none':'';$('wLeftWrap').style.display=C?'':'none';$('wInsWrap').style.display=L?'':'none';$('wCuoNote').style.display=C?'':'none';

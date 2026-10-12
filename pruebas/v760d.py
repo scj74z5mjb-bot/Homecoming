@@ -240,6 +240,85 @@ async def x1_03(b, errs_out):
     return o.fin()
 
 
+# ================================================================= ayudas para escribir (las de v760b.py)
+LEE_CAMPO = "(q)=>{const e=document.querySelector(q);return e?[e.value,e.selectionStart]:null}"
+
+
+async def sosiego(p, sel, ms=40, tope=12):
+    """Espera a que el campo se asiente: valor y cursor iguales en dos lecturas seguidas."""
+    await p.esp(ms)
+    antes = await p.ev(LEE_CAMPO, sel)
+    for _ in range(tope):
+        await p.esp(30)
+        ahora = await p.ev(LEE_CAMPO, sel)
+        if ahora == antes: return ahora
+        antes = ahora
+    return antes
+
+
+async def reponer(p, sel, v):
+    """Como wizFill o la hoja al abrir: deja el campo con `v` sin foco y sin eventos; el foco que sigue es un toque nuevo (focusin con ese valor)."""
+    await p.ev("([q,v])=>{const e=document.querySelector(q);e.blur();e.value=v}", [sel, v])
+
+
+async def cursor_en(p, sel, pos):
+    await p.ev("([q,n])=>{const e=document.querySelector(q);e.focus();e.setSelectionRange(n,n)}", [sel, pos])
+
+
+async def teclear_aqui(p, sel, texto):
+    """Tecla por tecla desde donde está el cursor; devuelve [valor, cursor] después de cada tecla."""
+    vistos = []
+    for ch in texto:
+        await p.pg.keyboard.type(ch); vistos.append(await sosiego(p, sel))
+    return vistos
+
+
+async def campo_con_centimos(b, donde, cur):
+    """Abre un campo de saldo que ya trae céntimos: en Armá tu plan (wBal, lo llena wizFill) o en la hoja de la deuda (dBal)."""
+    bal = 4876.32 if cur == '$' else 100000.75
+    est = estado([deuda('t1', 'Tarjeta', 'card', bal, 150.75 if cur == '$' else 20000.25, 15, apr=24)], budget=300 if cur == '$' else 30000, cur=cur)
+    p = await abrir(b, est)
+    if donde == 'wiz':
+        await wiz_editar(p, 0); return p, '#wBal'
+    await p.ev("()=>shDebt('t1')"); await p.esp(600)
+    return p, '#dBal'
+
+
+# ================================================================= x2 · H8 · dentro de los céntimos de un dato, un tercer número no entra (regla 3 de M)
+@caso('x2-01')
+async def x2_01(b, errs_out):
+    """Un campo que ya trae céntimos (Armá tu plan y la hoja de la deuda, $ y ₡): teclear un número justo después del punto o entre los dos céntimos deja el campo
+    igual y el cursor donde estaba (antes: «4,876.32» → «4,876.53» o «4,876.35», «100,000.75» → «100,000.57»: entraba el número y se perdía el último céntimo).
+    Controles: en la parte entera sí entra; Borrar un céntimo y escribir otro sí entra; con un solo céntimo («12.3») el segundo sí entra; un dato con tres decimales («99.999») no cambia."""
+    o = Obs()
+    for donde in ('wiz', 'hoja'):
+        for cur in ('$', '₡'):
+            p, sb = await campo_con_centimos(b, donde, cur); errs_out.extend(p.errs)
+            txt = '4,876.32' if cur == '$' else '100,000.75'
+            po = txt.index('.')
+            et = f'{donde}/{cur}'
+            o.eq(f'{et} · el campo trae', (await sosiego(p, sb))[0], txt)
+            await cursor_en(p, sb, po + 1)
+            o.eq(f'{et} · después del punto + 5', (await teclear_aqui(p, sb, '5'))[-1], [txt, po + 1])
+            await reponer(p, sb, txt); await cursor_en(p, sb, po + 2)
+            o.eq(f'{et} · entre los céntimos + 4', (await teclear_aqui(p, sb, '4'))[-1], [txt, po + 2])
+            await reponer(p, sb, txt); await cursor_en(p, sb, len(txt))
+            o.eq(f'{et} · al final + 5 (ya pasaba)', (await teclear_aqui(p, sb, '5'))[-1][0], txt)
+            await reponer(p, sb, txt); await cursor_en(p, sb, 1)
+            o.eq(f'{et} · control: en la parte entera + 7', (await teclear_aqui(p, sb, '7'))[-1][0], '47,876.32' if cur == '$' else '1,700,000.75')
+            await reponer(p, sb, txt); await cursor_en(p, sb, len(txt))
+            await p.pg.keyboard.press('Backspace'); await sosiego(p, sb)
+            o.eq(f'{et} · control: Borrar, 9, 1', [x[0] for x in await teclear_aqui(p, sb, '91')], [txt[:-1] + '9', txt[:-1] + '9'])
+            await reponer(p, sb, '12.3'); await cursor_en(p, sb, 3)
+            o.eq(f'{et} · control: «12.3» después del punto + 5', (await teclear_aqui(p, sb, '5'))[-1][0], '12.53')
+            await reponer(p, sb, '99.999'); await cursor_en(p, sb, 6)
+            o.eq(f'{et} · «99.999» al final + 5', (await teclear_aqui(p, sb, '5'))[-1][0], '99.999')
+            await reponer(p, sb, '99.999'); await cursor_en(p, sb, 3)
+            o.eq(f'{et} · «99.999» después del punto + 5', (await teclear_aqui(p, sb, '5'))[-1][0], '99.999')
+            await p.cerrar()
+    return o.fin()
+
+
 async def principal():
     solo = [s for s in os.environ.get('SOLO', '').split(',') if s]
     motores = [m for m in os.environ.get('MOTORES', 'chromium,webkit').split(',') if m]
