@@ -10,7 +10,8 @@
 - **Libro de decisiones** `docs/DECISIONES.md`: fuente única de lo que espera a Wilmer; se actualiza en el mismo turno en que contesta, con sus palabras. Filas nuevas del 12 oct: T1b, H1, PM, I1, O10.
 - **Maqueta O cerrada** (12 oct: O3c, O4c, O6c, S1b «Por día» con «Redondeado», etiqueta «Esto pagás al mes» sin raya, W2/W4/W6/W7/W8/W11/W19/N58-5; NOTAS §10): enlace de prueba https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P. **El enlace de siempre** https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k **sigue con la versión del 9 oct**: se vuelve a publicar ahí solo con el «dale» de Wilmer (candado `enlace-de-wilmer.sh`), y lo publica el agente que armó la navegable (el archivo pesa 5,5 MB: no se lee).
 - **Hoja «Lo que te llega al mes»**: tres opciones (A recomendada) en https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm; espera H1.
-- **Maqueta P (PRO)**: la primera se perdió con el contenedor viejo. Se rehace desde `docs/investigacion/2026-10-12/P-brief.md` (Wilmer, 12 oct: «dale, armá P ya con la marca de O10»); sale en `maquetas/P/`; la revisa `revisor-entrega` y la publica su autor en un enlace nuevo.
+- **Maqueta P (PRO)**: subida por el chat viejo en a8a9dfc (`maquetas/P/`), **sin revisión**. Falta `revisor-entrega`, la marca de O10 (Wilmer: «dale, armá P ya con la marca de O10») y publicarla en un enlace nuevo con un agente que la rearme. `P-brief.md` es solo respaldo.
+- **Tablero (libro TB)**: chat «Homecoming · Tablero», rama `claude/tablero`; lleva el mapa de todo (wayfinder) y una página que se actualiza cada noche. Antes de arrancar algo grande, mirá ahí qué chat lo lleva.
 - **Página «Lo que me preguntaste» (10 oct)**: https://claude.ai/artifact/McmPZ79WuTFnis4w4YTZ6X; sus respuestas van a este chat (libro §3).
 - **Resumen gráfico del 12 oct** (W37: una caja por cambio y «Copiar mis comentarios»): `docs/investigacion/2026-10-12/resumen/`; publicado: https://claude.ai/artifact/DGgTLSGg5uEvy3WKP7nE63 (el enlace de la O de prueba y el de la hoja del ingreso están adentro).
 - **Plan maquetas→app y X1**: `docs/investigacion/2026-10-12/plan-maquetas-a-app.md` (43 puntos, choques, textos de spec propuestos) y `propuesta-spec-X1-tipo-de-cambio.md` (función propia en Netlify, BCCR con Hacienda de respaldo; el BCCR está bloqueado en esta red).
@@ -21,7 +22,7 @@
 - **Pruebas de O del 9 oct repetidas**: 10 guiones, 0 fallas; cuatro cifras cambian por la fuente del contenedor (Inter contra Liberation Sans; el iPhone usa otra). `docs/investigacion/2026-10-12/pruebas-O/RESULTADO.md`.
 
 ## Chats
-- El chat del arranque del 12 oct (`session_01Ji4mBPuEw9zsZC5VddVTLb`) se cerró esa noche por el latido (612 mil tokens). Su sucesor es `session_018s9qsLi3RdSA7qL2qUr8qq` («Homecoming · diseño · desde el 12 oct (noche)», el grande como modelo, xhigh por settings.json). Si el latido pide otro pase, primero ver si ese sucesor sigue abierto.
+- El chat del arranque del 12 oct (`session_01Ji4mBPuEw9zsZC5VddVTLb`) se cerró esa noche por el latido (612 mil tokens). Su sucesor es `session_018s9qsLi3RdSA7qL2qUr8qq` («Homecoming · diseño · desde el 12 oct (noche)», el grande como modelo, xhigh por settings.json). Si el latido pide otro pase, primero ver si ese sucesor sigue abierto. **Antes de rehacer trabajo de otro chat, mirar `list_sessions`: el 12 oct se creyó perdida una P que seguía en marcha.**
 
 ## Reglas que más se olvidan
 - Usar siempre las guías de Anthropic para gastar menos tokens y escribir mejores encargos (Wilmer, 10 oct). Prompt Fixer **no está instalado** (ListPlugins vacío el 12 oct).
