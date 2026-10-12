@@ -76,13 +76,7 @@ Antes de escribirla, cargá `artifact-design` y `artifact-capabilities`. Si dibu
 - **Antes de mostrarla:** `revisor-entrega` (regla 12). Va en un enlace nuevo.
 
 ## Paso 4 · Cada noche (recordatorio)
-- **Programación:** Wilmer eligió «Noche, chat nuevo, sonnet». Creá un Routine con `create_trigger`:
-  - `create_new_session_on_fire: true`;
-  - cron `CRON_TZ=America/Costa_Rica 45 21 * * *`;
-  - nombre «Homecoming · Tablero · noche»;
-  - `initiation: human_request`.
-
-  Después, `update_trigger` con `model` del modelo rápido: Wilmer lo pidió con sus palabras.
+- **Programación:** Wilmer eligió «Noche, chat nuevo, [el rápido]». **Cambió el 12 oct:** un Routine creado desde un chat (`create_trigger`) arranca sin el repositorio y sin las herramientas de chats (probado). Wilmer eligió crearlo él en la pantalla de Routines de claude.ai, con el repo («Lo creás vos (Recomendada)», `para-el-libro.md`, ~5:01 p. m.). **No crees otro Routine con `create_trigger`.** El prompt que pega Wilmer está arriba de `docs/tablero/NOCHE.md`: cron 9:45 p. m. de Costa Rica, chat nuevo cada vez, modelo rápido.
 - **El encargo de cada noche** va completo en el prompt del Routine y en `docs/tablero/NOCHE.md`:
   1. Ponerse el título «Homecoming · Tablero · noche DD mmm» y la etiqueta `tablero-noche`.
   2. Leer `docs/tablero/ULTIMA.txt` (último commit visto de cada rama).

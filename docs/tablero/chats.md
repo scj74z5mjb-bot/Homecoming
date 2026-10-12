@@ -1,6 +1,6 @@
 # Quién lleva qué · chats de Homecoming
 
-Lo lleva el chat «Homecoming · Tablero». Fuente: `list_sessions` (`mine: true`), `get_session` y la memoria de cada rama, 12 oct 2026, mediodía; puesto al día a la 1 p. m. y a las 3 p. m. (hora de Costa Rica). Cuando exista el Routine de cada noche (paso 4 del encargo), también pone al día este archivo.
+Lo lleva el chat «Homecoming · Tablero». Fuente: `list_sessions` (`mine: true`), `get_session` y la memoria de cada rama, 12 oct 2026, mediodía; puesto al día a la 1 p. m. y a las 3 p. m. (hora de Costa Rica). La noche no lo pone al día: lo hace el chat Tablero de día (con lo que diga el diario de la noche).
 
 **Títulos antes que etiquetas.** A «¿ves las etiquetas de tus chats o podés filtrar por ellas?», Wilmer contestó «siempre veo lo que dicen los chats» (12 oct). Lo leo como que ve los títulos. Por eso el orden va en los títulos y en archivar.
 
