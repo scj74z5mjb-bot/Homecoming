@@ -1,3 +1,5 @@
+> **Reemplazada por el kanban** (`docs/tablero/kanban/`, 12 oct, tarde: Wilmer eligió «Un kanban para todo»). Esta página y `../filas.json` no se publican ni se ponen al día; `filas.json` todavía dice «espera tu sí» del orden de versiones, que ya está aprobado.
+
 # La página del tablero
 
 Una página liviana para Wilmer: qué chat abrir, el aviso «Choque», el camino a la beta con el estado de cada etapa, los carriles (Diseño, App, Tablero, Espera a Wilmer) y los logros. Se publica **una vez**. Después, cada noche se escriben solo las filas en la base de la página; la página no se vuelve a publicar.

@@ -52,10 +52,10 @@ Los chats archivados publicaron 20 enlaces en total (lista en `get_session` de c
 | Un chat que no es de Homecoming · `session_01WavBqnKfpjFNJYJx2uXqci` | Wilmer dijo «archivarlos». El sistema de permisos frenó el archivo; no lo reintento sin que Wilmer lo diga. Lo puede archivar él desde la app. |
 
 ## Archivados el 12 oct por Tablero
-- «Homecoming · viejo · tablero 12 oct, tarde (cerrado)» (`session_01GnBdPktucBwWWrWjBMCbDv`), a las 2:55 p. m., por el chat Tablero que lo siguió. Pase: `docs/handoff/2026-10-12-tablero-tarde.md`. Al archivarlo decía «idle» y su pase, «Nada corriendo. Todo en git».
+- «Homecoming · viejo · tablero 12 oct, tarde (cerrado)» (`session_01GnBdPktucBwWWrWjBMCbDv`), poco antes de las 3 p. m. (hora sin medir), por el chat Tablero que lo siguió. Pase: `docs/handoff/2026-10-12-tablero-tarde.md`. Al archivarlo decía «idle» y su pase, «Nada corriendo. Todo en git».
 - «Homecoming · viejo · tablero 12 oct (cerrado)» (`session_012gbMEwutP3KeQWGbiZwxsi`), el primer chat Tablero, archivado por el segundo en la tarde del 12 oct.
 - «Homecoming · viejo · diseño 12 oct, tarde (cerrado)» (`session_018s9qsLi3RdSA7qL2qUr8qq`), a la 1 p. m. Su único trabajo después del pase, el research de la captura, ya estaba en git (0f38d1c), y el chat nuevo de Diseño ya había subido trabajo (8d19f24).
-Wilmer contestó «si se archiva se pierde todo o solo se guarda? me gustaría que haya orden entonces creo que es una buena idea». Tablero hizo la prueba de enlaces y archivó antes de que Wilmer leyera la respuesta. Si quiere alguno de vuelta, se desarchiva.
+  - Wilmer contestó «si se archiva se pierde todo o solo se guarda? me gustaría que haya orden entonces creo que es una buena idea». Tablero hizo la prueba de enlaces y archivó antes de que Wilmer leyera la respuesta. Si quiere alguno de vuelta, se desarchiva.
 - «Homecoming · viejo · app 26 set–12 oct (cerrado)» (se llamaba «Homecoming»). Pase: `docs/handoff/2026-10-12-app.md` de la rama de la app. Su pase dice que los informes de v7.60b «no existen» y que el trabajo a medias «quedó en la carpeta temporal del chat viejo y no se recupera».
 - «Homecoming · viejo · diseño 5–10 oct (cerrado)» (se llamaba «Investigación pagos que se anotan solos, idiomas e interfaz»).
 - «Homecoming · viejo · diseño 10–12 oct (cerrado)». Subió la maqueta P (a8a9dfc); Diseño la publicó (ec4fcc2). Pase: `docs/handoff/2026-10-12-lunes.md` de la rama de diseño.
