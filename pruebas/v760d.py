@@ -319,6 +319,51 @@ async def x2_01(b, errs_out):
     return o.fin()
 
 
+# ================================================================= x3 · H9 · seleccionar todo y escribir de nuevo devuelve P8 b (regla 3 de M)
+async def todo_y_teclear(p, sel, texto, como='select'):
+    """Selecciona todo (select() como un triple toque, o Ctrl+A) y teclea; devuelve el valor después de cada tecla."""
+    await p.ev("(q)=>{const e=document.querySelector(q);e.focus();e.select()}", sel)
+    if como == 'ctrl':
+        await p.ev("(q)=>{const e=document.querySelector(q);e.setSelectionRange(0,0)}", sel)
+        await p.pg.keyboard.press('ControlOrMeta+a')
+    return [x[0] for x in await teclear_aqui(p, sel, texto)]
+
+
+@caso('x3-01')
+async def x3_01(b, errs_out):
+    """«.505» tecleado en un campo vacío da lo que da P8 b («0,505»: tres números después del punto son miles). Seleccionar todo en un campo que trae céntimos
+    (Armá tu plan y la hoja de la deuda) y teclear «.505» tiene que dar lo mismo (antes: «0.50», porque el candado de los céntimos seguía puesto).
+    Controles: seleccionar todo y teclear «1,500» o «1500.5» como siempre; Borrar todo y teclear «.505» como en un campo vacío."""
+    o = Obs()
+    # P8 b en un campo vacío: la hoja de una deuda nueva y Armá tu plan con «+ Agregar»
+    p = await abrir(b, estado([deuda('t1', 'Tarjeta', 'card', 4876.32, 150.75, 15, apr=24)], budget=300, cur='$')); errs_out.extend(p.errs)
+    await p.ev("()=>shDebt('')"); await p.esp(600)
+    await cursor_en(p, '#dBal', 0)
+    vacio = [x[0] for x in await teclear_aqui(p, '#dBal', '.505')]
+    o.eq('P8 b · campo vacío (hoja) + «.505»', vacio, ['0.', '0.5', '0.50', '0,505'])
+    await p.cerrar()
+    for donde in ('wiz', 'hoja'):
+        for cur in ('$', '₡'):
+            p, sb = await campo_con_centimos(b, donde, cur); errs_out.extend(p.errs)
+            txt = '4,876.32' if cur == '$' else '100,000.75'
+            et = f'{donde}/{cur}'
+            o.eq(f'{et} · todo seleccionado + «.505»', await todo_y_teclear(p, sb, '.505'), vacio)
+            await reponer(p, sb, txt)
+            o.eq(f'{et} · Ctrl+A + «.505»', (await todo_y_teclear(p, sb, '.505', 'ctrl'))[-1], vacio[-1])
+            await reponer(p, sb, txt)
+            o.eq(f'{et} · control: todo + «1,500»', (await todo_y_teclear(p, sb, '1,500'))[-1], '1,500')
+            await reponer(p, sb, txt)
+            o.eq(f'{et} · control: todo + «1500.5»', (await todo_y_teclear(p, sb, '1500.5'))[-1], '1,500.5')
+            await reponer(p, sb, txt); await cursor_en(p, sb, len(txt))
+            o.eq(f'{et} · control: «.505» al final no entra (H8)', (await teclear_aqui(p, sb, '.505'))[-1][0], txt)
+            await reponer(p, sb, txt)
+            await p.ev("(q)=>{const e=document.querySelector(q);e.focus();e.select()}", sb)
+            await p.pg.keyboard.press('Backspace'); await sosiego(p, sb)
+            o.eq(f'{et} · control: Borrar todo y «.505»', [x[0] for x in await teclear_aqui(p, sb, '.505')], vacio)
+            await p.cerrar()
+    return o.fin()
+
+
 async def principal():
     solo = [s for s in os.environ.get('SOLO', '').split(',') if s]
     motores = [m for m in os.environ.get('MOTORES', 'chromium,webkit').split(',') if m]
