@@ -1,110 +1,102 @@
 {
-  "actualizado": "2026-10-12",
+  "actualizado": "2026-10-12 (tanda 2)",
   "estado": {
-    "ahora": "Cierro la v7.60. Tres revisores la están probando: uno trata de romperla, otro revisa cada cambio contra lo que decidiste y otro mira las pantallas.",
+    "ahora": "Cierro la v7.60. Arreglo sin preguntarte lo que estaba roto: un monto con 3 decimales que se leía mil veces más grande, teclear dentro de los céntimos, y dos frases falsas del paso 4 y del paso 5 de Armá tu plan (decían que una plata iba a una deuda y el motor la manda a otra). Además, el espacio del paso 5 que la v7.60 dejó en 4 px vuelve a los 20 px de antes.",
     "sigue": [
-      "Arreglo lo que encuentren, cada arreglo con su prueba.",
-      "Uno la v7.60 con lo que está en beta-prueba y corro todas las pruebas una vez.",
+      "Termino el cierre de la v7.60, la uno con beta-prueba y corro todas las pruebas una vez.",
       "Te aviso antes de subirla a beta-prueba.",
-      "La raya bajo el monto en el recorrido (W23) y «36%» sin espacio en el paso 4.",
-      "La barra del ahorro que se reinicia al tocar «Ya pagué» (W22).",
-      "v7.61: Tu plan sin el mes, la fecha quieta y el empate.",
-      "Después: la letra del iPhone (W12), lo que se ve de la v7.51 (W34) y «septiembre» (W36)."
+      "v7.61: Tu plan sin el mes, la fecha quieta, el empate, la raya del recorrido (W23), «36%» en el paso 4, la barra del ahorro (W22) y lo que contestés aquí.",
+      "Reviso a fondo qué pasa con un pago extra a una compra a cuotas: hoy la app se contradice (¿Y si…? dice que Ropa queda pagada y a la vez que el mes en que terminás no cambia). Cuando lo tenga claro, te pregunto con fotos.",
+      "Te muestro con fotos lo que se ve de la v7.51 (W34): el 10 oct pediste verlo."
     ],
     "decidido": [
-      "«Más abajo» tapa una línea a 320 px: se queda así y se va sola a los 6,5 segundos (1 y 10 oct: «dejémoslo como está y venimos de vuelta»).",
+      "Reglas de los montos: «Sí, todas» (12 oct, aquí).",
+      "El orden de versiones hasta la beta: «A» (12 oct). Está en el spec.",
+      "«Más abajo» tapa una línea a 320 px: se queda así y se va sola a los 6,5 segundos (1 y 10 oct).",
       "La prueba de 2 minutos de los montos en tu iPhone: no hace falta (10 oct: «todo funciona bien»).",
-      "El consejo «el mes en que terminás» se queda (10 oct). Lo dijiste antes de ver Tu plan sin el mes: cuando esté la v7.61 te lo muestro una vez, con foto, y decidís.",
-      "«36%» sin espacio en el paso 4 de Armá tu plan y en Tu plan (10 oct). Los otros 14 textos con «36 %» esperan tu respuesta en el chat de diseño (O10): no los toco."
+      "El consejo «el mes en que terminás» se queda (10 oct). Cuando esté la v7.61 te lo muestro una vez, con foto, y decidís.",
+      "«36%» sin espacio en el paso 4 y en Tu plan (10 oct). Los otros 14 textos con «36 %» esperan tu respuesta en el chat de diseño (O10).",
+      "La letra del iPhone (W12) queda para después de la beta (12 oct, chat Tablero).",
+      "«Primero Otro, la más pequeña» con dos préstamos al 0 % es falsa, pero la v7.61 la quita (Tu plan ya no explica el porqué). No te la pregunto."
     ]
   },
   "preguntas": [
     {
-      "id": "p0-prueba",
-      "tanda": 1,
-      "titulo": "Prueba: ¿me llega tu respuesta?",
-      "contexto": "Esta pregunta es solo para probar la página en tu iPhone.",
-      "pregunta": "Tocá A. Después escribime «listo» en el chat y te digo si me llegó.",
+      "id": "p6-paso5-empate",
+      "tanda": 2,
+      "titulo": "Paso 5 cuando dos compras a cuotas terminan el mismo mes",
+      "contexto": "En la v7.60 se escondió «Ropa queda en cero en 3 meses.» cuando Ropa y Tele terminan el mismo mes. Lo pedía la tarea del constructor, pero vos no lo decidiste. Antes salían las dos frases: «Ropa queda en cero en 3 meses» y «Terminás todo en 3 meses». Las dos son ciertas, pero la primera hace creer que Ropa va antes.",
+      "pregunta": "¿Cómo queda?",
       "opciones": [
         {
           "letra": "A",
-          "texto": "Listo, la toqué."
-        }
-      ],
-      "fotos": []
-    },
-    {
-      "id": "p2-reglas-montos",
-      "tanda": 1,
-      "titulo": "Cómo se escriben los montos",
-      "contexto": "Al construir la coma de miles de la v7.60 salieron reglas que nadie había escrito. Estas son las que se ven. Las demás son internas y no cambian nada que veás.",
-      "ejemplos": [
-        {
-          "escribis": "520000",
-          "queda": "520,000",
-          "nota": "La coma sale sola."
-        },
-        {
-          "escribis": "520.000",
-          "queda": "520,000",
-          "nota": "Tres números después del punto son miles, en todas las monedas."
-        },
-        {
-          "escribis": "1500.50",
-          "queda": "1,500.50",
-          "nota": "Dos números después del punto son céntimos. Nunca se agrega «.00»."
-        },
-        {
-          "escribis": "1500.505",
-          "queda": "1,500,505",
-          "nota": "Raro, pero sigue la regla de arriba."
-        },
-        {
-          "escribis": "Un saldo guardado de 4,876.32 y un 5 al final",
-          "queda": "4,876.32",
-          "nota": "No se vuelve 4,876,325."
-        },
-        {
-          "escribis": "El campo dice 0 y tecleás 5",
-          "queda": "5",
-          "nota": "Ya lo decidiste el 8 oct."
-        },
-        {
-          "escribis": "Pegás un número de cuenta de 20 dígitos",
-          "queda": "01,234,567,890,123,456,789",
-          "nota": "Se quedan los 20 dígitos, con el cero de la izquierda. La app les pone comas."
-        },
-        {
-          "escribis": "Borrás el punto de 1,500.50",
-          "queda": "1,500",
-          "nota": "Al borrar el punto se van los céntimos."
-        }
-      ],
-      "pregunta": "¿Les das el visto bueno?",
-      "opciones": [
-        {
-          "letra": "A",
-          "texto": "Sí, todas.",
+          "texto": "Como en la v7.60: solo «Terminás todo en 3 meses».",
           "recomendada": true,
-          "porque": "Son las que hacen que un saldo guardado nunca cambie solo y que «520.000» quede como lo escribiste."
+          "porque": "Menos palabras, y dice lo mismo."
         },
         {
           "letra": "B",
-          "texto": "Hay una que no me gusta. Te escribo cuál."
+          "texto": "Que vuelva «Ropa queda en cero en 3 meses»."
         }
       ],
       "fotos": [
         {
-          "src": "fotos/p2-520.png",
-          "pie": "Tecleaste «520.000»: queda «520,000»."
+          "src": "fotos/t2-paso5-h12-antes.png",
+          "pie": "Antes: «Ropa queda en cero en 3 meses» y «Terminás todo en 3 meses»."
         },
         {
-          "src": "fotos/p2-centimos.png",
-          "pie": "Saldo guardado 4,876.32 y un 5 al final: sigue 4,876.32."
+          "src": "fotos/t2-paso5-h12.png",
+          "pie": "v7.60: solo «Terminás todo en 3 meses»."
+        }
+      ]
+    },
+    {
+      "id": "p8-pegar-cero",
+      "tanda": 2,
+      "titulo": "Pegar un monto sobre un campo que dice 0",
+      "contexto": "El 8 oct decidiste dos cosas: si el campo dice «0» y tecleás un número, el 0 se va; y lo pegado no cambia, para que un número de cuenta pegado siga con sus 20 dígitos. Por la segunda, pegar «5000» sobre un campo que dice «0» deja «05,000». La app lo lee bien (5,000), pero se ve raro. La foto es del navegador de la computadora, no de un iPhone.",
+      "pregunta": "¿El 0 se va también al pegar?",
+      "opciones": [
+        {
+          "letra": "A",
+          "texto": "Sí: si el campo dice exactamente «0», lo pegado lo reemplaza.",
+          "recomendada": true,
+          "porque": "Se ve igual que al teclear. Un número de cuenta pegado en un campo vacío sigue igual, con sus 20 dígitos."
         },
         {
-          "src": "fotos/p2-1500505.png",
-          "pie": "Tecleaste «1500.505»: queda «1,500,505»."
+          "letra": "B",
+          "texto": "No, que quede como decidí el 8 oct."
+        }
+      ],
+      "fotos": [
+        {
+          "src": "fotos/t2-pegar-cero.png",
+          "pie": "«Ya pagué», pólizas: pegaste «5000» sobre «0» y quedó «05,000»."
+        }
+      ]
+    },
+    {
+      "id": "p9-marco-recorrido",
+      "tanda": 2,
+      "titulo": "El marco del recorrido corta un renglón",
+      "contexto": "En el recorrido de Deudas, el marco que ilumina «Tu plan» corta por la mitad el renglón de abajo («Primero Tarjeta, la más pequeña.»). Pasa también en Deudas paso 2 y en Progreso paso 1. Viene de antes: la v7.59 que tenés publicada hace lo mismo.",
+      "pregunta": "¿Lo arreglo en la v7.61?",
+      "opciones": [
+        {
+          "letra": "A",
+          "texto": "Sí: que quede aire debajo del marco, en Deudas y en Progreso.",
+          "recomendada": true,
+          "porque": "El revisor lo probó en el navegador: con 20 px de aire, Deudas a 360 y 390 px queda sin renglones cortados. Falta medir 320 y Progreso; lo mido antes de mostrártelo."
+        },
+        {
+          "letra": "B",
+          "texto": "Dejarlo como está."
+        }
+      ],
+      "fotos": [
+        {
+          "src": "fotos/p1-consejo-deudas.png",
+          "pie": "Recorrido de Deudas a 390 px: el borde del marco pisa «Primero Tarjeta, la más pequeña.»"
         }
       ]
     }
