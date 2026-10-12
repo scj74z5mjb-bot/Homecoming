@@ -1,6 +1,6 @@
 # Mapa · del rediseño a la beta
 
-Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, noche, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y con lo que App y Diseño subieron hasta App af205b4 y Diseño c239c1e. 27 pasos.
+Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. 28 pasos.
 
 ## Destination
 
@@ -15,13 +15,14 @@ Wilmer: «Rediseño y una vez listo, con todos los features que yo quiero, pasar
 - **Qué es un paso.** Una decisión o una tarea que frena una versión, y también las tareas de arte de Wilmer que entran cuando lleguen (18, 19, 20) o que no frenan la beta (16). Esas entran porque Wilmer pidió «trackear todo lo que estamos haciendo y confirmar que nada se nos está escapando» (libro TB). La construcción no es un paso: la lleva App por versiones, en el orden aprobado («Orden de versiones», 01; spec «Orden de construcción»). Cada paso dice qué versión frena.
 - **Cada paso dice qué chat lo lleva.** Un chat no trabaja el paso de otro. **Un solo chat le pregunta a Wilmer cada cosa:** el que lleva el paso. Antes de empezar uno, mirá `list_sessions` y la memoria del dueño.
 - **Estado de cada paso** (vocabulario del tracker): sin línea `Status` = abierto y libre; `Status: claimed` = un chat ya lo trabaja; `Status: resolved` = contestado (la respuesta va en `## Answer`). Un paso con `Blocked by` solo está libre cuando todos los que nombra están `resolved`.
+- **Avisos entre chats** (regla de Wilmer, 12 oct: «necesito que se hablen entre sí»): cada chat escribe en `docs/avisos.md` de su rama y lee los de las otras. Lo que un paso dice que un chat le avisa a otro va ahí.
 - **Dónde contesta Wilmer.** Hoy: «Tu turno en Homecoming» (App), el resumen del 12 oct y «Lo que me preguntaste» (Diseño), y la ventanita de cada chat. Wilmer pidió un kanban único para todo (12 oct, 1:15 p. m.); cuando exista, las preguntas de los pasos pasan a ser tarjetas ahí y App deja de publicar tandas en «Tu turno» (mensaje de App al Tablero, 12 oct). Lo arma Tablero.
 - **Pasadas de Wilmer:** cada versión se cierra con Wilmer mirándola en su iPhone en `beta-prueba`. Eso es parte de cada versión, no un paso.
 - **Skills:** grilling → `grilling` y `domain-modeling`; research → `.claude/skills/research/SKILL.md` (los hallazgos van en `.scratch/rediseno-a-beta/research/`); prototype → lo hace Diseño con maqueta.
 - **Con Wilmer:** preguntas en la ventanita, máximo 4, la recomendada primero; nunca contestar por él; prompts en el chat, listos para copiar; antes de cada tanda, revisar lo que hicieron App y Diseño (Wilmer, 12 oct).
 - **Flexible:** entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta.
   - Los dólares (Wilmer en Tablero, 12 oct: «Solo los dólares»).
-  - La captura de gastos sin tocar nada (Apple Pay y Google Pay). Wilmer en Diseño, libro PF2: «si es casi que imposible en este momento, lo podemos dejar en metas flexibles». El research ya está verificado: sin servidor ni app nativa no se puede; pegar el aviso del banco sí se puede y entra en el diseño. La ruta con servidor no es «casi imposible»: es una decisión de Wilmer («PRO: página de opciones», 14).
+  - La captura de gastos sin tocar nada (Apple Pay y Google Pay). Wilmer en Diseño, libro PF2: «si es casi que imposible en este momento, lo podemos dejar en metas flexibles». El research ya está verificado: sin servidor ni app nativa no se puede; pegar el aviso del banco sí se puede y entra en el diseño. Con servidor se tendría Apple Pay en iPhone (no Google Pay ni SINPE Móvil), y cambia 6j: es una decisión de Wilmer, que Diseño le pone en la página del PRO («PRO: página de opciones», 14).
 - **Fechas:** meta blanda 31 oct («si hay que moverla, todo bien»); la tasa «No la sé» vence el 31 dic 2026.
 - **Prueba del mapa:** `python3 .scratch/rediseno-a-beta/cobertura.py` (cada fila abierta del libro y cada pendiente conocido tiene paso; formato; sin ciclos; sin frases viejas). Es un piso mecánico: no dice si el código está en el paso correcto.
 - Reglas: `CLAUDE.md` 1–12.

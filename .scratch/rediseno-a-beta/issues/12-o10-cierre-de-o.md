@@ -4,7 +4,7 @@ Nombre: O10
 Type: grilling
 Blocked by: —
 Lo lleva: Diseño, con Wilmer.
-Frena: v7.65 Textos (los 14 «36 %»), antes que nada, y v7.66 Tu mes («por día» contra el recibo). Así lo pone el orden de versiones de App (spec 3caaa1d).
+Frena: v7.65 Textos (los 14 «36 %») y v7.66 Tu mes («por día» contra el recibo), según el orden de versiones de App (spec 3caaa1d).
 
 ## Question
 
@@ -16,3 +16,4 @@ O10: ¿qué decide Wilmer de las dudas del cierre de la maqueta O («por día» 
 - N58-5: Wilmer quiere «36%» sin espacio («36% es lo que habíamos decidido»). App lo pone solo en el paso 4 y en Tu plan (v7.61); el resto espera O10. El plan (§6, punto 12) cuenta 19 claves, incluidas 4 de U2 que se aprobaron con espacio.
 - La maqueta P lleva sus cuentas marcadas como dependientes de O10.
 - El cuarto sticker se cruza con PM15, en «Pantallas sin maqueta nueva» (27), que frena la v7.64. Las dos las lleva Diseño: conviene preguntarlas juntas.
+- F3 (pólizas y comisiones) es la misma pregunta que la segunda parte de PM6 (C19) en «Textos e ingreso» (11). Se pregunta una vez, allá.
