@@ -1,0 +1,77 @@
+{
+ "antes": {
+  "ok": true,
+  "months": 4,
+  "interest": 7042.07,
+  "payoff": {
+   "Tarjeta": 4
+  },
+  "cuoOnly": false,
+  "target": "Tarjeta",
+  "rank": [
+   "Tarjeta"
+  ],
+  "reparto": [
+   "Tarjeta"
+  ],
+  "mes": [
+   [
+    "Tarjeta",
+    30000
+   ]
+  ],
+  "saldos": [
+   [
+    "Tarjeta",
+    100000,
+    10
+   ]
+  ]
+ },
+ "ysi": [
+  "Con ₡73,000 quedan pagadas todas tus deudas. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡73,000 a Tarjeta.",
+  {
+   "v": 73000,
+   "P": [
+    true,
+    4,
+    7042.07
+   ],
+   "R": [
+    true,
+    1,
+    3000
+   ]
+  }
+ ],
+ "despues": {
+  "ok": true,
+  "months": 1,
+  "interest": 810,
+  "payoff": {
+   "Tarjeta": 1
+  },
+  "cuoOnly": false,
+  "target": "Tarjeta",
+  "rank": [
+   "Tarjeta"
+  ],
+  "reparto": [
+   "Tarjeta"
+  ],
+  "mes": [
+   [
+    "Tarjeta",
+    27810
+   ]
+  ],
+  "saldos": [
+   [
+    "Tarjeta",
+    27000,
+    3
+   ]
+  ]
+ },
+ "errores": []
+}

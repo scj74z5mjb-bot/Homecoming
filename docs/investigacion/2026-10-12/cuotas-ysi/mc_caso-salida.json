@@ -1,0 +1,140 @@
+{
+ "A sin extra": {
+  "ok": true,
+  "meses": 3,
+  "intereses": 0.0,
+  "payoff": {
+   "Tele": 2,
+   "Ropa": 3
+  },
+  "alloc_mes1": [
+   20000.0,
+   50000.0
+  ],
+  "target_mes1": null
+ },
+ "A one_time 65,000": {
+  "ok": true,
+  "meses": 3,
+  "intereses": 0.0,
+  "payoff": {
+   "Tele": 2,
+   "Ropa": 3
+  },
+  "alloc_mes1": [
+   20000.0,
+   50000.0
+  ],
+  "target_mes1": null
+ },
+ "A con lo que dice ¿Y si…? ya anotado (Ropa 20,000, Tele 75,000)": {
+  "ok": true,
+  "meses": 2,
+  "intereses": 0.0,
+  "payoff": {
+   "Ropa": 1,
+   "Tele": 2
+  },
+  "alloc_mes1": [
+   20000.0,
+   50000.0
+  ],
+  "target_mes1": null
+ },
+ "B3 one_time 300,000": {
+  "ok": true,
+  "meses": 9,
+  "intereses": 0.0,
+  "payoff": {
+   "Tele": 2,
+   "Ropa": 3,
+   "Celular": 9
+  },
+  "alloc_mes1": [
+   20000.0,
+   50000.0,
+   40000.0
+  ],
+  "target_mes1": null
+ },
+ "B3 sin extra": {
+  "ok": true,
+  "meses": 9,
+  "intereses": 0.0,
+  "payoff": {
+   "Tele": 2,
+   "Ropa": 3,
+   "Celular": 9
+  },
+  "alloc_mes1": [
+   20000.0,
+   50000.0,
+   40000.0
+  ],
+  "target_mes1": null
+ },
+ "B3 con lo que dice ¿Y si…? ya anotado (Ropa 20,000, Tele 50,000, Celular 150,000)": {
+  "ok": true,
+  "meses": 4,
+  "intereses": 0.0,
+  "payoff": {
+   "Ropa": 1,
+   "Tele": 1,
+   "Celular": 4
+  },
+  "alloc_mes1": [
+   20000.0,
+   50000.0,
+   40000.0
+  ],
+  "target_mes1": null
+ },
+ "G con lo que dice ¿Y si…? ya anotado (Tarjeta 27,000, Ropa 33,000)": {
+  "ok": true,
+  "meses": 2,
+  "intereses": 810.0,
+  "payoff": {
+   "Tarjeta": 1,
+   "Ropa": 2,
+   "Tele": 2
+  },
+  "alloc_mes1": [
+   27810.0,
+   20000.0,
+   50000.0
+  ],
+  "target_mes1": 0
+ },
+ "G one_time 100,000": {
+  "ok": true,
+  "meses": 3,
+  "intereses": 3000.0,
+  "payoff": {
+   "Tarjeta": 1,
+   "Tele": 2,
+   "Ropa": 3
+  },
+  "alloc_mes1": [
+   103000.0,
+   20000.0,
+   50000.0
+  ],
+  "target_mes1": 0
+ },
+ "G sin extra": {
+  "ok": true,
+  "meses": 3,
+  "intereses": 6545.7,
+  "payoff": {
+   "Tele": 2,
+   "Tarjeta": 3,
+   "Ropa": 3
+  },
+  "alloc_mes1": [
+   30000.0,
+   20000.0,
+   50000.0
+  ],
+  "target_mes1": 0
+ }
+}
