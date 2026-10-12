@@ -22,14 +22,16 @@ def chk(med, nombre, cond, det=''):
 def quiero(m): return not SOLO or m in SOLO
 ANCHOS = (320, 360, 384, 390, 414)
 DATOS = {'base': ('base', 'S.aguinaldo=650000;S.aguiYear=2026'),
-         'estres': ('house', "S.salary=12345678;S.aguinaldo=9876543;S.aguiYear=2026;S.escolar=1234567;S.payday=31;S.debts.forEach(d=>d.name='Préstamo de la asociación solidarista de empleados')")}
+         'estres': ('house', "S.salary=12345678;S.aguinaldo=9876543;S.aguiYear=2026;S.escolar=1234567;S.payday=31;S.debts.forEach(d=>d.name='Préstamo de la asociación solidarista de empleados')"),
+         # revisión independiente (12 oct): con 25 cifras tecleadas en el aguinaldo, «Para vos» salía con las letras en vertical y la hoja se desbordaba de lado a 320
+         'cifras25': ('base', "S.salary=1e24;S.aguinaldo=1e24;S.aguiYear=2026")}
 VISTAS = [None, 'editar']
 async def vista(pg, sub=None):
     await pg.evaluate("closeSheet(true);tab='savings';render();window.scrollTo(0,0)"); await pg.wait_for_timeout(250)
     await pg.evaluate("shSettings('sSal')"); await pg.wait_for_timeout(450)
     if sub == 'editar': await pg.evaluate("document.getElementById('ingChg').click()"); await pg.wait_for_timeout(450)
 
-JS_DESB = """()=>{const R=document.querySelector('#sheet');const W=innerWidth,o={W,scrollW:document.documentElement.scrollWidth,hojaScroll:R.scrollWidth>R.clientWidth+.5,fuera:[],chica:[],bajos:[],angostos:[],cajaMal:[],cambiar:[]};
+JS_DESB = """()=>{const R=document.querySelector('#sheet');const W=innerWidth,o={W,scrollW:document.documentElement.scrollWidth,hojaScroll:R.scrollWidth>R.clientWidth+.5,fuera:[],chica:[],bajos:[],angostos:[],cajaMal:[],cambiar:[],partida:[]};
  const sig=el=>(el.tagName.toLowerCase()+'.'+String(el.className||'').trim().split(/\\s+/).join('.')+(el.id?'#'+el.id:'')+' «'+((el.innerText||'').replace(/\\s+/g,' ').trim().slice(0,24))+'»');
  const vis=el=>{const r=el.getBoundingClientRect();return r.width&&r.height&&getComputedStyle(el).visibility!=='hidden'&&!el.closest('[hidden]')};
  for(const el of R.querySelectorAll('button,.btn,.door,.card,.mini .num,.mini .eyebrow,.mini .sub,h3,p,input,label,small,.ing-r,.ing-r span,.ing-r strong,.val')){if(!vis(el)||el.closest('.sr'))continue;const r=el.getBoundingClientRect();if(r.right>W+.5||r.left<-.5)o.fuera.push(sig(el)+' '+Math.round(r.left)+'-'+Math.round(r.right));}
@@ -37,6 +39,8 @@ JS_DESB = """()=>{const R=document.querySelector('#sheet');const W=innerWidth,o=
  while(n=w.nextNode()){if(!n.textContent.trim())continue;const el=n.parentElement;if(!el||vistos.has(el)||el.closest('.sr'))continue;vistos.add(el);const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;const fs=parseFloat(cs.fontSize);if(fs<13.99)o.chica.push(sig(el)+' '+fs.toFixed(2)+'px');}
  for(const el of R.querySelectorAll('button,.btn,.door,input')){if(!vis(el))continue;const r=el.getBoundingClientRect();if(r.height<43.5)o.bajos.push(sig(el)+' '+Math.round(r.height)+'px');if(el.matches('button')&&r.width<43.5)o.angostos.push(sig(el)+' '+Math.round(r.width)+'px');}
  for(const c of R.querySelectorAll('.mini')){if(!vis(c))continue;const cr=c.getBoundingClientRect();for(const k of c.querySelectorAll('.eyebrow,.num,.sub')){const rg=document.createRange();rg.selectNodeContents(k);const tr=rg.getBoundingClientRect();if(tr.width&&(tr.right>cr.right-2+.5||tr.left<cr.left-.5||tr.bottom>cr.bottom+.5))o.cajaMal.push((c.id||'mini')+'.'+k.className+':'+Math.round(tr.right)+'>'+Math.round(cr.right));}}
+ /* una palabra del rótulo de una fila partida en dos líneas (la revisión vio «Para vos» letra por letra): dos letras seguidas a distinta altura */
+ for(const sp of R.querySelectorAll('.ing-r span')){for(const n of sp.childNodes){if(n.nodeType!==3)continue;const s=n.textContent;let pt=null;for(let i=0;i<s.length;i++){if(/\\s/.test(s[i])){pt=null;continue}const rg=document.createRange();rg.setStart(n,i);rg.setEnd(n,i+1);const q=rg.getBoundingClientRect();if(!q.height)continue;if(pt!==null&&Math.abs(q.top-pt)>2){o.partida.push(s.trim().slice(0,24));break}pt=q.top}}}
  for(const r0 of R.querySelectorAll('.ing-r')){const cr=r0.getBoundingClientRect();for(const k of r0.children){const tr=k.getBoundingClientRect();if(tr.right>cr.right+.5||tr.left<cr.left-.5)o.cajaMal.push('fila '+k.textContent.slice(0,16));}}
  const ch=R.querySelector('.ing-h .rc-edit');if(ch){const r=ch.getBoundingClientRect(),h=R.querySelector('.ing-h h3'),rg=document.createRange();rg.selectNodeContents(h);const hr=rg.getClientRects(),mal=[];
    if(r.height<43.5||r.width<43.5)mal.push('chico '+r.width.toFixed(0)+'x'+r.height.toFixed(0));for(const q of hr){if(q.right>r.left-.5&&q.left<r.right&&q.bottom>r.top&&q.top<r.bottom)mal.push('pisa el título');}
@@ -56,7 +60,7 @@ async def desbordes(b):
                     await pg.evaluate(CARGA % (demo, lang, tema, dat)); await pg.wait_for_timeout(300)
                     for sub in VISTAS:
                         await vista(pg, sub); r = await pg.evaluate(JS_DESB); casos += 1
-                        mal = {k: r[k] for k in ('fuera', 'chica', 'bajos', 'angostos', 'cajaMal', 'cambiar') if r[k]}
+                        mal = {k: r[k] for k in ('fuera', 'chica', 'bajos', 'angostos', 'cajaMal', 'cambiar', 'partida') if r[k]}
                         if r['scrollW'] > W or r['hojaScroll']: mal['scroll'] = [r['scrollW'], r['hojaScroll']]
                         chk('desbordes', f'{W}/{tema}/{lang}/{dn}/a{"-" + sub if sub else ""}', not mal, mal)
                 chk('consola', f'{W}/{tema}/{lang}', not pg.errs, pg.errs[:3])

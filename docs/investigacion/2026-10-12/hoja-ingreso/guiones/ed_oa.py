@@ -29,7 +29,7 @@ CSS = r'''
 #sheet .result.ing-sug{margin-top:14px;padding:12px 16px}
 .ing-sh{font-size:var(--t-rotulo);font-weight:650;line-height:1.4;margin:0 0 4px}
 .ing-r{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0;font-size:var(--t-lectura);line-height:1.4}
-.ing-r span{min-width:0;overflow-wrap:anywhere}.ing-r strong{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ing-r span{min-width:0;overflow-wrap:anywhere}.ing-r strong{flex:none;max-width:70%;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums} /* revisión (12 oct): un monto de 15 cifras o más parte dentro de su fila y le deja al rótulo el 30 %; antes no partía y el rótulo quedaba letra por letra */
 '''
 ed('#sheet .dvy+.e1-duo{margin-top:6px}', '#sheet .dvy+.e1-duo{margin-top:6px}' + CSS.rstrip('\n'))
 
