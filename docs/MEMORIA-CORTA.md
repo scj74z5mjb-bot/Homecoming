@@ -19,6 +19,9 @@
 - **W52**: `docs/respaldo-auto/8abb48eb/` fuera de la rama (4747df8; en la historia 0835b56). Pregunta: ¿también `a1578a43/`?
 - **Pruebas de O del 9 oct repetidas**: 10 guiones, 0 fallas; cuatro cifras cambian por la fuente del contenedor (Inter contra Liberation Sans; el iPhone usa otra). `docs/investigacion/2026-10-12/pruebas-O/RESULTADO.md`.
 
+## Chats
+- El chat del arranque del 12 oct (`session_01Ji4mBPuEw9zsZC5VddVTLb`) se cerró esa noche por el latido (612 mil tokens). Su sucesor es `session_018s9qsLi3RdSA7qL2qUr8qq` («Homecoming · diseño · desde el 12 oct (noche)», el grande como modelo, xhigh por settings.json). Si el latido pide otro pase, primero ver si ese sucesor sigue abierto.
+
 ## Reglas que más se olvidan
 - Usar siempre las guías de Anthropic para gastar menos tokens y escribir mejores encargos (Wilmer, 10 oct). Prompt Fixer **no está instalado** (ListPlugins vacío el 12 oct).
 - No ser complaciente: si algo rompe la matemática o lo decidido, decirlo antes, con el número. Llevar la contraria eligiendo la opción con más confianza.
