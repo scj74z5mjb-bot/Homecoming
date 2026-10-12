@@ -57,3 +57,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 ## 12 oct 2026, 3:25 p. m. · quién construye (chat Tablero)
 - Wilmer preguntó «sheesh, por que [el grande] construye aquí y no [el rápido]? se suponía que en eso habíamos quedado o fue decisión ejecutiva?» (nombró los modelos; aquí no van nombres). Tablero: fue decisión suya sin decírselo; los dos agentes (kanban y buzón) heredaron el modelo del chat.
 - Wilmer, 3:25 p. m.: «no no termina así como está por que sería desperdiciar recursos, pero siempre recuerda eso que te dije, [el rápido] construye, [el grande] revisa, no quiero estar gastando de forma innecesaria». Es W53 dicho otra vez, más corto.
+
+## 12 oct 2026, 4:05 p. m. · el kanban para todo, otra vez (ventanita, chat Tablero)
+- Contexto: aviso A008 de App. Wilmer en App, 4:01 p. m.: «dame todas las preguntas y fotos en maqueta/prototipo, he estado respondiendo así es más ágil y directo, dile a [el rápido] siempre es más sencillo». App lo leyó como seguir con «Tu turno».
+- Pregunta: ¿dónde te preguntan App y los demás chats, con fotos? Opciones: todo en el kanban (es «Tu turno» con columnas: misma letra, mismas fotos; App deja de publicar «Tu turno»), App sigue con «Tu turno» y el kanban la enlaza, o se pausa el kanban.
+- Wilmer: «Todo en el kanban (Recomendado)».
