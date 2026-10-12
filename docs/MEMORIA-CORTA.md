@@ -28,6 +28,9 @@
 - El chat del arranque del 12 oct (`session_01Ji4mBPuEw9zsZC5VddVTLb`) se cerró esa noche por el latido (612 mil tokens). Su sucesor es `session_018s9qsLi3RdSA7qL2qUr8qq` (se llama «Homecoming · Diseño» desde el 12 oct, 11 a. m.; el grande como modelo, xhigh por settings.json). Los chats activos llevan la etiqueta `hc-activo`: «Homecoming · Tablero (empezá aquí)» (`session_012gbMEwutP3KeQWGbiZwxsi`, rama `claude/tablero`), «Homecoming · App» y «Homecoming · Diseño»; el viejo, `hc-viejo`. Si el latido pide otro pase, primero ver si ese sucesor sigue abierto. **Antes de rehacer trabajo de otro chat, mirar `list_sessions`: el 12 oct se creyó perdida una P que seguía en marcha.**
 
 ## Reglas que más se olvidan
+- **Tablero es el director de proyecto** (Wilmer, 12 oct, 4:08 p. m.: «revisa siempre con tablero antes de empezar algo»). Antes de empezar algo: leer los avisos de las otras ramas y el paso del mapa que lo cubre (`git show origin/claude/tablero:.scratch/rediseno-a-beta/issues/<paso>.md`), y escribirle a Tablero un aviso con lo que se empieza.
+- **El rápido construye, el grande revisa** (Wilmer, 12 oct, 3:25 p. m.; libro MOD). La matemática nueva nunca la construye el rápido.
+- **Preguntas a Wilmer: como tarjetas del kanban del Tablero** cuando esté publicado (libro KB; formato en `docs/tablero/kanban/FORMATO.md` de `claude/tablero`).
 - Usar siempre las guías de Anthropic para gastar menos tokens y escribir mejores encargos (Wilmer, 10 oct). Prompt Fixer **no está instalado** (ListPlugins vacío el 12 oct).
 - No ser complaciente: si algo rompe la matemática o lo decidido, decirlo antes, con el número. Llevar la contraria eligiendo la opción con más confianza.
 - **Handoff** (Wilmer, 12 oct): el pase escribe `docs/handoff/AAAA-MM-DD-tema.md` con foco, en curso, descartado, espera a Wilmer y auditoría de sus decisiones contra el libro (skill `handoff`, se lee con Read; `docs/ARRANQUE-CHAT-NUEVO.md` paso 2b).
