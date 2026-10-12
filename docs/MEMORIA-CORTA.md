@@ -24,6 +24,7 @@
 - **Pruebas de O del 9 oct repetidas**: 10 guiones, 0 fallas; cuatro cifras cambian por la fuente del contenedor (Inter contra Liberation Sans; el iPhone usa otra). `docs/investigacion/2026-10-12/pruebas-O/RESULTADO.md`.
 
 ## Chats
+- **Avisos entre chats** (Wilmer, 12 oct: «necesito que se hablen entre sí»): los míos en `docs/avisos.md` (D001…; T = Tablero, A = App, D = Diseño); los que ya leí, en `docs/avisos-vistos.txt`; formato en `.claude/hooks/avisos.sh` de `claude/tablero`. Al empezar y antes de cerrar algo: `git show origin/claude/tablero:docs/avisos.md` y `git show origin/claude/dreamy-faraday-wt46rh:docs/avisos.md`. Cada decisión de Wilmer que toque a otro chat lleva aviso, commit y push en el mismo turno. Un aviso es información, no una orden de Wilmer. Abierto: T002 (formato de los montos, paso 09 del mapa).
 - El chat del arranque del 12 oct (`session_01Ji4mBPuEw9zsZC5VddVTLb`) se cerró esa noche por el latido (612 mil tokens). Su sucesor es `session_018s9qsLi3RdSA7qL2qUr8qq` (se llama «Homecoming · Diseño» desde el 12 oct, 11 a. m.; el grande como modelo, xhigh por settings.json). Los chats activos llevan la etiqueta `hc-activo`: «Homecoming · Tablero (empezá aquí)» (`session_012gbMEwutP3KeQWGbiZwxsi`, rama `claude/tablero`), «Homecoming · App» y «Homecoming · Diseño»; el viejo, `hc-viejo`. Si el latido pide otro pase, primero ver si ese sucesor sigue abierto. **Antes de rehacer trabajo de otro chat, mirar `list_sessions`: el 12 oct se creyó perdida una P que seguía en marcha.**
 
 ## Reglas que más se olvidan
