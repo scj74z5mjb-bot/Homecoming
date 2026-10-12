@@ -1927,7 +1927,7 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 | **v7.62 · No perder datos** | **U3** (tarjeta de instalar, tarjeta de copia, `bkAt` y `nudge`, `okFile`) y, de U1, el respaldo escondido **y apagado** con `SW_RESPALDO` (se va también `sy_install`; el motor no sube nada: U1, prueba 4b). En el mismo commit, las 19 pruebas que usan el respaldo encienden `window.HC_RESPALDO=true` (U1, «Pruebas que necesitan el respaldo encendido») | Los pasos de iOS (X4) y la prueba de WhatsApp (X2) |
 | **v7.63 · Piel** | Fase 1 del plan de Diseño (P7 a P17). El arte del rediseño (P40) entra en la versión abierta cuando llegue | P1 y P2 del plan de Diseño (spec 6m); el formato de montos (si pasa a «₡1.234.567,89», una de las decisiones de los dólares) |
 | **v7.64 · Pantallas** | Fase 1b (P18 a P24); Tu plan opción 1 pasa a la tarjeta nueva (C25); la dona (P39) se mide en el iPhone antes de tocarla | PM2 a PM5, PM7, PM11, PM15, W10, W11, W41 |
-| **v7.65 · Textos** | Fase 2 (P25 a P33), con la hoja «Ya pagué» (P33) | PM6, PM10, PM12, PM13, O10, T10 |
+| **v7.65 · Textos** | Fase 2 (P25 a P33), con la hoja «Ya pagué» (P33) | PM6 (C18 contestada con PF6; C19, la frase F3, abierta en Diseño: P33 espera las dos), PM10, PM12, PM13, O10, T10 |
 | **v7.66 · Tu mes** | «Por día» (S1b, P34) y la hoja «Lo que te llega al mes» (H1, con PF5) | Spec de S1b; H1; O10 |
 | **v7.67 · Ingreso sin día fijo** | **U5** y el salario escolar (P35, PM9) | Respuestas del barbero (X3); PM9 |
 | **v7.68 · ¿Ya pagaste?** | La pregunta el día de pago (opción 1 del 6 oct). Si pregunta el día que vence cada deuda, puede adelantarse | Issue 03 del tablero |
