@@ -98,3 +98,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - p13 «B» con nota «no entiendo, explicame». App la vuelve a preguntar, explicada (T015).
 - Wilmer en el chat Tablero (5:18 p. m.): «espero le pases las informaciones a app y diseño, que tu falta de claridad me hizo mandarte lo del tablero en el mensaje pasado ugh». Falla de Tablero: no dijo que las respuestas del kanban le llegan solas a cada chat.
 
+## 12 oct 2026, entre 5:01 y 5:04 p. m. · cómo quiere los avisos y los prompts (chat Tablero)
+- «como va todo? veo app detenido, te veo en esto y no sé si ya puedo ir respondiendo el artifact y diseño está trabajando. dame updates ordenaditos». Queda: los estados se le dan ordenados por chat (kanban, App, Diseño, Tablero, lo que espera de él).
+- «borré el chat de wday y el resto voy a ponerme con eso, los prompts puedes írmelos dando todo bien». Queda: cada prompt listo se le da en el chat, listo para copiar, apenas pasa revisión, sin esperar a juntarlos.
+

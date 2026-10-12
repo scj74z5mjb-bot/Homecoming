@@ -11,7 +11,7 @@
 - **Destino** (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.»
 - **Una sola fuente por cosa:** las decisiones van en el libro y el producto en el spec. El tablero señala con códigos y enlaces; no copia.
 
-## Dónde estamos (12 oct, ~4:42 p. m.; chat `session_01HXwBj1SaNLnY7zDpuhypHa`; pase anterior en `docs/handoff/2026-10-12-tablero-noche.md`)
+## Dónde estamos (12 oct, ~5:45 p. m.; pase en `docs/handoff/2026-10-12-tablero-noche-2.md`; el chat que sigue es el último de la cadena: su pase lo abre Wilmer)
 - **Rol:** Tablero es el director de proyecto (Wilmer, 4:08 p. m.). App y Diseño revisan con Tablero antes de empezar y le avisan todo «para: Tablero»; Tablero se lo muestra a Wilmer. Tablero lee los avisos en cada mensaje de Wilmer y cada noche; nadie lo espera («sí, la 1»).
 - **Regla de avisos (Wilmer, 12 oct: «necesito que se hablen entre sí»):** cada decisión de Wilmer en este chat va a `docs/tablero/para-el-libro.md` (sus palabras y la hora) y a un aviso en `docs/avisos.md` (al menos «para: Diseño»), con commit y push en el mismo turno. Cada aviso leído: hacer lo que toca, su código en `docs/avisos-vistos.txt`, y contestar con otro aviso si algo cambió.
 - **Modelos (Wilmer, 3:25 p. m.): «[el rápido] construye, [el grande] revisa».** Cada agente que construye sale con el modelo rápido (parámetro `model`) y se le dice a Wilmer al lanzarlo.
