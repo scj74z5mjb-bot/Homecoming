@@ -49,7 +49,7 @@ Los chats archivados publicaron 20 enlaces en total (lista en `get_session` de c
 
 | Chat | Qué espera |
 |---|---|
-| Un chat que no es de Homecoming · `session_01WavBqnKfpjFNJYJx2uXqci` | Wilmer dijo «archivarlos». El sistema de permisos frenó el archivo; no lo reintento sin que Wilmer lo diga. Lo puede archivar él desde la app. |
+| (ninguno) | «Análisis de stocks WDAY» (`session_01WavBqnKfpjFNJYJx2uXqci`) lo borró Wilmer el 12 oct, ~5 p. m. (`get_session`: «not found»). |
 
 ## Archivado el 12 oct por App
 - «Homecoming · App - VIEJO» (`session_01LhMkepjuwvJXwMSKtTcKAN`), con el sí de Wilmer («sí, cerralo cuando suba el informe»), después de subir el cierre de la v7.60 (`proto/v760` @ de7990f). Fuente: aviso A004 de App.
