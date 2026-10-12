@@ -1,6 +1,6 @@
-# Qué entra en la beta y qué no (borrador para que Wilmer confirme)
+# Qué entra en la beta y qué no
 
-12 oct 2026. Lo arma el chat «Homecoming · Tablero». Sale de las respuestas de Wilmer de hoy (`para-el-libro.md`) y de lo ya decidido. El detalle vive en el libro (`docs/DECISIONES.md` de Diseño), el spec de la app y el plan de Diseño (`docs/investigacion/2026-10-12/plan-maquetas-a-app.md`). **No está confirmado hasta que Wilmer diga que sí.**
+12 oct 2026. Lo arma el chat «Homecoming · Tablero». Sale de las respuestas de Wilmer de hoy (`para-el-libro.md`) y de lo ya decidido. El detalle vive en el libro (`docs/DECISIONES.md` de Diseño), el spec de la app y el plan de Diseño (`docs/investigacion/2026-10-12/plan-maquetas-a-app.md`). **Confirmado por Wilmer el 12 oct** («confirmo»).
 
 **Destino** (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.» La beta abre con 5 a 8 personas.
 
