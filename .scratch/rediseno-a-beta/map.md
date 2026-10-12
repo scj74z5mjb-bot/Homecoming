@@ -37,6 +37,7 @@ Del trazado (12 oct, con Wilmer en Tablero; ya en el libro, ac97a0a):
 
 Pasos cerrados:
 - [Orden de versiones](issues/01-orden-de-versiones.md): Wilmer «A» (12 oct, chat App); en el spec de App (3caaa1d). v7.61 Tu plan … v7.74 U4.
+- [La O en su enlace](issues/28-publicar-la-o-cerrada.md): «solo ok, todavía no la pasés a mi enlace, hazlo cuando estés listo» (12 oct, 4:06 p. m., libro O-PUB). Diseño la pasa después del PRO, avisándole antes.
 - [Quién revisa el inglés](issues/10-quien-revisa-el-ingles.md): Marco, primo de Wilmer, después de una pasada con el modelo grande; una vez, al final (v7.74, antes del ensayo).
 
 Contestadas fuera del mapa que destraban pasos:

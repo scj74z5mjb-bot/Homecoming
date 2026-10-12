@@ -62,3 +62,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Contexto: aviso A008 de App. Wilmer en App, 4:01 p. m.: «dame todas las preguntas y fotos en maqueta/prototipo, he estado respondiendo así es más ágil y directo, dile a [el rápido] siempre es más sencillo». App lo leyó como seguir con «Tu turno».
 - Pregunta: ¿dónde te preguntan App y los demás chats, con fotos? Opciones: todo en el kanban (es «Tu turno» con columnas: misma letra, mismas fotos; App deja de publicar «Tu turno»), App sigue con «Tu turno» y el kanban la enlaza, o se pausa el kanban.
 - Wilmer: «Todo en el kanban (Recomendado)».
+
+## 12 oct 2026, 4:08 p. m. · Tablero, director de proyecto (dicho en App y Diseño; Wilmer lo trajo aquí a las 4:11 p. m.)
+- Wilmer a los otros chats: «Perfecto, revisa siempre con tablero antes de empezar algo, tablero es nuestro director de proyecto». Aquí: «le dije esto al resto de chats, para que estés al tanto y puedas ayudarme a coordinar los buzones dinámicamente».
+- Ya en el libro por A010 (App). Falta su respuesta a cada cuánto revisa Tablero los avisos (preguntó cuánto gastaría revisar cada hora).
