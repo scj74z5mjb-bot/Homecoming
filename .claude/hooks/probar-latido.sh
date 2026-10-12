@@ -213,6 +213,12 @@ deja "marca perdida pero el comando está en la conversación: Stop calla" "$TMP
   printf '{"type":"assistant","isSidechain":false,"message":{"role":"assistant","content":[{"type":"text","text":"voy a marcar %s/f2.traspasado"}],"usage":{"input_tokens":2,"cache_read_input_tokens":690000,"cache_creation_input_tokens":10000}}}\n' "$LATIDO_ESTADO_DIR"; } > "$TMP/conv-f2b.jsonl"
 bloquea "la ruta solo en un mensaje de usuario o en texto del asistente no cuenta: bloquea" "$TMP/conv-f2b.jsonl" f2 false "Pase automático"
 
+# 10g. El tope que dice el aviso es el umbral real (en la prueba en vivo decía «500 mil» con el umbral en 1)
+s=$(LATIDO_ROJO=300000 parar "$TMP/t700.jsonl" g1 false | jq -r .reason)
+printf '%s' "$s" | grep -qF "el tope es 300 mil" && ok "el aviso del Stop dice el umbral real" || mal "tope del aviso" "$s"
+s=$(LATIDO_ROJO=300000 correr "$TMP/t700.jsonl" g2 | jq -r .systemMessage)
+printf '%s' "$s" | grep -qF "pasó de 300 mil" && ok "el aviso de cada mensaje dice el umbral real" || mal "tope del aviso rojo" "$s"
+
 # 10d. El Stop está registrado en la configuración (si no, todo lo anterior no sirve de nada)
 CONF="$AQUI/../settings.json"
 if jq -e '.hooks.Stop[0].hooks[0].command | test("latido-tokens\\.sh")' "$CONF" >/dev/null 2>&1; then ok "settings.json registra el hook Stop con latido-tokens.sh"; else mal "settings.json sin el hook Stop" "falta .hooks.Stop apuntando a latido-tokens.sh"; fi

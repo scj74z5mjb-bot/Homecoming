@@ -64,9 +64,9 @@ if [ "$evento" = "Stop" ]; then
   corriendo=$(printf '%s' "$entrada" | jq -r '[.background_tasks[]?] | length' 2>/dev/null)
   case "$corriendo" in ''|0) ;; *) exit 0 ;; esac
   mkdir -p "$ESTADO_DIR" 2>/dev/null
-  jq -n --arg k "$(miles_de "$tokens")" --arg m "$(printf '%q' "$marca")" '{
+  jq -n --arg k "$(miles_de "$tokens")" --arg t "$(miles_de "$ROJO")" --arg m "$(printf '%q' "$marca")" '{
     decision: "block",
-    reason: ("Este chat pesa " + $k + " mil tokens (el tope es 500 mil). Hacé ahora el «Pase automático» de docs/ARRANQUE-CHAT-NUEVO.md, sin pedirle permiso a Wilmer: (1) nada a medias; ESTADO, DECISIONES y MEMORIA-CORTA al día; commit y push a la rama de este chat; (2) create_session con model omitido (hereda el de este chat), la rama de este chat y el mensaje de arranque con «Lo último»; (3) get_session para comprobar modelo y rama; (4) marcá el pase con: printf \"%s\\n\" \"<id del chat nuevo>\" > " + $m + " ; (5) avisale a Wilmer en dos líneas: nombre del chat nuevo y que revise el esfuerzo en xhigh. Si create_session falla, NO marques: decile a Wilmer qué falló. Si ya hay un chat sucesor abierto, no abras otro: marcá igual con su id y decíselo."),
+    reason: ("Este chat pesa " + $k + " mil tokens (el tope es " + $t + " mil). Hacé ahora el «Pase automático» de docs/ARRANQUE-CHAT-NUEVO.md, sin pedirle permiso a Wilmer: (1) nada a medias; ESTADO, DECISIONES y MEMORIA-CORTA al día; commit y push a la rama de este chat; (2) create_session con model omitido (hereda el de este chat), la rama de este chat y el mensaje de arranque con «Lo último»; (3) get_session para comprobar modelo y rama; (4) marcá el pase con: printf \"%s\\n\" \"<id del chat nuevo>\" > " + $m + " ; (5) avisale a Wilmer en dos líneas: nombre del chat nuevo y que revise el esfuerzo en xhigh. Si create_session falla, NO marques: decile a Wilmer qué falló. Si ya hay un chat sucesor abierto, no abras otro: marcá igual con su id y decíselo."),
     systemMessage: ("El chat pasó de " + $k + " mil tokens: Claude abre el chat nuevo.")
   }' 2>/dev/null
   exit 0
@@ -99,14 +99,14 @@ if [ "$tokens" -gt "$ROJO" ] && marcado; then
 elif [ "$tokens" -gt "$ROJO" ]; then
   if [ $((n_msg - ult_r)) -ge "$CADA_ROJO" ]; then
     ult_r=$n_msg
-    aviso="Este chat pesa ${miles} mil tokens (pasó de 500 mil). Claude lo traspasa solo al chat nuevo (docs/ARRANQUE-CHAT-NUEVO.md)."
+    aviso="Este chat pesa ${miles} mil tokens (pasó de $(( (ROJO + 500) / 1000 )) mil). Claude lo traspasa solo al chat nuevo (docs/ARRANQUE-CHAT-NUEVO.md)."
     ctx="Aviso rojo del latido: este chat pesa ${miles} mil tokens. Wilmer no ve el aviso del sistema en el celular: decíselo en una línea al inicio de tu respuesta. Respondé lo que pide y al terminar hacé el «Pase automático de docs/ARRANQUE-CHAT-NUEVO.md» sin pedir permiso (si no lo hacés, el sistema te lo va a exigir al terminar). Cuando el chat nuevo exista, marcalo con: printf \"%s\\n\" \"<id del chat nuevo>\" > $(printf '%q' "$marca")."
   fi
 else
   if [ $((n_msg - ult_a)) -ge "$CADA_AMARILLO" ]; then
     ult_a=$n_msg
     aviso="Este chat ya pesa unos ${miles} mil tokens: cada mensaje los vuelve a leer. Al terminar esta tarea conviene cerrar (ESTADO, libro y commit) y abrir uno nuevo."
-    ctx="Aviso amarillo del latido: este chat pesa ${miles} mil tokens. Wilmer no ve el aviso del sistema en el celular: decíselo en una línea al inicio de tu respuesta. A los 500 mil el traspaso al chat nuevo es automático."
+    ctx="Aviso amarillo del latido: este chat pesa ${miles} mil tokens. Wilmer no ve el aviso del sistema en el celular: decíselo en una línea al inicio de tu respuesta. A los $(( (ROJO + 500) / 1000 )) mil el traspaso al chat nuevo es automático."
   fi
 fi
 guardar
