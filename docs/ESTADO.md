@@ -1,16 +1,18 @@
 # Estado del proyecto Homecoming
 
-**Actualizado:** 2026-10-12, por Claude. **Este encabezado y la sección 0 son lo vigente; lo que sigue hasta la sección 1 es del 5 oct y se conserva como historia.**
+**Actualizado:** 2026-10-12 (lunes, noche), por Claude. **Este encabezado y la sección 0 son lo vigente; lo que sigue hasta la sección 1 es del 5 oct y se conserva como historia.**
 
-## 0. Hoy (12 oct), en ocho líneas
-1. La app publicada sigue siendo la **v7.16** (`main`). La más nueva es la **v7.60**, en la rama del chat de la app (`origin/proto/v760`). Su estado está en la memoria de esa rama: `git show origin/claude/dreamy-faraday-wt46rh:docs/ESTADO.md`.
-2. Este chat (rama `claude/investigacion-finerd`) es el de diseño e investigación: maquetas, páginas de decisión, libro.
-3. Lo que espera a Wilmer vive en `docs/DECISIONES.md` (la memoria corta dice cuántas abiertas hay). Sus respuestas del 10 oct están ahí con sus palabras.
-4. Maqueta O (Tu plata y Progreso) versión 2: https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k. Respuestas ya vistas en la maqueta: O1a y O5a. Por ajustar y pasar al spec: O3c, O4c y O6c. «Por semana» (S1b, S2a): la matemática de S1b va al spec primero.
-5. El lunes 12 oct: el recordatorio `trig_01ETzjbMqttFRPWjSTF9LUAr` despierta al chat de diseño; su encargo es `docs/investigacion/2026-10-12/arranque-lunes.md`.
-6. Pase de chat: el latido de tokens (`.claude/hooks/latido-tokens.sh`) pide el pase a los 500 mil; los pasos están en `docs/ARRANQUE-CHAT-NUEVO.md`, ahora con el handoff y la auditoría de decisiones.
-7. Skills de Matt Pocock instalados en `.claude/skills/` (ver `LEEME.md` ahí). Sin probar `/handoff` en vivo.
-8. Pendientes de memoria: la bitácora de esta rama no tiene entradas del 3 al 11 oct (ver su sección «Hueco 3–11 oct»). La sección 1 de este archivo («en diez líneas») es del 2 oct y está vieja; las secciones 4 a 6 sí llegan hasta el 9 oct.
+## 0. Hoy (12 oct, cierre del chat del arranque), en diez líneas
+1. La app publicada sigue siendo la **v7.16** (`main`); la más nueva es la **v7.60** (`origin/proto/v760`), del chat de la app (`claude/dreamy-faraday-wt46rh`, último commit 5990c5b del 8 oct).
+2. Este chat (rama `claude/investigacion-finerd`) es el de diseño; el 12 oct arrancó solo con el recordatorio y entregó: cierre de la maqueta O, opciones de la hoja del ingreso, plan maquetas→app con X1, prompts de la casa, instrucciones personales, mensaje para el chat de la app, W52, resumen gráfico; la maqueta P (PRO) quedó en construcción. Todo con revisión independiente (`revisor-entrega`) y sus arreglos.
+3. **Maqueta O cerrada** (NOTAS §10): prueba en https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P; el enlace de siempre (7XPmSz1Tq3Vy8ocBWuza6k) sigue en la versión del 9 oct hasta el «dale». La publica el agente que la arma (5,5 MB; el publicador no la puede leer).
+4. **Hoja del ingreso** (H1): https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm (A recomendada; textos que salen, l.513 y l.554 del spec, los aprueba Wilmer).
+5. Lo que espera a Wilmer vive en `docs/DECISIONES.md` (24 abiertas el 12 oct; filas nuevas T1b, H1, PM, I1, O10).
+6. Documentos del 12 oct en `docs/investigacion/2026-10-12/`: plan-maquetas-a-app.md, propuesta-spec-X1-tipo-de-cambio.md, prompts-casa.md, instrucciones-wilmer.md, mensaje-chat-app.md, hoja-ingreso/, resumen/, pruebas-O/.
+7. Pase de chat: latido a los 500 mil, `docs/ARRANQUE-CHAT-NUEVO.md`; el handoff del 12 oct está en `docs/handoff/`.
+8. Hallazgo del 12 oct: el contenedor dibuja con Inter y las notas del 9 oct se midieron con Liberation Sans; cuatro cifras de O cambian por eso (pruebas-O/RESULTADO.md). El iPhone usa otra fuente: nada de esto está comprobado ahí.
+9. Prompt Fixer no está instalado (ListPlugins vacío). WebKit de Playwright se instaló a mano en el contenedor (no persiste).
+10. Pendientes de memoria: la bitácora de esta rama no tiene entradas del 3 al 12 oct; la sección 1 de este archivo es del 2 oct.
 
 ---
 
@@ -264,6 +266,9 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 | 10 oct | **La memoria no se cargaba.** El hook `cargar-memoria.sh` imprimía ESTADO + BITÁCORA enteros (272,296 caracteres). La documentación (code.claude.com/docs/en/hooks) corta la salida de un hook a 10,000 caracteres y, si se pasa, solo deja la ruta y 2,000 de vista previa; no pide leer el archivo. Desde que la bitácora creció, cada sesión y cada compactado arrancaba casi sin memoria escrita | medí lo que se guardaba, no lo que llegaba | El hook imprime `docs/MEMORIA-CORTA.md` (menos de 10,000 caracteres, hoy 3,725) más el conteo del libro y el último commit de la otra rama, y pide leer enteros ESTADO y DECISIONES con Read. Medir `wc -m` de la salida del hook después de cada cambio |
 | 12 oct | El commit 23effde nombra un modelo en su cuerpo («Falta la revisión de…»); lo cazó el revisor | escribí el mensaje sin releer la regla de Git | No se reescribe: Wilmer decidió el 5 oct que los mensajes con nombre de modelo se quedan («no quiero que se rompa nada»). Antes de commitear, releer el mensaje buscando nombres de modelo |
 | 12 oct | El hook del Pase automático filtraba tareas en segundo plano por `status=="running"` y su prueba usaba un `status` inventado por mí (la doc dice que toda entrada ya está en curso) | prueba que confirma mi propio supuesto | Sin filtro por estado; pruebas con `pending` y sin estado. Los valores reales no se comprobaron |
+| 12 oct | Un agente de pruebas imprimió en su terminal 60 caracteres de la línea `const WEBP=` y los dejó en su informe (bbef197; quitados en 43e2b20, quedan en la historia) | el encargo decía «no imprimir» y el agente miró el archivo de la línea | Los encargos dicen: `webp.line.txt` y la línea WEBP se comprueban solo con `md5sum` y `wc -c`; nunca `head`, `cat` ni `cut` sobre ellos |
+| 12 oct | En el encargo de la hoja del ingreso agregué una pregunta que Wilmer no pidió («¿qué cajitas querés ver en Hoy?»); la cazó el revisor y se quitó antes de publicar | agregar por mi cuenta a lo que Wilmer pide (patrón del 7 oct) | Las páginas de opciones traen solo lo que Wilmer pidió con sus palabras; lo mío va como «propuesta mía» en el chat, no como pregunta en la página |
+| 12 oct | Un commit juntó 13 cambios de la maqueta O (6a60b16) | el agente no hace commits y el director los agrupó por entregable | Regla 2: cuando un agente entrega varios cambios, el director commitea por cambio (una pasada de `git add -p` o por archivo de medida) |
 
 **Qué es candado y qué es intención:** candados (no dependen de Claude): `no-main.sh` (main), `enlace-de-wilmer.sh` (enlaces de Wilmer). Lo demás (revisor, ver fallar las pruebas, nombrar supuestos) depende de que Claude lo haga; el revisor lo controla, pero nadie controla al revisor. Lo que sigue sin cubrir: probar solo en el entorno del autor (Chromium) cuando Wilmer usa iPhone. Ahora hay WebKit de Playwright en el contenedor (`/opt/pw-browsers/webkit-2359`; lo usó el revisor de K el 7 oct), que es el motor de Safari pero no un iPhone.
 
