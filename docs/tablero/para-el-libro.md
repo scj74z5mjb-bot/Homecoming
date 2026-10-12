@@ -55,5 +55,5 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - **La regla de avisos.** Wilmer, ~3:20 p. m., pegó aquí la regla para todos los chats: «necesito que se hablen entre sí». Cada decisión suya llega a los chats que toca sin que él copie mensajes. Ya está en el libro (TB, Diseño 9de4bf0 y a25be1d).
 
 ## 12 oct 2026, 3:25 p. m. · quién construye (chat Tablero)
-- Wilmer preguntó «sheesh, por que Opus construye aquí y no sonnet? se suponía que en eso habíamos quedado o fue decisión ejecutiva?». Tablero: fue decisión suya sin decírselo; los dos agentes (kanban y buzón) heredaron el modelo del chat.
-- Wilmer, 3:25 p. m.: «no no termina así como está por que sería desperdiciar recursos, pero siempre recuerda eso que te dije, sonnet construye, opus revisa, no quiero estar gastando de forma innecesaria». Es W53 dicho otra vez, más corto.
+- Wilmer preguntó «sheesh, por que [el grande] construye aquí y no [el rápido]? se suponía que en eso habíamos quedado o fue decisión ejecutiva?» (nombró los modelos; aquí no van nombres). Tablero: fue decisión suya sin decírselo; los dos agentes (kanban y buzón) heredaron el modelo del chat.
+- Wilmer, 3:25 p. m.: «no no termina así como está por que sería desperdiciar recursos, pero siempre recuerda eso que te dije, [el rápido] construye, [el grande] revisa, no quiero estar gastando de forma innecesaria». Es W53 dicho otra vez, más corto.

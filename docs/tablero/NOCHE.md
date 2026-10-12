@@ -1,6 +1,6 @@
 # Encargo de cada noche · chat «Homecoming · Tablero · noche»
 
-Lo corre un chat nuevo cada noche a las 9:45 p. m. (hora de Costa Rica), con el modelo rápido (Wilmer: «Noche, chat nuevo, sonnet»). El Routine manda leer este archivo; si cambia algo aquí, cambia la noche.
+Lo corre un chat nuevo cada noche a las 9:45 p. m. (hora de Costa Rica), con el modelo rápido (Wilmer: «Noche, chat nuevo, [el rápido]»). El Routine manda leer este archivo; si cambia algo aquí, cambia la noche.
 
 **Tope: unos 40 pasos.** Nada de decidir ni de construir. Solo mirar lo que cambió, poner al día el tablero y anotarlo.
 
