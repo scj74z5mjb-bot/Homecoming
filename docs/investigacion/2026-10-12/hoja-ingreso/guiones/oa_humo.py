@@ -8,11 +8,13 @@
 # Falla con cualquier error de página o de consola y con «undefined», «NaN», «[object Object]» o un {marcador} sin llenar visible (en el texto o en un campo).
 # No toca botones de la confirmación (no borra ni carga nada de verdad), ni la barra ni el panel de la maqueta.
 # Uso: PUBG=…/maq-O-pub-guiones python3 oa_humo.py [--romper] [--rapido]   (LANGS=es,en  TEMAS=light,dark  ANCHO=390  MOTOR=chromium|webkit)
-#   --romper: ¿Y si…? revienta (shWhatIf lanza un error, el error del 9 oct) y la cajita «Salario escolar» de la hoja A dice «undefined»: tiene que fallar.
+#   --bienvenida: solo la bienvenida (cada botón de la primera pantalla y el recorrido hasta la pregunta del salario, donde se lee la nota de la quincena).
+#   --romper: ¿Y si…? revienta (shWhatIf lanza un error, el error del 9 oct), la cajita «Salario escolar» de la hoja A dice «undefined» y la nota de la quincena
+#   en inglés vuelve a «every two weeks»: tiene que fallar.
 import os, sys, json, time
 sys.path.insert(0, os.environ['PUBG'])
 from comun import *   # servir(), pagina(), PUB, CHROME
-ROMPER = '--romper' in sys.argv; RAPIDO = '--rapido' in sys.argv
+ROMPER = '--romper' in sys.argv; RAPIDO = '--rapido' in sys.argv; SOLO_BIEN = '--bienvenida' in sys.argv; NOTAS3 = []
 LANGS = os.environ.get('LANGS', 'es,en').split(','); TEMAS = os.environ.get('TEMAS', 'light').split(','); W = int(os.environ.get('ANCHO', '390')); MOTOR = os.environ.get('MOTOR', 'chromium')
 SABOTAJE = "shWhatIf=function(){throw new Error('sabotaje: ¿Y si…? revienta')};const _iv=ingV;ingV=k=>k==='esc'?undefined:_iv(k);"
 BOTONES = """(donde)=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]')};
@@ -46,6 +48,18 @@ def humo(b, url, lang, tema):
         if ROMPER: pg.evaluate(SABOTAJE)
         n0 = len(pg.errs); pg.evaluate(TOCAR, ['todo', x['i']]); pg.wait_for_timeout(600); CUENTA['toques'] += 1
         mira(pg, f'{lang}/{tema} bienvenida › {x["a"]} «{x["t"]}»', n0)
+    # bienvenida tocada de verdad hasta la pregunta del salario (paso 4): Empezar, Saltar el nombre, deuda y pago; ahí se lee la nota de la quincena
+    pg.evaluate("()=>{try{localStorage.clear()}catch(e){}}"); pg.reload(); pg.wait_for_timeout(1200)
+    if ROMPER: pg.evaluate(SABOTAJE)
+    if ROMPER: pg.evaluate("I18N.en.px_ob_h3note='Paid every two weeks: add both. If it changes, use a slow month.'")   # sabotaje: la frase vieja en la bienvenida
+    n0 = len(pg.errs); pg.evaluate(f"S.lang='{lang}';S.theme='{tema}';render()"); pg.wait_for_timeout(400)
+    for paso, valor in (('onb-next', None), ('onb-skip', None), ('onb-next', '500000'), ('onb-next', '50000')):
+        if valor: pg.fill('#onbIn', valor)
+        pg.click(f'[data-action={paso}]'); pg.wait_for_timeout(700); CUENTA['toques'] += 1
+    nota = pg.evaluate("(document.querySelector('.onb-note3')||{}).textContent||null"); NOTAS3.append({lang: nota})
+    mira(pg, f'{lang}/{tema} bienvenida › Empezar › Saltar › deuda › pago › salario', n0)
+    if nota is None or 'every two weeks' in nota: FALLAS.append({'camino': f'{lang}/{tema} bienvenida, pregunta del salario', 'visible': [f'nota de la quincena: {nota!r}']})
+    if SOLO_BIEN: ctx.close(); return
     pg.evaluate("()=>{loadDemo('base');save()}"); pg.reload(); pg.wait_for_timeout(1500)
     if ROMPER: pg.evaluate(SABOTAJE)
     for lugar in ('today', 'debts', 'savings', 'progress', 'ajustes'):
@@ -84,6 +98,6 @@ with sync_playwright() as p:
     b.close()
 srv.shutdown()
 print(json.dumps({'motor': MOTOR, 'ancho': W, 'toques': CUENTA['toques'], 'hojas_distintas': len(CUENTA['hojas']), 'hojas': sorted(CUENTA['hojas']), 'pantallas_distintas': len(CUENTA['pantallas']),
-                  'fallas': len(FALLAS), 'primeras': FALLAS[:12], 'segundos': round(time.time() - t0)}, ensure_ascii=False, indent=1))
+                  'nota_quincena': NOTAS3, 'fallas': len(FALLAS), 'primeras': FALLAS[:12], 'segundos': round(time.time() - t0)}, ensure_ascii=False, indent=1))
 print('RESULTADO:', ('fallas: %d' % len(FALLAS)) if FALLAS else 'sin errores de página ni «undefined» visible', '(modo --romper)' if ROMPER else '')
 sys.exit(1 if FALLAS else 0)

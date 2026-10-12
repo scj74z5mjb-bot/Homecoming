@@ -200,20 +200,22 @@ async def diccionario(b):
     ctx, pg = await abrir(b, 'O', 390, 844, 'light', 'es')
     base = await pg.evaluate("[Object.keys(I18N.es).length,Object.keys(I18N.en).length]"); await ctx.close()
     ctx, pg = await abrir(b, 'OA', 390, 844, 'light', 'es')
-    if ROMPER: await pg.evaluate("delete I18N.en.ing_esc_when;I18N.en.ing_sug_debt='To your debt';I18N.en.ing_quin='If you are paid every two weeks, add both.'")
+    if ROMPER: await pg.evaluate("delete I18N.en.ing_esc_when;I18N.en.ing_sug_debt='To your debt';I18N.en.ing_quin='If you are paid every two weeks, add both.';I18N.en.px_ob_h3note='Paid every two weeks: add both. If it changes, use a slow month.'")
     r = await pg.evaluate("""()=>{const a=Object.keys(I18N.es),b=Object.keys(I18N.en),m=s=>(String(s).match(/\\{\\w+\\}/g)||[]).sort().join(',');
       const nuevas=a.filter(k=>k.startsWith('ing_'));return {es:a.length,en:b.length,solo_es:a.filter(k=>!(k in I18N.en)),solo_en:b.filter(k=>!(k in I18N.es)),nuevas:nuevas.length,
       marcas:nuevas.filter(k=>m(I18N.es[k])!==m(I18N.en[k])),vacias:nuevas.filter(k=>!String(I18N.es[k]).trim()||!String(I18N.en[k]||'').trim()),
-      quin:I18N.en.ing_quin,ob:I18N.en.ob_h3note,obes:I18N.es.ob_h3note,quines:I18N.es.ing_quin}}""")
+      quin:I18N.en.ing_quin,ob:I18N.en.ob_h3note,obes:I18N.es.ob_h3note,quines:I18N.es.ing_quin,pxob:I18N.en.px_ob_h3note,pxobes:I18N.es.px_ob_h3note,
+      dos:Object.keys(I18N.en).filter(k=>/every two weeks/i.test(I18N.en[k]))}}""")
     await ctx.close()
     src = open(f'{SP}/maq-OA/index.sinwebp.html', encoding='utf-8').read()
     if ROMPER: src += '\nI18N.es.x={ing_sobra:"sin uso"};'   # una clave que nadie usa
     sin_uso = [k for k in re.findall(r'\b(ing_\w+):"', src) if src.count(f"'{k}'") == 0]
     chk('diccionario', 'mismas claves en español e inglés (O cerrada + 10), las 10 nuevas con los mismos {marcadores}', r['es'] == r['en'] == base[0] + 10 and base[0] == base[1] and not r['solo_es'] and not r['solo_en'] and r['nuevas'] == 10 and not r['marcas'] and not r['vacias'], {**r, 'base': base})
     chk('diccionario', 'cada clave nueva se usa en el código', not sin_uso, sin_uso)
-    chk('diccionario', 'la quincena en inglés es «twice a month» (ing_quin y ob_h3note); el español sin cambio',
+    chk('diccionario', 'la quincena en inglés es «twice a month» (ing_quin, ob_h3note y px_ob_h3note, la que muestra la bienvenida); el español sin cambio; «every two weeks» solo queda en sal_hint, que ya no se ve',
         r['quin'] == 'If you are paid twice a month, add both.' and r['ob'] == 'If you are paid twice a month, add both. If it changes, use a slow month.'
-        and r['obes'] == 'Si te pagan por quincena, sumá las dos. Si cambia, poné lo de un mes flojo.' and r['quines'] == 'Si te pagan por quincena, sumá las dos.', r)
+        and r['pxob'] == 'Paid twice a month: add both. If it changes, use a slow month.' and r['pxobes'] == 'Quincena: sumá las dos. Si cambia, poné un mes flojo.'
+        and r['obes'] == 'Si te pagan por quincena, sumá las dos. Si cambia, poné lo de un mes flojo.' and r['quines'] == 'Si te pagan por quincena, sumá las dos.' and r['dos'] == ['sal_hint'], r)
     RES['diccionario']['claves'] = {'es': r['es'], 'en': r['en'], 'nuevas': r['nuevas'], 'O': base}
 
 async def intactas(b):

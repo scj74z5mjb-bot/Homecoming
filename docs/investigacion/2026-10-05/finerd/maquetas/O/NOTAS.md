@@ -305,8 +305,15 @@ Se corrieron en dos raíces armadas con enlaces (`hoja-ingreso/guiones/oa_viejas
 
 **No comprobado en: iPhone, Safari de iOS, visor de claude.ai.** Tampoco con lector de pantalla.
 
+### Después del informe: `px_ob_h3note` en inglés (12 oct, pedido de la coordinación)
+La coordinación pidió aplicar la propuesta de «Choque con el encargo», dentro de «twice a month» que aprobó Wilmer: **`px_ob_h3note` en inglés pasa a «Paid twice a month: add both. If it changes, use a slow month.»** (la nota que se ve en la bienvenida con `menos-texto`). Solo el inglés; el español («Quincena: sumá las dos. Si cambia, poné un mes flojo.») no se tocó. La frase exacta es nueva: Wilmer aprobó «twice a month», no esta oración; queda para que la vea. En el diccionario, «every two weeks» queda solo en `sal_hint`, que ya no se ve.
+- **Copia nueva: `index.sinwebp` md5 `b08737b5…`** (651 410 bytes; con WEBP, `ea4bd7dd…`; la línea WEBP sigue en `196524d9`). Reemplaza a `b220cc92` en todo lo de arriba.
+- **Parche regenerado:** 54 bloques, 283 926 bytes, **md5 `19b0bedb…`**. Comprobado desde el archivo del repo igual que antes: `--dry-run` limpio, `patch` + `cmp` da `b08737b5`, con WEBP da exactamente `maq-OA/app/index.html` (`ea4bd7dd`), `(?<` 0, los 7 `:root` y las 70 variables iguales.
+- **Medidas corridas otra vez:** `oa_medir.py` diccionario 3 de 3 (ahora también pide `px_ob_h3note` con «twice a month», el español igual y «every two weeks» solo en `sal_hint`) y desbordes 80 de 80 con consola 20 de 20. Con `--romper` (que también devuelve «every two weeks» a `px_ob_h3note`): diccionario 3 de 3, desbordes 80 de 80 y consola 20 de 20 fallan. Prueba de humo, solo la bienvenida en inglés (`oa_humo.py --bienvenida`, nuevo: cada botón de la primera pantalla y el recorrido tocado hasta la pregunta del salario): 10 toques, 0 fallas, la nota dice «Paid twice a month: add both. If it changes, use a slow month.»; con `--romper` (la frase vieja en el diccionario) 1 falla, la nota. Navegable rearmada (index 5 563 227 bytes, md5 `c1996ffa…`) y `probar_O.py` 87 de 87. Lo demás (valores, guardar, flujo, humo completo y medidas viejas) no se volvió a correr: corrió sobre `b220cc92`, que solo difiere en esta frase.
+- **Captura:** `hoja-ingreso/imagenes/oa-bienvenida-ingles.jpg` (390 × 844, JPG 80, 780 px; bienvenida tocada desde datos borrados hasta «How much reaches you each month?»), mirada: la nota va en dos líneas debajo del campo y no tapa nada.
+
 ### Archivos que cambian en el repo
-`maquetas/O/index.html.patch`, esta sección, `pub/guiones/o-func.py` (ajustada, arriba); en `2026-10-12/hoja-ingreso/`: `NOTAS.md` §10, `guiones/ed_oa.py`, `oa_comun.py`, `oa_medir.py`, `oa_humo.py`, `oa_capturas.py`, `oa_viejas.sh` (nuevos) e `imagenes/oa-a-*.jpg` (4).
+`maquetas/O/index.html.patch`, esta sección, `pub/guiones/o-func.py` (ajustada, arriba); en `2026-10-12/hoja-ingreso/`: `NOTAS.md` §10, `guiones/ed_oa.py`, `oa_comun.py`, `oa_medir.py`, `oa_humo.py`, `oa_capturas.py`, `oa_viejas.sh` (nuevos), `imagenes/oa-a-*.jpg` (4) e `imagenes/oa-bienvenida-ingles.jpg`.
 
 ### Skills (regla 11)
 No se cargó ninguno: no hubo página nueva, gráfico ni documento. `artifact-design` aplica al publicar la navegable, y no se publicó.

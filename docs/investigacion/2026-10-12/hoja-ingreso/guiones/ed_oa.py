@@ -47,6 +47,9 @@ ed('px_esc_l:"Salario escolar (January bonus)", ', 'px_esc_l:"Salario escolar (J
 # la quincena son 24 pagos al año; «every two weeks» son 26 (ESTADO §7b, 12 oct). Solo el inglés de ob_h3note, como pidió la coordinación.
 ed('ob_h3note:"If you are paid every two weeks, add both. If it changes, use a slow month.",',
    'ob_h3note:"If you are paid twice a month, add both. If it changes, use a slow month.",')
+# la bienvenida de la O (body.menos-texto) muestra px_ob_h3note, no ob_h3note: la misma corrección ahí (la coordinación, 12 oct, dentro de «twice a month» que aprobó Wilmer). Solo el inglés.
+ed('px_ob_h3note:"Paid every two weeks: add both. If it changes, use a slow month.",',
+   'px_ob_h3note:"Paid twice a month: add both. If it changes, use a slow month.",')
 
 # ---------------------------------------------------------------- 3. la hoja A
 JS = r'''/* Hoja del ingreso A (12 oct, Wilmer: «Hoja del ingreso: A (cajitas y Cambiar)»): cuatro cajitas (cada mes, día de pago, aguinaldo, salario escolar), la quincena
@@ -81,7 +84,7 @@ ed("case 'set-save':setSave(b.dataset.k);break;",
    "case 'ing-edit':ingEdit=true;shIng();break;case 'ing-save':ingSave();break;case 'ing-back':ingBack();break;"
    "case 'set-save':setSave(b.dataset.k);break;")
 
-assert '(?<' not in t and 'INGV' not in t and 'every two weeks, add both. If it changes' not in t
+assert '(?<' not in t and 'INGV' not in t and 'every two weeks, add both. If it changes' not in t and 'every two weeks: add both' not in t
 # ---------------------------------------------------------------- escribir y rearmar (la app entera de O; index.html con la línea WEBP en su lugar)
 if os.path.isdir(f'{DST}/app'): shutil.rmtree(f'{DST}/app')
 shutil.copytree(f'{SRC}/app', f'{DST}/app')

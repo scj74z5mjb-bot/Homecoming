@@ -524,7 +524,7 @@
 +  px_ob_q2:"How much do you pay toward your debts each month?",
 +  px_ob_h2hint:"All together, in a normal month.",
 +  px_ob_h3hint:"Salary, pension, rent or your business.",
-+  px_ob_h3note:"Paid every two weeks: add both. If it changes, use a slow month.",
++  px_ob_h3note:"Paid twice a month: add both. If it changes, use a slow month.",
 +  px_ob_reveal_hint:"We start with one total and a 20% yearly rate. You can split it later in Debts.",
 +  px_ob_reveal_worth:"Your balance is information, not your worth. Every payment brings hours back home.",
 +  px_ob_reveal_worth_name:"{name}, your balance is information, not your worth. Every payment brings hours back home.",
