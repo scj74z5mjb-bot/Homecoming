@@ -46,7 +46,7 @@ Wilmer (11 oct): «Añade el task o nota que automáticamente vas abrir y mover 
    - `prompt`: el mensaje de arriba con los corchetes llenos, más «Lo último»: la ruta del handoff nuevo y 3 líneas (qué estaba en curso, qué sigue, qué espera a Wilmer). El detalle va en el handoff, no en el prompt.
 4. **Comprobá** con `get_session` que existe, que el modelo es el correcto y que la rama es la de este chat. Comprobá también que el handoff está en el commit que sube la rama (`git log -1 --stat`).
 5. **Marcá el pase** con el comando exacto que trae el aviso del hook (`printf "%s\n" "<id del chat nuevo>" > …traspasado`). Si `create_session` falló, **no marques**: decile a Wilmer qué falló.
-6. **Avisale a Wilmer** en dos líneas: el nombre del chat nuevo, que ponga el esfuerzo en xhigh (la herramienta no lo fija; Wilmer, 12 oct: «dale con xhigh todo bien, vos sabes mas que yo»), y que este chat queda cerrado.
+6. **Avisale a Wilmer** en dos líneas: el nombre del chat nuevo, que el esfuerzo sale en xhigh solo, por `effortLevel` en `.claude/settings.json` (la herramienta no lo fija; si sale otro, avisale; Wilmer, 12 oct: «dale con xhigh todo bien, vos sabes mas que yo»), y que este chat queda cerrado.
 7. **No sigas trabajando en el chat viejo.** Si Wilmer escribe ahí, recordale en una línea que siga en el nuevo.
 Si el chat ya tiene un sucesor abierto (por ejemplo, el de diseño del lunes 12), no abras otro: marcá con el id del que existe y decíselo a Wilmer.
 
