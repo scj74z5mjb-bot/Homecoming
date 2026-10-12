@@ -87,7 +87,7 @@ for k in range(60):
     extra_cases.append(('sorpresa',debts,budget,-round(random.uniform(.2,4)*budget,-3)))
 for k in range(40):
     debts,budget=random.choice(cases); debts=[dict(d) for d in debts]; m=sum(d['min'] for d in debts)
-    extra_cases.append(('bajo_minimos',debts,max(0,m-random.randint(1,m//1000)*1000),0))
+    extra_cases.append(('bajo_minimos',debts,max(0,m-random.randint(1,int(m//1000))*1000),0))   # int(): Python 3.12+ ya no acepta un float en randint (m es float); misma serie al azar
 for k in range(60):
     debts,budget=random.choice(cases); debts=[dict(d) for d in debts]
     for d in debts:
