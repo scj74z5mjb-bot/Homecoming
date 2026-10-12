@@ -1,0 +1,71 @@
+<div id="mqBar" role="region" aria-label="Maqueta P"><span class="mq-t"><b>Maqueta P · PRO</b> · no es tu app</span><button type="button" id="mqOpen" aria-expanded="false" aria-controls="mqPanel">Ejemplos</button></div>
+<div id="mqVeil" hidden></div>
+<div id="mqPanel" role="dialog" aria-label="Ejemplos de la maqueta" hidden>
+<div class="mq-h"><b>Ejemplos</b><button type="button" id="mqCerrar">Cerrar</button></div>
+<div class="mq-b">
+<div class="mq-g"><div class="mq-l" id="mqProL">PRO</div><div class="mq-o mq-col" role="radiogroup" aria-labelledby="mqProL"><button type="button" role="radio" aria-checked="true" data-pro="pro">Con el PRO</button><button type="button" role="radio" aria-checked="false" data-pro="sin">Sin el PRO</button><button type="button" role="radio" aria-checked="false" data-pro="o">La O, tal cual</button></div><p class="mq-n">«Sin el PRO» es lo que ve quien no lo tiene: la puerta sale en «Lo básico». «La O, tal cual» es la maqueta O sin nada del PRO.</p></div>
+<div class="mq-g"><button type="button" class="mq-w" id="mqPro">Ejemplo del PRO</button><p class="mq-n">Tres gastos anotados y pago por quincena. Mirá Tu plata.</p></div>
+<div class="mq-g"><button type="button" class="mq-w" id="mqDemo">Cargar datos de ejemplo</button><p class="mq-n">Sin gastos anotados.</p></div>
+<div class="mq-g"><button type="button" class="mq-w" id="mqTight">Ejemplo que no alcanza</button><p class="mq-n">En Tu plata sale «No alcanza por» y la puerta «Qué podés mover».</p></div>
+<div class="mq-g"><div class="mq-l" id="mqYpL">Hoja «Ya pagué»</div><div class="mq-o" role="radiogroup" aria-labelledby="mqYpL"><button type="button" role="radio" aria-checked="true" data-yp="">La nueva</button><button type="button" role="radio" aria-checked="false" data-yp="hoy">Como hoy</button></div><p class="mq-n">«Como hoy» es la hoja de la v7.57, para comparar. Se abre al tocar «Ya pagué».</p></div>
+<p class="mq-n mq-f">Si ya cambiaste datos, la app pregunta antes de cargar un ejemplo.</p>
+</div></div>
+<style>
+#mqBar{display:flex;align-items:center;gap:8px;padding:4px 12px;min-height:52px;background:var(--nav);color:var(--text);border-bottom:1px solid var(--hair);font:14px/1.25 var(--ui);box-sizing:border-box}
+#mqBar .mq-t{flex:1;min-width:0}
+#mqCopia{display:flex;align-items:center;gap:8px;padding:4px 12px;background:var(--accent-soft);color:var(--text);border-bottom:1px solid var(--hair);font:14px/1.25 var(--ui);box-sizing:border-box}
+#mqCopia span{flex:1;min-width:0}
+#mqBar button,#mqCopia button,#mqPanel button{font:600 14px/1.2 var(--ui);min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+#mqBar button[aria-expanded=true]{background:var(--accent-soft);border-color:var(--accent)}
+#mqVeil{position:fixed;left:0;right:0;top:0;bottom:0;z-index:59;background:rgba(0,0,0,.28)}
+#mqPanel{position:fixed;left:8px;right:8px;max-width:440px;margin:0 auto;z-index:60;display:flex;flex-direction:column;max-height:70vh;background:var(--card);color:var(--text);border:1px solid var(--hair);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.28);font:14px/1.35 var(--ui);box-sizing:border-box;overflow:hidden}
+#mqPanel .mq-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--hair);font-size:16px}
+#mqPanel .mq-b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 12px;overscroll-behavior:contain}
+#mqPanel .mq-g{margin-top:12px}
+#mqPanel .mq-l{font-weight:600;margin-bottom:6px}
+#mqPanel .mq-o{display:flex;gap:8px}
+#mqPanel .mq-o.mq-2x{flex-wrap:wrap}
+#mqPanel .mq-o.mq-2x button{flex:1 1 calc(50% - 4px)}
+#mqPanel .mq-o.mq-col{flex-direction:column}
+#mqPanel .mq-o button{flex:1 1 0;padding:0 4px}
+#mqPanel .mq-o button[aria-checked=true]{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
+#mqPanel .mq-n{margin:6px 0 0;color:var(--muted);font-size:14px}
+#mqPanel .mq-f{margin-top:14px}
+#mqPanel .mq-w{display:block;width:100%;margin-top:8px;border-radius:14px}
+#mqPanel .mq-g>.mq-w:only-child{margin-top:0}
+#mqAsk{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft)}
+#mqAsk p{margin:0 0 8px}
+#mqAsk .mq-r{display:flex;gap:8px}
+#mqAsk .mq-r button{flex:1 1 0}
+#mqAsk .mq-go,#mqPanel .mq-go{background:var(--apricot);border-color:var(--apricot);color:var(--on-apricot)}
+#mqBar[hidden],#mqCopia[hidden],#mqVeil[hidden],#mqPanel[hidden],#mqAsk[hidden]{display:none}
+@media (min-height:560px){#mqPanel{max-height:calc(100vh - 140px)}}
+@supports (height:1dvh){@media (min-height:560px){#mqPanel{max-height:calc(100dvh - 140px)}}}
+</style>
+<script>
+document.body.classList.add('menos-texto','aj-2','atras-arriba');
+(function(){
+  var B=document.body,$=function(i){return document.getElementById(i);};
+  function abrir(){window.scrollTo(0,0);var r=$('mqBar').getBoundingClientRect();$('mqPanel').style.top=Math.round(r.bottom+6)+'px';$('mqVeil').hidden=false;$('mqPanel').hidden=false;$('mqOpen').setAttribute('aria-expanded','true');try{$('mqCerrar').focus({preventScroll:true});}catch(e){}}
+  function cerrar(){$('mqPanel').hidden=true;$('mqVeil').hidden=true;$('mqOpen').setAttribute('aria-expanded','false');}
+  $('mqOpen').onclick=function(){$('mqPanel').hidden?abrir():cerrar();};
+  $('mqCerrar').onclick=cerrar;$('mqVeil').onclick=cerrar;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mqPanel').hidden)cerrar();});
+  /* datos de ejemplo: el mismo botón de la app (demo-load); si cambiaste datos, la app pregunta con su propia confirmación */
+  function cargar(k){cerrar();var b=document.createElement('button');b.hidden=true;b.dataset.action='demo-load';b.dataset.k=k;B.appendChild(b);b.click();B.removeChild(b);}
+  $('mqDemo').onclick=function(){cargar('base');};
+  $('mqTight').onclick=function(){cargar('tight');};
+  /* P · el PRO (12 oct): 'pro' con el PRO (pp-on en <body>), 'sin' sin el PRO con la puerta de 11b (pp-door), 'o' la O tal cual (ninguna clase). Se recuerda en este navegador; arranca con el PRO */
+  var PK='homecoming.maqP.pro',PR=document.querySelectorAll('#mqPanel [data-pro]');
+  function proUI(v){for(var i=0;i<PR.length;i++)PR[i].setAttribute('aria-checked',String(PR[i].getAttribute('data-pro')===v));try{localStorage.setItem(PK,v);}catch(e){}}
+  window.maqProSync=proUI;
+  for(var j=0;j<PR.length;j++)PR[j].onclick=function(){var v=this.getAttribute('data-pro');if(typeof ppMode==='function')ppMode(v);else{B.classList.toggle('pp-on',v==='pro');B.classList.toggle('pp-door',v==='sin');proUI(v);}};
+  var p0='pro';try{p0=localStorage.getItem(PK)||'pro';}catch(e){}if(p0!=='pro'&&p0!=='sin'&&p0!=='o')p0='pro';B.classList.toggle('pp-on',p0==='pro');B.classList.toggle('pp-door',p0==='sin');proUI(p0);
+  $('mqPro').onclick=function(){cerrar();if(typeof window.maqProDemo==='function')window.maqProDemo();};
+  /* W6 a (Wilmer, 10 oct) · la hoja «Ya pagué» de la v7.57 («como hoy») para comparar con la nueva: pone o quita yp-hoy en <body>; se recuerda en este navegador */
+  var YK='homecoming.maqO.yp',YB=document.querySelectorAll('#mqPanel [data-yp]');
+  function yp(v){B.classList.toggle('yp-hoy',v==='hoy');for(var i=0;i<YB.length;i++)YB[i].setAttribute('aria-checked',String(YB[i].getAttribute('data-yp')===v));try{localStorage.setItem(YK,v);}catch(e){}}
+  for(var i=0;i<YB.length;i++)YB[i].onclick=function(){yp(this.getAttribute('data-yp'));};
+  var y0='';try{y0=localStorage.getItem(YK)||'';}catch(e){}if(y0==='hoy')yp('hoy');
+})();
+</script>
