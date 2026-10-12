@@ -66,15 +66,21 @@ done
 [ $repite_ok -eq 1 ] && ok "amarillo: callado en los mensajes 3 a 20"
 avisa "amarillo vuelve en el mensaje 21" "$TMP/t300.jsonl" s300 "300 mil"
 
-# 3. 700 mil: rojo; callado 4 mensajes; vuelve al sexto
+# 3. 700 mil: rojo; desde 12 oct sale en cada mensaje (CADA_ROJO=1) hasta que el chat se traspasa
 hacer "$TMP/t700.jsonl" 2 690000 10000
 avisa "700 mil tokens: aviso rojo" "$TMP/t700.jsonl" s700 "ARRANQUE-CHAT-NUEVO.md"
+avisa "rojo, mensaje 2: vuelve a avisar" "$TMP/t700.jsonl" s700 "700 mil"
+avisa "rojo, mensaje 3: vuelve a avisar" "$TMP/t700.jsonl" s700 "700 mil"
+# 3b. La perilla CADA_ROJO sigue funcionando (con 5: callado 4 mensajes, vuelve al sexto)
+export LATIDO_CADA_ROJO=5
 r_ok=1
+avisa "CADA_ROJO=5: aviso en el mensaje 1" "$TMP/t700.jsonl" s700b "700 mil"
 for i in 2 3 4 5; do
-  s=$(correr "$TMP/t700.jsonl" s700); [ -z "$s" ] || { r_ok=0; mal "rojo repetido antes de tiempo (mensaje $i)" "$s"; break; }
+  s=$(correr "$TMP/t700.jsonl" s700b); [ -z "$s" ] || { r_ok=0; mal "CADA_ROJO=5: repetido antes de tiempo (mensaje $i)" "$s"; break; }
 done
-[ $r_ok -eq 1 ] && ok "rojo: callado en los mensajes 2 a 5"
-avisa "rojo vuelve en el mensaje 6 (cada 5)" "$TMP/t700.jsonl" s700 "700 mil"
+[ $r_ok -eq 1 ] && ok "CADA_ROJO=5: callado en los mensajes 2 a 5"
+avisa "CADA_ROJO=5: vuelve en el mensaje 6" "$TMP/t700.jsonl" s700b "700 mil"
+unset LATIDO_CADA_ROJO
 
 # 4. Bordes
 hacer "$TMP/b1.jsonl" 2 249000 997;  callado "249,999 tokens: callado" "$TMP/b1.jsonl" b1
@@ -108,6 +114,72 @@ s=$(printf '' | "$LATIDO"); c=$?
 [ $c -eq 0 ] && [ -z "$s" ] && ok "entrada vacía: callado" || mal "entrada vacía" "código $c: $s"
 s=$(printf 'no json' | "$LATIDO"); c=$?
 [ $c -eq 0 ] && [ -z "$s" ] && ok "entrada que no es JSON: callado" || mal "entrada no JSON" "código $c: $s"
+
+# 10. Pase automático (hook Stop): pasados 500 mil, al terminar la respuesta obliga a abrir el chat nuevo
+# $1 archivo, $2 sesión, $3 stop_hook_active (true/false), $4 background_tasks (JSON, opcional)
+parar() {
+  printf '{"session_id":"%s","transcript_path":"%s","hook_event_name":"Stop","stop_hook_active":%s,"background_tasks":%s}' \
+    "$2" "$1" "$3" "${4:-[]}" | "$LATIDO"
+}
+# ¿Bloquea? (JSON con decision=block y un reason que contiene todos los textos dados)
+bloquea() { # $1 nombre, $2 archivo, $3 sesión, $4 stop_hook_active, resto: textos que debe tener el reason
+  local nombre=$1 arch=$2 ses=$3 act=$4; shift 4
+  local s c; s=$(parar "$arch" "$ses" "$act"); c=$?
+  local dec; dec=$(printf '%s' "$s" | jq -r '.decision // empty' 2>/dev/null)
+  local rz;  rz=$(printf '%s' "$s" | jq -r '.reason // empty' 2>/dev/null)
+  if [ $c -ne 0 ]; then mal "$nombre" "código $c"; return; fi
+  if [ "$dec" != "block" ] || [ -z "$rz" ]; then mal "$nombre" "esperaba decision=block con reason y salió: $s"; return; fi
+  local t; for t in "$@"; do
+    printf '%s' "$rz" | grep -qF -- "$t" || { mal "$nombre" "el reason no dice «$t»: $rz"; return; }
+  done
+  ok "$nombre"
+}
+# ¿Deja parar? (sin salida y código 0)
+deja() { # $1 nombre, $2 archivo, $3 sesión, $4 stop_hook_active, $5 background_tasks (opcional)
+  local s c; s=$(parar "$2" "$3" "$4" "$5"); c=$?
+  if [ $c -eq 0 ] && [ -z "$s" ]; then ok "$1"; else mal "$1" "esperaba que dejara parar y salió código $c: $s"; fi
+}
+
+MARCA() { echo "$LATIDO_ESTADO_DIR/$1.traspasado"; }
+
+bloquea "Stop con 700 mil: bloquea y manda el Pase automático" "$TMP/t700.jsonl" p1 false \
+  "Pase automático" "ARRANQUE-CHAT-NUEVO.md" "create_session" "700 mil" "$(MARCA p1)"
+deja "Stop con 700 mil y stop_hook_active=true: deja parar (sin bucle)" "$TMP/t700.jsonl" p2 true
+deja "Stop con 100 mil: deja parar" "$TMP/t100.jsonl" p3 false
+deja "Stop con 300 mil (amarillo): deja parar" "$TMP/t300.jsonl" p4 false
+deja "Stop con 500,000 exactos: deja parar" "$TMP/b3.jsonl" p5 false
+bloquea "Stop con 500,001: bloquea" "$TMP/b4.jsonl" p6 false "Pase automático"
+deja "Stop con un workflow o tarea en segundo plano corriendo: no corta, deja parar" "$TMP/t700.jsonl" p7 false '[{"id":"t1","type":"workflow","status":"running"}]'
+s=$(parar "$TMP/t700.jsonl" p8b false '[{"id":"t1","status":"completed"}]'); [ "$(printf '%s' "$s" | jq -r .decision 2>/dev/null)" = "block" ] && ok "Stop con tarea terminada en segundo plano: bloquea" || mal "Stop con tarea terminada" "salió: $s"
+deja "Stop sin archivo de conversación: deja parar" "$TMP/no-existe.jsonl" p9 false
+deja "Stop con archivo roto: deja parar" "$TMP/basura.jsonl" p10 false
+
+# 10b. Stop no cuenta mensajes (solo los cuenta el aviso de cada mensaje de Wilmer)
+correr "$TMP/t300.jsonl" p11 >/dev/null     # mensaje 1 (amarillo)
+n_antes=$(cut -d' ' -f1 "$LATIDO_ESTADO_DIR/p11")
+parar "$TMP/t300.jsonl" p11 false >/dev/null; parar "$TMP/t300.jsonl" p11 false >/dev/null
+n_despues=$(cut -d' ' -f1 "$LATIDO_ESTADO_DIR/p11")
+[ "$n_antes" = "$n_despues" ] && ok "Stop no suma al conteo de mensajes ($n_antes = $n_despues)" || mal "Stop suma al conteo" "antes $n_antes, después $n_despues"
+
+# 10c. Con la marca de «ya traspasado»: Stop calla y cada mensaje recuerda seguir en el chat nuevo
+echo "session_NUEVA123" > "$(MARCA q1)"
+deja "Stop con el chat ya traspasado: deja parar" "$TMP/t700.jsonl" q1 false
+s=$(correr "$TMP/t700.jsonl" q1); c=$?
+msg=$(printf '%s' "$s" | jq -r '.systemMessage // empty' 2>/dev/null); ctx=$(printf '%s' "$s" | jq -r '.hookSpecificOutput.additionalContext // empty' 2>/dev/null)
+if [ $c -eq 0 ] && printf '%s' "$msg" | grep -qF "session_NUEVA123" && printf '%s' "$ctx" | grep -qF "No sigas trabajando" && ! printf '%s' "$ctx" | grep -qF "Pase automático de"; then
+  ok "chat traspasado: cada mensaje manda a Wilmer al chat nuevo (y no pide otro pase)"
+else mal "aviso de chat traspasado" "código $c, msg=$msg ctx=$ctx"; fi
+# La marca de otra sesión no silencia a esta
+echo "otra" > "$(MARCA q2)"
+bloquea "la marca de otra sesión no silencia a esta" "$TMP/t700.jsonl" q3 false "Pase automático"
+# Por debajo de 500 mil la marca no cambia nada (el aviso amarillo sigue siendo el amarillo)
+echo "x" > "$(MARCA q4)"
+avisa "con marca pero 300 mil: sigue siendo el amarillo" "$TMP/t300.jsonl" q4 "unos 300 mil"
+
+# 10d. El Stop está registrado en la configuración (si no, todo lo anterior no sirve de nada)
+CONF="$AQUI/../settings.json"
+if jq -e '.hooks.Stop[0].hooks[0].command | test("latido-tokens\\.sh")' "$CONF" >/dev/null 2>&1; then ok "settings.json registra el hook Stop con latido-tokens.sh"; else mal "settings.json sin el hook Stop" "falta .hooks.Stop apuntando a latido-tokens.sh"; fi
+if jq -e '.hooks.UserPromptSubmit[0].hooks[0].command | test("latido-tokens\\.sh")' "$CONF" >/dev/null 2>&1; then ok "settings.json sigue registrando UserPromptSubmit"; else mal "settings.json sin UserPromptSubmit" "se perdió el registro"; fi
 
 # 9. Velocidad: bajo 1 segundo con un transcript de unos 60 MB
 { for i in $(seq 1 3000); do printf '{"type":"user","message":{"content":"%s"}}\n' "$(head -c 20000 /dev/zero | tr '\0' 'x')"; done
