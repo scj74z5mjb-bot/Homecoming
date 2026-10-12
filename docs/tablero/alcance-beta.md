@@ -4,7 +4,9 @@
 
 **Destino** (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.» La beta abre con 5 a 8 personas.
 
-**Fecha:** meta blanda el 31 oct («si hay que moverla, todo bien»). Hoy no hay una cuenta de cuánto tarda: el plan de Diseño dice «sin plan contra el código todavía». Y hoy el alcance creció con los dólares y la bienvenida viva.
+**Fecha:** meta blanda el 31 oct («si hay que moverla, todo bien»). Hoy no hay una cuenta de cuánto tarda: el plan de Diseño dice «sin plan contra el código todavía». Hoy el alcance creció: el PRO, la bienvenida viva y, como flexibles, los dólares. La fecha se propone con su cuenta cuando el mapa esté trazado.
+
+**Flexible** (12 oct): entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta. Hoy el único flexible son los dólares.
 
 **Fecha que no se mueve:** la tasa «No la sé» vence el 31 dic 2026 (`RATE_CAP_HASTA`). Desde el 1 ene 2027 una prueba falla sola. Si la beta sigue abierta en enero, hay que actualizar la tasa antes (T10).
 
@@ -29,11 +31,19 @@
    - **Con arte tuyo:** la ventana con luna, la casa de noche y la balanza (P40).
 4. **Lo que agregaste hoy (12 oct):**
    - **«¿Ya pagaste?» el día de pago** (la opción 1 del 6 oct). Abierto: ¿pregunta el día que te pagan o el día que vence cada deuda? Va al spec antes que al código.
-   - **Deudas en dólares con el tipo de cambio del día.** Hay 10 decisiones abiertas antes de construir:
+   - **Deudas en dólares con el tipo de cambio del día. Flexible** (Wilmer: «Solo los dólares»). Hay 10 decisiones abiertas antes de construir:
      - 7 de la idea de colones y dólares (`docs/propuestas/2026-10-02-colones-dolares.md` §0.3). Entre ellas, si toda la app pasa de «₡1,234,568» a «₡1.234.567,89», y si los montos pasan a céntimos, lo que toca el motor de la matemática, `mathcheck.py`, los pagos y el respaldo;
      - 3 del tipo de cambio (X1-a, X1-b y X1-c). Antes, leer los términos de uso del BCCR: si no dejan usarlo, se usa solo Hacienda, sin token.
      - Cambia la matemática (regla 10).
-   - **La bienvenida viva:** la casa con vecinos, cables, el carrito y el zaguate (T1, T1b, W14 a W16). Espera tu arte.
+   - **La bienvenida viva:** la casa con vecinos, cables, el carrito y el zaguate (T1, T1b, W14 a W16). Obligatoria. Espera tu arte.
+   - **El PRO** (Wilmer: «Entra»): anotar lo que gastás y ver cuánto te queda con eso (LENGUAJE 32: 8c, 9b, 10b, 11b; S2a). P1 contestada: ni la versión corta ni la de antes; se rediseña (PF1 a PF6 en el libro de Diseño):
+     - PF1: una entrada visible que diga que activa el PRO y abra su ventana;
+     - PF2: cómo se anotan los gastos. Wilmer: «nadie va a tener el hábito de estarlo metiendo a diario»; lo que diferencia es capturar Apple Pay y Google Pay. La captura automática depende de la app nativa o del servidor, que están fuera de la beta. **Es la pregunta más grande del PRO;**
+     - PF3: «Por quincena», rediseño;
+     - PF4: Tu plata más corta, sin «¿Sabías que…?»;
+     - PF5: la hoja del ingreso con cajitas (va con H1);
+     - PF6: las cajitas de «Ya pagué» se llenan al escribir el monto.
+     - Cambia la matemática del PRO (spec 6k) y lo decidido el 6 oct («sin el presupuesto PRO»).
    - **4 stickers nuevos de Astra:** 09 PRIMER AHORRO, 13 PLATA EXTRA, 15 8 HORAS y 16 1 SEMANA.
 5. **Pulido** (12 oct):
    - cada pantalla vista por vos en tu iPhone, de día y de noche;
@@ -52,18 +62,12 @@
 - **Lo que el spec ya deja para después:** la prueba con 5 parejas; la quincena y la semana con su propio día de pago; `payday:30` para todos; los 5 puntos de gusto del revisor de iPhone de v7.56 (V56-W11).
 - **Cobrar:** nada antes del abogado.
 
-## Por decidir hoy: el PRO
-- **Qué es:** anotar lo que gastás y ver cuánto te queda por día o por semana con eso (LENGUAJE 32: 8c, 9b, 10b, 11b; S2a). La maqueta P está publicada; P1 sigue abierta (versión corta o como la elegiste).
-- **Hoy:** el spec dice que la beta sale «sin el presupuesto PRO» («Lo que no se pregunta más», 6 oct). La v7.57 sacó `presupuesto.html` de `beta-prueba`.
-- **Wilmer (12 oct):** «el pro y el presupuesto creo que es algo bueno de medir, quisiera aunque sea meter el presupuesto que quede listo para testers, ya el modo pro creo que puede pasar a flexibles, opiniones?».
-- **Ojo:** el presupuesto gratis («Tu mes») ya entra con el rediseño (punto 3). «Flexibles» no está definido en ningún documento.
-
 ## Lo que esto necesita de Wilmer (no es construir)
 - **Contestar las preguntas abiertas del libro.** Hoy son 25; 24 son de la beta (la otra son tus instrucciones personales, I1). Las que frenan el rediseño:
   - las decisiones del plan de Diseño PM2 a PM7, PM9 a PM13 y PM15 (textos, la fila de plata extra, el rótulo de la cajita, los avisos, «Ya pagué», los textos sin aprobar, los stickers que asoman);
   - la hoja del ingreso (H1);
   - las dudas del cierre de la maqueta O (O10): «por día», los «36 %» que quedan, el inglés;
-  - la maqueta del PRO (P1).
+  - el rediseño del PRO (PF1 a PF6).
 - **El arte:**
   - los 4 stickers en Astra (T7; prompt en el chat);
   - la bienvenida viva: 6 preguntas de la casa (T1b) y los prompts;
@@ -77,9 +81,9 @@
 - **Para los dólares:** leer los términos del BCCR (X1). Si los aceptás, pedir el token.
 - **Quién revisa el inglés.**
 
-## Lo que hacen los otros chats (12 oct, 12:18 p. m.)
+## Lo que hacen los otros chats (12 oct, 12:30 p. m.)
 - **App:** cierra la v7.60 (espera su último revisor). Hoy Wilmer aprobó las reglas de los montos de v7.60 («A: Sí, todas»).
-- **Diseño:** la maqueta P está publicada. Espera P1: A (versión corta) o B (rehacerla como la elegiste). Si el PRO queda fuera de la beta, P1 deja de frenar la beta.
+- **Diseño:** P1 contestada a las 12:24 p. m. (7f9c517): rediseño PF1 a PF6.
 - No encontré nada que choque con esta lista.
 
 ## No comprobado

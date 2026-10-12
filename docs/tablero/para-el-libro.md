@@ -29,3 +29,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - **La letra del iPhone (W12 «b»).** Wilmer: «Después de la beta (Recomendado)».
 - **PRO, conectar otro teléfono y app nativa.** Pregunta: «siguen fuera de la beta, ¿cierto?». Wilmer: «el pro y el presupuesto creo que es algo bueno de medir, quisiera aunque sea meter el presupuesto que quede listo para testers, ya el modo pro creo que puede pasar a flexibles, opiniones?». Sobre conectar otro teléfono y la app nativa no dijo nada distinto: siguen fuera. El PRO queda por decidir.
 - **¿Algo más?** Wilmer: «confirmame todo lo que tenemos que entra y que no entra en beta para confirmarte». Lista en `docs/tablero/alcance-beta.md`.
+
+## 12 oct 2026, tarde · alcance de la beta (paso 2, grilling, tanda 4)
+- **La lista.** Pregunta: «¿Confirmás la lista de lo que entra y lo que no?». Wilmer: «estoy terminando p1, sería mejor incluirlo no? revisa el estado actual para que veas». Revisado: P1 contestada en el libro de Diseño (7f9c517): ni A ni B, rediseño PF1–PF6. La lista se pone al día y se le vuelve a pedir el sí.
+- **El PRO.** Opciones: fuera y se mide (recomendada), flexible o entra. Wilmer: «Entra». Para el libro: el PRO entra en la beta (cambia «sin el presupuesto PRO» del spec, 6 oct, «Lo que no se pregunta más»).
+- **Flexibles.** Definición propuesta: entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta. Pregunta: ¿los dólares y la bienvenida viva también son flexibles? Wilmer: «Solo los dólares». Los dólares son flexibles; la bienvenida viva es obligatoria.
+- **Revisar los otros chats.** Wilmer: «y revisa lo que llevo en el resto de chats periódicamente para cuando armes tu decisión, estén en la misma página». Tablero lo hace antes de cada tanda de preguntas, y la noche cada día.
