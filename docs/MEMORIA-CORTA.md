@@ -6,7 +6,8 @@
 - **App** (código, spec, versiones): rama `claude/dreamy-faraday-wt46rh`; la app más nueva es `origin/proto/v760` (v7.60).
 - **Diseño e investigación** (maquetas, páginas de decisión): rama `claude/investigacion-finerd`. Ninguno escribe en la rama del otro; cada uno lee la memoria del otro (`git show origin/<rama>:docs/ESTADO.md`).
 
-## Dónde estamos (12 oct, lunes, cierre del chat del arranque)
+## Dónde estamos (12 oct, lunes, 12:40 p. m.; handoff `docs/handoff/2026-10-12-diseno-tarde.md`)
+- **Lo que sigue:** la página de opciones del PRO (PF1–PF6, libro P1). Espera H1 (Wilmer: «no corras sin tener esto que estoy viendo») y el research chico de la captura (`docs/investigacion/2026-10-12/captura-gastos/INFORME.md`, PF2), que hay que verificar en la fuente. **Alcance de la beta** cerrado por el chat Tablero (libro BETA*): el PRO entra; los dólares son flexibles.
 - **Libro de decisiones** `docs/DECISIONES.md`: fuente única de lo que espera a Wilmer; se actualiza en el mismo turno en que contesta, con sus palabras. Filas nuevas del 12 oct: T1b, H1, PM, I1, O10.
 - **Maqueta O cerrada** (12 oct: O3c, O4c, O6c, S1b «Por día» con «Redondeado», etiqueta «Esto pagás al mes» sin raya, W2/W4/W6/W7/W8/W11/W19/N58-5; NOTAS §10): enlace de prueba https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P. **El enlace de siempre** https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k **sigue con la versión del 9 oct**: se vuelve a publicar ahí solo con el «dale» de Wilmer (candado `enlace-de-wilmer.sh`), y lo publica el agente que armó la navegable (el archivo pesa 5,5 MB: no se lee).
 - **Hoja «Lo que te llega al mes»**: tres opciones (A recomendada) en https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm; espera H1.
