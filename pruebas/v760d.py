@@ -86,14 +86,22 @@ class P:
     async def esp(s, ms=450): await s.pg.wait_for_timeout(ms)
     async def ir(s, tab): await s.pg.click(f'.tabs [data-tab={tab}]'); await s.esp(500)
     async def txt(s, sel): return limpio(await s.ev("(q)=>{const e=document.querySelector(q);return e?e.innerText:''}", sel))
-    async def cerrar(s): await s.ctx.close()
+    async def cerrar(s):
+        try: await s.ctx.close()
+        except Exception: pass
+
+
+# los errores de consola de todo el caso (no solo los de abrir la página) y los contextos abiertos, para cerrarlos aunque el caso se caiga a la mitad
+CASO_ERRS = [[]]
+CTXS = []
 
 
 async def abrir(b, est, lang='es', W=390, H=844, tema='light'):
     est = json.loads(json.dumps(est)); est['lang'] = lang; est['theme'] = tema
     ctx = await b.new_context(viewport={'width': W, 'height': H}, locale='es-CR' if lang == 'es' else 'en-US', timezone_id='America/Costa_Rica', service_workers='block', reduced_motion='reduce')
+    CTXS.append(ctx)
     ctx.set_default_timeout(15000); ctx.set_default_navigation_timeout(60000)
-    pg = await ctx.new_page(); errs = []
+    pg = await ctx.new_page(); errs = CASO_ERRS[0]
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
     pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
     await pg.clock.install(time=RELOJ)
@@ -144,7 +152,7 @@ async def x1_01(b, errs_out):
     o = Obs()
     tj = deuda('c', 'Raro3', 'card', 5000.5, 99.999, 12, apr=3)
     pr = deuda('l', 'Carro', 'loan', 3000, 150, 10, apr=6, ins=1.125)
-    p = await abrir(b, estado([tj, pr], budget=300, cur='$')); errs_out.extend(p.errs)
+    p = await abrir(b, estado([tj, pr], budget=300, cur='$'))
     await p.ev("()=>shPay('c','99.999')"); await p.esp(500)
     o.eq('a · el campo dice', await p.ev("()=>document.getElementById('pTotal').value"), '99.999')
     await tocar_y_soltar(p, '#sheet')
@@ -183,7 +191,7 @@ async def x1_02(b, errs_out):
     (antes: 99.999 → 99,999; 30.125 → 30.13; 12.345 → 12,345; la cuota de 99.999 recalculaba el saldo). Guion de partida: rtw.py del adversario."""
     o = Obs()
     for i, d0 in enumerate(WIZ3):
-        p = await abrir(b, estado(WIZ3, budget=5000, cur='$')); errs_out.extend(p.errs)
+        p = await abrir(b, estado(WIZ3, budget=5000, cur='$'))
         await wiz_editar(p, i)
         antes = await p.ev("(i)=>{const d=wiz.debts[i];return {balance:d.balance,apr:d.apr,min:d.min,ins:d.ins||0}}", i)
         await tocar_y_soltar(p, '.wiz')
@@ -192,14 +200,14 @@ async def x1_02(b, errs_out):
         o.eq(f'{d0["name"]} · guardar sin tocar', despues, antes)
         await p.cerrar()
     # cambiar el tema a mitad de la edición redibuja los campos (los valores vuelven con su dato) y guardar sigue sin cambiar nada
-    p = await abrir(b, estado(WIZ3, budget=5000, cur='$')); errs_out.extend(p.errs)
+    p = await abrir(b, estado(WIZ3, budget=5000, cur='$'))
     await wiz_editar(p, 0)
     await p.pg.click('.brand-bar [data-action=theme]'); await p.esp(500)
     await p.pg.click('.wiz [data-action=wiz-add]'); await p.esp(500)
     o.eq('Raro3 · cambiar el tema y guardar sin tocar', await p.ev("()=>{const d=wiz.debts[0];return {balance:d.balance,apr:d.apr,min:d.min}}"), {'balance': 1234.567, 'apr': 30.125, 'min': 99.999})
     await p.cerrar()
     # control: lo que sí se escribe se guarda (el dato de antes no se queda pegado)
-    p = await abrir(b, estado(WIZ3, budget=5000, cur='$')); errs_out.extend(p.errs)
+    p = await abrir(b, estado(WIZ3, budget=5000, cur='$'))
     await wiz_editar(p, 0)
     for sel, txt in (('#wMin', '120'), ('#wApr', '25'), ('#wBal', '1500')):
         await p.ev("(q)=>{const e=document.querySelector(q);e.focus();e.select()}", sel)
@@ -217,7 +225,7 @@ async def x1_03(b, errs_out):
     o = Obs()
     cu = deuda('c', 'Cuota', 'cuotas', 250, 99.999, 5)
     tj = deuda('t', 'Tarjeta', 'card', 3000, 120, 15, apr=24)
-    p = await abrir(b, estado([cu, tj], budget=500, cur='$', essentials=400.125, fund={'balance': 0, 'monthly': 50.125})); errs_out.extend(p.errs)
+    p = await abrir(b, estado([cu, tj], budget=500, cur='$', essentials=400.125, fund={'balance': 0, 'monthly': 50.125}))
     await p.ev("()=>shEss()"); await p.esp(600)
     o.eq('a · el campo dice', await p.ev("()=>document.getElementById('eEss').value"), '400.125')
     await tocar_y_soltar(p, '#sheet')
@@ -293,7 +301,7 @@ async def x2_01(b, errs_out):
     o = Obs()
     for donde in ('wiz', 'hoja'):
         for cur in ('$', '₡'):
-            p, sb = await campo_con_centimos(b, donde, cur); errs_out.extend(p.errs)
+            p, sb = await campo_con_centimos(b, donde, cur)
             txt = '4,876.32' if cur == '$' else '100,000.75'
             po = txt.index('.')
             et = f'{donde}/{cur}'
@@ -336,7 +344,7 @@ async def x3_01(b, errs_out):
     Controles: seleccionar todo y teclear «1,500» o «1500.5» como siempre; Borrar todo y teclear «.505» como en un campo vacío."""
     o = Obs()
     # P8 b en un campo vacío: la hoja de una deuda nueva y Armá tu plan con «+ Agregar»
-    p = await abrir(b, estado([deuda('t1', 'Tarjeta', 'card', 4876.32, 150.75, 15, apr=24)], budget=300, cur='$')); errs_out.extend(p.errs)
+    p = await abrir(b, estado([deuda('t1', 'Tarjeta', 'card', 4876.32, 150.75, 15, apr=24)], budget=300, cur='$'))
     await p.ev("()=>shDebt('')"); await p.esp(600)
     await cursor_en(p, '#dBal', 0)
     vacio = [x[0] for x in await teclear_aqui(p, '#dBal', '.505')]
@@ -344,7 +352,7 @@ async def x3_01(b, errs_out):
     await p.cerrar()
     for donde in ('wiz', 'hoja'):
         for cur in ('$', '₡'):
-            p, sb = await campo_con_centimos(b, donde, cur); errs_out.extend(p.errs)
+            p, sb = await campo_con_centimos(b, donde, cur)
             txt = '4,876.32' if cur == '$' else '100,000.75'
             et = f'{donde}/{cur}'
             o.eq(f'{et} · todo seleccionado + «.505»', await todo_y_teclear(p, sb, '.505'), vacio)
@@ -410,7 +418,7 @@ async def x4_01(b, errs_out):
     )
     for nom, ds, bu, reciben, esperado in CASOS5:
         for lang in ('es', 'en'):
-            p = await abrir(b, estado(ds, budget=bu), lang=lang); errs_out.extend(p.errs)
+            p = await abrir(b, estado(ds, budget=bu), lang=lang)
             o.eq(f'{nom}/{lang} · paso', await paso5(p), 5)
             o.eq(f'{nom}/{lang} · el motor le da lo de más a', await p.ev(RECIBEN_JS), reciben)
             o.eq(f'{nom}/{lang} · frase del paso 5', await p.ev(FRASE5_JS), esperado[lang])
@@ -427,7 +435,7 @@ async def x5_01(b, errs_out):
     for nom, ds, bu, reciben, nombre in (('onb+cuotas', [ONB, ROPA, TELE], 150000, ['Faltan de anotar'], 'Faltan de anotar'),
                                          ('control onb+tarjeta+cuotas', [ONB, TARJ, ROPA, TELE], 170000, ['Faltan de anotar', 'Tarjeta'], 'Tarjeta')):
         for lang in ('es', 'en'):
-            p = await abrir(b, estado(ds, budget=bu), lang=lang); errs_out.extend(p.errs)
+            p = await abrir(b, estado(ds, budget=bu), lang=lang)
             await p.ir('debts')
             orden = limpio(await p.ev("()=>{const e=document.getElementById('planOrder');return e&&e.offsetParent!==null?e.innerText:''}"))
             o.si(f'{nom}/{lang} · Deudas dice primero {nombre}', orden.startswith(('Primero ' if lang == 'es' else 'First ') + nombre), orden)
@@ -452,7 +460,7 @@ async def x6_01(b, errs_out):
     o = Obs()
     for nom, ds, bu in (('dos cuotas', [ROPA, TELE], 70000), ('dos cuotas, plata de más', [ROPA, TELE], 100000), ('una cuota', [CEL], 40000), ('control tarjeta+cuotas', [TARJ, ROPA, TELE], 100000)):
         for W, tema, lang in ((320, 'light', 'es'), (360, 'dark', 'es'), (390, 'light', 'es'), (390, 'dark', 'es'), (320, 'dark', 'en')):
-            p = await abrir(b, estado(ds, budget=bu), lang=lang, W=W, tema=tema); errs_out.extend(p.errs)
+            p = await abrir(b, estado(ds, budget=bu), lang=lang, W=W, tema=tema)
             o.eq(f'{nom}/{W}/{tema}/{lang} · paso', await paso5(p), 5)
             g = await p.ev(GAP5_JS)
             if nom.startswith('control'):
@@ -480,7 +488,7 @@ async def x8_01(b, errs_out):
     o = Obs()
     for archivo in ('margenestest.py', 'botonestest.py'):
         js = _vista_wiz(archivo)
-        p = await abrir(b, estado([deuda('t1', 'Tarjeta', 'card', 1000, 100, 1)])); errs_out.extend(p.errs)
+        p = await abrir(b, estado([deuda('t1', 'Tarjeta', 'card', 1000, 100, 1)]))
         await p.ev("()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true);render()}"); await p.esp(300)
         pasos = []
         for n in range(6):
@@ -501,7 +509,7 @@ async def principal():
             for id, solo_chromium, fn in CASOS:
                 if solo and not any(s in id for s in solo): continue
                 if solo_chromium and motor != 'chromium': continue
-                errs = []
+                errs = []; CASO_ERRS[0] = errs; CTXS.clear()
                 try:
                     r = await fn(b, errs)
                     if errs: raise AssertionError('errores de consola: ' + ' | '.join(errs[:3]))
@@ -510,6 +518,10 @@ async def principal():
                     print(json.dumps({'caso': id, 'motor': motor, 'res': 'FALLA', 'por': str(e)[:900]}, ensure_ascii=False), flush=True); malos.append((id, motor)); n += 1
                 except Exception:
                     print(json.dumps({'caso': id, 'motor': motor, 'res': 'EXCEPCION', 'por': traceback.format_exc()[-700:]}, ensure_ascii=False), flush=True); malos.append((id, motor)); n += 1
+                finally:
+                    for c in CTXS:
+                        try: await c.close()
+                        except Exception: pass
             await b.close()
     print(f'--- {n} corridas, {len(malos)} con problema: {malos}')
     assert n > 0, 'ningún caso corrió'
