@@ -122,3 +122,30 @@ El revisor corrió `probar.py`, `medir.py` (flujo, intactas, diccionario), rehí
 
 **Ojo al elegir: la O cambia en paralelo.** Las variantes se construyeron sobre la O con `index.sinwebp.html` de md5 `5dd3fea8`. La O se está cerrando en paralelo (otro agente cambia su `index.html.patch`). Cuando Wilmer elija, hay que volver a aplicar `index.html.patch` (o `guiones/ed_ing.py`, que falla si un texto a reemplazar ya no aparece una sola vez) sobre la O cerrada y volver a correr `medir.py` completo.
 
+
+## 10. A sobre la O cerrada (12 oct)
+
+Wilmer eligió A y que los dos textos salgan; «twice a month» para la quincena; «3 dale» a aplicarla sobre la O de prueba. Encargo: `A-sobre-O-brief.md`. El detalle completo está en `maquetas/O/NOTAS.md` §11.
+
+- **Base y resultado:** v7.57 sin WEBP `fab0cd3a` → O cerrada `cbee521a` → **O con A `b220cc92`** (línea WEBP sin imprimir, `196524d9` con su salto, igual). Ediciones exactas en `guiones/ed_oa.py` (sale de `ed_ing.py`; solo A, sin selector ni código de B y C). El parche de la O (`maquetas/O/index.html.patch`) ahora va de v7.57 a la O con A: 54 bloques, 283 928 bytes, md5 `ab541140`, comprobado con `--dry-run`, `patch` + `cmp` y con WEBP. `index.html.patch` de esta carpeta queda como estaba (las tres variantes sobre la O del 9 oct).
+- **Textos:** las 10 claves de §5 con `ing_quin` en inglés «If you are paid twice a month, add both.»; 1023 → 1033 por idioma. `ob_h3note` en inglés pasa a «If you are paid twice a month, add both. If it changes, use a slow month.». **Choque:** la bienvenida de la O no muestra `ob_h3note` sino `px_ob_h3note` (por `menos-texto`), que sigue diciendo «Paid every two weeks: add both…». No lo toqué: falta el sí a un texto (propuesta: «Paid twice a month: add both. If it changes, use a slow month.»).
+- **Medidas** (`guiones/oa_medir.py`, cada una vista fallar con `--romper`): desbordes 80 de 80, consola 20 de 20, menos 2 de 2, valores 42 de 42, guardar 3 de 3, flujo 8 de 8 (con las cuatro entradas reales), flechitas 5 de 5 (A no tiene: sin «›» y «Cambiar» en el borde de las cajitas), diccionario 3 de 3, intactas 1 de 1, soloA 2 de 2. Con `--romper`: las 10 fallan (80, 20, 2, 42, 3, 8, 5, 3, 1 y 2 fallas). Prueba de humo (`guiones/oa_humo.py`): la navegable entera, 1988 toques en es y en, 108 hojas distintas, 0 fallas; en WebKit (es, 390) 994 toques, 0 fallas; con `--romper` (¿Y si…? que revienta y «undefined» en A) 26 fallas.
+- **Medidas viejas de la O** (`guiones/oa_viejas.sh`, antes y después): todas dan lo mismo menos `o-func.py`, que cambia por A (la hoja ya no trae los campos a la vista y «Guardar» no cierra); ajustada: 88 de 88 con A, 86 de 88 en la O cerrada. Navegable rearmada (sin publicar): `probar_O.py` 87 de 87 en Chromium y WebKit (WebKit lo instalé).
+- **Capturas:** `imagenes/oa-a-dia.jpg`, `oa-a-noche.jpg`, `oa-a-cambiar.jpg`, `oa-a-ingles.jpg` (390, JPG 80, 780 px, miradas). Las de día y noche son las mismas que `ing-a-*` que vio Wilmer.
+- **Regla 1:** en la app, el spec l.513 y l.554 cambian antes que el código; no lo toqué.
+
+Cómo se rearma (todo en `$SP/oa`; nunca se imprime la línea WEBP):
+```
+export SP=…/scratchpad/oa CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome
+# maq-v757: git archive 10ded26 app (de proto/l-cambiar) + index.sinwebp.html (grep -v '^const WEBP=') + webp.line.txt
+# maq-O: maq-v757 + el parche de la O de 3b6f36d (cbee521a); maq-N: maq-v757 + maquetas/N/index.html.patch (cc8afebd, lo usa o-func)
+python guiones/ed_oa.py                     # maq-O → maq-OA (b220cc92)
+python guiones/oa_medir.py [--romper]       # ≈ 6 min
+python guiones/oa_capturas.py
+# raíces: o-raiz y oa-raiz con enlaces maq-O (→ maq-O o maq-OA), maq-N, maq-v757 y una copia de maquetas/O/pub en maq-O-pub-guiones/ (oa-raiz/maq-O-pub → $SP/oa/maq-O-pub)
+python oa-raiz/maq-O-pub-guiones/armar_pub.py   # la navegable con A
+bash guiones/oa_viejas.sh o-raiz salidas/antes; bash guiones/oa_viejas.sh oa-raiz salidas/despues
+PUBG=$SP/oa-raiz/maq-O-pub-guiones python guiones/oa_humo.py [--romper]   # ≈ 50 min con es y en; MOTOR=webkit
+```
+
+**No comprobado en: iPhone, Safari de iOS, visor de claude.ai.** La revisión independiente (regla 12) no se corrió desde este agente.
