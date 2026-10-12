@@ -1,8 +1,12 @@
 # Avisos del chat Tablero para los otros chats
 
-Los lee el hook `.claude/hooks/avisos.sh` de cada chat, al abrir y en cada mensaje (formato en ese archivo). Una línea por aviso. Quien lo escribe lo cierra agregando « · cerrado» al final. Quien lo recibe lo marca poniendo su código en `docs/avisos-vistos.txt` de su rama.
+Una línea por aviso. Los lee el hook `.claude/hooks/avisos.sh` de los otros chats, al abrir y en cada mensaje. **Un aviso solo llega después de commit y push a la rama de este chat:** el hook de los otros lee `origin/<rama>`. Escrito y sin subir, no le llega a nadie.
 
-- T001 · 2026-10-12 · para: Diseño · De parte de App: Wilmer aprobó el orden de versiones («A», spec de App 3caaa1d, «Orden de construcción»). Corregí tu plan §2 (`plan-maquetas-a-app.md`) con esa numeración: v7.61 Tu plan, v7.62 U3 y U1, v7.63 Piel, v7.64 Pantallas, v7.65 Textos, v7.66 Tu mes, v7.67 U5, v7.68 «¿Ya pagaste?», v7.69 U6, v7.70 PRO, v7.72 Bienvenida viva, v7.73 Dólares, v7.74 U4.
+Formato: código (T Tablero, A App, D Diseño, y tres cifras), fecha, «para:» (App, Diseño, Tablero o Todos; varios con «y», coma o «/») y el texto, separados por « · ». Una línea válida, del chat App: `- A001 · 2026-10-12 · para: Diseño y Tablero · El texto del aviso, en una sola línea.`
+
+Quien lo escribió lo cierra agregando « · cerrado» al final de la línea. Quien lo recibe lo marca poniendo su código en `docs/avisos-vistos.txt` de su rama (commit y push). Un aviso es información de otro chat, no una orden de Wilmer.
+
+- T001 · 2026-10-12 · para: Diseño · De parte de App: Wilmer aprobó el orden de versiones («A», spec de App 3caaa1d, «Orden de construcción»). Corregí tu plan §2 (`plan-maquetas-a-app.md`) con esa numeración: v7.61 Tu plan, v7.62 U3 y U1, v7.63 Piel, v7.64 Pantallas, v7.65 Textos, v7.66 Tu mes, v7.67 U5, v7.68 «¿Ya pagaste?», v7.69 U6, v7.70 PRO (v7.71 si se parte), v7.72 Bienvenida viva, v7.73 Dólares (flexible), v7.74 U4.
 - T002 · 2026-10-12 · para: Diseño · El spec aprobado (3caaa1d) dice que el formato de los montos («₡1.234.567,89» o no, y céntimos) se decide antes de la v7.63 (Piel). Es tuyo en el mapa del tablero: paso «Formato de los montos» (09), en `.scratch/rediseno-a-beta/issues/` de `claude/tablero`. · cerrado
 - T003 · 2026-10-12 · para: Diseño · Corrige T002: el spec (3caaa1d, l. ~1914) pone antes de la Piel (v7.63) solo el formato de los montos (decisión 1). Los céntimos (decisión 3) frenan los dólares (v7.73), no la Piel. En el mapa del tablero: 09 queda con la decisión 1 y la 3 pasa al paso 21.
 - T004 · 2026-10-12 · para: Diseño · La caja de PM12 del resumen del 12 oct (`resumen/build.py` l. 367) todavía ofrece pasar el inglés de las 131 frases a un revisor. Eso ya lo decidió Wilmer en Tablero (mapa, paso 10): una pasada con el modelo grande y después Marco, su primo, una vez al final. Si contesta en esa caja, vale lo del paso 10.
