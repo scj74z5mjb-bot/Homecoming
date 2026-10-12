@@ -65,4 +65,10 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 
 ## 12 oct 2026, 4:08 p. m. · Tablero, director de proyecto (dicho en App y Diseño; Wilmer lo trajo aquí a las 4:11 p. m.)
 - Wilmer a los otros chats: «Perfecto, revisa siempre con tablero antes de empezar algo, tablero es nuestro director de proyecto». Aquí: «le dije esto al resto de chats, para que estés al tanto y puedas ayudarme a coordinar los buzones dinámicamente».
-- Ya en el libro por A010 (App). Falta su respuesta a cada cuánto revisa Tablero los avisos (preguntó cuánto gastaría revisar cada hora).
+- Ya en el libro por A010 (App).
+
+## 12 oct 2026, 4:14 p. m. · cada cuánto revisa Tablero los avisos (ventanita y chat Tablero)
+- Opciones: (1) cuando Wilmer le escribe a Tablero y cada noche, sin que los chats esperen (recomendada); (2) cada hora, despertando este chat (unos 6 millones de tokens leídos al día) o un chat chico con el modelo rápido (unos 0,5 millones); (3) los chats esperan el «sigue» de Tablero.
+- Wilmer: «si escojo el 2 cuanto gastaría en promedio? hay forma de minimizar el gasto? … El 1 me suena … La 1 me permitiría tenerte como orquestrador?». Después: «sí, la 1, dejala así, le indiqué a los otros dos, diseño y app, que te informaran cualquier notificación, lo van a hacer de ahora en adelante».
+- Queda: los chats no esperan a Tablero; antes de empezar algo leen el mapa y los avisos de Tablero y avisan «para: Tablero» lo que empiezan y cualquier notificación. Tablero los lee en cada mensaje de Wilmer (hook) y cada noche. Si se escapan choques, se agrega la revisión por hora con el modelo rápido en un chat chico.
+
