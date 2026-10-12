@@ -1,37 +1,25 @@
-# Memoria corta de Homecoming (la carga el hook en cada sesión; tope del hook: 10,000 caracteres)
+# Memoria corta · chat «Homecoming · Tablero» (rama `claude/tablero`; la carga el hook en cada sesión)
 
-**Antes de hacer nada: leé enteros, con Read, `docs/ESTADO.md`, `docs/DECISIONES.md` y el handoff más nuevo de `docs/handoff/`.** La bitácora (`docs/BITACORA.md`) solo cuando haga falta historia. El resumen de un compactado no reemplaza esos archivos.
+**Antes de hacer nada:** leé entero, con Read, `docs/tablero/ENCARGO.md`, y después, si existen, `docs/tablero/chats.md`, `.scratch/rediseno-a-beta/map.md` y `docs/tablero/NOCHE.md`.
 
-## Dos chats, dos ramas (Wilmer, 10 oct)
-- **App** (código, spec, versiones): rama `claude/dreamy-faraday-wt46rh`; la app más nueva es `origin/proto/v760` (v7.60).
-- **Diseño e investigación** (maquetas, páginas de decisión): rama `claude/investigacion-finerd`. Ninguno escribe en la rama del otro; cada uno lee la memoria del otro (`git show origin/<rama>:docs/ESTADO.md`).
+## Qué es esta rama
+- Es el tablero de todo lo que llevamos (libro de decisiones, fila TB). Nació el 12 oct, después de que dos chats hicieron la misma maqueta P.
+- Lleva el mapa (wayfinder), el registro de qué chat lleva qué y la página liviana que se actualiza cada noche.
+- Escribe solo aquí. Lee las otras dos ramas:
+  - **App:** `claude/dreamy-faraday-wt46rh` (app, spec, versiones).
+  - **Diseño:** `claude/investigacion-finerd` (maquetas, páginas de decisión, el libro `docs/DECISIONES.md`).
+- **Destino** (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.»
+- **Una sola fuente por cosa:** las decisiones van en el libro y el producto en el spec. El tablero señala con códigos y enlaces; no copia.
 
-## Dónde estamos (12 oct, lunes, cierre del chat del arranque)
-- **Libro de decisiones** `docs/DECISIONES.md`: fuente única de lo que espera a Wilmer; se actualiza en el mismo turno en que contesta, con sus palabras. Filas nuevas del 12 oct: T1b, H1, PM, I1, O10.
-- **Maqueta O cerrada** (12 oct: O3c, O4c, O6c, S1b «Por día» con «Redondeado», etiqueta «Esto pagás al mes» sin raya, W2/W4/W6/W7/W8/W11/W19/N58-5; NOTAS §10): enlace de prueba https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P. **El enlace de siempre** https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k **sigue con la versión del 9 oct**: se vuelve a publicar ahí solo con el «dale» de Wilmer (candado `enlace-de-wilmer.sh`), y lo publica el agente que armó la navegable (el archivo pesa 5,5 MB: no se lee).
-- **Hoja «Lo que te llega al mes»**: tres opciones (A recomendada) en https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm; espera H1.
-- **Maqueta P (PRO)**: subida por el chat viejo en a8a9dfc (`maquetas/P/`), **sin revisión**. Falta `revisor-entrega`, la marca de O10 (Wilmer: «dale, armá P ya con la marca de O10») y publicarla en un enlace nuevo con un agente que la rearme. `P-brief.md` es solo respaldo.
-- **Tablero (libro TB)**: chat «Homecoming · Tablero», rama `claude/tablero`; lleva el mapa de todo (wayfinder) y una página que se actualiza cada noche. Antes de arrancar algo grande, mirá ahí qué chat lo lleva.
-- **Página «Lo que me preguntaste» (10 oct)**: https://claude.ai/artifact/McmPZ79WuTFnis4w4YTZ6X; sus respuestas van a este chat (libro §3).
-- **Resumen gráfico del 12 oct** (W37: una caja por cambio y «Copiar mis comentarios»): `docs/investigacion/2026-10-12/resumen/`; publicado: https://claude.ai/artifact/DGgTLSGg5uEvy3WKP7nE63 (el enlace de la O de prueba y el de la hoja del ingreso están adentro).
-- **Plan maquetas→app y X1**: `docs/investigacion/2026-10-12/plan-maquetas-a-app.md` (43 puntos, choques, textos de spec propuestos) y `propuesta-spec-X1-tipo-de-cambio.md` (función propia en Netlify, BCCR con Hacienda de respaldo; el BCCR está bloqueado en esta red).
-- **Prompts de la casa** (P0–P12, inglés): `docs/investigacion/2026-10-12/prompts-casa.md`; 6 preguntas (T1b).
-- **Instrucciones personales** (23 reglas desde las guías de Anthropic): `docs/investigacion/2026-10-12/instrucciones-wilmer.md`; C.1 y C.2 le llevan la contraria (I1).
-- **Mensaje para el chat de la app** (W23, «36%», hook de memoria): `docs/investigacion/2026-10-12/mensaje-chat-app.md`.
-- **W52**: `docs/respaldo-auto/8abb48eb/` fuera de la rama (4747df8; en la historia 0835b56). Pregunta: ¿también `a1578a43/`?
-- **Pruebas de O del 9 oct repetidas**: 10 guiones, 0 fallas; cuatro cifras cambian por la fuente del contenedor (Inter contra Liberation Sans; el iPhone usa otra). `docs/investigacion/2026-10-12/pruebas-O/RESULTADO.md`.
+## Lo que quedó de la rama de diseño
+- Esta rama salió de la de diseño (0c75b1b). Sus `docs/ESTADO.md`, `docs/DECISIONES.md` y `docs/BITACORA.md` son copias viejas: **no las edites aquí**. Leé las vigentes con `git show origin/claude/investigacion-finerd:docs/…`.
 
-## Chats
-- El chat del arranque del 12 oct (`session_01Ji4mBPuEw9zsZC5VddVTLb`) se cerró esa noche por el latido (612 mil tokens). Su sucesor es `session_018s9qsLi3RdSA7qL2qUr8qq` («Homecoming · diseño · desde el 12 oct (noche)», el grande como modelo, xhigh por settings.json). Si el latido pide otro pase, primero ver si ese sucesor sigue abierto. **Antes de rehacer trabajo de otro chat, mirar `list_sessions`: el 12 oct se creyó perdida una P que seguía en marcha.**
-
-## Reglas que más se olvidan
-- Usar siempre las guías de Anthropic para gastar menos tokens y escribir mejores encargos (Wilmer, 10 oct). Prompt Fixer **no está instalado** (ListPlugins vacío el 12 oct).
-- No ser complaciente: si algo rompe la matemática o lo decidido, decirlo antes, con el número. Llevar la contraria eligiendo la opción con más confianza.
-- **Handoff** (Wilmer, 12 oct): el pase escribe `docs/handoff/AAAA-MM-DD-tema.md` con foco, en curso, descartado, espera a Wilmer y auditoría de sus decisiones contra el libro (skill `handoff`, se lee con Read; `docs/ARRANQUE-CHAT-NUEVO.md` paso 2b).
-- **Chats nuevos** (Wilmer, 12 oct): «que los próximos chat sean con opus», «dale con xhigh todo bien». `.claude/settings.json` fija model, effortLevel xhigh y `CLAUDE_CODE_EFFORT_LEVEL=xhigh`. No se cambia sin que Wilmer lo pida.
-- **Pase automático:** con más de 500 mil tokens, el hook `Stop` del latido frena una vez y manda abrir el chat nuevo; pasos en `docs/ARRANQUE-CHAT-NUEVO.md`. No frena mientras corran agentes.
-- **Publicar maquetas y páginas:** el publicador lee entero lo que publica; una maqueta (5 MB con la línea WEBP) la publica el agente que la armó; una página con capturas va con las imágenes como archivos aparte (`files`), nunca en base64, y el html por debajo de 200 KB.
-- **Nada que Wilmer no pidió** en páginas de opciones (error del 12 oct: una pregunta extra en la hoja del ingreso; se quitó).
-- **Prompts siempre en el chat, listos para copiar** (Wilmer: «soy vago y no voy al md»). **Resultados en resumen gráfico con caja para comentar cada cambio** (W37).
-- Modelos (W53): el más grande dirige; el grande construye lo pesado; el rápido lo programático y repetitivo que luego revisa el grande; la matemática nunca la construye el rápido. Regla 12: revisión independiente antes de entregar; cada prueba vista fallar.
-- Fechas con `TZ=America/Costa_Rica date`. La línea `const WEBP=` nunca se imprime (tampoco 60 caracteres: error del 12 oct). Ningún `.xlsx`. Sin nombres de modelos en archivos del repo. Push solo a la rama propia, nunca `main`.
+## Reglas
+- `CLAUDE.md` 1–12.
+- Push solo a `claude/tablero`. Nunca `main`, nunca `--force`.
+- Sin nombres de modelos en archivos.
+- La línea `const WEBP=` nunca se imprime. Ningún `.xlsx`.
+- Fechas con `TZ=America/Costa_Rica date`.
+- Español de Costa Rica con voseo y pocas palabras; «Cómo llegué aquí» corto.
+- **Preguntas:** en la ventanita, máximo 4, la recomendada primero.
+- **Prompts:** siempre en el chat, listos para copiar.
