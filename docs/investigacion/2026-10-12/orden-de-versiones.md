@@ -1,5 +1,7 @@
 # Orden y numeración de versiones, de la v7.60 a la beta (propuesta del chat de la app, 12 oct)
 
+**Aprobado por Wilmer el 12 oct («A»); pegado en el spec.**
+
 Paso 01 del mapa del tablero (`.scratch/rediseno-a-beta/issues/01-orden-de-versiones.md` en `claude/tablero`). Sale del alcance confirmado por Wilmer el 12 oct (`docs/tablero/alcance-beta.md` en `claude/tablero`), del spec de la app («Orden de construcción», después de v7.57) y del plan de Diseño §2 y §4 (`docs/investigacion/2026-10-12/plan-maquetas-a-app.md` en `claude/investigacion-finerd`). **Espera el sí de Wilmer.** Con su sí, se pega en el spec (regla 1) y el chat de Diseño corrige su plan. Versión 3: corrige lo que encontró `revisor-entrega` en la versión 1 (2006fbb) y en la 2 (f1944c6).
 
 ## El choque de la v7.61, resuelto por fecha

@@ -1249,6 +1249,8 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
 
 ### U. Para la beta: los cinco puntos de T7 y las horas (decidido por Wilmer, 6 oct)
 
+**Renumeración (Wilmer, 12 oct: «A», orden de `docs/investigacion/2026-10-12/orden-de-versiones.md`):** donde esta sección dice v7.61 (U3, U1 y el interruptor del respaldo) ahora es **v7.62**; v7.62 (U5) es **v7.67**; v7.63 (U6) es **v7.69**; v7.64 (U4) es **v7.74**. La tabla de «Orden de construcción» manda.
+
 **Decidido (Wilmer, 6 oct):** los cinco puntos de T7 se hacen **antes** de la beta («el beta lo quiero lanzar bien construido») y las horas pasan a ser la última pregunta de la bienvenida. Cada punto dice abajo lo que se decidió. Este bloque reemplaza el borrador con opciones (`docs/investigacion/2026-10-06/beta5/spec-borrador.md`) y lo de `docs/investigacion/2026-10-06/horas/opciones.md` que no es la opción B.
 **Base:** v7.56, más lo que v7.57 cambie de 6l T. Las claves y funciones de abajo se leyeron en v7.56 (`proto/l-cambiar`). Cada punto se vuelve a leer **contra la versión anterior a la suya** antes de construir, no contra v7.57: U2 se construye en v7.59 y U5 en v7.62, y en medio cambian claves y textos (v7.58 reescribe textos con D3, v7.59 toca `focus_done_b` con W1, v7.60 cambia cómo se leen los montos con M). Ya se sabe de v7.57: T6 A quita `shUntil()` y sus claves `r_*`, y T4d cambia Ajustes.
 **Informes:** `docs/investigacion/2026-10-06/beta5/` (p1–p5, cada uno con su escéptico, `critica.md`, `comprobado.md`, `revisor*.md`) y `docs/investigacion/2026-10-06/horas/opciones.md`. El guion que restaura el respaldo de v7.16 (`p13/prueba.py`) sigue en el scratchpad: se copia a `pruebas/` antes de usarlo.
@@ -1907,11 +1909,21 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 | **v7.58 · Textos** | Lo de 6l S planeado para esta versión (1 hoja, 9, D10, D3, D8, D7 frase, D6, 11/T7, D5). W4, W5, W6 y W8. En el spec: W3 y W7 | Nada |
 | **v7.59 · Matemática** | Lo de 6l S (8, pago a medias, D1, D7 fila), W1 y W2, y **U2** con su párrafo «Con 6l S», el saldo de inicio de cualquier mes (no solo el de hoy), `RATE_CAP_HASTA` y el caso nuevo de `mathcheck.py`; las pruebas que usan `pTotal`, `pInt` o `pay-confirm` se ponen al día en el mismo commit (U2, «Pruebas que se rompen») | El cuadro 5508 |
 | **v7.60 · M** | Montos con separador de miles mientras se escriben (6l M, ya decidido). Va antes de la beta para que nadie la vea cambiar a la mitad | — |
-| **v7.61 · No perder datos** | **U3** (tarjeta de instalar, tarjeta de copia, `bkAt` y `nudge`, `okFile`) y, de U1, el respaldo escondido **y apagado** con `SW_RESPALDO` (se va también `sy_install`; el motor no sube nada: U1, prueba 4b). En el mismo commit, las 19 pruebas que usan el respaldo encienden `window.HC_RESPALDO=true` (U1, «Pruebas que necesitan el respaldo encendido») | Los pasos de iOS (U3) |
-| **v7.62 · Ingreso sin día fijo** | **U5**: modo `free`, el enlace en la bienvenida, Ajustes, textos `_nf`, regla `NEW_KEYS`, .ics que cancela | Respuestas del barbero |
-| **v7.63 · Horas** | **U6**: la pregunta, el contador «de 4», los dos avisos, Ajustes en semana, `tip11`. Va después de U5 porque las notas del barbero usan `onbData.days` | — |
-| **v7.64 · Lista para la beta** | **U4**: «Contanos», `APP_V`, la guía y la encuesta al día, el plan de pruebas al día. Va de última porque la guía y la encuesta describen la app terminada | — |
-| **Ensayo** | Wilmer, en su iPhone, con la URL final de `beta`: el recorrido completo como persona nueva; `whatsapp://` y `wa.me` desde la app instalada. **Un Android prestado:** abrir desde WhatsApp, instalar y «Contanos» | Su tiempo y un Android |
+| **v7.61 · Tu plan** | Tu plan opción 1 (PM14 «a», 12 oct), la fecha quieta (`mathcheck.py` baja el saldo de lo pagado, con modelo independiente) y el empate solo con el ahorro (cierre de v7.60, puntos 6 a 9). El consejo «el mes en que terminás» se le muestra una vez con foto (N60-9). En commits propios: W23, «36%» en el paso 4 (N58-5: paso 4 y Tu plan; los otros esperan O10), W22 y lo que conteste en la tanda 2 de «Tu turno» | Spec de W22 y W23; N60-9; tanda 2 |
+| **v7.62 · No perder datos** | **U3** (tarjeta de instalar, tarjeta de copia, `bkAt` y `nudge`, `okFile`) y, de U1, el respaldo escondido **y apagado** con `SW_RESPALDO` (se va también `sy_install`; el motor no sube nada: U1, prueba 4b). En el mismo commit, las 19 pruebas que usan el respaldo encienden `window.HC_RESPALDO=true` (U1, «Pruebas que necesitan el respaldo encendido») | Los pasos de iOS (X4) y la prueba de WhatsApp (X2) |
+| **v7.63 · Piel** | Fase 1 del plan de Diseño (P7 a P17). El arte del rediseño (P40) entra en la versión abierta cuando llegue | P1 y P2 del plan de Diseño (spec 6m); el formato de montos (si pasa a «₡1.234.567,89», una de las decisiones de los dólares) |
+| **v7.64 · Pantallas** | Fase 1b (P18 a P24); Tu plan opción 1 pasa a la tarjeta nueva (C25); la dona (P39) se mide en el iPhone antes de tocarla | PM2 a PM5, PM7, PM11, PM15, W10, W11, W41 |
+| **v7.65 · Textos** | Fase 2 (P25 a P33), con la hoja «Ya pagué» (P33) | PM6, PM10, PM12, PM13, O10, T10 |
+| **v7.66 · Tu mes** | «Por día» (S1b, P34) y la hoja «Lo que te llega al mes» (H1, con PF5) | Spec de S1b; H1; O10 |
+| **v7.67 · Ingreso sin día fijo** | **U5** y el salario escolar (P35, PM9) | Respuestas del barbero (X3); PM9 |
+| **v7.68 · ¿Ya pagaste?** | La pregunta el día de pago (opción 1 del 6 oct). Si pregunta el día que vence cada deuda, puede adelantarse | Issue 03 del tablero |
+| **v7.69 · Horas** | **U6** | — |
+| **v7.70 · PRO** | PF1 a PF4 y la matemática del presupuesto (6k), con modelo independiente; si es grande, v7.70 y v7.71 | PF1 a PF4 (sobre todo PF2); si se parte de `app/presupuesto.html` |
+| **v7.72 · Bienvenida viva** | La casa con vecinos, cables, carrito y zaguate; después de U5 y U6, que también tocan la bienvenida | El arte de Wilmer (T1b, W14 a W16) |
+| **v7.73 · Dólares (flexible)** | X1 y deudas en dólares con el tipo de cambio del día. Si no están listos, se saltan sin atrasar la beta | Las 10 decisiones y los términos del BCCR |
+| **v7.74 · Lista para la beta** | **U4**: «Contanos», `APP_V`, la guía y la encuesta, el plan de pruebas al día | Todo lo de arriba |
+| Cualquier versión | Stickers 09, 13, 15 y 16 (`herramientas/integrar_stickers.py`) | Que Wilmer los genere |
+| **Ensayo** | Wilmer, en su iPhone, con la URL final de `beta`, de día y de noche: el recorrido completo como persona nueva; el inglés revisado por una persona (12 oct); `whatsapp://` y `wa.me` desde la app instalada. **Un Android prestado:** abrir desde WhatsApp, instalar y «Contanos» | Su tiempo y un Android |
 | **Beta** | 5 a 8 personas. Desde aquí, todo arreglo pasa por `beta-prueba` antes de `beta` | Su sí |
 
 **Por qué este orden**
@@ -1920,10 +1932,12 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 - No perder datos va antes que el ingreso: le toca a todos.
 - El ingreso va antes que las horas: la nota del barbero en la pregunta de horas necesita los días.
 - «Contanos», la guía y la encuesta van de últimas: describen la app terminada.
+- Tu plan y la fecha quieta (v7.61) van antes del rediseño: PM14 «a» (12 oct).
+- **Excepción:** los dólares cambian la matemática y van casi de últimos porque son flexibles (alcance de la beta, 12 oct). Si entran, el rediseño se revisa con montos en dólares; el formato de montos se decide antes de la piel (v7.63).
 
 **Antes de pasar cualquier cosa a `main`:** `BETA=false` (U4, prueba 2, sobre lo que va a `main`), mirar Usage en Netlify y revisar el diff de `netlify.toml`: el `noindex` de la beta está en el de `beta-prueba` y `beta` (U1, prueba 6), y no puede viajar a `main` (la página de producción saldría fuera de los buscadores).
 
-**Queda para después de la primera tanda:** el respaldo con los paquetes 3–4 y el abogado; la prueba con 5 parejas; la quincena y la semana con su propio día de pago; `payday:30` para todos al salir de la bienvenida; W11; los stickers que faltan; dominó o bolinchas; «setiembre» o «septiembre»; el presupuesto PRO.
+**Queda para después de la primera tanda** (al día el 12 oct con el alcance que confirmó Wilmer en el chat Tablero): el respaldo con los paquetes 3–4 y el abogado; la prueba con 5 parejas; la quincena y la semana con su propio día de pago; `payday:30` para todos al salir de la bienvenida; los otros 14 stickers y los de inglés; dominó o bolinchas; la letra del iPhone (W12 «b»); la app nativa; el pen test; cobrar. Ya no están aquí: W11 (entra con el rediseño), «septiembre» (W36 «a»: la app ya lo dice), el presupuesto PRO (entra, PF1–PF6) y la idea de colones y dólares (flexible).
 
 **Fecha que no se mueve:** la tasa «No la sé» se actualiza en enero de 2027. Desde v7.59, una prueba falla sola si pasa la fecha (`RATE_CAP_HASTA`). Si la beta sigue en enero, eso bloquea.
 
@@ -1932,7 +1946,7 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 #### Lo que no se pregunta más
 
 Decidido por Wilmer el 6 oct; no se vuelve a preguntar:
-- **Código de la beta:** sale del prototipo (v7.57 en adelante), sin el presupuesto PRO.
+- **Código de la beta:** sale del prototipo (v7.57 en adelante), sin el presupuesto PRO. **Cambió el 12 oct:** el PRO entra en la beta, rediseñado (PF1–PF6; Wilmer: «Entra»).
 - **Respaldo automático:** escondido en la beta; queda la copia en archivo con recordatorio.
 - **Bóveda:** por contexto, ya construida en `beta-prueba`; sin variable de Netlify.
 - **«Ya pagué» con el interés:** opción A, con `pay_int_over` corregido.
