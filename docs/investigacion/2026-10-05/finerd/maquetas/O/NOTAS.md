@@ -249,3 +249,64 @@ Se repitieron las capturas `o4-s1b-hoja-despues-dia/noche.jpg` con el cierre nue
 
 ### Skills (regla 11)
 No se cargó ninguno: no hubo página nueva, gráfico ni documento (las capturas son de la maqueta). `artifact-design` aplicaría solo al publicar la navegable, y no se publicó.
+
+## 11. La hoja del ingreso A (12 oct)
+
+Encargo: `docs/investigacion/2026-10-12/hoja-ingreso/A-sobre-O-brief.md`. Wilmer, 12 oct (libro H1): «Hoja del ingreso: A (cajitas y Cambiar) / Textos que salen: salen los dos»; «1 sí» a «twice a month», «2 sí» a las otras 9 frases y «3 dale» a aplicar A sobre la O de prueba. Las tres variantes y sus medidas: `hoja-ingreso/NOTAS.md`.
+
+**Base.** v7.57 (`proto/l-cambiar` @ 10ded26) sin la línea WEBP: md5 `fab0cd3a…`. Con el parche de §10 (commit 3b6f36d): la O cerrada, `cbee521a…`. Ediciones en `hoja-ingreso/guiones/ed_oa.py` (sale de `ed_ing.py`; exactas, cada texto una vez; se niega a correr si la base no es `cbee521a`). **Copia nueva: `index.sinwebp` md5 `b220cc92…`** (651 412 bytes; con WEBP, `3f089191…`). La línea WEBP no se imprimió: md5 `196524d9…` con su salto, igual que v7.57 y la O cerrada (una vez corrí `grep -c` sobre la navegable armada, que trae la línea: solo da el conteo, pero el encargo pide buscar solo en la copia sin WEBP). `sw.js` sin tocar (maqueta). Para volver a la O cerrada sin A: `git show 3b6f36d:docs/investigacion/2026-10-05/finerd/maquetas/O/index.html.patch` sobre v7.57 da `cbee521a`.
+
+### Qué cambió
+- **La hoja del ingreso es A en toda la navegable.** `shSetField('sal')` abre siempre `shIng()`: cuatro cajitas 2 × 2 (Cada mes, Día de pago, Aguinaldo, Salario escolar), la línea de la quincena, la sugerencia del aguinaldo en tres filas y «Cambiar» arriba a la derecha, que abre los cuatro campos (día de pago y aguinaldo en una fila de dos). «Guardar» vuelve a las cajitas con el dato nuevo; «Atrás» con un cambio pregunta «¿Salir sin guardar?». Entradas comprobadas tocándolas: la cajita «Hasta que te paguen» y la fila «Te llega al mes» de Tu plata, la fila de la página de Ajustes y el paso «Tu aguinaldo» de Hoy (reloj en noviembre, sin aguinaldo anotado).
+- **Solo A.** Sin el selector `INGV` ni `?ingv=`, sin el código de B y C (`shIngF`, `ing-f`, `ingDraft`, el arreglo de foco) ni su CSS (`.ing-hero`, `.ing-list`, la tercera cajita ancha). Separarlas costó poco: se escribió A sola. El código de la hoja de hoy (la rama de `shSetField` con `sal_hint` y `salExtra()`, `setDirty`, `set-save`) queda en el archivo, sin camino que llegue a él con 'sal': `salExtra` y `setSave` están en la medida «intactas».
+- **Textos:** las 10 claves `ing_` de `hoja-ingreso/NOTAS.md` §5, con `ing_quin` en inglés «If you are paid twice a month, add both.». 1023 → 1033 claves en cada idioma, mismos `{marcadores}`. Salen de la hoja (las claves siguen en el diccionario; no se borró nada): «Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio…» (`sal_hint`, spec l.513), «Diciembre también es para vivir.» (el final de `agui_plan`, la frase de la sugerencia de la hoja de hoy; spec l.554) y «Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés.» (`agui_sub`).
+- **`ob_h3note` en inglés:** «If you are paid twice a month, add both. If it changes, use a slow month.» (la quincena son 24 pagos al año; «every two weeks» son 26). Solo el inglés; el español no cambia. **Pero no es lo que se ve: ver «Choque con el encargo».**
+- **La cuenta no cambia:** `simulate`, `freeCash`, `paydays`, `weekAmount`, `dayAmount`, `aguiPlan`, `fundGoal`, `targetDebt`, `monthParts`, `setSave`, `salExtra`, `daysToPay` y `plan` tienen el mismo código que en la O cerrada (medida «intactas»).
+
+### Choque con el encargo (paré en ese punto)
+La bienvenida de la O y de la navegable **no muestra `ob_h3note`**: con `body.menos-texto` (la O lo trae y la barra lo pone), `pt('ob_h3note')` usa `px_ob_h3note`, que en inglés dice «Paid every two weeks: add both. If it changes, use a slow month.». Comprobado en Chromium con la copia nueva: en inglés, `pt('ob_h3note')` da ese texto; sin `menos-texto`, da el nuevo. El cambio pedido está hecho, pero el «every two weeks» que se ve en la bienvenida sigue. No toqué `px_ob_h3note` (sería un texto que Wilmer no aprobó). Propuesta, para que la apruebe Wilmer: «Paid twice a month: add both. If it changes, use a slow month.». `sal_hint` en inglés también dice «every two weeks», pero ya no se ve (era de la hoja de hoy).
+
+### Medidas nuevas (`hoja-ingreso/guiones/oa_medir.py` y `oa_humo.py`; Chromium, reloj fijo 2026-10-05 15:00; cada una vista fallar con `--romper`)
+| Medida | Resultado | La vi fallar así |
+|---|---|---|
+| desbordes: A y A abierta × base y estrés (8 cifras, día 31, nombre largo) × 320/360/384/390/414 × día y noche × es y en; nada fuera, sin scroll de lado, letra ≥ 14 px, botones y campos ≥ 44 px, nada fuera de su cajita, «Cambiar» de 44 × 44 sin pisar el título ni las cajitas | 80 de 80 | número de 70 px, letra de 11 px, «Cambiar» de 26 px, montos corridos: 80 de 80 fallan |
+| consola: sin errores en las 20 páginas | 20 de 20 | se borra `ing_esc_when`: «i18n missing» en 20 de 20 |
+| menos: A con menos caracteres y palabras que la hoja de hoy y con 3 o más cajitas (es y en) | 2 de 2 (es 223 contra 356 caracteres, 49 contra 83 palabras; en 234 contra 346, 47 contra 75; 5 cajas) | la hoja de hoy contra sí misma: 2 de 2 |
+| valores: monto, día, aguinaldo, salario escolar y la sugerencia iguales a la hoja de hoy de la O cerrada; 7 ejemplos × 3 datos × es y en | 42 de 42 | día + 1, aguinaldo + ₡1,000, «Para vos» + 1: 42 de 42 |
+| guardar: lo mismo guardado en la hoja de hoy y en A deja los mismos datos y cuentas (lo que te queda, por semana, por día, próximo pago, sugerencia); «1.234.567», «₡700,000», día «15,5»; 3 ejemplos | 3 de 3 | el monto + 1 al guardar: 3 de 3 |
+| flujo: «Cambiar» abre los 4 campos y «Atrás» vuelve; con un cambio pregunta; «Salir» vuelve sin guardar; «Guardar» vuelve a las cajitas con el dato nuevo; las 4 entradas reales abren A | 8 de 8 | «Atrás» y «Guardar» que cierran la hoja; las entradas en la O cerrada (abren la hoja de hoy): 8 de 8 |
+| flechitas (adaptada: A no tiene): ninguna «›», las cajitas no son botones y «Cambiar» termina en el borde derecho de las cajitas (± 1 px), 5 anchos | 5 de 5 | «Cambiar» corrido 12 px y una «›» en cada cajita: 5 de 5 |
+| diccionario: 1033 claves en cada idioma (O cerrada + 10), las 10 con los mismos `{marcadores}`, ninguna vacía, todas usadas; `ing_quin` y `ob_h3note` en inglés con «twice a month», el español igual | 3 de 3 | una clave borrada, un marcador cambiado, «every two weeks» de vuelta y una clave sin uso: 3 de 3 |
+| intactas: las 13 funciones de la cuenta | 1 de 1 | `freeCash` cambiada: falla |
+| soloA (nueva): nada de B, C ni del selector; `shSetField('sal')` va siempre a A | 2 de 2 | la copia de las tres variantes del 9 oct: 2 de 2 |
+| humo (nueva, ESTADO §7b del 9 oct): la navegable envuelta como en el visor; en Hoy, Deudas, Tu plata, Progreso, la página de Ajustes y la bienvenida toca cada botón con `data-action` que se ve y, en lo que se abre (hoja o pantalla), cada botón otra vez; falla con un error de página o de consola, o con «undefined», «NaN», «[object Object]» o un `{marcador}` visible | Chromium 390, es y en: 1988 toques, 108 hojas distintas (las dos lenguas), 18 pantallas, 0 fallas (49 min). WebKit 390, es: 994 toques, 63 hojas, 0 fallas | ¿Y si…? que revienta y la cajita «Salario escolar» de A con «undefined» (Chromium, es): 26 fallas, las dos encontradas (¿Y si…? desde Deudas y sus pantallas; A desde Tu plata, Ajustes y Hoy) |
+
+Capturas a 390, JPG 80, 780 px, miradas una por una: `hoja-ingreso/imagenes/oa-a-dia.jpg`, `oa-a-noche.jpg`, `oa-a-cambiar.jpg` (A abierta con «Cambiar») y `oa-a-ingles.jpg` (la quincena en inglés). Las de día y de noche dan los mismos píxeles que `ing-a-dia.jpg` y `ing-a-noche.jpg`, las que vio Wilmer (ningún píxel difiere en más de 24 de 255: ruido de JPG); la abierta, igual salvo 2 px arriba, donde asoma la pantalla de atrás (ahora dice «Por día»).
+
+### Medidas viejas de la O, sin cambiarlas, sobre la O con A
+Se corrieron en dos raíces armadas con enlaces (`hoja-ingreso/guiones/oa_viejas.sh`): `o-raiz` (maq-O = la O cerrada) y `oa-raiz` (maq-O = la O con A), cada una con su copia de `pub/`. Se compararon las salidas archivo por archivo:
+- **Iguales byte a byte:** `o-desbordes` (360 casos, 0 fallas, consola limpia; el caso «ingreso» ahora abre A y su JSON es igual), `o-gap` (64 cajitas, 11 px), `o2-medidas` (1 a 4 pasan), `o2-recorrido` (diseño igual a la referencia; marco con las dos piezas), `o3-duplicadas` (72 casos, 0 fallas: las funciones nuevas no repiten nombres), `o3-subrayado` (96 pasos, 0 con raya), `o3-barra`, `o3-medidas`, `o4-medidas` (13 secciones, 0 fallas, mismos casos), `o4-pordia` (11 de 11 iguales), `o4-etiqueta` (48 pasos, 24 de 24 con etiqueta, 0 fallas).
+- **Iguales salvo la ruta o el peso:** `o4-panel` 2 de 2; `probar_O.py` 87 de 87 (Chromium 320, 360, 384, 390 y 414 de día y de noche; WebKit 390). Cambia el peso de `index.html`: 5 557 269 → 5 563 229 bytes (total 5,98 MiB).
+- **Cambia por A: `o-func.py`.** La versión de §10 pasa 87 de 87 en la O cerrada; en la O con A falla «1b «Hasta que te paguen ›» abre la hoja del ingreso, con aguinaldo y salario escolar» (busca los campos a la vista) y se corta en el paso siguiente (espera `#sAgui` para escribir: en A los campos salen con «Cambiar»). **Ajustada en el repo:** «1b» pide las cajitas «Aguinaldo» y «Salario escolar» y «Cambiar»; nueva «1b «Cambiar» abre los campos de aguinaldo y salario escolar»; «7c guardar» toca «Guardar» de A y espera que la hoja vuelva a las cajitas (antes esperaba que se cerrara: duda 6 de `hoja-ingreso`). Ajustada: **88 de 88 en la O con A** y **86 de 88 en la O cerrada** (fallan las dos que cambiaron: vista fallar). Las otras 86 dan lo mismo que antes.
+
+### Navegable (sin publicar)
+`armar_pub.py` corrido desde `$SP/oa/oa-raiz/maq-O-pub-guiones/` (maq-O → maq-OA) → `$SP/oa/maq-O-pub/` (index 5 563 229 bytes, md5 `c499fdd1…`; `stk/`, `icons/`; 5,98 MiB). `probar_O.py` 87 de 87, Chromium y WebKit. **WebKit no estaba en el contenedor: lo instalé** (`playwright install webkit` → `/opt/pw-browsers/webkit-2359`, y `playwright install-deps webkit`, que instala librerías con apt). Cuando la coordinación diga, va al enlace de prueba de la O (GqTeETmv…), nunca al de Wilmer.
+
+### Parche
+`index.html.patch` regenerado con `pub/guiones/parche-O.sh` (de v7.57 sin WEBP a la O con A): **54 bloques, 283 928 bytes, md5 `ab541140…`**. Comprobado desde el archivo del repo: `patch --dry-run` limpio; `patch` + `cmp` da la copia exacta (`b220cc92`); sobre `maq-v757/app/index.html` con la línea WEBP da exactamente `maq-OA/app/index.html` (`3f089191`); la línea WEBP sigue en `196524d9`. `(?<`: 0 en el parche y en la copia. Los 7 bloques `:root` iguales a v7.57 y las mismas 70 variables; el CSS nuevo usa solo `--muted`, `--t-rotulo` y `--t-lectura`.
+
+### Dudas
+1. **`px_ob_h3note`** (arriba): el «every two weeks» de la bienvenida en inglés sigue visible. Falta el sí a un texto.
+2. **Regla 1:** Wilmer eligió que los dos textos salgan de la hoja; en la app, el spec l.513 y l.554 cambian antes que el código. No toqué el spec (no estaba en el encargo; esto es la maqueta).
+3. **«arrives in December»** parte en dos líneas a 390 en la cajita del aguinaldo; las dos cajitas de esa fila crecen igual y nada se sale (desbordes 80 de 80). En español va en una línea.
+4. Siguen para A las dudas 4, 5, 6, 8 y 9 de `hoja-ingreso/NOTAS.md` §6 (día 31 en un mes de 30, sin deudas no sale la fila «A …», «Guardar» ya no cierra, una columna debajo de 360, capturas sin el tope de alto). En el campo abierto el monto sale sin comas («1450000»), igual que la hoja de hoy.
+5. **Este parche reemplaza al de la O cerrada.** Quien rearme la O desde el repo ahora obtiene la O con A; la O cerrada sin A sale de 3b6f36d.
+6. Las medidas nuevas las diseñó el mismo que hizo el cambio y **la revisión independiente (regla 12, `revisor-entrega`) no se corrió**: desde este agente no se puede lanzar otro. Queda para el director.
+
+**No comprobado en: iPhone, Safari de iOS, visor de claude.ai.** Tampoco con lector de pantalla.
+
+### Archivos que cambian en el repo
+`maquetas/O/index.html.patch`, esta sección, `pub/guiones/o-func.py` (ajustada, arriba); en `2026-10-12/hoja-ingreso/`: `NOTAS.md` §10, `guiones/ed_oa.py`, `oa_comun.py`, `oa_medir.py`, `oa_humo.py`, `oa_capturas.py`, `oa_viejas.sh` (nuevos) e `imagenes/oa-a-*.jpg` (4).
+
+### Skills (regla 11)
+No se cargó ninguno: no hubo página nueva, gráfico ni documento. `artifact-design` aplica al publicar la navegable, y no se publicó.
