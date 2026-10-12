@@ -1,6 +1,6 @@
 # Cierre del 12 oct (respuestas de Wilmer del 9 y 10 oct) sobre la maqueta O. Ediciones exactas: cada texto a reemplazar aparece una sola vez (o las veces dichas).
 # Parte siempre de maq-O/index.sinwebp.O3.html (la maqueta O del 9 oct, md5 5dd3fea8…; sin la línea const WEBP=) y escribe maq-O/index.sinwebp.html,
-# así se puede repetir. Después: guiones/armar_app.py (o el armar_app.py de la raíz de trabajo, que además comprueba el md5 843b34cf de la línea) pone la línea WEBP
+# así se puede repetir. Revisión del 12 oct: px_day_close con las dos primeras frases de la captura de S1b; ct_mn1n_b también «por día». Después: guiones/armar_app.py (o el armar_app.py de la raíz de trabajo, que además comprueba el md5 843b34cf de la línea) pone la línea WEBP
 # justo después de «const ART={». No imprime nunca la línea WEBP. Lee también maq-v757/index.sinwebp.html (la hoja «Ya pagué» de la v7.57 para W6). No abre ningún .xlsx.
 import os, sys, hashlib
 SP = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -16,8 +16,8 @@ def rep(old, new, n=1):
     s = s.replace(old, new)
 
 # ---------------------------------------------------------------- textos nuevos (es y en): mismas claves y mismos {marcadores}
-ES = '''px_to_set_aside:"Por apartar", px_day_eb:"Por día", px_day_sub:"del mes, parejo", px_day_sheet:"Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente.", px_day_days:"Entre {n} días, de un pago al siguiente", px_day_per:"{amount} por día", px_day_round:"Redondeado", px_day_close:"Si un día gastás más, a los otros les toca menos.", '''
-EN = '''px_to_set_aside:"To set aside", px_day_eb:"Per day", px_day_sub:"of the month, evenly", px_day_sheet:"What you have left this month, split evenly over the days from one payday to the next.", px_day_days:"Over {n} days, payday to payday", px_day_per:"{amount} a day", px_day_round:"Rounded", px_day_close:"If you spend more one day, the others get less.", '''
+ES = '''px_to_set_aside:"Por apartar", px_day_eb:"Por día", px_day_sub:"del mes, parejo", px_day_sheet:"Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente.", px_day_days:"Entre {n} días, de un pago al siguiente", px_day_per:"{amount} por día", px_day_round:"Redondeado", px_day_close:"Es un reparto parejo, no lo que tenés hoy. Si un día gastás más, a los otros les toca menos.", '''
+EN = '''px_to_set_aside:"To set aside", px_day_eb:"Per day", px_day_sub:"of the month, evenly", px_day_sheet:"What you have left this month, split evenly over the days from one payday to the next.", px_day_days:"Over {n} days, payday to payday", px_day_per:"{amount} a day", px_day_round:"Rounded", px_day_close:"This is an even split, not what you have today. If you spend more one day, the others get less.", '''
 rep('px_yv_start:"Si empezás hoy de cero', ES + 'px_yv_start:"Si empezás hoy de cero')
 rep('px_yv_start:"If you start from zero', EN + 'px_yv_start:"If you start from zero')
 
@@ -44,6 +44,9 @@ rep("function shWeek(){const free=freeCash(),wk=weekAmount();openSheet(`<span cl
 # el primer consejo del recorrido de Tu plata hablaba de «cuánto es por semana»: ahora la cajita dice por día (texto cambiado por S1b: lo aprueba Wilmer)
 rep('ct_mn1_b:"Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por semana.', 'ct_mn1_b:"Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día.')
 rep('ct_mn1_b:"It is what is left of the month for what is not in your essentials, and how much that is per week.', 'ct_mn1_b:"It is what is left of the month for what is not in your essentials, and how much that is per day.')
+# el mismo consejo cuando falta lo básico (ct_mn1n_b) también decía «por semana» (revisión del 12 oct; texto cambiado por S1b: lo aprueba Wilmer)
+rep('ct_mn1n_b:"Anotá lo básico y te decimos cuánto te queda del mes y por semana.', 'ct_mn1n_b:"Anotá lo básico y te decimos cuánto te queda del mes y por día.')
+rep('ct_mn1n_b:"Add your essentials and we will tell you what is left of the month and per week.', 'ct_mn1n_b:"Add your essentials and we will tell you what is left of the month and per day.')
 
 # ---------------------------------------------------------------- 5. W23 (Wilmer, 10 oct: «maqueta, la raya se va con la etiqueta»): el monto de «Tu plan» lleva la etiqueta «Esto pagás al mes» (forma D, como la v7.60) y nunca raya, fondo ni crecimiento
 rep("function tourRs(){let v='';try{v=localStorage.getItem('homecoming.proto.resalte')||'';}catch(e){}v=String(v).trim().toUpperCase();return /^[A-E]$/.test(v)?v:'A';}",

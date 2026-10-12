@@ -77,8 +77,8 @@ J_DUO = """()=>{const b=document.querySelector('#wkMini'),d=document.querySelect
  b.querySelectorAll('.eyebrow,.num,.sub').forEach(e=>{if(!e.textContent.trim())return;const er=e.getBoundingClientRect();if(e.scrollWidth>e.clientWidth+1)o.clip.push(e.className+' ancho');if(er.right>r.right-1||er.left<r.left+1||er.bottom>r.bottom-1)o.clip.push(e.className+' fuera');if(parseFloat(getComputedStyle(e).fontSize)<14)o.clip.push(e.className+' <14px');});
  o.t=['.eyebrow','.num','.sub'].map(s=>(b.querySelector(s)||{}).textContent.trim());o.page=document.documentElement.scrollWidth;return o}"""
 async def s1b(b):
-    TX = {'es': ('Por día', 'del mes, parejo', 'Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente.', 'Entre 30 días, de un pago al siguiente', 'Redondeado', 'Si un día gastás más, a los otros les toca menos.', 'unos ₡1,300', '₡1,376 por día'),
-          'en': ('Per day', 'of the month, evenly', 'What you have left this month, split evenly over the days from one payday to the next.', 'Over 30 days, payday to payday', 'Rounded', 'If you spend more one day, the others get less.', 'about ₡1,300', '₡1,376 a day')}
+    TX = {'es': ('Por día', 'del mes, parejo', 'Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente.', 'Entre 30 días, de un pago al siguiente', 'Redondeado', 'Es un reparto parejo, no lo que tenés hoy. Si un día gastás más, a los otros les toca menos.', 'unos ₡1,300', '₡1,376 por día'),
+          'en': ('Per day', 'of the month, evenly', 'What you have left this month, split evenly over the days from one payday to the next.', 'Over 30 days, payday to payday', 'Rounded', 'This is an even split, not what you have today. If you spend more one day, the others get less.', 'about ₡1,300', '₡1,376 a day')}
     for W in ANCHOS:
         for tema in ('light', 'dark'):
             for lang in ('es', 'en'):
@@ -93,6 +93,8 @@ async def s1b(b):
                     caso('s1b-hoja', {lang: h})
                     if h['h'] != eb or h['body'] != [body, cierre] or len(h['rows']) != 3 or h['rows'][1] != [fila, pdia] or h['rows'][2] != [red, caja]: falla(f's1b hoja {lang}: {h}')
                     txt = ' '.join(h['body'])
+                    tour = await pg.evaluate("[t('ct_mn1_b'),t('ct_mn1n_b')]")   # los dos consejos 1 del recorrido de Tu plata (con y sin lo básico) ya no dicen «por semana»
+                    if any(re.search(r'semana|week', x, re.I) for x in tour): falla(f's1b recorrido {lang}: {tour}')
                     if re.search(r'no ve lo que gastás|can.t see what you spend|hacia abajo|rounded down', txt, re.I): falla(f's1b hoja {lang}: frase que no va: {txt}')
                 caso('s1b', {'W': W, 'tema': tema, 'lang': lang, 'caja': r['t']})
                 await ctx.close()
