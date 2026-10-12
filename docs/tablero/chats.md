@@ -10,8 +10,7 @@ Lo lleva el chat «Homecoming · Tablero». Fuente: `list_sessions` (`mine: true
 |---|---|---|---|
 | **Homecoming · Tablero (empezá aquí)** · `session_01U7gk2sY5HVFB3jrAtVLZxP` (desde el 12 oct, 2:51 p. m.) | `claude/tablero` | El mapa hacia la beta (wayfinder), este registro, la página liviana y la noche. | La app, las maquetas, el libro, el spec, `proto/*`, `beta-prueba`, `main`. No decide ni construye. |
 | **Homecoming · Diseño** · `session_01JHfGst4AfQhV7TDpv7DL6y` (desde el 12 oct, 12:40 p. m.) | `claude/investigacion-finerd` | Maquetas, páginas de decisión, investigación, el libro `docs/DECISIONES.md`, los prompts del arte. | `app/`, el spec, `proto/*`, `beta-prueba`. Lee `proto/l-cambiar` como base de la maqueta O; no escribe ahí. |
-| **Homecoming · app · desde el 12 oct (noche)** · `session_01BRFfcjcRxf33B8VtmW71o2` (desde el 12 oct, 2:50 p. m.; sin etiquetas todavía) | `claude/dreamy-faraday-wt46rh`, `proto/*`, `beta-prueba` y `beta` (Netlify) | Código, spec, versiones, subir a Netlify, su propia página de preguntas. Pase: `docs/handoff/2026-10-12-app-noche.md` de su rama. | Las maquetas, el libro, las páginas de decisión de Diseño. |
-| **Homecoming · App** · `session_01LhMkepjuwvJXwMSKtTcKAN` (el anterior; 525 mil tokens) | la misma | Cerró con el pase de las 2:50 p. m. Puede tener corriendo el agente del cierre de la v7.60b (pase de App, punto 1): no se archiva hasta que App diga que terminó. | — |
+| **Homecoming · app · desde el 12 oct (noche)** · `session_01BRFfcjcRxf33B8VtmW71o2` (desde el 12 oct, 2:50 p. m.; etiqueta `hc-activo`) | `claude/dreamy-faraday-wt46rh`, `proto/*`, `beta-prueba` y `beta` (Netlify) | Código, spec, versiones, subir a Netlify, su propia página de preguntas. Pase: `docs/handoff/2026-10-12-app-noche.md` de su rama. | Las maquetas, el libro, las páginas de decisión de Diseño. |
 | **Dudas de Claude Code (Wilmer)** · `session_014y3JaA7i1seqDi6nAXTXJW` | ninguna (sin repositorio) | Las dudas de Wilmer sobre Claude Code y la app de Claude. Pidió «un proyecto aparte» el 12 oct; desde aquí solo se pueden abrir chats, así que es un chat. | Homecoming. |
 
 - Qué está haciendo cada uno hoy: su memoria corta (`git show origin/<rama>:docs/MEMORIA-CORTA.md`). Este registro no la copia.
@@ -50,6 +49,9 @@ Los chats archivados publicaron 20 enlaces en total (lista en `get_session` de c
 | Chat | Qué espera |
 |---|---|
 | Un chat que no es de Homecoming · `session_01WavBqnKfpjFNJYJx2uXqci` | Wilmer dijo «archivarlos». El sistema de permisos frenó el archivo; no lo reintento sin que Wilmer lo diga. Lo puede archivar él desde la app. |
+
+## Archivado el 12 oct por App
+- «Homecoming · App - VIEJO» (`session_01LhMkepjuwvJXwMSKtTcKAN`), con el sí de Wilmer («sí, cerralo cuando suba el informe»), después de subir el cierre de la v7.60 (`proto/v760` @ de7990f). Fuente: aviso A004 de App.
 
 ## Archivados el 12 oct por Tablero
 - «Homecoming · viejo · tablero 12 oct, tarde (cerrado)» (`session_01GnBdPktucBwWWrWjBMCbDv`), poco antes de las 3 p. m. (hora sin medir), por el chat Tablero que lo siguió. Pase: `docs/handoff/2026-10-12-tablero-tarde.md`. Al archivarlo decía «idle» y su pase, «Nada corriendo. Todo en git».

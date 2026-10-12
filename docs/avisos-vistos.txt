@@ -1,3 +1,4 @@
 # Códigos de avisos de otros chats que el chat Tablero ya leyó (uno por línea).
 D001
 D002
+A004

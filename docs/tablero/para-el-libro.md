@@ -53,3 +53,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 ## 12 oct 2026, 3:10 a 3:20 p. m. · el aviso del servidor y la regla de avisos (chat Tablero)
 - **El aviso del servidor (PF2).** Tablero encontró que la página de opciones del PRO no ofrecía la ruta con servidor del research. Wilmer, ~3:10 p. m.: «dale, avisale a Diseño lo del servidor ya». Tablero no tenía canal directo; Wilmer pegó el aviso en Diseño (`docs/tablero/prompts/aviso-diseno-servidor.md`). Diseño lo recibió (aviso D001): la página lleva la pregunta 2c «¿Cómo llega el gasto?».
 - **La regla de avisos.** Wilmer, ~3:20 p. m., pegó aquí la regla para todos los chats: «necesito que se hablen entre sí». Cada decisión suya llega a los chats que toca sin que él copie mensajes. Ya está en el libro (TB, Diseño 9de4bf0 y a25be1d).
+
+## 12 oct 2026, 3:25 p. m. · quién construye (chat Tablero)
+- Wilmer preguntó «sheesh, por que Opus construye aquí y no sonnet? se suponía que en eso habíamos quedado o fue decisión ejecutiva?». Tablero: fue decisión suya sin decírselo; los dos agentes (kanban y buzón) heredaron el modelo del chat.
+- Wilmer, 3:25 p. m.: «no no termina así como está por que sería desperdiciar recursos, pero siempre recuerda eso que te dije, sonnet construye, opus revisa, no quiero estar gastando de forma innecesaria». Es W53 dicho otra vez, más corto.

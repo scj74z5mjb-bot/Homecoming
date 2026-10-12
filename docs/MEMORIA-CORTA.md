@@ -12,12 +12,13 @@
 - **Una sola fuente por cosa:** las decisiones van en el libro y el producto en el spec. El tablero señala con códigos y enlaces; no copia.
 
 ## Dónde estamos (12 oct, 3:05 p. m.; chat `session_01U7gk2sY5HVFB3jrAtVLZxP`)
-- **Mapa:** 27 pasos en `.scratch/rediseno-a-beta/`, arreglados con la segunda revisión (cc0e0fa). Prueba: `python3 .scratch/rediseno-a-beta/cobertura.py` (cada fila abierta del libro y cada pendiente tiene paso). En tercera revisión (`revisor-entrega`). Recién con «se entrega» se le muestra a Wilmer.
+- **Mapa:** 28 pasos en `.scratch/rediseno-a-beta/`. Tercera revisión: «se entrega» (`docs/tablero/revisiones/2026-10-12-mapa-3.md`); sus arreglos, de 133cf9b a ec34fba. Prueba: `python3 .scratch/rediseno-a-beta/cobertura.py` (piso mecánico: el código aparece en algún paso; no mira versiones ni el paso correcto). Se le mostró a Wilmer en resumen el 12 oct, ~3:30 p. m.
+- **Regla de Wilmer (12 oct): «necesito que se hablen entre sí».** Cada decisión suya: `para-el-libro.md` + aviso en `docs/avisos.md` (al menos «para: Diseño») + commit y push, en el mismo turno. Al empezar y antes de cerrar algo, leer los avisos de las otras ramas. Leídos: D001, D002, A004. Escritos: T003 a T007.
+- **Modelos (Wilmer, 12 oct, 3:25 p. m.): «sonnet construye, opus revisa, no quiero estar gastando de forma innecesaria».** Cada agente que construye se lanza con `model: "sonnet"`, y se le dice a Wilmer el modelo al lanzarlo. Opus solo revisa. El kanban y el buzón se lanzaron con Opus por herencia sin decírselo; Wilmer dijo que terminen así.
 - **Buzón de avisos:** hook `.claude/hooks/avisos.sh`, avisos en `docs/avisos.md`. Un agente arregla lo de `docs/tablero/revisiones/2026-10-12-buzon.md`; después, revisor y el pedido de `docs/tablero/prompts/instalar-avisos.md` para Wilmer, en el chat.
-- **Avisos por escribir cuando el buzón esté:** a Diseño, la página del PRO no ofrece la ruta con servidor de PF2 (INFORME §4b; decisión de Wilmer) y la parte del inglés de PM12 ya está decidida (Marco, paso 10); a App, «every two weeks» sigue en `ob_h3note` y `sal_hint` de la v7.60 (libro H1, «Paid twice a month…» aprobada a las 2:50 p. m.) y PF6 solo contesta C18, no C19.
 - **Kanban:** encargo en `docs/tablero/kanban/ENCARGO-constructor.md` (3c4a64c); lo construye un agente sobre la página «Tu turno» de App. Después: `revisor-entrega`, publicar en un enlace nuevo, sembrar `meta` y las tarjetas de Tablero, y darle a App y Diseño la URL y `FORMATO.md`.
 - **Falta:** la noche (encargo, paso 4): `docs/tablero/NOCHE.md` y el Routine, cuando el kanban tenga URL.
-- **Chats:** App se pasó a `session_01BRFfcjcRxf33B8VtmW71o2` (2:50 p. m.); el App anterior (`session_01LhMkep…`) sigue abierto, quizá con el agente del cierre de la v7.60b: no se archiva hasta que App diga. Tablero anterior archivado.
+- **Chats:** App es «Homecoming · app · desde el 12 oct (noche)» (`session_01BRFfcjcRxf33B8VtmW71o2`); el viejo lo archivó App con el sí de Wilmer (aviso A004). La v7.60 está cerrada en `proto/v760` @ de7990f, en revisión antes de `beta-prueba`. Tablero anterior archivado.
 - **Wilmer (12 oct):** revisar lo que hacen App y Diseño antes de cada tanda de preguntas, «para cuando armes tu decisión, estén en la misma página».
 
 ## Lo que quedó de la rama de diseño
