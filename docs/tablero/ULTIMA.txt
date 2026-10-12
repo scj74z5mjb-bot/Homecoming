@@ -1,0 +1,16 @@
+# Último commit visto de cada rama (lo pone al día cada noche). 2026-10-12 15:44
+claude/dreamy-faraday-wt46rh 1b8d505
+claude/investigacion-finerd 753e4d3
+claude/tablero a42ebce
+beta-prueba d525276
+proto/anillo fbb7d2e
+proto/l-cambiar 10ded26
+proto/r-tumes 65c65bb
+proto/t-txt 22965fc
+proto/t-ui 81e7d02
+proto/tour 7989cb7
+proto/union 2267834
+proto/v756 ff48a15
+proto/v758 15b76bc
+proto/v759 46f5f1d
+proto/v760 de7990f
