@@ -11,3 +11,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
   - «Cloud vs local» se archivó. El sistema de permisos frenó «Análisis de stocks WDAY».
   - Se abrió el chat «Dudas de Claude Code (Wilmer)», sin repositorio.
 - **Etiquetas.** Wilmer: «siempre veo lo que dicen los chats». Él ve los títulos. El orden va en los títulos y en archivar.
+
+## 12 oct 2026, mediodía · destino del mapa (paso 2, grilling, tanda 1)
+- **Destino y PM1 «a».** Pregunta: «¿Así termina el mapa? La beta abre cuando el rediseño (maquetas N y O, el plan de 43 puntos) y lo ya planeado (no perder datos, ingreso sin día fijo, horas, «Contanos») están en la app, pulidos, vistos por vos en tu iPhone y con el ensayo hecho. Eso contesta también PM1: el rediseño va antes de la beta.» Wilmer: «Sí, así (Recomendado)». Para el libro: **PM1 «a»** (el rediseño entra antes de abrir la beta).
+- **Alcance.** Pregunta: ¿qué tan grande es la beta?; hoy no están en el plan: el PRO, la bienvenida viva, «¿Ya pagaste?», los 18 stickers que faltan, la letra del iPhone, conectar otro teléfono y la app nativa. Wilmer: «Agregar algunas». Se le pregunta cuáles, una por una.
+- **Pulido.** Propuesta: cada pantalla vista en su iPhone de día y de noche; ningún texto en español sin su visto bueno; pruebas en verde y revisores sin bloqueos; el ensayo completo y un Android prestado. Wilmer: «Más el inglés revisado» (las cuatro y, además, una persona revisa el inglés antes de abrir).
+- **Fecha.** Wilmer: «voy con opción 1, pero gustaría tenerla a fin de mes, si hay que moverla, todo bien». Opción 1: la fecha se propone con su cuenta cuando el mapa esté trazado. Meta blanda: 31 oct 2026.
