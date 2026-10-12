@@ -23,3 +23,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - **Deudas en dólares con el tipo de cambio del BCCR del día** (X1 y `docs/propuestas/2026-10-02-colones-dolares.md`). Wilmer: «Sí, entra». Se le recomendó «después de la beta» (cambia la matemática de todo y pide servidor con el token del BCCR). Para el libro: la idea de colones y dólares deja de ser «sin decidir»: entra en la beta.
 - **Bienvenida viva** (casa con vecinos, cables, carrito, zaguate; arte nuevo de Wilmer y T1b). Wilmer: «Sí, entra». Se le recomendó «después de la beta».
 - **Los 18 stickers que faltan.** Wilmer: «dame unos cuantos mas para poder pedirlos a Astar». Leído como: entran algunos más en la beta; él los genera con Astra y pide los prompts.
+
+## 12 oct 2026, tarde · alcance de la beta (paso 2, grilling, tanda 3)
+- **Stickers para la beta:** 09 PRIMER AHORRO, 13 PLATA EXTRA, 15 8 HORAS y 16 1 SEMANA. Wilmer: «Esos 4 (Recomendado)». Los genera él con Astra; el prompt va en el chat.
+- **La letra del iPhone (W12 «b»).** Wilmer: «Después de la beta (Recomendado)».
+- **PRO, conectar otro teléfono y app nativa.** Pregunta: «siguen fuera de la beta, ¿cierto?». Wilmer: «el pro y el presupuesto creo que es algo bueno de medir, quisiera aunque sea meter el presupuesto que quede listo para testers, ya el modo pro creo que puede pasar a flexibles, opiniones?». Sobre conectar otro teléfono y la app nativa no dijo nada distinto: siguen fuera. El PRO queda por decidir.
+- **¿Algo más?** Wilmer: «confirmame todo lo que tenemos que entra y que no entra en beta para confirmarte». Lista en `docs/tablero/alcance-beta.md`.
