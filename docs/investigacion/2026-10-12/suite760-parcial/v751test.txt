@@ -1,0 +1,6297 @@
+ok   EN-01-T4 15 s
+ok   EN-03-T1 58 s
+ok   EN-05-T3 4 s
+ok   EN-06-T6 6 s
+ok   EN-10-T1 10 s
+ok   R1-02 48 s
+ok   R2-03 9 s
+ok   R2-04 14 s
+ok   R2-08 17 s
+ok   R2-09 9 s
+ok   R2-10 4 s
+ok   R4-01 6 s
+ok   R4-02 26 s
+ok   R4-03 10 s
+ok   R6-01 9 s
+ok   R6-08 2 s
+ok   R6-09 4 s
+ok   R7-01 25 s
+ok   R7-03 8 s
+ok   R7-04 34 s
+ok   R7-06 10 s
+ok   R7-08 8 s
+ok   R9-01 34 s
+ok   R9-02 26 s
+ok   R9-05 30 s
+ok   R10-03 10 s
+ok   R10-04 28 s
+ok   R10-06 20 s
+ok   R10-08 7 s
+ok   V750-1 30 s
+ok   V750-2 28 s
+ok   V750-3 56 s
+ok   V750-4 161 s
+ok   V750-5 38 s
+ok   V750-6 48 s
+ok   V750-7 87 s
+ok   V750-8 34 s
+ok   V750-9 31 s
+{
+ "pruebas": [
+  {
+   "id": "EN-01-T4",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 15.3,
+   "json": {
+    "t4a_es-CR": {
+     "aviso": "Pagás más de lo que te llega. Si está bi",
+     "despues_tema": "Pagás más de lo que te llega. Si está bi",
+     "paso": 4,
+     "campo": "300,000",
+     "al_escribir": ""
+    },
+    "t4a_en-US": {
+     "aviso": "Pagás más de lo que te llega. Si está bi",
+     "despues_tema": "Pagás más de lo que te llega. Si está bi",
+     "paso": 4,
+     "campo": "300,000",
+     "al_escribir": ""
+    },
+    "t4b": [
+     "Poné un monto mayor que cero.",
+     2
+    ],
+    "t4c": [
+     "Falta cuánto debés.",
+     1,
+     "Tarjeta"
+    ],
+    "t4c_unk": [
+     "Falta cuánto debés.",
+     true
+    ],
+    "t4c_escribir": "",
+    "t4d": {
+     "tapa": "shade",
+     "cambio": true,
+     "error": true,
+     "campo": "abc",
+     "hoja": true
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "EN-03-T1",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 58.1,
+   "json": {
+    "es": {
+     "antes": {
+      "tab": "today",
+      "justPaid": false,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 3,
+      "tip": false,
+      "reels": 0
+     },
+     "recien": {
+      "tab": "today",
+      "justPaid": true,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 2,
+      "tip": true,
+      "reels": 6
+     },
+     "tema": {
+      "tab": "today",
+      "justPaid": true,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 2,
+      "tip": true,
+      "reels": 0
+     },
+     "render_true": {
+      "tab": "today",
+      "justPaid": true,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 2,
+      "tip": true,
+      "reels": 0
+     },
+     "progreso": {
+      "tab": "progress",
+      "justPaid": false,
+      "extra": 0,
+      "focus": 0,
+      "focusPay": 0,
+      "pendientes": 2,
+      "tip": false,
+      "reels": 2
+     },
+     "vuelta": {
+      "tab": "today",
+      "justPaid": false,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 2,
+      "tip": false,
+      "reels": 0
+     },
+     "extra_en_app": 1,
+     "pago2": {
+      "tab": "today",
+      "justPaid": true,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 1,
+      "tip": true,
+      "reels": 6
+     },
+     "vuelta2": {
+      "tab": "today",
+      "justPaid": false,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 1,
+      "tip": false,
+      "reels": 0
+     },
+     "progreso2": {
+      "tab": "progress",
+      "justPaid": false,
+      "extra": 0,
+      "focus": 0,
+      "focusPay": 0,
+      "pendientes": 1,
+      "tip": false,
+      "reels": 2
+     },
+     "progreso2_otra_vez": {
+      "tab": "progress",
+      "justPaid": false,
+      "extra": 0,
+      "focus": 0,
+      "focusPay": 0,
+      "pendientes": 1,
+      "tip": false,
+      "reels": 0
+     },
+     "recarga": {
+      "tab": "today",
+      "justPaid": false,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 1,
+      "tip": false,
+      "reels": 6
+     }
+    },
+    "en": {
+     "antes": {
+      "tab": "today",
+      "justPaid": false,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 3,
+      "tip": false,
+      "reels": 0
+     },
+     "recien": {
+      "tab": "today",
+      "justPaid": true,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 2,
+      "tip": true,
+      "reels": 6
+     },
+     "tema": {
+      "tab": "today",
+      "justPaid": true,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 2,
+      "tip": true,
+      "reels": 0
+     },
+     "render_true": {
+      "tab": "today",
+      "justPaid": true,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 2,
+      "tip": true,
+      "reels": 0
+     },
+     "progreso": {
+      "tab": "progress",
+      "justPaid": false,
+      "extra": 0,
+      "focus": 0,
+      "focusPay": 0,
+      "pendientes": 2,
+      "tip": false,
+      "reels": 2
+     },
+     "vuelta": {
+      "tab": "today",
+      "justPaid": false,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 2,
+      "tip": false,
+      "reels": 0
+     },
+     "extra_en_app": 1,
+     "pago2": {
+      "tab": "today",
+      "justPaid": true,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 1,
+      "tip": true,
+      "reels": 6
+     },
+     "vuelta2": {
+      "tab": "today",
+      "justPaid": false,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 1,
+      "tip": false,
+      "reels": 0
+     },
+     "progreso2": {
+      "tab": "progress",
+      "justPaid": false,
+      "extra": 0,
+      "focus": 0,
+      "focusPay": 0,
+      "pendientes": 1,
+      "tip": false,
+      "reels": 2
+     },
+     "progreso2_otra_vez": {
+      "tab": "progress",
+      "justPaid": false,
+      "extra": 0,
+      "focus": 0,
+      "focusPay": 0,
+      "pendientes": 1,
+      "tip": false,
+      "reels": 0
+     },
+     "recarga": {
+      "tab": "today",
+      "justPaid": false,
+      "extra": 1,
+      "focus": 1,
+      "focusPay": 1,
+      "pendientes": 1,
+      "tip": false,
+      "reels": 6
+     }
+    },
+    "errores": []
+   }
+  },
+  {
+   "id": "EN-05-T3",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 4.4,
+   "json": {
+    "en": {
+     "fund0": {
+      "label": "FIRST SAVINGS",
+      "fs": 8,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       15.3,
+       25.2,
+       148.7,
+       87.9
+      ]
+     },
+     "fund1": {
+      "label": "1 MONTH",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       15.3,
+       25.2,
+       148.7,
+       87.9
+      ]
+     },
+     "fund2": {
+      "label": "2 MONTHS",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       15.3,
+       25.2,
+       148.7,
+       87.9
+      ]
+     },
+     "fund3": {
+      "label": "3 MONTHS",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       15.3,
+       25.2,
+       148.7,
+       87.9
+      ]
+     },
+     "extra1": {
+      "label": "EXTRA CASH",
+      "fs": 8,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     },
+     "extra5": {
+      "label": "5 EXTRAS",
+      "fs": 10.25,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     },
+     "h8": {
+      "label": "8 HOURS",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h40": {
+      "label": "1 WEEK",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h173": {
+      "label": "1 MONTH",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h346": {
+      "label": "2 MONTHS",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h519": {
+      "label": "3 MONTHS",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h1038": {
+      "label": "HALF YEAR",
+      "fs": 8.5,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h2076": {
+      "label": "ONE YEAR",
+      "fs": 10.5,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       34.6,
+       3.9,
+       134.1,
+       106.1
+      ]
+     },
+     "debt1": {
+      "label": "ONE DOWN",
+      "fs": 9.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       34.6,
+       3.9,
+       134.1,
+       106.1
+      ]
+     },
+     "debtall": {
+      "label": "HOME",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       34.6,
+       3.9,
+       134.1,
+       106.1
+      ]
+     },
+     "s_early": {
+      "label": "EARLY BIRD",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     },
+     "s_double": {
+      "label": "TWO IN ONE",
+      "fs": 8.5,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     },
+     "s_dec": {
+      "label": "DECEMBER",
+      "fs": 9.5,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     }
+    },
+    "es": {
+     "fund0": {
+      "label": "PRIMER AHORRO",
+      "fs": 8,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       15.3,
+       25.2,
+       148.7,
+       87.9
+      ]
+     },
+     "fund1": {
+      "label": "1 MES",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       15.3,
+       25.2,
+       148.7,
+       87.9
+      ]
+     },
+     "fund2": {
+      "label": "2 MESES",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       15.3,
+       25.2,
+       148.7,
+       87.9
+      ]
+     },
+     "fund3": {
+      "label": "3 MESES",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       15.3,
+       25.2,
+       148.7,
+       87.9
+      ]
+     },
+     "extra1": {
+      "label": "PLATA EXTRA",
+      "fs": 7.5,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     },
+     "extra5": {
+      "label": "5 EXTRAS",
+      "fs": 10.25,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     },
+     "h8": {
+      "label": "8 HORAS",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h40": {
+      "label": "1 SEMANA",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h173": {
+      "label": "1 MES",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h346": {
+      "label": "2 MESES",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h519": {
+      "label": "3 MESES",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h1038": {
+      "label": "MEDIO AÑO",
+      "fs": 8.25,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       25.5,
+       5.2,
+       134.2,
+       103.5
+      ]
+     },
+     "h2076": {
+      "label": "UN AÑO",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       34.6,
+       3.9,
+       134.1,
+       106.1
+      ]
+     },
+     "debt1": {
+      "label": "UNA MENOS",
+      "fs": 8.75,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       34.6,
+       3.9,
+       134.1,
+       106.1
+      ]
+     },
+     "debtall": {
+      "label": "EN CASA",
+      "fs": 11,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       34.6,
+       3.9,
+       134.1,
+       106.1
+      ]
+     },
+     "s_early": {
+      "label": "MADRUGADOR",
+      "fs": 7.25,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     },
+     "s_double": {
+      "label": "DOS DE UNO",
+      "fs": 8.5,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     },
+     "s_dec": {
+      "label": "DICIEMBRE",
+      "fs": 9.25,
+      "fuera": [],
+      "borde": false,
+      "rect": [
+       22.8,
+       17.5,
+       147.9,
+       98.3
+      ]
+     }
+    },
+    "cortados": [],
+    "cajitas_con_sticker": 26,
+    "zoom_debt1": [
+     true,
+     "ONE DOWN"
+    ],
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "EN-06-T6",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 5.9,
+   "json": {
+    "es-CR": {
+     "dDue": {
+      "inputmode": "numeric",
+      "veces": 1
+     },
+     "dMin": {
+      "inputmode": "decimal",
+      "veces": 1
+     },
+     "dBal": {
+      "inputmode": "decimal",
+      "veces": 1
+     },
+     "dApr": {
+      "inputmode": "decimal",
+      "veces": 1
+     },
+     "dIns": {
+      "inputmode": "decimal",
+      "veces": 1
+     },
+     "due_guardado": 16,
+     "nueva_dDue": "numeric"
+    },
+    "en-US": {
+     "dDue": {
+      "inputmode": "numeric",
+      "veces": 1
+     },
+     "dMin": {
+      "inputmode": "decimal",
+      "veces": 1
+     },
+     "dBal": {
+      "inputmode": "decimal",
+      "veces": 1
+     },
+     "dApr": {
+      "inputmode": "decimal",
+      "veces": 1
+     },
+     "dIns": {
+      "inputmode": "decimal",
+      "veces": 1
+     },
+     "due_guardado": 16,
+     "nueva_dDue": "numeric"
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "EN-10-T1",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 10.5,
+   "json": {
+    "es": {
+     "ajustes_fondo": 1260,
+     "cerrada": true,
+     "until": {
+      "scroll": 0,
+      "alto": 687,
+      "ventana": 510,
+      "tituloY": 89,
+      "titulo": "Deuda"
+     },
+     "total": {
+      "scroll": 0,
+      "alto": 875,
+      "ventana": 510,
+      "tituloY": 117,
+      "titulo": "Lo que debés, deuda por deuda"
+     },
+     "cambiar": [
+      0,
+      "sPay"
+     ]
+    },
+    "en": {
+     "ajustes_fondo": 1218,
+     "cerrada": true,
+     "until": {
+      "scroll": 0,
+      "alto": 687,
+      "ventana": 510,
+      "tituloY": 89,
+      "titulo": "Debt"
+     },
+     "total": {
+      "scroll": 0,
+      "alto": 875,
+      "ventana": 510,
+      "tituloY": 117,
+      "titulo": "What you owe, debt by debt"
+     },
+     "cambiar": [
+      0,
+      "sPay"
+     ]
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R1-02",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 47.6,
+   "json": {
+    "rechazados": {
+     "sin_fund_monthly": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "sin_fund_balance": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "fund_vacio": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "nombre_objeto": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "nombre_31": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "nombre_numero": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "tema_raro": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "tema_objeto": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "onboarded_texto": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "onboarded_null": {
+      "pregunta": false,
+      "toast": "Ese archivo no es un respaldo de Homecoming.",
+      "cambio": false,
+      "aplicado": true,
+      "okFile": false,
+      "limpio": true,
+      "freeCash_finito": true
+     }
+    },
+    "aceptados": {
+     "nombre_30": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "nombre_null": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "archivo_viejo": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "tema_noche": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "tema_dia": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "onboarded_true": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "fund_monthly_0": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "fund_monthly_null": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "fund_balance_null": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "pago_null": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "salario_null": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     },
+     "basico_null": {
+      "pregunta": true,
+      "toast": "Respaldo restaurado.",
+      "cambio": true,
+      "aplicado": true,
+      "okFile": true,
+      "limpio": true,
+      "freeCash_finito": true
+     }
+    },
+    "adentro": {
+     "sin_monthly": {
+      "freeCash": 101292,
+      "esperado": 101292,
+      "monto": "₡101,292",
+      "hoy_limpio": true,
+      "plata_limpio": true,
+      "monto_en_hoy": true,
+      "monto_en_plata": true
+     },
+     "monthly_null": {
+      "freeCash": 101292,
+      "esperado": 101292,
+      "monto": "₡101,292",
+      "hoy_limpio": true,
+      "plata_limpio": true,
+      "monto_en_hoy": true,
+      "monto_en_plata": true
+     }
+    },
+    "okShared": {
+     "bueno": true,
+     "sin_salary": false,
+     "salary_null": true,
+     "sin_essentials": false,
+     "essentials_null": true,
+     "sin_budget": false,
+     "budget_null": true,
+     "sin_fund_balance": false,
+     "fund_balance_null": true,
+     "sin_fund_monthly": false,
+     "fund_monthly_null": true
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R2-03",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.2,
+   "json": {
+    "1_visibilitychange": {
+     "antes": "Hoy es miércoles 30 de septiembre.",
+     "despues": "Hoy es jueves 1 de octubre."
+    },
+    "1_pageshow": "Hoy es viernes 2 de octubre.",
+    "1_mismo_dia_renders": 0,
+    "2_hoja": {
+     "abierta": true,
+     "escrito": "12,345",
+     "lead": "Hoy es miércoles 30 de septiembre."
+    },
+    "2_cerrada": "Hoy es jueves 1 de octubre.",
+    "3_medianoche": "Hoy es jueves 1 de octubre.",
+    "4_wiz": {
+     "wiz": true,
+     "nombre": "Prueba medianoche"
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R2-04",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 13.6,
+   "json": {
+    "sep": {
+     "focus": "Toca pagar el 29.",
+     "filas": [
+      "toca pagar el 29",
+      "toca pagar el 30",
+      "toca pagar el 30"
+     ],
+     "dues": [
+      31,
+      30,
+      29
+     ],
+     "lead": "Hoy es jueves 10 de septiembre.",
+     "ancho": true
+    },
+    "sep_deudas": [
+     "mínimo ₡55,500 · 36% · toca pagar el 30",
+     "cuota ₡165,000 · 18% · toca pagar el 30",
+     "cuota ₡215,000 · 11.5% · toca pagar el 29"
+    ],
+    "sep_reparto": [
+     "toca pagar el 29",
+     "toca pagar el 30",
+     "toca pagar el 30"
+    ],
+    "sep_hoja": [
+     "30"
+    ],
+    "sep_ics": [
+     "DTSTART:20260930",
+     "DTSTART:20260930",
+     "DTSTART:20260929",
+     "DTSTART:20260924"
+    ],
+    "sep_recarga": {
+     "focus": "Toca pagar el 29.",
+     "filas": [
+      "toca pagar el 29",
+      "toca pagar el 30",
+      "toca pagar el 30"
+     ],
+     "dues": [
+      31,
+      30,
+      29
+     ],
+     "lead": "Hoy es jueves 10 de septiembre.",
+     "ancho": true
+    },
+    "sep_sigue": {
+     "focus": "Toca pagar el 30.",
+     "filas": [
+      "toca pagar el 30"
+     ],
+     "dues": [
+      31
+     ],
+     "lead": "Hoy es jueves 10 de septiembre.",
+     "ancho": true
+    },
+    "sep30_sigue": {
+     "focus": "Toca pagar el 30.",
+     "filas": [
+      "toca pagar el 30"
+     ],
+     "dues": [
+      31
+     ],
+     "lead": "Hoy es miércoles 30 de septiembre.",
+     "ancho": true
+    },
+    "feb": {
+     "focus": "Toca pagar el 28.",
+     "filas": [
+      "toca pagar el 28",
+      "toca pagar el 28",
+      "toca pagar el 28"
+     ],
+     "dues": [
+      31,
+      30,
+      29
+     ],
+     "lead": "Hoy es miércoles 10 de febrero.",
+     "ancho": true
+    },
+    "feb_bisiesto": {
+     "focus": "Toca pagar el 29.",
+     "filas": [
+      "toca pagar el 29",
+      "toca pagar el 29"
+     ],
+     "dues": [
+      30,
+      29
+     ],
+     "lead": "Hoy es jueves 10 de febrero.",
+     "ancho": true
+    },
+    "feb_en": {
+     "focus": "Due on the 28th.",
+     "filas": [
+      "due on the 28th"
+     ],
+     "dues": [
+      31
+     ],
+     "lead": "Today is Wednesday, February 10.",
+     "ancho": true
+    },
+    "oct": {
+     "focus": "Toca pagar el 29.",
+     "filas": [
+      "toca pagar el 29",
+      "toca pagar el 30",
+      "toca pagar el 31"
+     ],
+     "dues": [
+      31,
+      30,
+      29
+     ],
+     "lead": "Hoy es sábado 10 de octubre.",
+     "ancho": true
+    },
+    "sep_control": {
+     "focus": "Toca pagar el 5.",
+     "filas": [
+      "toca pagar el 5",
+      "toca pagar el 28"
+     ],
+     "dues": [
+      5,
+      28
+     ],
+     "lead": "Hoy es jueves 10 de septiembre.",
+     "ancho": true
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R2-08",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 16.6,
+   "json": {
+    "1_ejemplo_2026": [],
+    "1_con_cero": {
+     "pasos": [
+      "agui"
+     ],
+     "monto": 0,
+     "year": null,
+     "dom": 1
+    },
+    "1_cero_solo_tocar": {
+     "pasos": [
+      "agui"
+     ],
+     "monto": 0,
+     "year": null,
+     "dom": 1
+    },
+    "1_anotado": {
+     "pasos": [],
+     "monto": 1500000,
+     "year": 2026,
+     "dom": 0
+    },
+    "2_nov_2027": {
+     "pasos": [
+      "agui"
+     ],
+     "monto": 1500000,
+     "year": 2026,
+     "dom": 1
+    },
+    "3_hoja": {
+     "tab": "savings",
+     "campo": "1,500,000",
+     "monto": 1500000,
+     "year": 2027
+    },
+    "3_mismo_monto": {
+     "pasos": [],
+     "monto": 1500000,
+     "year": 2027,
+     "dom": 0
+    },
+    "3_dic20_2027": [],
+    "4_nov_2028": [
+     "agui"
+    ],
+    "4_otro_monto": {
+     "pasos": [],
+     "monto": 1600000,
+     "year": 2028,
+     "dom": 0
+    },
+    "5_oct31_2029": [],
+    "5_dic21_2029": [],
+    "5_nov1_2029": [
+     "agui"
+    ],
+    "5_dic1_2029": [
+     "agui"
+    ],
+    "6_viejo_2026": {
+     "pasos": [],
+     "monto": 1600000,
+     "year": 2026,
+     "dom": 0
+    },
+    "6_viejo_2027": [
+     "agui"
+    ],
+    "7_shared": {
+     "tiene": true,
+     "year": 2026,
+     "ok": true,
+     "okFile": true
+    },
+    "errors": [],
+    "8_bienvenida": {
+     "year": null,
+     "onb": false,
+     "guardado": false
+    },
+    "8_errors": []
+   }
+  },
+  {
+   "id": "R2-09",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.3,
+   "json": {
+    "es": {
+     "fechas_historial": [
+      "15 de septiembre",
+      "5 de septiembre",
+      "20 de agosto"
+     ],
+     "crudas": [],
+     "primera": "15 de septiembre",
+     "hoja": [
+      "15 de septiembre de 2026"
+     ]
+    },
+    "en": {
+     "fechas_historial": [
+      "September 15",
+      "September 5",
+      "August 20"
+     ],
+     "crudas": [],
+     "primera": "September 15",
+     "hoja": [
+      "September 15, 2026"
+     ]
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R2-10",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 3.8,
+   "json": {
+    "es": {
+     "lead": "Hoy es miércoles 30 de septiembre.",
+     "goal": "Te faltan ₡600,000 para el siguiente paso. Guardando ₡60,000 al mes, llegás en julio 2027.",
+     "rows": [
+      "₡1,208 al mes",
+      "₡17,500 al mes",
+      "₡10,000 al mes"
+     ],
+     "esperado": {
+      "date": "miércoles 30 de septiembre",
+      "when": "julio 2027",
+      "permo": [
+       "₡17,500 al mes",
+       "₡1,208 al mes",
+       "₡10,000 al mes"
+      ]
+     },
+     "frases_t": 84,
+     "en_t": {
+      "date": true,
+      "when": true,
+      "permo": [
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    "en": {
+     "lead": "Today is Wednesday, September 30.",
+     "goal": "You need ₡600,000 more for the next step. Saving ₡60,000 a month, you get there by July 2027.",
+     "rows": [
+      "₡1,208 a month",
+      "₡17,500 a month",
+      "₡10,000 a month"
+     ],
+     "esperado": {
+      "date": "Wednesday, September 30",
+      "when": "July 2027",
+      "permo": [
+       "₡17,500 a month",
+       "₡1,208 a month",
+       "₡10,000 a month"
+      ]
+     },
+     "frases_t": 85,
+     "en_t": {
+      "date": true,
+      "when": true,
+      "permo": [
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    "codigo": {
+     "de_en_fmtDate": false,
+     "when_pegado": false,
+     "per_mo_pegado": false
+    },
+    "errores": []
+   }
+  },
+  {
+   "id": "R4-01",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 6.0,
+   "json": {
+    "inicio": {
+     "saldo": 1800000,
+     "log": [
+      60000,
+      60000,
+      -35000,
+      60000
+     ],
+     "ya_tenias": 1655000
+    },
+    "tras_100k": {
+     "A": {
+      "saldo": 1900000,
+      "log": [
+       60000,
+       60000,
+       -35000,
+       60000,
+       100000
+      ],
+      "ya_tenias": 1655000
+     },
+     "B": {
+      "saldo": 1900000,
+      "log": [
+       60000,
+       60000,
+       -35000,
+       60000,
+       100000
+      ],
+      "ya_tenias": 1655000
+     }
+    },
+    "A_con_pregunta_abierta": {
+     "pregunta_sigue": true,
+     "foto": {
+      "saldo": 1970000,
+      "log": [
+       60000,
+       60000,
+       -35000,
+       60000,
+       100000,
+       70000
+      ],
+      "ya_tenias": 1655000
+     },
+     "pregunta_dice_100k": true
+    },
+    "hoja_tras_confirmar_dice_70k": true,
+    "deshecho": {
+     "A": {
+      "saldo": 1870000,
+      "log": [
+       60000,
+       60000,
+       -35000,
+       60000,
+       70000
+      ],
+      "ya_tenias": 1655000
+     },
+     "B": {
+      "saldo": 1870000,
+      "log": [
+       60000,
+       60000,
+       -35000,
+       60000,
+       70000
+      ],
+      "ya_tenias": 1655000
+     },
+     "mismo_plan": true,
+     "esperado": {
+      "saldo": 1870000,
+      "log": [
+       60000,
+       60000,
+       -35000,
+       60000,
+       70000
+      ],
+      "ya_tenias": 1655000
+     }
+    },
+    "control": {
+     "saldo": 1870000,
+     "log": [
+      60000,
+      60000,
+      -35000,
+      60000,
+      70000
+     ],
+     "ya_tenias": 1655000
+    },
+    "ya_no_estaba": {
+     "A": {
+      "saldo": 1800000,
+      "log": [
+       60000,
+       60000,
+       -35000,
+       60000
+      ],
+      "ya_tenias": 1655000
+     },
+     "B": {
+      "saldo": 1800000,
+      "log": [
+       60000,
+       60000,
+       -35000,
+       60000
+      ],
+      "ya_tenias": 1655000
+     },
+     "mismo_plan": true
+    },
+    "errores": []
+   }
+  },
+  {
+   "id": "R4-02",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 26.1,
+   "json": {
+    "r1": {
+     "B_respaldo": true,
+     "A_saldo_d1": 590000,
+     "A_pagos": 6,
+     "pagos_antes": 5,
+     "A_tiene_el_pago_de_B": true,
+     "pantalla_al_dia": true,
+     "termino": true,
+     "toast_listo": true,
+     "clave_nueva": true,
+     "boveda_vieja_borrada": true,
+     "boveda_nueva_existe": true,
+     "B_queda_fuera": true,
+     "C_ve_lo_mismo_que_A": true,
+     "C_saldo_d1": 590000,
+     "C_pagos": 6
+    },
+    "r2": {
+     "A_saldo_d1": 590000,
+     "A_saldo_d2": 6380000,
+     "A_pagos": 7,
+     "pagos_antes": 5,
+     "los_dos_pagos": true,
+     "termino": true,
+     "toast_listo": true,
+     "clave_nueva": true,
+     "boveda_vieja_borrada": true,
+     "boveda_nueva_existe": true,
+     "B_queda_fuera": true,
+     "C_ve_lo_mismo_que_A": true,
+     "C_saldos": [
+      590000,
+      6380000
+     ]
+    },
+    "r3": {
+     "A_saldo_d1": 620000,
+     "A_pagos": 5,
+     "pagos_antes": 5,
+     "termino": true,
+     "toast_listo": true,
+     "clave_nueva": true,
+     "boveda_vieja_borrada": true,
+     "boveda_nueva_existe": true,
+     "B_queda_fuera": true,
+     "C_ve_lo_mismo_que_A": true,
+     "B_conserva_su_pago": true
+    },
+    "r4": {
+     "plan_igual": true,
+     "termino": true,
+     "toast_listo": true,
+     "clave_nueva": true,
+     "boveda_vieja_borrada": true,
+     "boveda_nueva_existe": true,
+     "B_queda_fuera": true,
+     "C_ve_lo_mismo_que_A": true
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R4-03",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 10.5,
+   "json": {
+    "pago": {
+     "errores": [],
+     "hoja_abierta": false,
+     "pagos": 5,
+     "d1_volvio": false
+    },
+    "deuda": {
+     "errores": [],
+     "hoja_abierta": false,
+     "d2_volvio": false,
+     "deudas": 1
+    },
+    "gasto": {
+     "errores": [],
+     "hoja_abierta": false,
+     "y1_volvio": false,
+     "gastos": 2
+    },
+    "mismo_plan": true,
+    "B": {
+     "deudas": [
+      "d3"
+     ],
+     "gastos": [
+      "y2",
+      "y3"
+     ],
+     "pagos": 5
+    },
+    "control_pago": {
+     "errores": [],
+     "hoja_abierta": false,
+     "pagos": 6,
+     "baja": 22000,
+     "poliza": 18000
+    },
+    "control_deuda": {
+     "errores": [],
+     "hoja_abierta": false,
+     "nombre": "Popular nuevo"
+    },
+    "control_gasto": {
+     "errores": [],
+     "hoja_abierta": false,
+     "nombre": "Marchamo 2027"
+    },
+    "quitar": {
+     "errores": [],
+     "hoja_abierta": false,
+     "pregunta": false,
+     "d3_volvio": false,
+     "pagos": 6,
+     "pagos_antes": 6,
+     "mismo_plan": true,
+     "B_deudas": []
+    },
+    "errores": []
+   }
+  },
+  {
+   "id": "R6-01",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 8.8,
+   "json": {
+    "onb_es": {
+     "tema": "Tema: Claro",
+     "ajustes": "Ajustes",
+     "oscuro": false,
+     "lang": "es-CR"
+    },
+    "onb_en": {
+     "tema": "Theme: Light",
+     "ajustes": "Settings",
+     "oscuro": false,
+     "lang": "en"
+    },
+    "hoy_es": {
+     "tema": "Tema: Claro",
+     "ajustes": "Ajustes",
+     "oscuro": false,
+     "lang": "es-CR"
+    },
+    "hoy_en": {
+     "tema": "Theme: Light",
+     "ajustes": "Settings",
+     "oscuro": false,
+     "lang": "en"
+    },
+    "tab_debts": {
+     "tema": "Theme: Light",
+     "ajustes": "Settings",
+     "oscuro": false,
+     "lang": "en"
+    },
+    "tab_savings": {
+     "tema": "Theme: Light",
+     "ajustes": "Settings",
+     "oscuro": false,
+     "lang": "en"
+    },
+    "tab_progress": {
+     "tema": "Theme: Light",
+     "ajustes": "Settings",
+     "oscuro": false,
+     "lang": "en"
+    },
+    "tab_today": {
+     "tema": "Theme: Light",
+     "ajustes": "Settings",
+     "oscuro": false,
+     "lang": "en"
+    },
+    "toque_tema": {
+     "antes": {
+      "tema": "Theme: Light",
+      "ajustes": "Settings",
+      "oscuro": false,
+      "lang": "en"
+     },
+     "despues": {
+      "tema": "Theme: Dark",
+      "ajustes": "Settings",
+      "oscuro": true,
+      "lang": "en"
+     }
+    },
+    "recarga": {
+     "tema": "Theme: Dark",
+     "ajustes": "Settings",
+     "oscuro": true,
+     "lang": "en"
+    },
+    "wiz_en": {
+     "tema": "Theme: Dark",
+     "ajustes": "Settings",
+     "oscuro": true,
+     "lang": "en"
+    },
+    "wiz_toque": {
+     "tema": "Theme: Light",
+     "ajustes": "Settings",
+     "oscuro": false,
+     "lang": "en"
+    },
+    "vuelta_es": {
+     "tema": "Tema: Claro",
+     "ajustes": "Ajustes",
+     "oscuro": false,
+     "lang": "es-CR"
+    },
+    "auto_noche": {
+     "tema": "Tema: Oscuro",
+     "ajustes": "Ajustes",
+     "oscuro": true,
+     "lang": "es-CR"
+    },
+    "i18n": {
+     "es": 881,
+     "en": 881,
+     "ok": true,
+     "aria": [
+      [
+       "Tema: {state}",
+       "Theme: {state}"
+      ],
+      [
+       "Ajustes",
+       "Settings"
+      ]
+     ]
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R6-08",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 2.3,
+   "json": {
+    "html_lang": "es-CR",
+    "manifest_lang": "es-CR",
+    "description": "Tu deuda en horas de tu vida, un plan para pagarla y un colchón para que un imprevisto no se vuelva deuda nueva.",
+    "tiene_ingles": false,
+    "tiene_espanol": true,
+    "calzan": true,
+    "claves": [
+     "background_color",
+     "categories",
+     "description",
+     "display",
+     "icons",
+     "lang",
+     "name",
+     "orientation",
+     "scope",
+     "short_name",
+     "start_url",
+     "theme_color"
+    ],
+    "iconos": 3,
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R6-09",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 3.9,
+   "json": {
+    "r6_09": {
+     "pagos": 6,
+     "columnas": 7,
+     "horas_csv": [
+      "14",
+      "8",
+      "13",
+      "15",
+      "8",
+      "14"
+     ],
+     "horas_app": [
+      14,
+      8,
+      13,
+      15,
+      8,
+      14
+     ],
+     "hoursFloor": 72,
+     "suma_csv": 72,
+     "alguna_no_entera": true
+    },
+    "r6_09_salario0": {
+     "horas_csv": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "infinity": false,
+     "nan": false
+    },
+    "r6_09_encabezado": {
+     "es": [
+      "Fecha",
+      "Deuda",
+      "Monto total pagado",
+      "Intereses incluidos",
+      "Pólizas y cargos incluidos",
+      "Capital",
+      "h"
+     ],
+     "en": [
+      "Date",
+      "Debt",
+      "Total amount paid",
+      "Interest included",
+      "Insurance and charges included",
+      "Capital",
+      "h"
+     ]
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R7-01",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 25.2,
+   "json": {
+    "c1": {
+     "orig": {
+      "name": "Préstamo Popular",
+      "type": "loan",
+      "balance": 6400000,
+      "apr": 18,
+      "aprUnknown": false,
+      "min": 165000,
+      "due": 15,
+      "ins": 0
+     },
+     "antes": {
+      "h": "Editá esta deuda",
+      "type": "loan",
+      "name": "Préstamo Popular",
+      "bal": "6,400,000",
+      "apr": "18",
+      "aprOff": false,
+      "unk": false,
+      "unkH": false,
+      "min": "165,000",
+      "due": "15",
+      "ins": "",
+      "insWrap": true,
+      "edit": 1,
+      "step": 1,
+      "on": [
+       1
+      ],
+      "cancel": true
+     },
+     "despues": {
+      "h": "Editá esta deuda",
+      "type": "loan",
+      "name": "Préstamo Popular",
+      "bal": "6,400,000",
+      "apr": "18",
+      "aprOff": false,
+      "unk": false,
+      "unkH": false,
+      "min": "165,000",
+      "due": "15",
+      "ins": "",
+      "insWrap": true,
+      "edit": 1,
+      "step": 1,
+      "on": [
+       1
+      ],
+      "cancel": true
+     },
+     "guardada": {
+      "name": "Préstamo Popular",
+      "type": "loan",
+      "balance": 6400000,
+      "apr": 18,
+      "aprUnknown": false,
+      "min": 165000,
+      "due": 15,
+      "ins": 0
+     },
+     "n0": 3,
+     "n": 3
+    },
+    "c2": {
+     "orig": {
+      "name": "Préstamo Coope",
+      "type": "loan",
+      "balance": 2000000,
+      "apr": 36.48,
+      "aprUnknown": true,
+      "min": 90000,
+      "due": 20,
+      "ins": 20000
+     },
+     "antes": {
+      "h": "Editá esta deuda",
+      "type": "loan",
+      "name": "Préstamo Coope",
+      "bal": "2,000,000",
+      "apr": "",
+      "aprOff": true,
+      "unk": true,
+      "unkH": true,
+      "min": "90,000",
+      "due": "20",
+      "ins": "20,000",
+      "insWrap": true,
+      "edit": 3,
+      "step": 1,
+      "on": [
+       3
+      ],
+      "cancel": true
+     },
+     "despues": {
+      "h": "Editá esta deuda",
+      "type": "loan",
+      "name": "Préstamo Coope",
+      "bal": "2,000,000",
+      "apr": "",
+      "aprOff": true,
+      "unk": true,
+      "unkH": true,
+      "min": "90,000",
+      "due": "20",
+      "ins": "20,000",
+      "insWrap": true,
+      "edit": 3,
+      "step": 1,
+      "on": [
+       3
+      ],
+      "cancel": true
+     },
+     "guardada": {
+      "name": "Préstamo Coope Ande",
+      "type": "loan",
+      "balance": 2000000,
+      "apr": 36.48,
+      "aprUnknown": true,
+      "min": 90000,
+      "due": 20,
+      "ins": 20000
+     },
+     "tope": 36.48
+    },
+    "c3": {
+     "orig": {
+      "name": "Tarjeta BAC",
+      "type": "card",
+      "balance": 620000,
+      "apr": 36,
+      "aprUnknown": false,
+      "min": 55500,
+      "due": 5,
+      "ins": 0
+     },
+     "antes": {
+      "h": "Editá esta deuda",
+      "type": "card",
+      "name": "Tarjeta BAC",
+      "bal": "620,000",
+      "apr": "36",
+      "aprOff": false,
+      "unk": false,
+      "unkH": false,
+      "min": "55,500",
+      "due": "5",
+      "ins": "",
+      "insWrap": false,
+      "edit": 0,
+      "step": 1,
+      "on": [
+       0
+      ],
+      "cancel": true
+     },
+     "despues": {
+      "h": "Editá esta deuda",
+      "type": "card",
+      "name": "Tarjeta BAC",
+      "bal": "620,000",
+      "apr": "36",
+      "aprOff": false,
+      "unk": false,
+      "unkH": false,
+      "min": "55,500",
+      "due": "5",
+      "ins": "",
+      "insWrap": false,
+      "edit": 0,
+      "step": 1,
+      "on": [
+       0
+      ],
+      "cancel": true
+     }
+    },
+    "c4": {
+     "normal": "Deuda 4",
+     "raro": {
+      "deuda_que_no_esta": {
+       "edit": null,
+       "step": 1,
+       "h": "Deuda 4",
+       "cancel": false,
+       "wiz": true,
+       "errs": 0
+      },
+      "paso_2_con_edit": {
+       "edit": null,
+       "step": 2,
+       "h": "¿Cuánto más podés pagar cada mes, además de esos ₡435,500?",
+       "cancel": false,
+       "wiz": true,
+       "errs": 0
+      },
+      "sin_deudas": {
+       "edit": null,
+       "step": 1,
+       "h": "Deuda 1",
+       "cancel": false,
+       "wiz": true,
+       "errs": 0
+      }
+     }
+    },
+    "c5": {
+     "normal": "Deuda 4",
+     "control": {
+      "h": "Deuda 4",
+      "type": "card",
+      "name": "",
+      "bal": "",
+      "apr": "",
+      "aprOff": false,
+      "unk": false,
+      "unkH": false,
+      "min": "",
+      "due": "",
+      "ins": "",
+      "insWrap": false,
+      "edit": null,
+      "step": 1,
+      "on": [],
+      "cancel": false
+     },
+     "cancel": {
+      "h": "Deuda 4",
+      "type": "card",
+      "name": "",
+      "bal": "",
+      "apr": "",
+      "aprOff": false,
+      "unk": false,
+      "unkH": false,
+      "min": "",
+      "due": "",
+      "ins": "",
+      "insWrap": false,
+      "edit": null,
+      "step": 1,
+      "on": [],
+      "cancel": false
+     }
+    },
+    "errores": []
+   }
+  },
+  {
+   "id": "R7-03",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 8.2,
+   "json": {
+    "inicio": {
+     "onb": 0,
+     "sheet": false,
+     "ask": false,
+     "h": 0,
+     "state": 0,
+     "tab": "today"
+    },
+    "hoja_abierta": {
+     "onb": 0,
+     "sheet": true,
+     "ask": false,
+     "h": 1,
+     "state": 1,
+     "tab": "today"
+    },
+    "atras_1": {
+     "url_igual": true,
+     "url": "file:///tmp/claude-0/-home-user-Homecoming/9215ab1c-f0fb-5153-b78e-99af32f79cdd/scratchpad/bp/app/index.html",
+     "onb": 0,
+     "sheet": false,
+     "ask": false,
+     "h": 0,
+     "state": 0,
+     "tab": "today"
+    },
+    "cerrar_baja_historial": {
+     "onb": 0,
+     "sheet": false,
+     "ask": false,
+     "h": 0,
+     "state": 0,
+     "tab": "today"
+    },
+    "paso1_hoja": {
+     "onb": 1,
+     "sheet": true,
+     "ask": false,
+     "h": 2,
+     "state": 2,
+     "tab": "today"
+    },
+    "paso1_atras": {
+     "url_igual": true,
+     "url": "file:///tmp/claude-0/-home-user-Homecoming/9215ab1c-f0fb-5153-b78e-99af32f79cdd/scratchpad/bp/app/index.html",
+     "onb": 1,
+     "sheet": false,
+     "ask": false,
+     "h": 1,
+     "state": 1,
+     "tab": "today"
+    },
+    "paso1_atras_2": {
+     "url_igual": true,
+     "url": "file:///tmp/claude-0/-home-user-Homecoming/9215ab1c-f0fb-5153-b78e-99af32f79cdd/scratchpad/bp/app/index.html",
+     "onb": 0,
+     "sheet": false,
+     "ask": false,
+     "h": 0,
+     "state": 0,
+     "tab": "today"
+    },
+    "confirm_abierta": {
+     "onb": 0,
+     "sheet": false,
+     "ask": true,
+     "h": 1,
+     "state": 1,
+     "tab": "today"
+    },
+    "confirm_atras": {
+     "url_igual": true,
+     "url": "file:///tmp/claude-0/-home-user-Homecoming/9215ab1c-f0fb-5153-b78e-99af32f79cdd/scratchpad/bp/app/index.html",
+     "onb": 0,
+     "sheet": false,
+     "ask": false,
+     "h": 0,
+     "state": 0,
+     "tab": "today"
+    },
+    "control_hoja": {
+     "onb": null,
+     "sheet": true,
+     "ask": false,
+     "h": 3,
+     "state": 3,
+     "tab": "today"
+    },
+    "control_atras": {
+     "url_igual": true,
+     "url": "file:///tmp/claude-0/-home-user-Homecoming/9215ab1c-f0fb-5153-b78e-99af32f79cdd/scratchpad/bp/app/index.html",
+     "onb": null,
+     "sheet": false,
+     "ask": false,
+     "h": 0,
+     "state": 0,
+     "tab": "today"
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R7-04",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 33.5,
+   "json": {
+    "b1": {
+     "antes": {
+      "lang": "en",
+      "html": "en",
+      "langOn": "Español"
+     },
+     "despues": {
+      "onb": true,
+      "step": 0,
+      "lang": "en",
+      "html": "en",
+      "langOn": "Español"
+     }
+    },
+    "b2": {
+     "antes": {
+      "step": 4,
+      "data": {
+       "debt": 500000,
+       "pay": 60000,
+       "sal": 0,
+       "name": "Ana"
+      },
+      "eyebrow": "Paso 3 de 3"
+     },
+     "despues": {
+      "onb": true,
+      "step": 4,
+      "data": {
+       "debt": 500000,
+       "pay": 60000,
+       "sal": 0,
+       "name": "Ana"
+      },
+      "eyebrow": "Paso 3 de 3",
+      "lang": "es"
+     },
+     "campo": ""
+    },
+    "b2_atras": {
+     "step": 3,
+     "campo": "60,000"
+    },
+    "b2_final": {
+     "step": 5,
+     "horas": 91,
+     "nombre": true
+    },
+    "b2_app": {
+     "onb": false,
+     "name": "Ana",
+     "salary": 950000,
+     "budget": 60000,
+     "balance": 500000,
+     "draft": null
+    },
+    "b2_app_recarga": {
+     "onb": false,
+     "step": 0,
+     "name": "Ana",
+     "draft": null
+    },
+    "b3": {
+     "onb": true,
+     "step": 2,
+     "campo": "500,000",
+     "debt": 500000
+    },
+    "b4": {
+     "antes": {
+      "onb": true,
+      "step": 0,
+      "lang": "en"
+     },
+     "despues": {
+      "onb": true,
+      "step": 0,
+      "lang": "en",
+      "html": "en",
+      "langOn": "Español",
+      "data": {
+       "debt": 0,
+       "pay": 0,
+       "sal": 0,
+       "name": ""
+      }
+     }
+    },
+    "b5": {
+     "json_roto": {
+      "r": {
+       "onb": true,
+       "step": 0,
+       "lang": "es",
+       "b": 0,
+       "debt": 0,
+       "campo": null,
+       "nombre": true,
+       "w": true
+      },
+      "errs": []
+     },
+     "paso_sin_datos": {
+      "r": {
+       "onb": true,
+       "step": 2,
+       "lang": "es",
+       "b": 0,
+       "debt": 0,
+       "campo": null,
+       "nombre": true,
+       "w": true
+      },
+      "errs": []
+     },
+     "paso_5_sin_salario": {
+      "r": {
+       "onb": true,
+       "step": 4,
+       "lang": "es",
+       "b": 0,
+       "debt": 500000,
+       "campo": null,
+       "nombre": true,
+       "w": true
+      },
+      "errs": []
+     },
+     "paso_negativo": {
+      "r": {
+       "onb": true,
+       "step": 0,
+       "lang": "en",
+       "b": 0,
+       "debt": 500000,
+       "campo": null,
+       "nombre": true,
+       "w": true
+      },
+      "errs": []
+     },
+     "nombre_html": {
+      "r": {
+       "onb": true,
+       "step": 1,
+       "lang": "es",
+       "b": 0,
+       "debt": 0,
+       "campo": "<b>Ana</b>",
+       "nombre": true,
+       "w": true
+      },
+      "errs": []
+     },
+     "sin_objeto": {
+      "r": {
+       "onb": true,
+       "step": 0,
+       "lang": "es",
+       "b": 0,
+       "debt": 0,
+       "campo": null,
+       "nombre": true,
+       "w": true
+      },
+      "errs": []
+     }
+    },
+    "b5_valido": {
+     "onb": true,
+     "step": 5,
+     "lang": "en",
+     "horas": 91,
+     "en": true
+    },
+    "b6": {
+     "onb": false,
+     "lang": "es",
+     "debts": 1,
+     "draft": null
+    },
+    "errores": []
+   }
+  },
+  {
+   "id": "R7-06",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 10.4,
+   "json": {
+    "b1": {
+     "punto": [
+      195,
+      340
+     ],
+     "elemento": "shade",
+     "ask": true,
+     "sheet": true,
+     "shade": true,
+     "n": 3,
+     "focus": "confirmNo",
+     "z": "22"
+    },
+    "b2": {
+     "valor": "Tarjeta BAC",
+     "antes": "Tarjeta BAC",
+     "ask": false,
+     "sheet": true,
+     "shade": true,
+     "n": 3,
+     "focus": "BODY",
+     "z": "20"
+    },
+    "b3": {
+     "desde": [
+      195,
+      215
+     ],
+     "ask": true,
+     "sheet": true,
+     "shade": true,
+     "n": 3,
+     "focus": "confirmNo",
+     "z": "22"
+    },
+    "b4": {
+     "ask": false,
+     "sheet": true,
+     "shade": true,
+     "n": 3,
+     "focus": "BODY",
+     "z": "20"
+    },
+    "b5": {
+     "ask": false,
+     "sheet": false,
+     "shade": false,
+     "n": 2,
+     "focus": "BODY",
+     "z": "20",
+     "body": ""
+    },
+    "b6_abierta": {
+     "ask": true,
+     "sheet": false,
+     "shade": true,
+     "n": 2,
+     "focus": "confirmNo",
+     "z": "22",
+     "centro": "shade"
+    },
+    "b6_cerrada": {
+     "ask": false,
+     "sheet": false,
+     "shade": false,
+     "n": 2,
+     "focus": "BODY",
+     "z": "20"
+    },
+    "b7": {
+     "valor": "Tarjeta BAC",
+     "ask": false,
+     "sheet": true,
+     "shade": true,
+     "n": 3,
+     "focus": "BODY",
+     "z": "20"
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R7-08",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 8.3,
+   "json": {
+    "abre": true,
+    "foco_al_abrir": "sheet",
+    "tab": [
+     "sheet",
+     "sheet",
+     "sheet",
+     "BODY",
+     "sheet",
+     "sheet",
+     "sheet",
+     "BODY",
+     "sheet",
+     "sheet",
+     "sheet",
+     "BODY",
+     "sheet",
+     "sheet",
+     "sheet",
+     "sheet",
+     "sheet",
+     "sheet",
+     "BODY",
+     "sheet"
+    ],
+    "tab_sigue": "today",
+    "esc_cierra": true,
+    "foco_al_cerrar": "hoursCard",
+    "historial_ok": true,
+    "fondo_cierra": true,
+    "foco_tras_fondo": "hoursCard",
+    "ajustes_foco": "fondo:set-close",
+    "ajustes_en_campo": true,
+    "hoja_chica_vuelve": true,
+    "ajustes_cierra": true,
+    "ajustes_vuelve": "settings",
+    "esc_confirm": [
+     false,
+     false
+    ],
+    "esc_tour": true,
+    "sin_hoja": [
+     "today",
+     false,
+     false
+    ],
+    "errores": []
+   }
+  },
+  {
+   "id": "R9-01",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 34.1,
+   "json": {
+    "c1": {
+     "antes": "Homecoming",
+     "esperado": "Homecoming V1",
+     "despues": {
+      "t": "Homecoming V1",
+      "n": 3,
+      "name": "Tarjeta BAC",
+      "pend": false
+     },
+     "pidio_sw": true,
+     "llego": true,
+     "navegaciones": 1
+    },
+    "c2_con_hoja": {
+     "t": "Homecoming V1",
+     "hoja": true,
+     "val": "Prueba R9",
+     "pend": true
+    },
+    "c2_al_cerrar": {
+     "llego": true,
+     "t": "Homecoming V2",
+     "nombre": "Prueba R9"
+    },
+    "c3_en_wiz": {
+     "t": "Homecoming V2",
+     "wiz": true,
+     "step": 1,
+     "val": "Tarjeta nueva",
+     "pend": true
+    },
+    "c3_al_salir": {
+     "llego": true,
+     "t": "Homecoming V3"
+    },
+    "c4": {
+     "navegaciones": 1,
+     "pend": false
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R9-02",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 26.4,
+   "json": {
+    "c1": {
+     "segundos": 3.29,
+     "app": true,
+     "titulo": "Homecoming"
+    },
+    "c1_despues": {
+     "copia": {
+      "cache": "homecoming-v7.60",
+      "titulo": "Homecoming V2"
+     },
+     "pedidos_app": 1
+    },
+    "c1_rapida": {
+     "segundos": 0.51,
+     "titulo": "Homecoming"
+    },
+    "c2": {
+     "segundos": 4.53,
+     "app": true,
+     "titulo": "Homecoming",
+     "ctrl": true
+    },
+    "c3": {
+     "segundos": 0.52,
+     "app": true,
+     "titulo": "Homecoming"
+    },
+    "errores": []
+   }
+  },
+  {
+   "id": "R9-05",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 30.3,
+   "json": {
+    "servidor_200": {
+     "guardada_al_instalar": {
+      "cache": "homecoming-v7.60",
+      "vez": "4",
+      "etag": "\"beb6ffe3b08dd413\"",
+      "version": "1",
+      "bytes": 5504745
+     },
+     "guardada_tras_3_recargas": {
+      "cache": "homecoming-v7.60",
+      "vez": "4",
+      "etag": "\"beb6ffe3b08dd413\"",
+      "version": "1",
+      "bytes": 5504745
+     },
+     "respuestas_del_servidor": [
+      200,
+      200,
+      200
+     ],
+     "se_volvio_a_escribir": false,
+     "con_version_nueva": {
+      "pantalla": {
+       "app": true,
+       "version": "2"
+      },
+      "guardada": {
+       "cache": "homecoming-v7.60",
+       "vez": "18",
+       "etag": "\"4d9b3add55010bbd\"",
+       "version": "2",
+       "bytes": 5504763
+      }
+     },
+     "sin_internet": {
+      "app": true,
+      "version": "2"
+     },
+     "errores": []
+    },
+    "servidor_304": {
+     "guardada_al_instalar": {
+      "cache": "homecoming-v7.60",
+      "vez": "3",
+      "etag": "\"beb6ffe3b08dd413\"",
+      "version": "1",
+      "bytes": 5504745
+     },
+     "guardada_tras_3_recargas": {
+      "cache": "homecoming-v7.60",
+      "vez": "3",
+      "etag": "\"beb6ffe3b08dd413\"",
+      "version": "1",
+      "bytes": 5504745
+     },
+     "respuestas_del_servidor": [
+      304,
+      304,
+      304
+     ],
+     "se_volvio_a_escribir": false,
+     "con_version_nueva": {
+      "pantalla": {
+       "app": true,
+       "version": "2"
+      },
+      "guardada": {
+       "cache": "homecoming-v7.60",
+       "vez": "18",
+       "etag": "\"4d9b3add55010bbd\"",
+       "version": "2",
+       "bytes": 5504763
+      }
+     },
+     "sin_internet": {
+      "app": true,
+      "version": "2"
+     },
+     "errores": []
+    }
+   }
+  },
+  {
+   "id": "R10-03",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.9,
+   "json": {
+    "c1": [
+     "status",
+     "polite"
+    ],
+    "c2": {
+     "msg": "Último pago deshecho.",
+     "on": [
+      "toast on",
+      "visible",
+      "1",
+      "Último pago deshecho."
+     ],
+     "off": [
+      "toast",
+      "hidden",
+      "0",
+      "Último pago deshecho."
+     ],
+     "arbol": {
+      "aria_snapshot": false,
+      "nodos_cdp": 0
+     },
+     "arbol_hoy": {
+      "aria_snapshot": false,
+      "nodos_cdp": 0
+     }
+    },
+    "c3": {
+     "on": [
+      "toast on",
+      "visible",
+      "1",
+      "Aviso de prueba R10-03"
+     ],
+     "arbol": {
+      "aria_snapshot": true,
+      "nodos_cdp": 2
+     },
+     "a_1_5s": [
+      "toast on",
+      "visible",
+      "1",
+      "Aviso de prueba R10-03"
+     ]
+    },
+    "c4": {
+     "primero_ido": [
+      "toast",
+      "hidden",
+      "0",
+      "Primero"
+     ],
+     "segundo": [
+      "toast on",
+      "visible",
+      "1",
+      "Segundo"
+     ],
+     "segundo_noche": [
+      "toast on",
+      "visible",
+      "1",
+      "Segundo"
+     ],
+     "segundo_ido": [
+      "toast",
+      "hidden",
+      "0",
+      "Segundo"
+     ]
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R10-04",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 27.7,
+   "json": {
+    "es_shTotal": {
+     "h3": "Lo que debés, deuda por deuda",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Lo que debés, deuda por deuda",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shFundLog": {
+     "h3": "Entradas y salidas",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Entradas y salidas",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shExtra": {
+     "h3": "Anotar un pago extra",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Anotar un pago extra",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shWhy": {
+     "h3": "¿Cuál me conviene?",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "¿Cuál me conviene?",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shBudget": {
+     "h3": "Cuánto pago al mes",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Cuánto pago al mes",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shWhatIf": {
+     "h3": "¿Y si…?",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "¿Y si…?",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shSetField": {
+     "h3": "Lo que te llega al mes",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Lo que te llega al mes",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shStk": {
+     "h3": "Tu plan armado",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Tu plan armado",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shHist": {
+     "h3": "Tarjeta BAC",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Tarjeta BAC",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shPay": {
+     "h3": "Ya pagué",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Ya pagué",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shDebt": {
+     "h3": "Deuda",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Deuda",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shDebtNew": {
+     "h3": "Nueva deuda",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Nueva deuda",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shYearlyView": {
+     "h3": "Marchamo",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Marchamo",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shYearly": {
+     "h3": "Gasto del año",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Gasto del año",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shEss": {
+     "h3": "Lo básico",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Lo básico",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shFund": {
+     "h3": "Agregué a mi ahorro",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Agregué a mi ahorro",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shSyncConf": {
+     "h3": "Confirmá tu clave",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Confirmá tu clave",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shSyncJoin": {
+     "h3": "Traer tus datos",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Traer tus datos",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shMonth": {
+     "h3": "Pagos de este mes",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Pagos de este mes",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shWay": {
+     "h3": "Cuánto del camino llevás",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Cuánto del camino llevás",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shPays": {
+     "h3": "Historial de pagos",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Historial de pagos",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shAlbum": {
+     "h3": "Tu álbum",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Tu álbum",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shSync": {
+     "h3": "Tu respaldo",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Tu respaldo",
+       "desc": ""
+      }
+     ]
+    },
+    "es_shMore": {
+     "h3": "Más",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Más",
+       "desc": ""
+      }
+     ]
+    },
+    "es_encadena": {
+     "h3": "Lo básico",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Lo básico",
+       "desc": ""
+      }
+     ]
+    },
+    "es_confirm": {
+     "pregunta": "Se borra la copia cerrada del servidor y se apaga el respaldo. Los otros teléfonos dejan de sincronizar. Tus datos siguen en este teléfono.",
+     "foco": "confirmNo",
+     "ax": [
+      {
+       "role": "alertdialog",
+       "name": "",
+       "desc": "Se borra la copia cerrada del servidor y se apaga el respaldo. Los otros teléfonos dejan de sincronizar. Tus datos siguen en este teléfono."
+      }
+     ]
+    },
+    "es_tour": {
+     "visible": true,
+     "t": "Tu deuda, en horas de trabajo",
+     "b": "Lo que debés, dividido entre lo que ganás por hora. Cada pago trae horas de vuelta a casa.",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Tu deuda, en horas de trabajo",
+       "desc": "Lo que debés, dividido entre lo que ganás por hora. Cada pago trae horas de vuelta a casa."
+      }
+     ]
+    },
+    "en_shTotal": {
+     "h3": "What you owe, debt by debt",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "What you owe, debt by debt",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shFundLog": {
+     "h3": "Money in and out",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Money in and out",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shExtra": {
+     "h3": "Log an extra payment",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Log an extra payment",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shWhy": {
+     "h3": "Which is best for me?",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Which is best for me?",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shBudget": {
+     "h3": "What I pay each month",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "What I pay each month",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shWhatIf": {
+     "h3": "What if…?",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "What if…?",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shSetField": {
+     "h3": "What comes in each month",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "What comes in each month",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shStk": {
+     "h3": "Your plan built",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Your plan built",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shHist": {
+     "h3": "Tarjeta BAC",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Tarjeta BAC",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shPay": {
+     "h3": "I paid",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "I paid",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shDebt": {
+     "h3": "Debt",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Debt",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shDebtNew": {
+     "h3": "New debt",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "New debt",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shYearlyView": {
+     "h3": "Marchamo",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Marchamo",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shYearly": {
+     "h3": "Yearly cost",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Yearly cost",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shEss": {
+     "h3": "Essentials",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Essentials",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shFund": {
+     "h3": "I added to my savings",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "I added to my savings",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shSyncConf": {
+     "h3": "Confirm your key",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Confirm your key",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shSyncJoin": {
+     "h3": "Bring your data",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Bring your data",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shMonth": {
+     "h3": "This month's payments",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "This month's payments",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shWay": {
+     "h3": "How far you have come",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "How far you have come",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shPays": {
+     "h3": "Payment history",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Payment history",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shAlbum": {
+     "h3": "Your album",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Your album",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shSync": {
+     "h3": "Your backup",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Your backup",
+       "desc": ""
+      }
+     ]
+    },
+    "en_shMore": {
+     "h3": "More",
+     "labelledby": "sheetT",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "More",
+       "desc": ""
+      }
+     ]
+    },
+    "en_encadena": {
+     "h3": "Essentials",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Essentials",
+       "desc": ""
+      }
+     ]
+    },
+    "en_confirm": {
+     "pregunta": "The locked copy is deleted from the server and backup is turned off. The other phones stop syncing. Your data stays on this phone.",
+     "foco": "confirmNo",
+     "ax": [
+      {
+       "role": "alertdialog",
+       "name": "",
+       "desc": "The locked copy is deleted from the server and backup is turned off. The other phones stop syncing. Your data stays on this phone."
+      }
+     ]
+    },
+    "en_tour": {
+     "visible": true,
+     "t": "Your debt, in hours of work",
+     "b": "What you owe, divided by what you earn per hour. Each payment brings hours back home.",
+     "ax": [
+      {
+       "role": "dialog",
+       "name": "Your debt, in hours of work",
+       "desc": "What you owe, divided by what you earn per hour. Each payment brings hours back home."
+      }
+     ]
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R10-06",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 20.3,
+   "json": {
+    "c1": [
+     [
+      [
+       "today",
+       true,
+       "page"
+      ],
+      [
+       "debts",
+       false,
+       null
+      ],
+      [
+       "savings",
+       false,
+       null
+      ],
+      [
+       "progress",
+       false,
+       null
+      ]
+     ],
+     [
+      [
+       "today",
+       false,
+       null
+      ],
+      [
+       "debts",
+       true,
+       "page"
+      ],
+      [
+       "savings",
+       false,
+       null
+      ],
+      [
+       "progress",
+       false,
+       null
+      ]
+     ],
+     [
+      [
+       "today",
+       false,
+       null
+      ],
+      [
+       "debts",
+       false,
+       null
+      ],
+      [
+       "savings",
+       true,
+       "page"
+      ],
+      [
+       "progress",
+       false,
+       null
+      ]
+     ],
+     [
+      [
+       "today",
+       false,
+       null
+      ],
+      [
+       "debts",
+       false,
+       null
+      ],
+      [
+       "savings",
+       false,
+       null
+      ],
+      [
+       "progress",
+       true,
+       "page"
+      ]
+     ],
+     [
+      [
+       "today",
+       true,
+       "page"
+      ],
+      [
+       "debts",
+       false,
+       null
+      ],
+      [
+       "savings",
+       false,
+       null
+      ],
+      [
+       "progress",
+       false,
+       null
+      ]
+     ]
+    ],
+    "c2": {
+     "lang": [
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "theme": [
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "cur": [
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "cur_usd": [
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "theme_dark": [
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ]
+     ],
+     "lang_en": [
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ]
+     ]
+    },
+    "c3": {
+     "orden": [
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "orden2": [
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ]
+     ],
+     "ysi": [
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "ysi2": [
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ]
+    },
+    "c4": {
+     "dType": [
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "dType2": [
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "yRep": [
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "yRep2": [
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ]
+     ],
+     "wType": [
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "wType2": [
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ],
+     "wType_tema": [
+      [
+       false,
+       "false"
+      ],
+      [
+       true,
+       "true"
+      ],
+      [
+       false,
+       "false"
+      ]
+     ]
+    },
+    "c5": {
+     "onb": {
+      "html": "es-CR",
+      "pill": [
+       [
+        "en",
+        "English",
+        "en",
+        null
+       ]
+      ]
+     },
+     "onb_en": {
+      "html": "en",
+      "pill": [
+       [
+        "es",
+        "Español",
+        "es-CR",
+        null
+       ]
+      ]
+     }
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "R10-08",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 6.9,
+   "json": {
+    "reducir": [
+     [
+      {
+       "id": "payOrder",
+       "b": "auto"
+      }
+     ],
+     [
+      {
+       "id": "yearlyCard",
+       "b": "auto"
+      }
+     ]
+    ],
+    "normal": [
+     [
+      {
+       "id": "payOrder",
+       "b": "smooth"
+      }
+     ],
+     [
+      {
+       "id": "yearlyCard",
+       "b": "smooth"
+      }
+     ]
+    ],
+    "errores": []
+   },
+   "otras_lineas": "OK r10-08"
+  },
+  {
+   "id": "V750-1",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 30.3,
+   "json": {
+    "bienvenida_390": {
+     "nombre": "U+1F469 U+200D U+1F467",
+     "saludo": "Hola, Vale 👩‍👧",
+     "sin_desborde": true,
+     "saludo_al_recargar": "Hola, Vale 👩‍👧"
+    },
+    "bienvenida_320": {
+     "nombre": "U+1F469 U+200D U+1F467",
+     "saludo": "Hola, Vale 👩‍👧",
+     "sin_desborde": true,
+     "saludo_al_recargar": "Hola, Vale 👩‍👧"
+    },
+    "ajustes_solo_dia": {
+     "nombre": "U+1F469 U+200D U+1F467",
+     "dia": 20,
+     "saludo": "Hola, Vale 👩‍👧"
+    },
+    "arma_solo_cuota": {
+     "en_el_paso": "U+1F468 U+200D U+1F469 U+200D U+1F467",
+     "guardado": "U+1F468 U+200D U+1F469 U+200D U+1F467",
+     "cuota": 46000,
+     "hoy_lo_muestra_entero": true
+    },
+    "nuevas": {
+     "deuda": "U+1F468 U+200D U+1F469 U+200D U+1F467",
+     "anual": "U+1F469 U+200D U+1F4BB"
+    },
+    "ics_csv": {
+     "ics": true,
+     "csv": true
+    },
+    "limpieza": {
+     "cleanName_quita": true,
+     "ics_quita": true,
+     "cleanName_emojis": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "icsEsc_emojis": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "errores_consola": []
+   },
+   "otras_lineas": "SALTADO presupuesto: no hay app/presupuesto.html (se quitó de la beta, spec 6l U1)"
+  },
+  {
+   "id": "V750-2",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 28.4,
+   "json": {
+    "0_abre": {
+     "onb": false,
+     "salario": 0,
+     "raros": []
+    },
+    "1_archivo_salario": 0,
+    "1_restaurar": {
+     "pregunta": true,
+     "aviso": "Respaldo restaurado.",
+     "salario": 0,
+     "mismo_plan": true,
+     "raros": []
+    },
+    "2_A_activado": true,
+    "2_conectar": {
+     "conectado": true,
+     "error": "",
+     "salario": 0,
+     "mismo_plan": true
+    },
+    "3_ya_conectados": {
+     "iguales": true,
+     "pago_llega": true,
+     "gasto_llega": true,
+     "salario": [
+      0,
+      0
+     ],
+     "estado": [
+      "Respaldado hace un momento.",
+      "Respaldado hace un momento."
+     ]
+    },
+    "4_rango": {
+     "salario_0": [
+      true,
+      true
+     ],
+     "salario_null": [
+      true,
+      true
+     ],
+     "salario_negativo": [
+      false,
+      false
+     ],
+     "horas_0": [
+      false,
+      false
+     ]
+    },
+    "4_horas_0_archivo": {
+     "pregunta": false,
+     "aviso": "Ese archivo no es un respaldo de Homecoming.",
+     "igual": true
+    },
+    "http_4xx": [
+     "GET /v/… 404"
+    ],
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "V750-3",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 56.2,
+   "json": {
+    "num_invisibles_malos": {},
+    "num_reales": [
+     150000,
+     150000,
+     150000,
+     150000
+    ],
+    "num_control": {
+     "¢150.000": 150000,
+     "₡150.000": 150000,
+     "150.000": 150000,
+     "₡60.000,50": 60000.5,
+     "36,48": 36.48,
+     "36.48": 36.48,
+     "¢ 50.000": 50000,
+     "150 000": 150000,
+     "¢150.000﻿": 150000,
+     "1.450.000": 1450000,
+     "127,500.00": 127500,
+     "": 0,
+     "abc": 0
+    },
+    "salario": {
+     "390_fill": {
+      "campo": "'950,000'",
+      "salario": 950000,
+      "hoy_antes": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "hoy_despues": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "stickers_antes": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "stickers_despues": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "recargar": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "salario_recargar": 950000
+     },
+     "390_type": {
+      "campo": "'950,000'",
+      "salario": 950000,
+      "hoy_antes": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "hoy_despues": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "stickers_antes": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "stickers_despues": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "recargar": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "salario_recargar": 950000
+     },
+     "390_paste": {
+      "campo": "'950,000'",
+      "salario": 950000,
+      "hoy_antes": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "hoy_despues": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "stickers_antes": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "stickers_despues": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "recargar": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "salario_recargar": 950000
+     },
+     "320_fill": {
+      "campo": "'950,000'",
+      "salario": 950000,
+      "hoy_antes": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "hoy_despues": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "stickers_antes": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "stickers_despues": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "recargar": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "salario_recargar": 950000
+     },
+     "320_type": {
+      "campo": "'950,000'",
+      "salario": 950000,
+      "hoy_antes": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "hoy_despues": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "stickers_antes": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "stickers_despues": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "recargar": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "salario_recargar": 950000
+     },
+     "320_paste": {
+      "campo": "'950,000'",
+      "salario": 950000,
+      "hoy_antes": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "hoy_despues": [
+       "₡3,378,333 · a ₡5,491 la hora de trabajo"
+      ],
+      "stickers_antes": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "stickers_despues": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "recargar": [
+       "pay1",
+       "ontime1",
+       "h8"
+      ],
+      "salario_recargar": 950000
+     }
+    },
+    "pago": {
+     "390_fill": {
+      "n": 6,
+      "total": 150000,
+      "bal": 475290,
+      "campo": "'150,000'",
+      "bal_antes": 620000
+     },
+     "390_type": {
+      "n": 6,
+      "total": 150000,
+      "bal": 475290,
+      "campo": "'150,000'",
+      "bal_antes": 620000
+     },
+     "390_paste": {
+      "n": 6,
+      "total": 150000,
+      "bal": 475290,
+      "campo": "'150,000'",
+      "bal_antes": 620000
+     },
+     "320_fill": {
+      "n": 6,
+      "total": 150000,
+      "bal": 475290,
+      "campo": "'150,000'",
+      "bal_antes": 620000
+     },
+     "320_type": {
+      "n": 6,
+      "total": 150000,
+      "bal": 475290,
+      "campo": "'150,000'",
+      "bal_antes": 620000
+     },
+     "320_paste": {
+      "n": 6,
+      "total": 150000,
+      "bal": 475290,
+      "campo": "'150,000'",
+      "bal_antes": 620000
+     }
+    },
+    "errores_consola": []
+   },
+   "otras_lineas": "SALTADO presupuesto: no hay app/presupuesto.html (se quitó de la beta, spec 6l U1)"
+  },
+  {
+   "id": "V750-4",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 161.4,
+   "json": {
+    "basico": {
+     "fill_390": {
+      "guardado": 1e+21,
+      "campo_ajustes": "1,000,000,000,000,000,000,000",
+      "campo_hoja": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1e+21,
+      "tras_recargar": 1e+21,
+      "errores": []
+     },
+     "fill_320": {
+      "guardado": 1e+21,
+      "campo_ajustes": "1,000,000,000,000,000,000,000",
+      "campo_hoja": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1e+21,
+      "tras_recargar": 1e+21,
+      "errores": []
+     },
+     "type_390": {
+      "guardado": 1e+21,
+      "campo_ajustes": "1,000,000,000,000,000,000,000",
+      "campo_hoja": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1e+21,
+      "tras_recargar": 1e+21,
+      "errores": []
+     },
+     "type_320": {
+      "guardado": 1e+21,
+      "campo_ajustes": "1,000,000,000,000,000,000,000",
+      "campo_hoja": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1e+21,
+      "tras_recargar": 1e+21,
+      "errores": []
+     },
+     "paste_390": {
+      "guardado": 1e+21,
+      "campo_ajustes": "1,000,000,000,000,000,000,000",
+      "campo_hoja": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1e+21,
+      "tras_recargar": 1e+21,
+      "errores": []
+     },
+     "paste_320": {
+      "guardado": 1e+21,
+      "campo_ajustes": "1,000,000,000,000,000,000,000",
+      "campo_hoja": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1e+21,
+      "tras_recargar": 1e+21,
+      "errores": []
+     }
+    },
+    "stickers": {
+     "390": {
+      "tras_ahorro": [
+       "ess",
+       "fund0"
+      ],
+      "tras_lo_basico_sin_tocar": [
+       "ess",
+       "fund0"
+      ],
+      "tras_corregir_y_recargar": [
+       "ess",
+       "fund0"
+      ],
+      "esenciales": 800000,
+      "errores": []
+     },
+     "320": {
+      "tras_ahorro": [
+       "ess",
+       "fund0"
+      ],
+      "tras_lo_basico_sin_tocar": [
+       "ess",
+       "fund0"
+      ],
+      "tras_corregir_y_recargar": [
+       "ess",
+       "fund0"
+      ],
+      "esenciales": 800000,
+      "errores": []
+     }
+    },
+    "pago_al_mes": {
+     "fill_390": {
+      "guardado": 1.0000000000000004e+21,
+      "campo": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1.0000000000000004e+21,
+      "errores": []
+     },
+     "fill_320": {
+      "guardado": 1.0000000000000004e+21,
+      "campo": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1.0000000000000004e+21,
+      "errores": []
+     },
+     "type_390": {
+      "guardado": 1.0000000000000004e+21,
+      "campo": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1.0000000000000004e+21,
+      "errores": []
+     },
+     "type_320": {
+      "guardado": 1.0000000000000004e+21,
+      "campo": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1.0000000000000004e+21,
+      "errores": []
+     },
+     "paste_390": {
+      "guardado": 1.0000000000000004e+21,
+      "campo": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1.0000000000000004e+21,
+      "errores": []
+     },
+     "paste_320": {
+      "guardado": 1.0000000000000004e+21,
+      "campo": "1,000,000,000,000,000,000,000",
+      "tras_guardar_sin_tocar": 1.0000000000000004e+21,
+      "errores": []
+     }
+    },
+    "bienvenida": {
+     "fill_390": {
+      "guardado": 1e+21,
+      "campo_al_volver": "1,000,000,000,000,000,000,000",
+      "tras_siguiente_sin_tocar": 1e+21,
+      "paso": 3,
+      "errores": []
+     },
+     "fill_320": {
+      "guardado": 1e+21,
+      "campo_al_volver": "1,000,000,000,000,000,000,000",
+      "tras_siguiente_sin_tocar": 1e+21,
+      "paso": 3,
+      "errores": []
+     },
+     "type_390": {
+      "guardado": 1e+21,
+      "campo_al_volver": "1,000,000,000,000,000,000,000",
+      "tras_siguiente_sin_tocar": 1e+21,
+      "paso": 3,
+      "errores": []
+     },
+     "type_320": {
+      "guardado": 1e+21,
+      "campo_al_volver": "1,000,000,000,000,000,000,000",
+      "tras_siguiente_sin_tocar": 1e+21,
+      "paso": 3,
+      "errores": []
+     },
+     "paste_390": {
+      "guardado": 1e+21,
+      "campo_al_volver": "1,000,000,000,000,000,000,000",
+      "tras_siguiente_sin_tocar": 1e+21,
+      "paso": 3,
+      "errores": []
+     },
+     "paste_320": {
+      "guardado": 1e+21,
+      "campo_al_volver": "1,000,000,000,000,000,000,000",
+      "tras_siguiente_sin_tocar": 1e+21,
+      "paso": 3,
+      "errores": []
+     }
+    },
+    "arma": {
+     "fill_390": {
+      "mas": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "ahorro": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "errores": []
+     },
+     "fill_320": {
+      "mas": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "ahorro": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "errores": []
+     },
+     "type_390": {
+      "mas": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "ahorro": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "errores": []
+     },
+     "type_320": {
+      "mas": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "ahorro": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "errores": []
+     },
+     "paste_390": {
+      "mas": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "ahorro": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "errores": []
+     },
+     "paste_320": {
+      "mas": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "ahorro": [
+       1e+21,
+       "1,000,000,000,000,000,000,000",
+       1e+21
+      ],
+      "errores": []
+     }
+    },
+    "arma_max": {
+     "390": {
+      "data_v": "5000000000000000000000",
+      "campo": "5,000,000,000,000,000,000,000",
+      "ahorro": 5e+21,
+      "errores": []
+     },
+     "320": {
+      "data_v": "5000000000000000000000",
+      "campo": "5,000,000,000,000,000,000,000",
+      "ahorro": 5e+21,
+      "errores": []
+     }
+    },
+    "pago": {
+     "390": {
+      "data_amount": "1.0000000000000001e+21",
+      "campo": "1,000,000,000,000,000,100,000",
+      "pagos_nuevos": [],
+      "errores": [],
+      "tarjeta_minimo_justo": {
+       "campo": "1,000,000,000,000,000,000,000",
+       "pagos_nuevos": []
+      }
+     },
+     "320": {
+      "data_amount": "1.0000000000000001e+21",
+      "campo": "1,000,000,000,000,000,100,000",
+      "pagos_nuevos": [],
+      "errores": [],
+      "tarjeta_minimo_justo": {
+       "campo": "1,000,000,000,000,000,000,000",
+       "pagos_nuevos": []
+      }
+     }
+    },
+    "normales": {
+     "vistos": {
+      "sSal": "950,000",
+      "sHrs": "173",
+      "sEss": "400,000.125",
+      "sPay": "15",
+      "sFund": "25,000",
+      "eEss": "400,000.125",
+      "ess_guardado_sin_tocar": 400000.125,
+      "bAmt": "15,000",
+      "dBal": "620,000.5",
+      "dApr": "36.485",
+      "dMin": "45,000",
+      "dDue": "10",
+      "dIns": "1,250.25",
+      "pTotal": "45,000",
+      "pInt": "18,851",
+      "pIns": "1,250.25",
+      "yAmt": "210,000",
+      "fAmt": "",
+      "wBudget": "15,000",
+      "wFund": "25,000",
+      "onbIn": "3,500,000",
+      "onbIn_vacio": ""
+     },
+     "espera": {
+      "sSal": "950,000",
+      "sHrs": "173",
+      "sEss": "400,000.125",
+      "sPay": "15",
+      "sFund": "25,000",
+      "eEss": "400,000.125",
+      "bAmt": "15,000",
+      "dBal": "620,000.5",
+      "dApr": "36.485",
+      "dMin": "45,000",
+      "dDue": "10",
+      "dIns": "1,250.25",
+      "pTotal": "45,000",
+      "pInt": "18,851",
+      "pIns": "1,250.25",
+      "yAmt": "210,000",
+      "fAmt": "",
+      "ess_guardado_sin_tocar": 400000.125,
+      "wBudget": "15,000",
+      "wFund": "25,000",
+      "onbIn": "3,500,000",
+      "onbIn_vacio": ""
+     },
+     "errores": []
+    },
+    "cuotas": {
+     "grande": {
+      "wLeft": "1000000000000000000000",
+      "dLeft": "1000000000000000000000"
+     },
+     "normal": {
+      "wLeft": "6",
+      "dLeft": "6"
+     },
+     "errores": []
+    },
+    "errores": []
+   }
+  },
+  {
+   "id": "V750-5",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 37.9,
+   "json": {
+    "bienvenida_390": {
+     "antes": {
+      "n": 0,
+      "bal": 3500000,
+      "earned": "[]",
+      "pagos": "[]"
+     },
+     "casos": {
+      "22_y_22": {
+       "n": 0,
+       "bal": 3500000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      },
+      "20_y_20": {
+       "n": 0,
+       "bal": 3500000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      },
+      "22_y_21": {
+       "n": 0,
+       "bal": 3500000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      },
+      "iban_y_iban": {
+       "n": 0,
+       "bal": 3500000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      }
+     },
+     "recargar": {
+      "n": 0,
+      "bal": 3500000,
+      "earned": "[]",
+      "pagos": "[]"
+     },
+     "hoy_dice_pagado": false
+    },
+    "bienvenida_320": {
+     "antes": {
+      "n": 0,
+      "bal": 3500000,
+      "earned": "[]",
+      "pagos": "[]"
+     },
+     "casos": {
+      "22_y_22": {
+       "n": 0,
+       "bal": 3500000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      },
+      "20_y_20": {
+       "n": 0,
+       "bal": 3500000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      },
+      "22_y_21": {
+       "n": 0,
+       "bal": 3500000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      },
+      "iban_y_iban": {
+       "n": 0,
+       "bal": 3500000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      }
+     },
+     "recargar": {
+      "n": 0,
+      "bal": 3500000,
+      "earned": "[]",
+      "pagos": "[]"
+     },
+     "hoy_dice_pagado": false
+    },
+    "poliza": {
+     "antes": {
+      "n": 5,
+      "bal": 6400000,
+      "earned": "[\"ess\",\"fund0\",\"fund1\",\"fund2\",\"h40\",\"h8\",\"ontime1\",\"pay1\",\"plan\"]",
+      "pagos": "[{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":96000,\"ins\":0},{\"id\":\"p4\",\"debt\":\"d2\",\"date\":\"2026-09-15\",\"total\":165000,\"interest\":95000,\"ins\":0}]"
+     },
+     "casos": {
+      "total_22_poliza_22": {
+       "n": 5,
+       "bal": 6400000,
+       "earned": "[\"ess\",\"fund0\",\"fund1\",\"fund2\",\"h40\",\"h8\",\"ontime1\",\"pay1\",\"plan\"]",
+       "pagos": "[{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":96000,\"ins\":0},{\"id\":\"p4\",\"debt\":\"d2\",\"date\":\"2026-09-15\",\"total\":165000,\"interest\":95000,\"ins\":0}]",
+       "ancho": true
+      },
+      "total_22_int_11_poliza_22": {
+       "n": 5,
+       "bal": 6400000,
+       "earned": "[\"ess\",\"fund0\",\"fund1\",\"fund2\",\"h40\",\"h8\",\"ontime1\",\"pay1\",\"plan\"]",
+       "pagos": "[{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":96000,\"ins\":0},{\"id\":\"p4\",\"debt\":\"d2\",\"date\":\"2026-09-15\",\"total\":165000,\"interest\":95000,\"ins\":0}]",
+       "ancho": true
+      },
+      "total_25_int_25_poliza_0": {
+       "n": 5,
+       "bal": 6400000,
+       "earned": "[\"ess\",\"fund0\",\"fund1\",\"fund2\",\"h40\",\"h8\",\"ontime1\",\"pay1\",\"plan\"]",
+       "pagos": "[{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":96000,\"ins\":0},{\"id\":\"p4\",\"debt\":\"d2\",\"date\":\"2026-09-15\",\"total\":165000,\"interest\":95000,\"ins\":0}]",
+       "ancho": true
+      }
+     }
+    },
+    "iban_bienvenida_512000": {
+     "antes": {
+      "n": 0,
+      "bal": 512000,
+      "earned": "[]",
+      "pagos": "[]"
+     },
+     "casos": {
+      "iban_total": {
+       "n": 0,
+       "bal": 512000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      },
+      "iban_total_con_espacios": {
+       "n": 0,
+       "bal": 512000,
+       "earned": "[]",
+       "pagos": "[]",
+       "ancho": true
+      }
+     },
+     "recargar": {
+      "n": 0,
+      "bal": 512000,
+      "earned": "[]",
+      "pagos": "[]"
+     }
+    },
+    "iban_ejemplo_prestamo": {
+     "antes": {
+      "n": 5,
+      "bal": 6400000,
+      "earned": "[\"ess\",\"fund0\",\"fund1\",\"fund2\",\"h40\",\"h8\",\"ontime1\",\"pay1\",\"plan\"]",
+      "pagos": "[{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":96000,\"ins\":0},{\"id\":\"p4\",\"debt\":\"d2\",\"date\":\"2026-09-15\",\"total\":165000,\"interest\":95000,\"ins\":0}]"
+     },
+     "casos": {
+      "iban_total": {
+       "n": 5,
+       "bal": 6400000,
+       "earned": "[\"ess\",\"fund0\",\"fund1\",\"fund2\",\"h40\",\"h8\",\"ontime1\",\"pay1\",\"plan\"]",
+       "pagos": "[{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":96000,\"ins\":0},{\"id\":\"p4\",\"debt\":\"d2\",\"date\":\"2026-09-15\",\"total\":165000,\"interest\":95000,\"ins\":0}]",
+       "ancho": true
+      },
+      "iban_total_con_espacios": {
+       "n": 5,
+       "bal": 6400000,
+       "earned": "[\"ess\",\"fund0\",\"fund1\",\"fund2\",\"h40\",\"h8\",\"ontime1\",\"pay1\",\"plan\"]",
+       "pagos": "[{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":96000,\"ins\":0},{\"id\":\"p4\",\"debt\":\"d2\",\"date\":\"2026-09-15\",\"total\":165000,\"interest\":95000,\"ins\":0}]",
+       "ancho": true
+      }
+     },
+     "recargar": {
+      "n": 5,
+      "bal": 6400000,
+      "earned": "[\"ess\",\"fund0\",\"fund1\",\"fund2\",\"h40\",\"h8\",\"ontime1\",\"pay1\",\"plan\"]",
+      "pagos": "[{\"id\":\"p1\",\"debt\":\"d2\",\"date\":\"2026-08-15\",\"total\":165000,\"interest\":96000,\"ins\":0},{\"id\":\"p4\",\"debt\":\"d2\",\"date\":\"2026-09-15\",\"total\":165000,\"interest\":95000,\"ins\":0}]"
+     }
+    },
+    "control_intereses": {
+     "antes": 3500000,
+     "n": 1,
+     "bal": 3380000,
+     "total": 180000,
+     "interest": 60000,
+     "ins": 0,
+     "earned": [
+      "h8",
+      "ontime1",
+      "pay1"
+     ]
+    },
+    "control_poliza": {
+     "antes": 9200000,
+     "n": 6,
+     "bal": 9083000,
+     "total": 215000,
+     "interest": 80000,
+     "ins": 18000
+    },
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "V750-6",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 48.0,
+   "json": {
+    "archivo": {
+     "mes_13": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 24,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "mes_0": {
+      "fila": "Marchamo enero ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en enero: faltan 4 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 1,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "enero",
+      "guardado": {
+       "payday": 24,
+       "due": 5,
+       "mes": 1
+      }
+     },
+     "mes_2_5": {
+      "fila": "Marchamo marzo ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en marzo: faltan 6 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 3,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "marzo",
+      "guardado": {
+       "payday": 24,
+       "due": 5,
+       "mes": 3
+      }
+     },
+     "mes_neg": {
+      "fila": "Marchamo enero ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en enero: faltan 4 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 1,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "enero",
+      "guardado": {
+       "payday": 24,
+       "due": 5,
+       "mes": 1
+      }
+     },
+     "payday_15_5": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261016",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261016",
+      "hoy_dice": 16,
+      "mes": 12,
+      "payday": 16,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 16,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "payday_0": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261001",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261001",
+      "hoy_dice": 1,
+      "mes": 12,
+      "payday": 1,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 1,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "payday_99": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20260930",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20260930",
+      "hoy_dice": 31,
+      "mes": 12,
+      "payday": 31,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 31,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "due_8_5": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 9,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 9,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 24,
+       "due": 9,
+       "mes": 12
+      }
+     },
+     "due_0": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 1,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 1,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 24,
+       "due": 1,
+       "mes": 12
+      }
+     },
+     "due_1e9": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 30,
+      "ics_d1_largo_mes": 30,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 31,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 24,
+       "due": 31,
+       "mes": 12
+      }
+     }
+    },
+    "otro": {
+     "mes_13": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 24,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "mes_0": {
+      "fila": "Marchamo enero ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en enero: faltan 4 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 1,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "enero",
+      "guardado": {
+       "payday": 24,
+       "due": 5,
+       "mes": 1
+      }
+     },
+     "mes_2_5": {
+      "fila": "Marchamo marzo ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en marzo: faltan 6 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 3,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "marzo",
+      "guardado": {
+       "payday": 24,
+       "due": 5,
+       "mes": 3
+      }
+     },
+     "mes_neg": {
+      "fila": "Marchamo enero ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en enero: faltan 4 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 1,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "enero",
+      "guardado": {
+       "payday": 24,
+       "due": 5,
+       "mes": 1
+      }
+     },
+     "payday_15_5": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261016",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261016",
+      "hoy_dice": 16,
+      "mes": 12,
+      "payday": 16,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 16,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "payday_0": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261001",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261001",
+      "hoy_dice": 1,
+      "mes": 12,
+      "payday": 1,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 1,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "payday_99": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20260930",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20260930",
+      "hoy_dice": 31,
+      "mes": 12,
+      "payday": 31,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 31,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "due_8_5": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 9,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 9,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 24,
+       "due": 9,
+       "mes": 12
+      }
+     },
+     "due_0": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 1,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 1,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 24,
+       "due": 1,
+       "mes": 12
+      }
+     },
+     "due_1e9": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 30,
+      "ics_d1_largo_mes": 30,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 31,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "payday": 24,
+       "due": 31,
+       "mes": 12
+      }
+     }
+    },
+    "recargar": {
+     "mes_13": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "mes": 12,
+       "payday": 24,
+       "due": 5
+      },
+      "guardado_antes": {
+       "payday": 24,
+       "due": 5,
+       "mes": 13
+      }
+     },
+     "mes_0": {
+      "fila": "Marchamo enero ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en enero: faltan 4 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 1,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "enero",
+      "guardado": {
+       "mes": 1,
+       "payday": 24,
+       "due": 5
+      },
+      "guardado_antes": {
+       "payday": 24,
+       "due": 5,
+       "mes": 0
+      }
+     },
+     "mes_2_5": {
+      "fila": "Marchamo marzo ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en marzo: faltan 6 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 3,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "marzo",
+      "guardado": {
+       "mes": 3,
+       "payday": 24,
+       "due": 5
+      },
+      "guardado_antes": {
+       "payday": 24,
+       "due": 5,
+       "mes": 2.5
+      }
+     },
+     "mes_neg": {
+      "fila": "Marchamo enero ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en enero: faltan 4 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 1,
+      "payday": 24,
+      "due": 5,
+      "esperado_mes": "enero",
+      "guardado": {
+       "mes": 1,
+       "payday": 24,
+       "due": 5
+      },
+      "guardado_antes": {
+       "payday": 24,
+       "due": 5,
+       "mes": -4
+      }
+     },
+     "payday_15_5": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261016",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261016",
+      "hoy_dice": 16,
+      "mes": 12,
+      "payday": 16,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "mes": 12,
+       "payday": 16,
+       "due": 5
+      },
+      "guardado_antes": {
+       "payday": 15.5,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "payday_0": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261001",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261001",
+      "hoy_dice": 1,
+      "mes": 12,
+      "payday": 1,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "mes": 12,
+       "payday": 1,
+       "due": 5
+      },
+      "guardado_antes": {
+       "payday": 0,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "payday_99": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20260930",
+      "ics_d1": 5,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20260930",
+      "hoy_dice": 31,
+      "mes": 12,
+      "payday": 31,
+      "due": 5,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "mes": 12,
+       "payday": 31,
+       "due": 5
+      },
+      "guardado_antes": {
+       "payday": 99,
+       "due": 5,
+       "mes": 12
+      }
+     },
+     "due_8_5": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 9,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 9,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "mes": 12,
+       "payday": 24,
+       "due": 9
+      },
+      "guardado_antes": {
+       "payday": 24,
+       "due": 8.5,
+       "mes": 12
+      }
+     },
+     "due_0": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 1,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 1,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "mes": 12,
+       "payday": 24,
+       "due": 1
+      },
+      "guardado_antes": {
+       "payday": 24,
+       "due": 0,
+       "mes": 12
+      }
+     },
+     "due_1e9": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261024",
+      "ics_d1": 30,
+      "ics_d1_largo_mes": 30,
+      "hoy_pago": "20261024",
+      "hoy_dice": 24,
+      "mes": 12,
+      "payday": 24,
+      "due": 31,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "mes": 12,
+       "payday": 24,
+       "due": 31
+      },
+      "guardado_antes": {
+       "payday": 24,
+       "due": 1000000000,
+       "mes": 12
+      }
+     },
+     "los_tres": {
+      "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+      "tuPlata_undefined": false,
+      "hoja": "Se paga en diciembre: faltan 3 meses.",
+      "hoja_undefined": false,
+      "hoja_meses_con_decimales": false,
+      "ics_pago": "20261016",
+      "ics_d1": 9,
+      "ics_d1_largo_mes": 31,
+      "hoy_pago": "20261016",
+      "hoy_dice": 16,
+      "mes": 12,
+      "payday": 16,
+      "due": 9,
+      "esperado_mes": "diciembre",
+      "guardado": {
+       "mes": 12,
+       "payday": 16,
+       "due": 9
+      },
+      "guardado_antes": {
+       "payday": 15.5,
+       "due": 8.5,
+       "mes": 13
+      }
+     }
+    },
+    "conectar_syncJoin": {
+     "fila": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›",
+     "tuPlata_undefined": false,
+     "hoja": "Se paga en diciembre: faltan 3 meses.",
+     "hoja_undefined": false,
+     "hoja_meses_con_decimales": false,
+     "ics_pago": "20261016",
+     "ics_d1": 9,
+     "ics_d1_largo_mes": 31,
+     "hoy_pago": "20261016",
+     "hoy_dice": 16,
+     "mes": 12,
+     "payday": 16,
+     "due": 9,
+     "esperado_mes": "diciembre",
+     "guardado": {
+      "payday": 16,
+      "due": 9,
+      "mes": 12
+     }
+    },
+    "conectar_syncNow_30": {
+     "fila": "Marchamo marzo ₡210,000 ₡17,500 al mes ›",
+     "tuPlata_undefined": false,
+     "hoja": "Se paga en marzo: faltan 6 meses.",
+     "hoja_undefined": false,
+     "hoja_meses_con_decimales": false,
+     "ics_pago": "20260930",
+     "ics_d1": 9,
+     "ics_d1_largo_mes": 31,
+     "hoy_pago": "20260930",
+     "hoy_dice": 30,
+     "mes": 3,
+     "payday": 30,
+     "due": 9,
+     "esperado_mes": "marzo",
+     "guardado": {
+      "payday": 30,
+      "due": 9,
+      "mes": 3
+     }
+    },
+    "conectar_syncNow_0": {
+     "fila": "Marchamo marzo ₡210,000 ₡17,500 al mes ›",
+     "tuPlata_undefined": false,
+     "hoja": "Se paga en marzo: faltan 6 meses.",
+     "hoja_undefined": false,
+     "hoja_meses_con_decimales": false,
+     "ics_pago": "20261001",
+     "ics_d1": 9,
+     "ics_d1_largo_mes": 31,
+     "hoy_pago": "20261001",
+     "hoy_dice": 1,
+     "mes": 3,
+     "payday": 1,
+     "due": 9,
+     "esperado_mes": "marzo",
+     "guardado": {
+      "payday": 1,
+      "due": 9,
+      "mes": 3
+     }
+    },
+    "conectar_final": {
+     "versiones": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "iguales": true,
+     "A": {
+      "payday": 1,
+      "due": 9,
+      "mes": 3
+     },
+     "msgA": "",
+     "msgB": ""
+    },
+    "control": {
+     "base": {
+      "load": true,
+      "applyShared": true,
+      "archivo": true
+     },
+     "cards": {
+      "load": true,
+      "applyShared": true,
+      "archivo": true
+     },
+     "small": {
+      "load": true,
+      "applyShared": true,
+      "archivo": true
+     },
+     "house": {
+      "load": true,
+      "applyShared": true,
+      "archivo": true
+     },
+     "tight": {
+      "load": true,
+      "applyShared": true,
+      "archivo": true
+     },
+     "split": {
+      "load": true,
+      "applyShared": true,
+      "archivo": true
+     },
+     "cuotas": {
+      "load": true,
+      "applyShared": true,
+      "archivo": true
+     }
+    },
+    "control_archivo_igual": true,
+    "errores": []
+   }
+  },
+  {
+   "id": "V750-7",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 86.9,
+   "json": {
+    "1_raros_antes": [],
+    "1_archivo": {
+     "pago_sin_interest": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "pago_sin_ins": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "deuda_sin_balance": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "ahorro_sin_balance": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "deuda_sin_min": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "deuda_sin_apr": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "deuda_sin_due": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "gasto_sin_amount": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "gasto_sin_month": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "deuda_due_null": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     },
+     "gasto_month_null": {
+      "revisa": [
+       false,
+       false
+      ],
+      "pregunta": false,
+      "aviso": "Ese archivo no es un respaldo de Homecoming.",
+      "igual": true,
+      "raros": []
+     }
+    },
+    "1_archivo_entra": [],
+    "1_control_bueno": {
+     "pregunta": true,
+     "aviso": "Respaldo restaurado.",
+     "salario": 2000000,
+     "raros": []
+    },
+    "1_control_pago_null": [
+     false,
+     false
+    ],
+    "1_control_monto_null": {
+     "deuda_balance_null": {
+      "revisa": [
+       true,
+       true
+      ],
+      "pregunta": true,
+      "aviso": "Respaldo restaurado.",
+      "raros": []
+     },
+     "deuda_min_null": {
+      "revisa": [
+       true,
+       true
+      ],
+      "pregunta": true,
+      "aviso": "Respaldo restaurado.",
+      "raros": []
+     },
+     "deuda_apr_null": {
+      "revisa": [
+       true,
+       true
+      ],
+      "pregunta": true,
+      "aviso": "Respaldo restaurado.",
+      "raros": []
+     },
+     "gasto_amount_null": {
+      "revisa": [
+       true,
+       true
+      ],
+      "pregunta": true,
+      "aviso": "Respaldo restaurado.",
+      "raros": []
+     },
+     "ahorro_balance_null": {
+      "revisa": [
+       true,
+       true
+      ],
+      "pregunta": true,
+      "aviso": "Respaldo restaurado.",
+      "raros": []
+     }
+    },
+    "2_conecta_bueno": {
+     "conectado": true,
+     "error": ""
+    },
+    "2_ya_conectados": {
+     "pago_sin_ins": {
+      "C_igual": true,
+      "C_estado": "err",
+      "C_raros": []
+     },
+     "deuda_sin_balance": {
+      "C_igual": true,
+      "C_estado": "err",
+      "C_raros": []
+     }
+    },
+    "2_conectar_con_datos_rotos": {
+     "conectado": false,
+     "error": "Ese código no existe o ya venció. Pedí uno nuevo en el otro teléfono.",
+     "aviso_de_siempre": true,
+     "raros": []
+    },
+    "3_hechos_en_la_app": {
+     "pagos": 3,
+     "extra": 1,
+     "ahorro": 65000,
+     "log": 2,
+     "gastos": 1,
+     "deudas": [
+      [
+       "Tarjeta BCR",
+       8
+      ],
+      [
+       "Préstamo del carro",
+       1
+      ]
+     ]
+    },
+    "3_buenos": {
+     "demo_base": [
+      true,
+      true
+     ],
+     "demo_cards": [
+      true,
+      true
+     ],
+     "demo_small": [
+      true,
+      true
+     ],
+     "demo_house": [
+      true,
+      true
+     ],
+     "demo_tight": [
+      true,
+      true
+     ],
+     "demo_split": [
+      true,
+      true
+     ],
+     "demo_cuotas": [
+      true,
+      true
+     ],
+     "sample": [
+      true,
+      true
+     ],
+     "bienvenida": [
+      true,
+      true
+     ],
+     "arma_tu_plan": [
+      true,
+      true
+     ],
+     "deuda_nueva": [
+      true,
+      true
+     ],
+     "pagos_y_extra": [
+      true,
+      true
+     ],
+     "ahorro_y_gasto": [
+      true,
+      true
+     ]
+    },
+    "http_4xx": [
+     "GET /v/… 404"
+    ],
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "V750-8",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 33.8,
+   "json": {
+    "1_abrir": {
+     "guardado_viejo": [
+      {
+       "id": "pv1",
+       "debt": "d3",
+       "date": "2026-09-02",
+       "total": 1e+308,
+       "interest": null,
+       "ins": 0
+      },
+      {
+       "id": "pv2",
+       "debt": "d2",
+       "date": "2026-09-03",
+       "total": null,
+       "interest": null,
+       "ins": null
+      }
+     ],
+     "pagos_al_abrir": {
+      "pv1": [
+       1e+308,
+       0,
+       0
+      ],
+      "pv2": [
+       0,
+       0,
+       0
+      ]
+     },
+     "pantalla_igual": {
+      "today": true,
+      "debts": true,
+      "savings": true,
+      "progress": true,
+      "hoja_d2": true,
+      "hoja_d3": true
+     },
+     "raros": {},
+     "csv_con_null": false
+    },
+    "2_archivo_pagos": {
+     "pregunta": true,
+     "aviso": "Respaldo restaurado.",
+     "pagos": {
+      "pv1": [
+       1e+308,
+       0,
+       0
+      ],
+      "pv2": [
+       0,
+       0,
+       0
+      ]
+     },
+     "mismo_largo": true
+    },
+    "2_archivo_salario_0": {
+     "pregunta": true,
+     "aviso": "Respaldo restaurado.",
+     "salario": 0,
+     "raros": []
+    },
+    "3_A_sube": "",
+    "3_clave_pagos_viejos": {
+     "unido": true,
+     "error": "",
+     "pagos": {
+      "pv1": [
+       1e+308,
+       0,
+       0
+      ],
+      "pv2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "3_clave_salario_0": {
+     "unido": true,
+     "error": "",
+     "salario": 0
+    },
+    "4_telefonos": {
+     "vueltas": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "A_recibe_limpio": {
+      "pv1": [
+       1e+308,
+       0,
+       0
+      ],
+      "pv2": [
+       0,
+       0,
+       0
+      ]
+     },
+     "ultimo_de_A": "pv2",
+     "iguales": true,
+     "pv2_borrado_en_los_dos": true,
+     "pv1_limpio_en_los_dos": [
+      [
+       1e+308,
+       0,
+       0
+      ],
+      [
+       1e+308,
+       0,
+       0
+      ]
+     ],
+     "pago_de_A_llega": true,
+     "gasto_de_C_llega": true,
+     "null_en_alguno": false,
+     "estado": [
+      "Respaldado hace un momento.",
+      "Respaldado hace un momento."
+     ]
+    },
+    "5_rango": {
+     "pagos_null": [
+      true,
+      true
+     ],
+     "salario_0": [
+      true,
+      true
+     ],
+     "salario_null": [
+      true,
+      true
+     ],
+     "pago_negativo": [
+      false,
+      false
+     ],
+     "interes_negativo": [
+      false,
+      false
+     ],
+     "interes_texto": [
+      false,
+      false
+     ],
+     "poliza_texto": [
+      false,
+      false
+     ],
+     "salario_negativo": [
+      false,
+      false
+     ],
+     "horas_0": [
+      false,
+      false
+     ],
+     "saldo_negativo": [
+      false,
+      false
+     ],
+     "moneda_9": [
+      false,
+      false
+     ]
+    },
+    "5_pago_negativo_archivo": {
+     "pregunta": false,
+     "aviso": "Ese archivo no es un respaldo de Homecoming.",
+     "igual": true
+    },
+    "http_4xx": [
+     "GET /v/… 404",
+     "GET /v/… 404",
+     "GET /v/… 404"
+    ],
+    "errores_consola": []
+   }
+  },
+  {
+   "id": "V750-9",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 30.6,
+   "json": {
+    "v749": {
+     "planDone": true,
+     "deudas": [
+      [
+       "Todas mis deudas",
+       "(sin)"
+      ],
+      [
+       "Tarjeta",
+       "(sin)"
+      ]
+     ]
+    },
+    "b": {
+     "toast": "Respaldo restaurado.",
+     "al_restaurar": [
+      false,
+      [
+       [
+        "Todas mis deudas",
+        false
+       ],
+       [
+        "Tarjeta",
+        false
+       ]
+      ]
+     ],
+     "en_arma_tu_plan": [
+      "Todas mis deudas",
+      "Tarjeta"
+     ],
+     "tras_terminar": [
+      [
+       "Todas mis deudas",
+       false
+      ],
+      [
+       "Tarjeta",
+       false
+      ]
+     ],
+     "tras_recargar": [
+      [
+       "Todas mis deudas",
+       false
+      ],
+      [
+       "Tarjeta",
+       false
+      ]
+     ]
+    },
+    "c": {
+     "al_abrir": [
+      false,
+      [
+       [
+        "Todas mis deudas",
+        "(sin)"
+       ],
+       [
+        "Tarjeta",
+        "(sin)"
+       ]
+      ]
+     ],
+     "tras_terminar": [
+      [
+       "Todas mis deudas",
+       false
+      ],
+      [
+       "Tarjeta",
+       false
+      ]
+     ]
+    },
+    "a_control": {
+     "toast": "Respaldo restaurado.",
+     "al_restaurar": [
+      true,
+      [
+       [
+        "Todas mis deudas",
+        true
+       ]
+      ]
+     ],
+     "tras_terminar": [
+      [
+       "Tarjeta BCR",
+       false
+      ]
+     ]
+    },
+    "d_control": {
+     "al_abrir": [
+      false,
+      true,
+      [
+       [
+        "Todas mis deudas",
+        true
+       ]
+      ]
+     ],
+     "en_arma_tu_plan": []
+    },
+    "errores_consola": []
+   }
+  }
+ ],
+ "corridas": 38,
+ "pasaron": 38,
+ "fallaron": []
+}

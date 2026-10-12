@@ -1,0 +1,1 @@
+SALTADO presupuestotest: no hay app/presupuesto.html (se quitó de la beta, spec 6l U1)

@@ -1,0 +1,284 @@
+/tmp/claude-0/-home-user-Homecoming/9215ab1c-f0fb-5153-b78e-99af32f79cdd/scratchpad/bp/pruebas/v727test.py:348: SyntaxWarning: invalid escape sequence '\d'
+  const hs=rows.map(x=>{const m=x.match(/([\d,]+)\s+h/);return m?+m[1].replace(/,/g,''):0}),ps=rows.map(x=>{const m=x.match(/^(\d+)%/);return m?+m[1]:0});
+{
+"back_onboarding_step": true,
+"back_closes_sheet": true,
+"back_tab_to_today": true,
+"x_lowers_history": true,
+"back_cancels_confirm": true,
+"back_wizard_step": true,
+"back_wizard_exits_unchanged": true,
+"forward_ignored": true,
+"history_does_not_grow": true,
+"reload_at_base": true,
+"errors_nav": [],
+"no_chiquita": true,
+"no_extra_al_mes": true,
+"pequena_used": true,
+"plan_cmp_same_rule": true,
+"zero_debt_rows": {
+"es": [
+[
+false,
+"card",
+"Esta deuda ya está en cero."
+],
+[
+false,
+"loan",
+"Esta deuda ya está en cero."
+],
+[
+true,
+"loan",
+"cuota ₡18,000 · 24% · toca pagar el 10"
+],
+[
+true,
+"card",
+"mínimo ₡26,000 · 36% · toca pagar el 18"
+],
+[
+true,
+"loan",
+"cuota ₡25,000 · 0% · toca pagar el 25"
+]
+],
+"en": [
+[
+false,
+"card",
+"This debt is already at zero."
+],
+[
+false,
+"loan",
+"This debt is already at zero."
+],
+[
+true,
+"loan",
+"installment ₡18,000 · 24% · due on the 10th"
+],
+[
+true,
+"card",
+"minimum ₡26,000 · 36% · due on the 18th"
+],
+[
+true,
+"loan",
+"installment ₡25,000 · 0% · due on the 25th"
+]
+]
+},
+"zero_debt_row_no_due": true,
+"zero_debt_row_no_due_en": true,
+"debt_rows_ordinal": {
+"en": [
+[
+1,
+"card",
+"minimum ₡10,000 · 24% · due on the 1st"
+],
+[
+2,
+"loan",
+"installment ₡10,000 · 24% · due on the 2nd"
+],
+[
+3,
+"card",
+"minimum ₡10,000 · 24% · due on the 3rd"
+],
+[
+11,
+"loan",
+"installment ₡10,000 · 24% · due on the 11th"
+],
+[
+12,
+"card",
+"minimum ₡10,000 · 24% · due on the 12th"
+],
+[
+13,
+"loan",
+"installment ₡10,000 · 24% · due on the 13th"
+],
+[
+21,
+"card",
+"minimum ₡10,000 · 24% · due on the 21st"
+],
+[
+22,
+"loan",
+"installment ₡10,000 · 24% · due on the 22nd"
+],
+[
+31,
+"loan",
+"installment ₡10,000 · 24% · due on the 30th"
+],
+[
+23,
+"cuotas",
+"₡10,000 a month · 2 left · due on the 23rd"
+]
+],
+"es": [
+"mínimo ₡10,000 · 24% · toca pagar el 1",
+"cuota ₡10,000 · 24% · toca pagar el 2",
+"mínimo ₡10,000 · 24% · toca pagar el 3",
+"cuota ₡10,000 · 24% · toca pagar el 11",
+"mínimo ₡10,000 · 24% · toca pagar el 12",
+"cuota ₡10,000 · 24% · toca pagar el 13",
+"mínimo ₡10,000 · 24% · toca pagar el 21",
+"cuota ₡10,000 · 24% · toca pagar el 22",
+"cuota ₡10,000 · 24% · toca pagar el 30",
+"₡10,000 al mes · faltan 2 · toca pagar el 23"
+]
+},
+"debt_rows_ordinal_en": true,
+"surprise_one_more_month_en": true,
+"errors_text": [],
+"night_paper_calendar": true,
+"night_paper_wallet": true,
+"jar_parts_ok": true,
+"jar_full_night_ink": true,
+"jar_night_ink_outside_light": true,
+"jar_anim_sequence": true,
+"jar_toast": true,
+"errors_jar": [],
+"demo_visible_for_real_data": true,
+"demo_hint_own": true,
+"demo_own_asks_first": true,
+"demo_own_kept_after_cancel": true,
+"demo_list_6": true,
+"demo_rates_legal": true,
+"demo_no_bank_names": true,
+"demo_loaded_cards": true,
+"plan_rows_tappable": true,
+"cards_recommends_avalanche": true,
+"pick_highlights_card": true,
+"pick_swaps_back": true,
+"method_sheet_words": 24,
+"method_sheet": true,
+"method_sheet_keeps_pick": true,
+"choose_goes_step5": true,
+"tie_without_badge": true,
+"small_recommends_snowball": true,
+"same_first_why_is_true": true,
+"same_first_swap_why_is_true": true,
+"two_same_then_split_why_is_true": true,
+"two_same_then_split_swap_why_is_true": true,
+"last_cuota_no_door_no_saving": true,
+"big_min_no_door_no_saving": true,
+"cuotas_mix_smallest_with_interest": true,
+"cuotas_mix_matches_deudas": true,
+"cuotas_plain_first_with_interest": true,
+"b7_mama_0_cuotas_step4": true,
+"b7_mama_0_cuotas_deudas": true,
+"b7_mama_0_cuotas_en": true,
+"cuo_one_loan_at_0": true,
+"b3_two_debts_says_saving": true,
+"b3_tie_month1_says_saving": true,
+"b3_sweep": {
+"n": 400,
+"doors": 315,
+"same": 85,
+"nbad": 0
+},
+"b3_sweep_bad": [],
+"b3_sweep_ok": true,
+"b4_engine_story": {
+"month": 9,
+"snow": [
+"Préstamo del carro"
+],
+"aval": [
+"Tarjeta"
+],
+"cardEndS": 20,
+"cardEndA": 20
+},
+"b4_loan_card_engine": true,
+"b4_loan_card_no_false_after": true,
+"b4_loan_card_swap_no_false_after": true,
+"b4_sweep": {
+"n": 900,
+"doors": 477,
+"same": 423,
+"named": 75,
+"gen": 27,
+"nbad": 0
+},
+"b4_sweep_mix": {
+"n": 450,
+"doors": 207,
+"same": 243,
+"named": 36,
+"gen": 12,
+"nbad": 0
+},
+"b4_sweep_zero": {
+"n": 600,
+"doors": 258,
+"same": 342,
+"named": 39,
+"gen": 3,
+"z0": 40,
+"nbad": 0
+},
+"b4_sweep_bad": [],
+"b4_sweep_ok": true,
+"b4_sweep_zero_ok": true,
+"errors_demo": [],
+"step2_one_line": true,
+"step3_short_explained": true,
+"hoy_short_no_red": true,
+"errors_copy": [],
+"tumes_base_390": true,
+"tumes_no_overflow_base_390": true,
+"total_rows_base_390": true,
+"total_hours_match_hoy_base_390": true,
+"total_pct_100_base_390": true,
+"total_no_overflow_base_390": true,
+"total_row_opens_debt_base_390": true,
+"errors_sheets_base_390": [],
+"tumes_house_320": true,
+"tumes_no_overflow_house_320": true,
+"total_rows_house_320": true,
+"total_hours_match_hoy_house_320": true,
+"total_pct_100_house_320": true,
+"total_no_overflow_house_320": true,
+"total_row_opens_debt_house_320": true,
+"errors_sheets_house_320": [],
+"tumes_tight_320": true,
+"tumes_no_overflow_tight_320": true,
+"total_rows_tight_320": true,
+"total_hours_match_hoy_tight_320": true,
+"total_pct_100_tight_320": true,
+"total_no_overflow_tight_320": true,
+"total_row_opens_debt_tight_320": true,
+"errors_sheets_tight_320": [],
+"demo_history_forward": true,
+"debt_hours_one_count": true,
+"payday_real_end": true,
+"others_label_sums_rows": true,
+"others_named": true,
+"others_never_zero": true,
+"step4_pick_follows_rec": true,
+"step4_choice_goes_5": true,
+"step4_after_choice_follows_rec": true,
+"errors_fixes": [],
+"demo_unchanged_loads_directly": true,
+"demo_changed_asks_first": true,
+"demo_confirm_yes_loads": true,
+"demo_keeps_name": true,
+"card_keyboard_opens": true,
+"step4_keyboard_selects": true,
+"method_sheet_matches_plan": true,
+"errors_safety": []
+}

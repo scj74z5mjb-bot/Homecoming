@@ -1,0 +1,60 @@
+{
+"bad_rejected": true,
+"check_only_writes_nothing": true,
+"integrated": true,
+"other_lines_same": true,
+"old_art_same": true,
+"new_keys": [
+"stk_plan",
+"stk_ess",
+"stk_pay1",
+"stk_ontime1"
+],
+"big_written": true,
+"repo_big_files": [
+"stk-01.webp",
+"stk-02.webp",
+"stk-03.webp",
+"stk-04.webp",
+"stk-05.webp",
+"stk-06.webp",
+"stk-07.webp",
+"stk-08.webp"
+],
+"repo_big_match": true,
+"order_matches_ACH": true,
+"repo_img_iff_stk_tira": true,
+"repo_stk": [
+"stk_plan",
+"stk_ess",
+"stk_pay1",
+"stk_ontime1",
+"stk_ontime2",
+"stk_ontime3",
+"stk_ontime6",
+"stk_ontime12"
+],
+"repo_img_iff_stk": true,
+"errors_repo": [],
+"light_img_where_expected": true,
+"light_img_288": true,
+"light_rotation_kept": true,
+"light_shadow_kept": true,
+"errors_light": [],
+"dark_img_where_expected": true,
+"dark_img_288": true,
+"dark_rotation_kept": true,
+"dark_shadow_kept": true,
+"errors_dark": [],
+"drop_tira": [
+"svg"
+],
+"drop": [
+"svg",
+"img",
+"img"
+],
+"drop_tira_one": true,
+"drop_ok": true,
+"errors_drop": []
+}
