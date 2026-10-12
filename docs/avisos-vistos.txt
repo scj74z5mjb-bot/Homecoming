@@ -1,0 +1,1 @@
+# Códigos de avisos de otros chats que el chat Tablero ya leyó (uno por línea).
