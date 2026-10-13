@@ -16,7 +16,7 @@ EST = lambda: estado(tres_deudas(), tips={'today': True, 'debts': False, 'money'
 
 # 12 oct (noche), spec punto 22 · el dedo se apoya donde no hay nada tocable: con una letra más ancha, (200, 420) caía sobre un botón,
 # el «dedo» lo tocaba al soltarse, se abría una hoja y el consejo esperaba (lo correcto). Se busca el punto en la página, de 420 px hacia abajo.
-NADA_TOCABLE = """(()=>{const toca=e=>!!e.closest('button,a,input,select,textarea,label,summary,[data-action],[role=button],[onclick]');
+NADA_TOCABLE = """(()=>{const toca=e=>!!e.closest('button,a,input,select,textarea,label,summary,[data-action],[role=button],[onclick],[contenteditable]');
   for(let y=420;y<=640;y+=10){const e=document.elementFromPoint(200,y);if(e&&!toca(e))return y;}return null;})()"""
 
 
@@ -25,6 +25,12 @@ async def dedo_en_nada(pg, R, clave):
     R['ok_dedo_sin_nada_tocable_' + clave] = y is not None   # si no hay punto libre, la prueba falla en vez de tocar un botón
     R['info_dedo_y_' + clave] = y
     return y if y is not None else 420
+
+
+async def sigue_libre(pg, y, R, clave):
+    # el diseño se puede mover después de tocar la pestaña: justo antes de soltar, lo que hay bajo el dedo tampoco es tocable
+    libre = await pg.evaluate("(y)=>{const e=document.elementFromPoint(200,y);return !!e&&!e.closest('button,a,input,select,textarea,label,summary,[data-action],[role=button],[onclick],[contenteditable]')}", y)
+    R['ok_dedo_sigue_sin_nada_tocable_' + clave] = libre
 
 
 async def abre_en(pg, ms_max, paso=100):
@@ -53,6 +59,7 @@ async def caso(nueva, motor):
     t = await abre_en(pg, 2500)
     R['a_abrio_con_dedo_ms'] = t
     R['ok_a_no_abre_con_el_dedo'] = t is None
+    await sigue_libre(pg, y, R, 'a')
     await cs.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
     t2 = await abre_en(pg, 2000)
     R['a_tras_soltar_ms'] = t2
