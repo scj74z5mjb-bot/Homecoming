@@ -96,6 +96,7 @@ python zoomtest.py       # doble toque sin acercar (v7.12, otra vez el 8 oct): t
 python flechatest.py     # la flecha de la etiqueta del recorrido va pegada a la burbuja, sin rendija (8 oct): la base entra en la curva, al lado y debajo, Chromium y WebKit (usa assert)
 ```
 Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome python ...`. En Claude Code en la web el contenedor ya trae Chromium, así que no hace falta `playwright install`: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Sin eso, el Playwright nuevo busca otra versión y falla.
+**Dos letras (12 oct, spec punto 21):** la app usa la letra del teléfono, y la del contenedor cambia (Inter en unos, Liberation Sans en otros). Las pruebas de medidas (`achtest`, `etiquetadtest`, `rtest`, `botonestest`, `margenestest`, `v710`, `tuitest`) se corren también con `FONTCONFIG_FILE=$PWD/letra-angosta.conf` desde `pruebas/`, y tienen que pasar con las dos; `fc-match sans-serif` dice cuál está puesta. Nunca `FONTCONFIG_FILE` vacío: deja al navegador sin letras. La de Apple (SF Pro) no está: lo último lo mira Wilmer en su iPhone.
 Revisor visual: el agente `revisor-iphone` (`.claude/agents/revisor-iphone.md`) corre margenestest y botonestest, mira las capturas y compara con las de Wilmer; solo informa.
 Ojo: las pruebas imprimen JSON y casi no usan `assert`; salir con código 0 no alcanza. Hay que leer cada valor. Todas deben pasar y sin errores de consola antes de proponer un commit.
 
