@@ -129,3 +129,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 ## 12 oct 2026, 11:35 p. m. · PF6 y las comas (kanban, nota, y chat Tablero)
 - Nota en la tarjeta PF6 del kanban (11:35 p. m.): «los números siempre con comas y está bien lo de pf6». En el chat Tablero: «ya le di guardar y me gusta la propuesta».
 - Queda: la frase «Este pago no alcanza…» de «Ya pagué» se muestra a la vista, no escondida dentro de «Cambiar intereses o fecha» (propuesta de Diseño en PF6, aprobada). Los montos van siempre con coma de miles (₡100,000): confirma el spec, «Formato de dinero» (l. 58), y vale también para maquetas, tarjetas y fotos.
+
+## 13 oct 2026, ~1:15 a. m. · el pase a 300 mil y el esfuerzo (chat Tablero)
+- Wilmer: «ok bajémoslo a 300mil, SI ME DICES QUE TODO SIGUE FUNCIONANDO. QUE NADA SE PIERDE. CONFIRMAME. en medium no sale bien el diseño? o mejor dejarlo en high?»
+- Queda, con condición: el latido pasa de 500 mil a 300 mil tokens solo si Tablero comprueba que el pase sigue funcionando (prueba del latido en verde) y se lo confirma. Lo construye un agente del rápido; lo revisa Tablero. Después App y Diseño copian el hook.
+- Esfuerzo: se queda en high (respuesta de Tablero: medium baja la calidad en revisiones y diseño; Wilmer ya dijo que high le sirve). Quitar la variable no lo cambia: el `effortLevel: high` del proyecto cuenta (D013, documentación cruda).
