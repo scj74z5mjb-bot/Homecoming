@@ -1,0 +1,12 @@
+romper: True | variantes: 2 | comparaciones (variante × datos): 44 | distintas: 99 | errores de consola: ninguno
+   ["q-cajitas", "base", 0.5, "₡", "detalle de la quincena", ["Del 1 al 15 Entra ₡725,000 Sale −₡689,354 Queda ₡35,646", "Del 16 al fin de mes Entra ₡725,000 Sale −₡719,354 Queda ₡5,646"], ["Del 1 al 15 Entra ₡725,000 Sale −₡719,354 Queda ₡5,646", "Del 16 al fin de mes Entra ₡725,000 Sale −₡689,354 Que
+   ["q-cajitas", "base", 0.5, "₡", "quincena a la vista", ["₡35,646", "₡5,646"], ["₡5,646", "₡35,646"]]
+   ["q-cajitas", "base", 0.48, "₡", "detalle de la quincena", ["Del 1 al 15 Entra ₡696,000 Sale −₡689,354 Queda ₡6,646", "Del 16 al fin de mes Entra ₡754,000 Sale −₡719,354 Queda ₡34,646"], ["Del 1 al 15 Entra ₡696,000 Sale −₡719,354 Queda −₡23,354 Pasá ₡23,354 de la otra quincena.", "Del 16 al fin de 
+   ["q-cajitas", "base", 0.48, "₡", "quincena a la vista", ["₡6,646", "₡34,646"], ["−₡23,354", "₡64,646"]]
+   ["q-cajitas", "base", 0.48, "₡", "Pasá…", [], ["Pasá ₡23,354 de la otra quincena."]]
+   ["q-cajitas", "base", 0.6, "₡", "detalle de la quincena", ["Del 1 al 15 Entra ₡870,000 Sale −₡689,354 Queda ₡180,646", "Del 16 al fin de mes Entra ₡580,000 Sale −₡719,354 Queda −₡139,354 Pasá ₡139,354 de la otra quincena."], ["Del 1 al 15 Entra ₡870,000 Sale −₡719,354 Queda ₡150,646", "Del 16 al fin
+   ["q-cajitas", "base", 0.6, "₡", "quincena a la vista", ["₡180,646", "−₡139,354"], ["₡150,646", "−₡109,354"]]
+   ["q-cajitas", "base", 0.6, "₡", "Pasá…", ["Pasá ₡139,354 de la otra quincena."], ["Pasá ₡109,354 de la otra quincena."]]
+   ["q-cajitas", "cards", 0.5, "₡", "detalle de la quincena", ["Del 1 al 15 Entra ₡600,000 Sale −₡488,125 Queda ₡111,875", "Del 16 al fin de mes Entra ₡600,000 Sale −₡618,125 Queda −₡18,125 Pasá ₡18,125 de la otra quincena."], ["Del 1 al 15 Entra ₡600,000 Sale −₡618,125 Queda −₡18,125 Pasá ₡18,125 de l
+   ["q-cajitas", "cards", 0.5, "₡", "quincena a la vista", ["₡111,875", "−₡18,125"], ["−₡18,125", "₡111,875"]]
+OK

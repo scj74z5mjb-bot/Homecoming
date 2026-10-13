@@ -1,0 +1,53 @@
+romper: True | casos: 312 | errores de consola: ninguno | casos con alguna falla: 312
+  ('hoy-con-consejo', 'chica', 'button.btn wide «I paid»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'button.btn wide «Ya pagué»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'div.big «₡140,000»') 12 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'div.eyebrow «DID YOU KNOW?»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'div.eyebrow «TU PRÓXIMO PAGO»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'div.eyebrow «YOUR NEXT PAYMENT»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'div.eyebrow «¿SABÍAS QUE…?»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'h1. «Hi, Wilmer»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'h1. «Hola, Wilmer»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'p.body «If a private company doe»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'p.body «Si una empresa privada n»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'p.lead «Hoy es lunes 5 de octubr»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'p.lead «Today is Monday, October»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'p.linea «Tarjeta BAC\nDue on the 5»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'p.linea «Tarjeta BAC\nToca pagar e»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span. «1,935»') 12 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.dl «Did extra money come in?»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.dl «See the 3 payments this »') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.dl «Ver los 3 pagos del mes»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span.dl «¿Te cayó plata extra?»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span.eyebrow «Ahorro de emergencia»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span.eyebrow «Cuánto del camino llevás»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span.eyebrow «Emergency savings»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.eyebrow «Hasta que te paguen»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span.eyebrow «How far you have come»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.eyebrow «Tu deuda, en horas de tr»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span.eyebrow «Until payday»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.eyebrow «Your debt, in hours of w»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.ltt «How does this screen wor»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.ltt «¿Cómo funciona esta pant»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span.num «1,935 h»') 12 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.num «3%»') 12 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.num «₡1,800,000»') 12 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.num «₡41,292»') 12 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.sub «2.2 meses de lo básico»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo', 'chica', 'span.sub «2.2 months of essentials»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.sub «Left until the 24th»') 6 casos, p.ej. hoy-con-consejo|320|dark|en
+  ('hoy-con-consejo', 'chica', 'span.sub «Te quedan hasta el 24»') 6 casos, p.ej. hoy-con-consejo|320|dark|es
+  ('hoy-con-consejo-y-pro', 'chica', 'button.btn wide «I paid»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|en
+  ('hoy-con-consejo-y-pro', 'chica', 'button.btn wide «Ya pagué»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|es
+  ('hoy-con-consejo-y-pro', 'chica', 'div.big «₡140,000»') 12 casos, p.ej. hoy-con-consejo-y-pro|320|dark|en
+  ('hoy-con-consejo-y-pro', 'chica', 'div.eyebrow «DID YOU KNOW?»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|en
+  ('hoy-con-consejo-y-pro', 'chica', 'div.eyebrow «TU PRÓXIMO PAGO»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|es
+  ('hoy-con-consejo-y-pro', 'chica', 'div.eyebrow «YOUR NEXT PAYMENT»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|en
+  ('hoy-con-consejo-y-pro', 'chica', 'div.eyebrow «¿SABÍAS QUE…?»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|es
+  ('hoy-con-consejo-y-pro', 'chica', 'h1. «Hi, Wilmer»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|en
+  ('hoy-con-consejo-y-pro', 'chica', 'h1. «Hola, Wilmer»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|es
+  ('hoy-con-consejo-y-pro', 'chica', 'p.body «If a private company doe»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|en
+  ('hoy-con-consejo-y-pro', 'chica', 'p.body «Si una empresa privada n»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|es
+  ('hoy-con-consejo-y-pro', 'chica', 'p.lead «Hoy es lunes 5 de octubr»') 6 casos, p.ej. hoy-con-consejo-y-pro|320|dark|es
+casos que NO fallaron con el sabotaje: ninguno
+OK

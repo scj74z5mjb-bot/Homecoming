@@ -1,0 +1,81 @@
+{
+ "desbordes": {
+  "ok": 120,
+  "fallas": [],
+  "casos": 120,
+  "n_fallas": 0
+ },
+ "consola": {
+  "ok": 20,
+  "fallas": [],
+  "n_fallas": 0
+ },
+ "menos": {
+  "ok": 2,
+  "fallas": [],
+  "conteo": {
+   "es/hoy": {
+    "caracteres": 356,
+    "palabras": 83,
+    "cajitas": 0
+   },
+   "es/a": {
+    "caracteres": 223,
+    "palabras": 49,
+    "cajitas": 5
+   },
+   "es/a-editar": {
+    "caracteres": 130,
+    "palabras": 30,
+    "cajitas": 0
+   },
+   "en/hoy": {
+    "caracteres": 346,
+    "palabras": 75,
+    "cajitas": 0
+   },
+   "en/a": {
+    "caracteres": 234,
+    "palabras": 47,
+    "cajitas": 5
+   },
+   "en/a-editar": {
+    "caracteres": 124,
+    "palabras": 26,
+    "cajitas": 0
+   }
+  },
+  "n_fallas": 0
+ },
+ "valores": {
+  "ok": 42,
+  "fallas": [],
+  "n_fallas": 0
+ },
+ "guardar": {
+  "ok": 3,
+  "fallas": [],
+  "n_fallas": 0
+ },
+ "flujo": {
+  "ok": 8,
+  "fallas": [],
+  "n_fallas": 0
+ },
+ "flechitas": {
+  "ok": 5,
+  "fallas": [],
+  "n_fallas": 0
+ },
+ "intactas": {
+  "ok": 1,
+  "fallas": [],
+  "n_fallas": 0
+ },
+ "soloA": {
+  "ok": 2,
+  "fallas": [],
+  "n_fallas": 0
+ }
+}
+RESULTADO: todo bien
