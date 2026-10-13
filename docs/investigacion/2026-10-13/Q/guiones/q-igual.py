@@ -53,7 +53,7 @@ async def parte1(b):
                     if k.endswith('/hoja ya pagué'): ya.append(v != q.get(k)); continue
                     n += 1; x = q.get(k, '')
                     if k.endswith('/today'): x = sin_consejo(x)
-                    if k.endswith('/savings') and clase == 'pp-door': v = sin_consejo(v)   # dis-q-consejo A
+                    if (k.endswith('/savings') or '/hoja ' in k) and clase == 'pp-door': v = sin_consejo(v)   # dis-q-consejo A (las hojas traen Tu plata detrás)
                     if k.endswith('/savings') or '/hoja ' in k: x = sin_entrada(x)
                     if clase == 'pp-door' and k.endswith('/hoja lo básico'): x = sin_puerta(x)
                     if v != x: mal.append(f'{clase or "sin clase"} {lang}/{tema} {k}: distinto ({len(v)} contra {len(x)} caracteres)')
