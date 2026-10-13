@@ -1,12 +1,46 @@
 [
  {
-  "id": "dis-q-arranque",
+  "id": "dis-o10-menos-texto",
   "chat": "Diseño",
   "columna": "te-toca",
   "orden": 24,
+  "codigo": "O10 b",
+  "version": "Maqueta O",
+  "fecha": "2026-10-13T18:40:00Z",
+  "titulo": "La hoja de «Por día»: ¿le quitamos texto?",
+  "contexto": "Preguntaste si el texto de la hoja no se simplificó. No: es el que aprobaste; solo se le quitó «La app no ve lo que gastás». Hoy la hoja tiene 67 palabras contando los montos (₡41,292 sale dos veces y «unos ₡1,300» también), y dos cosas se dicen dos veces: la frase de arriba («repartido parejo entre los días de un pago al siguiente») es lo que dice la fila «Entre 30 días, de un pago al siguiente», y «Lo que te queda» ya está en la cajita de arriba.",
+  "pregunta": "¿Cuánto texto dejamos?",
+  "opciones": [
+   {
+    "letra": "A",
+    "texto": "Quitar la frase de arriba. Las filas con números ya dicen lo mismo.",
+    "recomendada": true,
+    "porque": "Salen 15 palabras y no se pierde nada: lo importante queda en la fila y en el cierre."
+   },
+   {
+    "letra": "B",
+    "texto": "Quitar la frase de arriba y la fila «Lo que te queda» (ya está en la cajita)."
+   },
+   {
+    "letra": "C",
+    "texto": "Dejarlo como está."
+   }
+  ],
+  "fotos": [
+   {
+    "src": "/_blob/36dcdfd339238a4d08adddb411c423fc",
+    "pie": "La hoja hoy."
+   }
+  ]
+ },
+ {
+  "id": "dis-q-arranque",
+  "chat": "Diseño",
+  "columna": "te-toca",
+  "orden": 25,
   "codigo": "Q5",
   "version": "Maqueta Q",
-  "fecha": "2026-10-13T10:20:00Z",
+  "fecha": "2026-10-13T18:40:00Z",
   "titulo": "La maqueta, ¿empieza con el PRO apagado o encendido?",
   "contexto": "La Q empieza sin el PRO: lo primero que ves es la fila nueva y «Activar el PRO». Un botón del panel lo enciende. La maqueta anterior (P) empezaba con el PRO encendido.",
   "pregunta": "¿Cómo empieza?",
@@ -27,10 +61,10 @@
   "id": "dis-q-otro-telefono",
   "chat": "Diseño",
   "columna": "te-toca",
-  "orden": 25,
+  "orden": 26,
   "codigo": "Q6",
   "version": "Maqueta Q",
-  "fecha": "2026-10-13T10:20:00Z",
+  "fecha": "2026-10-13T18:40:00Z",
   "titulo": "Conectar otro teléfono y lo que anotaste en el PRO",
   "contexto": "Lo del PRO (gastos pegados) vive solo en cada teléfono: no viaja en el respaldo cifrado. Si conectás un teléfono al plan de otro, lo que anotaste en este se queda, incluso los gastos de ejemplo. La revisión lo marcó. En la maqueta no hay conexión real; esto importa cuando pase a la app.",
   "pregunta": "Al conectar otro teléfono, ¿qué pasa con lo que anotaste en el PRO de este?",
@@ -55,10 +89,10 @@
   "id": "dis-q-comas-al-escribir",
   "chat": "Diseño",
   "columna": "te-toca",
-  "orden": 26,
+  "orden": 27,
   "codigo": "Q7",
   "version": "Maqueta Q",
-  "fecha": "2026-10-13T10:20:00Z",
+  "fecha": "2026-10-13T18:40:00Z",
   "titulo": "Comas mientras escribís un monto",
   "contexto": "Dijiste «los números siempre con comas». La Q las muestra al abrir cada hoja, pero al escribir el campo no las pone (el sueldo se ve «1450000» y la quincena «700,000»). La app ya las pone al escribir desde la v7.60. Traerlo a la maqueta toca todos los campos.",
   "pregunta": "¿Esperamos a pasar la maqueta a la v7.60?",
