@@ -69,6 +69,10 @@ rep("S.escolar=Math.max(0,num('sEsc'))||0;\n  save();ingEdit=false;shIng();rende
 rep("pf_q_left_amt:\"queda {amount}\"", "pf_q_left_amt:\"queda {amount}\", pf_seal_alt:\"Sello PRO · arte por llegar\"")
 rep("pf_q_left_amt:\"{amount} left\"", "pf_q_left_amt:\"{amount} left\", pf_seal_alt:\"PRO seal · art coming\"")
 
+# 9b · dis-q-consejo A (Wil, 13 oct, 10:42 a. m., kanban): el consejo «¿Sabías que…?» sale de Tu plata también sin el PRO (queda solo al final de Hoy); «La O, tal cual» (sin clase en <body>) no cambia
+rep("function pfNoTip(){return pfT()!=='p';}",
+    "function pfNoTip(){return pfShown();} /* Q · dis-q-consejo A (13 oct): con el PRO o con su puerta (pp-door) el consejo no sale de Tu plata; sin clase, la O tal cual */")
+
 # 10 · CSS (solo tokens que ya existen; :root no cambia)
 rep("#view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarjeta, la flechita termina en 347 (a 390) */",
     "#view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarjeta, la flechita termina en 347 (a 390) */\n"

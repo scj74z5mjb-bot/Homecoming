@@ -2,6 +2,7 @@
 # 1. Con el PRO apagado, Q es la O con la hoja A (maq-OA, md5 ffa287ee) en las 4 pestañas y en las hojas que el PRO toca; las únicas diferencias que se aceptan, nombradas una por una:
 #      · Tu plata sin el PRO (pp-door): la fila de PF1 C (el bloque .pf-entry) y nada más. Sin ninguna clase en <body>: idéntica.
 #      · Hoy: «¿Sabías que…?» al final (pf4b B): el bloque #moneyTip y nada más.
+#      · Tu plata sin el PRO (pp-door): sin «¿Sabías que…?» (dis-q-consejo A, 13 oct): el bloque #moneyTip de la O y nada más. Sin clase: lo conserva.
 #      · «Lo básico» sin el PRO (pp-door): la puerta 11b (el bloque .pp-doors, de la P) y nada más.
 #      · «Ya pagué»: es de PF6, no del PRO: tiene que ser distinta de la O (cajitas solas, comas).
 # 2. Con el PRO encendido, Q con «?q=fila» es PF con lo que eligió Wilmer (maq-PF, md5 8fb70f06, con PFV fijado a esas opciones): Tu plata, Ajustes y las hojas del PRO iguales, salvo el sello (caja punteada), el consejo de Hoy y la hoja del ingreso (A).
@@ -52,11 +53,13 @@ async def parte1(b):
                     if k.endswith('/hoja ya pagué'): ya.append(v != q.get(k)); continue
                     n += 1; x = q.get(k, '')
                     if k.endswith('/today'): x = sin_consejo(x)
+                    if k.endswith('/savings') and clase == 'pp-door': v = sin_consejo(v)   # dis-q-consejo A
                     if k.endswith('/savings') or '/hoja ' in k: x = sin_entrada(x)
                     if clase == 'pp-door' and k.endswith('/hoja lo básico'): x = sin_puerta(x)
                     if v != x: mal.append(f'{clase or "sin clase"} {lang}/{tema} {k}: distinto ({len(v)} contra {len(x)} caracteres)')
                     # lo que se saca de Q tiene que existir donde se dice (si no, la normalización no probaría nada)
                     if k.endswith('/today'): dif.setdefault('consejo en Hoy', []).append('id="moneyTip"' in q.get(k, ''))
+                    if k.endswith('/savings') and clase == 'pp-door': dif.setdefault('consejo en Tu plata de la O (pp-door; sale)', []).append('id="moneyTip"' in o.get(k, ''))
                     if k.endswith('/savings') and clase == 'pp-door': dif.setdefault('fila en Tu plata (pp-door)', []).append('pf-entry' in q.get(k, '') or ROMPER)
                     if k.endswith('/hoja lo básico') and clase == 'pp-door' and not k.startswith('tight/'): dif.setdefault('puerta 11b en «Lo básico» (pp-door; con «No alcanza» la P no la ofrece)', []).append('pp-doors' in q.get(k, '') or ROMPER)
                 if eo or eq: mal.append(f'{clase} {lang}/{tema} consola: OA {eo[:2]} · Q {eq[:2]}')

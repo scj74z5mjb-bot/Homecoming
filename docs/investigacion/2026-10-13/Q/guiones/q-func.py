@@ -264,10 +264,13 @@ async def _(pg):
 async def _(pg):
     n = await ev(pg, "document.querySelectorAll('#view #moneyTip').length")
     if n: return f'«¿Sabías que…?» sigue en Tu plata con el PRO: {n}'
-@ck('consejo-tu-plata-sin-pro-es-la-de-la-o', 'sin', sab="pfNoTip=()=>true;render(true)")
+@ck('consejo-tu-plata-sin-pro-sin-consejo', 'sin', sab="pfNoTip=()=>false;render(true)")   # dis-q-consejo A (13 oct): también sin el PRO
 async def _(pg):
     n = await ev(pg, "document.querySelectorAll('#view #moneyTip').length")
-    if n != 1: return f'sin el PRO Tu plata tiene que ser la de la O (con su consejo): {n}'
+    if n != 0: return f'sin el PRO Tu plata ya no lleva el consejo (dis-q-consejo A): {n}'
+    await ev(pg, "document.body.classList.remove('pp-door');render(true)"); await esp(pg, 400)
+    n = await ev(pg, "document.querySelectorAll('#view #moneyTip').length")
+    if n != 1: return f'sin ninguna clase («La O, tal cual») Tu plata conserva su consejo: {n}'
 @ck('consejo-al-final-de-hoy', 'pro', sab="(()=>{const o=window.moneyTip;window.moneyTip=function(){return ''};render(true)})()")
 async def _(pg):
     malos = []

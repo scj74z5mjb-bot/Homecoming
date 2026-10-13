@@ -140,15 +140,18 @@
  function pfQuinC(){const R=ppQuin();if(!R)return '';const mv=pfMove(R),f=(o,i)=>i>0?Math.max(0,Math.min(1,o/i)):1,bar=(o,i)=>`<span class="pp-bar" aria-hidden="true" style="--pc:var(--ring-1)"><i style="width:${(f(o,i)*100).toFixed(1)}%"></i></span>`; /* --ring-1: de noche --cta sale del rango del validador de dataviz (muy clara); de día es el mismo color */
    return `<button class="card pf-qc" id="pfQuin" data-action="pf-q"><span class="eyebrow">${t('pp_q_eb')}</span><span class="chev" aria-hidden="true">›</span><span class="pf-qbars">${bar(R.sA,R.a)}${bar(R.sB,R.b)}</span><span class="pf-qt"><span>${t('pp_q1')}<strong>${t('pf_q_left_amt',{amount:pfSg(R.qA)})}</strong></span><span>${t('pp_q2')}<strong>${t('pf_q_left_amt',{amount:pfSg(R.qB)})}</strong></span></span>${mv?`<span class="body pf-mv" style="display:block">${mv}</span>`:''}</button>`;}
  function pfQRow(){const R=ppQuin();return R?`<button class="row-btn pf-row" data-action="pf-q"><div class="name">${t('pp_q_eb')}<small>${t('pf_q_two',{a:pfSg(R.qA),b:pfSg(R.qB)})}</small></div><span class="chev">›</span></button>`:'';}
-@@ -2444,7 +2469,7 @@
+@@ -2444,9 +2469,9 @@
  /* debajo de «Tu mes», con el PRO */
  function pfBelow(){const T=pfT();if(T==='b'||T==='c')return '';const q=pfQv();return q==='p'?ppQuinCard():q==='a'?pfQuinA():q==='c'?pfQuinC():'';}
  /* filas dentro de «Tu mes», con el PRO: PF3·B (la quincena) y PF4 B y C (lo gastado y la quincena) */
 -function pfInMes(){const T=pfT(),rows=[];if(T==='b'||T==='c'){const W=pfWeek();if(W.L.length||W.pend)rows.push(pfWkRow(W,pfSub(W)));rows.push(pfQRow());}else if(PFV.q==='b'&&T==='p')rows.push(pfQRow());const h=rows.join('');return h?`<div class="pf-mes">${h}</div>`:'';}
 +function pfInMes(){const T=pfT(),rows=[];if(T==='b'||T==='c'){const W=pfWeek();if(W.L.length||W.pend)rows.push(pfWkRow(W,pfSub(W)));rows.push(PFQF?pfQRow():pfQuinA(1));}else if(PFV.q==='b'&&T==='p')rows.push(pfQRow()); /* Q · dos cajitas (PF3 A) en lugar de la fila; con «?q=fila» la fila de PF4 B */const h=rows.join('');return h?`<div class="pf-mes">${h}</div>`:'';}
  /* ---- PF4 · sale «¿Sabías que…?» de Tu plata (las tres) y, en C, el ahorro y los gastos del año pasan a filas cortas que abren su hoja */
- function pfNoTip(){return pfT()!=='p';}
+-function pfNoTip(){return pfT()!=='p';}
++function pfNoTip(){return pfShown();} /* Q · dis-q-consejo A (13 oct): con el PRO o con su puerta (pp-door) el consejo no sale de Tu plata; sin clase, la O tal cual */
  function pfC4(){return pfT()==='c';}
+ function pfShort(G,ym){return `<section class="card pf-short" id="pfShort"><div class="doors">${door('pf-fund',t('px_o_fund'),'wrapv','',money(G.f))}${door('pf-year',t('mn_o_year'),'wrapv','',S.yearly.length?t('per_mo_amt',{amount:money(ym)}):'')}</div></section>`;}
+ function shPfFund(){const G=fundGoal(),{f,e,months,pct}=G;openSheet(`<span class="card-art">${art('piggy')}</span><h3>${t('eb_fund')}</h3><div class="big">${money(f)}</div><p class="money">${f>0&&e>0?t('sav_months',{months:monthsText(months)}):f>0?'':t('sav_hero_zero')}</p>
 @@ -2496,6 +2521,28 @@
  /* 7b/7c · el aguinaldo vive en la hoja del ingreso (la cuenta es la de antes), con el salario escolar opcional (se guarda, todavía no entra en ninguna cuenta) */
  function aguiPlan(){const {f,goal}=fundGoal(),ag=S.aguinaldo;if(!(ag>0))return '';const toFund=Math.min(Math.max(0,goal-f),Math.round(ag*.5)),tg=targetDebt(),toDebt=tg?Math.min(tg.balance,Math.round((ag-toFund)*.7)):0,you=ag-toFund-toDebt;return t('agui_plan',{amount:money(ag),fund:money(toFund),debt:money(toDebt),name:tg?esc(tg.name):'—',you:money(you)});}
