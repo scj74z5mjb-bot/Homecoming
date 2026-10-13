@@ -24,10 +24,11 @@ Engranaje > **General**:
 - **Thread model:** el rápido; **Thread effort:** high.
 La matemática nueva la pide el project con el grande, tarea por tarea. Para la revisión de la matemática, el project te va a pedir subir **Thread effort** a xhigh y bajarlo al terminar (no comprobado que el menú tenga xhigh).
 
-## 4. Entorno propio (apaga el latido solo en el project)
+## 4. Entorno (apaga el latido)
 Engranaje > **Environment** > entorno de nube:
-- Un entorno nuevo, `Homecoming project`, igual al de hoy (copiado en `docs/project/entorno-hoy.md`: dominios, script de inicio, «default list» marcado), más dos variables: `LATIDO_ROJO=999999999` y `LATIDO_AMARILLO=999999999`. Tocá también **Add Artifact content domains** (deja leer los artifacts, como el kanban; no comprobado que haga falta). No comprobado que se pueda crear desde ahí: si no, crealo en la pantalla de entornos de claude.ai/code y elegilo aquí.
-- No cambiés el entorno de hoy: lo usan los chats que siguen esta semana.
+- No se crea un entorno nuevo. Se edita el que ya existe, `Homecoming` (la pantalla dice «Edit environment»; Wilmer, 13 oct, 2:09 a. m.: «me da igual si nos vamos a mover projects, lo dejamos así?»). Su configuración de hoy está copiada en `docs/project/entorno-hoy.md` (dominios, script de inicio, «default list» marcado). Agregale dos variables: `LATIDO_ROJO=999999999` y `LATIDO_AMARILLO=999999999`. Tocá también **Add Artifact content domains** (deja leer los artifacts, como el kanban; no comprobado que haga falta). Guardá con **Save changes**.
+- En el project, **Settings > Environment > Cloud environment**: dejalo en `Homecoming` (cambiá `Default` si hace falta).
+- Como es el entorno de siempre, los chats viejos también lo reciben cuando su contenedor arranque de nuevo: el latido deja de pedirles abrir un chat nuevo, que es lo que ya pide el aviso T030. Comprobado en el hilo del arranque (13 oct): las variables llegan al hilo. No comprobado que los chats viejos las reciban.
 
 ## 5. Primer mensaje
 Pegá en la conversación del project el texto de `docs/project/ARRANQUE.md` (también va en el chat de Tablero). Abre un solo hilo de Tablero que lee la síntesis, guarda la memoria inicial y te dice en cinco líneas dónde estamos.
