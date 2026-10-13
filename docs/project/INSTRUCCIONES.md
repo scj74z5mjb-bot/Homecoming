@@ -50,6 +50,10 @@ Cada rama tiene copias viejas de los archivos de las otras. Leé siempre del due
 - Ningún entregable llega a Wilmer sin revisión independiente.
 - En un hilo no existen los tipos de agente `revisor-entrega` ni `revisor-iphone` (no vuelven al cambiar de rama; comprobado en una sesión de nube normal el 13 oct). Lanzá un agente `general-purpose` con el modelo grande, pasale el texto entero de `.claude/agents/revisor-entrega.md` (o de `revisor-iphone.md`) más el entregable, y decile que solo lee e informa.
 - Una prueba tiene que poder fallar: verla fallar con el error que busca.
+- **El esfuerzo del revisor se escribe en la llamada (Wilmer, 13 oct, 12:49 p. m.: «vamos con tu recomendación»).** Cada vez que un hilo lanza un revisor, la llamada a la herramienta Agent lleva el modelo grande (`model`) y un esfuerzo explícito (`effort`): high normalmente; xhigh si es la matemática o algo sumamente sensible. El revisor dice en su informe con qué esfuerzo corrió. No está comprobado con qué esfuerzo corre un agente si no se le pasa, ni que el hilo vea el esfuerzo del agente.
+- **La directora revisa la llamada antes de pasarle la revisión a Wilmer:** lee el registro del hilo y mira que la llamada traiga el modelo y el esfuerzo. Si falta o está mal, la devuelve al hilo y la revisión no le llega a Wilmer. Es la prueba que puede fallar.
+- **Candado automático, en reserva:** un hook en `.claude/settings.json` que bloquee llamadas a Agent sin esfuerzo. No se construye todavía: los hilos arrancan en `main`, que no trae hooks, y no está comprobado que el hook de la rama cargue después de cambiar de rama. Se retoma si el control de la directora encuentra fallas.
+- **Avisar a Wilmer cada vez:** descartado (llena el chat). **Dejar el esfuerzo como está y subir solo la matemática:** descartado mientras no se sepa con qué esfuerzo corre el agente.
 
 ## Con Wilmer
 - Español de Costa Rica con voseo, frases cortas, sin relleno.
