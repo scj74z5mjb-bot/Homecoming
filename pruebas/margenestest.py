@@ -37,7 +37,7 @@ async def main():
         await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render()"%('dark' if tema=='dark' else 'light'))
         # spec 6l T4d: Ajustes es una pantalla dentro de la página (como Armá tu plan), no una hoja; se mide como pantalla (nada fuera, filas de borde a borde)
         # y sus hojas chicas (un dato, Idioma) como hojas
-        vistas=[('pantalla:ajustes',"wiz=null;closeSheet(true);setScr=null;render();shSettings()")]+[('hoja:'+s,"wiz=null;closeSheet(true);setScr=null;render();"+s) for s in SHEETS]+[('wiz:%d'%i,"closeSheet(true);wiz=null;wizOpen();for(let i=0;i<%d;i++)wizNext();"%i) for i in range(6)]
+        vistas=[('pantalla:ajustes',"wiz=null;closeSheet(true);setScr=null;render();shSettings()")]+[('hoja:'+s,"wiz=null;closeSheet(true);setScr=null;render();"+s) for s in SHEETS]+[('wiz:%d'%i,"closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}"%i) for i in range(6)]  # cierre de v7.60 (revisor de pantallas, 3): del paso 4 al 5 se elige un camino (wizNext no pasa del 4); antes «wiz:5» medía el paso 4
         for n,js in vistas:
           try: await pg.evaluate(js)
           except Exception as e: R[f'{nom}-{tema}-{n}']={'error':str(e)[:100]};continue
@@ -48,6 +48,7 @@ async def main():
             if m['filas']: m['anchos']=m['anchos']+[['fila',f] for f in m['filas']]
           elif n.startswith('wiz'):
             m=await pg.evaluate(MED.replace("const sh=document.getElementById('sheet'),open=sheetOpen(),root=open?sh:document.getElementById('view')","const open=true,root=document.querySelector('.wiz')||document.getElementById('view')"))
+            m['paso']=await pg.evaluate("wiz?wiz.step:null");m['paso_esperado']=int(n.split(':')[1])  # la vista tiene que estar en su paso
           else: m=await pg.evaluate(MED)
           R[f'{nom}-{tema}-{n}']=m
           if SHOTS and tema=='dark': await pg.screenshot(path=f"{SHOTS}/{nom}-{n.replace(':','_').replace('(','').replace(')','').replace(chr(39),'').replace('.','_')}.png")
@@ -63,7 +64,7 @@ async def main():
       continue
     if not v or 'error' in v: malos.append(k); continue
     if '-hoja:' in k: pads.add(tuple(v['pad']))
-    if v['fuera'] or v['anchos'] or v['dos'] or len(v['alturas'])>1: malos.append(k)
+    if v['fuera'] or v['anchos'] or v['dos'] or len(v['alturas'])>1 or v.get('paso')!=v.get('paso_esperado'): malos.append(k)
   if len(pads)!=1: malos.append('margenes_distintos_entre_hojas:'+str(sorted(pads)))
   assert not malos, malos
 asyncio.run(main())

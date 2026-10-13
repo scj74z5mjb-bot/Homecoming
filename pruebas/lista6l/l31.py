@@ -32,7 +32,7 @@ async def caso(nueva):
         R[k + '_campos_despues'] = await pg.evaluate("()=>['wName','wMin','wLeft','wDue'].map(i=>(document.getElementById(i)||{}).value)")
         R[k + '_linea_despues'] = await pg.evaluate(PRE)
         d = R[k + '_linea_despues']
-        R[f'ok_{k}_tipo_y_campos_se_quedan'] = R[k + '_tipo_despues'] == 'Compra a cuotas' and R[k + '_campos_despues'] == ['Tele', '20000', '6', '20']
+        R[f'ok_{k}_tipo_y_campos_se_quedan'] = R[k + '_tipo_despues'] == 'Compra a cuotas' and R[k + '_campos_despues'] == ['Tele', '20,000', '6', '20']
         R[f'ok_{k}_linea_igual_tras_el_tema'] = bool(a and d and a['texto'] and a['texto'] == d['texto'] and d['display'] != 'none')
         R[f'errores_{k}'] = errs; await ctx.close()
     return R

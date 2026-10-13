@@ -227,8 +227,8 @@ async def main():
       b5['paso1_'+nm]=await pg.evaluate("$('wCuoR').textContent")
       await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(250)
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
-    await pg.click('.wiz [data-action=wiz-more-zero]'); await pg.wait_for_timeout(150)
-    await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    # cierre de v7.59 (A, 8 oct): con solo compras a cuotas Armá tu plan no pregunta cuánto más se puede pagar: del paso 1 pasa al 3 (antes: paso 2, «Nada por ahora», paso 3)
+    assert await pg.evaluate("wiz.step")==3 and await pg.evaluate("!document.getElementById('wBudget')"), await pg.evaluate("wiz.step")
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
     if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
     b5['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero/.test(s)).join(' ')")
@@ -334,14 +334,22 @@ async def main():
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       r={}
-      await pg.fill('#wBudget','0'); await pg.wait_for_timeout(200); r['paso2']=await pg.evaluate("($('wBudgetR')||{}).textContent||''")
-      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+      if await pg.evaluate("wiz.step")==2:
+        await pg.fill('#wBudget','0'); await pg.wait_for_timeout(200); r['paso2']=await pg.evaluate("($('wBudgetR')||{}).textContent||''")
+        await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      else: r['paso2']=None   # cierre de v7.59 (A, 8 oct): con solo compras a cuotas Armá tu plan no pasa por el paso 2: del 1 al 3
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
       if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
       r['step']=await pg.evaluate("wiz&&wiz.step")
       r['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero|Terminás todo/.test(s))")
       R['b6_'+caso]=r
-      assert r['step']==5 and r['paso2']==f'Pagando ₡{budget:,} al mes, terminás en 1 mes ({mes} de 2026).', r
-      assert all(any(x in s for s in r['paso5']) for x in esp5) and (len(esp5)>1 or not any('Terminás todo' in s for s in r['paso5'])), r
+      solo_cuotas=caso in ('cuotas_cero','cuotas_cero_una','tarjeta_cero','control_con_saldo')   # tarjeta_cero: la tarjeta ya está en ₡0, lo único vivo son compras a cuotas
+      assert r['step']==5 and (r['paso2'] is None if solo_cuotas else r['paso2']==f'Pagando ₡{budget:,} al mes, terminás en 1 mes ({mes} de 2026).'), r
+      # cierre de v7.60 (D1, 8 oct): con solo compras a cuotas y DOS que quedan en cero el mismo mes, ninguna es «la primera»: «{name} queda en cero en…» no sale (solo «Terminás todo…»).
+      # Con una sola viva (cuotas_cero_una) se queda; el empate se mira en el motor, no en el orden en que aparecen
+      empate=caso in ('cuotas_cero','tarjeta_cero','control_con_saldo'); esp=[x for x in esp5 if not empate or 'Terminás todo' in x]
+      assert all(any(x in s for s in r['paso5']) for x in esp) and (len(esp)>1 or empate or not any('Terminás todo' in s for s in r['paso5'])), r
+      assert not empate or not any('queda en cero' in s for s in r['paso5']), r
       await pg.evaluate("wiz=null;render()")
     R['errs_b6']=errs; assert not errs, errs
     await ctx.close()
@@ -407,7 +415,7 @@ async def main():
       # editar: las tres cajas vuelven llenas y cambiar las cuotas cambia el saldo
       await pg.click('.wz-item:last-of-type .wz-ed'); await pg.wait_for_timeout(300)
       R[f'wiz_fill_{W}']=await pg.evaluate("[document.querySelector('#wType .on').dataset.v,$('wMin').value,$('wLeft').value,$('wDue').value]")
-      assert R[f'wiz_fill_{W}']==['cuotas','40000','10','5'], R[f'wiz_fill_{W}']
+      assert R[f'wiz_fill_{W}']==['cuotas','40,000','10','5'], R[f'wiz_fill_{W}']   # 6l M (v7.60): la cuota se ve con coma de miles; las cuotas que faltan y el día, como siempre
       await pg.fill('#wLeft','9'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(300)
       assert await pg.evaluate("wiz.debts[wiz.debts.length-1].balance")==360000
       # sin cuotas que faltan: error propio, no se agrega
@@ -436,7 +444,7 @@ async def main():
     i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='q8')")
     await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
     R['b4_campos']=await pg.evaluate("[$('wMin').value,$('wLeft').value,$('wCuoR').textContent]")
-    assert R['b4_campos']==['15000','3','Te faltan ₡35,000. Termina en diciembre de 2026.'], R['b4_campos']
+    assert R['b4_campos']==['15,000','3','Te faltan ₡35,000. Termina en diciembre de 2026.'], R['b4_campos']
     # cambiar la cuota sí recalcula, y la línea lo dice antes de guardar; volver a la de antes, otra vez el saldo guardado
     await pg.fill('#wMin','14000'); await pg.wait_for_timeout(100); R['b4_otra_cuota']=await pg.evaluate("$('wCuoR').textContent")
     assert R['b4_otra_cuota']=='Te faltan ₡42,000. Termina en diciembre de 2026.', R['b4_otra_cuota']
@@ -466,7 +474,7 @@ async def main():
     i=await pg.evaluate("wiz.debts.findIndex(d=>d.id==='k5')")
     await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
     R['termina_lentes']=[await pg.evaluate("[$('wMin').value,$('wLeft').value,$('wCuoR').textContent]"),await pg.evaluate("remindersICS().split('BEGIN:VEVENT').find(x=>x.includes('Lentes')).split('\\r\\n').filter(l=>l.startsWith('DTSTART')||l.startsWith('RRULE')).join(' ')")]
-    assert R['termina_lentes']==[['25000','3','Te faltan ₡75,000. Termina en enero de 2027.'],'DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3'], R['termina_lentes']
+    assert R['termina_lentes']==[['25,000','3','Te faltan ₡75,000. Termina en enero de 2027.'],'DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3'], R['termina_lentes']
     # con la de este mes anotada, la caja no dice «contando la de este mes» (las 3 que faltan son noviembre, diciembre y enero); la hoja tampoco
     R['rotulo_lentes']=await pg.evaluate("$('wLeftL').textContent"); assert R['rotulo_lentes']=='¿Cuántas cuotas faltan?', R['rotulo_lentes']
     # una compra nueva con el mismo día sigue empezando este mes (3 cuotas el 20: octubre, noviembre, diciembre)
@@ -512,7 +520,7 @@ async def main():
     await pg.evaluate("S.debts.push({id:'q8',name:'Sillón',type:'cuotas',balance:35000,apr:0,min:15000,due:25,ins:0});save();tab='debts';render()"); await pg.wait_for_timeout(200)
     await pg.evaluate("shDebt('q8')"); await pg.wait_for_timeout(300)
     R['b4h_abre']=await pg.evaluate("[$('dMin').value,$('dLeft').value,$('dCuoR').textContent,$('dCuoT').textContent.includes('Préstamo')]")
-    assert R['b4h_abre']==['15000','3','Te faltan ₡35,000. Termina en diciembre de 2026.',True], R['b4h_abre']
+    assert R['b4h_abre']==['15,000','3','Te faltan ₡35,000. Termina en diciembre de 2026.',True], R['b4h_abre']
     await pg.fill('#dMin','15,000'); await pg.fill('#dDue','26'); await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(400)
     R['b4h_igual']=await pg.evaluate("(d=>[d.balance,d.min,d.due])(S.debts.find(d=>d.id==='q8'))"); assert R['b4h_igual']==[35000,15000,26], R['b4h_igual']
     await pg.evaluate("shDebt('q8')"); await pg.wait_for_timeout(300); await pg.fill('#dMin','14000'); await pg.wait_for_timeout(100)

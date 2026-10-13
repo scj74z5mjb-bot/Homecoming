@@ -461,76 +461,82 @@ async def op_wiz(pg, e, M):
         await pg.evaluate("H.click('wiz-exit')"); return
     await pg.evaluate("H.q('.wiz [data-action=wiz-next]')"); await wait(pg, 20)
     w = await wiz_read(pg)
-    if w['step'] != 2:
-        e.D('wiz_paso2_no', step=w['step'], text=w['text'][:300]); await pg.evaluate("wiz=null;render()"); return
     # el modelo: W = [Faltan (si se queda)] + borrador
     fal = M.faltan_para(draft)
     W = ([dict(id=M.onb_id, name='Faltan de anotar', type='loan', onb=True, balance=fal['balance'], apr=20, min=fal['min'], due=15, ins=0)] if fal else []) + [eng(d) for d in draft]
     mins = sum(due_min(d) for d in W)
-    # paso 2: lo que dice
-    lead_n = nums(w['lead'])
-    if not lead_n or lead_n[0] != Mo.round_half_up(mins):
-        e.D('paso2_mins', app=w['lead'], modelo=fmt(M.cur, mins), W=W)
+    live0 = [d for d in W if d['balance'] > .005]
+    solo = bool(live0) and all(d.get('type') == 'cuotas' for d in live0)   # cierre de v7.59 (A, 8 oct): con solo compras a cuotas Armá tu plan no pregunta «¿Cuánto más podés pagar?»: del paso 1 pasa al 3
+    if w['step'] != (3 if solo else 2):
+        e.D('wiz_paso2_no', step=w['step'], esperaba=(3 if solo else 2), text=w['text'][:300]); await pg.evaluate("wiz=null;render()"); return
     method0 = S0.get('method', 'snowball')
-    z = not plan_ok(W, mins, method0)
-    if w['none'] == z:
-        e.D('paso2_nada_por_ahora', app_boton=w['none'], modelo_0_alcanza=not z)
-    hint = await pg.evaluate("(document.querySelector('#view .hint')||{}).textContent||''")
-    if z and ('poné 0' in hint or 'enter 0' in hint):
-        e.D('paso2_pista_pone_0', hint=hint)
-    if not z and not ('poné 0' in hint or 'enter 0' in hint):
-        e.D('paso2_pista_sin_pone_0', hint=hint)
-    # lo de más guardado (R9)
-    pre = await pg.evaluate("document.getElementById('wBudget').value")
-    if redo:
-        want_more = max(0, Mo.round_half_up(S0['budget'] - mins0) if M.cur == '₡' else cents(S0['budget'] - mins0))   # en dólares, con sus céntimos
-        try:
-            pv = float(pre.replace(',', '')) if pre.strip() else None
-        except ValueError:
-            pv = None
-        if pv is None or abs(pv - want_more) > (.5 if M.cur == '₡' else .005):
-            e.D('revisar_lo_de_mas', app=pre, modelo=want_more, budget=S0['budget'], mins_al_abrir=mins0)
-    # elegir lo de más
-    nd = need(W, mins, method0, M.cur)
-    c = r.random()
-    if redo and c < .4:
-        more = None   # no tocar
-    elif c < .55:
-        more = 0
-    elif c < .75 and nd:
-        more = nd
+    if solo:
+        more = float(await pg.evaluate("wiz.more||0")); used_need = False   # lo de más queda como estaba (o 0): nadie lo pregunta
+        e.L(f"  paso 2: no se pregunta (solo compras a cuotas); lo de más {s(more)}")
     else:
-        more = rnd_amount(r, M.cur, 0, max(mins, 1000 if M.cur == '₡' else 10) * r.choice([.1, .5, 1.5]))
-    if more is not None:
-        await pg.evaluate("v=>H.set('wBudget',v)", s(more))
-    else:
-        more_raw = pre
-    await pg.evaluate("H.q('.wiz [data-action=wiz-next]')"); await wait(pg, 20)
-    w2 = await wiz_read(pg)
-    used_need = False
-    if w2['step'] == 2:
-        # no dejó pasar: tiene que ser porque no alcanza
-        v = more if more is not None else (float(pre.replace(',', '')) if pre.strip() else 0)
-        if plan_ok(W, mins + v, method0) and pre.strip() != '' or (more is not None and plan_ok(W, mins + more, method0)):
-            e.D('paso2_no_deja_pasar', more=v, mins=mins, W=W)
-        if w2['useneed'] is None:
-            e.D('paso2_sin_usar', more=v); await pg.evaluate("wiz=null;render()"); return
-        sr = await pg.evaluate("(()=>{const e=document.getElementById('wErr');return e?[e.getAttribute('role'),e.textContent]:null})()")
-        if not sr or sr[0] != 'alert' or 'ya empieza a bajar' not in sr[1]:
-            e.D('paso2_lector', app=sr)
-        if abs(float(w2['useneed']) - (nd or 0)) > .5:
-            e.D('need_paso2', app=w2['useneed'], modelo=nd, mins=mins, W=W)
-        e.L(f"  paso 2: lo de más {s(v)} no alcanza; toca «Usar {w2['useneed']}»")
-        await pg.evaluate("H.q('[data-action=wiz-use-need]')"); await wait(pg, 10)
+        # paso 2: lo que dice
+        lead_n = nums(w['lead'])
+        if not lead_n or lead_n[0] != Mo.round_half_up(mins):
+            e.D('paso2_mins', app=w['lead'], modelo=fmt(M.cur, mins), W=W)
+        z = not plan_ok(W, mins, method0)
+        if w['none'] == z:
+            e.D('paso2_nada_por_ahora', app_boton=w['none'], modelo_0_alcanza=not z)
+        hint = await pg.evaluate("(document.querySelector('#view .hint')||{}).textContent||''")
+        if z and ('poné 0' in hint or 'enter 0' in hint):
+            e.D('paso2_pista_pone_0', hint=hint)
+        if not z and not ('poné 0' in hint or 'enter 0' in hint):
+            e.D('paso2_pista_sin_pone_0', hint=hint)
+        # lo de más guardado (R9)
+        pre = await pg.evaluate("document.getElementById('wBudget').value")
+        if redo:
+            want_more = max(0, Mo.round_half_up(S0['budget'] - mins0) if M.cur == '₡' else cents(S0['budget'] - mins0))   # en dólares, con sus céntimos
+            try:
+                pv = float(pre.replace(',', '')) if pre.strip() else None
+            except ValueError:
+                pv = None
+            if pv is None or abs(pv - want_more) > (.5 if M.cur == '₡' else .005):
+                e.D('revisar_lo_de_mas', app=pre, modelo=want_more, budget=S0['budget'], mins_al_abrir=mins0)
+        # elegir lo de más
+        nd = need(W, mins, method0, M.cur)
+        c = r.random()
+        if redo and c < .4:
+            more = None   # no tocar
+        elif c < .55:
+            more = 0
+        elif c < .75 and nd:
+            more = nd
+        else:
+            more = rnd_amount(r, M.cur, 0, max(mins, 1000 if M.cur == '₡' else 10) * r.choice([.1, .5, 1.5]))
+        if more is not None:
+            await pg.evaluate("v=>H.set('wBudget',v)", s(more))
+        else:
+            more_raw = pre
         await pg.evaluate("H.q('.wiz [data-action=wiz-next]')"); await wait(pg, 20)
-        used_need = True
-        more = float(w2['useneed'])
-    else:
-        if more is None:
-            more = float(pre.replace(',', '')) if pre.strip() else 0
-        e.L(f"  paso 2: lo de más {s(more)}" + (" (sin tocar)" if c < .4 and redo else ""))
-        if not plan_ok(W, mins + more, method0):
-            e.D('paso2_dejo_pasar_sin_alcanzar', more=more, mins=mins, W=W)
+        w2 = await wiz_read(pg)
+        used_need = False
+        if w2['step'] == 2:
+            # no dejó pasar: tiene que ser porque no alcanza
+            v = more if more is not None else (float(pre.replace(',', '')) if pre.strip() else 0)
+            if plan_ok(W, mins + v, method0) and pre.strip() != '' or (more is not None and plan_ok(W, mins + more, method0)):
+                e.D('paso2_no_deja_pasar', more=v, mins=mins, W=W)
+            if w2['useneed'] is None:
+                e.D('paso2_sin_usar', more=v); await pg.evaluate("wiz=null;render()"); return
+            sr = await pg.evaluate("(()=>{const e=document.getElementById('wErr');return e?[e.getAttribute('role'),e.textContent]:null})()")
+            if not sr or sr[0] != 'alert' or 'ya empieza a bajar' not in sr[1]:
+                e.D('paso2_lector', app=sr)
+            if abs(float(w2['useneed']) - (nd or 0)) > .5:
+                e.D('need_paso2', app=w2['useneed'], modelo=nd, mins=mins, W=W)
+            e.L(f"  paso 2: lo de más {s(v)} no alcanza; toca «Usar {w2['useneed']}»")
+            await pg.evaluate("H.q('[data-action=wiz-use-need]')"); await wait(pg, 10)
+            await pg.evaluate("H.q('.wiz [data-action=wiz-next]')"); await wait(pg, 20)
+            used_need = True
+            more = float(w2['useneed'])
+        else:
+            if more is None:
+                more = float(pre.replace(',', '')) if pre.strip() else 0
+            e.L(f"  paso 2: lo de más {s(more)}" + (" (sin tocar)" if c < .4 and redo else ""))
+            if not plan_ok(W, mins + more, method0):
+                e.D('paso2_dejo_pasar_sin_alcanzar', more=more, mins=mins, W=W)
     budget = mins + more
     w3 = await wiz_read(pg)
     if w3['step'] == 3:

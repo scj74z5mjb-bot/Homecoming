@@ -101,7 +101,7 @@ async def main():
     n0=await pg.evaluate("wiz.debts.length")
     await pg.click('.wz-item:nth-child(3) [data-action=wiz-edit]'); await pg.wait_for_timeout(350)
     R['wiz_edit_title']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='Editá esta deuda'
-    R['wiz_edit_filled']=await pg.evaluate("$('wName').value===wiz.debts[1].name&&+$('wBal').value===wiz.debts[1].balance&&+$('wMin').value===wiz.debts[1].min")
+    R['wiz_edit_filled']=await pg.evaluate("$('wName').value===wiz.debts[1].name&&num('wBal')===wiz.debts[1].balance&&num('wMin')===wiz.debts[1].min")
     R['wiz_edit_type_ins']=await pg.evaluate("(wiz.debts[1].type==='loan')===(getComputedStyle($('wInsWrap')).display!=='none')")
     R['wiz_edit_buttons']=await pg.evaluate("!!document.querySelector('[data-action=wiz-cancel-edit]')&&!document.querySelector('.wiz [data-action=wiz-next]')")
     await pg.fill('#wBal','777000'); await pg.click('[data-action=wiz-add]'); await pg.wait_for_timeout(350)

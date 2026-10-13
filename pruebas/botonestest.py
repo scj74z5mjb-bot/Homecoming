@@ -30,13 +30,16 @@ async def main():
         for tab in ('today','debts','savings','progress'):
           vistas.append(('tab:'+tab,"closeSheet(true);tab='%s';render()"%tab))
         for sh in SHEETS: vistas.append(('hoja:'+sh,"closeSheet(true);"+sh))
-        for st in range(6): vistas.append(('wiz:%d'%st,"closeSheet(true);wiz=null;wizOpen();for(let i=0;i<%d;i++)wizNext();"%st))
+        for st in range(6): vistas.append(('wiz:%d'%st,"closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}"%st))  # cierre de v7.60 (revisor de pantallas, 3): del paso 4 al 5 se elige un camino; antes «wiz:5» medía el paso 4
         for n,js in vistas:
           try: await pg.evaluate(js)
           except Exception as e: R[f'{W}-{tema}-{n}']={'error':str(e)[:120]};continue
           await pg.wait_for_timeout(450)
           m=await pg.evaluate(MEASURE,n)
-          if m['fuera'] or m['cortado'] or m['columnas']: R[f'{W}-{tema}-{n}']=m
+          if n.startswith('wiz:'):
+            st=await pg.evaluate("wiz?wiz.step:null")
+            if st!=int(n[4:]): m['paso']=[st,int(n[4:])]  # la vista no llegó a su paso
+          if m['fuera'] or m['cortado'] or m['columnas'] or m.get('paso'): R[f'{W}-{tema}-{n}']=m
         await pg.evaluate("wiz=null;closeSheet(true);render()")
         R[f'{W}-{tema}-errores']=errs
         await ctx.close()
@@ -50,6 +53,6 @@ async def main():
       if v: malos.append(k)
       continue
     if 'error' in v: malos.append(k); continue
-    if v['fuera'] or v['cortado'] or [c for c in v['columnas'] if not c[0].startswith(PERMITIDO)]: malos.append(k)
+    if v['fuera'] or v['cortado'] or [c for c in v['columnas'] if not c[0].startswith(PERMITIDO)] or v.get('paso'): malos.append(k)
   assert not malos, malos
 asyncio.run(main())

@@ -1475,7 +1475,7 @@ async def c38_logo_en_la_bienvenida_no_hace_nada(b):
         if n:
             await pg.click('header [data-action=home]'); await P.quieta(500)
         info['paso_onb'] = await pg.evaluate("onbStep")
-        ok(await pg.evaluate("document.body.classList.contains('onb-mode')&&document.getElementById('onbIn')&&document.getElementById('onbIn').value") == '4200000', 'el logo sacó de la pregunta o borró lo escrito')
+        ok(await pg.evaluate("document.body.classList.contains('onb-mode')&&document.getElementById('onbIn')&&document.getElementById('onbIn').value") == '4,200,000', 'el logo sacó de la pregunta o borró lo escrito')
         ok(await pg.evaluate("S.onboarded") is False, 'el logo marcó la bienvenida como hecha')
         sin_errores(P, info)
     finally:

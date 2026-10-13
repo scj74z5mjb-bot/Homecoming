@@ -515,7 +515,7 @@ async def q17(nueva):
     R['ok_sin_wz2_never'] = 'Ojo: con eso' not in await pg.evaluate("document.body.innerText") and await pg.evaluate("!('wz2_never' in I18N.es)&&!('wz2_never' in I18N.en)")
     await pg.click('.wiz [data-action=wiz-use-need]'); await esperar(pg, 300)
     R['campo'] = await pg.evaluate("document.getElementById('wBudget').value")
-    R['ok_usar_pone_N'] = R['campo'] == str(n) and await paso(pg) == 2 and await frase_need(pg) is None
+    R['ok_usar_pone_N'] = R['campo'] == f'{n:,}' and await paso(pg) == 2 and await frase_need(pg) is None
     await pg.click('.wiz [data-action=wiz-next]'); await esperar(pg, 500)
     R['ok_avanza_con_N'] = await paso(pg) == 3 and await pg.evaluate("wiz.more") == n
     R['errores'] = errs; await ctx.close(); return R
@@ -784,7 +784,7 @@ async def q27(nueva):
     R['antes'] = await guardado(pg)
     await wz_abrir(pg); await wz_listo(pg)
     R['campo_paso2'] = await pg.input_value('#wBudget')
-    R['ok_paso2_trae_40000'] = R['campo_paso2'] == '40000'
+    R['ok_paso2_trae_40000'] = R['campo_paso2'] == '40,000'
     await wz_p2(pg, None); await wz_p3(pg, None); await wz_p4(pg)
     R['p5'] = await leer5(pg); await fin(pg)
     R['despues'] = await guardado(pg)

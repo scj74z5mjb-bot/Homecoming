@@ -98,7 +98,7 @@ async def main():
     R['reload_keeps_wizard']=await pg.evaluate("!!wiz&&wiz.step===2&&wiz.debts.length===2&&!!document.getElementById('wBudget')")
     # Atrás guarda lo escrito
     await pg.fill('#wBudget','30000'); await pg.click('.wiz [data-action=wiz-back]'); await w(pg); await pg.click('.wiz [data-action=wiz-next]'); await w(pg)
-    R['back_keeps_value']=await pg.evaluate("$('wBudget').value==='30000'")
+    R['back_keeps_value']=await pg.evaluate("$('wBudget').value==='30,000'")
     # el total escrito: solo el aviso
     await pg.evaluate("$('wBudget').value=String(wizMins());wizBudgetPreview()"); tq=await pg.inner_text('#wBudgetR')
     R['total_hint_alone']='Escribiste el total' in tq and 'antes' not in tq
