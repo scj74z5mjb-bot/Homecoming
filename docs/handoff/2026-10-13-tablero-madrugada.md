@@ -1,4 +1,4 @@
-# Handoff · chat «Homecoming · Tablero» · 13 oct 2026, ~1:25 a. m.
+# Handoff · chat «Homecoming · Tablero» · 13 oct 2026, ~1:20 a. m.
 
 Del quinto chat del tablero (`session_011HtXDiowveeXpeaEVYMmgU`, cadena 8 de 8: no pudo abrir el siguiente; lo abre Wilmer) al que siga. Leé antes `docs/MEMORIA-CORTA.md`, `docs/tablero/ENCARGO.md`, `docs/tablero/chats.md`, `.scratch/rediseno-a-beta/map.md`, `docs/tablero/NOCHE.md`, el diario más nuevo y `docs/tablero/para-el-libro.md` desde «12 oct, ~5:51 p. m.». Aquí va solo lo que no está ahí.
 
