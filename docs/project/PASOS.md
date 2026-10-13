@@ -26,7 +26,7 @@ La matemática nueva la pide el project con el grande, tarea por tarea. Para la 
 
 ## 4. Entorno propio (apaga el latido solo en el project)
 Engranaje > **Environment** > entorno de nube:
-- Un entorno nuevo, `Homecoming project`, con la misma red y el mismo script de inicio que el de hoy, más dos variables: `LATIDO_ROJO=999999999` y `LATIDO_AMARILLO=999999999`. No comprobado que se pueda crear desde ahí: si no, crealo en la pantalla de entornos de claude.ai/code y elegilo aquí.
+- Un entorno nuevo, `Homecoming project`, igual al de hoy (copiado en `docs/project/entorno-hoy.md`: dominios, script de inicio, «default list» marcado), más dos variables: `LATIDO_ROJO=999999999` y `LATIDO_AMARILLO=999999999`. Tocá también **Add Artifact content domains** (deja leer los artifacts, como el kanban; no comprobado que haga falta). No comprobado que se pueda crear desde ahí: si no, crealo en la pantalla de entornos de claude.ai/code y elegilo aquí.
 - No cambiés el entorno de hoy: lo usan los chats que siguen esta semana.
 
 ## 5. Primer mensaje
