@@ -371,6 +371,45 @@ si 'grep -q "^Tus avisos: 1 línea con formato raro en docs/avisos.md (A010):" <
 git checkout -q docs/avisos.md
 si 'utf8_bien "$s"' "89 y sigue siendo UTF-8 válido"
 
+# ---------- HEAD separado (contenedor nuevo de la nube): sin AVISOS_RAMA, el hook deduce la rama sin red ----------
+suelto() { printf '{"hook_event_name":"%s"}' "${1:-SessionStart}" | CLAUDE_PROJECT_DIR="$PWD" bash "$HOOK"; }   # sin AVISOS_RAMA
+SUELTA="Avisos: la rama está suelta (HEAD separado) y no sé de qué chat sos. Corré git checkout <tu rama> o poné AVISOS_RAMA."
+nuevo_origen "$T/e"
+poner $TAB docs/avisos.md "- T001 · 2026-10-12 · para: App · De Tablero a App."
+poner $APP docs/avisos.md "- A001 · 2026-10-12 · para: Tablero · De App a Tablero."
+poner $DIS docs/avisos.md "- D001 · 2026-10-12 · para: App y Tablero · De Diseño a los dos."
+agregar $TAB "- T002 · 2026-10-12 · para: App · Segundo de Tablero."
+git clone -q "$O" "$T/e/clon" 2>/dev/null; cd "$T/e/clon"; gd=$(git rev-parse --git-dir)
+git checkout -q --detach "origin/$TAB"
+con=$(correr $TAB)
+rm -f "$gd/avisos-ultima-vez"; s=$(suelto); rc=$?
+si '[ $rc -eq 0 ] && [ -n "$s" ] && [ "$s" = "$con" ] && grep -q "A001" <<<"$s" && grep -q "D001" <<<"$s" && ! grep -q "T001" <<<"$s" && ! grep -q "suelta" <<<"$s"' \
+   "90 HEAD separado en el mismo commit que origin/claude/tablero: avisos de Tablero, igual que con la rama puesta"
+si 'grep -q "^SessionStart 20" "$gd/avisos-ultima-vez"' "91 y escribe avisos-ultima-vez"
+s=$(suelto UserPromptSubmit)
+si 'grep -q "^Avisos de otros chats: 2 sin marcar" <<<"$s" && ! grep -q "suelta" <<<"$s"' "91b en un mensaje también: la línea de los ya mostrados, sin aviso de rama suelta"
+git checkout -q --detach "origin/$TAB~1"
+rm -f "$gd/avisos-ultima-vez"; s=$(suelto); rc=$?
+si '[ $rc -eq 0 ] && grep -q "A001" <<<"$s" && grep -q "D001" <<<"$s" && ! grep -q "T001" <<<"$s" && ! grep -q "suelta" <<<"$s" && [ -s "$gd/avisos-ultima-vez" ]' \
+   "92 HEAD separado en un commit que solo contiene una rama (ancestro): toma esa rama"
+git checkout -q --detach "origin/$APP"
+s=$(suelto)
+si 'grep -q "T001" <<<"$s" && grep -q "D001" <<<"$s" && ! grep -q "A001" <<<"$s" && ! grep -q "suelta" <<<"$s"' "92b exacto en App: ve lo de Tablero y Diseño para App, no lo suyo"
+git checkout -q --detach "origin/$TAB"; git commit -q --allow-empty -m "commit de nadie"
+rm -f "$gd/avisos-ultima-vez"; s=$(suelto); rc=$?
+si '[ $rc -eq 0 ] && grep -qxF "$SUELTA" <<<"$s" && [ "$(grep -c . <<<"$s")" -eq 1 ] && ! grep -qE "[TAD]00[0-9]" <<<"$s"' \
+   "93 HEAD separado en un commit que no es de ninguna rama: sale con 0, dice que la rama está suelta y no muestra avisos de nadie"
+si 'grep -q "^SessionStart 20" "$gd/avisos-ultima-vez"' "94 y escribe avisos-ultima-vez igual"
+git checkout -q --detach "$BASE"
+s=$(suelto); rc=$?
+si '[ $rc -eq 0 ] && grep -qxF "$SUELTA" <<<"$s" && ! grep -qE "[TAD]00[0-9]" <<<"$s"' "94b un commit que contienen las tres ramas: no adivina"
+git checkout -q --detach "origin/$TAB"
+s=$(correr $APP); rc=$?
+si '[ $rc -eq 0 ] && grep -q "T001" <<<"$s" && grep -q "D001" <<<"$s" && ! grep -q "A001" <<<"$s" && ! grep -q "suelta" <<<"$s"' \
+   "95 con AVISOS_RAMA puesto y HEAD separado en el commit de Tablero, gana AVISOS_RAMA (es App)"
+s=$(correr feature/otra); rc=$?
+si '[ $rc -eq 0 ] && [ -z "$s" ]' "95b y AVISOS_RAMA de una rama ajena con HEAD separado: nada y 0, sin aviso de rama suelta"
+
 echo "fallas: $fallas"
 if [ "${MUTANTES:-0}" = "1" ] && [ "$#" -eq 0 ]; then
   echo "== mutantes (cada uno tiene que fallar)"
