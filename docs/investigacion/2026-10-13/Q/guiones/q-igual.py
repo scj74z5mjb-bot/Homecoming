@@ -19,6 +19,10 @@ HOJAS = HOJAS[:5]
 def sin_entrada(h): return re.sub(r'<div class="doors pf-entry">.*?</div>', '', h, flags=re.S)
 def sin_puerta(h): return re.sub(r'<div class="doors pp-doors">.*?</div>', '', h, flags=re.S)   # la puerta 11b de «Lo básico» (de la P: solo con pp-door): sigue y abre la misma hoja
 def sin_consejo(h): return re.sub(r'<section class="card" id="moneyTip">.*?</section>', '', h, flags=re.S)
+FRASE_DIA = ('Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente.', 'What you have left this month, split evenly over the days from one payday to the next.')
+def sin_frase_dia(h):   # dis-o10-menos-texto A (13 oct): la hoja «Por día» de la Q ya no lleva la frase de arriba; se la quita solo a la O, y solo esa frase
+    for f in FRASE_DIA: h = h.replace('<p class="body">' + f + '</p>', '')
+    return h
 def sin_sello(h): return re.sub(r'<span class="pf-seal pf-seal-44"[^>]*>[^<]*</span>', '', re.sub(r'<div class="pf-seal pf-seal-72">[^<]*</div>', '', h))
 async def foto(b, app, clase, lang, tema, v=None, qs='', pagar=False, tabs=('today', 'debts', 'savings', 'progress')):
     ctx, pg = await abrir(b, app, 390, 844, tema, lang, v=v, modo='o', nav=False, demo='base', qs=qs)
@@ -53,6 +57,7 @@ async def parte1(b):
                     if k.endswith('/hoja ya pagué'): ya.append(v != q.get(k)); continue
                     n += 1; x = q.get(k, '')
                     if k.endswith('/today'): x = sin_consejo(x)
+                    if k.endswith('/hoja por día'): dif.setdefault('frase de arriba en «Por día» (sale)', []).append(any(f in v for f in FRASE_DIA) and not any(f in x for f in FRASE_DIA)); v = sin_frase_dia(v)
                     if (k.endswith('/savings') or '/hoja ' in k) and clase == 'pp-door': v = sin_consejo(v)   # dis-q-consejo A (las hojas traen Tu plata detrás)
                     if k.endswith('/savings') or '/hoja ' in k: x = sin_entrada(x)
                     if clase == 'pp-door' and k.endswith('/hoja lo básico'): x = sin_puerta(x)

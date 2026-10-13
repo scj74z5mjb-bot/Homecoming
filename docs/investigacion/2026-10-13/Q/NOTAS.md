@@ -1,5 +1,7 @@
 # Maqueta Q del PRO (paso 15) · 13 oct
 
+> **Actualización del 13 oct, 3:30 p. m.: otra vez, por `dis-o10-menos-texto` (A): la hoja «Por día» sin la frase de arriba. Q vigente: `d6b9b3e6` sin WEBP, `5636fe10` con WEBP (48 comprobaciones en `q-func`; salidas en `salidas/tras-por-dia/`).** Lo que sigue es la actualización anterior.
+>
 > **Actualización del 13 oct, tarde: la Q cambió otra vez, por la respuesta de Wilmer a `dis-q-consejo` (A): el consejo «¿Sabías que…?» sale de Tu plata también sin el PRO. Q vigente: `ee4ada7e` sin WEBP, `fc7c6cb7` con WEBP; segunda revisión en `REVISION.md` («Revisión 2»).** Los md5 de abajo son los de antes.
 >
 > **Actualización del 13 oct, 3 a. m. (hilo de Diseño del Project): revisada por un agente independiente; ver `REVISION.md`.** La Q cambió de md5: **`4632d553` sin WEBP, `87bcd233` con WEBP** (los botones de la hoja del PRO miden lo mismo a 320); el parche `index.html.patch` es el nuevo. Lo de abajo describe la Q de la primera entrega (`df4920b7`/`cb839747`) y sigue valiendo salvo: «nada commiteado» (está en git desde `9209d51`), «la revisión no se corrió» (se corrió), «43 de 43» (ahora 47; ver `REVISION.md`) y la frase de §3 sobre comas en la hoja del ingreso (la medida no medía eso; ya mide la quincena del PRO con coma, y el sueldo sin coma sigue siendo la duda 6).

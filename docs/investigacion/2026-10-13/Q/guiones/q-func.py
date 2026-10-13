@@ -271,6 +271,18 @@ async def _(pg):
     await ev(pg, "document.body.classList.remove('pp-door');render(true)"); await esp(pg, 400)
     n = await ev(pg, "document.querySelectorAll('#view #moneyTip').length")
     if n != 1: return f'sin ninguna clase («La O, tal cual») Tu plata conserva su consejo: {n}'
+@ck('por-dia-hoja-sin-la-frase-de-arriba', 'sin', sab="(()=>{const o=window.shWeek;window.shWeek=function(){o.apply(this,arguments);const d=document.querySelector('#sheet .e1-duo');if(d)d.insertAdjacentHTML('afterend','<p class=body>Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente.</p>')}})()")   # dis-o10-menos-texto A (13 oct)
+async def _(pg):
+    malos = []
+    for lang, clave in (('es', 'repartido parejo'), ('en', 'split evenly')):
+        await ev(pg, "closeSheet(true);S.lang='%s';save();render(true)" % lang); await esp(pg, 500)
+        await ev(pg, "shWeek()"); await esp(pg, 900)
+        r = await ev(pg, "(()=>{const s=document.getElementById('sheet');return {abierta:s.classList.contains('open'),txt:s.innerText.replace(/\\s+/g,' ').trim(),p:s.querySelectorAll('p.body').length,filas:s.querySelectorAll('.px-calc .row, .px-calc > *').length,duo:!!s.querySelector('.e1-duo')}})()")
+        if not r['abierta'] or not r['duo'] or r['filas'] < 3: malos.append((lang, 'la hoja no es la de «Por día»', r))
+        elif clave in r['txt']: malos.append((lang, 'la frase de arriba sigue', r['txt'][:120]))
+        elif r['p'] != 1: malos.append((lang, 'tiene que quedar solo el cierre', r['p']))
+    await ev(pg, "closeSheet(true);S.lang='es';save();render(true)")
+    if malos: return f'hoja «Por día»: {malos}'
 @ck('consejo-al-final-de-hoy', 'pro', sab="(()=>{const o=window.moneyTip;window.moneyTip=function(){return ''};render(true)})()")
 async def _(pg):
     malos = []

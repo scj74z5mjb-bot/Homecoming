@@ -1,0 +1,51 @@
+VISTA FALLAR pf1c-fila-solo-en-tu-plata: la fila de Tu plata: None
+VISTA FALLAR pf1c-ajustes-sin-fila: Ajustes tiene que abrir sin ninguna fila del PRO: [('aj-2', 'sin', 1, True), ('aj-2', 'pro', 1, True), ('aj-1', 'sin', 1, True), ('aj-1', 'pro', 1, True)]
+VISTA FALLAR pf1c-flechita-347-a-390: la flechita de la fila no termina donde las de las cajitas (W−43; a 390, 347): [(320, [300, 277, 320]), (347, [327, 304, 347]), (360, [340, 317, 360]), (375, [355, 332, 375]), (390, [370, 347, 390])]
+VISTA FALLAR sello-caja-en-la-fila-44: la caja de la fila: {'w': 40, 'h': 44, 'izq': True, 'borde': 'dashed', 't': 'Sello PRO · arte por llegar', 'ar': 'true', 'n': 1}
+VISTA FALLAR sello-caja-en-la-hoja-72: la caja de la hoja: [('sin', {'w': 72, 'h': 72, 'c': 59, 'sc': 195, 'arriba': True, 'borde': 'dashed', 't': 'Sello PRO · arte por llegar', 'n': 1}), ('pro', {'w': 72, 'h': 72, 'c': 59, 'sc': 195, 'arriba': True, 'borde': 'dashed', 't': 'Sello PRO · arte por ll
+VISTA FALLAR sello-solo-dos-lugares-y-un-solo-codigo: el sello sale donde no toca [('today', 1)]; en el código 2 cajas, 2 dentro de pfSeal (tienen que ser 2 y 2: un solo lugar)
+VISTA FALLAR pf1c-hoja-botones-misma-altura-320: los dos botones de la hoja del PRO miden distinto a 320: [('light', 'es', [76, 52]), ('light', 'en', [76, 52]), ('dark', 'es', [76, 52]), ('dark', 'en', [76, 52])]
+VISTA FALLAR pf1c-hoja-dos-botones-iguales: los dos botones no son iguales o uno viene marcado: [[166, 52, '800', '17px', 'rgb(48, 77, 181)', 'rgb(219, 229, 241)', 'rgba(0, 0, 0, 0)', 'btn soft', None], [166, 52, '600', '17px', 'rgb(48, 77, 181)', 'rgb(219, 229, 241)', 'rgba(0, 0, 0, 0)', 'btn soft', No
+VISTA FALLAR pf1c-activar-lo-prende-sin-cobrar-y-apagar: después de «Activar el PRO»: pp-on False, fila ['Anotá lo que gastás', 'PRO']
+VISTA FALLAR pf1c-ahora-no: «Ahora no»: {'o': True, 'on': False}
+VISTA FALLAR pf1c-puerta-11b-abre-la-misma-hoja: la puerta de «Lo básico» no abre la misma hoja: 'Presupuesto PRO Anotá lo que gastás y mirá cuánto te queda por semana. Tu mes en barras, grupo por grupo. Si te pagan por quincena, lo de cada una. Precio en colones: por definir Ver el PRO Ahora no'
+VISTA FALLAR pf1c-la-o-sin-nada: sin clase en <body> sale la entrada: Tu plata True, Ajustes False
+VISTA FALLAR pf2-sin-gasto-de-hoy: sigue «Gasto de hoy» o falta «Pegar lo del banco»: {'amt': True, 'txt': True, 'paste': False}
+VISTA FALLAR src-pegado: lo pegado no guarda de dónde vino (o lo pierde al cambiarle el grupo): {'id': 'qwt1w50', 'd': '2026-10-05', 'a': 6450, 'g': 'b', 'k': 'com', 'm': 'SUPER EL EJEMPLO'} · {'id': 'k5k93uw', 'd': '2026-10-05', 'a': 3200, 'g': 'b', 'k': 'com', 'm': 'SODA LA PRUEBA'}
+VISTA FALLAR src-ejemplo: el ejemplo del PRO: [['SUPER EL EJEMPLO', None], ['SODA LA PRUEBA', None], ['TIENDA INVENTADA', None]]
+VISTA FALLAR src-ejemplo-no-se-ve: «ejemplo» (el src de los gastos) se ve en Tu plata: ' › marchamo diciembre ₡210,000 ₡17,500 al mes › regalos de diciembre diciembre ₡120,000 ₡10,000 al mes › + agregar un gasto del año pro presupuesto pro activo › ¿cómo funciona esta pantalla? › ejemplo'
+VISTA FALLAR src-sobrevive-al-respaldo: después de restaurar el respaldo los gastos no son los mismos:
+[{"id":"xddvqcm","d":"2026-10-01","a":35000,"g":"b","m":"SUPER EL EJEMPLO","k":"com","src":"ejemplo"},{"id":"82i2spi","d":"2026-10-03","a":8000,"g":"q","m":"SODA LA PRUEBA","k":"gus","src":"ejemplo
+VISTA FALLAR src-no-sale-en-el-respaldo-cifrado: lo gastado viajaría en el respaldo cifrado: {'k': True, 's': True, 'j': True}
+VISTA FALLAR src-no-sobrevive-a-borrar-todo-ni-a-otro-ejemplo: «Borrar todo» dejó 1 gastos del PRO
+VISTA FALLAR pf2a-cuenta-de-una: grupos (el último de ese comercio, marcado): ['Comida', 'Pasajes o gasolina', 'Recibos', 'Gustitos']
+VISTA FALLAR pf2a-comercio-nuevo-sin-grupo-cuenta: «Sin grupo» tiene que contar en lo que te queda: G 20000 → 20000
+VISTA FALLAR pf2a-tocar-grupo-y-volver-a-tocar: tocar el grupo: ['com', 'b', 'pegado', ['Comida']] y otra vez ['com', 'b', 'pegado', ['Comida']]
+VISTA FALLAR pf2a-quitar-pregunta: Quitar no pregunta antes
+VISTA FALLAR pf2a-escapa-el-comercio: el comercio pegado no pasa por esc(): {'x': 0, 'h': False}
+VISTA FALLAR pf2a-escapa-el-comercio-en-la-hoja-del-gasto: el título de la hoja del gasto no muestra el comercio como texto: '₡1,000\n\n5 de octubre\n\nGrupo\nComida\nPasajes o gasolina\nRecibos\nGustitos\n\nYa cuenta. Si no elegís un grupo, queda sin grupo.\n\nQuitar\nListo'
+VISTA FALLAR pf2b-una-linea-dentro-de-tu-mes: la lista: [['TIENDA INVENTADA Sin grupo · 5 de octubre ₡12,000 Cambiar Quitar', [['Cambiar', 44], ['Quitar', 44]]], ['SODA LA PRUEBA Gustitos · 3 de octubre ₡8,000 Cambiar Quitar', [['Cambiar', 44], ['Quitar', 44]]], ['SUPER EL EJEMPLO Comida · 1 de octubre ₡3
+VISTA FALLAR quincena-dos-cajitas-dentro-de-tu-mes: las cajitas en «Tu mes»: {'falta': [False, False, False], 'fila': True}
+VISTA FALLAR quincena-tocar-cualquiera-abre-el-mismo-detalle: el detalle: ['otro', 'otro']
+VISTA FALLAR quincena-variante-fila-con-q-fila: con ?q=fila: {'fila': None, 'cajitas': 3, 'dentro': False}
+VISTA FALLAR quincena-sin-rojo: hay rojo en la quincena: [False]
+VISTA FALLAR pf4b-tu-mes-lleva-lo-del-pro: «Tu mes» con el PRO: {'rows': [], 'cajitas': 0, 'card': True, 'paste': False, 'fund': True, 'yr': True}
+VISTA FALLAR consejo-sale-de-tu-plata-con-el-pro: «¿Sabías que…?» sigue en Tu plata con el PRO: 1
+VISTA FALLAR consejo-tu-plata-sin-pro-sin-consejo: sin el PRO Tu plata ya no lleva el consejo (dis-q-consejo A): 1
+VISTA FALLAR por-dia-hoja-sin-la-frase-de-arriba: hoja «Por día»: [('es', 'la frase de arriba sigue', 'Por día Lo que te queda ₡41,292 Por día unos ₡1,300 Lo que te queda en el mes, repartido parejo entre los días de un pag'), ('en', 'tiene que quedar solo el cierre', 2)]
+VISTA FALLAR consejo-al-final-de-hoy: el consejo al final de Hoy: [('pro', {'n': 0, 'sig': None, 'txt': None, 'eb': None, 'igual': None}), ('sin', {'n': 0, 'sig': None, 'txt': None, 'eb': None, 'igual': None}), ('o', {'n': 0, 'sig': None, 'txt': None, 'eb': None, 'igual': None})]
+VISTA FALLAR consejo-despues-de-pagar-uno-solo: después de pagar tiene que haber un solo consejo: {'jp': True, 'card': 1, 'mt': 1, 'txt': ['Si una empresa privada no te paga el aguinaldo a tiempo, podés denunciarlo en la Inspección de Trabajo.', 'Si una empresa privada no te paga el aguinaldo a tiempo, podé
+VISTA FALLAR consejo-no-empuja-el-pago-ni-ya-pague: el consejo empuja lo de arriba o no está al final: [(320, 'se movió', {'pago': [474, 53], 'ya': [598, 52], 'lista': [659, 44], 'extra': [737, 44], 'cajitas': [797, 364], 'tip': [91, 179], 'fin': [1379, 66]}, {'pago': [276, 53], 'ya': [400, 52], 'lista': [462, 
+VISTA FALLAR pf6-las-cajitas-se-llenan-solas: las cajitas: al abrir ['—', '—'], con ₡100,000 ['—', '—', 0] (horas esperadas ['15 h', '10 h'])
+VISTA FALLAR pf6-frase-a-la-vista-solo-si-no-alcanza: la frase «Este pago no alcanza…»: [(10000, 'tiene que verse a la vista', {'txt': '', 'vista': False, 'fuera': True, 'abierto': False, 'debajo': False, 'dentro': ''}), ('escribiendo', '', '')]
+VISTA FALLAR pf6-frase-en-ingles: en inglés: ''
+VISTA FALLAR comas-yp3-y-pro: montos sin coma de miles: [('yp-3 tarjeta', ['campo pTotal: 140000', 'campo pInt: 18600'], ['pTotal=140000', 'pInt=18600', 'pDate=2026-10-05']), ('yp-3 monto grande', ['campo pTotal: 1234567', 'campo pInt: 18600'], ['pTotal=1234567', 'pInt=18600', 'pDate=2026-
+VISTA FALLAR comas-poliza-yp3: la póliza de «Ya pagué» no sale con coma: ['campo pIns: 42000'] ['pTotal=140,000', 'pInt=98,000', 'pIns=42000', 'pDate=2026-10-05']
+VISTA FALLAR h1-ingles-px_ob_h3note: inglés: {'d': 'Paid every two weeks: add both. If it changes, use a slow month.', 'v': 'Paid every two weeks: add both. If it changes, use a slow month.', 'q': 'If you are paid twice a month, add both.'}
+VISTA FALLAR h1-hoja-a-y-quincena-del-pro: «Cambiar» con el PRO: {'sal': True, 'pay': True, 'agui': True, 'esc': True, 'q': False, 'qa': None}
+VISTA FALLAR h1-sin-pro-la-hoja-no-trae-la-quincena: sin el PRO la hoja del ingreso trae la quincena del PRO: 2
+VISTA FALLAR recorrido-de-hoy-y-de-tu-plata-siguen-andando: el recorrido: [('today', 'pasos', 12, 'tourI', 0), ('savings', 'pasos', 12, 'tourI', 0)]
+VISTA FALLAR diccionario-paridad-es-en: diccionario: {'ne': 1114, 'nn': 1113, 'solo': ['pf_seal_alt'], 'mal': [], 'vacias': ['pf_seal_alt'], 'pf': 33, 'ing': 10}
+VISTA FALLAR codigo-sin-lookbehind-webp-colores-ni-tokens-nuevos: hay colores escritos a mano en el CSS de PF/Q
+romper: True | comprobaciones: 48 | con falla: 48 | errores de consola: ['Q 390/light: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 390/light: Invalid regular expression: missing /', 'Q 390/light: small is not defined']
+OK

@@ -73,6 +73,11 @@ rep("pf_q_left_amt:\"{amount} left\"", "pf_q_left_amt:\"{amount} left\", pf_seal
 rep("function pfNoTip(){return pfT()!=='p';}",
     "function pfNoTip(){return pfShown();} /* Q · dis-q-consejo A (13 oct): con el PRO o con su puerta (pp-door) el consejo no sale de Tu plata; sin clase, la O tal cual */")
 
+# 9c · dis-o10-menos-texto A (Wil, 13 oct, 3:26 p. m., kanban): la hoja de «Por día» sin la frase de arriba (las filas con números ya dicen lo mismo). Se quita la línea de la hoja y las dos claves (es y en) que quedarían sin uso.
+rep("<p class=\"body\">${t('px_day_sheet')}</p><div class=\"px-calc\">", "<div class=\"px-calc\">")
+rep(" px_day_sheet:\"Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente.\",", "")
+rep(" px_day_sheet:\"What you have left this month, split evenly over the days from one payday to the next.\",", "")
+
 # 10 · CSS (solo tokens que ya existen; :root no cambia)
 rep("#view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarjeta, la flechita termina en 347 (a 390) */",
     "#view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarjeta, la flechita termina en 347 (a 390) */\n"
