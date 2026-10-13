@@ -20,12 +20,13 @@ Reglas que no se negocian: no ser complaciente; el libro se actualiza en el mism
 ## Pase automático (cuando el latido da rojo)
 
 Wilmer (11 oct): «Añade el task o nota que automáticamente vas abrir y mover las conversaciones cuando pasemos ese threshold». Wilmer (12 oct): «cuando lleguemos como a 500k mejor hacer ese passdown a otro chat automáticamente».
+Wilmer (13 oct): «ok bajémoslo a 300mil». Desde esa fecha el pase se dispara pasados los 300 mil tokens (antes 500 mil); el amarillo sigue en 250 mil.
 
 **Cómo se dispara (hook `.claude/hooks/latido-tokens.sh`, dos eventos):**
-- En cada mensaje de Wilmer, con más de 500 mil tokens y sin marca, el hook le recuerda a Claude el pase (antes: cada 5 mensajes).
+- En cada mensaje de Wilmer, con más de 300 mil tokens y sin marca, el hook le recuerda a Claude el pase (antes: cada 5 mensajes).
 - Cuando Claude va a terminar su respuesta (evento `Stop`), el hook **frena el cierre una vez** y lo manda a hacer el pase. Así ocurre aunque Wilmer no escriba otra vez. Solo una vez por turno (`stop_hook_active`): si Claude no completa el pase en esa vuelta, el turno termina igual y el próximo mensaje de Wilmer vuelve a pedirlo. No frena si hay cualquier tarea en segundo plano en curso (workflow, agente): se pide el pase cuando termine. Si hay una tarea olvidada (por ejemplo un `tail -f`), el pase de `Stop` no se dispara y solo queda el recordatorio de cada mensaje.
 - Un hook no puede abrir el chat: lo abre Claude con `create_session`. «Automático» quiere decir que no hace falta pedírselo.
-- Con la marca `~/.claude/latido-tokens/<sesión>.traspasado` el hook calla, y mientras el chat siga sobre 500 mil cada mensaje manda a Wilmer al chat nuevo. Si el contenedor reinicia y borra la marca, el hook también da el pase por hecho cuando ve en la conversación un comando de Claude (Bash) que nombra esa marca.
+- Con la marca `~/.claude/latido-tokens/<sesión>.traspasado` el hook calla, y mientras el chat siga sobre 300 mil cada mensaje manda a Wilmer al chat nuevo. Si el contenedor reinicia y borra la marca, el hook también da el pase por hecho cuando ve en la conversación un comando de Claude (Bash) que nombra esa marca.
 
 **Pasos para Claude (sin pedir permiso):**
 1. **Terminá la tarea en curso** hasta un punto estable (nada a medias sin commit).

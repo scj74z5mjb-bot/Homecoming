@@ -32,5 +32,5 @@
 - **Modelos (W53):** el chat dirige; lo pesado lo construye el modelo grande; lo repetitivo y programático, el rápido. Sin nombres de modelos en archivos del repo.
 - **Preguntas a Wilmer:** una foto por opción, con la pregunta y la letra dentro de la foto; contesta con una letra en texto. La ventana de preguntas tapa las fotos en el celular. Prompts listos para copiar en el chat, nunca solo una ruta. «Cómo llegué aquí» corto.
 - **Gasto:** el 8 oct se acabó el límite de uso; Wilmer metió 50 USD. Gastar en pruebas y revisores, no en repetir corridas; la suite completa una vez por versión.
-- **Pase de chat:** con más de 500 mil tokens el latido (`.claude/hooks/latido-tokens.sh`) pide el pase; pasos en `docs/ARRANQUE-CHAT-NUEVO.md`.
+- **Pase de chat:** con más de 300 mil tokens (Wilmer, 13 oct: «ok bajémoslo a 300mil») el latido (`.claude/hooks/latido-tokens.sh`) pide el pase; pasos en `docs/ARRANQUE-CHAT-NUEVO.md`.
 - Chromium: `export CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. La línea `const WEBP=` nunca se imprime. Ningún `.xlsx`. Push solo a la rama propia.

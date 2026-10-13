@@ -2,8 +2,8 @@
 # Prueba del latido de tokens. Usa transcripts falsos en una carpeta temporal y un
 # estado aparte: no toca nada del repo ni del estado real.
 # Uso: .claude/hooks/probar-latido.sh        (sale con código 1 si algo falla)
-# Para ver la prueba fallar: LATIDO_AMARILLO=400000 .claude/hooks/probar-latido.sh
-#   (el script lee los umbrales del entorno, así que el caso de 300 mil deja de avisar)
+# Para ver la prueba fallar: LATIDO_AMARILLO=290000 .claude/hooks/probar-latido.sh
+#   (el script lee los umbrales del entorno, así que el caso de 280 mil deja de avisar)
 
 AQUI=$(cd "$(dirname "$0")" && pwd)
 LATIDO="$AQUI/latido-tokens.sh"
@@ -53,18 +53,18 @@ echo "Latido de tokens: pruebas"
 hacer "$TMP/t100.jsonl" 2 90000 10000
 callado "100 mil tokens: callado" "$TMP/t100.jsonl" s100
 
-# 2. 300 mil: amarillo; el siguiente mensaje, callado
-hacer "$TMP/t300.jsonl" 2 295000 5000
-avisa "300 mil tokens: aviso amarillo" "$TMP/t300.jsonl" s300 "unos 300 mil tokens"
-callado "300 mil, mensaje 2: no se repite" "$TMP/t300.jsonl" s300
+# 2. 280 mil: amarillo (bajo el rojo de 300 mil); el siguiente mensaje, callado
+hacer "$TMP/t280.jsonl" 2 275000 4998
+avisa "280 mil tokens: aviso amarillo" "$TMP/t280.jsonl" s280 "unos 280 mil"
+callado "280 mil, mensaje 2: no se repite" "$TMP/t280.jsonl" s280
 
 # 2b. El amarillo vuelve exactamente al mensaje 21 (cada 20), no antes
 repite_ok=1
 for i in $(seq 3 20); do
-  s=$(correr "$TMP/t300.jsonl" s300); [ -z "$s" ] || { repite_ok=0; mal "amarillo repetido antes de tiempo (mensaje $i)" "$s"; break; }
+  s=$(correr "$TMP/t280.jsonl" s280); [ -z "$s" ] || { repite_ok=0; mal "amarillo repetido antes de tiempo (mensaje $i)" "$s"; break; }
 done
 [ $repite_ok -eq 1 ] && ok "amarillo: callado en los mensajes 3 a 20"
-avisa "amarillo vuelve en el mensaje 21" "$TMP/t300.jsonl" s300 "300 mil"
+avisa "amarillo vuelve en el mensaje 21" "$TMP/t280.jsonl" s280 "280 mil"
 
 # 3. 700 mil: rojo; desde 12 oct sale en cada mensaje (CADA_ROJO=1) hasta que el chat se traspasa
 hacer "$TMP/t700.jsonl" 2 690000 10000
@@ -85,12 +85,12 @@ unset LATIDO_CADA_ROJO
 # 4. Bordes
 hacer "$TMP/b1.jsonl" 2 249000 997;  callado "249,999 tokens: callado" "$TMP/b1.jsonl" b1
 hacer "$TMP/b2.jsonl" 2 249000 998;  avisa "250,000 tokens: amarillo" "$TMP/b2.jsonl" b2 "250 mil"
-hacer "$TMP/b3.jsonl" 2 499000 998;  avisa "500,000 tokens: todavía amarillo" "$TMP/b3.jsonl" b3 "cerrar (ESTADO"
-hacer "$TMP/b4.jsonl" 2 499000 999;  avisa "500,001 tokens: rojo" "$TMP/b4.jsonl" b4 "ARRANQUE-CHAT-NUEVO.md"
+hacer "$TMP/b3.jsonl" 2 299000 998;  avisa "300,000 tokens: todavía amarillo" "$TMP/b3.jsonl" b3 "cerrar (ESTADO"
+hacer "$TMP/b4.jsonl" 2 299000 999;  avisa "300,001 tokens: rojo" "$TMP/b4.jsonl" b4 "ARRANQUE-CHAT-NUEVO.md"
 
 # 5. Cuenta input + cache_read + cache_creation (no solo uno)
-hacer "$TMP/suma.jsonl" 100000 100000 100000
-avisa "suma los tres campos (300 mil)" "$TMP/suma.jsonl" suma "unos 300 mil"
+hacer "$TMP/suma.jsonl" 90000 90000 90000
+avisa "suma los tres campos (270 mil)" "$TMP/suma.jsonl" suma "unos 270 mil"
 
 # 6. Gana el ÚLTIMO mensaje del asistente: antes 700 mil, ahora 100 mil
 { hacer "$TMP/viejo.jsonl" 2 690000 10000
@@ -115,7 +115,7 @@ s=$(printf '' | "$LATIDO"); c=$?
 s=$(printf 'no json' | "$LATIDO"); c=$?
 [ $c -eq 0 ] && [ -z "$s" ] && ok "entrada que no es JSON: callado" || mal "entrada no JSON" "código $c: $s"
 
-# 10. Pase automático (hook Stop): pasados 500 mil, al terminar la respuesta obliga a abrir el chat nuevo
+# 10. Pase automático (hook Stop): pasados 300 mil, al terminar la respuesta obliga a abrir el chat nuevo
 # $1 archivo, $2 sesión, $3 stop_hook_active (true/false), $4 background_tasks (JSON, opcional)
 parar() {
   printf '{"session_id":"%s","transcript_path":"%s","hook_event_name":"Stop","stop_hook_active":%s,"background_tasks":%s}' \
@@ -143,12 +143,12 @@ deja() { # $1 nombre, $2 archivo, $3 sesión, $4 stop_hook_active, $5 background
 MARCA() { echo "$LATIDO_ESTADO_DIR/$1.traspasado"; }
 
 bloquea "Stop con 700 mil: bloquea y manda el Pase automático" "$TMP/t700.jsonl" p1 false \
-  "Pase automático" "ARRANQUE-CHAT-NUEVO.md" "create_session" "700 mil" "handoff" "auditoría" "lo pesado y complejo" "$(MARCA p1)"
+  "Pase automático" "ARRANQUE-CHAT-NUEVO.md" "create_session" "700 mil" "handoff" "auditoría" "lo pesado y complejo" "listo para copiar" "$(MARCA p1)"
 deja "Stop con 700 mil y stop_hook_active=true: deja parar (sin bucle)" "$TMP/t700.jsonl" p2 true
 deja "Stop con 100 mil: deja parar" "$TMP/t100.jsonl" p3 false
-deja "Stop con 300 mil (amarillo): deja parar" "$TMP/t300.jsonl" p4 false
-deja "Stop con 500,000 exactos: deja parar" "$TMP/b3.jsonl" p5 false
-bloquea "Stop con 500,001: bloquea" "$TMP/b4.jsonl" p6 false "Pase automático"
+deja "Stop con 280 mil (amarillo): deja parar" "$TMP/t280.jsonl" p4 false
+deja "Stop con 300,000 exactos: deja parar" "$TMP/b3.jsonl" p5 false
+bloquea "Stop con 300,001: bloquea" "$TMP/b4.jsonl" p6 false "Pase automático"
 deja "Stop con un workflow o tarea en segundo plano corriendo: no corta, deja parar" "$TMP/t700.jsonl" p7 false '[{"id":"t1","type":"workflow","status":"running"}]'
 deja "Stop con una tarea en segundo plano de cualquier estado (pending): deja parar" "$TMP/t700.jsonl" p7b false '[{"id":"t1","status":"pending"}]'
 deja "Stop con una tarea en segundo plano sin estado: deja parar" "$TMP/t700.jsonl" p7c false '[{"id":"t1"}]'
@@ -157,9 +157,9 @@ deja "Stop sin archivo de conversación: deja parar" "$TMP/no-existe.jsonl" p9 f
 deja "Stop con archivo roto: deja parar" "$TMP/basura.jsonl" p10 false
 
 # 10b. Stop no cuenta mensajes (solo los cuenta el aviso de cada mensaje de Wilmer)
-correr "$TMP/t300.jsonl" p11 >/dev/null     # mensaje 1 (amarillo)
+correr "$TMP/t280.jsonl" p11 >/dev/null     # mensaje 1 (amarillo)
 n_antes=$(cut -d' ' -f1 "$LATIDO_ESTADO_DIR/p11")
-parar "$TMP/t300.jsonl" p11 false >/dev/null; parar "$TMP/t300.jsonl" p11 false >/dev/null
+parar "$TMP/t280.jsonl" p11 false >/dev/null; parar "$TMP/t280.jsonl" p11 false >/dev/null
 n_despues=$(cut -d' ' -f1 "$LATIDO_ESTADO_DIR/p11")
 [ "$n_antes" = "$n_despues" ] && ok "Stop no suma al conteo de mensajes ($n_antes = $n_despues)" || mal "Stop suma al conteo" "antes $n_antes, después $n_despues"
 
@@ -174,9 +174,9 @@ else mal "aviso de chat traspasado" "código $c, msg=$msg ctx=$ctx"; fi
 # La marca de otra sesión no silencia a esta
 echo "otra" > "$(MARCA q2)"
 bloquea "la marca de otra sesión no silencia a esta" "$TMP/t700.jsonl" q3 false "Pase automático"
-# Por debajo de 500 mil la marca no cambia nada (el aviso amarillo sigue siendo el amarillo)
+# Por debajo de 300 mil la marca no cambia nada (el aviso amarillo sigue siendo el amarillo)
 echo "x" > "$(MARCA q4)"
-avisa "con marca pero 300 mil: sigue siendo el amarillo" "$TMP/t300.jsonl" q4 "unos 300 mil"
+avisa "con marca pero 280 mil: sigue siendo el amarillo" "$TMP/t280.jsonl" q4 "unos 280 mil"
 
 # 10e. El comando del aviso se ejecuta de verdad, y después todo calla
 cmd_de() { jq -r .reason | grep -o 'printf "%s\\n" "<id del chat nuevo>" > .* ; (5)' | sed 's/ ; (5)$//; s/<id del chat nuevo>/session_NUEVO01/'; }
@@ -213,11 +213,11 @@ deja "marca perdida pero el comando está en la conversación: Stop calla" "$TMP
   printf '{"type":"assistant","isSidechain":false,"message":{"role":"assistant","content":[{"type":"text","text":"voy a marcar %s/f2.traspasado"}],"usage":{"input_tokens":2,"cache_read_input_tokens":690000,"cache_creation_input_tokens":10000}}}\n' "$LATIDO_ESTADO_DIR"; } > "$TMP/conv-f2b.jsonl"
 bloquea "la ruta solo en un mensaje de usuario o en texto del asistente no cuenta: bloquea" "$TMP/conv-f2b.jsonl" f2 false "Pase automático"
 
-# 10g. El tope que dice el aviso es el umbral real (en la prueba en vivo decía «500 mil» con el umbral en 1)
-s=$(LATIDO_ROJO=300000 parar "$TMP/t700.jsonl" g1 false | jq -r .reason)
-printf '%s' "$s" | grep -qF "el tope es 300 mil" && ok "el aviso del Stop dice el umbral real" || mal "tope del aviso" "$s"
-s=$(LATIDO_ROJO=300000 correr "$TMP/t700.jsonl" g2 | jq -r .systemMessage)
-printf '%s' "$s" | grep -qF "pasó de 300 mil" && ok "el aviso de cada mensaje dice el umbral real" || mal "tope del aviso rojo" "$s"
+# 10g. El tope que dice el aviso es el umbral real (en la prueba en vivo decía «500 mil» con el umbral en 1); se prueba con 400 mil, distinto del de fábrica
+s=$(LATIDO_ROJO=400000 parar "$TMP/t700.jsonl" g1 false | jq -r .reason)
+printf '%s' "$s" | grep -qF "el tope es 400 mil" && ok "el aviso del Stop dice el umbral real" || mal "tope del aviso" "$s"
+s=$(LATIDO_ROJO=400000 correr "$TMP/t700.jsonl" g2 | jq -r .systemMessage)
+printf '%s' "$s" | grep -qF "pasó de 400 mil" && ok "el aviso de cada mensaje dice el umbral real" || mal "tope del aviso rojo" "$s"
 
 # 10d. El Stop está registrado en la configuración (si no, todo lo anterior no sirve de nada)
 CONF="$AQUI/../settings.json"
@@ -226,11 +226,11 @@ if jq -e '.hooks.UserPromptSubmit[0].hooks[0].command | test("latido-tokens\\.sh
 
 # 9. Velocidad: bajo 1 segundo con un transcript de unos 60 MB
 { for i in $(seq 1 3000); do printf '{"type":"user","message":{"content":"%s"}}\n' "$(head -c 20000 /dev/zero | tr '\0' 'x')"; done
-  printf '{"type":"assistant","message":{"usage":{"input_tokens":2,"cache_read_input_tokens":300000,"cache_creation_input_tokens":0}}}\n'; } > "$TMP/grande.jsonl"
+  printf '{"type":"assistant","message":{"usage":{"input_tokens":2,"cache_read_input_tokens":280000,"cache_creation_input_tokens":0}}}\n'; } > "$TMP/grande.jsonl"
 inicio=$(date +%s%N)
 s=$(correr "$TMP/grande.jsonl" grande)
 fin=$(date +%s%N); ms=$(( (fin - inicio) / 1000000 ))
-if [ "$ms" -lt 1000 ] && printf '%s' "$s" | grep -q "300 mil"; then ok "transcript de $(du -m "$TMP/grande.jsonl" | cut -f1) MB: ${ms} ms y avisa"; else mal "velocidad o aviso con transcript grande" "${ms} ms: $s"; fi
+if [ "$ms" -lt 1000 ] && printf '%s' "$s" | grep -q "280 mil"; then ok "transcript de $(du -m "$TMP/grande.jsonl" | cut -f1) MB: ${ms} ms y avisa"; else mal "velocidad o aviso con transcript grande" "${ms} ms: $s"; fi
 
 echo
 if [ $fallas -eq 0 ]; then echo "Todas pasan ($pruebas)."; exit 0; else echo "$fallas de $pruebas FALLAN."; exit 1; fi
