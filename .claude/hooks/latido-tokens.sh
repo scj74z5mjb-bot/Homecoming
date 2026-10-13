@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Latido de tokens. Dos eventos, un solo script (los dos leen el tamaño igual):
 #  - UserPromptSubmit: en cada mensaje de Wilmer avisa en una línea si el chat pesa mucho.
-#  - Stop (desde el 12 oct): pasados 500 mil, cuando Claude va a terminar su respuesta, lo
+#  - Stop (desde el 12 oct): pasados 300 mil, cuando Claude va a terminar su respuesta, lo
 #    obliga a seguir con el «Pase automático» de docs/ARRANQUE-CHAT-NUEVO.md (abrir el chat
 #    nuevo). Un hook no puede abrir el chat: solo Claude puede (create_session).
 # No llama a ningún modelo: lee el final del archivo de la conversación y saca el tamaño del
@@ -12,7 +12,7 @@
 
 # ---- Umbrales (cambialos acá) -------------------------------------------------
 AMARILLO=${LATIDO_AMARILLO:-250000}      # desde acá: aviso amarillo
-ROJO=${LATIDO_ROJO:-500000}              # desde acá: aviso rojo
+ROJO=${LATIDO_ROJO:-300000}              # desde acá: aviso rojo
 CADA_AMARILLO=${LATIDO_CADA_AMARILLO:-20} # el amarillo sale como mucho cada N mensajes
 CADA_ROJO=${LATIDO_CADA_ROJO:-1}          # el rojo sale como mucho cada N mensajes (1 = en todos)
 # Dónde se guarda cuántos mensajes van y cuándo fue el último aviso (fuera del repo)
@@ -52,7 +52,7 @@ marcado() {
     'split("\n") | map(fromjson? | select(.type=="assistant") | .message.content[]? | select(.type=="tool_use" and .name=="Bash") | (.input.command // "") | select(contains($s))) | length > 0' >/dev/null 2>&1
 }
 
-# ---- Stop: pasados los 500 mil y sin marca, Claude no termina sin abrir el chat nuevo ----
+# ---- Stop: pasados los 300 mil y sin marca, Claude no termina sin abrir el chat nuevo ----
 if [ "$evento" = "Stop" ]; then
   case "$tokens" in ''|*[!0-9]*) exit 0 ;; esac
   [ "$tokens" -gt "$ROJO" ] || exit 0
