@@ -36,7 +36,7 @@ STYLE for every image in this chat. Match the attached Homecoming art exactly:
 Style as above. No text, no brands, no people.
 Keep the house in Image 1 EXACTLY: same 3/4 view, roof, walls, barred windows (the big one glowing warm apricot), door, rocking chair, bush and agave. Only change: move the potted plant aside so the front door is completely clear.
 FORMAT: 1536×1024 PNG, edge to edge. House centred, about 60% of the width.
-ADD a Costa Rican street, in the same 3/4 view: light-blue sky, no clouds, no sun; a simpler neighbour house each side, cut by the image edge, each with a different wall colour: the LEFT one light-blue #DBE5F1 walls, the RIGHT one off-white #F6F1E7 walls, both with an indigo zinc roof; curb, then a plain light-blue street, edge to edge, with one pothole right of centre holding flat indigo #304DB5 rainwater with one light-blue ripple line; two off-white concrete power poles, an indigo transformer on one pole, a coil of spare cable on the other, sagging ink cables with three clear stretches for birds; on the lower part of the left pole, a few small hand-painted graffiti marks drawn as plain flat shapes (a star, a spiral, a squiggle, a circle) in apricot, indigo and peach: not labels, no outlines around them, no letters or numbers; an old bakery bicycle leaning still on the left neighbour's wall.
+ADD a Costa Rican street, in the same 3/4 view: light-blue sky, no clouds, no sun; a simpler neighbour house each side, cut by the image edge, each with a different wall colour: the LEFT one light-blue #DBE5F1 walls, the RIGHT one off-white #F6F1E7 walls, both with an indigo zinc roof; curb, then a plain light-blue street, edge to edge, with one pothole right of centre holding flat indigo #304DB5 rainwater with one light-blue ripple line; two off-white concrete power poles, an indigo transformer on one pole, a coil of spare cable on the other, sagging ink cables with three clear stretches for birds; both poles plain, with no marks, writing or letters; an old bakery bicycle leaning still on the left neighbour's wall.
 No cars, no animals, no birds.
 ```
 
@@ -47,7 +47,7 @@ Va después de elegir el mejor P1. Mandalo con la escena elegida del P1 adjunta 
 ```
 Style as in my first message: ink outline #252B3A, flat palette colours, no gradients, no shadows. No text, no brands, no people.
 Now the SAME scene seen straight from the front: no 3/4 view, camera a little above the street, so sidewalk and street are horizontal bands. Our house from Image 1 faces us flat, front door exactly in the centre and completely clear (plant moved aside), no side wall visible. Keep every detail: roof, walls, barred windows (the big one glowing warm apricot), door, columns, plant pot, rocking chair, bush and agave.
-Everything else from the attached scene, seen from the front: neighbours (keep their two different wall colours), curb, street with the pothole holding its indigo rainwater, poles (an indigo transformer on one pole, a coil of spare cable on the other, the graffiti marks on the left pole), cables with three clear stretches, bicycle. Flat light-blue sky, no clouds, no sun.
+Everything else from the attached scene, seen from the front: neighbours (keep their two different wall colours), curb, street with the pothole holding its indigo rainwater, poles (an indigo transformer on one pole, a coil of spare cable on the other, both poles plain), cables with three clear stretches, bicycle. Flat light-blue sky, no clouds, no sun.
 FORMAT: 1536×1024 landscape PNG, edge to edge. House about 60% of the width.
 ```
 
@@ -198,7 +198,7 @@ EDIT the attached scene (the one I chose). Redraw it EXACTLY identical: same can
 ## Pasos en ChatGPT
 
 1. **Chat A:** mandá el P0 y el P1 en un mensaje, con los adjuntos de la tabla.
-2. **Pedí 2 o 3 versiones del P1 y elegí la que conserva la casa** (techo, ventana cálida, puerta, mecedora, arbusto, agave), con la puerta despejada y sin texto, logos, personas, nubes ni sol. Si trae marcas de grafiti con forma de letra, pedí otra o decile «turn the graffiti into plain flat shapes: star, spiral, squiggle, circle, nothing letter-like» Después mandá el P2 y elegí igual.
+2. **Pedí 2 o 3 versiones del P1 y elegí la que conserva la casa** (techo, ventana cálida, puerta, mecedora, arbusto, agave), con la puerta despejada y sin texto, logos, personas, nubes ni sol. Si trae letras, números o marcas pintadas en los postes o en las paredes, pedí otra o decile «remove all marks, writing and letters from the poles and walls» Después mandá el P2 y elegí igual.
 3. **Con la vista elegida (pregunta 3),** en el chat A: el P4, los dos P5 y el P6 si hace falta, cada uno con la escena adjunta. Si se movió algo más que lo pedido, repetilo.
 4. **Chat B:** el P0 y el P10a, y después el P10b. Quedate con la manera en que las 4 poses calzan.
 5. **En el chat B, uno por mensaje:** el P7, el P8, el P10c y los dos P11 (el P9 y el P12 solo si hacen falta). Revisá que el verde sea parejo, que no haya verde en el dibujo, que tamaño y línea sean como en la escena y que el carro no tenga logo.
@@ -212,7 +212,7 @@ EDIT the attached scene (the one I chose). Redraw it EXACTLY identical: same can
 
 ## Respuestas de Wil (13 oct, 4:30 p. m. CR)
 
-«1. El mismo, puede ser en bucle, que pase cada cierto tiempo · 2. De diferentes colores que combinen no? · 3. hagamos las dos, estoy de acuerdo · 4. convertirla · 5. si · 6. si de fijo que sí · 7. ponele unos stickers o grafittis al poste». Ya aplicado: P1 (vecino izquierdo celeste #DBE5F1, derecho crema #F6F1E7, techo índigo; transformador y rollo; hueco con agua; marcas de grafiti en el poste, sin letras), P2 (lo mismo) y el segundo P11 (salpicaduras). Sin P3 (la noche se convierte). Sin rejilla. «Grafiti» y no «sticker» porque P0 prohíbe contornos de sticker. De noche el vecino crema no se oscurece (nota para Wil). Pendiente: ¿capas P4–P6 para las dos vistas o solo la elegida?
+«1. El mismo, puede ser en bucle, que pase cada cierto tiempo · 2. De diferentes colores que combinen no? · 3. hagamos las dos, estoy de acuerdo · 4. convertirla · 5. si · 6. si de fijo que sí · 7. ponele unos stickers o grafittis al poste». Ya aplicado: P1 (vecino izquierdo celeste #DBE5F1, derecho crema #F6F1E7, techo índigo; transformador y rollo; hueco con agua; los postes lisos), P2 (lo mismo) y el segundo P11 (salpicaduras). Sin P3 (la noche se convierte). Sin rejilla. Pedido 7 (stickers o grafitis al poste): primero se aplicó como marcas de grafiti sin letras; Wil lo retiró (13 oct, 5:13 p. m. CR: «sin letras ni grafitis entonces»), así que los postes quedan lisos y ningún prompt pide marcas ni letras en postes o paredes. De noche el vecino crema no se oscurece (nota para Wil). Pendiente: ¿capas P4–P6 para las dos vistas o solo la elegida?
 
 ## Preguntas para vos (historia: contestadas arriba; sus cambios ya están aplicados en los prompts, no se repiten)
 
