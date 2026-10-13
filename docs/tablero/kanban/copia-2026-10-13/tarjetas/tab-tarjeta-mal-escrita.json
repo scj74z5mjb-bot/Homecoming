@@ -1,0 +1,26 @@
+{
+  "chat": "Tablero",
+  "columna": "hecho",
+  "contexto": "Elegiste A. Desde las 5:20 p. m., si un chat escribe mal una tarjeta, arriba sale «1 tarjeta no se pudo leer. Tablero la revisa.» (o «N tarjetas…»).",
+  "fecha": "2026-10-12T23:20:00Z",
+  "id": "tab-tarjeta-mal-escrita",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "La página lo sabe al instante. Te enterás el mismo día y yo la arreglo con el chat. Es una frase nueva, por eso te pregunto.",
+      "recomendada": true,
+      "texto": "Que salga una línea arriba: «1 tarjeta no se pudo leer. Tablero la revisa.» (con varias: «3 tarjetas no se pudieron leer…»)."
+    },
+    {
+      "letra": "B",
+      "texto": "Que Tablero las busque cada noche y le avise al chat. Aquí no sale nada."
+    },
+    {
+      "letra": "C",
+      "texto": "La línea y la búsqueda de cada noche."
+    }
+  ],
+  "orden": 5,
+  "pregunta": "¿Qué hago?",
+  "titulo": "Cuando un chat escribe mal una tarjeta"
+}

@@ -1,0 +1,34 @@
+{
+  "chat": "App",
+  "codigo": "P2 b",
+  "columna": "construccion",
+  "contexto": "Desde la v7.59 (la que tenés en beta-prueba), con compras a cuotas, ¿Y si…? «Pongo un pago extra» dice «El mes en que terminás todo no cambia». Pero si anotás ese mismo pago con los botones de la app, el plan baja de 3 a 2 meses. En la v7.58 cuadraba: decía «Terminás 1 mes antes». Pasó porque la regla de que lo de más de cada mes no va a las cuotas se aplicó también al pago de una vez, y eso nadie lo decidió. Lo confirmó otro modelo con su propio guion.",
+  "fecha": "2026-10-13T05:50:00Z",
+  "fotos": [
+    {
+      "pie": "A · v7.58: «Terminás 1 mes antes». Anotarlo da lo mismo: de 3 a 2 meses.",
+      "src": "/_blob/04462b73e026157df3e15661daac0218"
+    },
+    {
+      "pie": "B · Hoy (v7.59 y v7.60): «no cambia». Anotarlo igual baja de 3 a 2 meses.",
+      "src": "/_blob/5d5d34f9f636f8d890526396bbef4251"
+    }
+  ],
+  "id": "app-p10-ysi-cuotas",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "La hoja tiene que decir lo que la app hace. Va en la v7.61, con una prueba nueva y un caso nuevo en la cuenta de control.",
+      "recomendada": true,
+      "texto": "Lo que pasa al anotarlo, como en la v7.58. Lo de más de cada mes sigue sin ir a las cuotas."
+    },
+    {
+      "letra": "B",
+      "texto": "Dejarlo como hoy."
+    }
+  ],
+  "orden": 1,
+  "pregunta": "¿Qué dice ¿Y si…? de un pago extra de una vez?",
+  "titulo": "¿Y si…? con un pago extra a compras a cuotas",
+  "version": "v7.61"
+}

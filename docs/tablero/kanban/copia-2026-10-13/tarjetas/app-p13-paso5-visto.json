@@ -1,0 +1,41 @@
+{
+  "chat": "App",
+  "columna": "hecho",
+  "contexto": "Estos arreglos corrigen frases falsas y no piden decisión. Te los muestro porque se ven. Antes decía «Tu plan empieza por Ropa… pasan a Ropa», y Ropa es una compra a cuotas que nunca recibe lo de más. Ahora dice «Faltan de anotar», que es la que sí la recibe. Y con solo cuotas, el recibo vuelve a tener aire debajo de «Así arrancás».",
+  "fecha": "2026-10-13T05:50:00Z",
+  "fotos": [
+    {
+      "pie": "Antes: «Tu plan empieza por Ropa» y «pasan a Ropa».",
+      "src": "/_blob/df3005765e1872149efd51313ff16f21"
+    },
+    {
+      "pie": "Ahora: «Tu plan empieza por Faltan de anotar» y «pasan a Faltan de anotar».",
+      "src": "/_blob/001aff09278aa5fbea7744ac1e9ff9e2"
+    },
+    {
+      "pie": "Solo cuotas, antes: «Tus pagos» pegado a «Así arrancás».",
+      "src": "/_blob/08e2ac39c2c32405ba5f2d00d9db63c8"
+    },
+    {
+      "pie": "Solo cuotas, ahora: el recibo con aire debajo de «Así arrancás».",
+      "src": "/_blob/9373228424491bfa4fce95098d07154f"
+    }
+  ],
+  "id": "app-p13-paso5-visto",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Dice lo que hace el motor.",
+      "recomendada": true,
+      "texto": "Sí, está bien."
+    },
+    {
+      "letra": "B",
+      "texto": "Algo no me cuadra (escribilo en la nota)."
+    }
+  ],
+  "orden": 4,
+  "pregunta": "¿Está bien así?",
+  "titulo": "Lo que cambió en el paso 5 (para ver)",
+  "version": "v7.60"
+}

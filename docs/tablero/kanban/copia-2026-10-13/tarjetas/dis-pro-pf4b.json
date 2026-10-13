@@ -1,0 +1,27 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF4",
+  "columna": "hecho",
+  "contexto": "Elegiste B en Tu plata y preguntaste: «el consejo podría ir en hoy, que piensas». Creo que sí, pero no siempre a la vista. Ya lo habíamos acordado el 24 y 25 de setiembre: «consejos solo en el espacio que queda libre tras un pago». En Hoy, el pago y «Ya pagué» se tienen que ver sin bajar (lo decidiste el 7 oct), y un consejo fijo arriba los empuja. Después de tocar «Ya pagué», la tarjeta se va y queda espacio: ahí el consejo no estorba y llega en un buen momento. Sin maqueta todavía: si elegís, la armo.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "id": "dis-pro-pf4b",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Es lo que ya habíamos acordado, no empuja el pago y sale cuando la persona está tranquila.",
+      "recomendada": true,
+      "texto": "Solo después de tocar «Ya pagué», en el espacio que deja la tarjeta."
+    },
+    {
+      "letra": "B",
+      "texto": "Siempre, al final de Hoy, arriba de «¿Cómo funciona esta pantalla?»."
+    },
+    {
+      "letra": "C",
+      "texto": "Que no vuelva: se quita del todo."
+    }
+  ],
+  "orden": 31,
+  "pregunta": "¿Dónde va el consejo en Hoy?",
+  "titulo": "El consejo «¿Sabías que…?» en Hoy"
+}

@@ -1,0 +1,28 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF2c",
+  "columna": "hecho",
+  "contexto": "Elegiste A, pegar, y dijiste: «hagamos A pero hay que pensar en B para que luego caiga en C no?». Sí, de acuerdo. La forma de pensarlo: los tres caminos dejan el gasto en la misma lista, con los mismos datos (comercio, monto, fecha y grupo) y uno más: de dónde vino (pegado, buzón o app). Así B y C son puertas nuevas a la misma lista, sin rehacer Tu plata ni las cuentas. B sigue esperando dos cosas tuyas: si aceptás que el servidor vea comercio y monto (cambia la promesa del respaldo) y tus pruebas del atajo en el iPhone. C pide la cuenta de Apple (US$99 al año) y una Mac.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "id": "dis-pro-pf2c-b",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Hoy cuesta casi nada y evita rehacer la pantalla y las cuentas cuando lleguen B o C.",
+      "recomendada": true,
+      "texto": "Desde la beta, cada gasto guarda de dónde vino y la lista sirve para los tres caminos. B y C se suman después."
+    },
+    {
+      "letra": "B",
+      "texto": "Además, probar B (el buzón) solo en tu iPhone antes de abrir la beta. Pide el servidor y tu decisión sobre lo que ve."
+    },
+    {
+      "letra": "C",
+      "texto": "No preparar nada todavía; se piensa cuando llegue B."
+    }
+  ],
+  "orden": 30,
+  "pregunta": "¿Cómo lo dejamos preparado?",
+  "titulo": "Pegar hoy, con el camino listo para B y C",
+  "version": "v7.70"
+}

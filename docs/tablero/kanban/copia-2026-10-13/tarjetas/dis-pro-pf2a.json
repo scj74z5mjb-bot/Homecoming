@@ -1,0 +1,34 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF2a",
+  "columna": "hecho",
+  "contexto": "Dijiste el 12 oct: «eso de gasto de hoy se complica, por que nadie va a tener el hábito de estarlo metiendo a diario… como lo manejan otras apps». Por eso, en todas las opciones de PF2, el campo «Gasto de hoy» se quita y entra «Pegar lo del banco». En la maqueta pega un aviso inventado («SUPER EL EJEMPLO», ₡6,450). La hoja de después de pegar trae el comercio, el monto, la fecha y cuatro grupos para tocar; viene marcado el último grupo de ese comercio. Lo decidió quien armó la maqueta: los grupos son Comida, Pasajes o gasolina, Recibos y Gustitos (los nombres salen de la página del 9 oct); los tres primeros salen de lo básico, y Gustitos y «Sin grupo» salen de lo que te queda.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "fotos": [
+    {
+      "pie": "Opción A: la hoja después de pegar un aviso, de día. Ya cuenta; el grupo viene marcado.",
+      "src": "/_blob/23f7d1c71a1eaf5c0f59883769449be9"
+    },
+    {
+      "pie": "Opción B: la misma hoja con «Después» y «Confirmar»; no cuenta hasta confirmar.",
+      "src": "/_blob/25f27ca982170578540598cd0b8b394a"
+    }
+  ],
+  "id": "dis-pro-pf2a",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Con B, lo que no confirmás no cuenta y «Por semana» promete plata que ya gastaste. YNAB (lo liquidado) y PayShare (Apple Pay) lo hacen así. Ojo: un aviso pegado se parece más a un pendiente; PayShare lo cuenta igual.",
+      "recomendada": true,
+      "texto": "Cuenta de una: al pegar, el gasto ya cuenta; lo abierto es el grupo («Sin grupo» si no tocás)."
+    },
+    {
+      "letra": "B",
+      "texto": "Por confirmar (lo del 6 oct): queda en una lista y no cuenta hasta que tocás «Confirmar»; «Después» lo deja esperando."
+    }
+  ],
+  "orden": 22,
+  "pregunta": "¿Cuenta de una o espera tu toque?",
+  "titulo": "Al pegar un gasto: ¿cuenta o espera?",
+  "version": "v7.70"
+}

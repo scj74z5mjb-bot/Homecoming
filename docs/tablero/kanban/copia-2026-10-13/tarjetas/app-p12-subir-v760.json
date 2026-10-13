@@ -1,0 +1,23 @@
+{
+  "chat": "App",
+  "columna": "construccion",
+  "contexto": "La v7.60 trae los montos con coma de miles mientras escribís y los arreglos del cierre. Está revisada y unida en la computadora, sin subir. Las pruebas corren solo en Chromium: esta máquina no tiene el motor de Safari. Van 31 de 51; tres salieron con error y las reviso antes de cualquier subida. Subir la publica en el enlace de prueba que usás en tu iPhone.",
+  "fecha": "2026-10-13T05:50:00Z",
+  "id": "app-p12-subir-v760",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "La ves en tu iPhone sin esperar otra vuelta. Lo de Safari solo se comprueba ahí.",
+      "recomendada": true,
+      "texto": "Sí: subila apenas salgan limpias y avisame. Si algo falla, no la subás."
+    },
+    {
+      "letra": "B",
+      "texto": "Esperá: primero quiero ver los resultados."
+    }
+  ],
+  "orden": 2,
+  "pregunta": "Si las pruebas salen limpias, ¿la subo?",
+  "titulo": "Subir la v7.60 a beta-prueba",
+  "version": "v7.60"
+}

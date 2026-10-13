@@ -1,0 +1,16 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF6",
+  "columna": "hecho",
+  "contexto": "Dijiste el 12 oct: «Se llenan solas». Ya está decidido; así quedaría. Al escribir el monto, «Bajó la deuda» y «Horas a casa» se llenan solos, con el interés estimado de la v7.59 (saldo × tasa ÷ 1200; «Cambiar intereses o fecha» lo muestra y deja cambiarlo). En la captura, con ₡100,000 pagados, bajó la deuda ₡81,400 y son 10 h a casa. Las cuentas dan lo mismo que la v7.60 en 36 casos. Ojo: cuando el pago no alcanza ni para los intereses, las cajitas dicen ₡0 y la frase que lo explica («Este pago no alcanza…») queda escondida dentro de «Cambiar intereses o fecha». Propuesta: mostrarla a la vista. No es del PRO: sale aunque el PRO esté apagado. No es una pregunta: si querés cambiar algo, escribilo en la nota.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "fotos": [
+    {
+      "pie": "«Ya pagué» con ₡100,000 escrito, de día: las cajitas ya muestran ₡81,400 y 10 h. La captura sale de una versión vieja de la app («₡100000» sin comas); en la app se ve con comas.",
+      "src": "/_blob/df85ad5d0aa7f70a05b991c8d4397f35"
+    }
+  ],
+  "id": "dis-pro-pf6",
+  "orden": 26,
+  "titulo": "«Ya pagué»: las cajitas se llenan solas"
+}

@@ -1,0 +1,30 @@
+{
+  "chat": "Diseño",
+  "codigo": "O10",
+  "columna": "te-toca",
+  "contexto": "Sobre el espacio antes del porcentaje dijiste: «36% es lo que habíamos decidido, no sé por que el porcentaje tiene ese espacio». El paso 4 de Armá tu plan y Tu plan ya van sin espacio. Quedan unos 14 textos en español que lo llevan: la tasa que supusimos («Supuse 36 % al año»), «usa 36 %» y «Usamos 36 %», los ejemplos («al 36 %»), los consejos («36,48 %» y «36 %») y la bienvenida («20 % al año»). App contó 13 en la v7.60, y tres de las seis frases del paso 4 usan un espacio que no se parte y la búsqueda no lo ve; la cifra exacta sale al buscarlos todos. El inglés ya va sin espacio. No cambia ninguna cuenta, solo cómo se escribe.",
+  "fecha": "2026-10-13T07:16:19Z",
+  "fotos": [
+    {
+      "pie": "Paso 4 de Armá tu plan en la maqueta: «Cobra más intereses (36% al año)», sin espacio.",
+      "src": "/_blob/568ebfa1beb777c0b21297e044560bac"
+    }
+  ],
+  "id": "dis-o10-36",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Es lo que decidiste. Toda la app queda con un solo estilo, y el inglés ya lo tiene así.",
+      "recomendada": true,
+      "texto": "Sin espacio en todos: «36%», «20% al año», «36,48%»."
+    },
+    {
+      "letra": "B",
+      "texto": "Dejar los que quedan con espacio («36 %»). La app mezcla los dos estilos: «36%» en el plan y «36 %» en el resto."
+    }
+  ],
+  "orden": 35,
+  "pregunta": "¿Los textos que quedan van sin espacio, como el paso 4?",
+  "titulo": "«36%» sin espacio en los textos que quedan",
+  "version": "v7.65"
+}

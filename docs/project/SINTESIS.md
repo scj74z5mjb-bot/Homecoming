@@ -53,3 +53,18 @@ No comprobado en un hilo de project de verdad.
 - Que la Claude GitHub App esté instalada en el repo. Los hilos de un project la necesitan.
 - Que el entorno nuevo del project, con las variables del latido, se comporte igual que el de hoy.
 - El estado vivo del kanban después del 13 oct, 07:01Z.
+
+## Qué se puede perder y dónde quedó guardado (13 oct, 1:50 a. m.)
+Wilmer: «revises y repongas TODO lo que se pueda perder… guardar todo en git o similar y todo seguro».
+| Qué | Riesgo | Dónde quedó |
+|---|---|---|
+| Tus preferencias e instrucciones | se pierden si solo viven en el chat | `docs/project/INSTRUCCIONES.md` (git) |
+| El kanban (27 tarjetas, 19 respuestas, `meta`) | vive en la base del artifact | copia completa en `docs/tablero/kanban/copia-2026-10-13/` (git, 1:50 a. m.); la de antes, `base.json`, era del 12 oct 9:45 p. m. con 18 y 7 |
+| La maqueta Q de Diseño | vive en el contenedor del chat de Diseño, sin commit | aviso T030: Diseño la sube a git antes de moverse; si se corta antes, se relanza con `Q-brief.md` |
+| La suite de la v7.60 con los arreglos de la letra | corre en el contenedor del chat de App; el resultado no está en git | aviso T030: App la sube antes de moverse |
+| La rutina de la noche | vive en Routines | su prompt en `docs/tablero/NOCHE.md`; id `trig_01Aa7SuNufivXN9YZ8jZTTyP` |
+| Las conversaciones de los chats viejos | archivar no las borra (se leen y se desarchivan) | no se borra ninguna; «Move to project» las lee sin cambiarlas |
+| Tus enlaces y artifacts | son de tu cuenta, no del chat (probado el 12 oct) | lista en `docs/tablero/chats.md` y en `docs/project/fuentes/` |
+| Lo que contestaste en «Lo que me preguntaste» | queda en tu teléfono, no en una base | **no recuperable desde aquí**: si te importa, mandá captura o contestalo otra vez en el kanban |
+| El entorno de nube de hoy (red, variables, script de inicio) | no está en git y yo no lo puedo leer | **no guardado**: antes de crear el entorno del project, copiá su configuración (captura) |
+| La memoria y las instrucciones del project | viven en el project | copia en `docs/project/INSTRUCCIONES.md` y `MEMORIA-INICIAL.md` |

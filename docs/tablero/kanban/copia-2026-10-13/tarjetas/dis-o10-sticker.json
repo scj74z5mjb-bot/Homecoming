@@ -1,0 +1,34 @@
+{
+  "chat": "Diseño",
+  "codigo": "O10 · PM15",
+  "columna": "te-toca",
+  "contexto": "En Progreso, la tira de logros se desliza de lado. Los stickers van del tamaño de antes (tres por pantalla) y el cuarto asoma 10 px: se ve el borde y dos letras («Tu» y «Ya» en la foto). Esos 10 px salen del margen de la tarjeta (22 px) menos el espacio entre stickers (12 px). Para que asome más hay que achicar los stickers, que no quisiste, o achicar el espacio entre ellos: con 8 px entre stickers asomarían 14 px y los stickers crecerían unos 3 px, pero las etiquetas quedarían más juntas (cálculo, no medido). Esta pregunta se cruza con otra que frena la v7.64: en la app de hoy, a 390 px, el cuarto sticker no asoma. Decidís una vez y vale para las dos.",
+  "fecha": "2026-10-13T07:16:19Z",
+  "fotos": [
+    {
+      "pie": "Logros en Progreso, en la maqueta: tres stickers y, a la derecha, el cuarto asomando.",
+      "src": "/_blob/af2c2f829ced18cc1c6fc85de71d98ec"
+    }
+  ],
+  "id": "dis-o10-sticker",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "En la foto ya se nota que hay más, no toca nada que ya aprobaste y no cambia el tamaño de los stickers. No comprobado en iPhone: si ahí no se nota, pasamos a B.",
+      "recomendada": true,
+      "texto": "Dejarlo en 10 px."
+    },
+    {
+      "letra": "B",
+      "texto": "Achicar el espacio entre stickers de 12 a 8 px: asoman 14 px y cada sticker crece unos 3 px."
+    },
+    {
+      "letra": "C",
+      "texto": "Achicar los stickers: a 390 px pasarían de 93 a 87 px. Es lo que no quisiste."
+    }
+  ],
+  "orden": 36,
+  "pregunta": "¿Cuánto asoma el cuarto sticker?",
+  "titulo": "El cuarto sticker de Progreso asoma solo 10 px",
+  "version": "v7.64"
+}

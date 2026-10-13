@@ -1,0 +1,24 @@
+{
+  "chat": "Diseño",
+  "codigo": "BETA-YAPAGASTE",
+  "columna": "te-toca",
+  "contexto": "El 6 oct dijiste: «la opción 1 es la que sí vamos a usar porque no cuesta nada y solo es de programar para que el día de pago le pregunte a las personas si ya pagaste». El 13 oct preguntaste: «debería de preguntar cuando te pagan?». El informe del servidor decía «el día que vence» cada deuda; vos escribiste «el día de pago», que en la app es el día que te pagan. Sin app instalada con avisos y sin servidor, la pregunta sale al abrir la app ese día o después, no como notificación. Hoy la bienvenida no pregunta cuándo te pagan: pone el 30 para todos (este mes, el viernes 30 de octubre). Solo cambia si lo editás en «Lo que te llega al mes».",
+  "fecha": "2026-10-13T07:16:19Z",
+  "id": "dis-yapagaste-dia",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Es lo que escribiste, y en la app «día de pago» ya es ese día. Es una pregunta por pago, no una por deuda, y calza con la lista «El día de pago, en este orden» con ✓. Los vencimientos ya tienen su recordatorio de calendario. Costo: si nadie cambia el 30, la pregunta sale el 30 aunque te paguen otro día; para que sirva, la bienvenida tendría que preguntar el día de pago (texto nuevo). Y si te pagan por día o sin fecha fija (el barbero), falta otra pieza que todavía no está.",
+      "recomendada": true,
+      "texto": "El día que te pagan: una sola pregunta, «¿ya pagaste?», con tus pagos de ese mes. Sale al abrir la app ese día o después."
+    },
+    {
+      "letra": "B",
+      "texto": "El día que vence cada deuda: una pregunta por deuda. No depende de cuándo te pagan y se podría adelantar, pero con varias deudas son más preguntas, y esos días el calendario ya avisa."
+    }
+  ],
+  "orden": 37,
+  "pregunta": "¿«¿Ya pagaste?» pregunta el día que te pagan o el día que vence cada deuda?",
+  "titulo": "«¿Ya pagaste?»: el día que te pagan o el día que vence cada deuda",
+  "version": "v7.68"
+}

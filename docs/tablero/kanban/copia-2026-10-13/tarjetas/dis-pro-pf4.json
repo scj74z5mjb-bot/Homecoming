@@ -1,0 +1,42 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF4",
+  "columna": "hecho",
+  "contexto": "Dijiste el 12 oct: «no sé si hay que rediseñar tu plata la verdad. vamos bien pero esto de hoy me perdió un poco. hay tanta cosa en tu plata que creo que el sabías que, sobra». En las tres opciones se quita el consejo «¿Sabías que…?» de Tu plata. Altos medidos con el PRO y el «Ejemplo del PRO», a 390 × 844 con las áreas seguras del iPhone (47 px arriba y 34 abajo): la P que viste mide 3,767 px; A 2,916; B 2,725; C 1,909. Ojo: el ahorro de A no es solo el consejo. Sin el consejo, Tu plata de la P mide 3,570 px (−197). El resto de lo que baja A viene de cambiar «Gasto de hoy» por la línea de PF2 y la tabla de la quincena por las dos cajitas de PF3, que las tres usan y lo dicen. En B y C la quincena va como fila dentro de «Tu mes» (la forma de PF3 B) y abre el mismo detalle.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "fotos": [
+    {
+      "pie": "Opción A: Tu plata entera, de día. 2,916 px.",
+      "src": "/_blob/452b70607d0c19cc56c2627fca5450a7"
+    },
+    {
+      "pie": "Opción B: Tu plata entera, de día. 2,725 px.",
+      "src": "/_blob/162a3f6ddb21e4270cfd2ce9e52c05e5"
+    },
+    {
+      "pie": "Opción C: Tu plata entera, de día. 1,909 px.",
+      "src": "/_blob/e9c39ecc06187070d5fddb5fc8b01784"
+    }
+  ],
+  "id": "dis-pro-pf4",
+  "opciones": [
+    {
+      "letra": "A",
+      "texto": "Se quita el consejo. Lo gastado (una línea) y la quincena (dos cajitas) quedan como en PF2 y PF3. Alto: 2,916 px (−851 contra la P que viste; el consejo solo son 197 de esos px)."
+    },
+    {
+      "letra": "B",
+      "porque": "Con lo medido a la vista: B le quita a A solo 191 px, pero junta lo del PRO en un solo lugar. Ojo: en B quedan juntas dos cifras de lo gastado con períodos distintos, «Esta semana anotaste ₡12,000» y «Gastaste ₡20,000» (del mes). C es la que de verdad acorta (816 px menos que B) y lo paga deshaciendo la tarjeta del ahorro de emergencia que aprobaste en 4b (9 oct).",
+      "recomendada": true,
+      "texto": "Se quita el consejo y lo del PRO va junto en «Tu mes»: las barras ahí, y lo gastado y la quincena como filas con «›» dentro de esa tarjeta. Alto: 2,725 px (−1,042 contra la P que viste)."
+    },
+    {
+      "letra": "C",
+      "texto": "B, y además «Ahorro de emergencia» y «Gastos del año» pasan a filas cortas con «›». Alto: 1,909 px (−1,858 contra la P que viste)."
+    }
+  ],
+  "orden": 25,
+  "pregunta": "¿Cómo queda Tu plata más corta?",
+  "titulo": "Tu plata más corta",
+  "version": "v7.70"
+}

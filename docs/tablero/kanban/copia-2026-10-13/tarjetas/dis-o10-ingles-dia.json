@@ -1,0 +1,62 @@
+{
+  "chat": "Diseño",
+  "codigo": "O10",
+  "columna": "te-toca",
+  "contexto": "Cada frase de la app va en español y en inglés. El español de los cuatro textos de la hoja de «Por día» ya lo aprobaste; su inglés es nuevo y hay que aprobarlo. En el cierre de la hoja quitamos la frase «La app no ve lo que gastás», como pediste. Además, dos consejos del recorrido de Tu plata decían «por semana» y la cajita ya no lo dice: ahora dicen «por día». Cada texto está abajo con su español, su inglés y el nombre que lleva en el código.",
+  "ejemplos": [
+    {
+      "escribis": "Entre {n} días, de un pago al siguiente",
+      "nota": "px_day_days · la fila de la hoja. {n} es el número de días del ciclo (30 en la foto).",
+      "queda": "Over {n} days, payday to payday"
+    },
+    {
+      "escribis": "{amount} por día",
+      "nota": "px_day_per · la cuenta sin redondear (₡1,376 por día).",
+      "queda": "{amount} a day"
+    },
+    {
+      "escribis": "Redondeado",
+      "nota": "px_day_round · la fila de «unos ₡1,300». «Redondeado» es tu palabra.",
+      "queda": "Rounded"
+    },
+    {
+      "escribis": "Es un reparto parejo, no lo que tenés hoy. Si un día gastás más, a los otros les toca menos.",
+      "nota": "px_day_close · el cierre de la hoja. La segunda frase ya estaba en inglés en la página de «Por día»; la primera es nueva.",
+      "queda": "This is an even split, not what you have today. If you spend more one day, the others get less."
+    },
+    {
+      "escribis": "Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. Tu ahorro de emergencia sigue aquí, más abajo.",
+      "nota": "ct_mn1_b · consejo 1 del recorrido de Tu plata. Antes decía «por semana» / «per week».",
+      "queda": "It is what is left of the month for what is not in your essentials, and how much that is per day. Your emergency savings are still here, further down."
+    },
+    {
+      "escribis": "Anotá lo básico y te decimos cuánto te queda del mes y por día. Tu ahorro de emergencia sigue aquí, más abajo.",
+      "nota": "ct_mn1n_b · el mismo consejo cuando todavía falta lo básico. Antes decía «por semana» / «per week».",
+      "queda": "Add your essentials and we will tell you what is left of the month and per day. Your emergency savings are still here, further down."
+    }
+  ],
+  "fecha": "2026-10-13T07:16:19Z",
+  "fotos": [
+    {
+      "pie": "La hoja de «Por día» en español: de aquí salen las frases que llevan su inglés nuevo.",
+      "src": "/_blob/36dcdfd339238a4d08adddb411c423fc"
+    }
+  ],
+  "id": "dis-o10-ingles-dia",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Son traducciones directas del español que ya aprobaste, y en los consejos solo cambia «semana» por «día» (week por day).",
+      "recomendada": true,
+      "texto": "Aprobarlos todos."
+    },
+    {
+      "letra": "B",
+      "texto": "Cambiar alguno: escribí en la nota cuál y cómo lo querés."
+    }
+  ],
+  "orden": 34,
+  "pregunta": "¿Aprobás los textos en inglés y los dos consejos?",
+  "titulo": "Textos nuevos de «Por día» en inglés y dos consejos que cambian",
+  "version": "v7.66"
+}

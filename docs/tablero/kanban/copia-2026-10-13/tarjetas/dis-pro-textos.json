@@ -1,0 +1,22 @@
+{
+  "chat": "Diseño",
+  "codigo": "Textos",
+  "columna": "hecho",
+  "contexto": "32 frases nuevas, en español / inglés. Lo que va entre llaves ({amount}, {n}, {week}, {a}, {b}) lo llena la app. Si elegís B, anotá cuáles no (con la frase en español). Activar el PRO / Turn on PRO · Apagar el PRO / Turn off PRO · Activo / On · Anotá lo que gastás / Log what you spend · PRO / PRO · Pegar lo del banco / Paste from your bank · Grupo / Group · Comida / Food · Pasajes o gasolina / Bus fares or gas · Recibos / Bills · Gustitos / Little treats · Sin grupo / No group · Ya cuenta. Si no elegís un grupo, queda sin grupo. / It already counts. If you don't pick a group, it stays without one. · No cuenta hasta que lo confirmés. / It doesn't count until you confirm it. · Después / Later · Esta semana anotaste {amount} / This week you logged {amount} · 1 sin grupo / 1 without a group · {n} sin grupo / {n} without a group · 1 por confirmar / 1 to confirm · {n} por confirmar / {n} to confirm · Esta semana / This week · Por confirmar / To confirm · Esta semana no anotaste nada. / You haven't logged anything this week. · Te quedan unos {amount} de {week} / About {amount} left of {week} · Te pasaste por {amount} de {week} / You went over {week} by {amount} · Cuadre de la semana / Weekly check · ¿Cuánto tenés hoy en la cuenta? / How much is in your account today? · Gastaste unos {amount} esta semana. / You spent about {amount} this week. · De eso, {amount} con detalle. / {amount} of that is itemized. · queda / left · {a} y {b} / {a} and {b} · queda {amount} / {amount} left",
+  "fecha": "2026-10-13T06:39:33Z",
+  "id": "dis-pro-textos",
+  "opciones": [
+    {
+      "letra": "A",
+      "texto": "Sí, todos."
+    },
+    {
+      "letra": "B",
+      "texto": "Todos menos los que anoto en la nota."
+    }
+  ],
+  "orden": 27,
+  "pregunta": "¿Aprobás estos textos?",
+  "titulo": "Los textos nuevos del PRO",
+  "version": "v7.70"
+}

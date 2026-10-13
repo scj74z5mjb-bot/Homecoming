@@ -1,0 +1,22 @@
+{
+  "chat": "Diseño",
+  "codigo": "Textos P",
+  "columna": "hecho",
+  "contexto": "14 frases de la maqueta P que usan estas opciones y que nunca se aprobaron, en español / inglés. Lo que va entre llaves ({amount}) lo llena la app. Si elegís B, anotá cuáles no (con la frase en español). Ojo: la segunda frase repite «Anotá lo que gastás», que PF2 cambia a «Pegar lo del banco». Presupuesto PRO / PRO budget · Anotá lo que gastás y mirá cuánto te queda por semana. / Log what you spend and see what's left per week. · Tu mes en barras, grupo por grupo. / Your month in bars, group by group. · Si te pagan por quincena, lo de cada una. / If you're paid twice a month, each paycheck's share. · Precio en colones: por definir / Price in colones: to be decided · Ahora no / Not now · Por quincena / By paycheck · Del 1 al 15 / 1st to 15th · Del 16 al fin de mes / 16th to end of month · Entra / Comes in · Sale / Goes out · Queda / Left · Pasá {amount} de la otra quincena. / Move {amount} from your other paycheck. · Anotado: {amount} / Logged: {amount}",
+  "fecha": "2026-10-13T06:39:33Z",
+  "id": "dis-pro-textos-p",
+  "opciones": [
+    {
+      "letra": "A",
+      "texto": "Sí, todos."
+    },
+    {
+      "letra": "B",
+      "texto": "Todos menos los que anoto en la nota."
+    }
+  ],
+  "orden": 28,
+  "pregunta": "¿Aprobás estos textos?",
+  "titulo": "Los textos de la P que usa el PRO",
+  "version": "v7.70"
+}

@@ -1,0 +1,78 @@
+{
+  "versiones": [
+    {
+      "estado": "en-curso",
+      "nombre": "Montos",
+      "v": "v7.60"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Tu plan",
+      "v": "v7.61"
+    },
+    {
+      "estado": "falta",
+      "nombre": "No perder datos",
+      "v": "v7.62"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Piel",
+      "v": "v7.63"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Pantallas",
+      "v": "v7.64"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Textos",
+      "v": "v7.65"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Tu mes",
+      "v": "v7.66"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Ingreso sin día fijo",
+      "v": "v7.67"
+    },
+    {
+      "estado": "falta",
+      "nombre": "¿Ya pagaste?",
+      "v": "v7.68"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Horas",
+      "v": "v7.69"
+    },
+    {
+      "estado": "falta",
+      "nombre": "PRO",
+      "v": "v7.70"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Bienvenida viva",
+      "v": "v7.72"
+    },
+    {
+      "estado": "flexible",
+      "nombre": "Dólares",
+      "v": "v7.73"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Lista para la beta",
+      "v": "v7.74"
+    },
+    {
+      "estado": "falta",
+      "v": "Beta"
+    }
+  ]
+}

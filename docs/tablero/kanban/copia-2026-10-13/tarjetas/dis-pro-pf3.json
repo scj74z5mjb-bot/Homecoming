@@ -1,0 +1,42 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF3",
+  "columna": "hecho",
+  "contexto": "Dijiste el 12 oct: «la tabla de por quincena está larga y confusa. rediseño aquí también». Las cuentas son las mismas de la maqueta P; solo cambia cómo se ven. En el ejemplo, del 1 al 15 entran ₡700,000 y del 16 al fin de mes ₡750,000. Las tres abren la misma hoja de detalle: entra, sale, queda. Ninguna usa rojo.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "fotos": [
+    {
+      "pie": "Opción A: dos cajitas debajo de «Tu mes», de día.",
+      "src": "/_blob/e1bc9dfd2d3684d806451cb0faf63559"
+    },
+    {
+      "pie": "Opción B: la fila al final de «Tu mes», de día.",
+      "src": "/_blob/27d8de5b5bb63f4b1011b5cebc988d36"
+    },
+    {
+      "pie": "Opción C: la barra partida debajo de «Tu mes», de día. La barra de la primera quincena sale llena aunque queda −₡19,354.",
+      "src": "/_blob/6536b3b9d7a6aefe8db0fa4d0a3ce61f"
+    }
+  ],
+  "id": "dis-pro-pf3",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Son cajitas, como las del resto de la app que pediste, y dicen lo que queda sin abrir nada.",
+      "recomendada": true,
+      "texto": "Dos cajitas lado a lado, «Del 1 al 15» y «Del 16 al fin de mes», con lo que queda en grande; tocar abre el detalle. «Pasá ₡19,354 de la otra quincena.» en una línea debajo, solo si hace falta."
+    },
+    {
+      "letra": "B",
+      "texto": "Una fila dentro de «Tu mes»: «Por quincena · −₡19,354 y ₡60,646 ›». Abre la misma hoja de detalle."
+    },
+    {
+      "letra": "C",
+      "texto": "Una barra partida en dos: cada mitad es una quincena (pintado, lo que sale), con los montos en texto debajo, porque el color nunca va solo. Toda la tarjeta abre el detalle (eso lo agregó quien la armó)."
+    }
+  ],
+  "orden": 24,
+  "pregunta": "¿Cómo se ve «Por quincena»?",
+  "titulo": "Por quincena, más corta",
+  "version": "v7.70"
+}
