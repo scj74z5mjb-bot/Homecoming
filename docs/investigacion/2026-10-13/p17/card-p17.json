@@ -1,0 +1,48 @@
+{
+ "id": "app-p17-faltan-de-anotar",
+ "chat": "App",
+ "columna": "te-toca",
+ "orden": 1,
+ "titulo": "«Faltan de anotar» explicado simple, y cómo lo decimos en el plan",
+ "contexto": "Cuando empezaste, la app te preguntó cuánto debés en total. Después anotaste deudas una por una (en las fotos, Ropa y Tele). «Faltan de anotar» es lo que todavía no anotaste: plata que sí debés, pero la app no sabe a quién se la debés. La cuenta como una deuda más, para que las cuentas cuadren. (Antes se llamaba «Lo que falta anotar»; vos lo cambiaste el 3 oct.) Ropa y Tele son compras a cuotas: terminan solas con su cuota y no reciben lo de más. Por eso, en este caso, lo de más va a «Faltan de anotar». Es la excepción a tu regla del 5 oct («nunca va ahí»): no queda otra deuda que lo reciba. Lo que cambió en la v7.60: antes el paso 5 decía «Tu plan empieza por Ropa», y era falso, porque Ropa no recibe lo de más. Ahora dice «Faltan de anotar»: es cierto, pero suena a una deuda con nombre propio. A, B y C son la pantalla de hoy con el texto cambiado a mano; todavía no existen en la app. Las fotos usan la letra del contenedor, no la del iPhone. No comprobado en el visor de claude.ai ni en el iPhone.",
+ "pregunta": "Cuando el plan empieza por «Faltan de anotar», ¿cómo lo decimos?",
+ "opciones": [
+  {
+   "letra": "A",
+   "recomendada": true,
+   "texto": "Dejar el nombre que elegiste y explicarlo con una línea debajo: «Faltan de anotar: lo que debés y todavía no anotaste.» Solo en el paso 5, con su frase en inglés. El resto de la app no cambia.",
+   "porque": "Explica sin cambiar nombres, no toca el spec ni otras pantallas y es una sola frase nueva. Agrega una línea en vez de quitar palabras."
+  },
+  {
+   "letra": "B",
+   "texto": "Cambiar las frases a «lo que falta anotar»: «Tu plan empieza por lo que falta anotar» y «pasan a lo que falta anotar». La fila sigue «Faltan de anotar». Vuelve a sonar al nombre viejo que cambiaste. Obliga a reescribir unas 9 frases (paso 5, ¿Por qué este orden?, Deudas, Me cayó plata extra, ¿Y si…?, Debés en total, aguinaldo), en español e inglés; dos quedan mal concordadas y hay que rehacerlas."
+  },
+  {
+   "letra": "C",
+   "texto": "Quitar «Tu plan empieza por…» en este caso. Va contra el spec (H6b: el paso 5 dice «Tu plan empieza por Faltan de anotar», como Deudas); habría que cambiarlo. «pasan a Faltan de anotar» y Deudas quedan igual."
+  },
+  {
+   "letra": "D",
+   "texto": "Dejarlo como está hoy."
+  }
+ ],
+ "fotos": [
+  {
+   "src": "/_blob/3433f77382ffd3627572eb0043460ac6",
+   "pie": "A · el nombre y una línea que lo explica (maqueta)."
+  },
+  {
+   "src": "/_blob/139747dca3649ed42bfa2a5bcadac704",
+   "pie": "B · «lo que falta anotar» en las frases (maqueta)."
+  },
+  {
+   "src": "/_blob/facd098f41057b2019a5e2b12a6a058d",
+   "pie": "C · sin la frase «Tu plan empieza por…» (maqueta)."
+  },
+  {
+   "src": "/_blob/71394a50be954a98e21b80202045ef29",
+   "pie": "D · como está hoy."
+  }
+ ],
+ "fecha": "2026-10-13T19:55:00Z"
+}
