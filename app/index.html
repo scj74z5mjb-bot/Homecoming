@@ -445,6 +445,7 @@ body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:n
 /* v7.52 · Progreso B (spec 6l A, F4): la puerta del camino dentro del tarrito; tres stickers en fila con su nombre debajo (rótulo de 14); el álbum en su hoja, sin barra propia */
 #jarHero .door{margin-top:12px}
 .stk-tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 4px}
+@media (max-width:340px){.stk-tira{column-gap:8px}} /* 12 oct (noche), punto 18 · con una letra ancha «December» no cabía en 70 px a 320 */
 .stk-tira figure{margin:0;min-width:0}
 .stk-tira .ach-slot{width:100%;height:auto;min-height:56px;aspect-ratio:96/68}
 .stk-tira figcaption{margin-top:12px;font:650 var(--t-rotulo)/1.35 var(--ui);color:var(--text)}
