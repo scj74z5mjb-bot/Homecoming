@@ -20,27 +20,28 @@ async def main(b):
     malos = []; errs = []; estados = 0
     VQ = (('q-cajitas', ''), ('q-fila', '?q=fila'))
     for k, qs in VQ:
-        for modo in ('pro', 'sin'):
+        for tema, modo in ((t_, m_) for t_ in ('light', 'dark') for m_ in ('pro', 'sin', 'o')):   # el revisor (13 oct): también de noche y con «La O, tal cual»
+            if k == 'q-fila' and modo == 'o': continue   # ?q=fila no cambia nada sin el PRO
             for lang in ('es', 'en'):
-                ctx, pg = await abrir(b, 'Q', 390, 844, 'light', lang, qs=qs, modo=modo)
+                ctx, pg = await abrir(b, 'Q', 390, 844, tema, lang, qs=qs, modo=modo)
                 if ROMPER: await pg.evaluate("I18N.es.pf_week=I18N.es.pf_week.replace('{amount}','{monto}');I18N.en.pf_week=I18N.en.pf_week.replace('{amount}','{monto}');render(true)")
                 for tb in ('today', 'debts', 'savings', 'progress'):
-                    await pg.evaluate("closeSheet(true);setScr=null;tab='%s';render()" % tb); await pg.wait_for_timeout(250); estados += 1; await chequeo(pg, f'{k}/{modo}/{lang}/{tb}', malos)
-                await pg.evaluate("closeSheet(true);shSettings()"); await pg.wait_for_timeout(300); estados += 1; await chequeo(pg, f'{k}/{modo}/{lang}/ajustes', malos)
+                    await pg.evaluate("closeSheet(true);setScr=null;tab='%s';render()" % tb); await pg.wait_for_timeout(250); estados += 1; await chequeo(pg, f'{k}/{tema}/{modo}/{lang}/{tb}', malos)
+                await pg.evaluate("closeSheet(true);shSettings()"); await pg.wait_for_timeout(300); estados += 1; await chequeo(pg, f'{k}/{tema}/{modo}/{lang}/ajustes', malos)
                 for f in FUN:
                     await pg.evaluate("closeSheet(true);setScr=null;tab='savings';render()"); await pg.wait_for_timeout(100)
                     try: await pg.evaluate("%s(%s)" % (f, ARGS.get(f, '')))
-                    except Exception as e: malos.append((f'{k}/{modo}/{lang}/{f}', 'reventó: ' + str(e).split('\n')[0][:100])); continue
-                    await pg.wait_for_timeout(220); estados += 1; await chequeo(pg, f'{k}/{modo}/{lang}/{f}', malos)
+                    except Exception as e: malos.append((f'{k}/{tema}/{modo}/{lang}/{f}', 'reventó: ' + str(e).split('\n')[0][:100])); continue
+                    await pg.wait_for_timeout(220); estados += 1; await chequeo(pg, f'{k}/{tema}/{modo}/{lang}/{f}', malos)
                 for js in ("closeSheet(true);tab='today';render();justPaid=true;render(true)", "closeSheet(true);tab='today';justPaid=false;render()"):
-                    await pg.evaluate(js); await pg.wait_for_timeout(250); estados += 1; await chequeo(pg, f'{k}/{modo}/{lang}/{js[:40]}', malos)
+                    await pg.evaluate(js); await pg.wait_for_timeout(250); estados += 1; await chequeo(pg, f'{k}/{tema}/{modo}/{lang}/{js[:40]}', malos)
                 if modo == 'pro':
                     for js in ("closeSheet(true);tab='savings';render();maqPegar(0)", "pfSetK(ppS().g.concat(ppS().p||[]).slice(-1)[0].id,'gus')", "closeSheet(true);maqPegar(1)", "closeSheet(true);shPfList()",
                                "closeSheet(true);shPfQuin()", "closeSheet(true);shSettings('sSal');document.getElementById('ingChg').click()", "closeSheet(true);shPay(S.debts[0].id,10000)", "closeSheet(true);shPay(S.debts[0].id,1234567)"):
                         try: await pg.evaluate(js)
-                        except Exception as e: malos.append((f'{k}/{modo}/{lang}/{js[:30]}', 'reventó: ' + str(e).split('\n')[0][:100])); continue
-                        await pg.wait_for_timeout(250); estados += 1; await chequeo(pg, f'{k}/{modo}/{lang}/{js[:40]}', malos)
-                errs += [f'{k}/{modo}/{lang}: {e}' for e in pg.errs]; await ctx.close()
+                        except Exception as e: malos.append((f'{k}/{tema}/{modo}/{lang}/{js[:30]}', 'reventó: ' + str(e).split('\n')[0][:100])); continue
+                        await pg.wait_for_timeout(250); estados += 1; await chequeo(pg, f'{k}/{tema}/{modo}/{lang}/{js[:40]}', malos)
+                errs += [f'{k}/{tema}/{modo}/{lang}: {e}' for e in pg.errs]; await ctx.close()
                 if ROMPER and (malos or errs): break
             if ROMPER and (malos or errs): break
         if ROMPER and (malos or errs): break

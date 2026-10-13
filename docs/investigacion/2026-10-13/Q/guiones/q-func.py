@@ -74,6 +74,16 @@ async def _(pg):
     k = src.count('class="pf-seal pf-seal-'); f = await ev(pg, "pfSeal.toString().split('class=\"pf-seal pf-seal-').length-1")
     if malos or k != 2 or f != 2: return f'el sello sale donde no toca {malos}; en el código {k} cajas, {f} dentro de pfSeal (tienen que ser 2 y 2: un solo lugar)'
 # ======================================================================= PF1 C · la hoja y la puerta de «Lo básico»
+# hallazgo 8 del revisor: con el PRO encendido a 320, «Apagar el PRO» pasa a dos renglones; los dos botones tienen que medir lo mismo (también de noche y en inglés)
+@ck('pf1c-hoja-botones-misma-altura-320', 'pro', W=320, css='#sheet .pp-pair{align-items:end!important}')
+async def _(pg):
+    malos = []
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();closeSheet(true);shPro()" % (tema, lang)); await esp(pg, 700)
+            h = await ev(pg, "[...document.querySelectorAll('#sheet .pp-pair .btn')].map(b=>Math.round(b.getBoundingClientRect().height))")
+            if len(h) != 2 or h[0] != h[1]: malos.append((tema, lang, h))
+    if malos: return f'los dos botones de la hoja del PRO miden distinto a 320: {malos}'
 @ck('pf1c-hoja-dos-botones-iguales', 'sin', css='#sheet .pp-pair .btn:first-child{font-weight:800!important}')
 async def _(pg):
     await pg.click('#view .pf-entry [data-action=pf-pro]'); await esp(pg, 700)
@@ -124,7 +134,12 @@ async def _(pg):
 async def _(pg):
     g = await ev(pg, "ppS().g.map(x=>[x.m,x.src])")
     if g != [['SUPER EL EJEMPLO', 'ejemplo'], ['SODA LA PRUEBA', 'ejemplo'], ['TIENDA INVENTADA', 'ejemplo']]: return f'el ejemplo del PRO: {g}'
-    if 'ejemplo' in (await txt(pg, '#view') or '').lower().replace('el ejemplo', '').replace('super el ejemplo', ''): pass
+    v = (await txt(pg, '#view') or '').lower().replace('super el ejemplo', '')
+    if 'ejemplo' in v: return f'«ejemplo» (el src de los gastos) se ve en Tu plata: {v[:200]!r}'
+@ck('src-ejemplo-no-se-ve', 'pro', sab="document.getElementById('view').insertAdjacentHTML('beforeend','<p>ejemplo</p>')")
+async def _(pg):
+    v = (await txt(pg, '#view') or '').lower().replace('super el ejemplo', '')
+    if 'ejemplo' in v: return f'«ejemplo» (el src de los gastos) se ve en Tu plata: {v[-200:]!r}'
 @ck('src-sobrevive-al-respaldo', 'pro', src=("restore", "S=restIn(normPlan(Object.assign(sample(),d)));", "S=restIn(normPlan(Object.assign(sample(),d)));if(S.pro&&S.pro.g)S.pro.g.forEach(x=>{delete x.src});"))
 async def _(pg):
     await ev(pg, "maqPegar(0);closeSheet(true)"); await esp(pg, 500)
@@ -186,10 +201,17 @@ async def _(pg):
     if n1 != n0 - 1: return f'no se quitó: {n0} → {n1}'
 @ck('pf2a-escapa-el-comercio', 'pro', sab="window.esc=s=>String(s)")
 async def _(pg):
-    await ev(pg, "window.__x=0;pfTake('Compra por ₡1,000.00 en <img src=x onerror=window.__x=1> el 05/10/2026')"); await esp(pg, 600)
+    await ev(pg, "window.__x=0;pfTake('Compra por ₡1,000.00 en <img src=x onerror=&#119;&#105;&#110;&#100;&#111;&#119;.&#95;&#95;&#120;=1> el 05/10/2026')"); await esp(pg, 600)
     await ev(pg, "closeSheet(true);shPfList()"); await esp(pg, 600)
-    r = await ev(pg, "({x:window.__x,h:document.querySelector('#sheet').innerText.includes('<IMG SRC=X')})")
+    r = await ev(pg, "({x:window.__x,h:document.querySelector('#sheet').innerText.includes('<IMG SRC=X ONERROR=&#119;')})")
     if r['x'] or not r['h']: return f'el comercio pegado no pasa por esc(): {r}'
+# S2 del revisor: el comercio también se escapa en la hoja de un solo gasto (antes solo se medía la lista); lo que se mide es el texto literal, no que el código corra
+@ck('pf2a-escapa-el-comercio-en-la-hoja-del-gasto', 'pro', src=("escgasto", "<h3>${x.m?esc(x.m):pfGLab(x)}</h3><div class=\"pf-amt\">", "<h3>${x.m?x.m:pfGLab(x)}</h3><div class=\"pf-amt\">"))
+async def _(pg):
+    await ev(pg, "pfTake('Compra por ₡1,000.00 en <img src=x onerror=&#119;&#105;&#110;&#100;&#111;&#119;.&#95;&#95;&#120;=1> el 05/10/2026')"); await esp(pg, 600)
+    await ev(pg, "closeSheet(true);shPfItem(ppS().g.concat(ppS().p||[]).slice(-1)[0].id)"); await esp(pg, 600)
+    h = await ev(pg, "document.querySelector('#sheet h3').innerText")
+    if '<IMG SRC=X ONERROR=' not in h: return f'el título de la hoja del gasto no muestra el comercio como texto: {h!r}'
 @ck('pf2b-una-linea-dentro-de-tu-mes', 'pro', sab="pfMon=()=>'2026-01-01'")
 async def _(pg):
     t = await txt(pg, '#payOrder .pf-mes [data-action=pf-list]')
@@ -315,23 +337,34 @@ async def _(pg):
     if p[0] != 140000 or p[1] != 18600: malos.append(('el pago anotado con campos con coma', p))
     # el PRO: Tu plata, la hoja del PRO, la quincena, la lista de la semana, un gasto pegado y la hoja del ingreso con la quincena
     for nom, js in (('Tu plata', "closeSheet(true);tab='savings';render()"), ('hoja del PRO', "closeSheet(true);shPro()"), ('detalle quincena', "closeSheet(true);shPfQuin()"), ('lista de la semana', "closeSheet(true);shPfList()"),
-                    ('gasto pegado', "closeSheet(true);pfTake('Compra aprobada por ₡1,234,567.00 en GRANDE el 05/10/2026')"), ('ingreso: Cambiar', "closeSheet(true);ingEdit=true;shIng()"), ('ahorro', "closeSheet(true);shPfFund()"), ('gastos del año', "closeSheet(true);shPfYear()")):
+                    ('gasto pegado', "closeSheet(true);pfTake('Compra aprobada por ₡1,234,567.00 en GRANDE el 05/10/2026')"), ('ingreso: Cambiar', "closeSheet(true);shSettings('sSal');document.getElementById('ingChg').click()"), ('ahorro', "closeSheet(true);shPfFund()"), ('gastos del año', "closeSheet(true);shPfYear()")):
         await ev(pg, js); await esp(pg, 700); r = await ev(pg, SINCOMA)
+        if nom == 'ingreso: Cambiar':
+            campos = await ev(pg, "[...document.querySelectorAll('#sheet input')].map(i=>i.id+'='+i.value)")
+            if 'pQa=700,000' not in campos: malos.append((nom, 'la quincena del PRO no sale con coma', campos))
+            r = [x for x in r if x != 'campo sSal: 1450000']   # duda 6 de NOTAS: el sueldo sin coma al abrir la hoja A es de la O (v7.57); espera portar las reglas M de la v7.60
         if r: malos.append((nom, r))
     if malos: return f'montos sin coma de miles: {malos}'
+# S3 del revisor: la póliza de «Ya pagué» (un préstamo con póliza) también con coma al abrir; el sabotaje le quita la coma solo a la póliza
+@ck('comas-poliza-yp3', 'pro', src=("poliza", "field('pIns',t('f_ins'),y6?pfG(d.ins||0):d.ins||0)", "field('pIns',t('f_ins'),d.ins||0)"))
+async def _(pg):
+    await ev(pg, "closeSheet(true);S.debts.push({id:'xl1',name:'Hipoteca prueba',type:'loan',balance:64000000,apr:18,min:140000,ins:42000,due:15});save();shPay('xl1',140000)"); await esp(pg, 700)
+    await pg.evaluate("document.querySelector('details.yp-more').open=true"); await esp(pg, 200)
+    r = await ev(pg, SINCOMA); campos = await ev(pg, "[...document.querySelectorAll('#sheet input')].map(i=>i.id+'='+i.value)")
+    if r or not any(c == 'pIns=42,000' for c in campos): return f'la póliza de «Ya pagué» no sale con coma: {r} {campos}'
 # ======================================================================= H1 · la hoja del ingreso A, con la quincena del PRO
 @ck('h1-ingles-px_ob_h3note', 'pro', lang='en', sab="I18N.en.px_ob_h3note='Paid every two weeks: add both. If it changes, use a slow month.'")
 async def _(pg):
     r = await ev(pg, "({d:I18N.en.px_ob_h3note,v:pt('ob_h3note'),q:I18N.en.ing_quin})")
     if r['d'] != 'Paid twice a month: add both. If it changes, use a slow month.' or r['v'] != r['d'] or r['q'] != 'If you are paid twice a month, add both.': return f'inglés: {r}'
-    await ev(pg, "const o=onbData;S.onboarded=false;save();render()"); await esp(pg, 500)
+    await ev(pg, "S.onboarded=false;onbStep=4;save();render()"); await esp(pg, 500)
     h = await ev(pg, "(()=>{const n=document.querySelector('.onb-note3');return n?n.innerText:null})()")
-    if h not in (None, r['d']): return f'la bienvenida en inglés dice {h!r}'
+    if h != r['d']: return f'la bienvenida en inglés dice {h!r} (tiene que dibujarse y decir {r["d"]!r})'
 @ck('h1-hoja-a-y-quincena-del-pro', 'pro', sab="ppQField=function(){return ''}")
 async def _(pg):
     await ev(pg, "shSettings('sSal')"); await esp(pg, 800)
     a = await ev(pg, "[...document.querySelectorAll('#sheet .ing-duo .mini')].map(x=>x.innerText.replace(/\\s+/g,' ').trim())")
-    if a != ['Cada mes ₡1,450,000', 'Día de pago 24', 'Aguinaldo llega en diciembre —', 'Salario escolar llega en enero —'] and len(a) != 4: return f'la hoja A: {a}'
+    if a != ['Cada mes ₡1,450,000', 'Día de pago 24', 'Aguinaldo — llega en diciembre', 'Salario escolar — llega en enero']: return f'la hoja A: {a}'
     await pg.click('#ingChg'); await esp(pg, 600)
     r = await ev(pg, "({sal:!!document.getElementById('sSal'),pay:!!document.getElementById('sPay'),agui:!!document.getElementById('sAgui'),esc:!!document.getElementById('sEsc'),q:!!document.getElementById('pQon'),qa:(document.getElementById('pQa')||{}).value})")
     if not all([r['sal'], r['pay'], r['agui'], r['esc'], r['q']]) or r['qa'] != '700,000': return f'«Cambiar» con el PRO: {r}'
