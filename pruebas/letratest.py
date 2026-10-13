@@ -4,7 +4,7 @@ contenedor y, aparte, con FONTCONFIG_FILE=$PWD/letra-angosta.conf; las dos tiene
       columna (±1 px: con Inter la fila del ahorro queda 0,8 px corta desde antes) a 320, 340, 341 y 390 px, en español y en inglés (punto 20; la medida la propuso la revisión del 13 oct:
       a ≤340 la fila del total quedaba 6 px corrida porque es .mn-tot, no .row-btn).
   t2  la fila del ahorro: «Apartá tu ahorro de emergencia» en 2 renglones como mucho a 320 (punto 20).
-  t3  el «−» de cada monto queda a 2 px o más del último carácter del nombre, a la misma altura, a 320, 330, 340, 341 y 390 px, es/en (corrección del punto 20,
+  t3  (con los datos de ejemplo, 2 px; con montos chicos, 1,5 px: el piso de diseño es 1,8) el «−» de cada monto queda a 2 px o más del último carácter del nombre, a la misma altura, a 320, 330, 340, 341 y 390 px, es/en (corrección del punto 20,
       13 oct, tarjeta app-p16 «A»: con 6 px entre columnas el signo, que cuelga 10,2 px, se montaba hasta 4 px sobre el nombre; en la v7.59.1 el mínimo es +4,3).
 Uso: CHROME=... python letratest.py [carpeta-de-la-app]   (usa assert; sin errores de consola)"""
 import asyncio, json, os, sys
@@ -42,7 +42,11 @@ async def main():
                 ok1 = bool(r) and r['total'] and len(r['bordes']) >= 3 and max(r['bordes']) - min(r['bordes']) <= 1.0   # la fila del ahorro queda 0,8 px corta con Inter en todos los anchos, igual en la v7.59.1 (d525276): menos de un píxel, de antes
                 ok2 = W != 320 or lang != 'es' or (bool(r) and r['renglones_ahorro'] is not None and r['renglones_ahorro'] <= 2)
                 sg = await pg.evaluate(SIGNO); R[k + '_signo'] = sg
-                ok3 = bool(sg) and len(sg) >= 4 and all(x['aire'] is None or x['aire'] >= 2.0 for x in sg)
+                # montos chicos (el revisor del 13 oct): el piso por diseño es 1,8 px (12 − 10,2 del «−» colgado); igual en la v7.59.1 (1,9 a 2,1 px con estos datos)
+                await pg.evaluate("S.essentials=95000;S.budget=5000;save();render()"); await pg.wait_for_timeout(300)
+                sc = await pg.evaluate(SIGNO); R[k + '_signo_chicos'] = sc
+                ok3 = bool(sg) and len(sg) >= 4 and all(x['aire'] is None or x['aire'] >= 2.0 for x in sg) \
+                    and bool(sc) and len(sc) >= 3 and all(x['aire'] is None or x['aire'] >= 1.5 for x in sc)
                 if not ok3: malos.append(k + ':t3_signo_pegado')
                 if not ok1: malos.append(k + ':t1_montos_en_columna')
                 if not ok2: malos.append(k + ':t2_ahorro_2_renglones')
