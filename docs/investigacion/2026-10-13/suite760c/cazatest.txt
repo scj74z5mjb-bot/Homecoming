@@ -1,0 +1,5 @@
+{"tanda": {"N": 40, "semilla": 1000}, "comparaciones": 376, "armá_tu_plan": 78, "escenarios_con_diferencias": 0, "semillas_con_diferencias": [], "flags": []}
+{"tanda": {"N": 20, "semilla": 3000, "NEEDY": "1"}, "comparaciones": 190, "armá_tu_plan": 33, "escenarios_con_diferencias": 0, "semillas_con_diferencias": [], "flags": []}
+{"tanda": {"N": 20, "semilla": 4000, "REVISAR_IGUAL": "1"}, "comparaciones": 190, "armá_tu_plan": 36, "escenarios_con_diferencias": 0, "semillas_con_diferencias": [], "flags": []}
+{"escenarios": 80, "comparaciones": 756, "escenarios_con_diferencias": 0, "tipos": {}, "detalle": "/tmp/cazatest.json"}
+TODO PASA

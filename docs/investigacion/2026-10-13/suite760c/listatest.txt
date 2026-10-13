@@ -1,0 +1,1194 @@
+pasa  l01 13 s 
+pasa  l02 20 s 
+pasa  l03 18 s 
+pasa  l04 6 s 
+pasa  l05 4 s 
+pasa  l06 21 s 
+pasa  l07 11 s 
+pasa  l08 9 s 
+pasa  l09 12 s 
+pasa  l10 10 s 
+pasa  l11 6 s 
+pasa  l12 9 s 
+pasa  l13 10 s 
+pasa  l14 12 s 
+pasa  l15 14 s 
+pasa  l16 9 s 
+pasa  l17 4 s 
+pasa  l18 8 s 
+pasa  l19 9 s 
+pasa  l20 23 s 
+pasa  l21 18 s 
+pasa  l22 10 s 
+pasa  l23 11 s 
+pasa  l24 13 s 
+pasa  l25 14 s 
+pasa  l26 9 s 
+pasa  l27 6 s 
+pasa  l28 16 s 
+pasa  l29 11 s 
+pasa  l30 54 s 
+pasa  l31 13 s 
+pasa  l32 23 s 
+{
+ "app": "../app",
+ "casos": [
+  {
+   "id": "l01",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 13.2,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l01",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "info_lugares_leidos": [
+     "debes_en_total",
+     "deudas",
+     "hasta_que_te_paguen",
+     "hoja_c31",
+     "hoja_p31",
+     "hoja_t31",
+     "hoy",
+     "pagos_del_mes",
+     "tu_plata"
+    ],
+    "dicen_31": {},
+    "ok_ningun_texto_dice_31": true,
+    "ok_leyo_las_tres_hojas": true,
+    "filas": {
+     "Tarjeta Roja": "mínimo ₡20,000 · 30% · toca pagar el 30",
+     "Préstamo Azul": "cuota ₡60,000 · 18% · toca pagar el 30",
+     "Celular": "₡40,000 al mes · faltan 6 · toca pagar el 30"
+    },
+    "ok_filas_dicen_30": true,
+    "hoja_dia": {
+     "t31": "30",
+     "p31": "30",
+     "c31": "30"
+    },
+    "ok_hojas_dicen_30": true,
+    "ok_hoy_toca_pagar_el_30": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l02",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 19.9,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l02",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "en_dicen_31": {},
+    "ok_en_nada_dice_31st": true,
+    "en_filas": {
+     "Red Card": "minimum ₡20,000 · 30% · due on the 30th",
+     "Blue Loan": "installment ₡60,000 · 18% · due on the 30th",
+     "Phone": "₡40,000 a month · 6 left · due on the 30th"
+    },
+    "ok_en_filas_30th": true,
+    "ok_en_hojas_30th": true,
+    "errores_a": [],
+    "feb_dias": {
+     "hoy": [
+      "28"
+     ],
+     "pagos_del_mes": [
+      "28",
+      "28"
+     ],
+     "deudas": [
+      "28",
+      "28",
+      "28",
+      "28"
+     ],
+     "hoja_t31": [
+      "28"
+     ],
+     "hoja_p30": [
+      "28"
+     ]
+    },
+    "ok_feb_todos_28": true,
+    "ok_feb_filas_28": true,
+    "errores_b": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l03",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 17.9,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l03",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "campo_dia": "31",
+    "ok_campo_dice_31": true,
+    "ok_guardo": true,
+    "fila_dia_de_pago": "Día de pago 31",
+    "ok_ajustes_fila_31": true,
+    "ok_abre_hoja_chica": true,
+    "campo_pago": "31",
+    "ok_hoja_chica_31": true,
+    "errores": [],
+    "fila_diciembre": "mínimo ₡20,000 · 30% · toca pagar el 31",
+    "ok_diciembre_31": true,
+    "errores_dic": [],
+    "ok_wiz_toco_la_anotada": true,
+    "wiz_campo_dia": "31",
+    "ok_wiz_campo_dice_31": true,
+    "errores_wiz": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l04",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 6.2,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l04",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "es_tarjeta": "TU PRÓXIMO PAGO Todo lo de este mes está pagado Ver los 3 pagos del mes 3 ya pagados ›",
+    "ok_es_todo_pagado": true,
+    "ok_es_sin_nada_mas_que_hacer": true,
+    "ok_es_sin_el_total": true,
+    "ok_es_dice_solo_el_titulo": true,
+    "info_es_puerta_de_la_lista": true,
+    "errores_es": [],
+    "en_tarjeta": "YOUR NEXT PAYMENT Everything for this month is paid See the 3 payments this month 3 already paid ›",
+    "ok_en_todo_pagado": true,
+    "ok_en_sin_nada_mas_que_hacer": true,
+    "ok_en_sin_el_total": true,
+    "ok_en_dice_solo_el_titulo": true,
+    "info_en_puerta_de_la_lista": true,
+    "errores_en": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l05",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 3.5,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l05",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "tarjeta": "TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡520,000 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados ›",
+    "ok_titulo": true,
+    "info_frase_de_v7_55": false,
+    "ok_frase_completa": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l06",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 21.1,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l06",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_llego_al_paso_4": true,
+    "paso4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta Popular Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en 21 meses. Por Tarjeta Popular ¿Cuál me conviene? ›",
+    "ok_paso4_da_casi_igual": true,
+    "ok_paso4_sin_cobra_mas_intereses": true,
+    "ok_termino": true,
+    "tu_plan": [
+     "al mes, a tus deudas",
+     "Pagás ₡70,000 al mes: justo lo necesario. Si algún mes podés pagar más, vas a terminar antes.",
+     "Primero Tarjeta Popular, la más pequeña. Queda en cero en unos 21 meses y libera ₡15,000 al mes para Préstamo Coopealianza.",
+     "Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.",
+     "Suman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes»."
+    ],
+    "ok_deudas_cuestan_casi_lo_mismo": true,
+    "ok_deudas_sin_tambien_la_mas_cara": true,
+    "linea_mas_cara_primero": "Primero Tarjeta Popular, la más pequeña. Queda en cero en unos 21 meses y libera ₡15,000 al mes para Préstamo Coopealianza.",
+    "ok_linea_de_la_mas_pequena": true,
+    "ok_linea_sin_cobra_mas_intereses": true,
+    "errores": [],
+    "ok_en_llego_al_paso_4": true,
+    "en_paso4": "‹ Back STEP 4 OF 4 · HOW TO PAY I suggest starting with Tarjeta Popular It hardly matters which one you start with. It is the smallest: you see it at zero in 21 months. Start with Tarjeta Popular Which is best for me? ›",
+    "ok_en_paso4_hardly_matters": true,
+    "ok_en_paso4_sin_charges_the_most": true,
+    "errores_en": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l07",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 11.0,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l07",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_llego_al_paso_4": true,
+    "paso4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta Popular Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en 21 meses. Por Tarjeta Popular ¿Cuál me conviene? ›",
+    "ok_paso4_da_casi_igual": true,
+    "ok_paso4_sin_cobra_mas_intereses": true,
+    "ok_termino": true,
+    "tu_plan": [
+     "al mes, a tus deudas",
+     "Pagás ₡70,000 al mes: justo lo necesario. Si algún mes podés pagar más, vas a terminar antes.",
+     "Primero Tarjeta Popular, la más pequeña. Queda en cero en unos 21 meses y libera ₡15,000 al mes para Préstamo Coopealianza.",
+     "Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.",
+     "Suman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes»."
+    ],
+    "ok_deudas_cuestan_casi_lo_mismo": true,
+    "ok_deudas_sin_tambien_la_mas_cara": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l08",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.1,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l08",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "filas": [
+     [
+      "Faltan de anotar",
+      "₡6,000 al mes · 20% · toca pagar el 15"
+     ],
+     [
+      "Tarjeta",
+      "mínimo ₡5,000 · 18% · toca pagar el 10"
+     ]
+    ],
+    "ok_queda_faltan_de_anotar": true,
+    "tu_plan": [
+     "al mes, a tus deudas",
+     "Pagás ₡20,000 al mes: ₡9,000 más que tus pagos. Eso de más va a una sola deuda a la vez.",
+     "Primero Tarjeta. Queda en cero en unos 6 meses.",
+     "Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.",
+     "Suman ₡20,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes»."
+    ],
+    "ok_cuestan_casi_lo_mismo": true,
+    "ok_sin_tambien_la_mas_cara": true,
+    "linea_mas_cara_primero": "Primero Tarjeta. Queda en cero en unos 6 meses.",
+    "ok_linea_empieza_por_tarjeta_sin_la_mas": true,
+    "ok_linea_sin_cobra_mas_intereses": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l09",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 12.2,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l09",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_llego_al_paso_4": true,
+    "paso4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta Popular Es la más pequeña y también la que cobra más intereses. Se empieza por ella de cualquier forma. Por Tarjeta Popular ¿Cuál me conviene? ›",
+    "ok_paso4_la_que_cobra_mas": true,
+    "ok_termino": true,
+    "tu_plan": [
+     "al mes, a tus deudas",
+     "Pagás ₡70,000 al mes: justo lo necesario. Si algún mes podés pagar más, vas a terminar antes.",
+     "Primero Tarjeta Popular, la más pequeña. Queda en cero en unos 21 meses y libera ₡15,000 al mes para Préstamo Coopealianza.",
+     "Con tus deudas, los dos órdenes dan lo mismo: la más pequeña también es la más cara. Elegí cualquiera.",
+     "Suman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes»."
+    ],
+    "ok_deudas_la_mas_cara": true,
+    "linea_mas_cara_primero": "Primero Tarjeta Popular, la más cara (36% al año): la que cobra más intereses por cada colón que debés.",
+    "ok_linea_la_mas_cara": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l10",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 10.5,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l10",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "tarjeta_es": "Logros homecoming No. 01 Tu plan armado homecoming No. 02 Tus gastos en orden Tu álbum 0 de 26 ›",
+    "ok_hay_tarjeta": true,
+    "ok_es_sin_la_frase": true,
+    "errores": [],
+    "tarjeta_en": "Milestones homecoming No. 01 Your plan built homecoming No. 02 Essentials in order Your album 0 of 26 ›",
+    "ok_en_sin_la_frase": true,
+    "errores_en": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l11",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 5.6,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l11",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "tarjeta": "Logros homecoming No. 01 Tu plan armado homecoming No. 02 Tus gastos en orden Tu álbum 0 de 26 ›",
+    "ok_las_dos_que_siguen": true,
+    "ok_album_0_de_26": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l12",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.4,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l12",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "es_fila": "₡150,000 al mes · 20% · toca pagar el 15",
+    "ok_es_fila": true,
+    "es_tu_plan": [
+     [
+      "Tus pagos",
+      "₡150,000"
+     ],
+     [
+      "Lo de más",
+      "₡0"
+     ],
+     [
+      "Al mes, en total",
+      "₡150,000"
+     ]
+    ],
+    "ok_es_tu_plan_tus_pagos": true,
+    "es_cambiar_mi_pago": "Cuánto pago al mes Tus pagos suman ₡150,000 al mes. ¿Cuánto más podés pagar cada mes, además? Lo de más, al mes En total: ₡150,000 al mes. Guardar",
+    "ok_es_cambiar_mi_pago_plural": true,
+    "es_tu_plan_con_mas": [
+     "al mes, a tus deudas",
+     "Pagás ₡170,000 al mes: ₡20,000 más que tus pagos. Eso de más va a una sola deuda a la vez."
+    ],
+    "ok_es_tu_plan_con_mas_plural": true,
+    "ok_es_desglose_con_mas": true,
+    "ok_es_tu_plan_sin_palabra": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l13",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.9,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l13",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "en_fila": "₡150,000 a month · 20% · due on the 15th",
+    "ok_en_fila": true,
+    "en_tu_plan": [
+     [
+      "Your payments",
+      "₡150,000"
+     ],
+     [
+      "On top",
+      "₡0"
+     ],
+     [
+      "Each month, in total",
+      "₡150,000"
+     ]
+    ],
+    "ok_en_tu_plan_tus_pagos": true,
+    "en_cambiar_mi_pago": "What I pay each month Your payments add up to ₡150,000 a month. How much more can you pay each month, on top? On top, a month In total: ₡150,000 a month. Save",
+    "ok_en_cambiar_mi_pago_plural": true,
+    "en_tu_plan_con_mas": [
+     "a month, to your debts",
+     "You pay ₡170,000 a month: ₡20,000 more than your payments. What you add on top goes to one debt at a time."
+    ],
+    "ok_en_tu_plan_con_mas_plural": true,
+    "ok_en_desglose_con_mas": true,
+    "ok_en_tu_plan_sin_palabra": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l14",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 11.6,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l14",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "filas": {
+     "Faltan de anotar": "₡4,000 al mes · 20% · toca pagar el 15",
+     "Tarjeta": "mínimo ₡5,000 · 30% · toca pagar el 10"
+    },
+    "ok_fila_faltan": true,
+    "ok_fila_tarjeta_sigue": true,
+    "cuanto_va": {
+     "Tarjeta": "mínimo ₡5,000 + ₡11,000 · toca pagar el 10",
+     "Faltan de anotar": "toca pagar el 15"
+    },
+    "ok_reparto_faltan_solo_su_pago": true,
+    "ok_reparto_tarjeta_sigue": true,
+    "info_paso": 5,
+    "info_paso5_fila_faltan": "Faltan de anotar ₡4,000",
+    "ok_paso5_fila_faltan_sin_palabra": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l15",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 13.7,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l15",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_abrio": true,
+    "hoja_bienvenida": "TU DEUDA Todas mis deudas Hoy todavía debés ₡2,500,000. Sus datos Cambiar Saldo ₡2,500,000 Tasa al año 20% Pago al mes ₡150,000 Día que toca pagar 15 Póliza al mes ₡0 Supuse un 20 % de interés al año. Si sabés tu tasa, cambiala en Deudas. HISTORIAL DE PAGOS Todavía no anotaste pagos de esta deuda.",
+    "ok_hoja_poliza_sigue": true,
+    "tipo_formulario": "Préstamo",
+    "ok_formulario_prestamo_sigue": true,
+    "fila": "cuota ₡150,000 · 20% · toca pagar el 15",
+    "ok_k5_fila_cuota": true,
+    "tu_plan": [
+     [
+      "Tu cuota",
+      "₡150,000"
+     ],
+     [
+      "Lo de más",
+      "₡0"
+     ],
+     [
+      "Al mes, en total",
+      "₡150,000"
+     ]
+    ],
+    "ok_k5_tu_cuota": true,
+    "ok_k5_cambiar_tu_cuota": true,
+    "errores": [],
+    "fila_prestamo": "cuota ₡90,000 · 14% · toca pagar el 12",
+    "ok_prestamo_cuota": true,
+    "ok_prestamo_tu_cuota": true,
+    "errores_b": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l16",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.0,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l16",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "a_tarjeta_horas": "TU DEUDA, EN HORAS DE TRABAJO 166 h ₡720,000 · a ₡4,335 la hora de trabajo Horas a casa 0 h Ver deuda por deuda ›",
+    "ok_a_horas_166": true,
+    "ok_a_monto": true,
+    "ok_a_sin_linea_de_cuotas": true,
+    "errores_a": [],
+    "b_tarjeta_horas": "TU DEUDA, EN HORAS DE TRABAJO 166 h ₡720,000 · a ₡4,335 la hora de trabajo Horas a casa 0 h Ver deuda por deuda ›",
+    "ok_b_horas_166": true,
+    "ok_b_monto": true,
+    "ok_b_sin_linea_de_cuotas": true,
+    "errores_b": [],
+    "c_tarjeta_horas": "TU DEUDA, EN HORAS DE TRABAJO 189 h ₡820,000 · a ₡4,335 la hora de trabajo Horas a casa 0 h Ver deuda por deuda ›",
+    "ok_c_horas_189": true,
+    "ok_c_monto": true,
+    "ok_c_sin_linea_de_cuotas": true,
+    "errores_c": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l17",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 3.5,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l17",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "tarjeta_horas": "TU DEUDA, EN HORAS DE TRABAJO 69 h ₡300,000 · a ₡4,335 la hora de trabajo Más ₡720,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 0 h Ver deuda por deuda ›",
+    "ok_69_horas": true,
+    "ok_300000": true,
+    "ok_linea_de_cuotas": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l18",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 8.4,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l18",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "tipo_al_empezar": "Tarjeta",
+    "ok_guardo_zapatos": true,
+    "tipo_siguiente": "Compra a cuotas",
+    "ok_siguiente_viene_como_cuotas": true,
+    "ok_cajas_de_cuotas": true,
+    "tipo_tercera": "Compra a cuotas",
+    "ok_tercera_tambien": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l19",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.3,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l19",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "tipo_al_empezar": "Tarjeta",
+    "ok_guardo_zapatos": true,
+    "tipo_siguiente": "Compra a cuotas",
+    "ok_siguiente_viene_como_cuotas": true,
+    "ok_cajas_de_cuotas": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l20",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 22.9,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l20",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "wiz_tipo_de_siempre": "Tarjeta",
+    "ok_wiz_tras_prestamo_el_de_siempre": true,
+    "ok_wiz_cuotas_luego_prestamo_el_de_siempre": true,
+    "errores": [],
+    "deudas_tipo_de_siempre": "Tarjeta",
+    "ok_deudas_tras_prestamo_el_de_siempre": true,
+    "ok_deudas_cuotas_luego_prestamo_el_de_siempre": true,
+    "ok_guardo_las_tres": true,
+    "errores_deudas": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l21",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 18.5,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l21",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_sale": true,
+    "pildora": [
+     526,
+     570,
+     122,
+     268
+    ],
+    "vigia_de_0_a_8_6s": [
+     [
+      0.0,
+      1,
+      1
+     ],
+     [
+      6.45,
+      0,
+      0
+     ]
+    ],
+    "ok_a_los_5s_sigue": true,
+    "ok_a_los_7_6s_se_fue": true,
+    "ok_a_los_7_6s_ya_no_se_toca": true,
+    "info_dejo_de_verse_a_los_s": 6.45,
+    "info_pestana_tras_el_tema": "debts",
+    "ok_no_vuelve_al_bajar_y_subir": true,
+    "ok_no_vuelve_al_cambiar_el_tema": true,
+    "ok_no_vuelve_al_cambiar_el_tamano": true,
+    "vigia_despues": [
+     [
+      8.75,
+      0,
+      0
+     ]
+    ],
+    "info_vigia_muestras": 298,
+    "otra_pantalla": {
+     "progress": [
+      526,
+      570,
+      122,
+      268
+     ]
+    },
+    "ok_en_otra_pantalla_sale": true,
+    "errores": [],
+    "info_intentos": 1,
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l22",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.5,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l22",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_sale": true,
+    "scroll": 300,
+    "ok_bajar_la_esconde": true,
+    "ok_subir_la_trae": true,
+    "info_segundos_desde_que_salio": 1.09,
+    "errores": [],
+    "ok_hoy_nuevo_sale": true,
+    "errores_hoy": [],
+    "info_intentos": 1,
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l23",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 11.2,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l23",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "es_primera_pantalla_pildora": [
+     510,
+     554,
+     87,
+     233
+    ],
+    "info_es_primera_pantalla_sigue": true,
+    "ok_es_sale_en_la_primera_pantalla": true,
+    "es_aviso": [
+     "Pagás más de lo que te llega. Si está bien, tocá «Ver mis horas» otra vez."
+    ],
+    "es_renglones": [
+     [
+      479,
+      499,
+      20,
+      275
+     ],
+     [
+      505,
+      525,
+      20,
+      273
+     ],
+     [
+      530,
+      550,
+      20,
+      90
+     ]
+    ],
+    "es_pildora": null,
+    "ok_es_hay_aviso": true,
+    "ok_es_no_tapa_el_aviso": true,
+    "errores_es": [],
+    "en_primera_pantalla_pildora": [
+     510,
+     554,
+     80,
+     240
+    ],
+    "info_en_primera_pantalla_sigue": true,
+    "ok_en_sale_en_la_primera_pantalla": true,
+    "en_aviso": [
+     "You pay more than what reaches you. If it is right, tap “See my hours” again."
+    ],
+    "en_renglones": [
+     [
+      484,
+      504,
+      20,
+      284
+     ],
+     [
+      509,
+      529,
+      20,
+      251
+     ],
+     [
+      535,
+      555,
+      20,
+      127
+     ]
+    ],
+    "en_pildora": [
+     432,
+     476,
+     80,
+     240
+    ],
+    "ok_en_hay_aviso": true,
+    "ok_en_no_tapa_el_aviso": true,
+    "errores_en": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l24",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 13.4,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l24",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_llego_al_paso_4": true,
+    "paso4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta A Da casi igual por cuál empecés. Es la más pequeña: la ves en cero en 19 meses. Por Tarjeta A ¿Cuál me conviene? ›",
+    "ok_paso4_da_casi_igual": true,
+    "ok_paso4_sin_cobra_mas_intereses": true,
+    "ok_termino": true,
+    "tu_plan": [
+     "al mes, a tus deudas",
+     "Pagás ₡70,000 al mes: justo lo necesario. Si algún mes podés pagar más, vas a terminar antes.",
+     "Primero Tarjeta A, la más pequeña. Queda en cero en unos 19 meses y libera ₡15,000 al mes para Tarjeta B.",
+     "Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.",
+     "Suman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes»."
+    ],
+    "ok_deudas_cuestan_casi_lo_mismo": true,
+    "ok_deudas_sin_tambien_la_mas_cara": true,
+    "linea_mas_pequena_primero": "Primero Tarjeta A, la más pequeña. Queda en cero en unos 19 meses y libera ₡15,000 al mes para Tarjeta B.",
+    "linea_mas_cara_primero": "Primero Tarjeta A, la más pequeña. Queda en cero en unos 19 meses y libera ₡15,000 al mes para Tarjeta B.",
+    "ok_linea_de_la_mas_pequena": true,
+    "ok_linea_igual_que_con_la_mas_pequena": true,
+    "ok_sin_cobra_mas_intereses": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l25",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 14.1,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l25",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_llego_al_paso_4": true,
+    "paso4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta Popular Da casi igual por cuál empecés. Es la más pequeña, sin contar las compras a cuotas: la ves en cero en 11 meses. Por Tarjeta Popular ¿Cuál me conviene? ›",
+    "info_paso4_da_casi_igual": true,
+    "info_paso4_sin_cobra_mas_intereses": true,
+    "ok_termino": true,
+    "tu_plan": [
+     "al mes, a tus deudas",
+     "Pagás ₡85,000 al mes: justo lo necesario. Si algún mes podés pagar más, vas a terminar antes.",
+     "Primero Tarjeta Popular, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses. Queda en cero en unos 11 meses.",
+     "Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.",
+     "Suman ₡85,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes»."
+    ],
+    "ok_deudas_cuestan_casi_lo_mismo": true,
+    "ok_deudas_sin_tambien_la_mas_cara": true,
+    "linea_mas_pequena_primero": "Primero Tarjeta Popular, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses. Queda en cero en unos 11 meses.",
+    "linea_mas_cara_primero": "Primero Tarjeta Popular, la más pequeña sin contar las compras a cuotas: esas van solas, con su cuota, mientras te quede una deuda con intereses. Queda en cero en unos 11 meses.",
+    "ok_sin_cobra_mas_intereses": true,
+    "ok_linea_igual_que_con_la_mas_pequena": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l26",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.2,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l26",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "filas": [
+     [
+      "Faltan de anotar",
+      "₡18,000 al mes · 20% · toca pagar el 15"
+     ],
+     [
+      "Tarjeta",
+      "mínimo ₡2,000 · 30% · toca pagar el 10"
+     ]
+    ],
+    "ok_queda_faltan_de_anotar": true,
+    "tu_plan": [
+     "al mes, a tus deudas",
+     "Pagás ₡20,000 al mes: justo lo necesario. Si algún mes podés pagar más, vas a terminar antes.",
+     "Primero Tarjeta, la más pequeña. Queda en cero en unos 6 meses.",
+     "Con tus deudas, los dos órdenes dan lo mismo: la más pequeña también es la más cara. Elegí cualquiera.",
+     "Suman ₡20,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes»."
+    ],
+    "ok_deudas_la_mas_cara": true,
+    "linea_mas_cara_primero": "Primero Tarjeta, la más cara (30% al año): la que cobra más intereses por cada colón que debés.",
+    "ok_linea_la_mas_cara": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l27",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 6.3,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l27",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "es_tarjeta": "TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡265,500 en total. Nada más que hacer hasta tu día de pago, el 24. Ver los 4 pagos del mes 4 ya pagados ›",
+    "ok_es_todo_pagado": true,
+    "ok_es_frase_completa": true,
+    "errores_es": [],
+    "en_tarjeta": "YOUR NEXT PAYMENT Everything for this month is paid ₡265,500 in total. Nothing else to do until payday on the 24th. See the 4 payments this month 4 already paid ›",
+    "ok_en_todo_pagado": true,
+    "ok_en_frase_completa": true,
+    "errores_en": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l28",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 16.0,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l28",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_guardo_zapatos": true,
+    "deudas_tipo": "Tarjeta",
+    "ok_deudas_cambiar_trae_tarjeta": true,
+    "ok_deudas_saldo_a_la_vista": true,
+    "ok_deudas_saldo_es_el_suyo": true,
+    "errores": [],
+    "info_wiz_tipo_del_formulario_nuevo": "Compra a cuotas",
+    "ok_wiz_toco_la_tarjeta": true,
+    "wiz_tipo": "Tarjeta",
+    "ok_wiz_corregir_trae_tarjeta": true,
+    "ok_wiz_saldo_a_la_vista": true,
+    "ok_wiz_saldo_es_el_suyo": true,
+    "errores_wiz": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l29",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 10.7,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l29",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "ok_sale_en_deudas": true,
+    "ok_sale_en_progreso": true,
+    "info_segundos_de_deudas_a_progreso": 2.1,
+    "vigia_en_progreso": [
+     [
+      0.0,
+      1,
+      1
+     ]
+    ],
+    "ok_progreso_sigue_a_los_5s": true,
+    "errores": [],
+    "info_intentos": 1,
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l30",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 53.8,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l30",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "borrar_primera": "Tarjeta",
+    "borrar_despues_de_cuotas": "Compra a cuotas",
+    "ok_borrar_precondicion_memoria_puesta": true,
+    "borrar_en_bienvenida": true,
+    "borrar_deudas_despues": [
+     [
+      "Todas mis deudas",
+      "loan"
+     ]
+    ],
+    "ok_borrar_precondicion_datos_nuevos": true,
+    "borrar_nueva_despues": "Tarjeta",
+    "ok_borrar_la_siguiente_viene_como_tarjeta": true,
+    "errores_borrar": [],
+    "ejemplo_primera": "Tarjeta",
+    "ejemplo_despues_de_cuotas": "Compra a cuotas",
+    "ok_ejemplo_precondicion_memoria_puesta": true,
+    "ejemplo_deudas": [
+     [
+      "Tarjeta BAC",
+      "card"
+     ],
+     [
+      "Préstamo Popular",
+      "loan"
+     ],
+     [
+      "Carro",
+      "loan"
+     ]
+    ],
+    "ok_ejemplo_precondicion_datos_nuevos": true,
+    "ejemplo_nueva_despues": "Tarjeta",
+    "ok_ejemplo_la_siguiente_viene_como_tarjeta": true,
+    "errores_ejemplo": [],
+    "restaurar_primera": "Tarjeta",
+    "restaurar_despues_de_cuotas": "Compra a cuotas",
+    "ok_restaurar_precondicion_memoria_puesta": true,
+    "restaurar_deudas": [
+     [
+      "Préstamo del otro",
+      "loan"
+     ]
+    ],
+    "ok_restaurar_precondicion_datos_nuevos": true,
+    "restaurar_nueva_despues": "Tarjeta",
+    "ok_restaurar_la_siguiente_viene_como_tarjeta": true,
+    "errores_restaurar": [],
+    "ok_conectar_servidor_listo": true,
+    "conectar_primera": "Tarjeta",
+    "conectar_despues_de_cuotas": "Compra a cuotas",
+    "ok_conectar_precondicion_memoria_puesta": true,
+    "ok_conectar_codigo": true,
+    "conectar_deudas": [
+     [
+      "Préstamo del otro",
+      "loan"
+     ]
+    ],
+    "ok_conectar_precondicion_datos_del_otro": true,
+    "errores_conectar_A": [],
+    "conectar_nueva_despues": "Tarjeta",
+    "ok_conectar_la_siguiente_viene_como_tarjeta": true,
+    "errores_conectar": [],
+    "control_recarga_primera": "Tarjeta",
+    "control_recarga_despues_de_cuotas": "Compra a cuotas",
+    "ok_control_recarga_precondicion_memoria_puesta": true,
+    "control_recarga_nueva_despues": "Tarjeta",
+    "ok_control_recarga_la_siguiente_viene_como_tarjeta": true,
+    "errores_control_recarga": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l31",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 12.6,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l31",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "sola_tipo": "Compra a cuotas",
+    "sola_linea_antes": {
+     "display": "block",
+     "texto": "Te faltan ₡120,000. Termina en marzo de 2027."
+    },
+    "ok_sola_precondicion_compra_a_cuotas_con_linea": true,
+    "sola_tipo_despues": "Compra a cuotas",
+    "sola_campos_despues": [
+     "Tele",
+     "20,000",
+     "6",
+     "20"
+    ],
+    "sola_linea_despues": {
+     "display": "block",
+     "texto": "Te faltan ₡120,000. Termina en marzo de 2027."
+    },
+    "ok_sola_tipo_y_campos_se_quedan": true,
+    "ok_sola_linea_igual_tras_el_tema": true,
+    "errores_sola": [],
+    "a_mano_tipo": "Compra a cuotas",
+    "a_mano_linea_antes": {
+     "display": "block",
+     "texto": "Te faltan ₡120,000. Termina en marzo de 2027."
+    },
+    "ok_a_mano_precondicion_compra_a_cuotas_con_linea": true,
+    "a_mano_tipo_despues": "Compra a cuotas",
+    "a_mano_campos_despues": [
+     "Tele",
+     "20,000",
+     "6",
+     "20"
+    ],
+    "a_mano_linea_despues": {
+     "display": "block",
+     "texto": "Te faltan ₡120,000. Termina en marzo de 2027."
+    },
+    "ok_a_mano_tipo_y_campos_se_quedan": true,
+    "ok_a_mano_linea_igual_tras_el_tema": true,
+    "errores_a_mano": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "l32",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 22.7,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "json": {
+    "caso": "l32",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/lista6l/../../app",
+    "paso5_320_es": {
+     "margen": [
+      "8px",
+      "10px"
+     ],
+     "cambiar": 130.2,
+     "peor_sale_px": 0
+    },
+    "ok_paso5_320_es_cambiar_sin_cambio": true,
+    "errores_paso5_320_es": [],
+    "paso5_320_en": {
+     "margen": [
+      "8px",
+      "10px"
+     ],
+     "cambiar": 134.8,
+     "peor_sale_px": 0
+    },
+    "ok_paso5_320_en_cambiar_sin_cambio": true,
+    "errores_paso5_320_en": [],
+    "paso5_390_es": {
+     "margen": [
+      "8px",
+      "10px"
+     ],
+     "cambiar": 200.2,
+     "peor_sale_px": 0
+    },
+    "ok_paso5_390_es_cambiar_sin_cambio": true,
+    "errores_paso5_390_es": [],
+    "paso5_390_en": {
+     "margen": [
+      "8px",
+      "10px"
+     ],
+     "cambiar": 204.8,
+     "peor_sale_px": 0
+    },
+    "ok_paso5_390_en_cambiar_sin_cambio": true,
+    "errores_paso5_390_en": [],
+    "_resultado": "PASA"
+   }
+  }
+ ],
+ "corridos": 32,
+ "pasaron": [
+  "l01",
+  "l02",
+  "l03",
+  "l04",
+  "l05",
+  "l06",
+  "l07",
+  "l08",
+  "l09",
+  "l10",
+  "l11",
+  "l12",
+  "l13",
+  "l14",
+  "l15",
+  "l16",
+  "l17",
+  "l18",
+  "l19",
+  "l20",
+  "l21",
+  "l22",
+  "l23",
+  "l24",
+  "l25",
+  "l26",
+  "l27",
+  "l28",
+  "l29",
+  "l30",
+  "l31",
+  "l32"
+ ],
+ "fallaron": [],
+ "fallaron_por_valor": [],
+ "inconclusos": [],
+ "inestables": [],
+ "fallaron_por_otra_cosa": []
+}

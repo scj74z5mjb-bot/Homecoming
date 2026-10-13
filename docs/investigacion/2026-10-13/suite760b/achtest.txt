@@ -1,0 +1,584 @@
+{
+"sample_earned": [
+"plan",
+"ess",
+"pay1",
+"fund0",
+"fund1",
+"fund2",
+"h8",
+"h40"
+],
+"count_text": "8 de 26",
+"streak_sample": 0,
+"secret_hidden": 3,
+"reel_back_to_text": true,
+"reel_present": 2,
+"reveal_reels": 3,
+"fresh_earned": [],
+"after_pay_earned": [
+"pay1",
+"ontime1",
+"h8"
+],
+"toast_after_pay": "Logro nuevo: Primer pago anotado",
+"drop_in_tira": [
+"h8"
+],
+"drop_in_tira_ok": true,
+"drop_in_album": [
+"pay1",
+"ontime1"
+],
+"drop_anim": 3,
+"drop_all_fall_once": true,
+"en_ok": "Getting started",
+"reduced_motion_plain": "1,935 h",
+"reduced_motion_no_reels": true,
+"errors_rm": [],
+"errors_390": [],
+"errors_360": [],
+"errors_320": [],
+"siguen_a_cero": {
+"got": 0,
+"last": [],
+"next": [
+"plan",
+"ess"
+]
+},
+"siguen_a_cero_pantalla": {
+"ids": [
+"plan",
+"ess"
+],
+"on": [],
+"frase": "",
+"album": "Tu álbum0 de 26›"
+},
+"siguen_a_cero_ok": true,
+"siguen_b_uno": {
+"got": 1,
+"last": [
+"ess"
+],
+"next": [
+"plan",
+"pay1"
+]
+},
+"siguen_b_uno_pantalla": {
+"ids": [
+"ess",
+"plan",
+"pay1"
+],
+"on": [
+"ess"
+],
+"frase": "",
+"album": "Tu álbum1 de 26›"
+},
+"siguen_b_uno_ok": true,
+"siguen_c_empate": {
+"got": 5,
+"last": [
+"ontime1"
+],
+"next": [
+"ontime2",
+"fund1"
+]
+},
+"siguen_c_empate_pantalla": {
+"ids": [
+"ontime1",
+"ontime2",
+"fund1"
+],
+"on": [
+"ontime1"
+],
+"frase": "",
+"album": "Tu álbum5 de 26›"
+},
+"siguen_c_empate_ok": true,
+"siguen_d_sorpresas": {
+"got": 23,
+"last": [
+"h2076",
+"debt1",
+"debtall"
+],
+"next": []
+},
+"siguen_d_sorpresas_pantalla": {
+"ids": [
+"h2076",
+"debt1",
+"debtall"
+],
+"on": [
+"h2076",
+"debt1",
+"debtall"
+],
+"frase": "",
+"album": "Tu álbum23 de 26›"
+},
+"siguen_d_sorpresas_ok": true,
+"siguen_e_todo": {
+"got": 26,
+"last": [
+"s_early",
+"s_double",
+"s_dec"
+],
+"next": []
+},
+"siguen_e_todo_pantalla": {
+"ids": [
+"s_early",
+"s_double",
+"s_dec"
+],
+"on": [
+"s_early",
+"s_double",
+"s_dec"
+],
+"frase": "",
+"album": "Tu álbum26 de 26›"
+},
+"siguen_e_todo_ok": true,
+"siguen_f_mas_chico": {
+"got": 3,
+"last": [
+"pay1"
+],
+"next": [
+"ontime1",
+"ontime2"
+]
+},
+"siguen_f_mas_chico_pantalla": {
+"ids": [
+"pay1",
+"ontime1",
+"ontime2"
+],
+"on": [
+"pay1"
+],
+"frase": "",
+"album": "Tu álbum3 de 26›"
+},
+"siguen_f_mas_chico_ok": true,
+"album_sheet": {
+"rows": 26,
+"title": "Tu álbum",
+"count": "9 de 26"
+},
+"album_back_after_zoom": true,
+"album_sheet_ok": true,
+"way": {
+"door": "10%",
+"sheet": "₡954,700 pagados de ₡9,750,000 · 10% pagado"
+},
+"way_ok": true,
+"way_same_text_ok": true,
+"pays_card": {
+"rows": [
+"12 de septiembre",
+"8 de septiembre",
+"27 de agosto"
+],
+"door": "Ver los 18 pagos›"
+},
+"pays_sheet_rows": 18,
+"pays_back_after_hist": true,
+"pays_ok": true,
+"hojas_al_abrir": {
+"320x568": {
+"ajustes_abajo": 0,
+"ajustes_redibujada": 0,
+"ajustes_redibujada_tarde": 0,
+"mas": "Más",
+"mas_abajo": 1260,
+"mas_redibujada": 1260,
+"mas_redibujada_tarde": 1260,
+"ajustes_tras_mas": 0,
+"mas_abajo_2": 1260,
+"album_titulo": {
+"y": 0,
+"ve": true
+},
+"album_abajo": 2000,
+"album_redibujada": 2000,
+"cajita": true,
+"album_tras_cajita": 2000,
+"album_antes_de_pagos": 2874,
+"pagos_primera": {
+"y": 0,
+"ve": true
+},
+"pagos_abajo": 600,
+"historial": true,
+"pagos_tras_historial": 600
+},
+"390x664": {
+"ajustes_abajo": 0,
+"ajustes_redibujada": 0,
+"ajustes_redibujada_tarde": 0,
+"mas": "Más",
+"mas_abajo": 996,
+"mas_redibujada": 996,
+"mas_redibujada_tarde": 996,
+"ajustes_tras_mas": 0,
+"mas_abajo_2": 996,
+"album_titulo": {
+"y": 0,
+"ve": true
+},
+"album_abajo": 2000,
+"album_redibujada": 2000,
+"cajita": true,
+"album_tras_cajita": 2000,
+"album_antes_de_pagos": 2340,
+"pagos_primera": {
+"y": 0,
+"ve": true
+},
+"pagos_abajo": 600,
+"historial": true,
+"pagos_tras_historial": 600
+}
+},
+"hoja_arriba_album_ok": true,
+"hoja_arriba_pagos_ok": true,
+"hoja_redibujada_ok": true,
+"hoja_vuelve_ok": true,
+"jar_cuadra": {
+"big": "137 h",
+"txt": "Tu tarrito hacia Un mes de trabajoFaltan 36 h. Cuando se llena, se celebra y empieza el siguiente.",
+"next": 173,
+"caja": "137 de 173 h"
+},
+"jar_cuadra_ok": true,
+"prog_h_nbsp_ok": true,
+"jar_one_hour": [
+"Tu tarrito hacia Un mes de trabajoFalta 1 h. Cuando se llena, se celebra y empieza el siguiente.",
+"Your jar toward A month of work1 h to go. When it fills up, it celebrates and the next one begins."
+],
+"jar_one_hour_ok": true,
+"jar_name_is_sticker_name": [],
+"jar_name_is_sticker_name_ok": true,
+"date_html_escaped": {
+"img": false,
+"texto": true,
+"cola": "19 de septiembre"
+},
+"date_html_escaped_ok": true,
+"date_other_year": {
+"es": {
+"hoy": "19 de septiembre",
+"enero": "5 de enero",
+"viejo": "20 de diciembre de 2025",
+"progreso": [
+"19 de septiembre",
+"5 de enero",
+"20 de diciembre de 2025"
+]
+},
+"en": {
+"hoy": "September 19",
+"enero": "January 5",
+"viejo": "December 20, 2025",
+"progreso": [
+"September 19",
+"January 5",
+"December 20, 2025"
+]
+}
+},
+"date_other_year_ok": true,
+"errors_siguen": [],
+"tocable_al_abrir": {
+"320x568-cards": {
+"ve": true,
+"abajo": 485,
+"barra": 488,
+"tarrito": 104,
+"ancho": 320,
+"errores": []
+},
+"320x568-base": {
+"ve": true,
+"abajo": 485,
+"barra": 488,
+"tarrito": 104,
+"ancho": 320,
+"errores": []
+},
+"320x568-nueva": {
+"ve": true,
+"abajo": 485,
+"barra": 488,
+"tarrito": 104,
+"ancho": 320,
+"errores": []
+},
+"320x568-cards_en": {
+"ve": true,
+"abajo": 458,
+"barra": 488,
+"tarrito": 104,
+"ancho": 320,
+"errores": []
+},
+"360x640-cards": {
+"ve": false,
+"abajo": 692,
+"barra": 560,
+"tarrito": 190,
+"ancho": 360,
+"errores": []
+},
+"360x640-base": {
+"ve": false,
+"abajo": 692,
+"barra": 560,
+"tarrito": 190,
+"ancho": 360,
+"errores": []
+},
+"360x640-nueva": {
+"ve": false,
+"abajo": 718,
+"barra": 560,
+"tarrito": 190,
+"ancho": 360,
+"errores": []
+},
+"360x640-cards_en": {
+"ve": false,
+"abajo": 718,
+"barra": 560,
+"tarrito": 190,
+"ancho": 360,
+"errores": []
+},
+"375x667-cards": {
+"ve": false,
+"abajo": 692,
+"barra": 587,
+"tarrito": 190,
+"ancho": 375,
+"errores": []
+},
+"375x667-base": {
+"ve": false,
+"abajo": 692,
+"barra": 587,
+"tarrito": 190,
+"ancho": 375,
+"errores": []
+},
+"375x667-nueva": {
+"ve": false,
+"abajo": 718,
+"barra": 587,
+"tarrito": 190,
+"ancho": 375,
+"errores": []
+},
+"375x667-cards_en": {
+"ve": false,
+"abajo": 692,
+"barra": 587,
+"tarrito": 190,
+"ancho": 375,
+"errores": []
+},
+"390x664-cards": {
+"ve": false,
+"abajo": 692,
+"barra": 584,
+"tarrito": 190,
+"ancho": 390,
+"errores": []
+},
+"390x664-base": {
+"ve": false,
+"abajo": 692,
+"barra": 584,
+"tarrito": 190,
+"ancho": 390,
+"errores": []
+},
+"390x664-nueva": {
+"ve": false,
+"abajo": 692,
+"barra": 584,
+"tarrito": 190,
+"ancho": 390,
+"errores": []
+},
+"390x664-cards_en": {
+"ve": false,
+"abajo": 692,
+"barra": 584,
+"tarrito": 190,
+"ancho": 390,
+"errores": []
+},
+"393x659-cards": {
+"ve": false,
+"abajo": 692,
+"barra": 579,
+"tarrito": 190,
+"ancho": 393,
+"errores": []
+},
+"393x659-base": {
+"ve": false,
+"abajo": 692,
+"barra": 579,
+"tarrito": 190,
+"ancho": 393,
+"errores": []
+},
+"393x659-nueva": {
+"ve": false,
+"abajo": 692,
+"barra": 579,
+"tarrito": 190,
+"ancho": 393,
+"errores": []
+},
+"393x659-cards_en": {
+"ve": false,
+"abajo": 692,
+"barra": 579,
+"tarrito": 190,
+"ancho": 393,
+"errores": []
+},
+"430x740-cards": {
+"ve": false,
+"abajo": 692,
+"barra": 660,
+"tarrito": 190,
+"ancho": 430,
+"errores": []
+},
+"430x740-base": {
+"ve": false,
+"abajo": 692,
+"barra": 660,
+"tarrito": 190,
+"ancho": 430,
+"errores": []
+},
+"430x740-nueva": {
+"ve": false,
+"abajo": 692,
+"barra": 660,
+"tarrito": 190,
+"ancho": 430,
+"errores": []
+},
+"430x740-cards_en": {
+"ve": false,
+"abajo": 692,
+"barra": 660,
+"tarrito": 190,
+"ancho": 430,
+"errores": []
+},
+"390x844-cards": {
+"ve": true,
+"abajo": 692,
+"barra": 764,
+"tarrito": 190,
+"ancho": 390,
+"errores": []
+},
+"390x844-base": {
+"ve": true,
+"abajo": 692,
+"barra": 764,
+"tarrito": 190,
+"ancho": 390,
+"errores": []
+},
+"390x844-nueva": {
+"ve": true,
+"abajo": 692,
+"barra": 764,
+"tarrito": 190,
+"ancho": 390,
+"errores": []
+},
+"390x844-cards_en": {
+"ve": true,
+"abajo": 692,
+"barra": 764,
+"tarrito": 190,
+"ancho": 390,
+"errores": []
+},
+"430x932-cards": {
+"ve": true,
+"abajo": 692,
+"barra": 852,
+"tarrito": 190,
+"ancho": 430,
+"errores": []
+},
+"430x932-base": {
+"ve": true,
+"abajo": 692,
+"barra": 852,
+"tarrito": 190,
+"ancho": 430,
+"errores": []
+},
+"430x932-nueva": {
+"ve": true,
+"abajo": 692,
+"barra": 852,
+"tarrito": 190,
+"ancho": 430,
+"errores": []
+},
+"430x932-cards_en": {
+"ve": true,
+"abajo": 692,
+"barra": 852,
+"tarrito": 190,
+"ancho": 430,
+"errores": []
+}
+},
+"tocable_al_abrir_ok": true,
+"tira_cortes": {
+"320": {
+"col": 73,
+"out": [],
+"errores": []
+},
+"340": {
+"col": 79,
+"out": [],
+"errores": []
+},
+"360": {
+"col": 83,
+"out": [],
+"errores": []
+}
+},
+"tira_cortes_ok": true,
+"layout": []
+}

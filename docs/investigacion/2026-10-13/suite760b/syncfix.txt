@@ -1,0 +1,133 @@
+{
+ "syn01_put_cortado": {
+  "put_cortado_da_error": true,
+  "saldo_A": 550000,
+  "saldo_B": 550000,
+  "saldo_cuadra": true,
+  "ahorro_cuadra": true,
+  "mismo_plan": true,
+  "segundos": 2.3
+ },
+ "syn11_un_404": {
+  "html_404_sigue_conectado": true,
+  "no_existe_suelto_se_confirma": true,
+  "borrada_de_verdad_desconecta": true,
+  "segundos": 1.3
+ },
+ "syn07_unirse": {
+  "B_tenia_logros": true,
+  "B_queda_como_el_plan": true,
+  "A_no_recibe_logros_de_B": true,
+  "A_no_recibe_consejos_de_B": true,
+  "segundos": 1.8
+ },
+ "syn08_logro_deshecho": {
+  "gano_primer_pago": true,
+  "deshacer_lo_quita": true,
+  "B_gano_otro": true,
+  "no_vuelve": true,
+  "se_queda_el_de_B": true,
+  "mismo_plan": true,
+  "segundos": 2.1
+ },
+ "syn10_rotar_solo_get": {
+  "sigue_encendido": true,
+  "clave_nueva_en_el_telefono": true,
+  "boveda_nueva_existe": true,
+  "toast_listo": true,
+  "el_otro_queda_fuera": true,
+  "lleva_el_salario": true,
+  "segundos": 3.9
+ },
+ "syn10_rotar_con_put": {
+  "sigue_encendido": true,
+  "clave_nueva_en_el_telefono": true,
+  "boveda_nueva_existe": true,
+  "toast_listo": true,
+  "el_otro_queda_fuera": true,
+  "lleva_el_salario": true,
+  "segundos": 3.9
+ },
+ "syn05_arma_tu_plan": {
+  "deuda_nueva_de_B_sigue": true,
+  "pago_de_B_baja_el_saldo": true,
+  "pago_de_B_en_el_historial": true,
+  "nombre_de_A_se_aplica": true,
+  "camino_de_A_se_aplica": true,
+  "pago_al_mes_de_B_se_queda": true,
+  "mismo_plan": true,
+  "segundos": 1.7
+ },
+ "syn05_quitar_en_el_plan": {
+  "deuda_quitada": true,
+  "pago_al_mes_nuevo": true,
+  "plan_hecho": true,
+  "segundos": 1.4
+ },
+ "syn06_hojas_abiertas": {
+  "deuda_saldo_de_B_se_queda": true,
+  "deuda_nombre_de_A": true,
+  "ajustes_salario_de_B_se_queda": true,
+  "ajustes_lo_basico_de_A": true,
+  "gasto_monto_de_B_se_queda": true,
+  "gasto_nombre_de_A": true,
+  "deuda_todo_lo_cambiado": true,
+  "tarjeta_sin_poliza": true,
+  "gasto_mes_y_una_vez": true,
+  "segundos": 2.0
+ },
+ "syn13_escribir_en_el_plan": {
+  "lo_escrito_se_queda": true,
+  "lo_de_B_llega": true,
+  "al_salir_se_ve": true,
+  "segundos": 1.4
+ },
+ "syn09_borrada_no_vuelve": {
+  "deuda_borrada_no_vuelve": true,
+  "pago_total_sigue_en_el_historial": true,
+  "pago_deshecho_no_revive": true,
+  "d3_quitada": true,
+  "mismo_plan": true,
+  "segundos": 2.4
+ },
+ "v743_rotar_carreras": {
+  "clave_nueva_guardada_al_tocar": true,
+  "guardar_boveda_nueva": true,
+  "apagar_gana": true,
+  "apagar_no_crea_boveda": true,
+  "otra_se_queda_la_confirmada": true,
+  "otra_sin_confirmar_no_existe": true,
+  "otra_confirmada_existe": true,
+  "segundos": 30.3
+ },
+ "control": {
+  "cambio_en_medio_se_guarda": true,
+  "a_la_vez_se_juntan": true,
+  "saldos": true,
+  "segundos": 3.0
+ },
+ "fusion": {
+  "quitado_de_un_lado_no_vuelve": true,
+  "nuevo_de_los_dos_lados": true,
+  "quitado_de_los_dos": true,
+  "sin_base": true,
+  "aplicar_quita_lo_que_falta": true,
+  "segundos": 0.6
+ },
+ "sw_art04_art05": {
+  "instala_baja_la_app_una_vez": true,
+  "cache_con_la_version": true,
+  "guarda_index_una_vez": true,
+  "con_service_worker": true,
+  "error_503_muestra_la_app": true,
+  "error_503_no_se_guarda": true,
+  "sin_internet_abre_la_app": true,
+  "segundos": 8.9
+ },
+ "sw_redireccion": {
+  "guia_con_internet": true,
+  "guia_sin_internet": true,
+  "segundos": 7.6
+ },
+ "errores": []
+}

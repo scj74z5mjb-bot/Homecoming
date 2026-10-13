@@ -1,0 +1,19 @@
+{
+ "i1_sumEqualsBudget": true,
+ "i2_orderKeepsBudget": true,
+ "i3_moreNeverSlower": true,
+ "i4_removeNeverLonger": true,
+ "i5_jobNoPayment": true,
+ "i6_noEnglishInSpanish": true,
+ "i6_leaks": [],
+ "i8_badPaymentRejected": true,
+ "i18n": {
+  "es": 881,
+  "en": 881,
+  "ok": true
+ }
+}
+undo: {'n1': 6, 'b1': 9091167, 'n2': 5, 'b2': 9200000, 'bal': 9200000} ok
+confirm cancel: {'open': True, 'still': 3}
+tour: {'a': 'Tu deuda, en horas de trabajo', 'c': 'Hasta tu día de pago', 'hidden': False}
+errors: []

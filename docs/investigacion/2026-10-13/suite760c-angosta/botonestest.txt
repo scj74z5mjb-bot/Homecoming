@@ -1,0 +1,8 @@
+{
+ "320-light-errores": [],
+ "320-dark-errores": [],
+ "360-light-errores": [],
+ "360-dark-errores": [],
+ "390-light-errores": [],
+ "390-dark-errores": []
+}

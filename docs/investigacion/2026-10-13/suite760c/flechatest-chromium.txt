@@ -1,0 +1,31 @@
+{
+ "chromium-320-es": {
+  "abajo": true,
+  "base_adentro_px": 2,
+  "curva_se_abre_px": 0.78,
+  "ok": true,
+  "errores": []
+ },
+ "chromium-320-en": {
+  "abajo": true,
+  "base_adentro_px": 2,
+  "curva_se_abre_px": 0.78,
+  "ok": true,
+  "errores": []
+ },
+ "chromium-390-es": {
+  "abajo": false,
+  "base_adentro_px": 2,
+  "curva_se_abre_px": 0.84,
+  "ok": true,
+  "errores": []
+ },
+ "chromium-390-en": {
+  "abajo": false,
+  "base_adentro_px": 2,
+  "curva_se_abre_px": 0.84,
+  "ok": true,
+  "errores": []
+ }
+}
+TODO_OK

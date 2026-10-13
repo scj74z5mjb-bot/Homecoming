@@ -1,0 +1,40 @@
+{
+"welcome_shown": true,
+"name_screen": true,
+"name_enter_advances": true,
+"empty_rejected": true,
+"back_keeps_value": true,
+"q3_text": true,
+"reveal_hours": [
+"1,432 h",
+"1,432 h"
+],
+"reveal_ok": true,
+"reveal_name": true,
+"after": {
+"onb": false,
+"nav": "block",
+"debts": [
+"Todas mis deudas:12000000:400000"
+],
+"budget": 400000,
+"salary": 1450000,
+"sum": 400000
+},
+"reload_stays_in_app": true,
+"reset_back_to_welcome": true,
+"demo_loads_sample": true,
+"plural": [
+"Esa plata va a <strong>X</strong>. Terminás <strong>1</strong> antes y pagás <strong>₡1</strong> menos de intereses.",
+"1 mes",
+"11 meses",
+"1 month",
+""
+],
+"errors_es": [],
+"underwater_render_s": 0.04,
+"underwater_errors": [],
+"en_lang": true,
+"en_pill_switches": true,
+"errors_en": []
+}
