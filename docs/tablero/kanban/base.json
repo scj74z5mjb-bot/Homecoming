@@ -1,0 +1,344 @@
+{
+  "meta": {
+    "camino": {
+      "versiones": [
+        {
+          "estado": "en-curso",
+          "nombre": "Montos",
+          "v": "v7.60"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Tu plan",
+          "v": "v7.61"
+        },
+        {
+          "estado": "falta",
+          "nombre": "No perder datos",
+          "v": "v7.62"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Piel",
+          "v": "v7.63"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Pantallas",
+          "v": "v7.64"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Textos",
+          "v": "v7.65"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Tu mes",
+          "v": "v7.66"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Ingreso sin día fijo",
+          "v": "v7.67"
+        },
+        {
+          "estado": "falta",
+          "nombre": "¿Ya pagaste?",
+          "v": "v7.68"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Horas",
+          "v": "v7.69"
+        },
+        {
+          "estado": "falta",
+          "nombre": "PRO",
+          "v": "v7.70"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Bienvenida viva",
+          "v": "v7.72"
+        },
+        {
+          "estado": "flexible",
+          "nombre": "Dólares",
+          "v": "v7.73"
+        },
+        {
+          "estado": "falta",
+          "nombre": "Lista para la beta",
+          "v": "v7.74"
+        },
+        {
+          "estado": "falta",
+          "v": "Beta"
+        }
+      ]
+    },
+    "chats": {
+      "chats": [
+        {
+          "para": "El director: el mapa, quién lleva qué, este tablero y la revisión de cada noche.",
+          "titulo": "Homecoming · Tablero (empezá aquí)"
+        },
+        {
+          "para": "La app: código, versiones y beta-prueba.",
+          "titulo": "Homecoming · app · desde el 12 oct (noche)"
+        },
+        {
+          "para": "Maquetas, páginas de decisión, el libro y los prompts del arte.",
+          "titulo": "Homecoming · Diseño"
+        }
+      ]
+    },
+    "tablero": {
+      "choque": "",
+      "fecha": "2026-10-12T22:39:32Z"
+    }
+  },
+  "respuestas": {
+    "app-p10-ysi-cuotas": {
+      "chat": "App",
+      "fecha": "2026-10-12T23:15:22.324Z",
+      "letra": "",
+      "nota": "prefiero que diga lo que hace pero explicado sencillo en cajas, esto no estaba rediseñado ya? revisa",
+      "titulo": "¿Y si…? con un pago extra a compras a cuotas"
+    },
+    "app-p11-modelos-v761": {
+      "chat": "App",
+      "fecha": "2026-10-12T23:15:48.489Z",
+      "letra": "A",
+      "nota": "",
+      "titulo": "Quién construye la matemática de la v7.61"
+    },
+    "app-p12-subir-v760": {
+      "chat": "App",
+      "fecha": "2026-10-12T23:15:42.406Z",
+      "letra": "A",
+      "nota": "",
+      "titulo": "Subir la v7.60 a beta-prueba"
+    },
+    "app-p13-paso5-visto": {
+      "chat": "App",
+      "fecha": "2026-10-12T23:17:04.037Z",
+      "letra": "B",
+      "nota": "no entiendo, explicame",
+      "titulo": "Lo que cambió en el paso 5 (para ver)"
+    },
+    "tab-mirar-tablero": {
+      "chat": "Tablero",
+      "fecha": "2026-10-12T23:07:53.443Z",
+      "letra": "",
+      "nota": "Todo perfecto",
+      "titulo": "Mirá este tablero en tu iPhone"
+    },
+    "tab-stickers-astra": {
+      "chat": "Tablero",
+      "fecha": "2026-10-12T23:07:39.479Z",
+      "letra": "",
+      "nota": "Esperemos a la noche y yo te pido los prompts",
+      "titulo": "Los 4 stickers de la beta en Astra"
+    },
+    "tab-tarjeta-mal-escrita": {
+      "chat": "Tablero",
+      "fecha": "2026-10-12T23:06:09.373Z",
+      "letra": "A",
+      "nota": "",
+      "titulo": "Cuando un chat escribe mal una tarjeta"
+    }
+  },
+  "tarjetas": {
+    "app-p10-ysi-cuotas": {
+      "chat": "App",
+      "codigo": "P2 b",
+      "columna": "te-toca",
+      "contexto": "Desde la v7.59 (la que tenés en beta-prueba), con compras a cuotas, ¿Y si…? «Pongo un pago extra» dice «El mes en que terminás todo no cambia». Pero si anotás ese mismo pago con los botones de la app, el plan baja de 3 a 2 meses. En la v7.58 cuadraba: decía «Terminás 1 mes antes». Pasó porque la regla de que lo de más de cada mes no va a las cuotas se aplicó también al pago de una vez, y eso nadie lo decidió. Lo confirmó otro modelo con su propio guion.",
+      "fecha": "2026-10-12T23:12:00Z",
+      "fotos": [
+        {
+          "pie": "A · v7.58: «Terminás 1 mes antes». Anotarlo da lo mismo: de 3 a 2 meses.",
+          "src": "/_blob/04462b73e026157df3e15661daac0218"
+        },
+        {
+          "pie": "B · Hoy (v7.59 y v7.60): «no cambia». Anotarlo igual baja de 3 a 2 meses.",
+          "src": "/_blob/5d5d34f9f636f8d890526396bbef4251"
+        }
+      ],
+      "id": "app-p10-ysi-cuotas",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "La hoja tiene que decir lo que la app hace. Va en la v7.61, con una prueba nueva y un caso nuevo en la cuenta de control.",
+          "recomendada": true,
+          "texto": "Lo que pasa al anotarlo, como en la v7.58. Lo de más de cada mes sigue sin ir a las cuotas."
+        },
+        {
+          "letra": "B",
+          "texto": "Dejarlo como hoy."
+        }
+      ],
+      "orden": 1,
+      "pregunta": "¿Qué dice ¿Y si…? de un pago extra de una vez?",
+      "titulo": "¿Y si…? con un pago extra a compras a cuotas",
+      "version": "v7.61"
+    },
+    "app-p11-modelos-v761": {
+      "chat": "App",
+      "columna": "te-toca",
+      "contexto": "En Tablero dijiste que el modelo rápido construye y el grande revisa. Antes habías dicho que la matemática nunca la construye el rápido. La v7.61 trae matemática: la fecha de fin quieta, la cuenta de control y, si elegís A en la de ¿Y si…?, el pago extra a cuotas.",
+      "fecha": "2026-10-12T23:12:00Z",
+      "id": "app-p11-modelos-v761",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "La matemática es lo más importante. El cierre de la v7.60 halló tres errores de números que las pruebas del mismo autor no vieron.",
+          "recomendada": true,
+          "texto": "El grande construye la matemática. El rápido construye lo demás (textos, la raya, «36%», la barra del ahorro, pegar sobre «0», el marco). El grande revisa todo."
+        },
+        {
+          "letra": "B",
+          "texto": "Todo lo construye el rápido y el grande revisa."
+        }
+      ],
+      "orden": 3,
+      "pregunta": "¿Quién construye esa matemática?",
+      "titulo": "Quién construye la matemática de la v7.61",
+      "version": "v7.61"
+    },
+    "app-p12-subir-v760": {
+      "chat": "App",
+      "columna": "te-toca",
+      "contexto": "La v7.60 trae los montos con coma de miles mientras escribís y los arreglos del cierre. Está revisada y unida en la computadora, sin subir. Las pruebas corren solo en Chromium: esta máquina no tiene el motor de Safari. Van 31 de 51; tres salieron con error y las reviso antes de cualquier subida. Subir la publica en el enlace de prueba que usás en tu iPhone.",
+      "fecha": "2026-10-12T23:12:00Z",
+      "id": "app-p12-subir-v760",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "La ves en tu iPhone sin esperar otra vuelta. Lo de Safari solo se comprueba ahí.",
+          "recomendada": true,
+          "texto": "Sí: subila apenas salgan limpias y avisame. Si algo falla, no la subás."
+        },
+        {
+          "letra": "B",
+          "texto": "Esperá: primero quiero ver los resultados."
+        }
+      ],
+      "orden": 2,
+      "pregunta": "Si las pruebas salen limpias, ¿la subo?",
+      "titulo": "Subir la v7.60 a beta-prueba",
+      "version": "v7.60"
+    },
+    "app-p13-paso5-visto": {
+      "chat": "App",
+      "columna": "te-toca",
+      "contexto": "Estos arreglos corrigen frases falsas y no piden decisión. Te los muestro porque se ven. Antes decía «Tu plan empieza por Ropa… pasan a Ropa», y Ropa es una compra a cuotas que nunca recibe lo de más. Ahora dice «Faltan de anotar», que es la que sí la recibe. Y con solo cuotas, el recibo vuelve a tener aire debajo de «Así arrancás».",
+      "fecha": "2026-10-12T23:12:00Z",
+      "fotos": [
+        {
+          "pie": "Antes: «Tu plan empieza por Ropa» y «pasan a Ropa».",
+          "src": "/_blob/df3005765e1872149efd51313ff16f21"
+        },
+        {
+          "pie": "Ahora: «Tu plan empieza por Faltan de anotar» y «pasan a Faltan de anotar».",
+          "src": "/_blob/001aff09278aa5fbea7744ac1e9ff9e2"
+        },
+        {
+          "pie": "Solo cuotas, antes: «Tus pagos» pegado a «Así arrancás».",
+          "src": "/_blob/08e2ac39c2c32405ba5f2d00d9db63c8"
+        },
+        {
+          "pie": "Solo cuotas, ahora: el recibo con aire debajo de «Así arrancás».",
+          "src": "/_blob/9373228424491bfa4fce95098d07154f"
+        }
+      ],
+      "id": "app-p13-paso5-visto",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "Dice lo que hace el motor.",
+          "recomendada": true,
+          "texto": "Sí, está bien."
+        },
+        {
+          "letra": "B",
+          "texto": "Algo no me cuadra (escribilo en la nota)."
+        }
+      ],
+      "orden": 4,
+      "pregunta": "¿Está bien así?",
+      "titulo": "Lo que cambió en el paso 5 (para ver)",
+      "version": "v7.60"
+    },
+    "tab-buzon": {
+      "chat": "Tablero",
+      "columna": "construccion",
+      "contexto": "Para que App y Diseño lean solos los avisos de los otros. Se están haciendo tres arreglos chicos. Cuando estén revisados, te doy el pedido para pegar en cada chat, listo para copiar.",
+      "fecha": "2026-10-12T22:52:00Z",
+      "id": "tab-buzon",
+      "orden": 20,
+      "titulo": "El buzón entre chats"
+    },
+    "tab-mirar-tablero": {
+      "chat": "Tablero",
+      "columna": "hecho",
+      "contexto": "Cuatro cosas. 1) Arriba tiene que decir «Al día», no «Copia guardada». 2) Contestá de verdad la pregunta de «Te toca» («Cuando un chat escribe mal una tarjeta»): debajo tiene que salir «Guardada» con la hora. 3) La foto de abajo tiene que cargar. 4) De noche se tiene que leer igual de bien. Si algo no está así, contámelo en la nota.",
+      "fecha": "2026-10-12T23:08:45Z",
+      "fotos": [
+        {
+          "pie": "Así se ve la tarjeta de «Te toca» en una pantalla de prueba. Es solo una foto: las letras de verdad están en «Te toca».",
+          "src": "/_blob/3a529a07f72d57614e1a700cc0c79307"
+        }
+      ],
+      "id": "tab-mirar-tablero",
+      "orden": 10,
+      "titulo": "Mirá este tablero en tu iPhone"
+    },
+    "tab-noche": {
+      "chat": "Tablero",
+      "columna": "construccion",
+      "contexto": "Un chat nuevo cada noche a las 9:45 p. m. mira qué hizo cada chat, pone al día este tablero y archiva la noche anterior. La revisión encontró cosas que arreglar antes de programarla. Te aviso cuando corra la primera.",
+      "fecha": "2026-10-12T22:52:00Z",
+      "id": "tab-noche",
+      "orden": 10,
+      "titulo": "La revisión de cada noche"
+    },
+    "tab-stickers-astra": {
+      "chat": "Tablero",
+      "columna": "te-toca",
+      "contexto": "09 PRIMER AHORRO, 13 PLATA EXTRA, 15 8 HORAS y 16 1 SEMANA. Los hacés esta noche; ahí me pedís el prompt en el chat de Tablero y te lo doy, listo para copiar. Cuando los tengás, pasalos al chat de App.",
+      "fecha": "2026-10-12T23:08:45Z",
+      "id": "tab-stickers-astra",
+      "orden": 40,
+      "titulo": "Los 4 stickers de la beta en Astra"
+    },
+    "tab-tarjeta-mal-escrita": {
+      "chat": "Tablero",
+      "columna": "hecho",
+      "contexto": "Elegiste A. Desde las 5:20 p. m., si un chat escribe mal una tarjeta, arriba sale «1 tarjeta no se pudo leer. Tablero la revisa.» (o «N tarjetas…»).",
+      "fecha": "2026-10-12T23:20:00Z",
+      "id": "tab-tarjeta-mal-escrita",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "La página lo sabe al instante. Te enterás el mismo día y yo la arreglo con el chat. Es una frase nueva, por eso te pregunto.",
+          "recomendada": true,
+          "texto": "Que salga una línea arriba: «1 tarjeta no se pudo leer. Tablero la revisa.» (con varias: «3 tarjetas no se pudieron leer…»)."
+        },
+        {
+          "letra": "B",
+          "texto": "Que Tablero las busque cada noche y le avise al chat. Aquí no sale nada."
+        },
+        {
+          "letra": "C",
+          "texto": "La línea y la búsqueda de cada noche."
+        }
+      ],
+      "orden": 5,
+      "pregunta": "¿Qué hago?",
+      "titulo": "Cuando un chat escribe mal una tarjeta"
+    }
+  }
+}
