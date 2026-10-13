@@ -51,7 +51,7 @@ No comprobado en un hilo de project de verdad.
 
 ## No comprobado
 - Que la Claude GitHub App esté instalada en el repo. Los hilos de un project la necesitan.
-- Que el entorno nuevo del project, con las variables del latido, se comporte igual que el de hoy.
+- Que el entorno de siempre, `Homecoming`, editado con las variables del latido (no se crea uno nuevo; Wilmer, 13 oct, 2:09 a. m.), se comporte igual que antes de editarlo.
 - El estado vivo del kanban después del 13 oct, 07:01Z.
 
 ## Qué se puede perder y dónde quedó guardado (13 oct, 1:50 a. m.)

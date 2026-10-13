@@ -1,6 +1,6 @@
 # El entorno de nube de hoy (copia para armar el del project)
 
-Lo mandó Wilmer en captura, 13 oct 2026, 1:57 a. m. (paso 1 de `PASOS.md`). El entorno del project se arma igual a este, más las dos variables del latido.
+Lo mandó Wilmer en captura, 13 oct 2026, 1:57 a. m. (paso 1 de `PASOS.md`). El entorno del project es este mismo, `Homecoming`, editado: se le agregan las dos variables del latido (no se crea uno nuevo; Wilmer, 13 oct, 2:09 a. m.; `PASOS.md`, paso 4).
 
 - **Network access:** Custom.
 - **Also include default list of common package managers:** marcado.
