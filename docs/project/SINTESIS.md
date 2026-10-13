@@ -59,12 +59,14 @@ Wilmer: «revises y repongas TODO lo que se pueda perder… guardar todo en git 
 | Qué | Riesgo | Dónde quedó |
 |---|---|---|
 | Tus preferencias e instrucciones | se pierden si solo viven en el chat | `docs/project/INSTRUCCIONES.md` (git) |
-| El kanban (27 tarjetas, 19 respuestas, `meta`) | vive en la base del artifact | copia completa en `docs/tablero/kanban/copia-2026-10-13/` (git, 1:50 a. m.); la de antes, `base.json`, era del 12 oct 9:45 p. m. con 18 y 7 |
+| El kanban (27 tarjetas, 19 respuestas, `meta`) | vive en la base del artifact | texto completo en `docs/tablero/kanban/copia-2026-10-13/` (git, 1:50 a. m.; la de antes, `base.json`, era del 12 oct 9:45 p. m. con 18 y 7). **Fotos: no se pudieron bajar** (esta sesión no lee los archivos subidos al kanban). Las originales están en git: PRO en `docs/investigacion/2026-10-12/pro-opciones/imagenes/` (Diseño, 37) y App en `docs/investigacion/2026-10-12/pagina-preguntas/fotos/` (13). Las 6 de O10 no están: aviso T031 a Diseño |
 | La maqueta Q de Diseño | vive en el contenedor del chat de Diseño, sin commit | aviso T030: Diseño la sube a git antes de moverse; si se corta antes, se relanza con `Q-brief.md` |
 | La suite de la v7.60 con los arreglos de la letra | corre en el contenedor del chat de App; el resultado no está en git | aviso T030: App la sube antes de moverse |
-| La rutina de la noche | vive en Routines | su prompt en `docs/tablero/NOCHE.md`; id `trig_01Aa7SuNufivXN9YZ8jZTTyP` |
+| La rutina de la noche | vive en Routines | su prompt en `docs/tablero/NOCHE.md`; id `trig_01Aa7SuNufivXN9YZ8jZTTyP` (leído con `list_triggers` en el chat Tablero, 13 oct, ~1:27 a. m.) |
 | Las conversaciones de los chats viejos | archivar no las borra (se leen y se desarchivan) | no se borra ninguna; «Move to project» las lee sin cambiarlas |
 | Tus enlaces y artifacts | son de tu cuenta, no del chat (probado el 12 oct) | lista en `docs/tablero/chats.md` y en `docs/project/fuentes/` |
 | Lo que contestaste en «Lo que me preguntaste» | queda en tu teléfono, no en una base | **no recuperable desde aquí**: si te importa, mandá captura o contestalo otra vez en el kanban |
 | El entorno de nube de hoy (red, variables, script de inicio) | no está en git y yo no lo puedo leer | **no guardado**: antes de crear el entorno del project, copiá su configuración (captura) |
 | La memoria y las instrucciones del project | viven en el project | copia en `docs/project/INSTRUCCIONES.md` y `MEMORIA-INICIAL.md` |
+| Menores, que se aceptan como pérdida o se rehacen | viven en contenedores | la unión local de `beta-prueba` de App (3a2a69b, vieja: se rehace sobre `proto/v760`); marcas del latido y el WebKit instalado a mano (se rehacen solos o a mano); el texto de los artifacts publicados (son de tu cuenta; su fuente casi siempre está en git, no comprobado una por una) |
+| Los ids de los chats viejos | los necesitás para «Move to project» | `docs/tablero/chats.md` (App `session_011FXk8ZmSBUypSHA9Gcfxog`, Diseño `session_014AcDKKQMWpKcqXFL4Hof4R`, Tablero `session_01EMzhoXrGJRLJQvENfPNvKv`) |

@@ -13,7 +13,7 @@ Destino (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features qu
   - **Revisión**: revisa y no cambia nada; lee la rama que revisa. No cuenta para el tope de un hilo por área.
 - **Antes de abrir un hilo, proponelo y esperá el sí de Wilmer** (Wilmer, 13 oct: su límite de uso semanal está en aviso). Si ya hay un hilo en esa área, mandale la tarea a ese hilo. Dos esfuerzos en lo mismo es el error que originó todo esto (12 oct).
 - **Al recibir un «Move to project»** de un chat viejo: leé la memoria corta de su área, decile a Wilmer en qué quedó y proponé el hilo que sigue. No lo abras sin su sí.
-- Mientras el chat viejo de un área siga trabajando, esa área no se trabaja en hilos.
+- Mientras el chat viejo de un área siga trabajando, esa área no se trabaja en hilos. La única excepción es el hilo del arranque: es de Tablero, solo lee y no cambia nada en git.
 
 ## Primer paso de cada hilo (obligatorio, antes de cualquier otra cosa)
 Cada hilo arranca en `main`. `main` es del 28 set: su `CLAUDE.md` es viejo y no trae `.claude/` (ni hooks, ni agentes, ni skills). Comprobado el 13 oct en una sesión de nube normal que arrancó en `main`; no comprobado en un hilo del project.
@@ -43,7 +43,7 @@ Cada rama tiene copias viejas de los archivos de las otras. Leé siempre del due
 - «[el rápido] construye, [el grande] revisa». Al proponer un hilo, decile a Wilmer con cuál va.
 - **Excepción: la matemática nueva** (`simulate`, el presupuesto, el PRO) **la construye el grande**, nunca el rápido (tarjeta p11 «A», W53).
 - **La revisión de la matemática corre solo en xhigh.** Wilmer: «sin eso, no corre esa revisión ok?». Antes de abrir ese hilo, la directora le pide a Wilmer que suba el esfuerzo de los hilos a xhigh en la configuración del project (General). El hilo dice en su primer mensaje qué esfuerzo ve; si no lo puede ver o no es xhigh, para y lo dice. Al terminar, Wilmer lo vuelve a high. Ojo: `.claude/settings.json` de App y de Tablero fija `CLAUDE_CODE_EFFORT_LEVEL` en high; quitarla espera la palabra de Wilmer (D012). No comprobado qué esfuerzo gana en un hilo.
-- Agentes dentro de un hilo: la herramienta Agent acepta el modelo por parámetro (`model`).
+- Agentes dentro de un hilo: la herramienta Agent acepta el modelo por parámetro (`model`) en las sesiones de nube de hoy; no comprobado en un hilo del project.
 
 ## Revisión independiente (regla 12 de `CLAUDE.md`)
 - Ningún entregable llega a Wilmer sin revisión independiente.
