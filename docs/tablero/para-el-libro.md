@@ -125,3 +125,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 ## 12 oct 2026, 9:12 p. m. · la v7.60 no sube todavía (dicho en App; aviso A017, leído en Tablero a las 11:02 p. m.)
 - Wilmer en App: «B, necesito que me expliques cómo se va a solucionar esto y qué problemas o limitaciones nos puedes traer. Porque mi decisión siempre va a ser que lo soluciones y pues que lo subas.»
 - Reemplaza lo de las 7:41 p. m. («Sube; las 3 aparte», T021, libro V760-SUBE): primero se arreglan las fallas por la letra del contenedor y después se sube. App le explica el plan y espera su visto bueno (A018).
+
+## 12 oct 2026, 11:35 p. m. · PF6 y las comas (kanban, nota, y chat Tablero)
+- Nota en la tarjeta PF6 del kanban (11:35 p. m.): «los números siempre con comas y está bien lo de pf6». En el chat Tablero: «ya le di guardar y me gusta la propuesta».
+- Queda: la frase «Este pago no alcanza…» de «Ya pagué» se muestra a la vista, no escondida dentro de «Cambiar intereses o fecha» (propuesta de Diseño en PF6, aprobada). Los montos van siempre con coma de miles (₡100,000): confirma el spec, «Formato de dinero» (l. 58), y vale también para maquetas, tarjetas y fotos.
