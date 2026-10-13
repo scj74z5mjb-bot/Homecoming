@@ -1,5 +1,7 @@
 # Maqueta Q del PRO (paso 15) · 13 oct
 
+> **Ojo con las medidas de «Por día» (revisión 3):** el check `por-dia-hoja-sin-la-frase-de-arriba` de `q-func` busca solo dos palabras («repartido parejo», «split evenly») y que quede un solo párrafo; no ve otra redacción de la frase, un hueco vacío ni un cierre cambiado. Eso lo cubre `q-igual` (compara la hoja entera contra la O); las dos juntas, no una sola.
+>
 > **Actualización del 13 oct, 3:30 p. m.: otra vez, por `dis-o10-menos-texto` (A): la hoja «Por día» sin la frase de arriba. Q vigente: `d6b9b3e6` sin WEBP, `5636fe10` con WEBP (48 comprobaciones en `q-func`; salidas en `salidas/tras-por-dia/`).** Lo que sigue es la actualización anterior.
 >
 > **Actualización del 13 oct, tarde: la Q cambió otra vez, por la respuesta de Wilmer a `dis-q-consejo` (A): el consejo «¿Sabías que…?» sale de Tu plata también sin el PRO. Q vigente: `ee4ada7e` sin WEBP, `fc7c6cb7` con WEBP; segunda revisión en `REVISION.md` («Revisión 2»).** Los md5 de abajo son los de antes.

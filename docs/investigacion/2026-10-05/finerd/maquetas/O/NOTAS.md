@@ -186,7 +186,7 @@ Para volver a la O del 9 oct: `git show 6a60b16^:docs/investigacion/2026-10-05/f
 | `f_budget` (cambia) | Lo de más, a tus deudas | Extra, toward your debts | Sí (O6c, con el inglés de la página) |
 | `px_day_eb` | Por día | Per day | Sí (S1b) |
 | `px_day_sub` | del mes, parejo | of the month, evenly | Sí (S1b) |
-| `px_day_sheet` | Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente. | What you have left this month, split evenly over the days from one payday to the next. | Sí (S1b) |
+| `px_day_sheet` | Lo que te queda en el mes, repartido parejo entre los días de un pago al siguiente. | What you have left this month, split evenly over the days from one payday to the next. | Sí (S1b) **13 oct (libro O10b): sale; Wilmer contestó A en `dis-o10-menos-texto`. La O cerrada no cambia; la Q y la app no llevan este texto.** |
 | `px_day_days` | Entre {n} días, de un pago al siguiente | Over {n} days, payday to payday | Español sí (estaba en la captura de S1b). **Inglés: texto nuevo, lo aprueba Wilmer** (sale del texto de S1a) |
 | `px_day_per` | {amount} por día | {amount} a day | Español sí (captura de S1b). **Inglés: texto nuevo, lo aprueba Wilmer** |
 | `px_day_round` | Redondeado | Rounded | Español: su palabra. **Inglés: texto nuevo, lo aprueba Wilmer** |

@@ -52,3 +52,23 @@ Números sobre la Q `ee4ada7e` (salidas en `salidas/tras-consejo/`): `q-func` 47
 Nota del revisor, sin cambio: `.claude/agents/revisor-entrega.md` sigue con `model: sonnet`; la llamada lo pasa por encima (regla T037).
 
 Llamada del revisor (Revisión 2): agente `revisor-entrega`, modelo grande (`opus`), esfuerzo `high`, escritos en la llamada; lanzada 2026-10-13 19:44:19Z, terminó ~20:03Z; tool_use id `toolu_012xT71RESr3eYF6cAmj63SJ`. Regla (coordinación, 13 oct): todo informe de revisión lleva hora UTC, id de la llamada, modelo y esfuerzo.
+
+---
+
+# Revisión 3 · 13 oct, tarde (la hoja «Por día» sin la frase de arriba; Q `d6b9b3e6` / `5636fe10`)
+
+Revisor independiente: modelo grande (`opus`), esfuerzo `high`, escritos en la llamada. Llamada lanzada 2026-10-13 21:58:57Z, terminó ~22:24Z; tool_use id `toolu_01K378p82zeZFEp76UnJFcdP`. Veredicto: **se puede entregar diciendo X** (solo Chromium: no comprobado en iPhone, WebKit ni visor de claude.ai; no pudo leer el kanban, así que «A y A, sin nota» de Wilmer lo da el autor). Sin hallazgos graves.
+
+Lo que dio bien: armó la Q desde git y dio los dos md5 (`d6b9b3e6` / `5636fe10`); el parche rehecho da `d6b9b3e6`; `shWeek` solo difiere en el párrafo quitado; 0 restos de `px_day_sheet` o de la frase; paridad es/en 1114 y 1114; la hoja a 320/360/390, día y noche, es y en (24 casos) quedó con cajita doble, 3 filas y cierre, 10 px entre la cajita y las filas, 0 fuera de pantalla; `q-igual` detecta dos diferencias inventadas en la hoja (texto de una fila: 56 distintas; hueco vacío: 56 distintas).
+
+| # | Gravedad | Hallazgo | Qué se hizo |
+|---|---|---|---|
+| 1 | menor | D020 decía «sale `px_day_sheet` en `shWeek`» y la v7.60 no tiene ni uno ni otro (llega con P34) | Aviso D021 que lo corrige; nota en `O/NOTAS.md` sobre la fila `px_day_sheet` |
+| 2 | menor | D020: «solo P25 toca Armá tu plan» era corto (también P31 y P35) | D021 |
+| 3 | menor | El check de `q-func` es estrecho (dos palabras; no ve otra redacción, un hueco, un cierre cambiado) | Dicho en NOTAS; lo cubre `q-igual`. No se amplió |
+| 4 | menor | Fila O10 decía 3:27 p. m. y el resto 3:26 p. m. | Corregido a 3:26. La A de `dis-o10-pordia-numero` sigue siendo un supuesto (su nota «poner 1376 no?» sin aclarar) |
+| 5 | menor | `400daf3` junta varios cambios (Q, libro de Q7, A024 en D020, avisos vistos) | Aceptado, no se reescribe la historia; desde ahora un commit por cambio |
+| 6 | menor | MEMORIA-CORTA decía «con revisiones» sin anotar esta | Esta sección |
+
+Salidas de las medidas sobre esta Q: `salidas/tras-por-dia/` (`q-func` 48 de 48, `q-igual` 520/56/56 y 288/4 con sabotaje, `probar_Q.py` 91 de 91). El revisor no las volvió a correr; las leyó.
+
