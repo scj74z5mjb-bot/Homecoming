@@ -26,4 +26,27 @@ Revisó un agente aparte (modelo grande, con el texto íntegro de `.claude/agent
 - **Sigue sin comprobarse:** iPhone, Safari de iOS, WebKit (no hay en este contenedor), visor de claude.ai, `syncJoin` con un servidor real.
 
 ## Qué espera a Wil (de esta revisión)
-Tanda 1, en el kanban («Te toca»): `dis-q-consejo`, `dis-q-quincena`, `dis-q-anota-pega`, `dis-q-pro-dos-veces`. Tanda 2, lista en `tarjetas/tanda-2.json` (se pone cuando conteste la 1): `dis-q-arranque`, `dis-q-otro-telefono`, `dis-q-comas-al-escribir`. No se pregunta `pf_seal_alt` (el inglés de la caja de paso): se va con el sello.
+Tanda 1, en el kanban («Te toca»): `dis-q-consejo`, `dis-q-quincena`, `dis-q-anota-pega`, `dis-q-pro-dos-veces`. Tanda 2 (ver «Revisión 2»): `dis-o10-menos-texto` y `dis-q-comas-al-escribir`. No se pregunta `pf_seal_alt` (el inglés de la caja de paso): se va con el sello.
+
+---
+
+# Revisión 2 · 13 oct, tarde (consejo fuera de Tu plata, medidas, libro, tarjetas)
+
+Revisor independiente: modelo grande, esfuerzo high (escrito en la llamada, regla T037). Revisó el cambio de `ee4ada7e` (sin WEBP) / `fc7c6cb7` (con WEBP), las medidas tocadas, el libro, `.claude/settings.json` y la tanda 2. **Veredicto: se puede entregar diciendo lo que sigue.** Sin comprobar en iPhone, Safari de iOS, WebKit ni el visor de claude.ai (solo Chromium); no pudo leer las respuestas del kanban (no tiene esa herramienta).
+
+Lo que dio bien: el consejo sale de Tu plata con el PRO prendido y queda uno solo en Hoy (4 ejemplos × 4 pestañas × es y en; 0 dentro de las 5 hojas); `q-func` 47 de 47 y su check nuevo falla también con el sabotaje contrario (`pfNoTip=()=>true`); `q-igual` detecta dos diferencias reales inventadas en copias (consejo movido al final de Tu plata: 140 distintas; botón «Usar» del ahorro quitado: 140 distintas), o sea que la normalización no esconde lo que importa; `preparar_base.sh` desde cero da los md5 nuevos.
+
+| # | Gravedad | Hallazgo | Qué se hizo |
+|---|---|---|---|
+| 1 | media | El aviso D019 que el libro cita no existía | Escrito (para App y Tablero) en `docs/avisos.md` |
+| 2 | media | La tarjeta Q7 decía que la Q muestra comas al abrir; el sueldo de la hoja del ingreso sale sin coma ya al abrir (viene de la O) | Tarjeta corregida |
+| 3 | menor | Tarjeta «menos texto»: la frase de arriba tiene 17 palabras, no 15; «es el que aprobaste» sin fuente | Corregido: 17, y «es el texto de la maqueta O con tu hoja A» |
+| 4 | menor | Q5 (arranque) y Q6 (otro teléfono) no las pidió Wilmer; Q6 está fuera de la beta | Sacadas de la tanda 2. Q5 sigue como propuesta (arranca apagado); Q6 va en D019 como «fuera de la beta» |
+| 5 | menor | `ARRANQUE-CHAT-NUEVO.md` paso 6 seguía diciendo que el esfuerzo sale por `effortLevel` | Corregido |
+| 6 | menor | En «La O, tal cual» el consejo sale en Hoy y en Tu plata el mismo día; el nombre del modo engaña | No se cambia: está dicho en Q1. Va a Wilmer en la respuesta del hilo |
+| 7 | menor | El commit `d405337` decía «medidas al día» con `q-igual` en rojo (arreglado en `4d407c5`); las salidas de `ee4ada7e` solo estaban en el scratchpad | Salidas en `salidas/tras-consejo/`; error en ESTADO punto 29 |
+| 8 | menor | Referencias viejas: md5 en NOTAS, REVISION, ESTADO y MEMORIA-CORTA; «otras 3» tarjetas; D018 decía que O10 no tenía respuesta | Actualizadas |
+| 9 | dudoso | O10 dice «se le preguntó en el hilo» y no se le había preguntado | Libro corregido; se le pregunta en la respuesta del hilo |
+
+Números sobre la Q `ee4ada7e` (salidas en `salidas/tras-consejo/`): `q-func` 47 de 47 (sabotaje: 47 de 47 fallan); `q-igual` 520 de 520 y 56 de 56 iguales (sabotaje: 288 y 4 distintas); `q-montos` 44 de 44 (sabotaje falla); `q-pf6-mate` 36 de 36 (sabotaje falla); `q-hojaA` 9 de 9 (sabotaje: 9 de 9 fallan); `q-desbordes` 312 de 312 (sabotaje: 312 de 312 fallan); `q-alto` igual que antes; `q-humo` 964 estados, 0 malo; `pub/probar_Q.py` **91 de 91**, 6,03 MiB.
+Nota del revisor, sin cambio: `.claude/agents/revisor-entrega.md` sigue con `model: sonnet`; la llamada lo pasa por encima (regla T037).

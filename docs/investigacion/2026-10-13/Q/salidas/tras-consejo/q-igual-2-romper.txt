@@ -1,0 +1,16 @@
+parte 1 · romper (PRO encendido en Q): True | comparaciones OA contra Q con el PRO apagado: 520 | distintas: 288
+   sin clase es/light base/savings: distinto (189718 contra 190069 caracteres)
+   sin clase es/light base/hoja lo básico: distinto (281114 contra 281639 caracteres)
+   sin clase es/light base/hoja ingreso: distinto (190682 contra 191033 caracteres)
+   sin clase es/light base/hoja por día: distinto (281481 contra 281832 caracteres)
+   sin clase es/light base/hoja pagos del mes: distinto (294480 contra 294831 caracteres)
+   sin clase es/light cards/savings: distinto (189463 contra 189814 caracteres)
+   sin clase es/light cards/hoja lo básico: distinto (280859 contra 281384 caracteres)
+   sin clase es/light cards/hoja ingreso: distinto (190427 contra 190778 caracteres)
+   lo que se saca de Q existe donde se dice: {'consejo en Hoy': '56 de 56', 'consejo en Tu plata de la O (pp-door; sale)': '28 de 28', 'fila en Tu plata (pp-door)': '28 de 28', 'puerta 11b en «Lo básico» (pp-door; con «No alcanza» la P no la ofrece)': '24 de 24'} | «Ya pagué» distinta de la OA: 56 de 56
+parte 2 · romper (sin ?q=fila): True | comparaciones PF (con lo elegido) contra Q?q=fila: 56 | distintas: 4
+   PF con lo elegido contra Q?q=fila es/light savings: distinto
+   PF con lo elegido contra Q?q=fila es/dark savings: distinto
+   PF con lo elegido contra Q?q=fila en/light savings: distinto
+   PF con lo elegido contra Q?q=fila en/dark savings: distinto
+OK

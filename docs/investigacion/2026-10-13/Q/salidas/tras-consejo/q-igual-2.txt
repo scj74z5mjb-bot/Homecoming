@@ -1,0 +1,4 @@
+parte 1 · romper (PRO encendido en Q): False | comparaciones OA contra Q con el PRO apagado: 520 | distintas: 0
+   lo que se saca de Q existe donde se dice: {'consejo en Hoy': '56 de 56', 'consejo en Tu plata de la O (pp-door; sale)': '28 de 28', 'fila en Tu plata (pp-door)': '28 de 28', 'puerta 11b en «Lo básico» (pp-door; con «No alcanza» la P no la ofrece)': '24 de 24'} | «Ya pagué» distinta de la OA: 56 de 56
+parte 2 · romper (sin ?q=fila): False | comparaciones PF (con lo elegido) contra Q?q=fila: 56 | distintas: 0
+OK

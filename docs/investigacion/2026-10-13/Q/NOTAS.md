@@ -1,5 +1,7 @@
 # Maqueta Q del PRO (paso 15) · 13 oct
 
+> **Actualización del 13 oct, tarde: la Q cambió otra vez, por la respuesta de Wilmer a `dis-q-consejo` (A): el consejo «¿Sabías que…?» sale de Tu plata también sin el PRO. Q vigente: `ee4ada7e` sin WEBP, `fc7c6cb7` con WEBP; segunda revisión en `REVISION.md` («Revisión 2»).** Los md5 de abajo son los de antes.
+>
 > **Actualización del 13 oct, 3 a. m. (hilo de Diseño del Project): revisada por un agente independiente; ver `REVISION.md`.** La Q cambió de md5: **`4632d553` sin WEBP, `87bcd233` con WEBP** (los botones de la hoja del PRO miden lo mismo a 320); el parche `index.html.patch` es el nuevo. Lo de abajo describe la Q de la primera entrega (`df4920b7`/`cb839747`) y sigue valiendo salvo: «nada commiteado» (está en git desde `9209d51`), «la revisión no se corrió» (se corrió), «43 de 43» (ahora 47; ver `REVISION.md`) y la frase de §3 sobre comas en la hoja del ingreso (la medida no medía eso; ya mide la quincena del PRO con coma, y el sueldo sin coma sigue siendo la duda 6).
 
 Encargo: `Q-brief.md` (esta carpeta). Una sola maqueta navegable con lo que eligió Wilmer en las tarjetas del PRO (libro: P1, PF1–PF6, PF-TXT, H1), sin selector de variantes (salvo el botón «Quincena como fila», §3.4 del encargo). **Nada publicado, nada commiteado.** No se tocó `app/`, `pruebas/`, `servidor/` ni el spec. La línea `const WEBP=` nunca se imprimió (solo `md5sum`, `wc -c` y `grep -n … | cut -d: -f1`). Ningún `.xlsx`. Sin `(?<` en el código de la maqueta ni en los guiones.

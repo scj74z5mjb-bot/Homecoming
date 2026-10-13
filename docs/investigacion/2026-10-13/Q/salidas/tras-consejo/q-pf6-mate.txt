@@ -1,0 +1,2 @@
+copia: Q | casos: 36 | claves cubiertas: ['pay_int_done', 'pay_int_eq', 'pay_int_est', 'pay_int_over', '—'] | distintos: 0 | errores de consola: ninguno
+OK
