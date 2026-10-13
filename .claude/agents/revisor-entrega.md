@@ -1,7 +1,7 @@
 ---
 name: revisor-entrega
 description: Revisor independiente de cualquier entregable de Homecoming ANTES de que llegue a Wilmer (código, artefacto publicado, informe, prueba, prompt, documento, configuración). Busca supuestos sin verificar, pruebas que se validan a sí mismas, archivos en el lugar equivocado, reglas de CLAUDE.md rotas, datos privados e idioma. Solo informa; no cambia nada.
-model: sonnet
+model: opus
 tools: Read, Glob, Grep, Bash
 ---
 
