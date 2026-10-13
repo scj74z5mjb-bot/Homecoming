@@ -22,6 +22,9 @@
 # se entera: «No pude actualizar los avisos de <rama> desde hace N min» cuando el último fetch bueno tiene más de
 # 30 minutos (o no hay ninguno anotado), y «<rama> no está bajada» si esa rama nunca se bajó. Con todo bien, calla.
 # La salida no pasa de unos 9 mil bytes (el tope de Claude Code es 10 mil caracteres): lo mide probar-avisos.sh.
+# Con HEAD separado (contenedor nuevo de la nube) y sin AVISOS_RAMA, el chat es el de la rama cuyo origin/<rama> está en
+# el mismo commit que HEAD o, si no, la única cuyo origin/<rama> lo contiene (sin red); si no es una sola, dice que la
+# rama está suelta y no adivina.
 # Nunca frena al chat: siempre sale con 0. En git solo escribe origin/<otra rama> (con sus objetos) y archivos
 # avisos-* dentro de .git. En un clon superficial baja con --depth=1, salvo que ya tenga ese commit: así nunca
 # acorta el historial de la rama propia; el de las otras ramas queda en su último commit.
@@ -53,14 +56,42 @@ chat_de() {   # chat_de RAMA: T, A, D o nada
     claude/investigacion-finerd) echo D ;;
   esac
 }
+# rama_suelta: con HEAD separado (un contenedor nuevo de la nube arranca así) dice cuál de las tres ramas es, sin red:
+# la única cuyo origin/<rama> está en el mismo commit que HEAD o, si ninguna, la única cuyo origin/<rama> lo contiene.
+# Si hay varias o ninguna no adivina: no imprime nada.
+rama_suelta() {
+  local id b ref hallada="" n=0
+  id=$(git rev-parse -q --verify HEAD 2>/dev/null) || return 0
+  for b in $RAMAS; do
+    [ "$(git rev-parse -q --verify "refs/remotes/$ORIGEN/$b" 2>/dev/null)" = "$id" ] && { hallada=$b; n=$((n+1)); }
+  done
+  if [ $n -eq 0 ]; then
+    for b in $RAMAS; do
+      ref="refs/remotes/$ORIGEN/$b"
+      git rev-parse -q --verify "$ref" >/dev/null 2>&1 || continue
+      git merge-base --is-ancestor "$id" "$ref" 2>/dev/null && { hallada=$b; n=$((n+1)); }
+    done
+  fi
+  [ $n -eq 1 ] && echo "$hallada"
+  return 0
+}
 cabeza=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
+suelta=0
+if [ -z "${AVISOS_RAMA:-}" ] && { [ "$cabeza" = "HEAD" ] || [ -z "$cabeza" ]; }; then
+  hallada=$(rama_suelta)
+  if [ -n "$hallada" ]; then cabeza=$hallada; else suelta=1; fi   # desde aquí `cabeza` se comporta como esa rama
+fi
 rama="${AVISOS_RAMA:-$cabeza}"
 letra=$(chat_de "$rama")
 case "$letra" in
   T) yo="Tablero"; propia="claude/tablero" ;;
   A) yo="App"; propia="claude/dreamy-faraday-wt46rh" ;;
   D) yo="Diseño"; propia="claude/investigacion-finerd" ;;
-  *) exit 0 ;;
+  *) if [ $suelta -eq 1 ]; then
+       echo "Avisos: la rama está suelta (HEAD separado) y no sé de qué chat sos. Corré git checkout <tu rama> o poné AVISOS_RAMA."
+       gd=$(git rev-parse --git-dir 2>/dev/null) && printf '%s %s\n' "$evento" "$(date '+%Y-%m-%d %H:%M:%S')" > "$gd/avisos-ultima-vez" 2>/dev/null
+     fi
+     exit 0 ;;
 esac
 # La copia de trabajo (docs/avisos.md y docs/avisos-vistos.txt sin commit) es de este chat solo si la rama
 # del repo es de este chat. Con AVISOS_RAMA de otro chat (para probar), no se lee.
