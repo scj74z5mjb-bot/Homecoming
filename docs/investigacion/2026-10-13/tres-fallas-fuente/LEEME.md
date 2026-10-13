@@ -26,6 +26,8 @@ En el iPhone la fuente es SF Pro, que no está aquí. Supuesto sin comprobar: SF
 - **`v758test` p20** (`ok_w7_d9_sin_reemplazar_pendiente`): no mide la app; lee el spec de la rama de trabajo (`/home/user/Homecoming/docs/HOMECOMING-v7-SPEC.md`, no el de la unión) y busca una frase del 8 oct que ya cambió. Falla igual con la v7.59.1. Ya había salido así al publicar la v7.59.1 («spec viejo en esa rama»). Arreglo: que la prueba lea el spec de la carpeta que prueba, o retirar p20 si el punto ya se cerró; lo decide quien lleva la prueba.
 
 ## Propuesta (versión aparte; la recomendada primero)
+
+**Superada por el spec** («Decidido el 12 oct (noche): arreglos por la letra», puntos 18 a 22): Wilmer eligió «B» (arreglar antes de subir la v7.60) y «A» para la etiqueta; lo construido está en `proto/v760` y difiere en dos cosas: la etiqueta solo achica el número a más de 340 px, y la fila del total de Tu plata también lleva los 6 px. Lo de abajo queda como historia.
 Va en la v7.61 o en una v7.60.1, como decida Tablero, con una prueba que corra con Inter (la de hoy) y otra con Liberation, y `revisor-iphone` antes de mostrar.
 
 1. **Sticker de diciembre:** a 340 px o menos, el espacio entre stickers baja de 12 a 8 px. La columna queda en 72.7 px y «December» cabe. Solo CSS; no cambia la letra.
