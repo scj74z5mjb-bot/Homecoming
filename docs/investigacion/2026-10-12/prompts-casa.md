@@ -36,7 +36,7 @@ STYLE for every image in this chat. Match the attached Homecoming art exactly:
 Style as above. No text, no brands, no people.
 Keep the house in Image 1 EXACTLY: same 3/4 view, roof, walls, barred windows (the big one glowing warm apricot), door, rocking chair, bush and agave. Only change: move the potted plant aside so the front door is completely clear.
 FORMAT: 1536×1024 PNG, edge to edge. House centred, about 60% of the width.
-ADD a Costa Rican street, in the same 3/4 view: light-blue sky, no clouds, no sun; a simpler neighbour house each side, cut by the image edge: light-blue walls, indigo zinc roof; curb, then a plain light-blue street, edge to edge, with one pothole right of centre; two off-white concrete power poles, sagging ink cables with three clear stretches for birds; an old bakery bicycle leaning still on the left neighbour's wall.
+ADD a Costa Rican street, in the same 3/4 view: light-blue sky, no clouds, no sun; a simpler neighbour house each side, cut by the image edge, each with a different wall colour: the LEFT one light-blue #DBE5F1 walls, the RIGHT one off-white #F6F1E7 walls, both with an indigo zinc roof; curb, then a plain light-blue street, edge to edge, with one pothole with rainwater right of centre; two off-white concrete power poles, a transformer on one pole, a coil of spare cable on the other, sagging ink cables with three clear stretches for birds; on the lower part of the nearest pole, a few small hand-painted graffiti marks drawn as plain flat shapes (a star, a spiral, a squiggle, a circle) in apricot, indigo and peach: not labels, no outlines around them, no letters or numbers; an old bakery bicycle leaning still on the left neighbour's wall.
 No cars, no animals, no birds.
 ```
 
@@ -47,7 +47,7 @@ Va después de elegir el mejor P1, porque usa «the scene you just made».
 ```
 Style as in my first message: ink outline #252B3A, flat palette colours, no gradients, no shadows. No text, no brands, no people.
 Now the SAME scene seen straight from the front: no 3/4 view, camera a little above the street, so sidewalk and street are horizontal bands. Our house from Image 1 faces us flat, front door exactly in the centre and completely clear (plant moved aside), no side wall visible. Keep every detail: roof, walls, barred windows (the big one glowing warm apricot), door, columns, plant pot, rocking chair, bush and agave.
-Everything else from the scene you just made, seen from the front: neighbours, curb, street with the pothole, poles, cables with three clear stretches, bicycle. Flat light-blue sky, no clouds, no sun.
+Everything else from the scene you just made, seen from the front: neighbours (keep their two different wall colours), curb, street with the pothole with rainwater, poles (a transformer on one pole, a coil of spare cable on the other, the graffiti marks on the nearest one), cables with three clear stretches, bicycle. Flat light-blue sky, no clouds, no sun.
 FORMAT: 1536×1024 landscape PNG, edge to edge. House about 60% of the width.
 ```
 
@@ -174,7 +174,7 @@ Scale: on the street of Image 1, about a third as long as the house front. No sh
 
 ```
 Style as in my first message: ink outline #252B3A, flat palette colours, no gradients, no shadows. No text, no brands, no people.
-Same green #00FF00 background. The same car as (A) in the image you just made, EXACTLY the same size, colours and line: it has just dropped its FRONT wheel into a pothole. Nose tipped down about 10 degrees, front wheel lower than the rear wheel, body jolted. Do NOT draw the pothole, the road or any shadow: only the car. FORMAT: 1536×1024 PNG.
+Same green #00FF00 background. The same car as (A) in the image you just made, EXACTLY the same size, colours and line: it has just dropped its FRONT wheel into a pothole. Nose tipped down about 10 degrees, front wheel lower than the rear wheel, body jolted. Two small light-blue splashes of rainwater jump from the front wheel. Do NOT draw the pothole, the road or any shadow: only the car. FORMAT: 1536×1024 PNG.
 ```
 
 ## P12. Hueco de la calle (de reserva, si el de la escena no sirve para tapar la rueda)
@@ -209,7 +209,11 @@ No text, no brands, no people. Same scene, EXACTLY identical, but with our house
 2. **Pasa a noche según la pregunta 4 y mide:** fondo más piezas igual a la escena, colores y línea. Cada prueba se ve fallar una vez.
 3. **Arma la maqueta** a 320, 360 y 390 px en un enlace aparte. A la app va solo con tu visto bueno, y después del spec (regla 1).
 
-## Preguntas para vos
+## Respuestas de Wil (13 oct, 4:30 p. m. CR)
+
+«1. El mismo, puede ser en bucle, que pase cada cierto tiempo · 2. De diferentes colores que combinen no? · 3. hagamos las dos, estoy de acuerdo · 4. convertirla · 5. si · 6. si de fijo que sí · 7. ponele unos stickers o grafittis al poste». Ya aplicado: P1 (vecino izquierdo celeste #DBE5F1, derecho crema #F6F1E7, techo índigo; transformador y rollo; hueco con agua; marcas de grafiti en el poste, sin letras), P2 (lo mismo) y el segundo P11 (salpicaduras). Sin P3 (la noche se convierte). Sin rejilla. «Grafiti» y no «sticker» porque P0 prohíbe contornos de sticker. De noche el vecino crema no se oscurece (nota para Wil). Pendiente: ¿capas P4–P6 para las dos vistas o solo la elegida?
+
+## Preguntas para vos (como se hicieron; contestadas arriba)
 
 1. **¿El carro que cae en el hueco es el mismo carrito que pasa de largo (2b)?** Recomiendo el mismo: es una pieza, con menos poses que tienen que calzar. Dijiste «otro carro», y no sé si es otro carro u otra pasada. Si es otro, en el primer P11 cambiá «A small boxy three-door hatchback from the early 1990s» por «A small old pickup truck from the 1990s», y «Body indigo #304DB5» por «Body apricot #F2A97E».
 2. **¿Vecinos en el mismo estilo, o más apagados?** Recomiendo el mismo estilo, más sencillos y con paredes celestes. «Apagados» pide grises, que están fuera de la paleta; el celeste se queda atrás de día y se oscurece de noche. Si los querés iguales de detallados, en el P1 cambiá «a simpler neighbour house each side, cut by the image edge: light-blue walls, indigo zinc roof» por «a neighbour house each side, cut by the image edge, as detailed as ours, off-white walls, indigo zinc roof». Ojo: el crema queda claro de noche.
