@@ -12,12 +12,13 @@ JS="closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<5;k++){c
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=os.environ['CHROME'])
-        for tag,lang,theme,w in [('es-390','es','light',390),('en-390','en','light',390),('es-320','es','light',320),('es-390-noche','es','dark',390)]:
-            ctx=await b.new_context(viewport={'width':w,'height':1000},locale='es-CR',service_workers='block',reduced_motion='reduce')
+        for tag,lang,theme,w in [('es-390','es','light',390),('es-320','es','light',320),('es-390-noche','es','dark',390)]:
+            ctx=await b.new_context(viewport={'width':w,'height':1000},locale='es-CR',color_scheme=theme if theme in ('dark','light') else 'light',service_workers='block',reduced_motion='reduce')
             pg=await ctx.new_page(); await pg.goto(APP); await pg.wait_for_timeout(400)
-            await pg.evaluate("(s)=>{S=s;save();tab='debts';render()}",st(lang,theme)); await pg.wait_for_timeout(300)
+            await pg.evaluate("(s)=>{S=s;save();applyTheme();tab='debts';render()}",st(lang,theme)); await pg.wait_for_timeout(300)
             await pg.evaluate(JS); await pg.wait_for_timeout(800)
             await pg.evaluate("()=>{[...document.querySelectorAll('body *')].forEach(e=>{const t=(e.innerText||'');if(e.children.length<=2&&(/^Logro nuevo/.test(t)||/Más abajo|More below/.test(t)&&t.length<20)){const r=e.closest('[role=status],.toast,#toast,.more-btn,button')||e;r.style.display='none';}});}")
+            await pg.wait_for_timeout(1200); await pg.evaluate("()=>{[...document.querySelectorAll('body *')].forEach(e=>{const t=(e.innerText||'');if(e.children.length<=2&&(/^Logro nuevo/.test(t)||/Más abajo|More below/.test(t)&&t.length<20)){const r=e.closest('[role=status],.toast,#toast,.more-btn,button')||e;r.style.display='none';}});}")
             await pg.screenshot(path=f'fotos-real/paso5-{tag}.png'); await ctx.close()
         await b.close()
 asyncio.run(main())

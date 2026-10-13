@@ -1,0 +1,49 @@
+{
+ "id": "app-p18-subir-v7601",
+ "chat": "App",
+ "columna": "te-toca",
+ "orden": 1,
+ "version": "v7.60.1",
+ "titulo": "Subir la v7.60.1 a beta-prueba (la línea que explica «Faltan de anotar»)",
+ "contexto": "La v7.60.1 es la v7.60 que ya viste, más la línea que elegiste (A) en el paso 5 de Armá tu plan: «Faltan de anotar: lo que debés y todavía no anotaste.» Solo sale cuando el plan empieza por «Faltan de anotar». No cambió nada más. Pruebas: 22 pruebas de Armá tu plan, pantallas y textos, con dos tipos de letra, dan 0 fallas; falta correr el resto (matemática, respaldo y otras) antes de subir, y si algo falla no subo. La prueba nueva falla con la v7.60 y con 3 versiones dañadas a propósito. Dos revisiones hechas por un agente aparte: la primera halló dos cosas en la prueba y el código, ya arregladas; la segunda, la de pantallas, no halló errores y dejó tres cosas de gusto que decidís vos: (1) «anotaste.» queda sola en el segundo renglón en el iPhone 14 y el Pro Max; (2) en el SE chico (320 px de ancho, 568 de alto), la píldora «Más abajo» tapa la línea un momento, hasta que bajás (foto 3); (3) «Faltan de anotar» se repite en dos renglones seguidos. El inglés de la línea («Still to write down: what you owe and haven't written down yet.») lo escribí yo y no lo has visto. Las fotos son la app real en Chromium, no tu iPhone ni su letra: eso lo ves vos en beta-prueba. Tu nota de las cajitas: mi recomendación es no hacerlo ya. El rediseño está para la v7.63 y la v7.64, y Diseño dice que ninguna maqueta toca el paso 5; la línea nueva es una frase y se reemplaza fácil. La v7.61 no está empezada. Subir la publica en el enlace de prueba que usás en tu iPhone.",
+ "pregunta": "¿Subo la v7.60.1 a beta-prueba?",
+ "opciones": [
+  {
+   "letra": "A",
+   "recomendada": true,
+   "texto": "Sí, subila como está. La mirás en tu iPhone y me decís si algo te molesta.",
+   "porque": "Las tres cosas son de gusto, no errores, y solo tu iPhone con su letra las confirma."
+  },
+  {
+   "letra": "B",
+   "texto": "Antes arreglá (1) y (2): la palabra sola y que «Más abajo» no tape la línea. Después la subís."
+  },
+  {
+   "letra": "C",
+   "texto": "Cambiá la línea a la versión corta, «Es lo que debés y todavía no anotaste.», y después la subís."
+  },
+  {
+   "letra": "D",
+   "texto": "Esperá: primero quiero ver otra cosa."
+  },
+  {
+   "letra": "E",
+   "texto": "Subila, y pedile a Diseño las cajitas del paso 5 para la v7.64."
+  }
+ ],
+ "fotos": [
+  {
+   "src": "/_blob/9202e64e13c938d55911ace10eeae48a",
+   "pie": "La v7.60.1 en Chromium a 390 px de ancho (como un iPhone 14), de día. Es la app, no una maqueta."
+  },
+  {
+   "src": "/_blob/a85a448192bb925ff1adafbba0c157ad",
+   "pie": "De noche, mismo ancho."
+  },
+  {
+   "src": "/_blob/3b19019d39f074e59c93c3305db890a0",
+   "pie": "En 320×568 (SE): «Más abajo» tapa la línea hasta que bajás, y la frase de arriba se parte."
+  }
+ ],
+ "fecha": "2026-10-13T23:16:00Z"
+}
