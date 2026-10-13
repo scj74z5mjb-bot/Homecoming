@@ -74,7 +74,7 @@ Los chats archivados publicaron 20 enlaces en total (lista en `get_session` de c
 
 En total, 14: 12 de Homecoming, la prueba de enlaces y «Cloud vs local».
 
-**Rutina vieja borrada (12 oct, ~6:10 p. m., con el sí de Wilmer):** «Tablero → prueba de aviso a otro chat» (`trig_011tMHCqRBsG1AayXvwgSHMK`), pausada, que le escribía a «Dudas de Claude Code». Comprobado después: borrar una rutina que escribe en un chat que ya existía no borra ese chat (`get_session` lo sigue dando, «idle»).
+**Rutina vieja borrada (12 oct, 6:03 p. m., con el sí de Wilmer):** «Tablero → prueba de aviso a otro chat» (`trig_011tMHCqRBsG1AayXvwgSHMK`), pausada, que le escribía a «Dudas de Claude Code». Comprobado después: borrar una rutina que escribe en un chat que ya existía no borra ese chat (`get_session` lo sigue dando, «idle»).
 
 Archivar se puede deshacer (`unarchive_session`). Según la herramienta, la conversación queda «read-only» (para leer) y se libera el contenedor: lo que no esté en git se puede perder. Al momento de archivar, `get_session` decía «disconnected» en todos, salvo la prueba de enlaces.
 
