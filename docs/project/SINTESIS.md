@@ -36,12 +36,12 @@ Los tres los escribieron agentes del modelo rápido. El chat Tablero los leyó e
 3. **El plan de Diseño** (`plan-maquetas-a-app.md`, P42) deja el PRO fuera de la beta. BETA-PRO lo metió («Entra»).
 4. **`docs/ESTADO.md` de App:** las secciones 1 a 10 son del 2 oct. Lo vigente es su encabezado, la memoria corta y el handoff.
 5. **El enlace `HnxC8zC8eRqSoAMxddMeC8`** está en el candado de Diseño. Diseño no sabe qué es. App lo identifica como la página de maquetas del presupuesto (`docs/investigacion/2026-09-29/presupuesto-donde-SINTESIS.md`).
-6. **El candado de enlaces** de App tiene 5 enlaces y el de Diseño 10. El kanban figura en uno y no en el otro.
+6. **El candado de enlaces** tiene 5 enlaces en App, 10 en Diseño y 11 en Tablero. El kanban solo está en el de Tablero.
 7. **Las decisiones del 13 oct sobre el project** no están en el libro todavía.
 8. **Preguntas a Wilmer:** el `ESTADO.md` de Diseño (§7) las manda por la ventanita. El libro (KB) las manda por tarjetas del kanban. Manda KB, pero Wilmer contesta por los dos lados.
 
 ## Probado para el project (13 oct)
-Una sesión de prueba que arrancó en `main`, igual que un hilo:
+Una sesión de nube normal que arrancó en `main`, como arrancaría un hilo:
 - leyó el `CLAUDE.md` viejo (del 28 set);
 - no tenía hooks de inicio ni los agentes revisores;
 - después de cambiarse a `claude/tablero`, el candado de `main` sí funcionó (bloqueó `git push --dry-run origin HEAD:main`);

@@ -146,3 +146,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - «¿Cómo trabaja cada hilo en su rama?» → «me gusta la 1, pero se pierde algo?» (la 1: las instrucciones mandan a cada hilo a su rama y `main` no se toca). Sin cerrar: Tablero lo prueba con una sesión que arranca desde `main` y le contesta.
 - «Modelos» → «Tu regla: el rápido construye, el grande revisa (Recomendada)»: conversación del project con el grande en high, hilos con el rápido, revisiones con el grande y la matemática en xhigh.
 - «El pegamento» → «Conviven una semana y después se jubilan (Recomendada)»: el latido se apaga dentro del project desde el día uno; avisos, `chats.md` y la noche siguen una semana; después se retiran con su sí. El kanban se queda.
+
+## 13 oct 2026, ~1:47 a. m. · las tres áreas al project, en paralelo (ventanita, chat Tablero)
+- Contexto: Tablero le recomendó un piloto (solo Tablero al project; App y Diseño el 20 oct) por el límite semanal en aviso y porque el project es beta.
+- Wilmer: «pero espera, si nos movemos a projects no puedo estar corriendo con los tres? se supone que si. o sea podemos moverlo todo no?»
+- Queda: sí, todo al project. Las tres áreas corren en paralelo, un hilo por área a la vez; cada hilo nuevo se le propone antes de abrirlo. Cada chat viejo se mueve («Move to project») cuando no tiene nada corriendo: Tablero primero; App al terminar la suite y la subida de la v7.60 o en un punto estable; Diseño al terminar la maqueta Q. Ningún chat viejo abre un chat nuevo por el latido: pasa al project. Reemplaza el piloto.
+- Opción 1 de las ramas («me gusta la 1, pero se pierde algo?», ~1:30 a. m.): Tablero contestó lo que se pierde (el `CLAUDE.md` vigente, los hooks de inicio y los agentes revisores al arrancar; cubierto con el primer paso de cada hilo) y siguió con la 1; Wilmer no la cambió.
