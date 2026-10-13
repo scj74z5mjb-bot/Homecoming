@@ -96,7 +96,7 @@
     },
     "tablero": {
       "choque": "",
-      "fecha": "2026-10-12T22:39:32Z"
+      "fecha": "2026-10-13T00:10:45Z"
     }
   },
   "respuestas": {
@@ -272,6 +272,296 @@
       "titulo": "Lo que cambió en el paso 5 (para ver)",
       "version": "v7.60"
     },
+    "dis-pro-pf1": {
+      "chat": "Diseño",
+      "codigo": "PF1",
+      "columna": "te-toca",
+      "contexto": "Dijiste el 12 oct: «no veo ni siquiera una opción que diga que esto activa el pro y que me salga el pop up o la ventana de pro». En las tres opciones, la entrada abre la misma hoja: «Presupuesto PRO», tres líneas de lo que trae, el precio en caja punteada («por definir») y dos botones iguales, «Activar el PRO» y «Ahora no». Nada viene marcado. Con el PRO encendido, la entrada dice «Activo» y la hoja trae «Apagar el PRO». Solo cambia dónde está la entrada. En la maqueta, «Activar el PRO» lo prende; cobrar espera al abogado. Ojo: el rótulo «Anotá lo que gastás» suena al hábito diario que dijiste que nadie va a tener («nadie va a tener el hábito de estarlo metiendo a diario»), y PF2 cambia a «Pegar lo del banco»; el texto nuevo se decide después. Lo decidió quien armó la maqueta: la puerta de «Lo básico» (11b, la que elegiste el 9 oct) sigue y abre esta misma hoja.",
+      "fecha": "2026-10-13T01:44:23Z",
+      "fotos": [
+        {
+          "pie": "Opciones A y B: la fila «Presupuesto PRO ›» en Ajustes, de día.",
+          "src": "/_blob/44d3dbb642c47a06c2243633ba9620df"
+        },
+        {
+          "pie": "Opciones A y C: la fila «Anotá lo que gastás · PRO ›» al final de Tu plata, de día.",
+          "src": "/_blob/665eccd2b73e2faf4151aa809d21b1a6"
+        },
+        {
+          "pie": "Las tres: la hoja que abre la entrada, de día.",
+          "src": "/_blob/738bbef13c7ed4580080d0ca47bb2f3f"
+        }
+      ],
+      "id": "dis-pro-pf1",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "Está donde se usa (Tu plata) y donde se busca un ajuste. B es la más limpia, pero hay que ir a buscarla a Ajustes. C no deja nada en Ajustes para apagarlo.",
+          "recomendada": true,
+          "texto": "Una fila «Presupuesto PRO ›» en Ajustes y otra al final de Tu plata: «Anotá lo que gastás · PRO ›»."
+        },
+        {
+          "letra": "B",
+          "texto": "Solo la fila «Presupuesto PRO ›» en Ajustes. Tu plata queda sin fila del PRO."
+        },
+        {
+          "letra": "C",
+          "texto": "Solo la fila al final de Tu plata: «Anotá lo que gastás · PRO ›». Ajustes queda sin fila del PRO."
+        }
+      ],
+      "orden": 20,
+      "pregunta": "¿Dónde va la entrada al PRO?",
+      "titulo": "Cómo se entra al PRO",
+      "version": "v7.70"
+    },
+    "dis-pro-pf2a": {
+      "chat": "Diseño",
+      "codigo": "PF2a",
+      "columna": "te-toca",
+      "contexto": "Dijiste el 12 oct: «eso de gasto de hoy se complica, por que nadie va a tener el hábito de estarlo metiendo a diario… como lo manejan otras apps». Por eso, en todas las opciones de PF2, el campo «Gasto de hoy» se quita y entra «Pegar lo del banco». En la maqueta pega un aviso inventado («SUPER EL EJEMPLO», ₡6,450). La hoja de después de pegar trae el comercio, el monto, la fecha y cuatro grupos para tocar; viene marcado el último grupo de ese comercio. Lo decidió quien armó la maqueta: los grupos son Comida, Pasajes o gasolina, Recibos y Gustitos (los nombres salen de la página del 9 oct); los tres primeros salen de lo básico, y Gustitos y «Sin grupo» salen de lo que te queda.",
+      "fecha": "2026-10-13T01:44:23Z",
+      "fotos": [
+        {
+          "pie": "Opción A: la hoja después de pegar un aviso, de día. Ya cuenta; el grupo viene marcado.",
+          "src": "/_blob/23f7d1c71a1eaf5c0f59883769449be9"
+        },
+        {
+          "pie": "Opción B: la misma hoja con «Después» y «Confirmar»; no cuenta hasta confirmar.",
+          "src": "/_blob/25f27ca982170578540598cd0b8b394a"
+        }
+      ],
+      "id": "dis-pro-pf2a",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "Con B, lo que no confirmás no cuenta y «Por semana» promete plata que ya gastaste. YNAB (lo liquidado) y PayShare (Apple Pay) lo hacen así. Ojo: un aviso pegado se parece más a un pendiente; PayShare lo cuenta igual.",
+          "recomendada": true,
+          "texto": "Cuenta de una: al pegar, el gasto ya cuenta; lo abierto es el grupo («Sin grupo» si no tocás)."
+        },
+        {
+          "letra": "B",
+          "texto": "Por confirmar (lo del 6 oct): queda en una lista y no cuenta hasta que tocás «Confirmar»; «Después» lo deja esperando."
+        }
+      ],
+      "orden": 22,
+      "pregunta": "¿Cuenta de una o espera tu toque?",
+      "titulo": "Al pegar un gasto: ¿cuenta o espera?",
+      "version": "v7.70"
+    },
+    "dis-pro-pf2b": {
+      "chat": "Diseño",
+      "codigo": "PF2b",
+      "columna": "te-toca",
+      "contexto": "Dijiste el 12 oct: «eso de gasto de hoy se complica, por que nadie va a tener el hábito de estarlo metiendo a diario… como lo manejan otras apps». Las tres usan «Cuenta de una» (2a, opción A) y el «Ejemplo del PRO» (lunes 5 oct). Lo decidió quien armó la maqueta: «esta semana» va del lunes a hoy (el lunes solo cuenta lo de hoy); Gustitos y «Sin grupo» restan de lo que te queda. La B pone dos “por semana” distintos en la misma pantalla; por eso no se recomienda. La C es idea nuestra, sin una app que lo haga así, y solo es maqueta: toca el motor de la app.",
+      "fecha": "2026-10-13T01:44:23Z",
+      "fotos": [
+        {
+          "pie": "Opción A: debajo de las cajitas, la línea de lo anotado, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos).",
+          "src": "/_blob/1f13d94f1942d8d640e43694931b405c"
+        },
+        {
+          "pie": "Opción B: la misma línea con una barra, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos). Por eso la barra sale llena y dice «Te quedan unos ₡0».",
+          "src": "/_blob/d7bbe88b7ebcb687fca9797db45434be"
+        },
+        {
+          "pie": "Opción C: el cuadre de la semana, después de contestar, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos).",
+          "src": "/_blob/f32badeb9bb1c245a8aad33ff1ab9816"
+        }
+      ],
+      "id": "dis-pro-pf2b",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "Una línea, sin juicio. La B necesita dos cifras de «por semana» y la C toca el motor.",
+          "recomendada": true,
+          "texto": "Una línea: debajo de las cajitas, «Esta semana anotaste ₡12,000» y «1 sin grupo». Tocarla abre la lista con «Cambiar» y «Quitar»."
+        },
+        {
+          "letra": "B",
+          "texto": "Barra de la semana: la misma cifra como barra delgada. Solo cuenta lo anotado. Cambiada y no recomendada: se mide contra lo que tocaba el lunes, no contra «Por semana»."
+        },
+        {
+          "letra": "C",
+          "texto": "Cuadre de la semana: una vez por semana, «¿Cuánto tenés hoy en la cuenta?» y la app dice cuánto gastaste. Idea nuestra; solo maqueta."
+        }
+      ],
+      "orden": 23,
+      "pregunta": "¿Cómo se ve lo gastado en Tu plata?",
+      "titulo": "Lo gastado, en Tu plata",
+      "version": "v7.70"
+    },
+    "dis-pro-pf2c": {
+      "chat": "Diseño",
+      "codigo": "PF2c",
+      "columna": "te-toca",
+      "contexto": "Dijiste el 12 oct: «Por que la idea de nosotros que nos va a diferenciar en CR es poder capturar todo lo de ApplePay y googlepay con lo que hace finerd». Dijiste también: «si es casi que imposible en este momento, lo podemos dejar en metas flexibles». Pegar lo del banco (el aviso o el mensaje que te llega) se puede construir en la app web sin servidor, pero no se ha probado con avisos reales de bancos ticos; si el texto no trae monto, hay que escribirlo a mano. Meta flexible: que llegue solo (atajo del iPhone, app nativa). Pegar no cambia lo que prometemos con el respaldo. Con servidor, el servidor ve comercio y monto, y eso cambia la promesa del respaldo («no la podemos abrir», 6j); en Android no sirve sin app nativa; depende del servidor y de tus pruebas en el iPhone. Es lo más parecido a finerd. La app nativa queda fuera de la beta; ni así es seguro: según PayShare, las automatizaciones de Apple no siempre corren.",
+      "fecha": "2026-10-13T01:44:23Z",
+      "id": "dis-pro-pf2c",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "Para la beta: se puede construir sin servidor y no cambia la promesa del respaldo. Ojo: no se ha probado con avisos reales de bancos ticos, y si el aviso no trae monto hay que escribirlo a mano. La B queda como meta flexible y la C, para después de la beta.",
+          "recomendada": true,
+          "texto": "Pegar. 1) Te llega el aviso del banco. 2) Lo copiás. 3) Lo pegás en Tu plata y, si querés, elegís el grupo. Se puede hacer sin servidor, pero no se ha probado con avisos reales de bancos ticos; si el texto no trae monto, lo escribís a mano. El efectivo, a mano. Entra en la beta."
+        },
+        {
+          "letra": "B",
+          "texto": "Con servidor (buzón). 1) Pagás con Apple Pay. 2) Un atajo del iPhone manda el pago a un buzón. 3) Homecoming lo baja y lo cuenta de una. El servidor ve comercio y monto. Meta flexible: la beta no depende de esto."
+        },
+        {
+          "letra": "C",
+          "texto": "App nativa. 1) Pagás con Apple Pay o Google Pay. 2) La app lo recibe sola. 3) Lo ves en la lista sin tocar nada. US$99 al año y una Mac para el iPhone; en Android, US$25 una vez. Después de la beta."
+        }
+      ],
+      "orden": 21,
+      "pregunta": "¿Cómo llega el gasto?",
+      "titulo": "Cómo llega lo gastado a la app",
+      "version": "v7.70"
+    },
+    "dis-pro-pf3": {
+      "chat": "Diseño",
+      "codigo": "PF3",
+      "columna": "te-toca",
+      "contexto": "Dijiste el 12 oct: «la tabla de por quincena está larga y confusa. rediseño aquí también». Las cuentas son las mismas de la maqueta P; solo cambia cómo se ven. En el ejemplo, del 1 al 15 entran ₡700,000 y del 16 al fin de mes ₡750,000. Las tres abren la misma hoja de detalle: entra, sale, queda. Ninguna usa rojo.",
+      "fecha": "2026-10-13T01:44:23Z",
+      "fotos": [
+        {
+          "pie": "Opción A: dos cajitas debajo de «Tu mes», de día.",
+          "src": "/_blob/e1bc9dfd2d3684d806451cb0faf63559"
+        },
+        {
+          "pie": "Opción B: la fila al final de «Tu mes», de día.",
+          "src": "/_blob/27d8de5b5bb63f4b1011b5cebc988d36"
+        },
+        {
+          "pie": "Opción C: la barra partida debajo de «Tu mes», de día. La barra de la primera quincena sale llena aunque queda −₡19,354.",
+          "src": "/_blob/6536b3b9d7a6aefe8db0fa4d0a3ce61f"
+        }
+      ],
+      "id": "dis-pro-pf3",
+      "opciones": [
+        {
+          "letra": "A",
+          "porque": "Son cajitas, como las del resto de la app que pediste, y dicen lo que queda sin abrir nada.",
+          "recomendada": true,
+          "texto": "Dos cajitas lado a lado, «Del 1 al 15» y «Del 16 al fin de mes», con lo que queda en grande; tocar abre el detalle. «Pasá ₡19,354 de la otra quincena.» en una línea debajo, solo si hace falta."
+        },
+        {
+          "letra": "B",
+          "texto": "Una fila dentro de «Tu mes»: «Por quincena · −₡19,354 y ₡60,646 ›». Abre la misma hoja de detalle."
+        },
+        {
+          "letra": "C",
+          "texto": "Una barra partida en dos: cada mitad es una quincena (pintado, lo que sale), con los montos en texto debajo, porque el color nunca va solo. Toda la tarjeta abre el detalle (eso lo agregó quien la armó)."
+        }
+      ],
+      "orden": 24,
+      "pregunta": "¿Cómo se ve «Por quincena»?",
+      "titulo": "Por quincena, más corta",
+      "version": "v7.70"
+    },
+    "dis-pro-pf4": {
+      "chat": "Diseño",
+      "codigo": "PF4",
+      "columna": "te-toca",
+      "contexto": "Dijiste el 12 oct: «no sé si hay que rediseñar tu plata la verdad. vamos bien pero esto de hoy me perdió un poco. hay tanta cosa en tu plata que creo que el sabías que, sobra». En las tres opciones se quita el consejo «¿Sabías que…?» de Tu plata. Altos medidos con el PRO y el «Ejemplo del PRO», a 390 × 844 con las áreas seguras del iPhone (47 px arriba y 34 abajo): la P que viste mide 3,767 px; A 2,916; B 2,725; C 1,909. Ojo: el ahorro de A no es solo el consejo. Sin el consejo, Tu plata de la P mide 3,570 px (−197). El resto de lo que baja A viene de cambiar «Gasto de hoy» por la línea de PF2 y la tabla de la quincena por las dos cajitas de PF3, que las tres usan y lo dicen. En B y C la quincena va como fila dentro de «Tu mes» (la forma de PF3 B) y abre el mismo detalle.",
+      "fecha": "2026-10-13T01:44:23Z",
+      "fotos": [
+        {
+          "pie": "Opción A: Tu plata entera, de día. 2,916 px.",
+          "src": "/_blob/452b70607d0c19cc56c2627fca5450a7"
+        },
+        {
+          "pie": "Opción B: Tu plata entera, de día. 2,725 px.",
+          "src": "/_blob/162a3f6ddb21e4270cfd2ce9e52c05e5"
+        },
+        {
+          "pie": "Opción C: Tu plata entera, de día. 1,909 px.",
+          "src": "/_blob/e9c39ecc06187070d5fddb5fc8b01784"
+        }
+      ],
+      "id": "dis-pro-pf4",
+      "opciones": [
+        {
+          "letra": "A",
+          "texto": "Se quita el consejo. Lo gastado (una línea) y la quincena (dos cajitas) quedan como en PF2 y PF3. Alto: 2,916 px (−851 contra la P que viste; el consejo solo son 197 de esos px)."
+        },
+        {
+          "letra": "B",
+          "porque": "Con lo medido a la vista: B le quita a A solo 191 px, pero junta lo del PRO en un solo lugar. Ojo: en B quedan juntas dos cifras de lo gastado con períodos distintos, «Esta semana anotaste ₡12,000» y «Gastaste ₡20,000» (del mes). C es la que de verdad acorta (816 px menos que B) y lo paga deshaciendo la tarjeta del ahorro de emergencia que aprobaste en 4b (9 oct).",
+          "recomendada": true,
+          "texto": "Se quita el consejo y lo del PRO va junto en «Tu mes»: las barras ahí, y lo gastado y la quincena como filas con «›» dentro de esa tarjeta. Alto: 2,725 px (−1,042 contra la P que viste)."
+        },
+        {
+          "letra": "C",
+          "texto": "B, y además «Ahorro de emergencia» y «Gastos del año» pasan a filas cortas con «›». Alto: 1,909 px (−1,858 contra la P que viste)."
+        }
+      ],
+      "orden": 25,
+      "pregunta": "¿Cómo queda Tu plata más corta?",
+      "titulo": "Tu plata más corta",
+      "version": "v7.70"
+    },
+    "dis-pro-pf6": {
+      "chat": "Diseño",
+      "codigo": "PF6",
+      "columna": "te-toca",
+      "contexto": "Dijiste el 12 oct: «Se llenan solas». Ya está decidido; así quedaría. Al escribir el monto, «Bajó la deuda» y «Horas a casa» se llenan solos, con el interés estimado de la v7.59 (saldo × tasa ÷ 1200; «Cambiar intereses o fecha» lo muestra y deja cambiarlo). En la captura, con ₡100,000 pagados, bajó la deuda ₡81,400 y son 10 h a casa. Las cuentas dan lo mismo que la v7.60 en 36 casos. Ojo: cuando el pago no alcanza ni para los intereses, las cajitas dicen ₡0 y la frase que lo explica («Este pago no alcanza…») queda escondida dentro de «Cambiar intereses o fecha». Propuesta: mostrarla a la vista. No es del PRO: sale aunque el PRO esté apagado. No es una pregunta: si querés cambiar algo, escribilo en la nota.",
+      "fecha": "2026-10-13T01:44:23Z",
+      "fotos": [
+        {
+          "pie": "«Ya pagué» con ₡100,000 escrito, de día: las cajitas ya muestran ₡81,400 y 10 h. La captura sale de una versión vieja de la app («₡100000» sin comas); en la app se ve con comas.",
+          "src": "/_blob/df85ad5d0aa7f70a05b991c8d4397f35"
+        }
+      ],
+      "id": "dis-pro-pf6",
+      "orden": 26,
+      "titulo": "«Ya pagué»: las cajitas se llenan solas"
+    },
+    "dis-pro-textos": {
+      "chat": "Diseño",
+      "codigo": "Textos",
+      "columna": "te-toca",
+      "contexto": "32 frases nuevas, en español / inglés. Lo que va entre llaves ({amount}, {n}, {week}, {a}, {b}) lo llena la app. Si elegís B, anotá cuáles no (con la frase en español). Activar el PRO / Turn on PRO · Apagar el PRO / Turn off PRO · Activo / On · Anotá lo que gastás / Log what you spend · PRO / PRO · Pegar lo del banco / Paste from your bank · Grupo / Group · Comida / Food · Pasajes o gasolina / Bus fares or gas · Recibos / Bills · Gustitos / Little treats · Sin grupo / No group · Ya cuenta. Si no elegís un grupo, queda sin grupo. / It already counts. If you don't pick a group, it stays without one. · No cuenta hasta que lo confirmés. / It doesn't count until you confirm it. · Después / Later · Esta semana anotaste {amount} / This week you logged {amount} · 1 sin grupo / 1 without a group · {n} sin grupo / {n} without a group · 1 por confirmar / 1 to confirm · {n} por confirmar / {n} to confirm · Esta semana / This week · Por confirmar / To confirm · Esta semana no anotaste nada. / You haven't logged anything this week. · Te quedan unos {amount} de {week} / About {amount} left of {week} · Te pasaste por {amount} de {week} / You went over {week} by {amount} · Cuadre de la semana / Weekly check · ¿Cuánto tenés hoy en la cuenta? / How much is in your account today? · Gastaste unos {amount} esta semana. / You spent about {amount} this week. · De eso, {amount} con detalle. / {amount} of that is itemized. · queda / left · {a} y {b} / {a} and {b} · queda {amount} / {amount} left",
+      "fecha": "2026-10-13T01:44:23Z",
+      "id": "dis-pro-textos",
+      "opciones": [
+        {
+          "letra": "A",
+          "texto": "Sí, todos."
+        },
+        {
+          "letra": "B",
+          "texto": "Todos menos los que anoto en la nota."
+        }
+      ],
+      "orden": 27,
+      "pregunta": "¿Aprobás estos textos?",
+      "titulo": "Los textos nuevos del PRO",
+      "version": "v7.70"
+    },
+    "dis-pro-textos-p": {
+      "chat": "Diseño",
+      "codigo": "Textos P",
+      "columna": "te-toca",
+      "contexto": "14 frases de la maqueta P que usan estas opciones y que nunca se aprobaron, en español / inglés. Lo que va entre llaves ({amount}) lo llena la app. Si elegís B, anotá cuáles no (con la frase en español). Ojo: la segunda frase repite «Anotá lo que gastás», que PF2 cambia a «Pegar lo del banco». Presupuesto PRO / PRO budget · Anotá lo que gastás y mirá cuánto te queda por semana. / Log what you spend and see what's left per week. · Tu mes en barras, grupo por grupo. / Your month in bars, group by group. · Si te pagan por quincena, lo de cada una. / If you're paid twice a month, each paycheck's share. · Precio en colones: por definir / Price in colones: to be decided · Ahora no / Not now · Por quincena / By paycheck · Del 1 al 15 / 1st to 15th · Del 16 al fin de mes / 16th to end of month · Entra / Comes in · Sale / Goes out · Queda / Left · Pasá {amount} de la otra quincena. / Move {amount} from your other paycheck. · Anotado: {amount} / Logged: {amount}",
+      "fecha": "2026-10-13T01:44:23Z",
+      "id": "dis-pro-textos-p",
+      "opciones": [
+        {
+          "letra": "A",
+          "texto": "Sí, todos."
+        },
+        {
+          "letra": "B",
+          "texto": "Todos menos los que anoto en la nota."
+        }
+      ],
+      "orden": 28,
+      "pregunta": "¿Aprobás estos textos?",
+      "titulo": "Los textos de la P que usa el PRO",
+      "version": "v7.70"
+    },
     "tab-buzon": {
       "chat": "Tablero",
       "columna": "construccion",
@@ -298,9 +588,9 @@
     },
     "tab-noche": {
       "chat": "Tablero",
-      "columna": "construccion",
-      "contexto": "Un chat nuevo cada noche a las 9:45 p. m. mira qué hizo cada chat, pone al día este tablero y archiva la noche anterior. La revisión encontró cosas que arreglar antes de programarla. Te aviso cuando corra la primera.",
-      "fecha": "2026-10-12T22:52:00Z",
+      "columna": "hecho",
+      "contexto": "Corre sola todos los días a las 9:45 p. m. La primera prueba salió bien: miró los tres chats, puso al día este tablero y dejó su diario. No trae las herramientas para archivar chats: la noche anterior la archiva el chat Tablero de día.",
+      "fecha": "2026-10-13T00:13:00Z",
       "id": "tab-noche",
       "orden": 10,
       "titulo": "La revisión de cada noche"
