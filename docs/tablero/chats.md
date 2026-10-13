@@ -99,3 +99,8 @@ Ya archivados antes: «PRUEBA 500k · pase real», «PRUEBA latido · nieto» y 
   - **Resuelto:** Wilmer dijo «A» y App lo pegó en el spec (3caaa1d; mapa: «Orden de versiones», 01). Falta que Diseño corrija su plan §2 (aviso T001).
 - **Dos páginas de preguntas** («Tu turno» de App y las de Diseño). Hoy no se pisan: la tanda 1 de «Tu turno» (`p0-prueba`, `p2-reglas-montos`) no está en el libro. El riesgo es que una pregunta salga en las dos.
 - **El candado de enlaces:** arreglado por Diseño (cfca0b0).
+
+## Pendiente: archivar la noche del 12 oct (13 oct, 2:48 a. m.)
+- **Chat:** la sesión de la noche del 12 oct, `session_01UEJdniw4jg4ocbrTXoEw2L` (rutina `trig_01Aa7SuNufivXN9YZ8jZTTyP`; ver el bloque «Noche» de `docs/MEMORIA-CORTA.md`).
+- **Cuándo:** no se archiva todavía. Se archiva después de la corrida de esta noche, la del 13 oct a las 9:45 p. m. (hora de Costa Rica), que es la que la reemplaza («que se cierre cuando el otro se genere, así me da chance de verlo»; Wilmer, 12 oct, arriba en «Lo que decidió Wilmer»).
+- **Cómo:** `get_session` primero (título «⚡ Homecoming · Tablero · noche», que no esté `working`) y después `archive_session`. La noche no puede archivarse sola.
