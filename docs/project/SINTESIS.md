@@ -66,7 +66,7 @@ Wilmer: «revises y repongas TODO lo que se pueda perder… guardar todo en git 
 | Las conversaciones de los chats viejos | archivar no las borra (se leen y se desarchivan) | no se borra ninguna; «Move to project» las lee sin cambiarlas |
 | Tus enlaces y artifacts | son de tu cuenta, no del chat (probado el 12 oct) | lista en `docs/tablero/chats.md` y en `docs/project/fuentes/` |
 | Lo que contestaste en «Lo que me preguntaste» | queda en tu teléfono, no en una base | **no recuperable desde aquí**: si te importa, mandá captura o contestalo otra vez en el kanban |
-| El entorno de nube de hoy (red, variables, script de inicio) | no está en git y yo no lo puedo leer | **no guardado**: antes de crear el entorno del project, copiá su configuración (captura) |
+| El entorno de nube de hoy (red, variables, script de inicio) | no está en git y yo no lo puedo leer | **no guardado**: antes de editar el entorno `Homecoming` para el project, copiá su configuración (captura) |
 | La memoria y las instrucciones del project | viven en el project | copia en `docs/project/INSTRUCCIONES.md` y `MEMORIA-INICIAL.md` |
 | Menores, que se aceptan como pérdida o se rehacen | viven en contenedores | la unión local de `beta-prueba` de App (3a2a69b, vieja: se rehace sobre `proto/v760`); marcas del latido y el WebKit instalado a mano (se rehacen solos o a mano); el texto de los artifacts publicados (son de tu cuenta; su fuente casi siempre está en git, no comprobado una por una) |
 | Los ids de los chats viejos | los necesitás para «Move to project» | `docs/tablero/chats.md` (App `session_011FXk8ZmSBUypSHA9Gcfxog`, Diseño `session_014AcDKKQMWpKcqXFL4Hof4R`, Tablero `session_01EMzhoXrGJRLJQvENfPNvKv`) |

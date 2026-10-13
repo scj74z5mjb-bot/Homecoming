@@ -1,4 +1,4 @@
-# El entorno de nube de hoy (copia para armar el del project)
+# El entorno de nube de hoy (copia de su configuración antes de editarlo para el project)
 
 Lo mandó Wilmer en captura, 13 oct 2026, 1:57 a. m. (paso 1 de `PASOS.md`). El entorno del project es este mismo, `Homecoming`, editado: se le agregan las dos variables del latido (no se crea uno nuevo; Wilmer, 13 oct, 2:09 a. m.; `PASOS.md`, paso 4).
 
@@ -12,7 +12,7 @@ PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD= python3 -m playwright install webkit || true
 python3 -m playwright install-deps webkit || true
 ```
 - **Environment variables:** vacío (lo gris de la captura es el texto de ejemplo).
-- **Entorno del project, además:**
+- **Se agregan al editarlo para el project:**
 ```
 LATIDO_ROJO=999999999
 LATIDO_AMARILLO=999999999
