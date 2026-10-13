@@ -121,3 +121,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Contexto (App, en el chat de App): achtest («Decembe|r with a plan» partida a 320 px), etiquetadtest (etiqueta a 375 px en inglés con ₡1,250,000) y rtest r05 (tres renglones de más a 320 px) fallan igual en la v7.59.1 publicada (d525276). Hipótesis de App, sin comprobar: la fuente del contenedor.
 - Pregunta: «Si al terminar las únicas en rojo son esas 3, ¿App sube la v7.60?». Opciones: sube y las 3 aparte (recomendada), no sube hasta arreglarlas, sube y no se tocan. Wilmer: «Sube; las 3 aparte (Recomendada)».
 - Queda: si la suite termina sin otra falla, App sube la v7.60 a `beta-prueba` (amplía p12 «A»: «si sale limpia» admite esas 3). Las 3 se arreglan en una versión aparte; Wilmer mira en su iPhone, en inglés, si «December with a plan» se parte. Cualquier falla nueva frena la subida.
+
+## 12 oct 2026, 9:12 p. m. · la v7.60 no sube todavía (dicho en App; aviso A017, leído en Tablero a las 11:02 p. m.)
+- Wilmer en App: «B, necesito que me expliques cómo se va a solucionar esto y qué problemas o limitaciones nos puedes traer. Porque mi decisión siempre va a ser que lo soluciones y pues que lo subas.»
+- Reemplaza lo de las 7:41 p. m. («Sube; las 3 aparte», T021, libro V760-SUBE): primero se arreglan las fallas por la letra del contenedor y después se sube. App le explica el plan y espera su visto bueno (A018).
