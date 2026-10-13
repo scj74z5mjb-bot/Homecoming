@@ -1,0 +1,10 @@
+{"caso": "ime-01", "motor": "chromium", "res": "PASA", "datos": {"tras_1234": {"v": "1,234", "c": 5, "n": 1234}, "tras_56": {"v": "123,456", "c": 7, "n": 123456}}}
+{"caso": "ime-02", "motor": "chromium", "res": "PASA", "datos": {"12.5": {"v": "12.5", "c": 4, "n": 12.5}, "1500.50": {"v": "1,500.50", "c": 8, "n": 1500.5}}}
+{"caso": "ime-03", "motor": "chromium", "res": "PASA", "datos": {"antes": {"v": "1,000", "c": 5, "n": 1000}, "despues": {"v": "15,678,000", "c": 6, "n": 15678000}}}
+{"caso": "ime-04", "motor": "chromium", "res": "PASA", "datos": {"v": "1,234", "c": 5, "n": 1234}}
+{"caso": "ime-06", "motor": "chromium", "res": "PASA", "datos": {"durante": "1234", "despues": {"v": "1,234", "c": 5, "n": 1234}}}
+{"caso": "ime-07", "motor": "chromium", "res": "PASA", "datos": {"antes_beforeinput_compositionend_input": {"v": "1,234", "n": 1234}, "compositionend_beforeinput_input": {"v": "1,234", "n": 1234}, "chromium_input_compositionend": {"v": "1,234", "n": 1234}}}
+{"caso": "ime-08", "motor": "chromium", "res": "PASA", "datos": {"bienvenida": {"v": "520,000", "c": 7, "n": 520000}, "borrador": 520000, "recargado": [2, "520,000"]}}
+{"caso": "ime-05", "motor": "chromium", "res": "PASA", "datos": {"escrito": {"v": "1,234,567", "c": 9, "n": 1234567}, "borrado": {"v": "123,456", "c": 7, "n": 123456}}}
+{"caso": "fill-01", "motor": "chromium", "res": "PASA", "datos": {"tecleado": {"v": "18,000", "c": 6, "n": 18000}, "insert_text_sobre_seleccion": {"v": "18,000", "c": 6, "n": 18000}, "fill": {"v": "18,000", "c": 6, "n": 18000}, "fill_otro": {"v": "1,250,000", "c": 9, "n": 1250000}, "pegado_con_puntos": {"v": "1,250,000", "c": 9, "n": 1250000}}}
+--- 9 corridas, 0 con problema: []

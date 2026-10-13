@@ -1,0 +1,60 @@
+{"motor": "chromium", "ancho": 390, "alto": 844, "tema": "light", "dedo": false, "info_paso": 2, "info_puerta": [195, 122.703125, 44, 844], "ok_hay_puerta": true, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": {"t": "today", "i": 3}, "titulo": "TU MES", "top": 15, "bottom": 36, "hb": 0, "vh": 844, "y": 462, "sy": 462}, "ok_tab_savings": true, "ok_tour_cerrado": true, "ok_candado_suelto": true, "ok_titulo_a_la_vista": true, "ok_paso_guardado": true, "info_atras": {"tab": "today", "tourI": -1, "pos": "static", "lk": false, "sheet": false, "y": 0}, "ok_atras_a_hoy": true, "errores": []}
+{"motor": "chromium", "ancho": 390, "alto": 844, "tema": "light", "dedo": true, "info_paso": 2, "info_puerta": [195, 122.703125, 44, 844], "ok_hay_puerta": true, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": {"t": "today", "i": 3}, "titulo": "TU MES", "top": 17, "bottom": 38, "hb": 0, "vh": 844, "y": 460, "sy": 460}, "ok_tab_savings": true, "ok_tour_cerrado": true, "ok_candado_suelto": true, "ok_titulo_a_la_vista": true, "ok_paso_guardado": true, "info_atras": {"tab": "today", "tourI": -1, "pos": "static", "lk": false, "sheet": false, "y": 0}, "ok_atras_a_hoy": true, "errores": []}
+{"motor": "chromium", "ancho": 390, "alto": 844, "tema": "dark", "dedo": false, "info_paso": 2, "info_puerta": [195, 122.703125, 44, 844], "ok_hay_puerta": true, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": {"t": "today", "i": 3}, "titulo": "TU MES", "top": 16, "bottom": 37, "hb": 0, "vh": 844, "y": 461, "sy": 461}, "ok_tab_savings": true, "ok_tour_cerrado": true, "ok_candado_suelto": true, "ok_titulo_a_la_vista": true, "ok_paso_guardado": true, "info_atras": {"tab": "today", "tourI": -1, "pos": "static", "lk": false, "sheet": false, "y": 0}, "ok_atras_a_hoy": true, "errores": []}
+{"motor": "chromium", "ancho": 390, "alto": 844, "tema": "dark", "dedo": true, "info_paso": 2, "info_puerta": [195, 122.703125, 44, 844], "ok_hay_puerta": true, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": {"t": "today", "i": 3}, "titulo": "TU MES", "top": 16, "bottom": 37, "hb": 0, "vh": 844, "y": 461, "sy": 461}, "ok_tab_savings": true, "ok_tour_cerrado": true, "ok_candado_suelto": true, "ok_titulo_a_la_vista": true, "ok_paso_guardado": true, "info_atras": {"tab": "today", "tourI": -1, "pos": "static", "lk": false, "sheet": false, "y": 0}, "ok_atras_a_hoy": true, "errores": []}
+{"motor": "chromium", "ancho": 360, "alto": 640, "tema": "light", "dedo": false, "info_paso": 2, "info_puerta": [180, 122.703125, 44, 640], "ok_hay_puerta": true, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": {"t": "today", "i": 3}, "titulo": "TU MES", "top": 17, "bottom": 38, "hb": 0, "vh": 640, "y": 460, "sy": 460}, "ok_tab_savings": true, "ok_tour_cerrado": true, "ok_candado_suelto": true, "ok_titulo_a_la_vista": true, "ok_paso_guardado": true, "info_atras": {"tab": "today", "tourI": -1, "pos": "static", "lk": false, "sheet": false, "y": 0}, "ok_atras_a_hoy": true, "errores": []}
+{"motor": "chromium", "ancho": 360, "alto": 640, "tema": "dark", "dedo": false, "info_paso": 2, "info_puerta": [180, 122.703125, 44, 640], "ok_hay_puerta": true, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": {"t": "today", "i": 3}, "titulo": "TU MES", "top": 17, "bottom": 38, "hb": 0, "vh": 640, "y": 460, "sy": 460}, "ok_tab_savings": true, "ok_tour_cerrado": true, "ok_candado_suelto": true, "ok_titulo_a_la_vista": true, "ok_paso_guardado": true, "info_atras": {"tab": "today", "tourI": -1, "pos": "static", "lk": false, "sheet": false, "y": 0}, "ok_atras_a_hoy": true, "errores": []}
+{"motor": "chromium", "ancho": 320, "alto": 568, "tema": "light", "dedo": false, "info_paso": 2, "info_puerta": [160, 147, 44, 568], "ok_hay_puerta": true, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": {"t": "today", "i": 3}, "titulo": "TU MES", "top": 17, "bottom": 38, "hb": 0, "vh": 568, "y": 533, "sy": 533}, "ok_tab_savings": true, "ok_tour_cerrado": true, "ok_candado_suelto": true, "ok_titulo_a_la_vista": true, "ok_paso_guardado": true, "info_atras": {"tab": "today", "tourI": -1, "pos": "static", "lk": false, "sheet": false, "y": 0}, "ok_atras_a_hoy": true, "errores": []}
+{"motor": "chromium", "ancho": 320, "alto": 568, "tema": "dark", "dedo": false, "info_paso": 2, "info_puerta": [160, 147, 44, 568], "ok_hay_puerta": true, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": {"t": "today", "i": 3}, "titulo": "TU MES", "top": 16, "bottom": 37, "hb": 0, "vh": 568, "y": 534, "sy": 534}, "ok_tab_savings": true, "ok_tour_cerrado": true, "ok_candado_suelto": true, "ok_titulo_a_la_vista": true, "ok_paso_guardado": true, "info_atras": {"tab": "today", "tourI": -1, "pos": "static", "lk": false, "sheet": false, "y": 0}, "ok_atras_a_hoy": true, "errores": []}
+{"motor": "webkit", "ancho": 390, "tema": "light", "excepcion": "BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                       "}
+{"motor": "webkit", "ancho": 390, "tema": "dark", "excepcion": "BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                       "}
+{"motor": "webkit", "ancho": 360, "tema": "light", "excepcion": "BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                       "}
+{"motor": "webkit", "ancho": 360, "tema": "dark", "excepcion": "BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                       "}
+{"motor": "webkit", "ancho": 320, "tema": "light", "excepcion": "BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                       "}
+{"motor": "webkit", "ancho": 320, "tema": "dark", "excepcion": "BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                       "}
+{"control": true, "motor": "chromium", "ancho": 390, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": null, "titulo": "TU MES", "top": 17, "bottom": 38, "hb": 0, "vh": 844, "y": 460, "sy": 460}, "errores": [], "ok_titulo_a_la_vista": true}
+{"control": true, "motor": "chromium", "ancho": 320, "info_estado": {"tab": "savings", "tourI": -1, "hidden": true, "sheet": false, "pos": "static", "bodyTop": "", "lk": false, "ts": null, "titulo": "TU MES", "top": 16, "bottom": 37, "hb": 0, "vh": 568, "y": 534, "sy": 534}, "errores": [], "ok_titulo_a_la_vista": true}
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/paso3test.py", line 114, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/paso3test.py", line 108, in main
+    r = await control(p, m, W, H); out.append(r); print(json.dumps(r, ensure_ascii=False))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/paso3test.py", line 82, in control
+    b = await (p.chromium.launch(executable_path=CHROME) if motor == 'chromium' else p.webkit.launch())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/playwright/async_api/_generated.py", line 16851, in launch
+    await self._impl_obj.launch(
+    ...<17 lines>...
+    )
+  File "/usr/local/lib/python3.13/dist-packages/playwright/_impl/_browser_type.py", line 101, in launch
+    await self._channel.send(
+        "launch", TimeoutSettings.launch_timeout, params
+    )
+  File "/usr/local/lib/python3.13/dist-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝

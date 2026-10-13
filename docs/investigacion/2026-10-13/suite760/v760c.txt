@@ -1,0 +1,5 @@
+{"caso": "sel-01", "motor": "chromium", "res": "PASA", "datos": {"todo+100000": "100,000", "todo+5000": "5,000", "todo+50": "50", "todo+10": "10", "todo+5": "5", "todo+2500": "2,500"}}
+{"caso": "sel-02", "motor": "chromium", "res": "PASA", "datos": {"v": "100,000", "c": 7, "n": 100000}}
+{"caso": "sel-03", "motor": "chromium", "res": "PASA", "datos": {"final+5000": "5,000", "inicio+5000": "5,000", "inicio+50": "50", "final+0": "0", "todo+tecleado 5000": "5,000", "final+tecleado 5000": "5,000", "final+.5": "0.5"}}
+{"caso": "ime-sel", "motor": "chromium", "res": "PASA", "datos": {"todo": "5,000", "None": "5,000", "inicio": "5,000"}}
+--- 4 corridas, 0 con problema: []

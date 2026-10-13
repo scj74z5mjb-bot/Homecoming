@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "A": "Es la más pequeña de las que anotaste: la ves en cero en 5 meses. Empezar por la más cara te ahorraría ₡45,478 de intereses, menos de una semana de tu trabajo.",
+ "B": "Es la que cobra más intereses de las que anotaste (36 % al año). Te ahorra ₡47,822 de intereses frente a empezar por la más pequeña.",
+ "D": "Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero en 4 meses. Empezar por la más cara te ahorraría ₡36,166 de intereses, menos de una semana de tu trabajo.",
+ "claves": {
+  "n": 15,
+  "same": true,
+  "ph": true,
+  "all": true
+ }
+}

@@ -1,0 +1,31 @@
+PASA      [chromium] d1-01 · Decidido 8 oct · 1 · Deudas con SOLO compras a cuotas (Ropa ₡60,000/₡20,000 + Tele ₡100,000/₡50,000): se esconde «Primero {name}…» (#planOrder); con l  (140 comprobaciones, 40s)
+            · PARA EL CIERRE (no falla): [es] hoja ¿Y si…? extra: «Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡50,000 a Tele.»
+            · PARA EL CIERRE (no falla): [en] hoja ¿Y si…? extra: «If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa and ₡50,000 to Tele.»
+PASA      [chromium] d1-02 · Decidido 8 oct · 1 (misma condición que cuoSolo: toda deuda CON SALDO es compra a cuotas) · una sola cuota, una tarjeta ya pagada + cuotas y el camino  (56 comprobaciones, 38s)
+            · PARA EL CIERRE (no falla): [es] Deudas con una sola cuota, #planOrder dice: «Celular queda en cero en unos 9 meses.»
+            · PARA EL CIERRE (no falla): [en] Deudas con una sola cuota, #planOrder dice: «Celular reaches zero in about 9 months.»
+PASA      [chromium] d1-03 · Decidido 8 oct · 1 · Armá tu plan (pasos 1, 3 y 5; el 2 y el 4 se saltan) con SOLO compras a cuotas, con pago ₡100,000 y ₡70,000: ninguna pantalla dic  (188 comprobaciones, 57s)
+            · PARA EL CIERRE (no falla): [es] Armá tu plan · paso 5: «Tele queda en cero en 2 meses (noviembre de 2026).»
+            · PARA EL CIERRE (no falla): [en] Armá tu plan · paso 5: «Tele reaches zero in 2 months (November 2026).»
+PASA      [chromium] d1-04 · Decidido 8 oct · 1 · Armá tu plan con una sola cuota, con una tarjeta ya pagada + cuotas y de una persona nueva (nada guardado) con una y con dos comp  (104 comprobaciones, 39s)
+            · PARA EL CIERRE (no falla): [es] Armá tu plan con una sola cuota · paso 5: «Celular queda en cero en 9 meses (junio de 2027).»
+            · PARA EL CIERRE (no falla): [en] Armá tu plan con una sola cuota · paso 5: «Celular reaches zero in 9 months (June 2027).»
+PASA      [chromium] d1-05 · Decidido 8 oct · 1 · la clave nueva plan_budget_min_cuo existe en español y en inglés con las frases exactas («Pagás <strong>{budget}</strong> al mes:  (5 comprobaciones, 1s)
+PASA      [chromium] d1-06 · Decidido 8 oct · 1 (regla de construcción: se lee cada frase de cada pantalla, también el recorrido de Deudas) · con SOLO compras a cuotas el recorrid  (28 comprobaciones, 24s)
+PASA      [chromium] d2-01 · Decidido 8 oct · 2 · Tu plan con un préstamo (o tarjeta) al 0 % y compras a cuotas dice exactamente «Primero {name}. Ninguna cobra intereses.» / «Firs  (74 comprobaciones, 66s)
+PASA      [chromium] d2-02 · Decidido 8 oct · 2 · la clave plan_cuo_zero del diccionario dice «Primero {name}. Ninguna cobra intereses.» / «First {name}. None charge interest.» (s  (3 comprobaciones, 1s)
+PASA      [chromium] d3-01 · Decidido 8 oct · 3 · cero a la izquierda: la póliza de «Ya pagué» de un préstamo (pIns) trae «0» y se teclea 5000: queda «5,000» (no «05,000»), tecla   (42 comprobaciones, 11s)
+PASA      [chromium] d3-02 · Decidido 8 oct · 3 · cero a la izquierda en los otros campos de monto que traen «0» (póliza de la deuda, «Cuánto pago al mes» con lo de más en 0, lo b  (48 comprobaciones, 31s)
+PASA      [chromium] r3-01 · Reglas de M · 3 (corregida) · Armá tu plan, cambiar la deuda ya anotada (wizFill llena con .value) con saldo $4,876.32 y pago mínimo $150.75: teclear   (40 comprobaciones, 15s)
+PASA      [chromium] r3-02 · Reglas de M · 3 (corregida) · lo mismo en colones: saldo ₡100,000.75 y pago mínimo ₡20,000.25 en Armá tu plan: un 5 al final no da «100,000,755»  (40 comprobaciones, 14s)
+PASA      [chromium] r3-03 · Reglas de M · 3 (corregida) · la hoja de la deuda con saldo $4,876.32 y pago mínimo $150.75: el 5 al final no entra; seleccionar todo y teclear «1,500  (38 comprobaciones, 10s)
+PASA      [chromium] r3-04 · Reglas de M · 3 (corregida) · la hoja de la deuda en colones con saldo ₡100,000.75 y pago mínimo ₡20,000.25: lo mismo  (38 comprobaciones, 10s)
+PASA      [chromium] r3-05 · Reglas de M · 3 (corregida, derivada de «cuando lo tocás (focusin)») · un campo con céntimos que la persona escribió a mano y vuelve a tocar: «1,500.5  (8 comprobaciones, 15s)
+PASA      [chromium] t1-01 · T1 · v760test.py m-02 no se cae con FileNotFoundError cuando app/presupuesto.html no existe (la rama beta-prueba lo quitó): lo salta y lo dice. Corre   (7 comprobaciones, 61s)
+PASA      [chromium] t1-02 · T1 (control, derivado de «que lo salte»: solo cuando no existe) · con app/presupuesto.html presente pero CAMBIADO, v760test.py m-02 sigue fallando por  (1 comprobaciones, 0s)
+            · PARA EL CIERRE (no falla): t1-02 omitido: la app probada no tiene presupuesto.html
+PASA      [chromium] t2-01 · T2 · pruebas/v760-LEEME.md y v760-CRITICA.md: una nota fechada (8 oct) dice que P8 b cambió a todas las monedas (9f72bc7) y lo que decían antes sigue   (7 comprobaciones, 0s)
+PASA      [chromium] t3-01 · Tarea · el caché sigue homecoming-v7.60 (v7.60 nunca se publicó; no se sube) · control: pasa con la base  (1 comprobaciones, 0s)
+PASA      [chromium] t3-02 · Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base  (1 comprobaciones, 0s)
+
+RESUMEN: {'PASA': 20} en 436s · app: /tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/../app
