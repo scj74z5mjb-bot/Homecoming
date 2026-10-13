@@ -4,6 +4,8 @@ contenedor y, aparte, con FONTCONFIG_FILE=$PWD/letra-angosta.conf; las dos tiene
       columna (±1 px: con Inter la fila del ahorro queda 0,8 px corta desde antes) a 320, 340, 341 y 390 px, en español y en inglés (punto 20; la medida la propuso la revisión del 13 oct:
       a ≤340 la fila del total quedaba 6 px corrida porque es .mn-tot, no .row-btn).
   t2  la fila del ahorro: «Apartá tu ahorro de emergencia» en 2 renglones como mucho a 320 (punto 20).
+  t3  el «−» de cada monto queda a 2 px o más del último carácter del nombre, a la misma altura, a 320, 330, 340, 341 y 390 px, es/en (corrección del punto 20,
+      13 oct, tarjeta app-p16 «A»: con 6 px entre columnas el signo, que cuelga 10,2 px, se montaba hasta 4 px sobre el nombre; en la v7.59.1 el mínimo es +4,3).
 Uso: CHROME=... python letratest.py [carpeta-de-la-app]   (usa assert; sin errores de consola)"""
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
@@ -15,11 +17,21 @@ MIDE = """(()=>{const o=document.getElementById('payOrder');if(!o)return null;
   const f=[...o.querySelectorAll('.row-btn')].find(r=>/^(Apartá tu ahorro de emergencia|Set aside your emergency savings)/.test(r.querySelector('.name').firstChild.textContent.trim()));
   let ren=null;if(f){const n=f.querySelector('.name').firstChild,r=document.createRange();r.selectNodeContents(n);ren=new Set([...r.getClientRects()].map(q=>Math.round(q.top))).size;}
   return {bordes:a,total:!!o.querySelector('.mn-tot'),renglones_ahorro:ren};})()"""
+# t3: distancia entre el borde izquierdo del «−» y el borde derecho del último carácter del nombre a esa altura (solo letras: los renglones, no la caja)
+SIGNO = """(()=>{const o=document.getElementById('payOrder');if(!o)return null;const out=[];
+  for(const nw of o.querySelectorAll('.row-btn .amt .nw')){const row=nw.closest('.row-btn'),nm=row.querySelector('.name');
+    const t=nw.firstChild;if(!t||t.textContent.charAt(0)!=='\u2212')continue;
+    const rr=document.createRange();rr.setStart(t,0);rr.setEnd(t,1);const m=rr.getBoundingClientRect();if(!m.width)continue;
+    let der=-1e9;const w=document.createTreeWalker(nm,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){if(!n.textContent.trim())continue;const q=document.createRange();q.selectNodeContents(n);
+      for(const c of q.getClientRects()){if(c.width&&c.bottom>m.top&&c.top<m.bottom&&c.right>der)der=c.right;}}
+    out.push({fila:nm.firstChild.textContent.trim().slice(0,22),aire:der<-1e8?null:Math.round((m.left-der)*10)/10});}
+  return out;})()"""
 async def main():
     R = {}; malos = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
-        for W in (320, 340, 341, 390):
+        for W in (320, 330, 340, 341, 390):
             for lang in ('es', 'en'):
                 ctx = await b.new_context(viewport={'width': W, 'height': 800}, locale='es-CR'); pg = await ctx.new_page(); errs = []
                 pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
@@ -29,6 +41,9 @@ async def main():
                 r = await pg.evaluate(MIDE); k = f'{W}-{lang}'; R[k] = r; R[k + '_errores'] = errs
                 ok1 = bool(r) and r['total'] and len(r['bordes']) >= 3 and max(r['bordes']) - min(r['bordes']) <= 1.0   # la fila del ahorro queda 0,8 px corta con Inter en todos los anchos, igual en la v7.59.1 (d525276): menos de un píxel, de antes
                 ok2 = W != 320 or lang != 'es' or (bool(r) and r['renglones_ahorro'] is not None and r['renglones_ahorro'] <= 2)
+                sg = await pg.evaluate(SIGNO); R[k + '_signo'] = sg
+                ok3 = bool(sg) and len(sg) >= 4 and all(x['aire'] is None or x['aire'] >= 2.0 for x in sg)
+                if not ok3: malos.append(k + ':t3_signo_pegado')
                 if not ok1: malos.append(k + ':t1_montos_en_columna')
                 if not ok2: malos.append(k + ':t2_ahorro_2_renglones')
                 if errs: malos.append(k + ':errores')
