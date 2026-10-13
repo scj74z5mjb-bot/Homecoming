@@ -50,3 +50,5 @@ Lo que dio bien: el consejo sale de Tu plata con el PRO prendido y queda uno sol
 
 Números sobre la Q `ee4ada7e` (salidas en `salidas/tras-consejo/`): `q-func` 47 de 47 (sabotaje: 47 de 47 fallan); `q-igual` 520 de 520 y 56 de 56 iguales (sabotaje: 288 y 4 distintas); `q-montos` 44 de 44 (sabotaje falla); `q-pf6-mate` 36 de 36 (sabotaje falla); `q-hojaA` 9 de 9 (sabotaje: 9 de 9 fallan); `q-desbordes` 312 de 312 (sabotaje: 312 de 312 fallan); `q-alto` igual que antes; `q-humo` 964 estados, 0 malo; `pub/probar_Q.py` **91 de 91**, 6,03 MiB.
 Nota del revisor, sin cambio: `.claude/agents/revisor-entrega.md` sigue con `model: sonnet`; la llamada lo pasa por encima (regla T037).
+
+Llamada del revisor (Revisión 2): agente `revisor-entrega`, modelo grande (`opus`), esfuerzo `high`, escritos en la llamada; lanzada 2026-10-13 19:44:19Z, terminó ~20:03Z; tool_use id `toolu_012xT71RESr3eYF6cAmj63SJ`. Regla (coordinación, 13 oct): todo informe de revisión lleva hora UTC, id de la llamada, modelo y esfuerzo.
