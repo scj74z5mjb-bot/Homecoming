@@ -188,3 +188,10 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Queda decidido: el camino 1. Cada vez que un hilo lanza un revisor, la llamada pasa el modelo grande y un esfuerzo explícito (high; xhigh si es la matemática o algo sumamente sensible), y la directora mira esa llamada en el registro del hilo antes de que la revisión le llegue a Wilmer; si falta o está mal, la devuelve. El candado automático queda en reserva. Descartados: avisarle cada vez y dejarlo así.
 - Contexto: no hay regla que escribir; sigue la de escribir sus decisiones en git el mismo día.
 - Hecho en Tablero: la regla en `docs/project/INSTRUCCIONES.md`, «Revisión independiente». Las instrucciones vivas las puso al día la conversación. No comprobado: con qué esfuerzo corre un agente si no se le pasa, ni que un hook de rama cargue en un hilo.
+
+## 13 oct 2026, 2:15 p. m. (CR; 20:15Z) · el revisor de entregas corre con el modelo grande (conversación del project)
+- Contexto: la conversación del project le pidió confirmar que el modelo rápido construye y lee, y que el grande revisa lo del rápido, antes de cambiar el agente `revisor-entrega`, que estaba fijo en el rápido.
+- Wilmer (20:15:23Z, hora del mensaje en el registro): «pero espera, yo doy el si, si me confirmas de nuevo que SONNET el pequeño va a hacer la construcción y leer y lo complejo y que necesita esta accurate y revisar lo de sonnet, va con OPUS.» (La conversación se lo confirmó y él dio el sí.)
+- Queda decidido: en `.claude/agents/revisor-entrega.md`, `model: sonnet` pasa a `model: opus` (commit `e3ed026`, rama Tablero). `revisor-iphone.md` no tiene línea `model`, así que no se tocó: hereda el modelo del que lo lanza.
+- Se mantiene la regla de las 12:49 p. m.: la llamada que lanza el revisor también pasa el modelo y un esfuerzo explícito.
+- No comprobado: que un hilo del project cargue los agentes de la rama (ver SINTESIS, «Probado para el project»). App (`56923b5`) y Diseño (`f2f155b`) ya lo hicieron en su rama.
