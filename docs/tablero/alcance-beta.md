@@ -38,6 +38,7 @@
    - **La bienvenida viva:** la casa con vecinos, cables, el carrito y el zaguate (T1, T1b, W14 a W16). Obligatoria. Espera tu arte.
    - **El PRO** (Wilmer: «Entra»; libro BETA-PRO): anotar lo que gastás y ver cuánto te queda con eso. Se rediseña: libro P1 y PF1 a PF6 (PF5 y PF6 ya contestadas). La pregunta más grande es cómo se anotan los gastos (PF2). Cambia la matemática del PRO (spec 6k) y lo decidido el 6 oct («sin el presupuesto PRO»).
    - **4 stickers nuevos de Astra:** 09 PRIMER AHORRO, 13 PLATA EXTRA, 15 8 HORAS y 16 1 SEMANA.
+   - **El sello «PRO» dorado** (libro PF1, pf1b **A**, 13 oct): arte de ChatGPT o Astra, solo en la fila de Tu plata y arriba de la hoja del PRO (mapa, paso 29). Hasta que llegue, la maqueta Q lleva una caja punteada.
 5. **Pulido** (12 oct):
    - cada pantalla vista por vos en tu iPhone, de día y de noche;
    - ningún texto en español sin tu visto bueno;
@@ -57,7 +58,7 @@
 - **Cobrar:** nada antes del abogado.
 
 ## Lo que esto necesita de Wilmer (no es construir)
-Lo lleva el mapa: `.scratch/rediseno-a-beta/map.md` y sus 28 pasos en `issues/`. Cada paso dice qué chat te lo pregunta y qué versión frena. Ahí está cada fila abierta del libro, lo contestado que todavía te pide algo (según la lectura de Tablero de la columna «Qué sigue»), el arte y las tareas cortas. La prueba `cobertura.py` comprueba que cada código aparezca en algún paso; no comprueba que esté en el paso correcto. Aquí no se repite.
+Lo lleva el mapa: `.scratch/rediseno-a-beta/map.md` y sus 29 pasos en `issues/`. Cada paso dice qué chat te lo pregunta y qué versión frena. Ahí está cada fila abierta del libro, lo contestado que todavía te pide algo (según la lectura de Tablero de la columna «Qué sigue»), el arte y las tareas cortas. La prueba `cobertura.py` comprueba que cada código aparezca en algún paso; no comprueba que esté en el paso correcto. Aquí no se repite.
 
 ## Lo que hacen los otros chats (12 oct, 3 p. m.)
 - **App:** cierra la v7.60. Tu orden de versiones está aprobado («A») y pegado en el spec. App se pasó a un chat nuevo a las 2:50 p. m.

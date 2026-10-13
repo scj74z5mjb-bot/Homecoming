@@ -1,6 +1,6 @@
 # Mapa · del rediseño a la beta
 
-Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. 28 pasos.
+Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. Puesto al día otra vez el 13 oct, 1:30 p. m. (hora de Costa Rica), contra App 4f3662d, Diseño 8856d2d y el kanban de las 12:30 p. m. 29 pasos.
 
 ## Destination
 
@@ -17,6 +17,7 @@ Wilmer: «Rediseño y una vez listo, con todos los features que yo quiero, pasar
 - **Estado de cada paso** (vocabulario del tracker): sin línea `Status` = abierto y libre; `Status: claimed` = un chat ya lo trabaja; `Status: resolved` = contestado (la respuesta va en `## Answer`). Un paso con `Blocked by` solo está libre cuando todos los que nombra están `resolved`.
 - **Avisos entre chats** (regla de Wilmer, 12 oct: «necesito que se hablen entre sí»): cada chat escribe en `docs/avisos.md` de su rama y lee los de las otras. Lo que un paso dice que un chat le avisa a otro va ahí.
 - **Dónde contesta Wilmer.** Hoy: «Tu turno en Homecoming» (App), el resumen del 12 oct y «Lo que me preguntaste» (Diseño), y la ventanita de cada chat. Wilmer pidió un kanban único para todo (12 oct, 1:15 p. m.); cuando exista, las preguntas de los pasos pasan a ser tarjetas ahí y App deja de publicar tandas en «Tu turno» (mensaje de App al Tablero, 12 oct). Lo arma Tablero.
+- **Estado de un paso al 13 oct, 1:30 p. m.:** 6 contestados (`resolved`: 01, 03, 10, 12, 14, 28), 2 con un chat encima (`claimed`: 04 y 15), 2 con avance parcial sin dueño (09: Wilmer dijo «los números siempre con comas»; 11: PM6 C18 contestada, C19 abierta) y 19 sin empezar.  El 28 cerró la decisión de publicar la O, no la publicación: sigue pendiente de Diseño.
 - **Pasadas de Wilmer:** cada versión se cierra con Wilmer mirándola en su iPhone en `beta-prueba`. Eso es parte de cada versión, no un paso.
 - **Skills:** grilling → `grilling` y `domain-modeling`; research → `.claude/skills/research/SKILL.md` (los hallazgos van en `.scratch/rediseno-a-beta/research/`); prototype → lo hace Diseño con maqueta.
 - **Con Wilmer:** preguntas en la ventanita, máximo 4, la recomendada primero; nunca contestar por él; prompts en el chat, listos para copiar; antes de cada tanda, revisar lo que hicieron App y Diseño (Wilmer, 12 oct).
@@ -35,7 +36,10 @@ Del trazado (12 oct, con Wilmer en Tablero; ya en el libro, ac97a0a):
 - El rediseño va antes de la beta: libro **PM1 «a»**.
 - El PRO entra: libro **BETA-PRO**. «¿Ya pagaste?» entra: **BETA-YAPAGASTE**. Los dólares, flexibles: **BETA-USD**. La bienvenida viva, obligatoria: **BETA-BV**. Cuatro stickers: **BETA-STK**. La letra del iPhone, después: **W12**.
 
-Pasos cerrados:
+Pasos cerrados (13 oct, 1:30 p. m.: 6 de 29; el cuadro de cada paso está en su archivo, en `Status`):
+- [¿Ya pagaste?](issues/03-ya-pagaste-que-dia.md): **A**, el día que te pagan (13 oct, 12:20 p. m., kanban; libro BETA-YAPAGASTE). Falta el spec (App).
+- [O10](issues/12-o10-cierre-de-o.md): **A** en las cinco tarjetas (13 oct, kanban; libro O10). F3 pasa a «Textos e ingreso» (11).
+- [PRO: página de opciones](issues/14-pro-pagina-de-opciones.md): contestada entera (12 y 13 oct, kanban; libro PF1 a PF6). Sigue la maqueta Q (15).
 - [Orden de versiones](issues/01-orden-de-versiones.md): Wilmer «A» (12 oct, chat App); en el spec de App (3caaa1d). v7.61 Tu plan … v7.74 U4.
 - [La O en su enlace](issues/28-publicar-la-o-cerrada.md): «solo ok, todavía no la pasés a mi enlace, hazlo cuando estés listo» (12 oct, 4:06 p. m., libro O-PUB). Diseño la pasa después del PRO, avisándole antes.
 - [Quién revisa el inglés](issues/10-quien-revisa-el-ingles.md): Marco, primo de Wilmer, después de una pasada con el modelo grande; una vez, al final (v7.74, antes del ensayo).

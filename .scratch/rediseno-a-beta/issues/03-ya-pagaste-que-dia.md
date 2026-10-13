@@ -2,6 +2,7 @@
 
 Nombre: ¿Ya pagaste?
 Type: grilling
+Status: resolved
 Blocked by: —
 Lo lleva: Diseño le pregunta a Wilmer; App lo pasa al spec (regla 1).
 Frena: v7.68, y si va antes o después de U5.
@@ -16,3 +17,7 @@ Frena: v7.68, y si va antes o después de U5.
 - La síntesis del servidor de finerd dice «el día que vence» (`docs/investigacion/2026-10-05/finerd/servidor/SINTESIS-servidor.md`, rama de Diseño). En la app, «día de pago» es el día que le pagan a la persona.
 - App, orden de versiones: si es el día que vence cada deuda, no depende de U5 y puede adelantarse. Si es el día que le pagan, hay que ver `payday:30` (hoy queda para después de la beta).
 - El pase de Diseño ya la tiene en su lista de lo que espera a Wilmer.
+
+## Answer
+
+13 oct, 12:20 p. m. (kanban, tarjeta `dis-yapagaste-dia`): **A**, sin nota: pregunta el día que te pagan, una sola vez con los pagos de ese mes. Las palabras y el costo están en el libro, fila BETA-YAPAGASTE. Falta: App lo pasa al spec antes del código (regla 1), y la bienvenida tendría que preguntar el día de pago (hoy pone el 30 sin preguntar) con texto nuevo que Wilmer aprueba.

@@ -18,3 +18,4 @@ Frena: la fecha de la beta (meta blanda: 31 oct).
 - **Créditos de Netlify: las fuentes se contradicen.** App (orden de versiones, citando `docs/investigacion/2026-10-06/beta5/p1-beta.md`): los deploys de rama (`beta-prueba`, `beta`) no cobran; cobra el tráfico; saldo de 107.5 de 300 el 6 oct; «no comprobado en Netlify». Diseño (`propuesta-spec-X1-tipo-de-cambio.md` §3): «cada subida de versión cuesta 15». La cuenta tiene que decir cuál vale, comprobado en Netlify.
 - Nunca un rango sin base (registro de errores, 3 oct).
 - Wilmer eligió la opción 1 el 12 oct: la fecha se propone con su cuenta.
+- 13 oct, 1:30 p. m.: este paso sigue sin dueño y sin cuenta. Wilmer pidió revisar el mapa; Tablero dio una lectura del 31 oct con lo que dicen el orden de versiones y las fechas de git, sin medir el tamaño de cada versión contra el código. Esa medida es lo que falta aquí (App). Sin ella, cualquier fecha es una estimación sin base.

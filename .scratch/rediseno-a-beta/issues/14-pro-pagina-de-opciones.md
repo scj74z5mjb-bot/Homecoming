@@ -2,7 +2,7 @@
 
 Nombre: PRO: página de opciones
 Type: prototype
-Status: claimed
+Status: resolved
 Blocked by: —
 Lo lleva: Diseño, con Wilmer.
 Frena: v7.70 PRO.
@@ -24,3 +24,7 @@ Frena: v7.70 PRO.
 - La parte de Atajos depende de «Pruebas de Atajos» (16).
 - S2 (lo gastado por semana en el PRO, S2a «con cajitas y menos texto») estaba en la maqueta P: entra en este rediseño.
 - Maqueta P, la versión que Wilmer no quiso: https://claude.ai/artifact/HAQonpgCrsLSvKrkt6cg1r.
+
+## Answer
+
+12 y 13 oct (kanban): PF1 **C**, PF2 **A A A**, PF3 **A**, PF4 **B**, textos **A** y **A**, PF6 con la frase a la vista; después pf1b **A** (sello «PRO» dorado de ChatGPT o Astra), pf2c-b **A** (cada gasto guarda de dónde vino) y pf4b **B** (el consejo siempre al final de Hoy). Sus palabras están en el libro, filas PF1 a PF6 y PF-TXT. La parte flexible de PF2 (captura sin tocar nada) sigue en «Pruebas de Atajos» (16).

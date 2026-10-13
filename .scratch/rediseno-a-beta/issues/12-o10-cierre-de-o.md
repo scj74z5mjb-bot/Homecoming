@@ -2,6 +2,7 @@
 
 Nombre: O10
 Type: grilling
+Status: resolved
 Blocked by: —
 Lo lleva: Diseño, con Wilmer.
 Frena: v7.65 Textos (los 14 «36 %») y v7.66 Tu mes («por día» contra el recibo), según el orden de versiones de App (spec 3caaa1d).
@@ -17,3 +18,7 @@ O10: ¿qué decide Wilmer de las dudas del cierre de la maqueta O («por día» 
 - La maqueta P lleva sus cuentas marcadas como dependientes de O10.
 - El cuarto sticker se cruza con PM15, en «Pantallas sin maqueta nueva» (27), que frena la v7.64. Las dos las lleva Diseño: conviene preguntarlas juntas.
 - F3 (pólizas y comisiones) es la misma pregunta que la segunda parte de PM6 (C19) en «Textos e ingreso» (11). Se pregunta una vez, allá.
+
+## Answer
+
+13 oct (kanban, 10:45 a. m. a 11:32 a. m., hora de Costa Rica): **A** en las cinco tarjetas `dis-o10-*` (número de «por día», 30 contra 19 días, inglés de «Por día», «36%» sin espacio, cuarto sticker). Sus palabras y la nota ambigua de «por día» están en el libro, fila O10. F3 (pólizas y comisiones) sigue en «Textos e ingreso» (11).
