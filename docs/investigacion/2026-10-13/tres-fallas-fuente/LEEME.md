@@ -21,6 +21,10 @@ En el iPhone la fuente es SF Pro, que no está aquí. Supuesto sin comprobar: SF
 2. **Etiqueta del recorrido, ₡1,250,000:** número 176.4 px (33.6 px de letra), etiqueta en inglés 115.3 px, margen 12 px, espacio 289 px a 375. Falta 14.7 px. A 390 px sobra 0.3 px; en español a 375 sobra 1.5 px. Con Liberation el número mide 155.2 px y sobra.
 3. **Fila del ahorro en Tu plata, 320 px:** la columna del nombre mide 129.8 px; «Apartá tu ahorro» mide 136.6 px (17 px, peso 700), así que se parte en «Apartá tu / ahorro de / emergencia». Falta 6.8 px. La fila mide 234 px: nombre 129.8, monto 72.9, flecha 7.3 y dos espacios de 12 px.
 
+## Dos fallas más de la suite (13 oct, después de escribir lo de arriba)
+- **`tuitest` u14** (`ok_a_abre_al_soltar`): primera vez en Deudas, con un dedo apoyado en la página, al soltarlo el consejo del recorrido no abre; abre solo a los 6 s (la parte b pasa). Con Inter falla 3 de 3 en la unión de la v7.60 y 3 de 3 en la v7.59.1 (d525276). Con Liberation Sans pasa 2 de 2 (abre a los 17 y 106 ms de soltar). Misma causa: la fuente cambia dónde cae el dedo o el largo de la página. En el iPhone se vería como «el consejo tarda 6 s en salir si tenía el dedo en la pantalla». No comprobado en iPhone. Falta averiguar el mecanismo exacto antes de proponer el arreglo.
+- **`v758test` p20** (`ok_w7_d9_sin_reemplazar_pendiente`): no mide la app; lee el spec de la rama de trabajo (`/home/user/Homecoming/docs/HOMECOMING-v7-SPEC.md`, no el de la unión) y busca una frase del 8 oct que ya cambió. Falla igual con la v7.59.1. Ya había salido así al publicar la v7.59.1 («spec viejo en esa rama»). Arreglo: que la prueba lea el spec de la carpeta que prueba, o retirar p20 si el punto ya se cerró; lo decide quien lleva la prueba.
+
 ## Propuesta (versión aparte; la recomendada primero)
 Va en la v7.61 o en una v7.60.1, como decida Tablero, con una prueba que corra con Inter (la de hoy) y otra con Liberation, y `revisor-iphone` antes de mostrar.
 
