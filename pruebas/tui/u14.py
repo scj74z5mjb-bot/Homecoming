@@ -14,6 +14,19 @@ from _tui import *
 EST = lambda: estado(tres_deudas(), tips={'today': True, 'debts': False, 'money': True, 'progress': True})
 
 
+# 12 oct (noche), spec punto 22 · el dedo se apoya donde no hay nada tocable: con una letra más ancha, (200, 420) caía sobre un botón,
+# el «dedo» lo tocaba al soltarse, se abría una hoja y el consejo esperaba (lo correcto). Se busca el punto en la página, de 420 px hacia abajo.
+NADA_TOCABLE = """(()=>{const toca=e=>!!e.closest('button,a,input,select,textarea,label,summary,[data-action],[role=button],[onclick]');
+  for(let y=420;y<=640;y+=10){const e=document.elementFromPoint(200,y);if(e&&!toca(e))return y;}return null;})()"""
+
+
+async def dedo_en_nada(pg, R, clave):
+    y = await pg.evaluate(NADA_TOCABLE)
+    R['ok_dedo_sin_nada_tocable_' + clave] = y is not None   # si no hay punto libre, la prueba falla en vez de tocar un botón
+    R['info_dedo_y_' + clave] = y
+    return y if y is not None else 420
+
+
 async def abre_en(pg, ms_max, paso=100):
     t0 = time.time()
     while (time.time() - t0) * 1000 < ms_max:
@@ -35,7 +48,8 @@ async def caso(nueva, motor):
     ctx, pg, errs = await nueva()
     await inyectar(pg, EST()); cs = await cdp(pg)
     await tocar(pg, '.tabs [data-tab=debts]', 0)
-    await cs.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': 200, 'y': 420}]})
+    y = await dedo_en_nada(pg, R, 'a')
+    await cs.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': 200, 'y': y}]})
     t = await abre_en(pg, 2500)
     R['a_abrio_con_dedo_ms'] = t
     R['ok_a_no_abre_con_el_dedo'] = t is None
@@ -48,7 +62,8 @@ async def caso(nueva, motor):
     ctx, pg, errs = await nueva()
     await inyectar(pg, EST()); cs = await cdp(pg)
     await tocar(pg, '.tabs [data-tab=debts]', 0); t0 = time.time()
-    await cs.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': 200, 'y': 420}]})
+    y = await dedo_en_nada(pg, R, 'b')
+    await cs.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': 200, 'y': y}]})
     t = await abre_en(pg, 8000)
     R['b_abrio_ms_desde_la_pestana'] = int((time.time() - t0) * 1000) if t is not None else None
     R['ok_b_abre_a_los_6_s'] = t is not None and 5500 <= R['b_abrio_ms_desde_la_pestana'] <= 7500
@@ -89,7 +104,8 @@ async def caso(nueva, motor):
         ctx, pg, errs = await nueva(app=app)
         await inyectar(pg, EST(), base=base, app=app); cs = await cdp(pg)
         await tocar(pg, '.tabs [data-tab=debts]', 0)
-        await cs.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': 200, 'y': 420}]})
+        y = await dedo_en_nada(pg, R, 'sw')
+        await cs.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': 200, 'y': y}]})
         R['ok_SW_APOYADO_false_abre_con_el_dedo'] = (await abre_en(pg, 2500)) is not None
         await cs.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
         R['errores_sw'] = errs; await ctx.close()
