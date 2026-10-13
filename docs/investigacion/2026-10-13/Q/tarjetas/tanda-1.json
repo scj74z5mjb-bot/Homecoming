@@ -1,0 +1,130 @@
+[
+ {
+  "id": "dis-q-consejo",
+  "chat": "Diseño",
+  "columna": "te-toca",
+  "orden": 20,
+  "codigo": "Q1",
+  "version": "Maqueta Q",
+  "fecha": "2026-10-13T10:20:00Z",
+  "titulo": "«¿Sabías que…?» sin el PRO: ¿una vez o dos?",
+  "contexto": "Elegiste que el consejo vaya siempre al final de Hoy. Con el PRO apagado, la maqueta lo dejó también en Tu plata, así que el mismo consejo sale dos veces el mismo día. Antes habías dicho que en Tu plata «el sabías que, sobra». La revisión lo marcó como choque con lo que elegiste.",
+  "pregunta": "¿Lo quitamos de Tu plata también sin el PRO?",
+  "opciones": [
+   {
+    "letra": "A",
+    "texto": "Sí. El consejo queda solo al final de Hoy.",
+    "recomendada": true,
+    "porque": "Es lo que elegiste, y no se ve dos veces."
+   },
+   {
+    "letra": "B",
+    "texto": "No. Sin el PRO sale en las dos pantallas."
+   }
+  ],
+  "fotos": [
+   {
+    "src": "/_blob/d0afb6c347d22c9e0c3d4abffbfbb1a8",
+    "pie": "Tu plata sin el PRO: el consejo está en medio."
+   },
+   {
+    "src": "/_blob/f5a7b42dc85b65dbf50cfac8ebcb3b2b",
+    "pie": "Hoy: el mismo consejo, al final."
+   }
+  ]
+ },
+ {
+  "id": "dis-q-quincena",
+  "chat": "Diseño",
+  "columna": "te-toca",
+  "orden": 21,
+  "codigo": "Q2",
+  "version": "Maqueta Q",
+  "fecha": "2026-10-13T10:20:00Z",
+  "titulo": "Por quincena: dos cajitas o una fila",
+  "contexto": "Elegiste las dos cajitas para la quincena (PF3 A) y, en otra tarjeta, que la quincena sea una fila dentro de «Tu mes» (PF4 B). Las dos no caben tal cual. La maqueta puso las cajitas dentro de «Tu mes» y deja ver la fila con un botón. Con la fila, Tu plata queda unos 130 px más corta.",
+  "pregunta": "¿Cuál se queda?",
+  "opciones": [
+   {
+    "letra": "A",
+    "texto": "Las dos cajitas dentro de «Tu mes».",
+    "recomendada": true,
+    "porque": "Se ven las dos quincenas sin tocar nada, que es lo que pediste primero."
+   },
+   {
+    "letra": "B",
+    "texto": "Una sola fila: «Por quincena», que abre el detalle."
+   }
+  ],
+  "fotos": [
+   {
+    "src": "/_blob/bdbc5a7d2880a85731861bc511973a9a",
+    "pie": "A · cajitas."
+   },
+   {
+    "src": "/_blob/72ee32833e3692a5697c165baaacf1dc",
+    "pie": "B · fila."
+   }
+  ]
+ },
+ {
+  "id": "dis-q-anota-pega",
+  "chat": "Diseño",
+  "columna": "te-toca",
+  "orden": 22,
+  "codigo": "Q3",
+  "version": "Maqueta Q",
+  "fecha": "2026-10-13T10:20:00Z",
+  "titulo": "El nombre de la fila del PRO en Tu plata",
+  "contexto": "Aprobaste «Anotá lo que gastás». Pero el PRO funciona pegando lo que llega del banco, y dijiste que nadie va a tener el hábito de anotar a diario. El texto dice un hábito que el PRO no pide.",
+  "pregunta": "¿Cómo se llama la fila?",
+  "opciones": [
+   {
+    "letra": "A",
+    "texto": "«Pegá lo que gastás». El inglés te lo muestro antes de ponerlo.",
+    "recomendada": true,
+    "porque": "Dice lo que de verdad hacés: pegar, no anotar a diario."
+   },
+   {
+    "letra": "B",
+    "texto": "Dejar «Anotá lo que gastás», como lo aprobaste."
+   }
+  ],
+  "fotos": [
+   {
+    "src": "/_blob/bec72645fb68b685762ae507fa84bd52",
+    "pie": "La fila hoy, con la caja punteada del sello."
+   }
+  ]
+ },
+ {
+  "id": "dis-q-pro-dos-veces",
+  "chat": "Diseño",
+  "columna": "te-toca",
+  "orden": 23,
+  "codigo": "Q4",
+  "version": "Maqueta Q",
+  "fecha": "2026-10-13T10:20:00Z",
+  "titulo": "«PRO» dos veces en la fila",
+  "contexto": "Con la caja del sello a la izquierda (cuando llegue, el sello dorado «PRO»), la palabra «PRO» a la derecha repite lo mismo. La aprobaste en los textos, así que no la toqué.",
+  "pregunta": "Cuando llegue el sello, ¿quitamos el «PRO» de la derecha?",
+  "opciones": [
+   {
+    "letra": "A",
+    "texto": "Sí. La fila queda con el sello y la flechita.",
+    "recomendada": true,
+    "porque": "Una cosa dicha una vez. El sello ya dice «PRO»."
+   },
+   {
+    "letra": "B",
+    "texto": "No. Se quedan los dos."
+   }
+  ],
+  "fotos": [
+   {
+    "src": "/_blob/bec72645fb68b685762ae507fa84bd52",
+    "pie": "La caja (será el sello) y «PRO» a la derecha."
+   }
+  ]
+ }
+]
