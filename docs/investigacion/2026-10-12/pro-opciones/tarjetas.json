@@ -25,20 +25,20 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:pf1-ajustes-dia.jpg",
+        "src": "/_blob/44d3dbb642c47a06c2243633ba9620df",
         "pie": "Opciones A y B: la fila «Presupuesto PRO ›» en Ajustes, de día."
       },
       {
-        "src": "PENDIENTE:pf1-plata-dia.jpg",
+        "src": "/_blob/665eccd2b73e2faf4151aa809d21b1a6",
         "pie": "Opciones A y C: la fila «Anotá lo que gastás · PRO ›» al final de Tu plata, de día."
       },
       {
-        "src": "PENDIENTE:pf1-hoja-dia.jpg",
+        "src": "/_blob/738bbef13c7ed4580080d0ca47bb2f3f",
         "pie": "Las tres: la hoja que abre la entrada, de día."
       }
     ],
     "codigo": "PF1",
-    "fecha": "2026-10-13T01:05:00Z",
+    "fecha": "2026-10-13T01:44:23Z",
     "version": "v7.70"
   },
   {
@@ -66,7 +66,7 @@
       }
     ],
     "codigo": "PF2c",
-    "fecha": "2026-10-13T01:05:00Z",
+    "fecha": "2026-10-13T01:44:23Z",
     "version": "v7.70"
   },
   {
@@ -91,16 +91,16 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:pf2a-a-dia.jpg",
+        "src": "/_blob/23f7d1c71a1eaf5c0f59883769449be9",
         "pie": "Opción A: la hoja después de pegar un aviso, de día. Ya cuenta; el grupo viene marcado."
       },
       {
-        "src": "PENDIENTE:pf2a-b-dia.jpg",
+        "src": "/_blob/25f27ca982170578540598cd0b8b394a",
         "pie": "Opción B: la misma hoja con «Después» y «Confirmar»; no cuenta hasta confirmar."
       }
     ],
     "codigo": "PF2a",
-    "fecha": "2026-10-13T01:05:00Z",
+    "fecha": "2026-10-13T01:44:23Z",
     "version": "v7.70"
   },
   {
@@ -129,20 +129,20 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:pf2b-1-dia.jpg",
+        "src": "/_blob/1f13d94f1942d8d640e43694931b405c",
         "pie": "Opción A: debajo de las cajitas, la línea de lo anotado, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos)."
       },
       {
-        "src": "PENDIENTE:pf2b-2-dia.jpg",
+        "src": "/_blob/d7bbe88b7ebcb687fca9797db45434be",
         "pie": "Opción B: la misma línea con una barra, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos). Por eso la barra sale llena y dice «Te quedan unos ₡0»."
       },
       {
-        "src": "PENDIENTE:pf2b-3-dia.jpg",
+        "src": "/_blob/f32badeb9bb1c245a8aad33ff1ab9816",
         "pie": "Opción C: el cuadre de la semana, después de contestar, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos)."
       }
     ],
     "codigo": "PF2b",
-    "fecha": "2026-10-13T01:05:00Z",
+    "fecha": "2026-10-13T01:44:23Z",
     "version": "v7.70"
   },
   {
@@ -171,20 +171,20 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:pf3-a-dia.jpg",
+        "src": "/_blob/e1bc9dfd2d3684d806451cb0faf63559",
         "pie": "Opción A: dos cajitas debajo de «Tu mes», de día."
       },
       {
-        "src": "PENDIENTE:pf3-b-dia.jpg",
+        "src": "/_blob/27d8de5b5bb63f4b1011b5cebc988d36",
         "pie": "Opción B: la fila al final de «Tu mes», de día."
       },
       {
-        "src": "PENDIENTE:pf3-c-dia.jpg",
+        "src": "/_blob/6536b3b9d7a6aefe8db0fa4d0a3ce61f",
         "pie": "Opción C: la barra partida debajo de «Tu mes», de día. La barra de la primera quincena sale llena aunque queda −₡19,354."
       }
     ],
     "codigo": "PF3",
-    "fecha": "2026-10-13T01:05:00Z",
+    "fecha": "2026-10-13T01:44:23Z",
     "version": "v7.70"
   },
   {
@@ -213,20 +213,20 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:pf4-a-dia.jpg",
+        "src": "/_blob/452b70607d0c19cc56c2627fca5450a7",
         "pie": "Opción A: Tu plata entera, de día. 2,916 px."
       },
       {
-        "src": "PENDIENTE:pf4-b-dia.jpg",
+        "src": "/_blob/162a3f6ddb21e4270cfd2ce9e52c05e5",
         "pie": "Opción B: Tu plata entera, de día. 2,725 px."
       },
       {
-        "src": "PENDIENTE:pf4-c-dia.jpg",
+        "src": "/_blob/e9c39ecc06187070d5fddb5fc8b01784",
         "pie": "Opción C: Tu plata entera, de día. 1,909 px."
       }
     ],
     "codigo": "PF4",
-    "fecha": "2026-10-13T01:05:00Z",
+    "fecha": "2026-10-13T01:44:23Z",
     "version": "v7.70"
   },
   {
@@ -238,12 +238,12 @@
     "contexto": "Dijiste el 12 oct: «Se llenan solas». Ya está decidido; así quedaría. Al escribir el monto, «Bajó la deuda» y «Horas a casa» se llenan solos, con el interés estimado de la v7.59 (saldo × tasa ÷ 1200; «Cambiar intereses o fecha» lo muestra y deja cambiarlo). En la captura, con ₡100,000 pagados, bajó la deuda ₡81,400 y son 10 h a casa. Las cuentas dan lo mismo que la v7.60 en 36 casos. Ojo: cuando el pago no alcanza ni para los intereses, las cajitas dicen ₡0 y la frase que lo explica («Este pago no alcanza…») queda escondida dentro de «Cambiar intereses o fecha». Propuesta: mostrarla a la vista. No es del PRO: sale aunque el PRO esté apagado. No es una pregunta: si querés cambiar algo, escribilo en la nota.",
     "fotos": [
       {
-        "src": "PENDIENTE:pf6-dia.jpg",
+        "src": "/_blob/df85ad5d0aa7f70a05b991c8d4397f35",
         "pie": "«Ya pagué» con ₡100,000 escrito, de día: las cajitas ya muestran ₡81,400 y 10 h. La captura sale de una versión vieja de la app («₡100000» sin comas); en la app se ve con comas."
       }
     ],
     "codigo": "PF6",
-    "fecha": "2026-10-13T01:05:00Z"
+    "fecha": "2026-10-13T01:44:23Z"
   },
   {
     "id": "dis-pro-textos",
@@ -264,7 +264,7 @@
       }
     ],
     "codigo": "Textos",
-    "fecha": "2026-10-13T01:05:00Z",
+    "fecha": "2026-10-13T01:44:23Z",
     "version": "v7.70"
   },
   {
@@ -286,7 +286,7 @@
       }
     ],
     "codigo": "Textos P",
-    "fecha": "2026-10-13T01:05:00Z",
+    "fecha": "2026-10-13T01:44:23Z",
     "version": "v7.70"
   }
 ]

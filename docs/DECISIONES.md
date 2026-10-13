@@ -7,7 +7,7 @@
 
 Estados: abierta · contestada · construida en maqueta · construida en la app · en pausa. «Construida en la app» quiere decir en el prototipo o en `beta-prueba` de la otra rama; en `main` solo está la v7.16. Estado de construcción: según el plan de 6l S y los cierres de la otra rama (prototipo y `beta-prueba`, no `main`); no lo verifiqué en el código.
 
-110 filas. Lo que no pude confirmar: si Wilmer contestó algo en el otro chat que no quedó escrito en esa rama; si lo «construido» está de verdad en el código; y qué contestó en la página de pendientes (guarda en su teléfono, no en el repo).
+111 filas. Lo que no pude confirmar: si Wilmer contestó algo en el otro chat que no quedó escrito en esa rama; si lo «construido» está de verdad en el código; y qué contestó en la página de pendientes (guarda en su teléfono, no en el repo).
 
 ## 1. Preguntas de hoy (maqueta O y demás), abiertas
 | Código | Pregunta | Estado | Respuesta de Wilmer | Fuente | Qué sigue |
@@ -174,6 +174,7 @@ Cada fila sale de un aviso del buzón (`docs/avisos.md` de la rama que lo escrib
 | DIR2 | ¿Cómo revisa Tablero y qué esperan los chats? | contestada | 12 oct, 4:14 p. m. (chat Tablero): «sí, la 1, dejala así». Tablero revisa los avisos cada vez que Wilmer le escribe y cada noche; los chats no esperan su respuesta. | aviso T011 | Antes de empezar algo: leer el mapa y los avisos de Tablero; si el paso es de otro chat, no empezarlo; avisar «para: Tablero» lo que se empieza y cualquier notificación. App hace lo mismo (A011). |
 | KB-APP | Respuestas de Wilmer a las tarjetas de App en el kanban (5:15–5:17 p. m.) | contestada | p10 sin letra, nota: «prefiero que diga lo que hace pero explicado sencillo en cajas, esto no estaba rediseñado ya? revisa» (Tablero lo lee como A y, desde la v7.64, en cajitas: LENGUAJE 18). Las demás, en el aviso T015 entero (`git show origin/claude/tablero:docs/avisos.md`). | aviso T015 | Las lee App con `query`; Diseño las tiene aquí para el libro. Aviso A013 (App, cómo las leyó): p10 «A» (¿Y si…? dice lo que pasa al anotarlo, en la v7.61; en cajitas desde la v7.64); p11 «A» (la matemática de la v7.61 la construye el grande); p12 «A» (subir la v7.60 a `beta-prueba` si la suite sale limpia; hoy tiene 3 pruebas en error); p13 «B» (App pone una tarjeta nueva que explique «Faltan de anotar»). |
 | ING | ¿Quién revisa el inglés y cuándo? (PM12 en parte) | contestada | 12 oct, 1:15–1:25 p. m. (chat Tablero): «alguien que conozco y aparte pongamos [un modelo]? decide»; «la persona del inglés es mi primo, dale con el pase, Marco se llama»; «Una vez, al final (Recomendado)». | aviso T004; mapa, paso 10 | Una pasada con el grande y después Marco, una vez, cuando la v7.74 esté lista y antes del ensayo. La caja de PM12 del resumen del 12 oct quedó vieja: si contesta ahí, vale esto. |
+| V760-SUBE | ¿Se sube la v7.60 a `beta-prueba` con 3 pruebas en error (achtest, etiquetadtest, rtest r05)? | contestada | 12 oct, 7:41 p. m. (Tablero, ventanita): «Sube; las 3 aparte (Recomendada)». | aviso T021 | App sube si la suite no trae otra falla (las 3, iguales que en la v7.59.1); las 3 van como arreglo aparte; en el informe, pedirle que mire en su iPhone, en inglés, si «December with a plan» se parte. |
 
 ## 7. Tareas de Wilmer de esta rama
 
