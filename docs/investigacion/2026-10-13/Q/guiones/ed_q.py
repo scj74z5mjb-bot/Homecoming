@@ -79,6 +79,8 @@ rep("#view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarj
     ".pf-qm{margin:12px 0 0}.pf-qm .pf-qeb{margin-top:0}\n"
     "/* las dos cajitas dentro de la tarjeta «Tu mes»: como las del ahorro dentro de su tarjeta (.px-fduo), con fondo y borde para que se vean */\n"
     "#view[data-tab=\"savings\"] .pf-qm .e1-duo>.card{border-color:var(--hair);background:var(--ink);padding:12px 8px 12px 10px}.pf-qm .e1-duo>.card .chev{top:10px;right:8px}.pf-qm .mini .eyebrow{padding-right:14px}\n"
-    "#sheet .yp-over{margin:12px 0 0}#sheet .yp-over:empty{display:none}")
+    "#sheet .yp-over{margin:12px 0 0}#sheet .yp-over:empty{display:none}\n"
+    "/* revisor (13 oct), hallazgo 8: los dos botones de la hoja del PRO miden lo mismo aunque uno pase a dos renglones (a 320 «Apagar el PRO» medía 76 px y «Ahora no» 52) */\n"
+    "#sheet .pp-pair{align-items:stretch}")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))
