@@ -1,0 +1,224 @@
+[
+  {
+    "id": "dis-o10-pordia-numero",
+    "chat": "Diseño",
+    "columna": "te-toca",
+    "orden": 32,
+    "titulo": "«Por día»: ₡1,300 en la cajita y ₡1,376 en la cuenta",
+    "contexto": "La cajita «Por día» dice «unos ₡1,300». La cuenta exacta da ₡1,376 (₡41,292 entre 30 días) y la hoja muestra los dos. El recibo de «Hasta que te paguen» que tenía el spec decía «unos ₡1,376 por día»; ese recibo hoy no está, pero si vuelve hay dos números para lo mismo. Sobre el redondeo dijiste: «Lo de hacia abajo a la centena, apesta, pensemos cambiar el wording y buscar algo como: redondeado.» Cambiamos la palabra y la cuenta sigue bajando a la centena: nunca promete más de lo que hay. Con el redondeo común saldría ₡1,400, y 30 días a ₡1,400 son ₡42,000: ₡708 más de lo que te queda.",
+    "pregunta": "Si vuelve el recibo, ¿qué número muestra, y el redondeo va hacia abajo o es el común?",
+    "opciones": [
+      {
+        "letra": "A",
+        "texto": "Un solo número en todas partes: «unos ₡1,300», redondeado hacia abajo. El recibo dice lo mismo que la cajita; los ₡1,376 quedan solo dentro de la hoja, como la cuenta.",
+        "recomendada": true,
+        "porque": "Nunca promete más de lo que hay: 30 días a ₡1,300 son ₡39,000 y quedan ₡2,292 sin repartir. Cambia el recibo del spec: baja de ₡1,376 a ₡1,300 (₡76 menos por día)."
+      },
+      {
+        "letra": "B",
+        "texto": "El recibo muestra ₡1,376 exacto y la cajita ₡1,300. Dos números distintos para lo mismo."
+      },
+      {
+        "letra": "C",
+        "texto": "Redondeo común, ₡1,400 en todas partes. Promete ₡708 más de lo que te queda en 30 días."
+      }
+    ],
+    "fotos": [
+      {
+        "src": "PENDIENTE:o4-s1b-hoja-despues-dia.jpg",
+        "pie": "La hoja de «Por día» en la maqueta: la cuenta de ₡1,376 por día y, abajo, «Redondeado: unos ₡1,300»."
+      }
+    ],
+    "version": "v7.66",
+    "codigo": "O10",
+    "fecha": "FECHA"
+  },
+  {
+    "id": "dis-o10-30-19",
+    "chat": "Diseño",
+    "columna": "te-toca",
+    "orden": 33,
+    "titulo": "«Por día»: «30 días» en la hoja y «19 días» en la cajita de al lado",
+    "contexto": "La hoja de «Por día» dice «Entre 30 días, de un pago al siguiente» y la cajita de al lado dice «19 días», los que faltan hasta el 24. Se ve raro: 30 y 19 juntos. Es a propósito: «lo que te queda» es el del mes entero, no lo que queda hoy. El 9 oct elegiste dividir entre los días que faltan; después dijiste: «ok entonces no la caguemos con la 02c… pensemos en opciones que sí se puedan calcular bien y mostrar bien en ese espacio de ese tema». Con el ejemplo de la foto: ₡41,292 entre 30 días son ₡1,376 por día; entre 19 días son ₡2,173 por día. Son ₡797 más por día, con plata que quizá ya gastaste. Eso solo se hace bien cuando la app sabe lo gastado (el PRO).",
+    "pregunta": "¿Cómo dejamos los dos números?",
+    "opciones": [
+      {
+        "letra": "A",
+        "texto": "Dejarlo como está: «30 días» en la hoja y «19 días» en la cajita. No cambia ninguna cuenta.",
+        "recomendada": true,
+        "porque": "No promete plata que ya no está. La hoja dice «de un pago al siguiente» y la cajita «hasta que te paguen»: son dos cosas distintas. Si en la prueba con personas confunde, pasamos a B."
+      },
+      {
+        "letra": "B",
+        "texto": "Dejar la cuenta y agregar una frase en la hoja que explique por qué son 30 y no 19. La cuenta no cambia; es texto nuevo, con su inglés, y lo ves en la maqueta antes de aprobarlo."
+      },
+      {
+        "letra": "C",
+        "texto": "Dividir entre los días que faltan (19): ₡2,173 por día en vez de ₡1,376. Cambia la matemática y es lo que se pausó el 9 oct."
+      }
+    ],
+    "fotos": [
+      {
+        "src": "PENDIENTE:o4-s1b-cajita-despues-dia.jpg",
+        "pie": "Las dos cajitas de Tu plata: «Por día · unos ₡1,300» y «Hasta que te paguen · 19 días · hasta el 24»."
+      },
+      {
+        "src": "PENDIENTE:o4-s1b-hoja-despues-dia.jpg",
+        "pie": "La hoja de «Por día»: la fila «Entre 30 días, de un pago al siguiente · ₡1,376 por día»."
+      }
+    ],
+    "version": "v7.66",
+    "codigo": "O10",
+    "fecha": "FECHA"
+  },
+  {
+    "id": "dis-o10-ingles-dia",
+    "chat": "Diseño",
+    "columna": "te-toca",
+    "orden": 34,
+    "titulo": "Textos nuevos de «Por día» en inglés y dos consejos que cambian",
+    "contexto": "Cada frase de la app va en español y en inglés. El español de los cuatro textos de la hoja de «Por día» ya lo aprobaste; su inglés es nuevo y hay que aprobarlo. En el cierre de la hoja quitamos la frase «La app no ve lo que gastás», como pediste. Además, dos consejos del recorrido de Tu plata decían «por semana» y la cajita ya no lo dice: ahora dicen «por día». Cada texto está abajo con su español, su inglés y el nombre que lleva en el código.",
+    "pregunta": "¿Aprobás los textos en inglés y los dos consejos?",
+    "opciones": [
+      {
+        "letra": "A",
+        "texto": "Aprobarlos todos.",
+        "recomendada": true,
+        "porque": "Son traducciones directas del español que ya aprobaste, y en los consejos solo cambia «semana» por «día» (week por day)."
+      },
+      {
+        "letra": "B",
+        "texto": "Cambiar alguno: escribí en la nota cuál y cómo lo querés."
+      }
+    ],
+    "ejemplos": [
+      {
+        "escribis": "Entre {n} días, de un pago al siguiente",
+        "queda": "Over {n} days, payday to payday",
+        "nota": "px_day_days · la fila de la hoja. {n} es el número de días del ciclo (30 en la foto)."
+      },
+      {
+        "escribis": "{amount} por día",
+        "queda": "{amount} a day",
+        "nota": "px_day_per · la cuenta sin redondear (₡1,376 por día)."
+      },
+      {
+        "escribis": "Redondeado",
+        "queda": "Rounded",
+        "nota": "px_day_round · la fila de «unos ₡1,300». «Redondeado» es tu palabra."
+      },
+      {
+        "escribis": "Es un reparto parejo, no lo que tenés hoy. Si un día gastás más, a los otros les toca menos.",
+        "queda": "This is an even split, not what you have today. If you spend more one day, the others get less.",
+        "nota": "px_day_close · el cierre de la hoja. La segunda frase ya estaba en inglés en la página de «Por día»; la primera es nueva."
+      },
+      {
+        "escribis": "Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. Tu ahorro de emergencia sigue aquí, más abajo.",
+        "queda": "It is what is left of the month for what is not in your essentials, and how much that is per day. Your emergency savings are still here, further down.",
+        "nota": "ct_mn1_b · consejo 1 del recorrido de Tu plata. Antes decía «por semana» / «per week»."
+      },
+      {
+        "escribis": "Anotá lo básico y te decimos cuánto te queda del mes y por día. Tu ahorro de emergencia sigue aquí, más abajo.",
+        "queda": "Add your essentials and we will tell you what is left of the month and per day. Your emergency savings are still here, further down.",
+        "nota": "ct_mn1n_b · el mismo consejo cuando todavía falta lo básico. Antes decía «por semana» / «per week»."
+      }
+    ],
+    "fotos": [
+      {
+        "src": "PENDIENTE:o4-s1b-hoja-despues-dia.jpg",
+        "pie": "La hoja de «Por día» en español: de aquí salen las frases que llevan su inglés nuevo."
+      }
+    ],
+    "version": "v7.66",
+    "codigo": "O10",
+    "fecha": "FECHA"
+  },
+  {
+    "id": "dis-o10-36",
+    "chat": "Diseño",
+    "columna": "te-toca",
+    "orden": 35,
+    "titulo": "«36%» sin espacio en los textos que quedan",
+    "contexto": "Sobre el espacio antes del porcentaje dijiste: «36% es lo que habíamos decidido, no sé por que el porcentaje tiene ese espacio». El paso 4 de Armá tu plan y Tu plan ya van sin espacio. Quedan unos 14 textos en español que lo llevan: la tasa que supusimos («Supuse 36 % al año»), «usa 36 %» y «Usamos 36 %», los ejemplos («al 36 %»), los consejos («36,48 %» y «36 %») y la bienvenida («20 % al año»). App contó 13 en la v7.60, y tres de las seis frases del paso 4 usan un espacio que no se parte y la búsqueda no lo ve; la cifra exacta sale al buscarlos todos. El inglés ya va sin espacio. No cambia ninguna cuenta, solo cómo se escribe.",
+    "pregunta": "¿Los textos que quedan van sin espacio, como el paso 4?",
+    "opciones": [
+      {
+        "letra": "A",
+        "texto": "Sin espacio en todos: «36%», «20% al año», «36,48%».",
+        "recomendada": true,
+        "porque": "Es lo que decidiste. Toda la app queda con un solo estilo, y el inglés ya lo tiene así."
+      },
+      {
+        "letra": "B",
+        "texto": "Dejar los que quedan con espacio («36 %»). La app mezcla los dos estilos: «36%» en el plan y «36 %» en el resto."
+      }
+    ],
+    "fotos": [
+      {
+        "src": "PENDIENTE:o4-n585-despues-dia.jpg",
+        "pie": "Paso 4 de Armá tu plan en la maqueta: «Cobra más intereses (36% al año)», sin espacio."
+      }
+    ],
+    "version": "v7.65",
+    "codigo": "O10",
+    "fecha": "FECHA"
+  },
+  {
+    "id": "dis-o10-sticker",
+    "chat": "Diseño",
+    "columna": "te-toca",
+    "orden": 36,
+    "titulo": "El cuarto sticker de Progreso asoma solo 10 px",
+    "contexto": "En Progreso, la tira de logros se desliza de lado. Los stickers van del tamaño de antes (tres por pantalla) y el cuarto asoma 10 px: se ve el borde y dos letras («Tu» y «Ya» en la foto). Esos 10 px salen del margen de la tarjeta (22 px) menos el espacio entre stickers (12 px). Para que asome más hay que achicar los stickers, que no quisiste, o achicar el espacio entre ellos: con 8 px entre stickers asomarían 14 px y los stickers crecerían unos 3 px, pero las etiquetas quedarían más juntas (cálculo, no medido). Esta pregunta se cruza con otra que frena la v7.64: en la app de hoy, a 390 px, el cuarto sticker no asoma. Decidís una vez y vale para las dos.",
+    "pregunta": "¿Cuánto asoma el cuarto sticker?",
+    "opciones": [
+      {
+        "letra": "A",
+        "texto": "Dejarlo en 10 px.",
+        "recomendada": true,
+        "porque": "En la foto ya se nota que hay más, no toca nada que ya aprobaste y no cambia el tamaño de los stickers. No comprobado en iPhone: si ahí no se nota, pasamos a B."
+      },
+      {
+        "letra": "B",
+        "texto": "Achicar el espacio entre stickers de 12 a 8 px: asoman 14 px y cada sticker crece unos 3 px."
+      },
+      {
+        "letra": "C",
+        "texto": "Achicar los stickers: a 390 px pasarían de 93 a 87 px. Es lo que no quisiste."
+      }
+    ],
+    "fotos": [
+      {
+        "src": "PENDIENTE:o4-o3c-despues-dia.jpg",
+        "pie": "Logros en Progreso, en la maqueta: tres stickers y, a la derecha, el cuarto asomando."
+      }
+    ],
+    "version": "v7.64",
+    "codigo": "O10 · PM15",
+    "fecha": "FECHA"
+  },
+  {
+    "id": "dis-yapagaste-dia",
+    "chat": "Diseño",
+    "columna": "te-toca",
+    "orden": 37,
+    "titulo": "«¿Ya pagaste?»: el día que te pagan o el día que vence cada deuda",
+    "contexto": "El 6 oct dijiste: «la opción 1 es la que sí vamos a usar porque no cuesta nada y solo es de programar para que el día de pago le pregunte a las personas si ya pagaste». El 13 oct preguntaste: «debería de preguntar cuando te pagan?». El informe del servidor decía «el día que vence» cada deuda; vos escribiste «el día de pago», que en la app es el día que te pagan. Sin app instalada con avisos y sin servidor, la pregunta sale al abrir la app ese día o después, no como notificación. Hoy la app no pregunta cuándo te pagan: pone el 30 para todos (este mes, el viernes 30 de octubre).",
+    "pregunta": "¿«¿Ya pagaste?» pregunta el día que te pagan o el día que vence cada deuda?",
+    "opciones": [
+      {
+        "letra": "A",
+        "texto": "El día que te pagan: una sola pregunta, «¿ya pagaste?», con tus pagos de ese mes. Sale al abrir la app ese día o después.",
+        "recomendada": true,
+        "porque": "Es lo que escribiste, y en la app «día de pago» ya es ese día. Es una pregunta por pago, no una por deuda, y calza con la lista «El día de pago, en este orden» con ✓. Los vencimientos ya tienen su recordatorio de calendario. Costo: si te pagan por día o sin fecha fija (el barbero), depende de que la app pregunte cuándo te pagan, y todavía no lo hace."
+      },
+      {
+        "letra": "B",
+        "texto": "El día que vence cada deuda: una pregunta por deuda. No depende de cuándo te pagan y se podría adelantar, pero con varias deudas son más preguntas, y esos días el calendario ya avisa."
+      }
+    ],
+    "version": "v7.68",
+    "codigo": "BETA-YAPAGASTE",
+    "fecha": "FECHA"
+  }
+]
