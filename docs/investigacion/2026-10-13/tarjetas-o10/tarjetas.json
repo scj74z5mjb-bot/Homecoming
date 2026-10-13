@@ -25,13 +25,13 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:o4-s1b-hoja-despues-dia.jpg",
+        "src": "/_blob/36dcdfd339238a4d08adddb411c423fc",
         "pie": "La hoja de «Por día» en la maqueta: la cuenta de ₡1,376 por día y, abajo, «Redondeado: unos ₡1,300»."
       }
     ],
     "version": "v7.66",
     "codigo": "O10",
-    "fecha": "FECHA"
+    "fecha": "2026-10-13T07:16:19Z"
   },
   {
     "id": "dis-o10-30-19",
@@ -59,17 +59,17 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:o4-s1b-cajita-despues-dia.jpg",
+        "src": "/_blob/914b46c24c0e50442a8e29d8a6df6275",
         "pie": "Las dos cajitas de Tu plata: «Por día · unos ₡1,300» y «Hasta que te paguen · 19 días · hasta el 24»."
       },
       {
-        "src": "PENDIENTE:o4-s1b-hoja-despues-dia.jpg",
+        "src": "/_blob/36dcdfd339238a4d08adddb411c423fc",
         "pie": "La hoja de «Por día»: la fila «Entre 30 días, de un pago al siguiente · ₡1,376 por día»."
       }
     ],
     "version": "v7.66",
     "codigo": "O10",
-    "fecha": "FECHA"
+    "fecha": "2026-10-13T07:16:19Z"
   },
   {
     "id": "dis-o10-ingles-dia",
@@ -125,13 +125,13 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:o4-s1b-hoja-despues-dia.jpg",
+        "src": "/_blob/36dcdfd339238a4d08adddb411c423fc",
         "pie": "La hoja de «Por día» en español: de aquí salen las frases que llevan su inglés nuevo."
       }
     ],
     "version": "v7.66",
     "codigo": "O10",
-    "fecha": "FECHA"
+    "fecha": "2026-10-13T07:16:19Z"
   },
   {
     "id": "dis-o10-36",
@@ -155,13 +155,13 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:o4-n585-despues-dia.jpg",
+        "src": "/_blob/568ebfa1beb777c0b21297e044560bac",
         "pie": "Paso 4 de Armá tu plan en la maqueta: «Cobra más intereses (36% al año)», sin espacio."
       }
     ],
     "version": "v7.65",
     "codigo": "O10",
-    "fecha": "FECHA"
+    "fecha": "2026-10-13T07:16:19Z"
   },
   {
     "id": "dis-o10-sticker",
@@ -189,13 +189,13 @@
     ],
     "fotos": [
       {
-        "src": "PENDIENTE:o4-o3c-despues-dia.jpg",
+        "src": "/_blob/af2c2f829ced18cc1c6fc85de71d98ec",
         "pie": "Logros en Progreso, en la maqueta: tres stickers y, a la derecha, el cuarto asomando."
       }
     ],
     "version": "v7.64",
     "codigo": "O10 · PM15",
-    "fecha": "FECHA"
+    "fecha": "2026-10-13T07:16:19Z"
   },
   {
     "id": "dis-yapagaste-dia",
@@ -203,14 +203,14 @@
     "columna": "te-toca",
     "orden": 37,
     "titulo": "«¿Ya pagaste?»: el día que te pagan o el día que vence cada deuda",
-    "contexto": "El 6 oct dijiste: «la opción 1 es la que sí vamos a usar porque no cuesta nada y solo es de programar para que el día de pago le pregunte a las personas si ya pagaste». El 13 oct preguntaste: «debería de preguntar cuando te pagan?». El informe del servidor decía «el día que vence» cada deuda; vos escribiste «el día de pago», que en la app es el día que te pagan. Sin app instalada con avisos y sin servidor, la pregunta sale al abrir la app ese día o después, no como notificación. Hoy la app no pregunta cuándo te pagan: pone el 30 para todos (este mes, el viernes 30 de octubre).",
+    "contexto": "El 6 oct dijiste: «la opción 1 es la que sí vamos a usar porque no cuesta nada y solo es de programar para que el día de pago le pregunte a las personas si ya pagaste». El 13 oct preguntaste: «debería de preguntar cuando te pagan?». El informe del servidor decía «el día que vence» cada deuda; vos escribiste «el día de pago», que en la app es el día que te pagan. Sin app instalada con avisos y sin servidor, la pregunta sale al abrir la app ese día o después, no como notificación. Hoy la bienvenida no pregunta cuándo te pagan: pone el 30 para todos (este mes, el viernes 30 de octubre). Solo cambia si lo editás en «Lo que te llega al mes».",
     "pregunta": "¿«¿Ya pagaste?» pregunta el día que te pagan o el día que vence cada deuda?",
     "opciones": [
       {
         "letra": "A",
         "texto": "El día que te pagan: una sola pregunta, «¿ya pagaste?», con tus pagos de ese mes. Sale al abrir la app ese día o después.",
         "recomendada": true,
-        "porque": "Es lo que escribiste, y en la app «día de pago» ya es ese día. Es una pregunta por pago, no una por deuda, y calza con la lista «El día de pago, en este orden» con ✓. Los vencimientos ya tienen su recordatorio de calendario. Costo: si te pagan por día o sin fecha fija (el barbero), depende de que la app pregunte cuándo te pagan, y todavía no lo hace."
+        "porque": "Es lo que escribiste, y en la app «día de pago» ya es ese día. Es una pregunta por pago, no una por deuda, y calza con la lista «El día de pago, en este orden» con ✓. Los vencimientos ya tienen su recordatorio de calendario. Costo: si nadie cambia el 30, la pregunta sale el 30 aunque te paguen otro día; para que sirva, la bienvenida tendría que preguntar el día de pago (texto nuevo). Y si te pagan por día o sin fecha fija (el barbero), falta otra pieza que todavía no está."
       },
       {
         "letra": "B",
@@ -219,6 +219,6 @@
     ],
     "version": "v7.68",
     "codigo": "BETA-YAPAGASTE",
-    "fecha": "FECHA"
+    "fecha": "2026-10-13T07:16:19Z"
   }
 ]
