@@ -1,0 +1,434 @@
+# Lo que dice la maqueta Q, comprobado fila por fila de lo que eligió Wilmer (brief Q §2, medidas de §5). Cada comprobación trae su sabotaje (--romper): rompe justo lo que mide y TIENE que fallar.
+# Reloj fijo lunes 5 oct 2026, 15:00; «Ejemplo del PRO» (lo que te queda ₡41,292; 19 días al pago; gastos: ₡35,000 Comida el 1, ₡8,000 Gustitos el 3, ₡12,000 sin grupo hoy; quincena ₡700,000 del 1 al 15).
+# Sabotajes en caliente (sab/pre: vuelven a definir una función global con un pedazo cambiado) o con una copia del código cambiada (src: archivo _sab.html al lado de la app; se borra al terminar).
+# Uso: python3 q-func.py [--romper] [--solo=nombre]
+import sys, os, asyncio, json, re, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pf_comun import *
+ROMPER = '--romper' in sys.argv
+SOLO = [a[7:] for a in sys.argv[1:] if a.startswith('--solo=')]
+CK = []
+APP = f'{SP}/maq-Q/app'
+def ck(nom, modo='pro', W=390, tema='light', lang='es', qs='', sab=None, pre=None, css=None, src=None, multi=False, demo='pro'):
+    def deco(f): CK.append(dict(nom=nom, modo=modo, W=W, tema=tema, lang=lang, qs=qs, sab=sab, pre=pre, css=css, src=src, multi=multi, demo=demo, f=f)); return f
+    return deco
+async def txt(pg, sel): return await pg.evaluate("(s)=>{const e=document.querySelector(s);return e?e.innerText.replace(/\\s+/g,' ').trim():null}", sel)
+async def ev(pg, js, arg=None): return await pg.evaluate(js, arg) if arg is not None else await pg.evaluate(js)
+async def esp(pg, ms=500): await pg.wait_for_timeout(ms)
+async def hoja(pg): return await ev(pg, "(()=>{const s=document.getElementById('sheet');return s.classList.contains('open')?s.innerText.replace(/\\s+/g,' ').trim():null})()")
+async def ajustes(pg): await ev(pg, "closeSheet(true);shSettings()"); await esp(pg, 900)
+BASE = open(f'{SP}/maq-Q/index.sinwebp.html', encoding='utf-8').read()
+def con_src(nom, viejo, nuevo):
+    """copia del código con un pedazo cambiado (exactamente una vez) y la línea WEBP puesta como siempre; devuelve el nombre del archivo dentro de la app"""
+    assert BASE.count(viejo) == 1, (nom, BASE.count(viejo), viejo[:60])
+    L = BASE.replace(viejo, nuevo).split('\n'); w = open(f'{SP}/webp.line.txt', encoding='utf-8').read()[:-1]
+    ia = [k for k, l in enumerate(L) if l.startswith('const ART={')][0]; L.insert(ia + 1, w)
+    fn = f'_sab_{nom}.html'; open(f'{APP}/{fn}', 'w', encoding='utf-8').write('\n'.join(L)); return fn
+# ======================================================================= PF1 C · la fila solo en Tu plata
+@ck('pf1c-fila-solo-en-tu-plata', 'sin', sab="PFV.e='b';render(true)")
+async def _(pg):
+    r = await ev(pg, "(()=>{const e=document.querySelector('#view .pf-entry'),b=e&&e.querySelector('.door');return e?{dl:b.querySelector('.dl').textContent,val:b.querySelector('.val').textContent,antes:e.nextElementSibling&&e.nextElementSibling.className,n:document.querySelectorAll('#view [data-action=pf-pro]').length}:null})()")
+    if not r or r['dl'] != 'Anotá lo que gastás' or r['val'] != 'PRO': return f'la fila de Tu plata: {r}'
+    if 'e1-endrow' not in (r['antes'] or '') or r['n'] != 1: return f'tiene que quedar justo antes de «¿Cómo funciona esta pantalla?» y una sola vez: {r}'
+    t = await txt(pg, '#view .e1-endrow')
+    if t != '¿Cómo funciona esta pantalla? ›': return f'lo que sigue: {t!r}'
+@ck('pf1c-ajustes-sin-fila', 'sin', sab="PFV.e='a';render(true)")
+async def _(pg):
+    malos = []
+    for aj in ('aj-2', 'aj-1'):
+        for modo in ('sin', 'pro'):
+            await ev(pg, "ppMode('%s');document.body.classList.%s('aj-2');closeSheet(true);setScr=null;shSettings()" % (modo, 'add' if aj == 'aj-2' else 'remove')); await esp(pg, 900)
+            n = await ev(pg, "document.querySelectorAll('#view [data-action=pf-pro]').length"); h = await ev(pg, "!!document.querySelector('#view .set-scr, #view .set-sec')")
+            if n or not h: malos.append((aj, modo, n, h))
+    if malos: return f'Ajustes tiene que abrir sin ninguna fila del PRO: {malos}'
+@ck('pf1c-flechita-347-a-390', 'sin', css='#view .pf-entry .door{padding-right:0!important}', multi=True)
+async def _(b, o):
+    malos = []; ctx, pg = await o()
+    for W in (320, 347, 360, 375, 390):
+        await pg.set_viewport_size({'width': W, 'height': 844}); await ev(pg, "render(true);window.scrollTo(0,0)"); await esp(pg, 500)
+        r = await ev(pg, "(()=>{const f=document.querySelector('#view .pf-entry .chev').getBoundingClientRect().right,m=Math.max(...[...document.querySelectorAll('#view .mini .chev')].map(x=>x.getBoundingClientRect().right));return [Math.round(f),Math.round(m),innerWidth]})()")
+        if abs(r[0] - (W - 43)) > 1 or abs(r[0] - r[1]) > 1: malos.append((W, r))
+    if malos: return f'la flechita de la fila no termina donde las de las cajitas (W−43; a 390, 347): {malos}'
+# ======================================================================= pf1b A · caja punteada del sello (arte por llegar)
+@ck('sello-caja-en-la-fila-44', 'sin', css='.pf-seal-44{width:40px!important}')
+async def _(pg):
+    r = await ev(pg, "(()=>{const s=document.querySelector('#view .pf-entry .pf-seal'),l=document.querySelector('#view .pf-entry .dl');if(!s)return null;const a=s.getBoundingClientRect(),c=getComputedStyle(s),d=l.getBoundingClientRect();return {w:a.width,h:a.height,izq:a.right<=d.left,borde:c.borderTopStyle,t:s.getAttribute('title'),ar:s.getAttribute('aria-hidden'),n:document.querySelectorAll('#view .pf-seal').length}})()")
+    if not r or [r['w'], r['h']] != [44, 44] or not r['izq'] or r['borde'] != 'dashed' or r['t'] != 'Sello PRO · arte por llegar' or r['n'] != 1: return f'la caja de la fila: {r}'
+@ck('sello-caja-en-la-hoja-72', 'sin', css='.pf-seal-72{margin:0!important}')
+async def _(pg):
+    malos = []
+    for modo in ('sin', 'pro'):
+        await ev(pg, "ppMode('%s');closeSheet(true);tab='savings';render();shPro()" % modo); await esp(pg, 800)
+        r = await ev(pg, "(()=>{const s=document.querySelector('#sheet .pf-seal'),a=s&&s.getBoundingClientRect(),h=document.querySelector('#sheet h3').getBoundingClientRect(),sh=document.getElementById('sheet').getBoundingClientRect();return s?{w:a.width,h:a.height,c:Math.round((a.left+a.right)/2),sc:Math.round((sh.left+sh.right)/2),arriba:a.bottom<=h.top,borde:getComputedStyle(s).borderTopStyle,t:s.textContent,n:document.querySelectorAll('#sheet .pf-seal').length}:null})()")
+        if not r or [r['w'], r['h']] != [72, 72] or abs(r['c'] - r['sc']) > 1 or not r['arriba'] or r['borde'] != 'dashed' or r['t'] != 'Sello PRO · arte por llegar' or r['n'] != 1: malos.append((modo, r))
+    if malos: return f'la caja de la hoja: {malos}'
+@ck('sello-solo-dos-lugares-y-un-solo-codigo', 'pro', sab="(()=>{const o=window.vToday;window.vToday=function(){return o()+pfSeal(44)};render(true)})()")
+async def _(pg):
+    malos = []
+    for tb in ('today', 'debts', 'progress'):
+        await ir(pg, tb, 700); n = await ev(pg, "document.querySelectorAll('#view .pf-seal').length")
+        if n: malos.append((tb, n))
+    await ajustes(pg); n = await ev(pg, "document.querySelectorAll('#view .pf-seal').length")
+    if n: malos.append(('ajustes', n))
+    src = await ev(pg, "[...document.scripts].map(s=>s.textContent).join('\\n')")
+    k = src.count('class="pf-seal pf-seal-'); f = await ev(pg, "pfSeal.toString().split('class=\"pf-seal pf-seal-').length-1")
+    if malos or k != 2 or f != 2: return f'el sello sale donde no toca {malos}; en el código {k} cajas, {f} dentro de pfSeal (tienen que ser 2 y 2: un solo lugar)'
+# ======================================================================= PF1 C · la hoja y la puerta de «Lo básico»
+@ck('pf1c-hoja-dos-botones-iguales', 'sin', css='#sheet .pp-pair .btn:first-child{font-weight:800!important}')
+async def _(pg):
+    await pg.click('#view .pf-entry [data-action=pf-pro]'); await esp(pg, 700)
+    r = await ev(pg, """()=>{const S=document.getElementById('sheet'),b=[...S.querySelectorAll('.pp-pair .btn')],cs=e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height),c.fontWeight,c.fontSize,c.color,c.backgroundColor,c.borderTopColor,e.className,e.getAttribute('aria-pressed')]};
+      const pr=S.querySelector('.pp-price');return {h:S.querySelector('h3').textContent,l:S.querySelectorAll('.pp-3l .body').length,p:pr&&pr.textContent,dash:pr&&getComputedStyle(pr).borderTopStyle,b:b.map(x=>x.textContent),cs:b.map(cs),foc:b.includes(document.activeElement)}}""")
+    if r['h'] != 'Presupuesto PRO' or r['l'] != 3 or r['p'] != 'Precio en colones: por definir' or r['dash'] != 'dashed': return f'la hoja: {r}'
+    if r['b'] != ['Activar el PRO', 'Ahora no']: return f'botones: {r["b"]}'
+    if r['cs'][0] != r['cs'][1] or r['foc']: return f'los dos botones no son iguales o uno viene marcado: {r["cs"]} foco {r["foc"]}'
+@ck('pf1c-activar-lo-prende-sin-cobrar-y-apagar', 'sin', sab="ppMode=function(){}")
+async def _(pg):
+    await pg.click('#view .pf-entry [data-action=pf-pro]'); await esp(pg, 600); await pg.click('#sheet [data-action=pp-see]'); await esp(pg, 900)
+    on = await ev(pg, "document.body.classList.contains('pp-on')&&tab==='savings'")
+    r = await ev(pg, "(()=>{const b=document.querySelector('#view .pf-entry .door');return [b.querySelector('.dl').textContent,b.querySelector('.val').textContent]})()")
+    if not on or r != ['Presupuesto PRO', 'Activo']: return f'después de «Activar el PRO»: pp-on {on}, fila {r}'
+    await ajustes(pg); a = await ev(pg, "document.querySelectorAll('#view [data-action=pf-pro]').length")
+    if a: return f'Ajustes con el PRO tiene fila: {a}'
+    await ir(pg, 'savings', 900); await pg.click('#view .pf-entry [data-action=pf-pro]'); await esp(pg, 600); h = await hoja(pg)
+    if 'Apagar el PRO' not in (h or '') or 'Activar el PRO' in (h or ''): return f'la hoja con el PRO: {h!r}'
+    await pg.click('#sheet [data-action=pf-off]'); await esp(pg, 600)
+    d = await ev(pg, "document.body.classList.contains('pp-door')&&!document.body.classList.contains('pp-on')")
+    if not d: return 'después de «Apagar el PRO» sigue encendido'
+@ck('pf1c-ahora-no', 'sin', sab="closeSheet=function(){}")
+async def _(pg):
+    await pg.click('#view .pf-entry [data-action=pf-pro]'); await esp(pg, 600); await pg.click('#sheet [data-action=pp-no]'); await esp(pg, 600)
+    r = await ev(pg, "({o:document.getElementById('sheet').classList.contains('open'),on:document.body.classList.contains('pp-on')})")
+    if r['o'] or r['on']: return f'«Ahora no»: {r}'
+@ck('pf1c-puerta-11b-abre-la-misma-hoja', 'sin', sab="PFV.e='p'")
+async def _(pg):
+    await ev(pg, "shEss()"); await esp(pg, 600); await pg.click('#sheet [data-action=pp-offer]'); await esp(pg, 600); h = await hoja(pg)
+    if not h or 'Activar el PRO' not in h or 'Sello PRO' not in h: return f'la puerta de «Lo básico» no abre la misma hoja: {h!r}'
+@ck('pf1c-la-o-sin-nada', 'o', sab="pfShown=()=>true;render(true)")
+async def _(pg):
+    p = await ev(pg, "!!document.querySelector('#view [data-action=pf-pro]')"); await ajustes(pg); a = await ev(pg, "!!document.querySelector('#view [data-action=pf-pro]')")
+    if p or a: return f'sin clase en <body> sale la entrada: Tu plata {p}, Ajustes {a}'
+# ======================================================================= PF2 c A · pegar; cada gasto guarda de dónde vino
+@ck('pf2-sin-gasto-de-hoy', 'pro', sab="PFV.w='p';PFV.t='p';render(true)")
+async def _(pg):
+    r = await ev(pg, "({amt:!!document.getElementById('ppAmt'),txt:/Gasto de hoy/.test(document.getElementById('view').innerText),paste:!!document.querySelector('#view [data-action=pf-paste]')})")
+    if r['amt'] or r['txt'] or not r['paste']: return f'sigue «Gasto de hoy» o falta «Pegar lo del banco»: {r}'
+@ck('src-pegado', 'pro', sab=sab('pfTake', ",src:'pegado'", ''))
+async def _(pg):
+    await ev(pg, "maqPegar(0)"); await esp(pg, 500); a = await ev(pg, "ppS().g.slice(-1)[0]")
+    await ev(pg, "closeSheet(true);maqPegar(1)"); await esp(pg, 500); await pg.click("#sheet .pf-chips [data-v=com]"); await esp(pg, 400); b = await ev(pg, "ppS().g.slice(-1)[0]")
+    if a.get('src') != 'pegado' or b.get('src') != 'pegado' or b.get('k') != 'com': return f'lo pegado no guarda de dónde vino (o lo pierde al cambiarle el grupo): {a} · {b}'
+    t = await hoja(pg)
+    if 'pegado' in (t or '').lower(): return f'«pegado» se ve en pantalla: {t!r}'
+@ck('src-ejemplo', 'pro', pre=sab('maqProDemo', "src:'ejemplo'", ''))
+async def _(pg):
+    g = await ev(pg, "ppS().g.map(x=>[x.m,x.src])")
+    if g != [['SUPER EL EJEMPLO', 'ejemplo'], ['SODA LA PRUEBA', 'ejemplo'], ['TIENDA INVENTADA', 'ejemplo']]: return f'el ejemplo del PRO: {g}'
+    if 'ejemplo' in (await txt(pg, '#view') or '').lower().replace('el ejemplo', '').replace('super el ejemplo', ''): pass
+@ck('src-sobrevive-al-respaldo', 'pro', src=("restore", "S=restIn(normPlan(Object.assign(sample(),d)));", "S=restIn(normPlan(Object.assign(sample(),d)));if(S.pro&&S.pro.g)S.pro.g.forEach(x=>{delete x.src});"))
+async def _(pg):
+    await ev(pg, "maqPegar(0);closeSheet(true)"); await esp(pg, 500)
+    antes = await ev(pg, "JSON.stringify(ppS().g)")
+    await ev(pg, "window.__bk=null;const d0=downloadFile;downloadFile=function(n,t){window.__bk=t};const b=document.createElement('button');b.dataset.action='backup';document.body.appendChild(b);b.click();b.remove();downloadFile=d0;")
+    bk = await ev(pg, "window.__bk")
+    if not bk or '"src": "pegado"' not in bk or '"src": "ejemplo"' not in bk: return f'el respaldo no trae src: {str(bk)[:80]}'
+    await ev(pg, "loadDemo('cards');save();render()"); await esp(pg, 300)
+    if await ev(pg, "(ppS().g||[]).length"): return 'cargar otro ejemplo dejó gastos del PRO'
+    await ev(pg, "restoreFromFile(new File([window.__bk],'r.json'))"); await esp(pg, 500); await pg.click('#confirmYes'); await esp(pg, 900)
+    despues = await ev(pg, "JSON.stringify(ppS().g)")
+    if despues != antes: return f'después de restaurar el respaldo los gastos no son los mismos:\n{antes}\n{despues}'
+@ck('src-no-sale-en-el-respaldo-cifrado', 'pro', sab="SH_KEYS.push('pro')")
+async def _(pg):
+    r = await ev(pg, "({k:SH_KEYS.includes('pro'),s:Object.keys(shared()).includes('pro'),j:JSON.stringify(shared()).includes('SUPER EL EJEMPLO')})")
+    if r['k'] or r['s'] or r['j']: return f'lo gastado viajaría en el respaldo cifrado: {r}'
+@ck('src-no-sobrevive-a-borrar-todo-ni-a-otro-ejemplo', 'pro', src=("reset", "syncSave();clearTimeout(syncT);S=sample();S.lang=l;", "syncSave();clearTimeout(syncT);const _p=S.pro;S=sample();S.pro=_p;S.lang=l;"))
+async def _(pg):
+    await ev(pg, "loadDemo('small');save();render()"); await esp(pg, 300)
+    if await ev(pg, "(ppS().g||[]).length"): return 'cargar un ejemplo dejó gastos del PRO'
+    await ev(pg, "maqProDemo&&0;S.pro={g:[{id:'a',d:localISO(),a:5000,g:'q',k:'',m:'X',src:'pegado'}]};save();render()")
+    await ev(pg, "const b=document.createElement('button');b.dataset.action='reset';document.body.appendChild(b);b.click();b.remove();"); await esp(pg, 400)
+    await pg.click('#confirmYes'); await esp(pg, 1200)
+    n = await ev(pg, "(ppS().g||[]).length")
+    if n: return f'«Borrar todo» dejó {n} gastos del PRO'
+# ======================================================================= PF2 a A · cuenta de una; PF2 b A · una línea
+@ck('pf2a-cuenta-de-una', 'pro', sab="pfLast=()=>''")
+async def _(pg):
+    g0 = await ev(pg, "ppSums()"); await pg.click('#view [data-action=pf-paste]'); await esp(pg, 700)
+    r = await ev(pg, """()=>{const S=document.getElementById('sheet');return {h:S.querySelector('h3').textContent,a:S.querySelector('.pf-amt').textContent,ch:[...S.querySelectorAll('.pf-chips .chip')].map(c=>c.textContent+(c.classList.contains('on')?'*':'')),
+       hint:[...S.querySelectorAll('.hint')].map(x=>x.textContent).pop(),b:[...S.querySelectorAll('.pf-btns .btn')].map(x=>x.textContent),it:ppS().g.slice(-1)[0],p:(ppS().p||[]).length}}""")
+    g1 = await ev(pg, "ppSums()")
+    if r['h'] != 'SUPER EL EJEMPLO' or r['a'] != '₡6,450': return f'la hoja: {r["h"]} {r["a"]}'
+    if r['ch'] != ['Comida*', 'Pasajes o gasolina', 'Recibos', 'Gustitos']: return f'grupos (el último de ese comercio, marcado): {r["ch"]}'
+    if r['hint'] != 'Ya cuenta. Si no elegís un grupo, queda sin grupo.' or r['b'] != ['Quitar', 'Listo']: return f'texto o botones: {r["hint"]} {r["b"]}'
+    if r['it'].get('k') != 'com' or r['it'].get('a') != 6450 or r['p']: return f'lo guardado: {r["it"]}'
+    if g1['b'] != g0['b'] + 6450 or g1['n'] != g0['n'] + 1: return f'no cuenta de una: antes {g0}, después {g1}'
+@ck('pf2a-comercio-nuevo-sin-grupo-cuenta', 'pro', sab="pfGB=()=>'b'")
+async def _(pg):
+    g0 = await ev(pg, "ppSums().G"); await ev(pg, "pfTake('Compra aprobada por ₡2,000.00 en COMERCIO NUEVO el 05/10/2026.')"); await esp(pg, 600)
+    ch = await ev(pg, "[...document.querySelectorAll('#sheet .pf-chips .chip.on')].length"); it = await ev(pg, "ppS().g.slice(-1)[0]")
+    await ev(pg, "closeSheet(true)"); await esp(pg, 300); g1 = await ev(pg, "ppSums().G"); t = await txt(pg, '#payOrder .pf-mes [data-action=pf-list]')
+    if ch or it.get('k') != '': return f'un comercio nuevo no tiene que venir con grupo: {ch} {it}'
+    if g1 != g0 + 2000: return f'«Sin grupo» tiene que contar en lo que te queda: G {g0} → {g1}'
+    if t != 'Esta semana anotaste ₡14,000 2 sin grupo ›': return f'la línea: {t!r}'
+@ck('pf2a-tocar-grupo-y-volver-a-tocar', 'pro', sab="pfSetK=function(){}")
+async def _(pg):
+    await ev(pg, "maqPegar(0)"); await esp(pg, 500); await pg.click("#sheet .pf-chips [data-v=gus]"); await esp(pg, 400)
+    a = await ev(pg, "(()=>{const x=ppS().g.slice(-1)[0];return [x.k,x.g,x.src,[...document.querySelectorAll('#sheet .chip.on')].map(c=>c.textContent)]})()")
+    await pg.click("#sheet .pf-chips [data-v=gus]"); await esp(pg, 400)
+    b = await ev(pg, "(()=>{const x=ppS().g.slice(-1)[0];return [x.k,x.g,x.src,[...document.querySelectorAll('#sheet .chip.on')].map(c=>c.textContent)]})()")
+    if a != ['gus', 'q', 'pegado', ['Gustitos']] or b != ['', 'q', 'pegado', []]: return f'tocar el grupo: {a} y otra vez {b}'
+@ck('pf2a-quitar-pregunta', 'pro', sab="pfRm=function(id){const P=ppS();S.pro=Object.assign({},P,{g:P.g.filter(z=>z.id!==id)});save();render(true);closeSheet();}")
+async def _(pg):
+    await ev(pg, "maqPegar(0)"); await esp(pg, 500); n0 = await ev(pg, "ppS().g.length"); await pg.click('#sheet [data-action=pf-rm]'); await esp(pg, 400)
+    q = await ev(pg, "(()=>{const c=document.getElementById('confirm');return !!c&&getComputedStyle(c).display!=='none'&&c.classList.contains('open')})()")
+    if not q: return 'Quitar no pregunta antes'
+    await pg.click('#confirmYes'); await esp(pg, 500); n1 = await ev(pg, "ppS().g.length")
+    if n1 != n0 - 1: return f'no se quitó: {n0} → {n1}'
+@ck('pf2a-escapa-el-comercio', 'pro', sab="window.esc=s=>String(s)")
+async def _(pg):
+    await ev(pg, "window.__x=0;pfTake('Compra por ₡1,000.00 en <img src=x onerror=window.__x=1> el 05/10/2026')"); await esp(pg, 600)
+    await ev(pg, "closeSheet(true);shPfList()"); await esp(pg, 600)
+    r = await ev(pg, "({x:window.__x,h:document.querySelector('#sheet').innerText.includes('<IMG SRC=X')})")
+    if r['x'] or not r['h']: return f'el comercio pegado no pasa por esc(): {r}'
+@ck('pf2b-una-linea-dentro-de-tu-mes', 'pro', sab="pfMon=()=>'2026-01-01'")
+async def _(pg):
+    t = await txt(pg, '#payOrder .pf-mes [data-action=pf-list]')
+    if t != 'Esta semana anotaste ₡12,000 1 sin grupo ›': return f'la línea: {t!r}'
+    await pg.click('#payOrder .pf-mes [data-action=pf-list]'); await esp(pg, 700)
+    r = await ev(pg, "[...document.querySelectorAll('#sheet .pf-it')].map(i=>[i.innerText.replace(/\\s+/g,' ').trim(),[...i.querySelectorAll('.btn')].map(b=>[b.textContent,Math.round(b.getBoundingClientRect().height)])])")
+    if r != [['TIENDA INVENTADA Sin grupo · 5 de octubre ₡12,000 Cambiar Quitar', [['Cambiar', 44], ['Quitar', 44]]]]: return f'la lista: {r}'
+# ======================================================================= PF3 A dentro de «Tu mes» (PF4 B) y la fila con ?q=fila
+@ck('quincena-dos-cajitas-dentro-de-tu-mes', 'pro', sab="PFQF=true;render(true)")
+async def _(pg):
+    r = await ev(pg, """()=>{const c=document.getElementById('mnTot'),card=c&&c.closest('section.card'),q=document.getElementById('pfQuin'),a=document.getElementById('pfQ1'),b=document.getElementById('pfQ2');if(!q||!a||!b)return {falta:[!!q,!!a,!!b],fila:!!document.querySelector('#view .pf-row[data-action=pf-q]')};
+      const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return {dentro:card.contains(q),fuera:[...document.querySelectorAll('#view > section.card')].some(s=>s!==card&&s.querySelector('#pfQuin')),lado:Math.abs(ra.top-rb.top)<2&&ra.right<=rb.left,mismoAlto:Math.round(ra.height)===Math.round(rb.height),
+        txt:[a.innerText.replace(/\\s+/g,' ').trim(),b.innerText.replace(/\\s+/g,' ').trim(),(q.querySelector('.pf-mv')||{}).innerText],fila:!!document.querySelector('#view .pf-row[data-action=pf-q]'),botones:[a.tagName,b.tagName]}}""")
+    if r.get('falta') or not r['dentro'] or r['fuera'] or not r['lado'] or r['fila']: return f'las cajitas en «Tu mes»: {r}'
+    if r['txt'] != ['Del 1 al 15 −₡19,354 queda ›', 'Del 16 al fin de mes ₡60,646 queda ›', 'Pasá ₡19,354 de la otra quincena.']: return f'lo que dicen: {r["txt"]}'
+@ck('quincena-tocar-cualquiera-abre-el-mismo-detalle', 'pro', sab="shPfQuin=function(){openSheet('<h3>otro</h3>')}")
+async def _(pg):
+    hs = []
+    for sel in ('#pfQ1', '#pfQ2'):
+        await ev(pg, "closeSheet(true)"); await esp(pg, 300); await pg.click(sel); await esp(pg, 600); hs.append(await hoja(pg))
+    await pg.evaluate("closeSheet(true)"); await esp(pg, 300)
+    if hs[0] != hs[1] or hs[0] != 'Por quincena Del 1 al 15 Entra ₡700,000 Sale −₡719,354 Queda −₡19,354 Pasá ₡19,354 de la otra quincena. Del 16 al fin de mes Entra ₡750,000 Sale −₡689,354 Queda ₡60,646': return f'el detalle: {hs}'
+@ck('quincena-variante-fila-con-q-fila', 'pro', qs='?q=fila', sab="PFQF=false;render(true)")
+async def _(pg):
+    r = await ev(pg, """()=>{const c=document.getElementById('mnTot').closest('section.card'),f=c.querySelector('.pf-mes .pf-row[data-action=pf-q]');return {fila:f&&f.innerText.replace(/\\s+/g,' ').trim(),cajitas:document.querySelectorAll('#pfQuin,#pfQ1,#pfQ2').length,dentro:!!f}}""")
+    if r['fila'] != 'Por quincena −₡19,354 y ₡60,646 ›' or r['cajitas']: return f'con ?q=fila: {r}'
+    await pg.click('#payOrder .pf-mes [data-action=pf-q]'); await esp(pg, 600); h = await hoja(pg)
+    if not h or not h.startswith('Por quincena Del 1 al 15 Entra ₡700,000'): return f'la fila no abre el detalle: {h!r}'
+    await ev(pg, "closeSheet(true);maqQuinFila(false)"); await esp(pg, 500)
+    n = await ev(pg, "document.querySelectorAll('#pfQuin').length")
+    if n != 1: return f'maqQuinFila(false) (el botón del panel) no vuelve a las cajitas: {n}'
+    await ev(pg, "maqQuinFila(true)"); await esp(pg, 500)
+    if await ev(pg, "document.querySelectorAll('#pfQuin').length"): return 'maqQuinFila(true) no muestra la fila'
+@ck('quincena-sin-rojo', 'pro', css='#pfQuin .num{color:var(--red)!important}')
+async def _(pg):
+    malos = []
+    for f in (False, True):
+        await ev(pg, f"maqQuinFila({'true' if f else 'false'});closeSheet(true)"); await esp(pg, 300)
+        red = await ev(pg, "getComputedStyle(document.body).getPropertyValue('--red').trim()")
+        cs = await ev(pg, "[...document.querySelectorAll('#pfQuin *, #payOrder .pf-mes *')].map(e=>getComputedStyle(e).color)")
+        rgb = await ev(pg, "(c)=>{const d=document.createElement('i');d.style.color=c;document.body.appendChild(d);const r=getComputedStyle(d).color;d.remove();return r}", red)
+        if rgb in cs: malos.append(f)
+    if malos: return f'hay rojo en la quincena: {malos}'
+@ck('pf4b-tu-mes-lleva-lo-del-pro', 'pro', sab="PFV.t='a';render(true)")
+async def _(pg):
+    r = await ev(pg, "({rows:[...document.querySelectorAll('#payOrder .pf-mes > .row-btn')].map(x=>x.dataset.action),cajitas:document.querySelectorAll('#payOrder .pf-mes #pfQ1, #payOrder .pf-mes #pfQ2').length,card:!!document.getElementById('pfSpent'),paste:!!document.querySelector('#view .pf-solo [data-action=pf-paste]'),fund:!!document.getElementById('fundCard'),yr:!!document.getElementById('yearlyCard')})")
+    if r != {'rows': ['pf-list'], 'cajitas': 2, 'card': False, 'paste': True, 'fund': True, 'yr': True}: return f'«Tu mes» con el PRO: {r}'
+# ======================================================================= pf4b B · el consejo, siempre al final de Hoy, arriba de «¿Cómo funciona…?»
+@ck('consejo-sale-de-tu-plata-con-el-pro', 'pro', sab="pfNoTip=()=>false;render(true)")
+async def _(pg):
+    n = await ev(pg, "document.querySelectorAll('#view #moneyTip').length")
+    if n: return f'«¿Sabías que…?» sigue en Tu plata con el PRO: {n}'
+@ck('consejo-tu-plata-sin-pro-es-la-de-la-o', 'sin', sab="pfNoTip=()=>true;render(true)")
+async def _(pg):
+    n = await ev(pg, "document.querySelectorAll('#view #moneyTip').length")
+    if n != 1: return f'sin el PRO Tu plata tiene que ser la de la O (con su consejo): {n}'
+@ck('consejo-al-final-de-hoy', 'pro', sab="(()=>{const o=window.moneyTip;window.moneyTip=function(){return ''};render(true)})()")
+async def _(pg):
+    malos = []
+    for modo in ('pro', 'sin', 'o'):
+        await ev(pg, "ppMode('%s');closeSheet(true)" % modo); await ir(pg, 'today', 900)
+        r = await ev(pg, "(()=>{const t=document.querySelectorAll('#view #moneyTip'),e=t[0]&&t[0].nextElementSibling;return {n:t.length,sig:e&&e.className,txt:t[0]&&t[0].innerText.replace(/\\s+/g,' ').trim().slice(0,40),eb:t[0]&&t[0].querySelector('.eyebrow').textContent,igual:t[0]&&t[0].querySelector('.body').innerText===tipOfDay().txt}})()")
+        if r['n'] != 1 or 'e1-endrow' not in (r['sig'] or '') or not r['igual']: malos.append((modo, r))
+    if malos: return f'el consejo al final de Hoy: {malos}'
+@ck('consejo-despues-de-pagar-uno-solo', 'pro', sab="(()=>{const o=window.vToday;window.vToday=function(){return o()+moneyTip()};render(true)})()")
+async def _(pg):
+    await ir(pg, 'today', 700); await pg.click('#view [data-action=pay]'); await esp(pg, 700); await pg.click('#sheet [data-action=pay-confirm]'); await esp(pg, 1500)
+    await ev(pg, "closeSheet(true)"); await ir(pg, 'today', 900)
+    r = await ev(pg, "({jp:justPaid,card:document.querySelectorAll('#tipCard').length,mt:document.querySelectorAll('#moneyTip').length,txt:[...document.querySelectorAll('#tipCard .body, #moneyTip .body')].map(x=>x.innerText)})")
+    if r['card'] + r['mt'] != 1 or len(set(r['txt'])) != 1: return f'después de pagar tiene que haber un solo consejo: {r}'
+@ck('consejo-no-empuja-el-pago-ni-ya-pague', 'o', sab="(()=>{const o=window.vToday;window.vToday=function(){return moneyTip()+o()};render(true)})()", multi=True, demo='base')
+async def _(b, o):
+    malos = []
+    for W in (320, 360, 390):
+        pos = {}
+        for app in ('Q', 'OA'):
+            ctx, pg = await o(app=app, W=W); await ir(pg, 'today', 900)
+            pos[app] = await ev(pg, "(()=>{const q=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.top+scrollY),Math.round(r.height)]};return {pago:q('#view .focus-card .big'),ya:q('#view [data-action=pay]'),lista:q('#view .focus-card .door'),extra:q('#extraCard'),cajitas:q('#view .e1-duo'),tip:q('#moneyTip'),fin:q('#view .e1-endrow')}})()")
+        q, a = pos['Q'], pos['OA']
+        if q['pago'] != a['pago'] or q['ya'] != a['ya'] or q['extra'] != a['extra'] or q['cajitas'] != a['cajitas']: malos.append((W, 'se movió', q, a))
+        if not q['tip'] or q['tip'][0] < q['ya'][0] + q['ya'][1] or not q['fin'] or q['tip'][0] + q['tip'][1] > q['fin'][0]: malos.append((W, 'el consejo no va al final', q))
+    if malos: return f'el consejo empuja lo de arriba o no está al final: {malos[:2]}'
+# ======================================================================= PF6 · cajitas solas, frase a la vista, comas
+YP = "shPay(S.debts[0].id,%d)"
+@ck('pf6-las-cajitas-se-llenan-solas', 'pro', sab="PFV.y='p'")
+async def _(pg):
+    await ev(pg, YP % 140000); await esp(pg, 700)
+    a = [await txt(pg, '#ypB'), await txt(pg, '#ypH')]
+    await pg.fill('#pTotal', '100000'); await esp(pg, 300); b = [await txt(pg, '#ypB'), await txt(pg, '#ypH'), await ev(pg, "numS(document.getElementById('pInt').value)")]
+    h = await ev(pg, "[hrs(hoursAdd(121400))+' h',hrs(hoursAdd(81400))+' h']")   # Tarjeta BAC ₡620,000 al 36 %: interés ₡18,600; con ₡140,000 baja ₡121,400; con ₡100,000, ₡81,400
+    if a != ['₡121,400', h[0]] or b != ['₡81,400', h[1], 18600]: return f'las cajitas: al abrir {a}, con ₡100,000 {b} (horas esperadas {h})'
+@ck('pf6-frase-a-la-vista-solo-si-no-alcanza', 'pro', pre=sab('shPay', "ov=!bad&&!!R6&&R6.key==='pay_int_over'", "ov=false"))
+async def _(pg):
+    malos = []
+    for monto, debe in ((10000, True), (140000, False), (18600, False)):
+        await ev(pg, "closeSheet(true)"); await ev(pg, YP % monto); await esp(pg, 700)
+        r = await ev(pg, """()=>{const p=document.getElementById('pOver'),d=document.querySelector('details.yp-more'),h=document.getElementById('pHint'),vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.height>0&&c.display!=='none'&&c.visibility!=='hidden'};
+          return {txt:p?p.innerText.replace(/\\s+/g,' ').trim():null,vista:p?vis(p):false,fuera:p?!d.contains(p):false,abierto:d.open,debajo:p&&document.getElementById('ypH').closest('.e1-duo').getBoundingClientRect().bottom<=p.getBoundingClientRect().top,dentro:h.innerText.trim()}}""")
+        if debe and not (r['txt'] or '').startswith('Este pago no alcanza para los intereses del mes (unos ₡18,600).') or (debe and (not r['vista'] or not r['fuera'] or r['abierto'] or not r['debajo'] or 'no alcanza' in r['dentro'])): malos.append((monto, 'tiene que verse a la vista', r))
+        if not debe and (r['vista'] or 'no alcanza' in (r['txt'] or '') or 'no alcanza' in r['dentro']): malos.append((monto, 'no tiene que salir', r))
+    # escribiendo: de alcanza a no alcanza y de vuelta
+    await ev(pg, "closeSheet(true)"); await ev(pg, YP % 140000); await esp(pg, 500); await pg.fill('#pTotal', '5000'); await esp(pg, 300); a = await txt(pg, '#pOver')
+    await pg.fill('#pTotal', '140000'); await esp(pg, 300); b = await txt(pg, '#pOver')
+    if not (a or '').startswith('Este pago no alcanza') or b: malos.append(('escribiendo', a, b))
+    if malos: return f'la frase «Este pago no alcanza…»: {malos}'
+@ck('pf6-frase-en-ingles', 'pro', lang='en', pre=sab('shPay', "ov=!bad&&!!R6&&R6.key==='pay_int_over'", "ov=false"))
+async def _(pg):
+    await ev(pg, YP % 10000); await esp(pg, 700); t = await txt(pg, '#pOver')
+    if not (t or '').startswith("This payment doesn't cover this month's interest (about ₡18,600)."): return f'en inglés: {t!r}'
+# todo monto con coma de miles: texto visible y valor de los campos. Un número de 4 cifras o más sin coma (salvo un año) es una falla
+SINCOMA = """()=>{const out=[],mira=(s,d)=>{(s.match(/[0-9][0-9,.]*/g)||[]).forEach(x=>{const y=x.replace(/[.,]+$/,''),e=y.split('.')[0];if(/^[0-9]{4,}$/.test(e)&&!/^(19|20)[0-9]{2}$/.test(e)&&!(y.includes('.')&&/^[0-9]+\\.[0-9]{1,2}$/.test(y)&&e.length<4))out.push(d+': '+x)})};
+  const R=document.getElementById('sheet').classList.contains('open')?document.getElementById('sheet'):document.getElementById('view');mira(R.innerText,'texto');R.querySelectorAll('input').forEach(i=>{if(i.type!=='date'&&i.type!=='hidden')mira(i.value,'campo '+i.id)});return out}"""
+@ck('comas-yp3-y-pro', 'pro', src=("comas", "const pfG=x=>x==null||x===''||!isFinite(+x)?'':Number(x).toLocaleString('en-US',{useGrouping:true,maximumFractionDigits:2});", "const pfG=x=>x==null||x===''||!isFinite(+x)?'':Number(x).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2});"))
+async def _(pg):
+    malos = []
+    for nom, js in (('yp-3 tarjeta', YP % 140000), ('yp-3 monto grande', YP % 1234567), ('yp-3 no alcanza', YP % 10000)):
+        await ev(pg, "closeSheet(true)"); await ev(pg, js); await esp(pg, 700); await pg.evaluate("document.querySelector('details.yp-more').open=true"); await esp(pg, 200)
+        r = await ev(pg, SINCOMA); campos = await ev(pg, "[...document.querySelectorAll('#sheet input')].map(i=>i.id+'='+i.value)")
+        if r: malos.append((nom, r, campos))
+    # el pago que se anota con los campos con comas es el mismo
+    await ev(pg, "closeSheet(true)"); await ev(pg, YP % 140000); await esp(pg, 600); await pg.click('#sheet [data-action=pay-confirm]'); await esp(pg, 800)
+    p = await ev(pg, "(()=>{const x=S.payments.slice(-1)[0];return [x.total,x.interest,x.principal===undefined?null:x.principal]})()")
+    if p[0] != 140000 or p[1] != 18600: malos.append(('el pago anotado con campos con coma', p))
+    # el PRO: Tu plata, la hoja del PRO, la quincena, la lista de la semana, un gasto pegado y la hoja del ingreso con la quincena
+    for nom, js in (('Tu plata', "closeSheet(true);tab='savings';render()"), ('hoja del PRO', "closeSheet(true);shPro()"), ('detalle quincena', "closeSheet(true);shPfQuin()"), ('lista de la semana', "closeSheet(true);shPfList()"),
+                    ('gasto pegado', "closeSheet(true);pfTake('Compra aprobada por ₡1,234,567.00 en GRANDE el 05/10/2026')"), ('ingreso: Cambiar', "closeSheet(true);ingEdit=true;shIng()"), ('ahorro', "closeSheet(true);shPfFund()"), ('gastos del año', "closeSheet(true);shPfYear()")):
+        await ev(pg, js); await esp(pg, 700); r = await ev(pg, SINCOMA)
+        if r: malos.append((nom, r))
+    if malos: return f'montos sin coma de miles: {malos}'
+# ======================================================================= H1 · la hoja del ingreso A, con la quincena del PRO
+@ck('h1-ingles-px_ob_h3note', 'pro', lang='en', sab="I18N.en.px_ob_h3note='Paid every two weeks: add both. If it changes, use a slow month.'")
+async def _(pg):
+    r = await ev(pg, "({d:I18N.en.px_ob_h3note,v:pt('ob_h3note'),q:I18N.en.ing_quin})")
+    if r['d'] != 'Paid twice a month: add both. If it changes, use a slow month.' or r['v'] != r['d'] or r['q'] != 'If you are paid twice a month, add both.': return f'inglés: {r}'
+    await ev(pg, "const o=onbData;S.onboarded=false;save();render()"); await esp(pg, 500)
+    h = await ev(pg, "(()=>{const n=document.querySelector('.onb-note3');return n?n.innerText:null})()")
+    if h not in (None, r['d']): return f'la bienvenida en inglés dice {h!r}'
+@ck('h1-hoja-a-y-quincena-del-pro', 'pro', sab="ppQField=function(){return ''}")
+async def _(pg):
+    await ev(pg, "shSettings('sSal')"); await esp(pg, 800)
+    a = await ev(pg, "[...document.querySelectorAll('#sheet .ing-duo .mini')].map(x=>x.innerText.replace(/\\s+/g,' ').trim())")
+    if a != ['Cada mes ₡1,450,000', 'Día de pago 24', 'Aguinaldo llega en diciembre —', 'Salario escolar llega en enero —'] and len(a) != 4: return f'la hoja A: {a}'
+    await pg.click('#ingChg'); await esp(pg, 600)
+    r = await ev(pg, "({sal:!!document.getElementById('sSal'),pay:!!document.getElementById('sPay'),agui:!!document.getElementById('sAgui'),esc:!!document.getElementById('sEsc'),q:!!document.getElementById('pQon'),qa:(document.getElementById('pQa')||{}).value})")
+    if not all([r['sal'], r['pay'], r['agui'], r['esc'], r['q']]) or r['qa'] != '700,000': return f'«Cambiar» con el PRO: {r}'
+    await pg.click('#pQon [data-v="0"]'); await esp(pg, 300); await pg.click('#sheet [data-action=ing-save]'); await esp(pg, 700)
+    q = await ev(pg, "(ppS().q||{}).on")
+    if q is not False: return f'guardar con «Una vez al mes» no apagó la quincena: {q}'
+    await ev(pg, "closeSheet(true);shSettings('sSal')"); await esp(pg, 500); await pg.click('#ingChg'); await esp(pg, 500)
+    await pg.click('#pQon [data-v="1"]'); await esp(pg, 300); await pg.fill('#pQa', '900,000'); await pg.click('#sheet [data-action=ing-save]'); await esp(pg, 700)
+    q = await ev(pg, "ppS().q")
+    if not q or q.get('on') is not True or q.get('a') != 900000: return f'la quincena guardada desde la hoja A: {q}'
+    await ev(pg, "closeSheet(true);shSettings('sSal')"); await esp(pg, 500); await pg.click('#ingChg'); await esp(pg, 500); await pg.click('#pQon [data-v="0"]'); await esp(pg, 200)
+    await pg.click('#sheet [data-action=ing-back]'); await esp(pg, 500)
+    ask = await ev(pg, "document.getElementById('confirm').classList.contains('open')")
+    if not ask: return 'cambiar la quincena y tocar Atrás no pregunta «¿Salir sin guardar?»'
+@ck('h1-sin-pro-la-hoja-no-trae-la-quincena', 'sin', sab="PFV.e='c';ppOn=()=>true")
+async def _(pg):
+    await ev(pg, "shSettings('sSal')"); await esp(pg, 700); await pg.click('#ingChg'); await esp(pg, 500)
+    n = await ev(pg, "document.querySelectorAll('#pQon,#pQa').length")
+    if n: return f'sin el PRO la hoja del ingreso trae la quincena del PRO: {n}'
+# ======================================================================= el recorrido de cada pestaña sigue andando con lo nuevo (tarjeta del consejo en Hoy, cajitas en Tu mes, fila en Tu plata)
+@ck('recorrido-de-hoy-y-de-tu-plata-siguen-andando', 'pro', sab="document.addEventListener('click',e=>{if(e.target.closest('[data-action=tour-next]'))e.stopImmediatePropagation()},true)", multi=True)
+async def _(b, o):
+    malos = []
+    for tb in ('today', 'savings'):   # cada recorrido en una página nueva (después de un recorrido, la puerta del siguiente queda fuera de pantalla: pasa igual en la O con la hoja A)
+        ctx, pg = await o(); await ir(pg, tb, 900)
+        await pg.click(f'#view [data-action=tour][data-tt={tb}]', timeout=8000); await esp(pg, 900); pasos = 0
+        while await ev(pg, "tourI>=0") and pasos < 12:
+            await pg.click('[data-action=tour-next]', timeout=4000); await esp(pg, 500); pasos += 1
+        fin = await ev(pg, "tourI")
+        if pasos < 2 or fin >= 0: malos.append((tb, 'pasos', pasos, 'tourI', fin))
+    if malos: return f'el recorrido: {malos}'
+# ======================================================================= diccionario y código
+@ck('diccionario-paridad-es-en', 'pro', sab="delete I18N.en.pf_seal_alt")
+async def _(pg):
+    r = await ev(pg, """()=>{const E=I18N.es,N=I18N.en,ke=Object.keys(E),kn=Object.keys(N),ph=s=>(String(s).match(/\\{\\w+\\}/g)||[]).sort().join();
+      return {ne:ke.length,nn:kn.length,solo:ke.filter(k=>!(k in N)).concat(kn.filter(k=>!(k in E))),mal:ke.filter(k=>k in N&&ph(E[k])!==ph(N[k])),vacias:ke.filter(k=>/^(pf_|ing_|pay_int_)/.test(k)&&(!String(E[k]).trim()||!String(N[k]||'').trim())),pf:ke.filter(k=>/^pf_/.test(k)).length,ing:ke.filter(k=>/^ing_/.test(k)).length}}""")
+    if r['solo'] or r['mal'] or r['ne'] != r['nn'] or r['vacias'] or r['pf'] != 33 or r['ing'] != 10: return f'diccionario: {r}'
+SRC_OA = open(f'{SP}/maq-OA/index.sinwebp.html', encoding='utf-8').read(); SRC_PF = open(f'{SP}/maq-PF/index.sinwebp.html', encoding='utf-8').read()
+def codigo(src):
+    if '(?' + '<' in src: return 'trae un lookbehind'
+    if any(l.startswith('const WEBP=') for l in src.split('\n')): return 'trae la línea WEBP'
+    css = lambda s: s[s.index('<style>'):s.index('</style>')]
+    root = lambda s: re.findall(r'(:root[^{}*/]*)\{([^}]*)\}', css(s))
+    if root(src) != root(SRC_OA): return 'los bloques :root cambiaron (ni un token nuevo, ni dorado)'
+    pf = css(src)[css(src).find('/* ===== PF'):]
+    if re.search(r'#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(', pf): return 'hay colores escritos a mano en el CSS de PF/Q'
+    if re.search(r'gold|dorad|#d4af37|#ffd700', pf, re.I): return 'hay dorado en el CSS'
+    defin = set(re.findall(r'(--[\w-]+)\s*:', css(src))); usa = set(re.findall(r'var\((--[\w-]+)', pf))
+    if usa - defin: return f'tokens que no existen: {sorted(usa - defin)}'
+    nom = re.compile('|'.join(bytes.fromhex(h).decode() for h in ['4661626c65', '4f707573', '536f6e6e6574', '4861696b75', '436c61756465', '43686174475054']))
+    if len(nom.findall(src)) > len(nom.findall(SRC_OA)): return 'nombre de modelo o de producto de IA nuevo en el código (los que ya traía la base no cuentan)'   # en hex para que no queden escritos
+    for k in re.findall(r'\b(pf_\w+):"', src):
+        if k.startswith('pf_g_'): continue
+        if f"'{k}'" not in src and f'"{k}"' not in src and k + "'" not in src: return f'clave sin uso: {k}'
+@ck('codigo-sin-lookbehind-webp-colores-ni-tokens-nuevos', 'pro')
+async def _(pg):
+    return codigo(BASE_ROTO if ROMPER else BASE)
+BASE_ROTO = BASE.replace('.pf-pb{width:100%}', '.pf-pb{width:100%;color:#c00}', 1)
+# ======================================================================= corrida
+async def main(b):
+    res = {}; errs = []; borrar = []; roto = []
+    for c in CK:
+        nom = c['nom']
+        if SOLO and not any(nom.startswith(s) for s in SOLO): continue
+        rom = ROMPER; ctxs = []; app_arch = None
+        if rom and c['src']:
+            fn = con_src(c['src'][0], c['src'][1], c['src'][2]); borrar.append(fn)
+        async def o(app='Q', W=None, **kw):
+            k = dict(m=app, W=W or c['W'], H=844, tema=c['tema'], lang=c['lang'], modo=c['modo'], demo=c['demo'] if app == 'Q' or c['demo'] != 'pro' else 'base', qs=c['qs'] if app == 'Q' else '')
+            k.update(kw)
+            if app == 'Q' and rom and c['pre']: k['pre'] = c['pre']
+            if app == 'Q' and rom and c['src']: k['arch'] = fn
+            ctx, pg = await abrir(b, **k); ctxs.append(pg)
+            if app == 'Q' and rom:
+                if c['css']: await pg.add_style_tag(content=c['css'])
+                if c['sab']: await ev(pg, c['sab'])
+                await esp(pg, 300)
+            return ctx, pg
+        try:
+            if c['multi']: r = await c['f'](b, o)
+            else:
+                ctx, pg = await o(); r = await c['f'](pg)
+        except Exception as e: r = 'reventó: ' + str(e).split('\n')[0][:200]
+        for pg in ctxs: errs += pg.errs
+        for pg in ctxs:
+            try: await pg.context.close()
+            except Exception: pass
+        if ROMPER and isinstance(r, str) and r.startswith('reventó'): r = None; roto.append(nom)   # un sabotaje que revienta no prueba nada: cuenta como «no falló»
+        res[nom] = r
+        print(('OK    ' if r is None else ('VISTA FALLAR ' if ROMPER else 'FALLA ')) + nom + ('' if r is None else ': ' + str(r)[:260]))
+    for fn in borrar:
+        try: os.remove(f'{APP}/{fn}')
+        except Exception: pass
+    malas = [k for k, v in res.items() if v is not None]
+    print('romper:', ROMPER, '| comprobaciones:', len(res), '| con falla:', len(malas), '| errores de consola:', sorted(set(errs))[:3] or 'ninguno')
+    ok = (not malas and not errs) if not ROMPER else len(malas) == len(res)
+    if roto: print('SABOTAJES QUE REVENTARON (no cuentan):', roto)
+    if ROMPER and len(malas) != len(res): print('NO FALLARON con su sabotaje:', [k for k, v in res.items() if v is None])
+    print('OK' if ok else 'FALLA'); return ok
+sys.exit(0 if asyncio.run(con_navegador(main)) else 1)

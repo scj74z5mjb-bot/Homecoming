@@ -1,0 +1,90 @@
+# Capturas de la maqueta Q: a 390 px (device_scale_factor 2 → 780 px de ancho), de día y de noche, locale es-CR, zona America/Costa_Rica, reloj fijo 2026-10-05T15:00:00 (lunes),
+# con el «Ejemplo del PRO». JPG calidad 80, recortadas a la pieza (las pantallas largas, también enteras y reducidas a 520 px). Sin la barra de pestañas (tapa la pantalla larga).
+# Salida: OUT (por defecto ../imagenes) como <nombre>-<dia|noche>.jpg.  Uso: python3 q-capturas.py [nombre ...]
+import sys, os, asyncio, io
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pf_comun import *
+from PIL import Image
+OUT = os.environ.get('OUT') or os.path.join(SP, 'imagenes'); os.makedirs(OUT, exist_ok=True)
+SEL = sys.argv[1:]
+HIDE = 'nav.tabs{display:none!important}'
+HECHAS = []
+def guardar(png, nombre, y0=None, y1=None, ancho=780, q=80):
+    im = Image.open(io.BytesIO(png)).convert('RGB')
+    if y0 is not None: im = im.crop((0, max(0, int(y0 * 2)), im.width, min(im.height, int(y1 * 2))))
+    if ancho != im.width: im = im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)
+    im.save(f'{OUT}/{nombre}.jpg', quality=q, optimize=True, progressive=True); HECHAS.append((nombre, im.width, im.height, os.path.getsize(f'{OUT}/{nombre}.jpg')))
+async def rect(pg, sel):
+    return await pg.evaluate("(s)=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {y:r.top+scrollY,h:r.height}}", sel)
+async def zona(pg, nombre, sels, pad=10, arriba=0):
+    rs = [r for r in [await rect(pg, s) for s in sels] if r]
+    assert rs, (nombre, sels)
+    y0 = min(r['y'] for r in rs) - pad - arriba; y1 = max(r['y'] + r['h'] for r in rs) + pad
+    guardar(await pg.screenshot(full_page=True), nombre, y0, y1)
+async def entera(pg, nombre): guardar(await pg.screenshot(full_page=True), nombre, ancho=520)
+async def hoja(pg, nombre, espera=900):
+    await pg.add_style_tag(content='#sheet{max-height:none!important}')
+    await pg.wait_for_timeout(espera); guardar(await pg.locator('#sheet').first.screenshot(), nombre)
+async def abrirC(b, tema, modo='pro', qs='', tab='savings', demo='pro'):
+    ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo=modo, qs=qs, demo=demo)
+    await pg.add_style_tag(content=HIDE); await ir(pg, tab, 2400 if tab == 'today' else 900)   # los carretes de Hoy ruedan hasta 1,8 s
+    return ctx, pg
+CAPS = {}
+def cap(f): CAPS[f.__name__[2:].replace('_', '-')] = f; return f
+@cap
+async def c_plata_sin_pro(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'sin'); await zona(pg, nom, ['#yearlyCard', '#view .pf-entry', '#view .e1-endrow']); return ctx, pg
+@cap
+async def c_plata_sin_pro_entera(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'sin'); await entera(pg, nom); return ctx, pg
+@cap
+async def c_plata_con_pro(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro'); await zona(pg, nom, ['#moneyCard', '#payOrder']); return ctx, pg
+@cap
+async def c_plata_con_pro_entera(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro'); await entera(pg, nom); return ctx, pg
+@cap
+async def c_plata_con_pro_fila(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro', qs='?q=fila'); await zona(pg, nom, ['#moneyCard', '#payOrder']); return ctx, pg
+@cap
+async def c_plata_con_pro_final(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro'); await zona(pg, nom, ['#yearlyCard', '#view .pf-entry', '#view .e1-endrow']); return ctx, pg
+@cap
+async def c_hoja_pro_sin(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'sin'); await pg.click('#view .pf-entry [data-action=pf-pro]'); await hoja(pg, nom); return ctx, pg
+@cap
+async def c_hoja_pro_con(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro'); await pg.click('#view .pf-entry [data-action=pf-pro]'); await hoja(pg, nom); return ctx, pg
+@cap
+async def c_quincena_cajitas(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro'); await zona(pg, nom, ['#payOrder']); return ctx, pg
+@cap
+async def c_quincena_fila(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro', qs='?q=fila'); await zona(pg, nom, ['#payOrder']); return ctx, pg
+@cap
+async def c_quincena_detalle(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro'); await pg.click('#pfQ1'); await hoja(pg, nom); return ctx, pg
+@cap
+async def c_ya_pague_no_alcanza(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro', tab='today'); await pg.evaluate("shPay(S.debts[0].id,10000)"); await hoja(pg, nom); return ctx, pg
+@cap
+async def c_ya_pague_alcanza(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro', tab='today'); await pg.evaluate("shPay(S.debts[0].id,140000)"); await hoja(pg, nom); return ctx, pg
+@cap
+async def c_hoy_final(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro', tab='today'); await zona(pg, nom, ['#view .e1-duo', '#moneyTip', '#view .e1-endrow']); return ctx, pg
+@cap
+async def c_hoy_entera(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro', tab='today'); await entera(pg, nom); return ctx, pg
+@cap
+async def c_ingreso_cambiar(b, tema, nom):
+    ctx, pg = await abrirC(b, tema, 'pro'); await pg.evaluate("shSettings('sSal')"); await pg.wait_for_timeout(500); await pg.click('#ingChg'); await hoja(pg, nom); return ctx, pg
+async def main(b):
+    errs = []
+    for k, f in CAPS.items():
+        if SEL and k not in SEL: continue
+        for tema, suf in (('light', 'dia'), ('dark', 'noche')):
+            ctx, pg = await f(b, tema, f'q-{k}-{suf}'); errs += pg.errs; await ctx.close()
+    for h in HECHAS: print(h)
+    print('errores de consola:', errs[:3] or 'ninguno')
+asyncio.run(con_navegador(main))

@@ -1,0 +1,10 @@
+romper: True | variantes: 2 × con y sin el PRO × es y en | funciones de hoja: 38 | estados mirados: 53 | con algo malo a la vista: 46 | errores de página o consola: 0
+   ('q-cajitas/pro/es/savings', ['{monto}'])
+   ('q-cajitas/pro/es/shAlbum', ['{monto}'])
+   ('q-cajitas/pro/es/shBudget', ['{monto}'])
+   ('q-cajitas/pro/es/shDebt', ['{monto}'])
+   ('q-cajitas/pro/es/shEss', ['{monto}'])
+   ('q-cajitas/pro/es/shExtra', ['{monto}'])
+   ('q-cajitas/pro/es/shFund', ['{monto}'])
+   ('q-cajitas/pro/es/shFundLog', ['{monto}'])
+OK

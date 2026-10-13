@@ -1,0 +1,25 @@
+q-humo : OK
+q-humo --romper: OK
+q-func : FALLA
+q-func --romper: FALLA
+q-desbordes : FALLA
+q-igual : FALLA
+q-desbordes --romper: OK
+q-alto : OK
+q-alto --romper: OK
+q-igual --romper: OK
+--- reruns con el código final de las medidas ---
+q-montos : OK
+q-montos --romper: OK
+q-pf6-mate : OK
+q-pf6-mate --romper: OK
+q-humo : OK
+q-func : OK
+q-humo --romper: OK
+q-hojaA : RESULTADO: todo bien
+q-func --romper: OK
+q-hojaA --romper: ROMPER: fallaron 9 de 9 | no fallaron: ninguna
+q-desbordes : OK
+q-igual : OK
+q-igual --romper: OK
+q-desbordes --romper: OK
