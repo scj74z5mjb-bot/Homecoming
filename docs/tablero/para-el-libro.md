@@ -260,3 +260,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer (20:55:16Z): «si yo no pienso vivir pero si intentar que sea un extra interesante que ojalá no nos cueste plata»
 - Queda decidido el objetivo: Homecoming no es para vivir de ella. Se busca un ingreso extra, y como mínimo que no cueste plata. Cómo se mide «no cuesta plata» (solo operación, u operación y herramientas) no está decidido; Tablero propone una regla en el hilo.
 - No cambia nada del producto ni del precio. Nada se cobra antes del abogado.
+
+## 14 oct 2026, 2:58 p. m. CR (20:58Z) · Cómo se mide «que no cueste plata» (hilo de Tablero)
+- Tablero propuso (20:56Z): «no cuesta plata» = ya lanzada, la app paga mantenerla viva (servidor, dominio, Apple) más las herramientas que de verdad se sigan usando; lo gastado en construirla va aparte. Regla posible: a los 6 meses de lanzar, mirar si lo que entra cubre eso; si no, bajar herramientas o dejarla viva con lo mínimo. Preguntó si incluir recuperar lo ya gastado.
+- Wilmer (20:58:20Z): «si me gusta y lo que ya gasté, pues no es un deal breaker es que estoy haciendo mi primer app vibecoded entonces es un aprendizaje que voy a usar a futuro»
+- Queda decidido: la medida es la propuesta (mantenerla más las herramientas que sigan), y lo ya gastado en construirla no se cuenta: es aprendizaje. La revisión a los 6 meses de lanzar es la regla que le gustó; los 6 meses no salen de ningún dato y se pueden mover.
