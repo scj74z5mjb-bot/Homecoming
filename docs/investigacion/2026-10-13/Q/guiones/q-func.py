@@ -923,7 +923,7 @@ BASE_ROTO = BASE.replace('.pf-pb{width:100%}', '.pf-pb{width:100%;color:#c00}', 
 JS_PB = """()=>{const e=document.getElementById('paybar'),r=e.getBoundingClientRect(),cs=getComputedStyle(e),q=id=>{const x=document.getElementById(id),b=x.getBoundingClientRect();return {l:b.left,r:b.right,t:b.top,b:b.bottom,w:b.width,h:b.height,sw:x.scrollWidth,cw:x.clientWidth,sh:x.scrollHeight,ch:x.clientHeight,tx:x.textContent}};
  const p=S.payments[S.payments.length-1],d=p&&S.debts.find(x=>x.id===p.debt),fc=document.querySelector('#view .focus-card');
  return {on:e.classList.contains('on'),vis:cs.visibility,op:+cs.opacity,l:r.left,r:r.right,t:r.top,b:r.bottom,h:r.height,W:innerWidth,H:innerHeight,A:q('pbA'),B:q('pbB'),U:q('pbUndo'),role:e.getAttribute('role'),live:e.getAttribute('aria-live'),
-  toast:document.getElementById('toast').classList.contains('on'),toastx:document.getElementById('toast').textContent,card:fc?fc.innerText.replace(/\\s+/g,' ').trim():null,name:d?d.name:null,horas:hrs(hoursFloor()-window.__h0),qb:t('pay_toast',{hours:hrs(hoursFloor()-window.__h0)}),undo:t('undo'),lang:S.lang}}"""
+  toast:document.getElementById('toast').classList.contains('on'),toastx:document.getElementById('toast').textContent,card:fc?fc.innerText.replace(/\\s+/g,' ').trim():null,name:d?d.name:null,horas:hrs(hoursFloor()-window.__h0),qb:t('pay_toast',{hours:hrs(hoursFloor()-window.__h0)}),monto:p?money(p.total):null,undo:t('undo'),lang:S.lang}}"""
 def caja(pg, sel): return ev(pg, "(s)=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom}}", sel)
 async def pb_pagar(pg, via):
     """paga como la persona: toca el botón y confirma. Devuelve la caja del botón tocado (en pantalla, al tocarlo) y el texto de la tarjeta de Hoy antes."""
@@ -957,8 +957,10 @@ def pb_mal(r, bt, antes, via, k):
     for n in ('A', 'B', 'U'):
         x = r[n]
         if x['sw'] > x['cw'] + 1 or x['sh'] > x['ch'] + 1 or x['l'] < r['l'] or x['r'] > r['r'] or x['t'] < r['t'] or x['b'] > r['b']: m.append((k, via, f'[corta] el texto {n} se corta o se sale', x)); break
-    qa = (f"Listo: {r['name']} pagado ✓." if es else f"Done: {r['name']} paid ✓."); qb = r['qb']   # el mismo texto que el aviso de siempre (t() pone «1 hora» en singular)
-    if not qb.startswith('Pago anotado. ' if es else 'Payment saved. ') or r['horas'] not in qb: m.append((k, via, '[texto] pay_toast cambió', qb))
+    # arreglo del 14 oct (tarde): línea fuerte = pay_toast (el texto de siempre; t() pone «1 hora» en singular); línea chica = el nombre de la deuda · el monto pagado (S.payments, money()); sin ✓ en el texto
+    qa = r['qb']; qb = f"{r['name']} · {r['monto']}"
+    if not qa.startswith('Pago anotado. ' if es else 'Payment saved. ') or r['horas'] not in qa: m.append((k, via, '[texto] pay_toast cambió', qa))
+    if '✓' in r['A']['tx'] + r['B']['tx']: m.append((k, via, '[texto] el ✓ quedó también en el texto', r['A']['tx'], r['B']['tx']))
     if r['A']['tx'] != qa or r['B']['tx'] != qb or r['U']['tx'] != ('Deshacer' if es else 'Undo'): m.append((k, via, '[texto]', r['A']['tx'], r['B']['tx'], r['U']['tx'], qa, qb))
     if r['role'] != 'status' or r['live'] != 'polite': m.append((k, via, '[aria]', r['role'], r['live']))
     if via == 'hoy' and (not antes or antes == r['card']): m.append((k, via, '[siguiente] la tarjeta de Hoy no pasó al pago siguiente', antes, r['card']))
@@ -971,6 +973,7 @@ VPB = [V('.paybar{top:auto!important;bottom:150px!important}', '[mitad]'),
        V('#pbB{padding-bottom:40px!important}', '[alto]'),
        dict(k='sab', c="(()=>{window.payBar=function(o){toast(t('pay_toast',{hours:o.hours}))}})()", e='[franja]'),
        VS("t('pay_toast',{hours:o.hours})", "t('pay_toast',{hours:o.hours+'0'})", '[texto]'),
+       VS("money(o.amount)", "money(o.amount*2)", '[texto]'),
        dict(k='sab', c="document.getElementById('paybar').removeAttribute('aria-live')", e='[aria]'),
        dict(k='sab', c="(()=>{window.transition=function(fn){}})()", e='[siguiente]')]
 @ck('franja-del-pago-arriba-sin-tapar-el-boton-y-sin-cortes', 'pro', multi=True, var=VPB)
@@ -983,7 +986,7 @@ async def _(b, o):
                 for via in ('hoy', 'lista', 'extra'):
                     bt, antes = await pb_pagar(pg, via); r = await ev(pg, JS_PB); n += 1
                     malos += pb_mal(r, bt, antes, via, (lang, tema, W, H))
-    if not ROMPER: print('      franja (arriba, abajo, alto; arriba del botón tocado): ' + ' · '.join(f'{k[0][0]} {k[0][1]} {k[0][2]} {k[1]}: {v[0]}–{v[1]} ({v[2]} px; botón {v[3]})' for k, v in PB_ALTOS.items() if k[0][0] == 'es' and k[0][1] == 'light'))
+    if not ROMPER: print('      franja (arriba, abajo, alto; arriba del botón tocado): ' + ' · '.join(f'{k[0][0]} {k[0][1]} {k[0][2]} {k[1]}: {v[0]}–{v[1]} ({v[2]} px; botón {v[3]})' for k, v in PB_ALTOS.items() if k[0][0] == 'es' and k[0][1] == 'light') + ' · alto por ancho (mín–máx, todas las combinaciones): ' + ' · '.join(f'{W}: {min(v[2] for k, v in PB_ALTOS.items() if k[0][2] == W)}–{max(v[2] for k, v in PB_ALTOS.items() if k[0][2] == W)} px' for W in (390, 360, 320)))
     if malos: return f'la franja del pago ({n} pagos): {malos[:3]}' + ('' if ROMPER else ' ' + ' | '.join(str(m) for m in malos[3:12]))
 # «Deshacer» de la franja hace lo mismo que «Deshacer el último pago» de Progreso: los dos dejan los saldos, los pagos y los stickers como antes de pagar. Con teclado: se alcanza (tabIndex 0), mide 44 × 44, con el foco adentro no se va sola, Enter pregunta.
 JS_FOTO = "JSON.stringify({d:S.debts.map(d=>[d.id,d.balance]),p:S.payments.map(p=>p.id),e:(S.earned||[]).slice().sort()})"
@@ -1049,13 +1052,13 @@ async def _(b, o):
     dur = round(offs[0] - ons[-1]) if ons and offs else None; PB_MOV['dura'] = dur
     if dur is None or not (3800 <= dur <= 4400): malos.append(('[dura] no se fue sola a los ~4 s', dur, tt[-4:]))
     # tocarla: se cierra y no deshace
-    n0 = await ev(pg, "S.payments.length"); await ev(pg, "toast({pago:1,name:'Prueba',hours:'3',pid:'x'})"); await esp(pg, 400)
+    n0 = await ev(pg, "S.payments.length"); await ev(pg, "toast({pago:1,name:'Prueba',hours:'3',amount:1000,pid:'x'})"); await esp(pg, 400)
     await pg.click('#pbA'); await esp(pg, 450)
     r = await ev(pg, "({on:document.getElementById('paybar').classList.contains('on'),n:S.payments.length,ask:document.getElementById('confirm').classList.contains('open')})")
     if r['on'] or r['n'] != n0 or r['ask']: malos.append(('[toca] tocarla no la cierra o hace otra cosa', r))
     # deslizar hacia arriba la cierra; un roce de 4 px no
     async def arrastre(dy):
-        await ev(pg, "toast({pago:1,name:'Prueba',hours:'3',pid:'x'})"); await esp(pg, 400)
+        await ev(pg, "toast({pago:1,name:'Prueba',hours:'3',amount:1000,pid:'x'})"); await esp(pg, 400)
         c = await caja(pg, '#pbA'); x, y = c['l'] + 10, (c['t'] + c['b']) / 2
         await pg.mouse.move(x, y); await pg.mouse.down()
         for i in range(1, 7): await pg.mouse.move(x, y + dy * i / 6); await esp(pg, 16)
@@ -1064,7 +1067,7 @@ async def _(b, o):
     r = await arrastre(-60)
     if r['on'] or r['ask']: malos.append(('[desliza] deslizar 60 px hacia arriba no la cierra', r))
     # un roce de 4 px al tocar «Deshacer» sigue siendo un toque: pregunta (no se lo come el deslizar)
-    await ev(pg, "payBarOff()"); await esp(pg, 350); await ev(pg, "toast({pago:1,name:'Prueba',hours:'3',pid:'x'})"); await esp(pg, 400)
+    await ev(pg, "payBarOff()"); await esp(pg, 350); await ev(pg, "toast({pago:1,name:'Prueba',hours:'3',amount:1000,pid:'x'})"); await esp(pg, 400)
     c = await caja(pg, '#pbUndo'); x, y = (c['l'] + c['r']) / 2, (c['t'] + c['b']) / 2
     await pg.mouse.move(x, y); await pg.mouse.down()
     for i in range(1, 5): await pg.mouse.move(x, y - i); await esp(pg, 16)
@@ -1073,15 +1076,15 @@ async def _(b, o):
     if not r['ask']: malos.append(('[roce] tocar «Deshacer» con un roce de 4 px no pregunta', r))
     await ev(pg, "if(document.getElementById('confirm').classList.contains('open'))document.getElementById('confirmNo').click()"); await esp(pg, 400)
     # Escape
-    await ev(pg, "payBarOff()"); await esp(pg, 350); await ev(pg, "toast({pago:1,name:'Prueba',hours:'3',pid:'x'})"); await esp(pg, 300)
+    await ev(pg, "payBarOff()"); await esp(pg, 350); await ev(pg, "toast({pago:1,name:'Prueba',hours:'3',amount:1000,pid:'x'})"); await esp(pg, 300)
     await pg.focus('#pbUndo'); await pg.keyboard.press('Escape'); await esp(pg, 350)
     if await ev(pg, "document.getElementById('paybar').classList.contains('on')"): malos.append(('[escape] Escape no la cierra',))
     # recorrido: espera en la cola, como los avisos
-    r = await ev(pg, "(()=>{payBarOff();const t0=tourI;tourI=0;toast({pago:1,name:'Prueba',hours:'3',pid:'x'});const on=document.getElementById('paybar').classList.contains('on'),q=toastLater.some(m=>m&&m.pago);tourI=t0;toastLater=[];return {on,q}})()")
+    r = await ev(pg, "(()=>{payBarOff();const t0=tourI;tourI=0;toast({pago:1,name:'Prueba',hours:'3',amount:1000,pid:'x'});const on=document.getElementById('paybar').classList.contains('on'),q=toastLater.some(m=>m&&m.pago);tourI=t0;toastLater=[];return {on,q}})()")
     if r['on'] or not r['q']: malos.append(('[recorrido] durante el recorrido no espera', r))
     # entrada y pop (movimiento normal), y la salida sube
     await esp(pg, 400)
-    fr = await ev(pg, "(ms)=>{toast({pago:1,name:'Prueba',hours:'3',pid:'x'});return (" + JS_PB_CUADROS + ")(ms)}", 450)
+    fr = await ev(pg, "(ms)=>{toast({pago:1,name:'Prueba',hours:'3',amount:1000,pid:'x'});return (" + JS_PB_CUADROS + ")(ms)}", 450)
     ys = [f['ty'] for f in fr if f['ty'] is not None]; ss = [f['s'] for f in fr if f['s'] is not None]
     quieto = next((f['t'] for f in fr if f['ty'] == 0 and f['t'] > 0), None); PB_MOV['entrada'] = (round(min(ys)) if ys else None, quieto, round(min(ss), 2) if ss else None, round(max(ss), 3) if ss else None, len(fr))
     if not ys or min(ys) > -20 or quieto is None or quieto > 400: malos.append(('[entrada] no baja desde arriba en ~250 ms', PB_MOV['entrada']))
@@ -1091,7 +1094,7 @@ async def _(b, o):
     if not ys or min(ys) > -20: malos.append(('[entrada] al irse no sube', PB_MOV['salida']))
     # reducir movimiento: ningún transform animado, ni de la franja ni del ✓
     ctx2, pg2 = await o(reducir=True)
-    fr = await ev(pg2, "(ms)=>{toast({pago:1,name:'Prueba',hours:'3',pid:'x'});return (" + JS_PB_CUADROS + ")(ms)}", 450)
+    fr = await ev(pg2, "(ms)=>{toast({pago:1,name:'Prueba',hours:'3',amount:1000,pid:'x'});return (" + JS_PB_CUADROS + ")(ms)}", 450)
     fr2 = await ev(pg2, "(ms)=>{payBarOff();return (" + JS_PB_CUADROS + ")(ms)}", 350)
     mov = [f for f in fr + fr2 if f['raw'] != 'none' or (f['s'] is not None and abs(f['s'] - 1) > .001)]; PB_MOV['reducir'] = (len(fr) + len(fr2), len(mov))
     if mov: malos.append(('[reducir] con «reducir movimiento» algo se mueve', mov[:2]))

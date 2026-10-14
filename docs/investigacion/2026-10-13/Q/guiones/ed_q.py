@@ -198,7 +198,8 @@ rep("/* Q · la ESCENA de la bienvenida (14 oct): de borde a borde (el relleno d
 #      las dos llegan a payConfirm) y «Me cayó plata extra» (extraConfirm). Los otros avisos (toast) quedan como están, abajo.
 #      La franja: baja desde arriba, debajo del área segura, de borde a borde con 16 px de margen, 72 px de alto como mínimo (crece si el nombre es largo: el texto no se corta), fondo de tarjeta,
 #      borde --hair y una sombra suave (hecha de los tokens --text y --ink: sin colores nuevos). Adentro: un ✓ en un círculo --accent que hace «pop» (escala 0,6 → 1,08 → 1, 300 ms), la línea fuerte
-#      yv_paid_toast («Listo: {name} pagado ✓.»; el encargo la llama paid_toast, que no existe: es la clave que ya usa «Ya lo pagué» de los gastos del año), la línea chica pay_toast (la de siempre) y
+#      pay_toast («Pago anotado. {hours} horas a casa.», la de siempre), la línea chica con dos datos: el nombre de la deuda y el monto pagado (money()), separados por « · » (arreglo del 14 oct, tarde,
+#      pedido por el coordinador: yv_paid_toast es de los gastos del año, «pagado» decía que la deuda quedó pagada, concordaba mal y dejaba el ✓ doble; van con textContent, que no interpreta HTML: regla 6) y
 #      «Deshacer» (clave undo, la corta que ya existe): hace lo mismo que «Deshacer el último pago» de Progreso (data-action undo-pay: pregunta y deshace el último pago).
 #      Arriba la línea fuerte; abajo la chica y «Deshacer» a la derecha (así cabe en ~84 px a 390). Entra en 250 ms (translateY + opacidad), se queda 4 s y se va sola subiendo; se cierra tocándola o deslizándola hacia arriba; con el foco adentro (teclado) no se va sola; Escape la cierra.
 #      Sin confeti. La tarjeta de Hoy pasa al pago siguiente con el fundido de siempre (transition → render). Sin texto nuevo en el diccionario.
@@ -219,11 +220,12 @@ rep("let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;
     " e.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();payBarOff();}});}\n"
     "function pbTimer(){clearTimeout(pbT);const e=$('paybar');if(!e||e.contains(document.activeElement))return;pbT=setTimeout(payBarOff,4000);}\n"
     "function payBar(o){const e=$('paybar');if(!e)return;pbArma(e);const a=e.classList.contains('on');e._o=o;e.style.transition='';e.style.transform='';if(a){e.classList.remove('on');void e.offsetWidth;}e.classList.add('on');\n"
-    " $('pbA').textContent=t('yv_paid_toast',{name:o.name});$('pbB').textContent=t('pay_toast',{hours:o.hours});$('pbUndo').textContent=t('undo');pbTimer();} /* el texto va después de hacerla visible: así el lector de pantalla lo anuncia */\n"
+    " $('pbA').textContent=t('pay_toast',{hours:o.hours});$('pbB').textContent=String(o.name)+' · '+money(o.amount);$('pbUndo').textContent=t('undo');pbTimer();} /* el texto va después de hacerla visible: así el lector de pantalla lo anuncia */\n"
     "function payBarOff(){const e=$('paybar');clearTimeout(pbT);if(!e)return;if(e.contains(document.activeElement))document.activeElement.blur();e.classList.remove('on');e.style.transition='';e.style.transform='';e._o=null;}\n"
     "let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;}if(m&&typeof m==='object'){payBar(m);return;} /* Q · 14 · los pagos van a la franja de arriba */")
 # los dos pagos (payConfirm y extraConfirm) mandan lo que la franja necesita; las horas, las mismas que el aviso de siempre
-rep("toast(t('pay_toast',{hours:hrs(ph)}))", "toast({pago:1,name:d.name,hours:hrs(ph),pid})", 2)
+rep("rollNext=true;save();closeSheet();setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}", "rollNext=true;save();closeSheet();setTimeout(()=>{transition(()=>render(true));toast({pago:1,name:d.name,hours:hrs(ph),amount:pr,pid});},260);}")   # «Me cayó plata extra»: lo que bajó
+rep("toast(t('pay_toast',{hours:hrs(ph)}))", "toast({pago:1,name:d.name,hours:hrs(ph),amount:tot,pid})")   # «Ya pagué»: el total pagado
 # si el recorrido empieza con la franja a la vista, vuelve a la cola (como el aviso de abajo)
 rep("{const e=$('toast');if(e&&e.classList.contains('on')){toastLater.push(e.textContent);e.classList.remove('on');}}",
     "{const e=$('toast');if(e&&e.classList.contains('on')){toastLater.push(e.textContent);e.classList.remove('on');}}{const p=$('paybar');if(p&&p.classList.contains('on')&&p._o){toastLater.push(p._o);payBarOff();}} /* Q · 14 */")

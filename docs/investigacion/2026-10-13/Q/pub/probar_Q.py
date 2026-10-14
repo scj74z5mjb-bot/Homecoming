@@ -101,7 +101,7 @@ def parte_q(b, url):
         cargar(pg, 'mqDemo'); pg.evaluate("tab='today';render();window.scrollTo(0,0)"); pg.wait_for_timeout(2000)
         pg.click('#view .focus-card [data-action=pay]'); pg.wait_for_timeout(700); pg.click('#sheet [data-action=pay-confirm]'); pg.wait_for_timeout(800)
         r = pg.evaluate("(()=>{const e=$('paybar');if(!e)return {on:false,falta:'no hay #paybar',toast:$('toast').textContent};const r=e.getBoundingClientRect();return {on:e.classList.contains('on'),t:Math.round(r.top),b:Math.round(r.bottom),l:Math.round(r.left),r:Math.round(innerWidth-r.right),a:$('pbA').textContent,u:$('pbUndo').textContent,toast:$('toast').textContent===$('pbB').textContent&&$('toast').classList.contains('on')}})()")
-        chk(f'{tema} «Ya pagué»: la franja del pago sale arriba (16 px a los lados, en la mitad de arriba) con «Listo: … pagado ✓.» y «Deshacer», y el pago no sale abajo', r['on'] and r['t'] >= 0 and r['b'] <= 422 and r['l'] == 16 and r['r'] == 16 and r['a'].startswith('Listo: ') and r['u'] == 'Deshacer' and not r['toast'], r)
+        chk(f'{tema} «Ya pagué»: la franja del pago sale arriba (16 px a los lados, en la mitad de arriba) con «Pago anotado. … horas a casa.» y «Deshacer», y el pago no sale abajo', r['on'] and r['t'] >= 0 and r['b'] <= 422 and r['l'] == 16 and r['r'] == 16 and r['a'].startswith('Pago anotado. ') and '✓' not in r['a'] and r['u'] == 'Deshacer' and not r['toast'], r)
         pg.wait_for_timeout(4200)
         chk(f'{tema} la franja se va sola', r['on'] and not pg.evaluate("$('paybar').classList.contains('on')"))
         chk(f'{tema} sin errores de consola', pg.errs == [], pg.errs)
