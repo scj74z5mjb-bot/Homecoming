@@ -72,3 +72,22 @@ Lo que dio bien: armó la Q desde git y dio los dos md5 (`d6b9b3e6` / `5636fe10`
 
 Salidas de las medidas sobre esta Q: `salidas/tras-por-dia/` (`q-func` 48 de 48, `q-igual` 520/56/56 y 288/4 con sabotaje, `probar_Q.py` 91 de 91). El revisor no las volvió a correr; las leyó.
 
+
+---
+
+# Revisión 4 · 13 oct, noche (la etiqueta «PRO» hecha en código; Q `3db83818` / `0260bc57`, commit `0d7d41c`)
+
+Revisor independiente: modelo grande (`opus`), esfuerzo `high`, escritos en la llamada. Llamada lanzada 2026-10-14 03:58:10Z (13 oct, 9:58 p. m. CR), terminó 04:30:39Z; tool_use id `toolu_01CuMnjw4Gou22E9KmJEp6ou`. Veredicto: **se puede entregar diciendo X** (solo Chromium: no comprobado en iPhone, Safari de iOS, WebKit ni visor de claude.ai; no pudo verificar las palabras de Wilmer ni volver a correr las medidas distintas de `q-func`).
+
+Lo que comprobó: armó la Q desde git y dio los mismos md5; el parche da `3db83818` sobre PF `8fb70f06`; `:root` y los tokens iguales a PF; ningún color escrito a mano, ningún `(?<`; `pf_seal_alt` ya no existe; contraste de la letra 7,79:1 en los dos temas; la letra mide 32,2 px y queda a 3,9 px del aro en la de 44. Puso sabotajes propios contra `q-func`: 9 los atrapó la medida, 6 no, y 1 solo por casualidad.
+
+| # | Gravedad | Hallazgo | Qué se hizo |
+|---|---|---|---|
+| 1 | media (diseño) | Con el PRO prendido «PRO» sale dos veces: en la fila (etiqueta + «Presupuesto PRO · Activo»; a 320 px el título pasa a dos renglones) y en la hoja (etiqueta de 72 px encima de «Presupuesto PRO», con y sin el PRO) | No se cambia solo: va a Wilmer como pregunta, con captura |
+| 2 | media-menor | El comentario decía que la etiqueta va `aria-hidden` porque la fila ya lo dice con texto; desde Q4, sin el PRO ya no lo dice (el lector de pantalla no anunciaba «PRO») | La etiqueta de la fila lleva `aria-hidden` solo con el PRO prendido; comentario corregido; medida nueva |
+| 3 | media-menor | ESTADO l.35 y MEMORIA-CORTA l.10 seguían con la Q vieja; `salidas/tras-sello/` no decía sobre qué md5 se corrió | Actualizados; las salidas de esta vuelta dicen su md5 |
+| 4 | menor | Seis sabotajes no atrapados: «PRO» puesto con CSS (s06), etiqueta en Ajustes sin el PRO (s08), etiqueta de 30 px a 320 (s10), sin aro (s11), hoja con opacidad .15 (s12), esquinas rectas (s15); y la etiqueta quitada de la fila con el PRO prendido (s14) solo por casualidad | Medidas nuevas en `q-func` (ver NOTAS, nota de arriba) |
+| 5 | menor | Libro Q5 citaba esta revisión y un «§ sello» que no existen; capturas puestas como fuente | Corregido |
+| 6 | menor | Hora de NOTAS (12:5x a. m. UTC) y de Q4 (8:5x p. m. CR) no cuadraban con el commit (03:57Z = 9:57 p. m. CR) | Corregidas |
+| 7 | menor | Un «ChatGPT» en un comentario de Python de `ed_q.py`; el HTML trae 4 nombres heredados de la v7.57 (2 «ChatGPT», 2 «Astra») que ya están en `app/index.html` | Comentario de Python corregido; los 4 heredados no son de la Q y se dejan (cambiarlos es tocar `app/`) |
+| 8 | menor | `.pf-seal` usa `font-weight:800` y tamaños sueltos fuera de la escala de la app; en iPhone el 800 de SF puede salir más ancho | Se deja y se dice: pregunta de diseño para Wilmer / App; no comprobado en iPhone |
