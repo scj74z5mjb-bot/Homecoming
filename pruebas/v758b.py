@@ -31,19 +31,25 @@ async def main():
         # A · bola de nieve: «Faltan de anotar» (150,000) es más pequeña que Tarjeta (400,000) que se sugiere
     a=await paso4(ONBR([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan')],150000),120000,pick='snowball')
     assert a['why'].startswith('Es la más pequeña de las que anotaste: la ves en cero en '),a
-    # B · avalancha: «Faltan de anotar» al 45 % (supuesto alto) es más cara que la tuya al 30 %
-    bb=await paso4(ONBR([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan')],150000,45),120000,pick='avalanche')
-    assert bb['why'].startswith('Es la que cobra más intereses de las que anotaste (36 % al año).'),bb
+    # B · avalancha: «Faltan de anotar» es más pequeña que la tuya (150,000 contra 900,000) y su tasa (10 %) no es la de arriba: la tasa de arriba (36 %) es clara y sigue «de las que anotaste».
+    #     v7.61: «36%» sin espacio (punto 16). Con «Faltan de anotar» al 45 % (supuesto, la tasa de arriba no es clara) la frase es solo el ahorro (punto 8, ver B3)
+    bb=await paso4(ONBR([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan')],150000,10),120000,pick='avalanche')
+    assert bb['why'].startswith('Es la que cobra más intereses de las que anotaste (36% al año).'),bb
     # B2 · en inglés
-    be=await paso4(ONBR([D('a','Card',400000,20,20000),D('b','Loan',900000,36,30000,'loan')],150000,45),120000,'en','avalanche')
+    be=await paso4(ONBR([D('a','Card',400000,20,20000),D('b','Loan',900000,36,30000,'loan')],150000,10),120000,'en','avalanche')
     assert be['why'].startswith('It charges the most interest of the ones you logged (36% a year).'),be
+    # B3 · v7.61 punto 8: con «Faltan de anotar» al 45 % (supuesto alto) la tasa de arriba no es clara: solo el ahorro, sin el porqué
+    b3=await paso4(ONBR([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan')],150000,45),120000,pick='avalanche')
+    assert b3['why'].startswith('Te ahorra ₡') and 'cobra más intereses' not in b3['why'],b3
+    b3e=await paso4(ONBR([D('a','Card',400000,20,20000),D('b','Loan',900000,36,30000,'loan')],150000,45),120000,'en','avalanche')
+    assert b3e['why'].startswith('It saves you ₡') and 'charges the most interest' not in b3e['why'],b3e
     ae=await paso4(ONBR([D('a','Card',400000,20,20000),D('b','Loan',900000,36,30000,'loan')],150000),120000,'en','snowball')
     assert ae['why'].startswith('It is the smallest of the ones you logged: you see it at zero in '),ae
     # C · control: sin «Faltan de anotar» el texto es el de siempre
     c=await paso4([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan')],120000,pick='snowball')
     assert 'anotaste' not in c['why'] and c['why'].startswith('Es la más pequeña: la ves en cero en '),c
     c2=await paso4([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan')],120000,pick='avalanche')
-    assert 'anotaste' not in c2['why'] and c2['why'].startswith('Es la que cobra más intereses (36 % al año).'),c2
+    assert 'anotaste' not in c2['why'] and c2['why'].startswith('Es la que cobra más intereses (36% al año).'),c2   # v7.61 punto 16: sin espacio antes de «%»
     # D · con una compra a cuotas viva: las dos aclaraciones juntas, sin frases armadas con pedazos (una clave por frase)
     d=await paso4(ONBR([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan'),D('c','Zapatos',30000,0,10000,'cuotas')],150000),150000,pick='snowball')
     assert 'de las que anotaste, sin contar las compras a cuotas' in d['why'],d
