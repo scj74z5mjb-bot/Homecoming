@@ -265,3 +265,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Tablero propuso (20:56Z): «no cuesta plata» = ya lanzada, la app paga mantenerla viva (servidor, dominio, Apple) más las herramientas que de verdad se sigan usando; lo gastado en construirla va aparte. Regla posible: a los 6 meses de lanzar, mirar si lo que entra cubre eso; si no, bajar herramientas o dejarla viva con lo mínimo. Preguntó si incluir recuperar lo ya gastado.
 - Wilmer (20:58:20Z): «si me gusta y lo que ya gasté, pues no es un deal breaker es que estoy haciendo mi primer app vibecoded entonces es un aprendizaje que voy a usar a futuro»
 - Queda decidido: la medida es la propuesta (mantenerla más las herramientas que sigan), y lo ya gastado en construirla no se cuenta: es aprendizaje. La revisión a los 6 meses de lanzar es la regla que le gustó; los 6 meses no salen de ningún dato y se pueden mover.
+
+## 14 oct 2026, 3:00 p. m. CR (21:00Z) · Inclinación de precio: US$4,99 al mes y US$40 al año (hilo de Tablero)
+- Wilmer (21:00:10Z): «pues 4.99 al mes y los $40 al año no suena mal, pero vamos viendo entonces»
+- Es inclinación, no precio cerrado («vamos viendo»). Reemplaza como candidato principal al anual de ₡14.000 (T047) y al mensual de ~₡1.950, que eran suposición de Tablero. A ₡500 por dólar: ₡2.495 al mes y ₡20.000 al año (9,3 horas de salario mínimo al año; Zaldo, US$35,88, son 8,3).
+- Con la calculadora (app nativa, 2 % pagando, supuestos): para quedar tablas con herramientas de US$138, 3.230 personas con el anual y 4.310 con el mensual a 6 meses (2.160 a 12); con US$58, 1.630 y 2.180; solo mantenerla, 190 y 260. El anual equivale a 8 meses del mensual.
+- Tablero advierte: es más que todos los comparables ticos y más que el techo de ₡18.000 que se había puesto; a ese precio puede pagar menos gente, y no se sabe cuánto. La escala de la pregunta de la beta (₡5.000 a ₡20.000 y «Más») ya lo cubre. Nada se cobra antes del abogado.
