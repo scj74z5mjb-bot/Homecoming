@@ -2,7 +2,7 @@
 
 Pedido de Wilmer, 14 oct 2026, 1:08 p. m. CR (19:08Z): «ok algo que si podemos buscar entonces, sería ver que tan conveniente es para nosotros cobrar mensual - anual - one time big fee».
 Es una recomendación para el PRO de Homecoming en Costa Rica. **Lo legal (abogado, SUGEF, Hacienda) queda fuera**, para el fin de semana.
-Versión 2 (14 oct, tarde): corrige el borrador después de la revisión independiente (ver «Revisión» al final). Lo que cambió: se agregaron dos comparables que ya estaban en el repo (Zaldo y finerd), el costo del servidor que ya estaba estimado, las cifras de SINPE (estaban mal citadas) y la recomendación.
+Versión 3 (14 oct, tarde): corrige el borrador después de dos revisiones independientes (ver «Revisión» al final). Lo que cambió: comparables que ya estaban en el repo (Zaldo y finerd), el costo del servidor que ya estaba estimado, las cifras de SINPE (estaban mal citadas), el cobro automático del BCCR (sí se pudo abrir) y la recomendación.
 
 ## 1. Lo que ya está decidido y limita la respuesta
 
@@ -14,7 +14,7 @@ Versión 2 (14 oct, tarde): corrige el borrador después de la revisión indepen
 
 ## 2. Qué cobran los comparables, en colones y en horas de trabajo
 
-Hora de trabajo = salario mínimo 2026 del sector privado («no calificado genérico», ₡373.092,30 al mes; EY y Bloomberg Línea) ÷ 173, la misma regla de la app = **₡2.157 por hora**. Dólar: de esa misma nota sale ₡497 (₡373.092 ≈ US$751); **la tabla usa ₡500 redondeado**. Las horas no cambian al redondear.
+Hora de trabajo = salario mínimo 2026 del sector privado («no calificado genérico», ₡373.092,30 al mes; EY y Bloomberg Línea, que no pude abrir; el mismo ₡373.092 como mínimo sale en El Financiero, 1 jul 2026, citado en `docs/investigacion/2026-09-28/verificacion/4-tico.md`) ÷ 173, la misma regla de la app = **₡2.157 por hora**. Dólar: de esa misma nota sale ₡497 (₡373.092 ≈ US$751); **la tabla usa ₡500 redondeado**. Las horas no cambian al redondear.
 
 | App | Precio | En colones (a ₡500) | Horas de salario mínimo |
 |---|---|---|---|
@@ -23,12 +23,13 @@ Hora de trabajo = salario mínimo 2026 del sector privado («no calificado gené
 | **finerd** (ucraniana; está en la App Store de CR, no conecta ningún banco de CR; es para quien ya sabe de finanzas) | US$14,99 **solo mensual**, 34 días gratis | ₡7.495 al mes | 3,5 h al mes |
 | Spendee | US$35,99 al año; de por vida US$44,99 | ₡17.995; ₡22.495 | 8,3 h; 10 h |
 | Wallet | de por vida US$29,99 | ₡14.995 | 7 h |
-| Goodbudget Premium | US$79,99 al año (US$9,99 al mes) | ₡39.995 | 18 h |
+| Goodbudget Premium | US$79,99 al año (US$9,99 al mes) | ₡39.995 | 18,5 h |
 | YNAB | US$109 al año (US$14,99 al mes) | ₡54.500 | 25 h |
 | Copilot | US$95 al año (US$13 al mes) | ₡47.500 | 22 h |
 | Monefy Premium | US$59,99 (el periodo no se dice) | ₡29.995 | 14 h |
 
-- **Los comparables que se venden en CR (Diquis, Zaldo, finerd) cobran mensual.** Zaldo además ofrece anual con 40 % menos. Esto pesa contra descartar el mensual sin más.
+- **Los tres comparables que se venden en CR (Diquis y Zaldo son ticos; finerd es ucraniano y tiene 0 calificaciones en la App Store de CR) cobran mensual.** Zaldo además ofrece anual con 40 % menos. Esto pesa contra descartar el mensual sin más.
+- Ojo con lo que esos precios incluyen: finerd cobra por la App Store y es probable (no comprobado) que Diquis cobre por Google Play; las dos tiendas tienen cobro automático, que Homecoming no tiene. Y los ₡499 de Diquis son por categorías propias, algo de adorno, no por lo central de la app: por eso es un piso débil para Homecoming.
 - Casi todas las apps grandes cobran **la conexión al banco**, que Homecoming no puede dar sin servidor (`docs/investigacion/2026-09-28/6-apps-y-precios.md`). Un PRO de Homecoming no compite en lo que más se cobra.
 - Límites de los datos: los precios de Zaldo salen del código de su página en GitHub (el sitio en vivo no abrió, 29 set); los de Diquis, de su fundador en El Financiero (jun 2026), con «medio centenar de usuarios»; los de finerd, de la App Store de CR. Los de YNAB, Copilot, Monefy, Wallet y Spendee no se pudieron repetir en la verificación del 28 set («úsense solo como rango»); los de Goodbudget (App Store de EE. UU.) y YNAB (página del fabricante) sí.
 - **De por vida existe** en las apps pequeñas (Spendee, Wallet; PocketGuard US$149,99 contra US$74,99 al año, dato de un comparador sin confirmar). No encontré plan de por vida en YNAB, Copilot ni Monarch.
@@ -37,8 +38,8 @@ Hora de trabajo = salario mínimo 2026 del sector privado («no calificado gené
 
 Lo comprobado y lo que no:
 
-- **SINPE Móvil:** al cierre de mayo de 2026 había **4.801.297 suscripciones activas** (CRHoy, 26 jun 2026, según el BCCR); el buscador lo resume como 1,29 por adulto, **eso no lo vi en la nota**. Es el riel más usado. El pago por SINPE Móvil lo manda la persona a mano.
-- **Cobro periódico sin tarjeta:** el BCCR tiene el servicio **Débitos Directos** desde diciembre de 2001, para cobros periódicos (mensualidades, membresías) con una orden de domiciliación que firma la persona (página oficial del BCCR). **No comprobado** si un negocio pequeño puede usarlo, ni a través de qué banco, ni la comisión (depende de la entidad).
+- **SINPE Móvil:** al cierre de mayo de 2026 había **4.801.297 suscripciones activas** (CRHoy, 26 jun 2026, según el BCCR); la nota dice «1,29 cuentas por cada adulto»: son cuentas de teléfono, no personas. Es el riel más usado. El pago por SINPE Móvil lo manda la persona a mano.
+- **Cobro periódico sin tarjeta:** el BCCR tiene el servicio **Débitos Directos** desde diciembre de 2001. La página oficial (abierta con `curl` el 14 oct) dice que está diseñado para que personas físicas o jurídicas hagan, por medio de su entidad financiera, el cobro periódico de mensualidades y membresías, y que la persona que paga lo autoriza con una Orden de Domiciliación; la comisión depende de cada entidad. **No comprobado:** que un banco se lo acepte a una persona sin empresa, cuánto cobra, ni que sirva para montos de ₡500 a ₡2.500. Es el riel que hay que preguntarle al banco primero.
 - **Tarjeta:** 73 % usa débito en compras en persona y 47 % usa tarjetas para compras en línea (Mastercard 2024, estudio de una marca de tarjetas). Hay pasarelas ticas (Tilopay, ONVO Pay) que cobran con tarjeta y SINPE; **no comprobado** si hacen cobros recurrentes ni qué cobran.
 - **Stripe:** **no confirmado** que una persona o empresa tica pueda abrir cuenta. La documentación oficial hallada es de impuestos y dice que un negocio ubicado en Costa Rica no está soportado para recaudar impuestos; una guía de terceros dice que sí funciona. Se contradicen.
 - **Paddle y Lemon Squeezy** (intermediarios que cobran por uno): **no confirmado** que paguen a Costa Rica. Una reseña de un competidor da la comisión de Lemon Squeezy como 5 % + US$0,50 por cobro; la uso solo como ejemplo del peso de una comisión fija.
@@ -51,20 +52,21 @@ Las filas marcadas «razonamiento» no son datos medidos.
 
 | Qué importa | Mensual | Anual | Un solo pago |
 |---|---|---|---|
-| Se puede cobrar hoy en CR | Con tarjeta en pasarela con cobros recurrentes, o con débito directo (ninguno comprobado) | Tarjeta o SINPE a mano | Tarjeta o SINPE a mano |
-| Lo que ya hacen los comparables ticos | **Lo que hacen los tres** | Zaldo | Ninguno de los tres |
+| Se puede cobrar hoy en CR | SINPE a mano cada mes (sirve, pero la persona tiene que acordarse); cobro automático con tarjeta o débito directo (sin comprobar) | SINPE a mano una vez al año; tarjeta en pasarela (sin comprobar) | SINPE a mano; tarjeta en pasarela (sin comprobar) |
+| Lo que hacen los comparables que se venden en CR (Diquis, Zaldo, finerd) | **Los tres** | Zaldo | Ninguno de los tres |
 | Peso de la comisión fija en un cobro chico (ejemplo de abajo) | Muy alto | Bajo | Bajo |
 | Cuota inicial que debe pagar alguien con deudas (razonamiento) | La más chica | Mediana | La más grande |
 | Entra plata repetida para el servidor (razonamiento) | Sí | Sí | No |
 | Riesgo de que la persona no renueve | 12 decisiones al año (razonamiento) | 1 decisión al año; si paga por SINPE a mano, depende de que se acuerde (razonamiento) | Ninguno |
 | Choca con lo que la app enseña (razonamiento) | Un gasto fijo más al mes | Un gasto fijo del año (la app llama «gastos del año» a los de una vez al año) | Poco |
+| Trabajo de Wilmer revisando cada pago por SINPE y mandando el código (razonamiento) | 12 veces al año por persona | 1 vez al año | 1 vez |
 | Trabajo extra en la app | Alto (cobro y vencimiento) | Medio (vencimiento) | Bajo (un código) |
 
 **Una cuarta opción, que sale del propio informe:** el presupuesto no necesita servidor, así que se podría cobrar **un pago único por el presupuesto** y un plan anual solo por lo que sí cuesta (respaldo, otros teléfonos, pareja). No la recomiendo todavía: hoy «otro teléfono» está fuera de la beta y esto duplica las opciones para la persona. Queda anotada.
 
 ### La cuenta de la comisión fija
 
-Supuesto: 5 % + ₡250 (US$0,50 a ₡500) por cobro. **Es un ejemplo con un solo dato secundario, no la comisión de nadie en CR.** Si las pasarelas ticas no tienen comisión fija, la diferencia se achica.
+Supuesto: 5 % + ₡250 (US$0,50 a ₡500) por cobro. **Es un ejemplo con un solo dato secundario, no la comisión de nadie en CR.** Si el SINPE a mano no cobra comisión (no comprobado) o si las pasarelas ticas no tienen comisión fija, la diferencia se achica; la cuenta pesa solo contra el cobro con tarjeta, no contra el mensual en sí. **El 55 % es el extremo**: con un mensual de ₡1.500 se pierde 21,7 %, y con el precio de Zaldo (₡2.495) 15,0 %.
 
 | Cobro | Comisión | Se pierde | Entra |
 |---|---|---|---|
@@ -88,9 +90,9 @@ Supuesto: 5 % + ₡250 (US$0,50 a ₡500) por cobro. **Es un ejemplo con un solo
 - **Consecuencia para el precio (cuenta mía, con supuestos):** si el costo por persona al año es de ₡60–150 (caso de 1.000 personas) y paga una fracción *c* de las personas:
   - un anual de ₡6.000 cubre el servidor si *c* ≥ 1 a 2,5 %; uno de ₡12.000, si *c* ≥ 0,5 a 1,25 %;
   - un pago único de ₡18.000 cubre el servidor de todas las personas que esa pagadora representa durante 2,4 a 6 años con *c* = 2 %, y 6 a 15 años con *c* = 5 %;
-  - a 100 personas el costo por persona es más alto (hasta ₡360 al año) y el pago único dura menos (cerca de 1 año con *c* = 2 %).
+  - a 100 personas el costo por persona es más alto: ₡60–360 al año con el plan gratis, y **₡600–900 al año** si las versiones siguen al ritmo real de la semana del 26 set (30 al mes: S5 §4.1, plan Personal de US$9 más dominio, US$10–15 al mes). Con eso el pago único de ₡18.000 dura entre 0,4 y 6 años con *c* = 2 %.
 - Las cifras de conversión (*c*) **son supuestos míos, no datos**: no hay ninguna medición de cuánta gente pagaría.
-- O sea: **el costo del servidor no descarta el pago único** (como decía el borrador); lo que lo hace menos atractivo al principio es que con pocas personas el costo es casi fijo, y que el dinero entra una sola vez.
+- O sea: **el costo del servidor no descarta el pago único** (como decía el borrador). Tampoco decide entre anual y pago único: lo que decide es **cuánto tiempo se queda la gente**, que no se sabe. Un pago único de ₡18.000 equivale a 3 años de un anual de ₡6.000 (o 1,5 de uno de ₡12.000); si la persona se queda más tiempo, el anual deja más; si se va antes, el pago único deja más.
 
 ## 6. Lo que no se sabe y decide la respuesta
 
@@ -104,9 +106,9 @@ Supuesto: 5 % + ₡250 (US$0,50 a ₡500) por cobro. **Es un ejemplo con un solo
 
 Lo que **cambiaría** esta recomendación: que ONVO, Tilopay o el débito directo permitan cobros mensuales sin comisión fija y que la beta muestre que la gente prefiere una cuota chica por mes (entonces el mensual sería razonable, como lo hacen Zaldo, finerd y Diquis); o que el costo de Netlify salga mucho más bajo de lo estimado (entonces sube el peso del pago único); o que nadie quiera pagar nada en la beta (entonces el precio no importa).
 
-- **Por qué anual:** con pocas personas el costo del servidor es casi fijo y hace falta plata que vuelva; el anual cuesta menos al empezar que un pago grande; una baja al año duele menos que doce; y es lo que Zaldo ofrece junto al mensual (a 60 % de los 12 meses). Estas razones son de lógica, no medidas.
-- **Por qué no mensual todavía:** el riel más usado (SINPE Móvil) no cobra solo, y el cobro automático (tarjeta recurrente o débito directo) está sin comprobar para un negocio como este. **Los tres comparables ticos cobran mensual**, así que si ese riel resulta posible, hay que volver a mirarlo.
-- **Por qué no un pago único todavía:** con pocas personas el costo del servidor es casi fijo y el dinero entra una sola vez; un pago único de ₡18.000 a ₡30.000 es mucho de una vez para quien está endeudado; y si se vende a menos de 3 veces el anual se pierde a quien habría pagado el anual (la regla de 3 a 5 veces viene de vendedores de herramientas y de un desarrollador independiente, no de mediciones). Un pago único a 3 veces el anual o más es **razonable después**, con más de 1.000 personas y el costo medido.
+- **Por qué anual:** cuesta menos al empezar que un pago grande; es una sola decisión y un solo cobro al año (si se paga por SINPE a mano, 12 veces menos trabajo que el mensual, pero depende de que la persona se acuerde); y es lo que Zaldo ofrece junto al mensual (a 60 % de los 12 meses). Estas razones son de lógica, no medidas. **El servidor casi no pesa en esta elección** (sección 5).
+- **Por qué no mensual todavía:** pagado por SINPE a mano, el mensual son 12 pagos al año que revisar y que la persona tiene que recordar; el cobro automático (tarjeta recurrente o débito directo del BCCR, que existe para personas físicas) está **sin comprobar** para un negocio como este. **Los tres comparables que se venden en CR cobran mensual**, así que si el cobro automático resulta posible, el mensual debe ofrecerse al lado del anual, como Zaldo.
+- **Por qué no un pago único todavía:** un pago único de ₡18.000 a ₡30.000 es mucho de una vez para quien está endeudado; no se sabe cuánto tiempo se queda la gente (sección 5); y si se vende a menos de 3 veces el anual se pierde a quien habría pagado el anual (la regla de 3 a 5 veces viene de vendedores de herramientas y de un desarrollador independiente, no de mediciones). Un pago único a 3 veces el anual o más es **razonable después**, con más de 1.000 personas y el costo medido.
 - **Precio para probar: entre ₡6.000 y ₡18.000 al año** (2,8 a 8,3 horas de salario mínimo). El piso es lo que cobra Diquis y el techo es lo que cobran Zaldo y Spendee. **Es un rango de partida, no un precio medido.**
 - **La regla del spec se respeta:** si el PRO vence, el plan y la matemática siguen gratis, el respaldo a mano sigue y lo que la persona anotó no se borra. Es una propuesta de diseño, no está en el spec.
 - **Antes de cobrar nada (en este orden):**
@@ -116,32 +118,33 @@ Lo que **cambiaría** esta recomendación: que ONVO, Tilopay o el débito direct
   4. Con el abogado: si «Apoyá Homecoming» por SINPE (que no desbloquea nada) sirve para medir si la gente paga antes de armar el cobro.
   5. Decidir con Wilmer el código «este teléfono pagó» y el vencimiento (trabajo de App).
 
-**En una frase: el PRO se cobra una vez al año, en colones, entre ₡6.000 y ₡18.000; no se cobra por mes ni un pago grande hasta tener medido el costo del servidor y cuánta gente paga.**
+**En una frase: recomiendo, como punto de partida, un anual en colones entre ₡6.000 y ₡18.000. El mensual se agrega al lado (como Zaldo) cuando se compruebe un cobro automático (débito directo o pasarela), y el pago único queda para después de medir cuánta gente paga y cuánto se queda. No es una decisión ya tomada: nada se cobra antes del abogado y de la beta.**
 
 ## Cómo llegué aquí
 
 - Supuse que «PRO» es lo que dice el spec y el libro hoy (presupuesto, respaldo automático, otros teléfonos, pareja) y que el público es el de la beta: gente con deudas, sin educación financiera.
 - La comparación de precios sale de la investigación del 28 set y de las del 29 set y 5 oct del repo; no repetí sus precios. El borrador de hoy no las había leído todas: la revisión me lo marcó.
 - Mis mayores dudas: no hay ningún dato propio de cuánto pagaría la gente; la estimación del servidor es [R]; la comisión de 5 % + US$0,50 es un ejemplo. La elección «anual» se apoya en razonamiento y en que Zaldo lo ofrece, **no en una medición**; con otros supuestos podría salir mensual o pago único.
-- La primera versión recomendaba lo mismo pero por razones peores (decía que el servidor era de costo desconocido y que el mensual era claramente malo); la revisión independiente las corrigió.
+- La primera versión recomendaba el anual por razones peores (decía que el servidor era de costo desconocido y que el mensual era claramente malo); las dos revisiones independientes las corrigieron. Esta versión llega a lo mismo con más cuidado y con el mensual como candidato.
 - Sesgo de mi entrenamiento: las reglas de precios que conozco son de EE. UU. y de tiendas de apps; en CR pueden pesar más el SINPE y pagar una vez al año (el marchamo). No consideré el estatus de la persona más allá del salario mínimo.
 - Skills: cargué `asodev-skills:monetization-strategy`; aplica a medias (está escrito para tiendas de apps y suscripciones de la App Store; Homecoming es una PWA fuera de la tienda). De ahí tomé la regla de no inventar conversión ni benchmarks y de rotular supuestos. El resto de la lista no aplicaba a un informe de investigación.
 
 ## Fuentes (evaluadas)
 
 - Repo, rama App: `docs/investigacion/2026-09-28/6-apps-y-precios.md` y `verificacion/6-apps.md` (precios y reglas de las tiendas; con confianza por dato, cinco precios de EE. UU. sin repetir); `docs/investigacion/2026-09-29/comprobantes-verificacion.md` (Zaldo). Repo, rama Diseño: `docs/investigacion/2026-10-05/finerd/A1-finerd-hechos.md` (finerd) y `servidor/S5-producto-ley-costo.md` (costo del servidor, con las tarifas de Netlify sin confirmar).
-- [Salario mínimo 2026, EY](https://www.ey.com/es_ce/technical/tax/tax-alerts/costa-rica-salario-minimo-2026) y [Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/costa-rica/salario-minimo-2026-en-costa-rica-nuevos-montos-para-el-sector-privado/). Cifras oficiales repetidas por una firma de impuestos y un medio; confiables. Solo vi resúmenes del buscador, no la tabla oficial.
+- [Salario mínimo 2026, EY](https://www.ey.com/es_ce/technical/tax/tax-alerts/costa-rica-salario-minimo-2026) y [Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/costa-rica/salario-minimo-2026-en-costa-rica-nuevos-montos-para-el-sector-privado/). Cifras oficiales repetidas por una firma de impuestos y un medio; confiables. **No pude abrirlas** (403 del proxy): solo vi el resumen del buscador.
 - [SINPE Móvil, CRHoy, jun 2026](https://crhoy.com/economia/transacciones-por-medio-de-sinpe-movil-superaron-los-%E2%82%A112-billones-durante-2025). Prensa que cita al BCCR; la revisión independiente la abrió y encontró la cifra de mayo 2026; no abrí la fuente del BCCR. (Una nota de El Financiero que usé en el borrador era de 2016 y la quité.)
-- [Débitos Directos, BCCR](https://www.bccr.fi.cr/cr/es/sistema-de-pagos/servicios-sinpe/servicios-dirigidos-a-personas/debitos-directos.html). Fuente oficial; solo vi el resumen del buscador.
-- [Mastercard 2024, preferencias de pago](https://www.mastercard.com/news/latin-america/es/sala-de-prensa/comunicados-de-prensa/pr-es/2024/junio/pagos-digitales-superan-al-efectivo-como-el-metodo-de-pago-preferido-por-los-costarricenses-revela-investigacion-de-mastercard). Estudio de una marca de tarjetas: tiene interés en que se use tarjeta. Solo vi el resumen.
+- [Débitos Directos, BCCR](https://www.bccr.fi.cr/cr/es/sistema-de-pagos/servicios-sinpe/servicios-dirigidos-a-personas/debitos-directos.html). Fuente oficial; la abrí con `curl` y la leí.
+- [Mastercard 2024, preferencias de pago](https://www.mastercard.com/news/latin-america/es/sala-de-prensa/comunicados-de-prensa/pr-es/2024/junio/pagos-digitales-superan-al-efectivo-como-el-metodo-de-pago-preferido-por-los-costarricenses-revela-investigacion-de-mastercard). Estudio de una marca de tarjetas: tiene interés en que se use tarjeta. **No pude abrirlo**: solo vi el resumen del buscador.
 - [Stripe, impuestos en Costa Rica](https://docs.stripe.com/tax/supported-countries/latin-america-and-caribbean/costa-rica). Oficial, pero es de impuestos; no responde si se abre cuenta.
 - [Reseña de Lemon Squeezy, Dodo Payments](https://dodopayments.com/blogs/lemonsqueezy-review). **Es de un competidor**: sesgado; la uso solo para el ejemplo de la comisión.
 - [Plan de por vida, Kinopio](https://kinopio.club/blog/posts/lifetime-plan/) y [glosario de Pricepush](https://pricepush.app/glossary/lifetime-purchase). Un desarrollador independiente y un vendedor de herramientas de precios: opiniones sin mediciones; solo vi resúmenes. Las reglas de «3 a 5 veces» y «2 a 12 veces» vienen de aquí.
 - [RevenueCat, State of Subscription Apps 2026](https://www.revenuecat.com/state-of-subscription-apps). Informe grande tras formulario; no lo abrí. No sostiene nada de lo de arriba.
 - [Costbench](https://costbench.com/software/personal-finance). Comparador con estilo de afiliados; sus precios chocan con los de la tienda. Solo un dato (PocketGuard) viene de ahí y va marcado sin confirmar.
-- No abrieron desde mi herramienta de búsqueda: Stripe, Paddle, Lemon Squeezy, Netlify, Registro Nacional, BCCR, Tilopay y ONVO (la red los bloquea).
+- No pude abrir (no comprobado): Stripe, Paddle, Lemon Squeezy, Netlify, Kinopio, RevenueCat, Registro Nacional, Tilopay, ONVO, EY, Bloomberg Línea y Mastercard (la red los bloquea o dan 403). Sí abrieron con `curl` CRHoy y el BCCR.
 
 ## Revisión
 
 - Versión 1 (commit `67ddedc`): revisor independiente, 14 oct 19:13–19:17Z, veredicto «no se entrega todavía». Hallazgos: faltaban Zaldo y finerd; el costo del servidor ya estaba estimado; las cifras de SINPE estaban mal citadas; tipo de cambio inconsistente; la recomendación se pasaba de los datos; no mencionaba el débito directo de SINPE; la respuesta no iba al final. Esta versión 2 los atiende.
-- Versión 2: **revisión pendiente** (ver el commit siguiente).
+- Versión 2 (commit `82fbc77`): segunda revisión independiente (otro agente, de cero), 14 oct 19:22–19:25Z, «se puede entregar después de arreglar 1–4». Hallazgos: el débito directo del BCCR sí se podía abrir; el «1,29» sí está en la nota de CRHoy; la tabla de la sección 4 favorecía al anual; la frase final sonaba a decisión; el servidor casi no pesa entre anual y pago único; los números de 100 personas dejaban fuera el ritmo real de versiones; finerd aparecía como tico; la comisión mostraba solo el peor caso; Goodbudget 18,5 h; EY, Bloomberg Línea y Mastercard decían «solo vi el resumen». Esta versión 3 los atiende.
+- Versión 3: **verificación de los arreglos pendiente** (ver el commit siguiente).
