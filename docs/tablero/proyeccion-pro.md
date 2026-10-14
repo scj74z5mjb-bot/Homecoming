@@ -3,6 +3,8 @@
 Pedido de Wilmer, 14 oct 2026, 1:32 p. m. CR (19:32Z): «quiero tener una proyección y entender que puede ser mejor para nuestro modelo, aparte que hay que saber los gastos vs. que podría terminar ganando para por lo menos cubrir esos gastos mínimos».
 Sigue a `docs/tablero/cobro-pro.md` (la recomendación de partida y las fuentes). Las tablas las genera `docs/tablero/proyeccion-pro.py` (solo biblioteca estándar): cambiá los parámetros del script y volvé a correrlo. `python3 docs/tablero/proyeccion-pro.py --prueba` comprueba que su modelo de Netlify da los mismos números que S5 (16 valores; falla si uno no calza). Solo prueba el costo de Netlify; el ingreso y los 3 años los comprobó el revisor con su propio script. **Lo legal e impositivo queda fuera**; el IVA de 13 % es un supuesto que hay que confirmar con un contador.
 
+**Calculadora (14 oct, 2:27 p. m. CR):** https://claude.ai/artifact/MxKPxP4iMWP62xNsBNx5XJ (fuente `docs/tablero/calculadora-pro.html`; pruebas `calculadora-prueba.py` y `calculadora-ejes.py`). Parte de la app nativa cobrando por la tienda (Wilmer, 2:07 p. m.: «va a ser nativa»); esta proyección supone la versión web.
+
 ## Qué es y qué no es esto
 
 - Es **una cuenta con supuestos a la vista**, no una predicción. No hay ninguna medición de cuánta gente usará la app ni de cuánta pagaría.
