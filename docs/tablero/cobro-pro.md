@@ -2,7 +2,7 @@
 
 Pedido de Wilmer, 14 oct 2026, 1:08 p. m. CR (19:08Z): «ok algo que si podemos buscar entonces, sería ver que tan conveniente es para nosotros cobrar mensual - anual - one time big fee».
 Es una recomendación para el PRO de Homecoming en Costa Rica. **Lo legal (abogado, SUGEF, Hacienda) queda fuera**, para el fin de semana.
-Versión 3 (14 oct, tarde): corrige el borrador después de dos revisiones independientes (ver «Revisión» al final). Lo que cambió: comparables que ya estaban en el repo (Zaldo y finerd), el costo del servidor que ya estaba estimado, las cifras de SINPE (estaban mal citadas), el cobro automático del BCCR (sí se pudo abrir) y la recomendación.
+Versión 4 (14 oct, tarde): corrige el borrador después de dos revisiones independientes y una verificación (ver «Revisión» al final). Lo que cambió: comparables que ya estaban en el repo (Zaldo y finerd), el costo del servidor que ya estaba estimado, las cifras de SINPE (estaban mal citadas), el cobro automático del BCCR (sí se pudo abrir) y la recomendación.
 
 ## 1. Lo que ya está decidido y limita la respuesta
 
@@ -54,9 +54,9 @@ Las filas marcadas «razonamiento» no son datos medidos.
 |---|---|---|---|
 | Se puede cobrar hoy en CR | SINPE a mano cada mes (sirve, pero la persona tiene que acordarse); cobro automático con tarjeta o débito directo (sin comprobar) | SINPE a mano una vez al año; tarjeta en pasarela (sin comprobar) | SINPE a mano; tarjeta en pasarela (sin comprobar) |
 | Lo que hacen los comparables que se venden en CR (Diquis, Zaldo, finerd) | **Los tres** | Zaldo | Ninguno de los tres |
-| Peso de la comisión fija en un cobro chico (ejemplo de abajo) | Muy alto | Bajo | Bajo |
+| Peso de la comisión fija en un cobro chico, si se cobra con tarjeta (ejemplo de abajo) | Muy alto | Bajo | Bajo |
 | Cuota inicial que debe pagar alguien con deudas (razonamiento) | La más chica | Mediana | La más grande |
-| Entra plata repetida para el servidor (razonamiento) | Sí | Sí | No |
+| Entra plata repetida (razonamiento) | Sí | Sí | No |
 | Riesgo de que la persona no renueve | 12 decisiones al año (razonamiento) | 1 decisión al año; si paga por SINPE a mano, depende de que se acuerde (razonamiento) | Ninguno |
 | Choca con lo que la app enseña (razonamiento) | Un gasto fijo más al mes | Un gasto fijo del año (la app llama «gastos del año» a los de una vez al año) | Poco |
 | Trabajo de Wilmer revisando cada pago por SINPE y mandando el código (razonamiento) | 12 veces al año por persona | 1 vez al año | 1 vez |
@@ -90,7 +90,7 @@ Supuesto: 5 % + ₡250 (US$0,50 a ₡500) por cobro. **Es un ejemplo con un solo
 - **Consecuencia para el precio (cuenta mía, con supuestos):** si el costo por persona al año es de ₡60–150 (caso de 1.000 personas) y paga una fracción *c* de las personas:
   - un anual de ₡6.000 cubre el servidor si *c* ≥ 1 a 2,5 %; uno de ₡12.000, si *c* ≥ 0,5 a 1,25 %;
   - un pago único de ₡18.000 cubre el servidor de todas las personas que esa pagadora representa durante 2,4 a 6 años con *c* = 2 %, y 6 a 15 años con *c* = 5 %;
-  - a 100 personas el costo por persona es más alto: ₡60–360 al año con el plan gratis, y **₡600–900 al año** si las versiones siguen al ritmo real de la semana del 26 set (30 al mes: S5 §4.1, plan Personal de US$9 más dominio, US$10–15 al mes). Con eso el pago único de ₡18.000 dura entre 0,4 y 6 años con *c* = 2 %.
+  - a 100 personas el costo por persona es más alto: ₡60–360 al año con el plan gratis, y **₡600–900 al año** si las versiones siguen al ritmo real de la semana del 26 set (30 al mes: S5 §4.1, plan Personal de US$9 más dominio, US$10–15 al mes). Con eso el pago único de ₡18.000 dura de 0,4 a 0,6 años con *c* = 2 % (con el plan gratis, de 1 a 6 años).
 - Las cifras de conversión (*c*) **son supuestos míos, no datos**: no hay ninguna medición de cuánta gente pagaría.
 - O sea: **el costo del servidor no descarta el pago único** (como decía el borrador). Tampoco decide entre anual y pago único: lo que decide es **cuánto tiempo se queda la gente**, que no se sabe. Un pago único de ₡18.000 equivale a 3 años de un anual de ₡6.000 (o 1,5 de uno de ₡12.000); si la persona se queda más tiempo, el anual deja más; si se va antes, el pago único deja más.
 
@@ -104,7 +104,7 @@ Supuesto: 5 % + ₡250 (US$0,50 a ₡500) por cobro. **Es un ejemplo con un solo
 
 ## 7. Recomendación (para el PRO, pensada para Costa Rica)
 
-Lo que **cambiaría** esta recomendación: que ONVO, Tilopay o el débito directo permitan cobros mensuales sin comisión fija y que la beta muestre que la gente prefiere una cuota chica por mes (entonces el mensual sería razonable, como lo hacen Zaldo, finerd y Diquis); o que el costo de Netlify salga mucho más bajo de lo estimado (entonces sube el peso del pago único); o que nadie quiera pagar nada en la beta (entonces el precio no importa).
+Lo que **cambiaría** esta recomendación: que ONVO, Tilopay o el débito directo permitan cobros mensuales sin comisión fija y que la beta muestre que la gente prefiere una cuota chica por mes (entonces el mensual podría pasar a ser el plan principal, como lo hacen Zaldo, finerd y Diquis; con solo comprobar el cobro automático, entra al lado del anual); o que nadie quiera pagar nada en la beta (entonces el precio no importa).
 
 - **Por qué anual:** cuesta menos al empezar que un pago grande; es una sola decisión y un solo cobro al año (si se paga por SINPE a mano, 12 veces menos trabajo que el mensual, pero depende de que la persona se acuerde); y es lo que Zaldo ofrece junto al mensual (a 60 % de los 12 meses). Estas razones son de lógica, no medidas. **El servidor casi no pesa en esta elección** (sección 5).
 - **Por qué no mensual todavía:** pagado por SINPE a mano, el mensual son 12 pagos al año que revisar y que la persona tiene que recordar; el cobro automático (tarjeta recurrente o débito directo del BCCR, que existe para personas físicas) está **sin comprobar** para un negocio como este. **Los tres comparables que se venden en CR cobran mensual**, así que si el cobro automático resulta posible, el mensual debe ofrecerse al lado del anual, como Zaldo.
@@ -141,10 +141,10 @@ Lo que **cambiaría** esta recomendación: que ONVO, Tilopay o el débito direct
 - [Plan de por vida, Kinopio](https://kinopio.club/blog/posts/lifetime-plan/) y [glosario de Pricepush](https://pricepush.app/glossary/lifetime-purchase). Un desarrollador independiente y un vendedor de herramientas de precios: opiniones sin mediciones; solo vi resúmenes. Las reglas de «3 a 5 veces» y «2 a 12 veces» vienen de aquí.
 - [RevenueCat, State of Subscription Apps 2026](https://www.revenuecat.com/state-of-subscription-apps). Informe grande tras formulario; no lo abrí. No sostiene nada de lo de arriba.
 - [Costbench](https://costbench.com/software/personal-finance). Comparador con estilo de afiliados; sus precios chocan con los de la tienda. Solo un dato (PocketGuard) viene de ahí y va marcado sin confirmar.
-- No pude abrir (no comprobado): Stripe, Paddle, Lemon Squeezy, Netlify, Kinopio, RevenueCat, Registro Nacional, Tilopay, ONVO, EY, Bloomberg Línea y Mastercard (la red los bloquea o dan 403). Sí abrieron con `curl` CRHoy y el BCCR.
+- No pude abrir (no comprobado): Stripe, Paddle, Lemon Squeezy, Netlify, Kinopio, RevenueCat, Tilopay, ONVO, EY, Bloomberg Línea y Mastercard (la red los bloquea o dan 403). Sí abrieron con `curl` CRHoy y el BCCR.
 
 ## Revisión
 
 - Versión 1 (commit `67ddedc`): revisor independiente, 14 oct 19:13–19:17Z, veredicto «no se entrega todavía». Hallazgos: faltaban Zaldo y finerd; el costo del servidor ya estaba estimado; las cifras de SINPE estaban mal citadas; tipo de cambio inconsistente; la recomendación se pasaba de los datos; no mencionaba el débito directo de SINPE; la respuesta no iba al final. Esta versión 2 los atiende.
-- Versión 2 (commit `82fbc77`): segunda revisión independiente (otro agente, de cero), 14 oct 19:22–19:25Z, «se puede entregar después de arreglar 1–4». Hallazgos: el débito directo del BCCR sí se podía abrir; el «1,29» sí está en la nota de CRHoy; la tabla de la sección 4 favorecía al anual; la frase final sonaba a decisión; el servidor casi no pesa entre anual y pago único; los números de 100 personas dejaban fuera el ritmo real de versiones; finerd aparecía como tico; la comisión mostraba solo el peor caso; Goodbudget 18,5 h; EY, Bloomberg Línea y Mastercard decían «solo vi el resumen». Esta versión 3 los atiende.
-- Versión 3: **verificación de los arreglos pendiente** (ver el commit siguiente).
+- Versión 2 (commit `82fbc77`): segunda revisión independiente (otro agente, de cero), 14 oct 19:22–19:25Z, «se puede entregar diciendo X, después de arreglar 1–4». Hallazgos: el débito directo del BCCR sí se podía abrir; el «1,29» sí está en la nota de CRHoy; la tabla de la sección 4 favorecía al anual; la frase final sonaba a decisión; el servidor casi no pesa entre anual y pago único; los números de 100 personas dejaban fuera el ritmo real de versiones; finerd aparecía como tico; la comisión mostraba solo el peor caso; Goodbudget 18,5 h; EY, Bloomberg Línea y Mastercard decían «solo vi el resumen». Esta versión 3 los atiende.
+- Versión 3 (commit `699a1ba`): verificación de los arreglos por el mismo revisor, 14 oct 19:28Z: 7 de 10 arreglados, 3 a medias; quedaron tres frases por corregir (los años que cubre el pago único con el costo realista, la fila «para el servidor» y una frase de lo que cambiaría la recomendación) y están corregidas en la versión 4 (commit siguiente). **Esa versión 4 no tuvo una nueva pasada del revisor**: son cuatro cambios de una línea que él mismo pidió.
