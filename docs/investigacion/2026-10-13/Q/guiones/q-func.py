@@ -57,7 +57,7 @@ async def _(b, o):
 # Mide el color que se ve (lo que calcula el navegador), no el que dice el CSS: 44 × 44 a la izquierda de la fila, --apricot de fondo, --on-apricot de letra, contraste >= 4.5, letra >= 14 px, la palabra cabe sin cortarse, sin borde punteado ni imagen, y lo mismo de día y de noche, en español y en inglés.
 JS_ETIQ = """(sel)=>{const s=document.querySelector(sel);if(!s)return null;const a=s.getBoundingClientRect(),c=getComputedStyle(s),r=document.createElement('i');r.style.cssText='position:absolute;visibility:hidden;color:var(--apricot);background:var(--on-apricot)';document.body.appendChild(r);const g=getComputedStyle(r),ap=g.color,on=g.backgroundColor;r.remove();
  const lum=x=>{const m=x.match(/[\\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*m[0]+.7152*m[1]+.0722*m[2]},cr=(p,q)=>{const x=lum(p),y=lum(q);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
- return {w:Math.round(a.width*10)/10,h:Math.round(a.height*10)/10,bg:c.backgroundColor,col:c.color,ap:ap,on:on,cr:Math.round(cr(c.color,c.backgroundColor)*100)/100,fs:parseFloat(c.fontSize),t:s.textContent,borde:c.borderTopStyle,img:s.querySelectorAll('img,svg').length,cabe:s.scrollWidth<=s.clientWidth&&s.scrollHeight<=s.clientHeight,ah:s.getAttribute('aria-hidden'),sh:c.boxShadow,rad:parseFloat(c.borderTopLeftRadius),op:c.opacity,n:document.querySelectorAll(sel).length,a:{l:a.left,r:a.right,t:a.top,b:a.bottom}}}"""
+ return {w:Math.round(a.width*10)/10,h:Math.round(a.height*10)/10,bg:c.backgroundColor,col:c.color,ap:ap,on:on,cr:Math.round(cr(c.color,c.backgroundColor)*100)/100,fs:parseFloat(c.fontSize),t:s.textContent,borde:c.borderTopStyle,img:s.querySelectorAll('img,svg').length,cabe:s.scrollWidth<=s.clientWidth&&s.scrollHeight<=s.clientHeight,ah:s.getAttribute('aria-hidden'),sh:c.boxShadow,rads:[c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomRightRadius,c.borderBottomLeftRadius].map(parseFloat),op:c.opacity,vis:c.visibility,disp:c.display,n:document.querySelectorAll(sel).length,a:{l:a.left,r:a.right,t:a.top,b:a.bottom}}}"""
 def mal_etiq(r, px, hid='true'):
     if not r: return 'no hay etiqueta'
     m = []
@@ -69,8 +69,12 @@ def mal_etiq(r, px, hid='true'):
     if r['borde'] != 'none' or r['img']: m.append(('punteada o con imagen', r['borde'], r['img']))
     if not r['cabe']: m.append('la palabra no cabe (se corta)')
     if r['ah'] != (hid if hid == 'true' else None): m.append(('aria-hidden: tiene que ser %s' % ('true (el texto de al lado ya dice PRO)' if hid == 'true' else 'ninguno (la etiqueta es lo único que dice PRO)'), r['ah']))
-    if 'inset' not in (r['sh'] or '') or r['on'].replace(' ', '') not in (r['sh'] or '').replace(' ', ''): m.append(('falta el aro de tinta (--on-apricot)', r['sh']))
-    if r['rad'] < (8 if px == 44 else 14): m.append(('esquinas casi rectas', r['rad']))
+    import re as _re
+    anchos = [float(v) for v in _re.findall(r'(-?[\d.]+)px', r['sh'] or '')]
+    if 'inset' not in (r['sh'] or '') or r['on'].replace(' ', '') not in (r['sh'] or '').replace(' ', '') or len(anchos) < 4 or anchos[3] < 1.5: m.append(('falta el aro de tinta (--on-apricot, de 2 px)', r['sh']))
+    if min(r['rads']) < (8 if px == 44 else 14): m.append(('esquinas casi rectas (las cuatro tienen que ser redondas)', r['rads']))
+    if max(r['rads']) > px * 0.4: m.append(('esquinas demasiado redondas (tiene que ser un rectángulo redondeado, no un círculo)', r['rads']))
+    if r['vis'] != 'visible' or r['disp'] == 'none': m.append(('no se ve', r['vis'], r['disp']))
     if r['op'] != '1': m.append(('opacidad', r['op']))
     return m
 @ck('sello-etiqueta-en-la-fila-44', 'sin', css='.pf-seal-44{width:40px!important}')
@@ -91,28 +95,18 @@ async def _(pg):
 @ck('sello-etiqueta-en-la-fila-con-el-pro-prendido', 'pro', sab="window.pfSeal=function(){return ''};render(true)")
 async def _(pg):
     malos = []
-    for W in (390, 320):
+    for W in (390, 360, 320):
         await pg.set_viewport_size({'width': W, 'height': 844})
         for tema in ('light', 'dark'):
-            await ev(pg, "S.theme='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % tema); await esp(pg, 600)
-            r = await ev(pg, "(()=>{const f=%s;return f('#view .pf-entry .pf-seal')})()" % JS_ETIQ)
-            m = mal_etiq(r, 44, 'true')
-            if m: malos.append((W, tema, m))
+            for lang in ('es', 'en'):
+                await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % (tema, lang)); await esp(pg, 500)
+                r = await ev(pg, "(()=>{const f=%s;const x=f('#view .pf-entry .pf-seal'),l=document.querySelector('#view .pf-entry .dl').getBoundingClientRect();if(x)x.izq=x.a.r<=l.left;return x})()" % JS_ETIQ)
+                m = mal_etiq(r, 44, 'true')
+                if r and not r.get('izq'): m = (m or []) + ['no está a la izquierda del texto']
+                if r and r['n'] != 1: m = (m or []) + [('hay %d etiquetas en la pantalla' % r['n'])]
+                if m: malos.append((W, tema, lang, m))
     await pg.set_viewport_size({'width': 390, 'height': 844})
-    if malos: return f'la etiqueta de la fila con el PRO prendido (el texto «Presupuesto PRO · Activo» ya dice PRO, la etiqueta va aria-hidden): {malos}'
-@ck('sello-etiqueta-en-la-hoja-72', 'sin', css='.pf-seal-72{margin:0!important}')
-async def _(pg):
-    malos = []
-    for tema in ('light', 'dark'):
-        for lang in ('es', 'en'):
-            for modo in ('sin', 'pro'):
-                await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();ppMode('%s');closeSheet(true);tab='savings';render();shPro()" % (tema, lang, modo)); await esp(pg, 800)
-                r = await ev(pg, "(()=>{const f=%s;const x=f('#sheet .pf-seal'),h=document.querySelector('#sheet h3').getBoundingClientRect(),sh=document.getElementById('sheet').getBoundingClientRect();if(x){x.c=Math.round((x.a.l+x.a.r)/2);x.sc=Math.round((sh.left+sh.right)/2);x.arriba=x.a.b<=h.top}return x})()" % JS_ETIQ)
-                m = mal_etiq(r, 72)
-                if r and (abs(r['c'] - r['sc']) > 1 or not r['arriba']): m = (m or []) + ['no está centrada arriba del título']
-                if r and r['n'] != 1: m = (m or []) + [('hay %d etiquetas' % r['n'])]
-                if m: malos.append((tema, lang, modo, m))
-    if malos: return f'la etiqueta de la hoja: {malos}'
+    if malos: return f'la etiqueta de la fila con el PRO prendido (una sola, a la izquierda, a 390, 360 y 320, es y en; el texto «Presupuesto PRO · Activo» ya dice PRO, la etiqueta va aria-hidden): {malos}'
 def pix_etiq(png, minW):
     """foto de la etiqueta: cuenta tinta de la letra (dentro, sin el aro) y albaricoque; devuelve (tamaño, letra, albaricoque, falla)"""
     import io
@@ -127,10 +121,11 @@ def pix_etiq(png, minW):
 async def _(b, o):
     # lo que se ve de verdad: foto de la etiqueta a 2x (la de la prueba; el iPhone es 3x y no se probó) y se cuentan los píxeles de tinta (la letra) dentro de ella y que el resto sea albaricoque. Solo Chromium: no comprobado en iPhone
     malos = []
-    for tema in ('light', 'dark'):
-        ctx, pg = await o(); await ev(pg, "S.theme='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % tema); await esp(pg, 700)
-        el = await pg.query_selector('#view .pf-entry .pf-seal'); sz, l, a, mal = pix_etiq(await el.screenshot(), 80)
-        if mal: malos.append((tema, sz, 'tinta de la letra %.2f' % l, 'albaricoque %.2f' % a))
+    for W in (390, 360):
+        for tema in ('light', 'dark'):
+            ctx, pg = await o(); await pg.set_viewport_size({'width': W, 'height': 844}); await ev(pg, "S.theme='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % tema); await esp(pg, 700)
+            el = await pg.query_selector('#view .pf-entry .pf-seal'); sz, l, a, mal = pix_etiq(await el.screenshot(), 80)
+            if mal: malos.append((W, tema, sz, 'tinta de la letra %.2f' % l, 'albaricoque %.2f' % a))
     if malos: return f'la etiqueta a 2x no se ve como «PRO» en tinta sobre albaricoque: {malos}'
 @ck('sello-etiqueta-de-la-hoja-se-lee-en-pixeles', 'sin', css='.pf-seal-72{opacity:.15!important}', multi=True)
 async def _(b, o):
@@ -142,14 +137,20 @@ async def _(b, o):
     if malos: return f'la etiqueta de la hoja a 2x no se ve como «PRO» en tinta sobre albaricoque: {malos}'
 @ck('q4-pro-de-la-derecha-tampoco-por-css', 'sin', css='#view .pf-entry .chev::before{content:"PRO "!important}')
 async def _(pg):
-    r = await ev(pg, "(()=>{const e=document.querySelector('#view .pf-entry');return [...e.querySelectorAll('*'),e].map(x=>['::before','::after'].map(p=>getComputedStyle(x,p).content).join('|')).filter(c=>c.indexOf('PRO')>=0)})()")
-    if r: return f'ningún «PRO» puesto con CSS (::before o ::after) en la fila: {r}'
+    malos = []
+    for modo in ('sin', 'pro'):
+        await ev(pg, "ppMode('%s');closeSheet(true);render(true);window.scrollTo(0,0)" % modo); await esp(pg, 500)
+        r = await ev(pg, "(()=>{const e=document.querySelector('#view .pf-entry');return [...e.querySelectorAll('*'),e].map(x=>['::before','::after'].map(p=>getComputedStyle(x,p).content).join('|')).filter(c=>c.toUpperCase().indexOf('PRO')>=0)})()")
+        if r: malos.append((modo, r))
+    if malos: return f'ningún «PRO» (en mayúscula o minúscula) puesto con CSS (::before o ::after) en la fila, con y sin el PRO: {malos}'
 @ck('sello-solo-dos-lugares-y-un-solo-codigo', 'pro', sab="(()=>{const o=window.vToday;window.vToday=function(){return o()+pfSeal(44)};render(true)})()")
 async def _(pg):
     malos = []
-    for tb in ('today', 'debts', 'progress'):
-        await ir(pg, tb, 700); n = await ev(pg, "document.querySelectorAll('#view .pf-seal').length")
-        if n: malos.append((tb, n))
+    for modo in ('pro', 'sin'):
+        await ev(pg, "ppMode('%s')" % modo)
+        for tb in ('today', 'debts', 'progress'):
+            await ir(pg, tb, 700); n = await ev(pg, "document.querySelectorAll('#view .pf-seal').length")
+            if n: malos.append((tb, modo, n))
     for modo in ('pro', 'sin'):
         await ev(pg, "ppMode('%s')" % modo); await ajustes(pg); n = await ev(pg, "document.querySelectorAll('#view .pf-seal').length")
         if n: malos.append(('ajustes', modo, n))

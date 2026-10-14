@@ -6,9 +6,9 @@
   "orden": 26,
   "codigo": "Q8",
   "version": "Maqueta Q",
-  "fecha": "2026-10-14T05:40:00Z",
+  "fecha": "2026-10-14T05:22:28Z",
   "titulo": "Con el PRO prendido, «PRO» sale dos veces",
-  "contexto": "Ya está la etiqueta «PRO» hecha en código. Con el PRO prendido, la fila de Tu plata dice «PRO» en la etiqueta y otra vez en «Presupuesto PRO · Activo». En la hoja, la etiqueta de arriba queda encima del título «Presupuesto PRO». Sin el PRO la fila dice «PRO» una sola vez, como pediste. De noche el aro de tinta casi no se ve contra el fondo.",
+  "contexto": "Ya está la etiqueta «PRO» hecha en código. Con el PRO prendido, la fila de Tu plata dice «PRO» en la etiqueta y otra vez en «Presupuesto PRO · Activo» (primera foto). En la hoja, la etiqueta de arriba queda encima del título «Presupuesto PRO», y sin prender el PRO la palabra sale otra vez en «Activar el PRO» (segunda foto). Sin el PRO la fila dice «PRO» una sola vez, como pediste. Ojo con la C: el título «Presupuesto PRO» también lo usa Ajustes, así que ahí quedaría «Presupuesto» a secas.",
   "pregunta": "¿Qué hacemos con la repetición?",
   "opciones": [
    {
@@ -33,7 +33,41 @@
    },
    {
     "src": "/_blob/eba1ccff037fe52a0ee56f09139e5891",
-    "pie": "La hoja, de noche: el aro casi no se ve."
+    "pie": "La hoja del PRO sin prender, de noche."
+   }
+  ],
+  "enlace": {
+   "url": "https://claude.ai/artifact/RaXNTdqQM1QcUjbaZwVcGT",
+   "texto": "Abrir la maqueta Q"
+  }
+ },
+ {
+  "id": "dis-q-pro-aro-noche",
+  "chat": "Diseño",
+  "columna": "te-toca",
+  "orden": 27,
+  "codigo": "Q9",
+  "version": "Maqueta Q",
+  "fecha": "2026-10-14T05:52:00Z",
+  "titulo": "La etiqueta «PRO» de noche se ve plana",
+  "contexto": "De día la etiqueta tiene un aro oscuro que la marca. De noche ese aro es casi del color del fondo y la etiqueta parece un cuadro albaricoque liso. Se lee igual. Es solo cómo se ve; no cambia ningún texto.",
+  "pregunta": "¿Hacemos algo con el aro de noche?",
+  "opciones": [
+   {
+    "letra": "A",
+    "texto": "Dejarlo así. Se lee bien.",
+    "recomendada": true,
+    "porque": "Ya contrasta bien la letra; reforzar el aro es adorno."
+   },
+   {
+    "letra": "B",
+    "texto": "Darle un aro más claro solo de noche. Yo propongo el color con lo que ya tiene la app y te lo muestro."
+   }
+  ],
+  "fotos": [
+   {
+    "src": "/_blob/eba1ccff037fe52a0ee56f09139e5891",
+    "pie": "La hoja del PRO, de noche."
    }
   ],
   "enlace": {

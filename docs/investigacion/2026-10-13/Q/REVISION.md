@@ -51,13 +51,13 @@ Lo que dio bien: el consejo sale de Tu plata con el PRO prendido y queda uno sol
 Números sobre la Q `ee4ada7e` (salidas en `salidas/tras-consejo/`): `q-func` 47 de 47 (sabotaje: 47 de 47 fallan); `q-igual` 520 de 520 y 56 de 56 iguales (sabotaje: 288 y 4 distintas); `q-montos` 44 de 44 (sabotaje falla); `q-pf6-mate` 36 de 36 (sabotaje falla); `q-hojaA` 9 de 9 (sabotaje: 9 de 9 fallan); `q-desbordes` 312 de 312 (sabotaje: 312 de 312 fallan); `q-alto` igual que antes; `q-humo` 964 estados, 0 malo; `pub/probar_Q.py` **91 de 91**, 6,03 MiB.
 Nota del revisor, sin cambio: `.claude/agents/revisor-entrega.md` sigue con `model: sonnet`; la llamada lo pasa por encima (regla T037).
 
-Llamada del revisor (Revisión 2): agente `revisor-entrega`, modelo grande (`opus`), esfuerzo `high`, escritos en la llamada; lanzada 2026-10-13 19:44:19Z, terminó ~20:03Z; tool_use id `toolu_012xT71RESr3eYF6cAmj63SJ`. Regla (coordinación, 13 oct): todo informe de revisión lleva hora UTC, id de la llamada, modelo y esfuerzo.
+Llamada del revisor (Revisión 2): agente `revisor-entrega`, modelo grande, esfuerzo `high`, escritos en la llamada; lanzada 2026-10-13 19:44:19Z, terminó ~20:03Z; tool_use id `toolu_012xT71RESr3eYF6cAmj63SJ`. Regla (coordinación, 13 oct): todo informe de revisión lleva hora UTC, id de la llamada, modelo y esfuerzo.
 
 ---
 
 # Revisión 3 · 13 oct, tarde (la hoja «Por día» sin la frase de arriba; Q `d6b9b3e6` / `5636fe10`)
 
-Revisor independiente: modelo grande (`opus`), esfuerzo `high`, escritos en la llamada. Llamada lanzada 2026-10-13 21:58:57Z, terminó ~22:24Z; tool_use id `toolu_01K378p82zeZFEp76UnJFcdP`. Veredicto: **se puede entregar diciendo X** (solo Chromium: no comprobado en iPhone, WebKit ni visor de claude.ai; no pudo leer el kanban, así que «A y A, sin nota» de Wilmer lo da el autor). Sin hallazgos graves.
+Revisor independiente: modelo grande, esfuerzo `high`, escritos en la llamada. Llamada lanzada 2026-10-13 21:58:57Z, terminó ~22:24Z; tool_use id `toolu_01K378p82zeZFEp76UnJFcdP`. Veredicto: **se puede entregar diciendo X** (solo Chromium: no comprobado en iPhone, WebKit ni visor de claude.ai; no pudo leer el kanban, así que «A y A, sin nota» de Wilmer lo da el autor). Sin hallazgos graves.
 
 Lo que dio bien: armó la Q desde git y dio los dos md5 (`d6b9b3e6` / `5636fe10`); el parche rehecho da `d6b9b3e6`; `shWeek` solo difiere en el párrafo quitado; 0 restos de `px_day_sheet` o de la frase; paridad es/en 1114 y 1114; la hoja a 320/360/390, día y noche, es y en (24 casos) quedó con cajita doble, 3 filas y cierre, 10 px entre la cajita y las filas, 0 fuera de pantalla; `q-igual` detecta dos diferencias inventadas en la hoja (texto de una fila: 56 distintas; hueco vacío: 56 distintas).
 
@@ -77,7 +77,7 @@ Salidas de las medidas sobre esta Q: `salidas/tras-por-dia/` (`q-func` 48 de 48,
 
 # Revisión 4 · 13 oct, noche (la etiqueta «PRO» hecha en código; Q `3db83818` / `0260bc57`, commit `0d7d41c`)
 
-Revisor independiente: modelo grande (`opus`), esfuerzo `high`, escritos en la llamada. Llamada lanzada 2026-10-14 03:58:10Z (13 oct, 9:58 p. m. CR), terminó 04:30:39Z; tool_use id `toolu_01CuMnjw4Gou22E9KmJEp6ou`. Veredicto: **se puede entregar diciendo X** (solo Chromium: no comprobado en iPhone, Safari de iOS, WebKit ni visor de claude.ai; no pudo verificar las palabras de Wilmer ni volver a correr las medidas distintas de `q-func`).
+Revisor independiente: modelo grande, esfuerzo `high`, escritos en la llamada. Llamada lanzada 2026-10-14 03:58:10Z (13 oct, 9:58 p. m. CR), terminó 04:30:39Z; tool_use id `toolu_01CuMnjw4Gou22E9KmJEp6ou`. Veredicto: **se puede entregar diciendo X** (solo Chromium: no comprobado en iPhone, Safari de iOS, WebKit ni visor de claude.ai; no pudo verificar las palabras de Wilmer ni volver a correr las medidas distintas de `q-func`).
 
 Lo que comprobó: armó la Q desde git y dio los mismos md5; el parche da `3db83818` sobre PF `8fb70f06`; `:root` y los tokens iguales a PF; ningún color escrito a mano, ningún `(?<`; `pf_seal_alt` ya no existe; contraste de la letra 7,79:1 en los dos temas; la letra mide 32,2 px y queda a 3,9 px del aro en la de 44. Puso sabotajes propios contra `q-func`: 9 los atrapó la medida, 6 no, y 1 solo por casualidad.
 
