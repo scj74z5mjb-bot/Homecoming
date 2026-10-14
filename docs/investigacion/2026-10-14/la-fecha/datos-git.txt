@@ -1,7 +1,7 @@
 Fuente: git, ramas origin/beta-prueba y origin/proto/*, corrido el 14 oct 2026. TODAS las horas están en UTC (Costa Rica = UTC menos 6 horas).
 
 Cierre de cada versión que se usó en la cuenta
-- v7.54: commit del caché ce... 10-03 00:58 (prototipo; todavía no existía el cierre del spec «después de v7.57»).
+- v7.54: commit del caché 70ac40f, 10-03 00:58 (prototipo; todavía no existía el cierre del spec «después de v7.57»).
 - v7.60 cerrada: f9e0c2d (une proto/v760 en beta-prueba), 10-13 18:51. Es la subida que Wilmer miró en su iPhone.
 - v7.59 cerrada: bee9a6e (une proto/v759 en beta-prueba), 10-08 01:58. El commit del caché de la v7.59 (89fd2cf, 10-07 21:19) NO es su cierre: la revisión de matemática siguió hasta 88384c1 (10-08 00:48).
 - v7.60: el commit del caché (ce8aa8b, 10-08 10:33) tampoco es su cierre: después vinieron unos 40 commits de la misma versión (revisión y tanda D 8 oct; H6 a H10 y cierre de7990f 12 oct; arreglos por la letra y el «−» 13 oct).
