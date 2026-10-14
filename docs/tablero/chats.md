@@ -104,3 +104,10 @@ Ya archivados antes: «PRUEBA 500k · pase real», «PRUEBA latido · nieto» y 
 - **Chat:** la sesión de la noche del 12 oct, `session_01UEJdniw4jg4ocbrTXoEw2L` (rutina `trig_01Aa7SuNufivXN9YZ8jZTTyP`; ver el bloque «Noche» de `docs/MEMORIA-CORTA.md`).
 - **Cuándo:** no se archiva todavía. Se archiva después de la corrida de esta noche, la del 13 oct a las 9:45 p. m. (hora de Costa Rica), que es la que la reemplaza («que se cierre cuando el otro se genere, así me da chance de verlo»; Wilmer, 12 oct, arriba en «Lo que decidió Wilmer»).
 - **Cómo:** `get_session` primero (título «⚡ Homecoming · Tablero · noche», que no esté `working`) y después `archive_session`. La noche no puede archivarse sola.
+
+## Pendientes que quedan al cerrar el hilo de Tablero (14 oct, 10:55 a. m. CR; 16:55Z)
+- **Comprobado hoy:** la noche del 12 oct (`session_01UEJdniw4jg4ocbrTXoEw2L`) ya está archivada (`get_session`: SESSION_STATUS_ARCHIVED). La noche del 13 oct (`session_01WaEncbFusDM74kJbbF9kYx`) está inactiva y sin leer; se archiva después de la corrida del 15 oct, 3:45Z (la de las 9:45 p. m. del 14 oct en CR), no antes («que se cierre cuando el otro se genere»; Wilmer, 12 oct).
+- **20 oct:** la directora le pregunta a Wilmer si se jubilan los avisos (`docs/avisos.md`), este registro y la rutina «Homecoming · Tablero · noche».
+- **Nombre:** `docs/tablero/nombre-consulta.md`. Falta la búsqueda formal de marca («Homecoming», «De vuelta», «Ábaco», clases 9, 36 y 42) con el abogado, y la prueba de escribir el nombre en la beta. Wilmer no ha decidido cambiarlo.
+- **Ábaco:** Wilmer quiso que se vieran las páginas; se le dieron los dominios a permitir (`play.google.com`, `abaco.uno`, `www.abaco.uno`). No se sabe si los agregó; `www.abaco.uno` no resolvía.
+- **Avisos sin marcar** (A021–A034, D017–D024…): se dejan sin marcar a propósito; la directora decide.
