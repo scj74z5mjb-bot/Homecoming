@@ -655,9 +655,9 @@ async def wz_p4(pg):
 
 
 async def leer5(pg):
-    """El paso 5 tal como se ve: el total del recibo, «Lo de más», las filas del mes (nombre, monto, si es fija) y el texto."""
+    """El paso 5 tal como se ve: el total («Al mes»; hasta v7.60.1 la fila «Al mes, en total» del recibo, desde v7.60.2 la cajita de arriba), «Lo de más», las filas del mes (nombre, monto, si es fija) y el texto."""
     return await pg.evaluate("""(()=>{const v=document.querySelector('.wiz'),n=s=>+String(s||'').replace(/\\D/g,'')||0,r=[...document.querySelectorAll('#wSum .brk-row')];
-      return {paso:wiz&&wiz.step,texto:v?v.innerText.replace(/\\s+/g,' '):'',total:n((r.find(e=>e.classList.contains('tot'))||{}).textContent),
+      return {paso:wiz&&wiz.step,texto:v?v.innerText.replace(/\\s+/g,' '):'',total:n((document.querySelector('.wiz .wz-top .wz-stat .wz-v')||{}).textContent),
         mas:n(((r[1]||{}).querySelector&&r[1].querySelector('strong')||{}).textContent),
         filas:[...document.querySelectorAll('.wiz .wz-rows .wz-row')].map(e=>[e.querySelector('span').childNodes[0].textContent.trim(),n(e.querySelector('strong').textContent),e.classList.contains('wz-still')])}})()""")
 
@@ -675,11 +675,20 @@ async def guardado(pg):
     return g
 
 
+_CORTO = {'enero': 'ene.', 'febrero': 'feb.', 'marzo': 'mar.', 'abril': 'abr.', 'mayo': 'may.', 'junio': 'jun.', 'julio': 'jul.', 'agosto': 'ago.', 'septiembre': 'sep.', 'octubre': 'oct.', 'noviembre': 'nov.', 'diciembre': 'dic.'}
+
+
+def _fin5(fin):
+    """«3 meses (diciembre de 2026)» (planEndLabel) → «Terminás dic. 2026 en 3 meses» (la cajita «Terminás» del paso 5; fecha corta desde v7.60.2 p21 B, la tabla de meses está aquí, no sale del código)."""
+    m = re.fullmatch(r'(\d+) (mes|meses) \((\w+) de (\d{4})\)', fin or '')
+    return f'Terminás {_CORTO[m.group(3)]} {m.group(4)} en {m.group(1)} {m.group(2)}' if m else '\u0000sin fecha'
+
+
 def cuadra(p5, g):
     """Regla 10: lo que dijo el paso 5 es lo que queda guardado (total, cada deuda, fecha de fin)."""
     return {'ok_total_igual': p5['total'] == g['budget'] == g['plan_ui'],
             'ok_cada_deuda_igual': sorted(f[:2] for f in p5['filas']) == sorted(g['filas']),
-            'ok_fecha_igual': bool(g['fin']) and g['fin'] in p5['texto']}
+            'ok_fecha_igual': bool(g['fin']) and _fin5(g['fin']) in p5['texto']}   # v7.60.2 · «Terminás {mes de año} en N meses» (la cajita) dice lo mismo que planEndLabel «N meses ({mes de año})»
 
 
 async def plan_k22(pg, bien, deudas, mas, fondo='0'):

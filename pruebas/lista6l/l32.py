@@ -64,7 +64,9 @@ async def caso(nueva):
                 await pg.click(sel); await esperar(pg, 450)
             m = await pg.evaluate(PASO5)
             R[k] = m
-            R[f'ok_{k}_cambiar_sin_cambio'] = bool(m) and m['margen'] == ['8px', '10px'] and m['peor_sale_px'] <= 0.5
+            # v7.60.2 (p21 B, punto 4): a menos de 360 px «Lo de más» cabe en un renglón con márgenes de 2 y 4 px (regla @media (max-width:359px) de .wiz .receipt .rc-row); a 360 o más siguen 8 y 10 px
+            esp = ['2px', '4px'] if W < 360 else ['8px', '10px']
+            R[f'ok_{k}_cambiar_sin_cambio'] = bool(m) and m['margen'] == esp and m['peor_sale_px'] <= 0.5
             R[f'errores_{k}'] = errs; await ctx.close()
     for l in ():   # spec 6l T6: sin recibo
         filas, errs = await medir(nueva, 320, l, grandes=True)

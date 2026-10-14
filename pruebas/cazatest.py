@@ -398,7 +398,8 @@ async def wiz_read(pg):
       none:!!q('[data-action=wiz-more-zero]'), useneed:(q('[data-action=wiz-use-need]')||{dataset:{}}).dataset.v||null,
       sum:[...v.querySelectorAll('#wSum .brk-row')].map(r=>[r.querySelector('span').textContent,(r.querySelector('strong')||{}).textContent||'']),
       rows:[...v.querySelectorAll('.wz-rows .wz-row')].map(r=>[r.querySelector('span').childNodes[0].textContent.trim(),r.querySelector('strong').textContent,r.tagName]),
-      body:[...v.querySelectorAll('p.body')].map(p=>p.textContent), finish:!!q('[data-action=wiz-finish]'), text:v.innerText}}""")
+      body:[...v.querySelectorAll('p.body')].map(p=>p.textContent), finish:!!q('[data-action=wiz-finish]'), text:v.innerText,
+      top:[...v.querySelectorAll('.wz-top .wz-stat')].map(c=>[...c.querySelectorAll('p')].map(p=>p.textContent.trim())), lbl:(q('.wz-lbl')||{}).textContent||null}}""")   # v7.60.2 · paso 5 en cajitas: arriba «Al mes» (pago) y «Terminás» (mes y año, «en N meses»); el rótulo «Este mes»
 
 
 async def op_wiz(pg, e, M):
@@ -580,11 +581,17 @@ async def op_wiz(pg, e, M):
         wb = await pg.evaluate("wiz.budget")
         sm = {k: nums(v)[0] if nums(v) else None for k, v in w5['sum']}
         tus = [v for k, v in sm.items() if k.startswith('Tu')]
-        tot = sm.get('Al mes, en total')
+        top = w5['top']   # v7.60.2 · la fila «Al mes, en total» del recibo sube a la cajita de arriba «Al mes»: [[rótulo, pago], [rótulo, mes y año, «en N meses»]]
+        tot = nums(top[0][1])[0] if len(top) == 2 and len(top[0]) == 3 and top[0][0] == 'Al mes' and nums(top[0][1]) else None
+        n_deudas = f"{len(live)} deuda" if len(live) == 1 else f"{len(live)} deudas"   # v7.60.2 (p21 B) · tercer renglón de «Al mes»: cuántas deudas con saldo cuenta el plan (con «Faltan de anotar» si sigue viva)
+        if len(top) == 2 and len(top[0]) == 3 and top[0][2] != n_deudas:
+            e.D('paso5_n_deudas', donde=tag, app=top[0], modelo=n_deudas)
+        if 'Al mes, en total' in sm:
+            e.D('paso5_fila_total_sobra', app=w5['sum'])
         if not tus or tus[0] != Mo.round_half_up(mins):
             e.D('paso5_tus_pagos', donde=tag, app=w5['sum'], modelo=mins)
         if tot is None or abs(tot - Mo.round_half_up(budget)) > 0:
-            e.D('paso5_total', donde=tag, app=w5['sum'], modelo=budget, wiz_budget=wb)
+            e.D('paso5_total', donde=tag, app=top, modelo=budget, wiz_budget=wb)
         rows_m = mes_pagos(W, budget, method, M.pays, YM)
         names = {**({M.onb_id: onb_nombre(M, draft)} if fal else {}), **{d['id']: d['name'] for d in draft}}
         want_rows = sorted([(names.get(x['id'], '?gone'), x['amount']) for x in rows_m if x['id'] in names])
@@ -593,17 +600,23 @@ async def op_wiz(pg, e, M):
             e.D('paso5_filas', donde=tag, app=w5['rows'], modelo=want_rows, budget=budget, method=method, W=W)
         msum = sum(x['amount'] + x.get('part', 0) for x in rows_m)   # v7.59 (P6 a): lo ya pagado de una fila a medias cuenta en lo que pagás este mes
         mt = [b_ for b_ in w5['body'] if b_.startswith('Este mes pagás')]
-        if not mt or not nums(mt[0]) or nums(mt[0])[0] != msum:
-            e.D('paso5_este_mes', donde=tag, app=mt, modelo=msum)
+        # v7.60.2 · si la suma de las filas coincide con el plan sale el rótulo «Este mes» (la cifra es entonces «Al mes»); con pagos distintos al plan sigue la frase larga «Este mes pagás {monto}:»
+        visto = nums(mt[0])[0] if mt and nums(mt[0]) else (tot if not mt and w5['lbl'] == 'Este mes' else None)
+        if visto is None or visto != msum:
+            e.D('paso5_este_mes', donde=tag, app=mt or w5['lbl'], modelo=msum)
         fr = [x for x in w5['rows'] if x[0] == onb_nombre(M, draft)]
         if fal and fal['balance'] > .005 and not fr and any(x['id'] == M.onb_id for x in rows_m):
             e.D('paso5_sin_fila_faltan', donde=tag, app=w5['rows'], fal=fal)
         if fr and fr[0][2] == 'BUTTON':
             e.D('paso5_faltan_tocable', donde=tag)
         fin_m = fin_plan(W, budget, method, M.pays, YM, HOY)
-        alltxt = ' '.join(w5['body'])
-        if len(live) > 1 and fin_m and fin_m not in alltxt:
-            e.D('paso5_fecha', donde=tag, app=[b_ for b_ in w5['body'] if 'Terminás todo' in b_], modelo=fin_m)
+        # v7.60.2 · «Terminás todo en N meses (mes de año)» es ahora la cajita «Terminás» ({mes de año} y debajo «en N meses»); sale siempre, también con una sola deuda
+        mfin = re.fullmatch(r'(\d+) (?:mes|meses) \((.*)\)', fin_m or '')
+        if mfin:
+            mm_ = re.fullmatch(r'(\w+) de (\d{4})', mfin.group(2))
+            esp_fin = [Mo.CORTOS[mm_.group(1)] + ' ' + mm_.group(2), 'en %s %s' % (mfin.group(1), 'mes' if mfin.group(1) == '1' else 'meses')]
+            if len(top) != 2 or top[1][:1] != ['Terminás'] or top[1][1:] != esp_fin:
+                e.D('paso5_fecha', donde=tag, app=top[1:] if top else top, modelo=esp_fin)
         return app_rows, fin_m, names, live
 
     app_rows, fin_m, names, live = await val5(W, mins, budget, method, fal, 'paso5')

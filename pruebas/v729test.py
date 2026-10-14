@@ -243,7 +243,7 @@ async def main():
     R['p2_budget_is_mins_plus_more']=await pg.evaluate("wiz.budget===wizMins()+84500&&wiz.more===84500")
     R['p3_one_line']=await pg.evaluate("!document.querySelector('#wFundR .brk')")
     await pg.evaluate("wiz.step=5;render()"); await w(pg)
-    R['p5_sum_rows']=await pg.evaluate("(()=>{const r=document.getElementById('wSum');return !!r&&r.textContent.includes('Tus pagos')&&r.textContent.includes(money(wiz.budget))})()")  # spec 6l A (F3 · D1): con varias deudas la primera fila es «Tus pagos»
+    R['p5_sum_rows']=await pg.evaluate("(()=>{const r=document.getElementById('wSum'),al=document.querySelector('.wz-top .wz-stat .wz-v');return !!r&&r.textContent.includes('Tus pagos')&&!!al&&al.textContent.trim()===money(wiz.budget)&&!r.textContent.includes('Al mes, en total')})()")   # v7.60.2 · el total «Al mes» subió a la cajita de arriba (antes era la fila «Al mes, en total» del recibo)  # spec 6l A (F3 · D1): con varias deudas la primera fila es «Tus pagos»
     await pg.click('[data-action=wiz-more5]'); await w(pg); R['p5_change_opens_field']=await pg.evaluate("wiz.step===5&&!!document.getElementById('wMore5')"); await pg.evaluate("wiz.step=2;render()"); await w(pg)
     await pg.evaluate("wiz.debts=[{id:'x',name:'Tarjeta',balance:1200000,apr:36,min:35000,due:15,ins:0,type:'card'}];wiz.more=null;render();$('wBudget').value='1000';wizBudgetPreview()")
     nv=await pg.inner_text('#wBudgetR'); R['p2_never_warns']='ya empieza a bajar' in nv and '₡2,000' in nv and 'Usar ₡2,000' in nv  # 12.1 (6l Q): la frase y el botón «Usar» reemplazan a «Ojo: con eso la deuda no termina de bajar»

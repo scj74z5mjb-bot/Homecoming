@@ -348,7 +348,7 @@ async def main():
     await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
     R['rev_wiz_rows_match_today']='pagado el 15' in s5[1] and '₡84,500' in s5[1] and '₡215,000' in s5[1] and await pg.evaluate("monthPayments().map(x=>x.amount).join()")=='84500,165000,215000'   # v7.59 (P6 a): la tarjeta pagó ₡55,500 de su parte de ₡140,000 y queda pendiente por ₡84,500; el carro ya no absorbe lo que sobra
     b2,s4,s5=await wiz(SIN_SEP+";S.debts[0].balance=90000")
-    R['rev_wiz_su_pago_plan']='los ₡140,000 que le pagabas' in s5[1] and 'con esto queda en cero' in s5[1]
+    R['rev_wiz_su_pago_plan']='₡140,000 pasan a' in s5[1] and 'con esto queda en cero' in s5[1]   # v7.60.2 · «Ahí los ₡140,000 que le pagabas pasan a…» es ahora la cajita «₡140,000 pasan a…»
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];save();tab='debts';render();wizOpen();wiz.debts=[{id:'b',name:'Tarjeta BCR',type:'card',balance:40000,apr:36,min:50000,due:5,ins:0}];wiz.budget=60000;wiz.method='snowball';wiz.step=5;render()"); await pg.wait_for_timeout(250)
     R['rev_wiz_clears_month1']=await pg.evaluate("!!document.querySelector('[data-action=wiz-finish]')&&document.getElementById('view').textContent.includes('Este mes pagás ₡41,200')")
     R['errors_rev2']=errs; await ctx.close()
@@ -410,7 +410,7 @@ async def main():
     R['rev2_plural']='Tarjeta queda en cero en 1 mes' in txt and 'unos 1 mes' not in txt
     # Armá tu plan: la primera en caer que no es la meta suma lo que se le cobra
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];S.debts[1].balance=100000;save();tab='debts';render();wizOpen();wiz.budget=520000;wiz.method='avalanche';wiz.step=5;render()"); await pg.wait_for_timeout(250)
-    R['rev2_wiz_su_pago_nontarget']=await pg.evaluate("document.getElementById('view').textContent.includes('los ₡101,500 que le pagabas')")
+    R['rev2_wiz_su_pago_nontarget']=await pg.evaluate("document.getElementById('view').textContent.includes('₡101,500 pasan a')")   # v7.60.2 · antes «los ₡101,500 que le pagabas pasan a…»
     R['errors_rev4']=errs; await ctx.close()
     # spec 6l A (F3 · D1): con una sola deuda, Tu plan y el paso 5 dicen su palabra («Tu mínimo» o «Tu cuota»); «Tus pagos» solo con varias; las tres filas siguen sumando
     ctx,pg,errs=await nueva()

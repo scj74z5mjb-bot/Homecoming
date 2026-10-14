@@ -244,8 +244,8 @@ MAS_CUO1 = {'es': 'Pagás ₡100,000 al mes: ₡60,000 más que tu cuota.', 'en'
 T9 = {'es': 'Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', 'en': 'Your installment purchases charge no interest: they end on their own, with their installment.'}
 # «Primero {name}…» (Deudas) y «Tu plan empieza por {name}» / «… pasan a {next}» (Armá tu plan): lo que se esconde con solo compras a cuotas
 RX_PRIMERO = {'es': r'\bPrimero\s', 'en': r'\bFirst\s'}   # con mayúscula: «Primero Ropa…» / «First Ropa…» (los rótulos van en mayúsculas por CSS: «CUÁL VA PRIMERO» no cuenta)
-RX_EMPIEZA = {'es': r'empieza por', 'en': r'starts with'}
-RX_PASAN = {'es': r'\bpasan? a\b', 'en': r'\bmoves? to\b'}
+RX_EMPIEZA = {'es': r'empieza por|empezás por', 'en': r'starts? with'}   # v7.60.2 · la frase es ahora la cajita «Empezás por» / «You start with»: la expresión tiene que seguir atrapándola
+RX_PASAN = {'es': r'\bpasan? a\b', 'en': r'\bmoves? to\b'}   # v7.60.2 · «{min} pasan a {next}» / «{min} move to {next}»
 # D1/C: lo que SÍ queda con una tarjeta o un préstamo con saldo (Deudas)
 UNICA = {'es': 'Primero {n}, la única que cobra intereses.', 'en': 'First {n}, the only one that charges interest.'}
 CERO = {'es': 'Primero Prestamo. Ninguna cobra intereses.', 'en': 'First Prestamo. None charge interest.'}   # D2 (cambia C de v7.59)
@@ -275,9 +275,32 @@ def anotar_frases(o, lang, pantalla, texto):
     for f in frases_con_nombre(texto): o.nota(f'[{lang}] {pantalla}: «{f}»')
 
 
+MESES_CERO = {'es': ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+              'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
+
+
+def fecha_cero(lang, n):
+    """v7.60.2 · el mes y el año del mes número n, contando el mes de RELOJ (octubre de 2026) como el 1: «noviembre de 2026» / «November 2026» para n = 2 (la pantalla ya no dice «en N meses» de cada deuda, dice la fecha)."""
+    i = 9 + n - 1; y = 2026 + i // 12; m = MESES_CERO[lang][i % 12]
+    return f'{m} de {y}' if lang == 'es' else f'{m} {y}'
+
+
+CORTOS = {'es': ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'], 'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
+
+
+def fecha_corta(lang, n):
+    """v7.60.2 (p21 B) · la caja «Terminás» lleva la fecha CORTA («dic. 2026» / «Dec 2026»), calculada igual que fecha_cero (octubre de 2026 es el mes 1); la cajita «queda en cero» sigue con el mes largo."""
+    i = 9 + n - 1; return f'{CORTOS[lang][i % 12]} {2026 + i // 12}'
+
+
 def rx_cero(lang, nombre, n):
-    """«{nombre} queda en cero en {n} meses» / «{nombre} reaches zero in {n} months»: la primera mitad de wz5_first (y todo wz5_one), la que dice cuándo termina una compra a cuotas."""
-    return rf'{nombre} queda en cero en {n} mes(es)?' if lang == 'es' else rf'{nombre} reaches zero in {n} months?'
+    """«{nombre} queda en cero en {mes de año}» / «{nombre} reaches zero in {Month year}»: la cajita final del paso 5 (v7.60.2; antes «… queda en cero en {n} meses ({mes de año}).»); dice cuándo termina una compra a cuotas. n = en cuántos meses, que se vuelve la fecha con fecha_cero."""
+    return rf'{nombre} queda en cero en {fecha_cero(lang, n)}' if lang == 'es' else rf'{nombre} reaches zero in {fecha_cero(lang, n)}'
+
+
+def rx_termina(lang, n):
+    """«Terminás {mes de año} en {n} meses» / «You finish {Month year} in {n} months» (las dos cajitas de arriba del paso 5, v7.60.2): cuándo termina el plan. Con una sola deuda es también cuándo termina esa."""
+    return rf'Terminás {re.escape(fecha_corta(lang, n))} en {n} meses?' if lang == 'es' else rf'You finish {re.escape(fecha_corta(lang, n))} in {n} months?'
 
 
 async def sin_frases_de_primero(o, P, et, lang, texto, nombre):
@@ -416,9 +439,9 @@ async def d1_03(E, o):
                 paso5 = vistos[-1][1]
                 # derivada: del paso 5 se esconde lo que dice que el pago pasa a otra («Ahí los {min}… pasan a {next}»), no cuándo termina la primera. El «…» del ejemplo del spec (l.1225) deja la primera mitad
                 # fuera de lo escondido, cuotastest.py (l.243: «Zapatos queda en cero en 3 meses (diciembre de 2026).», solo compras a cuotas) la sigue pidiendo, y la regla 2 de CLAUDE.md es no borrar lo que funciona
-                o.si(f'{et} · {nombre} · paso 5 · se queda cuándo termina la primera en caer («Tele queda en cero en 2 meses (noviembre de 2026).»)', re.search(rx_cero(lang, 'Tele', 2) + (r' \(noviembre de 2026\)\.' if lang == 'es' else r' \(November 2026\)\.'), paso5) is not None, paso5[-300:])
+                o.si(f'{et} · {nombre} · paso 5 · se queda cuándo termina la primera en caer («Tele queda en cero en noviembre de 2026», v7.60.2; antes «… en 2 meses (noviembre de 2026).»)', re.search(rx_cero(lang, 'Tele', 2), paso5) is not None, paso5[-300:])
                 # (6l spec, puntos 6 y 7 del 8 oct, que NO entran en esta tanda, cambian el mes y el «unos»: se acepta con y sin ellos)
-                o.si(f'{et} · {nombre} · paso 5 · se queda «terminás todo en 3 meses»', re.search(r'Terminás todo en (unos )?3 meses' if lang == 'es' else r'Everything is paid in (about )?3 months', paso5) is not None, paso5[-300:])
+                o.si(f'{et} · {nombre} · paso 5 · se queda cuándo terminás todo («Terminás dic. 2026 en 3 meses», v7.60.2; antes «Terminás todo en 3 meses.»)', re.search(rx_termina(lang, 3), paso5) is not None, paso5[-300:])
                 o.eq(f'{et} · {nombre} · paso 5 · se queda «Empezar mi plan»', await P.pg.locator('.wiz [data-action=wiz-finish]').count(), 1)
                 if W == 390 and presu == 100000:
                     # «Cambiar» lo de más (el paso 5 se vuelve a dibujar)
@@ -456,8 +479,8 @@ async def d1_03(E, o):
                     vistos = await recorrer_wiz(P, lang)
                     nom = 'control · ' + nombre
                     o.eq(f'{et} · {nom} · llega al paso 5', vistos[-1][0], 5)
-                    o.eq(f'{et} · {nom} · paso 5 · sigue «Tu plan empieza por {nombre_primera}»', vistos[-1][2], ('Tu plan empieza por ' if lang == 'es' else 'Your plan starts with ') + nombre_primera)
-                    if pasa_a: o.tiene(f'{et} · {nom} · paso 5 · «… pasan a {pasa_a}» (la del motor)', vistos[-1][1], ('pasan a ' if lang == 'es' else 'moves to ') + pasa_a)
+                    o.eq(f'{et} · {nom} · paso 5 · sigue «Empezás por {nombre_primera}» (v7.60.2: la cajita; con «Faltan de anotar», su línea debajo)', vistos[-1][2], ('Empezás por ' if lang == 'es' else 'You start with ') + nombre_primera + ((' Lo que debés y todavía no anotaste' if lang == 'es' else " What you owe and haven't written down yet") if nombre_primera == 'Faltan de anotar' else ''))
+                    if pasa_a: o.tiene(f'{et} · {nom} · paso 5 · «… pasan a {pasa_a}» (la del motor)', vistos[-1][1], ('pasan a ' if lang == 'es' else 'move to ') + pasa_a)
                     else:
                         o.sin_rx(f'{et} · {nom} · paso 5 · sin «pasan a» (ninguna recibe esa plata)', vistos[-1][1], RX_PASAN[lang])
                         o.tiene(f'{et} · {nom} · paso 5 · «{nombre_primera} queda en cero en…»', vistos[-1][1], nombre_primera + (' queda en cero en ' if lang == 'es' else ' reaches zero in '))
@@ -476,7 +499,8 @@ async def d1_04(E, o):
                 await sin_frases_de_primero(o, P, et, lang, tx, f'{nombre} · paso {st}')
                 if nombre == 'una cuota': anotar_frases(o, lang, f'Armá tu plan con una sola cuota · paso {st}', tx)
             o.eq(f'{et} · {nombre} · paso 5 · no hay «Tu plan empieza por…» (.wz-starts)', vistos[-1][2], None)
-            o.si(f'{et} · {nombre} · paso 5 · se queda cuándo termina la primera en caer ({primera[0]} en {primera[1]} meses; derivada, ver d1-03)', re.search(rx_cero(lang, *primera), vistos[-1][1]) is not None, vistos[-1][1][-300:])
+            una = nombre.endswith('una cuota')   # v7.60.2 · con UNA sola deuda no sale «{name} queda en cero…» (lo dice «Terminás {mes} en N meses»); con varias, la cajita final
+            o.si(f'{et} · {nombre} · paso 5 · se queda cuándo termina la primera en caer ({primera[0]} en {primera[1]} meses; derivada, ver d1-03; v7.60.2: ' + ('«Terminás {mes} en N meses»)' if una else '«{name} queda en cero en {mes}»)'), re.search(rx_termina(lang, primera[1]) if una else rx_cero(lang, *primera), vistos[-1][1]) is not None, vistos[-1][1][-300:])
             o.eq(f'{et} · {nombre} · sin errores de consola', P.errs, [])
             await P.cerrar()
         # una persona nueva: nada guardado, el plan sin hacer; anota una compra a cuotas (y después otra)
@@ -497,7 +521,8 @@ async def d1_04(E, o):
             o.eq(f'{et} · {nombre} · las pantallas que se ven desde el paso 1 (el 2 y el 4 se saltan)', [v[0] for v in vistos], [3, 5])
             for st, tx, starts in vistos: await sin_frases_de_primero(o, P, et, lang, tx, f'{nombre} · paso {st}')
             o.eq(f'{et} · {nombre} · paso 5 · no hay «Tu plan empieza por…» (.wz-starts)', vistos[-1][2], None)
-            o.si(f'{et} · {nombre} · paso 5 · se queda cuándo termina la primera en caer ({primera[0]} en {primera[1]} meses; derivada, ver d1-03)', re.search(rx_cero(lang, *primera), vistos[-1][1]) is not None, vistos[-1][1][-300:])
+            una = nombre.endswith('una cuota')   # v7.60.2 · con UNA sola deuda no sale «{name} queda en cero…» (lo dice «Terminás {mes} en N meses»); con varias, la cajita final
+            o.si(f'{et} · {nombre} · paso 5 · se queda cuándo termina la primera en caer ({primera[0]} en {primera[1]} meses; derivada, ver d1-03; v7.60.2: ' + ('«Terminás {mes} en N meses»)' if una else '«{name} queda en cero en {mes}»)'), re.search(rx_termina(lang, primera[1]) if una else rx_cero(lang, *primera), vistos[-1][1]) is not None, vistos[-1][1][-300:])
             o.eq(f'{et} · {nombre} · sin errores de consola', P.errs, [])
             await P.cerrar()
 
@@ -588,9 +613,9 @@ async def d2_01(E, o):
             # control: con el préstamo al 0 % (no es solo cuotas) Armá tu plan sigue como hoy
             P = await E.nueva(estado([pres0(500000, 25000)] + CUO2, budget=200000), lang=lang)
             vistos = await recorrer_wiz(P, lang)
-            o.eq(f'{et} · control · préstamo al 0 % + cuotas · Armá tu plan sigue con «Tu plan empieza por Prestamo»', vistos[-1][2], ('Tu plan empieza por ' if lang == 'es' else 'Your plan starts with ') + 'Prestamo')
+            o.eq(f'{et} · control · préstamo al 0 % + cuotas · Armá tu plan sigue con «Empezás por Prestamo» (v7.60.2)', vistos[-1][2], ('Empezás por ' if lang == 'es' else 'You start with ') + 'Prestamo')
             # cierre de la tanda 2 (12 oct, H6a): el motor le da lo de Tele al préstamo, no a Ropa (una compra a cuotas nunca recibe lo de más, P2 b); antes decía «pasan a Ropa»
-            o.tiene(f'{et} · control · préstamo al 0 % + cuotas · paso 5 «pasan a Prestamo» (la del motor)', vistos[-1][1], ('pasan a ' if lang == 'es' else 'moves to ') + 'Prestamo')
+            o.tiene(f'{et} · control · préstamo al 0 % + cuotas · paso 5 «pasan a Prestamo» (la del motor)', vistos[-1][1], ('pasan a ' if lang == 'es' else 'move to ') + 'Prestamo')
             await P.cerrar()
 
 
@@ -992,10 +1017,10 @@ async def t2_01(E, o):
              any(re.search(r'8 oct|8 de octubre', q_) and 'todas las monedas' in q_ and '9f72bc7' in q_ for q_ in (re.sub(r'\s+', ' ', p_) for p_ in parrafos)))
 
 
-@caso('t3-01', 'Tarea · el caché es homecoming-v7.60.1 (v7.60.1: línea de «Faltan de anotar»; la v7.60 ya se publicó)')
+@caso('t3-01', 'Tarea · el caché es homecoming-v7.60.2 (v7.60.2: paso 5 en cajitas; la v7.60.1 ya se publicó)')
 async def t3_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
-    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.60.1'])
+    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.60.2'])
 
 
 @caso('t3-02', 'Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base')

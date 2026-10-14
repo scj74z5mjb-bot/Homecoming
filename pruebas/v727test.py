@@ -151,10 +151,10 @@ async def main():
     # el ejemplo ya trae plan armado (6e7 A): arriba va tu orden y la sugerencia (una sola marca «sugiero») va en el título o en la fila-puerta
     r=await paso4('cards'); R['cards_recommends_avalanche']=r['step']==4 and r['rec']==['avalanche'] and r['doors']==1 and r['h1'].startswith('Tu plan empieza por') and r['btn'].startswith('Por ') and r['btn2'].startswith('Por ') and ('frente a empezar por la más pequeña' in r['why'] if r['sel']==['avalanche'] else 'te ahorraría' in r['why'])
     other='snowball' if r['sel']==['avalanche'] else 'avalanche'
-    # un toque en el botón del otro camino lo elige y pasa al paso 5, que abre con «Tu plan empieza por…»; atrás vuelve al 4 con el camino de antes
+    # un toque en el botón del otro camino lo elige y pasa al paso 5, que abre con la cajita «Empezás por…» (v7.60.2; antes «Tu plan empieza por…»); atrás vuelve al 4 con el camino de antes
     await pg.click(f'.wz-sug [data-action=wiz-choose][data-m={other}]'); await pg.wait_for_timeout(350)
     r2=await pg.evaluate("({step:wiz.step,method:wiz.method,txt:document.querySelector('.wiz').textContent})")
-    R['pick_highlights_card']=r2['step']==5 and r2['method']==other and 'Tu plan empieza por' in r2['txt']
+    R['pick_highlights_card']=r2['step']==5 and r2['method']==other and 'Empezás por' in r2['txt']   # v7.60.2 · la frase «Tu plan empieza por {name}» del paso 5 es la cajita «Empezás por»
     await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(350)
     r3=await pg.evaluate("({step:wiz.step,pick:document.querySelector('.wz-sug').dataset.pick})")
     R['pick_swaps_back']=r3['step']==4 and r3['pick']==r['sel'][0]
