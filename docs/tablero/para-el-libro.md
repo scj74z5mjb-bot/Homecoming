@@ -278,3 +278,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer (21:16:05Z): «ok vamos así entonces, gracias»
 - Queda decidido como precio candidato: **US$4,99 al mes y US$29,99 al año**, cobrado por la tienda. Reemplaza la inclinación de US$40 (T052) y el anual de ₡14.000 (T047). Sigue en pie la pregunta de precio de la beta, que puede moverlo. Nada se cobra antes del abogado; la beta no cobra.
 - No comprobado: que las tiendas en Costa Rica cobren en dólares con escalones terminados en ,99 (de memoria).
+
+## 14 oct 2026, 3:42 p. m. CR (21:42Z) · Preguntas de pago para la beta; sin pasarela (hilo de Tablero)
+- Tablero propuso (21:37Z) las preguntas para las personas de la beta, al final de la prueba: (1) «¿Pagarías algo por el presupuesto y el respaldo? Sí / No / Depende de cuánto»; (2) «¿Cuánto al año te parecería justo? ₡5.000 / ₡10.000 / ₡15.000 / ₡20.000 / Más»; (3) «¿Cómo preferís pagar? Una vez al año / Una cuota al mes / Una sola vez para siempre». Quitó la cuarta («¿Con qué pagarías?») porque en la app nativa cobra la tienda, y dio por cerrada la búsqueda de pasarela por lo mismo.
+- Wilmer (21:40:36Z): «esas preguntas son para mi o los beta testers?»; Tablero: para las personas de la beta. Wilmer (21:42:20Z): «si dale».
+- Queda decidido: las preguntas 1 a 3 van a la beta; la 4 sale; no se averigua pasarela. Con 5 a 8 personas sirven para razones, no para fijar el precio.
+- Queda para antes de lanzar, no para la beta: abogado y contador antes de cobrar; confirmar comisiones de las tiendas y la cuenta de Apple.
