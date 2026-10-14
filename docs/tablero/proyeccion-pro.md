@@ -1,22 +1,22 @@
 # Proyección del cobro del PRO: ingresos contra gastos mínimos
 
 Pedido de Wilmer, 14 oct 2026, 1:32 p. m. CR (19:32Z): «quiero tener una proyección y entender que puede ser mejor para nuestro modelo, aparte que hay que saber los gastos vs. que podría terminar ganando para por lo menos cubrir esos gastos mínimos».
-Sigue a `docs/tablero/cobro-pro.md` (la recomendación de partida y las fuentes). Las tablas las genera `docs/tablero/proyeccion-pro.py` (solo biblioteca estándar): cambiá los parámetros del script y volvé a correrlo. `python3 docs/tablero/proyeccion-pro.py --prueba` comprueba que su modelo de Netlify da los mismos números que S5 (16 valores; falla si uno no calza). **Lo legal e impositivo queda fuera**; el IVA de 13 % es un supuesto que hay que confirmar con un contador.
+Sigue a `docs/tablero/cobro-pro.md` (la recomendación de partida y las fuentes). Las tablas las genera `docs/tablero/proyeccion-pro.py` (solo biblioteca estándar): cambiá los parámetros del script y volvé a correrlo. `python3 docs/tablero/proyeccion-pro.py --prueba` comprueba que su modelo de Netlify da los mismos números que S5 (16 valores; falla si uno no calza). Solo prueba el costo de Netlify; el ingreso y los 3 años los comprobó el revisor con su propio script. **Lo legal e impositivo queda fuera**; el IVA de 13 % es un supuesto que hay que confirmar con un contador.
 
 ## Qué es y qué no es esto
 
 - Es **una cuenta con supuestos a la vista**, no una predicción. No hay ninguna medición de cuánta gente usará la app ni de cuánta pagaría.
 - Lo que sale del repo: el costo de infraestructura (estimación de Diseño, `S5-producto-ley-costo.md` §4.1–4.3; tarifas de Netlify sin confirmar, marcadas [R] en S5; dominio `.cr` de US$70 + IVA al año, sin confirmar) y los precios de los comparables. Los totales de S5 ya traen el dominio.
-- **S5 calculó con 4 a 12 versiones al mes.** El ritmo real del rediseño fue de unas 30 (S5 §4.1: de v7.16 a v7.51 del 26 set al 2 oct). Con las mismas tarifas de S5 calculé también 30 versiones al mes; con 10.000 personas eso cuesta el doble (US$171–181 contra US$41–91), porque cada persona baja la app entera en cada versión.
+- **S5 calculó con 4 a 12 versiones al mes, y eso calza con lo medido:** 10 deploys en Netlify del 11 set al 6 oct, unos 12 al mes (`docs/ESTADO.md` de la rama App). Con las mismas tarifas de S5 calculé también **30 al mes como techo** (la fila que eligió S5: en el repo hubo 35 versiones, de v7.16 a v7.51, del 26 set al 2 oct, pero no se sabe cuántas llegaron a Netlify). **El 30 es un supuesto, no una medición.** Con 10.000 personas cuesta el doble (US$171–181 contra US$41–91), porque cada persona baja la app entera en cada versión.
 - **Supuestos míos** (marcados SUPUESTO en el script): comisión de 5 % + ₡250 con tarjeta; IVA de 13 %; herramientas de trabajo de US$0, 100 y 200 al mes (**no son tus números**); mensual de ₡2.500 con 6 meses pagados de media; renovación del anual de 50 % y 80 %; conversión de 1 %, 2 % y 5 % (el 2 % sale de un resumen de segunda mano de RevenueCat para apps freemium, sin confirmar).
-- **Para los 3 años juntos** supuse una base estable: cada año se va la misma parte de la gente que no renueva (50 % u 80 % se quedan) y llega igual cantidad de gente nueva. Con eso, el anual tiene cada año la misma cantidad de pagadoras, y el pago único, después del año 1, solo le cobra a la gente nueva.
+- **Para los 3 años juntos** supuse una base estable: cada año se va la misma parte de la gente que no renueva (50 % u 80 % se quedan) y llega igual cantidad de gente nueva. Con eso, el anual tiene cada año la misma cantidad de pagadoras, y el pago único, después del año 1, solo le cobra a la gente nueva. **Dos sesgos de ese supuesto:** (1) usa la misma renovación para «sigue pagando el anual» y para «sigue usando la app», como si quien sigue usándola siempre renovara; eso favorece al anual, porque mucha gente se queda con lo gratis; (2) el mensual queda en 6 meses de media con 50 % y con 80 %, y eso lo castiga en la tabla de 80 %.
 - **Lo que el modelo NO hace:** supone la **misma conversión a cualquier precio y con cualquier forma de cobro**, y no es cierto: un precio más alto baja la conversión. Por eso las tablas dicen qué conversión *hace falta*; no cuál habrá. No cuenta tu tiempo ni gastos de una sola vez (abogado, marca, contador).
 
 ## Qué son los «gastos mínimos»
 
 | Capa | Qué incluye | Número |
 |---|---|---|
-| A. Operación | Netlify, dominio, correo (Cloudflare) | Con 1.000 personas: US$10–25 al mes (S5, 4–12 versiones) o US$21–31 (30 versiones, cuenta mía con las tarifas de S5) |
+| A. Operación | Netlify, dominio, correo (Cloudflare) | Con 1.000 personas: US$10–25 al mes (S5, 4–12 versiones) o US$21–31 (30 versiones, cuenta mía con las tarifas de S5). Cloudflare va de US$0 a 5 como en el total de S5 §4.3, aunque S5 §4.2 lo pone en 0 con 1.000 personas |
 | B. Cobrar | Comisión de la pasarela o del banco | Supuesto (5 % + ₡250); SINPE a mano: sin comisión, sin comprobar |
 | C. Impuestos y papeles | IVA, renta, contador, abogado, marca | **Sin datos**; falta el contador y el abogado |
 | D. Herramientas de desarrollo | Claude, ChatGPT, Astra, Weave, etc. | **Solo vos sabés el número** (ver abajo) |
@@ -24,13 +24,13 @@ Sigue a `docs/tablero/cobro-pro.md` (la recomendación de partida y las fuentes)
 
 **Lo que necesito de vos** para cerrar la capa D (una línea cada uno; si no lo sabés, «no sé»): cuánto pagás al mes por (1) tu plan de Claude, (2) ChatGPT, (3) Astra, (4) Weave o Figma, (5) cualquier otra herramienta fija. Netlify y el dominio van en la capa A: no los sumés aquí.
 
-**Un piso que ya existe:** con 30 versiones al mes, solo los deploys (15 créditos cada uno) pasan los 300 créditos del plan gratis de Netlify, que **pausa el sitio entero** al llegar (S5 §4.1, [R]). Eso pide el plan de US$9 aunque nadie use la app. El 6 oct la cuenta era la gratis; el 14 oct dijiste «299 credits» y no sé si son los que quedan.
+**Un piso posible:** con 20 versiones al mes o más, solo los deploys (15 créditos cada uno) llegan a los 300 créditos del plan gratis de Netlify, que **pausa el sitio entero** (S5 §4.1, [R]). Eso pediría el plan de US$9 aunque nadie use la app. Con unas 12 al mes, como hasta ahora, no pasa. El 6 oct la cuenta era la gratis (`docs/ESTADO.md` de App); el 13 oct, 11:14 p. m., dijiste «299 credits», y no sé si son los que quedan.
 
 ## Las tablas (salida del script)
 
 ### Gastos mínimos por mes
 
-Dos ritmos de versiones: el de S5 (4 a 12 al mes) y el real del rediseño (30 al mes). Cada versión la baja todo el mundo, así que con más gente cada versión cuesta más. Sin nadie usando la app, 30 versiones al mes ya piden el plan de US$9 (el gratis se pausa a los 300 créditos, 20 versiones).
+Dos ritmos de versiones: el de S5 (4 a 12 al mes) y 30 al mes, un techo que no está medido (en Netlify se midieron unos 12 al mes del 11 set al 6 oct). Cada versión la baja todo el mundo, así que con más gente cada versión cuesta más. Sin nadie usando la app, 30 versiones al mes ya piden el plan de US$9 (el gratis se pausa a los 300 créditos, 20 versiones).
 
 | Personas que usan la app | Infraestructura, 4–12 versiones | Infraestructura, 30 versiones | 30 versiones + herramientas de US$100 | 30 versiones + herramientas de US$200 |
 |---|---|---|---|---|
@@ -155,9 +155,9 @@ Para el anual depende de cuánta gente renueva (SUPUESTO: 50 % y 80 %); el pago 
 
 ## Lo que dicen las tablas
 
-1. **La operación sola es barata, pero depende de cuántas versiones se suben.** Con 1.000 personas cuesta US$10–25 al mes con 4 a 12 versiones y US$21–31 con 30. Con un anual de ₡12.000 la cubren **16 a 20 pagadoras (1,6 a 2,0 % de las 1.000)**. Con 30 versiones al mes hay un piso de US$9 aunque nadie use la app (arriba).
+1. **La operación sola es barata, pero depende de cuántas versiones se suben.** Con 1.000 personas cuesta US$10–25 al mes con 4 a 12 versiones y US$21–31 con 30. Con un anual de ₡12.000 la cubren **16 a 20 pagadoras (1,6 a 2,0 % de las 1.000)**. Con 20 versiones al mes o más hay un piso de US$9 aunque nadie use la app (arriba).
 2. **Las herramientas son las que cambian todo.** Con herramientas de US$100 al mes y 1.000 personas hacen falta **32 a 166 pagadoras (3,2 a 16,6 %)**, según el modelo: 81 (8,1 %) con el anual de ₡12.000 y 54 (5,4 %) con el anual o el único de ₡18.000. Es mucho más que el 2 % de referencia. Dicho al revés: con 2 % de conversión, cubrir US$100 de herramientas pide **unas 7.500 personas usando la app** con el anual de ₡12.000, 3.700 con ₡18.000 y 5.800 con el mensual.
-3. **A igual conversión, el precio mueve el equilibrio más que el tipo de cobro.** Un anual de ₡6.000 con 2 % de conversión **nunca** cubre ni la infraestructura con 30 versiones al mes: deja unos ₡95 al año por persona que usa la app, y cada persona cuesta unos ₡99 al año en descargas de versiones nuevas. Ese costo baja si se suben menos versiones o si la app pesa menos (pendiente «Peso» de `CLAUDE.md`).
+3. **A igual conversión, el precio mueve el equilibrio más que el tipo de cobro.** Si se suben 30 versiones al mes, un anual de ₡6.000 con 2 % de conversión **nunca** cubre ni la infraestructura: deja unos ₡95 al año por persona que usa la app, y cada persona cuesta unos ₡99 al año (unos ₡91 en bajar las versiones nuevas y ₡8 en peticiones). Con 12 versiones al mes cuesta unos ₡45 y sí alcanza. Ese costo baja si se suben menos versiones o si la app pesa menos (pendiente «Peso» de `CLAUDE.md`).
 4. **El año 1 favorece al pago único; los años siguientes, no siempre.** En el año 1 un único de ₡18.000 deja lo mismo que un anual de ₡18.000. En 3 años, con 1.000 personas y 2 %:
    - con 50 % de renovación, el anual de ₡12.000 y el único de ₡18.000 quedan casi iguales (−₡1.772.000 contra −₡1.767.000);
    - con 80 %, el único de ₡18.000 queda atrás (−₡1.944.000), porque la gente que se queda no vuelve a pagar.
@@ -167,15 +167,17 @@ Para el anual depende de cuánta gente renueva (SUPUESTO: 50 % y 80 %); el pago 
 
 ## Mi elección
 
-**Anual de ₡12.000 como precio central, con ₡18.000 como el otro precio que se prueba.** El mensual se agrega al lado cuando haya cobro automático comprobado, como dice `cobro-pro.md`. Por qué:
+**Anual de ₡12.000 como precio central, con ₡18.000 como el otro precio que se prueba.** El mensual se agrega al lado cuando haya cobro automático comprobado, como dice `cobro-pro.md`.
 
-- **Los gastos se repiten cada mes** (herramientas, Netlify). Un cobro que se renueva calza con eso. El pago único empata con el anual de ₡12.000 a los 3 años con 50 % de renovación y pierde si la gente se queda más.
-- **₡6.000 no alcanza.** Al ritmo de hoy no cubre ni lo que cuesta que cada persona baje las versiones nuevas. ₡12.000 necesita la mitad de pagadoras que ₡6.000.
-- **₡12.000 son 5,6 horas de salario mínimo al año.** ₡18.000 cubre los gastos con menos gente, pero son 8,3 horas (lo de Zaldo y Spendee), y no se sabe cuánta gente de este público lo pagaría. Por eso va como segundo precio que se prueba, no como el primero.
+**Esta elección es un juicio mío, no sale de las tablas.** Con la misma conversión, el anual de ₡18.000 le gana al de ₡12.000 en todas las tablas, y el único de ₡30.000 le gana en todas las de 3 años, también con 80 % de renovación. Las tablas no pueden elegir el precio, porque suponen que a cualquier precio paga la misma gente. Mi juicio sale de tres cosas:
 
-**Donde puedo estar equivocado:** la app es para salir de deudas. Si la gente se va cuando termina de pagar (renovación menor a 50 %), el único de ₡18.000 gana. No hay forma de saberlo sin medir. Por eso la pregunta «¿Cómo preferís pagar?» va en la beta.
+- **Lo que puede pagar este público.** ₡12.000 son 5,6 horas de salario mínimo al año; ₡18.000, 8,3 horas (lo de Zaldo y Spendee); ₡30.000 de una vez, 14 horas, para gente con deudas. Supongo que a más horas, menos gente paga, y no sé cuánto menos. Por eso ₡18.000 va como segundo precio que se prueba, y ₡30.000 queda fuera hasta medir.
+- **Los gastos se repiten cada mes** (herramientas, Netlify). Un cobro que se renueva calza con eso. El único de ₡18.000 empata con el anual de ₡12.000 a los 3 años con 50 % de renovación y queda atrás con 80 %.
+- **₡6.000 se queda corto.** Con la misma conversión necesita el doble de pagadoras que ₡12.000, y con 30 versiones al mes no cubre ni lo que cuesta cada persona. Aquí uso el mismo supuesto de igual conversión que no le acepto al ₡30.000; la diferencia es que bajar de ₡12.000 a ₡6.000 es bajar de 5,6 a 2,8 horas, y no creo que eso duplique a la gente que paga. Tampoco lo sé.
 
-Lo que no cambia con ningún modelo: **con unas 1.000 personas, la app cubre su operación, pero no US$100 de herramientas al mes.** Para eso hace falta más gente (miles) o más conversión. Tu lista de herramientas (arriba) dice cuánto falta de verdad.
+**Donde puedo estar equivocado:** la app es para salir de deudas. Si la gente se va cuando termina de pagar (renovación menor a 50 %), el único de ₡18.000 gana. Y si a ₡18.000 o ₡30.000 paga casi la misma gente que a ₡12.000, esos precios ganan. No hay forma de saberlo sin medir. Por eso las preguntas de cuánto y cómo pagar van en la beta.
+
+Lo que no cambia con ningún modelo: **con unas 1.000 personas y 2 % de conversión, la app cubre su operación, pero no US$100 de herramientas al mes.** (Con 5 %, solo el único de ₡30.000 los cubre.) Para eso hace falta más gente (miles) o más conversión. Tu lista de herramientas (arriba) dice cuánto falta de verdad.
 
 ## Lo que sigue (propuesto, sin sí tuyo todavía)
 
@@ -190,7 +192,7 @@ Lo que no cambia con ningún modelo: **con unas 1.000 personas, la app cubre su 
 
 ## Cómo llegué aquí
 
-- Supuse que los gastos «mínimos» son operación más herramientas. Para la operación usé el extremo alto de cada rango de S5, y además el ritmo real de 30 versiones al mes con las tarifas de S5, que S5 no pudo confirmar.
+- Supuse que los gastos «mínimos» son operación más herramientas. Para la operación usé el extremo alto de cada rango de S5, y además un techo de 30 versiones al mes (supuesto, no medido) con las tarifas de S5, que S5 no pudo confirmar.
 - Lo más débil: no hay datos propios de conversión ni de renovación, y el modelo usa la misma conversión a todos los precios y con todas las formas de cobro. Las capas B, C y D son supuestos o están vacías. Lo que sí se sostiene es el orden de magnitud: la operación sola se cubre con pocas decenas de pagadoras, y las herramientas piden miles de personas.
 - Para escalas entre 1.000 y 10.000 (la tabla de personas necesarias) interpolé la fila de 10.000 de S5; es una estimación mía.
 - Sesgo: las referencias de conversión (RevenueCat) son de apps en tiendas de EE. UU. y pueden no valer para una PWA en Costa Rica.
@@ -198,7 +200,7 @@ Lo que no cambia con ningún modelo: **con unas 1.000 personas, la app cubre su 
 
 ## Fuentes (evaluadas)
 
-- Repo: `docs/investigacion/2026-10-05/finerd/servidor/S5-producto-ley-costo.md` §4.1–4.3 (costo de infraestructura; tarifas de Netlify sin confirmar, marcadas [R]); `docs/tablero/cobro-pro.md` (precios, horas de salario, comparables y fuentes externas ya evaluadas allí); `docs/tablero/para-el-libro.md` («299 credits», 14 oct).
+- Repo: `docs/investigacion/2026-10-05/finerd/servidor/S5-producto-ley-costo.md` §4.1–4.3 (costo de infraestructura; tarifas de Netlify sin confirmar, marcadas [R]); `docs/tablero/cobro-pro.md` (precios, horas de salario, comparables y fuentes externas ya evaluadas allí); `docs/tablero/para-el-libro.md` («299 credits», 13 oct, 11:14 p. m.); `docs/ESTADO.md` de la rama App (cuenta gratis y 10 deploys, 6 oct).
 - [RevenueCat, State of Subscription Apps 2026](https://www.revenuecat.com/state-of-subscription-apps): el 2,1 % de freemium salió de un resumen de prensa de segunda mano; el informe está tras un formulario y **no lo abrí**. Es de apps de tiendas, no de un PWA.
 - La comisión de 5 % + US$0,50 es de una reseña de un competidor ([Dodo Payments](https://dodopayments.com/blogs/lemonsqueezy-review)); un ejemplo, no el dato de ninguna pasarela de Costa Rica.
 - El IVA de 13 % es de mi memoria (tarifa general de Costa Rica); **no lo comprobé** en una fuente.
@@ -206,4 +208,5 @@ Lo que no cambia con ningún modelo: **con unas 1.000 personas, la app cubre su 
 ## Revisión
 
 - Versión 1 (commit `f5b0289`): revisión independiente (otro agente, con su propio script), 14 oct, 19:35–19:38Z: «no se entrega todavía». Hallazgos: el dominio se contaba dos veces; S5 usa 4–12 versiones y no el ritmo real; el año en que el anual de ₡12.000 pasa al único de ₡18.000 era el 3, no el 2; el rango de pagadoras con herramientas estaba mal; «a igual neto» debía ser «a igual conversión»; las tablas del año 1 favorecían al pago único; Netlify se contaba en dos capas; faltaba elegir una opción; porcentajes sin redondear igual que las pagadoras y con punto decimal. Esta versión 2 los atiende.
-- Versión 2: verificación pendiente.
+- Versión 2 (commit `6e8616e`): verificación del mismo revisor con un script nuevo, 14 oct, 19:44–19:47Z: todas las celdas calzan; «no se entrega todavía» por tres frases (lo de las herramientas sin decir «con 2 %»; el ritmo de 30 al mes dicho como medido; la elección presentada como si saliera de las tablas) y dos sesgos de la base estable sin declarar. También: la prueba `--prueba` solo cubre el costo de Netlify (el ingreso y los 3 años solo los comprobó su script). Esta versión 3 los atiende.
+- Versión 3: los arreglos de texto no tuvieron otra revisión.

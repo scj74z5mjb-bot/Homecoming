@@ -30,7 +30,8 @@ PLANES = {"Free": (0, 300, None, None), "Personal": (9, 1000, 5, 500), "Pro": (2
 CLOUDFLARE = {100: (0, 0), 1000: (0, 5), 10000: (0, 5)}
 DOMINIO = (1, 6)
 RITMO_S5 = (4, 12)       # versiones al mes que usó S5
-RITMO_REAL = 30          # del 26 set al 2 oct se pasó de v7.16 a v7.51 (S5 §4.1)
+RITMO_REAL = 30          # SUPUESTO, techo: la fila que eligió S5 §4.1 (de v7.16 a v7.51 en el repo del 26 set al
+                         # 2 oct). Medido en Netlify: 10 deploys del 11 set al 6 oct, unos 12 al mes (ESTADO de App).
 
 
 def creditos(n, versiones):
@@ -110,7 +111,7 @@ def usd(a, b):
 
 def tabla_gastos():
     print("### Gastos mínimos por mes\n")
-    print(f"Dos ritmos de versiones: el de S5 ({RITMO_S5[0]} a {RITMO_S5[1]} al mes) y el real del rediseño ({RITMO_REAL} al mes). "
+    print(f"Dos ritmos de versiones: el de S5 ({RITMO_S5[0]} a {RITMO_S5[1]} al mes) y {RITMO_REAL} al mes, un techo que no está medido (en Netlify se midieron unos 12 al mes del 11 set al 6 oct). "
           f"Cada versión la baja todo el mundo, así que con más gente cada versión cuesta más. "
           f"Sin nadie usando la app, {RITMO_REAL} versiones al mes ya piden el plan de US${PISO_SIN_GENTE} "
           f"(el gratis se pausa a los 300 créditos, 20 versiones).\n")
