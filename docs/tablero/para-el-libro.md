@@ -271,3 +271,10 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Es inclinación, no precio cerrado («vamos viendo»). Reemplaza como candidato principal al anual de ₡14.000 (T047) y al mensual de ~₡1.950, que eran suposición de Tablero. A ₡500 por dólar: ₡2.495 al mes y ₡20.000 al año (9,3 horas de salario mínimo al año; Zaldo, US$35,88, son 8,3).
 - Con la calculadora (app nativa, 2 % pagando, supuestos): para quedar tablas con herramientas de US$138, 3.230 personas con el anual y 4.310 con el mensual a 6 meses (2.160 a 12); con US$58, 1.630 y 2.180; solo mantenerla, 190 y 260. El anual equivale a 8 meses del mensual.
 - Tablero advierte: es más que todos los comparables ticos y más que el techo de ₡18.000 que se había puesto; a ese precio puede pagar menos gente, y no se sabe cuánto. La escala de la pregunta de la beta (₡5.000 a ₡20.000 y «Más») ya lo cubre. Nada se cobra antes del abogado.
+
+## 14 oct 2026, 3:16 p. m. CR (21:16Z) · Precio candidato del PRO: US$4,99 al mes y US$29,99 al año (hilo de Tablero)
+- Wilmer (21:11:51Z), después de que Tablero dijera que US$40 al año (9,3 h de salario mínimo) es más que Zaldo y que el techo de ₡18.000: «cierto. entonces, tocaría $32 o 30? que dices?»
+- Tablero recomendó (21:12Z) US$29,99: el anual cuesta lo mismo que 6 meses del mensual (mensaje fácil), queda debajo de Zaldo (US$35,88), son 7 h de salario mínimo al año, y la diferencia con US$31,99 en personas necesarias es chica (2 % pagando, para quedar tablas: 260 contra 240 solo manteniéndola; 2.170 contra 2.040 con US$58; 4.300 contra 4.030 con US$138).
+- Wilmer (21:16:05Z): «ok vamos así entonces, gracias»
+- Queda decidido como precio candidato: **US$4,99 al mes y US$29,99 al año**, cobrado por la tienda. Reemplaza la inclinación de US$40 (T052) y el anual de ₡14.000 (T047). Sigue en pie la pregunta de precio de la beta, que puede moverlo. Nada se cobra antes del abogado; la beta no cobra.
+- No comprobado: que las tiendas en Costa Rica cobren en dólares con escalones terminados en ,99 (de memoria).
