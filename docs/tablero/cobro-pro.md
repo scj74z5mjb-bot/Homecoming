@@ -1,7 +1,7 @@
 # Cobrar el PRO: ¿mensual, anual o un solo pago?
 
 Pedido de Wilmer, 14 oct 2026, 1:08 p. m. CR (19:08Z): «ok algo que si podemos buscar entonces, sería ver que tan conveniente es para nosotros cobrar mensual - anual - one time big fee».
-Hecho el 14 oct 2026 en el hilo de Tablero (borrador a la 1:20 p. m. CR). Es una recomendación para el PRO en Costa Rica. **Lo legal (abogado, SUGEF, Hacienda) queda fuera**, para el fin de semana.
+Hecho el 14 oct 2026 en el hilo de Tablero (borrador a la 1:13 p. m. CR). Es una recomendación para el PRO en Costa Rica. **Lo legal (abogado, SUGEF, Hacienda) queda fuera**, para el fin de semana.
 
 Estado: **sin revisión independiente todavía** cuando se escribió; el veredicto va al final, en «Revisión».
 
