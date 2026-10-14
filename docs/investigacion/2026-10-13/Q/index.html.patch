@@ -325,7 +325,7 @@
    tourL=TIPS[tourTab]().map(x=>({...x,el:document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null)})).filter(x=>x.el);if(!tourL.length)return;
    /* spec 6l A (F2) · si se cerró a medias, vuelve en el paso donde quedó; «¿Cómo funciona esta pantalla?» y «Ver el recorrido otra vez» empiezan desde el primero */
    const k=tipKey(tourTab),q=S.tourStep,at=from!=null?from:(q&&q.t===k?Number(q.i)||0:0);delete tourHold[k];tourI=Math.max(0,Math.min(tourL.length-1,Math.floor(at)))-1;tourStep(1);}
-@@ -2855,7 +2968,20 @@
+@@ -2855,7 +2968,21 @@
    sh.addEventListener('touchmove',e=>{if(!drag||y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.transition='none';sh.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault();}},{passive:false});
    const end=()=>{if(!drag)return;drag=false;sh.style.transition='';sh.style.transform='';if(dy>90)closeSheet();y0=null;dy=0;};
    sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);})();
@@ -342,12 +342,13 @@
 +function pbTimer(){clearTimeout(pbT);const e=$('paybar');if(!e||e.contains(document.activeElement))return;pbT=setTimeout(payBarOff,4000);}
 +function payBar(o){const e=$('paybar');if(!e)return;pbArma(e);const a=e.classList.contains('on');e._o=o;e.style.transition='';e.style.transform='';if(a){e.classList.remove('on');void e.offsetWidth;}e.classList.add('on');
 + $('pbA').textContent=t('pay_toast',{hours:o.hours});$('pbB').textContent=String(o.name)+' · '+money(o.amount);$('pbUndo').textContent=t('undo');pbTimer();} /* el texto va después de hacerla visible: así el lector de pantalla lo anuncia */
-+function payBarOff(){const e=$('paybar');clearTimeout(pbT);if(!e)return;if(e.contains(document.activeElement))document.activeElement.blur();e.classList.remove('on');e.style.transition='';e.style.transform='';e._o=null;}
++function payBarOff(){const e=$('paybar');clearTimeout(pbT);if(!e)return;if(e.contains(document.activeElement))document.activeElement.blur();e.classList.remove('on');e.style.transition='';e.style.transform='';e._o=null;achFlush();} /* al irse (sola, tocada, deslizada o con Escape), sale el «Logro nuevo» que esperaba, abajo como siempre */
++function pbOn(){const e=$('paybar');return !!e&&e.classList.contains('on');}
 +let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;}if(m&&typeof m==='object'){payBar(m);return;} /* Q · 14 · los pagos van a la franja de arriba */ /* v7.29 · durante el recorrido los avisos esperan (6e8 B) */const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}
  /* v7.25 · montos: «60.000» y «1.450.000» son miles; «36,48» o «36.48» son decimales */
  const num=id=>numS($(id).value),numS=s=>{let v=String(s).trim().replace(/[\s₡¢$€£\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069]/g,''); /* v7.50 · «¢» es como mucha gente escribe el colón: ya no divide entre mil (R8-01) */ /* v7.51 · V750-3 · un invisible pegado (U+200E de WhatsApp, U+202A/202C de Android, U+200B, U+2066/2069, U+00AD) ya no divide entre mil */if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');const x=Number(v.replace(/[^\d.]/g,''));return isFinite(x)?Math.max(0,x):0;}; /* v7.45 · 309 dígitos o más daban infinito */
  /* v7.43 · ¿la persona cambió este campo desde que se abrió la hoja? (input: contra su valor inicial; select: contra la opción marcada; botones .seg: contra data-o) */
-@@ -2875,14 +3001,14 @@
+@@ -2875,14 +3002,14 @@
    const upd=()=>{const tot=num('pTotal'),i=$('pInt')?num('pInt'):0,ins=$('pIns')?num('pIns'):0,pr=tot-i-ins,k=Math.min(pr,d.balance);$('pPrev').innerHTML=pr<0?`<span class=warn>${t('pay_bad')}</span>`:t('pay_preview',{principal:money(k),name:esc(d.name),hours:hrs(hoursAdd(k))});};
    ['pTotal','pInt','pIns'].forEach(k=>{if($(k))$(k).addEventListener('input',upd);});upd();}
  function shPay(id,amount){if(document.body.classList.contains('yp-hoy'))return shPayHoy(id,amount);const d=S.debts.find(x=>x.id===id);const today=localISO(),ty=debtType(d),f=ypF(),y6=PFV.y==='si'&&ty!=='cuotas',PI0=y6?payInt(d,Number(amount)||0,ty==='loan'?(d.ins||0):0,today.slice(0,7)):{field:0,key:null}; /* PF6 · como la v7.60: «Intereses» arranca con el interés del mes */ /* spec 6l · una compra a cuotas no habla de intereses: todo el pago baja el saldo */
@@ -365,7 +366,7 @@
    openSheet(h);
    const setN=(i,x)=>{const e=$(i);if(!e)return;e.textContent=x;e.className='num'+(x.length>=13?' xl':x.length>=11?' lg':'');};
    let tch=y6; /* PF6 · con la estimación, las cajitas se llenan desde el primer número */ /* revisión 7 oct: F1 no dice nada hasta que la persona toca o escribe en intereses (o en pólizas); revisión de N (A1): las cajitas «Bajó la deuda» y «Horas a casa» tampoco */
-@@ -2890,9 +3016,9 @@
+@@ -2890,9 +3017,9 @@
      if($('pWarn'))$('pWarn').textContent=bad?t('pay_bad'):'';
      if($('pPrev'))$('pPrev').innerHTML=bad?(v?'':`<span class=warn>${t('pay_bad')}</span>`):v?`<div class="runway"><span>${t('dh_hours')}</span><strong>${hh} h</strong></div>`:px('pay_preview',{principal:money(k),name:esc(d.name),hours:hh});
      const sv=bad||(ty!=='cuotas'&&!tch); /* revisión de N (A1) · las dos cajitas no afirman nada mientras los intereses estén sin tocar: «—» (el mismo de «pago imposible») hasta que la persona toque o escriba en intereses (o pólizas). En una compra a cuotas no hay campo de intereses y se ve el número. Solo cambia lo que se ve; payConfirm no se tocó */setN('ypB',sv?'—':money(k));setN('ypH',sv?'—':hh+' h');
@@ -377,7 +378,7 @@
    ['pTotal','pInt','pIns','pDate'].forEach(k=>{if($(k)){$(k).addEventListener('input',upd);$(k).addEventListener('change',upd);}});
    ['pInt','pIns'].forEach(k=>{if($(k)){const m=()=>{if(!tch){tch=true;upd();}};$(k).addEventListener('focus',m);$(k).addEventListener('input',m);}});
    document.querySelectorAll('#sheet .mini-in').forEach(c=>c.addEventListener('click',e=>{const i=c.querySelector('input');if(i&&e.target!==i)i.focus();}));
-@@ -2901,7 +3027,7 @@
+@@ -2901,7 +3028,7 @@
    /* v7.25 · lo que baja la deuda no pasa del saldo; lo que sobra se cuenta como intereses (así las horas y «Deshacer» cuadran) */
    /* v7.50 · con 20 dígitos o más la resta pierde precisión: el pago no se guarda si «Deshacer» no podría devolver lo mismo (g3-X1) o el saldo no es finito (g8-A4) */
    const k=Math.min(pr,d.balance),rec={id:uid(),debt:id,date:okDate($('pDate').value),total:tot,interest:cents(i+pr-k),ins},nb=cents(Math.max(0,d.balance-k));if(!isFinite(nb)||!isFinite(rec.interest)||Math.abs(principalOf(rec)-k)>.005)return;
@@ -386,7 +387,7 @@
  /* v7.25 · la fecha de un pago no queda vacía ni en el futuro (el campo de fecha de iPhone se puede borrar): en ese caso, hoy */
  /* v7.25 · cada pago anota qué stickers nuevos trajo; «Deshacer» quita solo esos (6e5 B) */
  function markGave(){const p=S.payments[S.payments.length-1],e=S.earned||[];if(p)p.gave=ACH.filter(a=>a.done()&&!e.includes(a.id)).map(a=>a.id);}
-@@ -2915,7 +3041,7 @@
+@@ -2915,7 +3042,7 @@
    const upd=()=>{const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);$('xPrev').innerHTML=v>0&&d&&v>d.balance+.5?`<span class=warn>${t('extra_over',{name:esc(d.name),balance:money(d.balance),rest:money(v-d.balance)})}</span>`:v>0&&d?px('pay_preview',{principal:money(Math.min(v,d.balance)),name:esc(d.name),hours:hrs(hoursAdd(Math.min(v,d.balance)))}):'';};
    $('xAmt').addEventListener('input',upd);$('xDebt').addEventListener('change',upd);upd();}
  function extraConfirm(){const v=num('xAmt'),d=S.debts.find(x=>x.id===$('xDebt').value);if(!d){closeSheet(true);render(true);return;} /* v7.51 · F6 · la deuda elegida la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar, como «Ya pagué» (R4-03); antes el botón no hacía nada */if(!(v>0)||!isFinite(cents(v)))return;if(v>d.balance+.5){$('xPrev').innerHTML=`<span class=warn>${t('extra_over',{name:esc(d.name),balance:money(d.balance),rest:money(v-d.balance)})}</span>`;return;} /* v7.30 · no se pierde plata en silencio (6e8 F) */const pr=Math.min(v,d.balance);
@@ -395,7 +396,7 @@
  /* v7.25 · historial de pagos de una deuda (pedido 2). Solo para ver. Horas = las mismas de Progreso (reparto en orden de fecha); los totales son la suma de las filas. */
  function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i)=>({p,i})).filter(o=>o.p.debt===id).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p),PH=payHours(),hr=hourly()>0;
    const name=d?d.name:((L.find(p=>p.name)||{}).name||t('dh_gone_name'));let T=0,K=0,C=0,H=0,ins=false;
-@@ -3022,6 +3148,7 @@
+@@ -3022,6 +3149,7 @@
  /* v7.50 · un número grande se escribía «1e+25» en el campo y num() lo leía como 125: editar solo el nombre corrompía el saldo (g2-A7). Ahora sin notación científica, y un saldo 0 se escribe «0» (g2-A6). */
  const fmtIn=x=>x==null||x===''||!isFinite(+x)?'':Number(x).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2});
  /* v7.51 · V750-4 · a9 arregló solo wizFill y el aguinaldo. Con 21 dígitos justos String() da «1e+21» y num() lo lee 121: Guardar sin tocar dejaba 121 (en Lo básico regalaba fund1–fund3). plainIn escribe igual que antes y solo pasa por fmtIn lo que String() pondría con «e»; así no redondea nada más. Va en field(), la bienvenida (onbIn), los pasos 2 y 3 de Armá tu plan (wBudget, wFund) y el botón del máximo del paso 3. */
@@ -403,7 +404,7 @@
  const plainIn=x=>{const s=String(x??'');return s.indexOf('e')<0?s:fmtIn(x);};
  function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.display=C?'none':'';$('wAprWrap').style.display=C?'none':'';$('wLeftWrap').style.display=C?'':'none';$('wInsWrap').style.display=L?'':'none';$('wCuoNote').style.display=C?'':'none';
    $('wTypeH').textContent=pt(C?'wz_type_cuo_h':'wz_type_h');$('wMinL').textContent=t(C?'wz_cuo_l':L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=pt(C?'wz_cuo_h':L?'wz_min_loan_h':'wz_min_card_h');$('wDueL').textContent=t(C?'wz_cuo_due_l':'f_due');wizCuoPreview();}
-@@ -3115,7 +3242,7 @@
+@@ -3115,7 +3243,7 @@
  function shWhy(){const first=wiz?wizTarget(wiz.pick||wiz.method||'snowball'):targetDebt(),live=(wiz?wizAll():S.debts).filter(d=>d.balance>.005).length;
    openSheet(`<span class="card-art">${art('calc')}</span><h3>${t('why_h')}</h3>${first&&live>1?`<p class="body">${t('why_mine',{name:esc(first.name)})}</p>`:''}<p class="body">${t('why_aval_a')}</p><p class="body">${t('why_snow_a')}</p>
    <div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`);}
@@ -412,7 +413,18 @@
    const back=`<button class="onb-back" data-action="wiz-back">‹ ${t('ob_back')}</button>`;let x='';
    if(st>=4){const W=wizAll(),m=wizMins(W);if(wiz.budget<m-.005)wiz.budget=m+(wiz.more||0);} /* revisión de v7.55 (indep 8) · lo que pagás al mes nunca queda por debajo de los pagos: así los pasos 4 y 5 siempre dicen algo y tienen botón (y si el motor igual no termina, la frase con «Usar» sale aunque sea 0) */
    if(st===0){x=`<section class="onb wiz" data-dir="${wizDir}"><div class="onb-art">${art('cards')}</div><div class="eyebrow">${t('wz0_eb')}</div><h1>${t('wz0_h')}</h1><p class="lead">${pt('wz0_b')}</p><p class="body">${pt('wz0_need')}</p><p class="hint">${pt('wz0_safe')}</p>
-@@ -3451,7 +3578,7 @@
+@@ -3293,8 +3421,8 @@
+   if(fresh.length){S.earned=Array.from(new Set([...(S.earned||[]),...got]));save();fresh.forEach(id=>achDrop.add(id));const hm=fresh.filter(id=>/^h\d+$/.test(id)).map(id=>+id.slice(1));if(hm.length)jarPending=t('ms_'+Math.max(...hm));if(tab!=='progress')achToast(t('ach_new',{name:t('ach_'+fresh[0])}));}}
+ /* spec 6l T8 E14 (decidido con lo recomendado) · «Logro nuevo» espera a que se cierre la hoja (o la confirmación): no tapa el texto de la hoja. Sale al cerrar
+    (navSync lo mira en cada cierre), sin tiempo fijo; el aviso de «Pago registrado» sale como siempre */
+-let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}toast(m);}
+-function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()){achLater.push(m);return;}const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);},350+i*2800));} /* no tapa otro aviso que esté a la vista (por ejemplo «Volvió “Faltan de anotar”» al guardar la deuda): espera a que se vaya */
++let achLater=[];function achToast(m){if(sheetOpen()||askOpen()||pbOn()){achLater.push(m);return;}toast(m);} /* Q · 14b · también espera a la franja del pago */
++function achFlush(){if(!achLater.length||sheetOpen()||askOpen()||pbOn())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()||pbOn()){achLater.push(m);return;}const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);},350+i*2800));} /* no tapa otro aviso que esté a la vista (por ejemplo «Volvió “Faltan de anotar”» al guardar la deuda): espera a que se vaya */
+ function achievementsHTML(){const list=achievements(),done=list.filter(a=>a.ok).length;
+   return `<div class="ach"><h3>${t('album_door')}</h3><div class="steps-count"><span>${t('ach_count',{done,total:list.length})}</span><div class="bar"><i style="width:${Math.round(done/list.length*100)}%"></i></div></div>${kMT()?'':`<p class="hint" style="margin:0 0 6px">${t('ach_lead')}</p>`}
+   <div class="ach-list">${ACH_GROUPS.map(g=>`<div class="ach-g">${t('grp_'+g)}</div>${list.filter(a=>a.g===g).map(a=>{const drop=achDrop.has(a.id);if(drop)achDrop.delete(a.id);const rot=((a.i*37)%13)-6;
+@@ -3451,7 +3579,7 @@
    if(!onb()&&!wiz){if(tourI>=0)endTour();if(sheetOpen()){setKeep=true;try{closeSheet(true);}finally{setKeep=false;}}const a=document.activeElement,foc=!!a&&!!a.dataset&&a.dataset.action==='settings';if(!setScr)setScr={y:pgY(),foc};render();const b=document.querySelector('#view [data-action=set-close]');if(b&&foc)b.focus({preventScroll:true});return;} /* 16a · «Lo que te llega» o «Ahorro» desde el recibo de Tu plata abren directo la hoja chica de ese dato, que vuelve al recibo */
    openSheet(`<span class="card-art">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
    <div class="doors set-rows">${Object.keys(SET_F).map(k=>door('set-f',t(SET_F[k][0]),'wrapv',` data-k="${k}"`,setVal(k))).join('')}${door('sync-sheet',t('set_sync_door'))}</div>`,{k:'settings',f:()=>shSettings()});} /* M · sin la puerta «Más»: lo que traía está en la página de Ajustes (esta hoja solo sale si se abre Ajustes durante la bienvenida o Armá tu plan) */
@@ -421,7 +433,7 @@
    if(k==='lang')body=`<div class="seg" role="group" aria-label="${L}"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div>`;
    else if(k==='theme')body=`<div class="seg" role="group" aria-label="${L}">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" aria-pressed="${S.theme===x}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div>`;
    else body=(k==='name'?`<div><label class="sr" for="sName">${L}</label><input id="sName" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.name)}"></div>`:field(F[1],L,{sal:S.salary,hrs:S.hours,ess:S.essentials,pay:S.payday,fund:S.fund.monthly}[k]).replace('<label for=','<label class="sr" for='))
-@@ -3677,10 +3804,10 @@
+@@ -3677,10 +3805,10 @@
      case 'sync-sheet':shSync();break; /* v7.52 · Ajustes B */
      case 'lang':S.lang=b.dataset.l;save();if(SHCUR&&SHCUR.k==='set:lang')shSetField('lang');else if(!setScr)shSettings();setRe();break;
      case 'set-f':shSetField(b.dataset.k);break; /* 16a */

@@ -1100,6 +1100,44 @@ async def _(b, o):
     if mov: malos.append(('[reducir] con «reducir movimiento» algo se mueve', mov[:2]))
     if not ROMPER: print(f"      franja: se fue sola a los {PB_MOV.get('dura')} ms · entrada (ty mínimo, quieta a los ms, pop mín, pop máx, cuadros) {PB_MOV.get('entrada')} · al irse sube hasta {PB_MOV.get('salida')} px · reducir movimiento: {PB_MOV.get('reducir')} (cuadros, con transform)")
     if malos: return f'la franja (tiempo, cierre, movimiento): {malos[:3]}'
+# 14b · con la franja a la vista no salen dos avisos a la vez: el «Logro nuevo» del pago espera a que la franja se vaya y después sale abajo, como siempre.
+# Se anota cada 50 ms qué hay a la vista (la franja, el aviso de abajo y su texto) desde que se confirma el pago hasta 6 s después.
+JS_GRABA = "(()=>{window.__av=[];const t0=performance.now();window.__avI=setInterval(()=>{const e=document.getElementById('toast'),r=e.getBoundingClientRect();window.__av.push({t:Math.round(performance.now()-t0),pb:pbOn(),to:e.classList.contains('on'),tx:e.textContent,top:r.top,H:innerHeight})},50)})()"
+VLO = [VS("function achFlush(){if(!achLater.length||sheetOpen()||askOpen()||pbOn())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()||pbOn()){achLater.push(m);return;}",
+          "function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()){achLater.push(m);return;}", '[a-la-vez]'),
+       VS("e._o=null;achFlush();}", "e._o=null;}", '[no-sale]')]
+PB_LOGRO = {}
+@ck('franja-del-pago-logro-espera-y-sale-abajo', 'pro', multi=True, var=VLO)
+async def _(b, o):
+    malos = []
+    for lang in ('es', 'en'):
+        for via, prev, nombre in (('extra', None, ('Primer pago extra', 'First extra payment')), ('lista', 'hoy', ('Dos de un solo', 'Two in one go'))):
+            ctx, pg = await o(lang=lang); await pg.add_style_tag(content='.toast{display:block!important}')
+            if prev: await pb_pagar(pg, prev); await esp(pg, 4800); await ev(pg, "payBarOff()"); await esp(pg, 3500)
+            await ev(pg, "achLater=[];const e=document.getElementById('toast');e.classList.remove('on')")
+            # paga como pb_pagar, pero empieza a anotar justo antes de confirmar
+            if via == 'extra':
+                await ir(pg, 'today', 900); await pg.click('#view [data-action=extra]'); await esp(pg, 700); await pg.fill('#xAmt', '10000')
+                await ev(pg, JS_GRABA); await pg.click('#sheet [data-action=extra-confirm]')
+            else:
+                await ir(pg, 'debts', 900)
+                if not await ev(pg, "!!document.querySelector('#view .lsw .lsw-pay')"): await ev(pg, "dList=!dList;render(true)"); await esp(pg, 600)
+                await ev(pg, "(()=>{const w=document.querySelector('#view .lsw-pay').closest('.lsw');w.scrollIntoView({block:'center'});w.classList.add('open')})()"); await esp(pg, 450)
+                await pg.click('#view .lsw.open .lsw-pay'); await esp(pg, 700); await ev(pg, JS_GRABA); await pg.click('#sheet [data-action=pay-confirm]')
+            await esp(pg, 6500); av = await ev(pg, "(()=>{clearInterval(window.__avI);return window.__av})()")
+            lg = [x for x in av if x['to'] and (x['tx'].startswith('Logro nuevo:') or x['tx'].startswith('New achievement:'))]
+            junto = [x for x in lg if x['pb']]
+            fin = max((x['t'] for x in av if x['pb']), default=None)
+            k = (lang, via)
+            PB_LOGRO[k] = (lg[0]['tx'] if lg else None, fin, lg[0]['t'] if lg else None)
+            if junto: malos.append((k, '[a-la-vez] el logro salió con la franja a la vista', junto[0]))
+            if not lg: malos.append((k, '[no-sale] el logro no salió después de la franja', fin, [x for x in av if x['to']][:1]))
+            else:
+                if lg[0]['tx'] != ('Logro nuevo: ' if lang == 'es' else 'New achievement: ') + nombre[0 if lang == 'es' else 1]: malos.append((k, '[logro] no es el logro esperado', lg[0]['tx']))
+                if lg[0]['top'] < lg[0]['H'] / 2: malos.append((k, '[abajo] el logro no salió abajo', lg[0]))
+                if fin is not None and lg[0]['t'] - fin > 1200: malos.append((k, '[no-sale] el logro tardó más de 1,2 s después de la franja', fin, lg[0]['t']))
+    if not ROMPER: print('      logro con la franja (logro, la franja se fue a los ms, el logro salió a los ms): ' + ' · '.join(f'{k[0]} {k[1]}: {v}' for k, v in PB_LOGRO.items()))
+    if malos: return f'el logro y la franja: {malos[:3]}'
 # Los otros avisos siguen abajo, como siempre (aquí se deja ver .toast, que las medidas esconden).
 VOT = [V('.toast{top:20px!important;bottom:auto!important}', '[abajo]'),
        VS("if(m&&typeof m==='object'){payBar(m);return;}", "if(m){payBar(typeof m==='object'?m:{name:m,hours:0});return;}", '[otros]')]

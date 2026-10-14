@@ -221,7 +221,8 @@ rep("let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;
     "function pbTimer(){clearTimeout(pbT);const e=$('paybar');if(!e||e.contains(document.activeElement))return;pbT=setTimeout(payBarOff,4000);}\n"
     "function payBar(o){const e=$('paybar');if(!e)return;pbArma(e);const a=e.classList.contains('on');e._o=o;e.style.transition='';e.style.transform='';if(a){e.classList.remove('on');void e.offsetWidth;}e.classList.add('on');\n"
     " $('pbA').textContent=t('pay_toast',{hours:o.hours});$('pbB').textContent=String(o.name)+' · '+money(o.amount);$('pbUndo').textContent=t('undo');pbTimer();} /* el texto va después de hacerla visible: así el lector de pantalla lo anuncia */\n"
-    "function payBarOff(){const e=$('paybar');clearTimeout(pbT);if(!e)return;if(e.contains(document.activeElement))document.activeElement.blur();e.classList.remove('on');e.style.transition='';e.style.transform='';e._o=null;}\n"
+    "function payBarOff(){const e=$('paybar');clearTimeout(pbT);if(!e)return;if(e.contains(document.activeElement))document.activeElement.blur();e.classList.remove('on');e.style.transition='';e.style.transform='';e._o=null;achFlush();} /* al irse (sola, tocada, deslizada o con Escape), sale el «Logro nuevo» que esperaba, abajo como siempre */\n"
+    "function pbOn(){const e=$('paybar');return !!e&&e.classList.contains('on');}\n"
     "let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;}if(m&&typeof m==='object'){payBar(m);return;} /* Q · 14 · los pagos van a la franja de arriba */")
 # los dos pagos (payConfirm y extraConfirm) mandan lo que la franja necesita; las horas, las mismas que el aviso de siempre
 rep("rollNext=true;save();closeSheet();setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}", "rollNext=true;save();closeSheet();setTimeout(()=>{transition(()=>render(true));toast({pago:1,name:d.name,hours:hrs(ph),amount:pr,pid});},260);}")   # «Me cayó plata extra»: lo que bajó
@@ -247,5 +248,11 @@ rep("</style>",
     "@media (prefers-reduced-motion:reduce){.paybar,.paybar.on{transform:none;transition:opacity .2s,visibility 0s .2s}.paybar.on{transition:opacity .2s,visibility 0s}.paybar.on .pb-ok{animation:none}}\n"
     "</style>")
 
+# 14b · arreglo del 14 oct (tarde, pedido del coordinador): con la franja a la vista no salen dos avisos a la vez. Si el pago trae un logro, «Logro nuevo: …» espera a que la franja se vaya
+#      (sola o cerrada) y sale después, abajo como siempre: se usa la misma cola de los logros que ya esperaba a que se cierre la hoja (achLater / achFlush, spec 6l T8 E14), con una condición más (pbOn).
+rep("let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}toast(m);}",
+    "let achLater=[];function achToast(m){if(sheetOpen()||askOpen()||pbOn()){achLater.push(m);return;}toast(m);} /* Q · 14b · también espera a la franja del pago */")
+rep("function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()){achLater.push(m);return;}",
+    "function achFlush(){if(!achLater.length||sheetOpen()||askOpen()||pbOn())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()||pbOn()){achLater.push(m);return;}")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))
