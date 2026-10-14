@@ -8,7 +8,9 @@ IN, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 K = 1400/2400
 import glob
 PAT = (('dia','casa-nueva-ronda4-*-edit.png','casa-vacia-dia-*.png'),('noche','casa-nueva-noche-*.png','casa-vacia-noche-*.png'))   # con perro, sin perro
-SETS = [(n, os.path.basename(glob.glob(f'{IN}/{a}')[0]), os.path.basename(glob.glob(f'{IN}/{b}')[0])) for n, a, b in PAT]
+def _gran(pat):   # la de 2400 px de ancho (hay otra corrida de 1440 con nombre parecido)
+    return os.path.basename([f for f in sorted(glob.glob(f'{IN}/{pat}')) if Image.open(f).size == (2400, 1792)][0])
+SETS = [(n, _gran(a), _gran(b)) for n, a, b in PAT]
 full_noche = None
 for n, a, b in SETS:
     A = Image.open(f'{IN}/{a}').convert('RGB'); B = Image.open(f'{IN}/{b}').convert('RGB')
