@@ -1323,6 +1323,14 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
 2. **El total sale dos veces en la misma hoja** (comprobado en el código, v7.60.2, `app/index.html`, `shTotal`): en el centro de la dona (`ring-tot`, «Debés en total» y el monto) y en la línea de abajo (`ring-total`, `tot_total`: «Total: {monto} · {horas} h de trabajo»). Con una sola deuda no hay dona y queda solo la de abajo. Además la tarjeta de Hoy que abre la hoja ya muestra el total. Para Diseño: si el centro pasa a mostrar la deuda tocada, ¿el total fijo queda en la línea de abajo, o solo en el centro? Ojo: la línea de abajo es la única que dice las **horas de trabajo** de todo; si se quita, esas horas tienen que quedar en otro lado.
 Siguiente paso: aviso A035 «para: Diseño y Tablero». No se toca el código hasta que Diseño proponga y Wilmer elija.
 
+**Decidido el 14 oct (mediodía), la dona: A, «Cambia el centro»** (Wilmer en tarjeta de Diseño, 17:19:04Z = 11:19 a. m. CR; aviso D026; propuesta entera en `docs/investigacion/2026-10-14/dona/PROPUESTA.md` de la rama de Diseño, puntos 1 a 7, que este párrafo adopta):
+1. **Un solo total.** Sale la fila `tot_total` de la hoja cuando hay dona. El centro dice el monto total, «Debés en total» (`tot_center`) y una línea nueva con las horas de todo (`tot_center_h`). Con una sola deuda no hay dona y la fila `tot_total` se queda.
+2. **Tocar un color** resalta ese pedazo (los otros a ~35 % de opacidad) y el centro muestra esa deuda: su monto, `tot_center_pct` y `tot_center_h`; la frase bajo la dona pasa a ser su nombre (con `esc()`) y su fila se ilumina. Tocar el mismo color, el centro o fuera vuelve al total; otro color cambia directo. «Otras N» muestra la suma de esas deudas.
+3. Se puede tocar todo el ancho del anillo en ese ángulo (radio 40 a 90), no solo el trazo. Cada pedazo es un botón con nombre, con teclado, y el centro avisa al lector de pantalla (`aria-live="polite"`). Con «reducir movimiento», sin fundido.
+4. Los números del centro salen de lo mismo que la fila (`pctTxt`, `debtHours`).
+5. **Frases nuevas (ES / EN):** `tot_center_h` «{hours} h de trabajo» / «{hours} h of work»; `tot_center_pct` «{pct} de lo que debés» / «{pct} of what you owe».
+6. **Abierto:** letra del centro con montos largos y tres líneas a 320 px (medir); en qué versión entra (la decide Wilmer; no está en el «Orden de construcción»). No comprobado en iPhone.
+
 ### U. Para la beta: los cinco puntos de T7 y las horas (decidido por Wilmer, 6 oct)
 
 **Renumeración (Wilmer, 12 oct: «A», orden de `docs/investigacion/2026-10-12/orden-de-versiones.md`):** donde esta sección dice v7.61 (U3, U1 y el interruptor del respaldo) ahora es **v7.62**; v7.62 (U5) es **v7.67**; v7.63 (U6) es **v7.69**; v7.64 (U4) es **v7.74**. La tabla de «Orden de construcción» manda.
