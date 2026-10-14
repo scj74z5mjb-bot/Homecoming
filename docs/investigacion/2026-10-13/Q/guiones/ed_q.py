@@ -90,7 +90,7 @@ rep("#view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarj
     "/* revisor (13 oct), hallazgo 8: los dos botones de la hoja del PRO miden lo mismo aunque uno pase a dos renglones (a 320 «Apagar el PRO» medía 76 px y «Ahora no» 52) */\n"
     "#sheet .pp-pair{align-items:stretch}")
 
-# 11 · 14 oct, 11:27 p. m. CR, Wilmer: el nombre en la bienvenida, no en Hoy. (a) Hoy ya no trae la tarjeta chica del nombre (#nameCard); (b) el paso 1 de la bienvenida usa los textos ORIGINALES (t, no pt: con «menos texto» pt daba «¿Cómo te llamo?» y una ayuda vacía). Las claves px_ob_name_q y px_ob_name_hint quedan en el diccionario (paridad es/en sin tocar)
+# 11 · 13 oct, 11:27 p. m. CR (14 oct, 05:27 UTC), Wilmer: el nombre en la bienvenida, no en Hoy. (a) Hoy ya no trae la tarjeta chica del nombre (#nameCard); (b) el paso 1 de la bienvenida usa los textos ORIGINALES (t, no pt: con «menos texto» pt daba «¿Cómo te llamo?» y una ayuda vacía). Las claves px_ob_name_q y px_ob_name_hint quedan en el diccionario (paridad es/en sin tocar)
 rep("  /* la tarjeta chica del nombre, una sola vez, cuando no hay nombre (spec 6l A, F2 · D2) */\n"
     "  const nameCard=!S.name&&!S.nameAsked?`<section class=\"card\" id=\"nameCard\"><label for=\"hName\">${t('ob_name_q')}</label><input id=\"hName\" autocomplete=\"given-name\" autocapitalize=\"words\" maxlength=\"30\" enterkeyhint=\"done\"><div class=\"btnrow\"><button class=\"btn small\" data-action=\"name-save\">${t('name_ok')}</button><button class=\"btn soft small\" data-action=\"name-later\">${t('name_later')}</button></div></section>`:'';\n", "")
 rep("  ${nameCard}${focus}\n", "  ${focus}\n")

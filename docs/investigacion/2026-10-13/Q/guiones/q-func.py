@@ -496,7 +496,7 @@ async def _(pg):
     await ev(pg, "shSettings('sSal')"); await esp(pg, 700); await pg.click('#ingChg'); await esp(pg, 500)
     n = await ev(pg, "document.querySelectorAll('#pQon,#pQa').length")
     if n: return f'sin el PRO la hoja del ingreso trae la quincena del PRO: {n}'
-# ======================================================================= 14 oct, 11:27 p. m. CR, Wilmer: el nombre en la bienvenida con el texto original, y NO la tarjeta del nombre en Hoy
+# ======================================================================= 13 oct, 11:27 p. m. CR (14 oct, 05:27 UTC), Wilmer: el nombre en la bienvenida con el texto original, y NO la tarjeta del nombre en Hoy
 NOMBRE_Q = {'es': '¿Cómo te gustaría que te llame?', 'en': 'What would you like me to call you?'}
 NOMBRE_AYUDA = {'es': 'Tu nombre o un apodo, para saludarte. Es opcional.', 'en': "Your name or a nickname, so we can say hi. It's optional."}
 @ck('nombre-no-sale-en-hoy', 'pro', multi=True, src=('nombre-hoy', "  ${focus}\n  ${live?", "  <section class=\"card\" id=\"nameCard\"><label for=\"hName\">${t('ob_name_q')}</label><input id=\"hName\"></section>${focus}\n  ${live?"))
