@@ -1,9 +1,15 @@
-Fuente: git log origin/beta-prueba -G"CACHE=" -- app/sw.js (cada commit que cambia el caché marca una versión); tamaño = git diff --shortstat entre dos de esos commits, solo app/index.html (líneas muy largas: sirve para comparar, no para medir trabajo). Corrido el 14 oct 2026.
-v7.60  10-08 10:33 commits 15 index +97 -38
-v7.59  10-07 21:19 commits 13 index +122 -52
-v7.58  10-07 01:38 commits 24 index +83 -66
-v7.57  10-06 11:50 commits 46 index +178 -105
-v7.56  10-05 18:17 commits 56 index +166 -108
-v7.55  10-03 09:36 commits 25 index +94 -60
-v7.54  10-03 00:58 commits 50 index +287 -84
-v7.60.1 10-13 21:33 commits 40 (incluye pruebas, spec y docs de esa tanda) index +82 -42
+Fuente: git, ramas origin/beta-prueba y origin/proto/*, corrido el 14 oct 2026. TODAS las horas están en UTC (Costa Rica = UTC menos 6 horas).
+
+Cierre de cada versión que se usó en la cuenta
+- v7.54: commit del caché ce... 10-03 00:58 (prototipo; todavía no existía el cierre del spec «después de v7.57»).
+- v7.60 cerrada: f9e0c2d (une proto/v760 en beta-prueba), 10-13 18:51. Es la subida que Wilmer miró en su iPhone.
+- v7.59 cerrada: bee9a6e (une proto/v759 en beta-prueba), 10-08 01:58. El commit del caché de la v7.59 (89fd2cf, 10-07 21:19) NO es su cierre: la revisión de matemática siguió hasta 88384c1 (10-08 00:48).
+- v7.60: el commit del caché (ce8aa8b, 10-08 10:33) tampoco es su cierre: después vinieron unos 40 commits de la misma versión (revisión y tanda D 8 oct; H6 a H10 y cierre de7990f 12 oct; arreglos por la letra y el «−» 13 oct).
+- Parada del chat de App por el límite de uso: de b4fff4e (10-08 23:25) a ec00de9 (10-12 18:50) = 3,81 días. En esos días el chat de Diseño siguió con commits.
+
+Cuentas (rehechas con python, 14 oct)
+- 10-03 00:58 a 10-13 18:51 = 10,75 días para 6 versiones (v7.55 a v7.60) = 1,79 días por versión.
+- Menos la parada (3,81) = 6,94 días / 6 = 1,16 días por versión.
+- De v7.59 cerrada a v7.60 cerrada: 10-08 01:58 a 10-13 18:51 = 5,70 días, una sola versión (el peor tramo medido).
+
+Tamaño en líneas de app/index.html entre commits de caché (v7.54 a v7.60: de 83 a 287 líneas nuevas por versión; líneas muy largas, solo sirve para comparar). Los commits y líneas de la tanda v7.60.1 son 3 commits (5718085, 7bf2e96, 76c66f3), no 40.
