@@ -30,6 +30,7 @@ exec(compile(_mc_src, 'mathcheck.py', 'exec'), _mc)
 cents, rank, due_min, sim, split = _mc['cents'], _mc['rank'], _mc['due_min'], _mc['sim'], _mc['split']
 
 MESES = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre'.split(',')
+CORTOS = dict(zip(MESES, 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,sep.,oct.,nov.,dic.'.split(',')))   # v7.60.2 (p21 B) · fecha corta de la caja «Terminás»
 
 
 def principal(p):

@@ -582,7 +582,10 @@ async def op_wiz(pg, e, M):
         sm = {k: nums(v)[0] if nums(v) else None for k, v in w5['sum']}
         tus = [v for k, v in sm.items() if k.startswith('Tu')]
         top = w5['top']   # v7.60.2 · la fila «Al mes, en total» del recibo sube a la cajita de arriba «Al mes»: [[rótulo, pago], [rótulo, mes y año, «en N meses»]]
-        tot = nums(top[0][1])[0] if len(top) == 2 and len(top[0]) == 2 and top[0][0] == 'Al mes' and nums(top[0][1]) else None
+        tot = nums(top[0][1])[0] if len(top) == 2 and len(top[0]) == 3 and top[0][0] == 'Al mes' and nums(top[0][1]) else None
+        n_deudas = f"{len(live)} deuda" if len(live) == 1 else f"{len(live)} deudas"   # v7.60.2 (p21 B) · tercer renglón de «Al mes»: cuántas deudas con saldo cuenta el plan (con «Faltan de anotar» si sigue viva)
+        if len(top) == 2 and len(top[0]) == 3 and top[0][2] != n_deudas:
+            e.D('paso5_n_deudas', donde=tag, app=top[0], modelo=n_deudas)
         if 'Al mes, en total' in sm:
             e.D('paso5_fila_total_sobra', app=w5['sum'])
         if not tus or tus[0] != Mo.round_half_up(mins):
@@ -610,7 +613,8 @@ async def op_wiz(pg, e, M):
         # v7.60.2 · «Terminás todo en N meses (mes de año)» es ahora la cajita «Terminás» ({mes de año} y debajo «en N meses»); sale siempre, también con una sola deuda
         mfin = re.fullmatch(r'(\d+) (?:mes|meses) \((.*)\)', fin_m or '')
         if mfin:
-            esp_fin = [mfin.group(2), 'en %s %s' % (mfin.group(1), 'mes' if mfin.group(1) == '1' else 'meses')]
+            mm_ = re.fullmatch(r'(\w+) de (\d{4})', mfin.group(2))
+            esp_fin = [Mo.CORTOS[mm_.group(1)] + ' ' + mm_.group(2), 'en %s %s' % (mfin.group(1), 'mes' if mfin.group(1) == '1' else 'meses')]
             if len(top) != 2 or top[1][:1] != ['Terminás'] or top[1][1:] != esp_fin:
                 e.D('paso5_fecha', donde=tag, app=top[1:] if top else top, modelo=esp_fin)
         return app_rows, fin_m, names, live

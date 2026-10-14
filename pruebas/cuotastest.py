@@ -304,7 +304,7 @@ async def main():
       ('prestamo',"[{id:'l1',name:'Préstamo',type:'loan',balance:30000,apr:0,min:15000,due:5,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}]","[{id:'p1',debt:'l1',date:'2026-10-05',total:15000,interest:0,ins:0}]",30000,
        None,['Préstamo queda en cero en diciembre de 2026']),
       ('ultima_pagada',"[{id:'q1',name:'Tele',type:'cuotas',balance:45000,apr:0,min:15000,due:5,ins:0},{id:'q2',name:'Lentes',type:'cuotas',balance:50000,apr:0,min:25000,due:20,ins:0}]","[{id:'p1',debt:'q1',date:'2026-10-05',total:15000,interest:0,ins:0}]",40000,
-       'Te faltan ₡45,000. Termina en enero de 2027.',['Lentes queda en cero en noviembre de 2026','Terminás enero de 2027 en 3 meses'])]:   # v7.60.2 · mismas fechas y mismos meses de antes, en las cajitas nuevas
+       'Te faltan ₡45,000. Termina en enero de 2027.',['Lentes queda en cero en noviembre de 2026','Terminás ene. 2027 en 3 meses'])]:   # v7.60.2 · mismas fechas y mismos meses de antes, en las cajitas nuevas
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
       r={}
@@ -328,15 +328,15 @@ async def main():
     Q="{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}"
     for caso,debts,pays,budget,mes,esp5 in [
       ('cuotas_cero',"[{id:'q0',name:'Zapatos',type:'cuotas',balance:0,apr:0,min:15000,due:5,ins:0},"+Q+"]","[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",45000,'octubre',
-       ['Tele queda en cero en octubre de 2026','Terminás octubre de 2026 en 1 mes']),
+       ['Tele queda en cero en octubre de 2026','Terminás oct. 2026 en 1 mes']),
       ('cuotas_cero_una',"[{id:'q0',name:'Zapatos',type:'cuotas',balance:0,apr:0,min:15000,due:5,ins:0},{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0}]",
-       "[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",25000,'octubre',['Terminás octubre de 2026 en 1 mes']),   # v7.60.2 · con UNA sola deuda con saldo no sale la cajita «queda en cero» (la de arriba, «Terminás», dice lo mismo: octubre, 1 mes)
+       "[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",25000,'octubre',['Terminás oct. 2026 en 1 mes']),   # v7.60.2 · con UNA sola deuda con saldo no sale la cajita «queda en cero» (la de arriba, «Terminás», dice lo mismo: octubre, 1 mes)
       ('tarjeta_cero',"[{id:'t0',name:'Tarjeta',type:'card',balance:0,apr:36,min:20000,due:3,ins:0},"+Q+"]","[{id:'p0',debt:'t0',date:'2026-10-03',total:20000,interest:0,ins:0}]",45000,'octubre',
-       ['Tele queda en cero en octubre de 2026','Terminás octubre de 2026 en 1 mes']),
+       ['Tele queda en cero en octubre de 2026','Terminás oct. 2026 en 1 mes']),
       ('prestamo_cero',"[{id:'l0',name:'Préstamo',type:'loan',balance:0,apr:18,min:30000,due:2,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:20000,apr:36,min:20600,due:22,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}]",
-       "[{id:'p0',debt:'l0',date:'2026-10-02',total:30000,interest:400,ins:0}]",40600,'octubre',['Tarjeta queda en cero en octubre de 2026','Terminás octubre de 2026 en 1 mes']),
+       "[{id:'p0',debt:'l0',date:'2026-10-02',total:30000,interest:400,ins:0}]",40600,'octubre',['Tarjeta queda en cero en octubre de 2026','Terminás oct. 2026 en 1 mes']),
       ('control_con_saldo',"[{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:5,ins:0}]",
-       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Tele queda en cero en noviembre de 2026','Terminás noviembre de 2026 en 1 mes'])]:
+       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Tele queda en cero en noviembre de 2026','Terminás nov. 2026 en 1 mes'])]:
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       r={}
@@ -357,7 +357,7 @@ async def main():
       empate=caso in ('cuotas_cero','tarjeta_cero','control_con_saldo'); esp=[x for x in esp5 if not empate or x.startswith('Terminás ')]
       assert all(any(x in s for s in r['paso5']) for x in esp) and (len(esp)>1 or empate or not any('queda en cero' in s for s in r['paso5'])), r
       assert not empate or not any('queda en cero' in s for s in r['paso5']), r
-      assert any(s.startswith('Terminás ') and (mes+' de 2026 en 1 mes') in s for s in r['paso5']), r   # v7.60.2 · «Terminás todo» dice el mes de la última deuda con saldo (octubre, o noviembre si su pago de este mes ya está anotado)
+      assert any(s.startswith('Terminás ') and ({'octubre':'oct.','noviembre':'nov.'}[mes]+' 2026 en 1 mes') in s for s in r['paso5']), r   # v7.60.2 · «Terminás todo» dice el mes de la última deuda con saldo (octubre, o noviembre si su pago de este mes ya está anotado)
       await pg.evaluate("wiz=null;render()")
     R['errs_b6']=errs; assert not errs, errs
     await ctx.close()

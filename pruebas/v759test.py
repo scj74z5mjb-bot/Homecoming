@@ -809,7 +809,7 @@ async def terminas_todo(P):
     # v7.60.2 · la frase «Terminás todo en N meses (mes de año)» pasa a la cajita «Terminás»: el mes y el año arriba (.wz-v) y «en N meses» debajo (.wz-h); misma cifra, misma fecha
     r = await P.ev("""()=>{const c=document.querySelectorAll('.wz-top .wz-stat')[1];if(!c||!c.querySelector('.wz-v')||!c.querySelector('.wz-h'))return null;return {k:c.querySelector('.wz-k').innerText.trim(),v:c.querySelector('.wz-v').innerText.trim(),h:c.querySelector('.wz-h').innerText.trim()}}""")
     m = re.fullmatch(r'en (\d+) meses?', r['h']) if r else None
-    return (int(m.group(1)), r['v']) if m and r['k'] == 'Terminás' else (None, tx[-300:])
+    return (int(m.group(1)), r['v']) if m and r['k'] == 'Terminás' else (None, tx[-300:])   # v7.60.2 (p21 B): r['v'] es la fecha CORTA («oct. 2028»); los llamadores solo miran los meses
 
 
 async def mes_del_paso5(P):
@@ -1171,7 +1171,7 @@ async def d1_01(E, o):
             o.no_tiene('paso 5: sin «pagos distintos a tu plan»', tx, 'distintos a tu plan')
             o.eq('paso 5: una sola fila (lo pagado)', await P.ev("()=>document.querySelectorAll('.wiz .wz-row').length"), 1)
             o.tiene('paso 5: Prestamo queda en cero un mes después (noviembre de 2027, no octubre)', tx, 'noviembre de 2027')
-            o.tiene('paso 5: Terminás todo un mes después (enero de 2028)', tx, 'enero de 2028')
+            o.tiene('paso 5: Terminás todo un mes después (v7.60.2: fecha corta de la caja «Terminás», ene. 2028; antes «enero de 2028»)', tx, 'Terminás ene. 2028 en')
         else:
             tx = await P.texto('.wiz')
             mes = await mes_del_paso5(P)

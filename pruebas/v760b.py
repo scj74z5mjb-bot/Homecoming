@@ -285,6 +285,14 @@ def fecha_cero(lang, n):
     return f'{m} de {y}' if lang == 'es' else f'{m} {y}'
 
 
+CORTOS = {'es': ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'], 'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
+
+
+def fecha_corta(lang, n):
+    """v7.60.2 (p21 B) · la caja «Terminás» lleva la fecha CORTA («dic. 2026» / «Dec 2026»), calculada igual que fecha_cero (octubre de 2026 es el mes 1); la cajita «queda en cero» sigue con el mes largo."""
+    i = 9 + n - 1; return f'{CORTOS[lang][i % 12]} {2026 + i // 12}'
+
+
 def rx_cero(lang, nombre, n):
     """«{nombre} queda en cero en {mes de año}» / «{nombre} reaches zero in {Month year}»: la cajita final del paso 5 (v7.60.2; antes «… queda en cero en {n} meses ({mes de año}).»); dice cuándo termina una compra a cuotas. n = en cuántos meses, que se vuelve la fecha con fecha_cero."""
     return rf'{nombre} queda en cero en {fecha_cero(lang, n)}' if lang == 'es' else rf'{nombre} reaches zero in {fecha_cero(lang, n)}'
@@ -292,7 +300,7 @@ def rx_cero(lang, nombre, n):
 
 def rx_termina(lang, n):
     """«Terminás {mes de año} en {n} meses» / «You finish {Month year} in {n} months» (las dos cajitas de arriba del paso 5, v7.60.2): cuándo termina el plan. Con una sola deuda es también cuándo termina esa."""
-    return rf'Terminás {fecha_cero(lang, n)} en {n} meses?' if lang == 'es' else rf'You finish {fecha_cero(lang, n)} in {n} months?'
+    return rf'Terminás {re.escape(fecha_corta(lang, n))} en {n} meses?' if lang == 'es' else rf'You finish {re.escape(fecha_corta(lang, n))} in {n} months?'
 
 
 async def sin_frases_de_primero(o, P, et, lang, texto, nombre):
@@ -433,7 +441,7 @@ async def d1_03(E, o):
                 # fuera de lo escondido, cuotastest.py (l.243: «Zapatos queda en cero en 3 meses (diciembre de 2026).», solo compras a cuotas) la sigue pidiendo, y la regla 2 de CLAUDE.md es no borrar lo que funciona
                 o.si(f'{et} · {nombre} · paso 5 · se queda cuándo termina la primera en caer («Tele queda en cero en noviembre de 2026», v7.60.2; antes «… en 2 meses (noviembre de 2026).»)', re.search(rx_cero(lang, 'Tele', 2), paso5) is not None, paso5[-300:])
                 # (6l spec, puntos 6 y 7 del 8 oct, que NO entran en esta tanda, cambian el mes y el «unos»: se acepta con y sin ellos)
-                o.si(f'{et} · {nombre} · paso 5 · se queda cuándo terminás todo («Terminás diciembre de 2026 en 3 meses», v7.60.2; antes «Terminás todo en 3 meses.»)', re.search(rx_termina(lang, 3), paso5) is not None, paso5[-300:])
+                o.si(f'{et} · {nombre} · paso 5 · se queda cuándo terminás todo («Terminás dic. 2026 en 3 meses», v7.60.2; antes «Terminás todo en 3 meses.»)', re.search(rx_termina(lang, 3), paso5) is not None, paso5[-300:])
                 o.eq(f'{et} · {nombre} · paso 5 · se queda «Empezar mi plan»', await P.pg.locator('.wiz [data-action=wiz-finish]').count(), 1)
                 if W == 390 and presu == 100000:
                     # «Cambiar» lo de más (el paso 5 se vuelve a dibujar)

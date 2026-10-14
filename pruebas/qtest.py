@@ -675,10 +675,13 @@ async def guardado(pg):
     return g
 
 
+_CORTO = {'enero': 'ene.', 'febrero': 'feb.', 'marzo': 'mar.', 'abril': 'abr.', 'mayo': 'may.', 'junio': 'jun.', 'julio': 'jul.', 'agosto': 'ago.', 'septiembre': 'sep.', 'octubre': 'oct.', 'noviembre': 'nov.', 'diciembre': 'dic.'}
+
+
 def _fin5(fin):
-    """«3 meses (diciembre de 2026)» (planEndLabel) → «Terminás diciembre de 2026 en 3 meses» (la cajita «Terminás» del paso 5, v7.60.2)."""
-    m = re.fullmatch(r'(\d+) (mes|meses) \((.*)\)', fin or '')
-    return f'Terminás {m.group(3)} en {m.group(1)} {m.group(2)}' if m else '\u0000sin fecha'
+    """«3 meses (diciembre de 2026)» (planEndLabel) → «Terminás dic. 2026 en 3 meses» (la cajita «Terminás» del paso 5; fecha corta desde v7.60.2 p21 B, la tabla de meses está aquí, no sale del código)."""
+    m = re.fullmatch(r'(\d+) (mes|meses) \((\w+) de (\d{4})\)', fin or '')
+    return f'Terminás {_CORTO[m.group(3)]} {m.group(4)} en {m.group(1)} {m.group(2)}' if m else '\u0000sin fecha'
 
 
 def cuadra(p5, g):
