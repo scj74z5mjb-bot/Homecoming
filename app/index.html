@@ -337,13 +337,13 @@ button.wz-tap{width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wz-row strong{flex:none;font-variant-numeric:tabular-nums}
 .wiz .result{margin-top:12px}
 .wiz .onb-q+#wSum{margin-top:20px} /* cierre de v7.60 (revisor de pantallas, hallazgo 2) · con solo compras a cuotas D1 esconde «Tu plan empieza por {name}» (.wz-starts, que daba 20 px abajo) y el recibo quedaba a 4 px de «Así arrancás»: vuelve a 20 px. Con la frase a la vista no aplica */
-.wz-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 12px} /* v7.60.2 · paso 5 en cajitas: las dos de arriba son iguales (mismo borde, alto, relleno y letras) */
+.wz-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 12px} /* v7.60.2 · paso 5 en cajitas: las dos de arriba son iguales (mismo borde, alto, relleno y letras) */
 .wz-card{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;margin:0 0 12px}
 .wz-top .wz-card{margin:0}
 .wz-card .brk{margin:0} /* v7.60.2 · el recibo dentro de su cajita no deja 8 px de más abajo */
 .wz-k{font-size:.8125rem;color:var(--muted);margin:0}
 .wz-v{font-size:1.0625rem;font-weight:700;margin:2px 0 0;overflow-wrap:anywhere}.wz-top .wz-v{overflow-wrap:normal} /* v7.60.2 (p21, revisión): un monto de 8 cifras no se parte a media cifra */
-@media (max-width:359px){.wiz .receipt .rc-row{gap:6px}.wiz .receipt .rc-row .rc-edit{margin:0 4px 0 2px}} /* v7.60.2 (p21, revisión): la cajita del recibo achica la fila 30 px y «Lo de más» se partía en dos renglones a 320 */
+@media (max-width:359px){.wiz .receipt .rc-row{gap:4px}.wiz .receipt .rc-row .rc-edit{margin:0 4px 0 2px;padding:3px 6px}} /* v7.60.2 (p21, revisión): la cajita del recibo achica la fila 30 px y «Lo de más» se partía en dos renglones a 320 */
 .wz-h{font-size:.8125rem;color:var(--muted);margin:2px 0 0}
 .wz-lbl{font-size:.8125rem;font-weight:650;color:var(--muted);margin:2px 2px 6px}
 .wz-zero .wz-moves{font-size:.9375rem}
@@ -732,7 +732,7 @@ es:{
   wz5_fund:"Y apartás {fund} al mes para tu ahorro de emergencia.",
   wz5_change:"Podés cambiarlo en Deudas.",
   wz5_onb_note:"Lo que debés y todavía no anotaste",
-  wz5_k_month:"Al mes", wz5_k_debts:"{n} deudas", wz5_k_debt_one:"1 deuda", months_abbr:"ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,sep.,oct.,nov.,dic.", wz5_k_end:"Terminás", wz5_k_end_in:"en {n} meses", wz5_k_start:"Empezás por", wz5_month_l:"Este mes", wz5_zero:"{name} queda en cero en {date}", wz5_moves:"{min} pasan a <strong>{next}</strong>", /* v7.60.2 (spec, «Decidido el 14 oct (madrugada)», p20): paso 5 en cajitas */
+  wz5_k_month:"Al mes", wz5_k_debts:"{n} deudas", wz5_k_debt_one:"1 deuda", months_abbr:"ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,sep.,oct.,nov.,dic.", date_my_short:"{month} {year}", wz5_k_end:"Terminás", wz5_k_end_in:"en {n} meses", wz5_k_start:"Empezás por", wz5_month_l:"Este mes", wz5_zero:"{name} queda en cero en {date}", wz5_moves:"{min} pasan a <strong>{next}</strong>", /* v7.60.2 (spec, «Decidido el 14 oct (madrugada)», p20): paso 5 en cajitas */
   wz_finish:"Empezar mi plan",
   wz_toast:"Tu plan está listo.",
   wz_in:"{n} meses ({date})",
@@ -1144,7 +1144,7 @@ en:{
   wz5_fund:"And you set aside {fund} a month for your emergency savings.",
   wz5_change:"You can change it in Debts.",
   wz5_onb_note:"What you owe and haven't written down yet",
-  wz5_k_month:"Each month", wz5_k_debts:"{n} debts", wz5_k_debt_one:"1 debt", months_abbr:"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec", wz5_k_end:"You finish", wz5_k_end_in:"in {n} months", wz5_k_start:"You start with", wz5_month_l:"This month", wz5_zero:"{name} reaches zero in {date}", wz5_moves:"{min} move to <strong>{next}</strong>",
+  wz5_k_month:"Each month", wz5_k_debts:"{n} debts", wz5_k_debt_one:"1 debt", months_abbr:"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec", date_my_short:"{month} {year}", wz5_k_end:"You finish", wz5_k_end_in:"in {n} months", wz5_k_start:"You start with", wz5_month_l:"This month", wz5_zero:"{name} reaches zero in {date}", wz5_moves:"{min} move to <strong>{next}</strong>",
   wz_finish:"Start my plan",
   wz_toast:"Your plan is ready.",
   wz_in:"{n} months ({date})",
@@ -2286,7 +2286,7 @@ function debtEndLabel(d,R,mp){return monthsLabel(R.payoff[d.id],monthDone(d,mp)?
    con su pago anotado, «Terminás todo» decía el mes que viene cuando todo lo demás terminaba este mes */
 function planEnd(ds,R,mp){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(d.balance>.005&&p>0&&monthDone(d,mp)&&p+1>m+sh){m=p;sh=1;}});return{m,sh};}
 function planEndLabel(ds,R,mp){const e=planEnd(ds,R,mp);return monthsLabel(e.m,e.sh);}
-function monthShort(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('months_abbr').split(',')[d.getMonth()]+' '+d.getFullYear();} /* v7.60.2 (spec, p21 B): fecha corta de la caja «Terminás» del paso 5 */
+function monthShort(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('date_my_short',{month:t('months_abbr').split(',')[d.getMonth()],year:d.getFullYear()});} /* v7.60.2 (spec, p21 B): fecha corta de la caja «Terminás» del paso 5 */
 function monthDate(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()});} /* v7.60.2 · solo el mes y el año de monthsLabel */
 function debtEndDate(d,R,mp){return monthDate(R.payoff[d.id],monthDone(d,mp)?1:0);}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
