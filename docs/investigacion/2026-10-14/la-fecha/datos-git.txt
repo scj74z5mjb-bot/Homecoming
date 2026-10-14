@@ -12,4 +12,4 @@ Cuentas (rehechas con python, 14 oct)
 - Menos la parada (3,81) = 6,94 días / 6 = 1,16 días por versión.
 - De v7.59 cerrada a v7.60 cerrada: 10-08 01:58 a 10-13 18:51 = 5,70 días, una sola versión (el peor tramo medido).
 
-Tamaño en líneas de app/index.html entre commits de caché (v7.54 a v7.60: de 83 a 287 líneas nuevas por versión; líneas muy largas, solo sirve para comparar). Los commits y líneas de la tanda v7.60.1 son 3 commits (5718085, 7bf2e96, 76c66f3), no 40.
+Tamaño en líneas de app/index.html entre commits de caché (v7.54 a v7.60: de 83 a 287 líneas nuevas por versión; líneas muy largas, solo sirve para comparar). La v7.60.1 son 3 commits (5718085, 7bf2e96, 76c66f3); los 40 commits que mostraba un primer borrador eran de la v7.60.
