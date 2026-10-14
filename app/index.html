@@ -163,7 +163,7 @@ body.touring{overflow-anchor:none}
 .tap-host{position:relative}.tour-tap{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(140,144,152,.55);pointer-events:none;animation:tourTap 1.8s ease-in-out infinite}.tour-tap.still{animation:none}
 @keyframes tourTap{0%,100%{transform:scale(1);opacity:.6}35%,50%{transform:scale(.78);opacity:.9}75%{transform:scale(1.06);opacity:.45}} /* spec 6l T5 · el círculo que «toca» «Ya pagué»: control de interfaz (no ilustración); con «reducir movimiento» la regla de todo lo deja quieto */
 .tour-veil{background:rgba(12,15,24,.62);opacity:0;pointer-events:none}.tour-layer.out,.tour-layer.out *,.tour.out,.tour.out *{pointer-events:none!important} /* spec 6l T5 · #tourVeil oscurece lo de adentro de la caja mientras el paso está apagado (igual que los paños de afuera); .out: «Saltar» se desvanece sin parar toques */
-/* spec 6l G · el monto de «Tu plan» destacado dentro de la tarjeta entera; la forma se elige solo en el prototipo (localStorage 'homecoming.proto.resalte'):
+/* spec 6l G · el monto de «Tu plan» destacado dentro de la tarjeta entera; la forma se elegía solo en el prototipo (localStorage 'homecoming.proto.resalte'); desde la v7.61 (W23) la app usa siempre D y no lo lee:
    A raya que se dibuja; B resaltador; C crece y vuelve; D etiqueta con flecha (debajo: al lado no cabe a 320–390 ni en inglés); E el monto rueda en carretes.
    Con «reducir movimiento» C y E no tienen nada quieto que mostrar: queda la raya de A, quieta (rs-line). Colores de la interfaz, no del arte */
 /* v7.61 · spec «Decidido el 12 oct (noche)», 12 (Wilmer, 12 oct: «A») · el marco del recorrido deja aire debajo de lo iluminado. La caja baja 9 px (TP) de lo que ilumina y el renglón que sigue
@@ -2004,8 +2004,9 @@ function tourFit(el){const v=$('view');if(el.closest('.tabs'))return pgY();
   const want=Math.round(pgY()+r.top-14),max=pgH()-innerHeight;
   if(want>max){const pb=parseFloat(getComputedStyle(v).paddingBottom);if(!v.style.paddingBottom)v.dataset.padBase=pb;v.style.paddingBottom=(pb+want-max)+'px';}
   return Math.max(0,want);}
-/* spec 6l G · la forma de destacar el monto de «Tu plan» (solo en el prototipo: localStorage 'homecoming.proto.resalte' = A, B, C, D o E; sin valor u otro, D: la decidida, spec 6l J) */
-function tourRs(){let v='';try{v=localStorage.getItem('homecoming.proto.resalte')||'';}catch(e){}v=String(v).trim().toUpperCase();return /^[A-E]$/.test(v)?v:'D';} /* spec 6l J: D es la decidida; sin valor, D (antes A: fuera del prototipo salía la raya) */
+/* spec 6l G · la forma de destacar el monto de «Tu plan». W23 (Wilmer, 10 oct: «w23 se arregla ya»; spec «Para la v7.61», 14) · en la app el monto lleva siempre la forma D (spec 6l J): la etiqueta «Esto pagás / al mes», nunca la raya, el fondo, el crecimiento ni los carretes.
+   El valor guardado en localStorage 'homecoming.proto.resalte' (A, B, C o E) ya no se lee: un teléfono que guardó A en el prototipo seguía mostrando la raya. A, B, C y E quedan como historia (el CSS y las clases siguen, sin uso) */
+function tourRs(){return 'D';}
 const RSC=['tour-mark','rs-A','rs-B','rs-C','rs-D','rs-E','rs-line'];
 function tourUnmark(keep){document.querySelectorAll('.tour-mark').forEach(e=>{if(e!==keep){e.classList.remove(...RSC);e.style.fontSize='';}});document.querySelectorAll('.tour-tag').forEach(e=>{if(!keep||e.previousElementSibling!==keep)e.remove();});}
 /* se pone antes de medir (la etiqueta de D agranda la tarjeta) y otra vez si la pantalla se volvió a dibujar; una sola vez por paso */
