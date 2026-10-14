@@ -28,3 +28,8 @@ Ver la respuesta en el hilo. Lo que se pudo comprobar: una búsqueda web (herram
 - Wilmer halló una app «Ábaco» en Google Play (`com.renzopardo.abaco`) y abaco.uno. No se pudieron abrir desde el entorno.
 - La búsqueda halló además productos con ese nombre en otros países (una app de finanzas personales con sede en Uruguay según CB Insights, una fintech en El Salvador, apps de matemática y de ERP). No comprobado si alguna es la misma que la de Wilmer.
 - Conclusión: el nombre está ocupado en el mismo rubro y en español. Registrabilidad en CR sin verificar: va a la búsqueda formal de marca o al abogado.
+
+## Ábaco: lo que dice Google Play (14 oct, 1:30 p. m. CR; 19:30Z)
+- La ficha de Google Play que mandó Wilmer (`com.renzopardo.abaco`, abierta con `curl`) dice: «Ábaco - Gestor de gastos», de «Renzo de ábaco», más de 10 mil descargas, última actualización 22 sept 2026, gratis y sin publicidad (con compras dentro de la app), «app de finanzas personales hecha especialmente para Argentina»: gastos, ingresos y ahorros en pesos o dólares con el tipo de cambio, presupuesto mensual, alertas, integración con Mercado Pago.
+- O sea: **ya existe una app de finanzas personales llamada Ábaco, en español**. Es argentina; no vi si está en CR. `abaco.uno` no abrió (403 del proxy): no comprobado.
+- Esto empeora la idea del nombre «Ábaco» para Homecoming: el mismo rubro, el mismo idioma. La registrabilidad en CR sigue sin comprobarse.

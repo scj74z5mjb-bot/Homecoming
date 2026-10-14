@@ -228,3 +228,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer (05:27:11Z): «correcto, quiero probar en bienvenida»
 - Queda decidido: el nombre se pregunta en la bienvenida, con el texto de la captura (como hoy en la app). Esto deja sin efecto, para el nombre, la parte «El nombre sale de la bienvenida (D2)» de F2 del spec (tarjeta en Hoy con «Ahora no»; mientras no haya nombre, Hoy dice «Hola»). Es una prueba («quiero probar»): no cierra la pregunta de si se queda así.
 - No comprobado: dónde exactamente va en la bienvenida (después de la casa y antes de las tres preguntas, como en el spec 6e2). Lo decide App con Diseño.
+
+## 14 oct 2026, 1:08 p. m. CR (19:08Z) · pedido: investigar mensual, anual o un solo pago para el PRO (hilo de Tablero)
+- Wilmer (19:08:58Z, en el chat del project): «ok algo que si podemos buscar entonces, sería ver que tan conveniente es para nosotros cobrar mensual - anual - one time big fee»
+- No es una decisión. Resultado: `docs/tablero/cobro-pro.md` (versión 4, con dos revisiones independientes y una verificación). Recomienda, como punto de partida, un anual en colones entre ₡6.000 y ₡18.000; el mensual al lado cuando se compruebe un cobro automático; el pago único después. Nada se cobra antes del abogado ni de la beta. Sin medición de cuánta gente pagaría.
