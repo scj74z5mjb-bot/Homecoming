@@ -144,7 +144,63 @@ async def p13(nueva):
     return R
 
 
-CASOS = [('p08', p08), ('p16', p16), ('p13', p13)]
+# ---------------------------------------------------------------- p11 · pegar sobre un campo que dice «0»
+async def pegar_en(pg, ctx, sel, antes, pegado, pos='fin', seleccion=False):
+    """Deja el campo con `antes` SIN foco (como lo llena la app al abrir una hoja), lo toca (foco, cursor al final o al principio, o todo seleccionado),
+    pone `pegado` en el portapapeles y pega con Ctrl+V (inputType insertFromPaste). Devuelve el valor que queda."""
+    await pg.evaluate("([q,v])=>{const e=document.querySelector(q);e.blur();e.value=v}", [sel, antes])
+    await pg.evaluate("([q,p,all])=>{const e=document.querySelector(q);e.focus();if(all)e.select();else{const n=p==='fin'?e.value.length:0;e.setSelectionRange(n,n)}}", [sel, pos, seleccion])
+    await pg.evaluate("(v)=>navigator.clipboard.writeText(v)", pegado)
+    await pg.keyboard.press('Control+V'); await esperar(pg, 150)
+    return await pg.evaluate("(q)=>document.querySelector(q).value", sel)
+
+
+async def p11(nueva):
+    """Punto 11: si el campo de monto dice exactamente «0», lo pegado lo reemplaza («5,000», no «05,000»), igual que al teclear. Un número pegado en un campo vacío o con otro
+    valor sigue igual (los 20 dígitos de V750-5). Ctrl+V de verdad (insertFromPaste) en Chromium; no comprobado con WebKit (Playwright no le da portapapeles) ni en un iPhone."""
+    R = {}
+    ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True)
+    await ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
+    await inyectar(pg, estado([deuda('a', 'Card', 'card', 300000, 15000, 5)], essentials=0, budget=15000))
+    await abrir_ajustes(pg); await pg.click('[data-action=set-f][data-k=ess]'); await esperar(pg, 500)
+    sel = '#sEss'
+    R['p11_campo_antes'] = await pg.evaluate("(q)=>document.querySelector(q).value", sel)
+    for pegado, queda in (('5000', '5,000'), ('5', '5'), ('₡1,500,000', '1,500,000'), ('1.234,56', '1,234.56'), ('520.000', '520,000'), ('1.5000', '1.50'), ('0', '0'), ('12abc', '12')):
+        for pos in ('fin', 'ini'):
+            v = await pegar_en(pg, ctx, sel, '0', pegado, pos); R[f'p11_cero_pegar_{pegado}_{pos}'] = v
+            R[f'ok_p11_cero_pegar_{pegado}_{pos}'] = v == queda
+    # un texto sin ningún número no borra el 0
+    v = await pegar_en(pg, ctx, sel, '0', 'abc'); R['ok_control_p11_cero_pegar_abc'] = v == '0'
+    # con el 0 seleccionado, ya reemplazaba
+    v = await pegar_en(pg, ctx, sel, '0', '5000', seleccion=True); R['ok_control_p11_cero_seleccionado'] = v == '5,000'
+    # controles: lo que NO cambia
+    v = await pegar_en(pg, ctx, sel, '', '01234567890123456789'); R['p11_vacio_20'] = v
+    R['ok_control_p11_vacio_siguen_los_20_digitos'] = re.sub(r'\D', '', v) == '01234567890123456789'
+    v = await pegar_en(pg, ctx, sel, '', '5000'); R['ok_control_p11_vacio_5000'] = v == '5,000'
+    v = await pegar_en(pg, ctx, sel, '7', '5'); R['ok_control_p11_otro_valor_se_junta'] = v == '75'
+    v = await pegar_en(pg, ctx, sel, '12', '34'); R['ok_control_p11_12_y_34'] = v == '1,234'
+    v = await pegar_en(pg, ctx, sel, '0.5', '5'); R['ok_control_p11_cero_punto_cinco'] = v == '0.55'
+    # teclear sobre el 0 sigue igual (D3, 8 oct)
+    await pg.evaluate("([q,v])=>{const e=document.querySelector(q);e.blur();e.value=v}", [sel, '0'])
+    await pg.evaluate("(q)=>{const e=document.querySelector(q);e.focus();e.setSelectionRange(1,1)}", sel)
+    await pg.keyboard.type('5000'); await esperar(pg, 100)
+    R['ok_control_p11_teclear_sigue'] = await pg.evaluate("(q)=>document.querySelector(q).value", sel) == '5,000'
+    R['errores_p11'] = errs; await ctx.close()
+    # la bienvenida: se tecleó «0» en la pregunta y se pega encima
+    ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True)
+    await ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
+    await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    if await pg.locator('#onbName').count():
+        await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
+    await pg.fill('#onbIn', '0'); await pg.evaluate("()=>{const e=document.getElementById('onbIn');e.focus();e.setSelectionRange(1,1)}")
+    await pg.evaluate("(v)=>navigator.clipboard.writeText(v)", '250000'); await pg.keyboard.press('Control+V'); await esperar(pg, 150)
+    R['p11_bienvenida'] = await pg.evaluate("()=>document.getElementById('onbIn').value")
+    R['ok_p11_bienvenida_pegar_250000_sobre_0'] = R['p11_bienvenida'] == '250,000'
+    R['errores_p11_bienvenida'] = errs; await ctx.close()
+    return R
+
+
+CASOS = [('p08', p08), ('p16', p16), ('p13', p13), ('p11', p11)]
 
 
 async def todo(nueva):

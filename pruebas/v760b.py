@@ -750,12 +750,12 @@ async def d3_01(E, o):
             await vaciar(P, sel)
             await P.pg.keyboard.press('Control+V'); v, _ = await sosiego(P, sel, 80)
             o.eq(f'{et} · Ctrl+V de 01234567890123456789: siguen los 20 dígitos', re.sub(r'\D', '', v), '01234567890123456789')
-            # «Lo pegado no cambia» (derivado, lectura literal): sobre un campo que dice «0», un pegado de verdad (Ctrl+V, inputType insertFromPaste) no quita el 0: queda como en la base
-            for pegado, queda in (('5000', '05,000'), ('5', '05')):
+            # v7.61 · punto 11 (Wilmer, 12 oct, cambia «Lo pegado no cambia» del 8 oct): sobre un campo que dice «0», un pegado de verdad (Ctrl+V, inputType insertFromPaste) lo reemplaza, igual que teclear
+            for pegado, queda in (('5000', '5,000'), ('5', '5')):
                 await P.ev("(v)=>navigator.clipboard.writeText(v)", pegado)
                 await reponer(P, sel, '0'); await enfocar(P, sel)
                 await P.pg.keyboard.press('Control+V'); v, _ = await sosiego(P, sel, 80)
-                o.eq(f'{et} · «0» y Ctrl+V de {pegado}: lo pegado no cambia (el 0 se queda)', v, queda)
+                o.eq(f'{et} · «0» y Ctrl+V de {pegado}: lo pegado reemplaza el 0 (v7.61, punto 11)', v, queda)
         o.eq(f'{et} · sin errores de consola', P.errs, [])
         await P.cerrar()
 
