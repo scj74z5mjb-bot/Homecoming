@@ -90,6 +90,11 @@ async def c_bienvenida_320(b, tema, nom):   # la bienvenida con el barrio a 320 
     await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(2200)
     guardar(await pg.screenshot(), nom, ancho=640); return ctx, pg
 @cap
+async def c_bienvenida_375(b, tema, nom):   # 14 oct (tarde, arreglo): la bienvenida a 375 × 667 (iPhone SE/8), después de la entrada: escena de 180 px y «Empezar» a la vista
+    ctx, pg = await abrir(b, 'Q', 375, 667, tema, modo='pro')
+    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(2200)
+    guardar(await pg.screenshot(), nom, ancho=750); return ctx, pg
+@cap
 async def c_bienvenida_entrando(b, tema, nom):   # la entrada a medias (0,5 s después de que las capas están listas): la escena casi entera, el título saliendo de borroso
     ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo='pro')
     await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)")

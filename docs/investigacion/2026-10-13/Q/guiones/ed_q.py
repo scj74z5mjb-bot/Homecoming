@@ -205,6 +205,8 @@ rep("/* Q · la ESCENA de la bienvenida (14 oct): de borde a borde (el relleno d
     "/* si ni con la escena de 180 px cabe el texto: la calle hace scroll por dentro y «Empezar» queda a la vista, pegado abajo de la caja, hasta que llega a su sitio */\n"
     ".bz-apretado .bz-calle{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}\n"
     ".bz-apretado .bz-texto [data-action=onb-next]{position:sticky;bottom:12px;z-index:1;box-shadow:0 0 0 12px var(--calle)}\n"
+    "/* arreglo del 14 oct (tarde, pedido del coordinador): «Ver con datos de ejemplo» casi no se ve como botón sobre la calle (su relleno contra la calle: 1,08 de día, 1,04 de noche); subrayado, como el enlace de la maqueta del barrio. La letra ya pasaba (5,78 / 6,16) */\n"
+    ".onb.onb-barrio [data-action=onb-demo]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}\n"
     "@media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-brillo,.bz-cuadro,.bz-texto>*{animation:none!important}.bz-camara{transform:translateX(calc((var(--bz-vis) - var(--bz-ancho))/2))}.bz-estrellas.bz-a{opacity:.7}.bz-estrellas.bz-b{opacity:.4}.bz-ventanas{opacity:.2}}\n"
     "/* Q · BARRIO (fin) */\n")
 # 14 · 14 oct, 18:42 UTC (12:42 p. m. CR), Wilmer, sobre el aviso del pago (a las 17:37 UTC: el aviso de abajo es chico y el pulgar lo tapa): «Me gusta la B, solo no quiero que sea siempre un festejo GIGANTE,

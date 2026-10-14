@@ -910,6 +910,28 @@ async def _(b, o):
                 if r_ < 4.5: malos.append((tema, W, sel, '[contraste] contraste menor que 4,5', fg, bg, r_))
     if not ROMPER: print('      contraste en píxeles (letra contra el fondo real): ' + ' · '.join(f'{k[0]} {k[1]} {k[2]}: {v}' for k, v in BZ_CONTRASTE.items() if k[1] in (390, 320)))
     if malos: return f'textos claros: {malos[:2]}'
+# Arreglo del 14 oct (tarde): «Ver con datos de ejemplo» se distingue como tocable sobre la calle (subrayado, como el enlace de la maqueta del barrio) y su letra pasa 4,5 contra lo que tiene detrás, en píxeles (390 y 320, día y noche).
+VDEMO = [V('.onb.onb-barrio [data-action=onb-demo]{text-decoration:none!important}', '[subrayado]'), V('#view .onb-barrio [data-action=onb-demo]{color:var(--hair)!important}', '[contraste]')]
+BZ_DEMO = {}
+@ck('bienvenida-barrio-ver-con-datos-de-ejemplo-se-ve-tocable', 'pro', multi=True, var=VDEMO)
+async def _(b, o):
+    import io, re as _re
+    from PIL import Image
+    malos = []
+    for tema in ('light', 'dark'):
+        for W, H in ((390, 844), (320, 568)):
+            ctx, pg = await bz_abrir(o, W, H, tema)
+            el = await pg.query_selector('#view .onb-barrio [data-action=onb-demo]')
+            await el.evaluate("e=>e.scrollIntoView({block:'center'})"); await esp(pg, 80)
+            d = await el.evaluate("e=>{const c=getComputedStyle(e);return {deco:c.textDecorationLine,col:c.color,bg:c.backgroundColor}}")
+            fg = tuple(int(x) for x in _re.findall(r'\d+', d['col'])[:3])
+            im = Image.open(io.BytesIO(await el.screenshot())).convert('RGB'); bg = moda(im); r_ = crt(fg, bg)
+            fill = tuple(int(x) for x in _re.findall(r'\d+', d['bg'])[:3]); rf = crt(fill, CALLE_RGB[tema])
+            BZ_DEMO[(tema, W)] = (r_, rf, d['deco'])
+            if 'underline' not in d['deco']: malos.append((tema, W, '[subrayado] no se distingue como tocable (sin subrayado)', d['deco']))
+            if r_ < 4.5: malos.append((tema, W, '[contraste] la letra contra lo que tiene detrás da menos de 4,5', fg, bg, r_))
+    if not ROMPER: print('      «Ver con datos de ejemplo» (letra contra lo de atrás en píxeles, relleno contra la calle, subrayado): ' + ' · '.join(f'{k[0]} {k[1]}: {v}' for k, v in BZ_DEMO.items()))
+    if malos: return f'«Ver con datos de ejemplo»: {malos[:2]}'
 # ======================================================================= el recorrido de cada pestaña sigue andando con lo nuevo (tarjeta del consejo en Hoy, cajitas en Tu mes, fila en Tu plata)
 @ck('recorrido-de-hoy-y-de-tu-plata-siguen-andando', 'pro', sab="document.addEventListener('click',e=>{if(e.target.closest('[data-action=tour-next]'))e.stopImmediatePropagation()},true)", multi=True)
 async def _(b, o):
