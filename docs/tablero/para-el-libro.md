@@ -217,3 +217,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer (05:19:11Z): encontró https://play.google.com/store/apps/details?id=com.renzopardo.abaco y https://www.abaco.uno/ y dijo: «La limpieza de su interfaz es atractiva y siento como que si la mía se viera outdated».
 - Queda decidido: nada. Es una idea de nombre y una opinión sobre el aspecto de la app. No cambia el plan de no renombrar antes de la beta.
 - Lectura de Tablero (no decisión): ya existe al menos una app llamada Ábaco (la de Wilmer), y la búsqueda halló otros productos con ese nombre en otros países. No se pudo abrir la ficha de Google Play ni abaco.uno desde el entorno (la primera vino truncada, la segunda no resuelve). Registrabilidad en Costa Rica: no comprobada (Registro Nacional y WIPO bloqueados).
+
+## 13 oct 2026, 11:23 p. m. (CR; 05:23Z del 14 oct) · la v7.60.1 se queda en beta-prueba (hilo de Tablero)
+- Wilmer (05:23:26Z), a «dejala» o «volvé»: «dejala obvio»
+- Queda decidido: la v7.60.1 (1576971) se queda publicada en beta-prueba. No se vuelve a la v7.60.
