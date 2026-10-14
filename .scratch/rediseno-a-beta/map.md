@@ -24,7 +24,7 @@ Wilmer: «Rediseño y una vez listo, con todos los features que yo quiero, pasar
 - **Flexible:** entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta.
   - Los dólares (Wilmer en Tablero, 12 oct: «Solo los dólares»).
   - La captura de gastos sin tocar nada (Apple Pay y Google Pay). Wilmer en Diseño, libro PF2: «si es casi que imposible en este momento, lo podemos dejar en metas flexibles». El research ya está verificado: sin servidor ni app nativa no se puede; pegar el aviso del banco sí se puede y entra en el diseño. Con servidor se tendría Apple Pay en iPhone (no Google Pay ni SINPE Móvil), y cambia 6j: es una decisión de Wilmer, que Diseño le pone en la página del PRO («PRO: página de opciones», 14).
-- **Fechas:** meta blanda 31 oct («si hay que moverla, todo bien»); la tasa «No la sé» vence el 31 dic 2026.
+- **Fechas:** el 30 oct o antes (Wilmer, 14 oct, 5:44 p. m., por costos; antes, meta blanda 31 oct; recortes propuestos en `docs/tablero/llegar-al-30.md`); la tasa «No la sé» vence el 31 dic 2026.
 - **Prueba del mapa:** `python3 .scratch/rediseno-a-beta/cobertura.py` (cada fila abierta del libro y cada pendiente conocido tiene paso; formato; sin ciclos; sin frases viejas). Es un piso mecánico: no dice si el código está en el paso correcto.
 - Reglas: `CLAUDE.md` 1–12.
 

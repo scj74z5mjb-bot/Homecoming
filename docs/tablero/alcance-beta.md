@@ -4,7 +4,7 @@
 
 **Destino** (Wilmer, 12 oct): «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.» La beta abre con 5 a 8 personas.
 
-**Fecha:** meta blanda el 31 oct («si hay que moverla, todo bien»). Hoy no hay una cuenta de cuánto tarda: App lo dice en su orden de versiones, ya aprobado («Esto no es una estimación»; 13 versiones hasta la beta, 14 si el PRO se parte). La cuenta la hace App contra el código (mapa: «La fecha», paso 02).
+**Fecha:** el 30 oct o antes (Wilmer, 14 oct, 5:44 p. m.: «ok por costos, si quiero y vamos a promptear bien fuerte para terminar antes o el 30»; antes era meta blanda el 31 oct). Qué se recorta para llegar: `docs/tablero/llegar-al-30.md`, espera su letra. Hoy no hay una cuenta de cuánto tarda: App lo dice en su orden de versiones, ya aprobado («Esto no es una estimación»; 13 versiones hasta la beta, 14 si el PRO se parte). La cuenta la hace App contra el código (mapa: «La fecha», paso 02).
 
 **Flexible** (12 oct): entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta. Confirmado aquí: los dólares. Dicho en el chat de Diseño (libro PF2): la captura total de Apple Pay y Google Pay pasa a meta flexible si el research confirma que hoy no se puede. *Al día (12 oct, tarde; lectura de Tablero, no decisión tuya):* el research está verificado y dice que sin servidor ni app nativa no se puede; pegar el aviso del banco sí se puede. Con servidor se tendría Apple Pay en iPhone (no Google Pay ni SINPE Móvil), pero cambia la promesa del respaldo (6j): eso lo decidís vos en la página de opciones del PRO (pregunta 2c).
 

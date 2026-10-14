@@ -284,3 +284,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer (21:40:36Z): «esas preguntas son para mi o los beta testers?»; Tablero: para las personas de la beta. Wilmer (21:42:20Z): «si dale».
 - Queda decidido: las preguntas 1 a 3 van a la beta; la 4 sale; no se averigua pasarela. Con 5 a 8 personas sirven para razones, no para fijar el precio.
 - Queda para antes de lanzar, no para la beta: abogado y contador antes de cobrar; confirmar comisiones de las tiendas y la cuenta de Apple.
+
+## 14 oct 2026, 5:44 p. m. CR (23:44Z) · La beta se termina el 30 de octubre o antes (chat del project)
+- Wilmer (23:44:36Z, chat del project; lo pasó la directora a Tablero): «ok por costos, si quiero y vamos a promptear bien fuerte para terminar antes o el 30»
+- Queda decidido: la meta pasa a ser terminar la beta el **30 de octubre o antes**, por costos. Reemplaza la meta blanda del 31 oct «si hay que moverla, todo bien» (12 oct) y el «a seguir sin pensar tanto en esa fecha» (14 oct, 04:43Z).
+- Con el ritmo medido por App (`cuenta-de-la-fecha.md`) no se llega sin sacar versiones. Tablero propone qué se recorta en `docs/tablero/llegar-al-30.md`; espera la letra de Wilmer. Nada sale del alcance sin su sí.
