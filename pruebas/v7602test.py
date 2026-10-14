@@ -39,7 +39,7 @@ JS_LEER="""()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySel
  const sty=e=>e?[cs(e).fontSize,cs(e).fontWeight,cs(e).color,cs(e).lineHeight,cs(e).marginTop].join('|'):null;
  const box=e=>e?[cs(e).paddingTop,cs(e).paddingLeft,cs(e).paddingRight,cs(e).paddingBottom,cs(e).borderTopWidth,cs(e).borderRadius,cs(e).backgroundColor].join('|'):null;
  return {step:wiz?wiz.step:null,art:!!q('.wiz .onb-art, .wiz .onb-door, .wiz svg[data-art=scale]'),nst:st.length,
-  stats:st.map(e=>({r:rc(e),k:tx(e.querySelector('.wz-k')),v:tx(e.querySelector('.wz-v')),h:tx(e.querySelector('.wz-h')),kr:rc(e.querySelector('.wz-k')),vr:rc(e.querySelector('.wz-v')),ks:sty(e.querySelector('.wz-k')),vs:sty(e.querySelector('.wz-v')),box:box(e),hr:e.querySelector('.wz-h')?rc(e.querySelector('.wz-h')):null,ln:[...e.children].map(lin),hueco:rc(e).b-parseFloat(cs(e).borderBottomWidth)-parseFloat(cs(e).paddingBottom)-rc(e.lastElementChild).b})),
+  stats:st.map(e=>({r:rc(e),k:tx(e.querySelector('.wz-k')),v:tx(e.querySelector('.wz-v')),h:tx(e.querySelector('.wz-h')),kr:rc(e.querySelector('.wz-k')),vr:rc(e.querySelector('.wz-v')),ks:sty(e.querySelector('.wz-k')),vs:sty(e.querySelector('.wz-v')),box:box(e),vtr:(()=>{const g=document.createRange();g.selectNodeContents(e.querySelector('.wz-v'));const r=g.getBoundingClientRect();return{l:r.left,r:r.right}})(),hr:e.querySelector('.wz-h')?rc(e.querySelector('.wz-h')):null,ln:[...e.children].map(lin),hueco:rc(e).b-parseFloat(cs(e).borderBottomWidth)-parseFloat(cs(e).paddingBottom)-rc(e.lastElementChild).b})),
   mas:mas,emp:q('.wz-starts')?{k:tx(q('.wz-starts .wz-k')),v:tx(q('.wz-starts .wz-v')),note:tx(q('.wz-starts .wz-onb-note')),r:rc(q('.wz-starts'))}:null,
   sum:q('#wSum')?tx(q('#wSum')):null,sumr:q('#wSum')?rc(q('#wSum')):null,lbl:q('.wiz .wz-lbl')?tx(q('.wiz .wz-lbl')):null,
   zero:q('.wz-zero')?{k:tx(q('.wz-zero .wz-k')),v:q('.wz-zero .wz-moves')?tx(q('.wz-zero .wz-moves')):null,r:rc(q('.wz-zero'))}:null,
@@ -88,7 +88,8 @@ async def main():
                     assert a['hr'] and bb['hr'] and eq(a['hr']['t'],bb['hr']['t']),(id_,'el tercer renglón no está a la misma altura',a['hr'],bb['hr'])
                     assert a['ln']==[1,1,1] and bb['ln']==[1,1,1],(id_,'renglones por caja',a['ln'],bb['ln'])
                     assert eq(a['hueco'],bb['hueco'],1.0),(id_,'hueco distinto debajo del último renglón',a['hueco'],bb['hueco'])
-                    if nd>=2: assert r['mas'] and r['mas']['ln']==1 and r['mas']['h']<=48,(id_,'«Lo de más» en más de un renglón',r['mas'])
+                    assert a['hueco']<=1.0 and bb['hueco']<=1.0,(id_,'hueco debajo del último renglón',a['hueco'],bb['hueco'])
+                    assert r['mas'] and r['mas']['ln']==1 and r['mas']['h']<=48,(id_,'«Lo de más» en más de un renglón',r['mas'])
                     if c['n']:
                         assert bb['v']==corta(lang,c['n']),(id_,'fecha de fin',bb['v'],corta(lang,c['n']))
                         assert bb['h']==t['en'].format(n=c['n']),(id_,bb['h'])
@@ -129,7 +130,16 @@ async def main():
         gran={'id':'g1','onb':False,'name':'Popular','type':'loan','balance':250000000,'apr':22,'min':4500000,'due':20,'ins':0}
         for lang in ('es','en'):
             r=await paso5(b,[gran],lang,'light',320,12345678); n+=1; a=r['stats'][0]
-            assert a['v']=='₡12,345,678' and a['ln'][1]==1 and a['vr']['r']<=a['r']['r']+0.5,(lang,'monto de 8 cifras',a['v'],a['ln'],a['vr'],a['r'])
+            bb=r['stats'][1]
+            assert a['v']=='₡12,345,678' and a['ln'][1]==1,(lang,'monto de 8 cifras',a['v'],a['ln'])
+            assert a['vtr']['r']<=a['r']['r']-1,(lang,'el monto toca o pasa el borde de su caja',a['vtr'],a['r'])
+            assert eq(a['r']['w'],bb['r']['w'],0.6),(lang,'las dos cajas de distinto ancho con el monto largo',a['r']['w'],bb['r']['w'])
+        # --- p21 B: «Lo de más» de 6 cifras en un solo renglón a 320 (con Inter se partía desde ₡100,000)
+        for lang in ('es','en'):
+            for bud,saldo in ((150000,2000000),(1010000,25000000)):
+                pop={'id':'g2','onb':False,'name':'Popular','type':'loan','balance':saldo,'apr':22,'min':30000,'due':20,'ins':0}
+                r=await paso5(b,[pop],lang,'light',320,bud); n+=1; assert r['step']==5 and r['mas'],(lang,bud,'paso 5')
+                assert r['mas'] and r['mas']['ln']==1 and r['mas']['h']<=48,(lang,bud,'«Lo de más» en más de un renglón a 320',r['mas'])
         await b.close()
     print('OK v7602test',n,'combinaciones')
 asyncio.run(main())
