@@ -1,0 +1,49 @@
+{
+ "id": "app-p25-lo-de-mas-largo",
+ "orden": 3,
+ "titulo": "Paso 5: «Lo de más» con 7 u 8 cifras en un teléfono angosto",
+ "contexto": "Con ₡1,000,000 o más de «Lo de más», las palabras «Lo de más» se parten en dos renglones a 320 y 360 px; con 8 cifras, también a 375. Con 6 cifras caben. Es un caso raro, pero se ve mal. Con otra letra (la de tu iPhone) el corte puede caer en otra cifra. La cuenta no cambia en ninguna opción. Elegir no sube nada: tu letra va al spec y se construye en una versión nueva, que se sube con otra tarjeta. Fotos de la app real en Chromium con la letra del contenedor (las opciones que no existen, simuladas cambiando la pantalla); no comprobado en tu iPhone.",
+ "pregunta": "¿Qué hacemos cuando «Lo de más» no cabe?",
+ "opciones": [
+  {
+   "letra": "A",
+   "texto": "«Lo de más» en un renglón, y los dos montos de esa caja más chicos, iguales, solo cuando no caben: de 17 a 14 px con 7 cifras y hasta 12,5 px con 8.",
+   "recomendada": true,
+   "porque": "La caja queda igual de alta y los dos montos siguen parejos; el costo es letra más chica en un caso raro."
+  },
+  {
+   "letra": "B",
+   "texto": "«Cambiar» baja a su propio renglón, debajo de «Lo de más», solo cuando no cabe."
+  },
+  {
+   "letra": "C",
+   "texto": "Dejarlo como hoy: se parte en dos renglones."
+  },
+  {
+   "letra": "D",
+   "texto": "Quitar siempre el botón «Cambiar» y que se toque toda la fila, con una flechita ›."
+  }
+ ],
+ "fotos": [
+  {
+   "src": "/_blob/1be19c0ea01d4f6f104181cbea99887f",
+   "pie": "A: «Lo de más» en un renglón y los dos montos de la caja a 14 px (7 cifras). 320 px, de día. Hecho cambiando la pantalla; no está en el código."
+  },
+  {
+   "src": "/_blob/4c1a987003ea346c382798a723daf470",
+   "pie": "B: «Cambiar» debajo de «Lo de más». 320 px, de día. Hecho cambiando la pantalla; no está en el código."
+  },
+  {
+   "src": "/_blob/15f08320e4635a7c6551f123b81962c2",
+   "pie": "C: como hoy. 320 px, de día."
+  },
+  {
+   "src": "/_blob/5b96065a6a053f0b846a367f24757698",
+   "pie": "D: la fila se toca entera; el monto queda un poco más a la izquierda que el de arriba por la flechita. 320 px, de día. Hecho cambiando la pantalla; no está en el código."
+  }
+ ],
+ "chat": "App",
+ "columna": "te-toca",
+ "version": "v7.60.2",
+ "fecha": "2026-10-14T18:30:00Z"
+}

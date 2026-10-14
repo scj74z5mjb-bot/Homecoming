@@ -1,0 +1,33 @@
+{
+ "id": "app-p24-setiembre",
+ "orden": 2,
+ "titulo": "«setiembre» o «septiembre» en la app",
+ "contexto": "La fecha corta del paso 5 dice «sep. 2027», y las fechas largas dicen «septiembre». La Real Academia acepta las dos formas; según su Diccionario panhispánico de dudas, citado por Castellano Actual (Universidad de Piura) y El Comercio (Perú), en textos cuidados prefiere «septiembre». Que en Costa Rica se use más «setiembre» lo dice una nota de El Observador (Uruguay), no la Academia. No pude abrir la página de la Academia para leerla entera. La abreviatura «set.» tampoco la pude confirmar. Con A cambian todas las fechas en español que salen del diccionario de la app (paso 5, historial, Progreso, hojas de deuda, gastos del año, ahorro, cuotas); la fecha del respaldo en Ajustes usa otra cuenta y se cambia aparte. La foto muestra solo la fecha corta. El inglés queda igual. Elegir no sube nada: tu letra va al spec y se construye en una versión nueva, que se sube con otra tarjeta. Fotos de la app real en Chromium con la letra del contenedor (las opciones que no existen, simuladas cambiando la pantalla); no comprobado en tu iPhone.",
+ "pregunta": "¿Cómo escribimos el noveno mes?",
+ "opciones": [
+  {
+   "letra": "A",
+   "texto": "«set.» y «setiembre» en toda la app.",
+   "recomendada": true,
+   "porque": "Es la forma que más se usa en Costa Rica (según la prensa), y la Academia acepta las dos."
+  },
+  {
+   "letra": "B",
+   "texto": "«sep.» y «septiembre», como hoy."
+  }
+ ],
+ "fotos": [
+  {
+   "src": "/_blob/06334faead295e45a6bc2d89ddcf68c6",
+   "pie": "A: «set. 2027». 390 px, de día. Hecho cambiando la pantalla; no está en el código."
+  },
+  {
+   "src": "/_blob/b2e96e867c3e1d47c2d79bfdc775cdc7",
+   "pie": "B: «sep. 2027», como hoy. 390 px, de día."
+  }
+ ],
+ "chat": "App",
+ "columna": "te-toca",
+ "version": "v7.60.2",
+ "fecha": "2026-10-14T18:30:00Z"
+}
