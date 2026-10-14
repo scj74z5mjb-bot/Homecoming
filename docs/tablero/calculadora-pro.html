@@ -1,0 +1,448 @@
+<title>Calculadora del PRO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;700&display=swap">
+<style>
+/* Layout: una columna de teléfono; arriba la respuesta (cuántas personas), después los controles, después las tablas y la curva. */
+:root {
+  --bg: #F5F7FB;
+  --surface: #FFFFFF;
+  --ink: #1F2533;
+  --muted: #5A6378;
+  --line: #D9DFEA;
+  --accent: #304DB5;
+  --accent-soft: #E3E9F7;
+  --good: #1D7A4E;
+  --good-soft: #E1F2E8;
+  --bad: #B23A2E;
+  --bad-soft: #F8E4E1;
+  --c-anual: #304DB5;
+  --c-mensual: #C26A2E;
+  --c-unico: #7A4BB0;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151D; --surface: #1B2030; --ink: #E8ECF4; --muted: #A3ACBF; --line: #2E3548;
+    --accent: #8EA6F2; --accent-soft: #263156; --good: #6FCF9C; --good-soft: #17352A;
+    --bad: #F08A82; --bad-soft: #3D1F1D; --c-anual: #8EA6F2; --c-mensual: #F0A46B; --c-unico: #C3A2EC;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151D; --surface: #1B2030; --ink: #E8ECF4; --muted: #A3ACBF; --line: #2E3548;
+  --accent: #8EA6F2; --accent-soft: #263156; --good: #6FCF9C; --good-soft: #17352A;
+  --bad: #F08A82; --bad-soft: #3D1F1D; --c-anual: #8EA6F2; --c-mensual: #F0A46B; --c-unico: #C3A2EC;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+main { max-width: 760px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.25rem; }
+p { margin: 0; max-width: 65ch; }
+.lead { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+section { display: grid; gap: 12px; }
+
+/* Respuesta */
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 14px; }
+.answer-main { display: grid; gap: 4px; }
+.answer-label { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.answer-big { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.answer-sub { color: var(--muted); font-size: .95rem; }
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.chip { border-radius: 10px; padding: 10px 12px; background: var(--bg); display: grid; gap: 2px; min-width: 0; }
+.chip b { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.chip span { font-size: .85rem; color: var(--muted); }
+.dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .35em; vertical-align: .05em; }
+
+/* Controles */
+.controls { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.field label { font-weight: 700; }
+.field .hint { font-size: .85rem; color: var(--muted); }
+.field input[type="number"] {
+  width: 8.5em; font: inherit; font-variant-numeric: tabular-nums; text-align: right; padding: 6px 8px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink);
+}
+.field input[type="range"] { width: 100%; accent-color: var(--accent); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+button {
+  font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 700; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details { border-top: 1px solid var(--line); padding-top: 12px; }
+summary { cursor: pointer; font-weight: 700; }
+details .controls { margin-top: 14px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+
+/* Tablas */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .95rem; }
+th, td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+.nunca { color: var(--muted); }
+
+/* Curva */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-family: var(--font-body); font-size: 15px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; color: var(--muted); }
+
+.notes { font-size: .9rem; color: var(--muted); display: grid; gap: 6px; }
+.notes ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.reset { justify-self: start; }
+</style>
+
+<main>
+  <header style="display:grid;gap:8px">
+    <h1>Calculadora del PRO</h1>
+    <p class="lead">Mové los números y mirá cuántas personas tienen que usar Homecoming para que lo que entra cubra lo que cuesta. Los números de partida son supuestos de la proyección del 14 oct, no mediciones. Empieza con la app nativa cobrando por la tienda; la beta web va aparte.</p>
+  </header>
+
+  <section class="answer" aria-live="polite">
+    <div class="answer-main">
+      <div class="answer-label">Para quedar tablas con el anual</div>
+      <div class="answer-big" id="big">—</div>
+      <div class="answer-sub" id="bigsub"></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section>
+    <h2>Tus números</h2>
+    <div class="controls">
+      <div class="field">
+        <div class="field-top"><span style="font-weight:700" id="canalLbl">Dónde se cobra</span></div>
+        <div class="presets" role="group" aria-labelledby="canalLbl">
+          <button type="button" data-canal="tienda">App nativa (tienda)</button>
+          <button type="button" data-canal="pasarela">Beta web (pasarela)</button>
+        </div>
+        <div class="hint" id="canalHint"></div>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="pAnual">Precio anual (₡)</label><input type="number" id="pAnual" inputmode="numeric" min="0" step="500"></div>
+        <input type="range" id="pAnual-r" min="2000" max="40000" step="500" aria-label="Precio anual">
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="conv">Gente que paga (%)</label><input type="number" id="conv" inputmode="decimal" min="0" max="100" step="0.5"></div>
+        <input type="range" id="conv-r" min="0.5" max="15" step="0.5" aria-label="Gente que paga">
+        <div class="hint">De cada 100 personas que usan la app, cuántas pagan. 2 % es una referencia de otras apps.</div>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="herr">Herramientas (US$ al mes)</label><input type="number" id="herr" inputmode="decimal" min="0" step="1"></div>
+        <div class="presets" role="group" aria-label="Herramientas de ejemplo">
+          <button type="button" data-herr="58">US$58 · Claude de 20</button>
+          <button type="button" data-herr="138">US$138 · Claude de 100</button>
+          <button type="button" data-herr="288">US$288 · este mes</button>
+        </div>
+        <div class="hint">Claude, Figma y Weave. ChatGPT no cuenta.</div>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="meta">Ganancia que querés al mes (₡)</label><input type="number" id="meta" inputmode="numeric" min="0" step="10000"></div>
+        <div class="hint">Antes de renta, contador y abogado. 0 = quedar tablas.</div>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="usuarios">Personas que usan la app</label><input type="number" id="usuarios" inputmode="numeric" min="0" step="100"></div>
+        <div class="hint">Para la tabla «Con esta cantidad de gente».</div>
+      </div>
+
+      <details>
+        <summary>Más supuestos</summary>
+        <div class="controls">
+          <div class="row2">
+            <div class="field"><div class="field-top"><label for="pMensual">Precio mensual (₡)</label><input type="number" id="pMensual" inputmode="numeric" min="0" step="50"></div></div>
+            <div class="field"><div class="field-top"><label for="meses">Meses que paga, de media</label><input type="number" id="meses" inputmode="decimal" min="1" max="12" step="1"></div></div>
+          </div>
+          <div class="row2">
+            <div class="field"><div class="field-top"><label for="pUnico">Pago único (₡)</label><input type="number" id="pUnico" inputmode="numeric" min="0" step="500"></div></div>
+            <div class="field"><div class="field-top"><label for="renov">Gente que se queda cada año (%)</label><input type="number" id="renov" inputmode="decimal" min="0" max="100" step="5"></div></div>
+          </div>
+          <div class="row2">
+            <div class="field" id="campoVersiones"><div class="field-top"><label for="versiones">Versiones nuevas al mes</label><input type="number" id="versiones" inputmode="numeric" min="0" step="1"></div><div class="hint">Medido: unas 12.</div></div>
+            <div class="field" id="campoDespliegues"><div class="field-top"><label for="despliegues">Cambios al servidor al mes</label><input type="number" id="despliegues" inputmode="numeric" min="0" step="1"></div><div class="hint">Las versiones de la app las baja la tienda.</div></div>
+            <div class="field"><div class="field-top"><label for="dominio">Dominio .com (US$ al año)</label><input type="number" id="dominio" inputmode="decimal" min="0" step="1"></div></div>
+          </div>
+          <div class="row2">
+            <div class="field"><div class="field-top"><label for="comPct">Comisión del cobro (%)</label><input type="number" id="comPct" inputmode="decimal" min="0" step="0.5"></div></div>
+            <div class="field"><div class="field-top"><label for="comFijo">Comisión fija por cobro (₡)</label><input type="number" id="comFijo" inputmode="numeric" min="0" step="10"></div></div>
+          </div>
+          <div class="row2">
+            <div class="field"><div class="field-top"><label for="iva">IVA (%)</label><input type="number" id="iva" inputmode="decimal" min="0" step="1"></div></div>
+            <div class="field"><div class="field-top"><label for="fx">Colones por dólar</label><input type="number" id="fx" inputmode="numeric" min="1" step="1"></div></div>
+          </div>
+        </div>
+      </details>
+      <button type="button" class="reset" id="reset">Volver a los números de partida</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cuántas personas hacen falta</h2>
+    <p class="lead">Personas usando la app, de diez en diez, para que cada mes entre al menos lo que cuesta más esa ganancia.</p>
+    <div class="tablewrap"><table id="escalera"></table></div>
+  </section>
+
+  <section>
+    <h2 id="conTitulo">Con esta cantidad de gente</h2>
+    <div class="tablewrap"><table id="con"></table></div>
+  </section>
+
+  <section>
+    <h2>Lo que queda al mes según cuánta gente use la app</h2>
+    <div class="legend" id="legend"></div>
+    <div class="chart"><svg id="curva" viewBox="0 0 480 320" role="img" aria-label="Resultado al mes contra personas que usan la app"></svg></div>
+  </section>
+
+  <section class="notes">
+    <h2>Cómo cuenta</h2>
+    <ul>
+      <li>Lo que deja cada cobro: precio sin IVA, menos la comisión (porcentaje más la parte fija). El mensual paga la comisión fija cada mes.</li>
+      <li>Anual: cada año paga la misma parte de la gente (los que renuevan más los nuevos). Mensual: cada persona que paga, paga los meses de media que pongás.</li>
+      <li>Pago único: el primer año paga la parte que convierte; los años siguientes solo la gente nueva, que es la que reemplaza a la que se fue.</li>
+      <li>Supone que a cualquier precio paga la misma parte de la gente. No es cierto: un precio más alto baja esa parte, y no sabemos cuánto.</li>
+      <li>Operación en la beta web: Netlify con las tarifas que estimó Diseño (sin confirmar); cada persona baja la app entera en cada versión nueva. Más Cloudflare (US$5 desde 1.000 personas) y el dominio.</li>
+      <li>Operación en la app nativa: Netlify solo para el servidor (respaldo y avisos), Cloudflare, el dominio y la cuenta de desarrollador de Apple (US$99 al año; la de Google es un pago único de US$25 y no se cuenta). Comisión de la tienda de 15 % (suscripciones y desarrolladores chicos). Estos montos de Apple y Google son de memoria y no están comprobados.</li>
+      <li>IVA: si la tienda lo cobra por vos o no, igual sale del precio. Falta el contador.</li>
+      <li>No cuenta renta, contador, abogado ni tu tiempo. Nada se cobra antes del abogado.</li>
+    </ul>
+  </section>
+</main>
+
+<script id="modelo">
+/* Modelo puro. Con canal "pasarela" da lo mismo que docs/tablero/proyeccion-pro.py (personas_necesarias e infra_hi_generica). */
+var Modelo = (function () {
+  var PESO_POR_PERSONA_VERSION = 3016 / 4 / 10000;   // créditos (S5 §4.1, fila de 10.000)
+  var PETICIONES_POR_PERSONA = 2108 / 10000;          // créditos al mes
+  var CRED_DEPLOY = 15;
+  var PLANES = [[0, 300, null, null], [9, 1000, 5, 500], [20, 3000, 10, 1500]];
+  function netlify(cred) {
+    var mejor = null;
+    for (var i = 0; i < PLANES.length; i++) {
+      var p = PLANES[i], costo;
+      if (cred <= p[1]) costo = p[0];
+      else if (p[2] === null) continue;
+      else costo = p[0] + p[2] * Math.ceil((cred - p[1]) / p[3]);
+      mejor = mejor === null ? costo : Math.min(mejor, costo);
+    }
+    return mejor;
+  }
+  var APPLE_ANUAL = 99;   // US$ al año, cuenta de desarrollador de Apple (de memoria, sin comprobar)
+  function infraMes(n, s) {      // US$ al mes, extremo alto
+    var cred, extra = 0;
+    if (s.canal === "tienda") {
+      // App nativa: las versiones nuevas las baja la tienda; Netlify solo atiende el servidor.
+      cred = PETICIONES_POR_PERSONA * n + CRED_DEPLOY * s.despliegues;
+      extra = APPLE_ANUAL / 12;
+    } else {
+      // Beta como página web: cada persona baja la app entera en cada versión.
+      cred = PESO_POR_PERSONA_VERSION * n * s.versiones + PETICIONES_POR_PERSONA * n + CRED_DEPLOY * s.versiones;
+    }
+    return netlify(cred) + (n >= 1000 ? 5 : 0) + s.dominio / 12 + extra;
+  }
+  function neto(precio, s) { return precio / (1 + s.iva / 100) - (s.comPct / 100 * precio + s.comFijo); }
+  var MODELOS = [
+    { id: "anual", nombre: "Anual" },
+    { id: "mensual", nombre: "Mensual" },
+    { id: "unico1", nombre: "Único, año 1" },
+    { id: "unico", nombre: "Único, años siguientes" }
+  ];
+  function ingresoAnio(id, n, s) {
+    var c = s.conv / 100, r = s.renov / 100;
+    if (id === "anual") return n * c * neto(s.pAnual, s);
+    if (id === "mensual") return n * c * Math.min(12, s.meses) * neto(s.pMensual, s);
+    if (id === "unico1") return n * c * neto(s.pUnico, s);
+    return n * c * (1 - r) * neto(s.pUnico, s);
+  }
+  function gastoAnio(n, s) { return 12 * (infraMes(n, s) + s.herr) * s.fx; }
+  function resultadoMes(id, n, s) { return (ingresoAnio(id, n, s) - gastoAnio(n, s)) / 12; }
+  function personas(id, s, metaMes, paso, tope) {
+    paso = paso || 10; tope = tope || 500000;
+    for (var n = paso; n <= tope; n += paso) {
+      if (ingresoAnio(id, n, s) - gastoAnio(n, s) >= metaMes * 12) return n;
+    }
+    return null;
+  }
+  return { netlify: netlify, infraMes: infraMes, neto: neto, MODELOS: MODELOS, ingresoAnio: ingresoAnio,
+           gastoAnio: gastoAnio, resultadoMes: resultadoMes, personas: personas };
+})();
+if (typeof module !== "undefined") module.exports = Modelo;
+</script>
+
+<script>
+(function () {
+  var PARTIDA = { pAnual: 14000, conv: 2, herr: 138, meta: 0, usuarios: 1000, pMensual: 1950, meses: 6,
+                  pUnico: 18000, renov: 50, versiones: 12, despliegues: 2, dominio: 15, comPct: 15, comFijo: 0, iva: 13, fx: 500 };
+  var CANAL_PARTIDA = "tienda";
+  var COMISION = { tienda: [15, 0], pasarela: [5, 250] };
+  var CLAVE = "calculadora-pro-v2";
+  var COLORES = { anual: "var(--c-anual)", mensual: "var(--c-mensual)", unico1: "var(--c-unico)", unico: "var(--c-unico)" };
+  var s = Object.assign({ canal: CANAL_PARTIDA }, PARTIDA);
+  try { var g = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (g) { for (var k in PARTIDA) if (typeof g[k] === "number" && isFinite(g[k])) s[k] = g[k]; if (g.canal === "tienda" || g.canal === "pasarela") s.canal = g.canal; } } catch (e) {}
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(s)); } catch (e) {} }
+
+  function f(n) {
+    var r = Math.round(n), t = String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return (r < 0 ? "−" : "") + t;
+  }
+  function col(n) { var r = Math.round(n); return (r < 0 ? "−₡" : "₡") + f(Math.abs(r)); }
+  function pers(n) { return n === null ? "nunca" : f(n); }
+  function el(id) { return document.getElementById(id); }
+
+  var campos = Object.keys(PARTIDA);
+  function pintarCampos() {
+    campos.forEach(function (k) {
+      if (el(k)) el(k).value = s[k];
+      if (el(k + "-r")) el(k + "-r").value = s[k];
+    });
+    document.querySelectorAll("[data-herr]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.herr) === s.herr));
+    });
+    document.querySelectorAll("[data-canal]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.canal === s.canal));
+    });
+    el("campoVersiones").hidden = s.canal !== "pasarela";
+    el("campoDespliegues").hidden = s.canal !== "tienda";
+    el("canalHint").textContent = s.canal === "tienda"
+      ? "App nativa: Apple o Google cobran, se quedan con su comisión y renuevan solos el mensual y el anual. Se suma la cuenta de Apple (US$99 al año)."
+      : "Beta como página web: cobra una pasarela tica y cada persona baja la app entera en cada versión nueva.";
+  }
+  function leer(k, v) {
+    var x = parseFloat(String(v).replace(",", "."));
+    if (!isFinite(x) || x < 0) return;
+    if (k === "fx" && x === 0) return;
+    s[k] = x;
+    guardar(); pintarCampos(); calcular();
+  }
+  campos.forEach(function (k) {
+    if (el(k)) el(k).addEventListener("input", function (e) { var x = e.target.value; if (x !== "") leer(k, x); });
+    if (el(k + "-r")) el(k + "-r").addEventListener("input", function (e) { leer(k, e.target.value); });
+  });
+  document.querySelectorAll("[data-herr]").forEach(function (b) {
+    b.addEventListener("click", function () { leer("herr", b.dataset.herr); });
+  });
+  document.querySelectorAll("[data-canal]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      s.canal = b.dataset.canal; s.comPct = COMISION[s.canal][0]; s.comFijo = COMISION[s.canal][1];
+      guardar(); pintarCampos(); calcular();
+    });
+  });
+  el("reset").addEventListener("click", function () {
+    s = Object.assign({ canal: CANAL_PARTIDA }, PARTIDA);
+    try { localStorage.removeItem(CLAVE); } catch (e) {}
+    pintarCampos(); calcular();
+  });
+
+  function calcular() {
+    var M = Modelo, mods = M.MODELOS;
+    // Respuesta
+    var tablas = {};
+    mods.forEach(function (m) { tablas[m.id] = M.personas(m.id, s, s.meta); });
+    var a = tablas.anual;
+    el("big").textContent = a === null ? "No alcanza" : f(a) + " personas";
+    el("bigsub").textContent = a === null
+      ? "Con estos números el anual nunca cubre los gastos: cada persona nueva cuesta más de lo que deja."
+      : "usando la app, con " + String(s.conv).replace(".", ",") + " % que paga ₡" + f(s.pAnual) + " al año" +
+        (s.meta > 0 ? " y una ganancia de " + col(s.meta) + " al mes." : ".");
+    el("chips").innerHTML = mods.filter(function (m) { return m.id !== "anual"; }).map(function (m) {
+      return '<div class="chip"><span><i class="dot" style="background:' + COLORES[m.id] + '"></i>' + m.nombre + '</span><b>' +
+        (tablas[m.id] === null ? "nunca" : f(tablas[m.id]) + " personas") + '</b></div>';
+    }).join("");
+
+    // Escalera
+    var metas = [0, 100000, 250000, 500000, 1000000];
+    if (metas.indexOf(s.meta) < 0) metas.push(s.meta);
+    metas.sort(function (x, y) { return x - y; });
+    var h = '<thead><tr><th scope="col">Ganancia al mes</th>' + mods.map(function (m) { return '<th scope="col">' + m.nombre + '</th>'; }).join("") + '</tr></thead><tbody>';
+    metas.forEach(function (mt) {
+      h += '<tr><th scope="row" style="text-align:left;font-weight:' + (mt === s.meta ? 700 : 400) + '">' + (mt === 0 ? "Quedar tablas" : col(mt)) + '</th>';
+      mods.forEach(function (m) {
+        var p = M.personas(m.id, s, mt);
+        h += '<td class="' + (p === null ? "nunca" : "") + '">' + pers(p) + '</td>';
+      });
+      h += '</tr>';
+    });
+    el("escalera").innerHTML = h + '</tbody>';
+
+    // Con N personas
+    var n = Math.round(s.usuarios);
+    el("conTitulo").textContent = "Con " + f(n) + " personas usando la app";
+    var gMes = M.gastoAnio(n, s) / 12, iMes = M.infraMes(n, s) * s.fx, tMes = s.herr * s.fx;
+    var c = '<thead><tr><th scope="col">Al mes</th>' + mods.map(function (m) { return '<th scope="col">' + m.nombre + '</th>'; }).join("") + '</tr></thead><tbody>';
+    c += '<tr><th scope="row" style="text-align:left;font-weight:400">Personas que pagan</th>' + mods.map(function (m) {
+      var k = m.id === "unico" ? n * s.conv / 100 * (1 - s.renov / 100) : n * s.conv / 100;
+      return '<td>' + f(k) + '</td>'; }).join("") + '</tr>';
+    c += '<tr><th scope="row" style="text-align:left;font-weight:400">Entra (sin IVA ni comisión)</th>' + mods.map(function (m) { return '<td>' + col(M.ingresoAnio(m.id, n, s) / 12) + '</td>'; }).join("") + '</tr>';
+    c += '<tr><th scope="row" style="text-align:left;font-weight:400">Operación</th>' + mods.map(function () { return '<td>' + col(iMes) + '</td>'; }).join("") + '</tr>';
+    c += '<tr><th scope="row" style="text-align:left;font-weight:400">Herramientas</th>' + mods.map(function () { return '<td>' + col(tMes) + '</td>'; }).join("") + '</tr>';
+    c += '<tr><th scope="row" style="text-align:left">Queda</th>' + mods.map(function (m) {
+      var r = M.resultadoMes(m.id, n, s);
+      return '<td class="' + (r >= 0 ? "pos" : "neg") + '"><b>' + col(r) + '</b></td>'; }).join("") + '</tr>';
+    el("con").innerHTML = c + '</tbody>';
+    void gMes;
+
+    dibujar(tablas);
+  }
+
+  function dibujar(tablas) {
+    var M = Modelo, W = 480, H = 320, L = 74, R = 14, T = 14, B = 48;
+    var lineas = ["anual", "mensual", "unico1", "unico"];
+    var ref = [tablas.anual, tablas.mensual, s.usuarios].filter(function (x) { return x !== null; });
+    var xmax = Math.max(1000, Math.min(200000, Math.ceil(Math.max.apply(null, ref) * 1.6 / 1000) * 1000));
+    var N = 60, pts = {}, ymin = 0, ymax = 0;
+    lineas.forEach(function (id) {
+      pts[id] = [];
+      for (var i = 0; i <= N; i++) {
+        var n = xmax * i / N, y = M.resultadoMes(id, n, s);
+        pts[id].push([n, y]); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y);
+      }
+    });
+    if (ymax === ymin) ymax = ymin + 1;
+    var pad = (ymax - ymin) * 0.06; ymin -= pad; ymax += pad;
+    function X(n) { return L + (W - L - R) * n / xmax; }
+    function Y(y) { return T + (H - T - B) * (ymax - y) / (ymax - ymin); }
+    function paso(rango) { var p = Math.pow(10, Math.floor(Math.log10(rango / 4))); var m = rango / 4 / p; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p; }
+    var svg = "";
+    var py = paso(ymax - ymin);
+    for (var v = Math.ceil(ymin / py) * py; v <= ymax; v += py) {
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)" stroke-width="1"/>';
+      svg += '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",") + " M" : f(v / 1000) + " mil") + '</text>';
+    }
+    svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--ink)" stroke-width="1.5"/>';
+    var px = paso(xmax);
+    for (var x = 0; x <= xmax; x += px) {
+      svg += '<text x="' + X(x) + '" y="' + (H - B + 20) + '" text-anchor="middle">' + f(x) + '</text>';
+    }
+    svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">personas que usan la app</text>';
+    lineas.forEach(function (id) {
+      var d = pts[id].map(function (p, i) { return (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(" ");
+      svg += '<path d="' + d + '" fill="none" stroke="' + COLORES[id] + '" stroke-width="2.5"' + (id === "unico1" ? ' stroke-dasharray="6 5"' : '') + '/>';
+    });
+    if (s.usuarios <= xmax) {
+      svg += '<line x1="' + X(s.usuarios) + '" x2="' + X(s.usuarios) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-dasharray="2 4"/>';
+    }
+    el("curva").innerHTML = svg;
+    el("legend").innerHTML = Modelo.MODELOS.map(function (m) {
+      return '<span><i class="dot" style="background:' + COLORES[m.id] + '"></i>' + m.nombre + (m.id === "unico1" ? " (raya cortada)" : "") + '</span>';
+    }).join("") + '<span>Por debajo de la línea gruesa, no alcanza. La línea punteada vertical son tus ' + f(s.usuarios) + ' personas.</span>';
+  }
+
+  pintarCampos();
+  calcular();
+})();
+</script>
