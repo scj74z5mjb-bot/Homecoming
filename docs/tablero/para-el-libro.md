@@ -211,3 +211,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Queda decidido: (1) la tarjeta `app-p20-paso5-modular` ya la contestó (A, 05:09:58Z, con la nota «Pero revisa bien por que hay falta de simetría en las cajas de arriba por favor»; leída en el kanban). (3) Le quedan 299 créditos de Netlify (dato para la cuenta de la fecha, paso 02, de App); no mandó la captura. (4) a (6) «ok»: ver la Q cuando Diseño la publique, seguir con la casa y esperar a Astra para los stickers. (7) Autoriza consultar el nombre «Homecoming» a un modelo asesor, con resumen escrito: es el sí que pide la regla del asesor.
 - Sin decidir: (2) no entendió dónde decir «dejala» o «volvé» con la v7.60.1; se le explicó en el hilo. (3) La pregunta de si Netlify sirve luego para el servidor y el dominio: ver la respuesta en el hilo.
 - No comprobado: el precio real de Netlify; los documentos de Netlify no abren desde el entorno (403 del proxy).
+
+## 13 oct 2026, 11:17 p. m. y 11:19 p. m. (CR; 05:17Z y 05:19Z del 14 oct) · Ábaco como nombre posible (hilo de Tablero)
+- Wilmer (05:17:27Z): «pensé en algo como Ábaco para el nombre pero no sé si hay otras apps así, creo que sí o por ser una palabra genérica no se puede registar? hay en CR?»
+- Wilmer (05:19:11Z): encontró https://play.google.com/store/apps/details?id=com.renzopardo.abaco y https://www.abaco.uno/ y dijo: «La limpieza de su interfaz es atractiva y siento como que si la mía se viera outdated».
+- Queda decidido: nada. Es una idea de nombre y una opinión sobre el aspecto de la app. No cambia el plan de no renombrar antes de la beta.
+- Lectura de Tablero (no decisión): ya existe al menos una app llamada Ábaco (la de Wilmer), y la búsqueda halló otros productos con ese nombre en otros países. No se pudo abrir la ficha de Google Play ni abaco.uno desde el entorno (la primera vino truncada, la segunda no resuelve). Registrabilidad en Costa Rica: no comprobada (Registro Nacional y WIPO bloqueados).

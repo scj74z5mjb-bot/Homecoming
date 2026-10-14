@@ -22,3 +22,9 @@ Ver la respuesta en el hilo. Lo que se pudo comprobar: una búsqueda web (herram
 1. No tocar el nombre hasta la beta.
 2. Antes de abrir la beta: búsqueda formal de marcas (la hace una persona con acceso al Registro Nacional / WIPO, o el abogado) para «Homecoming», «De vuelta» y «Ábaco», en clases 9, 36 y 42.
 3. En la beta: pedirle a cada persona que escriba el nombre después de oírlo una vez, y preguntar qué cree que hace la app con solo el nombre.
+
+
+## Actualización 14 oct, 11:20 p. m. CR (05:20Z): Ábaco
+- Wilmer halló una app «Ábaco» en Google Play (`com.renzopardo.abaco`) y abaco.uno. No se pudieron abrir desde el entorno.
+- La búsqueda halló además productos con ese nombre en otros países (una app de finanzas personales con sede en Uruguay según CB Insights, una fintech en El Salvador, apps de matemática y de ERP). No comprobado si alguna es la misma que la de Wilmer.
+- Conclusión: el nombre está ocupado en el mismo rubro y en español. Registrabilidad en CR sin verificar: va a la búsqueda formal de marca o al abogado.
