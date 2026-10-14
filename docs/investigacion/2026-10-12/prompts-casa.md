@@ -17,7 +17,7 @@ Para ChatGPT (regla 8), con lo que elegiste el 10 oct (LENGUAJE 34–35, T1, W14
 | A | P2 | la escena del P1 que elegiste (el prompt la llama «the attached scene»); el chat ya tiene las tres de arriba |
 | A | P3 (solo si se genera la noche) | la escena elegida, `arte/aprobadas/1-nuevas-11-dia/door-day.png`, `arte/aprobadas/2-nuevas-11-noche/door-night.png` |
 | A | P4, P5, P6 | la escena de cada vista: la elegida del P1 (de lado) para un juego, la elegida del P2 (de frente) para otro |
-| B | P0 + P10a | la escena elegida (Imagen 1), `arte/aprobadas/1-nuevas-11-dia/hourglass-day.png`, `arte/aprobadas/4-nuevas-v732/tendedero-day.png` |
+| B | P0 + P10a | la escena elegida **del P2 (de frente)** como Imagen 1, `arte/aprobadas/1-nuevas-11-dia/hourglass-day.png`, `arte/aprobadas/4-nuevas-v732/tendedero-day.png` |
 | B | P10c | la imagen del zaguate de la pose que ganó |
 | B | los demás | nada |
 
@@ -38,7 +38,7 @@ STYLE for every image in this chat. Match the attached Homecoming art exactly:
 Style as above. No text, no brands, no people.
 Keep the house in Image 1 EXACTLY: same 3/4 view, roof, walls, barred windows (the big one glowing warm apricot), door, rocking chair, bush and agave. Only change: move the potted plant aside so the front door is completely clear.
 FORMAT: 1536×1024 PNG, edge to edge. House centred, about 60% of the width.
-ADD a Costa Rican street, in the same 3/4 view: light-blue sky, no clouds, no sun; a simpler neighbour house each side, cut by the image edge, each with a different wall colour: the LEFT one light-blue #DBE5F1 walls, the RIGHT one off-white #F6F1E7 walls, both with an indigo zinc roof; curb, then a plain light-blue street, edge to edge, with one pothole right of centre holding flat indigo #304DB5 rainwater with one light-blue ripple line; two off-white concrete power poles, an indigo transformer on one pole, a coil of spare cable on the other, sagging ink cables with three clear stretches for birds; no marks or writing on either pole; on the sidewalk between the house and the curb, to the right of the front door, one small water-meter box lid set flush in the ground, drawn flat in the same perspective as the sidewalk: a plain peach #F8DCC8 rectangle (not round) with an ink outline, one thin inner rectangle and two small oval finger holes, no letters, no numbers, no logo; an old bakery bicycle leaning still on the left neighbour's wall.
+ADD a Costa Rican street, in the same 3/4 view: light-blue sky, no clouds, no sun; a simpler neighbour house each side, cut by the image edge, each with a different wall colour: the LEFT one light-blue #DBE5F1 walls, the RIGHT one off-white #F6F1E7 walls, both with an indigo zinc roof; curb, then a plain light-blue street, edge to edge, with one pothole right of centre holding flat indigo #304DB5 rainwater with one light-blue ripple line; two off-white concrete power poles, an indigo transformer on one pole, a coil of spare cable on the other, sagging ink cables with three clear stretches for birds; no marks or writing on either pole; an old bakery bicycle leaning still on the left neighbour's wall.
 No cars, no animals, no birds.
 ```
 
@@ -49,7 +49,7 @@ Va después de elegir el mejor P1. Mandalo con la escena elegida del P1 adjunta 
 ```
 Style as in my first message: ink outline #252B3A, flat palette colours, no gradients, no shadows. No text, no brands, no people.
 Now the SAME scene seen straight from the front: no 3/4 view, camera a little above the street, so sidewalk and street are horizontal bands. Our house from Image 1 of my first message faces us flat, front door exactly in the centre and completely clear (plant moved aside), no side wall visible. Keep every detail: roof, walls, barred windows (the big one glowing warm apricot), door, columns, plant pot, rocking chair, bush and agave.
-Everything else from the attached scene, seen from the front: neighbours (keep their two different wall colours), curb, street with the pothole holding its indigo rainwater, poles (an indigo transformer on one pole, a coil of spare cable on the other, no marks or writing on either pole), cables with three clear stretches, bicycle, and the small peach water-meter box lid (rectangle, two finger holes, no letters) set flush in the sidewalk right of the door. Flat light-blue sky, no clouds, no sun.
+Everything else from the attached scene, seen from the front: neighbours (keep their two different wall colours), curb, street with the pothole holding its indigo rainwater, poles (an indigo transformer on one pole, a coil of spare cable on the other, no marks or writing on either pole), cables with three clear stretches, bicycle. Flat light-blue sky, no clouds, no sun.
 FORMAT: 1536×1024 landscape PNG, edge to edge. House about 60% of the width.
 ```
 
@@ -69,7 +69,7 @@ EDIT the attached scene. Redraw it EXACTLY identical: same canvas, same position
 
 ## P5. Cortina, abierta y cerrada
 
-Va en la ventana grande, a la izquierda de la puerta (la misma del prompt del 10 oct). Son dos mensajes, y cada uno lleva la escena elegida adjunta.
+Va en la ventana grande, a la izquierda de la puerta (la misma del prompt del 10 oct). Son dos mensajes, y cada uno lleva adjunta la escena de la vista que estás haciendo (lado o frente).
 
 ```
 Style as in my first message: ink outline #252B3A, flat palette colours, no gradients, no shadows. No text, no brands, no people.
@@ -204,7 +204,7 @@ EDIT the attached scene (the one I chose). Redraw it EXACTLY identical: same can
 3. **Con cada una de las dos vistas (Wil, 13 oct, 5:53 p. m.: «las dos vistas»),** en el chat A: el P4, los dos P5 y el P6 si hace falta, cada uno con la escena de esa vista adjunta (primero todo con la del P1, después todo con la del P2). Si se movió algo más que lo pedido, repetilo.
 4. **Chat B:** el P0 y el P10a, y después el P10b. Quedate con la manera en que las 4 poses calzan.
 5. **En el chat B, uno por mensaje:** el P7, el P8, el P10c (con la imagen del zaguate adjunta) y los dos P11 (el P9 y el P12 solo si hacen falta). Revisá que el verde sea parejo, que no haya verde en el dibujo, que tamaño y línea sean como en la escena y que el carro no tenga logo.
-6. **Subí todo a `arte/pendientes/casa-calle/`** y avisame cuál es cuál.
+6. **Subí todo a `arte/pendientes/casa-calle/`** y avisame cuál es cuál; las capas llevan `-lado` o `-frente` en el nombre.
 
 ## Qué hace Claude después
 
@@ -237,7 +237,8 @@ EDIT the attached scene (the one I chose). Redraw it EXACTLY identical: same can
 - Que calcen las poses del zaguate.
 - El acercamiento con una puerta de 69 px.
 - Nada en iPhone.
-- La tercera pasada de `revisor-entrega` (13 oct) se hizo y sus arreglos de texto están aplicados; no hubo cuarta pasada. Resultado en `pendientes-arte-wil-2026-10-13.md`.
+- Cómo es una tapa de medidor del AyA: la búsqueda web no devolvió descripción ni imágenes; por eso no se agregó (tampoco se leería a 340 px).
+- Pasó cuatro revisiones de `revisor-entrega` (13 oct); la cuarta evaluó la tapa de medidor (se descartó) y las capas para las dos vistas; sus arreglos son de texto y no tuvieron quinta pasada. Resultado en `pendientes-arte-wil-2026-10-13.md`.
 
 ## Fuentes
 
