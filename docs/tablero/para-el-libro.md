@@ -221,3 +221,10 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 ## 13 oct 2026, 11:23 p. m. (CR; 05:23Z del 14 oct) · la v7.60.1 se queda en beta-prueba (hilo de Tablero)
 - Wilmer (05:23:26Z), a «dejala» o «volvé»: «dejala obvio»
 - Queda decidido: la v7.60.1 (1576971) se queda publicada en beta-prueba. No se vuelve a la v7.60.
+
+## 13 oct 2026, 11:25 p. m. y 11:27 p. m. (CR; 05:25Z y 05:27Z del 14 oct) · el nombre vuelve a preguntarse en la bienvenida (hilo de Tablero)
+- Wilmer (05:25:08Z), con captura de la pantalla «¿Cómo te gustaría que te llame?» / «Tu nombre o un apodo, para saludarte. Es opcional.»: «y cambiemos en la bienvenida, y volvamos a:» (el mensaje llegó cortado)
+- Tablero le propuso la lectura: volver a preguntar el nombre en la bienvenida, con ese mismo texto, y no pasarlo a Hoy.
+- Wilmer (05:27:11Z): «correcto, quiero probar en bienvenida»
+- Queda decidido: el nombre se pregunta en la bienvenida, con el texto de la captura (como hoy en la app). Esto deja sin efecto, para el nombre, la parte «El nombre sale de la bienvenida (D2)» de F2 del spec (tarjeta en Hoy con «Ahora no»; mientras no haya nombre, Hoy dice «Hola»). Es una prueba («quiero probar»): no cierra la pregunta de si se queda así.
+- No comprobado: dónde exactamente va en la bienvenida (después de la casa y antes de las tres preguntas, como en el spec 6e2). Lo decide App con Diseño.
