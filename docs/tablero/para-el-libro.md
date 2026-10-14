@@ -292,5 +292,5 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 
 ## 14 oct 2026, 5:49 p. m. CR (23:49Z) · El respaldo sale de la beta; lista de qué sí y qué no (chat del project)
 - Wilmer (23:49:57Z, chat del project; lo pasó la directora): «Dale, e igual podemos ir viendo que cosas si y que no, por ejemplo lo del respaldo nel, pero hagamos lista para ver que»
-- Queda decidido: **el respaldo no va en la beta**. Tablero lo lee como el respaldo cifrado automático (otro teléfono, 6j), que ya iba escondido y apagado (U1); la copia en archivo con recordatorio (U3) no la nombró y queda hasta que diga otra cosa. Consecuencia propuesta, sin su sí: la pregunta de pago 1 de la beta pasaría a «¿Pagarías algo por el presupuesto?».
+- Queda decidido: **el respaldo no va en la beta**. Tablero lo lee como el respaldo cifrado automático (otro teléfono, 6j), que ya estaba decidido escondido y apagado (U1, 6 oct; BETA, 12 oct), aunque todavía no está hecho (va en la v7.62); así leído no ahorra versiones; la copia en archivo con recordatorio (U3) no la nombró y queda hasta que diga otra cosa. Consecuencia propuesta, sin su sí: la pregunta de pago 1 de la beta pasaría a «¿Pagarías algo por el presupuesto?».
 - Pide una lista de qué sí y qué no para llegar al 30 oct: `docs/tablero/llegar-al-30.md`. Espera su letra fila por fila.
