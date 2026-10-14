@@ -2722,12 +2722,15 @@ function shWhatIf(k='extra'){const tg=targetDebt();
   const run=()=>{const P=plan();let out='';const v=k==='job'?0:num('wAmt');
     /* v7.25 · sin «Infinity»/«NaN»: con pago bajo los mínimos o sin plan posible se dice; sin gastos básicos se piden */
     if(k!=='job'&&P.short)out=t('wi_short',{gap:money(mins()-S.budget)});
-    else if(k==='extra'){if(!P.ok)out=t('wi_no_plan');else{const R=simulate(S.debts,S.budget,S.method,{oneTime:v});const dm=P.months-R.months,di=P.interest-R.interest,mo=t('wi_months',{n:dm});
+    else if(k==='extra'){if(!P.ok)out=t('wi_no_plan');else{
       /* v7.29 · a dónde va cada parte (6e8 B/E): se recorre el orden de ataque. Cada deuda necesita su saldo más los intereses del mes menos lo que el plan ya le da este mes;
          si ya se pagó este mes, solo su saldo. Lo que sobra va a la siguiente. Así, anotarlo con «Me cayó plata extra» deja en cero lo que dice. */
       const mp=monthPayments(),pl={};mp.forEach(x=>{pl[x.d.id]=x;});let left=Math.round(v);const clr=[],nds={};let nx=null;
       for(const i of (o=>[...o.filter(i=>S.debts[i].type!=='cuotas'),...o.filter(i=>S.debts[i].type==='cuotas')])(rank(S.debts,S.method))){const d=S.debts[i];if(!(d.balance>.005))continue;const x=pl[d.id],int=Math.round(d.balance*d.apr/1200),ins=d.ins||0;
         const nd=x&&x.paid?Math.ceil(d.balance):Math.max(0,Math.ceil(d.balance+int+ins-(x?x.amount:0)));if(nd<=0)continue;if(left>=nd){clr.push(i);nds[i]=nd;left-=nd;}else{nx=i;break;}}
+      /* v7.61 · spec 17c (Wilmer 14 oct, «A · Corregir ya»): los meses, la fecha y los intereses salen del plan como queda después de anotar cada parte con «Anotar un pago extra»
+         (los saldos de hoy bajan por lo que dice la hoja, sin bajar de 0; el pago al mes y el orden no cambian). Antes salían de simulate con oneTime, que cobraba el interés del mes antes de restar el pago */
+      const R=simulate(S.debts.map((d,i)=>{const x=nds[i]!=null?nds[i]:i===nx?left:0;return x>0?{...d,balance:cents(Math.max(0,d.balance-x))}:d;}),S.budget,S.method),dm=P.months-R.months,di=P.interest-R.interest,mo=t('wi_months',{n:dm});
       const need=Math.round(v)-left,rest=left,names=(arr=>{try{return new Intl.ListFormat(S.lang==='es'?'es':'en',{type:'conjunction'}).format(arr);}catch(e){return arr.join(', ');}})(clr.map(i=>esc(S.debts[i].name)));
       /* v7.30 · la instrucción dice cuánto a cada deuda, una vez por deuda (6e8 F) */
       const lst=arr=>{try{return new Intl.ListFormat(S.lang==='es'?'es':'en',{type:'conjunction'}).format(arr);}catch(e){return arr.join(', ');}};
