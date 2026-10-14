@@ -496,6 +496,44 @@ async def _(pg):
     await ev(pg, "shSettings('sSal')"); await esp(pg, 700); await pg.click('#ingChg'); await esp(pg, 500)
     n = await ev(pg, "document.querySelectorAll('#pQon,#pQa').length")
     if n: return f'sin el PRO la hoja del ingreso trae la quincena del PRO: {n}'
+# ======================================================================= 14 oct, 11:27 p. m. CR, Wilmer: el nombre en la bienvenida con el texto original, y NO la tarjeta del nombre en Hoy
+NOMBRE_Q = {'es': '¿Cómo te gustaría que te llame?', 'en': 'What would you like me to call you?'}
+NOMBRE_AYUDA = {'es': 'Tu nombre o un apodo, para saludarte. Es opcional.', 'en': "Your name or a nickname, so we can say hi. It's optional."}
+@ck('nombre-no-sale-en-hoy', 'pro', multi=True, src=('nombre-hoy', "  ${focus}\n  ${live?", "  <section class=\"card\" id=\"nameCard\"><label for=\"hName\">${t('ob_name_q')}</label><input id=\"hName\"></section>${focus}\n  ${live?"))
+async def _(b, o):
+    malos = []; n = 0
+    for modo in ('pro', 'sin'):
+        for lang in ('es', 'en'):
+            for tema in ('light', 'dark'):
+                for W in (390, 320):
+                    ctx, pg = await o(W=W, tema=tema, lang=lang, modo=modo)
+                    await ev(pg, "S.name='';S.nameAsked=false;S.onboarded=true;save();closeSheet(true);setScr=null;tab='today';render(true);window.scrollTo(0,0)"); await esp(pg, 700)
+                    r = await ev(pg, """(()=>{const v=document.getElementById('view'),tx=v.innerText,p=v.querySelector('p.lead'),sig=p&&p.nextElementSibling;
+                      return {tarjeta:!!document.getElementById('nameCard'),campo:!!document.getElementById('hName'),btn:!!v.querySelector('[data-action=name-save],[data-action=name-later]'),es:tx.includes('¿Cómo te gustaría que te llame?'),en:tx.includes('What would you like me to call you?'),
+                      h1:v.querySelector('h1').innerText.trim(),sin:S.name==='',pedido:S.nameAsked,sig:sig?sig.className:null,sigtop:sig?Math.round(sig.getBoundingClientRect().top-p.getBoundingClientRect().bottom):null}})()""")
+                    n += 1
+                    if r['tarjeta'] or r['campo'] or r['btn'] or r['es'] or r['en'] or not r['sin'] or r['pedido']: malos.append((modo, lang, tema, W, 'Hoy trae la pregunta del nombre', r))
+                    elif 'focus-card' not in (r['sig'] or '') or r['sigtop'] is None or r['sigtop'] > 40: malos.append((modo, lang, tema, W, 'queda un hueco o algo distinto de la tarjeta de siempre debajo del saludo', r['sig'], r['sigtop']))
+                    elif r['h1'] != ('Hola' if lang == 'es' else 'Hello') and not r['h1'].startswith(('Hola', 'Hello', 'Hi')): malos.append((modo, lang, tema, W, 'título', r['h1']))
+    if malos: return f'Hoy sin nombre ({n} combinaciones: modo × idioma × día/noche × 390/320): {malos[:2]}'
+@ck('nombre-en-la-bienvenida-con-el-texto-original', 'pro', multi=True, src=('nombre-bienv', "<h1 class=\"onb-q\">${t('ob_name_q')}</h1><p class=\"lead\">${t('ob_name_hint')}</p>", "<h1 class=\"onb-q\">${pt('ob_name_q')}</h1><p class=\"lead\">${pt('ob_name_hint')}</p>"))
+async def _(b, o):
+    malos = []; n = 0
+    for lang in ('es', 'en'):
+        for tema in ('light', 'dark'):
+            for W in (390, 320):
+                ctx, pg = await o(W=W, tema=tema, lang=lang)
+                await ev(pg, "document.body.classList.add('menos-texto');S.onboarded=false;onbStep=1;save();render(true);window.scrollTo(0,0)"); await esp(pg, 900)   # con «menos texto» prendido, que es lo que usa la navegable: ahí pt() daba «¿Cómo te llamo?» y una ayuda vacía
+                r = await ev(pg, """(()=>{const s=document.querySelector('#view .onb'),h=s&&s.querySelector('h1.onb-q'),l=s&&s.querySelector('p.lead'),bt=s?[...s.querySelectorAll('button')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()):null,lab=s&&s.querySelector('label[for=onbName]'),
+                  a=h&&h.getBoundingClientRect();
+                  return {paso:onbStep,h1:h&&h.innerText.trim(),ayuda:l&&l.innerText.trim(),tq:t('ob_name_q'),th:t('ob_name_hint'),btn:bt,tn:[t('ob_back'),t('ob_next'),t('ob_skip')],lab:lab&&lab.innerText.trim(),tl:t('ob_name_label'),campo:!!document.getElementById('onbName'),
+                  der:a?Math.round(a.right):null,anch:document.documentElement.scrollWidth,tarjeta:!!document.getElementById('nameCard'),mt:document.body.classList.contains('menos-texto')}})()""")
+                n += 1
+                bt = r['btn'] or []; tn = r['tn']
+                if (r['paso'] != 1 or r['h1'] != NOMBRE_Q[lang] or r['tq'] != NOMBRE_Q[lang] or r['ayuda'] != NOMBRE_AYUDA[lang] or r['th'] != NOMBRE_AYUDA[lang] or not r['mt'] or
+                        r['lab'] != r['tl'] or not r['campo'] or not bt or bt[-2:] != [tn[1], tn[2]] or not bt[0].endswith(tn[0]) or r['der'] is None or r['der'] > W or r['anch'] > W):
+                    malos.append((lang, tema, W, r))
+    if malos: return f'el paso 1 de la bienvenida ({n} combinaciones: idioma × día/noche × 390/320): {malos[:1]}'
 # ======================================================================= el recorrido de cada pestaña sigue andando con lo nuevo (tarjeta del consejo en Hoy, cajitas en Tu mes, fila en Tu plata)
 @ck('recorrido-de-hoy-y-de-tu-plata-siguen-andando', 'pro', sab="document.addEventListener('click',e=>{if(e.target.closest('[data-action=tour-next]'))e.stopImmediatePropagation()},true)", multi=True)
 async def _(b, o):
