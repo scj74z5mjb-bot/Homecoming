@@ -1,0 +1,44 @@
+[
+ {
+  "id": "dis-q-pro-repetido",
+  "chat": "Diseño",
+  "columna": "te-toca",
+  "orden": 26,
+  "codigo": "Q8",
+  "version": "Maqueta Q",
+  "fecha": "2026-10-14T05:40:00Z",
+  "titulo": "Con el PRO prendido, «PRO» sale dos veces",
+  "contexto": "Ya está la etiqueta «PRO» hecha en código. Con el PRO prendido, la fila de Tu plata dice «PRO» en la etiqueta y otra vez en «Presupuesto PRO · Activo». En la hoja, la etiqueta de arriba queda encima del título «Presupuesto PRO». Sin el PRO la fila dice «PRO» una sola vez, como pediste. De noche el aro de tinta casi no se ve contra el fondo.",
+  "pregunta": "¿Qué hacemos con la repetición?",
+  "opciones": [
+   {
+    "letra": "A",
+    "texto": "Con el PRO prendido, la fila no lleva etiqueta: queda «Presupuesto PRO · Activo». La hoja sigue con la etiqueta arriba.",
+    "recomendada": true,
+    "porque": "No hay texto nuevo y la etiqueta sigue siendo lo que invita a probar el PRO."
+   },
+   {
+    "letra": "B",
+    "texto": "Dejarlo como está."
+   },
+   {
+    "letra": "C",
+    "texto": "La etiqueta se queda siempre y el título pierde el «PRO»: «Presupuesto · Activo» y, en la hoja, «Presupuesto». Son textos nuevos."
+   }
+  ],
+  "fotos": [
+   {
+    "src": "/_blob/abc403aefdc0ac4af6cf1c7b8938ee3e",
+    "pie": "La fila con el PRO prendido, de día."
+   },
+   {
+    "src": "/_blob/eba1ccff037fe52a0ee56f09139e5891",
+    "pie": "La hoja, de noche: el aro casi no se ve."
+   }
+  ],
+  "enlace": {
+   "url": "https://claude.ai/artifact/RaXNTdqQM1QcUjbaZwVcGT",
+   "texto": "Abrir la maqueta Q"
+  }
+ }
+]
