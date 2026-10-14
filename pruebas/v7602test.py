@@ -16,11 +16,14 @@ TELE5={**TELE,'min':20000}      # 100 000 / 20 000 = 5 meses: Ropa (2 meses) es 
 BANCO={'id':'b1','onb':False,'name':'Banco','type':'loan','balance':200000,'apr':35,'min':30000,'due':5,'ins':0}
 MES={'es':['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
      'en':['January','February','March','April','May','June','July','August','September','October','November','December']}
+MCORTO={'es':['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sep.','oct.','nov.','dic.'],'en':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}
+def corta(lang,n):   # fecha corta del mes número n (1 = este mes), calculada aquí
+    t=datetime.date.today(); i=t.month-1+n-1; return f'{MCORTO[lang][i%12]} {t.year+i//12}'
 def fecha(lang,n):   # mes y año en que cae el mes número n (1 = este mes), calculado aquí
     t=datetime.date.today(); i=t.month-1+n-1; y=t.year+i//12; m=MES[lang][i%12]
     return f'{m} de {y}' if lang=='es' else f'{m} {y}'
-T={'es':{'mes':'Al mes','fin':'Terminás','en':'en {n} meses','emp':'Empezás por','nota':'Lo que debés y todavía no anotaste','lbl':'Este mes','cero':'{name} queda en cero en {date}','pasan':'{min} pasan a {next}','cambio':'Podés cambiarlo en Deudas.','tot':'Al mes, en total','pagos':'Tus pagos','mas':'Lo de más'},
-   'en':{'mes':'Each month','fin':'You finish','en':'in {n} months','emp':'You start with','nota':"What you owe and haven't written down yet",'lbl':'This month','cero':'{name} reaches zero in {date}','pasan':'{min} move to {next}','cambio':'You can change it in Debts.','tot':'Each month, in total','pagos':'Your payments','mas':'On top'}}
+T={'es':{'d1':'1 deuda','dn':'{n} deudas','mes':'Al mes','fin':'Terminás','en':'en {n} meses','emp':'Empezás por','nota':'Lo que debés y todavía no anotaste','lbl':'Este mes','cero':'{name} queda en cero en {date}','pasan':'{min} pasan a {next}','cambio':'Podés cambiarlo en Deudas.','tot':'Al mes, en total','pagos':'Tus pagos','mas':'Lo de más'},
+   'en':{'d1':'1 debt','dn':'{n} debts','mes':'Each month','fin':'You finish','en':'in {n} months','emp':'You start with','nota':"What you owe and haven't written down yet",'lbl':'This month','cero':'{name} reaches zero in {date}','pasan':'{min} move to {next}','cambio':'You can change it in Debts.','tot':'Each month, in total','pagos':'Your payments','mas':'On top'}}
 # cada caso: deudas; n: meses del plan (de la pantalla de la v7.60.1); emp: nombre de «Empezás por» o None; nota: bool; cero: (nombre, meses, 'sigue' o None) o None
 CASOS={
  'onb-con-cuotas':{'debts':{'es':[ONB,ROPA,TELE],'en':[EN_ONB,ROPA,TELE]},'n':25,'emp':{'es':'Faltan de anotar','en':'Still to write down'},'nota':True,'cero':('Ropa',2,{'es':'Faltan de anotar','en':'Still to write down'}),'pagos':'₡146,267'},
@@ -30,12 +33,14 @@ CASOS={
 }
 JS_PASO5="closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<5;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}"
 JS_LEER="""()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],rc=e=>{const r=e.getBoundingClientRect();return{t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}},cs=e=>getComputedStyle(e);
+ const lin=e=>{const g=document.createRange();g.selectNodeContents(e);return new Set([...g.getClientRects()].filter(r=>r.width>0).map(r=>Math.round(r.top))).size};
+ const masRow=qa('#wSum .rc-row').find(e=>/Lo de más|On top/.test(e.textContent)),mas=masRow?{h:rc(masRow).h,ln:lin(masRow.querySelector('span'))}:null;
  const w=q('.wiz'),st=qa('.wz-top .wz-stat'),tx=e=>e?e.textContent.trim():null;
  const sty=e=>e?[cs(e).fontSize,cs(e).fontWeight,cs(e).color,cs(e).lineHeight,cs(e).marginTop].join('|'):null;
  const box=e=>e?[cs(e).paddingTop,cs(e).paddingLeft,cs(e).paddingRight,cs(e).paddingBottom,cs(e).borderTopWidth,cs(e).borderRadius,cs(e).backgroundColor].join('|'):null;
  return {step:wiz?wiz.step:null,art:!!q('.wiz .onb-art, .wiz .onb-door, .wiz svg[data-art=scale]'),nst:st.length,
-  stats:st.map(e=>({r:rc(e),k:tx(e.querySelector('.wz-k')),v:tx(e.querySelector('.wz-v')),h:tx(e.querySelector('.wz-h')),kr:rc(e.querySelector('.wz-k')),vr:rc(e.querySelector('.wz-v')),ks:sty(e.querySelector('.wz-k')),vs:sty(e.querySelector('.wz-v')),box:box(e)})),
-  emp:q('.wz-starts')?{k:tx(q('.wz-starts .wz-k')),v:tx(q('.wz-starts .wz-v')),note:tx(q('.wz-starts .wz-onb-note')),r:rc(q('.wz-starts'))}:null,
+  stats:st.map(e=>({r:rc(e),k:tx(e.querySelector('.wz-k')),v:tx(e.querySelector('.wz-v')),h:tx(e.querySelector('.wz-h')),kr:rc(e.querySelector('.wz-k')),vr:rc(e.querySelector('.wz-v')),ks:sty(e.querySelector('.wz-k')),vs:sty(e.querySelector('.wz-v')),box:box(e),hr:e.querySelector('.wz-h')?rc(e.querySelector('.wz-h')):null,ln:[...e.children].map(lin),hueco:rc(e).b-parseFloat(cs(e).borderBottomWidth)-parseFloat(cs(e).paddingBottom)-rc(e.lastElementChild).b})),
+  mas:mas,emp:q('.wz-starts')?{k:tx(q('.wz-starts .wz-k')),v:tx(q('.wz-starts .wz-v')),note:tx(q('.wz-starts .wz-onb-note')),r:rc(q('.wz-starts'))}:null,
   sum:q('#wSum')?tx(q('#wSum')):null,sumr:q('#wSum')?rc(q('#wSum')):null,lbl:q('.wiz .wz-lbl')?tx(q('.wiz .wz-lbl')):null,
   zero:q('.wz-zero')?{k:tx(q('.wz-zero .wz-k')),v:q('.wz-zero .wz-moves')?tx(q('.wz-zero .wz-moves')):null,r:rc(q('.wz-zero'))}:null,
   hint:tx([...qa('.wiz p.hint')].pop()),btn:rc(q('.wiz [data-action=wiz-finish]')),
@@ -77,9 +82,15 @@ async def main():
                     assert a['r']['l']>=16-0.5 and bb['r']['r']<=r['vw']-16+0.5,(id_,'margen',a['r']['l'],bb['r']['r'],r['vw'])
                     # --- textos
                     assert (a['k'],a['v'])==(t['mes'],f'₡{bud:,}'),(id_,a['k'],a['v'])
+                    nd=len(c['debts'][lang]); assert a['h']==(t['d1'] if nd==1 else t['dn'].format(n=nd)),(id_,'«N deudas»',a['h'])
                     assert bb['k']==t['fin'],(id_,bb['k'])
+                    # --- p21 B: las dos cajas con 3 renglones, cada uno a la misma altura, sin hueco debajo y la fecha en un solo renglón
+                    assert a['hr'] and bb['hr'] and eq(a['hr']['t'],bb['hr']['t']),(id_,'el tercer renglón no está a la misma altura',a['hr'],bb['hr'])
+                    assert a['ln']==[1,1,1] and bb['ln']==[1,1,1],(id_,'renglones por caja',a['ln'],bb['ln'])
+                    assert eq(a['hueco'],bb['hueco'],1.0),(id_,'hueco distinto debajo del último renglón',a['hueco'],bb['hueco'])
+                    if nd>=2: assert r['mas'] and r['mas']['ln']==1 and r['mas']['h']<=48,(id_,'«Lo de más» en más de un renglón',r['mas'])
                     if c['n']:
-                        assert bb['v']==fecha(lang,c['n']),(id_,'fecha de fin',bb['v'],fecha(lang,c['n']))
+                        assert bb['v']==corta(lang,c['n']),(id_,'fecha de fin',bb['v'],corta(lang,c['n']))
                         assert bb['h']==t['en'].format(n=c['n']),(id_,bb['h'])
                     else: assert bb['v'] and bb['h'],(id_,'fecha de fin vacía')
                     # --- Empezás por
@@ -104,6 +115,21 @@ async def main():
                     assert 'Terminás todo' not in r['oldlines'] and 'Everything is paid' not in r['oldlines'],(id_,r['oldlines'])
                     assert r['hint']==t['cambio'],(id_,r['hint'])
                     assert r['btn']['b']<=3000 and r['btn']['r']<=r['vw'],(id_,'botón')
+        # --- p21 B: con cada uno de los 12 plazos la fecha corta cabe en un renglón y las dos cajas quedan iguales por dentro (a 320 la fecha larga se partía)
+        for k in range(1,13):
+            for lang in ('es','en'):
+                for w in (390,360,320):
+                    d={'id':'f1','onb':False,'name':'Banco','type':'loan','balance':30000*k,'apr':0,'min':30000,'due':5,'ins':0}
+                    r=await paso5(b,[d],lang,'light',w,30000); n+=1; id_=('plazo',k,lang,w)
+                    a,bb=r['stats']
+                    assert bb['v']==corta(lang,k),(id_,bb['v'],corta(lang,k))
+                    assert a['ln']==[1,1,1] and bb['ln']==[1,1,1],(id_,'renglones',a['ln'],bb['ln'])
+                    assert eq(a['hueco'],bb['hueco'],1.0) and eq(a['vr']['t'],bb['vr']['t']) and eq(a['hr']['t'],bb['hr']['t']),(id_,'por dentro')
+        # --- p21 B: un monto de 8 cifras no se parte a media cifra a 320
+        gran={'id':'g1','onb':False,'name':'Popular','type':'loan','balance':250000000,'apr':22,'min':4500000,'due':20,'ins':0}
+        for lang in ('es','en'):
+            r=await paso5(b,[gran],lang,'light',320,12345678); n+=1; a=r['stats'][0]
+            assert a['v']=='₡12,345,678' and a['ln'][1]==1 and a['vr']['r']<=a['r']['r']+0.5,(lang,'monto de 8 cifras',a['v'],a['ln'],a['vr'],a['r'])
         await b.close()
     print('OK v7602test',n,'combinaciones')
 asyncio.run(main())
