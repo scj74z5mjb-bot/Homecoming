@@ -236,7 +236,69 @@ async def p12(nueva):
     return R
 
 
-CASOS = [('p08', p08), ('p16', p16), ('p13', p13), ('p11', p11), ('p12', p12)]
+# ---------------------------------------------------------------- p15 · W22: la barra del ahorro de emergencia no se reinicia
+MUESTREO = """()=>{window.__bar=[];window.__t0=performance.now();(function l(){const i=document.querySelector('.fundbar i');if(i){const p=i.parentElement.getBoundingClientRect().width||1;
+  __bar.push([Math.round(performance.now()-__t0),Math.round(i.getBoundingClientRect().width/p*1000)/10]);}requestAnimationFrame(l)})()}"""
+P15_DEUDAS = [deuda('a', 'Tarjeta', 'card', 300000, 55000, 5, apr=36), deuda('b', 'Prestamo', 'loan', 900000, 0, 20, apr=20)]
+
+
+async def p15_abrir(nueva, reducir=False):
+    ctx, pg, errs = await nueva(reloj=None, reducir=reducir)
+    await inyectar(pg, estado(P15_DEUDAS, fund={'balance': 150000, 'monthly': 20000}, essentials=400000, budget=100000))
+    await ir(pg, 'savings'); await esperar(pg, 1600)
+    await pg.evaluate(MUESTREO)
+    return ctx, pg, errs
+
+
+async def barra(pg, ms=1600):
+    """Espera `ms` y devuelve las muestras [ms, % de ancho de la barra] desde la última vez que se vaciaron."""
+    await esperar(pg, ms)
+    return await pg.evaluate("window.__bar.splice(0)")
+
+
+async def p15(nueva):
+    """Punto 15 (W22): tocar «Ya pagué», o cualquier cosa que no cambie el ahorro, no vuelve a animar la barra desde cero; la barra se mueve solo cuando cambia lo ahorrado, y desde
+    donde estaba. El caso en la app (hallado al buscarlo): en Tu plata, «Tus deudas» abre la hoja del mes con «Ya pagué»; al anotar el pago Tu plata se dibuja otra vez y la barra
+    del ahorro (12 % aquí) bajaba a 0 y volvía a subir. Se mide el ancho real de la barra cuadro por cuadro (rAF). Controles: llegar a Tu plata desde otra pestaña sigue animando desde 0."""
+    R = {}
+    # 1) el caso de Wilmer: Tu plata → Tus deudas → Ya pagué → Anotar el pago
+    ctx, pg, errs = await p15_abrir(nueva)
+    R['p15_reposo'] = (await barra(pg, 200))[-1][1]
+    await pg.click('#view [data-action=month]'); await esperar(pg, 700)
+    await pg.click('#payList [data-action=pay]'); await esperar(pg, 700)
+    await pg.evaluate("window.__bar.length=0")
+    await pg.click('[data-action=pay-confirm]'); m = await barra(pg, 1800)
+    R['p15_ya_pague_min'] = min(x[1] for x in m); R['p15_ya_pague_muestras'] = len(m)
+    R['ok_p15_ya_pague_no_reinicia'] = len(m) > 20 and R['p15_ya_pague_min'] >= R['p15_reposo'] - 0.5 and abs(m[-1][1] - R['p15_reposo']) < 0.5
+    R['errores_p15_ya_pague'] = errs; await ctx.close()
+    # 2) cualquier cosa que redibuja Tu plata sin cambiar el ahorro: el tema, y un redibujado de la pantalla (lo que hace llegar un cambio de otro teléfono)
+    ctx, pg, errs = await p15_abrir(nueva)
+    R['p15_reposo2'] = (await barra(pg, 200))[-1][1]
+    await pg.evaluate("S.theme='dark';save();applyTheme();render(true)"); m = await barra(pg, 1200)
+    R['ok_p15_tema_no_reinicia'] = len(m) > 10 and min(x[1] for x in m) >= R['p15_reposo2'] - 0.5
+    await pg.evaluate("render(true)"); m = await barra(pg, 1200)
+    R['ok_p15_redibujar_no_reinicia'] = len(m) > 10 and min(x[1] for x in m) >= R['p15_reposo2'] - 0.5
+    R['errores_p15_tema'] = errs; await ctx.close()
+    # 3) cuando sí cambia lo ahorrado: «Agregué» ₡50,000 (12 % → 16 %): se mueve desde donde estaba, no desde 0
+    ctx, pg, errs = await p15_abrir(nueva)
+    R['p15_reposo3'] = (await barra(pg, 200))[-1][1]
+    await pg.click('#view [data-action=fund][data-k=add]'); await esperar(pg, 600)
+    await pg.fill('#fAmt', '50000'); await pg.evaluate("window.__bar.length=0"); await pg.click('[data-action=fund-save]'); m = await barra(pg, 1800)
+    R['p15_agregue_min'] = min(x[1] for x in m); R['p15_agregue_final'] = m[-1][1]
+    R['p15_agregue_intermedios'] = sum(1 for x in m if R['p15_reposo3'] + 0.3 < x[1] < m[-1][1] - 0.3)   # sube de a poco (la transición de siempre), no salta
+    R['ok_p15_agregue_sube_desde_donde_estaba'] = len(m) > 20 and R['p15_agregue_min'] >= R['p15_reposo3'] - 0.5 and m[-1][1] > R['p15_reposo3'] + 2 and R['p15_agregue_intermedios'] >= 3
+    R['errores_p15_agregue'] = errs; await ctx.close()
+    # 4) control: llegar a Tu plata desde otra pestaña sigue animando desde 0 hasta su lugar
+    ctx, pg, errs = await p15_abrir(nueva)
+    await ir(pg, 'today'); await esperar(pg, 400); await pg.evaluate("window.__bar.length=0")
+    await ir(pg, 'savings'); m = await barra(pg, 1800)
+    R['p15_llegar_primer_cuadro'] = m[0][1] if m else None
+    R['ok_control_p15_llegar_anima_desde_cero'] = len(m) > 20 and m[0][1] < 1 and abs(m[-1][1] - R['p15_reposo']) < 0.5
+    R['errores_p15_llegar'] = errs; await ctx.close()
+    return R
+
+
+CASOS = [('p08', p08), ('p16', p16), ('p13', p13), ('p11', p11), ('p12', p12), ('p15', p15)]
 
 
 async def todo(nueva):
