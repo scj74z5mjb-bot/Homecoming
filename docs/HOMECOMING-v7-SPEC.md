@@ -1258,7 +1258,7 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
 
 17b. **¿Y si…? con compras a cuotas: dice lo que pasa al anotarlo** (p10 del kanban, Wilmer, 12 oct, 5:15–5:17 p. m.: «prefiero que diga lo que hace pero explicado sencillo en cajas»; leído como A, «que diga lo que pasa al anotarlo, como la v7.58», y Tablero lo lee igual, T015; informe `docs/investigacion/2026-10-12/cuotas-ysi/INFORME.md`, opción 1). Va en la v7.61; las cajitas celestes, en la v7.64.
    - P2 b (6l S 8) vale solo para lo de más de cada mes, que sigue libre con solo compras a cuotas.
-   - Un pago de una sola vez («Pongo un pago extra» en ¿Y si…?) va primero a las deudas que reciben lo de más, en su orden. Lo que sobra de ese pago va a las compras a cuotas, en el orden de `rank` (la de menor saldo primero), y les baja el saldo: quedan menos cuotas y la última llega antes, igual que al anotarlo con «Anotar un pago extra». Lo de más del mes no se suma a eso.
+   - Un pago de una sola vez («Pongo un pago extra» en ¿Y si…?) va primero a las deudas que reciben lo de más, en su orden. Lo que sobra de ese pago va a las compras a cuotas, en el orden de `rank` con los saldos de hoy (la de menor saldo primero), y les baja el saldo: quedan menos cuotas y la última llega antes, igual que al anotarlo con «Anotar un pago extra». Lo de más del mes no se suma a eso.
    - Las frases de ¿Y si…? recorren las deudas en ese mismo orden: con un préstamo al 0 % y compras a cuotas, primero el préstamo, después las cuotas.
    - «Gasto sorpresa» no cambia. No hay texto nuevo. `mathcheck.py` gana casos con un pago extra y compras a cuotas, que fallan con la v7.60.2.
 
