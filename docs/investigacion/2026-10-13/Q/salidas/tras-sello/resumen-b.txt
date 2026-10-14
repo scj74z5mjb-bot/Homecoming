@@ -1,0 +1,4 @@
+q-igual : OK
+q-igual --romper: OK
+q-humo : OK
+q-humo --romper: OK

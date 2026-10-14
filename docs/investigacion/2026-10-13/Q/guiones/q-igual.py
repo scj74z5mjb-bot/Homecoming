@@ -23,7 +23,7 @@ FRASE_DIA = ('Lo que te queda en el mes, repartido parejo entre los días de un 
 def sin_frase_dia(h):   # dis-o10-menos-texto A (13 oct): la hoja «Por día» de la Q ya no lleva la frase de arriba; se la quita solo a la O, y solo esa frase
     for f in FRASE_DIA: h = h.replace('<p class="body">' + f + '</p>', '')
     return h
-def sin_sello(h): return re.sub(r'<span class="pf-seal pf-seal-44"[^>]*>[^<]*</span>', '', re.sub(r'<div class="pf-seal pf-seal-72">[^<]*</div>', '', h))
+def sin_sello(h): return re.sub(r'<span class="pf-seal pf-seal-44"[^>]*>[^<]*</span>', '', re.sub(r'<div class="pf-seal pf-seal-72"[^>]*>[^<]*</div>', '', h))
 async def foto(b, app, clase, lang, tema, v=None, qs='', pagar=False, tabs=('today', 'debts', 'savings', 'progress')):
     ctx, pg = await abrir(b, app, 390, 844, tema, lang, v=v, modo='o', nav=False, demo='base', qs=qs)
     if clase: await pg.evaluate("document.body.classList.add('%s');render()" % clase)

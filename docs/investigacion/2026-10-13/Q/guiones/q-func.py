@@ -27,11 +27,15 @@ def con_src(nom, viejo, nuevo):
 # ======================================================================= PF1 C · la fila solo en Tu plata
 @ck('pf1c-fila-solo-en-tu-plata', 'sin', sab="PFV.e='b';render(true)")
 async def _(pg):
-    r = await ev(pg, "(()=>{const e=document.querySelector('#view .pf-entry'),b=e&&e.querySelector('.door');return e?{dl:b.querySelector('.dl').textContent,val:b.querySelector('.val').textContent,antes:e.nextElementSibling&&e.nextElementSibling.className,n:document.querySelectorAll('#view [data-action=pf-pro]').length}:null})()")
-    if not r or r['dl'] != 'Anotá lo que gastás' or r['val'] != 'PRO': return f'la fila de Tu plata: {r}'
+    r = await ev(pg, "(()=>{const e=document.querySelector('#view .pf-entry'),b=e&&e.querySelector('.door');return e?{dl:b.querySelector('.dl').textContent,val:((b.querySelector('.val')||{}).textContent||''),pro:(b.textContent.split('PRO').length-1),antes:e.nextElementSibling&&e.nextElementSibling.className,n:document.querySelectorAll('#view [data-action=pf-pro]').length}:null})()")
+    if not r or r['dl'] != 'Anotá lo que gastás' or r['val'] != '' or r['pro'] != 1: return f'la fila de Tu plata (sin el PRO: la etiqueta dice «PRO» una sola vez y no hay otro «PRO» a la derecha, Q4 A): {r}'
     if 'e1-endrow' not in (r['antes'] or '') or r['n'] != 1: return f'tiene que quedar justo antes de «¿Cómo funciona esta pantalla?» y una sola vez: {r}'
     t = await txt(pg, '#view .e1-endrow')
     if t != '¿Cómo funciona esta pantalla? ›': return f'lo que sigue: {t!r}'
+@ck('q4-pro-una-sola-vez-en-la-fila', 'sin', sab="(()=>{const o=window.pfPlataEntry;window.pfPlataEntry=function(){return o().replace('</button>','<span class=\\\"val\\\">PRO</span></button>')};render(true)})()")
+async def _(pg):
+    r = await ev(pg, "(()=>{const b=document.querySelector('#view .pf-entry .door');return b?{v:!!b.querySelector('.val'),pro:(b.textContent.split('PRO').length-1),t:b.textContent}:null})()")
+    if not r or r['v'] or r['pro'] != 1: return f'sin el PRO la fila tiene que decir «PRO» una sola vez (la etiqueta): {r}'
 @ck('pf1c-ajustes-sin-fila', 'sin', sab="PFV.e='a';render(true)")
 async def _(pg):
     malos = []
@@ -49,19 +53,65 @@ async def _(b, o):
         r = await ev(pg, "(()=>{const f=document.querySelector('#view .pf-entry .chev').getBoundingClientRect().right,m=Math.max(...[...document.querySelectorAll('#view .mini .chev')].map(x=>x.getBoundingClientRect().right));return [Math.round(f),Math.round(m),innerWidth]})()")
         if abs(r[0] - (W - 43)) > 1 or abs(r[0] - r[1]) > 1: malos.append((W, r))
     if malos: return f'la flechita de la fila no termina donde las de las cajitas (W−43; a 390, 347): {malos}'
-# ======================================================================= pf1b A · caja punteada del sello (arte por llegar)
-@ck('sello-caja-en-la-fila-44', 'sin', css='.pf-seal-44{width:40px!important}')
-async def _(pg):
-    r = await ev(pg, "(()=>{const s=document.querySelector('#view .pf-entry .pf-seal'),l=document.querySelector('#view .pf-entry .dl');if(!s)return null;const a=s.getBoundingClientRect(),c=getComputedStyle(s),d=l.getBoundingClientRect();return {w:a.width,h:a.height,izq:a.right<=d.left,borde:c.borderTopStyle,t:s.getAttribute('title'),ar:s.getAttribute('aria-hidden'),n:document.querySelectorAll('#view .pf-seal').length}})()")
-    if not r or [r['w'], r['h']] != [44, 44] or not r['izq'] or r['borde'] != 'dashed' or r['t'] != 'Sello PRO · arte por llegar' or r['n'] != 1: return f'la caja de la fila: {r}'
-@ck('sello-caja-en-la-hoja-72', 'sin', css='.pf-seal-72{margin:0!important}')
+# ======================================================================= pf1b A · la etiqueta «PRO» hecha en código (13 oct, 8:43 p. m. CR, Wilmer: «Si intenta la opción 1»)
+# Mide el color que se ve (lo que calcula el navegador), no el que dice el CSS: 44 × 44 a la izquierda de la fila, --apricot de fondo, --on-apricot de letra, contraste >= 4.5, letra >= 14 px, la palabra cabe sin cortarse, sin borde punteado ni imagen, y lo mismo de día y de noche, en español y en inglés.
+JS_ETIQ = """(sel)=>{const s=document.querySelector(sel);if(!s)return null;const a=s.getBoundingClientRect(),c=getComputedStyle(s),r=document.createElement('i');r.style.cssText='position:absolute;visibility:hidden;color:var(--apricot);background:var(--on-apricot)';document.body.appendChild(r);const g=getComputedStyle(r),ap=g.color,on=g.backgroundColor;r.remove();
+ const lum=x=>{const m=x.match(/[\\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*m[0]+.7152*m[1]+.0722*m[2]},cr=(p,q)=>{const x=lum(p),y=lum(q);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ return {w:Math.round(a.width*10)/10,h:Math.round(a.height*10)/10,bg:c.backgroundColor,col:c.color,ap:ap,on:on,cr:Math.round(cr(c.color,c.backgroundColor)*100)/100,fs:parseFloat(c.fontSize),t:s.textContent,borde:c.borderTopStyle,img:s.querySelectorAll('img,svg').length,cabe:s.scrollWidth<=s.clientWidth&&s.scrollHeight<=s.clientHeight,ah:s.getAttribute('aria-hidden'),n:document.querySelectorAll(sel).length,a:{l:a.left,r:a.right,t:a.top,b:a.bottom}}}"""
+def mal_etiq(r, px):
+    if not r: return 'no hay etiqueta'
+    m = []
+    if [r['w'], r['h']] != [px, px]: m.append(('tamaño', r['w'], r['h']))
+    if r['bg'] != r['ap'] or r['col'] != r['on']: m.append(('colores: tienen que ser --apricot y --on-apricot', r['bg'], r['col'], r['ap'], r['on']))
+    if r['cr'] < 4.5: m.append(('contraste', r['cr']))
+    if r['fs'] < (14 if px == 44 else 20): m.append(('letra', r['fs']))
+    if r['t'] != 'PRO': m.append(('texto', r['t']))
+    if r['borde'] != 'none' or r['img']: m.append(('punteada o con imagen', r['borde'], r['img']))
+    if not r['cabe']: m.append('la palabra no cabe (se corta)')
+    if r['ah'] != 'true': m.append('aria-hidden')
+    return m
+@ck('sello-etiqueta-en-la-fila-44', 'sin', css='.pf-seal-44{width:40px!important}')
 async def _(pg):
     malos = []
-    for modo in ('sin', 'pro'):
-        await ev(pg, "ppMode('%s');closeSheet(true);tab='savings';render();shPro()" % modo); await esp(pg, 800)
-        r = await ev(pg, "(()=>{const s=document.querySelector('#sheet .pf-seal'),a=s&&s.getBoundingClientRect(),h=document.querySelector('#sheet h3').getBoundingClientRect(),sh=document.getElementById('sheet').getBoundingClientRect();return s?{w:a.width,h:a.height,c:Math.round((a.left+a.right)/2),sc:Math.round((sh.left+sh.right)/2),arriba:a.bottom<=h.top,borde:getComputedStyle(s).borderTopStyle,t:s.textContent,n:document.querySelectorAll('#sheet .pf-seal').length}:null})()")
-        if not r or [r['w'], r['h']] != [72, 72] or abs(r['c'] - r['sc']) > 1 or not r['arriba'] or r['borde'] != 'dashed' or r['t'] != 'Sello PRO · arte por llegar' or r['n'] != 1: malos.append((modo, r))
-    if malos: return f'la caja de la hoja: {malos}'
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % (tema, lang)); await esp(pg, 700)
+            r = await ev(pg, "(()=>{const f=%s;const x=f('#view .pf-entry .pf-seal'),l=document.querySelector('#view .pf-entry .dl').getBoundingClientRect();if(x)x.izq=x.a.r<=l.left;return x})()" % JS_ETIQ)
+            m = mal_etiq(r, 44)
+            if r and not r.get('izq'): m = (m or []) + ['no está a la izquierda del texto']
+            if r and r['n'] != 1: m = (m or []) + [('hay %d etiquetas en la pantalla' % r['n'])]
+            if m: malos.append((tema, lang, m))
+    if malos: return f'la etiqueta de la fila: {malos}'
+@ck('sello-etiqueta-en-la-hoja-72', 'sin', css='.pf-seal-72{margin:0!important}')
+async def _(pg):
+    malos = []
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            for modo in ('sin', 'pro'):
+                await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();ppMode('%s');closeSheet(true);tab='savings';render();shPro()" % (tema, lang, modo)); await esp(pg, 800)
+                r = await ev(pg, "(()=>{const f=%s;const x=f('#sheet .pf-seal'),h=document.querySelector('#sheet h3').getBoundingClientRect(),sh=document.getElementById('sheet').getBoundingClientRect();if(x){x.c=Math.round((x.a.l+x.a.r)/2);x.sc=Math.round((sh.left+sh.right)/2);x.arriba=x.a.b<=h.top}return x})()" % JS_ETIQ)
+                m = mal_etiq(r, 72)
+                if r and (abs(r['c'] - r['sc']) > 1 or not r['arriba']): m = (m or []) + ['no está centrada arriba del título']
+                if r and r['n'] != 1: m = (m or []) + [('hay %d etiquetas' % r['n'])]
+                if m: malos.append((tema, lang, modo, m))
+    if malos: return f'la etiqueta de la hoja: {malos}'
+@ck('sello-etiqueta-se-lee-en-pixeles', 'sin', css='.pf-seal-44{color:var(--accent-soft)!important}', multi=True)
+async def _(b, o):
+    # lo que se ve de verdad: foto de la etiqueta a 2x (la de la prueba; el iPhone es 3x y no se probó) y se cuentan los píxeles de tinta (la letra) dentro de ella y que el resto sea albaricoque. Solo Chromium: no comprobado en iPhone
+    import io
+    from PIL import Image
+    malos = []
+    for tema in ('light', 'dark'):
+        ctx, pg = await o(); await ev(pg, "S.theme='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % tema); await esp(pg, 700)
+        el = await pg.query_selector('#view .pf-entry .pf-seal'); png = await el.screenshot()
+        im = Image.open(io.BytesIO(png)).convert('RGB'); W, H = im.size
+        ink = (0x25, 0x2B, 0x3A); ap = (0xF1, 0xB3, 0x8C)
+        d = lambda p, q: sum(abs(p[k] - q[k]) for k in range(3))
+        px = list(im.get_flattened_data()) if hasattr(im, 'get_flattened_data') else list(im.getdata()); n = len(px); tinta = sum(1 for p in px if d(p, ink) < 60); alb = sum(1 for p in px if d(p, ap) < 40)
+        # la letra: tinta dentro del cuadro sin el aro (2 px de aro a 2x = 4 px)
+        a = 8; dentro = [im.getpixel((x, y)) for y in range(a, H - a) for x in range(a, W - a)]; letra = sum(1 for p in dentro if d(p, ink) < 60)
+        if W < 80 or letra < 0.08 * len(dentro) or alb < 0.45 * n: malos.append((tema, (W, H), 'tinta de la letra %.2f' % (letra / len(dentro)), 'albaricoque %.2f' % (alb / n)))
+    if malos: return f'la etiqueta a 2x no se ve como «PRO» en tinta sobre albaricoque: {malos}'
 @ck('sello-solo-dos-lugares-y-un-solo-codigo', 'pro', sab="(()=>{const o=window.vToday;window.vToday=function(){return o()+pfSeal(44)};render(true)})()")
 async def _(pg):
     malos = []
@@ -96,7 +146,7 @@ async def _(pg):
 async def _(pg):
     await pg.click('#view .pf-entry [data-action=pf-pro]'); await esp(pg, 600); await pg.click('#sheet [data-action=pp-see]'); await esp(pg, 900)
     on = await ev(pg, "document.body.classList.contains('pp-on')&&tab==='savings'")
-    r = await ev(pg, "(()=>{const b=document.querySelector('#view .pf-entry .door');return [b.querySelector('.dl').textContent,b.querySelector('.val').textContent]})()")
+    r = await ev(pg, "(()=>{const b=document.querySelector('#view .pf-entry .door');return [b.querySelector('.dl').textContent,((b.querySelector('.val')||{}).textContent||'')]})()")
     if not on or r != ['Presupuesto PRO', 'Activo']: return f'después de «Activar el PRO»: pp-on {on}, fila {r}'
     await ajustes(pg); a = await ev(pg, "document.querySelectorAll('#view [data-action=pf-pro]').length")
     if a: return f'Ajustes con el PRO tiene fila: {a}'
@@ -113,7 +163,7 @@ async def _(pg):
 @ck('pf1c-puerta-11b-abre-la-misma-hoja', 'sin', sab="PFV.e='p'")
 async def _(pg):
     await ev(pg, "shEss()"); await esp(pg, 600); await pg.click('#sheet [data-action=pp-offer]'); await esp(pg, 600); h = await hoja(pg)
-    if not h or 'Activar el PRO' not in h or 'Sello PRO' not in h: return f'la puerta de «Lo básico» no abre la misma hoja: {h!r}'
+    if not h or 'Activar el PRO' not in h or not h.startswith('PRO Presupuesto PRO'): return f'la puerta de «Lo básico» no abre la misma hoja: {h!r}'
 @ck('pf1c-la-o-sin-nada', 'o', sab="pfShown=()=>true;render(true)")
 async def _(pg):
     p = await ev(pg, "!!document.querySelector('#view [data-action=pf-pro]')"); await ajustes(pg); a = await ev(pg, "!!document.querySelector('#view [data-action=pf-pro]')")
@@ -412,11 +462,11 @@ async def _(b, o):
         if pasos < 2 or fin >= 0: malos.append((tb, 'pasos', pasos, 'tourI', fin))
     if malos: return f'el recorrido: {malos}'
 # ======================================================================= diccionario y código
-@ck('diccionario-paridad-es-en', 'pro', sab="delete I18N.en.pf_seal_alt")
+@ck('diccionario-paridad-es-en', 'pro', sab="delete I18N.en.pf_tag")
 async def _(pg):
     r = await ev(pg, """()=>{const E=I18N.es,N=I18N.en,ke=Object.keys(E),kn=Object.keys(N),ph=s=>(String(s).match(/\\{\\w+\\}/g)||[]).sort().join();
       return {ne:ke.length,nn:kn.length,solo:ke.filter(k=>!(k in N)).concat(kn.filter(k=>!(k in E))),mal:ke.filter(k=>k in N&&ph(E[k])!==ph(N[k])),vacias:ke.filter(k=>/^(pf_|ing_|pay_int_)/.test(k)&&(!String(E[k]).trim()||!String(N[k]||'').trim())),pf:ke.filter(k=>/^pf_/.test(k)).length,ing:ke.filter(k=>/^ing_/.test(k)).length}}""")
-    if r['solo'] or r['mal'] or r['ne'] != r['nn'] or r['vacias'] or r['pf'] != 33 or r['ing'] != 10: return f'diccionario: {r}'
+    if r['solo'] or r['mal'] or r['ne'] != r['nn'] or r['vacias'] or r['pf'] != 32 or r['ing'] != 10: return f'diccionario: {r}'
 SRC_OA = open(f'{SP}/maq-OA/index.sinwebp.html', encoding='utf-8').read(); SRC_PF = open(f'{SP}/maq-PF/index.sinwebp.html', encoding='utf-8').read()
 def codigo(src):
     if '(?' + '<' in src: return 'trae un lookbehind'

@@ -1,0 +1,2 @@
+romper: False | variantes: 2 | comparaciones (variante × datos): 44 | distintas: 0 | errores de consola: ninguno
+OK

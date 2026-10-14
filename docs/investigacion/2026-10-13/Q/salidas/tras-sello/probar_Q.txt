@@ -1,0 +1,94 @@
+OK    título «Homecoming maqueta Q» y ningún «maqueta O», «P», «N» ni «M» 
+OK    la barra dice «Maqueta Q · PRO · no es tu app» 
+OK    misma llave de datos que M y N (homecoming.v7.maqM) y ninguna del prototipo (homecoming.v7.proto) 
+OK    sin manifiesto, sin service worker activo, sin <html>/<head>/<body class> 
+OK    sin «lookbehind» (lookbehind) 
+OK    sin nombres de modelos de IA ni xlsx en el texto publicado 
+OK    el panel ofrece «Ejemplo del PRO», «Cargar datos de ejemplo», «Ejemplo que no alcanza», el PRO en tres (Con el PRO · Sin el PRO · La O, tal cual) y «Quincena como fila» 
+OK    la carpeta tiene solo index.html, stk e icons 
+OK    320-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    320-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    320-light panel abierto dentro de la pantalla y sin desborde 
+OK    320-light botones >= 44 x 44 
+OK    320-light letra >= 14 px en barra y panel 
+OK    320-light sin errores de consola 
+OK    320-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    320-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    320-dark panel abierto dentro de la pantalla y sin desborde 
+OK    320-dark botones >= 44 x 44 
+OK    320-dark letra >= 14 px en barra y panel 
+OK    320-dark sin errores de consola 
+OK    360-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    360-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    360-light panel abierto dentro de la pantalla y sin desborde 
+OK    360-light botones >= 44 x 44 
+OK    360-light letra >= 14 px en barra y panel 
+OK    360-light sin errores de consola 
+OK    360-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    360-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    360-dark panel abierto dentro de la pantalla y sin desborde 
+OK    360-dark botones >= 44 x 44 
+OK    360-dark letra >= 14 px en barra y panel 
+OK    360-dark sin errores de consola 
+OK    384-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    384-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    384-light panel abierto dentro de la pantalla y sin desborde 
+OK    384-light botones >= 44 x 44 
+OK    384-light letra >= 14 px en barra y panel 
+OK    384-light sin errores de consola 
+OK    384-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    384-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    384-dark panel abierto dentro de la pantalla y sin desborde 
+OK    384-dark botones >= 44 x 44 
+OK    384-dark letra >= 14 px en barra y panel 
+OK    384-dark sin errores de consola 
+OK    390-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    390-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    390-light panel abierto dentro de la pantalla y sin desborde 
+OK    390-light botones >= 44 x 44 
+OK    390-light letra >= 14 px en barra y panel 
+OK    390-light sin errores de consola 
+OK    390-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    390-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    390-dark panel abierto dentro de la pantalla y sin desborde 
+OK    390-dark botones >= 44 x 44 
+OK    390-dark letra >= 14 px en barra y panel 
+OK    390-dark sin errores de consola 
+OK    414-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    414-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    414-light panel abierto dentro de la pantalla y sin desborde 
+OK    414-light botones >= 44 x 44 
+OK    414-light letra >= 14 px en barra y panel 
+OK    414-light sin errores de consola 
+OK    414-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    414-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+OK    414-dark panel abierto dentro de la pantalla y sin desborde 
+OK    414-dark botones >= 44 x 44 
+OK    414-dark letra >= 14 px en barra y panel 
+OK    414-dark sin errores de consola 
+OK    light arranca SIN el PRO: Tu plata trae la fila «Anotá lo que gastás» al final y nada de la quincena 
+OK    light la fila abre la hoja del PRO con la etiqueta «PRO» y «Activar el PRO» · «Ahora no» 
+OK    light «Activar el PRO» lo prende (el panel lo marca; nada se cobra) y la fila dice «Activo» 
+OK    light «Ejemplo del PRO»: las dos cajitas de la quincena dentro de «Tu mes», la línea de la semana y sin «¿Sabías que…?» en Tu plata 
+OK    light tocar una cajita abre el detalle de la quincena 
+OK    light «Quincena como fila» muestra la fila de PF4 B (y no las cajitas) y queda marcado 
+OK    light otra vez, vuelve a las cajitas 
+OK    light «Ejemplo que no alcanza» carga 
+OK    light sin errores de consola 
+OK    dark arranca SIN el PRO: Tu plata trae la fila «Anotá lo que gastás» al final y nada de la quincena 
+OK    dark la fila abre la hoja del PRO con la etiqueta «PRO» y «Activar el PRO» · «Ahora no» 
+OK    dark «Activar el PRO» lo prende (el panel lo marca; nada se cobra) y la fila dice «Activo» 
+OK    dark «Ejemplo del PRO»: las dos cajitas de la quincena dentro de «Tu mes», la línea de la semana y sin «¿Sabías que…?» en Tu plata 
+OK    dark tocar una cajita abre el detalle de la quincena 
+OK    dark «Quincena como fila» muestra la fila de PF4 B (y no las cajitas) y queda marcado 
+OK    dark otra vez, vuelve a las cajitas 
+OK    dark «Ejemplo que no alcanza» carga 
+OK    dark sin errores de consola 
+OK    light con «?q=fila» en la dirección: la fila de entrada y el botón marcado 
+OK    dark con «?q=fila» en la dirección: la fila de entrada y el botón marcado 
+OK    en un marco con sandbox (allow-same-origin): carga y la barra funciona 
+OK    en el marco: «Ejemplo que no alcanza» carga el ejemplo 
+OK    pesa menos de 16 MB (index.html + stk + icons) 
+   peso {'index.html': 5615211, 'stk': 673516, 'icons': 38713} total 6327440 bytes = 6.03 MiB
+
+TOTAL 91 comprobaciones, 91 pasan, 0 fallan

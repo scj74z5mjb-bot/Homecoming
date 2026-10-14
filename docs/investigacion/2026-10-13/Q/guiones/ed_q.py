@@ -28,12 +28,12 @@ rep("rows.push(pfQRow());}else if(PFV.q==='b'&&T==='p')rows.push(pfQRow());",
 # 3 · pf4b B: el consejo, siempre, al final de Hoy, arriba de «¿Cómo funciona esta pantalla?». Después de «Ya pagué» queda la tarjeta con la taza de siempre (es el mismo consejo del día: no se repite)
 rep("(tipOfDay())}</section>`:''}\n  ${tourRow('today')}", "(tipOfDay())}</section>`:moneyTip()}\n  ${tourRow('today')}")  # (un comentario de JS dentro de la plantilla se ve en pantalla: el comentario va en el bloque de PF)
 
-# 4 · pf1b A: caja punteada del tamaño del sello (arte por llegar, regla 8): 44 × 44 en la fila de Tu plata y 72 × 72 arriba de la hoja del PRO. UN solo lugar para cambiarla por la imagen
+# 4 · pf1b A (cambiado 13 oct, 8:43 p. m. CR, Wilmer: «Si intenta la opción 1»; el sello de ChatGPT salió como etiqueta de oferta): el sello «PRO» es una etiqueta hecha en código, sin imagen: rectángulo redondeado --apricot con la letra --on-apricot y un aro de tinta; 44 × 44 en la fila de Tu plata y 72 × 72 arriba de la hoja del PRO. UN solo lugar: pfSeal. Q4 (Wil, 13 oct, 10:44 a. m., «A»): con la etiqueta a la izquierda, el «PRO» de la derecha sobra: sin el PRO la fila ya no lleva valor; con el PRO sigue «Activo»
 rep("function pfPlataEntry(){return (PFV.e==='a'||PFV.e==='c')&&pfShown()?`<div class=\"doors pf-entry\">${door('pf-pro',ppOn()?t('pp_off_t'):t('pf_row'),'','',ppOn()?t('pf_active'):t('pf_tag'))}</div>`:'';}",
-    "/* Q · pf1b A · EL SELLO «PRO» DORADO LO DIBUJA EL MODELO DE IMAGEN, no el código (regla 8). Mientras no llegue, una caja punteada del tamaño del sello: 44 × 44 en la fila de Tu plata y 72 × 72 arriba de la hoja del PRO.\n"
-    "   ESTE ES EL ÚNICO LUGAR donde se cambia la caja por la imagen cuando llegue: que pfSeal devuelva el <img> (alt = t('pf_tag')) con la clase pf-seal-44 o pf-seal-72. El dorado queda solo en ese dibujo (ni botones ni tokens) */\n"
-    "function pfSeal(px){return px===44?`<span class=\"pf-seal pf-seal-44\" aria-hidden=\"true\" title=\"${t('pf_seal_alt')}\">${t('pf_tag')}</span>`:`<div class=\"pf-seal pf-seal-72\">${t('pf_seal_alt')}</div>`;}\n"
-    "function pfPlataEntry(){return (PFV.e==='a'||PFV.e==='c')&&pfShown()?`<div class=\"doors pf-entry\">${door('pf-pro',ppOn()?t('pp_off_t'):t('pf_row'),'','',ppOn()?t('pf_active'):t('pf_tag')).replace('<span class=\"dl\">',pfSeal(44)+'<span class=\"dl\">')}</div>`:'';}")
+    "/* Q · pf1b A · EL SELLO «PRO» ES UNA ETIQUETA HECHA EN CÓDIGO (Wilmer, 13 oct, 8:43 p. m. CR: «Si intenta la opción 1»; el sello de imagen salió como etiqueta de oferta y se descartó). Sin imagen. 44 × 44 en la fila de Tu plata y 72 × 72 arriba de la hoja del PRO.\n"
+    "   ESTE ES EL ÚNICO LUGAR donde se dibuja: colores de la app (--apricot y --on-apricot, que ya existen), la letra es t('pf_tag') y va aria-hidden porque la fila y la hoja ya lo dicen con texto. Sin dorado, sin <img> */\n"
+    "function pfSeal(px){return px===44?`<span class=\"pf-seal pf-seal-44\" aria-hidden=\"true\">${t('pf_tag')}</span>`:`<div class=\"pf-seal pf-seal-72\" aria-hidden=\"true\">${t('pf_tag')}</div>`;}\n"
+    "function pfPlataEntry(){return (PFV.e==='a'||PFV.e==='c')&&pfShown()?`<div class=\"doors pf-entry\">${door('pf-pro',ppOn()?t('pp_off_t'):t('pf_row'),'','',ppOn()?t('pf_active'):'').replace('<span class=\"dl\">',pfSeal(44)+'<span class=\"dl\">')}</div>`:'';}")
 rep("function shPro(){const on=ppOn();openSheet(`<h3>${t('pp_off_t')}</h3>", "function shPro(){const on=ppOn();openSheet(`${pfSeal(72)}<h3>${t('pp_off_t')}</h3>")
 
 # 5 · pf2c-b A: cada gasto guarda de dónde vino (no se muestra): 'pegado' al pegar, 'ejemplo' en el ejemplo del PRO
@@ -65,9 +65,7 @@ rep("function ingDirty(){return ['sSal','sPay','sAgui','sEsc'].some(i=>edited(i)
 rep("function ingSave(){if(edited('sPay'))", "function ingSave(){if(ppOn()&&!ppQOk())return; /* Q · la quincena del PRO (9b), como en setSave('sal') */if(edited('sPay'))")
 rep("S.escolar=Math.max(0,num('sEsc'))||0;\n  save();ingEdit=false;shIng();render(true);}", "S.escolar=Math.max(0,num('sEsc'))||0;if(ppOn())ppQSave();\n  save();ingEdit=false;shIng();render(true);}")
 
-# 9 · textos: una clave nueva, la de la caja del sello (la frase la pidió el brief; el inglés es mío, por aprobar)
-rep("pf_q_left_amt:\"queda {amount}\"", "pf_q_left_amt:\"queda {amount}\", pf_seal_alt:\"Sello PRO · arte por llegar\"")
-rep("pf_q_left_amt:\"{amount} left\"", "pf_q_left_amt:\"{amount} left\", pf_seal_alt:\"PRO seal · art coming\"")
+# 9 · textos: ninguno nuevo (la etiqueta usa pf_tag, «PRO» en los dos idiomas); la clave pf_seal_alt de la caja punteada ya no existe
 
 # 9b · dis-q-consejo A (Wil, 13 oct, 10:42 a. m., kanban): el consejo «¿Sabías que…?» sale de Tu plata también sin el PRO (queda solo al final de Hoy); «La O, tal cual» (sin clase en <body>) no cambia
 rep("function pfNoTip(){return pfT()!=='p';}",
@@ -81,10 +79,10 @@ rep(" px_day_sheet:\"What you have left this month, split evenly over the days f
 # 10 · CSS (solo tokens que ya existen; :root no cambia)
 rep("#view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarjeta, la flechita termina en 347 (a 390) */",
     "#view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarjeta, la flechita termina en 347 (a 390) */\n"
-    "/* Q · caja del sello PRO (arte por llegar): punteada, del tamaño del sello. 44 × 44 a la izquierda de la fila de Tu plata y 72 × 72, centrada, arriba de la hoja del PRO */\n"
-    ".pf-seal{flex:none;box-sizing:border-box;display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-weight:700;overflow:hidden}\n"
-    ".pf-seal-44{width:44px;height:44px;font-size:var(--t-rotulo);line-height:1}\n"
-    ".pf-seal-72{width:72px;height:72px;margin:0 auto 10px;padding:2px;font-size:var(--t-rotulo);line-height:1.05;overflow-wrap:anywhere}\n"
+    "/* Q · etiqueta «PRO» hecha en código (pf1b A, 13 oct): rectángulo redondeado --apricot con la letra --on-apricot y un aro de tinta por dentro; 44 × 44 a la izquierda de la fila de Tu plata y 72 × 72, centrada, arriba de la hoja del PRO. Solo tokens que ya existen */\n"
+    ".pf-seal{flex:none;box-sizing:border-box;display:grid;place-items:center;background:var(--apricot);color:var(--on-apricot);box-shadow:inset 0 0 0 2px var(--on-apricot);border-radius:12px;font-weight:800;letter-spacing:.02em;line-height:1;text-align:center;overflow:hidden}\n"
+    ".pf-seal-44{width:44px;height:44px;font-size:.9375rem}\n"
+    ".pf-seal-72{width:72px;height:72px;margin:0 auto 10px;border-radius:18px;font-size:1.5rem}\n"
     ".pf-qm{margin:12px 0 0}.pf-qm .pf-qeb{margin-top:0}\n"
     "/* las dos cajitas dentro de la tarjeta «Tu mes»: como las del ahorro dentro de su tarjeta (.px-fduo), con fondo y borde para que se vean */\n"
     "#view[data-tab=\"savings\"] .pf-qm .e1-duo>.card{border-color:var(--hair);background:var(--ink);padding:12px 8px 12px 10px}.pf-qm .e1-duo>.card .chev{top:10px;right:8px}.pf-qm .mini .eyebrow{padding-right:14px}\n"

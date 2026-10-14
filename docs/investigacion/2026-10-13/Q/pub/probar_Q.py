@@ -59,7 +59,7 @@ def parte_q(b, url):
         chk(f'{tema} arranca SIN el PRO: Tu plata trae la fila «Anotá lo que gastás» al final y nada de la quincena', 'pp-door' in r['cls'] and 'pp-on' not in r['cls'] and r['fila'] == 'Anotá lo que gastás' and 'e1-endrow' in r['antes'] and not r['quin'], r)
         pg.click('#view .pf-entry [data-action=pf-pro]'); pg.wait_for_timeout(700)
         h = pg.evaluate("({t:document.querySelector('#sheet h3').textContent,seal:(document.querySelector('#sheet .pf-seal')||{}).textContent,b:[...document.querySelectorAll('#sheet .pp-pair .btn')].map(x=>x.textContent)})")
-        chk(f'{tema} la fila abre la hoja del PRO con la caja del sello y «Activar el PRO» · «Ahora no»', h == {'t': 'Presupuesto PRO', 'seal': 'Sello PRO · arte por llegar', 'b': ['Activar el PRO', 'Ahora no']}, h)
+        chk(f'{tema} la fila abre la hoja del PRO con la etiqueta «PRO» y «Activar el PRO» · «Ahora no»', h == {'t': 'Presupuesto PRO', 'seal': 'PRO', 'b': ['Activar el PRO', 'Ahora no']}, h)
         pg.click('#sheet [data-action=pp-see]'); pg.wait_for_timeout(900)
         r = pg.evaluate("({pro:document.body.classList.contains('pp-on'),checked:document.querySelector('#mqPanel [data-pro][aria-checked=true]').dataset.pro,fila:(document.querySelector('#view .pf-entry .val')||{}).textContent})")
         chk(f'{tema} «Activar el PRO» lo prende (el panel lo marca; nada se cobra) y la fila dice «Activo»', r == {'pro': True, 'checked': 'pro', 'fila': 'Activo'}, r)
