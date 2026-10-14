@@ -1293,6 +1293,12 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
 2. **Rediseño con cajitas del paso 5:** Wilmer quiere probarlo. Sin decidir cómo se ve: se hacen opciones con fotos en una tarjeta del kanban antes de tocar el código. Las filas de «Tus pagos / Lo de más / Al mes, en total» son hoy líneas sueltas; las filas de «Este mes pagás» ya son una caja.
 3. **La v7.60.1 ya está en `beta-prueba`** (1576971, 04:16:18 UTC): se subió leyendo mal su «dale» del chat; su D llegó 20 s después (registro 7b de ESTADO). La línea de «Faltan de anotar» no choca con el rediseño: es una frase que se puede mover a una cajita.
 
+**Decidido el 13 oct (noche), tarjeta `app-p19-cajitas-paso5`: A, con nota** (Wilmer, kanban, 04:43:16 UTC del 14 oct = 10:43 p. m. hora de Costa Rica del 13): «La A pero quiero ver si se puede hacer mas modular con mas cajitas y menos texto, como hemos hecho con otras partes del app.»
+1. **Se quita la balanza del paso 5** (ya decidido por la D de p18 y por su pedido del 2 oct). **Cajitas blancas**, no celestes (A).
+2. **Sin decidir:** cuántas cajitas y qué texto se va. Wilmer quiere verlo; se prepara otra ronda con fotos en una tarjeta nueva. Cualquier frase nueva o más corta va al diccionario en español y en inglés y la aprueba él antes de construir (regla 7; «siempre me inclino a la menor cantidad de palabras»).
+3. **Nada se construye ni se sube hasta su letra en esa tarjeta.** La v7.60.1 sigue en `beta-prueba` (1576971).
+4. **Fechas (Wilmer, 14 oct, 04:43 UTC, para el coordinador):** «aunque sea nuestra meta blanda, uno entiende que hay atrasos, a seguir sin pensar tanto en esa fecha es una realidad». El 31 oct no se persigue; la cuenta de la fecha (`docs/investigacion/2026-10-14/la-fecha/`) queda como referencia.
+
 ### U. Para la beta: los cinco puntos de T7 y las horas (decidido por Wilmer, 6 oct)
 
 **Renumeración (Wilmer, 12 oct: «A», orden de `docs/investigacion/2026-10-12/orden-de-versiones.md`):** donde esta sección dice v7.61 (U3, U1 y el interruptor del respaldo) ahora es **v7.62**; v7.62 (U5) es **v7.67**; v7.63 (U6) es **v7.69**; v7.64 (U4) es **v7.74**. La tabla de «Orden de construcción» manda.
