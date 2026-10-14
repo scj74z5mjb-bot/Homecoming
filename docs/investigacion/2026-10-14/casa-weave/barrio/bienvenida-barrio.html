@@ -1,6 +1,6 @@
 <title>Bienvenida con el barrio</title>
 <style>
-/* Maqueta de prueba, 14 oct. Colores: tokens de la app (claro y oscuro). Arte: escena de calle hecha con un modelo de imagen; el código solo la coloca y la mueve. */
+/* Maqueta de prueba, 14 oct. Colores: los de la app (claro y oscuro) y el de la calle del arte (--calle: la fila de abajo de la escena). Arte: escena de calle hecha con un modelo de imagen; el código solo la coloca y la mueve. */
 :root{--calle:#C7DFF7;--tinta:#252B3A;--suave:#34405C;--cta:#304DB5;--on-cta:#F6F1E7;--acento:#304DB5;--pastilla:rgba(246,241,231,.82);
   --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
   --alto:max(min(480px,calc(100dvh - 330px)),calc(100vw*.7463));--ancho:calc(var(--alto)*1.3397)}
@@ -20,32 +20,33 @@ body{margin:0;background:var(--calle);color:var(--tinta);font-family:var(--ui);o
 @keyframes respira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.004,1.022)}}
 .brillo{left:0;top:0;width:100%;height:auto;mix-blend-mode:screen;opacity:0}
 .estrellas.a{animation:titila 5s ease-in-out infinite alternate}
-.estrellas.b{animation:titila 7.3s ease-in-out -2s infinite alternate;transform:translate(.15%,.1%)}
+.estrellas.b{animation:titila 7.3s ease-in-out -2s infinite alternate}
 @keyframes titila{from{opacity:.15}to{opacity:.95}}
 .ventanas{animation:calor 6s ease-in-out infinite alternate}
-@keyframes calor{from{opacity:.05}to{opacity:.55}}
+@keyframes calor{from{opacity:.05}to{opacity:.35}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .noche{opacity:1}:root:not([data-theme="light"]) .dia{opacity:0}}
 :root[data-theme="dark"] .noche{opacity:1}:root[data-theme="dark"] .dia{opacity:0}
-.texto{position:absolute;left:0;right:0;top:var(--alto);bottom:0;box-sizing:border-box;padding:6px 24px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;gap:8px;max-width:520px;margin:0 auto;overflow-y:auto}
+.texto{position:absolute;left:0;right:0;top:var(--alto);bottom:0;box-sizing:border-box;padding:6px 24px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto;overflow-y:auto}
+.texto>:first-child{margin-top:auto}.texto>:last-child{margin-bottom:auto}
 .eyebrow{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acento);font-weight:700}
 h1{font-family:var(--serif);font-size:clamp(1.6rem,8vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
 .lead{margin:0;font-size:.9375rem;line-height:1.4;color:var(--suave)}
 .promesa{margin:0;font-size:.9375rem;font-weight:600}
 .texto>*{flex:none}
 .boton{margin-top:6px;height:52px;border:0;border-radius:14px;background:var(--cta);color:var(--on-cta);font:700 1rem var(--ui)}
-.enlace{background:none;border:0;color:var(--acento);font:600 .9375rem var(--ui);padding:8px;text-decoration:underline;text-underline-offset:3px}
+.enlace{background:none;border:0;color:var(--acento);font:600 .9375rem var(--ui);padding:8px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .priv{margin:0;font-size:.8125rem;color:var(--suave);text-align:center}
 .barra{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.barra button{pointer-events:auto;background:var(--pastilla);color:var(--tinta);border:1px solid color-mix(in srgb,var(--tinta) 25%,transparent);border-radius:999px;font:600 .8125rem var(--ui);padding:7px 12px}
+.barra button{pointer-events:auto;background:var(--pastilla);color:var(--tinta);border:1px solid color-mix(in srgb,var(--tinta) 25%,transparent);border-radius:999px;font:600 .8125rem var(--ui);padding:7px 14px;min-height:44px}
 button:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.camara,.perro,.brillo{animation:none}.camara{transform:translateX(calc((100vw - var(--ancho))/2))}.estrellas.a{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.camara,.perro,.brillo,.estrellas.a,.estrellas.b,.ventanas{animation:none}.camara{transform:translateX(calc((100vw - var(--ancho))/2))}.estrellas.a{opacity:.7}.estrellas.b{opacity:.4}.ventanas{opacity:.2}}
 </style>
 <div class="escena" id="escena">
   <div class="camara" aria-hidden="true">
     <div class="capa dia"><img class="fondo" src="escena-dia.webp" alt=""><img class="perro" src="perro-dia.png" alt=""></div>
-    <div class="capa noche"><img class="fondo" src="escena-noche.webp" alt=""><img class="perro n" src="perro-noche.png" alt=""><img class="brillo ventanas" src="ventanas-brillo.png" alt=""><img class="brillo estrellas a" src="estrellas-brillo.png" alt=""><img class="brillo estrellas b" src="estrellas-brillo.png" alt=""></div>
+    <div class="capa noche"><img class="fondo" src="escena-noche.webp" alt=""><img class="perro n" src="perro-noche.png" alt=""><img class="brillo ventanas" src="ventanas-brillo.png" alt=""><img class="brillo estrellas a" src="estrellas-a.png" alt=""><img class="brillo estrellas b" src="estrellas-b.png" alt=""></div>
   </div>
-  <div class="barra"><button type="button" id="tema" aria-pressed="false">Probar de noche</button><button type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">English</button></div>
+  <div class="barra"><button type="button" id="tema">Probar de noche</button><button type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">English</button></div>
   <main class="texto">
     <div class="eyebrow">Tu compañero financiero</div>
     <h1>Tu ritmo. Tu plan.</h1>
@@ -58,9 +59,9 @@ button:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
 </div>
 <script>
 (function(){
-  var r=document.documentElement,b=document.getElementById('tema');
+  var r=document.documentElement,b=document.getElementById('tema');r.lang='es';
   function oscuro(){var t=r.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches}
-  function pon(){var o=oscuro();b.textContent=o?'Probar de día':'Probar de noche';b.setAttribute('aria-pressed',o?'true':'false')}
+  function pon(){var o=oscuro();b.textContent=o?'Probar de día':'Probar de noche'}
   b.addEventListener('click',function(){r.setAttribute('data-theme',oscuro()?'light':'dark');pon()});
   pon();
 })();
