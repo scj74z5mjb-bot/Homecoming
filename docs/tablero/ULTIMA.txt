@@ -1,8 +1,8 @@
-# Último commit visto de cada rama (lo pone al día cada noche). 2026-10-12 21:47
-claude/dreamy-faraday-wt46rh b43da60
-claude/investigacion-finerd 6d0f483
-claude/tablero 17664d9
-beta-prueba d525276
+# Último commit visto de cada rama (lo pone al día cada noche). 2026-10-13 21:47
+claude/dreamy-faraday-wt46rh 4b078b8
+claude/investigacion-finerd 0818010
+claude/tablero ad08880
+beta-prueba f9e0c2d
 proto/anillo fbb7d2e
 proto/l-cambiar 10ded26
 proto/r-tumes 65c65bb
@@ -13,4 +13,5 @@ proto/union 2267834
 proto/v756 ff48a15
 proto/v758 15b76bc
 proto/v759 46f5f1d
-proto/v760 de7990f
+proto/v760 60854f6
+proto/v7601 76c66f3
