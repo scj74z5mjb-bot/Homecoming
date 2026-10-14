@@ -1,0 +1,117 @@
+{
+ "desbordes": {
+  "ok": 0,
+  "fallas": [
+   "320/light/es/base/a | {'fuera': ['strong. «₡325,000» 286-340', 'strong. «₡227,500» 286-340', 'strong. «₡97,500» 293-340'], 'chica': ['p.hint.ing-q «Si te pagan por quincena» 11.00px', 'span. «A tu ahorro» 11.00px', 'strong. «₡325,000» 11.00px', 'span. «A Tarjeta BAC» 11.00px', 'str",
+   "320/light/es/base/a-editar | {'chica': ['p.hint.ing-q «Si te pagan por quincena» 11.00px']}",
+   "320/light/es/estres/a | {'fuera': ['strong. «₡2,700,000» 276-340', 'strong. «₡772,031» 286-340', 'strong. «₡6,404,512» 276-340'], 'chica': ['p.hint.ing-q «Si te pagan por quincena» 11.00px', 'span. «A tu ahorro» 11.00px', 'strong. «₡2,700,000» 11.00px', 'span. «A Préstamo de la asoci",
+   "320/light/es/estres/a-editar | {'chica': ['p.hint.ing-q «Si te pagan por quincena» 11.00px']}"
+  ],
+  "casos": 120,
+  "n_fallas": 120
+ },
+ "consola": {
+  "ok": 0,
+  "fallas": [
+   "320/light/es | ['Q 320/light: i18n missing es ing_esc_when', 'Q 320/light: i18n missing es ing_esc_when', 'Q 320/light: i18n missing es ing_esc_when']",
+   "320/light/en | ['Q 320/light: i18n missing en ing_esc_when', 'Q 320/light: i18n missing en ing_esc_when', 'Q 320/light: i18n missing en ing_esc_when']",
+   "320/dark/es | ['Q 320/dark: i18n missing es ing_esc_when', 'Q 320/dark: i18n missing es ing_esc_when', 'Q 320/dark: i18n missing es ing_esc_when']",
+   "320/dark/en | ['Q 320/dark: i18n missing en ing_esc_when', 'Q 320/dark: i18n missing en ing_esc_when', 'Q 320/dark: i18n missing en ing_esc_when']"
+  ],
+  "n_fallas": 20
+ },
+ "menos": {
+  "ok": 0,
+  "fallas": [
+   "es/a: menos caracteres y palabras que hoy y con 3 o más cajitas | 356 contra 356; 83 palabras contra 83; 0 cajitas",
+   "en/a: menos caracteres y palabras que hoy y con 3 o más cajitas | 346 contra 346; 75 palabras contra 75; 0 cajitas"
+  ],
+  "conteo": {
+   "es/hoy": {
+    "caracteres": 356,
+    "palabras": 83,
+    "cajitas": 0
+   },
+   "es/a": {
+    "caracteres": 223,
+    "palabras": 49,
+    "cajitas": 5
+   },
+   "es/a-editar": {
+    "caracteres": 130,
+    "palabras": 30,
+    "cajitas": 0
+   },
+   "en/hoy": {
+    "caracteres": 346,
+    "palabras": 75,
+    "cajitas": 0
+   },
+   "en/a": {
+    "caracteres": 234,
+    "palabras": 47,
+    "cajitas": 5
+   },
+   "en/a-editar": {
+    "caracteres": 124,
+    "palabras": 26,
+    "cajitas": 0
+   }
+  },
+  "n_fallas": 2
+ },
+ "valores": {
+  "ok": 0,
+  "fallas": [
+   "es/base/0 | {'hoy': {'sal': 1450000, 'pay': 24, 'agui': 0, 'esc': 0, 'plan': []}, 'a': {'sal': 1450000, 'pay': 25, 'agui': 0, 'esc': 0, 'plan': []}}",
+   "es/base/S.aguinaldo=650000;S.a | {'hoy': {'sal': 1450000, 'pay': 24, 'agui': 650000, 'esc': 120000, 'plan': [325000, 227500, 97500]}, 'a': {'sal': 1450000, 'pay': 25, 'agui': 651000, 'esc': 120000, 'plan': [325000, 227500, 97501]}}",
+   "es/base/S.aguinaldo=1234567;S. | {'hoy': {'sal': 1450000, 'pay': 24, 'agui': 1234567, 'esc': 0, 'plan': [600000, 444197, 190370]}, 'a': {'sal': 1450000, 'pay': 25, 'agui': 1235567, 'esc': 0, 'plan': [600000, 444197, 190371]}}",
+   "es/cards/0 | {'hoy': {'sal': 1200000, 'pay': 15, 'agui': 0, 'esc': 0, 'plan': []}, 'a': {'sal': 1200000, 'pay': 16, 'agui': 0, 'esc': 0, 'plan': []}}"
+  ],
+  "n_fallas": 42
+ },
+ "guardar": {
+  "ok": 0,
+  "fallas": [
+   "base/a | {'hoy': {'sal': 1234567, 'pay': 16, 'ag': 700000, 'ay': 2026, 'esc': 150000, 'free': -174141, 'wk': 0, 'day': 0, 'next': '2026-10-16T00:00:00.000Z', 'plan': 'Con <strong>₡700,000</strong>, te sugiero: <strong>₡350,000</strong> a tu ahorro, <strong>₡245,000</st",
+   "tight/a | {'hoy': {'sal': 1234567, 'pay': 16, 'ag': 700000, 'ay': 2026, 'esc': 150000, 'free': 541567, 'wk': 126000, 'day': 18000, 'next': '2026-10-16T00:00:00.000Z', 'plan': 'Con <strong>₡700,000</strong>, te sugiero: <strong>₡350,000</strong> a tu ahorro, <strong>₡245",
+   "cuotas/a | {'hoy': {'sal': 1234567, 'pay': 16, 'ag': 700000, 'ay': 2026, 'esc': 150000, 'free': 594567, 'wk': 138000, 'day': 19800, 'next': '2026-10-16T00:00:00.000Z', 'plan': 'Con <strong>₡700,000</strong>, te sugiero: <strong>₡350,000</strong> a tu ahorro, <strong>₡245"
+  ],
+  "n_fallas": 3
+ },
+ "flujo": {
+  "ok": 0,
+  "fallas": [
+   "A: «Cambiar» abre los 4 campos y «Atrás» vuelve a las cajitas | [{'campos': True, 'cajitas': False}, {'abierta': False, 'cajitas': False}]",
+   "A: con un cambio, «Atrás» pregunta antes de salir | False",
+   "A: «Salir» vuelve a las cajitas sin guardar | {'abierta': False, 'cajitas': False, 'dia': 24, 'caja': None}",
+   "A: «Guardar» vuelve a las cajitas con el dato nuevo | {'abierta': False, 'cajitas': False, 'dia': 9, 'caja': None}"
+  ],
+  "n_fallas": 8
+ },
+ "flechitas": {
+  "ok": 0,
+  "fallas": [
+   "320: sin «›», cajitas que no son botones y «Cambiar» en el borde de las cajitas | {'chev': 8, 'cambiar': 285, 'cajitas': 297, 'botones': 0}",
+   "360: sin «›», cajitas que no son botones y «Cambiar» en el borde de las cajitas | {'chev': 8, 'cambiar': 325, 'cajitas': 337, 'botones': 0}",
+   "384: sin «›», cajitas que no son botones y «Cambiar» en el borde de las cajitas | {'chev': 8, 'cambiar': 349, 'cajitas': 361, 'botones': 0}",
+   "390: sin «›», cajitas que no son botones y «Cambiar» en el borde de las cajitas | {'chev': 8, 'cambiar': 355, 'cajitas': 367, 'botones': 0}"
+  ],
+  "n_fallas": 5
+ },
+ "intactas": {
+  "ok": 0,
+  "fallas": [
+   "mismas funciones de la cuenta en la O cerrada y en la copia | {'distintas': ['freeCash'], 'faltan': []}"
+  ],
+  "n_fallas": 1
+ },
+ "soloA": {
+  "ok": 1,
+  "fallas": [
+   "no queda nada de B, C ni del selector | ['INGV']"
+  ],
+  "n_fallas": 1
+ }
+}
+ROMPER: fallaron 9 de 9 | no fallaron: ninguna

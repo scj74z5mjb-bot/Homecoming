@@ -1,0 +1,11 @@
+P de hoy                           alto 3767 px (4.46 pantallas de 844) · sin áreas seguras 3720 (+47) · enteros en la primera pantalla: ['moneyCard', 'mnDuo']
+PF de ayer con lo elegido (fila)   alto 2786 px (3.3 pantallas de 844) · sin áreas seguras 2739 (+47) · enteros en la primera pantalla: ['moneyCard', 'mnDuo']
+Q con dos cajitas                  alto 2919 px (3.46 pantallas de 844) · sin áreas seguras 2872 (+47) · enteros en la primera pantalla: ['moneyCard', 'mnDuo']
+Q con ?q=fila                      alto 2786 px (3.3 pantallas de 844) · sin áreas seguras 2739 (+47) · enteros en la primera pantalla: ['moneyCard', 'mnDuo']
+Hoy con la hoja A (OA)             alto 1207 px (1.43 pantallas de 844) · sin áreas seguras 1160 (+47) · enteros en la primera pantalla: [] · pago [341, 64] «Ya pagué» [477, 52] consejo None fin [1026, 65]
+Hoy de la Q                        alto 1404 px (1.66 pantallas de 844) · sin áreas seguras 1357 (+47) · enteros en la primera pantalla: [] · pago [341, 64] «Ya pagué» [477, 52] consejo [1026, 179] fin [1223, 65]
+   PF de ayer con lo elegido (fila): -981 px contra la P de hoy
+   Q con dos cajitas: -848 px contra la P de hoy
+   Q con ?q=fila: -981 px contra la P de hoy
+romper: False | problemas: ninguno | errores de consola: ninguno
+OK
