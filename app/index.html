@@ -337,7 +337,15 @@ button.wz-tap{width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wz-row strong{flex:none;font-variant-numeric:tabular-nums}
 .wiz .result{margin-top:12px}
 .wiz .onb-q+#wSum{margin-top:20px} /* cierre de v7.60 (revisor de pantallas, hallazgo 2) · con solo compras a cuotas D1 esconde «Tu plan empieza por {name}» (.wz-starts, que daba 20 px abajo) y el recibo quedaba a 4 px de «Así arrancás»: vuelve a 20 px. Con la frase a la vista no aplica */
-.wz-onb-note{margin:4px 0 12px} /* v7.60.1 · la línea que explica «Faltan de anotar» en el paso 5 */
+.wz-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 12px} /* v7.60.2 · paso 5 en cajitas: las dos de arriba son iguales (mismo borde, alto, relleno y letras) */
+.wz-card{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.wz-top .wz-card{margin:0}
+.wz-card .brk{margin:0} /* v7.60.2 · el recibo dentro de su cajita no deja 8 px de más abajo */
+.wz-k{font-size:.8125rem;color:var(--muted);margin:0}
+.wz-v{font-size:1.0625rem;font-weight:700;margin:2px 0 0;overflow-wrap:anywhere}
+.wz-h{font-size:.8125rem;color:var(--muted);margin:2px 0 0}
+.wz-lbl{font-size:.8125rem;font-weight:650;color:var(--muted);margin:2px 2px 6px}
+.wz-zero .wz-moves{font-size:.9375rem}
 input:disabled{opacity:.5}
 
 /* v7.12 · sin zoom por doble toque en iPhone */
@@ -721,8 +729,9 @@ es:{
   wz5_first:"{name} queda en cero en {m}. Ahí los {min} que le pagabas pasan a <strong>{next}</strong>.",
   wz5_one:"{name} queda en cero en {m}.", wz_nothing:"Tus deudas ya están en cero: no hay plan que armar.",
   wz5_fund:"Y apartás {fund} al mes para tu ahorro de emergencia.",
-  wz5_change:"Podés cambiar todo esto cuando querás en Deudas.",
-  wz5_onb_note:"{name}: lo que debés y todavía no anotaste.", /* v7.60.1 (spec, «Decidido el 13 oct: «Faltan de anotar» explicado en el paso 5») */
+  wz5_change:"Podés cambiarlo en Deudas.",
+  wz5_onb_note:"Lo que debés y todavía no anotaste",
+  wz5_k_month:"Al mes", wz5_k_end:"Terminás", wz5_k_end_in:"en {n} meses", wz5_k_start:"Empezás por", wz5_month_l:"Este mes", wz5_zero:"{name} queda en cero en {date}", wz5_moves:"{min} pasan a <strong>{next}</strong>", /* v7.60.2 (spec, «Decidido el 14 oct (madrugada)», p20): paso 5 en cajitas */
   wz_finish:"Empezar mi plan",
   wz_toast:"Tu plan está listo.",
   wz_in:"{n} meses ({date})",
@@ -1132,8 +1141,9 @@ en:{
   wz5_first:"{name} reaches zero in {m}. Then the {min} you were paying it moves to <strong>{next}</strong>.",
   wz5_one:"{name} reaches zero in {m}.", wz_nothing:"Your debts are already at zero: there is no plan to build.",
   wz5_fund:"And you set aside {fund} a month for your emergency savings.",
-  wz5_change:"You can change all of this anytime in Debts.",
-  wz5_onb_note:"{name}: what you owe and haven't written down yet.",
+  wz5_change:"You can change it in Debts.",
+  wz5_onb_note:"What you owe and haven't written down yet",
+  wz5_k_month:"Each month", wz5_k_end:"You finish", wz5_k_end_in:"in {n} months", wz5_k_start:"You start with", wz5_month_l:"This month", wz5_zero:"{name} reaches zero in {date}", wz5_moves:"{min} move to <strong>{next}</strong>",
   wz_finish:"Start my plan",
   wz_toast:"Your plan is ready.",
   wz_in:"{n} months ({date})",
@@ -2273,7 +2283,10 @@ function monthsLabel(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMon
 function debtEndLabel(d,R,mp){return monthsLabel(R.payoff[d.id],monthDone(d,mp)?1:0);} /* v7.59 · P6: solo con el pago del mes completo (mp: las filas del mismo plan que se está mirando) */
 /* B6 (verificación 3 del paso de cuotas) · una deuda que ya quedó en cero este mes no corre la fecha: terminó este mes. Para el motor entra con payoff 1 y,
    con su pago anotado, «Terminás todo» decía el mes que viene cuando todo lo demás terminaba este mes */
-function planEndLabel(ds,R,mp){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(d.balance>.005&&p>0&&monthDone(d,mp)&&p+1>m+sh){m=p;sh=1;}});return monthsLabel(m,sh);}
+function planEnd(ds,R,mp){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(d.balance>.005&&p>0&&monthDone(d,mp)&&p+1>m+sh){m=p;sh=1;}});return{m,sh};}
+function planEndLabel(ds,R,mp){const e=planEnd(ds,R,mp);return monthsLabel(e.m,e.sh);}
+function monthDate(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()});} /* v7.60.2 · solo el mes y el año de monthsLabel */
+function debtEndDate(d,R,mp){return monthDate(R.payoff[d.id],monthDone(d,mp)?1:0);}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
 function stepsList(){const L=[],mp=monthPayments(),pend=mp.filter(x=>!x.paid),mi=monthInterest(),now=today(),mo=now.getMonth(),dm=S.dismissed||{};
   if(S.debts.some(d=>d.balance>.005)&&S.budget<=monthCost())L.push({k:'under',t:t('st_under_t'),b:t('st_under_b'),a:'data-action="tab" data-tab="debts"'});
@@ -2526,14 +2539,16 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
     else{const rows=mp.map(x=>{const tap=wiz.debts.some(d=>d.id===x.d.id); /* una deuda quitada con un pago de este mes (D1) sale en la lista pero no se puede cambiar aquí; «Faltan de anotar» tampoco (revisión de v7.55: fila fija con su pago, sin texto nuevo) */return `<${tap?`button class="wz-row wz-tap" data-action="wiz-edit5" data-id="${esc(x.d.id)}"`:'div class="wz-row wz-still"'}><span>${esc(x.d.name)}<small class="hint" style="display:block;margin:0">${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):x.clears?t('plan_split_zero'):payWord(x.d,x.amount)}</small></span><strong>${money(x.amount)}</strong>${tap?'<span class="chev" aria-hidden="true">›</span></button>':'<span class="chev" aria-hidden="true">›</span></div>'}`;}).join(''); /* spec 6l L · cada deuda del paso 5 se toca para cambiarla y vuelve al paso 5 */
       /* cierre de v7.60 (D1, Wilmer 8 oct) · con solo compras a cuotas (varias) no se dice que el pago pasa a otra: «Ahí los {min} que le pagabas pasan a {next}» (la segunda mitad de wz5_first) se esconde, sin texto nuevo. La primera mitad (wz5_one: «{name} queda en cero en {m}.»)
          se queda solo si {name} es de verdad la que queda en cero primero según el motor (R.payoff): la única con el mes más bajo. Con un empate se esconde la línea entera. Con una sola deuda, wz5_one como siempre */
-      const nx5=W.some(o=>o.balance>.005&&o.type==='cuotas')?wizNext5(W,R,f):rank(W,wiz.method).map(i=>W[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])), /* cierre de v7.60 (H6a) · con compras a cuotas, del motor (wizNext5); sin ellas, como siempre */one5=t('wz5_one',{name:esc(f.name),m:debtEndLabel(f,R,mp)}),
-        l5=wizLive(W)>1&&wizCuoOnly(W)?(W.every(o=>o===f||!(o.balance>.005)||R.payoff[o.id]>R.payoff[f.id])?one5:''):wizLive(W)>1&&nx5?t('wz5_first',{name:esc(f.name),m:debtEndLabel(f,R,mp),min:money(fPay),next:esc(nx5.name)}):one5;
+      const nx5=W.some(o=>o.balance>.005&&o.type==='cuotas')?wizNext5(W,R,f):rank(W,wiz.method).map(i=>W[i]).find(o=>o!==f&&!(R.payoff[o.id]<=R.payoff[f.id])); /* cierre de v7.60 (H6a) · con compras a cuotas, del motor (wizNext5); sin ellas, como siempre */
+      /* v7.60.2 · mismas condiciones de v7.60 para la cajita final: con solo compras a cuotas (varias) solo si {name} es de verdad la que queda en cero primero (la única con el mes más bajo; con un empate no sale); con una sola deuda ya lo dice «Terminás» */
+      const only5=wizCuoOnly(W),ok5=wizLive(W)>1&&(!only5||W.every(o=>o===f||!(o.balance>.005)||R.payoff[o.id]>R.payoff[f.id])),mv5=ok5&&!only5&&!!nx5,e5=planEnd(W,R,mp);
       const tg5=wizTarget(wiz.method,W)||f; /* v7.60.1 · la deuda por la que empieza el plan: la frase de arriba y la línea que explica «Faltan de anotar» */
-      x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="onb-art onb-door">${art('scale')}</div><div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>${wizCuoOnly(W)?'':`<p class="lead wz-starts">${t('wz4_mine_h',{name:esc(tg5.name)})}</p>${isOnbDebt(tg5)&&onbNames().slice(2).includes(cleanName(tg5.name).toLowerCase())?`<p class="hint wz-onb-note">${t('wz5_onb_note',{name:esc(tg5.name)})}</p>`:''}`}
-      <div class="brk receipt" id="wSum">${brkRow((o=>t(wizLive(W)>1||isOnbDebt(o)?'wz5_row_mins':payKey('row_mins',o)))(W.find(d=>d.balance>.005)||W[0]),money(wizMins(W)))}<div class="brk-row rc-row"><span>${t('row_more')}</span>${wiz.moreEdit?`<input id="wMore5" class="rc-in" data-amt inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="${t('row_more')}" placeholder="${esc(amtIn(Math.max(0,wiz.budget-wizMins(W))))}" value="">`:`<button class="rc-edit" data-action="wiz-more5">${t('r_change')}</button><strong>${money(Math.max(0,wiz.budget-wizMins(W)))}</strong>`}</div>${brkRow(t('wz5_row_total'),money(wiz.budget),'tot')}</div>
-      <p class="body">${Math.round(mpSum)===Math.round(wiz.budget)||(mp.covered&&mp.covered.size>0)||!S.payments.some(p=>!p.extra&&p.date.startsWith(localISO().slice(0,7)))?t('wz5_month',{budget:money(mpSum)}):t('wz5_month_diff',{amount:money(mpSum)})}</p><div class="wz-rows">${rows}</div>
-      ${l5?`<p class="body">${l5}</p>`:''}
-      ${wizLive(W)>1?`<p class="body">${t('wz_all',{m:planEndLabel(W,R,mp)})}</p>`:''}${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
+      x=`<section class="onb wiz" data-dir="${wizDir}">${back}<div class="eyebrow">${t('wz5_eb')}</div><h1 class="onb-q">${t('wz5_h')}</h1>
+      <div class="wz-top"><div class="wz-card wz-stat"><p class="wz-k">${t('wz5_k_month')}</p><p class="wz-v">${money(wiz.budget)}</p></div><div class="wz-card wz-stat"><p class="wz-k">${t('wz5_k_end')}</p><p class="wz-v">${monthDate(e5.m,e5.sh)}</p><p class="wz-h">${t('wz5_k_end_in',{n:e5.m})}</p></div></div>${only5?'':`<div class="wz-card wz-starts"><p class="wz-k">${t('wz5_k_start')}</p><p class="wz-v">${esc(tg5.name)}</p>${isOnbDebt(tg5)&&onbNames().slice(2).includes(cleanName(tg5.name).toLowerCase())?`<p class="wz-h wz-onb-note">${t('wz5_onb_note')}</p>`:''}</div>`}
+      <div class="wz-card"><div class="brk receipt" id="wSum">${brkRow((o=>t(wizLive(W)>1||isOnbDebt(o)?'wz5_row_mins':payKey('row_mins',o)))(W.find(d=>d.balance>.005)||W[0]),money(wizMins(W)))}<div class="brk-row rc-row"><span>${t('row_more')}</span>${wiz.moreEdit?`<input id="wMore5" class="rc-in" data-amt inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="${t('row_more')}" placeholder="${esc(amtIn(Math.max(0,wiz.budget-wizMins(W))))}" value="">`:`<button class="rc-edit" data-action="wiz-more5">${t('r_change')}</button><strong>${money(Math.max(0,wiz.budget-wizMins(W)))}</strong>`}</div></div></div>
+      ${Math.round(mpSum)===Math.round(wiz.budget)?`<p class="wz-lbl">${t('wz5_month_l')}</p>`:`<p class="body">${(mp.covered&&mp.covered.size>0)||!S.payments.some(p=>!p.extra&&p.date.startsWith(localISO().slice(0,7)))?t('wz5_month',{budget:money(mpSum)}):t('wz5_month_diff',{amount:money(mpSum)})}</p>`}<div class="wz-rows">${rows}</div>
+      ${ok5?`<div class="wz-card wz-zero"><p class="wz-k">${t('wz5_zero',{name:esc(f.name),date:debtEndDate(f,R,mp)})}</p>${mv5?`<p class="wz-v wz-moves">${t('wz5_moves',{min:money(fPay),next:esc(nx5.name)})}</p>`:''}</div>`:''}
+      ${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
   v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
   if(st===1){['wMin','wLeft','wDue'].forEach(k=>$(k).addEventListener('input',wizCuoPreview));if(wiz.edit==null&&wiz.nextType==='cuotas'){const c=document.querySelector('#wType [data-v="cuotas"]');document.querySelectorAll('#wType button').forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c);});wizTypeUI('cuotas');}} /* spec 6l S (D7) */
