@@ -108,7 +108,43 @@ async def p16(nueva):
     return R
 
 
-CASOS = [('p08', p08), ('p16', p16)]
+# ---------------------------------------------------------------- p13 · «twice a month» en inglés
+H3_EN = 'Paid twice a month: add both. If it changes, use a slow month.'
+SAL_EN = 'If you are paid twice a month, add both. If what comes in changes, use a slow month. If you run a business, use what you take home.'
+H3_ES = 'Si te pagan por quincena, sumá las dos. Si cambia, poné lo de un mes flojo.'
+SAL_ES = 'Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa.'
+
+
+async def p13(nueva):
+    """Punto 13: en inglés, «every two weeks» (26 pagos) no es la quincena (24); las dos frases dicen «twice a month», tal cual el spec; el español no cambia.
+    Se leen en pantalla: la pregunta 3 de la bienvenida y la hoja del salario en Ajustes, en inglés y en español."""
+    R = {}
+    ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True, locale='es-CR')
+    pill = pg.locator('#langPill')
+    if await pill.count():
+        await pill.click(); await esperar(pg, 400)
+    await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    if await pg.locator('#onbName').count():
+        await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
+    for v in ('100000', '50000'):
+        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    R['p13_en_bienvenida_p3'] = await txt(pg, '.onb-note3')
+    R['ok_p13_en_bienvenida_p3'] = R['p13_en_bienvenida_p3'] == H3_EN
+    await ctx.close()
+    ctx, pg, errs2 = await nueva(reloj=RELOJ, reducir=True, locale='en-US')
+    await inyectar(pg, estado([deuda('a', 'Card', 'card', 300000, 15000, 5)], lang='en'))
+    await abrir_ajustes(pg); await pg.click('[data-action=set-f][data-k=sal]'); await esperar(pg, 500)
+    R['p13_en_ajustes_salario'] = await txt(pg, '#sheetBody .hint')
+    R['ok_p13_en_ajustes_salario'] = R['p13_en_ajustes_salario'] == SAL_EN
+    d = await pg.evaluate("()=>({es:[I18N.es.ob_h3note,I18N.es.sal_hint],en:Object.entries(I18N.en).filter(([k,v])=>typeof v==='string'&&/two weeks|biweekly|fortnight/i.test(v)).map(e=>e[0])})")
+    R['ok_p13_es_no_cambia'] = d['es'] == [H3_ES, SAL_ES]
+    R['p13_en_con_dos_semanas'] = d['en']
+    R['ok_p13_en_ninguna_dice_every_two_weeks'] = d['en'] == []
+    R['errores_p13_en'] = errs + errs2; await ctx.close()
+    return R
+
+
+CASOS = [('p08', p08), ('p16', p16), ('p13', p13)]
 
 
 async def todo(nueva):
