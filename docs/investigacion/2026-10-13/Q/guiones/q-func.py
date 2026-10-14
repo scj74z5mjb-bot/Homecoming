@@ -107,6 +107,19 @@ async def _(pg):
                 if m: malos.append((W, tema, lang, m))
     await pg.set_viewport_size({'width': 390, 'height': 844})
     if malos: return f'la etiqueta de la fila con el PRO prendido (una sola, a la izquierda, a 390, 360 y 320, es y en; el texto «Presupuesto PRO · Activo» ya dice PRO, la etiqueta va aria-hidden): {malos}'
+@ck('sello-etiqueta-en-la-hoja-72', 'sin', css='.pf-seal-72{margin:0!important}')
+async def _(pg):
+    malos = []
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            for modo in ('sin', 'pro'):
+                await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();ppMode('%s');closeSheet(true);tab='savings';render();shPro()" % (tema, lang, modo)); await esp(pg, 800)
+                r = await ev(pg, "(()=>{const f=%s;const x=f('#sheet .pf-seal'),h=document.querySelector('#sheet h3').getBoundingClientRect(),sh=document.getElementById('sheet').getBoundingClientRect();if(x){x.c=Math.round((x.a.l+x.a.r)/2);x.sc=Math.round((sh.left+sh.right)/2);x.arriba=x.a.b<=h.top}return x})()" % JS_ETIQ)
+                m = mal_etiq(r, 72)
+                if r and (abs(r['c'] - r['sc']) > 1 or not r['arriba']): m = (m or []) + ['no está centrada arriba del título']
+                if r and r['n'] != 1: m = (m or []) + [('hay %d etiquetas' % r['n'])]
+                if m: malos.append((tema, lang, modo, m))
+    if malos: return f'la etiqueta de la hoja: {malos}'
 def pix_etiq(png, minW):
     """foto de la etiqueta: cuenta tinta de la letra (dentro, sin el aro) y albaricoque; devuelve (tamaño, letra, albaricoque, falla)"""
     import io
