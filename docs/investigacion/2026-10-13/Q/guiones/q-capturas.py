@@ -80,9 +80,20 @@ async def c_hoy_entera(b, tema, nom):
 async def c_ingreso_cambiar(b, tema, nom):
     ctx, pg = await abrirC(b, tema, 'pro'); await pg.evaluate("shSettings('sSal')"); await pg.wait_for_timeout(500); await pg.click('#ingChg'); await hoja(pg, nom); return ctx, pg
 @cap
-async def c_bienvenida(b, tema, nom):   # 14 oct: la bienvenida con la escena a todo el ancho (la pantalla de arriba, entera)
+async def c_bienvenida(b, tema, nom):   # 14 oct (tarde): la bienvenida con el barrio a 390 × 844 (la pantalla de arriba, después de la entrada)
     ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo='pro')
-    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(1000)
+    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(2200)
+    guardar(await pg.screenshot(), nom); return ctx, pg
+@cap
+async def c_bienvenida_320(b, tema, nom):   # la bienvenida con el barrio a 320 × 568 (la pantalla de arriba, después de la entrada)
+    ctx, pg = await abrir(b, 'Q', 320, 568, tema, modo='pro')
+    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(2200)
+    guardar(await pg.screenshot(), nom, ancho=640); return ctx, pg
+@cap
+async def c_bienvenida_entrando(b, tema, nom):   # la entrada a medias (0,5 s después de que las capas están listas): la escena casi entera, el título saliendo de borroso
+    ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo='pro')
+    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)")
+    await pg.wait_for_function("!!document.querySelector('#view .onb-barrio.bz-listo')"); await pg.wait_for_timeout(500)
     guardar(await pg.screenshot(), nom); return ctx, pg
 async def main(b):
     errs = []

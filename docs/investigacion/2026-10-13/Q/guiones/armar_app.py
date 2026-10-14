@@ -1,8 +1,10 @@
 # Rearma maq-Q/app/index.html (y maq-Q/index.html) = maq-Q/index.sinwebp.html + la línea const WEBP= justo después de la línea que empieza con «const ART={».
 # La línea sale de webp.line.txt (md5 con su salto 196524d9). No imprime nunca su contenido. Los demás archivos de la app salen de maq-v757 (la base v7.57).
-# La Q (14 oct) trae además app/stk/escena-bienvenida-780.webp (la escena de la bienvenida), que sale de SP/imagenes/.
+# La Q (14 oct, tarde) trae además en app/stk/ las siete capas del barrio (barrio-*), que salen de SP/imagenes/.
 # Uso: python3 armar_app.py [Q ...]   (por defecto Q)
 import os, sys, hashlib, shutil
+BARRIO = {'barrio-escena-dia.webp': '590dd4b5', 'barrio-escena-noche.webp': 'ad8d8e1c', 'barrio-perro-dia.png': '99d81a05', 'barrio-perro-noche.png': 'd7b55526',
+          'barrio-estrellas-a.png': '45e2cc94', 'barrio-estrellas-b.png': '85c5f277', 'barrio-ventanas-brillo.png': '14835e01'}   # las capas de la maqueta del barrio (docs/investigacion/2026-10-14/casa-weave/barrio/), md5 de las copias
 SP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 w = open(f'{SP}/webp.line.txt', encoding='utf-8').read()
 assert w.startswith('const WEBP=') and w.endswith('\n') and w.count('\n') == 1
@@ -24,8 +26,11 @@ for m in sys.argv[1:] or ['Q']:
     out = '\n'.join(L)
     open(f'{D}/app/index.html', 'w', encoding='utf-8').write(out)
     open(f'{D}/index.html', 'w', encoding='utf-8').write(out)
-    if m == 'Q':   # 14 oct: la escena de la bienvenida (solo la Q); la imagen sale de SP/imagenes/ (preparar_base.sh la copia del repo: Q/imagenes/escena-bienvenida-780.webp)
-        im = f'{SP}/imagenes/escena-bienvenida-780.webp'
-        assert os.path.isfile(im) and hashlib.md5(open(im, 'rb').read()).hexdigest().startswith('74434575'), 'falta o cambió imagenes/escena-bienvenida-780.webp'
-        shutil.copy(im, f'{D}/app/stk/escena-bienvenida-780.webp')
+    if m == 'Q':   # 14 oct (tarde): las capas del barrio para la bienvenida (solo la Q; bloque 13 de ed_q.py); salen de SP/imagenes/ (preparar_base.sh las copia del repo: Q/imagenes/barrio-*).
+        # La imagen fija de la mañana (escena-bienvenida-780.webp, bloque 12) ya no la usa nadie: salió del armado (el archivo sigue en Q/imagenes/ por la historia).
+        for nom, md in BARRIO.items():
+            im = f'{SP}/imagenes/{nom}'
+            assert os.path.isfile(im) and hashlib.md5(open(im, 'rb').read()).hexdigest().startswith(md), f'falta o cambió imagenes/{nom}'
+            shutil.copy(im, f'{D}/app/stk/{nom}')
+        if os.path.exists(f'{D}/app/stk/escena-bienvenida-780.webp'): os.remove(f'{D}/app/stk/escena-bienvenida-780.webp')   # una carpeta de trabajo armada antes la traía
     print(m, '| línea', ia[0] + 2, '| bytes app', os.path.getsize(f'{D}/app/index.html'), '| md5 con WEBP', hashlib.md5(out.encode()).hexdigest()[:8])

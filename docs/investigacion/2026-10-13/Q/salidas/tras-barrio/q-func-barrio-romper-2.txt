@@ -1,0 +1,32 @@
+      falló con su error [sin-decodificar] · copia del código: Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Pro
+      falló con su error [estado-final] · .bz-entra.bz-listo .bz-texto button{animation-duration:2.4s!important}
+      falló con su error [estado-final] · .bz-entra.bz-listo .bz-texto h1{animation-name:bzQueda!important}@keyframes bzQueda{from{opacity:0}to{opacity:
+      falló con su error [tarda] · copia del código: entra?1450:0
+      falló con su error [camara-antes] · copia del código: .bz-fin .bz-camara{animation:
+      falló con su error [sin-entrada] · .bz-entra.bz-listo .bz-texto>*,.bz-entra.bz-listo .bz-cuadro{animation:none!important}
+VISTA FALLAR bienvenida-barrio-entrada: 6 de 6 sabotajes fallaron, cada uno con su error: [sin-decodificar] [estado-final] [estado-final] [tarda] [camara-antes] [sin-entrada]
+      falló con su error [reducir-primer-cuadro] · copia del código: if(matchMedia('(prefers-reduced-motion:reduce)').matches){bz
+VISTA FALLAR bienvenida-barrio-reducir-movimiento-todo-visible-en-el-primer-cuadro: 1 de 1 sabotajes fallaron, cada uno con su error: [reducir-primer-cuadro]
+      falló con su error [salto-tema] · copia del código: if(s0&&s0.isConnected){
+      falló con su error [repite-tema] · copia del código: if(s0&&s0.isConnected){
+      falló con su error [repite-recargar] · copia del código: const entra=!bzVisto()
+      falló con su error [borrar-sin-entrada] · copia del código: bzOlvida();onbStep=0;onbWarned=false;
+VISTA FALLAR bienvenida-barrio-entrada-no-se-repite-y-borrar-todo-la-repite: 4 de 4 sabotajes fallaron, cada uno con su error: [salto-tema] [repite-tema] [repite-recargar] [borrar-sin-entrada]
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (189, 0, 18) · ('light', '320x568'): (188, 0, 18) · ('dark', '390x844'): (188, 0, 20) · ('dark', '320x568'): (188, 0, 24)
+      falló con su error [solo-transform] · .bz-fin .bz-camara{animation:bzIzq 9s linear infinite alternate!important}@keyframes bzIzq{from{left:0}to{left
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (189, 0, 17) · ('light', '320x568'): (188, 0, 18) · ('dark', '390x844'): (189, 0, 18) · ('dark', '320x568'): (188, 0, 17)
+      falló con su error [will-change] · .bz-perro{will-change:transform}
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (188, 0, 18) · ('light', '320x568'): (188, 0, 42) · ('dark', '390x844'): (188, 0, 18) · ('dark', '320x568'): (188, 0, 18)
+      falló con su error [solo-transform] · .bz-fin .bz-perro{animation-name:bzRespiraAlto!important}@keyframes bzRespiraAlto{from{margin-top:0}to{margin-
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (100, 25, 87) · ('light', '320x568'): (101, 25, 82) · ('dark', '390x844'): (102, 25, 82) · ('dark', '320x568'): (100, 25, 85)
+      falló con su error [tirones] · setInterval(()=>{const t=performance.now();while(performance.now()-t<70){}},120)
+VISTA FALLAR bienvenida-barrio-solo-transform-y-cuadros: 4 de 4 sabotajes fallaron, cada uno con su error: [solo-transform] [will-change] [solo-transform] [tirones]
+$SP/q10/guiones/q-func.py:847: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  c = Counter(im.getdata()); return c.most_common(1)[0][0]
+      falló con su error [contraste] · .bz-texto .lead{color:var(--accent-soft)!important}
+      falló con su error [contraste] · .bz-texto .eyebrow{color:var(--hair)!important}
+      falló con su error [sobre-dibujo] · .bz-calle{margin-top:-300px!important}
+      falló con su error [sobre-dibujo] · .bz-texto .onb-promise{background:var(--accent-soft)}
+VISTA FALLAR bienvenida-barrio-textos-claros-en-pixeles: 4 de 4 sabotajes fallaron, cada uno con su error: [contraste] [contraste] [sobre-dibujo] [sobre-dibujo]
+romper: True | comprobaciones: 5 | con falla: 5 | errores de consola: ninguno
+OK

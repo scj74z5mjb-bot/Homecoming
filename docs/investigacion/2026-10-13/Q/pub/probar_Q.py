@@ -9,6 +9,8 @@ R = []
 def chk(nombre, cond, det=''):
     R.append((nombre, bool(cond), det)); print(('OK   ' if cond else 'FALLA'), nombre, ('· ' + str(det)[:260]) if (det != '' and not cond) else '')
 ANCHOS = ((320, 568), (360, 740), (384, 800), (390, 844), (414, 896))
+BZ = {'barrio-escena-dia.webp': ('WEBP', (1400, 1045)), 'barrio-escena-noche.webp': ('WEBP', (1400, 1045)), 'barrio-perro-dia.png': ('PNG', (136, 111)), 'barrio-perro-noche.png': ('PNG', (141, 114)),
+      'barrio-estrellas-a.png': ('PNG', (1400, 1045)), 'barrio-estrellas-b.png': ('PNG', (1400, 1045)), 'barrio-ventanas-brillo.png': ('PNG', (1400, 1045))}   # 14 oct (tarde): las capas de la bienvenida del barrio
 def abrir_panel(pg):
     if pg.evaluate("document.getElementById('mqPanel').hidden"): pg.click('#mqOpen'); pg.wait_for_timeout(250)
 def cerrar_panel(pg):
@@ -32,13 +34,18 @@ def parte_archivos():
     chk('sin nombres de modelos de IA ni xlsx en el texto publicado', all(t not in s.lower() for t in PROH), [t for t in PROH if t in s.lower()])
     chk('el panel ofrece «Ejemplo del PRO», «Cargar datos de ejemplo», «Ejemplo que no alcanza», el PRO en tres (Con el PRO · Sin el PRO · La O, tal cual) y «Quincena como fila»', 'id="mqPro">Ejemplo del PRO' in s and 'id="mqDemo">Cargar datos de ejemplo' in s and 'id="mqTight">Ejemplo que no alcanza' in s and 'data-pro="pro">Con el PRO' in s and 'data-pro="sin">Sin el PRO' in s and 'data-pro="o">La O, tal cual' in s and 'id="mqQuin"' in s and '>Quincena como fila<' in s and 'Quincena como fila' in s)
     chk('la carpeta tiene solo index.html, stk e icons', sorted(os.listdir(PUB)) == ['icons', 'index.html', 'stk'], sorted(os.listdir(PUB)))
-    # 14 oct: la escena de la bienvenida es un archivo aparte dentro de stk/ (la página lo pide con la ruta relativa stk/escena-bienvenida-780.webp)
-    f = f'{PUB}/stk/escena-bienvenida-780.webp'
+    # 14 oct (tarde): la bienvenida con el barrio (bloque 13 de ed_q.py): siete capas aparte dentro de stk/ (barrio-*), cada una pedida una vez con su ruta relativa; la escena fija de la mañana ya no está
     try:
         from PIL import Image
-        im = Image.open(f); dim = im.size; fmt = im.format; meta = [k for k in im.info if k in ('exif', 'xmp', 'icc_profile')]
-    except Exception as e: dim = fmt = meta = str(e)[:80]
-    chk('la escena de la bienvenida: stk/escena-bienvenida-780.webp existe, es WEBP de 780 × 582, pesa 110 KB o menos, sin metadatos, y el index la pide con esa ruta', os.path.isfile(f) and fmt == 'WEBP' and dim == (780, 582) and os.path.getsize(f) <= 110 * 1024 and meta == [] and s.count('src="stk/escena-bienvenida-780.webp"') == 1, (fmt, dim, os.path.getsize(f) if os.path.isfile(f) else None, meta))
+    except Exception: Image = None
+    for nom, (fmt_, dim_) in BZ.items():
+        f = f'{PUB}/stk/{nom}'
+        try:
+            im = Image.open(f); dim = im.size; fmt = im.format; meta = [k for k in im.info if k in ('exif', 'xmp', 'icc_profile')]
+        except Exception as e: dim = fmt = meta = str(e)[:80]
+        chk(f'capa del barrio stk/{nom}: existe, {fmt_} de {dim_[0]} × {dim_[1]}, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta', os.path.isfile(f) and fmt == fmt_ and dim == dim_ and os.path.getsize(f) <= 160 * 1024 and meta == [] and s.count(f'src="stk/{nom}"') == 1, (fmt, dim, os.path.getsize(f) if os.path.isfile(f) else None, meta, s.count(f'src="stk/{nom}"')))
+    chk('la escena fija de la mañana (escena-bienvenida-780.webp) ya no está ni en stk/ ni en el index', not os.path.exists(f'{PUB}/stk/escena-bienvenida-780.webp') and 'escena-bienvenida-780' not in s)
+    chk('en stk/ solo están los 8 stickers y las 7 capas del barrio', sorted(os.listdir(f'{PUB}/stk')) == sorted([f'stk-0{i}.webp' for i in range(1, 9)] + list(BZ)), sorted(os.listdir(f'{PUB}/stk')))
 
 
 def parte_basica(b, url):
@@ -48,8 +55,12 @@ def parte_basica(b, url):
             d = pg.evaluate("""()=>{const r=document.getElementById('mqBar').getBoundingClientRect();return {t:document.title,cls:document.body.className,onb:onb(),barH:r.height,barL:r.left,barR:r.right,sw:document.documentElement.scrollWidth,txt:document.getElementById('mqBar').innerText}}""")
             chk(f'{tag} carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app»', d['t'] == 'Homecoming maqueta Q' and 'aj-2' in d['cls'] and 'pp-door' in d['cls'] and 'pp-on' not in d['cls'] and d['onb'] and 'Maqueta Q · PRO · no es tu app' in d['txt'], d)
             chk(f'{tag} la barra mide >= 44, llega de borde a borde y no hay desborde horizontal', d['barH'] >= 44 and d['barL'] == 0 and d['barR'] == W and d['sw'] == W, d)
-            e = pg.evaluate("(()=>{const i=document.querySelector('#view .onb-escena img');if(!i)return null;const a=i.getBoundingClientRect();return {l:a.left,r:a.right,h:Math.round(a.height*10)/10,ok:i.complete&&i.naturalWidth===780,alt:i.getAttribute('alt'),casa:document.querySelectorAll('#view .house-r,#view .hp').length,sw:document.documentElement.scrollWidth}})()")
-            chk(f'{tag} la bienvenida trae la escena cargada (780 px), de borde a borde, alt vacío, sin la casa animada y sin scroll de lado', e is not None and e['ok'] and e['l'] == 0 and e['r'] == W and abs(e['h'] - W * 582 / 780) < 1.5 and e['alt'] == '' and e['casa'] == 0 and e['sw'] == W, e)
+            pg.wait_for_timeout(1500)   # la entrada (1,45 s) ya pasó en la carga; por si acaso
+            e = pg.evaluate("""(()=>{const e=document.querySelector('#view .bz-escena');if(!e)return null;const a=e.getBoundingClientRect(),im=[...e.querySelectorAll('img')],s=e.parentNode,j=s.querySelector('[data-action=sync-join]'),bs=[...s.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height),Math.round(r.left),Math.round(r.right)]});
+              return {l:a.left,r:a.right,n:im.length,ok:im.every(i=>i.complete&&i.naturalWidth>0),alt:im.every(i=>i.getAttribute('alt')===''),aria:e.getAttribute('aria-hidden'),casa:document.querySelectorAll('#view .house-r,#view .hp,#view .onb-escena').length,sw:document.documentElement.scrollWidth,
+                fin:s.classList.contains('bz-fin'),cam:getComputedStyle(e.querySelector('.bz-camara')).animationName,noche:+getComputedStyle(e.querySelector('.bz-noche')).opacity,join:!!j,bs:bs}})()""")
+            chk(f'{tag} la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche', e is not None and e['n'] == 7 and e['ok'] and e['alt'] and e['aria'] == 'true' and e['l'] == 0 and e['r'] == W and e['casa'] == 0 and e['sw'] == W and e['fin'] and e['cam'] == 'bzDeriva' and e['noche'] == (1 if tema == 'dark' else 0), e)
+            chk(f'{tag} con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla', e is not None and e['join'] and all(x[0] >= 44 and x[1] >= 44 and x[2] >= 0 and x[3] <= W for x in e['bs']), e and e['bs'])
             abrir_panel(pg)
             p = pg.evaluate("""()=>{const r=document.getElementById('mqPanel').getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,sw:document.documentElement.scrollWidth,H:innerHeight}}""")
             chk(f'{tag} panel abierto dentro de la pantalla y sin desborde', p['l'] >= 0 and p['r'] <= W and p['b'] <= p['H'] and p['t'] >= 0 and p['sw'] == W, p)

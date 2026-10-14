@@ -102,5 +102,96 @@ rep(".onb-art img,.onb-art svg{width:100%;height:auto;display:block}\n",
     ".onb-art img,.onb-art svg{width:100%;height:auto;display:block}\n"
     "/* Q · la ESCENA de la bienvenida (14 oct): de borde a borde (el relleno de <main> es de 20 px), proporción de la imagen reservada para que no salte al cargar; margen de abajo como el de la casa */\n"
     ".onb-escena{max-width:none;margin:0 -20px 14px;aspect-ratio:780/582;overflow:hidden}.onb-escena img{height:100%;object-fit:cover}\n")
+# 13 · 14 oct, 15:45 UTC (9:45 a. m. CR), Wilmer: «puedes hacer que la maqueta tenga el intro nuevo también?». El «intro nuevo» es la maqueta «Bienvenida con el barrio»
+#      (docs/investigacion/2026-10-14/casa-weave/barrio/, pedida a las 08:12 UTC: «el todo el barrio sea el fondo de bienvenida, el texto flotando en la calle y toda la animación pasando»).
+#      SOLO la Q y SOLO el paso 0 de la bienvenida: reemplaza la imagen fija del bloque 12 (stk/escena-bienvenida-780.webp, que sale del armado) por la composición del barrio:
+#      la escena arriba, de borde a borde, con la regla de alto de la maqueta del barrio tal cual (alto = max(min(480 px, alto de pantalla − 330 px), ancho × 1045/1400); a lo ancho, alto × 1400/1045),
+#      la cámara que se desliza de lado a lado (70 s, ida y vuelta), el perro que respira (4,2 s) y, de noche (el tema oscuro de la app), las capas de noche con estrellas (dos grupos que titilan) y brillo de ventanas.
+#      Debajo, la calle: un color plano (--calle, el de la fila de abajo de la escena; es el ÚNICO color nuevo, #C7DFF7 de día y #323D5B de noche, como en la maqueta del barrio) donde la escena se funde (máscara 88 %)
+#      y el texto de la bienvenida de la Q va encima, centrado en lo que queda de pantalla si cabe y, si no, desde arriba con scroll de la página (sus claves t() de siempre, es y en; los estilos de letra de la Q; sin texto nuevo).
+#      Los botones y enlaces de la Q no cambian (Empezar, datos de ejemplo, «Ya uso Homecoming en otro teléfono» cuando hay servidor, tema, idioma); la cabecera de la Q queda arriba, igual (la escena empieza debajo).
+#      Capas: archivos aparte en stk/ (barrio-escena-dia.webp, barrio-escena-noche.webp, barrio-perro-dia.png, barrio-perro-noche.png, barrio-estrellas-a.png, barrio-estrellas-b.png, barrio-ventanas-brillo.png; copias en imagenes/; ninguna en base64).
+#      Con «reducir movimiento» no corre ninguna animación, no hay entrada (todo visible de una) y la cámara queda centrada. Clases con prefijo bz- (no chocan con nada de la Q).
+#      OJO, regla 8 (decide Wilmer): la NOCHE del barrio NO está aprobada (es una prueba), y el brillo de las estrellas y de las ventanas lo pinta el código (el arte solo dice dónde va; color y desenfoque los puso armar_capas.py del barrio). Si no se acepta, se quitan esas dos capas y quedan la cámara y el perro.
+# 13b · 14 oct, 16:06 y 16:09 UTC, Wilmer: «con la animación de entrada, algo así es lo que I envision … fluido, sin stutter, textos claros» (referencia: una bienvenida de Figma; solo se toma el movimiento, ninguna pieza).
+#      Sin tirones: se animan SOLO transform y opacity (y el blur del título); nada mueve el layout; will-change solo en la cámara. Las capas se decodifican (img.decode) ANTES de mostrar la escena y de arrancar nada; mientras, se ve el color de la calle.
+#      Entrada, una sola vez al abrir el paso 0 (y otra vez después de «Borrar todo»), con la curva cubic-bezier(.22,1,.36,1): 0–0,6 s la escena (opacidad 0→1, escala 1,04→1); 0,3–0,9 s el título (opacidad, 10 px→0, blur 6 px→0) y la línea de arriba
+#      («TU COMPAÑERO FINANCIERO», mismo tiempo, sin blur: el encargo no la nombra); 0,5–1,1 s la frase, 0,58 s la promesa y 0,66 s la privacidad (sin blur, escalonadas 80 ms); 0,8–1,4 s los botones (16 px→0).
+#      Al terminar (1,45 s; los botones terminan a 1,4 s) se quitan las animaciones de la entrada (sin ellas el título quedaba con filter:blur(0px), otra capa) y arrancan la cámara y el perro desde el borde izquierdo, quietos (la curva ease-in-out arranca de cero: sin salto). Los botones se pueden tocar DESDE EL INICIO (también invisibles, mientras entran).
+#      Recargar o tocar el tema no repiten la entrada (sessionStorage, con try/catch; si el navegador no lo deja, solo vale en memoria); al tocar el tema la escena es la MISMA (no se rearma): la cámara sigue donde iba y las capas de día y noche se funden (0,8 s).
+rep("else if(onbStep===0){v.innerHTML=`<section class=\"onb\" data-dir=\"${onbDir}\"><div class=\"onb-art onb-escena\"><img src=\"stk/escena-bienvenida-780.webp\" alt=\"\" width=\"780\" height=\"582\" decoding=\"async\"></div><div class=\"eyebrow\">${t('ob_eyebrow')}</div>",
+    "else if(onbStep===0){bzPon(v,`<section class=\"onb onb-barrio\" data-dir=\"${onbDir}\"><div class=\"bz-escena\" aria-hidden=\"true\"><div class=\"bz-cuadro\"><div class=\"bz-camara\">"
+    "<div class=\"bz-capa bz-dia\"><img class=\"bz-fondo\" src=\"stk/barrio-escena-dia.webp\" alt=\"\" width=\"1400\" height=\"1045\"><img class=\"bz-perro\" src=\"stk/barrio-perro-dia.png\" alt=\"\" width=\"136\" height=\"111\"></div>"
+    "<div class=\"bz-capa bz-noche\"><img class=\"bz-fondo\" src=\"stk/barrio-escena-noche.webp\" alt=\"\" width=\"1400\" height=\"1045\"><img class=\"bz-perro bz-n\" src=\"stk/barrio-perro-noche.png\" alt=\"\" width=\"141\" height=\"114\">"
+    "<img class=\"bz-brillo bz-ventanas\" src=\"stk/barrio-ventanas-brillo.png\" alt=\"\" width=\"1400\" height=\"1045\"><img class=\"bz-brillo bz-estrellas bz-a\" src=\"stk/barrio-estrellas-a.png\" alt=\"\" width=\"1400\" height=\"1045\"><img class=\"bz-brillo bz-estrellas bz-b\" src=\"stk/barrio-estrellas-b.png\" alt=\"\" width=\"1400\" height=\"1045\"></div>"
+    "</div></div></div><div class=\"bz-calle\"><div class=\"bz-texto\"><div class=\"eyebrow\">${t('ob_eyebrow')}</div>")
+rep("<p class=\"hint onb-priv\">${t('ob_privacy')}</p></section>`;}", "<p class=\"hint onb-priv\">${t('ob_privacy')}</p></div></div></section>`,bzV);}")
+# lo que había en pantalla antes de dibujar (para no rearmar la escena al tocar el tema)
+rep("headLabels();const v=$('view');\n  /* spec 6l N", "headLabels();const v=$('view'),bzV=v.querySelector('.onb-barrio .bz-escena');\n  /* spec 6l N")
+# la clase onb-barrio en <body> (para la calle debajo de todo y <main> sin relleno) solo mientras se ve el paso 0 de la Q; se quita en el resto de la bienvenida, en Armá tu plan, en Ajustes y en las pestañas
+rep("document.body.classList.add('onb-mode','onb-first');", "document.body.classList.add('onb-mode','onb-first');document.body.classList.toggle('onb-barrio',onbStep===0&&!bvOpt());")
+rep("document.body.classList.remove('onb-mode','onb-first');", "document.body.classList.remove('onb-mode','onb-first','onb-barrio');", 2)
+rep("document.body.classList.add('onb-mode');document.body.classList.remove('onb-first');", "document.body.classList.add('onb-mode');document.body.classList.remove('onb-first','onb-barrio');")
+# «Borrar todo» vuelve a mostrar la entrada
+rep("onbStep=0;onbWarned=false;onbData.debt=", "bzOlvida();onbStep=0;onbWarned=false;onbData.debt=")
+rep("function onbNext(){",
+    "/* Q · BARRIO (13b) · la entrada de la bienvenida: espera a que las capas estén decodificadas, entra una sola vez (no al recargar ni al tocar el tema; sí después de «Borrar todo») y arranca la cámara al terminar.\n"
+    "   bzPon: si la escena ya estaba en pantalla (tocar el tema, cambiar el idioma, otro render a medio entrar), la escena sigue viva (la cámara no salta, las capas se funden y la entrada no se corta); si el texto cambió (el idioma) se cambia solo el texto; si no había escena, se dibuja todo. */\n"
+    "let bzYa=false;\n"
+    "function bzVisto(){if(bzYa)return true;try{return sessionStorage.getItem(KEY+'.bzVisto')==='1';}catch(e){return false;}}\n"
+    "function bzOlvida(){bzYa=false;try{sessionStorage.removeItem(KEY+'.bzVisto');}catch(e){}}\n"
+    "function bzPon(v,html,viejo){const s0=viejo&&viejo.parentNode;\n"
+    "  if(s0&&s0.isConnected){const tp=document.createElement('template');tp.innerHTML=html;const nc=tp.content.querySelector('.bz-calle'),oc=s0.querySelector('.bz-calle');if(nc&&oc){if(nc.innerHTML!==oc.innerHTML){oc.replaceWith(nc);if(s0.classList.contains('bz-listo'))s0.classList.remove('bz-entra');}return;}}\n"
+    "  v.innerHTML=html;bzArranca();}\n"
+    "function bzArranca(){const s=document.querySelector('#view .onb-barrio');if(!s)return;\n"
+    "  if(matchMedia('(prefers-reduced-motion:reduce)').matches){bzYa=true;s.classList.add('bz-listo','bz-fin');return;}\n"
+    "  const entra=!bzVisto(),ims=[...s.querySelectorAll('.bz-escena img')];if(entra){bzYa=true;s.classList.add('bz-entra');try{sessionStorage.setItem(KEY+'.bzVisto','1');}catch(e){}}\n"
+    "  const listo=()=>{if(!s.isConnected||s.classList.contains('bz-listo'))return;s.classList.add('bz-listo');setTimeout(()=>{if(s.isConnected){s.classList.remove('bz-entra');s.classList.add('bz-fin');}},entra?1450:0);};\n"
+    "  if(!entra&&ims.every(i=>i.complete&&i.naturalWidth)){listo();return;}\n"
+    "  Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(listo);setTimeout(listo,4000);}\n"
+    "function onbNext(){")
+rep("/* Q · la ESCENA de la bienvenida (14 oct): de borde a borde (el relleno de <main> es de 20 px), proporción de la imagen reservada para que no salte al cargar; margen de abajo como el de la casa */\n"
+    ".onb-escena{max-width:none;margin:0 -20px 14px;aspect-ratio:780/582;overflow:hidden}.onb-escena img{height:100%;object-fit:cover}\n",
+    "/* Q · BARRIO (inicio) · la bienvenida con el barrio (14 oct, 15:45 UTC, Wilmer: «puedes hacer que la maqueta tenga el intro nuevo también?»; composición de la maqueta del barrio; entrada 13b). Color nuevo: SOLO --calle (el de la calle del arte), de noche y de día; lo demás, tokens de la Q.\n"
+    "   La noche del barrio NO está aprobada (prueba) y el brillo de estrellas y ventanas lo pinta el código (regla 8: decide Wilmer). Solo se animan transform y opacity (y el blur del título en la entrada). */\n"
+    "body.onb-barrio{--calle:#323D5B}\n"
+    ":root.light body.onb-barrio,:root[data-theme=\"light\"] body.onb-barrio{--calle:#C7DFF7}\n"
+    "body.onb-barrio main{padding:0;background:var(--calle);display:flex;flex-direction:column}\n"
+    ".onb.onb-barrio{--bz-h:100vh;--bz-vis:min(100vw,560px);--bz-alto:max(min(480px,calc(var(--bz-h) - 330px)),calc(var(--bz-vis)*1045/1400));--bz-ancho:calc(var(--bz-alto)*1400/1045);flex:1 0 auto;display:flex;flex-direction:column;padding:0}\n"
+    "@supports (height:1dvh){.onb.onb-barrio{--bz-h:100dvh}}\n"
+    ".bz-escena{position:relative;flex:none;height:var(--bz-alto);overflow:hidden;background:var(--calle)}\n"
+    ".bz-cuadro{position:absolute;left:0;top:0;right:0;bottom:0;transform-origin:50% 50%}\n"
+    ".bz-camara{position:absolute;left:0;top:0;height:var(--bz-alto);width:var(--bz-ancho);will-change:transform}\n"
+    ".bz-fin .bz-camara{animation:bzDeriva 70s ease-in-out infinite alternate}\n"
+    "@keyframes bzDeriva{from{transform:translateX(0)}to{transform:translateX(calc(var(--bz-vis) - var(--bz-ancho)))}}\n"
+    ".bz-capa{position:absolute;left:0;top:0;right:0;bottom:0;transition:opacity .8s}.bz-capa img{position:absolute;display:block;max-width:none}\n"
+    ".bz-fondo{left:0;top:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}\n"
+    ".bz-perro{left:44.36%;top:61.24%;width:9.7%;height:auto;transform-origin:50% 100%}.bz-perro.bz-n{left:44.07%;top:61.43%;width:10.04%}\n"
+    ".bz-fin .bz-perro{animation:bzRespira 4.2s ease-in-out infinite}\n"
+    "@keyframes bzRespira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.004,1.022)}}\n"
+    ".bz-brillo{left:0;top:0;width:100%;height:auto;mix-blend-mode:screen;opacity:0}\n"
+    ".bz-estrellas.bz-a{animation:bzTitila 5s ease-in-out infinite alternate}.bz-estrellas.bz-b{animation:bzTitila 7.3s ease-in-out -2s infinite alternate}\n"
+    "@keyframes bzTitila{from{opacity:.15}to{opacity:.95}}\n"
+    ".bz-ventanas{animation:bzCalor 6s ease-in-out infinite alternate}\n"
+    "@keyframes bzCalor{from{opacity:.05}to{opacity:.35}}\n"
+    ".bz-dia{opacity:0}:root.light .bz-dia,:root[data-theme=\"light\"] .bz-dia{opacity:1}:root.light .bz-noche,:root[data-theme=\"light\"] .bz-noche{opacity:0}\n"
+    "/* 13b · la entrada: hasta que las capas estén decodificadas se ve la calle; después entra una vez (bz-entra) y la cámara y el perro arrancan con bz-fin. Los botones se tocan desde el inicio */\n"
+    ".onb.onb-barrio:not(.bz-listo) .bz-cuadro,.onb.bz-entra:not(.bz-listo) .bz-texto>*{opacity:0}\n"
+    ".onb.onb-barrio.bz-entra{animation:none}\n"
+    ".bz-entra.bz-listo .bz-cuadro{animation:bzEntraEsc .6s cubic-bezier(.22,1,.36,1) both}\n"
+    ".bz-entra.bz-listo .bz-texto h1{animation:bzEntraTit .6s cubic-bezier(.22,1,.36,1) .3s both}\n"
+    ".bz-entra.bz-listo .bz-texto .eyebrow{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .3s both}\n"
+    ".bz-entra.bz-listo .bz-texto .lead{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .5s both}\n"
+    ".bz-entra.bz-listo .bz-texto .onb-promise{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .58s both}\n"
+    ".bz-entra.bz-listo .bz-texto .onb-priv{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .66s both}\n"
+    ".bz-entra.bz-listo .bz-texto button{animation:bzEntraBtn .6s cubic-bezier(.22,1,.36,1) .8s both}\n"
+    "@keyframes bzEntraEsc{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}\n"
+    "@keyframes bzEntraTit{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}\n"
+    "@keyframes bzEntraTxt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}\n"
+    "@keyframes bzEntraBtn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}\n"
+    "/* el texto, sobre la calle: centrado en lo que queda de pantalla si cabe; si no, desde arriba y la página baja con el dedo. Adentro, el texto de la Q tal cual (mismos márgenes: .bz-texto es un bloque normal) */\n"
+    ".bz-calle{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:6px 20px calc(32px + env(safe-area-inset-bottom,0px))}\n"
+    "@media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-brillo,.bz-cuadro,.bz-texto>*{animation:none!important}.bz-camara{transform:translateX(calc((var(--bz-vis) - var(--bz-ancho))/2))}.bz-estrellas.bz-a{opacity:.7}.bz-estrellas.bz-b{opacity:.4}.bz-ventanas{opacity:.2}}\n"
+    "/* Q · BARRIO (fin) */\n")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))

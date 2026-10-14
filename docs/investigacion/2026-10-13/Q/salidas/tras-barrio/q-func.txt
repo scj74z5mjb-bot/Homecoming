@@ -1,0 +1,70 @@
+OK    pf1c-fila-solo-en-tu-plata
+OK    q4-pro-una-sola-vez-en-la-fila
+OK    pf1c-ajustes-sin-fila
+OK    pf1c-flechita-347-a-390
+OK    sello-etiqueta-en-la-fila-44
+OK    pro-prendido-la-fila-sin-etiqueta
+OK    sello-etiqueta-en-la-hoja-72
+OK    sello-etiqueta-se-lee-en-pixeles
+OK    sello-etiqueta-de-la-hoja-se-lee-en-pixeles
+OK    q4-pro-de-la-derecha-tampoco-por-css
+OK    sello-solo-dos-lugares-y-un-solo-codigo
+OK    pf1c-hoja-botones-misma-altura-320
+OK    pf1c-hoja-dos-botones-iguales
+OK    pf1c-activar-lo-prende-sin-cobrar-y-apagar
+OK    pf1c-ahora-no
+OK    pf1c-puerta-11b-abre-la-misma-hoja
+OK    pf1c-la-o-sin-nada
+OK    pf2-sin-gasto-de-hoy
+OK    src-pegado
+OK    src-ejemplo
+OK    src-ejemplo-no-se-ve
+OK    src-sobrevive-al-respaldo
+OK    src-no-sale-en-el-respaldo-cifrado
+OK    src-no-sobrevive-a-borrar-todo-ni-a-otro-ejemplo
+OK    pf2a-cuenta-de-una
+OK    pf2a-comercio-nuevo-sin-grupo-cuenta
+OK    pf2a-tocar-grupo-y-volver-a-tocar
+OK    pf2a-quitar-pregunta
+OK    pf2a-escapa-el-comercio
+OK    pf2a-escapa-el-comercio-en-la-hoja-del-gasto
+OK    pf2b-una-linea-dentro-de-tu-mes
+OK    quincena-dos-cajitas-dentro-de-tu-mes
+OK    quincena-tocar-cualquiera-abre-el-mismo-detalle
+OK    quincena-variante-fila-con-q-fila
+OK    quincena-sin-rojo
+OK    pf4b-tu-mes-lleva-lo-del-pro
+OK    consejo-sale-de-tu-plata-con-el-pro
+OK    consejo-tu-plata-sin-pro-sin-consejo
+OK    por-dia-hoja-sin-la-frase-de-arriba
+OK    consejo-al-final-de-hoy
+OK    consejo-despues-de-pagar-uno-solo
+OK    consejo-no-empuja-el-pago-ni-ya-pague
+OK    pf6-las-cajitas-se-llenan-solas
+OK    pf6-frase-a-la-vista-solo-si-no-alcanza
+OK    pf6-frase-en-ingles
+OK    comas-yp3-y-pro
+OK    comas-poliza-yp3
+OK    h1-ingles-px_ob_h3note
+OK    h1-hoja-a-y-quincena-del-pro
+OK    h1-sin-pro-la-hoja-no-trae-la-quincena
+OK    nombre-no-sale-en-hoy
+OK    nombre-en-la-bienvenida-con-el-texto-original
+OK    bienvenida-barrio-capas-y-composicion
+OK    bienvenida-barrio-camara-perro-estrellas-y-reducir-movimiento
+      «Empezar» (borde de abajo al abrir, sin bajar; pantalla): es light 390×844: 828 · es light 360×740: 758 (bajando) · es light 375×667: 685 (bajando) · es light 390×664: 682 (bajando) · es light 320×568: 638 (bajando) · en light 390×844: 828 · en light 360×740: 809 (bajando) · en light 375×667: 685 (bajando) · en light 390×664: 682 (bajando) · en light 320×568: 678 (bajando)
+OK    bienvenida-barrio-botones-dentro-y-tocables
+OK    bienvenida-barrio-tema-recargar-borrar-y-salir
+      cuadros de la entrada (cuántos, de más de 50 ms, el más largo en ms, cuándo arrancó desde que se abrió la página en ms; la escena de día llega a los 0,8 s): ('light', 390, 844): (96, 0, 17, 1165) · ('dark', 390, 844): (96, 0, 17, 1154) · ('light', 320, 568): (96, 0, 17, 1153) · ('dark', 360, 740): (96, 0, 17, 1137)
+OK    bienvenida-barrio-entrada
+OK    bienvenida-barrio-reducir-movimiento-todo-visible-en-el-primer-cuadro
+OK    bienvenida-barrio-entrada-no-se-repite-y-borrar-todo-la-repite
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (188, 0, 18) · ('light', '320x568'): (188, 0, 20) · ('dark', '390x844'): (188, 0, 29) · ('dark', '320x568'): (188, 0, 19)
+OK    bienvenida-barrio-solo-transform-y-cuadros
+      contraste en píxeles (letra contra el fondo real): light 390 .eyebrow: 5.1 · light 390 h1: 10.32 · light 390 .lead: 10.32 · light 390 .onb-promise: 10.32 · light 390 .onb-priv: 10.32 · light 390 [data-action=onb-next]: 6.54 · light 390 [data-action=onb-demo]: 5.78 · light 320 .eyebrow: 5.1 · light 320 h1: 10.32 · light 320 .lead: 10.32 · light 320 .onb-promise: 10.32 · light 320 .onb-priv: 10.32 · light 320 [data-action=onb-next]: 6.54 · light 320 [data-action=onb-demo]: 5.78 · dark 390 .eyebrow: 7.12 · dark 390 h1: 9.55 · dark 390 .lead: 9.55 · dark 390 .onb-promise: 9.55 · dark 390 .onb-priv: 9.55 · dark 390 [data-action=onb-next]: 8.17 · dark 390 [data-action=onb-demo]: 6.16 · dark 320 .eyebrow: 7.12 · dark 320 h1: 9.55 · dark 320 .lead: 9.55 · dark 320 .onb-promise: 9.55 · dark 320 .onb-priv: 9.55 · dark 320 [data-action=onb-next]: 8.17 · dark 320 [data-action=onb-demo]: 6.16
+OK    bienvenida-barrio-textos-claros-en-pixeles
+OK    recorrido-de-hoy-y-de-tu-plata-siguen-andando
+OK    diccionario-paridad-es-en
+OK    codigo-sin-lookbehind-webp-colores-ni-tokens-nuevos
+romper: False | comprobaciones: 64 | con falla: 0 | errores de consola: ninguno
+OK

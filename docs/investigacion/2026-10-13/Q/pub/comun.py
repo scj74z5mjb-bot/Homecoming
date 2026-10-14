@@ -13,6 +13,7 @@ def servir():
     # la carpeta de prueba: index.html envuelto + stk/ e icons/ de la carpeta real (enlaces simbólicos); capturas/ queda fuera
     for n in ('stk', 'icons'):
         d = f'{WRAP}/{n}'
+        if os.path.islink(d) and os.readlink(d) != f'{PUB}/{n}': os.remove(d)   # 14 oct: con PUB= otra carpeta, el enlace viejo seguía sirviendo el stk/ de la carpeta de siempre
         if not os.path.islink(d): os.symlink(f'{PUB}/{n}', d)
     html = open(f'{PUB}/index.html', encoding='utf-8').read()
     # SK_SIN=1: esqueleto mínimo, sin el body{margin:0} ni el [hidden]{display:none!important} del esqueleto del autor (así podría armarlo el visor)

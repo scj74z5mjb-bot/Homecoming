@@ -1,4 +1,4 @@
-# [Q, 13 oct: adaptada de pro-opciones/guiones/pf-desbordes.py; casos de lo que eligió Wilmer; la etiqueta PRO (14 oct: con contorno) también cumple la letra de 14 px; 14 oct: caso nuevo de la bienvenida con la escena]
+# [Q, 13 oct: adaptada de pro-opciones/guiones/pf-desbordes.py; casos de lo que eligió Wilmer; la etiqueta PRO (14 oct: con contorno) también cumple la letra de 14 px; 14 oct: caso nuevo de la bienvenida con la escena; 14 oct, tarde: ese caso pasa a ser la bienvenida con el barrio]
 # Desbordes de cada variante (la medida de p-desbordes.py de la P: la misma función de medir, comprobada al arrancar contra la de p-desbordes.py).
 # Falla si: scroll de lado; un elemento con el borde fuera de [0, ancho]; texto visible de menos de 14 px; botón, fila, campo o botón de .seg de menos de 44 px de alto
 # (o de ancho, los botones); texto de una cajita fuera de su cajita; o si falta la pieza que el caso tiene que mostrar.
@@ -39,7 +39,7 @@ A('ya-pague-escribiendo', 'pro', "tab='today';render();shPay('d1',140000);setTim
 A('ya-pague-no-alcanza', 'pro', "tab='today';render();shPay('d1',10000)", '#sheet', '#pOver')
 A('ya-pague-grande', 'pro', "tab='today';render();shPay('d2',123456789)", '#sheet', '#ypB')
 A('ya-pague-grande-no-alcanza', 'pro', "tab='today';render();shPay('d1',1000)", '#sheet', '#pOver')
-A('bienvenida-escena', 'pro', "document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true)", '#view', '#view .onb-escena img')   # 14 oct: la escena a todo el ancho; nada fuera de pantalla ni scroll de lado
+A('bienvenida-barrio', 'pro', "document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true)", '#view', '#view .bz-escena .bz-camara')   # 14 oct (tarde): la bienvenida con el barrio (bloque 13); reemplaza el caso de la escena fija; nada fuera de pantalla ni scroll de lado
 A('ingreso-a', 'pro', "shSettings('sSal')", '#sheet', '#sheet .ing-duo')
 A('ingreso-a-cambiar-con-quincena', 'pro', "shSettings('sSal');document.getElementById('ingChg').click()", '#sheet', '#pQon')
 A('ingreso-a-cambiar-con-quincena-grande', 'pro', "shSettings('sSal');document.getElementById('ingChg').click()", '#sheet', '#pQa', GRANDE)

@@ -1,0 +1,62 @@
+      falló con su error [capas] · copia del código: <div class="bz-escena" aria-hidden="true">
+      falló con su error [carga] · copia del código: src="stk/barrio-escena-noche.webp"
+      falló con su error [alt] · copia del código: src="stk/barrio-perro-dia.png" alt=""
+      falló con su error [alto] · .bz-escena{height:200px!important}
+      falló con su error [alto] · .onb.onb-barrio{--bz-alto:480px!important}
+      falló con su error [camara-ancho] · .bz-camara{width:100%!important}
+      falló con su error [ancho] · body.onb-barrio main{padding:22px 20px 112px!important}
+      falló con su error [noche] · .bz-noche{opacity:0!important}
+      falló con su error [noche] · :root.light .bz-noche{opacity:1!important}
+      falló con su error [perro] · .bz-perro{left:10%!important}
+      falló con su error [perro] · .bz-perro.bz-n{top:40%!important}
+      falló con su error [calle] · body.onb-barrio main{background:var(--ink)!important}
+      falló con su error [texto-sobre-arte] · .bz-calle{margin-top:-120px!important}
+      falló con su error [scroll] · .bz-escena{margin-right:-60px!important}
+      falló con su error [pix] · .bz-fondo{opacity:0!important}
+      falló con su error [calle] · copia del código: onbStep===0&&!bvOpt());
+VISTA FALLAR bienvenida-barrio-capas-y-composicion: 16 de 16 sabotajes fallaron, cada uno con su error: [capas] [carga] [alt] [alto] [alto] [camara-ancho] [ancho] [noche] [noche] [perro] [perro] [calle] [texto-sobre-arte] [scroll] [pix] [calle]
+      falló con su error [camara-quieta] · .bz-camara{animation:none!important}
+      falló con su error [perro-quieto] · .bz-perro{animation:none!important}
+      falló con su error [estrellas-quietas] · .bz-estrellas{animation:none!important}
+      falló con su error [reducir-mueve] · .bz-camara{animation:bzDeriva 70s ease-in-out -35s infinite alternate!important}.bz-perro{animation:bzRespira 
+      falló con su error [reducir-centro] · copia del código: .bz-camara{transform:translateX(calc((var(--bz-vis) - var(--
+VISTA FALLAR bienvenida-barrio-camara-perro-estrellas-y-reducir-movimiento: 5 de 5 sabotajes fallaron, cada uno con su error: [camara-quieta] [perro-quieto] [estrellas-quietas] [reducir-mueve] [reducir-centro]
+      falló con su error [tocable-44] · #view .onb-barrio .btn.wide{min-height:0!important;height:36px!important;padding:0!important}
+      falló con su error [fuera] · #view .onb-barrio [data-action=onb-demo]{margin-left:120px!important}
+      falló con su error [tapado] · .bz-escena{position:fixed!important;left:0!important;right:0!important;top:0!important;height:100vh!important;
+      falló con su error [alcanza] · .onb.onb-barrio{height:calc(100vh - 69px);overflow:hidden;flex:none}
+VISTA FALLAR bienvenida-barrio-botones-dentro-y-tocables: 4 de 4 sabotajes fallaron, cada uno con su error: [tocable-44] [fuera] [tapado] [alcanza]
+      falló con su error [tema-saca] · copia del código: S.theme=isDark()?'light':'dark';save();applyTheme();render(t
+      falló con su error [tema-noche] · .bz-noche{opacity:0!important}
+      falló con su error [recargar] · copia del código: if(!entra&&ims.every(i=>i.complete&&i.naturalWidth)){listo()
+      falló con su error [borrar] · copia del código: onbStep=0;onbWarned=false;onbData.debt=
+      falló con su error [queda-clase] · copia del código: document.body.classList.toggle('onb-barrio',onbStep===0&&!bv
+VISTA FALLAR bienvenida-barrio-tema-recargar-borrar-y-salir: 5 de 5 sabotajes fallaron, cada uno con su error: [tema-saca] [tema-noche] [recargar] [borrar] [queda-clase]
+      falló con su error [sin-decodificar] · copia del código: Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Pro
+      falló con su error [estado-final] · .bz-entra.bz-listo .bz-texto button{animation-duration:2.4s!important}
+      falló con su error [estado-final] · .bz-entra.bz-listo .bz-texto h1{animation-name:bzQueda!important}@keyframes bzQueda{from{opacity:0}to{opacity:
+Traceback (most recent call last):
+  File "$SP/q10/guiones/q-func.py", line 982, in <module>
+    sys.exit(0 if asyncio.run(con_navegador(main)) else 1)
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "$SP/q10/guiones/pf_comun.py", line 42, in con_navegador
+    try: return await fn(b)
+                ^^^^^^^^^^^
+  File "$SP/q10/guiones/q-func.py", line 961, in main
+    r = await correr(c, vr, i)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "$SP/q10/guiones/q-func.py", line 929, in correr
+    fn = con_src(f'{nom}-{idx}', vr['c'][0], vr['c'][1]); borrar.append(fn)
+  File "$SP/q10/guiones/q-func.py", line 24, in con_src
+    assert BASE.count(viejo) == 1, (nom, BASE.count(viejo), viejo[:60])
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('bienvenida-barrio-entrada-3', 0, 'entra?1500:0')

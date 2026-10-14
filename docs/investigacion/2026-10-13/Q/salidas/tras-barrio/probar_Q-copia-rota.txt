@@ -1,0 +1,112 @@
+OK    título «Homecoming maqueta Q» y ningún «maqueta O», «P», «N» ni «M» 
+OK    la barra dice «Maqueta Q · PRO · no es tu app» 
+OK    misma llave de datos que M y N (homecoming.v7.maqM) y ninguna del prototipo (homecoming.v7.proto) 
+OK    sin manifiesto, sin service worker activo, sin <html>/<head>/<body class> 
+OK    sin «lookbehind» (lookbehind) 
+OK    sin nombres de modelos de IA ni xlsx en el texto publicado 
+OK    el panel ofrece «Ejemplo del PRO», «Cargar datos de ejemplo», «Ejemplo que no alcanza», el PRO en tres (Con el PRO · Sin el PRO · La O, tal cual) y «Quincena como fila» 
+OK    la carpeta tiene solo index.html, stk e icons 
+OK    capa del barrio stk/barrio-escena-dia.webp: existe, WEBP de 1400 × 1045, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta 
+OK    capa del barrio stk/barrio-escena-noche.webp: existe, WEBP de 1400 × 1045, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta 
+OK    capa del barrio stk/barrio-perro-dia.png: existe, PNG de 136 × 111, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta 
+FALLA capa del barrio stk/barrio-perro-noche.png: existe, PNG de 141 × 114, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta · ("[Errno 2] No such file or directory: '$TMP/…", "[Errno 2] No such file or directory: '$TMP/…", None, "[Errno 2] No such file or directory: '$TMP/…", 1
+OK    capa del barrio stk/barrio-estrellas-a.png: existe, PNG de 1400 × 1045, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta 
+OK    capa del barrio stk/barrio-estrellas-b.png: existe, PNG de 1400 × 1045, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta 
+OK    capa del barrio stk/barrio-ventanas-brillo.png: existe, PNG de 1400 × 1045, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta 
+FALLA la escena fija de la mañana (escena-bienvenida-780.webp) ya no está ni en stk/ ni en el index 
+FALLA en stk/ solo están los 8 stickers y las 7 capas del barrio · ['barrio-escena-dia.webp', 'barrio-escena-noche.webp', 'barrio-estrellas-a.png', 'barrio-estrellas-b.png', 'barrio-perro-dia.png', 'barrio-ventanas-brillo.png', 'escena-bienvenida-780.webp', 'stk-01.webp', 'stk-02.webp', 'stk-03.webp', 'stk-04.webp', 'stk-05.w
+OK    320-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    320-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 320-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 320, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 320, 'fin': True, 'cam': 'bzDeriva', 'noche': 0, 'join': True, 'bs': [[280, 52, 20, 300], [280, 52, 20, 300], [280, 71, 20, 300]]}
+OK    320-light con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    320-light panel abierto dentro de la pantalla y sin desborde 
+OK    320-light botones >= 44 x 44 
+OK    320-light letra >= 14 px en barra y panel 
+OK    320-light sin errores de consola 
+OK    320-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    320-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 320-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 320, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 320, 'fin': True, 'cam': 'bzDeriva', 'noche': 1, 'join': True, 'bs': [[280, 52, 20, 300], [280, 52, 20, 300], [280, 71, 20, 300]]}
+OK    320-dark con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    320-dark panel abierto dentro de la pantalla y sin desborde 
+OK    320-dark botones >= 44 x 44 
+OK    320-dark letra >= 14 px en barra y panel 
+OK    320-dark sin errores de consola 
+OK    360-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    360-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 360-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 360, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 360, 'fin': True, 'cam': 'bzDeriva', 'noche': 0, 'join': True, 'bs': [[320, 52, 20, 340], [320, 52, 20, 340], [320, 71, 20, 340]]}
+OK    360-light con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    360-light panel abierto dentro de la pantalla y sin desborde 
+OK    360-light botones >= 44 x 44 
+OK    360-light letra >= 14 px en barra y panel 
+OK    360-light sin errores de consola 
+OK    360-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    360-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 360-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 360, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 360, 'fin': True, 'cam': 'bzDeriva', 'noche': 1, 'join': True, 'bs': [[320, 52, 20, 340], [320, 52, 20, 340], [320, 71, 20, 340]]}
+OK    360-dark con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    360-dark panel abierto dentro de la pantalla y sin desborde 
+OK    360-dark botones >= 44 x 44 
+OK    360-dark letra >= 14 px en barra y panel 
+OK    360-dark sin errores de consola 
+OK    384-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    384-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 384-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 384, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 384, 'fin': True, 'cam': 'bzDeriva', 'noche': 0, 'join': True, 'bs': [[344, 52, 20, 364], [344, 52, 20, 364], [327, 46, 29, 355]]}
+OK    384-light con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    384-light panel abierto dentro de la pantalla y sin desborde 
+OK    384-light botones >= 44 x 44 
+OK    384-light letra >= 14 px en barra y panel 
+OK    384-light sin errores de consola 
+OK    384-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    384-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 384-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 384, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 384, 'fin': True, 'cam': 'bzDeriva', 'noche': 1, 'join': True, 'bs': [[344, 52, 20, 364], [344, 52, 20, 364], [327, 46, 29, 355]]}
+OK    384-dark con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    384-dark panel abierto dentro de la pantalla y sin desborde 
+OK    384-dark botones >= 44 x 44 
+OK    384-dark letra >= 14 px en barra y panel 
+OK    384-dark sin errores de consola 
+OK    390-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    390-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 390-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 390, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 390, 'fin': True, 'cam': 'bzDeriva', 'noche': 0, 'join': True, 'bs': [[350, 52, 20, 370], [350, 52, 20, 370], [327, 46, 32, 358]]}
+OK    390-light con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    390-light panel abierto dentro de la pantalla y sin desborde 
+OK    390-light botones >= 44 x 44 
+OK    390-light letra >= 14 px en barra y panel 
+OK    390-light sin errores de consola 
+OK    390-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    390-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 390-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 390, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 390, 'fin': True, 'cam': 'bzDeriva', 'noche': 1, 'join': True, 'bs': [[350, 52, 20, 370], [350, 52, 20, 370], [327, 46, 32, 358]]}
+OK    390-dark con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    390-dark panel abierto dentro de la pantalla y sin desborde 
+OK    390-dark botones >= 44 x 44 
+OK    390-dark letra >= 14 px en barra y panel 
+OK    390-dark sin errores de consola 
+OK    414-light carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    414-light la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 414-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 414, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 414, 'fin': True, 'cam': 'bzDeriva', 'noche': 0, 'join': True, 'bs': [[374, 52, 20, 394], [374, 52, 20, 394], [327, 46, 44, 370]]}
+OK    414-light con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    414-light panel abierto dentro de la pantalla y sin desborde 
+OK    414-light botones >= 44 x 44 
+OK    414-light letra >= 14 px en barra y panel 
+OK    414-light sin errores de consola 
+OK    414-dark carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app» 
+OK    414-dark la barra mide >= 44, llega de borde a borde y no hay desborde horizontal 
+FALLA 414-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche · {'l': 0, 'r': 414, 'n': 7, 'ok': False, 'alt': True, 'aria': 'true', 'casa': 0, 'sw': 414, 'fin': True, 'cam': 'bzDeriva', 'noche': 1, 'join': True, 'bs': [[374, 52, 20, 394], [374, 52, 20, 394], [327, 46, 44, 370]]}
+OK    414-dark con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla 
+OK    414-dark panel abierto dentro de la pantalla y sin desborde 
+OK    414-dark botones >= 44 x 44 
+OK    414-dark letra >= 14 px en barra y panel 
+OK    414-dark sin errores de consola 
+
+TOTAL 97 comprobaciones, 84 pasan, 13 fallan
+  FALLA: capa del barrio stk/barrio-perro-noche.png: existe, PNG de 141 × 114, 160 KB o menos, sin metadatos y el index la pide una vez con esa ruta
+  FALLA: la escena fija de la mañana (escena-bienvenida-780.webp) ya no está ni en stk/ ni en el index
+  FALLA: en stk/ solo están los 8 stickers y las 7 capas del barrio
+  FALLA: 320-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 320-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 360-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 360-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 384-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 384-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 390-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 390-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 414-light la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
+  FALLA: 414-dark la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche
