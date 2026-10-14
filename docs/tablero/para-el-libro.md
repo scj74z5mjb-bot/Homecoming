@@ -242,3 +242,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer (19:55:09Z): «claude este mes $250 pero quiero devolverme al de $100 / Figma fueron 24 y weave 14 creo y de gpt fueron 20 pero ese no cuenta la verdad. anual creo que 14 mil me suena, es como un intermedio»
 - Queda: (1) las herramientas de la proyección son US$138 al mes (Claude 100, Figma 24, Weave 14 «creo»; ChatGPT no cuenta) y US$288 este mes. (2) El precio central de la proyección pasa a un anual de ₡14.000 (le suena; es una inclinación, no un precio cerrado: nada se cobra antes del abogado).
 - No comprobado: el monto de Weave («creo»). Astra no lo mencionó.
+
+## 14 oct 2026, 2:00 p. m. CR (20:00Z) · dominio .com, pago desde la app, mensual y anual (hilo de Tablero)
+- Wilmer (20:00:53Z): «domino .cr no sirve. es carísimo, un .com es mejor y me gustaría que los usuarios puedan pagar desde el app y que haya mensual o anual no?»
+- Queda decidido: (1) el dominio es un .com, no un .cr. Sin elegir el nombre del dominio (el nombre de la app no cambia antes de la beta).
+- Lo que quiere, sin decidir cómo: (2) que se pueda pagar el PRO desde la app; (3) que haya mensual y anual. Tablero propone primero averiguar qué pasarela en Costa Rica cobra mensual desde una PWA (Tilopay, ONVO Pay u otra), con comisiones; espera su sí.
+- No comprobado: el precio del .com (S5 §4.2 lo estima en US$10–15 al año, sin verificar). Nada se cobra antes del abogado.
