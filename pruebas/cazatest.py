@@ -694,7 +694,7 @@ async def op_wiz(pg, e, M):
     if S.get('method') != method:
         e.D('guardado_metodo', app=S.get('method'), paso5=method)
     # lo guardado: filas del mes y fecha con S (las funciones de la app sobre lo guardado), y el plan termina
-    saved = await pg.evaluate("""()=>{const mp=monthPayments(),R=plan();return {rows:mp.map(x=>[x.d.name,x.amount]),fin:R.ok?planEndLabel(S.debts,R):null,ok:R.ok,mins:mins()}}""")
+    saved = await pg.evaluate("""()=>{const mp=monthPayments(),R=plan();return {rows:mp.map(x=>[x.d.name,x.amount]),fin:R.ok?(typeof planEndQ==='function'?(e=>monthsLabel(e.m,e.sh))(planEndQ(S.debts,S.budget,S.method,R,mp)):planEndLabel(S.debts,R)):null,ok:R.ok,mins:mins()}}""")
     sr = sorted([(n, Mo.round_half_up(a)) for n, a in saved['rows'] if n in names.values()])
     if sr != app_rows:
         e.D('guardado_filas_vs_paso5', paso5=app_rows, guardado=sr)

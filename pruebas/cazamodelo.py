@@ -178,16 +178,17 @@ def mes_pagos(W, budget, method, pays, ym):
 
 
 def fin_plan(W, budget, method, pays, ym, hoy):
-    """«Terminás todo en N meses (mes de año)»: el mes en que la última con saldo queda en cero; un mes más si esa ya tiene su pago de este mes anotado."""
+    """«Terminás todo en N meses (mes de año)». v7.61 (spec «Reglas exactas de la fecha quieta», F1, F2 y F5 propuesta A): sale del modelo aparte
+       fechaquieta_ref.py (escrito por otro agente solo desde el spec): el plan desde la base del mes; el mes 1 es este mes. Antes (v7.59–v7.60.2) corría un mes
+       la fecha con las deudas de pago completo. Aquí no hay pagos de antes del plan (pre, 6l S D1): el arnés los borra, así que la excepción de F2 no entra."""
     R = sim(W, budget, method)
     if not R[0]:
         return None
-    m, sh = R[1], 0
-    hechas = {x['id'] for x in mes_pagos(W, budget, method, pays, ym) if x['paid']}   # v7.59 (P6 a): la fecha corre un mes solo con el pago del mes completo
-    for d in W:
-        p = R[3].get(d['id'])
-        regd = d['id'] in hechas
-        if d['balance'] > .005 and p and regd and p + 1 > m + sh:
-            m, sh = p, 1
-    k = hoy.month - 1 + m - 1 + sh
-    return f"{m} {'mes' if m == 1 else 'meses'} ({MESES[k % 12]} de {hoy.year + k // 12})"
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fechaquieta_ref as FQ
+    ds = [dict(FQ.deuda(d['id'], d['balance'], d['apr'], d['min'], d.get('ins', 0), cuota=d.get('type') == 'cuotas'), faltan=d.get('onb') is True) for d in W]
+    ps = [FQ.pago_normal(p['debt'], p['date'], p['total'], p.get('interest', 0), p.get('ins', 0), bool(p.get('extra'))) for p in pays]
+    r = FQ.terminas(ds, ps, hoy.isoformat()[:10], budget, method)
+    if not r['ok'] or not r['N']:
+        return None
+    y, mo = map(int, r['fin'].split('-')); m = r['N']
+    return f"{m} {'mes' if m == 1 else 'meses'} ({MESES[mo - 1]} de {y})"
