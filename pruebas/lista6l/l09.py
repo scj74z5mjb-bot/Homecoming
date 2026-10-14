@@ -20,12 +20,14 @@ async def caso(nueva):
     R['ok_termino'] = await terminar_wiz(pg)
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
     R['tu_plan'] = pc['parrafos']
-    R['ok_deudas_la_mas_cara'] = 'Con tus deudas, los dos órdenes dan lo mismo: la más pequeña también es la más cara. Elegí cualquiera.' in pc['todo']
-    await pg.click('#planCard [data-action=method][data-m=avalanche]'); await esperar(pg, 600)
+    # v7.61 (spec cierre de v7.60, punto 9): antes «Con tus deudas, los dos órdenes dan lo mismo: la más pequeña también es la más cara. Elegí cualquiera.»; esa frase y el porqué se fueron: con los dos órdenes iguales
+    # no sale nada del orden, y Tu plan dice cuándo terminás (lo de más es ₡0: no sale «Lo de más va a»)
+    R['ok_deudas_la_mas_cara'] = await orden_oculto(pg) and 'también es la más cara' not in pc['todo'] and await orden_dice(pg, None)
+    await camino(pg, 'avalanche')
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
-    linea = next((p for p in pc['parrafos'] if p.startswith('Primero')), '')
+    linea = await linea_orden(pg)
     R['linea_mas_cara_primero'] = linea
-    R['ok_linea_la_mas_cara'] = linea.startswith('Primero Tarjeta Popular, la más cara (36% al año)')
+    R['ok_linea_la_mas_cara'] = await orden_dice(pg, None) and 'la más cara' not in linea and '36%' not in linea   # antes: «Primero Tarjeta Popular, la más cara (36% al año)…»
     R['errores'] = errs; await ctx.close(); return R
 
 if __name__ == '__main__':

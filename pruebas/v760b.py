@@ -9,6 +9,8 @@
 # Reloj fijo: sábado 3 de octubre de 2026, 10:00 (-06:00). Puertos al azar entre 20000 y 60000. Un navegador a la vez.
 # Sale con código 1 si algún caso FALLA o se CAE (EXCEPCION = un defecto de la prueba, no de la app).
 import asyncio, functools, json, os, random, re, socket, subprocess, sys, tempfile, threading, time, traceback, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mesesref import fin_tu_plan, fin_estado
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
 
@@ -224,6 +226,9 @@ CUO1 = [CEL]                              # tu cuota: ₡40,000
 TARJ = deuda('t1', 'Tarjeta', 'card', 60000, 15000, 15, apr=36)
 TARJ_CUO = [TARJ, CEL]                    # tus pagos suman ₡55,000
 PRES10 = deuda('l1', 'Prestamo', 'loan', 100000, 10000, 10, apr=10)
+# v7.61 (spec cierre de v7.60, punto 9): «Cuál va primero», el ahorro y «¿Por qué este orden?» solo salen si los dos órdenes dan un plan distinto (meses o intereses): con UNA sola deuda con intereses no salen. Este es el control
+# de que SÍ salen: una tarjeta barata y chica, un préstamo caro y grande y una compra a cuotas (bola de nieve ₡68,456 de intereses y avalancha ₡66,555 con ₡100,000 al mes: modelo independiente fechaquieta_ref)
+TARJ2_CUO = [deuda('t2', 'Tarjeta', 'card', 60000, 15000, 15, apr=10), deuda('l2', 'Prestamo', 'loan', 400000, 20000, 10, apr=36), CEL]
 PAGADA = deuda('t0', 'Tarjeta vieja', 'card', 0, 15000, 15, apr=36)          # saldo 0: no es una deuda que quede
 ONB = deuda('o1', 'Faltan de anotar', 'loan', 500000, 30000, 15, apr=20, onb=True)
 
@@ -255,6 +260,13 @@ STARTS_JS = "()=>{const e=document.querySelector('.wiz .wz-starts');return e&&e.
 
 
 def dinero(n): return '₡{:,}'.format(n)
+
+
+def linea_orden(ds, presu, lang, va=None, cuotas=True, S=None):
+    """# v7.61 (spec cierre de v7.60, punto 9): lo que dice #planOrder: «Lo de más va a {va}. » (solo con lo de más, varias deudas y no solo cuotas) + «Terminás todo en unos {n} meses.» (n del modelo independiente; con `S` toma las deudas
+    como las dejó la app) + la nota de las compras a cuotas, si hay."""
+    fin = fin_estado(S, lang) if S else fin_tu_plan(ds, presu, lang=lang)
+    return ((f'Lo de más va a {va}. ' if lang == 'es' else f'What you add on top goes to {va}. ') if va else '') + fin + ((' ' + T9[lang]) if cuotas else '')
 
 
 async def linea_pago(P):
@@ -350,7 +362,8 @@ async def d1_01(E, o):
                 P = await E.nueva(estado(CUO2, budget=presu), lang=lang, W=W)
                 await P.ir('debts')
                 nombre = f'dos cuotas · pago {dinero(presu)}'
-                o.eq(f'{et} · {nombre} · no hay línea de orden (#planOrder)', await P.ev(ORDER_JS), None)
+                # v7.61 (spec cierre de v7.60, punto 9): antes no había #planOrder con solo compras a cuotas; ahora dice solo cuándo terminás y la nota de las cuotas (sin «Primero…» ni «Lo de más va a»)
+                o.eq(f'{et} · {nombre} · la línea de orden (#planOrder) dice solo cuándo terminás y la nota de las cuotas', await P.ev(ORDER_JS), linea_orden(CUO2, presu, lang))
                 await sin_frases_de_primero(o, P, et, lang, await P.texto('#planCard'), nombre)
                 esperada = MIN_CUO[lang].format(b=dinero(presu)) if presu == 70000 else MAS_CUO2[lang]
                 o.eq(f'{et} · {nombre} · la línea «Pagás … al mes»', await linea_pago(P), esperada)
@@ -371,10 +384,17 @@ async def d1_01(E, o):
                     P = await E.nueva(estado(TARJ_CUO, budget=presu), lang=lang, W=W)
                     await P.ir('debts')
                     nombre = f'control · tarjeta + cuota · pago {dinero(presu)}'
-                    o.eq(f'{et} · {nombre} · sigue «Primero Tarjeta, la única que cobra intereses.»', (await P.ev(ORDER_JS) or '')[:len(UNICA[lang].format(n='Tarjeta'))], UNICA[lang].format(n='Tarjeta'))
+                    # v7.61 (spec cierre de v7.60, punto 9): antes «Primero Tarjeta, la única que cobra intereses.»; ahora «Lo de más va a Tarjeta.» (solo con lo de más) + cuándo terminás + la nota de las cuotas
+                    o.eq(f'{et} · {nombre} · Tu plan dice a quién va lo de más, cuándo terminás y la nota de las cuotas', await P.ev(ORDER_JS), linea_orden(TARJ_CUO, presu, lang, va=None if larga else 'Tarjeta'))
                     if larga: o.eq(f'{et} · {nombre} · la línea es plan_budget_min de siempre', await linea_pago(P), MIN_LARGA[lang].format(b=dinero(presu)))
-                    o.eq(f'{et} · {nombre} · siguen «¿Por qué este orden?» y los dos botones de orden', await P.ev(VISIBLES_ORDEN_JS), 3)
+                    o.eq(f'{et} · {nombre} · con UNA sola deuda con intereses los dos órdenes dan el mismo plan: no salen «¿Por qué este orden?» ni los botones de orden', await P.ev(VISIBLES_ORDEN_JS), 0)
                     await P.cerrar()
+                # v7.61 (spec cierre de v7.60, punto 9): control de que «Cuál va primero» SÍ sale cuando los dos órdenes dan un plan distinto (dos deudas con intereses y una cuota)
+                P = await E.nueva(estado(TARJ2_CUO, budget=100000), lang=lang, W=W)
+                await P.ir('debts')
+                o.eq(f'{et} · control · dos con intereses + cuota · los dos órdenes dan un plan distinto: salen «¿Por qué este orden?» y los dos botones', await P.ev(VISIBLES_ORDEN_JS), 3)
+                tx_ = await P.texto('#planCard'); o.si(f'{et} · control · dos con intereses + cuota · sale «Cuál va primero»', tiene_ci(tx_, 'Cuál va primero' if lang == 'es' else 'Which goes first'), tx_[:200])
+                await P.cerrar()
 
 
 @caso('d1-02', 'Decidido 8 oct · 1 (misma condición que cuoSolo: toda deuda CON SALDO es compra a cuotas) · una sola cuota, una tarjeta ya pagada + cuotas y el camino «avalancha» guardado: sin «Primero {name}…» y con lo de más en 0 la línea nueva; con «Faltan de anotar», un préstamo al 10 % o una tarjeta + cuotas todo queda como hoy')
@@ -388,13 +408,11 @@ async def d1_02(E, o):
             P = await E.nueva(estado(ds, budget=presu, method=metodo), lang=lang, W=W)
             await P.ir('debts')
             o.sin_rx(f'{et} · {nombre} · no nombra una deuda «primero»', await P.texto('#planCard'), RX_PRIMERO[lang], ci=False)
-            if nombre != 'una cuota' and nombre != 'préstamo pagado + una cuota':
-                o.eq(f'{et} · {nombre} · no hay línea de orden (#planOrder)', await P.ev(ORDER_JS), None)
+            # v7.61 (spec cierre de v7.60, punto 9): antes no había #planOrder con solo cuotas (y con una sola no se probaba: el spec no lo decía); ahora dice cuándo terminás y la nota de las cuotas, con una o con varias
+            o.eq(f'{et} · {nombre} · la línea de orden (#planOrder) dice solo cuándo terminás y la nota de las cuotas', await P.ev(ORDER_JS), linea_orden(ds, presu, lang))
             o.eq(f'{et} · {nombre} · la línea «Pagás … al mes»', await linea_pago(P), MIN_CUO[lang].format(b=dinero(presu)))
             o.eq(f'{et} · {nombre} · D4 · «¿Por qué este orden?» y los botones de orden siguen escondidos', await P.ev(VISIBLES_ORDEN_JS), 0)
-            if nombre in ('una cuota', 'préstamo pagado + una cuota'):
-                # el spec no dice si con UNA sola cuota se queda plan_one («Celular queda en cero en unos 9 meses.»): no se prueba, se informa para el cierre
-                o.nota(f'[{lang}] Deudas con una sola cuota, #planOrder dice: ' + (f"«{await P.ev(ORDER_JS)}»" if await P.ev(ORDER_JS) else 'nada (la línea se escondió)'))
+            # v7.61 (spec cierre de v7.60, punto 9): plan_one se fue: con una sola cuota #planOrder dice lo mismo que con varias (ya se prueba arriba)
             await P.cerrar()
         # con una cuota y plata de más, la línea de v7.59 (cierre A) no cambia
         P = await E.nueva(estado(CUO1, budget=100000), lang=lang, W=W)
@@ -403,17 +421,19 @@ async def d1_02(E, o):
         o.sin_rx(f'{et} · una cuota · pago ₡100,000 · no nombra una deuda «primero»', await P.texto('#planCard'), RX_PRIMERO[lang], ci=False)
         await P.cerrar()
         # controles (lo que queda como hoy): hay una deuda con saldo que no es compra a cuotas
-        for nombre, ds, presu, esperada_orden, larga in (
-                ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 100000, 'Primero Faltan de anotar' if lang == 'es' else 'First Faltan de anotar', False),
-                ('Faltan de anotar + dos cuotas · pago justo', [ONB] + CUO2, 90400, 'Primero Faltan de anotar' if lang == 'es' else 'First Faltan de anotar', True),
-                ('préstamo al 10 % + dos cuotas', [PRES10] + CUO2, 80000, UNICA[lang].format(n='Prestamo'), True),
-                ('tarjeta + cuota', TARJ_CUO, 55000, UNICA[lang].format(n='Tarjeta'), True)):
+        # v7.61 (spec cierre de v7.60, punto 9): antes «Primero {name}…» y los dos botones de orden; ahora «Lo de más va a {name}.» (solo con lo de más) + cuándo terminás + la nota de las cuotas, y con UNA sola deuda con intereses (Faltan de anotar, el préstamo, la tarjeta)
+        # los dos órdenes dan el mismo plan: no salen los botones (el control de que sí salen cuando el plan es distinto está en d1-01: TARJ2_CUO)
+        for nombre, ds, presu, va, larga in (
+                ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 100000, 'Faltan de anotar', False),
+                ('Faltan de anotar + dos cuotas · pago justo', [ONB] + CUO2, 90400, None, True),
+                ('préstamo al 10 % + dos cuotas', [PRES10] + CUO2, 80000, None, True),
+                ('tarjeta + cuota', TARJ_CUO, 55000, None, True)):
             P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
             await P.ir('debts')
             nom = 'control · ' + nombre
-            o.eq(f'{et} · {nom} · sigue la línea de orden con «Primero»', (await P.ev(ORDER_JS) or '')[:len(esperada_orden)], esperada_orden)
+            o.eq(f'{et} · {nom} · Tu plan dice a quién va lo de más (si hay), cuándo terminás y la nota de las cuotas', await P.ev(ORDER_JS), linea_orden(ds, presu, lang, va=va, S=await P.ev("()=>JSON.parse(JSON.stringify(S))")))
             if larga: o.eq(f'{et} · {nom} · la línea es plan_budget_min de siempre', await linea_pago(P), MIN_LARGA[lang].format(b=dinero(presu)))
-            o.eq(f'{et} · {nom} · siguen los dos botones de orden', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method]')].filter(b=>b.offsetParent!==null).length"), 2)
+            o.eq(f'{et} · {nom} · con UNA sola deuda con intereses no salen los botones de orden', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method]')].filter(b=>b.offsetParent!==null).length"), 0)
             await P.cerrar()
         # control: una sola tarjeta, pago justo
         P = await E.nueva(estado([TARJ], budget=15000), lang=lang, W=W)
@@ -465,7 +485,8 @@ async def d1_03(E, o):
                     sk = P.pg.locator('#tourSkip')
                     if await sk.count() and await sk.first.is_visible(): await sk.first.click(); await P.esperar(400)
                     await P.ir('debts')
-                    o.eq(f'{et} · {nombre} · plan terminado · Deudas sin línea de orden', await P.ev(ORDER_JS), None)
+                    # v7.61 (spec cierre de v7.60, punto 9): antes Deudas no tenía línea de orden; ahora #planOrder dice solo cuándo terminás y la nota de las cuotas
+                    o.eq(f'{et} · {nombre} · plan terminado · Deudas con la línea de orden de solo cuándo terminás', await P.ev(ORDER_JS), linea_orden(CUO2, 100000, lang))
                     o.sin_rx(f'{et} · {nombre} · plan terminado · Deudas sin «Primero»', await P.texto('#planCard'), RX_PRIMERO[lang], ci=False)
                 o.eq(f'{et} · {nombre} · sin errores de consola', P.errs, [])
                 await P.cerrar()
@@ -568,7 +589,7 @@ async def d1_06(E, o):
 
 
 # ================================================================= D2 · préstamo al 0 % con compras a cuotas
-@caso('d2-01', 'Decidido 8 oct · 2 · Tu plan con un préstamo (o tarjeta) al 0 % y compras a cuotas dice exactamente «Primero {name}. Ninguna cobra intereses.» / «First {name}. None charge interest.» (sin «la más pequeña» / «the smallest», aunque el préstamo sea más grande que las cuotas); con intereses de verdad o sin cuotas la frase de siempre se queda')
+@caso('d2-01', 'Decidido 8 oct · 2 (v7.61: «Primero {name}. Ninguna cobra intereses.» se fue, spec cierre de v7.60, punto 9) · Tu plan con un préstamo (o tarjeta) al 0 % y compras a cuotas dice «Lo de más va a {name}.» (si hay de más), cuándo terminás y la nota de las cuotas; ya no dice «Primero…», «Ninguna cobra intereses» ni «la más pequeña» / «the smallest»; con intereses de verdad o sin cuotas igual, sin el porqué')
 async def d2_01(E, o):
     variantes = (('préstamo ₡500,000 + dos cuotas · lo de más', [pres0(500000, 25000)] + CUO2, 200000), ('préstamo ₡500,000 + dos cuotas · pago justo', [pres0(500000, 25000)] + CUO2, 95000),
                  ('préstamo chico + dos cuotas', [pres0(100000, 10000)] + CUO2, 200000), ('préstamo más grande que las cuotas', [pres0(900000, 30000)] + CUO2, 200000),
@@ -580,34 +601,36 @@ async def d2_01(E, o):
                 if W == 320 and ('chico' in nombre or 'tarjeta' in nombre): continue
                 P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
                 await P.ir('debts')
-                o.eq(f'{et} · {nombre} · la frase de Tu plan', await P.texto('#planOrder'), CERO[lang])
-                o.sin_rx(f'{et} · {nombre} · ya no dice «la más pequeña» / «the smallest» en esa frase', await P.texto('#planOrder'), r'm[aá]s peque|smallest')
+                # v7.61 (spec cierre de v7.60, punto 9): antes «Primero Prestamo. Ninguna cobra intereses.»; ahora «Lo de más va a Prestamo.» (si hay de más) + cuándo terminás + la nota de las cuotas
+                o.eq(f'{et} · {nombre} · la frase de Tu plan', await P.texto('#planOrder'), linea_orden(ds, presu, lang, va=None if presu == 95000 else 'Prestamo'))
+                o.sin_rx(f'{et} · {nombre} · ya no dice «Primero», «Ninguna cobra intereses» ni «la más pequeña» / «the smallest» en esa frase', await P.texto('#planOrder'), r'\bPrimero\b|\bFirst\b|Ninguna cobra|None charge|m[aá]s peque|smallest')
                 if W == 390:
-                    # D1 no se pasa de largo: hay un préstamo con saldo, así que los botones de orden y la frase larga siguen
-                    o.eq(f'{et} · {nombre} · siguen los dos botones de orden', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method]')].filter(b=>b.offsetParent!==null).length"), 2)
+                    # D1 no se pasa de largo: hay un préstamo con saldo, así que la frase larga sigue; con UNA sola deuda con intereses los dos órdenes dan el mismo plan y los botones de orden no salen
+                    o.eq(f'{et} · {nombre} · con una sola deuda con intereses no salen los botones de orden', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method]')].filter(b=>b.offsetParent!==null).length"), 0)
                     if presu == 95000: o.eq(f'{et} · {nombre} · la línea es plan_budget_min de siempre', await linea_pago(P), MIN_LARGA[lang].format(b=dinero(presu)))
                 await P.cerrar()
             # el nombre es del usuario: va con esc() (regla 6)
             P = await E.nueva(estado([pres0(500000, 25000, name='<i>Préstamo</i> & Co')] + CUO2, budget=200000), lang=lang, W=W)
             await P.ir('debts')
             o.eq(f'{et} · el nombre se escapa (sin HTML)', [await P.texto('#planOrder'), await P.ev("()=>document.querySelectorAll('#planOrder i').length")],
-                 [CERO[lang].replace('Prestamo', '<i>Préstamo</i> & Co'), 0])
+                 [linea_orden([pres0(500000, 25000)] + CUO2, 200000, lang, va='<i>Préstamo</i> & Co'), 0])   # v7.61 (spec cierre de v7.60, punto 9): el nombre ahora sale en «Lo de más va a {name}.», con esc()
             await P.cerrar()
             if W != 390: continue
             # controles: no es «un préstamo al 0 % y compras a cuotas»
             P = await E.nueva(estado(TARJ_CUO, budget=100000), lang=lang)
             await P.ir('debts'); tx = await P.texto('#planOrder')
-            o.tiene(f'{et} · control · tarjeta al 36 % + cuota', tx, UNICA[lang].format(n='Tarjeta'))
+            # v7.61 (spec cierre de v7.60, punto 9): antes «Primero Tarjeta, la única que cobra intereses.»; ahora a quién va lo de más, cuándo terminás y la nota de las cuotas, sin el porqué
+            o.eq(f'{et} · control · tarjeta al 36 % + cuota', tx, linea_orden(TARJ_CUO, 100000, lang, va='Tarjeta'))
             o.no_tiene(f'{et} · control · tarjeta al 36 % + cuota · no dice que ninguna cobra', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
             P = await E.nueva(estado([PRES10] + CUO2, budget=200000), lang=lang)
             await P.ir('debts'); tx = await P.texto('#planOrder')
-            o.tiene(f'{et} · control · préstamo al 10 % + cuotas', tx, UNICA[lang].format(n='Prestamo'))
+            o.eq(f'{et} · control · préstamo al 10 % + cuotas', tx, linea_orden([PRES10] + CUO2, 200000, lang, va='Prestamo'))
             o.no_tiene(f'{et} · control · préstamo al 10 % + cuotas · no dice que ninguna cobra', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
             P = await E.nueva(estado([pres0(100000, 10000), deuda('l2', 'Otro', 'loan', 50000, 5000, 12, apr=0)], budget=50000), lang=lang)
             await P.ir('debts'); tx = await P.texto('#planOrder')
-            o.tiene(f'{et} · control · dos préstamos al 0 % sin cuotas · la más pequeña de siempre', tx, 'Primero Otro, la más pequeña.' if lang == 'es' else 'First Otro, the smallest.')
+            o.eq(f'{et} · control · dos préstamos al 0 % sin cuotas · a quién va lo de más (antes «Primero Otro, la más pequeña.»)', tx, linea_orden([pres0(100000, 10000), deuda('l2', 'Otro', 'loan', 50000, 5000, 12, apr=0)], 50000, lang, va='Otro', cuotas=False))
             o.no_tiene(f'{et} · control · dos préstamos al 0 % sin cuotas · sin la frase nueva', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
             # control: con el préstamo al 0 % (no es solo cuotas) Armá tu plan sigue como hoy
@@ -619,13 +642,16 @@ async def d2_01(E, o):
             await P.cerrar()
 
 
-@caso('d2-02', 'Decidido 8 oct · 2 · la clave plan_cuo_zero del diccionario dice «Primero {name}. Ninguna cobra intereses.» / «First {name}. None charge interest.» (sin «la más pequeña» / «the smallest»)')
+@caso('d2-02', 'Decidido 8 oct · 2 (v7.61: la clave se fue, spec cierre de v7.60, punto 9) · la clave plan_cuo_zero («Primero {name}. Ninguna cobra intereses.») ya no está en el diccionario, ni ella ni las otras 13 que solo usaba la tarjeta de Tu plan, en español y en inglés; las dos claves nuevas sí')
 async def d2_02(E, o):
     P = await E.nueva(estado(CUO2, budget=70000))
-    esperado = {'es': 'Primero N. Ninguna cobra intereses.', 'en': 'First N. None charge interest.'}
+    # v7.61 (spec cierre de v7.60, punto 9): antes se leía plan_cuo_zero con t(); ahora se comprueba que no existe (y las otras trece del punto 3 del cierre) y que existen plan_more_to y plan_end_about con sus textos
+    QUITADAS = ['plan_one', 'plan_first_only', 'plan_aval', 'plan_aval_tie', 'plan_cuo_zero', 'plan_cuo_one', 'plan_snow_cuo', 'plan_snow', 'plan_snow_last', 'cmp_equal', 'cmp_equal_cuo', 'cmp_first', 'cmp_first_same', 'cmp_cuo_one']
     for lang in ('es', 'en'):
-        r = await P.ev("(l)=>{const was=S.lang;S.lang=l;try{return t('plan_cuo_zero',{name:'N'})}finally{S.lang=was}}", lang)
-        o.eq(f'{lang} · plan_cuo_zero', r, esperado[lang])
+        hay = await P.ev("(l)=>%s.filter(k=>I18N[l][k]!==undefined)" % json.dumps(QUITADAS), lang)
+        o.eq(f'{lang} · plan_cuo_zero y las otras 13 claves quitadas ya no están en el diccionario', hay, [])
+        r = await P.ev("(l)=>{const was=S.lang;S.lang=l;try{return [t('plan_more_to',{name:'N'}),t('plan_end_about',{n:4})]}finally{S.lang=was}}", lang)
+        o.eq(f'{lang} · plan_more_to y plan_end_about', r, ['Lo de más va a <strong>N</strong>.', 'Terminás todo en unos 4 meses.'] if lang == 'es' else ['What you add on top goes to <strong>N</strong>.', 'Everything is paid in about 4 months.'])
     o.eq('sin errores de consola', P.errs, [])
     await P.cerrar()
 

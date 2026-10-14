@@ -207,6 +207,9 @@ T1_EN = {'mine': 'Your plan starts with {name}.', 'aval': 'Highest interest firs
          'snow': 'Smallest first: you see it at zero sooner.', 'aval_b': 'Highest interest first:', 'snow_b': 'Smallest first:',
          'h': 'Which one is better for me?', 'door': None}
 DOS = [deuda('a1', 'Tarjeta', 'card', 80000, 10000, apr=36), deuda('b1', 'Préstamo', 'loan', 600000, 30000, apr=12)]
+# v7.61 (spec cierre de v7.60, punto 9): «¿Por qué este orden?» en Deudas solo sale si los dos órdenes dan un plan distinto. Con DOS (la más pequeña es también la más cara) la puerta no sale;
+# DOS_DIF cambia las tasas (Tarjeta al 12 %, Préstamo al 36 %): bola de nieve y avalancha dan 14 meses los dos pero ₡158,993 y ₡152,970 de intereses (modelo independiente fechaquieta_ref)
+DOS_DIF = [deuda('a1', 'Tarjeta', 'card', 80000, 10000, apr=12), deuda('b1', 'Préstamo', 'loan', 600000, 30000, apr=36)]
 
 
 async def abrir_why(pg):
@@ -228,7 +231,7 @@ async def lee_why(pg):
 
 async def t1_hoja(nueva, lang, T):
     ctx, pg, errs = await nueva(); R = {}
-    await inyectar(pg, estado(DOS, lang=lang, budget=60000, method='snowball'))
+    await inyectar(pg, estado(DOS_DIF, lang=lang, budget=60000, method='snowball'))   # v7.61 (spec cierre de v7.60, punto 9): con DOS la puerta de Deudas ya no sale; DOS_DIF sí
     R['ok_abre'] = await abrir_why(pg)
     w = await lee_why(pg); R['info_parrafos'] = w['ps']; R['info_negritas'] = w['st']
     mine = T['mine'].format(name='Tarjeta')
@@ -338,11 +341,12 @@ async def t1h(nueva):
 
 
 async def t1f(nueva):
-    """T1 control (pasa con 1ab6204): avalancha sin empate (Tarjeta 36 %, Préstamo 12 %): Tu plan sí dice que es la que cobra más intereses."""
+    """T1 control (pasa con 1ab6204): avalancha sin empate (Tarjeta 36 %, Préstamo 12 %): Tu plan sí dice que es la que cobra más intereses.
+       v7.61 (spec cierre de v7.60, punto 9): Tu plan ya no explica el porqué («la más cara», «cobra más intereses», «Primero…»): dice solo a quién va lo de más y cuándo terminás (13 meses, modelo independiente fechaquieta_ref)."""
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, estado(DOS, budget=60000, method='avalanche'))
     R['orden'] = await plan_orden(pg)
-    R['ok_dice_cobra_mas_intereses'] = 'Tarjeta' in R['orden'] and 'cobra más intereses' in R['orden']
+    R['ok_dice_cobra_mas_intereses'] = R['orden'] == 'Lo de más va a Tarjeta. Terminás todo en unos 13 meses.' and 'cobra más intereses' not in R['orden'] and 'Primero' not in R['orden']   # v7.61 (spec cierre de v7.60, punto 9): antes «Tarjeta» y «cobra más intereses» tenían que estar
     R['errores'] = errs; await ctx.close(); return R
 
 

@@ -14,6 +14,8 @@
 # nuevo; los CONTROLES (lo que no debe cambiar: tasas, tarjeta + cuota, datos con céntimos…) van dentro del mismo caso, para que el caso pueda fallar
 # por pasarse de largo, y cada uno trae su mutación en LEEME.md.
 import asyncio, functools, hashlib, json, os, random, re, socket, sys, tempfile, threading, time, traceback
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mesesref import linea_plan
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
 
@@ -871,6 +873,9 @@ PAGADA = deuda('t0', 'Tarjeta vieja', 'card', 0, 15000, 15, apr=36)
 ONB = deuda('o1', 'Faltan de anotar', 'loan', 500000, 30000, 15, apr=20, onb=True)
 PAGADA_CUO2 = [PAGADA] + CUO2
 ONB_CUO2 = [ONB] + CUO2
+# v7.61 (spec cierre de v7.60, punto 9): «Cuál va primero», sus botones, el ahorro y «¿Por qué este orden?» solo salen si los dos órdenes dan un plan distinto (meses o intereses, redondeados a colones). Con UNA sola deuda con intereses (tarjeta + cuota,
+# Faltan de anotar + cuotas) no salen. Este es el control de que SÍ salen: una tarjeta barata y chica, un préstamo caro y grande y una cuota (con ₡100,000 al mes: bola de nieve ₡68,456 de intereses, avalancha ₡66,555; modelo independiente fechaquieta_ref)
+TARJ2_CUO = [deuda('t2', 'Tarjeta', 'card', 60000, 15000, 15, apr=10), deuda('l2', 'Prestamo', 'loan', 400000, 20000, 10, apr=36), CUO2[0]]
 
 # la frase de Deudas (#planCard) con plata de más: (deudas, pago al mes) -> lo que dice en cada idioma y lo que NO puede decir
 A_FRASES = {
@@ -932,11 +937,13 @@ async def a_02(E, o):
                 o.si(f'{lang}/{W} · {nombre} · no sale «{rotulo[lang][1]}»', not tiene_ci(tx, rotulo[lang][1]), tx[:200])
                 o.si(f'{lang}/{W} · {nombre} · la tarjeta sigue entera (control: cambiar mi pago)', await P.pg.locator('#planCard [data-action=budget]').count() == 1)
                 await P.cerrar()
-            for nombre, ds, presu in (('tarjeta + cuota', TARJ_CUO, 100000), ('Faltan de anotar + dos cuotas', ONB_CUO2, 200000)):
+            # v7.61 (spec cierre de v7.60, punto 9): con UNA sola deuda con intereses (tarjeta + cuota, Faltan de anotar + cuotas) los dos órdenes dan el mismo plan: antes los controles pedían «Cuál va primero» y los dos botones; ahora no salen.
+            # El control de que SÍ salen (dos deudas con intereses y una cuota, planes distintos) es el tercero
+            for nombre, ds, presu, sale in (('tarjeta + cuota', TARJ_CUO, 100000, False), ('Faltan de anotar + dos cuotas', ONB_CUO2, 200000, False), ('dos con intereses + cuota (planes distintos)', TARJ2_CUO, 100000, True)):
                 P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
                 await P.ir('debts'); tx = await P.texto('#planCard')
-                o.si(f'{lang}/{W} · control · {nombre} · sigue «{rotulo[lang][0]}»', tiene_ci(tx, rotulo[lang][0]), tx[:200])
-                o.eq(f'{lang}/{W} · control · {nombre} · siguen los dos botones de orden', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method]')].filter(b=>b.offsetParent!==null).length"), 2)
+                o.si(f'{lang}/{W} · control · {nombre} · {"sigue" if sale else "no sale"} «{rotulo[lang][0]}»', tiene_ci(tx, rotulo[lang][0]) == sale, tx[:200])
+                o.eq(f'{lang}/{W} · control · {nombre} · {"siguen" if sale else "no salen"} los dos botones de orden', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method]')].filter(b=>b.offsetParent!==null).length"), 2 if sale else 0)
                 await P.cerrar()
 
 
@@ -949,9 +956,14 @@ async def a_02b(E, o):
         o.eq(f'{lang} · dos cuotas · no sale la puerta de “por qué este orden”', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method-info]')].filter(b=>b.offsetParent!==null).length"), 0)
         o.tiene(f'{lang} · dos cuotas · lo cierto se queda (T9)', await P.texto('#planCard'), T9[lang])
         await P.cerrar()
+        # v7.61 (spec cierre de v7.60, punto 9): con UNA sola deuda con intereses (tarjeta + cuota) la puerta ya no sale; con dos deudas con intereses que dan planes distintos, sí
         P = await E.nueva(estado(TARJ_CUO, budget=100000), lang=lang)
         await P.ir('debts')
-        o.eq(f'{lang} · control · tarjeta + cuota · la puerta sigue', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method-info]')].filter(b=>b.offsetParent!==null).length"), 1)
+        o.eq(f'{lang} · control · tarjeta + cuota · una sola con intereses: la puerta no sale', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method-info]')].filter(b=>b.offsetParent!==null).length"), 0)
+        await P.cerrar()
+        P = await E.nueva(estado(TARJ2_CUO, budget=100000), lang=lang)
+        await P.ir('debts')
+        o.eq(f'{lang} · control · dos con intereses + cuota (planes distintos) · la puerta sigue', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method-info]')].filter(b=>b.offsetParent!==null).length"), 1)
         await P.cerrar()
 
 
@@ -1074,7 +1086,7 @@ def prest0(bal, mn, **k):
 C_FRASE = {'es': 'Primero Prestamo. Ninguna cobra intereses.', 'en': 'First Prestamo. None charge interest.'}   # cierre de v7.60 (D2, 8 oct): sin «la más pequeña» / «the smallest» (era falso si el préstamo es mayor que las cuotas); antes: «Primero Prestamo, la más pequeña. Ninguna cobra intereses.»
 
 
-@caso('c-01', 'Decidido 8 oct (C, cambiada por D2 del cierre de v7.60) · Tu plan con un préstamo al 0 % y compras a cuotas dice exactamente «Primero {name}. Ninguna cobra intereses.» / «First {name}. None charge interest.» (préstamo chico o grande, una o dos compras, con o sin plata de más); con intereses de verdad o sin compras a cuotas la frase de siempre se queda')
+@caso('c-01', 'Decidido 8 oct (C, cambiada por D2 del cierre de v7.60 y por el punto 9, v7.61) · Tu plan con un préstamo al 0 % y compras a cuotas ya no dice «Primero {name}. Ninguna cobra intereses.»: dice «Lo de más va a {name}.» (si hay de más), cuándo terminás y la nota de las cuotas (préstamo chico o grande, una o dos compras, con o sin plata de más); con intereses de verdad o sin compras a cuotas igual, sin el porqué')
 async def c_01(E, o):
     variantes = (('préstamo chico + 2 cuotas', [prest0(100000, 10000)] + CUO2, 200000), ('préstamo más grande que las cuotas', [prest0(900000, 30000)] + CUO2, 200000),
                  ('préstamo + 1 cuota', [prest0(100000, 10000)] + CUO1, 200000), ('préstamo + 2 cuotas, sin plata de más', [prest0(100000, 10000)] + CUO2, 80000))
@@ -1084,28 +1096,30 @@ async def c_01(E, o):
             for nombre, ds, presu in variantes:
                 P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
                 await P.ir('debts')
-                o.eq(f'{et} · {nombre} · la frase de Tu plan', await P.texto('#planOrder'), C_FRASE[lang])
+                # v7.61 (spec cierre de v7.60, punto 9): antes «Primero Prestamo. Ninguna cobra intereses.»; ahora a quién va lo de más (si hay), cuándo terminás (modelo independiente) y la nota de las cuotas; ya no dice «Primero» ni «Ninguna cobra»
+                o.eq(f'{et} · {nombre} · la frase de Tu plan', await P.texto('#planOrder'), linea_plan(ds, presu, lang, va=None if presu == 80000 else 'Prestamo'))
+                o.no_tiene(f'{et} · {nombre} · la frase de antes ya no está', await P.texto('#planCard'), C_FRASE[lang])
                 await P.cerrar()
             # el nombre es del usuario: va con esc() (regla 6 de CLAUDE.md)
             P = await E.nueva(estado([prest0(100000, 10000, name='<i>Préstamo</i> & Co')] + CUO2, budget=200000), lang=lang, W=W)
             await P.ir('debts')
-            esperada = C_FRASE[lang].replace('Prestamo', '<i>Préstamo</i> & Co')
+            esperada = linea_plan([prest0(100000, 10000)] + CUO2, 200000, lang, va='<i>Préstamo</i> & Co')   # v7.61 (spec cierre de v7.60, punto 9): el nombre sale ahora en «Lo de más va a {name}.», con esc()
             o.eq(f'{et} · el nombre se escapa (sin HTML)', [await P.texto('#planOrder'), await P.ev("()=>document.querySelectorAll('#planOrder i').length")], [esperada, 0])
             await P.cerrar()
             # controles: ninguna de estas es “un préstamo al 0 % y compras a cuotas”
             P = await E.nueva(estado(TARJ_CUO, budget=100000), lang=lang, W=W)
             await P.ir('debts'); tx = await P.texto('#planOrder')
-            o.tiene(f'{et} · control · tarjeta al 36 % + cuota · la única que cobra intereses', tx, 'Primero Tarjeta, la única que cobra intereses.' if lang == 'es' else 'First Tarjeta, the only one that charges interest.')
+            o.eq(f'{et} · control · tarjeta al 36 % + cuota · a quién va lo de más (antes «Primero Tarjeta, la única que cobra intereses.»)', tx, linea_plan(TARJ_CUO, 100000, lang, va='Tarjeta'))
             o.no_tiene(f'{et} · control · tarjeta al 36 % + cuota · no dice que ninguna cobra', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
             P = await E.nueva(estado([deuda('l2', 'Prestamo', 'loan', 100000, 10000, 10, apr=10)] + CUO2, budget=200000), lang=lang, W=W)
             await P.ir('debts'); tx = await P.texto('#planOrder')
-            o.tiene(f'{et} · control · préstamo al 10 % + cuotas · la única que cobra intereses', tx, 'Primero Prestamo, la única que cobra intereses.' if lang == 'es' else 'First Prestamo, the only one that charges interest.')
+            o.eq(f'{et} · control · préstamo al 10 % + cuotas · a quién va lo de más (antes «Primero Prestamo, la única que cobra intereses.»)', tx, linea_plan([deuda('l2', 'Prestamo', 'loan', 100000, 10000, 10, apr=10)] + CUO2, 200000, lang, va='Prestamo'))
             o.no_tiene(f'{et} · control · préstamo al 10 % + cuotas · no dice que ninguna cobra', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
             P = await E.nueva(estado([prest0(100000, 10000), deuda('l1', 'Otro', 'loan', 50000, 5000, 12, apr=0)], budget=50000), lang=lang, W=W)
             await P.ir('debts'); tx = await P.texto('#planOrder')
-            o.tiene(f'{et} · control · dos préstamos al 0 % sin cuotas · la más pequeña de siempre', tx, 'Primero Otro, la más pequeña.' if lang == 'es' else 'First Otro, the smallest.')
+            o.eq(f'{et} · control · dos préstamos al 0 % sin cuotas · a quién va lo de más (antes «Primero Otro, la más pequeña.»)', tx, linea_plan([prest0(100000, 10000), deuda('l1', 'Otro', 'loan', 50000, 5000, 12, apr=0)], 50000, lang, va='Otro', cuotas=False))
             o.no_tiene(f'{et} · control · dos préstamos al 0 % sin cuotas · sin la frase nueva', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
 

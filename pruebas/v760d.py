@@ -15,6 +15,7 @@
 #       SOLO=x2-01 python v760d.py      (los casos cuyo id contiene el texto; coma para varios)
 #       MOTORES=chromium,webkit         (por defecto los dos; los casos de pantalla y de motor corren solo en chromium)
 # Reloj fijo: sábado 3 de octubre de 2026, 10:00 (-06:00). Puertos al azar entre 20000 y 60000. Un navegador a la vez.
+from mesesref import fin_estado
 import asyncio, functools, json, os, random, re, socket, subprocess, sys, threading, traceback
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
@@ -432,13 +433,17 @@ async def x5_01(b, errs_out):
     que recibe lo de más) y Deudas dice «Primero Faltan de anotar…»; el paso 5 decía «Tu plan empieza por Ropa», una compra a cuotas que nunca recibe lo de más. Ahora
     dice «Tu plan empieza por Faltan de anotar», con la misma clave (wz4_mine_h). Control: con una tarjeta tuya, el plan sigue empezando por la tarjeta (6l Q). ES y EN."""
     o = Obs()
-    for nom, ds, bu, reciben, nombre in (('onb+cuotas', [ONB, ROPA, TELE], 150000, ['Faltan de anotar'], 'Faltan de anotar'),
-                                         ('control onb+tarjeta+cuotas', [ONB, TARJ, ROPA, TELE], 170000, ['Faltan de anotar', 'Tarjeta'], 'Tarjeta')):
+    # v7.61 (spec cierre de v7.60, punto 9): Deudas ya no dice «Primero {name}…»: dice «Lo de más va a {name}.» (con dos, «A y B»), «Terminás todo en unos N meses.» (N del modelo independiente, mesesref.py) y la nota de las compras a cuotas
+    for nom, ds, bu, reciben, nombre, va in (('onb+cuotas', [ONB, ROPA, TELE], 150000, ['Faltan de anotar'], 'Faltan de anotar', 'Faltan de anotar'),
+                                             ('control onb+tarjeta+cuotas', [ONB, TARJ, ROPA, TELE], 170000, ['Faltan de anotar', 'Tarjeta'], 'Tarjeta', 'Tarjeta y Faltan de anotar')):
         for lang in ('es', 'en'):
             p = await abrir(b, estado(ds, budget=bu), lang=lang)
             await p.ir('debts')
             orden = limpio(await p.ev("()=>{const e=document.getElementById('planOrder');return e&&e.offsetParent!==null?e.innerText:''}"))
-            o.si(f'{nom}/{lang} · Deudas dice primero {nombre}', orden.startswith(('Primero ' if lang == 'es' else 'First ') + nombre), orden)
+            va_l = va if lang == 'es' else va.replace(' y ', ' and ')
+            esperado = (f'Lo de más va a {va_l}. ' if lang == 'es' else f'What you add on top goes to {va_l}. ') + fin_estado(await p.ev("()=>JSON.parse(JSON.stringify(S))"), lang) + (' Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' if lang == 'es' else ' Your installment purchases charge no interest: they end on their own, with their installment.')
+            o.eq(f'{nom}/{lang} · Deudas dice a quién va lo de más ({va_l}), cuándo terminás y la nota de las cuotas (antes: «Primero {nombre}…»)', orden, esperado)
+            o.si(f'{nom}/{lang} · Deudas ya no dice «Primero»', not re.search(r'\bPrimero\b|\bFirst\b', orden), orden)
             o.eq(f'{nom}/{lang} · paso', await paso5(p), 5)
             o.eq(f'{nom}/{lang} · el motor le da lo de más a', await p.ev(RECIBEN_JS), reciben)
             # v7.60.2 · la frase «Tu plan empieza por {name}» es la cajita «Empezás por» / «You start with» ({name}); con la deuda de la bienvenida lleva debajo su línea
