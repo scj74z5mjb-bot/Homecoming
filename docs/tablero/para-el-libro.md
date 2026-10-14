@@ -248,3 +248,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Queda decidido: (1) el dominio es un .com, no un .cr. Sin elegir el nombre del dominio (el nombre de la app no cambia antes de la beta).
 - Lo que quiere, sin decidir cómo: (2) que se pueda pagar el PRO desde la app; (3) que haya mensual y anual. Tablero propone primero averiguar qué pasarela en Costa Rica cobra mensual desde una PWA (Tilopay, ONVO Pay u otra), con comisiones; espera su sí.
 - No comprobado: el precio del .com (S5 §4.2 lo estima en US$10–15 al año, sin verificar). Nada se cobra antes del abogado.
+
+## 14 oct 2026, 2:07 p. m. CR (20:07Z) · Homecoming será nativa; solo la beta es PWA (hilo de Tablero)
+- Wilmer (20:07:43Z): «por cierto dejemos de asumir que esto es un pwa, va a ser nativa, punto, solo el beta es pwa por razones obvias»
+- Queda decidido: el producto final es una app nativa. La beta sigue como PWA. Las cuentas del cobro dejan de suponer una PWA: el PRO se cobraría por la tienda (compras dentro de la app de Apple y cobro de Google Play), con su comisión, y las versiones nuevas las baja la tienda, no Netlify.
+- Cambia: el alcance de la beta del 12 oct dejaba «la app nativa» fuera de la beta; eso sigue igual (la beta es PWA), pero ya no es una idea a futuro sino el camino. Cuándo y con qué tecnología: sin decidir.
+- No comprobado: las comisiones de las tiendas (de memoria: 15 % en suscripciones y para desarrolladores chicos) y si cobran o pagan el IVA de Costa Rica.
