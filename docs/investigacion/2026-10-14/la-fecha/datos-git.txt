@@ -1,0 +1,9 @@
+Fuente: git log origin/beta-prueba -G"CACHE=" -- app/sw.js (cada commit que cambia el caché marca una versión); tamaño = git diff --shortstat entre dos de esos commits, solo app/index.html (líneas muy largas: sirve para comparar, no para medir trabajo). Corrido el 14 oct 2026.
+v7.60  10-08 10:33 commits 15 index +97 -38
+v7.59  10-07 21:19 commits 13 index +122 -52
+v7.58  10-07 01:38 commits 24 index +83 -66
+v7.57  10-06 11:50 commits 46 index +178 -105
+v7.56  10-05 18:17 commits 56 index +166 -108
+v7.55  10-03 09:36 commits 25 index +94 -60
+v7.54  10-03 00:58 commits 50 index +287 -84
+v7.60.1 10-13 21:33 commits 40 (incluye pruebas, spec y docs de esa tanda) index +82 -42

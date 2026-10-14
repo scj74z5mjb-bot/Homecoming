@@ -1,0 +1,49 @@
+{
+ "id": "app-p19-cajitas-paso5",
+ "chat": "App",
+ "columna": "te-toca",
+ "orden": 1,
+ "version": "v7.60.2",
+ "titulo": "Paso 5 de Armá tu plan: sin balanza y con cajitas",
+ "contexto": "Pediste probar el rediseño con cajitas y quitar la balanza (tu D en la tarjeta anterior). La balanza que queda es la del paso 5: la de Tu plan ya se quitó el 2 de octubre. Las fotos son la app real de beta-prueba (v7.60.1) con cambios hechos a mano sobre la pantalla para mostrarte cómo quedaría; no es código construido, no pasó pruebas y no lo viste en tu iPhone. Los textos son los mismos de hoy; no quité ni agregué ninguna palabra. En la foto A solo desaparece la balanza. En B y C las frases y las cuentas se meten en cajitas con el mismo estilo de la lista de deudas. Si elegís una de las tres, la construyo como v7.60.2 en una rama aparte, con prueba, revisión y las dos letras, y te la dejo en beta-prueba solo con tu sí en esta tarjeta. Ya está en beta-prueba la v7.60.1, que subí antes de leer tu respuesta anterior; esta tarjeta no la cambia. Si preferís volver a la v7.60, decímelo en el chat: es otra decisión.",
+ "pregunta": "¿Cómo querés el paso 5?",
+ "opciones": [
+  {
+   "letra": "A",
+   "texto": "Solo quitar la balanza; lo demás como está hoy."
+  },
+  {
+   "letra": "B",
+   "texto": "Sin balanza y cuatro cajitas, una por idea: la frase de arriba, las cuentas, la lista del mes y lo que sigue."
+  },
+  {
+   "letra": "C",
+   "recomendada": true,
+   "texto": "Sin balanza y dos cajitas: arriba la frase con las cuentas, abajo la lista del mes.",
+   "porque": "Menos cajas y menos líneas en la pantalla; la lista de abajo ya era una caja. Es mi gusto: lo decidís vos al verlas."
+  },
+  {
+   "letra": "D",
+   "texto": "Ninguna; quiero ver otra cosa."
+  }
+ ],
+ "fotos": [
+  {
+   "src": "/_blob/cd4dc974ec98e2a1b5b08aff768c8ba7",
+   "pie": "Opción A, de día, 390 px de ancho (iPhone 14), en Chromium."
+  },
+  {
+   "src": "/_blob/74b739bf4d568e241c3a1f960cfd9048",
+   "pie": "Opción B, cuatro cajitas, de día."
+  },
+  {
+   "src": "/_blob/7d37cc3d3f78362b7ad8a29986b25343",
+   "pie": "Opción C, dos cajitas, de día."
+  },
+  {
+   "src": "/_blob/7227f989a84012356e5f92661d3ad25f",
+   "pie": "Opción C de noche. No hice noche de A ni B."
+  }
+ ],
+ "fecha": "2026-10-14T04:30:00Z"
+}
