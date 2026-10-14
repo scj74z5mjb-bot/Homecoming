@@ -57,6 +57,13 @@ def sim(debts,budget,method,one_time=0,seq=None,hits=None):
             if seq is not None and p>.005 and i not in seq: seq.append(i)   # 6l · orden de ataque (el paso 4 lo compara)
             if p>.005: hit.append(i)
             if month==1: alloc[i]=cents(alloc[i]+p)
+        if month==1 and one_time>0:   # v7.61 · spec 17b (p10 A): lo que sobra de un pago de una sola vez, después de las que reciben lo de más, va a las compras a cuotas, en el orden de rank con los saldos de hoy
+            one=cents(min(pot,one_time))
+            for i in [j for j in rank(debts,method) if debts[j].get('type')=='cuotas']:
+                if one<=.005: break
+                p=cents(min(one,ds[i]['balance'])); ds[i]['balance']=cents(ds[i]['balance']-p); one=cents(one-p); pot=cents(pot-p)
+                if p>.005: hit.append(i)
+                if month==1: alloc[i]=cents(alloc[i]+p)
         if hits is not None: hits.append(hit)   # 6l · mes a mes, a qué deudas les llega plata de más (el paso 4 ve dónde se separan los caminos)
         for d in ds:
             if d['balance']<=.005 and d['id'] not in payoff: payoff[d['id']]=month
@@ -125,6 +132,11 @@ for k in range(40):
     if k%2: debts.append({'id':'h9','name':'H9','type':'card','balance':random.randint(100,900)*1000,'apr':round(random.uniform(8,40),2),'min':20000,'due':9,'ins':0})
     random.shuffle(debts); mins=sum(due_min(d) for d in debts)
     cuotas_cases.append((debts,mins+random.choice([0,10000,30000,80000,200000])))
+# v7.61 · spec 17b · un pago de una sola vez con compras a cuotas (¿Y si…? «Pongo un pago extra»): chico (no llega a las cuotas), mediano (a algunas) y grande (a todas). Fallan con la v7.60.2, donde lo que sobra se perdía
+random.seed(1761)
+for k in range(90):
+    debts,budget=random.choice(cuotas_cases); debts=[dict(d) for d in debts]; tot=sum(d['balance'] for d in debts)
+    extra_cases.append(('extra_cuotas',debts,budget,round(random.choice([.05,.2,.4,.6,.8,1.1])*tot,-3)))
 # spec 6l Q (1) · «Faltan de anotar» (onb:true) con tus deudas: tarjetas, préstamos y compras a cuotas; ella cobra intereses (a veces la más cara o la más pequeña)
 random.seed(23); faltan_cases=[]
 for k in range(120):

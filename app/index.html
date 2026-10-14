@@ -1506,6 +1506,7 @@ function simulate(debts,budget,method,opts={}){
     ds.forEach((d,i)=>{const p=cents(Math.min(d.balance,Math.max(0,d.min-(d.ins||0)),pot));d.balance=cents(d.balance-p);pot=cents(pot-p);if(m1)alloc[i]=cents(alloc[i]+p);});
     const order=rank(ds,method).filter(i=>ds[i].type!=='cuotas'); /* spec 6l S (8, P2 b, Wilmer 6 oct) · lo de más nunca va a una compra a cuotas: si solo quedan compras a cuotas, queda libre. rank sigue ordenando para decir cuál va primera; solo el reparto las deja fuera */if(month===1)target=order.length?order[0]:null;const hit=opts.hits?[]:null;
     for(const i of order){if(pot<=.005)break;const p=cents(Math.min(pot,ds[i].balance));ds[i].balance=cents(ds[i].balance-p);pot=cents(pot-p);if(m1)alloc[i]=cents(alloc[i]+p);if(hit&&p>.005)hit.push(i);}
+    if(month===1&&opts.oneTime>0){let one=cents(Math.min(pot,opts.oneTime));for(const i of rank(debts,method).filter(i=>ds[i].type==='cuotas')){if(one<=.005)break;const p=cents(Math.min(one,ds[i].balance));ds[i].balance=cents(ds[i].balance-p);one=cents(one-p);pot=cents(pot-p);if(m1)alloc[i]=cents(alloc[i]+p);if(hit&&p>.005)hit.push(i);}} /* v7.61 · spec 17b (p10 A, 12 oct): un pago de una sola vez que sobra después de las deudas que reciben lo de más va a las compras a cuotas, en el orden de rank con los saldos de hoy (el mismo que recorre ¿Y si…?); lo de más del mes sigue libre (P2 b) */
     if(hit)opts.hits.push(hit);
     ds.forEach(d=>{if(d.balance<=.005&&!payoff[d.id])payoff[d.id]=month;});
     const balance=cents(ds.reduce((t,d)=>t+Math.max(d.balance,0),0));
@@ -2748,7 +2749,7 @@ function shWhatIf(k='extra'){const tg=targetDebt();
       /* v7.29 · a dónde va cada parte (6e8 B/E): se recorre el orden de ataque. Cada deuda necesita su saldo más los intereses del mes menos lo que el plan ya le da este mes;
          si ya se pagó este mes, solo su saldo. Lo que sobra va a la siguiente. Así, anotarlo con «Me cayó plata extra» deja en cero lo que dice. */
       const mp=monthPayments(),pl={};mp.forEach(x=>{pl[x.d.id]=x;});let left=Math.round(v);const clr=[],nds={};let nx=null;
-      for(const i of rank(S.debts,S.method)){const d=S.debts[i];if(!(d.balance>.005))continue;const x=pl[d.id],int=Math.round(d.balance*d.apr/1200),ins=d.ins||0;
+      for(const i of (o=>[...o.filter(i=>S.debts[i].type!=='cuotas'),...o.filter(i=>S.debts[i].type==='cuotas')])(rank(S.debts,S.method))){const d=S.debts[i];if(!(d.balance>.005))continue;const x=pl[d.id],int=Math.round(d.balance*d.apr/1200),ins=d.ins||0;
         const nd=x&&x.paid?Math.ceil(d.balance):Math.max(0,Math.ceil(d.balance+int+ins-(x?x.amount:0)));if(nd<=0)continue;if(left>=nd){clr.push(i);nds[i]=nd;left-=nd;}else{nx=i;break;}}
       const need=Math.round(v)-left,rest=left,names=(arr=>{try{return new Intl.ListFormat(S.lang==='es'?'es':'en',{type:'conjunction'}).format(arr);}catch(e){return arr.join(', ');}})(clr.map(i=>esc(S.debts[i].name)));
       /* v7.30 · la instrucción dice cuánto a cada deuda, una vez por deuda (6e8 F) */
