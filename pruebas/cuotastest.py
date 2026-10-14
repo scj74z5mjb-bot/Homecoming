@@ -8,6 +8,12 @@ CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
 
+# v7.60.2 · el paso 5 de Armá tu plan en cajitas: lo que decían «{name} queda en cero en N meses ({mes de año}).» y «Terminás todo en N meses ({mes de año}).» ahora sale de dos lugares:
+# la cajita final .wz-zero («{name} queda en cero en {mes de año}», solo si hay más de una deuda con saldo) y la cajita «Terminás» de arriba («Terminás {mes de año} en N meses»; N es el mismo de antes).
+CERO5="[...document.querySelectorAll('#view .wz-zero .wz-k')].map(e=>e.textContent.trim())"
+FIN5="[...document.querySelectorAll('#view .wz-top .wz-stat')].filter(e=>e.querySelector('.wz-k').textContent.trim()==='Terminás').map(e=>[...e.querySelectorAll('p')].map(x=>x.textContent.trim()).join(' '))"
+P5="[].concat("+CERO5+","+FIN5+")"
+
 async def main():
   R={}
   OKF="okFile(JSON.parse(JSON.stringify(S)))&&okShared(shared())"   # el respaldo de este estado se puede restaurar y otro teléfono lo acepta
@@ -231,7 +237,7 @@ async def main():
     assert await pg.evaluate("wiz.step")==3 and await pg.evaluate("!document.getElementById('wBudget')"), await pg.evaluate("wiz.step")
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
     if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
-    b5['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero/.test(s)).join(' ')")
+    b5['paso5']=await pg.evaluate(CERO5+".join(' ')")
     b5['paso5_lista']=await pg.evaluate("[...document.querySelectorAll('#view .wz-row')].map(e=>e.textContent.replace(/\\s+/g,' ').trim())")
     await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(800)
     await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
@@ -240,7 +246,7 @@ async def main():
     R['b5_a']=b5
     assert b5['paso1_Zapatos']=='Te faltan ₡45,000. Termina en diciembre de 2026.', b5   # octubre (pendiente), noviembre, diciembre
     assert b5['paso1_Tele']=='Te faltan ₡120,000. Termina en marzo de 2027.', b5        # su día todavía no llegó: de octubre a marzo con su cuota
-    assert 'Zapatos queda en cero en 3 meses (diciembre de 2026).' in b5['paso5'], b5
+    assert 'Zapatos queda en cero en diciembre de 2026' in b5['paso5'], b5   # v7.60.2 · antes «… en 3 meses (diciembre de 2026).»: los 3 meses los siguen diciendo el motor (['Zapatos',3,0]) y el paso 1
     assert any(r.startswith('Zapatos') and '₡15,000' in r for r in b5['paso5_lista']), b5   # la lista del mes la cobra en octubre
     assert b5['ics']==['DTSTART:20261105T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=5;COUNT=2','DTSTART:20261025T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=25;COUNT=6'], b5
     assert ics_last(b5['ics'][0])==(2026,12) and ['Zapatos',3,0] in b5['motor'], b5   # el .ics, el paso 1, el paso 5 y el motor: diciembre
@@ -294,11 +300,11 @@ async def main():
     ctx,pg,errs=await nueva(430,900,clock='2026-10-10T10:00:00-06:00')
     for caso,debts,pays,budget,esp1,esp5 in [
       ('tele',"[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0},{id:'q1',name:'Tele',type:'cuotas',balance:15000,apr:0,min:15000,due:5,ins:0}]","[{id:'p1',debt:'q1',date:'2026-10-05',total:15000,interest:0,ins:0}]",40000,
-       'Te faltan ₡15,000. Termina en noviembre de 2026.',['Tele queda en cero en 1 mes (noviembre de 2026).']),
+       'Te faltan ₡15,000. Termina en noviembre de 2026.',['Tele queda en cero en noviembre de 2026']),
       ('prestamo',"[{id:'l1',name:'Préstamo',type:'loan',balance:30000,apr:0,min:15000,due:5,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}]","[{id:'p1',debt:'l1',date:'2026-10-05',total:15000,interest:0,ins:0}]",30000,
-       None,['Préstamo queda en cero en 2 meses (diciembre de 2026).']),
+       None,['Préstamo queda en cero en diciembre de 2026']),
       ('ultima_pagada',"[{id:'q1',name:'Tele',type:'cuotas',balance:45000,apr:0,min:15000,due:5,ins:0},{id:'q2',name:'Lentes',type:'cuotas',balance:50000,apr:0,min:25000,due:20,ins:0}]","[{id:'p1',debt:'q1',date:'2026-10-05',total:15000,interest:0,ins:0}]",40000,
-       'Te faltan ₡45,000. Termina en enero de 2027.',['Lentes queda en cero en 2 meses (noviembre de 2026).','Terminás todo en 3 meses (enero de 2027).'])]:
+       'Te faltan ₡45,000. Termina en enero de 2027.',['Lentes queda en cero en noviembre de 2026','Terminás enero de 2027 en 3 meses'])]:   # v7.60.2 · mismas fechas y mismos meses de antes, en las cajitas nuevas
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
       r={}
@@ -307,7 +313,7 @@ async def main():
         await pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await pg.wait_for_timeout(300)
         r['paso1']=await pg.evaluate("$('wCuoR').textContent"); await pg.click('.wiz [data-action=wiz-add]'); await pg.wait_for_timeout(250)
       await pg.evaluate("wiz.step=5;render()"); await pg.wait_for_timeout(300)
-      r['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero|Terminás todo/.test(s)).join(' ')")
+      r['paso5']=await pg.evaluate(P5+".join(' ')")
       R['b5_d_'+caso]=r
       assert r.get('paso1')==esp1, r
       assert all(x in r['paso5'] for x in esp5), r
@@ -322,15 +328,15 @@ async def main():
     Q="{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}"
     for caso,debts,pays,budget,mes,esp5 in [
       ('cuotas_cero',"[{id:'q0',name:'Zapatos',type:'cuotas',balance:0,apr:0,min:15000,due:5,ins:0},"+Q+"]","[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",45000,'octubre',
-       ['Tele queda en cero en 1 mes (octubre de 2026).','Terminás todo en 1 mes (octubre de 2026).']),
+       ['Tele queda en cero en octubre de 2026','Terminás octubre de 2026 en 1 mes']),
       ('cuotas_cero_una',"[{id:'q0',name:'Zapatos',type:'cuotas',balance:0,apr:0,min:15000,due:5,ins:0},{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0}]",
-       "[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",25000,'octubre',['Lentes queda en cero en 1 mes (octubre de 2026).']),
+       "[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",25000,'octubre',['Terminás octubre de 2026 en 1 mes']),   # v7.60.2 · con UNA sola deuda con saldo no sale la cajita «queda en cero» (la de arriba, «Terminás», dice lo mismo: octubre, 1 mes)
       ('tarjeta_cero',"[{id:'t0',name:'Tarjeta',type:'card',balance:0,apr:36,min:20000,due:3,ins:0},"+Q+"]","[{id:'p0',debt:'t0',date:'2026-10-03',total:20000,interest:0,ins:0}]",45000,'octubre',
-       ['Tele queda en cero en 1 mes (octubre de 2026).','Terminás todo en 1 mes (octubre de 2026).']),
+       ['Tele queda en cero en octubre de 2026','Terminás octubre de 2026 en 1 mes']),
       ('prestamo_cero',"[{id:'l0',name:'Préstamo',type:'loan',balance:0,apr:18,min:30000,due:2,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:20000,apr:36,min:20600,due:22,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}]",
-       "[{id:'p0',debt:'l0',date:'2026-10-02',total:30000,interest:400,ins:0}]",40600,'octubre',['Tarjeta queda en cero en 1 mes (octubre de 2026).','Terminás todo en 1 mes (octubre de 2026).']),
+       "[{id:'p0',debt:'l0',date:'2026-10-02',total:30000,interest:400,ins:0}]",40600,'octubre',['Tarjeta queda en cero en octubre de 2026','Terminás octubre de 2026 en 1 mes']),
       ('control_con_saldo',"[{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:5,ins:0}]",
-       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Tele queda en cero en 1 mes (noviembre de 2026).','Terminás todo en 1 mes (noviembre de 2026).'])]:
+       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Tele queda en cero en noviembre de 2026','Terminás noviembre de 2026 en 1 mes'])]:
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       r={}
@@ -341,15 +347,17 @@ async def main():
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
       if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
       r['step']=await pg.evaluate("wiz&&wiz.step")
-      r['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/queda en cero|Terminás todo/.test(s))")
+      r['paso5']=await pg.evaluate(P5)
       R['b6_'+caso]=r
       solo_cuotas=caso in ('cuotas_cero','cuotas_cero_una','tarjeta_cero','control_con_saldo')   # tarjeta_cero: la tarjeta ya está en ₡0, lo único vivo son compras a cuotas
       assert r['step']==5 and (r['paso2'] is None if solo_cuotas else r['paso2']==f'Pagando ₡{budget:,} al mes, terminás en 1 mes ({mes} de 2026).'), r
       # cierre de v7.60 (D1, 8 oct): con solo compras a cuotas y DOS que quedan en cero el mismo mes, ninguna es «la primera»: «{name} queda en cero en…» no sale (solo «Terminás todo…»).
       # Con una sola viva (cuotas_cero_una) se queda; el empate se mira en el motor, no en el orden en que aparecen
-      empate=caso in ('cuotas_cero','tarjeta_cero','control_con_saldo'); esp=[x for x in esp5 if not empate or 'Terminás todo' in x]
-      assert all(any(x in s for s in r['paso5']) for x in esp) and (len(esp)>1 or empate or not any('Terminás todo' in s for s in r['paso5'])), r
+      # v7.60.2: «Terminás {mes} en N meses» (la cajita de arriba) sale siempre; «{name} queda en cero…» (la cajita final) no sale con una sola deuda con saldo (cuotas_cero_una) ni con el empate
+      empate=caso in ('cuotas_cero','tarjeta_cero','control_con_saldo'); esp=[x for x in esp5 if not empate or x.startswith('Terminás ')]
+      assert all(any(x in s for s in r['paso5']) for x in esp) and (len(esp)>1 or empate or not any('queda en cero' in s for s in r['paso5'])), r
       assert not empate or not any('queda en cero' in s for s in r['paso5']), r
+      assert any(s.startswith('Terminás ') and (mes+' de 2026 en 1 mes') in s for s in r['paso5']), r   # v7.60.2 · «Terminás todo» dice el mes de la última deuda con saldo (octubre, o noviembre si su pago de este mes ya está anotado)
       await pg.evaluate("wiz=null;render()")
     R['errs_b6']=errs; assert not errs, errs
     await ctx.close()
@@ -368,7 +376,7 @@ async def main():
         if await pg.query_selector('[data-action=wiz-finish]'): break
         if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); continue
         await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      r['paso5']=await pg.evaluate("[...document.querySelectorAll('#view p.body')].map(e=>e.textContent).filter(s=>/Zapatos (queda en cero|reaches zero)/.test(s))")
+      r['paso5']=await pg.evaluate(CERO5+".filter(s=>/Zapatos (queda en cero|reaches zero)/.test(s))")   # v7.60.2 · la cajita final .wz-zero («Zapatos queda en cero en {mes de año}»)
       await pg.evaluate("wiz=null;tab='today';render()"); await pg.wait_for_timeout(200)
       return r
     async def media(pg,monto=7500):
@@ -381,7 +389,7 @@ async def main():
       r=await leer_b7(pg); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
       await media(pg); r=await leer_b7(pg); R['b7_media_'+lang]=r
       assert r['saldo']==[7500,1,1] and aviso in r['hoy'], r
-      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261028T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any(mes5 in s for s in r['paso5']), r
+      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261028T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any(mes5.split('(')[1].rstrip(')') in s for s in r['paso5']), r   # v7.60.2 · la fecha de mes5 («octubre de 2026» / «October 2026»), que es lo que dice la cajita
       if lang=='es':
         await media(pg); r=await leer_b7(pg); R['b7_entera']=r   # la otra mitad: queda en cero y ahora sí termina este mes
         assert r['saldo']==[0,0,2] and aviso in r['hoy'] and r['ics']=='', r
@@ -391,7 +399,7 @@ async def main():
     await media(pg); await pg.clock.set_system_time('2026-11-03T10:00:00-06:00'); await pg.evaluate("render()"); await pg.wait_for_timeout(200)
     r=await leer_b7(pg); R['b7_noviembre']=r   # la otra mitad no se anotó: en noviembre es la última, en todas partes
     assert r['saldo']==[7500,1,0] and 'Zapatos: última cuota este mes. Desde diciembre' in r['hoy'] and r['hoja']=='Te faltan ₡7,500. Termina en noviembre de 2026.' and r['motor']=='1 mes (noviembre de 2026)', r
-    assert r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any('1 mes (noviembre de 2026)' in s for s in r['paso5']), r
+    assert r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any('noviembre de 2026' in s for s in r['paso5']), r   # v7.60.2 · antes «1 mes (noviembre de 2026)»
     R['errs_b7_nov']=errs; assert not errs, errs
     await ctx.close()
 

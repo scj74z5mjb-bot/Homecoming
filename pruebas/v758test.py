@@ -641,7 +641,7 @@ async def p13(nueva, mo):
                 ok = await al_paso4_est(pg, D5['L'], lang, budget=D5['bud'])
                 tocado = await click_exacto(pg, '.wiz', pre + cual)
                 paso = await paso_wiz(pg); t5 = await txt(pg, '.wiz')
-                frase = ('Tu plan empieza por ' if lang == 'es' else 'Your plan starts with ') + nombre
+                frase = ('Empezás por ' if lang == 'es' else 'You start with ') + nombre   # v7.60.2 · la cajita «Empezás por» (antes «Tu plan empieza por {name}»)
                 R[f'{k}_{metodo}_paso5'] = t5[:200]
                 R[f'ok_{k}_{metodo}_un_toque_pasa_al_paso_5'] = tocado and paso == 5
                 R[f'ok_{k}_{metodo}_paso5_abre_con_tu_plan_empieza_por'] = frase in t5
@@ -871,7 +871,7 @@ async def p21(nueva, mo):
     R['ok_paso4_el_boton_lee_el_nombre_con_sus_signos'] = ('Por ' + U('Chica')) in bs and ('Por ' + U('Grande')) in bs
     tocado = await click_exacto(pg, '.wiz', 'Por ' + U('Chica')); t5 = await txt(pg, '.wiz'); R['paso5'] = t5[:200]
     R['ok_paso5_no_crea_u'] = tocado and await cuenta_u('.wiz') == 0
-    R['ok_paso5_abre_con_tu_plan_empieza_por_el_nombre_literal'] = ('Tu plan empieza por ' + U('Chica')) in t5
+    R['ok_paso5_abre_con_tu_plan_empieza_por_el_nombre_literal'] = ('Empezás por ' + U('Chica')) in t5   # v7.60.2 · la cajita «Empezás por» (antes «Tu plan empieza por»)
     L3 = W4_CLARA['L']
     L3 = [dict(d, n=U(d['n'].split()[-1])) for d in L3]
     await al_paso4_est(pg, L3, 'es', budget=W4_CLARA['bud'])

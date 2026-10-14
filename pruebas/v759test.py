@@ -806,8 +806,19 @@ async def terminas_todo(P):
         else: break
         await P.esperar(450)
     tx = await P.texto('.wiz')
-    m = re.search(r'Terminás todo en (\d+) meses? \(([^)]*)\)', tx)
-    return (int(m.group(1)), m.group(2)) if m else (None, tx[-300:])
+    # v7.60.2 · la frase «Terminás todo en N meses (mes de año)» pasa a la cajita «Terminás»: el mes y el año arriba (.wz-v) y «en N meses» debajo (.wz-h); misma cifra, misma fecha
+    r = await P.ev("""()=>{const c=document.querySelectorAll('.wz-top .wz-stat')[1];if(!c||!c.querySelector('.wz-v')||!c.querySelector('.wz-h'))return null;return {k:c.querySelector('.wz-k').innerText.trim(),v:c.querySelector('.wz-v').innerText.trim(),h:c.querySelector('.wz-h').innerText.trim()}}""")
+    m = re.fullmatch(r'en (\d+) meses?', r['h']) if r else None
+    return (int(m.group(1)), r['v']) if m and r['k'] == 'Terminás' else (None, tx[-300:])
+
+
+async def mes_del_paso5(P):
+    """v7.60.2 · lo que decía «Este mes pagás ₡X:» en el paso 5. Si la cuenta de las filas coincide con el plan sale el rótulo .wz-lbl («Este mes»; la cifra X es entonces «Al mes», que es lo que la app compara con la suma de las filas, mpSum);
+    si no, sigue la frase larga «Este mes pagás ₡X:». Devuelve {'lbl': texto del rótulo o None, 'al': cifra de «Al mes», 'larga': X de la frase larga o None, 'filas': cuántas filas}."""
+    return await P.ev("""()=>{const q=s=>document.querySelector(s),num=s=>{const m=(s||'').replace(/,/g,'').match(/(\\d+)/);return m?+m[1]:null};
+      const l=q('.wiz .wz-lbl'),al=q('.wz-top .wz-stat .wz-v'),b=[...document.querySelectorAll('.wiz p.body')].map(e=>e.innerText).find(x=>/Este mes pagás|This month you pay/.test(x));
+      const mm=b?b.replace(/,/g,'').match(/(?:Este mes pagás|This month you pay)\\s*₡(\\d+)/):null;
+      return {lbl:l?l.innerText.trim():null,al:al?num(al.innerText):null,larga:mm?+mm[1]:null,filas:document.querySelectorAll('.wiz .wz-row').length}}""")
 
 
 @caso('e8-02', '6l S 8 · «Faltan N» de la fila, «Cuotas que faltan» de la hoja, el COUNT del .ics (+1 si su día pasó sin anotar), los meses del motor y «Terminás todo» dicen lo mismo; el mes 1 de la compra es su cuota, sin lo de más')
@@ -1155,14 +1166,16 @@ async def d1_01(E, o):
         if lang == 'es':
             o.tiene('paso 2: la fecha de «Terminás en» corre un mes (la base dice diciembre de 2027)', R['paso2'], 'enero de 2028')
             tx = await P.texto('.wiz')
-            o.tiene('paso 5: «Este mes pagás ₡40,000:»', tx, 'Este mes pagás ₡40,000:')
+            mes = await mes_del_paso5(P)
+            o.eq('paso 5: la cuenta del mes (v7.60.2: rótulo «Este mes» y «Al mes» ₡40,000, antes «Este mes pagás ₡40,000:»)', (mes['lbl'], mes['al'], mes['larga']), ('Este mes', 40000, None))
             o.no_tiene('paso 5: sin «pagos distintos a tu plan»', tx, 'distintos a tu plan')
             o.eq('paso 5: una sola fila (lo pagado)', await P.ev("()=>document.querySelectorAll('.wiz .wz-row').length"), 1)
             o.tiene('paso 5: Prestamo queda en cero un mes después (noviembre de 2027, no octubre)', tx, 'noviembre de 2027')
             o.tiene('paso 5: Terminás todo un mes después (enero de 2028)', tx, 'enero de 2028')
         else:
             tx = await P.texto('.wiz')
-            o.tiene('en · paso 5: «This month you pay ₡40,000:»', tx, 'This month you pay ₡40,000:')
+            mes = await mes_del_paso5(P)
+            o.eq('en · paso 5: la cuenta del mes (v7.60.2: rótulo «This month» y «Each month» ₡40,000, antes «This month you pay ₡40,000:»)', (mes['lbl'], mes['al'], mes['larga']), ('This month', 40000, None))
             o.no_tiene('en · paso 5: sin «differ from your plan»', tx, 'differ from your plan')
         await terminar(P)
         foco = await hoy_foco(P)
@@ -1183,7 +1196,8 @@ async def d1_02(E, o):
         R = await armar(P, [TARJ, pr], mas=0, responder=resp)
         o.eq(f'(fue a {resp}) Armá tu plan hace la pregunta', R['pregunta'], True)
         tx = await P.texto('.wiz')
-        o.tiene(f'(fue a {resp}) paso 5: «Este mes pagás ₡27,000:»', tx, 'Este mes pagás ₡27,000:')
+        mes = await mes_del_paso5(P)
+        o.eq(f'(fue a {resp}) paso 5: la cuenta del mes (v7.60.2: rótulo «Este mes» y «Al mes» ₡27,000, antes «Este mes pagás ₡27,000:»)', (mes['lbl'], mes['al'], mes['larga']), ('Este mes', 27000, None))
         o.no_tiene(f'(fue a {resp}) paso 5: sin «pagos distintos a tu plan»', tx, 'distintos a tu plan')
         await terminar(P)
         foco = await hoy_foco(P)
@@ -1212,7 +1226,8 @@ async def d1_04(E, o):
     R = await armar(P, [TARJ, PREST], mas=37000)
     o.eq('no pregunta (alcanza)', R['pregunta'], False)
     tx = await P.texto('.wiz')
-    o.tiene('paso 5: ₡77,000', tx, 'Este mes pagás ₡77,000:')
+    mes = await mes_del_paso5(P)
+    o.eq('paso 5: ₡77,000 (v7.60.2: rótulo «Este mes» y «Al mes» ₡77,000, antes «Este mes pagás ₡77,000:»)', (mes['lbl'], mes['al'], mes['larga']), ('Este mes', 77000, None))
     o.no_tiene('paso 5: sin «distintos»', tx, 'distintos a tu plan')
     await terminar(P)
     filas = await filas_mes(P)
@@ -1243,8 +1258,8 @@ async def d1_06(E, o):
     R = await armar(P, [dict(TARJ, saldo=100000)], mas=0)
     o.eq('no pregunta (el pago ya es de una deuda que sigue viva)', R['pregunta'], False)
     tx = await P.texto('.wiz')
-    m = re.search(r'(?:Este mes pagás|This month you pay) ₡([\d,]+)', tx)
-    paso5 = int(m.group(1).replace(',', '')) if m else None
+    mes = await mes_del_paso5(P)   # v7.60.2 · la cifra que decía «Este mes pagás ₡X:»: con la cuenta igual al plan, el rótulo «Este mes» y «Al mes» = X; si no, la frase larga
+    paso5 = mes['al'] if mes['lbl'] == 'Este mes' and mes['larga'] is None else mes['larga']
     o.no_tiene('paso 5: sin «pagos distintos a tu plan»', tx, 'distintos a tu plan')
     await terminar(P)
     S_budget = await P.ev("()=>Math.round(S.budget)")
@@ -1293,7 +1308,7 @@ async def d1_08(E, o):
     txt = await P.texto('.wiz')
     o.no_tiene('no sale la pregunta', txt, '¿A qué deuda fue?')
     o.si('«Faltan de anotar» sigue viva (si no, esta prueba no prueba nada)', await P.ev("()=>S.debts.some(d=>d.onb===true)"), None)
-    o.si('llegó al paso 5 («Este mes pagás …»)', 'Este mes pagás' in txt, txt[-200:])
+    o.si('llegó al paso 5 (v7.60.2: el rótulo «Este mes» o «Este mes pagás …», y el botón de empezar)', 'Este mes' in txt and await P.ev("()=>!!wiz&&wiz.step===5&&!!document.querySelector('.wiz [data-action=wiz-finish]')"), txt[-200:])
     await P.cerrar()
 
 
@@ -1304,7 +1319,9 @@ async def d1_09(E, o):
     R = await armar(P, [TARJ, PREST], mas=0)
     o.eq('no pregunta', R['pregunta'], False)
     tx = await P.texto('.wiz')
-    o.tiene('paso 5: «Este mes pagás ₡60,000:»', tx, 'Este mes pagás ₡60,000:')
+    o.tiene('paso 5: «Este mes pagás ₡60,000:»', tx, 'Este mes pagás ₡60,000:')   # v7.60.2 · lo pagado es distinto al plan: la frase larga se queda (spec 14 oct, punto 1) y no sale el rótulo «Este mes»
+    mes = await mes_del_paso5(P)
+    o.eq('paso 5: frase larga con lo pagado (₡60,000) y «Al mes» sigue en el plan (₡40,000), sin rótulo', (mes['lbl'], mes['al'], mes['larga']), (None, 40000, 60000))
     o.no_tiene('paso 5: sin «pagos distintos a tu plan»', tx, 'distintos a tu plan')
     await terminar(P)
     o.tiene('Hoy dice pagado', await hoy_foco(P), await P.ev("()=>t('focus_done_t')"))

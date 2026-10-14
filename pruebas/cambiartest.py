@@ -74,6 +74,7 @@ PASO_JS = '''()=>{const v=document.getElementById('view');if(!v||!v.querySelecto
  if(q('[data-action=wiz-finish]'))return 5;if(q('[data-action=wiz-choose]'))return 4;if(q('#wFund'))return 3;if(q('#wBudget'))return 2;if(q('#wName'))return 1;return 0;}'''
 LEER5_JS = '''()=>{const v=document.getElementById('view');
  const rec=[...v.querySelectorAll('#wSum .brk-row')].map(r=>({l:((r.querySelector('span')||{}).textContent||'').trim(),v:((r.querySelector('strong')||{}).textContent||'').trim()}));
+ const alMes=v.querySelector('.wz-top .wz-stat .wz-v');if(alMes)rec.push({l:'Al mes',v:alMes.textContent.trim()});   /* v7.60.2 · la fila «Al mes, en total» del recibo subió a la cajita de arriba «Al mes»: sigue siendo la tercera cuenta de rec */
  const rows=[...v.querySelectorAll('.wz-rows .wz-row')].map(r=>{const sp=r.querySelector('span');const nm=sp&&sp.childNodes[0]?sp.childNodes[0].textContent.trim():'';
   return {name:nm,small:((r.querySelector('small')||{}).textContent||'').trim(),amt:((r.querySelector('strong')||{}).textContent||'').trim(),tag:r.tagName,
    tap:r.tagName==='BUTTON'||r.tagName==='A'||r.hasAttribute('data-action')||r.getAttribute('role')==='button'||r.hasAttribute('tabindex'),

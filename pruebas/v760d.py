@@ -395,7 +395,7 @@ async def paso5(p):
 
 # a qué deudas les da el motor lo de más, mes a mes (opts.hits), con lo que muestra el paso 5
 RECIBEN_JS = "()=>{const W=wizAll(),h=[];simulate(W,wiz.budget,wiz.method,{hits:h});return [...new Set(h.flat().map(i=>W[i].name))].sort()}"
-FRASE5_JS = "()=>[...document.querySelectorAll('.wiz p.body')].map(e=>e.innerText.replace(/\\s+/g,' ').trim()).filter(x=>/queda en cero en|reaches zero in/.test(x))"
+FRASE5_JS = "()=>[...document.querySelectorAll('.wiz .wz-zero')].map(e=>e.innerText.replace(/\\s+/g,' ').trim()).filter(x=>/queda en cero en|reaches zero in/.test(x))"   # v7.60.2 · la frase pasó a la cajita final .wz-zero («{name} queda en cero en {fecha}» y debajo «{min} pasan a {next}»)
 STARTS_JS = "()=>{const e=document.querySelector('.wiz .wz-starts');return e&&e.offsetParent!==null?e.innerText.replace(/\\s+/g,' ').trim():null}"
 
 
@@ -408,13 +408,13 @@ async def x4_01(b, errs_out):
     o = Obs()
     CASOS5 = (
         ('prestamo0', [PREST0, ROPA, TELE], 145000, ['Prestamo'],
-         {'es': ['Tele queda en cero en 2 meses (noviembre de 2026). Ahí los ₡50,000 que le pagabas pasan a Prestamo.'],
-          'en': ['Tele reaches zero in 2 months (November 2026). Then the ₡50,000 you were paying it moves to Prestamo.']}),
+         {'es': ['Tele queda en cero en noviembre de 2026 ₡50,000 pasan a Prestamo'],
+          'en': ['Tele reaches zero in November 2026 ₡50,000 move to Prestamo']}),   # v7.60.2 · antes «… en 2 meses (noviembre de 2026). Ahí los ₡50,000 que le pagabas pasan a Prestamo.»
         ('tarjeta primero', [TARJ1, ROPA, TELE], 100000, ['Tarjeta'],
-         {'es': ['Tarjeta queda en cero en 2 meses (noviembre de 2026).'], 'en': ['Tarjeta reaches zero in 2 months (November 2026).']}),
+         {'es': ['Tarjeta queda en cero en noviembre de 2026'], 'en': ['Tarjeta reaches zero in November 2026']}),
         ('control tarjeta', [TARJ, ROPA, TELE], 100000, ['Tarjeta'],
-         {'es': ['Tele queda en cero en 2 meses (noviembre de 2026). Ahí los ₡50,000 que le pagabas pasan a Tarjeta.'],
-          'en': ['Tele reaches zero in 2 months (November 2026). Then the ₡50,000 you were paying it moves to Tarjeta.']}),
+         {'es': ['Tele queda en cero en noviembre de 2026 ₡50,000 pasan a Tarjeta'],
+          'en': ['Tele reaches zero in November 2026 ₡50,000 move to Tarjeta']}),
     )
     for nom, ds, bu, reciben, esperado in CASOS5:
         for lang in ('es', 'en'):
@@ -441,32 +441,36 @@ async def x5_01(b, errs_out):
             o.si(f'{nom}/{lang} · Deudas dice primero {nombre}', orden.startswith(('Primero ' if lang == 'es' else 'First ') + nombre), orden)
             o.eq(f'{nom}/{lang} · paso', await paso5(p), 5)
             o.eq(f'{nom}/{lang} · el motor le da lo de más a', await p.ev(RECIBEN_JS), reciben)
-            o.eq(f'{nom}/{lang} · encabezado del paso 5', await p.ev(STARTS_JS), ('Tu plan empieza por ' if lang == 'es' else 'Your plan starts with ') + nombre)
+            # v7.60.2 · la frase «Tu plan empieza por {name}» es la cajita «Empezás por» / «You start with» ({name}); con la deuda de la bienvenida lleva debajo su línea
+            nota = (' Lo que debés y todavía no anotaste' if lang == 'es' else " What you owe and haven't written down yet") if nombre == 'Faltan de anotar' else ''
+            o.eq(f'{nom}/{lang} · encabezado del paso 5', await p.ev(STARTS_JS), ('Empezás por ' if lang == 'es' else 'You start with ') + nombre + nota)
             await p.cerrar()
     return o.fin()
 
 
 # ================================================================= x6 · pantalla · paso 5 con solo compras a cuotas: el recibo a 20 px del título
 CEL = deuda('c3', 'Celular', 'cuotas', 360000, 40000, 5)
-GAP5_JS = """()=>{const h=document.querySelector('.wiz h1.onb-q'),s=document.querySelector('.wiz .wz-starts'),w=document.getElementById('wSum');const r=e=>e.getBoundingClientRect(),q=x=>Math.round(x*10)/10;
- return {titulo_recibo:h&&w&&!s?q(r(w).top-r(h).bottom):null,titulo_frase:h&&s?q(r(s).top-r(h).bottom):null,frase_recibo:s&&w?q(r(w).top-r(s).bottom):null,ancho:document.documentElement.scrollWidth}}"""
+GAP5_JS = """()=>{const h=document.querySelector('.wiz h1.onb-q'),top=document.querySelector('.wiz .wz-top'),s=document.querySelector('.wiz .wz-starts'),w=document.getElementById('wSum'),rc=w&&w.closest('.wz-card');const r=e=>e.getBoundingClientRect(),q=x=>Math.round(x*10)/10;
+ return {titulo_cajas:h&&top?q(r(top).top-r(h).bottom):null,cajas_siguiente:top&&(s||rc)?q(r(s||rc).top-r(top).bottom):null,empieza_recibo:s&&rc?q(r(rc).top-r(s).bottom):null,hay_empieza:!!s,ancho:document.documentElement.scrollWidth}}"""
 
 
 @caso('x6-01', True)
 async def x6_01(b, errs_out):
-    """Revisor de pantallas, hallazgo 2: con solo compras a cuotas D1 esconde «Tu plan empieza por {name}» y su espacio de 20 px se fue con ella: el recibo quedaba a 4 px
-    de «Así arrancás». Ahora a 20 px, a 320, 360 y 390, de día y de noche (y en inglés a 320), con dos cuotas y con una. Control: con una tarjeta y cuotas la frase sigue a 4 px
-    del título y el recibo a 20 px de la frase, como antes. Sin desborde."""
+    """Revisor de pantallas, hallazgo 2 (v7.60): con solo compras a cuotas D1 esconde la frase «empieza por» y su espacio se iba con ella (el recibo quedaba a 4 px del título).
+    v7.60.2 (paso 5 en cajitas): el título deja 16 px hasta las dos cajitas de arriba (.wz-top) con y sin la cajita «Empezás por», y entre cajitas hay 12 px; con solo cuotas
+    la siguiente cajita (el recibo) queda a 12 px de las de arriba, y con una tarjeta y cuotas «Empezás por» queda a 12 px y el recibo a 12 px de «Empezás por».
+    A 320, 360 y 390, de día y de noche (y en inglés a 320), con dos cuotas y con una. Sin desborde. (Los 16 y 12 px salen del CSS de v7.60.2: el spec no da medidas.)"""
     o = Obs()
     for nom, ds, bu in (('dos cuotas', [ROPA, TELE], 70000), ('dos cuotas, plata de más', [ROPA, TELE], 100000), ('una cuota', [CEL], 40000), ('control tarjeta+cuotas', [TARJ, ROPA, TELE], 100000)):
         for W, tema, lang in ((320, 'light', 'es'), (360, 'dark', 'es'), (390, 'light', 'es'), (390, 'dark', 'es'), (320, 'dark', 'en')):
             p = await abrir(b, estado(ds, budget=bu), lang=lang, W=W, tema=tema)
             o.eq(f'{nom}/{W}/{tema}/{lang} · paso', await paso5(p), 5)
             g = await p.ev(GAP5_JS)
-            if nom.startswith('control'):
-                o.eq(f'{nom}/{W}/{tema}/{lang} · espacios', [g['titulo_frase'], g['frase_recibo']], [4, 20])
-            else:
-                o.eq(f'{nom}/{W}/{tema}/{lang} · título → recibo', g['titulo_recibo'], 20)
+            con = nom.startswith('control')
+            o.eq(f'{nom}/{W}/{tema}/{lang} · «Empezás por» {"sí" if con else "no"} está', g['hay_empieza'], con)
+            o.eq(f'{nom}/{W}/{tema}/{lang} · título → cajitas de arriba', g['titulo_cajas'], 16)
+            o.eq(f'{nom}/{W}/{tema}/{lang} · cajitas de arriba → la siguiente', g['cajas_siguiente'], 12)
+            if con: o.eq(f'{nom}/{W}/{tema}/{lang} · «Empezás por» → recibo', g['empieza_recibo'], 12)
             o.eq(f'{nom}/{W}/{tema}/{lang} · sin desborde', g['ancho'], W)
             await p.cerrar()
     return o.fin()
