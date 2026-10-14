@@ -383,6 +383,16 @@ Van al final para no hacerla pensar en la quincena antes del paso 2.
 
 5. Si hay tiempo: «Una cosa más, opcional: te puedo mandar cómo copiar 3 avisos de tu banco, tapando tus datos. Es para enseñarle a la app a leerlos.»
 
+### Bloque 6b · Tres preguntas de pago (2 min) — nuevo, 2026-10-14
+
+Decisión de Wilmer en el chat Tablero (14 oct, 3:42 p. m. CR, «si dale»; aviso T054). Van al final de la prueba, después del bloque 6. Leelas tal cual. No se pregunta con qué pagarían. No se busca pasarela: en la app nativa cobra la tienda. En la beta no se cobra nada.
+
+1. «¿Pagarías algo por el presupuesto y el respaldo?» Sí / No / Depende de cuánto.
+2. «¿Cuánto al año te parecería justo?» ₡5.000 / ₡10.000 / ₡15.000 / ₡20.000 / Más.
+3. «¿Cómo preferís pagar?» Una vez al año / Una cuota al mes / Una sola vez para siempre.
+
+**Marcá 6b.1, 6b.2 y 6b.3** con la opción que dijo, y anotá sus palabras si agrega algo.
+
 ### Bloque 7 · Cierre (1 min)
 
 1. «De todo lo que viste, ¿qué fue lo más confuso?»
