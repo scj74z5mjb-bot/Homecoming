@@ -9,6 +9,7 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"
 M=$REPO/docs/investigacion/2026-10-05/finerd/maquetas
 mkdir -p "$SP" "$SP/pat" "$SP/maq-v757" "$SP/maq-v760"
 [ -d "$AQUI/../pub" ] && [ ! -d "$SP/pub" ] && cp -r "$AQUI/../pub" "$SP/pub"   # barra-Q.html, armar_pub.py, comun.py, probar_Q.py y guiones/ con las dos copias que usa q-desbordes
+mkdir -p "$SP/imagenes"; [ -f "$AQUI/../imagenes/escena-bienvenida-780.webp" ] && { [ "$AQUI/../imagenes/escena-bienvenida-780.webp" -ef "$SP/imagenes/escena-bienvenida-780.webp" ] || cp "$AQUI/../imagenes/escena-bienvenida-780.webp" "$SP/imagenes/"; }   # la escena de la bienvenida de la Q (14 oct); armar_app.py la pone en maq-Q/app/stk/
 [ "$AQUI" = "$SP/guiones" ] || { mkdir -p "$SP/guiones" && cp "$AQUI"/*.py "$AQUI"/*.sh "$SP/guiones/"; }
 md() { md5sum "$1" | cut -c1-8; }
 ver() { [ "$(md "$1")" = "$2" ] || { echo "md5 distinto en $1: $(md "$1") y tiene que ser $2"; exit 1; }; echo "ok $2 $1"; }
@@ -20,6 +21,7 @@ grep -v '^const WEBP=' "$SP/maq-v757/index.html" > "$SP/v757.sinwebp.html"
 grep '^const WEBP=' "$SP/maq-v757/index.html" > "$SP/webp.line.txt"
 ver "$SP/v757.sinwebp.html" fab0cd3a
 ver "$SP/webp.line.txt" 196524d9
+ver "$SP/imagenes/escena-bienvenida-780.webp" 74434575
 # la v7.60 (para comparar «Ya pagué» en q-pf6-mate)
 mkdir -p "$SP/maq-v760/app" && git archive origin/proto/v760 app | tar -x -C "$SP/maq-v760/app" --strip-components=1
 # 2 · los parches: la O cerrada (de antes de la hoja A), la O con la hoja A, la P y PF

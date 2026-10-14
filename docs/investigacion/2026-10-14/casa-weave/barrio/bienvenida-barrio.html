@@ -1,0 +1,67 @@
+<title>Bienvenida con el barrio</title>
+<style>
+/* Maqueta de prueba, 14 oct. Colores: tokens de la app (claro y oscuro). Arte: escena de calle hecha con un modelo de imagen; el código solo la coloca y la mueve. */
+:root{--calle:#C7DFF7;--tinta:#252B3A;--suave:#34405C;--cta:#304DB5;--on-cta:#F6F1E7;--acento:#304DB5;--pastilla:rgba(246,241,231,.82);
+  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+  --alto:max(min(480px,calc(100dvh - 330px)),calc(100vw*.7463));--ancho:calc(var(--alto)*1.3397)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--calle:#323D5B;--tinta:#F6F1E7;--suave:#D5D9E5;--cta:#B5C6FF;--on-cta:#202B52;--acento:#B5C6FF;--pastilla:rgba(32,37,50,.82);color-scheme:dark}}
+:root[data-theme="dark"]{--calle:#323D5B;--tinta:#F6F1E7;--suave:#D5D9E5;--cta:#B5C6FF;--on-cta:#202B52;--acento:#B5C6FF;--pastilla:rgba(32,37,50,.82);color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--calle);color:var(--tinta);font-family:var(--ui);overflow:hidden}
+.escena{position:fixed;inset:0;background:var(--calle);overflow:hidden}
+.camara{position:absolute;left:0;top:0;height:var(--alto);width:var(--ancho);animation:deriva 70s ease-in-out infinite alternate;animation-delay:-35s;will-change:transform}
+@keyframes deriva{from{transform:translateX(0)}to{transform:translateX(calc(100vw - var(--ancho)))}}
+.capa{position:absolute;inset:0;transition:opacity .8s}
+.capa img{position:absolute;display:block}
+.fondo{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.noche{opacity:0}
+.perro{left:44.36%;top:61.24%;width:9.7%;height:auto;transform-origin:50% 100%;animation:respira 4.2s ease-in-out infinite}
+.perro.n{left:44.07%;top:61.43%;width:10.04%}
+@keyframes respira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.004,1.022)}}
+.brillo{left:0;top:0;width:100%;height:auto;mix-blend-mode:screen;opacity:0}
+.estrellas.a{animation:titila 5s ease-in-out infinite alternate}
+.estrellas.b{animation:titila 7.3s ease-in-out -2s infinite alternate;transform:translate(.15%,.1%)}
+@keyframes titila{from{opacity:.15}to{opacity:.95}}
+.ventanas{animation:calor 6s ease-in-out infinite alternate}
+@keyframes calor{from{opacity:.05}to{opacity:.55}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .noche{opacity:1}:root:not([data-theme="light"]) .dia{opacity:0}}
+:root[data-theme="dark"] .noche{opacity:1}:root[data-theme="dark"] .dia{opacity:0}
+.texto{position:absolute;left:0;right:0;top:var(--alto);bottom:0;box-sizing:border-box;padding:6px 24px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;gap:8px;max-width:520px;margin:0 auto;overflow-y:auto}
+.eyebrow{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acento);font-weight:700}
+h1{font-family:var(--serif);font-size:clamp(1.6rem,8vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.lead{margin:0;font-size:.9375rem;line-height:1.4;color:var(--suave)}
+.promesa{margin:0;font-size:.9375rem;font-weight:600}
+.texto>*{flex:none}
+.boton{margin-top:6px;height:52px;border:0;border-radius:14px;background:var(--cta);color:var(--on-cta);font:700 1rem var(--ui)}
+.enlace{background:none;border:0;color:var(--acento);font:600 .9375rem var(--ui);padding:8px;text-decoration:underline;text-underline-offset:3px}
+.priv{margin:0;font-size:.8125rem;color:var(--suave);text-align:center}
+.barra{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.barra button{pointer-events:auto;background:var(--pastilla);color:var(--tinta);border:1px solid color-mix(in srgb,var(--tinta) 25%,transparent);border-radius:999px;font:600 .8125rem var(--ui);padding:7px 12px}
+button:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.camara,.perro,.brillo{animation:none}.camara{transform:translateX(calc((100vw - var(--ancho))/2))}.estrellas.a{opacity:.6}}
+</style>
+<div class="escena" id="escena">
+  <div class="camara" aria-hidden="true">
+    <div class="capa dia"><img class="fondo" src="escena-dia.webp" alt=""><img class="perro" src="perro-dia.png" alt=""></div>
+    <div class="capa noche"><img class="fondo" src="escena-noche.webp" alt=""><img class="perro n" src="perro-noche.png" alt=""><img class="brillo ventanas" src="ventanas-brillo.png" alt=""><img class="brillo estrellas a" src="estrellas-brillo.png" alt=""><img class="brillo estrellas b" src="estrellas-brillo.png" alt=""></div>
+  </div>
+  <div class="barra"><button type="button" id="tema" aria-pressed="false">Probar de noche</button><button type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">English</button></div>
+  <main class="texto">
+    <div class="eyebrow">Tu compañero financiero</div>
+    <h1>Tu ritmo. Tu plan.</h1>
+    <p class="lead">Entendé tu deuda, planeá según tu vida y mirá tu progreso. Sin juicios, sean como sean tus números.</p>
+    <p class="promesa">Un plan puede cambiar. Tu valor no.</p>
+    <button class="boton" type="button">Empezar</button>
+    <button class="enlace" type="button">Ver con datos de ejemplo</button>
+    <p class="priv">No necesitás cuenta. Tus datos financieros se quedan con vos.</p>
+  </main>
+</div>
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('tema');
+  function oscuro(){var t=r.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches}
+  function pon(){var o=oscuro();b.textContent=o?'Probar de día':'Probar de noche';b.setAttribute('aria-pressed',o?'true':'false')}
+  b.addEventListener('click',function(){r.setAttribute('data-theme',oscuro()?'light':'dark');pon()});
+  pon();
+})();
+</script>

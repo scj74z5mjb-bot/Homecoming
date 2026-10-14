@@ -32,6 +32,13 @@ def parte_archivos():
     chk('sin nombres de modelos de IA ni xlsx en el texto publicado', all(t not in s.lower() for t in PROH), [t for t in PROH if t in s.lower()])
     chk('el panel ofrece «Ejemplo del PRO», «Cargar datos de ejemplo», «Ejemplo que no alcanza», el PRO en tres (Con el PRO · Sin el PRO · La O, tal cual) y «Quincena como fila»', 'id="mqPro">Ejemplo del PRO' in s and 'id="mqDemo">Cargar datos de ejemplo' in s and 'id="mqTight">Ejemplo que no alcanza' in s and 'data-pro="pro">Con el PRO' in s and 'data-pro="sin">Sin el PRO' in s and 'data-pro="o">La O, tal cual' in s and 'id="mqQuin"' in s and '>Quincena como fila<' in s and 'Quincena como fila' in s)
     chk('la carpeta tiene solo index.html, stk e icons', sorted(os.listdir(PUB)) == ['icons', 'index.html', 'stk'], sorted(os.listdir(PUB)))
+    # 14 oct: la escena de la bienvenida es un archivo aparte dentro de stk/ (la página lo pide con la ruta relativa stk/escena-bienvenida-780.webp)
+    f = f'{PUB}/stk/escena-bienvenida-780.webp'
+    try:
+        from PIL import Image
+        im = Image.open(f); dim = im.size; fmt = im.format; meta = [k for k in im.info if k in ('exif', 'xmp', 'icc_profile')]
+    except Exception as e: dim = fmt = meta = str(e)[:80]
+    chk('la escena de la bienvenida: stk/escena-bienvenida-780.webp existe, es WEBP de 780 × 582, pesa 110 KB o menos, sin metadatos, y el index la pide con esa ruta', os.path.isfile(f) and fmt == 'WEBP' and dim == (780, 582) and os.path.getsize(f) <= 110 * 1024 and meta == [] and s.count('src="stk/escena-bienvenida-780.webp"') == 1, (fmt, dim, os.path.getsize(f) if os.path.isfile(f) else None, meta))
 
 
 def parte_basica(b, url):
@@ -41,6 +48,8 @@ def parte_basica(b, url):
             d = pg.evaluate("""()=>{const r=document.getElementById('mqBar').getBoundingClientRect();return {t:document.title,cls:document.body.className,onb:onb(),barH:r.height,barL:r.left,barR:r.right,sw:document.documentElement.scrollWidth,txt:document.getElementById('mqBar').innerText}}""")
             chk(f'{tag} carga: título Q, aj-2, sin el PRO (pp-door) de entrada, bienvenida, barra «Maqueta Q · PRO · no es tu app»', d['t'] == 'Homecoming maqueta Q' and 'aj-2' in d['cls'] and 'pp-door' in d['cls'] and 'pp-on' not in d['cls'] and d['onb'] and 'Maqueta Q · PRO · no es tu app' in d['txt'], d)
             chk(f'{tag} la barra mide >= 44, llega de borde a borde y no hay desborde horizontal', d['barH'] >= 44 and d['barL'] == 0 and d['barR'] == W and d['sw'] == W, d)
+            e = pg.evaluate("(()=>{const i=document.querySelector('#view .onb-escena img');if(!i)return null;const a=i.getBoundingClientRect();return {l:a.left,r:a.right,h:Math.round(a.height*10)/10,ok:i.complete&&i.naturalWidth===780,alt:i.getAttribute('alt'),casa:document.querySelectorAll('#view .house-r,#view .hp').length,sw:document.documentElement.scrollWidth}})()")
+            chk(f'{tag} la bienvenida trae la escena cargada (780 px), de borde a borde, alt vacío, sin la casa animada y sin scroll de lado', e is not None and e['ok'] and e['l'] == 0 and e['r'] == W and abs(e['h'] - W * 582 / 780) < 1.5 and e['alt'] == '' and e['casa'] == 0 and e['sw'] == W, e)
             abrir_panel(pg)
             p = pg.evaluate("""()=>{const r=document.getElementById('mqPanel').getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,sw:document.documentElement.scrollWidth,H:innerHeight}}""")
             chk(f'{tag} panel abierto dentro de la pantalla y sin desborde', p['l'] >= 0 and p['r'] <= W and p['b'] <= p['H'] and p['t'] >= 0 and p['sw'] == W, p)

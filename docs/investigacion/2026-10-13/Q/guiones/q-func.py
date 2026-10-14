@@ -9,8 +9,9 @@ ROMPER = '--romper' in sys.argv
 SOLO = [a[7:] for a in sys.argv[1:] if a.startswith('--solo=')]
 CK = []
 APP = f'{SP}/maq-Q/app'
-def ck(nom, modo='pro', W=390, tema='light', lang='es', qs='', sab=None, pre=None, css=None, src=None, multi=False, demo='pro'):
-    def deco(f): CK.append(dict(nom=nom, modo=modo, W=W, tema=tema, lang=lang, qs=qs, sab=sab, pre=pre, css=css, src=src, multi=multi, demo=demo, f=f)); return f
+def ck(nom, modo='pro', W=390, tema='light', lang='es', qs='', sab=None, pre=None, css=None, src=None, multi=False, demo='pro', var=None):
+    # var: lista de sabotajes (dict k='css'|'sab'|'src', c=el código, e=la etiqueta que tiene que traer el mensaje de error). Con --romper la comprobación corre una vez por sabotaje y cada uno tiene que fallar CON SU etiqueta (si falla por otra cosa, no cuenta)
+    def deco(f): CK.append(dict(nom=nom, modo=modo, W=W, tema=tema, lang=lang, qs=qs, sab=sab, pre=pre, css=css, src=src, multi=multi, demo=demo, var=var, f=f)); return f
     return deco
 async def txt(pg, sel): return await pg.evaluate("(s)=>{const e=document.querySelector(s);return e?e.innerText.replace(/\\s+/g,' ').trim():null}", sel)
 async def ev(pg, js, arg=None): return await pg.evaluate(js, arg) if arg is not None else await pg.evaluate(js)
@@ -53,31 +54,52 @@ async def _(b, o):
         r = await ev(pg, "(()=>{const f=document.querySelector('#view .pf-entry .chev').getBoundingClientRect().right,m=Math.max(...[...document.querySelectorAll('#view .mini .chev')].map(x=>x.getBoundingClientRect().right));return [Math.round(f),Math.round(m),innerWidth]})()")
         if abs(r[0] - (W - 43)) > 1 or abs(r[0] - r[1]) > 1: malos.append((W, r))
     if malos: return f'la flechita de la fila no termina donde las de las cajitas (W−43; a 390, 347): {malos}'
-# ======================================================================= pf1b A · la etiqueta «PRO» hecha en código (13 oct, 8:43 p. m. CR, Wilmer: «Si intenta la opción 1»)
-# Mide el color que se ve (lo que calcula el navegador), no el que dice el CSS: 44 × 44 a la izquierda de la fila, --apricot de fondo, --on-apricot de letra, contraste >= 4.5, letra >= 14 px, la palabra cabe sin cortarse, sin borde punteado ni imagen, y lo mismo de día y de noche, en español y en inglés.
-JS_ETIQ = """(sel)=>{const s=document.querySelector(sel);if(!s)return null;const a=s.getBoundingClientRect(),c=getComputedStyle(s),r=document.createElement('i');r.style.cssText='position:absolute;visibility:hidden;color:var(--apricot);background:var(--on-apricot)';document.body.appendChild(r);const g=getComputedStyle(r),ap=g.color,on=g.backgroundColor;r.remove();
- const lum=x=>{const m=x.match(/[\\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*m[0]+.7152*m[1]+.0722*m[2]},cr=(p,q)=>{const x=lum(p),y=lum(q);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
- return {w:Math.round(a.width*10)/10,h:Math.round(a.height*10)/10,bg:c.backgroundColor,col:c.color,ap:ap,on:on,cr:Math.round(cr(c.color,c.backgroundColor)*100)/100,fs:parseFloat(c.fontSize),t:s.textContent,borde:c.borderTopStyle,img:s.querySelectorAll('img,svg').length,cabe:s.scrollWidth<=s.clientWidth&&s.scrollHeight<=s.clientHeight,ah:s.getAttribute('aria-hidden'),sh:c.boxShadow,rads:[c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomRightRadius,c.borderBottomLeftRadius].map(parseFloat),op:c.opacity,vis:c.visibility,disp:c.display,n:document.querySelectorAll(sel).length,a:{l:a.left,r:a.right,t:a.top,b:a.bottom}}}"""
+# ======================================================================= pf1b A · la etiqueta «PRO» hecha en código, con CONTORNO (13 oct, Wilmer: «Si intenta la opción 1»; 14 oct, 08:02 UTC, «D contorno»)
+# Cambio del 14 oct: SIN relleno (toma el fondo de la tarjeta o de la hoja), letra --accent, aro de 2 px --accent por dentro, mismo radio, mismo tamaño (44 × 44 en la fila, 72 × 72 en la hoja) y mismo peso de letra. Q8 A: con el PRO prendido la fila no lleva etiqueta.
+# Mide lo que calcula el navegador, no lo que dice el CSS: transparente, letra y aro == --accent (resuelto por el navegador), contraste >= 4.5 de la letra y del aro contra el fondo REAL que hay detrás (se sube por los padres juntando capas hasta una opaca), letra >= 14 px (20 en la hoja), la palabra cabe, sin imagen, día y noche, es y en.
+# Cada sabotaje (var=) rompe una sola cosa y el mensaje de error de la comprobación tiene que traer la etiqueta de lo que se rompió: [tamaño], [relleno], [color-letra], [color-aro], [contraste], [letra], [aro], etc. (ver «variantes» en la corrida).
+JS_ETIQ = """(sel)=>{const s=document.querySelector(sel);if(!s)return null;const a=s.getBoundingClientRect(),c=getComputedStyle(s);
+ const rgba=x=>{const m=(x||'').match(/[\\d.]+/g)||[0,0,0,0];return {r:+m[0],g:+m[1],b:+m[2],a:m.length>3?+m[3]:1}};
+ const tok=n=>{const i=document.createElement('i');i.style.cssText='position:absolute;visibility:hidden;color:var('+n+')';document.body.appendChild(i);const v=getComputedStyle(i).color;i.remove();return v};
+ const lum=q=>{const m=[q.r,q.g,q.b].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*m[0]+.7152*m[1]+.0722*m[2]};
+ const cr=(p,q)=>{const x=lum(p),y=lum(q);return Math.round((Math.max(x,y)+.05)/(Math.min(x,y)+.05)*100)/100};
+ let capas=[],e=s.parentElement,conImg=false;while(e){const g=getComputedStyle(e);if(g.backgroundImage!=='none')conImg=true;const q=rgba(g.backgroundColor);if(q.a>0){capas.push(q);if(q.a>=1)break}e=e.parentElement}
+ let bg={r:255,g:255,b:255};for(let i=capas.length-1;i>=0;i--){const q=capas[i];bg={r:q.r*q.a+bg.r*(1-q.a),g:q.g*q.a+bg.g*(1-q.a),b:q.b*q.a+bg.b*(1-q.a)}}
+ const col=rgba(c.color),sh=c.boxShadow||'',cm=sh.match(/rgba?\\([^)]*\\)/),aro=cm?rgba(cm[0]):null,nums=(sh.replace(/rgba?\\([^)]*\\)/,'').match(/-?[\\d.]+px/g)||[]).map(parseFloat),own=rgba(c.backgroundColor);
+ return {w:Math.round(a.width*10)/10,h:Math.round(a.height*10)/10,transp:own.a===0&&c.backgroundImage==='none',propio:c.backgroundColor+' '+c.backgroundImage.slice(0,40),col:c.color,accent:tok('--accent'),aroCol:cm?cm[0]:'',aroNums:nums,aroInset:/inset/.test(sh),sh:sh,
+  bgReal:'rgb('+[bg.r,bg.g,bg.b].map(Math.round).join(', ')+')',conImg:conImg,crLetra:cr(col,bg),crAro:aro?cr(aro,bg):0,fs:parseFloat(c.fontSize),t:s.textContent,borde:c.borderTopStyle,img:s.querySelectorAll('img,svg').length,
+  cabe:s.scrollWidth<=s.clientWidth&&s.scrollHeight<=s.clientHeight,ah:s.getAttribute('aria-hidden'),rads:[c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomRightRadius,c.borderBottomLeftRadius].map(parseFloat),op:c.opacity,vis:c.visibility,disp:c.display,
+  n:document.querySelectorAll(sel).length,a:{l:a.left,r:a.right,t:a.top,b:a.bottom}}}"""
 def mal_etiq(r, px, hid='true'):
-    if not r: return 'no hay etiqueta'
+    if not r: return ['[falta] no hay etiqueta']
     m = []
-    if [r['w'], r['h']] != [px, px]: m.append(('tamaño', r['w'], r['h']))
-    if r['bg'] != r['ap'] or r['col'] != r['on']: m.append(('colores: tienen que ser --apricot y --on-apricot', r['bg'], r['col'], r['ap'], r['on']))
-    if r['cr'] < 4.5: m.append(('contraste', r['cr']))
-    if r['fs'] < (14 if px == 44 else 20): m.append(('letra', r['fs']))
-    if r['t'] != 'PRO': m.append(('texto', r['t']))
-    if r['borde'] != 'none' or r['img']: m.append(('punteada o con imagen', r['borde'], r['img']))
-    if not r['cabe']: m.append('la palabra no cabe (se corta)')
-    if r['ah'] != (hid if hid == 'true' else None): m.append(('aria-hidden: tiene que ser %s' % ('true (el texto de al lado ya dice PRO)' if hid == 'true' else 'ninguno (la etiqueta es lo único que dice PRO)'), r['ah']))
-    import re as _re
-    anchos = [float(v) for v in _re.findall(r'(-?[\d.]+)px', r['sh'] or '')]
-    if 'inset' not in (r['sh'] or '') or r['on'].replace(' ', '') not in (r['sh'] or '').replace(' ', '') or len(anchos) < 4 or anchos[3] < 1.5: m.append(('falta el aro de tinta (--on-apricot, de 2 px)', r['sh']))
-    if min(r['rads']) < (8 if px == 44 else 14): m.append(('esquinas casi rectas (las cuatro tienen que ser redondas)', r['rads']))
-    if max(r['rads']) > px * 0.4: m.append(('esquinas demasiado redondas (tiene que ser un rectángulo redondeado, no un círculo)', r['rads']))
-    if r['vis'] != 'visible' or r['disp'] == 'none': m.append(('no se ve', r['vis'], r['disp']))
-    if r['op'] != '1': m.append(('opacidad', r['op']))
+    if [r['w'], r['h']] != [px, px]: m.append(('[tamaño]', r['w'], r['h']))
+    if not r['transp']: m.append(('[relleno] tiene que ir SIN relleno (transparente: toma el fondo de la tarjeta o de la hoja)', r['propio']))
+    if r['col'] != r['accent']: m.append(('[color-letra] la letra tiene que ser --accent', r['col'], r['accent']))
+    if r['aroCol'] != r['accent']: m.append(('[color-aro] el aro tiene que ser --accent', r['aroCol'], r['accent']))
+    if r['conImg']: m.append(('[fondo] detrás hay una imagen o un degradado: el contraste no se puede medir', r['bgReal']))
+    if r['crLetra'] < 4.5 or r['crAro'] < 4.5: m.append(('[contraste] letra y aro >= 4.5 contra el fondo real que hay detrás', r['crLetra'], r['crAro'], r['bgReal']))
+    if r['fs'] < (14 if px == 44 else 20): m.append(('[letra]', r['fs']))
+    if r['t'] != 'PRO': m.append(('[texto]', r['t']))
+    if r['borde'] != 'none' or r['img']: m.append(('[punteada] punteada o con imagen', r['borde'], r['img']))
+    if not r['cabe']: m.append('[cabe] la palabra no cabe (se corta)')
+    if r['ah'] != (hid if hid == 'true' else None): m.append(('[aria-hidden] tiene que ser %s' % ('true (el título de al lado ya dice PRO)' if hid == 'true' else 'ninguno (la etiqueta es lo único que dice PRO)'), r['ah']))
+    n = r['aroNums']
+    if not r['aroInset'] or len(n) < 4 or n[:3] != [0, 0, 0] or not (1.5 <= n[3] <= 4): m.append(('[aro] falta el aro de 2 px por dentro (inset, sin desenfoque)', r['sh']))
+    if min(r['rads']) < (8 if px == 44 else 14): m.append(('[esquinas rectas] las cuatro tienen que ser redondas', r['rads']))
+    if max(r['rads']) > px * 0.4: m.append(('[esquinas de círculo] tiene que ser un rectángulo redondeado, no un círculo', r['rads']))
+    if r['vis'] != 'visible' or r['disp'] == 'none': m.append(('[visible] no se ve', r['vis'], r['disp']))
+    if r['op'] != '1': m.append(('[opacidad]', r['op']))
     return m
-@ck('sello-etiqueta-en-la-fila-44', 'sin', css='.pf-seal-44{width:40px!important}')
+def V(c, e): return dict(k='css', c=c, e=e)
+def VS(a, b, e): return dict(k='src', c=(a, b), e=e)
+V44 = [V('.pf-seal-44{width:40px!important}', '[tamaño]'), V('.pf-seal-44{background:var(--apricot)!important}', '[relleno]'), V('.pf-seal-44{color:var(--text)!important}', '[color-letra]'),
+       V('.pf-seal-44{box-shadow:inset 0 0 0 2px var(--text)!important}', '[color-aro]'), V('#view .pf-entry,#view .pf-entry .door{background:var(--accent)!important}', '[contraste]'), V('.pf-seal-44{font-size:12px!important}', '[letra]'),
+       V('.pf-seal-44{box-shadow:none!important}', '[aro]'), V('.pf-seal-44{box-shadow:inset 0 0 0 1px var(--accent)!important}', '[aro]'), V('.pf-seal-44{border-radius:0!important}', '[esquinas rectas]'),
+       V('.pf-seal-44{border-radius:22px!important}', '[esquinas de círculo]'), V('.pf-seal-44{opacity:.5!important}', '[opacidad]'), V('.pf-seal-44{border:2px dashed var(--accent)!important}', '[punteada]'),
+       V('.pf-seal-44{letter-spacing:.6em!important}', '[cabe]'), V('.pf-seal-44{visibility:hidden!important}', '[visible]'), V('#view .pf-entry .pf-seal{order:5}', '[izquierda]'),
+       VS('<span class="pf-seal pf-seal-44">', '<span class="pf-seal pf-seal-44" aria-hidden="true">', '[aria-hidden]')]
+@ck('sello-etiqueta-en-la-fila-44', 'sin', var=V44)
 async def _(pg):
     malos = []
     for W in (390, 360, 320):
@@ -87,27 +109,35 @@ async def _(pg):
                 await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % (tema, lang)); await esp(pg, 600)
                 r = await ev(pg, "(()=>{const f=%s;const x=f('#view .pf-entry .pf-seal'),l=document.querySelector('#view .pf-entry .dl').getBoundingClientRect();if(x)x.izq=x.a.r<=l.left;return x})()" % JS_ETIQ)
                 m = mal_etiq(r, 44, 'ninguno')
-                if r and not r.get('izq'): m = (m or []) + ['no está a la izquierda del texto']
-                if r and r['n'] != 1: m = (m or []) + [('hay %d etiquetas en la pantalla' % r['n'])]
+                if r and not r.get('izq'): m = (m or []) + ['[izquierda] no está a la izquierda del texto']
+                if r and r['n'] != 1: m = (m or []) + [('[cantidad] hay %d etiquetas en la pantalla' % r['n'])]
                 if m: malos.append((W, tema, lang, m))
     await pg.set_viewport_size({'width': 390, 'height': 844})
-    if malos: return f'la etiqueta de la fila (sin el PRO; a 390, 360 y 320): {malos}'
-@ck('sello-etiqueta-en-la-fila-con-el-pro-prendido', 'pro', sab="window.pfSeal=function(){return ''};render(true)")
+    if malos: return f'la etiqueta de la fila (sin el PRO; a 390, 360 y 320; contorno --accent sin relleno, contra el fondo real): {malos}'
+# Q8 A (Wilmer, 14 oct, 07:57 UTC, tarjeta dis-q-pro-repetido): con el PRO prendido la fila «Presupuesto PRO · Activo» NO lleva etiqueta; sin el PRO sí (es lo único que dice «PRO» en esa fila). 4 combinaciones día/noche × es/en, en las dos situaciones.
+@ck('pro-prendido-la-fila-sin-etiqueta', 'sin', var=[
+    dict(k='sab', c="(()=>{const o=window.pfPlataEntry;window.pfPlataEntry=function(){return o().replace('<span class=\"dl\">',pfSeal(44)+'<span class=\"dl\">')};render(true)})()", e='[pro-con-etiqueta]'),
+    dict(k='sab', c="window.pfSeal=function(px){return px===44?'':'<div class=\"pf-seal pf-seal-72\" aria-hidden=\"true\">'+t('pf_tag')+'</div>'};render(true)", e='[sin-pro-sin-etiqueta]')])
 async def _(pg):
-    malos = []
-    for W in (390, 360, 320):
-        await pg.set_viewport_size({'width': W, 'height': 844})
-        for tema in ('light', 'dark'):
-            for lang in ('es', 'en'):
-                await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % (tema, lang)); await esp(pg, 500)
-                r = await ev(pg, "(()=>{const f=%s;const x=f('#view .pf-entry .pf-seal'),l=document.querySelector('#view .pf-entry .dl').getBoundingClientRect();if(x)x.izq=x.a.r<=l.left;return x})()" % JS_ETIQ)
-                m = mal_etiq(r, 44, 'true')
-                if r and not r.get('izq'): m = (m or []) + ['no está a la izquierda del texto']
-                if r and r['n'] != 1: m = (m or []) + [('hay %d etiquetas en la pantalla' % r['n'])]
-                if m: malos.append((W, tema, lang, m))
-    await pg.set_viewport_size({'width': 390, 'height': 844})
-    if malos: return f'la etiqueta de la fila con el PRO prendido (una sola, a la izquierda, a 390, 360 y 320, es y en; el texto «Presupuesto PRO · Activo» ya dice PRO, la etiqueta va aria-hidden): {malos}'
-@ck('sello-etiqueta-en-la-hoja-72', 'sin', css='.pf-seal-72{margin:0!important}')
+    malos = []; n = 0
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            for modo in ('sin', 'pro'):
+                await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();ppMode('%s');closeSheet(true);setScr=null;tab='savings';render(true);window.scrollTo(0,0)" % (tema, lang, modo)); await esp(pg, 600)
+                r = await ev(pg, "(()=>{const e=document.querySelector('#view .pf-entry'),d=e&&e.querySelector('.door');if(!d)return null;return {filas:document.querySelectorAll('#view .pf-entry').length,seal:e.querySelectorAll('.pf-seal').length,sealTodo:document.querySelectorAll('#view .pf-seal').length,img:e.querySelectorAll('img,svg').length,primero:d.firstElementChild.className,dl:d.querySelector('.dl').textContent,val:((d.querySelector('.val')||{}).textContent||''),pro:d.textContent.split('PRO').length-1,tt:t('pp_off_t'),ta:t('pf_active'),tr:t('pf_row'),body:document.body.className}})()")
+                n += 1
+                if not r: malos.append((tema, lang, modo, 'no hay fila')); continue
+                if modo == 'pro':
+                    if r['seal'] or r['sealTodo'] or r['img'] or 'dl' not in r['primero'] or r['dl'] != r['tt'] or r['val'] != r['ta'] or 'pp-on' not in r['body']:
+                        malos.append((tema, lang, modo, '[pro-con-etiqueta] con el PRO prendido la fila no lleva etiqueta (ni imagen), el texto va primero', r))
+                else:
+                    if r['seal'] != 1 or 'pf-seal' not in r['primero'] or r['dl'] != r['tr'] or r['val'] != '' or 'pp-door' not in r['body']:
+                        malos.append((tema, lang, modo, '[sin-pro-sin-etiqueta] sin el PRO la fila lleva la etiqueta primero y ningún valor a la derecha', r))
+    if malos: return f'la fila de Tu plata con y sin el PRO ({n} combinaciones: día/noche × es/en × sin/con): {malos[:3]}'
+V72 = [V('.pf-seal-72{margin:0!important}', '[centrada]'), V('.pf-seal-72{width:60px!important}', '[tamaño]'), V('.pf-seal-72{background:var(--apricot)!important}', '[relleno]'), V('.pf-seal-72{box-shadow:none!important}', '[aro]'),
+       V('.pf-seal-72{font-size:1rem!important}', '[letra]'), V('#sheet{background:var(--accent)!important}', '[contraste]'), V('.pf-seal-72{border-radius:0!important}', '[esquinas rectas]'), V('.pf-seal-72{opacity:.15!important}', '[opacidad]'),
+       VS('<div class="pf-seal pf-seal-72" aria-hidden="true">', '<div class="pf-seal pf-seal-72">', '[aria-hidden]')]
+@ck('sello-etiqueta-en-la-hoja-72', 'sin', var=V72)
 async def _(pg):
     malos = []
     for tema in ('light', 'dark'):
@@ -116,38 +146,55 @@ async def _(pg):
                 await ev(pg, "S.theme='%s';S.lang='%s';save();applyTheme();ppMode('%s');closeSheet(true);tab='savings';render();shPro()" % (tema, lang, modo)); await esp(pg, 800)
                 r = await ev(pg, "(()=>{const f=%s;const x=f('#sheet .pf-seal'),h=document.querySelector('#sheet h3').getBoundingClientRect(),sh=document.getElementById('sheet').getBoundingClientRect();if(x){x.c=Math.round((x.a.l+x.a.r)/2);x.sc=Math.round((sh.left+sh.right)/2);x.arriba=x.a.b<=h.top}return x})()" % JS_ETIQ)
                 m = mal_etiq(r, 72)
-                if r and (abs(r['c'] - r['sc']) > 1 or not r['arriba']): m = (m or []) + ['no está centrada arriba del título']
-                if r and r['n'] != 1: m = (m or []) + [('hay %d etiquetas' % r['n'])]
+                if r and (abs(r['c'] - r['sc']) > 1 or not r['arriba']): m = (m or []) + ['[centrada] no está centrada arriba del título']
+                if r and r['n'] != 1: m = (m or []) + [('[cantidad] hay %d etiquetas' % r['n'])]
                 if m: malos.append((tema, lang, modo, m))
-    if malos: return f'la etiqueta de la hoja: {malos}'
-def pix_etiq(png, minW):
-    """foto de la etiqueta: cuenta tinta de la letra (dentro, sin el aro) y albaricoque; devuelve (tamaño, letra, albaricoque, falla)"""
+    if malos: return f'la etiqueta de la hoja (contorno --accent sin relleno, contra el fondo real de la hoja): {malos}'
+def pix_etiq(png, bg, ac, minW):
+    """foto de la etiqueta a 2x, ahora «aro + letra sobre el fondo»: el aro (las filas 1 y 2 de los 4 px del borde, en el medio de cada lado), la letra (adentro, sin el aro) y el fondo de atrás (el real, el que midió el navegador); devuelve (tamaño, letra, aro, fondo, fallas)"""
     import io
     from PIL import Image
     im = Image.open(io.BytesIO(png)).convert('RGB'); W, H = im.size
-    ink = (0x25, 0x2B, 0x3A); ap = (0xF1, 0xB3, 0x8C)
+    px = list(im.get_flattened_data()) if hasattr(im, 'get_flattened_data') else list(im.getdata()); at = lambda x, y: px[y * W + x]
     d = lambda p, q: sum(abs(p[k] - q[k]) for k in range(3))
-    px = list(im.get_flattened_data()) if hasattr(im, 'get_flattened_data') else list(im.getdata()); n = len(px); alb = sum(1 for p in px if d(p, ap) < 40)
-    a = W // 11; dentro = [im.getpixel((x, y)) for y in range(a, H - a) for x in range(a, W - a)]; letra = sum(1 for p in dentro if d(p, ink) < 60)
-    return (W, H), letra / len(dentro), alb / n, (W < minW or letra < 0.08 * len(dentro) or alb < 0.45 * n)
-@ck('sello-etiqueta-se-lee-en-pixeles', 'sin', css='.pf-seal-44{color:var(--accent-soft)!important}', multi=True)
+    fondo = sum(1 for p in px if d(p, bg) < 40) / len(px)
+    a = W // 11; dentro = [at(x, y) for y in range(a, H - a) for x in range(a, W - a)]; letra = sum(1 for p in dentro if d(p, ac) < 60) / len(dentro)
+    # el aro mide 4 px a 2x; la foto sale redondeada hacia afuera (a veces una fila de más): en cada lado se cuentan, de las 6 primeras filas desde el borde, las que son casi todas del color del aro (en el medio del lado) y tienen que ser 3 o más
+    def filas(f): return sum(1 for k in range(6) if sum(1 for p in f(k) if d(p, ac) < 60) >= 0.9 * len(f(k)))
+    lados = [filas(lambda k: [at(x, k) for x in range(W // 3, 2 * W // 3)]), filas(lambda k: [at(x, H - 1 - k) for x in range(W // 3, 2 * W // 3)]),
+             filas(lambda k: [at(k, y) for y in range(H // 3, 2 * H // 3)]), filas(lambda k: [at(W - 1 - k, y) for y in range(H // 3, 2 * H // 3)])]
+    aro = min(lados)
+    mal = []
+    if W < minW: mal.append('[pix-tamaño]')
+    if letra < 0.08: mal.append('[pix-letra]')
+    if aro < 3: mal.append('[pix-aro]')
+    if fondo < 0.45: mal.append('[pix-fondo]')
+    return (W, H), round(letra, 3), aro, round(fondo, 3), mal
+def rgbtxt(s):
+    import re as _re
+    return tuple(int(float(v)) for v in _re.findall(r'[\d.]+', s)[:3])
+VP44 = [V('.pf-seal-44{color:var(--accent-soft)!important}', '[pix-letra]'), V('.pf-seal-44{box-shadow:none!important}', '[pix-aro]'), V('.pf-seal-44{background:var(--accent)!important}', '[pix-fondo]')]
+@ck('sello-etiqueta-se-lee-en-pixeles', 'sin', multi=True, var=VP44)
 async def _(b, o):
-    # lo que se ve de verdad: foto de la etiqueta a 2x (la de la prueba; el iPhone es 3x y no se probó) y se cuentan los píxeles de tinta (la letra) dentro de ella y que el resto sea albaricoque. Solo Chromium: no comprobado en iPhone
+    # lo que se ve de verdad: foto de la etiqueta a 2x (la de la prueba; el iPhone es 3x y no se probó): el aro de --accent en los cuatro lados, la letra «PRO» de --accent adentro y el resto del color del fondo de atrás (sin relleno propio). Solo Chromium: no comprobado en iPhone
     malos = []
     for W in (390, 360):
         for tema in ('light', 'dark'):
             ctx, pg = await o(); await pg.set_viewport_size({'width': W, 'height': 844}); await ev(pg, "S.theme='%s';save();applyTheme();render(true);window.scrollTo(0,0)" % tema); await esp(pg, 700)
-            el = await pg.query_selector('#view .pf-entry .pf-seal'); sz, l, a, mal = pix_etiq(await el.screenshot(), 80)
-            if mal: malos.append((W, tema, sz, 'tinta de la letra %.2f' % l, 'albaricoque %.2f' % a))
-    if malos: return f'la etiqueta a 2x no se ve como «PRO» en tinta sobre albaricoque: {malos}'
-@ck('sello-etiqueta-de-la-hoja-se-lee-en-pixeles', 'sin', css='.pf-seal-72{opacity:.15!important}', multi=True)
+            q = await ev(pg, "(()=>{const f=%s;return f('#view .pf-entry .pf-seal')})()" % JS_ETIQ)
+            el = await pg.query_selector('#view .pf-entry .pf-seal'); sz, l, a, f, mal = pix_etiq(await el.screenshot(), rgbtxt(q['bgReal']), rgbtxt(q['accent']), 80)
+            if mal: malos.append((W, tema, sz, mal, 'letra %.2f' % l, 'filas de aro %d de 4 (mínimo 3)' % a, 'fondo %.2f' % f))
+    if malos: return f'la etiqueta a 2x no se ve como «PRO» en contorno --accent sobre el fondo de atrás: {malos}'
+VP72 = [V('.pf-seal-72{opacity:.15!important}', '[pix-letra]'), V('.pf-seal-72{box-shadow:none!important}', '[pix-aro]'), V('.pf-seal-72{background:var(--accent)!important}', '[pix-fondo]')]
+@ck('sello-etiqueta-de-la-hoja-se-lee-en-pixeles', 'sin', multi=True, var=VP72)
 async def _(b, o):
     malos = []
     for tema in ('light', 'dark'):
         ctx, pg = await o(); await ev(pg, "S.theme='%s';save();applyTheme();tab='savings';render();shPro()" % tema); await esp(pg, 900)
-        el = await pg.query_selector('#sheet .pf-seal'); sz, l, a, mal = pix_etiq(await el.screenshot(), 130)
-        if mal: malos.append((tema, sz, 'tinta de la letra %.2f' % l, 'albaricoque %.2f' % a))
-    if malos: return f'la etiqueta de la hoja a 2x no se ve como «PRO» en tinta sobre albaricoque: {malos}'
+        q = await ev(pg, "(()=>{const f=%s;return f('#sheet .pf-seal')})()" % JS_ETIQ)
+        el = await pg.query_selector('#sheet .pf-seal'); sz, l, a, f, mal = pix_etiq(await el.screenshot(), rgbtxt(q['bgReal']), rgbtxt(q['accent']), 130)
+        if mal: malos.append((tema, sz, mal, 'letra %.2f' % l, 'filas de aro %d de 4 (mínimo 3)' % a, 'fondo %.2f' % f))
+    if malos: return f'la etiqueta de la hoja a 2x no se ve como «PRO» en contorno --accent sobre el fondo de la hoja: {malos}'
 @ck('q4-pro-de-la-derecha-tampoco-por-css', 'sin', css='#view .pf-entry .chev::before{content:"PRO "!important}')
 async def _(pg):
     malos = []
@@ -534,6 +581,46 @@ async def _(b, o):
                         r['lab'] != r['tl'] or not r['campo'] or not bt or bt[-2:] != [tn[1], tn[2]] or not bt[0].endswith(tn[0]) or r['der'] is None or r['der'] > W or r['anch'] > W):
                     malos.append((lang, tema, W, r))
     if malos: return f'el paso 1 de la bienvenida ({n} combinaciones: idioma × día/noche × 390/320): {malos[:1]}'
+# ======================================================================= la bienvenida con la ESCENA a todo el ancho (14 oct, 08:03 UTC, Wilmer: «probemos con escena nueva, 390 a ver que tal»)
+# Solo la Q y solo el paso 0: la imagen stk/escena-bienvenida-780.webp de borde a borde (ancho = el de la pantalla, pegada a izquierda y derecha, alto = ancho × 582/780), alt vacío, cargada de verdad (780 px y con cielo celeste arriba, no un hueco), sin scroll de lado a 390, 360 y 320, día y noche, es y en, y sin la casa animada (ni svg ni piezas .hp ni .house-r). El resto de la bienvenida (eyebrow, título, frase, botones) igual, con el margen de abajo parecido al de la casa.
+ESC_ART = "<div class=\"onb-art onb-escena\"><img src=\"stk/escena-bienvenida-780.webp\" alt=\"\" width=\"780\" height=\"582\" decoding=\"async\"></div>"
+ESC_CASA = "<div class=\"onb-art\">${houseArt()}</div>"
+VESC = [VS(ESC_ART, ESC_CASA, '[casa-animada]'), VS('decoding=\"async\"></div>', 'decoding=\"async\">${houseArt()}</div>', '[casa-animada]'),
+        VS('alt=\"\" width=\"780\"', 'alt=\"una casa\" width=\"780\"', '[alt]'), VS('stk/escena-bienvenida-780.webp', 'stk/no-existe.webp', '[carga]'),
+        V('.onb-escena{margin:0 auto!important;max-width:340px!important}', '[ancho]'), V('.onb-escena{margin:0 0 14px!important}', '[ancho]'), V('.onb-escena{margin:0 -40px 14px!important}', '[scroll]'),
+        V('.onb-escena img{opacity:0!important}', '[pix]'), V('.onb-escena{margin-bottom:60px!important}', '[margen]')]
+@ck('bienvenida-con-la-escena-a-todo-el-ancho', 'pro', multi=True, var=VESC)
+async def _(b, o):
+    malos = []; n = 0
+    for lang in ('es', 'en'):
+        for tema in ('light', 'dark'):
+            for W in (390, 360, 320):
+                ctx, pg = await o(W=W, tema=tema, lang=lang)
+                await ev(pg, "document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await esp(pg, 900)
+                r = await ev(pg, """(()=>{const v=document.getElementById('view'),s=v.querySelector('.onb'),im=document.querySelectorAll('#view .onb-escena img'),i=im[0],a=i&&i.getBoundingClientRect(),e=s&&s.querySelector('.eyebrow'),h=s&&s.querySelector('h1'),bt=s?[...s.querySelectorAll('button')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()):[];
+                  return {paso:onbStep,on:onb(),n:im.length,src:i&&i.getAttribute('src'),alt:i&&i.getAttribute('alt'),cargada:!!i&&i.complete&&i.naturalWidth===780&&i.naturalHeight===582,l:a&&a.left,r:a&&a.right,w:a&&a.width,h:a&&a.height,sw:document.documentElement.scrollWidth,bsw:document.body.scrollWidth,iw:innerWidth,
+                    casa:document.querySelectorAll('#view .house-r,#view .hp,#view .onb-art svg,#view .onb svg').length,imgsArt:document.querySelectorAll('#view .onb-art img').length,gap:a&&e?Math.round(e.getBoundingClientRect().top-a.bottom):null,
+                    eb:e&&e.innerText.trim(),teb:t('ob_eyebrow'),h1:h&&h.innerText.trim(),th:t('ob_h1'),bt:bt,tb:[t('ob_start'),t('ob_demo')]}})()""")
+                n += 1; m = []
+                if not r['on'] or r['paso'] != 0 or r['n'] != 1: m.append(('[escena] no está la escena (una sola) en el paso 0 de la bienvenida', r['on'], r['paso'], r['n']))
+                else:
+                    if r['casa'] or r['imgsArt'] != 1: m.append(('[casa-animada] queda la casa animada (svg, piezas o más de una imagen)', r['casa'], r['imgsArt']))
+                    if r['alt'] != '': m.append(('[alt] el alt tiene que ser vacío (decorativa)', r['alt']))
+                    if not r['cargada'] or not (r['src'] or '').endswith('stk/escena-bienvenida-780.webp'): m.append(('[carga] la imagen no cargó (780 × 582)', r['src'], r['cargada']))
+                    if abs(r['l']) > 0.5 or abs(r['r'] - W) > 0.5 or abs(r['w'] - W) > 0.5 or abs(r['h'] - W * 582 / 780) > 1.5: m.append(('[ancho] tiene que medir el ancho de la pantalla, pegada a los dos bordes, con la proporción 780 × 582', W, r['l'], r['r'], r['w'], r['h']))
+                    if r['sw'] > W or r['bsw'] > W or r['iw'] != W: m.append(('[scroll] scroll de lado', W, r['sw'], r['bsw']))
+                    if r['gap'] is None or not (12 <= r['gap'] <= 16): m.append(('[margen] el margen entre la escena y «TU COMPAÑERO FINANCIERO» tiene que ser parecido al de la casa (14 px, como el de la casa)', r['gap']))
+                    if (r['eb'] or '').lower() != r['teb'].lower() or r['h1'] != r['th'] or not r['bt'] or r['bt'][0] != r['tb'][0] or r['tb'][1] not in r['bt']: m.append(('[textos] el resto de la bienvenida cambió', r['eb'], r['h1'], r['bt']))
+                    el = await pg.query_selector('#view .onb-escena img')
+                    if el and r['cargada']:
+                        import io
+                        from PIL import Image
+                        im = Image.open(io.BytesIO(await el.screenshot())).convert('RGB'); w_, h_ = im.size
+                        cielo = [im.getpixel((x, y)) for x in range(w_ // 3, w_ // 3 + 12) for y in range(4, 16)]
+                        cr_, cg_, cb_ = [sum(p[k] for p in cielo) / len(cielo) for k in range(3)]
+                        if not (cb_ > 220 and cr_ < 190 and cg_ > 180): m.append(('[pix] arriba tiene que verse el cielo celeste de la escena (no un hueco ni el fondo de la pantalla)', round(cr_), round(cg_), round(cb_)))
+                if m: malos.append((lang, tema, W, m))
+    if malos: return f'la bienvenida con la escena ({n} combinaciones: idioma × día/noche × 390/360/320): {malos[:2]}'
 # ======================================================================= el recorrido de cada pestaña sigue andando con lo nuevo (tarjeta del consejo en Hoy, cajitas en Tu mes, fila en Tu plata)
 @ck('recorrido-de-hoy-y-de-tu-plata-siguen-andando', 'pro', sab="document.addEventListener('click',e=>{if(e.target.closest('[data-action=tour-next]'))e.stopImmediatePropagation()},true)", multi=True)
 async def _(b, o):
@@ -576,21 +663,24 @@ BASE_ROTO = BASE.replace('.pf-pb{width:100%}', '.pf-pb{width:100%;color:#c00}', 
 # ======================================================================= corrida
 async def main(b):
     res = {}; errs = []; borrar = []; roto = []
-    for c in CK:
-        nom = c['nom']
-        if SOLO and not any(nom.startswith(s) for s in SOLO): continue
-        rom = ROMPER; ctxs = []; app_arch = None
-        if rom and c['src']:
+    async def correr(c, vr=None, idx=0):
+        """corre una comprobación una vez; con --romper, con su sabotaje: el de siempre (sab, css, src, pre) o, si vr, el de la variante vr (k='css'|'sab'|'src')"""
+        nom = c['nom']; rom = ROMPER; ctxs = []; fn = None
+        if rom and vr is not None and vr['k'] == 'src':
+            fn = con_src(f'{nom}-{idx}', vr['c'][0], vr['c'][1]); borrar.append(fn)
+        elif rom and vr is None and c['src']:
             fn = con_src(c['src'][0], c['src'][1], c['src'][2]); borrar.append(fn)
         async def o(app='Q', W=None, **kw):
             k = dict(m=app, W=W or c['W'], H=844, tema=c['tema'], lang=c['lang'], modo=c['modo'], demo=c['demo'] if app == 'Q' or c['demo'] != 'pro' else 'base', qs=c['qs'] if app == 'Q' else '')
             k.update(kw)
             if app == 'Q' and rom and c['pre']: k['pre'] = c['pre']
-            if app == 'Q' and rom and c['src']: k['arch'] = fn
+            if app == 'Q' and rom and fn: k['arch'] = fn
             ctx, pg = await abrir(b, **k); ctxs.append(pg)
             if app == 'Q' and rom:
                 if c['css']: await pg.add_style_tag(content=c['css'])
                 if c['sab']: await ev(pg, c['sab'])
+                if vr is not None and vr['k'] == 'css': await pg.add_style_tag(content=vr['c'])
+                if vr is not None and vr['k'] == 'sab': await ev(pg, vr['c'])
                 await esp(pg, 300)
             return ctx, pg
         try:
@@ -598,11 +688,27 @@ async def main(b):
             else:
                 ctx, pg = await o(); r = await c['f'](pg)
         except Exception as e: r = 'reventó: ' + str(e).split('\n')[0][:200]
-        for pg in ctxs: errs += pg.errs
+        for pg in ctxs: errs.extend(pg.errs)
         for pg in ctxs:
             try: await pg.context.close()
             except Exception: pass
-        if ROMPER and isinstance(r, str) and r.startswith('reventó'): r = None; roto.append(nom)   # un sabotaje que revienta no prueba nada: cuenta como «no falló»
+        return r
+    for c in CK:
+        nom = c['nom']
+        if SOLO and not any(nom.startswith(s) for s in SOLO): continue
+        if ROMPER and c['var']:
+            det = []
+            for i, vr in enumerate(c['var']):
+                r = await correr(c, vr, i)
+                ok = isinstance(r, str) and not r.startswith('reventó') and vr['e'] in r
+                det.append((vr['e'], ok, r))
+                print('      ' + ('falló con su error ' if ok else 'NO FALLÓ COMO SE ESPERABA ') + vr['e'] + ' · ' + (vr['c'] if vr['k'] != 'src' else 'copia del código: ' + vr['c'][0][:60]).replace('\n', ' ')[:110] + ('' if ok else ' → ' + str(r)[:160]))
+            mal_v = [d for d in det if not d[1]]
+            r = None if mal_v else f'{len(det)} de {len(det)} sabotajes fallaron, cada uno con su error: ' + ' '.join(d[0] for d in det)
+            if mal_v: roto.extend(f'{nom} {d[0]}' for d in mal_v if isinstance(d[2], str) and d[2].startswith('reventó'))
+        else:
+            r = await correr(c)
+            if ROMPER and isinstance(r, str) and r.startswith('reventó'): r = None; roto.append(nom)   # un sabotaje que revienta no prueba nada: cuenta como «no falló»
         res[nom] = r
         print(('OK    ' if r is None else ('VISTA FALLAR ' if ROMPER else 'FALLA ')) + nom + ('' if r is None else ': ' + str(r)[:260]))
     for fn in borrar:

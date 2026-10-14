@@ -1,5 +1,6 @@
 # Rearma maq-Q/app/index.html (y maq-Q/index.html) = maq-Q/index.sinwebp.html + la línea const WEBP= justo después de la línea que empieza con «const ART={».
 # La línea sale de webp.line.txt (md5 con su salto 196524d9). No imprime nunca su contenido. Los demás archivos de la app salen de maq-v757 (la base v7.57).
+# La Q (14 oct) trae además app/stk/escena-bienvenida-780.webp (la escena de la bienvenida), que sale de SP/imagenes/.
 # Uso: python3 armar_app.py [Q ...]   (por defecto Q)
 import os, sys, hashlib, shutil
 SP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,4 +24,8 @@ for m in sys.argv[1:] or ['Q']:
     out = '\n'.join(L)
     open(f'{D}/app/index.html', 'w', encoding='utf-8').write(out)
     open(f'{D}/index.html', 'w', encoding='utf-8').write(out)
+    if m == 'Q':   # 14 oct: la escena de la bienvenida (solo la Q); la imagen sale de SP/imagenes/ (preparar_base.sh la copia del repo: Q/imagenes/escena-bienvenida-780.webp)
+        im = f'{SP}/imagenes/escena-bienvenida-780.webp'
+        assert os.path.isfile(im) and hashlib.md5(open(im, 'rb').read()).hexdigest().startswith('74434575'), 'falta o cambió imagenes/escena-bienvenida-780.webp'
+        shutil.copy(im, f'{D}/app/stk/escena-bienvenida-780.webp')
     print(m, '| línea', ia[0] + 2, '| bytes app', os.path.getsize(f'{D}/app/index.html'), '| md5 con WEBP', hashlib.md5(out.encode()).hexdigest()[:8])

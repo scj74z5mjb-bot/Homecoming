@@ -79,6 +79,11 @@ async def c_hoy_entera(b, tema, nom):
 @cap
 async def c_ingreso_cambiar(b, tema, nom):
     ctx, pg = await abrirC(b, tema, 'pro'); await pg.evaluate("shSettings('sSal')"); await pg.wait_for_timeout(500); await pg.click('#ingChg'); await hoja(pg, nom); return ctx, pg
+@cap
+async def c_bienvenida(b, tema, nom):   # 14 oct: la bienvenida con la escena a todo el ancho (la pantalla de arriba, entera)
+    ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo='pro')
+    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(1000)
+    guardar(await pg.screenshot(), nom); return ctx, pg
 async def main(b):
     errs = []
     for k, f in CAPS.items():
