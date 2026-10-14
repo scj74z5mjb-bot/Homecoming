@@ -254,3 +254,9 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Queda decidido: el producto final es una app nativa. La beta sigue como PWA. Las cuentas del cobro dejan de suponer una PWA: el PRO se cobraría por la tienda (compras dentro de la app de Apple y cobro de Google Play), con su comisión, y las versiones nuevas las baja la tienda, no Netlify.
 - Cambia: el alcance de la beta del 12 oct dejaba «la app nativa» fuera de la beta; eso sigue igual (la beta es PWA), pero ya no es una idea a futuro sino el camino. Cuándo y con qué tecnología: sin decidir.
 - No comprobado: las comisiones de las tiendas (de memoria: 15 % en suscripciones y para desarrolladores chicos) y si cobran o pagan el IVA de Costa Rica.
+
+## 14 oct 2026, 2:55 p. m. CR (20:55Z) · Qué se espera del PRO: un extra, sin perder plata (hilo de Tablero)
+- Contexto: Wilmer (20:53:39Z): «ok con esto nos damos cuenta que hacer un app no es llegar y solo hacerla y ya. entonces si quisiera tener mayor revenue, un app de finanzas definitivamente no es el camino a seguir.» Tablero no estuvo de acuerdo con lo segundo: las cuentas muestran que una app de consumo de precio bajo en un mercado chico necesita miles de personas, sea del tema que sea.
+- Wilmer (20:55:16Z): «si yo no pienso vivir pero si intentar que sea un extra interesante que ojalá no nos cueste plata»
+- Queda decidido el objetivo: Homecoming no es para vivir de ella. Se busca un ingreso extra, y como mínimo que no cueste plata. Cómo se mide «no cuesta plata» (solo operación, u operación y herramientas) no está decidido; Tablero propone una regla en el hilo.
+- No cambia nada del producto ni del precio. Nada se cobra antes del abogado.
