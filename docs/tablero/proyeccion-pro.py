@@ -63,13 +63,15 @@ INFRA_S5 = {n: infra(n, *RITMO_S5) for n in ESCALAS}
 INFRA_REAL = {n: infra(n, RITMO_REAL, RITMO_REAL) for n in ESCALAS}
 PISO_SIN_GENTE = netlify_usd(CRED_DEPLOY * RITMO_REAL)   # solo los deploys
 
-# Herramientas de trabajo por mes (US$): SUPUESTO, no son los números de Wilmer.
-HERRAMIENTAS = [0, 100, 200]
+# Herramientas de trabajo por mes (US$), de Wilmer (14 oct, 1:55 p. m. CR): Claude 100 (a donde quiere
+# volver), Figma 24, Weave 14 «creo»; ChatGPT 20 «no cuenta». Este mes Claude fue 250 → 288.
+HERRAMIENTAS = [0, 138, 288]
 
 # Modelos de cobro: (nombre, precio en ₡, tipo, cobros por pagadora y año)
 MODELOS = [
     ("Anual ₡6.000", 6000, "anual", 1),
     ("Anual ₡12.000", 12000, "anual", 1),
+    ("Anual ₡14.000", 14000, "anual", 1),     # el que le suena a Wilmer (14 oct)
     ("Anual ₡18.000", 18000, "anual", 1),
     ("Mensual ₡2.500", 2500, "mensual", 6),   # SUPUESTO: 6 meses pagados de media
     ("Único ₡18.000", 18000, "unico", 1),
@@ -115,12 +117,12 @@ def tabla_gastos():
           f"Cada versión la baja todo el mundo, así que con más gente cada versión cuesta más. "
           f"Sin nadie usando la app, {RITMO_REAL} versiones al mes ya piden el plan de US${PISO_SIN_GENTE} "
           f"(el gratis se pausa a los 300 créditos, 20 versiones).\n")
-    print("| Personas que usan la app | Infraestructura, 4–12 versiones | Infraestructura, 30 versiones | 30 versiones + herramientas de US$100 | 30 versiones + herramientas de US$200 |")
+    print("| Personas que usan la app | Infraestructura, 4–12 versiones | Infraestructura, 30 versiones | 30 versiones + tus herramientas (US$138) | 30 versiones + herramientas de este mes (US$288) |")
     print("|---|---|---|---|---|")
     for n in ESCALAS:
         (a, b), (c, d) = INFRA_S5[n], INFRA_REAL[n]
         print(f"| {f(n)} | {usd(a, b)} (₡{f(a*FX)}–{f(b*FX)}) | {usd(c, d)} (₡{f(c*FX)}–{f(d*FX)}) | "
-              f"{usd(c+100, d+100)} | {usd(c+200, d+200)} |")
+              f"{usd(c+138, d+138)} | {usd(c+288, d+288)} |")
     print()
 
 
@@ -132,7 +134,7 @@ def tabla_equilibrio():
     print("### Cuántas personas tienen que pagar para cubrir los gastos del año (cobro con tarjeta)\n")
     print("Se usa el extremo alto de cada rango. «Neto» = lo que queda de lo que paga una persona en un año, sin IVA ni comisión. "
           "Cada celda: pagadoras necesarias con 100 / 1.000 / 10.000 personas usando la app.\n")
-    print("| Modelo | Neto por pagadora y año | Solo infraestructura, 4–12 versiones | Solo infraestructura, 30 versiones | 30 versiones + US$100 | 30 versiones + US$200 |")
+    print("| Modelo | Neto por pagadora y año | Solo infraestructura, 4–12 versiones | Solo infraestructura, 30 versiones | 30 versiones + US$138 | 30 versiones + US$288 |")
     print("|---|---|---|---|---|---|")
     for m in MODELOS:
         net = neto_anio1(m)
@@ -142,7 +144,7 @@ def tabla_equilibrio():
         print(f"| {m[0]} | ₡{f(net)} | " + " | ".join(celdas) + " |")
     print()
     print("Lo mismo en porcentaje de las 1.000 personas (conversión que hace falta; sale de las pagadoras redondeadas hacia arriba):\n")
-    print("| Modelo | Solo infraestructura, 4–12 versiones | Solo infraestructura, 30 versiones | 30 versiones + US$100 | 30 versiones + US$200 |")
+    print("| Modelo | Solo infraestructura, 4–12 versiones | Solo infraestructura, 30 versiones | 30 versiones + US$138 | 30 versiones + US$288 |")
     print("|---|---|---|---|---|")
     for m in MODELOS:
         net = neto_anio1(m)
@@ -192,26 +194,26 @@ def infra_hi_generica(n, versiones=RITMO_REAL):
     return netlify_usd(cred) + (5 if n >= 1000 else 0) + DOMINIO[1]
 
 
-def personas_necesarias(m, c, herr):
+def personas_necesarias(m, c, herr, versiones=RITMO_REAL):
     """Cuántas personas usando la app hacen falta para que el año cubra sus gastos."""
     net = neto_anio1(m)
     for n in range(100, 200001, 100):
-        if n * c * net >= gasto_anual(infra_hi_generica(n), herr):
+        if n * c * net >= gasto_anual(infra_hi_generica(n, versiones), herr):
             return n
     return None
 
 
-def tabla_personas():
-    print("### Cuántas personas tienen que usar la app para cubrir el año (30 versiones, cobro con tarjeta)\n")
+def tabla_personas(versiones=RITMO_REAL):
+    print(f"### Cuántas personas tienen que usar la app para cubrir el año ({versiones} versiones al mes, cobro con tarjeta)\n")
     print("Cada celda: personas usando la app (de cien en cien) para que lo que entra en un año cubra los gastos de ese año, "
           "con 2 % / 5 % de conversión. Para escalas que no son 100, 1.000 o 10.000, la infraestructura sale "
           "de interpolar la fila de 10.000 de S5 (estimación mía).\n")
-    print("| Modelo | Solo infraestructura | + herramientas de US$100 | + herramientas de US$200 |")
+    print("| Modelo | Solo infraestructura | + tus herramientas (US$138) | + las de este mes (US$288) |")
     print("|---|---|---|---|")
     for m in MODELOS:
         celdas = []
         for h in HERRAMIENTAS:
-            vs = [personas_necesarias(m, c, h) for c in (0.02, 0.05)]
+            vs = [personas_necesarias(m, c, h, versiones) for c in (0.02, 0.05)]
             celdas.append(" / ".join(f(v) if v else "más de 200.000" for v in vs))
         print(f"| {m[0]} | " + " | ".join(celdas) + " |")
     print()
@@ -246,7 +248,7 @@ def tabla_acumulado():
             print(f"| {m[0]} | ₡{v} | ₡{v} | ₡{v} | ₡{v} |")
     print()
     por_nombre = {m[0]: m for m in MODELOS}
-    for an, un in (("Anual ₡6.000", "Único ₡18.000"), ("Anual ₡12.000", "Único ₡18.000"), ("Anual ₡12.000", "Único ₡30.000")):
+    for an, un in (("Anual ₡6.000", "Único ₡18.000"), ("Anual ₡12.000", "Único ₡18.000"), ("Anual ₡14.000", "Único ₡18.000"), ("Anual ₡14.000", "Único ₡30.000")):
         for r in RENOVACIONES:
             a = anio_que_alcanza(por_nombre[an], por_nombre[un], r)
             tope = neto_anio1(por_nombre[an]) / (1 - r)
@@ -284,9 +286,10 @@ if __name__ == "__main__":
         sys.exit(0)
     tabla_gastos()
     tabla_equilibrio()
-    tabla_personas()
-    tabla_resultado(1000, 100, 1)
-    tabla_resultado(1000, 100, 3, 0.5)
-    tabla_resultado(1000, 100, 3, 0.8)
-    tabla_resultado(10000, 100, 3, 0.5)
+    tabla_personas(12)
+    tabla_personas(RITMO_REAL)
+    tabla_resultado(1000, 138, 1)
+    tabla_resultado(1000, 138, 3, 0.5)
+    tabla_resultado(1000, 138, 3, 0.8)
+    tabla_resultado(10000, 138, 3, 0.5)
     tabla_acumulado()

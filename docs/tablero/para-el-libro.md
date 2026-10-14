@@ -237,3 +237,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer (19:32:34Z): «si por favor, quiero tener una proyección y entender que puede ser mejor para nuestro modelo, aparte que hay que saber los gastos vs. que podría terminar ganando para por lo menos cubrir esos gastos mínimos»
 - Wilmer (19:33:08Z): «puedes poner a Opus no hay problema»; (19:33:41Z): «y si hiciera falta, consultar con Fable, pero eso lo decidís vos»; (19:34:24Z): «cambialo, porfa da igual apenas estás empezando»; (19:34:33Z): «solo por esta vez y con mi permiso».
 - Queda decidido: (1) el hilo de Tablero arma la proyección (`docs/tablero/proyeccion-pro.md` y su script). (2) **Excepción de una vez** a la preferencia de no cambiar de modelo a mitad de un chat: este hilo pasó al modelo grande para esta tarea. No es una regla nueva. (3) Para esta tarea, la consulta al modelo asesor queda a juicio del hilo, sin pedir otro sí.
+
+## 14 oct 2026, 1:55 p. m. CR (19:55Z) · gastos de herramientas y precio anual de ₡14.000 (hilo de Tablero)
+- Wilmer (19:55:09Z): «claude este mes $250 pero quiero devolverme al de $100 / Figma fueron 24 y weave 14 creo y de gpt fueron 20 pero ese no cuenta la verdad. anual creo que 14 mil me suena, es como un intermedio»
+- Queda: (1) las herramientas de la proyección son US$138 al mes (Claude 100, Figma 24, Weave 14 «creo»; ChatGPT no cuenta) y US$288 este mes. (2) El precio central de la proyección pasa a un anual de ₡14.000 (le suena; es una inclinación, no un precio cerrado: nada se cobra antes del abogado).
+- No comprobado: el monto de Weave («creo»). Astra no lo mencionó.
