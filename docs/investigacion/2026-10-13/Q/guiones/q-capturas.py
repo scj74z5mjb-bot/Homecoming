@@ -95,6 +95,21 @@ async def c_bienvenida_entrando(b, tema, nom):   # la entrada a medias (0,5 s de
     await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)")
     await pg.wait_for_function("!!document.querySelector('#view .onb-barrio.bz-listo')"); await pg.wait_for_timeout(500)
     guardar(await pg.screenshot(), nom); return ctx, pg
+@cap
+async def c_franja_pago(b, tema, nom):   # 14 oct (tarde), bloque 14: la franja del pago arriba, 0,8 s después de «Anotar el pago» desde «Ya pagué» de Hoy (390 × 844, la pantalla tal cual, con las pestañas)
+    ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo='pro'); await ir(pg, 'today', 2400)
+    await pg.click('#view .focus-card [data-action=pay]'); await pg.wait_for_timeout(700); await pg.click('#sheet [data-action=pay-confirm]'); await pg.wait_for_timeout(800)
+    guardar(await pg.screenshot(), nom); return ctx, pg
+@cap
+async def c_franja_pago_320(b, tema, nom):   # lo mismo a 320 × 568
+    ctx, pg = await abrir(b, 'Q', 320, 568, tema, modo='pro'); await ir(pg, 'today', 2400)
+    await pg.click('#view .focus-card [data-action=pay]'); await pg.wait_for_timeout(700); await pg.click('#sheet [data-action=pay-confirm]'); await pg.wait_for_timeout(800)
+    guardar(await pg.screenshot(), nom, ancho=640); return ctx, pg
+@cap
+async def c_franja_pago_320_largo(b, tema, nom):   # a 320 × 568 con un nombre más largo («Préstamo Popular», desde Deudas): la línea fuerte va en dos renglones y la franja crece (no se corta)
+    ctx, pg = await abrir(b, 'Q', 320, 568, tema, modo='pro'); await ir(pg, 'debts', 900)
+    await pg.evaluate("(()=>{const d=S.debts.find(d=>/^Pr/.test(d.name));shPay(d.id,Math.round(d.min))})()"); await pg.wait_for_timeout(700); await pg.click('#sheet [data-action=pay-confirm]'); await pg.wait_for_timeout(800)
+    guardar(await pg.screenshot(), nom, ancho=640); return ctx, pg
 async def main(b):
     errs = []
     for k, f in CAPS.items():

@@ -1,0 +1,30 @@
+OK    light arranca SIN el PRO: Tu plata trae la fila «Anotá lo que gastás» al final y nada de la quincena 
+OK    light la fila abre la hoja del PRO con la etiqueta «PRO» y «Activar el PRO» · «Ahora no» 
+OK    light «Activar el PRO» lo prende (el panel lo marca; nada se cobra) y la fila dice «Activo» 
+OK    light «Ejemplo del PRO»: las dos cajitas de la quincena dentro de «Tu mes», la línea de la semana y sin «¿Sabías que…?» en Tu plata 
+OK    light tocar una cajita abre el detalle de la quincena 
+OK    light «Quincena como fila» muestra la fila de PF4 B (y no las cajitas) y queda marcado 
+OK    light otra vez, vuelve a las cajitas 
+OK    light «Ejemplo que no alcanza» carga 
+FALLA light «Ya pagué»: la franja del pago sale arriba (16 px a los lados, en la mitad de arriba) con «Listo: … pagado ✓.» y «Deshacer», y el pago no sale abajo · {'on': False, 'falta': 'no hay #paybar', 'toast': 'Pago anotado. 15 horas a casa.'}
+FALLA light la franja se va sola 
+OK    light sin errores de consola 
+OK    dark arranca SIN el PRO: Tu plata trae la fila «Anotá lo que gastás» al final y nada de la quincena 
+OK    dark la fila abre la hoja del PRO con la etiqueta «PRO» y «Activar el PRO» · «Ahora no» 
+OK    dark «Activar el PRO» lo prende (el panel lo marca; nada se cobra) y la fila dice «Activo» 
+OK    dark «Ejemplo del PRO»: las dos cajitas de la quincena dentro de «Tu mes», la línea de la semana y sin «¿Sabías que…?» en Tu plata 
+OK    dark tocar una cajita abre el detalle de la quincena 
+OK    dark «Quincena como fila» muestra la fila de PF4 B (y no las cajitas) y queda marcado 
+OK    dark otra vez, vuelve a las cajitas 
+OK    dark «Ejemplo que no alcanza» carga 
+FALLA dark «Ya pagué»: la franja del pago sale arriba (16 px a los lados, en la mitad de arriba) con «Listo: … pagado ✓.» y «Deshacer», y el pago no sale abajo · {'on': False, 'falta': 'no hay #paybar', 'toast': 'Pago anotado. 15 horas a casa.'}
+FALLA dark la franja se va sola 
+OK    dark sin errores de consola 
+OK    light con «?q=fila» en la dirección: la fila de entrada y el botón marcado 
+OK    dark con «?q=fila» en la dirección: la fila de entrada y el botón marcado 
+
+TOTAL 24 comprobaciones, 20 pasan, 4 fallan
+  FALLA: light «Ya pagué»: la franja del pago sale arriba (16 px a los lados, en la mitad de arriba) con «Listo: … pagado ✓.» y «Deshacer», y el pago no sale abajo
+  FALLA: light la franja se va sola
+  FALLA: dark «Ya pagué»: la franja del pago sale arriba (16 px a los lados, en la mitad de arriba) con «Listo: … pagado ✓.» y «Deshacer», y el pago no sale abajo
+  FALLA: dark la franja se va sola

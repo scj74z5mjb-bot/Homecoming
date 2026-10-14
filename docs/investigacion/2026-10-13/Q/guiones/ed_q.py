@@ -193,5 +193,57 @@ rep("/* Q · la ESCENA de la bienvenida (14 oct): de borde a borde (el relleno d
     ".bz-calle{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:6px 20px calc(32px + env(safe-area-inset-bottom,0px))}\n"
     "@media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-brillo,.bz-cuadro,.bz-texto>*{animation:none!important}.bz-camara{transform:translateX(calc((var(--bz-vis) - var(--bz-ancho))/2))}.bz-estrellas.bz-a{opacity:.7}.bz-estrellas.bz-b{opacity:.4}.bz-ventanas{opacity:.2}}\n"
     "/* Q · BARRIO (fin) */\n")
+# 14 · 14 oct, 18:42 UTC (12:42 p. m. CR), Wilmer, sobre el aviso del pago (a las 17:37 UTC: el aviso de abajo es chico y el pulgar lo tapa): «Me gusta la B, solo no quiero que sea siempre un festejo GIGANTE,
+#      si no, como bueno que dicha pagaste, perfecto, sigamos adelante, probemos con esa». B = «Aviso grande arriba». SOLO para los pagos: «Ya pagué» (la tarjeta de Hoy y la fila deslizable de Deudas,
+#      las dos llegan a payConfirm) y «Me cayó plata extra» (extraConfirm). Los otros avisos (toast) quedan como están, abajo.
+#      La franja: baja desde arriba, debajo del área segura, de borde a borde con 16 px de margen, 72 px de alto como mínimo (crece si el nombre es largo: el texto no se corta), fondo de tarjeta,
+#      borde --hair y una sombra suave (hecha de los tokens --text y --ink: sin colores nuevos). Adentro: un ✓ en un círculo --accent que hace «pop» (escala 0,6 → 1,08 → 1, 300 ms), la línea fuerte
+#      yv_paid_toast («Listo: {name} pagado ✓.»; el encargo la llama paid_toast, que no existe: es la clave que ya usa «Ya lo pagué» de los gastos del año), la línea chica pay_toast (la de siempre) y
+#      «Deshacer» (clave undo, la corta que ya existe): hace lo mismo que «Deshacer el último pago» de Progreso (data-action undo-pay: pregunta y deshace el último pago).
+#      Arriba la línea fuerte; abajo la chica y «Deshacer» a la derecha (así cabe en ~84 px a 390). Entra en 250 ms (translateY + opacidad), se queda 4 s y se va sola subiendo; se cierra tocándola o deslizándola hacia arriba; con el foco adentro (teclado) no se va sola; Escape la cierra.
+#      Sin confeti. La tarjeta de Hoy pasa al pago siguiente con el fundido de siempre (transition → render). Sin texto nuevo en el diccionario.
+#      role="status" + aria-live="polite" en la franja (se anuncia el texto y que hay «Deshacer»). Con «reducir movimiento» aparece y se va sin moverse (solo opacidad, sin pop).
+#      Durante el recorrido espera, como los avisos de abajo (va por toast(), que la guarda en toastLater; si el recorrido empieza con la franja a la vista, vuelve a la cola).
+rep('<div class="toast" id="toast" role="status" aria-live="polite"></div>',
+    '<div class="toast" id="toast" role="status" aria-live="polite"></div>\n'
+    '<div class="paybar" id="paybar" role="status" aria-live="polite"><span class="pb-ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><strong id="pbA"></strong><span id="pbB"></span><button class="pb-undo" id="pbUndo" type="button" data-action="undo-pay"></button></div> <!-- Q · 14 · la franja del pago -->')
+rep("let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;}",
+    "/* Q · 14 · la franja del pago, arriba (Wilmer, 14 oct, 18:42 UTC, opción B). payBar la muestra; payBarOff la quita. Se cierra sola a los 4 s (no mientras el foco está adentro), tocándola, deslizándola hacia arriba o con Escape */\n"
+    "let pbT=0;\n"
+    "function pbArma(e){if(e._ok)return;e._ok=true;let y0=null,dy=0,mov=false;\n"
+    " const mv=ev=>{if(y0===null)return;dy=Math.min(0,ev.clientY-y0);if(Math.abs(ev.clientY-y0)>6)mov=true;if(mov){e.style.transition='none';e.style.transform='translateY('+dy+'px)';}};\n"
+    " const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(y0===null)return;y0=null;e.style.transition='';if(mov&&dy<-28)payBarOff();else{e.style.transform='';pbTimer();}};\n"
+    " e.addEventListener('pointerdown',ev=>{y0=ev.clientY;dy=0;mov=false;clearTimeout(pbT);addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);});\n"
+    " e.addEventListener('click',ev=>{if(mov){mov=false;ev.stopPropagation();ev.preventDefault();return;}payBarOff();},true); /* tocarla la cierra; si se tocó «Deshacer», el clic sigue a su data-action (undo-pay) */\n"
+    " e.addEventListener('focusin',()=>clearTimeout(pbT));e.addEventListener('focusout',ev=>{if(!e.contains(ev.relatedTarget)&&e.classList.contains('on'))pbTimer();});\n"
+    " e.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();payBarOff();}});}\n"
+    "function pbTimer(){clearTimeout(pbT);const e=$('paybar');if(!e||e.contains(document.activeElement))return;pbT=setTimeout(payBarOff,4000);}\n"
+    "function payBar(o){const e=$('paybar');if(!e)return;pbArma(e);const a=e.classList.contains('on');e._o=o;e.style.transition='';e.style.transform='';if(a){e.classList.remove('on');void e.offsetWidth;}e.classList.add('on');\n"
+    " $('pbA').textContent=t('yv_paid_toast',{name:o.name});$('pbB').textContent=t('pay_toast',{hours:o.hours});$('pbUndo').textContent=t('undo');pbTimer();} /* el texto va después de hacerla visible: así el lector de pantalla lo anuncia */\n"
+    "function payBarOff(){const e=$('paybar');clearTimeout(pbT);if(!e)return;if(e.contains(document.activeElement))document.activeElement.blur();e.classList.remove('on');e.style.transition='';e.style.transform='';e._o=null;}\n"
+    "let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;}if(m&&typeof m==='object'){payBar(m);return;} /* Q · 14 · los pagos van a la franja de arriba */")
+# los dos pagos (payConfirm y extraConfirm) mandan lo que la franja necesita; las horas, las mismas que el aviso de siempre
+rep("toast(t('pay_toast',{hours:hrs(ph)}))", "toast({pago:1,name:d.name,hours:hrs(ph),pid})", 2)
+# si el recorrido empieza con la franja a la vista, vuelve a la cola (como el aviso de abajo)
+rep("{const e=$('toast');if(e&&e.classList.contains('on')){toastLater.push(e.textContent);e.classList.remove('on');}}",
+    "{const e=$('toast');if(e&&e.classList.contains('on')){toastLater.push(e.textContent);e.classList.remove('on');}}{const p=$('paybar');if(p&&p.classList.contains('on')&&p._o){toastLater.push(p._o);payBarOff();}} /* Q · 14 */")
+# CSS, dentro de lo de PF/Q (solo tokens; la comprobación de colores lo cubre)
+rep("</style>",
+    "/* Q · 14 · la franja del pago, arriba. Solo tokens que ya existen; la sombra se arma con --text (de día) y --ink (de noche) */\n"
+    ".paybar{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 8px);max-width:528px;margin:0 auto;z-index:30;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'ok a a' 'ok b u';column-gap:10px;align-items:center;min-height:72px;padding:10px 10px 8px 12px;"
+    "background:var(--card);color:var(--text);border:1px solid var(--hair);border-radius:18px;box-shadow:0 10px 28px -10px color-mix(in srgb,var(--text) 38%,transparent);"
+    "opacity:0;visibility:hidden;transform:translateY(calc(-100% - 16px - env(safe-area-inset-top,0px)));transition:transform .25s cubic-bezier(.4,0,1,1),opacity .25s ease-in,visibility 0s .25s;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}\n"
+    ".paybar.on{opacity:1;visibility:visible;transform:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s ease-out,visibility 0s}\n"
+    "html:not(.light):not([data-theme=\"light\"]) .paybar{box-shadow:0 12px 28px -8px var(--ink)}\n"
+    ".pb-ok{grid-area:ok;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-cta);display:grid;place-items:center}\n"
+    ".paybar.on .pb-ok{animation:pbPop .3s cubic-bezier(.2,.8,.2,1) .08s both}\n"
+    "@keyframes pbPop{0%{transform:scale(.6)}60%{transform:scale(1.08)}100%{transform:none}}\n"
+    "#pbA,#pbB{min-width:0;overflow-wrap:anywhere}\n"
+    "#pbA{grid-area:a;font:650 .9375rem/1.3 var(--ui)}\n"
+    "#pbB{grid-area:b;font-size:var(--t-rotulo);line-height:1.3;color:var(--muted)}\n"
+    ".pb-undo{grid-area:u;min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--cta);font:650 var(--t-rotulo)/1 var(--ui);text-align:center}\n"
+    "@media (prefers-reduced-motion:reduce){.paybar,.paybar.on{transform:none;transition:opacity .2s,visibility 0s .2s}.paybar.on{transition:opacity .2s,visibility 0s}.paybar.on .pb-ok{animation:none}}\n"
+    "</style>")
+
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))
