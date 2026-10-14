@@ -57,10 +57,13 @@ section { display: grid; gap: 12px; }
 .answer-label { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .answer-big { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .answer-sub { color: var(--muted); font-size: .95rem; }
-.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-.chip { border-radius: 10px; padding: 10px 12px; background: var(--bg); display: grid; gap: 2px; min-width: 0; }
-.chip b { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
-.chip span { font-size: .85rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.card { border-radius: 10px; padding: 12px; background: var(--bg); display: grid; gap: 4px; align-content: start; min-width: 0; }
+.card-name { font-weight: 700; font-size: .95rem; }
+.card-det { font-size: .8rem; color: var(--muted); }
+.card-num { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.05; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.card-num.nunca { font-size: 1.2rem; }
+.card-unit { font-size: .8rem; color: var(--muted); }
 .dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .35em; vertical-align: .05em; }
 
 /* Controles */
@@ -117,11 +120,11 @@ tbody tr:last-child td { border-bottom: 0; }
 
   <section class="answer" aria-live="polite">
     <div class="answer-main">
-      <div class="answer-label" id="bigLabel">Para quedar tablas con el anual</div>
-      <div class="answer-big" id="big">—</div>
+      <div class="answer-label" id="bigLabel">Para quedar tablas</div>
       <div class="answer-sub" id="bigsub"></div>
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="cards" id="cards"></div>
+    <div class="answer-sub" id="mesesNota"></div>
   </section>
 
   <section>
@@ -138,6 +141,14 @@ tbody tr:last-child td { border-bottom: 0; }
       <div class="field">
         <div class="field-top"><label for="pAnual">Precio anual (₡)</label><input type="number" id="pAnual" inputmode="numeric" min="0" step="500"></div>
         <input type="range" id="pAnual-r" min="2000" max="40000" step="500" aria-label="Precio anual">
+      </div>
+      <div class="row2">
+        <div class="field"><div class="field-top"><label for="pMensual">Precio mensual (₡)</label><input type="number" id="pMensual" inputmode="numeric" min="0" step="50"></div><div class="hint">Supuesto: ₡1.950 hace que el anual de ₡14.000 valga 60 % de 12 meses, como en Zaldo.</div></div>
+        <div class="field"><div class="field-top"><label for="meses">Meses que paga, de media</label><input type="number" id="meses" inputmode="decimal" min="1" max="12" step="1"></div><div class="hint">Supuesto, sin medir. Si la tienda renueva sola, quizá sean más.</div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><div class="field-top"><label for="pUnico">Pago único (₡)</label><input type="number" id="pUnico" inputmode="numeric" min="0" step="500"></div></div>
+        <div class="field"><div class="field-top"><label for="renov">Gente que se queda cada año (%)</label><input type="number" id="renov" inputmode="decimal" min="0" max="100" step="5"></div><div class="hint">Supuesto, sin medir. Con renovación automática quizá sea más.</div></div>
       </div>
       <div class="field">
         <div class="field-top"><label for="conv">Gente que paga (%)</label><input type="number" id="conv" inputmode="decimal" min="0" max="100" step="0.5"></div>
@@ -165,14 +176,6 @@ tbody tr:last-child td { border-bottom: 0; }
       <details>
         <summary>Más supuestos</summary>
         <div class="controls">
-          <div class="row2">
-            <div class="field"><div class="field-top"><label for="pMensual">Precio mensual (₡)</label><input type="number" id="pMensual" inputmode="numeric" min="0" step="50"></div><div class="hint">Supuesto: ₡1.950 hace que el anual de ₡14.000 valga 60 % de 12 meses, como en Zaldo.</div></div>
-            <div class="field"><div class="field-top"><label for="meses">Meses que paga, de media</label><input type="number" id="meses" inputmode="decimal" min="1" max="12" step="1"></div><div class="hint">Supuesto, sin medir. Si la tienda renueva sola, quizá sean más.</div></div>
-          </div>
-          <div class="row2">
-            <div class="field"><div class="field-top"><label for="pUnico">Pago único (₡)</label><input type="number" id="pUnico" inputmode="numeric" min="0" step="500"></div></div>
-            <div class="field"><div class="field-top"><label for="renov">Gente que se queda cada año (%)</label><input type="number" id="renov" inputmode="decimal" min="0" max="100" step="5"></div><div class="hint">Supuesto, sin medir. Con renovación automática quizá sea más.</div></div>
-          </div>
           <div class="row2">
             <div class="field" id="campoVersiones"><div class="field-top"><label for="versiones">Versiones nuevas al mes</label><input type="number" id="versiones" inputmode="numeric" min="0" step="1"></div><div class="hint">Medido: unas 12.</div></div>
             <div class="field" id="campoDespliegues"><div class="field-top"><label for="despliegues">Cambios al servidor al mes</label><input type="number" id="despliegues" inputmode="numeric" min="0" step="1"></div><div class="hint">Las versiones de la app las baja la tienda.</div></div>
@@ -359,17 +362,36 @@ if (typeof module !== "undefined") module.exports = Modelo;
     // Respuesta
     var tablas = {};
     mods.forEach(function (m) { tablas[m.id] = M.personas(m.id, s, s.meta); });
-    var a = tablas.anual;
-    el("bigLabel").textContent = s.meta > 0 ? "Para ganar " + col(s.meta) + " al mes con el anual" : "Para quedar tablas con el anual";
-    el("big").textContent = a === null ? "No alcanza" : f(a) + " personas";
-    el("bigsub").textContent = a === null
-      ? "Con estos números el anual nunca cubre los gastos: cada persona nueva cuesta más de lo que deja."
-      : "usando la app, con " + String(s.conv).replace(".", ",") + " % que paga ₡" + f(s.pAnual) + " al año" +
-        (s.meta > 0 ? " y una ganancia de " + col(s.meta) + " al mes." : ".");
-    el("chips").innerHTML = mods.filter(function (m) { return m.id !== "anual"; }).map(function (m) {
-      return '<div class="chip"><span><i class="dot" style="background:' + COLORES[m.id] + '"></i>' + m.nombre + '</span><b>' +
-        (tablas[m.id] === null ? "nunca" : f(tablas[m.id]) + " personas") + '</b></div>';
+    var pc = String(s.conv).replace(".", ",");
+    el("bigLabel").textContent = s.meta > 0 ? "Para ganar " + col(s.meta) + " al mes" : "Para quedar tablas";
+    el("bigsub").textContent = "hacen falta estas personas usando la app, con " + pc + " % que paga y US$" + f(s.herr) +
+      " de herramientas al mes. Cada forma de cobro va sola: no se suman.";
+    var DET = {
+      anual: "₡" + f(s.pAnual) + " al año",
+      mensual: "₡" + f(s.pMensual) + " al mes, " + String(Math.min(12, s.meses)).replace(".", ",") + (Math.min(12, s.meses) === 1 ? " mes" : " meses") + " de media",
+      unico1: "₡" + f(s.pUnico) + " una sola vez",
+      unico: "solo paga la gente nueva; " + f(s.renov) + " % se queda"
+    };
+    var NOMBRE = { anual: "Anual", mensual: "Mensual", unico1: "Pago único, primer año", unico: "Pago único, años siguientes" };
+    // Sin respuesta hasta 500.000 personas: o cada persona cuesta más de lo que deja, o la meta es más alta que eso.
+    function crece(id) { return M.resultadoMes(id, 500000, s) > M.resultadoMes(id, 250000, s); }
+    el("cards").innerHTML = mods.map(function (m) {
+      var v = tablas[m.id];
+      return '<div class="card" data-modelo="' + m.id + '"><div class="card-name"><i class="dot" style="background:' + COLORES[m.id] + '"></i>' +
+        NOMBRE[m.id] + '</div><div class="card-det">' + DET[m.id] + '</div>' +
+        (v === null ? (crece(m.id) ? '<div class="card-num nunca">Más de 500.000</div><div class="card-unit">personas</div>'
+                                   : '<div class="card-num nunca">No alcanza</div><div class="card-unit">cada persona cuesta más de lo que deja</div>')
+                    : '<div class="card-num">' + f(v) + '</div><div class="card-unit">personas</div>') + '</div>';
     }).join("");
+    var nota = "";
+    if (Math.min(12, s.meses) < 12) {
+      var s12 = Object.assign({}, s, { meses: 12 });
+      var m12 = M.personas("mensual", s12, s.meta);
+      var crece12 = function () { return M.resultadoMes("mensual", 500000, s12) > M.resultadoMes("mensual", 250000, s12); };
+      nota = "El mensual depende de cuántos meses paga la gente, y eso no se ha medido. Si pagan los 12 meses: " +
+        (m12 === null ? (crece12() ? "más de 500.000 personas." : "no alcanza.") : f(m12) + " personas.");
+    }
+    el("mesesNota").textContent = nota;
 
     // Escalera
     var metas = [0, 100000, 250000, 500000, 1000000];
