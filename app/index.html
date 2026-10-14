@@ -698,6 +698,8 @@ es:{
   wz4_why_aval:"Es la que cobra más intereses ({apr} % al año). Te ahorra {amount} de intereses frente a empezar por la más pequeña.",
   wz4_why_aval_tiny:"Es la que cobra más intereses ({apr} % al año). Da casi igual por cuál empecés.",
   wz4_why_aval_costs:"Es la que cobra más intereses ({apr} % al año). Aun así, empezar por la más pequeña te ahorraría {amount} de intereses.",
+  /* v7.61 · spec «Decidido en el cierre de v7.60», 8 · «la más cara» con empate de tasas o tasa poco clara: solo el ahorro, sin el porqué */
+  wz4_why_aval_vago:"Te ahorra {amount} de intereses frente a empezar por la más pequeña.", wz4_why_aval_vago_tiny:"Da casi igual por cuál empecés.", wz4_why_aval_vago_costs:"Empezar por la más pequeña te ahorraría {amount} de intereses.",
   wz4_why_snow:"Es la más pequeña: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.",
   wz4_why_snow_costs:"Es la más pequeña: la ves en cero en {m}. Empezar por la más cara te ahorraría {amount} de intereses.",
   wz4_why_snow_cheaper:"Es la más pequeña y además te ahorra {amount} de intereses frente a empezar por la más cara.",
@@ -1110,6 +1112,7 @@ en:{
   wz4_why_aval:"It charges the most interest ({apr}% a year). It saves you {amount} in interest compared with starting with the smallest.",
   wz4_why_aval_tiny:"It charges the most interest ({apr}% a year). It hardly matters which one you start with.",
   wz4_why_aval_costs:"It charges the most interest ({apr}% a year). Even so, starting with the smallest would save you {amount} in interest.",
+  wz4_why_aval_vago:"It saves you {amount} in interest compared with starting with the smallest.", wz4_why_aval_vago_tiny:"It hardly matters which one you start with.", wz4_why_aval_vago_costs:"Starting with the smallest would save you {amount} in interest.",
   wz4_why_snow:"It is the smallest: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.",
   wz4_why_snow_costs:"It is the smallest: you see it at zero in {m}. Starting with the most expensive would save you {amount} in interest.",
   wz4_why_snow_cheaper:"It is the smallest and it also saves you {amount} in interest compared with starting with the most expensive.",
@@ -2467,6 +2470,7 @@ function wizWhy(pick,me,R,diff,dh,same,nx,prev,plain,gen,cuo,vago,big,onb){const
   if(gen){const amount=money(Math.abs(diff));let rest;if(pick==='avalanche')rest=t(diff>0?'wz4_why_gen_aval':'wz4_why_gen_aval_costs',{amount});
     else if(diff<0)rest=t('wz4_why_gen_snow_cheaper',{amount});else rest=t(H&&dh<40?'wz4_why_gen_snow':'wz4_why_gen_snow_costs',{amount});
     return first+' '+rest;}
+  if(pick==='avalanche'&&vago){if(tiny)return t('wz4_why_aval_vago_tiny');if(diff>0)return t('wz4_why_aval_vago',{amount:money(diff)});return t('wz4_why_aval_vago_costs',{amount:money(-diff)});} /* v7.61 · spec «Decidido en el cierre de v7.60», 8 (Wilmer, 8 oct) · con la tasa de arriba poco clara (empate o supuesta) no se dice «la que cobra más intereses ({apr} % al año)»: solo el ahorro; el porqué va en una zona más detallada */
   if(pick==='avalanche'){const apr=esc(String(me.apr));if(tiny)return t(KA('wz4_why_aval_tiny'),{apr});if(diff>0)return t(KA('wz4_why_aval'),{apr,amount:money(diff)});return t(KA('wz4_why_aval_costs'),{apr,amount:money(-diff)});}
   if(big)return t('wz4_why_small_month'); /* v7.58 · 6l U7 W6 · la bola de nieve la elige por los pagos de este mes y a la vista otra deuda tuya es más pequeña: no se dice «es la más pequeña» a secas */
   if(tiny)return t(K('wz4_why_equal'),{m});if(diff<0)return t(K('wz4_why_snow_cheaper'),{amount:money(-diff)});if(H&&dh<40)return t(K('wz4_why_snow'),{m,amount:money(diff)});return t(K('wz4_why_snow_costs'),{m,amount:money(diff)});}

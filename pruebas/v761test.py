@@ -1,0 +1,81 @@
+"""v761test.py · puntos de la v7.61 que cambian textos y campos (spec «Decidido en el cierre de v7.60» 8; «Decidido el 12 oct (noche): tanda 2» 11, 12, 13;
+«Para la v7.61» 14, 15, 16). Un caso por punto, cada uno con su prueba que falla con el commit anterior (se corre con APP=carpeta de esa versión).
+Uso:  CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v761test.py [carpeta-de-la-app]    (o APP=carpeta)
+      SOLO=p08 python v761test.py          uno o varios (SOLO=p08,p16)
+Reloj fijo (viernes 2 de octubre de 2026). Claves «ok_*»: deben ser verdaderas; «ok_control_*»: lo que no debe cambiar; «errores*»: vacíos. Termina con assert.
+"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lista6l'))
+from _comun import *   # noqa: E402
+
+RELOJ = '2026-10-02T10:00:00-06:00'
+SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
+
+# tres deudas: las dos más caras empatadas al 36 % y la más pequeña barata; la bola de nieve y la avalancha empiezan por deudas distintas
+W5 = [deuda('c', 'Tarjeta Chica', 'card', 300000, 15000, 5, apr=10), deuda('a', 'Tarjeta A', 'card', 2000000, 70000, 10, apr=36),
+      deuda('b', 'Préstamo B', 'loan', 2400000, 80000, 20, apr=36)]
+# la misma forma con la tasa de arriba clara (40 %, sin empate)
+CLARA = [deuda('c', 'Tarjeta Chica', 'card', 300000, 15000, 5, apr=10), deuda('a', 'Tarjeta A', 'card', 2000000, 70000, 10, apr=40),
+         deuda('b', 'Préstamo B', 'loan', 2400000, 80000, 20, apr=20)]
+# la tasa de arriba es supuesta («No la sé»), sin empate
+SUPUESTA = [deuda('c', 'Tarjeta Chica', 'card', 300000, 15000, 5, apr=10), deuda('a', 'Tarjeta A', 'card', 2000000, 70000, 10, apr=36.48, aprUnknown=True, aprAssumed=True),
+            deuda('b', 'Préstamo B', 'loan', 2400000, 80000, 20, apr=14)]
+
+
+def quiere(nombre):
+    return not SOLO or nombre in SOLO
+
+
+async def paso4_avalancha(pg, debts, budget, lang):
+    """Inyecta las deudas con el plan sin armar, llega al paso 4 y mira el camino «avalancha» (como las pruebas de v7.58: wiz.picked solo lo fijan las pruebas)."""
+    await inyectar(pg, estado(debts, planDone=False, budget=budget, lang=lang))
+    await abrir_armar_plan(pg)
+    ok = await wiz_hasta(pg, 4)
+    await pg.evaluate("wiz.pick='avalanche';wiz.picked=true;render()"); await esperar(pg, 400)
+    return ok, await txt(pg, '.wiz')
+
+
+async def p08(nueva):
+    """Punto 8: paso 4, «la más cara» con empate de tasas o tasa poco clara: solo el ahorro, sin «Es la que cobra más intereses (…)»."""
+    R = {}
+    FR = {'es': dict(ahorro='Te ahorra ₡132,441 de intereses frente a empezar por la más pequeña.', casi='Da casi igual por cuál empecés.',
+                     porque='cobra más intereses', costs='Empezar por la más pequeña te ahorraría ₡5,000 de intereses.'),
+          'en': dict(ahorro='It saves you ₡132,441 in interest compared with starting with the smallest.', casi='It hardly matters which one you start with.',
+                     porque='charges the most interest', costs='Starting with the smallest would save you ₡5,000 in interest.')}
+    for lang, loc in (('es', 'es-CR'), ('en', 'en-US')):
+        ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True, locale=loc)
+        f = FR[lang]
+        # empate de tasas, la avalancha ahorra
+        ok, t4 = await paso4_avalancha(pg, W5, 200000, lang); R[f'p08_{lang}_empate_ahorra'] = t4
+        R[f'ok_p08_{lang}_empate_ahorra_llego'] = ok
+        R[f'ok_p08_{lang}_empate_ahorra_solo_el_ahorro'] = f['ahorro'] in t4 and f['porque'] not in t4 and '36' not in t4
+        # empate de tasas, casi igual
+        ok, t4 = await paso4_avalancha(pg, W5, 165000, lang); R[f'p08_{lang}_empate_casi'] = t4
+        R[f'ok_p08_{lang}_empate_casi_igual'] = ok and f['casi'] in t4 and f['porque'] not in t4 and '36' not in t4
+        # tasa supuesta («No la sé») en la de arriba
+        ok, t4 = await paso4_avalancha(pg, SUPUESTA, 200000, lang); R[f'p08_{lang}_supuesta'] = t4
+        R[f'ok_p08_{lang}_supuesta_sin_el_porque'] = ok and f['porque'] not in t4 and ('Te ahorra ₡' in t4 or 'It saves you ₡' in t4 or f['casi'] in t4)
+        # control: la tasa de arriba clara sigue con su porqué
+        ok, t4 = await paso4_avalancha(pg, CLARA, 200000, lang); R[f'p08_{lang}_clara'] = t4
+        R[f'ok_control_p08_{lang}_clara_sigue_con_el_porque'] = ok and f['porque'] in t4 and '40' in t4
+        # «aun así, empezar por la más pequeña costaría menos»: no sale con el motor normal; se llama a wizWhy con un ahorro negativo (y con «de las que anotaste»)
+        for onb in (False, True):
+            s = await pg.evaluate("""([onb])=>{const W=wizAll(),me=W[1],A=simulate(W,wiz.budget,'avalanche');return wizWhy('avalanche',me,A,-5000,-1,false,null,null,false,false,false,true,false,onb)}""", [onb])
+            s = limpio(s); R[f'p08_{lang}_costs_onb{int(onb)}'] = s
+            R[f'ok_p08_{lang}_costs_onb{int(onb)}'] = s == f['costs'] and f['porque'] not in s
+        R[f'errores_p08_{lang}'] = errs; await ctx.close()
+    return R
+
+
+CASOS = [('p08', p08)]
+
+
+async def todo(nueva):
+    R = {}
+    for nombre, fn in CASOS:
+        if quiere(nombre):
+            R.update(await fn(nueva))
+    return R
+
+if __name__ == '__main__':
+    correr('v761test', todo)
