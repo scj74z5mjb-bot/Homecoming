@@ -1,6 +1,15 @@
 --- a/index.html
 +++ b/index.html
-@@ -700,6 +700,16 @@
+@@ -258,6 +258,8 @@
+ .onb{padding:4px 0 32px}
+ .onb-art{max-width:340px;margin:0 auto 14px}
+ .onb-art img,.onb-art svg{width:100%;height:auto;display:block}
++/* Q · la ESCENA de la bienvenida (14 oct): de borde a borde (el relleno de <main> es de 20 px), proporción de la imagen reservada para que no salte al cargar; margen de abajo como el de la casa */
++.onb-escena{max-width:none;margin:0 -20px 14px;aspect-ratio:780/582;overflow:hidden}.onb-escena img{height:100%;object-fit:cover}
+ /* v7.40 · la casa se mueve (6e9 H): la mecedora se mece desde los balancines y se recorta en la baranda; el arbusto y el agave, con viento suave */
+ .house-r{position:relative}.house-r .hp{position:absolute;display:block}.house-r .hp img{width:100%;height:100%}
+ .house-r .hp-chair{-webkit-clip-path:inset(-40% -25% 0 -25%);clip-path:inset(-40% -25% 0 -25%)}
+@@ -700,6 +702,16 @@
  #sheet .dvy{clear:both;margin:14px 0 0;min-height:44px}
  #sheet .dvy .rc-edit{margin:0}
  #sheet .dvy+.e1-duo{margin-top:6px}
@@ -17,12 +26,12 @@
  /* N · flechitas en «Pagos de este mes» (LENGUAJE punto 28): fl-1 o fl-2 en <body>; sin clase queda M */
  body.fl-1 #payList .mrow{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(44px,auto)} /* fl-1: la flechita en la línea del texto, a la derecha y centrada entre el nombre y el día; el monto y la pastilla pasan a una tercera línea */
  body.fl-1 #payList .mrow>.name{grid-row:1/3}
-@@ -772,6 +782,16 @@
+@@ -772,6 +784,16 @@
  .pf-entry{margin:0 0 16px}
  .pf-qs{clear:both} /* el dibujo de la hoja flota a la derecha: las filas Entra/Sale/Queda empiezan debajo */
  #view .pf-entry .door{padding-right:23px} /* LENGUAJE 11: fuera de una tarjeta, la flechita termina en 347 (a 390) */
-+/* Q · etiqueta «PRO» hecha en código (pf1b A, 13 oct): rectángulo redondeado --apricot con la letra --on-apricot y un aro de tinta por dentro; 44 × 44 a la izquierda de la fila de Tu plata y 72 × 72, centrada, arriba de la hoja del PRO. Solo tokens que ya existen */
-+.pf-seal{flex:none;box-sizing:border-box;display:grid;place-items:center;background:var(--apricot);color:var(--on-apricot);box-shadow:inset 0 0 0 2px var(--on-apricot);border-radius:12px;font-weight:800;letter-spacing:.02em;line-height:1;text-align:center;overflow:hidden}
++/* Q · etiqueta «PRO» hecha en código (pf1b A, 13 oct; contorno, 14 oct): SIN relleno (toma el fondo de la tarjeta o de la hoja), letra --accent y un aro de 2 px --accent por dentro, rectángulo redondeado; 44 × 44 a la izquierda de la fila de Tu plata (solo sin el PRO) y 72 × 72, centrada, arriba de la hoja del PRO. Solo tokens que ya existen */
++.pf-seal{flex:none;box-sizing:border-box;display:grid;place-items:center;background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);border-radius:12px;font-weight:800;letter-spacing:.02em;line-height:1;text-align:center;overflow:hidden}
 +.pf-seal-44{width:44px;height:44px;font-size:.9375rem}
 +.pf-seal-72{width:72px;height:72px;margin:0 auto 10px;border-radius:18px;font-size:1.5rem}
 +.pf-qm{margin:12px 0 0}.pf-qm .pf-qeb{margin-top:0}
@@ -34,7 +43,7 @@
  </style>
  </head>
  <body class="menos-texto">
-@@ -1301,7 +1321,7 @@
+@@ -1301,7 +1323,7 @@
    px_budget_freed:"Incluye {freed} de {name}, que ya está en cero. Bajarlo alarga el plan.", px_budget_freed_many:"Incluye {freed} de deudas que ya están en cero. Bajarlo alarga el plan.",
    px_ess_b:"Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda.", px_ess_help:"Lo que ya está en Deudas, no lo sumés aquí.", px_ess_help2:"Lo de vez en cuando va en los gastos del año.",
    px_fund_use_sub:"Para eso está.", px_fl_start_sub:"Antes de anotar", px_fl_empty:"Nada anotado todavía.",
@@ -43,7 +52,7 @@
    px_prog_sub:"Solo cuenta lo que baja tu saldo, sin intereses ni pólizas.",
    px_demo_hint:"Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan. Lo que cambiaste en el ejemplo se reemplaza.", px_demo_hint_own:"Cargar un ejemplo reemplaza tus datos: antes tocá «Descargar respaldo», más abajo. Con «Restaurar un respaldo» volvés a lo tuyo.",
    px_demo_base_b:"La más pequeña es también la más cara.", px_demo_cards_b:"Una tarjeta al 36 % y un préstamo sin intereses: primero la más cara.", px_demo_small_b:"Cinco deudas pequeñas: la más pequeña primero da victorias rápidas.", px_demo_house_b:"Con pólizas y un microcrédito al 51,5 %.", px_demo_tight_b:"Apenas alcanza para los pagos.", px_demo_split_b:"El orden cambia cuál cae primero. Miralo en «Revisar mi plan».", px_demo_cuotas_b:"Una tarjeta al 36 % y cuatro compras a cuotas sin intereses.",
-@@ -1561,7 +1581,7 @@
+@@ -1561,7 +1583,7 @@
    px_ob_q2:"How much do you pay toward your debts each month?",
    px_ob_h2hint:"All together, in a normal month.",
    px_ob_h3hint:"Salary, pension, rent or your business.",
@@ -52,7 +61,7 @@
    px_ob_reveal_hint:"We start with one total and a 20% yearly rate. You can split it later in Debts.",
    px_ob_reveal_worth:"Your balance is information, not your worth. Every payment brings hours back home.",
    px_ob_reveal_worth_name:"{name}, your balance is information, not your worth. Every payment brings hours back home.",
-@@ -1634,7 +1654,7 @@
+@@ -1634,7 +1656,7 @@
    ob_h2hint:"Add up what you pay on cards and loans in a normal month.",
    ob_q3:"How much reaches you each month?",
    ob_h3hint:"What reaches you each month: salary, pension, rent you collect, or what you take from your business.",
@@ -61,7 +70,7 @@
    ob_amount:"Amount",
    ob_next:"Next", ob_name_q:"What would you like me to call you?", ob_name_hint:"Your name or a nickname, so we can say hi. It's optional.", ob_name_label:"Name or nickname", ob_skip:"Skip", ob_reveal_worth_name:"{name}, your balance is information. It says nothing about your worth. Every payment you write down brings hours back home.", f_myname:"What I call you",
    ob_see:"See my hours",
-@@ -1792,7 +1812,7 @@
+@@ -1792,7 +1814,7 @@
    px_budget_freed:"It includes {freed} from {name}, now at zero. Lowering it makes the plan longer.", px_budget_freed_many:"It includes {freed} from debts now at zero. Lowering it makes the plan longer.",
    px_ess_b:"Home, food, transport, bills, health, school and childcare. With that we know what you have left.", px_ess_help:"Whatever is already in Debts, do not add it here.", px_ess_help2:"Once-in-a-while costs go in your yearly costs.",
    px_fund_use_sub:"That is what it is for.", px_fl_start_sub:"Before logging", px_fl_empty:"Nothing logged yet.",
@@ -70,8 +79,12 @@
    px_prog_sub:"Only what lowers your balance counts, not interest or insurance.",
    px_demo_hint:"You are looking at sample data. Pick another case to see how the plan changes. Whatever you changed in the sample is replaced.", px_demo_hint_own:"Loading a sample replaces your data: first tap “Download backup”, below. With “Restore a backup” you get yours back.",
    px_demo_base_b:"The smallest is also the most expensive.", px_demo_cards_b:"A card at 36% and an interest-free loan: most expensive first.", px_demo_small_b:"Five small debts: smallest first gives quick wins.", px_demo_house_b:"With insurance and a microloan at 51.5%.", px_demo_tight_b:"It barely covers the payments.", px_demo_split_b:"The order changes which one falls first. See it in “Review my plan”.", px_demo_cuotas_b:"A card at 36% and four interest-free installment purchases.",
-@@ -2063,7 +2083,7 @@
-   else if(onbStep===0){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><div class="onb-art">${houseArt()}</div><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
+@@ -2060,10 +2082,10 @@
+   /* spec 6l N (Wilmer, 3 oct: «volvamos a poner la pantalla del nombre en la bienvenida») · 0 bienvenida, 1 nombre (opcional, como en v7.51), 2–4 preguntas de plata, 5 tus horas */
+   const Q=[null,null,['ob_q1','ob_h1hint','debt'],['ob_q2','ob_h2hint','pay'],['ob_q3','ob_h3hint','sal']];
+   if(onbStep===0&&bvOpt()){v.innerHTML=bvHtml(bvOpt());}
+-  else if(onbStep===0){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><div class="onb-art">${houseArt()}</div><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
++  else if(onbStep===0){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><div class="onb-art onb-escena"><img src="stk/escena-bienvenida-780.webp" alt="" width="780" height="582" decoding="async"></div><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
      <button class="btn wide" data-action="onb-next">${t('ob_start')}</button><button class="btn soft wide onb-2nd" data-action="onb-demo">${t('ob_demo')}</button>${/^https?:/.test(API)?`<button class="linkbtn" data-action="sync-join">${t('ob_join')}</button>`:''}
      <p class="hint onb-priv">${t('ob_privacy')}</p></section>`;}
 -  else if(onbStep===1){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><h1 class="onb-q">${pt('ob_name_q')}</h1><p class="lead">${pt('ob_name_hint')}</p>
@@ -79,7 +92,7 @@
      <label for="onbName">${t('ob_name_label')}</label><input id="onbName" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="next" value="${esc(onbData.name)}">
      <button class="btn wide" data-action="onb-next">${t('ob_next')}</button><button class="btn soft wide onb-2nd" data-action="onb-skip">${t('ob_skip')}</button></section>`;setTimeout(()=>{const f=$('onbName');if(f)f.focus();},250);}
    else if(onbStep<=4){const [q,hint,k]=Q[onbStep];v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><div class="eyebrow">${t('ob_step',{n:onbStep-1,total:3})}</div><h1 class="onb-q">${q?pt(q):''}</h1><p class="lead">${pt(hint)}</p>
-@@ -2127,15 +2147,13 @@
+@@ -2127,15 +2149,13 @@
    const focus=next?`<div class="focus-card e3-hero"><span class="e3-art" aria-hidden="true">${art('sunrise')}</span><div class="e3-body"><div class="eyebrow">${t('eb_next')}</div><div class="big${money(next.amount).length>9?' e3-long':''}">${money(next.amount)}</div><p class="linea">${esc(next.d.name)}<br>${t('focus_body',{day:ordDay(dueThisMonth(next.d))})}</p><button class="btn wide" data-action="pay" data-id="${esc(next.d.id)}" data-amount="${Math.round(next.amount)}">${t('paid_btn')}</button>${listDoor}</div></div>`
      :`<div class="focus-card e3-hero"><span class="e3-art" aria-hidden="true">${art('sunrise')}</span><div class="e3-body"><div class="eyebrow">${t('eb_next')}</div><div class="focus-title">${t('focus_done_t')}</div>${dueBeforePayday()?'':`<p class="focus-body">${t('focus_done_b',{total:money(mp.reduce((s,x)=>s+(x.paid?x.paidTotal:x.amount),0)),payday:ordDay(paydays().next.getDate())})}</p>`}${listDoor}</div></div>`;
    const ce=cuoEnding(),cuo=ce.length?`<section class="card" id="cuoCard"><div class="eyebrow">${t('cuo_eb')}</div><p class="body">${t(ce.length===1?'cuo_end_one':'cuo_end_many',{n:ce.length,name:esc(ce[0].name),names:ce.map(d=>esc(d.name)).join(', '),month:monthName((today().getMonth()+1)%12),amount:money(ce.reduce((s,d)=>s+d.min,0))})}</p></section>`:'';
@@ -97,7 +110,7 @@
    ${tourRow('today')}`;
  }
  /* spec 6l S (5) · con todo lo del mes pagado: ¿alguna deuda viva (con saldo; en ₡0 o una compra a cuotas terminada no vence) toca el mes que viene antes del próximo día de pago?
-@@ -2272,7 +2290,7 @@
+@@ -2272,7 +2292,7 @@
  function dayAmount(){const free=freeCash(),pd=paydays(),st=(S.cur||'₡')==='₡'?100:1;return free>0?Math.floor(Math.floor(free/pd.days)/st)*st:0;}
  function pxDuoO(free,wk,pd){const d=daysToPay(),dy=dayAmount();return `<div class="e1-duo px-duo" id="mnDuo">${ppOn()?ppMiniS2a():dy>0?pxMiniO('wkMini','week',t('px_day_eb'),t('px_wk_about',{amount:money(dy)}),t('px_day_sub'),'',money(dy)):''}${pxMiniO('dayMini','settings',t('eb_until'),t(d===1?'px_days_one':'px_days_n',{n:d}),t('px_until_day',{payday:ordDay(pd.next.getDate())}),' data-f="sSal"')}</div>`;}
  function shWeek(){const free=freeCash(),pd=paydays(),dy=dayAmount(),pdia=free>0?Math.floor(free/pd.days):0,row=(a,b)=>`<div class="runway"><span>${a}</span><strong>${b}</strong></div>`; /* O4 · S1b: la hoja de «Por día» con su cuenta (los textos de la opción S1b; «Redondeado» en vez de «Hacia abajo, a la centena», Wilmer 10 oct) */
@@ -106,7 +119,7 @@
  /* 6b · tres puertas; cada una abre la hoja de siempre y, al cerrarla, se vuelve aquí */
  function shMove(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>${t('px_move_h')}</h3><div class="doors px-doors">${door('settings',t('px_move_fund'),'',' data-f="sFund"')}${door('budget',t('px_move_budget'))}${door('ess',t('px_move_ess'))}</div><p class="hint">${t('px_move_talk')}</p>`,{k:'move',f:shMove});}
  /* ===== P · PRO (maqueta; Wilmer, 9 oct: «8c PRO que anota lo gastado» · «9b quincena en el PRO, sin rojo» · «10b El mes con una barra por grupo… que los colores matcheen los colores que tienen en el carrusel» · «11b puerta en contexto»; 10 oct: «S2a · 2 con lo gastado», «s2a veo demasiado texto… con cajitas se puede simplificar»).
-@@ -2336,7 +2354,7 @@
+@@ -2336,7 +2356,7 @@
    const blk=(lab,inn,out,q,o)=>`<div class="pp-q"><div class="pp-qh">${lab}</div><div class="brk-row"><span>${t('pp_in')}</span><strong>${money(inn)}</strong></div><div class="brk-row"><span>${t('pp_out')}</span><strong>−${money(out)}</strong></div><div class="brk-row tot"><span>${t('pp_rest')}</span><strong>${q<0?'−':''}${money(Math.abs(q))}</strong></div>${q<0&&o>=-q?`<p class="body pp-move">${t('pp_move',{amount:money(-q)})}</p>`:''}</div>`;
    return `<section class="card" id="ppQuin"><div class="eyebrow">${t('pp_q_eb')}</div>${blk(t('pp_q1'),R.a,R.sA,R.qA,R.qB)}${blk(t('pp_q2'),R.b,R.sB,R.qB,R.qA)}</section>`;}
  /* la línea de la quincena en la hoja del ingreso (6e9 B: «Si te pagan por quincena…»), solo con el PRO */
@@ -115,7 +128,7 @@
  function ppQPick(v){const g=$('pQon');if(!g)return;g.querySelectorAll('button').forEach(x=>{const o=x.dataset.v===v;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o);});const w=$('pQaW');if(w)w.hidden=v!=='1';}
  function ppQOn(){const g=$('pQon'),o=g&&g.querySelector('.on');return !!o&&o.dataset.v==='1';}
  function ppQDirty(){return !!$('pQon')&&(edited('pQon')||(ppQOn()&&edited('pQa')&&numS($('pQa').value)!==numS($('pQa').defaultValue)));}
-@@ -2350,23 +2368,28 @@
+@@ -2350,23 +2370,28 @@
  /* el panel de la maqueta: 'pro' con el PRO, 'sin' sin el PRO (con la puerta), 'o' la O tal cual */
  function ppMode(v,go){const B=document.body.classList;B.toggle('pp-on',v==='pro');B.toggle('pp-door',v==='sin');try{if(typeof window.maqProSync==='function')window.maqProSync(v);}catch(e){}if(go){closeSheet(true);tab='savings';render();}else render(true);}
  window.maqProDemo=function(){const go=()=>{loadDemo('base');const n=today(),since=paydays().last,iso=k=>{const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-k);return localISO(d<since?since:d);};
@@ -142,14 +155,14 @@
 +function shPro(){const on=ppOn();openSheet(`${pfSeal(72)}<h3>${t('pp_off_t')}</h3><div class="pp-3l"><p class="body">${t('pp_off_1')}</p><p class="body">${t('pp_off_2')}</p><p class="body">${t('pp_off_3')}</p></div><div class="pp-price">${t('pp_off_price')}</div><div class="two pp-pair"><button class="btn soft" data-action="${on?'pf-off':'pp-see'}">${t(on?'pf_off':'pf_on')}</button><button class="btn soft" data-action="pp-no">${t('pp_off_no')}</button></div>`,{k:'ppoffer',f:shPro});}
  function pfAjEntry(){return (PFV.e==='a'||PFV.e==='b')&&pfShown()?door('pf-pro',t('pp_off_t'),'','',ppOn()?t('pf_active'):''):'';}
 -function pfPlataEntry(){return (PFV.e==='a'||PFV.e==='c')&&pfShown()?`<div class="doors pf-entry">${door('pf-pro',ppOn()?t('pp_off_t'):t('pf_row'),'','',ppOn()?t('pf_active'):t('pf_tag'))}</div>`:'';}
-+/* Q · pf1b A · EL SELLO «PRO» ES UNA ETIQUETA HECHA EN CÓDIGO (Wilmer, 13 oct, 8:43 p. m. CR: «Si intenta la opción 1»; el sello de imagen salió como etiqueta de oferta y se descartó). Sin imagen. 44 × 44 en la fila de Tu plata y 72 × 72 arriba de la hoja del PRO.
-+   ESTE ES EL ÚNICO LUGAR donde se dibuja: colores de la app (--apricot y --on-apricot, que ya existen), la letra es t('pf_tag'). Va aria-hidden cuando el texto de al lado ya dice «PRO» (la hoja siempre; la fila con el PRO prendido: «Presupuesto PRO · Activo»). Con la fila sin el PRO, la etiqueta es lo único que dice «PRO» y el lector de pantalla la lee. Sin dorado, sin <img> */
-+function pfSeal(px){return px===44?`<span class="pf-seal pf-seal-44"${ppOn()?' aria-hidden="true"':''}>${t('pf_tag')}</span>`:`<div class="pf-seal pf-seal-72" aria-hidden="true">${t('pf_tag')}</div>`;}
-+function pfPlataEntry(){return (PFV.e==='a'||PFV.e==='c')&&pfShown()?`<div class="doors pf-entry">${door('pf-pro',ppOn()?t('pp_off_t'):t('pf_row'),'','',ppOn()?t('pf_active'):'').replace('<span class="dl">',pfSeal(44)+'<span class="dl">')}</div>`:'';}
++/* Q · pf1b A · EL SELLO «PRO» ES UNA ETIQUETA HECHA EN CÓDIGO (Wilmer, 13 oct, 8:43 p. m. CR: «Si intenta la opción 1»; el sello de imagen salió como etiqueta de oferta y se descartó). Sin imagen. 44 × 44 en la fila de Tu plata (solo SIN el PRO: con el PRO prendido la fila no lleva etiqueta, Q8 A, 14 oct) y 72 × 72 arriba de la hoja del PRO.
++   ESTE ES EL ÚNICO LUGAR donde se dibuja. CONTORNO (Wilmer, 14 oct, 08:02 UTC, «D contorno»): sin relleno, letra y aro de 2 px en --accent (token que ya existe; azul de día y celeste de noche), la letra es t('pf_tag'). Va aria-hidden solo la de la hoja (el título de al lado ya dice «PRO»); la de la fila, que solo sale sin el PRO, es lo único que dice «PRO» y el lector de pantalla la lee. Sin dorado, sin <img> */
++function pfSeal(px){return px===44?`<span class="pf-seal pf-seal-44">${t('pf_tag')}</span>`:`<div class="pf-seal pf-seal-72" aria-hidden="true">${t('pf_tag')}</div>`;}
++function pfPlataEntry(){if(!((PFV.e==='a'||PFV.e==='c')&&pfShown()))return '';const b=door('pf-pro',ppOn()?t('pp_off_t'):t('pf_row'),'','',ppOn()?t('pf_active'):'');return `<div class="doors pf-entry">${ppOn()?b:b.replace('<span class="dl">',pfSeal(44)+'<span class="dl">')}</div>`;}
  /* ---- PF2 · lo gastado sin «Gasto de hoy»: se pega lo del banco. Grupos para tocar: tres de lo básico (Comida, Pasajes o gasolina, Recibos) y Gustitos; sin tocar, «Sin grupo».
     Para la cuenta de la P (ppSums), cada grupo sale de un lado: los tres de lo básico de 'b', Gustitos y «Sin grupo» de 'q' (lo que te queda: así «por semana» no promete plata que no está). Decisión de maqueta: va al spec */
  const PFG=['com','pas','rec','gus'];
-@@ -2381,7 +2404,7 @@
+@@ -2381,7 +2406,7 @@
  /* maqueta: el botón pega un aviso de ejemplo inventado (comercio y monto inventados); en la app leería lo copiado */
  const PFX=['Compra aprobada por ₡6,450.00 en SUPER EL EJEMPLO el 05/10/2026. Aviso inventado para la maqueta.','Compra aprobada por ₡3,200.00 en SODA LA PRUEBA el 05/10/2026. Aviso inventado para la maqueta.'];
  let PFXI=0;
@@ -158,7 +171,7 @@
  function pfPaste(){pfTake(PFX[PFXI++%PFX.length]);}
  window.maqPegar=function(i){pfTake(PFX[(+i||0)%PFX.length]);};
  function pfFind(id){for(const L of ['g','p']){const x=pfArr(L).find(y=>y&&y.id===id);if(x)return {x,L};}return null;}
-@@ -2430,7 +2453,7 @@
+@@ -2430,7 +2455,7 @@
  /* ---- PF3 · por quincena: las mismas cuentas de la P (ppQuin); solo cambia cómo se ve. Sin rojo */
  function pfSg(q){return `${q<0?'−':''}${money(Math.abs(q))}`;}
  function pfMove(R){return R.qA<0&&R.qB>=-R.qA?t('pp_move',{amount:money(-R.qA)}):R.qB<0&&R.qA>=-R.qB?t('pp_move',{amount:money(-R.qB)}):'';}
@@ -167,7 +180,7 @@
  function pfQuinC(){const R=ppQuin();if(!R)return '';const mv=pfMove(R),f=(o,i)=>i>0?Math.max(0,Math.min(1,o/i)):1,bar=(o,i)=>`<span class="pp-bar" aria-hidden="true" style="--pc:var(--ring-1)"><i style="width:${(f(o,i)*100).toFixed(1)}%"></i></span>`; /* --ring-1: de noche --cta sale del rango del validador de dataviz (muy clara); de día es el mismo color */
    return `<button class="card pf-qc" id="pfQuin" data-action="pf-q"><span class="eyebrow">${t('pp_q_eb')}</span><span class="chev" aria-hidden="true">›</span><span class="pf-qbars">${bar(R.sA,R.a)}${bar(R.sB,R.b)}</span><span class="pf-qt"><span>${t('pp_q1')}<strong>${t('pf_q_left_amt',{amount:pfSg(R.qA)})}</strong></span><span>${t('pp_q2')}<strong>${t('pf_q_left_amt',{amount:pfSg(R.qB)})}</strong></span></span>${mv?`<span class="body pf-mv" style="display:block">${mv}</span>`:''}</button>`;}
  function pfQRow(){const R=ppQuin();return R?`<button class="row-btn pf-row" data-action="pf-q"><div class="name">${t('pp_q_eb')}<small>${t('pf_q_two',{a:pfSg(R.qA),b:pfSg(R.qB)})}</small></div><span class="chev">›</span></button>`:'';}
-@@ -2444,9 +2467,9 @@
+@@ -2444,9 +2469,9 @@
  /* debajo de «Tu mes», con el PRO */
  function pfBelow(){const T=pfT();if(T==='b'||T==='c')return '';const q=pfQv();return q==='p'?ppQuinCard():q==='a'?pfQuinA():q==='c'?pfQuinC():'';}
  /* filas dentro de «Tu mes», con el PRO: PF3·B (la quincena) y PF4 B y C (lo gastado y la quincena) */
@@ -179,7 +192,7 @@
  function pfC4(){return pfT()==='c';}
  function pfShort(G,ym){return `<section class="card pf-short" id="pfShort"><div class="doors">${door('pf-fund',t('px_o_fund'),'wrapv','',money(G.f))}${door('pf-year',t('mn_o_year'),'wrapv','',S.yearly.length?t('per_mo_amt',{amount:money(ym)}):'')}</div></section>`;}
  function shPfFund(){const G=fundGoal(),{f,e,months,pct}=G;openSheet(`<span class="card-art">${art('piggy')}</span><h3>${t('eb_fund')}</h3><div class="big">${money(f)}</div><p class="money">${f>0&&e>0?t('sav_months',{months:monthsText(months)}):f>0?'':t('sav_hero_zero')}</p>
-@@ -2496,6 +2519,28 @@
+@@ -2496,6 +2521,28 @@
  /* 7b/7c · el aguinaldo vive en la hoja del ingreso (la cuenta es la de antes), con el salario escolar opcional (se guarda, todavía no entra en ninguna cuenta) */
  function aguiPlan(){const {f,goal}=fundGoal(),ag=S.aguinaldo;if(!(ag>0))return '';const toFund=Math.min(Math.max(0,goal-f),Math.round(ag*.5)),tg=targetDebt(),toDebt=tg?Math.min(tg.balance,Math.round((ag-toFund)*.7)):0,you=ag-toFund-toDebt;return t('agui_plan',{amount:money(ag),fund:money(toFund),debt:money(toDebt),name:tg?esc(tg.name):'—',you:money(you)});}
  function salExtra(){const ag=S.aguinaldo,sc=S.escolar,agi=aguiPlan();return `<div class="px-extra"><label for="sAgui">${t('agui_amount')}</label><input inputmode="numeric" id="sAgui" value="${esc(ag?fmtIn(ag):'')}"><p class="hint">${t('agui_sub')}</p>${agi?`<p class="body">${agi}</p>`:''}<label for="sEsc">${t('px_esc_l')}</label><input inputmode="numeric" id="sEsc" value="${esc(sc?fmtIn(sc):'')}"></div>`;}
@@ -208,7 +221,7 @@
  function vSavings(){
    const G=fundGoal(),{f,e,months,goal,pct,nxt,goalLine}=G;
    const ym=yearlyMonthly();
-@@ -2875,14 +2920,14 @@
+@@ -2875,14 +2922,14 @@
    const upd=()=>{const tot=num('pTotal'),i=$('pInt')?num('pInt'):0,ins=$('pIns')?num('pIns'):0,pr=tot-i-ins,k=Math.min(pr,d.balance);$('pPrev').innerHTML=pr<0?`<span class=warn>${t('pay_bad')}</span>`:t('pay_preview',{principal:money(k),name:esc(d.name),hours:hrs(hoursAdd(k))});};
    ['pTotal','pInt','pIns'].forEach(k=>{if($(k))$(k).addEventListener('input',upd);});upd();}
  function shPay(id,amount){if(document.body.classList.contains('yp-hoy'))return shPayHoy(id,amount);const d=S.debts.find(x=>x.id===id);const today=localISO(),ty=debtType(d),f=ypF(),y6=PFV.y==='si'&&ty!=='cuotas',PI0=y6?payInt(d,Number(amount)||0,ty==='loan'?(d.ins||0):0,today.slice(0,7)):{field:0,key:null}; /* PF6 · como la v7.60: «Intereses» arranca con el interés del mes */ /* spec 6l · una compra a cuotas no habla de intereses: todo el pago baja el saldo */
@@ -226,7 +239,7 @@
    openSheet(h);
    const setN=(i,x)=>{const e=$(i);if(!e)return;e.textContent=x;e.className='num'+(x.length>=13?' xl':x.length>=11?' lg':'');};
    let tch=y6; /* PF6 · con la estimación, las cajitas se llenan desde el primer número */ /* revisión 7 oct: F1 no dice nada hasta que la persona toca o escribe en intereses (o en pólizas); revisión de N (A1): las cajitas «Bajó la deuda» y «Horas a casa» tampoco */
-@@ -2890,9 +2935,9 @@
+@@ -2890,9 +2937,9 @@
      if($('pWarn'))$('pWarn').textContent=bad?t('pay_bad'):'';
      if($('pPrev'))$('pPrev').innerHTML=bad?(v?'':`<span class=warn>${t('pay_bad')}</span>`):v?`<div class="runway"><span>${t('dh_hours')}</span><strong>${hh} h</strong></div>`:px('pay_preview',{principal:money(k),name:esc(d.name),hours:hh});
      const sv=bad||(ty!=='cuotas'&&!tch); /* revisión de N (A1) · las dos cajitas no afirman nada mientras los intereses estén sin tocar: «—» (el mismo de «pago imposible») hasta que la persona toque o escriba en intereses (o pólizas). En una compra a cuotas no hay campo de intereses y se ve el número. Solo cambia lo que se ve; payConfirm no se tocó */setN('ypB',sv?'—':money(k));setN('ypH',sv?'—':hh+' h');
@@ -238,7 +251,7 @@
    ['pTotal','pInt','pIns','pDate'].forEach(k=>{if($(k)){$(k).addEventListener('input',upd);$(k).addEventListener('change',upd);}});
    ['pInt','pIns'].forEach(k=>{if($(k)){const m=()=>{if(!tch){tch=true;upd();}};$(k).addEventListener('focus',m);$(k).addEventListener('input',m);}});
    document.querySelectorAll('#sheet .mini-in').forEach(c=>c.addEventListener('click',e=>{const i=c.querySelector('input');if(i&&e.target!==i)i.focus();}));
-@@ -3022,6 +3067,7 @@
+@@ -3022,6 +3069,7 @@
  /* v7.50 · un número grande se escribía «1e+25» en el campo y num() lo leía como 125: editar solo el nombre corrompía el saldo (g2-A7). Ahora sin notación científica, y un saldo 0 se escribe «0» (g2-A6). */
  const fmtIn=x=>x==null||x===''||!isFinite(+x)?'':Number(x).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2});
  /* v7.51 · V750-4 · a9 arregló solo wizFill y el aguinaldo. Con 21 dígitos justos String() da «1e+21» y num() lo lee 121: Guardar sin tocar dejaba 121 (en Lo básico regalaba fund1–fund3). plainIn escribe igual que antes y solo pasa por fmtIn lo que String() pondría con «e»; así no redondea nada más. Va en field(), la bienvenida (onbIn), los pasos 2 y 3 de Armá tu plan (wBudget, wFund) y el botón del máximo del paso 3. */
@@ -246,7 +259,7 @@
  const plainIn=x=>{const s=String(x??'');return s.indexOf('e')<0?s:fmtIn(x);};
  function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.display=C?'none':'';$('wAprWrap').style.display=C?'none':'';$('wLeftWrap').style.display=C?'':'none';$('wInsWrap').style.display=L?'':'none';$('wCuoNote').style.display=C?'':'none';
    $('wTypeH').textContent=pt(C?'wz_type_cuo_h':'wz_type_h');$('wMinL').textContent=t(C?'wz_cuo_l':L?'wz_min_loan_l':'wz_min_card_l');$('wMinH').textContent=pt(C?'wz_cuo_h':L?'wz_min_loan_h':'wz_min_card_h');$('wDueL').textContent=t(C?'wz_cuo_due_l':'f_due');wizCuoPreview();}
-@@ -3451,7 +3497,7 @@
+@@ -3451,7 +3499,7 @@
    if(!onb()&&!wiz){if(tourI>=0)endTour();if(sheetOpen()){setKeep=true;try{closeSheet(true);}finally{setKeep=false;}}const a=document.activeElement,foc=!!a&&!!a.dataset&&a.dataset.action==='settings';if(!setScr)setScr={y:pgY(),foc};render();const b=document.querySelector('#view [data-action=set-close]');if(b&&foc)b.focus({preventScroll:true});return;} /* 16a · «Lo que te llega» o «Ahorro» desde el recibo de Tu plata abren directo la hoja chica de ese dato, que vuelve al recibo */
    openSheet(`<span class="card-art">${art('key')}</span><h3>${t('sh_settings_h')}</h3>
    <div class="doors set-rows">${Object.keys(SET_F).map(k=>door('set-f',t(SET_F[k][0]),'wrapv',` data-k="${k}"`,setVal(k))).join('')}${door('sync-sheet',t('set_sync_door'))}</div>`,{k:'settings',f:()=>shSettings()});} /* M · sin la puerta «Más»: lo que traía está en la página de Ajustes (esta hoja solo sale si se abre Ajustes durante la bienvenida o Armá tu plan) */
@@ -255,7 +268,7 @@
    if(k==='lang')body=`<div class="seg" role="group" aria-label="${L}"><button class="${S.lang==='es'?'on':''}" aria-pressed="${S.lang==='es'}" data-action="lang" data-l="es">Español</button><button class="${S.lang==='en'?'on':''}" aria-pressed="${S.lang==='en'}" data-action="lang" data-l="en">English</button></div>`;
    else if(k==='theme')body=`<div class="seg" role="group" aria-label="${L}">${['auto','light','dark'].map(x=>`<button class="${S.theme===x?'on':''}" aria-pressed="${S.theme===x}" data-action="theme-set" data-t="${x}">${t('th_'+x)}</button>`).join('')}</div>`;
    else body=(k==='name'?`<div><label class="sr" for="sName">${L}</label><input id="sName" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.name)}"></div>`:field(F[1],L,{sal:S.salary,hrs:S.hours,ess:S.essentials,pay:S.payday,fund:S.fund.monthly}[k]).replace('<label for=','<label class="sr" for='))
-@@ -3677,7 +3723,7 @@
+@@ -3677,7 +3725,7 @@
      case 'sync-sheet':shSync();break; /* v7.52 · Ajustes B */
      case 'lang':S.lang=b.dataset.l;save();if(SHCUR&&SHCUR.k==='set:lang')shSetField('lang');else if(!setScr)shSettings();setRe();break;
      case 'set-f':shSetField(b.dataset.k);break; /* 16a */

@@ -597,14 +597,14 @@ async def _(b, o):
             for W in (390, 360, 320):
                 ctx, pg = await o(W=W, tema=tema, lang=lang)
                 await ev(pg, "document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await esp(pg, 900)
-                r = await ev(pg, """(()=>{const v=document.getElementById('view'),s=v.querySelector('.onb'),im=document.querySelectorAll('#view .onb-escena img'),i=im[0],a=i&&i.getBoundingClientRect(),e=s&&s.querySelector('.eyebrow'),h=s&&s.querySelector('h1'),bt=s?[...s.querySelectorAll('button')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()):[];
+                r = await ev(pg, """(()=>{const v=document.getElementById('view'),s=v.querySelector('.onb'),im=document.querySelectorAll('#view .onb-escena > img'),i=im[0],a=i&&i.getBoundingClientRect(),e=s&&s.querySelector('.eyebrow'),h=s&&s.querySelector('h1'),bt=s?[...s.querySelectorAll('button')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()):[];
                   return {paso:onbStep,on:onb(),n:im.length,src:i&&i.getAttribute('src'),alt:i&&i.getAttribute('alt'),cargada:!!i&&i.complete&&i.naturalWidth===780&&i.naturalHeight===582,l:a&&a.left,r:a&&a.right,w:a&&a.width,h:a&&a.height,sw:document.documentElement.scrollWidth,bsw:document.body.scrollWidth,iw:innerWidth,
                     casa:document.querySelectorAll('#view .house-r,#view .hp,#view .onb-art svg,#view .onb svg').length,imgsArt:document.querySelectorAll('#view .onb-art img').length,gap:a&&e?Math.round(e.getBoundingClientRect().top-a.bottom):null,
                     eb:e&&e.innerText.trim(),teb:t('ob_eyebrow'),h1:h&&h.innerText.trim(),th:t('ob_h1'),bt:bt,tb:[t('ob_start'),t('ob_demo')]}})()""")
                 n += 1; m = []
+                if r['casa'] or r['imgsArt'] > 1: m.append(('[casa-animada] queda la casa animada (svg, piezas o más de una imagen)', r['casa'], r['imgsArt']))
                 if not r['on'] or r['paso'] != 0 or r['n'] != 1: m.append(('[escena] no está la escena (una sola) en el paso 0 de la bienvenida', r['on'], r['paso'], r['n']))
                 else:
-                    if r['casa'] or r['imgsArt'] != 1: m.append(('[casa-animada] queda la casa animada (svg, piezas o más de una imagen)', r['casa'], r['imgsArt']))
                     if r['alt'] != '': m.append(('[alt] el alt tiene que ser vacío (decorativa)', r['alt']))
                     if not r['cargada'] or not (r['src'] or '').endswith('stk/escena-bienvenida-780.webp'): m.append(('[carga] la imagen no cargó (780 × 582)', r['src'], r['cargada']))
                     if abs(r['l']) > 0.5 or abs(r['r'] - W) > 0.5 or abs(r['w'] - W) > 0.5 or abs(r['h'] - W * 582 / 780) > 1.5: m.append(('[ancho] tiene que medir el ancho de la pantalla, pegada a los dos bordes, con la proporción 780 × 582', W, r['l'], r['r'], r['w'], r['h']))
