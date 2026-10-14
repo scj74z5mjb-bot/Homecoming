@@ -200,7 +200,43 @@ async def p11(nueva):
     return R
 
 
-CASOS = [('p08', p08), ('p16', p16), ('p13', p13), ('p11', p11)]
+# ---------------------------------------------------------------- p12 · el marco del recorrido deja aire debajo
+# renglones de #view que el borde de arriba o de abajo de la caja iluminada (#tourHole) corta a la mitad (más de 2 px adentro de un lado y del otro)
+CORTADOS = """()=>{const h=document.getElementById('tourHole');if(!h||h.hidden)return null;const hr=h.getBoundingClientRect(),out=[];
+ const w=document.createTreeWalker(document.getElementById('view'),NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(!n.textContent.trim())continue;const p=n.parentElement;if(!p||!p.getClientRects().length)continue;const r=document.createRange();r.selectNodeContents(n);
+  for(const q of r.getClientRects()){if(q.height<4||q.width<2)continue;if(q.right<hr.left||q.left>hr.right)continue;
+   for(const [nm,y] of [['arriba',hr.top],['abajo',hr.bottom]]){if(y>q.top+2&&y<q.bottom-2)out.push(nm+' '+Math.round(y)+' corta «'+n.textContent.trim().slice(0,28)+'» ('+Math.round(q.top)+'–'+Math.round(q.bottom)+')')}}}
+ return {caja:[Math.round(hr.left),Math.round(hr.top),Math.round(hr.right),Math.round(hr.bottom)],cortados:out,tarjeta:Math.round(document.getElementById('tour').getBoundingClientRect().top)}}"""
+DOS_DEUDAS = [deuda('a', 'Tarjeta', 'card', 300000, 55000, 5, apr=36), deuda('b', 'Prestamo', 'loan', 900000, 0, 20, apr=20)]
+UNA_DEUDA = [deuda('a', 'Tarjeta', 'card', 300000, 55000, 5, apr=36)]
+IGUALES = [deuda('a', 'Tarjeta A', 'card', 300000, 20000, 5, apr=36), deuda('b', 'Tarjeta B', 'card', 800000, 30000, 20, apr=36)]
+# (nombre, deudas, pagos, presupuesto, pestaña, pasos)
+P12_ESCENAS = [('dos deudas, lo de más', DOS_DEUDAS, [], 100000, 'debts', (0, 1)), ('dos deudas, solo los pagos', DOS_DEUDAS, [], 55000, 'debts', (0, 1)),
+               ('dos tarjetas iguales', IGUALES, [], 100000, 'debts', (0, 1)), ('una deuda', UNA_DEUDA, [], 80000, 'debts', (0, 1)),
+               ('tarrito con un pago', DOS_DEUDAS, [pago('p1', 'a', '2026-10-01', 50000, 0)], 100000, 'progress', (0,)),
+               ('tarrito vacío', DOS_DEUDAS, [], 100000, 'progress', (0,)),
+               ('tarrito con varios pagos', DOS_DEUDAS, [pago('p1', 'a', '2026-08-01', 50000, 0), pago('p2', 'a', '2026-09-01', 80000, 0), pago('p3', 'b', '2026-10-01', 120000, 0)], 100000, 'progress', (0,))]
+
+
+async def p12(nueva):
+    """Punto 12: el marco que ilumina deja aire debajo, en Deudas (paso que ilumina «Tu plan» y el paso 2) y en Progreso paso 1: a 320, 360 y 390 px ni el borde de
+    abajo ni el de arriba de la caja corta un renglón de texto. Se mide la caja del recorrido de verdad (#tourHole) contra los renglones de #view (rangos de cada texto)."""
+    R = {}
+    for W in (390, 360, 320):
+        for nombre, deudas, pagos, presu, tab_, pasos in P12_ESCENAS:
+            for i in pasos:
+                ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True, W=W, H=844)
+                await inyectar(pg, estado(deudas, payments=pagos, budget=presu))
+                await pg.evaluate(f"()=>{{tab='{tab_}';render();startTour('{tab_}',{i})}}"); await esperar(pg, 1500)
+                d = await pg.evaluate(CORTADOS); k = f'{W}_{nombre}_paso{i + 1}'
+                R[f'p12_{k}'] = d
+                R[f'ok_p12_{k}_sin_renglones_cortados'] = d is not None and d['cortados'] == []
+                R[f'errores_p12_{k}'] = errs; await ctx.close()
+    return R
+
+
+CASOS = [('p08', p08), ('p16', p16), ('p13', p13), ('p11', p11), ('p12', p12)]
 
 
 async def todo(nueva):
