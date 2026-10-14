@@ -41,7 +41,8 @@ casos.forEach(function (k) {
            renov: 50, versiones: k.versiones, despliegues: 2, dominio: 72, comPct: 5, comFijo: 250, iva: 13, fx: 500};
   out.push({anual: Modelo.personas("anual", s, 0, 100, 200000), mensual: Modelo.personas("mensual", s, 0, 100, 200000),
             unico1: Modelo.personas("unico1", s, 0, 100, 200000),
-            r1000: Modelo.resultadoMes("anual", 1000, s) * 12, r10000u: Modelo.resultadoMes("unico1", 10000, s) * 12});
+            r1000: Modelo.resultadoMes("anual", 1000, s) * 12, r10000u: Modelo.resultadoMes("unico1", 10000, s) * 12,
+            r5000s: Modelo.resultadoMes("unico", 5000, s) * 12});
 });
 console.log(JSON.stringify(out));
 """ % json.dumps(casos)
@@ -58,7 +59,8 @@ for k, o in zip(casos, out):
         MOD[anual] = (anual, k["pAnual"], "anual", 1)
     esper = {"anual": py_personas(anual, c, herr, v), "mensual": py_personas("Mensual ₡2.500", c, herr, v),
              "unico1": py_personas("Único ₡18.000", c, herr, v),
-             "r1000": py_result(anual, 1000, c, herr, v), "r10000u": py_result("Único ₡18.000", 10000, c, herr, v)}
+             "r1000": py_result(anual, 1000, c, herr, v), "r10000u": py_result("Único ₡18.000", 10000, c, herr, v),
+             "r5000s": p.ingreso_anio(MOD["Único ₡18.000"], 5000, c, 2, 0.5) - p.gasto_anual(p.infra_hi_generica(5000, v), herr)}
     for clave, e in esper.items():
         g = o[clave]
         ok = (g == e) if clave in ("anual", "mensual", "unico1") else abs(g - e) < 0.01
@@ -73,7 +75,7 @@ def netlify(cred):
         op.append(base if cred <= incl else base + pq * -(-(cred - incl) // pc))
     return min(op)
 def tienda_personas(pa, c, herr):
-    net = pa / 1.13 - 0.15 * pa
+    net = pa / 1.13 - 0.15 * (pa / 1.13)   # la tienda cobra sobre el precio sin IVA
     for n in range(100, 200001, 100):
         infra = netlify(2108 / 10000 * n + 15 * 2) + (5 if n >= 1000 else 0) + 15 / 12 + 99 / 12
         if n * c * net >= 12 * (infra + herr) * 500:
@@ -98,7 +100,7 @@ for k, g in zip(casos_t, out_t):
         malos += 1
         if malos <= 10:
             print(f"NO CALZA tienda {k}: página {g} · cuenta aparte {e}")
-total = len(casos) * 5 + len(casos_t)
+total = len(casos) * 6 + len(casos_t)
 if malos:
     print(f"FALLA: {malos} de {total} cifras no calzan."); sys.exit(1)
-print(f"PASA: {total} cifras calzan: {len(casos) * 5} con proyeccion-pro.py (beta web) y {len(casos_t)} con una cuenta aparte (app nativa).")
+print(f"PASA: {total} cifras calzan: {len(casos) * 6} con proyeccion-pro.py (beta web) y {len(casos_t)} con una cuenta aparte (app nativa).")

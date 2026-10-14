@@ -101,7 +101,7 @@ tbody tr:last-child td { border-bottom: 0; }
 /* Curva */
 .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
 .chart svg { width: 100%; height: auto; display: block; }
-.chart text { fill: var(--muted); font-family: var(--font-body); font-size: 15px; }
+.chart text { fill: var(--muted); font-family: var(--font-body); font-size: 13px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; color: var(--muted); }
 
 .notes { font-size: .9rem; color: var(--muted); display: grid; gap: 6px; }
@@ -117,7 +117,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
   <section class="answer" aria-live="polite">
     <div class="answer-main">
-      <div class="answer-label">Para quedar tablas con el anual</div>
+      <div class="answer-label" id="bigLabel">Para quedar tablas con el anual</div>
       <div class="answer-big" id="big">—</div>
       <div class="answer-sub" id="bigsub"></div>
     </div>
@@ -131,7 +131,7 @@ tbody tr:last-child td { border-bottom: 0; }
         <div class="field-top"><span style="font-weight:700" id="canalLbl">Dónde se cobra</span></div>
         <div class="presets" role="group" aria-labelledby="canalLbl">
           <button type="button" data-canal="tienda">App nativa (tienda)</button>
-          <button type="button" data-canal="pasarela">Beta web (pasarela)</button>
+          <button type="button" data-canal="pasarela">Versión web (pasarela)</button>
         </div>
         <div class="hint" id="canalHint"></div>
       </div>
@@ -166,12 +166,12 @@ tbody tr:last-child td { border-bottom: 0; }
         <summary>Más supuestos</summary>
         <div class="controls">
           <div class="row2">
-            <div class="field"><div class="field-top"><label for="pMensual">Precio mensual (₡)</label><input type="number" id="pMensual" inputmode="numeric" min="0" step="50"></div></div>
-            <div class="field"><div class="field-top"><label for="meses">Meses que paga, de media</label><input type="number" id="meses" inputmode="decimal" min="1" max="12" step="1"></div></div>
+            <div class="field"><div class="field-top"><label for="pMensual">Precio mensual (₡)</label><input type="number" id="pMensual" inputmode="numeric" min="0" step="50"></div><div class="hint">Supuesto: ₡1.950 hace que el anual de ₡14.000 valga 60 % de 12 meses, como en Zaldo.</div></div>
+            <div class="field"><div class="field-top"><label for="meses">Meses que paga, de media</label><input type="number" id="meses" inputmode="decimal" min="1" max="12" step="1"></div><div class="hint">Supuesto, sin medir. Si la tienda renueva sola, quizá sean más.</div></div>
           </div>
           <div class="row2">
             <div class="field"><div class="field-top"><label for="pUnico">Pago único (₡)</label><input type="number" id="pUnico" inputmode="numeric" min="0" step="500"></div></div>
-            <div class="field"><div class="field-top"><label for="renov">Gente que se queda cada año (%)</label><input type="number" id="renov" inputmode="decimal" min="0" max="100" step="5"></div></div>
+            <div class="field"><div class="field-top"><label for="renov">Gente que se queda cada año (%)</label><input type="number" id="renov" inputmode="decimal" min="0" max="100" step="5"></div><div class="hint">Supuesto, sin medir. Con renovación automática quizá sea más.</div></div>
           </div>
           <div class="row2">
             <div class="field" id="campoVersiones"><div class="field-top"><label for="versiones">Versiones nuevas al mes</label><input type="number" id="versiones" inputmode="numeric" min="0" step="1"></div><div class="hint">Medido: unas 12.</div></div>
@@ -219,7 +219,8 @@ tbody tr:last-child td { border-bottom: 0; }
       <li>Operación en la beta web: Netlify con las tarifas que estimó Diseño (sin confirmar); cada persona baja la app entera en cada versión nueva. Más Cloudflare (US$5 desde 1.000 personas) y el dominio.</li>
       <li>Operación en la app nativa: Netlify solo para el servidor (respaldo y avisos), Cloudflare, el dominio y la cuenta de desarrollador de Apple (US$99 al año; la de Google es un pago único de US$25 y no se cuenta). Comisión de la tienda de 15 % (suscripciones y desarrolladores chicos). Estos montos de Apple y Google son de memoria y no están comprobados.</li>
       <li>IVA: si la tienda lo cobra por vos o no, igual sale del precio. Falta el contador.</li>
-      <li>No cuenta renta, contador, abogado ni tu tiempo. Nada se cobra antes del abogado.</li>
+      <li>No cuenta renta, contador, abogado ni tu tiempo. Nada se cobra antes del abogado, y la beta no cobra.</li>
+      <li>Para la app nativa tampoco cuenta: lo que cueste construirla (una Mac, herramientas; la tecnología no está decidida), que las tiendas solo dejan elegir precios de una lista (quizá ₡14.000 no exista) y si la beta web sigue publicando en la misma cuenta de Netlify, que gastaría el plan gratis antes.</li>
     </ul>
   </section>
 </main>
@@ -250,12 +251,17 @@ var Modelo = (function () {
       cred = PETICIONES_POR_PERSONA * n + CRED_DEPLOY * s.despliegues;
       extra = APPLE_ANUAL / 12;
     } else {
-      // Beta como página web: cada persona baja la app entera en cada versión.
+      // Versión web: cada persona baja la app entera en cada versión.
       cred = PESO_POR_PERSONA_VERSION * n * s.versiones + PETICIONES_POR_PERSONA * n + CRED_DEPLOY * s.versiones;
     }
     return netlify(cred) + (n >= 1000 ? 5 : 0) + s.dominio / 12 + extra;
   }
-  function neto(precio, s) { return precio / (1 + s.iva / 100) - (s.comPct / 100 * precio + s.comFijo); }
+  function neto(precio, s) {
+    var sinIva = precio / (1 + s.iva / 100);
+    // La tienda cobra su parte sobre el precio sin impuestos (de memoria, sin comprobar); la pasarela, sobre el precio cobrado.
+    var base = s.canal === "tienda" ? sinIva : precio;
+    return sinIva - (s.comPct / 100 * base + s.comFijo);
+  }
   var MODELOS = [
     { id: "anual", nombre: "Anual" },
     { id: "mensual", nombre: "Mensual" },
@@ -319,8 +325,8 @@ if (typeof module !== "undefined") module.exports = Modelo;
     el("campoVersiones").hidden = s.canal !== "pasarela";
     el("campoDespliegues").hidden = s.canal !== "tienda";
     el("canalHint").textContent = s.canal === "tienda"
-      ? "App nativa: Apple o Google cobran, se quedan con su comisión y renuevan solos el mensual y el anual. Se suma la cuenta de Apple (US$99 al año)."
-      : "Beta como página web: cobra una pasarela tica y cada persona baja la app entera en cada versión nueva.";
+      ? "App nativa: cobran Apple o Google, se quedan con su comisión y renuevan solos el mensual y el anual. Se suma la cuenta de Apple. Comisión y cuenta de partida (15 %, US$99 al año) son de memoria, sin comprobar."
+      : "Si la app siguiera como página web: cobra una pasarela tica y cada persona baja la app entera en cada versión nueva. La beta no cobra.";
   }
   function leer(k, v) {
     var x = parseFloat(String(v).replace(",", "."));
@@ -354,6 +360,7 @@ if (typeof module !== "undefined") module.exports = Modelo;
     var tablas = {};
     mods.forEach(function (m) { tablas[m.id] = M.personas(m.id, s, s.meta); });
     var a = tablas.anual;
+    el("bigLabel").textContent = s.meta > 0 ? "Para ganar " + col(s.meta) + " al mes con el anual" : "Para quedar tablas con el anual";
     el("big").textContent = a === null ? "No alcanza" : f(a) + " personas";
     el("bigsub").textContent = a === null
       ? "Con estos números el anual nunca cubre los gastos: cada persona nueva cuesta más de lo que deja."
@@ -400,7 +407,9 @@ if (typeof module !== "undefined") module.exports = Modelo;
   }
 
   function dibujar(tablas) {
-    var M = Modelo, W = 480, H = 320, L = 74, R = 14, T = 14, B = 48;
+    var caja = el("curva").parentNode.clientWidth - 20;
+    var M = Modelo, W = Math.max(240, Math.min(720, caja || 480)), H = Math.round(W < 420 ? W * 0.85 : W * 0.55), L = 66, R = 14, T = 14, B = 48;
+    el("curva").setAttribute("viewBox", "0 0 " + W + " " + H);
     var lineas = ["anual", "mensual", "unico1", "unico"];
     var ref = [tablas.anual, tablas.mensual, s.usuarios].filter(function (x) { return x !== null; });
     var xmax = Math.max(1000, Math.min(200000, Math.ceil(Math.max.apply(null, ref) * 1.6 / 1000) * 1000));
@@ -421,12 +430,14 @@ if (typeof module !== "undefined") module.exports = Modelo;
     var py = paso(ymax - ymin);
     for (var v = Math.ceil(ymin / py) * py; v <= ymax; v += py) {
       svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)" stroke-width="1"/>';
-      svg += '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",") + " M" : f(v / 1000) + " mil") + '</text>';
+      svg += '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (v === 0 ? "0" : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",") + " M" : f(v / 1000) + " mil") + '</text>';
     }
     svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--ink)" stroke-width="1.5"/>';
     var px = paso(xmax);
+    if (W < 420) px *= 2;   // menos números en el eje en un teléfono, para que no se monten
     for (var x = 0; x <= xmax; x += px) {
-      svg += '<text x="' + X(x) + '" y="' + (H - B + 20) + '" text-anchor="middle">' + f(x) + '</text>';
+      var ancla = x === 0 ? "start" : (x + px > xmax ? "end" : "middle");
+      svg += '<text x="' + X(x) + '" y="' + (H - B + 20) + '" text-anchor="' + ancla + '">' + f(x) + '</text>';
     }
     svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">personas que usan la app</text>';
     lineas.forEach(function (id) {
@@ -444,5 +455,10 @@ if (typeof module !== "undefined") module.exports = Modelo;
 
   pintarCampos();
   calcular();
+  var anchoAntes = 0;
+  window.addEventListener("resize", function () {
+    var w = el("curva").parentNode.clientWidth;
+    if (w !== anchoAntes) { anchoAntes = w; calcular(); }
+  });
 })();
 </script>
