@@ -1,8 +1,0 @@
-q-montos : OK
-q-montos --romper: OK
-q-pf6-mate : OK
-q-pf6-mate --romper: OK
-q-desbordes : OK
-q-desbordes --romper: OK
-q-alto : OK
-q-alto --romper: OK

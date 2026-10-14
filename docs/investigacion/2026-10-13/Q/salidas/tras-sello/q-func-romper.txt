@@ -2,9 +2,12 @@ VISTA FALLAR pf1c-fila-solo-en-tu-plata: la fila de Tu plata (sin el PRO: la eti
 VISTA FALLAR q4-pro-una-sola-vez-en-la-fila: sin el PRO la fila tiene que decir «PRO» una sola vez (la etiqueta): {'v': True, 'pro': 2, 't': 'PROAnotá lo que gastás›PRO'}
 VISTA FALLAR pf1c-ajustes-sin-fila: Ajustes tiene que abrir sin ninguna fila del PRO: [('aj-2', 'sin', 1, True), ('aj-2', 'pro', 1, True), ('aj-1', 'sin', 1, True), ('aj-1', 'pro', 1, True)]
 VISTA FALLAR pf1c-flechita-347-a-390: la flechita de la fila no termina donde las de las cajitas (W−43; a 390, 347): [(320, [300, 277, 320]), (347, [327, 304, 347]), (360, [340, 317, 360]), (375, [355, 332, 375]), (390, [370, 347, 390])]
-VISTA FALLAR sello-etiqueta-en-la-fila-44: la etiqueta de la fila: [('light', 'es', [('tamaño', 40, 44)]), ('light', 'en', [('tamaño', 40, 44)]), ('dark', 'es', [('tamaño', 40, 44)]), ('dark', 'en', [('tamaño', 40, 44)])]
+VISTA FALLAR sello-etiqueta-en-la-fila-44: la etiqueta de la fila (sin el PRO; a 390, 360 y 320): [(390, 'light', 'es', [('tamaño', 40, 44)]), (390, 'light', 'en', [('tamaño', 40, 44)]), (390, 'dark', 'es', [('tamaño', 40, 44)]), (390, 'dark', 'en', [('tamaño', 40, 44)]), (360, 'light', 'es', [('tamaño
+VISTA FALLAR sello-etiqueta-en-la-fila-con-el-pro-prendido: la etiqueta de la fila con el PRO prendido (el texto «Presupuesto PRO · Activo» ya dice PRO, la etiqueta va aria-hidden): [(390, 'light', 'no hay etiqueta'), (390, 'dark', 'no hay etiqueta'), (320, 'light', 'no hay etiqueta'), (320, 'dark', 'no hay etiqueta')]
 VISTA FALLAR sello-etiqueta-en-la-hoja-72: la etiqueta de la hoja: [('light', 'es', 'sin', ['no está centrada arriba del título']), ('light', 'es', 'pro', ['no está centrada arriba del título']), ('light', 'en', 'sin', ['no está centrada arriba del título']), ('light', 'en', 'pro', ['no está centrada a
 VISTA FALLAR sello-etiqueta-se-lee-en-pixeles: la etiqueta a 2x no se ve como «PRO» en tinta sobre albaricoque: [('light', (88, 90), 'tinta de la letra 0.01', 'albaricoque 0.65'), ('dark', (88, 90), 'tinta de la letra 0.01', 'albaricoque 0.65')]
+VISTA FALLAR sello-etiqueta-de-la-hoja-se-lee-en-pixeles: la etiqueta de la hoja a 2x no se ve como «PRO» en tinta sobre albaricoque: [('light', (144, 146), 'tinta de la letra 0.00', 'albaricoque 0.00'), ('dark', (144, 146), 'tinta de la letra 0.15', 'albaricoque 0.00')]
+VISTA FALLAR q4-pro-de-la-derecha-tampoco-por-css: ningún «PRO» puesto con CSS (::before o ::after) en la fila: ['"PRO "|none']
 VISTA FALLAR sello-solo-dos-lugares-y-un-solo-codigo: el sello sale donde no toca [('today', 1)]; en el código 2 cajas, 2 dentro de pfSeal (tienen que ser 2 y 2: un solo lugar)
 VISTA FALLAR pf1c-hoja-botones-misma-altura-320: los dos botones de la hoja del PRO miden distinto a 320: [('light', 'es', [76, 52]), ('light', 'en', [76, 52]), ('dark', 'es', [76, 52]), ('dark', 'en', [76, 52])]
 VISTA FALLAR pf1c-hoja-dos-botones-iguales: los dos botones no son iguales o uno viene marcado: [[166, 52, '800', '17px', 'rgb(48, 77, 181)', 'rgb(219, 229, 241)', 'rgba(0, 0, 0, 0)', 'btn soft', None], [166, 52, '600', '17px', 'rgb(48, 77, 181)', 'rgb(219, 229, 241)', 'rgba(0, 0, 0, 0)', 'btn soft', No
@@ -13,11 +16,11 @@ VISTA FALLAR pf1c-ahora-no: «Ahora no»: {'o': True, 'on': False}
 VISTA FALLAR pf1c-puerta-11b-abre-la-misma-hoja: la puerta de «Lo básico» no abre la misma hoja: 'Presupuesto PRO Anotá lo que gastás y mirá cuánto te queda por semana. Tu mes en barras, grupo por grupo. Si te pagan por quincena, lo de cada una. Precio en colones: por definir Ver el PRO Ahora no'
 VISTA FALLAR pf1c-la-o-sin-nada: sin clase en <body> sale la entrada: Tu plata True, Ajustes False
 VISTA FALLAR pf2-sin-gasto-de-hoy: sigue «Gasto de hoy» o falta «Pegar lo del banco»: {'amt': True, 'txt': True, 'paste': False}
-VISTA FALLAR src-pegado: lo pegado no guarda de dónde vino (o lo pierde al cambiarle el grupo): {'id': 'eh2fxw4', 'd': '2026-10-05', 'a': 6450, 'g': 'b', 'k': 'com', 'm': 'SUPER EL EJEMPLO'} · {'id': 't428qiz', 'd': '2026-10-05', 'a': 3200, 'g': 'b', 'k': 'com', 'm': 'SODA LA PRUEBA'}
+VISTA FALLAR src-pegado: lo pegado no guarda de dónde vino (o lo pierde al cambiarle el grupo): {'id': 'pg0xn70', 'd': '2026-10-05', 'a': 6450, 'g': 'b', 'k': 'com', 'm': 'SUPER EL EJEMPLO'} · {'id': 'dxnom7z', 'd': '2026-10-05', 'a': 3200, 'g': 'b', 'k': 'com', 'm': 'SODA LA PRUEBA'}
 VISTA FALLAR src-ejemplo: el ejemplo del PRO: [['SUPER EL EJEMPLO', None], ['SODA LA PRUEBA', None], ['TIENDA INVENTADA', None]]
 VISTA FALLAR src-ejemplo-no-se-ve: «ejemplo» (el src de los gastos) se ve en Tu plata: ' › marchamo diciembre ₡210,000 ₡17,500 al mes › regalos de diciembre diciembre ₡120,000 ₡10,000 al mes › + agregar un gasto del año pro presupuesto pro activo › ¿cómo funciona esta pantalla? › ejemplo'
 VISTA FALLAR src-sobrevive-al-respaldo: después de restaurar el respaldo los gastos no son los mismos:
-[{"id":"en3jo1m","d":"2026-10-01","a":35000,"g":"b","m":"SUPER EL EJEMPLO","k":"com","src":"ejemplo"},{"id":"m82xrxl","d":"2026-10-03","a":8000,"g":"q","m":"SODA LA PRUEBA","k":"gus","src":"ejemplo
+[{"id":"72is7n4","d":"2026-10-01","a":35000,"g":"b","m":"SUPER EL EJEMPLO","k":"com","src":"ejemplo"},{"id":"4nuxs2o","d":"2026-10-03","a":8000,"g":"q","m":"SODA LA PRUEBA","k":"gus","src":"ejemplo
 VISTA FALLAR src-no-sale-en-el-respaldo-cifrado: lo gastado viajaría en el respaldo cifrado: {'k': True, 's': True, 'j': True}
 VISTA FALLAR src-no-sobrevive-a-borrar-todo-ni-a-otro-ejemplo: «Borrar todo» dejó 1 gastos del PRO
 VISTA FALLAR pf2a-cuenta-de-una: grupos (el último de ese comercio, marcado): ['Comida', 'Pasajes o gasolina', 'Recibos', 'Gustitos']
@@ -49,5 +52,5 @@ VISTA FALLAR h1-sin-pro-la-hoja-no-trae-la-quincena: sin el PRO la hoja del ingr
 VISTA FALLAR recorrido-de-hoy-y-de-tu-plata-siguen-andando: el recorrido: [('today', 'pasos', 12, 'tourI', 0), ('savings', 'pasos', 12, 'tourI', 0)]
 VISTA FALLAR diccionario-paridad-es-en: diccionario: {'ne': 1113, 'nn': 1112, 'solo': ['pf_tag'], 'mal': [], 'vacias': ['pf_tag'], 'pf': 32, 'ing': 10}
 VISTA FALLAR codigo-sin-lookbehind-webp-colores-ni-tokens-nuevos: hay colores escritos a mano en el CSS de PF/Q
-romper: True | comprobaciones: 50 | con falla: 50 | errores de consola: ['Q 390/light: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 390/light: Invalid regular expression: missing /', 'Q 390/light: small is not defined']
+romper: True | comprobaciones: 53 | con falla: 53 | errores de consola: ['Q 390/light: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 390/light: Invalid regular expression: missing /', 'Q 390/light: small is not defined']
 OK

@@ -3,8 +3,11 @@ OK    q4-pro-una-sola-vez-en-la-fila
 OK    pf1c-ajustes-sin-fila
 OK    pf1c-flechita-347-a-390
 OK    sello-etiqueta-en-la-fila-44
+OK    sello-etiqueta-en-la-fila-con-el-pro-prendido
 OK    sello-etiqueta-en-la-hoja-72
 OK    sello-etiqueta-se-lee-en-pixeles
+OK    sello-etiqueta-de-la-hoja-se-lee-en-pixeles
+OK    q4-pro-de-la-derecha-tampoco-por-css
 OK    sello-solo-dos-lugares-y-un-solo-codigo
 OK    pf1c-hoja-botones-misma-altura-320
 OK    pf1c-hoja-dos-botones-iguales
@@ -48,5 +51,5 @@ OK    h1-sin-pro-la-hoja-no-trae-la-quincena
 OK    recorrido-de-hoy-y-de-tu-plata-siguen-andando
 OK    diccionario-paridad-es-en
 OK    codigo-sin-lookbehind-webp-colores-ni-tokens-nuevos
-romper: False | comprobaciones: 50 | con falla: 0 | errores de consola: ninguno
+romper: False | comprobaciones: 53 | con falla: 0 | errores de consola: ninguno
 OK

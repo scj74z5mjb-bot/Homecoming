@@ -89,6 +89,6 @@ OK    dark con «?q=fila» en la dirección: la fila de entrada y el botón marc
 OK    en un marco con sandbox (allow-same-origin): carga y la barra funciona 
 OK    en el marco: «Ejemplo que no alcanza» carga el ejemplo 
 OK    pesa menos de 16 MB (index.html + stk + icons) 
-   peso {'index.html': 5615211, 'stk': 673516, 'icons': 38713} total 6327440 bytes = 6.03 MiB
+   peso {'index.html': 5615397, 'stk': 673516, 'icons': 38713} total 6327626 bytes = 6.03 MiB
 
 TOTAL 91 comprobaciones, 91 pasan, 0 fallan

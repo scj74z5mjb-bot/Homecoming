@@ -1,0 +1,5 @@
+Salidas de las medidas de la maqueta Q sobre la versión con la etiqueta «PRO» después de la revisión 4 (14 oct, ~05:20 UTC).
+Q medida: 01c36a42 sin WEBP / 1e4b961e con WEBP (armada desde cero con guiones/preparar_base.sh); página publicable maq-Q-pub/index.html: 8f976399.
+q-func: 53 de 53 pasan y 53 de 53 fallan con --romper. Los seis sabotajes de la revisión 4 que ninguna medida atrapaba (s06 «PRO» por CSS, s08 etiqueta en Ajustes sin el PRO, s10 etiqueta de 30 px solo a 320, s11 sin aro, s12 hoja con opacidad .15, s15 esquinas rectas) y uno nuevo (aria-hidden puesto en la etiqueta de la fila sin el PRO) se corrieron aparte contra copias de q-func (las copias no se guardan) y todos fallaron. El séptimo, la etiqueta quitada de la fila con el PRO prendido (s14), es el sabotaje propio de la medida nueva y sale en q-func-romper.txt.
+probar_Q.txt: 91 de 91. probar_Q-romper.txt: la página con la etiqueta de la hoja cambiada a «XX» (PUB=otra carpeta); falla en las dos comprobaciones de la hoja del PRO.
+Solo Chromium: no comprobado en iPhone, Safari de iOS, WebKit ni visor de claude.ai.
