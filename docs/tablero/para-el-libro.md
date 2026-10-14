@@ -288,4 +288,4 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 ## 14 oct 2026, 5:44 p. m. CR (23:44Z) · La beta se termina el 30 de octubre o antes (chat del project)
 - Wilmer (23:44:36Z, chat del project; lo pasó la directora a Tablero): «ok por costos, si quiero y vamos a promptear bien fuerte para terminar antes o el 30»
 - Queda decidido: la meta pasa a ser terminar la beta el **30 de octubre o antes**, por costos. Reemplaza la meta blanda del 31 oct «si hay que moverla, todo bien» (12 oct) y el «a seguir sin pensar tanto en esa fecha» (14 oct, 04:43Z).
-- Con el ritmo medido por App (`cuenta-de-la-fecha.md`) no se llega sin sacar versiones. Tablero propone qué se recorta en `docs/tablero/llegar-al-30.md`; espera la letra de Wilmer. Nada sale del alcance sin su sí.
+- Wilmer (23:44:48Z): «Solo para que lo sepas». Es información: no pidió un plan de recortes y no se arma. El alcance no cambia. (La cuenta de App, `cuenta-de-la-fecha.md`, decía que al ritmo medido no se llega al 31 sin recortar; queda como dato.)
