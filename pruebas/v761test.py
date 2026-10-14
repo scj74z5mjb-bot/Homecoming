@@ -67,7 +67,48 @@ async def p08(nueva):
     return R
 
 
-CASOS = [('p08', p08)]
+# ---------------------------------------------------------------- p16 · N58-5: «36%» sin espacio en las seis claves del paso 4
+SEIS = ['wz4_why_aval', 'wz4_why_aval_tiny', 'wz4_why_aval_costs', 'wz4_why_aval_onb', 'wz4_why_aval_tiny_onb', 'wz4_why_aval_costs_onb']
+TRECE = sorted(['demo_cards_b', 'demo_house_b', 'demo_cuotas_b', 'ob_reveal_hint', 'tip05', 'tip23', 'st_rate_b', 'apr_note', 'wz_rate_unknown_h',
+                'pay_int_est_card', 'pay_int_est_loan', 'pay_int_est_guess', 'pay_int_est_assumed'])
+CLARA = [deuda('c', 'Tarjeta Chica', 'card', 300000, 15000, 5, apr=10), deuda('a', 'Tarjeta A', 'card', 2000000, 70000, 10, apr=40),
+         deuda('b', 'Préstamo B', 'loan', 2400000, 80000, 20, apr=20)]
+ESP_ANTES_PCT = r"[0-9}\)]([ \u00a0\u202f])%"
+
+
+async def p16(nueva):
+    """Punto 16: el paso 4 en español escribe «({apr}% al año)», sin espacio (común ni U+00A0) antes de «%»; los otros 13 textos con espacio no se tocan;
+    el inglés no cambia. Se lee el paso 4 de verdad (aval y casi igual, tasa de arriba clara) y, para «aun así» y «de las que anotaste», que el motor
+    no arma con deudas normales, las seis claves por el diccionario y por wizWhy."""
+    R = {}
+    ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True, locale='es-CR')
+    for nom, bud in (('aval', 200000), ('tiny', 4000000)):
+        ok, t4 = await paso4_avalancha(pg, CLARA, bud, 'es'); R[f'p16_es_pantalla_{nom}'] = t4
+        R[f'ok_p16_es_pantalla_{nom}_llego_y_dice_la_tasa'] = ok and 'Es la que cobra más intereses (40% al año).' in t4
+        R[f'ok_p16_es_pantalla_{nom}_sin_espacio_antes_de_pct'] = not re.search(ESP_ANTES_PCT, await pg.evaluate("()=>document.querySelector('.wiz').innerText"))
+    d = await pg.evaluate("""([seis,re_])=>{const r=new RegExp(re_),o={};for(const k of seis){const v=I18N.es[k];o[k]=[v,r.test(v)]}
+      const otros=Object.keys(I18N.es).filter(k=>typeof I18N.es[k]==='string'&&r.test(I18N.es[k])&&!seis.includes(k)).sort();
+      const en=seis.map(k=>I18N.en[k]);return {o,otros,en}}""", [SEIS, ESP_ANTES_PCT])
+    for k in SEIS:
+        R[f'ok_p16_es_{k}_sin_espacio'] = d['o'][k][1] is False and '{apr}% al año' in d['o'][k][0]
+    R['p16_otros_con_espacio'] = d['otros']
+    R['ok_p16_los_otros_13_no_se_tocan'] = len(d['otros']) == 13 and d['otros'] == TRECE
+    R['ok_control_p16_en_sigue_igual'] = all('{apr}% a year' in v for v in d['en'])
+    # lo que dice wizWhy con la tasa de arriba clara, sin y con «de las que anotaste», en las tres frases
+    for onb in (False, True):
+        for nom, dif, dh in (('aval', 5000, 5), ('tiny', 10, 0), ('costs', -5000, -1)):
+            s_ = limpio(await pg.evaluate("""([onb,dif,dh])=>{const W=wizAll(),me=W[1],A=simulate(W,wiz.budget,'avalanche');return wizWhy('avalanche',me,A,dif,dh,false,null,null,false,false,false,false,false,onb)}""", [onb, dif, dh]))
+            R[f'p16_wizwhy_{nom}_onb{int(onb)}'] = s_
+            R[f'ok_p16_wizwhy_{nom}_onb{int(onb)}'] = '(40% al año)' in s_ and not re.search(ESP_ANTES_PCT, s_)
+    R['errores_p16_es'] = errs; await ctx.close()
+    ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True, locale='en-US')
+    ok, t4 = await paso4_avalancha(pg, CLARA, 200000, 'en'); R['p16_en_pantalla'] = t4
+    R['ok_control_p16_en_pantalla'] = ok and 'It charges the most interest (40% a year).' in t4
+    R['errores_p16_en'] = errs; await ctx.close()
+    return R
+
+
+CASOS = [('p08', p08), ('p16', p16)]
 
 
 async def todo(nueva):
