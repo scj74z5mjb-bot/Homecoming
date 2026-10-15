@@ -298,3 +298,8 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 ## 14 oct 2026, 6:02 p. m. CR (15 oct, 00:02Z) · El PRO se queda en la beta (chat del project)
 - Wilmer (00:02:53Z, chat del project; lo pasó la directora), sobre la fila 3 de `llegar-al-30.md`: «el pro incluye el presupuesto? es que si quiero que puedan verlo, o sea es algo que si me atrae para terminar de shippear el beta pero no sé si lo ponemos con agentes para que cada uno de ellos puedan dividirse la carga y así unir todo? eso podría ser la pomada canaria»
 - Queda decidido: **el PRO (el presupuesto) se queda en la beta**; la fila 3 no sale. Sigue BETA-PRO «Entra». Pregunta abierta: si construirlo en paralelo con varios agentes; Tablero le contesta con números en el hilo.
+
+## 14 oct 2026, 6:08 p. m. CR (15 oct, 00:08Z) · El PRO va en fila, en una sola versión (hilo de Tablero)
+- Tablero recomendó (00:05Z): no repartir el PRO entre agentes en paralelo (ahorra un día como mucho y gasta el doble de uso esos días); que entre en fila y en una sola versión, con lo que la gente necesita ver (anotar un gasto y ver cuánto te queda), sobre el borrador `app/presupuesto.html` y su prueba de matemática. Fecha estimada: alrededor del 28 oct.
+- Wilmer (00:08:58Z): «ok sigamos entonces y veámos como nos da»
+- Queda decidido: **el PRO entra en fila y en una sola versión**, sin construcción en paralelo. Las demás filas de `llegar-al-30.md` (4 ingreso sin día fijo, 5 dólares, 6 y 7 juntar con Tu mes, 8 bienvenida viva) siguen sin su letra: no se aplican.
