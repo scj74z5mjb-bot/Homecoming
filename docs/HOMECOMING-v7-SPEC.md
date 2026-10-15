@@ -636,7 +636,7 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
   - **26 «DICIEMBRE»:** el tamal con la hoja en índigo.
   - **09 a 12, el colchón:** la forma del 09 (insignia redonda con ocho ondas), no la píldora. Las demás formas, como el prompt.
   - Lo demás de esta sección no cambia: la lógica de cada logro, la rotación, la caída, la sombra y el orden de `ACH`. No hay texto nuevo en la app.
-  - **Peso (medido al integrar, 15 oct):** `index.html` pasa de 5,526,266 a 5,948,323 bytes (+422 KB; con gzip, de 3,833,118 a 4,152,471, +319 KB). Diseño había estimado unos 241 KB: no contaba que la imagen va en base64 dentro del archivo (un tercio más). Las 18 copias de 960 px suman unos 1,5 MB en `app/stk/`, fuera de `index.html`, y se bajan solo al tocar un sticker. Entra en la decisión de peso pendiente (6c). Al integrar se sube el caché (regla 3), salvo que entren en una versión que todavía no se ha publicado y ya tiene su caché propio.
+  - **Peso (medido al integrar, 15 oct):** `index.html` pasa de 5,526,266 a 5,948,323 bytes (+422 KB; con gzip, de 3,833,118 a 4,152,471, +319 KB). Diseño había estimado unos 241 KB: no contaba que la imagen va en base64 dentro del archivo (un tercio más). Las 18 copias de 960 px suman unos 1,1 MB en `app/stk/`, fuera de `index.html`, y se bajan solo al tocar un sticker. Entra en la decisión de peso pendiente (6c). Al integrar se sube el caché (regla 3), salvo que entren en una versión que todavía no se ha publicado y ya tiene su caché propio.
   - **Para las pruebas con personas:** la media luna del 20 puede leerse como «medio mes» (nota de Diseño).
 
 ## 6j. Respaldo automático y otros teléfonos, cifrado de punta a punta (opción B, aprobada por Wilmer el 2026-09-29; v7.37)
