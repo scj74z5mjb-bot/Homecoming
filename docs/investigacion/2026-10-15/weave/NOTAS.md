@@ -1,0 +1,70 @@
+# Imágenes de Weave del 15 oct (Nano Banana 2.1, 2K, 5 créditos cada una)
+
+Pedido: Wilmer eligió «Todo en fila» en la tarjeta del hilo de Diseño (14:44:24Z) y dio permiso de subir las referencias (17:48Z, «Subilas a weave tienes mi permiso»). Salidas en `/mnt/project-files/diseno/weave-15oct/` (hoja: `hoja-15oct.jpg`). Pruebas: nada de esto entra a la app sin spec y su visto bueno. El verde se quita con `recortar_verde.py` (código que integra, no dibuja). 15 y 16 esperan el reemplazo del reloj de arena.
+
+## Luces de noche de la bienvenida → `noche-luces-nano.png` (base: `weave-prueba/casa-vacia-noche-nano.png`)
+Corrida 2026-10-15T14:45:33.010Z.
+
+```
+Edit the connected night illustration with exactly one change: make the lights brighter, as if someone just switched more lamps on inside. Keep everything else identical in drawing, colours, line weight, positions and framing, with no re-rendering, smoothing or softening of untouched areas.
+
+The change, only inside the lit openings and right around them:
+- The upstairs window of the left house, the two barred windows of our apricot house and the open front doorway glow a brighter, warmer apricot and cream light behind their bars. The bars, the scroll ornaments and the window frames stay exactly as they are, dark and crisp, in front of the light.
+- Around each of those four lit openings, a soft warm halo of light spills a little onto the wall next to it, drawn as one flat, slightly lighter shape of the wall colour (no gradient airbrush, no bloom over the lines).
+- The patch of light on the steps and the sidewalk in front of the door becomes a bit brighter, same shape.
+- The small stars in the sky become slightly brighter and a little larger, each one still a tiny flat cream dot or four-point sparkle in the same place. Same number of stars.
+
+Do not change the sky colour, the moon, the roofs, the poles, the cables, the bicycle, the neighbours, the plants, the street, the puddle or anything else. No new objects, no people, no animals. No text, letters, numbers or logos.
+```
+
+## Ventana con luna (A4) → `ventana-luna-nano-verde.png` / recortada `ventana-luna-nano.png` (adjuntos: sunrise-night, sunrise-day)
+Corrida 2026-10-15T17:50:29.543Z.
+
+```
+Edit Image 1, a flat illustration of an open window at night (Image 2 is the same drawing by day, for reference only). Keep the drawing exactly the same: same framing and 4:3 landscape proportion, same window frame, open shutters, indigo curtain, mountains, trees, lake, sill and cup, same flat style with cream outlines and the same colours. No re-rendering or smoothing of untouched areas.
+
+Change only this:
+1. Replace the sun and all its rays with a full moon, without rays, in the same place as the sun: slightly right of centre, peeking over the mountains exactly like the sun does. The same size as the sun disc and the same cream colour, flat, with one clean cream outline.
+2. Add four or five small, simple cream stars near the moon, roughly at the height where the sun rays are now. They must not touch the moon or the mountains.
+3. In the lake, the reflection becomes the moon's reflection, in the same place as the sun's reflection, the same short cream horizontal strokes.
+
+Background: everything outside the window (the area that is transparent in the attached images) becomes one flat solid green #00FF00, edge to edge, only for cutting out. No shadow on that green and no green anywhere inside the drawing. No text, letters, numbers or logos.
+```
+
+## Sticker 09 PRIMER AHORRO → `stk-09-nano-verde.png` / recortado `stk-09.png` (adjuntos: stk-01…08, formas-seis-stickers, piggy-day)
+Corrida 2026-10-15T17:51:32.124Z.
+
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 09" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing.
+
+THIS STICKER, No. 09:
+- Shape: a hand-drawn rounded scalloped badge (a circle with eight soft, wide bumps around its edge), nearly as tall as it is wide.
+- Sticker colour: light blue #DBE5F1. Text colour: ink #252B3A.
+- Text at the top, in two short lines, spelled exactly with no extra characters: "PRIMER" on the first line and "AHORRO" on the second line.
+- Object in the middle: a small round glass jar with a wide indigo #304DB5 lid, seen from the front, with three plain apricot #F2A97E coins inside resting at the bottom. The coins are plain discs with a simple rim, no symbols, no numbers, no letters on them. The glass is shown with a few white highlight strokes, flat, no gradient.
+- Wear: "lifted": the bottom-right corner of the sticker is slightly peeled up, showing the white paper backing, with a small soft shadow under the fold, like the peeled corner of sticker No. 06 (Image 6).
+- Bottom: "homecoming" and below it "No. 09".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No other words, no emoji, no fruit, no faces, no ₡ or ¢ symbols.
+
+FORMAT: square image, one sticker centred, filling about 80% of the image, with clear empty space on all four sides, never cropped. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green except the tiny one under the peeled corner, and no green inside the sticker.
+```
+
+## Sticker 13 PLATA EXTRA → `stk-13-nano-verde.png` / recortado `stk-13.png` (mismos adjuntos)
+Corrida 2026-10-15T17:51:52.863Z.
+
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 13" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing.
+
+THIS STICKER, No. 13:
+- Shape: a hand-drawn soft blob (an organic rounded shape with gentle bulges, like a pebble), nearly as tall as it is wide.
+- Sticker colour: indigo #304DB5. Text colour: off-white #F6F1E7.
+- Text at the top, in two short lines, spelled exactly with no extra characters: "PLATA" on the first line and "EXTRA" on the second line.
+- Object in the middle: one plain apricot #F2A97E coin floating down under a small round parachute. The parachute canopy is off-white #F6F1E7 and light blue #DBE5F1 in alternating panels, with thin ink strings tied to the coin. The coin is a plain disc with a simple rim, no symbols, no numbers, no letters on it. Two or three short off-white motion lines above the canopy show it is gently coming down.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 13", both off-white.
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No other words, no emoji, no fruit, no faces, no ₡ or ¢ symbols.
+
+FORMAT: square image, one sticker centred, filling about 80% of the image, with clear empty space on all four sides, never cropped. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
