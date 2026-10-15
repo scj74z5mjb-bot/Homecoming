@@ -771,8 +771,10 @@ JS_ENTRADA = """(()=>{window.__bz={fr:[],t0:performance.now()};
  const st=()=>E().filter(e=>getComputedStyle(e).display!=='none').map(e=>{const c=getComputedStyle(e);return {k:e.className||e.tagName,o:c.opacity,t:c.transform,f:c.filter}});
  const cam=()=>{const c=document.querySelector('#view .bz-camara'),p=document.querySelector('#view .bz-perro');return {c:getComputedStyle(c).animationName,x:new DOMMatrix(getComputedStyle(c).transform).m41,p:getComputedStyle(p).animationName}};
  const mo=new MutationObserver(()=>{const s=document.querySelector('#view .onb-barrio');if(!s)return;
-  if(s.classList.contains('bz-listo')&&!__bz.t){__bz.t=performance.now();__bz.dec=[...s.querySelectorAll('.bz-escena img')].map(i=>i.complete&&i.naturalWidth>0);__bz.entra=s.classList.contains('bz-entra');
-   setTimeout(()=>{__bz.s150=st()},150);setTimeout(()=>{__bz.c1000=cam()},1000);setTimeout(()=>{__bz.s1380=st()},1380);setTimeout(()=>{__bz.s1600=st();__bz.c1600=cam()},1600);}
+  if(!__bz.ta)__bz.ta=performance.now(); /* revisión 8 (2): el texto entra desde que se arma la bienvenida y la escena desde que sus capas están: lo «casi quieto» se mira justo antes de que se quiten las animaciones (máx(llegada + 1,38 s, escena + 0,58 s)) y lo final después (máx(llegada + 1,6 s, escena + 0,8 s)) */
+  if(s.classList.contains('bz-listo')&&!__bz.t){const n=performance.now();__bz.t=n;__bz.dec=[...s.querySelectorAll('.bz-escena img')].map(i=>i.complete&&i.naturalWidth>0);__bz.entra=s.classList.contains('bz-entra');
+   const casi=Math.max(__bz.ta+1380,n+580)-n,fin=Math.max(__bz.ta+1600,n+800)-n;__bz.casi=casi;__bz.fin=fin;
+   setTimeout(()=>{__bz.s150=st()},150);setTimeout(()=>{__bz.c1000=cam()},500);setTimeout(()=>{__bz.s1380=st()},casi);setTimeout(()=>{__bz.s1600=st();__bz.c1600=cam()},fin);}
   if(s.classList.contains('bz-fin')&&!__bz.tf)__bz.tf=performance.now();});
  mo.observe(document,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
  let last=performance.now();const f=n=>{__bz.fr.push([n,n-last]);last=n;if(n-__bz.t0<6000)requestAnimationFrame(f)};requestAnimationFrame(f);})();"""
@@ -791,9 +793,9 @@ def servidor_lento():
     return f'http://127.0.0.1:{_SRV.server_address[1]}/'
 VACT = {}
 VENT = [VS("Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(listo);", "listo();", '[sin-decodificar]'),
-        V('.bz-entra.bz-listo .bz-texto button{animation-duration:2.4s!important}', '[estado-final]'), V('.bz-entra.bz-listo .bz-texto h1{animation-name:bzQueda!important}@keyframes bzQueda{from{opacity:0}to{opacity:.6}}', '[estado-final]'),
-        VS("entra?1450:0", "entra?2600:0", '[tarda]'), VS(".bz-fin .bz-camara{animation:", ".bz-camara{animation:", '[camara-antes]'),
-        V('.bz-entra.bz-listo .bz-texto>*,.bz-entra.bz-listo .bz-cuadro{animation:none!important}', '[sin-entrada]')]
+        V('.bz-entra .bz-texto button{animation-duration:2.4s!important}', '[estado-final]'), V('.bz-entra .bz-texto h1{animation-name:bzQueda!important}@keyframes bzQueda{from{opacity:0}to{opacity:.6}}', '[estado-final]'),
+        VS("entra?Math.max(650,1450-(performance.now()-t0))", "entra?Math.max(1800,1450-(performance.now()-t0))", '[tarda]'), VS(".bz-fin .bz-camara{animation:", ".bz-camara{animation:", '[camara-antes]'),
+        V('.bz-entra .bz-texto>*,.bz-entra .bz-cuadro{animation:none!important}', '[sin-entrada]')]
 BZ_CUADROS = {}
 @ck('bienvenida-barrio-entrada', 'pro', multi=True, var=VENT)
 async def _(b, o):
@@ -805,12 +807,12 @@ async def _(b, o):
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda x: errs.append(x.text) if x.type == 'error' and '/api/sync' not in x.text and '404' not in x.text else None)
         if ROMPER and VACT.get('css'): await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent=%s;document.head.appendChild(st)})" % json.dumps(VACT['css']))
         await pg.goto(servidor_lento() + arch); await esp(pg, 5200)
-        r = await ev(pg, "(()=>({t:__bz.t-__bz.t0,tf:__bz.tf?__bz.tf-__bz.t:null,dec:__bz.dec,entra:__bz.entra,s150:__bz.s150,s1380:__bz.s1380,s1600:__bz.s1600,c1000:__bz.c1000,c1600:__bz.c1600,fr:__bz.fr.filter(x=>x[0]>=__bz.t&&x[0]<=__bz.t+1600).map(x=>x[1])}))()")
+        r = await ev(pg, "(()=>({fin:__bz.fin||0,t:__bz.t-__bz.t0,tf:__bz.tf?__bz.tf-__bz.t:null,dec:__bz.dec,entra:__bz.entra,s150:__bz.s150,s1380:__bz.s1380,s1600:__bz.s1600,c1000:__bz.c1000,c1600:__bz.c1600,fr:__bz.fr.filter(x=>x[0]>=__bz.t&&x[0]<=__bz.t+1600).map(x=>x[1])}))()")
         m = []; k = (tema, W, H)
         if not r['dec'] or not all(r['dec']): m.append(('[sin-decodificar] la escena arrancó antes de que las capas estuvieran cargadas', r['dec']))
         if not r['entra'] or not r['s150'] or all(x['o'] == '1' for x in r['s150']): m.append(('[sin-entrada] no hubo entrada (a los 0,15 s todo estaba ya visible)', r['entra'], r['s150']))
-        if r['tf'] is None or r['tf'] > 1600: m.append(('[tarda] la entrada tiene que terminar en 1,6 s o menos (cuando arranca la cámara)', r['tf']))
-        if not r['c1000'] or r['c1000']['c'] != 'none' or r['c1000']['p'] != 'none' or abs(r['c1000']['x']) > .01: m.append(('[camara-antes] la cámara y el perro arrancan cuando termina la entrada, no antes', r['c1000']))
+        if r['tf'] is None or r['tf'] > max(1600, r['fin']): m.append(('[tarda] la entrada tiene que terminar en 1,6 s o menos (cuando arranca la cámara)', r['tf']))
+        if not r['c1000'] or r['c1000']['c'] != 'none' or r['c1000']['p'] != 'none' or abs(r['c1000']['x']) > .01: m.append(('[camara-antes] la cámara y el perro arrancan cuando termina la entrada (a los 0,5 s de que llega la escena todavía quietos), no antes', r['c1000']))
         if not r['c1600'] or r['c1600']['c'] != 'bzDeriva' or r['c1600']['p'] != 'bzRespira': m.append(('[camara-antes] a los 1,6 s la cámara y el perro tienen que estar andando', r['c1600']))
         mal = [x for x in (r['s1600'] or []) if x['o'] != '1' or x['t'] not in ('none', 'matrix(1, 0, 0, 1, 0, 0)') or x['f'] != 'none']   # la animación que termina en transform:none deja la identidad (el navegador la escribe como matriz): es lo mismo
         # a 1,38 s (antes de que se quiten las animaciones a 1,45 s) todo tiene que estar ya casi quieto: si algo tarda más, al quitar la entrada saltaría
@@ -824,6 +826,53 @@ async def _(b, o):
         if m: malos.append((k, m))
     if not ROMPER: print('      cuadros de la entrada (cuántos, de más de 50 ms, el más largo en ms, cuándo arrancó desde que se abrió la página en ms; la escena de día llega a los 0,8 s): ' + ' · '.join(f'{k[1:]}: {v}' for k, v in BZ_CUADROS.items() if k[0] == 'entrada'))
     if malos: return f'la entrada: {malos[:2]}'
+# Revisión 8 (2) · el texto de la bienvenida no espera a la escena: con las 7 capas atrasadas 1,5 s y 3 s CADA UNA (servidor que tarda en cada pedido barrio-*), desde que se arma la bienvenida
+# (la sección entra al DOM): el título entero a la vista (opacidad ≥ 0,95) en 1 s o menos y «Empezar» en 1,5 s o menos; la escena no se ve hasta que sus capas están (opacidad 0 sin bz-listo) y después sí;
+# la cámara no anda mientras la escena todavía no está entera. Cada 50 ms se anota la opacidad del título, de «Empezar» y de la escena, y la animación de la cámara.
+JS_TXT = """(()=>{window.__tx={m:[]};const iv=setInterval(()=>{const s=document.querySelector('#view .onb-barrio');if(!s)return;if(!__tx.t0){__tx.t0=performance.now();__tx.nav=Math.round(__tx.t0)}
+ const o=e=>e?+(+getComputedStyle(e).opacity).toFixed(3):null,c=s.querySelector('.bz-camara');__tx.m.push([Math.round(performance.now()-__tx.t0),o(s.querySelector('.bz-texto h1')),o(s.querySelector('[data-action=onb-next]')),o(s.querySelector('.bz-cuadro')),s.classList.contains('bz-listo')?1:0,c?getComputedStyle(c).animationName:'']);
+ if(performance.now()-__tx.t0>6500)clearInterval(iv)},50)})()"""
+class _Atrasa(_hs.SimpleHTTPRequestHandler):
+    DEL = 0
+    def log_message(s, *a): pass
+    def end_headers(s): s.send_header('Cache-Control', 'no-store'); super().end_headers()
+    def do_GET(s):
+        if 'barrio-' in s.path: _time.sleep(s.DEL)
+        return super().do_GET()
+_SRV_AT = {}
+def servidor_atrasa(d):
+    if d not in _SRV_AT:
+        h = type('_At', (_Atrasa,), {'DEL': d}); sv = _hs.ThreadingHTTPServer(('127.0.0.1', 0), _ft.partial(h, directory=APP)); _th.Thread(target=sv.serve_forever, daemon=True).start(); _SRV_AT[d] = sv
+    return f'http://127.0.0.1:{_SRV_AT[d].server_address[1]}/'
+VTXT = [V('.onb.onb-barrio:not(.bz-listo) .bz-texto>*{opacity:0!important}', '[espera]'), V('.bz-camara{animation:bzDeriva 70s ease-in-out infinite alternate!important}', '[camara]'),
+        V('.onb.onb-barrio:not(.bz-listo) .bz-cuadro{opacity:1!important}', '[escena-antes]')]
+BZ_TXT = {}
+@ck('bienvenida-barrio-texto-no-espera-a-la-escena', 'pro', multi=True, var=VTXT)
+async def _(b, o):
+    malos = []
+    for d in (1.5, 3.0):
+        for tema, W, H in (('light', 390, 844), ('dark', 375, 667)):
+            ctx0, pg0 = await o(W=W, H=H, tema=tema); arch = pg0.url.split('/')[-1].split('?')[0]
+            ctx = await b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=2, locale='es-CR', color_scheme=tema, has_touch=True, service_workers='block')
+            await ctx.add_init_script(JS_TXT); pg = await ctx.new_page(); errs = []
+            pg.on('pageerror', lambda e: errs.append(str(e)))
+            if ROMPER and VACT.get('css'): await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent=%s;document.head.appendChild(st)})" % json.dumps(VACT['css']))
+            await pg.goto(servidor_atrasa(d) + arch, wait_until='commit'); await esp(pg, int(d * 1000) + 4500)
+            r = await ev(pg, "(()=>({nav:__tx.nav,m:__tx.m}))()"); await ctx.close()
+            mm = r['m']; k = (d, tema, W, H); m = []
+            tit = next((x[0] for x in mm if x[1] is not None and x[1] >= .95), None); emp = next((x[0] for x in mm if x[2] is not None and x[2] >= .95), None)
+            lis = next((x[0] for x in mm if x[4]), None); esc = next((x[0] for x in mm if x[3] is not None and x[3] >= .99), None)
+            antes = [x for x in mm if not x[4] and x[3] and x[3] > 0]; cam = [x for x in mm if x[5] not in ('', 'none') and (x[3] or 0) < .99]
+            BZ_TXT[k] = dict(nav=r['nav'], titulo=tit, empezar=emp, escena_lista=lis, escena_entera=esc)
+            if tit is None or tit > 1000: m.append(('[espera] el título tiene que estar a la vista en 1 s o menos', tit))
+            if emp is None or emp > 1500: m.append(('[espera] «Empezar» tiene que estar a la vista en 1,5 s o menos', emp))
+            if antes: m.append(('[escena-antes] la escena se ve antes de que lleguen sus capas', antes[:2]))
+            if lis is None or esc is None: m.append(('[escena] la escena no llegó', lis, esc))
+            if cam: m.append(('[camara] la cámara anda con la escena sin terminar de entrar', cam[:2]))
+            if errs: m.append(('[consola]', errs[:2]))
+            if m: malos.append((k, m))
+    if not ROMPER: print('      con las capas atrasadas (s, tema, tamaño: ms desde que se arma la bienvenida hasta el título entero, «Empezar» entero, la escena lista y entera; nav = ms desde que abrió la página): ' + ' · '.join(f'{k}: {v}' for k, v in BZ_TXT.items()))
+    if malos: return f'el texto y la escena con la red lenta: {malos[:2]}'
 VREDU = [VS("if(matchMedia('(prefers-reduced-motion:reduce)').matches){bzYa=true;s.classList.add('bz-listo','bz-fin');return;}", "", '[reducir-primer-cuadro]')]
 @ck('bienvenida-barrio-reducir-movimiento-todo-visible-en-el-primer-cuadro', 'pro', multi=True, var=VREDU)
 async def _(b, o):

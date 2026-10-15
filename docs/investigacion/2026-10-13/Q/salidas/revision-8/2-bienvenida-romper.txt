@@ -1,0 +1,27 @@
+      falló con su error [sin-decodificar] · copia del código: Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Pro
+      NO FALLÓ COMO SE ESPERABA [estado-final] · .bz-entra .bz-texto button{animation-duration:2.4s!important} → None
+      NO FALLÓ COMO SE ESPERABA [estado-final] · .bz-entra .bz-texto h1{animation-name:bzQueda!important}@keyframes bzQueda{from{opacity:0}to{opacity:.6}} → None
+      falló con su error [tarda] · copia del código: entra?Math.max(650,1450-(performance.now()-t0))
+      falló con su error [camara-antes] · copia del código: .bz-fin .bz-camara{animation:
+      falló con su error [sin-entrada] · .bz-entra .bz-texto>*,.bz-entra .bz-cuadro{animation:none!important}
+OK    bienvenida-barrio-entrada
+      falló con su error [espera] · .onb.onb-barrio:not(.bz-listo) .bz-texto>*{opacity:0!important}
+      falló con su error [camara] · .bz-camara{animation:bzDeriva 70s ease-in-out infinite alternate!important}
+      falló con su error [escena-antes] · .onb.onb-barrio:not(.bz-listo) .bz-cuadro{opacity:1!important}
+VISTA FALLAR bienvenida-barrio-texto-no-espera-a-la-escena: 3 de 3 sabotajes fallaron, cada uno con su error: [espera] [camara] [escena-antes]
+      falló con su error [reducir-primer-cuadro] · copia del código: if(matchMedia('(prefers-reduced-motion:reduce)').matches){bz
+VISTA FALLAR bienvenida-barrio-reducir-movimiento-todo-visible-en-el-primer-cuadro: 1 de 1 sabotajes fallaron, cada uno con su error: [reducir-primer-cuadro]
+      falló con su error [salto-tema] · copia del código: if(s0&&s0.isConnected){
+      falló con su error [repite-tema] · copia del código: if(s0&&s0.isConnected){
+      falló con su error [repite-recargar] · copia del código: const entra=!bzVisto()
+      falló con su error [borrar-sin-entrada] · copia del código: bzOlvida();onbStep=0;onbWarned=false;
+VISTA FALLAR bienvenida-barrio-entrada-no-se-repite-y-borrar-todo-la-repite: 4 de 4 sabotajes fallaron, cada uno con su error: [salto-tema] [repite-tema] [repite-recargar] [borrar-sin-entrada]
+  VREP = [VS("if(s0&&s0.isConnected){", "if(false){", '[salto-tema]'), VS("if(s0&&s0.isConnected){", "if(s0&&s0.isConnected&&bzOlvida()){", '[repite-tema]'),
+      falló con su error [contraste] · .bz-texto .lead{color:var(--accent-soft)!important}
+      falló con su error [contraste] · .bz-texto .eyebrow{color:var(--hair)!important}
+      falló con su error [sobre-dibujo] · .bz-calle{margin-top:-300px!important}
+      falló con su error [sobre-dibujo] · .bz-texto .onb-promise{background:var(--accent-soft)}
+VISTA FALLAR bienvenida-barrio-textos-claros-en-pixeles: 4 de 4 sabotajes fallaron, cada uno con su error: [contraste] [contraste] [sobre-dibujo] [sobre-dibujo]
+romper: True | comprobaciones: 5 | con falla: 4 | errores de consola: ninguno
+NO FALLARON con su sabotaje: ['bienvenida-barrio-entrada']
+FALLA

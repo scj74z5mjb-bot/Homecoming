@@ -280,5 +280,26 @@ rep("function achFlush(){",
     "function achFlush(){")
 rep("const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);}",
     "if(!achVale(m))return;const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);}")
+# 16 · Revisión 8 (2; pedido del coordinador, 14 oct, noche): el texto de la bienvenida ya no espera a las 7 capas (con la red lenta quedaba hasta 4 s sin nada). El texto y los botones entran a su
+#      tiempo apenas se arma la pantalla (la línea de arriba y el título a 0,3 s, la frase a 0,5 s, la promesa a 0,58 s, la privacidad a 0,66 s, los botones a 0,8 s; todo termina a 1,4 s); la escena
+#      entra con su fundido (0,6 s) cuando sus capas están decodificadas; la cámara y el perro arrancan cuando terminaron las dos cosas (lo más tarde: 1,45 s desde que se armó la pantalla o 0,65 s
+#      desde que la escena está lista). Al recargar (sin entrada) el texto se ve de una y, si las capas no estaban, la escena llega con un fundido (bzFunde). Si el idioma cambia a medio entrar,
+#      el texto nuevo se ve de una (bz-ya) y la escena sigue su fundido.
+rep("if(nc.innerHTML!==oc.innerHTML){oc.replaceWith(nc);if(s0.classList.contains('bz-listo'))s0.classList.remove('bz-entra');bzMide();}",
+    "if(nc.innerHTML!==oc.innerHTML){nc.classList.add('bz-ya');oc.replaceWith(nc);bzMide();}")
+rep("const entra=!bzVisto(),ims=[...s.querySelectorAll('.bz-escena img')];",
+    "const entra=!bzVisto(),ims=[...s.querySelectorAll('.bz-escena img')],t0=performance.now(),pronto=ims.every(i=>i.complete&&i.naturalWidth);")
+rep("const listo=()=>{if(!s.isConnected||s.classList.contains('bz-listo'))return;s.classList.add('bz-listo');setTimeout(()=>{if(s.isConnected){s.classList.remove('bz-entra');s.classList.add('bz-fin');}},entra?1450:0);};",
+    "const listo=()=>{if(!s.isConnected||s.classList.contains('bz-listo'))return;s.classList.add('bz-listo');if(!entra&&!pronto)s.classList.add('bz-funde');"
+    "setTimeout(()=>{if(s.isConnected){s.classList.remove('bz-entra','bz-funde');s.classList.add('bz-fin');}},entra?Math.max(650,1450-(performance.now()-t0)):(pronto?0:650));};")
+rep("if(!entra&&ims.every(i=>i.complete&&i.naturalWidth)){listo();return;}", "if(!entra&&pronto){listo();return;}")
+rep(".onb.onb-barrio:not(.bz-listo) .bz-cuadro,.onb.bz-entra:not(.bz-listo) .bz-texto>*{opacity:0}\n",
+    ".onb.onb-barrio:not(.bz-listo) .bz-cuadro{opacity:0} /* Q · 16 · solo la escena espera a sus capas; el texto no */\n"
+    ".bz-funde .bz-cuadro{animation:bzFunde .6s ease-out both}@keyframes bzFunde{from{opacity:0}to{opacity:1}}\n"
+    ".bz-calle.bz-ya .bz-texto>*{animation:none!important}\n")
+for sel in ('h1{animation:bzEntraTit', '.eyebrow{animation:bzEntraTxt', '.lead{animation:bzEntraTxt', '.onb-promise{animation:bzEntraTxt', '.onb-priv{animation:bzEntraTxt', 'button{animation:bzEntraBtn'):
+    rep(".bz-entra.bz-listo .bz-texto " + sel, ".bz-entra .bz-texto " + sel)
+rep("@media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-brillo,.bz-cuadro,.bz-texto>*{animation:none!important}",
+    "@media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-brillo,.bz-cuadro,.bz-funde .bz-cuadro,.bz-texto>*{animation:none!important}")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))
