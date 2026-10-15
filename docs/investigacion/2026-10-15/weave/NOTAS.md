@@ -118,3 +118,45 @@ Comprobado: `chk_verde.py` 0 verde en borde e interior, `chk_islas.py` 0 islas, 
 
 ### Revisión independiente de 15 y 16 (15 oct, 18:39Z, revisor-entrega, opus, esfuerzo alto)
 Se puede entregar diciendo: (a) el «0 verde» y «0 islas» de arriba salen de pruebas que no pueden fallar con este recorte (el recorte baja el verde a todos los píxeles y `chk_islas` repite su algoritmo); la prueba aparte del revisor contra el original verde también da 0 opacos con verde y 0 islas. (b) El sol del 16 trae 10 rayos, no 7. (c) El 15 y el 16 llenan el 93–94 % de la imagen (los 8 existentes, 64–86 %), margen 3,1–3,4 %, y el modelo dibujó un canto gris en relieve en el borde que los 8 no tienen. Menor: el borde semitransparente queda más oscuro que en 01–08 (anillo de 2–3 px). Ortografía, paleta (0 rojo), esquinas y el script: bien. Lección: la prueba del recorte tiene que mirar el original, no el resultado del mismo cálculo.
+
+
+## Stickers 15 y 16, segunda vuelta (Wilmer eligió «Repetir» en tarjeta, 18:40:58Z) → `stk-15b-verde.png`, `stk-16b-verde.png`
+Corridas c9f86666 (15) y 17e61b10 (16), 15 oct ~18:41Z, 5 créditos cada una, mismos 10 adjuntos. Prompts completos:
+
+### 15
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 15" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing.
+
+THIS STICKER, No. 15:
+- Shape: a hand-drawn rounded sunburst badge (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "8 HORAS".
+- Object in the middle: a proud Costa Rican rooster standing in profile, facing left, on a short light blue #DBE5F1 fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak. Off-white #F6F1E7 body, indigo #304DB5 tail feathers, peach #F8DCC8 wing, apricot comb and wattle outlined in ink. Behind it, low on the right, a small off-white half sun just rising over a simple indigo hill line, with three short rays.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 15".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 16
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 16" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing.
+
+THIS STICKER, No. 16:
+- Shape: a hand-drawn rounded sunburst badge (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "1 SEMANA".
+- Object in the middle: a proud Costa Rican rooster standing in profile, facing left, on a short light blue #DBE5F1 fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak. Off-white #F6F1E7 body, indigo #304DB5 tail feathers, peach #F8DCC8 wing, apricot comb and wattle outlined in ink. Behind it, on the right, a full round off-white sun, higher in the sky and well above a simple indigo hill line, with exactly seven short rays. Between the foot of the post and the word "homecoming", one single unbroken row of exactly seven small round indigo dots, evenly spaced and centred, with nothing covering them: seven dots for the seven days of the week.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 16".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+Resultado: el 16 trae 7 puntos; los dos llenan 89–90 % (antes 93–94 %); el sol del 16 trae 8 rayos (pedí 7); el gallo mira a la derecha en los dos (pedí izquierda; por lo menos son iguales). El canto gris siguió, más fino.
+`medir_canto.py` (nuevo): % de píxeles grises en el anillo exterior. Los 8 existentes: 0,1–8,4 %. Primera vuelta: 15 = 17,2 %, 16 = 24,2 %; también 09 = 31,1 % y 13 = 26,0 % (nadie lo había visto). Segunda vuelta: 15,9 % y 19,0 %.
+`quitar_canto.py` (nuevo): corre el contorno 6 px hacia adentro (achica el alfa, no pinta). Con eso: 09 = 8,4 %, 13 = 0,9 %, 15 = 0,0 %, 16 = 0,5 %; 0 islas; `integrar_stickers.py --revisar` acepta los cuatro. Los listos para integrar: `/mnt/project-files/diseno/weave-15oct/listos/stk-NN.png` y la hoja `hoja-4-listos.jpg`. Los anteriores quedan sin tocar.
