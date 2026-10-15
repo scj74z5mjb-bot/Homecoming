@@ -72,3 +72,46 @@ FORMAT: square image, one sticker centred, filling about 80% of the image, with 
 ## Revisión independiente (15 oct, tarde) y arreglo del recorte
 Revisor `revisor-entrega` (esfuerzo alto). Hallazgo 1: el recorte dejaba un anillo verde menta opaco (borde con verde > 20: 4461 px en el 09, 2931 en el 13, 3096 en la ventana) y la medida del propio script no lo podía ver. `recortar_verde.py` nuevo: quita el verde a todos los píxeles, alfa de 20 a 160 y borra islas sueltas. Con las medidas del revisor (`chk_verde.py`, `chk_islas.py`): 0 verde en el borde y 0 islas en las tres (la ventana tenía 133 islas). El primer intento del arreglo dejó todo transparente y `chk_verde` lo daba por bueno; `chk_islas` falló y ahora el script se detiene si queda más del 70 % transparente. `integrar_stickers.py --revisar` sobre copias: 09 y 13 pasan.
 Notas que quedan para Wilmer: la luna 23 % más grande que el sol y casi entera sobre las montañas, 8 o más estrellas, imagen 2400×1792 (pedido 1448×1086); luces de noche con halos difuminados, barrotes que pasan de casi negros a café rojizo y alambre de navaja redibujado; el 13 queda angosto (69 % × 86 %). El prompt de la ventana se mandó en inglés (la hoja decía español).
+
+
+## Stickers 15 y 16 con el gallo (decisión GALLO, Wilmer 18:28Z) → `stk-NN-nano-verde.png` / recortado `stk-NN.png` (mismos 10 adjuntos que el 09)
+
+### 15 8 HORAS
+Corrida 2026-10-15T18:28:46.820Z.
+
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 15" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing.
+
+THIS STICKER, No. 15:
+- Shape: a hand-drawn rounded sunburst badge (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "8 HORAS".
+- Object in the middle: a proud Costa Rican rooster standing in profile on a short fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak. Off-white #F6F1E7 body, indigo #304DB5 tail feathers, peach #F8DCC8 wing, apricot comb and wattle outlined in ink. Behind it, low on the right, a small off-white half sun just rising over a simple indigo hill line, with three short rays.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 15".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred, filling about 80% of the image, with clear empty space on all four sides, never cropped. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 16 1 SEMANA
+Corrida 2026-10-15T18:29:01.525Z.
+
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 16" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing.
+
+THIS STICKER, No. 16:
+- Shape: a hand-drawn rounded sunburst badge (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "1 SEMANA".
+- Object in the middle: a proud Costa Rican rooster standing in profile on a short fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak. Off-white #F6F1E7 body, indigo #304DB5 tail feathers, peach #F8DCC8 wing, apricot comb and wattle outlined in ink. Behind it, on the right, a full round off-white sun, higher in the sky and well above a simple indigo hill line, with seven short rays. Below the post, a row of seven small round indigo dots, one for each day of the week.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 16".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred, filling about 80% of the image, with clear empty space on all four sides, never cropped. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+Comprobado: `chk_verde.py` 0 verde en borde e interior, `chk_islas.py` 0 islas, `integrar_stickers.py --revisar` sobre copia: 15 → stk_h8, 16 → stk_h40. Notas para Wilmer: el 16 trae 8 puntos visibles (4 y 4 a los lados del poste), no 7; el gallo mira a la izquierda en el 15 y a la derecha en el 16; el poste es celeste en el 15 e índigo en el 16; el sol del 15 trae 5 rayos (pedí 3).
