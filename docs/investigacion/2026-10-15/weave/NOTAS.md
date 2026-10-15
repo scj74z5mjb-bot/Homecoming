@@ -1,4 +1,4 @@
-# Imágenes de Weave del 15 oct (Nano Banana 2.1, 2K, 5 créditos cada una)
+# Imágenes de Weave del 15 oct (modelo de imagen de Weave, 2K, 5 créditos cada una)
 
 Pedido: Wilmer eligió «Todo en fila» en la tarjeta del hilo de Diseño (14:44:24Z) y dio permiso de subir las referencias (17:48Z, «Subilas a weave tienes mi permiso»). Salidas en `/mnt/project-files/diseno/weave-15oct/` (hoja: `hoja-15oct.jpg`). Pruebas: nada de esto entra a la app sin spec y su visto bueno. El verde se quita con `recortar_verde.py` (código que integra, no dibuja). 15 y 16 esperan el reemplazo del reloj de arena.
 
@@ -115,3 +115,6 @@ FORMAT: square image, one sticker centred, filling about 80% of the image, with 
 ```
 
 Comprobado: `chk_verde.py` 0 verde en borde e interior, `chk_islas.py` 0 islas, `integrar_stickers.py --revisar` sobre copia: 15 → stk_h8, 16 → stk_h40. Notas para Wilmer: el 16 trae 8 puntos visibles (4 y 4 a los lados del poste), no 7; el gallo mira a la izquierda en el 15 y a la derecha en el 16; el poste es celeste en el 15 e índigo en el 16; el sol del 15 trae 5 rayos (pedí 3).
+
+### Revisión independiente de 15 y 16 (15 oct, 18:39Z, revisor-entrega, opus, esfuerzo alto)
+Se puede entregar diciendo: (a) el «0 verde» y «0 islas» de arriba salen de pruebas que no pueden fallar con este recorte (el recorte baja el verde a todos los píxeles y `chk_islas` repite su algoritmo); la prueba aparte del revisor contra el original verde también da 0 opacos con verde y 0 islas. (b) El sol del 16 trae 10 rayos, no 7. (c) El 15 y el 16 llenan el 93–94 % de la imagen (los 8 existentes, 64–86 %), margen 3,1–3,4 %, y el modelo dibujó un canto gris en relieve en el borde que los 8 no tienen. Menor: el borde semitransparente queda más oscuro que en 01–08 (anillo de 2–3 px). Ortografía, paleta (0 rojo), esquinas y el script: bien. Lección: la prueba del recorte tiene que mirar el original, no el resultado del mismo cálculo.
