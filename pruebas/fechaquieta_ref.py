@@ -35,8 +35,13 @@ def interes_mes(saldo, apr):
 
 
 # --------------------------------------------------------------------------- simular
-def simular(deudas, pago_mes, metodo, tope=TOPE_MESES):
+def simular(deudas, pago_mes, metodo, tope=TOPE_MESES, g=0):
+    """8d.1 (15 oct), agregado por otro agente desde el spec: `g` es lo pagado este mes a deudas
+    quitadas (regla A). Con g > 0 el mes 1 usa el pago reducido
+    max(min(pago_mes, suma de mínimos de las deudas que quedan), pago_mes - g); del mes 2 en adelante,
+    el pago entero. Lo que falta en el mes 1 no pasa al mes siguiente. Con g = 0 nada cambia."""
     pago_mes = dec(pago_mes)
+    g = dec(g)
     ds = []
     for i, d in enumerate(deudas):
         ds.append({'id': d['id'], 'idx': i, 'bal': dec(d['balance']), 'apr': dec(d['apr']),
@@ -72,13 +77,22 @@ def simular(deudas, pago_mes, metodo, tope=TOPE_MESES):
             res['meses'] = 0
             res['pagos'] = []
             return res
+        # 8d.1 (15 oct), agregado por otro agente desde el spec: pago del mes 1 con lo de las quitadas.
+        # SUPUESTO: «las pólizas más los mínimos de las deudas que quedan» = suma de los mínimos en el
+        # sentido de C4 (`dueMin`, que ya trae la póliza dentro porque el mínimo la incluye), de las
+        # deudas con saldo que quedan en ese mes 1. La comparación «alcanza» de arriba sigue con el
+        # pago entero (el piso garantiza que el reducido nunca baja de esos mínimos).
+        if m == 1 and g > 0:
+            pago_m = max(min(pago_mes, suma_min), pago_mes - g)
+        else:
+            pago_m = pago_mes
 
         # C2: se pagan las pólizas y los mínimos (con la parte del mínimo de C4, con céntimos)
         for d in ds:
             d['pago'] = d['ins'] + d['parte_min']
         # C4 (aclaración 14 oct): la diferencia entre el techo y los céntimos escritos (< ₡1 por deuda)
         # queda en lo de más, junto con el resto del presupuesto.
-        resto = max(Decimal(0), pago_mes - sum(d['pago'] for d in ds))
+        resto = max(Decimal(0), pago_m - sum(d['pago'] for d in ds))
 
         # C2 (aclaración 14 oct): el orden se decide dentro del mes, DESPUÉS de sumar el interés y
         # pagar pólizas y mínimos, con el saldo que queda en ese momento. Sin compras a cuotas (C5).
@@ -178,14 +192,14 @@ def a_colones(x):
     return dec(x).quantize(Decimal(1), rounding=ROUND_HALF_UP)
 
 
-def partes_del_mes(base, pago_mes, metodo):
+def partes_del_mes(base, pago_mes, metodo, g=0):
     """F5 propuesta A: «su parte del pago del mes» = lo que cada deuda recibe en el mes 1 de `simular`
     sobre la base del mes (póliza + mínimo + extra), a colones enteros por mayor resto para que las
     partes sumen exacto el presupuesto redondeado. Devuelve (dict id -> parte entera, resultado de simular).
     SUPUESTO: «el presupuesto redondeado» = la suma de lo que el mes 1 reparte, redondeada a colones
     (es el presupuesto cuando todo se gasta; si el mes 1 salda todo y sobra, sobra y no se reparte).
     SUPUESTO: en el mayor resto, un empate de restos lo gana la deuda que está antes en la lista."""
-    r = simular(base, pago_mes, metodo)
+    r = simular(base, pago_mes, metodo, g=g)   # 8d.1 (15 oct): el mes 1 con el pago reducido por g
     if not r['ok'] or not r['pagos']:
         return None, r
     crudo = [(d['id'], r['pagos'][0].get(d['id'], Decimal(0))) for d in base]
@@ -199,6 +213,24 @@ def partes_del_mes(base, pago_mes, metodo):
     return partes, r
 
 
+def pagado_a_quitadas(deudas_hoy, pagos, hoy):
+    """8d.1 (15 oct), agregado por otro agente desde el spec: g = lo pagado este mes (pagos normales,
+    no «extra») a deudas cuyo id ya no está en `deudas_hoy`, cada deuda quitada redondeada a colones.
+    El spec deja fuera los pagos de la bienvenida asignados con «¿A qué deuda fue?» (los cuenta F2).
+    SUPUESTO: el dict de pagos no trae ese dato; lo marco con la clave opcional 'bienvenida_asignado':
+    True y esos pagos no suman a g. Los de la bienvenida sin asignar sí entran (son pagos comunes)."""
+    ids = set(d['id'] for d in deudas_hoy)
+    mes = _mes(hoy)
+    por_deuda = {}
+    for p in pagos:
+        if p.get('extra') or p.get('bienvenida_asignado'):
+            continue
+        if _mes(p['date']) != mes or p['debt'] in ids:
+            continue
+        por_deuda[p['debt']] = por_deuda.get(p['debt'], Decimal(0)) + dec(p['total'])
+    return sum((a_colones(v) for v in por_deuda.values()), Decimal(0))
+
+
 def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A'):
     """F2/F5: simula desde la base del mes; mes 1 = mes de hoy; fin = mes de hoy + (N-1).
     f5='B': todo pago normal vuelve entero a la base (F5 decidido: pagar de más no adelanta).
@@ -206,8 +238,9 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A'):
     parte del pago del mes cuenta como «Me cayó plata extra»: se resta de la base de esa deuda sin
     bajar de su saldo de hoy. Pagar la parte entera o menos no mueve la fecha."""
     base = base_del_mes(deudas_hoy, pagos, hoy)
+    g = pagado_a_quitadas(deudas_hoy, pagos, hoy)   # 8d.1 (15 oct), agregado por otro agente desde el spec
     if f5 == 'A':
-        partes, _ = partes_del_mes(base, pago_mes, metodo)
+        partes, _ = partes_del_mes(base, pago_mes, metodo, g)
         if partes is not None:  # SUPUESTO: si el plan no se puede simular (short/never) no hay partes: como B
             mes = _mes(hoy)
             pagado = {}
@@ -226,7 +259,7 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A'):
             base = nueva
     elif f5 != 'B':
         raise ValueError(f5)
-    r = simular(base, pago_mes, metodo)
+    r = simular(base, pago_mes, metodo, g=g)   # 8d.1 (15 oct): mes 1 con el pago reducido
     out = {'ok': r['ok'], 'short': r['short'], 'never': r['never'], 'N': r['meses'], 'fin': None}
     if r['ok'] and r['meses'] > 0:
         out['fin'] = sumar_meses(_mes(hoy), r['meses'] - 1)
@@ -619,6 +652,71 @@ def pruebas_motor_invariantes(semilla=99, n=500):
     print('  OK: %d planes: pago <= presupuesto, cuotas <= su cuota, pagado = capital + intereses + pólizas' % vistos)
 
 
+def pruebas_quitada_8d1():
+    """8d.1 (15 oct), agregado por otro agente desde el spec: deuda quitada con pagos de este mes (regla A)."""
+    print('== 8d.1 deuda quitada con pagos de este mes ==')
+    hoy = '2026-10-14'
+    T = deuda('T', 200000, 36, 20000)    # Tarjeta: interés del mes 200,000 x 36 / 1200 = 6,000
+    P = deuda('P', 900000, 24, 40000)    # Préstamo: interés del mes 900,000 x 24 / 1200 = 18,000
+    # A mano (bola de nieve, ₡100,000 al mes; mínimos 20,000 + 40,000 = 60,000):
+    #   Con la quitada (regla A): el mes 1 tiene 100,000 - 40,000 = 60,000 (el piso, pólizas + mínimos = 60,000,
+    #   da lo mismo). Todo va a los mínimos y no sobra nada: Tarjeta 200,000 + 6,000 - 20,000 = 186,000;
+    #   Préstamo 900,000 + 18,000 - 40,000 = 878,000. Del mes 2 en adelante, 100,000 enteros: mes 2 Tarjeta
+    #   186,000 + 5,580 - 20,000 - 40,000 (lo de más, saldo menor) = 131,580 y Préstamo 855,560; mes 3 Tarjeta
+    #   75,527.40 y Préstamo 832,671.20. Termina en el mes 14 (oct. 2026 + 13 = nov. 2027). Lo comprobé aparte
+    #   con una cuenta en coma flotante escrita a propósito sin este módulo.
+    #   Sin la regla (mes 1 de 100,000): el mes 1 deja Tarjeta 146,000 y termina en el mes 13 = oct. 2027.
+    #   Eso es lo que decía Tu plan antes (octubre) y el 3 nov pasaba a noviembre: lo que rompía F4.
+    # La deuda «c» (Préstamo Chico): se pagó 40,000 el 3 oct, con 396 de interés. En la lista, con saldo 0 hoy,
+    #   mínimo 40,000 y 12 % (396.04 de interés sobre los 39,604 de capital: el 12 % da 396.00 con 39,600),
+    #   la base de c es 0 + 39,604 y el mes 1 le paga 40,000 de la misma bolsa de 100,000: a la Tarjeta y al
+    #   Préstamo les quedan 60,000, igual que con la regla. A c le sobran 0.04 de saldo que se pagan en el mes 2.
+    pg = [pago_normal('c', '2026-10-03', 40000, 396)]
+    c0 = deuda('c', 0, 12, 40000)
+    assert pagado_a_quitadas([T, P], pg, hoy) == 40000
+    for met in ('snowball',):
+        con_regla = terminas([T, P], pg, hoy, 100000, met)
+        en_lista = terminas([T, P, c0], pg, hoy, 100000, met)
+        assert con_regla['ok'] and (con_regla['N'], con_regla['fin']) == (14, '2027-11'), con_regla
+        assert (en_lista['N'], en_lista['fin']) == (con_regla['N'], con_regla['fin']), (en_lista, con_regla)
+        # la prueba tiene que poder fallar: sin la regla (g = 0) da oct. 2027, un mes antes
+        sin = terminas([T, P], [], hoy, 100000, met)
+        assert (sin['N'], sin['fin']) == (13, '2027-10'), sin
+        assert (sin['N'], sin['fin']) != (con_regla['N'], con_regla['fin'])
+    # las partes del mes (F5 A) con la regla: 20,000 y 40,000 (todo a mínimos), y suman el pago reducido 60,000
+    base = base_del_mes([T, P], pg, hoy)
+    partes, _ = partes_del_mes(base, 100000, 'snowball', 40000)
+    assert partes == {'T': 20000, 'P': 40000}, partes
+    partes0, _ = partes_del_mes(base, 100000, 'snowball', 0)
+    assert partes0 == {'T': 60000, 'P': 40000}, partes0   # sin la regla la Tarjeta recibiría los 40,000 de más
+    print('  (a) caso del spec ok: quitada = c en la lista con saldo 0 -> N=14, nov. 2027 (sin la regla: N=13, oct. 2027)')
+
+    # (b) el piso: ₡100,000 a la quitada. g = 100,000 > 100,000 - 60,000, así que pago_mes - g = 0 queda por
+    #   debajo de los mínimos (60,000): el mes 1 es máx(mín(100,000, 60,000), 0) = 60,000, no 0 ni negativo.
+    #   Mismo mes 1 que en (a) -> mismo N y mes. Lo que falta (40,000) no pasa al mes 2.
+    pg2 = [pago_normal('c', '2026-10-03', 100000, 396)]
+    assert pagado_a_quitadas([T, P], pg2, hoy) == 100000
+    r2 = terminas([T, P], pg2, hoy, 100000, 'snowball')
+    assert (r2['N'], r2['fin']) == (14, '2027-11'), r2
+    r2c = terminas([T, P, c0], pg2, hoy, 100000, 'snowball')   # c en la lista: base 99,604, sobran 60,000 de la parte
+    assert (r2c['N'], r2c['fin']) == (14, '2027-11'), r2c
+    # el mes 1 de la simulación con g = 100,000 reparte exactamente 60,000
+    s1 = simular(base, 100000, 'snowball', g=100000)
+    assert s1['pagos'][0] == {'T': D(20000), 'P': D(40000)} and s1['saldos'][0] == {'T': D(186000), 'P': D(878000)}
+    # un g enorme (más que el pago del mes) tampoco baja de los mínimos ni arrastra al mes 2
+    s2 = simular(base, 100000, 'snowball', g=10**9)
+    assert s2['pagos'][0] == s1['pagos'][0] and s2['pagos'][1] == simular(base, 100000, 'snowball', g=40000)['pagos'][1]
+    print('  (b) piso ok: con ₡100,000 a la quitada el mes 1 queda en los mínimos (60,000) y el resto no pasa al mes 2 -> N=14, nov. 2027')
+
+    # Otros: g = 0 no cambia nada; extra, otro mes y bienvenida asignada no suman; dos quitadas se redondean cada una.
+    assert terminas([T, P], [], hoy, 100000, 'snowball') == terminas([T, P], [pago_normal('c', '2026-09-30', 40000, 396)], hoy, 100000, 'snowball')
+    assert pagado_a_quitadas([T, P], [pago_normal('c', '2026-10-03', 40000, 396, extra=True)], hoy) == 0
+    assert pagado_a_quitadas([T, P], [dict(pago_normal('c', '2026-10-03', 40000, 396), bienvenida_asignado=True)], hoy) == 0
+    assert pagado_a_quitadas([T, P], [pago_normal('c', '2026-10-03', D('100.4'), 0), pago_normal('c', '2026-10-09', D('0.2'), 0),
+                                      pago_normal('d', '2026-10-04', D('50.5'), 0), pago_normal('T', '2026-10-04', 5, 0)], hoy) == 101 + 51
+    print('  otros ok: g=0 igual, extra/otro mes/bienvenida asignada fuera, cada quitada redondeada a colones y sumadas')
+
+
 def terminas_A_malo(deudas_hoy, pagos, hoy, pago_mes, metodo, sin_piso=False, sin_parte=False):
     """Mutantes de A: sin_parte -> resta todo lo pagado (no solo lo que pasa de la parte);
     sin_piso -> deja que la base baje de su saldo de hoy."""
@@ -763,4 +861,5 @@ if __name__ == '__main__':
     pruebas_motor_invariantes()
     pruebas_F()
     pruebas_F5_A()
+    pruebas_quitada_8d1()
     print('TODO PASÓ')
