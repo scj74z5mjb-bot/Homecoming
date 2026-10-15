@@ -6,6 +6,13 @@ Wilmer, 14 oct 2026, chat del project:
 
 Lo arma Tablero con el mapa (`.scratch/rediseno-a-beta/map.md`), el alcance (`docs/tablero/alcance-beta.md`), la cuenta de la fecha de App (`/mnt/project-files/app-la-fecha/cuenta-de-la-fecha.md`) y la tabla «Orden de construcción» del spec. **Vos elegís cada fila; nada sale sin tu letra.**
 
+## Lo que decidiste (14 oct, 6:21 p. m. CR; avisos T056 a T061)
+
+- «todo lo recomendado»: salen las filas 4 (salvo que alguna persona de la beta gane así) y 5; la 6 y la 7 van con la v7.66; la 8 entra solo si el arte está aprobado antes del 23 oct.
+- La fila 1 sale (T056). La fila 3, el PRO, **se queda** (T057), en una sola versión y «siguiendo el diseño de cajitas», como «un intento» (T058, T060).
+- La regla de las 24 horas: sí. La pregunta de pago 1 pasa a «¿Pagarías algo por el presupuesto?».
+- Quedan **9 versiones**: 61, 62, 63, 64, 65, 66 (con 68 y 69), 70 (el PRO), 72 si llega el arte, y 74. Con el ritmo de 1,16 y el ensayo, terminan alrededor del **28 oct**; sin la 72, alrededor del 27.
+
 ## La cuenta
 
 - Faltan **12 versiones** (v7.61, que ya está en construcción, y 62 a 74 sin la 71 ni la 73) y 3 días de ensayo.

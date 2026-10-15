@@ -18,8 +18,8 @@
    - Tu plan con dos frases (opción 1; PM14 «a» la pone en la v7.61);
    - la fecha de fin quieta y el empate solo con el ahorro (cierre de v7.60);
    - la barra del ahorro que se reinicia al tocar «Ya pagué» (W22) y la raya del recorrido (W23);
-   - el ingreso sin día de pago fijo (U5; espera las respuestas del barbero, X3);
-   - la pregunta de las horas de trabajo (U6);
+   - ~~el ingreso sin día de pago fijo (U5; espera las respuestas del barbero, X3)~~ **sale de la beta** (T059, 14 oct, 6:21 p. m.: «todo lo recomendado»), salvo que alguna de las 5 a 8 personas gane así;
+   - la pregunta de las horas de trabajo (U6), junto con la v7.66 (T059);
    - «Contanos» por WhatsApp, la guía y la encuesta (U4, va de última).
 3. **El rediseño** (PM1 «a», 12 oct): las maquetas N y O pasadas a la app, puntos P1 a P35 del plan de Diseño:
    - piel: cajitas, flechitas, «Ya pagué» en albaricoque, barras de 18 px, pantallas que se compactan;
@@ -30,12 +30,12 @@
    - **Con decisión abierta:** el salario escolar (PM9: guardarlo, llevarlo al PRO o quitar la fila); el rediseño de «Ya pagué» (PM6); qué avisos vuelven a Hoy (W10); dónde va la frase del ahorro en ₡0 (W11); la dona (W41).
    - **Con arte tuyo:** la ventana con luna, la casa de noche y la balanza (P40).
 4. **Lo que agregaste hoy (12 oct):**
-   - **«¿Ya pagaste?» el día de pago** (la opción 1 del 6 oct). Abierto: ¿pregunta el día que te pagan o el día que vence cada deuda? Va al spec antes que al código.
-   - **Deudas en dólares con el tipo de cambio del día. Flexible** (Wilmer: «Solo los dólares»). Hay 10 decisiones abiertas antes de construir:
+   - **«¿Ya pagaste?» el día de pago** (la opción 1 del 6 oct), junto con la v7.66 (T059). Abierto: ¿pregunta el día que te pagan o el día que vence cada deuda? Va al spec antes que al código.
+   - **Deudas en dólares: salen de la beta** (T059, 14 oct, 6:21 p. m.). Lo de abajo queda para después. *Antes:* **Deudas en dólares con el tipo de cambio del día. Flexible** (Wilmer: «Solo los dólares»). Hay 10 decisiones abiertas antes de construir:
      - 7 de la idea de colones y dólares (`docs/propuestas/2026-10-02-colones-dolares.md` §0.3). Entre ellas, si toda la app pasa de «₡1,234,568» a «₡1.234.567,89», y si los montos pasan a céntimos, lo que toca el motor de la matemática, `mathcheck.py`, los pagos y el respaldo;
      - 3 del tipo de cambio (X1-a, X1-b y X1-c). Antes, leer los términos de uso del BCCR: si no dejan usarlo, se usa solo Hacienda, sin token. *(12 oct, tarde: se había cambiado «Antes» por «Después» y se volvió a «Antes»: la propuesta X1 dice «Los términos, antes que nada» en §2 y los pone como tarea con X1-a en §6; el orden lo decide Diseño, mapa, paso 23.)*
      - Cambia la matemática (regla 10).
-   - **La bienvenida viva:** la casa con vecinos, cables, el carrito y el zaguate (T1, T1b, W14 a W16). Obligatoria. Espera tu arte.
+   - **La bienvenida viva:** la casa con vecinos, cables, el carrito y el zaguate (T1, T1b, W14 a W16). ~~Obligatoria.~~ Entra solo si el arte está aprobado antes del 23 oct; si no, sale (T059). Espera tu arte.
    - **El PRO** (Wilmer: «Entra»; libro BETA-PRO): anotar lo que gastás y ver cuánto te queda con eso. Se rediseña: libro P1 y PF1 a PF6 (PF5 y PF6 ya contestadas). La pregunta más grande es cómo se anotan los gastos (PF2). Cambia la matemática del PRO (spec 6k) y lo decidido el 6 oct («sin el presupuesto PRO»).
    - **4 stickers nuevos de Astra:** 09 PRIMER AHORRO, 13 PLATA EXTRA, 15 8 HORAS y 16 1 SEMANA.
    - **El sello «PRO» dorado** (libro PF1, pf1b **A**, 13 oct): arte de ChatGPT o Astra, solo en la fila de Tu plata y arriba de la hoja del PRO (mapa, paso 29). Hasta que llegue, la maqueta Q lleva una caja punteada.
