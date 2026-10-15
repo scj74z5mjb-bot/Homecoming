@@ -1,0 +1,16 @@
+      franja (arriba, abajo, alto; arriba del botón tocado): es light 390 hoy: 8–92 (84 px; botón 430) · es light 390 lista: 8–92 (84 px; botón 375) · es light 390 extra: 8–92 (84 px; botón 400) · es light 360 hoy: 8–92 (84 px; botón 417) · es light 360 lista: 8–92 (84 px; botón 312) · es light 360 extra: 8–92 (84 px; botón 348) · es light 320 hoy: 8–111 (103 px; botón 400) · es light 320 lista: 8–122 (114 px; botón 218) · es light 320 extra: 8–92 (84 px; botón 262) · alto por ancho (mín–máx, todas las combinaciones): 390: 84–84 px · 360: 84–84 px · 320: 84–114 px
+OK    franja-del-pago-arriba-sin-tapar-el-boton-y-sin-cortes
+OK    franja-del-pago-deshacer-igual-que-el-de-progreso
+      franja: se fue sola a los 4000 ms · entrada (ty mínimo, quieta a los ms, pop mín, pop máx, cuadros) (-100, 245, 0.6, 1.08, 30) · al irse sube hasta -100 px · reducir movimiento: (54, 0) (cuadros, con transform)
+OK    franja-del-pago-dura-4-s-se-cierra-y-reducir-movimiento
+      logro con la franja (logro, la franja se fue a los ms, el logro salió a los ms): es extra: ('Logro nuevo: Primer pago extra', 4250, 4651) · es lista: ('Logro nuevo: Dos de un solo', 4250, 4650) · en extra: ('New achievement: First extra payment', 4250, 4651) · en lista: ('New achievement: Two in one go', 4251, 4650)
+OK    franja-del-pago-logro-espera-y-sale-abajo
+      Deshacer desde la franja (idioma, pago, ms hasta «Sí»: avisos de abajo después): ('es', 'extra', 150): ['Último pago deshecho.'] · ('es', 'extra', 900): ['Último pago deshecho.'] · ('es', 'lista', 150): ['Último pago deshecho.'] · ('es', 'lista', 900): ['Último pago deshecho.'] · ('en', 'extra', 150): ['Last payment undone.'] · ('en', 'extra', 900): ['Last payment undone.'] · ('en', 'lista', 150): ['Last payment undone.'] · ('en', 'lista', 900): ['Last payment undone.']
+OK    franja-deshacer-no-trae-el-logro-del-pago-deshecho
+      franja y hoja (ancho, alto, hoja: franja antes, franja con la hoja, qué hay donde estaba la franja, hoja abierta): (320, 568, 'pay'): (True, False, 'shade', True) · (320, 568, 'extra'): (True, False, 'shade', True) · (390, 844, 'pay'): (True, False, 'shade', True) · (390, 844, 'extra'): (True, False, 'shade', True)
+OK    franja-se-cierra-al-abrir-una-hoja
+      la línea chica (ancho, idioma, deuda: texto, renglones, alto de la franja en px): (320, 'es', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 3, 114) · (320, 'es', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 2, 103) · (320, 'en', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 2, 103) · (320, 'en', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 2, 103) · (360, 'es', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 2, 84) · (360, 'es', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 1, 84) · (360, 'en', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 2, 84) · (360, 'en', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 1, 84) · (390, 'es', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 2, 84) · (390, 'es', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 1, 84) · (390, 'en', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 1, 84) · (390, 'en', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 1, 84)
+OK    franja-el-punto-no-empieza-renglon
+OK    otros-avisos-siguen-abajo
+romper: False | comprobaciones: 8 | con falla: 0 | errores de consola: ninguno
+OK

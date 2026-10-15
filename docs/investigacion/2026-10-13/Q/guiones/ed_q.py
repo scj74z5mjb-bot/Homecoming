@@ -317,5 +317,8 @@ rep("@keyframes bzDeriva{from{transform:translateX(0)}to{transform:translateX(ca
 # 18 · Revisión 8 (4; pedido del coordinador, 14 oct, noche): la franja del pago tapaba la hoja que se abría encima (por ejemplo «Ya pagué» otra vez antes de 4 s, a 320 × 568). Ahora, al abrirse
 #      cualquier hoja, la franja se cierra (sin deshacer: el pago queda anotado; si traía un logro esperando, sale cuando se cierre la hoja, como siempre).
 rep("function openSheet(html,re,fo){", "function openSheet(html,re,fo){if(pbOn())payBarOff(); /* Q · 18 · la franja del pago no tapa la hoja */")
+# 19 · Revisión 8 (5; pedido del coordinador, 14 oct, noche): con un nombre largo a 320 px el « · » podía quedar al principio del renglón («Préstamo Popular / · ₡165,000»). Ahora el espacio de
+#      antes del «·» no se corta (U+00A0): el «·» queda siempre pegado al nombre. Sin texto nuevo.
+rep("$('pbB').textContent=String(o.name)+' · '+money(o.amount);", "$('pbB').textContent=String(o.name)+'\\u00a0· '+money(o.amount);")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))

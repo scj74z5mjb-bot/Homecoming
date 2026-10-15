@@ -1,0 +1,13 @@
+      falló con su error [mitad] · .paybar{top:auto!important;bottom:150px!important}
+      falló con su error [cruza] · .paybar{top:auto!important;bottom:calc(100vh - 470px)!important}
+      falló con su error [margen] · .paybar{left:4px!important;right:4px!important}
+      falló con su error [corta] · #pbB{white-space:nowrap!important;overflow:hidden!important}
+      falló con su error [alto] · #pbB{padding-bottom:40px!important}
+      falló con su error [franja] · (()=>{window.payBar=function(o){toast(t('pay_toast',{hours:o.hours}))}})()
+      falló con su error [texto] · copia del código: t('pay_toast',{hours:o.hours})
+      falló con su error [texto] · copia del código: money(o.amount)
+      falló con su error [aria] · document.getElementById('paybar').removeAttribute('aria-live')
+      falló con su error [siguiente] · (()=>{window.transition=function(fn){}})()
+VISTA FALLAR franja-del-pago-arriba-sin-tapar-el-boton-y-sin-cortes: 10 de 10 sabotajes fallaron, cada uno con su error: [mitad] [cruza] [margen] [corta] [alto] [franja] [texto] [texto] [aria] [siguiente]
+romper: True | comprobaciones: 1 | con falla: 1 | errores de consola: ninguno
+OK

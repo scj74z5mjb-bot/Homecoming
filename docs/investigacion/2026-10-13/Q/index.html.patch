@@ -372,7 +372,7 @@
 + e.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();payBarOff();}});}
 +function pbTimer(){clearTimeout(pbT);const e=$('paybar');if(!e||e.contains(document.activeElement))return;pbT=setTimeout(payBarOff,4000);}
 +function payBar(o){const e=$('paybar');if(!e)return;pbArma(e);const a=e.classList.contains('on');e._o=o;e.style.transition='';e.style.transform='';if(a){e.classList.remove('on');void e.offsetWidth;}e.classList.add('on');
-+ $('pbA').textContent=t('pay_toast',{hours:o.hours});$('pbB').textContent=String(o.name)+' · '+money(o.amount);$('pbUndo').textContent=t('undo');pbTimer();} /* el texto va después de hacerla visible: así el lector de pantalla lo anuncia */
++ $('pbA').textContent=t('pay_toast',{hours:o.hours});$('pbB').textContent=String(o.name)+'\u00a0· '+money(o.amount);$('pbUndo').textContent=t('undo');pbTimer();} /* el texto va después de hacerla visible: así el lector de pantalla lo anuncia */
 +function payBarOff(){const e=$('paybar');clearTimeout(pbT);if(!e)return;if(e.contains(document.activeElement))document.activeElement.blur();e.classList.remove('on');e.style.transition='';e.style.transform='';e._o=null;achFlush();} /* al irse (sola, tocada, deslizada o con Escape), sale el «Logro nuevo» que esperaba, abajo como siempre */
 +function pbOn(){const e=$('paybar');return !!e&&e.classList.contains('on');}
 +let toastLater=[];function toast(m){if(tourI>=0){toastLater.push(m);return;}if(m&&typeof m==='object'){payBar(m);return;} /* Q · 14 · los pagos van a la franja de arriba */ /* v7.29 · durante el recorrido los avisos esperan (6e8 B) */const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}

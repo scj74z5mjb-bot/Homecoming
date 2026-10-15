@@ -1115,12 +1115,12 @@ def pb_mal(r, bt, antes, via, k):
     if r['b'] > r['H'] / 2: m.append((k, via, '[mitad] la franja baja de la mitad de la pantalla', round(r['b']), r['H']))
     if bt and not (r['b'] <= bt['t'] or r['t'] >= bt['b'] or r['r'] <= bt['l'] or r['l'] >= bt['r']): m.append((k, via, '[cruza] la franja tapa el botón tocado', [round(r['t']), round(r['b'])], bt))
     if abs(r['l'] - 16) > .5 or abs(r['W'] - 16 - r['r']) > .5: m.append((k, via, '[margen] 16 px a cada lado', r['l'], r['W'] - r['r']))
-    if not (72 <= r['h'] <= 110): m.append((k, via, '[alto] fuera de 72–110 px (84 con una línea fuerte; con un nombre largo a 320 la línea fuerte va en dos y crece: el texto no se corta)', round(r['h'], 1)))
+    if not (72 <= r['h'] <= 120): m.append((k, via, '[alto] fuera de 72–120 px (84 con una línea fuerte; con un nombre largo a 320 la línea fuerte va en dos y crece: el texto no se corta; revisión 8 (5): con el «·» pegado al nombre, «Préstamo Popular» a 320 en español va en tres renglones abajo y llega a 114 px; el tope era 110)', round(r['h'], 1)))
     for n in ('A', 'B', 'U'):
         x = r[n]
         if x['sw'] > x['cw'] + 1 or x['sh'] > x['ch'] + 1 or x['l'] < r['l'] or x['r'] > r['r'] or x['t'] < r['t'] or x['b'] > r['b']: m.append((k, via, f'[corta] el texto {n} se corta o se sale', x)); break
     # arreglo del 14 oct (tarde): línea fuerte = pay_toast (el texto de siempre; t() pone «1 hora» en singular); línea chica = el nombre de la deuda · el monto pagado (S.payments, money()); sin ✓ en el texto
-    qa = r['qb']; qb = f"{r['name']} · {r['monto']}"
+    qa = r['qb']; qb = f"{r['name']}\u00a0· {r['monto']}"   # revisión 8 (5): el espacio de antes del «·» no se corta (U+00A0)
     if not qa.startswith('Pago anotado. ' if es else 'Payment saved. ') or r['horas'] not in qa: m.append((k, via, '[texto] pay_toast cambió', qa))
     if '✓' in r['A']['tx'] + r['B']['tx']: m.append((k, via, '[texto] el ✓ quedó también en el texto', r['A']['tx'], r['B']['tx']))
     if r['A']['tx'] != qa or r['B']['tx'] != qb or r['U']['tx'] != ('Deshacer' if es else 'Undo'): m.append((k, via, '[texto]', r['A']['tx'], r['B']['tx'], r['U']['tx'], qa, qb))
@@ -1359,6 +1359,31 @@ async def _(b, o):
             await ctx.close()
     if not ROMPER: print('      franja y hoja (ancho, alto, hoja: franja antes, franja con la hoja, qué hay donde estaba la franja, hoja abierta): ' + ' · '.join(f'{k}: {v}' for k, v in PB_HF.items()))
     if malos: return f'la franja y la hoja: {malos[:3]}'
+# Revisión 8 (5) · el « · » de la línea chica nunca empieza renglón: el espacio de antes es U+00A0. A 320, 360 y 390, con «Préstamo Popular» (pago desde Deudas) y con «Tarjeta BAC» (Hoy):
+# el «·» va en el mismo renglón que la letra de antes (se mide con Range carácter por carácter). Se dice cuántos renglones tiene la línea chica y el alto de la franja.
+JS_PUNTO = """(()=>{const e=document.getElementById('pbB'),n=e.firstChild,t=n?n.textContent:'',i=t.indexOf('·');if(i<1)return {t:t,i:i};const R=k=>{const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+1);const q=r.getClientRects();return q.length?q[q.length-1]:null};
+ const a=R(i-2),c=R(i),lh=parseFloat(getComputedStyle(e).lineHeight),eb=e.getBoundingClientRect();return {t:t,i:i,antes:t.charCodeAt(i-1),ya:a&&a.top,yp:c&&c.top,lineas:Math.round(eb.height/lh),alto:Math.round(document.getElementById('paybar').getBoundingClientRect().height)}})()"""
+VPUNTO = [VS("String(o.name)+'\\u00a0· '+money(o.amount)", "String(o.name)+' · '+money(o.amount)", '[punto]')]
+PB_PUNTO = {}
+@ck('franja-el-punto-no-empieza-renglon', 'pro', multi=True, var=VPUNTO)
+async def _(b, o):
+    malos = []
+    for W in (320, 360, 390):
+        for lang in ('es', 'en'):
+            for cual in ('Pr', 'hoy'):
+                ctx, pg = await o(W=W, H=844 if W > 320 else 568, lang=lang)
+                if cual == 'Pr':
+                    await ir(pg, 'debts', 900); await ev(pg, "(()=>{const d=S.debts.find(d=>/^Pr/.test(d.name));shPay(d.id,Math.round(d.min))})()")
+                else:
+                    await ir(pg, 'today', 900); await pg.click('#view .focus-card [data-action=pay]')
+                await esp(pg, 700); await pg.click('#sheet [data-action=pay-confirm]'); await esp(pg, 900)
+                r = await ev(pg, JS_PUNTO); k = (W, lang, cual); PB_PUNTO[k] = (r.get('t'), r.get('lineas'), r.get('alto'))
+                if r.get('i', -1) < 1: malos.append((k, '[prueba] no está el «·»', r)); continue
+                if r['antes'] != 160: malos.append((k, '[punto] antes del «·» tiene que ir U+00A0', r['antes']))
+                if r['ya'] is None or r['yp'] is None or abs(r['ya'] - r['yp']) > 1: malos.append((k, '[punto] el «·» empieza renglón', r))
+                await ctx.close()
+    if not ROMPER: print('      la línea chica (ancho, idioma, deuda: texto, renglones, alto de la franja en px): ' + ' · '.join(f'{k}: {v}' for k, v in PB_PUNTO.items()))
+    if malos: return f'el punto de la línea chica: {malos[:3]}'
 # Los otros avisos siguen abajo, como siempre (aquí se deja ver .toast, que las medidas esconden).
 VOT = [V('.toast{top:20px!important;bottom:auto!important}', '[abajo]'),
        VS("if(m&&typeof m==='object'){payBar(m);return;}", "if(m){payBar(typeof m==='object'?m:{name:m,hours:0});return;}", '[otros]')]

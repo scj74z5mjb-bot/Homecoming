@@ -1,0 +1,4 @@
+      falló con su error [punto] · copia del código: String(o.name)+'\u00a0· '+money(o.amount)
+VISTA FALLAR franja-el-punto-no-empieza-renglon: 1 de 1 sabotajes fallaron, cada uno con su error: [punto]
+romper: True | comprobaciones: 1 | con falla: 1 | errores de consola: ninguno
+OK
