@@ -1,3 +1,4 @@
+# v7.61 (W23): con una A guardada en localStorage 'homecoming.proto.resalte' (antes dibujaba la raya) la etiqueta D sale igual; A, B, C y E dejaron de esperarse. Falla con la v7.60.2.
 # spec 6l J (Wilmer, 2026-10-02): en el recorrido de Tu plan, la forma D pone la etiqueta «Esto pagás / al mes» («Your monthly / payment»)
 # a la DERECHA del número, en dos líneas, y la tarjeta ya no lleva la balanza. A 320 no cabe (medido): la etiqueta baja con la flecha arriba.
 # spec 6l N (Wilmer, 3 oct, etiqueta D opción C): la etiqueta queda a la MITAD del número (antes ~4 px alta): se mide el centro de la etiqueta contra el centro del texto del número
@@ -28,7 +29,7 @@ async def main():
                     ctx = await b.new_context(viewport={'width': W, 'height': 844}, device_scale_factor=2)
                     pg = await ctx.new_page(); errs = []
                     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-                    await pg.add_init_script("try{localStorage.setItem('homecoming.proto.resalte','D')}catch(e){}")
+                    await pg.add_init_script("try{localStorage.setItem('homecoming.proto.resalte','A')}catch(e){}")   # v7.61 (W23): un A guardado en el teléfono (la raya) ya no se lee: sale la etiqueta D de todas formas
                     await pg.goto(APP); await pg.wait_for_timeout(400)
                     await pg.evaluate(f"S=sample();S.lang='{lang}';S.budget={presu};S.onboarded=true;S.toured=true;save();startTour('debts',0)")
                     await pg.wait_for_timeout(1500)
