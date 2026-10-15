@@ -494,3 +494,6 @@ Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #
 
 FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
 ```
+
+### Revisión de 12 y 14 rehechos (15 oct, 21:04Z, revisor-entrega, opus, esfuerzo alto)
+Corrección: el «2.048 → 51» de arriba no quiere decir que la sombra se fue. `chk_sombra.py` solo mira afuera de la silueta opaca, y en el 12 queda una franja gris opaca de 20–25 px bajo el doblez (11.091 px de sombra del original quedaron opacos; el 09 aprobado tiene 3.266). `quitar_sombra.py` solo cortó la cola semitransparente y deja el borde en escalera. Comparable a la cuña del 09; no es «sin sombra». El 14 trae 5 monedas y 5 paracaídas, pero no los dobleces de «crease». Ortografía, verde, piezas, esquinas, margen y el script: bien en los dos.
