@@ -630,6 +630,14 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 - **Idioma (decisión de Wilmer, 2026-09-27):** primero los 26 en español. Después se hace un segundo set en inglés. Mientras no exista el set en inglés, la app en inglés muestra los stickers en español. Cómo se nombran e integran los de inglés se define en este spec antes de generarlos.
 - **Peso:** cada sticker suma a `index.html`. Se mide con el primer lote y entra en la decisión de peso pendiente (sección 6c).
 - **De cerca (v7.25, sección 6e5 A6):** el script escribe además una copia de 960×960 por sticker en `app/stk/stk-NN.webp`, fuera de `index.html`. La app la pide solo cuando se toca el sticker; mientras carga (o sin red) se ve la de 288. Una prueba verifica que cada `stk_<id>` del mapa tenga su archivo de 960 y que no sobre ninguno.
+- **09 a 26 (15 oct 2026; generados por el chat de Diseño con el modelo de imagen de Weave, no con Astra).** Visto bueno de Wilmer: 09, 13, 15 y 16 a las 20:10:57Z («Si, a todos los stickers que te sean posibles»); 10 a 26 a las 22:29:19Z, en tarjeta: «Sí» (libro de Diseño, STK-VB y STK-VB2; avisos D028 a D030). Archivos de 2048×2048 con transparencia en `/mnt/project-files/diseno/weave-15oct/listos/`; se copian a `arte/stickers/` y entran con `integrar_stickers.py` igual que los de Astra (mismo tamaño en la app, misma copia de 960). Los prompts de cada uno están en `docs/investigacion/2026-10-15/weave/NOTAS.md` (rama de Diseño) y `arte/prompts/stickers-astra.md` está al día con lo que cambió:
+  - **15 a 21, las horas:** un gallo cantando en un poste en vez del reloj de arena (Wilmer, tarjeta del hilo de Diseño, 18:28:11Z: «Gallo»). 15 «8 HORAS» con un sol que sale; 16 «1 SEMANA» con el sol arriba; 17 «1 MES» con una luna; 18 «2 MESES» con dos; 19 «3 MESES» con tres; 20 «MEDIO AÑO» con media luna (Wilmer, tarjeta, 21:48:26Z: «Media luna»); 21 «UN AÑO» con doce lunas pequeñas en arco.
+  - **24 «MADRUGADOR»:** un chorreador con su taza, ya no un gallo (el gallo quedó para las horas).
+  - **26 «DICIEMBRE»:** el tamal con la hoja en índigo.
+  - **09 a 12, el colchón:** la forma del 09 (insignia redonda con ocho ondas), no la píldora. Las demás formas, como el prompt.
+  - Lo demás de esta sección no cambia: la lógica de cada logro, la rotación, la caída, la sombra y el orden de `ACH`. No hay texto nuevo en la app.
+  - **Peso:** unos 241 KB más en `index.html` (medida de Diseño; se vuelve a medir al integrar). Al integrar se sube el caché (regla 3), salvo que entren en una versión que todavía no se ha publicado y ya tiene su caché propio.
+  - **Para las pruebas con personas:** la media luna del 20 puede leerse como «medio mes» (nota de Diseño).
 
 ## 6j. Respaldo automático y otros teléfonos, cifrado de punta a punta (opción B, aprobada por Wilmer el 2026-09-29; v7.37)
 
@@ -2084,7 +2092,7 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 | **v7.72 · Bienvenida viva** | **Entra solo si el arte está aprobado antes del 23 oct; si no, sale de la beta** (Wilmer, 14 oct, 6:21 p. m. CR, «todo lo recomendado» en `docs/tablero/llegar-al-30-2026-10-14.md` de `claude/tablero`; T059). La casa con vecinos, cables, carrito y zaguate; después de U6 (v7.66), que también toca la bienvenida | El arte de Wilmer (T1b, W14 a W16) |
 | ~~v7.73 · Dólares~~ | **Sale de la beta** (Wilmer, 14 oct, 6:21 p. m. CR, «todo lo recomendado» en `docs/tablero/llegar-al-30-2026-10-14.md` de `claude/tablero`; T059): X1 y deudas en dólares | — |
 | **v7.74 · Lista para la beta** | **U4**: «Contanos», `APP_V`, la guía y la encuesta, el plan de pruebas al día | Todo lo de arriba |
-| Cualquier versión | Stickers 09, 13, 15 y 16 (`herramientas/integrar_stickers.py`) | Que Wilmer los genere |
+| Cualquier versión | Stickers 09 a 26 (6i, «09 a 26»; `herramientas/integrar_stickers.py`) | Nada: los 26 tienen el visto bueno de Wilmer (15 oct, 22:29:19Z) |
 | **Ensayo** | Wilmer, en su iPhone, con la URL final de `beta`, de día y de noche: el recorrido completo como persona nueva; el inglés revisado por una persona (12 oct); `whatsapp://` y `wa.me` desde la app instalada. **Un Android prestado:** abrir desde WhatsApp, instalar y «Contanos» | Su tiempo y un Android |
 | **Beta** | 5 a 8 personas. Desde aquí, todo arreglo pasa por `beta-prueba` antes de `beta` | Su sí |
 
