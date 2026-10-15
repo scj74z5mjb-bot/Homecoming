@@ -1,0 +1,4 @@
+      falló con su error [tapa] · copia del código: function openSheet(html,re,fo){if(pbOn())payBarOff();
+VISTA FALLAR franja-se-cierra-al-abrir-una-hoja: 1 de 1 sabotajes fallaron, cada uno con su error: [tapa]
+romper: True | comprobaciones: 1 | con falla: 1 | errores de consola: ninguno
+OK

@@ -1,0 +1,4 @@
+      franja y hoja (ancho, alto, hoja: franja antes, franja con la hoja, qué hay donde estaba la franja, hoja abierta): (320, 568, 'pay'): (True, True, 'franja', True) · (320, 568, 'extra'): (True, True, 'franja', True) · (390, 844, 'pay'): (True, True, 'franja', True) · (390, 844, 'extra'): (True, True, 'franja', True)
+FALLA franja-se-cierra-al-abrir-una-hoja: la franja y la hoja: [((320, 568, 'pay'), '[tapa] con la hoja abierta la franja sigue ahí', {'pb': True, 'vis': 'visible', 'op': 1, 'hoja': True, 'encima': 'franja', 'pagos': 6}), ((320, 568, 'extra'), '[tapa] con la hoja abierta la franja sigue ahí', {'pb': T
+romper: False | comprobaciones: 1 | con falla: 1 | errores de consola: ninguno
+FALLA

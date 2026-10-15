@@ -1335,6 +1335,30 @@ async def _(b, o):
                 if fin['cola']: malos.append((k, '[deshecho] el logro sigue en la cola', fin['cola']))
     if not ROMPER: print('      Deshacer desde la franja (idioma, pago, ms hasta «Sí»: avisos de abajo después): ' + ' · '.join(f'{k}: {v}' for k, v in PB_DES.items()))
     if malos: return f'Deshacer con un logro en la cola: {malos[:3]}'
+# Revisión 8 (4) · al abrirse una hoja la franja del pago se cierra (sin deshacer). A 320×568 y 390×844: paga en Hoy, y antes de 4 s abre «Ya pagué» otra vez o «Me cayó plata extra».
+# Con la hoja abierta: la franja no está (ni a la vista ni encima: en su lugar se toca la hoja o el velo), el pago sigue anotado y no salió «Último pago deshecho.».
+JS_HF = """(()=>{const p=document.getElementById('paybar'),r=p.getBoundingClientRect(),cs=getComputedStyle(p),el=document.elementFromPoint(innerWidth/2,Math.max(20,(r.top+r.bottom)/2));
+ return {pb:pbOn(),vis:cs.visibility,op:+cs.opacity,hoja:sheetOpen(),encima:el?(el.closest('#paybar')?'franja':el.closest('#sheet')?'hoja':(el.id||el.className||el.tagName)):null,pagos:S.payments.length}})()"""
+VHF = [VS("function openSheet(html,re,fo){if(pbOn())payBarOff();", "function openSheet(html,re,fo){", '[tapa]')]
+PB_HF = {}
+@ck('franja-se-cierra-al-abrir-una-hoja', 'pro', multi=True, var=VHF)
+async def _(b, o):
+    malos = []
+    for W, H in ((320, 568), (390, 844)):
+        for otra in ('pay', 'extra'):
+            ctx, pg = await o(W=W, H=H); await pg.add_style_tag(content='.toast{display:block!important}'); await ir(pg, 'today', 900)
+            await pg.click('#view .focus-card [data-action=pay]'); await esp(pg, 700); await pg.click('#sheet [data-action=pay-confirm]'); await esp(pg, 1300)
+            a = await ev(pg, "({pb:pbOn(),pagos:S.payments.length})")
+            await ev(pg, JS_GRABA)
+            await pg.click('#view .focus-card [data-action=pay]' if otra == 'pay' else '#view [data-action=extra]'); await esp(pg, 700)
+            r = await ev(pg, JS_HF); av = await ev(pg, "(()=>{clearInterval(window.__avI);return window.__av.filter(x=>x.to).map(x=>x.tx)})()")
+            k = (W, H, otra); PB_HF[k] = (a['pb'], r['pb'], r['encima'], r['hoja'])
+            if not a['pb'] or not r['hoja']: malos.append((k, '[prueba] tiene que estar la franja antes y la hoja abierta después', a, r)); continue
+            if r['pb'] or r['vis'] != 'hidden' or r['encima'] == 'franja': malos.append((k, '[tapa] con la hoja abierta la franja sigue ahí', r))
+            if r['pagos'] != a['pagos'] or any(x in ('Último pago deshecho.', 'Last payment undone.') for x in av): malos.append((k, '[deshace] cerrar la franja no puede deshacer el pago', a, r, av))
+            await ctx.close()
+    if not ROMPER: print('      franja y hoja (ancho, alto, hoja: franja antes, franja con la hoja, qué hay donde estaba la franja, hoja abierta): ' + ' · '.join(f'{k}: {v}' for k, v in PB_HF.items()))
+    if malos: return f'la franja y la hoja: {malos[:3]}'
 # Los otros avisos siguen abajo, como siempre (aquí se deja ver .toast, que las medidas esconden).
 VOT = [V('.toast{top:20px!important;bottom:auto!important}', '[abajo]'),
        VS("if(m&&typeof m==='object'){payBar(m);return;}", "if(m){payBar(typeof m==='object'?m:{name:m,hours:0});return;}", '[otros]')]

@@ -1,0 +1,4 @@
+      franja y hoja (ancho, alto, hoja: franja antes, franja con la hoja, qué hay donde estaba la franja, hoja abierta): (320, 568, 'pay'): (True, False, 'shade', True) · (320, 568, 'extra'): (True, False, 'shade', True) · (390, 844, 'pay'): (True, False, 'shade', True) · (390, 844, 'extra'): (True, False, 'shade', True)
+OK    franja-se-cierra-al-abrir-una-hoja
+romper: False | comprobaciones: 1 | con falla: 0 | errores de consola: ninguno
+OK

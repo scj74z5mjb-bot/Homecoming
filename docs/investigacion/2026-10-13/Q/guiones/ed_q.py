@@ -314,5 +314,8 @@ rep("@keyframes bzDeriva{from{transform:translateX(0)}to{transform:translateX(ca
     "/* Q · 17 · Ken Burns: a escala 1,10 anclada abajo (origen abajo a la izquierda: crece hacia arriba y a la derecha), de borde a borde en 20 s y de vuelta */\n"
     "@media (prefers-reduced-motion:no-preference){.bz-kb .bz-camara{transform-origin:0 100%;transform:scale(1.1)}.bz-kb.bz-fin .bz-camara{animation:bzKB 20s cubic-bezier(.37,0,.63,1) infinite alternate}}\n"
     "@keyframes bzKB{from{transform:translateX(0) scale(1.1)}to{transform:translateX(var(--bz-kbx)) scale(1.1)}}\n")
+# 18 · Revisión 8 (4; pedido del coordinador, 14 oct, noche): la franja del pago tapaba la hoja que se abría encima (por ejemplo «Ya pagué» otra vez antes de 4 s, a 320 × 568). Ahora, al abrirse
+#      cualquier hoja, la franja se cierra (sin deshacer: el pago queda anotado; si traía un logro esperando, sale cuando se cierre la hoja, como siempre).
+rep("function openSheet(html,re,fo){", "function openSheet(html,re,fo){if(pbOn())payBarOff(); /* Q · 18 · la franja del pago no tapa la hoja */")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))
