@@ -1487,7 +1487,7 @@ function simulate(debts,budget,method,opts={}){
   for(let month=1;month<=1200;month++){
     const opening=ds.reduce((t,d)=>t+d.balance,0),m1=month===1&&alloc;
     ds.forEach(d=>{const it=cents(Math.max(d.balance,0)*d.apr/1200);d.balance=cents(d.balance+it);interest=cents(interest+it);});
-    let pot=cents(budget+(month===1?(opts.oneTime||0):0)+carry);if(month===1&&opts.firstLess>0)pot=cents(Math.max(0,pot-opts.firstLess)); /* v7.61 · spec 8d.1 (regla A): lo pagado este mes a deudas quitadas sale del pago del mes 1, sin bajar de 0 y sin pasar al mes siguiente */if(opts.pauseMonth===month)pot=0;const full=pot>=budget-.005;carry=0;
+    let pot=cents(budget+(month===1?(opts.oneTime||0):0)+carry);if(month===1&&opts.firstLess>0)pot=cents(Math.max(Math.min(pot,liveMins),pot-opts.firstLess)); /* v7.61 · spec 8d.1 (regla A): lo pagado este mes a deudas quitadas sale del pago del mes 1, nunca por debajo de las pólizas y los mínimos de las que quedan (como «Cuánto va a cada deuda») y sin pasar al mes siguiente */if(opts.pauseMonth===month)pot=0;const full=pot>=budget-.005;carry=0;
     if(pot<0){carry=pot;pot=0;}
     ds.forEach((d,i)=>{if(d.balance>.005&&d.ins>0){const f=cents(Math.min(d.ins,pot));pot=cents(pot-f);fees=cents(fees+f);if(m1)alloc[i]=cents(alloc[i]+f);}});
     ds.forEach((d,i)=>{const p=cents(Math.min(d.balance,Math.max(0,d.min-(d.ins||0)),pot));d.balance=cents(d.balance-p);pot=cents(pot-p);if(m1)alloc[i]=cents(alloc[i]+p);});
@@ -1540,7 +1540,7 @@ function monthStart(){return monthBase(S.debts);} /* v7.61 · la base del mes (F
 /* la meta del mes (6e5 B): la que el motor ataca con los saldos del inicio del mes; si esa ya quedó en cero, la siguiente con los saldos de hoy; sin deudas con saldo, ninguna */
 /* v7.61 · F6 · a qué deudas les llega lo de más: el primer mes del plan desde la base del mes (con F5 A) en que lo de más le llega a alguna que hoy tiene saldo. Lo usan «Lo de más va a» de Tu plan, la meta del mes, ¿Y si…? y el paso 5 */
 function moreTo(ds,budget,method){const h=[],g=goneSum(ds,budget);simulate(f5Base(ds,budget,method,g),budget,method,{hits:h,firstLess:g});for(const L of h){const nm=L.filter(i=>ds[i]&&ds[i].balance>.005);if(nm.length)return nm;}return [];}
-function targetDebt(){const g=goneSum(S.debts,S.budget),sp=monthSplit(f5Base(S.debts,S.budget,S.method,g),bud1(S.budget,g),S.method),tg=sp.target!=null?S.debts[sp.target]:null;if(tg&&tg.balance>.005)return tg;
+function targetDebt(){const g=goneSum(S.debts,S.budget),F=f5Base(S.debts,S.budget,S.method,g),sp=monthSplit(F,bud1(F,S.budget,g),S.method),tg=sp.target!=null?S.debts[sp.target]:null;if(tg&&tg.balance>.005)return tg;
   const mt=moreTo(S.debts,S.budget,S.method);if(mt.length)return S.debts[mt[0]]; /* revisión 2 de v7.61: si la meta de la base ya quedó en cero hoy, la que sigue en el mismo plan (la de Tu plan), no la de los saldos de hoy */
   const now=monthSplit(S.debts,S.budget,S.method);if(now.target!=null&&S.debts[now.target].balance>.005)return S.debts[now.target];const o=rank(S.debts,S.method);return o.length?S.debts[o[0]]:null;}
 /* lo que el plan le da cada mes a d (6e5 B, «libera»): el pago del mes menos lo que se cobra en las otras deudas con saldo que no quedan en cero antes que ella */
@@ -1563,7 +1563,7 @@ function d1State(debts,budget,opt){const ym=localISO().slice(0,7),B=Math.round(b
 /* v7.61 · spec 8d.1 · los pagos regulares de este mes a deudas que ya no están en la lista (no los de la deuda de la bienvenida), por deuda; goneSum: su suma, cada deuda redondeada a colones como su fila en «Cuánto va a cada deuda» */
 function goneOf(debts,D1){const ym=localISO().slice(0,7),gone=Object.create(null);S.payments.forEach(p=>{if(!p.extra&&p.date.startsWith(ym)&&!debts.some(d=>d.id===p.debt)&&!D1.att.includes(p))(gone[p.debt]=gone[p.debt]||[]).push(p);});return gone;}
 function goneSum(debts,budget){const g=goneOf(debts,d1State(debts,budget));return Object.keys(g).reduce((a,id)=>a+Math.round(g[id].reduce((t,p)=>t+p.total,0)),0);}
-const bud1=(budget,g)=>g>0?Math.max(0,Math.round(budget)-g):budget; /* el pago del mes 1 para repartir la parte de cada deuda, como en «Cuánto va a cada deuda»; sin deudas quitadas, el de siempre */
+const bud1=(ds,budget,g)=>{if(!(g>0))return budget;const b=Math.round(budget);return Math.max(Math.min(b,ds.reduce((a,d)=>a+dueMin(d),0)),b-g);}; /* el pago del mes 1 para repartir la parte de cada deuda, como en «Cuánto va a cada deuda» (con lo de las quitadas, al menos las pólizas y los mínimos); sin deudas quitadas, el de siempre */
 function monthPayments(debts=S.debts,budget=S.budget,method=S.method,opt){ /* this month's payment per debt, in due-day order; v7.25 · también para el resultado de Armá tu plan */
   /* v7.59 · spec 6l S «Pago a medias» (P6 a, Wilmer 6 oct) y 6l U2 regla 2 (b): el plan del mes se calcula una vez, con los saldos de INICIO del mes (lo de hoy + el capital de lo pagado este mes), y a cada deuda
      le toca su parte. Lo que falta de una deuda = su parte − la suma del total de sus pagos regulares de este mes (no los «extra»), sin bajar de 0. Una deuda que no recibió nada pide su parte; una que recibió
@@ -2287,7 +2287,7 @@ function planEndLabel(ds,R,mp){const e=planEnd(ds,R,mp);return monthsLabel(e.m,e
    Devuelve m (el mes del plan en que terminás), sh (0, o 1 con el arreglo de antes) y R (el plan del que salen las fechas de cada deuda). */
 function monthBase(ds){return ds.map(d=>({...d,balance:cents(d.balance+monthRegular(d).reduce((t,p)=>t+principalOf(p),0))}));}
 /* v7.61 · la base del mes con F5 A: lo pagado este mes de más que la parte del plan no vuelve a la base (nunca por debajo del saldo de hoy). De aquí salen «Terminás» (F2), «Lo de más va a» (F6), «Esa plata va a» (17c) y el paso 5 */
-function f5Base(ds,budget,method,g=goneSum(ds,budget)){const B=monthBase(ds),sp=monthSplit(B,bud1(budget,g),method); /* 8d.1: la parte de cada deuda con el pago del mes menos lo de las deudas quitadas */return B.map((d,i)=>{const own=Math.round(monthRegular(d).reduce((t,p)=>t+(+p.total||0),0)),over=own-(sp.short?0:sp.amount[i]||0);
+function f5Base(ds,budget,method,g=goneSum(ds,budget)){const B=monthBase(ds),sp=monthSplit(B,bud1(B,budget,g),method); /* 8d.1: la parte de cada deuda con el pago del mes menos lo de las deudas quitadas */return B.map((d,i)=>{const own=Math.round(monthRegular(d).reduce((t,p)=>t+(+p.total||0),0)),over=own-(sp.short?0:sp.amount[i]||0);
     return over>0?{...d,balance:cents(Math.max(ds[i].balance,d.balance-over))}:d;});}
 function planEndQ(ds,budget,method,R,mp,opt){const D=d1State(ds,budget,opt),old=()=>({...planEnd(ds,R,mp),R,q:false});
   if(D.mode==='covered'||D.att.length)return old();
