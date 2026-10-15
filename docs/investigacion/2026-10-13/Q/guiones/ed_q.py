@@ -301,5 +301,18 @@ for sel in ('h1{animation:bzEntraTit', '.eyebrow{animation:bzEntraTxt', '.lead{a
     rep(".bz-entra.bz-listo .bz-texto " + sel, ".bz-entra .bz-texto " + sel)
 rep("@media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-brillo,.bz-cuadro,.bz-texto>*{animation:none!important}",
     "@media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-brillo,.bz-cuadro,.bz-funde .bz-cuadro,.bz-texto>*{animation:none!important}")
+# 17 · Revisión 8 (3; pedido del coordinador, 14 oct, noche; Wilmer pidió «toda la animación pasando»): en pantallas donde la cámara mide casi lo mismo que la pantalla (se puede deslizar
+#      menos de 40 px: 375×667, 390×844 con la barra de la publicable, 320×568…) la cámara quedaba quieta. Ahí va un movimiento lento tipo «Ken Burns»: la cámara a escala 1,10 anclada abajo
+#      (crece hacia arriba: se recorta cielo, no la calle ni las casas de abajo) y que va de un borde al otro en ese 10 % y vuelve: 20 s de ida y 20 de vuelta (40 s por vuelta, lo más rápido del
+#      encargo: 40–60 s), curva suave de seno (cubic-bezier(.37,0,.63,1)), solo transform. Antes de arrancar ya está a escala 1,10 en el borde izquierdo (no salta). Donde hay 40 px o más
+#      (390×844 sin barra: 66 px) sigue la deriva de siempre (70 s). Con «reducir movimiento», nada se mueve (la cámara centrada a escala 1, como antes).
+rep("  s.classList.toggle('bz-apretado',disp-E<texto-.5);\n",
+    "  s.classList.toggle('bz-apretado',disp-E<texto-.5);\n"
+    "  const kb=C*1400/1045-vis<40;s.classList.toggle('bz-kb',kb);s.style.setProperty('--bz-kbx',(vis-1.1*C*1400/1045)+'px'); /* Q · 17 · Ken Burns donde no hay para dónde deslizarse */\n")
+rep("@keyframes bzDeriva{from{transform:translateX(0)}to{transform:translateX(calc(var(--bz-vis) - var(--bz-ancho)))}}\n",
+    "@keyframes bzDeriva{from{transform:translateX(0)}to{transform:translateX(calc(var(--bz-vis) - var(--bz-ancho)))}}\n"
+    "/* Q · 17 · Ken Burns: a escala 1,10 anclada abajo (origen abajo a la izquierda: crece hacia arriba y a la derecha), de borde a borde en 20 s y de vuelta */\n"
+    "@media (prefers-reduced-motion:no-preference){.bz-kb .bz-camara{transform-origin:0 100%;transform:scale(1.1)}.bz-kb.bz-fin .bz-camara{animation:bzKB 20s cubic-bezier(.37,0,.63,1) infinite alternate}}\n"
+    "@keyframes bzKB{from{transform:translateX(0) scale(1.1)}to{transform:translateX(var(--bz-kbx)) scale(1.1)}}\n")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))

@@ -1,0 +1,38 @@
+      falló con su error [capas] · copia del código: <div class="bz-escena" aria-hidden="true">
+      falló con su error [carga] · copia del código: src="stk/barrio-escena-noche.webp"
+      falló con su error [alt] · copia del código: src="stk/barrio-perro-dia.png" alt=""
+      falló con su error [alto] · .bz-escena{height:200px!important}
+      falló con su error [alto] · .onb.onb-barrio{--bz-alto:480px!important}
+      falló con su error [camara-ancho] · .bz-camara{width:100%!important}
+      falló con su error [ancho] · body.onb-barrio main{padding:22px 20px 112px!important}
+      falló con su error [noche] · .bz-noche{opacity:0!important}
+      falló con su error [noche] · :root.light .bz-noche{opacity:1!important}
+      falló con su error [perro] · .bz-perro{left:10%!important}
+      falló con su error [perro] · .bz-perro.bz-n{top:40%!important}
+      falló con su error [calle] · body.onb-barrio main{background:var(--ink)!important}
+      falló con su error [texto-sobre-arte] · .bz-calle{margin-top:-120px!important}
+      falló con su error [scroll] · .bz-escena{margin-right:-60px!important}
+      falló con su error [pix] · .bz-fondo{opacity:0!important}
+      falló con su error [calle] · copia del código: onbStep===0&&!bvOpt());
+VISTA FALLAR bienvenida-barrio-capas-y-composicion: 16 de 16 sabotajes fallaron, cada uno con su error: [capas] [carga] [alt] [alto] [alto] [camara-ancho] [ancho] [noche] [noche] [perro] [perro] [calle] [texto-sobre-arte] [scroll] [pix] [calle]
+      falló con su error [camara-quieta] · .bz-camara{animation:none!important}
+      falló con su error [perro-quieto] · .bz-perro{animation:none!important}
+      falló con su error [estrellas-quietas] · .bz-estrellas{animation:none!important}
+      falló con su error [reducir-mueve] · .bz-camara{animation:bzDeriva 70s ease-in-out -35s infinite alternate!important}.bz-perro{animation:bzRespira 
+      falló con su error [reducir-centro] · copia del código: .bz-camara{transform:translateX(calc((var(--bz-vis) - var(--
+VISTA FALLAR bienvenida-barrio-camara-perro-estrellas-y-reducir-movimiento: 5 de 5 sabotajes fallaron, cada uno con su error: [camara-quieta] [perro-quieto] [estrellas-quietas] [reducir-mueve] [reducir-centro]
+      falló con su error [quieta] · .bz-kb.bz-fin .bz-camara{animation:none!important}
+      falló con su error [abajo] · .bz-kb .bz-camara{transform-origin:0 0!important}
+      falló con su error [quieta] · copia del código: const kb=C*1400/1045-vis<40;
+      falló con su error [vuelta] · copia del código: animation:bzKB 20s cubic-bezier
+      falló con su error [borde] · .bz-kb.bz-fin .bz-camara{animation:bzKB 20s linear infinite alternate!important}@keyframes bzKB{from{transform
+      falló con su error [reducir] · @media (prefers-reduced-motion:reduce){.bz-camara{animation:bzKB 20s linear infinite alternate!important}}
+VISTA FALLAR bienvenida-barrio-camara-ken-burns-en-pantallas-chicas: 6 de 6 sabotajes fallaron, cada uno con su error: [quieta] [abajo] [quieta] [vuelta] [borde] [reducir]
+      falló con su error [empezar] · .bz-apretado .bz-texto [data-action=onb-next]{position:static!important}
+      falló con su error [minimo] · copia del código: Math.min(480,Math.max(180,disp-texto))
+      falló con su error [sobra] · copia del código: Math.min(480,Math.max(180,disp-texto))
+      falló con su error [barra] · copia del código: arriba=s.getBoundingClientRect().top+(window.scrollY||0)
+      falló con su error [proporcion] · .bz-camara{width:100%!important}
+VISTA FALLAR bienvenida-barrio-empezar-a-la-vista-sin-scroll: 5 de 5 sabotajes fallaron, cada uno con su error: [empezar] [minimo] [sobra] [barra] [proporcion]
+romper: True | comprobaciones: 4 | con falla: 4 | errores de consola: ['Q 320/dark: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 320/light: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 360/dark: Failed to load resource: net::ERR_FILE_NOT_FOUND']
+OK

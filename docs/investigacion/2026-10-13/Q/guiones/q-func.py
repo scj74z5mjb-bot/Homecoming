@@ -591,7 +591,7 @@ BZ_CALLE = {'light': 'rgb(199, 223, 247)', 'dark': 'rgb(50, 61, 91)'}
 JS_BZ = """(()=>{const q=s=>document.querySelector(s),B=e=>{const a=e.getBoundingClientRect();return {l:a.left,t:a.top,r:a.right,b:a.bottom,w:a.width,h:a.height}},v=document.getElementById('view'),s=v.querySelector('.onb'),es=v.querySelectorAll('.bz-escena'),e=es[0],cam=e&&e.querySelector('.bz-camara'),
   im=e?[...e.querySelectorAll('img')].map(i=>({src:(i.getAttribute('src')||''),alt:i.getAttribute('alt'),nw:i.complete?i.naturalWidth:0})):[],op=c=>{const x=e&&e.querySelector(c);return x?+getComputedStyle(x).opacity:null},
   pd=e&&e.querySelector('.bz-dia .bz-perro'),pn=e&&e.querySelector('.bz-noche .bz-perro'),eb=s&&s.querySelector('.eyebrow'),h1=s&&s.querySelector('h1'),bt=s?[...s.querySelectorAll('button')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()):[];
-  return {paso:onbStep,on:onb(),n:es.length,body:document.body.classList.contains('onb-barrio'),aria:e&&e.getAttribute('aria-hidden'),im:im,esc:e&&B(e),cam:cam&&B(cam),hdr:B(q('.brand-bar')).b,W:innerWidth,H:innerHeight,
+  return {kb:!!s&&s.classList.contains('bz-kb'),paso:onbStep,on:onb(),n:es.length,body:document.body.classList.contains('onb-barrio'),aria:e&&e.getAttribute('aria-hidden'),im:im,esc:e&&B(e),cam:cam&&B(cam),hdr:B(q('.brand-bar')).b,W:innerWidth,H:innerHeight,
     dia:op('.bz-dia'),noche:op('.bz-noche'),pd:pd&&B(pd),pn:pn&&B(pn),calle:getComputedStyle(q('main')).backgroundColor,eb:eb&&B(eb),sw:document.documentElement.scrollWidth,bsw:document.body.scrollWidth,
     casa:v.querySelectorAll('.house-r,.hp,.onb-art,.onb-escena,.onb svg').length,teb:eb&&eb.innerText.trim(),h1:h1&&h1.innerText.trim(),lead:(s&&s.querySelector('.lead')||{}).innerText,prom:(s&&s.querySelector('.onb-promise')||{}).innerText,priv:(s&&s.querySelector('.onb-priv')||{}).innerText,bt:bt,
     T:[t('ob_eyebrow'),t('ob_h1'),t('ob_lead'),t('ob_promise'),t('ob_privacy'),t('ob_start'),t('ob_demo')],
@@ -614,7 +614,8 @@ def bz_mal(r, W, H, tema):
     e, c = r['esc'], r['cam']; alto = min(480, max(180, r['disp'] - r['need'])); cam = max(alto, W * 1045 / 1400)
     if abs(e['l']) > .5 or abs(e['r'] - W) > .5 or abs(e['t'] - r['hdr']) > 1: m.append(('[ancho] la escena va de borde a borde, justo debajo de la cabecera', e, r['hdr']))
     if abs(e['h'] - alto) > 1: m.append(('[alto] el alto no es el que sobra: min(480, max(180, visible − arriba − texto))', round(e['h'], 1), round(alto, 1), round(r['disp']), round(r['need'])))
-    if abs(c['h'] - cam) > 1 or abs(c['w'] - cam * 1400 / 1045) > 1.5 or c['l'] > .5 or c['r'] < W - .5 or abs(c['b'] - e['b']) > 1: m.append(('[camara-ancho] la cámara mide alto × 1400/1045, cubre la pantalla de lado a lado y va pegada abajo', c, round(cam, 1)))
+    f = 1.1 if r.get('kb') else 1   # revisión 8 (3): con el Ken Burns la cámara va a escala 1,10 anclada abajo (su caja en pantalla crece 10 %, con la misma proporción)
+    if abs(c['h'] - cam * f) > 1 or abs(c['w'] - cam * 1400 / 1045 * f) > 1.5 or c['l'] > .5 or c['r'] < W - .5 or abs(c['b'] - e['b']) > 1: m.append(('[camara-ancho] la cámara mide alto × 1400/1045, cubre la pantalla de lado a lado y va pegada abajo', c, round(cam, 1)))
     if tema == 'light' and not (r['dia'] == 1 and r['noche'] == 0) or tema == 'dark' and not (r['dia'] == 0 and r['noche'] == 1): m.append(('[noche] de día la capa de día, de noche la de noche', tema, r['dia'], r['noche']))
     for p, x0, y0, wp in ((r['pd'], .4436, .6124, .097), (r['pn'], .4407, .6143, .1004)):
         if not p or abs(p['l'] - (c['l'] + x0 * c['w'])) > 1.5 or abs(p['t'] - (c['t'] + y0 * c['h'])) > 2.5 or abs(p['w'] - wp * c['w']) > 2: m.append(('[perro] el perro no está en su sitio dentro de la cámara', p, c)); break
@@ -624,11 +625,18 @@ def bz_mal(r, W, H, tema):
     T = r['T']
     if (r['teb'] or '').lower() != T[0].lower() or r['h1'] != T[1] or (r['lead'] or '').strip() != T[2] or (r['prom'] or '').strip() != T[3] or (r['priv'] or '').strip() != T[4] or not r['bt'] or r['bt'][0] != T[5] or r['bt'][1] != T[6]: m.append(('[textos] los textos de la bienvenida cambiaron', r['teb'], r['h1'], r['bt']))
     return m
-async def bz_pix(pg, tema):
+async def bz_pix(pg, tema, kb=False):
     import io
     from PIL import Image
     el = await pg.query_selector('#view .bz-escena')
     im = Image.open(io.BytesIO(await el.screenshot())).convert('RGB'); w_, h_ = im.size
+    if kb:   # revisión 8 (3): con el Ken Burns (escala 1,10 anclada abajo) se recorta cielo y arriba al centro hay techo (320×568: 12 % de cielo en la franja de arriba). Lo que se mide: que arriba esté
+        # pintada la escena y no el color plano de la calle (medido el 14 oct: ≤ 5,5 % de píxeles color calle con la escena, ≥ 91,6 % sin ella) y que sea la de su tema por el brillo (día ≥ 135, noche ≤ 112; corte en 125)
+        px = [im.getpixel((x, y)) for x in range(0, w_, 3) for y in range(h_ // 40, h_ // 40 + 10)]
+        c = (199, 223, 247) if tema == 'light' else (50, 61, 91)
+        cal = sum(1 for p in px if all(abs(p[k] - c[k]) <= 12 for k in range(3))) / len(px); lum = sum(.2126 * p[0] + .7152 * p[1] + .0722 * p[2] for p in px) / len(px)
+        if cal > .5 or (lum < 125 if tema == 'light' else lum > 125): return [('[pix] arriba tiene que verse la escena de su tema, no la calle', tema, round(cal, 3), round(lum))]
+        return []
     px = [im.getpixel((x, y)) for x in range(w_ // 2 - 30, w_ // 2 + 30, 3) for y in range(h_ // 40, h_ // 40 + 10)]
     r_, g_, b_ = [sum(p[k] for p in px) / len(px) for k in range(3)]
     if tema == 'light' and not (b_ > 220 and r_ < 190 and g_ > 180): return [('[pix] de día arriba tiene que verse el cielo celeste', round(r_), round(g_), round(b_))]
@@ -651,7 +659,7 @@ async def _(b, o):
                 ctx, pg = await bz_abrir(o, W, H, tema, lang)
                 r = await ev(pg, JS_BZ); n += 1
                 m = bz_mal(r, W, H, tema)
-                if not m and lang == 'es': m = await bz_pix(pg, tema)
+                if not m and lang == 'es': m = await bz_pix(pg, tema, r.get('kb'))
                 if m: malos.append((lang, tema, W, H, m))
     if malos: return f'la bienvenida con el barrio ({n} combinaciones: idioma × día/noche × 390×844/360×740/320×568): {malos[:2]}'
 # La cámara se desliza (donde la escena es más ancha que la pantalla), el perro respira y, de noche, las estrellas titilan; con «reducir movimiento» nada se mueve y la cámara queda centrada.
@@ -681,6 +689,49 @@ async def _(b, o):
             if abs(c1['cx'] - (c1['vis'] - c1['cw']) / 2) > 1: malos.append((tema, W, '[reducir-centro] con «reducir movimiento» la cámara tiene que quedar centrada', c1['cx'], (c1['vis'] - c1['cw']) / 2))
     if not ROMPER: print('      cámara: cuánto se puede deslizar (px; 0 = mide el ancho de la pantalla y queda quieta): ' + ' · '.join(f'{k[0]} {k[1]}×{k[2]}: {v}' for k, v in BZ_DERIVA.items()))
     if malos: return f'el movimiento del barrio: {malos[:2]}'
+# Revisión 8 (3) · donde la cámara casi no tiene para dónde deslizarse (menos de 40 px), movimiento lento tipo «Ken Burns»: escala 1,10 anclada abajo, de borde a borde y de vuelta, 40–60 s por vuelta.
+# En 390×844 con la barra de la publicable y en 375×667 (más 320×568 y 360×740 para ver): la cámara se mueve 20 px o más en 10 s; tapa la pantalla de borde a borde todo el tiempo; el borde de abajo
+# del arte queda abajo de la escena (se recorta cielo, no la calle); solo transform. En 390×844 sin barra (66 px para deslizarse) sigue la deriva de siempre. Con «reducir movimiento», 0 px.
+# Se anota cada 0,5 s, durante 15 s desde que arranca la cámara (bz-fin), dónde está la cámara (su caja en pantalla, con el transform). Desde el reposo la curva arranca despacio: los primeros
+# 10 s se dicen aparte; lo que se pide es el mayor recorrido en una ventana de 10 s dentro de esos 15 s.
+JS_KB = """()=>new Promise(res=>{const s=document.querySelector('#view .onb-barrio'),c=s.querySelector('.bz-camara'),e=s.querySelector('.bz-escena'),M=[];let t0=null;
+ const iv=setInterval(()=>{if(!s.classList.contains('bz-fin'))return;if(t0===null)t0=performance.now();const r=c.getBoundingClientRect(),q=e.getBoundingClientRect(),cs=getComputedStyle(c);
+  M.push({t:Math.round(performance.now()-t0),l:r.left,r:r.right,b:r.bottom,eb:q.bottom,et:q.top,an:cs.animationName,du:cs.animationDuration,tr:cs.transform,kb:s.classList.contains('bz-kb'),vis:s.clientWidth});
+  if(performance.now()-t0>15200){clearInterval(iv);res(M)}},500)})"""
+VKB = [V('.bz-kb.bz-fin .bz-camara{animation:none!important}', '[quieta]'), V('.bz-kb .bz-camara{transform-origin:0 0!important}', '[abajo]'),
+       VS("const kb=C*1400/1045-vis<40;", "const kb=false;", '[quieta]'), VS("animation:bzKB 20s cubic-bezier", "animation:bzKB 45s cubic-bezier", '[vuelta]'),
+       V('.bz-kb.bz-fin .bz-camara{animation:bzKB 20s linear infinite alternate!important}@keyframes bzKB{from{transform:translateX(0) scale(1.1)}to{transform:translateX(var(--bz-kbx)) scale(1.1)}}.bz-kb .bz-camara{left:-30px!important}', '[borde]'),
+       V('@media (prefers-reduced-motion:reduce){.bz-camara{animation:bzKB 20s linear infinite alternate!important}}', '[reducir]')]
+BZ_KB = {}
+@ck('bienvenida-barrio-camara-ken-burns-en-pantallas-chicas', 'pro', multi=True, var=VKB)
+async def _(b, o):
+    malos = []
+    for W, H, barra, pide in ((390, 844, True, True), (375, 667, False, True), (320, 568, False, False), (360, 740, False, False), (390, 844, False, False)):
+        ctx, pg = await o(W=W, H=H, tema='light')
+        if barra: await ev(pg, "(()=>{const d=document.createElement('div');d.style.height='52px';document.body.prepend(d)})()")
+        await ev(pg, "document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)")
+        M = await ev(pg, JS_KB); k = (W, H, 'barra' if barra else '-')
+        xs = [m['l'] for m in M]; vis = M[0]['vis']
+        prim = max(xs[:21]) - min(xs[:21]); vent = max(max(xs[i:i + 21]) - min(xs[i:i + 21]) for i in range(0, max(1, len(xs) - 20)))
+        du = M[0]['du']; ida = float(du[:-1]) if du.endswith('s') and du != '0s' else 0
+        BZ_KB[k] = dict(modo=M[0]['an'], kb=M[0]['kb'], vuelta_s=2 * ida, primeros_10s=round(prim, 1), ventana_10s=round(vent, 1), ancho=round(M[0]['r'] - M[0]['l']), pantalla=vis)
+        if pide:
+            if vent < 20: malos.append((k, '[quieta] la cámara tiene que moverse 20 px o más en 10 s', BZ_KB[k]))
+            if not (40 <= 2 * ida <= 60) or M[0]['an'] != 'bzKB': malos.append((k, '[vuelta] el Ken Burns va de 40 a 60 s por vuelta', M[0]['an'], du))
+        mal_b = [m for m in M if m['l'] > .5 or m['r'] < vis - .5]
+        if mal_b: malos.append((k, '[borde] la cámara deja ver un borde vacío', mal_b[:1]))
+        mal_a = [m for m in M if abs(m['b'] - m['eb']) > 1]
+        if mal_a: malos.append((k, '[abajo] el borde de abajo del arte tiene que quedar abajo de la escena (se recorta cielo)', mal_a[:1]))
+        bad = [m['tr'] for m in M if m['kb'] and 'matrix(1.1' not in m['tr']]
+        if bad: malos.append((k, '[abajo] a escala 1,10', bad[:1]))
+    for W, H in ((375, 667), (390, 844)):
+        ctx, pg = await o(W=W, H=H, tema='light', reducir=True)
+        await ev(pg, "document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)"); await esp(pg, 600)
+        a = await ev(pg, "document.querySelector('#view .bz-camara').getBoundingClientRect().left"); await esp(pg, 3000); z = await ev(pg, "document.querySelector('#view .bz-camara').getBoundingClientRect().left")
+        BZ_KB[(W, H, 'reducir')] = round(abs(z - a), 2)
+        if abs(z - a) > .01: malos.append(((W, H), '[reducir] con «reducir movimiento» la cámara se mueve', a, z))
+    if not ROMPER: print('      cámara en pantallas chicas (ancho, alto, barra: modo, Ken Burns, s por vuelta, px en los primeros 10 s, px en la mejor ventana de 10 s, ancho de la cámara, pantalla; reducir: px en 3 s): ' + ' · '.join(f'{k}: {v}' for k, v in BZ_KB.items()))
+    if malos: return f'la cámara en pantallas chicas: {malos[:3]}'
 # Los botones y enlaces de la bienvenida (y los de la cabecera: tema e idioma) dentro de la pantalla (se baja hasta cada uno, pero sin correr nada de lado: scrollIntoView también corre de lado una caja con overflow cerrado y metía adentro un botón corrido), de 44 px o más, que nada los tape (el punto del centro es el botón), y el último renglón se alcanza bajando.
 # Alturas: 390×844, 360×740, 375×667, 390×664 (Safari con barras) y 320×568; es y en; día y noche. Dice dónde queda «Empezar» al abrir (visible o bajando).
 JS_BOT = """(()=>{const out=[],W=innerWidth;document.querySelectorAll('#view .onb button, .brand-bar .icons button').forEach(b=>{if(b.offsetParent===null&&getComputedStyle(b).position!=='fixed')return;b.scrollIntoView({block:'center'});for(let q=b.parentElement;q;q=q.parentElement)q.scrollLeft=0;document.scrollingElement.scrollLeft=0;const a=b.getBoundingClientRect(),cs=getComputedStyle(b);if(cs.display==='none'||cs.visibility==='hidden'||!a.width)return;
@@ -710,7 +761,7 @@ async def _(b, o):
 # «Empezar» entero a la vista al abrir, sin hacer scroll (dentro de la pantalla, debajo de la escena, nada encima), la página no baja, la escena entre 180 y 480 px con el alto que sobra, la cámara con la proporción del arte.
 JS_EMP = """(()=>{const s=document.querySelector('#view .onb-barrio'),e=s.querySelector('.bz-escena'),c=s.querySelector('.bz-camara'),b=s.querySelector('[data-action=onb-next]'),x=s.querySelector('.bz-texto'),ca=s.querySelector('.bz-calle'),cs=getComputedStyle(ca),
   B=el=>{const a=el.getBoundingClientRect();return {t:a.top,b:a.bottom,l:a.left,r:a.right,w:a.width,h:a.height}},bb=B(b),el=document.elementFromPoint((bb.l+bb.r)/2,(bb.t+bb.b)/2);
-  return {H:innerHeight,W:innerWidth,sh:document.scrollingElement.scrollHeight,sb:s.getBoundingClientRect().bottom,esc:B(e),cam:B(c),emp:bb,mio:!!el&&(el===b||b.contains(el)),apr:s.classList.contains('bz-apretado'),
+  return {kb:s.classList.contains('bz-kb'),H:innerHeight,W:innerWidth,sh:document.scrollingElement.scrollHeight,sb:s.getBoundingClientRect().bottom,esc:B(e),cam:B(c),emp:bb,mio:!!el&&(el===b||b.contains(el)),apr:s.classList.contains('bz-apretado'),
     disp:innerHeight-s.getBoundingClientRect().top,need:x.getBoundingClientRect().height+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)}})()"""
 VEMP = [V('.bz-apretado .bz-texto [data-action=onb-next]{position:static!important}', '[empezar]'),
         VS("Math.min(480,Math.max(180,disp-texto))", "Math.min(480,Math.max(100,disp-texto))", '[minimo]'),
@@ -734,7 +785,8 @@ async def _(b, o):
                 if r['sb'] > H + .5: malos.append((k, '[empezar] la bienvenida se pasa del borde de abajo: hay que hacer scroll' + tb, r['sb'], H))
                 if e['h'] < 180 - .5: malos.append((k, '[minimo] la escena mide menos de 180 px' + tb, e['h']))
                 if abs(e['h'] - alto) > 1: malos.append((k, '[sobra] la escena no toma el alto que sobra' + tb, round(e['h'], 1), round(alto, 1)))
-                if abs(c['h'] - cam) > 1 or abs(c['w'] - cam * 1400 / 1045) > 1.5 or c['l'] > .5 or c['r'] < W - .5: malos.append((k, '[proporcion] la cámara no tiene la proporción del arte o no cubre el ancho' + tb, c, round(cam, 1)))
+                f = 1.1 if r.get('kb') else 1   # con el Ken Burns, escala 1,10 anclada abajo
+                if abs(c['h'] - cam * f) > 1 or abs(c['w'] - cam * 1400 / 1045 * f) > 1.5 or c['l'] > .5 or c['r'] < W - .5: malos.append((k, '[proporcion] la cámara no tiene la proporción del arte o no cubre el ancho' + tb, c, round(cam, 1)))
                 await ctx.close()
     if not ROMPER: print('      «Empezar» a la vista (escena px, ¿la calle hace scroll?, borde de abajo de «Empezar»): ' + ' · '.join(f'{k[0]} {k[1]} {k[2]}×{k[3]}: {v}' for k, v in BZ_EMP.items()))
     if malos: return f'«Empezar» a la vista: {malos[:3]}'
@@ -813,7 +865,7 @@ async def _(b, o):
         if not r['entra'] or not r['s150'] or all(x['o'] == '1' for x in r['s150']): m.append(('[sin-entrada] no hubo entrada (a los 0,15 s todo estaba ya visible)', r['entra'], r['s150']))
         if r['tf'] is None or r['tf'] > max(1600, r['fin']): m.append(('[tarda] la entrada tiene que terminar en 1,6 s o menos (cuando arranca la cámara)', r['tf']))
         if not r['c1000'] or r['c1000']['c'] != 'none' or r['c1000']['p'] != 'none' or abs(r['c1000']['x']) > .01: m.append(('[camara-antes] la cámara y el perro arrancan cuando termina la entrada (a los 0,5 s de que llega la escena todavía quietos), no antes', r['c1000']))
-        if not r['c1600'] or r['c1600']['c'] != 'bzDeriva' or r['c1600']['p'] != 'bzRespira': m.append(('[camara-antes] a los 1,6 s la cámara y el perro tienen que estar andando', r['c1600']))
+        if not r['c1600'] or r['c1600']['c'] not in ('bzDeriva', 'bzKB') or r['c1600']['p'] != 'bzRespira': m.append(('[camara-antes] a los 1,6 s la cámara y el perro tienen que estar andando', r['c1600']))
         mal = [x for x in (r['s1600'] or []) if x['o'] != '1' or x['t'] not in ('none', 'matrix(1, 0, 0, 1, 0, 0)') or x['f'] != 'none']   # la animación que termina en transform:none deja la identidad (el navegador la escribe como matriz): es lo mismo
         # a 1,38 s (antes de que se quiten las animaciones a 1,45 s) todo tiene que estar ya casi quieto: si algo tarda más, al quitar la entrada saltaría
         casi = [x for x in (r['s1380'] or []) if float(x['o']) < .95 or (x['t'] != 'none' and abs(float(x['t'].split(',')[5].strip(' )'))) > 1.5) or (x['f'] not in ('none',) and float(x['f'][5:].split('px')[0]) > .3)]
