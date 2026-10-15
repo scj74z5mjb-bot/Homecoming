@@ -63,4 +63,4 @@ Reemplaza la sección 13 de `docs/investigacion/PLAN-PRUEBAS-BETA.md` (rama App)
 
 ## Revisión
 
-- 15 oct, ~05:15Z: revisión independiente (revisor de entregas, modelo rápido, por costo). «No se entrega todavía» por 8 hallazgos: faltaba la fila de los criterios al spec, el tope del 20 nov dejaba la llamada fuera del corte, las horas no sumaban, «el 15 o el 30» no se cumplía, la llamada de quien arranca el 1 nov, «Ya pagué» con intereses sin decir, los dos ensayos y la frase de la tasa. Esta versión los atiende todos; sin otra revisión. Días de la semana comprobados con un script aparte (30 de 30).
+- 15 oct, ~05:11Z: revisión independiente (revisor de entregas, modelo rápido, por costo). «No se entrega todavía» por 8 hallazgos: faltaba la fila de los criterios al spec, el tope del 20 nov dejaba la llamada fuera del corte, las horas no sumaban, «el 15 o el 30» no se cumplía, la llamada de quien arranca el 1 nov, «Ya pagué» con intereses sin decir, los dos ensayos y la frase de la tasa. Esta versión los atiende todos; sin otra revisión. Días de la semana comprobados con un script aparte (30 de 30).
