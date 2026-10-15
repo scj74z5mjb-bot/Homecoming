@@ -1,20 +1,21 @@
-# v7.70 · Reglas exactas de la cuenta del PRO (BORRADOR, 15 oct; nada aprobado)
+# v7.70 · Reglas exactas de la cuenta del PRO (BORRADOR, 15 oct; PRO-1 a PRO-6 contestadas, las reglas esperan su sí)
 
 Para pegar en el spec **solo con el sí de Wilmer** (regla 1). Imita el formato de «v7.61 · Reglas exactas de la fecha quieta» (C1–C7, F1–F7): reglas numeradas, fórmula, redondeo, bordes y cómo se prueba. Cada regla dice si está **decidida** (con cita) o si es **propuesta, falta el sí de Wilmer**. Lo que no está aquí sigue como en el spec (`monthParts`, `freeCash` y la regla 10 de 6l R; `paydays`; «Pagos de este mes» de 6l S; F1–F6).
 
 ---
 
-## 0. Respuestas de Wilmer (tarjetas del hilo de App)
-- P1: **A · Tu plata (la Q)** (15 oct, 06:53Z = 12:53 a. m. CR).
-- P2: **A · Como la Q** (15 oct, 06:57Z = 12:57 a. m. CR).
-- P3: **A · Solo lo que pase** (15 oct, 06:57Z = 12:57 a. m. CR): un gasto de Comida, Pasajes o Recibos sale de lo básico; solo cuenta lo que pase de lo básico (R5). Reemplaza la regla 1 de la página de S2a del 10 oct.
-- P4: **A, con un cambio** (15 oct, 07:00Z = 1:00 a. m. CR, en el hilo: «si pero que esté abajo mejor, arriba está muy atravesado»): se puede anotar a mano, como salida; la fila «Anotar a mano» va abajo, no arriba junto a «Pegar lo del banco». El lugar exacto se muestra con foto antes del código.
-- P5: **A · El día que pegás** (15 oct, 07:00Z = 1:00 a. m. CR).
-- P6: **B · Sí, restan** (15 oct, 07:01Z = 1:01 a. m. CR): las dos cajitas de quincena restan lo anotado en cada quincena. Cambia R10: ver **R10b** (propuesta de quien construye para cumplir P6 B; falta revisión y el sí de Wilmer a la cuenta).
+## 0. Respuestas de Wilmer (tarjetas del hilo de App, 15 oct)
+Las preguntas de la sección 4 se llaman aquí PRO-1 a PRO-6, para no confundirlas con «P6» del spec (pago a medias) ni con «P1» del libro (la maqueta P).
+- PRO-1: **A · Tu plata (la Q)** (15 oct, 06:53Z = 12:53 a. m. CR).
+- PRO-2: **A · Como la Q** (15 oct, 06:57Z = 12:57 a. m. CR).
+- PRO-3: **A · Solo lo que pase** (15 oct, 06:57Z = 12:57 a. m. CR). Un gasto de Comida, Pasajes o Recibos sale de lo básico, y solo cuenta lo que pase de lo básico (R5). Reemplaza la regla 1 de la página de S2a del 10 oct.
+- PRO-4: **A, con un cambio** (15 oct, 07:00Z = 1:00 a. m. CR), en texto en el hilo, no en la tarjeta: «si pero que esté abajo mejor, arriba está muy atravesado». Se puede anotar a mano, como salida. La fila «Anotar a mano» va abajo, no arriba junto a «Pegar lo del banco». El lugar exacto se muestra con foto antes del código.
+- PRO-5: **A · El día que pegás** (15 oct, 07:00Z = 1:00 a. m. CR).
+- PRO-6: **B** (15 oct, 07:01Z = 1:01 a. m. CR): «Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.». La cuenta está en **R10b**: es lectura literal de quien construye y falta el sí de Wilmer a esa cuenta.
 
 ## 1. Qué es el PRO de la beta (lo decidido)
 
-- **Entra en la beta:** BETA-PRO, 12 oct, tarde, chat Tablero. Primero dijo «el pro y el presupuesto creo que es algo bueno de medir, quisiera aunque sea meter el presupuesto que quede listo para testers, ya el modo pro creo que puede pasar a flexibles, opiniones?». Después, ante «fuera y se mide / flexible / entra», contestó «Entra». Se mantiene el 14 oct, 6:02 p. m. CR (T057): «si quiero que puedan verlo». **Qué es «el presupuesto» en sus palabras no está claro:** ver la sección 2.
+- **Entra en la beta:** BETA-PRO, 12 oct, tarde, chat Tablero. Primero dijo «el pro y el presupuesto creo que es algo bueno de medir, quisiera aunque sea meter el presupuesto que quede listo para testers, ya el modo pro creo que puede pasar a flexibles, opiniones?». Después, ante «fuera y se mide / flexible / entra», contestó «Entra». Se mantiene el 14 oct, 6:02 p. m. CR (T057): «si quiero que puedan verlo». **Qué era «el presupuesto» en sus palabras no estaba claro:** ver la sección 2; lo contestó con PRO-1 A.
 - **Una versión, en fila, con lo justo:** T058, 14 oct, 6:08 p. m.: «ok sigamos entonces y veámos como nos da». Es el sí a la recomendación de Tablero de las 6:05 p. m.: «anotar un gasto y ver cuánto te queda». Después, T060 (6:21 p. m.): «que sea un intento siguiendo el diseño de cajitas». T062 (6:26 p. m.): si no queda bien, una versión más; si tampoco, sale de la beta (así lo leyó Tablero de su «si»).
 - **Dónde está:** una fila al final de Tu plata, nada en Ajustes. PF1 C, 12 oct, 11:31 p. m. El sello es una etiqueta hecha en código: Q5 opción 1, 13 oct, 8:43 p. m.
 - **Cómo llega un gasto:** se pega el aviso del banco (PF2c A, 12 oct, 11:29–11:30 p. m.). Cuenta apenas se pega (PF2a A). Cada gasto guarda de dónde vino: pegado, buzón o app (pf2c-b A, 13 oct, 1:01 a. m.).
@@ -43,9 +44,9 @@ Para pegar en el spec **solo con el sí de Wilmer** (regla 1). Imita el formato 
 
 **Lo que no dice el libro:** P1 (12 oct) no elige entre las dos. Ahí Wilmer contestó con capturas de la P, y el libro anota: «Ni A tal cual ni B tal cual: rediseño (PF1–PF6)». La B de P1 era rehacer la P como la eligió en L32, no la página aparte.
 
-**Qué hace falta:** que Wilmer diga qué quiso decir. Es la pregunta P1 de la sección 4. **No se resuelve sola con la regla de las 24 horas:** no es elegir una forma, es qué quiso decir él.
+**Contestado: PRO-1 A** (15 oct, 06:53Z): anotar gastos en Tu plata, como la Q. Lo de abajo es lo que se le presentó.
 
-**Mi recomendación, débil:** A, anotar gastos en Tu plata (la Q).
+**Mi recomendación era débil:** A, anotar gastos en Tu plata (la Q).
 - Es lo que eligió viendo pantallas, durante dos días.
 - Es lo único de las dos cosas que hace lo que la recomendación aceptada dice que la gente tiene que ver.
 - Deja un solo número para cada cosa.
@@ -54,11 +55,11 @@ Para pegar en el spec **solo con el sí de Wilmer** (regla 1). Imita el formato 
 - Sus palabras dicen «presupuesto» tres veces, y el 12 oct separó «el presupuesto» del «modo pro».
 - La página aparte ya tiene la matemática probada (512 escenarios, 0 diferencias). Eso cabe mejor en una versión que una cuenta nueva.
 
-Si elige A, la fila v7.70 del spec pasa a «sobre la maqueta Q y su prueba», sin «la matemática del presupuesto (6k)». La página aparte sigue fuera de la beta, como en la v7.57. Si elige B o C, las reglas R1–R17 de abajo no se usan tal cual: hay que escribir las de la página aparte en cajitas.
+Como eligió A, la fila v7.70 del spec pasa a «sobre la maqueta Q y su prueba», sin «la matemática del presupuesto (6k)». Es un cambio de spec, que entra con su sí a este documento. La página aparte sigue fuera de la beta, como en la v7.57.
 
 ---
 
-## 3. Reglas de la cuenta (R1–R17 y R2b)
+## 3. Reglas de la cuenta (R1–R17, R2b y R10b)
 
 **Notación.** Todo sale de lo que la app ya calcula:
 - `inc`, `ess`, `debt`, `fund` y `yr` son las cinco partes de `monthParts()`, cada una en colones enteros (6l R, regla 10).
@@ -75,9 +76,9 @@ Un gasto es `{id, d, a, k, g, m, src}`:
 - `k`: el grupo. Puede ser `com` (Comida), `pas` (Pasajes o gasolina), `rec` (Recibos), `gus` (Gustitos) o `''` (Sin grupo).
 - `g`: de dónde sale, `b` o `q`. **Se guarda**, como en la Q (`pfTake` guarda `g: pfGB(k)`), y se escribe de nuevo cada vez que cambia `k`. Manda `k`: si al leer un gasto (de un archivo, por ejemplo) su `g` no es el que da R3 para su `k`, la cuenta usa el de R3.
 - `m`: el comercio, de 0 a 60 caracteres.
-- `src`: de dónde vino. Puede ser `pegado`, `buzon`, `app` o `ejemplo` (más `mano` si P4 = A).
+- `src`: de dónde vino. Puede ser `pegado`, `buzon`, `app` `ejemplo` o `mano` (PRO-4 A).
 
-Se guardan en `S.pro.g`. Lo decidido: `src` (pf2c-b A, 13 oct) y los nombres de los grupos (PF-TXT A). Lo demás es **propuesta, falta el sí de Wilmer**.
+Se guardan en `S.pro.g`. Lo decidido: `src` (pf2c-b A, 13 oct; `mano` por PRO-4 A, 15 oct) y los nombres de los grupos (PF-TXT A). Lo demás es **propuesta, falta el sí de Wilmer**.
 
 **R2 · Cómo entra un gasto pegado.** *En parte decidida.*
 - **Cuenta apenas se pega** (PF2a A). El grupo viene marcado. La página que vio decía: «Lo abierto es el grupo: viene marcado el último de ese comercio; si no tocás, «Sin grupo»». Ese es el grupo del último gasto con el mismo comercio; si no hay ninguno, va Sin grupo.
@@ -114,14 +115,14 @@ Se guardan en `S.pro.g`. Lo decidido: `src` (pf2c-b A, 13 oct) y los nombres de 
     | «Compra en AUTOMERCADO PASEO COLON 2 por CRC 6,450.00» | 6450 («COLON» sin número antes no es marca) | 2 |
     | «₡0» / sin marca de colones | no se anota | no se anota |
 
-  - Si no hay un monto que valga, no se anota nada. Lo que ve la persona depende de P4.
+  - Si no hay un monto que valga, no se anota nada: sale «No encontramos el monto en lo que pegaste.» (`pf_noread`) y se abre el campo «Anotar a mano» (PRO-4 A).
 - **El comercio.** *Propuesta, falta el sí de Wilmer.* Es lo que sigue a « en », hasta « el » con un número, hasta un signo de puntuación con espacio o hasta el final. Se juntan los espacios, va en mayúsculas y se corta a 60. Va a pantalla siempre con `esc()` (regla 6).
-- **La fecha** depende de P5. Con la recomendada, es el día en que se pega.
+- **La fecha** es el día en que se pega. *Decidido (PRO-5 A, 15 oct).*
 - Nada de esto se probó con un aviso real de un banco.
 
-**R2b · La moneda del aviso.** *Propuesta, falta el sí de Wilmer (va con P4).* La app deja elegir ₡, $, €, £ o MX$, y un aviso pegado se lee siempre como colones (R2). Por eso **pegar solo anota si la app está en colones**: `S.cur` vacío o «₡», la misma condición de `money()`, que usa `S.cur||'₡'`. Con otra moneda, ningún aviso se anota. La persona ve «Con la app en otra moneda, por ahora no leemos avisos.» y, si P4 = A, se abre el campo a mano. Así un aviso de ₡6,450 nunca se anota como $6,450. Los dólares están fuera de la beta (T059); leer avisos en $, € o £ queda para cuando vuelvan. Caso de prueba en la sección 5.
+**R2b · La moneda del aviso.** *Propuesta, falta el sí de Wilmer. Lo que se ve sigue a PRO-4 A.* La app deja elegir ₡, $, €, £ o MX$, y un aviso pegado se lee siempre como colones (R2). Por eso **pegar solo anota si la app está en colones**: `S.cur` vacío o «₡», la misma condición de `money()`, que usa `S.cur||'₡'`. Con otra moneda, ningún aviso se anota. La persona ve «Con la app en otra moneda, por ahora no leemos avisos.» y se abre el campo a mano (PRO-4 A). Así un aviso de ₡6,450 nunca se anota como $6,450. Los dólares están fuera de la beta (T059); leer avisos en $, € o £ queda para cuando vuelvan. Caso de prueba en la sección 5.
 
-**R3 · De dónde sale cada grupo.** *Propuesta, falta el sí de Wilmer (P3).*
+**R3 · De dónde sale cada grupo.** *Decidida (PRO-3 A, 15 oct, 06:57Z). La pregunta explicaba que Sin grupo resta de lo que te queda (el caso del comercio nuevo).*
 - Comida, Pasajes o gasolina y Recibos salen de **lo básico** (`g = b`).
 - Gustitos y Sin grupo salen de **lo que te queda** (`g = q`).
 - Sin grupo resta de lo que te queda para que «por semana» nunca prometa plata que ya no está.
@@ -139,14 +140,14 @@ Se guardan en `S.pro.g`. Lo decidido: `src` (pf2c-b A, 13 oct) y los nombres de 
 - Todo es entero, así que no hay redondeo.
 - Lo básico ya está restado en `free`: si se contara entero, se restaría dos veces. De lo básico solo cuenta lo que se pasa.
 
-*Propuesta, falta el sí de Wilmer (P3).* Choca con la regla 1 de la página de S2a que él eligió el 10 oct: ««Lo gastado» es solo lo que se gastó fuera de lo básico, las deudas, el ahorro y los gastos del año». La P lo cambió («decisión mía», P/NOTAS §4). Ojo: el texto que lo explica, «Lo básico ya está restado: de ahí solo cuenta lo que te pasés.» (`pp_s2a_n`), **no** está entre los 14 de la P aprobados.
+*Decidida (PRO-3 A, 15 oct, 06:57Z).* Reemplaza la regla 1 de la página de S2a que él eligió el 10 oct: ««Lo gastado» es solo lo que se gastó fuera de lo básico, las deudas, el ahorro y los gastos del año». La P lo había cambiado («decisión mía», P/NOTAS §4), y PRO-3 A lo confirma. El texto que lo explica, «Lo básico ya está restado: de ahí solo cuenta lo que te pasés.» (`pp_s2a_n`), espera la tarjeta de textos (4b).
 
-**R6 · «Lo que te queda» no cambia al anotar.** *Propuesta, falta el sí de Wilmer (P2).*
+**R6 · «Lo que te queda» no cambia al anotar.** *Decidida (PRO-2 A, 15 oct, 06:57Z).*
 - El número grande de Tu plata, el total de «Tu mes», Hoy y el paso 3 de Armá tu plan siguen siendo `free`.
 - La regla 10 sigue entera: «Te llega al mes» menos las filas es el total.
 - Lo gastado se ve en R7, R8 y R9. Así está en la Q.
 
-**R7 · «Por semana, con lo anotado» (S2a).** *Decidida la forma de la cuenta (S2, 10 oct): dividir entre los días que faltan, el tope de 7 días, «No alcanza» sin rojo y «con lo anotado». Qué entra en «lo gastado» (G) **no** está decidido: depende de P3. La página que eligió decía ««Lo gastado» es solo lo que se gastó fuera de lo básico, las deudas, el ahorro y los gastos del año», y R5 propone otra cosa. La cajita en lugar de «Por día»: propuesta (P2).*
+**R7 · «Por semana, con lo anotado» (S2a).** *Decidida la forma de la cuenta (S2, 10 oct): dividir entre los días que faltan, el tope de 7 días, «No alcanza» sin rojo y «con lo anotado». Qué entra en «lo gastado» (G): decidido con PRO-3 A (R5), que reemplaza ««Lo gastado» es solo lo que se gastó fuera de lo básico, las deudas, el ahorro y los gastos del año» de esa página. La cajita en lugar de «Por día»: decidida (PRO-2 A). Solo el paso 6 sigue como propuesta.*
 Con el PRO prendido, la cajita de la izquierda de Tu plata dice «Por semana · unos {semana} · con lo anotado». Va en lugar de «Por día» (S1b, v7.66). A la derecha sigue «Hasta que te paguen». La cuenta:
 1. Si ess ≤ 0 o free ≤ 0, no hay cajita. Es lo mismo que «Por día».
 2. r = free − G. Es «Te queda hoy» en la hoja.
@@ -191,20 +192,57 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
 - **Lo que queda:** s1 = e1 + dA + y1 y s2 = e2 + dB + y2 + fund. q1 = a1 − s1 y q2 = a2 − s2. **Invariante: q1 + q2 = free.**
 - **La frase:** «Pasá {−q1} de la otra quincena.» sale si q1 < 0 y q2 ≥ −q1. Al revés, lo mismo. Si no alcanza en el mes, no sale («Tu mes» ya dice «No alcanza por»).
 - **Cambio frente a la P:** la P sumaba `x.amount` de `monthPayments()`. Desde la v7.59 eso es solo lo que **falta** de una deuda pagada a medias, y la plata pasaba de una quincena a la otra al pagar. Con la parte del plan, pagar no mueve las cajitas.
-- **Cambió por P6 B:** las cajitas sí restan lo anotado: ver R10b. *(Antes decía: las cajitas no restan lo anotado.)* Con quincena, R7 sigue contando hasta el día de pago del mes. *Decidido por alcance:* «la quincena y la semana con su propio día de pago» quedan para después de la primera tanda (spec, «Queda para después», al día el 12 oct).
+- **Cambió por PRO-6 B:** la cajita de la quincena de hoy resta lo anotado: ver R10b. *(Antes decía: las cajitas no restan lo anotado.)* Con quincena, R7 sigue contando hasta el día de pago del mes. *Decidido por alcance:* «la quincena y la semana con su propio día de pago» quedan para después de la primera tanda (spec, «Queda para después», al día el 12 oct).
 
-**R10b · Las cajitas de quincena restan lo anotado (P6 B).** *Wilmer eligió B (15 oct, 07:01Z). La cuenta de abajo es propuesta de quien construye; falta revisión independiente y su sí.*
-- **Las quincenas son del calendario:** la primera, del 1 al 15 del mes de hoy; la segunda, del 16 al último día. No dependen del día de pago (eso sigue para después de la primera tanda).
-- **Lo gastado en cada quincena,** con la misma regla de P3 A (R5), pero con lo básico de esa quincena: para k = 1, 2, con los gastos del mes de hoy cuya fecha cae en la quincena k:
-  - Bk = Σ a con `g = b`; Qk = Σ a con `g = q`.
-  - **Gk = Qk + máx(0, Bk − ek)**, con e1 y e2 de R10 (las mitades de lo básico).
-- **Cada cajita dice lo que queda de su quincena:** **qk' = qk − Gk** (qk de R10). Las dos cajitas usan la misma regla: la quincena que ya pasó muestra cómo terminó; la que viene, lo que queda. Como un gasto pegado lleva la fecha de hoy (P5 A), la quincena que viene no tiene gastos hasta que llega.
-- **Negativo:** si qk' < 0, la cajita lo dice como hoy dice un negativo de R10, sin rojo (9b). La frase «Pasá {x} de la otra quincena.» de R10 se calcula con q1' y q2'.
-- **Lo que deja de cuadrar (dicho para que Wilmer lo sepa):** q1' + q2' = free − (G1 + G2), y eso **no** es siempre «Te queda hoy» de R7 (free − G), por dos razones:
-  - Lo básico se mira por mitades: si en la primera quincena te pasás de su mitad y en la segunda gastás menos, R10b cuenta lo que te pasaste en la primera y R5 no (para el mes no te pasaste). Ejemplo: lo básico ₡200,000 (e1 = e2 = ₡100,000), Comida ₡110,000 del 1 al 15 y nada después: G1 = ₡10,000, G2 = 0, pero G = 0. Siempre G1 + G2 ≥ G.
-  - R7 cuenta desde el último día de pago y R10b desde el 1 del mes; con un día de pago que no es el 1 ni el último, los períodos no son los mismos.
-  - Entonces las cajitas y «Te queda hoy» pueden decir números distintos en la misma pantalla. Opciones para la tanda única: dejarlo (cada uno dice lo suyo), o que con quincena «Por semana» también cuente por quincena.
-- **Pruebas:** el modelo aparte calcula G1, G2, q1' y q2' con gastos al azar en los dos lados del 15 y del 16, con lo básico pasado y sin pasar, y comprueba q1' + q2' = free − G1 − G2 y G1 + G2 ≥ G en todos los casos.
+**R10b · La cajita de la quincena de hoy resta lo anotado (PRO-6 B).** *Wilmer eligió B (15 oct, 07:01Z = 1:01 a. m. CR). La letra que tocó: «Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.». Lo de abajo es la lectura literal de esa letra: **lectura de quien construye, falta el sí de Wilmer** a cada punto.*
+- **Las quincenas son del calendario,** no del día de pago. La primera va del 1 al 15 del mes de hoy, y la segunda del 16 al último día. La quincena con su propio día de pago sigue para después de la primera tanda, como dice la letra de B.
+- **Cuál es la de hoy:** h = 1 si el día de hoy es 15 o menos; si no, h = 2. El inicio de la quincena de hoy, I, es el 1 del mes de hoy (h = 1) o el 16 (h = 2).
+- **Solo la cajita de hoy resta.** La otra queda como el plan de R10: q1 o q2 sin cambios.
+- **Lo gastado en la quincena de hoy:** son los gastos con fecha entre I y hoy, inclusive. Las fechas futuras (de un archivo) no cuentan, ni las de antes de I.
+  - **Es una excepción a R4:** cuenta desde I aunque I sea antes del último día de pago L. Con día de pago 25 y hoy 28 de octubre, cuentan los gastos del 16 al 28, aunque los del 16 al 24 no entran en «Te queda hoy» (R7).
+  - Bh = Σ a con `g = b`; Qh = Σ a con `g = q`.
+  - **Gh = Qh + máx(0, Bh − eh).** Es la regla de PRO-3 A (R5), con la mitad de lo básico de esa quincena: eh = e1 o e2 de R10.
+  - Todo es entero; no hay redondeo.
+- **La cajita de hoy:** qh' = qh − Gh.
+- **Qué se ve en las cajitas:**
+  - La cajita de hoy: rótulo («Del 1 al 15» o «Del 16 al fin de mes»), el monto qh' con signo (como R10: «−₡X» si es negativo) y debajo «queda, con lo anotado» (`pf_q_left_log`, texto nuevo, 4b).
+  - La otra cajita: como R10, con «queda» (`pf_q_left`, aprobado).
+  - Sin rojo en ninguna (9b).
+- **«Pasá {x} de la otra quincena.»** (`pp_move`, aprobado) sale solo en la primera quincena (h = 1), con q1' y q2:
+  - si q1' < 0 y q2 ≥ −q1', con x = −q1';
+  - si q2 < 0 y q1' ≥ −q2, con x = −q2.
+  - En la segunda quincena no sale: la primera ya pasó y la app no sabe si te quedó algo de ella.
+- **Si la cajita de hoy queda en negativo** y no sale «Pasá…» (la otra no alcanza, o es la segunda quincena), debajo de las cajitas va «Esta quincena no alcanza por {amount}.», con {amount} = −qh', sin rojo (`pf_q_short`, texto nuevo, 4b). No hay una frase aprobada que diga eso. «No alcanza por» (`mn_short`) es un rótulo sin monto.
+- **La hoja de la quincena** (Entra / Sale / Queda, la de R10): en el bloque de la quincena de hoy va una fila más, entre Sale y Queda: «Lo gastado» (`pp_spent_k`, ya en 4b) con −Gh, y Queda dice qh'. El otro bloque, como R10.
+- **Cuándo cambia la cajita de hoy:**
+  - Al pegar, anotar a mano, quitar o reagrupar un gasto de la quincena de hoy (cambian Bh y Qh).
+  - Al cambiar lo básico (cambia eh) o lo que te llega del 1 al 15 (cambia qh).
+  - **El 16 del mes:** la cajita «Del 1 al 15» deja de ser la de hoy y vuelve a mostrar el plan (q1), sin lo gastado. Lo gastado en la primera quincena deja de verse en las cajitas; sigue en «Te queda hoy» (R7) si cae en el período. El día 1 pasa lo mismo con la segunda: empieza un mes nuevo y las dos vuelven al plan.
+- **Lo que deja de cuadrar** (dicho para que Wilmer lo sepa; los números son de un ejemplo calculado a mano):
+  - Las dos cajitas suman free − Gh: la de hoy resta Gh y la otra no resta nada. «Te queda hoy» (R7) es free − G. Son iguales solo si Gh = G, y eso pasa poco: cada número responde una pregunta distinta y cuenta desde otro día.
+  - **Ejemplo 1** (la ventana), con día de pago 30:
+    - Datos: le llegan ₡1,450,000 (₡700,000 del 1 al 15), lo básico es ₡800,000 (e1 = e2 = ₡400,000), y no hay deudas, ahorro ni gastos del año. free = ₡650,000, q1 = ₡300,000 y q2 = ₡350,000.
+    - Gastos: el 2 oct, Gustitos ₡20,000; el 5 oct, Comida ₡380,000; el 17 oct, Comida ₡60,000; el 18 oct, Gustitos ₡15,000.
+    - Hoy es el 20 oct: h = 2, I = 16 oct y L = 30 set.
+    - R7: B = ₡440,000 y Q = ₡35,000, así que G = ₡35,000 y «Te queda hoy» = ₡615,000.
+    - R10b: Bh = ₡60,000 y Qh = ₡15,000, así que Gh = ₡15,000 y q2' = ₡335,000. La cajita «Del 1 al 15» dice ₡300,000, el plan.
+    - Las cajitas suman ₡635,000 y «Te queda hoy» dice ₡615,000. La diferencia, ₡20,000, son los Gustitos del 2 oct: ya no están en ninguna cajita.
+  - **Ejemplo 2** (lo básico por mitades), con los mismos datos:
+    - Hoy es el 10 oct, y hay un solo gasto: Comida ₡450,000 el 3 oct.
+    - R10b: Bh = ₡450,000 > e1, así que Gh = ₡50,000 y q1' = ₡250,000 («te pasaste de la mitad de lo básico»).
+    - R7: B = ₡450,000 < ess, así que G = 0 y «Te queda hoy» = ₡650,000.
+    - Las cajitas suman ₡600,000; «Te queda hoy» dice ₡650,000.
+  - **Ejemplo 3** (el día de pago a mitad de quincena), con día de pago 15 y hoy 20 oct:
+    - L = 15 oct e I = 16 oct.
+    - Un gasto de Gustitos del 15 oct cuenta en R7 y no en la cajita de hoy.
+  - **Opciones para la tanda única** (Wilmer elige; mi recomendación es la primera, porque no agrega cuentas):
+    1. Dejarlo así. Cada número responde lo suyo. La hoja de la quincena dice desde cuándo cuenta (la fila «Lo gastado» con «desde el 1» o «desde el 16»: texto nuevo si se elige, `pf_q_since_1` y `pf_q_since_16`).
+    2. Lo básico contra lo acumulado del mes. En la segunda quincena, la parte de lo básico de Gh pasa a ser máx(0, B(1..hoy) − ess): lo que el mes entero se pasó de lo básico, con B del 1 a hoy. Como la cajita de la primera ya volvió al plan, nada se cuenta dos veces. En la primera quincena no cambia nada (el ejemplo 2 queda igual). Con el ejemplo 2 y otra Comida de ₡380,000 el 18 oct (hoy 20 oct):
+       - con la regla de arriba, la cajita de hoy no resta nada de lo básico (Bh = ₡380,000 < e2);
+       - con esta opción, resta ₡30,000 (₡830,000 − ₡800,000).
+       Es una cuenta más.
+    3. Que «Por semana» (R7) también cuente por quincena. Es la quincena con su propio día de pago, que quedó para después de la primera tanda: no entra en la v7.70.
+- **Cómo se prueba** (en la sección 5): el modelo aparte calcula h, I, Bh, Qh, Gh, qh', la otra cajita, la frase «Pasá…» y la de «no alcanza» desde esta regla. La prueba compara con lo que dice la pantalla: las dos cajitas, la hoja y la frase.
 
 **R11 · Quitar o cambiar un gasto.** *Propuesta, falta el sí de Wilmer (es como la Q).*
 - «Quitar» pregunta antes («¿Quitar este gasto de {amount}?») y no tiene Deshacer. La D15 de 6k (deshacer al quitar una fila del presupuesto) sigue abierta; vale aquí por analogía.
@@ -230,74 +268,81 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
 **R15 · Redondeo y moneda.** *Propuesta, falta el sí de Wilmer.*
 - Cada gasto entra en unidades enteras. Las sumas son de enteros. R7 va hacia abajo (`⌊ ⌋`) y R10 usa la regla de mitades.
 - **Corrección a lo que me pidieron:** la app **no** muestra céntimos en dólares. `money()` redondea a la unidad (`Math.round(n).toLocaleString('en-US')`). En dólares, un gasto queda en dólares enteros: «3.75» guarda $4 y «0.40» no se anota (P/NOTAS §10).
-- Los dólares salieron de la beta (T059). Pegar solo anota con la app en colones (R2b). Con la app en otra moneda no se anota ningún aviso, ni en colones ni en dólares. Qué ve la persona depende de P4.
+- Los dólares salieron de la beta (T059). Pegar solo anota con la app en colones (R2b). Con la app en otra moneda no se anota ningún aviso, ni en colones ni en dólares, y se abre el campo a mano (PRO-4 A).
 
 **R16 · Montos que no valen.** *Propuesta, falta el sí de Wilmer.*
 - Un monto de 0, negativo, vacío, NaN, infinito o de 10¹² o más no se anota.
 - Si llega así de un archivo, no cuenta.
 - Nunca sale «₡-0» (v7.50).
 
-**R17 · Hoy.** *Propuesta, falta el sí de Wilmer (P2).*
+**R17 · Hoy.** *Decidida (PRO-2 A, 15 oct: «Hoy siguen siendo lo del mes»).*
 - Con el PRO, Hoy no cambia: «Hasta que te paguen» sigue siendo `free`.
 - La P (duda 8) recomendaba lo contrario.
 
 **Cuenta:**
-- **18 reglas** (R1–R17 y R2b).
-- **Decididas enteras: ninguna.**
-- **6 en parte decididas:** R1, R2, R7, R8, R9 y R10. En R7 está decidida la forma de la cuenta de S2a; en R10, la forma y, por alcance, que no se cuenta hasta la quincena.
-- **12 solo propuesta:** R2b, R3, R4, R5, R6 y R11 a R17.
+- **19 reglas** (R1–R17, R2b y R10b).
+- **4 decididas enteras:** R3, R5 y R6 (por PRO-3 A y PRO-2 A) y R17 (PRO-2 A).
+- **8 en parte decididas:**
+  - R1: `src` y los grupos.
+  - R2: pegar, cuenta de una y la fecha (PRO-5 A); lo que se ve sin monto, por PRO-4 A.
+  - R2b: lo que se ve, por PRO-4 A.
+  - R7: la forma, G y la cajita; queda propuesta el paso 6.
+  - R8: la línea.
+  - R9: las barras en «Tu mes».
+  - R10: la forma.
+  - R10b: B elegida; la cuenta es lectura de quien construye.
+- **7 solo propuesta:** R4 y R11 a R16.
 
 ---
 
-## 4. Lo que falta que decida Wilmer (máximo 6, de más a menos importante)
+## 4. Lo que decidió Wilmer (contestadas el 15 oct, tarjetas del hilo de App)
 
-**La regla de las 24 horas:** si una tarjeta pasa 24 horas sin respuesta, va la recomendada y se le avisa (T059). Vale para P2 a P6, **no para P1**: P1 pregunta qué quiso decir él, y eso no se puede suponer.
+Las preguntas de esta propuesta se llaman PRO-1 a PRO-6, para no confundirlas con otras P del spec (P6, «Pago a medias») ni del libro (P1, la maqueta P).
 
-**P1 · Cuando decís «el presupuesto», ¿es la página aparte (6 grupos, pareja, 6 meses) o anotar gastos en Tu plata?** (sección 2)
-- **A (recomendada, débil) · Anotar gastos en Tu plata, como la Q.** Es lo que elegiste viendo pantallas (PF1–PF4, Q1–Q9), y es lo único que hace «anotar un gasto y ver cuánto te queda». La página aparte sigue fuera de la beta y queda para después. Hay un solo «lo que te queda».
-- B · La página aparte del presupuesto, en cajitas. Su matemática ya está probada (512 escenarios). Pero no anota gastos, tiene otra cuenta de quincena (dos «Queda» que no cuadran) y se deja de lado lo que elegiste en la Q.
-- C · La página aparte en cajitas, y anotar gastos dentro de ella. Hace las dos cosas, pero no cabe en una versión: es la página entera más toda la cuenta nueva.
+**PRO-1 · Cuando decís «el presupuesto», ¿es la página aparte (6 grupos, pareja, 6 meses) o anotar gastos en Tu plata?**
+- **Contestada: A · Anotar gastos en Tu plata, como la Q** (06:53Z = 12:53 a. m. CR).
+- Así queda: la página aparte sigue fuera de la beta y queda para después.
+- No elegidas: B (la página aparte en cajitas) y C (la página aparte con anotar gastos).
 
-**P2 · Después de anotar, ¿dónde ves cuánto te queda?**
-- **A (recomendada) · Como la Q.**
-  - «Lo que te queda», el total de «Tu mes» y Hoy siguen siendo lo del mes.
-  - La cajita de la izquierda pasa a «Por semana, con lo anotado», y su hoja dice «Te queda hoy». Debajo del total, «Gastaste ₡X».
-  - Cada cosa tiene un solo número, y «Te llega al mes» menos las filas sigue dando lo que te queda. «Te queda hoy» se ve solo al tocar.
-- B · Lo de A, y además Hoy dice «Te queda hoy» con el PRO (la P recomendaba esto). Se ve más rápido, pero Hoy y el total de «Tu mes» dicen números distintos.
-- C · El número grande de Tu plata pasa a ser «Te queda hoy». Se ve de una, pero «Te llega al mes» menos las filas ya no da el número de arriba: deja de cuadrar con Hoy y con el total.
+**PRO-2 · Después de anotar, ¿dónde ves cuánto te queda?**
+- **Contestada: A · Como la Q** (06:57Z = 12:57 a. m. CR).
+- «Lo que te queda», el total de «Tu mes» y Hoy siguen siendo lo del mes.
+- La cajita de la izquierda pasa a «Por semana, con lo anotado»; su hoja dice «Te queda hoy», y debajo del total dice «Gastaste ₡X».
+- No elegidas: B (Hoy dice «Te queda hoy») y C (el número grande pasa a «Te queda hoy»).
 
-**P3 · Un gasto de Comida, Pasajes o Recibos, ¿de qué sale?**
-- **A (recomendada) · De lo básico, y solo cuenta lo que te pasés** (R5). Nunca resta dos veces, y si te pasás de lo básico, «por semana» lo muestra.
-- B · **Lo que elegiste el 10 oct:** la página de S2a decía «"Lo gastado" es solo lo que se gastó fuera de lo básico, las deudas, el ahorro y los gastos del año». Es más simple. Pero si te pasás de lo básico, «por semana» promete plata que ya no está.
-- **El caso del comercio nuevo, igual en A y en B.** Un súper que pegás por primera vez viene «Sin grupo», y Sin grupo resta entero de lo que te queda (R3). Hasta que lo agrupes como Comida, ese gasto cuenta dos veces: ya está dentro de lo básico y además en lo gastado. «Por semana» baja de más; no promete de más.
-  - Al agruparlo, con A deja de contar, salvo lo que pase de lo básico. Con B deja de contar del todo.
-  - La otra salida, que Sin grupo no cuente hasta agruparlo, choca con lo aprobado: PF2a A y el texto «Ya cuenta. Si no elegís un grupo, queda sin grupo.». Por eso no va como opción.
+**PRO-3 · Un gasto de Comida, Pasajes o Recibos, ¿de qué sale?**
+- **Contestada: A · De lo básico, y solo cuenta lo que te pasés** (06:57Z = 12:57 a. m. CR).
+- Reemplaza la regla 1 de la página de S2a del 10 oct (era la B).
+- El caso del comercio nuevo va con la pregunta: un súper que se pega por primera vez viene «Sin grupo» y resta entero de lo que te queda. Hasta que se agrupe como Comida, cuenta dos veces.
 
-**P4 · ¿Se puede anotar a mano? (efectivo, SINPE sin aviso, un aviso que la app no lee, o la app en otra moneda: R2b)**
-- **Lo que dijiste:**
-  - El 12 oct (PF2): «eso de gasto de hoy se complica, por que nadie va a tener el hábito de estarlo metiendo a diario».
-  - En la misma tanda elegiste pegar (PF2c A). La opción decía «El efectivo y lo que el banco no avisa, a mano.».
-  - La Q quitó el campo en todas las variantes («Gasto de hoy» sale).
-- **A (recomendada) · Sí, como salida, no como camino diario.** «Pegar lo del banco» sigue siendo el botón grande. Al lado, una fila chica, «Anotar a mano», abre un campo de monto con los mismos grupos. El mismo campo se abre solo cuando no se lee el monto o la app no está en colones. Lleva `src: 'mano'`. Lo de efectivo también cuenta.
-- B · No, solo pegar. Cuando no se lee, la app lo dice (texto nuevo) y no anota nada. El efectivo y el SINPE sin aviso no están, y «por semana» da de más.
+**PRO-4 · ¿Se puede anotar a mano?** (efectivo, SINPE sin aviso, un aviso que la app no lee, o la app en otra moneda: R2b)
+- **Contestada: A, con un cambio** (07:00Z = 1:00 a. m. CR, en texto en el hilo, no en la tarjeta): «si pero que esté abajo mejor, arriba está muy atravesado».
+- Se puede, como salida y no como camino diario. «Pegar lo del banco» sigue siendo el botón grande.
+- **Abajo** va una fila chica, «Anotar a mano», que abre un campo de monto con los mismos grupos. El lugar exacto se muestra con foto antes del código.
+- El mismo campo se abre solo cuando no se lee el monto o cuando la app no está en colones. Lleva `src: 'mano'`.
+- Contexto que se le mostró: su objeción del 12 oct (PF2: «eso de gasto de hoy se complica, por que nadie va a tener el hábito de estarlo metiendo a diario») y la opción de pegar que eligió («El efectivo y lo que el banco no avisa, a mano.»).
+- No elegida: B (solo pegar).
 
-**P5 · Un gasto pegado, ¿qué fecha lleva?**
-- **A (recomendada para la beta) · El día en que lo pegás** (como la Q). Simple, y no depende del formato de cada banco. Un aviso de antes del día de pago, pegado después, resta del período nuevo.
-- B · La fecha del aviso, si se lee bien y no es futura; si no, hoy. Es más exacta cerca del día de pago. Pero nadie probó avisos reales: uno que no se lea bien puede caer en otro período.
+**PRO-5 · Un gasto pegado, ¿qué fecha lleva?**
+- **Contestada: A · El día en que lo pegás** (07:00Z = 1:00 a. m. CR).
+- Un aviso de antes del día de pago, pegado después, resta del período nuevo.
+- No elegida: B (la fecha del aviso).
 
-**P6 · Si te pagan por quincena, ¿las dos cajitas restan lo anotado?**
-- **A (recomendada) · No, son el plan** («Si te pagan por quincena, lo de cada una.», como la Q). Cuadran con «Tu mes»: q1 + q2 = lo que te queda. Lo gastado se ve en «Por semana».
-- B · Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.
+**PRO-6 · Si te pagan por quincena, ¿las cajitas restan lo anotado?**
+- **Contestada: B** (07:01Z = 1:01 a. m. CR): «Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.».
+- La cuenta está en R10b. Es lectura de quien construye, y falta el sí de Wilmer a esa cuenta.
+- Queda una tarjeta para la tanda única: qué hacer con lo que deja de cuadrar (R10b, tres opciones).
+- No elegida: A (las cajitas son el plan).
 
 **Propuestas sin pregunta propia:** si no dice nada, van como están.
 - La semana empieza el lunes (R8).
 - Qué pinta cada barra (R9).
 - Quitar sin Deshacer (R11).
-- Con el PRO, la cajita «Por semana» va en lugar de «Por día» (R7; está dentro de P2 A).
+- Lo que queda abierto en R10b.
 
 ### 4b. Tarjeta aparte: textos que usan estas reglas y no están aprobados
 
-No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas `dis-pro-textos` y `dis-pro-textos-p`). Estos no estaban en esas tarjetas, y hay que aprobarlos en español y en inglés (regla 7). Los de la P los copié de `P/NOTAS.md` §2. Los de P4 son nuevos, míos.
+Va aparte de PRO-1 a PRO-6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas `dis-pro-textos` y `dis-pro-textos-p`). Estos no estaban en esas tarjetas, y hay que aprobarlos en español y en inglés (regla 7). Los de la P los copié de `P/NOTAS.md` §2. Los de PRO-4 y R10b son nuevos, míos.
 
 | Clave | Dónde | Español | Inglés |
 |---|---|---|---|
@@ -311,7 +356,7 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
 | `pp_over` | R7, hoja | entre {n} días | over {n} days |
 | `pp_x7` | R7, hoja | por 7, redondeado | times 7, rounded |
 | `pp_s2a_b` | R7, hoja | Lo que te queda en el mes, menos lo gastado, repartido hasta que te paguen. | What you have left this month, minus what you spent, spread until payday. |
-| `pp_s2a_n` | R7, hoja (solo con P3 A) | Lo básico ya está restado: de ahí solo cuenta lo que te pasés. | Essentials are already taken out: from those, only what goes over counts. |
+| `pp_s2a_n` | R7, hoja (va: PRO-3 A) | Lo básico ya está restado: de ahí solo cuenta lo que te pasés. | Essentials are already taken out: from those, only what goes over counts. |
 | `pp_spent_amt` | R9, debajo de lo básico y del total | Gastaste {amount} | You spent {amount} |
 | `pp_short_amt` | R9, debajo del total | No alcanza por {amount} | Short by {amount} |
 | `pp_rm` | R11 | Quitar | Remove |
@@ -321,18 +366,21 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
 | `pp_q_m` | R10, hoja del ingreso | Una vez al mes | Once a month |
 | `pp_q_q` | R10, hoja del ingreso | Por quincena | Twice a month |
 | `pp_q_first` | R10, hoja del ingreso | Lo que te llega del 1 al 15 | What you get for the 1st to 15th |
-| `pp_ct_mn1_b` | recorrido de Tu plata, primer consejo, con el PRO (va solo con P2 A, porque nombra «por semana») | Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por semana con lo que anotaste. Tu ahorro de emergencia sigue aquí, más abajo. | It is what is left of the month for what is not in your essentials, and how much that is per week with what you logged. Your emergency savings are still here, further down. |
-| `pf_hand` (nueva) | P4 A | Anotar a mano | Log it by hand |
-| `pf_hand_q` (nueva) | P4 A, rótulo del campo | ¿Cuánto gastaste? | How much did you spend? |
-| `pp_add` | P4 A, botón | Anotar | Log it |
-| `pf_noread` (nueva) | P4 A y B, monto que no se lee | No encontramos el monto en lo que pegaste. | We couldn't find the amount in what you pasted. |
+| `pp_ct_mn1_b` | recorrido de Tu plata, primer consejo, con el PRO (va: PRO-2 A) | Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por semana con lo que anotaste. Tu ahorro de emergencia sigue aquí, más abajo. | It is what is left of the month for what is not in your essentials, and how much that is per week with what you logged. Your emergency savings are still here, further down. |
+| `pf_hand` (nueva) | PRO-4 A, fila de abajo | Anotar a mano | Log it by hand |
+| `pf_hand_q` (nueva) | PRO-4 A, rótulo del campo | ¿Cuánto gastaste? | How much did you spend? |
+| `pp_add` | PRO-4 A, botón | Anotar | Log it |
+| `pf_noread` (nueva) | R2 y PRO-4 A, monto que no se lee | No encontramos el monto en lo que pegaste. | We couldn't find the amount in what you pasted. |
 | `pf_onlycrc` (nueva) | R2b, app en otra moneda | Con la app en otra moneda, por ahora no leemos avisos. | With the app in another currency, we can't read notices yet. |
+| `pf_q_left_log` (nueva) | R10b, cajita de la quincena de hoy | queda, con lo anotado | left, with what you logged |
+| `pf_q_short` (nueva) | R10b, debajo de las cajitas | Esta quincena no alcanza por {amount}. | This paycheck is short by {amount}. |
+| `pf_q_since_1` / `pf_q_since_16` (nuevas, solo si se elige la opción 1 de R10b con el «desde») | R10b, hoja, debajo de «Lo gastado» | desde el 1 / desde el 16 | since the 1st / since the 16th |
 
 - `px_wk_eb` y `px_wk_about` vienen de la maqueta O. No están en la app (v7.61), y no encontré que se hayan aprobado.
 - `pp_q_*` están en la P y siguen en la Q (`ppQField`). En la Q, `ed_q.py` solo cambia cómo se muestra el monto de `pp_q_first` (con coma de miles). No estaban en la tarjeta `dis-pro-textos-p`.
-- `pp_ct_mn1_b` es de la P y sigue en la Q (`ed_p.py` reemplaza `ct_mn1_b` cuando el PRO está prendido). Va si P2 sale A. Si la cajita sigue diciendo «Por día» (P2 B o C sin el cambio de cajita), no va.
+- `pp_ct_mn1_b` es de la P y sigue en la Q (`ed_p.py` reemplaza `ct_mn1_b` cuando el PRO está prendido). Va, porque PRO-2 A puso la cajita «Por semana».
+- R10b usa además `pp_spent_k` («Lo gastado», arriba), `pp_move` y `pf_q_left` (aprobados).
 - La hoja de R7 también usa «Lo que te queda» (`mn_left_eb`) y «No alcanza por» (`mn_short`), que ya están en la app. Usa además «Por día» (`px_day_eb`) y «Redondeado» / «Rounded» (`px_day_round`, de la maqueta O), que se aprueban con S1b en la v7.66.
-- Con P4 B, en vez de `pf_hand`, `pf_hand_q` y `pp_add`, solo hace falta `pf_noread` (y `pf_onlycrc`).
 - **Pregunta de la tarjeta:** «¿Aprobás estos textos?» A · Sí, todos. B · Todos menos los que anoto en la nota.
 
 ---
@@ -343,9 +391,9 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
   - Lo escribe otro agente, **solo desde la sección 3 ya aprobada**, sin ver el JS (regla 12).
   - Python puro, con enteros. Reloj fijo y semilla fija; 500 escenarios al azar y unos 20 fijos sacados a mano.
 - **Lo que el modelo calcula y lo que lee de la app:**
-  - Calcula él mismo L, N, d, el lunes, B, Q, G, r, semana, W, las barras, a1, a2, q1, q2 y la frase de la quincena.
+  - Calcula él mismo L, N, d, el lunes, B, Q, G, r, semana, W, las barras, a1, a2, q1 y q2 (el plan, R10), y h, I, Bh, Qh, Gh y qh' (R10b), la frase «Pasá…» y la de «no alcanza».
   - Toma de la app solo lo que ya prueban otras pruebas: las cinco partes de `monthParts()` y la parte del plan del mes de cada deuda («Cuánto va a cada deuda», que prueban `mathcheck.py` y `fechaquieta_ref.py`).
-  - Compara con lo que se ve en pantalla (la cajita, su hoja, la línea, el texto de cada barra y las dos cajitas de la quincena), con tolerancia 0.
+  - Compara con lo que se ve en pantalla, con tolerancia 0: la cajita de R7, su hoja, la línea, el texto de cada barra, las dos cajitas de la quincena (la de hoy contra qh', la otra contra su qk) y la hoja de la quincena.
 - **Casos que tiene que cubrir:**
   - Períodos de 28, 29, 30 y 31 días; día de pago 31 en meses cortos.
   - Hoy = día de pago, el día antes, y d = 1, 6, 7 y 8.
@@ -354,7 +402,16 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
   - G = free exacto (r = 0), G > free, y r justo en el borde del millar (7 × por día = 7,000 y 6,999).
   - r chico (semana 0), free ≤ 0, ess = 0 e inc = 0. Colones y otra moneda (st).
   - Semana: hoy lunes, hoy domingo, y una semana que cruza el día de pago y el cambio de mes.
-  - Quincena: a = 1 y a = inc − 1. Deudas que vencen el 15, el 16 y el 31 en un mes de 30. Un pago a medias que **no** mueve dA. Sin deudas con saldo. q1 < 0 con la otra quincena que alcanza y que no alcanza.
+  - Quincena (R10): a = 1 y a = inc − 1. Deudas que vencen el 15, el 16 y el 31 en un mes de 30. Un pago a medias que **no** mueve dA. Sin deudas con saldo. Lo básico impar (e1 ≠ e2).
+  - Quincena de hoy (R10b):
+    - Hoy el 1, el 15, el 16 y el último día del mes.
+    - Gastos el 15 y el 16, el 1, el último día del mes anterior, mañana (desde un archivo) y antes de L con I < L (día de pago 25 y hoy 28).
+    - Bh < eh, Bh = eh y Bh > eh.
+    - qh' < 0 con la otra que alcanza y que no alcanza, en la primera y en la segunda quincena.
+    - En la segunda quincena, nunca «Pasá…».
+    - Quitar y reagrupar un gasto de hoy, y cambiar lo básico.
+    - El 16, la cajita «Del 1 al 15» vuelve al plan.
+    - Los tres ejemplos de R10b, con sus números.
   - **Pegar (R2), con el monto que tiene que salir:**
 
     | Texto pegado | Monto |
@@ -379,12 +436,13 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
     | un monto de 10¹² o más | no se anota |
 
     Además: un comercio con HTML (`esc`) y el grupo que se recuerda por comercio.
-  - **Moneda (R2b):** con la app en $, €, £ o MX$, pegar «Compra por ₡6,450.00 en X» no anota nada. No aparece ningún $6,450, ni en la lista ni en R7, R8 o R9, y sale lo de P4. Con la app en ₡, el mismo texto anota 6450.
+  - **Moneda (R2b):** con la app en $, €, £ o MX$, pegar «Compra por ₡6,450.00 en X» no anota nada. No aparece ningún $6,450, ni en la lista ni en R7, R8 o R9, y se abre el campo a mano (PRO-4 A) con `pf_onlycrc`. Con la app en ₡, el mismo texto anota 6450.
   - Quitar; cambiar el grupo (pasa de B a Q); cambiar el día de pago.
   - PRO apagado: Tu plata igual a la v7.66.
   - Un archivo con gastos rotos (`__proto__`, fecha mala, negativo, NaN, grupo desconocido).
 - **Invariantes:**
-  - q1 + q2 = free; G ≥ 0.
+  - q1 + q2 = free (el plan, R10); G ≥ 0 y Gh ≥ 0.
+  - En pantalla, la cajita que no es la de hoy dice exactamente su qk (no cambia al pegar un gasto), y la de hoy dice qh − Gh.
   - semana × d ≤ 7 × r cuando d ≥ 7; «Hasta el» ≤ r cuando d < 7.
   - La cajita y su hoja dicen lo mismo.
   - La línea debajo del total (R9, `pp_short_amt`: «No alcanza por {G − free}») sale justo cuando la cajita de R7 dice «No alcanza por», con el mismo monto.
@@ -400,7 +458,15 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
   - la quincena con `x.amount` y un pago a medias;
   - contar un gasto de antes de L;
   - la lectura del monto de la Q (con «₡3 200» da 3);
-  - anotar un aviso en colones con la app en dólares.
+  - anotar un aviso en colones con la app en dólares;
+  - en R10b (cada uno por separado):
+    - restar Bh entero;
+    - usar ess en vez de eh;
+    - usar G en vez de Gh;
+    - cortar las quincenas en el 14 o en el 16 en vez de 15/16;
+    - contar gastos futuros o del mes anterior;
+    - restar también la otra quincena;
+    - mostrar «Pasá…» en la segunda quincena.
 - **Se suma a lo de siempre:** `seguridadtest.py` (gastos en un archivo), `campostest.py` (montos raros al pegar), y las medidas de la Q (`q-desbordes`, `q-func`) a 320, 360 y 390, de día y de noche, con las dos letras.
 
 ---
@@ -413,8 +479,9 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
 - Si `monthPayments()` expone la parte del plan de una deuda **ya pagada** (en filas pagadas da `amount = paidR`, lo pagado). Para R10 puede hacer falta sacar la parte de `monthSplit` desde la base del mes. Eso es del código y no lo probé.
 - Que la Q publicada sea igual a lo que leí en `ed_p.py`, `ed_pf.py` y `ed_q.py`. Leí los guiones, no corrí la maqueta.
 - La v7.66 («Por día» y la hoja del ingreso) todavía no existe. R7 y R14 suponen que existe tal como la propone `plan-maquetas-a-app.md` 5c.
-- Que Wilmer haya visto la cajita S2a de la Q y no haya objetado no es un sí: no hay tarjeta que la pregunte.
-- La primera versión pasó por una revisión independiente, que pidió el coordinador. Esta versión, con sus arreglos, no volvió a revisarse: falta pasarla por `revisor-entrega` (regla 12) antes de mostrársela a Wilmer.
+- La cajita S2a en lugar de «Por día» quedó decidida con PRO-2 A (15 oct). Antes no había tarjeta que la preguntara.
+- R10b no se ha visto en pantalla: no hay maqueta de la cajita que resta ni de la frase nueva.
+- Pasó por revisiones independientes en las rondas 1 a 4. La R10b nueva (ronda 4) no volvió a revisarse: falta pasarla por `revisor-entrega` (regla 12) antes de mostrársela a Wilmer. Los ejemplos de R10b los calculé a mano.
 - Los resultados de la tabla de R2 los saqué a mano desde la regla. Lo que da la Q sí lo comprobé, corriendo su expresión y el `numS` de la v7.61 en node.
 
 **Fuentes leídas** (todas del repo, rama y ruta):
@@ -437,19 +504,20 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
 **Skills (regla 11):** no usé ninguno. Es texto del spec en Markdown, no una página, un gráfico ni un documento de Docs. `artifact-design` y `dataviz` no aplicaban. Ningún otro de la lista habla de reglas de producto ni de matemática.
 
 ## Cómo llegué aquí
-- **Supuse** que la Q es la referencia (si P1 sale B o C, esto cambia), y dejé R1–R17 lo más cerca posible de su código. Así Wilmer aprueba lo que ya vio. Donde la Q tiene un error que encontré (R9 y R10 con los pagos a medias de la v7.59), propuse corregirlo y lo dije.
+- **Supuse** que la Q es la referencia (PRO-1 A lo confirmó), y dejé R1–R17 lo más cerca posible de su código. Así Wilmer aprueba lo que ya vio. Donde la Q tiene un error que encontré (R9 y R10 con los pagos a medias de la v7.59), propuse corregirlo y lo dije.
 - **Lo que más pesó:** la regla 10 (un solo número por cosa) y que la v7.70 es «un intento» en una versión. Por eso las recomendadas son las que menos cuentas nuevas traen.
 - **Dudas:** cuántos de los «sí» de Wilmer cubren la matemática y no solo la forma. PF3 A eligió cómo se ve la quincena, no sus cuentas. Lo marqué como propuesta.
-- **Sesgo posible:** me incliné por lo ya construido en la Q, que ahorra trabajo; puede no ser lo que mejor le sirve a la persona (P2 C se ve de una).
+- **R10b:** leí la letra de PRO-6 B al pie: «la quincena de hoy», «desde el 1 o desde el 16». Por eso solo resta una cajita y la otra vuelve al plan, aunque así se pierde de vista lo gastado en la quincena que pasó. No elegí la lectura «las dos restan»: la versión anterior de R10b la usaba y la revisión mostró que traía una afirmación falsa (G1 + G2 ≥ G no vale con un día de pago que no es el 1). Lo que deja de cuadrar va con números y tres opciones.
+- **Sesgo posible:** me incliné por lo ya construido en la Q, que ahorra trabajo; puede no ser lo que mejor le sirve a la persona (PRO-2 C se veía de una).
 
 ## Cambios por la revisión (15 oct)
 
-1. **Grave · Sección 2 y P1.** Puse las citas enteras que apuntan a la página aparte: BETA-PRO, 12 oct (fila 48), el 14 oct a las 6:02 p. m. y a las 6:21 p. m. («como dijiste» lo leo como la recomendación de Tablero de las 6:05 p. m., que nombra `app/presupuesto.html`; Wilmer la aceptó a las 6:08). Agregué la pregunta de pago de T060. Quité «Él no habló de `presupuesto.html`» y lo de P1: el libro dice «Ni A tal cual ni B tal cual: rediseño», y su B era la P de L32. P1 ahora pregunta en sus palabras y dice que no se resuelve sola a las 24 horas. A sigue como recomendada, marcada como débil y con lo que pesa en contra.
-2. **Grave · Moneda.** Regla nueva R2b: pegar solo anota con la app en colones; con otra moneda va lo de P4. Su caso está en la sección 5, y como error puesto a propósito. R15 remite a R2b.
+1. **Grave · Sección 2 y P1.** Puse las citas enteras que apuntan a la página aparte: BETA-PRO, 12 oct (fila 48), el 14 oct a las 6:02 p. m. y a las 6:21 p. m. («como dijiste» lo leo como la recomendación de Tablero de las 6:05 p. m., que nombra `app/presupuesto.html`; Wilmer la aceptó a las 6:08). Agregué la pregunta de pago de T060. Quité «Él no habló de `presupuesto.html`» y lo de P1: el libro dice «Ni A tal cual ni B tal cual: rediseño», y su B era la P de L32. La pregunta (hoy PRO-1) ahora pregunta en sus palabras y dice que no se resuelve sola a las 24 horas. A sigue como recomendada, marcada como débil y con lo que pesa en contra.
+2. **Grave · Moneda.** Regla nueva R2b: pegar solo anota con la app en colones; con otra moneda va lo de PRO-4. Su caso está en la sección 5, y como error puesto a propósito. R15 remite a R2b.
 3. **Alta · Lectura del monto.** R2 define las marcas («¢» incluida, «colón» con tilde), el número antes o después, el espacio como separador de miles y el punto final. Tiene una tabla con el resultado esperado de cada caso y lo que da hoy la Q (con «₡3 200» la Q da 3: lo comprobé en node). Los casos fijos están en la sección 5.
-4. **Media · Textos.** Sección 4b: tarjeta aparte con los 21 textos sin aprobar (16 de la P y de la O, 4 nuevos de P4, más `pp_add`), en español y en inglés. Agregué `pp_rm` («Quitar»), que tampoco estaba entre los 14 aprobados.
-5. **Media · R7.** Ahora dice que el 10 oct se decidió la forma (días que faltan, tope de 7 días, «No alcanza», «con lo anotado»), y que qué entra en lo gastado depende de P3. Cita textual de la regla 1 de esa página.
-6. **Media · P3 y P4.** En P3, la B dice «lo que elegiste el 10 oct», y se agregó el caso del comercio nuevo «Sin grupo» con cómo lo trata cada opción. En P4, su objeción del 12 oct va junto a la cita de PF2c. La A queda como salida, no como camino diario.
+4. **Media · Textos.** Sección 4b: tarjeta aparte con los 21 textos sin aprobar (16 de la P y de la O, 4 nuevos de PRO-4, más `pp_add`), en español y en inglés. Agregué `pp_rm` («Quitar»), que tampoco estaba entre los 14 aprobados.
+5. **Media · R7.** Ahora dice que el 10 oct se decidió la forma (días que faltan, tope de 7 días, «No alcanza», «con lo anotado»), y que qué entra en lo gastado depende de PRO-3. Cita textual de la regla 1 de esa página.
+6. **Media · PRO-3 y PRO-4.** En PRO-3, la B dice «lo que elegiste el 10 oct», y se agregó el caso del comercio nuevo «Sin grupo» con cómo lo trata cada opción. En PRO-4, su objeción del 12 oct va junto a la cita de PF2c. La A queda como salida, no como camino diario.
 7. **Invariante.** Separé la línea debajo del total (R9, `pp_short_amt`), que va con la cajita de R7, del rótulo del total (`mn_short`), que sale solo con free < 0.
 8. **R1 · `g`.** Se guarda, como la Q (`pfTake`). Manda `k`: si no coinciden, la cuenta usa el de R3. Ya no hay contradicción.
 9. **Citas.** PF2a y PF4 B ahora citan la página que vio Wilmer (`build.py`: «Lo abierto es el grupo: viene marcado el último de ese comercio…» y «junto a las barras»). PF3 y la nota del lunes quedan sin comillas, porque no eran palabras exactas. La regla 1 de S2a va entera.
@@ -463,7 +531,7 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
 ### Ronda 2 (15 oct)
 
 1. **Alta · R2.** Primero va el número que sigue a la marca; el de antes, solo si esa marca no tiene número después, recorriendo las marcas en orden. Agregué «Compra aprobada el 05/10/2026 CRC 6,450.00 en SODA X» → 6450, «Tarjeta 4321 ₡6,450 en X» → 6450 y «Pagó 3 200 colones, saldo ₡90,000» → 3200, en R2 y en la sección 5.
-2. **Media · 4b.** Agregué `pp_q_ask`, `pp_q_m`, `pp_q_q` y `pp_q_first` (verificados en `ed_p.py` l. 29 y 41, y en `ppQField`; `ed_q.py` l. 58 solo cambia el formato del monto). También `pp_ct_mn1_b`, con su texto: va solo con P2 A. `px_day_round` («Redondeado» / «Rounded») se aprueba con la v7.66. La tarjeta pasa a 26 textos.
+2. **Media · 4b.** Agregué `pp_q_ask`, `pp_q_m`, `pp_q_q` y `pp_q_first` (verificados en `ed_p.py` l. 29 y 41, y en `ppQField`; `ed_q.py` l. 58 solo cambia el formato del monto). También `pp_ct_mn1_b`, con su texto: va solo con PRO-2 A. `px_day_round` («Redondeado» / «Rounded») se aprueba con la v7.66. La tarjeta pasa a 26 textos.
 3. **R2b.** La condición es `S.cur` vacío o «₡», como `money()`. Texto: «Con la app en otra moneda, por ahora no leemos avisos.» / «With the app in another currency, we can't read notices yet.».
 4. **Sección 2.** La recomendación de Tablero fue a las 6:05 p. m. CR (00:05Z), y Wilmer contestó a las 6:08. «Como dijiste» queda como lectura mía. Dice que hubo una pregunta de Tablero a las 00:15Z cuyo texto no está en ningún archivo.
 5. **Cuenta de reglas.** «la forma de la cuenta de S2a».
@@ -478,4 +546,23 @@ No cuenta dentro de las 6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas 
    - «Compra 6,450.00 CRC 14:32 en X»
    - «Compra en AUTOMERCADO PASEO COLON 2 por CRC 6,450.00»
 4. **Registro de la ronda 1.** «6:08» corregido: la recomendación fue a las 6:05, y Wilmer la aceptó a las 6:08.
+
+### Ronda 4 (15 oct)
+
+1. **R10b rehecha** con la lectura literal de la B que tocó Wilmer:
+   - Solo la cajita de la quincena de hoy resta (h, I); la otra queda como el plan.
+   - Lo gastado va desde el 1 o el 16 hasta hoy. Es una excepción a R4, dicha así.
+   - Gh = Qh + máx(0, Bh − eh), y la cajita de hoy dice qh' = qh − Gh. Las quincenas son del calendario, no del día de pago.
+   - «Pasá…» sale solo en la primera quincena. Si la de hoy queda en negativo, va la frase nueva `pf_q_short`.
+   - La cajita dice «queda, con lo anotado» (`pf_q_short` y `pf_q_left_log` van a 4b), y la hoja suma la fila «Lo gastado».
+   - Cuándo cambia, incluido el 16, cuando la primera vuelve al plan.
+   - «Lo que deja de cuadrar» con tres ejemplos calculados (días de pago 30 y 15) y tres opciones. Se quitó la afirmación falsa G1 + G2 ≥ G.
+2. **Todo lo que dependía de las respuestas, al día:**
+   - R1, R2, R2b, R3, R5, R6, R7, R15 y R17, y la cuenta de reglas (19: 4 enteras, 8 en parte, 7 propuesta).
+   - La sección 2 y la sección 4 entera, como contestadas con su letra; PRO-4 A con la fila **abajo**.
+   - La tarjeta 4b (tres textos nuevos de R10b) y la sección 6.
+   - En la sección 0, PRO-4 lleva «en texto en el hilo, no en la tarjeta».
+3. **Nombres:** P1–P6 de esta propuesta pasan a PRO-1…PRO-6 (sección 0, 2, 3, 4, 4b y «Cómo llegué aquí»). Las P del libro y de la maqueta P no cambian.
+4. **Sección 5:** el modelo calcula Gh y qh' desde la regla y la prueba compara con la pantalla. La cajita que no es de hoy, contra su qk. Hay casos nuevos y siete errores puestos a propósito para R10b, que la prueba tiene que ver fallar.
+5. **«Cómo llegué aquí»:** una línea sobre la lectura de R10b.
 
