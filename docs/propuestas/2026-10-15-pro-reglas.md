@@ -4,6 +4,10 @@ Para pegar en el spec **solo con el sí de Wilmer** (regla 1). Imita el formato 
 
 ---
 
+## 0. Respuestas de Wilmer (tarjetas del hilo de App)
+- P1: **A · Tu plata (la Q)** (15 oct, 06:53Z = 12:53 a. m. CR).
+- P2: **A · Como la Q** (15 oct, 06:57Z = 12:57 a. m. CR).
+
 ## 1. Qué es el PRO de la beta (lo decidido)
 
 - **Entra en la beta:** BETA-PRO, 12 oct, tarde, chat Tablero. Primero dijo «el pro y el presupuesto creo que es algo bueno de medir, quisiera aunque sea meter el presupuesto que quede listo para testers, ya el modo pro creo que puede pasar a flexibles, opiniones?». Después, ante «fuera y se mide / flexible / entra», contestó «Entra». Se mantiene el 14 oct, 6:02 p. m. CR (T057): «si quiero que puedan verlo». **Qué es «el presupuesto» en sus palabras no está claro:** ver la sección 2.
