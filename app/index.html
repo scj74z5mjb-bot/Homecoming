@@ -1690,8 +1690,8 @@ function vDebts(){
   const one=soloOne(S.debts.filter(d=>d.balance>.005)); /* spec 6l A, D1: con una sola deuda, su palabra (cuota o mínimo); «pagos» solo con varias */
   /* cierre de v7.59 (A, Wilmer 8 oct) · con solo compras a cuotas, lo de más no va a ninguna deuda (6l S 8, P2 b): la frase dice solo lo cierto, y no hay orden que elegir */
   const cuoSolo=S.debts.some(d=>d.balance>.005)&&S.debts.every(d=>d.balance<=.005||d.type==='cuotas');
-  const noMore=!cuoSolo&&extra>0&&moreNobody(); /* spec 8d.5: sin «Eso de más va a una sola deuda a la vez» cuando ninguna puede recibirlo; con un solo préstamo «más que tu cuota.», si no «más que tus pagos.» (no hay frase sin la cola para una tarjeta) */
-  let budgetLine=extra>0?t(cuoSolo?(one?'plan_budget_cuo_one':'plan_budget_cuo'):noMore?(one&&debtType(one)!=='card'?'plan_budget_cuo_one':'plan_budget_cuo'):one?payKey('plan_budget_one',one):'plan_budget',{budget:money(S.budget),extra:money(extra)}):extra===0?t(cuoSolo?'plan_budget_min_cuo':'plan_budget_min',{budget:money(S.budget)}):t(one?payKey('plan_budget_short_one',one):'plan_budget_short',{budget:money(S.budget),mins:money(m),gap:money(-extra)});
+  const noMore=extra>0&&!S.debts.some(d=>d.balance>.005); /* spec 8d.5: sin deudas con saldo, sin «Eso de más va a una sola deuda a la vez» */
+  let budgetLine=extra>0?t(cuoSolo?(one?'plan_budget_cuo_one':'plan_budget_cuo'):noMore?'plan_budget_cuo':one?payKey('plan_budget_one',one):'plan_budget',{budget:money(S.budget),extra:money(extra)}):extra===0?t(cuoSolo?'plan_budget_min_cuo':'plan_budget_min',{budget:money(S.budget)}):t(one?payKey('plan_budget_short_one',one):'plan_budget_short',{budget:money(S.budget),mins:money(m),gap:money(-extra)});
   const mi=monthCost(),under=S.debts.some(d=>d.balance>.005)&&S.budget<=mi;if(under&&extra>=0)budgetLine=t(S.debts.some(d=>d.balance>.005&&d.ins>0)?'plan_under_ins':'plan_under',{pay:money(S.budget),interest:money(mi)});
   const live=S.debts.filter(d=>d.balance>.005).length;
   /* v7.25 · cuánto va a cada deuda este mes (pedido 5): las mismas filas de Hoy */
@@ -2755,8 +2755,8 @@ function wiOrder(tg=targetDebt()){const ti=tg&&tg.type!=='cuotas'?S.debts.indexO
 function wiNeed(d,pl){const x=pl[d.id],int=Math.round(d.balance*d.apr/1200),ins=d.ins||0;return x&&x.paid?Math.ceil(d.balance):Math.max(0,Math.ceil(d.balance+int+ins-(x?x.amount:0)));}
 /* spec 8d.2 · «Me cayó plata extra» sugiere la misma deuda que nombra ¿Y si…? «Esa plata va a»: la primera del recorrido a la que todavía le falta algo */
 function extraTarget(){const pl={};monthPayments().forEach(x=>{pl[x.d.id]=x;});for(const i of wiOrder()){const d=S.debts[i];if(d.balance>.005&&wiNeed(d,pl)>0)return d;}return null;}
-/* spec 8d.5 · ninguna deuda puede recibir lo de más: no hay una con saldo hoy, que no sea compra a cuotas, a la que le falte algo después de lo que el plan ya le da este mes (todo en ₡0, el plan termina todo este mes o solo compras a cuotas) */
-function moreNobody(){const pl={};monthPayments().forEach(x=>{pl[x.d.id]=x;});return !S.debts.some(d=>d.balance>.005&&d.type!=='cuotas'&&wiNeed(d,pl)>0);}
+/* spec 8d.5 · ningún pago extra puede ir a una deuda: no hay una con saldo hoy (compras a cuotas incluidas, 17b) a la que le falte algo después de lo que el plan ya le da este mes (todo en ₡0, o el plan termina todo este mes) */
+function moreNobody(){const pl={};monthPayments().forEach(x=>{pl[x.d.id]=x;});return !S.debts.some(d=>d.balance>.005&&wiNeed(d,pl)>0);}
 function shWhatIf(k='extra'){const tg=targetDebt(),nx0=moreNobody();if(nx0&&k==='extra')k='raise'; /* 8d.5: sin «Pongo un pago extra» */
   openSheet(`<span class="card-art">${art('umbrella')}</span><h3>${t('sh_whatif_h')}</h3><p class="hint">${t('sh_whatif_sub')}</p>
   <div class="chips" style="margin-top:12px">${(nx0?['raise','surprise','job']:['extra','raise','surprise','job']).map(x=>`<button class="chip ${x===k?'on':''}" aria-pressed="${x===k}" data-action="whatif" data-k="${x}">${t('wi_'+x)}</button>`).join('')}</div>
