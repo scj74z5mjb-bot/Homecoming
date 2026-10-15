@@ -91,6 +91,11 @@ El prototipo publicado es la app misma como página principal (sin iframe ni sal
 
 ## 5. Próximos pasos, en orden
 
+**Antes de la beta, del hilo legal (15 oct, por la directora; detalle y textos en `/mnt/project-files/legal/otros-temas.md`), sin versión asignada todavía:**
+- En `beta-prueba` se ve «Tu respaldo» (el automático, 6j) y su servidor responde. Wilmer lo sacó de la beta (T056): ocultarlo o apagarlo antes de subir `beta`.
+- La encuesta todavía promete US$2,99 y la lectura de correos del banco: corregir.
+- A la encuesta le falta el aviso que pide la Ley 8968 para los cuestionarios (texto propuesto en ese archivo). Mensaje de «Acepto» por WhatsApp para las personas de la beta en `/mnt/project-files/legal/`.
+
 1. **Wilmer lee la página de resultados** y decide D1–D11 (sección 6). Lo que cambie texto pasa por el spec y por él antes del código (reglas 1 y 7).
 2. **Prueba de la memoria — EN PAUSA hasta el fin de semana del 3–4 oct.** Wilmer quiere conectar GPT con Claude para que la hagan juntos (Wilmer, 2 oct: «dejemos pendiente esto para conectarlos el finde, quiero conectar gpt a vos y que hagan esto juntos»). Ya existen 344 preguntas con su clave en el scratchpad (`memoria/prueba-memoria-preguntas.txt`: 30 de Claude, 197 de un agente del modelo grande desde las fuentes, 117 del modelo rápido independiente); si el scratchpad se perdió, se rehacen con el mismo método (preguntas desde la conversación y git, sin leer ESTADO ni BITACORA). Para conectar GPT hace falta una clave de API de OpenAI como secreto del entorno o un conector; Claude no puede llamar a otros servicios sin eso. Plan previo: mostrarle a Wilmer las 20–30 preguntas (él agrega las suyas), correr un agente sin la conversación que solo lea ESTADO.md, BITACORA.md y el repo, comparar con lo que pasó, agregar lo que falte. Tope 100k entre los dos archivos; si no alcanza, se sube con motivo.
 3. **Tanda de arreglos sin decisión del prototipo** (sección 6.1), en `proto/union`, un commit por arreglo, cada uno con su prueba que falle antes.
