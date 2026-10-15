@@ -199,7 +199,7 @@ async def caso_par(b, c, lang):
         out.update(omitido='la hoja dice que el plan no termina o que no alcanza'); out['ok'] = True; out['fallas'] = []; print(json.dumps(out, ensure_ascii=False)); return []
     ok(a['antes'] is not None or a['igual'] or a['todas'], f'el texto no dice ni «antes» ni «no cambia» ni «todas pagadas»: {r["txt"]}')
     # (a) el nombre
-    # spec 17c: «Esa plata va a {name}» es la primera del recorrido, el de Tu plan (la base del mes con F5 A, F6); si Tu plan nombra dos («A y B») y el plan ya deja A en cero este mes, A no recibe nada y va a B (17c, aclaración del 15 oct): basta con que sea una de las que nombra Tu plan
+    # spec 17c: «Esa plata va a {name}» es la primera del recorrido, el de Tu plan (la base del mes con F5 A, F6); si Tu plan nombra dos («A y B») y el plan ya deja A en cero este mes, A no recibe nada y va a B (17c, aclaración del 15 oct): basta con que sea una de las que nombra Tu plan. Se probó exigir la última (revisión 2, 15 oct) y no vale: una deuda que ya recibió su pago este mes todavía necesita su saldo de hoy (regla de v7.29) y ¿Y si…? la nombra primero (azar-13 y azar-14). Límite: aquí (a) no ve si nombra una que el plan ya deja en cero; (b) sí mide el ahorro de anotarlo ahí
     if a['primero'] is not None and tp0['nombres']:
         ok(nombres[a['primero']] in tp0['nombres'], f'(a) ¿Y si…? manda la plata a «{nombres[a["primero"]]}» y Tu plan dice «Lo de más va a {tp0["va_a"]}»' + (' (Tu plan nombra dos: la primera es la del recorrido)' if len(tp0['nombres']) > 1 else ''))
     if a['partes'] and tp0['nombres']: ok(nombres[a['partes'][0][0]] in tp0['nombres'], f'(a) la primera parte de «así, una vez por deuda» es {nombres[a["partes"][0][0]]} y Tu plan dice «Lo de más va a {tp0["va_a"]}»')
@@ -318,8 +318,33 @@ async def caso_f5a(b, c, lang, control=False):
     ok(not errs, f'errores de consola: {errs}')
     out['ok'] = not fallas; out['fallas'] = fallas; print(json.dumps(out, ensure_ascii=False)); return fallas
 
-CASOS_PAR = [dict(id='rev-1', est=REV1, monto=20000), dict(id='rev-1b', est=REV1B, monto=20000)] + VARIANTES
-CASOS_P5 = [dict(id='p5-rev-1', est=REV1), dict(id='p5-rev-1b', est=REV1B)] + [dict(id='p5-' + c['id'], est=c['est']) for c in VARIANTES]
+# Revisión 2 (15 oct): una deuda que quedó en cero hoy con «Ya pagué». La meta de la base es esa deuda; Tu plan, ¿Y si…? y el paso 5 tienen que nombrar la siguiente del mismo plan.
+# Los cuatro casos de las sondas de la revisión 2 (X e Y con los saldos de hoy que dejó el revisor) y 12 variantes al azar con al menos una deuda pagada entera este mes.
+CA = deuda('a', 'Tarjeta Alta', 'card', 50000, 5000, 36); CB = deuda('b', 'Tarjeta Media', 'card', 300000, 15000, 30); CC = deuda('c', 'Préstamo Chico', 'loan', 20000, 10000, 12)
+CERO_AVA = armar([CA, CB, CC], [('a', 51500, False)], 50000, 'avalanche'); CERO_BOLA = armar([CA, CB, CC], [('a', 51500, False)], 50000, 'snowball')
+RX = armar([deuda('d0', 'Visa Roja', 'card', 246000, 12000, 24), deuda('d1', 'Banco Azul', 'loan', 212000, 11000, 24), deuda('d2', 'Moto Verde', 'loan', 129000, 6000, 24)], [('d0', 42000, False), ('d2', 131580, False)], 89000, 'snowball')
+RY = armar([deuda('d0', 'Visa Roja', 'card', 62000, 3000, 30), deuda('d1', 'Banco Azul', 'card', 75000, 4000, 24), deuda('d2', 'Moto Verde', 'card', 176000, 9000, 18)], [('d0', 63550, False), ('d1', 76000, False), ('d2', 9000, False)], 21000, 'snowball')
+def variantes_cero():
+    rng = random.Random(762); out = []; intentos = 0
+    while len(out) < 12 and intentos < 5000:
+        intentos += 1
+        n = rng.choice([2, 3, 3]); met = rng.choice(['snowball', 'avalanche'])
+        base = []
+        for k in range(n):
+            bal = rng.randrange(20, 300) * 1000; apr = rng.choice([12, 18, 24, 30, 36]); mn = max(5000, round(bal * 0.05 / 1000) * 1000)
+            base.append(deuda('d%d' % k, NOMBRES[k], rng.choice(['card', 'loan']), bal, mn, apr))
+        entera = rng.randrange(n); pagos = []
+        for k, d in enumerate(base):
+            if k == entera: pagos.append((d['id'], d['balance'] + redondea(d['balance'] * d['apr'] / 1200), False))
+            elif rng.random() < .4: pagos.append((d['id'], d['min'], False))
+        bud = sum(d['min'] for d in base) + rng.choice([0, 10000, 40000]); monto = rng.choice([1000, 15000, 60000, 300000])
+        est = armar(base, pagos, bud, met)
+        if sum(1 for d in est['hoy'] if d['balance'] > 0) < 2: continue
+        out.append(dict(id='cero-%02d' % (len(out) + 1), est=est, monto=monto, base=base))
+    return out
+CEROS = [dict(id='cero-ava', est=CERO_AVA, monto=10000), dict(id='cero-bola', est=CERO_BOLA, monto=10000), dict(id='cero-x', est=RX, monto=1000), dict(id='cero-y', est=RY, monto=1000)] + variantes_cero()
+CASOS_PAR = [dict(id='rev-1', est=REV1, monto=20000), dict(id='rev-1b', est=REV1B, monto=20000)] + VARIANTES + CEROS
+CASOS_P5 = [dict(id='p5-rev-1', est=REV1), dict(id='p5-rev-1b', est=REV1B)] + [dict(id='p5-' + c['id'], est=c['est']) for c in VARIANTES + CEROS]
 
 async def main():
     solo = [s for s in os.environ.get('SOLO', '').split(',') if s]
