@@ -1376,6 +1376,7 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
         - con su pago del mes completo (o pagada de más): el saldo de hoy (la plata extra y lo pagado de más ya lo bajaron, y su interés ya se anotó);
         - con algo que falta (la fila de «Cuánto va», entera o lo que falta de un pago a medias): el saldo de hoy menos el capital de lo que falta, como lo anotaría la hoja de «Ya pagué»: lo que falta menos la póliza (si este mes no tiene pagos normales) y menos el interés del mes que todavía no se anotó (el de su base F1, en céntimos, menos el ya anotado; nunca más que lo que falta);
         - sin fila: el saldo de hoy.
+        - una fila que dice «con esto queda en cero»: ₡0 (aunque la fila redondeada a colones deje céntimos).
         - Los intereses del mes 1 son los ya anotados más los que faltan; las pólizas, igual. A quién le llega lo de más este mes («Lo de más va a», F6) sigue saliendo del mes 1 del plan desde la base, como antes.
         - **Sin ningún pago este mes, no cambia nada:** el plan es el de siempre. Donde F2 usa el arreglo de antes (D1 «covered» o pagos de la bienvenida asignados), también sigue igual.
         - Así F4 se cumple por definición: si pagás lo que pide «Cuánto va», el 1.º del mes siguiente el plan arranca justo de esos saldos. Queda N2 (un pago menor que el interés más la póliza).
