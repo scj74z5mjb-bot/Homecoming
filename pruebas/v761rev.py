@@ -2,6 +2,7 @@
 # Escrita por quien NO construyó el arreglo (regla 12), desde el spec (17b, 17c, F2, F5 A) y desde las sondas del revisor que halló los errores. No lee el código del arreglo.
 # Agregado después por quien construye (15 oct, revisión 2): los casos CEROS (una deuda pagada entera este mes; 4 de las sondas de la revisión 2 y 12 al azar) y `vivos` en objetivo():
 # el modelo aparte busca el primer mes en que lo de más le llega a una deuda con saldo hoy (F6). Ver los ajustes del 15 oct en el punto 1.
+# Y (15 oct, corrida completa): si este mes no hay lo de más (el pago es igual a los mínimos), objetivo() devuelve None como antes; sin eso tomaba la deuda que recibe lo que se suelta meses después (azar-06 y azar-15 fallaban con f1c8d1b).
 #
 # Qué comprueba (cada caso en ES y EN, reloj fijo, sin errores de consola):
 #   1. rev-1 / rev-1b · el caso del revisor (Tarjeta A ₡100,000 al 36 %; Préstamo B que ya pagó su mínimo de ₡10,000 este mes y queda menor que A; pago ₡60,000; bola de nieve; ¿Y si…? ₡20,000):
@@ -91,7 +92,9 @@ def objetivo(debts, bud, met, vivos=None):
     if not r['ok'] or not r['pagos']: return None
     for m, pm in enumerate(r['pagos'] if vivos is not None else r['pagos'][:1]):
         ex = {d['id']: pm.get(d['id'], Decimal(0)) - FQ.dec(d['min']) for d in debts if d['balance'] > 0}
-        pos = [k for k, v in ex.items() if v > 1 and (vivos is None or k in vivos)]
+        todos = [k for k, v in ex.items() if v > 1]
+        if m == 0 and not todos: return None   # sin lo de más este mes no hay a quién mandarlo: lo que se suelta después (bola de nieve) no es «lo de más» (antes de esto, con lo de más en 0 se tomaba la siguiente del plan)
+        pos = [k for k in todos if vivos is None or k in vivos]
         if pos: return pos[0] if len(pos) == 1 else None
     return None
 def variantes():
