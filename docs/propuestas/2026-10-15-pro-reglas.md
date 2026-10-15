@@ -7,6 +7,7 @@ Para pegar en el spec **solo con el sí de Wilmer** (regla 1). Imita el formato 
 ## 0. Respuestas de Wilmer (tarjetas del hilo de App)
 - P1: **A · Tu plata (la Q)** (15 oct, 06:53Z = 12:53 a. m. CR).
 - P2: **A · Como la Q** (15 oct, 06:57Z = 12:57 a. m. CR).
+- P3: **A · Solo lo que pase** (15 oct, 06:57Z = 12:57 a. m. CR): un gasto de Comida, Pasajes o Recibos sale de lo básico; solo cuenta lo que pase de lo básico (R5). Reemplaza la regla 1 de la página de S2a del 10 oct.
 
 ## 1. Qué es el PRO de la beta (lo decidido)
 
