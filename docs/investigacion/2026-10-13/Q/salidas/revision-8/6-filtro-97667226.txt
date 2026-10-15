@@ -1,0 +1,6 @@
+      filtros animados en la bienvenida: {"('light', 390, 844)": {"filtros": ["bzEntraTit en H1"], "h1": "blur(0px)"}, "('dark', 320, 568)": {"filtros": ["bzEntraTit en H1"], "h1": "blur(0px)"}}
+FALLA bienvenida-barrio-sin-filtro-animado: filtros animados: [(('light', 390, 844), '[filtro] se anima filter en la bienvenida (tumba WebKit)', ['bzEntraTit en H1']), (('dark', 320, 568), '[filtro] se anima filter en la bienvenida (tumba WebKit)', ['bzEntraTit en H1'])]
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (189, 0, 17) · ('light', '320x568'): (188, 0, 17) · ('dark', '390x844'): (188, 0, 17) · ('dark', '320x568'): (188, 0, 17)
+OK    bienvenida-barrio-solo-transform-y-cuadros
+romper: False | comprobaciones: 2 | con falla: 1 | errores de consola: ninguno
+FALLA

@@ -1,0 +1,14 @@
+      falló con su error [filtro] · @keyframes bzEntraTit{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;f
+      falló con su error [filtro] · .bz-entra .bz-texto .lead{animation:bzBorroso .6s ease .5s both}@keyframes bzBorroso{from{filter:blur(4px)}to{
+VISTA FALLAR bienvenida-barrio-sin-filtro-animado: 2 de 2 sabotajes fallaron, cada uno con su error: [filtro] [filtro]
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (189, 0, 17) · ('light', '320x568'): (188, 0, 17) · ('dark', '390x844'): (189, 0, 18) · ('dark', '320x568'): (189, 0, 18)
+      falló con su error [solo-transform] · .bz-fin .bz-camara{animation:bzIzq 9s linear infinite alternate!important}@keyframes bzIzq{from{left:0}to{left
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (189, 0, 17) · ('light', '320x568'): (188, 0, 17) · ('dark', '390x844'): (189, 0, 18) · ('dark', '320x568'): (188, 0, 17)
+      falló con su error [will-change] · .bz-perro{will-change:transform}
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (188, 0, 17) · ('light', '320x568'): (188, 0, 17) · ('dark', '390x844'): (189, 0, 18) · ('dark', '320x568'): (189, 0, 18)
+      falló con su error [solo-transform] · .bz-fin .bz-perro{animation-name:bzRespiraAlto!important}@keyframes bzRespiraAlto{from{margin-top:0}to{margin-
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (100, 25, 87) · ('light', '320x568'): (109, 25, 80) · ('dark', '390x844'): (102, 25, 85) · ('dark', '320x568'): (111, 25, 83)
+      falló con su error [tirones] · setInterval(()=>{const t=performance.now();while(performance.now()-t<70){}},120)
+VISTA FALLAR bienvenida-barrio-solo-transform-y-cuadros: 4 de 4 sabotajes fallaron, cada uno con su error: [solo-transform] [will-change] [solo-transform] [tirones]
+romper: True | comprobaciones: 2 | con falla: 2 | errores de consola: ninguno
+OK

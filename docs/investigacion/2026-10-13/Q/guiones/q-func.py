@@ -732,6 +732,24 @@ async def _(b, o):
         if abs(z - a) > .01: malos.append(((W, H), '[reducir] con «reducir movimiento» la cámara se mueve', a, z))
     if not ROMPER: print('      cámara en pantallas chicas (ancho, alto, barra: modo, Ken Burns, s por vuelta, px en los primeros 10 s, px en la mejor ventana de 10 s, ancho de la cámara, pantalla; reducir: px en 3 s): ' + ' · '.join(f'{k}: {v}' for k, v in BZ_KB.items()))
     if malos: return f'la cámara en pantallas chicas: {malos[:3]}'
+# Revisión 8 (6) · en WebKit la bienvenida se caía (1 de cada 3 aperturas) por el filter:blur() animado del título. Ninguna animación ni transición de la bienvenida anima filter
+# (se miran los fotogramas clave de todo lo que se anima durante la entrada, a 0,1 s, 0,5 s y 1 s, y la regla de la entrada del título). Las aperturas en WebKit están en salidas/revision-8/wk/.
+JS_FILTRO = """()=>new Promise(res=>{const out=[];const mira=()=>{document.getAnimations().forEach(a=>{const e=a.effect,t=e&&e.target;if(!t||!t.closest||!t.closest('#view .onb-barrio'))return;
+ (e.getKeyframes?e.getKeyframes():[]).forEach(k=>{if('filter' in k||'backdropFilter' in k)out.push((a.animationName||a.transitionProperty||'?')+' en '+(t.className||t.tagName))})})};
+ bzOlvida();document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();document.getElementById('view').innerHTML='';render(true);
+ setTimeout(mira,100);setTimeout(mira,500);setTimeout(()=>{mira();const h=document.querySelector('#view .bz-texto h1');res({filtros:[...new Set(out)],h1:h?getComputedStyle(h).filter:null})},1000)})"""
+VFIL = [V('@keyframes bzEntraTit{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}', '[filtro]'),
+        V('.bz-entra .bz-texto .lead{animation:bzBorroso .6s ease .5s both}@keyframes bzBorroso{from{filter:blur(4px)}to{filter:none}}', '[filtro]')]
+BZ_FIL = {}
+@ck('bienvenida-barrio-sin-filtro-animado', 'pro', multi=True, var=VFIL)
+async def _(b, o):
+    malos = []
+    for tema, W, H in (('light', 390, 844), ('dark', 320, 568)):
+        ctx, pg = await o(W=W, H=H, tema=tema)
+        r = await ev(pg, JS_FILTRO); BZ_FIL[(tema, W, H)] = r
+        if r['filtros']: malos.append(((tema, W, H), '[filtro] se anima filter en la bienvenida (tumba WebKit)', r['filtros']))
+    if not ROMPER: print('      filtros animados en la bienvenida: ' + json.dumps({str(k): v for k, v in BZ_FIL.items()}, ensure_ascii=False))
+    if malos: return f'filtros animados: {malos[:2]}'
 # Los botones y enlaces de la bienvenida (y los de la cabecera: tema e idioma) dentro de la pantalla (se baja hasta cada uno, pero sin correr nada de lado: scrollIntoView también corre de lado una caja con overflow cerrado y metía adentro un botón corrido), de 44 px o más, que nada los tape (el punto del centro es el botón), y el último renglón se alcanza bajando.
 # Alturas: 390×844, 360×740, 375×667, 390×664 (Safari con barras) y 320×568; es y en; día y noche. Dice dónde queda «Empezar» al abrir (visible o bajando).
 JS_BOT = """(()=>{const out=[],W=innerWidth;document.querySelectorAll('#view .onb button, .brand-bar .icons button').forEach(b=>{if(b.offsetParent===null&&getComputedStyle(b).position!=='fixed')return;b.scrollIntoView({block:'center'});for(let q=b.parentElement;q;q=q.parentElement)q.scrollLeft=0;document.scrollingElement.scrollLeft=0;const a=b.getBoundingClientRect(),cs=getComputedStyle(b);if(cs.display==='none'||cs.visibility==='hidden'||!a.width)return;
@@ -957,10 +975,10 @@ async def _(b, o):
     await pg2.click('#view [data-action=reset]'); await esp(pg2, 700); await pg2.click('#confirmYes'); await esp(pg2, 500); r4 = await ev(pg2, JS_ESTADO)
     if not r4['on'] or r4['paso'] != 0 or not r4['entrando']: m.append(('[borrar-sin-entrada] después de «Borrar todo» la entrada tiene que volver a pasar', r4))
     if m: return f'repetir la entrada: {m}'
-# Solo transform y opacity (y el blur del título en la entrada); will-change solo en la cámara; y los cuadros de más de 50 ms durante 3 s de cámara (390 × 844 y 320 × 568, día y noche).
+# Solo transform y opacity (desde la revisión 8, también el título: el blur animado tumbaba WebKit); will-change solo en la cámara; y los cuadros de más de 50 ms durante 3 s de cámara (390 × 844 y 320 × 568, día y noche).
 JS_ANIMS = """()=>{const v=document.getElementById('view'),P=new Set(['offset','easing','composite','computedOffset']),mal=[];
  for(const a of document.getAnimations()){const t=a.effect&&a.effect.target;if(!t||!v.contains(t))continue;const ps=new Set();for(const k of a.effect.getKeyframes())for(const p in k)if(!P.has(p))ps.add(p);
-  for(const p of ps){if(p==='transform'||p==='opacity')continue;if(p==='filter'&&a.animationName==='bzEntraTit')continue;mal.push((a.animationName||a.transitionProperty)+':'+p+' en '+(t.className||t.tagName))}}
+  for(const p of ps){if(p==='transform'||p==='opacity')continue; /* revisión 8 (6): ya no se perdona el filter del título */mal.push((a.animationName||a.transitionProperty)+':'+p+' en '+(t.className||t.tagName))}}
  const wc=[...v.querySelectorAll('*')].filter(e=>getComputedStyle(e).willChange!=='auto').map(e=>e.className);
  return {mal:mal,wc:wc,n:document.getAnimations().length}}"""
 JS_CUADROS = "()=>new Promise(res=>{const fr=[];let last=performance.now(),t0=last;const f=n=>{fr.push(n-last);last=n;if(n-t0<3000)requestAnimationFrame(f);else res(fr)};requestAnimationFrame(f)})"

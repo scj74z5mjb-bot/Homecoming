@@ -1,0 +1,8 @@
+1 390 844 dark :: q11 390 844 dark OK onb onb-barrio bz-kb bz-listo bz-fin
+2 390 664 light :: q11 390 664 light OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+3 320 568 dark :: q11 320 568 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+4 375 667 dark :: q11 375 667 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+5 390 844 light :: q11 390 844 light OK onb onb-barrio bz-kb bz-listo bz-fin
+6 360 740 dark :: q11 360 740 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+7 390 844 dark :: q11 390 844 dark OK onb onb-barrio bz-kb bz-listo bz-fin
+8 390 664 light :: q11 390 664 light OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin

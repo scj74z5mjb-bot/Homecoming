@@ -320,5 +320,12 @@ rep("function openSheet(html,re,fo){", "function openSheet(html,re,fo){if(pbOn()
 # 19 · Revisión 8 (5; pedido del coordinador, 14 oct, noche): con un nombre largo a 320 px el « · » podía quedar al principio del renglón («Préstamo Popular / · ₡165,000»). Ahora el espacio de
 #      antes del «·» no se corta (U+00A0): el «·» queda siempre pegado al nombre. Sin texto nuevo.
 rep("$('pbB').textContent=String(o.name)+' · '+money(o.amount);", "$('pbB').textContent=String(o.name)+'\\u00a0· '+money(o.amount);")
+# 20 · Revisión 8 (6; pedido del coordinador, 14 oct, noche): en WebKit (Playwright) la Q con el barrio se caía en 1 de cada 3 aperturas, siempre entre 0,9 y 1,15 s (en plena entrada).
+#      La sospecha era mix-blend-mode; medido (30 aperturas cada una): con mezcla 10/30 y 9/30, sin mezcla (brillo ya compuesto) 6/30, capas a 1050 px 7/30, sin máscara 9/30, cámara quieta 5/30,
+#      sin img.decode 5/30, SIN NINGUNA IMAGEN 3/30; la PF (sin barrio) 0/30. Sin el filter:blur() animado del título: 0/30 con mezcla y 0/30 sin ella. La causa es el blur animado.
+#      El título entra igual que el resto del texto (opacidad y 10 px hacia arriba), sin blur. OJO, cambio visual: el «de borroso a nítido» venía de la referencia de Wilmer (13b); decide él.
+#      La mezcla (screen) queda como estaba: quitarla no bajó la caída de forma clara y cambiaba el orden del perro y la luz.
+rep("@keyframes bzEntraTit{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}\n",
+    "@keyframes bzEntraTit{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} /* Q · 20 · sin blur: el filter animado tumbaba WebKit */\n")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))

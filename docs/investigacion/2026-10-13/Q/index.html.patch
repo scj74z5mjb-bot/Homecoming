@@ -43,7 +43,7 @@
 +.bz-entra .bz-texto .onb-priv{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .66s both}
 +.bz-entra .bz-texto button{animation:bzEntraBtn .6s cubic-bezier(.22,1,.36,1) .8s both}
 +@keyframes bzEntraEsc{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
-+@keyframes bzEntraTit{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
++@keyframes bzEntraTit{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} /* Q · 20 · sin blur: el filter animado tumbaba WebKit */
 +@keyframes bzEntraTxt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 +@keyframes bzEntraBtn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 +/* el texto, sobre la calle: centrado en lo que queda de pantalla si cabe; si no, desde arriba y la página baja con el dedo. Adentro, el texto de la Q tal cual (mismos márgenes: .bz-texto es un bloque normal) */

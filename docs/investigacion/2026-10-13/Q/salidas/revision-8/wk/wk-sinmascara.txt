@@ -1,0 +1,30 @@
+1 390 844 dark :: q11 390 844 dark OK onb onb-barrio bz-kb bz-listo bz-fin
+2 390 664 light :: q11 390 664 light OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+3 320 568 dark :: q11 320 568 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+4 375 667 dark :: q11 375 667 dark CAÍDA Page.wait_for_timeout: Page crashed
+5 390 844 light :: q11 390 844 light OK onb onb-barrio bz-kb bz-listo bz-fin
+6 360 740 dark :: q11 360 740 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+7 390 844 dark :: q11 390 844 dark OK onb onb-barrio bz-kb bz-listo bz-fin
+8 390 664 light :: q11 390 664 light CAÍDA Page.wait_for_timeout: Page crashed
+9 320 568 dark :: q11 320 568 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+10 375 667 dark :: q11 375 667 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+11 390 844 light :: q11 390 844 light OK onb onb-barrio bz-kb bz-listo bz-fin
+12 360 740 dark :: q11 360 740 dark CAÍDA Page.wait_for_timeout: Page crashed
+13 390 844 dark :: q11 390 844 dark OK onb onb-barrio bz-kb bz-listo bz-fin
+14 390 664 light :: q11 390 664 light OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+15 320 568 dark :: q11 320 568 dark CAÍDA Page.wait_for_timeout: Page crashed
+16 375 667 dark :: q11 375 667 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+17 390 844 light :: q11 390 844 light OK onb onb-barrio bz-kb bz-listo bz-fin
+18 360 740 dark :: q11 360 740 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+19 390 844 dark :: q11 390 844 dark OK onb onb-barrio bz-kb bz-listo bz-fin
+20 390 664 light :: q11 390 664 light CAÍDA Page.wait_for_timeout: Page crashed
+21 320 568 dark :: q11 320 568 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+22 375 667 dark :: q11 375 667 dark CAÍDA Page.wait_for_timeout: Page crashed
+23 390 844 light :: q11 390 844 light OK onb onb-barrio bz-kb bz-listo bz-fin
+24 360 740 dark :: q11 360 740 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+25 390 844 dark :: q11 390 844 dark OK onb onb-barrio bz-kb bz-listo bz-fin
+26 390 664 light :: q11 390 664 light CAÍDA Page.wait_for_timeout: Page crashed
+27 320 568 dark :: q11 320 568 dark CAÍDA Page.wait_for_timeout: Page crashed
+28 375 667 dark :: q11 375 667 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
+29 390 844 light :: q11 390 844 light CAÍDA Page.wait_for_timeout: Page crashed
+30 360 740 dark :: q11 360 740 dark OK onb onb-barrio bz-apretado bz-kb bz-listo bz-fin
