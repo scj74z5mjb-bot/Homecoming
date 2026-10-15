@@ -91,6 +91,8 @@ El prototipo publicado es la app misma como página principal (sin iframe ni sal
 
 ## 5. Próximos pasos, en orden
 
+**v7.61, ronda 2 (15 oct, tarde):** arreglos de la revisión (spec 8d: deuda quitada con piso, «Me cayó plata extra» igual que ¿Y si…?, esconder cuando ningún pago extra puede ir a una deuda) en `proto/v761` @ e9506e3; suite 62 + 62 en verde; lista para la ronda 2 en `/mnt/project-files/app/v761-ronda2-para-el-revisor.md`. Wilmer eligió «Después» para subir (08:19Z): se sube con su sí, después de la ronda 2. Unión local vieja `9ae2a77` en el worktree de `beta-prueba` (sin push): rehacerla con el commit nuevo.
+
 **v7.61 lista para la revisión de la matemática (15 oct, 07:30Z):** `proto/v761` en d58bcb1 pasa la suite completa con las dos letras (62 de 62 cada una). La app no cambia desde ec088a6. Lo que lee el revisor (hilo aparte, xhigh): `/mnt/project-files/app/v761-para-el-revisor.md`. Después: arreglar lo que encuentre, subir a `beta-prueba` con el sí de Wilmer y que él la mire en su iPhone. PRO: la cuenta de R10b está aprobada (07:26Z, A047); faltan la tarjeta de textos 4b y las fotos (tanda única).
 
 **Tus finanzas reales (Wilmer, 15 oct, 06:53Z = 12:53 a. m. CR, tarjeta del hilo de App, «A · Enlace beta»; pedido T063):** Wilmer usa la app con sus números reales en el enlace `beta` (hoy da 404). Se crea con la v7.61 **después** de que él la vea bien en `beta-prueba`; a `beta` solo llegan versiones que él ya aprobó, y sus datos quedan aparte de las pruebas (otro enlace, otro almacenamiento del navegador). Cada subida sigue necesitando su sí. Antes de subir `beta`: quitar o apagar «Tu respaldo» (ver abajo).
