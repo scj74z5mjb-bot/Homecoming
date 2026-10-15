@@ -2417,6 +2417,17 @@ function wizFinish(){wizMore5(true,false);const preTo=wizTo(); /* revisión tand
   keepOnb.reverse().forEach(o=>{if(!out.some(x=>x.id===o.id))out.unshift(o);}); /* spec 6l O y P (22, opción b) · al terminar, «Faltan de anotar» no se quita: dropOnb la deja si todavía falta plata y la quita si lo anotado ya la alcanza */
   S.debts=out;dropOnb();{const to=preTo,ym=localISO().slice(0,7);if(to&&S.debts.some(d=>d.id===to))S.payments.forEach(p=>{if(p.pre&&!p.extra&&!p.to&&p.date.startsWith(ym)&&!S.debts.some(d=>d.id===p.debt))p.to=to;});} /* v7.59 · D1 · el pago de antes del plan se guarda con la deuda a la que fue */ /* spec 6l K · con dos copias abiertas, un borrador viejo podía dejarla (camino A del 2 oct) */if(!B||wiz.budget!==B.budget)S.budget=wiz.budget; /* 22 · lo que pagás al mes es el total que viste en el paso 5. Revisión de v7.55 (k22-01) · el paso 5 ya cuenta «Faltan de anotar» (wizAll), así que se guarda tal cual; la subida a los mínimos (abajo) solo actúa si llegó algo de otro teléfono con Armá tu plan abierto */if(!B||wiz.fund!==B.fund)S.fund.monthly=wiz.fund;if(!B||wiz.method!==B.method)S.method=wiz.method;if(B&&S.budget<mins())S.budget=mins();S.planDone=true;wiz=null;tab='debts';save();render();toast(t('wz_toast'));}
 /* v7.27 · las cuentas a la vista (6e7): filas con etiqueta y monto; el rojo solo para lo que bloquea o no deja bajar la deuda */
+/* v7.61 · spec 8b (Wilmer, 15 oct, kanban p25 A y p26 A) · paso 5: montos largos más chicos, iguales, solo cuando no caben.
+   p26: los dos números de arriba («Al mes» y «Terminás») bajan de medio en medio px hasta que cada uno entra en un renglón dentro del margen de adentro de su caja.
+   p25: «Lo de más» va en un renglón; los dos montos de esa caja (los mínimos y lo de más) bajan juntos, hasta 12,5 px, hasta que la fila de «Lo de más» cabe sin partirse. */
+function wizFit(v){const inBox=el=>{const rg=document.createRange();rg.selectNodeContents(el);const rs=[...rg.getClientRects()].filter(r=>r.width>0);if(!rs.length)return true;const b=el.closest('.wz-card'),br=b.getBoundingClientRect(),cs=getComputedStyle(b);
+    return new Set(rs.map(r=>Math.round(r.top))).size===1&&Math.max(...rs.map(r=>r.right))<=br.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth)+.3;};
+  const shrink=(els,min,ok)=>{if(!els.length)return;els.forEach(e=>e.style.fontSize='');let fs=parseFloat(getComputedStyle(els[0]).fontSize);while(!ok()&&fs-.5>=min-1e-9){fs-=.5;els.forEach(e=>e.style.fontSize=fs+'px');}};
+  const top=[...v.querySelectorAll('.wz-top .wz-v')];shrink(top,12,()=>top.every(inBox));
+  const row=[...v.querySelectorAll('#wSum .rc-row')].find(r=>r.querySelector('[data-action=wiz-more5]'));if(!row)return;const lb=row.querySelector('span');if(lb)lb.style.whiteSpace='nowrap';
+  const nums=[...v.querySelectorAll('#wSum .brk-row strong')],rr=()=>{const a=row.getBoundingClientRect(),cs=getComputedStyle(row),kids=[...row.children].map(k=>k.getBoundingClientRect());
+    return row.scrollWidth<=row.clientWidth+.5&&kids.every(k=>k.right<=a.right-parseFloat(cs.paddingRight)+.3);};
+  shrink(nums,12.5,rr);}
 function brkRow(label,val,cls){return `<div class="brk-row${cls?' '+cls:''}"><span>${label}</span><strong>${val}</strong></div>`;}
 /* v7.33 · paso 2 (6e9 A): se escribe lo de más; debajo, una sola línea del mismo motor, sin cuentas */
 /* spec 6l Q (12.1, Wilmer 3 oct: «algo que se sacuda y sea más friendly»; textos aprobados) · cuando lo de más no alcanza para que la deuda baje, en los pasos 2, 4 y 5
@@ -2556,7 +2567,7 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       ${ok5?`<div class="wz-card wz-zero"><p class="wz-k">${t('wz5_zero',{name:esc(fz.name),date:e5.q?monthDate(RZ.payoff[fz.id]):debtEndDate(f,R,mp)})}</p>${mv5?`<p class="wz-v wz-moves">${t('wz5_moves',{min:money(fPay5),next:esc(nx5.name)})}</p>`:''}</div>`:''}
       ${wiz.fund>0?`<p class="body">${t('wz5_fund',{fund:money(wiz.fund)})}</p>`:''}<p class="hint">${t('wz5_change')}</p>
       <button class="btn wide" data-action="wiz-finish">${t('wz_finish')}</button></section>`;}}
-  v.innerHTML=x;window.scrollTo(0,0);wizDir='none';
+  v.innerHTML=x;wizFit(v);window.scrollTo(0,0);wizDir='none';
   if(st===1){['wMin','wLeft','wDue'].forEach(k=>$(k).addEventListener('input',wizCuoPreview));if(wiz.edit==null&&wiz.nextType==='cuotas'){const c=document.querySelector('#wType [data-v="cuotas"]');document.querySelectorAll('#wType button').forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c);});wizTypeUI('cuotas');}} /* spec 6l S (D7) */
   if(st===2){$('wBudget').addEventListener('input',wizBudgetPreview);wizBudgetPreview();}
   if(st===3){$('wFund').addEventListener('input',wizFundPreview);wizFundPreview();}
