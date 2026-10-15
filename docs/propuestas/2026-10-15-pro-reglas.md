@@ -200,8 +200,11 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
   - **Gk = Qk + máx(0, Bk − ek)**, con e1 y e2 de R10 (las mitades de lo básico).
 - **Cada cajita dice lo que queda de su quincena:** **qk' = qk − Gk** (qk de R10). Las dos cajitas usan la misma regla: la quincena que ya pasó muestra cómo terminó; la que viene, lo que queda. Como un gasto pegado lleva la fecha de hoy (P5 A), la quincena que viene no tiene gastos hasta que llega.
 - **Negativo:** si qk' < 0, la cajita lo dice como hoy dice un negativo de R10, sin rojo (9b). La frase «Pasá {x} de la otra quincena.» de R10 se calcula con q1' y q2'.
-- **Lo que deja de cuadrar (dicho para que Wilmer lo sepa):** q1' + q2' = free − (G1 + G2). Eso es igual a «Te queda hoy» de R7 **solo** si el período del día de pago es el mes del calendario (te pagan el último día o el 1). Con otro día de pago, R7 cuenta lo gastado desde el último pago y R10b desde el 1 del mes: los dos números pueden ser distintos en la misma pantalla. Opciones para la tanda única: dejarlo, o que con quincena R7 también cuente desde el 1.
-- **Pruebas:** el modelo aparte calcula G1, G2, q1' y q2' con gastos al azar en los dos lados del 15 y del 16, con lo básico pasado y sin pasar, y comprueba q1' + q2' = free − G1 − G2 en todos los casos.
+- **Lo que deja de cuadrar (dicho para que Wilmer lo sepa):** q1' + q2' = free − (G1 + G2), y eso **no** es siempre «Te queda hoy» de R7 (free − G), por dos razones:
+  - Lo básico se mira por mitades: si en la primera quincena te pasás de su mitad y en la segunda gastás menos, R10b cuenta lo que te pasaste en la primera y R5 no (para el mes no te pasaste). Ejemplo: lo básico ₡200,000 (e1 = e2 = ₡100,000), Comida ₡110,000 del 1 al 15 y nada después: G1 = ₡10,000, G2 = 0, pero G = 0. Siempre G1 + G2 ≥ G.
+  - R7 cuenta desde el último día de pago y R10b desde el 1 del mes; con un día de pago que no es el 1 ni el último, los períodos no son los mismos.
+  - Entonces las cajitas y «Te queda hoy» pueden decir números distintos en la misma pantalla. Opciones para la tanda única: dejarlo (cada uno dice lo suyo), o que con quincena «Por semana» también cuente por quincena.
+- **Pruebas:** el modelo aparte calcula G1, G2, q1' y q2' con gastos al azar en los dos lados del 15 y del 16, con lo básico pasado y sin pasar, y comprueba q1' + q2' = free − G1 − G2 y G1 + G2 ≥ G en todos los casos.
 
 **R11 · Quitar o cambiar un gasto.** *Propuesta, falta el sí de Wilmer (es como la Q).*
 - «Quitar» pregunta antes («¿Quitar este gasto de {amount}?») y no tiene Deshacer. La D15 de 6k (deshacer al quitar una fila del presupuesto) sigue abierta; vale aquí por analogía.
