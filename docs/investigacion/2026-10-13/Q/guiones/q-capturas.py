@@ -95,6 +95,23 @@ async def c_bienvenida_375(b, tema, nom):   # 14 oct (tarde, arreglo): la bienve
     await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(2200)
     guardar(await pg.screenshot(), nom, ancho=750); return ctx, pg
 @cap
+async def c_bienvenida_barra(b, tema, nom):   # 15 oct (revisión 8): 390 × 844 con una barra de 52 px arriba (la de la publicable, simulada como en q-func), 2,2 s después de armar la bienvenida; ahí la cámara hace Ken Burns
+    ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo='pro')
+    await pg.evaluate("(()=>{const d=document.createElement('div');d.style.height='52px';d.style.background='#888';document.body.prepend(d)})()")
+    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(2200)
+    guardar(await pg.screenshot(), nom); return ctx, pg
+@cap
+async def c_bienvenida_barra_12s(b, tema, nom):   # lo mismo 12 s después: la cámara ya se corrió (Ken Burns, 20 s por ida)
+    ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo='pro')
+    await pg.evaluate("(()=>{const d=document.createElement('div');d.style.height='52px';d.style.background='#888';document.body.prepend(d)})()")
+    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(12000)
+    guardar(await pg.screenshot(), nom); return ctx, pg
+@cap
+async def c_bienvenida_375_12s(b, tema, nom):   # 375 × 667, 12 s después de armar la bienvenida
+    ctx, pg = await abrir(b, 'Q', 375, 667, tema, modo='pro')
+    await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)"); await pg.wait_for_timeout(12000)
+    guardar(await pg.screenshot(), nom, ancho=750); return ctx, pg
+@cap
 async def c_bienvenida_entrando(b, tema, nom):   # la entrada a medias (0,5 s después de que las capas están listas): la escena casi entera, el título saliendo de borroso
     ctx, pg = await abrir(b, 'Q', 390, 844, tema, modo='pro')
     await pg.evaluate("document.body.classList.add('menos-texto');S.onboarded=false;onbStep=0;save();bzOlvida();document.getElementById('view').innerHTML='';render(true);window.scrollTo(0,0)")

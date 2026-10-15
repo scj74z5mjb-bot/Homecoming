@@ -811,7 +811,7 @@ async def _(b, o):
 # Tocar el tema y recargar no sacan de la bienvenida (y de noche salen las capas de noche); «Borrar todo» vuelve a ella; al seguir (paso del nombre) o entrar a la app, la calle y <main> sin relleno se van.
 VEST = [VS("S.theme=isDark()?'light':'dark';save();applyTheme();render(true);", "S.theme=isDark()?'light':'dark';save();applyTheme();onbStep=1;render(true);", '[tema-saca]'),
         V('.bz-noche{opacity:0!important}', '[tema-noche]'),
-        VS("if(!entra&&ims.every(i=>i.complete&&i.naturalWidth)){listo();return;}", "if(!entra){return;}", '[recargar]'),   # el defecto: al recargar (sin entrada) la escena no aparece nunca
+        VS("if(!entra&&pronto){listo();return;}", "if(!entra){return;}", '[recargar]'),   # el defecto: al recargar (sin entrada) la escena no aparece nunca
         VS("onbStep=0;onbWarned=false;onbData.debt=", "onbStep=1;onbWarned=false;onbData.debt=", '[borrar]'),
         VS("document.body.classList.toggle('onb-barrio',onbStep===0&&!bvOpt());", "document.body.classList.toggle('onb-barrio',onbStep<=1&&!bvOpt());", '[queda-clase]')]
 @ck('bienvenida-barrio-tema-recargar-borrar-y-salir', 'pro', multi=True, var=VEST)
@@ -864,7 +864,7 @@ def servidor_lento():
 VACT = {}
 VENT = [VS("Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(listo);", "listo();", '[sin-decodificar]'),
         V('.bz-entra .bz-texto button{animation-duration:2.4s!important}', '[estado-final]'), V('.bz-entra .bz-texto h1{animation-name:bzQueda!important}@keyframes bzQueda{from{opacity:0}to{opacity:.6}}', '[estado-final]'),
-        VS("entra?Math.max(650,1450-(performance.now()-t0))", "entra?Math.max(1800,1450-(performance.now()-t0))", '[tarda]'), VS(".bz-fin .bz-camara{animation:", ".bz-camara{animation:", '[camara-antes]'),
+        VS("entra?Math.max(650,1450-(performance.now()-t0))", "entra?Math.max(1800,1450-(performance.now()-t0))", '[tarda]'), V('.bz-camara{animation:bzDeriva 70s ease-in-out infinite alternate!important}', '[camara-antes]'),
         V('.bz-entra .bz-texto>*,.bz-entra .bz-cuadro{animation:none!important}', '[sin-entrada]')]
 BZ_CUADROS = {}
 @ck('bienvenida-barrio-entrada', 'pro', multi=True, var=VENT)
