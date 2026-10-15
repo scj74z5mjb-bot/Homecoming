@@ -32,7 +32,7 @@
 Plan de Weavy pagado por Wilmer (14 oct, 06:33Z). Después de la ronda 4 quedan 1386. Cada corrida la aprobó Wilmer (tarjeta o pedido directo).
 
 ## Prompt del zaguate solo (guardado el 15 oct, a pedido de Wilmer)
-Corrida del 14 oct, 07:14Z (1:14 a. m. CR), GPT Image 2.5 en Weave, calidad alta, 4:3 horizontal, 8 créditos; salida `/mnt/project-files/diseno/weave-prueba/zaguate-solo-ronda1-gpt-image-2.5.png`. Adjuntos: 1 la escena de la calle de esa ronda; 2–4 las fotos del perro de Wilmer. Copiado del registro de la sesión:
+Adjuntos copiados en `/mnt/project-files/diseno/zaguate-referencias/` (1 = `weave-prueba/casa-ronda5-gpt-image-2.5.png`). Corrida del 14 oct, 07:14Z (1:14 a. m. CR), GPT Image 2.5 en Weave, calidad alta, 4:3 horizontal, 8 créditos; salida `/mnt/project-files/diseno/weave-prueba/zaguate-solo-ronda1-gpt-image-2.5.png`. Adjuntos: 1 la escena de la calle de esa ronda; 2–4 las fotos del perro de Wilmer. Copiado del registro de la sesión:
 
 ```
 Image 1 is our flat illustrated street scene: draw in exactly its style (one uniform clean ink outline #252B3A with rounded ends, flat fills, no gradients, no shading, no cast shadows). Images 2, 3 and 4 are photographs of one real dog, a Costa Rican zaguate. Draw THAT dog, large, as a character sheet with TWO poses side by side, well apart, same size, same dog:
