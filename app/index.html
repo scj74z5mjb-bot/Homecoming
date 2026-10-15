@@ -2201,7 +2201,7 @@ function payConfirm(id){const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=
 function markGave(){const p=S.payments[S.payments.length-1],e=S.earned||[];if(p)p.gave=ACH.filter(a=>a.done()&&!e.includes(a.id)).map(a=>a.id);}
 function okDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')&&v<=localISO()?v:localISO();}
 
-function shExtra(){const live=S.debts.filter(d=>d.balance>.005);if(!live.length)return;const tg=targetDebt()||live[0],today=localISO(); /* v7.25 · la sugerencia es una de las opciones: una deuda con saldo */
+function shExtra(){const live=S.debts.filter(d=>d.balance>.005);if(!live.length)return;const tg=extraTarget()||targetDebt()||live[0],today=localISO(); /* 8d.2: la misma de ¿Y si…?; v7.25 · la sugerencia es una de las opciones: una deuda con saldo */
   openSheet(`<span class="card-art">${art('wings')}</span><h3>${t('sh_extra_h')}</h3><p class="hint">${t('sh_extra_sub')}</p>${field('xAmt',t('f_amount'),'','data-amt')}
   <div><label for="xDebt">${t('f_extra_to')}</label><select id="xDebt">${live.map(d=>`<option value="${esc(d.id)}" ${d.id===tg.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div><p class="hint">${t('extra_tip',{name:esc(tg.name)})}</p>
   <div><label for="xDate">${t('f_date')}</label><input id="xDate" type="date" value="${today}" max="${today}"></div>
@@ -2748,6 +2748,12 @@ function shBudget(){const m=mins(),z=S.debts.filter(d=>d.balance<=.005&&d.min>0)
   openSheet(`<h3>${t('sh_budget_h')}</h3><p class="hint">${(lv=>t(soloOne(lv)?payKey('sh_budget_sub_one',lv[0]):'sh_budget_sub',{mins:money(m)}))(S.debts.filter(d=>d.balance>.005))}</p>${field('bAmt',t('f_budget'),Math.max(0,(S.cur&&S.cur!=='₡'?cents:Math.round)(S.budget-m)),'data-amt')}<p class="brk-note" id="bTot">${t('sh_budget_total',{budget:money(S.budget)})}</p>${fr>0?`<p class="hint">${z.length===1?t('sh_budget_freed',{freed:money(fr),name:esc(z[0].name)}):t('sh_budget_freed_many',{freed:money(fr)})}</p>`:''}<div class="btnrow"><button class="btn wide" data-action="budget-save">${t('save')}</button></div>`);
   const i=$('bAmt');if(i)i.addEventListener('input',()=>{$('bTot').innerHTML=t('sh_budget_total',{budget:money(m+Math.max(0,num('bAmt')))});});}
 
+/* v7.61 · revisión: el recorrido de ¿Y si…? «Pongo un pago extra» (17c): las que no son compras a cuotas, en el orden en que reciben lo de más este mes (el de Tu plan: la base del mes, F1, y primero la que nombra «va a»); las cuotas con los saldos de hoy (17b). Antes el nombre salía de la base y el pago se restaba a la primera con los saldos de hoy */
+function wiOrder(tg=targetDebt()){const ti=tg&&tg.type!=='cuotas'?S.debts.indexOf(tg):-1;return [...(ti>=0?[ti]:[]),...rank(f5Base(S.debts,S.budget,S.method),S.method).filter(i=>i!==ti&&S.debts[i].type!=='cuotas'),...rank(S.debts,S.method).filter(i=>S.debts[i].type==='cuotas')];}
+/* lo que le falta a una deuda para quedar en cero: su saldo más los intereses del mes menos lo que el plan ya le da este mes; si ya se pagó este mes, solo su saldo (v7.29, 6e8 B/E) */
+function wiNeed(d,pl){const x=pl[d.id],int=Math.round(d.balance*d.apr/1200),ins=d.ins||0;return x&&x.paid?Math.ceil(d.balance):Math.max(0,Math.ceil(d.balance+int+ins-(x?x.amount:0)));}
+/* spec 8d.2 · «Me cayó plata extra» sugiere la misma deuda que nombra ¿Y si…? «Esa plata va a»: la primera del recorrido a la que todavía le falta algo */
+function extraTarget(){const pl={};monthPayments().forEach(x=>{pl[x.d.id]=x;});for(const i of wiOrder()){const d=S.debts[i];if(d.balance>.005&&wiNeed(d,pl)>0)return d;}return null;}
 function shWhatIf(k='extra'){const tg=targetDebt();
   openSheet(`<span class="card-art">${art('umbrella')}</span><h3>${t('sh_whatif_h')}</h3><p class="hint">${t('sh_whatif_sub')}</p>
   <div class="chips" style="margin-top:12px">${['extra','raise','surprise','job'].map(x=>`<button class="chip ${x===k?'on':''}" aria-pressed="${x===k}" data-action="whatif" data-k="${x}">${t('wi_'+x)}</button>`).join('')}</div>
@@ -2760,9 +2766,8 @@ function shWhatIf(k='extra'){const tg=targetDebt();
       /* v7.29 · a dónde va cada parte (6e8 B/E): se recorre el orden de ataque. Cada deuda necesita su saldo más los intereses del mes menos lo que el plan ya le da este mes;
          si ya se pagó este mes, solo su saldo. Lo que sobra va a la siguiente. Así, anotarlo con «Me cayó plata extra» deja en cero lo que dice. */
       const mp=monthPayments(),pl={};mp.forEach(x=>{pl[x.d.id]=x;});let left=Math.round(v);const clr=[],nds={};let nx=null;
-      const ti=tg&&tg.type!=='cuotas'?S.debts.indexOf(tg):-1; /* v7.61 · revisión: las que no son compras a cuotas, en el orden en que reciben lo de más este mes (el de Tu plan: la base del mes, F1, y primero la que nombra «va a»); las cuotas con los saldos de hoy (17b). Antes el nombre salía de la base y el pago se restaba a la primera con los saldos de hoy */
-      for(const i of [...(ti>=0?[ti]:[]),...rank(f5Base(S.debts,S.budget,S.method),S.method).filter(i=>i!==ti&&S.debts[i].type!=='cuotas'),...rank(S.debts,S.method).filter(i=>S.debts[i].type==='cuotas')]){const d=S.debts[i];if(!(d.balance>.005))continue;const x=pl[d.id],int=Math.round(d.balance*d.apr/1200),ins=d.ins||0;
-        const nd=x&&x.paid?Math.ceil(d.balance):Math.max(0,Math.ceil(d.balance+int+ins-(x?x.amount:0)));if(nd<=0)continue;if(left>=nd){clr.push(i);nds[i]=nd;left-=nd;}else{nx=i;break;}}
+      for(const i of wiOrder(tg)){const d=S.debts[i];if(!(d.balance>.005))continue;
+        const nd=wiNeed(d,pl);if(nd<=0)continue;if(left>=nd){clr.push(i);nds[i]=nd;left-=nd;}else{nx=i;break;}}
       /* v7.61 · spec 17c (Wilmer 14 oct, «A · Corregir ya»): los meses, la fecha y los intereses salen del plan como queda después de anotar cada parte con «Anotar un pago extra»
          (los saldos de hoy bajan por lo que dice la hoja, sin bajar de 0; el pago al mes y el orden no cambian). Antes salían de simulate con oneTime, que cobraba el interés del mes antes de restar el pago */
       const D2=S.debts.map((d,i)=>{const x=nds[i]!=null?nds[i]:i===nx?left:0;return x>0?{...d,balance:cents(Math.max(0,d.balance-x))}:d;}),R=simulate(D2,S.budget,S.method),mp0=monthPayments(),
