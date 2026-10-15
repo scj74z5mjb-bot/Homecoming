@@ -1,0 +1,322 @@
+# Para el libro (fila TB)
+
+Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño las pasa a `docs/DECISIONES.md`. Aquí no se borra nada; se marca «pasado al libro» cuando ya esté allá.
+
+## 12 oct 2026, mediodía · orden de los chats (paso 1 del encargo)
+- **Archivar los cerrados y las pruebas de Homecoming.** Wilmer: «si se archiva se pierde todo o solo se guarda? me gustaría que haya orden entonces creo que es una buena idea».
+  - Se le contestó: la conversación queda para leer y se puede desarchivar; los enlaces siguen vivos (probado una vez con un enlace de prueba); se libera el contenedor, y lo que no esté en git se puede perder.
+  - Se archivó antes de que leyera esa respuesta: 9 (7 de Homecoming, la prueba de enlaces y «Cloud vs local»). Lista en `docs/tablero/chats.md`.
+- **La noche archiva la noche anterior.** Wilmer: «si, que se cierre cuando el otro se genere, así me da chance de verlo.»
+- **Los chats que no son de Homecoming.** Wilmer: «archivarlos y puedes abrirme un proyecto aparte para cualquier duda que yo tenga en code porfa».
+  - «Cloud vs local» se archivó. El sistema de permisos frenó «Análisis de stocks WDAY».
+  - Se abrió el chat «Dudas de Claude Code (Wilmer)», sin repositorio.
+- **Etiquetas.** Pregunta: «¿ves las etiquetas de tus chats o podés filtrar por ellas?». Wilmer: «siempre veo lo que dicen los chats». Leído como: ve los títulos. El orden va en los títulos y en archivar.
+
+## 12 oct 2026, mediodía · destino del mapa (paso 2, grilling, tanda 1)
+- **Destino y PM1 «a».** Pregunta: «¿Así termina el mapa? La beta abre cuando el rediseño (maquetas N y O, el plan de 43 puntos) y lo ya planeado (no perder datos, ingreso sin día fijo, horas, «Contanos») están en la app, pulidos, vistos por vos en tu iPhone y con el ensayo hecho. Eso contesta también PM1: el rediseño va antes de la beta.» Wilmer: «Sí, así (Recomendado)». Para el libro: **PM1 «a»** (el rediseño entra antes de abrir la beta).
+- **Alcance.** Pregunta: ¿qué tan grande es la beta?; hoy no están en el plan: el PRO, la bienvenida viva, «¿Ya pagaste?», los 18 stickers que faltan, la letra del iPhone, conectar otro teléfono y la app nativa. Wilmer: «Agregar algunas». Se le pregunta cuáles, una por una.
+- **Pulido.** Propuesta: cada pantalla vista en su iPhone de día y de noche; ningún texto en español sin su visto bueno; pruebas en verde y revisores sin bloqueos; el ensayo completo y un Android prestado. Wilmer: «Más el inglés revisado» (las cuatro y, además, una persona revisa el inglés antes de abrir).
+- **Fecha.** Wilmer: «voy con opción 1, pero gustaría tenerla a fin de mes, si hay que moverla, todo bien». Opción 1: la fecha se propone con su cuenta cuando el mapa esté trazado. Meta blanda: 31 oct 2026.
+
+## 12 oct 2026, mediodía · alcance de la beta (paso 2, grilling, tanda 2)
+- **«¿Ya pagaste?» el día de pago** (la opción 1 del 6 oct). Wilmer: «Sí, entra (Recomendado)». Falta decidir si pregunta el día que le pagan a la persona o el día que vence cada deuda.
+- **Deudas en dólares con el tipo de cambio del BCCR del día** (X1 y `docs/propuestas/2026-10-02-colones-dolares.md`). Wilmer: «Sí, entra». Se le recomendó «después de la beta» (cambia la matemática de todo y pide servidor con el token del BCCR). Para el libro: la idea de colones y dólares deja de ser «sin decidir»: entra en la beta.
+- **Bienvenida viva** (casa con vecinos, cables, carrito, zaguate; arte nuevo de Wilmer y T1b). Wilmer: «Sí, entra». Se le recomendó «después de la beta».
+- **Los 18 stickers que faltan.** Wilmer: «dame unos cuantos mas para poder pedirlos a Astar». Leído como: entran algunos más en la beta; él los genera con Astra y pide los prompts.
+
+## 12 oct 2026, tarde · alcance de la beta (paso 2, grilling, tanda 3)
+- **Stickers para la beta:** 09 PRIMER AHORRO, 13 PLATA EXTRA, 15 8 HORAS y 16 1 SEMANA. Wilmer: «Esos 4 (Recomendado)». Los genera él con Astra; el prompt va en el chat.
+- **La letra del iPhone (W12 «b»).** Wilmer: «Después de la beta (Recomendado)».
+- **PRO, conectar otro teléfono y app nativa.** Pregunta: «siguen fuera de la beta, ¿cierto?». Wilmer: «el pro y el presupuesto creo que es algo bueno de medir, quisiera aunque sea meter el presupuesto que quede listo para testers, ya el modo pro creo que puede pasar a flexibles, opiniones?». Sobre conectar otro teléfono y la app nativa no dijo nada distinto: siguen fuera. El PRO queda por decidir.
+- **¿Algo más?** Wilmer: «confirmame todo lo que tenemos que entra y que no entra en beta para confirmarte». Lista en `docs/tablero/alcance-beta.md`.
+
+## 12 oct 2026, tarde · alcance de la beta (paso 2, grilling, tanda 4)
+- **La lista.** Pregunta: «¿Confirmás la lista de lo que entra y lo que no?». Wilmer: «estoy terminando p1, sería mejor incluirlo no? revisa el estado actual para que veas». Revisado: P1 contestada en el libro de Diseño (7f9c517): ni A ni B, rediseño PF1–PF6. La lista se pone al día y se le vuelve a pedir el sí.
+- **El PRO.** Opciones: fuera y se mide (recomendada), flexible o entra. Wilmer: «Entra». Para el libro: el PRO entra en la beta (cambia «sin el presupuesto PRO» del spec, 6 oct, «Lo que no se pregunta más»).
+- **Flexibles.** Definición propuesta: entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta. Pregunta: ¿los dólares y la bienvenida viva también son flexibles? Wilmer: «Solo los dólares». Los dólares son flexibles; la bienvenida viva es obligatoria.
+- **Revisar los otros chats.** Wilmer: «y revisa lo que llevo en el resto de chats periódicamente para cuando armes tu decisión, estén en la misma página». Tablero lo hace antes de cada tanda de preguntas, y la noche cada día.
+
+## 12 oct 2026, tarde · la lista confirmada
+- Pregunta: «¿Confirmás la lista con estos cambios? Entra: lo hecho, lo planeado por App, el rediseño, «¿Ya pagaste?», la bienvenida viva, el PRO (PF1–PF6) y 4 stickers. Flexibles: los dólares. Fuera: la letra del iPhone, otro teléfono, la app nativa, 14 stickers, los stickers en inglés, el pen test, cobrar.» Wilmer: «confirmo, solo dame chance para terminar lo que estoy haciendo en diseño o ya eso entra?». Se le contestó: ya entra (es el rediseño del PRO, PF1–PF6); el mapa lo señala en el libro.
+
+## 12 oct 2026, tarde · avisos entre chats
+- Wilmer: «ya se lo mandé a los dos, como podemos hacer para evitar que esto esté pasando, hay chance de poder hacer que les pases updates a los chats cada vez que hacemos cosas o estoy hilando muy delgado?».
+- Probado: `ListAgents` no ve a App ni a Diseño. Un Routine atado a otro chat (`persistent_session_id` y `fire_trigger`) no entregó el mensaje en varios minutos (prueba con el chat de dudas; Routine desactivado, no borrado).
+- Propuesta: un buzón en git (`docs/tablero/avisos.md`) que el hook de cada chat muestra al abrir y en cada mensaje; lo urgente, por Routine, si funciona.
+- Wilmer: «cuanto dura con buzon y urgentes? y tengo que estar vigilando los que no son urgentes o como lo solucionariamos?» y, sobre cómo llega el pedido del hook: «es mínimo el gasto, prefiero que lo automaticemos, el error humano se reduce».
+
+## 12 oct 2026, 1:15 p. m. · el kanban y el inglés (ventanita)
+- **Kanban.** El pedido llegó por App (`docs/investigacion/2026-10-12/mensaje-para-tablero.md` de su rama), con sus palabras: «así me dan lo que necesiten que revise en orden, bien bonito, decile a tablero que hasta funciona hacerlo tipo kanban, bello bello y económico de tokens». Pregunta: ¿un kanban para todo (los tres chats ponen tarjetas y contestás con una letra en la tarjeta; «Tu turno» deja de publicar tandas), solo para ver, o primero el tablero de antes? Wilmer: «Un kanban para todo (Recomendado)».
+- **Quién revisa el inglés** (mapa, paso 10). Wilmer: «alguien que conozco y aparte pongamos [un modelo]? decide» (nombró dos modelos; aquí no van nombres). Tablero decidió: primero una pasada con el modelo grande (el inglés pide criterio, W53) y después la persona, sobre lo ya limpio. La persona: Wilmer, 1:25 p. m.: «la persona del inglés es mi primo, dale con el pase, Marco se llama».
+- **Cuándo.** Wilmer: «Una vez, al final (Recomendado)»: cuando la v7.74 esté lista y antes del ensayo.
+
+## 12 oct 2026, 3:10 a 3:20 p. m. · el aviso del servidor y la regla de avisos (chat Tablero)
+- **El aviso del servidor (PF2).** Tablero encontró que la página de opciones del PRO no ofrecía la ruta con servidor del research. Wilmer, ~3:10 p. m.: «dale, avisale a Diseño lo del servidor ya». Tablero no tenía canal directo; Wilmer pegó el aviso en Diseño (`docs/tablero/prompts/aviso-diseno-servidor.md`). Diseño lo recibió (aviso D001): la página lleva la pregunta 2c «¿Cómo llega el gasto?».
+- **La regla de avisos.** Wilmer, ~3:20 p. m., pegó aquí la regla para todos los chats: «necesito que se hablen entre sí». Cada decisión suya llega a los chats que toca sin que él copie mensajes. Ya está en el libro (TB, Diseño 9de4bf0 y a25be1d).
+
+## 12 oct 2026, 3:25 p. m. · quién construye (chat Tablero)
+- Wilmer preguntó «sheesh, por que [el grande] construye aquí y no [el rápido]? se suponía que en eso habíamos quedado o fue decisión ejecutiva?» (nombró los modelos; aquí no van nombres). Tablero: fue decisión suya sin decírselo; los dos agentes (kanban y buzón) heredaron el modelo del chat.
+- Wilmer, 3:25 p. m.: «no no termina así como está por que sería desperdiciar recursos, pero siempre recuerda eso que te dije, [el rápido] construye, [el grande] revisa, no quiero estar gastando de forma innecesaria». Es W53 dicho otra vez, más corto.
+
+## 12 oct 2026, 4:05 p. m. · el kanban para todo, otra vez (ventanita, chat Tablero)
+- Contexto: aviso A008 de App. Wilmer en App, 4:01 p. m.: «dame todas las preguntas y fotos en maqueta/prototipo, he estado respondiendo así es más ágil y directo, dile a [el rápido] siempre es más sencillo». App lo leyó como seguir con «Tu turno».
+- Pregunta: ¿dónde te preguntan App y los demás chats, con fotos? Opciones: todo en el kanban (es «Tu turno» con columnas: misma letra, mismas fotos; App deja de publicar «Tu turno»), App sigue con «Tu turno» y el kanban la enlaza, o se pausa el kanban.
+- Wilmer: «Todo en el kanban (Recomendado)».
+
+## 12 oct 2026, 4:08 p. m. · Tablero, director de proyecto (dicho en App y Diseño; Wilmer lo trajo aquí a las 4:11 p. m.)
+- Wilmer a los otros chats: «Perfecto, revisa siempre con tablero antes de empezar algo, tablero es nuestro director de proyecto». Aquí: «le dije esto al resto de chats, para que estés al tanto y puedas ayudarme a coordinar los buzones dinámicamente».
+- Ya en el libro por A010 (App).
+
+## 12 oct 2026, 4:14 p. m. · cada cuánto revisa Tablero los avisos (ventanita y chat Tablero)
+- Opciones: (1) cuando Wilmer le escribe a Tablero y cada noche, sin que los chats esperen (recomendada); (2) cada hora, despertando este chat (unos 6 millones de tokens leídos al día) o un chat chico con el modelo rápido (unos 0,5 millones); (3) los chats esperan el «sigue» de Tablero.
+- Wilmer: «si escojo el 2 cuanto gastaría en promedio? hay forma de minimizar el gasto? … El 1 me suena … La 1 me permitiría tenerte como orquestrador?». Después: «sí, la 1, dejala así, le indiqué a los otros dos, diseño y app, que te informaran cualquier notificación, lo van a hacer de ahora en adelante».
+- Queda: los chats no esperan a Tablero; antes de empezar algo leen el mapa y los avisos de Tablero y avisan «para: Tablero» lo que empiezan y cualquier notificación. Tablero los lee en cada mensaje de Wilmer (hook) y cada noche. Si se escapan choques, se agrega la revisión por hora con el modelo rápido en un chat chico.
+
+## 12 oct 2026, 4:11 p. m. · los avisos para Wilmer pasan por Tablero (dicho en App y Diseño; avisos A011 y D006, leídos a las 4:17 p. m.)
+- Wilmer en App y en Diseño: «avisame cuando termines en tablero entonces. unifiquemos avisos ahí». App y Diseño mandan «para: Tablero» cada «terminé», «necesito una letra» o «algo falló»; Tablero se lo muestra a Wilmer (en el kanban cuando exista).
+
+## 12 oct 2026, entre 4:44 y 4:48 p. m. · el tope de la cadena de chats (chat Tablero)
+- Contexto: `get_session` de este chat dice `lineage: depth 7, limit 8`. Cada chat abierto por otro chat (el pase automático usa `create_session`) suma uno; el sistema no deja pasar de 8.
+- Wilmer: «por que hay tope de cadena? quitalo. voy a revisar el artefacto de tablero y te digo listo tablero cuando esté revisado».
+- Tablero: el tope es del sistema de chats en la nube, no de Homecoming; no hay ajuste para quitarlo. Prueba (4:51 p. m.): un chat creado por un Routine no tiene padre (etiqueta `config:routine-lineage-none`): empieza una cadena nueva. Arranca sin el repositorio y, si no se dice otro, con el modelo rápido. Se prueba el arranque completo antes de cambiar el pase automático.
+- «listo tablero» es la señal de Wilmer de que revisó el kanban.
+
+## 12 oct 2026, ~5:01 p. m. · el tope de la cadena y la noche (ventanita, chat Tablero)
+- Probado antes (4:51 y 4:58 p. m.): un Routine creado desde un chat arranca sin repositorio, sin `add_repo` y sin las herramientas de chats; solo puede escribir en el kanban. No hereda la cadena.
+- **Tope.** Pregunta: «El tope de 8 chats en cadena no se puede quitar. ¿Cómo lo saltamos?». Opciones: abrís vos el chat (recomendada), un Routine de pase creado por Wilmer, dejarlo así. Wilmer: «Abrís vos el chat (Recomendada)». Queda: cuando un pase falla por el tope, el chat se lo dice a Wilmer y le deja el mensaje de arranque listo para copiar; él abre el chat nuevo y lo pega.
+- **Noche.** Pregunta: «La noche no puede correr desde un Routine que cree yo: arranca sin el repo. ¿Qué hacemos?». Opciones: lo crea Wilmer en claude.ai con el repo (recomendada), sin noche, noche solo del kanban. Wilmer: «Lo creás vos (Recomendada)». Queda: Tablero arregla los 5 bloqueos de la revisión de la noche y le da a Wilmer los pasos y el texto listos para copiar; él crea el Routine en claude.ai con el repo.
+
+## 12 oct 2026, 5:06 a 5:08 p. m. · el kanban, revisado por Wilmer (kanban y chat Tablero)
+- Tarjeta «Mirá este tablero en tu iPhone», nota (5:07 p. m.): «Todo perfecto». Comprueba en su iPhone lo que no se había comprobado: «Al día», la letra guardada en la base (llegó con `chat: "Tablero"`), la foto y la noche.
+- Tarjeta «Cuando un chat escribe mal una tarjeta» (5:06 p. m.): «A». Que salga una línea arriba: «1 tarjeta no se pudo leer. Tablero la revisa.» (con varias: «3 tarjetas no se pudieron leer…»). Texto nuevo de la página, aprobado (A2 de la primera revisión del kanban).
+- Tarjeta de los stickers, nota (5:07 p. m.): «Esperemos a la noche y yo te pido los prompts».
+- En el chat (5:08 p. m.): «listo el tablero 7.60». Tablero le manda el enlace y el formato a App y Diseño (T014). Qué quiso decir con «7.60» se le preguntó.
+
+## 12 oct 2026, 5:15 a 5:17 p. m. · tarjetas de App en el kanban (las anota App; aquí, lo que toca a Tablero)
+- p11 «A»: la matemática la construye el grande; lo demás, el rápido; el grande revisa todo. Excepción a «[el rápido] construye, [el grande] revisa» (3:25 p. m.).
+- p10, nota: «prefiero que diga lo que hace pero explicado sencillo en cajas, esto no estaba rediseñado ya? revisa». Tablero revisó: ¿Y si…? con cajitas está aprobado (LENGUAJE 18) y entra en la v7.64 (P22). Aviso T015.
+- p13 «B» con nota «no entiendo, explicame». App la vuelve a preguntar, explicada (T015).
+- Wilmer en el chat Tablero (5:18 p. m.): «espero le pases las informaciones a app y diseño, que tu falta de claridad me hizo mandarte lo del tablero en el mensaje pasado ugh». Falla de Tablero: no dijo que las respuestas del kanban le llegan solas a cada chat.
+
+## 12 oct 2026, entre 5:01 y 5:04 p. m. · cómo quiere los avisos y los prompts (chat Tablero)
+- «como va todo? veo app detenido, te veo en esto y no sé si ya puedo ir respondiendo el artifact y diseño está trabajando. dame updates ordenaditos». Queda: los estados se le dan ordenados por chat (kanban, App, Diseño, Tablero, lo que espera de él).
+- «borré el chat de wday y el resto voy a ponerme con eso, los prompts puedes írmelos dando todo bien». Queda: cada prompt listo se le da en el chat, listo para copiar, apenas pasa revisión, sin esperar a juntarlos.
+
+## 12 oct 2026, ~5:47 p. m. · esfuerzo high en todos los chats (chat Tablero)
+- Wilmer: «por cierto pasemos todos los chats a high, veo que entre high y xhigh no hay tanto problema o si? y me avisas cuando mueves a otro chat saluditos».
+- Hecho en Tablero: `.claude/settings.json` con `effortLevel` y `CLAUDE_CODE_EFFORT_LEVEL` en `high`; el latido y `ARRANQUE-CHAT-NUEVO.md` dicen high. Aviso T016 a App y Diseño para lo mismo en sus ramas. Opinión de Tablero dada: sin medición propia; el riesgo de bajar está en revisar la matemática.
+
+
+## 12 oct 2026, ~5:51 p. m. · la revisión de la matemática corre en xhigh (chat Tablero)
+- Wilmer: «ok para cuando hagamos revisión de mate, setea un recordatorio para subir a xhigh» y, enseguida, «sin eso, no corre esa revisión ok?».
+- Queda: ninguna revisión de la matemática (motor `simulate` contra `mathcheck.py`, el presupuesto contra `presupuestocheck.py`, la matemática del PRO, spec 6k, o cualquier revisión adversarial de cuentas) arranca en high. Antes de empezarla, el chat corre `get_session` sin id y mira `effort_level`: si no dice `xhigh`, para y le pide a Wilmer que suba el esfuerzo de ese chat; sigue solo cuando `get_session` dice `xhigh`. Al terminar, vuelve a high (T016). Excepción a «pasemos todos los chats a high» (~5:47 p. m.).
+- Probado (5:52 p. m.): `get_session` sin id muestra `effort_level` de la sesión (en este chat, `high`). No comprobado: si los agentes que lanza el chat heredan el xhigh.
+
+## 12 oct 2026, ~6:00 p. m. · cómo se sube a xhigh la revisión de la matemática (ventanita, chat Tablero)
+- Contexto: la documentación (code.claude.com/docs/en/model-config) pone `CLAUDE_CODE_EFFORT_LEVEL` en el mismo escalón que `/effort` y por encima de `effortLevel`; el `effort:` de un agente no le gana a esa variable. Cada rama la tiene en high (T016, D009).
+- Pregunta: «¿Cómo la subimos cuando toque?». Opciones: chat aparte en xhigh (recomendada), probar el selector primero, quitar la variable. Wilmer: «Chat aparte en xhigh (Recomendada)».
+- Queda: cuando toque una revisión de cuentas, el chat dueño pone `effortLevel` y `CLAUDE_CODE_EFFORT_LEVEL` en xhigh en su `.claude/settings.json`, hace push y le da a Wilmer el mensaje de arranque; Wilmer abre un chat nuevo solo para esa revisión. Ese chat comprueba con `get_session` que dice xhigh antes de empezar. Al terminar, las dos líneas vuelven a high. Completa T017.
+
+## 12 oct 2026, 7:41 p. m. · la v7.60 sube con las 3 pruebas que ya fallaban (ventanita, chat Tablero)
+- Contexto (App, en el chat de App): achtest («Decembe|r with a plan» partida a 320 px), etiquetadtest (etiqueta a 375 px en inglés con ₡1,250,000) y rtest r05 (tres renglones de más a 320 px) fallan igual en la v7.59.1 publicada (d525276). Hipótesis de App, sin comprobar: la fuente del contenedor.
+- Pregunta: «Si al terminar las únicas en rojo son esas 3, ¿App sube la v7.60?». Opciones: sube y las 3 aparte (recomendada), no sube hasta arreglarlas, sube y no se tocan. Wilmer: «Sube; las 3 aparte (Recomendada)».
+- Queda: si la suite termina sin otra falla, App sube la v7.60 a `beta-prueba` (amplía p12 «A»: «si sale limpia» admite esas 3). Las 3 se arreglan en una versión aparte; Wilmer mira en su iPhone, en inglés, si «December with a plan» se parte. Cualquier falla nueva frena la subida.
+
+## 12 oct 2026, 9:12 p. m. · la v7.60 no sube todavía (dicho en App; aviso A017, leído en Tablero a las 11:02 p. m.)
+- Wilmer en App: «B, necesito que me expliques cómo se va a solucionar esto y qué problemas o limitaciones nos puedes traer. Porque mi decisión siempre va a ser que lo soluciones y pues que lo subas.»
+- Reemplaza lo de las 7:41 p. m. («Sube; las 3 aparte», T021, libro V760-SUBE): primero se arreglan las fallas por la letra del contenedor y después se sube. App le explica el plan y espera su visto bueno (A018).
+
+## 12 oct 2026, 11:35 p. m. · PF6 y las comas (kanban, nota, y chat Tablero)
+- Nota en la tarjeta PF6 del kanban (11:35 p. m.): «los números siempre con comas y está bien lo de pf6». En el chat Tablero: «ya le di guardar y me gusta la propuesta».
+- Queda: la frase «Este pago no alcanza…» de «Ya pagué» se muestra a la vista, no escondida dentro de «Cambiar intereses o fecha» (propuesta de Diseño en PF6, aprobada). Los montos van siempre con coma de miles (₡100,000): confirma el spec, «Formato de dinero» (l. 58), y vale también para maquetas, tarjetas y fotos.
+
+## 13 oct 2026, ~1:15 a. m. · el pase a 300 mil y el esfuerzo (chat Tablero)
+- Wilmer: «ok bajémoslo a 300mil, SI ME DICES QUE TODO SIGUE FUNCIONANDO. QUE NADA SE PIERDE. CONFIRMAME. en medium no sale bien el diseño? o mejor dejarlo en high?»
+- Queda, con condición: el latido pasa de 500 mil a 300 mil tokens solo si Tablero comprueba que el pase sigue funcionando (prueba del latido en verde) y se lo confirma. Lo construye un agente del rápido; lo revisa Tablero. Después App y Diseño copian el hook.
+- Esfuerzo: se queda en high (respuesta de Tablero: medium baja la calidad en revisiones y diseño; Wilmer ya dijo que high le sirve). Quitar la variable no lo cambia: el `effortLevel: high` del proyecto cuenta (D013, documentación cruda).
+
+## 13 oct 2026, ~1:25 a. m. · todo a un Project de Claude Code (ventanita, chat Tablero)
+- Wilmer: «necesito que usemos este chat para mover TODO a los projects nuevos, por que técnicamente lo que estoy haciendo aquí entre vos, app y diseño es puro projects. Sintetizemos todo y movámoslo allá con mis FULL instrucciones por favor.» Mandó la foto: «Projects Beta» en la barra de Claude Code (junto a Artifacts, Routines y Customize).
+- Ventanita: «¿Cuántos projects?» → «quiero uno pero quiero que todo lo puedas sintetizar y sincronizar para no perder nada, estoy pidiendo mucho?». «¿Qué hacemos con el código y git?» → «Mover lo de pensar y dejar el código aquí»; Tablero le había dicho que un project no corre código, y eso era falso para los Projects de Claude Code (los hilos son sesiones en la nube con el repo, pruebas y push; code.claude.com/docs/en/claude-projects). Esa respuesta se le vuelve a preguntar. «¿Lo pendiente primero?» → «Sí, primero eso».
+- Queda: un solo project de Claude Code para Homecoming. Tablero arma la síntesis (instrucciones completas de Wilmer, memoria, qué pasa con ramas, hooks, avisos, kanban y la noche) y se la da para pegar. Nada se borra hasta que el project funcione.
+
+## 13 oct 2026, ~1:30 a. m. · cómo se arma el project (ventanita, chat Tablero)
+- Contexto: Tablero corrigió su error (los Projects de Claude Code sí corren código, pruebas y push) y avisó tres riesgos: `main` es del 28 set y no tiene `.claude/`; el límite semanal de Wilmer está en aviso hasta el lunes 19 oct, 7:00 a. m.; el latido correría dentro de cada hilo.
+- «¿Movemos todo, código incluido?» → «Todo al project, con el repo (Recomendada)». Reemplaza «Mover lo de pensar y dejar el código aquí» (~1:25 a. m.).
+- «¿Cómo trabaja cada hilo en su rama?» → «me gusta la 1, pero se pierde algo?» (la 1: las instrucciones mandan a cada hilo a su rama y `main` no se toca). Sin cerrar: Tablero lo prueba con una sesión que arranca desde `main` y le contesta.
+- «Modelos» → «Tu regla: el rápido construye, el grande revisa (Recomendada)»: conversación del project con el grande en high, hilos con el rápido, revisiones con el grande y la matemática en xhigh.
+- «El pegamento» → «Conviven una semana y después se jubilan (Recomendada)»: el latido se apaga dentro del project desde el día uno; avisos, `chats.md` y la noche siguen una semana; después se retiran con su sí. El kanban se queda.
+
+## 13 oct 2026, ~1:47 a. m. · las tres áreas al project, en paralelo (ventanita, chat Tablero)
+- Contexto: Tablero le recomendó un piloto (solo Tablero al project; App y Diseño el 20 oct) por el límite semanal en aviso y porque el project es beta.
+- Wilmer: «pero espera, si nos movemos a projects no puedo estar corriendo con los tres? se supone que si. o sea podemos moverlo todo no?»
+- Queda: sí, todo al project. Las tres áreas corren en paralelo, un hilo por área a la vez; cada hilo nuevo se le propone antes de abrirlo. Cada chat viejo se mueve («Move to project») cuando no tiene nada corriendo: Tablero primero; App al terminar la suite y la subida de la v7.60 o en un punto estable; Diseño al terminar la maqueta Q. Ningún chat viejo abre un chat nuevo por el latido: pasa al project. Reemplaza el piloto.
+- Opción 1 de las ramas («me gusta la 1, pero se pierde algo?», ~1:30 a. m.): Tablero contestó lo que se pierde (el `CLAUDE.md` vigente, los hooks de inicio y los agentes revisores al arrancar; cubierto con el primer paso de cada hilo) y siguió con la 1; Wilmer no la cambió.
+
+## 13 oct 2026, ~2:09 a. m. · el entorno del project: se edita el de siempre (chat Tablero)
+- Contexto (2:08 a. m.): Wilmer mandó la pantalla del entorno. El título decía «Edit environment» y el nombre «Homecoming». Tablero le dijo que estaba editando su entorno de siempre, no uno nuevo, y le recomendó guardarlo ahí: agregar `LATIDO_ROJO=999999999` y `LATIDO_AMARILLO=999999999`, tocar «Add Artifact content domains» y, en el project, dejar «Cloud environment» en `Homecoming`. Único efecto en los chats viejos: cuando su contenedor arranque de nuevo, el latido deja de pedirles abrir un chat nuevo (lo mismo que ya pide T030).
+- Wilmer (2:09 a. m., hora del mensaje en el registro: 08:09:40Z): «me da igual si nos vamos a mover projects, lo dejamos así?»
+- Queda: no se crea un entorno nuevo `Homecoming project`. Se edita y se usa el entorno que ya existe, `Homecoming`. Dos entornos no hacen falta. Lo leo como un sí a la recomendación: su mensaje es una pregunta y no encontré la respuesta del chat que sigue, así que no está confirmado con su palabra. Reemplaza el «entorno nuevo» de `docs/project/PASOS.md` (paso 4) y de `docs/project/INSTRUCCIONES.md`.
+- Comprobado en el hilo del arranque (13 oct): las variables `LATIDO_ROJO` y `LATIDO_AMARILLO` llegan al hilo con 999999999. No comprobado que el hook las use, ni que los chats viejos las reciban al reiniciar.
+
+## 13 oct 2026, 12:22 p. m. (CR; 18:22Z) · quitar la variable del esfuerzo (conversación del project)
+- Wilmer (18:22:07Z, hora del mensaje en el registro): «Quita lo del esfuerzo, mira el board, ya lo rellené. lo de gpt ahorita lo hago que me dijste que no urgía». Lo del esfuerzo es la primera frase; el resto es del board y de un pendiente con GPT, no de esto.
+- Queda: `CLAUDE_CODE_EFFORT_LEVEL` sale de `.claude/settings.json`. Se queda `effortLevel: high`, que cuenta en la nube (D013, documentación cruda). Es la decisión D012 (libro ESF), ahora con su palabra: T026 y SINTESIS la esperaban.
+- Hecho en Tablero: commit `3f4d803` en `claude/tablero` (solo borra el bloque `env`, que tenía esa única variable). Lo mismo en la rama App lo hace el hilo de App; Diseño ya lo había quitado (D012). No comprobado cuál esfuerzo gana en un hilo del project.
+- Consecuencia para la revisión de la matemática en xhigh: el chat dueño ya no necesita tocar la variable, solo `effortLevel`. Queda por revisar `docs/project/INSTRUCCIONES.md` («Ojo: `.claude/settings.json` de App y de Tablero fija `CLAUDE_CODE_EFFORT_LEVEL` en high; quitarla espera la palabra de Wilmer (D012)»): hoy esa frase está desfasada.
+
+## 13 oct 2026, 12:25 p. m. (CR; 18:25Z) · quién coordina, quién construye y cuándo xhigh (conversación del project)
+- Wilmer (18:25:13Z, hora del mensaje en el registro; los nombres de modelo van entre corchetes porque ningún archivo los lleva): «habíamos quedado en [el grande] es el coordinador y revisa - [el rápido] construye, grande y pequeño respectivamente - Y solo usar xhigh con [el grande] para revisar la mate y cosas que sean sumamente sensibles». (El mensaje original nombra los modelos; aquí van como «el grande» y «el rápido», igual que en las instrucciones.)
+- Queda: el grande coordina y revisa; el rápido construye; xhigh solo con el grande, para revisar la matemática y lo muy sensible. Coincide con «[el rápido] construye, [el grande] revisa» (12 oct, 3:25 p. m.) y con la revisión de la matemática en xhigh (12 oct, ~5:51 p. m.); lo nuevo es la frase «solo xhigh con el grande y solo para eso». No cambia `effortLevel`.
+- Hecho en Tablero: `docs/project/INSTRUCCIONES.md`, «Modelos y esfuerzo», con esta regla y la línea de D012 al día. Las instrucciones vivas del project ya las actualizó la conversación.
+
+## 13 oct 2026, 12:33 p. m. (CR; 18:33Z) · quitar también `effortLevel` (conversación del project)
+- Contexto: la conversación del project le preguntó (18:30Z) si quitaba también `"effortLevel": "high"` de Tablero y de App (recomendó que sí). Su pantalla de ajustes del project (captura de las 12:33 p. m.) muestra: modelo del coordinador, el grande por defecto; esfuerzo del coordinador, High; modelo de los hilos, el rápido; esfuerzo de los hilos, High.
+- Wilmer (18:33:16Z, hora del mensaje en el registro): «si dale, por que ya a este punto todo corre con esto no?»
+- Queda: `effortLevel` sale de `.claude/settings.json` de Tablero (`4638cb2`). El esfuerzo viene solo de los ajustes del project. Comprobado en `origin` a las 12:33 p. m.: App no tiene ni `effortLevel` ni `env`; Diseño ya no tiene `env` y todavía tiene `effortLevel: high` (lo quita su hilo). Corrige mi línea de las 12:22 p. m.: «Diseño ya lo había quitado» era cierto solo de la variable, no de `effortLevel`.
+- Su pregunta («¿ya a este punto todo corre con esto?») queda sin comprobar: no sé qué esfuerzo ve un hilo hoy, y esta sesión no lo muestra. Sigue «no comprobado qué esfuerzo gana en un hilo».
+
+## 13 oct 2026, 12:37 p. m. (CR; 18:37Z) · quitar `"model"` de los settings; cómo vigilar el esfuerzo de las revisiones (conversación del project)
+- Contexto: la conversación del project le preguntó (18:34Z) si hacía dos cosas: pasarle el esfuerzo a cada agente revisor al lanzarlo y quitar `"model": "opus"` de `.claude/settings.json` de App y de Tablero (esa línea choca con «el rápido construye»).
+- Wilmer (18:37:18Z, hora del mensaje en el registro): «Si PERO revisa si podemos dejar un agente, regla o configuración que revise como corren las revisiones y las corrija a high o que me avise cada vez que las vaya a hacer ooooo si me dices que todo bien así y solo pasarlas a high cuando sea matematica? ayudame a entender como podemos crear un sistema de esto. otra cosa como hacen para que este chat no tenga problemas de contexto y que no tengamos que estar moviendo todo a otros chats? sería una lástima si tuvieramos que estar releyendo y todo, explicame»
+- Queda decidido: `"model"` sale de `.claude/settings.json` de Tablero (`ad34311`); el modelo lo deciden los ajustes del project. App lo quita en su hilo.
+- Estaba **sin decidir** (son preguntas suyas, no órdenes; se decidió a las 12:49 p. m., en la sección de abajo): cómo vigilar con qué esfuerzo corren las revisiones (un agente, una regla, un aviso antes de cada una, o dejarlas como están y subir a high solo la matemática) y cómo evitar que este chat se llene de contexto sin tener que mover todo a chats nuevos. La conversación del project se lo explica; todavía no hay regla que escribir.
+
+## 13 oct 2026, 12:49 p. m. (CR; 18:49Z) · cómo asegurar el esfuerzo de las revisiones; el contexto no necesita regla (conversación del project)
+- Contexto: la conversación del project contestó (18:38Z) las dos preguntas de las 12:37 p. m. Esfuerzo de las revisiones: cuatro caminos (1. regla más control de la directora, recomendada; 2. candado automático con un hook; 3. avisarle cada vez; 4. dejarlo así y subir solo la matemática). Contexto: no hace falta mover nada a otros chats; el sistema resume solo y reemplaza a la coordinadora cada tanto, y el riesgo real es lo que solo se dijo en el chat, por eso las decisiones van a git el mismo día.
+- Wilmer (18:49:07Z, hora del mensaje en el registro): «ok entiendo, vamos con tu recomendación.»
+- Queda decidido: el camino 1. Cada vez que un hilo lanza un revisor, la llamada pasa el modelo grande y un esfuerzo explícito (high; xhigh si es la matemática o algo sumamente sensible), y la directora mira esa llamada en el registro del hilo antes de que la revisión le llegue a Wilmer; si falta o está mal, la devuelve. El candado automático queda en reserva. Descartados: avisarle cada vez y dejarlo así.
+- Contexto: no hay regla que escribir; sigue la de escribir sus decisiones en git el mismo día.
+- Hecho en Tablero: la regla en `docs/project/INSTRUCCIONES.md`, «Revisión independiente». Las instrucciones vivas las puso al día la conversación. No comprobado: con qué esfuerzo corre un agente si no se le pasa, ni que un hook de rama cargue en un hilo.
+
+## 13 oct 2026, 2:15 p. m. (CR; 20:15Z) · el revisor de entregas corre con el modelo grande (conversación del project)
+- Contexto: la conversación del project le pidió confirmar que el modelo rápido construye y lee, y que el grande revisa lo del rápido, antes de cambiar el agente `revisor-entrega`, que estaba fijo en el rápido.
+- Wilmer (20:15:23Z, hora del mensaje en el registro): «pero espera, yo doy el si, si me confirmas de nuevo que SONNET el pequeño va a hacer la construcción y leer y lo complejo y que necesita esta accurate y revisar lo de sonnet, va con OPUS.» (La conversación se lo confirmó y él dio el sí.)
+- Queda decidido: en `.claude/agents/revisor-entrega.md`, `model: sonnet` pasa a `model: opus` (commit `e3ed026`, rama Tablero). `revisor-iphone.md` no tiene línea `model`, así que no se tocó: hereda el modelo del que lo lanza.
+- Se mantiene la regla de las 12:49 p. m.: la llamada que lanza el revisor también pasa el modelo y un esfuerzo explícito.
+- No comprobado: que un hilo del project cargue los agentes de la rama (ver SINTESIS, «Probado para el project»). App (`56923b5`) y Diseño (`f2f155b`) ya lo hicieron en su rama.
+
+## 13 oct 2026, 2:31 p. m. y 3:13 p. m. (CR; 20:31Z y 21:13Z) · plan para la matemática nueva, el asesor y los cambios al archivo del revisor (conversación del project)
+- Contexto: la conversación del project propuso (20:20Z y 20:30Z) un plan para la matemática nueva y que el modelo asesor se use solo en decisiones críticas; después (20:38Z) trajo la revisión de la documentación de Anthropic con dos ajustes al archivo del revisor y una variable de entorno por mirar. Wilmer preguntó antes si el asesor gastaría mucho («si es solo evaluar, creemos que Fable va a gastar mucho? por que pensándolo bien, podríamos usarlo en esas situaciones críticas como evaluador o advisor»).
+- Wilmer (20:31:29Z, 2:31 p. m.), a las dos preguntas (el plan de la matemática; el asesor solo con su sí): «Si a las dos, confío en que sí todo va a funcionar, antes de dar el SI definitivo, podés revisar bien toda la documentación de anthropic y ver su best practices»
+- Wilmer (21:13:45Z, 3:13 p. m.), al sí definitivo con los dos ajustes al archivo del revisor en las tres ramas y mirar la variable: «ok me gusta, el latido amarillo lo borro también?» (La pregunta sobre `LATIDO_AMARILLO` la contesta la directora; ver abajo.)
+- Queda decidido (1) el plan de la matemática desde la v7.61: el spec fija primero las convenciones y Wilmer las aprueba; el grande construye; el rápido escribe a ciegas una implementación de referencia y una prueba compara las dos; Wilmer trae de 5 a 10 casos de bancos de Costa Rica con la convención anotada, como pruebas fijas; otro agente del grande revisa en xhigh. (2) El modelo asesor, solo en decisiones críticas y con su sí en cada consulta; no revisa código. (3) `revisor-entrega.md`: `effort: high` y `disallowedTools: Write, Edit, NotebookEdit` (commit `0e8bac9`, rama Tablero). (4) Mirar que el entorno no defina `CLAUDE_CODE_EFFORT_LEVEL`.
+- Hecho en Tablero: el archivo del revisor (`0e8bac9`) y la copia en git de las instrucciones (`docs/project/INSTRUCCIONES.md`, «Modelos y esfuerzo» y «Revisión independiente»).
+- Aclaración (lectura de Tablero, no decisión suya): el archivo ya tenía `tools: Read, Glob, Grep, Bash`, que de por sí deja fuera Write, Edit y NotebookEdit; lo nuevo es dejarlo explícito. Bash sigue permitido. Sobre `LATIDO_AMARILLO`: la variable que hay que vigilar es `CLAUDE_CODE_EFFORT_LEVEL`, no las del latido; `docs/project/entorno-hoy.md` dice que el entorno no tenía variables antes de ponerle las dos del latido. No comprobado en el entorno vivo.
+- Los casos de bancos y las convenciones del spec todavía no existen: son trabajo de App (spec) y de Wilmer (casos), antes de la v7.61.
+
+## 13 oct 2026, 11:14 p. m. (CR; 05:14Z del 14 oct) · respuestas a la lista de lo que falta de su parte; netlify; consultar el nombre (hilo de Tablero)
+- Contexto: el hilo de Tablero le mandó una lista numerada de lo que le tocaba (tarjeta del paso 5; «dejala» o «volvé» con la v7.60.1; captura de Netlify; ver la Q; la casa; los stickers). Esta es su respuesta.
+- Wilmer (05:14:16Z, hora del mensaje en el registro): «1. ya / 2. no entendí donde / 3. 299 credits, pregunta ya luego podemos usar netlify para montar el servidor y dominio? / 4. ok / 5. ok / 6. ok / 7. podemos preguntarle a Fable que pensamos del nombre homecoming, en español que podría ser un nombre que se pueda usar? ideas? pueden conversarlo ambos»
+- Queda decidido: (1) la tarjeta `app-p20-paso5-modular` ya la contestó (A, 05:09:58Z, con la nota «Pero revisa bien por que hay falta de simetría en las cajas de arriba por favor»; leída en el kanban). (3) Le quedan 299 créditos de Netlify (dato para la cuenta de la fecha, paso 02, de App); no mandó la captura. (4) a (6) «ok»: ver la Q cuando Diseño la publique, seguir con la casa y esperar a Astra para los stickers. (7) Autoriza consultar el nombre «Homecoming» a un modelo asesor, con resumen escrito: es el sí que pide la regla del asesor.
+- Sin decidir: (2) no entendió dónde decir «dejala» o «volvé» con la v7.60.1; se le explicó en el hilo. (3) La pregunta de si Netlify sirve luego para el servidor y el dominio: ver la respuesta en el hilo.
+- No comprobado: el precio real de Netlify; los documentos de Netlify no abren desde el entorno (403 del proxy).
+
+## 13 oct 2026, 11:17 p. m. y 11:19 p. m. (CR; 05:17Z y 05:19Z del 14 oct) · Ábaco como nombre posible (hilo de Tablero)
+- Wilmer (05:17:27Z): «pensé en algo como Ábaco para el nombre pero no sé si hay otras apps así, creo que sí o por ser una palabra genérica no se puede registar? hay en CR?»
+- Wilmer (05:19:11Z): encontró https://play.google.com/store/apps/details?id=com.renzopardo.abaco y https://www.abaco.uno/ y dijo: «La limpieza de su interfaz es atractiva y siento como que si la mía se viera outdated».
+- Queda decidido: nada. Es una idea de nombre y una opinión sobre el aspecto de la app. No cambia el plan de no renombrar antes de la beta.
+- Lectura de Tablero (no decisión): ya existe al menos una app llamada Ábaco (la de Wilmer), y la búsqueda halló otros productos con ese nombre en otros países. No se pudo abrir la ficha de Google Play ni abaco.uno desde el entorno (la primera vino truncada, la segunda no resuelve). Registrabilidad en Costa Rica: no comprobada (Registro Nacional y WIPO bloqueados).
+
+## 13 oct 2026, 11:23 p. m. (CR; 05:23Z del 14 oct) · la v7.60.1 se queda en beta-prueba (hilo de Tablero)
+- Wilmer (05:23:26Z), a «dejala» o «volvé»: «dejala obvio»
+- Queda decidido: la v7.60.1 (1576971) se queda publicada en beta-prueba. No se vuelve a la v7.60.
+
+## 13 oct 2026, 11:25 p. m. y 11:27 p. m. (CR; 05:25Z y 05:27Z del 14 oct) · el nombre vuelve a preguntarse en la bienvenida (hilo de Tablero)
+- Wilmer (05:25:08Z), con captura de la pantalla «¿Cómo te gustaría que te llame?» / «Tu nombre o un apodo, para saludarte. Es opcional.»: «y cambiemos en la bienvenida, y volvamos a:» (el mensaje llegó cortado)
+- Tablero le propuso la lectura: volver a preguntar el nombre en la bienvenida, con ese mismo texto, y no pasarlo a Hoy.
+- Wilmer (05:27:11Z): «correcto, quiero probar en bienvenida»
+- Queda decidido: el nombre se pregunta en la bienvenida, con el texto de la captura (como hoy en la app). Esto deja sin efecto, para el nombre, la parte «El nombre sale de la bienvenida (D2)» de F2 del spec (tarjeta en Hoy con «Ahora no»; mientras no haya nombre, Hoy dice «Hola»). Es una prueba («quiero probar»): no cierra la pregunta de si se queda así.
+- No comprobado: dónde exactamente va en la bienvenida (después de la casa y antes de las tres preguntas, como en el spec 6e2). Lo decide App con Diseño.
+
+## 14 oct 2026, 1:08 p. m. CR (19:08Z) · pedido: investigar mensual, anual o un solo pago para el PRO (hilo de Tablero)
+- Wilmer (19:08:58Z, en el chat del project): «ok algo que si podemos buscar entonces, sería ver que tan conveniente es para nosotros cobrar mensual - anual - one time big fee»
+- No es una decisión. Resultado: `docs/tablero/cobro-pro.md` (versión 4, con dos revisiones independientes y una verificación). Recomienda, como punto de partida, un anual en colones entre ₡6.000 y ₡18.000; el mensual al lado cuando se compruebe un cobro automático; el pago único después. Nada se cobra antes del abogado ni de la beta. Sin medición de cuánta gente pagaría.
+
+## 14 oct 2026, 1:32 a 1:34 p. m. CR (19:32Z a 19:34Z) · proyección del cobro y cambio de modelo del hilo de Tablero, una sola vez
+- Wilmer (19:32:34Z): «si por favor, quiero tener una proyección y entender que puede ser mejor para nuestro modelo, aparte que hay que saber los gastos vs. que podría terminar ganando para por lo menos cubrir esos gastos mínimos»
+- Wilmer (19:33:08Z): «puedes poner a Opus no hay problema»; (19:33:41Z): «y si hiciera falta, consultar con Fable, pero eso lo decidís vos»; (19:34:24Z): «cambialo, porfa da igual apenas estás empezando»; (19:34:33Z): «solo por esta vez y con mi permiso».
+- Queda decidido: (1) el hilo de Tablero arma la proyección (`docs/tablero/proyeccion-pro.md` y su script). (2) **Excepción de una vez** a la preferencia de no cambiar de modelo a mitad de un chat: este hilo pasó al modelo grande para esta tarea. No es una regla nueva. (3) Para esta tarea, la consulta al modelo asesor queda a juicio del hilo, sin pedir otro sí.
+
+## 14 oct 2026, 1:55 p. m. CR (19:55Z) · gastos de herramientas y precio anual de ₡14.000 (hilo de Tablero)
+- Wilmer (19:55:09Z): «claude este mes $250 pero quiero devolverme al de $100 / Figma fueron 24 y weave 14 creo y de gpt fueron 20 pero ese no cuenta la verdad. anual creo que 14 mil me suena, es como un intermedio»
+- Queda: (1) las herramientas de la proyección son US$138 al mes (Claude 100, Figma 24, Weave 14 «creo»; ChatGPT no cuenta) y US$288 este mes. (2) El precio central de la proyección pasa a un anual de ₡14.000 (le suena; es una inclinación, no un precio cerrado: nada se cobra antes del abogado).
+- No comprobado: el monto de Weave («creo»). Astra no lo mencionó.
+
+## 14 oct 2026, 2:00 p. m. CR (20:00Z) · dominio .com, pago desde la app, mensual y anual (hilo de Tablero)
+- Wilmer (20:00:53Z): «domino .cr no sirve. es carísimo, un .com es mejor y me gustaría que los usuarios puedan pagar desde el app y que haya mensual o anual no?»
+- Queda decidido: (1) el dominio es un .com, no un .cr. Sin elegir el nombre del dominio (el nombre de la app no cambia antes de la beta).
+- Lo que quiere, sin decidir cómo: (2) que se pueda pagar el PRO desde la app; (3) que haya mensual y anual. Tablero propone primero averiguar qué pasarela en Costa Rica cobra mensual desde una PWA (Tilopay, ONVO Pay u otra), con comisiones; espera su sí.
+- No comprobado: el precio del .com (S5 §4.2 lo estima en US$10–15 al año, sin verificar). Nada se cobra antes del abogado.
+
+## 14 oct 2026, 2:07 p. m. CR (20:07Z) · Homecoming será nativa; solo la beta es PWA (hilo de Tablero)
+- Wilmer (20:07:43Z): «por cierto dejemos de asumir que esto es un pwa, va a ser nativa, punto, solo el beta es pwa por razones obvias»
+- Queda decidido: el producto final es una app nativa. La beta sigue como PWA. Las cuentas del cobro dejan de suponer una PWA: el PRO se cobraría por la tienda (compras dentro de la app de Apple y cobro de Google Play), con su comisión, y las versiones nuevas las baja la tienda, no Netlify.
+- Cambia: el alcance de la beta del 12 oct dejaba «la app nativa» fuera de la beta; eso sigue igual (la beta es PWA), pero ya no es una idea a futuro sino el camino. Cuándo y con qué tecnología: sin decidir.
+- No comprobado: las comisiones de las tiendas (de memoria: 15 % en suscripciones y para desarrolladores chicos) y si cobran o pagan el IVA de Costa Rica.
+
+## 14 oct 2026, 2:55 p. m. CR (20:55Z) · Qué se espera del PRO: un extra, sin perder plata (hilo de Tablero)
+- Contexto: Wilmer (20:53:39Z): «ok con esto nos damos cuenta que hacer un app no es llegar y solo hacerla y ya. entonces si quisiera tener mayor revenue, un app de finanzas definitivamente no es el camino a seguir.» Tablero no estuvo de acuerdo con lo segundo: las cuentas muestran que una app de consumo de precio bajo en un mercado chico necesita miles de personas, sea del tema que sea.
+- Wilmer (20:55:16Z): «si yo no pienso vivir pero si intentar que sea un extra interesante que ojalá no nos cueste plata»
+- Queda decidido el objetivo: Homecoming no es para vivir de ella. Se busca un ingreso extra, y como mínimo que no cueste plata. Cómo se mide «no cuesta plata» (solo operación, u operación y herramientas) no está decidido; Tablero propone una regla en el hilo.
+- No cambia nada del producto ni del precio. Nada se cobra antes del abogado.
+
+## 14 oct 2026, 2:58 p. m. CR (20:58Z) · Cómo se mide «que no cueste plata» (hilo de Tablero)
+- Tablero propuso (20:56Z): «no cuesta plata» = ya lanzada, la app paga mantenerla viva (servidor, dominio, Apple) más las herramientas que de verdad se sigan usando; lo gastado en construirla va aparte. Regla posible: a los 6 meses de lanzar, mirar si lo que entra cubre eso; si no, bajar herramientas o dejarla viva con lo mínimo. Preguntó si incluir recuperar lo ya gastado.
+- Wilmer (20:58:20Z): «si me gusta y lo que ya gasté, pues no es un deal breaker es que estoy haciendo mi primer app vibecoded entonces es un aprendizaje que voy a usar a futuro»
+- Queda decidido: la medida es la propuesta (mantenerla más las herramientas que sigan), y lo ya gastado en construirla no se cuenta: es aprendizaje. La revisión a los 6 meses de lanzar es la regla que le gustó; los 6 meses no salen de ningún dato y se pueden mover.
+
+## 14 oct 2026, 3:00 p. m. CR (21:00Z) · Inclinación de precio: US$4,99 al mes y US$40 al año (hilo de Tablero)
+- Wilmer (21:00:10Z): «pues 4.99 al mes y los $40 al año no suena mal, pero vamos viendo entonces»
+- Es inclinación, no precio cerrado («vamos viendo»). Reemplaza como candidato principal al anual de ₡14.000 (T047) y al mensual de ~₡1.950, que eran suposición de Tablero. A ₡500 por dólar: ₡2.495 al mes y ₡20.000 al año (9,3 horas de salario mínimo al año; Zaldo, US$35,88, son 8,3).
+- Con la calculadora (app nativa, 2 % pagando, supuestos): para quedar tablas con herramientas de US$138, 3.230 personas con el anual y 4.310 con el mensual a 6 meses (2.160 a 12); con US$58, 1.630 y 2.180; solo mantenerla, 190 y 260. El anual equivale a 8 meses del mensual.
+- Tablero advierte: es más que todos los comparables ticos y más que el techo de ₡18.000 que se había puesto; a ese precio puede pagar menos gente, y no se sabe cuánto. La escala de la pregunta de la beta (₡5.000 a ₡20.000 y «Más») ya lo cubre. Nada se cobra antes del abogado.
+
+## 14 oct 2026, 3:16 p. m. CR (21:16Z) · Precio candidato del PRO: US$4,99 al mes y US$29,99 al año (hilo de Tablero)
+- Wilmer (21:11:51Z), después de que Tablero dijera que US$40 al año (9,3 h de salario mínimo) es más que Zaldo y que el techo de ₡18.000: «cierto. entonces, tocaría $32 o 30? que dices?»
+- Tablero recomendó (21:12Z) US$29,99: el anual cuesta lo mismo que 6 meses del mensual (mensaje fácil), queda debajo de Zaldo (US$35,88), son 7 h de salario mínimo al año, y la diferencia con US$31,99 en personas necesarias es chica (2 % pagando, para quedar tablas: 260 contra 240 solo manteniéndola; 2.170 contra 2.040 con US$58; 4.300 contra 4.030 con US$138).
+- Wilmer (21:16:05Z): «ok vamos así entonces, gracias»
+- Queda decidido como precio candidato: **US$4,99 al mes y US$29,99 al año**, cobrado por la tienda. Reemplaza la inclinación de US$40 (T052) y el anual de ₡14.000 (T047). Sigue en pie la pregunta de precio de la beta, que puede moverlo. Nada se cobra antes del abogado; la beta no cobra.
+- No comprobado: que las tiendas en Costa Rica cobren en dólares con escalones terminados en ,99 (de memoria).
+
+## 14 oct 2026, 3:42 p. m. CR (21:42Z) · Preguntas de pago para la beta; sin pasarela (hilo de Tablero)
+- Tablero propuso (21:37Z) las preguntas para las personas de la beta, al final de la prueba: (1) «¿Pagarías algo por el presupuesto y el respaldo? Sí / No / Depende de cuánto»; (2) «¿Cuánto al año te parecería justo? ₡5.000 / ₡10.000 / ₡15.000 / ₡20.000 / Más»; (3) «¿Cómo preferís pagar? Una vez al año / Una cuota al mes / Una sola vez para siempre». Quitó la cuarta («¿Con qué pagarías?») porque en la app nativa cobra la tienda, y dio por cerrada la búsqueda de pasarela por lo mismo.
+- Wilmer (21:40:36Z): «esas preguntas son para mi o los beta testers?»; Tablero: para las personas de la beta. Wilmer (21:42:20Z): «si dale».
+- Queda decidido: las preguntas 1 a 3 van a la beta; la 4 sale; no se averigua pasarela. Con 5 a 8 personas sirven para razones, no para fijar el precio.
+- Queda para antes de lanzar, no para la beta: abogado y contador antes de cobrar; confirmar comisiones de las tiendas y la cuenta de Apple.
+
+## 14 oct 2026, 5:44 p. m. CR (23:44Z) · La beta se termina el 30 de octubre o antes (chat del project)
+- Wilmer (23:44:36Z, chat del project; lo pasó la directora a Tablero): «ok por costos, si quiero y vamos a promptear bien fuerte para terminar antes o el 30»
+- Queda decidido: la meta pasa a ser terminar la beta el **30 de octubre o antes**, por costos. Reemplaza la meta blanda del 31 oct «si hay que moverla, todo bien» (12 oct) y el «a seguir sin pensar tanto en esa fecha» (14 oct, 04:43Z).
+- Wilmer (23:44:48Z): «Solo para que lo sepas». Es información: no pidió un plan de recortes y no se arma. El alcance no cambia. (La cuenta de App, `cuenta-de-la-fecha.md`, decía que al ritmo medido no se llega al 31 sin recortar; queda como dato.)
+
+## 14 oct 2026, 5:49 p. m. CR (23:49Z) · El respaldo sale de la beta; lista de qué sí y qué no (chat del project)
+- Wilmer (23:49:57Z, chat del project; lo pasó la directora): «Dale, e igual podemos ir viendo que cosas si y que no, por ejemplo lo del respaldo nel, pero hagamos lista para ver que»
+- Queda decidido: **el respaldo no va en la beta**. Tablero lo lee como el respaldo cifrado automático (otro teléfono, 6j), que ya estaba decidido escondido y apagado (U1, 6 oct; BETA, 12 oct), aunque todavía no está hecho (va en la v7.62); así leído no ahorra versiones; la copia en archivo con recordatorio (U3) no la nombró y queda hasta que diga otra cosa. Consecuencia propuesta, sin su sí: la pregunta de pago 1 de la beta pasaría a «¿Pagarías algo por el presupuesto?».
+- Pide una lista de qué sí y qué no para llegar al 30 oct: `docs/tablero/llegar-al-30.md`. Espera su letra fila por fila.
+
+## 14 oct 2026, 6:02 p. m. CR (15 oct, 00:02Z) · El PRO se queda en la beta (chat del project)
+- Wilmer (00:02:53Z, chat del project; lo pasó la directora), sobre la fila 3 de `llegar-al-30.md`: «el pro incluye el presupuesto? es que si quiero que puedan verlo, o sea es algo que si me atrae para terminar de shippear el beta pero no sé si lo ponemos con agentes para que cada uno de ellos puedan dividirse la carga y así unir todo? eso podría ser la pomada canaria»
+- Queda decidido: **el PRO (el presupuesto) se queda en la beta**; la fila 3 no sale. Sigue BETA-PRO «Entra». Pregunta abierta: si construirlo en paralelo con varios agentes; Tablero le contesta con números en el hilo.
+
+## 14 oct 2026, 6:08 p. m. CR (15 oct, 00:08Z) · El PRO va en fila, en una sola versión (hilo de Tablero)
+- Tablero recomendó (00:05Z): no repartir el PRO entre agentes en paralelo (ahorra un día como mucho y gasta el doble de uso esos días); que entre en fila y en una sola versión, con lo que la gente necesita ver (anotar un gasto y ver cuánto te queda), sobre el borrador `app/presupuesto.html` y su prueba de matemática. Fecha estimada: alrededor del 28 oct.
+- Wilmer (00:08:58Z): «ok sigamos entonces y veámos como nos da»
+- Queda decidido: **el PRO entra en fila y en una sola versión**, sin construcción en paralelo. Las demás filas de `llegar-al-30.md` (4 ingreso sin día fijo, 5 dólares, 6 y 7 juntar con Tu mes, 8 bienvenida viva) siguen sin su letra: no se aplican.
+
+## 14 oct 2026, 6:21 p. m. CR (15 oct, 00:21Z) · Qué sí y qué no para el 30: todo lo recomendado (hilo de Tablero)
+- Tablero le preguntó (00:15Z) qué hacía falta de su parte, en 7 puntos. Wilmer (00:21:41Z): «1. todo lo recomendado 2. si 3. si pero si quiero que intentemos lo del presupuesto en una fila como dijiste, o sea, que sea un intento siguiendo el diseño de cajitas 4. done todo bien 5. done 6. tiremos esto de one time 7. el tiene android y netlify está fresh. Dale de una a todo»
+- **1, filas de `llegar-al-30.md`:** fila 4 (ingreso sin día fijo y salario escolar, U5 y PM9) sale de la beta, salvo que alguna de las 5 a 8 personas gane así; fila 5 (dólares) sale; filas 6 y 7 («¿Ya pagaste?» y las horas, U6) van juntas con la v7.66; fila 8 (bienvenida viva) entra si el arte está aprobado antes del 23 oct, si no sale. Cambia BETA-BV (era obligatoria) y lo que entraba en el alcance del 12 oct (U5). Las filas 2, 9, 10, 11, 12 y 13 siguen como estaban; la 1 y la 3 ya estaban decididas (T056, T057, T058).
+- **2:** si una tarjeta pasa 24 horas sin respuesta, va la recomendada y se le avisa.
+- **3:** «respaldo nel» no incluye la copia en archivo (U3 se queda). La pregunta de pago 1 pasa a «¿Pagarías algo por el presupuesto? Sí / No / Depende de cuánto». El PRO es «un intento» en una sola versión, «siguiendo el diseño de cajitas» (Tablero lo lee como el lenguaje de cajitas del rediseño y la maqueta Q). No dijo qué pasa si el intento no sale bien en esa versión; Tablero se lo pregunta.
+- **4:** X2 (el enlace por WhatsApp abre Safari) y X4 (los nombres de los botones de iOS): «done todo bien». No hay captura en el project (no comprobado: la última subida es de las 19:28Z).
+- **5:** contestó en el kanban p23 A, p24 sin letra con la nota «sept y septiembre», p25 A y p26 A (00:19–00:20Z). Las lee App.
+- **6:** las decisiones que quedan (v7.64, v7.65 y el arte de la bienvenida) van en una sola tanda, no en varias.
+- **7:** Marco tiene Android: la prueba en Android va en su teléfono, sin pedir uno prestado. Netlify «está fresh»: alcanzan los créditos (dicho por Wilmer, sin captura).
+
+## 14 oct 2026, 6:26 p. m. CR (15 oct, 00:26Z) · Marco, las personas, lo legal y el PRO si no sale (hilo de Tablero)
+- Tablero le pidió (00:24Z): (1) avisarle a Marco (el inglés alrededor del 25 oct y su Android alrededor del 27); (2) elegir a las 5 a 8 personas y decir si alguna gana por día o por semana; (3) aprobar el arte de la bienvenida antes del 23 oct; (4) contestar la tanda única; (5) el hilo de lo legal el fin de semana del 18 y 19; (6) si el PRO no queda bien en su versión: una versión más y, si tampoco, sale (recomendada) o sale de una vez.
+- Wilmer (00:26:28Z): «1. ya 2. ya 3. ya está? 4. ok 5. ok 6. si»
+- **1:** Marco ya sabe. **2:** las personas ya están elegidas; no dijo que alguna gane por día o por semana, así que la fila 4 sigue fuera. **4 y 5:** de acuerdo.
+- **3:** preguntó si el arte ya está. Tablero le contesta con el estado de Diseño (ESTADO 32 y 33 de esa rama): la escena es prueba, sin spec ni su sí.
+- **6:** Tablero lee el «si» como la recomendada: **si el PRO no queda bien en su versión, tiene una versión más; si tampoco, sale de la beta.** Se lo dice para que lo corrija si no era eso.
