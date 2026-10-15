@@ -30,3 +30,16 @@
 
 ## Créditos
 Plan de Weavy pagado por Wilmer (14 oct, 06:33Z). Después de la ronda 4 quedan 1386. Cada corrida la aprobó Wilmer (tarjeta o pedido directo).
+
+## Prompt del zaguate solo (guardado el 15 oct, a pedido de Wilmer)
+Corrida del 14 oct, 07:14Z (1:14 a. m. CR), GPT Image 2.5 en Weave, calidad alta, 4:3 horizontal, 8 créditos; salida `/mnt/project-files/diseno/weave-prueba/zaguate-solo-ronda1-gpt-image-2.5.png`. Adjuntos: 1 la escena de la calle de esa ronda; 2–4 las fotos del perro de Wilmer. Copiado del registro de la sesión:
+
+```
+Image 1 is our flat illustrated street scene: draw in exactly its style (one uniform clean ink outline #252B3A with rounded ends, flat fills, no gradients, no shading, no cast shadows). Images 2, 3 and 4 are photographs of one real dog, a Costa Rican zaguate. Draw THAT dog, large, as a character sheet with TWO poses side by side, well apart, same size, same dog:
+Pose 1: lying relaxed on its side, head down resting on the ground, long thin legs stretched out, long thin tail lying out.
+Pose 2: lying on its belly with front legs stretched forward and the head up and turned toward us, alert, one ear up.
+
+The dog, exactly as in the photos: a DARK BRINDLE coat. Warm tan-brown base with dense black-brown tiger stripes over the whole body, the legs, the tail and the face; a dark, nearly black muzzle and nose; amber-brown eyes. It has ONE small white spot on the chest and NO other white anywhere: no white paws, no white belly, no white face. One ear pointed up and one ear folded over. Skinny, lean body with a narrow waist, a hint of ribs and very long thin legs. Use these real brindle colours (not the palette of the scene), flat fills with the stripes drawn as flat dark shapes, and the same ink outline as the scene.
+
+Background: one flat solid green #00FF00, edge to edge, only for cutting out. No ground line, no shadow. No collar, no leash. No text, letters, numbers or logos. No people. FORMAT: landscape.
+```
