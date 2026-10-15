@@ -209,6 +209,7 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
   - La cajita de hoy: rótulo («Del 1 al 15» o «Del 16 al fin de mes»), el monto qh' con signo (como R10: «−₡X» si es negativo) y debajo «queda, con lo anotado» (`pf_q_left_log`, texto nuevo, 4b).
   - La otra cajita: como R10, con «queda» (`pf_q_left`, aprobado).
   - Sin rojo en ninguna (9b).
+- **Abierto para la tanda única, con foto (ronda 6):** cómo hablan las frases cuando hay gastos anotados. La revisión de la ronda 5 mostró que «Pasá…» del plan puede contradecir la cajita de al lado: con ₡450,000 anotados el 10, la cajita dice que quedan ₡50,000 y la frase pide pasar ₡100,000 de ahí; con ₡520,000, las dos cajitas quedan negativas y la frase sigue. **Propuesta recomendada:** hasta el 15, «Pasá…» se calcula con lo que de verdad queda en la primera (q1') y la de la segunda del plan (q2), y sale solo si q1' alcanza; desde el 16, con el plan (q1, q2), como abajo. Casos que siguen raros con esa propuesta (desde el 16): la segunda quincena negativa en el plan que los gastos bajan más no trae aviso fuera de la cajita, y «Pasá…» puede pedir plata que los gastos de la primera ya se comieron. **Lo que Wilmer aprueba ahora es la cuenta de la cajita (qh' = qh − Gh); las frases se deciden viéndolas.**
 - **«Pasá {x} de la otra quincena.»** (`pp_move`, aprobado) *(lectura de quien construye, ronda 5)*: sale igual que en R10, con q1 y q2 del plan, en las dos quincenas. No depende de lo anotado.
 - **«Esta quincena no alcanza por {amount}.»** (`pf_q_short`, texto nuevo, 4b) *(lectura de quien construye, ronda 5)*:
   - Sale solo cuando lo anotado vuelve negativa una quincena que en el plan no lo era: qh ≥ 0 y qh' < 0, con {amount} = −qh'. Va debajo de las cajitas, sin rojo.
@@ -416,8 +417,8 @@ Va aparte de PRO-1 a PRO-6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas
     - Gastos el 15 y el 16, el 1, el último día del mes anterior, mañana (desde un archivo) y antes de L con I < L (día de pago 25 y hoy 28).
     - Bh < eh, Bh = eh y Bh > eh.
     - **El plan con q2 < 0 y sin gastos** (el ejemplo de R10b: ₡1,000,000, ₡700,000, lo básico ₡400,000, ahorro ₡200,000), hoy el 20. Se espera «Pasá ₡100,000 de la otra quincena.» y **ningún** «no alcanza». Falla con la regla de la ronda 4, que decía «Esta quincena no alcanza por ₡100,000» y no decía «Pasá…».
-    - **Ese plan, hoy el 10, con ₡450,000 de Gustitos** (q1' = ₡50,000). Se espera «Pasá ₡100,000…», porque sale del plan, y ningún «no alcanza». Falla con la ronda 4, que calculaba con q1' y no lo decía.
-    - **Ese plan, hoy el 10, con ₡520,000 de Gustitos** (q1' = −₡20,000). Se esperan «Esta quincena no alcanza por ₡20,000.» y «Pasá ₡100,000…».
+    - **Ese plan, hoy el 10, con ₡450,000 de Gustitos** (q1' = ₡50,000). La cajita, ₡50,000. La frase depende de lo que Wilmer elija con la foto (ronda 6): con la propuesta recomendada, ningún «Pasá…» (q1' no alcanza para ₡100,000) y ningún «no alcanza».
+    - **Ese plan, hoy el 10, con ₡520,000 de Gustitos** (q1' = −₡20,000). Se espera «Esta quincena no alcanza por ₡20,000.»; «Pasá…», según lo que elija Wilmer (con la recomendada, no sale).
     - **qh < 0 en el plan y gastos que lo bajan más:** la cajita dice qh' con su «−», y `pf_q_short` no sale.
     - **Lo básico impar en la segunda quincena:** lo básico ₡400,001 (e1 = ₡200,000, e2 = ₡200,001), hoy el 20, Comida ₡200,001 del 16 en adelante. Se espera Gh = 0. Con e1 en la segunda, sale Gh = 1.
     - Quitar y reagrupar un gasto de hoy, y cambiar lo básico.
@@ -582,6 +583,9 @@ Va aparte de PRO-1 a PRO-6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas
 3. **Nombres:** P1–P6 de esta propuesta pasan a PRO-1…PRO-6 (sección 0, 2, 3, 4, 4b y «Cómo llegué aquí»). Las P del libro y de la maqueta P no cambian.
 4. **Sección 5:** el modelo calcula Gh y qh' desde la regla y la prueba compara con la pantalla. La cajita que no es de hoy, contra su qk. Hay casos nuevos y siete errores puestos a propósito para R10b, que la prueba tiene que ver fallar.
 5. **«Cómo llegué aquí»:** una línea sobre la lectura de R10b.
+
+### Ronda 6 (15 oct, quien construye)
+- La revisión de la ronda 5 halló que «Pasá…» del plan contradice la cajita con gastos en la primera quincena. Quedó abierto para la tanda única con foto, con la propuesta de la revisión como recomendada; lo que se aprueba ahora es la cuenta de la cajita. Los casos de la sección 5 que dependen de la frase lo dicen.
 
 ### Ronda 5 (15 oct)
 
