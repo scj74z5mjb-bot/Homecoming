@@ -11,7 +11,7 @@ Las preguntas de la sección 4 se llaman aquí PRO-1 a PRO-6, para no confundirl
 - PRO-3: **A · Solo lo que pase** (15 oct, 06:57Z = 12:57 a. m. CR). Un gasto de Comida, Pasajes o Recibos sale de lo básico, y solo cuenta lo que pase de lo básico (R5). Reemplaza la regla 1 de la página de S2a del 10 oct.
 - PRO-4: **A, con un cambio** (15 oct, 07:00Z = 1:00 a. m. CR), en texto en el hilo, no en la tarjeta: «si pero que esté abajo mejor, arriba está muy atravesado». Se puede anotar a mano, como salida. La fila «Anotar a mano» va abajo, no arriba junto a «Pegar lo del banco». El lugar exacto se muestra con foto antes del código.
 - PRO-5: **A · El día que pegás** (15 oct, 07:00Z = 1:00 a. m. CR).
-- PRO-6: **B** (15 oct, 07:01Z = 1:01 a. m. CR): «Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.». La cuenta está en **R10b**: es lectura literal de quien construye y falta el sí de Wilmer a esa cuenta.
+- PRO-6: **B** (15 oct, 07:01Z = 1:01 a. m. CR): «Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.». La cuenta está en **R10b**; Wilmer la aprobó (15 oct, 07:26Z, tarjeta: «Aprobar»). Las frases van con foto.
 
 ## 1. Qué es el PRO de la beta (lo decidido)
 
@@ -195,7 +195,7 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
 - **Cambio frente a la P:** la P sumaba `x.amount` de `monthPayments()`. Desde la v7.59 eso es solo lo que **falta** de una deuda pagada a medias, y la plata pasaba de una quincena a la otra al pagar. Con la parte del plan, pagar no mueve las cajitas.
 - **Cambió por PRO-6 B:** la cajita de la quincena de hoy resta lo anotado: ver R10b. *(Antes decía: las cajitas no restan lo anotado.)* Con quincena, R7 sigue contando hasta el día de pago del mes. *Decidido por alcance:* «la quincena y la semana con su propio día de pago» quedan para después de la primera tanda (spec, «Queda para después», al día el 12 oct).
 
-**R10b · La cajita de la quincena de hoy resta lo anotado (PRO-6 B).** *Wilmer eligió B (15 oct, 07:01Z = 1:01 a. m. CR). La letra que tocó: «Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.». Lo de abajo es la lectura literal de esa letra: **lectura de quien construye, falta el sí de Wilmer** a cada punto.*
+**R10b · La cajita de la quincena de hoy resta lo anotado (PRO-6 B).** *Wilmer eligió B (15 oct, 07:01Z = 1:01 a. m. CR). La letra que tocó: «Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.». Lo de abajo es la lectura literal de esa letra. **La cuenta de la cajita está aprobada** (Wilmer, 15 oct, 07:26Z = 1:26 a. m. CR, tarjeta del hilo de App: «Aprobar» a «¿Aprobás la cuenta de la cajita de la quincena de hoy en el PRO?»): qué quincena resta, desde qué día cuenta, Gh = Qh + máx(0, Bh − eh) y qh' = qh − Gh. Las frases debajo de las cajitas («Pasá…», `pf_q_short`) siguen abiertas: se deciden con foto en la tanda única.*
 - **Las quincenas son del calendario,** no del día de pago. La primera va del 1 al 15 del mes de hoy, y la segunda del 16 al último día. La quincena con su propio día de pago sigue para después de la primera tanda, como dice la letra de B.
 - **Cuál es la de hoy:** h = 1 si el día de hoy es 15 o menos; si no, h = 2. El inicio de la quincena de hoy, I, es el 1 del mes de hoy (h = 1) o el 16 (h = 2).
 - **Solo la cajita de hoy resta.** La otra queda como el plan de R10: q1 o q2 sin cambios.
@@ -338,7 +338,7 @@ Las preguntas de esta propuesta se llaman PRO-1 a PRO-6, para no confundirlas co
 
 **PRO-6 · Si te pagan por quincena, ¿las cajitas restan lo anotado?**
 - **Contestada: B** (07:01Z = 1:01 a. m. CR): «Sí: la quincena de hoy resta lo gastado desde el 1 o desde el 16. Es más real, pero es una cuenta nueva, y va con la quincena con su propio día de pago, que quedó para después de la primera tanda.».
-- La cuenta está en R10b. Es lectura de quien construye, y falta el sí de Wilmer a esa cuenta.
+- La cuenta está en R10b. Wilmer la aprobó (15 oct, 07:26Z, tarjeta: «Aprobar»); las frases siguen abiertas, con foto.
 - Queda una tarjeta para la tanda única: qué hacer con lo que deja de cuadrar (R10b, tres opciones).
 - No elegida: A (las cajitas son el plan).
 
