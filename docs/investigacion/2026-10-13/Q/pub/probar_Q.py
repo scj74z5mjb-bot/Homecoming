@@ -48,6 +48,12 @@ def parte_archivos():
     chk('en stk/ solo están los 8 stickers y las 7 capas del barrio', sorted(os.listdir(f'{PUB}/stk')) == sorted([f'stk-0{i}.webp' for i in range(1, 9)] + list(BZ)), sorted(os.listdir(f'{PUB}/stk')))
 
 
+JS_EMP = """(()=>{const b=document.querySelector('#view .onb-barrio [data-action=onb-next]'),e=document.querySelector('#view .bz-escena');if(!b||!e)return null;const r=b.getBoundingClientRect(),el=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);
+  return {b:Math.round(r.bottom),t:Math.round(r.top),H:innerHeight,esc:Math.round(e.getBoundingClientRect().height),eb:Math.round(e.getBoundingClientRect().bottom),mio:!!el&&(el===b||b.contains(el))}})()"""
+def emp(pg, tag):
+    # arreglo del 14 oct (tarde): en la publicable (con su barra de 52 px y «Ya uso Homecoming en otro teléfono»), «Empezar» entero a la vista al abrir, sin hacer scroll; la escena de 180 px o más
+    r = pg.evaluate(JS_EMP)
+    chk(f'{tag} «Empezar» entero a la vista al abrir, sin scroll, y la escena de 180 px o más', r is not None and r['b'] <= r['H'] and r['t'] >= r['eb'] and r['mio'] and r['esc'] >= 180, r)
 def parte_basica(b, url):
     for W, H in ANCHOS:
         for tema in ('light', 'dark'):
@@ -61,6 +67,7 @@ def parte_basica(b, url):
                 fin:s.classList.contains('bz-fin'),cam:getComputedStyle(e.querySelector('.bz-camara')).animationName,noche:+getComputedStyle(e.querySelector('.bz-noche')).opacity,join:!!j,bs:bs}})()""")
             chk(f'{tag} la bienvenida trae el barrio: 7 capas cargadas, alt vacío, aria-hidden, de borde a borde, sin la casa ni la escena fija, sin scroll de lado, la entrada terminada y la cámara andando (o quieta con reducir movimiento), la capa de noche solo de noche', e is not None and e['n'] == 7 and e['ok'] and e['alt'] and e['aria'] == 'true' and e['l'] == 0 and e['r'] == W and e['casa'] == 0 and e['sw'] == W and e['fin'] and e['cam'] == 'bzDeriva' and e['noche'] == (1 if tema == 'dark' else 0), e)
             chk(f'{tag} con servidor sale «Ya uso Homecoming en otro teléfono» y todos los botones de la bienvenida miden 44 × 44 o más y quedan dentro de la pantalla', e is not None and e['join'] and all(x[0] >= 44 and x[1] >= 44 and x[2] >= 0 and x[3] <= W for x in e['bs']), e and e['bs'])
+            emp(pg, tag)
             abrir_panel(pg)
             p = pg.evaluate("""()=>{const r=document.getElementById('mqPanel').getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,sw:document.documentElement.scrollWidth,H:innerHeight}}""")
             chk(f'{tag} panel abierto dentro de la pantalla y sin desborde', p['l'] >= 0 and p['r'] <= W and p['b'] <= p['H'] and p['t'] >= 0 and p['sw'] == W, p)
@@ -70,6 +77,11 @@ def parte_basica(b, url):
             chk(f'{tag} sin errores de consola', pg.errs == [], pg.errs)
             ctx.close()
 
+
+def parte_bajas(b, url):
+    for W, H in ((375, 667), (390, 664)):
+        for tema in ('light', 'dark'):
+            ctx, pg = pagina(b, url, W, H, tema); pg.wait_for_timeout(2500); emp(pg, f'{W}x{H}-{tema}'); chk(f'{W}x{H}-{tema} sin errores de consola', pg.errs == [], pg.errs); ctx.close()
 
 def parte_q(b, url):
     for tema in ('light', 'dark'):
@@ -136,12 +148,13 @@ def parte_peso():
 
 
 if __name__ == '__main__':
-    partes = sys.argv[1:] or ['archivos', 'basica', 'q', 'marco', 'peso']
+    partes = sys.argv[1:] or ['archivos', 'basica', 'bajas', 'q', 'marco', 'peso']
     srv, url = servir()
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME)
         if 'archivos' in partes: parte_archivos()
         if 'basica' in partes: parte_basica(b, url)
+        if 'bajas' in partes: parte_bajas(b, url)
         if 'q' in partes: parte_q(b, url)
         if 'marco' in partes: parte_marco(b, url)
         b.close()

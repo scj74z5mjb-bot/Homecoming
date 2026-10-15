@@ -1,0 +1,4 @@
+      «Empezar» (borde de abajo al abrir, sin bajar; pantalla): es light 390×844: 687 · es light 360×740: 583 · es light 375×667: 528 · es light 390×664: 528 · es light 320×568: 524 · en light 390×844: 687 · en light 360×740: 583 · en light 375×667: 528 · en light 390×664: 528 · en light 320×568: 524
+OK    bienvenida-barrio-botones-dentro-y-tocables
+romper: False | comprobaciones: 1 | con falla: 0 | errores de consola: ninguno
+OK

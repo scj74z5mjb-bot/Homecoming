@@ -1,0 +1,7 @@
+      falló con su error [tocable-44] · #view .onb-barrio .btn.wide{min-height:0!important;height:36px!important;padding:0!important}
+      falló con su error [fuera] · #view .onb-barrio [data-action=onb-demo]{position:relative!important;left:200px!important}
+      falló con su error [tapado] · .bz-escena{position:fixed!important;left:0!important;right:0!important;top:0!important;height:100vh!important;
+      falló con su error [alcanza] · .bz-apretado .bz-calle{overflow:hidden!important}
+VISTA FALLAR bienvenida-barrio-botones-dentro-y-tocables: 4 de 4 sabotajes fallaron, cada uno con su error: [tocable-44] [fuera] [tapado] [alcanza]
+romper: True | comprobaciones: 1 | con falla: 1 | errores de consola: ninguno
+OK

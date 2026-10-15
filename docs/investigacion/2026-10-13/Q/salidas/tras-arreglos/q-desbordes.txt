@@ -1,0 +1,2 @@
+romper: False | casos: 324 | errores de consola: ninguno | casos con alguna falla: 0
+OK
