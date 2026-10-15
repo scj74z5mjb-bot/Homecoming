@@ -76,7 +76,7 @@ Un gasto es `{id, d, a, k, g, m, src}`:
 - `k`: el grupo. Puede ser `com` (Comida), `pas` (Pasajes o gasolina), `rec` (Recibos), `gus` (Gustitos) o `''` (Sin grupo).
 - `g`: de dónde sale, `b` o `q`. **Se guarda**, como en la Q (`pfTake` guarda `g: pfGB(k)`), y se escribe de nuevo cada vez que cambia `k`. Manda `k`: si al leer un gasto (de un archivo, por ejemplo) su `g` no es el que da R3 para su `k`, la cuenta usa el de R3.
 - `m`: el comercio, de 0 a 60 caracteres.
-- `src`: de dónde vino. Puede ser `pegado`, `buzon`, `app` `ejemplo` o `mano` (PRO-4 A).
+- `src`: de dónde vino. Puede ser `pegado`, `buzon`, `app`, `ejemplo` o `mano` (PRO-4 A).
 
 Se guardan en `S.pro.g`. Lo decidido: `src` (pf2c-b A, 13 oct; `mano` por PRO-4 A, 15 oct) y los nombres de los grupos (PF-TXT A). Lo demás es **propuesta, falta el sí de Wilmer**.
 
@@ -132,6 +132,7 @@ Se guardan en `S.pro.g`. Lo decidido: `src` (pf2c-b A, 13 oct; `mano` por PRO-4 
 - Cuenta en este período si `L ≤ d ≤ hoy`. Es el mismo corte de «Lo que te queda»: un gasto del día de pago cuenta para el período que empieza ese día.
 - Un gasto de antes de `L` no entra en ninguna cuenta, pero se queda guardado.
 - Un gasto con fecha futura no cuenta hasta su día. Pegando no puede pasar; puede llegar de un archivo.
+- **Excepciones:** R8 («Esta semana anotaste») cuenta desde el lunes, y R10b (la cajita de la quincena de hoy) desde el 1 o el 16. Los dos pueden contar gastos de antes de L. R4 vale para R5, R7 y R9.
 
 **R5 · Lo gastado del período.**
 - B = Σ a de los gastos del período con `g = b`.
@@ -190,7 +191,7 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
   - Las deudas, con saldo: dA = mín(debt, redondeo(Σ de la **parte del plan del mes** de cada deuda que vence el 15 o antes, `dueThisMonth`)) y dB = debt − dA. La parte del plan es la de «Cuánto va a cada deuda», desde la base del mes (F1). Sin deudas con saldo, dA = 0.
   - El ahorro va entero en la segunda.
 - **Lo que queda:** s1 = e1 + dA + y1 y s2 = e2 + dB + y2 + fund. q1 = a1 − s1 y q2 = a2 − s2. **Invariante: q1 + q2 = free.**
-- **La frase:** «Pasá {−q1} de la otra quincena.» sale si q1 < 0 y q2 ≥ −q1. Al revés, lo mismo. Si no alcanza en el mes, no sale («Tu mes» ya dice «No alcanza por»).
+- **La frase:** «Pasá {−q1} de la otra quincena.» sale si q1 < 0 y q2 ≥ −q1. Al revés, lo mismo. Si no alcanza en el mes, no sale («Tu mes» ya dice «No alcanza por»). Es la frase del plan: sale igual en las dos quincenas y no depende de lo anotado (R10b).
 - **Cambio frente a la P:** la P sumaba `x.amount` de `monthPayments()`. Desde la v7.59 eso es solo lo que **falta** de una deuda pagada a medias, y la plata pasaba de una quincena a la otra al pagar. Con la parte del plan, pagar no mueve las cajitas.
 - **Cambió por PRO-6 B:** la cajita de la quincena de hoy resta lo anotado: ver R10b. *(Antes decía: las cajitas no restan lo anotado.)* Con quincena, R7 sigue contando hasta el día de pago del mes. *Decidido por alcance:* «la quincena y la semana con su propio día de pago» quedan para después de la primera tanda (spec, «Queda para después», al día el 12 oct).
 
@@ -208,11 +209,14 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
   - La cajita de hoy: rótulo («Del 1 al 15» o «Del 16 al fin de mes»), el monto qh' con signo (como R10: «−₡X» si es negativo) y debajo «queda, con lo anotado» (`pf_q_left_log`, texto nuevo, 4b).
   - La otra cajita: como R10, con «queda» (`pf_q_left`, aprobado).
   - Sin rojo en ninguna (9b).
-- **«Pasá {x} de la otra quincena.»** (`pp_move`, aprobado) sale solo en la primera quincena (h = 1), con q1' y q2:
-  - si q1' < 0 y q2 ≥ −q1', con x = −q1';
-  - si q2 < 0 y q1' ≥ −q2, con x = −q2.
-  - En la segunda quincena no sale: la primera ya pasó y la app no sabe si te quedó algo de ella.
-- **Si la cajita de hoy queda en negativo** y no sale «Pasá…» (la otra no alcanza, o es la segunda quincena), debajo de las cajitas va «Esta quincena no alcanza por {amount}.», con {amount} = −qh', sin rojo (`pf_q_short`, texto nuevo, 4b). No hay una frase aprobada que diga eso. «No alcanza por» (`mn_short`) es un rótulo sin monto.
+- **«Pasá {x} de la otra quincena.»** (`pp_move`, aprobado) *(lectura de quien construye, ronda 5)*: sale igual que en R10, con q1 y q2 del plan, en las dos quincenas. No depende de lo anotado.
+- **«Esta quincena no alcanza por {amount}.»** (`pf_q_short`, texto nuevo, 4b) *(lectura de quien construye, ronda 5)*:
+  - Sale solo cuando lo anotado vuelve negativa una quincena que en el plan no lo era: qh ≥ 0 y qh' < 0, con {amount} = −qh'. Va debajo de las cajitas, sin rojo.
+  - Si en el plan la quincena de hoy ya era negativa (qh < 0), la cajita muestra qh' como R10 muestra un negativo, y `pf_q_short` no sale. Lo que el plan ya decía lo dice «Pasá…», si la otra alcanza.
+  - Por qué: el ahorro va entero en la segunda, así que q2 < 0 es común aunque el mes alcance. Con la regla de la ronda 4, la segunda quincena sin ningún gasto decía «no alcanza».
+  - Ejemplo: llegan ₡1,000,000 (₡700,000 del 1 al 15), lo básico es ₡400,000 y el ahorro ₡200,000. Entonces q1 = ₡500,000, q2 = −₡100,000 y free = ₡400,000. Del 16 en adelante, sin gastos, se ve «Pasá ₡100,000 de la otra quincena.» y no «no alcanza».
+  - Pueden salir las dos frases a la vez. Con ese plan, el 10 del mes y ₡520,000 de Gustitos anotados, q1' = −₡20,000: sale «Esta quincena no alcanza por ₡20,000.» y sigue «Pasá ₡100,000…», que es del plan.
+  - «No alcanza por» (`mn_short`) es un rótulo sin monto; no sirve aquí.
 - **La hoja de la quincena** (Entra / Sale / Queda, la de R10): en el bloque de la quincena de hoy va una fila más, entre Sale y Queda: «Lo gastado» (`pp_spent_k`, ya en 4b) con −Gh, y Queda dice qh'. El otro bloque, como R10.
 - **Cuándo cambia la cajita de hoy:**
   - Al pegar, anotar a mano, quitar o reagrupar un gasto de la quincena de hoy (cambian Bh y Qh).
@@ -281,7 +285,10 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
 
 **Cuenta:**
 - **19 reglas** (R1–R17, R2b y R10b).
-- **4 decididas enteras:** R3, R5 y R6 (por PRO-3 A y PRO-2 A) y R17 (PRO-2 A).
+- **4 decididas enteras:**
+  - R3 (PRO-3 A).
+  - R5, decidida por PRO-3 A; su período sale de R4, que es propuesta.
+  - R6 y R17 (PRO-2 A).
 - **8 en parte decididas:**
   - R1: `src` y los grupos.
   - R2: pegar, cuenta de una y la fecha (PRO-5 A); lo que se ve sin monto, por PRO-4 A.
@@ -338,7 +345,8 @@ Las preguntas de esta propuesta se llaman PRO-1 a PRO-6, para no confundirlas co
 - La semana empieza el lunes (R8).
 - Qué pinta cada barra (R9).
 - Quitar sin Deshacer (R11).
-- Lo que queda abierto en R10b.
+
+R10b **no** va en esa lista: es matemática nueva y necesita el sí de Wilmer, punto por punto.
 
 ### 4b. Tarjeta aparte: textos que usan estas reglas y no están aprobados
 
@@ -407,8 +415,11 @@ Va aparte de PRO-1 a PRO-6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas
     - Hoy el 1, el 15, el 16 y el último día del mes.
     - Gastos el 15 y el 16, el 1, el último día del mes anterior, mañana (desde un archivo) y antes de L con I < L (día de pago 25 y hoy 28).
     - Bh < eh, Bh = eh y Bh > eh.
-    - qh' < 0 con la otra que alcanza y que no alcanza, en la primera y en la segunda quincena.
-    - En la segunda quincena, nunca «Pasá…».
+    - **El plan con q2 < 0 y sin gastos** (el ejemplo de R10b: ₡1,000,000, ₡700,000, lo básico ₡400,000, ahorro ₡200,000), hoy el 20. Se espera «Pasá ₡100,000 de la otra quincena.» y **ningún** «no alcanza». Falla con la regla de la ronda 4, que decía «Esta quincena no alcanza por ₡100,000» y no decía «Pasá…».
+    - **Ese plan, hoy el 10, con ₡450,000 de Gustitos** (q1' = ₡50,000). Se espera «Pasá ₡100,000…», porque sale del plan, y ningún «no alcanza». Falla con la ronda 4, que calculaba con q1' y no lo decía.
+    - **Ese plan, hoy el 10, con ₡520,000 de Gustitos** (q1' = −₡20,000). Se esperan «Esta quincena no alcanza por ₡20,000.» y «Pasá ₡100,000…».
+    - **qh < 0 en el plan y gastos que lo bajan más:** la cajita dice qh' con su «−», y `pf_q_short` no sale.
+    - **Lo básico impar en la segunda quincena:** lo básico ₡400,001 (e1 = ₡200,000, e2 = ₡200,001), hoy el 20, Comida ₡200,001 del 16 en adelante. Se espera Gh = 0. Con e1 en la segunda, sale Gh = 1.
     - Quitar y reagrupar un gasto de hoy, y cambiar lo básico.
     - El 16, la cajita «Del 1 al 15» vuelve al plan.
     - Los tres ejemplos de R10b, con sus números.
@@ -447,7 +458,11 @@ Va aparte de PRO-1 a PRO-6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas
   - La cajita y su hoja dicen lo mismo.
   - La línea debajo del total (R9, `pp_short_amt`: «No alcanza por {G − free}») sale justo cuando la cajita de R7 dice «No alcanza por», con el mismo monto.
   - El rótulo del total, «No alcanza por» (`mn_short` en `moneyTop`), sale solo cuando free < 0. Entonces no hay ni cajita R7 ni barra del total.
-  - Con G = 0, nada depende de los gastos.
+  - Sin gastos en el período ni en la quincena de hoy (G = 0 y Gh = 0), nada depende de los gastos:
+    - la cajita de R7 da lo mismo que con la lista vacía;
+    - las dos cajitas de la quincena dicen q1 y q2 del plan, y `pf_q_short` no sale;
+    - «Pasá…» es el de R10.
+    Ojo: G = 0 sola no alcanza. Con lo básico por mitades puede haber G = 0 y Gh > 0 (ejemplo 2 de R10b).
   - Prender y apagar el PRO no cambia free.
 - **Tiene que fallar** con cada error puesto a propósito, y se lo ve fallar antes de usarlo:
   - contar lo básico entero (la revisión de la P vio 98 de 200 distintos);
@@ -456,7 +471,7 @@ Va aparte de PRO-1 a PRO-6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas
   - quitar el tope de 7 días;
   - empezar la semana con «los últimos 7 días» en vez del lunes;
   - la quincena con `x.amount` y un pago a medias;
-  - contar un gasto de antes de L;
+  - en R7, contar un gasto de antes de L;
   - la lectura del monto de la Q (con «₡3 200» da 3);
   - anotar un aviso en colones con la app en dólares;
   - en R10b (cada uno por separado):
@@ -466,7 +481,9 @@ Va aparte de PRO-1 a PRO-6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas
     - cortar las quincenas en el 14 o en el 16 en vez de 15/16;
     - contar gastos futuros o del mes anterior;
     - restar también la otra quincena;
-    - mostrar «Pasá…» en la segunda quincena.
+    - calcular «Pasá…» con q1' en vez de q1, o no mostrarlo en la segunda quincena (fallan los casos del plan con q2 < 0);
+    - sacar `pf_q_short` con qh' < 0 aunque qh < 0 (falla el caso sin gastos);
+    - usar eh = e1 también en la segunda quincena (falla el caso de lo básico impar).
 - **Se suma a lo de siempre:** `seguridadtest.py` (gastos en un archivo), `campostest.py` (montos raros al pegar), y las medidas de la Q (`q-desbordes`, `q-func`) a 320, 360 y 390, de día y de noche, con las dos letras.
 
 ---
@@ -565,4 +582,15 @@ Va aparte de PRO-1 a PRO-6. PF-TXT A aprobó los 32 `pf_` y 14 de la P (tarjetas
 3. **Nombres:** P1–P6 de esta propuesta pasan a PRO-1…PRO-6 (sección 0, 2, 3, 4, 4b y «Cómo llegué aquí»). Las P del libro y de la maqueta P no cambian.
 4. **Sección 5:** el modelo calcula Gh y qh' desde la regla y la prueba compara con la pantalla. La cajita que no es de hoy, contra su qk. Hay casos nuevos y siete errores puestos a propósito para R10b, que la prueba tiene que ver fallar.
 5. **«Cómo llegué aquí»:** una línea sobre la lectura de R10b.
+
+### Ronda 5 (15 oct)
+
+1. **Grave · R10b.** «Pasá…» vuelve a ser la frase del plan de R10 (q1 y q2), en las dos quincenas. `pf_q_short` sale solo si qh ≥ 0 y qh' < 0. Si el plan ya era negativo, solo se ve el negativo. Lo marqué como lectura de quien construye, con el ejemplo de ₡1,000,000 y ahorro ₡200,000.
+   - Sección 5: cuatro casos nuevos, dos de ellos fallan con la regla de la ronda 4. La mutación «Pasá en la segunda» pasa a «Pasá con q1' o sin la segunda».
+   - Mutaciones nuevas: `pf_q_short` con qh < 0, y eh = e1 en la segunda, con un caso de lo básico impar (₡400,001; Bh = ₡200,001 da Gh 0 contra 1).
+   - El invariante ahora pide G = 0 **y** Gh = 0, porque G = 0 sola no implica Gh = 0 (ejemplo 2).
+2. **R4** remite a sus excepciones: R8, desde el lunes, y R10b, desde el 1 o el 16. La mutación del gasto de antes de L dice que es para R7.
+3. **«Van como están».** R10b salió de esa lista: necesita el sí de Wilmer.
+4. **R10.** La frase remite a R10b: es del plan y no depende de lo anotado.
+5. **Detalles.** La coma de `src` en R1. R5 dice «decidida por PRO-3 A; su período sale de R4, que es propuesta».
 
