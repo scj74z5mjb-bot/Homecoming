@@ -91,6 +91,8 @@ El prototipo publicado es la app misma como página principal (sin iframe ni sal
 
 ## 5. Próximos pasos, en orden
 
+**Tus finanzas reales (Wilmer, 15 oct, 06:53Z = 12:53 a. m. CR, tarjeta del hilo de App, «A · Enlace beta»; pedido T063):** Wilmer usa la app con sus números reales en el enlace `beta` (hoy da 404). Se crea con la v7.61 **después** de que él la vea bien en `beta-prueba`; a `beta` solo llegan versiones que él ya aprobó, y sus datos quedan aparte de las pruebas (otro enlace, otro almacenamiento del navegador). Cada subida sigue necesitando su sí. Antes de subir `beta`: quitar o apagar «Tu respaldo» (ver abajo).
+
 **Antes de la beta, del hilo legal (15 oct, por la directora; detalle y textos en `/mnt/project-files/legal/otros-temas.md`), sin versión asignada todavía:**
 - En `beta-prueba` se ve «Tu respaldo» (el automático, 6j) y su servidor responde. Wilmer lo sacó de la beta (T056): ocultarlo o apagarlo antes de subir `beta`.
 - La encuesta todavía promete US$2,99 y la lectura de correos del banco: corregir.
