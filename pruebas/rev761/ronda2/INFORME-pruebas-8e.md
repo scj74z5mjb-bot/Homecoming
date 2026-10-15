@@ -1,8 +1,9 @@
 # Pruebas aparte para el spec 8e (ronda 2 de la revisión de la matemática, v7.61)
 
-- **Base:** worktree en `e9506e3`. La sección 8e del spec es la del worktree:
-  - 8e.1 ya trae la regla B («el mes 1 termina donde quedás si pagás lo que falta»);
-  - 8e.3 trae la regla más angosta del 15 oct.
+- **Base:** worktree en `e9506e3`. La sección 8e del spec es la del worktree, copiada otra vez del repositorio el 15 oct (tarde):
+  - 8e.1 trae la regla B («el mes 1 termina donde quedás si pagás lo que falta»), con la corrección de N2 y F3;
+  - 8e.3 trae la regla más angosta del 15 oct;
+  - 8e.4 es nuevo: «Ya pagué» no repite la póliza.
 - **Independencia:** los valores esperados salen del spec y del modelo, no del código de la app. De la app solo uso lo mismo que las pruebas del revisor:
   - la clave de localStorage;
   - `#planCard`;
@@ -14,7 +15,38 @@
 - **Versiones de la app probadas** (ninguna se editó):
   - **antes:** `app/index.html` del worktree (`e9506e3`);
   - **A:** `scratchpad/dbg/indexA.html`;
-  - **B:** `scratchpad/w761/app/index.html`.
+  - **B sin corregir:** el commit `831e945` de `w761` (`scratchpad/index831.html`);
+  - **B corregida:** `scratchpad/w761/app/index.html` (copia de trabajo sin commit).
+
+## Última ronda: B corregida (N2 y F3) y 8e.4
+
+| | antes (`e9506e3`) | A | B sin corregir (`831e945`) | B corregida |
+|---|---|---|---|---|
+| `ronda2test.py` (19 casos) | **12** fallan | 4 fallan (de 17, antes de agregar los 2 casos nuevos) | **2** fallan: n2-f3 y poliza-2 | **0**, sale con código 0 |
+| `mathcheck.py`, diferencias de fecha quieta (de 297) | **5** | 2 (con el modelo anterior) | **0** | **0** |
+
+- **n2-f3**, el ejemplo de la revisión del código:
+  - Tarjeta A de ₡2,500,000 al 45 % con mínimo ₡75,000: el mínimo no cubre el interés (₡93,750), es N2.
+  - Una compra a cuotas de ₡10,000 (cuota ₡1,000) y Tarjeta B de ₡2,500,000 al 30 % (mínimo ₡75,000, que el ejemplo de la revisión no daba).
+  - ₡326,000 al mes, bola de nieve.
+  - Anotar solo la cuota de ₡1,000 no puede mover «Terminás». El modelo da 23 meses (ago. 2028) con el pago y sin él.
+  - **`831e945` falla:** «anotar el pago mueve "Terminás" de 2028-08 a 2028-07 (unos 23 -> 22 meses)».
+  - **`e9506e3` y la corregida pasan.** No se revisa F4 después de pagar las filas, porque el spec deja N2 como excepción.
+- **poliza-2**, la hoja de «Ya pagué» de verdad:
+  - Préstamo de ₡1,200,000 al 24 % con póliza ₡3,000 y cuota ₡45,000.
+  - El 5 oct se abre `shPay` con la mitad de la fila (₡22,500) y se confirma sin tocar nada. El 20 oct, igual, con lo que pide la fila.
+  - Se leen `#pIns` y `#pInt` como vienen.
+  - Lo que se espera:
+    - póliza ₡3,000 en la primera mitad y ₡0 en la segunda (8e.4);
+    - en el mes, ₡24,000 de interés y ₡3,000 de póliza;
+    - el saldo queda en ₡1,182,000 (1,200,000 + 24,000 − 42,000);
+    - la fecha no se mueve (F3) y es la misma el 3 nov (F4): abr. 2030, la del modelo.
+  - **La corregida pasa.** La hoja trajo 3,000 y después 0, con interés de 19,500 y 4,500.
+  - **`831e945` y `e9506e3` fallan con tres mensajes:**
+    - «la segunda mitad trae póliza 3,000 y debería traer 0»;
+    - «la hoja anotó ₡6000 de póliza»;
+    - «el saldo queda en ₡1,185,000».
+- **`mathcheck.py` no ve ninguno de los dos problemas** (`831e945` da 0). Sus escenarios no tienen una deuda N2 con fila sin pagar junto a un pago anotado, ni pagos en dos partes. Las pruebas nuevas de `ronda2test.py` sí los ven.
 
 ## Archivos
 
@@ -30,8 +62,9 @@
 
 - **`terminas(..., h1='B')`, la regla por defecto.** Si este mes hay algún pago (normal, de plata extra o a una deuda quitada), el mes 1 lo calcula `mes1_regla_b`, deuda por deuda, como dice el spec:
   - **fila pagada o pagada de más:** queda el saldo de hoy;
-  - **fila con algo que falta:** el saldo de hoy menos el capital de lo que falta, como lo anota la hoja;
-  - **sin fila:** queda el saldo de hoy.
+  - **fila con algo que falta:** el saldo de hoy menos el capital de lo que falta. El capital es lo que falta, menos la póliza que falta (8e.4), menos el interés que falta anotar. Con la corrección no tiene piso: con N2 el saldo sube;
+  - **sin fila** (el plan no le da nada este mes y no tiene pagos normales): el saldo de hoy más el interés que falta anotar;
+  - **fila que dice «con esto queda en cero»:** ₡0.
 - **El interés del mes 1** es el ya anotado más el que falta.
 - **Del mes 2 en adelante** se simula igual que siempre, con el pago al mes entero.
 - **N = 1 + los meses que siguen.**
@@ -45,10 +78,12 @@
 - **Las de siempre siguen y pasan:** C7, casos a mano, invariantes, F3/F4/F5, F5 A y 8d.1. Imprime «TODO PASÓ».
 - **Dos cambios con motivo, los dos marcados en el código:**
   - **La prueba del piso de F5 A** ahora se corre con `h1=False`. Con la regla B, la fecha ya no sale de esa base cuando hay pagos. El piso sigue decidiendo el mes 1 de F6.
-  - **«Exacto o a medias = sin pagos»** salta 4 casos de N2 (un préstamo cuyo mínimo no cubre el interés más la póliza). Ver la ambigüedad 3.
+  - **«Exacto o a medias = sin pagos»:** con la corrección de N2 ya no salta ningún caso. La versión de B sin corregir fallaba aquí en 4 casos de N2.
 - **`pruebas_8e1` revisa cuatro cosas:**
   - **El ejemplo del spec:** el mes 1 cierra en ₡228,925 y la fecha es set. 2027, que es la del 1.º de noviembre.
   - **El mes 1 deuda por deuda:** una fila entera, una fila con póliza y una fila a medias.
+  - **N2 y F3:** el ejemplo de la revisión del código da 23 meses con el pago y sin él. Si se corta el interés, como hacía B sin corregir, daría 22. Así se ve que la prueba puede fallar.
+  - **8e.4:** con dos mitades, la segunda trae ₡0 de póliza y el saldo queda en ₡1,182,000. `_anotar`, la hoja del modelo, usa ahora la póliza que falta (`poliza_que_falta`).
   - **Sin pagos este mes, nada cambia.**
   - **1,500 estados al azar** (647 con una deuda quitada). F4 falla así:
 
@@ -56,11 +91,11 @@
     |---|---|
     | De antes | 18 |
     | A | 4 (2 con una deuda quitada) |
-    | B | **0** |
+    | B | **0**, más 1 caso N2 que el spec deja fuera |
 
   - Ojo: en el modelo, que B pase F4 es casi una tautología, porque el pago de noviembre se anota igual que el mes 1 de B. La prueba que vale es contra la app.
 
-## `mathcheck.py` contra las tres versiones de la app
+## `mathcheck.py` contra las tres versiones de la app (ronda anterior, con B sin corregir)
 
 | Versión | Diferencias de fecha quieta (de 297) | Lo demás | Código de salida |
 |---|---|---|---|
@@ -111,7 +146,7 @@ Sobre los casos nuevos:
 - caso 34 sin pagos este mes: ₡1,727, igual que `e9506e3`;
 - F6 del caso 34 con la quitada: Moto Verde.
 
-## Resultados de `ronda2test.py` (17 casos)
+## Resultados de `ronda2test.py` (17 casos, ronda anterior; los 19 de ahora están arriba)
 
 | Versión | Fallan | Cuáles |
 |---|---|---|
@@ -123,33 +158,32 @@ Sobre los casos nuevos:
 
 Cada supuesto quedó escrito en el código.
 
-1. **«Nunca más que lo que falta»: ¿lo que falta con o sin la póliza?**
-   - Lo leí como «el interés que se anota no pasa de lo que falta menos la póliza». Así el capital nunca es negativo, como en la hoja de «Ya pagué».
-2. **Céntimos.**
-   - Las filas de «Cuánto va» van en colones enteros y los saldos en céntimos.
-   - Si el plan del mes deja una deuda en cero, pagar la fila redondeada puede dejar ₡0.33, y eso agregaría un mes entero.
-   - Supuse que pagar la fila de una deuda que «queda en cero» la deja en ₡0. El spec no lo dice.
-   - No sé si la app B hace lo mismo: `mathcheck` dio 0 diferencias, pero no comprobé que ese caso aparezca entre sus 297 escenarios.
-3. **N2 (un pago menor que el interés más la póliza).**
-   - El spec dice «Queda N2», pero con B la diferencia cambia de forma. El mes 1 de B termina donde deja la hoja, que no suma al saldo el interés que el pago no cubre. El plan de siempre sí lo suma.
-   - Con una deuda así y cualquier pago este mes, la fecha de B puede salir un mes antes que la de «sin pagos».
-   - Seguí la letra del spec («como lo anotaría la hoja»). Falta decidir si eso es lo que se quiere.
-4. **Deudas quitadas.**
+1. **(Resuelto por la corrección del spec.)** «Nunca más que lo que falta» ya no está: con N2 el saldo sube.
+   - Queda una duda chica: si lo que falta es menor que la póliza que falta, ¿sube también la póliza que no se cubre? Seguí la letra del spec (capital = lo que falta − póliza − interés, sin piso), así que sí sube. En el plan de siempre la póliza no entra al saldo.
+   - Solo pasa si un pago anterior del mes no anotó la póliza.
+2. **(Ahora lo dice el spec.)** Una fila que dice «con esto queda en cero» termina en ₡0. Era mi supuesto.
+3. **N2 en F4.** El spec ya lo deja como excepción.
+   - Si pagás la fila de una deuda N2, la hoja no suma al saldo el interés que no cubre, y el 1.º del mes siguiente la fecha puede adelantarse.
+   - Mi prueba de N2 solo mira F3, que es lo que pide la corrección.
+4. **«Sin fila».** Lo leí como «el plan no le da nada este mes y no tiene pagos normales».
+   - Una deuda que la pagaste de más, pero el plan no le daba nada, queda en el saldo de hoy.
+5. **8e.4 y el interés de la hoja.** El spec solo habla de la póliza.
+   - La hoja real redondea el interés al colón. Con la mitad de la cuota anotó ₡19,500 (lo que alcanzaba después de la póliza) y después ₡4,500.
+   - Mi modelo anota en céntimos. En el caso probado da lo mismo porque el interés es redondo (₡24,000).
+6. **Deudas quitadas.**
    - Leí «Cuánto va» como las partes de 8d.1 (el pago del mes menos lo de las quitadas, con piso).
    - Del mes 2 en adelante, el pago entero.
    - Un pago a una deuda quitada, por sí solo, ya activa B.
-5. **«Sin fila» y deudas en ₡0.**
-   - Una deuda con saldo de hoy en 0 a la que todavía «le falta» algo (porque se pagó con plata extra) termina el mes en ₡0.
-   - El spec no dice cuándo una deuda con saldo no tiene fila.
-6. **F6.**
+7. **Deudas en ₡0.** Una deuda con saldo de hoy en 0 a la que todavía «le falta» algo (porque se pagó con plata extra) termina el mes en ₡0.
+8. **F6.**
    - «Los meses que siguen» lo leí así: el mes 1 sale del plan desde la base de antes y los meses 2 en adelante salen del plan de B.
-7. **Plan sin salida.**
+9. **Plan sin salida.**
    - Si el plan desde la base no se puede simular (pago bajo los mínimos, o un plan que nunca termina), no apliqué B.
-8. **H2 sigue sin garantizar un ahorro positivo.**
+10. **H2 sigue sin garantizar un ahorro positivo.**
    - Con B, en el caso 34 con la quitada, si los ₡15,000 van a Banco Azul el ahorro sale **₡-5,155**.
    - Solo sale positivo porque 8e.3 manda la plata a Moto Verde.
    - El spec no dice qué mostrar si la diferencia es negativa.
-9. **H3 con dos deudas en F6** (pasa cuando una deuda termina y sobra): no está definido qué deben nombrar las otras pantallas. Solo comparo el primer nombre.
+11. **H3 con dos deudas en F6** (pasa cuando una deuda termina y sobra): no está definido qué deben nombrar las otras pantallas. Solo comparo el primer nombre.
 
 ## No comprobado
 

@@ -275,24 +275,29 @@ def hay_pagos_este_mes(pagos, hoy):
     return any(_mes(p['date']) == _mes(hoy) for p in pagos)
 
 
+def poliza_que_falta(d, pagos, fecha):
+    """8e.4 (15 oct): la póliza que falta este mes = la del préstamo menos la ya anotada en sus pagos normales del mes
+    de `fecha`, sin bajar de 0. Es lo que trae la hoja de «Ya pagué» en «Pólizas y cargos incluidos»."""
+    ya = sum((dec(p.get('ins', 0)) for p in pagos if p['debt'] == d['id'] and not p.get('extra') and _mes(p['date']) == _mes(fecha)), Decimal(0))
+    return max(Decimal(0), dec(d.get('ins', 0)) - ya)
+
+
 def mes1_regla_b(deudas_hoy, pagos, hoy, partes, en_cero=()):
-    """8e.1 B (15 oct), agregado por otro agente desde el spec: el mes 1 del plan termina donde quedás si pagás
-    lo que falta de «Cuánto va a cada deuda». Deuda por deuda, al final del mes:
+    """8e.1 B (15 oct, con la corrección del mismo día por la revisión del código), agregado por otro agente desde el
+    spec: el mes 1 del plan termina donde quedás si pagás lo que falta de «Cuánto va a cada deuda». Deuda por deuda:
       - con su pago del mes completo (o pagada de más): el saldo de hoy;
-      - con algo que falta (la fila, entera o lo que falta de un pago a medias): el saldo de hoy menos el capital
-        de lo que falta, como lo anota la hoja de «Ya pagué»: lo que falta menos la póliza (si este mes no tiene
-        pagos normales) y menos el interés del mes que todavía no se anotó (el de su base F1, en céntimos, menos el
-        ya anotado; nunca más que lo que falta);
-      - sin fila: el saldo de hoy.
+      - con algo que falta (la fila, entera o lo que falta de un pago a medias): el saldo de hoy menos el capital de
+        lo que falta = lo que falta − la póliza que falta este mes (8e.4) − el interés del mes que no se anotó (el de su
+        base F1, en céntimos, menos el ya anotado). Si lo que falta no cubre ese interés y esa póliza (N2), el capital
+        sale negativo y el saldo sube por lo que no cubre, como en el plan de siempre (F3);
+      - sin fila (el plan no le da nada este mes y no tiene pagos normales): el saldo de hoy más el interés que falta anotar;
+      - una fila que dice «con esto queda en cero» (`en_cero`: el plan del mes la deja en 0): ₡0.
     Los intereses (y las pólizas) del mes 1 son los ya anotados más los que faltan.
     «Lo que falta» de cada fila = máx(0, su parte (F5 A, `partes_del_mes` sobre la base F1, con 8d.1) − lo pagado
     este mes en pagos normales, a colones), como «Cuánto va a cada deuda» (spec 6l S «Pago a medias», P6 a).
-    SUPUESTO: «nunca más que lo que falta» se lee como «el interés que se anota no pasa de lo que falta menos la
-    póliza», o sea que el capital nunca es negativo (la hoja de «Ya pagué» hace eso).
+    SUPUESTO (la letra del spec): con N2 sube también la póliza que lo que falta no cubre (capital = falta − póliza −
+    interés, sin piso). En el plan de siempre la póliza no entra al saldo; solo pasa si lo que falta es menor que la póliza.
     SUPUESTO: una deuda con saldo de hoy 0 y algo que «falta» (pagada entera con plata extra) termina en 0.
-    SUPUESTO (céntimos): las filas van en colones enteros y el saldo en céntimos. Si el plan del mes (el de las partes)
-    deja la deuda en cero este mes (`en_cero`: su fila dice «con esto queda en cero»), pagar lo que falta la deja en 0,
-    no en los céntimos que la fila redondeó (si no, un resto de ₡0.33 agregaría un mes entero). El spec no lo dice.
     Devuelve (saldos al final del mes 1 {id: saldo}, interés del mes 1 {id: monto}, póliza del mes 1 {id: monto})."""
     mes = _mes(hoy)
     base = {d['id']: d['balance'] for d in base_del_mes(deudas_hoy, pagos, hoy)}
@@ -302,18 +307,24 @@ def mes1_regla_b(deudas_hoy, pagos, hoy, partes, en_cero=()):
         anotado = sum((dec(p.get('interest', 0)) for p in regs), Decimal(0))
         pol = sum((dec(p.get('ins', 0)) for p in regs), Decimal(0))
         pagado = a_colones(sum((dec(p['total']) for p in regs), Decimal(0)))
-        falta = max(Decimal(0), partes.get(d['id'], Decimal(0)) - pagado)
+        parte = partes.get(d['id'], Decimal(0))
+        falta = max(Decimal(0), parte - pagado)
         hoy_bal = dec(d['balance'])
-        if falta > 0 and hoy_bal > 0:
-            ins = Decimal(0) if regs else dec(d.get('ins', 0))
-            pend = max(Decimal(0), interes_mes(base[d['id']], d['apr']) - anotado)
-            it = max(Decimal(0), min(pend, falta - ins))
-            cap = max(Decimal(0), falta - ins - it)
+        pend = max(Decimal(0), interes_mes(base[d['id']], d['apr']) - anotado) if hoy_bal > 0 else Decimal(0)
+        if hoy_bal <= 0:
+            fin[d['id']] = Decimal(0); intereses[d['id']] = anotado; polizas[d['id']] = pol
+        elif falta > 0:
+            ins = poliza_que_falta(d, pagos, hoy)
+            cap = falta - ins - pend                       # sin piso: con N2 el saldo sube (corrección del 15 oct)
             fin[d['id']] = Decimal(0) if d['id'] in en_cero else max(Decimal(0), hoy_bal - cap)
-            intereses[d['id']] = anotado + it
-            polizas[d['id']] = pol + min(ins, falta)
-        else:
-            fin[d['id']] = max(Decimal(0), hoy_bal)
+            intereses[d['id']] = anotado + pend
+            polizas[d['id']] = pol + ins
+        elif parte <= 0 and not regs:                      # sin fila
+            fin[d['id']] = hoy_bal + pend
+            intereses[d['id']] = anotado + pend
+            polizas[d['id']] = pol
+        else:                                              # su pago del mes completo, o pagada de más
+            fin[d['id']] = hoy_bal
             intereses[d['id']] = anotado
             polizas[d['id']] = pol
     return fin, intereses, polizas
@@ -925,12 +936,8 @@ def pruebas_F5_A(semilla=5, n=400):
                     e['balance'] = d['balance'] - cap
             hoy1.append(e)
         ra, rb = terminas(hoy1, pag1, hoy, pm, metodo), terminas(hoy1, pag1, hoy, pm, metodo, f5='B')
-        if ra != fin0 and any(x['min'] - x['ins'] < interes_mes(x['balance'], x['apr']) for x in ds):
-            # 8e.1 B (15 oct): con N2 (el mínimo no cubre interés + póliza) el mes 1 de B termina donde deja la hoja de
-            # «Ya pagué», que no suma al saldo el interés que el pago no cubre; el plan de siempre sí lo suma. El spec lo
-            # deja fuera («Queda N2»). Se cuenta aparte; el resto tiene que dar igual.
-            cont['n2_8e1b'] = cont.get('n2_8e1b', 0) + 1
-            continue
+        # 8e.1 B corregida (15 oct): con N2 el saldo del mes 1 sube por lo que la fila no cubre, así que también con N2 da
+        # lo mismo que sin pagos (con la versión de B que cortaba el interés, aquí fallaban 4 casos de N2)
         assert ra == rb == fin0, ('A exacto/parcial', ds, pm, metodo, pag1, ra, rb, fin0)
         cont['exacto_parcial'] += 1
         # el mutante «resta todo lo pagado» tiene que fallar en esto
@@ -988,7 +995,9 @@ def pruebas_F5_A(semilla=5, n=400):
 def _anotar(d, pagos, total, extra, fecha):
     """Anota un pago como la hoja de «Ya pagué» (8e.1: «interés del mes = el anotado más el que falta»):
     el interés de un pago normal es lo que falta del interés del mes de su base F1, sin pasar del total menos
-    la póliza; la póliza solo en el primer pago normal del mes. La plata extra no trae interés ni póliza.
+    la póliza; la póliza es la que falta este mes (8e.4: la del préstamo menos la ya anotada en pagos normales del
+    mes, sin bajar de 0). La plata extra no trae interés ni póliza. (La hoja real redondea el interés al colón; aquí
+    va en céntimos: ronda2test lee los campos de la hoja cuando eso importa.)
     Cambia d['balance'] (saldo de hoy). SUPUESTO de la prueba, no del spec: así anota la hoja."""
     mes = _mes(fecha)
     regs = [p for p in pagos if p['debt'] == d['id'] and not p['extra'] and _mes(p['date']) == mes]
@@ -997,7 +1006,7 @@ def _anotar(d, pagos, total, extra, fecha):
         it, ins = Decimal(0), Decimal(0)
     else:
         base = base_del_mes([d], pagos, fecha)[0]['balance']
-        ins = Decimal(0) if regs else dec(d['ins'])
+        ins = poliza_que_falta(d, pagos, fecha)   # 8e.4: la póliza que falta este mes
         falta = max(Decimal(0), interes_mes(base, d['apr']) - sum((dec(p['interest']) for p in regs), Decimal(0)))
         it = max(Decimal(0), min(falta, total - ins))
     p = pago_normal(d['id'], fecha, total, it, ins, extra)
@@ -1044,6 +1053,30 @@ def pruebas_8e1(semilla=815, n=1500):
     fin, it, pol = mes1_regla_b([L2], [pago_normal('l', '2026-10-05', 4000, 1900, 1500)], hoy, {'l': D(10000)})
     assert fin == {'l': D(94400) - 6000} and it == {'l': D(1900)}, (fin, it)
     print('  (b) mes 1 deuda por deuda ok: fila entera, con póliza y a medias')
+    # (b2) Corrección del 15 oct (N2 y F3), el ejemplo de la revisión del código: Tarjeta A ₡2,500,000 al 45 % (mínimo
+    #   ₡75,000; interés 93,750: el mínimo no lo cubre, N2), una compra a cuotas de ₡10,000 (cuota ₡1,000) y Tarjeta B
+    #   ₡2,500,000 al 30 % (mínimo ₡75,000), ₡326,000 al mes, bola de nieve. Lo de más va a B (después de mínimos B queda
+    #   más chica: 2,487,500 contra 2,518,750). Anotar solo la cuota de ₡1,000 no puede mover «Terminás» (F3): 23 meses.
+    #   La fila de A pide 75,000: capital 75,000 - 93,750 = -18,750, así que A termina el mes en 2,518,750 (sube), como
+    #   en el plan de siempre. Si se corta el interés en lo que falta (la versión de B antes de la corrección), A queda
+    #   en 2,500,000 y la fecha sale antes.
+    A_ = deuda('a', 2500000, 45, 75000); C_ = deuda('c', 9000, 0, 1000, cuota=True); B_ = deuda('b', 2500000, 30, 75000)
+    pc = [pago_normal('c', '2026-10-05', 1000)]
+    sinp = terminas([A_, dict(C_, balance=D(10000)), B_], [], hoy, 326000, 'snowball')
+    conp = terminas([A_, C_, B_], pc, hoy, 326000, 'snowball')
+    assert (sinp['N'], conp['N']) == (23, 23), (sinp, conp)
+    pt, _ = partes_del_mes(base_del_mes([A_, C_, B_], pc, hoy), 326000, 'snowball')
+    fin, it, _p = mes1_regla_b([A_, C_, B_], pc, hoy, pt)
+    assert fin['a'] == D(2518750) and it['a'] == D(93750), (fin, it)
+    cortado = dict(fin, a=D(2500000))
+    r_cortado = simular([dict(d, balance=cortado[d['id']]) for d in (A_, C_, B_)], 326000, 'snowball')
+    assert 1 + r_cortado['meses'] < 23, r_cortado['meses']   # la versión sin corregir adelantaba la fecha: la prueba puede fallar
+    print('  (b2) N2 y F3 ok: anotar la cuota de ₡1,000 deja 23 meses (cortando el interés: %d)' % (1 + r_cortado['meses']))
+    # (b3) 8e.4: un préstamo con póliza pagado en dos mitades; la segunda trae solo la póliza que falta (0).
+    Lp = deuda('l', 1200000, 24, 45000, 3000); hojas = []
+    _anotar(Lp, hojas, 22500, False, '2026-10-05'); _anotar(Lp, hojas, 22500, False, '2026-10-20')
+    assert [h['ins'] for h in hojas] == [D(3000), D(0)] and Lp['balance'] == D(1200000 + 24000 - 42000), (hojas, Lp)
+    print('  (b3) 8e.4 ok: póliza 3,000 y después 0; saldo 1,182,000')
     # (c) Sin ningún pago este mes no cambia nada; con un pago del mes pasado tampoco.
     assert terminas([V], [], hoy, 26000, 'snowball') == terminas([V], [], hoy, 26000, 'snowball', h1=False)
     assert terminas([V], [pago_normal('d0', '2026-09-20', 26000, 7000)], hoy, 26000, 'snowball') == terminas([V], [], hoy, 26000, 'snowball', h1=False)

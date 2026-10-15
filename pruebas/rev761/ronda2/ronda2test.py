@@ -19,6 +19,10 @@
 #   H1 con quitadas (8e.1 B) · una deuda quitada con pagos este mes (8d.1) y una deuda pagada de más: dos casos propios
 #               donde el modelo con la regla A (y la de antes) da una fecha que se corre el 3 nov y B no, y los casos 72 y 80
 #               de quitadas_azar.py (semilla 2), donde la app con la regla A rompía F4 (en el modelo las tres reglas dan igual).
+#   N2 y F3 (8e.1 B corregida) · el ejemplo de la revisión del código: una tarjeta cuyo mínimo no cubre el interés; anotar
+#               solo la cuota de ₡1,000 de una compra a cuotas no puede mover «Terminás» (23 meses con y sin el pago).
+#   8e.4 · un préstamo con póliza pagado en dos mitades con la hoja de «Ya pagué» de verdad (campos como vienen): la
+#               segunda mitad trae ₡0 de póliza, el saldo queda donde dice el modelo y la fecha no se mueve (F3, F4).
 #   Controles · sin pagos este mes (8e.1: no cambia nada; misma fecha que e9506e3), solo plata extra sin pago normal,
 #               el caso 34 sin pagos (¿Y si…? igual que e9506e3) y el 34 sin la quitada para H3 (fuera de la regla).
 #
@@ -206,6 +210,70 @@ async def caso_h1(b, nombre, debts, pays, bud, met, esperado, control=False, e95
     anota(nombre, f, regla='8e.1', modelo=dict(oct=oct_m, regla_A=regla_a, regla_de_antes=vieja, revisor_regla_A=rev, nov=nov_m), app=dict(fechas=fechas, N=[r1['N'], r2['N'], r3['N']], funcion=[r1['f'], r2['f'], r3['f']]),
           cuanto_va=[(x['id'], x['amount'], 'pagada' if x['paid'] else '') for x in r1['rows']])
 
+async def caso_n2_f3(b, nombre, sin_pago, con_pago, bud, met, esperado):
+    """8e.1 B corregida (N2 y F3): la fecha con un pago anotado tiene que ser la misma que sin él, y la del modelo.
+    Con N2 no se mira F4 después de pagar las filas: el spec lo deja como excepción (la hoja no suma el interés que no cubre)."""
+    f = []
+    m0 = esperado_fecha(sin_pago[0], sin_pago[1], bud, met, HOY); m1 = esperado_fecha(con_pago[0], con_pago[1], bud, met, HOY)
+    if (m0, m1) != (esperado, esperado): f.append(f'[modelo] el modelo da {m0} sin el pago y {m1} con él; el caso espera {esperado}')
+    r0 = await leer_fecha(b, estado(sin_pago[0], sin_pago[1], bud, met), HOY); r1 = await leer_fecha(b, estado(con_pago[0], con_pago[1], bud, met), HOY)
+    if r0['fecha'] != esperado: f.append(f'sin pagos Tu plan dice {r0["fecha"]} (unos {r0["N"]} meses) y el modelo {esperado}')
+    if r1['fecha'] != r0['fecha']: f.append(f'F3 (N2): anotar el pago mueve «Terminás» de {r0["fecha"]} a {r1["fecha"]} (unos {r0["N"]} -> {r1["N"]} meses)')
+    elif r1['fecha'] != esperado: f.append(f'con el pago Tu plan dice {r1["fecha"]} y el modelo {esperado}')
+    if r0['errs'] + r1['errs']: f.append(f'errores de la página: {r0["errs"] + r1["errs"]}')
+    anota(nombre, f, regla='8e.1 B (N2, F3)', modelo=dict(sin_pago=m0, con_pago=m1), app=dict(sin_pago=[r0['fecha'], r0['N']], con_pago=[r1['fecha'], r1['N']]))
+
+LEE_HOJA = """()=>{const v=id=>{const e=document.getElementById(id);return e?e.value:null};return {total:v('pTotal'),int:v('pInt'),ins:v('pIns'),date:v('pDate')}}"""
+async def pagar_con_hoja(b, st, cuando, debt_id, monto=None):
+    """Abre la hoja de «Ya pagué» de verdad con lo que pide «Cuánto va» (o `monto`), lee los campos como vienen y confirma
+    sin tocarlos. Devuelve (campos, estado guardado, fila de «Cuánto va» antes de pagar, errores)."""
+    ctx, pg, errs = await abrir(b, st, cuando)
+    rows = (await pg.evaluate(LEE_PLAN))['rows']; fila = next((x for x in rows if x['id'] == debt_id), None)
+    m = monto if monto is not None else (fila['amount'] if fila else 0)
+    await pg.evaluate("([i,m])=>shPay(i,m)", [debt_id, m]); await pg.wait_for_timeout(300)
+    campos = await pg.evaluate(LEE_HOJA)
+    boton = await pg.query_selector('[data-action=pay-confirm]')
+    if boton and await boton.is_visible(): await boton.click()
+    else: await pg.evaluate("i=>payConfirm(i)", debt_id)
+    await pg.wait_for_timeout(300)
+    guardado = json.loads(await pg.evaluate("k=>localStorage.getItem(k)", KEY)); await ctx.close()
+    return campos, guardado, fila, errs
+
+def num(x):
+    return float(str(x).replace(',', '')) if x not in (None, '') else 0.0
+
+async def caso_poliza_mitades(b, nombre, debts, bud, met, esperado):
+    """8e.4: préstamo con póliza; «Ya pagué» con la mitad de la fila el 5 oct y lo que falta el 20 oct, con la hoja real."""
+    f = []
+    L = debts[0]; mitad = None
+    r0 = await leer_fecha(b, estado(debts, [], bud, met), '2026-10-05')
+    fila0 = next(x for x in r0['rows'] if x['id'] == L['id']); mitad = fila0['amount'] // 2
+    c1, st1, _, e1 = await pagar_con_hoja(b, estado(debts, [], bud, met), '2026-10-05', L['id'], mitad)
+    c2, st2, fila2, e2 = await pagar_con_hoja(b, st1, '2026-10-20', L['id'])
+    p_hoja = [p for p in st2['payments'] if p['debt'] == L['id']]
+    # el modelo: la misma hoja (8e.4) con los intereses que la hoja anotó (la hoja redondea el interés al colón)
+    ins_esp = [L['ins'], 0]
+    if num(c1['ins']) != ins_esp[0]: f.append(f'8e.4: la primera mitad trae póliza {c1["ins"]} y debería traer {ins_esp[0]}')
+    if num(c2['ins']) != ins_esp[1]: f.append(f'8e.4: la segunda mitad trae póliza {c2["ins"]} y debería traer {ins_esp[1]} (la póliza ya se anotó el 5 oct)')
+    if fila2 is None or abs(fila2['amount'] - (fila0['amount'] - mitad)) > 1: f.append(f'«Cuánto va» el 20 oct pide {fila2 and fila2["amount"]} y debería pedir {fila0["amount"] - mitad}')
+    int_total = sum(p['interest'] for p in p_hoja); ins_total = sum(p['ins'] for p in p_hoja)
+    int_mes = float(F.interes_mes(L['balance'], L['apr']))
+    if abs(int_total - int_mes) > 1: f.append(f'la hoja anotó ₡{int_total} de interés en el mes y el interés del mes es ₡{int_mes}')
+    if abs(ins_total - L['ins']) > .005: f.append(f'la hoja anotó ₡{ins_total} de póliza en el mes y la póliza es ₡{L["ins"]}')
+    saldo = next(d for d in st2['debts'] if d['id'] == L['id'])['balance']
+    saldo_esp = L['balance'] + int_mes - (fila0['amount'] - L['ins'])
+    if abs(saldo - saldo_esp) > 1: f.append(f'el saldo queda en ₡{saldo:,.2f} y con la cuota pagada debería quedar en ₡{saldo_esp:,.2f}')
+    r1 = await leer_fecha(b, st2, '2026-10-20'); r2 = await leer_fecha(b, st2, NOV)
+    oct_m = esperado_fecha(st2['debts'], st2['payments'], bud, met, '2026-10-20')
+    if oct_m != esperado: f.append(f'[modelo] el modelo da {oct_m} y el caso espera {esperado}')
+    if r0['fecha'] != esperado: f.append(f'antes de pagar Tu plan dice {r0["fecha"]} y el modelo {esperado}')
+    if r1['fecha'] != r0['fecha']: f.append(f'F3: después de las dos mitades la fecha pasa de {r0["fecha"]} a {r1["fecha"]}')
+    if r2['fecha'] != r1['fecha']: f.append(f'F4: el 3 nov la fecha pasa de {r1["fecha"]} a {r2["fecha"]}')
+    errs = e1 + e2 + r0['errs'] + r1['errs'] + r2['errs']
+    if errs: f.append(f'errores de la página: {errs}')
+    anota(nombre, f, regla='8e.4', hoja=[c1, c2], pagos=[(p['date'], p['total'], p['interest'], p['ins']) for p in p_hoja], saldo=saldo, saldo_modelo=saldo_esp,
+          fechas=[r0['fecha'], r1['fecha'], r2['fecha']], modelo=oct_m)
+
 # caso 34 del revisor (quitadas_azar.py, semilla 2): bola de nieve, ₡241,000 al mes
 V34 = deuda('d0', 'Visa Roja', 'card', 535000, 54000, 24); A34 = deuda('d1', 'Banco Azul', 'loan', 400000, 12000, 18); M34 = deuda('d2', 'Moto Verde', 'card', 403980, 25000, 24)
 PM34 = pago('p2', 'd2', '2026-10-05', 105000, 9980)          # Moto Verde pagada de más (su parte era ₡25,000); base F1 499,000
@@ -283,6 +351,14 @@ async def main():
         if corre('h1-q80'):  # quitadas_azar.py semilla 2, caso 80: Banco Azul (póliza ₡1,500) pagada entera (₡303,420) y ₡150,000 a una quitada
             await caso_h1(b, 'h1-q80 · quitadas_azar caso 80 (la app con la regla A rompía F4)', [deuda('d0', 'Visa Roja', 'loan', 332000, 17000, 36, ins=1500), deuda('d1', 'Banco Azul', 'loan', 0.0, 30000, 24, ins=1500),
                           deuda('d2', 'Moto Verde', 'card', 320000, 32000, 36.48)], [pago('g00', 'q0', '2026-10-07', 150000, name='Quitada 1'), pago('p1', 'd1', '2026-10-05', 303420, 5920.0, 1500)], 139000, 'snowball', '2027-03', distinta_de=())
+        # ---------------- N2 y F3 (8e.1 B corregida) y 8e.4
+        if corre('n2-f3'):   # el ejemplo de la revisión del código: Tarjeta A al 45 % (el mínimo no cubre el interés), cuotas, Tarjeta B; ₡326,000, bola de nieve
+            TA = deuda('a', 'Tarjeta A', 'card', 2500000, 75000, 45); TB = deuda('b', 'Tarjeta B', 'card', 2500000, 75000, 30)
+            CU = deuda('c', 'Compra a cuotas', 'cuotas', 10000, 1000, 0)
+            await caso_n2_f3(b, 'n2-f3 · Tarjeta A con N2: anotar solo la cuota de ₡1,000 no mueve «Terminás»', ([TA, CU, TB], []),
+                             ([TA, dict(CU, balance=9000.0), TB], [pago('p1', 'c', '2026-10-05', 1000)]), 326000, 'snowball', '2028-08')
+        if corre('poliza-2'):   # préstamo ₡1,200,000 al 24 % (interés ₡24,000), póliza ₡3,000, cuota ₡45,000; pagado en dos mitades
+            await caso_poliza_mitades(b, 'poliza-2 · préstamo con póliza pagado en dos mitades con la hoja (8e.4)', [deuda('l', 'Préstamo Moto', 'loan', 1200000, 45000, 24, ins=3000)], 45000, 'snowball', '2030-04')
         # ---------------- controles de H1: sin pagos normales este mes 8e.1 no cambia nada (fecha de e9506e3 anotada a mano)
         if corre('c1-sin-pagos'):
             await caso_h1(b, 'c1 · control: dos deudas sin pagos este mes', [deuda('t', 'Tarjeta', 'card', 400000, 20000, 36), deuda('p', 'Préstamo', 'loan', 800000, 35000, 24)], [], 70000, 'snowball',
