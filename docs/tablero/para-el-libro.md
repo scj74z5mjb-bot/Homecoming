@@ -313,3 +313,10 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - **5:** contestó en el kanban p23 A, p24 sin letra con la nota «sept y septiembre», p25 A y p26 A (00:19–00:20Z). Las lee App.
 - **6:** las decisiones que quedan (v7.64, v7.65 y el arte de la bienvenida) van en una sola tanda, no en varias.
 - **7:** Marco tiene Android: la prueba en Android va en su teléfono, sin pedir uno prestado. Netlify «está fresh»: alcanzan los créditos (dicho por Wilmer, sin captura).
+
+## 14 oct 2026, 6:26 p. m. CR (15 oct, 00:26Z) · Marco, las personas, lo legal y el PRO si no sale (hilo de Tablero)
+- Tablero le pidió (00:24Z): (1) avisarle a Marco (el inglés alrededor del 25 oct y su Android alrededor del 27); (2) elegir a las 5 a 8 personas y decir si alguna gana por día o por semana; (3) aprobar el arte de la bienvenida antes del 23 oct; (4) contestar la tanda única; (5) el hilo de lo legal el fin de semana del 18 y 19; (6) si el PRO no queda bien en su versión: una versión más y, si tampoco, sale (recomendada) o sale de una vez.
+- Wilmer (00:26:28Z): «1. ya 2. ya 3. ya está? 4. ok 5. ok 6. si»
+- **1:** Marco ya sabe. **2:** las personas ya están elegidas; no dijo que alguna gane por día o por semana, así que la fila 4 sigue fuera. **4 y 5:** de acuerdo.
+- **3:** preguntó si el arte ya está. Tablero le contesta con el estado de Diseño (ESTADO 32 y 33 de esa rama): la escena es prueba, sin spec ni su sí.
+- **6:** Tablero lee el «si» como la recomendada: **si el PRO no queda bien en su versión, tiene una versión más; si tampoco, sale de la beta.** Se lo dice para que lo corrija si no era eso.
