@@ -1,0 +1,4 @@
+      falló con su error [deshecho] · copia del código: function achVale(m){
+VISTA FALLAR franja-deshacer-no-trae-el-logro-del-pago-deshecho: 1 de 1 sabotajes fallaron, cada uno con su error: [deshecho]
+romper: True | comprobaciones: 1 | con falla: 1 | errores de consola: ninguno
+OK

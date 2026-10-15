@@ -8,7 +8,8 @@ SP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = os.environ.get('CHROME') or '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
 RELOJ = '2026-10-05T15:00:00'
 SEGURAS = ':root{padding-top:47px!important} nav.tabs{padding-bottom:calc(6px + 34px)!important}'   # iPhone con la app instalada (ESTADO 7b, 7 oct)
-def ruta(m, qs='', arch='index.html'): return 'file://' + f'{SP}/maq-{m}/app/{arch}' + qs
+QAPP = os.environ.get('QAPP')   # otra carpeta para la Q (p. ej. la congelada maq-Q-97667226/app): así una medida nueva se ve fallar con la versión anterior
+def ruta(m, qs='', arch='index.html'): return 'file://' + (f'{QAPP}/{arch}' if m == 'Q' and QAPP else f'{SP}/maq-{m}/app/{arch}') + qs
 PFV0 = {'e': 'p', 'c': 'p', 'w': 'p', 'q': 'p', 't': 'p', 'y': 'p'}   # todo en «p»: la P (solo vale en la copia PF)
 PFVQ = {'e': 'c', 'c': 'a', 'w': '1', 'q': 'a', 't': 'b', 'y': 'si'}   # lo que eligió Wilmer (la Q los trae fijos)
 def pfv(**k):

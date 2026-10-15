@@ -270,5 +270,15 @@ rep("let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.pu
     "let achLater=[];function achToast(m){if(sheetOpen()||askOpen()||pbOn()){achLater.push(m);return;}toast(m);} /* Q · 14b · también espera a la franja del pago */")
 rep("function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()){achLater.push(m);return;}",
     "function achFlush(){if(!achLater.length||sheetOpen()||askOpen()||pbOn())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()||pbOn()){achLater.push(m);return;}")
+# 15 · Revisión 8 (1, grave; pedido del coordinador, 14 oct, noche): «Deshacer» desde la franja con un logro esperando en la cola (achLater). Antes, después de «Último pago deshecho.» salía
+#      «Logro nuevo: …» de un pago que ya no está. Ahora, al confirmar Deshacer, salen de la cola los logros que ya no están en S.earned (achVale), y achFlush lo vuelve a mirar justo antes de
+#      mostrar cada uno (por si el «Sí» llega mientras el logro iba en camino: achFlush lo había sacado de la cola 350 ms antes). Sin texto nuevo.
+rep("save();render(true);toast(t('undo_done'));});break;}",
+    "achLater=achLater.filter(achVale); /* Q · 15 · el logro del pago deshecho ya no sale */save();render(true);toast(t('undo_done'));});break;}")
+rep("function achFlush(){",
+    "function achVale(m){const ya=new Set(S.earned||[]);return !ACH.some(a=>!ya.has(a.id)&&m===t('ach_new',{name:t('ach_'+a.id)}));} /* Q · 15 · un «Logro nuevo» en la cola vale solo si ese logro sigue ganado (Deshacer lo pudo quitar) */\n"
+    "function achFlush(){")
+rep("const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);}",
+    "if(!achVale(m))return;const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);}")
 open(f'{Q}/maq-Q/index.sinwebp.html', 'w', encoding='utf-8').write(s)
 print('ok', hashlib.md5(s.encode()).hexdigest()[:8], len(s))

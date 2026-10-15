@@ -8,7 +8,7 @@ from pf_comun import *
 ROMPER = '--romper' in sys.argv
 SOLO = [a[7:] for a in sys.argv[1:] if a.startswith('--solo=')]
 CK = []
-APP = f'{SP}/maq-Q/app'
+APP = QAPP or f'{SP}/maq-Q/app'   # QAPP: otra carpeta (la versión congelada) para ver fallar una medida nueva
 def ck(nom, modo='pro', W=390, tema='light', lang='es', qs='', sab=None, pre=None, css=None, src=None, multi=False, demo='pro', var=None):
     # var: lista de sabotajes (dict k='css'|'sab'|'src', c=el código, e=la etiqueta que tiene que traer el mensaje de error). Con --romper la comprobación corre una vez por sabotaje y cada uno tiene que fallar CON SU etiqueta (si falla por otra cosa, no cuenta)
     def deco(f): CK.append(dict(nom=nom, modo=modo, W=W, tema=tema, lang=lang, qs=qs, sab=sab, pre=pre, css=css, src=src, multi=multi, demo=demo, var=var, f=f)); return f
@@ -1199,6 +1199,41 @@ async def _(b, o):
                 if fin is not None and lg[0]['t'] - fin > 1200: malos.append((k, '[no-sale] el logro tardó más de 1,2 s después de la franja', fin, lg[0]['t']))
     if not ROMPER: print('      logro con la franja (logro, la franja se fue a los ms, el logro salió a los ms): ' + ' · '.join(f'{k[0]} {k[1]}: {v}' for k, v in PB_LOGRO.items()))
     if malos: return f'el logro y la franja: {malos[:3]}'
+# Revisión 8 (1, grave) · «Deshacer» desde la franja con un logro esperando en la cola: después de «Último pago deshecho.» NO puede salir «Logro nuevo: …» de ese pago.
+# Paga (extra: «Primer pago extra»; lista de Deudas: «Dos de un solo»), toca «Deshacer» en la franja y «Sí» rápido (150 ms: el logro todavía está en camino) o lento (900 ms: ya volvió a la cola); anota 7 s.
+VDES = [VS("function achVale(m){", "function achVale(m){return true;", '[deshecho]')]
+PB_DES = {}
+@ck('franja-deshacer-no-trae-el-logro-del-pago-deshecho', 'pro', multi=True, var=VDES)
+async def _(b, o):
+    malos = []
+    for lang in ('es', 'en'):
+        for via, prev, idl in (('extra', None, 'extra1'), ('lista', 'hoy', 'two')):
+            for vel in (150, 900):
+                ctx, pg = await o(lang=lang); await pg.add_style_tag(content='.toast{display:block!important}')
+                if prev: await pb_pagar(pg, prev); await esp(pg, 4800); await ev(pg, "payBarOff()"); await esp(pg, 3500)
+                await ev(pg, "achLater=[];const e=document.getElementById('toast');e.classList.remove('on')")
+                if via == 'extra':
+                    await ir(pg, 'today', 900); await pg.click('#view [data-action=extra]'); await esp(pg, 700); await pg.fill('#xAmt', '10000'); await pg.click('#sheet [data-action=extra-confirm]')
+                else:
+                    await ir(pg, 'debts', 900)
+                    if not await ev(pg, "!!document.querySelector('#view .lsw .lsw-pay')"): await ev(pg, "dList=!dList;render(true)"); await esp(pg, 600)
+                    await ev(pg, "(()=>{const w=document.querySelector('#view .lsw-pay').closest('.lsw');w.scrollIntoView({block:'center'});w.classList.add('open')})()"); await esp(pg, 450)
+                    await pg.click('#view .lsw.open .lsw-pay'); await esp(pg, 700); await pg.click('#sheet [data-action=pay-confirm]')
+                await esp(pg, 1200)
+                antes = await ev(pg, "({pb:pbOn(),cola:achLater.slice(),earned:(S.earned||[]).slice()})")
+                await ev(pg, JS_GRABA); await pg.click('#pbUndo'); await esp(pg, vel); await pg.click('#confirmYes'); await esp(pg, 7000)
+                av = await ev(pg, "(()=>{clearInterval(window.__avI);return window.__av})()"); fin = await ev(pg, "({earned:(S.earned||[]).slice(),cola:achLater.slice()})")
+                txs = []
+                for x in av:
+                    if x['to'] and (not txs or txs[-1] != x['tx']): txs.append(x['tx'])
+                k = (lang, via, vel); PB_DES[k] = txs
+                if not antes['pb'] or not antes['cola']: malos.append((k, '[prueba] antes de Deshacer tiene que estar la franja y el logro en la cola', antes)); continue
+                if not any(x in ('Último pago deshecho.', 'Last payment undone.') for x in txs): malos.append((k, '[prueba] no salió «Último pago deshecho.»', txs))
+                lg = [x for x in txs if x.startswith('Logro nuevo:') or x.startswith('New achievement:')]
+                if lg: malos.append((k, '[deshecho] salió el logro de un pago deshecho', txs, fin))
+                if fin['cola']: malos.append((k, '[deshecho] el logro sigue en la cola', fin['cola']))
+    if not ROMPER: print('      Deshacer desde la franja (idioma, pago, ms hasta «Sí»: avisos de abajo después): ' + ' · '.join(f'{k}: {v}' for k, v in PB_DES.items()))
+    if malos: return f'Deshacer con un logro en la cola: {malos[:3]}'
 # Los otros avisos siguen abajo, como siempre (aquí se deja ver .toast, que las medidas esconden).
 VOT = [V('.toast{top:20px!important;bottom:auto!important}', '[abajo]'),
        VS("if(m&&typeof m==='object'){payBar(m);return;}", "if(m){payBar(typeof m==='object'?m:{name:m,hours:0});return;}", '[otros]')]

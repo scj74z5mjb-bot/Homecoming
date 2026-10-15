@@ -1,0 +1,4 @@
+      Deshacer desde la franja (idioma, pago, ms hasta «Sí»: avisos de abajo después): ('es', 'extra', 150): ['Último pago deshecho.'] · ('es', 'extra', 900): ['Último pago deshecho.'] · ('es', 'lista', 150): ['Último pago deshecho.'] · ('es', 'lista', 900): ['Último pago deshecho.'] · ('en', 'extra', 150): ['Last payment undone.'] · ('en', 'extra', 900): ['Last payment undone.'] · ('en', 'lista', 150): ['Last payment undone.'] · ('en', 'lista', 900): ['Last payment undone.']
+OK    franja-deshacer-no-trae-el-logro-del-pago-deshecho
+romper: False | comprobaciones: 1 | con falla: 0 | errores de consola: ninguno
+OK
