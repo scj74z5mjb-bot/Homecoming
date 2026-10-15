@@ -1,5 +1,5 @@
-# Comprobaciones de lo que afirmó Fable (15 oct): (1) regla A con un pago a la quitada mayor que lo de más; (2) ¿Y si…? con solo compras a cuotas
-# y con un plan que termina todo este mes. Usa las funciones de quitada.py y sueltos.py. APP=... CHROME=... python3 fable_check.py
+# Comprobaciones de lo que afirmó la segunda opinión (15 oct): (1) regla A con un pago a la quitada mayor que lo de más; (2) ¿Y si…? con solo compras a cuotas
+# y con un plan que termina todo este mes. Usa las funciones de quitada.py y sueltos.py. APP=... CHROME=... python3 segunda_opinion.py
 import asyncio, os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault('APP', 'v761/app/index.html')

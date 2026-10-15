@@ -12,7 +12,7 @@ Archivo cambiado: `fechaquieta_ref.py` (sin leer `app/` ni commits; solo el spec
 Todo lo agregado lleva el comentario «8d.1 (15 oct), agregado por otro agente desde el spec».
 
 ## Qué leí del spec
-8d.1 completo (regla A y Piso), F1, F2 (en especial el párrafo de los pagos de la bienvenida), F5 A, F6, C2, C4, C6. No leí el informe `v761-revision-2026-10-15.md`, ni `pruebas/quitada.py`, ni `fable_check.py`.
+8d.1 completo (regla A y Piso), F1, F2 (en especial el párrafo de los pagos de la bienvenida), F5 A, F6, C2, C4, C6. No leí el informe `v761-revision-2026-10-15.md`, ni `pruebas/quitada.py`, ni `la prueba de la segunda opinión`.
 
 ## Dónde el spec no alcanzó y qué supuse (lo más literal)
 1. **Pagos de la bienvenida asignados con «¿A qué deuda fue?»**: el modelo no los puede representar (un pago no trae su origen). Agregué la clave opcional `bienvenida_asignado: True` en el pago; esos no suman a g. Los de la bienvenida sin asignar son pagos comunes y entran. Quien compare con la app tiene que decidir cómo marcarlos; el modelo no sabe cuáles son.

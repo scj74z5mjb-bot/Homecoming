@@ -1,5 +1,5 @@
 # spec 8d.5 (15 oct): cuando ninguna deuda puede recibir lo de más, ¿Y si…? no muestra «Pongo un pago extra» y Tu plan no dice «Eso de más va a una sola deuda a la vez».
-# Escrita por App (quien construye); los estados salen de sueltos.py y fable_check.py de la revisión. Falla con afd6a41 (antes de esconder). APP=... CHROME=... python3 esconder.py
+# Escrita por App (quien construye); los estados salen de sueltos.py y segunda_opinion.py de la revisión. Falla con afd6a41 (antes de esconder). APP=... CHROME=... python3 esconder.py
 import asyncio, os, sys, json, importlib.util
 from playwright.async_api import async_playwright
 def carga(n):
