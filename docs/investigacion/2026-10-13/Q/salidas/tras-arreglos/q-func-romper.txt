@@ -49,11 +49,11 @@ VISTA FALLAR pf1c-ahora-no: «Ahora no»: {'o': True, 'on': False}
 VISTA FALLAR pf1c-puerta-11b-abre-la-misma-hoja: la puerta de «Lo básico» no abre la misma hoja: 'Presupuesto PRO Anotá lo que gastás y mirá cuánto te queda por semana. Tu mes en barras, grupo por grupo. Si te pagan por quincena, lo de cada una. Precio en colones: por definir Ver el PRO Ahora no'
 VISTA FALLAR pf1c-la-o-sin-nada: sin clase en <body> sale la entrada: Tu plata True, Ajustes False
 VISTA FALLAR pf2-sin-gasto-de-hoy: sigue «Gasto de hoy» o falta «Pegar lo del banco»: {'amt': True, 'txt': True, 'paste': False}
-VISTA FALLAR src-pegado: lo pegado no guarda de dónde vino (o lo pierde al cambiarle el grupo): {'id': '1ysg4u2', 'd': '2026-10-05', 'a': 6450, 'g': 'b', 'k': 'com', 'm': 'SUPER EL EJEMPLO'} · {'id': 'nzoqzrs', 'd': '2026-10-05', 'a': 3200, 'g': 'b', 'k': 'com', 'm': 'SODA LA PRUEBA'}
+VISTA FALLAR src-pegado: lo pegado no guarda de dónde vino (o lo pierde al cambiarle el grupo): {'id': 'su06jdr', 'd': '2026-10-05', 'a': 6450, 'g': 'b', 'k': 'com', 'm': 'SUPER EL EJEMPLO'} · {'id': 'pjqnz8p', 'd': '2026-10-05', 'a': 3200, 'g': 'b', 'k': 'com', 'm': 'SODA LA PRUEBA'}
 VISTA FALLAR src-ejemplo: el ejemplo del PRO: [['SUPER EL EJEMPLO', None], ['SODA LA PRUEBA', None], ['TIENDA INVENTADA', None]]
 VISTA FALLAR src-ejemplo-no-se-ve: «ejemplo» (el src de los gastos) se ve en Tu plata: ' mes › marchamo diciembre ₡210,000 ₡17,500 al mes › regalos de diciembre diciembre ₡120,000 ₡10,000 al mes › + agregar un gasto del año presupuesto pro activo › ¿cómo funciona esta pantalla? › ejemplo'
 VISTA FALLAR src-sobrevive-al-respaldo: después de restaurar el respaldo los gastos no son los mismos:
-[{"id":"mf0n1vg","d":"2026-10-01","a":35000,"g":"b","m":"SUPER EL EJEMPLO","k":"com","src":"ejemplo"},{"id":"67b2o42","d":"2026-10-03","a":8000,"g":"q","m":"SODA LA PRUEBA","k":"gus","src":"ejemplo
+[{"id":"eugyim3","d":"2026-10-01","a":35000,"g":"b","m":"SUPER EL EJEMPLO","k":"com","src":"ejemplo"},{"id":"grrcab8","d":"2026-10-03","a":8000,"g":"q","m":"SODA LA PRUEBA","k":"gus","src":"ejemplo
 VISTA FALLAR src-no-sale-en-el-respaldo-cifrado: lo gastado viajaría en el respaldo cifrado: {'k': True, 's': True, 'j': True}
 VISTA FALLAR src-no-sobrevive-a-borrar-todo-ni-a-otro-ejemplo: «Borrar todo» dejó 1 gastos del PRO
 VISTA FALLAR pf2a-cuenta-de-una: grupos (el último de ese comercio, marcado): ['Comida', 'Pasajes o gasolina', 'Recibos', 'Gustitos']
@@ -108,10 +108,10 @@ VISTA FALLAR bienvenida-barrio-capas-y-composicion: 16 de 16 sabotajes fallaron,
       falló con su error [reducir-centro] · copia del código: .bz-camara{transform:translateX(calc((var(--bz-vis) - var(--
 VISTA FALLAR bienvenida-barrio-camara-perro-estrellas-y-reducir-movimiento: 5 de 5 sabotajes fallaron, cada uno con su error: [camara-quieta] [perro-quieto] [estrellas-quietas] [reducir-mueve] [reducir-centro]
       falló con su error [tocable-44] · #view .onb-barrio .btn.wide{min-height:0!important;height:36px!important;padding:0!important}
-      NO FALLÓ COMO SE ESPERABA [fuera] · #view .onb-barrio [data-action=onb-demo]{margin-left:120px!important} → None
+      falló con su error [fuera] · #view .onb-barrio [data-action=onb-demo]{position:relative!important;left:200px!important}
       falló con su error [tapado] · .bz-escena{position:fixed!important;left:0!important;right:0!important;top:0!important;height:100vh!important;
-      NO FALLÓ COMO SE ESPERABA [alcanza] · .bz-apretado .bz-calle{overflow:hidden!important} → None
-OK    bienvenida-barrio-botones-dentro-y-tocables
+      falló con su error [alcanza] · .bz-apretado .bz-calle{overflow:hidden!important}
+VISTA FALLAR bienvenida-barrio-botones-dentro-y-tocables: 4 de 4 sabotajes fallaron, cada uno con su error: [tocable-44] [fuera] [tapado] [alcanza]
       falló con su error [empezar] · .bz-apretado .bz-texto [data-action=onb-next]{position:static!important}
       falló con su error [minimo] · copia del código: Math.min(480,Math.max(180,disp-texto))
       falló con su error [sobra] · copia del código: Math.min(480,Math.max(180,disp-texto))
@@ -138,15 +138,17 @@ VISTA FALLAR bienvenida-barrio-reducir-movimiento-todo-visible-en-el-primer-cuad
       falló con su error [repite-recargar] · copia del código: const entra=!bzVisto()
       falló con su error [borrar-sin-entrada] · copia del código: bzOlvida();onbStep=0;onbWarned=false;
 VISTA FALLAR bienvenida-barrio-entrada-no-se-repite-y-borrar-todo-la-repite: 4 de 4 sabotajes fallaron, cada uno con su error: [salto-tema] [repite-tema] [repite-recargar] [borrar-sin-entrada]
-      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (189, 0, 20) · ('light', '320x568'): (189, 0, 17) · ('dark', '390x844'): (188, 0, 17) · ('dark', '320x568'): (189, 0, 18)
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (188, 0, 32) · ('light', '320x568'): (189, 0, 21) · ('dark', '390x844'): (189, 0, 19) · ('dark', '320x568'): (188, 0, 18)
       falló con su error [solo-transform] · .bz-fin .bz-camara{animation:bzIzq 9s linear infinite alternate!important}@keyframes bzIzq{from{left:0}to{left
-      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (186, 0, 50) · ('light', '320x568'): (188, 0, 19) · ('dark', '390x844'): (188, 0, 17) · ('dark', '320x568'): (188, 0, 18)
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (189, 0, 17) · ('light', '320x568'): (188, 0, 19) · ('dark', '390x844'): (188, 0, 22) · ('dark', '320x568'): (188, 0, 20)
       falló con su error [will-change] · .bz-perro{will-change:transform}
-      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (189, 0, 17) · ('light', '320x568'): (189, 0, 18) · ('dark', '390x844'): (188, 0, 18) · ('dark', '320x568'): (188, 0, 17)
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (188, 0, 20) · ('light', '320x568'): (189, 0, 18) · ('dark', '390x844'): (189, 0, 21) · ('dark', '320x568'): (188, 0, 22)
       falló con su error [solo-transform] · .bz-fin .bz-perro{animation-name:bzRespiraAlto!important}@keyframes bzRespiraAlto{from{margin-top:0}to{margin-
-      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (101, 25, 82) · ('light', '320x568'): (102, 25, 84) · ('dark', '390x844'): (102, 25, 85) · ('dark', '320x568'): (99, 25, 87)
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (112, 25, 80) · ('light', '320x568'): (101, 25, 81) · ('dark', '390x844'): (101, 25, 83) · ('dark', '320x568'): (102, 25, 85)
       falló con su error [tirones] · setInterval(()=>{const t=performance.now();while(performance.now()-t<70){}},120)
 VISTA FALLAR bienvenida-barrio-solo-transform-y-cuadros: 4 de 4 sabotajes fallaron, cada uno con su error: [solo-transform] [will-change] [solo-transform] [tirones]
+$TMP/… DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  c = Counter(im.getdata()); return c.most_common(1)[0][0]
       falló con su error [contraste] · .bz-texto .lead{color:var(--accent-soft)!important}
       falló con su error [contraste] · .bz-texto .eyebrow{color:var(--hair)!important}
       falló con su error [sobre-dibujo] · .bz-calle{margin-top:-300px!important}
@@ -191,6 +193,5 @@ VISTA FALLAR franja-del-pago-logro-espera-y-sale-abajo: 2 de 2 sabotajes fallaro
       falló con su error [abajo] · .toast{top:20px!important;bottom:auto!important}
       falló con su error [otros] · copia del código: if(m&&typeof m==='object'){payBar(m);return;}
 VISTA FALLAR otros-avisos-siguen-abajo: 2 de 2 sabotajes fallaron, cada uno con su error: [abajo] [otros]
-romper: True | comprobaciones: 71 | con falla: 70 | errores de consola: ['Q 320/dark: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 320/light: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 360/dark: Failed to load resource: net::ERR_FILE_NOT_FOUND']
-NO FALLARON con su sabotaje: ['bienvenida-barrio-botones-dentro-y-tocables']
-FALLA
+romper: True | comprobaciones: 71 | con falla: 71 | errores de consola: ['Q 320/dark: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 320/light: Failed to load resource: net::ERR_FILE_NOT_FOUND', 'Q 360/dark: Failed to load resource: net::ERR_FILE_NOT_FOUND']
+OK
