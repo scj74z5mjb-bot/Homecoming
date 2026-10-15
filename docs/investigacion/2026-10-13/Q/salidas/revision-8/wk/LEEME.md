@@ -18,3 +18,14 @@ Cada archivo es una corrida de `guiones/wk_ciclo.sh` (30 aperturas, un proceso p
 | `wk-24839f54.txt` | el arreglo 6 tal cual (sin blur, con mezcla) | 0 de 8: la corrida se cortó con el reinicio del contenedor; ver `wk-*-tras-reinicio.txt` |
 
 Las caídas llegan siempre entre 0,9 y 1,15 s de abrir (`tmp/wk_diag.py` del scratchpad: sin lazo de resize), cuando el título está entrando con `filter: blur()`. Sin las imágenes igual se cae; sin el blur, nunca.
+
+## Después del reinicio del contenedor (15 oct, 05:20–05:35 UTC)
+
+| Archivo | Qué se abrió | Caídas |
+|---|---|---|
+| `wk-97667226-tras-reinicio.txt` | la Q de la noche anterior | 6 de 30 |
+| `wk-24839f54-tras-reinicio.txt` | con los arreglos 1–6 (sin el blur del título) | **0 de 30** |
+| `wk-sinmezcla-tras-reinicio.txt` | sin mix-blend-mode (con el blur) | 6 de 30 |
+| `wk-1050-tras-reinicio.txt` | sin mezcla y capas a 1050 px (con el blur) | 9 de 30 |
+
+En total, con el blur: 16 de 60 (la Q de hoy), 12 de 60 sin mezcla, 16 de 60 a 1050 px. Sin el blur: 0 de 98 (30 + 30 + 38).
