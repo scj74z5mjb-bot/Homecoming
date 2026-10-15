@@ -294,3 +294,7 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Wilmer (23:49:57Z, chat del project; lo pasó la directora): «Dale, e igual podemos ir viendo que cosas si y que no, por ejemplo lo del respaldo nel, pero hagamos lista para ver que»
 - Queda decidido: **el respaldo no va en la beta**. Tablero lo lee como el respaldo cifrado automático (otro teléfono, 6j), que ya estaba decidido escondido y apagado (U1, 6 oct; BETA, 12 oct), aunque todavía no está hecho (va en la v7.62); así leído no ahorra versiones; la copia en archivo con recordatorio (U3) no la nombró y queda hasta que diga otra cosa. Consecuencia propuesta, sin su sí: la pregunta de pago 1 de la beta pasaría a «¿Pagarías algo por el presupuesto?».
 - Pide una lista de qué sí y qué no para llegar al 30 oct: `docs/tablero/llegar-al-30.md`. Espera su letra fila por fila.
+
+## 14 oct 2026, 6:02 p. m. CR (15 oct, 00:02Z) · El PRO se queda en la beta (chat del project)
+- Wilmer (00:02:53Z, chat del project; lo pasó la directora), sobre la fila 3 de `llegar-al-30.md`: «el pro incluye el presupuesto? es que si quiero que puedan verlo, o sea es algo que si me atrae para terminar de shippear el beta pero no sé si lo ponemos con agentes para que cada uno de ellos puedan dividirse la carga y así unir todo? eso podría ser la pomada canaria»
+- Queda decidido: **el PRO (el presupuesto) se queda en la beta**; la fila 3 no sale. Sigue BETA-PRO «Entra». Pregunta abierta: si construirlo en paralelo con varios agentes; Tablero le contesta con números en el hilo.
