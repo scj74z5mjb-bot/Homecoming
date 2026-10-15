@@ -10,6 +10,7 @@ Para pegar en el spec **solo con el sí de Wilmer** (regla 1). Imita el formato 
 - P3: **A · Solo lo que pase** (15 oct, 06:57Z = 12:57 a. m. CR): un gasto de Comida, Pasajes o Recibos sale de lo básico; solo cuenta lo que pase de lo básico (R5). Reemplaza la regla 1 de la página de S2a del 10 oct.
 - P4: **A, con un cambio** (15 oct, 07:00Z = 1:00 a. m. CR, en el hilo: «si pero que esté abajo mejor, arriba está muy atravesado»): se puede anotar a mano, como salida; la fila «Anotar a mano» va abajo, no arriba junto a «Pegar lo del banco». El lugar exacto se muestra con foto antes del código.
 - P5: **A · El día que pegás** (15 oct, 07:00Z = 1:00 a. m. CR).
+- P6: **B · Sí, restan** (15 oct, 07:01Z = 1:01 a. m. CR): las dos cajitas de quincena restan lo anotado en cada quincena. Cambia R10: ver **R10b** (propuesta de quien construye para cumplir P6 B; falta revisión y el sí de Wilmer a la cuenta).
 
 ## 1. Qué es el PRO de la beta (lo decidido)
 
@@ -190,7 +191,17 @@ Cada barra pinta lo que ya salió sobre lo planeado, entre 0 y 100 %:
 - **Lo que queda:** s1 = e1 + dA + y1 y s2 = e2 + dB + y2 + fund. q1 = a1 − s1 y q2 = a2 − s2. **Invariante: q1 + q2 = free.**
 - **La frase:** «Pasá {−q1} de la otra quincena.» sale si q1 < 0 y q2 ≥ −q1. Al revés, lo mismo. Si no alcanza en el mes, no sale («Tu mes» ya dice «No alcanza por»).
 - **Cambio frente a la P:** la P sumaba `x.amount` de `monthPayments()`. Desde la v7.59 eso es solo lo que **falta** de una deuda pagada a medias, y la plata pasaba de una quincena a la otra al pagar. Con la parte del plan, pagar no mueve las cajitas.
-- **Lo que no cambia:** las cajitas no restan lo anotado (P6). Con quincena, R7 sigue contando hasta el día de pago del mes. *Decidido por alcance:* «la quincena y la semana con su propio día de pago» quedan para después de la primera tanda (spec, «Queda para después», al día el 12 oct).
+- **Cambió por P6 B:** las cajitas sí restan lo anotado: ver R10b. *(Antes decía: las cajitas no restan lo anotado.)* Con quincena, R7 sigue contando hasta el día de pago del mes. *Decidido por alcance:* «la quincena y la semana con su propio día de pago» quedan para después de la primera tanda (spec, «Queda para después», al día el 12 oct).
+
+**R10b · Las cajitas de quincena restan lo anotado (P6 B).** *Wilmer eligió B (15 oct, 07:01Z). La cuenta de abajo es propuesta de quien construye; falta revisión independiente y su sí.*
+- **Las quincenas son del calendario:** la primera, del 1 al 15 del mes de hoy; la segunda, del 16 al último día. No dependen del día de pago (eso sigue para después de la primera tanda).
+- **Lo gastado en cada quincena,** con la misma regla de P3 A (R5), pero con lo básico de esa quincena: para k = 1, 2, con los gastos del mes de hoy cuya fecha cae en la quincena k:
+  - Bk = Σ a con `g = b`; Qk = Σ a con `g = q`.
+  - **Gk = Qk + máx(0, Bk − ek)**, con e1 y e2 de R10 (las mitades de lo básico).
+- **Cada cajita dice lo que queda de su quincena:** **qk' = qk − Gk** (qk de R10). Las dos cajitas usan la misma regla: la quincena que ya pasó muestra cómo terminó; la que viene, lo que queda. Como un gasto pegado lleva la fecha de hoy (P5 A), la quincena que viene no tiene gastos hasta que llega.
+- **Negativo:** si qk' < 0, la cajita lo dice como hoy dice un negativo de R10, sin rojo (9b). La frase «Pasá {x} de la otra quincena.» de R10 se calcula con q1' y q2'.
+- **Lo que deja de cuadrar (dicho para que Wilmer lo sepa):** q1' + q2' = free − (G1 + G2). Eso es igual a «Te queda hoy» de R7 **solo** si el período del día de pago es el mes del calendario (te pagan el último día o el 1). Con otro día de pago, R7 cuenta lo gastado desde el último pago y R10b desde el 1 del mes: los dos números pueden ser distintos en la misma pantalla. Opciones para la tanda única: dejarlo, o que con quincena R7 también cuente desde el 1.
+- **Pruebas:** el modelo aparte calcula G1, G2, q1' y q2' con gastos al azar en los dos lados del 15 y del 16, con lo básico pasado y sin pasar, y comprueba q1' + q2' = free − G1 − G2 en todos los casos.
 
 **R11 · Quitar o cambiar un gasto.** *Propuesta, falta el sí de Wilmer (es como la Q).*
 - «Quitar» pregunta antes («¿Quitar este gasto de {amount}?») y no tiene Deshacer. La D15 de 6k (deshacer al quitar una fila del presupuesto) sigue abierta; vale aquí por analogía.
