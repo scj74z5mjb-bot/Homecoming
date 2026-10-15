@@ -163,3 +163,260 @@ Resultado: el 16 trae 7 puntos; los dos llenan 89–90 % (antes 93–94 %); el s
 
 ### Revisión independiente de los cuatro listos (15 oct, 19:01Z, revisor-entrega, opus, esfuerzo alto)
 Se pueden entregar. Confirmó: RGB idéntico a la fuente y solo baja el alfa; el canto gris lo dibujó el modelo (ya era gris en el original verde, unos 6 px), también en 09 y 13; ortografía bien en los cuatro; 0 verde, 1 sola pieza, esquinas transparentes, márgenes de 113 a 328 px; el script los acepta y falla con un sticker corrido (control negativo). Avisos: el sol del 15 trae 5 rayos (pedí 3); a 80 px el 15 y el 16 se distinguen sobre todo por el texto; los 8 existentes sí traen un oscurecido abajo a la derecha (sombreado del set), el 15 queda más plano; el filtro es cuadrado y en las diagonales come ~8,5 px (no se nota a 960 px); la sombra del doblez del 09 queda más difusa. Antes de integrar, el spec y `arte/prompts/stickers-astra.md` (líneas 50–54) tienen que cambiar el reloj de arena por el gallo (regla 1), y falta decidir 17 a 21.
+
+
+## Los 14 que faltaban (Wilmer, 20:10:57Z: «Si, a todos los stickers que te sean posibles»; libro STK-VB)
+Corridas del 15 oct ~20:15Z, 5 créditos cada una (70; quedan 1.217). Adjuntos: los mismos 10 de siempre más, como imagen 11 (y 12): el 09 listo (10–12), el 13 listo (14, 22, 24–26), los verdes de 15b y 16b (17–21), `house-day.png` (23). Decisiones mías: 17–21 llevan el gallo con lunas (1, 2, 3, 6 y 12: una luna por mes); el 24 «MADRUGADOR» deja el gallo y lleva un chorreador; la hoja del tamal (26) va en índigo porque la paleta no tiene verde y el fondo de recorte es verde. Grupo de ahorro con la forma del 09 (no la píldora del prompt viejo).
+Archivos: verdes en `/mnt/project-files/diseno/weave-15oct/verde-14/`, listos (recortados y sin canto) en `listos/`, hoja de los 26 en `listos/hoja-26.jpg`. `integrar_stickers.py --revisar` acepta los 26 sobre copia.
+
+### 10 (corrida 26c2dd96-3d41-4ed9-9851-4aa3d1295b16, 2026-10-15T20:14:21.918Z)
+Adjuntos extra: ahwghsmwizlwwfe125m1.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 10" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our sticker No. 09, the first of this savings group: copy its exact shape, its light blue colour and its lettering.
+
+THIS STICKER, No. 10:
+- Shape: the same hand-drawn rounded scalloped badge as Image 11 (a circle with eight soft, wide bumps around its edge), nearly as tall as it is wide.
+- Sticker colour: light blue #DBE5F1. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "1 MES".
+- Object in the middle: one plump square cushion in peach #F8DCC8 with a single indigo #304DB5 stripe across it and one round button sewn in the middle, seen from the front, soft and full, resting on nothing.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 10".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 11 (corrida b74c5bea-ba00-4e5b-978f-2f74f2205cc0, 2026-10-15T20:14:36.023Z)
+Adjuntos extra: ahwghsmwizlwwfe125m1.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 11" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our sticker No. 09, the first of this savings group: copy its exact shape, its light blue colour and its lettering.
+
+THIS STICKER, No. 11:
+- Shape: the same hand-drawn rounded scalloped badge as Image 11 (a circle with eight soft, wide bumps around its edge), nearly as tall as it is wide.
+- Sticker colour: light blue #DBE5F1. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "2 MESES".
+- Object in the middle: two plump square cushions stacked one on top of the other, the bottom one indigo #304DB5 and the top one peach #F8DCC8, each with one round button sewn in the middle, seen from the front, soft and full.
+- Wear: "crease": one or two faint creases across the sticker, the vinyl otherwise intact, no peeled corner.
+- Bottom: "homecoming" and below it "No. 11".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 12 (corrida f63fdaaa-8d0d-4ac8-b303-b371f9866d01, 2026-10-15T20:14:51.223Z)
+Adjuntos extra: ahwghsmwizlwwfe125m1.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 12" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our sticker No. 09, the first of this savings group: copy its exact shape, its light blue colour, its lettering and its peeled corner.
+
+THIS STICKER, No. 12:
+- Shape: the same hand-drawn rounded scalloped badge as Image 11 (a circle with eight soft, wide bumps around its edge), nearly as tall as it is wide.
+- Sticker colour: light blue #DBE5F1. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "3 MESES".
+- Object in the middle: three plump square cushions stacked one on top of the other, from bottom to top indigo #304DB5, apricot #F2A97E and peach #F8DCC8, each with one round button sewn in the middle, seen from the front, the stack steady, soft and full.
+- Wear: "lifted": the bottom-right corner of the sticker is slightly peeled up, showing the white paper backing, with a small soft shadow under the fold, like the peeled corner of Image 11.
+- Bottom: "homecoming" and below it "No. 12".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green except the tiny one under the peeled corner, and no green inside the sticker.
+```
+
+### 14 (corrida dc052300-83a8-468a-a99d-52da74c9c18c, 2026-10-15T20:15:06.427Z)
+Adjuntos extra: orq0rhlebpcxtewkhouv.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 14" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our sticker No. 13, the first of this extra-payment group: copy its exact shape, its indigo colour, its lettering and its parachute.
+
+THIS STICKER, No. 14:
+- Shape: the same hand-drawn soft blob as Image 11 (an organic rounded shape with gentle bulges, like a pebble), nearly as tall as it is wide.
+- Sticker colour: indigo #304DB5. Text colour: off-white #F6F1E7.
+- Text at the top, on one line, spelled exactly with no extra characters: "5 EXTRAS".
+- Object in the middle: five plain apricot #F2A97E coins floating gently down, each under its own small round parachute like the one in Image 11, canopies in off-white #F6F1E7 and light blue #DBE5F1 alternating panels, thin ink strings, the five at slightly different heights in a loose group. The coins are plain discs with a simple rim, no symbols, no numbers, no letters on them.
+- Wear: "crease": one or two faint creases across the sticker, the vinyl otherwise intact, no peeled corner.
+- Bottom: "homecoming" and below it "No. 14", both off-white.
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 17 (corrida a79fe003-564b-4780-8736-d1fbc9d863ad, 2026-10-15T20:15:29.760Z)
+Adjuntos extra: tsenugrszlx3inkeypg5.png, hh2cp7gmwnp1xd7ukqtx.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 17" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Images 11 and 12 are our stickers No. 15 and No. 16 of this hours group (ignore their green background): copy their exact sunburst shape, apricot colour, lettering and the very same rooster, same pose, same colours, same light blue post.
+
+THIS STICKER, No. 17:
+- Shape: the same hand-drawn rounded sunburst badge as Images 11 and 12 (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "1 MES".
+- Object in the middle: the same rooster as Images 11 and 12, standing in profile on its short light blue #DBE5F1 fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak, over a simple indigo hill line. Beside its head, one round full moon in off-white #F6F1E7 with two small light blue craters: one moon for one month.
+- Wear: "crease": one or two faint creases across the sticker, the vinyl otherwise intact, no peeled corner.
+- Bottom: "homecoming" and below it "No. 17".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 18 (corrida 1e9a96e5-931b-4e4f-947f-a9610f6ea0d9, 2026-10-15T20:15:45.616Z)
+Adjuntos extra: tsenugrszlx3inkeypg5.png, hh2cp7gmwnp1xd7ukqtx.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 18" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Images 11 and 12 are our stickers No. 15 and No. 16 of this hours group (ignore their green background): copy their exact sunburst shape, apricot colour, lettering and the very same rooster, same pose, same colours, same light blue post.
+
+THIS STICKER, No. 18:
+- Shape: the same hand-drawn rounded sunburst badge as Images 11 and 12 (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "2 MESES".
+- Object in the middle: the same rooster as Images 11 and 12, standing in profile on its short light blue #DBE5F1 fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak, over a simple indigo hill line. Beside its head, exactly two round full moons side by side in off-white #F6F1E7, each with two small light blue craters: two moons for two months.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 18".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 19 (corrida 9626ff2b-565f-4602-8663-d3d69eed4f6e, 2026-10-15T20:16:01.610Z)
+Adjuntos extra: tsenugrszlx3inkeypg5.png, hh2cp7gmwnp1xd7ukqtx.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 19" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Images 11 and 12 are our stickers No. 15 and No. 16 of this hours group (ignore their green background): copy their exact sunburst shape, apricot colour, lettering and the very same rooster, same pose, same colours, same light blue post.
+
+THIS STICKER, No. 19:
+- Shape: the same hand-drawn rounded sunburst badge as Images 11 and 12 (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters: "3 MESES".
+- Object in the middle: the same rooster as Images 11 and 12, standing in profile on its short light blue #DBE5F1 fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak, over a simple indigo hill line. Beside its head, exactly three round full moons in a short row in off-white #F6F1E7, each with two small light blue craters: three moons for three months.
+- Wear: "crease": one or two faint creases across the sticker, the vinyl otherwise intact, no peeled corner.
+- Bottom: "homecoming" and below it "No. 19".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 20 (corrida 3a03f0a2-9b84-4893-a927-087f8d071ead, 2026-10-15T20:16:17.608Z)
+Adjuntos extra: tsenugrszlx3inkeypg5.png, hh2cp7gmwnp1xd7ukqtx.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 20" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Images 11 and 12 are our stickers No. 15 and No. 16 of this hours group (ignore their green background): copy their exact sunburst shape, apricot colour, lettering and the very same rooster, same pose, same colours, same light blue post.
+
+THIS STICKER, No. 20:
+- Shape: the same hand-drawn rounded sunburst badge as Images 11 and 12 (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters and with the tilde on the Ñ: "MEDIO AÑO".
+- Object in the middle: the same rooster as Images 11 and 12, standing in profile on its short light blue #DBE5F1 fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak, over a simple indigo hill line. Above it, a gentle arc of exactly six small round full moons in off-white #F6F1E7: six moons for half a year.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 20".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 21 (corrida ac5d5636-9b32-4aea-a0b6-0bb86bdffb0c, 2026-10-15T20:16:33.396Z)
+Adjuntos extra: tsenugrszlx3inkeypg5.png, hh2cp7gmwnp1xd7ukqtx.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 21" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Images 11 and 12 are our stickers No. 15 and No. 16 of this hours group (ignore their green background): copy their apricot colour, lettering and the very same rooster, same pose, same colours, same light blue post.
+
+THIS STICKER, No. 21, the last and biggest of the hours group:
+- Shape: a big hand-drawn star with five wide, soft, rounded points, as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters and with the tilde on the Ñ: "UN AÑO".
+- Object in the middle: the same rooster as Images 11 and 12, standing in profile on its short light blue #DBE5F1 fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak, over a simple indigo hill line. Above it, a gentle arc of exactly twelve tiny round full moons in off-white #F6F1E7: twelve moons for a whole year.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 21".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 22 (corrida d1a40a38-244f-448d-af71-4d86c6e7c04d, 2026-10-15T20:16:55.404Z)
+Adjuntos extra: orq0rhlebpcxtewkhouv.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 22" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our sticker No. 13: copy its soft blob shape, its indigo colour and its off-white lettering, but not its parachute.
+
+THIS STICKER, No. 22:
+- Shape: a hand-drawn soft blob like Image 11 (an organic rounded shape with gentle bulges, like a pebble), nearly as tall as it is wide.
+- Sticker colour: indigo #304DB5. Text colour: off-white #F6F1E7.
+- Text at the top, in two short lines, spelled exactly with no extra characters: "UNA" on the first line and "MENOS" on the second line.
+- Object in the middle: one big broken chain link: a thick oval chain link in apricot #F2A97E, cracked open on one side, the two ends pulled slightly apart, with three short off-white burst lines at the break.
+- Wear: "lifted": the bottom-right corner of the sticker is slightly peeled up, showing the white paper backing, with a small soft shadow under the fold, like the peeled corner of sticker No. 06 (Image 6).
+- Bottom: "homecoming" and below it "No. 22", both off-white.
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green except the tiny one under the peeled corner, and no green inside the sticker.
+```
+
+### 23 (corrida 1aa70f75-a05b-4ae5-aa67-a72f9801ca4c, 2026-10-15T20:17:10.253Z)
+Adjuntos extra: ry4fbqejyxoqad5q8nl0.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 23" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our Costa Rican house: draw that same house, simplified to fit the sticker.
+
+THIS STICKER, No. 23, the big one for paying off every debt:
+- Shape: a big hand-drawn star with five wide, soft, rounded points, as tall as it is wide.
+- Sticker colour: indigo #304DB5. Text colour: off-white #F6F1E7.
+- Text at the top, on one line, spelled exactly with no extra characters: "EN CASA".
+- Object in the middle: the Costa Rican house from Image 11, seen from the front, same roof, porch and colours, with its front door closed and one window lit warm apricot #F2A97E from inside, as if someone just got home.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 23", both off-white.
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols, no letters or graffiti on the house.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 24 (corrida f8e81afb-7ebe-4344-a36e-49510e56878f, 2026-10-15T20:17:26.052Z)
+Adjuntos extra: orq0rhlebpcxtewkhouv.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 24" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our sticker No. 13: copy its soft blob shape and lettering, in the colours given below.
+
+THIS STICKER, No. 24, a surprise sticker for paying early in the month:
+- Shape: a hand-drawn soft blob like Image 11 (an organic rounded shape with gentle bulges, like a pebble), nearly as tall as it is wide.
+- Sticker colour: dark ink #252B3A. Text colour: off-white #F6F1E7.
+- Text at the top, on one line, spelled exactly with no extra characters: "MADRUGADOR".
+- Object in the middle: a Costa Rican chorreador, the traditional coffee maker: a small wooden stand in apricot #F2A97E holding a cloth coffee filter bag in off-white, with a thin stream of coffee dripping into a peach #F8DCC8 enamel cup below, and three soft off-white curls of steam rising. Outlines in off-white #F6F1E7 where the object meets the dark sticker.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 24", both off-white.
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No rooster, no other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 25 (corrida 4320e65f-40cb-4224-8aab-4cd92ec3f2f5, 2026-10-15T20:17:41.955Z)
+Adjuntos extra: orq0rhlebpcxtewkhouv.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 25" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our sticker No. 13: copy its soft blob shape and lettering, in the colours given below.
+
+THIS STICKER, No. 25, a surprise sticker for two payments on the same day:
+- Shape: a hand-drawn soft blob like Image 11 (an organic rounded shape with gentle bulges, like a pebble), nearly as tall as it is wide.
+- Sticker colour: dark ink #252B3A. Text colour: off-white #F6F1E7.
+- Text at the top, in two short lines, spelled exactly with no extra characters: "DOS" on the first line and "DE UNO" on the second line.
+- Object in the middle: two plain paper pay envelopes, one on top of the other and slightly offset, the back one peach #F8DCC8 and the front one off-white #F6F1E7 with its flap open and one plain apricot #F2A97E coin peeking out. No writing, no stamps, no symbols on the envelopes; the coin is a plain disc with a simple rim. Outlines in off-white #F6F1E7 where the object meets the dark sticker.
+- Wear: "crease": one or two faint creases across the sticker, the vinyl otherwise intact, no peeled corner.
+- Bottom: "homecoming" and below it "No. 25", both off-white.
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+
+### 26 (corrida 24a5cf79-5423-4347-bbcc-9d50a802396e, 2026-10-15T20:17:58.490Z)
+Adjuntos extra: orq0rhlebpcxtewkhouv.png
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 26" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Image 11 is our sticker No. 13: copy its soft blob shape and lettering, in the colours given below.
+
+THIS STICKER, No. 26, a surprise sticker for a payment in December:
+- Shape: a hand-drawn soft blob like Image 11 (an organic rounded shape with gentle bulges, like a pebble), nearly as tall as it is wide.
+- Sticker colour: dark ink #252B3A. Text colour: off-white #F6F1E7.
+- Text at the top, on one line, spelled exactly with no extra characters: "DICIEMBRE".
+- Object in the middle: a Costa Rican Christmas tamal: a neat rectangular parcel wrapped in a banana leaf drawn in indigo #304DB5 with light blue #DBE5F1 leaf veins, tied with a peach #F8DCC8 string in a cross with a small bow on top. Outlines in off-white #F6F1E7 where the object meets the dark sticker.
+- Wear: "lifted": the bottom-right corner of the sticker is slightly peeled up, showing the white paper backing, with a small soft shadow under the fold, like the peeled corner of sticker No. 06 (Image 6).
+- Bottom: "homecoming" and below it "No. 26", both off-white.
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No green leaf: the leaf is indigo. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green except the tiny one under the peeled corner, and no green inside the sticker.
+```
