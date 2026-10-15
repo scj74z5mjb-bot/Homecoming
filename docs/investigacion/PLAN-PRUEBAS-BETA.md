@@ -387,7 +387,7 @@ Van al final para no hacerla pensar en la quincena antes del paso 2.
 
 Decisión de Wilmer en el chat Tablero (14 oct, 3:42 p. m. CR, «si dale»; aviso T054). Van al final de la prueba, después del bloque 6. Leelas tal cual. No se pregunta con qué pagarían. No se busca pasarela: en la app nativa cobra la tienda. En la beta no se cobra nada.
 
-1. «¿Pagarías algo por el presupuesto y el respaldo?» Sí / No / Depende de cuánto.
+1. «¿Pagarías algo por el presupuesto?» (Wilmer, 14 oct, 6:21 p. m. CR, T060: sin «y el respaldo», que no va en la beta) Sí / No / Depende de cuánto.
 2. «¿Cuánto al año te parecería justo?» ₡5.000 / ₡10.000 / ₡15.000 / ₡20.000 / Más.
 3. «¿Cómo preferís pagar?» Una vez al año / Una cuota al mes / Una sola vez para siempre.
 
