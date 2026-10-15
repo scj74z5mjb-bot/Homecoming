@@ -336,7 +336,7 @@ async def main():
       ('prestamo_cero',"[{id:'l0',name:'Préstamo',type:'loan',balance:0,apr:18,min:30000,due:2,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:20000,apr:36,min:20600,due:22,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}]",
        "[{id:'p0',debt:'l0',date:'2026-10-02',total:30000,interest:400,ins:0}]",40600,'octubre',['Tarjeta queda en cero en octubre de 2026','Terminás oct. 2026 en 1 mes']),
       ('control_con_saldo',"[{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:5,ins:0}]",
-       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Tele queda en cero en noviembre de 2026','Terminás nov. 2026 en 2 meses'])]:   # v7.61 (spec cierre de v7.60, punto 6 y F2): la base es el 1.º del mes (Tele debía ₡40,000: octubre y noviembre) y N cuenta este mes: «en 2 meses», no «en 1 mes»
+       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Lentes queda en cero en octubre de 2026','Terminás nov. 2026 en 2 meses'])]:   # v7.61 (spec cierre de v7.60, punto 6 y F2): la base es el 1.º del mes (Tele debía ₡40,000: octubre y noviembre) y N cuenta este mes: «en 2 meses», no «en 1 mes»
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       r={}
@@ -354,7 +354,8 @@ async def main():
       # cierre de v7.60 (D1, 8 oct): con solo compras a cuotas y DOS que quedan en cero el mismo mes, ninguna es «la primera»: «{name} queda en cero en…» no sale (solo «Terminás todo…»).
       # Con una sola viva (cuotas_cero_una) se queda; el empate se mira en el motor, no en el orden en que aparecen
       # v7.60.2: «Terminás {mes} en N meses» (la cajita de arriba) sale siempre; «{name} queda en cero…» (la cajita final) no sale con una sola deuda con saldo (cuotas_cero_una) ni con el empate
-      empate=caso in ('cuotas_cero','tarjeta_cero','control_con_saldo'); esp=[x for x in esp5 if not empate or x.startswith('Terminás ')]
+      empate=caso in ('cuotas_cero','tarjeta_cero');   # v7.61 (spec F2, aclaración del 15 oct): la cajita sale del plan desde la base del mes, el mismo de «Terminás nov. 2026»; ahí control_con_saldo no empata: Lentes termina en octubre y Tele (₡40,000 el 1.º) en noviembre
+      esp=[x for x in esp5 if not empate or x.startswith('Terminás ')]
       assert all(any(x in s for s in r['paso5']) for x in esp) and (len(esp)>1 or empate or not any('queda en cero' in s for s in r['paso5'])), r
       assert not empate or not any('queda en cero' in s for s in r['paso5']), r
       assert any(s.startswith('Terminás ') and ({'octubre':'oct.','noviembre':'nov.'}[mes]+' 2026 en '+('2 meses' if caso=='control_con_saldo' else '1 mes')) in s for s in r['paso5']), r   # v7.61 (F2): el control cuenta este mes (octubre y noviembre = 2 meses); en los otros cuatro todo termina este mes: 1 mes   # v7.60.2 · «Terminás todo» dice el mes de la última deuda con saldo (octubre, o noviembre si su pago de este mes ya está anotado)

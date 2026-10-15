@@ -254,7 +254,8 @@ RX_PASAN = {'es': r'\bpasan? a\b', 'en': r'\bmoves? to\b'}   # v7.60.2 · «{min
 # D1/C: lo que SÍ queda con una tarjeta o un préstamo con saldo (Deudas)
 UNICA = {'es': 'Primero {n}, la única que cobra intereses.', 'en': 'First {n}, the only one that charges interest.'}
 CERO = {'es': 'Primero Prestamo. Ninguna cobra intereses.', 'en': 'First Prestamo. None charge interest.'}   # D2 (cambia C de v7.59)
-ORDER_JS = "()=>{const e=document.getElementById('planOrder');return e&&e.offsetParent!==null?e.innerText.replace(/\\s+/g,' ').trim():null}"
+# v7.61 (d1-06): con solo compras a cuotas la misma línea lleva id planEnd (el recorrido no ilumina «A cuál le toca primero» sobre ella); se lee cualquiera de las dos
+ORDER_JS = "()=>{const e=document.getElementById('planOrder')||document.getElementById('planEnd');return e&&e.offsetParent!==null?e.innerText.replace(/\\s+/g,' ').trim():null}"
 VISIBLES_ORDEN_JS = "()=>[...document.querySelectorAll('#planCard [data-action=method-info],#planCard [data-action=method]')].filter(b=>b.offsetParent!==null).length"
 STARTS_JS = "()=>{const e=document.querySelector('.wiz .wz-starts');return e&&e.offsetParent!==null?e.innerText.replace(/\\s+/g,' ').trim():null}"
 
