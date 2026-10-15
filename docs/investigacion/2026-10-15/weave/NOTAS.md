@@ -68,3 +68,7 @@ Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #
 
 FORMAT: square image, one sticker centred, filling about 80% of the image, with clear empty space on all four sides, never cropped. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
 ```
+
+## Revisión independiente (15 oct, tarde) y arreglo del recorte
+Revisor `revisor-entrega` (esfuerzo alto). Hallazgo 1: el recorte dejaba un anillo verde menta opaco (borde con verde > 20: 4461 px en el 09, 2931 en el 13, 3096 en la ventana) y la medida del propio script no lo podía ver. `recortar_verde.py` nuevo: quita el verde a todos los píxeles, alfa de 20 a 160 y borra islas sueltas. Con las medidas del revisor (`chk_verde.py`, `chk_islas.py`): 0 verde en el borde y 0 islas en las tres (la ventana tenía 133 islas). El primer intento del arreglo dejó todo transparente y `chk_verde` lo daba por bueno; `chk_islas` falló y ahora el script se detiene si queda más del 70 % transparente. `integrar_stickers.py --revisar` sobre copias: 09 y 13 pasan.
+Notas que quedan para Wilmer: la luna 23 % más grande que el sol y casi entera sobre las montañas, 8 o más estrellas, imagen 2400×1792 (pedido 1448×1086); luces de noche con halos difuminados, barrotes que pasan de casi negros a café rojizo y alambre de navaja redibujado; el 13 queda angosto (69 % × 86 %). El prompt de la ventana se mandó en inglés (la hoja decía español).
