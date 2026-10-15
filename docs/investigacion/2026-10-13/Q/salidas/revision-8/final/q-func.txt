@@ -1,0 +1,95 @@
+OK    pf1c-fila-solo-en-tu-plata
+OK    q4-pro-una-sola-vez-en-la-fila
+OK    pf1c-ajustes-sin-fila
+OK    pf1c-flechita-347-a-390
+OK    sello-etiqueta-en-la-fila-44
+OK    pro-prendido-la-fila-sin-etiqueta
+OK    sello-etiqueta-en-la-hoja-72
+OK    sello-etiqueta-se-lee-en-pixeles
+OK    sello-etiqueta-de-la-hoja-se-lee-en-pixeles
+OK    q4-pro-de-la-derecha-tampoco-por-css
+OK    sello-solo-dos-lugares-y-un-solo-codigo
+OK    pf1c-hoja-botones-misma-altura-320
+OK    pf1c-hoja-dos-botones-iguales
+OK    pf1c-activar-lo-prende-sin-cobrar-y-apagar
+OK    pf1c-ahora-no
+OK    pf1c-puerta-11b-abre-la-misma-hoja
+OK    pf1c-la-o-sin-nada
+OK    pf2-sin-gasto-de-hoy
+OK    src-pegado
+OK    src-ejemplo
+OK    src-ejemplo-no-se-ve
+OK    src-sobrevive-al-respaldo
+OK    src-no-sale-en-el-respaldo-cifrado
+OK    src-no-sobrevive-a-borrar-todo-ni-a-otro-ejemplo
+OK    pf2a-cuenta-de-una
+OK    pf2a-comercio-nuevo-sin-grupo-cuenta
+OK    pf2a-tocar-grupo-y-volver-a-tocar
+OK    pf2a-quitar-pregunta
+OK    pf2a-escapa-el-comercio
+OK    pf2a-escapa-el-comercio-en-la-hoja-del-gasto
+OK    pf2b-una-linea-dentro-de-tu-mes
+OK    quincena-dos-cajitas-dentro-de-tu-mes
+OK    quincena-tocar-cualquiera-abre-el-mismo-detalle
+OK    quincena-variante-fila-con-q-fila
+OK    quincena-sin-rojo
+OK    pf4b-tu-mes-lleva-lo-del-pro
+OK    consejo-sale-de-tu-plata-con-el-pro
+OK    consejo-tu-plata-sin-pro-sin-consejo
+OK    por-dia-hoja-sin-la-frase-de-arriba
+OK    consejo-al-final-de-hoy
+OK    consejo-despues-de-pagar-uno-solo
+OK    consejo-no-empuja-el-pago-ni-ya-pague
+OK    pf6-las-cajitas-se-llenan-solas
+OK    pf6-frase-a-la-vista-solo-si-no-alcanza
+OK    pf6-frase-en-ingles
+OK    comas-yp3-y-pro
+OK    comas-poliza-yp3
+OK    h1-ingles-px_ob_h3note
+OK    h1-hoja-a-y-quincena-del-pro
+OK    h1-sin-pro-la-hoja-no-trae-la-quincena
+OK    nombre-no-sale-en-hoy
+OK    nombre-en-la-bienvenida-con-el-texto-original
+OK    bienvenida-barrio-capas-y-composicion
+      cámara: cuánto se puede deslizar (px; 0 = mide el ancho de la pantalla y queda quieta): light 390×844: 66 · light 375×667: 38 · dark 390×844: 66 · dark 375×667: 38
+OK    bienvenida-barrio-camara-perro-estrellas-y-reducir-movimiento
+      cámara en pantallas chicas (ancho, alto, barra: modo, Ken Burns, s por vuelta, px en los primeros 10 s, px en la mejor ventana de 10 s, ancho de la cámara, pantalla; reducir: px en 3 s): (390, 844, 'barra'): {'modo': 'bzKB', 'kb': True, 'vuelta_s': 40.0, 'primeros_10s': 19.7, 'ventana_10s': 27.7, 'ancho': 429, 'pantalla': 390} · (375, 667, '-'): {'modo': 'bzKB', 'kb': True, 'vuelta_s': 40.0, 'primeros_10s': 18.9, 'ventana_10s': 26.6, 'ancho': 412, 'pantalla': 375} · (320, 568, '-'): {'modo': 'bzKB', 'kb': True, 'vuelta_s': 40.0, 'primeros_10s': 16.1, 'ventana_10s': 22.7, 'ancho': 352, 'pantalla': 320} · (360, 740, '-'): {'modo': 'bzKB', 'kb': True, 'vuelta_s': 40.0, 'primeros_10s': 18.1, 'ventana_10s': 25.6, 'ancho': 396, 'pantalla': 360} · (390, 844, '-'): {'modo': 'bzDeriva', 'kb': False, 'vuelta_s': 140.0, 'primeros_10s': 2.7, 'ventana_10s': 5.8, 'ancho': 456, 'pantalla': 390} · (375, 667, 'reducir'): 0 · (390, 844, 'reducir'): 0.0
+OK    bienvenida-barrio-camara-ken-burns-en-pantallas-chicas
+      filtros animados en la bienvenida: {"('light', 390, 844)": {"filtros": [], "h1": "none"}, "('dark', 320, 568)": {"filtros": [], "h1": "none"}}
+OK    bienvenida-barrio-sin-filtro-animado
+      «Empezar» (borde de abajo al abrir, sin bajar; pantalla): es light 390×844: 687 · es light 360×740: 583 · es light 375×667: 528 · es light 390×664: 528 · es light 320×568: 524 · en light 390×844: 687 · en light 360×740: 583 · en light 375×667: 528 · en light 390×664: 528 · en light 320×568: 524
+OK    bienvenida-barrio-botones-dentro-y-tocables
+      «Empezar» a la vista (escena px, ¿la calle hace scroll?, borde de abajo de «Empezar»): es - 390×844: (340, False, 687) · es - 375×667: (180, True, 528) · es - 390×664: (180, True, 528) · es - 360×740: (236, False, 583) · es - 320×568: (180, True, 524) · es barra 390×844: (288, False, 687) · es barra 375×667: (180, True, 580) · es barra 390×664: (180, True, 580) · es barra 360×740: (184, False, 583) · es barra 320×568: (180, True, 524) · en - 390×844: (340, False, 687) · en - 375×667: (180, True, 528) · en - 390×664: (180, True, 528) · en - 360×740: (184, False, 583) · en - 320×568: (180, True, 524) · en barra 390×844: (288, False, 687) · en barra 375×667: (180, True, 580) · en barra 390×664: (180, True, 580) · en barra 360×740: (180, True, 631) · en barra 320×568: (180, True, 524)
+OK    bienvenida-barrio-empezar-a-la-vista-sin-scroll
+OK    bienvenida-barrio-tema-recargar-borrar-y-salir
+      cuadros de la entrada (cuántos, de más de 50 ms, el más largo en ms, cuándo arrancó desde que se abrió la página en ms; la escena de día llega a los 0,8 s): ('light', 390, 844): (96, 0, 17, 1142) · ('dark', 390, 844): (96, 0, 17, 1139) · ('light', 320, 568): (96, 0, 17, 1125) · ('dark', 360, 740): (96, 0, 17, 1132)
+OK    bienvenida-barrio-entrada
+      con las capas atrasadas (s, tema, tamaño: ms desde que se arma la bienvenida hasta el título entero, «Empezar» entero, la escena lista y entera; nav = ms desde que abrió la página): (1.5, 'light', 390, 844): {'nav': 350, 'titulo': 616, 'empezar': 1117, 'escena_lista': 3016, 'escena_entera': 3467} · (1.5, 'dark', 375, 667): {'nav': 338, 'titulo': 630, 'empezar': 1130, 'escena_lista': 3030, 'escena_entera': 3480} · (3.0, 'light', 390, 844): {'nav': 385, 'titulo': 584, 'empezar': 1084, 'escena_lista': 3984, 'escena_entera': 4384} · (3.0, 'dark', 375, 667): {'nav': 316, 'titulo': 600, 'empezar': 1100, 'escena_lista': 4000, 'escena_entera': 4400}
+OK    bienvenida-barrio-texto-no-espera-a-la-escena
+OK    bienvenida-barrio-reducir-movimiento-todo-visible-en-el-primer-cuadro
+OK    bienvenida-barrio-entrada-no-se-repite-y-borrar-todo-la-repite
+      cuadros en 3 s de cámara (tema, pantalla: cuántos, de más de 50 ms, el más largo en ms): ('light', '390x844'): (188, 0, 17) · ('light', '320x568'): (189, 0, 17) · ('dark', '390x844'): (188, 0, 23) · ('dark', '320x568'): (188, 0, 19)
+OK    bienvenida-barrio-solo-transform-y-cuadros
+      contraste en píxeles (letra contra el fondo real): light 390 .eyebrow: 5.1 · light 390 h1: 10.32 · light 390 .lead: 10.32 · light 390 .onb-promise: 10.32 · light 390 .onb-priv: 10.32 · light 390 [data-action=onb-next]: 6.54 · light 390 [data-action=onb-demo]: 5.78 · light 320 .eyebrow: 5.1 · light 320 h1: 10.32 · light 320 .lead: 10.32 · light 320 .onb-promise: 10.32 · light 320 .onb-priv: 10.32 · light 320 [data-action=onb-next]: 6.54 · light 320 [data-action=onb-demo]: 5.78 · dark 390 .eyebrow: 7.12 · dark 390 h1: 9.55 · dark 390 .lead: 9.55 · dark 390 .onb-promise: 9.55 · dark 390 .onb-priv: 9.55 · dark 390 [data-action=onb-next]: 8.17 · dark 390 [data-action=onb-demo]: 6.16 · dark 320 .eyebrow: 7.12 · dark 320 h1: 9.55 · dark 320 .lead: 9.55 · dark 320 .onb-promise: 9.55 · dark 320 .onb-priv: 9.55 · dark 320 [data-action=onb-next]: 8.17 · dark 320 [data-action=onb-demo]: 6.16
+OK    bienvenida-barrio-textos-claros-en-pixeles
+      «Ver con datos de ejemplo» (letra contra lo de atrás en píxeles, relleno contra la calle, subrayado): light 390: (5.78, 1.08, 'underline') · light 320: (5.78, 1.08, 'underline') · dark 390: (6.16, 1.04, 'underline') · dark 320: (6.16, 1.04, 'underline')
+OK    bienvenida-barrio-ver-con-datos-de-ejemplo-se-ve-tocable
+OK    recorrido-de-hoy-y-de-tu-plata-siguen-andando
+OK    diccionario-paridad-es-en
+OK    codigo-sin-lookbehind-webp-colores-ni-tokens-nuevos
+      franja (arriba, abajo, alto; arriba del botón tocado): es light 390 hoy: 8–92 (84 px; botón 430) · es light 390 lista: 8–92 (84 px; botón 375) · es light 390 extra: 8–92 (84 px; botón 400) · es light 360 hoy: 8–92 (84 px; botón 417) · es light 360 lista: 8–92 (84 px; botón 312) · es light 360 extra: 8–92 (84 px; botón 348) · es light 320 hoy: 8–111 (103 px; botón 400) · es light 320 lista: 8–122 (114 px; botón 218) · es light 320 extra: 8–92 (84 px; botón 262) · alto por ancho (mín–máx, todas las combinaciones): 390: 84–84 px · 360: 84–84 px · 320: 84–114 px
+OK    franja-del-pago-arriba-sin-tapar-el-boton-y-sin-cortes
+OK    franja-del-pago-deshacer-igual-que-el-de-progreso
+      franja: se fue sola a los 3999 ms · entrada (ty mínimo, quieta a los ms, pop mín, pop máx, cuadros) (-100, 259, 0.6, 1.08, 30) · al irse sube hasta -100 px · reducir movimiento: (54, 0) (cuadros, con transform)
+OK    franja-del-pago-dura-4-s-se-cierra-y-reducir-movimiento
+      logro con la franja (logro, la franja se fue a los ms, el logro salió a los ms): es extra: ('Logro nuevo: Primer pago extra', 4250, 4652) · es lista: ('Logro nuevo: Dos de un solo', 4251, 4651) · en extra: ('New achievement: First extra payment', 4250, 4652) · en lista: ('New achievement: Two in one go', 4250, 4650)
+OK    franja-del-pago-logro-espera-y-sale-abajo
+      Deshacer desde la franja (idioma, pago, ms hasta «Sí»: avisos de abajo después): ('es', 'extra', 150): ['Último pago deshecho.'] · ('es', 'extra', 900): ['Último pago deshecho.'] · ('es', 'lista', 150): ['Último pago deshecho.'] · ('es', 'lista', 900): ['Último pago deshecho.'] · ('en', 'extra', 150): ['Last payment undone.'] · ('en', 'extra', 900): ['Last payment undone.'] · ('en', 'lista', 150): ['Last payment undone.'] · ('en', 'lista', 900): ['Last payment undone.']
+OK    franja-deshacer-no-trae-el-logro-del-pago-deshecho
+      franja y hoja (ancho, alto, hoja: franja antes, franja con la hoja, qué hay donde estaba la franja, hoja abierta): (320, 568, 'pay'): (True, False, 'shade', True) · (320, 568, 'extra'): (True, False, 'shade', True) · (390, 844, 'pay'): (True, False, 'shade', True) · (390, 844, 'extra'): (True, False, 'shade', True)
+OK    franja-se-cierra-al-abrir-una-hoja
+      la línea chica (ancho, idioma, deuda: texto, renglones, alto de la franja en px): (320, 'es', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 3, 114) · (320, 'es', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 2, 103) · (320, 'en', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 2, 103) · (320, 'en', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 2, 103) · (360, 'es', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 2, 84) · (360, 'es', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 1, 84) · (360, 'en', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 2, 84) · (360, 'en', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 1, 84) · (390, 'es', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 2, 84) · (390, 'es', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 1, 84) · (390, 'en', 'Pr'): ('Préstamo Popular\xa0· ₡165,000', 1, 84) · (390, 'en', 'hoy'): ('Tarjeta BAC\xa0· ₡140,000', 1, 84)
+OK    franja-el-punto-no-empieza-renglon
+OK    otros-avisos-siguen-abajo
+romper: False | comprobaciones: 77 | con falla: 0 | errores de consola: ninguno
+OK

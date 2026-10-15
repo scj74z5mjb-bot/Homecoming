@@ -1,0 +1,157 @@
+VISTA FALLAR pf1c-fila-solo-en-tu-plata: la fila de Tu plata (sin el PRO: la etiqueta dice «PRO» una sola vez y no hay otro «PRO» a la derecha, Q4 A): None
+VISTA FALLAR q4-pro-una-sola-vez-en-la-fila: sin el PRO la fila tiene que decir «PRO» una sola vez (la etiqueta): {'v': True, 'pro': 2, 't': 'PROAnotá lo que gastás›PRO'}
+VISTA FALLAR pf1c-ajustes-sin-fila: Ajustes tiene que abrir sin ninguna fila del PRO: [('aj-2', 'sin', 1, True), ('aj-2', 'pro', 1, True), ('aj-1', 'sin', 1, True), ('aj-1', 'pro', 1, True)]
+VISTA FALLAR pf1c-flechita-347-a-390: la flechita de la fila no termina donde las de las cajitas (W−43; a 390, 347): [(320, [300, 277, 320]), (347, [327, 304, 347]), (360, [340, 317, 360]), (375, [355, 332, 375]), (390, [370, 347, 390])]
+      falló con su error [tamaño] · .pf-seal-44{width:40px!important}
+      falló con su error [relleno] · .pf-seal-44{background:var(--apricot)!important}
+      falló con su error [color-letra] · .pf-seal-44{color:var(--text)!important}
+      falló con su error [color-aro] · .pf-seal-44{box-shadow:inset 0 0 0 2px var(--text)!important}
+      falló con su error [contraste] · #view .pf-entry,#view .pf-entry .door{background:var(--accent)!important}
+      falló con su error [letra] · .pf-seal-44{font-size:12px!important}
+      falló con su error [aro] · .pf-seal-44{box-shadow:none!important}
+      falló con su error [aro] · .pf-seal-44{box-shadow:inset 0 0 0 1px var(--accent)!important}
+      falló con su error [esquinas rectas] · .pf-seal-44{border-radius:0!important}
+      falló con su error [esquinas de círculo] · .pf-seal-44{border-radius:22px!important}
+      falló con su error [opacidad] · .pf-seal-44{opacity:.5!important}
+      falló con su error [punteada] · .pf-seal-44{border:2px dashed var(--accent)!important}
+      falló con su error [cabe] · .pf-seal-44{letter-spacing:.6em!important}
+      falló con su error [visible] · .pf-seal-44{visibility:hidden!important}
+      falló con su error [izquierda] · #view .pf-entry .pf-seal{order:5}
+      falló con su error [aria-hidden] · copia del código: <span class="pf-seal pf-seal-44">
+VISTA FALLAR sello-etiqueta-en-la-fila-44: 16 de 16 sabotajes fallaron, cada uno con su error: [tamaño] [relleno] [color-letra] [color-aro] [contraste] [letra] [aro] [aro] [esquinas rectas] [esquinas de círculo] [opacidad] [punteada] [cabe] [visible] [izquierda] [aria-hidden]
+      falló con su error [pro-con-etiqueta] · (()=>{const o=window.pfPlataEntry;window.pfPlataEntry=function(){return o().replace('<span class="dl">',pfSeal
+      falló con su error [sin-pro-sin-etiqueta] · window.pfSeal=function(px){return px===44?'':'<div class="pf-seal pf-seal-72" aria-hidden="true">'+t('pf_tag')
+VISTA FALLAR pro-prendido-la-fila-sin-etiqueta: 2 de 2 sabotajes fallaron, cada uno con su error: [pro-con-etiqueta] [sin-pro-sin-etiqueta]
+      falló con su error [centrada] · .pf-seal-72{margin:0!important}
+      falló con su error [tamaño] · .pf-seal-72{width:60px!important}
+      falló con su error [relleno] · .pf-seal-72{background:var(--apricot)!important}
+      falló con su error [aro] · .pf-seal-72{box-shadow:none!important}
+      falló con su error [letra] · .pf-seal-72{font-size:1rem!important}
+      falló con su error [contraste] · #sheet{background:var(--accent)!important}
+      falló con su error [esquinas rectas] · .pf-seal-72{border-radius:0!important}
+      falló con su error [opacidad] · .pf-seal-72{opacity:.15!important}
+      falló con su error [aria-hidden] · copia del código: <div class="pf-seal pf-seal-72" aria-hidden="true">
+VISTA FALLAR sello-etiqueta-en-la-hoja-72: 9 de 9 sabotajes fallaron, cada uno con su error: [centrada] [tamaño] [relleno] [aro] [letra] [contraste] [esquinas rectas] [opacidad] [aria-hidden]
+      falló con su error [pix-letra] · .pf-seal-44{color:var(--accent-soft)!important}
+      falló con su error [pix-aro] · .pf-seal-44{box-shadow:none!important}
+      falló con su error [pix-fondo] · .pf-seal-44{background:var(--accent)!important}
+VISTA FALLAR sello-etiqueta-se-lee-en-pixeles: 3 de 3 sabotajes fallaron, cada uno con su error: [pix-letra] [pix-aro] [pix-fondo]
+      falló con su error [pix-letra] · .pf-seal-72{opacity:.15!important}
+      falló con su error [pix-aro] · .pf-seal-72{box-shadow:none!important}
+      falló con su error [pix-fondo] · .pf-seal-72{background:var(--accent)!important}
+VISTA FALLAR sello-etiqueta-de-la-hoja-se-lee-en-pixeles: 3 de 3 sabotajes fallaron, cada uno con su error: [pix-letra] [pix-aro] [pix-fondo]
+VISTA FALLAR q4-pro-de-la-derecha-tampoco-por-css: ningún «PRO» (en mayúscula o minúscula) puesto con CSS (::before o ::after) en la fila, con y sin el PRO: [('sin', ['"PRO "|none']), ('pro', ['"PRO "|none'])]
+VISTA FALLAR sello-solo-dos-lugares-y-un-solo-codigo: el sello sale donde no toca [('today', 'pro', 1), ('today', 'sin', 1)]; en el código 2 cajas, 2 dentro de pfSeal (tienen que ser 2 y 2: un solo lugar)
+VISTA FALLAR pf1c-hoja-botones-misma-altura-320: los dos botones de la hoja del PRO miden distinto a 320: [('light', 'es', [76, 52]), ('light', 'en', [76, 52]), ('dark', 'es', [76, 52]), ('dark', 'en', [76, 52])]
+VISTA FALLAR pf1c-hoja-dos-botones-iguales: los dos botones no son iguales o uno viene marcado: [[166, 52, '800', '17px', 'rgb(48, 77, 181)', 'rgb(219, 229, 241)', 'rgba(0, 0, 0, 0)', 'btn soft', None], [166, 52, '600', '17px', 'rgb(48, 77, 181)', 'rgb(219, 229, 241)', 'rgba(0, 0, 0, 0)', 'btn soft', No
+VISTA FALLAR pf1c-activar-lo-prende-sin-cobrar-y-apagar: después de «Activar el PRO»: pp-on False, fila ['Anotá lo que gastás', '']
+VISTA FALLAR pf1c-ahora-no: «Ahora no»: {'o': True, 'on': False}
+VISTA FALLAR pf1c-puerta-11b-abre-la-misma-hoja: la puerta de «Lo básico» no abre la misma hoja: 'Presupuesto PRO Anotá lo que gastás y mirá cuánto te queda por semana. Tu mes en barras, grupo por grupo. Si te pagan por quincena, lo de cada una. Precio en colones: por definir Ver el PRO Ahora no'
+VISTA FALLAR pf1c-la-o-sin-nada: sin clase en <body> sale la entrada: Tu plata True, Ajustes False
+VISTA FALLAR pf2-sin-gasto-de-hoy: sigue «Gasto de hoy» o falta «Pegar lo del banco»: {'amt': True, 'txt': True, 'paste': False}
+VISTA FALLAR src-pegado: lo pegado no guarda de dónde vino (o lo pierde al cambiarle el grupo): {'id': 'twrao1n', 'd': '2026-10-05', 'a': 6450, 'g': 'b', 'k': 'com', 'm': 'SUPER EL EJEMPLO'} · {'id': '3f14j7i', 'd': '2026-10-05', 'a': 3200, 'g': 'b', 'k': 'com', 'm': 'SODA LA PRUEBA'}
+VISTA FALLAR src-ejemplo: el ejemplo del PRO: [['SUPER EL EJEMPLO', None], ['SODA LA PRUEBA', None], ['TIENDA INVENTADA', None]]
+VISTA FALLAR src-ejemplo-no-se-ve: «ejemplo» (el src de los gastos) se ve en Tu plata: ' mes › marchamo diciembre ₡210,000 ₡17,500 al mes › regalos de diciembre diciembre ₡120,000 ₡10,000 al mes › + agregar un gasto del año presupuesto pro activo › ¿cómo funciona esta pantalla? › ejemplo'
+VISTA FALLAR src-sobrevive-al-respaldo: después de restaurar el respaldo los gastos no son los mismos:
+[{"id":"46v27di","d":"2026-10-01","a":35000,"g":"b","m":"SUPER EL EJEMPLO","k":"com","src":"ejemplo"},{"id":"rt77f7k","d":"2026-10-03","a":8000,"g":"q","m":"SODA LA PRUEBA","k":"gus","src":"ejemplo
+VISTA FALLAR src-no-sale-en-el-respaldo-cifrado: lo gastado viajaría en el respaldo cifrado: {'k': True, 's': True, 'j': True}
+VISTA FALLAR src-no-sobrevive-a-borrar-todo-ni-a-otro-ejemplo: «Borrar todo» dejó 1 gastos del PRO
+VISTA FALLAR pf2a-cuenta-de-una: grupos (el último de ese comercio, marcado): ['Comida', 'Pasajes o gasolina', 'Recibos', 'Gustitos']
+VISTA FALLAR pf2a-comercio-nuevo-sin-grupo-cuenta: «Sin grupo» tiene que contar en lo que te queda: G 20000 → 20000
+VISTA FALLAR pf2a-tocar-grupo-y-volver-a-tocar: tocar el grupo: ['com', 'b', 'pegado', ['Comida']] y otra vez ['com', 'b', 'pegado', ['Comida']]
+VISTA FALLAR pf2a-quitar-pregunta: Quitar no pregunta antes
+VISTA FALLAR pf2a-escapa-el-comercio: el comercio pegado no pasa por esc(): {'x': 0, 'h': False}
+VISTA FALLAR pf2a-escapa-el-comercio-en-la-hoja-del-gasto: el título de la hoja del gasto no muestra el comercio como texto: '₡1,000\n\n5 de octubre\n\nGrupo\nComida\nPasajes o gasolina\nRecibos\nGustitos\n\nYa cuenta. Si no elegís un grupo, queda sin grupo.\n\nQuitar\nListo'
+VISTA FALLAR pf2b-una-linea-dentro-de-tu-mes: la lista: [['TIENDA INVENTADA Sin grupo · 5 de octubre ₡12,000 Cambiar Quitar', [['Cambiar', 44], ['Quitar', 44]]], ['SODA LA PRUEBA Gustitos · 3 de octubre ₡8,000 Cambiar Quitar', [['Cambiar', 44], ['Quitar', 44]]], ['SUPER EL EJEMPLO Comida · 1 de octubre ₡3
+VISTA FALLAR quincena-dos-cajitas-dentro-de-tu-mes: las cajitas en «Tu mes»: {'falta': [False, False, False], 'fila': True}
+VISTA FALLAR quincena-tocar-cualquiera-abre-el-mismo-detalle: el detalle: ['otro', 'otro']
+VISTA FALLAR quincena-variante-fila-con-q-fila: con ?q=fila: {'fila': None, 'cajitas': 3, 'dentro': False}
+VISTA FALLAR quincena-sin-rojo: hay rojo en la quincena: [False]
+VISTA FALLAR pf4b-tu-mes-lleva-lo-del-pro: «Tu mes» con el PRO: {'rows': [], 'cajitas': 0, 'card': True, 'paste': False, 'fund': True, 'yr': True}
+VISTA FALLAR consejo-sale-de-tu-plata-con-el-pro: «¿Sabías que…?» sigue en Tu plata con el PRO: 1
+VISTA FALLAR consejo-tu-plata-sin-pro-sin-consejo: sin el PRO Tu plata ya no lleva el consejo (dis-q-consejo A): 1
+VISTA FALLAR por-dia-hoja-sin-la-frase-de-arriba: hoja «Por día»: [('es', 'la frase de arriba sigue', 'Por día Lo que te queda ₡41,292 Por día unos ₡1,300 Lo que te queda en el mes, repartido parejo entre los días de un pag'), ('en', 'tiene que quedar solo el cierre', 2)]
+VISTA FALLAR consejo-al-final-de-hoy: el consejo al final de Hoy: [('pro', {'n': 0, 'sig': None, 'txt': None, 'eb': None, 'igual': None}), ('sin', {'n': 0, 'sig': None, 'txt': None, 'eb': None, 'igual': None}), ('o', {'n': 0, 'sig': None, 'txt': None, 'eb': None, 'igual': None})]
+VISTA FALLAR consejo-despues-de-pagar-uno-solo: después de pagar tiene que haber un solo consejo: {'jp': True, 'card': 1, 'mt': 1, 'txt': ['Si una empresa privada no te paga el aguinaldo a tiempo, podés denunciarlo en la Inspección de Trabajo.', 'Si una empresa privada no te paga el aguinaldo a tiempo, podé
+VISTA FALLAR consejo-no-empuja-el-pago-ni-ya-pague: el consejo empuja lo de arriba o no está al final: [(320, 'se movió', {'pago': [474, 53], 'ya': [598, 52], 'lista': [659, 44], 'extra': [737, 44], 'cajitas': [797, 364], 'tip': [91, 179], 'fin': [1379, 66]}, {'pago': [276, 53], 'ya': [400, 52], 'lista': [462, 
+VISTA FALLAR pf6-las-cajitas-se-llenan-solas: las cajitas: al abrir ['—', '—'], con ₡100,000 ['—', '—', 0] (horas esperadas ['15 h', '10 h'])
+VISTA FALLAR pf6-frase-a-la-vista-solo-si-no-alcanza: la frase «Este pago no alcanza…»: [(10000, 'tiene que verse a la vista', {'txt': '', 'vista': False, 'fuera': True, 'abierto': False, 'debajo': False, 'dentro': ''}), ('escribiendo', '', '')]
+VISTA FALLAR pf6-frase-en-ingles: en inglés: ''
+VISTA FALLAR comas-yp3-y-pro: montos sin coma de miles: [('yp-3 tarjeta', ['campo pTotal: 140000', 'campo pInt: 18600'], ['pTotal=140000', 'pInt=18600', 'pDate=2026-10-05']), ('yp-3 monto grande', ['campo pTotal: 1234567', 'campo pInt: 18600'], ['pTotal=1234567', 'pInt=18600', 'pDate=2026-
+VISTA FALLAR comas-poliza-yp3: la póliza de «Ya pagué» no sale con coma: ['campo pIns: 42000'] ['pTotal=140,000', 'pInt=98,000', 'pIns=42000', 'pDate=2026-10-05']
+VISTA FALLAR h1-ingles-px_ob_h3note: inglés: {'d': 'Paid every two weeks: add both. If it changes, use a slow month.', 'v': 'Paid every two weeks: add both. If it changes, use a slow month.', 'q': 'If you are paid twice a month, add both.'}
+VISTA FALLAR h1-hoja-a-y-quincena-del-pro: «Cambiar» con el PRO: {'sal': True, 'pay': True, 'agui': True, 'esc': True, 'q': False, 'qa': None}
+VISTA FALLAR h1-sin-pro-la-hoja-no-trae-la-quincena: sin el PRO la hoja del ingreso trae la quincena del PRO: 2
+VISTA FALLAR nombre-no-sale-en-hoy: Hoy sin nombre (16 combinaciones: modo × idioma × día/noche × 390/320): [('pro', 'es', 'light', 390, 'Hoy trae la pregunta del nombre', {'tarjeta': True, 'campo': True, 'btn': False, 'es': True, 'en': False, 'h1': 'Hola', 'sin': True, 'pedido': False, 'sig': '
+VISTA FALLAR nombre-en-la-bienvenida-con-el-texto-original: el paso 1 de la bienvenida (8 combinaciones: idioma × día/noche × 390/320): [('es', 'light', 390, {'paso': 1, 'h1': '¿Cómo te llamo?', 'ayuda': '', 'tq': '¿Cómo te gustaría que te llame?', 'th': 'Tu nombre o un apodo, para saludarte. Es opcional.', 'btn': ['‹ 
+      falló con su error [capas] · copia del código: <div class="bz-escena" aria-hidden="true">
+      falló con su error [carga] · copia del código: src="stk/barrio-escena-noche.webp"
+      falló con su error [alt] · copia del código: src="stk/barrio-perro-dia.png" alt=""
+      falló con su error [alto] · .bz-escena{height:200px!important}
+      falló con su error [alto] · .onb.onb-barrio{--bz-alto:480px!important}
+      falló con su error [camara-ancho] · .bz-camara{width:100%!important}
+      falló con su error [ancho] · body.onb-barrio main{padding:22px 20px 112px!important}
+      falló con su error [noche] · .bz-noche{opacity:0!important}
+      falló con su error [noche] · :root.light .bz-noche{opacity:1!important}
+      falló con su error [perro] · .bz-perro{left:10%!important}
+      falló con su error [perro] · .bz-perro.bz-n{top:40%!important}
+      falló con su error [calle] · body.onb-barrio main{background:var(--ink)!important}
+      falló con su error [texto-sobre-arte] · .bz-calle{margin-top:-120px!important}
+      falló con su error [scroll] · .bz-escena{margin-right:-60px!important}
+      falló con su error [pix] · .bz-fondo{opacity:0!important}
+      falló con su error [calle] · copia del código: onbStep===0&&!bvOpt());
+VISTA FALLAR bienvenida-barrio-capas-y-composicion: 16 de 16 sabotajes fallaron, cada uno con su error: [capas] [carga] [alt] [alto] [alto] [camara-ancho] [ancho] [noche] [noche] [perro] [perro] [calle] [texto-sobre-arte] [scroll] [pix] [calle]
+      falló con su error [camara-quieta] · .bz-camara{animation:none!important}
+      falló con su error [perro-quieto] · .bz-perro{animation:none!important}
+      falló con su error [estrellas-quietas] · .bz-estrellas{animation:none!important}
+      falló con su error [reducir-mueve] · .bz-camara{animation:bzDeriva 70s ease-in-out -35s infinite alternate!important}.bz-perro{animation:bzRespira 
+      falló con su error [reducir-centro] · copia del código: .bz-camara{transform:translateX(calc((var(--bz-vis) - var(--
+VISTA FALLAR bienvenida-barrio-camara-perro-estrellas-y-reducir-movimiento: 5 de 5 sabotajes fallaron, cada uno con su error: [camara-quieta] [perro-quieto] [estrellas-quietas] [reducir-mueve] [reducir-centro]
+      falló con su error [quieta] · .bz-kb.bz-fin .bz-camara{animation:none!important}
+      falló con su error [abajo] · .bz-kb .bz-camara{transform-origin:0 0!important}
+      falló con su error [quieta] · copia del código: const kb=C*1400/1045-vis<40;
+      falló con su error [vuelta] · copia del código: animation:bzKB 20s cubic-bezier
+      falló con su error [borde] · .bz-kb.bz-fin .bz-camara{animation:bzKB 20s linear infinite alternate!important}@keyframes bzKB{from{transform
+      falló con su error [reducir] · @media (prefers-reduced-motion:reduce){.bz-camara{animation:bzKB 20s linear infinite alternate!important}}
+VISTA FALLAR bienvenida-barrio-camara-ken-burns-en-pantallas-chicas: 6 de 6 sabotajes fallaron, cada uno con su error: [quieta] [abajo] [quieta] [vuelta] [borde] [reducir]
+      falló con su error [filtro] · @keyframes bzEntraTit{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;f
+      falló con su error [filtro] · .bz-entra .bz-texto .lead{animation:bzBorroso .6s ease .5s both}@keyframes bzBorroso{from{filter:blur(4px)}to{
+VISTA FALLAR bienvenida-barrio-sin-filtro-animado: 2 de 2 sabotajes fallaron, cada uno con su error: [filtro] [filtro]
+      falló con su error [tocable-44] · #view .onb-barrio .btn.wide{min-height:0!important;height:36px!important;padding:0!important}
+      falló con su error [fuera] · #view .onb-barrio [data-action=onb-demo]{position:relative!important;left:200px!important}
+      falló con su error [tapado] · .bz-escena{position:fixed!important;left:0!important;right:0!important;top:0!important;height:100vh!important;
+      falló con su error [alcanza] · .bz-apretado .bz-calle{overflow:hidden!important}
+VISTA FALLAR bienvenida-barrio-botones-dentro-y-tocables: 4 de 4 sabotajes fallaron, cada uno con su error: [tocable-44] [fuera] [tapado] [alcanza]
+      falló con su error [empezar] · .bz-apretado .bz-texto [data-action=onb-next]{position:static!important}
+      falló con su error [minimo] · copia del código: Math.min(480,Math.max(180,disp-texto))
+      falló con su error [sobra] · copia del código: Math.min(480,Math.max(180,disp-texto))
+      falló con su error [barra] · copia del código: arriba=s.getBoundingClientRect().top+(window.scrollY||0)
+      falló con su error [proporcion] · .bz-camara{width:100%!important}
+VISTA FALLAR bienvenida-barrio-empezar-a-la-vista-sin-scroll: 5 de 5 sabotajes fallaron, cada uno con su error: [empezar] [minimo] [sobra] [barra] [proporcion]
+      falló con su error [tema-saca] · copia del código: S.theme=isDark()?'light':'dark';save();applyTheme();render(t
+      falló con su error [tema-noche] · .bz-noche{opacity:0!important}
+Traceback (most recent call last):
+  File "$TMP/…", line 1481, in <module>
+    sys.exit(0 if asyncio.run(con_navegador(main)) else 1)
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "$TMP/…", line 43, in con_navegador
+    try: return await fn(b)
+                ^^^^^^^^^^^
+  File "$TMP/…", line 1460, in main
+    r = await correr(c, vr, i)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "$TMP/…", line 1428, in correr
+    fn = con_src(f'{nom}-{idx}', vr['c'][0], vr['c'][1]); borrar.append(fn)
+  File "$TMP/…", line 24, in con_src
+    assert BASE.count(viejo) == 1, (nom, BASE.count(viejo), viejo[:60])
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('bienvenida-barrio-tema-recargar-borrar-y-salir-2', 0, 'if(!entra&&ims.every(i=>i.complete&&i.naturalWidth)){listo()')
