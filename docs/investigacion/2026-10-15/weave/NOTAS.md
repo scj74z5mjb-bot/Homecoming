@@ -497,3 +497,22 @@ FORMAT: square image, one sticker centred and small enough that it fits inside t
 
 ### Revisión de 12 y 14 rehechos (15 oct, 21:04Z, revisor-entrega, opus, esfuerzo alto)
 Corrección: el «2.048 → 51» de arriba no quiere decir que la sombra se fue. `chk_sombra.py` solo mira afuera de la silueta opaca, y en el 12 queda una franja gris opaca de 20–25 px bajo el doblez (11.091 px de sombra del original quedaron opacos; el 09 aprobado tiene 3.266). `quitar_sombra.py` solo cortó la cola semitransparente y deja el borde en escalera. Comparable a la cuña del 09; no es «sin sombra». El 14 trae 5 monedas y 5 paracaídas, pero no los dobleces de «crease». Ortografía, verde, piezas, esquinas, margen y el script: bien en los dos.
+
+
+### 20 con media luna (Wilmer eligió «Media luna» en tarjeta, 21:48:26Z), corrida 203dadf4, 2026-10-15T21:49:03.332Z
+```
+Make ONE new sticker for our collectible set. Images 1 to 8 are the eight stickers that already exist (No. 01 to No. 08): the new one must look like it belongs to exactly the same set, made by the same hand. Copy from them: the thick off-white #F6F1E7 die-cut border of the same thickness, printed completely flat in that one off-white colour, with a crisp outer edge and no grey bevel, no raised rim and no shadow along it, the glossy vinyl look with a soft reflection from the top-left and one thin diagonal streak, the chunky rounded hand-lettered bold caps at the top, the single large object in the middle drawn with a dark ink outline #252B3A and flat fills, and at the bottom the word "homecoming" in the same bold bookish serif with "No. 20" tiny below it. Image 9 is a sheet of hand-drawn sticker outlines (use its shapes only, ignore its text). Image 10 is our illustration style for objects: fine ink line, flat fills, no gradients inside the drawing. Images 11 and 12 are our stickers No. 15 and No. 16 of this hours group (ignore their green background): copy their exact sunburst shape, apricot colour, lettering and the very same rooster, same pose, same colours, same light blue post.
+
+THIS STICKER, No. 20:
+- Shape: the same hand-drawn rounded sunburst badge as Images 11 and 12 (a circle with about twelve short, soft, rounded points around its edge), as tall as it is wide.
+- Sticker colour: apricot #F2A97E. Text colour: ink #252B3A.
+- Text at the top, on one line, spelled exactly with no extra characters and with the tilde on the Ñ: "MEDIO AÑO".
+- Object in the middle: the same rooster as Images 11 and 12, standing in profile on its short light blue #DBE5F1 fence post, chest out, beak open as it crows, with a few short ink lines coming out of its beak, over a simple indigo hill line. Beside its head, one single large half moon: a round disc outlined in ink and split exactly down the middle by a straight vertical line, the left half solid off-white #F6F1E7 and the right half solid indigo #304DB5. Half lit, half dark: half a year. That is the only thing in the sky: no other moons, no dots, no stars, no rings.
+- Wear: "shiny": pristine, no creases, no peeled corner.
+- Bottom: "homecoming" and below it "No. 20".
+
+Only these colours inside the sticker: ink #252B3A, indigo #304DB5, light blue #DBE5F1, apricot #F2A97E, peach #F8DCC8, off-white #F6F1E7. No red. No other words, no emoji, no fruit, no human faces, no symbols.
+
+FORMAT: square image, one sticker centred and small enough that it fits inside the central 80% of the image: a wide band of plain green, about one tenth of the image, stays empty on each of the four sides, never cropped. Same size on the canvas as stickers No. 01 to No. 08. Background: one flat solid green #00FF00, edge to edge, only for cutting out; no shadow on the green, and no green inside the sticker.
+```
+Wilmer, 21:48:46Z, sobre los 77 créditos que no eran de este hilo: «si los estoy usando en otro lado también, en el juego - 1». Desde ahora se cuenta solo lo que gasta este hilo.
