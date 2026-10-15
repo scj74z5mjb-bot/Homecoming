@@ -1,5 +1,7 @@
 # v761rev.py · revisión de la v7.61 (spec 17c, aclaración del 14 oct de noche; F2, aclaración de noche; F5 A): «lo que dice ¿Y si…? y el paso 5 = lo que dice Tu plan y lo que pasa si lo anotás».
 # Escrita por quien NO construyó el arreglo (regla 12), desde el spec (17b, 17c, F2, F5 A) y desde las sondas del revisor que halló los errores. No lee el código del arreglo.
+# Agregado después por quien construye (15 oct, revisión 2): los casos CEROS (una deuda pagada entera este mes; 4 de las sondas de la revisión 2 y 12 al azar) y `vivos` en objetivo():
+# el modelo aparte busca el primer mes en que lo de más le llega a una deuda con saldo hoy (F6). Ver los ajustes del 15 oct en el punto 1.
 #
 # Qué comprueba (cada caso en ES y EN, reloj fijo, sin errores de consola):
 #   1. rev-1 / rev-1b · el caso del revisor (Tarjeta A ₡100,000 al 36 %; Préstamo B que ya pagó su mínimo de ₡10,000 este mes y queda menor que A; pago ₡60,000; bola de nieve; ¿Y si…? ₡20,000):
@@ -82,13 +84,16 @@ REV1B = armar([A1, B1b], [('b', 10000, False)], 60000)
 
 # ---------- 30 variantes con semilla fija ----------
 NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde']
-def objetivo(debts, bud, met):
-    """la deuda que el modelo aparte manda lo de más en el mes 1 (None si no hay lo de más o se reparte a dos)"""
+def objetivo(debts, bud, met, vivos=None):
+    """la deuda que el modelo aparte manda lo de más: el primer mes en que lo de más le llega a alguna de `vivos` (las que tienen saldo hoy; spec F6, revisión 2 del 15 oct).
+    None si no hay lo de más o ese mes se reparte a dos. Sin `vivos`, el mes 1, como antes"""
     r = FQ.simular([FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in debts if d['balance'] > 0], bud, met)
     if not r['ok'] or not r['pagos']: return None
-    ex = {d['id']: r['pagos'][0].get(d['id'], Decimal(0)) - FQ.dec(d['min']) for d in debts if d['balance'] > 0}
-    pos = [k for k, v in ex.items() if v > 1]
-    return pos[0] if len(pos) == 1 else None
+    for m, pm in enumerate(r['pagos'] if vivos is not None else r['pagos'][:1]):
+        ex = {d['id']: pm.get(d['id'], Decimal(0)) - FQ.dec(d['min']) for d in debts if d['balance'] > 0}
+        pos = [k for k, v in ex.items() if v > 1 and (vivos is None or k in vivos)]
+        if pos: return pos[0] if len(pos) == 1 else None
+    return None
 def variantes():
     rng = random.Random(761); out = []; flips = noflips = 0; intentos = 0
     while len(out) < 30 and intentos < 5000:
@@ -203,7 +208,7 @@ async def caso_par(b, c, lang):
     if a['primero'] is not None and tp0['nombres']:
         ok(nombres[a['primero']] in tp0['nombres'], f'(a) ¿Y si…? manda la plata a «{nombres[a["primero"]]}» y Tu plan dice «Lo de más va a {tp0["va_a"]}»' + (' (Tu plan nombra dos: la primera es la del recorrido)' if len(tp0['nombres']) > 1 else ''))
     if a['partes'] and tp0['nombres']: ok(nombres[a['partes'][0][0]] in tp0['nombres'], f'(a) la primera parte de «así, una vez por deuda» es {nombres[a["partes"][0][0]]} y Tu plan dice «Lo de más va a {tp0["va_a"]}»')
-    esp = objetivo(plan_desde_base(est, f5='A')[0], est['bud'], est['met'])  # el modelo aparte, con la base del mes y F5 A (F6, aclaración del 15 oct)
+    esp = objetivo(plan_desde_base(est, f5='A')[0], est['bud'], est['met'], vivos={d['id'] for d in est['hoy'] if d['balance'] > 0})  # solo las que tienen saldo hoy; el modelo aparte, con la base del mes y F5 A (F6, aclaración del 15 oct)
     out['modelo_va_a'] = nombres.get(esp)
     if esp is not None and a['primero'] is not None: ok(a['primero'] == esp, f'(a) el modelo aparte manda lo de más a «{nombres[esp]}» (base del mes, F1) y ¿Y si…? dice «{nombres[a["primero"]]}»')
     if esp is not None and tp0['nombres']: ok(nombres[esp] == tp0['nombres'][0], f'(a) el modelo aparte manda lo de más a «{nombres[esp]}» y Tu plan dice «{tp0["va_a"]}»')
@@ -246,7 +251,7 @@ async def caso_paso5(b, c, lang):
     out['f5a_activa'] = sobrepago; notas = []
     if tp['nombres']:
         ok(v['start'] == tp['nombres'][0], f'«Empezás por» dice «{v["start"]}» y Tu plan dice «Lo de más va a {tp["va_a"]}»' + (' (con F5 A activa: F6 usa la misma base, aclaración del 15 oct)' if sobrepago else ''))
-    esp5 = objetivo(base, est['bud'], est['met']); out['modelo_empezas_por'] = nombres.get(esp5)
+    esp5 = objetivo(base, est['bud'], est['met'], vivos={d['id'] for d in est['hoy'] if d['balance'] > 0}); out['modelo_empezas_por'] = nombres.get(esp5)
     if esp5 is not None: ok(v['start'] == nombres[esp5], f'«Empezás por» dice «{v["start"]}» y el plan desde la base (modelo aparte) manda lo de más a «{nombres[esp5]}»')
     # la primera en quedar en cero, calculada aparte (simular desde la base; solo deudas con saldo hoy; si dos caen en el mismo mes, no se fija el nombre)
     prim = None
