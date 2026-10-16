@@ -1,0 +1,140 @@
+{
+  "lang": "es",
+  "theme": "dark",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "José Peña Núñez",
+  "nameAsked": true,
+  "salary": 925000,
+  "hours": 173,
+  "essentials": 410000,
+  "payday": 30,
+  "budget": 180000,
+  "method": "avalanche",
+  "planDone": true,
+  "debts": [
+    {
+      "id": "d1",
+      "onb": false,
+      "name": "Tarjeta BAC Ñandú",
+      "type": "card",
+      "balance": 583100,
+      "apr": 36,
+      "min": 55500,
+      "due": 5,
+      "ins": 0
+    },
+    {
+      "id": "d2",
+      "onb": false,
+      "name": "Préstamo Banco Nacional",
+      "type": "loan",
+      "balance": 3400000,
+      "apr": 18.5,
+      "min": 98000,
+      "due": 15,
+      "ins": 4500
+    },
+    {
+      "id": "d3",
+      "onb": false,
+      "name": "Cámara fotográfica (3/12 cuotas)",
+      "type": "cuotas",
+      "balance": 420000,
+      "apr": 0,
+      "min": 35000,
+      "due": 25,
+      "ins": 0
+    }
+  ],
+  "fund": {
+    "balance": 250000,
+    "monthly": 20000,
+    "log": [
+      {
+        "id": "g1",
+        "date": "2026-09-20",
+        "amount": 150000
+      },
+      {
+        "id": "g2",
+        "date": "2026-10-02",
+        "amount": 100000
+      }
+    ]
+  },
+  "yearly": [
+    {
+      "id": "y1",
+      "name": "Marchamo señal",
+      "amount": 210000,
+      "month": 12
+    },
+    {
+      "id": "y2",
+      "name": "Riteve",
+      "amount": 14500,
+      "month": 3,
+      "paid": "2026-03-10"
+    }
+  ],
+  "aguinaldo": 300000,
+  "aguiYear": 2026,
+  "payments": [
+    {
+      "id": "p1",
+      "debt": "d1",
+      "date": "2026-09-05",
+      "total": 55500,
+      "interest": 18600,
+      "ins": 0
+    },
+    {
+      "id": "p2",
+      "debt": "d2",
+      "date": "2026-10-03",
+      "total": 98000,
+      "interest": 52400,
+      "ins": 4500
+    },
+    {
+      "id": "p3",
+      "debt": "d3",
+      "date": "2026-10-04",
+      "total": 35000,
+      "interest": 0,
+      "ins": 0
+    },
+    {
+      "id": "mrcwrkq",
+      "debt": "d1",
+      "date": "2026-10-16",
+      "total": 55500,
+      "interest": 18600,
+      "ins": 0,
+      "gave": [
+        "ontime1"
+      ]
+    }
+  ],
+  "toured": true,
+  "tips": {
+    "today": true,
+    "debts": true,
+    "money": true,
+    "progress": true
+  },
+  "bkAt": "2026-10-16",
+  "earned": [
+    "plan",
+    "ess",
+    "pay1",
+    "fund0",
+    "h8",
+    "s_early",
+    "ontime1"
+  ],
+  "nudge": {
+    "bk": "2026-10-16"
+  }
+}
