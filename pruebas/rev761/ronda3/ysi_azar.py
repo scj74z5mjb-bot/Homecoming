@@ -1,0 +1,187 @@
+# Prueba del revisor, ronda 3 (15 oct): los números de ¿Y si…? «Me cayó plata extra» (17c y 8e.2), de punta a punta en la app.
+# Mismos estados al azar que extras_azar.py (con los pagos del mes anotados con las hojas de la app). Después:
+#   (1) ¿Y si…? con un monto: se leen las partes («Esa plata va a X» o «una vez por deuda: ₡a a X y ₡b a Y»), «N meses antes» y «₡I menos de intereses»;
+#   (2) se anotan esas partes con «Anotar un pago extra», como dice el texto, y se lee «Terminás» otra vez: tiene que bajar N meses (17c);
+#   (3) «₡I menos» contra modelo.py: intereses del plan de «Terminás» (8e.1 B) antes menos después de anotar las partes (8e.2), redondeado al colón;
+#   (4) «Con ₡N quedan pagadas todas tus deudas»: las partes suman N; al anotarlas «Terminás» dice este mes, y al pagar lo que falta de «Cuánto va» todo queda en cero (6e8).
+# Solo en español (el texto se lee con expresiones simples). Uso: CHROME=... APP=/ruta/index.html N=60 SEMILLA=1 python3 ysi_azar.py
+import asyncio, os, sys, json, re, random, threading, functools, shutil, tempfile
+from decimal import Decimal as D
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import modelo as M
+
+APP = os.path.abspath(os.environ['APP']); CARPETA = tempfile.mkdtemp(prefix='ext-')
+shutil.copytree(os.path.dirname(APP), CARPETA, dirs_exist_ok=True); shutil.copyfile(APP, os.path.join(CARPETA, 'index.html'))
+KEY = re.search(r"const KEY='([^']+)'", open(APP, encoding='utf8').read()).group(1)
+class H(SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+while True:
+    port = random.randint(20000, 60000)
+    try: srv = ThreadingHTTPServer(('127.0.0.1', port), functools.partial(H, directory=CARPETA)); break
+    except OSError: continue
+threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http://127.0.0.1:{port}'
+YM = '2026-10'; NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde']
+FILAS = "()=>monthPayments().map(x=>({id:x.d.id,gone:!!x.d.gone,amount:x.amount,paid:!!x.paid}))"
+MES_FIN = "()=>{const P=plan(),e=planEndQ(S.debts,S.budget,S.method,P,monthPayments());return e.m+e.sh}"
+LEER = "k=>localStorage.getItem(k)"
+
+def estado(debts, pays, bud, met, lang='es'):
+    return {'lang': lang, 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000, 'payday': 30, 'budget': bud, 'method': met,
+            'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': pays, 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
+
+def generar(rng):
+    n = rng.choice([1, 2, 2, 3, 3]); met = rng.choice(['snowball', 'snowball', 'avalanche']); ds = []
+    for k in range(n):
+        tipo = rng.choice(['card', 'card', 'loan', 'loan', 'cuotas']) if k else rng.choice(['card', 'loan'])
+        if tipo == 'cuotas':
+            cu = rng.choice([10000, 15000, 25000]); ds.append(dict(id='d%d' % k, onb=False, name=NOMBRES[k], type='cuotas', balance=cu * rng.randrange(2, 12), apr=0, min=cu, due=15, ins=0)); continue
+        bal = rng.randrange(30, 700) * 1000; apr = rng.choice([12, 18, 24, 30, 36, 36.48]); mn = max(5000, round(bal * rng.choice([.03, .05, .1]) / 1000) * 1000)
+        if rng.random() < .25: mn += 0.45
+        ins = rng.choice([0, 1500, 1500]) if tipo == 'loan' else 0
+        ds.append(dict(id='d%d' % k, onb=False, name=NOMBRES[k], type=tipo, balance=bal, apr=apr, min=mn, due=15, ins=ins))
+    bud = sum(int(M.minimo_visible(d, d['balance'])) for d in ds) + rng.choice([0, 10000, 40000, 120000])
+    modos = [rng.choice(['nada', 'medias', 'justo', 'justo', 'demas', 'extra_antes', 'extra_despues', 'solo_extra']) for d in ds]
+    xs = [rng.choice([5000, 30000, 100000]) for d in ds]
+    gone = [dict(id='g0', debt='q0', name='Quitada', date='2026-10-04', total=rng.choice([10000, 60000, 200000]), interest=0, ins=0, extra=False)] if rng.random() < .3 else []
+    return dict(ds=ds, bud=bud, met=met, modos=modos, xs=xs, gone=gone, monto=rng.choice([1000, 15000, 60000, 300000]))
+
+async def abrir(b, st, cuando):
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', timezone_id='America/Costa_Rica'); pg = await ctx.new_page(); pg.errs = []
+    pg.on('pageerror', lambda e: pg.errs.append(str(e)))
+    await pg.clock.install(time=cuando + 'T10:00:00-06:00'); await pg.goto(BASE + '/manifest.webmanifest')
+    await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY, json.dumps(st)]); await pg.goto(BASE + '/index.html'); await pg.wait_for_timeout(400)
+    return ctx, pg
+
+async def ya_pague(pg, did, monto):
+    """«Ya pagué» con la hoja de la app: el monto escrito; intereses y póliza los que trae la hoja. Devuelve la póliza que trajo."""
+    await pg.evaluate("([i,a])=>{closeSheet(true);shPay(i,a)}", [did, int(monto)]); await pg.wait_for_timeout(120)
+    pol = await pg.evaluate("()=>{const e=document.querySelector('#pIns');return e?e.value:null}")
+    await pg.evaluate("()=>document.querySelector('[data-action=pay-confirm]').click()"); await pg.wait_for_timeout(150)
+    await pg.evaluate("()=>closeSheet(true)"); return pol
+
+async def extra(pg, did, monto):
+    await pg.evaluate("()=>{closeSheet(true);shExtra()}"); await pg.wait_for_timeout(120)
+    await pg.select_option('#xDebt', did); await pg.fill('#xAmt', str(int(monto))); await pg.wait_for_timeout(60)
+    await pg.evaluate("()=>document.querySelector('[data-action=extra-confirm]').click()"); await pg.wait_for_timeout(150)
+    await pg.evaluate("()=>closeSheet(true)")
+
+def mes_abs(ym, m): y, mm = map(int, ym.split('-')); k = mm - 1 + m - 1; return '%04d-%02d' % (y + k // 12, k % 12 + 1)
+def debs(st): return [dict(d, balance=D(str(d['balance']))) for d in st['debts']]
+
+NOMBRE_RE = '(Visa Roja|Banco Azul|Moto Verde)'
+def leer_ysi(txt, monto, nombres_id):
+    """partes {id: monto}, meses antes (0 si no cambia), interés menos; None si el texto no es de los que se leen"""
+    m_t = re.search(r'Con ₡([\d,]+) quedan pagadas todas tus deudas', txt)
+    if m_t:                                                     # 6e8: anotar las partes y pagar lo que falta de «Cuánto va» deja todo en cero
+        partes = {}
+        if 'una vez por deuda:' in txt:
+            for a, n in re.findall(r'₡([\d,]+) a ' + NOMBRE_RE, txt.split('una vez por deuda:', 1)[1]): partes[nombres_id[n]] = partes.get(nombres_id[n], 0) + int(a.replace(',', ''))
+        return dict(todas=True, need=int(m_t.group(1).replace(',', '')), partes=partes)
+    m_i = re.search(r'[Pp]agás ₡(-?[\d,]+) menos de intereses', txt)
+    if not m_i: return None
+    di = int(m_i.group(1).replace(',', ''))
+    m_m = re.search(r'Terminás (\d+) mes(?:es)? antes', txt); dm = int(m_m.group(1)) if m_m else (0 if 'no cambia' in txt else None)
+    if dm is None: return None
+    if 'una vez por deuda:' in txt:
+        cola = txt.split('una vez por deuda:', 1)[1]; partes = {}
+        for a, n in re.findall(r'₡([\d,]+) a ' + NOMBRE_RE, cola): partes[nombres_id[n]] = partes.get(nombres_id[n], 0) + int(a.replace(',', ''))
+    else:
+        m_n = re.search(r'Esa plata va a ' + NOMBRE_RE, txt)
+        if not m_n: return None
+        partes = {nombres_id[m_n.group(1)]: monto}
+    return dict(partes=partes, dm=dm, di=di)
+
+async def ysi_texto(pg, monto):
+    if await pg.query_selector('#planCard [data-action=whatif]') is None:
+        await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(200)
+    txt = None
+    if await pg.query_selector('#planCard [data-action=whatif]'):
+        await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(250)
+        if await pg.query_selector('#wAmt'):
+            chips = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>b.dataset.k)")
+            if 'extra' in chips:
+                await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(200)
+                txt = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
+        await pg.evaluate("()=>closeSheet(true)")
+    return txt
+
+INT_APP = "()=>{const e=planEndQ(S.debts,S.budget,S.method,plan(),monthPayments());return {i:e.R.interest,q:e.q}}"
+
+async def main():
+    rng = random.Random(int(os.environ.get('SEMILLA', '1'))); N = int(os.environ.get('N', '60')); SOLO = {int(x) for x in os.environ.get('SOLO', '').split(',') if x}
+    cuenta = dict(casos=0, leidos=0, fallas=0, meses=0, interes_modelo=0, interes_app=0, terminas_modelo=0, n2=0); fallas = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ['CHROME'])
+        for k in range(N):
+            c = generar(rng)
+            if SOLO and k not in SOLO: continue
+            f = []
+            ctx, pg = await abrir(b, estado(c['ds'], c['gone'], c['bud'], c['met'], 'es'), '2026-10-14')
+            for d, mo, x in zip(c['ds'], c['modos'], c['xs']):
+                if mo == 'extra_antes': await extra(pg, d['id'], min(x, int(d['balance'])))
+            for d, mo, x in zip(c['ds'], c['modos'], c['xs']):
+                st = json.loads(await pg.evaluate(LEER, KEY)); dd = next(y for y in st['debts'] if y['id'] == d['id'])
+                fila = await pg.evaluate("i=>{const x=monthPayments().find(r=>r.d.id===i);return x?{amount:x.amount,paid:!!x.paid}:null}", d['id'])
+                parte = fila['amount'] if fila and not fila['paid'] else 0
+                debe = int(dd['balance'] + float(M.interes(dd['balance'], d['apr'])) + d['ins'])
+                monto = {'medias': round(parte / 2), 'justo': parte, 'extra_antes': parte, 'extra_despues': parte, 'demas': min(debe, parte + x)}.get(mo, 0)
+                if monto and monto > 0 and dd['balance'] > .005: await ya_pague(pg, d['id'], monto)
+            for d, mo, x in zip(c['ds'], c['modos'], c['xs']):
+                if mo in ('extra_despues', 'solo_extra'):
+                    st = json.loads(await pg.evaluate(LEER, KEY)); dd = next(y for y in st['debts'] if y['id'] == d['id'])
+                    if dd['balance'] > .5: await extra(pg, d['id'], min(x, int(dd['balance'])))
+            st = json.loads(await pg.evaluate(LEER, KEY))
+            if not any(d['balance'] > .005 for d in st['debts']): await ctx.close(); continue
+            cuenta['casos'] += 1
+            n2 = any(d['type'] != 'cuotas' and D(str(d['min'])) < M.interes(D(str(d['balance'])), d['apr']) + D(str(d['ins'])) for d in st['debts'] if d['balance'] > .005); cuenta['n2'] += n2
+            g = sum((D(str(p_['total'])) for p_ in st['payments'] if p_['debt'] == 'q0'), D(0)).quantize(D(1))
+            m0 = await pg.evaluate(MES_FIN); a0 = await pg.evaluate(INT_APP)
+            txt = await ysi_texto(pg, c['monto']); ids = {d['name']: d['id'] for d in st['debts']}
+            r = leer_ysi(txt, c['monto'], ids) if txt else None
+            out = dict(k=k, met=c['met'], bud=c['bud'], modos=c['modos'], quitada=bool(c['gone']), n2=n2, monto=c['monto'], ysi=(txt or '')[:220])
+            if r is None:
+                out['leido'] = False; print(json.dumps(out, ensure_ascii=False), flush=True); await ctx.close(); continue
+            if r.get('todas'):                                  # «Con ₡N quedan pagadas todas tus deudas»
+                cuenta['todas'] = cuenta.get('todas', 0) + 1; out.update(leido=True, todas=True, need=r['need'], partes=r['partes'])
+                if sum(r['partes'].values()) != r['need']: f.append(f"todas: las partes suman ₡{sum(r['partes'].values()):,} y el texto dice ₡{r['need']:,}")
+                for did, a in r['partes'].items():
+                    st_ = json.loads(await pg.evaluate(LEER, KEY)); dd = next(y for y in st_['debts'] if y['id'] == did)
+                    if dd['balance'] > .005: await extra(pg, did, a)
+                m1 = await pg.evaluate(MES_FIN)
+                for x in await pg.evaluate(FILAS):
+                    if x['gone'] or x['paid'] or x['amount'] <= 0: continue
+                    await ya_pague(pg, x['id'], x['amount'])
+                st1 = json.loads(await pg.evaluate(LEER, KEY)); quedan = {d['name']: d['balance'] for d in st1['debts'] if d['balance'] > .005}; errs = list(pg.errs); await ctx.close()
+                out.update(m1=m1, quedan=quedan)
+                if m1 not in (0, 1): f.append(f'todas: después de anotar las partes «Terminás» dice {m1} meses')   # 0: ya todo en cero
+                if any(v > 1 for v in quedan.values()): f.append(f'todas: después de pagar lo que falta quedan saldos {quedan}')
+                if errs: f.append(f'errores: {errs[:2]}')
+                out['fallas'] = f; print(json.dumps(out, ensure_ascii=False), flush=True)
+                if f: cuenta['fallas'] += 1; fallas.append(dict(out, inicio=c, est=st))
+                continue
+            cuenta['leidos'] += 1; out.update(leido=True, partes=r['partes'], dm=r['dm'], di=r['di'])
+            I0 = M.interes_b(debs(st), st['payments'], YM, c['bud'], c['met'], gone=g); N0 = M.terminas_b(debs(st), st['payments'], YM, c['bud'], c['met'], gone=g)
+            # (2) anotar las partes como dice el texto
+            for did, a in r['partes'].items():
+                st_ = json.loads(await pg.evaluate(LEER, KEY)); dd = next(y for y in st_['debts'] if y['id'] == did)
+                if dd['balance'] > .005: await extra(pg, did, a)
+            m1 = await pg.evaluate(MES_FIN); a1 = await pg.evaluate(INT_APP); st1 = json.loads(await pg.evaluate(LEER, KEY))
+            I1 = M.interes_b(debs(st1), st1['payments'], YM, c['bud'], c['met'], gone=g); N1 = M.terminas_b(debs(st1), st1['payments'], YM, c['bud'], c['met'], gone=g)
+            errs = list(pg.errs); await ctx.close()
+            out.update(m0=m0, m1=m1, N0=N0, N1=N1, q=[a0['q'], a1['q']], int_app=[round(a0['i'], 2), round(a1['i'], 2)], int_modelo=[str(I0), str(I1)])
+            if any(d['balance'] > .005 for d in st1['debts']) and m0 - m1 != r['dm']: f.append(f"17c: dice {r['dm']} meses antes y al anotarlo «Terminás» baja {m0 - m1} ({m0} → {m1})"); cuenta['meses'] += 1
+            if N0 is not None and N1 is not None and (N0 != m0 or N1 != m1): f.append(f'Terminás: app {m0}/{m1}, modelo {N0}/{N1}'); cuenta['terminas_modelo'] += 1
+            if I0 is not None and I1 is not None:
+                dmod = int((I0 - I1).quantize(D(1), rounding='ROUND_HALF_UP'))
+                out['di_modelo'] = dmod
+                if dmod != r['di']: f.append(f"8e.2: dice ₡{r['di']:,} menos y el modelo da ₡{dmod:,}"); cuenta['interes_modelo'] += 1
+            dapp = int((D(str(a0['i'])) - D(str(a1['i']))).quantize(D(1), rounding='ROUND_HALF_UP')); out['di_app_despues'] = dapp   # como money(): .5 sube
+            if a0['q'] == a1['q'] and dapp != r['di']: f.append(f"8e.2: dice ₡{r['di']:,} menos y al anotarlo los intereses del plan bajan ₡{dapp:,}"); cuenta['interes_app'] += 1
+            if errs: f.append(f'errores: {errs[:2]}')
+            out['fallas'] = f; print(json.dumps(out, ensure_ascii=False), flush=True)
+            if f: cuenta['fallas'] += 1; fallas.append(dict(out, inicio=c, est=st))
+        await b.close()
+    print('RESUMEN', json.dumps(cuenta, ensure_ascii=False))
+    if os.environ.get('FALLAS'): json.dump(fallas, open(os.environ['FALLAS'], 'w'), ensure_ascii=False, indent=1)
+asyncio.run(main())
