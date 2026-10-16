@@ -340,3 +340,4 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
   6. PF2 (12 oct): la captura de gastos con Apple Pay por la ruta con servidor (aviso del servidor a Diseño). Sin servidor queda solo «pegar el aviso del banco».
   7. T041 y T048 (14 oct): la pregunta de usar Netlify para el servidor y el dominio. El dominio .com no necesita servidor.
   8. `beta-prueba` tiene hoy una bóveda de prueba (A059, App). Es parte del respaldo apagado.
+- **Lo afinó dos minutos después** (06:46:18Z, chat del project; lo pasó la directora): «Ok perfecto, seguimos con el servidor pero para cosas pequeñas como la restauración». Queda: el servidor sigue, pero solo para cosas pequeñas. **Abierto:** qué quiere decir «la restauración» (puede ser restaurar el PRO en otro teléfono, incluso de iPhone a Android, o restaurar un respaldo de los datos). La directora se lo pregunta; no se interpreta hasta que conteste. Avisos T067 y T068.
