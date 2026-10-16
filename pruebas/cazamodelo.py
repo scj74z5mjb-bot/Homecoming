@@ -29,6 +29,19 @@ _mc = {'__file__': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mat
 exec(compile(_mc_src, 'mathcheck.py', 'exec'), _mc)
 cents, rank, due_min, sim, split = _mc['cents'], _mc['rank'], _mc['due_min'], _mc['sim'], _mc['split']
 
+# spec 8e.5 (H4) · en el reparto del mes 1 desde la base, el interés de cada deuda es el mayor entre el de su saldo de partida (en céntimos) y el ya
+# anotado en sus pagos normales del mes (d['int1']); una deuda que arranca en ₡0 no lleva. Vale también para lo que se cobra (el mínimo, o lo que debe
+# si es menos: due_min), y por eso para el piso de 8d.1, que aquí sale de due_min cuando el pago no alcanza. Es el motor de mathcheck.py con solo eso
+# cambiado en el mes 1; sin 'int1' da lo mismo que sim y due_min. Lo usa mes_pagos.
+_SIM_IT = "it=cents(max(d['balance'],0)*d['apr']/1200);"
+_DUE_IT = "d['ins']+cents(d['balance']+cents(max(d['balance'],0)*d['apr']/1200))"
+assert _mc_src.count(_SIM_IT) == 1 and _mc_src.count(_DUE_IT) == 1, 'mathcheck.py cambió: revisar la regla 8e.5 de cazamodelo.py'
+_mc5 = {'__file__': _mc['__file__']}
+exec(compile(_mc_src.replace(_SIM_IT, _SIM_IT + " it=max(it,d.get('int1',0)) if month==1 and d['balance']>.005 else it;")
+                    .replace(_DUE_IT, "d['ins']+cents(d['balance']+max(cents(max(d['balance'],0)*d['apr']/1200),d.get('int1',0)))"),
+             'mathcheck.py (8e.5)', 'exec'), _mc5)
+sim_8e5, due_min_8e5 = _mc5['sim'], _mc5['due_min']
+
 MESES = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre'.split(',')
 CORTOS = dict(zip(MESES, 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,sep.,oct.,nov.,dic.'.split(',')))   # v7.60.2 (p21 B) · fecha corta de la caja «Terminás»
 
@@ -160,10 +173,11 @@ def mes_pagos(W, budget, method, pays, ym):
         if not p.get('extra') and p['date'].startswith(ym) and p['debt'] not in ids:
             gone.setdefault(p['debt'], []).append(p)
     gone_rows = [{'id': k, 'amount': round_half_up(sum(p['total'] for p in L)), 'paid': True, 'part': 0, 'due': int(L[0]['date'][8:10])} for k, L in gone.items()]
-    start = [dict(d, balance=cents(d['balance'] + sum(max(0, p['total'] - p['interest'] - p['ins']) for p in r))) for d, r in zip(W, reg)]
+    start = [dict(d, balance=cents(d['balance'] + sum(max(0, p['total'] - p['interest'] - p['ins']) for p in r)),
+                  int1=sum(p['interest'] for p in r)) for d, r in zip(W, reg)]   # spec 8e.5: el interés ya anotado este mes (ver sim_8e5 arriba)
     B = max(0, round_half_up(budget) - sum(r['amount'] for r in gone_rows))
-    R = sim(start, B, method)
-    amt = [due_min(d) for d in start] if R[4] else split(R[5])
+    R = sim_8e5(start, B, method)
+    amt = [due_min_8e5(d) for d in start] if R[4] else split(R[5])
     rows = []
     for d, r, pr, plan in zip(W, reg, paidR, amt):
         pend = max(0, plan - pr)
