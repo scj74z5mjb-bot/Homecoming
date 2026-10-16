@@ -838,6 +838,87 @@ async def u3_7(nueva):
     return R
 
 
+# ================================================================ U3-7b
+async def u3_7b(nueva):
+    """U3 prueba 7b · «Construido en la v7.62», viñeta «Fechas» (spec de la rama App, 16 oct): una fecha futura en bkAt o en nudge se descarta como una
+    fecha rota, al restaurar un archivo (okFile/restaurar) y al cargar lo guardado; si no, escondería las tarjetas sin límite. Fechas de un año después
+    de hoy (reloj fijo, 2 oct 2026 → 2027-10-02): el archivo entra, bkAt y nudge.inst/nudge.bk futuros se descartan y las tarjetas vuelven a salir con sus
+    reglas (la de instalar en iPhone/Safari enseguida; la de copia a los 30 días del bkAt que pone la regla 4b). Control de la misma corrida: con fechas de
+    ayer se conservan tal cual, y el nudge.inst de ayer sí frena la de instalar (la puerta de 7 días los usa).
+    Se rompe si… okFile o la carga aceptan una fecha futura (la tarjeta de instalar no sale, o bkAt queda en 2027 y la de copia no sale nunca)."""
+    R = {}
+    FUT, AYER = fecha(365), fecha(-1)
+    ctx, pg, errs = await nueva()
+    await con_estado(pg, est(bkAt=AYER)); await mas(pg)
+    nom, txt_ = await descarga(pg, lambda: pg.click('#sheet [data-action=backup]'))
+    base = json.loads(txt_) if nom else None
+    R['ok_u3_7b_archivo_base'] = bool(base)
+    R['errores_u3_7b_bajar'] = errs; await ctx.close()
+    if not base:
+        return R
+    base = {k: v for k, v in base.items() if k not in ('bkAt', 'nudge')}
+    base['debts'] = [dict(x, name='Archivo ' + x['name']) for x in base['debts']]
+    nombres = [x['name'] for x in base['debts']]
+    futuro = {'bkAt': FUT, 'nudge': {'inst': FUT, 'bk': FUT}}
+    ayer = {'bkAt': AYER, 'nudge': {'inst': AYER, 'bk': AYER}}
+
+    def descartado(b, nd):
+        okb = b == '__ausente__' or b is None or (es_fecha_iso(b) and b[:10] <= HOY)
+        okn = nd == '__ausente__' or nd is None or (isinstance(nd, dict) and all(nd.get(c) is None or (es_fecha_iso(nd.get(c)) and nd[c][:10] <= HOY) for c in ('inst', 'bk')))
+        return okb, okn
+
+    # 1) restaurar un archivo con fechas futuras (iPhone/Safari: la de instalar tiene que poder salir)
+    ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
+    await con_estado(pg, est(bkAt=AYER))
+    R['info_u3_7b_archivo_futuro_confirmo'] = await restaurar(pg, dict(base, **futuro))
+    await a_hoy(pg)
+    R['ok_u3_7b_archivo_futuro_entra'] = [x['name'] for x in await pg.evaluate("()=>S.debts")] == nombres
+    b, nd = await S(pg, 'bkAt'), await S(pg, 'nudge'); R['u3_7b_archivo_futuro_queda'] = [b, nd]
+    okb, okn = descartado(b, nd)
+    R['ok_u3_7b_archivo_futuro_bkAt_descartado'] = okb
+    R['ok_u3_7b_archivo_futuro_nudge_descartado'] = okn
+    R['ok_u3_7b_archivo_futuro_sin_nan'] = await sin_nan(pg)
+    await recargar(pg); await a_hoy(pg)
+    R['ok_u3_7b_archivo_futuro_recargar_sale_la_de_instalar'] = await sale(pg, 'inst_card')
+    R['errores_u3_7b_archivo_futuro'] = errs; await ctx.close()
+    # 2) lo guardado con fechas futuras (computadora: la de copia; iPhone: la de instalar)
+    ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
+    await con_estado(pg, est(**futuro)); await a_hoy(pg)
+    b, nd = await S(pg, 'bkAt'), await S(pg, 'nudge'); R['u3_7b_guardado_futuro_queda'] = [b, nd]
+    okb, okn = descartado(b, nd)
+    R['ok_u3_7b_guardado_futuro_bkAt_descartado'] = okb
+    R['ok_u3_7b_guardado_futuro_nudge_descartado'] = okn
+    R['ok_u3_7b_guardado_futuro_sale_la_de_instalar'] = await sale(pg, 'inst_card')
+    R['errores_u3_7b_guardado_futuro'] = errs; await ctx.close()
+    ctx, pg, errs = await nueva()
+    await con_estado(pg, est(**futuro)); await a_hoy(pg)
+    await ir(pg, 'debts'); await a_hoy(pg)
+    ls = await leer_ls(pg); R['errores_u3_7b_guardado_futuro_copia'] = errs; await ctx.close()
+    ctx, pg, errs = await nueva(reloj=dia(30)[0])
+    await poner_ls(pg, ls); await a_hoy(pg)
+    R['u3_7b_guardado_futuro_dia30_bkAt'] = await S(pg, 'bkAt')
+    R['ok_u3_7b_guardado_futuro_a_los_30_dias_sale_la_de_copia'] = await sale(pg, 'bk_card')
+    R['errores_u3_7b_guardado_futuro_dia30'] = errs; await ctx.close()
+    # control: fechas de ayer se conservan (archivo y guardado) y sí frenan la de instalar
+    ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
+    await con_estado(pg, est(bkAt=fecha(-3)))
+    R['info_u3_7b_archivo_ayer_confirmo'] = await restaurar(pg, dict(base, **ayer))
+    await a_hoy(pg)
+    R['ok_control_u3_7b_archivo_ayer_entra'] = [x['name'] for x in await pg.evaluate("()=>S.debts")] == nombres
+    R['u3_7b_archivo_ayer_queda'] = [await S(pg, 'bkAt'), await S(pg, 'nudge')]
+    R['ok_control_u3_7b_archivo_ayer_se_conserva'] = R['u3_7b_archivo_ayer_queda'] == [AYER, {'inst': AYER, 'bk': AYER}]
+    await recargar(pg); await a_hoy(pg)
+    R['ok_control_u3_7b_archivo_ayer_frena_la_de_instalar'] = not await sale(pg, 'inst_card')
+    R['errores_u3_7b_archivo_ayer'] = errs; await ctx.close()
+    ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
+    await con_estado(pg, est(**ayer)); await a_hoy(pg)
+    R['u3_7b_guardado_ayer_queda'] = [await S(pg, 'bkAt'), await S(pg, 'nudge')]
+    R['ok_control_u3_7b_guardado_ayer_se_conserva'] = R['u3_7b_guardado_ayer_queda'] == [AYER, {'inst': AYER, 'bk': AYER}]
+    R['ok_control_u3_7b_guardado_ayer_frena_la_de_instalar'] = not await sale(pg, 'inst_card')
+    R['errores_u3_7b_guardado_ayer'] = errs; await ctx.close()
+    return R
+
+
 # ================================================================ U3-8
 async def u3_8(nueva):
     """U3 prueba 8 (negativa) · regla 6: bkAt y nudge son de cada teléfono, no van en SH_KEYS. Teléfono A (respaldo encendido con window.HC_RESPALDO=true,
@@ -981,7 +1062,7 @@ async def u3_10(nueva):
 
 
 CASOS = [('u1-4', u1_4), ('u1-4b', u1_4b), ('u3-1', u3_1), ('u3-2', u3_2), ('u3-3', u3_3), ('u3-4', u3_4), ('u3-5', u3_5),
-         ('u3-6', u3_6), ('u3-7', u3_7), ('u3-8', u3_8), ('u3-9', u3_9), ('u3-10', u3_10)]
+         ('u3-6', u3_6), ('u3-7', u3_7), ('u3-7b', u3_7b), ('u3-8', u3_8), ('u3-9', u3_9), ('u3-10', u3_10)]
 
 
 async def principal():
