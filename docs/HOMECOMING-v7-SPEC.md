@@ -1686,13 +1686,13 @@ Cada una, en el mismo commit que el cambio: o escribe el interés que espera en 
 | `inst_card_and` | Instalala: abre más rápido. | Install it: it opens faster. |
 | `inst_android` | Instalar | Install |
 | `bk_card` | Guardá una copia de tus datos. | Save a copy of your data. |
-| `bk_btn` | Guardar copia | Save copy |
+| `bk_btn` | Guardar | Save |
 
 Ya existen y se reusan: `name_later` («Ahora no» / «Not now») en las tarjetas y `sheet_ok` («Entendido» / «Got it») en la hoja.
 
 **Construido en la v7.62 (16 oct, `proto/v762`), con lo que el spec no decía:**
 - **Dónde va cada tarjeta:** arriba en Hoy no cabe: a 320×568 la tarjeta mide 151–179 px y «Ya pagué» quedaba fuera de la pantalla (su borde de abajo pasaba de 461 a 632–657 px). Por la regla 2 va **debajo del bloque de «Ya pagué»** en todos los tamaños. Que suba arriba cuando cabe lo decide Wilmer.
-- **«Guardar copia» ocupa dos renglones a 320, 360 y 390 px** (en inglés, «Save copy», solo a 320), porque la tarjeta usa el estilo de la del nombre (dos botones del mismo ancho). No se cambió: lo decide Wilmer con una foto.
+- **«Guardar copia» ocupa dos renglones a 320, 360 y 390 px** (en inglés, «Save copy», solo a 320), porque la tarjeta usa el estilo de la del nombre (dos botones del mismo ancho). **Decidido: Wilmer eligió «A · Guardar» en la tarjeta del hilo de App «¿Cambio el botón «Guardar copia» de la tarjeta de copia por «Guardar»?» (16 oct, 17:04:33Z = 11:04 a. m. CR; fotos en `/mnt/project-files/app/v762-preguntas/`).** `bk_btn` pasa a «Guardar» / «Save» (tabla de arriba), en un renglón en todos los tamaños.
 - **Las tarjetas no salen con el recorrido de Hoy por retomar** (`S.tourStep`). Con una hoja o una confirmación abiertas quedan debajo; no se esconden al dibujar Hoy, para que nada brinque.
 - **Fechas:** una fecha ISO con hora se acepta y se guarda como día. **Una fecha futura** (un archivo de otro teléfono con el reloj adelantado) se descarta como una fecha rota: si no, escondería las tarjetas sin límite. Mecanismo de este spec, no decidido por Wilmer.
 - **Regla 8** (`sy_install` con los pasos de `inst_s1`–`inst_s3`) queda para cuando vuelva el respaldo: `sy_install` está escondido. **Regla 9** (`navigator.share` si falla `<a download>`) no está hecha: no se puede comprobar sin un iPhone.
