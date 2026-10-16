@@ -35,14 +35,18 @@ def interes_mes(saldo, apr):
 
 
 # --------------------------------------------------------------------------- simular
-def simular(deudas, pago_mes, metodo, tope=TOPE_MESES, g=0, int1=None):
+def simular(deudas, pago_mes, metodo, tope=TOPE_MESES, g=0, int1=None, orden1=None):
     """8d.1 (15 oct), agregado por otro agente desde el spec: `g` es lo pagado este mes a deudas
     quitadas (regla A). Con g > 0 el mes 1 usa el pago reducido
     max(min(pago_mes, suma de mínimos de las deudas que quedan), pago_mes - g); del mes 2 en adelante,
     el pago entero. Lo que falta en el mes 1 no pasa al mes siguiente. Con g = 0 nada cambia.
     8e.1 (15 oct, H1), agregado por otro agente desde el spec: `int1` (id -> monto) es el interés del
     mes 1 de cada deuda (lo arma `interes_mes1`). Una deuda que no está en `int1` cobra su interés de
-    siempre. Solo vale en el mes 1; con int1 = None nada cambia."""
+    siempre. Solo vale en el mes 1; con int1 = None nada cambia.
+    8e.9 (H8, 16 oct), agregado por otro agente desde el spec: `orden1` (id -> saldo) es el saldo con que empezó el mes
+    de cada deuda, solo para ORDENAR el mes 1 (lo arma `saldos_para_ordenar`). «Para ordenar, a la deuda con plata extra
+    este mes se le hace el mismo mes 1 del motor (interés y mínimo) desde su saldo con esa plata sumada; las demás se
+    ordenan como siempre». Los montos siguen saliendo del saldo de `deudas`. Con orden1 = None nada cambia."""
     pago_mes = dec(pago_mes)
     g = dec(g)
     ds = []
@@ -107,6 +111,20 @@ def simular(deudas, pago_mes, metodo, tope=TOPE_MESES, g=0, int1=None):
         # pagar pólizas y mínimos, con el saldo que queda en ese momento. Sin compras a cuotas (C5).
         for d in ds:
             d['queda'] = d['due'] - d['pago']
+        # 8e.9 (H8): en el mes 1, la deuda que empezó el mes con otro saldo (plata extra, o lo pagado de más de F5 A, que
+        # cuenta como plata extra) se ordena con el mes 1 del motor desde ese saldo: interés (con 8e.5, el mayor entre ese
+        # interés y el que ya trae `int1`, que nunca pasa del de ese saldo salvo por lo ya anotado) y mínimo (C4).
+        # SUPUESTO: «el mismo mes 1 del motor» incluye la regla de 8e.5 cuando está puesta (int1).
+        if m == 1 and orden1 is not None:
+            for d in ds:
+                sv = dec(orden1.get(d['id'], d['bal']))
+                if sv == d['bal']:
+                    continue
+                iv = interes_mes(sv, d['apr'])
+                if int1 is not None and d['id'] in int1:
+                    iv = max(iv, dec(int1[d['id']]))
+                dm = sv + iv
+                d['queda'] = dm - min(dm, max(Decimal(0), d['min'] - d['ins']))   # = due - (póliza + parte del mínimo)
         cand = [d for d in ds if not d['cuota']]
         if metodo == 'snowball':
             # C2 (aclaración 14 oct): saldo menor; empate: la que está antes en la lista; «faltan» última
@@ -205,15 +223,16 @@ def a_colones(x):
     return dec(x).quantize(Decimal(1), rounding=ROUND_HALF_UP)
 
 
-def partes_del_mes(base, pago_mes, metodo, g=0, int1=None):
+def partes_del_mes(base, pago_mes, metodo, g=0, int1=None, orden1=None):
     """F5 propuesta A: «su parte del pago del mes» = lo que cada deuda recibe en el mes 1 de `simular`
     sobre la base del mes (póliza + mínimo + extra), a colones enteros por mayor resto para que las
     partes sumen exacto el presupuesto redondeado. Devuelve (dict id -> parte entera, resultado de simular).
     SUPUESTO: «el presupuesto redondeado» = la suma de lo que el mes 1 reparte, redondeada a colones
     (es el presupuesto cuando todo se gasta; si el mes 1 salda todo y sobra, sobra y no se reparte).
     SUPUESTO: en el mayor resto, un empate de restos lo gana la deuda que está antes en la lista.
-    `int1` (16 oct, 8e.5 H4): el interés del mes 1 de cada deuda (lo arma `interes_h4`); None, como antes."""
-    r = simular(base, pago_mes, metodo, g=g, int1=int1)   # 8d.1 (15 oct): el mes 1 con el pago reducido por g
+    `int1` (16 oct, 8e.5 H4): el interés del mes 1 de cada deuda (lo arma `interes_h4`); None, como antes.
+    `orden1` (16 oct, 8e.9 H8): los saldos para ordenar el mes 1 (`saldos_para_ordenar`); None, como antes."""
+    r = simular(base, pago_mes, metodo, g=g, int1=int1, orden1=orden1)   # 8d.1 (15 oct): el mes 1 con el pago reducido por g
     if not r['ok'] or not r['pagos']:
         return None, r
     crudo = [(d['id'], r['pagos'][0].get(d['id'], Decimal(0))) for d in base]
@@ -285,6 +304,27 @@ def interes_h4(base_reparto, pagos, hoy):
     return interes_mes1(None, pagos, hoy, base_f1=base_reparto)
 
 
+def saldos_para_ordenar(deudas_hoy, pagos, hoy, base_f1=None):
+    """8e.9 (H8, 16 oct), agregado por otro agente desde el spec: «el orden del reparto del mes 1 (cuál es la deuda del mes
+    y a cuál pasa lo de más después) sale de los saldos con que empezó el mes: para cada deuda, su base F1 más el capital de
+    su plata extra de este mes (el capital como en la aclaración F1)». Capital = total − interés − póliza, sin bajar de 0.
+    Lo pagado de más de F5 A cuenta como plata extra (F5 A): ya está dentro de la base F1 (F1 suma el capital de todos los
+    pagos normales), así que no se suma otra vez. SUPUESTO: es la lectura de «los saldos con que empezó el mes»; sumarlo
+    dos veces (F1 + lo pagado de más) daría un saldo que la deuda nunca tuvo.
+    SUPUESTO: una deuda agregada este mes ('nueva') también suma su plata extra (el spec dice «para cada deuda»).
+    Devuelve {id: saldo}."""
+    if base_f1 is None:
+        base_f1 = base_del_mes(deudas_hoy, pagos, hoy)
+    mes = _mes(hoy)
+    cap = {}
+    for p in pagos:
+        if not p.get('extra') or _mes(p['date']) != mes:
+            continue
+        c = max(Decimal(0), dec(p['total']) - dec(p.get('interest', 0)) - dec(p.get('ins', 0)))
+        cap[p['debt']] = cap.get(p['debt'], Decimal(0)) + c
+    return {d['id']: dec(d['balance']) + cap.get(d['id'], Decimal(0)) for d in base_f1}
+
+
 def hay_pagos_este_mes(pagos, hoy):
     """8e.1 B: «si este mes hay algún pago (normal, "Me cayó plata extra" o a una deuda quitada)»."""
     return any(_mes(p['date']) == _mes(hoy) for p in pagos)
@@ -345,7 +385,7 @@ def mes1_regla_b(deudas_hoy, pagos, hoy, partes, en_cero=()):
     return fin, intereses, polizas
 
 
-def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=False, h4=False):
+def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=False, h4=False, h8=False):
     """F2/F5: simula desde la base del mes; mes 1 = mes de hoy; fin = mes de hoy + (N-1).
     f5='B': todo pago normal vuelve entero a la base (F5 decidido: pagar de más no adelanta).
     f5='A' (propuesta, por defecto): lo que los pagos normales de este mes a una deuda pasan de su
@@ -366,7 +406,11 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=F
     h4=True (8e.5, 16 oct; agregado por otro agente desde el spec): el reparto del mes 1 cobra el interés de `interes_h4`:
     las partes (F5 A y las filas de la regla B, con su «queda en cero») con la base F1, y el mes 1 de «Lo de más va a»
     (los `hits` del mes 1) con la base con F5 A. El final del mes 1 de la regla B no cambia (`mes1_regla_b`), salvo por
-    las filas nuevas. Solo con f5='A' y h1='B'. Con h4=False (por defecto), como antes: las otras pruebas no cambian."""
+    las filas nuevas. Solo con f5='A' y h1='B'. Con h4=False (por defecto), como antes: las otras pruebas no cambian.
+    h8=True (8e.9, 16 oct; agregado por otro agente desde el spec): todos los repartos del mes 1 desde la base (las partes
+    y filas de la regla B, con su «queda en cero», y el mes 1 de «Lo de más va a») se ORDENAN con `saldos_para_ordenar`
+    (base F1 + capital de la plata extra de este mes); los montos no cambian de base. Desde el mes 2, como siempre.
+    Solo con f5='A' y h1='B'. Con h8=False (por defecto), como antes."""
     if h1 is True:
         h1 = 'A'
     base = base_del_mes(deudas_hoy, pagos, hoy)
@@ -375,8 +419,10 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=F
     g = pagado_a_quitadas(deudas_hoy, pagos, hoy)   # 8d.1 (15 oct), agregado por otro agente desde el spec
     h4 = h4 and f5 == 'A' and h1 == 'B'
     i4 = (lambda b: interes_h4(b, pagos, hoy)) if h4 else (lambda b: None)
+    h8 = h8 and f5 == 'A' and h1 == 'B'
+    o1 = saldos_para_ordenar(deudas_hoy, pagos, hoy, base_f1) if h8 else None   # 8e.9 (H8): el orden del mes 1
     if f5 == 'A':
-        partes, _ = partes_del_mes(base, pago_mes, metodo, g, int1=i4(base))
+        partes, _ = partes_del_mes(base, pago_mes, metodo, g, int1=i4(base), orden1=o1)
         if partes is not None:  # SUPUESTO: si el plan no se puede simular (short/never) no hay partes: como B
             mes = _mes(hoy)
             pagado = {}
@@ -397,9 +443,9 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=F
         raise ValueError(f5)
     if h4:
         int1 = i4(base)   # 8e.5: el mes 1 de «Lo de más va a» (F6) arranca de la base con F5 A
-    r = simular(base, pago_mes, metodo, g=g, int1=int1)   # 8d.1: mes 1 con el pago reducido; 8e.1 A: su interés
+    r = simular(base, pago_mes, metodo, g=g, int1=int1, orden1=o1)   # 8d.1: mes 1 con el pago reducido; 8e.1 A: su interés; 8e.9: su orden
     if h1 == 'B' and f5 == 'A' and r['ok'] and hay_pagos_este_mes(pagos, hoy):
-        partes, rp = partes_del_mes(base_f1, pago_mes, metodo, g, int1=i4(base_f1))   # 8e.5: las filas, con la base F1
+        partes, rp = partes_del_mes(base_f1, pago_mes, metodo, g, int1=i4(base_f1), orden1=o1)   # 8e.5: las filas, con la base F1; 8e.9: su orden
         if partes is not None:
             en_cero = {i for i, v in rp['saldos'][0].items() if v == 0}
             fin, intereses, _pol = mes1_regla_b(deudas_hoy, pagos, hoy, partes, en_cero)
@@ -1179,6 +1225,119 @@ def pruebas_8e1(semilla=815, n=1500):
         c['f4_antes'], c['casos'], c['f4_A'], c['f4_A_con_quitada'], c['f4_N2']))
 
 
+def pruebas_8e9(semilla=89, n=1500):
+    """8e.9 (H8, 16 oct), agregado por otro agente desde el spec: la plata extra a otra deuda no cambia la deuda del mes.
+    El orden del reparto del mes 1 sale de los saldos con que empezó el mes (base F1 + capital de la plata extra)."""
+    print('== 8e.9 H8: la plata extra a otra deuda no cambia la deuda del mes ==')
+    hoy = '2026-10-14'
+    # (a) El ejemplo del spec (ysi_azar.py, semilla 41, caso 97): bola de nieve, ₡152,001 al mes. Visa Roja ₡181,000 al 12 % y
+    #   Banco Azul ₡268,000 al 30 % (cuota ₡27,000). El spec no da el mínimo de Visa Roja: le pongo ₡9,050 (5 %); con cualquier
+    #   mínimo menor que ₡125,001 el mes pide ₡125,001 a Visa Roja (la más chica después de mínimos) y ₡27,000 a Banco Azul.
+    #   Se pagan las dos el 14 (interés del mes: Visa 1,810; Banco 6,700) y después ₡100,000 de plata extra a Banco Azul.
+    #   Hoy: Visa 181,000 + 1,810 - 125,001 = 57,809; Banco 268,000 + 6,700 - 27,000 - 100,000 = 147,700.
+    #   Base F1: Visa 181,000; Banco 147,700 + 20,300 = 168,000 (más chica que Visa: sin la regla pasa a ser la deuda del mes).
+    #   Con la regla se ordena con 168,000 + 100,000 = 268,000: Visa sigue primero y las partes suman ₡152,001.
+    V = deuda('v', 57809, 12, 9050); B = deuda('b', 147700, 30, 27000)
+    ps = [pago_normal('v', '2026-10-14', 125001, 1810), pago_normal('b', '2026-10-14', 27000, 6700),
+          pago_normal('b', '2026-10-14', 100000, extra=True)]
+    f1 = base_del_mes([V, B], ps, hoy)
+    assert [d['balance'] for d in f1] == [D(181000), D(168000)], f1
+    o1 = saldos_para_ordenar([V, B], ps, hoy)
+    assert o1 == {'v': D(181000), 'b': D(268000)}, o1
+    con, _ = partes_del_mes(f1, 152001, 'snowball', int1=interes_h4(f1, ps, hoy), orden1=o1)
+    sin, _ = partes_del_mes(f1, 152001, 'snowball', int1=interes_h4(f1, ps, hoy))
+    assert con == {'v': D(125001), 'b': D(27000)}, con
+    assert sin != con and sin['b'] > 27000, sin    # sin la regla Banco Azul vuelve a pedir lo de más: la prueba puede fallar
+    r, _ = terminas([V, B], ps, hoy, 152001, 'snowball', h4=True, h8=True, detalle=True)
+    assert r['hits'][0] == ['v'], r['hits'][0]     # el mes 1 de «Lo de más va a» (F6): Visa Roja
+    print('  (a) ejemplo del spec ok: partes', {k: int(v) for k, v in con.items()}, '(sin la regla:', {k: int(v) for k, v in sin.items()}, ')')
+    # (b) Al azar: pagos de este mes (nada, a medias, justo y a veces de más) y después plata extra a una deuda (la plata extra
+    #   baja la base F1 de esa deuda, que no la cuenta). Con la regla:
+    #   - el orden del mes 1 (de las filas, base F1, y de «Lo de más va a», base con F5 A) es el mismo antes y después de la
+    #     plata extra (los saldos con que empezó el mes no cambian);
+    #   - si la plata extra va a otra deuda (no a una que recibe lo de más este mes), la deuda del mes no cambia, y sin pagos de
+    #     más (F5 A) las filas (lo pagado o su parte, lo mayor) no suman más que el pago del mes (lo que mide extra_cambia.py);
+    #   - «Terminás» queda igual o antes (F3).
+    #   Sin la regla (h8 apagado) alguna de esas tiene que fallar, si no la prueba no sirve.
+    rng = random.Random(semilla)
+    c = {'casos': 0, 'a_otra': 0, 'f5a': 0, 'orden_cambia': 0, 'mes_cambia': 0, 'filas_de_mas': 0, 'atrasa': 0,
+         'sin_regla_orden': 0, 'sin_regla_mes': 0, 'sin_regla_filas': 0}
+    def orden1(r):
+        return r['orden'][0] if r['orden'] else []
+    while c['casos'] < n:
+        ds = []
+        for j in range(rng.choice([2, 2, 3, 4])):
+            bal = rng.randrange(30, 900) * 1000; apr = rng.choice([12, 18, 24, 30, 36, D('36.48')])
+            ins = rng.choice([0, 0, 1500]); mn = max(5000, round(bal * rng.choice([0.03, 0.05, 0.08]) / 1000) * 1000)
+            ds.append(deuda('d%d' % j, bal, apr, mn, ins, cuota=rng.random() < 0.1))
+        met = rng.choice(['snowball', 'snowball', 'avalanche'])
+        t = rng.choice([24, 30, 36])
+        for d in ds:
+            if d['cuota']:
+                d['apr'] = D(0); d['ins'] = D(0)
+            elif met == 'avalanche' and rng.random() < 0.8:   # avalancha: solo cambia algo con tasas iguales
+                d['apr'] = D(t)
+        pm = int(sum(techo(min(d['min'], d['balance'] + interes_mes(d['balance'], d['apr']) + d['ins'])) for d in ds)) + rng.choice([0, 10000, 40000, 120000, 300000])
+        hoy_ds = [dict(d) for d in ds]; pagos = []
+        partes0, _ = partes_del_mes(base_del_mes(hoy_ds, pagos, hoy), pm, met)
+        if partes0 is None:
+            continue
+        demas = False
+        for d in hoy_ds:
+            parte = partes0.get(d['id'], Decimal(0))
+            modo = rng.choice(['nada', 'justo', 'justo', 'justo', 'medias', 'demas'])
+            if parte <= 0 or modo == 'nada':
+                continue
+            debe = int(d['balance'] + interes_mes(d['balance'], d['apr']) + d['ins'])
+            tot = {'demas': min(debe, int(parte) + rng.choice([5000, 30000, 100000])), 'medias': (parte / 2).to_integral_value()}.get(modo, parte)
+            demas = demas or tot > parte
+            _anotar(d, pagos, tot, False, '2026-10-05')
+        vivas = [d for d in hoy_ds if d['balance'] > 1000 and not d['cuota']]
+        if not vivas:
+            continue
+        def mirar(h8):
+            f1 = base_del_mes(hoy_ds, pagos, hoy)
+            o = saldos_para_ordenar(hoy_ds, pagos, hoy) if h8 else None
+            pt, rp = partes_del_mes(f1, pm, met, int1=interes_h4(f1, pagos, hoy), orden1=o)
+            r6 = terminas(hoy_ds, pagos, hoy, pm, met, h4=True, h8=h8, detalle=True)[0]
+            return pt, rp, r6
+        a_pt, a_rp, a_r6 = mirar(True)
+        if a_pt is None or not a_r6['ok']:
+            continue
+        x = rng.choice(vivas)
+        otra = x['id'] not in a_rp['hits'][0] and x['id'] not in (a_r6['hits'][0] if a_r6['hits'] else [])
+        _anotar(x, pagos, min(int(x['balance']), rng.choice([5000, 30000, 100000, 300000])), True, '2026-10-09')
+        # «a otra deuda»: además, la plata extra no la deja debiendo menos que su mínimo (si la deja en cero o debajo de su
+        # mínimo, su parte baja y lo que suelta pasa a la deuda del mes: es el «salvo cuando la deja debiendo menos que la fila»)
+        otra = otra and x['balance'] > 2 * x['min']
+        if any(0 < d['balance'] < 1 for d in hoy_ds):
+            continue   # céntimos sueltos (la plata extra se escribe en colones enteros): es H6/N4, no H8
+        sigue = {d['id'] for d in hoy_ds if d['balance'] > 0}
+        pagado = {d['id']: a_colones(sum((p['total'] for p in pagos if p['debt'] == d['id'] and not p['extra']), Decimal(0))) for d in hoy_ds}
+        c['casos'] += 1; c['a_otra'] += otra; c['f5a'] += demas
+        for h8 in (True, False):
+            pt, rp, r6 = mirar(h8)
+            fallo = {}
+            fallo['orden'] = ([i for i in orden1(rp) if i in sigue] != [i for i in orden1(a_rp) if i in sigue]
+                              or [i for i in orden1(r6) if i in sigue] != [i for i in orden1(a_r6) if i in sigue])
+            fallo['mes'] = otra and (rp['hits'][0][:1] != a_rp['hits'][0][:1] or r6['hits'][0][:1] != a_r6['hits'][0][:1])
+            fallo['filas'] = otra and not demas and sum(max(pt.get(i, Decimal(0)), pagado[i]) for i in pagado) > pm
+            if h8:
+                c['orden_cambia'] += fallo['orden']; c['mes_cambia'] += fallo['mes']; c['filas_de_mas'] += fallo['filas']
+                if not (r6['ok'] and r6['meses'] <= a_r6['meses']):
+                    c['atrasa'] += 1
+                    print('  ATRASA', a_r6['meses'], r6['meses'], met, pm, [(d['id'], d['balance'], d['apr'], d['min'], d['ins'], d['cuota']) for d in hoy_ds], x['id'], [(p['debt'], p['total'], p['interest'], p['ins'], p['extra']) for p in pagos])
+                if any(fallo.values()):
+                    print('  FALLA', fallo, met, pm, [(d['id'], d['balance'], d['apr'], d['min'], d['ins']) for d in hoy_ds], x['id'])
+            else:
+                c['sin_regla_orden'] += fallo['orden']; c['sin_regla_mes'] += fallo['mes']; c['sin_regla_filas'] += fallo['filas']
+    print('  ', c)
+    assert c['orden_cambia'] == 0 and c['mes_cambia'] == 0 and c['filas_de_mas'] == 0 and c['atrasa'] == 0, c
+    assert c['sin_regla_orden'] > 0 and c['sin_regla_mes'] > 0 and c['sin_regla_filas'] > 0, 'sin la regla nada cambia: la prueba no puede fallar'
+    print('  OK con la regla (%d casos, %d con la plata extra a otra deuda, %d con pagos de más): el orden del mes 1, la deuda del mes y las filas no cambian y «Terminás» no se atrasa. Sin la regla: el orden cambia en %d, la deuda del mes en %d y las filas pasan del pago del mes en %d' % (
+        c['casos'], c['a_otra'], c['f5a'], c['sin_regla_orden'], c['sin_regla_mes'], c['sin_regla_filas']))
+
+
 if __name__ == '__main__':
     pruebas_banco()
     pruebas_a_mano()
@@ -1187,4 +1346,5 @@ if __name__ == '__main__':
     pruebas_F5_A()
     pruebas_quitada_8d1()
     pruebas_8e1()
+    pruebas_8e9()
     print('TODO PASÓ')
