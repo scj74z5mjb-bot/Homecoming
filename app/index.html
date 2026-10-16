@@ -1904,9 +1904,18 @@ let nudgeBoot=false;
 function standalone(){try{if(matchMedia('(display-mode: standalone)').matches)return true;}catch(e){}return navigator.standalone===true;}
 function instIOS(){const ua=navigator.userAgent||'';return nudgeBoot&&/iPhone/.test(ua)&&!/Instagram|FBAN|FBAV|FB_IAB|CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)&&!standalone()&&(d=>d==null||d>=7)(daysSince(nudgeOf('inst')));}
 function shInst(){openSheet(`<h3>${t('inst_h')}</h3><p class="body">${t('inst_b')}</p><p class="body">${t('inst_s1')}</p><p class="body">${t('inst_s2')}</p><p class="body">${t('inst_s3')}</p><div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`,{k:'inst',f:shInst});}
-function nudgeCard(){if(onb()||wiz||S.demo||!S.debts.length||(!S.toured&&S.tourStep&&S.tourStep.t==='today')||!nudgeGate())return null;return instIOS()?'inst':bkDue()?'bk':null;}
+/* v7.62 · spec U3 regla 3 · Android: sin tarjeta hasta que llega beforeinstallprompt (se guarda; prompt() sirve una vez). Sale con el plan terminado (la primera vez, en la vuelta a Hoy
+   después de Armá tu plan: el bkAt del primer plan no es tarjeta atendida). «Ahora no» la esconde 30 días; appinstalled o el modo instalado la quitan.
+   El evento llega cuando quiere: Hoy se vuelve a dibujar solo si está a la vista, sin hoja, confirmación ni recorrido, y si cambia la tarjeta */
+let bip=null;
+function instAnd(){return !!bip&&/Android/.test(navigator.userAgent||'')&&!standalone()&&!needsPlan()&&(d=>d==null||d>=30)(daysSince(nudgeOf('inst')));}
+function nudgeNow(){try{const was=(document.querySelector('#view .nudge')||{}).id||'',k=nudgeCard(),now=k==='bk'?'bkCard':k?'instCard':'';if(was!==now&&tab==='today'&&!setScr&&!onb()&&!wiz&&!sheetOpen()&&!askOpen()&&tourI<0)render(true);}catch(e){}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;nudgeNow();});
+addEventListener('appinstalled',()=>{bip=null;nudgeNow();});
+function nudgeCard(){if(onb()||wiz||S.demo||!S.debts.length||(!S.toured&&S.tourStep&&S.tourStep.t==='today')||!nudgeGate())return null;return instIOS()?'inst':instAnd()?'and':bkDue()?'bk':null;}
 function nudgeHTML(){const k=nudgeCard(),later=x=>`<button class="btn soft small" data-action="nudge-later" data-k="${x}">${t('name_later')}</button>`;
   if(k==='inst')return `<section class="card nudge" id="instCard"><p class="nudge-q">${t('inst_card')}</p><div class="btnrow"><button class="btn small" data-action="inst-how">${t('inst_how')}</button>${later('inst')}</div></section>`;
+  if(k==='and')return `<section class="card nudge" id="instCard" data-os="android"><p class="nudge-q">${t('inst_card_and')}</p><div class="btnrow"><button class="btn small" data-action="inst-android">${t('inst_android')}</button>${later('inst')}</div></section>`;
   return k==='bk'?`<section class="card nudge" id="bkCard"><p class="nudge-q">${t('bk_card')}</p><div class="btnrow"><button class="btn small" data-action="bk-save">${t('bk_btn')}</button>${later('bk')}</div></section>`:'';}
 function nudgeLater(k){S.nudge=Object.assign({},S.nudge&&typeof S.nudge==='object'?S.nudge:{},{[k]:localISO()});save(true);}
 function downloadFile(name,text,type,okMsg){try{const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);toast(okMsg||t('backup_done'));}catch(e){toast(t('backup_fail'));}}
@@ -3096,6 +3105,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'name-save':S.name=cleanName(($('hName')||{}).value).slice(0,30);S.nameAsked=true;save();transition(()=>render(true));break;
     case 'name-later':S.nameAsked=true;save();transition(()=>render(true));break;
     case 'nudge-later':if(b.dataset.k==='inst'||b.dataset.k==='bk'){nudgeLater(b.dataset.k);transition(()=>render(true));}break; /* v7.62 · spec U3 · «Ahora no» de una tarjeta de Hoy */
+    case 'inst-android':if(bip){const e=bip;bip=null;try{const r=e.prompt();if(r&&r.catch)r.catch(()=>{});}catch(x){}transition(()=>render(true));}break; /* v7.62 · spec U3 regla 3 · «Instalar» usa el evento guardado una sola vez */
     case 'inst-how':shInst();break; /* v7.62 · spec U3 regla 2 · los pasos para ponerla en el inicio */
     case 'bk-save':bkDownload();transition(()=>render(true));break; /* v7.62 · spec U3 regla 4 · «Guardar copia» baja el mismo archivo que «Descargar respaldo» */
     case 'total':shTotal();break;
