@@ -232,6 +232,7 @@ async def main():
     z=await pg.evaluate("(()=>{const sh=document.getElementById('sheet'),i=$('stkBig');return {meta:sh.querySelector('.stk-meta').textContent,name:sh.querySelector('h3').textContent,w:i?i.naturalWidth:0}})()")
     R['zoom']=z; R['zoom_ok']=z=={'meta':'Para arrancar · No. 01','name':'Tu plan armado','w':960} and reqs==[['stk','stk-01.webp']]
     await pg.click('#sheet [data-action=close]'); await pg.wait_for_timeout(350)  # vuelve al álbum (6e8)
+    await pg.evaluate("delete WEBP['stk_fund0']")  # v7.61 (spec 6i, «09 a 26»): los 26 tienen imagen; se quita la del primer logro ganado que antes no tenía imagen (fund0, del ejemplo) para seguir probando el sticker de código, que queda de respaldo
     i=await pg.evaluate("[...document.querySelectorAll('#sheet button.ach-slot.on')].findIndex(b=>!WEBP['stk_'+b.dataset.id])")
     await pg.evaluate(f"document.querySelectorAll('#sheet button.ach-slot.on')[{i}].scrollIntoView({{block:'center'}})")
     await pg.click(f'#sheet button.ach-slot.on >> nth={i}'); await pg.wait_for_timeout(500)
