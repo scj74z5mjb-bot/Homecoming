@@ -31,6 +31,7 @@ async def main():
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     await pg.goto(APP); await pg.wait_for_timeout(400)
     await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("ACH.slice(8).forEach(a=>{delete WEBP['stk_'+a.id]});render()"); await pg.wait_for_timeout(200)  # v7.61 (spec 6i, «09 a 26»): los 26 tienen imagen; se quitan 09 a 26 en la página para seguir midiendo el sticker de código, que queda de respaldo
     malos=[]
     for lang in ('en','es'):
       r=await pg.evaluate(JS,lang); R[lang]=r
