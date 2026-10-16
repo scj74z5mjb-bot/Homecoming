@@ -16,6 +16,8 @@ El interruptor del respaldo (U1, «Pruebas que necesitan el respaldo encendido»
 Las partes que necesitan el respaldo ponen `window.HC_RESPALDO=true` con add_init_script antes de cargar; u1-4 y la primera parte de u1-4b corren sin esa línea.
 
 Con v7.61 (16 oct): fallan u1-4, u1-4b, u3-1 a u3-7 y u3-10 (lo nuevo no existe); pasan u3-8 y u3-9 (negativas), con las dos letras.
+16 oct (tarde), 3A: restaurar un archivo NO toma su `nudge` (se queda el del teléfono que restaura, o ausente); `bkAt` sí entra. u3-7 y u3-7b lo prueban así
+(con el spec anterior esperaban lo contrario); el `nudge` roto o futuro del archivo se sigue descartando (okFile, regla 6), y lo guardado con fechas futuras también.
 Para ver que cada caso puede fallar, se corrió además contra una maqueta de la v7.62 hecha fuera del repo (pasa entera) y contra 18 mutaciones de esa
 maqueta, una por cada «Se rompe si…»: cada una tumbó su caso.
 
@@ -201,6 +203,11 @@ def es_fecha_iso(v):
 def es_dia(v, f):
     """v es una fecha ISO válida del día f ('YYYY-MM-DD')."""
     return es_fecha_iso(v) and v[:10] == f
+
+
+def sin_nudge(v):
+    """«Ausente»: no existe, es null o no trae ninguna de las dos fechas."""
+    return v == '__ausente__' or v is None or (isinstance(v, dict) and not v.get('inst') and not v.get('bk'))
 
 
 def nudge_de(v, campo):
@@ -793,8 +800,10 @@ async def restaurar(pg, datos):
 async def u3_7(nueva):
     """U3 prueba 7 · regla 6 (okFile): un archivo con bkAt:"no es fecha" (y "2026-13-45") o nudge roto ("roto", {inst:"ayer", bk:12345}) entra sin «NaN» y sin
     caerse, y esos valores se descartan (quedan ausentes o en una fecha ISO válida que no es la rota). En la misma corrida, un archivo con bkAt y nudge válidos
-    los conserva. También: el archivo de «Descargar respaldo» trae bkAt y nudge (regla 6: «Sí van en el archivo de respaldo»).
-    Se rompe si… okFile no los valida (la fecha rota queda en S y puede dar NaN)."""
+    conserva el bkAt. También: el archivo de «Descargar respaldo» trae bkAt y nudge (regla 6: «Sí van en el archivo de respaldo»).
+    3A (16 oct, tarde): restaurar NO toma el nudge del archivo: en la misma corrida, el teléfono sin nudge sigue sin nudge y el que tenía uno propio conserva
+    el suyo, aunque el archivo traiga un nudge válido (control: el archivo sí lo trae y el teléfono sí tenía el suyo antes). El bkAt válido sí entra.
+    Se rompe si… okFile no los valida (la fecha rota queda en S y puede dar NaN), o el nudge del archivo entra al restaurar."""
     R = {}
     ctx, pg, errs = await nueva()
     await con_estado(pg, est(bkAt='2026-09-15', nudge={'inst': '2026-09-20', 'bk': '2026-09-15'}))
@@ -826,15 +835,32 @@ async def u3_7(nueva):
         await recargar(pg); await a_hoy(pg)
         R[f'ok_u3_7_{nom_}_recargar_sin_nan'] = await sin_nan(pg) and [x['name'] for x in await pg.evaluate("()=>S.debts")] == nombres
         R[f'errores_u3_7_{nom_}'] = errs; await ctx.close()
+    # bueno: bkAt válido entra; el nudge del archivo NO (3A). Dos teléfonos: uno sin nudge y otro con el suyo
+    bueno = dict(base, bkAt='2026-09-15', nudge={'inst': '2026-09-20', 'bk': '2026-09-15'})
     ctx, pg, errs = await nueva()
     await con_estado(pg, est())
-    R['info_u3_7_bueno_confirmo'] = await restaurar(pg, dict(base, bkAt='2026-09-15', nudge={'inst': '2026-09-20', 'bk': '2026-09-15'}))
+    R['ok_control_u3_7_bueno_sin_nudge_antes'] = sin_nudge(await S(pg, 'nudge'))
+    R['info_u3_7_bueno_confirmo'] = await restaurar(pg, bueno)
     await a_hoy(pg)
     R['ok_control_u3_7_bueno_entra'] = [x['name'] for x in await pg.evaluate("()=>S.debts")] == nombres
     R['u3_7_bueno_queda'] = [await S(pg, 'bkAt'), await S(pg, 'nudge')]
     R['ok_u3_7_bueno_conserva_bkAt'] = R['u3_7_bueno_queda'][0] == '2026-09-15'
-    R['ok_u3_7_bueno_conserva_nudge'] = nudge_de(R['u3_7_bueno_queda'][1], 'inst') == '2026-09-20' and nudge_de(R['u3_7_bueno_queda'][1], 'bk') == '2026-09-15'
+    R['ok_u3_7_bueno_no_toma_el_nudge_del_archivo'] = sin_nudge(R['u3_7_bueno_queda'][1])
     R['errores_u3_7_bueno'] = errs; await ctx.close()
+    propio = {'inst': '2026-08-01', 'bk': '2026-08-02'}
+    ctx, pg, errs = await nueva()
+    await con_estado(pg, est(bkAt='2026-08-02', nudge=dict(propio)))
+    R['ok_control_u3_7_bueno_propio_lo_tenia_antes'] = await S(pg, 'nudge') == propio
+    R['info_u3_7_bueno_propio_confirmo'] = await restaurar(pg, bueno)
+    await a_hoy(pg)
+    R['ok_control_u3_7_bueno_propio_entra'] = [x['name'] for x in await pg.evaluate("()=>S.debts")] == nombres
+    R['u3_7_bueno_propio_queda'] = [await S(pg, 'bkAt'), await S(pg, 'nudge')]
+    R['ok_u3_7_bueno_propio_conserva_bkAt_del_archivo'] = R['u3_7_bueno_propio_queda'][0] == '2026-09-15'
+    R['ok_u3_7_bueno_propio_conserva_su_nudge'] = R['u3_7_bueno_propio_queda'][1] == propio
+    await recargar(pg); await a_hoy(pg)
+    g = await estado_guardado(pg) or {}
+    R['ok_u3_7_bueno_propio_lo_guardado_igual'] = g.get('nudge') == propio and g.get('bkAt') == '2026-09-15'
+    R['errores_u3_7_bueno_propio'] = errs; await ctx.close()
     return R
 
 
@@ -844,7 +870,8 @@ async def u3_7b(nueva):
     fecha rota, al restaurar un archivo (okFile/restaurar) y al cargar lo guardado; si no, escondería las tarjetas sin límite. Fechas de un año después
     de hoy (reloj fijo, 2 oct 2026 → 2027-10-02): el archivo entra, bkAt y nudge.inst/nudge.bk futuros se descartan y las tarjetas vuelven a salir con sus
     reglas (la de instalar en iPhone/Safari enseguida; la de copia a los 30 días del bkAt que pone la regla 4b). Control de la misma corrida: con fechas de
-    ayer se conservan tal cual, y el nudge.inst de ayer sí frena la de instalar (la puerta de 7 días los usa).
+    ayer, el bkAt del archivo se conserva y el nudge del archivo NO entra al restaurar (3A, 16 oct tarde): sin nudge propio no frena la de instalar, y con uno
+    propio se queda el propio. Lo guardado (carga) con nudge de ayer sí se conserva y sí frena la de instalar (la puerta de 7 días lo usa; 3A no lo toca).
     Se rompe si… okFile o la carga aceptan una fecha futura (la tarjeta de instalar no sale, o bkAt queda en 2027 y la de copia no sale nunca)."""
     R = {}
     FUT, AYER = fecha(365), fecha(-1)
@@ -899,17 +926,31 @@ async def u3_7b(nueva):
     R['u3_7b_guardado_futuro_dia30_bkAt'] = await S(pg, 'bkAt')
     R['ok_u3_7b_guardado_futuro_a_los_30_dias_sale_la_de_copia'] = await sale(pg, 'bk_card')
     R['errores_u3_7b_guardado_futuro_dia30'] = errs; await ctx.close()
-    # control: fechas de ayer se conservan (archivo y guardado) y sí frenan la de instalar
+    # control: bkAt de ayer del archivo se conserva; su nudge no entra (3A) -> sin nudge propio la de instalar sale; con uno propio se queda el propio
     ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
     await con_estado(pg, est(bkAt=fecha(-3)))
     R['info_u3_7b_archivo_ayer_confirmo'] = await restaurar(pg, dict(base, **ayer))
     await a_hoy(pg)
     R['ok_control_u3_7b_archivo_ayer_entra'] = [x['name'] for x in await pg.evaluate("()=>S.debts")] == nombres
     R['u3_7b_archivo_ayer_queda'] = [await S(pg, 'bkAt'), await S(pg, 'nudge')]
-    R['ok_control_u3_7b_archivo_ayer_se_conserva'] = R['u3_7b_archivo_ayer_queda'] == [AYER, {'inst': AYER, 'bk': AYER}]
+    R['ok_control_u3_7b_archivo_ayer_se_conserva_el_bkAt'] = R['u3_7b_archivo_ayer_queda'][0] == AYER
+    R['ok_control_u3_7b_archivo_ayer_no_toma_el_nudge'] = sin_nudge(R['u3_7b_archivo_ayer_queda'][1])
     await recargar(pg); await a_hoy(pg)
-    R['ok_control_u3_7b_archivo_ayer_frena_la_de_instalar'] = not await sale(pg, 'inst_card')
+    R['ok_control_u3_7b_archivo_ayer_no_frena_la_de_instalar'] = await sale(pg, 'inst_card')
     R['errores_u3_7b_archivo_ayer'] = errs; await ctx.close()
+    propio = {'inst': fecha(-10), 'bk': fecha(-10)}
+    ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
+    await con_estado(pg, est(bkAt=fecha(-3), nudge=dict(propio)))
+    R['ok_control_u3_7b_propio_lo_tenia_antes'] = await S(pg, 'nudge') == propio
+    R['info_u3_7b_propio_confirmo'] = await restaurar(pg, dict(base, **ayer))
+    await a_hoy(pg)
+    R['u3_7b_propio_queda'] = [await S(pg, 'bkAt'), await S(pg, 'nudge')]
+    R['ok_control_u3_7b_propio_entra'] = [x['name'] for x in await pg.evaluate("()=>S.debts")] == nombres
+    R['ok_control_u3_7b_propio_se_conserva_el_bkAt'] = R['u3_7b_propio_queda'][0] == AYER
+    R['ok_control_u3_7b_propio_se_queda_su_nudge'] = R['u3_7b_propio_queda'][1] == propio
+    await recargar(pg); await a_hoy(pg)
+    R['ok_control_u3_7b_propio_con_sus_fechas_sale_la_de_instalar'] = await sale(pg, 'inst_card')
+    R['errores_u3_7b_propio'] = errs; await ctx.close()
     ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
     await con_estado(pg, est(**ayer)); await a_hoy(pg)
     R['u3_7b_guardado_ayer_queda'] = [await S(pg, 'bkAt'), await S(pg, 'nudge')]
