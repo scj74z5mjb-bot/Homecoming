@@ -55,7 +55,8 @@ def simular(deudas, pago_mes, metodo, tope=TOPE_MESES, g=0, int1=None):
     # §B "solo cuentan las deudas con saldo"
     ds = [d for d in ds if d['bal'] > 0]
     res = {'ok': False, 'short': False, 'never': False, 'meses': 0,
-           'interes_total': Decimal(0), 'pagos': [], 'saldos': [], 'hits': []}   # hits (8e.3): mes a mes, a quién le llega lo de más
+           'interes_total': Decimal(0), 'pagos': [], 'saldos': [], 'hits': [],   # hits (8e.3): mes a mes, a quién le llega lo de más
+           'orden': []}   # orden (16 oct, 17c): mes a mes, el orden en que el mes reparte lo de más (C2), aunque no le llegue nada
     if not ds:
         res['ok'] = True  # C6 (aclaración 14 oct): sin deudas con saldo el plan tiene 0 meses
         return res
@@ -115,6 +116,7 @@ def simular(deudas, pago_mes, metodo, tope=TOPE_MESES, g=0, int1=None):
             cand.sort(key=lambda d: (d['faltan'], -d['apr'], d['queda'], d['idx']))
         else:
             raise ValueError(metodo)
+        res['orden'].append([d['id'] for d in cand])
         hit = []
         for d in cand:                      # lo que sobra pasa a la siguiente en el mismo mes
             if resto <= 0:
@@ -203,14 +205,15 @@ def a_colones(x):
     return dec(x).quantize(Decimal(1), rounding=ROUND_HALF_UP)
 
 
-def partes_del_mes(base, pago_mes, metodo, g=0):
+def partes_del_mes(base, pago_mes, metodo, g=0, int1=None):
     """F5 propuesta A: «su parte del pago del mes» = lo que cada deuda recibe en el mes 1 de `simular`
     sobre la base del mes (póliza + mínimo + extra), a colones enteros por mayor resto para que las
     partes sumen exacto el presupuesto redondeado. Devuelve (dict id -> parte entera, resultado de simular).
     SUPUESTO: «el presupuesto redondeado» = la suma de lo que el mes 1 reparte, redondeada a colones
     (es el presupuesto cuando todo se gasta; si el mes 1 salda todo y sobra, sobra y no se reparte).
-    SUPUESTO: en el mayor resto, un empate de restos lo gana la deuda que está antes en la lista."""
-    r = simular(base, pago_mes, metodo, g=g)   # 8d.1 (15 oct): el mes 1 con el pago reducido por g
+    SUPUESTO: en el mayor resto, un empate de restos lo gana la deuda que está antes en la lista.
+    `int1` (16 oct, 8e.5 H4): el interés del mes 1 de cada deuda (lo arma `interes_h4`); None, como antes."""
+    r = simular(base, pago_mes, metodo, g=g, int1=int1)   # 8d.1 (15 oct): el mes 1 con el pago reducido por g
     if not r['ok'] or not r['pagos']:
         return None, r
     crudo = [(d['id'], r['pagos'][0].get(d['id'], Decimal(0))) for d in base]
@@ -268,6 +271,18 @@ def interes_mes1(deudas_hoy, pagos, hoy, base_f1=None):
         if d['id'] in anotado:
             out[d['id']] = max(anotado[d['id']], interes_mes(d['balance'], d['apr']))
     return out
+
+
+def interes_h4(base_reparto, pagos, hoy):
+    """8e.5 (H4, 16 oct), agregado por otro agente desde el spec: en el reparto del mes 1 (las filas de «Cuánto va a
+    cada deuda», la parte de F5 A, la deuda del mes, «Lo de más va a» del mes 1 y «Empezás por»), el interés del mes de
+    cada deuda es el mayor entre el del saldo con que arranca ESE reparto (en céntimos) y el ya anotado en sus pagos
+    normales de este mes. `base_reparto` = la base F1 para las filas y la parte de F5 A; la base con F5 A para F6.
+    La cuenta es la de la regla A de 8e.1 («es la regla A, pero solo para el reparto del mes 1»), con otra base:
+    se pasa a `simular(..., int1=...)`, que también la usa para lo que se cobra (el mínimo o lo que debe, C4).
+    Precisiones del 16 oct (spec 8e.5): una deuda que arranca el reparto en ₡0 no lleva interés (`simular` no la cuenta: solo entran las que tienen
+    saldo), y lo que se cobra con esta regla cuenta para el piso de 8d.1 (`simular` arma el piso con `dueMin`, que ya trae este interés)."""
+    return interes_mes1(None, pagos, hoy, base_f1=base_reparto)
 
 
 def hay_pagos_este_mes(pagos, hoy):
@@ -330,7 +345,7 @@ def mes1_regla_b(deudas_hoy, pagos, hoy, partes, en_cero=()):
     return fin, intereses, polizas
 
 
-def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=False):
+def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=False, h4=False):
     """F2/F5: simula desde la base del mes; mes 1 = mes de hoy; fin = mes de hoy + (N-1).
     f5='B': todo pago normal vuelve entero a la base (F5 decidido: pagar de más no adelanta).
     f5='A' (propuesta, por defecto): lo que los pagos normales de este mes a una deuda pasan de su
@@ -347,15 +362,21 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=F
     (intereses de ¿Y si…?) y de F6 («Lo de más va a»). Con la regla B, el resultado junta el mes 1 de B con los
     meses que siguen; sus `hits` del mes 1 son los del plan desde la base de antes (F6: «a quién le llega lo de más
     este mes sigue saliendo del mes 1 del plan desde la base, como antes»).
-    SUPUESTO: si el plan desde la base no se puede simular (short/never), la regla B no se aplica (no hay partes)."""
+    SUPUESTO: si el plan desde la base no se puede simular (short/never), la regla B no se aplica (no hay partes).
+    h4=True (8e.5, 16 oct; agregado por otro agente desde el spec): el reparto del mes 1 cobra el interés de `interes_h4`:
+    las partes (F5 A y las filas de la regla B, con su «queda en cero») con la base F1, y el mes 1 de «Lo de más va a»
+    (los `hits` del mes 1) con la base con F5 A. El final del mes 1 de la regla B no cambia (`mes1_regla_b`), salvo por
+    las filas nuevas. Solo con f5='A' y h1='B'. Con h4=False (por defecto), como antes: las otras pruebas no cambian."""
     if h1 is True:
         h1 = 'A'
     base = base_del_mes(deudas_hoy, pagos, hoy)
     base_f1 = base
     int1 = interes_mes1(deudas_hoy, pagos, hoy, base) if h1 == 'A' else None
     g = pagado_a_quitadas(deudas_hoy, pagos, hoy)   # 8d.1 (15 oct), agregado por otro agente desde el spec
+    h4 = h4 and f5 == 'A' and h1 == 'B'
+    i4 = (lambda b: interes_h4(b, pagos, hoy)) if h4 else (lambda b: None)
     if f5 == 'A':
-        partes, _ = partes_del_mes(base, pago_mes, metodo, g)
+        partes, _ = partes_del_mes(base, pago_mes, metodo, g, int1=i4(base))
         if partes is not None:  # SUPUESTO: si el plan no se puede simular (short/never) no hay partes: como B
             mes = _mes(hoy)
             pagado = {}
@@ -374,9 +395,11 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=F
             base = nueva
     elif f5 != 'B':
         raise ValueError(f5)
+    if h4:
+        int1 = i4(base)   # 8e.5: el mes 1 de «Lo de más va a» (F6) arranca de la base con F5 A
     r = simular(base, pago_mes, metodo, g=g, int1=int1)   # 8d.1: mes 1 con el pago reducido; 8e.1 A: su interés
     if h1 == 'B' and f5 == 'A' and r['ok'] and hay_pagos_este_mes(pagos, hoy):
-        partes, rp = partes_del_mes(base_f1, pago_mes, metodo, g)
+        partes, rp = partes_del_mes(base_f1, pago_mes, metodo, g, int1=i4(base_f1))   # 8e.5: las filas, con la base F1
         if partes is not None:
             en_cero = {i for i, v in rp['saldos'][0].items() if v == 0}
             fin, intereses, _pol = mes1_regla_b(deudas_hoy, pagos, hoy, partes, en_cero)
@@ -386,7 +409,7 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=F
                   'meses': (1 + r2['meses']) if r2['ok'] else 0,
                   'interes_total': sum(intereses.values(), Decimal(0)) + r2['interes_total'],
                   'pagos': [None] + r2['pagos'], 'saldos': [fin] + r2['saldos'],
-                  'hits': r['hits'][:1] + r2['hits'], 'mes1': fin}
+                  'hits': r['hits'][:1] + r2['hits'], 'orden': r['orden'][:1] + r2['orden'], 'mes1': fin}
             r = rb
     if detalle:
         return r, base

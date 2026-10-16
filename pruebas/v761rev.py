@@ -13,6 +13,13 @@
 #     salen del mismo plan que «Terminás»: ahora salen de `plan_terminas`. Por la misma regla, en objetivo() los meses después del 1 (F6, `vivos`) salen de ese plan;
 #     el mes 1 («Lo de más va a», «Empezás por», «Esa plata va a») sigue saliendo del mes 1 del plan desde la base, como dice 8e.1 B.
 #   El resto de las comprobaciones no cambió.
+# Cambio del 16 oct (spec 8e.5 H4 y 8e.6 H5): lo hizo desde el spec un agente que no construyó el arreglo (regla 12). Fallaba 10 veces en 8 casos por idioma.
+#   - 8e.5: el reparto del mes 1 cobra a cada deuda el mayor entre el interés del saldo con que arranca ese reparto y el ya anotado en sus pagos normales
+#     (FQ.interes_h4; también en lo que se cobra). Lo usan las partes de F5 A y las filas (base F1), «Lo de más va a», «Empezás por» y el recorrido de
+#     ¿Y si…? (base con F5 A), y el plan de «Terminás» (FQ.terminas(..., h4=True)). El final del mes 1 de 8e.1 B no cambia, salvo por las filas nuevas.
+#   - 8e.6: ysi_modelo() arma el recorrido de 17c y lo que hay que anotar a cada deuda; se compara con el nombre, las partes de «así, una vez por deuda»
+#     y «quedan pagadas todas». Tu plan tiene que nombrar solo la deuda del modelo de F6 (antes bastaba la primera).
+#   - ¿Y si…? ya no tiene que nombrar una de las de Tu plan: el spec (8e.5, caso cero-bola) dice que pueden ser distintas (ver el comentario en caso_par).
 #
 # Qué comprueba (cada caso en ES y EN, reloj fijo, sin errores de consola):
 #   1. rev-1 / rev-1b · el caso del revisor (Tarjeta A ₡100,000 al 36 %; Préstamo B que ya pagó su mínimo de ₡10,000 este mes y queda menor que A; pago ₡60,000; bola de nieve; ¿Y si…? ₡20,000):
@@ -96,11 +103,12 @@ REV1B = armar([A1, B1b], [('b', 10000, False)], 60000)
 
 # ---------- 30 variantes con semilla fija ----------
 NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde']
-def objetivo(debts, bud, met, vivos=None, sig=None):
+def objetivo(debts, bud, met, vivos=None, sig=None, int1=None):
     """la deuda que el modelo aparte manda lo de más: el primer mes en que lo de más le llega a alguna de `vivos` (las que tienen saldo hoy; spec F6, revisión 2 del 15 oct).
     None si no hay lo de más o ese mes se reparte a dos. Sin `vivos`, el mes 1, como antes.
-    `sig` (15 oct, 8e.1 B): el plan de «Terminás» (plan_terminas); el mes 1 sale de la base, como antes, y los meses que siguen salen de `sig`"""
-    r = FQ.simular([FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in debts if d['balance'] > 0], bud, met)
+    `sig` (15 oct, 8e.1 B): el plan de «Terminás» (plan_terminas); el mes 1 sale de la base, como antes, y los meses que siguen salen de `sig`
+    `int1` (16 oct, 8e.5 H4): el interés del mes 1 de cada deuda en este reparto (FQ.interes_h4 con la base que se pasa); None, como antes"""
+    r = FQ.simular([FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in debts if d['balance'] > 0], bud, met, int1=int1)
     if not r['ok'] or not r['pagos']: return None
     meses = r['pagos'][:1] + ((sig['pagos'][1:] if sig['ok'] else []) if sig is not None else r['pagos'][1:])
     for m, pm in enumerate(meses if vivos is not None else r['pagos'][:1]):
@@ -138,12 +146,14 @@ VARIANTES = variantes()
 
 # ---------- cálculo propio (Python) del plan desde la base del mes ----------
 def plan_desde_base(est, bud=None, f5='A'):  # f5=None: la base de F1 sin ajustar
-    """la base del mes (F1) con F5 A ya aplicada, y la simulación (fechaquieta_ref), para los pasos 2 y 5"""
+    """la base del mes (F1) con F5 A ya aplicada, y la simulación (fechaquieta_ref), para los pasos 2 y 5.
+    16 oct (8e.5, H4): la parte de F5 A sale del reparto con la base F1 y la simulación, de la base con F5 A, cada una con el interés
+    del mes 1 de FQ.interes_h4 (el mayor entre el de su base y el ya anotado). `plan_desde_base(...)[4]` es ese interés para la base con F5 A."""
     hoy = [FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in est['hoy']]
     pg = [FQ.pago_normal(x['debt'], x['date'], x['total'], x['interest'], 0, x['extra']) for x in est['ps']]
     base = FQ.base_del_mes(hoy, pg, HOY); bud = est['bud'] if bud is None else bud
     if f5 == 'A':
-        partes, _ = FQ.partes_del_mes(base, bud, est['met'])
+        partes, _ = FQ.partes_del_mes(base, bud, est['met'], int1=FQ.interes_h4(base, pg, HOY))
         if partes is not None:
             pagado = {}
             for p in pg:
@@ -156,7 +166,8 @@ def plan_desde_base(est, bud=None, f5='A'):  # f5=None: la base de F1 sin ajusta
                     if sobra > 0: e['balance'] = max(FQ.dec(h['balance']), FQ.dec(d['balance']) - sobra)
                 nueva.append(e)
             base = nueva
-    return base, FQ.simular(base, bud, est['met']), hoy, pg
+    i4 = FQ.interes_h4(base, pg, HOY) if f5 == 'A' else None
+    return base, FQ.simular(base, bud, est['met'], int1=i4), hoy, pg, i4
 
 def plan_terminas(est, partes=()):
     """15 oct (8e.1 B y 8e.2): el plan de «Terminás» del modelo aparte (fechaquieta_ref.terminas, h1='B', detalle=True). `partes` = [(id, monto)]:
@@ -166,7 +177,39 @@ def plan_terminas(est, partes=()):
     for id, v in partes:
         d = next(x for x in hoy if x['id'] == id); d['balance'] = max(Decimal(0), d['balance'] - FQ.dec(v))
         pg.append(FQ.pago_normal(id, HOY, v, 0, 0, True))
-    return FQ.terminas(hoy, pg, HOY, est['bud'], est['met'], h1='B', detalle=True)[0]
+    return FQ.terminas(hoy, pg, HOY, est['bud'], est['met'], h1='B', detalle=True, h4=True)[0]   # h4: 8e.5 en el reparto del mes 1
+
+def ysi_modelo(est, monto):
+    """16 oct (spec 17c, 8e.5 y 8e.6 H5), escrito desde el spec por quien no construyó el arreglo: adónde manda ¿Y si…? «Pongo un pago extra» y
+    cuánto anotar a cada deuda. Recorrido (17c): las deudas con saldo hoy en el orden en que el mes 1 reparte lo de más (el de «Lo de más va a»,
+    F6: la base con F5 A y el interés del mes 1 de 8e.5). Una que el plan ya deja en cero este mes no recibe nada y se pasa a la siguiente.
+    Lo que necesita cada una (8e.6): saldo de hoy + interés que falta (el de su base F1 redondeado a colones − el ya anotado, sin bajar de 0)
+    + póliza que falta (8e.4) − lo que falta de su fila (8e.5: la parte de la base F1 con el interés de H4, menos lo pagado), hacia arriba a
+    colones y sin bajar de 0; con su pago del mes completo, el saldo de hoy. Lo que necesita 0 es la que el plan ya deja en cero.
+    Devuelve (partes [(id, monto)], todas: bool, necesita {id: monto}, orden [ids])."""
+    hoy = [FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in est['hoy']]
+    pg = [FQ.pago_normal(x['debt'], x['date'], x['total'], x['interest'], 0, x['extra']) for x in est['ps']]
+    f1 = FQ.base_del_mes(hoy, pg, HOY); b1 = {d['id']: d['balance'] for d in f1}
+    partes, _ = FQ.partes_del_mes(f1, est['bud'], est['met'], int1=FQ.interes_h4(f1, pg, HOY))
+    _b, rs, _h, _p, _i = plan_desde_base(est)
+    if partes is None or not rs['orden']: return None
+    nec = {}
+    for d in hoy:
+        if d['balance'] <= 0: continue
+        regs = [x for x in pg if x['debt'] == d['id'] and not x.get('extra') and x['date'][:7] == HOY[:7]]
+        pagado = FQ.a_colones(sum((FQ.dec(x['total']) for x in regs), Decimal(0))); parte = partes.get(d['id'], Decimal(0))
+        falta = max(Decimal(0), parte - pagado)
+        if regs and falta == 0: nec[d['id']] = FQ.techo(d['balance']); continue   # 8e.6: «con su pago del mes completo, el saldo de hoy, como hoy»
+        anotado = sum((FQ.dec(x.get('interest', 0)) for x in regs), Decimal(0))
+        i_falta = max(Decimal(0), FQ.a_colones(FQ.interes_mes(b1[d['id']], d['apr'])) - anotado)
+        nec[d['id']] = max(Decimal(0), FQ.techo(d['balance'] + i_falta + FQ.poliza_que_falta(d, pg, HOY) - falta))
+    orden = [i for i in rs['orden'][0] if i in nec]
+    resto = Decimal(monto); out = []
+    for i in orden:
+        if resto <= 0: break
+        if nec[i] <= 0: continue
+        x = min(resto, nec[i]); out.append((i, int(x))); resto -= x
+    return out, resto > 0, {i: int(v) for i, v in nec.items()}, orden
 
 # ---------- página ----------
 def num(s): return int(re.sub(r'\D', '', s) or 0) * (-1 if s.strip().startswith('-') else 1)
@@ -231,13 +274,23 @@ async def caso_par(b, c, lang):
     ok(a['antes'] is not None or a['igual'] or a['todas'], f'el texto no dice ni «antes» ni «no cambia» ni «todas pagadas»: {r["txt"]}')
     # (a) el nombre
     # spec 17c: «Esa plata va a {name}» es la primera del recorrido, el de Tu plan (la base del mes con F5 A, F6); si Tu plan nombra dos («A y B») y el plan ya deja A en cero este mes, A no recibe nada y va a B (17c, aclaración del 15 oct): basta con que sea una de las que nombra Tu plan. Se probó exigir la última (revisión 2, 15 oct) y no vale: una deuda que ya recibió su pago este mes todavía necesita su saldo de hoy (regla de v7.29) y ¿Y si…? la nombra primero (azar-13 y azar-14). Límite: aquí (a) no ve si nombra una que el plan ya deja en cero; (b) sí mide el ahorro de anotarlo ahí
-    if a['primero'] is not None and tp0['nombres']:
-        ok(nombres[a['primero']] in tp0['nombres'], f'(a) ¿Y si…? manda la plata a «{nombres[a["primero"]]}» y Tu plan dice «Lo de más va a {tp0["va_a"]}»' + (' (Tu plan nombra dos: la primera es la del recorrido)' if len(tp0['nombres']) > 1 else ''))
-    if a['partes'] and tp0['nombres']: ok(nombres[a['partes'][0][0]] in tp0['nombres'], f'(a) la primera parte de «así, una vez por deuda» es {nombres[a["partes"][0][0]]} y Tu plan dice «Lo de más va a {tp0["va_a"]}»')
-    esp = objetivo(plan_desde_base(est, f5='A')[0], est['bud'], est['met'], vivos={d['id'] for d in est['hoy'] if d['balance'] > 0}, sig=plan_terminas(est))  # solo las que tienen saldo hoy; el modelo aparte, con la base del mes y F5 A (F6, aclaración del 15 oct)
+    # 16 oct (8e.5, consecuencia escrita en el spec, caso cero-bola): ¿Y si…? y «Lo de más va a» son preguntas distintas y pueden nombrar deudas distintas.
+    # Antes se exigía que ¿Y si…? nombrara una de las de Tu plan y la misma que el modelo de F6; el spec (17c) solo pide que ¿Y si…? se salte las que el plan
+    # ya deja en cero este mes. Ahora: si nombra otra, todas las que nombra Tu plan tienen que quedar en cero este mes (modelo aparte, 8e.6), y el nombre y
+    # las partes se comparan con el modelo de ¿Y si…? (ysi_modelo: recorrido de 17c, monto de 8e.6).
+    ym = ysi_modelo(est, c['monto']); id_de = {v: k for k, v in nombres.items()}
+    if ym: out.update(modelo_ysi_partes=[(nombres[i], v) for i, v in ym[0]], modelo_ysi_todas=ym[1], modelo_necesita={nombres[i]: v for i, v in ym[2].items()})
+    en_cero = lambda nm: ym is not None and nm in id_de and ym[2].get(id_de[nm], 0) == 0
+    if a['primero'] is not None and tp0['nombres'] and nombres[a['primero']] not in tp0['nombres']:
+        ok(all(en_cero(nm) for nm in tp0['nombres']), f'(a) ¿Y si…? manda la plata a «{nombres[a["primero"]]}», Tu plan dice «Lo de más va a {tp0["va_a"]}» y según el modelo aparte (8e.6) el plan no deja en cero este mes a todas las que nombra Tu plan')
+    if a['partes'] and tp0['nombres'] and nombres[a['partes'][0][0]] not in tp0['nombres']:
+        ok(all(en_cero(nm) for nm in tp0['nombres']), f'(a) la primera parte de «así, una vez por deuda» es {nombres[a["partes"][0][0]]}, Tu plan dice «Lo de más va a {tp0["va_a"]}» y no todas las de Tu plan quedan en cero este mes (modelo aparte)')
+    esp = objetivo(plan_desde_base(est, f5='A')[0], est['bud'], est['met'], vivos={d['id'] for d in est['hoy'] if d['balance'] > 0}, sig=plan_terminas(est), int1=plan_desde_base(est, f5='A')[4])  # solo las que tienen saldo hoy; el modelo aparte, con la base del mes y F5 A (F6, aclaración del 15 oct) y el interés de 8e.5
     out['modelo_va_a'] = nombres.get(esp)
-    if esp is not None and a['primero'] is not None: ok(a['primero'] == esp, f'(a) el modelo aparte manda lo de más a «{nombres[esp]}» (base del mes, F1) y ¿Y si…? dice «{nombres[a["primero"]]}»')
-    if esp is not None and tp0['nombres']: ok(nombres[esp] == tp0['nombres'][0], f'(a) el modelo aparte manda lo de más a «{nombres[esp]}» y Tu plan dice «{tp0["va_a"]}»')
+    if esp is not None and tp0['nombres']: ok(tp0['nombres'] == [nombres[esp]], f'(a) el modelo aparte manda lo de más a «{nombres[esp]}» (solo a ella) y Tu plan dice «{tp0["va_a"]}»')  # 16 oct: la lista entera, no solo la primera (8e.5, cero-bola: antes «Préstamo Chico y Tarjeta Media», ahora «Préstamo Chico»)
+    if ym and ym[0] and a['primero'] is not None: ok(a['primero'] == ym[0][0][0], f'(a) ¿Y si…? dice «{nombres[a["primero"]]}» y el modelo aparte (17c: la primera del recorrido que el plan no deja en cero este mes) dice «{nombres[ym[0][0][0]]}»')
+    if ym and a['partes']: ok(a['partes'] == ym[0], f'(8e.6) «así, una vez por deuda» dice {[(nombres[i], v) for i, v in a["partes"]]} y el modelo aparte {[(nombres[i], v) for i, v in ym[0]]} (necesita: { {nombres[i]: v for i, v in ym[2].items()} })')
+    if ym: ok(a['todas'] == ym[1], f'(8e.6) la hoja {"dice" if a["todas"] else "no dice"} que quedan pagadas todas y con el modelo aparte ₡{c["monto"]} {"alcanza" if ym[1] else "no alcanza"} (necesita: { {nombres[i]: v for i, v in ym[2].items()} })')
     # lo que se anota: las partes que dice la hoja; si no dice adónde, todo a la que nombra, hasta su saldo
     partes = a['partes'] or ([(a['primero'], min(c['monto'], next(d['balance'] for d in est['hoy'] if d['id'] == a['primero'])))] if a['primero'] else [])
     if a['partes'] and not a['todas']: ok(sum(v for _, v in a['partes']) == c['monto'], f'las partes {a["partes"]} no suman el monto {c["monto"]}')
@@ -275,7 +328,7 @@ async def caso_paso5(b, c, lang):
     st = await pg.evaluate(JS_PASO, 5); await pg.wait_for_timeout(400)
     v = await pg.evaluate("()=>{const q=s=>{const e=document.querySelector(s);return e?e.textContent.replace(/\\s+/g,' ').trim():null};return {start:q('.wz-starts .wz-v'),zero:q('.wz-zero .wz-k'),moves:q('.wz-zero .wz-moves'),end:(c=>c&&c.querySelector('.wz-v').textContent.trim())(document.querySelectorAll('.wz-top .wz-stat')[1]),endh:(c=>c&&c.querySelector('.wz-h').textContent.trim())(document.querySelectorAll('.wz-top .wz-stat')[1])}}")
     errs = list(pg.errs); await pg.context.close()
-    base, _rs_base, hoy, pgs = plan_desde_base(est)
+    base, _rs_base, hoy, pgs, i4 = plan_desde_base(est)
     rs = plan_terminas(est)  # 15 oct (8e.1 B): «queda en cero» y «pasan a» salen del plan de «Terminás», no de la simulación desde la base sin la regla B
     out = dict(caso=c['id'], lang=lang, paso=st, tuplan_va_a=tp['va_a'], empezas_por=v['start'], zero=v['zero'], moves=v['moves'], terminas=[v['end'], v['endh']]); fallas = []
     def ok(cond, msg):
@@ -286,7 +339,7 @@ async def caso_paso5(b, c, lang):
     out['f5a_activa'] = sobrepago; notas = []
     if tp['nombres']:
         ok(v['start'] == tp['nombres'][0], f'«Empezás por» dice «{v["start"]}» y Tu plan dice «Lo de más va a {tp["va_a"]}»' + (' (con F5 A activa: F6 usa la misma base, aclaración del 15 oct)' if sobrepago else ''))
-    esp5 = objetivo(base, est['bud'], est['met'], vivos={d['id'] for d in est['hoy'] if d['balance'] > 0}, sig=rs); out['modelo_empezas_por'] = nombres.get(esp5)
+    esp5 = objetivo(base, est['bud'], est['met'], vivos={d['id'] for d in est['hoy'] if d['balance'] > 0}, sig=rs, int1=i4); out['modelo_empezas_por'] = nombres.get(esp5)  # int1: 8e.5 (H4), «Empezás por» con la base con F5 A
     if esp5 is not None: ok(v['start'] == nombres[esp5], f'«Empezás por» dice «{v["start"]}» y el plan desde la base (modelo aparte) manda lo de más a «{nombres[esp5]}»')
     # la primera en quedar en cero, calculada aparte (el plan de «Terminás» con la regla B de 8e.1, desde el 15 oct; solo deudas con saldo hoy; si dos caen en el mismo mes, no se fija el nombre)
     prim = None
@@ -317,7 +370,7 @@ async def caso_paso5(b, c, lang):
                 if quiero_sig is not None: ok(sig == nombres[quiero_sig], f'«pasan a {sig}» y en el plan de «Terminás» (8e.1 B) lo de más pasa a «{nombres[quiero_sig]}» desde el mes {k + 1}')
     elif v['zero'] and prim and len(prim[0]) > 1: out['nota'] = 'dos deudas caen el mismo mes: no se fija el nombre'
     # el mes y los meses de «Terminás» (F2), con el modelo aparte
-    r = FQ.terminas([FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in est['hoy']], [FQ.pago_normal(x['debt'], x['date'], x['total'], x['interest'], 0, x['extra']) for x in est['ps']], HOY, est['bud'], est['met'])
+    r = FQ.terminas([FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in est['hoy']], [FQ.pago_normal(x['debt'], x['date'], x['total'], x['interest'], 0, x['extra']) for x in est['ps']], HOY, est['bud'], est['met'], h4=True)   # h4: 8e.5
     if r['ok'] and r['N']:
         qv, qh = fecha(r['fin'], lang, True), (f"en {r['N']} meses" if lang == 'es' else f"in {r['N']} months")
         out['quiero_terminas'] = [qv, qh]; ok([v['end'], v['endh']] == [qv, qh], f'«Terminás»: la app dice {v["end"]} {v["endh"]} y el modelo da {qv} {qh}')
@@ -340,12 +393,12 @@ F5A_CONTROL = [_caso('control-menos-de-su-parte', [TAR, PRE], [('t', 30000, Fals
 async def caso_f5a(b, c, lang, control=False):
     est = c['est']; pg = await pagina(b, est, lang)
     hoy = [FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in est['hoy']]; pgs = [FQ.pago_normal(x['debt'], x['date'], x['total'], x['interest'], 0, x['extra']) for x in est['ps']]
-    A5 = FQ.terminas(hoy, pgs, HOY, est['bud'], est['met'], f5='A'); B5 = FQ.terminas(hoy, pgs, HOY, est['bud'], est['met'], f5='B')
+    A5 = FQ.terminas(hoy, pgs, HOY, est['bud'], est['met'], f5='A', h4=True); B5 = FQ.terminas(hoy, pgs, HOY, est['bud'], est['met'], f5='B')
     st = await pg.evaluate(JS_PASO, 5); await pg.wait_for_timeout(400)
     v = await pg.evaluate("()=>{const c=document.querySelectorAll('.wz-top .wz-stat')[1];return {v:c&&c.querySelector('.wz-v').textContent.trim(),h:c&&c.querySelector('.wz-h').textContent.trim()}}")
     st2 = await pg.evaluate(JS_PASO, 2); await pg.fill('#wBudget', '0'); await pg.wait_for_timeout(300)
     t2 = await pg.evaluate("()=>document.getElementById('wBudgetR').textContent.trim()"); mins = await pg.evaluate("()=>wizMins(wizAll())")
-    A2 = FQ.terminas(hoy, pgs, HOY, mins, est['met'], f5='A'); B2 = FQ.terminas(hoy, pgs, HOY, mins, est['met'], f5='B')
+    A2 = FQ.terminas(hoy, pgs, HOY, mins, est['met'], f5='A', h4=True); B2 = FQ.terminas(hoy, pgs, HOY, mins, est['met'], f5='B')
     errs = list(pg.errs); await pg.context.close()
     f5 = lambda r, l: (fecha(r['fin'], l, True), f"en {r['N']} meses" if l == 'es' else f"in {r['N']} months")
     f2 = lambda r, l: f"{r['N']} meses ({fecha(r['fin'], l, False)})" if l == 'es' else f"{r['N']} months ({fecha(r['fin'], l, False)})"
