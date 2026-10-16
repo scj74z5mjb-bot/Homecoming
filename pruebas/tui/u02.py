@@ -16,7 +16,7 @@ COLORES = """()=>{const out=[];document.querySelectorAll('.door').forEach(d=>{if
 async def caso(nueva, motor):
     R = {}
     for tema in ('dark', 'light'):
-        ctx, pg, errs = await nueva(oscuro=(tema == 'dark'))
+        ctx, pg, errs = await nueva(oscuro=(tema == 'dark'), init='window.HC_RESPALDO=true')   # v7.62 · U1: el control cuenta diez filas, con «Tu respaldo ›», que en la beta está apagado
         await inyectar(pg, estado(tres_deudas(), theme=tema, payments=[pago('p1', 'd1', '2026-10-02', 140000, 20000)]))
         txt_, acc = await token(pg, '--text'), await token(pg, '--accent')
         R[f'{tema}_tokens'] = [txt_, acc]
