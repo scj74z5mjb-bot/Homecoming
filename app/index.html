@@ -1481,13 +1481,13 @@ function simulate(debts,budget,method,opts={}){
   const ds=debts.map(d=>({...d}));const total=ds.reduce((t,d)=>t+d.balance,0);let interest=0,fees=0,payoff={},alloc=opts.trace?ds.map(()=>0):null,target=null;
   if(total<=.005)return{ok:true,months:0,interest:0,fees:0,payoff,first:null,alloc,target};
   budget=cents(budget);
-  const liveMins=cents(ds.reduce((t,d)=>t+dueMin(d),0));
+  const liveMins=cents(ds.reduce((t,d,i)=>t+dueMin(d,opts.int1&&opts.int1[i]),0)); /* 8e.5: lo que se cobra en el mes 1 con el interés ya anotado, también para el piso de 8d.1 */
   if(budget<liveMins-.005)return{ok:false,short:true,months:Infinity,interest:0,fees:0,payoff,first:null,alloc:null,target:null};
   let carry=0;
   for(let month=1;month<=1200;month++){
     const opening=ds.reduce((t,d)=>t+d.balance,0),m1=month===1&&alloc;
     if(month===1&&opts.first){const F=opts.first;ds.forEach((d,i)=>{d.balance=cents(Math.max(0,F.bal[i]));});interest=cents(interest+F.int);fees=cents(fees+F.fee);if(opts.hits)opts.hits.push(F.hit.slice());ds.forEach(d=>{if(d.balance<=.005&&!payoff[d.id])payoff[d.id]=1;});if(ds.reduce((t,d)=>t+d.balance,0)<=.005){const o=rank(debts.map(d=>({...d})),method);return{ok:true,months:1,interest,fees,payoff,first:o.length?debts[o[0]]:null,alloc,target};}continue;} /* v7.61 · spec 8e.1 (H1): el mes 1 termina donde quedás si pagás lo que falta de «Cuánto va a cada deuda» (monthEnd); de ahí sigue el plan */
-    ds.forEach((d,i)=>{let it=cents(Math.max(d.balance,0)*d.apr/1200);if(month===1&&opts.int1&&opts.int1[i]>it)it=opts.int1[i]; /* v7.61 · spec 8e.5 (H4): en el reparto del mes 1, el mayor entre el interés de la base y el ya anotado */d.balance=cents(d.balance+it);interest=cents(interest+it);});
+    ds.forEach((d,i)=>{let it=cents(Math.max(d.balance,0)*d.apr/1200);if(month===1&&opts.int1&&d.balance>.005&&opts.int1[i]>it)it=opts.int1[i]; /* v7.61 · spec 8e.5 (H4): en el reparto del mes 1, el mayor entre el interés de la base y el ya anotado */d.balance=cents(d.balance+it);interest=cents(interest+it);});
     let pot=cents(budget+(month===1?(opts.oneTime||0):0)+carry);if(month===1&&opts.firstLess>0)pot=cents(Math.max(Math.min(pot,liveMins),pot-opts.firstLess)); /* v7.61 · spec 8d.1 (regla A): lo pagado este mes a deudas quitadas sale del pago del mes 1, nunca por debajo de las pólizas y los mínimos de las que quedan (como «Cuánto va a cada deuda») y sin pasar al mes siguiente */if(opts.pauseMonth===month)pot=0;const full=pot>=budget-.005;carry=0;
     if(pot<0){carry=pot;pot=0;}
     ds.forEach((d,i)=>{if(d.balance>.005&&d.ins>0){const f=cents(Math.min(d.ins,pot));pot=cents(pot-f);fees=cents(fees+f);if(m1)alloc[i]=cents(alloc[i]+f);}});
