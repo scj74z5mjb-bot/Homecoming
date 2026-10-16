@@ -55,7 +55,7 @@ THE 26 (number · shape · sticker colour / text colour · text · object · wea
 18 · A star · apricot / ink · 2 MESES · the same rooster, two full moons · shiny
 19 · A star · apricot / ink · 3 MESES · the same rooster, three full moons · crease
 20 · A star · apricot / ink · MEDIO AÑO · the same rooster, one half moon · shiny
-21 · F big star · apricot / ink · UN AÑO · the same rooster, twelve tiny full moons in an arc · shiny
+21 · F big star · apricot / ink · UN AÑO · the same rooster, twelve tiny full moons in an arc (the approved image also has two hollow rings at the ends) · shiny
 22 · D blob · indigo / off-white · UNA MENOS · one broken chain link · lifted
 23 · F big star · indigo / off-white · EN CASA · the attached Costa Rican house with a lit window · shiny
 24 · D blob · ink #252B3A / off-white · MADRUGADOR · a Costa Rican chorreador dripping coffee into a cup · shiny
