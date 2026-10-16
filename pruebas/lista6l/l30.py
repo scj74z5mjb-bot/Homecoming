@@ -54,7 +54,7 @@ async def caso(nueva):
         try:
             init = None
             if k == 'conectar':
-                puerto = puerto_libre(); api = f'http://127.0.0.1:{puerto}'; init = f"window.HC_API='{api}'"
+                puerto = puerto_libre(); api = f'http://127.0.0.1:{puerto}'; init = f"window.HC_RESPALDO=true;window.HC_API='{api}'"  # v7.62 · U1: respaldo encendido
                 srv = subprocess.Popen(['node', os.path.join(AQUI, '..', '..', 'servidor', 'local.mjs'), str(puerto)], stdout=subprocess.PIPE, text=True)
                 linea = await asyncio.get_event_loop().run_in_executor(None, srv.stdout.readline)
                 R['ok_conectar_servidor_listo'] = 'listo' in linea

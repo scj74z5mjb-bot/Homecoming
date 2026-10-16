@@ -20,7 +20,7 @@ async def main():
     errs=[]
     async def tel(W=390):
       ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR',timezone_id='America/Costa_Rica')
-      await ctx.add_init_script(f"window.HC_API='{API}'")
+      await ctx.add_init_script(f"window.HC_RESPALDO=true;window.HC_API='{API}'")  # v7.62 · U1: el respaldo va apagado en la beta; esta prueba lo enciende
       await ctx.grant_permissions(['clipboard-read','clipboard-write'])
       pg=await ctx.new_page()
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
