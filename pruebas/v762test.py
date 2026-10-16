@@ -990,10 +990,10 @@ async def u3_9(nueva):
 ESPERADOS = {   # el spec da estas frases tal cual (U3, «Textos»); inst_s1–inst_s3 son provisionales: solo se pide que estén en los dos idiomas
     'es': {'inst_card': 'Ponela en tu inicio para que tus datos estén más seguros.', 'inst_how': 'Cómo', 'inst_h': 'Ponela en tu inicio',
            'inst_b': 'Así tus datos están más seguros.', 'inst_card_and': 'Instalala: abre más rápido.', 'inst_android': 'Instalar',
-           'bk_card': 'Guardá una copia de tus datos.', 'bk_btn': 'Guardar copia', 'name_later': 'Ahora no', 'sheet_ok': 'Entendido'},
+           'bk_card': 'Guardá una copia de tus datos.', 'bk_btn': 'Guardar', 'name_later': 'Ahora no', 'sheet_ok': 'Entendido'},
     'en': {'inst_card': 'Add it to your Home Screen to keep your data safer.', 'inst_how': 'How', 'inst_h': 'Add it to your Home Screen',
            'inst_b': 'Your data is safer that way.', 'inst_card_and': 'Install it: it opens faster.', 'inst_android': 'Install',
-           'bk_card': 'Save a copy of your data.', 'bk_btn': 'Save copy', 'name_later': 'Not now', 'sheet_ok': 'Got it'},
+           'bk_card': 'Save a copy of your data.', 'bk_btn': 'Save', 'name_later': 'Not now', 'sheet_ok': 'Got it'},
 }
 NUEVAS = ['inst_card', 'inst_how', 'inst_h', 'inst_b', 'inst_s1', 'inst_s2', 'inst_s3', 'inst_card_and', 'inst_android', 'bk_card', 'bk_btn']
 
