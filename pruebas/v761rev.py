@@ -24,6 +24,9 @@
 #   (las partes de F5 A y las filas, «Lo de más va a», «Empezás por», el recorrido de ¿Y si…? y el mes 1 del plan de «Terminás») se ORDENAN con los
 #   saldos con que empezó el mes: base F1 + capital de la plata extra de este mes (FQ.saldos_para_ordenar; lo pagado de más de F5 A ya está en F1).
 #   Los montos no cambian de base. Se pasa `orden1` a FQ.simular / FQ.partes_del_mes y h8=True a FQ.terminas (`orden_h8`).
+# Cambio del 16 oct (17c, aclaración de la ronda 6 de la revisión, N12): lo hizo desde el spec un agente que no construyó el arreglo (regla 12). Si la deuda
+#   del mes ya quedó en ₡0 hoy, el recorrido de ysi_modelo() empieza por la que nombra F6 (`nombrada_f6`, la misma cuenta que «Lo de más va a») y sigue
+#   con las demás en el orden del mes. Con la versión de antes fallaba cero-y (es y en: 212 de 214); de los 50 casos de ¿Y si…?, solo cambia cero-y.
 #
 # Qué comprueba (cada caso en ES y EN, reloj fijo, sin errores de consola):
 #   1. rev-1 / rev-1b · el caso del revisor (Tarjeta A ₡100,000 al 36 %; Préstamo B que ya pagó su mínimo de ₡10,000 este mes y queda menor que A; pago ₡60,000; bola de nieve; ¿Y si…? ₡20,000):
@@ -191,6 +194,12 @@ def plan_terminas(est, partes=()):
         pg.append(FQ.pago_normal(id, HOY, v, 0, 0, True))
     return FQ.terminas(hoy, pg, HOY, est['bud'], est['met'], h1='B', detalle=True, h4=True, h8=True)[0]   # h4: 8e.5 en el reparto del mes 1; h8: 8e.9, su orden (la plata de ¿Y si…? anotada cuenta como plata extra)
 
+def nombrada_f6(est):
+    """la deuda que nombra «Lo de más va a» de Tu plan según el modelo aparte (F6; la misma cuenta que `esp` en caso_par): objetivo() con la base
+    del mes con F5 A, solo las que tienen saldo hoy, el plan de «Terminás» para los meses que siguen, el interés de 8e.5 y el orden de 8e.9. None si no hay una sola."""
+    b, _r, _h, _p, i4 = plan_desde_base(est, f5='A')
+    return objetivo(b, est['bud'], est['met'], vivos={d['id'] for d in est['hoy'] if d['balance'] > 0}, sig=plan_terminas(est), int1=i4, orden1=orden_h8(est))
+
 def ysi_modelo(est, monto):
     """16 oct (spec 17c, 8e.5 y 8e.6 H5), escrito desde el spec por quien no construyó el arreglo: adónde manda ¿Y si…? «Pongo un pago extra» y
     cuánto anotar a cada deuda. Recorrido (17c): las deudas con saldo hoy en el orden en que el mes 1 reparte lo de más (el de «Lo de más va a»,
@@ -216,6 +225,14 @@ def ysi_modelo(est, monto):
         i_falta = max(Decimal(0), FQ.a_colones(FQ.interes_mes(b1[d['id']], d['apr'])) - anotado)
         nec[d['id']] = max(Decimal(0), FQ.techo(d['balance'] + i_falta + FQ.poliza_que_falta(d, pg, HOY) - falta))
     orden = [i for i in rs['orden'][0] if i in nec]
+    # 16 oct (17c, aclaración de la ronda 6 de la revisión, N12), desde el spec por quien no construyó el arreglo: si la deuda del mes (la primera del
+    # orden del mes 1) ya quedó en ₡0 hoy, «Esa plata va a» nombra la siguiente del mismo plan (F6) y el recorrido empieza por esa y sigue con las
+    # demás en el orden del mes. Antes seguía el orden del mes sin más: en cero-y mandaba ₡500 a Banco Azul y ₡500 a Moto Verde; la app y Tu plan
+    # nombran Moto Verde y le mandan los ₡1,000. Si F6 no nombra una sola (objetivo() da None), el recorrido sigue como antes.
+    hoy_bal = {d['id']: d['balance'] for d in hoy}
+    if rs['orden'][0] and hoy_bal.get(rs['orden'][0][0], Decimal(0)) <= 0:
+        nom = nombrada_f6(est)
+        if nom in orden: orden = [nom] + [i for i in orden if i != nom]
     resto = Decimal(monto); out = []
     for i in orden:
         if resto <= 0: break
@@ -297,7 +314,7 @@ async def caso_par(b, c, lang):
         ok(all(en_cero(nm) for nm in tp0['nombres']), f'(a) ¿Y si…? manda la plata a «{nombres[a["primero"]]}», Tu plan dice «Lo de más va a {tp0["va_a"]}» y según el modelo aparte (8e.6) el plan no deja en cero este mes a todas las que nombra Tu plan')
     if a['partes'] and tp0['nombres'] and nombres[a['partes'][0][0]] not in tp0['nombres']:
         ok(all(en_cero(nm) for nm in tp0['nombres']), f'(a) la primera parte de «así, una vez por deuda» es {nombres[a["partes"][0][0]]}, Tu plan dice «Lo de más va a {tp0["va_a"]}» y no todas las de Tu plan quedan en cero este mes (modelo aparte)')
-    esp = objetivo(plan_desde_base(est, f5='A')[0], est['bud'], est['met'], vivos={d['id'] for d in est['hoy'] if d['balance'] > 0}, sig=plan_terminas(est), int1=plan_desde_base(est, f5='A')[4], orden1=orden_h8(est))   # orden1: 8e.9 (H8)  # solo las que tienen saldo hoy; el modelo aparte, con la base del mes y F5 A (F6, aclaración del 15 oct) y el interés de 8e.5
+    esp = nombrada_f6(est)   # orden1: 8e.9 (H8)  # solo las que tienen saldo hoy; el modelo aparte, con la base del mes y F5 A (F6, aclaración del 15 oct) y el interés de 8e.5
     out['modelo_va_a'] = nombres.get(esp)
     if esp is not None and tp0['nombres']: ok(tp0['nombres'] == [nombres[esp]], f'(a) el modelo aparte manda lo de más a «{nombres[esp]}» (solo a ella) y Tu plan dice «{tp0["va_a"]}»')  # 16 oct: la lista entera, no solo la primera (8e.5, cero-bola: antes «Préstamo Chico y Tarjeta Media», ahora «Préstamo Chico»)
     if ym and ym[0] and a['primero'] is not None: ok(a['primero'] == ym[0][0][0], f'(a) ¿Y si…? dice «{nombres[a["primero"]]}» y el modelo aparte (17c: la primera del recorrido que el plan no deja en cero este mes) dice «{nombres[ym[0][0][0]]}»')

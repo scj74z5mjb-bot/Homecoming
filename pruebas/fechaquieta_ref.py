@@ -97,6 +97,13 @@ def simular(deudas, pago_mes, metodo, tope=TOPE_MESES, g=0, int1=None, orden1=No
         # pago entero (el piso garantiza que el reducido nunca baja de esos mínimos).
         if m == 1 and g > 0:
             pago_m = max(min(pago_mes, suma_min), pago_mes - g)
+            # Ronda 6 de la revisión (16 oct, cazatest 5042), agregado por otro agente desde el spec: con el piso de 8d.1,
+            # «Cuánto va a cada deuda» «muestra los mínimos» (los de C4, hacia arriba). `partes_del_mes` los toma de aquí.
+            # SUPUESTO: el piso manda cuando el pago reducido queda por DEBAJO de los mínimos («nunca baja de»); si queda
+            # justo en los mínimos, las filas salen del reparto, como con el pago al mes igual a los mínimos sin quitadas.
+            res['piso1'] = pago_mes - g < min(pago_mes, suma_min)
+            res['min1'] = {d['id']: d['dueMin'] for d in ds}
+            res['due1'] = {d['id']: d['due'] for d in ds}
         else:
             pago_m = pago_mes
 
@@ -235,6 +242,15 @@ def partes_del_mes(base, pago_mes, metodo, g=0, int1=None, orden1=None):
     r = simular(base, pago_mes, metodo, g=g, int1=int1, orden1=orden1)   # 8d.1 (15 oct): el mes 1 con el pago reducido por g
     if not r['ok'] or not r['pagos']:
         return None, r
+    if r.get('piso1'):
+        # Ronda 6 de la revisión (16 oct, cazatest 5042), agregado por otro agente desde el spec: con el piso de 8d.1 las filas
+        # son los mínimos que se muestran (C4: hacia arriba a colones o dólares enteros; si debe menos, lo que debe, hacia arriba),
+        # no el reparto del motor (que da los céntimos del techo como lo de más a la deuda del mes). Suman el pago del mes 1 (el piso).
+        # Antes: Compra 1 $199.20 → $199 y los $0.80 a Tarjeta 4 → $308; pagando $199 la compra quedaba con $0.20 y la fecha se corría un mes.
+        # «Con esto queda en cero» (`en_cero1`, lo usa `terminas`): la fila cubre lo que debe en el mes (saldo + interés + póliza).
+        partes = {d['id']: r['min1'].get(d['id'], Decimal(0)) for d in base}
+        r['en_cero1'] = {i for i, v in r['min1'].items() if v >= r['due1'][i]}
+        return partes, r
     crudo = [(d['id'], r['pagos'][0].get(d['id'], Decimal(0))) for d in base]
     piso = {i: v.to_integral_value(rounding='ROUND_FLOOR') for i, v in crudo}
     meta = a_colones(sum(v for _, v in crudo))
@@ -447,7 +463,7 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=F
     if h1 == 'B' and f5 == 'A' and r['ok'] and hay_pagos_este_mes(pagos, hoy):
         partes, rp = partes_del_mes(base_f1, pago_mes, metodo, g, int1=i4(base_f1), orden1=o1)   # 8e.5: las filas, con la base F1; 8e.9: su orden
         if partes is not None:
-            en_cero = {i for i, v in rp['saldos'][0].items() if v == 0}
+            en_cero = rp['en_cero1'] if 'en_cero1' in rp else {i for i, v in rp['saldos'][0].items() if v == 0}   # con el piso de 8d.1, las filas son los mínimos
             fin, intereses, _pol = mes1_regla_b(deudas_hoy, pagos, hoy, partes, en_cero)
             sigue = [dict(d, balance=fin[d['id']]) for d in deudas_hoy]
             r2 = simular(sigue, pago_mes, metodo)          # meses 2 en adelante, «igual que siempre»
@@ -906,6 +922,27 @@ def pruebas_quitada_8d1():
     s2 = simular(base, 100000, 'snowball', g=10**9)
     assert s2['pagos'][0] == s1['pagos'][0] and s2['pagos'][1] == simular(base, 100000, 'snowball', g=40000)['pagos'][1]
     print('  (b) piso ok: con ₡100,000 a la quitada el mes 1 queda en los mínimos (60,000) y el resto no pasa al mes 2 -> N=14, nov. 2027')
+
+    # (c) Ronda 6 de la revisión (16 oct, cazatest 5042, en dólares), agregado por otro agente desde el spec: con el piso, las filas son los
+    #   mínimos que se muestran (C4, hacia arriba), no el reparto del motor. Compra 1 (a cuotas, 0 %, cuota $199.20, debe hoy $1,111.20 y pagó $84
+    #   este mes), Tarjeta 3 $2,407.06 al 24 % (mínimo $200), Tarjeta 4 $2,055 al 32.03 % (mínimo $307); $1,289.37 al mes, bola de nieve;
+    #   $26,609.82 pagados este mes a Préstamo 2, que se quitó. g = $26,610 deja el mes 1 en el piso: $200 + $200 + $307 = $707.
+    #   A mano, pagando lo que falta de cada fila: Compra 1 $1,111.20 − ($200 − $84) = $995.20; Tarjeta 3 interés 2,407.06 × 24 / 1200 = 48.14,
+    #   $2,407.06 + 48.14 − 200 = $2,255.20; Tarjeta 4 interés 2,055 × 32.03 / 1200 = 54.85, $2,055 + 54.85 − 307 = $1,802.85 (los de la app
+    #   según la revisión). La compra paga $199.20 al mes: $995.20 = 5 × 199.20 − 0.80, se termina en el mes 6 (marzo de 2027), igual que la app.
+    #   Con las filas del reparto (Compra 1 $199, Tarjeta 4 $308), la compra quedaba con $996.20, le sobraban $0.20 y daba 7 meses (abril).
+    hoy5 = '2026-10-16'
+    C1 = deuda('C1', D('1111.20'), 0, D('199.20'), cuota=True); T3 = deuda('T3', D('2407.06'), 24, 200); T4 = deuda('T4', 2055, D('32.03'), 307)
+    pg5 = [pago_normal('P2', hoy5, D('468.82'), 0), pago_normal('P2', hoy5, 26141, D('4271.82')), pago_normal('C1', hoy5, 84, 0)]
+    assert pagado_a_quitadas([C1, T3, T4], pg5, hoy5) == 26610
+    base5 = base_del_mes([C1, T3, T4], pg5, hoy5)
+    partes5, rp5 = partes_del_mes(base5, D('1289.37'), 'snowball', 26610)
+    assert partes5 == {'C1': 200, 'T3': 200, 'T4': 307}, partes5
+    fin5, _i5, _p5 = mes1_regla_b([C1, T3, T4], pg5, hoy5, partes5)   # ninguna queda en cero este mes
+    assert fin5 == {'C1': D('995.20'), 'T3': D('2255.20'), 'T4': D('1802.85')}, fin5
+    r5 = terminas([C1, T3, T4], pg5, hoy5, D('1289.37'), 'snowball')
+    assert (r5['N'], r5['fin']) == (6, '2027-03'), r5
+    print('  (c) piso con céntimos ok: las filas son los mínimos de C4 ($200, $200, $307), fin del mes 1 $995.20, $2,255.20, $1,802.85 -> N=6, mar. 2027')
 
     # Otros: g = 0 no cambia nada; extra, otro mes y bienvenida asignada no suman; dos quitadas se redondean cada una.
     assert terminas([T, P], [], hoy, 100000, 'snowball') == terminas([T, P], [pago_normal('c', '2026-09-30', 40000, 396)], hoy, 100000, 'snowball')
