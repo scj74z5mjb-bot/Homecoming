@@ -18,8 +18,9 @@ CHROME=_os.environ.get('CHROME') or None
 #   reducir: con «reducir movimiento» nada se anima: el marco, la tarjeta y la página quedan en su lugar de una vez
 #   tuplan: el consejo «Tu plan» de Deudas ilumina la tarjeta entera (dentro del marco), la tarjeta del recorrido va fija abajo y no tapa
 #           el monto ni la cuenta de arriba; «Lo que te queda» (Tu plata) también entera
-#   formas: el monto de «Tu plan» con cada forma A–E (localStorage 'homecoming.proto.resalte'; sin valor u otra letra, D): se ve, va dentro
-#           del marco y no tapa nada; D con su texto de dos líneas en español y en inglés, a la derecha del número (375 px o más) o abajo en lugar de «al mes» (320) (spec 6l J); con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
+#   formas: v7.61 (W23, spec «Para la v7.61», 14): el monto de «Tu plan» lleva siempre la forma D, con el valor que sea en localStorage 'homecoming.proto.resalte' (sin valor, A, B, C, D, E u otra letra:
+#           ya no se lee; A, B, C y E dejaron de esperarse): se ve, va dentro
+#           del marco y no tapa nada, sin raya, fondo, crecimiento ni carretes; D con su texto de dos líneas en español y en inglés, a la derecha del número (375 px o más) o abajo en lugar de «al mes» (320) (spec 6l J); con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
 #   chica:  a 320 × 568 y acostado (932 × 430), cada paso y consejo: la tarjeta no tapa lo iluminado salvo que sea muy alto de verdad (no caben
 #           juntos ni con la tarjeta compacta); «Ver de dónde sale» entero a la vista a 320 (ronda 1 del adversario)
 #   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
@@ -28,7 +29,7 @@ CHROME=_os.environ.get('CHROME') or None
 #           la copia de la que se va (140 ms desvaneciéndose) se cuenta aparte
 #   girar: girar el teléfono con un paso abierto: el marco va de una vez a su lugar, pegado en cada cuadro como se pinta (ronda 3)
 #   baja: pantalla muy baja (acostado ~300 px): al menos 120 px de marco o ninguno, y la tarjeta entera en la pantalla sin tapar el marco (ronda 3)
-#   carretes: con la forma E (el monto rueda) el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario)
+#   carretes: el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario); desde la v7.61 con D y con una E guardada (que ya no rueda: W23)
 # SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece|girar|baja corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
 # Sobre el gesto: en este Chromium sin pantalla Input.synthesizeScrollGesture con gestureSourceType 'touch' no mueve la página
 # (la prueba lo mide al empezar y lo dice en el JSON); si algún día la mueve, se usa ese; si no, Input.dispatchTouchEvent
@@ -351,7 +352,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       res={}
       for W,H in TAMANOS+((440,720),):
         for tema in TEMAS:
-          for lang,forma in (('es','A'),('es','D'),('en','D')):
+          for lang,forma in (('es','D'),('en','D')):   # v7.61 (W23): la forma A ya no sale; la de «Lo que te queda» cuelga ahora de la D en español
             ctx,pg,errs,cdp=await nueva(W,H,tema)
             await pg.evaluate(f"localStorage.setItem('homecoming.proto.resalte','{forma}');S.lang='{lang}';save();render()"); await pg.wait_for_timeout(200)
             await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1400)
@@ -359,13 +360,12 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             entera=q['sel']=='#planHead' and dentro(q['lo'],m) and q['cuenta'] is not None and dentro(q['cuenta'],m) and q['pagas'] is not None and dentro(q['pagas'],m)
             if W>=390: ok=entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)
             # spec 6l J · con D a 320 la etiqueta baja y ocupa el lugar de «al mes, a tus deudas» (esa línea se esconde): dentro del marco tiene que estar la etiqueta
-            elif forma=='D': ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m)
-            else: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMes'] is not None and not q['alMesOculto'] and dentro(q['alMes'],m)
+            else: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m)
             clave=f'{W}x{H}_{tema}_{lang}_{forma}_tu_plan'
             res[clave]={'ok':ok,'lado':q['lado'],'entera':entera,'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'cortadas':cortadas(q),'rayas_sobre_pestanas':len(rayas_abajo(q))}
             if not ok: malos.append(('tuplan',clave,q))
             if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'tuplan-{W}-{tema}-{lang}-{forma}.png'))
-            if lang=='es' and forma=='A':
+            if lang=='es' and forma=='D':
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
               await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200)
               q=await pg.evaluate(TARJ); c,lo,m=q['tarjeta'],q['lo'],q['marco']
@@ -397,27 +397,18 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       for W,H in ((430,751),(320,568)):
         for tema in TEMAS:
           ctx,pg,errs,cdp=await nueva(W,H,tema)
-          for f in ('','Z','A','B','C','D','E'):
+          for f in ('','Z','A','B','C','D','E'):   # v7.61 (W23): todos estos valores guardados dan la misma forma, D
             await pg.evaluate("v=>{try{if(v)localStorage.setItem('homecoming.proto.resalte',v);else localStorage.removeItem('homecoming.proto.resalte');}catch(e){}}",f)
             await pg.evaluate("startTour('debts',0)")
-            if f in ('C','E'):
-              await pg.wait_for_timeout(700)
-              medio=await pg.evaluate(FORMA)
-              if sh: await pg.screenshot(path=_os.path.join(sh,f'forma-{f}-{W}-{tema}-en-movimiento.png'))
-            await pg.wait_for_timeout(2400 if f=='E' else 1400)
-            q=await pg.evaluate(FORMA); letra=f if f in 'ABCDE' and f else 'D'  # spec 6l J: sin valor, D
+            await pg.wait_for_timeout(1400)
+            q=await pg.evaluate(FORMA); letra='D'  # spec 6l J y W23: siempre D
             tapa_tarjeta=q['big'][3]>q['tarjeta'][1]-2 or (q['tag'] and q['tag']['box'][3]>q['tarjeta'][1]-2)
             fuera=not dentro(q['big'],q['marco'],1) or (q['tag'] and not dentro(q['tag']['box'],q['marco'],1))
             ok=('rs-'+letra) in q['cls'] and 'tour-mark' in q['cls'] and not tapa_tarjeta and not fuera and q['corren']==0 and q['texto']==q['esperado']
-            if letra=='A': ok=ok and q['after']['content']!='none' and q['after']['h']==3 and q['after']['tr'] in ('none','matrix(1, 0, 0, 1, 0, 0)') and q['after']['w']>=q['big'][2]-q['big'][0]-1
-            if letra=='B': ok=ok and q['before']['content']!='none' and abs(float(q['before']['op'])-(0.45 if tema=='light' else 0.35))<.01 and q['before']['tr'] in ('none','matrix(1, 0, 0, 1, 0, 0)')
-            if letra=='C': ok=ok and q['anim']=='rsGrow' and medio['big'][2]-medio['big'][0]>q['big'][2]-q['big'][0]+2   # a media animación el monto es más ancho
-            if letra=='D': ok=ok and d_bien(q,W,'Esto pagás\nal mes')
-            else: ok=ok and q['tag'] is None
-            if letra=='E': ok=ok and medio['reel'] and not q['reel']   # a media animación, carretes; al final, el monto de siempre
+            ok=ok and d_bien(q,W,'Esto pagás\nal mes') and q['after']['content'] in ('none','normal') and q['before']['content'] in ('none','normal') and q['anim']=='none' and not q['reel']   # sin raya, fondo, crecimiento ni carretes
             res[f'{W}_{tema}_{f or "sin_valor"}']={'ok':ok,'clases':q['cls'],'tag':q['tag'] and q['tag']['texto']}
             if not ok: malos.append(('formas',W,tema,f,q))
-            if sh and f in 'ABCDE' and f: await pg.screenshot(path=_os.path.join(sh,f'forma-{f}-{W}-{tema}.png'))
+            if sh and f: await pg.screenshot(path=_os.path.join(sh,f'forma-{f}-{W}-{tema}.png'))
             # el segundo consejo de Deudas ya no lleva marca ni etiqueta
             await pg.click('#tourNext'); await pg.wait_for_timeout(700)
             limpio=await pg.evaluate("!document.querySelector('.tour-mark,.tour-tag')")
@@ -433,12 +424,11 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       if not d_bien(q,390,'Your monthly\npayment'): malos.append(('formas_en',q))
       if sh: await pg.screenshot(path=_os.path.join(sh,'forma-D-390-dark-en.png'))
       await ctx.close()
-      for f in ('A','C','E','D'):
+      for f in ('A','C','E','D'):   # v7.61 (W23): con «reducir movimiento» tampoco hay raya quieta; sale la etiqueta D
         ctx,pg,errs,cdp=await nueva(390,664,'light','reduce')
         await pg.evaluate("v=>{localStorage.setItem('homecoming.proto.resalte',v);startTour('debts',0)}",f); await pg.wait_for_timeout(100)
         q=await pg.evaluate(FORMA)
-        linea=q['after']['content']!='none' and q['after']['tr'] in ('none','matrix(1, 0, 0, 1, 0, 0)')
-        ok=q['corren']==0 and not q['reel'] and (linea if f in 'ACE' else q['tag'] is not None)
+        ok=q['corren']==0 and not q['reel'] and q['tag'] is not None and q['after']['content'] in ('none','normal') and q['before']['content'] in ('none','normal')
         res[f'reducir_{f}']={'ok':ok,'clases':q['cls']}
         if not ok or errs: malos.append(('formas_reducir',f,q,errs))
         await ctx.close()
@@ -544,7 +534,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           await ctx.close()
       R['final']=res
 
-    # carretes (ronda 3 del adversario): con la forma E el monto rueda en carretes dentro de «Tu plan»; a 320 el marco cierra entre dos filas encima de la tarjeta.
+    # carretes (ronda 3 del adversario): con la forma E el monto rodaba en carretes dentro de «Tu plan» (desde la v7.61 ya no: W23); a 320 el marco cierra entre dos filas encima de la tarjeta.
     # Desde que la página llega, el borde de abajo del marco no se mueve ni medio píxel en ningún cuadro (antes subía 28 px a los 4,7 s y volvía a los 6,6 s:
     # los números escondidos de los carretes contaban como filas). También con A, que no rueda
     if not SOLO or SOLO=='carretes':
@@ -552,7 +542,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       BORDE="""(()=>{window.__b=[];window.__on=true;(function l(){if(!__on)return;const c=document.querySelector('.tour-c3');if(c&&tourI>=0){const q=c.getBoundingClientRect();__b.push([performance.now(),q.bottom,c.getAnimations().length,scrollY]);}requestAnimationFrame(l);})();})()"""
       for W,H in ((320,568),(390,664)):
         for tema in TEMAS:
-          for f in ('E','A'):
+          for f in ('D','E'):   # v7.61 (W23): D, y una E guardada que ya no rueda
             ctx,pg,errs,cdp=await nueva(W,H,tema)
             await pg.evaluate("v=>{localStorage.setItem('homecoming.proto.resalte',v);S.tips={today:true,money:true,progress:true};save()}",f)
             await pg.evaluate(BORDE); await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(5200)

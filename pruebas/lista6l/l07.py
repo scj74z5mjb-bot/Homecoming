@@ -22,7 +22,8 @@ async def caso(nueva):
     R['ok_termino'] = await terminar_wiz(pg)
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
     R['tu_plan'] = pc['parrafos']
-    R['ok_deudas_cuestan_casi_lo_mismo'] = 'Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.' in pc['todo']
+    # v7.61 (spec cierre de v7.60, punto 9): los dos órdenes empiezan por la tarjeta y dan el mismo plan: no sale nada del orden; Tu plan dice cuándo terminás (lo de más es ₡0: no sale «Lo de más va a»)
+    R['ok_deudas_cuestan_casi_lo_mismo'] = await orden_oculto(pg) and 'cuestan casi lo mismo' not in pc['todo'] and await orden_dice(pg, None)
     R['ok_deudas_sin_tambien_la_mas_cara'] = 'también es la más cara' not in pc['todo']
     R['errores'] = errs; await ctx.close(); return R
 

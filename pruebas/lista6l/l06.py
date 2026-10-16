@@ -30,14 +30,17 @@ async def caso(nueva):
     R['ok_termino'] = await terminar_wiz(pg)
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
     R['tu_plan'] = pc['parrafos']
-    R['ok_deudas_cuestan_casi_lo_mismo'] = 'Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.' in pc['todo']
+    # v7.61 (spec cierre de v7.60, punto 9): los dos órdenes dan el mismo plan, así que Deudas ya no dice «cuestan casi lo mismo en intereses» ni muestra «Cuál va primero», los botones o «¿Por qué este orden?»;
+    # Tu plan dice cuándo terminás (el pago es justo la suma de los pagos: lo de más es ₡0 y «Lo de más va a» no sale; los meses, del modelo independiente fechaquieta_ref)
+    R['ok_deudas_cuestan_casi_lo_mismo'] = await orden_oculto(pg) and 'cuestan casi lo mismo' not in pc['todo']
     R['ok_deudas_sin_tambien_la_mas_cara'] = 'también es la más cara' not in pc['todo']
-    # «La más cara primero» (el chip de Tu plan): la línea del orden es la de la más pequeña
-    await pg.click('#planCard [data-action=method][data-m=avalanche]'); await esperar(pg, 600)
+    R['ok_snowball_dice_lo_que_hace'] = await orden_dice(pg, None)
+    # con «La más cara primero» (no hay botón: se pone en el estado) la línea es la misma de la más pequeña
+    await camino(pg, 'avalanche')
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
-    linea = next((p for p in pc['parrafos'] if p.startswith('Primero')), '')
+    linea = await linea_orden(pg)
     R['linea_mas_cara_primero'] = linea
-    R['ok_linea_de_la_mas_pequena'] = linea.startswith('Primero Tarjeta Popular, la más pequeña')
+    R['ok_linea_de_la_mas_pequena'] = await orden_dice(pg, None) and 'Primero' not in linea
     R['ok_linea_sin_cobra_mas_intereses'] = 'cobra más intereses' not in pc['todo'] and 'la más cara (' not in pc['todo']
     R['errores'] = errs; await ctx.close()
     # inglés, paso 4

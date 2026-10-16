@@ -352,6 +352,52 @@ async def plan_card(pg):
       const ps=[...c.querySelectorAll('p')].map(p=>n(p.innerText));return {todo:n(c.innerText),parrafos:ps}}""")
 
 
+# v7.61 (spec cierre de v7.60, punto 9): Tu plan (Deudas) ya no explica por qué va primero una deuda: dice «Lo de más va a {name}.» (solo con lo de más, varias deudas y no solo compras a cuotas),
+# «Terminás todo en unos {n} meses.» y la nota de las compras a cuotas. «Cuál va primero», los botones de orden, el ahorro y «¿Por qué este orden?» solo salen si los dos órdenes dan un plan distinto.
+# Los meses se comparan con fechaquieta_ref.py (modelo independiente, escrito solo desde el spec); el reloj de estas pruebas es el 2 de octubre de 2026.
+sys.path.insert(0, os.path.join(AQUI, '..'))
+import fechaquieta_ref as FQ
+
+
+async def meses_ref(pg, hoy='2026-10-02'):
+    S_ = await pg.evaluate("JSON.parse(JSON.stringify(S))")
+    rh = [FQ.deuda(d['id'], d['balance'], d['apr'], d['min'], ins=d.get('ins', 0), cuota=d['type'] == 'cuotas') for d in S_['debts'] if d['balance'] > 0.005]
+    rp = [FQ.pago_normal(q['debt'], q['date'], q['total'], q.get('interest', 0), q.get('ins', 0), bool(q.get('extra'))) for q in S_['payments']]
+    return FQ.terminas(rh, rp, hoy, S_['budget'], S_['method'])['N']
+
+
+async def orden_oculto(pg):
+    """Deudas › Tu plan: sin «Cuál va primero», sin los botones de orden, sin la puerta «¿Por qué este orden?» y sin la línea del ahorro (los dos órdenes dan el mismo plan)."""
+    await ir(pg, 'debts')
+    return await pg.evaluate("""()=>{const c=document.getElementById('planCard');return !!c&&!c.querySelector('.chips.order')&&!c.querySelector('[data-action=method]')&&!c.querySelector('[data-action=method-info]')
+      &&!c.innerText.includes('Cuál va primero')&&!/menos de intereses|más de intereses|cuestan casi lo mismo|dan lo mismo|los dos órdenes/.test(c.innerText)}""")
+
+
+async def linea_orden(pg):
+    """Deudas › Tu plan: el texto de #planOrder (lo que hace el plan)."""
+    await ir(pg, 'debts')
+    return await pg.evaluate("""()=>((document.getElementById('planOrder')||{}).innerText||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim()""")
+
+
+async def orden_dice(pg, nombre, cuotas=False, lang='es'):
+    """#planOrder dice exactamente «Lo de más va a {nombre}. Terminás todo en unos {n} meses.» (n del modelo independiente; «en 1 mes» si n es 1) y, con compras a cuotas, su nota. En inglés, las frases en inglés."""
+    n = await meses_ref(pg)
+    es = lang == 'es'
+    fin = ('Terminás todo en 1 mes.' if n == 1 else f'Terminás todo en unos {n} meses.') if es else ('Everything is paid in about 1 month.' if n == 1 else f'Everything is paid in about {n} months.')
+    nota = ' Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' if es else ' Your installment purchases charge no interest: they end on their own, with their installment.'
+    quiero = ((f'Lo de más va a {nombre}. ' if es else f'What you add on top goes to {nombre}. ') if nombre else '') + fin + (nota if cuotas else '')
+    return await linea_orden(pg) == quiero
+
+
+async def camino(pg, m):
+    """Cambia el camino. Si los botones de orden están (los dos órdenes dan un plan distinto) los toca; si no están, lo pone en el estado, porque con el mismo plan no hay botón."""
+    if await pg.locator(f'#planCard [data-action=method][data-m={m}]').count():
+        await pg.click(f'#planCard [data-action=method][data-m={m}]')
+    else:
+        await pg.evaluate(f"S.method='{m}';save();render()")
+    await esperar(pg, 600)
+
+
 async def abrir_deuda_por_nombre(pg, nombre):
     """Deudas: toca la fila de la deuda que se llama así (abre su hoja)."""
     await ir(pg, 'debts')

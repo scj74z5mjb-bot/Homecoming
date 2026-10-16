@@ -12,12 +12,13 @@ DEUDAS = [dict(tipo='card', nombre='Tarjeta A', saldo=230000, tasa=24, minimo=15
 
 
 async def lineas_por_camino(pg):
-    """Tu plan en Deudas: la línea «Primero…» con cada chip («La más pequeña primero» y «La más cara primero»)."""
+    """Tu plan en Deudas: la línea de #planOrder con cada camino («La más pequeña primero» y «La más cara primero»).
+    v7.61 (spec cierre de v7.60, punto 9): antes la línea «Primero…» con cada chip; los chips solo salen si los dos órdenes dan un plan distinto, así que el camino se pone con camino()."""
     out = {}
     for m in ('snowball', 'avalanche'):
-        await pg.click(f'#planCard [data-action=method][data-m={m}]'); await esperar(pg, 600)
+        await camino(pg, m)
         pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
-        out[m] = (next((p for p in pc['parrafos'] if p.startswith('Primero')), ''), pc['todo'])
+        out[m] = (await linea_orden(pg), pc['todo'])
     return out
 
 
@@ -31,11 +32,12 @@ async def caso(nueva):
     R['ok_paso4_sin_cobra_mas_intereses'] = 'cobra más intereses' not in p4
     R['ok_termino'] = await terminar_wiz(pg)
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}; R['tu_plan'] = pc['parrafos']
-    R['ok_deudas_cuestan_casi_lo_mismo'] = 'Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.' in pc['todo']
+    # v7.61 (spec cierre de v7.60, punto 9): los dos órdenes dan el mismo plan: no sale nada del orden (antes «cuestan casi lo mismo en intereses»)
+    R['ok_deudas_cuestan_casi_lo_mismo'] = await orden_oculto(pg) and 'cuestan casi lo mismo' not in pc['todo']
     R['ok_deudas_sin_tambien_la_mas_cara'] = 'también es la más cara' not in pc['todo']
     L = await lineas_por_camino(pg)
     R['linea_mas_pequena_primero'] = L['snowball'][0]; R['linea_mas_cara_primero'] = L['avalanche'][0]
-    R['ok_linea_de_la_mas_pequena'] = L['avalanche'][0].startswith('Primero Tarjeta A, la más pequeña')
+    R['ok_linea_de_la_mas_pequena'] = L['avalanche'][0].startswith('Terminás todo en unos ') and 'Primero' not in L['avalanche'][0] and 'Lo de más va a' not in L['avalanche'][0] and await orden_dice(pg, None)   # v7.61: antes «Primero Tarjeta A, la más pequeña…»; los meses, del modelo independiente
     R['ok_linea_igual_que_con_la_mas_pequena'] = bool(L['avalanche'][0]) and L['avalanche'][0] == L['snowball'][0]
     R['ok_sin_cobra_mas_intereses'] = 'cobra más intereses' not in L['avalanche'][1]
     R['errores'] = errs; await ctx.close(); return R

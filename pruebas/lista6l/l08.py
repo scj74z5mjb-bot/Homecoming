@@ -24,15 +24,16 @@ async def caso(nueva):
     R['ok_queda_faltan_de_anotar'] = any(n == 'Faltan de anotar' for n, s in R['filas'])
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
     R['tu_plan'] = pc['parrafos']
-    R['ok_cuestan_casi_lo_mismo'] = 'Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses.' in pc['todo']
+    # v7.61 (spec cierre de v7.60, punto 9): los dos órdenes dan el mismo plan: no sale nada del orden; Tu plan dice que lo de más va a Tarjeta (nunca a «Faltan de anotar») y cuándo terminás
+    R['ok_cuestan_casi_lo_mismo'] = await orden_oculto(pg) and 'cuestan casi lo mismo' not in pc['todo']
     R['ok_sin_tambien_la_mas_cara'] = 'también es la más cara' not in pc['todo']
-    await pg.click('#planCard [data-action=method][data-m=avalanche]'); await esperar(pg, 600)
+    await camino(pg, 'avalanche')
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
-    linea = next((p for p in pc['parrafos'] if p.startswith('Primero')), '')
+    linea = await linea_orden(pg)
     R['linea_mas_cara_primero'] = linea
     # spec 6l Q decidido (5 oct): lo de más nunca va a «Faltan de anotar»; Tu plan empieza por Tarjeta y, como «Faltan de anotar» es más pequeña y más cara,
     # no dice «la más pequeña» ni «la más cara» (plan_first_only, regla que salió al construir). Antes: ok_linea_de_la_mas_pequena («Primero Faltan de anotar, la más pequeña…»)
-    R['ok_linea_empieza_por_tarjeta_sin_la_mas'] = linea.startswith('Primero Tarjeta.') and 'la más' not in linea
+    R['ok_linea_empieza_por_tarjeta_sin_la_mas'] = await orden_dice(pg, 'Tarjeta') and 'la más' not in linea and 'Primero' not in linea   # v7.61 (spec cierre de v7.60, punto 9): antes «Primero Tarjeta.»; ahora «Lo de más va a Tarjeta. Terminás todo en unos N meses.»
     R['ok_linea_sin_cobra_mas_intereses'] = 'cobra más intereses' not in pc['todo']
     R['errores'] = errs; await ctx.close(); return R
 

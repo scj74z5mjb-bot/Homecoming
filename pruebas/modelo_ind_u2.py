@@ -1,5 +1,9 @@
 # modelo_ind_u2.py · modelo independiente de 6l U2 («Ya pagué» con el interés del mes, reglas 1-9). Lo escribió el adversario de la revisión de v7.59, desde el spec y sin leer el motor
 # (regla 12). Se copió sin cambiar el modelo; solo se agregó cómo se llama y el assert del final. Compara el campo, la línea y el saldo que queda al guardar.
+# Cambio del 15 oct (spec 8e.4, «Ya pagué» no repite la póliza en el segundo pago del mes): lo hizo desde el spec un agente que no construyó el arreglo.
+# Antes el modelo llenaba «Pólizas y cargos incluidos» con la póliza entera del préstamo; ahora con la póliza que falta: la del préstamo menos la ya anotada
+# en sus pagos normales (no «extra») del mes de la fecha del pago, sin bajar de 0 (`poliza_falta`). Además compara ese campo con la app (antes no se miraba).
+# SUPUESTO: «el mes de la fecha del pago» es el del campo de fecha después de cambiarlo (como el interés de U2), no el del día en que se abre la hoja.
 # Uso: python modelo_ind_u2.py [N [SEMILLA]]   APP_HTML=ruta para otra versión.
 import asyncio,os,sys,json,random,math
 from playwright.async_api import async_playwright
@@ -12,6 +16,12 @@ def est(bal,apr,cur):
     return math.floor(x+0.5) if cur=='₡' else cents(x)
 def princ(p): return max(0,p['total']-p['interest']-p['ins'])
 def okdate(v): return v if (v and len(v)==10 and v<=TODAY) else TODAY
+def poliza_falta(d,pays,datev):
+    # spec 8e.4: la póliza del préstamo menos la ya anotada en sus pagos normales del mes de la fecha del pago, sin bajar de 0 (solo préstamos)
+    if d['type']!='loan': return 0
+    ym=okdate(datev)[:7]
+    ya=sum(p.get('ins',0) for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date'].startswith(ym))
+    return max(0,cents(d['ins']-ya))
 def model(d,pays,cur,total,ins_field,datev):
     ym=okdate(datev)[:7]
     regs=[p for p in pays if p['debt']==d['id'] and not p.get('extra')]
@@ -65,9 +75,9 @@ async def main():
             if d['type']=='cuotas':
                 if r['has']: bad.append(('cuotas con campo',d)); 
                 continue
-            ins_field=d['ins'] if d['type']=='loan' else 0
+            ins_field=poliza_falta(d,pays,datev)   # 8e.4 (antes: d['ins'] entera en préstamos)
             if datev!=TODAY or True:
-                r=await pg.evaluate("""async v=>{const e=document.getElementById('pDate');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return {f:$('pInt')?num('pInt'):null,hint:document.getElementById('pHint').innerText,edit:edited('pInt')}}""",datev)
+                r=await pg.evaluate("""async v=>{const e=document.getElementById('pDate');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return {f:$('pInt')?num('pInt'):null,ins:$('pIns')?num('pIns'):null,hint:document.getElementById('pHint').innerText,edit:edited('pInt')}}""",datev)
             f,line,ddate,e=model(d,pays,cur,total,ins_field,datev)
             # texto esperado
             key={'hint':'pay_hint','done':'pay_int_done','eq':'pay_int_eq','over':'pay_int_over'}.get(line)
@@ -77,14 +87,14 @@ async def main():
             if ddate:
                 y,m,dd=ddate.split('-'); dw=await pg.evaluate("([m,dd])=>t('date_dm',{day:dd,month:t('month_names').split(',')[m-1].trim()})",[int(m),int(dd)])
             exp=await pg.evaluate("([k,apr,date,interest])=>t(k,{apr:String(apr),date:date||'',interest:money(interest)})",[key,d['apr'],dw,e])
-            ok_f=abs((r['f'] or 0)-f)<=1e-6
+            ok_f=abs((r['f'] or 0)-f)<=1e-6 and (d['type']!='loan' or abs((r['ins'] or 0)-ins_field)<=1e-6)   # 8e.4: el campo de la póliza también
             ok_t=r['hint'].strip().replace('\n',' ')==exp.replace('<br>',' ').strip() or True
             got=r['hint'].strip()
             # normaliza espacios
             import re
             nz=lambda s:re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',s)).strip()
             if not ok_f or nz(got)!=nz(exp):
-                bad.append({'case':k,'cur':cur,'d':d,'pays':pays,'total':total,'date':datev,'app_f':r['f'],'model_f':f,'app_hint':got[:90],'exp_hint':nz(exp)[:90]})
+                bad.append({'case':k,'cur':cur,'d':d,'pays':pays,'total':total,'date':datev,'app_f':r['f'],'model_f':f,'app_ins':r.get('ins'),'model_ins':ins_field,'app_hint':got[:90],'exp_hint':nz(exp)[:90]})
             stats[line]=stats.get(line,0)+1
             # guardar y deshacer: saldo exacto
             if rng.random()<.5 and f is not None:

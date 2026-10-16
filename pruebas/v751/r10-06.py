@@ -77,6 +77,8 @@ async def main():
     # c3 · Deudas: «Orden de ataque» (chips) y ¿Y si…? (chips)
     if quiero('c3'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
+      # v7.61 (spec, cierre de v7.60, punto 9): los chips del orden salen solo si los dos órdenes dan un plan distinto; con el ejemplo «base» dan lo mismo y no salen. Se usa el ejemplo «split» («Dos caminos distintos»)
+      await pg.evaluate("loadDemo('split');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
       await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(350)
       R['c3']={'orden':await seg(pg,'[data-action=method]')}; bien(R['c3']['orden'],2)
       otro='avalanche' if R['c3']['orden'][0][0] else 'snowball'

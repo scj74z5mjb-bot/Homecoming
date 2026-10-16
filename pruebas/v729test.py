@@ -118,7 +118,10 @@ async def main():
     sp=await pg.evaluate("(()=>{loadDemo('split');const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');return [firstToFall(S.debts,Sn,'snowball').name,firstToFall(S.debts,A,'avalanche').name]})()")
     R['split_first_differs']=sp[0]!=sp[1]
     await pg.evaluate("save();tab='debts';render()"); await w(pg)
-    R['plan_says_first_each_path']='La primera en quedar en cero: si pagás primero la más pequeña' in await pg.inner_text('#view')
+    # v7.61 (spec cierre de v7.60, punto 9): «La primera en quedar en cero: si pagás primero la más pequeña…» (cmp_first) se fue de Tu plan. Con dos órdenes que sí dan un plan distinto (este ejemplo: ₡66,703 menos de intereses con la más cara)
+    # Tu plan sigue mostrando «Cuál va primero», sus dos botones, el ahorro y «¿Por qué este orden?», y ya no dice cuál queda en cero primero con cada camino
+    vt=await pg.inner_text('#view'); ah=await pg.evaluate("(()=>{const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');return '₡'+Math.round(Sn.interest-A.interest).toLocaleString('en-US')})()")
+    R['plan_says_first_each_path']='La primera en quedar en cero' not in vt and 'Lo de más va a' in vt and await pg.evaluate("document.querySelectorAll('#planCard [data-action=method]').length")==2 and await pg.evaluate("document.querySelectorAll('#planCard [data-action=method-info]').length")==1 and ('Si pagás primero la más cara, pagás '+ah+' menos de intereses en total.') in vt
     tips=await pg.evaluate("[TIP_T.length,Object.keys(I18N.es).filter(k=>/^tip\\d\\d$/.test(k)).length,Object.keys(I18N.en).filter(k=>/^tip\\d\\d$/.test(k)).length,tipOfDay().k]")
     R['tips_56']=tips[0]==56 and tips[1]==56 and tips[2]==56 and tips[3] in 'csv'
     es=await pg.evaluate("Object.keys(I18N.es).filter(k=>/^tip\\d\\d$/.test(k)).map(k=>I18N.es[k]).join(' ')")

@@ -2,6 +2,8 @@
 
 Copiado tal cual del chat del 2026-09-26 («Dame el prompt actualizado entonces»).
 
+**Al día el 15 oct 2026 (spec 6i, «09 a 26»):** los stickers 09 a 26 no se hicieron en Astra. Los generó el chat de Diseño con el modelo de imagen de Weave, uno por uno, con prompts propios que copian el estilo de 01 a 08; esos prompts están en `docs/investigacion/2026-10-15/weave/NOTAS.md` (rama de Diseño). La lista de abajo se puso al día con lo que Wilmer aprobó: gallo en vez del reloj de arena en 15 a 21 (con sol en 15 y 16, y lunas en 17 a 21; media luna en el 20), chorreador en el 24, hoja del tamal índigo en el 26 y la forma del 09 en 09 a 12. El resto del prompt es el de Astra, sin cambios.
+
 Adjuntá en el mismo mensaje todo lo que hay en el zip de referencias: las 11 imágenes de `1-frutopia-stickers`, las 5 de `2-homecoming-arte` y la hoja de `3-formas`.
 
 ```
@@ -41,24 +43,24 @@ THE 26 (number · shape · sticker colour / text colour · text · object · wea
 06 · B oval · indigo / off-white · 3 MESES · three calendar pages fanned · lifted
 07 · B oval · indigo / off-white · 6 MESES · six calendar pages fanned · shiny
 08 · B oval · indigo / off-white · 52 SEMANAS · a wall calendar with twelve torn pages beside it · crease
-09 · C pill · light blue / ink · PRIMER AHORRO · a small glass jar with three coins · lifted
-10 · C pill · light blue / ink · 1 MES · one cushion · shiny
-11 · C pill · light blue / ink · 2 MESES · two cushions stacked · crease
-12 · C pill · light blue / ink · 3 MESES · three cushions stacked · lifted
+09 · scalloped badge (8 soft bumps) · light blue / ink · PRIMER AHORRO · a small glass jar with three coins · lifted
+10 · same scalloped badge as 09 · light blue / ink · 1 MES · one cushion · shiny
+11 · same scalloped badge as 09 · light blue / ink · 2 MESES · two cushions stacked · crease
+12 · same scalloped badge as 09 · light blue / ink · 3 MESES · three cushions stacked · lifted
 13 · D blob · indigo / off-white · PLATA EXTRA · one coin coming down on a small parachute · shiny
 14 · D blob · indigo / off-white · 5 EXTRAS · five coins on parachutes · crease
-15 · A star · apricot / ink · 8 HORAS · the attached hourglass, sand 5% in the bottom bulb · shiny
-16 · A star · apricot / ink · 1 SEMANA · same hourglass, 15% · shiny
-17 · A star · apricot / ink · 1 MES · same hourglass, 30% · crease
-18 · A star · apricot / ink · 2 MESES · same hourglass, 45% · shiny
-19 · A star · apricot / ink · 3 MESES · same hourglass, 60% · crease
-20 · A star · apricot / ink · MEDIO AÑO · same hourglass, 80% · shiny
-21 · F big star · apricot / ink · UN AÑO · same hourglass, 100% full · shiny
+15 · A star · apricot / ink · 8 HORAS · a rooster crowing on a fence post, a half sun rising behind it · shiny
+16 · A star · apricot / ink · 1 SEMANA · the same rooster, a full sun higher in the sky · shiny
+17 · A star · apricot / ink · 1 MES · the same rooster, one full moon · crease
+18 · A star · apricot / ink · 2 MESES · the same rooster, two full moons · shiny
+19 · A star · apricot / ink · 3 MESES · the same rooster, three full moons · crease
+20 · A star · apricot / ink · MEDIO AÑO · the same rooster, one half moon · shiny
+21 · F big star · apricot / ink · UN AÑO · the same rooster, twelve tiny full moons in an arc (the approved image also has two hollow rings at the ends) · shiny
 22 · D blob · indigo / off-white · UNA MENOS · one broken chain link · lifted
 23 · F big star · indigo / off-white · EN CASA · the attached Costa Rican house with a lit window · shiny
-24 · D blob · ink #252B3A / off-white · MADRUGADOR · a rooster with a rising sun · shiny
+24 · D blob · ink #252B3A / off-white · MADRUGADOR · a Costa Rican chorreador dripping coffee into a cup · shiny
 25 · D blob · ink / off-white · DOS DE UNO · two pay envelopes, one on top of the other · crease
-26 · D blob · ink / off-white · DICIEMBRE · a tamal wrapped in a banana leaf · lifted
+26 · D blob · ink / off-white · DICIEMBRE · a tamal wrapped in an indigo banana leaf · lifted
 
 Before showing each image, check: real vinyl look with gloss, one of the six shapes, Spanish text exactly as written with accents, one object, transparent background, nothing cropped, no shadow outside the sticker.
 Start with batch 1: stickers 01 to 04.

@@ -537,41 +537,40 @@ async def p10(nueva, mo):
     return R
 
 
-# ------------------------------------------------------------------ p11 · W5: plan_aval_tie
+# ------------------------------------------------------------------ p11 · W5: plan_aval_tie (v7.61: la frase se fue)
 async def p11(nueva, mo):
-    """6l U7 W5: «Empate en la tasa más alta con órdenes distintos: Tu plan dice `plan_aval_tie`: «Primero {name}, una de las más caras ({apr}% al año).» /
-    «First {name}, one of the most expensive ({apr}% a year).»» y no «la más cara… la que cobra más intereses». Dos deudas al 36 % y una barata, con «La más cara
-    primero»: Tu plan dice «Primero Tarjeta A, una de las más caras (36% al año).» (la base: «Primero Tarjeta A. Queda en cero en unos 35 meses.»). Control: con la
-    tasa de arriba supuesta (sin empate) sigue plan_first_only, y con «La más pequeña primero» no cambia."""
+    """6l U7 W5 (v7.61, spec cierre de v7.60, punto 9): `plan_aval_tie` («Primero {name}, una de las más caras ({apr}% al año).») se fue con las demás frases del porqué de Tu plan. Lo que W5
+    cuidaba, que Tu plan nunca diga «la más cara… la que cobra más intereses» cuando la tasa de arriba empata o es supuesta, ahora se cumple porque Tu plan no explica el porqué: dice «Lo de más va a {name}.»
+    y «Terminás todo en unos {n} meses.» (n del modelo independiente fechaquieta_ref). Las dos deudas al 36 % y una barata, con «La más cara primero»: «Lo de más va a Tarjeta A.» y los botones de orden siguen
+    (los dos órdenes dan un plan distinto). Controles: la tasa de arriba supuesta, la más pequeña primero, el empate con el mismo orden (no sale nada del orden) y la tasa clara dicen lo mismo de siempre: a quién va lo de más."""
     R = {}
     ctx, pg, errs = await abrir(nueva, 'es')
     D = await dic(pg)
-    R['ok_clave_plan_aval_tie_es'] = D['es'].get('plan_aval_tie') == 'Primero {name}, una de las más caras ({apr}% al año).'
-    R['ok_clave_plan_aval_tie_en'] = D['en'].get('plan_aval_tie') == 'First {name}, one of the most expensive ({apr}% a year).'
+    R['ok_clave_plan_aval_tie_es'] = 'plan_aval_tie' not in D['es']   # v7.61 (spec cierre de v7.60, punto 9): antes: la clave decía «Primero {name}, una de las más caras ({apr}% al año).»
+    R['ok_clave_plan_aval_tie_en'] = 'plan_aval_tie' not in D['en']   # v7.61 (spec cierre de v7.60, punto 9): antes: «First {name}, one of the most expensive ({apr}% a year).»
     await ctx.close()
-    for lang, linea, primero in (('es', 'Primero Tarjeta A, una de las más caras (36% al año).', 'Primero Tarjeta A'),
-                                 ('en', 'First Tarjeta A, one of the most expensive (36% a year).', 'First Tarjeta A')):
+    PROHIBIDO = r'una de las más caras|one of the most expensive|Primero [^,]+, la más cara|First [^,]+, the most expensive|la que cobra más|charges the most|la más pequeña|the smallest|Primero |First '
+    for lang in ('es', 'en'):
         ctx, pg, errs = await abrir(nueva, lang)
         await estado_en(pg, W5, lang, salary=900000, payday=24, budget=185000, method='avalanche')
         pc = await plan_card(pg); par = pc['parrafos']; R[f'{lang}_avalancha'] = par
-        l = next((p for p in par if p.startswith(primero)), '')
-        R[f'ok_{lang}_plan_aval_tie'] = linea in l
-        R[f'ok_control_{lang}_sin_la_mas_cara_ni_la_que_cobra_mas'] = bool(l) and not re.search(r'Primero [^,]+, la más cara|First [^,]+, the most expensive|la que cobra más|charges the most', l)
+        l = await linea_orden(pg)
+        R[f'ok_{lang}_plan_aval_tie'] = await orden_dice(pg, 'Tarjeta A', lang=lang) and not await pg.evaluate("document.querySelectorAll('#planCard [data-action=method]').length===0")
+        R[f'ok_control_{lang}_sin_la_mas_cara_ni_la_que_cobra_mas'] = bool(l) and not re.search(PROHIBIDO, l)
         await estado_en(pg, W5_SUPUESTA, lang, salary=900000, payday=24, budget=185000, method='avalanche')
-        pc2 = await plan_card(pg); l2 = next((p for p in pc2['parrafos'] if p.startswith(primero)), ''); R[f'{lang}_supuesta'] = l2
-        R[f'ok_control_{lang}_supuesta_sigue_first_only'] = l2.startswith(primero + '. ' if lang == 'es' else primero + '. ') and 'una de las más caras' not in l2 and 'one of the most expensive' not in l2
+        await plan_card(pg); l2 = await linea_orden(pg); R[f'{lang}_supuesta'] = l2
+        R[f'ok_control_{lang}_supuesta_sigue_first_only'] = await orden_dice(pg, 'Tarjeta A', lang=lang) and not re.search(PROHIBIDO, l2)
         await estado_en(pg, W5, lang, salary=900000, payday=24, budget=185000, method='snowball')
-        pc3 = await plan_card(pg); R[f'{lang}_pequena'] = pc3['parrafos'][2:3]
-        R[f'ok_control_{lang}_mas_pequena_primero_no_cambia'] = ('Primero Tarjeta Chica, la más pequeña' in pc3['todo']) if lang == 'es' else ('First Tarjeta Chica, the smallest' in pc3['todo'])
-        # crítica: lo que W5 NO toca. (a) Empate en la tasa más alta pero los dos órdenes coinciden (Tarjeta A es la más pequeña y empata con B): Tu plan sigue con la línea
-        # de la más pequeña y «los dos órdenes cuestan casi lo mismo» (la base ya lo hace); (b) tasa de arriba clara y sin empate, con órdenes distintos: sigue «la más cara (36% al año)»
+        pc3 = await plan_card(pg); l3 = await linea_orden(pg); R[f'{lang}_pequena'] = l3
+        R[f'ok_control_{lang}_mas_pequena_primero_no_cambia'] = await orden_dice(pg, 'Tarjeta Chica', lang=lang) and not re.search(PROHIBIDO, l3)
+        # crítica: lo que W5 NO toca. (a) Empate en la tasa más alta pero los dos órdenes coinciden (Tarjeta A es la más pequeña y empata con B): Tu plan no muestra nada del orden y dice a quién va lo de más;
+        # (b) tasa de arriba clara y sin empate, con órdenes distintos: dice a quién va lo de más, sin «la más cara (36% al año)»
         await estado_en(pg, W5_MISMO_ORDEN, lang, salary=900000, payday=24, budget=200000, method='avalanche')
-        pc4 = await plan_card(pg); R[f'{lang}_empate_mismo_orden'] = pc4['parrafos'][2:4]
-        R[f'ok_control_{lang}_empate_con_el_mismo_orden_no_usa_plan_aval_tie'] = ('Primero Tarjeta A, la más pequeña.' in pc4['todo'] if lang == 'es' else 'First Tarjeta A, the smallest.' in pc4['todo']) \
-            and 'una de las más caras' not in pc4['todo'] and 'one of the most expensive' not in pc4['todo']
+        pc4 = await plan_card(pg); l4 = await linea_orden(pg); R[f'{lang}_empate_mismo_orden'] = l4
+        R[f'ok_control_{lang}_empate_con_el_mismo_orden_no_usa_plan_aval_tie'] = await orden_oculto(pg) and await orden_dice(pg, 'Tarjeta A', lang=lang) and not re.search(PROHIBIDO, pc4['todo'])
         await estado_en(pg, W5_CLARA, lang, salary=900000, payday=24, budget=200000, method='avalanche')
-        pc5 = await plan_card(pg); R[f'{lang}_clara'] = pc5['parrafos'][2:3]
-        R[f'ok_control_{lang}_tasa_clara_sigue_la_mas_cara'] = ('Primero Tarjeta A, la más cara (36% al año)' in pc5['todo'] if lang == 'es' else 'First Tarjeta A, the most expensive (36% a year)' in pc5['todo'])
+        pc5 = await plan_card(pg); l5 = await linea_orden(pg); R[f'{lang}_clara'] = l5
+        R[f'ok_control_{lang}_tasa_clara_sigue_la_mas_cara'] = await orden_dice(pg, 'Tarjeta A', lang=lang) and not re.search(PROHIBIDO, l5)
         R[f'errores_{lang}'] = errs; await ctx.close()
     return R
 
@@ -780,32 +779,35 @@ async def p16(nueva, mo):
     return R
 
 
-# ------------------------------------------------------------------ p17 · cierre de v7.57 (2): plan_first_only tal cual
+# ------------------------------------------------------------------ p17 · cierre de v7.57 (2): plan_first_only tal cual (v7.61: la clave se fue)
 async def p17(nueva, mo):
-    """«Decidido en el cierre de v7.57» (2): `plan_first_only` aprobado tal cual: «Primero {name}. Queda en cero en unos {months} meses.» / «First {name}. It reaches zero
-    in about {months} months.» (CONTROL: ya está así en la base y no puede cambiar; las etiquetas <strong> son del diccionario)."""
+    """«Decidido en el cierre de v7.57» (2): `plan_first_only` aprobado tal cual («Primero {name}. Queda en cero en unos {months} meses.»). v7.61 (spec cierre de v7.60, punto 9): esa frase se fue con las demás
+    del porqué de Tu plan. CONTROL convertido: la clave ya no está en el diccionario (ES ni EN), y Tu plan dice lo que sí calcula el motor: «Lo de más va a {name}.» (`plan_more_to`) y «Terminás todo en unos {n} meses.»
+    (`plan_end_about`), con las etiquetas <strong> del diccionario solo en el nombre."""
     R = {}
     ctx, pg, errs = await abrir(nueva, 'es')
     D = await dic(pg)
     quita = lambda s: re.sub(r'</?strong>', '', s)
-    R['ok_control_plan_first_only_es'] = quita(D['es']['plan_first_only']) == 'Primero {name}. Queda en cero en unos {months} meses.'
-    R['ok_control_plan_first_only_en'] = quita(D['en']['plan_first_only']) == 'First {name}. It reaches zero in about {months} months.'
+    R['ok_control_plan_first_only_es'] = 'plan_first_only' not in D['es'] and quita(D['es']['plan_more_to']) == 'Lo de más va a {name}.' and quita(D['es']['plan_end_about']) == 'Terminás todo en unos {n} meses.'
+    R['ok_control_plan_first_only_en'] = 'plan_first_only' not in D['en'] and quita(D['en']['plan_more_to']) == 'What you add on top goes to {name}.' and quita(D['en']['plan_end_about']) == 'Everything is paid in about {n} months.'
     await ctx.close()
     return R
 
 
 # ------------------------------------------------------------------ p18 · paridad ES/EN de los textos nuevos y de todo el diccionario
 async def p18(nueva, mo):
-    """6l U7, «Pruebas que tienen que poder fallar» 8: paridad ES/EN de `plan_aval_tie` y `wz4_why_small_month`, con los mismos marcadores `{name}` y `{apr}`; y regla 7:
+    """6l U7, «Pruebas que tienen que poder fallar» 8: paridad ES/EN de `wz4_why_small_month` y, desde v7.61, de `plan_more_to` y `plan_end_about` (antes `plan_aval_tie`), con los mismos marcadores; y regla 7:
     el diccionario entero tiene las mismas claves en español y en inglés, con los mismos marcadores {…} en cada una; ninguna frase vacía."""
     R = {}
     ctx, pg, errs = await abrir(nueva, 'es')
     D = await dic(pg)
     marc = lambda s: sorted(re.findall(r'\{[a-zA-Z_0-9]+\}', s))
-    for k in ('plan_aval_tie', 'wz4_why_small_month'):
+    # v7.61 (spec cierre de v7.60, punto 9): plan_aval_tie se fue; en su lugar la paridad de las dos claves nuevas de Tu plan (plan_more_to con {name}, plan_end_about con {n})
+    for k in ('plan_more_to', 'plan_end_about', 'wz4_why_small_month'):
         R[f'ok_{k}_existe_en_los_dos'] = k in D['es'] and k in D['en']
         R[f'ok_{k}_mismos_marcadores'] = k in D['es'] and k in D['en'] and marc(D['es'][k]) == marc(D['en'][k])
-    R['ok_plan_aval_tie_con_name_y_apr'] = marc(D['es'].get('plan_aval_tie', '')) == ['{apr}', '{name}']
+    R['ok_plan_more_to_con_name'] = marc(D['es'].get('plan_more_to', '')) == ['{name}'] and marc(D['es'].get('plan_end_about', '')) == ['{n}']
+    R['ok_plan_aval_tie_ya_no_existe'] = 'plan_aval_tie' not in D['es'] and 'plan_aval_tie' not in D['en']
     R['ok_mismas_claves'] = set(D['es']) == set(D['en'])
     R['info_claves_sin_par'] = sorted(set(D['es']) ^ set(D['en']))[:10]
     mal = [k for k in D['es'] if k in D['en'] and marc(D['es'][k]) != marc(D['en'][k])]
@@ -857,7 +859,7 @@ async def p20(nueva, mo):
 # ------------------------------------------------------------------ p21 · regla 6 de CLAUDE.md: el nombre de una deuda se escapa en los textos nuevos
 async def p21(nueva, mo):
     """CLAUDE.md regla 6: «Todo texto que escribe el usuario se escapa con esc() antes de ir a pantalla como HTML». Los textos nuevos de v7.58 que llevan {name} (botones «Por {name}»
-    y «Después, por {name}», «Tu plan empieza por {name}», «{name} debe {balance}.», «{names}: última cuota…», `plan_aval_tie`) van a innerHTML. Con una deuda llamada
+    y «Después, por {name}», «Tu plan empieza por {name}», «{name} debe {balance}.», «{names}: última cuota…», y desde v7.61 `plan_more_to` en lugar de `plan_aval_tie`) van a innerHTML. Con una deuda llamada
     «<u>…</u>» (el estado se escribe directo, como lo que llega de otro teléfono o de un archivo) no tiene que nacer ningún <u> en pantalla y el nombre se lee con sus signos."""
     R = {}
     U = lambda n: f'<u>{n}</u>'
@@ -896,12 +898,12 @@ async def p21(nueva, mo):
     await ir(pg, 'today'); c = await txt(pg, '#cuoCard'); R['cuoCard'] = c
     R['ok_hoy_cuotas_no_crea_u'] = await cuenta_u('#cuoCard') == 0 and U('Zapatos') in c and U('Ropa') in c and 'últimas cuotas este mes' in c
     R['errores_hoy'] = errs; await ctx.close()
-    # Tu plan: plan_aval_tie
+    # Tu plan: # v7.61 (spec cierre de v7.60, punto 9): plan_aval_tie se fue; el nombre de la deuda a la que va lo de más sale en plan_more_to («Lo de más va a {name}.»), también con esc()
     ctx, pg, errs = await abrir(nueva, 'es')
     W5X = [dict(d, name=U(d['name'].split()[-1])) for d in W5]
     await estado_en(pg, W5X, 'es', salary=900000, payday=24, budget=185000, method='avalanche')
     pc = await plan_card(pg); R['plan'] = pc['parrafos'][2:3]
-    R['ok_tu_plan_no_crea_u'] = await cuenta_u('#planCard') == 0 and any(U('A') in x and 'una de las más caras' in x for x in pc['parrafos'])
+    R['ok_tu_plan_no_crea_u'] = await cuenta_u('#planCard') == 0 and any(U('A') in x and 'Lo de más va a' in x for x in pc['parrafos'])   # v7.61 (spec cierre de v7.60, punto 9): antes 'una de las más caras'
     R['errores_plan'] = errs; await ctx.close()
     return R
 

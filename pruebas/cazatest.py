@@ -47,7 +47,11 @@ window.__toasts=[];const _t=toast;toast=function(m){window.__toasts.push(m);retu
 window.H={
  click(a,data){const b=document.createElement('button');b.dataset.action=a;for(const k in (data||{}))b.dataset[k]=data[k];b.style.display='none';document.body.appendChild(b);b.click();b.remove();},
  q(sel){const e=document.querySelector(sel);if(!e)throw new Error('no '+sel);e.click();},
- set(id,v){const e=document.getElementById(id);if(!e)throw new Error('no #'+id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));},
+ set(id,v){const e=document.getElementById(id);if(!e)throw new Error('no #'+id);
+  /* un monto se escribe como lo hace una persona: con el campo tocado y todo lo de antes seleccionado. Antes se ponía el valor sin más: si el foco
+     que la app pone a los 250 ms ya había llegado (máquina cargada), la app leía el cambio como teclear sobre el «0» y «55000» quedaba «5,500» */
+  if(e.hasAttribute('data-amt')){e.focus();try{e.setSelectionRange(0,e.value.length);}catch(x){}e.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,cancelable:true,inputType:'insertText',data:String(v)}));}
+  e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));},
  st(){return JSON.parse(JSON.stringify(S));},
 };})()
 """
@@ -694,7 +698,7 @@ async def op_wiz(pg, e, M):
     if S.get('method') != method:
         e.D('guardado_metodo', app=S.get('method'), paso5=method)
     # lo guardado: filas del mes y fecha con S (las funciones de la app sobre lo guardado), y el plan termina
-    saved = await pg.evaluate("""()=>{const mp=monthPayments(),R=plan();return {rows:mp.map(x=>[x.d.name,x.amount]),fin:R.ok?planEndLabel(S.debts,R):null,ok:R.ok,mins:mins()}}""")
+    saved = await pg.evaluate("""()=>{const mp=monthPayments(),R=plan();return {rows:mp.map(x=>[x.d.name,x.amount]),fin:R.ok?(typeof planEndQ==='function'?(e=>monthsLabel(e.m,e.sh))(planEndQ(S.debts,S.budget,S.method,R,mp)):planEndLabel(S.debts,R)):null,ok:R.ok,mins:mins()}}""")
     sr = sorted([(n, Mo.round_half_up(a)) for n, a in saved['rows'] if n in names.values()])
     if sr != app_rows:
         e.D('guardado_filas_vs_paso5', paso5=app_rows, guardado=sr)
