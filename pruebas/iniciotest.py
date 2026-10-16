@@ -1036,7 +1036,7 @@ async def k3(nueva):
     try:
         linea = await asyncio.get_event_loop().run_in_executor(None, srv.stdout.readline)
         R['ok_servidor_listo'] = 'listo' in linea
-        init = f"window.HC_API='{api}'"
+        init = f"window.HC_RESPALDO=true;window.HC_API='{api}'"   # v7.62 · U1: respaldo encendido
         ctxA, A, errA = await nueva(init=init); ctxs.append(ctxA)
         await bienvenida(A, '100000', '50000', '900000')                           # A usa la app: la bienvenida con clics de verdad
         # A activa el respaldo y genera el código para conectar otro teléfono

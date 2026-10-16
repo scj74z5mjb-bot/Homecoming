@@ -32,7 +32,7 @@ async def filas(pg, lista):
 async def caso(nueva, motor):
     R = {}
     for idioma, TIT in (('es', 'Ajustes'), ('en', 'Settings')):
-        ctx, pg, errs = await nueva()
+        ctx, pg, errs = await nueva(init='window.HC_RESPALDO=true')   # v7.62 · U1: la prueba es de las diez filas con «Tu respaldo ›», que en la beta está apagado
         await inyectar(pg, estado(tres_deudas(), lang=idioma))
         await ir(pg, 'progress')
         await pg.evaluate("()=>window.scrollTo(0,200)"); await esperar(pg, 300)

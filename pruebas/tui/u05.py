@@ -17,7 +17,7 @@ BOTONES = """()=>{const vis=e=>{const r=e.getBoundingClientRect(),cs=getComputed
 async def caso(nueva, motor):
     R = {}
     for tema in ('dark', 'light'):
-        ctx, pg, errs = await nueva(oscuro=(tema == 'dark'))
+        ctx, pg, errs = await nueva(oscuro=(tema == 'dark'), init='window.HC_RESPALDO=true')   # v7.62 · U1: «Tu respaldo ›» está apagado en la beta; la prueba es de su «Atrás»
         await inyectar(pg, estado(tres_deudas(), theme=tema))
         TXT, RED = await token(pg, '--text'), await token(pg, '--red')
         for puerta, k in (('mas', 'set_more'), ('respaldo', 'set_sync_door')):

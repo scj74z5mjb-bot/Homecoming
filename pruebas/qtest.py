@@ -278,7 +278,7 @@ async def q10(nueva):
     try:
         linea = await asyncio.get_event_loop().run_in_executor(None, srv.stdout.readline)
         R['ok_servidor_listo'] = 'listo' in linea
-        init = f"window.HC_API='{api}'"
+        init = f"window.HC_RESPALDO=true;window.HC_API='{api}'"   # v7.62 · U1: respaldo encendido
         ctxA, A, errA = await nueva(init=init); ctxs.append(ctxA)
         await bienvenida(A, '100000', '20000', '900000')
         codigo = await respaldo_y_codigo(A)
@@ -338,7 +338,7 @@ async def fila(pg, texto):
 async def q11(nueva):
     """(16a) la hoja de Ajustes: una fila por dato con el valor a la derecha y «›», en este orden; nombre vacío «—»; montos con money();
        sin campos en la hoja; después «Tu respaldo» y «Más». De noche igual."""
-    ctx, pg, errs = await nueva(); R = {}
+    ctx, pg, errs = await nueva(init='window.HC_RESPALDO=true'); R = {}   # v7.62 · U1: con «Tu respaldo ›», que en la beta está apagado
     await inyectar(pg, est_ajustes())
     await abrir_ajustes(pg)
     R['filas'] = await filas(pg)
@@ -975,7 +975,7 @@ async def q35(nueva):
     try:
         linea = await asyncio.get_event_loop().run_in_executor(None, srv.stdout.readline)
         R['ok_servidor_listo'] = 'listo' in linea
-        init = f"window.HC_API='{api}'"
+        init = f"window.HC_RESPALDO=true;window.HC_API='{api}'"   # v7.62 · U1: respaldo encendido
         ctxA, A, errA = await nueva(init=init); ctxs.append(ctxA)
         await bienvenida(A, '100000', '20000', '900000')
         codigo = await respaldo_y_codigo(A)
@@ -1141,7 +1141,7 @@ async def q39(nueva):
     try:
         linea = await asyncio.get_event_loop().run_in_executor(None, srv.stdout.readline)
         R['ok_servidor_listo'] = 'listo' in linea
-        init = f"window.HC_API='{api}'"
+        init = f"window.HC_RESPALDO=true;window.HC_API='{api}'"   # v7.62 · U1: respaldo encendido
         ctxA, A, errA = await nueva(init=init); ctxs.append(ctxA)
         await bienvenida(A, '1000000', '50000', '500000')
         codigo = await respaldo_y_codigo(A)
