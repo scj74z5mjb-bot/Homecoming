@@ -1,0 +1,331 @@
+{
+ "cielo": {
+  "recorte": [
+   0,
+   1194.7
+  ],
+  "dia": {
+   "nubes": [
+    {
+     "src": "nube-dia-1",
+     "left": 426.7,
+     "top": 26.7,
+     "w": 413.3
+    },
+    {
+     "src": "nube-dia-4",
+     "left": 173.3,
+     "top": 100.0,
+     "w": 173.3
+    },
+    {
+     "src": "nube-dia-5",
+     "left": 1000.0,
+     "top": 220.0,
+     "w": 373.3
+    },
+    {
+     "src": "nube-dia-2",
+     "left": 1366.7,
+     "top": 26.7,
+     "w": 253.3
+    }
+   ],
+   "pajaros": [
+    {
+     "src": "yig-cable2-4",
+     "left": 838.7,
+     "top": 115.9,
+     "w": 56.0,
+     "ox": 28.0,
+     "oy": 51.8,
+     "rot": 4.2
+    },
+    {
+     "src": "yig-cable3-2",
+     "left": 477.3,
+     "top": 111.0,
+     "w": 58.7,
+     "ox": 29.3,
+     "oy": 45.7,
+     "rot": 4.7
+    }
+   ],
+   "vuelo": {
+    "ancho": 73.3,
+    "y": 220.0,
+    "sube": 33.3,
+    "quieto": 0.55
+   }
+  },
+  "noche": {
+   "nubes": [
+    {
+     "src": "nube-noche-1",
+     "left": 426.7,
+     "top": 26.7,
+     "w": 413.3
+    },
+    {
+     "src": "nube-noche-4",
+     "left": 173.3,
+     "top": 100.0,
+     "w": 173.3
+    },
+    {
+     "src": "nube-noche-5",
+     "left": 1000.0,
+     "top": 220.0,
+     "w": 373.3
+    },
+    {
+     "src": "nube-noche-2",
+     "left": 1366.7,
+     "top": 26.7,
+     "w": 253.3
+    }
+   ],
+   "pajaros": [
+    {
+     "src": "yig-noche-6",
+     "left": 840.0,
+     "top": 124.3,
+     "w": 53.3,
+     "ox": 26.7,
+     "oy": 43.4,
+     "rot": 4.4
+    },
+    {
+     "src": "yig-noche-5",
+     "left": 938.7,
+     "top": 154.7,
+     "w": 56.0,
+     "ox": 28.0,
+     "oy": 47.0,
+     "rot": -0.6
+    }
+   ],
+   "vuelo": null
+  }
+ },
+ "grandes": {
+  "recorte": [
+   0,
+   1194.7
+  ],
+  "dia": {
+   "nubes": [
+    {
+     "src": "nube-dia-1",
+     "left": 426.7,
+     "top": 26.7,
+     "w": 413.3
+    },
+    {
+     "src": "nube-dia-4",
+     "left": 173.3,
+     "top": 100.0,
+     "w": 173.3
+    },
+    {
+     "src": "nube-dia-5",
+     "left": 1000.0,
+     "top": 220.0,
+     "w": 373.3
+    },
+    {
+     "src": "nube-dia-2",
+     "left": 1366.7,
+     "top": 26.7,
+     "w": 253.3
+    }
+   ],
+   "pajaros": [
+    {
+     "src": "yig-cable2-4",
+     "left": 810.7,
+     "top": 64.0,
+     "w": 112.0,
+     "ox": 56.0,
+     "oy": 103.6,
+     "rot": 4.2
+    },
+    {
+     "src": "yig-cable3-2",
+     "left": 448.0,
+     "top": 65.3,
+     "w": 117.3,
+     "ox": 58.7,
+     "oy": 91.4,
+     "rot": 4.7
+    }
+   ],
+   "vuelo": {
+    "ancho": 146.7,
+    "y": 220.0,
+    "sube": 33.3,
+    "quieto": 0.55
+   }
+  },
+  "noche": {
+   "nubes": [
+    {
+     "src": "nube-noche-1",
+     "left": 426.7,
+     "top": 26.7,
+     "w": 413.3
+    },
+    {
+     "src": "nube-noche-4",
+     "left": 173.3,
+     "top": 100.0,
+     "w": 173.3
+    },
+    {
+     "src": "nube-noche-5",
+     "left": 1000.0,
+     "top": 220.0,
+     "w": 373.3
+    },
+    {
+     "src": "nube-noche-2",
+     "left": 1366.7,
+     "top": 26.7,
+     "w": 253.3
+    }
+   ],
+   "pajaros": [
+    {
+     "src": "yig-noche-6",
+     "left": 813.3,
+     "top": 80.9,
+     "w": 106.7,
+     "ox": 53.3,
+     "oy": 86.8,
+     "rot": 4.4
+    },
+    {
+     "src": "yig-noche-5",
+     "left": 910.7,
+     "top": 107.7,
+     "w": 112.0,
+     "ox": 56.0,
+     "oy": 93.9,
+     "rot": -0.6
+    }
+   ],
+   "vuelo": null
+  }
+ },
+ "q": {
+  "recorte": [
+   420.0,
+   1194.7
+  ],
+  "dia": {
+   "nubes": [],
+   "pajaros": [
+    {
+     "src": "yig-posado-2",
+     "left": 1000.0,
+     "top": 685.5,
+     "w": 46.7,
+     "ox": 0,
+     "oy": 0,
+     "rot": 0
+    },
+    {
+     "src": "yig-posado-5",
+     "left": 1106.7,
+     "top": 872.9,
+     "w": 53.3,
+     "ox": 0,
+     "oy": 0,
+     "rot": 0
+    }
+   ],
+   "vuelo": {
+    "ancho": 100.0,
+    "y": 633.3,
+    "sube": 40.0
+   }
+  },
+  "noche": {
+   "nubes": [],
+   "pajaros": [],
+   "vuelo": null
+  }
+ },
+ "_piezas": {
+  "yig-cable2-4": {
+   "w": 242,
+   "h": 239,
+   "cable_y": 223.9,
+   "grados": -0.9
+  },
+  "yig-cable3-2": {
+   "w": 258,
+   "h": 225,
+   "cable_y": 200.9,
+   "grados": 6.6
+  },
+  "yig-noche-6": {
+   "w": 236,
+   "h": 211,
+   "cable_y": 192.0,
+   "grados": -1.1
+  },
+  "yig-noche-5": {
+   "w": 245,
+   "h": 230,
+   "cable_y": 205.5,
+   "grados": 0.6
+  },
+  "yig-posado-2": {
+   "w": 267,
+   "h": 224,
+   "pie_y": 220
+  },
+  "yig-posado-5": {
+   "w": 287,
+   "h": 229,
+   "pie_y": 225
+  },
+  "yig-vuelo-1": {
+   "w": 250,
+   "h": 195,
+   "pie_y": 191,
+   "pico": [
+    242,
+    117.8
+   ]
+  },
+  "yig-vuelo-2": {
+   "w": 264,
+   "h": 105,
+   "pie_y": 101,
+   "pico": [
+    250,
+    18.8
+   ]
+  },
+  "yig-vuelo-3": {
+   "w": 255,
+   "h": 162,
+   "pie_y": 158,
+   "pico": [
+    246,
+    18.8
+   ]
+  },
+  "yig-vuelo-4": {
+   "w": 266,
+   "h": 92,
+   "pie_y": 88,
+   "pico": [
+    257,
+    19.0
+   ]
+  }
+ }
+}

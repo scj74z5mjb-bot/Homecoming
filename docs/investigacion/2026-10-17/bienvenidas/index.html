@@ -1,0 +1,182 @@
+<meta charset="utf-8">
+<title>Bienvenidas con cielo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Maqueta: la bienvenida de la Q, armada por capas, dentro de pantallas de teléfono de tamaño real; un panel cambia versión, tamaño, día o noche. */
+:root{
+  --papel:#F6F1E7; --tinta:#252B3A; --indigo:#304DB5; --linea:#D9D2C3; --suave:#5B6275; --panel:#FFFDF8;
+  --b-dia-fondo:#C6E0F7; --b-dia-cab:#F5F0E6; --b-noche-fondo:#2E3B5B; --b-noche-cab:#1A2033;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#151A2B;--tinta:#EFE8DA;--indigo:#9DB0F2;--linea:#343C57;--suave:#AEB3C4;--panel:#1E2539;color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#151A2B;--tinta:#EFE8DA;--indigo:#9DB0F2;--linea:#343C57;--suave:#AEB3C4;--panel:#1E2539;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.envoltura{padding-block:12px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px;justify-items:center}
+.panel{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:12px;display:grid;gap:10px;box-sizing:border-box}
+.panel h1{font:700 1.05rem/1.2 Georgia,"Times New Roman",serif;margin:0}
+.fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fila>span{font-size:.8rem;color:var(--suave);min-width:64px}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--linea);background:transparent;color:var(--tinta);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--indigo);color:var(--papel);border-color:var(--indigo)}
+.chip:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.nota{font-size:.8rem;color:var(--suave);margin:0;line-height:1.4}
+.aparatos{display:grid;gap:18px;justify-items:center;width:100%}
+.aparato{display:grid;gap:6px;justify-items:center}
+.aparato figcaption{font-size:.8rem;color:var(--suave)}
+.marco{border-radius:28px;overflow:hidden;box-shadow:0 0 0 6px #10131c,0 6px 24px rgba(0,0,0,.25);background:#000}
+/* modo pantalla completa */
+body.completa .envoltura{padding:0}
+body.completa .aparato figcaption{display:none}
+body.completa .marco{border-radius:0;box-shadow:none}
+body.completa .panel{position:fixed;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;margin:0 auto;z-index:20;max-height:55vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+body.completa .panel.cerrado>*:not(.cabeza){display:none}
+.cabeza{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#plegar{display:none}
+body.completa #plegar{display:inline-block}
+
+/* la bienvenida (dentro de cada pantalla, en px de pantalla) */
+.pantalla{position:relative;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transform-origin:0 0}
+.pantalla.dia{background:var(--b-dia-fondo);color:#252B3A}
+.pantalla.noche{background:var(--b-noche-fondo);color:#EFE8DA}
+.cab{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-sizing:border-box}
+.dia .cab{background:var(--b-dia-cab)} .noche .cab{background:var(--b-noche-cab)}
+.logo{display:flex;align-items:center;gap:8px;font:700 24px/1 Georgia,"Times New Roman",serif;letter-spacing:-.5px}
+.logo i{display:inline-block;width:11px;height:30px;border-radius:5px;background:#304DB5;position:relative}
+.logo i::after{content:"";position:absolute;left:11px;bottom:0;width:13px;height:16px;border-radius:0 6px 6px 0;background:#F1B38C}
+.cab .bts{display:flex;gap:8px}
+.cab .bt{height:42px;border-radius:12px;border:1px solid rgba(37,43,58,.35);display:flex;align-items:center;justify-content:center;padding:0 14px;font-size:16px;font-weight:600;color:#304DB5}
+.noche .cab .bt{border-color:rgba(239,232,218,.35);color:#9DB0F2}
+.escena{position:relative;overflow:hidden;width:100%}
+.camara{position:absolute;inset:0;transform:scale(1.1)}
+.mueve .camara{animation:bzKB 20s ease-in-out infinite alternate}
+@keyframes bzKB{from{transform:scale(1.1) translateX(-4%)}to{transform:scale(1.1) translateX(4%)}}
+.mundo{position:absolute;left:0;top:0;width:1600px;height:1195px;transform-origin:0 0}
+.mundo img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+.mundo .base{left:0;top:0;width:1600px;height:1195px}
+.mueve .nube{animation:deriva var(--dur,50s) ease-in-out infinite alternate}
+@keyframes deriva{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.texto{padding:22px 20px 0;display:grid;gap:12px}
+.ceja{font-size:13px;font-weight:700;letter-spacing:.12em;opacity:.7}
+.titulo{font:700 34px/1.08 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.5px}
+.texto p{margin:0;font-size:17px;line-height:1.45}
+.b1{margin-top:10px;height:52px;border-radius:14px;background:#304DB5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600}
+.b2{height:48px;border-radius:14px;background:rgba(255,255,255,.45);color:#304DB5;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:underline}
+.noche .b1{background:#9DB0F2;color:#1A2033} .noche .b2{background:rgba(255,255,255,.08);color:#9DB0F2}
+.pie{font-size:15px;opacity:.85}
+@media (prefers-reduced-motion: reduce){.mueve .camara,.mueve .nube{animation:none}}
+</style>
+
+<div class="envoltura">
+  <div class="panel" id="panel">
+    <div class="cabeza">
+      <h1>Bienvenidas con cielo</h1>
+      <button type="button" class="chip" id="plegar" aria-expanded="true">Ocultar</button>
+    </div>
+    <div class="fila" role="group" aria-label="Tamaño"><span>Tamaño</span>
+      <button type="button" class="chip" data-g="tam" data-v="tu">Tu pantalla</button>
+      <button type="button" class="chip" data-g="tam" data-v="se">SE</button>
+      <button type="button" class="chip" data-g="tam" data-v="14">iPhone 14</button>
+      <button type="button" class="chip" data-g="tam" data-v="pm">Pro Max</button>
+      <button type="button" class="chip" data-g="tam" data-v="3">Los tres</button>
+    </div>
+    <div class="fila" role="group" aria-label="Versión"><span>Versión</span>
+      <button type="button" class="chip" data-g="ver" data-v="sicabe">Cielo si cabe</button>
+      <button type="button" class="chip" data-g="ver" data-v="siempre">Siempre cielo</button>
+      <button type="button" class="chip" data-g="ver" data-v="q">Como la Q</button>
+    </div>
+    <div class="fila" role="group" aria-label="Pájaros"><span>Pájaros</span>
+      <button type="button" class="chip" data-g="paj" data-v="real">Tamaño real</button>
+      <button type="button" class="chip" data-g="paj" data-v="x2">Al doble</button>
+    </div>
+    <div class="fila" role="group" aria-label="Hora"><span>Hora</span>
+      <button type="button" class="chip" data-g="hora" data-v="dia">Día</button>
+      <button type="button" class="chip" data-g="hora" data-v="noche">Noche</button>
+      <button type="button" class="chip" data-g="mov" data-v="si">Con movimiento</button>
+      <button type="button" class="chip" data-g="mov" data-v="no">Quieta</button>
+    </div>
+    <p class="nota" id="nota"></p>
+  </div>
+  <div class="aparatos" id="aparatos"></div>
+</div>
+
+<script>
+var V = {"cielo":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-dia-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-dia-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-dia-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-cable2-4","left":838.7,"top":115.9,"w":56.0,"ox":28.0,"oy":51.8,"rot":4.2},{"src":"yig-cable3-2","left":477.3,"top":111.0,"w":58.7,"ox":29.3,"oy":45.7,"rot":4.7}],"vuelo":{"ancho":73.3,"y":220.0,"sube":33.3,"quieto":0.55}},"noche":{"nubes":[{"src":"nube-noche-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-noche-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-noche-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-noche-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-noche-6","left":840.0,"top":124.3,"w":53.3,"ox":26.7,"oy":43.4,"rot":4.4},{"src":"yig-noche-5","left":938.7,"top":154.7,"w":56.0,"ox":28.0,"oy":47.0,"rot":-0.6}],"vuelo":null}},"grandes":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-dia-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-dia-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-dia-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-cable2-4","left":810.7,"top":64.0,"w":112.0,"ox":56.0,"oy":103.6,"rot":4.2},{"src":"yig-cable3-2","left":448.0,"top":65.3,"w":117.3,"ox":58.7,"oy":91.4,"rot":4.7}],"vuelo":{"ancho":146.7,"y":220.0,"sube":33.3,"quieto":0.55}},"noche":{"nubes":[{"src":"nube-noche-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-noche-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-noche-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-noche-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-noche-6","left":813.3,"top":80.9,"w":106.7,"ox":53.3,"oy":86.8,"rot":4.4},{"src":"yig-noche-5","left":910.7,"top":107.7,"w":112.0,"ox":56.0,"oy":93.9,"rot":-0.6}],"vuelo":null}},"q":{"recorte":[420.0,1194.7],"dia":{"nubes":[],"pajaros":[{"src":"yig-posado-2","left":1000.0,"top":685.5,"w":46.7,"ox":0,"oy":0,"rot":0},{"src":"yig-posado-5","left":1106.7,"top":872.9,"w":53.3,"ox":0,"oy":0,"rot":0}],"vuelo":{"ancho":100.0,"y":633.3,"sube":40.0}},"noche":{"nubes":[],"pajaros":[],"vuelo":null}},"_piezas":{"yig-cable2-4":{"w":242,"h":239,"cable_y":223.9,"grados":-0.9},"yig-cable3-2":{"w":258,"h":225,"cable_y":200.9,"grados":6.6},"yig-noche-6":{"w":236,"h":211,"cable_y":192.0,"grados":-1.1},"yig-noche-5":{"w":245,"h":230,"cable_y":205.5,"grados":0.6},"yig-posado-2":{"w":267,"h":224,"pie_y":220},"yig-posado-5":{"w":287,"h":229,"pie_y":225},"yig-vuelo-1":{"w":250,"h":195,"pie_y":191,"pico":[242,117.8]},"yig-vuelo-2":{"w":264,"h":105,"pie_y":101,"pico":[250,18.8]},"yig-vuelo-3":{"w":255,"h":162,"pie_y":158,"pico":[246,18.8]},"yig-vuelo-4":{"w":266,"h":92,"pie_y":88,"pico":[257,19.0]}}};
+(function(){
+  var TAM = {se:[375,667,'iPhone SE'], '14':[390,844,'iPhone 14'], pm:[440,956,'iPhone 17 Pro Max']};
+  var CORTE = 800; // «Cielo si cabe»: corte de prueba; el de verdad lo pone App en el spec
+  var est = {tam:'pm', ver:'sicabe', paj:'real', hora:'dia', mov:'si'};
+  try{ var g = JSON.parse(localStorage.getItem('bienvenidas-17oct')||'null'); if(g) for(var k in g) if(k in est) est[k]=g[k]; }catch(e){}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vuelos = [];
+  function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
+  function img(src,css){var i=new Image(); i.src='img/'+src; i.alt=''; i.decoding='async'; if(css) i.style.cssText=css; return i;}
+  function versionPara(alto){ if(est.ver==='q') return 'q'; if(est.ver==='siempre') return 'cielo'; return alto>=CORTE?'cielo':'q'; }
+  function pantalla(w,h){
+    var clave = versionPara(h); var conf = V[clave==='cielo' && est.paj==='x2' ? 'grandes' : clave];
+    if(clave==='q' && est.paj==='x2'){ // al doble, con los pies en el mismo lugar
+      conf = JSON.parse(JSON.stringify(V.q));
+      conf.dia.pajaros.forEach(function(p){ var pz=V._piezas[p.src]; p.top -= pz.pie_y*p.w/pz.w; p.w *= 2; });
+      conf.dia.vuelo.ancho *= 2;
+    }
+    var modo = est.hora, m = conf[modo];
+    var p = el('div','pantalla '+modo+(est.mov==='si'&&!reduce?' mueve':'')); p.style.width=w+'px'; p.style.height=h+'px';
+    p.appendChild(el('div','cab','<div class="logo"><i></i>homecoming</div><div class="bts"><div class="bt" style="width:42px;padding:0">☀︎</div><div class="bt">English</div></div>'));
+    var r = conf.recorte, s = w/1600, alto = (r[1]-r[0])*s;
+    var escena = el('div','escena'); escena.style.height = alto+'px';
+    var cam = el('div','camara'); var mundo = el('div','mundo');
+    mundo.style.transform = 'scale('+s+') translateY('+(-r[0])+'px)';
+    mundo.appendChild(img('fondo-'+modo+'.webp','')).className='base';
+    m.nubes.forEach(function(n,i){ var e=img(n.src+'.png','left:'+n.left+'px;top:'+n.top+'px;width:'+n.w+'px;--dur:'+(38+i*9)+'s'); e.className='nube'; mundo.appendChild(e); });
+    mundo.appendChild(img('frente-'+modo+'.webp','')).className='base';
+    m.pajaros.forEach(function(b){ mundo.appendChild(img(b.src+'.png','left:'+b.left+'px;top:'+b.top+'px;width:'+b.w+'px;transform-origin:'+b.ox+'px '+b.oy+'px;transform:rotate('+b.rot+'deg)')); });
+    if(m.vuelo){ var f = img('yig-vuelo-1.png','left:-400px;top:0;width:'+m.vuelo.ancho+'px'); mundo.appendChild(f); vuelos.push({img:f, v:m.vuelo, t0:performance.now()-Math.random()*4000}); }
+    cam.appendChild(mundo); escena.appendChild(cam); p.appendChild(escena);
+    p.appendChild(el('div','texto','<div class="ceja">TU COMPAÑERO FINANCIERO</div><h2 class="titulo">Tu ritmo. Tu plan.</h2><p>Entendé tu deuda, planeá según tu vida y mirá tu progreso. Sin juicios, sean como sean tus números.</p><p>Un plan puede cambiar. Tu valor no.</p><div class="b1">Empezar</div><div class="b2">Ver con datos de ejemplo</div><p class="pie">No necesitás cuenta. Tus datos financieros se quedan con vos.</p>'));
+    return {el:p, clave:clave};
+  }
+  var ORDEN=[0,1,2,1,0,3,3], FR=['yig-vuelo-1','yig-vuelo-2','yig-vuelo-3','yig-vuelo-4'];
+  function anima(now){
+    vuelos.forEach(function(o){
+      var P = V._piezas, v=o.v, ciclo=16000, t=((now-o.t0)%ciclo+ciclo)%ciclo, dur=9000;
+      if(reduce || est.mov==='no'){ if(v.quieto==null){ o.img.style.left='-400px'; return; } t = dur*v.quieto; }
+      if(t>dur){ o.img.style.left='-400px'; return; }
+      var q=t/dur, k=FR[ORDEN[Math.floor(t/90)%ORDEN.length]], pz=P[k], sc=v.ancho/P.FR1w;
+      if(o.img.dataset.k!==k){ o.img.src='img/'+k+'.png'; o.img.dataset.k=k; o.img.style.width=(pz.w*sc)+'px'; }
+      var x = -120 + q*(1600+240), y = v.y - v.sube*Math.sin(Math.PI*q) + (k==='yig-vuelo-4'?4:0);
+      o.img.style.left=(x - pz.pico[0]*sc)+'px'; o.img.style.top=(y - pz.pico[1]*sc)+'px';
+    });
+    requestAnimationFrame(anima);
+  }
+  V._piezas.FR1w = V._piezas['yig-vuelo-1'].w;
+  function pinta(){
+    vuelos = [];
+    var cont = document.getElementById('aparatos'); cont.innerHTML='';
+    document.body.classList.toggle('completa', est.tam==='tu');
+    var lista = est.tam==='3' ? ['se','14','pm'] : (est.tam==='tu' ? ['tu'] : [est.tam]);
+    var anchoDisp = Math.min(document.documentElement.clientWidth, 1400) - 32, claves=[];
+    lista.forEach(function(t){
+      var w,h,nombre;
+      if(t==='tu'){ w=document.documentElement.clientWidth; h=window.innerHeight; nombre='Tu pantalla'; }
+      else { w=TAM[t][0]; h=TAM[t][1]; nombre=TAM[t][2]; }
+      var pa = pantalla(w,h); claves.push(nombre+': '+(pa.clave==='cielo'?'con cielo':'de los techos para abajo'));
+      var k = t==='tu' ? 1 : Math.min(1, anchoDisp/w);
+      var fig = el('figure','aparato'); fig.style.margin='0';
+      var marco = el('div','marco'); marco.style.width=(w*k)+'px'; marco.style.height=(h*k)+'px';
+      pa.el.style.transform = k<1 ? 'scale('+k+')' : '';
+      marco.appendChild(pa.el); fig.appendChild(marco);
+      fig.appendChild(el('figcaption','', nombre+' · '+w+' × '+h+(k<1?' · se ve al '+Math.round(k*100)+' %':' · tamaño real')));
+      cont.appendChild(fig);
+    });
+    document.getElementById('nota').textContent = claves.join(' · ') + '. «Cielo si cabe» usa un corte de prueba de '+CORTE+' px de alto. De noche los yigüirros duermen en el cable y no vuelan; sin cielo no hay cable, así que de noche no se ven. «Quieta» deja el que vuela fijo en el cielo; sin cielo lo quita.';
+    document.querySelectorAll('.chip[data-g]').forEach(function(b){ b.setAttribute('aria-pressed', est[b.dataset.g]===b.dataset.v ? 'true':'false'); });
+    try{ localStorage.setItem('bienvenidas-17oct', JSON.stringify(est)); }catch(e){}
+  }
+  document.querySelectorAll('.chip[data-g]').forEach(function(b){ b.addEventListener('click', function(){ est[b.dataset.g]=b.dataset.v; pinta(); }); });
+  document.getElementById('plegar').addEventListener('click', function(){
+    var pn=document.getElementById('panel'), c=pn.classList.toggle('cerrado');
+    this.textContent = c ? 'Opciones' : 'Ocultar'; this.setAttribute('aria-expanded', c?'false':'true');
+  });
+  var tmr; window.addEventListener('resize', function(){ clearTimeout(tmr); tmr=setTimeout(pinta,200); });
+  pinta(); requestAnimationFrame(anima);
+})();
+</script>
