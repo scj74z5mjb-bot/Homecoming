@@ -581,12 +581,19 @@ async def d1_06(E, o):
             o.eq(f'{et} · {nombre} · sin errores de consola', P.errs, [])
             await P.cerrar()
         # controles: hay una deuda con saldo que no es compra a cuotas -> el paso sigue, y se ve
-        for nombre, ds, presu in (('tarjeta + cuota', TARJ_CUO, 55000), ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 100000)):
+        # v7.63 (spec 8e, 14 A: con lo de más en ₡0 el paso no sale): la tarjeta + cuota va con ₡25,000 de más (antes ₡55,000, justo los pagos, que ya no lo trae)
+        for nombre, ds, presu in (('tarjeta + cuota', TARJ_CUO, 80000), ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 100000)):
             P = await E.nueva(estado(ds, budget=presu), lang=lang)
             await P.ir('debts')
             pasos = await P.ev(TOUR_JS); await P.esperar(500)
             o.eq(f'{et} · control · {nombre} · el paso «A cuál le toca primero» sigue, y se ve', [p_['vis'] for p_ in pasos if p_['dos']], [True])
             await P.cerrar()
+        # 14 A: tarjeta + cuota con ₡0 de más (₡55,000, justo los pagos) -> el recorrido de Deudas queda en un paso, sin «A cuál le toca primero»
+        P = await E.nueva(estado(TARJ_CUO, budget=55000), lang=lang)
+        await P.ir('debts')
+        pasos = await P.ev(TOUR_JS); await P.esperar(500)
+        o.eq(f'{et} · tarjeta + cuota con ₡0 de más · sin «A cuál le toca primero» (8e, 14 A)', [len(pasos), [p_ for p_ in pasos if p_['dos']]], [1, []])
+        await P.cerrar()
 
 
 # ================================================================= D2 · préstamo al 0 % con compras a cuotas
