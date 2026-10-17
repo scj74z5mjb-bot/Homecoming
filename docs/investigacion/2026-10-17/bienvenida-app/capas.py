@@ -74,7 +74,7 @@ x0, x1, y0, y1 = int(xs.min()), int(xs.max()) + 1, int(ys.min()), int(ys.max()) 
 capa = luz.convert('RGBA'); capa.putalpha(Image.fromarray((al * 255).astype('uint8')))
 capa.crop((x0, y0, x1, y1)).save(f'{STK}/barrio-luces-noche.webp', quality=86, method=6)
 info['capas']['luces'] = {'archivos': ['barrio-luces-noche.webp'], 'w': x1 - x0, 'h': y1 - y0, 'left': pct(x0, EW), 'top': pct(y0, EH), 'width': pct(x1 - x0, EW), 'height': pct(y1 - y0, EH),
-                          'manchas': int(ndimage.label(m)[1]), 'que': 'la noche con luces (Weave, 15 oct), solo en ventanas, puerta, gradas y acera; se funde al entrar (2A)'}
+                          'manchas': int(ndimage.label(m)[1]), 'que': 'la noche con luces (Weave, 15 oct), solo donde cambia: las tres ventanas y la puerta, con su halo en la pared (y en los bajantes que tocan) y su luz en las gradas y la acera; se funde al entrar (2A)'}
 
 # 4 · estrellas que titilan, del arte: el mismo sitio que las capas de la Q (que pintaba el código), pero con las estrellas de la noche con luces
 for g in ('a', 'b'):
@@ -85,11 +85,14 @@ for g in ('a', 'b'):
     yy, xx = np.mgrid[0:EH, 0:EW]
     for cy, cx in cs:
         mm = np.maximum(mm, np.clip((16 - np.hypot(yy - cy, xx - cx)) / 6, 0, 1))
+    # solo los píxeles de la estrella: lo que brilla más que el cielo de la noche de antes (sin esto, el disco traía el cielo más claro de la noche con luces y dejaba un halo)
+    brillo = L.sum(2) - np.median(noche[:200].reshape(-1, 3), 0).sum()
+    mm *= np.clip((brillo - 60) / 120, 0, 1)
     filas = int(max(cy for cy, cx in cs)) + 20
     capa = luz.convert('RGBA'); capa.putalpha(Image.fromarray((mm * 255).astype('uint8')))
     capa.crop((0, 0, EW, filas)).save(f'{STK}/barrio-estrellas-{g}.webp', quality=90, method=6)
     info['capas'][f'estrellas-{g}'] = {'archivos': [f'barrio-estrellas-{g}.webp'], 'w': EW, 'h': filas, 'left': 0, 'top': 0, 'width': 100, 'height': pct(filas, EH),
-                                       'estrellas': n, 'que': 'las estrellas de la noche con luces, en discos de 16 px; titilan sobre las de la escena'}
+                                       'estrellas': n, 'que': 'las estrellas de la noche con luces: en un disco de 16 px alrededor de cada una, solo lo que brilla más que el cielo; titilan sobre las de la escena'}
 
 # 5 · piezas: nubes, yigüirros en el cable, en el techo, en el antepecho, en la acera, y el que vuela (4 cuadros)
 def guarda(src, ancho_mundo):
@@ -131,13 +134,18 @@ info['vuelo'] = {'cuadros': cuadros, 'orden': [0, 1, 2, 1, 0, 3, 3], 'cuadro_ms'
                  'cielo': {'ancho': pct(V['cielo']['dia']['vuelo']['ancho'], MW), 'y': pct(V['cielo']['dia']['vuelo']['y'], MH), 'sube': pct(V['cielo']['dia']['vuelo']['sube'], MH),
                            'quieto': [V['cielo']['dia']['vuelo']['quieto'][0], pct(V['cielo']['dia']['vuelo']['quieto'][1], MH)]},
                  'bajo': {'ancho': pct(V['q']['dia']['vuelo']['ancho'], MW), 'y': pct(V['q']['dia']['vuelo']['y'], MH), 'sube': pct(V['q']['dia']['vuelo']['sube'], MH)},
-                 'nota': 'cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo'}
+                 'nota': 'cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo; arriba y abajo: lo más alto y lo más bajo de su pasada, en % del alto de la escena'}
+for k in ('cielo', 'bajo'):
+    v = V[k if k == 'cielo' else 'q']['dia']['vuelo']; sc = v['ancho'] / F1
+    arr = max(V['_piezas'][f'yig-vuelo-{i}']['pico'][1] for i in range(1, 5)) * sc
+    aba = max(V['_piezas'][f'yig-vuelo-{i}']['h'] - V['_piezas'][f'yig-vuelo-{i}']['pico'][1] + (4 / sc if i == 4 else 0) for i in range(1, 5)) * sc
+    info['vuelo'][k]['arriba'] = pct(v['y'] - v['sube'] - arr, MH); info['vuelo'][k]['abajo'] = pct(v['y'] + aba, MH)
 # 6 · cuánto cielo hace falta para cada grupo: lo más alto de cada pieza, en fracción del alto de la escena
 top = lambda ks: round(min(info['piezas'][k]['top'] for k in ks) / 100, 4)
 info['umbral'] = {
   'cielo': top([k for k in info['piezas'] if k.startswith('cable')]),
   'techo': top(['techo']),
-  'nota': 'f = fracción de arriba de la escena que la cámara no muestra. Con cielo si f ≤ umbral.cielo − 0,01; sin cielo, el del techo si f ≤ umbral.techo − 0,01 y si no el del antepecho.'}
+  'nota': 'f = fracción de arriba de la escena que la cámara no muestra. Con cielo si f ≤ umbral.cielo − 0,01; sin cielo, el del techo si f ≤ umbral.techo − 0,01 y si no el del antepecho. Además, cada yigüirro sin cielo (techo, antepecho, acera, el que vuela bajo) sale solo si cabe entero: su top ≥ f + 0,01 y su bottom ≤ lo que se ve abajo − 0,01 (piezas[].top/bottom y vuelo.bajo.arriba/abajo).'}
 json.dump(info, open(os.path.join(OUT, 'piezas-app.json'), 'w'), indent=1, ensure_ascii=False)
 tam = {f: os.path.getsize(os.path.join(STK, f)) for f in sorted(os.listdir(STK))}
 print(json.dumps(info['umbral']), FILAS, info['capas']['luces'])

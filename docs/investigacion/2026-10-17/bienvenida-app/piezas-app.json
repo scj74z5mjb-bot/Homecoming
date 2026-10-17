@@ -25,7 +25,7 @@
    "width": 73.643,
    "height": 63.828,
    "manchas": 5,
-   "que": "la noche con luces (Weave, 15 oct), solo en ventanas, puerta, gradas y acera; se funde al entrar (2A)"
+   "que": "la noche con luces (Weave, 15 oct), solo donde cambia: las tres ventanas y la puerta, con su halo en la pared (y en los bajantes que tocan) y su luz en las gradas y la acera; se funde al entrar (2A)"
   },
   "estrellas-a": {
    "archivos": [
@@ -38,7 +38,7 @@
    "width": 100,
    "height": 25.742,
    "estrellas": 6,
-   "que": "las estrellas de la noche con luces, en discos de 16 px; titilan sobre las de la escena"
+   "que": "las estrellas de la noche con luces: en un disco de 16 px alrededor de cada una, solo lo que brilla más que el cielo; titilan sobre las de la escena"
   },
   "estrellas-b": {
    "archivos": [
@@ -51,7 +51,7 @@
    "width": 100,
    "height": 24.689,
    "estrellas": 5,
-   "que": "las estrellas de la noche con luces, en discos de 16 px; titilan sobre las de la escena"
+   "que": "las estrellas de la noche con luces: en un disco de 16 px alrededor de cada una, solo lo que brilla más que el cielo; titilan sobre las de la escena"
   }
  },
  "piezas": {
@@ -237,18 +237,22 @@
    "quieto": [
     0.43,
     23.998
-   ]
+   ],
+   "arriba": 12.737,
+   "abajo": 21.93
   },
   "bajo": {
    "ancho": 6.25,
    "y": 53.011,
-   "sube": 3.348
+   "sube": 3.348,
+   "arriba": 45.718,
+   "abajo": 57.805
   },
-  "nota": "cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo"
+  "nota": "cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo; arriba y abajo: lo más alto y lo más bajo de su pasada, en % del alto de la escena"
  },
  "umbral": {
   "cielo": 0.0929,
   "techo": 0.3707,
-  "nota": "f = fracción de arriba de la escena que la cámara no muestra. Con cielo si f ≤ umbral.cielo − 0,01; sin cielo, el del techo si f ≤ umbral.techo − 0,01 y si no el del antepecho."
+  "nota": "f = fracción de arriba de la escena que la cámara no muestra. Con cielo si f ≤ umbral.cielo − 0,01; sin cielo, el del techo si f ≤ umbral.techo − 0,01 y si no el del antepecho. Además, cada yigüirro sin cielo (techo, antepecho, acera, el que vuela bajo) sale solo si cabe entero: su top ≥ f + 0,01 y su bottom ≤ lo que se ve abajo − 0,01 (piezas[].top/bottom y vuelo.bajo.arriba/abajo)."
  }
 }

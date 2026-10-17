@@ -3,7 +3,8 @@
 # Uso: python3 -I cielo_q.py ruta/a/index.html     (la Q publicable o una copia; cambia el archivo en su lugar)
 #      después copiar stk/barrio-*.{webp,png} de esta carpeta al stk/ que está al lado de ese index.html.
 # Sale con error si un texto no aparece exactamente las veces esperadas. No toca la matemática ni otra pantalla.
-# ROMPER=1 arma una copia rota a propósito (para ver fallar a medir.py): el cielo sale con 15 % más de recorte, el yigüirro del techo sale aunque no quepa y las luces no se encienden al entrar.
+# ROMPER=1 arma una copia rota a propósito (para ver fallar a medir.py): el cielo sale con 15 % más de recorte, el yigüirro del techo sale aunque no quepa, no se esconde el que no cabe y las luces no se encienden al entrar.
+# ARRIBA=0 arma la versión sin «bz-arriba» (ver PARA-APP §4).
 import sys, os, json
 p = sys.argv[1]
 s = open(p, encoding='utf-8').read()
@@ -18,18 +19,21 @@ def R(a, b, n=1):
     s = s.replace(a, b)
 
 P, C, VU = I['piezas'], I['capas'], I['vuelo']
-def img(cls, src, d, extra=''):
+ARRIBA = os.environ.get('ARRIBA', '1') != '0'   # ARRIBA=0: sin «bz-arriba» (el acercamiento de 7A siempre recorta arriba, como lo aprobó Wilmer); quita el CSS y el JS juntos
+def img(cls, src, d, extra='', cabe=False):
     st = f"left:{d['left']}%;top:{d['top']}%;width:{d['width']}%"
     if d.get('rot'):
         st += f";transform-origin:{d['origen'][0]}% {d['origen'][1]}%;transform:rotate({d['rot']}deg)"
-    return f'<img class="{cls}" src="stk/{src}" alt="" style="{st}{extra}">'
+    da = f' data-t="{round(d["top"] / 100, 4)}" data-b="{round(d["bottom"] / 100, 4)}"' if cabe else ''
+    return f'<img class="{cls}" src="stk/{src}" alt=""{da} style="{st}{extra}">'
 def nubes(m):
-    return ''.join(img('bz-pz bz-nube bz-g-cielo', d['src'], d, f";--d:{d['deriva']}%;--dur:{38 + i * 9}s") for i, d in enumerate(v for k, v in P.items() if k.startswith('nube-' + m)))
-def vuelo(clase, v):
+    return ''.join(img('bz-pz bz-nube bz-g-cielo', d['src'], d, f";--d:{d['deriva']}%;--dur:{2 * (38 + i * 9)}s") for i, d in enumerate(v for k, v in P.items() if k.startswith('nube-' + m)))
+def vuelo(clase, v, cabe=False):
     fr = ''.join(f'<img class="bz-f{k + 1}" src="stk/{c["src"]}" alt="" style="left:{c["left"]}%;width:{c["width"]}%;margin-top:{c["mtop"]}%">' for k, c in enumerate(VU['cuadros']))
     q = v.get('quieto')
     extra = f";--qx:{round(VU['sale'] + q[0] * (VU['llega'] - VU['sale']), 3)}%;--qy:{q[1]}%" if q else ''
-    return f'<div class="bz-vuelo {clase}" style="--w:{v["ancho"]}%;--y:{v["y"]}%;--s:{v["sube"]}%{extra}">{fr}</div>'
+    da = f' data-t="{round(v["arriba"] / 100, 4)}" data-b="{round(v["abajo"] / 100, 4)}"' if cabe else ''
+    return f'<div class="bz-vuelo {clase}"{da} style="--y:{v["y"]}%;--s:{v["sube"]}%{extra}"><div class="bz-ave" style="width:{v["ancho"]}%">{fr}</div></div>'
 cap = lambda k: f"left:{C[k]['left']}%;top:{C[k]['top']}%;width:{C[k]['width']}%"
 DIA_FRENTE = nubes('dia') + f'<img class="bz-frente" src="stk/barrio-frente-dia.webp" alt="" width="{C["frente"]["w"]}" height="{C["frente"]["h"]}">'
 NOCHE_FRENTE = (f'<img class="bz-estrellas bz-a bz-arte" src="stk/barrio-estrellas-a.webp" alt="" style="{cap("estrellas-a")}">'
@@ -37,9 +41,9 @@ NOCHE_FRENTE = (f'<img class="bz-estrellas bz-a bz-arte" src="stk/barrio-estrell
                 + nubes('noche') + f'<img class="bz-frente" src="stk/barrio-frente-noche.webp" alt="" width="{C["frente"]["w"]}" height="{C["frente"]["h"]}">'
                 f'<img class="bz-luces" src="stk/barrio-luces-noche.webp" alt="" style="{cap("luces")}">')
 DIA_PAJAROS = (''.join(img('bz-pz bz-g-cielo', P[k]['src'], P[k]) for k in P if k.startswith('cable-dia'))
-               + img('bz-pz bz-g-techo', P['techo']['src'], P['techo']) + img('bz-pz bz-g-antepecho', P['antepecho']['src'], P['antepecho'])
-               + img('bz-pz bz-g-bajo', P['acera']['src'], P['acera'])
-               + vuelo('bz-g-cielo', VU['cielo']) + vuelo('bz-g-bajo bz-v-bajo', VU['bajo']))
+               + img('bz-pz bz-g-techo', P['techo']['src'], P['techo'], cabe=True) + img('bz-pz bz-g-antepecho', P['antepecho']['src'], P['antepecho'], cabe=True)
+               + img('bz-pz bz-g-bajo', P['acera']['src'], P['acera'], cabe=True)
+               + vuelo('bz-g-cielo', VU['cielo']) + vuelo('bz-g-bajo bz-v-bajo', VU['bajo'], cabe=True))
 NOCHE_PAJAROS = ''.join(img('bz-pz bz-g-cielo', P[k]['src'], P[k]) for k in P if k.startswith('cable-noche'))
 
 # 1 · las capas, en orden: escena, (estrellas), nubes, frente, (luces), perro, pájaros
@@ -54,53 +58,56 @@ R('<img class="bz-brillo bz-ventanas" src="stk/barrio-ventanas-brillo.png" alt="
   NOCHE_PAJAROS)
 
 # 2 · CSS
-F = [f'@keyframes bzF{k}' for k in range(1, 5)]
+import math
 # cuadros del aleteo: orden 1,2,3,2,1,4,4, 90 ms cada uno (630 ms la vuelta); cada cuadro se ve solo en sus séptimos
 def fk(k):
     on = [i for i, o in enumerate(VU['orden']) if o == k]
-    st = []
-    for i in range(7):
-        st.append(f"{round(i / 7 * 100, 3)}%{{opacity:{1 if i in on else 0}}}")
+    st = [f"{round(i / 7 * 100, 3)}%{{opacity:{1 if i in on else 0}}}" for i in range(7)]
     return f"@keyframes bzF{k + 1}{{{''.join(st)}100%{{opacity:{1 if 6 in on else 0}}}}}"
+# la pasada: solo transform (translate en % de la escena: .bz-vuelo mide lo mismo que la escena), en un arco de seno
 pas = VU['pasada_s'] / VU['ciclo_s'] * 100
-cam = []
-for q in (0, .125, .25, .375, .5, .625, .75, .875, 1):
-    import math
-    cam.append(f"{round(q * pas, 3)}%{{left:{round(VU['sale'] + q * (VU['llega'] - VU['sale']), 3)}%;top:calc(var(--y) - var(--s) * {round(math.sin(math.pi * q), 4)})}}")
+cam = [f"{round(q * pas, 3)}%{{transform:translate({round(VU['sale'] + q * (VU['llega'] - VU['sale']), 3)}%,calc(var(--y) - var(--s) * {round(math.sin(math.pi * q), 4)}))}}"
+       for q in (0, .125, .25, .375, .5, .625, .75, .875, 1)]
 U = I['umbral']
-CSS = ('/* v7.72 · nubes, yigüirros y luces (tanda única 1A, 2A, 6B, 7A; «Cielo si cabe»). Todo va dentro de la cámara, en % de la escena. */\n'
+CSS = ('/* v7.72 · nubes, yigüirros y luces (tanda única 1A, 2A, 6B, 7A; «Cielo si cabe»). Todo va dentro de la cámara, en % de la escena. Solo se animan transform y opacity. */\n'
   '.bz-frente{left:0;top:0;width:100%;height:auto}\n'
-  '@media (prefers-reduced-motion:no-preference){.bz-kb.bz-arriba .bz-camara{transform-origin:0 0}}\n'
+  + ('@media (prefers-reduced-motion:no-preference){.bz-kb.bz-arriba .bz-camara{transform-origin:0 0}} /* bz-arriba: ver PARA-APP §4 */\n' if ARRIBA else '') +
   '.bz-pz{height:auto}\n'
   '.onb-barrio .bz-g-cielo,.onb-barrio .bz-g-techo,.onb-barrio .bz-g-antepecho,.onb-barrio .bz-g-bajo{display:none} /* más fuerte que .bz-capa img */\n'
   '.onb-barrio.bz-cielo .bz-g-cielo,.onb-barrio.bz-techo .bz-g-techo,.onb-barrio.bz-antepecho .bz-g-antepecho,.onb-barrio.bz-techo .bz-g-bajo,.onb-barrio.bz-antepecho .bz-g-bajo{display:block}\n'
-  '.bz-fin .bz-nube{animation:bzNube var(--dur) ease-in-out infinite alternate}\n'
-  '@keyframes bzNube{from{transform:translateX(calc(var(--d) * -1))}to{transform:translateX(var(--d))}}\n'
+  '.onb-barrio .bz-no-cabe{display:none!important} /* un yigüirro que no cabe entero no sale */\n'
+  '.bz-fin .bz-nube{animation:bzNube var(--dur) ease-in-out infinite}\n'
+  '@keyframes bzNube{0%,100%{transform:translateX(0)}25%{transform:translateX(calc(var(--d) * -1))}75%{transform:translateX(var(--d))}} /* arranca en su sitio: sin salto al entrar */\n'
   '.bz-estrellas.bz-arte{position:absolute;height:auto}\n'
   '.bz-luces{position:absolute;height:auto}\n'
-  '.bz-prende .bz-luces{animation:bzLuz 1.2s ease-in-out .9s both}\n'
+  '.bz-prende:not(.bz-listo) .bz-luces{opacity:0}.bz-prende.bz-listo .bz-luces{animation:bzLuz 1.2s ease-in-out .9s both} /* se encienden cuando la escena ya entra, aunque las capas tarden */\n'
   '@keyframes bzLuz{from{opacity:0}to{opacity:1}}\n'
-  '.bz-vuelo{position:absolute;width:var(--w);height:0;left:-20%;top:var(--y)}\n'
+  '.bz-vuelo{position:absolute;left:0;top:0;width:100%;height:100%;transform:translate(-20%,var(--y))}\n'
+  '.bz-ave{position:absolute;left:0;top:0}\n'
   '.bz-vuelo img{position:absolute;top:0;max-width:none;height:auto;opacity:0}\n'
   '.bz-vuelo .bz-f1{opacity:1}\n'
-  f'.bz-fin .bz-vuelo{{animation:bzVuela {VU["ciclo_s"]}s linear -3s infinite}}\n'
+  f'.bz-fin .bz-vuelo{{animation:bzVuela {VU["ciclo_s"]}s linear 1.5s infinite}} /* espera fuera de la escena y entra por la izquierda */\n'
   f'.bz-fin .bz-vuelo .bz-f1{{animation:bzF1 .63s step-end infinite}}.bz-fin .bz-vuelo .bz-f2{{animation:bzF2 .63s step-end infinite}}.bz-fin .bz-vuelo .bz-f3{{animation:bzF3 .63s step-end infinite}}.bz-fin .bz-vuelo .bz-f4{{animation:bzF4 .63s step-end infinite}}\n'
-  f"@keyframes bzVuela{{{''.join(cam)}100%{{left:{VU['llega']}%;top:var(--y)}}}}\n"
+  f"@keyframes bzVuela{{{''.join(cam)}100%{{transform:translate({VU['llega']}%,var(--y))}}}}\n"
   + ''.join(fk(k) + '\n' for k in range(4)) +
-  '@media (prefers-reduced-motion:reduce){.bz-nube,.bz-vuelo,.bz-vuelo img,.bz-luces,.bz-estrellas.bz-arte{animation:none!important}.bz-luces{opacity:1}'
-  '.bz-vuelo{left:var(--qx);top:var(--qy)}.bz-v-bajo{display:none!important}.bz-vuelo .bz-f1{opacity:1}}\n')
+  '@media (prefers-reduced-motion:reduce){.bz-nube,.bz-vuelo,.bz-vuelo img,.bz-luces,.bz-estrellas.bz-arte{animation:none!important}.bz-luces{opacity:1!important}'
+  '.bz-vuelo{transform:translate(var(--qx),var(--qy))}.bz-v-bajo{display:none!important}.bz-vuelo .bz-f1{opacity:1}}\n')
 R('.bz-dia{opacity:0}', CSS + '.bz-dia{opacity:0}')
 
 # 3 · cuánto cielo se ve: f es la fracción de arriba de la escena que la cámara no muestra (con el acercamiento de 1,1 si está puesto)
 mc = -.15 if ROMPER else .01
-JS = (f"const BZU={{c:{round(U['cielo'] - mc, 4)},t:{round(U['techo'] - (-.2 if ROMPER else .01), 4)}}};"
-      " /* v7.72: umbrales del cielo (yigüirros del cable) y del techo, de piezas-app.json, con 1 % de margen */\n")
+JS = (f"const BZU={{c:{round(U['cielo'] - mc, 4)},t:{round(U['techo'] - (-.2 if ROMPER else .01), 4)},a:{1 if ARRIBA else 0}}};"
+      " /* v7.72: umbrales del cielo (yigüirros del cable) y del techo, de piezas-app.json, con 1 % de margen; a: bz-arriba puesto o no */\n")
 R('let bzOyen=false;', JS + 'let bzOyen=false;')
+cabe = ("" if ROMPER else
+        "  s.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('bz-no-cabe',+e.dataset.t<f+.01||+e.dataset.b>fb-.01)); /* cada yigüirro sin cielo sale solo si cabe entero */\n")
 R("s.style.setProperty('--bz-kbx',(vis-1.1*C*1400/1045)+'px'); /* Q · 17 · Ken Burns donde no hay para dónde deslizarse */",
   "s.style.setProperty('--bz-kbx',(vis-1.1*C*1400/1045)+'px'); /* Q · 17 · Ken Burns donde no hay para dónde deslizarse */\n"
-  "  const zoom=kb&&!matchMedia('(prefers-reduced-motion:reduce)').matches,cieloArriba=zoom&&(C-E)/(1.1*C)<=BZU.c,f=Math.max(0,zoom?(cieloArriba?(C-E)/(1.1*C):1-E/(1.1*C)):(C-E)/C); /* v7.72 · «Cielo si cabe» */\n"
-  "  s.classList.toggle('bz-arriba',cieloArriba);s.style.setProperty('--bz-f',f.toFixed(4)); /* si el cielo cabe sin acercar, el acercamiento de 7A recorta abajo (la calle que se funde) y no el cielo */\n"
-  "  s.classList.toggle('bz-cielo',f<=BZU.c);s.classList.toggle('bz-techo',f>BZU.c&&f<=BZU.t);s.classList.toggle('bz-antepecho',f>BZU.c&&f>BZU.t);")
+  "  /* v7.72 · «Cielo si cabe». f: lo de arriba de la escena que no se ve; fb: hasta dónde se ve abajo. Con el acercamiento de 7A (origen abajo) se pierde arriba;\n"
+  "     con bz-arriba (origen arriba, solo si así el cielo cabe) se pierde abajo, en la calle que se funde. */\n"
+  "  const zoom=kb&&!matchMedia('(prefers-reduced-motion:reduce)').matches,cieloArriba=!!BZU.a&&zoom&&(C-E)/(1.1*C)<=BZU.c,f=Math.max(0,zoom?(cieloArriba?(C-E)/(1.1*C):1-E/(1.1*C)):(C-E)/C),fb=cieloArriba?1/1.1:1;\n"
+  "  s.classList.toggle('bz-arriba',cieloArriba);s.style.setProperty('--bz-f',f.toFixed(4));\n"
+  "  s.classList.toggle('bz-cielo',f<=BZU.c);s.classList.toggle('bz-techo',f>BZU.c&&f<=BZU.t);s.classList.toggle('bz-antepecho',f>BZU.c&&f>BZU.t);\n" + cabe.rstrip('\n'))
 # 4 · las luces se encienden una vez, al entrar (2A)
 R("if(entra){bzYa=true;s.classList.add('bz-entra');", "if(entra){bzYa=true;s.classList.add('bz-entra'" + ("" if ROMPER else ",'bz-prende'") + ");")
 open(p, 'w', encoding='utf-8').write(s)
