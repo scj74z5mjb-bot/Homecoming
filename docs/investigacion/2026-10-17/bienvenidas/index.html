@@ -40,9 +40,10 @@ body.completa #plegar{display:inline-block}
 .pantalla.noche{background:var(--b-noche-fondo);color:#EFE8DA}
 .cab{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-sizing:border-box}
 .dia .cab{background:var(--b-dia-cab)} .noche .cab{background:var(--b-noche-cab)}
-.logo{display:flex;align-items:center;gap:8px;font:700 24px/1 Georgia,"Times New Roman",serif;letter-spacing:-.5px}
-.logo i{display:inline-block;width:11px;height:30px;border-radius:5px;background:#304DB5;position:relative}
-.logo i::after{content:"";position:absolute;left:11px;bottom:0;width:13px;height:16px;border-radius:0 6px 6px 0;background:#F1B38C}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px/1 Georgia,"Times New Roman",serif;letter-spacing:-.5px}
+.logo i{width:26px;height:30px;position:relative;display:inline-block}
+.logo i::before{content:"";position:absolute;left:0;top:0;width:12px;height:30px;background:#304DB5;border-radius:3px}
+.logo i::after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:#F1B38C;border-radius:3px 3px 8px 3px}
 .cab .bts{display:flex;gap:8px}
 .cab .bt{height:42px;border-radius:12px;border:1px solid rgba(37,43,58,.35);display:flex;align-items:center;justify-content:center;padding:0 14px;font-size:16px;font-weight:600;color:#304DB5}
 .noche .cab .bt{border-color:rgba(239,232,218,.35);color:#9DB0F2}
@@ -56,6 +57,12 @@ body.completa #plegar{display:inline-block}
 .mueve .nube{animation:deriva var(--dur,50s) ease-in-out infinite alternate}
 @keyframes deriva{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
 .texto{padding:22px 20px 0;display:grid;gap:12px}
+.isla{position:relative} .dia .isla{background:var(--b-dia-cab)} .noche .isla{background:var(--b-noche-cab)}
+.isla::after{content:"";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
+.isla.corta::after{display:none}
+.barra-inicio{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#252B3A;opacity:.85;z-index:5}
+.noche .barra-inicio{background:#EFE8DA}
+body.completa .pantalla{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
 .ceja{font-size:13px;font-weight:700;letter-spacing:.12em;opacity:.7}
 .titulo{font:700 34px/1.08 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.5px}
 .texto p{margin:0;font-size:17px;line-height:1.45}
@@ -82,7 +89,7 @@ body.completa #plegar{display:inline-block}
     <div class="fila" role="group" aria-label="Versión"><span>Versión</span>
       <button type="button" class="chip" data-g="ver" data-v="sicabe">Cielo si cabe</button>
       <button type="button" class="chip" data-g="ver" data-v="siempre">Siempre cielo</button>
-      <button type="button" class="chip" data-g="ver" data-v="q">Como la Q</button>
+      <button type="button" class="chip" data-g="ver" data-v="q">Sin cielo</button>
     </div>
     <div class="fila" role="group" aria-label="Pájaros"><span>Pájaros</span>
       <button type="button" class="chip" data-g="paj" data-v="real">Tamaño real</button>
@@ -91,6 +98,8 @@ body.completa #plegar{display:inline-block}
     <div class="fila" role="group" aria-label="Hora"><span>Hora</span>
       <button type="button" class="chip" data-g="hora" data-v="dia">Día</button>
       <button type="button" class="chip" data-g="hora" data-v="noche">Noche</button>
+    </div>
+    <div class="fila" role="group" aria-label="Movimiento"><span>Movimiento</span>
       <button type="button" class="chip" data-g="mov" data-v="si">Con movimiento</button>
       <button type="button" class="chip" data-g="mov" data-v="no">Quieta</button>
     </div>
@@ -100,9 +109,9 @@ body.completa #plegar{display:inline-block}
 </div>
 
 <script>
-var V = {"cielo":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-dia-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-dia-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-dia-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-cable2-4","left":838.7,"top":115.9,"w":56.0,"ox":28.0,"oy":51.8,"rot":4.2},{"src":"yig-cable3-2","left":477.3,"top":111.0,"w":58.7,"ox":29.3,"oy":45.7,"rot":4.7}],"vuelo":{"ancho":73.3,"y":220.0,"sube":33.3,"quieto":0.55}},"noche":{"nubes":[{"src":"nube-noche-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-noche-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-noche-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-noche-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-noche-6","left":840.0,"top":124.3,"w":53.3,"ox":26.7,"oy":43.4,"rot":4.4},{"src":"yig-noche-5","left":938.7,"top":154.7,"w":56.0,"ox":28.0,"oy":47.0,"rot":-0.6}],"vuelo":null}},"grandes":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-dia-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-dia-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-dia-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-cable2-4","left":810.7,"top":64.0,"w":112.0,"ox":56.0,"oy":103.6,"rot":4.2},{"src":"yig-cable3-2","left":448.0,"top":65.3,"w":117.3,"ox":58.7,"oy":91.4,"rot":4.7}],"vuelo":{"ancho":146.7,"y":220.0,"sube":33.3,"quieto":0.55}},"noche":{"nubes":[{"src":"nube-noche-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-noche-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-noche-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-noche-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-noche-6","left":813.3,"top":80.9,"w":106.7,"ox":53.3,"oy":86.8,"rot":4.4},{"src":"yig-noche-5","left":910.7,"top":107.7,"w":112.0,"ox":56.0,"oy":93.9,"rot":-0.6}],"vuelo":null}},"q":{"recorte":[420.0,1194.7],"dia":{"nubes":[],"pajaros":[{"src":"yig-posado-2","left":1000.0,"top":685.5,"w":46.7,"ox":0,"oy":0,"rot":0},{"src":"yig-posado-5","left":1106.7,"top":872.9,"w":53.3,"ox":0,"oy":0,"rot":0}],"vuelo":{"ancho":100.0,"y":633.3,"sube":40.0}},"noche":{"nubes":[],"pajaros":[],"vuelo":null}},"_piezas":{"yig-cable2-4":{"w":242,"h":239,"cable_y":223.9,"grados":-0.9},"yig-cable3-2":{"w":258,"h":225,"cable_y":200.9,"grados":6.6},"yig-noche-6":{"w":236,"h":211,"cable_y":192.0,"grados":-1.1},"yig-noche-5":{"w":245,"h":230,"cable_y":205.5,"grados":0.6},"yig-posado-2":{"w":267,"h":224,"pie_y":220},"yig-posado-5":{"w":287,"h":229,"pie_y":225},"yig-vuelo-1":{"w":250,"h":195,"pie_y":191,"pico":[242,117.8]},"yig-vuelo-2":{"w":264,"h":105,"pie_y":101,"pico":[250,18.8]},"yig-vuelo-3":{"w":255,"h":162,"pie_y":158,"pico":[246,18.8]},"yig-vuelo-4":{"w":266,"h":92,"pie_y":88,"pico":[257,19.0]}}};
+var V = {"cielo":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-dia-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-dia-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-dia-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-cable2-4","left":838.7,"top":115.9,"w":56.0,"ox":28.0,"oy":51.8,"rot":4.2},{"src":"yig-cable3-2","left":477.3,"top":111.0,"w":58.7,"ox":29.3,"oy":45.7,"rot":4.7}],"vuelo":{"ancho":73.3,"y":220.0,"sube":33.3,"quieto":[0.43,286.7]}},"noche":{"nubes":[{"src":"nube-noche-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-noche-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-noche-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-noche-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-noche-6","left":840.0,"top":124.3,"w":53.3,"ox":26.7,"oy":43.4,"rot":4.4},{"src":"yig-noche-5","left":938.7,"top":154.7,"w":56.0,"ox":28.0,"oy":47.0,"rot":-0.6}],"vuelo":null}},"grandes":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-dia-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-dia-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-dia-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-cable2-4","left":810.7,"top":64.0,"w":112.0,"ox":56.0,"oy":103.6,"rot":4.2},{"src":"yig-cable3-2","left":448.0,"top":65.3,"w":117.3,"ox":58.7,"oy":91.4,"rot":4.7}],"vuelo":{"ancho":146.7,"y":220.0,"sube":33.3,"quieto":[0.43,286.7]}},"noche":{"nubes":[{"src":"nube-noche-1","left":426.7,"top":26.7,"w":413.3},{"src":"nube-noche-4","left":173.3,"top":100.0,"w":173.3},{"src":"nube-noche-5","left":1000.0,"top":220.0,"w":373.3},{"src":"nube-noche-2","left":1366.7,"top":26.7,"w":253.3}],"pajaros":[{"src":"yig-noche-6","left":813.3,"top":80.9,"w":106.7,"ox":53.3,"oy":86.8,"rot":4.4},{"src":"yig-noche-5","left":910.7,"top":107.7,"w":112.0,"ox":56.0,"oy":93.9,"rot":-0.6}],"vuelo":null}},"q":{"recorte":[420.0,1194.7],"dia":{"nubes":[],"pajaros":[{"src":"yig-posado-2","left":806.7,"top":442.9,"w":46.7,"ox":0,"oy":0,"rot":0},{"src":"yig-posado-5","left":1106.7,"top":872.9,"w":53.3,"ox":0,"oy":0,"rot":0}],"vuelo":{"ancho":100.0,"y":633.3,"sube":40.0}},"noche":{"nubes":[],"pajaros":[],"vuelo":null}},"q2":{"recorte":[420.0,1194.7],"dia":{"nubes":[],"pajaros":[{"src":"yig-posado-2","left":1000.0,"top":647.1,"w":93.3,"ox":0,"oy":0,"rot":0},{"src":"yig-posado-5","left":1106.7,"top":831.0,"w":106.7,"ox":0,"oy":0,"rot":0}],"vuelo":{"ancho":200.0,"y":633.3,"sube":40.0}},"noche":{"nubes":[],"pajaros":[],"vuelo":null}},"_piezas":{"yig-cable2-4":{"w":242,"h":239,"cable_y":223.9,"grados":-0.9},"yig-cable3-2":{"w":258,"h":225,"cable_y":200.9,"grados":6.6},"yig-noche-6":{"w":236,"h":211,"cable_y":192.0,"grados":-1.1},"yig-noche-5":{"w":245,"h":230,"cable_y":205.5,"grados":0.6},"yig-posado-2":{"w":267,"h":224,"pie_y":220},"yig-posado-5":{"w":287,"h":229,"pie_y":225},"yig-vuelo-1":{"w":250,"h":195,"pie_y":191,"pico":[242,117.8]},"yig-vuelo-2":{"w":264,"h":105,"pie_y":101,"pico":[250,18.8]},"yig-vuelo-3":{"w":255,"h":162,"pie_y":158,"pico":[246,18.8]},"yig-vuelo-4":{"w":266,"h":92,"pie_y":88,"pico":[257,19.0]}}};
 (function(){
-  var TAM = {se:[375,667,'iPhone SE'], '14':[390,844,'iPhone 14'], pm:[440,956,'iPhone 17 Pro Max']};
+  var TAM = {se:[375,667,'iPhone SE',20,0], '14':[390,844,'iPhone 14',47,34], pm:[440,956,'iPhone 17 Pro Max',62,34]}; // ancho, alto, nombre, área segura de arriba y de abajo (puntos)
   var CORTE = 800; // «Cielo si cabe»: corte de prueba; el de verdad lo pone App en el spec
   var est = {tam:'pm', ver:'sicabe', paj:'real', hora:'dia', mov:'si'};
   try{ var g = JSON.parse(localStorage.getItem('bienvenidas-17oct')||'null'); if(g) for(var k in g) if(k in est) est[k]=g[k]; }catch(e){}
@@ -111,15 +120,13 @@ var V = {"cielo":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left
   function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
   function img(src,css){var i=new Image(); i.src='img/'+src; i.alt=''; i.decoding='async'; if(css) i.style.cssText=css; return i;}
   function versionPara(alto){ if(est.ver==='q') return 'q'; if(est.ver==='siempre') return 'cielo'; return alto>=CORTE?'cielo':'q'; }
-  function pantalla(w,h){
+  function pantalla(w,h,seg){
     var clave = versionPara(h); var conf = V[clave==='cielo' && est.paj==='x2' ? 'grandes' : clave];
-    if(clave==='q' && est.paj==='x2'){ // al doble, con los pies en el mismo lugar
-      conf = JSON.parse(JSON.stringify(V.q));
-      conf.dia.pajaros.forEach(function(p){ var pz=V._piezas[p.src]; p.top -= pz.pie_y*p.w/pz.w; p.w *= 2; });
-      conf.dia.vuelo.ancho *= 2;
-    }
+    if(clave==='q' && est.paj==='x2') conf = V.q2; // al doble sin cielo: el del techo baja al antepecho
     var modo = est.hora, m = conf[modo];
     var p = el('div','pantalla '+modo+(est.mov==='si'&&!reduce?' mueve':'')); p.style.width=w+'px'; p.style.height=h+'px';
+    if(seg && seg[0]) p.appendChild(el('div','isla'+(seg[0]<40?' corta':''))).style.height=seg[0]+'px';
+    if(seg && seg[1]) p.appendChild(el('div','barra-inicio'));
     p.appendChild(el('div','cab','<div class="logo"><i></i>homecoming</div><div class="bts"><div class="bt" style="width:42px;padding:0">☀︎</div><div class="bt">English</div></div>'));
     var r = conf.recorte, s = w/1600, alto = (r[1]-r[0])*s;
     var escena = el('div','escena'); escena.style.height = alto+'px';
@@ -138,11 +145,11 @@ var V = {"cielo":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left
   function anima(now){
     vuelos.forEach(function(o){
       var P = V._piezas, v=o.v, ciclo=16000, t=((now-o.t0)%ciclo+ciclo)%ciclo, dur=9000;
-      if(reduce || est.mov==='no'){ if(v.quieto==null){ o.img.style.left='-400px'; return; } t = dur*v.quieto; }
+      var fijo = (reduce || est.mov==='no'); if(fijo){ if(v.quieto==null){ o.img.style.left='-400px'; return; } t = dur*v.quieto[0]; }
       if(t>dur){ o.img.style.left='-400px'; return; }
       var q=t/dur, k=FR[ORDEN[Math.floor(t/90)%ORDEN.length]], pz=P[k], sc=v.ancho/P.FR1w;
       if(o.img.dataset.k!==k){ o.img.src='img/'+k+'.png'; o.img.dataset.k=k; o.img.style.width=(pz.w*sc)+'px'; }
-      var x = -120 + q*(1600+240), y = v.y - v.sube*Math.sin(Math.PI*q) + (k==='yig-vuelo-4'?4:0);
+      var x = -120 + q*(1600+240), y = fijo ? v.quieto[1] : v.y - v.sube*Math.sin(Math.PI*q) + (k==='yig-vuelo-4'?4:0);
       o.img.style.left=(x - pz.pico[0]*sc)+'px'; o.img.style.top=(y - pz.pico[1]*sc)+'px';
     });
     requestAnimationFrame(anima);
@@ -156,9 +163,9 @@ var V = {"cielo":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left
     var anchoDisp = Math.min(document.documentElement.clientWidth, 1400) - 32, claves=[];
     lista.forEach(function(t){
       var w,h,nombre;
-      if(t==='tu'){ w=document.documentElement.clientWidth; h=window.innerHeight; nombre='Tu pantalla'; }
+      if(t==='tu'){ w=document.documentElement.clientWidth; h=window.innerHeight; nombre='Tu pantalla ('+w+' × '+h+')'; }
       else { w=TAM[t][0]; h=TAM[t][1]; nombre=TAM[t][2]; }
-      var pa = pantalla(w,h); claves.push(nombre+': '+(pa.clave==='cielo'?'con cielo':'de los techos para abajo'));
+      var pa = pantalla(w,h, t==='tu' ? null : [TAM[t][3],TAM[t][4]]); claves.push(nombre+': '+(pa.clave==='cielo'?'con cielo':'de los techos para abajo'));
       var k = t==='tu' ? 1 : Math.min(1, anchoDisp/w);
       var fig = el('figure','aparato'); fig.style.margin='0';
       var marco = el('div','marco'); marco.style.width=(w*k)+'px'; marco.style.height=(h*k)+'px';
@@ -167,7 +174,7 @@ var V = {"cielo":{"recorte":[0,1194.7],"dia":{"nubes":[{"src":"nube-dia-1","left
       fig.appendChild(el('figcaption','', nombre+' · '+w+' × '+h+(k<1?' · se ve al '+Math.round(k*100)+' %':' · tamaño real')));
       cont.appendChild(fig);
     });
-    document.getElementById('nota').textContent = claves.join(' · ') + '. «Cielo si cabe» usa un corte de prueba de '+CORTE+' px de alto. De noche los yigüirros duermen en el cable y no vuelan; sin cielo no hay cable, así que de noche no se ven. «Quieta» deja el que vuela fijo en el cielo; sin cielo lo quita.';
+    document.getElementById('nota').textContent = claves.join(' · ') + '. «Cielo si cabe» usa un corte de prueba de '+CORTE+' px de alto. Los marcos restan la isla de arriba y la barra de abajo. «Sin cielo» es el recorte desde los techos en todos los tamaños; la Q de verdad ya muestra algo de cielo en pantallas altas. De noche los yigüirros se quedan en el cable y no vuelan: lo decidí yo y se puede cambiar; sin cielo no hay cable, así que de noche no hay pájaros. «Quieta» deja el que vuela fijo en el cielo; sin cielo lo quita.';
     document.querySelectorAll('.chip[data-g]').forEach(function(b){ b.setAttribute('aria-pressed', est[b.dataset.g]===b.dataset.v ? 'true':'false'); });
     try{ localStorage.setItem('bienvenidas-17oct', JSON.stringify(est)); }catch(e){}
   }

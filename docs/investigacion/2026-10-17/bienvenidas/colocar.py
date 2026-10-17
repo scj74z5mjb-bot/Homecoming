@@ -1,5 +1,5 @@
 # Calcula dónde va cada pieza en cada versión de la maqueta (coordenadas del mundo de 1600 px) y lo guarda en img/variantes.json.
-# Uso (desde la raíz del repo): python3 -I colocar.py carpeta_img
+# Uso: python3 -I docs/investigacion/2026-10-17/bienvenidas/colocar.py docs/investigacion/2026-10-17/bienvenidas/img
 # Misma lógica que armar_calle.py (nubes y pájaros sobre el cable real), pasada a CSS: left/top/width y un giro alrededor del punto del cable.
 import sys, json, math
 import numpy as np
@@ -36,11 +36,16 @@ V = {}
 for grande, clave in ((1, 'cielo'), (2, 'grandes')):
     V[clave] = {'recorte': [0, round(1792 * K, 1)],
         'dia': {'nubes': nubes('dia'), 'pajaros': [en_cable('yig-cable2-4', 84 * grande, 1300, 0), en_cable('yig-cable3-2', 88 * grande, 760, 1)],
-                'vuelo': {'ancho': round(110 * grande * K, 1), 'y': round(330 * K, 1), 'sube': round(50 * K, 1), 'quieto': 0.55}},
+                'vuelo': {'ancho': round(110 * grande * K, 1), 'y': round(330 * K, 1), 'sube': round(50 * K, 1), 'quieto': [0.43, round(430 * K, 1)]}},
         'noche': {'nubes': nubes('noche'), 'pajaros': [en_cable('yig-noche-6', 80 * grande, 1300, 0), en_cable('yig-noche-5', 84 * grande, 1450, 1)], 'vuelo': None}}
 V['q'] = {'recorte': [round(630 * K, 1), round(1792 * K, 1)],
-    'dia': {'nubes': [], 'pajaros': [de_pie('yig-posado-2', 70, 1500, 1086), de_pie('yig-posado-5', 80, 1660, 1372)],
+    'dia': {'nubes': [], 'pajaros': [de_pie('yig-posado-2', 70, 1210, 722), de_pie('yig-posado-5', 80, 1660, 1372)],
             'vuelo': {'ancho': round(150 * K, 1), 'y': round(950 * K, 1), 'sube': round(60 * K, 1)}},
+    'noche': {'nubes': [], 'pajaros': [], 'vuelo': None}}
+# «Al doble» sin cielo: el del techo, al doble, se sale del recorte por arriba, así que se baja al antepecho de la ventana de la derecha.
+V['q2'] = {'recorte': V['q']['recorte'],
+    'dia': {'nubes': [], 'pajaros': [de_pie('yig-posado-2', 140, 1500, 1086), de_pie('yig-posado-5', 160, 1660, 1372)],
+            'vuelo': {'ancho': round(300 * K, 1), 'y': round(950 * K, 1), 'sube': round(60 * K, 1)}},
     'noche': {'nubes': [], 'pajaros': [], 'vuelo': None}}
 V['_piezas'] = {k: v for k, v in info.items() if not k.startswith('_')}
 json.dump(V, open(f'{img}/variantes.json', 'w'), indent=1)

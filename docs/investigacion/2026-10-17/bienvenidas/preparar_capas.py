@@ -1,5 +1,5 @@
 # Capas de la maqueta de bienvenidas (código que integra el arte de Weave, no dibuja).
-# Uso (desde la raíz del repo): python3 -I preparar_capas.py carpeta_img
+# Uso: python3 -I docs/investigacion/2026-10-17/bienvenidas/preparar_capas.py docs/investigacion/2026-10-17/bienvenidas/img
 # Todo sale a 1600 px de ancho (escala 2/3 de la escena de 2400). Capas por modo (dia/noche):
 #   fondo-*.webp  la escena entera (cielo y estrellas incluidos), va atrás
 #   frente-*.webp la escena con el cielo y las estrellas transparentes, va delante de las nubes
@@ -31,7 +31,7 @@ for modo in ('dia', 'noche'):
     esc(base).save(f'{out}/fondo-{modo}.webp', quality=82)
     esc(frente).save(f'{out}/frente-{modo}.webp', quality=82)
     pre = 'nube-dia' if modo == 'dia' else 'nube-noche'
-    for k in range(1, 6):
+    for k in (1, 2, 4, 5):  # la 3 no se usa
         p = Image.open(W + f'piezas/{pre}-{k}.png')
         p.resize((round(p.width * K * 0.5), round(p.height * K * 0.5)), Image.LANCZOS).save(f'{out}/{pre}-{k}.png', optimize=True)
 info = {}
