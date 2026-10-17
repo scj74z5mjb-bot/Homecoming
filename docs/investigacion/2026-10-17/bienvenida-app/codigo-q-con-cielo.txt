@@ -1,0 +1,124 @@
+# El código de la bienvenida con la calle, sacado de la Q con cielo (la Q publicable 593c911a con cielo_q.py: 8a9c7fd9 con la línea WEBP, d334b8d6 sin ella).
+# Números de línea contados SIN la línea const WEBP=. Es para leer y portar a la app; no se ejecuta suelto.
+# Lo nuevo de la v7.72 está marcado «v7.72» (cielo_q.py); el resto es la Q de Diseño (14 y 15 oct).
+
+## CSS, líneas 261-333
+/* Q · BARRIO (inicio) · la bienvenida con el barrio (14 oct, 15:45 UTC, Wilmer: «puedes hacer que la maqueta tenga el intro nuevo también?»; composición de la maqueta del barrio; entrada 13b). Color nuevo: SOLO --calle (el de la calle del arte), de noche y de día; lo demás, tokens de la Q.
+   La noche del barrio NO está aprobada (prueba) y el brillo de estrellas y ventanas lo pinta el código (regla 8: decide Wilmer). Solo se animan transform y opacity (y el blur del título en la entrada). */
+body.onb-barrio{--calle:#323D5B}
+:root.light body.onb-barrio,:root[data-theme="light"] body.onb-barrio{--calle:#C7DFF7}
+body.onb-barrio main{padding:0;background:var(--calle);display:flex;flex-direction:column}
+.onb.onb-barrio{--bz-h:100vh;--bz-vis:min(100vw,560px);--bz-alto:max(min(480px,calc(var(--bz-h) - 330px)),calc(var(--bz-vis)*1045/1400));--bz-ancho:calc(var(--bz-cam,var(--bz-alto))*1400/1045);flex:1 0 auto;display:flex;flex-direction:column;padding:0;height:var(--bz-disp,auto)}
+@supports (height:1dvh){.onb.onb-barrio{--bz-h:100dvh}}
+.bz-escena{position:relative;flex:none;height:var(--bz-alto);overflow:hidden;background:var(--calle)}
+.bz-cuadro{position:absolute;left:0;top:0;right:0;bottom:0;transform-origin:50% 50%}
+.bz-camara{position:absolute;left:0;top:calc(var(--bz-alto) - var(--bz-cam,var(--bz-alto)));height:var(--bz-cam,var(--bz-alto));width:var(--bz-ancho);will-change:transform}
+.bz-fin .bz-camara{animation:bzDeriva 70s ease-in-out infinite alternate}
+@keyframes bzDeriva{from{transform:translateX(0)}to{transform:translateX(calc(var(--bz-vis) - var(--bz-ancho)))}}
+/* Q · 17 · Ken Burns: a escala 1,10 anclada abajo (origen abajo a la izquierda: crece hacia arriba y a la derecha), de borde a borde en 20 s y de vuelta */
+@media (prefers-reduced-motion:no-preference){.bz-kb .bz-camara{transform-origin:0 100%;transform:scale(1.1)}.bz-kb.bz-fin .bz-camara{animation:bzKB 20s cubic-bezier(.37,0,.63,1) infinite alternate}}
+@keyframes bzKB{from{transform:translateX(0) scale(1.1)}to{transform:translateX(var(--bz-kbx)) scale(1.1)}}
+.bz-capa{position:absolute;left:0;top:0;right:0;bottom:0;transition:opacity .8s}.bz-capa img{position:absolute;display:block;max-width:none}
+.bz-fondo{left:0;top:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.bz-perro{left:44.36%;top:61.24%;width:9.7%;height:auto;transform-origin:50% 100%}.bz-perro.bz-n{left:44.07%;top:61.43%;width:10.04%}
+.bz-fin .bz-perro{animation:bzRespira 4.2s ease-in-out infinite}
+@keyframes bzRespira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.004,1.022)}}
+.bz-brillo{left:0;top:0;width:100%;height:auto;mix-blend-mode:screen;opacity:0}
+.bz-estrellas.bz-a{animation:bzTitila 5s ease-in-out infinite alternate}.bz-estrellas.bz-b{animation:bzTitila 7.3s ease-in-out -2s infinite alternate}
+@keyframes bzTitila{from{opacity:.15}to{opacity:.95}}
+.bz-ventanas{animation:bzCalor 6s ease-in-out infinite alternate}
+@keyframes bzCalor{from{opacity:.05}to{opacity:.35}}
+/* v7.72 · nubes, yigüirros y luces (tanda única 1A, 2A, 6B, 7A; «Cielo si cabe»). Todo va dentro de la cámara, en % de la escena. */
+.bz-frente{left:0;top:0;width:100%;height:auto}
+.bz-pz{height:auto}
+.onb-barrio .bz-g-cielo,.onb-barrio .bz-g-techo,.onb-barrio .bz-g-antepecho,.onb-barrio .bz-g-bajo{display:none} /* más fuerte que .bz-capa img */
+.onb-barrio.bz-cielo .bz-g-cielo,.onb-barrio.bz-techo .bz-g-techo,.onb-barrio.bz-antepecho .bz-g-antepecho,.onb-barrio.bz-techo .bz-g-bajo,.onb-barrio.bz-antepecho .bz-g-bajo{display:block}
+.bz-fin .bz-nube{animation:bzNube var(--dur) ease-in-out infinite alternate}
+@keyframes bzNube{from{transform:translateX(calc(var(--d) * -1))}to{transform:translateX(var(--d))}}
+.bz-estrellas.bz-arte{position:absolute;height:auto}
+.bz-luces{position:absolute;height:auto}
+.bz-prende .bz-luces{animation:bzLuz 1.2s ease-in-out .9s both}
+@keyframes bzLuz{from{opacity:0}to{opacity:1}}
+.bz-vuelo{position:absolute;width:var(--w);height:0;left:-20%;top:var(--y)}
+.bz-vuelo img{position:absolute;top:0;max-width:none;height:auto;opacity:0}
+.bz-vuelo .bz-f1{opacity:1}
+.bz-fin .bz-vuelo{animation:bzVuela 16s linear -3s infinite}
+.bz-fin .bz-vuelo .bz-f1{animation:bzF1 .63s step-end infinite}.bz-fin .bz-vuelo .bz-f2{animation:bzF2 .63s step-end infinite}.bz-fin .bz-vuelo .bz-f3{animation:bzF3 .63s step-end infinite}.bz-fin .bz-vuelo .bz-f4{animation:bzF4 .63s step-end infinite}
+@keyframes bzVuela{0.0%{left:-7.5%;top:calc(var(--y) - var(--s) * 0.0)}7.031%{left:6.875%;top:calc(var(--y) - var(--s) * 0.3827)}14.062%{left:21.25%;top:calc(var(--y) - var(--s) * 0.7071)}21.094%{left:35.625%;top:calc(var(--y) - var(--s) * 0.9239)}28.125%{left:50.0%;top:calc(var(--y) - var(--s) * 1.0)}35.156%{left:64.375%;top:calc(var(--y) - var(--s) * 0.9239)}42.188%{left:78.75%;top:calc(var(--y) - var(--s) * 0.7071)}49.219%{left:93.125%;top:calc(var(--y) - var(--s) * 0.3827)}56.25%{left:107.5%;top:calc(var(--y) - var(--s) * 0.0)}100%{left:107.5%;top:var(--y)}}
+@keyframes bzF1{0.0%{opacity:1}14.286%{opacity:0}28.571%{opacity:0}42.857%{opacity:0}57.143%{opacity:1}71.429%{opacity:0}85.714%{opacity:0}100%{opacity:0}}
+@keyframes bzF2{0.0%{opacity:0}14.286%{opacity:1}28.571%{opacity:0}42.857%{opacity:1}57.143%{opacity:0}71.429%{opacity:0}85.714%{opacity:0}100%{opacity:0}}
+@keyframes bzF3{0.0%{opacity:0}14.286%{opacity:0}28.571%{opacity:1}42.857%{opacity:0}57.143%{opacity:0}71.429%{opacity:0}85.714%{opacity:0}100%{opacity:0}}
+@keyframes bzF4{0.0%{opacity:0}14.286%{opacity:0}28.571%{opacity:0}42.857%{opacity:0}57.143%{opacity:0}71.429%{opacity:1}85.714%{opacity:1}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bz-nube,.bz-vuelo,.bz-vuelo img,.bz-luces,.bz-estrellas.bz-arte{animation:none!important}.bz-luces{opacity:1}.bz-vuelo{left:var(--qx);top:var(--qy)}.bz-v-bajo{display:none!important}.bz-vuelo .bz-f1{opacity:1}}
+.bz-dia{opacity:0}:root.light .bz-dia,:root[data-theme="light"] .bz-dia{opacity:1}:root.light .bz-noche,:root[data-theme="light"] .bz-noche{opacity:0}
+/* 13b · la entrada: hasta que las capas estén decodificadas se ve la calle; después entra una vez (bz-entra) y la cámara y el perro arrancan con bz-fin. Los botones se tocan desde el inicio */
+.onb.onb-barrio:not(.bz-listo) .bz-cuadro{opacity:0} /* Q · 16 · solo la escena espera a sus capas; el texto no */
+.bz-funde .bz-cuadro{animation:bzFunde .6s ease-out both}@keyframes bzFunde{from{opacity:0}to{opacity:1}}
+.bz-calle.bz-ya .bz-texto>*{animation:none!important}
+.onb.onb-barrio.bz-entra{animation:none}
+.bz-entra.bz-listo .bz-cuadro{animation:bzEntraEsc .6s cubic-bezier(.22,1,.36,1) both}
+.bz-entra .bz-texto h1{animation:bzEntraTit .6s cubic-bezier(.22,1,.36,1) .3s both}
+.bz-entra .bz-texto .eyebrow{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .3s both}
+.bz-entra .bz-texto .lead{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .5s both}
+.bz-entra .bz-texto .onb-promise{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .58s both}
+.bz-entra .bz-texto .onb-priv{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .66s both}
+.bz-entra .bz-texto button{animation:bzEntraBtn .6s cubic-bezier(.22,1,.36,1) .8s both}
+@keyframes bzEntraEsc{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes bzEntraTit{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} /* Q · 20 · sin blur: el filter animado tumbaba WebKit */
+@keyframes bzEntraTxt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bzEntraBtn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* el texto, sobre la calle: centrado en lo que queda de pantalla si cabe; si no, desde arriba y la página baja con el dedo. Adentro, el texto de la Q tal cual (mismos márgenes: .bz-texto es un bloque normal) */
+.bz-calle{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:6px 20px calc(32px + env(safe-area-inset-bottom,0px))}
+/* si ni con la escena de 180 px cabe el texto: la calle hace scroll por dentro y «Empezar» queda a la vista, pegado abajo de la caja, hasta que llega a su sitio */
+.bz-apretado .bz-calle{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.bz-apretado .bz-texto [data-action=onb-next]{position:sticky;bottom:12px;z-index:1;box-shadow:0 0 0 12px var(--calle)}
+/* arreglo del 14 oct (tarde, pedido del coordinador): «Ver con datos de ejemplo» casi no se ve como botón sobre la calle (su relleno contra la calle: 1,08 de día, 1,04 de noche); subrayado, como el enlace de la maqueta del barrio. La letra ya pasaba (5,78 / 6,16) */
+.onb.onb-barrio [data-action=onb-demo]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-brillo,.bz-cuadro,.bz-funde .bz-cuadro,.bz-texto>*{animation:none!important}.bz-camara{transform:translateX(calc((var(--bz-vis) - var(--bz-ancho))/2))}.bz-estrellas.bz-a{opacity:.7}.bz-estrellas.bz-b{opacity:.4}.bz-ventanas{opacity:.2}}
+/* Q · BARRIO (fin) */
+
+## renderOnb, líneas 2241-2247 (la rama onbStep===0 es la bienvenida)
+function renderOnb(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode','onb-first');document.body.classList.toggle('onb-barrio',onbStep===0&&!bvOpt());{const lp=$('langPill'),o=S.lang==='es'?'en':'es';if(lp){lp.textContent=t('ob_lang_pill');lp.dataset.l=o;lp.lang=o==='es'?'es-CR':'en';}} /* spec 6l A (F2) · la píldora dice el otro idioma */headLabels();const v=$('view'),bzV=v.querySelector('.onb-barrio .bz-escena');
+  /* spec 6l N (Wilmer, 3 oct: «volvamos a poner la pantalla del nombre en la bienvenida») · 0 bienvenida, 1 nombre (opcional, como en v7.51), 2–4 preguntas de plata, 5 tus horas */
+  const Q=[null,null,['ob_q1','ob_h1hint','debt'],['ob_q2','ob_h2hint','pay'],['ob_q3','ob_h3hint','sal']];
+  if(onbStep===0&&bvOpt()){v.innerHTML=bvHtml(bvOpt());}
+  else if(onbStep===0){bzPon(v,`<section class="onb onb-barrio" data-dir="${onbDir}"><div class="bz-escena" aria-hidden="true"><div class="bz-cuadro"><div class="bz-camara"><div class="bz-capa bz-dia"><img class="bz-fondo" src="stk/barrio-escena-dia.webp" alt="" width="1400" height="1045"><img class="bz-pz bz-nube bz-g-cielo" src="stk/barrio-nube-dia-1.png" alt="" style="left:26.669%;top:2.235%;width:25.831%;--d:7.259%;--dur:38s"><img class="bz-pz bz-nube bz-g-cielo" src="stk/barrio-nube-dia-4.png" alt="" style="left:10.831%;top:8.371%;width:10.831%;--d:17.311%;--dur:47s"><img class="bz-pz bz-nube bz-g-cielo" src="stk/barrio-nube-dia-5.png" alt="" style="left:62.5%;top:18.415%;width:23.331%;--d:8.036%;--dur:56s"><img class="bz-pz bz-nube bz-g-cielo" src="stk/barrio-nube-dia-2.png" alt="" style="left:85.419%;top:2.235%;width:15.831%;--d:11.844%;--dur:65s"><img class="bz-frente" src="stk/barrio-frente-dia.webp" alt="" width="1400" height="264"><img class="bz-perro" src="stk/barrio-perro-dia.png" alt="" width="136" height="111"><img class="bz-pz bz-g-cielo" src="stk/barrio-yig-cable2-4.png" alt="" style="left:52.419%;top:9.701%;width:3.5%;transform-origin:50.0% 93.551%;transform:rotate(4.2deg)"><img class="bz-pz bz-g-cielo" src="stk/barrio-yig-cable3-2.png" alt="" style="left:29.831%;top:9.291%;width:3.669%;transform-origin:49.915% 89.514%;transform:rotate(4.7deg)"><img class="bz-pz bz-g-techo" src="stk/barrio-yig-posado-2.png" alt="" style="left:50.419%;top:37.073%;width:2.919%"><img class="bz-pz bz-g-antepecho" src="stk/barrio-yig-posado-2.png" alt="" style="left:62.5%;top:57.384%;width:2.917%"><img class="bz-pz bz-g-bajo" src="stk/barrio-yig-posado-5.png" alt="" style="left:69.169%;top:73.066%;width:3.331%"><div class="bz-vuelo bz-g-cielo" style="--w:4.581%;--y:18.415%;--s:2.787%;--qx:41.95%;--qy:23.998%"><img class="bz-f1" src="stk/barrio-yig-vuelo-1.png" alt="" style="left:-96.8%;width:100.0%;margin-top:-47.12%"><img class="bz-f2" src="stk/barrio-yig-vuelo-2.png" alt="" style="left:-100.0%;width:105.6%;margin-top:-7.52%"><img class="bz-f3" src="stk/barrio-yig-vuelo-3.png" alt="" style="left:-98.4%;width:102.0%;margin-top:-7.52%"><img class="bz-f4" src="stk/barrio-yig-vuelo-4.png" alt="" style="left:-102.8%;width:106.4%;margin-top:-3.0%"></div><div class="bz-vuelo bz-g-bajo bz-v-bajo" style="--w:6.25%;--y:53.011%;--s:3.348%"><img class="bz-f1" src="stk/barrio-yig-vuelo-1.png" alt="" style="left:-96.8%;width:100.0%;margin-top:-47.12%"><img class="bz-f2" src="stk/barrio-yig-vuelo-2.png" alt="" style="left:-100.0%;width:105.6%;margin-top:-7.52%"><img class="bz-f3" src="stk/barrio-yig-vuelo-3.png" alt="" style="left:-98.4%;width:102.0%;margin-top:-7.52%"><img class="bz-f4" src="stk/barrio-yig-vuelo-4.png" alt="" style="left:-102.8%;width:106.4%;margin-top:-3.0%"></div></div><div class="bz-capa bz-noche"><img class="bz-fondo" src="stk/barrio-escena-noche.webp" alt="" width="1400" height="1045"><img class="bz-estrellas bz-a bz-arte" src="stk/barrio-estrellas-a.webp" alt="" style="left:0%;top:0%;width:100%"><img class="bz-estrellas bz-b bz-arte" src="stk/barrio-estrellas-b.webp" alt="" style="left:0%;top:0%;width:100%"><img class="bz-pz bz-nube bz-g-cielo" src="stk/barrio-nube-noche-1.png" alt="" style="left:26.669%;top:2.235%;width:25.831%;--d:7.259%;--dur:38s"><img class="bz-pz bz-nube bz-g-cielo" src="stk/barrio-nube-noche-4.png" alt="" style="left:10.831%;top:8.371%;width:10.831%;--d:17.311%;--dur:47s"><img class="bz-pz bz-nube bz-g-cielo" src="stk/barrio-nube-noche-5.png" alt="" style="left:62.5%;top:18.415%;width:23.331%;--d:8.036%;--dur:56s"><img class="bz-pz bz-nube bz-g-cielo" src="stk/barrio-nube-noche-2.png" alt="" style="left:85.419%;top:2.235%;width:15.831%;--d:11.844%;--dur:65s"><img class="bz-frente" src="stk/barrio-frente-noche.webp" alt="" width="1400" height="264"><img class="bz-luces" src="stk/barrio-luces-noche.webp" alt="" style="left:1.571%;top:19.234%;width:73.643%"><img class="bz-perro bz-n" src="stk/barrio-perro-noche.png" alt="" width="141" height="114"><img class="bz-pz bz-g-cielo" src="stk/barrio-yig-noche-6.png" alt="" style="left:52.5%;top:10.405%;width:3.331%;transform-origin:50.094% 91.144%;transform:rotate(4.4deg)"><img class="bz-pz bz-g-cielo" src="stk/barrio-yig-noche-5.png" alt="" style="left:58.669%;top:12.949%;width:3.5%;transform-origin:50.0% 89.507%;transform:rotate(-0.6deg)"></div></div></div></div><div class="bz-calle"><div class="bz-texto"><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
+    <button class="btn wide" data-action="onb-next">${t('ob_start')}</button><button class="btn soft wide onb-2nd" data-action="onb-demo">${t('ob_demo')}</button>${/^https?:/.test(API)?`<button class="linkbtn" data-action="sync-join">${t('ob_join')}</button>`:''}
+    <p class="hint onb-priv">${t('ob_privacy')}</p></div></div></section>`,bzV);}
+
+## bzPon, bzVisto, bzOlvida, bzMide, bzArranca, líneas 2257-2286
+/* Q · BARRIO (13b) · la entrada de la bienvenida: espera a que las capas estén decodificadas, entra una sola vez (no al recargar ni al tocar el tema; sí después de «Borrar todo») y arranca la cámara al terminar.
+   bzPon: si la escena ya estaba en pantalla (tocar el tema, cambiar el idioma, otro render a medio entrar), la escena sigue viva (la cámara no salta, las capas se funden y la entrada no se corta); si el texto cambió (el idioma) se cambia solo el texto; si no había escena, se dibuja todo. */
+let bzYa=false;
+function bzVisto(){if(bzYa)return true;try{return sessionStorage.getItem(KEY+'.bzVisto')==='1';}catch(e){return false;}}
+function bzOlvida(){bzYa=false;try{sessionStorage.removeItem(KEY+'.bzVisto');}catch(e){}}
+function bzPon(v,html,viejo){const s0=viejo&&viejo.parentNode;
+  if(s0&&s0.isConnected){const tp=document.createElement('template');tp.innerHTML=html;const nc=tp.content.querySelector('.bz-calle'),oc=s0.querySelector('.bz-calle');if(nc&&oc){if(nc.innerHTML!==oc.innerHTML){nc.classList.add('bz-ya');oc.replaceWith(nc);bzMide();}return;}}
+  v.innerHTML=html;bzArranca();}
+/* Q · BARRIO (arreglo del 14 oct, tarde, pedido del coordinador: la bienvenida no puede esconder «Empezar»). La escena toma el alto que sobra: alto de la escena = alto visible − lo que hay arriba
+   (cabecera y, en la publicable, la barra de la maqueta: se mide dónde empieza la bienvenida) − el alto real del texto (con su relleno); entre 180 y 480 px. Si ni con 180 cabe el texto, la calle hace scroll
+   por dentro (bz-apretado) y «Empezar» se queda pegado abajo de la caja (position:sticky) hasta que llega a su sitio, arriba de «Ver con datos de ejemplo». La cámara sigue con la proporción del arte
+   (ancho = alto × 1400/1045 = alto × 1,3397): mide lo que la escena o, si la escena es más baja que el ancho de la pantalla × 1045/1400, ese alto (para cubrir la pantalla de lado a lado), pegada abajo (se recorta el cielo). */
+const BZU={c:0.0829,t:0.3607}; /* v7.72: umbrales del cielo (yigüirros del cable) y del techo, de piezas-app.json, con 1 % de margen */
+let bzOyen=false;
+function bzMide(){const s=document.querySelector('#view .onb-barrio');if(!s)return;const c=s.querySelector('.bz-calle'),tx=s.querySelector('.bz-texto');if(!c||!tx)return;
+  const vv=window.visualViewport,H=vv?vv.height:innerHeight,arriba=s.getBoundingClientRect().top+(window.scrollY||0),disp=Math.max(0,H-arriba),cs=getComputedStyle(c),
+    texto=tx.getBoundingClientRect().height+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),vis=s.clientWidth||innerWidth,E=Math.round(Math.min(480,Math.max(180,disp-texto))),C=Math.max(E,vis*1045/1400);
+  s.style.flex='none';s.style.setProperty('--bz-disp',disp+'px'); /* flex:none: que <main> (alto mínimo de la pantalla) no la estire más allá de lo visible */s.style.setProperty('--bz-alto',E+'px');s.style.setProperty('--bz-cam',C+'px');s.style.setProperty('--bz-ancho',(C*1400/1045)+'px');s.style.setProperty('--bz-vis',vis+'px');
+  s.classList.toggle('bz-apretado',disp-E<texto-.5);
+  const kb=C*1400/1045-vis<40;s.classList.toggle('bz-kb',kb);s.style.setProperty('--bz-kbx',(vis-1.1*C*1400/1045)+'px'); /* Q · 17 · Ken Burns donde no hay para dónde deslizarse */
+  const zoom=kb&&!matchMedia('(prefers-reduced-motion:reduce)').matches,f=Math.max(0,zoom?1-E/(1.1*C):(C-E)/C);s.style.setProperty('--bz-f',f.toFixed(4)); /* v7.72 · «Cielo si cabe» */
+  s.classList.toggle('bz-cielo',f<=BZU.c);s.classList.toggle('bz-techo',f>BZU.c&&f<=BZU.t);s.classList.toggle('bz-antepecho',f>BZU.c&&f>BZU.t);
+  if(!bzOyen){bzOyen=true;addEventListener('resize',bzMide);if(window.visualViewport)visualViewport.addEventListener('resize',bzMide);}}
+function bzArranca(){const s=document.querySelector('#view .onb-barrio');if(!s)return;bzMide();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){bzYa=true;s.classList.add('bz-listo','bz-fin');return;}
+  const entra=!bzVisto(),ims=[...s.querySelectorAll('.bz-escena img')],t0=performance.now(),pronto=ims.every(i=>i.complete&&i.naturalWidth);if(entra){bzYa=true;s.classList.add('bz-entra','bz-prende');try{sessionStorage.setItem(KEY+'.bzVisto','1');}catch(e){}}
+  const listo=()=>{if(!s.isConnected||s.classList.contains('bz-listo'))return;s.classList.add('bz-listo');if(!entra&&!pronto)s.classList.add('bz-funde');setTimeout(()=>{if(s.isConnected){s.classList.remove('bz-entra','bz-funde');s.classList.add('bz-fin');}},entra?Math.max(650,1450-(performance.now()-t0)):(pronto?0:650));};
+  if(!entra&&pronto){listo();return;}
+  Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(listo);setTimeout(listo,4000);}
+function onbNext(){onbDir='fwd';if(onbStep===1){const f=$('onbName');onbData.name=cleanName(f?f.value:onbData.name).slice(0,30);}else if(onbStep>=2&&onbStep<=4){const k=['','','debt','pay','sal'][onbStep],x=num('onbIn');if(!(x>0)){$('onbErr').textContent=t('ob_err');$('onbIn').focus();return;}onbData[k]=x;if(onbStep===4&&!onbWarned){const hr=onbData.sal/173,low=hr<((S.cur||'₡')==='₡'?500:1);if(onbData.sal<onbData.pay||low){onbWarned=true;$('onbErr').textContent=onbData.sal<onbData.pay?t('ob_warn_pay'):t('ob_warn_low',{hourly:money(hr)});return;}}}onbStep++;render();}
+
+## Otros sitios que la tocan (solo el pedazo que importa)
+- línea 3369, renderWiz: document.body.classList.remove('onb-first','onb-barrio')
+- línea 3935, case 'reset': llama a bzOlvida() para que la entrada vuelva a salir después de «Borrar todo»
+- archivos: stk/barrio-escena-{dia,noche}.webp y stk/barrio-perro-{dia,noche}.png de la Q (iguales a docs/investigacion/2026-10-14/casa-weave/barrio/), más los de stk/ de esta carpeta

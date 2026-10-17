@@ -1,0 +1,254 @@
+{
+ "_nota": "left, top y width en % del ancho o del alto de la escena (.bz-camara); origen del giro en % de la pieza",
+ "capas": {
+  "frente": {
+   "archivos": [
+    "barrio-frente-dia.webp",
+    "barrio-frente-noche.webp"
+   ],
+   "w": 1400,
+   "h": 264,
+   "left": 0,
+   "top": 0,
+   "width": 100,
+   "height": 25.263,
+   "que": "la escena con el cielo transparente, solo las filas de arriba hasta donde bajan las nubes; va delante de las nubes"
+  },
+  "luces": {
+   "archivos": [
+    "barrio-luces-noche.webp"
+   ],
+   "w": 1031,
+   "h": 667,
+   "left": 1.571,
+   "top": 19.234,
+   "width": 73.643,
+   "height": 63.828,
+   "manchas": 5,
+   "que": "la noche con luces (Weave, 15 oct), solo en ventanas, puerta, gradas y acera; se funde al entrar (2A)"
+  },
+  "estrellas-a": {
+   "archivos": [
+    "barrio-estrellas-a.webp"
+   ],
+   "w": 1400,
+   "h": 269,
+   "left": 0,
+   "top": 0,
+   "width": 100,
+   "height": 25.742,
+   "estrellas": 6,
+   "que": "las estrellas de la noche con luces, en discos de 16 px; titilan sobre las de la escena"
+  },
+  "estrellas-b": {
+   "archivos": [
+    "barrio-estrellas-b.webp"
+   ],
+   "w": 1400,
+   "h": 258,
+   "left": 0,
+   "top": 0,
+   "width": 100,
+   "height": 24.689,
+   "estrellas": 5,
+   "que": "las estrellas de la noche con luces, en discos de 16 px; titilan sobre las de la escena"
+  }
+ },
+ "piezas": {
+  "nube-dia-0": {
+   "src": "barrio-nube-dia-1.png",
+   "left": 26.669,
+   "top": 2.235,
+   "width": 25.831,
+   "bottom": 14.029,
+   "deriva": 7.259
+  },
+  "nube-dia-1": {
+   "src": "barrio-nube-dia-4.png",
+   "left": 10.831,
+   "top": 8.371,
+   "width": 10.831,
+   "bottom": 14.934,
+   "deriva": 17.311
+  },
+  "nube-dia-2": {
+   "src": "barrio-nube-dia-5.png",
+   "left": 62.5,
+   "top": 18.415,
+   "width": 23.331,
+   "bottom": 24.478,
+   "deriva": 8.036
+  },
+  "nube-dia-3": {
+   "src": "barrio-nube-dia-2.png",
+   "left": 85.419,
+   "top": 2.235,
+   "width": 15.831,
+   "bottom": 11.528,
+   "deriva": 11.844
+  },
+  "nube-noche-0": {
+   "src": "barrio-nube-noche-1.png",
+   "left": 26.669,
+   "top": 2.235,
+   "width": 25.831,
+   "bottom": 14.029,
+   "deriva": 7.259
+  },
+  "nube-noche-1": {
+   "src": "barrio-nube-noche-4.png",
+   "left": 10.831,
+   "top": 8.371,
+   "width": 10.831,
+   "bottom": 14.934,
+   "deriva": 17.311
+  },
+  "nube-noche-2": {
+   "src": "barrio-nube-noche-5.png",
+   "left": 62.5,
+   "top": 18.415,
+   "width": 23.331,
+   "bottom": 24.482,
+   "deriva": 8.036
+  },
+  "nube-noche-3": {
+   "src": "barrio-nube-noche-2.png",
+   "left": 85.419,
+   "top": 2.235,
+   "width": 15.831,
+   "bottom": 11.507,
+   "deriva": 11.844
+  },
+  "cable-dia-0": {
+   "src": "barrio-yig-cable2-4.png",
+   "left": 52.419,
+   "top": 9.701,
+   "width": 3.5,
+   "bottom": 14.336,
+   "rot": 4.2,
+   "origen": [
+    50.0,
+    93.551
+   ]
+  },
+  "cable-dia-1": {
+   "src": "barrio-yig-cable3-2.png",
+   "left": 29.831,
+   "top": 9.291,
+   "width": 3.669,
+   "bottom": 13.565,
+   "rot": 4.7,
+   "origen": [
+    49.915,
+    89.514
+   ]
+  },
+  "cable-noche-0": {
+   "src": "barrio-yig-noche-6.png",
+   "left": 52.5,
+   "top": 10.405,
+   "width": 3.331,
+   "bottom": 14.39,
+   "rot": 4.4,
+   "origen": [
+    50.094,
+    91.144
+   ]
+  },
+  "cable-noche-1": {
+   "src": "barrio-yig-noche-5.png",
+   "left": 58.669,
+   "top": 12.949,
+   "width": 3.5,
+   "bottom": 17.345,
+   "rot": -0.6,
+   "origen": [
+    50.0,
+    89.507
+   ]
+  },
+  "techo": {
+   "src": "barrio-yig-posado-2.png",
+   "left": 50.419,
+   "top": 37.073,
+   "width": 2.919,
+   "bottom": 40.364
+  },
+  "acera": {
+   "src": "barrio-yig-posado-5.png",
+   "left": 69.169,
+   "top": 73.066,
+   "width": 3.331,
+   "bottom": 76.62
+  },
+  "antepecho": {
+   "src": "barrio-yig-posado-2.png",
+   "left": 62.5,
+   "top": 57.384,
+   "width": 2.917,
+   "bottom": 60.672
+  }
+ },
+ "vuelo": {
+  "cuadros": [
+   {
+    "src": "barrio-yig-vuelo-1.png",
+    "width": 100.0,
+    "left": -96.8,
+    "mtop": -47.12
+   },
+   {
+    "src": "barrio-yig-vuelo-2.png",
+    "width": 105.6,
+    "left": -100.0,
+    "mtop": -7.52
+   },
+   {
+    "src": "barrio-yig-vuelo-3.png",
+    "width": 102.0,
+    "left": -98.4,
+    "mtop": -7.52
+   },
+   {
+    "src": "barrio-yig-vuelo-4.png",
+    "width": 106.4,
+    "left": -102.8,
+    "mtop": -3.0
+   }
+  ],
+  "orden": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   3
+  ],
+  "cuadro_ms": 90,
+  "pasada_s": 9,
+  "ciclo_s": 16,
+  "sale": -7.5,
+  "llega": 107.5,
+  "cielo": {
+   "ancho": 4.581,
+   "y": 18.415,
+   "sube": 2.787,
+   "quieto": [
+    0.43,
+    23.998
+   ]
+  },
+  "bajo": {
+   "ancho": 6.25,
+   "y": 53.011,
+   "sube": 3.348
+  },
+  "nota": "cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo"
+ },
+ "umbral": {
+  "cielo": 0.0929,
+  "techo": 0.3707,
+  "nota": "f = fracción de arriba de la escena que la cámara no muestra. Con cielo si f ≤ umbral.cielo − 0,01; sin cielo, el del techo si f ≤ umbral.techo − 0,01 y si no el del antepecho."
+ }
+}
