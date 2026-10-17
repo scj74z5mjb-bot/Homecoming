@@ -18,7 +18,10 @@ ACTS="""[...document.querySelectorAll('#view button,#view input,#view select,#vi
 CUE="""(()=>{const c=document.getElementById('moreCue'),tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,vb=innerHeight-tbh,acts=%s;
   const below=acts.filter(q=>q.bottom>vb+1).length,shown=!c.hidden&&getComputedStyle(c).display!=='none'&&c.style.visibility!=='hidden';let tapa=[],r=null;
   if(shown){r=c.getBoundingClientRect();tapa=acts.filter(q=>!q.box&&q.bottom>r.top&&q.top<r.bottom&&q.right>r.left&&q.left<r.right).map(q=>q.t);}
-  return {shown,below,tapa,text:c.textContent.trim(),inView:!r||(r.top>=0&&r.bottom<=vb&&r.left>=0&&r.right<=innerWidth),rest:Math.round(document.documentElement.scrollHeight-(scrollY+innerHeight))}})()"""%ACTS
+  return {shown,below,tapa,text:c.textContent.trim(),inView:!r||(r.top>=0&&r.bottom<=vb&&r.left>=0&&r.right<=innerWidth),rest:Math.round(document.documentElement.scrollHeight-(scrollY+innerHeight)),hueco:(()=>{const x0=innerWidth/2-78,x1=innerWidth/2+78,txt=[...document.querySelectorAll('#view .focus-title,#view .nudge-q,#wBudgetR .brk-note,[role=alert],.onb-err')].filter(e=>e.textContent.trim()).map(e=>e.getBoundingClientRect()).filter(q=>q.width>0&&q.height>0),obs=acts.filter(q=>!q.box).concat(txt);for(let y=vb-14;y-50>=vb*.6;y-=2){if(!obs.some(q=>q.bottom>y-54&&q.top<y+4&&q.right>x0&&q.left<x1))return true;}return false})()}})()"""%ACTS
+# «hueco»: hay un lugar libre para la píldora (44 px de alto más 6 de holgura, porque la app busca el lugar de 6 en 6 px; unos 150 de ancho, centrada) entre el 60 % de la vista y 14 px sobre las pestañas.
+# Lo que no se tapa sale del spec: botones y campos (6l A F2), el título de la tarjeta de Hoy (W8), el texto de las tarjetas de instalar y de copia
+# (U3 1A), la frase del paso 2 y los avisos de error. Con hueco y botones abajo, la píldora tiene que salir.
 
 async def main():
   R={}
@@ -231,7 +234,7 @@ async def main():
 
     # 6) «Más abajo»: sale si la pantalla sigue con botones fuera de la vista; nunca encima de un botón; se va al bajar y vuelve arriba
     if not SOLO or SOLO=='abajo':
-      malos=[]; vistos={}
+      malos=[]; vistos={}; sin_hueco_malos=[]
       for W,H in TAMANOS:
         for tema in ('light','dark'):
           ctx,pg,errs=await nueva(W,H,tema)
@@ -244,6 +247,7 @@ async def main():
               await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(1400); pant.append((f'{demo}_{tb}',await pg.evaluate(CUE)))
           for nom,m in pant:
             vistos[f'{W}_{tema}_{nom}']=m['shown']
+            if not m['shown'] and m['below']>0 and m['rest']>=24 and m['hueco']: sin_hueco_malos.append((W,tema,nom,m['below'],m['rest']))
             if m['tapa'] or not m['inView'] or (m['shown'] and (m['below']==0 or m['rest']<24)) or (m['shown'] and m['text']!='Más abajo'): malos.append((W,tema,nom,m))
           # en Hoy: se va al bajar, vuelve arriba, y tocarla baja
           await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(1400)
@@ -265,7 +269,13 @@ async def main():
       R['abajo_nunca_tapa']=not malos
       if malos: R['abajo_detalle']=malos
       # tiene que salir donde la persona no sabía que la pantalla seguía: Hoy a 320 y a 430, y «Entrar» de tus horas a 320
-      R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('320_light_hoy_nuevo','430_light_hoy_nuevo','320_light_tus_horas','320_dark_base_today','430_dark_base_today','320_light_base_debts'))
+      # v7.63 (P15, densidad compacta a menos de 375 px o de 700 de alto): Hoy subió y a 320 y 360 ya no queda hueco entre «Ya pagué» y sus puertas;
+      # antes pasaba a 360 y no a 320. Por eso «sale» ya no se pide en tamaños fijos de Hoy: se pide donde hace falta y hay hueco (sin_hueco_si_no_sale),
+      # y en tamaños donde sí sale con la v7.62 y la v7.63 (390 y 430). tus_horas y Deudas a 320 siguen como antes.
+      R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('390_light_hoy_nuevo','430_light_hoy_nuevo','320_light_tus_horas','390_dark_base_today','430_dark_base_today','320_light_base_debts'))
+      R['abajo_sin_hueco_si_no_sale']=not sin_hueco_malos
+      if sin_hueco_malos: R['abajo_sin_hueco_detalle']=sin_hueco_malos
+      R['info_abajo_hoy_no_sale']=[k for k,v in vistos.items() if not v and ('hoy' in k or 'today' in k)]
       R['abajo_no_sale_si_cabe']=not vistos.get('430_light_bienvenida') and not vistos.get('430_light_tus_horas')
       ctx,pg,errs=await nueva(320,568)
       await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(1300)
