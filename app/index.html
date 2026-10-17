@@ -156,7 +156,7 @@ input::placeholder{color:var(--faint)}
 .door small{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:1px}
 .door.danger{color:var(--red)}.door.danger .chev{color:var(--red)}
 .card .door{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px}
-.how{margin:-6px 0 14px}
+.how{margin:-6px 0 0} /* v7.63 · spec 6m.11 (LENGUAJE 13; W9 «a»; L32 15a) · «¿Cómo funciona esta pantalla?» va al final de las cuatro pestañas, debajo de la última tarjeta (antes, arriba, bajo el título) */
 /* v7.63 · spec 6m.9 (LENGUAJE 11; W8 «a») · todas las flechitas terminan en ancho − 43 (347 a 390, 277 a 320): el borde de adentro de las tarjetas (20 de main + 1 de borde + 22 de relleno).
    Las filas que no van en una tarjeta meten la flecha hasta esa línea: «¿Cómo funciona esta pantalla?» y las filas de Ajustes, 23 px; en las hojas (22 de relleno + 1 de borde), 20 px;
    en el tarrito de Progreso (18 de relleno + 1 de borde), 4 px (a menos de 360 el relleno es 16: 6 px, más abajo). En «Datos de ejemplo» el ✓ del elegido va en la misma línea que las flechas.
@@ -243,6 +243,7 @@ body.touring{overflow-anchor:none}
 /* coin jar */
 .jar-hero{background:var(--ink-2);border:1px solid var(--hair);border-radius:22px;padding:18px 18px 14px;margin-bottom:22px;text-align:center;position:relative;overflow:hidden}
 .jar-hero>svg{width:190px;height:auto;display:block;margin:0 auto}
+h1+.jar-hero{margin-top:16px} /* v7.63 · spec 6m.11 · Progreso no tiene bajada: sin la fila de ayuda arriba, el tarrito queda a 20 px del título, como las tarjetas bajo la bajada de las otras pestañas */
 .jar-r{position:relative;width:190px;margin:0 auto}.jar-r .jar-body{display:block;width:100%;height:auto}.jar-r .jar-lid{position:absolute;left:0;top:0;width:100%;height:auto}
 .jar-hero .coins-fill{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .jar-hero .coin-lines{transition:opacity .4s}
@@ -1691,7 +1692,7 @@ function vToday(){bkAnchor(); /* v7.62 · spec U3 regla 4 (b) */
   const ce=cuoEnding(),cuo=ce.length?`<section class="card" id="cuoCard"><div class="eyebrow">${t('cuo_eb')}</div><p class="body">${t(ce.length===1?'cuo_end_one':'cuo_end_many',{n:ce.length,name:esc(ce[0].name),names:andList(ce.map(d=>esc(d.name))),month:monthName((today().getMonth()+1)%12),amount:money(ce.reduce((s,d)=>s+d.min,0))})}</p></section>`:'';
   /* la tarjeta chica del nombre, una sola vez, cuando no hay nombre (spec 6l A, F2 · D2) */
   const nameCard=!S.name&&!S.nameAsked?`<section class="card" id="nameCard"><label for="hName">${t('ob_name_q')}</label><input id="hName" autocomplete="given-name" autocapitalize="words" maxlength="30" enterkeyhint="done"><div class="btnrow"><button class="btn small" data-action="name-save">${t('name_ok')}</button><button class="btn soft small" data-action="name-later">${t('name_later')}</button></div></section>`:'';
-  return `<h1>${S.name?t('hello_name',{name:esc(S.name)}):t('hello')}</h1><p class="lead">${t('today_is',{date:fmtDate(today())})}</p>${door('tour',t('ct_help'),'how',' data-tt="today"')}
+  return `<h1>${S.name?t('hello_name',{name:esc(S.name)}):t('hello')}</h1><p class="lead">${t('today_is',{date:fmtDate(today())})}</p>
   ${nameCard}${focus}${nudgeHTML() /* v7.62 · spec U3 regla 2 · debajo del bloque de «Ya pagué»: arriba no cabe a 320×568 (la tarjeta mide 153–179 px y «Ya pagué» queda a 107 px del borde) */}
   ${S.debts.some(liveName)?`<section class="card fila" id="extraCard">${door('extra',t('extra_door'))}</section>`:''}${cuo}
   <section class="card" id="hoursCard"><div class="eyebrow rot-caja">${t('eb_hours')}</div><p class="dato"><span data-roll="${Math.round(th)}">${hrs(th)}</span> h</p><p class="money">${money(td)} · ${t('hours_sub',{hourly:money(hourly())})}</p>${cuoT>.005?`<p class="hint" style="margin-bottom:10px">${t('hours_cuo',{amount:money(cuoT)})}</p>`:''}${(a=>a?`<p class="body" style="margin:-4px 0 14px">${t('apr_note',{rate:esc(a.apr)})}</p>`:'')(S.debts.find(d=>d.balance>.005&&aprAssumed(d)))}
@@ -1700,7 +1701,8 @@ function vToday(){bkAnchor(); /* v7.62 · spec U3 regla 4 (b) */
     ${!(S.essentials>0)?`<p class="dato">${t('until_need_ess')}</p>${door('ess',t('until_add_ess'))}`:`<p class="dato">${free>=0?t('until_left',{amount:money(free),payday:ordDay(paydays().next.getDate())}):t('r_h_short',{amount:money(-free)})}</p>${door('until',t('until_open'),'',' data-tab="savings" data-scroll="payOrder" data-block="start"') /* spec 6l T6 opción A · Hoy queda con el número, sin la billetera; «Ver de dónde sale ›» lleva a «Tu mes» en Tu plata (el recibo se fue) */}`}</section>
   ${stepsHTML()}
 
-  ${justPaid?`<section class="tip-card" id="tipCard"><span class="card-art">${art('mug')}</span>${(tp=>`<div class="eyebrow">${t(tp.k==='s'?'tip_eb_s':tp.k==='v'?'tip_eb_v':'tip_eb')}</div><p class="body">${tp.txt}</p>`)(tipOfDay())}</section>`:''}`;
+  ${justPaid?`<section class="tip-card" id="tipCard"><span class="card-art">${art('mug')}</span>${(tp=>`<div class="eyebrow">${t(tp.k==='s'?'tip_eb_s':tp.k==='v'?'tip_eb_v':'tip_eb')}</div><p class="body">${tp.txt}</p>`)(tipOfDay())}</section>`:''}
+  ${door('tour',t('ct_help'),'how',' data-tt="today"')}`; /* v7.63 · spec 6m.11 · «¿Cómo funciona esta pantalla?» al final, también debajo del consejo */
 }
 /* spec 6l S (5) · con todo lo del mes pagado: ¿alguna deuda viva (con saldo; en ₡0 o una compra a cuotas terminada no vence) toca el mes que viene antes del próximo día de pago?
    Entonces «Nada más que hacer hasta que te paguen» no es cierto: la tarjeta dice solo «Todo lo de este mes está pagado» (sin la frase ni el total) */
@@ -1747,7 +1749,7 @@ function vDebts(){
     parts.push(t('plan_end_about',{n:planEndQ(S.debts,S.budget,S.method,P,monthPayments()).m}));if(cuoN>0)parts.push(t('cmp_cuo_none'));order=parts.join(' ');}
   let cmp='',two=false;if(P.ok&&!under&&live>1&&!cuoSolo){const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');two=A.ok&&Sn.ok&&(A.months!==Sn.months||Math.round(A.interest)!==Math.round(Sn.interest));
     if(two){const diff=Sn.interest-A.interest,dh=hourly()>0?Math.round(diff/hourly()):Math.sign(Math.round(diff));cmp=dh>=1?t('cmp_aval_saves',{diff:money(diff)}):dh<=-1?t('cmp_snow_saves',{diff:money(-diff)}):t('cmp_same');}}
-  return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>${door('tour',t('ct_help'),'how',' data-tt="debts"')}
+  return `<h1>${t('tab_debts')}</h1><p class="lead">${t('debts_lead')}</p>
   ${needsPlan()?`<div class="focus-card" id="wizBanner"><span class="card-art">${art('cards')}</span><div class="eyebrow">${t('st_plan_t')}</div><p class="focus-body">${t(S.debts.some(isOnbDebt)&&!S.debts.some(d=>!isOnbDebt(d)&&d.balance>.005)?'wz_banner':'st_plan_b')}</p><button class="btn small" data-action="wiz-open">${t('wz_start')}</button></div>`:''}
   <section class="card" id="totalCard"><span class="card-art">${art('hourglass')}</span><div class="eyebrow">${t('eb_total')}</div><div class="big">${money(total)}</div>${S.debts.length>1?`<p class="money">${t('debts_hero',{count:S.debts.length})}</p>`:''}${total>.005?door('total',t('tot_open')):''}</section>
   <section class="card" id="planCard"><div id="planHead"><div class="eyebrow">${t('plan_h')}</div><div class="big">${money(S.budget)}</div><p class="money">${t('per_month')}</p>
@@ -1761,7 +1763,8 @@ function vDebts(){
   <section class="card"><span class="card-art">${art('cards')}</span><h2>${t('your_debts')}</h2>
     ${S.debts.filter(d=>d.type!=='cuotas').map(d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${isOnbDebt(d)?t('per_mo_amt',{amount:money(d.min)})+' · '+t('dv_apr_v',{apr:esc(d.apr)}):t(payKey('min_mo',d),{min:money(d.min),apr:esc(d.apr)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('dh_zero')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('')}
     ${(cu=>cu.length>1?`<div style="margin-top:18px">${door('cuotas',(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cuoMonthly(cu))+(cuoNextEnd(cu)?`<small>${t('cuo_next',{month:cuoMonthText(cuoNextEnd(cu))})}</small>`:''),'',' id="cuoGroup"')}</div>`:cu.length?`<div class="eyebrow" id="cuoGroup" style="margin-top:18px">${(a=>a>.005?t('cuo_group',{amount:money(a)}):t('cuo_eb'))(cuoMonthly(cu))}</div>${cu.map(cuoRow).join('')}`:'')(S.debts.filter(d=>d.type==='cuotas'))}
-    <button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button></section>`;
+    <button class="add" data-action="edit" data-id="">+ ${t('add_debt')}</button></section>
+  ${door('tour',t('ct_help'),'how',' data-tt="debts"')}`; /* v7.63 · spec 6m.11 */
 }
 
 /* v7.25 · ahorro de emergencia: marcas de 1, 2 y 3 meses; entradas y salidas (se anotan desde esta versión; lo de antes es «Lo que ya tenías») */
@@ -1835,7 +1838,7 @@ function vSavings(){
   let goalLine='';if(f>=goal&&goal>0)goalLine=t('sav_goal_done');else if(e>0&&nxt){const miss=Math.ceil(nxt[0]-f);const n=S.fund.monthly>=1?Math.ceil(miss/S.fund.monthly):Infinity,d=today();d.setDate(1);if(n<=600)d.setMonth(d.getMonth()+n); /* v7.50 · con ₡0,01 al mes o una meta enorme salía «undefined NaN» o un año de 5 cifras (g4-A4, g5-A4): más de 50 años se dice como sin monto al mes */
     if(n<=600&&isFinite(d.getTime()))goalLine=t('sav_goal',{missing:money(miss),monthly:money(S.fund.monthly),when:t('date_my_plain',{month:monthName(d.getMonth()),year:d.getFullYear()}) /* v7.51 · R2-10 */});else goalLine=t('sav_goal_nomo',{missing:money(miss)});}
   const ym=yearlyMonthly(),ag=S.aguinaldo;let agi='';if(ag>0){const toFund=Math.min(Math.max(0,goal-f),Math.round(ag*.5)),tg=targetDebt(),toDebt=tg?Math.min(tg.balance,Math.round((ag-toFund)*.7)):0,you=ag-toFund-toDebt;agi=t('agui_plan',{amount:money(ag),fund:money(toFund),debt:money(toDebt),name:tg?esc(tg.name):'—',you:money(you)});}
-  return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p>${door('tour',t('ct_help'),'how',' data-tt="savings"')}
+  return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p>
   ${moneyTop()}
   <section class="card" id="fundCard"><span class="card-art">${art('piggy')}</span><div class="eyebrow">${t('eb_fund')}</div><div class="big">${money(f)}</div><p class="money">${f>0&&e>0?t('sav_months',{months:monthsText(months)}):f>0?'':t('sav_hero_zero')}</p>
     ${e>0?`<div class="bar thick fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}<div class="runway"><span>${t(nxt?nxt[1]:'goal_done')}</span><strong>${money(Math.ceil(nxt?nxt[0]:goal))}</strong></div>`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
@@ -1846,7 +1849,8 @@ function vSavings(){
     ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${gone?t('yv_once'):t('per_mo_amt',{amount:money(y.amount/12)}) /* v7.51 · R2-10 · R6-06 */}</small></div><span class="chev">›</span></button>`;}).join('')}
     <button class="add" data-action="yearly" data-id="">+ ${t('add_yearly')}</button></section>
   <section class="card"><span class="card-art">${art('wings')}</span><div class="eyebrow">${t('agui_h')}</div><h2>${t('agui_t')}</h2><p class="body">${t('agui_sub')}</p>
-    <label for="agui">${t('agui_amount')}</label><input inputmode="decimal" id="agui" data-amt value="${esc(ag?amtIn(ag):'')}">${agi?`<p class="body" style="margin-top:14px">${agi}</p>`:''}</section>`;
+    <label for="agui">${t('agui_amount')}</label><input inputmode="decimal" id="agui" data-amt value="${esc(ag?amtIn(ag):'')}">${agi?`<p class="body" style="margin-top:14px">${agi}</p>`:''}</section>
+  ${door('tour',t('ct_help'),'how',' data-tt="savings"')}`; /* v7.63 · spec 6m.11 */
 }
 
 function vProgress(){
@@ -1854,12 +1858,13 @@ function vProgress(){
   /* v7.52 · Progreso B: el tarrito dice cuántas horas le faltan («Faltan 36 h»), el mismo número que la cajita de ese logro («137 de 173 h») y que «137 h»; antes decía «97 de 133 horas» (desde el logro anterior) y en la misma pantalla no cuadraba
      Progreso B, «corto a la vista» (spec 6l A, F4): el tarrito con la puerta «Cuánto del camino llevás › 16 %»; tres stickers (el último ganado y los dos que siguen,
      stkPick) con la puerta al álbum; los tres últimos pagos con la fecha en palabras y la puerta a la lista entera. Lo demás vive en su hoja (shWay, shAlbum, shPays). Las puertas son la puerta única de door() (spec 6l A, F4) */
-  return `<h1>${t('tab_progress')}</h1>${door('tour',t('ct_help'),'how',' data-tt="progress"')}
+  return `<h1>${t('tab_progress')}</h1>
   <section class="jar-hero" id="jarHero">${jarArt(J.fill)}<div class="burst" id="burst"></div><div class="big green" style="margin:6px 0 0"><span data-roll="${Math.round(h)}">${hrs(h)}</span> h</div><div class="body">${t('prog_hours')}</div>
     ${next?`<p class="body" style="margin-top:10px"><strong>${t('jar_l',{name:t('ms_'+next)})}</strong><br>${(left=>t(left===1?'jar_sub_one':'jar_sub',{left:hrs(left)}))(J.need-J.have)}</p>`:''}
     ${door('way',t('eb_way'),'','',t('way_pct',{pct:pct.toFixed(0)}))}</section>
   ${stkCardHTML()}
-  ${paysCardHTML()}`;
+  ${paysCardHTML()}
+  ${door('tour',t('ct_help'),'how',' data-tt="progress"')}`; /* v7.63 · spec 6m.11 */
 }
 /* «Cuánto del camino llevás», en su hoja: lo que antes era la tarjeta de Progreso, igual */
 function shWay(){const paid=principalPaid(),start=startingDebt(),pct=start>0?paid/start*100:0;
