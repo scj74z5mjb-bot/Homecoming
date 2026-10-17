@@ -23,8 +23,8 @@ Pedido: la directora, por App, para la tanda de la v7.64 (plan C26 y P24). Dice:
 3. **Moneda, Datos de ejemplo y Archivos abren una hoja** con «‹ Atrás» arriba y «Atrás» abajo, igual que «Tu respaldo» en la v7.63 (spec 6m.13). Por dentro tienen lo mismo que tenían en «Más».
 4. **«Ver el recorrido otra vez»** arranca el recorrido, como el botón que tenía «Más».
 5. **«Contanos ›»** usa los textos de U4 (spec, Wilmer 6 oct). En la maqueta sale siempre y no abre nada; en la app va detrás de `BETA=true` (U4).
-7. **Las tres hojas nuevas llevan los colores de Ajustes** (spec 6l T4a): sus claves empiezan con `more-`, así `openSheet` les pone `set-sh` como a «Más».
 6. **«Tu respaldo ›»** sigue escondida en la beta (U1, `SW_RESPALDO=false`).
+7. **Las tres hojas nuevas llevan los colores de Ajustes** (spec 6l T4a): sus claves empiezan con `more-`, así `openSheet` les pone `set-sh` como a «Más».
 
 ## Dónde va la moneda: dos variantes
 - **Lo que eligió Wilmer en N (LENGUAJE 20 y 29):** todo lo de «Más» adentro de Ajustes, y a una hoja solo lo que pide interacción directa (escribir un valor, la clave del respaldo, confirmar un borrado). En la aj-2 de N, idioma, tema y moneda estaban en la página (N/NOTAS l.71). La variante `aj2pag` respeta eso para la moneda.
@@ -50,5 +50,5 @@ Pedido: la directora, por App, para la tanda de la v7.64 (plan C26 y P24). Dice:
   - con la versión anterior, la de claves `cur`, `demo` y `files`: 6 fallas, por las hojas sin `set-sh`;
   - con `ROMPER=1`, que ensancha filas y botones a 470 px: 12 fallas, en Ajustes, en «Datos de ejemplo» y en «Archivos».
 - «Moneda» no la hace fallar el sabotaje, porque los cinco botones no se salen. Esa hoja solo la cubre la medida de `set-sh`.
-- Alto de Ajustes a 440: la v7.63 mide 956 (cabe en una pantalla); aj-2 mide 971, es decir, baja 15 px.
+- Alto de Ajustes a 440 × 956: la v7.63 y `aj2` caben en una pantalla (la captura de página entera mide 956); `aj2pag` mide 1024, así que baja 68 px.
 - No comprobado en iPhone.
