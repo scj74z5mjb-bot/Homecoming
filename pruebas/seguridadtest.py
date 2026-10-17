@@ -28,7 +28,7 @@ try:
 
         def tel():
             ctx = b.new_context(viewport={'width': 390, 'height': 844}, locale='es-CR', timezone_id='America/Costa_Rica')
-            ctx.add_init_script(f"window.HC_API='{API}';" + HOOK)
+            ctx.add_init_script(f"window.HC_RESPALDO=true;window.HC_API='{API}';" + HOOK)  # v7.62 · U1: respaldo encendido
             pg = ctx.new_page()
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.goto(APP); pg.wait_for_timeout(300)

@@ -1,5 +1,9 @@
 # modelo_ind_mp.py · modelo independiente de v7.59 (6l S 8 / P2 b, P6 pago a medias, D1). Lo escribió el adversario de la revisión, desde el spec y sin leer el motor
 # (regla 12: una prueba que no escribió el mismo que hizo el trabajo). Se copió sin cambiar el modelo; solo se agregó cómo se llama y el assert del final.
+# 16 oct (spec 8e.5, H4), cambio hecho desde el spec por otro agente que no construyó el arreglo: en p6, el reparto del mes 1 (las filas de «Cuánto va a
+# cada deuda») cobra a cada deuda el mayor entre el interés de su saldo de inicio (la base F1, en céntimos) y el que ya anotaron sus pagos normales de este
+# mes (`anot` en sim()); vale también para lo que se cobra (el mínimo o lo que debe). Una deuda que arranca el reparto en ₡0 no lleva interés (precisión del
+# 16 oct). Sin pagos normales este mes no cambia nada (sim y d1 no lo usan). El piso de 8d.1 (deudas quitadas) no entra en p6.
 # Uso: python modelo_ind_mp.py MODO N SEMILLA    MODO = sim (simulate: meses, intereses, reparto del mes 1) | d1 (pago antes de armar el plan) | p6 (pago a medias). APP_HTML=ruta para otra versión.
 import asyncio,os,sys,json,random,math,collections
 from playwright.async_api import async_playwright
@@ -15,12 +19,14 @@ def rank(ds,method):
     k=lambda i:(1 if ds[i].get('onb') else 0)
     if method=='avalanche': return sorted(idx,key=lambda i:(k(i),-ds[i]['apr'],ds[i]['balance']))
     return sorted(idx,key=lambda i:(k(i),ds[i]['balance']))
-def sim(ds,budget,method):
+def sim(ds,budget,method,anot=None):
     ds=[dict(d) for d in ds]; alloc=[0]*len(ds); interest=0; payoff={}
     if sum(d['balance'] for d in ds)<=.005: return dict(ok=True,months=0,interest=0,alloc=alloc,payoff=payoff)
     for m in range(1,1201):
         for d in ds:
-            it=c2(max(d['balance'],0)*d['apr']/1200); d['balance']=c2(d['balance']+it); interest=c2(interest+it)
+            it=c2(max(d['balance'],0)*d['apr']/1200)
+            if m==1 and anot and d['id'] in anot and d['balance']>.005: it=max(it,c2(anot[d['id']]))  # 8e.5 (H4): el mayor entre el de la base y el ya anotado este mes; en ₡0 no lleva interés (precisión del 16 oct)
+            d['balance']=c2(d['balance']+it); interest=c2(interest+it)
         pot=c2(budget)
         for i,d in enumerate(ds):
             if d['balance']>.005 and d['ins']>0:
@@ -131,7 +137,8 @@ async def main():
                         today_ds[i]['balance']=c2(max(0,today_ds[i]['balance']-8000))
                 # modelo: saldos de inicio = hoy + capital de regulares este mes (los de septiembre ya estan en 'ds' como saldo de inicio?). ds = inicio de mes; el pago de sep ya bajo ds -> ds es inicio, today incluye sep: ajuste
                 start=[dict(d,balance=c2(today_ds[i]['balance']+sum(max(0,p['total']-p['interest']-p['ins']) for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date'].startswith(ym)))) for i,d in enumerate(ds)]
-                ref=sim(start,budget,method); share=split(ref['alloc'])
+                anot={d['id']:sum(p['interest'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date'].startswith(ym)) for d in ds}  # 8e.5: interés ya anotado en sus pagos normales de este mes
+                ref=sim(start,budget,method,anot); share=split(ref['alloc'])
                 for i,d in enumerate(ds):
                     T=sum(p['total'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date'].startswith(ym))
                     d['_need']=max(0,share[i]-T); d['_T']=T

@@ -15,7 +15,7 @@ async def main():
     b=await p.chromium.launch(executable_path=CHROME)
     async def nueva(W=390,H=844,clock='2026-09-30T10:00:00-06:00'):
       ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale='es-CR'); errs=[]
-      await ctx.add_init_script(f"window.HC_API='http://127.0.0.1:{PORT}'")
+      await ctx.add_init_script(f"window.HC_RESPALDO=true;window.HC_API='http://127.0.0.1:{PORT}'")  # v7.62 · U1: respaldo encendido
       pg=await ctx.new_page(); await pg.clock.install(time=clock)
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs

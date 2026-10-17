@@ -33,6 +33,7 @@ async def main():
     for nom,(w,h) in IPHONES.items():
       for tema in ('light','dark'):
         ctx=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=3,is_mobile=True,has_touch=True,user_agent=UA,locale='es-CR',color_scheme=tema)
+        await ctx.add_init_script("window.HC_RESPALDO=true")  # v7.62 · U1: mide también la hoja «Tu respaldo», que en la beta está apagada
         pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP);await pg.wait_for_timeout(300)
         await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render()"%('dark' if tema=='dark' else 'light'))

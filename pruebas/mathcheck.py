@@ -350,7 +350,7 @@ async def main():
     fq_n=0; fq_bad=0; fq_ex=[]; fq_kinds={'medias':0,'demas':0,'cero_este_mes':0,'extra':0,'mes_pasado':0}; Y,Mo=map(int,ym.split('-'))
     for j,((hoy,pays,bud,met),(aok,m,sh)) in enumerate(zip(fq,resfq)):
         if not aok: continue                                    # sin plan los pasos no dicen fecha
-        r=FQ.terminas([fq_ref_debt(d) for d in hoy],[FQ.pago_normal(p['debt'],p['date'],p['total'],p['interest'],p['ins'],p['extra']) for p in pays],f'{ym}-15',bud,met)
+        r=FQ.terminas([fq_ref_debt(d) for d in hoy],[FQ.pago_normal(p['debt'],p['date'],p['total'],p['interest'],p['ins'],p['extra']) for p in pays],f'{ym}-15',bud,met,h4=True,h8=True)   # 16 oct: 8e.5 (H4) y 8e.9 (H8, el orden del mes 1 con los saldos con que empezó el mes), las reglas que rigen hoy
         k=Mo-1+m-1+sh; got=(f"{Y+k//12}-{k%12+1:02d}",m)
         want=(r['fin'],r['N']) if r['ok'] else (None,None); fq_n+=1
         for kd in fqk[j]:

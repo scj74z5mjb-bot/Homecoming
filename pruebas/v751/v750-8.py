@@ -40,7 +40,7 @@ async def main(R):
     errs=[]; http=[]   # «Failed to load resource» es el navegador avisando de un 4xx del servidor (como en synctest); cada 4xx queda en http_4xx
     async def tel():
       ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='es-CR',timezone_id='America/Costa_Rica')
-      await ctx.add_init_script(f"window.HC_API='{API}'")
+      await ctx.add_init_script(f"window.HC_RESPALDO=true;window.HC_API='{API}'")  # v7.62 · U1: respaldo encendido
       pg=await ctx.new_page(); await pg.clock.install(time=RELOJ)
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'Failed to load resource' not in m.text else None)
       pg.on('response',lambda r:http.append(f"{r.request.method} {r.url.replace(API+'/api/sync','')[:3]}… {r.status}") if r.status>=400 else None)

@@ -40,7 +40,7 @@ async def tel(b,api,seed):
   ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR',timezone_id='America/Costa_Rica')
   # Math.random con semilla: ids repetibles y distintos en cada teléfono
   prng="(()=>{let s=%d>>>0;Math.random=function(){s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};})();"%seed
-  await ctx.add_init_script(f"window.HC_API='{api}';"+prng+FZ)
+  await ctx.add_init_script(f"window.HC_RESPALDO=true;window.HC_API='{api}';"+prng+FZ)  # v7.62 · U1: respaldo encendido
   pg=await ctx.new_page(); errs=ERRS
   pg.on('pageerror',lambda e:errs.append('pageerror: '+str(e)))
   pg.on('console',lambda m:errs.append(m.text) if m.type=='error' and not any(x in m.text for x in IGNORAR) else None)
