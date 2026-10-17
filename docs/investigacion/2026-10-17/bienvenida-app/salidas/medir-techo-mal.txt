@@ -66,6 +66,6 @@
 667x375 light quieta BIEN {"f": 0.5694, "espera": [0.5694, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": ["bz-g-bajo:yig-posado-5.png"], "vuelo": []}
 667x375 dark mueve BIEN {"f": 0.6085, "espera": [0.6085, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": [], "vuelo": []}
 667x375 dark quieta BIEN {"f": 0.5694, "espera": [0.5694, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": [], "vuelo": []}
-carga lenta 440x956 dark BIEN [{'cuadro': 0.662193, 'luces': 0}] {'cuadro': 1, 'luces': 1}
+carga lenta 440x956 dark BIEN [{'cuadro': 0.717626, 'luces': 0}] {'cuadro': 1, 'luces': 1}
 fallas: 4
 salida 1

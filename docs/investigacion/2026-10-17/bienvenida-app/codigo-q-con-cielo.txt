@@ -1,4 +1,4 @@
-# El código de la bienvenida con la calle, sacado de la Q con cielo (la Q publicable 593c911a con cielo_q.py: 39ef9bb4 con la línea WEBP, 5689d1f6 sin ella).
+# El código de la bienvenida con la calle, sacado de la Q con cielo (la Q publicable 593c911a con cielo_q.py: 549d8ee1 con la línea WEBP, 61d71821 sin ella).
 # Lo arma extraer_codigo.py. Números de línea contados SIN la línea const WEBP=. Es para leer y portar a la app; no se ejecuta suelto.
 # Lo nuevo de la v7.72 está marcado «v7.72» (cielo_q.py); el resto es la Q de Diseño (14 y 15 oct).
 # No se portan: .bz-brillo, .bz-ventanas, bzCalor ni la parte de .bz-brillo de reducir movimiento (eran las luces y estrellas que pintaba el código; ya no hay imágenes con esas clases).
@@ -112,7 +112,7 @@ function bzPon(v,html,viejo){const s0=viejo&&viejo.parentNode;
    (cabecera y, en la publicable, la barra de la maqueta: se mide dónde empieza la bienvenida) − el alto real del texto (con su relleno); entre 180 y 480 px. Si ni con 180 cabe el texto, la calle hace scroll
    por dentro (bz-apretado) y «Empezar» se queda pegado abajo de la caja (position:sticky) hasta que llega a su sitio, arriba de «Ver con datos de ejemplo». La cámara sigue con la proporción del arte
    (ancho = alto × 1400/1045 = alto × 1,3397): mide lo que la escena o, si la escena es más baja que el ancho de la pantalla × 1045/1400, ese alto (para cubrir la pantalla de lado a lado), pegada abajo (se recorta el cielo). */
-const BZU={c:0.0829,t:0.3607,a:2}; /* v7.72: umbrales del cielo (yigüirros del cable) y del techo, de piezas-app.json, con 1 % de margen; a: bz-arriba puesto o no */
+const BZU={c:0.0829,t:0.3607,a:2}; /* v7.72: umbrales del cielo (yigüirros del cable) y del techo, de piezas-app.json, con 1 % de margen; a: bz-arriba puesto o no (2: también cuando así sale el yigüirro del techo en vez del del antepecho) */
 let bzOyen=false;
 function bzMide(){const s=document.querySelector('#view .onb-barrio');if(!s)return;const c=s.querySelector('.bz-calle'),tx=s.querySelector('.bz-texto');if(!c||!tx)return;
   const vv=window.visualViewport,H=vv?vv.height:innerHeight,arriba=s.getBoundingClientRect().top+(window.scrollY||0),disp=Math.max(0,H-arriba),cs=getComputedStyle(c),
@@ -121,7 +121,7 @@ function bzMide(){const s=document.querySelector('#view .onb-barrio');if(!s)retu
   s.classList.toggle('bz-apretado',disp-E<texto-.5);
   const kb=C*1400/1045-vis<40;s.classList.toggle('bz-kb',kb);s.style.setProperty('--bz-kbx',(vis-1.1*C*1400/1045)+'px'); /* Q · 17 · Ken Burns donde no hay para dónde deslizarse */
   /* v7.72 · «Cielo si cabe». f: lo de arriba de la escena que no se ve; fb: hasta dónde se ve abajo. Con el acercamiento de 7A (origen abajo) se pierde arriba;
-     con bz-arriba (origen arriba, solo si así el cielo cabe) se pierde abajo, en la calle que se funde. */
+     con bz-arriba (origen arriba, solo si así el cielo cabe, o con a:2 si así sale un grupo mejor: cielo antes que techo, techo antes que antepecho) se pierde abajo, en la calle que se funde. */
   const zoom=kb&&!matchMedia('(prefers-reduced-motion:reduce)').matches,bzG=x=>x<=BZU.c?0:x<=BZU.t?1:2,cieloArriba=!!BZU.a&&zoom&&bzG((C-E)/(1.1*C))<bzG(1-E/(1.1*C)),f=Math.max(0,zoom?(cieloArriba?(C-E)/(1.1*C):1-E/(1.1*C)):(C-E)/C),fb=cieloArriba?1/1.1:1;
   s.classList.toggle('bz-arriba',cieloArriba);s.style.setProperty('--bz-f',f.toFixed(4));
   s.classList.toggle('bz-cielo',f<=BZU.c);s.classList.toggle('bz-techo',f>BZU.c&&f<=BZU.t);s.classList.toggle('bz-antepecho',f>BZU.c&&f>BZU.t);
