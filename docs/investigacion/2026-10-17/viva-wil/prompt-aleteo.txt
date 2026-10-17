@@ -1,0 +1,14 @@
+Image 1 is our street illustration by day; Image 2 is the same street at night. Image 3 is an animation sheet of our yiguirro (clay-coloured thrush, Turdus grayi) in flight. Draw in exactly the same hand and style as Image 3 and Image 1: the same dark navy ink outline (#252B3A) of the same line weight, flat fills, a little hand-drawn feather texture, no gradients, no airbrush, no 3D shading. Same bird, same colours as Image 3: plain warm olive-brown back, wings and tail; clay-beige breast fading to cream under the tail; dull ochre-yellow bill; dark round eye with a thin ochre eye-ring; legs tucked up under the belly; rusty-buff wing undersides.
+
+Make a smooth wingbeat cycle of eight frames for a looping animation, like an animator's flapping cycle traced from slow-motion video of a real thrush. Every frame shows the bird in side view flying to the right. The body, head, bill, eye, tail and tucked legs are identical in every frame: same size, same angle (body level, bill pointing right), same position inside its cell. Only the wings move. The near wing is in front of the body; the far wing shows just behind it, a little smaller and slightly darker.
+Frame 1: top of the stroke, both wings raised high above the back, primaries spread wide like fingers.
+Frame 2: early downstroke, wings sweeping down and slightly forward, fully spread and broad, about 45 degrees above the body.
+Frame 3: mid downstroke, wings straight out level with the body, at their largest, every feather spread.
+Frame 4: end of downstroke, wings swept down below the belly, tips curling forward and under.
+Frame 5: start of upstroke, wings bending at the wrist and folding in close to the body, small and narrow.
+Frame 6: mid upstroke, wrists lifted to the level of the back, the hand of the wing trailing back and folded, feathers closed.
+Frame 7: late upstroke, wrists raised above the back, the hand of the wing flicking up and starting to open.
+Frame 8: wings folded tight against the body for a short bounding pause between bursts of flaps: a smooth streamlined bird with no wing sticking out.
+Wings are broad and open on the downstroke and narrow and folded on the upstroke.
+
+Layout: a grid of four columns and two rows, frames 1 to 4 in the top row from left to right and frames 5 to 8 in the bottom row from left to right. Each frame sits in its own equal cell with wide empty space around it so no frame touches another and none is cropped, and the bird's body is in the same place in every cell. Solid flat pure green #00FF00 background everywhere. No numbers, no labels, no text, no cell borders, no shadows.
