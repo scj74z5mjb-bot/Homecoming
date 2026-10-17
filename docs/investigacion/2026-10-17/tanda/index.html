@@ -1,0 +1,265 @@
+<meta charset="utf-8">
+<title>Tanda única de Homecoming</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Una columna de preguntas, cada una con su foto y sus letras; abajo, una barra fija con «Copiar mis respuestas». Colores de la interfaz de Homecoming. */
+:root{
+  --bg:#F6F1E7; --card:#FBF8F1; --text:#252B3A; --muted:#53596A; --hair:#D3CEC4;
+  --accent:#304DB5; --accent-soft:#DBE5F1; --apricot:#F1B38C; --on-apricot:#252B3A; --on-cta:#F6F1E7;
+  --shot:#E9E3D6;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --ui:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#202532; --card:#272E3D; --text:#F6F1E7; --muted:#CFD2DC; --hair:#424C60;
+  --accent:#B5C6FF; --accent-soft:#343F60; --apricot:#F1B38C; --on-apricot:#252B3A; --on-cta:#202B52; --shot:#1A1F2A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#202532; --card:#272E3D; --text:#F6F1E7; --muted:#CFD2DC; --hair:#424C60;
+  --accent:#B5C6FF; --accent-soft:#343F60; --apricot:#F1B38C; --on-apricot:#252B3A; --on-cta:#202B52; --shot:#1A1F2A; color-scheme:dark}
+body.lb-on{overflow:hidden}
+body{background:var(--bg);color:var(--text);font:16px/1.5 var(--ui);-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 260px}
+header h1{font:700 2rem/1.15 var(--serif);margin:0 0 10px;text-wrap:balance}
+header p{margin:0 0 8px;max-width:62ch}
+.meta{color:var(--muted);font-size:.875rem}
+.rule{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin:16px 0 8px;font-size:.9375rem}
+.rule b{white-space:nowrap}
+h2{font:700 1.35rem/1.2 var(--serif);margin:36px 0 4px}
+h2+p{margin:0 0 14px;color:var(--muted);font-size:.9375rem}
+.qs{display:grid;gap:18px}
+.q{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:16px;display:grid;gap:12px;min-width:0}
+.q-top{display:flex;gap:12px;align-items:baseline}
+.q-n{font:700 1rem/1 var(--serif);color:var(--accent);min-width:2.2em;font-variant-numeric:tabular-nums}
+.q h3{margin:0;font:650 1.0625rem/1.35 var(--ui);text-wrap:balance}
+.ctx{margin:0;color:var(--muted);font-size:.9375rem;max-width:65ch}
+.shots{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:10px;background:var(--shot)}
+figcaption{font-size:.8125rem;color:var(--muted);margin-top:4px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:1px solid var(--hair);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px;box-sizing:border-box}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.let{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:1.5px solid var(--accent);color:var(--accent);font-variant-numeric:tabular-nums}
+.opt-t{min-width:0}
+.opt-t b{display:block;font-weight:650}
+.opt-t>span{display:block;font-size:.9375rem;color:var(--muted)}
+.rec{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--apricot);color:var(--on-apricot);border-radius:6px;padding:1px 6px;vertical-align:1px}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:checked) .let{background:var(--accent);color:var(--on-cta)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.know{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:65ch}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--hair);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar-in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar output{flex:1 1 100%;min-width:0;font-variant-numeric:tabular-nums;font-size:.875rem;overflow-wrap:anywhere}
+.bar .btn{flex:1 1 0;padding:0 10px;font-size:.9375rem}
+.btn{min-height:44px;border-radius:12px;padding:0 16px;font:650 1rem/1 var(--ui);cursor:pointer;border:1.5px solid var(--accent)}
+.btn-p{background:var(--accent);color:var(--on-cta)}
+.btn-s{background:transparent;color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#copiado{display:block;width:100%;font-size:.875rem;color:var(--muted)}
+textarea#txt{width:100%;box-sizing:border-box;font:15px/1.4 var(--ui);border:1px solid var(--hair);border-radius:10px;padding:8px;background:var(--bg);color:var(--text)}
+figure img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:40;overscroll-behavior:contain;background:color-mix(in srgb,var(--bg) 94%,transparent);overflow:auto;padding:calc(56px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
+.lb img{display:block;max-width:none;width:min(780px,180vw);}
+.lb img.alta{width:min(100%,780px);}
+.lb img{height:auto;margin:0 auto;border-radius:8px}
+.lb button{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+.tip{font-size:.8125rem;color:var(--muted);margin:2px 0 0}
+@media (prefers-reduced-motion:no-preference){.opt{transition:background-color .15s,border-color .15s}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Tanda única</h1>
+  <p>Son las decisiones que faltan del arte de la bienvenida y las que App tiene abiertas para la beta, juntas. Cada una trae su foto y una recomendada. Tocá una letra en cada pregunta y al final «Copiar mis respuestas». Pegalo en el hilo de Diseño. Tocá una foto para verla en grande.</p>
+  <p class="meta">Armada el 17 oct por Diseño y App: 17 preguntas. Si querés lo recomendado en todo, escribí «todo lo recomendado».</p>
+  <div class="rule"><b>Tu regla:</b><span>si una pregunta pasa 24 horas sin respuesta, va la recomendada y se te avisa (14 oct, 6:21 p. m.). La 1 es la excepción: el arte entra a la beta solo si lo aprobás antes del 23 oct, así que sin tu respuesta la beta abre con la casa de hoy.</span></div>
+</header>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto en grande"><button class="btn btn-p" id="lbx" type="button">Cerrar</button><img id="lbi" alt=""></div>
+<section aria-labelledby="h-arte">
+  <h2 id="h-arte">El arte de la bienvenida</h2>
+  <p>Diseño. La calle que hicimos con Weave el 14 oct. Nada de esto está en la app todavía.</p>
+  <div class="qs" id="q-arte"></div>
+</section>
+
+<section aria-labelledby="h-pantallas">
+  <h2 id="h-pantallas">La ventana y las cajitas</h2>
+  <p>Diseño.</p>
+  <div class="qs" id="q-app"></div>
+</section>
+
+<section aria-labelledby="h-app">
+  <h2 id="h-app">Lo que trae App</h2>
+  <p>App. Las fotos del PRO (12 y 13) son maquetas: el PRO todavía no está en la app. Las demás son de la v7.62, con una copia de prueba cambiada para mostrar la otra opción.</p>
+  <div class="qs" id="q-app2"></div>
+</section>
+
+<section aria-labelledby="h-saber">
+  <h2 id="h-saber">Para que sepás (no hay que elegir)</h2>
+  <ul class="know" id="saber"></ul>
+</section>
+</div>
+
+<div class="bar" role="region" aria-label="Tus respuestas">
+  <div class="bar-in">
+    <output id="out" aria-live="polite">Todavía no elegiste ninguna.</output>
+    <button class="btn btn-s" id="rec" type="button">Poner las recomendadas</button>
+    <button class="btn btn-p" id="copy" type="button">Copiar mis respuestas</button>
+    <span id="copiado" hidden></span>
+    <textarea id="txt" rows="2" readonly hidden aria-label="Tus respuestas para copiar"></textarea>
+  </div>
+</div>
+
+<script>
+const ARTE = [
+ {n:'1', t:'¿La bienvenida de la beta abre con la calle?',
+  c:'El 14 oct la dejaste «bello bello», pero como prueba. Desde el 15 oct el arte lo hace Diseño con Weave (tu mensaje de las 8:23 a. m.). Propongo que esta imagen sea la final: mide 2400 px de ancho y la pantalla usa 1400. Si querés otra a más resolución, es una corrida más, con tarjeta. Si entra, App la construye en una versión más (la v7.72). Lo escrito por Tablero el 14 oct daba unos 3 días de margen al 30 (1 o 2 con el PRO); la cuenta que te pasó la directora el 16 oct daba 0 a 1 (esa no está escrita en git). Si nos atrasamos, esta versión es la primera que sale.',
+  img:[['img/escena-dia.jpg','De día'],['img/escena-noche.jpg','De noche (sin las luces nuevas)']],
+  o:[['A','Sí, con la calle','Lleva lo que elijás en 2 a 8.',1],
+     ['B','No, después de la beta','La beta abre con la casa de hoy, que ya se mueve.']]},
+ {n:'2', t:'¿Cómo se ve la noche?',
+  c:'Izquierda: la noche de antes. Derecha: las luces más fuertes que pediste el 15 oct, dibujadas por Weave. En la derecha los halos salieron difuminados (se pidieron planos) y los barrotes pasaron de casi negros a café rojizo.',
+  img:[['img/luces-entera.jpg','Antes (izquierda) y con luces (derecha)'],['img/luces-zoom.jpg','De cerca: puerta y ventanas']],
+  o:[['A','Luces que se encienden','Al entrar, la noche de antes pasa a la de luces, solo en ventanas y puerta. El código no pinta nada. Sin probar todavía.',1],
+     ['B','Luces del dibujo, quietas','La derecha tal cual, sin animación de luces.'],
+     ['C','Como la maqueta del barrio','La noche de antes y el brillo lo pinta el código. Rompe la regla 8 (el código no dibuja).']]},
+ {n:'3', t:'¿El porche queda con dos columnas y sin mecedora?',
+  c:'Weave redibujó el porche con dos columnas y sin la mecedora; no estaba en tu lista de cambios. La casa de hoy (abajo) tiene una mecedora que se mece.',
+  img:[['img/porche-dia.jpg','El porche de la calle'],['img/casa-hoy-mecedora.jpg','La casa de hoy, con su mecedora a la derecha']],
+  o:[['A','Así, con dos columnas','No hay mecedora en la calle.',1],
+     ['B','Pedir la mecedora','Una corrida de Weave (5 créditos), con su tarjeta.']]},
+ {n:'4', t:'¿Se queda el verde de las plantas?',
+  c:'El 14 oct pediste «la vegetación de la derecha verde». La paleta del arte no tiene verde, así que sería una excepción escrita.',
+  img:[['img/verde-dia.jpg','Lengua de suegra y arbustos']],
+  o:[['A','Sí, verde solo en las plantas','Se anota como excepción, solo para la bienvenida.',1],
+     ['B','No, en índigo y celeste','Como el resto del arte. Una corrida de Weave (5 créditos), con su tarjeta.']]},
+ {n:'5', t:'¿Qué perro va?',
+  c:'El 10 oct elegiste «más poses» para el zaguate y el pájaro (más natural, más arte). El de las gradas ya está recortado y respira. Un zaguate que cruce la calle necesita poses caminando, que nunca se han pedido: la prueba del 14 oct (abajo) pidió dos poses echadas y salió con un dibujo más realista que la calle.',
+  img:[['img/perro-dia.jpg','El zaguate en las gradas'],['img/zaguate-prueba.jpg','Prueba del zaguate solo (14 oct): dos poses echadas']],
+  o:[['A','El de las gradas','Ya hecho. Respira, de día y de noche. Cambia tu «más poses» del 10 oct: las poses quedan para después de la beta.',1],
+     ['B','Uno que cruza la calle','Al menos 4 corridas de Weave, con tarjeta cada una, y sin ninguna prueba de que camine bien. Sale el de las gradas. Con el 23 oct encima, no llega seguro.']]},
+ {n:'5b', t:'¿La calle de la beta va sin nubes, pájaros ni nada que cruce?',
+  c:'El 10 oct elegiste piezas que se mueven: yigüirro, nube, bici del panadero, cortina y luz de ventana. En la calle hoy se mueven solo la cámara, el perro y, de noche, las luces y estrellas. Cada pieza nueva es una corrida de Weave con su tarjeta, más el trabajo de moverla.',
+  img:[['img/escena-dia.jpg','La calle de hoy: sin nubes ni pájaros']],
+  o:[['A','Sin piezas en la beta','Las piezas quedan para después de la beta.',1],
+     ['B','Nubes y pájaros','Unas 2 a 4 corridas de Weave, con tarjeta cada una, antes del 23 oct.']]},
+ {n:'6', t:'¿La cámara se acerca un poco y se desliza de lado?',
+  c:'En los teléfonos que medimos (320 a 390 px) la calle cabe casi entera y no hay para dónde deslizarla. Por eso hoy la Q la acerca un 10 % y la desliza de lado, despacio: 20 s de ida y 20 de vuelta. En el iPhone SE la escena mide 180 px de alto y los techos se cortan igual; acercarla corta un poco más.',
+  img:[['img/q6-A-12s.jpg','A: iPhone SE, acercada y a medio deslizar (12 s)'],['img/q6-B-quieta.jpg','B: iPhone SE, quieta y sin acercar']],
+  o:[['A','Sí, acercada y deslizándose','Vos pediste «toda la animación pasando». Corta un poco más los techos.',1],
+     ['B','No, la calle quieta','Se mueven solo el perro y, de noche, las luces.']]},
+ {n:'6b', t:'¿El título entra sin desenfoque?',
+  c:'La Q copiaba tu video de referencia con un título que pasaba de borroso a nítido. En los cuadros del video se ve sobre todo un fundido que barre de izquierda a derecha. El desenfoque tumbó el motor de Safari (WebKit) en la computadora en 10 de 30 aperturas; sin él, en 0 de 30. No está probado en un iPhone.',
+  img:[['img/titulo-borroso-ref.jpg','Tu video: el título aparece barriendo de izquierda a derecha']],
+  o:[['A','Sin desenfoque','El título entra con un fundido simple, como el resto del texto. Seguro.',1],
+     ['B','Probar el desenfoque en tu iPhone','Te paso un enlace de prueba. Si falla una vez, se queda sin desenfoque.']]}
+];
+const APP = [
+ {n:'7', t:'¿Qué ventana con luna va en la tarjeta de pago de noche?',
+  c:'La de la izquierda es la de ChatGPT que aprobaste el 13 oct («Listo está preciosa»). La de la derecha la hizo Weave el 15 oct: luna llena 23 % más grande que el sol de la ventana de día, y más estrellas.',
+  img:[['img/ventana-dos.jpg','ChatGPT (izquierda) y Weave (derecha), sobre el fondo de noche']],
+  o:[['A','La de ChatGPT','La que ya aprobaste.',1],
+     ['B','La de Weave','Luna llena, más grande.']]},
+ {n:'8', t:'Cajitas dentro de una tarjeta: ¿de qué color?',
+  c:'Pasa con las dos cajitas de la quincena del PRO, dentro de «Tu mes». La regla de las cajitas dice «blancas en las pestañas», pero dentro de una tarjeta blanca casi no se ven.',
+  img:[['img/p16-papel-dia.jpg','A: color papel con borde (como la Q)'],['img/p16-blancas-dia.jpg','B: blancas'],['img/p16-papel-noche.jpg','A de noche'],['img/p16-blancas-noche.jpg','B de noche']],
+  o:[['A','Papel con borde','Se ven como cajitas. Igual que las del ahorro dentro de su tarjeta.',1],
+     ['B','Blancas','Sin fondo ni borde propios y con más relleno; casi no se ven.']]}
+];
+const APP2 = [
+ {n:'9', t:'¿«sep.» o «sept.»?',
+  c:'El mes corto sale en «Terminás» del paso 5 de «Armá tu plan». Tu nota decía «sept y septiembre». A 320 px, en Chromium, «sept. 2027» cabe en un renglón con 16 px de aire en el peor caso. El nombre largo sigue «septiembre».',
+  img:[['img/n1-A.jpg','A: «sep. 2027»'],['img/n1-B.jpg','B: «sept. 2027»']],
+  o:[['A','«sep. 2027»','Como hoy.'],
+     ['B','«sept. 2027»','Cambia una palabra en español. El inglés sigue «Sep».',1]]},
+ {n:'10', t:'PRO: con gastos anotados, ¿cuándo sale «Pasá {x} de la otra quincena»?',
+  c:'Ejemplo: el 10 anotaste ₡450,000 de Gustitos. La cajita dice que quedan ₡50,000 y el plan pide pasar ₡100,000 de ahí.',
+  img:[['img/n2-A.jpg','A: no sale la frase'],['img/n2-B.jpg','B: sale y contradice la cajita']],
+  o:[['A','Solo si de verdad alcanza','Hasta el 15 cuenta lo anotado. Nunca contradice la cajita. Desde el 16 usa el plan: ahí todavía puede pedir plata que ya gastaste, y si los gastos hunden más una segunda quincena que ya era negativa, no hay aviso fuera de la cajita.',1],
+     ['B','Siempre con el plan','La frase puede decir lo contrario que la cajita de al lado.']]},
+ {n:'11', t:'PRO: las cajitas y «Te queda hoy» no siempre suman lo mismo. ¿Qué hacemos?',
+  c:'La cajita cuenta desde el 1 o desde el 16; «Te queda hoy», desde tu día de pago. En el ejemplo suman ₡635,000 contra ₡615,000: faltan los Gustitos del 2 oct. En la foto, «Te queda hoy» va arriba solo para comparar: en la app es una fila de la hoja de «Por semana», y el número grande de Tu plata sigue siendo lo que te queda del mes.',
+  img:[['img/n3-A.jpg','A: la hoja dice «desde el 16»'],['img/n3-B.jpg','B: un caso donde B sí cambia el número']],
+  o:[['A','Dejarlo y decir desde cuándo','La hoja dice «desde el 1» o «desde el 16». Dos frases nuevas, ninguna cuenta nueva.',1],
+     ['B','Una cuenta más','En la segunda quincena, lo básico se compara con todo el mes. Calza más veces, pero es otra cuenta y un rótulo nuevo sin decidir.']]},
+ {n:'12', t:'Recorrido de Deudas con ₡0 de más: ¿sale el paso «A cuál le toca primero»?',
+  c:'Si pagás solo los mínimos, ese paso ilumina solo «Terminás todo en unos 36 meses.», que no dice a cuál le toca.',
+  img:[['img/n4-A.jpg','A: el recorrido queda en un paso'],['img/n4-B.jpg','B: como hoy']],
+  o:[['A','No sale','El recorrido queda en un paso, como ya pasa con solo compras a cuotas.',1],
+     ['B','Dejarlo como está','Sale e ilumina una frase que no habla de eso.']]},
+ {n:'13', t:'¿Quitamos el aire debajo de «Tu plan» y del tarrito cuando no hay recorrido?',
+  c:'Son 20 px que el marco del recorrido necesita, pero están siempre. Sin ellos, en Deudas «Pagás…» y «Lo de más va a…» quedan pegados, y en Progreso el número sube 14 px.',
+  img:[['img/n5-A-deudas.jpg','A: Deudas sin el aire'],['img/n5-B-deudas.jpg','B: Deudas como hoy'],['img/n5-A-progreso.jpg','A: Progreso sin el aire'],['img/n5-B-progreso.jpg','B: Progreso como hoy']],
+  o:[['A','Quitarlo','Pide código, y el marco puede saltar al encenderse.'],
+     ['B','Dejarlo','La pantalla se lee más suelta. No hay que tocar nada.',1]]},
+ {n:'14', t:'El recorrido dice «…y el mes en que terminás», pero la tarjeta ya no muestra el mes. ¿Cambiamos el texto?',
+  c:'Es el paso 1 del recorrido de Deudas. La tarjeta de Tu plan dice «Terminás todo en unos N meses», sin el mes.',
+  img:[['img/n6-A.jpg','A: texto nuevo'],['img/n6-B.jpg','B: como hoy']],
+  o:[['A','«Cuánto pagás al mes, si seguís así.»','Texto nuevo, en español y en inglés.',1],
+     ['B','Dejarlo','Promete un mes que la tarjeta no muestra.']]},
+ {n:'15', t:'Deshacer sobre un «0» se come un cero: ¿lo arreglamos?',
+  c:'Escribís «500», dejás el campo en «0» y tocás Deshacer: queda «50». Comprobado en Chromium, no en iPhone. No se ve en una foto.',
+  img:[],
+  o:[['A','Arreglarlo','Sin cambio visible ni texto nuevo.',1],
+     ['B','Dejarlo','Sigue pasando.']]}
+];
+const SABER = [
+ 'El texto del spec de la bienvenida te llega aparte, para tu visto bueno, antes de que App la construya.',
+ 'A 320 × 568, «Empezar» tapa la promesa de abajo. Se arregla al construir; no cambia nada que hayás aprobado.',
+ 'Las capturas de pantalla salen de Chromium; las de la calle, el perro y la ventana son los dibujos de Weave y ChatGPT. Nada está comprobado en un iPhone real ni en el visor de claude.ai.'
+];
+const KEY = 'tanda-unica-17oct';
+let sel = {};
+try { sel = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { sel = {}; }
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function card(q){
+  const imgs = q.img.map(([s,c]) => `<figure><img src="${s}" alt="${esc(c)}" loading="lazy" tabindex="0"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+  const opts = q.o.map(([l,t,c,r]) => `<label class="opt"><input type="radio" name="q${q.n}" id="q${q.n}${l}" value="${l}"${sel[q.n]===l?' checked':''}><span class="let" aria-hidden="true">${l}</span><span class="opt-t"><b>${esc(t)}${r?'<span class="rec">recomendada</span>':''}</b><span>${esc(c)}</span></span></label>`).join('');
+  return `<article class="q" id="p${q.n}"><div class="q-top"><span class="q-n">${q.n}</span><h3 id="t${q.n}">${esc(q.t)}</h3></div><p class="ctx">${esc(q.c)}</p>${imgs ? `<div class="shots">${imgs}</div>` : ''}<fieldset aria-labelledby="t${q.n}"><legend>${esc(q.t)}</legend>${opts}</fieldset></article>`;
+}
+ARTE.concat(APP, APP2).forEach((q, i) => { q.n = String(i + 1); });
+document.getElementById('q-arte').innerHTML = ARTE.map(card).join('');
+document.getElementById('q-app').innerHTML = APP.map(card).join('');
+document.getElementById('q-app2').innerHTML = APP2.map(card).join('');
+document.getElementById('saber').innerHTML = SABER.map(s => `<li>${esc(s)}</li>`).join('');
+const ALL = ARTE.concat(APP, APP2);
+function texto(){
+  const hechas = ALL.filter(q => sel[q.n]).map(q => q.n + sel[q.n]);
+  const faltan = ALL.filter(q => !sel[q.n]).map(q => q.n);
+  return {hechas, faltan, linea: 'Tanda única: ' + (hechas.length ? hechas.join(' ') : '(ninguna)') + (faltan.length ? ' · faltan ' + faltan.join(', ') : '')};
+}
+function pinta(){
+  const t = texto();
+  document.getElementById('out').textContent = t.hechas.length ? t.linea : 'Todavía no elegiste ninguna.';
+  try { localStorage.setItem(KEY, JSON.stringify(sel)); } catch (e) {}
+}
+document.addEventListener('change', e => { const m = /^q(\d+)$/.exec(e.target.name || ''); if (m) { sel[m[1]] = e.target.value; pinta(); } });
+document.getElementById('rec').addEventListener('click', () => {
+  ALL.forEach(q => { const r = q.o.find(o => o[3]); if (r && !sel[q.n]) { sel[q.n] = r[0]; const i = document.getElementById('q'+q.n+r[0]); if (i) i.checked = true; } });
+  pinta();
+});
+document.getElementById('copy').addEventListener('click', () => {
+  const l = texto().linea, msg = document.getElementById('copiado'), ta = document.getElementById('txt');
+  const fallo = () => { ta.hidden = false; ta.value = l; ta.focus(); ta.select(); msg.hidden = false; msg.textContent = 'No se pudo copiar solo. Está seleccionado aquí abajo: copialo a mano.'; };
+  try {
+    navigator.clipboard.writeText(l).then(() => { msg.hidden = false; msg.textContent = 'Copiado. Pegalo en el hilo de Diseño.'; ta.hidden = true; }, fallo);
+  } catch (e) { fallo(); }
+});
+pinta();
+const lb = document.getElementById('lb'), lbi = document.getElementById('lbi');
+let lbFrom = null;
+document.addEventListener('click', e => {
+  const im = e.target.closest('figure img');
+  if (im) lbOpen(im);
+});
+function lbOpen(im){ lbFrom = im; lbi.classList.toggle('alta', im.naturalHeight > im.naturalWidth); lbi.src = im.getAttribute('src'); lbi.alt = im.alt; lb.hidden = false; document.body.classList.add('lb-on'); lb.scrollTop = 0; lb.scrollLeft = 0; document.getElementById('lbx').focus(); }
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('figure img')) { e.preventDefault(); lbOpen(e.target); } });
+function lbClose(){ lb.hidden = true; document.body.classList.remove('lb-on'); lbi.removeAttribute('src'); if (lbFrom) lbFrom.focus(); }
+document.getElementById('lbx').addEventListener('click', lbClose);
+lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') lbClose(); if (e.key === 'Tab') { e.preventDefault(); document.getElementById('lbx').focus(); } });
+</script>
