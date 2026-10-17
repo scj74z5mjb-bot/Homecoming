@@ -25,8 +25,8 @@ Un `ok_control_*` que falla quiere decir que la prueba no llegó a medir lo que 
 - **Hoy:** la v7.62 (`proto/v762`, 9d6ad5e), sin tocar.
 - **Copia:** la v7.62 con el cambio mínimo de los cuatro puntos, cinco líneas en total. Se hizo solo para ver pasar las pruebas: **no es la implementación**. Vivió en una carpeta temporal de la sesión y no se guardó.
 - **Mutación (mNN):** la copia con el punto NN hecho a medias o pasado de largo. Tampoco se guardó; cada tabla dice qué cambiaba.
-- Los cambios están en `_sondeo/cambiar.py`. Cada texto viejo aparece una sola vez.
-- Las salidas completas están en `_sondeo/corridas/`.
+- Los cambios de la copia eran textos que aparecían una sola vez (el guion no se guardó).
+- Las salidas completas de esas corridas tampoco se guardaron; las tablas de abajo copian lo que importa.
 
 Todas las corridas terminaron sin errores de consola.
 
