@@ -67,7 +67,7 @@ if os.environ.get('MONEDA') == 'pagina':
     R("${door('set-demo',t('set_demo_h'))}",
       "</div><div class=\"set-cur-pag\"><p class=\"set-cur-l\">${t('set_currency')}</p>" + chips + "</div><div class=\"doors set-rows\">${door('set-demo',t('set_demo_h'))}", 2)
     R("case 'currency':S.cur=b.dataset.c;save();shCur();render(true);break;",
-      "case 'currency':S.cur=b.dataset.c;save();if(sheetOpen())shCur();render(true);break;")
+      "case 'currency':S.cur=b.dataset.c;save();if(sheetOpen())(document.querySelector('#sheet .set-cur-pag')?shSettings:shCur)();render(true);break;")  # con Ajustes como hoja (Armá tu plan, bienvenida) se rearma esa hoja
     R('.set-danger{margin-top:18px}', '.set-danger{margin-top:18px}\n.set-cur-pag{padding:14px 0 12px}.set-cur-l{margin:0 0 8px;font-weight:600;color:var(--cta)}.set-cur-pag .hint{margin:8px 0 0}')
 open(p, 'w', encoding='utf-8').write(s)
 print('listo', len(s))

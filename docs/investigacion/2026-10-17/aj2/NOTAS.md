@@ -19,7 +19,7 @@ Pedido: la directora, por App, para la tanda de la v7.64 (plan C26 y P24). Dice:
    - Archivos ›
    - Ver el recorrido otra vez ›
    - Contanos › (con su bajada), de última, como pide U4.
-2. **«Borrar todo y empezar de cero»** va al final de la hoja «Archivos», en rojo, como estaba al final de «Más». Así «Contanos» queda de última en Ajustes (U4).
+2. **«Borrar todo y empezar de cero»** va al final de la hoja «Archivos», en rojo, como estaba al final de «Más». Así «Contanos» queda de última en Ajustes (U4). Queda debajo del «Atrás» de abajo, igual que en «Más» de la v7.63; si se prefiere «Atrás» al final (6m.13), es mover una línea.
 3. **Moneda, Datos de ejemplo y Archivos abren una hoja** con «‹ Atrás» arriba y «Atrás» abajo, igual que «Tu respaldo» en la v7.63 (spec 6m.13). Por dentro tienen lo mismo que tenían en «Más».
 4. **«Ver el recorrido otra vez»** arranca el recorrido, como el botón que tenía «Más».
 5. **«Contanos ›»** usa los textos de U4 (spec, Wilmer 6 oct). En la maqueta sale siempre y no abre nada; en la app va detrás de `BETA=true` (U4).
@@ -48,7 +48,7 @@ Pedido: la directora, por App, para la tanda de la v7.64 (plan C26 y P24). Dice:
 - `capturas.py` mide 14 vistas: Ajustes de hoy y de las dos variantes, y las hojas, de día y de noche. En todas, el ancho de la página es igual a la ventana (440), ningún botón queda fuera, la consola no da errores y las hojas nuevas llevan `set-sh`.
 - La prueba sale con 1 si algo de eso falla. La vi fallar de dos maneras:
   - con la versión anterior, la de claves `cur`, `demo` y `files`: 6 fallas, por las hojas sin `set-sh`;
-  - con `ROMPER=1`, que ensancha filas y botones a 470 px: 12 fallas, en Ajustes, en «Datos de ejemplo» y en «Archivos».
+  - con `ROMPER=1`, que ensancha filas y botones a 470 px: 12 fallas, en Ajustes (hoy y las dos variantes), en «Más» de hoy, en «Datos de ejemplo» y en «Archivos». En «Archivos» falla solo por «Borrar todo»: los botones anchos de esa hoja no se salen.
 - «Moneda» no la hace fallar el sabotaje, porque los cinco botones no se salen. Esa hoja solo la cubre la medida de `set-sh`.
 - Alto de Ajustes a 440 × 956: la v7.63 y `aj2` caben en una pantalla (la captura de página entera mide 956); `aj2pag` mide 1024, así que baja 68 px.
 - No comprobado en iPhone.
