@@ -38,7 +38,8 @@ for grande, clave in ((1, 'cielo'), (2, 'grandes')):
         'dia': {'nubes': nubes('dia'), 'pajaros': [en_cable('yig-cable2-4', 84 * grande, 1300, 0), en_cable('yig-cable3-2', 88 * grande, 760, 1)],
                 'vuelo': {'ancho': round(110 * grande * K, 1), 'y': round(330 * K, 1), 'sube': round(50 * K, 1), 'quieto': [0.43, round(430 * K, 1)]}},
         'noche': {'nubes': nubes('noche'), 'pajaros': [en_cable('yig-noche-6', 80 * grande, 1300, 0), en_cable('yig-noche-5', 84 * grande, 1450, 1)], 'vuelo': None}}
-V['q'] = {'recorte': [round(630 * K, 1), round(1792 * K, 1)],
+# Recorte desde 580 y no 630: la cámara amplía 1,1 y se come un 5 % de arriba; con 630 el yigüirro del techo perdía la cabeza.
+V['q'] = {'recorte': [round(580 * K, 1), round(1792 * K, 1)],
     'dia': {'nubes': [], 'pajaros': [de_pie('yig-posado-2', 70, 1210, 722), de_pie('yig-posado-5', 80, 1660, 1372)],
             'vuelo': {'ancho': round(150 * K, 1), 'y': round(950 * K, 1), 'sube': round(60 * K, 1)}},
     'noche': {'nubes': [], 'pajaros': [], 'vuelo': None}}

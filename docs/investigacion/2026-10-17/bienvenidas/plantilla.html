@@ -23,7 +23,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:system-ui,-
 .aparatos{display:grid;gap:18px;justify-items:center;width:100%}
 .aparato{display:grid;gap:6px;justify-items:center}
 .aparato figcaption{font-size:.8rem;color:var(--suave)}
-.marco{border-radius:28px;overflow:hidden;box-shadow:0 0 0 6px #10131c,0 6px 24px rgba(0,0,0,.25);background:#000}
+.marco{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 0 0 6px #10131c,0 6px 24px rgba(0,0,0,.25);background:#000}
 /* modo pantalla completa */
 body.completa .envoltura{padding:0}
 body.completa .aparato figcaption{display:none}
@@ -35,14 +35,15 @@ body.completa .panel.cerrado>*:not(.cabeza){display:none}
 body.completa #plegar{display:inline-block}
 
 /* la bienvenida (dentro de cada pantalla, en px de pantalla) */
-.pantalla{position:relative;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transform-origin:0 0}
+.pantalla{position:relative;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transform-origin:0 0}
 .pantalla.dia{background:var(--b-dia-fondo);color:#252B3A}
 .pantalla.noche{background:var(--b-noche-fondo);color:#EFE8DA}
 .cab{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-sizing:border-box}
 .dia .cab{background:var(--b-dia-cab)} .noche .cab{background:var(--b-noche-cab)}
-.logo{display:flex;align-items:center;gap:10px;font:700 24px/1 Georgia,"Times New Roman",serif;letter-spacing:-.5px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.65rem/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
 .logo i{width:26px;height:30px;position:relative;display:inline-block}
 .logo i::before{content:"";position:absolute;left:0;top:0;width:12px;height:30px;background:#304DB5;border-radius:3px}
+.noche .logo i::before{background:#B5C6FF}
 .logo i::after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:#F1B38C;border-radius:3px 3px 8px 3px}
 .cab .bts{display:flex;gap:8px}
 .cab .bt{height:42px;border-radius:12px;border:1px solid rgba(37,43,58,.35);display:flex;align-items:center;justify-content:center;padding:0 14px;font-size:16px;font-weight:600;color:#304DB5}
@@ -60,8 +61,9 @@ body.completa #plegar{display:inline-block}
 .isla{position:relative} .dia .isla{background:var(--b-dia-cab)} .noche .isla{background:var(--b-noche-cab)}
 .isla::after{content:"";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
 .isla.corta::after{display:none}
+.isla.muesca::after{bottom:auto;top:0;width:160px;height:30px;border-radius:0 0 18px 18px}
 .barra-inicio{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#252B3A;opacity:.85;z-index:5}
-.noche .barra-inicio{background:#EFE8DA}
+.barra-inicio.clara{background:#EFE8DA}
 body.completa .pantalla{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
 .ceja{font-size:13px;font-weight:700;letter-spacing:.12em;opacity:.7}
 .titulo{font:700 34px/1.08 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.5px}
@@ -111,7 +113,7 @@ body.completa .pantalla{padding-top:env(safe-area-inset-top,0px);box-sizing:bord
 <script>
 var V = __VARIANTES__;
 (function(){
-  var TAM = {se:[375,667,'iPhone SE',20,0], '14':[390,844,'iPhone 14',47,34], pm:[440,956,'iPhone 17 Pro Max',62,34]}; // ancho, alto, nombre, área segura de arriba y de abajo (puntos)
+  var TAM = {se:[375,667,'iPhone SE',20,0,''], '14':[390,844,'iPhone 14',47,34,' muesca'], pm:[440,956,'iPhone 17 Pro Max',62,34,'']}; // ancho, alto, nombre, área segura de arriba y de abajo (puntos)
   var CORTE = 800; // «Cielo si cabe»: corte de prueba; el de verdad lo pone App en el spec
   var est = {tam:'pm', ver:'sicabe', paj:'real', hora:'dia', mov:'si'};
   try{ var g = JSON.parse(localStorage.getItem('bienvenidas-17oct')||'null'); if(g) for(var k in g) if(k in est) est[k]=g[k]; }catch(e){}
@@ -125,8 +127,7 @@ var V = __VARIANTES__;
     if(clave==='q' && est.paj==='x2') conf = V.q2; // al doble sin cielo: el del techo baja al antepecho
     var modo = est.hora, m = conf[modo];
     var p = el('div','pantalla '+modo+(est.mov==='si'&&!reduce?' mueve':'')); p.style.width=w+'px'; p.style.height=h+'px';
-    if(seg && seg[0]) p.appendChild(el('div','isla'+(seg[0]<40?' corta':''))).style.height=seg[0]+'px';
-    if(seg && seg[1]) p.appendChild(el('div','barra-inicio'));
+    if(seg && seg[0]) p.appendChild(el('div','isla'+(seg[0]<40?' corta':'')+(seg[2]||''))).style.height=seg[0]+'px';
     p.appendChild(el('div','cab','<div class="logo"><i></i>homecoming</div><div class="bts"><div class="bt" style="width:42px;padding:0">☀︎</div><div class="bt">English</div></div>'));
     var r = conf.recorte, s = w/1600, alto = (r[1]-r[0])*s;
     var escena = el('div','escena'); escena.style.height = alto+'px';
@@ -165,16 +166,16 @@ var V = __VARIANTES__;
       var w,h,nombre;
       if(t==='tu'){ w=document.documentElement.clientWidth; h=window.innerHeight; nombre='Tu pantalla ('+w+' × '+h+')'; }
       else { w=TAM[t][0]; h=TAM[t][1]; nombre=TAM[t][2]; }
-      var pa = pantalla(w,h, t==='tu' ? null : [TAM[t][3],TAM[t][4]]); claves.push(nombre+': '+(pa.clave==='cielo'?'con cielo':'de los techos para abajo'));
+      var pa = pantalla(w,h, t==='tu' ? null : [TAM[t][3],TAM[t][4],TAM[t][5]]); claves.push(nombre+': '+(pa.clave==='cielo'?'con cielo':'de los techos para abajo'));
       var k = t==='tu' ? 1 : Math.min(1, anchoDisp/w);
       var fig = el('figure','aparato'); fig.style.margin='0';
       var marco = el('div','marco'); marco.style.width=(w*k)+'px'; marco.style.height=(h*k)+'px';
       pa.el.style.transform = k<1 ? 'scale('+k+')' : '';
-      marco.appendChild(pa.el); fig.appendChild(marco);
+      marco.appendChild(pa.el); if(t!=='tu' && TAM[t][4]) marco.appendChild(el('div','barra-inicio'+(est.hora==='noche'?' clara':''))); fig.appendChild(marco);
       fig.appendChild(el('figcaption','', nombre+' · '+w+' × '+h+(k<1?' · se ve al '+Math.round(k*100)+' %':' · tamaño real')));
       cont.appendChild(fig);
     });
-    document.getElementById('nota').textContent = claves.join(' · ') + '. «Cielo si cabe» usa un corte de prueba de '+CORTE+' px de alto. Los marcos restan la isla de arriba y la barra de abajo. «Sin cielo» es el recorte desde los techos en todos los tamaños; la Q de verdad ya muestra algo de cielo en pantallas altas. De noche los yigüirros se quedan en el cable y no vuelan: lo decidí yo y se puede cambiar; sin cielo no hay cable, así que de noche no hay pájaros. «Quieta» deja el que vuela fijo en el cielo; sin cielo lo quita.';
+    document.getElementById('nota').textContent = claves.join(' · ') + '. «Cielo si cabe» usa un corte de prueba de '+CORTE+' px de alto. Los marcos llevan la isla (en el 14, la muesca) y la barra de inicio; la isla empuja el contenido hacia abajo y la pantalla se baja con el dedo si no cabe. El corte de 800 se mide con el alto entero de la pantalla. «Sin cielo» es el recorte desde los techos en todos los tamaños; la Q de verdad ya muestra algo de cielo en pantallas altas. De noche los yigüirros se quedan en el cable y no vuelan: lo decidí yo y se puede cambiar; sin cielo no hay cable, así que de noche no hay pájaros. «Quieta» deja el que vuela fijo en el cielo; sin cielo lo quita.';
     document.querySelectorAll('.chip[data-g]').forEach(function(b){ b.setAttribute('aria-pressed', est[b.dataset.g]===b.dataset.v ? 'true':'false'); });
     try{ localStorage.setItem('bienvenidas-17oct', JSON.stringify(est)); }catch(e){}
   }
