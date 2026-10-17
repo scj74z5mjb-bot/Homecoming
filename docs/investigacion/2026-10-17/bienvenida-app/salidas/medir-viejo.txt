@@ -1,0 +1,101 @@
+320x568 light mueve FALLA {"f": 0.3149, "espera": [0.3149, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 180, "C": 238.85714285714286, "visibles": ["bz-g-techo:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": 37.4}]}
+    el que vuela aparece en medio a los 1,9 s (109.9)
+320x568 light quieta BIEN {"f": 0.2464, "espera": [0.2464, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 180, "C": 238.85714285714286, "visibles": ["bz-g-techo:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+320x568 dark mueve BIEN {"f": 0.3149, "espera": [0.3149, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 180, "C": 238.85714285714286, "visibles": [], "vuelo": []}
+320x568 dark quieta BIEN {"f": 0.2464, "espera": [0.2464, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 180, "C": 238.85714285714286, "visibles": [], "vuelo": []}
+360x740 light mueve FALLA {"f": 0.2016, "espera": [0.2016, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 236, "C": 268.7142857142857, "visibles": ["bz-g-techo:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": 75.6}]}
+    el que vuela aparece en medio a los 1,9 s (120.2)
+360x740 light quieta BIEN {"f": 0.1217, "espera": [0.1217, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 236, "C": 268.7142857142857, "visibles": ["bz-g-techo:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+360x740 dark mueve BIEN {"f": 0.2016, "espera": [0.2016, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 236, "C": 268.7142857142857, "visibles": [], "vuelo": []}
+360x740 dark quieta BIEN {"f": 0.1217, "espera": [0.1217, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 236, "C": 268.7142857142857, "visibles": [], "vuelo": []}
+375x667 light mueve FALLA {"f": 0.4154, "espera": [0.4154, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 279.9107142857143, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": 12.9}]}
+    el que vuela aparece en medio a los 1,9 s (128.7)
+375x667 light quieta BIEN {"f": 0.3569, "espera": [0.3569, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 180, "C": 279.9107142857143, "visibles": ["bz-g-techo:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+375x667 dark mueve BIEN {"f": 0.4154, "espera": [0.4154, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 279.9107142857143, "visibles": [], "vuelo": []}
+375x667 dark quieta BIEN {"f": 0.3569, "espera": [0.3569, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 180, "C": 279.9107142857143, "visibles": [], "vuelo": []}
+390x844 light mueve FALLA {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 340, "C": 340, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 46, "margen": 43.4}]}
+    nube que salta 121.5→112.9
+    el que vuela aparece en medio a los 1,9 s (146.2)
+390x844 light quieta BIEN {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 340, "C": 340, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 1, "margen": 71.8}]}
+390x844 dark mueve FALLA {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 340, "C": 340, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+    nube que salta 121.5→112.9
+390x844 dark quieta BIEN {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 340, "C": 340, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+430x932 light mueve FALLA {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 428, "C": 428, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 42, "margen": 54.6}]}
+    nube que salta 152.9→142.1
+    el que vuela aparece en medio a los 1,9 s (184)
+430x932 light quieta BIEN {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 428, "C": 428, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 1, "margen": 90.3}]}
+430x932 dark mueve FALLA {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 428, "C": 428, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+    nube que salta 152.9→142.1
+430x932 dark quieta BIEN {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 428, "C": 428, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+440x956 light mueve FALLA {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 452, "C": 452, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 41, "margen": 57.7}]}
+    el que vuela aparece en medio a los 1,9 s (204.6)
+440x956 light quieta BIEN {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 452, "C": 452, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 1, "margen": 95.4}]}
+440x956 dark mueve FALLA {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 452, "C": 452, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+    nube que salta 161.5→150.1
+440x956 dark quieta BIEN {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": false, "arriba": false, "E": 452, "C": 452, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+390x763 light mueve FALLA {"f": 0.1912, "espera": [0.1912, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 259, "C": 291.10714285714283, "visibles": ["bz-g-techo:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": 85.3}]}
+    el que vuela aparece en medio a los 1,9 s (129.3)
+390x763 light quieta BIEN {"f": 0.1103, "espera": [0.1103, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 259, "C": 291.10714285714283, "visibles": ["bz-g-techo:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+390x763 dark mueve BIEN {"f": 0.1912, "espera": [0.1912, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 259, "C": 291.10714285714283, "visibles": [], "vuelo": []}
+390x763 dark quieta BIEN {"f": 0.1103, "espera": [0.1103, false, "bz-techo"], "grupos": ["bz-techo"], "kb": true, "arriba": false, "E": 259, "C": 291.10714285714283, "visibles": [], "vuelo": []}
+440x860 light mueve FALLA {"f": 0, "espera": [0.0909, false, "bz-techo"], "grupos": ["bz-cielo"], "kb": true, "arriba": true, "E": 356, "C": 356, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 45, "margen": 49.9}]}
+    grupo ['bz-cielo'] y la cuenta da bz-techo (f 0.0909)
+    bz-arriba True y la cuenta da False
+    f de la página 0 y la cuenta da 0.0909
+    nube que salta 139.9→129.9
+    el que vuela aparece en medio a los 1,9 s (172.7)
+440x860 light quieta BIEN {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": true, "arriba": false, "E": 356, "C": 356, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 1, "margen": 75.1}]}
+440x860 dark mueve FALLA {"f": 0, "espera": [0.0909, false, "bz-techo"], "grupos": ["bz-cielo"], "kb": true, "arriba": true, "E": 356, "C": 356, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+    grupo ['bz-cielo'] y la cuenta da bz-techo (f 0.0909)
+    bz-arriba True y la cuenta da False
+    f de la página 0 y la cuenta da 0.0909
+    nube que salta 139.9→129.9
+440x860 dark quieta BIEN {"f": 0, "espera": [0, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": true, "arriba": false, "E": 356, "C": 356, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+440x830 light mueve FALLA {"f": 0.0067, "espera": [0.0976, false, "bz-techo"], "grupos": ["bz-cielo"], "kb": true, "arriba": true, "E": 326, "C": 328.42857142857144, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 48, "margen": 43.7}]}
+    grupo ['bz-cielo'] y la cuenta da bz-techo (f 0.0976)
+    bz-arriba True y la cuenta da False
+    f de la página 0.0067 y la cuenta da 0.0976
+    nube que salta 129.1→119.9
+    el que vuela aparece en medio a los 1,9 s (158.3)
+440x830 light quieta BIEN {"f": 0.0074, "espera": [0.0074, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": true, "arriba": false, "E": 326, "C": 328.42857142857144, "visibles": ["bz-g-cielo:nube-dia-1.png", "bz-g-cielo:nube-dia-4.png", "bz-g-cielo:nube-dia-5.png", "bz-g-cielo:nube-dia-2.png", "bz-g-cielo:yig-cable2-4.png", "bz-g-cielo:yig-cable3-2.png", "bz-g-cielo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-cielo", "vistos": 1, "margen": 66.9}]}
+440x830 dark mueve FALLA {"f": 0.0067, "espera": [0.0976, false, "bz-techo"], "grupos": ["bz-cielo"], "kb": true, "arriba": true, "E": 326, "C": 328.42857142857144, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+    grupo ['bz-cielo'] y la cuenta da bz-techo (f 0.0976)
+    bz-arriba True y la cuenta da False
+    f de la página 0.0067 y la cuenta da 0.0976
+    nube que salta 129.1→119.9
+440x830 dark quieta BIEN {"f": 0.0074, "espera": [0.0074, false, "bz-cielo"], "grupos": ["bz-cielo"], "kb": true, "arriba": false, "E": 326, "C": 328.42857142857144, "visibles": ["bz-g-cielo:nube-noche-1.png", "bz-g-cielo:nube-noche-4.png", "bz-g-cielo:nube-noche-5.png", "bz-g-cielo:nube-noche-2.png", "bz-g-cielo:yig-noche-6.png", "bz-g-cielo:yig-noche-5.png"], "vuelo": []}
+390x664 light mueve FALLA {"f": 0.4379, "espera": [0.4379, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 291.10714285714283, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": 6.3}]}
+    el que vuela aparece en medio a los 1,9 s (133)
+390x664 light quieta BIEN {"f": 0.3817, "espera": [0.3817, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 291.10714285714283, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+390x664 dark mueve BIEN {"f": 0.4379, "espera": [0.4379, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 291.10714285714283, "visibles": [], "vuelo": []}
+390x664 dark quieta BIEN {"f": 0.3817, "espera": [0.3817, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 291.10714285714283, "visibles": [], "vuelo": []}
+430x660 light mueve FALLA {"f": 0.4902, "espera": [0.4902, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 320.9642857142857, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": -11.6}]}
+    el que vuela aparece en medio a los 1,9 s (145.6)
+    el que vuela se corta ({'clase': 'bz-vuelo bz-g-bajo bz-v-bajo', 'vistos': 49, 'margen': -11.6})
+430x660 light quieta BIEN {"f": 0.4392, "espera": [0.4392, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 320.9642857142857, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+430x660 dark mueve BIEN {"f": 0.4902, "espera": [0.4902, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 320.9642857142857, "visibles": [], "vuelo": []}
+430x660 dark quieta BIEN {"f": 0.4392, "espera": [0.4392, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 320.9642857142857, "visibles": [], "vuelo": []}
+414x640 light mueve FALLA {"f": 0.4705, "espera": [0.4705, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 309.02142857142854, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": -4.4}]}
+    el que vuela aparece en medio a los 1,9 s (143.1)
+    el que vuela se corta ({'clase': 'bz-vuelo bz-g-bajo bz-v-bajo', 'vistos': 49, 'margen': -4.4})
+414x640 light quieta BIEN {"f": 0.4175, "espera": [0.4175, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 309.02142857142854, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+414x640 dark mueve BIEN {"f": 0.4705, "espera": [0.4705, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 309.02142857142854, "visibles": [], "vuelo": []}
+414x640 dark quieta BIEN {"f": 0.4175, "espera": [0.4175, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 309.02142857142854, "visibles": [], "vuelo": []}
+844x390 light mueve FALLA {"f": 0.6085, "espera": [0.6085, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": -69.5}]}
+    cortados [{'src': 'barrio-yig-posado-2.png', 'top': -16, 'bottom': 180.8}]
+    el que vuela aparece en medio a los 1,9 s (190.9)
+    el que vuela se corta ({'clase': 'bz-vuelo bz-g-bajo bz-v-bajo', 'vistos': 49, 'margen': -69.5})
+844x390 light quieta BIEN {"f": 0.5694, "espera": [0.5694, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+844x390 dark mueve BIEN {"f": 0.6085, "espera": [0.6085, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": [], "vuelo": []}
+844x390 dark quieta BIEN {"f": 0.5694, "espera": [0.5694, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": [], "vuelo": []}
+667x375 light mueve FALLA {"f": 0.6085, "espera": [0.6085, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png", "bz-g-bajo:vuelo"], "vuelo": [{"clase": "bz-vuelo bz-g-bajo bz-v-bajo", "vistos": 49, "margen": -69.5}]}
+    cortados [{'src': 'barrio-yig-posado-2.png', 'top': -16, 'bottom': 180.8}]
+    el que vuela aparece en medio a los 1,9 s (188.3)
+    el que vuela se corta ({'clase': 'bz-vuelo bz-g-bajo bz-v-bajo', 'vistos': 49, 'margen': -69.5})
+667x375 light quieta BIEN {"f": 0.5694, "espera": [0.5694, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": ["bz-g-antepecho:yig-posado-2.png", "bz-g-bajo:yig-posado-5.png"], "vuelo": []}
+667x375 dark mueve BIEN {"f": 0.6085, "espera": [0.6085, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": [], "vuelo": []}
+667x375 dark quieta BIEN {"f": 0.5694, "espera": [0.5694, false, "bz-antepecho"], "grupos": ["bz-antepecho"], "kb": true, "arriba": false, "E": 180, "C": 418, "visibles": [], "vuelo": []}
+carga lenta 440x956 dark FALLA [{'cuadro': 0.662426, 'luces': 1}] {'cuadro': 1, 'luces': 1}
+    con la escena lenta, las luces ya estaban prendidas cuando apareció ({'cuadro': 0.662426, 'luces': 1})
+fallas: 20
+salida 1
