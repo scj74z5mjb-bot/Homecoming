@@ -4,7 +4,7 @@
 #      después copiar stk/barrio-*.{webp,png} de esta carpeta al stk/ que está al lado de ese index.html.
 # Sale con error si un texto no aparece exactamente las veces esperadas. No toca la matemática ni otra pantalla.
 # ROMPER=1 arma una copia rota a propósito (para ver fallar a medir.py): el cielo sale con 15 % más de recorte, el yigüirro del techo sale aunque no quepa, no se esconde el que no cabe y las luces no se encienden al entrar.
-# ARRIBA=0 arma la versión sin «bz-arriba» (ver PARA-APP §4).
+# ARRIBA=0 arma la versión sin «bz-arriba» (ver PARA-APP §4). ARRIBA=techo: bz-arriba también cuando así cabe el yigüirro del techo (el SE como dijo Wilmer en «Cielo si cabe»).
 import sys, os, json
 p = sys.argv[1]
 s = open(p, encoding='utf-8').read()
@@ -19,7 +19,7 @@ def R(a, b, n=1):
     s = s.replace(a, b)
 
 P, C, VU = I['piezas'], I['capas'], I['vuelo']
-ARRIBA = os.environ.get('ARRIBA', '1') != '0'   # ARRIBA=0: sin «bz-arriba» (el acercamiento de 7A siempre recorta arriba, como lo aprobó Wilmer); quita el CSS y el JS juntos
+AMODO = {'0': 0, 'techo': 2}.get(os.environ.get('ARRIBA', '1'), 1); ARRIBA = AMODO > 0   # ARRIBA=techo da a:2; ARRIBA=0: sin «bz-arriba» (el acercamiento de 7A siempre recorta arriba, como lo aprobó Wilmer); quita el CSS y el JS juntos
 def img(cls, src, d, extra='', cabe=False):
     st = f"left:{d['left']}%;top:{d['top']}%;width:{d['width']}%"
     if d.get('rot'):
@@ -96,7 +96,7 @@ R('.bz-dia{opacity:0}', CSS + '.bz-dia{opacity:0}')
 
 # 3 · cuánto cielo se ve: f es la fracción de arriba de la escena que la cámara no muestra (con el acercamiento de 1,1 si está puesto)
 mc = -.15 if ROMPER else .01
-JS = (f"const BZU={{c:{round(U['cielo'] - mc, 4)},t:{round(U['techo'] - (-.2 if ROMPER else .01), 4)},a:{1 if ARRIBA else 0}}};"
+JS = (f"const BZU={{c:{round(U['cielo'] - mc, 4)},t:{round(U['techo'] - (-.2 if ROMPER else .01), 4)},a:{AMODO if AMODO == 2 else (1 if ARRIBA else 0)}}};"
       " /* v7.72: umbrales del cielo (yigüirros del cable) y del techo, de piezas-app.json, con 1 % de margen; a: bz-arriba puesto o no */\n")
 R('let bzOyen=false;', JS + 'let bzOyen=false;')
 cabe = ("" if ROMPER else
@@ -105,7 +105,7 @@ R("s.style.setProperty('--bz-kbx',(vis-1.1*C*1400/1045)+'px'); /* Q · 17 · Ken
   "s.style.setProperty('--bz-kbx',(vis-1.1*C*1400/1045)+'px'); /* Q · 17 · Ken Burns donde no hay para dónde deslizarse */\n"
   "  /* v7.72 · «Cielo si cabe». f: lo de arriba de la escena que no se ve; fb: hasta dónde se ve abajo. Con el acercamiento de 7A (origen abajo) se pierde arriba;\n"
   "     con bz-arriba (origen arriba, solo si así el cielo cabe) se pierde abajo, en la calle que se funde. */\n"
-  "  const zoom=kb&&!matchMedia('(prefers-reduced-motion:reduce)').matches,cieloArriba=!!BZU.a&&zoom&&(C-E)/(1.1*C)<=BZU.c,f=Math.max(0,zoom?(cieloArriba?(C-E)/(1.1*C):1-E/(1.1*C)):(C-E)/C),fb=cieloArriba?1/1.1:1;\n"
+  "  const zoom=kb&&!matchMedia('(prefers-reduced-motion:reduce)').matches," + ("bzG=x=>x<=BZU.c?0:x<=BZU.t?1:2,cieloArriba=!!BZU.a&&zoom&&bzG((C-E)/(1.1*C))<bzG(1-E/(1.1*C))," if AMODO == 2 else "cieloArriba=!!BZU.a&&zoom&&(C-E)/(1.1*C)<=BZU.c,") + "f=Math.max(0,zoom?(cieloArriba?(C-E)/(1.1*C):1-E/(1.1*C)):(C-E)/C),fb=cieloArriba?1/1.1:1;\n"
   "  s.classList.toggle('bz-arriba',cieloArriba);s.style.setProperty('--bz-f',f.toFixed(4));\n"
   "  s.classList.toggle('bz-cielo',f<=BZU.c);s.classList.toggle('bz-techo',f>BZU.c&&f<=BZU.t);s.classList.toggle('bz-antepecho',f>BZU.c&&f>BZU.t);\n" + cabe.rstrip('\n'))
 # 4 · las luces se encienden una vez, al entrar (2A)

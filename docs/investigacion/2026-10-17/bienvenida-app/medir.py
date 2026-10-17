@@ -58,7 +58,9 @@ def espera(m, rm):
     # la cuenta, hecha aquí: f y bz-arriba con el alto (E) y la cámara (C) que puso la página
     E, C = m['E'], m['C']
     zoom = m['kb'] and rm == 'no-preference'
-    arriba = bool(m['a']) and zoom and (C - E) / (1.1 * C) <= UC
+    g = lambda x: 0 if x <= UC else (1 if x <= UT else 2)
+    fr, fa = (C - E) / (1.1 * C), 1 - E / (1.1 * C)   # recortando abajo (bz-arriba) o arriba (la Q)
+    arriba = bool(m['a']) and zoom and (g(fr) < g(fa) if m['a'] == 2 else fr <= UC)
     f = max(0, ((C - E) / (1.1 * C) if arriba else 1 - E / (1.1 * C)) if zoom else (C - E) / C)
     return f, arriba, 'bz-cielo' if f <= UC else ('bz-techo' if f <= UT else 'bz-antepecho')
 fallas = []
