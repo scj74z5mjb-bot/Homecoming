@@ -22,9 +22,9 @@ Un `ok_control_*` que falla quiere decir que la prueba no llegó a medir lo que 
 
 ## Cómo se mostró que cada prueba puede fallar
 
-- **Hoy:** `w762/app` (v7.62), sin tocar.
-- **Copia:** `v763b/copia/`. Es la v7.62 con el cambio mínimo de los cuatro puntos, cinco líneas en total. La hice solo para ver pasar las pruebas: **no es la implementación** y no hay que copiarla. Por ejemplo, el cambio del 14 cambia el id de la línea de Tu plan, y eso puede tocar otras pruebas.
-- **Mutación:** `v763b/mut/mNN/`. Es la copia con el punto NN hecho a medias o pasado de largo.
+- **Hoy:** la v7.62 (`proto/v762`, 9d6ad5e), sin tocar.
+- **Copia:** la v7.62 con el cambio mínimo de los cuatro puntos, cinco líneas en total. Se hizo solo para ver pasar las pruebas: **no es la implementación**. Vivió en una carpeta temporal de la sesión y no se guardó.
+- **Mutación (mNN):** la copia con el punto NN hecho a medias o pasado de largo. Tampoco se guardó; cada tabla dice qué cambiaba.
 - Los cambios están en `_sondeo/cambiar.py`. Cada texto viejo aparece una sola vez.
 - Las salidas completas están en `_sondeo/corridas/`.
 
@@ -126,10 +126,6 @@ Control `17-d3`: con el campo en «0», escribir «5» delante o detrás del 0 d
 
 No comprobado en iPhone (agitar o deslizar con tres dedos) ni en WebKit.
 
-## Qué más hay en `v763b/`
+## Lo que no está en el repo
 
-- `_sondeo/`: los sondeos que usé para ver la pantalla (`s1.py`–`s3.py`), `cambiar.py` y las corridas.
-- `_arbol/pruebas/`: un árbol para correr las pruebas desde el scratchpad. Tiene copias de `lista6l/_comun.py`, `fechaquieta_ref.py` y `letra-angosta.conf`, y el enlace `v763 → v763b`. Las pruebas se corrieron con `PYTHONDONTWRITEBYTECODE=1`, para no escribir en `w762`.
-- `leer.py`, `rep.py`, `base.txt` y `p07.txt` ya estaban antes y no son de estas pruebas. Ojo: `rep.py` escribe en `w763`.
-
-Al repo van solo `t11.py`, `t14.py`, `t16.py`, `t17.py` y este archivo.
+Los sondeos de pantalla, la copia, las mutaciones y el árbol para correr desde una carpeta temporal fueron de la sesión que escribió las pruebas y no se guardaron. Al repo van solo `t11.py`, `t14.py`, `t16.py`, `t17.py` y este archivo. Después se agregó `t14b.py` (14 A con céntimos, hallazgo de la revisión independiente): falla con f808e83 y pasa con 0266ac5.
