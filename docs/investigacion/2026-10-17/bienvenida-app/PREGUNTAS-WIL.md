@@ -12,4 +12,6 @@ Todo está construido con la opción que va primero en cada pregunta. Detalle en
 6. ~~«They pop up a little bit»~~ **Contestada** (17 oct, 22:19Z): de día las nubes y las líneas de los pájaros se notan mucho; quiere nubes «más esponjositas» y líneas más suaves. Va en VIVA-17.
 7. **2A, luces:** la capa trae también la luz que ventanas y puerta echan en la pared y las gradas. ¿Así, o solo el vidrio y el marco?
 
-**Tope:** la ventanita de opciones lleva 4 preguntas por tanda (ESTADO §7). Van en la tarjeta la 2-3 juntas, la 1, la 5 y la 7; la 4 es una tarea aparte, con su enlace.
+8. **El carro y el hueco de noche** (VIVA-17). El carro cruza solo de día, porque dijo «de noche se ve precioso así como está» (lectura de Diseño). El hueco nuevo del centro de la calle también existe solo de día: si cambia el tema, el hueco aparece y desaparece. ¿Así, o hueco (y carro) también de noche? Si no contesta, queda solo de día.
+
+**Tope:** la ventanita de opciones lleva 4 preguntas por tanda (ESTADO §7). Van en la tarjeta la 2-3 juntas, la 1, la 5 y la 7; la 4 es una tarea aparte, con su enlace. La 8 (nueva, 17 oct) no cabe en esa tanda de 4: va en la siguiente, o reemplaza a la 7 si la directora lo prefiere.
