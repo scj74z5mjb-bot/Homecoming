@@ -107,6 +107,8 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .add{width:100%;border:1px solid var(--line);border-radius:13px;min-height:46px;font-size:.875rem;color:var(--cta);margin-top:12px;display:flex;align-items:center;justify-content:center;font-weight:600}
 .bar{height:8px;border-radius:999px;background:var(--hair);overflow:hidden;margin:12px 0 8px}
 .bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+/* v7.63 · spec 6m.15 (LENGUAJE 23) · las barras de avance del camino, del ahorro de Tu plata y del álbum miden 18 px; la de «Tus próximos pasos» de Hoy queda como estaba */
+.bar.thick,.ach .steps-count .bar{height:18px}
 /* v7.25 · marcas de 1 y 2 meses en la barra del ahorro */
 .bar.fundbar{position:relative}.bar.fundbar:before,.bar.fundbar:after{content:"";position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--card);z-index:1}.bar.fundbar:before{left:33.333%}.bar.fundbar:after{left:66.667%}
 .fundmarks{display:grid;grid-template-columns:repeat(3,1fr);margin:-2px 0 10px;font-size:.75rem;line-height:1.5;color:var(--muted);text-align:right}.fundmarks span{padding-right:3px;white-space:nowrap}.fundmarks .on{color:var(--green);font-weight:650}
@@ -1820,7 +1822,7 @@ function vSavings(){
   return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p>${door('tour',t('ct_help'),'how',' data-tt="savings"')}
   ${moneyTop()}
   <section class="card" id="fundCard"><span class="card-art">${art('piggy')}</span><div class="eyebrow">${t('eb_fund')}</div><div class="big">${money(f)}</div><p class="money">${f>0&&e>0?t('sav_months',{months:monthsText(months)}):f>0?'':t('sav_hero_zero')}</p>
-    ${e>0?`<div class="bar fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}<div class="runway"><span>${t(nxt?nxt[1]:'goal_done')}</span><strong>${money(Math.ceil(nxt?nxt[0]:goal))}</strong></div>`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
+    ${e>0?`<div class="bar thick fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}<div class="runway"><span>${t(nxt?nxt[1]:'goal_done')}</span><strong>${money(Math.ceil(nxt?nxt[0]:goal))}</strong></div>`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
     ${goalLine?`<p class="body" style="margin-top:12px">${goalLine}</p>`:''}
     <div class="btnrow" id="fundBtns"><button class="btn soft" data-action="fund" data-k="add">${t('sav_add')}</button><button class="btn soft" data-action="fund" data-k="use">${t('sav_use')}</button></div>${fundLog().length||f>0?`<button class="btn soft wide small fl-open" data-action="fund-log">${t('fl_open')}</button>`:''}</section>
   ${moneyTip()}
@@ -1845,7 +1847,7 @@ function vProgress(){
 }
 /* «Cuánto del camino llevás», en su hoja: lo que antes era la tarjeta de Progreso, igual */
 function shWay(){const paid=principalPaid(),start=startingDebt(),pct=start>0?paid/start*100:0;
-  openSheet(`<span class="card-art">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="runway" style="margin-top:12px"><span>${t('active_weeks')}</span><strong>${activeWeeks()}</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${S.payments.length}</strong></div><p class="hint">${t('prog_sub')}</p>`,{k:'way',f:shWay});}
+  openSheet(`<span class="card-art">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar thick"><i style="width:${pct.toFixed(1)}%"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="runway" style="margin-top:12px"><span>${t('active_weeks')}</span><strong>${activeWeeks()}</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${S.payments.length}</strong></div><p class="hint">${t('prog_sub')}</p>`,{k:'way',f:shWay});}
 /* los pagos, del más nuevo al más viejo (el mismo día: el último anotado primero, como en el historial de cada deuda) */
 function paysSorted(){return S.payments.map((p,i)=>({p,i})).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p);}
 function payRow(p,PH){const d=S.debts.find(x=>x.id===p.debt);return `<button class="row-btn" data-action="dhist" data-id="${esc(p.debt)}" data-p="${esc(p.id)}"><div class="name">${esc(d?d.name:(p.name||t('dh_gone_name')))}<small>${dateWords(p.date)}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div><span class="chev">›</span></button>`;}
