@@ -15,7 +15,8 @@ Fila 13 (1A): con la tarjeta de instalar (iPhone/Safari, sin standalone, bienven
 puede cruzarse con el texto de la tarjeta (los renglones de .nudge-q; el cuadro entero de .nudge-q se anota aparte). CONTROL (misma corrida): la píldora sale y
 el texto de la tarjeta está en la parte de la pantalla que no tapan las pestañas, en la misma muestra. Una combinación sin control NO cuenta como pasada.
   - Tamaños que tienen que contar: en la v7.62, 375×667 y 390×844 (en la v7.62 sin 1A la píldora cruza ahí el texto). Desde la v7.63 (Piel), 390×844 con la
-    de copia y 440×956 con las dos; a 375×667 y a 390×844 con la de instalar la píldora no sale porque no hay hueco, y eso se comprueba (ver DEBEN_CONTAR). A 320×568 la tarjeta va debajo del bloque de
+    de copia y 440×956 con las dos; a 375×667 (las dos tarjetas) y a 390×844 con la de instalar la píldora no sale porque el texto de la tarjeta ocupa el hueco, y eso se comprueba
+    (ver DEBEN_CONTAR). Ojo: la tarjeta de instalar sale solo en Safari sin instalar, donde la ventana es más baja que 844 o 956 (no comprobado en iPhone). A 320×568 la tarjeta va debajo del bloque de
     «Ya pagué» (regla 2, Construido en la v7.62) y queda debajo de las pestañas (borde de arriba de la tarjeta ≈ 592 px contra pestañas en 488): la píldora solo
     sale con la página arriba del todo, y entonces la tarjeta no se ve, así que no hay nada que cruzar. Se anota «no cuenta» para ese tamaño; si una versión
     la sube y entra en pantalla, ahí sí cuenta y se exige.
@@ -38,8 +39,9 @@ from playwright.async_api import async_playwright       # noqa: E402
 SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
 ACCEPT = 'application/json,.json,application/octet-stream,text/plain'
 TAMANOS = ((320, 568), (375, 667), (390, 844), (440, 956))
-# v7.63 (Piel, P15 densidad): Hoy sube; a 375×667 (compacta) y a 390×844 con la de instalar ya no queda hueco de 44 px para la píldora entre el 60 % de la
-# vista y las pestañas, y la píldora no sale (regla «si no hay hueco, no sale»). Ahí no hay nada que cruzar: esas combinaciones se miden igual, la píldora
+# v7.63 (Piel, P15 densidad): Hoy sube y el texto de la tarjeta (.nudge-q, que 1A no deja tapar) cae justo en la franja de la píldora, entre el 60 % de
+# la vista y las pestañas: a 375×667 (compacta, con las dos tarjetas) y a 390×844 con la de instalar ya no queda hueco de 44 px y la píldora no sale
+# (regla «si no hay hueco, no sale»; sin 1A sí saldría y cruzaría el texto: lo prueba el mutante de la revisión). Ahí no hay nada que cruzar: esas combinaciones se miden igual, la píldora
 # no puede cruzar el texto, y si no sale tiene que ser porque no hay hueco (ok_13_*_sin_pildora_porque_no_hay_hueco). El control queda donde sí sale con
 # la v7.63: 390×844 con la de copia y 440×956 (el iPhone 17 Pro Max de Wilmer) con las dos.
 DEBEN_CONTAR = {(390, 'bk_card'), (440, 'inst_card'), (440, 'bk_card')}
