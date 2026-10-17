@@ -16,7 +16,7 @@ TELE5={**TELE,'min':20000}      # 100 000 / 20 000 = 5 meses: Ropa (2 meses) es 
 BANCO={'id':'b1','onb':False,'name':'Banco','type':'loan','balance':200000,'apr':35,'min':30000,'due':5,'ins':0}
 MES={'es':['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
      'en':['January','February','March','April','May','June','July','August','September','October','November','December']}
-MCORTO={'es':['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sep.','oct.','nov.','dic.'],'en':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}
+MCORTO={'es':['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'],'en':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}
 def corta(lang,n):   # fecha corta del mes número n (1 = este mes), calculada aquí
     t=datetime.date.today(); i=t.month-1+n-1; return f'{MCORTO[lang][i%12]} {t.year+i//12}'
 def fecha(lang,n):   # mes y año en que cae el mes número n (1 = este mes), calculado aquí
