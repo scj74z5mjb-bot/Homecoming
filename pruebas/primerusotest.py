@@ -234,7 +234,7 @@ async def main():
 
     # 6) «Más abajo»: sale si la pantalla sigue con botones fuera de la vista; nunca encima de un botón; se va al bajar y vuelve arriba
     if not SOLO or SOLO=='abajo':
-      malos=[]; vistos={}; sin_hueco_malos=[]
+      malos=[]; vistos={}; sin_hueco_malos=[]; con_hueco=0
       for W,H in TAMANOS:
         for tema in ('light','dark'):
           ctx,pg,errs=await nueva(W,H,tema)
@@ -247,6 +247,7 @@ async def main():
               await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(1400); pant.append((f'{demo}_{tb}',await pg.evaluate(CUE)))
           for nom,m in pant:
             vistos[f'{W}_{tema}_{nom}']=m['shown']
+            if m['below']>0 and m['rest']>=24 and m['hueco']: con_hueco+=1
             if not m['shown'] and m['below']>0 and m['rest']>=24 and m['hueco']: sin_hueco_malos.append((W,tema,nom,m['below'],m['rest']))
             if m['tapa'] or not m['inView'] or (m['shown'] and (m['below']==0 or m['rest']<24)) or (m['shown'] and m['text']!='Más abajo'): malos.append((W,tema,nom,m))
           # en Hoy: se va al bajar, vuelve arriba, y tocarla baja
@@ -269,11 +270,13 @@ async def main():
       R['abajo_nunca_tapa']=not malos
       if malos: R['abajo_detalle']=malos
       # tiene que salir donde la persona no sabía que la pantalla seguía: Hoy a 320 y a 430, y «Entrar» de tus horas a 320
-      # v7.63 (P15, densidad compacta a menos de 375 px o de 700 de alto): Hoy subió y a 320 y 360 ya no queda hueco entre «Ya pagué» y sus puertas;
-      # antes pasaba a 360 y no a 320. Por eso «sale» ya no se pide en tamaños fijos de Hoy: se pide donde hace falta y hay hueco (sin_hueco_si_no_sale),
-      # y en tamaños donde sí sale con la v7.62 y la v7.63 (390 y 430). tus_horas y Deudas a 320 siguen como antes.
+      # v7.63 (P15, densidad compacta a menos de 375 px o de 700 de alto): Hoy subió y a 320 (y en Hoy con tarjetas a 360) ya no queda hueco
+      # entre «Ya pagué» y sus puertas, así que la píldora no sale: en la v7.62 salía a 320 y no a 360 (hoy_nuevo y base_today). Es un cambio
+      # que se ve y Wilmer lo sabe antes de mirar la beta. «Sale» ya no se pide en tamaños fijos de Hoy: se pide donde hay botones abajo y
+      # hueco (sin_hueco_si_no_sale), y en tamaños donde sale en las dos versiones (390 y 430). tus_horas y Deudas a 320 siguen como antes.
       R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('390_light_hoy_nuevo','430_light_hoy_nuevo','320_light_tus_horas','390_dark_base_today','430_dark_base_today','320_light_base_debts'))
       R['abajo_sin_hueco_si_no_sale']=not sin_hueco_malos
+      R['abajo_control_hay_hueco_en_alguna']=con_hueco>0   # si nunca hay hueco, sin_hueco_si_no_sale no mide nada
       if sin_hueco_malos: R['abajo_sin_hueco_detalle']=sin_hueco_malos
       R['info_abajo_hoy_no_sale']=[k for k,v in vistos.items() if not v and ('hoy' in k or 'today' in k)]
       R['abajo_no_sale_si_cabe']=not vistos.get('430_light_bienvenida') and not vistos.get('430_light_tus_horas')
