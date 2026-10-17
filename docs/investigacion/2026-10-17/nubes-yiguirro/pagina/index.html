@@ -1,0 +1,179 @@
+<meta charset="utf-8">
+<title>Nubes y yigüirros</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Una columna de lectura: cada escena primero, luego las piezas sueltas, con una cajita para comentar cada parte. */
+:root{
+  --papel:#F6F1E7; --tinta:#252B3A; --indigo:#304DB5; --cielo:#A4D9FC; --linea:#D9D2C3; --suave:#5B6275; --caja:#FFFDF8;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --texto:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papel:#191F33; --tinta:#EFE8DA; --indigo:#9DB0F2; --cielo:#2A3456; --linea:#343C57; --suave:#AEB3C4; --caja:#20283F; color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#191F33; --tinta:#EFE8DA; --indigo:#9DB0F2; --cielo:#2A3456; --linea:#343C57; --suave:#AEB3C4; --caja:#20283F; color-scheme:dark}
+body{background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding-block:28px 140px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2{font-family:var(--display);font-weight:650;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.4rem}
+p{margin:0;max-width:65ch}
+header{display:grid;gap:12px}
+.dato{font-size:.85rem;color:var(--suave);letter-spacing:.02em}
+section{display:grid;gap:14px}
+figure{margin:0;display:grid;gap:6px}
+figure img{width:100%;height:auto;border-radius:6px;border:1px solid var(--linea);display:block}
+figcaption{font-size:.9rem;color:var(--suave)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.dos{grid-template-columns:1fr}}
+ul{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:65ch}
+label{font-weight:700;font-size:.95rem}
+textarea{width:100%;min-height:64px;font:inherit;font-size:16px;color:var(--tinta);background:var(--caja);border:1px solid var(--linea);border-radius:6px;padding:10px;box-sizing:border-box}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.copiar{position:sticky;bottom:0;background:var(--papel);border-top:1px solid var(--linea);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-weight:700;background:var(--indigo);color:var(--papel);border:0;border-radius:8px;padding:12px 18px;min-height:48px;cursor:pointer}
+#estado{font-size:.9rem;color:var(--suave)}
+#respaldo{display:block;width:100%;max-width:860px}
+#respaldo[hidden]{display:none}
+</style>
+
+<main>
+<header>
+  <p class="dato">Bienvenida · respuesta 6B de la tanda única · 17 oct</p>
+  <h1>Nubes y yigüirros sobre la calle</h1>
+  <p>Generé con Weave cinco nubes de día y las mismas de noche, y 29 piezas del yigüirro: de pie, sobre el cable, volando y de noche. Abajo están puestas sobre la calle aprobada. Es una muestra armada con código: la app todavía no las tiene.</p>
+  <p class="dato">8 corridas · 40 créditos · no comprobado en iPhone ni en el visor de claude.ai</p>
+</header>
+
+<section aria-labelledby="t-tel">
+  <h2 id="t-tel">Ojo: en el teléfono hoy no se ve el cielo</h2>
+  <p>En la Q, a 375 × 667, la calle se ve de los techos para abajo. Las nubes y los pájaros del cable quedan fuera. Además, el yigüirro a tamaño real mide unos 12 px en pantalla.</p>
+  <div class="dos">
+    <figure>
+      <img src="img/telefono-b.jpg" alt="La franja que se ve hoy en el teléfono, con un yigüirro en el techo, otro saltando en la acera y otro volando cerca." width="750" height="363">
+      <figcaption>Como está hoy: el yigüirro va donde sí se ve (techo, acera y volando más cerca). Las nubes no salen.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/telefono-a.jpg" alt="La calle entera a ancho de teléfono, con nubes y pájaros en el cable." width="750" height="560">
+      <figcaption>Con más cielo: se ven nubes y cables, pero la calle crece unos 100 px y empuja los botones hacia abajo (medido contra una captura de la Q).</figcaption>
+    </figure>
+  </div>
+  <p>Te dejo la pregunta en el hilo.</p>
+</section>
+
+<section aria-labelledby="t-dia">
+  <h2 id="t-dia">De día</h2>
+  <figure>
+    <img src="img/calle-dia.jpg" alt="La calle de día con cuatro nubes detrás de los cables, dos yigüirros sobre los cables y uno volando." width="1600" height="1195">
+    <figcaption>Las nubes quedan detrás de los cables, los postes y los techos. Un yigüirro canta en el cable de arriba, otro está posado en el segundo cable y otro vuela.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/calle-dia-cerca.jpg" alt="Acercamiento: los dos yigüirros con las patas sobre los cables." width="1300" height="420">
+    <figcaption>De cerca: las patas agarran el cable de la escena. El código gira el pájaro unos 4 grados para que siga la curva del cable.</figcaption>
+  </figure>
+  <label for="c-dia">¿Qué cambiarías de día?</label>
+  <textarea id="c-dia"></textarea>
+</section>
+
+<section aria-labelledby="t-noche">
+  <h2 id="t-noche">De noche</h2>
+  <figure>
+    <img src="img/calle-noche.jpg" alt="La calle de noche con las mismas nubes en azul oscuro con borde de luna y dos yigüirros quietos en el cable." width="1600" height="1195">
+    <figcaption>Las mismas nubes, en azul oscuro con un borde de luz de luna. En la muestra puse los yigüirros quietos de noche: uno duerme y otro se acicala. Si los querés volando también de noche, se puede.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/calle-noche-cerca.jpg" alt="Acercamiento de noche: dos yigüirros en colores apagados sobre los cables claros." width="1300" height="420">
+    <figcaption>Los pájaros de noche son otra corrida de Weave con los colores apagados, igual que la escena apaga al perro y la bici.</figcaption>
+  </figure>
+  <label for="c-noche">¿Qué cambiarías de noche?</label>
+  <textarea id="c-noche"></textarea>
+</section>
+
+<section aria-labelledby="t-vuelo">
+  <h2 id="t-vuelo">El vuelo</h2>
+  <figure>
+    <img src="img/vuelo.gif" alt="Animación: un yigüirro cruza el cielo aleteando de izquierda a derecha." width="1400" height="440">
+    <figcaption>Animación de prueba con los cuadros 1 a 4 de la hoja de vuelo, alineados por la punta del pico. El aleteo es de 4 dibujos; en la app se puede alternar más lento o planear más.</figcaption>
+  </figure>
+  <label for="c-vuelo">¿Qué cambiarías del vuelo?</label>
+  <textarea id="c-vuelo"></textarea>
+</section>
+
+<section aria-labelledby="t-piezas">
+  <h2 id="t-piezas">Todas las piezas, ya recortadas</h2>
+  <p>Cada pieza está sobre el color del cielo para que se vea el recorte. Aquí todas tienen la misma altura, así que no se ve su tamaño real. Los números van de izquierda a derecha y de arriba abajo.</p>
+  <figure>
+    <img src="img/cable-dia-a.jpg" alt="Seis yigüirros de día sobre el cable: tres de pie, uno cantando, uno acicalándose y uno dormido." width="928" height="592">
+    <figcaption>Sobre el cable, A: 1 a la derecha · 2 a la izquierda · 3 mirando · 4 cantando · 5 acicalándose · 6 dormido. Weave dibujó inclinado el cable de 1, 2 y 3: puestos en la calle quedan girados de 14 a 19 grados. 4, 5 y 6 entran derechos.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/cable-dia-b.jpg" alt="Cinco yigüirros de día sobre el cable, el último con las alas abiertas a punto de salir." width="964" height="592">
+    <figcaption>Sobre el cable, B: 1 a la derecha · 2 a la izquierda · 3 a la derecha · 4 con la cola arriba · 5 a punto de volar. 2 queda girada unos 7 grados; las demás, unos 11 a 17.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/cable-noche.jpg" alt="Los seis yigüirros de A con los colores de noche." width="928" height="592">
+    <figcaption>De noche: las mismas seis de A, con colores apagados y borde de luna.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/posado-dia.jpg" alt="Seis yigüirros de día de pie, sin cable." width="976" height="592">
+    <figcaption>De pie, para la acera o el techo: 1 a la derecha · 2 a la izquierda · 3 mirando · 4 cantando · 5 saltando · 6 esponjado.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/vuelo-dia.jpg" alt="Seis cuadros del yigüirro volando." width="1492" height="592">
+    <figcaption>Volando: 1 alas arriba · 2 alas bajando · 3 abajo · 4 planeo · 5 despega · 6 aterriza.</figcaption>
+  </figure>
+  <div class="dos">
+    <figure>
+      <img src="img/nubes-dia.jpg" alt="Cinco nubes blancas con sombra celeste." width="1285" height="392">
+      <figcaption>Nubes de día: grande, mediana, mediana con una bola alta, pequeña y alargada.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/nubes-noche.jpg" alt="Las mismas cinco nubes en azul oscuro con borde crema." width="1286" height="392">
+      <figcaption>Las mismas de noche, misma forma y mismo lugar.</figcaption>
+    </figure>
+  </div>
+  <label for="c-piezas">¿Alguna pieza sobra o falta?</label>
+  <textarea id="c-piezas"></textarea>
+</section>
+
+<section aria-labelledby="t-saber">
+  <h2 id="t-saber">Lo que tenés que saber</h2>
+  <ul>
+    <li>Weave copió las poses de la primera hoja en las hojas del cable, aunque le pedí poses nuevas. Por eso varias se repiten entre A, B y «De pie».</li>
+    <li>En las hojas del cable, Weave puso una raya fucsia como cable falso. El código la borra y apoya las patas sobre el cable real de la calle, así sirve de día y de noche.</li>
+    <li>El yigüirro de Weave tiene el dorso un poco más verdoso que el real, que es café oliva con el pecho color arcilla. Si lo querés más café, es una corrida más.</li>
+    <li>Cómo se mueven en la app (nubes que pasan lento, el pájaro que llega y se va) lo escribe App en el spec y lo aprobás antes de construirlo.</li>
+  </ul>
+</section>
+</main>
+
+<div class="copiar">
+  <button type="button" id="btn">Copiar mis comentarios</button>
+  <span id="estado" role="status"></span>
+  <textarea id="respaldo" hidden readonly aria-label="Tus comentarios para copiar"></textarea>
+</div>
+
+<script>
+(function(){
+  var ids=[['c-dia','De día'],['c-noche','De noche'],['c-vuelo','El vuelo'],['c-piezas','Piezas']];
+  var KEY='nubes-yiguirro-17oct';
+  try{var g=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(function(p){if(g[p[0]])document.getElementById(p[0]).value=g[p[0]];});}catch(e){}
+  ids.forEach(function(p){document.getElementById(p[0]).addEventListener('input',function(){
+    try{var o={};ids.forEach(function(q){o[q[0]]=document.getElementById(q[0]).value;});localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
+  });});
+  function texto(){
+    var l=['Nubes y yigüirros:'];
+    ids.forEach(function(p){var v=document.getElementById(p[0]).value.trim();l.push(p[1]+': '+(v||'sin cambios'));});
+    return l.join('\n');
+  }
+  var est=document.getElementById('estado'),resp=document.getElementById('respaldo');
+  document.getElementById('btn').addEventListener('click',function(){
+    var t=texto();
+    function plan(){resp.hidden=false;resp.value=t;resp.focus();resp.select();est.textContent='Seleccioné el texto: copialo y pegalo en el hilo.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){est.textContent='Copiado. Pegalo en el hilo de Diseño.';},plan);
+    }else{plan();}
+  });
+})();
+</script>
