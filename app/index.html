@@ -500,6 +500,12 @@ body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:n
 }
 /* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
 input,select{padding:11px 12px}
+/* v7.63 · spec 6m.3 (LENGUAJE 3) · densidad: siempre normal; con la ventana de menos de 700 px de alto o de 375 de ancho, compacta (body.compacta, lo pone densidad()).
+   Se decide al abrir y al girar, no al bajar: cuando cambia solo el alto (las barras de Safari, el teclado) no cambia. Nunca se achica la letra: se quita relleno de arriba y de abajo.
+   El de los lados no se toca: las flechitas siguen en ancho − 43 (6m.9). La letra grande espera W12 */
+body.compacta main{padding-top:14px}
+body.compacta #view .lead{margin-bottom:14px}
+body.compacta #view .card:not(.fila),body.compacta #view .focus-card,body.compacta #view .tip-card{padding-top:16px;padding-bottom:16px;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -529,6 +535,10 @@ input,select{padding:11px 12px}
    2. Every string goes through t(key); ES and EN are checked at startup.
    3. One question per screen. */
 /* interruptores (spec 6l P: «dejémoslo fácil de quitar si no me gusta»): en false, la app hace lo de antes */
+/* v7.63 · spec 6m.3 (LENGUAJE 3) · la densidad se decide al abrir (aquí, antes del primer dibujo) y al girar: un cambio de ancho, orientationchange o el change de screen.orientation;
+   con solo el alto (las barras de Safari, el teclado) no se vuelve a decidir. Va antes que todo lo demás que escucha resize (el recorrido): al girar con un paso abierto, el marco se coloca con la densidad nueva */
+let densW=-1;function densidad(giro){const w=innerWidth;if(!giro&&w===densW)return;densW=w;document.body.classList.toggle('compacta',innerHeight<700||w<375);}
+addEventListener('resize',()=>densidad(false));addEventListener('orientationchange',()=>densidad(true));try{screen.orientation&&screen.orientation.addEventListener('change',()=>densidad(true));}catch(e){}densidad(true);
 const SW_VIAJE=true; /* spec 6l T5 · «Siguiente»: se apaga, la página viaja sola (550 ms) y se enciende con 0,2 s; «Saltar» con fundido de 220 ms. Con false, como v7.56: el marco viaja encendido (300 ms) y «Saltar» cierra de una vez */
 const SW_ACLARA=true; /* spec 6l T5 · el paso 2 de Hoy ilumina la tarjeta entera del pago (.focus-card), no solo «Ya pagué»; con false, como v7.56 */
 const SW_PUNTITO=true; /* spec 6l T5 (círculo A, siempre) · un círculo gris translúcido «toca» «Ya pagué» mientras el paso esté abierto; deja de latir al primer toque; quieto con «reducir movimiento»; con false, sin círculo */
