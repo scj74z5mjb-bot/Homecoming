@@ -61,6 +61,7 @@ body.completa #plegar{display:inline-block}
 .isla{position:relative} .dia .isla{background:var(--b-dia-cab)} .noche .isla{background:var(--b-noche-cab)}
 .isla::after{content:"";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
 .isla.corta::after{display:none}
+.estrecha .cab{padding:0 12px} .estrecha .logo{font-size:1.35rem;gap:6px} .estrecha .cab .bt{padding:0 10px;font-size:15px}
 .isla.muesca::after{bottom:auto;top:0;width:160px;height:30px;border-radius:0 0 18px 18px}
 .barra-inicio{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#252B3A;opacity:.85;z-index:5}
 .barra-inicio.clara{background:#EFE8DA}
@@ -126,7 +127,7 @@ var V = __VARIANTES__;
     var clave = versionPara(h); var conf = V[clave==='cielo' && est.paj==='x2' ? 'grandes' : clave];
     if(clave==='q' && est.paj==='x2') conf = V.q2; // al doble sin cielo: el del techo baja al antepecho
     var modo = est.hora, m = conf[modo];
-    var p = el('div','pantalla '+modo+(est.mov==='si'&&!reduce?' mueve':'')); p.style.width=w+'px'; p.style.height=h+'px';
+    var p = el('div','pantalla '+(w<360?'estrecha ':'')+modo+(est.mov==='si'&&!reduce?' mueve':'')); p.style.width=w+'px'; p.style.height=h+'px';
     if(seg && seg[0]) p.appendChild(el('div','isla'+(seg[0]<40?' corta':'')+(seg[2]||''))).style.height=seg[0]+'px';
     p.appendChild(el('div','cab','<div class="logo"><i></i>homecoming</div><div class="bts"><div class="bt" style="width:42px;padding:0">☀︎</div><div class="bt">English</div></div>'));
     var r = conf.recorte, s = w/1600, alto = (r[1]-r[0])*s;
@@ -175,7 +176,7 @@ var V = __VARIANTES__;
       fig.appendChild(el('figcaption','', nombre+' · '+w+' × '+h+(k<1?' · se ve al '+Math.round(k*100)+' %':' · tamaño real')));
       cont.appendChild(fig);
     });
-    document.getElementById('nota').textContent = claves.join(' · ') + '. «Cielo si cabe» usa un corte de prueba de '+CORTE+' px de alto. Los marcos llevan la isla (en el 14, la muesca) y la barra de inicio; la isla empuja el contenido hacia abajo y la pantalla se baja con el dedo si no cabe. El corte de 800 se mide con el alto entero de la pantalla. «Sin cielo» es el recorte desde los techos en todos los tamaños; la Q de verdad ya muestra algo de cielo en pantallas altas. De noche los yigüirros se quedan en el cable y no vuelan: lo decidí yo y se puede cambiar; sin cielo no hay cable, así que de noche no hay pájaros. «Quieta» deja el que vuela fijo en el cielo; sin cielo lo quita.';
+    document.getElementById('nota').textContent = claves.join(' · ') + '. «Cielo si cabe» usa un corte de prueba de '+CORTE+' px de alto. El 14 y el Pro Max llevan la muesca o la isla y la barra de inicio; el SE, solo la franja de arriba; la isla empuja el contenido hacia abajo y la pantalla se baja con el dedo si no cabe. El corte de 800 se mide con el alto entero de la pantalla. «Sin cielo» es el recorte desde los techos en todos los tamaños; la Q de verdad ya muestra algo de cielo en pantallas altas. De noche los yigüirros se quedan en el cable y no vuelan: lo decidí yo y se puede cambiar; sin cielo no hay cable, así que de noche no hay pájaros. «Quieta» deja el que vuela fijo en el cielo; sin cielo lo quita.';
     document.querySelectorAll('.chip[data-g]').forEach(function(b){ b.setAttribute('aria-pressed', est[b.dataset.g]===b.dataset.v ? 'true':'false'); });
     try{ localStorage.setItem('bienvenidas-17oct', JSON.stringify(est)); }catch(e){}
   }
