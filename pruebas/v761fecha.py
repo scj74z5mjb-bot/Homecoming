@@ -15,7 +15,7 @@ while True:
     except OSError: continue
 threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http://127.0.0.1:{port}'
 MES = {'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(), 'en': 'January February March April May June July August September October November December'.split()}
-ABR = {'es': 'ene. feb. mar. abr. may. jun. jul. ago. sep. oct. nov. dic.'.split(), 'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()}
+ABR = {'es': 'ene. feb. mar. abr. may. jun. jul. ago. sept. oct. nov. dic.'.split(), 'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()}
 def deuda(id, name, type, balance, min, apr): return {'id': id, 'onb': False, 'name': name, 'type': type, 'balance': balance, 'apr': apr, 'min': min, 'due': 15, 'ins': 0}
 TAR = deuda('t', 'Tarjeta', 'card', 200000, 20000, 36); PRE = deuda('u', 'Préstamo', 'loan', 900000, 40000, 24)
 def parte(base, bud, met, id):
