@@ -61,11 +61,13 @@ R('<img class="bz-brillo bz-ventanas" src="stk/barrio-ventanas-brillo.png" alt="
 
 # 2 · CSS
 import math
-# cuadros del aleteo: orden 1,2,3,2,1,4,4, 90 ms cada uno (630 ms la vuelta); cada cuadro se ve solo en sus séptimos
+# cuadros del aleteo: VU['orden'] dice qué cuadro va en cada paso de VU['cuadro_ms'] (el viejo: 1,2,3,2,1,4,4 a 90 ms, 630 ms la vuelta);
+# cada cuadro se ve solo en sus pasos
+NP = len(VU['orden']); NC = len(VU['cuadros']); VUELTA = ('%gs' % (NP * VU['cuadro_ms'] / 1000)).lstrip('0')
 def fk(k):
     on = [i for i, o in enumerate(VU['orden']) if o == k]
-    st = [f"{round(i / 7 * 100, 3)}%{{opacity:{1 if i in on else 0}}}" for i in range(7)]
-    return f"@keyframes bzF{k + 1}{{{''.join(st)}100%{{opacity:{1 if 6 in on else 0}}}}}"
+    st = [f"{round(i / NP * 100, 3)}%{{opacity:{1 if i in on else 0}}}" for i in range(NP)]
+    return f"@keyframes bzF{k + 1}{{{''.join(st)}100%{{opacity:{1 if NP - 1 in on else 0}}}}}"
 # la pasada: solo transform (translate en % de la escena: .bz-vuelo mide lo mismo que la escena), en un arco de seno
 pas = VU['pasada_s'] / VU['ciclo_s'] * 100
 cam = [f"{round(q * pas, 3)}%{{transform:translate({round(VU['sale'] + q * (VU['llega'] - VU['sale']), 3)}%,calc(var(--y) - var(--s) * {round(math.sin(math.pi * q), 4)}))}}"
@@ -89,10 +91,12 @@ CSS = ('/* v7.72 · nubes, yigüirros y luces (tanda única 1A, 2A, 6B, 7A; «Ci
   '.bz-vuelo img{position:absolute;top:0;max-width:none;height:auto;opacity:0}\n'
   '.bz-vuelo .bz-f1{opacity:1}\n'
   f'.bz-fin .bz-vuelo{{animation:bzVuela {VU["ciclo_s"]}s linear 1.5s infinite}} /* espera fuera de la escena y entra por la izquierda */\n'
-  f'.bz-fin .bz-vuelo .bz-f1{{animation:bzF1 .63s step-end infinite}}.bz-fin .bz-vuelo .bz-f2{{animation:bzF2 .63s step-end infinite}}.bz-fin .bz-vuelo .bz-f3{{animation:bzF3 .63s step-end infinite}}.bz-fin .bz-vuelo .bz-f4{{animation:bzF4 .63s step-end infinite}}\n'
+  + ''.join(f'.bz-fin .bz-vuelo .bz-f{k + 1}{{animation:bzF{k + 1} {VUELTA} step-end infinite}}' for k in range(NC)) + '\n'
+  + (f'.bz-ave{{aspect-ratio:1}}.bz-fin .bz-ave{{animation:bzOla {VUELTA} ease-in-out infinite}} /* la ráfaga sube un poco y la pausa baja: el ancho manda en el alto */\n'
+     f'@keyframes bzOla{{0%,100%{{transform:translateY(0)}}{round(100 * VU["orden"].index(NC - 1) / NP, 3)}%{{transform:translateY(-{VU["ola"]}%)}}}}\n' if VU.get('ola') else '') +
   f"@keyframes bzVuela{{{''.join(cam)}100%{{transform:translate({VU['llega']}%,var(--y))}}}}\n"
-  + ''.join(fk(k) + '\n' for k in range(4)) +
-  '@media (prefers-reduced-motion:reduce){.bz-nube,.bz-vuelo,.bz-vuelo img,.bz-luces,.bz-estrellas.bz-arte{animation:none!important}.bz-luces{opacity:1!important}'
+  + ''.join(fk(k) + '\n' for k in range(NC)) +
+  '@media (prefers-reduced-motion:reduce){.bz-nube,.bz-vuelo,.bz-vuelo img,' + ('.bz-ave,' if VU.get('ola') else '') + '.bz-luces,.bz-estrellas.bz-arte{animation:none!important}.bz-luces{opacity:1!important}'
   '.bz-vuelo{transform:translate(var(--qx),var(--qy))}.bz-v-bajo{display:none!important}.bz-vuelo .bz-f1{opacity:1}}\n')
 R('.bz-dia{opacity:0}', CSS + '.bz-dia{opacity:0}')
 

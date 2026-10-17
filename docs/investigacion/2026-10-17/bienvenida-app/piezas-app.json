@@ -60,7 +60,7 @@
    "left": 26.669,
    "top": 2.235,
    "width": 25.831,
-   "bottom": 14.029,
+   "bottom": 14.114,
    "deriva": 7.259
   },
   "nube-dia-1": {
@@ -68,7 +68,7 @@
    "left": 10.831,
    "top": 8.371,
    "width": 10.831,
-   "bottom": 14.934,
+   "bottom": 15.106,
    "deriva": 17.311
   },
   "nube-dia-2": {
@@ -76,7 +76,7 @@
    "left": 62.5,
    "top": 18.415,
    "width": 23.331,
-   "bottom": 24.478,
+   "bottom": 24.617,
    "deriva": 8.036
   },
   "nube-dia-3": {
@@ -84,7 +84,7 @@
    "left": 85.419,
    "top": 2.235,
    "width": 15.831,
-   "bottom": 11.528,
+   "bottom": 11.872,
    "deriva": 11.844
   },
   "nube-noche-0": {
@@ -192,40 +192,72 @@
  "vuelo": {
   "cuadros": [
    {
-    "src": "barrio-yig-vuelo-1.png",
-    "width": 100.0,
+    "src": "barrio-yig-aleteo-1.png",
+    "width": 100.554,
     "left": -96.8,
-    "mtop": -47.12
+    "mtop": -46.038
    },
    {
-    "src": "barrio-yig-vuelo-2.png",
-    "width": 105.6,
-    "left": -100.0,
-    "mtop": -7.52
+    "src": "barrio-yig-aleteo-2.png",
+    "width": 100.554,
+    "left": -96.8,
+    "mtop": -46.038
    },
    {
-    "src": "barrio-yig-vuelo-3.png",
-    "width": 102.0,
-    "left": -98.4,
-    "mtop": -7.52
+    "src": "barrio-yig-aleteo-3.png",
+    "width": 100.554,
+    "left": -96.8,
+    "mtop": -46.038
    },
    {
-    "src": "barrio-yig-vuelo-4.png",
-    "width": 106.4,
-    "left": -102.8,
-    "mtop": -3.0
+    "src": "barrio-yig-aleteo-4.png",
+    "width": 100.554,
+    "left": -96.8,
+    "mtop": -46.038
+   },
+   {
+    "src": "barrio-yig-aleteo-5.png",
+    "width": 100.554,
+    "left": -96.8,
+    "mtop": -46.038
+   },
+   {
+    "src": "barrio-yig-aleteo-6.png",
+    "width": 100.554,
+    "left": -96.8,
+    "mtop": -46.038
+   },
+   {
+    "src": "barrio-yig-aleteo-7.png",
+    "width": 100.554,
+    "left": -96.8,
+    "mtop": -46.038
    }
   ],
   "orden": [
    0,
    1,
    2,
-   1,
-   0,
    3,
-   3
+   4,
+   5,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6
   ],
-  "cuadro_ms": 90,
+  "cuadro_ms": 50,
+  "ola": 12,
   "pasada_s": 9,
   "ciclo_s": 16,
   "sale": -7.5,
@@ -238,17 +270,17 @@
     0.43,
     23.998
    ],
-   "arriba": 12.737,
-   "abajo": 21.93
+   "arriba": 12.067,
+   "abajo": 21.172
   },
   "bajo": {
    "ancho": 6.25,
    "y": 53.011,
    "sube": 3.348,
-   "arriba": 45.718,
-   "abajo": 57.805
+   "arriba": 44.804,
+   "abajo": 56.771
   },
-  "nota": "cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo; arriba y abajo: lo más alto y lo más bajo de su pasada, en % del alto de la escena"
+  "nota": "cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo; orden: un cuadro por paso de cuadro_ms; ola: lo que sube la ráfaga, en % del ancho del vuelo; arriba y abajo: lo más alto y lo más bajo de su pasada, en % del alto de la escena"
  },
  "umbral": {
   "cielo": 0.0929,

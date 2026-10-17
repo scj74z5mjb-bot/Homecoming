@@ -138,25 +138,28 @@ var V = __VARIANTES__;
     m.nubes.forEach(function(n,i){ var e=img(n.src+'.png','left:'+n.left+'px;top:'+n.top+'px;width:'+n.w+'px;--dur:'+(38+i*9)+'s'); e.className='nube'; mundo.appendChild(e); });
     mundo.appendChild(img('frente-'+modo+'.webp','')).className='base';
     m.pajaros.forEach(function(b){ mundo.appendChild(img(b.src+'.png','left:'+b.left+'px;top:'+b.top+'px;width:'+b.w+'px;transform-origin:'+b.ox+'px '+b.oy+'px;transform:rotate('+b.rot+'deg)')); });
-    if(m.vuelo){ var f = img('yig-vuelo-1.png','left:-400px;top:0;width:'+m.vuelo.ancho+'px'); mundo.appendChild(f); vuelos.push({img:f, v:m.vuelo, t0:performance.now()-Math.random()*4000}); }
+    if(m.vuelo){ var f = img('yig-aleteo-1.png','left:-400px;top:0;width:'+m.vuelo.ancho+'px'); mundo.appendChild(f); vuelos.push({img:f, v:m.vuelo, t0:performance.now()-Math.random()*4000}); }
     cam.appendChild(mundo); escena.appendChild(cam); p.appendChild(escena);
     p.appendChild(el('div','texto','<div class="ceja">TU COMPAÑERO FINANCIERO</div><h2 class="titulo">Tu ritmo. Tu plan.</h2><p>Entendé tu deuda, planeá según tu vida y mirá tu progreso. Sin juicios, sean como sean tus números.</p><p>Un plan puede cambiar. Tu valor no.</p><div class="b1">Empezar</div><div class="b2">Ver con datos de ejemplo</div><p class="pie">No necesitás cuenta. Tus datos financieros se quedan con vos.</p>'));
     return {el:p, clave:clave};
   }
-  var ORDEN=[0,1,2,1,0,3,3], FR=['yig-vuelo-1','yig-vuelo-2','yig-vuelo-3','yig-vuelo-4'];
+  // aleteo nuevo (Wilmer, 17 oct 22:19Z: «que vuelen de una forma natural»): dos aleteos de 6 cuadros a 50 ms y 400 ms de alas cerradas;
+  // la ráfaga sube un poco y la pausa baja (OLA, en % del ancho del vuelo). Los 7 cuadros tienen el mismo tamaño y el pico en el mismo sitio.
+  var PASO=50, ORDEN=[0,1,2,3,4,5,0,1,2,3,4,5,6,6,6,6,6,6,6,6], FR=['yig-aleteo-1','yig-aleteo-2','yig-aleteo-3','yig-aleteo-4','yig-aleteo-5','yig-aleteo-6','yig-aleteo-7'], OLA=12, SUBE=0.6;
+  function ola(t){ var p=(t%(PASO*ORDEN.length))/(PASO*ORDEN.length); return p<SUBE ? (1-Math.cos(Math.PI*p/SUBE))/2 : (1+Math.cos(Math.PI*(p-SUBE)/(1-SUBE)))/2; }
   function anima(now){
     vuelos.forEach(function(o){
       var P = V._piezas, v=o.v, ciclo=16000, t=((now-o.t0)%ciclo+ciclo)%ciclo, dur=9000;
       var fijo = (reduce || est.mov==='no'); if(fijo){ if(v.quieto==null){ o.img.style.left='-400px'; return; } t = dur*v.quieto[0]; }
       if(t>dur){ o.img.style.left='-400px'; return; }
-      var q=t/dur, k=FR[ORDEN[Math.floor(t/90)%ORDEN.length]], pz=P[k], sc=v.ancho/P.FR1w;
+      var q=t/dur, k=FR[ORDEN[Math.floor(t/PASO)%ORDEN.length]], pz=P[k], sc=v.ancho/P.FR1w;
       if(o.img.dataset.k!==k){ o.img.src='img/'+k+'.png'; o.img.dataset.k=k; o.img.style.width=(pz.w*sc)+'px'; }
-      var x = -120 + q*(1600+240), y = fijo ? v.quieto[1] : v.y - v.sube*Math.sin(Math.PI*q) + (k==='yig-vuelo-4'?4:0);
+      var x = -120 + q*(1600+240), y = fijo ? v.quieto[1] : v.y - v.sube*Math.sin(Math.PI*q) - OLA/100*pz.w*sc*ola(t);
       o.img.style.left=(x - pz.pico[0]*sc)+'px'; o.img.style.top=(y - pz.pico[1]*sc)+'px';
     });
     requestAnimationFrame(anima);
   }
-  V._piezas.FR1w = V._piezas['yig-vuelo-1'].w;
+  V._piezas.FR1w = V._piezas['yig-vuelo-1'].w; // el ancho del vuelo (v.ancho) se mide con el cuadro 1 viejo; los nuevos tienen el mismo cuerpo
   function pinta(){
     vuelos = [];
     var cont = document.getElementById('aparatos'); cont.innerHTML='';

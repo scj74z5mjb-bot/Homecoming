@@ -5,7 +5,7 @@
 #   la escena de la Q: docs/investigacion/2026-10-14/casa-weave/barrio/escena-{dia,noche}.webp (1400 × 1045)
 #   la escena grande (para la máscara del cielo): /mnt/project-files/diseno/weave-17oct/calle-{dia,noche}-base.png (2400 × 1792)
 #   las luces de noche (2A): /mnt/project-files/diseno/weave-15oct/noche-luces-nano.png (2400 × 1792)
-#   nubes y yigüirros: /mnt/project-files/diseno/weave-17oct/piezas/*.png
+#   nubes y yigüirros: /mnt/project-files/diseno/weave-17oct/piezas/*.png; nubes de día nuevas y el aleteo nuevo: /mnt/project-files/diseno/weave-17oct-viva/ (VIVA-17)
 #   dónde va cada pieza: docs/investigacion/2026-10-17/bienvenidas/img/variantes.json (la maqueta de bienvenidas, mundo de 1600 px)
 # Salidas en <carpeta>/stk/ y <carpeta>/piezas-app.json. Todo lo que se coloca va en % de la escena, así sirve a cualquier tamaño.
 import sys, os, json
@@ -95,8 +95,11 @@ for g in ('a', 'b'):
                                        'estrellas': n, 'que': 'las estrellas de la noche con luces: en un disco de 16 px alrededor de cada una, solo lo que brilla más que el cielo; titilan sobre las de la escena'}
 
 # 5 · piezas: nubes, yigüirros en el cable, en el techo, en el antepecho, en la acera, y el que vuela (4 cuadros)
+# nubes de día más esponjosas y de línea clara (Wilmer, 17 oct 22:19Z: «de día sí podrían ser las nubes un poquito… menos marcadas… más esponjositas»;
+# corrida 5b4ef37f, mismas cinco nubes y casi el mismo tamaño). NUBES=viejas deja las del 17 oct. Las de noche no cambian («De noche se ven perfectas»).
+NUBES_DIA = W17 + 'piezas/' if os.environ.get('NUBES') == 'viejas' else '/mnt/project-files/diseno/weave-17oct-viva/piezas-nubes/'
 def guarda(src, ancho_mundo):
-    p = Image.open(W17 + f'piezas/{src}.png')
+    p = Image.open((NUBES_DIA if src.startswith('nube-dia') else W17 + 'piezas/') + f'{src}.png')
     w = min(p.width, round(ancho_mundo * DENS)); h = round(p.height * w / p.width)
     p.resize((w, h), Image.LANCZOS).save(f'{STK}/barrio-{src}.png', optimize=True)
     return p.width, p.height
@@ -122,24 +125,44 @@ pieza('acera', V['q']['dia']['pajaros'][1])
 # el del antepecho de la ventana de la derecha (el de «al doble» sin cielo, a tamaño normal): cuando el techo no cabe
 P = V['_piezas']['yig-posado-2']; s = 70 * MW / 2400 / P['w']
 pieza('antepecho', {'src': 'yig-posado-2', 'left': 1500 * MW / 2400, 'top': 1086 * MW / 2400 - P['pie_y'] * s, 'w': 70 * MW / 2400})
-# el que vuela: 4 cuadros alineados en el pico; ancho del cuadro 1 en % de la escena; el resto en % de ese ancho
+# el que vuela. VUELO=viejo deja los 4 cuadros de la hoja del 17 oct (1-2-3-2-1-4-4 a 90 ms).
+# Si no, el aleteo nuevo (Wilmer, 17 oct 22:19Z: «que vuelen de una forma natural… más cuadros»): 7 cuadros que salen todos
+# del mismo lienzo (ediciones de un mismo cuadro), así que ya vienen alineados; ráfaga de dos aleteos de 6 cuadros a 50 ms y
+# una pausa de alas cerradas de 400 ms, con una ola chica (sube al aletear, baja en la pausa): así vuelan los zorzales (viva-wil/NOTAS.md).
 F1 = V['_piezas']['yig-vuelo-1']['w']
 vmax = max(V['cielo']['dia']['vuelo']['ancho'], V['q']['dia']['vuelo']['ancho'])
 cuadros = []
-for k in range(1, 5):
-    pz = V['_piezas'][f'yig-vuelo-{k}']
-    guarda(f'yig-vuelo-{k}', vmax * pz['w'] / F1)
-    cuadros.append({'src': f'barrio-yig-vuelo-{k}.png', 'width': pct(pz['w'], F1), 'left': -pct(pz['pico'][0], F1), 'mtop': round(-pct(pz['pico'][1], F1) + (4.6 if k == 4 else 0), 3)})   # el cuadro 4 baja 4 px del mundo, como en la maqueta (≈ 4,6 % del ancho del vuelo)
-info['vuelo'] = {'cuadros': cuadros, 'orden': [0, 1, 2, 1, 0, 3, 3], 'cuadro_ms': 90, 'pasada_s': 9, 'ciclo_s': 16, 'sale': pct(-120, MW), 'llega': pct(MW + 120, MW),
+ALE = '/mnt/project-files/diseno/weave-17oct-viva/recortes/'
+VIEJO = os.environ.get('VUELO') == 'viejo'
+if VIEJO:
+    for k in range(1, 5):
+        pz = V['_piezas'][f'yig-vuelo-{k}']
+        guarda(f'yig-vuelo-{k}', vmax * pz['w'] / F1)
+        cuadros.append({'src': f'barrio-yig-vuelo-{k}.png', 'width': pct(pz['w'], F1), 'left': -pct(pz['pico'][0], F1), 'mtop': round(-pct(pz['pico'][1], F1) + (4.6 if k == 4 else 0), 3)})   # el cuadro 4 baja 4 px del mundo, como en la maqueta (≈ 4,6 % del ancho del vuelo)
+    orden, cuadro_ms, ola = [0, 1, 2, 1, 0, 3, 3], 90, 0
+    alto_rel = lambda: (max(V['_piezas'][f'yig-vuelo-{i}']['pico'][1] for i in range(1, 5)) / F1,
+                        max(V['_piezas'][f'yig-vuelo-{i}']['h'] - V['_piezas'][f'yig-vuelo-{i}']['pico'][1] + (4 if i == 4 else 0) * F1 / vmax for i in range(1, 5)) / F1)
+else:
+    A = json.load(open(ALE + 'cuadros.json'))
+    NOM = ['a', 'treinta', 'nivel', 'abajo4', 'abajo5', 'subida2', 'plegado2']   # arriba, bajando, nivel, abajo (dos), subida plegando, alas cerradas
+    W, H = A['caja'][2] - A['caja'][0], A['caja'][3] - A['caja'][1]
+    px, py = A['pico']
+    # el cuerpo (de la punta de la cola al pico) mide lo mismo que en el cuadro 1 viejo
+    wpct = 100 * W / (px - A['cola_x']) * V['_piezas']['yig-vuelo-1']['pico'][0] / F1
+    for k, n in enumerate(NOM):
+        q = Image.open(ALE + f'{n}.png'); w = min(q.width, round(vmax * wpct / 100 * DENS)); h = round(q.height * w / q.width)
+        q.resize((w, h), Image.LANCZOS).save(f'{STK}/barrio-yig-aleteo-{k + 1}.png', optimize=True)
+        cuadros.append({'src': f'barrio-yig-aleteo-{k + 1}.png', 'width': round(wpct, 3), 'left': -round(wpct * px / W, 3), 'mtop': -round(wpct * py / W, 3)})
+    orden, cuadro_ms, ola = [0, 1, 2, 3, 4, 5] * 2 + [6] * 8, 50, 12   # ola: lo que sube al aletear, en % del ancho del vuelo
+    alto_rel = lambda: (wpct / 100 * py / W + ola / 100, wpct / 100 * (H - py) / W)
+info['vuelo'] = {'cuadros': cuadros, 'orden': orden, 'cuadro_ms': cuadro_ms, 'ola': ola, 'pasada_s': 9, 'ciclo_s': 16, 'sale': pct(-120, MW), 'llega': pct(MW + 120, MW),
                  'cielo': {'ancho': pct(V['cielo']['dia']['vuelo']['ancho'], MW), 'y': pct(V['cielo']['dia']['vuelo']['y'], MH), 'sube': pct(V['cielo']['dia']['vuelo']['sube'], MH),
                            'quieto': [V['cielo']['dia']['vuelo']['quieto'][0], pct(V['cielo']['dia']['vuelo']['quieto'][1], MH)]},
                  'bajo': {'ancho': pct(V['q']['dia']['vuelo']['ancho'], MW), 'y': pct(V['q']['dia']['vuelo']['y'], MH), 'sube': pct(V['q']['dia']['vuelo']['sube'], MH)},
-                 'nota': 'cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo; arriba y abajo: lo más alto y lo más bajo de su pasada, en % del alto de la escena'}
+                 'nota': 'cada cuadro: width y left en % del ancho del vuelo; mtop es margin-top, que en CSS también se mide sobre el ancho; el pico queda en el punto (0, 0) del vuelo; orden: un cuadro por paso de cuadro_ms; ola: lo que sube la ráfaga, en % del ancho del vuelo; arriba y abajo: lo más alto y lo más bajo de su pasada, en % del alto de la escena'}
 for k in ('cielo', 'bajo'):
-    v = V[k if k == 'cielo' else 'q']['dia']['vuelo']; sc = v['ancho'] / F1
-    arr = max(V['_piezas'][f'yig-vuelo-{i}']['pico'][1] for i in range(1, 5)) * sc
-    aba = max(V['_piezas'][f'yig-vuelo-{i}']['h'] - V['_piezas'][f'yig-vuelo-{i}']['pico'][1] + (4 / sc if i == 4 else 0) for i in range(1, 5)) * sc
-    info['vuelo'][k]['arriba'] = pct(v['y'] - v['sube'] - arr, MH); info['vuelo'][k]['abajo'] = pct(v['y'] + aba, MH)
+    v = V[k if k == 'cielo' else 'q']['dia']['vuelo']; arr, aba = alto_rel()
+    info['vuelo'][k]['arriba'] = pct(v['y'] - v['sube'] - arr * v['ancho'], MH); info['vuelo'][k]['abajo'] = pct(v['y'] + aba * v['ancho'], MH)
 # 6 · cuánto cielo hace falta para cada grupo: lo más alto de cada pieza, en fracción del alto de la escena
 top = lambda ks: round(min(info['piezas'][k]['top'] for k in ks) / 100, 4)
 info['umbral'] = {
