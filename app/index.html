@@ -153,6 +153,14 @@ input::placeholder{color:var(--faint)}
 .door.danger{color:var(--red)}.door.danger .chev{color:var(--red)}
 .card .door{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px}
 .how{margin:-6px 0 14px}
+/* v7.63 · spec 6m.9 (LENGUAJE 11; W8 «a») · todas las flechitas terminan en ancho − 43 (347 a 390, 277 a 320): el borde de adentro de las tarjetas (20 de main + 1 de borde + 22 de relleno).
+   Las filas que no van en una tarjeta meten la flecha hasta esa línea: «¿Cómo funciona esta pantalla?» y las filas de Ajustes, 23 px; en las hojas (22 de relleno + 1 de borde), 20 px;
+   en el tarrito de Progreso (18 de relleno + 1 de borde), 4 px (a menos de 360 el relleno es 16: 6 px, más abajo). En «Datos de ejemplo» el ✓ del elegido va en la misma línea que las flechas.
+   La caja de «Cuánto va a cada deuda este mes» pierde borde y relleno (era la excepción, en 332). La raya de cada fila sigue a todo el ancho */
+.how>.chev,.set-scr .doors .door>.chev{margin-right:23px}
+#sheet .row-btn>.chev,#sheet .door>.chev,#sheet .demo-list .row-btn>.ok{margin-right:20px}
+#jarHero .door>.chev{margin-right:4px}
+#planCard .wz-rows{border:0;border-radius:0;padding:0;background:none}
 .doors{margin-top:22px;border-top:1px solid var(--hair)}.doors .door{border-bottom:1px solid var(--hair);padding:10px 0}
 body.touring{overflow-anchor:none}
 /* spec 6l G · quieto y pegado: la capa del recorrido va en la página (se mueve con lo iluminado sin escuchar el desplazamiento, que en el iPhone avisa tarde); con la pestaña iluminada, fija.
@@ -479,6 +487,7 @@ body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:n
   #jarHero p.body{margin-top:6px!important}
   #jarHero .jar-r,#jarHero>svg{float:right;width:104px;margin:-4px -6px 2px 6px}
   #jarHero .burst{left:auto;right:62px;top:56px}
+  #jarHero .door>.chev{margin-right:6px} /* v7.63 · spec 6m.9 · el relleno del tarrito aquí es 16: la flecha llega a ancho − 43 */
   #jarHero .door{clear:both;margin-top:6px;padding:0} /* unión · la puerta única trae 6 px arriba y abajo y «¿Cómo funciona esta pantalla?» es puerta de 44 px: sin esto, con «El de siempre» la puerta quedaba 15 px bajo las pestañas a 320 × 568 */
 }
 /* a 17 px los campos medían 50; con 11 px arriba y abajo vuelven a 48, igual que el campo de fecha (v7.49) */
