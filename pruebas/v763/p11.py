@@ -12,8 +12,9 @@ Control: cada rótulo de la lista se encuentra en su pantalla (si no, falla por 
 
 Supuestos (el plan no los fija):
   - LENGUAJE 8 nombra como cajitas «Tu deuda, en horas de trabajo» y «Hasta que te paguen» (hoy «Hasta tu día de pago», D3). En la v7.62 son
-    rótulos de tarjetas de Hoy y P18 (v7.64) los pasa a cajitas. Aquí se exigen en minúscula desde la v7.63, estén en tarjeta o en cajita
-    (claves ok_*_horas_* y ok_*_hasta_*). Si la coordinación decide que en la v7.63 siguen en mayúscula hasta P18, esas dos claves se quitan.
+    rótulos de tarjetas de Hoy y P18 (v7.64) los pasa a cajitas. Corregido el 17 oct (revisión independiente, al pegar 6m con el sí de Wilmer):
+    mientras estén en la tarjeta (#hoursCard, #untilCard) van en mayúscula, como dice 6m.7 para las tarjetas; en una cajita, en minúscula
+    (claves ok_*_horas_* y ok_*_hasta_*). Con eso p11 ya se cumplía con la v7.62, como p14: en la v7.63 no hay cajitas todavía.
   - «Rótulo de una tarjeta» = el elemento con ese texto exacto (sin contar mayúsculas) que no está dentro de un botón ni de un enlace y que es el
     primer texto de su caja; si ninguno es el primero (plan_split_h y history, que son rótulos de una sección dentro de la tarjeta o la hoja), los
     que no están en un botón. Así no se confunde con una fila que dice lo mismo («Lo que te queda» y «Gastos del año» en «Tu mes») ni con el
@@ -58,6 +59,14 @@ async def caso(nueva):
             d, L = await rotulo(k)
             R[f'info_{lang}_{nom}'] = d
             R[f'ok_control_{lang}_{nom}_esta'] = bool(L)
+            # revisión independiente (17 oct, al pegar 6m): en la v7.63 las horas y «Hasta tu día de pago» siguen siendo tarjetas de Hoy (#hoursCard,
+            # #untilCard) y 6m.7 dice que los rótulos de las tarjetas siguen en mayúscula; pasan a cajitas con P18 (v7.64). Mientras estén en esa
+            # tarjeta se exige la mayúscula; en una cajita, la primera letra sola y sin espaciado.
+            en_tarjeta = await pg.evaluate("(t)=>[...document.querySelectorAll('#hoursCard>.eyebrow,#untilCard>.eyebrow')].some(e=>e.textContent.trim().toLowerCase()===t.toLowerCase())", d.get('dic') or '')
+            R[f'info_{lang}_{nom}_en_tarjeta_de_hoy'] = en_tarjeta
+            if en_tarjeta:
+                R[f'ok_{lang}_{nom}_tarjeta_en_mayuscula'] = bool(L) and all(mayus(x['visto']) for x in L)
+                continue
             R[f'ok_{lang}_{nom}_solo_la_primera_en_mayuscula'] = bool(L) and all(x['visto'] == d['dic'] for x in L)
             # revisión a tamaño de iPhone (17 oct): en minúscula no lleva el espaciado de letras de las mayúsculas (.07em); se lee el estilo
             # de cada elemento que se ve con ese texto exacto
