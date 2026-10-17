@@ -537,7 +537,7 @@ body.compacta #view .card:not(.fila),body.compacta #view .focus-card,body.compac
 /* interruptores (spec 6l P: «dejémoslo fácil de quitar si no me gusta»): en false, la app hace lo de antes */
 /* v7.63 · spec 6m.3 (LENGUAJE 3) · la densidad se decide al abrir (aquí, antes del primer dibujo) y al girar: un cambio de ancho, orientationchange o el change de screen.orientation;
    con solo el alto (las barras de Safari, el teclado) no se vuelve a decidir. Va antes que todo lo demás que escucha resize (el recorrido): al girar con un paso abierto, el marco se coloca con la densidad nueva */
-let densW=-1;function densidad(giro){const w=innerWidth;if(!giro&&w===densW)return;densW=w;document.body.classList.toggle('compacta',innerHeight<700||w<375);}
+let densW=-1;function densidad(giro){const w=innerWidth;if(!giro&&w===densW)return;if(!giro&&window.visualViewport&&Math.abs(visualViewport.scale-1)>.01)return; /* v7.63 · revisión independiente: al acercar con dos dedos (iPhone) innerWidth cambia; eso no es girar ni abrir, la densidad se queda */densW=w;document.body.classList.toggle('compacta',innerHeight<700||w<375);}
 addEventListener('resize',()=>densidad(false));addEventListener('orientationchange',()=>densidad(true));try{screen.orientation&&screen.orientation.addEventListener('change',()=>densidad(true));}catch(e){}densidad(true);
 const SW_VIAJE=true; /* spec 6l T5 · «Siguiente»: se apaga, la página viaja sola (550 ms) y se enciende con 0,2 s; «Saltar» con fundido de 220 ms. Con false, como v7.56: el marco viaja encendido (300 ms) y «Saltar» cierra de una vez */
 const SW_ACLARA=true; /* spec 6l T5 · el paso 2 de Hoy ilumina la tarjeta entera del pago (.focus-card), no solo «Ya pagué»; con false, como v7.56 */
