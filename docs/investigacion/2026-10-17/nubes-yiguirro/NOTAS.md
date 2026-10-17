@@ -51,3 +51,4 @@ Revisor `revisor-entrega` (revisión independiente). Arreglado:
 - Weave dibujó inclinado el cable falso en A1–A3 y B1, B3–B5 (−19° a 15°): puestas sobre un tramo derecho quedan giradas. Las que entran casi derechas: A4–A6 y las de noche 4–6; B2 queda girada unos 7°.
 - B no tiene versión de noche. Los pájaros de día y de noche están en otras poses y otros lugares: en el fundido de día a noche (0,8 s) se verían dobles si no se apagan antes.
 - La luna no está protegida en `armar_calle.py`; hoy ninguna nube cae sobre ella.
+- Wilmer (17 oct, 18:45:27Z, hilo de Diseño), solo como idea: «siento que they pop up a little bit más allá en que toda la imagen, pero vamos a ver qué tal». Quiere verlos puestos en la bienvenida antes de decidir. Si resaltan, se puede bajar la saturación o adelgazar la línea con código, sin otra corrida. Diseño le avisa cuando estén en la bienvenida.
