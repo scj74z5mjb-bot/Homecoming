@@ -32,7 +32,10 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v763'))
 from _v763 import correr_casos  # noqa: E402
 
-NOMBRES = ['p07', 'p08', 'p09', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17']
+NOMBRES = ['p07', 'p08', 'p09', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p17']
+# p16 (la cajita, 6m.2) entra con su primer uso en la v7.64: hasta entonces falla (no hay cajitas) y no se corre por defecto. SOLO=p16 la corre.
+if 'p16' in os.environ.get('SOLO', ''):
+    NOMBRES.append('p16')
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES]
 
 if __name__ == '__main__':
