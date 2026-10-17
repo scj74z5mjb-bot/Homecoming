@@ -132,6 +132,20 @@ pieza('acera', V['q']['dia']['pajaros'][1])
 # el del antepecho de la ventana de la derecha (el de «al doble» sin cielo, a tamaño normal): cuando el techo no cabe
 P = V['_piezas']['yig-posado-2']; s = 70 * MW / 2400 / P['w']
 pieza('antepecho', {'src': 'yig-posado-2', 'left': 1500 * MW / 2400, 'top': 1086 * MW / 2400 - P['pie_y'] * s, 'w': 70 * MW / 2400})
+# la colita de la perrita (Wilmer, 17 oct 22:19Z: «de vez en cuando mueva la colita… la levanta y ya nada más… súper suave»).
+# Weave la dibujó sobre la misma escena, de día y de noche; viva-wil/cola_pieza.py la recorta. Se levanta girando sobre donde sale del cuerpo,
+# como la cola del títere de su juego (jogolandro-pinolillo, src/limon/titere.ts: una pieza que gira en su pivote, con un resorte). COLA=no la quita.
+COLA = '/mnt/project-files/diseno/weave-17oct-viva/cola/'
+if os.environ.get('COLA') != 'no':
+    info['cola'] = {'giro': [[0, 0], [74, 0], [79, -13], [83, -16], [87, -15], [93, -1.5], [96, 1], [100, 0]], 'ciclo_s': 11, 'espera_s': 3,
+                    'nota': 'giro: [% del ciclo, grados]; negativo levanta la punta. Sube en medio segundo, se queda, baja y se asienta con un rebote chico, una vez cada ciclo'}
+    for modo in ('dia', 'noche'):
+        J = json.load(open(COLA + f'cola-{modo}.json')); q = Image.open(COLA + f'cola-{modo}.png')
+        x0, y0, x1, y1 = J['caja']; px, py = J['pivote']; k = MW / 2400
+        w = min(q.width, round((x1 - x0) * k * DENS)); h = round(q.height * w / q.width)
+        q.resize((w, h), Image.LANCZOS).save(f'{STK}/barrio-cola-{modo}.png', optimize=True)
+        info['cola'][modo] = {'src': f'barrio-cola-{modo}.png', 'left': pct(x0 * k, MW), 'top': pct(y0 * k, MH), 'width': pct((x1 - x0) * k, MW),
+                              'origen': [pct(px - x0, x1 - x0), pct(py - y0, y1 - y0)]}
 # el que vuela. VUELO=viejo deja los 4 cuadros de la hoja del 17 oct (1-2-3-2-1-4-4 a 90 ms).
 # Si no, el aleteo nuevo (Wilmer, 17 oct 22:19Z: «que vuelen de una forma natural… más cuadros»): 7 cuadros que salen todos
 # del mismo lienzo (ediciones de un mismo cuadro), así que ya vienen alineados; ráfaga de dos aleteos de 6 cuadros a 50 ms y

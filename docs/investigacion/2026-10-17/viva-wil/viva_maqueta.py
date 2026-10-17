@@ -20,6 +20,15 @@ for k, n in enumerate(NOM):
     p = suaviza(Image.open(VIVA + f'recortes/{n}.png')); q = p.resize((round(p.width * F), round(p.height * F)), Image.LANCZOS)
     q.save(f'{IMG}/yig-aleteo-{k + 1}.png', optimize=True)
     V['_piezas'][f'yig-aleteo-{k + 1}'] = {'w': q.width, 'h': q.height, 'pico': [round(A['pico'][0] * F, 1), round(A['pico'][1] * F, 1)]}
+# la colita (VIVA-17): la pieza de cola_pieza.py tal cual (escala de 2400) y su sitio en el mundo de 1600; gira sobre donde sale del cuerpo.
+# El giro es el mismo de capas.py (piezas-app.json de la app), para que maqueta y app se muevan igual.
+COLA = VIVA + 'cola/'; K = 1600 / 2400
+GIRO = json.load(open(os.path.join(AQUI, '..', 'bienvenida-app', 'piezas-app.json')))['cola']
+V['cola'] = {'giro': GIRO['giro'], 'ciclo_s': GIRO['ciclo_s'], 'espera_s': GIRO['espera_s']}
+for modo in ('dia', 'noche'):
+    J = json.load(open(COLA + f'cola-{modo}.json')); x0, y0, x1, y1 = J['caja']; px, py = J['pivote']
+    Image.open(COLA + f'cola-{modo}.png').save(f'{IMG}/cola-{modo}.png', optimize=True)
+    V['cola'][modo] = {'left': round(x0 * K, 1), 'top': round(y0 * K, 1), 'w': round((x1 - x0) * K, 1), 'ox': round((px - x0) * K, 1), 'oy': round((py - y0) * K, 1)}
 json.dump(V, open(f'{IMG}/variantes.json', 'w'), indent=1)
 print('escala', round(F, 4), V['_piezas']['yig-aleteo-1'])
 # los yigüirros de día que ya estaban (cable y posados), con la línea más suave: se rehacen desde la pieza original al mismo tamaño

@@ -12,12 +12,12 @@ Medido en Chromium y en WebKit de Linux. Nada está comprobado en un iPhone, en 
 
 ## 1 · Punto de partida: la v7.63 no tiene la calle
 `proto/v763:app/index.html` no tiene nada de `onb-barrio`. La bienvenida con la calle vive en la maqueta Q, que se arma desde git: `docs/investigacion/2026-10-13/Q/index.html.patch` y `Q/pub/armar_pub.py` dan la Q publicable `593c911a`. La v7.72 es portar eso más lo de este paquete.
-- **`codigo-q-con-cielo.txt`:** el código ya junto, sacado de la Q con cielo en su versión «techo» (`ARRIBA=techo`; sección 4), ya con lo que pidió Wilmer al verla (VIVA-17, sección 5b): `abcf9cb8` con la línea WEBP, `844bef16` sin ella. Antes de VIVA-17 era `549d8ee1`. Es la que va a la app. Lo arma `extraer_codigo.py`, que corta por marcas. Trae el CSS, `renderOnb` y `bzPon`, `bzVisto`, `bzOlvida`, `bzMide` y `bzArranca`, y dice dónde más la tocan (`renderWiz` y `case 'reset'`). Las líneas se cuentan sin la línea `const WEBP=`. Lo de la v7.72 lleva la marca «v7.72».
+- **`codigo-q-con-cielo.txt`:** el código ya junto, sacado de la Q con cielo en su versión «techo» (`ARRIBA=techo`; sección 4), ya con lo que pidió Wilmer al verla (VIVA-17, sección 5b): `cb55f63f` con la línea WEBP, `20df53bc` sin ella. Antes de VIVA-17 era `549d8ee1`; con el vuelo, las nubes y la línea pero sin la colita, `abcf9cb8`. Es la que va a la app. Lo arma `extraer_codigo.py`, que corta por marcas. Trae el CSS, `renderOnb` y `bzPon`, `bzVisto`, `bzOlvida`, `bzMide` y `bzArranca`, y dice dónde más la tocan (`renderWiz` y `case 'reset'`). Las líneas se cuentan sin la línea `const WEBP=`. Lo de la v7.72 lleva la marca «v7.72».
 - **`cielo_q.py`:** lo que esta versión agrega encima de la Q. Son ediciones exactas: el script sale con error si un texto no aparece las veces que espera.
 - **No se portan:** `.bz-brillo`, `.bz-ventanas`, `bzCalor` y la parte de `.bz-brillo` de reducir movimiento. Eran las luces y las estrellas que pintaba el código, y ya no hay imágenes con esas clases.
 - **Ojo:** el comentario de la Q que abre el CSS dice «la noche del barrio NO está aprobada… el brillo lo pinta el código». Con 2A eso ya no vale.
 
-## 2 · Archivos (`stk/`, 26 archivos, 620 KB)
+## 2 · Archivos (`stk/`, 28 archivos, 633 KB)
 Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, y no dibuja (regla 8). Se puede volver a correr y da los mismos archivos. Lo que se coloca va en % de la escena (`piezas-app.json`), así sirve a cualquier tamaño.
 
 | Capa | Archivo | Qué es |
@@ -26,6 +26,7 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
 | luces (2A) | `barrio-luces-noche.webp` (1031 × 667) | La noche con luces de Weave (15 oct), solo donde cambia: las tres ventanas y la puerta. Lleva también el halo que esa luz echa en la pared (y en los bajantes que toca) y su luz en las gradas y la acera. Va en left 1,571 %, top 19,234 % y width 73,643 %. Calza sin corrimiento y sin costuras (lo midió la revisión). |
 | estrellas | `barrio-estrellas-{a,b}.webp` | Las estrellas de la noche con luces, en los mismos 11 sitios que las capas de la Q. Solo trae los píxeles que brillan más que el cielo, así no hay halo. Reemplazan las que pintaba el código. |
 | nubes | `barrio-nube-{dia,noche}-{1,2,4,5}.png` | Cuatro nubes. Las de día son nuevas (VIVA-17): más esponjosas y de línea más clara. Las de noche, las mismas de la maqueta de bienvenidas. |
+| colita (VIVA-17) | `barrio-cola-{dia,noche}.png` | La cola de la perrita, que Weave dibujó sobre la misma escena de día y de noche. Va encima del perro y gira sobre donde sale del cuerpo (`transform-origin` en `piezas-app.json`, `cola`). |
 | yigüirros | `barrio-yig-*.png` | Dos en el cable de día y dos de noche, uno en el techo, uno en el antepecho, uno en la acera, y el que vuela en 7 cuadros (`barrio-yig-aleteo-{1..7}.png`; reemplazan a `barrio-yig-vuelo-{1..4}.png`, que ya no se usan). Los de día llevan la línea más suave (VIVA-17); los de noche no cambian. |
 
 - Las piezas van al tamaño justo: 1,25 px de imagen por px del mundo de 1600. Eso alcanza para 3× en la escena más ancha (643 px de CSS, con `--bz-vis` hasta 560).
@@ -73,6 +74,7 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
   - Cruza de −7,5 % a 107,5 % del ancho en 9 s, cada 16 s, en un arco que sube 2,8 % (alto) o 3,3 % (bajo) del alto de la escena.
   - Arranca 1,5 s después de `bz-fin`, entrando por la izquierda; antes aparecía en medio de la escena.
   - Es `translate` en % de una caja del tamaño de la escena. No usa `left` ni `top`, ni `requestAnimationFrame`.
+- **La colita (VIVA-17):** gira sobre su raíz con `bzCola`, 11 s la vuelta, 3 s de espera después de `bz-fin`. Quieta el 74 % de la vuelta; después sube hasta −16° en 1 s, se queda un momento, baja y se asienta con un rebote de 1° (los pasos están en `piezas-app.json`, `cola.giro`). Siempre igual: el CSS no sortea. Con reducir movimiento, quieta en su sitio (la regla propia sobra en la Q, que ya tiene `*{animation:none!important}`; queda por si la app no la tiene).
 - **Luces (2A):** se encienden una sola vez, la primera vez que se abre la bienvenida en la sesión (clase `bz-prende`, junto con la entrada de la Q).
   - El fundido arranca cuando la escena ya está lista (`.bz-prende.bz-listo`): 0,9 s de espera y 1,2 s de 0 a 1.
   - Si las capas tardan en llegar, las luces esperan apagadas. En la versión anterior la escena aparecía con las luces ya prendidas.
@@ -90,7 +92,9 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
 - **Nubes de día:** nuevas de Weave, las mismas cinco formas, casi del mismo tamaño y en el mismo sitio. `NUBES=viejas` en `capas.py` deja las de antes.
 - **Línea de los yigüirros de día:** `../viva-wil/linea_suave.py` cambia de color la tinta del arte (#252B3A) hacia un café oliva oscuro, más cuanto más tinta es. No dibuja ni mueve nada; la transparencia queda igual. `LINEA=vieja` la deja como estaba. `../viva-wil/chk_linea.py` lo comprueba contra la versión de antes: de día la línea se aclara y de noche los píxeles son los mismos (`../viva-wil/salidas/linea-suave.txt`, 26 piezas, 0 fallas; al revés, 22 fallas en `linea-suave-mal.txt`).
 - `VUELO=viejo NUBES=viejas LINEA=vieja` en `capas.py` da los mismos `stk/` de antes de VIVA-17 (commit cf844b2). Su `piezas-app.json` solo suma `"ola": 0` y una frase en la nota, y con él `cielo_q.py` da las mismas copias byte por byte (`a61c0326`, `55c554e7`, `549d8ee1`).
-- No cambian: la cuenta de f, los grupos, los umbrales, las luces, las estrellas ni nada de la noche.
+- **Colita:** su juego (`jogolandro-pinolillo`, `src/limon/titere.ts` y `main.ts`) mueve la cola como una pieza aparte que gira en su pivote con un resorte. Aquí es igual, pero con pasos fijos en CSS y no con un resorte en JS. Weave la dibujó sobre la escena entera, de día y de noche (la de noche con la de día de referencia, para que sea la misma cola). `../viva-wil/cola_pieza.py` la saca por diferencia con la escena, fuera de la perrita, y le ajusta el color al pelo de la perrita original (la edición sale un poco más clara). `COLA=no` en `capas.py` la quita (el `piezas-app.json` sale igual al de antes de la colita).
+  - Ojo, de cerca: entre la cadera y la raíz de la cola queda una rayita clara de 1 px de 2400 (el borde del escalón). A tamaño de teléfono no la vi; no comprobado en un iPhone.
+- No cambian: la cuenta de f, los grupos, los umbrales, las luces y las estrellas. De noche cambia solo la colita.
 
 ## 6 · Medido (`medir.py`; salidas en `salidas/`, con el md5 de cada copia en `salidas/md5.txt`)
 14 tamaños × día y noche × con y sin reducir movimiento: 56 casos, más una carga lenta.
@@ -107,7 +111,10 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
   - Sin `bz-arriba` (`55c554e7`): 0 fallas.
   - En WebKit de Linux: 12 fallas, todas «scroll de lado» a 320, 360 y 375 de ancho, con movimiento y con reducir movimiento, de día y de noche. Es la cabecera de la Q: lo que se sale es `DIV.icons` (324 > 320, 378 > 360, 378 > 375). `ancho_webkit.py` da exactamente lo mismo con la Q `593c911a` sin tocar y con la Q con cielo (`salidas/ancho-webkit-q-sin-tocar.txt` y `ancho-webkit-qc.txt`), así que no viene de este paquete. App lo tiene que revisar en la cabecera de la app. **Ojo, cambia la cuenta:** en WebKit la cabecera también es más alta. A 360 × 740 da E 196 y f 0,337 (Chromium: E 236, f 0,202): sigue en techo, pero a unos 6 px de pasar a antepecho. Si en el iPhone la cabecera se parte igual, el grupo puede cambiar. No comprobado en Safari de iOS.
   - Con VIVA-17 (`abcf9cb8`, `ARRIBA=techo`): 0 fallas en Chromium (`salidas/medir-vuelo-nuevo.txt`); en WebKit, las mismas 12 de la cabecera y nada más (`medir-vuelo-nuevo-webkit.txt`).
+  - Con la colita (`cb55f63f`): igual, 0 en Chromium y las mismas 12 de la cabecera en WebKit (`medir-cola.txt`, `medir-cola-webkit.txt`).
+  - `chk_cola.py` (la colita, a 440 × 956, 390 × 844 y 320 × 568, día y noche, con y sin reducir movimiento): 0 fallas en Chromium y en WebKit (`cola.txt`, `cola-webkit.txt`). Mide que cargue, que gire sobre la cadera, que llegue a −16° y vuelva a 0°, y que no se mueva con reducir movimiento.
 - **La vi fallar:**
+  - `chk_cola.py` sobre una copia con la colita de día corrida 5 %, sin `barrio-cola-noche.png` y sin la regla propia de reducir movimiento (`qk-mal` en `md5.txt`): 12 fallas, el giro fuera de la cadera y la imagen que no carga (`salidas/cola-mal.txt`). La regla de reducir movimiento quitada no falla porque la Q la cubre con `*{animation:none!important}`: está bien que no falle.
   - La misma copia sin `barrio-yig-aleteo-3.png` da 56 fallas, una por caso: imagen rota y error de consola (`salidas/medir-vuelo-nuevo-mal.txt`).
   - `ROMPER=1` (`efd3370d`) da 38 fallas: grupos que no cuadran, yigüirros cortados, el que vuela cortado, las luces que no se encienden y la carga lenta.
   - La versión anterior de este paquete (`475cdad7`, el commit 2cdf2d3) da 20 fallas: nubes que saltan, el que vuela en medio, las luces con la carga lenta, cortes y grupos.
@@ -166,16 +173,17 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
 
 ## 9 · Cómo se corre
 ```
-python3 -I capas.py <esta carpeta>                     # rehace stk/ y piezas-app.json (lee /mnt/project-files/diseno/weave-17oct y weave-15oct)
+python3 -I capas.py <esta carpeta>                     # rehace stk/ y piezas-app.json (lee /mnt/project-files/diseno/weave-17oct, weave-17oct-viva y weave-15oct; VUELO=viejo NUBES=viejas LINEA=vieja COLA=no deja lo de antes de VIVA-17)
 python3 -I cielo_q.py <copia de la Q publicable>/index.html  &&  cp stk/* <copia>/stk/     # ARRIBA=0 sin bz-arriba; ROMPER=1 la copia rota
 python3 -I extraer_codigo.py <copia>/index.html         # rehace codigo-q-con-cielo.txt
 python3 -I medir.py <copia>/index.html [capturas]       # sale con 1 si algo falla; MOTOR=webkit para WebKit
+python3 -I chk_cola.py <copia>/index.html               # la colita; MOTOR=webkit para WebKit
 python3 -I ancho_webkit.py <copia>/index.html           # scroll de lado en WebKit y qué elemento se sale
 QAPP=<carpeta de la Q> python3 -I cajitas_10a.py docs/investigacion/2026-10-13/Q/guiones [capturas]
 ```
 
 ## 10 · Salidas y skills
-- `salidas/md5.txt`: qc = la Q con cielo (`cielo_q.py` normal, la que corrió en Chromium y en WebKit); qa = `ARRIBA=0`; qr = `ROMPER=1`; qv = el `cielo_q.py` del commit 2cdf2d3. Todas sobre la Q publicable `593c911a`, que también está en `md5.txt` como «q». `cajitas-10a*.txt` corrió sobre la Q vigente `d2b07e0a` (la Q con la línea WEBP, ESTADO punto 35), también en `md5.txt`. `ancho_webkit.py` imprime arriba el md5 de lo que mide. qt = `ARRIBA=techo` (`medir-techo.txt`); qn = `ARRIBA=techo` con VIVA-17 (`medir-vuelo-nuevo*.txt`); qm = qt con la condición vieja, rota a propósito (`medir-techo-mal.txt`): se rehace cambiando en qt `cieloArriba=!!BZU.a&&zoom&&bzG((C-E)/(1.1*C))<bzG(1-E/(1.1*C))` por `cieloArriba=!!BZU.a&&zoom&&(C-E)/(1.1*C)<=BZU.c` (deja `bzG` definido).
+- `salidas/md5.txt`: qc = la Q con cielo (`cielo_q.py` normal, la que corrió en Chromium y en WebKit); qa = `ARRIBA=0`; qr = `ROMPER=1`; qv = el `cielo_q.py` del commit 2cdf2d3. Todas sobre la Q publicable `593c911a`, que también está en `md5.txt` como «q». `cajitas-10a*.txt` corrió sobre la Q vigente `d2b07e0a` (la Q con la línea WEBP, ESTADO punto 35), también en `md5.txt`. `ancho_webkit.py` imprime arriba el md5 de lo que mide. qt = `ARRIBA=techo` (`medir-techo.txt`); qn = `ARRIBA=techo` con VIVA-17 sin colita (`medir-vuelo-nuevo*.txt`); qk = qn con la colita (`medir-cola*.txt`, `cola*.txt`); qm = qt con la condición vieja, rota a propósito (`medir-techo-mal.txt`): se rehace cambiando en qt `cieloArriba=!!BZU.a&&zoom&&bzG((C-E)/(1.1*C))<bzG(1-E/(1.1*C))` por `cieloArriba=!!BZU.a&&zoom&&(C-E)/(1.1*C)<=BZU.c` (deja `bzG` definido).
 - `medir-bien.txt` (qc), `medir-sinarriba.txt` (qa), `medir-roto.txt` (qr), `medir-viejo.txt` (qv), `medir-webkit.txt` (qc en WebKit), `medir-sinarriba-webkit.txt` (qa en WebKit; termina en «FIN-WK» y no guardó el código de salida, pero trae «fallas: 12»), `ancho-webkit-*.txt` y `cajitas-10a*.txt`.
 - **La prueba se valida en parte sola:** `medir.py` toma de la página E, C, `bz-kb` y `BZU.a`, y los umbrales de `piezas-app.json`. Atrapa un grupo que no cuadra con f, cortes, saltos y luces a destiempo (se vio fallar: 38 con `ROMPER=1`, 20 con la versión vieja). No atrapa una fórmula de E o una decisión de `bz-kb` mal hechas: esas vienen de la Q, ya revisada.
 - **Skills (VIVA-17):** usé `image-generation` para los encargos a Weave del aleteo y de las nubes (`../viva-wil/prompts-cuadros.json`). Los de Figma no aplicaban: Weave se usó por su conexión, sin archivo de Figma.

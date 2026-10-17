@@ -98,6 +98,21 @@ CSS = ('/* v7.72 · nubes, yigüirros y luces (tanda única 1A, 2A, 6B, 7A; «Ci
   + ''.join(fk(k) + '\n' for k in range(NC)) +
   '@media (prefers-reduced-motion:reduce){.bz-nube,.bz-vuelo,.bz-vuelo img,' + ('.bz-ave,' if VU.get('ola') else '') + '.bz-luces,.bz-estrellas.bz-arte{animation:none!important}.bz-luces{opacity:1!important}'
   '.bz-vuelo{transform:translate(var(--qx),var(--qy))}.bz-v-bajo{display:none!important}.bz-vuelo .bz-f1{opacity:1}}\n')
+# la colita (VIVA-17): solo si piezas-app.json la trae (con el de antes, la copia sale igual byte por byte). Va encima del perro y gira
+# sobre donde sale del cuerpo; solo transform. Con reducir movimiento, quieta en su sitio.
+if 'cola' in I:
+    CO = I['cola']
+    def cola(m):
+        d = CO[m]
+        return (f'<img class="bz-pz bz-cola" src="stk/{d["src"]}" alt="" style="left:{d["left"]}%;top:{d["top"]}%;width:{d["width"]}%;'
+                f'transform-origin:{d["origen"][0]}% {d["origen"][1]}%">')
+    for m, pe in (('dia', '<img class="bz-perro" src="stk/barrio-perro-dia.png" alt="" width="136" height="111">'),
+                  ('noche', '<img class="bz-perro bz-n" src="stk/barrio-perro-noche.png" alt="" width="141" height="114">')):
+        R(pe, pe + cola(m))
+    CSS += ('/* VIVA-17 · la colita: de vez en cuando la levanta un poco y la baja, una vez por vuelta (Wilmer, 17 oct 22:19Z) */\n'
+            f'.bz-fin .bz-cola{{animation:bzCola {CO["ciclo_s"]}s ease-in-out {CO["espera_s"]}s infinite}}\n'
+            '@keyframes bzCola{' + ''.join(f'{g[0]}%{{transform:rotate({g[1]}deg)}}' for g in CO['giro']) + '}\n'
+            '@media (prefers-reduced-motion:reduce){.bz-cola{animation:none!important}}\n')
 R('.bz-dia{opacity:0}', CSS + '.bz-dia{opacity:0}')
 
 # 3 · cuánto cielo se ve: f es la fracción de arriba de la escena que la cámara no muestra (con el acercamiento de 1,1 si está puesto)

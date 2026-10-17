@@ -189,6 +189,65 @@
    "bottom": 60.672
   }
  },
+ "cola": {
+  "giro": [
+   [
+    0,
+    0
+   ],
+   [
+    74,
+    0
+   ],
+   [
+    79,
+    -13
+   ],
+   [
+    83,
+    -16
+   ],
+   [
+    87,
+    -15
+   ],
+   [
+    93,
+    -1.5
+   ],
+   [
+    96,
+    1
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "ciclo_s": 11,
+  "espera_s": 3,
+  "nota": "giro: [% del ciclo, grados]; negativo levanta la punta. Sube en medio segundo, se queda, baja y se asienta con un rebote chico, una vez cada ciclo",
+  "dia": {
+   "src": "barrio-cola-dia.png",
+   "left": 44.667,
+   "top": 69.587,
+   "width": 3.792,
+   "origen": [
+    20.11,
+    5.395
+   ]
+  },
+  "noche": {
+   "src": "barrio-cola-noche.png",
+   "left": 44.667,
+   "top": 69.475,
+   "width": 3.833,
+   "origen": [
+    19.565,
+    6.471
+   ]
+  }
+ },
  "vuelo": {
   "cuadros": [
    {

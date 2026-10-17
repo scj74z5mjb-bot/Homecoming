@@ -1,0 +1,38 @@
+440x956 dia mueve FALLA {"carga": true, "giro": 0, "piv": [263.99372, 272.887646], "perro": [232, 239, 51, 41], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+    el giro cae fuera de la cadera [263.99372, 272.887646] perro [232, 239, 51, 41]
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+440x956 dia quieta FALLA {"carga": true, "giro": 0, "piv": [269.07542, 278.906191], "perro": [237, 244, 52, 42], "anims": 0, "dur": null, "espera": null}
+    el giro cae fuera de la cadera [269.07542, 278.906191] perro [237, 244, 52, 42]
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+440x956 noche mueve FALLA {"carga": false, "giro": 0, "piv": [237.92523, 272.969639], "perro": [231, 240, 53, 43], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+    la imagen no carga
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+440x956 noche quieta FALLA {"carga": false, "giro": 0, "piv": [243.00777, 277.98885], "perro": [236, 245, 54, 43], "anims": 0, "dur": null, "espera": null}
+    la imagen no carga
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+390x844 dia mueve FALLA {"carga": true, "giro": 0, "piv": [196.97251, 203.660888], "perro": [173, 178, 38, 31], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+    el giro cae fuera de la cadera [196.97251, 203.660888] perro [173, 178, 38, 31]
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+390x844 dia quieta FALLA {"carga": true, "giro": 0, "piv": [196.97251, 203.660888], "perro": [173, 178, 38, 31], "anims": 0, "dur": null, "espera": null}
+    el giro cae fuera de la cadera [196.97251, 203.660888] perro [173, 178, 38, 31]
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+390x844 noche mueve FALLA {"carga": false, "giro": 0, "piv": [176.92252, 202.721921], "perro": [172, 179, 39, 32], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+    la imagen no carga
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+390x844 noche quieta FALLA {"carga": false, "giro": 0, "piv": [176.92252, 202.721921], "perro": [172, 179, 39, 32], "anims": 0, "dur": null, "espera": null}
+    la imagen no carga
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+320x568 dia mueve FALLA {"carga": true, "giro": 0, "piv": [161.43834, 166.542029], "perro": [142, 146, 31, 25], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+    el giro cae fuera de la cadera [161.43834, 166.542029] perro [142, 146, 31, 25]
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+320x568 dia quieta FALLA {"carga": true, "giro": 0, "piv": [161.43834, 166.542029], "perro": [142, 146, 31, 25], "anims": 0, "dur": null, "espera": null}
+    el giro cae fuera de la cadera [161.43834, 166.542029] perro [142, 146, 31, 25]
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+320x568 noche mueve FALLA {"carga": false, "giro": 0, "piv": [145.39671, 166.59149], "perro": [141, 147, 32, 26], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+    la imagen no carga
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+320x568 noche quieta FALLA {"carga": false, "giro": 0, "piv": [145.39671, 166.59149], "perro": [141, 147, 32, 26], "anims": 0, "dur": null, "espera": null}
+    la imagen no carga
+    errores ['Failed to load resource: net::ERR_FILE_NOT_FOUND']
+fallas: 12
+salida 1

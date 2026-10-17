@@ -56,6 +56,7 @@ body.completa #plegar{display:inline-block}
 .mundo img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none}
 .mundo .base{left:0;top:0;width:1600px;height:1195px}
 .mueve .nube{animation:deriva var(--dur,50s) ease-in-out infinite alternate}
+.mueve .cola{animation:colaSube var(--cola-ciclo,11s) ease-in-out var(--cola-espera,3s) infinite} /* la colita: el giro sale de variantes.json (colaSube, abajo) */
 @keyframes deriva{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
 .texto{padding:22px 20px 0;display:grid;gap:12px}
 .isla{position:relative} .dia .isla{background:var(--b-dia-cab)} .noche .isla{background:var(--b-noche-cab)}
@@ -73,7 +74,7 @@ body.completa .pantalla{padding-top:env(safe-area-inset-top,0px);box-sizing:bord
 .b2{height:48px;border-radius:14px;background:rgba(255,255,255,.45);color:#304DB5;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:underline}
 .noche .b1{background:#9DB0F2;color:#1A2033} .noche .b2{background:rgba(255,255,255,.08);color:#9DB0F2}
 .pie{font-size:15px;opacity:.85}
-@media (prefers-reduced-motion: reduce){.mueve .camara,.mueve .nube{animation:none}}
+@media (prefers-reduced-motion: reduce){.mueve .camara,.mueve .nube,.mueve .cola{animation:none}}
 </style>
 
 <div class="envoltura">
@@ -137,6 +138,7 @@ var V = __VARIANTES__;
     mundo.appendChild(img('fondo-'+modo+'.webp','')).className='base';
     m.nubes.forEach(function(n,i){ var e=img(n.src+'.png','left:'+n.left+'px;top:'+n.top+'px;width:'+n.w+'px;--dur:'+(38+i*9)+'s'); e.className='nube'; mundo.appendChild(e); });
     mundo.appendChild(img('frente-'+modo+'.webp','')).className='base';
+    if(V.cola && V.cola[modo]){ var c=V.cola[modo]; mundo.appendChild(img('cola-'+modo+'.png','left:'+c.left+'px;top:'+c.top+'px;width:'+c.w+'px;transform-origin:'+c.ox+'px '+c.oy+'px')).className='cola'; } // la colita (VIVA-17)
     m.pajaros.forEach(function(b){ mundo.appendChild(img(b.src+'.png','left:'+b.left+'px;top:'+b.top+'px;width:'+b.w+'px;transform-origin:'+b.ox+'px '+b.oy+'px;transform:rotate('+b.rot+'deg)')); });
     if(m.vuelo){ var f = img('yig-aleteo-1.png','left:-400px;top:0;width:'+m.vuelo.ancho+'px'); mundo.appendChild(f); vuelos.push({img:f, v:m.vuelo, t0:performance.now()-Math.random()*4000}); }
     cam.appendChild(mundo); escena.appendChild(cam); p.appendChild(escena);
@@ -159,6 +161,7 @@ var V = __VARIANTES__;
     });
     requestAnimationFrame(anima);
   }
+  if(V.cola){ var st=document.createElement('style'); st.textContent='@keyframes colaSube{'+V.cola.giro.map(function(g){return g[0]+'%{transform:rotate('+g[1]+'deg)}';}).join('')+'}:root{--cola-ciclo:'+V.cola.ciclo_s+'s;--cola-espera:'+V.cola.espera_s+'s}'; document.head.appendChild(st); }
   V._piezas.FR1w = V._piezas['yig-vuelo-1'].w; // el ancho del vuelo (v.ancho) se mide con el cuadro 1 viejo; los nuevos tienen el mismo cuerpo
   function pinta(){
     vuelos = [];
