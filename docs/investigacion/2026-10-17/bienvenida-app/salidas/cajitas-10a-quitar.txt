@@ -1,0 +1,32 @@
+440x956 dia FALLA {"ink": "rgb(246, 241, 231)", "card": "rgb(251, 248, 241)", "hair": "rgb(211, 206, 196)", "contraste_borde_papel": 1.39, "contraste_papel_tarjeta": 1.06} [(171, 139, 'Del 1 al 15 −₡19,354 queda ›'), (171, 139, 'Del 16 al fin de mes ₡60,646 queda ›')]
+    fondo rgb(251, 248, 241) y no el papel rgb(246, 241, 231)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(211, 206, 196)
+    fondo rgb(251, 248, 241) y no el papel rgb(246, 241, 231)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(211, 206, 196)
+440x956 noche FALLA {"ink": "rgb(32, 37, 50)", "card": "rgb(39, 46, 61)", "hair": "rgb(66, 76, 96)", "contraste_borde_papel": 1.77, "contraste_papel_tarjeta": 1.13} [(171, 139, 'Del 1 al 15 −₡19,354 queda ›'), (171, 139, 'Del 16 al fin de mes ₡60,646 queda ›')]
+    fondo rgb(39, 46, 61) y no el papel rgb(32, 37, 50)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(66, 76, 96)
+    fondo rgb(39, 46, 61) y no el papel rgb(32, 37, 50)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(66, 76, 96)
+390x844 dia FALLA {"ink": "rgb(246, 241, 231)", "card": "rgb(251, 248, 241)", "hair": "rgb(211, 206, 196)", "contraste_borde_papel": 1.39, "contraste_papel_tarjeta": 1.06} [(146, 139, 'Del 1 al 15 −₡19,354 queda ›'), (146, 139, 'Del 16 al fin de mes ₡60,646 queda ›')]
+    fondo rgb(251, 248, 241) y no el papel rgb(246, 241, 231)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(211, 206, 196)
+    fondo rgb(251, 248, 241) y no el papel rgb(246, 241, 231)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(211, 206, 196)
+390x844 noche FALLA {"ink": "rgb(32, 37, 50)", "card": "rgb(39, 46, 61)", "hair": "rgb(66, 76, 96)", "contraste_borde_papel": 1.77, "contraste_papel_tarjeta": 1.13} [(146, 139, 'Del 1 al 15 −₡19,354 queda ›'), (146, 139, 'Del 16 al fin de mes ₡60,646 queda ›')]
+    fondo rgb(39, 46, 61) y no el papel rgb(32, 37, 50)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(66, 76, 96)
+    fondo rgb(39, 46, 61) y no el papel rgb(32, 37, 50)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(66, 76, 96)
+320x568 dia FALLA {"ink": "rgb(246, 241, 231)", "card": "rgb(251, 248, 241)", "hair": "rgb(211, 206, 196)", "contraste_borde_papel": 1.39, "contraste_papel_tarjeta": 1.06} [(234, 94, 'Del 1 al 15 −₡19,354 queda ›'), (234, 94, 'Del 16 al fin de mes ₡60,646 queda ›')]
+    fondo rgb(251, 248, 241) y no el papel rgb(246, 241, 231)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(211, 206, 196)
+    fondo rgb(251, 248, 241) y no el papel rgb(246, 241, 231)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(211, 206, 196)
+320x568 noche FALLA {"ink": "rgb(32, 37, 50)", "card": "rgb(39, 46, 61)", "hair": "rgb(66, 76, 96)", "contraste_borde_papel": 1.77, "contraste_papel_tarjeta": 1.13} [(234, 94, 'Del 1 al 15 −₡19,354 queda ›'), (234, 94, 'Del 16 al fin de mes ₡60,646 queda ›')]
+    fondo rgb(39, 46, 61) y no el papel rgb(32, 37, 50)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(66, 76, 96)
+    fondo rgb(39, 46, 61) y no el papel rgb(32, 37, 50)
+    borde 1px rgba(0, 0, 0, 0) y no 1px rgb(66, 76, 96)
+fallas: 6
+salida 1

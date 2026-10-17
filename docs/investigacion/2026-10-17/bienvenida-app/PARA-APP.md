@@ -5,10 +5,10 @@ Medido en Chromium y en WebKit de Linux. Nada está comprobado en un iPhone, en 
 
 ## Lo que decidió Wilmer (DECISIONES.md, filas TANDA-17 y CIELO-TEL)
 - **1A:** la beta abre con la calle. **2A:** de noche, las luces del dibujo se encienden al entrar, solo en ventanas y puerta, y el código no pinta nada. **3A:** porche con dos columnas, sin mecedora. **4A:** verde solo en las plantas. **5A:** el zaguate echado en las gradas, que respira.
-- **6B:** nubes y pájaros. **7A:** cámara acercada 10 % y deslizándose de lado («Corta un poco más los techos»).
+- **6B:** nubes y pájaros. **7A:** cámara acercada 10 % y deslizándose de lado. La opción que eligió la escribió Diseño y decía «Corta un poco más los techos» (`tanda/index.html`, línea 153); no son palabras de Wilmer.
 - **8B:** el título con desenfoque se prueba en su iPhone. Eso va aparte y no está en este paquete.
 - **10A:** las cajitas dentro de una tarjeta van en papel con borde, como en la Q (spec 8e, último punto).
-- **«Cielo si cabe»** (17 oct, 18:44:54Z): «En pantallas altas (como iPhone 13, 390 × 844) la bienvenida muestra la calle entera, con cielo, cables, nubes y yigüirros en el cable. En pantallas bajas (iPhone SE, 375 × 667) queda como la Q: de los techos para abajo, con el yigüirro en el techo, la acera y volando cerca; los botones no bajan. El corte entre "alta" y "baja" lo mide App en el spec.» **Ojo: con las alturas reales, el iPhone 13 instalado no muestra cielo** (sección 6).
+- **«Cielo si cabe»** (17 oct, 18:44:54Z): «En pantallas altas (como iPhone 13, 390 × 844) la bienvenida muestra la calle entera, con cielo, cables, nubes y yigüirros en el cable. En pantallas bajas (iPhone SE, 375 × 667) queda como la Q: de los techos para abajo, con el yigüirro en el techo, la acera y volando cerca; los botones no bajan. El corte entre "alta" y "baja" lo mide App en el spec.» **Ojo: con las alturas calculadas (no medidas en un iPhone), el iPhone 13 instalado no muestra cielo, y el SE con movimiento no lleva el yigüirro del techo sino el del antepecho** (secciones 6 y 8).
 
 ## 1 · Punto de partida: la v7.63 no tiene la calle
 `proto/v763:app/index.html` no tiene nada de `onb-barrio`. La bienvenida con la calle vive en la maqueta Q, que se arma desde git: `docs/investigacion/2026-10-13/Q/index.html.patch` y `Q/pub/armar_pub.py` dan la Q publicable `593c911a`. La v7.72 es portar eso más lo de este paquete.
@@ -47,14 +47,15 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
   - **Con cielo**, si f ≤ 0,0829: nubes, yigüirros en el cable y el que vuela alto. Lo más alto de los yigüirros del cable está al 9,29 % del alto de la escena.
   - **Techo**, si f ≤ 0,3607: el del techo (su cabeza está al 37,07 %), el de la acera y el que vuela bajo.
   - **Antepecho**, con más recorte: el del antepecho de la ventana de la derecha (57,4 %) en vez del del techo, más el de la acera y el que vuela bajo.
+  - **Este grupo es nuevo de este paquete y Wilmer no lo vio.** «Cielo si cabe» dice que el SE queda «con el yigüirro en el techo». Con el acercamiento de 7A, a 375 × 667 el techo queda cortado (f 0,415) y sale el del antepecho. Con reducir movimiento sí sale el del techo. Es una pregunta para Wilmer (sección 8).
 - **Además, cada yigüirro sin cielo sale solo si cabe entero** (`data-t` y `data-b` en fracción de la escena, clase `bz-no-cabe`).
   - Hace falta en pantallas muy bajas y con el teléfono acostado. A 430 × 660 no sale el que vuela bajo; a 844 × 390 solo queda el de la acera.
   - En la versión anterior, ahí se cortaban (lo halló la revisión).
-- **`bz-arriba`: decide Wilmer.** Toca lo que aprobó en 7A («Corta un poco más los techos»).
+- **`bz-arriba`: decide Wilmer.** Toca lo que aprobó en 7A (la opción decía «Corta un poco más los techos»).
   - **Qué hace:** cuando la Q acerca la cámara y, acercando desde arriba, el cielo cabe ((C − E) / (1,1 C) ≤ 0,0829), el acercamiento recorta abajo y no arriba. Abajo está la calle, que ya se funde (máscara del 88 %), y el perro sigue entero.
   - Es `transform-origin: 0 0`, clase `bz-arriba`. Con eso f = (C − E) / (1,1 C) y se ve hasta el 90,9 % de abajo.
-  - **Por qué importa:** en el 17 Pro Max instalado (unos 440 × 860) la escena cabe entera. Con `bz-arriba` sale el cielo; sin él, el acercamiento se lo come (f = 0,091) y queda techo. Lo mismo a 440 × 830.
-  - **Quitarlo** no es borrar una línea: el JS también lo usa. `ARRIBA=0 python3 -I cielo_q.py …` arma la versión sin él, con el CSS y el JS juntos (`BZU.a=0`). Las dos versiones pasan `medir.py`.
+  - **Por qué importa:** en el 17 Pro Max instalado (unos 440 × 860, calculado y no medido en su iPhone) la escena cabe entera. Con `bz-arriba` sale el cielo; sin él, el acercamiento se lo come (f = 0,091) y queda techo. Lo mismo a 440 × 830.
+  - **Quitarlo** no es borrar una línea: el JS también lo usa. `ARRIBA=0 python3 -I cielo_q.py …` arma la versión sin él, con el CSS y el JS juntos (`BZU.a=0`). Las dos versiones pasan `medir.py` en Chromium. En WebKit, la versión sin `bz-arriba` da las mismas 12 fallas de «scroll de lado» que la otra (`salidas/medir-sinarriba-webkit.txt`).
 - Se calcula en `bzMide`, que ya corre al abrir y con cada cambio de tamaño. El grupo cambia solo con `display`: no hay salto ni texto nuevo.
 
 ## 5 · Movimiento (solo se animan transform y opacity)
@@ -88,7 +89,7 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
 - **Resultados:**
   - Con `bz-arriba` (`a61c0326`): 0 fallas en Chromium.
   - Sin `bz-arriba` (`55c554e7`): 0 fallas.
-  - En WebKit de Linux: 12 fallas, todas «scroll de lado» a 320, 360 y 375 de ancho con reducir movimiento. Es la cabecera de la Q: la Q `593c911a` sin cambios da lo mismo en WebKit (324 > 320, 378 > 360, 378 > 375), así que no viene de este paquete. App lo tiene que revisar en la cabecera de la app.
+  - En WebKit de Linux: 12 fallas, todas «scroll de lado» a 320, 360 y 375 de ancho, con movimiento y con reducir movimiento, de día y de noche. Es la cabecera de la Q: lo que se sale es `DIV.icons` (324 > 320, 378 > 360, 378 > 375). `ancho_webkit.py` da exactamente lo mismo con la Q `593c911a` sin tocar y con la Q con cielo (`salidas/ancho-webkit-q-sin-tocar.txt` y `ancho-webkit-qc.txt`), así que no viene de este paquete. App lo tiene que revisar en la cabecera de la app.
 - **La vi fallar:**
   - `ROMPER=1` (`efd3370d`) da 38 fallas: grupos que no cuadran, yigüirros cortados, el que vuela cortado, las luces que no se encienden y la carga lenta.
   - La versión anterior de este paquete (`475cdad7`, el commit 2cdf2d3) da 20 fallas: nubes que saltan, el que vuela en medio, las luces con la carga lenta, cortes y grupos.
@@ -97,7 +98,7 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
 |---|---|---|---|---|---|
 | 320 × 568 | 180 / 239 | 0,315 | techo | igual | techo |
 | 360 × 740 | 236 / 269 | 0,202 | techo | igual | techo |
-| 375 × 667 (SE) | 180 / 280 | 0,415 | antepecho | igual | techo |
+| 375 × 667 (SE) | 180 / 280 | 0,415 | **antepecho** (Wilmer dijo «en el techo»: sección 8) | igual | techo |
 | 390 × 844 (13, ventana entera) | 340 / 340 | 0 | cielo | igual | cielo |
 | **390 × 763 (13 instalado, sin áreas seguras)** | **259 / 291** | **0,191** | **techo** | igual | techo |
 | 430 × 932 | 428 / 428 | 0 | cielo | igual | cielo |
@@ -109,9 +110,9 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
 | 844 × 390 y 667 × 375 (acostado) | 180 / 418 | 0,609 | solo el de la acera | igual | igual |
 
 - **Lo que esto quiere decir para Wilmer:**
-  - El iPhone 13 que él puso de ejemplo muestra cielo solo con la ventana entera (390 × 844). Instalado, sin las áreas seguras (47 arriba y 34 abajo), queda de los techos para abajo.
-  - En su 17 Pro Max instalado sale el cielo solo con `bz-arriba`.
-  - En Safari con barras depende del alto real, que no conozco. Para el 14 Pro Max se suelen citar unos 739 px; con eso no habría cielo.
+  - El iPhone 13 que él puso de ejemplo muestra cielo solo con la ventana entera (390 × 844). Instalado, restando las áreas seguras (47 arriba y 34 abajo, la cuenta de ESTADO, no medida en un iPhone), queda de los techos para abajo.
+  - En su 17 Pro Max instalado (calculado, no comprobado en su iPhone) sale el cielo solo con `bz-arriba`.
+  - En Safari con barras depende del alto real, que no conozco y no tengo de una fuente. 440 × 830 es una suposición mía.
   - Para saberlo hay que medir `innerHeight` en su teléfono, en Safari y con la app instalada.
 - **Un detalle de la Q, que no es nuevo:** `bzMide` mide una vez al abrir y con cada cambio de tamaño. Si algo arriba de la escena cambia de alto después, la escena queda medida con el alto viejo hasta el próximo cambio de tamaño. En la app la cabecera no cambia, pero conviene saberlo.
 
@@ -128,7 +129,7 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
   - El fondo es el de la página y el borde es 1 px de `--hair`.
   - Las dos cajitas caben en la tarjeta, sin texto que se salga y sin scroll de lado.
   - A 440 cada cajita mide 171 × 123 px, una al lado de la otra. A 320 van una debajo de la otra, de 234 × 90 (la regla de menos de 360 px).
-  - Con `QUITAR=1` (la regla borrada) fallan las 6.
+  - Con `QUITAR=1` (la regla borrada) fallan las 6. Salidas en `salidas/cajitas-10a.txt` y `cajitas-10a-quitar.txt` (Q `d2b07e0a`).
   - Ojo: la prueba en buena parte comprueba que el estilo calculado sea el de la regla. Lo que se ve, hay que mirarlo en las capturas.
 - **Contraste:** el borde contra el papel da 1,39 de día y 1,77 de noche. El papel contra la tarjeta da 1,06 y 1,13. El borde es de adorno: la cajita se reconoce por el texto y el «›». No llega a 3:1 (WCAG 1.4.11), igual que en la Q que Wilmer eligió.
 - Capturas en `/mnt/project-files/diseno/bienvenida-app-17oct/10a-*.jpg`.
@@ -136,10 +137,11 @@ Los arma `capas.py`, que integra el arte de Weave: recorta, enmascara y escala, 
 ## 8 · Lo que queda abierto
 - **Para Wilmer:**
   - si acepta que el iPhone 13 instalado quede sin cielo (sección 6);
+  - si en el SE, con movimiento, acepta el yigüirro del antepecho en vez del del techo, o si prefiere que en pantallas bajas no se acerque la cámara (así sale el del techo, pero cambia 7A ahí);
   - si va `bz-arriba` (sección 4);
   - medir `innerHeight` en su teléfono;
   - el tamaño de los yigüirros: en la maqueta de bienvenidas vio «real» y «al doble», y no eligió. Aquí van a tamaño real. Al doble es otra corrida de `capas.py` con los anchos ×2.
-- **Su frase del 17 oct, 18:45:27Z:** «siento que they pop up a little bit». La revisión halló dos saltos al arrancar (las nubes, y el que vuela aparecía en medio de la escena), que ya no están. No sé si era eso: hay que revisarla con él en la bienvenida real.
+- **Su frase del 17 oct, 18:45:27Z**, completa: «siento que they pop up a little bit más allá en que toda la imagen, pero vamos a ver qué tal». Lo más probable es que hable de cómo se ven: que nubes y yigüirros resaltan sobre el resto del dibujo (así la lee `nubes-yiguirro/NOTAS.md`). Eso se baja con código, con menos saturación o línea más fina, sin otra corrida. Quiere verlos en la bienvenida antes de decidir.
 - **2A dice «solo en ventanas y puerta».** La capa de luces lleva también la luz que esas ventanas y esa puerta echan alrededor: el halo en la pared y la luz en las gradas y la acera. Es como en la foto que vio en la tanda (`luces-zoom.jpg`). Si se quiere solo el vidrio y el marco, es recortar más la máscara.
 - **Las estrellas:** tomarlas del arte en vez de pintarlas fue decisión mía, para que 2A («el código no pinta nada») valga también en el cielo. Si se prefieren quietas, se quitan las dos capas de estrellas.
 - **El nombre del archivo de las luces** (`noche-luces-nano.png`, en `/mnt/project-files/`) lleva un pedazo del nombre del modelo de imagen. Ya estaba así en `2026-10-15/weave/NOTAS.md`. No lo renombré, porque otros archivos lo citan.
@@ -151,5 +153,12 @@ python3 -I capas.py <esta carpeta>                     # rehace stk/ y piezas-ap
 python3 -I cielo_q.py <copia de la Q publicable>/index.html  &&  cp stk/* <copia>/stk/     # ARRIBA=0 sin bz-arriba; ROMPER=1 la copia rota
 python3 -I extraer_codigo.py <copia>/index.html         # rehace codigo-q-con-cielo.txt
 python3 -I medir.py <copia>/index.html [capturas]       # sale con 1 si algo falla; MOTOR=webkit para WebKit
+python3 -I ancho_webkit.py <copia>/index.html           # scroll de lado en WebKit y qué elemento se sale
 QAPP=<carpeta de la Q> python3 -I cajitas_10a.py docs/investigacion/2026-10-13/Q/guiones [capturas]
 ```
+
+## 10 · Salidas y skills
+- `salidas/md5.txt`: qc = la Q con cielo (`cielo_q.py` normal, la que corrió en Chromium y en WebKit); qa = `ARRIBA=0`; qr = `ROMPER=1`; qv = el `cielo_q.py` del commit 2cdf2d3. Todas sobre la Q publicable `593c911a`.
+- `medir-bien.txt` (qc), `medir-sinarriba.txt` (qa), `medir-roto.txt` (qr), `medir-viejo.txt` (qv), `medir-webkit.txt` (qc en WebKit), `medir-sinarriba-webkit.txt` (qa en WebKit), `ancho-webkit-*.txt` y `cajitas-10a*.txt`.
+- **La prueba se valida en parte sola:** `medir.py` toma de la página E, C, `bz-kb` y `BZU.a`, y los umbrales de `piezas-app.json`. Atrapa un grupo que no cuadra con f, cortes, saltos y luces a destiempo (se vio fallar: 38 con `ROMPER=1`, 20 con la versión vieja). No atrapa una fórmula de E o una decisión de `bz-kb` mal hechas: esas vienen de la Q, ya revisada.
+- **Skills:** no usé ninguno. Los de imagen y Figma no aplicaban porque no se generó arte nuevo (solo recortes y máscaras del arte de Weave); los de paleta no aplicaban porque no cambian colores.

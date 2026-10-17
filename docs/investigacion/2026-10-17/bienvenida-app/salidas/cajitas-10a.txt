@@ -1,0 +1,8 @@
+440x956 dia BIEN {"ink": "rgb(246, 241, 231)", "card": "rgb(251, 248, 241)", "hair": "rgb(211, 206, 196)", "contraste_borde_papel": 1.39, "contraste_papel_tarjeta": 1.06} [(171, 123, 'Del 1 al 15 −₡19,354 queda ›'), (171, 123, 'Del 16 al fin de mes ₡60,646 queda ›')]
+440x956 noche BIEN {"ink": "rgb(32, 37, 50)", "card": "rgb(39, 46, 61)", "hair": "rgb(66, 76, 96)", "contraste_borde_papel": 1.77, "contraste_papel_tarjeta": 1.13} [(171, 123, 'Del 1 al 15 −₡19,354 queda ›'), (171, 123, 'Del 16 al fin de mes ₡60,646 queda ›')]
+390x844 dia BIEN {"ink": "rgb(246, 241, 231)", "card": "rgb(251, 248, 241)", "hair": "rgb(211, 206, 196)", "contraste_borde_papel": 1.39, "contraste_papel_tarjeta": 1.06} [(146, 123, 'Del 1 al 15 −₡19,354 queda ›'), (146, 123, 'Del 16 al fin de mes ₡60,646 queda ›')]
+390x844 noche BIEN {"ink": "rgb(32, 37, 50)", "card": "rgb(39, 46, 61)", "hair": "rgb(66, 76, 96)", "contraste_borde_papel": 1.77, "contraste_papel_tarjeta": 1.13} [(146, 123, 'Del 1 al 15 −₡19,354 queda ›'), (146, 123, 'Del 16 al fin de mes ₡60,646 queda ›')]
+320x568 dia BIEN {"ink": "rgb(246, 241, 231)", "card": "rgb(251, 248, 241)", "hair": "rgb(211, 206, 196)", "contraste_borde_papel": 1.39, "contraste_papel_tarjeta": 1.06} [(234, 90, 'Del 1 al 15 −₡19,354 queda ›'), (234, 90, 'Del 16 al fin de mes ₡60,646 queda ›')]
+320x568 noche BIEN {"ink": "rgb(32, 37, 50)", "card": "rgb(39, 46, 61)", "hair": "rgb(66, 76, 96)", "contraste_borde_papel": 1.77, "contraste_papel_tarjeta": 1.13} [(234, 90, 'Del 1 al 15 −₡19,354 queda ›'), (234, 90, 'Del 16 al fin de mes ₡60,646 queda ›')]
+fallas: 0
+salida 0

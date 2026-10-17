@@ -1,0 +1,21 @@
+320x568 light mueve DE LADO 324>320 {'r': 324, 'q': 'DIV.icons'}
+320x568 light quieta DE LADO 324>320 {'r': 324, 'q': 'DIV.icons'}
+320x568 dark mueve DE LADO 324>320 {'r': 324, 'q': 'DIV.icons'}
+320x568 dark quieta DE LADO 324>320 {'r': 324, 'q': 'DIV.icons'}
+360x740 light mueve DE LADO 378>360 {'r': 378, 'q': 'DIV.icons'}
+360x740 light quieta DE LADO 378>360 {'r': 378, 'q': 'DIV.icons'}
+360x740 dark mueve DE LADO 378>360 {'r': 378, 'q': 'DIV.icons'}
+360x740 dark quieta DE LADO 378>360 {'r': 378, 'q': 'DIV.icons'}
+375x667 light mueve DE LADO 378>375 {'r': 378, 'q': 'DIV.icons'}
+375x667 light quieta DE LADO 378>375 {'r': 378, 'q': 'DIV.icons'}
+375x667 dark mueve DE LADO 378>375 {'r': 378, 'q': 'DIV.icons'}
+375x667 dark quieta DE LADO 378>375 {'r': 378, 'q': 'DIV.icons'}
+390x844 light mueve bien 390=390 
+390x844 light quieta bien 390=390 
+390x844 dark mueve bien 390=390 
+390x844 dark quieta bien 390=390 
+440x956 light mueve bien 440=440 
+440x956 light quieta bien 440=440 
+440x956 dark mueve bien 440=440 
+440x956 dark quieta bien 440=440 
+de lado: 12
