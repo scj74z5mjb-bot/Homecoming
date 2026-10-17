@@ -1,0 +1,46 @@
+440x956 dia mueve FALLA {"hueco": [445, 458, 527, 479], "piso_peor_px": 4.03, "hundida_px": 1.2, "hundida_escena": 5.5, "t_hondo": 3.02, "salpica": 1}
+    el hueco no cae entero en la pantalla [445, 458, 527, 479]
+    en la calle lisa, una rueda se despega o se hunde 4.0 px
+    la rueda de adelante se hunde solo 5.5 px de la escena (1.2 px de pantalla)
+    en lo más hondo la rueda no está sobre el hueco (x 294, hueco 445–527)
+440x956 dia quieto FALLA {}
+    el carro o la salpicada se muestran con reducir movimiento
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+390x844 dia mueve FALLA {"hueco": [361, 385, 428, 402], "piso_peor_px": 3.31, "hundida_px": 1.0, "hundida_escena": 5.5, "t_hondo": 3.02, "salpica": 1}
+    el hueco no cae entero en la pantalla [361, 385, 428, 402]
+    en la calle lisa, una rueda se despega o se hunde 3.3 px
+    la rueda de adelante se hunde solo 5.5 px de la escena (1.0 px de pantalla)
+    en lo más hondo la rueda no está sobre el hueco (x 232, hueco 361–428)
+390x844 dia quieto FALLA {}
+    el carro o la salpicada se muestran con reducir movimiento
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"hueco": [347, 287, 412, 303], "piso_peor_px": 3.16, "hundida_px": 1.0, "hundida_escena": 5.6, "t_hondo": 3.02, "salpica": 1}
+    el hueco no cae entero en la pantalla [347, 287, 412, 303]
+    en la calle lisa, una rueda se despega o se hunde 3.2 px
+    la rueda de adelante se hunde solo 5.6 px de la escena (1.0 px de pantalla)
+    en lo más hondo la rueda no está sobre el hueco (x 223, hueco 347–412)
+375x667 dia quieto FALLA {}
+    el carro o la salpicada se muestran con reducir movimiento
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"hueco": [333, 295, 395, 312], "piso_peor_px": 3.05, "hundida_px": 0.9, "hundida_escena": 5.5, "t_hondo": 3.02, "salpica": 1}
+    el hueco no cae entero en la pantalla [333, 295, 395, 312]
+    en la calle lisa, una rueda se despega o se hunde 3.0 px
+    la rueda de adelante se hunde solo 5.5 px de la escena (0.9 px de pantalla)
+    en lo más hondo la rueda no está sobre el hueco (x 214, hueco 333–395)
+360x780 dia quieto FALLA {}
+    el carro o la salpicada se muestran con reducir movimiento
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"hueco": [296, 265, 351, 279], "piso_peor_px": 2.73, "hundida_px": 0.8, "hundida_escena": 5.5, "t_hondo": 3.02, "salpica": 1}
+    el hueco no cae entero en la pantalla [296, 265, 351, 279]
+    en la calle lisa, una rueda se despega o se hunde 2.7 px
+    la rueda de adelante se hunde solo 5.5 px de la escena (0.8 px de pantalla)
+    en lo más hondo la rueda no está sobre el hueco (x 190, hueco 296–351)
+320x568 dia quieto FALLA {}
+    el carro o la salpicada se muestran con reducir movimiento
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 10

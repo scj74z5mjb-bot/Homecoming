@@ -146,6 +146,10 @@ if os.environ.get('COLA') != 'no':
         q.resize((w, h), Image.LANCZOS).save(f'{STK}/barrio-cola-{modo}.png', optimize=True)
         info['cola'][modo] = {'src': f'barrio-cola-{modo}.png', 'left': pct(x0 * k, MW), 'top': pct(y0 * k, MH), 'width': pct((x1 - x0) * k, MW),
                               'origen': [pct(px - x0, x1 - x0), pct(py - y0, y1 - y0)]}
+# el carrito que cae en el hueco (VIVA-17; viva-wil/carro_anim.py: piezas de Weave, el charco de la escena y el movimiento calculado). Solo de día. CARRO=no lo quita.
+if os.environ.get('CARRO') != 'no':
+    from carro_anim import piezas as carro_piezas
+    info['carro'] = carro_piezas(STK, 'barrio-', DENS * MW / 2400)
 # el que vuela. VUELO=viejo deja los 4 cuadros de la hoja del 17 oct (1-2-3-2-1-4-4 a 90 ms).
 # Si no, el aleteo nuevo (Wilmer, 17 oct 22:19Z: «que vuelen de una forma natural… más cuadros»): 7 cuadros que salen todos
 # del mismo lienzo (ediciones de un mismo cuadro), así que ya vienen alineados; ráfaga de dos aleteos de 6 cuadros a 50 ms y

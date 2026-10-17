@@ -8,6 +8,7 @@ src, out = sys.argv[1], sys.argv[2]
 t0, t1, fps = float(sys.argv[3]) if len(sys.argv) > 3 else 5.0, float(sys.argv[4]) if len(sys.argv) > 4 else 8.0, int(sys.argv[5]) if len(sys.argv) > 5 else 20
 W, H = (int(sys.argv[6]), int(sys.argv[7])) if len(sys.argv) > 7 else (440, 956)
 CERCA = os.environ.get('CERCA') == '1'   # CERCA=1: sigue al pájaro de cerca
+ENTERA = os.environ.get('ENTERA') == '1'   # ENTERA=1: toda la escena, no solo el cielo (para el carrito)
 SIGUE = os.environ.get('SIGUE')   # SIGUE=selector CSS: sigue de cerca a esa pieza (SIGUE='.bz-dia .bz-perro' para la colita)
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
 with sync_playwright() as p:
@@ -31,7 +32,7 @@ with sync_playwright() as p:
             bx, by = pg.evaluate("(()=>{const r=document.querySelector('.bz-g-cielo.bz-vuelo .bz-ave').getBoundingClientRect();return [r.left,r.top]})()")
             png = pg.screenshot(clip={'x': max(0, bx - 90), 'y': max(0, by - 45), 'width': 120, 'height': 70})
         else:
-            png = pg.screenshot(clip={'x': x, 'y': y, 'width': w, 'height': h * .55})
+            png = pg.screenshot(clip={'x': x, 'y': y, 'width': w, 'height': h * (1 if ENTERA else .55)})
         frames.append(Image.open(io.BytesIO(png)).convert('RGB'))
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=int(1000 / fps), loop=0)
     b.close()

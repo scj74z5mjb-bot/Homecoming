@@ -1,0 +1,21 @@
+440x956 dia mueve BIEN {"hueco": [249, 458, 331, 479], "piso_peor_px": 0.06, "hundida_px": 5.2, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1}
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+390x844 dia mueve BIEN {"hueco": [200, 385, 268, 402], "piso_peor_px": 0.07, "hundida_px": 4.2, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1}
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve BIEN {"hueco": [193, 287, 257, 303], "piso_peor_px": 0.05, "hundida_px": 4.1, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1}
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve BIEN {"hueco": [185, 295, 247, 312], "piso_peor_px": 0.04, "hundida_px": 3.9, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1}
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve BIEN {"hueco": [164, 265, 220, 279], "piso_peor_px": 0.06, "hundida_px": 3.5, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1}
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 0

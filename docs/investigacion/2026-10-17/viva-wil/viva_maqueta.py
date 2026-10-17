@@ -29,6 +29,13 @@ for modo in ('dia', 'noche'):
     J = json.load(open(COLA + f'cola-{modo}.json')); x0, y0, x1, y1 = J['caja']; px, py = J['pivote']
     Image.open(COLA + f'cola-{modo}.png').save(f'{IMG}/cola-{modo}.png', optimize=True)
     V['cola'][modo] = {'left': round(x0 * K, 1), 'top': round(y0 * K, 1), 'w': round((x1 - x0) * K, 1), 'ox': round((px - x0) * K, 1), 'oy': round((py - y0) * K, 1)}
+# el carro que cae en el hueco (VIVA-17): las mismas piezas y fotogramas que en la Q (carro_anim.py), a 1 px de imagen por px del mundo de 1600;
+# solo de día (la plantilla lo pone en la pantalla de día); sin movimiento no se muestra.
+from carro_anim import piezas as carro_piezas, html_css
+CI = carro_piezas(IMG, '', K)
+ch, cc = html_css(CI, '.mueve ', 'img/')
+V['carro'] = {'html': ch, 'css': '.carro-capa{position:absolute;left:0;top:0;width:1600px;height:1195px}\n' + cc
+              + '.pantalla:not(.mueve) .bz-carro,.pantalla:not(.mueve) .bz-salpica{display:none}\n'}
 json.dump(V, open(f'{IMG}/variantes.json', 'w'), indent=1)
 print('escala', round(F, 4), V['_piezas']['yig-aleteo-1'])
 # los yigüirros de día que ya estaban (cable y posados), con la línea más suave: se rehacen desde la pieza original al mismo tamaño

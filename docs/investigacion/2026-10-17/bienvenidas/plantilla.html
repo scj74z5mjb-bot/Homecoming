@@ -139,6 +139,7 @@ var V = __VARIANTES__;
     m.nubes.forEach(function(n,i){ var e=img(n.src+'.png','left:'+n.left+'px;top:'+n.top+'px;width:'+n.w+'px;--dur:'+(38+i*9)+'s'); e.className='nube'; mundo.appendChild(e); });
     mundo.appendChild(img('frente-'+modo+'.webp','')).className='base';
     if(V.cola && V.cola[modo]){ var c=V.cola[modo]; mundo.appendChild(img('cola-'+modo+'.png','left:'+c.left+'px;top:'+c.top+'px;width:'+c.w+'px;transform-origin:'+c.ox+'px '+c.oy+'px')).className='cola'; } // la colita (VIVA-17)
+    if(V.carro && modo==='dia') mundo.appendChild(el('div','carro-capa',V.carro.html)); // el carro que cae en el hueco, solo de día (VIVA-17)
     m.pajaros.forEach(function(b){ mundo.appendChild(img(b.src+'.png','left:'+b.left+'px;top:'+b.top+'px;width:'+b.w+'px;transform-origin:'+b.ox+'px '+b.oy+'px;transform:rotate('+b.rot+'deg)')); });
     if(m.vuelo){ var f = img('yig-aleteo-1.png','left:-400px;top:0;width:'+m.vuelo.ancho+'px'); mundo.appendChild(f); vuelos.push({img:f, v:m.vuelo, t0:performance.now()-Math.random()*4000}); }
     cam.appendChild(mundo); escena.appendChild(cam); p.appendChild(escena);
@@ -162,6 +163,7 @@ var V = __VARIANTES__;
     requestAnimationFrame(anima);
   }
   if(V.cola){ var st=document.createElement('style'); st.textContent='@keyframes colaSube{'+V.cola.giro.map(function(g){return g[0]+'%{transform:rotate('+g[1]+'deg)}';}).join('')+'}:root{--cola-ciclo:'+V.cola.ciclo_s+'s;--cola-espera:'+V.cola.espera_s+'s}'; document.head.appendChild(st); }
+  if(V.carro){ var sc=document.createElement('style'); sc.textContent=V.carro.css; document.head.appendChild(sc); }
   V._piezas.FR1w = V._piezas['yig-vuelo-1'].w; // el ancho del vuelo (v.ancho) se mide con el cuadro 1 viejo; los nuevos tienen el mismo cuerpo
   function pinta(){
     vuelos = [];

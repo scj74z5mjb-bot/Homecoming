@@ -48,6 +48,13 @@ DIA_PAJAROS = (''.join(img('bz-pz bz-g-cielo', P[k]['src'], P[k]) for k in P if 
                + vuelo('bz-g-cielo', VU['cielo']) + vuelo('bz-g-bajo bz-v-bajo', VU['bajo'], cabe=True))
 NOCHE_PAJAROS = ''.join(img('bz-pz bz-g-cielo', P[k]['src'], P[k]) for k in P if k.startswith('cable-noche'))
 
+# el carrito (VIVA-17): solo si piezas-app.json lo trae (con el de antes, la copia sale igual). Va de último en la capa de día, delante de todo;
+# de noche no pasa («De noche se ve precioso así como está»). Con reducir movimiento no sale.
+if 'carro' in I:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'viva-wil'))
+    from carro_anim import html_css
+    CARRO_HTML, CARRO_CSS = html_css(I['carro'], '.bz-fin ', 'stk/')
+    DIA_PAJAROS += CARRO_HTML
 # 1 · las capas, en orden: escena, (estrellas), nubes, frente, (luces), perro, pájaros
 R('<img class="bz-fondo" src="stk/barrio-escena-dia.webp" alt="" width="1400" height="1045">',
   '<img class="bz-fondo" src="stk/barrio-escena-dia.webp" alt="" width="1400" height="1045">' + DIA_FRENTE)
@@ -113,6 +120,9 @@ if 'cola' in I:
             f'.bz-fin .bz-cola{{animation:bzCola {CO["ciclo_s"]}s ease-in-out {CO["espera_s"]}s infinite}}\n'
             '@keyframes bzCola{' + ''.join(f'{g[0]}%{{transform:rotate({g[1]}deg)}}' for g in CO['giro']) + '}\n'
             '@media (prefers-reduced-motion:reduce){.bz-cola{animation:none!important}}\n')
+if 'carro' in I:
+    CSS += ('/* VIVA-17 · el carrito que cae en el hueco: lo arma viva-wil/carro_anim.py (fotogramas calculados; solo transform y opacity) */\n'
+            + CARRO_CSS + '@media (prefers-reduced-motion:reduce){.bz-carro,.bz-salpica{display:none!important}}\n')
 R('.bz-dia{opacity:0}', CSS + '.bz-dia{opacity:0}')
 
 # 3 · cuánto cielo se ve: f es la fracción de arriba de la escena que la cámara no muestra (con el acercamiento de 1,1 si está puesto)
