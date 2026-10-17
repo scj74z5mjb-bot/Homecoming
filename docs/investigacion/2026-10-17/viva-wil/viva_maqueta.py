@@ -1,7 +1,9 @@
 # Pone en la maqueta de bienvenidas (../bienvenidas/img) las nubes de día nuevas y los 7 cuadros del aleteo nuevo (VIVA-17).
-# Código que integra (escala y copia), no dibuja. Uso: python3 -I viva_maqueta.py
-import json, os
+# Código que integra (escala y copia), no dibuja. Uso: python3 -I viva_maqueta.py. Se puede correr otra vez: todo sale de las piezas originales
+import json, os, sys
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from linea_suave import suaviza   # línea más suave en los yigüirros de día (Wilmer, 17 oct 22:19Z)
 AQUI = os.path.dirname(os.path.abspath(__file__)); IMG = os.path.join(AQUI, '..', 'bienvenidas', 'img')
 VIVA = '/mnt/project-files/diseno/weave-17oct-viva/'
 # nubes de día: mismo tamaño que las de antes en la maqueta (misma caja), así caen en el mismo sitio
@@ -15,8 +17,13 @@ v1 = V['_piezas']['yig-vuelo-1']
 F = v1['pico'][0] / (A['pico'][0] - A['cola_x'])     # el cuerpo (cola → pico) mide lo mismo que en el cuadro 1 viejo
 NOM = ['a', 'treinta', 'nivel', 'abajo4', 'abajo5', 'subida2', 'plegado2']
 for k, n in enumerate(NOM):
-    p = Image.open(VIVA + f'recortes/{n}.png'); q = p.resize((round(p.width * F), round(p.height * F)), Image.LANCZOS)
+    p = suaviza(Image.open(VIVA + f'recortes/{n}.png')); q = p.resize((round(p.width * F), round(p.height * F)), Image.LANCZOS)
     q.save(f'{IMG}/yig-aleteo-{k + 1}.png', optimize=True)
     V['_piezas'][f'yig-aleteo-{k + 1}'] = {'w': q.width, 'h': q.height, 'pico': [round(A['pico'][0] * F, 1), round(A['pico'][1] * F, 1)]}
 json.dump(V, open(f'{IMG}/variantes.json', 'w'), indent=1)
 print('escala', round(F, 4), V['_piezas']['yig-aleteo-1'])
+# los yigüirros de día que ya estaban (cable y posados), con la línea más suave: se rehacen desde la pieza original al mismo tamaño
+for n in ('yig-cable2-4', 'yig-cable3-2', 'yig-posado-2', 'yig-posado-5'):
+    tam = Image.open(f'{IMG}/{n}.png').size
+    suaviza(Image.open(f'/mnt/project-files/diseno/weave-17oct/piezas/{n}.png')).resize(tam, Image.LANCZOS).save(f'{IMG}/{n}.png', optimize=True)
+print('línea suave en', 7 + 4, 'piezas de día')

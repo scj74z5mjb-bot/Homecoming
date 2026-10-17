@@ -1,0 +1,27 @@
+FALLA día   línea 50 → 50  barrio-yig-aleteo-1.png
+FALLA día   línea 51 → 51  barrio-yig-aleteo-2.png
+FALLA día   línea 54 → 54  barrio-yig-aleteo-3.png
+FALLA día   línea 52 → 52  barrio-yig-aleteo-4.png
+FALLA día   línea 51 → 51  barrio-yig-aleteo-5.png
+FALLA día   línea 53 → 53  barrio-yig-aleteo-6.png
+FALLA día   línea 53 → 53  barrio-yig-aleteo-7.png
+FALLA día   línea 73 → 73  barrio-yig-cable2-4.png
+FALLA día   línea 80 → 80  barrio-yig-cable3-2.png
+BIEN  noche igual que antes  barrio-yig-noche-5.png
+BIEN  noche igual que antes  barrio-yig-noche-6.png
+FALLA día   línea 82 → 82  barrio-yig-posado-2.png
+FALLA día   línea 83 → 83  barrio-yig-posado-5.png
+FALLA día   línea 34 → 34  yig-aleteo-1.png
+FALLA día   línea 34 → 34  yig-aleteo-2.png
+FALLA día   línea 39 → 39  yig-aleteo-3.png
+FALLA día   línea 39 → 39  yig-aleteo-4.png
+FALLA día   línea 39 → 39  yig-aleteo-5.png
+FALLA día   línea 39 → 39  yig-aleteo-6.png
+FALLA día   línea 37 → 37  yig-aleteo-7.png
+FALLA día   línea 35 → 35  yig-cable2-4.png
+FALLA día   línea 46 → 46  yig-cable3-2.png
+BIEN  noche igual que antes  yig-noche-5.png
+BIEN  noche igual que antes  yig-noche-6.png
+FALLA día   línea 33 → 33  yig-posado-2.png
+FALLA día   línea 31 → 31  yig-posado-5.png
+piezas: 26 fallas: 22

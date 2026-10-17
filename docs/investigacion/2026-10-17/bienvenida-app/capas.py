@@ -98,8 +98,15 @@ for g in ('a', 'b'):
 # nubes de día más esponjosas y de línea clara (Wilmer, 17 oct 22:19Z: «de día sí podrían ser las nubes un poquito… menos marcadas… más esponjositas»;
 # corrida 5b4ef37f, mismas cinco nubes y casi el mismo tamaño). NUBES=viejas deja las del 17 oct. Las de noche no cambian («De noche se ven perfectas»).
 NUBES_DIA = W17 + 'piezas/' if os.environ.get('NUBES') == 'viejas' else '/mnt/project-files/diseno/weave-17oct-viva/piezas-nubes/'
+# línea más suave en los yigüirros de día (Wilmer, 17 oct 22:19Z: «si quiero suavizar un poco las líneas de los pájaros, de noche se ve precioso»):
+# la tinta del arte se lleva hacia un café oliva oscuro (viva-wil/linea_suave.py; cambia el color, no dibuja). Los de noche no se tocan. LINEA=vieja la deja como estaba.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'viva-wil'))
+from linea_suave import suaviza
+SUAVE = os.environ.get('LINEA') != 'vieja'
+de_dia = lambda src: SUAVE and src.startswith('yig-') and not src.startswith('yig-noche')
 def guarda(src, ancho_mundo):
     p = Image.open((NUBES_DIA if src.startswith('nube-dia') else W17 + 'piezas/') + f'{src}.png')
+    if de_dia(src): p = suaviza(p)
     w = min(p.width, round(ancho_mundo * DENS)); h = round(p.height * w / p.width)
     p.resize((w, h), Image.LANCZOS).save(f'{STK}/barrio-{src}.png', optimize=True)
     return p.width, p.height
@@ -150,7 +157,7 @@ else:
     # el cuerpo (de la punta de la cola al pico) mide lo mismo que en el cuadro 1 viejo
     wpct = 100 * W / (px - A['cola_x']) * V['_piezas']['yig-vuelo-1']['pico'][0] / F1
     for k, n in enumerate(NOM):
-        q = Image.open(ALE + f'{n}.png'); w = min(q.width, round(vmax * wpct / 100 * DENS)); h = round(q.height * w / q.width)
+        q = Image.open(ALE + f'{n}.png'); q = suaviza(q) if SUAVE else q; w = min(q.width, round(vmax * wpct / 100 * DENS)); h = round(q.height * w / q.width)
         q.resize((w, h), Image.LANCZOS).save(f'{STK}/barrio-yig-aleteo-{k + 1}.png', optimize=True)
         cuadros.append({'src': f'barrio-yig-aleteo-{k + 1}.png', 'width': round(wpct, 3), 'left': -round(wpct * px / W, 3), 'mtop': -round(wpct * py / W, 3)})
     orden, cuadro_ms, ola = [0, 1, 2, 3, 4, 5] * 2 + [6] * 8, 50, 12   # ola: lo que sube al aletear, en % del ancho del vuelo
