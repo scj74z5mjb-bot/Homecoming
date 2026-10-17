@@ -462,7 +462,7 @@ h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-ti
 .door .val{color:var(--text)} /* spec 6l T4a (Wilmer, 6 oct) · el dato de la fila va en --text (blanco de noche, tinta de día), en Ajustes y en Progreso; el rótulo y la flecha siguen en azul */
 .set-sh .btn.soft,.set-scr .btn.soft{color:var(--text)}
 body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:none}body.set-mode .icons [data-action=settings]{visibility:hidden} /* spec 6l T4d · Ajustes en pantalla completa, como Armá tu plan: sin pestañas ni engranaje; el logo y el tema siguen */
-.set-scr .onb-back{color:var(--text)}.set-scr .card-art{margin-top:4px} /* spec 6l T4a · «‹ Atrás» en --text */ /* spec 6l T4a · en Ajustes y sus pantallas, «Atrás» y los botones secundarios van en --text; fuera de Ajustes siguen en --cta */ /* 16a · tu nombre en la fila de Ajustes: si es largo, baja de renglón en vez de salirse a 320 px */
+.sy-back{display:block;color:var(--text)}.set-scr .onb-back{color:var(--text)}.set-scr .card-art{margin-top:4px} /* spec 6l T4a · «‹ Atrás» en --text */ /* spec 6l T4a · en Ajustes y sus pantallas, «Atrás» y los botones secundarios van en --text; fuera de Ajustes siguen en --cta */ /* 16a · tu nombre en la fila de Ajustes: si es largo, baja de renglón en vez de salirse a 320 px */
 .set-rows{clear:both} /* revisión de v7.55 (revisor-iphone 1) · la primera fila de Ajustes empieza debajo del dibujo que flota: antes quedaba 22 px más abajo que las demás y el dibujo cruzaba la raya */
 .focus-card .door{margin-top:10px}
 .card.fila{padding:8px 22px}.card.fila .door{margin-top:0;border-top:0;padding-top:6px} /* «¿Te cayó plata extra?»: la tarjeta es solo la puerta, sin raya arriba */
@@ -2947,8 +2947,9 @@ function setSave(k){
   else if(k==='pay'){if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1));} /* v7.50 · «15,5» daba 15 en Hoy y 16 en el calendario (R8-05) */
   else if(k==='fund'){if(edited('sFund'))S.fund.monthly=Math.round(num('sFund'));}
   save();closeSheet();render(true);}
+/* v7.63 · spec 6m.13 (LENGUAJE 29; W7 «a») · «‹ Atrás» también arriba en la pantalla del respaldo, como en Ajustes. El «Atrás» de abajo (antes de «Borrar»: spec 6l T4b) se queda: tui/u05 lo exige y el spec nuevo no lo quita. Detrás de SW_RESPALDO: en la beta no se ve */
 function shSync(){const ab=`<div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">${t('ob_back')}</button></div>`,del='<div class="btnrow"><button class="btn soft wide" data-action="sync-del">';let h=syncBlock();h=h.includes(del)?h.replace(del,ab+del):h+ab; /* spec 6l T4b */
-  openSheet(`<h3>${t('set_sync_door')}</h3>${h}`,{k:'sync',f:shSync});}
+  openSheet(`<button class="onb-back sy-back" data-action="sheet-back">‹ ${t('ob_back')}</button><h3>${t('set_sync_door')}</h3>${h}`,{k:'sync',f:shSync});}
 function shMore(){openSheet(`<h3>${t('set_more')}</h3>
   <div><label>${t('set_currency')}</label><div class="chips">${['₡','$','€','£','MX$'].map(c=>`<button class="chip ${S.cur===c?'on':''}" aria-pressed="${S.cur===c}" data-action="currency" data-c="${c}">${c}</button>`).join('')}</div><p class="hint">${t('currency_hint')}</p></div>
   <h3 style="margin-top:22px">${t('set_demo_h')}</h3><p class="hint">${t(S.demo?'set_demo_hint':'set_demo_hint_own')}</p><div class="demo-list">${DEMOS.map(k=>`<button class="row-btn" data-action="demo-load" data-k="${k}"${S.demo===k?' aria-current="true"':''}><div class="name">${t('demo_'+k)}<small>${t('demo_'+k+'_b')}</small></div>${S.demo===k?'<span class="ok">✓</span>':'<span class="chev">›</span>'}</button>`).join('')}</div>
