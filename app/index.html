@@ -2459,7 +2459,7 @@ function amtEdit(old,raw,caret,kind,col,sel){old=String(old||'');raw=String(raw)
     const t=amtGroup(int)+(frac!=null?'.'+frac:'');return{t,c:Math.max(0,Math.min(cc(t,int),t.length))};};
   /* lo que cambió: el pedazo de old que se fue (rem) y el que entró (ins) */
   const n=Math.min(old.length,raw.length);let i=0;while(i<n&&old[i]===raw[i])i++;let j=0;while(j<n-i&&old[old.length-1-j]===raw[raw.length-1-j])j++;
-  const rem=old.slice(i,old.length-j),ins=raw.slice(i,raw.length-j),paste=/^insertFrom|^insertReplacement/.test(kind);
+  const rem=old.slice(i,old.length-j),ins=raw.slice(i,raw.length-j),paste=/^insertFrom|^insertReplacement/.test(kind),hist=/^history/.test(kind); /* v7.63 · spec 8e, 17 A: deshacer y rehacer no pasan por D3 */
   /* Borrar el punto borra los decimales (no «1,50050» → «150,050»). Solo si lo que pasó fue un borrado (inputType «delete…»): escribir o pegar el mismo número sin el punto o la coma («18000» sobre «18,000») es otra cosa */
   const del=/^delete/.test(kind);
   if(del&&ins===''&&rem==='.'){const [a]=split(old.slice(0,i));return mk(a,null,t=>t.length);}
@@ -2471,9 +2471,9 @@ function amtEdit(old,raw,caret,kind,col,sel){old=String(old||'');raw=String(raw)
     return mk(bf.replace(/\D/g,''),af.replace(/\D/g,''),t=>t.indexOf('.')+1);}
   /* cierre de v7.60 (D3, Wilmer 8 oct) · cero a la izquierda: si el campo dice exactamente «0» y se teclea un número, el 0 se va («5,000», no «05,000»); con el cursor antes o después del 0. Solo una inserción pura
      de dígitos que no es pegar: lo pegado no cambia (un número de 20 dígitos sigue contando 20, V750-5), y «0» y otro 0 queda «0», nunca «00». Un teclado que compone los dígitos entrega varios juntos al terminar: entran igual */
-  if(old==='0'&&rem===''&&/^\d+$/.test(ins)&&!paste&&!sel)return mk(ins,null,t=>t.length); /* con el 0 seleccionado, «100000» sobre «0» se ve como «10000» antes de un 0 que sigue ahí: sin mirar la selección el 0 «se iba» y el monto quedaba en ₡10,000 (campostest a2) */
+  if(old==='0'&&rem===''&&/^\d+$/.test(ins)&&!paste&&!sel&&!hist)return mk(ins,null,t=>t.length); /* con el 0 seleccionado, «100000» sobre «0» se ve como «10000» antes de un 0 que sigue ahí: sin mirar la selección el 0 «se iba» y el monto quedaba en ₡10,000 (campostest a2) */
   /* v7.61 · spec «Decidido el 12 oct (noche)», 11 (Wilmer, 12 oct: «A») · cambia lo de arriba, «lo pegado no cambia»: si el campo dice exactamente «0», lo pegado lo reemplaza, igual que al teclear («5,000», no «05,000»). Se lee como si el campo estuviera vacío: sale solo lo que se pegó, con su propia coma o punto. Un texto sin ningún número no borra el 0. Pegado en un campo vacío o con otro valor sigue igual (los 20 dígitos de V750-5) */
-  if(old==='0'&&rem===''&&paste&&!sel&&/\d/.test(ins)){raw=ins;caret=ins.length;old='';}
+  if(old==='0'&&rem===''&&paste&&!sel&&!hist&&/\d/.test(ins)){raw=ins;caret=ins.length;old='';}
   const bulk=/[.,]/.test(ins)&&(ins.length>1||paste);
   let int,frac;
   if(bulk){[int,frac]=split(amtNorm(raw));if(frac!=null)frac=frac.slice(0,2);}
