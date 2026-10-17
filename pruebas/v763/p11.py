@@ -59,6 +59,12 @@ async def caso(nueva):
             R[f'info_{lang}_{nom}'] = d
             R[f'ok_control_{lang}_{nom}_esta'] = bool(L)
             R[f'ok_{lang}_{nom}_solo_la_primera_en_mayuscula'] = bool(L) and all(x['visto'] == d['dic'] for x in L)
+            # revisión a tamaño de iPhone (17 oct): en minúscula no lleva el espaciado de letras de las mayúsculas (.07em); se lee el estilo
+            # de cada elemento que se ve con ese texto exacto
+            esp = await pg.evaluate("""(t)=>[...document.querySelectorAll('#view *')].filter(e=>e.children.length===0&&e.offsetWidth>0&&e.innerText.trim()===t)
+              .map(e=>getComputedStyle(e).letterSpacing)""", d['dic'])
+            R[f'info_{lang}_{nom}_espaciado'] = esp
+            R[f'ok_{lang}_{nom}_sin_espaciado_de_mayusculas'] = bool(esp) and all(x in ('normal', '0px') for x in esp)
         mayusculas = {'today': ['eb_next'], 'debts': ['eb_total', 'plan_h', 'plan_split_h'], 'savings': ['mn_left_eb', 'mn_month', 'eb_fund', 'st_year_t', 'agui_t']}
         caj = []
         for tab, keys in mayusculas.items():
