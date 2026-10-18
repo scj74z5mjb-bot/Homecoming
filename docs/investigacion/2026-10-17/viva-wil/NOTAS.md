@@ -32,3 +32,4 @@ Las filas sin id son mías del 17 oct en la noche; no anoté el id de la corrida
 - Pasa cada 25 s, 4 s después de que entra la escena. Tarda 6,1 s en cruzar.
 - **Solo de día.** De noche no hay carro, porque Wilmer dijo «de noche se ve precioso así como está». Lectura mía.
 - **Abierto:** el hueco nuevo existe solo de día. Si se cambia el tema, el hueco aparece y desaparece. Para la tarjeta de preguntas: ¿hueco (y carro) también de noche?
+- **El id de la cuenta de Weave:** `prompts-cola-carro.json` lo traía en las URLs de las imágenes. Lo cambié por «…» el 18 oct (5edc58f), pero sigue en la historia de la rama (3f2b2ef), que ya está en GitHub. El repo es privado. No reescribo la historia: es la regla de siempre, y lo decide Wilmer. Para volver a bajar esas imágenes, las URLs enteras están en 3f2b2ef.

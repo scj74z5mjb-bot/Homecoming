@@ -1,0 +1,31 @@
+440x956 dia mueve FALLA {"hueco": [249, 458, 331, 479], "piso_peor_px": 0.06, "giro_peor_rad": 0.009, "giros": 128, "hundida_px": 5.2, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1, "labio": 1, "cuerpo": {"ty": 0.0197, "ty_json": 0.0644, "giro": -5.19, "giro_json": -5.34}}
+    el labio no va después del carro (quedaría detrás de las ruedas)
+    la carrocería no baja o no cabecea al caer como en los fotogramas (translateY 0.0197 del alto, giro -5.19°; los fotogramas llegan a 0.0644 y -5.34°)
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+390x844 dia mueve FALLA {"hueco": [200, 385, 268, 402], "piso_peor_px": 0.07, "giro_peor_rad": 0.026, "giros": 148, "hundida_px": 4.2, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1, "labio": 1, "cuerpo": {"ty": 0.0199, "ty_json": 0.0644, "giro": -5.19, "giro_json": -5.34}}
+    el labio no va después del carro (quedaría detrás de las ruedas)
+    la carrocería no baja o no cabecea al caer como en los fotogramas (translateY 0.0199 del alto, giro -5.19°; los fotogramas llegan a 0.0644 y -5.34°)
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"hueco": [193, 287, 257, 303], "piso_peor_px": 0.05, "giro_peor_rad": 0.027, "giros": 148, "hundida_px": 4.1, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1, "labio": 1, "cuerpo": {"ty": 0.0197, "ty_json": 0.0644, "giro": -5.19, "giro_json": -5.34}}
+    el labio no va después del carro (quedaría detrás de las ruedas)
+    la carrocería no baja o no cabecea al caer como en los fotogramas (translateY 0.0197 del alto, giro -5.19°; los fotogramas llegan a 0.0644 y -5.34°)
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"hueco": [185, 295, 247, 312], "piso_peor_px": 0.04, "giro_peor_rad": 0.027, "giros": 148, "hundida_px": 3.9, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1, "labio": 1, "cuerpo": {"ty": 0.0201, "ty_json": 0.0644, "giro": -5.19, "giro_json": -5.34}}
+    el labio no va después del carro (quedaría detrás de las ruedas)
+    la carrocería no baja o no cabecea al caer como en los fotogramas (translateY 0.0201 del alto, giro -5.19°; los fotogramas llegan a 0.0644 y -5.34°)
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"hueco": [164, 265, 220, 279], "piso_peor_px": 0.06, "giro_peor_rad": 0.026, "giros": 148, "hundida_px": 3.5, "hundida_escena": 23.7, "t_hondo": 3.02, "salpica": 1, "labio": 1, "cuerpo": {"ty": 0.0198, "ty_json": 0.0644, "giro": -5.19, "giro_json": -5.34}}
+    el labio no va después del carro (quedaría detrás de las ruedas)
+    la carrocería no baja o no cabecea al caer como en los fotogramas (translateY 0.0198 del alto, giro -5.19°; los fotogramas llegan a 0.0644 y -5.34°)
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 5
