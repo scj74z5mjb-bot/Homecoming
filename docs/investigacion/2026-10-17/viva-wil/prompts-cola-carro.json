@@ -3,7 +3,7 @@
   "hora": "2026-10-17T23:00:25Z",
   "prompt": "Edit this street illustration. Change only one small thing: the brindle dog lying on the top step in front of the blue door now shows her tail. The tail comes out from behind her back hip on the left side and lies relaxed on the top step, curving forward along the bottom of her back leg, with the tip resting on the step near her back paw. It is a medium-length, slim, tapering tail with the same brindle coat as her body: warm brown with dark stripes, and the same dark navy ink outline of the same line weight, flat fills, the same hand-drawn style. Keep everything else in the image exactly as it is, pixel for pixel: the dog's body, head, ears, legs and pose, the door, the gate, the columns, the steps, the colours, the framing and the size. No other changes. No text.",
   "imagenes": [
-   "https://media.weavy.ai/image/upload/v1792258621/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/stjockzdjxts3ivbfvan.png"
+   "https://media.weavy.ai/image/upload/v1792258621/uploads/…/stjockzdjxts3ivbfvan.png"
   ],
   "resolucion": "2K",
   "aspecto": null,
@@ -14,8 +14,8 @@
   "hora": "2026-10-17T23:04:35Z",
   "prompt": "Image 1 is our street illustration at night. Image 2 is the same street by day, where the brindle dog lying on the top step in front of the door shows her tail. Edit Image 1 and change only one small thing: give the dog in Image 1 the same tail as in Image 2, in exactly the same place, shape, length and curve: it comes out from behind her back hip on the left, lies on the top step, curves forward and hangs a little over the edge of the step. Colour it for the night exactly like the dog's body in Image 1 (the same night brindle colours and the same dark navy ink outline of the same line weight, flat fills, same hand-drawn style). Keep everything else in Image 1 exactly as it is, pixel for pixel: the dog's body, head, ears, legs and pose, the lights, the door, the gate, the columns, the steps, the colours, the framing and the size. No other changes. No text.",
   "imagenes": [
-   "https://media.weavy.ai/image/upload/v1792258621/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/kftfryn6cfa7mfg79cxw.png",
-   "https://media.weavy.ai/image/upload/v1792278050/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/u5mygaovbwzwj2qfxkr7.png"
+   "https://media.weavy.ai/image/upload/v1792258621/uploads/…/kftfryn6cfa7mfg79cxw.png",
+   "https://media.weavy.ai/image/upload/v1792278050/uploads/…/u5mygaovbwzwj2qfxkr7.png"
   ],
   "resolucion": "2K",
   "aspecto": null,
@@ -26,7 +26,7 @@
   "hora": "2026-10-17T23:17:24Z",
   "prompt": "Image 1 is our street illustration, for the drawing style only. Draw one small car in exactly that hand and style: the same dark navy ink outline (#252B3A) of the same line weight, flat fills, no gradients, no shading, a little hand-drawn texture like the bicycle and the houses. The car is a small boxy three-door hatchback from the early 1990s, the kind you still see in Costa Rican neighbourhoods: short sloping hood, upright square rear hatch, thin pillars, big flat windows, plain steel bumpers. It is generic: no emblem, no logo, no badge, no lettering, the number plate is blank. Pure side view, facing RIGHT, perfectly level, both wheels perfectly round and fully visible, black tyres with plain off-white hubcaps. Body colour indigo #304DB5, windows light sky blue #DBE5F1 with a soft pale highlight, black rubber side strip, small off-white headlight at the front right, small apricot #F2A97E rear light at the back left. Old but well kept. One single car, centred, filling about 80% of the width, nothing else: no road, no shadow, no driver, no people. Solid flat pure green #00FF00 background everywhere. No text.",
   "imagenes": [
-   "https://media.weavy.ai/image/upload/v1792258621/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/stjockzdjxts3ivbfvan.png"
+   "https://media.weavy.ai/image/upload/v1792258621/uploads/…/stjockzdjxts3ivbfvan.png"
   ],
   "resolucion": "2K",
   "aspecto": "16:9",
@@ -37,8 +37,8 @@
   "hora": "2026-10-17T23:19:12Z",
   "prompt": "Image 1 is our car. Image 2 is our street illustration. Edit Image 1 only in two ways. First, make every outline of the car as bold as the ink outlines of the bicycle and the houses in Image 2: the same heavy dark navy ink line (#252B3A), clean and hand-drawn, and add a little of the same hand-drawn texture on the body. Second, give each hubcap a simple pattern so a turning wheel can be seen: four small dark round lug nuts around a small centre cap, and four short dark slots near the rim, evenly spaced. Keep everything else exactly as it is: the car's shape, size, position and angle on the canvas, the indigo colour, the windows, the lights, the bumpers, the side strip, the round wheels in the same place and the same size, and the solid flat pure green #00FF00 background. No shadow, no road, no text, no logo.",
   "imagenes": [
-   "https://media.weavy.ai/image/upload/v1792279070/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/lxzmgloeuwilybiz82vp.png",
-   "https://media.weavy.ai/image/upload/v1792258621/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/stjockzdjxts3ivbfvan.png"
+   "https://media.weavy.ai/image/upload/v1792279070/uploads/…/lxzmgloeuwilybiz82vp.png",
+   "https://media.weavy.ai/image/upload/v1792258621/uploads/…/stjockzdjxts3ivbfvan.png"
   ],
   "resolucion": "2K",
   "aspecto": null,
@@ -49,7 +49,7 @@
   "hora": "2026-10-17T23:20:29Z",
   "prompt": "Edit this car image. Remove both wheels completely (tyres and hubcaps). Where each wheel was, the wheel arch is now empty: inside each arch show only a plain flat dark navy (#252B3A) half-disc of shadow up to the bottom edge of the body, so the arch reads as a dark opening, and below the bottom of the body there is only the green background. Keep everything else exactly as it is, pixel for pixel: the body shape, size, position and angle on the canvas, the bold ink outlines, the indigo colour and texture, the windows, the lights, the bumpers, the side strip, and the solid flat pure green #00FF00 background. No shadow on the ground, no road, no text.",
   "imagenes": [
-   "https://media.weavy.ai/image/upload/v1792279180/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/y4jgjal0isdf3kphlupy.png"
+   "https://media.weavy.ai/image/upload/v1792279180/uploads/…/y4jgjal0isdf3kphlupy.png"
   ],
   "resolucion": "2K",
   "aspecto": null,
@@ -60,7 +60,7 @@
   "hora": "2026-10-17T23:20:44Z",
   "prompt": "Image 1 is our street illustration, for the drawing style only; look at the blue puddle on the street. Draw an animation sheet: four stages of one small splash of puddle water thrown up when a car tyre drops into that puddle, in four equal cells side by side, left to right, each splash centred in its cell and all four standing on the same invisible horizontal baseline near the bottom of the cells. Stage 1: the splash just starting, a low crown of water and a few small drops. Stage 2: rising, a fan of drops and two thin curved sheets of water opening to the left and to the right. Stage 3: at its highest and widest, drops spread out. Stage 4: falling, a few scattered drops lower down, almost gone. The water is drawn exactly in the style of the puddle and the street: flat fills of indigo #304DB5 and light sky blue #DBE5F1 with small white highlights, and the same bold dark navy ink outline (#252B3A) on every sheet and drop. Simple, readable, cartoon but tidy. Nothing else: no tyre, no car, no road, no puddle, no shadow. Solid flat pure green #00FF00 background everywhere. No text, no cell borders.",
   "imagenes": [
-   "https://media.weavy.ai/image/upload/v1792258621/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/stjockzdjxts3ivbfvan.png"
+   "https://media.weavy.ai/image/upload/v1792258621/uploads/…/stjockzdjxts3ivbfvan.png"
   ],
   "resolucion": "2K",
   "aspecto": "4:1",
@@ -71,7 +71,7 @@
   "hora": "2026-10-17T23:33:27Z",
   "prompt": "Edit this street illustration. Change only one small thing: add one pothole in the light-blue road, in the middle of the road between the sidewalk curb and the bottom of the image, a little to the right of the steps where the dog lies, roughly below the right column of the porch. It is a small, shallow, irregular flattened oval seen from the same angle as the road, about one third as wide as the porch steps, with a broken bold dark navy ink edge, a slightly darker blue rim of cracked asphalt, and a little rainwater inside drawn exactly like the big puddle on the right (flat indigo with a thin pale highlight). Keep everything else in the image exactly as it is, pixel for pixel: the houses, the dog, the bicycle, the sidewalk, the curb, the big puddle, the colours, the framing and the size. No other changes. No text.",
   "imagenes": [
-   "https://media.weavy.ai/image/upload/v1792258621/uploads/o33x0T9WhifRR7zwtdDf1YH8pQF3/stjockzdjxts3ivbfvan.png"
+   "https://media.weavy.ai/image/upload/v1792258621/uploads/…/stjockzdjxts3ivbfvan.png"
   ],
   "resolucion": "2K",
   "aspecto": null,
