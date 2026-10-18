@@ -498,6 +498,15 @@ body.compacta #mnTop{margin-bottom:12px}
 /* v7.64 · spec P21 (L32 7c) · el aguinaldo en la hoja «Lo que te llega al mes», con su diseño de antes y sin las alas (Q14) */
 .agui-blk{border-top:1px solid var(--hair);margin-top:20px;padding-top:18px}
 .agui-blk h2{margin:0 0 6px}
+/* v7.64 · spec 6m.2 c (LENGUAJE 18; P22) · en las hojas, las cajitas van celestes y solo muestran (no abren nada) */
+#sheet .cajita{background:var(--accent-soft);border-color:transparent}
+#sheet .cajitas{margin:12px 0 0}
+#sheet .dh-runs{margin-top:10px}
+/* v7.64 · spec 6m.2 d · gasto del año: «Sus datos» en 2 × 2; «Cambiar» de 44 px de alto, a 6 px de las cajitas */
+#sheet .yv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px}
+#sheet .yv-h .rc-edit{min-height:44px;margin:0;padding:0 16px;font-size:var(--t-rotulo)}
+#sheet .yv-h+.cajitas{margin-top:0}
+@media (max-width:359px){#sheet #yvCajitas{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet #yvCajitas .cajita{padding:12px 12px}}
 .agui-blk #aguiPlan{margin-top:14px}.agui-blk #aguiPlan:empty{display:none}
 /* v7.64 · spec P20 (L32 13b; O3c; O10 «A») · la tira se desliza con los 26: los stickers del tamaño de hoy (tres a la vista) y el cuarto asoma 10 px por el margen de la tarjeta (22 px menos los 12 entre stickers; a 340 o menos van 8 entre stickers, como antes, y asoma 14).
    Arriba, aire para el sticker que cae (stkDrop sube 46 px) y a la izquierda 4 px para el anillo del foco; la página no se mueve de lado */
@@ -1956,9 +1965,10 @@ document.addEventListener('click',e=>{if(!RING||!$('ringC'))return;const h=e.tar
 document.addEventListener('keydown',e=>{const h=e.target&&e.target.closest&&e.target.closest('#sheet .ring-hit');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ringPick(+h.dataset.k);}});
 function shFundLog(){const L=fundLog(),sum=L.reduce((t,x)=>t+x.amount,0),before=Math.round(S.fund.balance-sum);
   const rows=L.map((x,i)=>({x,i})).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.i-a.i).map(({x})=>`<div class="row-btn"><div class="name">${t(x.amount>=0?'sav_add':'sav_use')}<small>${fmtLong(x.date)}</small></div><div class="amt ${x.amount>=0?'ok':''}">${x.amount>=0?'+':'−'}${money(Math.abs(x.amount))}</div></div>`).join('');
+  /* v7.64 · spec 6m.2 c (P22) · «Lo que ya tenías» y «Tenés hoy» en cajitas celestes, arriba de las filas. 6m.1 i · sin filas y con ₡0, la frase de empezar (sav_hero_zero) */
   openSheet(`<span class="card-art">${art('piggy')}</span><h3>${t('fl_h')}</h3><p class="hint">${t('fl_sub')}</p>
-  <div style="margin-top:8px">${rows||`<p class="body">${t('fl_empty')}</p>`}${before>0?`<div class="row-btn"><div class="name">${t('fl_start')}<small>${t('fl_start_sub')}</small></div><div class="amt">${money(before)}</div></div>`:''}</div>
-  <div class="runway" style="margin-top:12px"><span>${t('fl_now')}</span><strong>${money(S.fund.balance)}</strong></div>
+  <div class="cajitas${before>0?'':' uno'}" id="flCajitas">${before>0?cajita('','','',t('fl_start'),money(before),t('fl_start_sub')):''}${cajita('','','',t('fl_now'),money(S.fund.balance),'')}</div>
+  <div style="margin-top:8px">${rows||`<p class="body">${t(S.fund.balance>0?'fl_empty':'sav_hero_zero')}</p>`}</div>
   ${L.length?`<div class="btnrow"><button class="btn soft wide" data-action="fund-undo">${t('fl_undo')}</button></div>`:''}`);}
 /* v7.34 · «Tu plata» (6e9 B, fase 1): lo que te queda y por semana (los mismos números del recibo), y el orden de lo que se hace cuando te pagan; los ✓ salen de lo anotado */
 function weekAmount(){const free=freeCash(),pd=paydays(),st=(S.cur||'₡')==='₡'?1000:1;return free>0?Math.floor(7*Math.floor(free/pd.days)/st)*st:0;}
@@ -2462,7 +2472,7 @@ function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i
   openSheet(`<span class="card-art">${art('envelope')}</span><div class="eyebrow">${t('dv_eb')}</div><h3>${esc(name)}</h3>
   <p class="hint">${d?(d.balance>.005?t('dh_left',{balance:money(d.balance)}):t('dh_zero')):t('dh_gone')}</p>${dv}
   <div class="eyebrow" style="margin-top:18px">${t('history')}</div>
-  ${L.length?`<div class="result"><div class="runway"><span>${t('dh_paid')}</span><strong>${money(T)}</strong></div><div class="runway" style="margin-top:6px"><span>${t('dh_principal')}</span><strong>${money(K)}</strong></div><div class="runway" style="margin-top:6px"><span>${t(ins?'dh_cost_ins':'dh_cost')}</span><strong>${money(C)}</strong></div><div class="runway" style="margin-top:6px"><span>${t('dh_hours')}</span><strong class="ok">${hr?hrs(H):'—'} h</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${L.length}</strong></div></div>
+  ${L.length?`<div class="cajitas" id="dhCajitas">${cajita('','','',t('dh_paid'),money(T),'')}${cajita('','','',t('dh_principal'),money(K),'')}${cajita('','','',t(ins?'dh_cost_ins':'dh_cost'),money(C),'')}${cajita('','','',t('dh_hours'),`${hr?hrs(H):'—'} h`,'')}</div><div class="runway dh-runs"><span>${t('pay_count')}</span><strong>${L.length}</strong></div> ${'' /* v7.64 · spec 6m.2 c (P22) · el resumen del historial en cajitas celestes, con los mismos números; «Pagos anotados» queda como línea */}
   <div id="dhList" style="margin-top:8px">${rows}</div>`:`<p class="body" style="margin-top:14px">${t('dh_empty')}</p>`}`,{k:'hist:'+id,f:()=>shHist(id,pid)});
   const sh=$('sheet');sh.scrollTop=0;const on=sh.querySelector('[aria-current]');if(on)setTimeout(()=>{sh.scrollTop=Math.max(0,on.offsetTop-120);},340);}
 /* ---------- v7.11 · próximos pasos dinámicos + Armá tu plan ---------- */
@@ -3060,7 +3070,7 @@ function shFund(k){openSheet(`<h3>${k==='add'?t('sh_fund_add'):t('sh_fund_use')}
 function shYearlyView(id){const y=S.yearly.find(x=>x.id===id);if(!y)return;const done=yrDone(y),left=yrMonthsLeft(y),mn=monthName(y.month-1),per=y.once&&y.paid?0:Math.round(y.amount/12),start=Math.ceil(y.amount/(left+1));
   const st=done?(y.once?t('yv_paid_once',{date:fmtLong(y.paid)}):t('yv_paid_year',{date:fmtLong(y.paid),month:monthName(y.month%12)})):left===0?t('yv_due_now'):t('yv_due',{month:mn,n:left});
   openSheet(`<span class="card-art">${art('receipt')}</span><div class="eyebrow">${t('yv_eb')}</div><h3>${esc(y.name)}</h3><p class="hint">${st}</p>
-  <div class="result dv"><div class="dv-h"><strong>${t('dv_data')}</strong><button class="rc-edit" data-action="yearly" data-id="${esc(y.id)}">${t('r_change')}</button></div>${[[t('yv_amount'),money(y.amount)],[t('yv_month'),mn],[t('yv_repeat'),t(y.once?'yv_once':'yv_yearly')],[t('yv_monthly'),money(per)]].map(r=>`<div class="runway" style="margin-top:6px"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}</div>
+  <div class="dv-h yv-h"><strong>${t('dv_data')}</strong><button class="rc-edit" data-action="yearly" data-id="${esc(y.id)}">${t('r_change')}</button></div><div class="cajitas" id="yvCajitas">${[[t('yv_amount'),money(y.amount)],[t('yv_month'),mn],[t('yv_repeat'),t(y.once?'yv_once':'yv_yearly')],[t('yv_monthly'),money(per)]].map(r=>cajita('','','',r[0],r[1],'')).join('')}</div> ${'' /* v7.64 · spec 6m.2 d (P22) · «Sus datos» en 2 × 2 */}
   ${!done&&left>0&&start>per?`<p class="body">${t('yv_start',{amount:money(start),month:mn})}</p>`:''}
   <div class="btnrow"><button class="btn wide${done?' soft':' apricot'}" data-action="${done?'yearly-unpaid':'yearly-paid'}" data-id="${esc(y.id)}">${t(done?'yv_unpaid_btn':'yv_paid_btn')}</button></div>`,{k:'yv:'+id,f:()=>shYearlyView(id)});}
 function shYearly(id){const y=S.yearly.find(x=>x.id===id)||{id:'',name:'',amount:'',month:12};
