@@ -22,7 +22,7 @@ PIEZAS_JS = r"""
 const [P,nombres]=arg;const out={};
 for(const [k,txt,modo] of P){const L=busca(view(),txt,modo);if(!L.length){out[k]=null;continue}const e=L[0];const c=tarjetaDe(e);out[k]={rect:R(c||e),tarjeta:c?(c.id||c.className||c.tagName):null,_c:c}}
 const sp=out.split&&out.split._c;let filas=null;
-if(sp){const fs=nombres.map(nm=>busca(sp,nm,'igual')[0]).filter(Boolean).map(e=>botonDe(e)||e);
+if(sp){const fs=nombres.map(nm=>{const L=busca(sp,nm,'empieza');return L.find(e=>botonDe(e))||L[0]}).filter(Boolean).map(e=>botonDe(e)||e);
   if(fs.length>=2){let a=fs[0];while(a&&!fs.every(f=>a.contains(f)))a=a.parentElement;const q=getComputedStyle(a);
     filas={n:fs.length,caja:a.tagName+'.'+a.className,borde:['Top','Right','Bottom','Left'].map(s=>parseFloat(q['border'+s+'Width'])),relleno:['Top','Right','Bottom','Left'].map(s=>parseFloat(q['padding'+s])),es_la_tarjeta:a===sp}}}
 const dos=!!(out.plan&&out.split&&out.plan._c&&out.split._c&&out.plan._c!==out.split._c&&!out.plan._c.contains(out.split._c)&&!out.split._c.contains(out.plan._c));
