@@ -232,7 +232,23 @@ body.touring{overflow-anchor:none}
 
 /* view transitions: named groups move; old focus card leaves */
 .focus-card{view-transition-name:vt-focus}
-#hoursCard{view-transition-name:vt-hours}#untilCard{view-transition-name:vt-until}#stepsCard{view-transition-name:vt-steps}#payList{view-transition-name:vt-pay}#tipCard{view-transition-name:vt-tip}
+#hoursCard{view-transition-name:vt-hours}#untilCard{view-transition-name:vt-until}#stepsCard{view-transition-name:vt-steps}#payList{view-transition-name:vt-pay}
+/* v7.64 · spec P23 (L32 5c; 6m.9; 6m.10) · una fila por deuda: tocarla la elige (borde --accent, fondo --accent-soft); la flechita, pegada al nombre, es un botón aparte de 44 × 44; un solo «Ya pagué» abajo */
+#payList .mp-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:12px 12px;margin:0 -12px 4px;border:1.5px solid transparent;border-radius:14px}
+#payList .mp-row.sel{border-color:var(--accent);background:var(--accent-soft)}
+#payList .mp-pick{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:none;border:0;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#payList .mp-pick:disabled{cursor:default}
+#payList .mp-l,#payList .mp-r{position:relative;pointer-events:none;min-width:0}
+#payList .mp-n{display:flex;align-items:center;font-weight:600;font-size:var(--t-lectura)}
+#payList .mp-n>span{min-width:0;overflow-wrap:anywhere}
+#payList .mp-open{pointer-events:auto;flex:none;width:44px;height:44px;margin:-12px -16px -12px -4px;padding:0 0 0 6px;display:grid;place-items:center start;background:none;border:0;color:var(--accent);font:400 1.375rem/1 var(--ui);cursor:pointer}
+#payList .mp-l small,#payList .mp-r small{display:block;margin-top:2px;font-size:var(--t-rotulo);color:var(--muted)}
+#payList .mp-r{text-align:right}
+#payList .mp-r .amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#payList .mp-r .ok{margin:0;font-size:var(--t-lectura)}
+#payList .mp-row.done .mp-n,#payList .mp-row.done .amt{color:var(--muted)}
+#mpPay{margin-top:10px}
+#sheet #payList{clear:both;padding-top:4px}#tipCard{view-transition-name:vt-tip}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
 ::view-transition-old(vt-focus){animation:vtOut .28s ease-in both}
 ::view-transition-new(vt-tip){animation:vtIn .36s .2s ease-out both}
@@ -944,7 +960,7 @@ es:{
   hero_gap:"Después de eso y de lo básico, <span class=warn>te faltan {gap}</span> este mes. Está bien bajar el pago; el plan se ajusta.",
   hero_hours:"Ya trajiste <strong>{hours} horas</strong> a casa.",
   hero_hours_zero:"Todavía no has traído horas a casa. Tu primer pago anotado cambia eso.",
-  this_month:"Pagos de este mes",
+  this_month:"Pagos de este mes", mp_to_pay:"Por pagar", mp_left:"Faltan {amount}", mp_pick_row:"Elegir {name} para anotar el pago", mp_open_debt:"Abrir {name}", mn_paid_nm:"Pagadas {n} de {m}",
   paid_btn:"Ya pagué", paid_done:"Pagado",
   due_on:"toca pagar el {day}", paid_on:"pagado el {day}",
   debts_hero:"En {count} deudas.",
@@ -1352,7 +1368,7 @@ en:{
   hero_gap:"After that and essentials, <span class=warn>you are {gap} short</span> this month. Lowering the payment is fine; the plan adjusts.",
   hero_hours:"You have already brought <strong>{hours} hours</strong> home.",
   hero_hours_zero:"No hours home yet. Your first saved payment changes that.",
-  this_month:"This month's payments",
+  this_month:"This month's payments", mp_to_pay:"To pay", mp_left:"{amount} to go", mp_pick_row:"Choose {name} to record the payment", mp_open_debt:"Open {name}", mn_paid_nm:"Paid {n} of {m}",
   paid_btn:"I paid", paid_done:"Paid",
   due_on:"due on the {day}", paid_on:"paid on the {day}",
   debts_hero:"Across {count} debts.",
@@ -1832,8 +1848,20 @@ function wayPct(){const paid=principalPaid(),start=startingDebt();return start>0
    Entonces «Nada más que hacer hasta que te paguen» no es cierto: la tarjeta dice solo «Todo lo de este mes está pagado» (sin la frase ni el total) */
 function dueBeforePayday(){const n=today(),y=n.getFullYear(),m=n.getMonth()+1,pd=paydays().next;return S.debts.some(d=>d.balance>.005&&new Date(y,m,Math.min(Math.max(1,Math.round(+d.due)||1),daysIn(y,m)))<pd);}
 /* la lista del mes, en su hoja: las mismas filas que salen del motor (monthPayments) y el recordatorio del calendario */
-function shMonth(){const mp=monthPayments();if(!mp.length)return;
-  openSheet(`<span class="card-art">${art('calendar')}</span><h3>${t('this_month')}</h3><div id="payList">${mp.map(x=>`<div class="row-btn ${x.paid?'done':''}"><button class="name" data-action="dhist" data-id="${esc(x.d.id)}">${esc(x.d.name)}<span class="chev-in" aria-hidden="true"> ›</span><small>${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t('due_on',{day:ordDay(dueThisMonth(x.d))})}</small></button><div class="amt">${money(x.paid?x.paidTotal:x.amount)}</div>${x.paid?`<span class="ok">✓</span>`:`<button class="btn small apricot" data-action="pay" data-id="${esc(x.d.id)}" data-amount="${Math.round(x.amount)}">${t('paid_btn')}</button>`}</div>`).join('')}</div><button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t('rem_hint')}</p>`,{k:'month',f:shMonth});}
+/* v7.64 · spec P23 (L32 5c) · la fila elegida: al abrir, la primera pendiente [Q21]; al volver a dibujar la misma hoja (después de «Ya pagué») se queda, salvo que ya esté pagada */
+let mpSel=null;
+function shMonth(){const mp=monthPayments();if(!mp.length)return;const pend=mp.filter(x=>!x.paid),again=!!SHCUR&&SHCUR.k==='month';if(!again||!pend.some(x=>x.d.id===mpSel))mpSel=pend.length?pend[0].d.id:null;const sel=pend.find(x=>x.d.id===mpSel);
+  const row=x=>{const nm=esc(x.d.name),on=!x.paid&&x.d.id===mpSel,part=!x.paid&&x.part>0;
+    return `<div class="mp-row${on?' sel':''}${x.paid?' done':''}" data-id="${esc(x.d.id)}"><button class="mp-pick" data-action="mp-pick" data-id="${esc(x.d.id)}" aria-label="${t('mp_pick_row',{name:nm})}"${x.paid?' disabled':` aria-pressed="${on}"`}></button>
+      <div class="mp-l"><div class="mp-n"><span>${nm}</span><button class="mp-open" data-action="dhist" data-id="${esc(x.d.id)}" aria-label="${t('mp_open_debt',{name:nm})}">›</button></div><small>${x.paid?t('paid_on',{day:ordDay(new Date(x.paid.date+'T12:00').getDate())}):t('due_on',{day:ordDay(dueThisMonth(x.d))})}</small></div>
+      <div class="mp-r"><span class="amt">${money(x.paid?x.paidTotal:x.amount)}</span><small>${x.paid?'<span class="ok">✓</span>':part?t('mp_left',{amount:money(x.amount)}):t('mp_to_pay')}</small></div></div>`;};
+  openSheet(`<span class="card-art">${art('calendar')}</span><h3>${t('this_month')}</h3><div id="payList">${mp.map(row).join('')}</div>
+  ${sel?`<button class="btn wide apricot" id="mpPay" data-action="pay" data-id="${esc(sel.d.id)}" data-amount="${Math.round(sel.amount)}">${t('paid_btn')}</button>`:''}
+  <button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t('rem_hint')}</p>`,{k:'month',f:shMonth});}
+/* tocar una fila pendiente la elige: el borde, el lector (aria-pressed) y el «Ya pagué» de abajo pasan a esa deuda con su monto. Sin volver a dibujar la hoja */
+function mpPick(id){const x=monthPayments().find(x=>x.d.id===id&&!x.paid),pb=$('mpPay');if(!x||!pb)return;mpSel=id;
+  document.querySelectorAll('#payList .mp-row').forEach(r=>{const on=r.dataset.id===id;r.classList.toggle('sel',on);const p=r.querySelector('.mp-pick');if(p&&!p.disabled)p.setAttribute('aria-pressed',String(on));});
+  pb.dataset.id=id;pb.dataset.amount=String(Math.round(x.amount));}
 /* v7.29 · 56 frases que rotan (6e8 B/D): c = consejo, s = ¿Sabías que…?, v = para vos; una por día, con la fecha de aquí (antes cambiaba a las 6 p. m.) */
 const TIP_T='csvcsvcscvscsvcscvcsvcscvscsvcscvscvcscvscsvcscvscvscscv';
 function tipOfDay(){const n=today(),d=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5),i=((d%TIP_T.length)+TIP_T.length)%TIP_T.length;return {k:TIP_T[i],txt:t('tip'+String(i+1).padStart(2,'0'))};}
@@ -3382,6 +3410,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'sync-del':ask(t('sy_del_confirm'),t('sy_del_ok'),true).then(async y=>{if(!y||!SY)return;try{const K=await syncKeys(SY.r),d=await syncReq('DELETE','/v/'+K.vid,null,K.tok);if(d.s!==204)throw 0;}catch(e){toast(t('sy_err_net'));return;}SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);shSync();});break;
     case 'close':if(confirmResolve){answer(false);}else closeSheet();break;
     case 'pay':shPay(id,b.dataset.amount);break;
+    case 'mp-pick':mpPick(id);break; /* v7.64 · spec P23 */
     case 'pay-confirm':payConfirm(id);break;
     case 'extra':shExtra();break;
     case 'extra-confirm':extraConfirm();break;
