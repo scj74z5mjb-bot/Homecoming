@@ -14,7 +14,9 @@ Fila 13 (1A): con la tarjeta de instalar (iPhone/Safari, sin standalone, bienven
 150 ms durante unos 3,5 s desde que carga Hoy (la píldora «Más abajo», #moreCue, dura 6,5 s); en cada muestra con la píldora a la vista, su rectángulo no
 puede cruzarse con el texto de la tarjeta (los renglones de .nudge-q; el cuadro entero de .nudge-q se anota aparte). CONTROL (misma corrida): la píldora sale y
 el texto de la tarjeta está en la parte de la pantalla que no tapan las pestañas, en la misma muestra. Una combinación sin control NO cuenta como pasada.
-  - Tamaños que tienen que contar: 375×667 y 390×844 (en la v7.62 sin 1A la píldora cruza ahí el texto). A 320×568 la tarjeta va debajo del bloque de
+  - Tamaños que tienen que contar: en la v7.62, 375×667 y 390×844 (en la v7.62 sin 1A la píldora cruza ahí el texto). Desde la v7.63 (Piel), 390×844 con la
+    de copia y 440×956 con las dos; a 375×667 (las dos tarjetas) y a 390×844 con la de instalar la píldora no sale porque el texto de la tarjeta ocupa el hueco, y eso se comprueba
+    (ver DEBEN_CONTAR). Ojo: la tarjeta de instalar sale solo en Safari sin instalar, donde la ventana es más baja que 844 o 956 (no comprobado en iPhone). A 320×568 la tarjeta va debajo del bloque de
     «Ya pagué» (regla 2, Construido en la v7.62) y queda debajo de las pestañas (borde de arriba de la tarjeta ≈ 592 px contra pestañas en 488): la píldora solo
     sale con la página arriba del todo, y entonces la tarjeta no se ve, así que no hay nada que cruzar. Se anota «no cuenta» para ese tamaño; si una versión
     la sube y entra en pantalla, ahí sí cuenta y se exige.
@@ -36,8 +38,22 @@ from playwright.async_api import async_playwright       # noqa: E402
 
 SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
 ACCEPT = 'application/json,.json,application/octet-stream,text/plain'
-TAMANOS = ((320, 568), (375, 667), (390, 844))
-DEBEN_CONTAR = (375, 390)    # donde la v7.62 sin 1A cruza la píldora con el texto; en 320 la tarjeta queda fuera de pantalla (ver arriba)
+TAMANOS = ((320, 568), (375, 667), (390, 844), (440, 956))
+# v7.63 (Piel, P15 densidad): Hoy sube y el texto de la tarjeta (.nudge-q, que 1A no deja tapar) cae justo en la franja de la píldora, entre el 60 % de
+# la vista y las pestañas: a 375×667 (compacta, con las dos tarjetas) y a 390×844 con la de instalar ya no queda hueco de 44 px y la píldora no sale
+# (regla «si no hay hueco, no sale»; sin 1A sí saldría y cruzaría el texto: lo prueba el mutante de la revisión). Ahí no hay nada que cruzar: esas combinaciones se miden igual, la píldora
+# no puede cruzar el texto, y si no sale tiene que ser porque no hay hueco (ok_13_*_sin_pildora_porque_no_hay_hueco). El control queda donde sí sale con
+# la v7.63: 390×844 con la de copia y 440×956 (el iPhone 17 Pro Max de Wilmer) con las dos.
+DEBEN_CONTAR = {(390, 'bk_card'), (440, 'inst_card'), (440, 'bk_card')}
+NO_CRUZA_SIEMPRE = (375, 390, 440)    # donde la v7.62 sin 1A cruza la píldora con el texto (375, 390) y el tamaño de Wilmer; en 320 la tarjeta queda fuera de pantalla (ver arriba)
+# Hueco libre para la píldora, misma definición que primerusotest.py: 44 px de alto más 6 de holgura (la app busca de 6 en 6 px), unos 150 de ancho centrada,
+# entre el 60 % de la vista y 14 px sobre las pestañas, sin botones, campos, títulos de la tarjeta de Hoy, el texto de .nudge-q, la frase del paso 2 ni avisos.
+HUECO_JS = """()=>{const tb=document.querySelector('.tabs');let vb=innerHeight;if(tb&&getComputedStyle(tb).display!=='none')vb=innerHeight-tb.getBoundingClientRect().height;
+ const x0=innerWidth/2-78,x1=innerWidth/2+78;
+ const acts=[...document.querySelectorAll('#view button,#view input,#view select,#view textarea,#view a[href],#view [data-action],#view [role=button]')].map(e=>{const q=e.getBoundingClientRect();return {q,box:!/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.tagName)&&q.height>100}}).filter(o=>!o.box).map(o=>o.q);
+ const txt=[...document.querySelectorAll('#view .focus-title,#view .nudge-q,#wBudgetR .brk-note,[role=alert],.onb-err')].filter(e=>e.textContent.trim()).map(e=>e.getBoundingClientRect());
+ const obs=acts.concat(txt).filter(q=>q.width>0&&q.height>0);
+ for(let y=vb-14;y-50>=vb*.6;y-=2){if(!obs.some(q=>q.bottom>y-54&&q.top<y+4&&q.right>x0&&q.left<x1))return true;}return false}"""
 MUESTRAS, PAUSA = 24, 150    # ≈ 3,6 s de muestreo (más la espera de cada evaluate), dentro de los 6,5 s que dura la píldora
 
 # Una muestra: la píldora (si está a la vista), los renglones del texto de .nudge-q (Range), el cuadro de .nudge-q y el borde de arriba de las pestañas.
@@ -72,7 +88,7 @@ async def medir13(nueva, W, H, clave, lang, tema):
     await pg.goto(BASE + '/manifest.webmanifest')
     await pg.evaluate("(d)=>{localStorage.clear();for(const k in d)localStorage.setItem(k,d[k])}", {KEY_POR_DEFECTO: json.dumps(e)})
     await pg.goto(APP)                                       # carga nueva: la tarjeta sale (la bandera de «misma sesión» no existe en esta carga)
-    ms = []
+    ms = []; hueco = await pg.evaluate(HUECO_JS)            # con la página arriba del todo, recién cargada
     for _ in range(MUESTRAS):
         ms.append(await pg.evaluate(MUESTRA_JS)); await pg.wait_for_timeout(PAUSA)
     d = await tarjeta(pg, clave)
@@ -89,6 +105,7 @@ async def medir13(nueva, W, H, clave, lang, tema):
          'tarjeta_a_la_vista': bool(d.get('hay') and d.get('visible')), 'errores': errs,
          'ejemplo': {k: ms[0][k] for k in ('pill', 'lines', 'vb')} if not vistas else {k: vistas[0][k] for k in ('pill', 'lines', 'vb')},
          'cruces_con_el_texto': [c for c in cruces if c['texto_px2']][:3], 'cruces_solo_con_el_cuadro': [c['muestra'] for c in cruces if not c['texto_px2']][:5]}
+    r['hueco'] = hueco
     r['cuenta'] = r['tarjeta_a_la_vista'] and len(con_texto) > 0
     r['cruza'] = any(c['texto_px2'] for c in cruces)
     await ctx.close()
@@ -104,14 +121,16 @@ async def c13(nueva):
                     r = await medir13(nueva, W, H, clave, lang, tema)
                     combos.append(r)
                     k = f'{W}_{clave}_{lang}_{tema}'
-                    if W in DEBEN_CONTAR:
+                    if (W, clave) in DEBEN_CONTAR:
                         R[f'ok_control_13_{k}_pildora_y_tarjeta_a_la_vista'] = r['cuenta']
-                    if r['cuenta'] or W in DEBEN_CONTAR:
+                    if W in NO_CRUZA_SIEMPRE and r['tarjeta_a_la_vista'] and not r['con_pildora']:
+                        R[f'ok_13_{k}_sin_pildora_porque_no_hay_hueco'] = not r['hueco']
+                    if r['cuenta'] or W in NO_CRUZA_SIEMPRE:
                         R[f'ok_13_{k}_pildora_no_cruza_el_texto'] = not r['cruza']
                     else:
                         R[f'info_13_{k}_no_cuenta'] = {'pildora': r['con_pildora'], 'tarjeta_a_la_vista': r['tarjeta_a_la_vista'], 'cruza': r['cruza'], 'ejemplo': r['ejemplo']}
                     R[f'errores_13_{k}'] = r.pop('errores')
-    R['info_13_resumen'] = [{k: c[k] for k in ('tam', 'tarjeta', 'lang', 'tema', 'con_pildora', 'con_pildora_y_texto_en_pantalla', 'cuenta', 'cruza')} for c in combos]
+    R['info_13_resumen'] = [{k: c[k] for k in ('tam', 'tarjeta', 'lang', 'tema', 'con_pildora', 'con_pildora_y_texto_en_pantalla', 'hueco', 'cuenta', 'cruza')} for c in combos]
     R['info_13_cruces'] = [{k: c[k] for k in ('tam', 'tarjeta', 'lang', 'tema', 'cruces_con_el_texto')} for c in combos if c['cruza']]
     R['info_13_solo_cuadro'] = [{k: c[k] for k in ('tam', 'tarjeta', 'lang', 'tema', 'cruces_solo_con_el_cuadro')} for c in combos if c['cruces_solo_con_el_cuadro'] and not c['cruza']]
     R['info_13_no_cuentan'] = [f"{c['tam']} {c['tarjeta']} {c['lang']} {c['tema']}" for c in combos if not c['cuenta']]

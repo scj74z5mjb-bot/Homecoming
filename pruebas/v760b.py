@@ -298,7 +298,7 @@ def fecha_cero(lang, n):
     return f'{m} de {y}' if lang == 'es' else f'{m} {y}'
 
 
-CORTOS = {'es': ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'], 'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
+CORTOS = {'es': ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sept.', 'oct.', 'nov.', 'dic.'], 'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
 
 
 def fecha_corta(lang, n):
@@ -581,12 +581,19 @@ async def d1_06(E, o):
             o.eq(f'{et} · {nombre} · sin errores de consola', P.errs, [])
             await P.cerrar()
         # controles: hay una deuda con saldo que no es compra a cuotas -> el paso sigue, y se ve
-        for nombre, ds, presu in (('tarjeta + cuota', TARJ_CUO, 55000), ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 100000)):
+        # v7.63 (spec 8e, 14 A: con lo de más en ₡0 el paso no sale): la tarjeta + cuota va con ₡25,000 de más (antes ₡55,000, justo los pagos, que ya no lo trae)
+        for nombre, ds, presu in (('tarjeta + cuota', TARJ_CUO, 80000), ('Faltan de anotar + dos cuotas', [ONB] + CUO2, 100000)):
             P = await E.nueva(estado(ds, budget=presu), lang=lang)
             await P.ir('debts')
             pasos = await P.ev(TOUR_JS); await P.esperar(500)
             o.eq(f'{et} · control · {nombre} · el paso «A cuál le toca primero» sigue, y se ve', [p_['vis'] for p_ in pasos if p_['dos']], [True])
             await P.cerrar()
+        # 14 A: tarjeta + cuota con ₡0 de más (₡55,000, justo los pagos) -> el recorrido de Deudas queda en un paso, sin «A cuál le toca primero»
+        P = await E.nueva(estado(TARJ_CUO, budget=55000), lang=lang)
+        await P.ir('debts')
+        pasos = await P.ev(TOUR_JS); await P.esperar(500)
+        o.eq(f'{et} · tarjeta + cuota con ₡0 de más · sin «A cuál le toca primero» (8e, 14 A)', [len(pasos), [p_ for p_ in pasos if p_['dos']]], [1, []])
+        await P.cerrar()
 
 
 # ================================================================= D2 · préstamo al 0 % con compras a cuotas
@@ -1044,10 +1051,10 @@ async def t2_01(E, o):
              any(re.search(r'8 oct|8 de octubre', q_) and 'todas las monedas' in q_ and '9f72bc7' in q_ for q_ in (re.sub(r'\s+', ' ', p_) for p_ in parrafos)))
 
 
-@caso('t3-01', 'Tarea · el caché es homecoming-v7.62 (v7.62; la v7.61 ya se publicó)')
+@caso('t3-01', 'Tarea · el caché es homecoming-v7.63 (v7.63; la v7.62 ya se publicó)')
 async def t3_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
-    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.62'])
+    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.63'])
 
 
 @caso('t3-02', 'Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base')

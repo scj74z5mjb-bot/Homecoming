@@ -1,0 +1,90 @@
+"""p10 · P10 (LENGUAJE 15; L32 5c; spec propuesto 6m.10): «Ya pagué» en toda la app, «Ya lo pagué» (gasto del año) y «Anotar el pago» van en
+albaricoque: fondo --apricot y letra --on-apricot. Los demás botones principales siguen azules (--cta). El token no cambia.
+
+Qué mide, de día y de noche (S.theme 'light' y 'dark', con el color_scheme igual), a 390×844, en español:
+  - cada botón cuyo texto es exactamente el de paid_btn («Ya pagué») en Hoy, en Deudas, en la hoja de una deuda y en «Pagos de este mes»
+    (tres, uno por deuda), el de yv_paid_btn («Ya lo pagué») en la hoja del gasto del año y el de confirm_pay («Anotar el pago») en la hoja que
+    abre «Ya pagué»: fondo calculado = el color de var(--apricot), letra = el de var(--on-apricot), y contraste WCAG ≥ 4,5:1 medido con esos
+    colores calculados (no con los tokens escritos);
+  - los botones principales que no son de pagar siguen en var(--cta): «Anotar el pago extra» (confirm_extra), «Guardar» de «Cuánto pago al mes»
+    (data-action=budget-save) y «Guardar» de lo básico (data-action=ess-save);
+  - el token: var(--apricot) calculado sigue siendo #F1B38C y var(--on-apricot) #252B3A, de día y de noche (CLAUDE.md, «Diseño»).
+Control: en Hoy hay un «Ya pagué», en «Pagos de este mes» tres, en el gasto del año un «Ya lo pagué» y en la hoja de pagar un «Anotar el pago»
+(si no se encuentran, el caso falla por eso y no por el color).
+
+Supuestos (el plan no los fija):
+  - «Botón» = <button> o [role=button] que se ve; se compara su texto completo (sin espacios de más) con el del diccionario. Un «Ya pagué» que
+    no está en ninguno de esos lugares no se busca (en la v7.64 P19 agrega el de deslizar una fila: lo mide su propia prueba).
+  - Hoy en Deudas y en la hoja de una deuda no hay «Ya pagué»; si aparece, se exige igual (info_*_cuantos lo cuenta).
+  - Contraste: se mide el fondo del botón contra su letra; si alguno de los dos tiene transparencia, no se puede calcular y no pasa.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _v763 import (EST, N_JS, RAIZ_JS, VIS_JS, a_pestana, abrir_hoja, cerrar_hoja, color_token, contraste, mismo_color, solo_este)  # noqa: E402
+
+BOTONES_JS = "(k)=>{" + N_JS + VIS_JS + RAIZ_JS + """const L=(S&&S.lang)||'es';const t=I18N[L][k];if(typeof t!=='string')return null;
+ return [...raiz().querySelectorAll('button,[role=button]')].filter(b=>vis(b)&&n(b.textContent)===n(t)).map(b=>{const c=getComputedStyle(b);return {fondo:c.backgroundColor,letra:c.color}})}"""
+BOTON_ACCION_JS = "(a)=>{" + VIS_JS + RAIZ_JS + """return [...raiz().querySelectorAll('[data-action=\"'+a+'\"]')].filter(vis).map(b=>{const c=getComputedStyle(b);return {fondo:c.backgroundColor,letra:c.color}})}"""
+
+APRICOT = 'rgb(241, 179, 140)'      # #F1B38C
+ON_APRICOT = 'rgb(37, 43, 58)'       # #252B3A
+
+
+async def caso(nueva):
+    R = {}
+    for tema in ('light', 'dark'):
+        ctx, pg, errs = await nueva(W=390, H=844, est=EST(theme=tema), tema=tema)
+        apr, onapr, cta = await color_token(pg, '--apricot'), await color_token(pg, '--on-apricot'), await color_token(pg, '--cta')
+        R[f'info_{tema}_tokens'] = {'apricot': apr, 'on_apricot': onapr, 'cta': cta}
+        R[f'ok_{tema}_token_apricot_sin_cambiar'] = mismo_color(apr, APRICOT, 0) and mismo_color(onapr, ON_APRICOT, 0)
+
+        def mirar(nombre, L, minimo, exacto=None):
+            R[f'info_{tema}_{nombre}'] = L
+            R[f'info_{tema}_{nombre}_cuantos'] = len(L or [])
+            if minimo:
+                R[f'ok_control_{tema}_{nombre}_esta'] = bool(L) and len(L) >= minimo and (exacto is None or len(L) == exacto)
+            if L:
+                R[f'ok_{tema}_{nombre}_fondo_albaricoque'] = all(mismo_color(b['fondo'], apr) for b in L)
+                R[f'ok_{tema}_{nombre}_letra_on_apricot'] = all(mismo_color(b['letra'], onapr) for b in L)
+                cs = [contraste(b['fondo'], b['letra']) for b in L]
+                R[f'info_{tema}_{nombre}_contraste'] = cs
+                R[f'ok_{tema}_{nombre}_contraste_4_5'] = all(c is not None and c >= 4.5 for c in cs)
+
+        await a_pestana(pg, 'today')
+        mirar('hoy_ya_pague', await pg.evaluate(BOTONES_JS, 'paid_btn'), 1)
+        await a_pestana(pg, 'debts')
+        mirar('deudas_ya_pague', await pg.evaluate(BOTONES_JS, 'paid_btn'), 0)
+        if await abrir_hoja(pg, 'una_deuda'):
+            mirar('hoja_deuda_ya_pague', await pg.evaluate(BOTONES_JS, 'paid_btn'), 0)
+        await cerrar_hoja(pg)
+        R[f'ok_control_{tema}_pagos_del_mes_abre'] = await abrir_hoja(pg, 'pagos_del_mes')
+        mirar('pagos_del_mes_ya_pague', await pg.evaluate(BOTONES_JS, 'paid_btn'), 3, 3)
+        await cerrar_hoja(pg)
+        R[f'ok_control_{tema}_gasto_del_anio_abre'] = await abrir_hoja(pg, 'gasto_del_anio')
+        mirar('gasto_del_anio_ya_lo_pague', await pg.evaluate(BOTONES_JS, 'yv_paid_btn'), 1)
+        await cerrar_hoja(pg)
+        R[f'ok_control_{tema}_hoja_ya_pague_abre'] = await abrir_hoja(pg, 'ya_pague')
+        mirar('hoja_ya_pague_anotar_el_pago', await pg.evaluate(BOTONES_JS, 'confirm_pay'), 1)
+        await cerrar_hoja(pg)
+        # los demás botones principales siguen azules
+        azules = {}
+        if await abrir_hoja(pg, 'plata_extra'):
+            azules['anotar_el_pago_extra'] = await pg.evaluate(BOTONES_JS, 'confirm_extra')
+        await cerrar_hoja(pg)
+        if await abrir_hoja(pg, 'pago_al_mes'):
+            azules['guardar_pago_al_mes'] = await pg.evaluate(BOTON_ACCION_JS, 'budget-save')
+        await cerrar_hoja(pg)
+        if await abrir_hoja(pg, 'lo_basico'):
+            azules['guardar_lo_basico'] = await pg.evaluate(BOTON_ACCION_JS, 'ess-save')
+        await cerrar_hoja(pg)
+        for k, L in azules.items():
+            R[f'info_{tema}_{k}'] = L
+            R[f'ok_control_{tema}_{k}_esta'] = bool(L)
+            R[f'ok_{tema}_{k}_sigue_azul'] = bool(L) and all(mismo_color(b['fondo'], cta) for b in L)
+        R[f'ok_control_{tema}_los_tres_azules_medidos'] = len(azules) == 3
+        R[f'errores_{tema}'] = errs; await ctx.close()
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('p10', caso)
