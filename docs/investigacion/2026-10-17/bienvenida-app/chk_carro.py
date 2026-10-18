@@ -10,9 +10,10 @@
 #    (la primera versión pedía 4 px de pantalla y falló a 360 y 320 px solo porque la escena es más chica: 3,5 px a 320 son 23,5 px de la escena; se cambió a px de la escena después de ver eso)
 #  - en ese momento hay un cuadro de salpicada visible y el labio (la franja de calle delante de las ruedas) está en opacidad 1;
 #  - las ruedas giran según lo que avanzan: en la calle lisa, cada 0,05 s el giro medido difiere de avance ÷ radio en menos de 0,15 rad (sin giro, falla);
-#  - la carrocería se mueve después de caer: en los 1,4 s después del golpe, su translateY (en % de su caja, sin el zoom de la escena) y su cabeceo
-#    llegan, en la misma dirección, al menos a la mitad de lo más grande que traen los fotogramas de piezas-app.json (carro.fotogramas.cuerpo);
-#    sin la animación de la carrocería, o al revés, falla. Ojo: compara el CSS con los fotogramas de la misma simulación (carro_anim.py); un fotograma mal calculado no lo ve;
+#  - la carrocería sigue los fotogramas: en los 1,4 s después del golpe, cada 0,05 s, su translateY (en % de su caja, sin el zoom de la escena)
+#    y su cabeceo se apartan de lo que dicen los fotogramas de piezas-app.json en ese momento (carro.fotogramas.cuerpo, interpolados como el CSS)
+#    menos de un cuarto de lo más grande que traen (6,44 % y 5,34°). Quieta, al revés o con solo el cabeceo invertido, falla.
+#    Ojo: compara el CSS con los fotogramas de la misma simulación (carro_anim.py); un fotograma mal calculado no lo ve;
 #  - el labio va después del carro en la página (así queda delante de las ruedas) y cubre el hueco de lado a lado;
 #    (Las medidas del giro, la carrocería y el labio se agregaron el 18 oct porque la revisión armó una copia sin carrocería que se mueve, sin giro y sin labio, y la prueba pasaba.)
 # De noche: el carro no se ve (la capa de día está apagada y no hay carro en la de noche).
@@ -44,6 +45,7 @@ MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) retur
   labio:lb&&getComputedStyle(lb).display!=='none'?parseFloat(getComputedStyle(lb).opacity):0,
   labioDelante:!!lb&&!!(car.compareDocumentPosition(lb)&Node.DOCUMENT_POSITION_FOLLOWING),
   labioSobreHueco:!!lb&&(()=>{const a=lb.getBoundingClientRect(),b=s.querySelector('.bz-hueco').getBoundingClientRect();return a.left<=b.left+1&&a.right>=b.right-1&&a.top<=b.bottom&&a.bottom>=b.top})()}}"""
+import hashlib; print('mide', sys.argv[1], 'md5', hashlib.md5(open(sys.argv[1], 'rb').read()).hexdigest()[:8], MOTOR)
 fallas = []
 def en(pg, t):
     pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={ESPERA + t * 1000}}})")
@@ -105,12 +107,18 @@ with sync_playwright() as p:
                     if lab < .99: mal.append(f'el labio no se ve al caer (opacidad {lab})')
                     if not b['labioDelante']: mal.append('el labio no va después del carro (quedaría detrás de las ruedas)')
                     if not b['labioSobreHueco']: mal.append('el labio no cubre el hueco de lado a lado')
-                    # con signo: lo más grande de los fotogramas (positivo baja la carrocería y baja la nariz) y lo medido en esa misma dirección
-                    F = C['fotogramas']['cuerpo']; ty_j = max((f[1] for f in F), key=abs) / 100; gi_j = max((f[2] for f in F), key=abs)
-                    cs = [en(pg, th + k * .05)['cuerpo'] for k in range(29)]
-                    ty = max(c['ty'] / c['alto'] * math.copysign(1, ty_j) for c in cs) * math.copysign(1, ty_j); gi = max(c['giro'] * math.copysign(1, gi_j) for c in cs) * math.copysign(1, gi_j)
-                    info['cuerpo'] = {'ty': round(ty, 4), 'ty_json': round(ty_j, 4), 'giro': round(gi, 2), 'giro_json': round(gi_j, 2)}
-                    if ty / ty_j < .5 or gi / gi_j < .5: mal.append(f'la carrocería no baja o no cabecea al caer como en los fotogramas (translateY {ty:.4f} del alto, giro {gi:.2f}°; los fotogramas llegan a {ty_j:.4f} y {gi_j:.2f}°)')
+                    # la serie entera contra los fotogramas (interpolados en línea recta, como hace el CSS con linear), cada 0,05 s
+                    F = C['fotogramas']['cuerpo']; A_ty = max(abs(f[1]) for f in F); A_gi = max(abs(f[2]) for f in F)
+                    def fot(pc, k):
+                        for f0, f1 in zip(F, F[1:]):
+                            if f0[0] <= pc <= f1[0]: return f0[k] + (f1[k] - f0[k]) * (pc - f0[0]) / ((f1[0] - f0[0]) or 1)
+                        return F[-1][k]
+                    e_ty = e_gi = 0
+                    for k in range(29):
+                        t = th + k * .05; c = en(pg, t)['cuerpo']; pc = t / C['ciclo_s'] * 100
+                        e_ty = max(e_ty, abs(c['ty'] / c['alto'] * 100 - fot(pc, 1))); e_gi = max(e_gi, abs(c['giro'] - fot(pc, 2)))
+                    info['cuerpo'] = {'error_ty_pc': round(e_ty, 3), 'error_giro': round(e_gi, 3), 'tope_ty_pc': round(A_ty / 4, 3), 'tope_giro': round(A_gi / 4, 3)}
+                    if e_ty > A_ty / 4 or e_gi > A_gi / 4: mal.append(f'la carrocería no sigue los fotogramas al caer (se aparta {e_ty:.2f} % de su caja y {e_gi:.2f}°; tope {A_ty / 4:.2f} % y {A_gi / 4:.2f}°)')
                 if errs: mal.append(f'errores {errs[:2]}')
                 print(caso, 'BIEN' if not mal else 'FALLA', json.dumps(info))
                 for m in mal: print('   ', m)
