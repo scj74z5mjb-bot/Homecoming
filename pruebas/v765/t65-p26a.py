@@ -1,0 +1,46 @@
+"""t65-p26a · spec 6n.4 d, solo el nombre de la fila del ahorro (L32 2c; X19): en «Tu mes» (Tu plata), la fila del ahorro se llama
+«Ahorro de emergencia» (mn_o_fund) en vez de «Apartá tu ahorro de emergencia». El inglés, «Emergency savings» (para ver; LENGUAJE 32).
+
+Lo demás de 6n.4 (el estado en la línea chica: «Por pagar», «Pagadas {n} de {m}», «Por apartar»; sacar «Al mes, en total» y «En otra cuenta o en
+un bolsillo de tu banco») espera: es [Revisión R2] o [aparte] (6n.4 b, e, f). Por eso aquí la línea chica y el monto se miden iguales a la v7.64.
+
+Qué mide, en español y en inglés, a 320, 375 y 390 px, con la letra que esté puesta:
+  - la fila del ahorro de «Tu mes» (#payOrder) empieza con el nombre nuevo, y el nombre va en un renglón (X19: letratest medía el viejo en dos a 320);
+  - la línea chica de esa fila sigue siendo la de la v7.64 (mn_o_fund_s o mn_o_fund_done) y el monto, «₡20,000» con «al mes».
+Control: la fila del ahorro está (se ubica por su acción: baja a la tarjeta del ahorro, data-scroll=fundCard).
+Con la v7.64 falla: dice «Apartá tu ahorro de emergencia» (dos renglones a 320).
+Mutante que tiene que agarrar: el nombre viejo en inglés («Set aside your emergency savings»).
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _v765 import solo_este, EST, a_pestana, js, t, RENGLONES_JS  # noqa: E402
+
+NOMBRE = {'es': 'Ahorro de emergencia', 'en': 'Emergency savings'}
+
+
+async def caso(nueva):
+    R = {}
+    for lang in ('es', 'en'):
+        for W, H in ((320, 568), (375, 667), (390, 844)):
+            k = f'{lang}_{W}'
+            ctx, pg, errs = await nueva(W, H, est=EST(lang=lang))
+            await a_pestana(pg, 'savings')
+            d = await pg.evaluate(js(RENGLONES_JS + r"""
+const b=document.querySelector('#payOrder [data-scroll=fundCard]');if(!b)return null;b.scrollIntoView({block:'center'});const nm=b.querySelector('.name');
+const sm=nm&&nm.querySelector('small');let lab='';const tn=[...nm.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('');lab=n(tn);
+const sp=document.createElement('span');const node=[...nm.childNodes].find(x=>x.nodeType===3);let ren=null;if(node){const rg=document.createRange();rg.selectNodeContents(node);const tops=[];for(const q of rg.getClientRects()){if(q.width>0&&!tops.some(t=>Math.abs(t-q.top)<3))tops.push(q.top)}ren=tops.length}
+return {nombre:lab,renglones:ren,chica:sm?n(sm.textContent):null,monto:n((b.querySelector('.amt')||{}).textContent||'')}"""))
+            R[f'info_{k}'] = d
+            R[f'ok_control_{k}_fila_del_ahorro'] = d is not None
+            if d:
+                sub_ok = d['chica'] in (await t(pg, 'mn_o_fund_s'), await t(pg, 'mn_o_fund_done'))
+                R[f'ok_{k}_nombre_nuevo'] = d['nombre'] == NOMBRE[lang]
+                R[f'ok_{k}_nombre_en_un_renglon'] = d['renglones'] == 1
+                R[f'ok_{k}_linea_chica_como_la_v764'] = sub_ok
+                R[f'ok_{k}_monto_igual'] = '20,000' in d['monto']
+            R[f'errores_{k}'] = errs; await ctx.close()
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('t65-p26a', caso)
