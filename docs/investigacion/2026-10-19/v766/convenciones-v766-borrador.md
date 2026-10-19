@@ -6,7 +6,8 @@
 
 **Marcas:**
 - **[aprobado]**: con las palabras de Wilmer, la fecha y dónde.
-- **[pregunta a Wilmer]**: va en la tanda de 4 preguntas (§2, «Las 4 preguntas para Wilmer»).
+- **[pregunta a Wilmer]**: va en la tanda de preguntas (§2: 1, 2, 3a y 3b; la 4 se pregunta con la versión de «¿Ya pagaste?»).
+- **[la vio, no la dijo]**: estuvo en una página u opción que Wilmer vio y eligió, pero no son palabras suyas.
 - **[24 h]**: no va como pregunta. Se decide con la recomendada y se le avisa, por la regla de las 24 horas (Wilmer, 14 oct, «La regla de las 24 horas: sí», mismo archivo).
 - **inferido**: lo deduzco de leer código o documentos; no lo corrí ni lo dijo nadie.
 
@@ -99,21 +100,21 @@ Diseño aprobado: cuatro cajitas 2 × 2 y «Cambiar» (`docs/investigacion/2026-
 
 ### N5 · «¿Ya pagaste?»
 
-Decidido el día y la idea (C16). **Abierto el mes por el que pregunta** (pregunta 3 de §2). Esto frena solo «¿Ya pagaste?»: «Por día», la hoja del ingreso y las horas no dependen de ella.
+Decidido el día y la idea (C16). **Abierto el mes por el que pregunta** (pregunta 3a de §2). Esto frena solo «¿Ya pagaste?»: «Por día», la hoja del ingreso y las horas no dependen de ella.
 
 **N5a · Cuándo sale**
 - **Qué significa:** el día que te pagan, la app te pregunta si ya pagaste tus deudas.
-- **Regla propuesta:** sale al abrir la app si (1) hoy ≥ `paydays().last` (siempre se cumple); (2) todavía no contestó en este período: marca = `localISO(paydays().last)`; (3) hay alguna deuda con saldo; (4) «Pagos de este mes» tiene filas sin pagar; y (5) lo que conteste Wilmer en la pregunta 3.
+- **Regla propuesta:** sale al abrir la app si (1) hoy ≥ `paydays().last` (siempre se cumple); (2) todavía no contestó en este período: marca = `localISO(paydays().last)`; (3) hay alguna deuda con saldo; (4) «Pagos de este mes» tiene filas sin pagar; y (5) lo que conteste Wilmer en la pregunta 3a.
 - **Casos:** día de pago hoy: sale hoy. Dos veces al mes: una vez, en el día anotado (C9). Día 31 en febrero: el 28. Modo libre: no existe. Sin salario: sale igual (no usa el salario). Todo pagado o todas en ₡0: no sale. Mes del aguinaldo: igual que los otros.
 
 **N5b · Qué pregunta (filas y total)**
-- **Fórmula si la respuesta es «el mes que termina» (A de la pregunta 3):** las filas son las de `monthPayments()` (`:1731`) que no están pagadas (`!x.paid`), cada una con `x.amount` (lo que falta; con un pago a medias, lo que falta y no la parte entera: 6l S P6 a). El total es `Σ x.amount`.
+- **Fórmula si la respuesta es «el mes que termina» (A de la pregunta 3a):** las filas son las de `monthPayments()` (`:1731`) que no están pagadas (`!x.paid`), cada una con `x.amount` (lo que falta; con un pago a medias, lo que falta y no la parte entera: 6l S P6 a). El total es `Σ x.amount`.
 - **Redondeo:** ninguno nuevo. **inferido:** `x.amount` ya es entero (parte de `monthSplit` menos lo pagado redondeado, `:1737`).
 - **Tiene que ser igual a:** las filas sin pagar de «Pagos de este mes» (`shMonth`, `:1856`); la primera, al número grande de Hoy (`next.amount`, `:1817`); y lo que dice «Faltan {amount}» de una deuda a medias (8f 6 A).
 - **El problema del mes.** «Pagos de este mes» cuenta por **mes del calendario**: el plan es del mes de hoy (`ym = localISO().slice(0,7)`, `:1737`) y un pago cuenta para el mes de su fecha (`monthRegular`, `:1695`; spec l. 983). La pregunta sale por **período** (`paydays`, `:1949–1950`). La bienvenida guarda el día 30 para todos (`:1787`).
   - Ejemplo: te pagan el 30 y la tarjeta vence el 15. El 30 y el 31 de octubre, las filas son las de **octubre**: el pago del 15 de octubre, que ya salió de la plata del 30 de setiembre. La pregunta **nunca** pregunta por el 15 de noviembre, que es el pago que cubre la plata del 30 de octubre. El 1 de noviembre las filas ya son de noviembre, pero ya no es el día de pago.
   - A sirve solo cuando el día de pago cae antes de los vencimientos del mes (te pagan el 5, la tarjeta vence el 20).
-  - «El mes que empieza» (B de la pregunta 3) es cuenta nueva: el plan de noviembre todavía no existe el 30 de octubre, y un pago anotado el 30 de octubre hoy cuenta para octubre (`:1695`). Cambia `monthPayments`, el interés de U2 (`payInt` busca el mes por la fecha, `:2470`) y la fecha quieta. Necesita su propio modelo en `mathcheck.py`.
+  - «El mes que empieza» (B de la pregunta 3a) es cuenta nueva: el plan de noviembre todavía no existe el 30 de octubre, y un pago anotado el 30 de octubre hoy cuenta para octubre (`:1695`). Cambia `monthPayments`, el interés de U2 (`payInt` busca el mes por la fecha, `:2470`) y la fecha quieta. Necesita su propio modelo en `mathcheck.py`.
 
 **N5c · Lo que anota «Sí»**
 - **Regla si la pregunta 4 queda en A:** por cada fila, lo mismo que «Ya pagué» con la hoja sin tocar: `total = round(x.amount)` (el `data-amount` de Hoy, `:1817`); intereses = el campo que arranca `payInt` (`:2470`, U2); póliza = `insLeft` en préstamos; compras a cuotas sin intereses (`shPay`, `:2455`); fecha de hoy (`pDate`, `:2458`); y las mismas guardas de `payConfirm` (`:2477–2481`: no más que el saldo en cuotas, menos de 20 dígitos, capital igual a lo que baja).
@@ -169,43 +170,50 @@ Decidido el día y la idea (C16). **Abierto el mes por el que pregunta** (pregun
 | C13 | La cajita «Día de pago» muestra el día que escribiste (31), no la fecha que toca este mes (30) | **[24 h]** A: el día escrito, como Ajustes · B: la fecha que toca, como Tu plata · C: el escrito, y «este mes, el 30» debajo cuando cambian (texto nuevo). **Recomiendo A:** la hoja es para cambiar el dato; Tu plata ya dice «hasta el 30» |
 | C14 | Sin el salario escolar (salió de la beta) la hoja tiene tres cajitas | **[pregunta a Wilmer, 2]** A: tres cajitas, «Aguinaldo» ancha abajo · B: cuatro, con «Horas a la semana» en la cuarta (abre el campo de U6) · C: cuatro, con «Por hora». **Recomiendo A:** menos texto. B es útil pero mueve las horas de Ajustes a dos lugares |
 | C15 | La sugerencia del aguinaldo, en filas, suma exacto el aguinaldo: «Para vos» = aguinaldo redondeado − las otras dos filas ya redondeadas | **[24 h]** A: así (cambia ₡1 en algunos casos, como ya aprobó en 6l R, spec l. 982) · B: la cuenta de hoy (las filas pueden sumar ₡1 de más). **Recomiendo A:** con filas, la gente suma. **El reparto en sí (hasta la mitad al ahorro, 70 % del resto a la meta) queda como hoy, pendiente de W43b:** es el punto «Aguinaldo» abierto de 6e5 D (spec l. 195: «no está en el spec») y la fila W43b del libro (10 oct, «b»: «mostrámela»). No es una convención de esta versión |
-| C16 | «¿Ya pagaste?» pregunta el día que te pagan, una sola vez, con los pagos de ese mes; sale al abrir la app ese día o después | **[aprobado]** 6 oct: «la opción 1 es la que sí vamos a usar porque no cuesta nada y solo es de programar para que el día de pago le pregunte a las personas si ya pagaste» (`docs/ESTADO.md:146` de `claude/investigacion-finerd`, y en el contexto de la tarjeta `dis-yapagaste-dia` / issue 03 del tablero, `.scratch/rediseno-a-beta/issues/03-ya-pagaste-que-dia.md`). 12 oct, chat Tablero: «Sí, entra (Recomendado)» (libro, BETA-YAPAGASTE). 13 oct, 12:20 p. m., kanban `dis-yapagaste-dia`: **A**, sin nota. **Lo que no dice:** de qué mes son «los pagos de ese mes» (pregunta 3) |
-| C17 | Las filas son las sin pagar de «Pagos de este mes», con lo que falta de cada una | **inferido.** Vale solo si la pregunta 3 queda en A. Con B, las filas son otras (los pagos del mes que empieza) y hay que definirlas |
-| C18 | De qué mes son los pagos por los que pregunta, y hasta cuándo sale | **[pregunta a Wilmer, 3]**, junto con C24. Ver la pregunta 3 abajo. Corrige la versión 1 de este borrador, que recomendaba «hasta que cambie el mes» con el argumento al revés: con día de pago 30, el mes que termina es el que ya se pagó |
+| C16 | «¿Ya pagaste?» pregunta el día que te pagan, una sola vez, con los pagos de ese mes; sale al abrir la app ese día o después | **[aprobado]** 6 oct: «la opción 1 es la que sí vamos a usar porque no cuesta nada y solo es de programar para que el día de pago le pregunte a las personas si ya pagaste» (`docs/ESTADO.md:146` de `claude/investigacion-finerd`, y en el contexto de la tarjeta `dis-yapagaste-dia` / issue 03 del tablero, `.scratch/rediseno-a-beta/issues/03-ya-pagaste-que-dia.md`). 12 oct, chat Tablero: «Sí, entra (Recomendado)» (libro, BETA-YAPAGASTE). 13 oct, 12:20 p. m., kanban `dis-yapagaste-dia`: **A**, sin nota. **Lo que no dice:** de qué mes son «los pagos de ese mes» (pregunta 3a) |
+| C17 | Las filas son las sin pagar de «Pagos de este mes», con lo que falta de cada una | **inferido.** Vale solo si la pregunta 3a queda en A. Con B, las filas son otras (los pagos del mes que empieza) y hay que definirlas |
+| C18 | De qué mes son los pagos por los que pregunta, y hasta cuándo sale | **[pregunta a Wilmer, 3a]**. Ver la pregunta 3a abajo. Corrige la versión 1 de este borrador, que recomendaba «hasta que cambie el mes» con el argumento al revés: con día de pago 30, el mes que termina es el que ya se pagó |
 | C19 | No sale sin deudas con saldo ni con todas las filas pagadas | **[24 h]** A: no sale · B: sale igual con «Todo pagado». **Recomiendo A:** no hay nada que preguntar |
-| C20 | Qué hace «Sí» | **[pregunta a Wilmer, 4]**. Es una pregunta de verdad: sus palabras del 6 oct son sobre **preguntar**, no sobre que «Sí» anote pagos. Con A cambian datos y lo que ve, y trae texto nuevo para su visto bueno. Ver la pregunta 4 abajo |
-| C21 | La fecha del pago anotado es hoy | **[24 h]** A: hoy, como «Ya pagué» (`pDate`, `:2458`) · B: el día que vencía. **Recomiendo A:** B puede meter un pago en el período anterior y cambiar «Tus pagos de este mes» cuando las deudas quedan en ₡0 (6l R6 a) |
-| C22 | Un solo «Deshacer» quita todo lo que anotó «Sí» | **[24 h]** A: un toque deshace todo · B: «Deshacer el último pago» (hoy, `undo_pay`, `:935`), uno por uno. **Recomiendo A:** quien tocó «Sí» por error espera volver a como estaba |
+| C20 | Qué hace «Sí» | **[pregunta a Wilmer, 4; se pregunta con su versión]**. Si la 3a queda en B, sale de esta tanda y va con la versión propia de «¿Ya pagaste?». Es una pregunta de verdad: sus palabras del 6 oct son sobre **preguntar**, no sobre que «Sí» anote pagos. Con A cambian datos y lo que ve, y trae texto nuevo para su visto bueno. Ver la pregunta 4 abajo |
+| C21 | La fecha del pago anotado es hoy. **Solo aplica si la pregunta 4 queda en A** | **[24 h]** A: hoy, como «Ya pagué» (`pDate`, `:2458`) · B: el día que vencía. **Recomiendo A:** B puede meter un pago en el período anterior y cambiar «Tus pagos de este mes» cuando las deudas quedan en ₡0 (6l R6 a) |
+| C22 | Un solo «Deshacer» quita todo lo que anotó «Sí». **Solo aplica si la pregunta 4 queda en A** | **[24 h]** A: un toque deshace todo · B: «Deshacer el último pago» (hoy, `undo_pay`, `:935`), uno por uno. **Recomiendo A:** quien tocó «Sí» por error espera volver a como estaba |
 | C23 | La marca de «ya contestó en este período» se guarda fuera de `S` (en `localStorage`, como `KEY+'.wizPausa'`) y «Borrar todo» la borra (hoy borra `KEY`, `.wizPausa` y `.wiz`, `:3404`) | **[24 h]** (no se ve) A: fuera de `S` · B: dentro de `S`, con `SH_KEYS`, `dataSig`, `okShared` y `okFile`. **Recomiendo A:** no cambia el formato de los datos ni las copias en archivo. Costo: con dos teléfonos se preguntaría en los dos (el respaldo está apagado en la beta) |
-| C24 | La bienvenida pregunta el día de pago. Hoy guarda 30 para todos (`:1787`) | **[pregunta a Wilmer, 3]**, como confirmación. Sale de su **A** del 13 oct en `dis-yapagaste-dia`: la tarjeta decía el costo («la bienvenida pone el 30 para todos, así que para que sirva tendría que preguntar el día de pago (texto nuevo, con inglés, que Wilmer aprueba)», libro, BETA-YAPAGASTE). Se aparta del spec («`payday:30` para todos al salir de la bienvenida» queda para después, l. 2193; «No se arregla aquí», l. 1889). Por eso es su decisión y **no** va por la regla de 24 h |
+| C24 | La bienvenida pregunta el día de pago. Hoy guarda 30 para todos (`:1787`) | **[pregunta a Wilmer, 3b]**. Sale de su **A** del 13 oct en `dis-yapagaste-dia`: la tarjeta decía el costo («la bienvenida pone el 30 para todos, así que para que sirva tendría que preguntar el día de pago (texto nuevo, con inglés, que Wilmer aprueba)», libro, BETA-YAPAGASTE). Se aparta del spec («`payday:30` para todos al salir de la bienvenida» queda para después, l. 2193; «No se arregla aquí», l. 1889). Por eso es su decisión y **no** va por la regla de 24 h |
 | C25 | Horas: a todos, como última pregunta de la bienvenida; opción B; «No sé» = 40 h = 173 | **[aprobado]** 6 oct: «quedó bello, la opción recomendada definitivamente» (spec l. 1975) y «Lo que no se pregunta más»: «Horas: a todos, como última pregunta, opción B; «No sé» = 40 h = 173…» (spec l. 2210) |
-| C26 | `S.hours = round(h × 52 ÷ 12)`, `h` de 1 a 112 leído con `num()`; Ajustes en horas a la semana; guardar sin tocar no cambia | **[aprobado], con nota:** la fórmula estuvo frente a Wilmer cuando eligió B el 6 oct («quedó bello, la opción recomendada definitivamente»): `docs/investigacion/2026-10-06/horas/opciones.md` §2.2 y §2.5 (commit `0308d79`), «común a las tres». Pero **no son palabras suyas**: la escribió quien armó las opciones, y el spec la copió (l. 1991–1997 y 2028) |
-| C27 | La revelación y el aviso «por hora» usan `S.hours`; las metas 8/40/173 h y la regla de 40 h de la avalancha no cambian | **[aprobado], con nota:** las dos cosas estaban en las opciones que vio (`opciones.md` §2.2, punto 6, y §2.8: «Recomiendo no tocarlas ahora… y mirar en la beta si alguien lo nota»). **No son palabras suyas**; el spec las copió (l. 1997 y 2030–2033) |
+| C26 | `S.hours = round(h × 52 ÷ 12)`, `h` de 1 a 112 leído con `num()`; Ajustes en horas a la semana; guardar sin tocar no cambia | **[la vio, no la dijo]** La fórmula estuvo frente a Wilmer cuando eligió B el 6 oct («quedó bello, la opción recomendada definitivamente»): `docs/investigacion/2026-10-06/horas/opciones.md` §2.2 y §2.5 (commit `0308d79`), «común a las tres». Pero **no son palabras suyas**: la escribió quien armó las opciones, y el spec la copió (l. 1991–1997 y 2028) |
+| C27 | La revelación y el aviso «por hora» usan `S.hours`; las metas 8/40/173 h y la regla de 40 h de la avalancha no cambian | **[la vio, no la dijo]** Las dos cosas estaban en las opciones que vio (`opciones.md` §2.2, punto 6, y §2.8: «Recomiendo no tocarlas ahora… y mirar en la beta si alguien lo nota»). **No son palabras suyas**; el spec las copió (l. 1997 y 2030–2033) |
 | C28 | Cambiar las horas en Ajustes recalcula todas las horas, también las de pagos viejos (`payHours`, `:1608`) | **Fuera de la v7.66: queda como hoy; W43b sigue abierta** (libro, fila W43b, «horas con el salario de cada pago»; 10 oct, «b»: «mostrámela»). Hoy ya pasa lo mismo al cambiar el salario. Costo dicho: si alguien baja sus horas, el tarrito puede bajar |
 | C29 | Lo de U5 sale de U6: las notas `ob_h_note_d1` y `ob_h_note_dn`, la prueba 14 y la segunda mitad de la 17 | **[24 h]** A: salen, queda solo `ob_h_note` · B: se quedan escondidas para cuando vuelva U5. **Recomiendo A:** U5 salió (T059) y el código de U5 no existe |
-| C30 | Sin salario, las horas dicen «—», no «0 h» | **[24 h]** A: «—», como ya hacen el historial (`:2079`) y el ayudante `hh` (`:2591`; no miré en qué pantalla se usa) cuando `hourly()` es 0 · B: «0 h», como hoy en Hoy (`:1845`). **Recomiendo A:** «0 h» es un número falso (regla 10). Solo pasa con un archivo con salario 0. Ajustes, con salario 0, dice «₡0» (`money(S.salary)`, `:3124`) |
+| C30 | Sin salario, las horas dicen «—», no «0 h» | **[24 h]** A: «—», como ya hace el historial (`:2079`) cuando `hourly()` es 0 · B: «0 h», como hoy en Hoy (`:1845`). **Recomiendo A:** «0 h» es un número falso (regla 10). Solo pasa con un archivo con salario 0. Ajustes, con salario 0, dice «₡0» (`money(S.salary)`, `:3124`) |
+| C31 | Horas viejas fuera de 1–112 a la semana (por ejemplo 1000 al mes, que hoy Ajustes acepta, `:3150`, y los archivos también, `:3205`) se muestran tal cual; solo se valida lo que la persona escribe | **[24 h]** A: se muestran tal cual (1000 al mes → «231») · B: se recortan a 112 al abrir la app (cambia el dato sin que lo toque). **Recomiendo A:** no cambia datos solos; si la persona guarda, entra la regla 1–112 (conflicto 12) |
+| C32 | La cajita del aguinaldo muestra el monto solo si es de este año (`S.aguiYear`); si es de otro año, sale vacía para anotarlo | **[24 h]** A: solo el de este año, como ya hace el paso de Hoy (`:2599`) · B: el último anotado, como hoy la hoja (`:3143`). **Recomiendo A:** en octubre de 2027 la sugerencia no puede repartir el aguinaldo de 2026. **inferido**, no corrido (conflicto 18) |
 
-**Cuenta:** 11 aprobadas (C1, C2, C3, C7, C9 solo la suma, C11, C12, C16, C25, C26 y C27 con nota), 1 inferida (C17), 5 que van en 4 preguntas a Wilmer (C6, C14, C18 con C24, C20), 12 por la regla de 24 h y 1 fuera de la v7.66 (C28).
+**Cuenta:** 32 convenciones. 9 aprobadas (C1, C2, C3, C7, C9 solo la suma, C11, C12, C16, C25); 2 «la vio, no la dijo» (C26, C27); 1 inferida (C17); 4 en la tanda (C6, C14, C18, C24 = preguntas 1, 2, 3a y 3b); 1 que se pregunta con su versión (C20 = pregunta 4); 14 por la regla de 24 h; 1 fuera de la v7.66 (C28).
 
-### Las 4 preguntas para Wilmer
+### Las preguntas para Wilmer (tanda: 1, 2, 3a y 3b)
 
 **1 · «Por día» (C6).** «Por día» dice cuánto te toca cada día si repartís parejo lo que te queda: ₡41,292 entre 30 días son unos ₡1,300. ¿Lo ve todo el mundo, también quien gana por día?
 - **A (recomendada):** sí, todos, cada uno con el período de su día de pago. *Por qué:* no pide nada nuevo; el ingreso por día (U5) salió de la beta y ninguna de las personas dijo que gana así (T062).
-- **B:** no entra hasta oír al barbero (X3); mientras, la cajita de los días queda sola.
+- **B:** «Por día» no entra para nadie hasta oír al barbero (X3); mientras, la cajita de los días queda sola. Ojo: B le quita «Por día» **a todos**, y va contra lo que ya aprobaste (S1b, 10 oct, y los textos de 8f 14 A, 17 oct).
 
 **2 · La hoja «Lo que te llega al mes» (C14).** Iba a tener 4 cajitas: cada mes, día de pago, aguinaldo y salario escolar. El salario escolar salió de la beta. ¿Cuántas quedan?
 - **A (recomendada):** 3; el aguinaldo va ancho abajo. *Por qué:* menos cosas en la hoja, y no agrega nada.
 - **B:** 4; la cuarta es «Horas a la semana» y abre ese dato.
 
-**3 · «¿Ya pagaste?» y el día de pago (C17, C18, C24).** Si te pagan el 30, ¿«¿Ya pagaste?» pregunta por los pagos del mes que termina o por los del mes que empieza? ¿Y la bienvenida pregunta el día de pago, o queda el 30 para todos? Ejemplo: te pagan el 30 de octubre y tu tarjeta vence el 15.
+**3a · «¿Ya pagaste?»: ¿de qué mes? (C17, C18).** Si te pagan el 30, ¿«¿Ya pagaste?» pregunta por los pagos del mes que termina o por los del mes que empieza? Ejemplo: te pagan el 30 de octubre y tu tarjeta vence el 15.
 - **A:** el mes que termina: pregunta por el pago del 15 de octubre, el que ya pagaste con la plata del 30 de setiembre. Cabe en la v7.66, sin cuenta nueva. Solo acierta cuando te pagan antes de los vencimientos.
-- **B (recomendada):** el mes que empieza: pregunta por el pago del 15 de noviembre, el que paga la plata del 30 de octubre. *Por qué:* es lo que sirve. *Costo:* es cuenta nueva (el plan de noviembre antes del 1 y a qué mes cuenta un pago anotado el 30 de octubre), con su revisión de la matemática. **Mi recomendación cambió:** con B, «¿Ya pagaste?» sale de la v7.66 y va en una versión propia; el resto de la v7.66 no espera.
-- **La bienvenida:** recomiendo que pregunte el día de pago, en la misma pantalla del ingreso (no es un paso nuevo; texto nuevo). Es lo que trae tu A del 13 oct en `dis-yapagaste-dia`, y se aparta de lo que el spec dejó para después (l. 2193). Sin el día real, la pregunta llega el día que no es.
-- **Esto frena solo «¿Ya pagaste?».** «Por día», la hoja del ingreso y las horas siguen.
+- **B (recomendada):** el mes que empieza: pregunta por el pago del 15 de noviembre, el que paga la plata del 30 de octubre. *Por qué:* es lo que sirve. *Costo, en palabras simples:* cambia lo que decidiste el 14 oct: «¿Ya pagaste?» sale de la v7.66, con una versión y un cierre más (más o menos un día). Es cuenta nueva (el plan de noviembre antes del 1 y a qué mes cuenta un pago anotado el 30 de octubre), con su revisión de la matemática. El resto de la v7.66 («Por día», la hoja del ingreso y las horas) no espera.
+- **Mi recomendación cambió** desde la versión 1 de este borrador.
 
-**4 · Qué hace «Sí» (C20).** La app pregunta «¿Ya pagaste?» con tres pagos: ₡25,000, ₡40,000 y ₡18,500. Tocás «Sí». ¿Qué pasa?
-- **A:** la app anota los tres de una vez, con esos montos, como si tocaras «Ya pagué» en cada uno. Un toque. *Costo:* cambia tus datos sin que veas cada monto; si pagaste otro monto, queda mal hasta que lo corregís; trae texto nuevo (el botón y el aviso) y un «Deshacer» que quite los tres.
-- **B (recomendada):** la app te lleva a «Pagos de este mes» y anotás cada uno como hoy. *Por qué:* no hay cuenta ni dato nuevo, y no se anota nada que no viste. **Cambió desde la versión 1** (recomendaba A con un argumento que no era suyo).
+**3b · El día de pago en la bienvenida (C24).** Hoy la bienvenida guarda el 30 para todos. ¿Se agrega un campo «Día de pago» en la pantalla del ingreso (al lado del monto, no es un paso nuevo; texto nuevo), y en qué versión?
+- **A (recomendada):** sí, junto con «¿Ya pagaste?»: con la 3a en B, en su versión propia; con la 3a en A, en la v7.66. *Por qué:* sin el día real, la pregunta llega el día que no es, y «Hasta tu día de pago» también está mal para quien no cobra el 30. Es lo que trae tu A del 13 oct en `dis-yapagaste-dia`.
+- **B:** no; queda el 30 para todos hasta después de la primera tanda, como dice el spec (l. 2193). Quien cobra otro día lo cambia en Ajustes.
+- A **se aparta del spec** (l. 2193 y l. 1889): por eso es tu decisión y no va por la regla de 24 h.
+
+**4 · Qué hace «Sí» (C20). Se pregunta con su versión.** Si la 3a queda en B, esta pregunta sale de esta tanda y va con la versión propia de «¿Ya pagaste?». Ejemplo: la app pregunta «¿Ya pagaste?» con tres pagos (₡25,000, ₡40,000 y ₡18,500) y tocás «Sí».
+- **A:** la app anota los tres de una vez, con esos montos, como si tocaras «Ya pagué» en cada uno. *Costo:* cambia tus datos sin que veas cada monto; trae texto nuevo y un «Deshacer» que quite los tres (C21 y C22).
+- **B:** la app te lleva a «Pagos de este mes» y anotás cada uno como hoy. **Choca con la 3a B:** «Pagos de este mes» cuenta por mes del calendario (`:1737`); el 30 de octubre muestra los pagos de octubre, no el del 15 de noviembre por el que preguntó la 3a B. Con la 3a en B, B necesita la misma cuenta nueva.
+- Sin recomendación todavía: depende de la 3a. Con la 3a en A, recomiendo B (sin cuenta ni dato nuevo, y no se anota nada que no viste).
 
 ### Se decide con la recomendada (regla de 24 h) y se avisa
 
@@ -216,11 +224,13 @@ Decidido el día y la idea (C16). **Abierto el mes por el que pregunta** (pregun
 - C13 · La cajita del día de pago dice el día que escribiste: 31 en noviembre dice 31, no 30.
 - C15 · Las filas de la sugerencia del aguinaldo suman exacto el aguinaldo (₡1 de diferencia en algunos casos).
 - C19 · Sin deudas con saldo o con todo pagado, no pregunta «¿Ya pagaste?».
-- C21 · Si «Sí» anota (pregunta 4 en A), el pago queda con la fecha de hoy.
-- C22 · Si «Sí» anota (pregunta 4 en A), un «Deshacer» quita todo lo que anotó.
-- C23 · La marca de «ya contestó» queda solo en el teléfono, y «Borrar todo» la quita.
-- C29 · Salen de U6 las notas de horas del barbero (U5 salió de la beta).
+- C21 · Solo si la pregunta 4 queda en A: el pago anotado con «Sí» lleva la fecha de hoy.
+- C22 · Solo si la pregunta 4 queda en A: un «Deshacer» quita todo lo que anotó «Sí».
+- C23 · Si ya contestaste, no vuelve a preguntar en este teléfono. «Borrar todo» lo olvida.
+- C29 · Sale de la pregunta de horas lo que era para quien gana por día.
 - C30 · Sin salario, las horas dicen «—» y no «0 h».
+- C31 · Si tenías guardadas unas horas raras (por ejemplo 1000 al mes), se muestran tal cual; solo se revisa lo que escribás.
+- C32 · La cajita del aguinaldo muestra solo el de este año; el del año pasado no se usa para la sugerencia.
 
 ### Fuera de la v7.66
 
@@ -232,7 +242,7 @@ Decidido el día y la idea (C16). **Abierto el mes por el que pregunta** (pregun
 
 Todas con reloj fijo, escritas por quien no construye, desde este texto y el spec, no desde el JS. Cada caso se ve fallar con su mutación sobre una copia (`APP_HTML=…`, como `mathcheck.py:2`), y se lee valor por valor.
 
-**Archivo nuevo:** `pruebas/tumescheck.py` (nombre propuesto), con `assert`. Su modelo de la cuenta del mes se escribe aparte, como `partes()` y `dias_del_periodo()` de `pruebas/rtest.py:160–185` (se puede copiar la idea, no importar el JS). `mathcheck.py` no cambia su modelo de `simulate`; se le agrega K4 solo si la pregunta 3 queda en B o la 4 en A. `presupuestocheck.py` no cambia (la página PRO no está en la beta); se corre como control.
+**Archivo nuevo:** `pruebas/tumescheck.py` (nombre propuesto), con `assert`. Su modelo de la cuenta del mes se escribe aparte, como `partes()` y `dias_del_periodo()` de `pruebas/rtest.py:160–185` (se puede copiar la idea, no importar el JS). `mathcheck.py` no cambia su modelo de `simulate`; se le agrega K4 solo si la pregunta 3a queda en B o la 4 en A. `presupuestocheck.py` no cambia (la página PRO no está en la beta); se corre como control.
 
 ### K1 · «Por día» (N1, N2)
 - **Escenarios** (unos 400 al azar con semilla fija + fijos): día de pago 1, 15, 24, 28, 29, 30 y 31; hoy = día de pago, el día antes, el día después, 28 feb 2027, 29 feb 2028, 31 dic y 1 ene; ₡ y $; salario con céntimos (₡452,317.48); con y sin lo básico; con deudas con saldo y con todas en ₡0 y pagos en el período; ahorro y gastos del año; fronteras ₡2,999 y ₡3,000 en 30 días, ₡3,099 y ₡3,100 en 31; ₡45,000 en 28, 30 y 31 días; negativo; 9 × 10¹⁵ − 1.
@@ -247,15 +257,15 @@ Todas con reloj fijo, escritas por quien no construye, desde este texto y el spe
 - Guardar en la hoja = guardar en Ajustes: mismo `S` (comparado entero) con «1.234.567», «₡700,000», «15,5», «31» y 0.
 - **Mutaciones:** «Para vos» como hoy (`ag − ahorro − meta` sin redondear: falla con ₡10,000.50); el salario + 1 al guardar; el día sin redondear; el aguinaldo sin `aguiYear`.
 
-### K3 · «¿Ya pagaste?» (N5; se escribe cuando Wilmer conteste las preguntas 3 y 4)
+### K3 · «¿Ya pagaste?» (N5; se escribe cuando Wilmer conteste las preguntas 3a y 4)
 - **Cuándo sale, tabla de verdad:** día de pago hoy, ayer, hace 10 días; ya contestó en este período o en el anterior; deudas con saldo o todas en ₡0; filas pendientes o todas pagadas; día de pago 30 con la tarjeta que vence el 15, con la app abierta el 30, el 31 y el 2 del mes siguiente: con A pregunta por el 15 del mes que termina, con B por el 15 del que empieza (la prueba tiene que fallar con la otra respuesta); recargar el mismo día; «Borrar todo».
 - **Filas:** = las sin pagar de «Pagos de este mes» = el número grande de Hoy para la primera; con un pago a medias, lo que falta.
 - **«Sí» contra «Ya pagué» (solo si la pregunta 4 queda en A):** el `S` que deja «Sí» = el que dejan los «Ya pagué» uno por uno con la hoja sin tocar (sin comparar `id`), en todos los órdenes de las filas. Casos: pago a medias, préstamo con póliza (`insLeft`), compra a cuotas, tasa supuesta y «No la sé» (U2), dólares, la deuda de la bienvenida.
 - **Después:** «Tu mes» ✓, Hoy «Todo lo de este mes está pagado» con su total, `monthPayments()` sin filas pendientes, `hoursFloor()` y logros iguales a los de uno por uno; «Deshacer» deja `dataSig()` (`:1560`) igual que antes de «Sí» (según C22).
 - **Mutaciones:** fecha = el día que vencía; monto = la parte entera en vez de lo que falta (falla con pago a medias); intereses en 0 (falla con U2); marca por mes del calendario en vez de por período (día de pago 24: contestó el 24 de setiembre y el 3 de octubre pregunta otra vez); sin mirar si hay deudas con saldo (pregunta con todo en ₡0); «Borrar todo» sin borrar la marca.
 
-### K4 · `mathcheck.py` (solo si la pregunta 3 queda en B o la 4 en A)
-- Con la 3 en B: un modelo aparte del plan del mes que empieza, antes de que empiece, y de a qué mes cuenta un pago anotado el día de pago; comparado con lo que la pregunta muestra y con «Pagos de este mes» el día 1. Mutación: el pago del día 30 cuenta para el mes de su fecha (como hoy, `:1695`).
+### K4 · `mathcheck.py` (solo si la pregunta 3a queda en B o la 4 en A)
+- Con la 3a en B: un modelo aparte del plan del mes que empieza, antes de que empiece, y de a qué mes cuenta un pago anotado el día de pago; comparado con lo que la pregunta muestra y con «Pagos de este mes» el día 1. Mutación: el pago del día 30 cuenta para el mes de su fecha (como hoy, `:1695`).
 - Con la 4 en A: en la familia de la fecha quieta (`fq_casos`, `mathcheck.py:159`), un caso donde todos los pagos del mes se anotan el mismo día en cualquier orden: los saldos de fin de mes y el plan dan lo mismo que anotados en días distintos. Su modelo es el de `fq_armar` (`:174`), sin código nuevo de la app.
 
 ### K5 · Horas (N6)
@@ -276,36 +286,37 @@ Todas con reloj fijo, escritas por quien no construye, desde este texto y el spe
 2. **«Por día» no está en el spec.** No hay «6m S1», `dayAmount` ni la hoja. Siguen «Por semana» en 6e9 B (l. 501, la invariante de l. 527) y L32 1b-b (l. 2305). Regla 1: el spec antes que el código.
 3. **La propuesta 5c choca con lo que Wilmer eligió después.** 5c dice que la hoja «No muestra la división sin redondear» y pone «Redondeado» como línea de la cajita. O10 A (13 oct) deja ₡1,376 dentro de la hoja; PM12 (8f 14 A, 17 oct) aprobó «del mes, parejo» como línea de la cajita; «Redondeado» es la fila de la hoja (`px_day_round`). 5c también dice que los consejos están «sin aprobar»; se aprobaron el 13 oct. Se pega 5c corregida.
 4. **U6 depende de U5, que salió.** U6 usa `onbData.free`, `onbData.days`, `ob_h_note_d1`, `ob_h_note_dn` y las pruebas 14 y 17 (spec l. 1982–1984, 2019, 2097 y 2100). U5 salió de la beta (T059, l. 2171) y su código no existe. Pasa lo mismo con la invariante de 5c «en el modo sin día fijo da lo mismo que con `payday: 1`»: no se puede probar. Ver C29.
-5. **El contador de pasos.** U6 pide «Paso 4 de 4»; el código dice `total:3` (`:1780`). Si el día de pago va en la pantalla del ingreso (pregunta 3), el contador sigue en 4. Si fuera un paso nuevo, serían 5 y U6 cambia.
-6. **El día de pago de la bienvenida.** «¿Ya pagaste?» necesita el día real. La bienvenida guarda 30 (`:1787`); el spec dice «No se arregla aquí» (l. 1889) y deja «`payday:30` para todos al salir de la bienvenida» para después de la primera tanda (l. 2193). El issue 03 dice que, para que sirva, la bienvenida tendría que preguntarlo. Wilmer eligió A en `dis-yapagaste-dia` sabiendo ese costo: preguntar el día es su decisión y se aparta del spec. Se confirma en la pregunta 3; no va por la regla de 24 h.
+5. **El contador de pasos.** U6 pide «Paso 4 de 4»; el código dice `total:3` (`:1780`). Si el día de pago va en la pantalla del ingreso (pregunta 3b), el contador sigue en 4. Si fuera un paso nuevo, serían 5 y U6 cambia.
+6. **El día de pago de la bienvenida.** «¿Ya pagaste?» necesita el día real. La bienvenida guarda 30 (`:1787`); el spec dice «No se arregla aquí» (l. 1889) y deja «`payday:30` para todos al salir de la bienvenida» para después de la primera tanda (l. 2193). El issue 03 dice que, para que sirva, la bienvenida tendría que preguntarlo. Wilmer eligió A en `dis-yapagaste-dia` sabiendo ese costo: preguntar el día es su decisión y se aparta del spec. Se pregunta en la 3b; no va por la regla de 24 h.
 7. **Mes del calendario contra período.** «Pagos de este mes» cuenta por mes del calendario (`:1737`, `monthRegular` `:1695`; spec l. 983) y la pregunta sale por período (`:1949–1950`). Con día de pago 30, la pregunta sale el 30 y el 31 por los pagos de **octubre**, que ya salieron de la plata de setiembre, y nunca pregunta por los de noviembre, que son los que paga la plata del 30. Pregunta 3. **Frena solo «¿Ya pagaste?».**
 8. **La sugerencia del aguinaldo no suma.** `aguiPlanText` (`:2042`) puede dar filas que suman ₡1 más que el aguinaldo (calculado: ₡100,000 da 50,000 + 10,001 + 40,000). Además, el spec dice que el reparto «no está en el spec» (l. 195); queda como hoy, pendiente de W43b. C15 (24 h) arregla solo el ₡1.
 9. **El salario escolar.** La hoja A tiene cuatro cajitas con «Salario escolar» (`ing_esc`, NOTAS de H1 §1 y §5), pero PM9 y P35 salieron de la beta (T059, l. 2171). Pregunta 2.
 10. **`ing_quin` en inglés.** Las NOTAS de H1 (§5) dicen «If you are paid every two weeks, add both.». Lo aprobado es «twice a month» (12 oct, 12:58 p. m., «1 sí»; spec l. 1255). `sal_hint` en inglés ya lo dice (`:1363`). Se usa «twice a month».
 11. **Dos «días de pago».** Ajustes muestra el día escrito (`:3124`); Tu plata y Hoy, la fecha que toca (`:2014`, `:1843`). Con 31 en noviembre: «31» contra «hasta el 30» (NOTAS de H1, duda 4). C13 (24 h).
-12. **Horas viejas fuera de rango.** Hoy Ajustes guarda horas al mes sin rango (`:3150`) y los archivos aceptan cualquier número mayor que 0 (`:3205`). Un valor como 1000 al mes se vería como 231 a la semana, fuera de 1–112. U6 no dice qué pasa al abrir Ajustes con ese valor. Propongo: se muestra tal cual y solo se valida lo que la persona escribe.
-13. **«0 h» sin salario.** Con salario 0, Hoy dice «0 h» (`:1811`, `:1845`); el historial (`:2079`) y el ayudante `hh` (`:2591`) dicen «—»; «Debés en total» no muestra horas (`:1960`); y Ajustes dice «₡0» en el salario (`money(S.salary)`, `:3124`). Las horas de Ajustes salen con `fmtIn` (`:2635`): con un 0 dirían «0», no «—». C30 (24 h).
+12. **Horas viejas fuera de rango (C31, 24 h).** Hoy Ajustes guarda horas al mes sin rango (`:3150`) y los archivos aceptan cualquier número mayor que 0 (`:3205`). Un valor como 1000 al mes se vería como 231 a la semana, fuera de 1–112. U6 no dice qué pasa al abrir Ajustes con ese valor. C31: se muestran tal cual y solo se valida lo que la persona escribe.
+13. **«0 h» sin salario.** Con salario 0, Hoy dice «0 h» (`:1811`, `:1845`); el historial dice «—» (`:2079`); «Debés en total» no muestra horas (`:1960`); y Ajustes dice «₡0» en el salario (`money(S.salary)`, `:3124`). Las horas de Ajustes salen con `fmtIn` (`:2635`): con un 0 dirían «0», no «—». C30 (24 h).
 14. **Montos enormes.** La invariante de «Por día» falla desde unos 10¹⁶ (calculado en node) y los campos no tienen tope (`:2442`). C10 (24 h).
 15. **Pruebas que esperan «Por semana».** `rtest.py` r13 (`:24`, `:772`), `v734test.py`, y las pruebas 2 y 3 de U5 (spec l. 1948–1949). Las de U5 ya no aplican; las otras se ponen al día.
 16. **Horas del historial.** El libro tiene abierta W43b («horas con el salario de cada pago»). Con U6, cambiar las horas mueve las horas de todos los pagos viejos (`:1608`). C28: queda como hoy, fuera de la v7.66.
 17. **«Deshacer».** Hoy deshace solo el último pago (`undo_pay`, `:935`). Si «Sí» anota varias filas (pregunta 4 en A), no alcanza. C22 (24 h).
-18. **El aguinaldo de otro año.** **inferido:** la hoja muestra `S.aguinaldo` sin mirar `S.aguiYear` (`:3143`); el paso de Hoy sí lo mira (`:2599`). En octubre de 2027 la cajita mostraría el de 2026. No lo corrí.
+18. **El aguinaldo de otro año (C32, 24 h).** **inferido:** la hoja muestra `S.aguinaldo` sin mirar `S.aguiYear` (`:3143`); el paso de Hoy sí lo mira (`:2599`). En octubre de 2027 la cajita mostraría el de 2026. No lo corrí.
 
 ---
 
 ## Fotos que hacen falta
 
-Cada opción de las 4 preguntas, a 440 y a 320 px, de día. La app no tiene estas pantallas: salen de una maqueta sobre la v7.64, con reloj fijo.
+Cada opción de las preguntas, a 440 y a 320 px, de día. La app no tiene estas pantallas: salen de una maqueta sobre la v7.64, con reloj fijo.
 
 - **1 A:** Tu plata; ₡41,292 que te quedan, día de pago 24, hoy 5 oct; las dos cajitas: «Por día · unos ₡1,300 · del mes, parejo» y «Hasta tu día de pago · 19 días».
-- **1 B:** Tu plata; los mismos datos; sin «Por día», la cajita de los días sola y ancha.
+- **1 B:** Tu plata; los mismos datos; sin «Por día» para nadie, la cajita de los días sola y ancha.
+- **C5 (24 h, para el aviso):** Tu plata con poco que repartir: ₡2,999 que te quedan en 30 días; sin «Por día», la cajita de los días sola y ancha.
 - **2 A:** la hoja «Lo que te llega al mes», abierta desde «Te llega al mes»; ₡650,000, día 30, aguinaldo ₡650,000; tres cajitas con el aguinaldo ancho y la sugerencia en filas.
 - **2 B:** la misma hoja y datos; cuatro cajitas, la cuarta «Horas a la semana · 40».
-- **3 A:** Hoy el 30 de octubre; día de pago 30; una tarjeta que vence el 15, sin anotar el pago de octubre; la pregunta con el pago del 15 de octubre.
-- **3 B:** Hoy el 30 de octubre; mismos datos, con el pago de octubre ya anotado; la pregunta con el pago del 15 de noviembre.
-- **3, la bienvenida:** la pregunta del ingreso con el campo «Día de pago» al lado (fila de dos campos), vacía y con un error; y la de hoy, sin el campo.
-- **4 A:** Hoy con la pregunta de tres pagos (₡25,000, ₡40,000 y ₡18,500); después de «Sí»: «Todo lo de este mes está pagado» y el aviso con «Deshacer».
-- **4 B:** Hoy con la misma pregunta; después de «Sí»: «Pagos de este mes» abierta, con la primera fila elegida.
+- **3a A:** Hoy el 30 de octubre; día de pago 30; una tarjeta que vence el 15, sin anotar el pago de octubre; la pregunta con el pago del 15 de octubre.
+- **3a B:** Hoy el 30 de octubre; mismos datos, con el pago de octubre ya anotado; la pregunta con el pago del 15 de noviembre.
+- **3b A:** la pregunta del ingreso de la bienvenida con el campo «Día de pago» al lado (fila de dos campos), vacío y con un error.
+- **3b B:** la pregunta del ingreso como hoy, sin el campo.
+- **4 (con su versión):** las dos fotos se hacen cuando se sepa la 3a. A: Hoy con la pregunta de tres pagos (₡25,000, ₡40,000 y ₡18,500) y, después de «Sí», «Todo lo de este mes está pagado» con «Deshacer». B: después de «Sí», «Pagos de este mes» abierta, con la primera fila elegida y los pagos del mes que diga la 3a.
 
 ---
 
@@ -314,16 +325,16 @@ Cada opción de las 4 preguntas, a 440 y a 320 px, de día. La app no tiene esta
 - **Qué supuse:**
   - Que «el recibo» del encargo es hoy «Tu mes», porque el recibo no existe desde la v7.57.
   - Que la v7.65 se construye antes y no cambia `monthParts`, `freeCash`, `paydays`, `monthPayments` ni `payConfirm`. Su borrador dice que «Por día» espera a la v7.66; no leí su código, porque no existe todavía.
-  - En la versión 1 supuse que «los pagos de ese mes» eran las filas de «Pagos de este mes». Era la lectura más barata y, con día de pago 30, la equivocada. Ahora es la pregunta 3 y C17 queda como inferido.
+  - En la versión 1 supuse que «los pagos de ese mes» eran las filas de «Pagos de este mes». Era la lectura más barata y, con día de pago 30, la equivocada. Ahora es la pregunta 3a y C17 queda como inferido.
   - Que el archivo del tablero es `docs/tablero/llegar-al-30.md`: el que nombra el encargo no existe en esa rama.
 - **Qué pesé más:** que cada número nuevo salga de una función que ya existe (`freeCash`, `paydays`, `monthPayments`, `payConfirm`, `hourly`), para que nada pueda decir dos cosas distintas. Por eso recomiendo B en casi nada.
 - **Dónde tengo dudas:**
-  - La pregunta 3 es la que más pesa. En la versión 1 razoné al revés: recomendé «hasta que cambie el mes», que con día de pago 30 pregunta por el mes ya pagado. Lo corrigió la primera revisión independiente.
-  - En la versión 1 usé sus palabras del 6 oct para defender que «Sí» anote. Esas palabras son sobre preguntar. Ahora la 4 es una pregunta y recomiendo B.
+  - La pregunta 3a es la que más pesa. En la versión 1 razoné al revés: recomendé «hasta que cambie el mes», que con día de pago 30 pregunta por el mes ya pagado. Lo corrigió la primera revisión independiente.
+  - En la versión 1 usé sus palabras del 6 oct para defender que «Sí» anote. Esas palabras son sobre preguntar. Ahora la 4 es una pregunta que va con la versión de «¿Ya pagaste?», y su recomendación depende de la 3a.
   - La nota ambigua de O10 («poner 1376 no?») puede cambiar C2 y C3.
   - El orden de las filas no debería cambiar lo que anota «Sí»; lo inferí del comentario de `:1732–1735` y no lo corrí.
 - **Lo que comprobé, y lo que eso vale:** las cuentas de U6 (ida y vuelta de 1 a 112), la suma de la sugerencia del aguinaldo, la invariante de «Por día» con montos enormes y los ejemplos de ₡41,292, ₡2,999, ₡3,000 y ₡45,000, con scripts de node aparte (`…/scratchpad/chk766.js` y, con semilla fija 766, `…/scratchpad/chk766-semilla.js`; dos corridas dieron la misma salida). **Esos scripts copian las fórmulas del código: no pueden fallar contra el código.** Solo muestran cómo se portan las fórmulas (el ₡1 del aguinaldo, el límite de 10¹⁶). No corrí la app ni ninguna prueba del repo. Que `new Date(2026, 9, 15.5)` cae en el 15 (node).
 - **Lo que no pude comprobar:** el iPhone; el código de la v7.65; las palabras de Wilmer del 12 oct sobre la quincena (no están en git); las fotos de las tarjetas O10 y la página H1 (las leí como texto); la página `tanda764` (leída como texto, no vista).
-- **Sesgos posibles:** escribí desde lo que el código ya hace, y eso empuja a «dejarlo como hoy». Preguntar el día de pago (C24) va contra lo que el spec dejó para después; lo presento como decisión de Wilmer (su A del 13 oct), no como mía. Con B en la pregunta 3 recomiendo sacar «¿Ya pagaste?» de la v7.66: es una recomendación de recorte que él no pidió.
+- **Sesgos posibles:** escribí desde lo que el código ya hace, y eso empuja a «dejarlo como hoy». Preguntar el día de pago (C24) va contra lo que el spec dejó para después; lo presento como decisión de Wilmer (su A del 13 oct), no como mía. Con B en la pregunta 3a recomiendo sacar «¿Ya pagaste?» de la v7.66: es una recomendación de recorte que él no pidió.
 - **Regla 11 (skills):** no cargué ninguno. Es un borrador en Markdown para el repo, no una página, gráfico ni documento publicado; ningún skill de la lista aplica.
 - **Regla 12:** la versión 1 tuvo una primera revisión independiente (veredicto: todavía no para Wilmer); esta versión 2 aplica sus arreglos y **no se ha vuelto a revisar**. Las comprobaciones de §3 no están escritas ni vistas fallar.
