@@ -15,6 +15,7 @@ CHROME=_os.environ.get('CHROME') or None
 # arreglo cuida sigue igual: el consejo sale después del pago y se queda en Hoy, se va al volver de otra pestaña, y Progreso
 # rueda una vez por pago. La lista del mes vive en su hoja: «pendientes» se cuenta ahí y «Ya pagué» se toca en la tarjeta
 # grande, que paga lo mismo que la primera fila pendiente de la lista.
+# v7.64 (spec P23, L32 5c): en la lista del mes ya no hay un «Ya pagué» por fila (hay uno solo, #mpPay, que anota la fila elegida); «pendientes» cuenta las filas pendientes (.mp-row sin .done).
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -34,7 +35,7 @@ async def main():
         extra:document.querySelectorAll('#view [data-action=extra]').length,
         focus:document.querySelectorAll('#view .focus-card').length,
         focusPay:document.querySelectorAll('#view .focus-card [data-action=pay]').length,
-        pendientes:(()=>{if(document.querySelector('#payList'))return document.querySelectorAll('#payList [data-action=pay]').length;if(sheetOpen())return -1;shMonth();const n=document.querySelectorAll('#sheet #payList [data-action=pay]').length;closeSheet(true);return n;})(),
+        pendientes:(()=>{if(document.querySelector('#payList'))return document.querySelectorAll('#payList .mp-row:not(.done)').length;if(sheetOpen())return -1;shMonth();const n=document.querySelectorAll('#sheet #payList .mp-row:not(.done)').length;closeSheet(true);return n;})(),
         tip:!!document.getElementById('tipCard'),
         reels:document.querySelectorAll('#view .reel').length})""")
     async def ir(pg,tb,espera=120):
@@ -53,7 +54,7 @@ async def main():
       assert antes['tab']=='today' and antes['extra']==1 and antes['focusPay']==1 and antes['pendientes']>=2 and not antes['tip'],antes
       # 1 · «Ya pagué» en la primera fila del mes: tarjeta fuera, consejo, Hoy rueda
       r['recien']=x=await pagar(pg)
-      assert x['tip'] and x['focus']==1 and x['focusPay']==1 and x['extra']==1 and x['reels']>0 and x['pendientes']>=1,x
+      assert x['tip'] and x['focus']==1 and x['focusPay']==1 and x['extra']==1 and x['reels']>0 and x['pendientes']==antes['pendientes']-1>=1,x   # v7.64: la fila pagada queda con ✓ (.done) y ya no cuenta como pendiente
       # 2 · tocar el tema y un render(true) (como el del respaldo) no cambian de pestaña: el consejo se queda
       await pg.click('[data-action=theme]'); await pg.wait_for_timeout(300); r['tema']=x=await mira(pg)
       assert x['tip'] and x['focus']==1,x
