@@ -1,0 +1,34 @@
+"""v765test.py · pruebas de la v7.65 («Textos»), escritas desde el spec «6n, v7.65 · Textos». Un archivo por punto en pruebas/v765/;
+el ayudante es v765/_v765.py (que usa el de la v7.64).
+
+Solo lo que se construyó sin esperar las preguntas de Wilmer (65-P1 a 65-P5), sin lo marcado [aparte] y sin cambiar ninguna cuenta (R1 a R7
+van a la revisión de la matemática aparte):
+  t65-p31   6n.2   «36%» sin espacio: ninguna frase con espacio antes del %, las 13 claves, tip23 con comas         falla con la v7.64: 13 con espacio
+  t65-p30   6n.3   «Lo de más, a tus deudas» / «Extra, toward your debts» en «Cuánto pago al mes»                   falla: «Lo de más, al mes»
+  t65-nombre 6n.15 la tarjeta del nombre sale de Hoy; la bienvenida y Ajustes lo siguen preguntando                   falla: Hoy muestra #nameCard
+  t65-p26a  6n.4 d (solo el nombre) «Ahorro de emergencia» en «Tu mes», un renglón a 320                              falla: «Apartá tu ahorro de emergencia»
+  t65-p27i  6n.5 i «Cualquier monto cuenta.» en la hoja «Agregué»; «Para eso está.» en «Usé»                          falla: sin bajada en «Agregué»
+  t65-p29   6n.7 a–c «Qué podés mover ›» y su hoja con tres puertas                                                   falla: no hay fila
+  t65-p32   6n.8   «Esta deuda ya está en cero.» en un renglón (solo regresión: ya pasa con la v7.64)
+  t65-p25   6n.9 a, e  las 58 claves del anexo A (sin wz2_h, que espera 65-P4) y ess_sheet_b                            falla: textos largos
+  t65-p25d  6n.9 d «Hoy todavía debés…» y «Tu deuda» fuera de la hoja de la deuda                                       falla: están
+  t65-p25g  6n.9 g las 7 frases cortas del paso 4                                                                     falla: textos largos
+  t65-nuevos 6n.12 c (solo apr_note_sh) la nota de la tasa supuesta en la hoja de la deuda                            falla: dice la de Hoy
+
+Uso (desde pruebas/):
+  CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v765test.py [carpeta-de-la-app]      (o APP=carpeta)
+  SOLO=t65-p31 | SOLO=t65-p31,t65-p30      uno o varios;   python v765/t65-p31.py [carpeta]   corre uno solo
+  También con la otra letra:  FONTCONFIG_FILE=$PWD/letra-angosta.conf python v765test.py ...   (nunca FONTCONFIG_FILE vacío)
+Reloj fijo: viernes 2 de octubre de 2026, 10:00 en Costa Rica (el de v764/_v764.py).
+"""
+import asyncio, importlib, os, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, 'v765'))
+from _v765 import correr_casos  # noqa: E402
+
+NOMBRES = ['t65-p31', 't65-p30', 't65-nombre', 't65-p26a', 't65-p27i', 't65-p29', 't65-p32', 't65-p25', 't65-p25d', 't65-p25g', 't65-nuevos']
+CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v765', n + '.py'))]
+
+if __name__ == '__main__':
+    asyncio.run(correr_casos(CASOS, 'v765test'))
