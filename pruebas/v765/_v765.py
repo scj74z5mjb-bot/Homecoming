@@ -29,3 +29,10 @@ async def diccionario(pg):
 async def poner_idioma(pg, lang):
     """Cambia el idioma como lo guarda la app (S.lang) y vuelve a dibujar."""
     await pg.evaluate("(l)=>{S.lang=l;save(true);render(true)}", lang); await esperar(pg, 400)
+# ---------------------------------------------------------------- renglones de un texto (para «un renglón» y «dos renglones»)
+# renglones(e): cuántos renglones ocupa el texto de e (los tops distintos de los rectángulos de cada letra, con 3 px de tolerancia)
+RENGLONES_JS = r"""
+const renglones=(e)=>{if(!e)return null;const tops=[];const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let tn;
+  while(tn=w.nextNode()){const s=tn.textContent;for(let i=0;i<s.length;i++){if(!s[i].trim())continue;const rg=document.createRange();rg.setStart(tn,i);rg.setEnd(tn,i+1);
+    for(const q of rg.getClientRects()){if(q.width<=0)continue;if(!tops.some(t=>Math.abs(t-q.top)<3))tops.push(q.top)}}}return tops.length};
+"""
