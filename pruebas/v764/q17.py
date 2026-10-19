@@ -10,7 +10,8 @@ Qué mide (390, 375 y 320 en español, 375 y 440×956 en inglés, 390 de noche; 
   - «Siguiente paso» dice el monto del siguiente escalón de mi modelo (semana = lo básico × 12 ÷ 52, 1, 2 y 3 meses; hacia arriba): con EST,
     ₡400,000; y abre una hoja con la frase larga sav_goal, con lo que falta y el mes de mi modelo (EST: faltan ₡250,000, ₡20,000 al mes,
     13 meses → noviembre de 2027);
-  - «Entradas y salidas» dice cuántas hay (EST: 1; con el ejemplo, las del estado que guardó la app) y abre la hoja fl_h.
+  - «Entradas y salidas» dice cuántas hay (EST: 1; con el ejemplo, las del estado que guardó la app) y abre la hoja fl_h;
+  - sin ahorro y sin nada anotado, «Entradas y salidas» no sale (Revisión 3; ya se cumple en la v7.63, que tampoco muestra su botón).
 Control: la tarjeta del ahorro, la barra y los dos botones se encuentran; el modelo da ₡400,000 y 13 meses con EST (assert al cargar).
 Con la v7.63 falla: no hay cajitas (Entradas y salidas es un botón ancho sin número; el escalón está en una línea «runway» sin botón).
 
@@ -106,6 +107,14 @@ async def caso(nueva):
         est = EST(lang=lang, theme=tema)
         ctx, pg, errs = await nueva(W=W, H=H, est=est)
         await medir(pg, R, k, est, lang, W)
+        R[f'errores_{k}'] = errs; await ctx.close()
+    # Revisión 3: sin ahorro y sin nada anotado no sale «Entradas y salidas» (como hoy el botón); con lo de EST, sí (arriba)
+    for lang in ('es', 'en'):
+        k = f'390_{lang}_sin_ahorro'
+        ctx, pg, errs = await nueva(W=390, H=844, est=EST(lang=lang, fund={'balance': 0, 'monthly': 20000, 'log': []}))
+        await a_pestana(pg, 'savings')
+        R[f'ok_control_{k}_tarjeta'] = bool(await pg.evaluate(js("return busca(view(),arg,'igual').length"), await t(pg, 'eb_fund')))
+        R[f'ok_{k}_sin_entradas_y_salidas'] = not await pg.evaluate(js("return busca(view(),arg,'empieza').some(e=>vis(botonDe(e)||e))"), await t(pg, 'fl_open'))
         R[f'errores_{k}'] = errs; await ctx.close()
     for lang in ('es', 'en'):
         k = f'390_{lang}_ejemplo_base'
