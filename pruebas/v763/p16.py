@@ -11,11 +11,13 @@ un número, sin imágenes ni campos, que no se desliza de lado. info_*_encontrad
 Qué exige de cada cajita encontrada:
   - es un <button> (o [role=button]) entero, o tiene uno que la cubre (95 % o más); adentro no hay otro botón ni enlace, ni un texto «Ver …»;
   - una sola «›», arriba (termina antes de que empiece el número) y a la derecha de todo su texto;
+    (v7.64, 6m.2 c: en las hojas las cajitas son datos celestes; ahí se pide «puerta entera con su › o dato sin botón ni ›», nunca a medias);
   - el número debajo del rótulo, de 0 a 14 px entre el final del rótulo y la caja del número (el límite de o-gap.py; «lo de siempre son 12»);
   - 44 px de alto o más, y su texto entero dentro de la cajita; el grupo no se sale de su caja ni de la pantalla;
   - a 390 y 360, de a dos por fila (la segunda a la derecha de la primera, en la misma altura); a 359 y 320, en columna (mismo borde izquierdo,
     una debajo de la otra);
-  - en una pestaña, el fondo es el de var(--card); en una hoja, el de var(--accent-soft); de día y de noche.
+  - en una pestaña, el fondo es el de var(--card); en una hoja, el de var(--accent-soft); de día y de noche. Dentro de una tarjeta (v7.64, 6m.2 b: las dos cajitas del ahorro):
+    el del fondo de la página (papel) con el borde de var(--hair).
 Control: se encuentran los mismos grupos (en las mismas pantallas) en todos los anchos y temas; si a un ancho no se encuentra uno, eso
 también falla (una cajita que se rompe a 360 no se puede saltar). Se encuentra al menos un grupo de cajitas (ok_hay_cajitas). En la v7.62 no hay ninguna: el caso falla por eso, que es lo que busca.
 La v7.63 tiene que poner la pieza en algún lugar para que esto pase; si la coordinación decide que la pieza no se ve hasta la v7.64, este
@@ -65,20 +67,31 @@ async def caso(nueva):
     for W, tema in ((390, 'light'), (390, 'dark'), (360, 'light'), (359, 'light'), (320, 'light')):
         k0 = f'{W}_{tema}'
         ctx, pg, errs = await nueva(W=W, H=844, est=EST(theme=tema), tema=tema)
-        card, soft = await color_token(pg, '--card'), await color_token(pg, '--accent-soft')
+        card, soft, hair = await color_token(pg, '--card'), await color_token(pg, '--accent-soft'), await color_token(pg, '--hair')
+        papel = await pg.evaluate("()=>getComputedStyle(document.body).backgroundColor")   # el papel = el fondo de la página, no un token (si el token cambia, la prueba no lo sigue a ciegas)
         G = await buscar(pg)
         total += len(G)
         R[f'info_{k0}_encontradas'] = [[d, [it['texto'] for it in g['items']]] for d, g in G]
         for j, (donde, g) in enumerate(G):
             k = f'{k0}_{donde}_{j}'
             its = g['items']
-            R[f'info_{k}'] = [{x: it[x] for x in ('texto', 'rect', 'gap', 'flecha', 'fondo')} for it in its]
-            R[f'ok_{k}_boton_entero_sin_enlace'] = all(it['es_boton'] and it['botones_dentro'] == 0 and not it['enlace'] for it in its)
-            R[f'ok_{k}_una_flechita_arriba_a_la_derecha'] = all(it['flechas'] == 1 and it['flecha_arriba'] and it['flecha_a_la_derecha'] for it in its)
+            R[f'info_{k}'] = [{x: it[x] for x in ('texto', 'rect', 'gap', 'flecha', 'flechas', 'flecha_arriba', 'flecha_a_la_derecha', 'fondo')} for it in its]
+            if g['donde'] == 'hoja':
+                # v7.64 (6m.2 c): en las hojas las cajitas (historial de una deuda, «Entradas y salidas», ¿Y si…?) son celestes y muestran un dato: no hay otra pantalla detrás. Una cajita así
+                # no puede ser a medias: o es una puerta entera (botón con su «›» arriba a la derecha) o es un dato (ni botón ni «›»); nunca un botón sin flecha ni una flecha sin botón. Sin enlace «Ver …» ni botones adentro
+                R[f'ok_{k}_puerta_entera_o_dato_sin_flecha'] = all(it['botones_dentro'] == 0 and not it['enlace'] and (
+                    (it['es_boton'] and it['flechas'] == 1 and it['flecha_arriba'] and it['flecha_a_la_derecha']) or (not it['es_boton'] and it['flechas'] == 0)) for it in its)
+            else:
+                R[f'ok_{k}_boton_entero_sin_enlace'] = all(it['es_boton'] and it['botones_dentro'] == 0 and not it['enlace'] for it in its)
+                R[f'ok_{k}_una_flechita_arriba_a_la_derecha'] = all(it['flechas'] == 1 and it['flecha_arriba'] and it['flecha_a_la_derecha'] for it in its)
             R[f'ok_{k}_numero_debajo_del_rotulo_a_12'] = all(it['gap'] is not None and 0 <= it['gap'] <= 14 for it in its)
             R[f'ok_{k}_el_grupo_cabe'] = g['cabe']
             R[f'ok_{k}_44_de_alto_y_texto_dentro'] = all(it['rect'][3] - it['rect'][1] >= 44 and it['texto_dentro'] for it in its)
             R[f'ok_{k}_{"de_a_dos" if W >= 360 else "en_columna"}'] = en_pares(its) if W >= 360 else en_columna(its)
+            # v7.64 (6m.2 b; 8e 10 A): las cajitas que van DENTRO de una tarjeta (las dos del ahorro) no son blancas: van en color papel (el del fondo de la página) con borde --hair
+            if g['en_tarjeta']:
+                R[f'ok_{k}_fondo_papel_con_borde_hair'] = all(mismo_color(it['fondo'], papel) and mismo_color(it['borde'], hair) for it in its)
+                continue
             quiero = soft if g['donde'] == 'hoja' else card
             R[f'ok_{k}_fondo_{"celeste" if g["donde"] == "hoja" else "de_tarjeta"}'] = all(mismo_color(it['fondo'], quiero) for it in its)
         cuantos[k0] = [d for d, _ in G]
