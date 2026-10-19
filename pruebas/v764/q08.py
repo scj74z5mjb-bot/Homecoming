@@ -48,8 +48,11 @@ async def caso(nueva):
                     if var == 'ejemplos':
                         R[f'ok_control_{k}_sale_la_tarjeta_del_nombre'] = await pg.evaluate(js("return busca(view(),arg,'igual').length>0"), await t(pg, 'ob_name_q'))
                     todo = d['ok_eb'] and d['ok_monto'] and d['ok_boton'] and d['scrollY'] == 0
-                    if W == 320:
+                    if W == 320 and var != 'ejemplos':
                         R[f'ok_{k}_pago_y_ya_pague_sin_bajar'] = todo
+                    elif W == 320:
+                        # 6m.1 c: con la tarjeta del nombre (datos de ejemplo) se baja (Wilmer, «Bajar un poco», 19 oct, 16:11:52Z)
+                        R[f'info_{k}_con_la_tarjeta_del_nombre_se_baja'] = todo
                     else:
                         R[f'info_{k}_sin_bajar'] = todo
                     R[f'errores_{k}'] = errs; await ctx.close()
