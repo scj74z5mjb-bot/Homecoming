@@ -1039,7 +1039,7 @@ es:{
   wi_job_r:"Sin ingreso, tu ahorro de emergencia cubre lo básico y tus pagos por <strong>{months}</strong>. Mientras tanto pagás solo eso, sin nada de más, y nada de lo que trajiste a casa se pierde. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones.",
   wi_job_zero:"Sin ingreso y sin ahorro, cada mes necesitaría otro apoyo. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones. Y el primer mes de ahorro es la prioridad cuando vuelva el ingreso.",
   less_month:"menos de un mes", n_months:"{n} meses", one_month:"1 mes",
-  sh_fund_add:"Agregué a mi ahorro", sh_fund_use:"Usé mi ahorro", sh_fund_use_sub:"Para eso está. No es un retroceso.",
+  sh_fund_add:"Agregué a mi ahorro", sh_fund_add_sub:"Cualquier monto cuenta.", sh_fund_use:"Usé mi ahorro", sh_fund_use_sub:"Para eso está. No es un retroceso.",
   f_amount:"Monto", fund_toast_add:"Ahorro actualizado: {fund}.", fund_toast_use:"Anotado. Te quedan {fund}.",
   sh_yearly_h:"Gasto del año", f_month:"Mes en que se paga", month_names:"enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre",
   sh_settings_h:"Ajustes", aria_theme:"Tema: {state}", aria_settings:"Ajustes", /* v7.51 · R6-01 · botones del encabezado en el idioma de la app; el del tema dice cuál está puesto */ set_lang:"Idioma", set_theme:"Tema", th_auto:"Auto", th_light:"Claro", th_dark:"Oscuro",
@@ -1447,7 +1447,7 @@ en:{
   wi_job_r:"With no income, your emergency savings cover essentials and your payments for <strong>{months}</strong>. Meanwhile you pay only that, nothing on top, and nothing you brought home is lost. Talk to your bank before missing a payment: there are almost always more options.",
   wi_job_zero:"With no income and no savings, every month would need other support. Talk to your bank before missing a payment: there are almost always more options. And one month of savings is the first priority when income returns.",
   less_month:"less than a month", n_months:"{n} months", one_month:"1 month",
-  sh_fund_add:"I added to my savings", sh_fund_use:"I used my savings", sh_fund_use_sub:"That is what it is for. It is not a step back.",
+  sh_fund_add:"I added to my savings", sh_fund_add_sub:"Any amount counts.", sh_fund_use:"I used my savings", sh_fund_use_sub:"That is what it is for. It is not a step back.",
   f_amount:"Amount", fund_toast_add:"Savings updated: {fund}.", fund_toast_use:"Saved. You have {fund} left.",
   sh_yearly_h:"Yearly cost", f_month:"Month it is paid", month_names:"January,February,March,April,May,June,July,August,September,October,November,December",
   sh_settings_h:"Settings", aria_theme:"Theme: {state}", aria_settings:"Settings", set_lang:"Language", set_theme:"Theme", th_auto:"Auto", th_light:"Light", th_dark:"Dark",
@@ -3096,7 +3096,7 @@ function shWhatIf(k='extra'){const tg=targetDebt(),nx0=moreNobody();if(nx0&&k===
     $('wRes').innerHTML=out;};
   const inp=$('wAmt');if(inp)inp.addEventListener('input',run);run();}
 
-function shFund(k){openSheet(`<h3>${k==='add'?t('sh_fund_add'):t('sh_fund_use')}</h3>${k==='use'?`<p class="hint">${t('sh_fund_use_sub')}</p>`:''}${field('fAmt',t('f_amount'),'','data-amt')}<p class="onb-err" id="fErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="fund-save" data-k="${k}">${t('save')}</button></div>`);}
+function shFund(k){openSheet(`<h3>${k==='add'?t('sh_fund_add'):t('sh_fund_use')}</h3><p class="hint">${t(k==='use'?'sh_fund_use_sub':'sh_fund_add_sub') /* v7.65 · spec 6n.5 i (W3 «a») · «Agregué» también lleva bajada */}</p>${field('fAmt',t('f_amount'),'','data-amt')}<p class="onb-err" id="fErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="fund-save" data-k="${k}">${t('save')}</button></div>`);}
 /* v7.29 · gasto del año como las deudas (6e8 B): cuándo se paga, sus datos con «Cambiar», la línea honesta y «Ya lo pagué» */
 function shYearlyView(id){const y=S.yearly.find(x=>x.id===id);if(!y)return;const done=yrDone(y),left=yrMonthsLeft(y),mn=monthName(y.month-1),per=y.once&&y.paid?0:Math.round(y.amount/12),start=Math.ceil(y.amount/(left+1));
   const st=done?(y.once?t('yv_paid_once',{date:fmtLong(y.paid)}):t('yv_paid_year',{date:fmtLong(y.paid),month:monthName(y.month%12)})):left===0?t('yv_due_now'):t('yv_due',{month:mn,n:left});
