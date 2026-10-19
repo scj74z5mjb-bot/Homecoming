@@ -703,7 +703,8 @@ async def p14(nueva, mo):
 async def p15(nueva, mo):
     """6l U7 W8: ««Más abajo» no tapa el título de la tarjeta de Hoy («Todo lo de este mes está pagado»), como ya no tapa los avisos de error. Lo demás del texto
     de la tarjeta se puede tapar (6l S, D2)». A 320 px, en español y en inglés (el título en inglés es otro), en una pantalla baja (la píldora cae sobre el título),
-    durante toda la vida de la píldora (6,5 s): el rectángulo de la píldora no se cruza con el del título. Con la base se cruza en las dos lenguas (alto 470 y 480)."""
+    durante toda la vida de la píldora (6,5 s): el rectángulo de la píldora no se cruza con el del título. Con la base se cruza en las dos lenguas (alto 470 y 480).
+    Desde la v7.64 (6m.1 m, «Que se vaya», 19 oct) la píldora no sale en Hoy: esta parte pasa sin medir nada, y lo que distingue es el control de abajo."""
     R = {}
     for lang in ('es', 'en'):
         for H in (470, 480):
@@ -729,22 +730,36 @@ async def p15(nueva, mo):
             R[f'errores_{k}'] = errs; await ctx.close()
     # crítica: control contra «arreglar» escondiendo la píldora para siempre. En pantallas donde el título queda lejos de ella (alto 640 y 844, 320 de ancho) la píldora sigue saliendo:
     # en la base se ve en las 20 muestras, debajo del título (arriba) o sobre él sin tocarlo (abajo). Con «al menos 5» se deja espacio a quien la retrase un poco.
-    # v7.64 (6m.1 b y 6m.2 a): las cuatro cajitas de Hoy son botones y a 320 px van en columna; con el alto de 680 hacia arriba llenan la zona baja de la pantalla y la píldora (que nunca sale encima de lo que se toca, cueCheck) no tiene dónde ponerse en este estado. Con la v7.63 salía a 844; con la v7.64 el control se hace con 600 y 640, donde sigue saliendo
-    for H in (600, 640):
-        ctx, pg, errs = await abrir(nueva, 'es', W=320, H=H, reloj=RELOJ3)
+    # v7.64, 6m.1 m («Que se vaya», Wilmer, 19 oct, 21:31:00Z): en Hoy la píldora ya no sale nunca, así que lo de arriba pasa sin píldora. El control cambia:
+    # (1) en Hoy, a 320×600, 320×640 (donde la v7.64 antes de 6m.1 m todavía la mostraba), 390×844 y 440×956, no sale; (2) la píldora sigue viva en Deudas
+    # (390×664, el mismo estado más dos deudas para que la página siga abajo), para que «no sale» no sea «se rompió en todas partes».
+    for W, H in ((320, 600), (320, 640), (390, 844), (440, 956)):
+        ctx, pg, errs = await abrir(nueva, 'es', W=W, H=H, reloj=RELOJ3)
         await estado_en(pg, [deuda('d1', 'Visa', 'card', 900000, 50000, 15, apr=30)], 'es', payments=[pago('p1', 'd1', '2026-10-01', 50000)], salary=900000, payday=24, budget=50000)
-        await ir(pg, 'today'); vistas = cruces = 0
+        await ir(pg, 'today'); vistas = 0
         for i in range(20):
-            r = await pg.evaluate("""()=>{const c=document.getElementById('moreCue'),t=document.querySelector('#view .focus-card .focus-title');if(!c||!t)return null;
-              const a=c.getBoundingClientRect(),b=t.getBoundingClientRect(),cs=getComputedStyle(c);
-              const ve=!c.hidden&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>=0.05&&a.width>0&&a.height>0&&a.bottom>0&&a.top<innerHeight;
-              return [ve,ve&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top]}""")
-            if r: vistas += 1 if r[0] else 0; cruces += 1 if r[1] else 0
+            if await pg.evaluate(VE15):
+                vistas += 1
             await pg.wait_for_timeout(110)
-        R[f'info_es{H}_control_vistas'] = vistas
-        R[f'ok_control_es{H}_la_pildora_sigue_saliendo_y_no_cruza'] = vistas >= 5 and cruces == 0
-        R[f'errores_es{H}_control'] = errs; await ctx.close()
+        R[f'info_es{W}x{H}_hoy_vistas'] = vistas
+        R[f'ok_control_es{W}x{H}_en_hoy_la_pildora_no_sale'] = vistas == 0
+        R[f'errores_es{W}x{H}_control'] = errs; await ctx.close()
+    ctx, pg, errs = await abrir(nueva, 'es', W=390, H=664, reloj=RELOJ3)
+    await estado_en(pg, [deuda('d1', 'Visa', 'card', 900000, 50000, 15, apr=30), deuda('d2', 'Préstamo', 'loan', 1500000, 60000, 20, apr=20),
+                         deuda('d3', 'Tarjeta BAC', 'card', 300000, 15000, 5, apr=36)], 'es', salary=900000, payday=24, budget=125000)
+    await ir(pg, 'debts'); vistas = 0
+    for i in range(20):
+        if await pg.evaluate(VE15):
+            vistas += 1
+        await pg.wait_for_timeout(110)
+    R['info_control_deudas_vistas'] = vistas
+    R['ok_control_en_deudas_la_pildora_sigue_saliendo'] = vistas >= 5
+    R['errores_control_deudas'] = errs; await ctx.close()
     return R
+
+
+VE15 = """()=>{const c=document.getElementById('moreCue');if(!c)return false;const a=c.getBoundingClientRect(),cs=getComputedStyle(c);
+  return !c.hidden&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>=0.05&&a.width>0&&a.height>0&&a.bottom>0&&a.top<innerHeight}"""
 
 
 # ------------------------------------------------------------------ p16 · cierre de v7.57 (1): «de las que anotaste»

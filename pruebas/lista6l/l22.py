@@ -1,5 +1,5 @@
-"""l22 · CONTROL de D2 (spec 6l S y 6l G): «Antes de eso, bajar la esconde y subir la trae, como hoy.» y «"Más abajo" se queda como está».
-Deudas a 390×664 y Hoy recién salida de la bienvenida a 390×844: la píldora sale; en Deudas, antes de los 6 s (reloj de la página), bajar la
+"""l22 · CONTROL de D2 (spec 6l S y 6l G): «Antes de eso, bajar la esconde y subir la trae, como hoy.» y «"Más abajo" se queda como está» (en Hoy ya no: 6m.1 m, v7.64).
+Deudas a 390×664: la píldora sale (y en Hoy recién salida de la bienvenida a 390×844 ya no sale: 6m.1 m, v7.64); en Deudas, antes de los 6 s (reloj de la página), bajar la
 página la esconde y volver arriba la trae. Que todo pase antes de los 6 s no es una clave: es la condición para que la medida valga
 (crítica: con «ok_antes_de_6_5s» una máquina lenta hacía fallar el control). Si no se alcanza, se repite (hasta 3 veces) y si no, sale
 «inconcluso». Pasa con v7.55 y tiene que seguir pasando."""
@@ -41,7 +41,8 @@ async def intento(nueva):
     try:
         await bienvenida(pg, '2500000', '150000', '600000')
         await ir(pg, 'today')
-        R['ok_hoy_nuevo_sale'] = await esperar_pildora(pg) is not None
+        # v7.64, 6m.1 m («Que se vaya», Wilmer, 19 oct, 21:31:00Z): en Hoy la píldora ya no sale; antes se pedía que saliera
+        R['ok_hoy_nuevo_no_sale'] = await esperar_pildora(pg) is None
         R['errores_hoy'] = errs
     finally:
         await ctx.close()

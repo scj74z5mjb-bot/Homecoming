@@ -20,6 +20,8 @@ el texto de la tarjeta está en la parte de la pantalla que no tapan las pestañ
     «Ya pagué» (regla 2, Construido en la v7.62) y queda debajo de las pestañas (borde de arriba de la tarjeta ≈ 592 px contra pestañas en 488): la píldora solo
     sale con la página arriba del todo, y entonces la tarjeta no se ve, así que no hay nada que cruzar. Se anota «no cuenta» para ese tamaño; si una versión
     la sube y entra en pantalla, ahí sí cuenta y se exige.
+Desde la v7.64 (6m.1 m, «Que se vaya», Wilmer, 19 oct) la píldora no sale en Hoy: la fila 13 pide eso y que la tarjeta esté a la vista; 1A se cumple porque
+  no hay píldora. Este cambio de la fila 13 lo hizo el mismo autor del cambio del código (ya no es «solo desde el spec» para esa parte).
 Fila 14 (2A): #restoreFile tiene accept="application/json,.json,application/octet-stream,text/plain" exacto. Controles en la misma corrida (Chromium no filtra
 por accept al poner el archivo, así que estos pasan también con el selector viejo): un respaldo bueno con nombre sin extensión y tipo application/octet-stream
 y otro .txt con text/plain se restauran; un .txt que no es respaldo se rechaza con restore_bad y no cambia ningún dato (ni se pide confirmar).
@@ -121,10 +123,12 @@ async def c13(nueva):
                     r = await medir13(nueva, W, H, clave, lang, tema)
                     combos.append(r)
                     k = f'{W}_{clave}_{lang}_{tema}'
+                    # v7.64, 6m.1 m («Que se vaya», Wilmer, 19 oct, 21:31:00Z): en Hoy la píldora no sale nunca, así que 1A se cumple porque no hay píldora.
+                    # Se pide que no salga, y como control que la tarjeta sí esté a la vista (si no, no se mide nada) donde antes contaba. Que la píldora sigue
+                    # viva fuera de Hoy lo controla v764/q28.py (Deudas). Antes de 6m.1 m se pedía aquí que saliera (DEBEN_CONTAR) o que no hubiera hueco.
+                    R[f'ok_13_{k}_no_sale_en_hoy'] = r['con_pildora'] == 0
                     if (W, clave) in DEBEN_CONTAR:
-                        R[f'ok_control_13_{k}_pildora_y_tarjeta_a_la_vista'] = r['cuenta']
-                    if W in NO_CRUZA_SIEMPRE and r['tarjeta_a_la_vista'] and not r['con_pildora']:
-                        R[f'ok_13_{k}_sin_pildora_porque_no_hay_hueco'] = not r['hueco']
+                        R[f'ok_control_13_{k}_tarjeta_a_la_vista'] = r['tarjeta_a_la_vista']
                     if r['cuenta'] or W in NO_CRUZA_SIEMPRE:
                         R[f'ok_13_{k}_pildora_no_cruza_el_texto'] = not r['cruza']
                     else:
@@ -134,7 +138,7 @@ async def c13(nueva):
     R['info_13_cruces'] = [{k: c[k] for k in ('tam', 'tarjeta', 'lang', 'tema', 'cruces_con_el_texto')} for c in combos if c['cruza']]
     R['info_13_solo_cuadro'] = [{k: c[k] for k in ('tam', 'tarjeta', 'lang', 'tema', 'cruces_solo_con_el_cuadro')} for c in combos if c['cruces_solo_con_el_cuadro'] and not c['cruza']]
     R['info_13_no_cuentan'] = [f"{c['tam']} {c['tarjeta']} {c['lang']} {c['tema']}" for c in combos if not c['cuenta']]
-    R['ok_control_13_hay_combinaciones_que_cuentan'] = any(c['cuenta'] for c in combos)
+    R['ok_control_13_la_tarjeta_se_ve_en_alguna'] = any(c['tarjeta_a_la_vista'] for c in combos)
     return R
 
 

@@ -235,7 +235,8 @@ async def main():
 
     # 6) «Más abajo»: sale si la pantalla sigue con botones fuera de la vista; nunca encima de un botón; se va al bajar y vuelve arriba
     if not SOLO or SOLO=='abajo':
-      malos=[]; vistos={}; sin_hueco_malos=[]; con_hueco=0
+      malos=[]; vistos={}; sin_hueco_malos=[]; con_hueco=0; toque_probado=[]
+      es_hoy=lambda n: n.endswith('hoy_nuevo') or n.endswith('_today')
       for W,H in TAMANOS:
         for tema in ('light','dark'):
           ctx,pg,errs=await nueva(W,H,tema)
@@ -248,13 +249,14 @@ async def main():
               await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(1400); pant.append((f'{demo}_{tb}',await pg.evaluate(CUE)))
           for nom,m in pant:
             vistos[f'{W}_{tema}_{nom}']=m['shown']
-            if m['below']>0 and m['rest']>=24 and m['hueco']: con_hueco+=1
-            if not m['shown'] and m['below']>0 and m['rest']>=24 and m['hueco']: sin_hueco_malos.append((W,tema,nom,m['below'],m['rest']))
+            if m['below']>0 and m['rest']>=24 and m['hueco'] and not es_hoy(nom): con_hueco+=1  # el hueco de Hoy no cuenta (6m.1 m)
+            if not m['shown'] and m['below']>0 and m['rest']>=24 and m['hueco'] and not es_hoy(nom): sin_hueco_malos.append((W,tema,nom,m['below'],m['rest']))  # 6m.1 m: en Hoy no sale aunque haya hueco
             if m['tapa'] or not m['inView'] or (m['shown'] and (m['below']==0 or m['rest']<24)) or (m['shown'] and m['text']!='Más abajo'): malos.append((W,tema,nom,m))
-          # en Hoy: se va al bajar, vuelve arriba, y tocarla baja
-          await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(1400)
+          # en Deudas (desde la v7.64, 6m.1 m, en Hoy no sale): se va al bajar, vuelve arriba, y tocarla baja
+          await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={debts:1,money:1,progress:1};save();tab='debts';render()"); await pg.wait_for_timeout(1400)
           antes=await pg.evaluate(CUE)
           if antes['shown']:
+            toque_probado.append(W)
             await pg.click('#moreCue'); await pg.wait_for_timeout(900)
             baja=await pg.evaluate("[scrollY>50,document.getElementById('moreCue').hidden]")
             await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(1400)
@@ -278,7 +280,10 @@ async def main():
       # v7.64 (6m.1 f): las cuatro cajitas de Hoy son botones y a 390 y a 430 no dejan hueco libre debajo de «Ya pagué» (la regla aprobada el 16 oct sigue igual: la píldora no sale
       # donde no hay hueco). Por eso Hoy a 390 y a 430 (hoy_nuevo y base_today) dejan de pedirse aquí; esa ausencia la cuida igual abajo_sin_hueco_si_no_sale (si hubiera hueco y no saliera, falla).
       # En su lugar se pide Hoy a 320 × 568, donde las cajitas van en columna, la pantalla sigue mucho más abajo y la píldora sí tiene que salir.
-      R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('320_light_hoy_nuevo','320_light_base_today','320_light_tus_horas','320_light_base_debts'))
+      # v7.64, 6m.1 m («Que se vaya», Wilmer, 19 oct, 21:31:00Z): en Hoy la píldora no sale nunca. Hoy deja de pedirse aquí y se pide que no salga (abajo_no_sale_en_hoy).
+      R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('320_light_tus_horas','320_light_base_debts'))
+      R['abajo_no_sale_en_hoy']=not [k for k,v in vistos.items() if v and es_hoy(k)]
+      R['abajo_control_toque_probado_a_320']=320 in toque_probado
       R['abajo_sin_hueco_si_no_sale']=not sin_hueco_malos
       R['abajo_control_hay_hueco_en_alguna']=con_hueco>0   # si nunca hay hueco, sin_hueco_si_no_sale no mide nada
       if sin_hueco_malos: R['abajo_sin_hueco_detalle']=sin_hueco_malos
