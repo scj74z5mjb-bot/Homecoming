@@ -6,8 +6,12 @@ import asyncio,json,base64,io
 from PIL import Image
 from playwright.async_api import async_playwright
 
-ALINEA="""()=>{const row=document.querySelector('#hoursCard .runway');const r=e=>{const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];return rs[rs.length-1].bottom};
- return {reels:document.querySelectorAll('#view .reel').length,fila:+(r(row.querySelector('strong'))-r(row.querySelector('span'))).toFixed(1)};}"""
+# v7.64 · spec 6m.1 g (P18): la tarjeta de horas y su «.runway» se fueron; las horas están en la cajita #hoursCard (6m.1 f 1), con el carrete.
+# La fila a alinear ahora es el número (el span del carrete) contra su « h»: los dos en la misma línea del texto, y ningún carrete suelto en la pantalla.
+ALINEA="""()=>{const num=document.querySelector('#hoursCard .num'),n=num&&num.querySelector('[data-roll]');if(!n)return {reels:-1,fila:null};
+ const r=e=>{const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];return rs[rs.length-1].bottom};
+ const h=[...num.childNodes].find(x=>x.nodeType===3&&/h/.test(x.textContent)),g=document.createRange();g.selectNodeContents(h);const hb=[...g.getClientRects()].pop().bottom;
+ return {reels:document.querySelectorAll('#view .reel').length,fila:+(r(n)-hb).toFixed(1)};}"""
 
 async def main():
   R={}
@@ -46,8 +50,11 @@ async def main():
     R['orden']=orden
     def pos(x): return next((i for i,v in enumerate(orden) if x in v),-1)
     # v7.52 · Hoy A (spec 6l A, F4): el pago grande, la puerta de «plata extra», las dos tarjetas chicas; la lista del mes vive en su hoja y «Tus próximos pasos» solo sale cuando falta algo
-    R['cards_order']=0<=pos('focus-card')<pos('extraCard')<pos('hoursCard')<pos('untilCard') and pos('payList')==-1 and pos('stepsCard')==-1
-    R['month_list_in_sheet']=await pg.evaluate("(()=>{const n=monthPayments().length;const b=document.querySelector('#view [data-action=month]');if(!b||!b.textContent.includes('Ver los '+n+' pagos del mes'))return false;shMonth();const ok=sheetOpen()&&document.querySelectorAll('#payList .row-btn').length===n&&!!document.querySelector('#sheetBody [data-action=reminders]');closeSheet(true);return ok})()")
+    # v7.64 · spec 6m.1 a y f: pago, fila de plata extra, las cuatro cajitas juntas en #hoyCajitas (horas, hasta tu día de pago, ahorro, camino, en ese orden); las tarjetas de horas y de «Hasta tu día de pago» ya no son hijas de la vista (6m.1 g)
+    cajs=await pg.evaluate("[...document.querySelectorAll('#hoyCajitas > .cajita')].map(e=>e.id)")
+    R['cajitas_order']=cajs
+    R['cards_order']=0<=pos('focus-card')<pos('extraCard')<pos('hoyCajitas') and pos('payList')==-1 and pos('stepsCard')==-1 and pos('hoursCard')==-1 and pos('untilCard')==-1 and cajs==['hoursCard','untilCard','fundMini','wayMini']
+    R['month_list_in_sheet']=await pg.evaluate("(()=>{const n=monthPayments().length;const b=document.querySelector('#view [data-action=month]');if(!b||!b.textContent.includes('Ver los '+n+' pagos del mes'))return false;shMonth();const ok=sheetOpen()&&document.querySelectorAll('#payList .mp-row').length===n&&document.querySelectorAll('#payList .mp-row .mp-open').length===n&&!!document.querySelector('#sheetBody #mpPay')&&!!document.querySelector('#sheetBody [data-action=reminders]');closeSheet(true);return ok})()")
     # ronda 1 del adversario (F4): después de «Ya pagué» con dos pendientes, Hoy sigue mostrando el pago que sigue, su «Ya pagué» y la puerta a la lista
     await pg.evaluate("loadDemo('cards');S.name='Wilmer';S.nameAsked=true;save();tab='today';render()"); await pg.wait_for_timeout(300)
     pend0=await pg.evaluate("monthPayments().filter(x=>!x.paid).map(x=>[x.d.name,Math.round(x.amount)])")
@@ -70,26 +77,28 @@ async def main():
     # carrete alineado con la «h», claro y oscuro
     for t in ('light','dark'):
       ctx,pg,errs=await nueva(color_scheme=t)
-      await pg.evaluate("S=sample();S.onboarded=true;save();tab='today';render()"); await pg.wait_for_timeout(2800)
+      await pg.evaluate("S=sample();S.onboarded=true;save();tab='today';render()"); await pg.wait_for_timeout(250)
+      R[f'reel_rolling_{t}']=await pg.evaluate("document.querySelectorAll('#hoursCard .reel').length")>0   # v7.64 · la prueba ve el carrete mientras rueda (si no, «sin carretes» al final no probaría nada)
+      await pg.wait_for_timeout(2550)
       d=await pg.evaluate(ALINEA); R[f'reel_{t}']=d
-      R[f'reel_aligned_{t}']=d['reels']==0 and abs(d['fila'])<=0.5  # v7.24: el carrete vuelve a texto y la fila se alinea por la línea del texto
+      R[f'reel_aligned_{t}']=d['reels']==0 and d['fila'] is not None and abs(d['fila'])<=0.5  # v7.24: el carrete vuelve a texto y la fila se alinea por la línea del texto
       R[f'errors_{t}']=errs; await ctx.close()
     # v7.24 · gastos básicos: hoja propia, no Ajustes completo
     ctx,pg,errs=await nueva()
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.essentials=0;save();tab='today';render()"); await pg.wait_for_timeout(400)
-    await pg.click('#untilCard [data-action=ess]'); await pg.wait_for_timeout(400)
+    await pg.click('#untilCard[data-action=ess]'); await pg.wait_for_timeout(400)   # v7.64 · la cajita es el botón (6m.2 a)
     R['ess_sheet_short']=await pg.evaluate("!!document.getElementById('eEss')&&!document.getElementById('sSal')&&document.querySelector('#sheet h3').textContent==='Lo básico'")
     await pg.fill('#eEss','350000'); await pg.press('#eEss','Enter'); await pg.wait_for_timeout(400)
     R['ess_saved']=await pg.evaluate("S.essentials")==350000 and not await pg.evaluate("document.getElementById('sheet').classList.contains('open')")
     await pg.evaluate("S.essentials=0;save();render()"); await pg.wait_for_timeout(200)
     R['ess_step_uses_sheet']=await pg.evaluate("!!document.querySelector('#stepsCard [data-action=ess]')&&!document.querySelector('#stepsCard [data-action=settings]')")
-    R['steps_after_cards_one_step']=await pg.evaluate("(()=>{const ids=[...document.getElementById('view').children].map(e=>e.id);return ids.indexOf('untilCard')<ids.indexOf('stepsCard')&&document.querySelectorAll('#stepsCard .step').length===1})()")  # v7.52 · Hoy A: un paso, después de las tarjetas chicas
+    R['steps_after_cards_one_step']=await pg.evaluate("(()=>{const ids=[...document.getElementById('view').children].map(e=>e.id);return ids.indexOf('hoyCajitas')<ids.indexOf('stepsCard')&&document.querySelectorAll('#stepsCard .step').length===1})()")  # v7.52 · Hoy A: un paso, después de las tarjetas chicas
     # sin lo básico, «Hasta que te paguen» dice lo mismo que Tu plata («Anotá lo básico para ver cuánto te queda.») y su puerta abre la hoja de lo básico
-    hoy_ess=await pg.evaluate("document.querySelector('#untilCard .dato').textContent")
+    hoy_ess=await pg.evaluate("document.querySelector('#untilCard .sub').textContent")
     await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(200)
     plata_ess=await pg.evaluate("document.querySelector('#moneyCard .body').textContent")
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
-    await pg.click('#untilCard .door'); await pg.wait_for_timeout(400)
+    await pg.click('#untilCard'); await pg.wait_for_timeout(400)
     R['until_no_ess_same_as_tu_plata']={'hoy':hoy_ess,'plata':plata_ess}
     R['until_no_ess_ok']=hoy_ess==plata_ess=='Anotá lo básico para ver cuánto te queda.' and await pg.evaluate("!!document.getElementById('eEss')")
     R['errors_ess']=errs; await ctx.close()
