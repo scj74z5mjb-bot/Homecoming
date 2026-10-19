@@ -51,8 +51,11 @@ async def caso(nueva):
                     if W == 320 and var != 'ejemplos':
                         R[f'ok_{k}_pago_y_ya_pague_sin_bajar'] = todo
                     elif W == 320:
-                        # 6m.1 c: con la tarjeta del nombre (datos de ejemplo) se baja (Wilmer, «Bajar un poco», 19 oct, 16:11:52Z)
-                        R[f'info_{k}_con_la_tarjeta_del_nombre_se_baja'] = todo
+                        # 6m.1 c: con la tarjeta del nombre (datos de ejemplo) se baja (Wilmer, «Bajar un poco», 19 oct, 16:11:52Z).
+                        # Tope: «Ya pagué» termina a una pantalla útil o menos debajo del límite de las pestañas (con la v7.64 sobran unos 200 px)
+                        util = d['limite'] - 47
+                        R[f'info_{k}_con_la_tarjeta_del_nombre_cabe_sin_bajar'] = todo
+                        R[f'ok_{k}_con_la_tarjeta_del_nombre_ya_pague_a_una_pantalla'] = bool(d.get('boton')) and d['boton'][3] <= d['limite'] + util
                     else:
                         R[f'info_{k}_sin_bajar'] = todo
                     R[f'errores_{k}'] = errs; await ctx.close()
