@@ -71,6 +71,16 @@ async def hoja_pago(pg):
       const c=s.querySelector('[data-action=pay-confirm]');return {monto:i?i.value:null,id:c?c.dataset.id:null}}""")
 
 
+async def tocar_en(pg, sel, espera=500):
+    """Un toque de verdad en el centro de lo marcado: lo recibe lo que esté encima en ese punto, como en el teléfono."""
+    loc = pg.locator(sel).first
+    if not await loc.count():
+        return False
+    await loc.scroll_into_view_if_needed(); b = await loc.bounding_box()
+    await pg.mouse.click(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2); await esperar(pg, espera)
+    return True
+
+
 async def caso(nueva):
     R = {}
     for W, H, lang, tema in ((390, 844, 'es', 'light'), (390, 844, 'es', 'dark'), (320, 568, 'es', 'light'), (375, 667, 'en', 'light'), (440, 956, 'en', 'light')):
@@ -112,10 +122,10 @@ async def caso(nueva):
             await cerrar_hoja(pg); await cerrar_hoja(pg)
             # elegir Visa, y tocar la pagada
             R[f'info_{k}_reabre'] = await abrir_mes(pg) and bool(await filas(pg))
-            await tocar_marcado(pg, "return document.querySelector('#sheet [data-q19m=\"2\"]')||document.querySelector('#sheet [data-q19f=\"2\"]')", espera=500)
+            await tocar_en(pg, '#sheet [data-q19m="2"]')
             d2 = ((await filas(pg)) or {}).get('filas') or {}
             R[f'ok_{k}_tocar_visa_la_elige'] = bool(d2.get('Visa') and d2.get('Préstamo')) and d2['Visa']['elegida'] and not d2['Préstamo']['elegida']
-            await tocar_marcado(pg, "return document.querySelector('#sheet [data-q19m=\"0\"]')||document.querySelector('#sheet [data-q19f=\"0\"]')", espera=500)
+            await tocar_en(pg, '#sheet [data-q19m="0"]')
             d3 = await filas(pg)
             f3 = (d3 or {}).get('filas') or {}
             R[f'ok_{k}_la_pagada_no_se_elige'] = bool(f3.get('Tarjeta BAC') and f3.get('Visa')) and not f3['Tarjeta BAC']['elegida'] and f3['Visa']['elegida']
