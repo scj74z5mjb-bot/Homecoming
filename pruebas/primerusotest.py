@@ -171,6 +171,7 @@ async def main():
       R['recorrido_como_funciona_desde_1']=await pg.evaluate("tourI===0")
       await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
       R['recorrido_errores']=errs; await ctx.close()
+      # v7.64 (6m.1 f, 6m.2 a): lo iluminado en el paso 3 de Hoy es la cajita «Hasta tu día de pago», que ella misma es el botón [data-action=until] (antes era un enlace dentro de la tarjeta)
       # de punta a punta como la persona que sigue la tarjeta al pie de la letra (B1): «Ver de dónde sale», cerrar la hoja tocando el fondo,
       # tocar Deudas iluminada → el recorrido queda visto y salen los consejos de Deudas; al recargar no vuelve
       # (a 320×568 «Ver de dónde sale» queda debajo de la tarjeta del recorrido y no se puede tocar: ver el informe de la ronda 1)
@@ -178,7 +179,7 @@ async def main():
         ctx,pg,errs=await nueva(W,H)
         await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(900)
         await pg.click('#tourNext'); await pg.wait_for_timeout(500); await pg.click('#tourNext'); await pg.wait_for_timeout(600)
-        q=await pg.evaluate("(()=>{const L=tourEl(),e=L&&L.querySelector('[data-action=until]');if(!e)return null;const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
+        q=await pg.evaluate("(()=>{const L=tourEl(),e=L&&(L.matches('[data-action=until]')?L:L.querySelector('[data-action=until]'));if(!e)return null;const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
         if q: await pg.mouse.click(q[0],q[1]); await pg.wait_for_timeout(900)
         # spec 6l T6 opción A: «Ver de dónde sale» ya no abre el recibo: lleva a «Tu mes» en Tu plata. El recorrido de Hoy queda guardado en el paso siguiente
         # (S.tourStep, como con Armá tu plan) y vuelve al abrir la app otra vez (regla que salió al construir; el spec deja abierto este paso 3).
@@ -274,7 +275,10 @@ async def main():
       # entre «Ya pagué» y sus puertas, así que la píldora no sale: en la v7.62 salía a 320 y no a 360 (hoy_nuevo y base_today). Es un cambio
       # que se ve y Wilmer lo sabe antes de mirar la beta. «Sale» ya no se pide en tamaños fijos de Hoy: se pide donde hay botones abajo y
       # hueco (sin_hueco_si_no_sale), y en tamaños donde sale en las dos versiones (390 y 430). tus_horas y Deudas a 320 siguen como antes.
-      R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('390_light_hoy_nuevo','430_light_hoy_nuevo','320_light_tus_horas','390_dark_base_today','430_dark_base_today','320_light_base_debts'))
+      # v7.64 (6m.1 f): las cuatro cajitas de Hoy son botones y a 390 y a 430 no dejan hueco libre debajo de «Ya pagué» (la regla aprobada el 16 oct sigue igual: la píldora no sale
+      # donde no hay hueco). Por eso Hoy a 390 y a 430 (hoy_nuevo y base_today) dejan de pedirse aquí; esa ausencia la cuida igual abajo_sin_hueco_si_no_sale (si hubiera hueco y no saliera, falla).
+      # En su lugar se pide Hoy a 320 × 568, donde las cajitas van en columna, la pantalla sigue mucho más abajo y la píldora sí tiene que salir.
+      R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('320_light_hoy_nuevo','320_light_base_today','320_light_tus_horas','320_light_base_debts'))
       R['abajo_sin_hueco_si_no_sale']=not sin_hueco_malos
       R['abajo_control_hay_hueco_en_alguna']=con_hueco>0   # si nunca hay hueco, sin_hueco_si_no_sale no mide nada
       if sin_hueco_malos: R['abajo_sin_hueco_detalle']=sin_hueco_malos
