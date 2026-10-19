@@ -23,9 +23,9 @@ const [eb]=arg;const e=busca(view(),eb,'igual')[0];if(!e)return null;const c=tar
 c.scrollIntoView({block:'start'});window.scrollBy(0,-60);const cr=c.getBoundingClientRect();
 const arts=[...c.querySelectorAll('img,svg,picture,canvas,*')].filter(x=>vis(x)&&(x.matches('img,svg,picture,canvas')||/url\(/.test(getComputedStyle(x).backgroundImage))&&!x.closest('button')).map(x=>({x,r:x.getBoundingClientRect()})).filter(o=>o.r.width>=30&&o.r.height>=20).sort((a,b)=>b.r.width*b.r.height-a.r.width*a.r.height);
 const textos=[...c.querySelectorAll('*')].filter(x=>vis(x)&&[...x.childNodes].some(k=>k.nodeType===3&&n(k.textContent))).map(x=>{const rg=document.createRange();rg.selectNodeContents(x);const r=rg.getBoundingClientRect();return {t:n(x.textContent).slice(0,40),r:[r.left,r.top,r.right,r.bottom],color:getComputedStyle(x).color}});
-const a=arts[0];const top0=Math.min(...textos.map(x=>x.r[1]));
+const a0=arts[0];const corta=getComputedStyle(c).overflow!=='visible';const a=a0&&(corta?{x:a0.x,r:{left:Math.max(a0.r.left,cr.left),top:Math.max(a0.r.top,cr.top),right:Math.min(a0.r.right,cr.right),bottom:Math.min(a0.r.bottom,cr.bottom)}}:a0);if(a)a.r.width=a.r.right-a.r.left;const top0=Math.min(...textos.map(x=>x.r[1]));
 return {tarjeta:true,rect:[cr.left,cr.top,cr.right,cr.bottom],arte:a?[a.r.left,a.r.top,a.r.right,a.r.bottom]:null,textos,
-  franja:!!a&&a.r.width>=0.8*cr.width&&a.r.top-cr.top<=25&&a.r.top<top0&&a.r.left>=cr.left-1&&a.r.right<=cr.right+1}"""
+  franja:!!a&&a.r.width>=0.75*cr.width&&a.r.top-cr.top<=25&&a.r.top<top0&&a.r.left>=cr.left-1&&a.r.right<=cr.right+1}"""
 
 
 async def medir_franja(pg, clave):
