@@ -28,7 +28,7 @@ async def main():
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(200); await pg.fill('#onbIn','3500000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200)  # spec 6l A (F2, D2): sin pantalla del nombre, la pregunta 1 lleva a la 2
     s=await atras(pg); R['back_onboarding_step']=s['onb']==2
     await estado(pg)
-    await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(200); await pg.click('#planCard .wz-tap >> nth=0'); await pg.wait_for_timeout(300)
+    await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(200); await pg.click('#splitCard .wz-tap >> nth=0'); await pg.wait_for_timeout(300)   # v7.64 · 6m.4 g: las filas del reparto están en su propia tarjeta
     s=await atras(pg); R['back_closes_sheet']=s['tab']=='debts' and not s['sheet']
     s=await atras(pg); R['back_tab_to_today']=s['tab']=='today' and s['h']==0
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(300)   # spec 6l T4d: Ajustes es una pantalla; su «‹ Atrás» es el cierre visible (antes la X de la hoja)
@@ -59,7 +59,8 @@ async def main():
     txt=await pg.inner_text('#view')
     R['plan_cmp_same_rule']=(cmp>=1)==('menos de intereses en total' in txt) and ('casi lo mismo' in txt)==(abs(cmp)<1)
     # v7.52 · ronda 2 de F3: en «Tus deudas», una deuda en ₡0 no dice «toca pagar el {día}» ni su cuota o mínimo; dice «Esta deuda ya está en cero.» (dh_zero). Las que tienen saldo siguen con «toca pagar el {día}» (spec 6l A, G0)
-    FILAS="[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.balance>.005,d.type,b.querySelector('.name small').textContent]})"
+    # v7.64 · spec 6m.4 c y d: «Tus deudas» arranca en carrusel (tarjetas .dcar-card, el día o «ya está en cero» en .dcar-sub) y «Ver todas en lista» trae las filas de siempre (.row-btn); la regla de F3 vale en las dos vistas
+    FILAS="(()=>{const f=(sel,sub)=>[...document.querySelectorAll(sel)].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.balance>.005,d.type,b.querySelector(sub).textContent]});dList=true;render(true);const l=f('#view .row-btn[data-action=dhist]','.name small');dList=false;render(true);const c=f('#view .dcar-card','.dcar-sub');return {l,c}})()"
     def filas_ok(fs,cero,toca):
       z=[f for f in fs if not f[0]]; v=[f for f in fs if f[0]]
       return len(z)>=1 and len(v)>=1 and all(f[2]==cero for f in z) and all(toca in f[2] for f in v)
@@ -69,19 +70,21 @@ async def main():
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
     fz_en=await pg.evaluate(FILAS)
     R['zero_debt_rows']={'es':fz2,'en':fz_en}
-    R['zero_debt_row_no_due']=filas_ok(fz,'Esta deuda ya está en cero.','toca pagar el ') and filas_ok(fz2,'Esta deuda ya está en cero.','toca pagar el ') and {f[1] for f in fz2 if not f[0]}=={'card','loan'} and not any('toca pagar' in f[2] for f in fz2 if not f[0])
-    R['zero_debt_row_no_due_en']=filas_ok(fz_en,'This debt is already at zero.','due on the ') and not any('due on' in f[2] for f in fz_en if not f[0])
+    R['zero_debt_row_no_due']=all(filas_ok(fz[v],'Esta deuda ya está en cero.','toca pagar el ') and filas_ok(fz2[v],'Esta deuda ya está en cero.','toca pagar el ') and {f[1] for f in fz2[v] if not f[0]}=={'card','loan'} and not any('toca pagar' in f[2] for f in fz2[v] if not f[0]) for v in ('l','c'))
+    R['zero_debt_row_no_due_en']=all(filas_ok(fz_en[v],'This debt is already at zero.','due on the ') and not any('due on' in f[2] for f in fz_en[v] if not f[0]) for v in ('l','c'))
     # cierre (M1 del adversario 3 de F3): en inglés la fila de «Your debts» lleva el ordinal, como Tu plan, la lista del mes y la hoja («due on the 5th», no «due on the 5»),
     # también en las compras a cuotas; en español el número solo
-    await pg.evaluate("""S.debts=[1,2,3,11,12,13,21,22,23,31].map((n,i)=>({id:'o'+i,name:'D'+n,type:i===8?'cuotas':i%2?'loan':'card',balance:i===8?20000:90000,apr:i===8?0:24,min:10000,due:n,ins:0}));S.payments=[];S.budget=mins()+10000;render()"""); await pg.wait_for_timeout(200)
+    await pg.evaluate("""S.debts=[1,2,3,11,12,13,21,22,23,31].map((n,i)=>({id:'o'+i,name:'D'+n,type:i===8?'cuotas':i%2?'loan':'card',balance:i===8?20000:90000,apr:i===8?0:24,min:10000,due:n,ins:0}));S.payments=[];S.budget=mins()+10000;dList=true;render()"""); await pg.wait_for_timeout(200)   # v7.64 · 6m.4 d: las filas de siempre están en «Ver todas en lista»
     fo=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.due,d.type,b.querySelector('.name small').textContent]})")
     suf=lambda n:'th' if 10<=n%100<=20 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')
     await pg.evaluate("S.lang='es';render()"); await pg.wait_for_timeout(200); fo_es=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=dhist] .name small')].map(s=>s.textContent)")
-    await pg.evaluate("S.lang='en';render()")
+    await pg.evaluate("dList=false;render(true)"); fc_es=await pg.evaluate("[...document.querySelectorAll('#view .dcar-card .dcar-sub')].map(s=>s.textContent)")   # el carrusel (sin la compra a cuotas)
+    await pg.evaluate("S.lang='en';render(true)"); fc_en=await pg.evaluate("[...document.querySelectorAll('#view .dcar-card')].map(b=>[S.debts.find(x=>x.id===b.dataset.id).due,b.querySelector('.dcar-sub').textContent])")
     R['debt_rows_ordinal']={'en':fo,'es':fo_es}
     # spec 6l S (2, v7.56): la fila dice el día del mes; HOY es 28 de setiembre (30 días), así que la deuda del 31 dice «30th» / «el 30» (el dato sigue en 31)
     dm=lambda n:min(n,30)
     R['debt_rows_ordinal_en']=len(fo)==10 and any(f[1]=='cuotas' for f in fo) and all(f[2].endswith(f'due on the {dm(f[0])}{suf(dm(f[0]))}') for f in fo) and all(any(s.endswith(f'toca pagar el {dm(n)}') for s in fo_es) for n in (1,2,3,11,12,13,21,22,23,31))
+    R['debt_cards_ordinal']=len(fc_en)==9 and all(c.endswith(f'due on the {dm(d)}{suf(dm(d))}') for d,c in fc_en) and len(fc_es)==9 and all(any(s.endswith(f'toca pagar el {dm(n)}') for s in fc_es) for n in (1,2,3,11,12,13,21,22,31))   # v7.64 · 6m.4 c: la tarjeta del carrusel dice «toca pagar el {día}» con el mismo ordinal
     # ronda 2 (N3 del adversario): ¿Y si…? → Gasto sorpresa en inglés con un mes: «1 more month», no «1 more months»; con 2, plural; en español sigue «1 mes más»
     sp=await pg.evaluate("(()=>{const v=n=>({cover:'₡1',rest:'₡2',months:n});const en=[t('wi_surprise_part',v(1)),t('wi_surprise_part',v(2))];S.lang='es';const es=t('wi_surprise_part',v(1));S.lang='en';return [...en,es]})()")
     R['surprise_one_more_month_en']='<strong>1 more month</strong>' in sp[0] and '1 more months' not in sp[0] and '<strong>2 more months</strong>' in sp[1] and '<strong>1 mes más</strong>' in sp[2] and '1 meses' not in sp[2]
@@ -138,7 +141,7 @@ async def main():
     await pg.click('.demo-list [data-k=cards]'); await pg.wait_for_timeout(400)
     R['demo_loaded_cards']=await pg.evaluate("S.demo==='cards'&&tab==='debts'")
     n=await pg.evaluate("S.debts.filter(d=>d.balance>.005).length")
-    acts=await pg.evaluate("[...document.querySelectorAll('#planCard .wz-tap')].map(b=>b.dataset.action)")
+    acts=await pg.evaluate("[...document.querySelectorAll('#splitCard .wz-tap')].map(b=>b.dataset.action)")
     R['plan_rows_tappable']=len(acts)==n and all(a in ('edit','dhist') for a in acts)
     async def paso4(demo):
       await pg.evaluate(f"closeSheet();loadDemo('{demo}');save();tab='debts';render()"); await pg.wait_for_timeout(300)
@@ -332,7 +335,7 @@ async def main():
       ctx,pg,errs=await nueva(W,tema)
       await pg.evaluate(f"loadDemo('{demo}');S.toured=true;S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='today';render()"); await pg.wait_for_timeout(400)
       k=f'{demo}_{W}'
-      await pg.click('#untilCard .door'); await pg.wait_for_timeout(900)
+      await pg.click('#untilCard'); await pg.wait_for_timeout(900)   # v7.64 · 6m.2 a: la cajita entera es el botón
       # spec 6l T6 opción A: el recibo se fue; «Ver de dónde sale ›» lleva a «Tu mes» en Tu plata (antes: receipt_{k} y receipt_no_overflow_{k} sobre la hoja)
       rc=await pg.evaluate("""(()=>{const f=freeCash(),p=document.getElementById('payOrder'),t=p?p.innerText:'';
         return {open:!sheetOpen()&&tab==='savings'&&!!p,tot:t.includes(money(Math.abs(f))),
@@ -347,7 +350,7 @@ async def main():
         const live=S.debts.filter(d=>d.balance>.005);
         const hs=rows.map(x=>{const m=x.match(/([\d,]+)\s+h/);return m?+m[1].replace(/,/g,''):0}),ps=rows.map(x=>{const m=x.match(/^(\d+)%/);return m?+m[1]:0});
         return {n:rows.length,live:live.length,h:hs.reduce((a,x)=>a+x,0),dh:Object.values(debtHours()).reduce((a,x)=>a+x,0),p:ps.reduce((a,x)=>a+x,0),lt1:rows.filter(x=>/menos de 1%/.test(x)).length,
-          rings:document.querySelectorAll('#sheetBody svg.ring circle').length,
+          rings:document.querySelectorAll('#sheetBody svg.ring .ring-seg').length,
           over:document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#sheet *')].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
       R[f'total_rows_{k}']=tt['n']==tt['live'] and tt['rings']==(min(tt['live'],6) if tt['live']>1 else 0)
       R[f'total_hours_match_hoy_{k}']=tt['h']==0 and tt['dh']==hoy  # v7.52 · la hoja ya no muestra horas (spec 6l A, D2); el reparto por deuda sigue cuadrando con Hoy
@@ -365,6 +368,7 @@ async def main():
     R['demo_history_forward']=all(hist)
     # v7.52 (spec 6l A, D2) · las horas solo en Hoy y Progreso: ni en las filas de «Tus deudas», ni en «Debés en total», ni en la hoja de la deuda; el reparto por deuda (debtHours) sigue sumando el total
     await pg.evaluate("loadDemo('base');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("dList=true;render(true)")   # v7.64 · 6m.4 d: las filas están en «Ver todas en lista»
     lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:!!b.querySelector('.amt small')}))""")
     tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
     dh=await pg.evaluate("Object.values(debtHours()).reduce((a,x)=>a+x,0)")
@@ -427,7 +431,7 @@ async def main():
     await pg.evaluate("S.name='Wilmer';save();loadDemo('house')"); R['demo_keeps_name']=await pg.evaluate("S.name")=='Wilmer'
     # teclado: tarjeta «Hasta que te paguen» y cuadros del paso 4
     await pg.evaluate("loadDemo('base');save();closeSheet();tab='today';render()"); await pg.wait_for_timeout(300)
-    await pg.focus('#untilCard .door'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
+    await pg.focus('#untilCard'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
     R['card_keyboard_opens']=await pg.evaluate("!sheetOpen()&&tab==='savings'&&!!document.getElementById('payOrder')")  # spec 6l T6 · Enter en la puerta lleva a «Tu mes» (antes abría el recibo)
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.evaluate("loadDemo('cards');save();tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(300)  # Camino C: con «base» los dos órdenes son el mismo y no hay fila-puerta; «cards» sí la tiene
