@@ -3,13 +3,13 @@ albaricoque: fondo --apricot y letra --on-apricot. Los demás botones principale
 
 Qué mide, de día y de noche (S.theme 'light' y 'dark', con el color_scheme igual), a 390×844, en español:
   - cada botón cuyo texto es exactamente el de paid_btn («Ya pagué») en Hoy, en Deudas, en la hoja de una deuda y en «Pagos de este mes»
-    (tres, uno por deuda), el de yv_paid_btn («Ya lo pagué») en la hoja del gasto del año y el de confirm_pay («Anotar el pago») en la hoja que
+    (uno solo desde la v7.64, P23; en la v7.63, tres, uno por deuda), el de yv_paid_btn («Ya lo pagué») en la hoja del gasto del año y el de confirm_pay («Anotar el pago») en la hoja que
     abre «Ya pagué»: fondo calculado = el color de var(--apricot), letra = el de var(--on-apricot), y contraste WCAG ≥ 4,5:1 medido con esos
     colores calculados (no con los tokens escritos);
   - los botones principales que no son de pagar siguen en var(--cta): «Anotar el pago extra» (confirm_extra), «Guardar» de «Cuánto pago al mes»
     (data-action=budget-save) y «Guardar» de lo básico (data-action=ess-save);
   - el token: var(--apricot) calculado sigue siendo #F1B38C y var(--on-apricot) #252B3A, de día y de noche (CLAUDE.md, «Diseño»).
-Control: en Hoy hay un «Ya pagué», en «Pagos de este mes» tres, en el gasto del año un «Ya lo pagué» y en la hoja de pagar un «Anotar el pago»
+Control: en Hoy hay un «Ya pagué», en «Pagos de este mes» uno (tres filas, un solo botón), en el gasto del año un «Ya lo pagué» y en la hoja de pagar un «Anotar el pago»
 (si no se encuentran, el caso falla por eso y no por el color).
 
 Supuestos (el plan no los fija):
@@ -20,7 +20,7 @@ Supuestos (el plan no los fija):
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v763 import (EST, N_JS, RAIZ_JS, VIS_JS, a_pestana, abrir_hoja, cerrar_hoja, color_token, contraste, mismo_color, solo_este)  # noqa: E402
+from _v763 import (EST, N_JS, RAIZ_JS, VIS_JS, a_pestana, abrir_hoja, cerrar_hoja, color_token, contraste, esperar, mismo_color, solo_este, tocar)  # noqa: E402
 
 BOTONES_JS = "(k)=>{" + N_JS + VIS_JS + RAIZ_JS + """const L=(S&&S.lang)||'es';const t=I18N[L][k];if(typeof t!=='string')return null;
  return [...raiz().querySelectorAll('button,[role=button]')].filter(b=>vis(b)&&n(b.textContent)===n(t)).map(b=>{const c=getComputedStyle(b);return {fondo:c.backgroundColor,letra:c.color}})}"""
@@ -57,8 +57,14 @@ async def caso(nueva):
         if await abrir_hoja(pg, 'una_deuda'):
             mirar('hoja_deuda_ya_pague', await pg.evaluate(BOTONES_JS, 'paid_btn'), 0)
         await cerrar_hoja(pg)
+        # v7.64 (6m.4 e, 6m.10): en la lista de Deudas, la fila de una deuda con pago pendiente lleva escondido su «Ya pagué» (se ve al deslizar), también en albaricoque
+        R[f'ok_control_{tema}_deudas_pasa_a_lista'] = await tocar(pg, '#dmTog')
+        mirar('deudas_lista_ya_pague_al_deslizar', await pg.evaluate(BOTONES_JS, 'paid_btn'), 1)
+        await pg.evaluate("document.getElementById('dmTog').click()"); await esperar(pg, 400)   # de vuelta al carrusel, que es como arranca la pestaña (6m.4 d)
         R[f'ok_control_{tema}_pagos_del_mes_abre'] = await abrir_hoja(pg, 'pagos_del_mes')
-        mirar('pagos_del_mes_ya_pague', await pg.evaluate(BOTONES_JS, 'paid_btn'), 3, 3)
+        R[f'ok_control_{tema}_pagos_del_mes_tres_filas'] = await pg.evaluate("()=>document.querySelectorAll('#payList .mp-row').length") == 3
+        # v7.64 (P23, L32 5c-b; 6m.10): «Pagos de este mes» tiene UN solo «Ya pagué», en albaricoque, que anota la fila elegida (antes uno por deuda, tres). Si volviera a haber uno por fila, el control falla
+        mirar('pagos_del_mes_ya_pague', await pg.evaluate(BOTONES_JS, 'paid_btn'), 1, 1)
         await cerrar_hoja(pg)
         R[f'ok_control_{tema}_gasto_del_anio_abre'] = await abrir_hoja(pg, 'gasto_del_anio')
         mirar('gasto_del_anio_ya_lo_pague', await pg.evaluate(BOTONES_JS, 'yv_paid_btn'), 1)
