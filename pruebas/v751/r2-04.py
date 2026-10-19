@@ -8,6 +8,7 @@ CHROME=_os.environ.get('CHROME') or None
 # Unión con el prototipo (spec 6l): «vence el» ahora dice «toca pagar el» (G0) y «Día que toca pagar» en Deudas; en Hoy A el
 # pago grande lleva el día en su línea (.focus-card .linea, después del nombre) y la lista del mes vive en su hoja (shMonth,
 # #payList). Los mismos días, el mismo acotado y el mismo dato guardado.
+# v7.64 (spec P23, 6m.4 c y d): las filas de «Pagos de este mes» son .mp-row (el día va en .mp-l small); «Tus deudas» arranca en carrusel (.dcar-sub) y la lista (.row-btn) está en «Ver todas en lista».
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -25,7 +26,7 @@ async def main():
       await pg.evaluate("([dues,lang])=>{loadDemo('base');S.payments=[];S.debts=S.debts.slice(0,dues.length);S.debts.forEach((d,i)=>d.due=dues[i]);S.lang=lang;S.toured=true;save();tab='today';render()}",[list(dues),lang])
       await pg.wait_for_timeout(300); return ctx,pg,errs
     async def hoy(pg):
-      return await pg.evaluate("({focus:(e=>e?e.lastChild.textContent:'')(document.querySelector('.focus-card .linea')),filas:(()=>{shMonth();const f=[...document.querySelectorAll('#sheet #payList .row-btn .name small')].map(e=>e.textContent);closeSheet(true);return f;})(),dues:S.debts.map(d=>d.due),lead:(document.querySelector('.lead')||{}).textContent||'',ancho:document.documentElement.scrollWidth<=innerWidth})")
+      return await pg.evaluate("({focus:(e=>e?e.lastChild.textContent:'')(document.querySelector('.focus-card .linea')),filas:(()=>{shMonth();const f=[...document.querySelectorAll('#sheet #payList .mp-row .mp-l small')].map(e=>e.textContent);closeSheet(true);return f;})(),dues:S.debts.map(d=>d.due),lead:(document.querySelector('.lead')||{}).textContent||'',ancho:document.documentElement.scrollWidth<=innerWidth})")
 
     # 1 · setiembre (30 días): días 31, 30 y 29 → la lista dice 29, 30 y 30; nunca «31»
     ctx,pg,errs=await nueva('2026-09-10T10:00:00-06:00',(31,30,29))
@@ -34,8 +35,11 @@ async def main():
     assert R['sep']['dues']==[31,30,29] and R['sep']['ancho'],R['sep']
     # el dato guardado no cambia (dues, y recargar tampoco lo toca). Spec 6l S (2, v7.56): Deudas y la hoja de la deuda también dicen el día del mes, 30 (antes decían el dato, 31)
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
-    R['sep_deudas']=await pg.evaluate("[...document.querySelectorAll('#view .row-btn .name small')].map(e=>e.textContent)")
+    R['sep_deudas']=await pg.evaluate("[...document.querySelectorAll('#view .dcar-card .dcar-sub')].map(e=>e.textContent)")
     assert not any(s.endswith('toca pagar el 31') for s in R['sep_deudas']) and sum(s.endswith('toca pagar el 30') for s in R['sep_deudas'])==2 and any(s.endswith('toca pagar el 29') for s in R['sep_deudas']),R['sep_deudas']
+    R['sep_deudas_lista']=await pg.evaluate("(dList=true,render(true),[...document.querySelectorAll('#view .row-btn .name small')].map(e=>e.textContent))")
+    assert not any(s.endswith('toca pagar el 31') for s in R['sep_deudas_lista']) and sum(s.endswith('toca pagar el 30') for s in R['sep_deudas_lista'])==2 and any(s.endswith('toca pagar el 29') for s in R['sep_deudas_lista']),R['sep_deudas_lista']
+    await pg.evaluate("dList=false;render(true)")
     # «Cuánto va a cada deuda» (Tu plan) es la tercera pantalla que dice «vence el»: también acotado
     R['sep_reparto']=await pg.evaluate("[...document.querySelectorAll('#view .wz-row small')].map(e=>e.textContent.split(' · ').pop())")
     assert R['sep_reparto']==['toca pagar el 29','toca pagar el 30','toca pagar el 30'],R['sep_reparto']

@@ -332,10 +332,13 @@ async def p06(nueva, mo):
         h = (await hoy_texto(pg)).lower(); R[f'{lang}_hoy'] = h[:300]
         R[f'ok_{lang}_hoy_eyebrow'] = ('hasta tu día de pago' if lang == 'es' else 'until payday') in h and 'hasta que te paguen' not in h
         await ir(pg, 'savings'); m = (await txt(pg, '#view')).lower(); R[f'{lang}_tu_plata'] = m[:700]
+        # v7.64 (spec 6m L32 4b-a): la frase larga de la meta del ahorro (sav_goal_nomo, «El día de pago, apartá lo que puedas.») ya no está en la tarjeta de Tu plata: sale en la hoja de la cajita «Siguiente paso» (#savNext)
+        await pg.click('#savNext'); await pg.wait_for_timeout(500); sn = (await txt(pg, '#sheetBody')).lower(); R[f'{lang}_siguiente_paso'] = sn[:300]
+        await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(350)
         if lang == 'es':
-            R['ok_es_tu_plata_dice_el_dia_de_pago'] = 'qué hacer el día de pago' in m and 'el día de pago, apartá lo que puedas' in m and 'cuando te pagan' not in m and 'cuando te paguen' not in m
+            R['ok_es_tu_plata_dice_el_dia_de_pago'] = 'qué hacer el día de pago' in m and 'el día de pago, apartá lo que puedas' in sn and 'cuando te pagan' not in m + sn and 'cuando te paguen' not in m + sn
         else:
-            R['ok_en_tu_plata_dice_on_payday'] = 'what to do on payday' in m and 'on payday, set aside what you can' in m and 'when you get paid' not in m
+            R['ok_en_tu_plata_dice_on_payday'] = 'what to do on payday' in m and 'on payday, set aside what you can' in sn and 'when you get paid' not in m + sn
         # el calendario (.ics) sale de remindersICS(): el título del evento del día de pago es «Día de pago» / «Payday» (T «Hoy te pagan → Día de pago»)
         ics = await pg.evaluate("()=>remindersICS()")
         sumarios = re.findall(r'SUMMARY:([^\r\n]+)', ics); R[f'{lang}_ics_sumarios'] = sumarios
@@ -726,7 +729,8 @@ async def p15(nueva, mo):
             R[f'errores_{k}'] = errs; await ctx.close()
     # crítica: control contra «arreglar» escondiendo la píldora para siempre. En pantallas donde el título queda lejos de ella (alto 640 y 844, 320 de ancho) la píldora sigue saliendo:
     # en la base se ve en las 20 muestras, debajo del título (arriba) o sobre él sin tocarlo (abajo). Con «al menos 5» se deja espacio a quien la retrase un poco.
-    for H in (640, 844):
+    # v7.64 (6m.1 b y 6m.2 a): las cuatro cajitas de Hoy son botones y a 320 px van en columna; con el alto de 680 hacia arriba llenan la zona baja de la pantalla y la píldora (que nunca sale encima de lo que se toca, cueCheck) no tiene dónde ponerse en este estado. Con la v7.63 salía a 844; con la v7.64 el control se hace con 600 y 640, donde sigue saliendo
+    for H in (600, 640):
         ctx, pg, errs = await abrir(nueva, 'es', W=320, H=H, reloj=RELOJ3)
         await estado_en(pg, [deuda('d1', 'Visa', 'card', 900000, 50000, 15, apr=30)], 'es', payments=[pago('p1', 'd1', '2026-10-01', 50000)], salary=900000, payday=24, budget=50000)
         await ir(pg, 'today'); vistas = cruces = 0

@@ -5,6 +5,7 @@ CHROME=_os.environ.get('CHROME') or None
 # Tres frases se veían bien pero no salían enteras del diccionario: «llegás en noviembre 2026» (sav_goal, when),
 # «miércoles 30 de septiembre» (fmtDate) y «₡17,500 al mes» (gastos del año). Con v7.50 esta prueba falla.
 # Cómo: envuelve t() y guarda cada frase que devuelve; lo que se ve en pantalla tiene que ser una de ellas, en ES y en EN.
+# v7.64 (spec L32 4b-a): la frase larga de la meta (sav_goal, con el mes) ya no está en la tarjeta del ahorro; sale en la hoja de la cajita «Siguiente paso» (#savNext).
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -23,7 +24,9 @@ async def main():
       await pg.evaluate("l=>{S.lang=l;save();__T.length=0;tab='today';render();}",lang); await pg.wait_for_timeout(300)
       lead=await pg.evaluate("document.querySelector('#view .lead').textContent.trim()")
       await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)
-      goal=await pg.evaluate("[...document.querySelectorAll('#view p')].map(e=>e.textContent).find(x=>/2026|2027|2028/.test(x))||''")
+      await pg.click('#savNext'); await pg.wait_for_timeout(400)
+      goal=await pg.evaluate("[...document.querySelectorAll('#sheetBody p')].map(e=>e.textContent).find(x=>/2026|2027|2028/.test(x))||''")
+      await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       rows=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=yearly-view] .amt small')].map(e=>e.textContent.trim())")
       T=await pg.evaluate("__T.slice()")
       # lo que se espera ver, calculado con las mismas funciones de la app (el texto visible no cambia)

@@ -40,7 +40,9 @@ async def main():
         await pg.click(sel); await pg.keyboard.press('Control+A'); await pg.keyboard.press('Control+V')
       await pg.wait_for_timeout(60)
     async def hora(pg):
-      return [l for l in (await pg.evaluate("$('view').innerText")).split('\n') if 'la hora' in l]
+      # v7.64 (spec 6m.1 g): «a ₡X la hora de trabajo» (hours_sub) se fue de Hoy con la tarjeta de horas. La hora de trabajo se lee de dos lados: las horas de la deuda en la cajita de Hoy
+      # (el número final del carrete, data-roll: deuda ÷ hora) y la hora misma (salario ÷ 173, redondeada). Con ₡950 en vez de ₡950.000 la hora sería ₡5 y las horas se multiplicarían por 1000
+      return await pg.evaluate("[(document.querySelector('#hoursCard [data-roll]')||{dataset:{}}).dataset.roll||'',String(Math.round(hourly()))]")
     def quiero(k): return not SOLO or SOLO==k
     allerr=[]
 
@@ -87,7 +89,7 @@ async def main():
           R['salario'][f'{W}_{modo}']=r
           assert campo=='950,000',r   # 6l M (v7.60): el campo ya no guarda el invisible pegado; lo muestra con coma de miles y la app lo lee entero (el salario de abajo)
           assert sal==950000 and sal2==950000,r
-          assert h0 and h1==h0 and 'a ₡5 la hora' not in ' '.join(h1),r
+          assert h0[0] and h1==h0 and int(h1[1])==round(950000/173) and int(h1[1])>5000,r   # v7.64: la hora sigue en ₡5,491 y las horas de la cajita no cambian
           assert e1==e0 and e2==e0 and not any(x in e1 for x in ('h40','h173','h346','h519','h1038','h2076')),r
           allerr+=errs; await ctx.close()
 
