@@ -255,6 +255,11 @@ async def abierta(pg):
     return await pg.evaluate("()=>{const s=document.getElementById('sheet');return !!s&&s.classList.contains('open')}")
 
 
+async def confirmacion_abierta(pg):
+    """La pregunta de confirmación (#confirm, la de «ask» de la v7.63) está abierta."""
+    return await pg.evaluate("()=>{const c=document.getElementById('confirm');return !!c&&c.classList.contains('open')}")
+
+
 async def texto_hoja(pg):
     return await pg.evaluate("()=>{const s=document.getElementById('sheet');if(!s||!s.classList.contains('open'))return '';const b=document.getElementById('sheetBody')||s;return b.innerText.replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim()}")
 
