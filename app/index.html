@@ -607,7 +607,7 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 .deudas-blk .dlist{border-top:1px solid var(--hair)}.deudas-blk .dlist .row-btn{padding-right:23px}.deudas-blk .dlist .row-btn:last-of-type{border-bottom:1px solid var(--hair)}
 .deudas-blk .dmode .door{padding:8px 23px 8px 0}.deudas-blk .cuo-blk{margin-top:12px}.deudas-blk .cuo-blk .door{padding:8px 23px 8px 0}.deudas-blk .cuo-blk .row-btn{padding-right:23px}
 /* v7.64 · spec 6m.4 e (8f 7; C30) · deslizar a la izquierda la fila de una deuda con pago pendiente muestra «Ya pagué» (albaricoque, 6m.10). Deslizar no anota nada. Con «reducir movimiento», sin animación */
-.sw-row{position:relative;overflow:hidden;touch-action:pan-y}
+.sw-row{position:relative;overflow:hidden;touch-action:pan-y;isolation:isolate} /* isolation: el z-index de la fila queda adentro y no pinta encima de las pestañas (q26) */
 .sw-row>.row-btn{position:relative;z-index:1;background:var(--ink);transition:transform .22s ease}
 .sw-pay{position:absolute;right:0;top:0;bottom:1px;width:112px;min-height:44px;display:grid;place-items:center;background:var(--apricot);color:var(--on-apricot);font:650 var(--t-lectura)/1.2 var(--ui);text-align:center;visibility:hidden;border-radius:0}
 .sw-row.open>.row-btn{transform:translateX(-112px)}.sw-row.open>.sw-pay{visibility:visible}
