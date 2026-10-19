@@ -61,7 +61,7 @@ async def medir(pg, R, k, est, lang, W):
     bar = (d.get('barras') or [None])[0]
     R[f'ok_{k}_barra_18'] = bar is not None
     R[f'ok_{k}_agregue_y_use_debajo_de_la_barra'] = bool(bar and d.get('add') and d.get('use')) and min(d['add'][1], d['use'][1]) >= bar[3] - 1
-    papel, pelo = await color_token(pg, '--paper'), await color_token(pg, '--hair')
+    papel, pelo = await color_token(pg, '--ink'), await color_token(pg, '--hair')  # «color papel, como en la Q»: la Q usó --ink (fondo de la página: #F6F1E7 de día)
     for nm in ('sig', 'fl'):
         c = d.get(nm)
         R[f'ok_{k}_hay_cajita_{nm}'] = c is not None
