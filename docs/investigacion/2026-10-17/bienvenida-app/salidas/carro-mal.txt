@@ -7,7 +7,8 @@ mide /tmp/claude-0/-home-user-Homecoming/74ec13ee-952a-5a87-8c78-b2c0c13ea488/sc
     el carro o la salpicada se muestran con reducir movimiento
 440x956 noche mueve BIEN {}
 440x956 noche quieto BIEN {}
-390x844 dia mueve FALLA {"zona": [304, 395, 343, 395], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 3.34, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 1.7, "hundida_escena": 9.5, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.015, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+390x844 dia mueve FALLA {"zona": [304, 395, 343, 395], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 23.13, "fila_peor": 132.03}, "piso_peor_px": 3.34, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 1.7, "hundida_escena": 9.5, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.015, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    mientras pasa el carro, el labio no es el fondo (promedio 23.13, peor fila 132.03; tope 8 y 60)
     en la calle lisa, una rueda se despega o se hunde 3.3 px
     la rueda de adelante se hunde solo 9.5 px de la escena (1.7 px de pantalla; pide 21)
     el labio no cubre la zona de lado a lado justo debajo del piso (labio [351, 396, 416, 410], zona [304, 395, 343, 395])
@@ -15,7 +16,8 @@ mide /tmp/claude-0/-home-user-Homecoming/74ec13ee-952a-5a87-8c78-b2c0c13ea488/sc
     el carro o la salpicada se muestran con reducir movimiento
 390x844 noche mueve BIEN {}
 390x844 noche quieto BIEN {}
-375x667 dia mueve FALLA {"zona": [292, 297, 330, 297], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 3.23, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 1.6, "hundida_escena": 9.5, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.011, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+375x667 dia mueve FALLA {"zona": [292, 297, 330, 297], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 23.5, "fila_peor": 134.04}, "piso_peor_px": 3.23, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 1.6, "hundida_escena": 9.5, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.011, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    mientras pasa el carro, el labio no es el fondo (promedio 23.50, peor fila 134.04; tope 8 y 60)
     en la calle lisa, una rueda se despega o se hunde 3.2 px
     la rueda de adelante se hunde solo 9.5 px de la escena (1.6 px de pantalla; pide 21)
     el labio no cubre la zona de lado a lado justo debajo del piso (labio [337, 297, 400, 311], zona [292, 297, 330, 297])
@@ -23,7 +25,8 @@ mide /tmp/claude-0/-home-user-Homecoming/74ec13ee-952a-5a87-8c78-b2c0c13ea488/sc
     el carro o la salpicada se muestran con reducir movimiento
 375x667 noche mueve BIEN {}
 375x667 noche quieto BIEN {}
-360x780 dia mueve FALLA {"zona": [280, 305, 317, 305], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 3.11, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 1.6, "hundida_escena": 9.5, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.007, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+360x780 dia mueve FALLA {"zona": [280, 305, 317, 305], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 25.61, "fila_peor": 133.8}, "piso_peor_px": 3.11, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 1.6, "hundida_escena": 9.5, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.007, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    mientras pasa el carro, el labio no es el fondo (promedio 25.61, peor fila 133.80; tope 8 y 60)
     en la calle lisa, una rueda se despega o se hunde 3.1 px
     la rueda de adelante se hunde solo 9.5 px de la escena (1.6 px de pantalla; pide 21)
     el labio no cubre la zona de lado a lado justo debajo del piso (labio [324, 305, 384, 319], zona [280, 305, 317, 305])
@@ -31,7 +34,8 @@ mide /tmp/claude-0/-home-user-Homecoming/74ec13ee-952a-5a87-8c78-b2c0c13ea488/sc
     el carro o la salpicada se muestran con reducir movimiento
 360x780 noche mueve BIEN {}
 360x780 noche quieto BIEN {}
-320x568 dia mueve FALLA {"zona": [249, 274, 282, 274], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 2.76, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 1.4, "hundida_escena": 9.5, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.045, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+320x568 dia mueve FALLA {"zona": [249, 274, 282, 274], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 26.45, "fila_peor": 138.92}, "piso_peor_px": 2.76, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 1.4, "hundida_escena": 9.5, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.045, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    mientras pasa el carro, el labio no es el fondo (promedio 26.45, peor fila 138.92; tope 8 y 60)
     en la calle lisa, una rueda se despega o se hunde 2.8 px
     la rueda de adelante se hunde solo 9.5 px de la escena (1.4 px de pantalla; pide 21)
     el labio no cubre la zona de lado a lado justo debajo del piso (labio [288, 274, 341, 286], zona [249, 274, 282, 274])

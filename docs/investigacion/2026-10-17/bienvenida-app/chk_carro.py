@@ -21,9 +21,14 @@
 #    menos de un cuarto de lo más grande que traen (con el carro de 720: 5,14 % y 4,16°). Quieta, al revés o con solo el cabeceo invertido, falla.
 #    Ojo: compara el CSS con los fotogramas de la misma simulación (carro_anim.py); un fotograma mal calculado no lo ve;
 #  - el labio va después del carro en la página (así queda delante de las ruedas), cubre la zona de lado a lado y empieza a 3 px o menos debajo del piso;
-#  - quieto no se nota: con el carro fuera de la pantalla, la captura de lo que tapa el labio, con el labio y sin él (visibility:hidden), a 3 píxeles
-#    por px como el iPhone, se aparta en promedio 1 o menos (de 255) y ninguna fila pasa de 3 de promedio. (Agregado el 19 oct: la REV-U halló
-#    una costura fija de 4,4 a 7,2 de promedio, porque el labio salía de la escena de 2400 y la Q pinta un webp de 1400; esta prueba no la veía.)
+#  - el labio no está puesto en reposo: con el carro fuera de la pantalla, la captura de lo que tapa el labio, con el labio y sin él
+#    (visibility:hidden), a 3 píxeles por px como el iPhone, se aparta en promedio 1 o menos (de 255) y ninguna fila pasa de 3 de promedio.
+#    (Agregado el 19 oct: la REV-U halló una costura fija de 4,4 a 7,2 de promedio, porque el labio salía de la escena de 2400, siempre puesto,
+#    y la Q pinta un webp de 1400 que se desvanece abajo; esta prueba no la veía.)
+#  - mientras pasa el carro, el labio es el fondo: en el primer momento en que el labio ya está entero (antes de que baje la llanta), la misma
+#    comparación se aparta en promedio 8 o menos y ninguna fila pasa de 60. Es un tope grueso: atrapa un labio que no sale del fondo (un
+#    rectángulo de otro color; la segunda REV-U lo armó y la prueba pasaba), no la línea fina en el borde del charco que queda en Chromium a
+#    360 y 320 (4,0 y 5,7 de promedio; labio_residuo.py).
 #    (Las medidas del giro, la carrocería y el labio se agregaron el 18 oct porque la revisión armó una copia sin carrocería que se mueve, sin giro y sin labio, y la prueba pasaba.)
 # De noche: el carro no se ve (la capa de día está apagada y no hay carro en la de noche).
 # Con reducir movimiento: el carro y la salpicada no se muestran. Sin errores de consola.
@@ -86,14 +91,26 @@ with sync_playwright() as p:
                     if a['hueco'] and not C.get('hueco'): mal.append('hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae')
                     largo = (a['carro'][2] - a['carro'][0]) / ew; info['largo_escena'] = round(largo, 3)
                     if not .27 <= largo <= .33: mal.append(f'el carro mide {largo:.0%} del ancho de la escena (pide de 27 % a 33 %)')
-                    L0 = a['labioR']
-                    if L0 and min(W, L0[2]) - max(0, L0[0]) >= 1 and min(H, L0[3] + 2) - max(0, L0[1] - 2) >= 1:   # si el labio queda fuera, lo atrapa «cubre la zona»
+                    def costura(t):
+                        L0 = en(pg, t)['labioR']   # si el labio queda fuera de la pantalla, no se mide aquí: lo atrapa «cubre la zona»
+                        if not (L0 and min(W, L0[2]) - max(0, L0[0]) >= 1 and min(H, L0[3] + 2) - max(0, L0[1] - 2) >= 1): return None
                         clip = {'x': max(0, L0[0]), 'y': max(0, L0[1] - 2), 'width': min(W, L0[2]) - max(0, L0[0]), 'height': min(H, L0[3] + 2) - max(0, L0[1] - 2)}
                         cap = lambda: np.asarray(Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert('RGB')).astype(int)
                         con = cap(); pg.evaluate("document.querySelector('#view .onb-barrio .bz-labio').style.visibility='hidden'"); sin = cap()
                         pg.evaluate("document.querySelector('#view .onb-barrio .bz-labio').style.visibility=''")
-                        d = np.abs(con - sin).max(2); info['labio_quieto'] = {'media': round(float(d.mean()), 2), 'fila_peor': round(float(d.mean(1).max()), 2)}
-                        if d.mean() > 1 or d.mean(1).max() > 3: mal.append(f'quieto, el labio se nota sobre el fondo (promedio {d.mean():.2f}, peor fila {d.mean(1).max():.2f}; tope 1 y 3)')
+                        d = np.abs(con - sin).max(2); return round(float(d.mean()), 2), round(float(d.mean(1).max()), 2)
+                    c0 = costura(0)
+                    if c0:
+                        info['labio_quieto'] = {'media': c0[0], 'fila_peor': c0[1]}
+                        if c0[0] > 1 or c0[1] > 3: mal.append(f'en reposo, el labio se nota sobre el fondo (promedio {c0[0]:.2f}, peor fila {c0[1]:.2f}; tope 1 y 3)')
+                    tg0 = C['golpes_s'][0][0]
+                    tl = next((tg0 + k * .02 for k in range(-40, 1) if en(pg, tg0 + k * .02)['labio'] >= .99), None)
+                    if tl is None: mal.append('el labio no está entero antes de que baje la llanta de adelante')
+                    else:
+                        c1 = costura(tl)
+                        if c1:
+                            info['labio_pasando'] = {'t': round(tl, 2), 'media': c1[0], 'fila_peor': c1[1]}
+                            if c1[0] > 8 or c1[1] > 60: mal.append(f'mientras pasa el carro, el labio no es el fondo (promedio {c1[0]:.2f}, peor fila {c1[1]:.2f}; tope 8 y 60)')
                     if a['carro'][2] > 0: mal.append(f'antes de pasar, el carro ya se ve (borde derecho {a["carro"][2]:.0f})')
                     fin = en(pg, C['pasada_s'] + .05)
                     if fin['carro'][0] < W: mal.append(f'al terminar, el carro sigue en la pantalla (borde izquierdo {fin["carro"][0]:.0f})')
