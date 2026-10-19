@@ -520,10 +520,13 @@ def est_plata(short=False):
 
 
 async def tarjeta_hasta(pg):
-    """La tarjeta de Hoy con el rótulo «Hasta que te paguen» (por el texto, no por el id)."""
+    """v7.64 · spec 6m.1 f 2 y g (8f 2): la tarjeta de Hoy «Hasta que te paguen» es ahora la cajita #untilCard, de rótulo siempre «Hasta tu día de pago» (eb_until), que es ella misma el botón
+    (6m.2 a: data-action=until). Devuelve su texto, el arte visible que traiga (la billetera no) y si es el botón."""
     await ir(pg, 'today')
-    return await pg.evaluate("""()=>{const c=[...document.querySelectorAll('#view .card')].find(s=>{const e=s.querySelector('.eyebrow');return e&&/hasta que te paguen|hasta tu día de pago|until payday/i.test(e.innerText)});
-      if(!c)return null;return {txt:c.innerText.replace(/\\s+/g,' ').trim(),arte:[...c.querySelectorAll('.card-art,img,svg:not(.chev)')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').length}}""")
+    return await pg.evaluate("""()=>{const c=document.getElementById('untilCard');if(!c)return null;const e=c.querySelector('.eyebrow');
+      if(!e||!/hasta tu día de pago|until payday/i.test(e.innerText))return null;
+      return {txt:c.innerText.replace(/\\s+/g,' ').trim(),puerta:c.tagName==='BUTTON'&&c.dataset.action==='until',
+        arte:[...c.querySelectorAll('.card-art,.fr-art,img,svg:not(.chev)')].filter(x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden').length}}""")
 
 
 async def tu_mes_vista(pg):
@@ -537,8 +540,13 @@ async def t6_ir(nueva, short):
     await inyectar(pg, est_plata(short))
     c = await tarjeta_hasta(pg); R['info_tarjeta'] = c
     R['ok_sin_billetera'] = bool(c) and c['arte'] == 0
-    R['ok_con_el_numero'] = bool(c) and bool(re.search(r'(Te quedan|No alcanza por) ₡[\d,]+', c['txt']))
-    R['ok_toca'] = await tocar_texto(pg, '#view', 'Ver de dónde sale')
+    # v7.64 · 6m.1 f 2: el rótulo no cambia cuando no alcanza («Hasta tu día de pago») y el número es lo que te queda («Te quedan» ya no se dice) o «No alcanza por {monto}» (r_h_short)
+    R['ok_con_el_numero'] = bool(c) and bool(re.search(r'No alcanza por ₡[\d,]+' if short else r'Hasta tu día de pago ₡[\d,]+', c['txt']))
+    # v7.64 · 6m.1 g: «Ver de dónde sale ›» se fue; la cajita entera es el botón y lleva a «Tu mes» en Tu plata, como la puerta de antes
+    R['ok_sin_enlace_ver_de_donde_sale'] = 'Ver de dónde sale' not in await pg.evaluate("document.getElementById('view').innerText")
+    R['ok_toca'] = bool(c) and c['puerta']
+    if R['ok_toca']:
+        await pg.click('#untilCard')
     await esperar(pg, 1200)
     R['ok_sin_hoja'] = not await hoja_abierta(pg)
     v = await tu_mes_vista(pg); R['info_vista'] = v
@@ -548,8 +556,8 @@ async def t6_ir(nueva, short):
 
 
 async def t6a(nueva):
-    """T6 A (alcanza): Hoy tiene la tarjeta «Hasta que te paguen» con el número y sin la billetera; «Ver de dónde sale ›» no abre el recibo:
-       lleva a Tu plata y baja a «Tu mes» (#payOrder): su título queda a la vista, bajo el encabezado y en el tercio de arriba (pantalla de 390 × 700)."""
+    """T6 A (alcanza): Hoy tiene la cajita «Hasta tu día de pago» (v7.64, 6m.1 f 2; antes la tarjeta «Hasta que te paguen») con el número y sin la billetera; tocarla (antes «Ver de dónde sale ›»)
+       no abre el recibo: lleva a Tu plata y baja a «Tu mes» (#payOrder): su título queda a la vista, bajo el encabezado y en el tercio de arriba (pantalla de 390 × 700)."""
     ctx, pg, errs, R = await t6_ir(nueva, False)
     R['errores'] = errs; await ctx.close(); return R
 

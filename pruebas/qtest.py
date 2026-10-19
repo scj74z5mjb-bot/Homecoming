@@ -344,7 +344,8 @@ async def q11(nueva):
     R['filas'] = await filas(pg)
     R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡800,000',
                                        'Día de pago 24', 'Ahorro al mes ₡60,000', 'Idioma Español', 'Tema Claro']
-    R['ok_respaldo_y_mas'] = len(R['filas']) == 10 and R['filas'][8] == 'Tu respaldo' and R['filas'][9].startswith('Más')
+    # v7.64 · spec 6m.13 b y c: «Moneda ₡ ›» (con el símbolo elegido a la derecha) va justo encima de «Más», con el aspecto de Idioma y Tema
+    R['ok_respaldo_y_mas'] = len(R['filas']) == 11 and R['filas'][8] == 'Tu respaldo' and R['filas'][9] == 'Moneda ₡' and R['filas'][10].startswith('Más')
     R['ok_sin_campos'] = await pg.evaluate("document.querySelectorAll('#view input').length") == 0 and not await pg.evaluate("sheetOpen()")   # spec 6l T4d
     R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door')].every(b=>b.querySelector('.chev'))")
     await pg.evaluate("S.theme='dark';save();applyTheme();shSettings()"); await esperar(pg, 400)
@@ -1460,7 +1461,7 @@ async def q50(nueva):
        solo lo que cambiaste). Antes los dos traían 5 y dejaban 65."""
     ctx, pg, errs = await nueva(); R = {}
     await bienvenida(pg, '1000', '100', '900000')
-    await abrir_ajustes(pg); await pg.click('[data-action=more]'); await esperar(pg, 450)
+    await abrir_ajustes(pg); await fila(pg, 'Moneda')   # v7.64 · spec 6m.13 b: «Moneda ₡ ›» es una fila de Ajustes y abre su propia hoja con las cinco monedas (ya no está en «Más»)
     await pg.click('#sheetBody [data-action=currency][data-c="$"]'); await esperar(pg, 400); await cerrar_hoja(pg)
     await agregar_deuda(pg, 'Tarjeta', '900', '50', '24', '10')
     R['antes'] = [await pg.evaluate("S.cur"), await deudas_S(pg)]

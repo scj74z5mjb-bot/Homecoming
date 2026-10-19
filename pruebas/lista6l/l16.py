@@ -18,6 +18,16 @@ async def horas_hoy(pg):
     return t_, (int(m.group(1).replace(',', '')) if m else None)
 
 
+async def hoy_y_hoja_de_horas(pg):
+    """v7.64 · spec 6m.1 f 1 y g: el monto y la línea de las compras a cuotas ya no van en la cajita de horas de Hoy. Devuelve el texto de toda la pantalla de Hoy y el de la hoja que abre la cajita
+    («Lo que debés, deuda por deuda»: el total y sus horas)."""
+    await ir(pg, 'today')
+    hoy = await txt(pg, '#view')
+    await pg.click('#hoursCard'); await esperar(pg, 900)
+    h = await hoja(pg); await cerrar_hoja(pg)
+    return hoy, h
+
+
 async def caso(nueva):
     R = {}
     for k, debts, total, horas in (('a', CUOTAS, '₡720,000', 166),
@@ -28,8 +38,11 @@ async def caso(nueva):
         t_, h = await horas_hoy(pg)
         R[f'{k}_tarjeta_horas'] = t_
         R[f'ok_{k}_horas_{horas}'] = h == horas
-        R[f'ok_{k}_monto'] = (total + ' ·') in t_
-        R[f'ok_{k}_sin_linea_de_cuotas'] = 'no entran en estas horas' not in t_
+        # v7.64 · 6m.1 g: el monto «{monto} · a {hourly} la hora» (hours_sub) se fue de la cajita; el total que cuenta esas horas está en la hoja que abre (6m.1 f 1), con las mismas horas
+        hoy, hj = await hoy_y_hoja_de_horas(pg)
+        R[f'{k}_hoja_de_horas'] = hj[:140]
+        R[f'ok_{k}_monto'] = (total + ' Debés en total ' + str(horas) + ' h de trabajo') in hj
+        R[f'ok_{k}_sin_linea_de_cuotas'] = 'no entran en estas horas' not in hoy   # la línea (hours_cuo) tampoco está: se busca en toda la pantalla de Hoy, no solo en la cajita
         R[f'errores_{k}'] = errs; await ctx.close()
     return R
 

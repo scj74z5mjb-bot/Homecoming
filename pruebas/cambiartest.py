@@ -1188,8 +1188,10 @@ async def c31_noche_y_estilo_igual_al_de_tu_plan(b):
         # la fila tocable de Tu plan (Deudas → «Cuánto va a cada deuda»): mismo glifo y mismo cursor (solo se informa si cambia)
         fin = await terminar(P)
         await pg.click('[data-tab=debts]'); await pg.wait_for_timeout(500)
-        tuplan = await pg.evaluate(JS, '#view [data-action=dhist]')
+        # v7.64 · spec 6m.4 g: «Cuánto va a cada deuda este mes» es su propia tarjeta (#splitCard); '#view [data-action=dhist]' ya cae en la tarjeta del carrusel (sin monto en <strong>)
+        tuplan = await pg.evaluate(JS, '#view #splitCard .wz-row[data-action=dhist]')
         info['tu_plan_noche'] = tuplan
+        ok(tuplan, 'no hay fila tocable en «Cuánto va a cada deuda este mes» (#splitCard)')
         info['avisos'] = []
         if tuplan:
             for k in ('glifo', 'cursor', 'chevFont'):

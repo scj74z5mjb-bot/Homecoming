@@ -53,7 +53,8 @@ async def caso(p, motor, W, H, tema, dedo):
     for _ in range(2):
         await pg.click('#tourNext'); await pg.wait_for_timeout(1300)
     r['info_paso'] = await pg.evaluate("tourI")
-    q = await pg.evaluate("""(()=>{const L=tourEl(),e=L&&L.querySelector('[data-action=until]');if(!e)return null;
+    # v7.64 · spec 6m.1 f 2 y 6m.2 a: la cajita «Hasta tu día de pago» es ella misma la puerta (ya no hay «Ver de dónde sale ›» adentro): lo iluminado trae el data-action
+    q = await pg.evaluate("""(()=>{const L=tourEl(),e=L&&(L.matches('[data-action=until]')?L:L.querySelector('[data-action=until]'));if(!e)return null;
       const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();
       return [r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2,r.height,innerHeight]})()""")
     r['info_puerta'] = q
@@ -86,7 +87,7 @@ async def control(p, motor, W, H):
     await pg.goto(BASE); await pg.wait_for_timeout(500)
     await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(1200)
     await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(500)   # sin recorrido: es el clic de siempre en la puerta de Hoy
-    q = await pg.evaluate("(()=>{const e=document.querySelector('#untilCard [data-action=until]');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
+    q = await pg.evaluate("(()=>{const e=document.querySelector('#untilCard[data-action=until]');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
     await pg.wait_for_timeout(300); await pg.mouse.click(q[0], q[1]); await pg.wait_for_timeout(1500)
     est = await pg.evaluate(MEDIR); await b.close()
     return {'control': True, 'motor': motor, 'ancho': W, 'info_estado': est, 'errores': errs,

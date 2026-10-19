@@ -47,7 +47,7 @@ async def caso(nueva, motor):
     ctx, pg, errs = await nueva(W=320, H=568)
     await inyectar(pg, estado(tres_deudas(), payments=[pago('p1', 'd1', '2026-09-15', 140000, 20000), pago('p2', 'd1', '2026-08-15', 140000, 20000)]))
     await ir(pg, 'debts')
-    await tocar(pg, '#view .row-btn[data-id="d1"]', 700)
+    await tocar(pg, '#view .dcar-card[data-id="d1"]', 700)   # v7.64 · spec 6m.4 c: «Tus deudas» arranca en carrusel y la tarjeta de la deuda abre su hoja (ya no hay .row-btn)
     sh = await rect(pg, '#sheet')
     L0 = await pg.evaluate("()=>{const s=document.getElementById('sheet');return s?[s.scrollHeight,s.clientHeight,s.scrollTop]:null}")
     if sh and L0:

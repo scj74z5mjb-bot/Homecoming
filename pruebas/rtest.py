@@ -9,9 +9,9 @@
 # Casos (cada uno tiene que fallar con 475c08b por el valor que busca; ver LEEME.md):
 #   r01  la lista se llama «Tu mes», sin bajada; fuera del recorrido «tu mes» (sin distinguir mayúsculas) sale una sola vez: 4 pestañas y lo que abre
 #        cada botón de Tu plata y cada puerta de Hoy (recibo incluido)
-#   r02  sin «Ver de dónde sale ›» en Tu plata y ningún botón de Tu plata abre el recibo; Hoy lo conserva y abre el recibo
+#   r02  sin «Ver de dónde sale ›» en Tu plata y ningún botón de Tu plata abre el recibo; Hoy lo conserva y abre el recibo (v7.64: la cajita «Hasta tu día de pago» es la puerta y lleva a «Tu mes»)
 #   r03  orden de las filas: Te llega al mes, Lo básico, Tus deudas, Apartá tu ahorro, Gastos del año; el total al final; sin signos «−»
-#   r04  «Te llega al mes» abre la hoja del ingreso encima de Tu plata; guardar cambia la fila, el número y el total
+#   r04  «Te llega al mes» abre la hoja del ingreso encima de Tu plata; guardar cambia la fila, el número y el total (v7.64: la hoja trae también el aguinaldo, #agui)
 #   r05  la fila del ahorro: «{monto}» arriba y «al mes» abajo, en 10 combinaciones (ES/EN, 390/320, ₡500 a ₡1,234,567, $50), sin más renglones que en 475c08b
 #        (uno más en inglés a 320 con $50 o ₡500)
 #   r06  tocar la fila del ahorro (abajo de la pantalla) baja a la tarjeta del ahorro: la página se mueve, sin hoja, en Tu plata
@@ -23,8 +23,8 @@
 #   r12  el total al final: «Lo que te queda» / «No alcanza por», texto plano que no se toca, raya más gruesa arriba (donde esté); sin «…por semana.» (R8)
 #   r13  la cuenta cuadra: «Te llega al mes» − filas = total = número de arriba = Hoy = recibo, con «por día» y «por semana» (11 escenarios)
 #   r14  céntimos de punta a punta (salario 452,317.48, mínimo 55,500.50, por la bienvenida): ₡96,816 en Tu plata, Hoy, el recibo y el paso 3 de Armá tu plan
-#   r15  aguinaldo 0 en los 7 ejemplos; el 15 de noviembre Hoy pide «Tu aguinaldo» con el ejemplo
-#   r16  el consejo del día va debajo del ahorro
+#   r15  aguinaldo 0 en los 7 ejemplos (v7.64: en la hoja del ingreso); el 15 de noviembre Hoy pide «Tu aguinaldo» con el ejemplo
+#   r16  el consejo del día va debajo del ahorro (v7.64: ya no está en Tu plata; va al final de Hoy, 6m.1 j)
 #   r17  recorrido, paso 2: «Tu mes» y «Lo que te llega, menos lo que sale, es lo que te queda.»; ilumina la lista (no el número de arriba);
 #        a 390 × 844 las 5 filas y el total dentro del marco (390, 360, 320 × 568; ES y EN)
 #   r18  inglés: «Your month» una vez; «What comes in each month» en la fila, el recibo de Hoy y la hoja del ingreso; sin «Take-home pay» ni «When you get paid»
@@ -33,8 +33,8 @@
 #   r21  R6 a: «Pagadas este mes ✓» solo si lo pagado llega al pago al mes: ₡470,000 (más que los mínimos, menos que el plan) va sin ✓; 91,292
 # Controles (lo que NO cambia con 6l R; pasan con 475c08b y tienen que seguir pasando):
 #   rc1 lista (lo básico, gastos del año, número de arriba) y el recibo de Hoy con los mismos nombres  rc2 ahorro («Agregué» y «Apartado ✓»)
-#   rc3 deudas con saldo (resta el pago al mes)  rc4 cuenta de hoy sin céntimos  rc5 aguinaldo (octubre no lo pide; el plan sale al anotarlo)
-#   rc6 el consejo del día sigue en Tu plata  rc7 recorrido paso 1 («Lo que te queda»)  rc8 inglés de lo que no cambia  rc9 320 px sin desbordes en Hoy y Tu plata
+#   rc3 deudas con saldo (resta el pago al mes)  rc4 cuenta de hoy sin céntimos  rc5 aguinaldo (octubre no lo pide; el plan sale al anotarlo, v7.64: en la hoja del ingreso)
+#   rc6 el consejo del día sigue en Hoy (v7.64: antes en Tu plata)  rc7 recorrido paso 1 («Lo que te queda»)  rc8 inglés de lo que no cambia  rc9 320 px sin desbordes en Hoy y Tu plata
 #
 # Uso:   CHROME=/ruta/chrome python rtest.py [carpeta-de-la-app]      (o APP=carpeta; sin nada: ../app)
 #        SOLO=r09 python rtest.py     un solo caso (varios: SOLO=r09,r10; o un prefijo: SOLO=rc)
@@ -461,9 +461,10 @@ async def r02(nueva):
     R['abren_el_recibo'] = [r['boton'] for r in rs if r.get('recibo')]
     R['ok_ningun_boton_de_tu_plata_abre_el_recibo'] = len(rs) > 0 and not R['abren_el_recibo']
     await ir(pg, 'today')
-    R['hoy_enlace'] = await pg.evaluate("(()=>{const d=document.querySelector('#untilCard [data-action=until]');return d?__rt.N(d.textContent):null})()")
-    R['ok_hoy_lo_conserva'] = bool(R['hoy_enlace']) and 'Ver de dónde sale' in R['hoy_enlace']
-    abrio = await tocar(pg, "document.querySelector('#untilCard [data-action=until]')", 'u', 1500)
+    # v7.64 · spec 6m.1 f 2 y g: «Ver de dónde sale ›» se fue de Hoy; la puerta se conserva: la cajita «Hasta tu día de pago» es ella misma el botón (data-action=until, 6m.2 a) y lleva a «Tu mes»
+    R['hoy_enlace'] = await pg.evaluate("(()=>{const d=document.querySelector('#untilCard[data-action=until]');return d?__rt.N(d.textContent):null})()")
+    R['ok_hoy_lo_conserva'] = bool(R['hoy_enlace']) and 'Ver de dónde sale' not in R['hoy_enlace'] and 'Ver de dónde sale' not in await pg.evaluate("__rt.N(document.getElementById('view').textContent)")
+    abrio = await tocar(pg, "document.querySelector('#untilCard[data-action=until]')", 'u', 1500)
     # spec 6l T6 opción A (cambia R2): el recibo se quitó; «Ver de dónde sale ›» lleva a «Tu mes» en Tu plata (antes ok_hoy_abre_el_recibo)
     R['ok_hoy_lleva_a_tu_mes'] = abrio and not await pg.evaluate("__rt.abierta()") and await pg.evaluate("__rt.pestana()") == 'savings' and await pg.evaluate("__rt.titulo(__rt.lista())") == 'Tu mes'
     R['errores'] = errs; await ctx.close(); return R
@@ -505,11 +506,12 @@ async def r04(nueva):
     R['ok_la_fila_se_toca'] = abrio
     hj = await pg.evaluate("__rt.hoja()")
     R['hoja'] = {'abierta': hj['abierta'], 'h3': hj['h3'], 'texto': hj['texto'][:120]}
-    R['campos'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody input')].filter(i=>i.type!=='hidden').length")
-    R['ok_abre_la_hoja_del_ingreso'] = abrio and hj['abierta'] and 'Lo que te llega al mes' in hj['texto'] and R['campos'] == 1
+    R['campos'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody input')].filter(i=>i.type!=='hidden').map(i=>i.id)")
+    # v7.64 · spec L32 7c-a: el aguinaldo pasa a esta hoja, debajo del ingreso («Tu aguinaldo», campo #agui): dos campos, y el primero es el del ingreso (#sSal)
+    R['ok_abre_la_hoja_del_ingreso'] = abrio and hj['abierta'] and 'Lo que te llega al mes' in hj['texto'] and R['campos'] == ['sSal', 'agui']
     R['ok_encima_de_tu_plata'] = abrio and await pg.evaluate("__rt.pestana()") == 'savings'
     if R['ok_abre_la_hoja_del_ingreso']:
-        await pg.fill('#sheetBody input', '1500000')
+        await pg.fill('#sSal', '1500000')
         await tocar(pg, "[...document.querySelectorAll('#sheetBody button')].find(b=>/^(Guardar|Save)$/.test(__rt.N(b.textContent)))", 'g', 900)
     R['despues'] = await leer_lista(pg) if abrio else None
     R['pestana_despues'] = await pg.evaluate("__rt.pestana()")
@@ -859,13 +861,16 @@ async def r15(nueva):
     try:
         for k in ('base', 'cards', 'small', 'house', 'tight', 'split', 'cuotas'):
             await pg.evaluate(f"loadDemo('{k}');S.toured=true;S.tips={json.dumps(TIPS)};save(true);tab='savings';render()"); await quieto(pg, 200, 2000)   # preparar: el ejemplo
-            vals[k] = await pg.evaluate("""(()=>{const l=[...document.querySelectorAll('#view label')].find(x=>/^(Monto del aguinaldo|Aguinaldo amount)/i.test(__rt.N(x.textContent)));
-              const i=l&&l.htmlFor?document.getElementById(l.htmlFor):(document.getElementById('agui'));return i?i.value:null})()""")
+            # v7.64 · spec L32 7c-a: la tarjeta «Tu aguinaldo» se fue de Tu plata; el campo vive en la hoja «Lo que te llega al mes» (se abre con la fila «Te llega al mes»)
+            R[f'abrio_{k}'] = await tocar(pg, fila_js(INGRESO_RE), 'ing')
+            vals[k] = await pg.evaluate("""(()=>{const l=[...document.querySelectorAll('#sheetBody label')].find(x=>/^(Monto del aguinaldo|Aguinaldo amount)/i.test(__rt.N(x.textContent)));
+              const i=l&&l.htmlFor?document.getElementById(l.htmlFor):null;return i?i.value:null})()""")
+            await cerrar_hoja(pg)
         R['pre_ejemplos_cargados'] = True
     except Exception as ex:
         R['pre_ejemplos_cargados'] = False; R['info_ejemplos'] = str(ex).splitlines()[0][:160]
     R['campo_por_ejemplo'] = vals
-    R['ok_7_ejemplos_en_blanco'] = len(vals) == 7 and all(v is not None and re.sub(r'[\s0₡,.]', '', v) == '' for v in vals.values())
+    R['ok_7_ejemplos_en_blanco'] = len(vals) == 7 and not [k for k in vals if not R.get(f'abrio_{k}')] and all(v is not None and re.sub(r'[\s0₡,.]', '', v) == '' for v in vals.values())
     E += errs; await ctx.close()
     ctx, pg, errs = await nueva(reloj='2026-11-15T10:00:00-06:00')
     R['pre_boton_ejemplo'] = await tocar(pg, "document.querySelector('[data-action=onb-demo]')", 'demo', 900)
@@ -880,17 +885,23 @@ async def r15(nueva):
 
 # ---------- R9: el consejo debajo del ahorro ----------
 async def r16(nueva):
-    """(R9) El consejo del día va debajo del ahorro: la tarjeta del consejo empieza después de que termina la tarjeta «Ahorro de emergencia»."""
+    """(R9) El consejo del día va debajo del ahorro: la tarjeta del consejo empieza después de que termina la tarjeta «Ahorro de emergencia».
+       v7.64 · spec 6m.1 j (PF4 B, Q1 A): el consejo del día sale de Tu plata y va al final de Hoy, arriba de «¿Cómo funciona esta pantalla?». Se comprueban las dos mitades: en Tu plata ya no hay
+       tarjeta de consejo (ni su frase), y en Hoy #dayTip está debajo de las cuatro cajitas (la última, la del ahorro) y de los próximos pasos, y termina antes de la puerta del recorrido."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
-    R['pos'] = await pg.evaluate("""(()=>{const f=document.getElementById('fundCard')||__rt.tarjeta(/^(Ahorro de emergencia|Emergency savings)$/i);
-      const c=document.getElementById('moneyTip')||__rt.tarjeta(/^(Un consejo|¿Sabías que…\\?|Esto es para vos|A tip|Did you know\\?|This one is for you)$/i);
-      const y=document.getElementById('yearlyCard')||__rt.tarjeta(/^(Gastos del año|Yearly costs)$/i);const s=window.scrollY;
-      return {ahorro:f?[f.getBoundingClientRect().top+s,f.getBoundingClientRect().bottom+s]:null,consejo:c?[c.getBoundingClientRect().top+s,c.getBoundingClientRect().bottom+s]:null,gastos:y?y.getBoundingClientRect().top+s:null}})()""")
+    R['plata'] = await pg.evaluate("""(()=>{const d=document.createElement('div');d.innerHTML=tipOfDay().txt;const x=__rt.N(d.textContent);
+      return {tarjeta:!!(document.getElementById('moneyTip')||document.getElementById('dayTip')),frase:x.length>10&&__rt.N(document.getElementById('view').textContent).includes(x)}})()""")
+    R['ok_tu_plata_sin_consejo'] = not R['plata']['tarjeta'] and not R['plata']['frase']
+    await ir(pg, 'today')
+    R['pos'] = await pg.evaluate("""(()=>{const s=window.scrollY,r=e=>e?[e.getBoundingClientRect().top+s,e.getBoundingClientRect().bottom+s]:null;
+      const cajs=[...document.querySelectorAll('#hoyCajitas > .cajita')],ult=cajs.length?cajs[cajs.length-1]:null;
+      const pasos=document.getElementById('stepsCard'),puerta=document.querySelector('#view .door.how');
+      return {ahorro:r(document.getElementById('fundMini')),ultima_cajita:r(ult),pasos:r(pasos),consejo:r(document.getElementById('dayTip')),puerta:r(puerta)}})()""")
     p = R['pos']
-    R['ok_consejo_debajo_del_ahorro'] = bool(p['ahorro']) and bool(p['consejo']) and p['consejo'][0] >= p['ahorro'][1] - 0.5
-    R['info_consejo_antes_de_gastos_del_ano'] = bool(p['consejo']) and p['gastos'] is not None and p['consejo'][1] <= p['gastos'] + 0.5
-    R['info_ahorro_empieza_px'] = p['ahorro'][0] if p['ahorro'] else None
+    R['ok_consejo_debajo_del_ahorro'] = bool(p['ahorro']) and bool(p['ultima_cajita']) and bool(p['consejo']) and p['consejo'][0] >= p['ahorro'][1] - 0.5 and p['consejo'][0] >= p['ultima_cajita'][1] - 0.5
+    R['ok_consejo_arriba_de_como_funciona'] = bool(p['consejo']) and bool(p['puerta']) and p['consejo'][1] <= p['puerta'][0] + 0.5
+    R['info_pasos'] = p['pasos']
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -1095,15 +1106,18 @@ async def rc5(nueva):
     await ir(pg, 'today')
     R['ok_octubre_no_lo_pide'] = 'Tu aguinaldo' not in await pg.evaluate("document.getElementById('view').textContent")
     await ir(pg, 'savings')
+    # v7.64 · spec L32 7c-a: el aguinaldo se anota en la hoja «Lo que te llega al mes» (el campo #agui es el mismo; se guarda al salir del campo) y la sugerencia sale ahí mismo
+    R['pre_abrio_la_hoja'] = await tocar(pg, fila_js(INGRESO_RE), 'ing')
     await pg.fill('#agui', '1000000'); await pg.dispatch_event('#agui', 'change'); await quieto(pg, 300, 3000)
-    R['ok_plan_del_aguinaldo'] = 'te sugiero' in await pg.evaluate("document.getElementById('view').textContent")
+    R['ok_plan_del_aguinaldo'] = 'te sugiero' in await pg.evaluate("document.getElementById('sheetBody').textContent")
     R['errores'] = errs; await ctx.close(); return R
 
 
 async def rc6(nueva):
-    """(control) Tu plata sigue mostrando la frase del día (la misma de tipOfDay(), apoyo)."""
+    """(control) Tu plata sigue mostrando la frase del día (la misma de tipOfDay(), apoyo).
+       v7.64 · spec 6m.1 j: la frase del día sale de Tu plata y va al final de Hoy; el control pasa a ser que Hoy la muestra (y r16 comprueba que Tu plata ya no)."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
-    await ir(pg, 'savings')
+    await ir(pg, 'today')
     R['ok_frase_del_dia'] = await pg.evaluate("(()=>{const d=document.createElement('div');d.innerHTML=tipOfDay().txt;const x=__rt.N(d.textContent);return x.length>10&&__rt.N(document.getElementById('view').textContent).includes(x)})()")
     R['errores'] = errs; await ctx.close(); return R
 
