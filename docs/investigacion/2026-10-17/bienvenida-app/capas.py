@@ -181,9 +181,9 @@ if VIEJO:
                         max(V['_piezas'][f'yig-vuelo-{i}']['h'] - V['_piezas'][f'yig-vuelo-{i}']['pico'][1] + (4 if i == 4 else 0) * F1 / vmax for i in range(1, 5)) / F1)
 else:
     # Wilmer, 19 oct 21:34Z: «el pájaro se ve como que flota, agrega más cuadros… más movimiento natural». Si están los cuadros intermedios
-    # de Weave (weave-19oct-vuelo/recortes: uno entre cada par del aleteo, ediciones del mismo cuadro), con VUELO=doce el aletazo lleva 12 cuadros; si no, los 6 de antes.
+    # de Weave (weave-19oct-vuelo/recortes: uno entre cada par del aleteo, ediciones del mismo cuadro), el aletazo lleva 12 cuadros; con VUELO=7 o sin esa carpeta, los 6 de antes.
     ALE19 = '/mnt/project-files/diseno/weave-19oct-vuelo/recortes/'
-    DOCE = os.environ.get('VUELO') == 'doce' and os.path.exists(ALE19 + 'cuadros.json')   # solo si se pide: que Wil los vea antes de que entren
+    DOCE = os.environ.get('VUELO') != '7' and os.path.exists(ALE19 + 'cuadros.json')   # Wil, 19 oct 23:22Z: «usa todos los creditos necesarios de Weave»; VUELO=7 deja los 7 de antes
     if DOCE: ALE = ALE19
     A = json.load(open(ALE + 'cuadros.json'))
     NOM = (['a', 'a-treinta', 'treinta', 'treinta-nivel', 'nivel', 'nivel-abajo4', 'abajo4', 'abajo4-abajo5', 'abajo5', 'abajo5-subida2', 'subida2', 'subida2-a', 'plegado2'] if DOCE

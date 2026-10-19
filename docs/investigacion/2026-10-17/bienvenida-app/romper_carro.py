@@ -7,6 +7,7 @@
 #   rev3: solo el cabeceo de la carrocería al revés (el translateY igual).
 #   (19 oct, la calle inclinada) recta: el carro en línea recta, como antes (sin el translateY de la calle ni el giro); sinparche: sin los parches
 #   de la calle (vuelve el charco grande y no está el hueco); cada25: el carro (carrocería, ruedas y labio) cada 25 s, como antes.
+#   derecha (19 oct, Wil pidió de derecha a izquierda): sin el espejo, el carro vuelve a ir de izquierda a derecha.
 #   Para chk_cielo.py: ave30: el yigüirro cada 30 s; sinalas: el último cuadro del aleteo (alas cerradas) nunca se ve.
 # Los números (dónde va el labio, el top del carro, el ciclo) salen de piezas-app.json, así sirven después de rehacer las piezas.
 import sys, re, os, json
@@ -55,6 +56,8 @@ elif modo == 'cada25':
         assert s.count('@keyframes ' + k + '{') == 1, k
         i = s.index('@keyframes ' + k + '{'); j = s.index('}}', i) + 2
         s = s[:i] + re.sub(r'([0-9]+(?:\.[0-9]+)?)%(?=[{,])', lambda m: m.group(0) if float(m.group(1)) >= 100 else f'{min(99.99, float(m.group(1)) * f):.3f}%', s[i:j]) + s[j:]
+elif modo == 'derecha':   # sin el espejo: el carro va de izquierda a derecha por la calle espejada (como si no se hubiera dado vuelta)
+    cambia('.bz-espejo{position:absolute;left:0;top:0;width:100%;height:100%;transform:scaleX(-1);', '.bz-espejo{position:absolute;left:0;top:0;width:100%;height:100%;')
 elif modo in ('ave30', 'sinalas'):
     VU = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas-app.json'), encoding='utf-8'))['vuelo']
     if modo == 'ave30': cambia(f'.bz-fin .bz-vuelo{{animation:bzVuela {VU["ciclo_s"]}s linear 1.5s infinite}}', '.bz-fin .bz-vuelo{animation:bzVuela 30s linear 1.5s infinite}')
@@ -62,5 +65,5 @@ elif modo in ('ave30', 'sinalas'):
         NC = len(VU['cuadros']); m = re.findall(r'\.bz-fin \.bz-vuelo \.bz-f' + str(NC) + r'\{animation:[^}]*\}', s); assert len(m) == 1, m
         cambia(m[0], '')
 else:
-    sys.exit('modo: mal, rev, rev2, rev3, recta, sinparche, cada25, ave30 o sinalas')
+    sys.exit('modo: mal, rev, rev2, rev3, recta, sinparche, cada25, derecha, ave30 o sinalas')
 open(sal, 'w', encoding='utf-8').write(s)

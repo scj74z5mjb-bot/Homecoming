@@ -6,6 +6,10 @@
 #  - (19 oct, CHARCO=calle) la calle con el hueco: los dos parches (.bz-parche, día y noche) cargan; el carro va inclinado como la calle
 #    (su giro, del CSS, se aparta menos de 0,2° de carro.pendiente_deg) y la línea del piso sube con la calle: y = camino.y + pendiente·(x − camino.x)
 #    en la escena de 2400 (carro.zona.camino). Todo lo de abajo que dice «la línea del piso» usa esa línea, medida donde está cada rueda;
+#  - (19 oct 23:22Z, Wil: «es de derecha a izq entonces, que "baje"») con carro.sentido = izq, el carro va de derecha a izquierda y baja:
+#    a los 40 % de su pasada su centro está más a la derecha y más arriba que a los 60 %; antes de pasar está fuera a la derecha y al
+#    terminar fuera a la izquierda. Las ruedas giran al revés en pantalla (van dentro de .bz-espejo): el giro se compara con el avance
+#    con el signo del sentido. Copia rota: romper_carro.py derecha (sin el espejo) tiene que fallar;
 #  - pasa una vez por minuto: a la mitad de su pasada, un ciclo después (60 s), está en la pantalla; 25 s después (el ciclo de antes), no;
 #  - la zona donde baja la llanta (piezas-app.json, carro.zona: en el hueco de la calle, x 1540 a 1760 de 2400; hasta el 19 oct, el charco grande) cae entera dentro de la pantalla,
 #    y la línea del piso también (si queda fuera, falla);
@@ -48,6 +52,7 @@ ESPERA = C['espera_s'] * 1000; Z = C['zona']; N_IMG = 13 + (1 if C.get('hueco') 
 CAM = Z.get('camino') or {'x': 1200, 'y': 1598, 'pendiente': 0}   # la línea del piso en la escena de 2400 × 1792 (carro_anim.py, PISO y PEND)
 PEND = CAM['pendiente']; COS = math.cos(math.atan(PEND))
 TH = C.get('pendiente_deg', 0)
+DIR = -1 if C.get('sentido') == 'izq' else 1   # −1: de derecha a izquierda
 R_LADO = 217 / 441          # radio de la llanta entre el lado de la imagen de la rueda (carro.json)
 MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) return {err:'sin bienvenida'};
  const car=s.querySelector('.bz-carro'); if(!car) return {err:'sin carro'};
@@ -129,9 +134,13 @@ with sync_playwright() as p:
                         if c1:
                             info['labio_pasando'] = {'t': round(tl, 2), 'media': c1[0], 'fila_peor': c1[1]}
                             if c1[0] > 8 or c1[1] > 60: mal.append(f'mientras pasa el carro, el labio no es el fondo (promedio {c1[0]:.2f}, peor fila {c1[1]:.2f}; tope 8 y 60)')
-                    if a['carro'][2] > 0: mal.append(f'antes de pasar, el carro ya se ve (borde derecho {a["carro"][2]:.0f})')
+                    if (a['carro'][2] > 0) if DIR == 1 else (a['carro'][0] < W): mal.append(f'antes de pasar, el carro ya se ve o no está del lado de donde entra ({[round(v) for v in a["carro"]]})')
                     fin = en(pg, C['pasada_s'] + .05)
-                    if fin['carro'][0] < W: mal.append(f'al terminar, el carro sigue en la pantalla (borde izquierdo {fin["carro"][0]:.0f})')
+                    if (fin['carro'][0] < W) if DIR == 1 else (fin['carro'][2] > 0): mal.append(f'al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ({[round(v) for v in fin["carro"]]})')
+                    p4, p6 = en(pg, C['pasada_s'] * .4)['carro'], en(pg, C['pasada_s'] * .6)['carro']
+                    dx = (p6[0] + p6[2]) / 2 - (p4[0] + p4[2]) / 2; dy = (p6[1] + p6[3]) / 2 - (p4[1] + p4[3]) / 2; info['avance'] = [round(dx), round(dy, 1)]
+                    if dx * DIR <= 0: mal.append(f'el carro no va {"de derecha a izquierda" if DIR < 0 else "de izquierda a derecha"} (avanza {dx:.0f} px)')
+                    if PEND and dy * PEND * DIR <= 0: mal.append(f'el carro no {"baja" if PEND * DIR > 0 else "sube"} con la calle (se mueve {dy:.1f} px en vertical)')   # en pantalla, y crece hacia abajo: dy lleva el signo de PEND·dx
                     # la calle lisa: cada 0,05 s, la rueda que se ve y no está sobre la zona toca el piso
                     peor = 0; hondo = None; giro_peor = 0; giros = 0; prev = {}
                     for k in range(int(C['pasada_s'] / .05) + 1):
@@ -141,7 +150,7 @@ with sync_playwright() as p:
                             if not (0 <= w['cx'] <= W) or h[0] - r <= w['cx'] <= h[2] + r: prev.pop(n, None); continue
                             peor = max(peor, abs(fondo - yl(w['cx'])))
                             if n in prev:
-                                esp = (w['cx'] - prev[n][0]) / COS / r; d = (w['ang'] - prev[n][1] + math.pi) % (2 * math.pi) - math.pi
+                                esp = DIR * (w['cx'] - prev[n][0]) / COS / r; d = (w['ang'] - prev[n][1] + math.pi) % (2 * math.pi) - math.pi
                                 giro_peor = max(giro_peor, abs(d - esp)); giros += 1
                             prev[n] = (w['cx'], w['ang'])
                     info['piso_peor_px'] = round(peor, 2)

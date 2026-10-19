@@ -62,6 +62,12 @@ else:
     _C = charco()
     HUECO_X = 1830    # en el tercio izquierdo del charco (1683 a 2247): se ve en el Pro Max, que muestra hasta 2016–2088; ahí el agua va de 1540 a 1623
     assert _C[PISO, HUECO_X] and _C[:, HUECO_X - HUECO_W // 2:HUECO_X + HUECO_W // 2].any(0).all()
+# Wilmer, 19 oct 23:22Z: «es de derecha a izq entonces, que "baje"». SENTIDO=izq (lo de siempre con CHARCO=calle): el carro entra por la
+# derecha y baja con la calle. La simulación corre igual que siempre (de izquierda a derecha) en la calle espejada: el hueco en EW − HUECO_X y la
+# pendiente al revés; en la página el carro y la salpicada van dentro de .bz-espejo (scaleX(−1) del tamaño de la escena), así que en pantalla quedan
+# en su sitio y van al revés. El labio no se espeja: es el fondo y va en el sitio de verdad. Espejar el dibujo es como girarlo (regla 8: no dibuja).
+SENTIDO = os.environ.get('SENTIDO', 'izq' if CHARCO == 'calle' else 'der')
+HX, PS = (EW - HUECO_X, -PEND) if SENTIDO == 'izq' else (HUECO_X, PEND)   # el hueco y la pendiente en el marco de la simulación
 V0, FRENA, TAU = 480, .18, .7               # px/s; cuánto frena al caer (18 %) y en cuánto recupera
 W_RES, ZETA = 2 * math.pi * 2.4, .32        # resorte de la carrocería: 2,4 Hz, amortiguado
 CICLO, ESPERA = int(os.environ.get('CICLO', 60)), 4   # pasa una vez por minuto (antes cada 25 s); la primera vez, 4 s después de que entra la escena
@@ -75,12 +81,12 @@ def simula():
     atras = (de['centro'][0] - J['cuerpo']['caja'][0]) * s     # del eje de adelante al final del carro
     delante = (J['cuerpo']['caja'][2] - de['centro'][0]) * s
     F0, F1 = -delante - 10, EW + atras + 10                    # de afuera a la izquierda hasta afuera a la derecha
-    dip = lambda x: HUECO_D * math.cos(math.pi * (x - HUECO_X) / HUECO_W) ** 2 if abs(x - HUECO_X) < HUECO_W / 2 else 0.
+    dip = lambda x: HUECO_D * math.cos(math.pi * (x - HX) / HUECO_W) ** 2 if abs(x - HX) < HUECO_W / 2 else 0.
     dt = 1 / 240; t = 0; F = F0; v = V0; zf = zr = vf = vr = 0; giro = 0; golpes = []; filas = []
     while F < F1:
         yf, yr = dip(F), dip(F - base)
         for z, w in ((F, 'del'), (F - base, 'tras')):
-            if abs(z - HUECO_X) < 1.1 and not any(g[1] == w for g in golpes): golpes.append((t, w))
+            if abs(z - HX) < 1.1 and not any(g[1] == w for g in golpes): golpes.append((t, w))
         frena = sum(FRENA * math.exp(-(t - g[0]) / TAU) for g in golpes if g[1] == 'del' and t >= g[0])
         v = V0 * (1 - frena)
         af = W_RES ** 2 * (yf - zf) - 2 * ZETA * W_RES * vf; ar = W_RES ** 2 * (yr - zr) - 2 * ZETA * W_RES * vr
@@ -117,11 +123,14 @@ def piezas(out, pre, dens, fondo=None, mascara=None, calle=None):
     info = {'_nota': 'carro: left/top/width en % de la escena; dentro, cada pieza en % de la caja del carro. Fotogramas: [% del ciclo, ...]. '
                      'mueve: translate del carro en % de su ancho y alto; cuerpo: translateY en % del alto de la caja y giro en grados (positivo baja la nariz), '
                      'sobre el punto del piso entre las ruedas; ruedas: translateY en % de su alto y giro en grados.',
-            'ciclo_s': CICLO, 'espera_s': ESPERA}
-    if PEND:
+            'ciclo_s': CICLO, 'espera_s': ESPERA, 'sentido': SENTIDO}
+    if SENTIDO == 'izq':
+        info['_nota'] += (' sentido izq: el carro y la salpicada van dentro de .bz-espejo (la escena espejada con scaleX(-1)); sus fotogramas, '
+                          'la salpicada y pendiente_deg están en ese marco espejado. El labio y zona van en la escena de verdad.')
+    if PS:
         info['_nota'] += (' mueve lleva también translateY en % del alto de la caja: el carro sube con la calle; pendiente_deg: el giro de todo el carro'
                           ' (negativo levanta la nariz), sobre origen_cuerpo, el mismo en toda la pasada.')
-        info['pendiente_deg'] = round(math.degrees(math.atan(PEND)), 3)
+        info['pendiente_deg'] = round(math.degrees(math.atan(PS)), 3)
     pc = lambda v, t: round(v / t * 100, 3)
     info['caja'] = {'width': pc(cw * s, EW), 'aspect': [cw, ch], 'top': pc(PISO - (piso_img - caja[1]) * s, EH)}
     capas = {}
@@ -142,7 +151,7 @@ def piezas(out, pre, dens, fondo=None, mascara=None, calle=None):
         p = round(t / CICLO * 100, 3)
         x_izq = F - off * s
         xg = F - sim['base'] / 2                                    # el punto del piso entre las ruedas: ahí apoya el carro en la calle
-        fr['mueve'].append([p, round(x_izq / (cw * s) * 100, 2)] + ([round(PEND * (xg - HUECO_X) / (ch * s) * 100, 3)] if PEND else []))
+        fr['mueve'].append([p, round(x_izq / (cw * s) * 100, 2)] + ([round(PS * (xg - HX) / (ch * s) * 100, 3)] if PS else []))
         h = (zf + zr) / 2; th = math.degrees(math.atan2(zf - zr, sim['base']))
         fr['cuerpo'].append([p, round(h / alto_caja * 100, 3), round(th, 3)])
         for w, y in (('del', yf), ('tras', yr)):
@@ -168,7 +177,7 @@ def piezas(out, pre, dens, fondo=None, mascara=None, calle=None):
         esc = 1 if w == 'del' else .75
         sal.append({'rueda': w, 'inicio': round(t / CICLO * 100, 3), 'escala': esc})
     info['salpica'] = {'srcs': [f'{pre}carro-salpica-{i + 1}.png' for i in range(4)], 'cuadro_ms': SALPICA_MS,
-                       'left': pc(HUECO_X + 18 - SALPICA_ANCHO / 2, EW), 'width': pc(SALPICA_ANCHO, EW), 'bottom': pc(PISO + 16, EH), 'aspect': list(tam), 'golpes': sal}
+                       'left': pc(HX + 18 - SALPICA_ANCHO / 2, EW), 'width': pc(SALPICA_ANCHO, EW), 'bottom': pc(PISO + 16, EH), 'aspect': list(tam), 'golpes': sal}
     # el labio del charco: la escena misma, desde 2 px debajo del piso, en las columnas del charco. Tapa lo que baja de la llanta al
     # meterse al hueco: se ve hundirse en el agua. Son los mismos píxeles de la escena, así que quieto no se nota.
     esc = np.asarray(Image.open(ESC).convert('RGB')).astype(float)
@@ -252,13 +261,16 @@ def html_css(I, sel, pre=''):
                   + ''.join(f'<img class="bz-sp{k + 1}" src="{pre}{src}" alt="">' for k, src in enumerate(S['srcs'])) + '</div>' for i, g in enumerate(S['golpes']))
     html = (f'<div class="bz-carro" style="top:{C["top"]}%;width:{C["width"]}%;aspect-ratio:{C["aspect"][0]}/{C["aspect"][1]}">'
             f'<div class="bz-carro-c">{pieza("", c["pozo"])}</div>{pieza("bz-rueda bz-rueda-tras", c["rueda-tras"])}{pieza("bz-rueda bz-rueda-del", c["rueda-del"])}'
-            f'<div class="bz-carro-c">{pieza("", c["cuerpo"])}</div></div>' + sal + pieza('bz-labio', I['labio']))
+            f'<div class="bz-carro-c">{pieza("", c["cuerpo"])}</div></div>' + sal)
+    if I.get('sentido') == 'izq': html = '<div class="bz-espejo">' + html + '</div>'
+    html += pieza('bz-labio', I['labio'])
     if I.get('hueco'): html = pieza('bz-hueco', I['hueco']) + html   # el hueco nuevo (CHARCO=nuevo), quieto en la calle, detrás del carro
     F = I['fotogramas']; o = I['origen_cuerpo']
     kf = lambda nom, filas, f: f'@keyframes {nom}{{' + ''.join(f'{r[0]}%{{transform:{f(r)}}}' for r in filas) + f'100%{{transform:{f(filas[-1])}}}}}'
     th = I.get('pendiente_deg')
     mv = (lambda r: f'translate({r[1]}%,{r[2]}%) rotate({th}deg)') if th else (lambda r: f'translateX({r[1]}%)')
     css = ('.bz-carro{position:absolute;left:0;transform:translateX(-200%)' + (f';transform-origin:{o[0]}% {o[1]}%' if th else '') + '}\n'
+           + ('.bz-espejo{position:absolute;left:0;top:0;width:100%;height:100%;transform:scaleX(-1);pointer-events:none}\n' if I.get('sentido') == 'izq' else '') +
            '.bz-carro img,.bz-salpica img,.bz-labio' + (',.bz-hueco' if I.get('hueco') else '') + '{position:absolute;max-width:none;height:auto}\n'
            f'.bz-carro-c{{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:{o[0]}% {o[1]}%}}\n'
            f'{sel}.bz-carro{{animation:bzCarro {ciclo} linear {esp} infinite}}{sel}.bz-carro-c{{animation:bzCarroC {ciclo} linear {esp} infinite}}'
