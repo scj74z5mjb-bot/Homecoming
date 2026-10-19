@@ -1,0 +1,172 @@
+<title>Tanda v7.65 Textos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Una columna para leer en el teléfono; cada pregunta es una hoja con sus opciones en fila (o columna a lo angosto). */
+:root{
+  --papel:#F6F1E7; --tinta:#252B3A; --indigo:#304DB5; --celeste:#DBE5F1; --albaricoque:#F1B38C; --gris:#5E6577; --linea:#DAD3C4; --hoja:#FFFDF8;
+  --f-tit:"Fraunces",Georgia,serif; --f-txt:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#161A24;--tinta:#ECE7DC;--indigo:#9DB0F2;--celeste:#25304A;--albaricoque:#F1B38C;--gris:#A9AFBD;--linea:#343B4D;--hoja:#1E2330;color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#161A24;--tinta:#ECE7DC;--indigo:#9DB0F2;--celeste:#25304A;--albaricoque:#F1B38C;--gris:#A9AFBD;--linea:#343B4D;--hoja:#1E2330;color-scheme:dark}
+body{background:var(--papel);color:var(--tinta);font-family:var(--f-txt);font-size:17px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px calc(130px + env(safe-area-inset-bottom,0px));display:grid;gap:28px}
+h1,h2{font-family:var(--f-tit);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:22px}
+p{margin:0;max-width:65ch}
+.intro{display:grid;gap:10px}
+.small{color:var(--gris);font-size:15px}
+.q{background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:18px;display:grid;gap:14px}
+.q .num{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);font-weight:700}
+.opts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.opt{border:1px solid var(--linea);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start;min-width:0}
+.opt.rec{border:2px solid var(--indigo)}
+.tag{display:inline-block;font-weight:700}
+.rec .tag::after{content:" · recomendada";color:var(--indigo);font-weight:700}
+.fotos{display:grid;gap:8px}
+.fotos img{width:100%;height:auto;border-radius:8px;border:1px solid var(--linea);background:var(--celeste);cursor:zoom-in;display:block}
+.why{background:var(--celeste);border-radius:10px;padding:12px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{font:inherit;font-weight:700;min-width:56px;min-height:44px;border-radius:10px;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--indigo);color:var(--papel);border-color:var(--indigo)}
+.pick button:focus-visible,.copy:focus-visible{outline:3px solid var(--albaricoque);outline-offset:2px}
+.notes{display:grid;gap:16px}
+.answer{position:fixed;left:0;right:0;bottom:0;background:var(--hoja);border-top:1px solid var(--linea);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+.answer code{font-size:18px;font-weight:700;font-family:var(--f-txt);user-select:all}
+.copy{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--albaricoque);color:#252B3A;cursor:pointer}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh}
+dialog img{max-width:96vw;max-height:none;display:block}
+dialog::backdrop{background:rgba(10,12,18,.85)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>v7.65 · Textos: 5 preguntas</h1>
+    <p>Wil, son las últimas preguntas antes de construir la v7.65. Cada opción tiene su foto. La recomendada va marcada con su porqué. Abajo se arma tu respuesta: tocá las letras, copiala y pegala en el hilo de App.</p>
+    <p class="small">Las fotos están armadas a mano sobre la v7.64, porque la v7.65 todavía no existe. Son de Chromium con la letra Inter, de día y en español. No están comprobadas en iPhone. Tocá una foto para verla grande.</p>
+  </header>
+
+  <section class="q" id="p1" data-q="1">
+    <div class="num">Pregunta 1 · Hoja «Ya pagué»</div>
+    <h2>¿Dónde va «Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa»?</h2>
+    <p>La hoja nueva tiene el monto, dos cajitas («Bajó la deuda» y «Horas a casa») y «Cambiar intereses o fecha», que se abre. En una deuda con tasa, adentro siempre va otra línea, por ejemplo «Calculado con tu tasa (36%). Si tu estado de cuenta dice otro número, cambialo.» En un préstamo dice «comprobante»; las fotos son de un préstamo al 11.5%.</p>
+    <div class="opts">
+      <div class="opt rec" data-l="A"><span class="tag">A</span><p>Afuera, siempre, debajo de las cajitas. La línea de los intereses va adentro de «Cambiar…». Con eso abierto se ven las dos (hoy la regla es una sola línea de ayuda). Si el pago no alcanza, sale «Este pago no alcanza…» en su lugar.</p>
+        <div class="fotos"><img src="fotos/p1-a-440-cerrado.png" alt="A, cerrado, a 440" loading="lazy"><img src="fotos/p1-a-440-abierto.png" alt="A, abierto, a 440" loading="lazy"><img src="fotos/p1-a-320-cerrado.png" alt="A, cerrado, a 320" loading="lazy"></div></div>
+      <div class="opt" data-l="B"><span class="tag">B</span><p>Adentro de «Cambiar…», como la maqueta Q. Una sola línea. Pero en una tarjeta o un préstamo con tasa, la frase no sale nunca: adentro va la de los intereses. Solo se ve con tasa 0.</p>
+        <div class="fotos"><img src="fotos/p1-b-440-cerrado.png" alt="B, cerrado, a 440" loading="lazy"><img src="fotos/p1-b-440-abierto.png" alt="B, abierto, a 440" loading="lazy"><img src="fotos/p1-b-320-cerrado.png" alt="B, cerrado, a 320" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué A:</b> elegiste esa frase para explicar por qué «Bajó la deuda» es menos que lo que pagaste. Con B, en casi todas las deudas no aparece nunca. Lo que cuesta A: con pólizas no es exacta (lo aceptaste el 17 oct; la cajita sí da lo real), y con «Cambiar…» abierto hay dos líneas de ayuda.</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 1"></div>
+  </section>
+
+  <section class="q" id="p2" data-q="2">
+    <div class="num">Pregunta 2 · ¿Y si…? con cajitas</div>
+    <h2>¿Cómo dice los intereses y los meses?</h2>
+    <p>A veces una plata extra te hace terminar antes pero pagar más intereses. Hoy la frase lo dice («…pero pagás ₡N más de intereses»). La maqueta solo tiene «Menos intereses». Y con «Me entra más», si no terminás antes, diría «0 meses».</p>
+    <div class="opts">
+      <div class="opt rec" data-l="A"><span class="tag">A</span><p>Una cajita nueva, «Más intereses», cuando suben. «El mes en que terminás todo no cambia.» en vez de «0 meses». Y sin cajita de intereses cuando dan ₡0.</p>
+        <div class="fotos"><img src="fotos/p2-a-440-mas-intereses.png" alt="A, más intereses" loading="lazy"><img src="fotos/p2-a-440-me-entra-mas-0-meses.png" alt="A, ningún mes se mueve" loading="lazy"><img src="fotos/p2-a-440-solo-cuotas.png" alt="A, solo compras a cuotas, a 440" loading="lazy"><img src="fotos/p2-a-320-solo-cuotas.png" alt="A, solo compras a cuotas, a 320" loading="lazy"></div></div>
+      <div class="opt" data-l="B"><span class="tag">B</span><p>Sin «Más intereses»: en ese caso queda la frase de hoy. Lo demás igual que A («no cambia» en vez de «0 meses», sin cajita de ₡0).</p>
+        <div class="fotos"><img src="fotos/p2-b-440-mas-intereses.png" alt="B, más intereses con la frase de hoy" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué A:</b> dice lo mismo que la frase de hoy, pero en cajitas, como pediste, y sin cajitas que digan «₡0» o «0 meses».</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 2"></div>
+  </section>
+
+  <section class="q" id="p3" data-q="3">
+    <div class="num">Pregunta 3 · Seis textos nuevos</div>
+    <h2>¿Aprobás estos seis textos?</h2>
+    <p>1. «Pagos de este mes», bajo el botón de recordatorios: «Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez.»<br>
+    2. ¿Y si…?: «Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡X a Tarjeta y ₡Y a Préstamo.»<br>
+    3. Hoy, tasa supuesta: «Supuse 20% al año. Si sabés tu tasa, cambiala en Deudas.»<br>
+    4. ¿Y si…?: «Tarjeta queda pagada. Los otros ₡X van a Préstamo.»<br>
+    5. ¿Y si…?: «Quedan pagadas Tarjeta y Préstamo. Los otros ₡X van a Carro.»<br>
+    6. ¿Y si…?: «Quedan pagadas todas tus deudas. Los otros ₡X son tuyos: ponelos en tu ahorro.»</p>
+    <p class="small">El inglés lo revisa Marco al final.</p>
+    <div class="opts">
+      <div class="opt rec" data-l="A"><span class="tag">A</span><p>Las apruebo todas.</p>
+        <div class="fotos"><img src="fotos/p3-a-440-seis-lugares.png" alt="A, los seis lugares" loading="lazy"></div></div>
+      <div class="opt" data-l="B"><span class="tag">B</span><p>Ninguna. Del 1 al 3 quedan los de hoy. En ¿Y si…? (que igual va con cajitas) arriba sale solo «Tarjeta queda pagada.» y lo que sobra se lee en la instrucción de hoy. Con todas pagadas no sale «son tuyos: ponelos en tu ahorro». En la foto, «20 %» lleva espacio porque es la v7.64; con cualquier opción se quita.</p>
+        <div class="fotos"><img src="fotos/p3-b-440-seis-lugares.png" alt="B, los seis lugares" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué A:</b> del 1 al 3 son los textos cortos de la maqueta que ya aprobaste («los textos reducidos todos queda super»), con un arreglo cada uno para que nombren lo que de verdad hay en la app. Del 4 al 6 son frases de la maqueta que ya viste, juntas en una.</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 3"></div>
+  </section>
+
+  <section class="q" id="p4" data-q="4">
+    <div class="num">Pregunta 4 · Armá tu plan, paso 2</div>
+    <h2>¿Cómo muestra lo que ya pagás al mes?</h2>
+    <p>Hoy dice «Tus pagos suman <b>₡35,000</b> al mes. Eso ya está contado.» y después pregunta «¿Cuánto más podés pagar cada mes, además de esos ₡35,000?». El monto sale dos veces. Esa pregunta larga la aprobaste así el 28 sep: A y C se apartan de eso.</p>
+    <div class="opts">
+      <div class="opt rec" data-l="A"><span class="tag">A</span><p>Como la maqueta: una cajita «Tus pagos · ₡35,000 · al mes, ya está contado» y la pregunta corta, «¿Cuánto más podés pagar cada mes?».</p>
+        <div class="fotos"><img src="fotos/p4-a-440-paso2.png" alt="A, a 440" loading="lazy"><img src="fotos/p4-a-320-paso2.png" alt="A, a 320" loading="lazy"></div></div>
+      <div class="opt" data-l="B"><span class="tag">B</span><p>Como hoy: la frase y la pregunta con el monto.</p>
+        <div class="fotos"><img src="fotos/p4-b-440-paso2.png" alt="B, a 440" loading="lazy"><img src="fotos/p4-b-320-paso2.png" alt="B, a 320" loading="lazy"></div></div>
+      <div class="opt" data-l="C"><span class="tag">C</span><p>La frase de hoy y la pregunta corta, sin cajita.</p>
+        <div class="fotos"><img src="fotos/p4-c-440-paso2.png" alt="C, a 440" loading="lazy"><img src="fotos/p4-c-320-paso2.png" alt="C, a 320" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué A:</b> el monto sale una vez, en una cajita como las del resto de la app, y es el texto corto que aprobaste. C también lo deja una vez y cambia menos: la diferencia es solo frase o cajita.</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 4"></div>
+  </section>
+
+  <section class="q" id="p5" data-q="5">
+    <div class="num">Pregunta 5 · «El máximo legal»</div>
+    <h2>¿Qué hacemos con «el máximo legal» cuando cambie el tope en enero?</h2>
+    <p>Si alguien no sabe su tasa, la app usa el tope del BCCR de ese día (hoy 36.48%) y dice «el máximo legal» en tres lugares: Hoy, la hoja de la deuda y la tabla de «Debés en total». En enero el tope cambia y la tasa guardada no: desde ahí la frase podría decir «el máximo legal» con un número que ya no lo es. Además un consejo dice «de julio a diciembre de 2026». Vos dijiste: «pensemos en como se lo explicamos a la gente».</p>
+    <div class="opts">
+      <div class="opt rec" data-l="A"><span class="tag">A</span><p>No se toca ahora. En diciembre te traigo una propuesta con el tope nuevo y fotos, antes de que cambie.</p>
+        <div class="fotos"><img src="fotos/p5-a-440-maximo-legal.png" alt="A, los tres lugares como hoy" loading="lazy"></div></div>
+      <div class="opt" data-l="B"><span class="tag">B</span><p>Ahora: «el máximo legal cuando la anotaste» en los tres lugares, y el consejo del tope deja de salir desde el 1 de enero hasta que se actualice.</p>
+        <div class="fotos"><img src="fotos/p5-b-440-maximo-legal.png" alt="B, los tres lugares con «cuando la anotaste»" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué A:</b> B arregla solo las palabras. Lo de fondo es si la tasa guardada se actualiza con el tope nuevo, y eso cambia el plan, las fechas y las horas: es matemática. Si en diciembre se decide actualizarla, B se rehace. Antes del 1 de enero nadie ve una frase falsa.</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 5"></div>
+  </section>
+
+  <section class="q notes" id="notas">
+    <div class="num">Para que sepás · sin pregunta</div>
+    <h2>Cuatro cosas que van en la v7.65</h2>
+    <p><b>La tarjeta del nombre sale de Hoy</b>, como pediste el 14 oct («me estorba ver el como te gustaría que te llame en hoy»). El nombre se sigue preguntando en la bienvenida y se cambia en Ajustes, «Cómo te llamo».</p>
+    <div class="opts"><div class="fotos"><img src="fotos/n-6n15-hoy-320x568-sin-tarjeta-nombre.png" alt="Hoy a 320 sin la tarjeta del nombre" loading="lazy"></div><div class="fotos"><img src="fotos/n-6n15-ajustes-como-te-llamo-440.png" alt="Ajustes, Cómo te llamo" loading="lazy"></div></div>
+    <p><b>Paso 4 de Armá tu plan:</b> entran las frases cortas que aprobaste. Cuando hay deudas por anotar o compras a cuotas, queda la frase larga de hoy.</p>
+    <div class="opts"><div class="fotos"><img src="fotos/n-6n9g-paso4-avalancha-frase-corta-440.png" alt="Paso 4, frase corta" loading="lazy"></div><div class="fotos"><img src="fotos/n-6n9g-paso4-avalancha-frase-larga-440.png" alt="Paso 4, frase larga" loading="lazy"></div></div>
+    <p><b>«Siguiente paso» en Tu plata</b> usa el mes corto con punto, «ago. 2027». El 9 oct elegiste para esta cajita «ago 2027», sin punto; el 17 oct decidiste el mes corto con punto para toda la app, y manda lo último. Si lo querés sin punto, cambia en toda la app.</p>
+    <div class="opts"><div class="fotos"><img src="fotos/n-q15-tu-plata-siguiente-paso-440.png" alt="Siguiente paso en Tu plata" loading="lazy"></div></div>
+    <p><b>«Pagadas 3 de 3» sin ✓</b> puede salir en dos casos raros, como en la maqueta. Se queda así.</p>
+    <div class="opts"><div class="fotos"><img src="fotos/n-x29-pagadas-3-de-3-440.png" alt="Pagadas 3 de 3 sin visto" loading="lazy"></div></div>
+  </section>
+</div>
+
+<div class="answer" aria-live="polite"><span>Tu respuesta:</span><code id="ans">1A 2A 3A 4A 5A</code><button class="copy" id="copy" type="button">Copiar</button></div>
+<dialog id="big"><img id="bigimg" alt=""></dialog>
+
+<script>
+(function(){
+  var sel={};
+  document.querySelectorAll('.q[data-q]').forEach(function(q){
+    var n=q.dataset.q, box=q.querySelector('.pick');
+    var rec=q.querySelector('.opt.rec'); sel[n]=rec?rec.dataset.l:'A';
+    q.querySelectorAll('.opt').forEach(function(o){
+      var b=document.createElement('button'); b.type='button'; b.id='p'+n+o.dataset.l; b.textContent=n+o.dataset.l;
+      b.setAttribute('aria-pressed', o.dataset.l===sel[n]?'true':'false');
+      b.addEventListener('click',function(){sel[n]=o.dataset.l;q.dataset.touched='1'; box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false')}); upd();});
+      box.appendChild(b);
+    });
+  });
+  var ans=document.getElementById('ans');
+  function upd(){ans.textContent=Object.keys(sel).sort().map(function(k){return k+sel[k]}).join(' ');}
+  upd();
+  var c=document.getElementById('copy');
+  c.addEventListener('click',function(){
+    var t=ans.textContent;
+    function fallback(){var r=document.createRange();r.selectNodeContents(ans);var s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Seleccionado';setTimeout(function(){c.textContent='Copiar'},2500);}
+    try{navigator.clipboard.writeText(t).then(function(){c.textContent='Copiado';setTimeout(function(){c.textContent='Copiar'},1500)},fallback);}catch(e){fallback();}
+  });
+  var d=document.getElementById('big'), bi=document.getElementById('bigimg');
+  document.querySelectorAll('.fotos img').forEach(function(i){i.addEventListener('click',function(){bi.src=i.src;bi.alt=i.alt;try{d.showModal()}catch(e){}})});
+  d.addEventListener('click',function(){d.close()});
+})();
+</script>
