@@ -8,9 +8,9 @@ from _comun import *
 
 PALABRA = {'es': re.compile(r'\b(cuota|cuotas|mínimo|mínimos)\b', re.I), 'en': re.compile(r'\b(installment|installments|minimum|minimums)\b', re.I)}
 TXT = {'es': dict(nombre='Todas mis deudas', fila='₡150,000 al mes · 20% · toca pagar el 15', pagos='Tus pagos',
-                  sub='Tus pagos suman ₡150,000 al mes.', mas='₡20,000 más que tus pagos'),
+                  sub='Tus pagos suman ₡150,000 al mes.', mas='₡20,000 más que tus pagos', dia='toca pagar el 15'),
        'en': dict(nombre='All my debts', fila='₡150,000 a month · 20% · due on the 15th', pagos='Your payments',
-                  sub='Your payments add up to ₡150,000 a month.', mas='₡20,000 more than your payments')}
+                  sub='Your payments add up to ₡150,000 a month.', mas='₡20,000 more than your payments', dia='due on the 15th')}
 
 
 async def cambiar_mi_pago(pg, mas=None):
@@ -28,7 +28,10 @@ async def revisar(pg, R, lang):
     T = TXT[lang]; P = PALABRA[lang]
     fila = await fila_de(pg, T['nombre'])
     R[f'{lang}_fila'] = fila
-    R[f'ok_{lang}_fila'] = fila == T['fila']
+    R[f'ok_{lang}_fila'] = fila == T['fila']   # v7.64 · la fila es la de la lista (6m.4 d): con una sola deuda la lista no sale y filas_deudas la arma a la fuerza (ver en_lista)
+    # v7.64 · 6m.4 c: lo que la persona ve de esta deuda al abrir Deudas es la tarjeta del carrusel: el nombre y el día, sin «cuota» ni «mínimo»
+    tj = await tarjetas_deudas(pg); R[f'{lang}_tarjeta'] = tj
+    R[f'ok_{lang}_tarjeta'] = len(tj) == 1 and tj[0][0] == T['nombre'] and tj[0][1] == T['dia'] and not P.search(' '.join(tj[0]))
     des = await desglose_plan(pg)
     R[f'{lang}_tu_plan'] = des
     R[f'ok_{lang}_tu_plan_tus_pagos'] = bool(des) and des[0][0] == T['pagos'] and not any(P.search(x[0]) for x in des)
