@@ -70,7 +70,7 @@ HOJAS = [
     ('ya_pague', 'today', '#view [data-action=pay]'),
     ('plata_extra', 'today', '#view [data-action=extra]'),
     ('debes_en_total', 'debts', '#view [data-action=total]'),
-    ('una_deuda', 'debts', '#view .row-btn'),
+    ('una_deuda', 'debts', '#view .dcar-card'),   # v7.64 (6m.4 c): «Tus deudas» arranca en carrusel; la tarjeta de una deuda abre su hoja (antes: la fila .row-btn de la lista)
     ('y_si', 'debts', '#view [data-action=whatif]'),
     ('pago_al_mes', 'debts', '#view [data-action=budget]'),
     ('lo_basico', 'savings', '#view [data-action=ess]'),
@@ -124,12 +124,15 @@ const cajita=(k)=>{const r=k.getBoundingClientRect();const hs=hojas(k).filter(h=
   const numEls=hs.filter(h=>/\\d/.test(h.t));let num=null;for(const h of numEls){const fs=parseFloat(getComputedStyle(h.el).fontSize);if(!num||fs>num.fs+0.1)num={...h,fs}}
   const rot=hs.length?hs.slice().sort((a,b)=>a.r.top-b.r.top||a.r.left-b.r.left)[0]:null;
   let gap=null;if(rot&&num&&rot.el!==num.el){const rg=document.createRange();rg.selectNodeContents(rot.el);const rr=rg.getBoundingClientRect();gap=Math.round((num.el.getBoundingClientRect().top-rr.bottom)*10)/10}
-  const c=fl.length?fl[fl.length-1].r:null;const derecha=c?Math.max(...hs.map(h=>h.r.right)):null;
-  return {texto:n(k.textContent).slice(0,60),rect:[Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)],fondo:getComputedStyle(k).backgroundColor,
+  const c=fl.length?fl[fl.length-1].r:null;
+  /* v7.64: «a la derecha de su texto» = a la derecha del texto que va en el renglón de la flechita (el rótulo). Un renglón de más abajo (la línea de «menos de un mes de lo básico») puede llegar al borde del
+     relleno (16 px), 7 px más allá de la flechita (23 px del borde), sin tocarla: está debajo, no a su lado. Se cuentan los textos que empiezan arriba del borde de abajo de la flecha. */
+  const enFila=c?hs.filter(h=>h.r.top<c.bottom):[];const derecha=c&&enFila.length?Math.max(...enFila.map(h=>h.r.right)):null;
+  return {texto:n(k.textContent).slice(0,60),rect:[Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)],fondo:getComputedStyle(k).backgroundColor,borde:getComputedStyle(k).borderTopColor,
     es_boton:!!boton,botones_dentro:dentro.length,enlace:hs.some(h=>/^(Ver|See) /.test(h.t)),
     rotulo:rot?rot.t:null,rotulo_visto:rot?n(rot.el.innerText):null,rotulo_el:rot?rot.el:null,numero:num?num.t:null,gap,
     flecha:c?{right:Math.round(c.right*10)/10,top:Math.round(c.top),bottom:Math.round(c.bottom)}:null,
-    flecha_arriba:!!(c&&num&&c.bottom<=num.el.getBoundingClientRect().top+1),flecha_a_la_derecha:!!(c&&c.right>=derecha-1),
+    flecha_arriba:!!(c&&num&&c.bottom<=num.el.getBoundingClientRect().top+1),flecha_a_la_derecha:!!(c&&derecha!==null&&c.right>=derecha-1),
     flechas:fl.length,texto_dentro:hs.every(h=>h.r.left>=r.left-1&&h.r.right<=r.right+1&&h.r.top>=r.top-1&&h.r.bottom<=r.bottom+1)}};
 """
 
@@ -137,7 +140,8 @@ const cajita=(k)=>{const r=k.getBoundingClientRect();const hs=hojas(k).filter(h=
 async def cajitas(pg):
     """Los grupos de cajitas que se ven en la raíz (hoja abierta o pantalla): [{items: [...], donde: 'hoja'|'pestana'}]."""
     return await pg.evaluate("()=>{" + CAJITAS_JS + RAIZ_JS + """const R=raiz();const enHoja=R.id==='sheet';
-      return grupos(R).map(g=>({donde:enHoja?'hoja':'pestana',cabe:g.scrollWidth<=g.clientWidth+1&&g.getBoundingClientRect().right<=innerWidth+0.5&&g.getBoundingClientRect().left>=-0.5,items:[...g.children].filter(vis).map(k=>{const c=cajita(k);delete c.rotulo_el;return c})}))}""")
+      return grupos(R).map(g=>({donde:enHoja?'hoja':'pestana',en_tarjeta:!enHoja&&(()=>{let x=g.parentElement;while(x&&x!==document.body){if(esCaja(x))return true;x=x.parentElement}return false})(),   /* por su forma, no por su clase: un ancestro con fondo o borde y radio de 6 px o más */
+      cabe:g.scrollWidth<=g.clientWidth+1&&g.getBoundingClientRect().right<=innerWidth+0.5&&g.getBoundingClientRect().left>=-0.5,items:[...g.children].filter(vis).map(k=>{const c=cajita(k);delete c.rotulo_el;return c})}))}""")
 
 
 async def color_token(pg, var):
