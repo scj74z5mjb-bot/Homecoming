@@ -811,11 +811,18 @@ async def pagar(pg, did, monto):
     """«Ya pagué» desde la lista del mes (trabajo-ve23/v.py): el botón de esa deuda, el monto, intereses 0, «Confirmar»."""
     await ir(pg, 'today'); await pg.evaluate("closeSheet(true)")
     await pg.evaluate("shMonth()"); await esperar(pg, 500)
-    btn = pg.locator(f'#payList [data-action=pay][data-id="{did}"]')
-    if await btn.count():
-        await btn.first.click()
-    else:
+    # v7.64 · P23 (L32 5c): se elige la fila de esa deuda y se toca el único «Ya pagué» (#mpPay). Si la fila no está, la prueba falla;
+    # si ya está pagada este mes (no se puede elegir), se anota como antes desde su hoja de pago
+    fila = pg.locator(f'#payList .mp-row[data-id="{did}"]')
+    assert await fila.count(), f'qtest.pagar: no está la fila de {did} en «Pagos de este mes»'
+    if 'done' in (await fila.first.get_attribute('class') or ''):
         await pg.evaluate("d=>shPay(d,0)", did)
+    else:
+        # se toca la fila del lado del monto: junto al nombre está la flechita «›» (otro botón, 44 × 44, abre la deuda; 6m.9)
+        pk = fila.first.locator('.mp-pick'); bb = await pk.bounding_box()
+        await pk.click(position={'x': bb['width'] - 24, 'y': bb['height'] / 2}); await esperar(pg, 200)
+        assert await pg.locator(f'#mpPay[data-id="{did}"]').count(), f'qtest.pagar: «Ya pagué» no quedó en {did}'
+        await pg.click('#mpPay')
     await esperar(pg, 500)
     await pg.fill('#pTotal', str(monto))
     for c in ('#pInt', '#pIns'):
