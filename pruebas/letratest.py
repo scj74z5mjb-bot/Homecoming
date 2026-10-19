@@ -3,7 +3,8 @@ contenedor y, aparte, con FONTCONFIG_FILE=$PWD/letra-angosta.conf; las dos tiene
   t1  Tu plata, «Cuando te pagan, en este orden»: el borde derecho de todos los montos (filas y «Lo que te queda») en la misma
       columna (±1 px: con Inter la fila del ahorro queda 0,8 px corta desde antes) a 320, 340, 341 y 390 px, en español y en inglés (punto 20; la medida la propuso la revisión del 13 oct:
       a ≤340 la fila del total quedaba 6 px corrida porque es .mn-tot, no .row-btn).
-  t2  la fila del ahorro: «Apartá tu ahorro de emergencia» en 2 renglones como mucho a 320 (punto 20).
+  t2  la fila del ahorro: «Apartá tu ahorro de emergencia» en 2 renglones como mucho a 320 (punto 20). Desde la v7.65 (spec 6n.4 d, X19) la fila
+      se llama «Ahorro de emergencia»; a 320 sigue en 2 renglones como mucho (X19 del borrador decía «en uno»: medido, con Inter va en dos).
   t3  (con los datos de ejemplo, 2 px; con montos chicos, 1,5 px: el piso de diseño es 1,8) el «−» de cada monto queda a 2 px o más del último carácter del nombre, a la misma altura, a 320, 330, 340, 341 y 390 px, es/en (corrección del punto 20,
       13 oct, tarjeta app-p16 «A»: con 6 px entre columnas el signo, que cuelga 10,2 px, se montaba hasta 4 px sobre el nombre; en la v7.59.1 el mínimo es +4,3).
 Uso: CHROME=... python letratest.py [carpeta-de-la-app]   (usa assert; sin errores de consola)"""
@@ -14,7 +15,7 @@ APP = 'file://' + os.path.join(os.path.abspath(sys.argv[1] if len(sys.argv) > 1 
 CHROME = os.environ.get('CHROME') or None
 MIDE = """(()=>{const o=document.getElementById('payOrder');if(!o)return null;
   const a=[...o.querySelectorAll('.row-btn .amt, .mn-tot .amt')].map(e=>Math.round(e.getBoundingClientRect().right*10)/10);
-  const f=[...o.querySelectorAll('.row-btn')].find(r=>/^(Apartá tu ahorro de emergencia|Set aside your emergency savings)/.test(r.querySelector('.name').firstChild.textContent.trim()));
+  const f=[...o.querySelectorAll('.row-btn')].find(r=>/^(Ahorro de emergencia|Emergency savings)/.test(r.querySelector('.name').firstChild.textContent.trim()));
   let ren=null;if(f){const n=f.querySelector('.name').firstChild,r=document.createRange();r.selectNodeContents(n);ren=new Set([...r.getClientRects()].map(q=>Math.round(q.top))).size;}
   return {bordes:a,total:!!o.querySelector('.mn-tot'),renglones_ahorro:ren};})()"""
 # t3: distancia entre el borde izquierdo del «−» y el borde derecho del último carácter del nombre a esa altura (solo letras: los renglones, no la caja)

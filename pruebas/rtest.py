@@ -271,8 +271,9 @@ const foto=()=>{const s=document.getElementById('sheet'),t=document.getElementBy
 return {N,nodos,dinero,lista,titulo,filas,total,tarjeta,tarjetaArriba,numArriba,arriba,hoy,hoja,abierta,recibo,pestana,botones,renglones,renglonesEtiqueta,renglonesFila,partidas,montoAlMes,signos,rayas,marco,marcar,caja,vis,foto};})();
 """
 
-ROWS_ES = ['Te llega al mes', 'Lo básico', 'Tus deudas', 'Apartá tu ahorro de emergencia', 'Gastos del año']
-FONDO_RE = r'^(Apartá tu ahorro de emergencia|Set aside your emergency savings)$'
+# v7.65 · spec 6n.4 d (L32 2c): la fila del ahorro se llama «Ahorro de emergencia» / «Emergency savings» (antes «Apartá tu ahorro de emergencia»)
+ROWS_ES = ['Te llega al mes', 'Lo básico', 'Tus deudas', 'Ahorro de emergencia', 'Gastos del año']
+FONDO_RE = r'^(Ahorro de emergencia|Emergency savings)$'
 DEUDAS_RE = r'^(Tus deudas|Your debts)$'
 INGRESO_RE = r'^(Te llega al mes|What comes in each month)$'
 # las filas del recibo de Hoy (6l R: «No entra: nombres nuevos en el recibo»; en inglés solo cambia la primera)
