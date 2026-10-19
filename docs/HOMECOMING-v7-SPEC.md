@@ -2375,7 +2375,7 @@ Cada prueba la escribe otro agente desde este texto y se la ve fallar con la v7.
 | `ct_today3_b` (cambia) | Es un cálculo: lo que te queda hasta tu día de pago. | It is an estimate: what you have left until your payday. | «Ver de dónde sale» se va |
 | `mp_pick_row` | Elegir {name} para anotar el pago | Choose {name} to record the payment | lector de pantalla |
 | `mp_open_debt` | Abrir {name} | Open {name} | lector de pantalla |
-| `sw_hint` | Deslizá una deuda para anotar su pago. | Swipe a debt to record its payment. | P2. Propuesta A, recomendada; en tarjeta a Wilmer el 19 oct (A, B o C). Sin respuesta en 24 h vale A (regla 24 h) |
+| `sw_hint` | Deslizá una deuda para anotar su pago. | Swipe a debt to record its payment. | P2. **Decidido: Wilmer eligió «A» en la tarjeta (19 oct, 14:18:40Z = 8:18 a. m. CR)** |
 
 `agui_h` («TU AGUINALDO») deja de usarse en la hoja (choque 21). Ningún texto entra con prefijo `px_` (plan §1, punto 4). El inglés lo revisa Marco una vez, al final (libro, ING).
 
