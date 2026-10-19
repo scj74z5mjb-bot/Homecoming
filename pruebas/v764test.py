@@ -1,5 +1,5 @@
 """v764test.py · pruebas de la v7.64 («Pantallas»), escritas desde el spec «6m, v7.64 · Las pantallas» (aprobado por Wilmer el 17 oct, 23:37:13Z),
-8f y «Pruebas de la v7.64». Un archivo por regla en pruebas/v764/ (q01 a q25); el ayudante es v764/_v764.py.
+8f y «Pruebas de la v7.64». Un archivo por regla en pruebas/v764/ (q01 a q27); el ayudante es v764/_v764.py.
 Regla 12: quien escribió esto no leyó cómo se construye la v7.64. De la app solo se usa lo que ya existía en la v7.63 para LLEGAR a cada
 pantalla (pestañas, Ajustes, data-action de las hojas que no cambian, claves del diccionario, #view, #sheet, #tour); lo nuevo se busca por su
 texto (el del spec) o por su forma, y se mide en lo dibujado. Lo que tiene números va contra modelos escritos desde el spec (_v764.py).
@@ -31,6 +31,7 @@ Casos (con la v7.63, d36e0d2, la del contenedor; salidas en el scratchpad de la 
   q24  siempre: esc(), «(?<», :root, caché, letra 14 y toques 44                          falla: sin carrusel ni lista, caché v7.63
   q25  pruebas/v763/p16.py tiene que pasar                                               falla: no hay cajitas
   q26  las filas de la lista de Deudas no tapan las pestañas al bajar                    falla: la fila (z-index 1) queda encima
+  q27  después de deslizar, el primer toque fuera de una fila funciona                  falla: ese toque no hace nada
 Ninguno pasa entero con la v7.63. Para ver que cada uno puede pasar y fallar, se corrió contra maquetas sobre la v7.63 hechas fuera del repo
 (pasan) y contra mutaciones (q12 sin velo, q15–q24 con su pieza mal); ver el informe de la coordinación.
 
@@ -50,7 +51,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v764'))
 from _v764 import correr_casos  # noqa: E402
 
-NOMBRES = ['q%02d' % i for i in range(1, 27)]
+NOMBRES = ['q%02d' % i for i in range(1, 28)]
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES]
 
 if __name__ == '__main__':
