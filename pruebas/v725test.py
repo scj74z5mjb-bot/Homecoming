@@ -145,8 +145,8 @@ async def main():
     h=await pg.evaluate("hoursFloor()")
     rows=await pg.evaluate("Object.values(payHours()).reduce((a,x)=>a+x,0)")
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(2300)
-    # v7.64 · spec 6m.1 g: «Horas a casa» se fue de Hoy (sigue en Progreso, el tarrito y el historial). Hoy tiene la cajita de las horas de la deuda: tiene que ser la suma de las horas de cada deuda (debtHours, v7.28)
-    hoy_h=await pg.evaluate(f"({MONEY})(document.querySelector('#hoursCard .num [data-roll]').textContent)"); hoy_deuda=await pg.evaluate("Object.values(debtHours()).reduce((a,x)=>a+x,0)")
+    # v7.64 · spec 6m.1 g: «Horas a casa» se fue de Hoy (sigue en Progreso, el tarrito y el historial). Hoy tiene la cajita de las horas de la deuda: saldo ÷ valor de la hora, sin las cuotas si hay deudas con intereses
+    hoy_h=await pg.evaluate(f"({MONEY})(document.querySelector('#hoursCard .num [data-roll]').textContent)"); hoy_deuda=await pg.evaluate("(()=>{const vivas=S.debts.filter(d=>d.balance>.005),hot=vivas.some(d=>d.apr>0);return Math.round(S.debts.reduce((s,d)=>s+(hot&&d.type==='cuotas'?0:d.balance),0)/hourly())})()")  # cuenta escrita en la prueba (spec 6l D2: con intereses, las cuotas no entran en las horas de Hoy), no debtHours() de la app
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(2300)
     # v7.52 · Progreso B (spec 6l A, F4): en la pantalla quedan los tres últimos pagos; las filas de todos se leen en su hoja («Ver los N pagos»)
     prog=await pg.evaluate(f"(()=>{{const m={MONEY},jar=m(document.querySelector('#jarHero .big').textContent);shPays();return {{jar,rows:[...document.querySelectorAll('#paysList [data-action=dhist][data-p] .amt small')].reduce((a,e)=>a+m(e.textContent),0)}}}})()")
