@@ -27,7 +27,7 @@ async def main():
     #    settings/ess/budget_save_returns_to_receipt, fund_focuses_fund, close_child_returns_parent, back_closes_receipt, receipt_texts) salen.
     #    «Ver de dónde sale ›» lleva a «Tu mes», y desde ahí «Te llega al mes» abre su campo
     ctx,pg,errs=await nueva()
-    await pg.click('#untilCard .door'); await w(pg,900)
+    await pg.click('#untilCard'); await w(pg,900)   # v7.64 · 6m.2 a: la cajita «Hasta tu día de pago» es el botón y lleva a «Tu mes» (6m.1 f 2)
     R['door_goes_to_tu_mes']=await pg.evaluate("tab==='savings'&&!sheetOpen()&&!!document.getElementById('payOrder')")
     await pg.click('#payOrder [data-f=sSal]'); await w(pg,500)
     R['income_focuses_salary']=await pg.evaluate("document.activeElement&&document.activeElement.id")=='sSal'
@@ -40,9 +40,14 @@ async def main():
     await pg.evaluate("tab='debts';render()"); await w(pg)
     acts=await pg.evaluate("[...document.querySelectorAll('#view [data-id]')].filter(e=>S.debts.some(d=>d.id===e.dataset.id)).map(e=>e.dataset.action)")
     R['debt_taps_all_dhist']=len(acts)>0 and all(a in ('dhist','pay') for a in acts)
-    await pg.click('#view .row-btn[data-action=dhist] >> nth=0'); await w(pg)
+    await pg.click('#view .dcar-card >> nth=0'); await w(pg)   # v7.64 · 6m.4 c: la tarjeta del carrusel abre la hoja de la deuda; la fila de la lista abre la misma (abajo)
     body=(await pg.inner_text('#sheetBody')).lower()
     R['debt_view_has_data']=all(x.lower() in body for x in ('Tu deuda','Sus datos','Saldo','Tasa al año','Pago mínimo','Día que toca pagar','Historial de pagos'))  # spec 6l A (F3 · G0): para la deuda, «Día que toca pagar»
+    await pg.evaluate("closeSheet(true);dList=true;render(true)"); await w(pg)
+    await pg.click('#view .row-btn[data-action=dhist] >> nth=0'); await w(pg)
+    R['list_row_opens_same_debt_view']=await pg.evaluate("SHCUR&&SHCUR.k.startsWith('hist:')&&!!document.querySelector('#sheetBody .dv')&&SH.length===0")
+    await pg.evaluate("closeSheet(true);dList=false;render(true)"); await w(pg)
+    await pg.click('#view .dcar-card >> nth=0'); await w(pg)
     await pg.click('#sheetBody .dv .rc-edit'); await w(pg)
     R['change_opens_form']=await pg.evaluate("!!document.querySelector('#sheetBody #dBal')")
     await pg.fill('#dBal','600000'); await pg.click('[data-action=debt-save]'); await w(pg)
@@ -54,7 +59,7 @@ async def main():
     await pg.go_back(); await w(pg)
     R['back_returns_to_total']=(await st(pg))['cur']=='total'
     await pg.evaluate("closeSheet(true)"); await w(pg)
-    await pg.click('#planCard .wz-tap >> nth=0'); await w(pg)
+    await pg.click('#splitCard .wz-tap >> nth=0'); await w(pg)   # v7.64 · 6m.4 g: las filas del reparto están en su propia tarjeta
     R['plan_row_opens_debt_view']=(await st(pg))['cur'].startswith('hist:')
     await pg.evaluate("document.querySelector('.tabs [data-tab=today]').click()"); await w(pg)
     R['tab_closes_all']=not (await st(pg))['sheet'] and (await st(pg))['stack']==0
@@ -90,7 +95,7 @@ async def main():
     await pg.click('#yearlyCard .row-btn[data-id=y1]'); await w(pg)
     body=await pg.inner_text('#sheetBody')
     R['yearly_view']=all(x.lower() in body.lower() for x in ('Gasto del año','Sus datos','Monto','¿Cada cuánto?','Apartá al mes','Ya lo pagué')) and 'faltan 5 meses' in body
-    await pg.click('#sheetBody .dv .rc-edit'); await w(pg)
+    await pg.click('#sheetBody .yv-h .rc-edit'); await w(pg)   # v7.64 · 6m.2 d: en la hoja del gasto del año «Sus datos» son cajitas 2 × 2 (#yvCajitas) y «Cambiar» queda en su encabezado (.yv-h)
     await pg.click('#yRep button[data-v="1"]'); await pg.click('[data-action=yearly-save]'); await w(pg)
     R['yearly_form_returns']=(await st(pg))['cur']=='yv:y1'
     await pg.click('[data-action=yearly-paid]'); await w(pg)
@@ -110,9 +115,14 @@ async def main():
     await pg.fill('#'+inp,'100000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
     R['whatif_small_says_interest']='menos de intereses' in await pg.inner_text('#sheetBody')  # spec 6l A (F3): «Pagás {interest} menos de intereses», en plata y sin horas
     await pg.evaluate("closeSheet(true);S.fund.balance=0;S.essentials=520000;save();tab='savings';render()"); await w(pg)
-    R['fund_first_step_week']='Primer paso: una semana' in await pg.inner_text('#fundCard')
+    # v7.64 · L32 4b-a: el escalón sigue va en la cajita «Siguiente paso» (con el monto redondeado hacia arriba: 520,000 × 12 ÷ 52 = ₡120,000); el nombre del escalón está en el título de su hoja
+    cj=await pg.inner_text('#savNext'); await pg.click('#savNext'); await w(pg)
+    R['fund_first_step_week']='Siguiente paso' in cj and '₡120,000' in cj and 'Primer paso: una semana' in await pg.inner_text('#sheetBody h3')
+    await pg.evaluate("closeSheet(true)"); await w(pg)
     await pg.evaluate("S.fund.balance=130000;save();render()"); await w(pg)
-    R['fund_next_step_month']='Siguiente paso: un mes' in await pg.inner_text('#fundCard')
+    cj=await pg.inner_text('#savNext'); await pg.click('#savNext'); await w(pg)
+    R['fund_next_step_month']='Siguiente paso' in cj and '₡520,000' in cj and 'Siguiente paso: un mes' in await pg.inner_text('#sheetBody h3')
+    await pg.evaluate("closeSheet(true)"); await w(pg)
     coin=await pg.evaluate("burstCoin(0)")
     R['burst_coins_are_jar_coins']=await pg.evaluate("WEBP.coin.day") in coin and '¢' in coin and '₡' not in coin  # v7.38: la moneda sola de ChatGPT con ¢ encima (v7.31: ¢ solo en estas monedas)
     sp=await pg.evaluate("(()=>{loadDemo('split');const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');return [firstToFall(S.debts,Sn,'snowball').name,firstToFall(S.debts,A,'avalanche').name]})()")
@@ -269,7 +279,7 @@ async def main():
       R[f'snow_sheet_domino_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('calc',v) and await pg.evaluate("!/Bola de nieve|Avalancha|camino/.test(document.getElementById('sheetBody').textContent)")
       await pg.evaluate("closeSheet(true);wiz=null")
       await pg.evaluate("closeSheet(true);tab='debts';render()"); await w(pg)
-      R[f'total_card_still_hourglass_{tema}']=await pg.evaluate("document.querySelector('#totalCard .card-art img').src")==await src('hourglass',v)
+      R[f'total_card_still_hourglass_{tema}']=await pg.evaluate("document.querySelector('#totalCard .fr-art img').src")==await src('hourglass',v)
       R[f'errors_art732_{tema}']=errs; await ctx.close()
     mapa=json.loads(linea[len('const WEBP='):-1])
     for k in ('tendedero','calc','domino','piggy'):
