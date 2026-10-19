@@ -30,6 +30,7 @@ Casos (con la v7.63, d36e0d2, la del contenedor; salidas en el scratchpad de la 
   q23  los textos nuevos y los que no cambian, paridad                                   falla: faltan los nuevos
   q24  siempre: esc(), «(?<», :root, caché, letra 14 y toques 44                          falla: sin carrusel ni lista, caché v7.63
   q25  pruebas/v763/p16.py tiene que pasar                                               falla: no hay cajitas
+  q26  las filas de la lista de Deudas no tapan las pestañas al bajar                    falla: la fila (z-index 1) queda encima
 Ninguno pasa entero con la v7.63. Para ver que cada uno puede pasar y fallar, se corrió contra maquetas sobre la v7.63 hechas fuera del repo
 (pasan) y contra mutaciones (q12 sin velo, q15–q24 con su pieza mal); ver el informe de la coordinación.
 
@@ -49,7 +50,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v764'))
 from _v764 import correr_casos  # noqa: E402
 
-NOMBRES = ['q%02d' % i for i in range(1, 26)]
+NOMBRES = ['q%02d' % i for i in range(1, 27)]
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES]
 
 if __name__ == '__main__':
