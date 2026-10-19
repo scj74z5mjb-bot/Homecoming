@@ -5,13 +5,28 @@ from playwright.async_api import async_playwright
 APP='file://'+os.path.abspath(os.path.join(os.path.dirname(__file__),'..','app','index.html'))
 OUT=None
 MEASURE=r"""(name)=>{const root=sheetOpen()?document.getElementById('sheet'):document.body,W=innerWidth,bs=[...root.querySelectorAll('button,.btn,.chip,[data-action]')].filter(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(b).visibility!=='hidden'});
- const out={fuera:[],cortado:[],columnas:[]};
- for(const b of bs){const r=b.getBoundingClientRect();const lab=(b.textContent||b.getAttribute('aria-label')||b.className).trim().slice(0,30);
+ const out={fuera:[],cortado:[],columnas:[],flechas_pagos:[]};
+ /* v7.64 (6m.4 c, L32 13b-a; P19, P20): el carrusel de Deudas y la tira de stickers de Progreso se deslizan de lado: lo que queda fuera de la parte que se ve NO es un botón perdido, mientras se pueda llegar a él
+    deslizando. Un botón que está fuera de la pantalla dentro de un deslizador de verdad (overflow-x auto o scroll con contenido de sobra) se lleva a la vista (se centra en su deslizador) y se mide ahí: tiene que
+    caber entero en la pantalla. Fuera de un deslizador, o en uno que no se desliza (overflow oculto), sigue contando como fuera. Después se devuelve el deslizador a donde estaba. */
+ const deslizador=b=>{let x=b.parentElement;while(x&&x!==document.body){const o=getComputedStyle(x).overflowX;if((o==='auto'||o==='scroll')&&x.scrollWidth>x.clientWidth+1)return x;x=x.parentElement}return null};
+ for(const b of bs){let r=b.getBoundingClientRect();const lab=(b.textContent||b.getAttribute('aria-label')||b.className).trim().slice(0,30);
+   if(r.right>W+0.5||r.left<-0.5){const d=deslizador(b);if(d){const antes=d.scrollLeft,dr=d.getBoundingClientRect();d.scrollLeft+=(r.left+r.width/2)-(dr.left+dr.width/2);r=b.getBoundingClientRect();d.scrollLeft=antes;}}
    if(r.right>W+0.5||r.left<-0.5)out.fuera.push([lab,Math.round(r.left),Math.round(r.right)]);
    if(b.scrollWidth>b.clientWidth+1&&getComputedStyle(b).overflow!=='visible')out.cortado.push(lab);}
+ /* v7.64 (6m.9; P23): en «Pagos de este mes» la flechita de cada fila (.mp-open) va pegada al nombre, no alineada con las de las otras filas: no entra en la comparación de columnas. En su lugar se mide
+    lo que 6m.9 y L32 5c-b piden de ella: un botón de 44 × 44 y pegado al final del nombre de su deuda (a 6 px o menos, de un lado o del otro). */
+ for(const b of bs){if(!b.classList.contains('mp-open'))continue;const r=b.getBoundingClientRect(),n=b.previousElementSibling,g=document.createRange();g.selectNodeContents(n);const rs=[...g.getClientRects()],nr=rs[rs.length-1];
+   if(r.width<44-0.5||r.height<44-0.5||Math.abs(r.left-nr.right)>6)out.flechas_pagos.push([n.textContent.trim().slice(0,20),Math.round(r.width),Math.round(r.height),Math.round((r.left-nr.right)*10)/10]);}
  /* botones de la misma clase en filas hermanas, uno debajo del otro: tienen que calzar a la derecha o a la izquierda */
- const g={};for(const b of bs){if(!b.className||typeof b.className!=='string')continue;const row=b.parentElement,k=b.className+'|'+(row&&row.parentElement?row.parentElement.className+'>'+row.className:'');(g[k]=g[k]||[]).push(b);}
+ const g={};for(const b of bs){if(!b.className||typeof b.className!=='string'||b.classList.contains('mp-open'))continue;const row=b.parentElement,k=b.className+'|'+(row&&row.parentElement?row.parentElement.className+'>'+row.className:'');(g[k]=g[k]||[]).push(b);}
  for(const [k,L] of Object.entries(g)){if(L.length<2)continue;const R=L.map(b=>b.getBoundingClientRect());const tops=new Set(R.map(r=>Math.round(r.top)));if(tops.size<2)continue;
+   /* v7.64 (6m.1 f, 6m.2): las cajitas de Hoy van en 2 × 2: dos iguales en la misma fila no comparten borde con las de la otra fila. Si hay dos botones con el mismo alto de fila es una cuadrícula, y lo que tiene que calzar
+      es cada columna de ella (los de la misma izquierda: la misma derecha); si no, como antes (todos calzan a la derecha o a la izquierda) */
+   const cuadricula=tops.size<R.length;
+   if(cuadricula){const cols=[];R.forEach((r,i)=>{const c=cols.find(c=>Math.abs(c.l-r.left)<=1.5);if(c)c.i.push(i);else cols.push({l:r.left,i:[i]});});
+     for(const c of cols){if(c.i.length<2)continue;const rs=c.i.map(i=>R[i].right),dr=Math.max(...rs)-Math.min(...rs);
+       if(dr>1.5)out.columnas.push([k.slice(0,70),c.i.map(i=>L[i].textContent.trim().slice(0,14)).slice(0,4),0,Math.round(dr)]);}continue;}
    const rs=R.map(r=>r.right),ls=R.map(r=>r.left),dr=Math.max(...rs)-Math.min(...rs),dl=Math.max(...ls)-Math.min(...ls);
    if(Math.min(dr,dl)>1.5)out.columnas.push([k.slice(0,70),L.map(b=>b.textContent.trim().slice(0,14)).slice(0,4),Math.round(dl),Math.round(dr)]);}
  return out;}"""
@@ -40,7 +55,7 @@ async def main():
           if n.startswith('wiz:'):
             st=await pg.evaluate("wiz?wiz.step:null")
             if st!=int(n[4:]): m['paso']=[st,int(n[4:])]  # la vista no llegó a su paso
-          if m['fuera'] or m['cortado'] or m['columnas'] or m.get('paso'): R[f'{W}-{tema}-{n}']=m
+          if m['fuera'] or m['cortado'] or m['columnas'] or m['flechas_pagos'] or m.get('paso'): R[f'{W}-{tema}-{n}']=m
         await pg.evaluate("wiz=null;closeSheet(true);render()")
         R[f'{W}-{tema}-errores']=errs
         await ctx.close()
@@ -54,6 +69,6 @@ async def main():
       if v: malos.append(k)
       continue
     if 'error' in v: malos.append(k); continue
-    if v['fuera'] or v['cortado'] or [c for c in v['columnas'] if not c[0].startswith(PERMITIDO)] or v.get('paso'): malos.append(k)
+    if v['fuera'] or v['cortado'] or [c for c in v['columnas'] if not c[0].startswith(PERMITIDO)] or v['flechas_pagos'] or v.get('paso'): malos.append(k)
   assert not malos, malos
 asyncio.run(main())
