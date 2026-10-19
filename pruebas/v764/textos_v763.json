@@ -20,7 +20,7 @@
   "fl_now": "Tenés hoy",
   "eb_way": "Cuánto del camino llevás",
   "way_pct": "{pct}%",
-  "apr_note": "Supuse un {rate} % de interés al año. Si sabés tu tasa, cambiala en Deudas.",
+  "apr_note": "Supuse un {rate}% de interés al año. Si sabés tu tasa, cambiala en Deudas.",
   "ct_help": "¿Cómo funciona esta pantalla?",
   "tip_eb": "Un consejo, ya que hay espacio",
   "tip_eb_s": "¿Sabías que…?",

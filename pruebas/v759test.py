@@ -172,12 +172,12 @@ async def saldo(P, did):
 def fmt_apr(x):
     return ('%g' % x)
 
-# textos del spec 6l U2 (tabla «Textos»; la fuente es el spec, no la app)
+# textos del spec 6l U2 (tabla «Textos»; la fuente es el spec, no la app); v7.65 · spec 6n.2 (P31): el «%» va pegado al número
 U2_ES = {
-    'pay_int_est_card': 'Calculado con tu tasa ({apr} %). Si tu estado de cuenta dice otro número, cambialo.',
-    'pay_int_est_loan': 'Calculado con tu tasa ({apr} %). Si tu comprobante dice otro número, cambialo.',
-    'pay_int_est_guess': 'Calculado con {apr} % porque no sabés tu tasa. Buscala en tu estado de cuenta o en tu comprobante.',
-    'pay_int_est_assumed': 'Calculado con {apr} %, una tasa que supusimos. Buscá la tuya en tu estado de cuenta o en tu comprobante.',
+    'pay_int_est_card': 'Calculado con tu tasa ({apr}%). Si tu estado de cuenta dice otro número, cambialo.',
+    'pay_int_est_loan': 'Calculado con tu tasa ({apr}%). Si tu comprobante dice otro número, cambialo.',
+    'pay_int_est_guess': 'Calculado con {apr}% porque no sabés tu tasa. Buscala en tu estado de cuenta o en tu comprobante.',
+    'pay_int_est_assumed': 'Calculado con {apr}%, una tasa que supusimos. Buscá la tuya en tu estado de cuenta o en tu comprobante.',
     'pay_int_done': 'Los intereses de este mes ya están en tu pago del {date}.',
     'pay_int_eq': 'Este pago cubre justo los intereses que faltan este mes: la deuda no baja.',
     'pay_int_over': 'Este pago no alcanza para los intereses del mes (unos {interest}). Si no pagás más este mes, la deuda sube.',

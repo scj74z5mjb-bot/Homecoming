@@ -92,7 +92,8 @@ async def p16(nueva):
     for k in SEIS:
         R[f'ok_p16_es_{k}_sin_espacio'] = d['o'][k][1] is False and '{apr}% al año' in d['o'][k][0]
     R['p16_otros_con_espacio'] = d['otros']
-    R['ok_p16_los_otros_13_no_se_tocan'] = len(d['otros']) == 13 and d['otros'] == TRECE
+    # v7.65 · spec 6n.2 (P31; N58-5 «b»; O10 A): las 13 que en la v7.61 se dejaban con espacio ahora también van pegadas: no queda ninguna
+    R['ok_p16_los_otros_13_ya_sin_espacio'] = d['otros'] == []
     R['ok_control_p16_en_sigue_igual'] = all('{apr}% a year' in v for v in d['en'])
     # lo que dice wizWhy con la tasa de arriba clara, sin y con «de las que anotaste», en las tres frases
     for onb in (False, True):
