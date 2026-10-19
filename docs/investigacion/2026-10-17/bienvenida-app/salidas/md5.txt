@@ -14,3 +14,8 @@ qc3-mal f24804b1
 qc3-rev f546badf
 qc3-rev2 f8653abb
 qc3-rev3 dd395856
+qc4 1c695e64
+qc4-mal 536a69cc
+qc4-rev c9c6421e
+qc4-rev2 89c83373
+qc4-rev3 34c5c5d8

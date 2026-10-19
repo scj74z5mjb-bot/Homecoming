@@ -1,0 +1,62 @@
+mide /tmp/claude-0/-home-user-Homecoming/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/bva/qc3/index.html md5 b153c8db chromium
+440x956 dia mueve FALLA {"zona": [375, 471, 423, 471], "largo_escena": 0.192, "piso_peor_px": 4.99, "giro_peor_rad": 0.009, "giros": 143, "hundida_px": -0.0, "hundida_escena": -0.1, "t_hondo": 4.09, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 5.019, "error_giro": 4.446, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    cargan 14 de 14 imágenes (son 13)
+    hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae
+    el carro mide 19% del ancho de la escena (pide de 27 % a 33 %)
+    en la calle lisa, una rueda se despega o se hunde 5.0 px
+    la rueda de adelante se hunde solo -0.1 px de la escena (-0.0 px de pantalla; pide 21)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio [247, 471, 329, 489], zona [375, 471, 423, 471])
+    la carrocería no sigue los fotogramas al caer (se aparta 5.02 % de su caja y 4.45°; tope 1.29 % y 1.04°)
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+390x844 dia mueve FALLA {"zona": [304, 395, 343, 395], "largo_escena": 0.192, "piso_peor_px": 4.07, "giro_peor_rad": 0.026, "giros": 164, "hundida_px": -0.0, "hundida_escena": -0.2, "t_hondo": 4.34, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 5.019, "error_giro": 4.047, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    cargan 14 de 14 imágenes (son 13)
+    hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae
+    el carro mide 19% del ancho de la escena (pide de 27 % a 33 %)
+    en la calle lisa, una rueda se despega o se hunde 4.1 px
+    la rueda de adelante se hunde solo -0.2 px de la escena (-0.0 px de pantalla; pide 21)
+    no hay salpicada visible al caer
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio [190, 396, 257, 410], zona [304, 395, 343, 395])
+    la carrocería no sigue los fotogramas al caer (se aparta 5.02 % de su caja y 4.05°; tope 1.29 % y 1.04°)
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"zona": [292, 297, 330, 297], "largo_escena": 0.192, "piso_peor_px": 3.92, "giro_peor_rad": 0.027, "giros": 164, "hundida_px": -0.0, "hundida_escena": -0.2, "t_hondo": 4.12, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 5.027, "error_giro": 4.595, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    cargan 14 de 14 imágenes (son 13)
+    hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae
+    el carro mide 19% del ancho de la escena (pide de 27 % a 33 %)
+    en la calle lisa, una rueda se despega o se hunde 3.9 px
+    la rueda de adelante se hunde solo -0.2 px de la escena (-0.0 px de pantalla; pide 21)
+    no hay salpicada visible al caer
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio [183, 297, 248, 311], zona [292, 297, 330, 297])
+    la carrocería no sigue los fotogramas al caer (se aparta 5.03 % de su caja y 4.60°; tope 1.29 % y 1.04°)
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"zona": [280, 305, 317, 305], "largo_escena": 0.192, "piso_peor_px": 3.78, "giro_peor_rad": 0.027, "giros": 164, "hundida_px": -0.0, "hundida_escena": -0.1, "t_hondo": 3.87, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 5.027, "error_giro": 4.595, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    cargan 14 de 14 imágenes (son 13)
+    hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae
+    el carro mide 19% del ancho de la escena (pide de 27 % a 33 %)
+    en la calle lisa, una rueda se despega o se hunde 3.8 px
+    la rueda de adelante se hunde solo -0.1 px de la escena (-0.0 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 272, zona 280–317)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio [176, 305, 238, 319], zona [280, 305, 317, 305])
+    la carrocería no sigue los fotogramas al caer (se aparta 5.03 % de su caja y 4.60°; tope 1.29 % y 1.04°)
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"zona": [249, 274, 282, 274], "largo_escena": 0.192, "piso_peor_px": 3.33, "giro_peor_rad": 0.026, "giros": 164, "hundida_px": -0.0, "hundida_escena": -0.2, "t_hondo": 4.36, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 5.077, "error_giro": 4.107, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    cargan 14 de 14 imágenes (son 13)
+    hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae
+    el carro mide 19% del ancho de la escena (pide de 27 % a 33 %)
+    en la calle lisa, una rueda se despega o se hunde 3.3 px
+    la rueda de adelante se hunde solo -0.2 px de la escena (-0.0 px de pantalla; pide 21)
+    no hay salpicada visible al caer
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio [156, 274, 211, 286], zona [249, 274, 282, 274])
+    la carrocería no sigue los fotogramas al caer (se aparta 5.08 % de su caja y 4.11°; tope 1.29 % y 1.04°)
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 5
+salida 1

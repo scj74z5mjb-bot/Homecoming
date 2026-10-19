@@ -1,12 +1,17 @@
-# Comprueba el carro que cae en el hueco (VIVA-17) en la Q con cielo, de día y de noche, con y sin «reducir movimiento»,
+# Comprueba el carro que cae en el charco (VIVA-17) en la Q con cielo, de día y de noche, con y sin «reducir movimiento»,
 # a 440 × 956 (el iPhone de Wil), 390 × 844, 375 × 667, 360 × 780 y 320 × 568.
 # Uso: python3 -I chk_carro.py ruta/a/index.html   (MOTOR=webkit para WebKit). Sale con 1 si algo falla.
 # Mide, de día y con movimiento:
-#  - las 14 imágenes del carro cargan (hueco, pozo, dos ruedas, carrocería, 8 cuadros de salpicada, labio);
-#  - el hueco cae entero dentro de la pantalla (si queda fuera, como el charco grande en el Pro Max, falla);
+#  - las 13 imágenes del carro cargan (pozo, dos ruedas, carrocería, 8 cuadros de salpicada, labio; 14 con el hueco viejo, CHARCO=nuevo);
+#  - la zona donde baja la llanta (piezas-app.json, carro.zona: en el charco de la escena, x 1720 a 1940 de 2400) cae entera dentro de la pantalla,
+#    y la línea del piso también (si queda fuera, falla);
+#    (hasta el 19 oct el carro caía en un hueco nuevo de Weave, pieza .bz-hueco; Wil pidió el charco que ya estaba, que de noche refleja la luna)
+#  - el carro mide de 27 % a 33 % del ancho de la escena (650 a 790 px de 2400, unos 3 a 3,6 m: la puerta mide unos 428 px de alto y la bici
+#    unos 395 de largo, o sea unos 205 a 225 px por metro; medido a mano en la escena el 19 oct). El de antes medía 19 % y Wil dijo «sumamente pequeño»;
 #  - antes de la pasada y al terminar, el carro está fuera de la pantalla (no se queda parqueado);
 #  - mientras va por la calle lisa, el fondo de cada rueda toca el piso (a 2 px o menos de la línea del piso de la escena);
-#  - en el punto más hondo, la rueda de adelante se hunde 18 px de la escena de 2400 o más (el hueco tiene 24; carro_anim.py, HUECO_D), con su centro sobre el hueco y dentro de la pantalla;
+#  - en el punto más hondo, la rueda de adelante se hunde tres cuartos de carro.zona.hondo_px o más (28 → 21 px de la escena de 2400; carro_anim.py, HUECO_D),
+#    con su centro sobre la zona y dentro de la pantalla;
 #    (la primera versión pedía 4 px de pantalla y falló a 360 y 320 px solo porque la escena es más chica: 3,5 px a 320 son 23,5 px de la escena; se cambió a px de la escena después de ver eso)
 #  - en ese momento hay un cuadro de salpicada visible y el labio (la franja de calle delante de las ruedas) está en opacidad 1;
 #  - las ruedas giran según lo que avanzan: en la calle lisa, cada 0,05 s el giro medido difiere de avance ÷ radio en menos de 0,15 rad (sin giro, falla);
@@ -14,7 +19,7 @@
 #    y su cabeceo se apartan de lo que dicen los fotogramas de piezas-app.json en ese momento (carro.fotogramas.cuerpo, interpolados como el CSS)
 #    menos de un cuarto de lo más grande que traen (6,44 % y 5,34°). Quieta, al revés o con solo el cabeceo invertido, falla.
 #    Ojo: compara el CSS con los fotogramas de la misma simulación (carro_anim.py); un fotograma mal calculado no lo ve;
-#  - el labio va después del carro en la página (así queda delante de las ruedas) y cubre el hueco de lado a lado;
+#  - el labio va después del carro en la página (así queda delante de las ruedas), cubre la zona de lado a lado y empieza a 3 px o menos debajo del piso;
 #    (Las medidas del giro, la carrocería y el labio se agregaron el 18 oct porque la revisión armó una copia sin carrocería que se mueve, sin giro y sin labio, y la prueba pasaba.)
 # De noche: el carro no se ve (la capa de día está apagada y no hay carro en la de noche).
 # Con reducir movimiento: el carro y la salpicada no se muestran. Sin errores de consola.
@@ -24,7 +29,7 @@ from playwright.sync_api import sync_playwright
 url = 'file://' + os.path.abspath(sys.argv[1]); MOTOR = os.environ.get('MOTOR', 'chromium')
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
 C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas-app.json'), encoding='utf-8'))['carro']
-ESPERA = C['espera_s'] * 1000
+ESPERA = C['espera_s'] * 1000; Z = C['zona']; N_IMG = 13 + (1 if C.get('hueco') else 0)
 PISO = 1598 / 1792          # la línea del piso en la escena de 2400 × 1792 (carro_anim.py, PISO)
 R_LADO = 217 / 441          # radio de la llanta entre el lado de la imagen de la rueda (carro.json)
 MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) return {err:'sin bienvenida'};
@@ -35,16 +40,15 @@ MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) retur
    a=Math.atan2(m.b,m.a), lado=r.width/(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)));return {cx:(r.left+r.right)/2, cy:(r.top+r.bottom)/2, lado, ang:a}};
  const cc=car.querySelector('.bz-carro-c'); if(!cc) return {err:'sin la caja de la carrocería (.bz-carro-c)'};
  const cm=new DOMMatrix(getComputedStyle(cc).transform==='none'?undefined:getComputedStyle(cc).transform), lb=s.querySelector('.bz-labio');
- const imgs=[...s.querySelectorAll('.bz-carro img,.bz-salpica img,.bz-hueco,.bz-labio')];
+ const imgs=[...s.querySelectorAll('.bz-carro img,.bz-salpica img,.bz-hueco,.bz-labio')], hu=s.querySelector('.bz-hueco');
  const sp=[...s.querySelectorAll('.bz-salpica img')].filter(i=>parseFloat(getComputedStyle(i).opacity)>.5&&getComputedStyle(i.parentElement).display!=='none').length;
  let op=1; for(let e=car;e&&e!==document.body;e=e.parentElement){op*=parseFloat(getComputedStyle(e).opacity)}
  return {esc:[er.left,er.top,er.width,er.height], n:imgs.length, cargan:imgs.filter(i=>i.complete&&i.naturalWidth>0).length,
-  hueco:R(s.querySelector('.bz-hueco')), carro:R(car), del:rueda('del'), tras:rueda('tras'), sp, op, display:getComputedStyle(car).display,
+  hueco:hu?R(hu):null, labioR:lb?R(lb):null, carro:R(car), del:rueda('del'), tras:rueda('tras'), sp, op, display:getComputedStyle(car).display,
   dsp:[...s.querySelectorAll('.bz-salpica')].map(e=>getComputedStyle(e).display), enNoche:!!s.querySelector('.bz-noche .bz-carro'), enDia:!!dia,
   anims:car.getAnimations().map(a=>a.animationName), cuerpo:{ty:cm.f, giro:Math.atan2(cm.b,cm.a)*180/Math.PI, alto:cc.offsetHeight},
   labio:lb&&getComputedStyle(lb).display!=='none'?parseFloat(getComputedStyle(lb).opacity):0,
-  labioDelante:!!lb&&!!(car.compareDocumentPosition(lb)&Node.DOCUMENT_POSITION_FOLLOWING),
-  labioSobreHueco:!!lb&&(()=>{const a=lb.getBoundingClientRect(),b=s.querySelector('.bz-hueco').getBoundingClientRect();return a.left<=b.left+1&&a.right>=b.right-1&&a.top<=b.bottom&&a.bottom>=b.top})()}}"""
+  labioDelante:!!lb&&!!(car.compareDocumentPosition(lb)&Node.DOCUMENT_POSITION_FOLLOWING)}}"""
 import hashlib; print('mide', sys.argv[1], 'md5', hashlib.md5(open(sys.argv[1], 'rb').read()).hexdigest()[:8], MOTOR)
 fallas = []
 def en(pg, t):
@@ -69,14 +73,17 @@ with sync_playwright() as p:
                 else:
                     ex, ey, ew, eh = a['esc']; yp = ey + eh * PISO
                     if abs(ew / eh - 2400 / 1792) > .01: mal.append(f'la escena no es de 2400 × 1792 ({ew:.0f} × {eh:.0f})')
-                    if a['cargan'] != a['n'] or a['n'] != 14: mal.append(f'cargan {a["cargan"]} de {a["n"]} imágenes (son 14)')
+                    if a['cargan'] != a['n'] or a['n'] != N_IMG: mal.append(f'cargan {a["cargan"]} de {a["n"]} imágenes (son {N_IMG})')
                     if set(a['anims']) != {'bzCarro'}: mal.append(f'animaciones del carro {a["anims"]}')
-                    h = a['hueco']; info['hueco'] = [round(v) for v in h]
-                    if not (0 <= h[0] and h[2] <= W and 0 <= h[1] and h[3] <= H): mal.append(f'el hueco no cae entero en la pantalla {info["hueco"]}')
+                    h = [ex + ew * Z['left'] / 100, yp, ex + ew * Z['right'] / 100, yp]; info['zona'] = [round(v) for v in h]
+                    if not (0 <= h[0] and h[2] <= W and 0 <= yp <= H): mal.append(f'la zona donde cae la llanta no queda entera en la pantalla {info["zona"]}')
+                    if a['hueco'] and not C.get('hueco'): mal.append('hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae')
+                    largo = (a['carro'][2] - a['carro'][0]) / ew; info['largo_escena'] = round(largo, 3)
+                    if not .27 <= largo <= .33: mal.append(f'el carro mide {largo:.0%} del ancho de la escena (pide de 27 % a 33 %)')
                     if a['carro'][2] > 0: mal.append(f'antes de pasar, el carro ya se ve (borde derecho {a["carro"][2]:.0f})')
                     fin = en(pg, C['pasada_s'] + .05)
                     if fin['carro'][0] < W: mal.append(f'al terminar, el carro sigue en la pantalla (borde izquierdo {fin["carro"][0]:.0f})')
-                    # la calle lisa: cada 0,05 s, la rueda que se ve y no está sobre el hueco toca el piso
+                    # la calle lisa: cada 0,05 s, la rueda que se ve y no está sobre la zona toca el piso
                     peor = 0; hondo = None; giro_peor = 0; giros = 0; prev = {}
                     for k in range(int(C['pasada_s'] / .05) + 1):
                         b = en(pg, k * .05)
@@ -99,14 +106,17 @@ with sync_playwright() as p:
                         if hondo is None or s > hondo[0]: hondo = (s, tg + k * .01, w['cx'], b['sp'])
                     s, th, cx, _ = hondo; sp = max(en(pg, th + d)['sp'] for d in (0, .03, .06, .09, .12, .15))
                     se = s * 1792 / eh; info['hundida_px'] = round(s, 1); info['hundida_escena'] = round(se, 1); info['t_hondo'] = round(th, 2); info['salpica'] = sp
-                    if se < 18: mal.append(f'la rueda de adelante se hunde solo {se:.1f} px de la escena ({s:.1f} px de pantalla)')
-                    if not (h[0] <= cx <= h[2]): mal.append(f'en lo más hondo la rueda no está sobre el hueco (x {cx:.0f}, hueco {h[0]:.0f}–{h[2]:.0f})')
+                    tope = .75 * Z['hondo_px']; info['hundida_tope'] = tope
+                    if se < tope: mal.append(f'la rueda de adelante se hunde solo {se:.1f} px de la escena ({s:.1f} px de pantalla; pide {tope:.0f})')
+                    if not (h[0] <= cx <= h[2]): mal.append(f'en lo más hondo la rueda no está sobre la zona (x {cx:.0f}, zona {h[0]:.0f}–{h[2]:.0f})')
                     if not (0 <= cx <= W): mal.append('lo más hondo pasa fuera de la pantalla')
                     if not sp: mal.append('no hay salpicada visible al caer')
                     b = en(pg, th); lab = b['labio']; info['labio'] = lab
                     if lab < .99: mal.append(f'el labio no se ve al caer (opacidad {lab})')
                     if not b['labioDelante']: mal.append('el labio no va después del carro (quedaría detrás de las ruedas)')
-                    if not b['labioSobreHueco']: mal.append('el labio no cubre el hueco de lado a lado')
+                    L = b['labioR']
+                    if not L or not (L[0] <= h[0] + 1 and L[2] >= h[2] - 1 and yp < L[1] <= yp + 3 * eh / 1792 + 1 and L[3] > yp + s):
+                        mal.append(f'el labio no cubre la zona de lado a lado justo debajo del piso (labio {[round(v) for v in L] if L else None}, zona {info["zona"]})')
                     # la serie entera contra los fotogramas (interpolados en línea recta, como hace el CSS con linear), cada 0,05 s
                     F = C['fotogramas']['cuerpo']; A_ty = max(abs(f[1]) for f in F); A_gi = max(abs(f[2]) for f in F)
                     def fot(pc, k):
