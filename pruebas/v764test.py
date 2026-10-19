@@ -51,7 +51,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v764'))
 from _v764 import correr_casos  # noqa: E402
 
-NOMBRES = ['q%02d' % i for i in range(1, 28)]
+NOMBRES = ['q%02d' % i for i in range(1, 29)]
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES]
 
 if __name__ == '__main__':
