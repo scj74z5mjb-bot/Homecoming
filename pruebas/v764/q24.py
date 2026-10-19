@@ -1,0 +1,126 @@
+"""q24 · «Pruebas de la v7.64», Siempre (reglas 3, 5 y 6; 6m): esc() en los nombres nuevos, sin «(?<», sin colores nuevos en :root, caché
+homecoming-v7.64, letra de 14 px o más y toques de 44 × 44 o más.
+
+Qué mide:
+  - esc (regla 6): con dos deudas de nombre «<b>BAC</b>» y «<img src=x onerror=…>Visa», en Hoy, en Deudas (el carrusel, que se busca como
+    lo que se desliza de lado, y la lista de «Ver todas en lista»), en «Pagos de este mes» y en Tu plata y Progreso: nada se ejecuta
+    (window.__q24 sigue sin definir), no aparece ningún <img src="x"> ni un <b> con «BAC», y el nombre se ve como texto en el carrusel, en
+    la lista y en las filas de «Pagos de este mes»;
+  - regla 5: el index.html servido no tiene «(?<»;
+  - :root: todos los tokens que la v7.63 declara en reglas de :root (con su @media) siguen con el mismo valor (raiz_v763.json, sacado del CSSOM
+    de la v7.63 el 19 oct), y no hay tokens nuevos con valor de color en esas reglas (los nuevos que no son color se informan);
+  - regla 3: sw.js trae «homecoming-v7.64»;
+  - letra y toques, en Hoy, Deudas, Tu plata y Progreso a 320 y 390 con EST: todo texto visible de la pantalla (#view, sin encabezado ni
+    pestañas) mide 14 px o más, y todo botón o enlace visible mide 44 × 44 o más (se listan los que no).
+Control: con el nombre «<b>BAC</b>», el texto se encuentra en Hoy; el CSSOM trae tokens de :root; sw.js se baja.
+Con la v7.63 falla: no hay carrusel ni lista (el nombre no se ve en ellos) y sw.js dice homecoming-v7.63. «(?<», :root y el esc de lo que
+existe ya pasan en la v7.63; una maqueta que pinta el nombre sin esc() en el carrusel hace fallar el esc (pruebas del agente, fuera del repo).
+
+Supuestos: el carrusel es lo que tiene overflow-x auto o scroll y es más ancho por dentro, dentro de #view en Deudas; los toques se miden con
+el rectángulo del botón (sin contar el relleno invisible que un botón pueda tener alrededor); un texto oculto para lector (clip 1 px) no cuenta.
+"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _v764 import (AQUI, BASE, EST, a_pestana, abierta, cerrar_hoja, deuda, esperar, js, solo_este, t, tocar_marcado, tocar_texto, tx)  # noqa: E402
+
+MALO_IMG = '<img src=x onerror="window.__q24=1">Visa'
+MALO_B = '<b>BAC</b>'
+
+RAIZ_JS = r"""
+const out={};const add=(cond,sel,st)=>{for(let i=0;i<st.length;i++){const p=st[i];if(p.startsWith('--'))out[cond+' '+sel+' '+p]=st.getPropertyValue(p).trim()}};
+const walk=(rules,cond)=>{for(const r of rules){if(r.selectorText&&r.selectorText.includes(':root'))add(cond,r.selectorText,r.style);else if(r.cssRules&&r.media)walk(r.cssRules,(cond?cond+' & ':'')+'@media '+r.media.mediaText);else if(r.cssRules&&!r.selectorText)walk(r.cssRules,cond)}};
+for(const s of document.styleSheets){try{walk(s.cssRules,'')}catch(e){}}return out"""
+
+ESC_JS = r"""
+const [b,img]=arg;const malos=[...document.querySelectorAll('img')].filter(i=>i.getAttribute('src')==='x').length+[...document.querySelectorAll('#view b,#sheet b')].filter(x=>x.textContent==='BAC').length;
+const sc=[...view().querySelectorAll('*')].filter(x=>{const q=getComputedStyle(x);return /(auto|scroll)/.test(q.overflowX)&&x.scrollWidth>x.clientWidth+1});
+const enCarr=sc.some(s=>s.textContent.includes(b)&&s.textContent.includes('Visa'));
+return {xss:window.__q24===1,malos,b_como_texto:busca(raiz(),b,'contiene').length>0,img_como_texto:busca(raiz(),'onerror','contiene').length>0,en_carrusel:enCarr}"""
+
+MEDIR_JS = r"""
+const V=view();const chicos=[],toques=[];
+for(const e of V.querySelectorAll('*')){if(fueraDeVista(e)||!vis(e))continue;const q=getComputedStyle(e);
+  if(q.clip==='rect(0px, 0px, 0px, 0px)'||(e.getBoundingClientRect().width<=1&&e.getBoundingClientRect().height<=1))continue;
+  const own=[...e.childNodes].some(c=>c.nodeType===3&&c.textContent.trim());if(own&&parseFloat(q.fontSize)<13.95)chicos.push(n(e.textContent).slice(0,30)+' '+q.fontSize);
+  if(e.matches('button,a[href],[role=button],input,select')){const r=e.getBoundingClientRect();if(r.width<43.5||r.height<43.5)toques.push(n(e.textContent||e.getAttribute('aria-label')||e.tagName).slice(0,30)+' '+Math.round(r.width)+'×'+Math.round(r.height))}}
+return {chicos:chicos.slice(0,25),n_chicos:chicos.length,toques:toques.slice(0,25),n_toques:toques.length}"""
+
+
+def est_malo(**k):
+    e = EST(**k)
+    e['debts'] = [deuda('a', MALO_B, 'card', 310000, 15000, 5, apr=36), deuda('b', 'Préstamo', 'loan', 900000, 40000, 15, apr=20),
+                  deuda('c', MALO_IMG, 'card', 150000, 8000, 25, apr=40)]
+    return e
+
+
+async def esc_en(pg, R, k, donde):
+    await esperar(pg, 500)
+    d = await pg.evaluate(js(ESC_JS), [MALO_B, MALO_IMG])
+    R[f'info_{k}_{donde}'] = d
+    R[f'ok_{k}_{donde}_no_se_ejecuta'] = not d['xss'] and d['malos'] == 0
+    return d
+
+
+async def caso(nueva):
+    R = {}
+    for W, H, lang in ((390, 844, 'es'), (320, 568, 'en')):
+        k = f'esc_{W}_{lang}'
+        ctx, pg, errs = await nueva(W=W, H=H, est=est_malo(lang=lang))
+        await a_pestana(pg, 'today')
+        d = await esc_en(pg, R, k, 'hoy')
+        R[f'ok_control_{k}_nombre_como_texto_en_hoy'] = d['b_como_texto'] or d['img_como_texto']
+        await a_pestana(pg, 'debts')
+        d = await esc_en(pg, R, k, 'deudas')
+        R[f'ok_{k}_nombre_como_texto_en_el_carrusel'] = d['en_carrusel']
+        if await tocar_texto(pg, tx(lang, 'f2_list'), 'empieza', 'view'):
+            d = await esc_en(pg, R, k, 'lista')
+            R[f'ok_{k}_nombre_como_texto_en_la_lista'] = d['b_como_texto'] and d['img_como_texto']
+        else:
+            R[f'ok_{k}_nombre_como_texto_en_la_lista'] = False
+        await a_pestana(pg, 'today')
+        if await tocar_marcado(pg, "const L=busca(view(),arg,'empieza');for(const e of L){const b=botonDe(e);if(b)return b}return null", await t(pg, 'focus_list', n=3), espera=800):
+            d = await esc_en(pg, R, k, 'pagos_del_mes')
+            R[f'ok_{k}_nombre_como_texto_en_pagos_del_mes'] = await abierta(pg) and d['b_como_texto'] and d['img_como_texto']
+            await cerrar_hoja(pg)
+        for tb in ('savings', 'progress'):
+            await a_pestana(pg, tb)
+            await esc_en(pg, R, k, tb)
+        R[f'errores_{k}'] = errs; await ctx.close()
+    # archivos servidos, :root
+    ctx, pg, errs = await nueva(W=390, H=844, est=EST())
+    html = await (await pg.request.get(BASE + '/index.html')).text()
+    R['ok_sin_lookbehind'] = '(?<' not in html
+    sw = await pg.request.get(BASE + '/sw.js')
+    swt = await sw.text()
+    R['ok_control_sw_se_baja'] = sw.ok and 'homecoming-v7.' in swt
+    R['ok_cache_homecoming_v764'] = 'homecoming-v7.64' in swt
+    raiz = await pg.evaluate(js(RAIZ_JS))
+    base = json.load(open(os.path.join(AQUI, 'raiz_v763.json'), encoding='utf-8'))['tokens']
+    R['ok_control_raiz'] = len(raiz) > 20
+    cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != v}
+    nuevos = {p: v for p, v in raiz.items() if p not in base}
+    color = {p: v for p, v in nuevos.items() if v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')}
+    R['info_raiz_cambiados'] = cambiados
+    R['info_raiz_nuevos'] = nuevos
+    R['ok_raiz_igual_a_la_v763'] = not cambiados
+    R['ok_raiz_sin_colores_nuevos'] = not color
+    R['errores_archivos'] = errs; await ctx.close()
+    # letra y toques
+    for W, H in ((320, 568), (390, 844)):
+        for tema in ('light', 'dark'):
+            if tema == 'dark' and W == 320:
+                continue
+            k = f'medidas_{W}_{tema}'
+            ctx, pg, errs = await nueva(W=W, H=H, est=EST(theme=tema))
+            for tb in ('today', 'debts', 'savings', 'progress'):
+                await a_pestana(pg, tb)
+                m = await pg.evaluate(js(MEDIR_JS))
+                R[f'info_{k}_{tb}'] = m
+                R[f'ok_{k}_{tb}_letra_14_o_mas'] = m['n_chicos'] == 0
+                R[f'ok_{k}_{tb}_toques_44'] = m['n_toques'] == 0
+            R[f'errores_{k}'] = errs; await ctx.close()
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('q24', caso)
