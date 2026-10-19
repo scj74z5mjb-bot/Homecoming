@@ -1,4 +1,4 @@
-440x956 dia mueve BIEN {"carga": true, "giro": 0, "piv": [237.99372, 272.887646], "perro": [232, 239, 51, 41], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+440x956 dia mueve BIEN {"carga": true, "giro": 0, "piv": [243.075417, 278.906191], "perro": [237, 244, 52, 42], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
 440x956 dia quieta BIEN {"carga": true, "giro": 0, "piv": [243.075417, 278.906191], "perro": [237, 244, 52, 42], "anims": 0, "dur": null, "espera": null}
 440x956 noche mueve BIEN {"carga": true, "giro": 0, "piv": [243.007768, 278.221401], "perro": [236, 245, 54, 43], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
 440x956 noche quieta BIEN {"carga": true, "giro": 0, "piv": [243.007768, 278.221401], "perro": [236, 245, 54, 43], "anims": 0, "dur": null, "espera": null}
@@ -11,4 +11,3 @@
 320x568 noche mueve BIEN {"carga": true, "giro": 0, "piv": [145.396713, 166.73001], "perro": [141, 147, 32, 26], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
 320x568 noche quieta BIEN {"carga": true, "giro": 0, "piv": [145.396713, 166.73001], "perro": [141, 147, 32, 26], "anims": 0, "dur": null, "espera": null}
 fallas: 0
-exit 0

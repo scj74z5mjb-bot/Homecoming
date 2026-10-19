@@ -1,45 +1,55 @@
-mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc6-cada25/index.html md5 8cbc8f8f chromium
-440x956 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [479, 143], "zona": [294, 468, 342, 465], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 3.64, "fila_peor": 19.7}, "piso_peor_px": 6.41, "giro_peor_rad": 0.599, "giros": 130, "hundida_px": 6.0, "hundida_escena": 27.7, "t_hondo": 3.75, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.028, "error_giro": 0.002, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc8-cada25/index.html md5 3bab3849 chromium
+440x956 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [-206, 142], "zona": [294, 468, 342, 465], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 3.66, "fila_peor": 19.7}, "avance": [-90, 9.3], "piso_peor_px": 6.5, "giro_peor_rad": 0.61, "giros": 128, "hundida_px": 3.5, "hundida_escena": 15.9, "t_hondo": 1.82, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.027, "error_giro": 0.003, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
     un ciclo después (60 s) el carro no pasa
     el carro pasa también a los 25 s (el ciclo de antes)
-    en la calle lisa, una rueda se despega o se hunde 6.4 px
-    las ruedas no giran según lo que avanzan (peor diferencia 0.60 rad en 130 pasos)
+    en la calle lisa, una rueda se despega o se hunde 6.5 px
+    las ruedas no giran según lo que avanzan (peor diferencia 0.61 rad en 128 pasos)
+    la rueda de adelante se hunde solo 15.9 px de la escena (3.5 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 278, zona 294–342)
     no hay salpicada visible al caer
 440x956 dia quieto BIEN {}
 440x956 noche mueve BIEN {}
 440x956 noche quieto BIEN {}
-390x844 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [407, 132], "zona": [256, 393, 295, 391], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 2.63, "fila_peor": 18.13}, "piso_peor_px": 5.26, "giro_peor_rad": 0.599, "giros": 139, "hundida_px": 5.0, "hundida_escena": 27.8, "t_hondo": 3.75, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.015, "error_giro": 0.002, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+390x844 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [-154, 131], "zona": [256, 393, 295, 391], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 2.47, "fila_peor": 16.6}, "avance": [-74, 7.6], "piso_peor_px": 5.32, "giro_peor_rad": 0.61, "giros": 137, "hundida_px": 2.9, "hundida_escena": 16.0, "t_hondo": 1.82, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.014, "error_giro": 0.003, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
     un ciclo después (60 s) el carro no pasa
     el carro pasa también a los 25 s (el ciclo de antes)
     en la calle lisa, una rueda se despega o se hunde 5.3 px
-    las ruedas no giran según lo que avanzan (peor diferencia 0.60 rad en 139 pasos)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.61 rad en 137 pasos)
+    la rueda de adelante se hunde solo 16.0 px de la escena (2.9 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 242, zona 256–295)
     no hay salpicada visible al caer
 390x844 dia quieto BIEN {}
 390x844 noche mueve BIEN {}
 390x844 noche quieto BIEN {}
-375x667 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [391, 127], "zona": [246, 295, 284, 292], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 6.01, "fila_peor": 40.05}, "piso_peor_px": 5.05, "giro_peor_rad": 0.599, "giros": 139, "hundida_px": 4.8, "hundida_escena": 27.8, "t_hondo": 3.75, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.011, "error_giro": 0.002, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+375x667 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [-148, 126], "zona": [246, 295, 284, 292], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 5.8, "fila_peor": 40.05}, "avance": [-71, 7.3], "piso_peor_px": 5.11, "giro_peor_rad": 0.61, "giros": 137, "hundida_px": 2.7, "hundida_escena": 15.9, "t_hondo": 1.82, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.01, "error_giro": 0.003, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
     un ciclo después (60 s) el carro no pasa
     el carro pasa también a los 25 s (el ciclo de antes)
     en la calle lisa, una rueda se despega o se hunde 5.1 px
-    las ruedas no giran según lo que avanzan (peor diferencia 0.60 rad en 139 pasos)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.61 rad en 137 pasos)
+    la rueda de adelante se hunde solo 15.9 px de la escena (2.7 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 233, zona 246–284)
     no hay salpicada visible al caer
 375x667 dia quieto BIEN {}
 375x667 noche mueve BIEN {}
 375x667 noche quieto BIEN {}
-360x780 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [376, 122], "zona": [236, 303, 272, 300], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 2.98, "fila_peor": 17.79}, "piso_peor_px": 4.85, "giro_peor_rad": 0.599, "giros": 139, "hundida_px": 4.6, "hundida_escena": 27.7, "t_hondo": 3.75, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.007, "error_giro": 0.002, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+360x780 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [-142, 121], "zona": [236, 303, 272, 300], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 2.77, "fila_peor": 17.79}, "avance": [-68, 7.0], "piso_peor_px": 4.91, "giro_peor_rad": 0.61, "giros": 137, "hundida_px": 2.6, "hundida_escena": 15.9, "t_hondo": 1.82, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.006, "error_giro": 0.003, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
     un ciclo después (60 s) el carro no pasa
     el carro pasa también a los 25 s (el ciclo de antes)
-    en la calle lisa, una rueda se despega o se hunde 4.8 px
-    las ruedas no giran según lo que avanzan (peor diferencia 0.60 rad en 139 pasos)
+    en la calle lisa, una rueda se despega o se hunde 4.9 px
+    las ruedas no giran según lo que avanzan (peor diferencia 0.61 rad en 137 pasos)
+    la rueda de adelante se hunde solo 15.9 px de la escena (2.6 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 224, zona 236–272)
     no hay salpicada visible al caer
 360x780 dia quieto BIEN {}
 360x780 noche mueve BIEN {}
 360x780 noche quieto BIEN {}
-320x568 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [334, 108], "zona": [210, 272, 242, 270], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 3.43, "fila_peor": 19.09}, "piso_peor_px": 4.3, "giro_peor_rad": 0.599, "giros": 139, "hundida_px": 4.1, "hundida_escena": 27.7, "t_hondo": 3.75, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.044, "error_giro": 0.002, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+320x568 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [-126, 107], "zona": [210, 272, 242, 270], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 3.08, "fila_peor": 19.09}, "avance": [-61, 6.2], "piso_peor_px": 4.37, "giro_peor_rad": 0.61, "giros": 137, "hundida_px": 2.3, "hundida_escena": 15.9, "t_hondo": 1.82, "salpica": 0, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.045, "error_giro": 0.003, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
     un ciclo después (60 s) el carro no pasa
     el carro pasa también a los 25 s (el ciclo de antes)
-    en la calle lisa, una rueda se despega o se hunde 4.3 px
-    las ruedas no giran según lo que avanzan (peor diferencia 0.60 rad en 139 pasos)
+    en la calle lisa, una rueda se despega o se hunde 4.4 px
+    las ruedas no giran según lo que avanzan (peor diferencia 0.61 rad en 137 pasos)
+    la rueda de adelante se hunde solo 15.9 px de la escena (2.3 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 199, zona 210–242)
     no hay salpicada visible al caer
 320x568 dia quieto BIEN {}
 320x568 noche mueve BIEN {}

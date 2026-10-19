@@ -11,4 +11,3 @@
 320x568 noche mueve BIEN {"carga": true, "giro": 0, "piv": [145.39671, 166.73001], "perro": [141, 147, 32, 26], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
 320x568 noche quieta BIEN {"carga": true, "giro": 0, "piv": [145.39671, 166.73001], "perro": [141, 147, 32, 26], "anims": 0, "dur": null, "espera": null}
 fallas: 0
-exit 0

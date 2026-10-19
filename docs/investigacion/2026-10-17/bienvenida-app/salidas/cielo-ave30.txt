@@ -1,25 +1,25 @@
-mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc6-ave30/index.html chromium vuelo {'pasada_s': 4.5, 'ciclo_s': 60, 'cuadro_ms': 40} cuadros 7
-440x956 dia FALLA {"camara": "matrix(1, 0, 0, 1, -41.9139, 0)", "sobra": [-41.9, -41.9], "nubes_mundo": [90, 90, 90, 90], "ave": {"mitad": [[521, 194, 545, 218]], "fin": [[521, 192, 545, 216]], "otra": [[521, 193, 545, 217]]}, "en_pantalla_s": 1.75, "cuadro_ms": 40.0, "cuadro_final": [6, 7]}
+mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc8-ave30/index.html chromium vuelo {'pasada_s': 4.5, 'ciclo_s': 60, 'cuadro_ms': 20} cuadros 13
+440x956 dia FALLA {"camara": "matrix(1, 0, 0, 1, -41.9139, 0)", "sobra": [-41.9, -41.9], "nubes_mundo": [90, 90, 90, 90], "ave": {"mitad": [[521, 194, 545, 218]], "fin": [[521, 192, 545, 216]], "otra": [[521, 193, 545, 217]]}, "en_pantalla_s": 1.75, "cuadro_ms": 20.0, "cuadro_final": [12, 13]}
     a mitad de la pasada el yigüirro no está en la pantalla
     un minuto después el yigüirro no vuelve a pasar
     el yigüirro vuelve a pasar antes del minuto (a los 32 s; pide una vez por minuto)
 440x956 noche BIEN {"camara": "matrix(1, 0, 0, 1, -41.9139, 0)", "sobra": [-41.9, -41.9], "nubes_mundo": [90, 90, 90, 90]}
-390x844 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, -19.5, 0)", "sobra": [-19.5, -19.5], "nubes_mundo": [82, 82, 82, 82], "ave": {"mitad": [[442, 169, 461, 188]], "fin": [[442, 167, 461, 187]], "otra": [[442, 168, 461, 188]]}, "en_pantalla_s": 2.0, "cuadro_ms": 40.0, "cuadro_final": [6, 7]}
+390x844 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, -19.5, 0)", "sobra": [-19.5, -19.5], "nubes_mundo": [82, 82, 82, 82], "ave": {"mitad": [[442, 169, 461, 188]], "fin": [[442, 167, 461, 187]], "otra": [[442, 168, 461, 188]]}, "en_pantalla_s": 2.0, "cuadro_ms": 20.0, "cuadro_final": [12, 13]}
     a mitad de la pasada el yigüirro no está en la pantalla
     un minuto después el yigüirro no vuelve a pasar
     el yigüirro vuelve a pasar antes del minuto (a los 32 s; pide una vez por minuto)
 390x844 noche BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -19.5, 0)", "sobra": [-19.5, -19.5], "nubes_mundo": [82, 82, 82, 82]}
-375x667 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, -18.75, 0)", "sobra": [-18.8, -18.8], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[425, 185, 450, 211]], "fin": [[425, 183, 450, 209]], "otra": [[425, 185, 450, 210]]}, "en_pantalla_s": 2.0, "cuadro_ms": 40.0, "cuadro_final": [6, 7]}
+375x667 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, -18.75, 0)", "sobra": [-18.8, -18.8], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[425, 185, 450, 211]], "fin": [[425, 183, 450, 209]], "otra": [[425, 185, 450, 210]]}, "en_pantalla_s": 2.0, "cuadro_ms": 20.0, "cuadro_final": [12, 13]}
     a mitad de la pasada el yigüirro no está en la pantalla
     un minuto después el yigüirro no vuelve a pasar
     el yigüirro vuelve a pasar antes del minuto (a los 32 s; pide una vez por minuto)
 375x667 noche BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -18.75, 0)", "sobra": [-18.8, -18.8], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)"}
-360x780 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, -18, 0)", "sobra": [-18, -18], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[408, 198, 432, 223]], "fin": [[408, 196, 432, 221]], "otra": [[408, 197, 432, 222]]}, "en_pantalla_s": 2.0, "cuadro_ms": 40.0, "cuadro_final": [6, 7]}
+360x780 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, -18, 0)", "sobra": [-18, -18], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[408, 198, 432, 223]], "fin": [[408, 196, 432, 221]], "otra": [[408, 197, 432, 222]]}, "en_pantalla_s": 2.0, "cuadro_ms": 20.0, "cuadro_final": [12, 13]}
     a mitad de la pasada el yigüirro no está en la pantalla
     un minuto después el yigüirro no vuelve a pasar
     el yigüirro vuelve a pasar antes del minuto (a los 32 s; pide una vez por minuto)
 360x780 noche BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -18, 0)", "sobra": [-18, -18], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)"}
-320x568 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, -16, 0)", "sobra": [-16, -16], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[362, 179, 384, 201]], "fin": [[362, 177, 384, 199]], "otra": [[362, 178, 384, 200]]}, "en_pantalla_s": 2.0, "cuadro_ms": 40.0, "cuadro_final": [6, 7]}
+320x568 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, -16, 0)", "sobra": [-16, -16], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[362, 179, 384, 201]], "fin": [[362, 177, 384, 199]], "otra": [[362, 178, 384, 200]]}, "en_pantalla_s": 2.0, "cuadro_ms": 20.0, "cuadro_final": [12, 13]}
     a mitad de la pasada el yigüirro no está en la pantalla
     un minuto después el yigüirro no vuelve a pasar
     el yigüirro vuelve a pasar antes del minuto (a los 32 s; pide una vez por minuto)

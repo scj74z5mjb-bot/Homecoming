@@ -1,0 +1,57 @@
+mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc8-derecha/index.html md5 7226b49b chromium
+440x956 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [137, 484], "zona": [294, 468, 342, 465], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 3.64, "fila_peor": 19.7}, "avance": [136, 9.3], "piso_peor_px": 30.33, "giro_peor_rad": 0.809, "giros": 140, "hundida_px": -6.8, "hundida_escena": -31.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.028, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    antes de pasar, el carro ya se ve o no está del lado de donde entra ([-201, 373, -39, 455])
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([484, 420, 646, 502])
+    el carro no va de derecha a izquierda (avanza 136 px)
+    en la calle lisa, una rueda se despega o se hunde 30.3 px
+    las ruedas no giran según lo que avanzan (peor diferencia 0.81 rad en 140 pasos)
+    la rueda de adelante se hunde solo -31.0 px de la escena (-6.8 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 124, zona 294–342)
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+390x844 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [127, 411], "zona": [256, 393, 295, 391], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 2.47, "fila_peor": 16.6}, "avance": [112, 7.6], "piso_peor_px": 26.51, "giro_peor_rad": 0.809, "giros": 154, "hundida_px": -5.5, "hundida_escena": -30.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.015, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    antes de pasar, el carro ya se ve o no está del lado de donde entra ([-150, 316, -17, 383])
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([411, 354, 544, 421])
+    el carro no va de derecha a izquierda (avanza 112 px)
+    en la calle lisa, una rueda se despega o se hunde 26.5 px
+    las ruedas no giran según lo que avanzan (peor diferencia 0.81 rad en 154 pasos)
+    la rueda de adelante se hunde solo -30.9 px de la escena (-5.5 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 116, zona 256–295)
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [122, 396], "zona": [246, 295, 284, 292], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 5.76, "fila_peor": 40.05}, "avance": [107, 7.3], "piso_peor_px": 25.49, "giro_peor_rad": 0.809, "giros": 154, "hundida_px": -5.3, "hundida_escena": -31.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.011, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    antes de pasar, el carro ya se ve o no está del lado de donde entra ([-144, 220, -17, 284])
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([396, 257, 523, 321])
+    el carro no va de derecha a izquierda (avanza 107 px)
+    en la calle lisa, una rueda se despega o se hunde 25.5 px
+    las ruedas no giran según lo que avanzan (peor diferencia 0.81 rad en 154 pasos)
+    la rueda de adelante se hunde solo -31.0 px de la escena (-5.3 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 112, zona 246–284)
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [117, 380], "zona": [236, 303, 272, 300], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 2.74, "fila_peor": 17.79}, "avance": [103, 7.0], "piso_peor_px": 24.47, "giro_peor_rad": 0.809, "giros": 154, "hundida_px": -5.1, "hundida_escena": -31.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.006, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    antes de pasar, el carro ya se ve o no está del lado de donde entra ([-138, 231, -16, 293])
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([380, 267, 502, 328])
+    el carro no va de derecha a izquierda (avanza 103 px)
+    en la calle lisa, una rueda se despega o se hunde 24.5 px
+    las ruedas no giran según lo que avanzan (peor diferencia 0.81 rad en 154 pasos)
+    la rueda de adelante se hunde solo -31.0 px de la escena (-5.1 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 107, zona 236–272)
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"giro_carro": 3.896, "ciclo": [104, 337], "zona": [210, 272, 242, 270], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.5, "media": 3.02, "fila_peor": 19.09}, "avance": [92, 6.2], "piso_peor_px": 21.76, "giro_peor_rad": 0.809, "giros": 154, "hundida_px": -4.5, "hundida_escena": -31.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.045, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    antes de pasar, el carro ya se ve o no está del lado de donde entra ([-123, 208, -14, 263])
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([337, 239, 446, 294])
+    el carro no va de derecha a izquierda (avanza 92 px)
+    en la calle lisa, una rueda se despega o se hunde 21.8 px
+    las ruedas no giran según lo que avanzan (peor diferencia 0.81 rad en 154 pasos)
+    la rueda de adelante se hunde solo -31.0 px de la escena (-4.5 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 95, zona 210–242)
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 5

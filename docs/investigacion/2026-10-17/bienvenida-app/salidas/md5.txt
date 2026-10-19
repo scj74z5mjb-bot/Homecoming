@@ -34,3 +34,9 @@ qc6-sinparche 6bfd6f80
 qc6-cada25 8cbc8f8f
 qc6-ave30 c379faf8
 qc6-sinalas 52e5a8b8
+qc8 1c281629
+qc8-derecha 7226b49b
+qc8-recta 5e3e2b46
+qc8-cada25 3bab3849
+qc8-ave30 427ada21
+qc8-sinalas 98aac907
