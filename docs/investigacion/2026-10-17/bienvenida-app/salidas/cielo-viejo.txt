@@ -1,0 +1,62 @@
+mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/rv/q5viejo/index.html chromium vuelo {'pasada_s': 4.5, 'ciclo_s': 60, 'cuadro_ms': 40} cuadros 7
+440x956 dia FALLA {"camara": "matrix(1, 0, 0, 1, 0, 0)", "sobra": [0, -83.8], "nubes_mundo": [30, 30, 30, 30], "ave": {"mitad": [[111, 184, 135, 208]], "fin": [[281, 182, 305, 206]], "a30": [[528, 191, 552, 215]], "otra": [[481, 192, 505, 216]]}, "cuadro_ms": 43.47826086956522}
+    la cámara se mueve: ['matrix(1, 0, 0, 1, 0, 0)', 'matrix(1, 0, 0, 1, -3.42891, 0)', 'matrix(1, 0, 0, 1, -41.9139, 0)', 'matrix(1, 0, 0, 1, -83.8278, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -83.8 a la derecha)
+    las nubes van y vienen poco: [30, 30, 30, 30] px del mundo (pide 80 o más)
+    al terminar la pasada el yigüirro sigue en la pantalla
+    un minuto después el yigüirro no vuelve a pasar
+    cada cuadro del aleteo dura 43.47826086956522 ms (pide 40 o menos)
+440x956 noche FALLA {"camara": "matrix(1, 0, 0, 1, 0, 0)", "sobra": [0, -83.8], "nubes_mundo": [30, 30, 30, 30]}
+    la cámara se mueve: ['matrix(1, 0, 0, 1, 0, 0)', 'matrix(1, 0, 0, 1, -3.42891, 0)', 'matrix(1, 0, 0, 1, -41.9139, 0)', 'matrix(1, 0, 0, 1, -83.8278, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -83.8 a la derecha)
+    las nubes van y vienen poco: [30, 30, 30, 30] px del mundo (pide 80 o más)
+390x844 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, 0, 0)", "sobra": [0, -39], "nubes_mundo": [27, 27, 27, 27], "ave": {"mitad": [[88, 161, 108, 181]], "fin": [[222, 159, 242, 179]], "a30": [[446, 167, 466, 186]], "otra": [[425, 167, 445, 187]]}, "cuadro_ms": 43.47826086956522}
+    la cámara se mueve: ['matrix(1.1, 0, 0, 1.1, 0, 0)', 'matrix(1.1, 0, 0, 1.1, -19.5, 0)', 'matrix(1.1, 0, 0, 1.1, -5.64225, 0)', 'matrix(1.1, 0, 0, 1.1, -19.5, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -39.0 a la derecha)
+    las nubes van y vienen poco: [27, 27, 27, 27] px del mundo (pide 80 o más)
+    al terminar la pasada el yigüirro sigue en la pantalla
+    un minuto después el yigüirro no vuelve a pasar
+    cada cuadro del aleteo dura 43.47826086956522 ms (pide 40 o menos)
+390x844 noche FALLA {"camara": "matrix(1.1, 0, 0, 1.1, 0, 0)", "sobra": [0, -39], "nubes_mundo": [27, 27, 27, 27]}
+    la cámara se mueve: ['matrix(1.1, 0, 0, 1.1, 0, 0)', 'matrix(1.1, 0, 0, 1.1, -19.5, 0)', 'matrix(1.1, 0, 0, 1.1, -5.64225, 0)', 'matrix(1.1, 0, 0, 1.1, -19.5, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -39.0 a la derecha)
+    las nubes van y vienen poco: [27, 27, 27, 27] px del mundo (pide 80 o más)
+375x667 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, 0, 0)", "sobra": [0, -37.5], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[85, 176, 110, 202]], "fin": [[214, 174, 239, 199]], "a30": [[429, 182, 455, 208]], "otra": [[409, 183, 435, 209]]}, "cuadro_ms": 43.47826086956522}
+    la cámara se mueve: ['matrix(1.1, 0, 0, 1.1, 0, 0)', 'matrix(1.1, 0, 0, 1.1, -18.75, 0)', 'matrix(1.1, 0, 0, 1.1, -5.42524, 0)', 'matrix(1.1, 0, 0, 1.1, -18.75, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -37.5 a la derecha)
+    al terminar la pasada el yigüirro sigue en la pantalla
+    un minuto después el yigüirro no vuelve a pasar
+    cada cuadro del aleteo dura 43.47826086956522 ms (pide 40 o menos)
+375x667 noche FALLA {"camara": "matrix(1.1, 0, 0, 1.1, 0, 0)", "sobra": [0, -37.5], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)"}
+    la cámara se mueve: ['matrix(1.1, 0, 0, 1.1, 0, 0)', 'matrix(1.1, 0, 0, 1.1, -18.75, 0)', 'matrix(1.1, 0, 0, 1.1, -5.42524, 0)', 'matrix(1.1, 0, 0, 1.1, -18.75, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -37.5 a la derecha)
+360x780 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, 0, 0)", "sobra": [0, -36], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[81, 189, 106, 214]], "fin": [[205, 187, 230, 212]], "a30": [[412, 195, 437, 220]], "otra": [[393, 196, 417, 221]]}, "cuadro_ms": 43.47826086956522}
+    la cámara se mueve: ['matrix(1.1, 0, 0, 1.1, 0, 0)', 'matrix(1.1, 0, 0, 1.1, -18, 0)', 'matrix(1.1, 0, 0, 1.1, -5.20823, 0)', 'matrix(1.1, 0, 0, 1.1, -18, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -36.0 a la derecha)
+    al terminar la pasada el yigüirro sigue en la pantalla
+    un minuto después el yigüirro no vuelve a pasar
+    cada cuadro del aleteo dura 43.47826086956522 ms (pide 40 o menos)
+360x780 noche FALLA {"camara": "matrix(1.1, 0, 0, 1.1, 0, 0)", "sobra": [0, -36], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)"}
+    la cámara se mueve: ['matrix(1.1, 0, 0, 1.1, 0, 0)', 'matrix(1.1, 0, 0, 1.1, -18, 0)', 'matrix(1.1, 0, 0, 1.1, -5.20823, 0)', 'matrix(1.1, 0, 0, 1.1, -18, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -36.0 a la derecha)
+320x568 dia FALLA {"camara": "matrix(1.1, 0, 0, 1.1, 0, 0)", "sobra": [0, -32], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[72, 170, 94, 192]], "fin": [[182, 169, 204, 191]], "a30": [[366, 176, 388, 198]], "otra": [[349, 177, 371, 199]]}, "cuadro_ms": 43.47826086956522}
+    la cámara se mueve: ['matrix(1.1, 0, 0, 1.1, 0, 0)', 'matrix(1.1, 0, 0, 1.1, -16, 0)', 'matrix(1.1, 0, 0, 1.1, -4.62954, 0)', 'matrix(1.1, 0, 0, 1.1, -16, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -32.0 a la derecha)
+    al terminar la pasada el yigüirro sigue en la pantalla
+    un minuto después el yigüirro no vuelve a pasar
+    cada cuadro del aleteo dura 43.47826086956522 ms (pide 40 o menos)
+320x568 noche FALLA {"camara": "matrix(1.1, 0, 0, 1.1, 0, 0)", "sobra": [0, -32], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)"}
+    la cámara se mueve: ['matrix(1.1, 0, 0, 1.1, 0, 0)', 'matrix(1.1, 0, 0, 1.1, -16, 0)', 'matrix(1.1, 0, 0, 1.1, -4.62954, 0)', 'matrix(1.1, 0, 0, 1.1, -16, 0)']
+    la cámara tiene 1 animaciones
+    la escena no queda al centro (sobra 0.0 a la izquierda y -32.0 a la derecha)
+fallas: 10
+exit 1

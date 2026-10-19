@@ -15,9 +15,16 @@ V = json.load(open(f'{IMG}/variantes.json'))
 A = json.load(open(VIVA + 'recortes/cuadros.json'))
 v1 = V['_piezas']['yig-vuelo-1']
 F = v1['pico'][0] / (A['pico'][0] - A['cola_x'])     # el cuerpo (cola → pico) mide lo mismo que en el cuadro 1 viejo
-NOM = ['a', 'treinta', 'nivel', 'abajo4', 'abajo5', 'subida2', 'plegado2']
+# los cuadros del aleteo: los de la Q (capas.py): 12 + alas cerradas si están los intermedios de Weave del 19 oct, si no los 6 + alas cerradas
+ALE19 = '/mnt/project-files/diseno/weave-19oct-vuelo/recortes/'
+DOCE = os.environ.get('VUELO') != '7' and os.path.exists(ALE19 + 'cuadros.json')
+REC = ALE19 if DOCE else VIVA + 'recortes/'
+if DOCE: A = json.load(open(REC + 'cuadros.json')); F = v1['pico'][0] / (A['pico'][0] - A['cola_x'])
+NOM = (['a', 'a-treinta', 'treinta', 'treinta-nivel', 'nivel', 'nivel-abajo4', 'abajo4', 'abajo4-abajo5', 'abajo5', 'abajo5-subida2', 'subida2', 'subida2-a', 'plegado2'] if DOCE
+       else ['a', 'treinta', 'nivel', 'abajo4', 'abajo5', 'subida2', 'plegado2'])
+DERIVA = float(os.environ.get('DERIVA', 90))   # cuánto van y vienen las nubes, px del mundo (antes 30): con la cámara quieta, se mueve el cielo
 for k, n in enumerate(NOM):
-    p = suaviza(Image.open(VIVA + f'recortes/{n}.png')); q = p.resize((round(p.width * F), round(p.height * F)), Image.LANCZOS)
+    p = suaviza(Image.open(REC + f'{n}.png')); q = p.resize((round(p.width * F), round(p.height * F)), Image.LANCZOS)
     q.save(f'{IMG}/yig-aleteo-{k + 1}.png', optimize=True)
     V['_piezas'][f'yig-aleteo-{k + 1}'] = {'w': q.width, 'h': q.height, 'pico': [round(A['pico'][0] * F, 1), round(A['pico'][1] * F, 1)]}
 # la colita (VIVA-17): la pieza de cola_pieza.py tal cual (escala de 2400) y su sitio en el mundo de 1600; gira sobre donde sale del cuerpo.
@@ -31,11 +38,25 @@ for modo in ('dia', 'noche'):
     V['cola'][modo] = {'left': round(x0 * K, 1), 'top': round(y0 * K, 1), 'w': round((x1 - x0) * K, 1), 'ox': round((px - x0) * K, 1), 'oy': round((py - y0) * K, 1)}
 # el carro que cae en el hueco (VIVA-17): las mismas piezas y fotogramas que en la Q (carro_anim.py), a 1 px de imagen por px del mundo de 1600;
 # solo de día (la plantilla lo pone en la pantalla de día); sin movimiento no se muestra.
+import carro_anim
 from carro_anim import piezas as carro_piezas, html_css
-CI = carro_piezas(IMG, '', K)
+if carro_anim.CHARCO == 'calle':
+    # la calle sin el charco grande y con el hueco de antes más adelante, de día y de noche con la luna (calle_hueco.py; Wilmer, 19 oct 21:34–21:37Z).
+    # Sale del fondo de la maqueta (1600 × 1195, sin desvanecido abajo) y va encima de él; el labio del carro sale del mismo compuesto.
+    import calle_hueco
+    CA = calle_hueco.parche(IMG, '', fondos=(f'{IMG}/fondo-dia.webp', f'{IMG}/fondo-noche.webp'), mascara=None)
+    V['calle'] = {'dia': CA['dia'], 'noche': CA['noche'], 'left': round(CA['left'] * 16, 2), 'top': round(CA['top'] / 100 * 1195, 2), 'w': round(CA['width'] * 16, 2)}
+    CI = carro_piezas(IMG, '', K, calle=CA)
+else:
+    V.pop('calle', None)
+    CI = carro_piezas(IMG, '', K)
 ch, cc = html_css(CI, '.mueve ', 'img/')
 V['carro'] = {'html': ch, 'css': '.carro-capa{position:absolute;left:0;top:0;width:1600px;height:1195px}\n' + cc
               + '.pantalla:not(.mueve) .bz-carro,.pantalla:not(.mueve) .bz-salpica{display:none}\n'}
+# el vuelo (19 oct): los mismos números que la Q (piezas-app.json, vuelo): cuadros, orden, cada cuántos ms, la ola, la pasada y el ciclo
+VQ = json.load(open(os.path.join(AQUI, '..', 'bienvenida-app', 'piezas-app.json')))['vuelo']
+V['vuelo'] = {'cuadros': [c['src'].replace('barrio-yig-', 'yig-').replace('.png', '') for c in VQ['cuadros']], 'orden': VQ['orden'], 'paso_ms': VQ['cuadro_ms'],
+              'ola': VQ['ola'], 'pasada_ms': round(VQ['pasada_s'] * 1000), 'ciclo_ms': VQ['ciclo_s'] * 1000, 'deriva': DERIVA}
 json.dump(V, open(f'{IMG}/variantes.json', 'w'), indent=1)
 print('escala', round(F, 4), V['_piezas']['yig-aleteo-1'])
 # los yigüirros de día que ya estaban (cable y posados), con la línea más suave: se rehacen desde la pieza original al mismo tamaño

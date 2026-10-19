@@ -3,6 +3,10 @@
 # Uso: python3 -I chk_carro.py ruta/a/index.html   (MOTOR=webkit para WebKit). Sale con 1 si algo falla.
 # Mide, de día y con movimiento:
 #  - las 13 imágenes del carro cargan (pozo, dos ruedas, carrocería, 8 cuadros de salpicada, labio; 14 con el hueco viejo, CHARCO=nuevo);
+#  - (19 oct, CHARCO=calle) la calle con el hueco: los dos parches (.bz-parche, día y noche) cargan; el carro va inclinado como la calle
+#    (su giro, del CSS, se aparta menos de 0,2° de carro.pendiente_deg) y la línea del piso sube con la calle: y = camino.y + pendiente·(x − camino.x)
+#    en la escena de 2400 (carro.zona.camino). Todo lo de abajo que dice «la línea del piso» usa esa línea, medida donde está cada rueda;
+#  - pasa una vez por minuto: a la mitad de su pasada, un ciclo después (60 s), está en la pantalla; 25 s después (el ciclo de antes), no;
 #  - la zona donde baja la llanta (piezas-app.json, carro.zona: en el charco de la escena, x 1720 a 1940 de 2400) cae entera dentro de la pantalla,
 #    y la línea del piso también (si queda fuera, falla);
 #    (hasta el 19 oct el carro caía en un hueco nuevo de Weave, pieza .bz-hueco; Wil pidió el charco que ya estaba, que de noche refleja la luna)
@@ -41,7 +45,9 @@ url = 'file://' + os.path.abspath(sys.argv[1]); MOTOR = os.environ.get('MOTOR', 
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
 C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas-app.json'), encoding='utf-8'))['carro']
 ESPERA = C['espera_s'] * 1000; Z = C['zona']; N_IMG = 13 + (1 if C.get('hueco') else 0)
-PISO = 1598 / 1792          # la línea del piso en la escena de 2400 × 1792 (carro_anim.py, PISO)
+CAM = Z.get('camino') or {'x': 1200, 'y': 1598, 'pendiente': 0}   # la línea del piso en la escena de 2400 × 1792 (carro_anim.py, PISO y PEND)
+PEND = CAM['pendiente']; COS = math.cos(math.atan(PEND))
+TH = C.get('pendiente_deg', 0)
 R_LADO = 217 / 441          # radio de la llanta entre el lado de la imagen de la rueda (carro.json)
 MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) return {err:'sin bienvenida'};
  const car=s.querySelector('.bz-carro'); if(!car) return {err:'sin carro'};
@@ -59,7 +65,9 @@ MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) retur
   dsp:[...s.querySelectorAll('.bz-salpica')].map(e=>getComputedStyle(e).display), enNoche:!!s.querySelector('.bz-noche .bz-carro'), enDia:!!dia,
   anims:car.getAnimations().map(a=>a.animationName), cuerpo:{ty:cm.f, giro:Math.atan2(cm.b,cm.a)*180/Math.PI, alto:cc.offsetHeight},
   labio:lb&&getComputedStyle(lb).display!=='none'?parseFloat(getComputedStyle(lb).opacity):0,
-  labioDelante:!!lb&&!!(car.compareDocumentPosition(lb)&Node.DOCUMENT_POSITION_FOLLOWING)}}"""
+  labioDelante:!!lb&&!!(car.compareDocumentPosition(lb)&Node.DOCUMENT_POSITION_FOLLOWING),
+  calle:[...s.querySelectorAll('img.bz-parche')].map(i=>i.complete&&i.naturalWidth>0),
+  carGiro:(()=>{const t=getComputedStyle(car).transform; if(t==='none') return 0; const m=new DOMMatrix(t); return Math.atan2(m.b,m.a)*180/Math.PI})()}}"""
 import hashlib; print('mide', sys.argv[1], 'md5', hashlib.md5(open(sys.argv[1], 'rb').read()).hexdigest()[:8], MOTOR)
 fallas = []
 def en(pg, t):
@@ -82,12 +90,22 @@ with sync_playwright() as p:
                 elif red == 'reduce':
                     if a['display'] != 'none' or any(d != 'none' for d in a['dsp']): mal.append('el carro o la salpicada se muestran con reducir movimiento')
                 else:
-                    ex, ey, ew, eh = a['esc']; yp = ey + eh * PISO
+                    ex, ey, ew, eh = a['esc']
+                    yl = lambda x: ey + eh / 1792 * (CAM['y'] + PEND * ((x - ex) / ew * 2400 - CAM['x']))   # la línea del piso, en px de pantalla
+                    yp = yl(ex + ew * CAM['x'] / 2400)
                     if abs(ew / eh - 2400 / 1792) > .01: mal.append(f'la escena no es de 2400 × 1792 ({ew:.0f} × {eh:.0f})')
                     if a['cargan'] != a['n'] or a['n'] != N_IMG: mal.append(f'cargan {a["cargan"]} de {a["n"]} imágenes (son {N_IMG})')
                     if set(a['anims']) != {'bzCarro'}: mal.append(f'animaciones del carro {a["anims"]}')
-                    h = [ex + ew * Z['left'] / 100, yp, ex + ew * Z['right'] / 100, yp]; info['zona'] = [round(v) for v in h]
-                    if not (0 <= h[0] and h[2] <= W and 0 <= yp <= H): mal.append(f'la zona donde cae la llanta no queda entera en la pantalla {info["zona"]}')
+                    if 'camino' in Z:
+                        if a['calle'] != [True, True]: mal.append(f'los parches de la calle no cargan (.bz-parche: {a["calle"]}; son dos)')
+                        mid = en(pg, C['golpes_s'][0][0] - .5)['carGiro']; info['giro_carro'] = round(mid, 3)
+                        if abs(mid - TH) > .2: mal.append(f'el carro no va inclinado como la calle (gira {mid:.2f}°, la calle {TH:.2f}°)')
+                        ida = en(pg, C['ciclo_s'] + C['pasada_s'] / 2)['carro']; vieja = en(pg, 25 + C['pasada_s'] / 2)['carro']
+                        info['ciclo'] = [round(ida[0]), round(vieja[0])]
+                        if not (ida[2] > 0 and ida[0] < W): mal.append(f'un ciclo después ({C["ciclo_s"]} s) el carro no pasa')
+                        if vieja[2] > 0 and vieja[0] < W and C['ciclo_s'] != 25: mal.append('el carro pasa también a los 25 s (el ciclo de antes)')
+                    h = [ex + ew * Z['left'] / 100, yl(ex + ew * Z['left'] / 100), ex + ew * Z['right'] / 100, yl(ex + ew * Z['right'] / 100)]; info['zona'] = [round(v) for v in h]
+                    if not (0 <= h[0] and h[2] <= W and 0 <= min(h[1], h[3]) and max(h[1], h[3]) <= H): mal.append(f'la zona donde cae la llanta no queda entera en la pantalla {info["zona"]}')
                     if a['hueco'] and not C.get('hueco'): mal.append('hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae')
                     largo = (a['carro'][2] - a['carro'][0]) / ew; info['largo_escena'] = round(largo, 3)
                     if not .27 <= largo <= .33: mal.append(f'el carro mide {largo:.0%} del ancho de la escena (pide de 27 % a 33 %)')
@@ -119,11 +137,11 @@ with sync_playwright() as p:
                     for k in range(int(C['pasada_s'] / .05) + 1):
                         b = en(pg, k * .05)
                         for n in ('del', 'tras'):
-                            w = b[n]; r = w['lado'] * R_LADO; fondo = w['cy'] + r
+                            w = b[n]; r = w['lado'] * R_LADO; fondo = w['cy'] + r / COS     # el punto de la línea debajo del centro, con la calle inclinada
                             if not (0 <= w['cx'] <= W) or h[0] - r <= w['cx'] <= h[2] + r: prev.pop(n, None); continue
-                            peor = max(peor, abs(fondo - yp))
+                            peor = max(peor, abs(fondo - yl(w['cx'])))
                             if n in prev:
-                                esp = (w['cx'] - prev[n][0]) / r; d = (w['ang'] - prev[n][1] + math.pi) % (2 * math.pi) - math.pi
+                                esp = (w['cx'] - prev[n][0]) / COS / r; d = (w['ang'] - prev[n][1] + math.pi) % (2 * math.pi) - math.pi
                                 giro_peor = max(giro_peor, abs(d - esp)); giros += 1
                             prev[n] = (w['cx'], w['ang'])
                     info['piso_peor_px'] = round(peor, 2)
@@ -133,7 +151,7 @@ with sync_playwright() as p:
                     # el punto más hondo de la rueda de adelante, cerca del golpe
                     tg = C['golpes_s'][0][0]
                     for k in range(-40, 41):
-                        b = en(pg, tg + k * .01); w = b['del']; s = w['cy'] + w['lado'] * R_LADO - yp
+                        b = en(pg, tg + k * .01); w = b['del']; s = (w['cy'] + w['lado'] * R_LADO / COS - yl(w['cx'])) * COS
                         if hondo is None or s > hondo[0]: hondo = (s, tg + k * .01, w['cx'], b['sp'])
                     s, th, cx, _ = hondo; sp = max(en(pg, th + d)['sp'] for d in (0, .03, .06, .09, .12, .15))
                     se = s * 1792 / eh; info['hundida_px'] = round(s, 1); info['hundida_escena'] = round(se, 1); info['t_hondo'] = round(th, 2); info['salpica'] = sp
@@ -146,7 +164,8 @@ with sync_playwright() as p:
                     if lab < .99: mal.append(f'el labio no se ve al caer (opacidad {lab})')
                     if not b['labioDelante']: mal.append('el labio no va después del carro (quedaría detrás de las ruedas)')
                     L = b['labioR']
-                    if not L or not (L[0] <= h[0] + 1 and L[2] >= h[2] - 1 and yp < L[1] <= yp + 3 * eh / 1792 + 1 and L[3] > yp + s):
+                    yla = min(yl(L[0]), yl(L[2])) if L else 0                                # lo más alto de la línea sobre el labio
+                    if not L or not (L[0] <= h[0] + 1 and L[2] >= h[2] - 1 and yla - 1 < L[1] <= yla + 3 * eh / 1792 + 1 and L[3] > yl(cx) + s):
                         mal.append(f'el labio no cubre la zona de lado a lado justo debajo del piso (labio {[round(v) for v in L] if L else None}, zona {info["zona"]})')
                     # la serie entera contra los fotogramas (interpolados en línea recta, como hace el CSS con linear), cada 0,05 s
                     F = C['fotogramas']['cuerpo']; A_ty = max(abs(f[1]) for f in F); A_gi = max(abs(f[2]) for f in F)

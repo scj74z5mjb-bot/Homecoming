@@ -5,24 +5,29 @@
 #   rev (la armó a mano la revisión del 18 oct): sin la animación de la carrocería (bzCarroC), las ruedas sin girar y el labio siempre invisible;
 #   rev2: la carrocería al revés (sube y levanta la nariz) y el labio antes del carro, detrás de las ruedas;
 #   rev3: solo el cabeceo de la carrocería al revés (el translateY igual).
-import sys, re
+#   (19 oct, la calle inclinada) recta: el carro en línea recta, como antes (sin el translateY de la calle ni el giro); sinparche: sin los parches
+#   de la calle (vuelve el charco grande y no está el hueco); cada25: el carro cada 25 s, como antes.
+# Los números (dónde va el labio, el top del carro, el ciclo) salen de piezas-app.json, así sirven después de rehacer las piezas.
+import sys, re, os, json
 modo, ent, sal = sys.argv[1:4]
+CI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas-app.json'), encoding='utf-8'))['carro']
+CIC = f"{CI['ciclo_s']}s linear {CI['espera_s']}s infinite"
 s = open(ent, encoding='utf-8').read()
 def cambia(a, b):
     global s
     assert s.count(a) == 1, f'no aparece una vez: {a[:60]}'
     s = s.replace(a, b)
 if modo == 'mal':
-    cambia('class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:68.7143%', 'class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:85%')
-    cambia('<div class="bz-carro" style="top:70.923%', '<div class="bz-carro" style="top:69.9%')
+    cambia(f'class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:{CI["labio"]["left"]}%', 'class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:85%')
+    cambia(f'<div class="bz-carro" style="top:{CI["caja"]["top"]}%', f'<div class="bz-carro" style="top:{round(CI["caja"]["top"] - 1, 3)}%')
     cambia('.bz-carro,.bz-salpica{display:none!important}', '')
 elif modo == 'rev':
-    cambia('.bz-fin .bz-carro-c{animation:bzCarroC 25s linear 4s infinite}', '')
+    cambia('.bz-fin .bz-carro-c{animation:bzCarroC ' + CIC + '}', '')
     for k in ('bzRuedaD', 'bzRuedaT'):
         assert s.count('@keyframes ' + k + '{') == 1
         i = s.index('@keyframes ' + k + '{'); j = s.index('\n', i)
         s = s[:i] + re.sub(r'rotate\([-0-9.e]+deg\)', 'rotate(0deg)', s[i:j]) + s[j:]
-    cambia('.bz-fin .bz-labio{animation:bzLabio 25s linear 4s infinite}', '')   # el labio siempre invisible (hasta el 19 oct: opacity:1 fijo)
+    cambia('.bz-fin .bz-labio{animation:bzLabio ' + CIC + '}', '')   # el labio siempre invisible (hasta el 19 oct: opacity:1 fijo)
 elif modo == 'rev2':
     assert s.count('@keyframes bzCarroC{') == 1 and s.count('<img class="bz-labio"') == 1
     i = s.index('@keyframes bzCarroC{'); j = s.index('\n', i)
@@ -33,6 +38,17 @@ elif modo == 'rev3':
     assert s.count('@keyframes bzCarroC{') == 1
     i = s.index('@keyframes bzCarroC{'); j = s.index('\n', i)
     s = s[:i] + re.sub(r'rotate\(([-0-9.e]+)deg\)', lambda m: f'rotate({-float(m.group(1))}deg)', s[i:j]) + s[j:]
+elif modo == 'recta':
+    assert s.count('@keyframes bzCarro{') == 1
+    i = s.index('@keyframes bzCarro{'); j = s.index('\n', i)
+    s = s[:i] + re.sub(r'translate\(([-0-9.e]+)%,[-0-9.e]+%\) rotate\([-0-9.e]+deg\)', r'translateX(\1%)', s[i:j]) + s[j:]
+elif modo == 'sinparche':
+    n = len(re.findall(r'<img class="bz-parche"[^>]*>', s)); assert n == 2, n
+    s = re.sub(r'<img class="bz-parche"[^>]*>', '', s)
+elif modo == 'cada25':
+    n = s.count(CIC); assert n >= 4, n
+    s = s.replace(CIC, CIC.replace(f"{CI['ciclo_s']}s ", '25s ', 1))
+    assert s.count('@keyframes bzCarro{') == 1   # los fotogramas quedan en % del ciclo de 60: con 25 s pasa más rápido y más seguido
 else:
-    sys.exit('modo: mal, rev, rev2 o rev3')
+    sys.exit('modo: mal, rev, rev2, rev3, recta, sinparche o cada25')
 open(sal, 'w', encoding='utf-8').write(s)

@@ -1,43 +1,43 @@
-mide /tmp/claude-0/-home-user-Homecoming/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/bva/qc5rev/index.html md5 191db773 chromium
-440x956 dia mueve FALLA {"zona": [375, 471, 423, 471], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.09, "giro_peor_rad": 0.391, "giros": 138, "hundida_px": 6.1, "hundida_escena": 27.8, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.112, "error_giro": 4.133, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc6-rev/index.html md5 6783990e chromium
+440x956 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [143, 479], "zona": [294, 468, 342, 465], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.86, "giro_peor_rad": 0.369, "giros": 137, "hundida_px": 7.0, "hundida_escena": 31.9, "t_hondo": 3.74, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.11, "error_giro": 4.132, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
     el labio no está entero antes de que baje la llanta de adelante
-    las ruedas no giran según lo que avanzan (peor diferencia 0.39 rad en 138 pasos)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.37 rad en 137 pasos)
     el labio no se ve al caer (opacidad 0)
-    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.29 % y 1.04°)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
 440x956 dia quieto BIEN {}
 440x956 noche mueve BIEN {}
 440x956 noche quieto BIEN {}
-390x844 dia mueve FALLA {"zona": [304, 395, 343, 395], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.08, "giro_peor_rad": 0.383, "giros": 157, "hundida_px": 5.0, "hundida_escena": 27.8, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.112, "error_giro": 4.133, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+390x844 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [132, 407], "zona": [256, 393, 295, 391], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.72, "giro_peor_rad": 0.369, "giros": 152, "hundida_px": 5.7, "hundida_escena": 31.9, "t_hondo": 3.74, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.11, "error_giro": 4.132, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
     el labio no está entero antes de que baje la llanta de adelante
-    las ruedas no giran según lo que avanzan (peor diferencia 0.38 rad en 157 pasos)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.37 rad en 152 pasos)
     el labio no se ve al caer (opacidad 0)
-    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.29 % y 1.04°)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
 390x844 dia quieto BIEN {}
 390x844 noche mueve BIEN {}
 390x844 noche quieto BIEN {}
-375x667 dia mueve FALLA {"zona": [292, 297, 330, 297], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.06, "giro_peor_rad": 0.383, "giros": 157, "hundida_px": 4.8, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.112, "error_giro": 4.133, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+375x667 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [127, 391], "zona": [246, 295, 284, 292], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.69, "giro_peor_rad": 0.369, "giros": 152, "hundida_px": 5.5, "hundida_escena": 31.9, "t_hondo": 3.74, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.11, "error_giro": 4.132, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
     el labio no está entero antes de que baje la llanta de adelante
-    las ruedas no giran según lo que avanzan (peor diferencia 0.38 rad en 157 pasos)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.37 rad en 152 pasos)
     el labio no se ve al caer (opacidad 0)
-    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.29 % y 1.04°)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
 375x667 dia quieto BIEN {}
 375x667 noche mueve BIEN {}
 375x667 noche quieto BIEN {}
-360x780 dia mueve FALLA {"zona": [280, 305, 317, 305], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.08, "giro_peor_rad": 0.383, "giros": 157, "hundida_px": 4.6, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.112, "error_giro": 4.133, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+360x780 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [122, 376], "zona": [236, 303, 272, 300], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.65, "giro_peor_rad": 0.369, "giros": 152, "hundida_px": 5.3, "hundida_escena": 31.9, "t_hondo": 3.74, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.11, "error_giro": 4.132, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
     el labio no está entero antes de que baje la llanta de adelante
-    las ruedas no giran según lo que avanzan (peor diferencia 0.38 rad en 157 pasos)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.37 rad en 152 pasos)
     el labio no se ve al caer (opacidad 0)
-    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.29 % y 1.04°)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
 360x780 dia quieto BIEN {}
 360x780 noche mueve BIEN {}
 360x780 noche quieto BIEN {}
-320x568 dia mueve FALLA {"zona": [249, 274, 282, 274], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.06, "giro_peor_rad": 0.383, "giros": 157, "hundida_px": 4.1, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.112, "error_giro": 4.133, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+320x568 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [108, 334], "zona": [210, 272, 242, 270], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.58, "giro_peor_rad": 0.369, "giros": 152, "hundida_px": 4.7, "hundida_escena": 31.9, "t_hondo": 3.74, "salpica": 1, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.11, "error_giro": 4.132, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
     el labio no está entero antes de que baje la llanta de adelante
-    las ruedas no giran según lo que avanzan (peor diferencia 0.38 rad en 157 pasos)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.37 rad en 152 pasos)
     el labio no se ve al caer (opacidad 0)
-    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.29 % y 1.04°)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
 320x568 dia quieto BIEN {}
 320x568 noche mueve BIEN {}
 320x568 noche quieto BIEN {}
 fallas: 5
-salida 1
+exit 1

@@ -1,0 +1,63 @@
+mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc6-cada25/index.html md5 9e300de7 chromium
+440x956 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [479, 479], "zona": [294, 468, 342, 465], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.91, "giro_peor_rad": 0.07, "giros": 55, "hundida_px": -0.3, "hundida_escena": -1.5, "t_hondo": 3.34, "salpica": 0, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.109, "error_giro": 4.133, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    un ciclo después (60 s) el carro no pasa
+    el labio no está entero antes de que baje la llanta de adelante
+    la rueda de adelante se hunde solo -1.5 px de la escena (-0.3 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 611, zona 294–342)
+    lo más hondo pasa fuera de la pantalla
+    no hay salpicada visible al caer
+    el labio no se ve al caer (opacidad 0)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+390x844 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [407, 407], "zona": [256, 393, 295, 391], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.74, "giro_peor_rad": 0.07, "giros": 61, "hundida_px": -0.3, "hundida_escena": -1.5, "t_hondo": 3.34, "salpica": 0, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.109, "error_giro": 4.133, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    un ciclo después (60 s) el carro no pasa
+    el labio no está entero antes de que baje la llanta de adelante
+    la rueda de adelante se hunde solo -1.5 px de la escena (-0.3 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 515, zona 256–295)
+    lo más hondo pasa fuera de la pantalla
+    no hay salpicada visible al caer
+    el labio no se ve al caer (opacidad 0)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [391, 391], "zona": [246, 295, 284, 292], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.71, "giro_peor_rad": 0.07, "giros": 61, "hundida_px": -0.3, "hundida_escena": -1.5, "t_hondo": 3.34, "salpica": 0, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.109, "error_giro": 4.133, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    un ciclo después (60 s) el carro no pasa
+    el labio no está entero antes de que baje la llanta de adelante
+    la rueda de adelante se hunde solo -1.5 px de la escena (-0.3 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 495, zona 246–284)
+    lo más hondo pasa fuera de la pantalla
+    no hay salpicada visible al caer
+    el labio no se ve al caer (opacidad 0)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [376, 376], "zona": [236, 303, 272, 300], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.71, "giro_peor_rad": 0.07, "giros": 61, "hundida_px": -0.2, "hundida_escena": -1.5, "t_hondo": 3.34, "salpica": 0, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.109, "error_giro": 4.133, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    un ciclo después (60 s) el carro no pasa
+    el labio no está entero antes de que baje la llanta de adelante
+    la rueda de adelante se hunde solo -1.5 px de la escena (-0.2 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 475, zona 236–272)
+    lo más hondo pasa fuera de la pantalla
+    no hay salpicada visible al caer
+    el labio no se ve al caer (opacidad 0)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [334, 334], "zona": [210, 272, 242, 270], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "piso_peor_px": 0.62, "giro_peor_rad": 0.07, "giros": 61, "hundida_px": -0.2, "hundida_escena": -1.5, "t_hondo": 3.34, "salpica": 0, "hundida_tope": 21.0, "labio": 0, "cuerpo": {"error_ty_pc": 5.109, "error_giro": 4.133, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    un ciclo después (60 s) el carro no pasa
+    el labio no está entero antes de que baje la llanta de adelante
+    la rueda de adelante se hunde solo -1.5 px de la escena (-0.2 px de pantalla; pide 21)
+    en lo más hondo la rueda no está sobre la zona (x 422, zona 210–242)
+    lo más hondo pasa fuera de la pantalla
+    no hay salpicada visible al caer
+    el labio no se ve al caer (opacidad 0)
+    la carrocería no sigue los fotogramas al caer (se aparta 5.11 % de su caja y 4.13°; tope 1.28 % y 1.04°)
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 5
+exit 1

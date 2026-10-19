@@ -24,3 +24,11 @@ qc5-mal 399213cb
 qc5-rev 191db773
 qc5-rev2 07e9d482
 qc5-rev3 a066694b
+qc6 fc649292
+qc6-mal 2c2809d2
+qc6-rev 6783990e
+qc6-rev2 b8ff61d0
+qc6-rev3 86d5962d
+qc6-recta d9ee46c9
+qc6-sinparche 6bfd6f80
+qc6-cada25 9e300de7

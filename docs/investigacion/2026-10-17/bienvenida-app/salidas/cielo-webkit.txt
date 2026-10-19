@@ -1,0 +1,13 @@
+mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc6/index.html webkit vuelo {'pasada_s': 4.5, 'ciclo_s': 60, 'cuadro_ms': 40} cuadros 7
+440x956 dia BIEN {"camara": "matrix(1, 0, 0, 1, -47.272728, 0)", "sobra": [-47.3, -47.3], "nubes_mundo": [90, 90, 90, 90], "ave": {"mitad": [[220, 184, 245, 209]], "fin": [[528, 194, 552, 218]], "a30": [[528, 195, 552, 219]], "otra": [[220, 184, 245, 208]]}, "cuadro_ms": 40.0}
+440x956 noche BIEN {"camara": "matrix(1, 0, 0, 1, -47.272728, 0)", "sobra": [-47.3, -47.3], "nubes_mundo": [90, 90, 90, 90]}
+390x844 dia BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -19.5, 0)", "sobra": [-19.5, -19.5], "nubes_mundo": [82, 82, 82, 82], "ave": {"mitad": [[195, 168, 215, 188]], "fin": [[442, 175, 461, 195]], "a30": [[442, 176, 461, 196]], "otra": [[195, 167, 215, 187]]}, "cuadro_ms": 40.0}
+390x844 noche BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -19.5, 0)", "sobra": [-19.5, -19.5], "nubes_mundo": [82, 82, 82, 82]}
+375x667 dia BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -18.75, 0)", "sobra": [-18.8, -18.8], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[188, 175, 213, 201]], "fin": [[425, 183, 450, 209]], "a30": [[425, 185, 450, 211]], "otra": [[188, 174, 213, 200]]}, "cuadro_ms": 40.0}
+375x667 noche BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -18.75, 0)", "sobra": [-18.8, -18.8], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)"}
+360x780 dia BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -18, 0)", "sobra": [-18, -18], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[180, 183, 205, 208]], "fin": [[408, 191, 432, 216]], "a30": [[408, 193, 432, 217]], "otra": [[180, 183, 205, 207]]}, "cuadro_ms": 40.0}
+360x780 noche BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -18, 0)", "sobra": [-18, -18], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)"}
+320x568 dia BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -16, 0)", "sobra": [-16, -16], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)", "ave": {"mitad": [[160, 170, 182, 192]], "fin": [[362, 177, 384, 199]], "a30": [[362, 178, 384, 200]], "otra": [[160, 169, 182, 191]]}, "cuadro_ms": 40.0}
+320x568 noche BIEN {"camara": "matrix(1.1, 0, 0, 1.1, -16, 0)", "sobra": [-16, -16], "nubes_mundo": "sin cielo a este tama\u00f1o (la Q no muestra las nubes; no se mide)"}
+fallas: 0
+exit 0

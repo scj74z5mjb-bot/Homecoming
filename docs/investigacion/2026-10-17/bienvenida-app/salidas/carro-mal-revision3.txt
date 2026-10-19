@@ -1,28 +1,28 @@
-mide /tmp/claude-0/-home-user-Homecoming/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/bva/qc5rev3/index.html md5 a066694b chromium
-440x956 dia mueve FALLA {"zona": [375, 471, 423, 471], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 1.46, "fila_peor": 7.08}, "piso_peor_px": 0.09, "giro_peor_rad": 0.006, "giros": 138, "hundida_px": 6.1, "hundida_escena": 27.8, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.028, "error_giro": 8.266, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
-    la carrocería no sigue los fotogramas al caer (se aparta 0.03 % de su caja y 8.27°; tope 1.29 % y 1.04°)
+mide /tmp/claude-0/-home-user/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/qc6-rev3/index.html md5 86d5962d chromium
+440x956 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [143, 479], "zona": [294, 468, 342, 465], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 3.64, "fila_peor": 19.7}, "piso_peor_px": 0.91, "giro_peor_rad": 0.027, "giros": 137, "hundida_px": 6.0, "hundida_escena": 27.7, "t_hondo": 3.75, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.028, "error_giro": 8.164, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    la carrocería no sigue los fotogramas al caer (se aparta 0.03 % de su caja y 8.16°; tope 1.28 % y 1.04°)
 440x956 dia quieto BIEN {}
 440x956 noche mueve BIEN {}
 440x956 noche quieto BIEN {}
-390x844 dia mueve FALLA {"zona": [304, 395, 343, 395], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 1.31, "fila_peor": 13.46}, "piso_peor_px": 0.08, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 5.0, "hundida_escena": 27.8, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.015, "error_giro": 8.266, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
-    la carrocería no sigue los fotogramas al caer (se aparta 0.02 % de su caja y 8.27°; tope 1.29 % y 1.04°)
+390x844 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [132, 407], "zona": [256, 393, 295, 391], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 2.47, "fila_peor": 16.6}, "piso_peor_px": 0.73, "giro_peor_rad": 0.027, "giros": 152, "hundida_px": 5.0, "hundida_escena": 27.8, "t_hondo": 3.75, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.015, "error_giro": 8.164, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    la carrocería no sigue los fotogramas al caer (se aparta 0.01 % de su caja y 8.16°; tope 1.28 % y 1.04°)
 390x844 dia quieto BIEN {}
 390x844 noche mueve BIEN {}
 390x844 noche quieto BIEN {}
-375x667 dia mueve FALLA {"zona": [292, 297, 330, 297], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 0.6, "fila_peor": 3.76}, "piso_peor_px": 0.06, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 4.8, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.011, "error_giro": 8.266, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
-    la carrocería no sigue los fotogramas al caer (se aparta 0.01 % de su caja y 8.27°; tope 1.29 % y 1.04°)
+375x667 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [127, 391], "zona": [246, 295, 284, 292], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 5.77, "fila_peor": 40.05}, "piso_peor_px": 0.71, "giro_peor_rad": 0.027, "giros": 152, "hundida_px": 4.8, "hundida_escena": 27.8, "t_hondo": 3.75, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.011, "error_giro": 8.164, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    la carrocería no sigue los fotogramas al caer (se aparta 0.01 % de su caja y 8.16°; tope 1.28 % y 1.04°)
 375x667 dia quieto BIEN {}
 375x667 noche mueve BIEN {}
 375x667 noche quieto BIEN {}
-360x780 dia mueve FALLA {"zona": [280, 305, 317, 305], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 4.02, "fila_peor": 36.5}, "piso_peor_px": 0.08, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 4.6, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.007, "error_giro": 8.266, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
-    la carrocería no sigue los fotogramas al caer (se aparta 0.01 % de su caja y 8.27°; tope 1.29 % y 1.04°)
+360x780 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [122, 376], "zona": [236, 303, 272, 300], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 2.76, "fila_peor": 17.79}, "piso_peor_px": 0.7, "giro_peor_rad": 0.027, "giros": 152, "hundida_px": 4.6, "hundida_escena": 27.7, "t_hondo": 3.75, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.006, "error_giro": 8.164, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    la carrocería no sigue los fotogramas al caer (se aparta 0.01 % de su caja y 8.16°; tope 1.28 % y 1.04°)
 360x780 dia quieto BIEN {}
 360x780 noche mueve BIEN {}
 360x780 noche quieto BIEN {}
-320x568 dia mueve FALLA {"zona": [249, 274, 282, 274], "largo_escena": 0.3, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.75, "media": 5.71, "fila_peor": 40.13}, "piso_peor_px": 0.06, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 4.1, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.045, "error_giro": 8.266, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
-    la carrocería no sigue los fotogramas al caer (se aparta 0.05 % de su caja y 8.27°; tope 1.29 % y 1.04°)
+320x568 dia mueve FALLA {"giro_carro": -3.896, "ciclo": [108, 334], "zona": [210, 272, 242, 270], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 3.42, "media": 3.16, "fila_peor": 19.09}, "piso_peor_px": 0.62, "giro_peor_rad": 0.027, "giros": 152, "hundida_px": 4.1, "hundida_escena": 27.7, "t_hondo": 3.75, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.045, "error_giro": 8.164, "tope_ty_pc": 1.285, "tope_giro": 1.039}}
+    la carrocería no sigue los fotogramas al caer (se aparta 0.04 % de su caja y 8.16°; tope 1.28 % y 1.04°)
 320x568 dia quieto BIEN {}
 320x568 noche mueve BIEN {}
 320x568 noche quieto BIEN {}
 fallas: 5
-salida 1
+exit 1

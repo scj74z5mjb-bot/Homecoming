@@ -37,8 +37,11 @@ def vuelo(clase, v, cabe=False):
     da = f' data-t="{round(v["arriba"] / 100, 4)}" data-b="{round(v["abajo"] / 100, 4)}"' if cabe else ''
     return f'<div class="bz-vuelo {clase}"{da} style="--y:{v["y"]}%;--s:{v["sube"]}%{extra}"><div class="bz-ave" style="width:{v["ancho"]}%">{fr}</div></div>'
 cap = lambda k: f"left:{C[k]['left']}%;top:{C[k]['top']}%;width:{C[k]['width']}%"
-DIA_FRENTE = nubes('dia') + f'<img class="bz-frente" src="stk/barrio-frente-dia.webp" alt="" width="{C["frente"]["w"]}" height="{C["frente"]["h"]}">'
-NOCHE_FRENTE = (f'<img class="bz-estrellas bz-a bz-arte" src="stk/barrio-estrellas-a.webp" alt="" style="{cap("estrellas-a")}">'
+# la calle sin el charco grande y con el hueco de antes más adelante (VIVA-17, 19 oct; viva-wil/calle_hueco.py): un parche encima del fondo,
+# con el desvanecido de abajo ya mezclado; de noche con la luna reflejada en el hueco. Solo si piezas-app.json lo trae.
+CALLE = lambda m: (f'<img class="bz-parche" src="stk/{C["calle"][m]}" alt="" style="{cap("calle")}">' if 'calle' in C else '')
+DIA_FRENTE = CALLE('dia') + nubes('dia') + f'<img class="bz-frente" src="stk/barrio-frente-dia.webp" alt="" width="{C["frente"]["w"]}" height="{C["frente"]["h"]}">'
+NOCHE_FRENTE = (CALLE('noche') + f'<img class="bz-estrellas bz-a bz-arte" src="stk/barrio-estrellas-a.webp" alt="" style="{cap("estrellas-a")}">'
                 f'<img class="bz-estrellas bz-b bz-arte" src="stk/barrio-estrellas-b.webp" alt="" style="{cap("estrellas-b")}">'
                 + nubes('noche') + f'<img class="bz-frente" src="stk/barrio-frente-noche.webp" alt="" width="{C["frente"]["w"]}" height="{C["frente"]["h"]}">'
                 f'<img class="bz-luces" src="stk/barrio-luces-noche.webp" alt="" style="{cap("luces")}">')
@@ -123,7 +126,19 @@ if 'cola' in I:
 if 'carro' in I:
     CSS += ('/* VIVA-17 · el carrito que cae en el hueco: lo arma viva-wil/carro_anim.py (fotogramas calculados; solo transform y opacity) */\n'
             + CARRO_CSS + '@media (prefers-reduced-motion:reduce){.bz-carro,.bz-salpica{display:none!important}}\n')
+if 'calle' in C:
+    CSS += '.bz-parche{height:auto} /* VIVA-17 · la calle con el hueco: encima del fondo, quieta (bz-calle ya es el texto de la Q) */\n'
 R('.bz-dia{opacity:0}', CSS + '.bz-dia{opacity:0}')
+# la cámara quieta (Wilmer, 19 oct 21:37Z: «es mejor que se deje de mover las casas y lo que se vaya moviendo sea el cielo»): sin la deriva de 70 s
+# ni el Ken Burns de 20 s; queda donde reducir movimiento ya la dejaba, al centro, y con el acercamiento de 1,1 si estaba puesto (7A), al centro también.
+# Lo que se mueve es el cielo: las nubes (más recorrido, capas.py), los yigüirros, la colita y el carro. CAMARA=mueve deja la de antes.
+if os.environ.get('CAMARA', 'quieta') == 'quieta':
+    R('.bz-fin .bz-camara{animation:bzDeriva 70s ease-in-out infinite alternate}',
+      '.bz-camara{transform:translateX(calc((var(--bz-vis) - var(--bz-ancho))/2))} /* VIVA-17 · la cámara quieta, al centro */')
+    R('@media (prefers-reduced-motion:no-preference){.bz-kb .bz-camara{transform-origin:0 100%;transform:scale(1.1)}.bz-kb.bz-fin .bz-camara{animation:bzKB 20s cubic-bezier(.37,0,.63,1) infinite alternate}}',
+      '@media (prefers-reduced-motion:no-preference){.bz-kb .bz-camara{transform-origin:0 100%;transform:translateX(calc(var(--bz-kbx) / 2)) scale(1.1)}} /* VIVA-17 · el acercamiento de 7A, quieto y al centro */')
+elif os.environ.get('CAMARA') != 'mueve':
+    sys.exit('CAMARA tiene que ser quieta o mueve')
 
 # 3 · cuánto cielo se ve: f es la fracción de arriba de la escena que la cámara no muestra (con el acercamiento de 1,1 si está puesto)
 mc = -.15 if ROMPER else .01

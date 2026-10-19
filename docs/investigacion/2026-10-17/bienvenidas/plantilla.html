@@ -50,14 +50,14 @@ body.completa #plegar{display:inline-block}
 .noche .cab .bt{border-color:rgba(239,232,218,.35);color:#9DB0F2}
 .escena{position:relative;overflow:hidden;width:100%}
 .camara{position:absolute;inset:0;transform:scale(1.1)}
-.mueve .camara{animation:bzKB 20s ease-in-out infinite alternate}
+.camara.viva{animation:bzKB 20s ease-in-out infinite alternate} /* la cámara se movía; quieta desde el 19 oct (Wilmer: «que se deje de mover las casas y lo que se vaya moviendo sea el cielo») */
 @keyframes bzKB{from{transform:scale(1.1) translateX(-4%)}to{transform:scale(1.1) translateX(4%)}}
 .mundo{position:absolute;left:0;top:0;width:1600px;height:1195px;transform-origin:0 0}
 .mundo img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none}
 .mundo .base{left:0;top:0;width:1600px;height:1195px}
 .mueve .nube{animation:deriva var(--dur,50s) ease-in-out infinite alternate}
 .mueve .cola{animation:colaSube var(--cola-ciclo,11s) ease-in-out var(--cola-espera,3s) infinite} /* la colita: el giro sale de variantes.json (colaSube, abajo) */
-@keyframes deriva{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@keyframes deriva{from{transform:translateX(calc(-1px * var(--deriva,30)))}to{transform:translateX(calc(1px * var(--deriva,30)))}}
 .texto{padding:22px 20px 0;display:grid;gap:12px}
 .isla{position:relative} .dia .isla{background:var(--b-dia-cab)} .noche .isla{background:var(--b-noche-cab)}
 .isla::after{content:"";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
@@ -138,6 +138,7 @@ var V = __VARIANTES__;
     mundo.appendChild(img('fondo-'+modo+'.webp','')).className='base';
     m.nubes.forEach(function(n,i){ var e=img(n.src+'.png','left:'+n.left+'px;top:'+n.top+'px;width:'+n.w+'px;--dur:'+(38+i*9)+'s'); e.className='nube'; mundo.appendChild(e); });
     mundo.appendChild(img('frente-'+modo+'.webp','')).className='base';
+    if(V.calle) mundo.appendChild(img(V.calle[modo],'left:'+V.calle.left+'px;top:'+V.calle.top+'px;width:'+V.calle.w+'px')).className='parche'; // encima del frente (que en la maqueta es la escena entera sin cielo); la calle con el hueco de antes (VIVA-17, 19 oct)
     if(V.cola && V.cola[modo]){ var c=V.cola[modo]; mundo.appendChild(img('cola-'+modo+'.png','left:'+c.left+'px;top:'+c.top+'px;width:'+c.w+'px;transform-origin:'+c.ox+'px '+c.oy+'px')).className='cola'; } // la colita (VIVA-17)
     if(V.carro && modo==='dia') mundo.appendChild(el('div','carro-capa',V.carro.html)); // el carro que cae en el hueco, solo de día (VIVA-17)
     m.pajaros.forEach(function(b){ mundo.appendChild(img(b.src+'.png','left:'+b.left+'px;top:'+b.top+'px;width:'+b.w+'px;transform-origin:'+b.ox+'px '+b.oy+'px;transform:rotate('+b.rot+'deg)')); });
@@ -148,11 +149,14 @@ var V = __VARIANTES__;
   }
   // aleteo nuevo (Wilmer, 17 oct 22:19Z: «que vuelen de una forma natural»): dos aleteos de 6 cuadros a 50 ms y 400 ms de alas cerradas;
   // la ráfaga sube un poco y la pausa baja (OLA, en % del ancho del vuelo). Los 7 cuadros tienen el mismo tamaño y el pico en el mismo sitio.
-  var PASO=50, ORDEN=[0,1,2,3,4,5,0,1,2,3,4,5,6,6,6,6,6,6,6,6], FR=['yig-aleteo-1','yig-aleteo-2','yig-aleteo-3','yig-aleteo-4','yig-aleteo-5','yig-aleteo-6','yig-aleteo-7'], OLA=12, SUBE=0.6;
+  var PASO=50, ORDEN=[0,1,2,3,4,5,0,1,2,3,4,5,6,6,6,6,6,6,6,6], FR=['yig-aleteo-1','yig-aleteo-2','yig-aleteo-3','yig-aleteo-4','yig-aleteo-5','yig-aleteo-6','yig-aleteo-7'], OLA=12, SUBE=0.6, CICLO=16000, PASADA=9000;
+  // 19 oct (Wilmer: «el pájaro se ve como que flota… más movimiento natural»; «solo pase cada minuto»): los números salen de la Q (variantes.json, vuelo)
+  if(V.vuelo){ PASO=V.vuelo.paso_ms; ORDEN=V.vuelo.orden; FR=V.vuelo.cuadros; OLA=V.vuelo.ola; SUBE=ORDEN.indexOf(FR.length-1)/ORDEN.length; CICLO=V.vuelo.ciclo_ms; PASADA=V.vuelo.pasada_ms;
+    var sd=document.createElement('style'); sd.textContent=':root{--deriva:'+V.vuelo.deriva+'}'; document.head.appendChild(sd); }
   function ola(t){ var p=(t%(PASO*ORDEN.length))/(PASO*ORDEN.length); return p<SUBE ? (1-Math.cos(Math.PI*p/SUBE))/2 : (1+Math.cos(Math.PI*(p-SUBE)/(1-SUBE)))/2; }
   function anima(now){
     vuelos.forEach(function(o){
-      var P = V._piezas, v=o.v, ciclo=16000, t=((now-o.t0)%ciclo+ciclo)%ciclo, dur=9000;
+      var P = V._piezas, v=o.v, ciclo=CICLO, t=((now-o.t0)%ciclo+ciclo)%ciclo, dur=PASADA;
       var fijo = (reduce || est.mov==='no'); if(fijo){ if(v.quieto==null){ o.img.style.left='-400px'; return; } t = dur*v.quieto[0]; }
       if(t>dur){ o.img.style.left='-400px'; return; }
       var q=t/dur, k=FR[ORDEN[Math.floor(t/PASO)%ORDEN.length]], pz=P[k], sc=v.ancho/P.FR1w;

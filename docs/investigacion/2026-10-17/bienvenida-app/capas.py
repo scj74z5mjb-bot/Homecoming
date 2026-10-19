@@ -119,10 +119,13 @@ def pieza(clave, d, deriva=None):
     if deriva:
         r['deriva'] = pct(deriva, d['w'])   # ± en % del ancho de la nube (30 px del mundo de 1600, como la maqueta)
     info['piezas'][clave] = r
+# cuánto van y vienen las nubes, en px del mundo de 1600. Con la cámara quieta (Wilmer, 19 oct 21:37Z: «que se deje de mover las casas y lo que
+# se vaya moviendo sea el cielo») van tres veces más lejos que antes: 90 en vez de 30. DERIVA=30 deja lo de antes.
+DERIVA = float(os.environ.get('DERIVA', 90))
 for i, n in enumerate(V['cielo']['dia']['nubes']):
-    pieza(f'nube-dia-{i}', n, 30)
+    pieza(f'nube-dia-{i}', n, DERIVA)
 for i, n in enumerate(V['cielo']['noche']['nubes']):
-    pieza(f'nube-noche-{i}', n, 30)
+    pieza(f'nube-noche-{i}', n, DERIVA)
 for i, b in enumerate(V['cielo']['dia']['pajaros']):
     pieza(f'cable-dia-{i}', b)
 for i, b in enumerate(V['cielo']['noche']['pajaros']):
@@ -148,9 +151,17 @@ if os.environ.get('COLA') != 'no':
                               'origen': [pct(px - x0, x1 - x0), pct(py - y0, y1 - y0)]}
 # el carrito que cae en el hueco (VIVA-17; viva-wil/carro_anim.py: piezas de Weave, el charco de la escena y el movimiento calculado). Solo de día. CARRO=no lo quita.
 if os.environ.get('CARRO') != 'no':
+    import carro_anim
     from carro_anim import piezas as carro_piezas
-    info['carro'] = carro_piezas(STK, 'barrio-', DENS * MW / 2400, fondo=BARRIO + 'escena-dia.webp',
-                                   mascara=(.88, (199, 223, 247)))   # el labio, del mismo fondo que pinta la Q, con su desvanecido sobre el color de .bz-escena de día
+    if carro_anim.CHARCO == 'calle':
+        # la calle sin el charco grande y con el hueco de antes más adelante, de día y de noche (viva-wil/calle_hueco.py; Wilmer, 19 oct 21:34–21:37Z)
+        import calle_hueco
+        CA = calle_hueco.parche(STK, 'barrio-')
+        info['capas']['calle'] = {k: v for k, v in CA.items() if k != '_compuesto'}
+        info['carro'] = carro_piezas(STK, 'barrio-', DENS * MW / 2400, mascara=(.88, (199, 223, 247)), calle=CA)   # el labio, del fondo con el parche
+    else:
+        info['carro'] = carro_piezas(STK, 'barrio-', DENS * MW / 2400, fondo=BARRIO + 'escena-dia.webp',
+                                       mascara=(.88, (199, 223, 247)))   # el labio, del mismo fondo que pinta la Q, con su desvanecido sobre el color de .bz-escena de día
 # el que vuela. VUELO=viejo deja los 4 cuadros de la hoja del 17 oct (1-2-3-2-1-4-4 a 90 ms).
 # Si no, el aleteo nuevo (Wilmer, 17 oct 22:19Z: «que vuelen de una forma natural… más cuadros»): 7 cuadros que salen todos
 # del mismo lienzo (ediciones de un mismo cuadro), así que ya vienen alineados; ráfaga de dos aleteos de 6 cuadros a 50 ms y
@@ -169,8 +180,14 @@ if VIEJO:
     alto_rel = lambda: (max(V['_piezas'][f'yig-vuelo-{i}']['pico'][1] for i in range(1, 5)) / F1,
                         max(V['_piezas'][f'yig-vuelo-{i}']['h'] - V['_piezas'][f'yig-vuelo-{i}']['pico'][1] + (4 if i == 4 else 0) * F1 / vmax for i in range(1, 5)) / F1)
 else:
+    # Wilmer, 19 oct 21:34Z: «el pájaro se ve como que flota, agrega más cuadros… más movimiento natural». Si están los cuadros intermedios
+    # de Weave (weave-19oct-vuelo/recortes: uno entre cada par del aleteo, ediciones del mismo cuadro), el aletazo lleva 12 cuadros; si no, los 6 de antes.
+    ALE19 = '/mnt/project-files/diseno/weave-19oct-vuelo/recortes/'
+    DOCE = os.environ.get('VUELO') != '7' and os.path.exists(ALE19 + 'cuadros.json')
+    if DOCE: ALE = ALE19
     A = json.load(open(ALE + 'cuadros.json'))
-    NOM = ['a', 'treinta', 'nivel', 'abajo4', 'abajo5', 'subida2', 'plegado2']   # arriba, bajando, nivel, abajo (dos), subida plegando, alas cerradas
+    NOM = (['a', 'a-treinta', 'treinta', 'treinta-nivel', 'nivel', 'nivel-abajo4', 'abajo4', 'abajo4-abajo5', 'abajo5', 'abajo5-subida2', 'subida2', 'subida2-a', 'plegado2'] if DOCE
+           else ['a', 'treinta', 'nivel', 'abajo4', 'abajo5', 'subida2', 'plegado2'])   # arriba, bajando, nivel, abajo (dos), subida plegando, alas cerradas
     W, H = A['caja'][2] - A['caja'][0], A['caja'][3] - A['caja'][1]
     px, py = A['pico']
     # el cuerpo (de la punta de la cola al pico) mide lo mismo que en el cuadro 1 viejo
@@ -179,9 +196,16 @@ else:
         q = Image.open(ALE + f'{n}.png'); q = suaviza(q) if SUAVE else q; w = min(q.width, round(vmax * wpct / 100 * DENS)); h = round(q.height * w / q.width)
         q.resize((w, h), Image.LANCZOS).save(f'{STK}/barrio-yig-aleteo-{k + 1}.png', optimize=True)
         cuadros.append({'src': f'barrio-yig-aleteo-{k + 1}.png', 'width': round(wpct, 3), 'left': -round(wpct * px / W, 3), 'mtop': -round(wpct * py / W, 3)})
-    orden, cuadro_ms, ola = [0, 1, 2, 3, 4, 5] * 2 + [6] * 8, 50, 12   # ola: lo que sube al aletear, en % del ancho del vuelo
+    # el ritmo del zorzal (vuelo a saltos): tres aletazos seguidos y las alas cerradas un momento (200 ms); sube al aletear y baja un poco con
+    # las alas cerradas. Cada aletazo dura 240 ms (antes 300) y los cuadros cambian cada 20 ms con 12 cuadros, o cada 40 con 6 (antes 50).
+    # ola: lo que sube la ráfaga, en % del ancho del vuelo
+    NA = len(NOM) - 1
+    orden, cuadro_ms, ola = (list(range(NA)) * 3 + [NA] * (200 // (20 if DOCE else 40))), (20 if DOCE else 40), 10
     alto_rel = lambda: (wpct / 100 * py / W + ola / 100, wpct / 100 * (H - py) / W)
-info['vuelo'] = {'cuadros': cuadros, 'orden': orden, 'cuadro_ms': cuadro_ms, 'ola': ola, 'pasada_s': 9, 'ciclo_s': 16, 'sale': pct(-120, MW), 'llega': pct(MW + 120, MW),
+# la pasada: cruza en 4,5 s (antes 9: a esa velocidad parecía que flotaba) y pasa una vez por minuto (Wilmer, 19 oct 21:35Z: «que el pájaro,
+# solo pase cada minuto, no a cada rato, al igual que el carro»). VUELO=viejo deja 9 s cada 16 s.
+PASADA, CICLO_V = (9, 16) if VIEJO else (float(os.environ.get('PASADA', 4.5)), int(os.environ.get('CICLO', 60)))
+info['vuelo'] = {'cuadros': cuadros, 'orden': orden, 'cuadro_ms': cuadro_ms, 'ola': ola, 'pasada_s': PASADA, 'ciclo_s': CICLO_V, 'sale': pct(-120, MW), 'llega': pct(MW + 120, MW),
                  'cielo': {'ancho': pct(V['cielo']['dia']['vuelo']['ancho'], MW), 'y': pct(V['cielo']['dia']['vuelo']['y'], MH), 'sube': pct(V['cielo']['dia']['vuelo']['sube'], MH),
                            'quieto': [V['cielo']['dia']['vuelo']['quieto'][0], pct(V['cielo']['dia']['vuelo']['quieto'][1], MH)]},
                  'bajo': {'ancho': pct(V['q']['dia']['vuelo']['ancho'], MW), 'y': pct(V['q']['dia']['vuelo']['y'], MH), 'sube': pct(V['q']['dia']['vuelo']['sube'], MH)},

@@ -21,13 +21,18 @@ EW, EH = 2400, 1792
 # Escala de la escena: la puerta mide unos 428 px de alto y el perro echado unos 210 de largo, o sea unos 200 a 220 px por metro; 720 px son unos 3,3 m.
 # La bici está dibujada más grande: mide unos 450 a 480 px (lo midió la REV-U del 19 oct; antes anoté 395, mal); con ella de regla, 720 px son unos 2,7 m
 # de largo y el carro de Weave queda de unos 1,5 m de alto (es más alto que un Tercel real; con 800 px pasaría de la mitad de la puerta… de alto 1,7 m).
-# CHARCO=nuevo LARGO=460 rehace lo de antes (el hueco que hizo Weave al centro).
+# Wilmer, 19 oct 21:34–21:37Z: «que el carro vaya en sentido de la calle, ahorita está pasando en línea recta», «mové el hueco más adelante»,
+# «quitemos ese hueco grande y usemos el hueco que habías creado antes», «que el pájaro, solo pase cada minuto… al igual que el carro».
+# Desde ahí (CHARCO=calle, lo de siempre): la calle va sin el charco grande y con el hueco de antes en x = 1650 (calle_hueco.py); el carro
+# sube con la calle (3,9°: la raya del cordón, y = 1566,6 − 0,0681·x), inclinado igual, y pasa una vez por minuto.
+# CHARCO=escena CICLO=25 rehace lo del 19 oct (el charco grande, en línea recta); CHARCO=nuevo LARGO=460 CICLO=25, lo de antes (el hueco al centro).
 LARGO = int(os.environ.get('LARGO', 720))
-CHARCO = os.environ.get('CHARCO', 'escena')
-PISO = 1598          # donde apoyan las llantas: por la mitad del charco
+CHARCO = os.environ.get('CHARCO', 'calle')
+PISO = 1598          # donde apoyan las llantas en la calle lisa (escena y nuevo: en línea recta)
+PEND = -0.0681 if CHARCO == 'calle' else 0.     # la calle sube hacia la derecha: y = PISO + PEND·(x − HUECO_X)
 HUECO_ED = CAR + 'hueco-escena-1.png'
 if CHARCO == 'nuevo': HUECO_W, HUECO_D = 150, 24      # ancho y hondo del hueco por donde pasa la llanta
-else: HUECO_W, HUECO_D = 220, 28                       # en el charco de la escena: más ancho, para la llanta más grande
+else: HUECO_W, HUECO_D = 220, 28                       # el carro grande: más ancho, para la llanta más grande (el agua del hueco mide unos 280)
 def hueco():
     """El hueco: lo que cambió en la calle (abajo de 1480), y su agua. Devuelve (rgba de la escena entera, x del centro del agua)."""
     a = np.asarray(Image.open(HUECO_ED).convert('RGB')).astype(float); o = np.asarray(Image.open(ESC).convert('RGB')).astype(float)
@@ -47,13 +52,19 @@ def charco():
     return ndimage.binary_fill_holes(ndimage.binary_closing(lab == 1 + int(np.argmax(sz)), iterations=3))
 if CHARCO == 'nuevo':
     _H = hueco(); HUECO_X = round(_H[1])
+elif CHARCO == 'calle':
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import calle_hueco
+    HUECO_X = calle_hueco.HUECO_X
+    _, _hx, _hy, _ = calle_hueco.hueco_rgba()
+    PISO = round(_hy + PEND * (HUECO_X - _hx) + 7)      # como en el hueco de antes: las llantas apoyan 7 px debajo del centro del agua (1591 → 1598)
 else:
     _C = charco()
     HUECO_X = 1830    # en el tercio izquierdo del charco (1683 a 2247): se ve en el Pro Max, que muestra hasta 2016–2088; ahí el agua va de 1540 a 1623
     assert _C[PISO, HUECO_X] and _C[:, HUECO_X - HUECO_W // 2:HUECO_X + HUECO_W // 2].any(0).all()
 V0, FRENA, TAU = 480, .18, .7               # px/s; cuánto frena al caer (18 %) y en cuánto recupera
 W_RES, ZETA = 2 * math.pi * 2.4, .32        # resorte de la carrocería: 2,4 Hz, amortiguado
-CICLO, ESPERA = 25, 4                        # pasa cada 25 s; la primera vez, 4 s después de que entra la escena
+CICLO, ESPERA = int(os.environ.get('CICLO', 60)), 4   # pasa una vez por minuto (antes cada 25 s); la primera vez, 4 s después de que entra la escena
 SALPICA_MS, SALPICA_ANCHO = 90, round(170 * LARGO / 460)   # cada tiempo de la salpicadura; ancho en la escena de 2400 (crece con el carro)
 
 def simula():
@@ -89,11 +100,12 @@ def muestras(sim):
     idx = [min(len(fil) - 1, round(x * 240)) for x in ts]
     return [fil[i] for i in idx]
 
-def piezas(out, pre, dens, fondo=None, mascara=None):
+def piezas(out, pre, dens, fondo=None, mascara=None, calle=None):
     """dens: píxeles de imagen por píxel de la escena de 2400. fondo: la imagen de la escena que pinta la página (la Q: escena-dia.webp
     de 1400); si viene, el labio se corta de ella, a su tamaño y en sus píxeles enteros, para que calce con el fondo píxel por píxel.
     mascara: (desde, (r, g, b)) si el fondo se desvanece abajo, como en la Q (.bz-fondo: mask-image linear-gradient(#000 88%, transparent),
-    sobre el color de .bz-escena): el labio lleva ya mezclado ese mismo desvanecido sobre ese color, opaco, para tapar la llanta igual."""
+    sobre el color de .bz-escena): el labio lleva ya mezclado ese mismo desvanecido sobre ese color, opaco, para tapar la llanta igual.
+    calle: lo que devuelve calle_hueco.parche() (CHARCO=calle): el labio se corta del fondo con el parche puesto, que es lo que pinta la página."""
     sim = simula(); J = sim['J']; s = sim['s']
     cx0, cy0, cx1, cy1 = J['cuerpo']['caja']; top_img = cy0; piso_img = J['piso_y']
     # la caja del carro (en px de la imagen de Weave): de la carrocería hasta el piso
@@ -106,6 +118,10 @@ def piezas(out, pre, dens, fondo=None, mascara=None):
                      'mueve: translate del carro en % de su ancho y alto; cuerpo: translateY en % del alto de la caja y giro en grados (positivo baja la nariz), '
                      'sobre el punto del piso entre las ruedas; ruedas: translateY en % de su alto y giro en grados.',
             'ciclo_s': CICLO, 'espera_s': ESPERA}
+    if PEND:
+        info['_nota'] += (' mueve lleva también translateY en % del alto de la caja: el carro sube con la calle; pendiente_deg: el giro de todo el carro'
+                          ' (negativo levanta la nariz), sobre origen_cuerpo, el mismo en toda la pasada.')
+        info['pendiente_deg'] = round(math.degrees(math.atan(PEND)), 3)
     pc = lambda v, t: round(v / t * 100, 3)
     info['caja'] = {'width': pc(cw * s, EW), 'aspect': [cw, ch], 'top': pc(PISO - (piso_img - caja[1]) * s, EH)}
     capas = {}
@@ -125,7 +141,8 @@ def piezas(out, pre, dens, fondo=None, mascara=None):
     for (t, F, yf, yr, zf, zr, giro) in m:
         p = round(t / CICLO * 100, 3)
         x_izq = F - off * s
-        fr['mueve'].append([p, round(x_izq / (cw * s) * 100, 2)])
+        xg = F - sim['base'] / 2                                    # el punto del piso entre las ruedas: ahí apoya el carro en la calle
+        fr['mueve'].append([p, round(x_izq / (cw * s) * 100, 2)] + ([round(PEND * (xg - HUECO_X) / (ch * s) * 100, 3)] if PEND else []))
         h = (zf + zr) / 2; th = math.degrees(math.atan2(zf - zr, sim['base']))
         fr['cuerpo'].append([p, round(h / alto_caja * 100, 3), round(th, 3)])
         for w, y in (('del', yf), ('tras', yr)):
@@ -155,6 +172,30 @@ def piezas(out, pre, dens, fondo=None, mascara=None):
     # el labio del charco: la escena misma, desde 2 px debajo del piso, en las columnas del charco. Tapa lo que baja de la llanta al
     # meterse al hueco: se ve hundirse en el agua. Son los mismos píxeles de la escena, así que quieto no se nota.
     esc = np.asarray(Image.open(ESC).convert('RGB')).astype(float)
+    if CHARCO == 'calle':
+        # el labio del hueco nuevo: el fondo con el parche de la calle puesto (calle_hueco.py), en sus píxeles, desde 2 px debajo de la
+        # línea por donde pasan las llantas, que sube con la calle; arriba de esa línea es transparente. Solo se ve mientras una llanta baja.
+        assert calle is not None, 'CHARCO=calle necesita el parche de la calle (calle_hueco.parche)'
+        Cf = calle['_compuesto']['dia']; FH_, FW_ = Cf.shape[:2]; f = FW_ / EW
+        X0, X1, YB = HUECO_X - HUECO_W // 2 - 70, HUECO_X + HUECO_W // 2 + 70, 1680
+        lin = lambda x: PISO + PEND * (x - HUECO_X) + 2                 # en px de la escena de 2400
+        x0, x1 = math.floor(X0 * f), math.ceil(X1 * f)
+        y0, y1 = math.floor(min(lin(X0), lin(X1)) * f), math.ceil(YB * f)
+        L = Cf[y0:y1, x0:x1].copy()
+        if mascara:
+            desde, color = mascara; yf = (np.arange(y0, y1) + .5) / FH_
+            a = np.clip(1 - (yf - desde) / (1 - desde), 0, 1)[:, None, None]
+            L = L * a + np.array(color, float) * (1 - a)
+        xs_ = (np.arange(x0, x1) + .5) / f; ys_ = (np.arange(y0, y1) + .5) / f
+        al = np.clip(ys_[:, None] - np.array([lin(x) for x in xs_])[None, :] + .5 / f, 0, 1 / f) * f   # 0 arriba de la línea, 1 debajo, un píxel de borde
+        Image.fromarray(np.dstack([L, al * 255]).round().clip(0, 255).astype(np.uint8), 'RGBA').save(os.path.join(out, f'{pre}carro-labio.png'), optimize=True)
+        info['labio'] = {'src': f'{pre}carro-labio.png', 'left': round(x0 / FW_ * 100, 4), 'top': round(y0 / FH_ * 100, 4),
+                         'width': round((x1 - x0) / FW_ * 100, 4), 'fondo': 'el fondo de día con ' + calle['dia'] + ' puesto', 'mascara': mascara}
+        info['hueco'] = None
+        info['golpes_s'] = [[round(t, 3), w] for t, w in sim['golpes']]
+        info['zona'] = {'left': pc(HUECO_X - HUECO_W / 2, EW), 'right': pc(HUECO_X + HUECO_W / 2, EW), 'hondo_px': HUECO_D, 'charco': CHARCO,
+                        'camino': {'x': HUECO_X, 'y': PISO, 'pendiente': PEND}}
+        return info
     if CHARCO == 'nuevo':
         rgba, _ = _H; al = rgba[..., 3:] / 255
         E = (rgba[..., :3] * al + esc * (1 - al)).round()          # la escena con el hueco puesto
@@ -215,12 +256,14 @@ def html_css(I, sel, pre=''):
     if I.get('hueco'): html = pieza('bz-hueco', I['hueco']) + html   # el hueco nuevo (CHARCO=nuevo), quieto en la calle, detrás del carro
     F = I['fotogramas']; o = I['origen_cuerpo']
     kf = lambda nom, filas, f: f'@keyframes {nom}{{' + ''.join(f'{r[0]}%{{transform:{f(r)}}}' for r in filas) + f'100%{{transform:{f(filas[-1])}}}}}'
-    css = ('.bz-carro{position:absolute;left:0;transform:translateX(-200%)}\n'
+    th = I.get('pendiente_deg')
+    mv = (lambda r: f'translate({r[1]}%,{r[2]}%) rotate({th}deg)') if th else (lambda r: f'translateX({r[1]}%)')
+    css = ('.bz-carro{position:absolute;left:0;transform:translateX(-200%)' + (f';transform-origin:{o[0]}% {o[1]}%' if th else '') + '}\n'
            '.bz-carro img,.bz-salpica img,.bz-labio' + (',.bz-hueco' if I.get('hueco') else '') + '{position:absolute;max-width:none;height:auto}\n'
            f'.bz-carro-c{{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:{o[0]}% {o[1]}%}}\n'
            f'{sel}.bz-carro{{animation:bzCarro {ciclo} linear {esp} infinite}}{sel}.bz-carro-c{{animation:bzCarroC {ciclo} linear {esp} infinite}}'
            f'{sel}.bz-rueda-del{{animation:bzRuedaD {ciclo} linear {esp} infinite}}{sel}.bz-rueda-tras{{animation:bzRuedaT {ciclo} linear {esp} infinite}}\n'
-           + kf('bzCarro', F['mueve'], lambda r: f'translateX({r[1]}%)') + '\n'
+           + kf('bzCarro', F['mueve'], mv) + '\n'
            + kf('bzCarroC', F['cuerpo'], lambda r: f'translateY({r[1]}%) rotate({r[2]}deg)') + '\n'
            + kf('bzRuedaD', F['del'], lambda r: f'translateY({r[1]}%) rotate({r[2]}deg)') + '\n'
            + kf('bzRuedaT', F['tras'], lambda r: f'translateY({r[1]}%) rotate({r[2]}deg)') + '\n'
