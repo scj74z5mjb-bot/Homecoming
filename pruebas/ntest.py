@@ -31,7 +31,8 @@ async def hoja_abierta_y_cerrar(pg):
 async def lista_resta(pg):
     """[nombre, saldo, pago] de las deudas que se ven en Deudas, leído de la pantalla (fila de «Tus deudas»)."""
     await ir(pg, 'debts')
-    return await pg.evaluate("""[...document.querySelectorAll('#view [data-action=dhist]')].filter(e=>e.querySelector('.name')).map(e=>({n:e.querySelector('.name').childNodes[0].textContent.trim(),
+    # v7.64 · spec 6m.4 c: la tarjeta del carrusel (nombre en .dcar-n, con su saldo) en vez de la fila; una compra a cuotas sola sigue en su fila
+    return await pg.evaluate("""[...document.querySelectorAll('#view [data-action=dhist]')].filter(e=>e.querySelector('.name,.dcar-n')).map(e=>({n:(e.querySelector('.dcar-n')||e.querySelector('.name').childNodes[0]).textContent.trim(),
       t:e.innerText.replace(/\\s+/g,' ').trim()}))""")
 
 
@@ -218,7 +219,7 @@ async def n05(nueva):
     await bienvenida(pg, '100000', '20000', '900000')
     await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
     await ir(pg, 'debts')
-    await pg.click(f'#view [data-action=dhist]:has(.name:has-text("{LARGO}"))'); await esperar(pg, 500)
+    await pg.click(f'#view .dcar-card:has(.dcar-n:has-text("{LARGO}"))'); await esperar(pg, 500)
     await pg.click('#sheet [data-action=edit]'); await esperar(pg, 500)
     await pg.fill('#dName', 'Lo del carro'); await pg.click('[data-action=debt-save]'); await esperar(pg, 600); await cerrar_hoja(pg)
     e = await estado(pg)
@@ -456,7 +457,8 @@ async def n08(nueva):
     suelto = suelto_js()
     R['ok_ls_sin_unidades_sueltas'] = not any([await pg.evaluate(suelto, x) for x in m['debts'] + m['yearly'] + [m['name']]])
     R['ok_ls_lo_corto_se_conserva'] = '<i>Casa</i> 🏠 y más' in m['debts']
-    R['ok_ls_en_pantalla_como_texto'] = await pg.evaluate("(()=>{tab='debts';render();return !document.querySelector('#view i')})()")
+    # v7.64 (spec 6m.2 a): las tarjetas de Deudas traen una barrita con un <i> dentro (el relleno); lo que no puede haber es un <i> con texto (el del nombre) y el nombre tiene que verse escrito tal cual
+    R['ok_ls_en_pantalla_como_texto'] = await pg.evaluate("(()=>{tab='debts';render();return ![...document.querySelectorAll('#view i')].some(e=>e.textContent.trim()!=='')&&document.getElementById('view').textContent.includes('<i>Casa</i>')})()")
     R['errores_ls'] = errs; await ctx.close()
     # archivo (Ajustes > Más > Restaurar)
     ctx, pg, errs = await nueva()

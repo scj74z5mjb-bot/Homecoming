@@ -149,8 +149,10 @@ def nombres_guardados(e):
 
 
 async def nombres_ui(pg):
+    # v7.64 · spec 6m.4 c: «Tus deudas» arranca en carrusel (una tarjeta por deuda que no es compra a cuotas: el nombre va en .dcar-n); una compra a cuotas sola sigue en su fila (.row-btn .name)
     await ir(pg, 'debts')
-    return sorted(await pg.evaluate("[...document.querySelectorAll('#view [data-action=dhist] .name')].map(e=>e.childNodes[0].textContent.trim())"))
+    return sorted(await pg.evaluate("""[...document.querySelectorAll('#view .dcar-card .dcar-n')].map(e=>e.textContent.trim())
+      .concat([...document.querySelectorAll('#view [data-action=dhist] .name')].map(e=>e.childNodes[0].textContent.trim()))"""))
 
 
 async def total_ui(pg):
@@ -368,9 +370,10 @@ async def c4(nueva):
     await cerrar_hoja(pg)
     R['historial_antes'] = await historial_ui(pg)
     R['ok_pago_anotado'] = R['historial_antes'] == [['Todas mis deudas', 50000]]
-    await ir(pg, 'today'); await esperar(pg, 2300)
-    antes = await pg.evaluate("(document.getElementById('hoursCard')||{}).innerText||''")
-    ha_antes = re.search(r'Horas a casa\s*(\d+) h', antes)
+    # v7.64 (spec 6m.1 g / L32 12b): «Horas a casa» ya no está en Hoy (la caja de Hoy dice las horas que debés); el número de horas a casa vive en Progreso (#jarHero)
+    await ir(pg, 'progress'); await esperar(pg, 2300)
+    antes = await pg.evaluate("(document.querySelector('#jarHero')||{}).innerText||''")
+    ha_antes = re.search(r'(\d+) h\s*horas a casa', antes)
     await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
     e = await estado(pg)
     R['S_nombres'] = nombres(e['S'])
@@ -386,9 +389,9 @@ async def c4(nueva):
     R['ok_hoja_con_nombre_y_pago'] = 'Todas mis deudas' in hoja and '50,000' in hoja
     await cerrar_hoja(pg)
     R['ok_total_50000'] = await total_ui(pg) == 50000                                # lo anotado: 50 000
-    await ir(pg, 'today'); await esperar(pg, 2300)
-    despues = await pg.evaluate("(document.getElementById('hoursCard')||{}).innerText||''")
-    ha_despues = re.search(r'Horas a casa\s*(\d+) h', despues)
+    await ir(pg, 'progress'); await esperar(pg, 2300)
+    despues = await pg.evaluate("(document.querySelector('#jarHero')||{}).innerText||''")
+    ha_despues = re.search(r'(\d+) h\s*horas a casa', despues)
     R['horas_a_casa'] = [ha_antes and ha_antes.group(1), ha_despues and ha_despues.group(1)]
     R['ok_horas_a_casa_no_cambian'] = bool(ha_antes) and bool(ha_despues) and ha_antes.group(1) == ha_despues.group(1) and int(ha_antes.group(1)) > 0
     R['errores'] = errs; await ctx.close(); return R

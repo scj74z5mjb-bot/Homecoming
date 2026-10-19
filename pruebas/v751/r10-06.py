@@ -8,6 +8,7 @@ CHROME=_os.environ.get('CHROME') or None
 # Unión con el prototipo (spec 6l): la moneda está en la hoja «Más ›» de Ajustes B (F5); la hoja de la deuda y el paso 1 de
 # Armá tu plan tienen tres tipos (compra a cuotas); y en la bienvenida el idioma es una sola píldora que dice el otro idioma
 # (F2): ahí el lector sabe cuál quedó por el idioma de la página, y la píldora no dice que está apretada.
+# v7.64 (spec 6m.13 b y c, P24): la moneda tiene su fila «Moneda ₡ ›» en Ajustes (data-action=cur-sheet) y su hoja con las cinco monedas; «Más» ya no la trae.
 import asyncio,json
 from playwright.async_api import async_playwright
 SOLO=_os.environ.get('SOLO')
@@ -58,7 +59,7 @@ async def main():
       await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=theme]'); await pg.wait_for_timeout(350)
       R['c2']['theme']=await seg(pg,'[data-action=theme-set]')
       await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350)
-      await pg.click('#view [data-action=more]'); await pg.wait_for_timeout(350)
+      await pg.click('#view [data-action=cur-sheet]'); await pg.wait_for_timeout(350)
       R['c2']['cur']=await seg(pg,'[data-action=currency]')
       bien(R['c2']['lang'],2); bien(R['c2']['theme'],3); bien(R['c2']['cur'],5)
       assert R['c2']['lang'][0]==[True,'true'] and R['c2']['cur'][0]==[True,'true'],R['c2']

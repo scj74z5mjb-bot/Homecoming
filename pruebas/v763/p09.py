@@ -5,13 +5,13 @@ entero dentro de la pantalla, sin cortar su texto, y la página no se sale a lo 
 Control: hay cinco monedas (₡, $, €, £ y MX$, como en la v7.62) y el toque cambia S.cur.
 
 Supuestos (el plan no los fija):
-  - Las monedas se buscan por data-action=currency. Están en Ajustes o, como en la v7.62, en la hoja «Más» de Ajustes (data-action=more):
-    se busca primero en Ajustes y, si no están a la vista, se abre «Más». (P24, en la v7.64, puede moverlas: el caso las sigue buscando así.)
+  - Las monedas se buscan por data-action=currency. Desde la v7.64 (6m.13 b y c, P24) están en su propia hoja, que abre la fila «Moneda ₡ ›» de Ajustes
+    (data-action=cur-sheet); la hoja «Más» ya no las trae (ok_*_mas_sin_monedas). En la v7.63 estaban en «Más».
   - «Monedas» = los cinco botones. El de «MX$» ya mide más de 44; los otros cuatro son los que tienen que crecer.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v763 import EST, abrir_ajustes, esperar, solo_este, tocar  # noqa: E402
+from _v763 import EST, abrir_ajustes, cerrar_hoja, esperar, solo_este, tocar  # noqa: E402
 
 MONEDAS_JS = """()=>{const W=innerWidth;return {desborde:document.documentElement.scrollWidth>W+0.5,m:[...document.querySelectorAll('[data-action=currency]')].filter(b=>{const r=b.getBoundingClientRect();
   return r.width>0&&r.height>0&&getComputedStyle(b).visibility!=='hidden'}).map(b=>{const r=b.getBoundingClientRect();return {c:b.dataset.c||b.textContent.trim(),
@@ -26,10 +26,10 @@ async def caso(nueva):
             k = f'{W}_{lang}'
             ctx, pg, errs = await nueva(W=W, H=844, est=EST(lang=lang), locale='es-CR' if lang == 'es' else 'en-US')
             await abrir_ajustes(pg)
+            # v7.64 (6m.13 b y c; P24): la moneda es una fila de Ajustes, «Moneda ₡ ›», justo encima de «Más», y abre su hoja con las cinco monedas; la hoja «Más» ya no las trae.
+            # Se miden en su hoja (data-action=cur-sheet). Antes: a la vista en Ajustes y, si no, en «Más».
+            R[f'ok_control_{k}_hoja_moneda_abre'] = await tocar(pg, '#view [data-action=cur-sheet]')
             d = await pg.evaluate(MONEDAS_JS)
-            if not d['m']:
-                R[f'info_{k}_abre_mas'] = await tocar(pg, '#view [data-action=more]')
-                d = await pg.evaluate(MONEDAS_JS)
             m = d['m']
             R[f'info_{k}_monedas'] = [[x['c'], x['ancho'], x['alto']] for x in m]
             R[f'ok_control_{k}_cinco_monedas'] = len(m) == 5
@@ -39,10 +39,16 @@ async def caso(nueva):
             if W == 390:
                 await pg.click('[data-action=currency][data-c="$"]'); await esperar(pg, 500)
                 d2 = await pg.evaluate(MONEDAS_JS)
-                if not d2['m'] and await tocar(pg, '#view [data-action=more]'):
-                    d2 = await pg.evaluate(MONEDAS_JS)
+                if not d2['m']:   # si la hoja se cerró al elegir, se vuelve a abrir para ver cuál quedó marcada
+                    await cerrar_hoja(pg); await abrir_ajustes(pg)
+                    if await tocar(pg, '#view [data-action=cur-sheet]'):
+                        d2 = await pg.evaluate(MONEDAS_JS)
                 R[f'ok_control_{k}_tocar_cambia_la_moneda'] = await pg.evaluate("()=>S.cur") == '$'
                 R[f'ok_{k}_la_elegida_queda_marcada'] = [x['c'] for x in d2['m'] if x['elegida']] == ['$']
+            # 6m.13 c: la hoja «Más» pierde el bloque de la moneda
+            await cerrar_hoja(pg); await abrir_ajustes(pg)
+            R[f'ok_control_{k}_mas_abre'] = await tocar(pg, '#view [data-action=more]')
+            R[f'ok_{k}_mas_sin_monedas'] = (await pg.evaluate(MONEDAS_JS))['m'] == []
             R[f'errores_{k}'] = errs; await ctx.close()
     return R
 

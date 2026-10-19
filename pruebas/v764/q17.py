@@ -1,0 +1,131 @@
+"""q17 · L32 4b-a (LENGUAJE 23; 6m.2; 8e 10 A; Revisión 3; Q1, Q12): el ahorro en Tu plata, con «Agregué» y «Usé» debajo de la barra y dos
+cajitas en color papel con borde --hair: «Siguiente paso ›» y «Entradas y salidas ›».
+
+Qué mide (390, 375 y 320 en español, 375 y 440×956 en inglés, 390 de noche; y el ejemplo «base» de Ajustes a 390):
+  - en la tarjeta del ahorro (la del rótulo eb_fund en Tu plata): la barra de 18 px (±1), y «Agregué»/«Usé» (sav_add, sav_use) debajo de ella;
+  - debajo de esos botones, dos cajitas, cada una un botón entero con una sola «›»: la de «Siguiente paso» (sav_next_eb, texto nuevo de 8f 14)
+    y la de «Entradas y salidas» (fl_open);
+  - las dos con fondo --paper y borde --hair (por los cuatro lados), de día y de noche;
+  - a 360 px o más van lado a lado (mismo borde de arriba ±2); debajo de 360, en columna (6m.2);
+  - «Siguiente paso» dice el monto del siguiente escalón de mi modelo (semana = lo básico × 12 ÷ 52, 1, 2 y 3 meses; hacia arriba): con EST,
+    ₡400,000; y abre una hoja con la frase larga sav_goal, con lo que falta y el mes de mi modelo (EST: faltan ₡250,000, ₡20,000 al mes,
+    13 meses → noviembre de 2027);
+  - «Entradas y salidas» dice cuántas hay (EST: 1; con el ejemplo, las del estado que guardó la app) y abre la hoja fl_h;
+  - sin ahorro y sin nada anotado, «Entradas y salidas» no sale (Revisión 3; ya se cumple en la v7.63, que tampoco muestra su botón).
+Control: la tarjeta del ahorro, la barra y los dos botones se encuentran; el modelo da ₡400,000 y 13 meses con EST (assert al cargar).
+Con la v7.63 falla: no hay cajitas (Entradas y salidas es un botón ancho sin número; el escalón está en una línea «runway» sin botón).
+
+Supuestos: la barra es el elemento de la tarjeta de 17 a 19 px de alto y de la mitad del ancho de la tarjeta o más, sin texto; el número de
+«Entradas y salidas» es el primer número del texto de la cajita fuera del rótulo; «color papel» es el token --paper (el spec no da otro).
+"""
+import math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _v764 import (CAJITA_JS, EST, HOY, TX, abierta, a_pestana, cargar_ejemplo, cerrar_hoja, color_token, entradas_salidas, estado_app, js,  # noqa: E402
+                   mismo_color, money, numero, siguiente_escalon, solo_este, t, texto_hoja, titulo_hoja, tocar_marcado)
+
+
+def falta_y_mes(est):
+    """Lo que falta para el siguiente escalón (hacia arriba) y el mes en que se llega guardando lo de cada mes: (falta, índice de mes, año)."""
+    s = siguiente_escalon(est)
+    if s is None:
+        return None
+    falta = math.ceil(s - est['fund']['balance'])
+    m = est['fund'].get('monthly', 0)
+    if m < 1:
+        return falta, None, None
+    n = math.ceil(falta / m)
+    tot = HOY.month - 1 + n
+    return falta, tot % 12, HOY.year + tot // 12
+
+
+assert siguiente_escalon(EST()) == 400000 and falta_y_mes(EST()) == (250000, 10, 2027)
+
+AHORRO_JS = CAJITA_JS + r"""
+const [eb,add,use,sig,fl]=arg;const L=busca(view(),eb,'igual');const rot=L.find(e=>tarjetaDe(e))||L[0];if(!rot)return {tarjeta:null};const card=tarjetaDe(rot);if(!card)return {tarjeta:null};
+const cr=card.getBoundingClientRect();
+const barras=[...card.querySelectorAll('*')].filter(x=>{if(!vis(x))return false;const r=x.getBoundingClientRect();return r.height>=17&&r.height<=19&&r.width>=cr.width*.5&&!n(x.textContent)}).map(R);
+const bt=k=>{const e=busca(card,k,'igual')[0];const b=e&&(botonDe(e)||e);return b?R(b):null};
+const cj=k=>{const e=busca(card,k,'empieza').concat(busca(view(),k,'empieza'));for(const x of e){const b=botonDe(x);if(b&&lo(b.textContent)!==lo(k)){ /* una cajita trae algo más que el rótulo (en la v7.63, «Entradas y salidas» es un botón con solo el rótulo) */
+  const q=getComputedStyle(b);const ch=(b.textContent.match(/›/g)||[]).length;const resto=n(b.textContent).replace(/›/g,' ').slice(k.length).trim();
+  return {rect:R(b),fondo:q.backgroundColor,borde:['Top','Right','Bottom','Left'].map(s=>[parseFloat(q['border'+s+'Width']),q['border'+s+'Style'],q['border'+s+'Color']]),chev:ch,texto:n(b.textContent),resto,en_tarjeta:card.contains(b)}}}return null};
+return {tarjeta:R(card),barras,add:bt(add),use:bt(use),sig:cj(sig),fl:cj(fl)}"""
+
+
+async def medir(pg, R, k, est, lang, W):
+    await a_pestana(pg, 'savings')
+    sig_txt = TX[lang]['sav_next_eb']
+    d = await pg.evaluate(js(AHORRO_JS), [await t(pg, 'eb_fund'), await t(pg, 'sav_add'), await t(pg, 'sav_use'), sig_txt, await t(pg, 'fl_open')])
+    R[f'info_{k}'] = d
+    R[f'ok_control_{k}_tarjeta'] = d.get('tarjeta') is not None
+    R[f'ok_control_{k}_botones'] = bool(d.get('add') and d.get('use'))
+    bar = (d.get('barras') or [None])[0]
+    R[f'ok_{k}_barra_18'] = bar is not None
+    R[f'ok_{k}_agregue_y_use_debajo_de_la_barra'] = bool(bar and d.get('add') and d.get('use')) and min(d['add'][1], d['use'][1]) >= bar[3] - 1
+    papel, pelo = await color_token(pg, '--ink'), await color_token(pg, '--hair')  # «color papel, como en la Q»: la Q usó --ink (fondo de la página: #F6F1E7 de día)
+    for nm in ('sig', 'fl'):
+        c = d.get(nm)
+        R[f'ok_{k}_hay_cajita_{nm}'] = c is not None
+        if not c:
+            continue
+        R[f'ok_{k}_{nm}_una_flechita'] = c['chev'] == 1
+        R[f'ok_{k}_{nm}_papel'] = mismo_color(c['fondo'], papel)
+        R[f'ok_{k}_{nm}_borde_hair'] = all(w > 0 and s != 'none' and mismo_color(col, pelo) for w, s, col in c['borde'])
+        R[f'ok_{k}_{nm}_debajo_de_los_botones'] = bool(d.get('add') and d.get('use')) and c['rect'][1] >= max(d['add'][3], d['use'][3]) - 1
+    s, f = d.get('sig'), d.get('fl')
+    if s and f:
+        if W >= 360:
+            R[f'ok_{k}_lado_a_lado'] = abs(s['rect'][1] - f['rect'][1]) <= 2 and (s['rect'][2] <= f['rect'][0] + 1 or f['rect'][2] <= s['rect'][0] + 1)
+        else:
+            R[f'ok_{k}_en_columna'] = s['rect'][3] <= f['rect'][1] + 1 or f['rect'][3] <= s['rect'][1] + 1
+    esc = siguiente_escalon(est)
+    if s:
+        R[f'ok_{k}_siguiente_paso_dice_el_escalon'] = esc is not None and money(esc, est.get('cur', '₡')) in s['resto']
+    if f:
+        R[f'ok_{k}_entradas_y_salidas_dice_cuantas'] = numero(f['resto']) == entradas_salidas(est)
+    # las hojas
+    if s and await tocar_marcado(pg, "const e=busca(view(),arg,'empieza').map(x=>botonDe(x)).filter(Boolean);return e[e.length-1]||null", sig_txt):
+        txt = await texto_hoja(pg)
+        R[f'info_{k}_hoja_siguiente'] = txt[:300]
+        fm = falta_y_mes(est)
+        if fm and fm[1] is not None:
+            meses = (await t(pg, 'month_names')).split(',')
+            frase = await t(pg, 'sav_goal', missing=money(fm[0], est.get('cur', '₡')), monthly=money(est['fund']['monthly'], est.get('cur', '₡')),
+                            when=await t(pg, 'date_my_plain', month=meses[fm[1]], year=fm[2]))
+            R[f'info_{k}_frase_esperada'] = frase
+            R[f'ok_{k}_siguiente_abre_la_frase_larga'] = await abierta(pg) and frase in txt
+        await cerrar_hoja(pg)
+    if f and await tocar_marcado(pg, "const e=busca(view(),arg,'empieza').map(x=>botonDe(x)).filter(Boolean);return e[e.length-1]||null", await t(pg, 'fl_open')):
+        R[f'ok_{k}_entradas_abre_fl_h'] = await abierta(pg) and await titulo_hoja(pg) == await t(pg, 'fl_h')
+        await cerrar_hoja(pg)
+
+
+async def caso(nueva):
+    R = {}
+    for W, H, lang, tema in ((390, 844, 'es', 'light'), (390, 844, 'es', 'dark'), (375, 667, 'es', 'light'), (320, 568, 'es', 'light'),
+                             (375, 667, 'en', 'light'), (440, 956, 'en', 'dark')):
+        k = f'{W}_{lang}_{tema}'
+        est = EST(lang=lang, theme=tema)
+        ctx, pg, errs = await nueva(W=W, H=H, est=est)
+        await medir(pg, R, k, est, lang, W)
+        R[f'errores_{k}'] = errs; await ctx.close()
+    # Revisión 3: sin ahorro y sin nada anotado no sale «Entradas y salidas» (como hoy el botón); con lo de EST, sí (arriba)
+    for lang in ('es', 'en'):
+        k = f'390_{lang}_sin_ahorro'
+        ctx, pg, errs = await nueva(W=390, H=844, est=EST(lang=lang, fund={'balance': 0, 'monthly': 20000, 'log': []}))
+        await a_pestana(pg, 'savings')
+        R[f'ok_control_{k}_tarjeta'] = bool(await pg.evaluate(js("return busca(view(),arg,'igual').length"), await t(pg, 'eb_fund')))
+        R[f'ok_{k}_sin_entradas_y_salidas'] = not await pg.evaluate(js("return busca(view(),arg,'empieza').some(e=>vis(botonDe(e)||e))"), await t(pg, 'fl_open'))
+        R[f'errores_{k}'] = errs; await ctx.close()
+    for lang in ('es', 'en'):
+        k = f'390_{lang}_ejemplo_base'
+        ctx, pg, errs = await nueva(W=390, H=844, est=EST(lang=lang, theme='light'))
+        await cargar_ejemplo(pg, 'base')
+        est = await estado_app(pg)
+        R[f'info_{k}_modelo'] = {'escalon': siguiente_escalon(est), 'entradas': entradas_salidas(est), 'falta_y_mes': falta_y_mes(est)}
+        await medir(pg, R, k, est, lang, 390)
+        R[f'errores_{k}'] = errs; await ctx.close()
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('q17', caso)

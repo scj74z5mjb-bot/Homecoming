@@ -6,6 +6,7 @@ CHROME=_os.environ.get('CHROME') or None
 # Unión con el prototipo (spec 6l F4, puerta única): «Hasta que te paguen» ya no es una tarjeta tocable entera; se abre con su
 # fila-puerta (#untilCard [data-action=until], un botón). El foco tiene que volver a esa puerta.
 # spec 6l T6: esa puerta ya no abre hoja (lleva a «Tu mes»); la hoja de Hoy que se abre con puerta es «Debés en total» (#hoursCard [data-action=total]).
+# v7.64 (spec 6m.1 f 1 y 6m.2 a): #hoursCard es la cajita de las horas y es ella misma el botón (#hoursCard[data-action=total]); abre lo mismo y el foco tiene que volver a la cajita.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -18,8 +19,8 @@ async def main():
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     await pg.goto(APP); await pg.wait_for_timeout(400)
     await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
-    assert await pg.evaluate("!!document.querySelector('#hoursCard [data-action=total]')"),'falta la puerta de «Debés en total»'
-    PUERTA='#hoursCard [data-action=total]'
+    assert await pg.evaluate("!!document.querySelector('button#hoursCard[data-action=total]')"),'falta la puerta de «Debés en total»'
+    PUERTA='button#hoursCard[data-action=total]'
     vuelve="(a=>a&&a.closest&&a.closest('#hoursCard')&&a.dataset.action==='total'?'hoursCard':(a&&(a.id||a.tagName)))(document.activeElement)"
     donde="(()=>{const a=document.activeElement;if(!a||a===document.body)return 'BODY';if(document.getElementById('sheet').contains(a))return 'sheet';if(a.closest('.app')||a.closest('.tabs'))return 'fondo:'+(a.id||a.dataset.action||a.tagName);return a.id||a.tagName})()"
 

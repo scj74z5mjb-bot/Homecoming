@@ -241,6 +241,11 @@ async def ancho_pagina(P):
 async def abrir(P, js, espera=550):
     await P.ev(js); await P.esperar(espera)
 
+
+async def abrir_aguinaldo(P):
+    """v7.64 (spec L32 7c-a): el campo del aguinaldo (#agui) ya no está en Tu plata: vive en la hoja «Lo que te llega al mes», que se abre con la fila «Te llega al mes» de «Tu mes» (data-f=sSal)."""
+    await P.ir('savings'); await P.pg.click('#payOrder [data-f=sSal]'); await P.esperar(550)
+
 # ---------------------------------------------------------------- estado rico para recorrer todos los campos
 RICO = [deuda('t1', 'Tarjeta', 'card', 620000, 55500, 15, apr=36), deuda('p1', 'Carro', 'loan', 9200000, 250000, 10, apr=11.5, ins=18000),
         deuda('c1', 'Celular', 'cuotas', 360000, 40000, 5)]
@@ -402,8 +407,8 @@ async def m_02(E, o):
     et = 'es/390/light'
     P = await E.nueva(estado_rico())
     await barrido_hojas(P, o, et)
-    await P.ir('savings')
-    await barrido_monto(P, o, et, 'Tu plata · aguinaldo', '#agui')
+    await abrir_aguinaldo(P)
+    await barrido_monto(P, o, et, 'Lo que te llega al mes · aguinaldo', '#agui')
     await P.cerrar()
     P = await E.nueva(estado_rico())
     await barrido_wizard(P, o, et)
@@ -809,11 +814,11 @@ async def m_12(E, o):
     n = await numero(P, 'dBal')
     o.si(f'{et} · 25 dígitos · num() da un número finito (visto {n!r})', isinstance(n, (int, float)) and n == n and n not in (float('inf'),) and n >= 1e11, n)
     await P.cerrar_hojas()
-    await P.ir('savings')
+    await abrir_aguinaldo(P)
     ancho0 = await ancho_pagina(P)
-    await barrido_monto(P, o, et, 'Tu plata · aguinaldo', '#agui')
+    await barrido_monto(P, o, et, 'Lo que te llega al mes · aguinaldo', '#agui')
     await teclear(P, '#agui', '123456789012')
-    o.si(f'{et} · Tu plata · el ancho de la página no crece con un número largo', await ancho_pagina(P) <= ancho0 + 1, [ancho0, await ancho_pagina(P)])
+    o.si(f'{et} · Lo que te llega al mes · el ancho de la página no crece con un número largo', await ancho_pagina(P) <= ancho0 + 1, [ancho0, await ancho_pagina(P)])
     o.eq(f'{et} · sin errores de consola', P.errs, [])
     await P.cerrar()
 
@@ -823,7 +828,7 @@ async def m_13(E, o):
     et = 'es/390/light'
     # (a) Tu plata · aguinaldo: al salir del campo (change) la app guarda y vuelve a dibujar la pestaña con el monto que guardó
     P = await E.nueva(estado_rico())
-    await P.ir('savings')
+    await abrir_aguinaldo(P)
     await teclear(P, '#agui', '1234567')
     await P.ev("()=>document.getElementById('agui').blur()"); await P.esperar(700)   # blur y no Tab: el Tab del WebKit de Playwright no siempre suelta el campo; el evento `change` es el mismo
     o.eq(f'{et} · aguinaldo · al salir del campo la app guarda y redibuja: sigue «1,234,567»', [await valor(P, '#agui'), await P.ev("()=>S.aguinaldo")], ['1,234,567', 1234567])
@@ -1180,11 +1185,11 @@ async def b_01(E, o):
 
 
 # ================================================================= caché (regla 3 de CLAUDE.md; 6l U «Orden de construcción», fila v7.60)
-@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.63 (v7.63; y solo uno)', pantalla=False)
+@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.64 (v7.64; y solo uno)', pantalla=False)
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.63'])
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.64'])   # regla 3; spec 6m, «Pruebas de la v7.64»: caché homecoming-v7.64
 
 
 # ================================================================= corredor

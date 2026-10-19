@@ -21,10 +21,11 @@ async def caso(nueva, motor):
     ctx, pg, errs = await nueva(H=600)
     await inyectar(pg, estado(tres_deudas(), payments=[pago('p1', 'd3', '2026-10-02', 30000, 9000)]))
     await ir(pg, 'debts')
-    Y = await bajar_hasta(pg, '#view .row-btn[data-id="d3"]', 360)
+    # v7.64 · spec 6m.4 c: la deuda es una tarjeta del carrusel (la hoja es la misma)
+    Y = await bajar_hasta(pg, '#view .dcar-card[data-id="d3"]', 360)
     R['Y_deudas'] = Y
     R['ok_precondicion_pagina_bajada'] = Y >= 40
-    await tocar(pg, '#view .row-btn[data-id="d3"]', 700)
+    await tocar(pg, '#view .dcar-card[data-id="d3"]', 700)
     c_h = await candado(pg)
     if await pg.locator('#sheet [data-action=edit]').count():
         await tocar(pg, '#sheet [data-action=edit]', 600)   # «Cambiar» abre la hoja con «Quitar de mi plan»

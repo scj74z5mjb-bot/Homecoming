@@ -265,7 +265,7 @@ async def p15(nueva):
     ctx, pg, errs = await p15_abrir(nueva)
     R['p15_reposo'] = (await barra(pg, 200))[-1][1]
     await pg.click('#view [data-action=month]'); await esperar(pg, 700)
-    await pg.click('#payList [data-action=pay]'); await esperar(pg, 700)
+    await pg.click('#mpPay'); await esperar(pg, 700)   # v7.64 · P23: un solo «Ya pagué», que anota la fila elegida (la primera pendiente)
     await pg.evaluate("window.__bar.length=0")
     await pg.click('[data-action=pay-confirm]'); m = await barra(pg, 1800)
     R['p15_ya_pague_min'] = min(x[1] for x in m); R['p15_ya_pague_muestras'] = len(m)

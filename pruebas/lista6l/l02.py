@@ -35,7 +35,9 @@ async def caso(nueva):
     R['en_dicen_31'] = {k: m31(v) for k, v in L.items() if m31(v)}
     R['ok_en_nada_dice_31st'] = not R['en_dicen_31']
     filas = dict(await filas_deudas(pg)); R['en_filas'] = filas
-    R['ok_en_filas_30th'] = all('due on the 30th' in filas.get(d['name'], '') for d in DEUDAS)
+    R['ok_en_filas_30th'] = all('due on the 30th' in filas.get(d['name'], '') for d in DEUDAS)   # v7.64 · las filas están en la lista (6m.4 d)
+    tarjetas = dict((n, s) for n, s, _, _ in await tarjetas_deudas(pg)); R['en_tarjetas'] = tarjetas   # v7.64 · 6m.4 c: el carrusel
+    R['ok_en_tarjetas_30th'] = sorted(tarjetas) == ['Blue Loan', 'Red Card'] and all(s == 'due on the 30th' for s in tarjetas.values())
     R['ok_en_hojas_30th'] = all(re.search(r'Day the payment is due\s*30th', L['hoja_' + d['id']]) for d in DEUDAS)
     R['errores_a'] = errs; await ctx.close()
     # (b) febrero de 2027 (28 días), español: una del 31 y una del 30
@@ -46,7 +48,9 @@ async def caso(nueva):
     dia = re.compile(r'(?:toca pagar el|Toca pagar el|Día que toca pagar)\s*(\d+)')
     R['feb_dias'] = {k: dia.findall(v) for k, v in L.items() if dia.search(v)}
     R['ok_feb_todos_28'] = bool(R['feb_dias']) and all(x == '28' for v in R['feb_dias'].values() for x in v)
-    R['ok_feb_filas_28'] = all(re.search(r'toca pagar el 28\b', s) for n, s in await filas_deudas(pg))
+    R['ok_feb_filas_28'] = all(re.search(r'toca pagar el 28\b', s) for n, s in await filas_deudas(pg))   # v7.64 · las filas están en la lista (6m.4 d)
+    tj = await tarjetas_deudas(pg); R['feb_tarjetas'] = tj   # v7.64 · 6m.4 c: el carrusel
+    R['ok_feb_tarjetas_28'] = len(tj) == 2 and all(s == 'toca pagar el 28' for _, s, _, _ in tj)
     R['errores_b'] = errs; await ctx.close()
     return R
 

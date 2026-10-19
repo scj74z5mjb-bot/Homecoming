@@ -344,7 +344,8 @@ async def q11(nueva):
     R['filas'] = await filas(pg)
     R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡800,000',
                                        'Día de pago 24', 'Ahorro al mes ₡60,000', 'Idioma Español', 'Tema Claro']
-    R['ok_respaldo_y_mas'] = len(R['filas']) == 10 and R['filas'][8] == 'Tu respaldo' and R['filas'][9].startswith('Más')
+    # v7.64 · spec 6m.13 b y c: «Moneda ₡ ›» (con el símbolo elegido a la derecha) va justo encima de «Más», con el aspecto de Idioma y Tema
+    R['ok_respaldo_y_mas'] = len(R['filas']) == 11 and R['filas'][8] == 'Tu respaldo' and R['filas'][9] == 'Moneda ₡' and R['filas'][10].startswith('Más')
     R['ok_sin_campos'] = await pg.evaluate("document.querySelectorAll('#view input').length") == 0 and not await pg.evaluate("sheetOpen()")   # spec 6l T4d
     R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door')].every(b=>b.querySelector('.chev'))")
     await pg.evaluate("S.theme='dark';save();applyTheme();shSettings()"); await esperar(pg, 400)
@@ -810,11 +811,18 @@ async def pagar(pg, did, monto):
     """«Ya pagué» desde la lista del mes (trabajo-ve23/v.py): el botón de esa deuda, el monto, intereses 0, «Confirmar»."""
     await ir(pg, 'today'); await pg.evaluate("closeSheet(true)")
     await pg.evaluate("shMonth()"); await esperar(pg, 500)
-    btn = pg.locator(f'#payList [data-action=pay][data-id="{did}"]')
-    if await btn.count():
-        await btn.first.click()
-    else:
+    # v7.64 · P23 (L32 5c): se elige la fila de esa deuda y se toca el único «Ya pagué» (#mpPay). Si la fila no está, la prueba falla;
+    # si ya está pagada este mes (no se puede elegir), se anota como antes desde su hoja de pago
+    fila = pg.locator(f'#payList .mp-row[data-id="{did}"]')
+    assert await fila.count(), f'qtest.pagar: no está la fila de {did} en «Pagos de este mes»'
+    if 'done' in (await fila.first.get_attribute('class') or ''):
         await pg.evaluate("d=>shPay(d,0)", did)
+    else:
+        # se toca la fila del lado del monto: junto al nombre está la flechita «›» (otro botón, 44 × 44, abre la deuda; 6m.9)
+        pk = fila.first.locator('.mp-pick'); bb = await pk.bounding_box()
+        await pk.click(position={'x': bb['width'] - 24, 'y': bb['height'] / 2}); await esperar(pg, 200)
+        assert await pg.locator(f'#mpPay[data-id="{did}"]').count(), f'qtest.pagar: «Ya pagué» no quedó en {did}'
+        await pg.click('#mpPay')
     await esperar(pg, 500)
     await pg.fill('#pTotal', str(monto))
     for c in ('#pInt', '#pIns'):
@@ -1460,7 +1468,7 @@ async def q50(nueva):
        solo lo que cambiaste). Antes los dos traían 5 y dejaban 65."""
     ctx, pg, errs = await nueva(); R = {}
     await bienvenida(pg, '1000', '100', '900000')
-    await abrir_ajustes(pg); await pg.click('[data-action=more]'); await esperar(pg, 450)
+    await abrir_ajustes(pg); await fila(pg, 'Moneda')   # v7.64 · spec 6m.13 b: «Moneda ₡ ›» es una fila de Ajustes y abre su propia hoja con las cinco monedas (ya no está en «Más»)
     await pg.click('#sheetBody [data-action=currency][data-c="$"]'); await esperar(pg, 400); await cerrar_hoja(pg)
     await agregar_deuda(pg, 'Tarjeta', '900', '50', '24', '10')
     R['antes'] = [await pg.evaluate("S.cur"), await deudas_S(pg)]

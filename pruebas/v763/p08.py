@@ -3,13 +3,15 @@ en «Pagos de este mes», la flechita va pegada al nombre de la deuda.
 
 Qué mide: a 390, 360 y 320 px de ancho (alto 844), de día, cada «›» que se ve en:
   - las cuatro pestañas, Ajustes y la hoja «Más» de Ajustes;
-  - las hojas «Lo que debés, deuda por deuda» (data-action=total), una deuda (.row-btn de Deudas), ¿Y si…?, lo básico, entradas y salidas,
+  - las hojas «Lo que debés, deuda por deuda» (data-action=total), una deuda (la tarjeta del carrusel de Deudas, .dcar-card; v7.64, 6m.4 c), ¿Y si…?, lo básico, entradas y salidas,
     el gasto del año (yearly-view) y el camino (way).
   Fuera de una cajita: el borde derecho del «›» = ancho − 43 (±1 px). Esto incluye «¿Cómo funciona esta pantalla?», que hoy está fuera de una
   tarjeta, y las filas de «Cuánto va a cada deuda este mes», que hoy terminan en 332 (la caja que «pierde borde y relleno»).
   Dentro de una cajita (6m.2: buscada por su forma, ver _v763.py): todas las de un grupo, a la misma distancia del borde derecho de su cajita
   (±1 px), y la de más a la derecha en ancho − 43 (LENGUAJE 11: «En cada columna, todas las flechitas terminan en la misma línea … Las cajitas
   llevan la flechita a la misma distancia de su borde derecho»).
+  Si el grupo va DENTRO de una tarjeta (v7.64, 6m.2 b: las dos cajitas del ahorro, en papel): el relleno de la tarjeta mete el grupo, así que lo que se exige es que su
+  borde derecho caiga en ancho − 43 (la línea que comparten las flechitas de las filas) y que cada flechita quede a 23 px de ese borde, no la flechita misma en ancho − 43.
   En «Pagos de este mes» (data-action=month): cada «›» empieza a 9 px o menos de la última letra del nombre de su deuda, en el mismo renglón.
 Control: en cada pantalla se encuentra al menos una flechita (si una pantalla no trae ninguna, el caso lo dice y falla por eso); en «Pagos de
 este mes» hay una flechita por deuda que vence en el mes (3, con EST).
@@ -31,7 +33,7 @@ FLECHAS_JS = "()=>{" + CAJITAS_JS + RAIZ_JS + """const R=raiz();const gs=grupos(
  const seudo=[];for(const e of R.querySelectorAll('*')){if(!vis(e))continue;for(const p of ['::before','::after']){const c=getComputedStyle(e,p).content;if(c&&c.includes('\\u203a'))seudo.push(n(e.textContent).slice(0,30)+' '+p)}}
  return {seudo,flechas:flechas(R).map(f=>{const kk=kids.find(x=>x.k.contains(f.el));const fila=f.el.closest('button,[role=button],a,li,.row,div')||f.el;
    return {fila:n(fila.textContent).slice(0,40),right:Math.round(f.r.right*10)/10,left:Math.round(f.r.left*10)/10,grupo:kk?kk.gi:null,
-     caja_right:kk?Math.round(kk.k.getBoundingClientRect().right*10)/10:null}})}}"""
+     caja_right:kk?Math.round(kk.k.getBoundingClientRect().right*10)/10:null,en_tarjeta:!!(kk&&kk.k.closest('.card'))}})}}"""
 
 # «Pagos de este mes»: para cada «›», la última letra que va antes (en el mismo texto o en el texto anterior) y si ese texto termina con el nombre de una deuda.
 PEGADA_JS = "()=>{" + CAJITAS_JS + RAIZ_JS + """const R=raiz();let nombres=[];try{nombres=S.debts.map(d=>d.name)}catch(e){}
@@ -62,7 +64,12 @@ def revisar(R, k, d, W):
     for gi, L in grupos.items():
         offs = [f['caja_right'] - f['right'] for f in L]
         R[f'ok_{k}_cajitas_{gi}_misma_distancia_al_borde'] = max(offs) - min(offs) <= 1
-        R[f'ok_{k}_cajitas_{gi}_la_de_la_derecha_en_{meta}'] = abs(max(f['right'] for f in L) - meta) <= 1
+        if any(f['en_tarjeta'] for f in L):
+            # v7.64 (6m.2 b, P21): las dos cajitas del ahorro van DENTRO de su tarjeta, en color papel; el relleno de la tarjeta las mete: su borde derecho cae en la línea de las
+            # flechitas de las filas (ancho − 43) y la flechita, a 23 px de ese borde (6m.2). Así en esa tarjeta ninguna flechita pasa de la línea de las demás filas.
+            R[f'ok_{k}_cajitas_{gi}_en_tarjeta_borde_en_{meta}_y_flecha_a_23'] = abs(max(f['caja_right'] for f in L) - meta) <= 1 and all(abs(o - 23) <= 1 for o in offs)
+        else:
+            R[f'ok_{k}_cajitas_{gi}_la_de_la_derecha_en_{meta}'] = abs(max(f['right'] for f in L) - meta) <= 1
         R[f'info_{k}_cajitas_{gi}'] = [[f['fila'], f['right'], f['caja_right']] for f in L]
 
 

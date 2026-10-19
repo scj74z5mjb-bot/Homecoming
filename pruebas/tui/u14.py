@@ -16,8 +16,11 @@ EST = lambda: estado(tres_deudas(), tips={'today': True, 'debts': False, 'money'
 
 # 12 oct (noche), spec punto 22 · el dedo se apoya donde no hay nada tocable: con una letra más ancha, (200, 420) caía sobre un botón,
 # el «dedo» lo tocaba al soltarse, se abría una hoja y el consejo esperaba (lo correcto). Se busca el punto en la página, de 420 px hacia abajo.
+# v7.64 · el fundido de la pestaña sube la página unos 6 a 8 px mientras el dedo ya está puesto, y en Deudas (6m.4 b: «Debés en total» con franja) el botón «Ver deuda por deuda»
+# queda justo bajo (200, 420) con la letra angosta: el punto se elige con 16 px libres de cada lado, no solo libre en ese instante.
 NADA_TOCABLE = """(()=>{const toca=e=>!!e.closest('button,a,input,select,textarea,label,summary,[data-action],[role=button],[onclick],[contenteditable]');
-  for(let y=420;y<=640;y+=10){const e=document.elementFromPoint(200,y);if(e&&!toca(e))return y;}return null;})()"""
+  const libre=y=>{const e=document.elementFromPoint(200,y);return !!e&&!toca(e);};
+  for(let y=420;y<=640;y+=4){if(libre(y)&&libre(y-16)&&libre(y+16))return y;}return null;})()"""
 
 
 async def dedo_en_nada(pg, R, clave):
@@ -76,22 +79,26 @@ async def caso(nueva, motor):
     R['ok_b_abre_a_los_6_s'] = t is not None and 5500 <= R['b_abrio_ms_desde_la_pestana'] <= 7500
     R['errores_b'] = errs; await ctx.close()
     # c) lo iluminado quedó fuera
+    # v7.64 · spec 6m.4 a y c: «Tu plan» quedó más abajo en Deudas (franja de «Debés en total» + carrusel: ~887 px con el dedo sin mover, no ~580), y un solo arrastre de
+    # la altura de la pantalla (< 600 px) ya no lo saca por arriba. La escena sigue siendo la misma (el dedo baja la página hasta que «Tu plan» queda fuera por arriba y se
+    # suelta): pantalla de 568 de alto, el arrastre real de ~550 px con el dedo apoyado y el resto hasta el final de la página con scrollTo mientras el dedo sigue puesto.
     async def arrastrar(pg, cs):
-        await cs.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': 200, 'y': 630}]})
+        await cs.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': 200, 'y': 555}]})
         for i in range(1, 26):
-            await cs.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': 200, 'y': 630 - 24 * i}]})
+            await cs.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': 200, 'y': 555 - 22 * i}]})
             await pg.wait_for_timeout(30)
+        await pg.evaluate("()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
         await pg.wait_for_timeout(400)
         return await pg.evaluate("()=>{const e=document.querySelector('#planHead')||document.querySelector('#planCard');if(!e)return null;const r=e.getBoundingClientRect();return r.top<-20||r.bottom>innerHeight}")   # fuera: ya no se ve entero (más de 20 px de arriba quedaron fuera de la pantalla)
     # CONTROL de la escena: con el consejo ya visto, el mismo arrastre deja «Tu plan» fuera de la pantalla
-    ctx, pg, errs = await nueva()
+    ctx, pg, errs = await nueva(H=568)
     await inyectar(pg, estado(tres_deudas())); cs = await cdp(pg)
     await tocar(pg, '.tabs [data-tab=debts]', 600)
     R['control_c_fuera'] = await arrastrar(pg, cs); R['control_c_pos'] = await pg.evaluate("()=>[scrollY,(document.querySelector('#planHead')||document.body).getBoundingClientRect().top]")
     R['ok_control_el_arrastre_deja_tu_plan_fuera'] = R['control_c_fuera'] is True
     await cs.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
     R['errores_control_c'] = errs; await ctx.close()
-    ctx, pg, errs = await nueva()
+    ctx, pg, errs = await nueva(H=568)
     await inyectar(pg, EST()); cs = await cdp(pg)
     await tocar(pg, '.tabs [data-tab=debts]', 0)
     fuera = await arrastrar(pg, cs)

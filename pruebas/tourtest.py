@@ -22,7 +22,7 @@ CHROME=_os.environ.get('CHROME') or None
 #           ya no se lee; A, B, C y E dejaron de esperarse): se ve, va dentro
 #           del marco y no tapa nada, sin raya, fondo, crecimiento ni carretes; D con su texto de dos líneas en español y en inglés, a la derecha del número (375 px o más) o abajo en lugar de «al mes» (320) (spec 6l J); con «reducir movimiento», quieta. SHOTS=carpeta guarda capturas
 #   chica:  a 320 × 568 y acostado (932 × 430), cada paso y consejo: la tarjeta no tapa lo iluminado salvo que sea muy alto de verdad (no caben
-#           juntos ni con la tarjeta compacta); «Ver de dónde sale» entero a la vista a 320 (ronda 1 del adversario)
+#           juntos ni con la tarjeta compacta); a 320 el paso 3 de Hoy deja la cajita «Hasta tu día de pago» entera a la vista (ronda 1 del adversario; v7.64: «Ver de dónde sale» se fue, 6m.1 g)
 #   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
 #           la página no vuelve para atrás (ronda 1 del adversario)
 #   aparece: la tarjeta del recorrido (con más de 5 % de opacidad) nunca pasa por encima del marco, tampoco al abrir ni al pasar de paso (ronda 3);
@@ -369,8 +369,12 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
               await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200)
               q=await pg.evaluate(TARJ); c,lo,m=q['tarjeta'],q['lo'],q['marco']
-              ok=q['sel']=='#moneyCard' and ((q['lado'] in ('below','above') and dentro(lo,m) and aparte(c,m) and not rayas_abajo(q)) or (W<390 and cierra_alto(q) and (q['semana'] is None or dentro(q['semana'],m))))
-              res[f'{W}x{H}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado'],'cortadas':cortadas(q)}
+              # v7.64 · P21 (L32 1b-a; Q19): el paso ilumina #mnTop (la billetera y la cajita de los días). Más alto que antes, a 390 × 664 la tarjeta del recorrido queda fija abajo ('tall')
+              #   en vez de 'below'. Lo que importa no es el nombre del lado sino esto: lo iluminado entero dentro del marco (o, a menos de 390 de ancho y muy alto, el marco cerrado encima de la tarjeta),
+              #   la tarjeta sin tocar el marco (no tapa lo iluminado), sin pasar de las pestañas (no las tapa), ninguna raya sobre ellas y ninguna línea cortada por la raya de abajo
+              ok=(q['sel']=='#mnTop' and aparte(c,m) and c[3]<=q['tabs']+1 and not rayas_abajo(q) and not cortadas(q)
+                  and (dentro(lo,m) or (W<390 and cierra_alto(q) and (q['semana'] is None or dentro(q['semana'],m)))))
+              res[f'{W}x{H}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado'],'sel':q['sel'],'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'tabs':round(q['tabs']),'cortadas':cortadas(q)}
               if not ok: malos.append(('lo_que_te_queda',W,tema,q))
               if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'loquetequeda-{W}-{tema}.png'))
             res[f'{W}x{H}_{tema}_{lang}_{forma}_errores']=errs
@@ -435,7 +439,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       R['formas']=res
 
     # 8) acostado (932 × 430) y 320 × 568: cada paso y consejo, quieto; la tarjeta no tapa lo iluminado salvo que sea muy alto de verdad
-    #    (ronda 1 del adversario: a 320 × 568 tapaba las horas, «Hasta que te paguen» con su «Ver de dónde sale» y «Lo que te queda»; acostado, las horas)
+    #    (ronda 1 del adversario: a 320 × 568 tapaba las horas, «Hasta que te paguen» con su «Ver de dónde sale» (hoy la cajita «Hasta tu día de pago») y «Lo que te queda»; acostado, las horas)
     if not SOLO or SOLO=='chica':
       res={}
       for W,H in ((320,568),(932,430)):
@@ -455,12 +459,13 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
           if errs: malos.append(('chica_errores',W,tema,errs))
           await ctx.close()
-      # el paso 3 de Hoy a 320 × 568: «Ver de dónde sale», que el texto pide tocar, entero a la vista y sin la tarjeta encima
+      # el paso 3 de Hoy a 320 × 568: v7.64 (6m.1 g, k): «Ver de dónde sale» se fue y el texto del paso (ct_today3_b) ya no lo nombra. Lo que el paso ilumina ahora es la cajita
+      # «Hasta tu día de pago» (#untilCard, que ella misma es el botón): entera a la vista, con la tarjeta del recorrido debajo sin taparla, y tocable (lo que se ve en su centro es ella)
       ctx,pg,errs,cdp=await nueva(320,568,'dark')
       await pg.evaluate("startTour('today',2)"); await pg.wait_for_timeout(900)
-      q=await pg.evaluate("(()=>{const el=tourEl(),l=[...el.querySelectorAll('*')].find(x=>/Ver de dónde sale/.test(x.textContent)&&!x.children.length),r=l&&l.getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {id:el.id,link:r&&[r.top,r.bottom],tarjeta:[c.top,c.bottom],arriba:h&&(h===l||l.contains(h)||h.contains(l)||!!h.closest('#'+el.id))}})()")
-      res['ver_de_donde_sale_320']=q
-      if not (q['link'] and q['link'][0]>=0 and q['link'][1]<=q['tarjeta'][0] and q['arriba']): malos.append(('ver_de_donde_sale',q))
+      q=await pg.evaluate("(()=>{const el=tourEl(),r=el.getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {id:el.id,boton:el.tagName==='BUTTON'&&el.dataset.action==='until',lo:[r.top,r.bottom,r.left,r.right],ancho:innerWidth,tarjeta:[c.top,c.bottom],arriba:!!h&&(h===el||el.contains(h)),texto:document.getElementById('tourB').textContent,rotulo:el.textContent}})()")
+      res['cajita_hasta_tu_dia_320']=q
+      if not (q['id']=='untilCard' and q['boton'] and q['lo'][0]>=0 and q['lo'][1]<=q['tarjeta'][0] and q['lo'][2]>=0 and q['lo'][3]<=q['ancho'] and q['arriba'] and 'Hasta tu día de pago' in q['rotulo'] and 'Ver de dónde sale' not in q['texto']): malos.append(('cajita_hasta_tu_dia',q))
       await ctx.close()
       R['chica']=res
 

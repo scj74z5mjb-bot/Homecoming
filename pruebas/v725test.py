@@ -15,6 +15,7 @@ def n_ref(S,hoy):
 
 HOY='2026-09-27T20:30:00-06:00'   # 8:30 p. m. en Costa Rica = 02:30 del 28 en UTC
 MONEY="s=>+String(s).replace(/[^\\d]/g,'')"
+# v7.64 · spec 6m.4 g: «Tu plan» (#planCard) y «Cuánto va a cada deuda este mes» (#splitCard) son dos tarjetas; las frases de la suma y del reparto viven en la segunda, las del plan en la primera. El texto se lee de las dos juntas
 LIMPIO="""()=>{const x=document.body.innerText;return !/Infinity|NaN|undefined|\\{[a-z_]+\\}/.test(x)}"""
 
 JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
@@ -36,7 +37,7 @@ async def main():
     await estado(pg)
     R['date_local']=await pg.evaluate("localISO()")=='2026-09-27'
     await pg.click('#view [data-action=month]'); await pg.wait_for_timeout(350)  # v7.52 · Hoy A: la lista del mes vive en su hoja
-    await pg.click('#payList [data-action=pay] >> nth=0'); await pg.wait_for_timeout(350)
+    await pg.click('#mpPay'); await pg.wait_for_timeout(350)  # v7.64 · P23: un solo «Ya pagué» que anota la fila elegida (la primera pendiente)
     R['pay_date_local']=await pg.evaluate("$('pDate').value")=='2026-09-27'
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     casos={'60.000':60000,'1.450.000':1450000,'36.48':36.48,'36,48':36.48,'₡ 60,000':60000,'1,450,000':1450000,'12.5':12.5,'':0,'abc':0,'60.000,50':60000.5,'1.450.000,00':1450000,'140000,50':140000.5,'1,450,000.50':1450000.5}
@@ -59,12 +60,12 @@ async def main():
     for k,js in escenarios.items():
       await estado(pg,js)
       await pg.evaluate("shMonth()"); await pg.wait_for_timeout(200)  # v7.52 · Hoy A: la lista del mes vive en su hoja
-      hoy=await pg.evaluate(f"(()=>{{const m={MONEY};return [...document.querySelectorAll('#payList .row-btn')].map(r=>[r.querySelector('.name').firstChild.textContent,m(r.querySelector('.amt').textContent)])}})()")
+      hoy=await pg.evaluate(f"(()=>{{const m={MONEY};return [...document.querySelectorAll('#payList .mp-row')].map(r=>[r.querySelector('.mp-n span').textContent,m(r.querySelector('.amt').textContent)])}})()")
       mp=await pg.evaluate("monthPayments().map(x=>[x.d.name,Math.round(x.paid?x.paidTotal:x.amount),x.d.balance>.005])")
       await pg.evaluate("closeSheet(true)")
       budget=await pg.evaluate("S.budget")
       await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(150)
-      plan=await pg.evaluate(f"(()=>{{const m={MONEY};return [...document.querySelectorAll('#planCard .wz-row')].map(r=>[r.querySelector('span').firstChild.textContent,m(r.querySelector('strong').textContent)])}})()")
+      plan=await pg.evaluate(f"(()=>{{const m={MONEY};return [...document.querySelectorAll('#splitCard .wz-row')].map(r=>[r.querySelector('span').firstChild.textContent,m(r.querySelector('strong').textContent)])}})()")
       vivas=await pg.evaluate("S.debts.filter(d=>d.balance>.005).length")
       limpio=await pg.evaluate(LIMPIO)
       parts=await pg.evaluate("monthPayments().reduce((a,x)=>a+(x.part||0),0)") # v7.59 (P6 a): una fila a medias muestra lo que falta; lo ya pagado (part) completa el pago del mes
@@ -77,31 +78,31 @@ async def main():
     R['inv1']=inv; R['inv1_ok']=all(v['ok'] for v in inv.values())
     # el texto de la suma dice la verdad: «terminás de pagar todo» solo si todo queda en cero este mes
     await estado(pg,'S.debts[2].balance=0',tb='debts')
-    txt0=await pg.evaluate("document.getElementById('planCard').textContent")
+    txt0=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     # v7.59 (P6 a y 6l S 8): lo que sobra solo queda libre si lo de más no tiene adónde ir (solo compras a cuotas); una tarjeta pagada a medias con la deuda del carro en cero quedaría pendiente
     await estado(pg,'S.debts[2].balance=0;S.debts[0].type="cuotas";S.debts[0].apr=0;S.debts[0].ins=0;S.debts[1].type="cuotas";S.debts[1].apr=0;S.debts[1].ins=0;S.payments.find(p=>p.id==="p6").total=55500',tb='debts')
-    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['split_last_only_if_true']=('terminás de pagar todo' not in txt) and 'Tus deudas ya tienen su pago de este mes; los otros ₡299,500' in txt
     # dice dónde anotar lo que sobra (Hoy A, spec 6l B.2 a): la frase nombra la puerta de Hoy y esa puerta está en Hoy con estos datos
     R['split_left_says_where']='podés anotarlos en Hoy, con «Anotar un pago extra»' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#extraCard .door')||{}).textContent||'').includes('Anotar un pago extra')")  # v7.58 · D10 and await pg.evaluate("(tab='debts',render(),true)")
     R['libera_plan_amount']='Lo de más va a Tarjeta BAC. Terminás todo en unos 16 meses.' in txt0 and 'libera' not in txt0   # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡355,000 al mes» (520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron); esa frase se fue; ahora la tarjeta nombra a quien recibe lo de más según la base del mes y los 16 meses salen del modelo independiente
     await estado(pg,'S.payments.find(p=>p.id==="p6").total=400000',tb='debts')
-    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['split_over_says_why']='Suman ₡780,000: más que tu pago del mes (₡520,000)' in txt
     await estado(pg,'',tb='debts')
-    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['split_sum_base']='Suman ₡520,000, tu pago del mes' in txt and 'Lo de más va a Tarjeta BAC. Terminás todo en unos 42 meses.' in txt and 'libera' not in txt   # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡140,000 al mes»; Tarjeta BAC ya pagó este mes y sigue siendo a quien va lo de más (no cambia al pagar); 42 meses = modelo independiente
     # la lista del mes vive detrás de una puerta en Hoy (Hoy A): la frase nombra esa puerta con su número, y la puerta de Hoy dice lo mismo
     R['split_sum_names_door']='Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#view [data-action=month]')||{}).textContent||'').includes('Ver los 3 pagos del mes')") and await pg.evaluate("(tab='debts',render(),true)")
     await estado(pg,'S.debts=[{...S.debts[0],balance:200000},{...S.debts[1],balance:150000}];S.payments=S.payments.filter(p=>!p.date.startsWith("2026-09"))',tb='debts')
-    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['split_last_when_true']='terminás de pagar todo' in txt
     R['errors_2']=errs; await ctx.close()
 
     # 3) pago menor que los mínimos: no hay plan; Hoy lista los mínimos; «¿Y si…?» lo dice
     ctx,pg,errs=await nueva()
     await estado(pg,'S.budget=400000;S.payments=S.payments.filter(p=>!p.date.startsWith("2026-09"))',tb='debts')
-    R['short_no_plan']=await pg.evaluate("plan().short===true&&!document.querySelector('#planCard .wz-rows')&&document.getElementById('planCard').textContent.includes('Faltan ₡35,500')")
+    R['short_no_plan']=await pg.evaluate("plan().short===true&&!document.querySelector('#planCard .wz-rows, #splitCard .wz-rows')&&[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Faltan ₡35,500')")
     await pg.evaluate("tab='today';render();shMonth()"); await pg.wait_for_timeout(150)  # v7.52 · Hoy A: la lista del mes vive en su hoja
     R['short_today_mins']=await pg.evaluate(f"(()=>{{const m={MONEY};const a=[...document.querySelectorAll('#payList .amt')].map(e=>m(e.textContent));return a.join()===S.debts.map(d=>d.min).join()}})()")
     await pg.evaluate("closeSheet(true)")
@@ -114,7 +115,7 @@ async def main():
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     # pago que no cubre intereses ni pólizas: no hay plan posible
     await estado(pg,'S.debts=[{id:"x",name:"Grande",type:"loan",balance:10000000,apr:20,min:150000,due:10,ins:20000}];S.payments=[];S.budget=170000',tb='debts')
-    R['under_warns']=await pg.evaluate("document.getElementById('planCard').textContent.includes('así la deuda crece')")
+    R['under_warns']=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('así la deuda crece')")
     salida={}
     for k,v in (('extra','300000'),('raise','10'),('surprise','5000000'),('job','')):
       await pg.evaluate(f"shWhatIf('{k}')"); await pg.wait_for_timeout(300)
@@ -144,13 +145,14 @@ async def main():
     h=await pg.evaluate("hoursFloor()")
     rows=await pg.evaluate("Object.values(payHours()).reduce((a,x)=>a+x,0)")
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(2300)
-    hoy_h=await pg.evaluate(f"({MONEY})(document.querySelector('#hoursCard .runway strong').textContent)")
+    # v7.64 · spec 6m.1 g: «Horas a casa» se fue de Hoy (sigue en Progreso, el tarrito y el historial). Hoy tiene la cajita de las horas de la deuda: saldo ÷ valor de la hora, sin las cuotas si hay deudas con intereses
+    hoy_h=await pg.evaluate(f"({MONEY})(document.querySelector('#hoursCard .num [data-roll]').textContent)"); hoy_deuda=await pg.evaluate("(()=>{const vivas=S.debts.filter(d=>d.balance>.005),hot=vivas.some(d=>d.apr>0);return Math.round(S.debts.reduce((s,d)=>s+(hot&&d.type==='cuotas'?0:d.balance),0)/hourly())})()")  # cuenta escrita en la prueba (spec 6l D2: con intereses, las cuotas no entran en las horas de Hoy), no debtHours() de la app
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(2300)
     # v7.52 · Progreso B (spec 6l A, F4): en la pantalla quedan los tres últimos pagos; las filas de todos se leen en su hoja («Ver los N pagos»)
     prog=await pg.evaluate(f"(()=>{{const m={MONEY},jar=m(document.querySelector('#jarHero .big').textContent);shPays();return {{jar,rows:[...document.querySelectorAll('#paysList [data-action=dhist][data-p] .amt small')].reduce((a,e)=>a+m(e.textContent),0)}}}})()")
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
-    R['hours']={'floor':h,'payHours':rows,'hoy':hoy_h,**prog}
-    R['hours_match']=h==rows==hoy_h==prog['jar']==prog['rows']
+    R['hours']={'floor':h,'payHours':rows,'hoy_deuda':hoy_h,'suma_horas_por_deuda':hoy_deuda,**prog}
+    R['hours_match']=h==rows==prog['jar']==prog['rows'] and hoy_h==hoy_deuda>0
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['undo_exact']=await pg.evaluate("S.debts[0].balance===620000&&S.payments.length===5")
     # con céntimos: 6,874,207.80 − 1,753,398.23 y deshacer vuelve exacto (sumar sin redondear daba 6874207.800000001)
@@ -166,7 +168,7 @@ async def main():
     await estado(pg,tb='progress')
     await pg.evaluate("shPays()"); await pg.wait_for_timeout(400)  # v7.52 · Progreso B: p3 puede no estar entre los tres de la pantalla; la lista entera vive en su hoja
     await pg.click('#paysList [data-action=dhist][data-p=p3]'); await pg.wait_for_timeout(700)
-    dh=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet');const tot=[...sh.querySelectorAll('.result:not(.dv) .runway strong')].map(e=>m(e.textContent));
+    dh=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet');const tot=[...sh.querySelectorAll('#dhCajitas .num, .dh-runs strong')].map(e=>m(e.textContent));
       const rows=[...sh.querySelectorAll('#dhList .row-btn')];return {{name:sh.querySelector('h3').textContent,tot,n:rows.length,amt:rows.reduce((a,r)=>a+m(r.querySelector('.amt').firstChild.textContent),0),
       hrs:rows.reduce((a,r)=>a+m(r.querySelector('.amt small').textContent),0),on:sh.querySelectorAll('.dh-on').length,onIsP3:!!rows.find(r=>r.classList.contains('dh-on')&&r.textContent.includes('agosto'))}}}})()""")
     R['hist']=dh
@@ -174,7 +176,7 @@ async def main():
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)  # v7.52 · cerrar el historial vuelve a la lista de pagos (6e8); aquí se cierra todo
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     await pg.click('#view [data-action=month]'); await pg.wait_for_timeout(350)  # v7.52 · Hoy A: desde la hoja de la lista del mes
-    await pg.click('#payList button.name >> nth=0'); await pg.wait_for_timeout(500)
+    await pg.click('#payList .mp-open >> nth=0'); await pg.wait_for_timeout(500)  # v7.64 · L32 5c-b: la flechita (botón aparte) abre la hoja de la deuda
     R['hist_from_today']=await pg.evaluate("document.getElementById('sheet').classList.contains('open')&&!!document.getElementById('dhList')")
     R['errors_5']=errs; await ctx.close()
 
@@ -189,10 +191,10 @@ async def main():
     await pg.fill('#fAmt','50.000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(400)
     R['fund_logged']=await pg.evaluate("(()=>{const x=S.fund.log[S.fund.log.length-1];return S.fund.balance===1750000&&x.amount===-50000&&x.date==='2026-09-27'})()")
     await pg.click('[data-action=fund-log]'); await pg.wait_for_timeout(450)
-    fl=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet'),rows=[...sh.querySelectorAll('.row-btn')];
-      const signed=rows.map(r=>{{const t=r.querySelector('.amt').textContent;return (t.includes('−')?-1:1)*m(t)}});return {{n:rows.length,sum:signed.reduce((a,x)=>a+x,0),now:m(sh.querySelector('.runway strong').textContent)}}}})()""")
+    fl=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet'),rows=[...sh.querySelectorAll('.row-btn')],cj=[...sh.querySelectorAll('#flCajitas .cajita .num')].map(e=>m(e.textContent));
+      const signed=rows.map(r=>{{const t=r.querySelector('.amt').textContent;return (t.includes('−')?-1:1)*m(t)}});return {{n:rows.length,cajitas:cj.length,start:cj[0],sum:signed.reduce((a,x)=>a+x,0),now:cj[cj.length-1]}}}})()""")
     R['fund_log_sheet']=fl
-    R['fund_log_adds_up']=fl['n']==6 and fl['sum']==fl['now']==1750000
+    R['fund_log_adds_up']=fl['n']==5 and fl['cajitas']==2 and fl['start']+fl['sum']==fl['now']==1750000   # v7.64 · 6m.2 c: «Lo que ya tenías» y «Tenés hoy» son cajitas arriba de las filas (antes la primera era una fila más: n era 6)
     await pg.click('[data-action=fund-undo]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['fund_undo']=await pg.evaluate("S.fund.balance===1800000&&S.fund.log.length===4")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
@@ -203,7 +205,8 @@ async def main():
     # la fecha de la meta no se salta un mes a fin de mes (31 de agosto + 1 mes = setiembre, no octubre)
     ctx,pg,errs=await nueva(cuando='2026-08-31T10:00:00-06:00')
     await estado(pg,'S.fund.balance=2340000;S.fund.monthly=60000',tb='savings')
-    R['eta_month']=await pg.evaluate("document.getElementById('view').textContent.includes('septiembre 2026')")
+    await pg.click('#view [data-action=sav-next]'); await pg.wait_for_timeout(400)   # v7.64 · L32 4b-a: la frase larga con la fecha vive en la hoja de «Siguiente paso»
+    R['eta_month']=await pg.evaluate("document.getElementById('sheetBody').textContent.includes('septiembre 2026')")
     R['errors_eta']=errs; await ctx.close()
 
     # 7) cambiar el orden no sube la página
@@ -276,7 +279,7 @@ async def main():
     await estado(pg,SIN_SEP+";S.debts[0].balance=30000;S.debts[1].balance=6470000")
     await pg.evaluate("shPay('d2',274100)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','97050'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     rows=await pg.evaluate(M)
-    R['rev_due_min']=[r[1] for r in rows]==[30900,274100,215000] and await pg.evaluate("(tab='debts',render(),document.getElementById('planCard').textContent.includes('Suman ₡520,000, tu pago del mes'))")
+    R['rev_due_min']=[r[1] for r in rows]==[30900,274100,215000] and await pg.evaluate("(tab='debts',render(),[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Suman ₡520,000, tu pago del mes'))")
     # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡305,000»; ahora la que queda en cero este mes (Tarjeta BAC, ₡30,900) no es a quien va lo de más: va a la que sigue en ese plan (Préstamo Popular); los meses, del modelo independiente
     ord_=await pg.evaluate("tab='debts';render();document.getElementById('planOrder').textContent"); S_=await pg.evaluate("JSON.parse(JSON.stringify(S))")
     R['rev_libera_skips_cleared']=ord_==f'Lo de más va a Préstamo Popular. Terminás todo en unos {n_ref(S_,"2026-09-27")} meses.' and 'Tarjeta BAC' not in ord_
@@ -293,16 +296,16 @@ async def main():
     R['rev_target_live']=await pg.evaluate("(()=>{const tg=targetDebt(),o=[...$('xDebt').options].map(x=>x.value);return tg.balance>0&&o.includes(tg.id)&&$('xDebt').value===tg.id&&document.getElementById('sheet').textContent.includes('sugiere '+tg.name)})()")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await estado(pg,"S.debts.forEach(d=>d.balance=0)",tb='debts')
-    R['rev_all_zero_no_primero']=await pg.evaluate("targetDebt()===null&&!document.getElementById('planCard').textContent.includes('Primero')")
+    R['rev_all_zero_no_primero']=await pg.evaluate("targetDebt()===null&&![...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Primero')")
     # una sola deuda con saldo: sin «para la siguiente»
     await estado(pg,"S.debts=[{id:'o',name:'Todas mis deudas',type:'loan',balance:3000000,apr:24,min:150000,due:10,ins:0}];S.payments=[];S.budget=150000",tb='debts')
-    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['rev_one_debt']='Terminás todo en unos 26 meses.' in txt and 'queda en cero en unos' not in txt and 'Lo de más va a' not in txt and 'para la siguiente' not in txt  # v7.61 (spec cierre de v7.60, punto 9): una sola deuda dice solo cuándo terminás (3,000,000 al 24 % con ₡150,000 al mes: 25,8 meses, 26), sin «queda en cero en unos» ni «Lo de más va a»
     # pago en 0: la frase del faltante; con pólizas: «los intereses y las pólizas»
     await estado(pg,"S.budget=0",tb='debts')
-    R['rev_budget0_gap']=await pg.evaluate("document.getElementById('planCard').textContent.includes('Faltan ₡435,500')")
+    R['rev_budget0_gap']=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Faltan ₡435,500')")
     await estado(pg,"S.debts=[{id:'x',name:'Grande',type:'loan',balance:10000000,apr:20,min:150000,due:10,ins:20000}];S.payments=[];S.budget=170000",tb='debts')
-    R['rev_polizas_text']=await pg.evaluate("document.getElementById('planCard').textContent.includes('los intereses y las pólizas (unos ₡186,667)')")
+    R['rev_polizas_text']=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('los intereses y las pólizas (unos ₡186,667)')")
     # deshacer no se lleva el sticker del ahorro ni el guardado al subir el salario
     await estado(pg,"S.fund.balance=800000;S.salary=5000000",tb='progress')
     R['rev_earned_before']=await pg.evaluate("['fund2','h40'].every(id=>S.earned.includes(id))") is False  # con estos datos no se ganan al entrar
@@ -315,7 +318,7 @@ async def main():
     await pg.evaluate("window._t=[];const o=toast;toast=m=>{_t.push(m);o(m)}")
     await pg.evaluate("document.getElementById('untilCard').scrollIntoView()"); await pg.wait_for_timeout(200); y0=await pg.evaluate("scrollY")
     await pg.evaluate("shMonth()"); await pg.wait_for_timeout(300)  # v7.52 · Hoy A: la lista del mes vive en su hoja; la página de abajo no se mueve
-    await pg.click('#payList [data-action=pay]'); await pg.wait_for_timeout(350)
+    await pg.click('#mpPay'); await pg.wait_for_timeout(350)
     await pg.fill('#pTotal','219150'); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.evaluate("$('pDate').value='2026-09-10'"); await pg.wait_for_timeout(100)
     prev=await pg.evaluate("$('pPrev').textContent"); h0=await pg.evaluate("hoursFloor()")
     await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
@@ -368,7 +371,7 @@ async def main():
     # nombre largo de una palabra a 320 px
     ctx,pg,errs=await nueva(W=320)
     await estado(pg,"S.debts[0].name='PréstamoHipotecarioBancoNacional2026';S.payments=S.payments.filter(p=>!p.date.startsWith('2026-09'))",tb='debts')
-    R['rev_long_name_320']=await pg.evaluate("(()=>{const r=document.querySelector('#planCard .wz-row'),a=r.querySelector('span').getBoundingClientRect(),b=r.querySelector('strong').getBoundingClientRect();return a.right<=b.left+1})()")
+    R['rev_long_name_320']=await pg.evaluate("(()=>{const r=document.querySelector('#splitCard .wz-row'),a=r.querySelector('span').getBoundingClientRect(),b=r.querySelector('strong').getBoundingClientRect();return a.right<=b.left+1})()")
     anchos={}
     for tb in ('today','debts','savings','progress'):
       await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(2100); anchos[tb]=await pg.evaluate("document.documentElement.scrollWidth")
@@ -384,9 +387,9 @@ async def main():
     SIN_SEP="S.payments=S.payments.filter(p=>!p.date.startsWith('2026-09'))"
     # el mínimo que cuenta es entero hacia arriba: el número que se muestra es el que se acepta
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678;S.budget=427049",tb='debts')
-    R['rev2_min_whole']=await pg.evaluate("mins()")==427049 and await pg.evaluate("document.getElementById('planCard').textContent.includes('justo lo necesario')&&document.querySelectorAll('#planCard .wz-row').length===3")
+    R['rev2_min_whole']=await pg.evaluate("mins()")==427049 and await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('justo lo necesario')&&document.querySelectorAll('#splitCard .wz-row').length===3")
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678;S.budget=427048",tb='debts')
-    R['rev2_min_gap_1']=await pg.evaluate("document.getElementById('planCard').textContent.includes('Faltan ₡1 para')")
+    R['rev2_min_gap_1']=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Faltan ₡1 para')")
     await estado(pg,SIN_SEP+";S.debts[0].balance=45678",tb='debts')
     await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(200); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(200); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(200)
     m=await pg.evaluate("wizMins()"); await pg.fill('#wBudget',str(427049-m)); await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(250)  # v7.33 · lo de más
@@ -396,7 +399,7 @@ async def main():
     await estado(pg,"S.payments=S.payments.filter(p=>p.id!=='p6');S.debts[0].balance=84000",tb='today')
     await pg.evaluate("shPay('d1',55500)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','1500'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     await pg.evaluate("S.budget=mins();save();tab='debts';render()"); await pg.wait_for_timeout(200)
-    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['rev2_over_generic']='Es lo que ya pagaste este mes más los pagos que faltan' in txt and 'porque ya pagaste de más' not in txt
     # deshacer no se lleva un sticker guardado al subir el salario aunque el pago lo vuelva a cumplir
     await estado(pg,"",tb='today')
@@ -418,7 +421,7 @@ async def main():
     R['rev2_no_extra_all_zero']=await pg.evaluate("!document.querySelector('#view [data-action=extra]')")
     # «queda en cero en 1 mes», sin «unos 1 mes»
     await estado(pg,"S.debts=[{id:'t',name:'Tarjeta',type:'card',balance:100000,apr:24,min:50000,due:10,ins:0}];S.payments=[];S.budget=150000",tb='debts')
-    txt=await pg.evaluate("document.getElementById('planCard').textContent")
+    txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['rev2_plural']='Terminás todo en 1 mes.' in txt and 'unos 1 mes' not in txt and 'queda en cero' not in txt   # v7.61 (spec cierre de v7.60, punto 9): antes «Tarjeta queda en cero en 1 mes»; ahora «Terminás todo en 1 mes.», sin «unos 1 mes»
     # Armá tu plan: la primera en caer que no es la meta suma lo que se le cobra
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];S.debts[1].balance=100000;save();tab='debts';render();wizOpen();wiz.budget=520000;wiz.method='avalanche';wiz.step=5;render()"); await pg.wait_for_timeout(250)

@@ -372,7 +372,7 @@ async def d1_01(E, o):
                 # lo que no se esconde: lo cierto sobre las cuotas, la lista de cuánto va a cada deuda y los dos botones
                 o.tiene(f'{et} · {nombre} · se queda «{T9[lang][:30]}…»', await P.texto('#planCard'), T9[lang])
                 o.eq(f'{et} · {nombre} · se quedan «Cambiar mi pago» y «¿Y si…?»', await P.ev("()=>['budget','whatif'].map(a=>!!document.querySelector('#planCard [data-action='+a+']'))"), [True, True])
-                o.eq(f'{et} · {nombre} · se queda la lista de las dos cuotas', await P.ev("()=>document.querySelectorAll('#planCard .wz-rows .wz-row').length"), 2)
+                o.eq(f'{et} · {nombre} · se queda la lista de las dos cuotas', await P.ev("()=>document.querySelectorAll('#splitCard .wz-rows .wz-row').length"), 2)   # v7.64 · 6m.4 g: las filas del reparto están en su propia tarjeta
                 o.eq(f'{et} · {nombre} · D4 · «¿Por qué este orden?» y los botones de orden siguen escondidos', await P.ev(VISIBLES_ORDEN_JS), 0)
                 if W == 390 and presu == 70000:
                     await hojas_sin_primero(P, o, f'{et} · {nombre}', lang)
@@ -1051,10 +1051,10 @@ async def t2_01(E, o):
              any(re.search(r'8 oct|8 de octubre', q_) and 'todas las monedas' in q_ and '9f72bc7' in q_ for q_ in (re.sub(r'\s+', ' ', p_) for p_ in parrafos)))
 
 
-@caso('t3-01', 'Tarea · el caché es homecoming-v7.63 (v7.63; la v7.62 ya se publicó)')
+@caso('t3-01', 'Tarea · el caché es homecoming-v7.64 (v7.64; la v7.63 ya se publicó)')
 async def t3_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
-    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.63'])
+    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.64'])   # regla 3; spec 6m, «Pruebas de la v7.64»
 
 
 @caso('t3-02', 'Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base')

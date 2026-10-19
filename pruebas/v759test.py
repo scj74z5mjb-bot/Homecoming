@@ -767,11 +767,13 @@ async def e8_01(E, o):
 
 
 async def filas_mes(P):
-    """Hoy → «Ver los N pagos del mes»: [{nombre, monto, visto}] de la hoja «Pagos de este mes» (visto = ✓)."""
+    """Hoy → «Ver los N pagos del mes»: [{nombre, monto, visto}] de la hoja «Pagos de este mes» (visto = ✓).
+    v7.64 (spec P23, L32 5c-a): cada fila es una .mp-row: el nombre en .mp-n (con la flechita aparte), el día en su small («toca pagar el {día}» o «pagado el {día}»), el monto en .amt
+    (lo que falta si se pagó a medias) y el estado a la derecha («Por pagar», «Faltan {amount}» o ✓). `texto` es toda la fila, como antes."""
     await P.ir('today')
     await P.pg.click('#view [data-action=month]'); await P.esperar(600)
-    filas = await P.ev("""()=>[...document.querySelectorAll('#sheetBody .row-btn')].map(r=>{const n=(r.querySelector('.name')||{}).innerText||'';const a=(r.querySelector('.amt')||{}).innerText||'';
-      const m=a.replace(/[\\u00a0\\u202f]/g,' ').match(/[^\\d\\s]*\\s?([\\d,]+)/);return {nombre:n.split('\\n')[0].replace(/\\s*›\\s*$/,'').trim(),texto:n.replace(/\\s+/g,' ').trim(),monto:m?+m[1].replace(/,/g,''):null,visto:/✓/.test(r.innerText)}})""")
+    filas = await P.ev("""()=>[...document.querySelectorAll('#sheetBody .mp-row')].map(r=>{const n=(r.querySelector('.mp-n span')||{}).innerText||'';const a=(r.querySelector('.amt')||{}).innerText||'';
+      const m=a.replace(/[\\u00a0\\u202f]/g,' ').match(/[^\\d\\s]*\\s?([\\d,]+)/);return {nombre:n.trim(),texto:r.innerText.replace(/\\s+/g,' ').trim(),monto:m?+m[1].replace(/,/g,''):null,visto:/✓/.test(r.innerText)}})""")
     return filas
 
 

@@ -6,8 +6,11 @@ Qué mide, a 390×844, de día, en español y en inglés, el texto como se VE (i
     cada cajita que se encuentre (buscada por su forma, como en p16) en Hoy, Tu plata, Progreso y las hojas de una deuda, entradas y salidas,
     ¿Y si…?, el camino y el gasto del año. Se ven tal como están en el diccionario (primera letra en mayúscula, lo demás no);
   - rótulos de tarjetas, en mayúscula: eb_next («TU PRÓXIMO PAGO») en Hoy; eb_total, plan_h y plan_split_h en Deudas; mn_left_eb, mn_month,
-    eb_fund, st_year_t y agui_t en Tu plata; dv_eb y history en la hoja de una deuda;
+    eb_fund y st_year_t en Tu plata (v7.64: sin agui_t; ver abajo); dv_eb y history en la hoja de una deuda;
   - el diccionario no cambió: eb_hours, eb_until y eb_next siguen escritos como en la v7.62 (en el diccionario, «Tu próximo pago»).
+Desde la v7.64 (6m.1 f y g; L32 7c-a): las horas y «Hasta tu día de pago» son cajitas de Hoy (ok_control_*_es_una_cajita_de_hoy) y se exigen con la primera letra
+sola en mayúscula; la tarjeta «Tu aguinaldo» se fue de Tu plata (ok_*_savings_sin_tarjeta_del_aguinaldo) y «Tu aguinaldo» (agui_t) se mide en la hoja «Lo que te
+llega al mes» (ajustes > data-k=sal): una vez, en letra normal, sin el rótulo en mayúscula agui_h.
 Control: cada rótulo de la lista se encuentra en su pantalla (si no, falla por eso y no por la letra).
 
 Supuestos (el plan no los fija):
@@ -19,16 +22,17 @@ Supuestos (el plan no los fija):
     primer texto de su caja; si ninguno es el primero (plan_split_h y history, que son rótulos de una sección dentro de la tarjeta o la hoja), los
     que no están en un botón. Así no se confunde con una fila que dice lo mismo («Lo que te queda» y «Gastos del año» en «Tu mes») ni con el
     título de la tarjeta del aguinaldo, que repite «Tu aguinaldo» en letra normal.
+  - La flechita «›» de una cajita queda arriba a la derecha, más alta que su rótulo: no cuenta como «primer texto» (v7.64; en las tarjetas de antes no había).
   - eb_hours y eb_until se buscan como el primer texto, el de más arriba, de la caja que los contiene (fondo o borde y radio de 12 px o más):
     así valen en la tarjeta de la v7.62 y en la cajita de la v7.64.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v763 import EST, N_JS, RAIZ_JS, VIS_JS, a_pestana, abrir_hoja, cajitas, cerrar_hoja, solo_este  # noqa: E402
+from _v763 import EST, N_JS, RAIZ_JS, VIS_JS, a_pestana, abrir_ajustes, abrir_hoja, cajitas, cerrar_hoja, solo_este, tocar  # noqa: E402
 
 ROTULO_JS = "(k)=>{" + N_JS + VIS_JS + RAIZ_JS + """const L=(S&&S.lang)||'es';const t=I18N[L][k];if(typeof t!=='string')return {falta_clave:true};const T=n(t).toLowerCase();
  const caja=e=>{let x=e.parentElement;while(x&&x!==document.body){const q=getComputedStyle(x);if(((q.backgroundColor!=='rgba(0, 0, 0, 0)'&&q.backgroundColor!=='transparent')||parseFloat(q.borderTopWidth)>0)&&parseFloat(q.borderTopLeftRadius)>=12)return x;x=x.parentElement}return null};
- const primero=(e,c)=>{const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let tn,best=null;while(tn=w.nextNode()){if(!n(tn.textContent)||!vis(tn.parentElement))continue;const rg=document.createRange();rg.selectNodeContents(tn);const r=rg.getBoundingClientRect();if(r.width<0.5)continue;if(!best||r.top<best.top-0.5)best={top:r.top,el:tn.parentElement}}return best&&(best.el===e||e.contains(best.el))};
+ const primero=(e,c)=>{const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let tn,best=null;while(tn=w.nextNode()){if(!n(tn.textContent)||n(tn.textContent)==='\u203a'||!vis(tn.parentElement))continue;const rg=document.createRange();rg.selectNodeContents(tn);const r=rg.getBoundingClientRect();if(r.width<0.5)continue;if(!best||r.top<best.top-0.5)best={top:r.top,el:tn.parentElement}}return best&&(best.el===e||e.contains(best.el))};
  const out=[];for(const e of raiz().querySelectorAll('*')){if(!vis(e))continue;if(n(e.textContent).toLowerCase()!==T)continue;if([...e.children].some(c=>n(c.textContent).toLowerCase()===T))continue;
    const c=caja(e);out.push({visto:n(e.innerText),primero:!!c&&primero(e,c),en_boton:!!e.closest('button,[role=button],a')})}
  return {dic:t,hay:out}}"""
@@ -59,14 +63,10 @@ async def caso(nueva):
             d, L = await rotulo(k)
             R[f'info_{lang}_{nom}'] = d
             R[f'ok_control_{lang}_{nom}_esta'] = bool(L)
-            # revisión independiente (17 oct, al pegar 6m): en la v7.63 las horas y «Hasta tu día de pago» siguen siendo tarjetas de Hoy (#hoursCard,
-            # #untilCard) y 6m.7 dice que los rótulos de las tarjetas siguen en mayúscula; pasan a cajitas con P18 (v7.64). Mientras estén en esa
-            # tarjeta se exige la mayúscula; en una cajita, la primera letra sola y sin espaciado.
-            en_tarjeta = await pg.evaluate("(t)=>[...document.querySelectorAll('#hoursCard>.eyebrow,#untilCard>.eyebrow')].some(e=>e.textContent.trim().toLowerCase()===t.toLowerCase())", d.get('dic') or '')
-            R[f'info_{lang}_{nom}_en_tarjeta_de_hoy'] = en_tarjeta
-            if en_tarjeta:
-                R[f'ok_{lang}_{nom}_tarjeta_en_mayuscula'] = bool(L) and all(mayus(x['visto']) for x in L)
-                continue
+            # v7.64 (6m.1 f y g; 6m.7): las horas y «Hasta tu día de pago» ya no son tarjetas de Hoy sino dos de las cuatro cajitas (#hoursCard y #untilCard son .cajita), así que su rótulo va con
+            # mayúscula solo en la primera letra. (En la v7.63, mientras eran tarjetas, se exigía la mayúscula; esa rama se fue con las tarjetas.) Si volvieran a ser tarjetas, falla el control.
+            es_cajita = await pg.evaluate("(id)=>{const e=document.getElementById(id);return !!e&&e.classList.contains('cajita')&&e.tagName==='BUTTON'}", 'hoursCard' if nom == 'horas' else 'untilCard')
+            R[f'ok_control_{lang}_{nom}_es_una_cajita_de_hoy'] = es_cajita
             R[f'ok_{lang}_{nom}_solo_la_primera_en_mayuscula'] = bool(L) and all(x['visto'] == d['dic'] for x in L)
             # revisión a tamaño de iPhone (17 oct): en minúscula no lleva el espaciado de letras de las mayúsculas (.07em); se lee el estilo
             # de cada elemento que se ve con ese texto exacto
@@ -74,7 +74,7 @@ async def caso(nueva):
               .map(e=>getComputedStyle(e).letterSpacing)""", d['dic'])
             R[f'info_{lang}_{nom}_espaciado'] = esp
             R[f'ok_{lang}_{nom}_sin_espaciado_de_mayusculas'] = bool(esp) and all(x in ('normal', '0px') for x in esp)
-        mayusculas = {'today': ['eb_next'], 'debts': ['eb_total', 'plan_h', 'plan_split_h'], 'savings': ['mn_left_eb', 'mn_month', 'eb_fund', 'st_year_t', 'agui_t']}
+        mayusculas = {'today': ['eb_next'], 'debts': ['eb_total', 'plan_h', 'plan_split_h'], 'savings': ['mn_left_eb', 'mn_month', 'eb_fund', 'st_year_t']}   # v7.64 (L32 7c-a): sin 'agui_t': la tarjeta «Tu aguinaldo» se fue de Tu plata (abajo se mide en su hoja nueva)
         caj = []
         for tab, keys in mayusculas.items():
             await a_pestana(pg, tab)
@@ -84,6 +84,19 @@ async def caso(nueva):
                 R[f'info_{lang}_{tab}_{k}'] = d
                 R[f'ok_control_{lang}_{tab}_{k}_esta'] = bool(L)
                 R[f'ok_{lang}_{tab}_{k}_en_mayuscula'] = bool(L) and all(mayus(x['visto']) for x in L)
+        # v7.64 (L32 7c-a): en Tu plata ya no hay tarjeta «Tu aguinaldo» (ni su rótulo en mayúscula); el aguinaldo vive en la hoja «Lo que te llega al mes»
+        await a_pestana(pg, 'savings')
+        d, L = await rotulo('agui_t', True)
+        R[f'info_{lang}_savings_agui_t'] = d
+        R[f'ok_{lang}_savings_sin_tarjeta_del_aguinaldo'] = L == []
+        await abrir_ajustes(pg)
+        R[f'ok_control_{lang}_hoja_ingreso_abre'] = await tocar(pg, '#view [data-action=set-f][data-k=sal]')
+        d, L = await rotulo('agui_t', True)
+        R[f'info_{lang}_hoja_ingreso_agui_t'] = d
+        R[f'ok_control_{lang}_hoja_ingreso_agui_t_esta'] = bool(L)
+        # «Tu aguinaldo» (agui_t) se ve UNA vez y tal como está en el diccionario: el título de siempre, sin el rótulo en mayúscula (agui_h, «TU AGUINALDO») que dejó de usarse en la hoja
+        R[f'ok_{lang}_hoja_ingreso_agui_t_una_vez_en_letra_normal'] = len(d.get('hay', [])) == 1 and all(x['visto'] == d['dic'] and not mayus(x['visto']) for x in d['hay'])
+        await cerrar_hoja(pg)
         await a_pestana(pg, 'progress')
         caj += [('progress', g) for g in await cajitas(pg)]
         if await abrir_hoja(pg, 'una_deuda'):
