@@ -26,9 +26,9 @@
 #    (Agregado el 19 oct: la REV-U halló una costura fija de 4,4 a 7,2 de promedio, porque el labio salía de la escena de 2400, siempre puesto,
 #    y la Q pinta un webp de 1400 que se desvanece abajo; esta prueba no la veía.)
 #  - mientras pasa el carro, el labio es el fondo: en el primer momento en que el labio ya está entero (antes de que baje la llanta), la misma
-#    comparación se aparta en promedio 8 o menos y ninguna fila pasa de 60. Es un tope grueso: atrapa un labio que no sale del fondo (un
-#    rectángulo de otro color; la segunda REV-U lo armó y la prueba pasaba), no la línea fina en el borde del charco que queda en Chromium a
-#    360 y 320 (4,0 y 5,7 de promedio; labio_residuo.py).
+#    comparación se aparta en promedio 8 o menos y ninguna fila pasa de 60. Es un tope grueso: atrapa un labio de otro color (un rectángulo;
+#    la segunda REV-U lo armó y la prueba pasaba), no la línea fina en el borde del charco que queda en Chromium a 360 y 320 (4,0 y 5,7 de
+#    promedio; labio_residuo.py). Tampoco un labio cortado sin el fondo ni el desvanecido de la Q (da 5 a 7): para eso, labio_residuo.py.
 #    (Las medidas del giro, la carrocería y el labio se agregaron el 18 oct porque la revisión armó una copia sin carrocería que se mueve, sin giro y sin labio, y la prueba pasaba.)
 # De noche: el carro no se ve (la capa de día está apagada y no hay carro en la de noche).
 # Con reducir movimiento: el carro y la salpicada no se muestran. Sin errores de consola.
