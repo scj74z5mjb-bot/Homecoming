@@ -27,7 +27,7 @@ async def main():
     mc=await pg.inner_text('#moneyCard'); R['card_simple']=mc.count('\n\n')<=3 and 'por día' not in mc and 'quincena' not in mc  # v7.34 · pedido de Wilmer: número, una línea y el enlace
     R['card_one_font_line']=await pg.evaluate("document.querySelectorAll('#moneyCard p').length<=2")
     R['card_no_door']=await pg.evaluate("!document.querySelector('#moneyCard .door,#moneyCard [data-action=until]')")  # spec 6l R (R2): Tu plata ya no tiene «Ver de dónde sale ›»; Hoy lo conserva
-    await pg.evaluate("tab='today';render()"); await w(pg); await pg.click('#untilCard [data-action=until]'); await w(pg,900)  # spec 6l T6 opción A: el recibo se fue; Hoy lleva a «Tu mes» (antes card_opens_receipt y receipt_same_number)
+    await pg.evaluate("tab='today';render()"); await w(pg); await pg.click('#untilCard[data-action=until]'); await w(pg,900)   # v7.64 · 6m.2 a: la cajita es el botón  # spec 6l T6 opción A: el recibo se fue; Hoy lleva a «Tu mes» (antes card_opens_receipt y receipt_same_number)
     R['card_opens_tu_mes']=await pg.evaluate("tab==='savings'&&!sheetOpen()&&!!document.getElementById('payOrder')")
     R['tu_mes_same_number']=await pg.evaluate("document.getElementById('mnTot').textContent.includes(money(freeCash()))")
     await pg.evaluate("closeSheet(true);tab='today';render()"); await w(pg)
@@ -64,7 +64,10 @@ async def main():
 
     # 4) consejo, lo básico, salario, calendario, recorrido
     ctx,pg,errs=await nueva()
-    R['tip_rotates_daily']=await pg.evaluate("document.querySelector('#moneyTip .body').innerHTML===tipOfDay().txt")  # v7.35 · la frase del día (6e9 E)
+    # v7.35 · la frase del día (6e9 E). v7.64 · 6m.1 j (Q4): el consejo sale siempre al final de Hoy (#dayTip) y ya no está en Tu plata (L32; prueba de 6m «Tu plata: sin el consejo»)
+    R['tip_not_in_tu_plata']=await pg.evaluate("!document.getElementById('moneyTip')&&!document.getElementById('view').innerHTML.includes(tipOfDay().txt)")
+    R['tip_rotates_daily']=await pg.evaluate("(tab='today',render(),document.querySelector('#dayTip .body').innerHTML===tipOfDay().txt)")
+    await pg.evaluate("tab='savings';render()")
     await pg.evaluate("S.debts=S.debts.filter(d=>debtType(d)!=='card');save();render()"); await w(pg)
     # spec 6l T6: cambiar_before_amount era del recibo (shUntil), que se quitó
     R['agui_suggests']=await pg.evaluate("t('agui_plan',{amount:'a',fund:'b',debt:'c',name:'d',you:'e'}).includes('te sugiero')")
