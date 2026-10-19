@@ -6,7 +6,8 @@
 #   rev2: la carrocería al revés (sube y levanta la nariz) y el labio antes del carro, detrás de las ruedas;
 #   rev3: solo el cabeceo de la carrocería al revés (el translateY igual).
 #   (19 oct, la calle inclinada) recta: el carro en línea recta, como antes (sin el translateY de la calle ni el giro); sinparche: sin los parches
-#   de la calle (vuelve el charco grande y no está el hueco); cada25: el carro cada 25 s, como antes.
+#   de la calle (vuelve el charco grande y no está el hueco); cada25: el carro (carrocería, ruedas y labio) cada 25 s, como antes.
+#   Para chk_cielo.py: ave30: el yigüirro cada 30 s; sinalas: el último cuadro del aleteo (alas cerradas) nunca se ve.
 # Los números (dónde va el labio, el top del carro, el ciclo) salen de piezas-app.json, así sirven después de rehacer las piezas.
 import sys, re, os, json
 modo, ent, sal = sys.argv[1:4]
@@ -47,8 +48,19 @@ elif modo == 'sinparche':
     s = re.sub(r'<img class="bz-parche"[^>]*>', '', s)
 elif modo == 'cada25':
     n = s.count(CIC); assert n >= 4, n
-    s = s.replace(CIC, CIC.replace(f"{CI['ciclo_s']}s ", '25s ', 1))
-    assert s.count('@keyframes bzCarro{') == 1   # los fotogramas quedan en % del ciclo de 60: con 25 s pasa más rápido y más seguido
+    s = s.replace(CIC, CIC.replace(f"{CI['ciclo_s']}s ", '25s ', 1))   # todas: carrocería, ruedas y labio (hasta el 19 oct solo cambiaba bzCarro)
+    # los fotogramas están en % del ciclo: se estiran por ciclo/25 para que la pasada dure lo mismo y solo cambie cada cuánto pasa (como qc5)
+    f = CI['ciclo_s'] / 25
+    for k in ('bzCarro', 'bzCarroC', 'bzRuedaD', 'bzRuedaT', 'bzLabio'):
+        assert s.count('@keyframes ' + k + '{') == 1, k
+        i = s.index('@keyframes ' + k + '{'); j = s.index('}}', i) + 2
+        s = s[:i] + re.sub(r'([0-9]+(?:\.[0-9]+)?)%(?=[{,])', lambda m: m.group(0) if float(m.group(1)) >= 100 else f'{min(99.99, float(m.group(1)) * f):.3f}%', s[i:j]) + s[j:]
+elif modo in ('ave30', 'sinalas'):
+    VU = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas-app.json'), encoding='utf-8'))['vuelo']
+    if modo == 'ave30': cambia(f'.bz-fin .bz-vuelo{{animation:bzVuela {VU["ciclo_s"]}s linear 1.5s infinite}}', '.bz-fin .bz-vuelo{animation:bzVuela 30s linear 1.5s infinite}')
+    else:
+        NC = len(VU['cuadros']); m = re.findall(r'\.bz-fin \.bz-vuelo \.bz-f' + str(NC) + r'\{animation:[^}]*\}', s); assert len(m) == 1, m
+        cambia(m[0], '')
 else:
-    sys.exit('modo: mal, rev, rev2, rev3, recta, sinparche o cada25')
+    sys.exit('modo: mal, rev, rev2, rev3, recta, sinparche, cada25, ave30 o sinalas')
 open(sal, 'w', encoding='utf-8').write(s)

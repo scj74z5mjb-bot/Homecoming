@@ -31,4 +31,6 @@ qc6-rev2 b8ff61d0
 qc6-rev3 86d5962d
 qc6-recta d9ee46c9
 qc6-sinparche 6bfd6f80
-qc6-cada25 9e300de7
+qc6-cada25 8cbc8f8f
+qc6-ave30 c379faf8
+qc6-sinalas 52e5a8b8

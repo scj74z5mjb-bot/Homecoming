@@ -7,7 +7,7 @@
 #    (su giro, del CSS, se aparta menos de 0,2° de carro.pendiente_deg) y la línea del piso sube con la calle: y = camino.y + pendiente·(x − camino.x)
 #    en la escena de 2400 (carro.zona.camino). Todo lo de abajo que dice «la línea del piso» usa esa línea, medida donde está cada rueda;
 #  - pasa una vez por minuto: a la mitad de su pasada, un ciclo después (60 s), está en la pantalla; 25 s después (el ciclo de antes), no;
-#  - la zona donde baja la llanta (piezas-app.json, carro.zona: en el charco de la escena, x 1720 a 1940 de 2400) cae entera dentro de la pantalla,
+#  - la zona donde baja la llanta (piezas-app.json, carro.zona: en el hueco de la calle, x 1540 a 1760 de 2400; hasta el 19 oct, el charco grande) cae entera dentro de la pantalla,
 #    y la línea del piso también (si queda fuera, falla);
 #    (hasta el 19 oct el carro caía en un hueco nuevo de Weave, pieza .bz-hueco; Wil pidió el charco que ya estaba, que de noche refleja la luna)
 #  - el carro mide de 27 % a 33 % del ancho de la escena (650 a 790 px de 2400). Ojo: este rango solo fija lo que elegí (30 %, unos 3,3 m con la

@@ -7,9 +7,11 @@
 #  - la escena se ve al centro: lo que sobra a la izquierda y a la derecha se aparta 2 px o menos (con o sin el acercamiento de 1,1);
 #  - las nubes que se ven van y vienen 80 px del mundo de 1600 o más (piezas-app.json: 90; antes 30), medido en su transform a lo largo de su vuelta
 #    (a 375, 360 y 320 la Q no muestra el cielo con nubes: ahí no hay nubes que medir y lo dice);
-#  - de día, el yigüirro que vuela (el del grupo que se ve): a mitad de su pasada está en la pantalla; 30 s después de entrar y al terminar la pasada, no;
-#    un minuto después vuelve a estar (ciclo de 60 s; antes 16); cruza la escena en 5 s o menos (antes 9);
-#  - cada cuadro del aleteo dura 40 ms o menos (antes 50) y hay alas cerradas en cada vuelta (el último cuadro).
+#  - de día, el yigüirro que vuela (el del grupo que se ve): a mitad de su pasada está en la pantalla; al terminar la pasada, no; un minuto después
+#    vuelve a estar (ciclo de 60 s; antes 16). Medido en la página, cada 0,25 s: está en la pantalla 5 s o menos (antes 9), y cada 1 s entre el fin
+#    de la pasada y el minuto no aparece otra vez (una vez por minuto);
+#  - cada cuadro del aleteo dura 40 ms o menos (antes 50) y, en la página, al final de cada vuelta del aleteo se ve el último cuadro (alas cerradas).
+# Copias rotas (romper_carro.py ave30 y sinalas; salidas/cielo-ave30.txt y cielo-sinalas.txt) tienen que fallar.
 # No mide: si se ve natural (eso lo dice el ojo de Wil), Safari de iOS.
 import sys, os, json
 from playwright.sync_api import sync_playwright
@@ -24,7 +26,8 @@ MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) retur
  const aves=[...s.querySelectorAll('.bz-vuelo')].filter(vis).map(v=>{const r=v.querySelector('.bz-ave').getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]});
  const vv=[...s.querySelectorAll('.bz-vuelo')].filter(vis)[0], f1=vv?vv.querySelector('.bz-f1'):null, an=f1?f1.getAnimations()[0]:null;
  return {cam:getComputedStyle(cam).transform, camAnims:cam.getAnimations().length, cr:[cr.left,cr.right], er:[er.left,er.right,er.width], nubes, aves,
-   escala:cr.width/1600, aleteo:an?an.effect.getComputedTiming().duration:null}}"""
+   escala:cr.width/1600, aleteo:an?an.effect.getComputedTiming().duration:null,
+   cuadro:vv?[...vv.querySelectorAll('.bz-ave img')].findIndex(i=>parseFloat(getComputedStyle(i).opacity)>.5):-1, nimg:vv?vv.querySelectorAll('.bz-ave img').length:0}}"""
 fallas = []
 def en(pg, t):
     pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={t * 1000}}})")
@@ -55,17 +58,24 @@ with sync_playwright() as p:
                 if tema == 'light':
                     dentro = lambda r: any(b[2] > 0 and b[0] < W for b in r)
                     m = DEMORA + VU['pasada_s'] / 2
-                    v = {k: en(pg, t)['aves'] for k, t in (('mitad', m), ('fin', DEMORA + VU['pasada_s'] + .3), ('a30', DEMORA + 30), ('otra', m + 60))}
+                    v = {k: en(pg, t)['aves'] for k, t in (('mitad', m), ('fin', DEMORA + VU['pasada_s'] + .3), ('otra', m + 60))}
                     info['ave'] = {k: [[round(x) for x in b] for b in r] for k, r in v.items()}
                     if not v['mitad']: mal.append('no hay yigüirro que vuela visible')
                     elif not dentro(v['mitad']): mal.append('a mitad de la pasada el yigüirro no está en la pantalla')
                     if dentro(v['fin']): mal.append('al terminar la pasada el yigüirro sigue en la pantalla')
-                    if dentro(v['a30']): mal.append('el yigüirro pasa también a los 30 s (pide una vez por minuto)')
                     if v['mitad'] and not dentro(v['otra']): mal.append('un minuto después el yigüirro no vuelve a pasar')
-                    if VU['pasada_s'] > 5: mal.append(f'cruza en {VU["pasada_s"]} s (pide 5 o menos)')
+                    ts = [DEMORA + k / 4 for k in range(48)]; en_p = [t for t in ts if dentro(en(pg, t)['aves'])]
+                    dur = (en_p[-1] - en_p[0] + .25) if en_p else None; info['en_pantalla_s'] = dur
+                    if dur is None or dur > 5: mal.append(f'en la pantalla {dur} s (pide 5 o menos)')
+                    fin = (en_p[-1] if en_p else DEMORA + 5) + 1
+                    otra = [t for t in range(int(fin) + 1, int(DEMORA + 59)) if dentro(en(pg, t)['aves'])]
+                    if otra: mal.append(f'el yigüirro vuelve a pasar antes del minuto (a los {otra[0]} s; pide una vez por minuto)')
                     paso = a['aleteo'] / len(VU['orden']) if a['aleteo'] else None; info['cuadro_ms'] = paso
                     if not paso or paso > 40.5: mal.append(f'cada cuadro del aleteo dura {paso} ms (pide 40 o menos)')
-                    if VU['orden'][-1] != len(VU['cuadros']) - 1: mal.append('no hay alas cerradas al final de la vuelta')
+                    if a['aleteo']:
+                        u = en(pg, (a['aleteo'] - paso / 2) / 1000)   # medio cuadro antes de que termine la primera vuelta del aleteo
+                        info['cuadro_final'] = [u['cuadro'], u['nimg']]
+                        if u['cuadro'] != u['nimg'] - 1: mal.append(f'al final de la vuelta del aleteo se ve el cuadro {u["cuadro"] + 1 if u["cuadro"] >= 0 else "ninguno"} de {u["nimg"]}, no las alas cerradas')
             if errs: mal.append(f'errores {errs[:2]}')
             print(caso, 'BIEN' if not mal else 'FALLA', json.dumps(info))
             for x in mal: print('   ', x)

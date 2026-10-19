@@ -8,7 +8,7 @@
 #   · de noche: el mismo hueco con los colores de la noche, que salen de comparar el charco de día con el de noche (cada color del hueco
 #     toma el de noche que tenía ese mismo color en el charco), y la luna reflejada es la del charco grande de noche, recortada y puesta en su agua.
 # El fondo de la Q se desvanece abajo (.bz-fondo: desde el 88 % hacia el color de --calle); el parche lleva ese desvanecido ya mezclado.
-# Uso como módulo: parche(stk, prefijo) escribe {prefijo}calle-{dia,noche}.webp y devuelve dónde van y dónde quedó el hueco (escena de 2400).
+# Uso como módulo: parche(stk, prefijo) escribe {prefijo}calle-{dia,noche}.png (formato='webp' para webp; PNG sin pérdida porque con webp se veía la costura del labio) y devuelve dónde van y dónde quedó el hueco (escena de 2400).
 # Uso suelto: python3 -I calle_hueco.py carpeta   (escribe ahí y una vista calle-vista.png)
 import sys, os, json
 import numpy as np
