@@ -82,21 +82,16 @@ async def main():
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
     R['skip_no_name']=not await pg.evaluate("S.name") and (await pg.evaluate(h1))=='Hola'
     R['skip_no_card']=await pg.evaluate("!document.getElementById('nameCard')&&S.nameAsked===true")   # con «Saltar» no hay tarjeta en Hoy
-    await pg.evaluate("S.name='';S.nameAsked=false;save();render()"); await pg.wait_for_timeout(200)   # datos que nunca vieron la bienvenida: la tarjeta de Hoy sigue
-    # v7.52 · el nombre al llegar a Hoy (spec 6l A, F2 · D2): sin nombre, Hoy trae la tarjeta chica una sola vez; «Ahora no» la quita y no vuelve ni al recargar; escribir el nombre saluda sin inyectar HTML
-    R['hoy_name_card']=await pg.evaluate("!!document.getElementById('nameCard')&&document.querySelector('#nameCard label[for=hName]').textContent==='¿Cómo te gustaría que te llame?'&&!!document.querySelector('#nameCard [data-action=name-later]')")
-    # tarjeta chica: la pregunta es la etiqueta del campo y «Listo» / «Ahora no» van en la misma fila también a 320, sin salirse
-    await pg.set_viewport_size({'width':320,'height':568}); await pg.wait_for_timeout(250)
-    R['hoy_name_card_small_320']=await pg.evaluate("(()=>{const c=document.getElementById('nameCard').getBoundingClientRect(),a=document.querySelector('#nameCard [data-action=name-save]').getBoundingClientRect(),b=document.querySelector('#nameCard [data-action=name-later]').getBoundingClientRect();return {h:Math.round(c.height),fila:Math.abs(a.top-b.top)<1,dentro:b.right<=c.right&&a.left>=c.left,ancho:document.documentElement.scrollWidth}})()")
-    R['hoy_name_card_small_320_ok']=R['hoy_name_card_small_320']['fila'] and R['hoy_name_card_small_320']['dentro'] and R['hoy_name_card_small_320']['h']<=240 and R['hoy_name_card_small_320']['ancho']==320
-    await pg.set_viewport_size({'width':390,'height':844}); await pg.wait_for_timeout(250)
-    await pg.fill('#hName','<i>Ana</i>'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
-    R['hoy_name_card_saves']=await pg.evaluate("S.name")=='<i>Ana</i>' and (await pg.evaluate(h1))=='Hola, <i>Ana</i>' and await pg.evaluate("!document.querySelector('#view > h1 i')&&!document.getElementById('nameCard')&&S.nameAsked===true")
+    await pg.evaluate("S.name='';S.nameAsked=false;save();render()"); await pg.wait_for_timeout(200)   # datos que nunca vieron la bienvenida
+    # v7.65 · spec 6n.15 (NOMBRE, Wilmer 14 oct): la tarjeta del nombre salió de Hoy (antes, v7.52, 6l A F2 · D2, salía una vez sin nombre);
+    # quien no lo puso en la bienvenida lo pone en Ajustes › «Cómo te llamo», y el saludo sigue sin inyectar HTML
+    R['hoy_sin_tarjeta_del_nombre']=await pg.evaluate("!document.getElementById('nameCard')&&!document.getElementById('hName')&&!document.querySelector('[data-action=name-save],[data-action=name-later]')") and (await pg.evaluate(h1))=='Hola'
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)
+    await pg.fill('#sName','<i>Ana</i>'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
+    R['ajustes_name_saves']=await pg.evaluate("S.name")=='<i>Ana</i>' and (await pg.evaluate(h1))=='Hola, <i>Ana</i>' and await pg.evaluate("!document.querySelector('#view > h1 i')&&S.nameAsked===true")
     await pg.evaluate("S.name='';S.nameAsked=false;save();render()"); await pg.wait_for_timeout(200)
-    await pg.click('#nameCard [data-action=name-later]'); await pg.wait_for_timeout(400)
-    R['hoy_name_later_hides']=await pg.evaluate("!document.getElementById('nameCard')&&S.nameAsked===true&&!S.name") and (await pg.evaluate(h1))=='Hola'
     await pg.reload(); await pg.wait_for_timeout(500)
-    R['hoy_name_later_sticks']=await pg.evaluate("!document.getElementById('nameCard')&&tab==='today'")
+    R['hoy_sin_tarjeta_al_recargar']=await pg.evaluate("!document.getElementById('nameCard')&&tab==='today'")
     R['demo_no_name']=await pg.evaluate("!sample().name")
     R['errors_2']=errs; await ctx.close()
 
