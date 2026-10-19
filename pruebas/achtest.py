@@ -11,12 +11,15 @@ async def main():
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(300)
       await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(2200)
-      MID='''(W)=>{const out=[];document.querySelectorAll('.ach-row,.ach-slot,.ach-t,.reel,.stk-tira figure,.stk-tira figcaption,.slot-wm,.slot-no').forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;if(q.right>W-1||q.left<-1)out.push(e.className+' '+Math.round(q.left)+'-'+Math.round(q.right));});
+      # v7.64 (L32 13b-a/13b-b): la tira de Progreso se desliza (26 stickers en una fila). Lo que queda fuera de su caja no se ve y no cuenta; lo que se ve tiene que caber en la pantalla,
+      # la caja misma cabe, y el cuarto asoma 10 px (la tira usa el margen de la tarjeta, 22 px, menos lo que hay entre stickers: 12 px, y 8 px a 340 o menos, donde asoma 14)
+      MID='''(W)=>{const out=[],tr=document.querySelector('#stkCard .stk-tira'),tq=tr?tr.getBoundingClientRect():null;document.querySelectorAll('.ach-row,.ach-slot,.ach-t,.reel,.stk-tira figure,.stk-tira figcaption,.slot-wm,.slot-no').forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;if(tq&&tr.contains(e)&&(q.left>=tq.right-1||q.right<=tq.left+1||q.right>tq.right+1||q.left<tq.left-1))return;if(q.right>W-1||q.left<-1)out.push(e.className+' '+Math.round(q.left)+'-'+Math.round(q.right));});
+        let asoma=null;if(tq){if(tq.left<-1||tq.right>W+1)out.push('tira '+Math.round(tq.left)+'-'+Math.round(tq.right));const f=[...tr.children].find(x=>{const r=x.getBoundingClientRect();return r.left<tq.right-1&&r.right>tq.right+1;});asoma=f?Math.round((tq.right-f.getBoundingClientRect().left)*10)/10:null;}
         /* v7.52 · en la fila de tres, lo escrito en la cajita no se sale de ella (a 320 «homecoming» medía 72 en una cajita de 66) */
         document.querySelectorAll('.stk-tira .ach-slot').forEach(s=>{const q=s.getBoundingClientRect();s.querySelectorAll('.slot-wm,.slot-no').forEach(x=>{const r=x.getBoundingClientRect();if(r.width&&(r.left<q.left+1||r.right>q.right-1))out.push('dentro '+x.className+' '+Math.round(r.width)+'>'+Math.round(q.width));});});
-        return {out,docW:document.documentElement.scrollWidth};}'''
+        return {out,docW:document.documentElement.scrollWidth,asoma};}'''
       m=await pg.evaluate(MID,W)
-      if m['out'] or m['docW']>W: lay.append((W,'pantalla',m))
+      if m['out'] or m['docW']>W or m['asoma'] is None or abs(m['asoma']-(22-(8 if W<=340 else 12)))>1.5: lay.append((W,'pantalla',m))
       await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(500)  # v7.52 · Progreso B: el álbum completo vive en su hoja (spec 6l A, F4)
       m=await pg.evaluate(MID,W)
       if m['out'] or m['docW']>W: lay.append((W,'album',m))
@@ -53,7 +56,7 @@ async def main():
         # reduced motion path
         ctx2=await b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); pg2=await ctx2.new_page(); e2=[]; pg2.on('pageerror',lambda e:e2.append(str(e)))
         await pg2.goto(APP); await pg2.evaluate("S=sample();save();render()"); await pg2.wait_for_timeout(300)
-        R['reduced_motion_plain']=await pg2.evaluate("document.querySelector('#hoursCard .dato').textContent.trim()")  # v7.52 · Hoy A: las horas van en el dato de la tarjeta chica (.dato), ya no en .big
+        R['reduced_motion_plain']=await pg2.evaluate("document.querySelector('#hoursCard .num').textContent.trim()")  # v7.64 (spec 6m.1 f): las horas van en el número de la cajita (.num); antes en .dato
         R['reduced_motion_no_reels']=await pg2.evaluate("!document.querySelector('#hoursCard .reel')"); R['errors_rm']=e2; await ctx2.close()
       R[f'errors_{W}']=errs; await ctx.close()
     # v7.52 · Progreso B, «los dos que siguen» (spec 6l A, F4): los dos logros no ganados más cerca de ganarse (prog: llevás ÷ pide), sin sorpresas;
@@ -87,9 +90,10 @@ async def main():
     for k,(js,want) in CASOS.items():
       await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};"+js+"save();tab='progress';render()"); await pg.wait_for_timeout(200)
       got=await pg.evaluate(PICK); R['siguen_'+k]=got
-      dom=await pg.evaluate("(()=>{const c=document.getElementById('stkCard');return {ids:[...c.querySelectorAll('.stk-tira [data-id]')].map(b=>b.dataset.id),on:[...c.querySelectorAll('.stk-tira .ach-slot.on')].map(b=>b.dataset.id),frase:(c.querySelector('.stk-empty')||{}).textContent||'',album:(c.querySelector('[data-action=album]')||{}).textContent||''}})()")
+      # v7.64 (L32 13b-a): la tira trae los 26; lo que se ve al abrir (completo dentro de su caja) es el último ganado y los dos que siguen; primero los ganados, después los demás
+      dom=await pg.evaluate("(()=>{const c=document.getElementById('stkCard'),tr=c.querySelector('.stk-tira'),q=tr.getBoundingClientRect(),todos=[...tr.querySelectorAll('[data-id]')],vis=todos.filter(b=>{const r=b.getBoundingClientRect();return r.left>=q.left-1&&r.right<=q.right+1;});return {todos:todos.map(b=>b.dataset.id),ganados:todos.filter(b=>b.classList.contains('on')).map(b=>b.dataset.id),ids:vis.map(b=>b.dataset.id),on:vis.filter(b=>b.classList.contains('on')).map(b=>b.dataset.id),frase:(c.querySelector('.stk-empty')||{}).textContent||'',album:(c.querySelector('[data-action=album]')||{}).textContent||''}})()")
       R['siguen_'+k+'_pantalla']=dom
-      R['siguen_'+k+'_ok']=got==want and dom['ids']==want['last']+want['next'] and dom['on']==want['last'] and dom['frase']=='' and dom['album'].replace('\u00a0',' ').startswith('Tu álbum') and f"{want['got']} de 26" in dom['album']
+      R['siguen_'+k+'_ok']=got==want and dom['ids'][:len(want['last']+want['next'])]==want['last']+want['next'] and dom['on']==want['last'] and len(dom['todos'])==26 and len(set(dom['todos']))==26 and dom['ganados']==dom['todos'][:want['got']] and dom['frase']=='' and dom['album'].replace('\u00a0',' ').startswith('Tu álbum') and f"{want['got']} de 26" in dom['album']
     # v7.52 · las tres puertas de Progreso B abren su hoja; desde el álbum y desde la lista, lo que se abre vuelve a ella (6e8)
     await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
     await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(500)
