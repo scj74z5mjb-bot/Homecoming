@@ -46,9 +46,10 @@ async def main():
     R['hoy_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''")
     assert 'Zapatos: última cuota este mes. Desde noviembre te quedan ₡15,000 más al mes.' in R['hoy_aviso'], R['hoy_aviso']
     R['hoy_hours']=await pg.evaluate("+$('hoursCard').querySelector('[data-roll]').dataset.roll")
-    R['hoy_cuo_line']=await pg.evaluate("$('hoursCard').textContent.includes('en compras a cuotas')")
+    # v7.64 · spec 6m.1 g (8f 3): la línea «Más {monto} en compras a cuotas…: no entran en estas horas» (hours_cuo) se fue de Hoy; las cuentas no cambian: la cajita sigue sin contar las cuotas
+    R['hoy_cuo_line']=await pg.evaluate("$('view').textContent.includes('en compras a cuotas')")
     exp=await pg.evaluate("Math.round(S.debts.filter(d=>d.type!=='cuotas').reduce((s,d)=>s+d.balance,0)/hourly())")
-    assert R['hoy_hours']==exp and R['hoy_cuo_line'], (R['hoy_hours'],exp)
+    assert R['hoy_hours']==exp and not R['hoy_cuo_line'], (R['hoy_hours'],exp,R['hoy_cuo_line'])
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
     R['deudas_hours']=await pg.evaluate("$('totalCard').textContent")
     tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
@@ -67,9 +68,10 @@ async def main():
     assert R['plan_order']=='Lo de más va a Tarjeta Credix. Terminás todo en unos 11 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' and 'Primero' not in R['plan_order'] and 'la más pequeña' not in R['plan_order'], R['plan_order']  # v7.61 (spec cierre de v7.60, punto 9): Tu plan dice solo lo que hace el motor (antes: «Primero Tarjeta Credix, la única que cobra intereses. Queda en cero en unos 11 meses»)
     R['cmp']=await pg.evaluate("(pc=>(pc.querySelector('.chips.order + .hint')||{textContent:''}).textContent+'|'+pc.querySelectorAll('.chips.order').length+'|'+pc.querySelectorAll('[data-action=\"method-info\"]').length+'|'+(pc.textContent.includes('Cuál va primero')?1:0))($('planCard'))")  # v7.61 (spec cierre de v7.60, punto 9): sin hint, sin chips, sin puerta «¿Por qué este orden?» y sin «Cuál va primero»
     assert R['cmp']=='|0|0|0', R['cmp']  # v7.61 (spec cierre de v7.60, punto 9): con los dos órdenes iguales (lo de más va a la única con intereses) no sale nada del orden (antes: «Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix…»)
-    R['tarjeta_fuera']=await pg.evaluate("document.querySelector('#view .card:last-of-type .row-btn').textContent.includes('Tarjeta Credix')"); assert R['tarjeta_fuera']
+    # v7.64 · spec 6m.4 c: «Tus deudas» es un carrusel con una tarjeta por deuda que no es compra a cuotas: queda la tarjeta de crédito sola, y las 4 compras en el grupo «Tus cuotas»
+    R['tarjeta_fuera']=await pg.evaluate("(c=>c.length===1&&c[0].textContent.includes('Tarjeta Credix'))([...document.querySelectorAll('#view .dcar-card')])"); assert R['tarjeta_fuera']
     # el pago del mes en Tu plan dice «cuota» para las compras y «mínimo» para la tarjeta
-    R['plan_rows']=await pg.evaluate("[...document.querySelectorAll('#planCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
+    R['plan_rows']=await pg.evaluate("[...document.querySelectorAll('#splitCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
     assert any(r.startswith('Tarjeta Credixmínimo ₡60,000 + ₡20,000') for r in R['plan_rows']) and any(r.startswith('Celular en Gollocuota ·') for r in R['plan_rows']), R['plan_rows']
 
     # 4 · la hoja de la compra: cuota, cuotas que faltan, sin tasa
@@ -124,7 +126,7 @@ async def main():
     ctx,pg,errs=await nueva()
     async def tuplan(debts,budget,method='snowball'):
       await pg.evaluate("(a)=>{S.debts=a.debts;S.payments=[];S.budget=a.budget;S.method=a.method;S.salary=700000;save();tab='debts';render();}",{'debts':debts,'budget':budget,'method':method}); await pg.wait_for_timeout(200)
-      return await pg.evaluate("(()=>{const h=[];simulate(S.debts,S.budget,S.method,{hits:h});return {order:($('planOrder')||{textContent:''}).textContent,cmp:($('planCard').querySelector('.chips.order + .hint')||{textContent:''}).textContent,first:$('planCard').querySelectorAll('.chips.order,[data-action=method-info],[data-action=method]').length+($('planCard').textContent.includes('Cuál va primero')?1:0)+($('planCard').textContent.includes('Primero')?1:0),hits:h.map(l=>l.map(i=>S.debts[i].name)),rows:[...document.querySelectorAll('#planCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())};})()")
+      return await pg.evaluate("(()=>{const h=[];simulate(S.debts,S.budget,S.method,{hits:h});return {order:($('planOrder')||{textContent:''}).textContent,cmp:($('planCard').querySelector('.chips.order + .hint')||{textContent:''}).textContent,first:$('planCard').querySelectorAll('.chips.order,[data-action=method-info],[data-action=method]').length+($('planCard').textContent.includes('Cuál va primero')?1:0)+($('planCard').textContent.includes('Primero')?1:0),hits:h.map(l=>l.map(i=>S.debts[i].name)),rows:[...document.querySelectorAll('#splitCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())};})()")
     D=lambda i,n,ty,b,apr,m,due=15:dict(id=i,name=n,type=ty,balance=b,apr=apr,min=m,due=due,ins=0)
     # B8: el préstamo hace su última cuota este mes. v7.59 (6l S 8, P2 b): lo de más NUNCA va a una compra a cuotas, así que lo que sobra de este mes queda libre
     # (antes iba a Zapatos: ₡15,000 + ₡24,325) y Tu plan nombra al préstamo, la única que cobra intereses
@@ -265,7 +267,7 @@ async def main():
       assert R['b5_b_rotulo_'+lang]==rotulo, R['b5_b_rotulo_'+lang]
       await pg.click('[data-action=debt-save]'); await pg.wait_for_timeout(600)
       await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
-      r=[hl,await pg.evaluate("($('cuoCard')||{}).textContent||''"),await pg.evaluate("(shMonth(),(x=>(closeSheet(true),x))([...document.querySelectorAll('#sheetBody #payList .row-btn')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()).filter(s=>/Tele/.test(s))))"),
+      r=[hl,await pg.evaluate("($('cuoCard')||{}).textContent||''"),await pg.evaluate("(shMonth(),(x=>(closeSheet(true),x))([...document.querySelectorAll('#sheetBody #payList .mp-row')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()).filter(s=>/Tele/.test(s))))"),
          await pg.evaluate(ICS+"('Tele')"),await pg.evaluate("(c=>[c.split('BEGIN:VEVENT').length,c.split('END:VEVENT').length])(remindersICS())"),
          await pg.evaluate("(d=>{shDebt(d.id);const x=$('dCuoR').textContent;closeSheet(true);return x})(S.debts.find(d=>d.name==='Tele'))")]
       R['b5_b_'+lang]=r
