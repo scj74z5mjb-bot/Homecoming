@@ -149,7 +149,8 @@ if os.environ.get('COLA') != 'no':
 # el carrito que cae en el hueco (VIVA-17; viva-wil/carro_anim.py: piezas de Weave, el charco de la escena y el movimiento calculado). Solo de día. CARRO=no lo quita.
 if os.environ.get('CARRO') != 'no':
     from carro_anim import piezas as carro_piezas
-    info['carro'] = carro_piezas(STK, 'barrio-', DENS * MW / 2400)
+    info['carro'] = carro_piezas(STK, 'barrio-', DENS * MW / 2400, fondo=BARRIO + 'escena-dia.webp',
+                                   mascara=(.88, (199, 223, 247)))   # el labio, del mismo fondo que pinta la Q, con su desvanecido sobre el color de .bz-escena de día
 # el que vuela. VUELO=viejo deja los 4 cuadros de la hoja del 17 oct (1-2-3-2-1-4-4 a 90 ms).
 # Si no, el aleteo nuevo (Wilmer, 17 oct 22:19Z: «que vuelen de una forma natural… más cuadros»): 7 cuadros que salen todos
 # del mismo lienzo (ediciones de un mismo cuadro), así que ya vienen alineados; ráfaga de dos aleteos de 6 cuadros a 50 ms y

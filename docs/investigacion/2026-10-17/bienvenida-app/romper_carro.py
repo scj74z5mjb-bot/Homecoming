@@ -13,7 +13,7 @@ def cambia(a, b):
     assert s.count(a) == 1, f'no aparece una vez: {a[:60]}'
     s = s.replace(a, b)
 if modo == 'mal':
-    cambia('class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:70.125%', 'class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:85%')
+    cambia('class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:68.7143%', 'class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:85%')
     cambia('<div class="bz-carro" style="top:70.923%', '<div class="bz-carro" style="top:69.9%')
     cambia('.bz-carro,.bz-salpica{display:none!important}', '')
 elif modo == 'rev':
@@ -22,7 +22,7 @@ elif modo == 'rev':
         assert s.count('@keyframes ' + k + '{') == 1
         i = s.index('@keyframes ' + k + '{'); j = s.index('\n', i)
         s = s[:i] + re.sub(r'rotate\([-0-9.e]+deg\)', 'rotate(0deg)', s[i:j]) + s[j:]
-    cambia('.bz-labio{opacity:0}.bz-fin .bz-labio{opacity:1}', '.bz-labio{opacity:0}')
+    cambia('.bz-fin .bz-labio{animation:bzLabio 25s linear 4s infinite}', '')   # el labio siempre invisible (hasta el 19 oct: opacity:1 fijo)
 elif modo == 'rev2':
     assert s.count('@keyframes bzCarroC{') == 1 and s.count('<img class="bz-labio"') == 1
     i = s.index('@keyframes bzCarroC{'); j = s.index('\n', i)

@@ -1,0 +1,10 @@
+chromium 440 956 media 1.43 fila peor 7.06 px >40: 5 de 14742
+chromium 390 844 media 1.32 fila peor 13.55 px >40: 67 de 10368
+chromium 375 667 media 0.6 fila peor 3.81 px >40: 3 de 10044
+chromium 360 780 media 4.02 fila peor 36.49 px >40: 319 de 9027
+chromium 320 568 media 5.7 fila peor 40.11 px >40: 413 de 7632
+webkit 440 956 media 1.42 fila peor 8.64 px >40: 1 de 14454
+webkit 390 844 media 1.48 fila peor 16.8 px >40: 86 de 10368
+webkit 375 667 media 0.41 fila peor 4.98 px >40: 0 de 10044
+webkit 360 780 media 1.27 fila peor 11.81 px >40: 70 de 9027
+webkit 320 568 media 1.19 fila peor 6.49 px >40: 5 de 7632

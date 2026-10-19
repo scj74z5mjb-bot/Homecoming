@@ -18,7 +18,8 @@ ESC = '/mnt/project-files/diseno/weave-prueba/casa-nueva-ronda4-nano-edit.png'  
 EW, EH = 2400, 1792
 # Wilmer, 19 oct 19:13Z: «ese carro es sumamente pequeño, no es tamaño proporcional a las casas, perro, calle»; «pasa encima de un hueco nuevo
 # al que ya estaba… la luna se refleja en él». Desde ahí: el carro mide 720 px de la escena (antes 460) y cae en el charco de la escena.
-# Escala de la escena: la puerta mide unos 428 px de alto y la bici unos 395 de largo, o sea unos 205 a 225 px por metro; 720 px son unos 3,3 m
+# Escala de la escena: la puerta mide unos 428 px de alto y el perro echado unos 210 de largo, o sea unos 200 a 220 px por metro; 720 px son unos 3,3 m.
+# La bici está dibujada más grande: mide unos 450 a 480 px (lo midió la REV-U del 19 oct; antes anoté 395, mal); con ella de regla, 720 px son unos 2,7 m
 # de largo y el carro de Weave queda de unos 1,5 m de alto (es más alto que un Tercel real; con 800 px pasaría de la mitad de la puerta… de alto 1,7 m).
 # CHARCO=nuevo LARGO=460 rehace lo de antes (el hueco que hizo Weave al centro).
 LARGO = int(os.environ.get('LARGO', 720))
@@ -88,8 +89,11 @@ def muestras(sim):
     idx = [min(len(fil) - 1, round(x * 240)) for x in ts]
     return [fil[i] for i in idx]
 
-def piezas(out, pre, dens):
-    """dens: píxeles de imagen por píxel de la escena de 2400."""
+def piezas(out, pre, dens, fondo=None, mascara=None):
+    """dens: píxeles de imagen por píxel de la escena de 2400. fondo: la imagen de la escena que pinta la página (la Q: escena-dia.webp
+    de 1400); si viene, el labio se corta de ella, a su tamaño y en sus píxeles enteros, para que calce con el fondo píxel por píxel.
+    mascara: (desde, (r, g, b)) si el fondo se desvanece abajo, como en la Q (.bz-fondo: mask-image linear-gradient(#000 88%, transparent),
+    sobre el color de .bz-escena): el labio lleva ya mezclado ese mismo desvanecido sobre ese color, opaco, para tapar la llanta igual."""
     sim = simula(); J = sim['J']; s = sim['s']
     cx0, cy0, cx1, cy1 = J['cuerpo']['caja']; top_img = cy0; piso_img = J['piso_y']
     # la caja del carro (en px de la imagen de Weave): de la carrocería hasta el piso
@@ -164,6 +168,26 @@ def piezas(out, pre, dens):
         info['hueco'] = None
     agua = np.zeros(E.shape[:2], bool); agua[hy0:hy1, hx0:hx1] = True
     X0, X1 = hx0, hx1; YB = 1680
+    if CHARCO != 'nuevo':
+        # REV-U del 19 oct: el labio iba a lo ancho del charco entero y, cortado de la escena de 2400, dejaba una costura fija sobre el
+        # fondo de la Q (un webp de 1400 con pérdida). Ahora va solo donde baja la llanta, más 70 px a cada lado
+        # (la llanta, de radio 62, se mete 52 px a cada lado de su centro con 28 de hondo), y con fondo se corta del mismo fondo.
+        X0, X1 = HUECO_X - HUECO_W // 2 - 70, HUECO_X + HUECO_W // 2 + 70; agua[PISO:YB, X0:X1] = True
+        if fondo:
+            F = Image.open(fondo).convert('RGB'); f = F.width / EW
+            x0, x1, y0, y1 = math.floor(X0 * f), math.ceil(X1 * f), math.floor((PISO + 2) * f), math.ceil(YB * f)
+            assert y0 / f > PISO, 'el labio taparía la llanta en la calle lisa'
+            L = np.asarray(F.crop((x0, y0, x1, y1))).astype(float)
+            if mascara:
+                desde, color = mascara; yf = (np.arange(y0, y1) + .5) / F.height
+                a = np.clip(1 - (yf - desde) / (1 - desde), 0, 1)[:, None, None]
+                L = L * a + np.array(color, float) * (1 - a)
+            Image.fromarray(L.round().clip(0, 255).astype(np.uint8), 'RGB').save(os.path.join(out, f'{pre}carro-labio.png'), optimize=True)
+            info['labio'] = {'src': f'{pre}carro-labio.png', 'left': round(x0 / F.width * 100, 4), 'top': round(y0 / F.height * 100, 4),
+                             'width': round((x1 - x0) / F.width * 100, 4), 'fondo': os.path.basename(fondo), 'mascara': mascara}
+            info['golpes_s'] = [[round(t, 3), w] for t, w in sim['golpes']]
+            info['zona'] = {'left': pc(HUECO_X - HUECO_W / 2, EW), 'right': pc(HUECO_X + HUECO_W / 2, EW), 'hondo_px': HUECO_D, 'charco': CHARCO}
+            return info
     lab_al = np.zeros(E.shape[:2], bool)
     for x in range(X0, X1):
         col = np.where(agua[:, x])[0]
@@ -207,7 +231,15 @@ def html_css(I, sel, pre=''):
             a = g['inicio'] + k * ms; b = a + ms if k < 3 else a + 2.5 * ms
             pasos = f'0%,{round(a - .001, 3)}%{{opacity:0}}{round(a, 3)}%{{opacity:1}}' + (f'{round(b - .001, 3)}%{{opacity:1}}{round(b, 3)}%{{opacity:0}}' if k < 3 else f'{round(b, 3)}%{{opacity:0}}')
             css += f'@keyframes bzSal{i + 1}{k + 1}{{{pasos}100%{{opacity:0}}}}{sel}.bz-salpica-{i + 1} .bz-sp{k + 1}{{animation:bzSal{i + 1}{k + 1} {ciclo} linear {esp} infinite}}\n'
-    css += '.bz-labio{opacity:0}' + f'{sel}.bz-labio{{opacity:1}}\n'
+    if I.get('hueco'):
+        css += '.bz-labio{opacity:0}' + f'{sel}.bz-labio{{opacity:1}}\n'
+    else:
+        # en el charco de la escena, el labio se ve solo mientras alguna llanta baja (más 0,15 s a cada lado, con 0,1 s de fundido):
+        # así, quieto, el charco es solo la escena (la REV-U del 19 oct halló una costura fija con el labio siempre puesto)
+        hon = [r[0] for k in ('del', 'tras') for r in F[k] if abs(r[1]) > .01]
+        m, f = .15 / I['ciclo_s'] * 100, .1 / I['ciclo_s'] * 100; a0, a1 = min(hon) - m, max(hon) + m
+        css += ('.bz-labio{opacity:0}' + f'@keyframes bzLabio{{0%,{round(a0 - f, 3)}%{{opacity:0}}{round(a0, 3)}%,{round(a1, 3)}%{{opacity:1}}{round(a1 + f, 3)}%,100%{{opacity:0}}}}'
+                + f'{sel}.bz-labio{{animation:bzLabio {ciclo} linear {esp} infinite}}\n')
     return html, css
 
 if __name__ == '__main__':

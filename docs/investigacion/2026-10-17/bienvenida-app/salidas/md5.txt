@@ -19,3 +19,8 @@ qc4-mal 536a69cc
 qc4-rev c9c6421e
 qc4-rev2 89c83373
 qc4-rev3 34c5c5d8
+qc5 b180117d
+qc5-mal 399213cb
+qc5-rev 191db773
+qc5-rev2 07e9d482
+qc5-rev3 a066694b

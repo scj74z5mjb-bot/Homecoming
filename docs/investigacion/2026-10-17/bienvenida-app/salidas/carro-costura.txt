@@ -1,0 +1,28 @@
+mide /tmp/claude-0/-home-user-Homecoming/74ec13ee-952a-5a87-8c78-b2c0c13ea488/scratchpad/bva/qc4/index.html md5 1c695e64 chromium
+440x956 dia mueve FALLA {"zona": [375, 471, 423, 471], "largo_escena": 0.3, "labio_quieto": {"media": 7.99, "fila_peor": 28.52}, "piso_peor_px": 0.09, "giro_peor_rad": 0.006, "giros": 138, "hundida_px": 6.1, "hundida_escena": 27.8, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.028, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    quieto, el labio se nota sobre el fondo (promedio 7.99, peor fila 28.52; tope 1 y 3)
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+390x844 dia mueve FALLA {"zona": [304, 395, 343, 395], "largo_escena": 0.3, "labio_quieto": {"media": 6.15, "fila_peor": 25.44}, "piso_peor_px": 0.08, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 5.0, "hundida_escena": 27.8, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.015, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    quieto, el labio se nota sobre el fondo (promedio 6.15, peor fila 25.44; tope 1 y 3)
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"zona": [292, 297, 330, 297], "largo_escena": 0.3, "labio_quieto": {"media": 5.76, "fila_peor": 23.35}, "piso_peor_px": 0.06, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 4.8, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.011, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    quieto, el labio se nota sobre el fondo (promedio 5.76, peor fila 23.35; tope 1 y 3)
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"zona": [280, 305, 317, 305], "largo_escena": 0.3, "labio_quieto": {"media": 7.7, "fila_peor": 26.14}, "piso_peor_px": 0.08, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 4.6, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.007, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    quieto, el labio se nota sobre el fondo (promedio 7.70, peor fila 26.14; tope 1 y 3)
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"zona": [249, 274, 282, 274], "largo_escena": 0.3, "labio_quieto": {"media": 9.57, "fila_peor": 32.12}, "piso_peor_px": 0.06, "giro_peor_rad": 0.017, "giros": 157, "hundida_px": 4.1, "hundida_escena": 27.9, "t_hondo": 4.11, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.045, "error_giro": 0.0, "tope_ty_pc": 1.286, "tope_giro": 1.04}}
+    quieto, el labio se nota sobre el fondo (promedio 9.57, peor fila 32.12; tope 1 y 3)
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 5
+salida 1

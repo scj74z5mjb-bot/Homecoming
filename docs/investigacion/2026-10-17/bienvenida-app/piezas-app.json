@@ -4818,9 +4818,18 @@
   "hueco": null,
   "labio": {
    "src": "barrio-carro-labio.png",
-   "left": 70.125,
-   "top": 89.286,
-   "width": 23.542
+   "left": 68.7143,
+   "top": 89.2823,
+   "width": 15.0714,
+   "fondo": "escena-dia.webp",
+   "mascara": [
+    0.88,
+    [
+     199,
+     223,
+     247
+    ]
+   ]
   },
   "golpes_s": [
    [

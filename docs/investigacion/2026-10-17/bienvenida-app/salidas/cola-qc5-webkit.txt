@@ -1,0 +1,14 @@
+440x956 dia mueve BIEN {"carga": true, "giro": 0, "piv": [243.075417, 278.906191], "perro": [237, 244, 52, 42], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+440x956 dia quieta BIEN {"carga": true, "giro": 0, "piv": [243.075417, 278.906191], "perro": [237, 244, 52, 42], "anims": 0, "dur": null, "espera": null}
+440x956 noche mueve BIEN {"carga": true, "giro": 0, "piv": [243.007768, 278.221401], "perro": [236, 245, 54, 43], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+440x956 noche quieta BIEN {"carga": true, "giro": 0, "piv": [243.007768, 278.221401], "perro": [236, 245, 54, 43], "anims": 0, "dur": null, "espera": null}
+390x844 dia mueve BIEN {"carga": true, "giro": 0, "piv": [176.972509, 203.660888], "perro": [173, 178, 38, 31], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+390x844 dia quieta BIEN {"carga": true, "giro": 0, "piv": [176.972509, 203.660888], "perro": [173, 178, 38, 31], "anims": 0, "dur": null, "espera": null}
+390x844 noche mueve BIEN {"carga": true, "giro": 0, "piv": [176.922522, 202.890774], "perro": [172, 179, 39, 32], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+390x844 noche quieta BIEN {"carga": true, "giro": 0, "piv": [176.922522, 202.890774], "perro": [172, 179, 39, 32], "anims": 0, "dur": null, "espera": null}
+320x568 dia mueve BIEN {"carga": true, "giro": 0, "piv": [145.438338, 166.542029], "perro": [142, 146, 31, 25], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+320x568 dia quieta BIEN {"carga": true, "giro": 0, "piv": [145.438338, 166.542029], "perro": [142, 146, 31, 25], "anims": 0, "dur": null, "espera": null}
+320x568 noche mueve BIEN {"carga": true, "giro": 0, "piv": [145.396713, 166.73001], "perro": [141, 147, 32, 26], "anims": 1, "dur": 11000, "espera": 3000, "arriba": -16}
+320x568 noche quieta BIEN {"carga": true, "giro": 0, "piv": [145.396713, 166.73001], "perro": [141, 147, 32, 26], "anims": 0, "dur": null, "espera": null}
+fallas: 0
+salida 0

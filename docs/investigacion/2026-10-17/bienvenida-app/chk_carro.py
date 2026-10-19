@@ -6,8 +6,9 @@
 #  - la zona donde baja la llanta (piezas-app.json, carro.zona: en el charco de la escena, x 1720 a 1940 de 2400) cae entera dentro de la pantalla,
 #    y la línea del piso también (si queda fuera, falla);
 #    (hasta el 19 oct el carro caía en un hueco nuevo de Weave, pieza .bz-hueco; Wil pidió el charco que ya estaba, que de noche refleja la luna)
-#  - el carro mide de 27 % a 33 % del ancho de la escena (650 a 790 px de 2400, unos 3 a 3,6 m: la puerta mide unos 428 px de alto y la bici
-#    unos 395 de largo, o sea unos 205 a 225 px por metro; medido a mano en la escena el 19 oct). El de antes medía 19 % y Wil dijo «sumamente pequeño»;
+#  - el carro mide de 27 % a 33 % del ancho de la escena (650 a 790 px de 2400). Ojo: este rango solo fija lo que elegí (30 %, unos 3,3 m con la
+#    puerta y el perro de regla; unos 2,7 m con la bici, que está dibujada más grande); no mide si se ve proporcional, eso lo dice el ojo de Wil.
+#    Sirve para que no vuelva el de antes: medía 19 % y Wil dijo «sumamente pequeño»;
 #  - antes de la pasada y al terminar, el carro está fuera de la pantalla (no se queda parqueado);
 #  - mientras va por la calle lisa, el fondo de cada rueda toca el piso (a 2 px o menos de la línea del piso de la escena);
 #  - en el punto más hondo, la rueda de adelante se hunde tres cuartos de carro.zona.hondo_px o más (28 → 21 px de la escena de 2400; carro_anim.py, HUECO_D),
@@ -17,14 +18,19 @@
 #  - las ruedas giran según lo que avanzan: en la calle lisa, cada 0,05 s el giro medido difiere de avance ÷ radio en menos de 0,15 rad (sin giro, falla);
 #  - la carrocería sigue los fotogramas: en los 1,4 s después del golpe, cada 0,05 s, su translateY (en % de su caja, sin el zoom de la escena)
 #    y su cabeceo se apartan de lo que dicen los fotogramas de piezas-app.json en ese momento (carro.fotogramas.cuerpo, interpolados como el CSS)
-#    menos de un cuarto de lo más grande que traen (6,44 % y 5,34°). Quieta, al revés o con solo el cabeceo invertido, falla.
+#    menos de un cuarto de lo más grande que traen (con el carro de 720: 5,14 % y 4,16°). Quieta, al revés o con solo el cabeceo invertido, falla.
 #    Ojo: compara el CSS con los fotogramas de la misma simulación (carro_anim.py); un fotograma mal calculado no lo ve;
 #  - el labio va después del carro en la página (así queda delante de las ruedas), cubre la zona de lado a lado y empieza a 3 px o menos debajo del piso;
+#  - quieto no se nota: con el carro fuera de la pantalla, la captura de lo que tapa el labio, con el labio y sin él (visibility:hidden), a 3 píxeles
+#    por px como el iPhone, se aparta en promedio 1 o menos (de 255) y ninguna fila pasa de 3 de promedio. (Agregado el 19 oct: la REV-U halló
+#    una costura fija de 4,4 a 7,2 de promedio, porque el labio salía de la escena de 2400 y la Q pinta un webp de 1400; esta prueba no la veía.)
 #    (Las medidas del giro, la carrocería y el labio se agregaron el 18 oct porque la revisión armó una copia sin carrocería que se mueve, sin giro y sin labio, y la prueba pasaba.)
 # De noche: el carro no se ve (la capa de día está apagada y no hay carro en la de noche).
 # Con reducir movimiento: el carro y la salpicada no se muestran. Sin errores de consola.
 # No mide: si se ve bien (eso, en las capturas y el GIF), Safari de iOS.
-import sys, os, json, math
+import sys, os, json, math, io
+import numpy as np
+from PIL import Image
 from playwright.sync_api import sync_playwright
 url = 'file://' + os.path.abspath(sys.argv[1]); MOTOR = os.environ.get('MOTOR', 'chromium')
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
@@ -59,7 +65,7 @@ with sync_playwright() as p:
     for W, H in ((440, 956), (390, 844), (375, 667), (360, 780), (320, 568)):
         for tema in ('light', 'dark'):
             for red in ('no-preference', 'reduce'):
-                pg = nav.new_page(viewport={'width': W, 'height': H}, color_scheme=tema, reduced_motion=red); errs = []
+                pg = nav.new_page(viewport={'width': W, 'height': H}, color_scheme=tema, reduced_motion=red, device_scale_factor=3); errs = []
                 pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 pg.goto(url); pg.wait_for_timeout(2500)
                 noche = tema == 'dark'; caso = f'{W}x{H} {"noche" if noche else "dia"} {"quieto" if red == "reduce" else "mueve"}'; mal = []; info = {}
@@ -80,6 +86,14 @@ with sync_playwright() as p:
                     if a['hueco'] and not C.get('hueco'): mal.append('hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae')
                     largo = (a['carro'][2] - a['carro'][0]) / ew; info['largo_escena'] = round(largo, 3)
                     if not .27 <= largo <= .33: mal.append(f'el carro mide {largo:.0%} del ancho de la escena (pide de 27 % a 33 %)')
+                    L0 = a['labioR']
+                    if L0 and min(W, L0[2]) - max(0, L0[0]) >= 1 and min(H, L0[3] + 2) - max(0, L0[1] - 2) >= 1:   # si el labio queda fuera, lo atrapa «cubre la zona»
+                        clip = {'x': max(0, L0[0]), 'y': max(0, L0[1] - 2), 'width': min(W, L0[2]) - max(0, L0[0]), 'height': min(H, L0[3] + 2) - max(0, L0[1] - 2)}
+                        cap = lambda: np.asarray(Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert('RGB')).astype(int)
+                        con = cap(); pg.evaluate("document.querySelector('#view .onb-barrio .bz-labio').style.visibility='hidden'"); sin = cap()
+                        pg.evaluate("document.querySelector('#view .onb-barrio .bz-labio').style.visibility=''")
+                        d = np.abs(con - sin).max(2); info['labio_quieto'] = {'media': round(float(d.mean()), 2), 'fila_peor': round(float(d.mean(1).max()), 2)}
+                        if d.mean() > 1 or d.mean(1).max() > 3: mal.append(f'quieto, el labio se nota sobre el fondo (promedio {d.mean():.2f}, peor fila {d.mean(1).max():.2f}; tope 1 y 3)')
                     if a['carro'][2] > 0: mal.append(f'antes de pasar, el carro ya se ve (borde derecho {a["carro"][2]:.0f})')
                     fin = en(pg, C['pasada_s'] + .05)
                     if fin['carro'][0] < W: mal.append(f'al terminar, el carro sigue en la pantalla (borde izquierdo {fin["carro"][0]:.0f})')
