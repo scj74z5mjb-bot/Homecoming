@@ -2740,6 +2740,7 @@ Lo más riesgoso («Ya pagué» y ¿Y si…?) va al final, para que la revisión
   - Tiene que ser igual: la fila 1 = el total de «Tu mes» = el número grande de arriba = la cajita «Hasta tu día de pago» de Hoy; la fila 3 = la cajita.
   - No es igual, a propósito: `{n}` es el largo del período, no los días que faltan de la cajita de al lado; solo coinciden el día de pago (C1, O10 A).
   - Sin cajita no hay hoja.
+  - **Alineación (N4 de la revisión de la matemática del 20 oct):** los tres montos de la hoja van en la misma columna, con su raya del mismo ancho; el dibujo de la esquina no acorta la primera fila. Es un arreglo de alineación: no cambia textos, colores ni números (prueba `t66-diacol`, 320 a 440 px, día y noche, es y en, con las dos letras).
 - **d. Lo que se borra:** `weekAmount()`, `mn_week` (es y en). `ct_mn1_b` y `ct_mn1n_b` cambian de texto (misma clave).
 
 ### 6o.2 · La hoja «Lo que te llega al mes» (N4; C8, C9, C11–C15, C32, C33)
