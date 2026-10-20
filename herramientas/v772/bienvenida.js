@@ -15,8 +15,9 @@ function bzPon(v,html,viejo){const s0=viejo&&viejo.parentNode;
    (ancho = alto × 1400/1045 = alto × 1,3397): mide lo que la escena o, si la escena es más baja que el ancho de la pantalla × 1045/1400, ese alto (para cubrir la pantalla de lado a lado), pegada abajo (se recorta el cielo). */
 const BZU={c:0.0829,t:0.3607,a:2}; /* v7.72: umbrales del cielo (yigüirros del cable) y del techo, de piezas-app.json, con 1 % de margen; a: bz-arriba puesto o no (2: también cuando así sale el yigüirro del techo en vez del del antepecho) */
 let bzOyen=false;
+function bzArriba(s){let y=s.getBoundingClientRect().top+(window.scrollY||0);for(let e=s;e&&e!==document.body;e=e.parentElement){const tr=getComputedStyle(e).transform;if(tr&&tr!=='none')y-=new DOMMatrixReadOnly(tr).m42;}return y;} /* v7.72 · dónde empieza la escena sin contar la entrada (softIn, translateY) */
 function bzMide(){const s=document.querySelector('#view .onb-barrio');if(!s)return;const c=s.querySelector('.bz-calle'),tx=s.querySelector('.bz-texto');if(!c||!tx)return;
-  const vv=window.visualViewport,H=vv?vv.height:innerHeight,arriba=s.getBoundingClientRect().top+(window.scrollY||0),disp=Math.max(0,H-arriba),cs=getComputedStyle(c),
+  const vv=window.visualViewport,H=vv?vv.height:innerHeight,arriba=bzArriba(s),disp=Math.max(0,H-arriba),cs=getComputedStyle(c),
     texto=tx.getBoundingClientRect().height+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),vis=s.clientWidth||innerWidth,E=Math.round(Math.min(480,Math.max(180,disp-texto))),C=Math.max(E,vis*1045/1400);
   s.style.flex='none';s.style.setProperty('--bz-disp',disp+'px'); /* flex:none: que <main> (alto mínimo de la pantalla) no la estire más allá de lo visible */s.style.setProperty('--bz-alto',E+'px');s.style.setProperty('--bz-cam',C+'px');s.style.setProperty('--bz-ancho',(C*1400/1045)+'px');s.style.setProperty('--bz-vis',vis+'px');
   s.classList.toggle('bz-apretado',disp-E<texto-.5);

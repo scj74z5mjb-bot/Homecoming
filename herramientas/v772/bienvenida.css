@@ -104,6 +104,7 @@ body.compacta.onb-barrio main{padding:0} /* v7.72 · la app (v7.63, P15) le pone
 /* si ni con la escena de 180 px cabe el texto: la calle hace scroll por dentro y «Empezar» queda a la vista, pegado abajo de la caja, hasta que llega a su sitio */
 .bz-apretado .bz-calle{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .bz-apretado .bz-texto [data-action=onb-next]{position:sticky;bottom:12px;z-index:1;box-shadow:0 0 0 12px var(--calle)}
+.bz-apretado .bz-texto [data-action=onb-next]~*{position:relative;z-index:2} /* v7.72 · lo que va después de «Empezar» queda encima de su halo: el halo sigue tapando el texto que pasa por detrás cuando va pegado abajo */
 /* arreglo del 14 oct (tarde, pedido del coordinador): «Ver con datos de ejemplo» casi no se ve como botón sobre la calle (su relleno contra la calle: 1,08 de día, 1,04 de noche); subrayado, como el enlace de la maqueta del barrio. La letra ya pasaba (5,78 / 6,16) */
 .onb.onb-barrio [data-action=onb-demo]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){.bz-camara,.bz-perro,.bz-cuadro,.bz-funde .bz-cuadro,.bz-texto>*{animation:none!important}.bz-camara{transform:translateX(calc((var(--bz-vis) - var(--bz-ancho))/2))}.bz-estrellas.bz-a{opacity:.7}.bz-estrellas.bz-b{opacity:.4}}

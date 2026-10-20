@@ -15,6 +15,10 @@ assert not any('bz-brillo' in l or 'bz-ventanas' in l or 'bzCalor' in l or 'bzDe
 m = 'body.onb-barrio main{padding:0;background:var(--calle);display:flex;flex-direction:column}'
 assert keep.count(m) == 1
 keep.insert(keep.index(m) + 1, 'body.compacta.onb-barrio main{padding:0} /* v7.72 · la app (v7.63, P15) le pone padding-top:14px a main con body.compacta, con la misma fuerza y más abajo: sin esto queda una franja entre la cabecera y la escena */')
+# arreglo propio de la app (revisión visual, 20 oct): con bz-apretado, el halo de «Empezar» (box-shadow de 12 px del color de la calle) pintaba la orilla de arriba de «Ver con datos de ejemplo», que está a 8 px
+h = '.bz-apretado .bz-texto [data-action=onb-next]{position:sticky;bottom:12px;z-index:1;box-shadow:0 0 0 12px var(--calle)}'
+assert keep.count(h) == 1
+keep.insert(keep.index(h) + 1, '.bz-apretado .bz-texto [data-action=onb-next]~*{position:relative;z-index:2} /* v7.72 · lo que va después de «Empezar» queda encima de su halo: el halo sigue tapando el texto que pasa por detrás cuando va pegado abajo */')
 cab = ('/* v7.72 · BIENVENIDA VIVA (inicio) · la calle de la Q con cielo (Diseño, docs/investigacion/2026-10-17/bienvenida-app/PARA-APP.md; Q con cielo da45823b, ARRIBA=techo). Wilmer, tanda única (17 oct): 1A la beta abre con la calle,\n'
        '   2A luces del dibujo que se encienden, 3A porche sin mecedora, 4A, 5A el zaguate que respira, 6B nubes y pájaros, 7A; «Cielo si cabe»; VIVA-17 (17 al 20 oct): cámara quieta, nubes, colita, carro que cae en el hueco, pájaro una vez por minuto.\n'
        '   Color nuevo: solo --calle (el de la calle del arte). El arte es de Weave (regla 8): el código lo coloca y lo anima, no pinta nada. Solo se animan transform y opacity. Spec 6n. */')
@@ -27,6 +31,15 @@ esc = r[r.index(a) + len(a):r.index(b)]
 assert '${' not in esc and '`' not in esc
 js = src[140:173]  # comentario, bzYa … bzArranca (líneas 141-173)
 assert js[0].startswith('/* Q · BARRIO (13b)') and js[-1].startswith('  Promise.all'), (js[0][:30], js[-1][:30])
+# arreglo propio de la app (revisión visual, 20 oct): en la app la sección entra con softIn (translateY(8px)) y bzMide medía en ese primer cuadro: la escena salía 8 px más corta
+# la primera vez y 8 px más alta al volver con «Atrás». bzArriba mide dónde empieza la sección sin contar los transform (de la sección y de #view.view-in).
+viejo = 'arriba=s.getBoundingClientRect().top+(window.scrollY||0)'
+m = [k for k, l in enumerate(js) if viejo in l]
+assert len(m) == 1 and js[m[0]].count(viejo) == 1
+js[m[0]] = js[m[0]].replace(viejo, 'arriba=bzArriba(s)', 1)
+f = [k for k, l in enumerate(js) if l.startswith('function bzMide(){')]
+assert len(f) == 1
+js.insert(f[0], "function bzArriba(s){let y=s.getBoundingClientRect().top+(window.scrollY||0);for(let e=s;e&&e!==document.body;e=e.parentElement){const tr=getComputedStyle(e).transform;if(tr&&tr!=='none')y-=new DOMMatrixReadOnly(tr).m42;}return y;} /* v7.72 · dónde empieza la escena sin contar la entrada (softIn, translateY) */")
 jcab = ('/* v7.72 · BIENVENIDA VIVA (inicio) · las funciones de la calle, de la Q con cielo (da45823b). bzEscena: las capas (arte de Weave en app/stk/barrio-*, colocado en % de la escena: piezas-app.json de Diseño).\n'
         '   Spec 6n. Lo de abajo es la Q tal cual: */')
 open(out + '/bienvenida.js', 'w', encoding='utf-8').write(jcab + '\nfunction bzEscena(){return `' + esc + '`;}\n' + '\n'.join(js) + '\n/* v7.72 · BIENVENIDA VIVA (fin) */\n')
