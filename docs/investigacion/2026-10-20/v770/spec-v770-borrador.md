@@ -1,6 +1,6 @@
-# v7.70 «PRO» · Borrador del bloque de spec (versión 2, 20 oct)
+# v7.70 «PRO» · Borrador del bloque de spec (versión 3, 20 oct)
 
-**Versión 2 (20 oct):** arreglos de una revisión independiente de la versión 1 (commit cd5b233). Cambió: las frases de la quincena con la quincena de hoy en negativo vuelven a la tanda (P3, con foto); la regla de 24 horas vale solo para una tarjeta sin respuesta, así que lo que la versión 1 marcaba «[24 h]» va a una tarjeta única de 20 renglones (sección 4, T1–T20) o se marca «sin fuente»; «Pegar» sin permiso (H2) es pregunta con foto (P5); la frase de la hoja del gasto que miente con un grupo marcado es pregunta (P4); P2 suma la opción D; P1 baja a 26 textos (dos claves ya existen) y pide más fotos; K16 nuevo (la v7.65 en «Tu mes»); M17, M29 y M30 corregidas; C1, citas y la línea 4 al día. Detalle al final, en «Cambios de la versión 2».
+**Versión 3 (20 oct):** arreglos de una segunda revisión independiente de la versión 2 (commit a68ecdb). Cambió: P3 lleva un renglón aparte para «Esta quincena no alcanza por…» y su A ahora es la letra de 12 A (sin nada anotado, la frase del plan), con una foto nueva del caso 2 con un gasto chico; M29 dice que el caso necesita la Tarjeta activa y T10 avisa lo que eso hace; la lista de pro-reglas l. 346–349 pasa a la tarjeta (T21–T23, 23 renglones); marcas «sin fuente» que faltaban; T2, T6, T8, T20, P4, P5 y M17 corregidas; `m29.py` toma la app de `APP_HTML` y comprueba que la mutación falla. Detalle al final, en «Cambios de la versión 3». La versión 2 está en «Cambios de la versión 2».
 
 **Qué es:** el texto para el spec de la v7.70. No toca la app, las pruebas ni el spec. Regla 1: entra al spec solo con el sí de Wilmer.
 **Base de código leída:** worktree `proto/v764` @ `f4a47a6`, caché `homecoming-v7.64` (`app/sw.js:2`). Toda cita `index.html:N` es de esa copia, sin la línea `const WEBP=` (que es la 665 y no se leyó). **La v7.65 ya tiene código** en la rama `proto/v765` (local; la construye otro agente, solo la leí; último commit leído `2e5def0`), con su borrador `docs/investigacion/2026-10-19/v765/spec-v765-borrador.md`. **La v7.66 no tiene rama todavía**; su borrador es `docs/investigacion/2026-10-19/v766/convenciones-v766-borrador.md`. Cuando entren, las líneas se corren.
@@ -13,7 +13,7 @@
 - **[la vio, no la dijo]**: estaba en una página, foto u opción que Wilmer vio y eligió, pero no son palabras suyas.
 - **[pregunta a Wilmer] Pn**: va en la tanda única de la sección 4, con foto.
 - **[tarjeta Tn]**: va en la tarjeta única «Esto va con mi recomendada si no decís nada en 24 h» (sección 4b), en el renglón Tn. **La regla de las 24 horas vale solo para una tarjeta que pasó 24 horas sin respuesta** (Wilmer, 14 oct: «La regla de las 24 horas: sí», `docs/tablero/llegar-al-30.md` l. 13 de `origin/claude/tablero`; la regla, l. 50: «si una tarjeta pasa 24 horas sin respuesta, va la recomendada y se te avisa»). Nada de este borrador está decidido por esa regla todavía: primero hay que mandarle la tarjeta.
-- **[dicha sin pregunta]**: pro-reglas l. 346–349 la dejó como «si no dice nada, van como están» (el lunes de R8, qué pinta cada barra de R9 y quitar sin Deshacer de R11). No va en la tarjeta. No sé si Wilmer vio esa lista (ver sección 7).
+- **[dicha sin pregunta]**: ya no se usa. pro-reglas l. 346–349 dejó tres cosas como «si no dice nada, van como están» (el lunes de R8, qué pinta cada barra de R9 y quitar sin Deshacer de R11). No hay prueba de que esa lista le llegara a Wilmer en una tarjeta: desde la versión 3 van a la tarjeta, como T21, T22 y T23.
 - **sin fuente**: lo propongo yo. No sale de ninguna regla de pro-reglas, página, foto ni palabra de Wilmer. Va a la tarjeta dicho así, o como pregunta con foto si es una pantalla nueva (regla 1).
 - **inferido**: lo deduzco de leer código o documentos. No lo corrí ni lo dijo nadie.
 
@@ -39,13 +39,13 @@
 | E12 | «Lo que te queda», el total de «Tu mes» y Hoy no cambian al anotar | **[aprobado]** PRO-2 A (15 oct, 06:57Z, «Como la Q»). La pregunta decía: «Hoy siguen siendo lo del mes» |
 | E13 | Con el PRO, la cajita de la izquierda de Tu plata dice «Por semana · unos {semana} · con lo anotado», en lugar de «Por día». Divide entre los días que faltan, con tope de 7 días | **[aprobado]** la forma: S2, 10 oct: «S2a · 2 con lo gastado» (libro fila S2); la cajita en lugar de «Por día»: PRO-2 A |
 | E14 | Lo del PRO va dentro de «Tu mes»: las barras, la línea «Esta semana anotaste…» y las dos cajitas de la quincena. «¿Sabías que…?» no está en Tu plata | **[aprobado]** PF4 B (12 oct, 11:27 p. m.), PF2b A (11:29 p. m.), Q2 A (13 oct, 10:43 a. m.), Q1 A (13 oct, 10:42 a. m.). El consejo ya salió de Tu plata en la v7.64 (6m.1 j, spec l. 2256) |
-| E15 | Las barras de «Tu mes»: 12 px, con los colores del carrusel de Deudas (`--ring-N`). Van en lo básico, las deudas, el ahorro y el total; los gastos del año, sin barra | **[aprobado]** L32 10b (9 oct): «El mes con una barra por grupo pero tal vez con menos px para las barras y que los colores matcheen los colores que tienen en el carrusel no?» (`LENGUAJE.md` l. 97, `docs/investigacion/2026-10-05/finerd/maquetas/` de `origin/claude/investigacion-finerd`). Los 12 px: respuesta a la duda de 10b del 9 oct, anotada en `LENGUAJE.md` l. 102 sin comillas (barras de 12 px para empezar, con los colores del carrusel): **[la vio, no la dijo]**. Gastos del año sin barra: **[dicha sin pregunta]** (R9, pro-reglas l. 180 y l. 348) |
+| E15 | Las barras de «Tu mes»: 12 px, con los colores del carrusel de Deudas (`--ring-N`). Van en lo básico, las deudas, el ahorro y el total; los gastos del año, sin barra | **[aprobado]** L32 10b (9 oct): «El mes con una barra por grupo pero tal vez con menos px para las barras y que los colores matcheen los colores que tienen en el carrusel no?» (`LENGUAJE.md` l. 97, `docs/investigacion/2026-10-05/finerd/maquetas/` de `origin/claude/investigacion-finerd`). Los 12 px: respuesta a la duda de 10b del 9 oct, anotada en `LENGUAJE.md` l. 102 sin comillas (barras de 12 px para empezar, con los colores del carrusel): **[la vio, no la dijo]**. Gastos del año sin barra (R9, pro-reglas l. 180 y l. 348): **[tarjeta T22]** |
 | E16 | Por quincena: dos cajitas «Del 1 al 15» y «Del 16 al fin de mes», sin rojo; las dos abren la misma hoja (Entra, Sale, Queda) | **[aprobado]** PF3 A (12 oct, 11:28 p. m.), Q2 A, L32 9b («quincena en el PRO, sin rojo») |
 | E17 | Esas dos cajitas, dentro de la tarjeta, van en color papel con borde `--hair` | **[aprobado]** 8e 10 A (17 oct, 16:46:52Z, tanda única: «10A»; spec l. 1393 y 6m.2 l. 2222). De noche, en las fotos de P1 |
 | E18 | La cajita de la quincena de hoy resta lo anotado desde el 1 o desde el 16 (R10b): Gh = Qh + máx(0, Bh − eh) y qh' = qh − Gh | **[aprobado]** PRO-6 B (15 oct, 07:01Z) y la cuenta: «Aprobar» (15 oct, 07:26Z, tarjeta del hilo de App; spec l. 2174) |
-| E19 | «Pasá {x} de la otra quincena.»: hasta el 15, con q1' y q2, y solo si q1' alcanza; desde el 16, con el plan | **[aprobado]** 8e 12 A (17 oct, 16:46:52Z: «12A»; spec l. 1387). Lo que 12 A no dice: qué sale cuando lo que queda en la quincena de hoy es negativo. **[pregunta a Wilmer] P3** |
+| E19 | «Pasá {x} de la otra quincena.»: con gastos anotados en la quincena de hoy, hasta el 15, con q1' y q2, y solo si q1' alcanza; desde el 16, con el plan | **[aprobado]** 8e 12 A (17 oct, 16:46:52Z: «12A»; spec l. 1387). La pregunta era «Cuando ya anotaste gastos en la quincena de hoy, ¿cuándo sale «Pasá…»?» (`/mnt/project-files/app/tanda/preguntas.md` l. 37). Sin gastos manda la regla del plan (R10; pro-reglas l. 463–466). Lo que 12 A no dice: qué sale cuando la quincena de hoy queda en negativo. **[pregunta a Wilmer] P3** |
 | E20 | La hoja de la quincena dice desde cuándo cuenta: fila «Lo gastado» con «desde el 1» o «desde el 16». Sin cuenta nueva | **[aprobado]** 8e 13 A (17 oct: «13A»; spec l. 1388), con sus textos en español y en inglés |
-| E21 | «Esta quincena no alcanza por {amount}.» cuando lo anotado vuelve negativa una quincena que en el plan no lo era | **[pregunta a Wilmer] P3.** No la decide 12 A ni 13 A (spec l. 1387–1388). pro-reglas la deja como «lectura de quien construye» (l. 214–219) y pide el sí de Wilmer «punto por punto» para R10b (l. 351 y l. 598). La fila v7.70 del spec todavía la pide (l. 2174). Wilmer la vio escrita en la pregunta N2 de la tanda única: «Sale «Esta quincena no alcanza por ₡20,000.» en las dos opciones» (`/mnt/project-files/app/tanda/preguntas.md` l. 56), pero contestó sobre «Pasá…» |
+| E21 | «Esta quincena no alcanza por {amount}.» cuando lo anotado vuelve negativa una quincena que en el plan no lo era | **[pregunta a Wilmer] P3**, en un renglón aparte. **[la vio, no la dijo]**: la vio escrita en la pregunta N2 de la tanda única: «Sale «Esta quincena no alcanza por ₡20,000.» en las dos opciones» (`/mnt/project-files/app/tanda/preguntas.md` l. 56), pero contestó sobre «Pasá…». No la decide 12 A ni 13 A (spec l. 1387–1388). pro-reglas la deja como «lectura de quien construye» (l. 214–219) y pide el sí de Wilmer «punto por punto» para R10b (l. 351 y l. 598). La fila v7.70 del spec todavía la pide (l. 2174) |
 | E22 | La quincena se pide en la hoja del ingreso, al «Cambiar», solo con el PRO: «¿Cada cuánto te pagan?» y «Lo que te llega del 1 al 15» | **[la vio, no la dijo]** así está en la Q (`ed_q.py`, bloque 8). La hoja del ingreso nueva (H1 A) es de la v7.66. Textos en 4b |
 | E23 | Hoy no cambia con el PRO | **[aprobado]** PRO-2 A |
 | E24 | La puerta de «Lo básico» (11b) abre la hoja del PRO | **[aprobado]** L32 11b (9 oct, «11b puerta en contexto»). La tarjeta PF1 decía que sigue: «la puerta de «Lo básico» (11b, la que elegiste el 9 oct) sigue y abre esta misma hoja» **[la vio, no la dijo]**. Su texto: **[tarjeta T18]** |
@@ -61,9 +61,9 @@
 | Leer avisos en dólares, euros o libras | **[aprobado]** los dólares salieron (T059). Cómo se porta el PRO con la app en otra moneda: **[tarjeta T4]** |
 | `S.pro` en el respaldo cifrado | **[aprobado]** el respaldo está apagado en la beta (T056). `S.pro` no está en `SH_KEYS` (`index.html:3175`) |
 | Cobrar | **[aprobado]** CLAUDE.md |
-| Deshacer al quitar un gasto | **[dicha sin pregunta]** (R11, pro-reglas l. 349). Quitar pregunta antes: **[tarjeta T11]** |
+| Deshacer al quitar un gasto | **[tarjeta T23]** (R11, pro-reglas l. 349). Quitar pregunta antes: **[tarjeta T11]** |
 | Cambiar el monto o la fecha de un gasto | **[tarjeta T11]**: se quita y se pega otra vez |
-| Los gastos en el CSV | **[tarjeta T19]** (H7): el CSV queda como hoy (`csv()`, `index.html:2153`) |
+| Los gastos en el CSV | **sin fuente** · **[tarjeta T19]** (H7): el CSV queda como hoy (`csv()`, `index.html:2153`) |
 | Un «Ejemplo del PRO» en los datos de ejemplo | **[tarjeta T15]** (H6): el panel de la Q lo tenía, la app no |
 
 ### 1c. Las 19 reglas, una por una
@@ -78,11 +78,11 @@
 | R5 · lo gastado | Entera (su período sale de R4) | **[aprobado]** PRO-3 A |
 | R6 · «Lo que te queda» no cambia | Entera | **[aprobado]** PRO-2 A |
 | R7 · «Por semana, con lo anotado» | La forma (S2), G (PRO-3 A) y la cajita (PRO-2 A): aprobadas. Paso 6 (₡0), con el ejemplo corregido (K4) y su choque con la C5 de la v7.66 | aprobada en parte · paso 6 **[tarjeta T6]** |
-| R8 · «Esta semana anotaste» | La línea (PF2b A, PF4 B): aprobada. La semana empieza el lunes: **[la vio, no la dijo]** (contexto de la tarjeta PF2b: «Lo decidió quien armó la maqueta: «esta semana» va del lunes a hoy») | aprobada en parte · lunes **[dicha sin pregunta]** |
-| R9 · las barras | El lugar y la forma (L32 10b, PF4 B): aprobados. Qué pinta cada barra: **[la vio, no la dijo]** (capturas de la P y la Q) y **[dicha sin pregunta]**. La corrección con `part` (pagos a medias) | aprobada en parte · `part` **[tarjeta T7]** |
+| R8 · «Esta semana anotaste» | La línea (PF2b A, PF4 B): aprobada. La semana empieza el lunes: **[la vio, no la dijo]** (contexto de la tarjeta PF2b: «Lo decidió quien armó la maqueta: «esta semana» va del lunes a hoy») | aprobada en parte · lunes **[tarjeta T21]** |
+| R9 · las barras | El lugar y la forma (L32 10b, PF4 B): aprobados. Qué pinta cada barra: **[la vio, no la dijo]** (capturas de la P y la Q). La corrección con `part` (pagos a medias) | aprobada en parte · qué pinta cada barra **[tarjeta T22]** · `part` **[tarjeta T7]** |
 | R10 · la quincena del plan | La forma (PF3 A, Q2 A, 9b): aprobada. Las cuentas: **[la vio, no la dijo]** (la tarjeta PF3 traía montos de la P; la pregunta N2 escribía «La cuenta» paso por paso). La parte del plan en vez de `x.amount`: corrección | aprobada en parte · cuentas **[tarjeta T9 y T10]** |
 | R10b · la quincena de hoy | La cuenta (07:26Z), «Pasá…» hasta el 15 con q1' y q2 (12 A) y la hoja (13 A): aprobadas. Qué sale con la quincena de hoy en negativo («no alcanza» y «Pasá…» en ese caso) | aprobada en parte · lo demás **[pregunta a Wilmer] P3** |
-| R11 · quitar o cambiar | Sin Deshacer: **[dicha sin pregunta]**. Lo demás (pregunta antes, cambiar el grupo, no cambiar monto ni fecha) | **[tarjeta T11]** |
+| R11 · quitar o cambiar | Sin Deshacer. Lo demás (pregunta antes, cambiar el grupo, no cambiar monto ni fecha) | sin Deshacer **[tarjeta T23]** · lo demás **[tarjeta T11]** |
 | R12 · cambio de día de pago | Entera | **[tarjeta T12]** |
 | R13 · sin salario, sin lo básico, sin gastos | Entera | **[tarjeta T13]** |
 | R14 · PRO apagado, ejemplos, borrar todo, archivos | Con dos cambios (H1, **sin fuente**, y H4) | **[tarjeta T14, T15 y T16]** |
@@ -90,7 +90,7 @@
 | R16 · montos que no valen | Entera | **[tarjeta T5]** |
 | R17 · Hoy | Entera | **[aprobado]** PRO-2 A |
 
-**Cuenta:** 19 reglas. 4 aprobadas enteras (R3, R5, R6, R17). 8 aprobadas en parte (R1, R2, R2b, R7, R8, R9, R10, R10b); lo que les falta va a la tarjeta, a P3 o a P4, o es **[dicha sin pregunta]**. R11: «sin Deshacer» es **[dicha sin pregunta]** y lo demás va a la tarjeta. 6 enteras en la tarjeta (R4, R12–R16). Ninguna regla está decidida por la regla de 24 horas: la tarjeta todavía no se mandó.
+**Cuenta:** 19 reglas. 4 aprobadas enteras (R3, R5, R6, R17). 8 aprobadas en parte (R1, R2, R2b, R7, R8, R9, R10, R10b); lo que les falta va a la tarjeta, a P3 o a P4. 7 enteras en la tarjeta (R4, R11, R12–R16; R11 en dos renglones, T11 y T23). Ninguna regla está decidida por la regla de 24 horas: la tarjeta todavía no se mandó.
 
 ### 1d. Huecos: lo que las reglas no dicen y la app necesita
 
@@ -100,15 +100,15 @@ No son reglas nuevas de la cuenta. Son decisiones de construcción que faltan. C
 |---|---|---|---|
 | H1 | Dónde se guarda si el PRO está prendido. En la Q es una clase en `<body>` (`ed_p.py:83`, `ed_pf.py:126`), no un dato | `S.pro.on === true`. «Borrar todo» lo apaga (`S = sample()`, `index.html:3404`). Cargar datos de ejemplo borra los gastos y la quincena, pero deja `on` como estaba (cambia R14, que decía «borran `S.pro`») | **sin fuente** · **[tarjeta T15]** |
 | H2 | Cómo se pega de verdad. La Q pega un aviso inventado (`ed_pf.py`, `PFX`). La app nunca lee lo copiado: solo escribe (`index.html:3414`) | «Pegar lo del banco» lee lo copiado (`navigator.clipboard.readText`). Si el teléfono no deja o no hay nada: es una pantalla nueva | **sin fuente** · **[pregunta a Wilmer] P5**, **no comprobado en iPhone** |
-| H3 | La fecha y lo que pasa después de anotar a mano | La fecha es hoy, como PRO-5 A. Al tocar «Anotar», la hoja se cierra y sale «Anotado: {amount}» (`pp_added`, aprobado) | **[tarjeta T17]** |
+| H3 | La fecha y lo que pasa después de anotar a mano | La fecha es hoy, como PRO-5 A. Al tocar «Anotar», la hoja se cierra y sale «Anotado: {amount}» (`pp_added`, aprobado) | **sin fuente** (la fecha de hoy al anotar a mano y que la hoja se cierre; PRO-5 A habla de pegar) · **[tarjeta T17]** |
 | H4 | Un gasto roto en un archivo. `okFile` hoy rechaza el archivo entero cuando algo no vale (`index.html:3214`), y `S.pro` entra sin revisar (`Object.assign(sample(), d)`, `:2154`; inferido) | Se limpia como `cleanNudge` (`:1565`): el gasto roto se descarta y el archivo entra. Es lo que pide R14 | **[tarjeta T16]** |
-| H5 | El texto de la puerta 11b. La Q usa `pp_door` («Anotar lo que gastás», `ed_p.py:182`), que no está aprobado ni en la tarjeta 4b | Usar `pf_row` («Anotá lo que gastás»), aprobado en PF-TXT A. Sin texto nuevo | **[tarjeta T18]** |
+| H5 | El texto de la puerta 11b. La Q usa `pp_door` («Anotar lo que gastás», `ed_p.py:182`), que no está aprobado ni en la tarjeta 4b | Usar `pf_row` («Anotá lo que gastás»), aprobado en PF-TXT A. Sin texto nuevo | **sin fuente** · **[tarjeta T18]** |
 | H6 | Si los datos de ejemplo traen gastos | No traen. Cargar un ejemplo deja la lista vacía (R14) | **[tarjeta T15]** |
-| H7 | Si el CSV lleva los gastos | No. Queda como hoy | **[tarjeta T19]** |
+| H7 | Si el CSV lleva los gastos | No. Queda como hoy | **sin fuente** · **[tarjeta T19]** |
 | H8 | Cargar un ejemplo encima de otro ejemplo no pregunta si anotaste gastos: `dataSig` no mira `S.pro` (`:1560`, `:3381`) | Que también pregunte si hay gastos anotados, como ya pregunta por otros datos (v7.28). Sin meter `S.pro` en `dataSig`: si no, el borrador de Armá tu plan se pierde al anotar un gasto (`wizPause`, `:2609–2610`) | **[tarjeta T15]** |
-| H9 | «Pasá…» en la hoja de la quincena. En la Q cada bloque de la hoja calcula su «Pasá…» con el plan (`ed_pf.py`, `shPfQuin`) | La hoja usa la misma regla que debajo de las cajitas (12 A y lo que salga de P3). Si no, la hoja y las cajitas se contradicen (regla 10) | **[tarjeta T20]** |
-| H10 | Sin lo básico, ¿se puede pegar? | No. R13 dice que del PRO solo queda la fila. Sin botón de pegar ni «Anotar a mano»: así no hay gastos que no se ven en ningún lado | **[tarjeta T13]** |
-| H11 | El campo de monto de «Anotar a mano» | El mismo campo de monto de toda la app (`field` con `data-amt`, `:2451`), con comas al escribir (6l M, v7.60) | **[tarjeta T17]** · inferido |
+| H9 | «Pasá…» en la hoja de la quincena. En la Q cada bloque de la hoja calcula su «Pasá…» con el plan (`ed_pf.py`, `shPfQuin`) | La hoja usa la misma regla que debajo de las cajitas (12 A y lo que salga de P3). Si no, la hoja y las cajitas se contradicen (regla 10) | **sin fuente** · **[tarjeta T20]** |
+| H10 | Sin lo básico o sin salario, ¿se puede pegar? | No. R13 dice que del PRO solo queda la fila. Sin botón de pegar ni «Anotar a mano»: así no hay gastos que no se ven en ningún lado. Sin salario, lo mismo | **sin fuente** (R13 dice que sin lo básico solo queda la fila, no que no se pueda pegar; y sin salario solo dice que no hay quincena ni cajita) · **[tarjeta T13]** |
+| H11 | El campo de monto de «Anotar a mano» | El mismo campo de monto de toda la app (`field` con `data-amt`, `:2451`), con comas al escribir (6l M, v7.60) | **sin fuente** · **[tarjeta T17]** · inferido |
 
 ---
 
@@ -163,7 +163,7 @@ Notación de pro-reglas §3 (l. 64–70): `inc`, `ess`, `debt`, `fund` y `yr` so
 - **Redondeo:** las mitades hacia abajo en la primera; el resto en la segunda. Todo entero.
 - **Invariante:** `q1 + q2 = free`.
 - **Igual a:** cada cajita = el «Queda» de su bloque en la hoja (cuando no es la de hoy).
-- **Casos raros:** `a ≥ inc` desde un archivo: `a2 = 0`. Lo básico impar: ₡400,001 da `e1` = ₡200,000 y `e2` = ₡200,001. `q2 < 0` es común aunque el mes alcance, porque el ahorro va entero en la segunda. Pagar no mueve `dA` (la parte del plan); **la app no expone esa parte** (conflicto K5). El `mín(debt, …)` sí hace falta: una deuda quitada después de pagarle ₡300,000 el 5, con pago al mes de ₡50,000, deja una fila de ₡300,000 que vence el 5 (corrido en Chromium sobre la v7.64, `m29.py`; ver M29).
+- **Casos raros:** `a ≥ inc` desde un archivo: `a2 = 0`. Lo básico impar: ₡400,001 da `e1` = ₡200,000 y `e2` = ₡200,001. `q2 < 0` es común aunque el mes alcance, porque el ahorro va entero en la segunda. Pagar no mueve `dA` (la parte del plan); **la app no expone esa parte** (conflicto K5). El `mín(debt, …)` sí hace falta: con la Tarjeta activa (₡1,000,000, mínimo ₡20,000, vence el 20) y pago al mes de ₡50,000, una deuda quitada después de pagarle ₡300,000 el 5 deja una fila de ₡300,000 que vence el 5, y `debt` = ₡50,000 (corrido en Chromium sobre la v7.64, `m29.py`; ver M29). Sin la Tarjeta no hay deudas con saldo, `debt` pasa a ser lo pagado (₡300,000) y el `mín` no muerde. Con el `mín`, los ₡50,000 caen enteros en la primera quincena y la Tarjeta, que vence el 20, no pesa en la segunda: eso no cumple la A de T10 (dicho en T10).
 
 ### N7 · La cajita de la quincena de hoy (R10b)
 - **Fórmula:** `h = 1` si el día de hoy es 15 o menos; si no, `h = 2`. `I` = el 1 o el 16 del mes de hoy. `Bh`, `Qh` = Σ de los gastos con `I ≤ d ≤ hoy` y `g = b` o `g = q`. `eh = e1` o `e2`. `Gh = Qh + máx(0, Bh − eh)`. `qh' = qh − Gh`. La otra cajita dice su `qk` del plan.
@@ -177,14 +177,15 @@ Notación de pro-reglas §3 (l. 64–70): `inc`, `ess`, `debt`, `fund` y `yr` so
 - **Igual a:** Entra − Sale − Lo gastado = Queda = la cajita.
 
 ### N9 · «Pasá {x} de la otra quincena.» (12 A y P3)
-- **Hasta el 15** (`h = 1`), lo aprobado (12 A): con `q1'` y `q2`. Si `q2 < 0` y `q1' ≥ −q2`, sale con `x = −q2`.
-- **Hasta el 15, con `q1' < 0`:** 12 A dice «sale solo si q1' alcanza». Leída al pie, no sale. La versión 1 de este borrador lo sacaba con `x = −q1'` si `q2 ≥ −q1'`: es una extensión. **[pregunta a Wilmer] P3.**
+- **Sin nada que reste en la quincena de hoy** (`Gh = 0`): la frase del plan, como R10, en las dos quincenas (pro-reglas l. 463–466). 12 A no habla de este caso: su pregunta era «Cuando ya anotaste gastos en la quincena de hoy…» (`preguntas.md` l. 37). Que el corte sea `Gh = 0` y no «ningún gasto con fecha en la quincena» es **sin fuente**: con `Gh = 0` la cajita dice lo mismo que el plan, así que la frase del plan no la contradice.
+- **Hasta el 15** (`h = 1`), con `Gh > 0`, lo aprobado (12 A): con `q1'` y `q2`. Si `q2 < 0` y `q1' ≥ −q2`, sale con `x = −q2`.
+- **Hasta el 15, con `Gh > 0` y `q1' < 0`:** 12 A dice «sale solo si q1' alcanza». Leída al pie, no sale (A de P3). La B de P3 lo saca con `x = −q1'` si `q2 ≥ −q1'`: es una extensión. **[pregunta a Wilmer] P3.**
 - **Desde el 16:** con `q1` y `q2` del plan, como R10.
 - **Igual a:** la frase debajo de las cajitas = la de la hoja (H9).
 - **Casos raros:** el ejemplo de N2 de la tanda: ₡1,000,000, ₡700,000 del 1 al 15, lo básico ₡400,000, ahorro ₡200,000 → `q1` ₡500,000, `q2` −₡100,000. El 10, sin gastos: «Pasá ₡100,000…». Con ₡450,000 de Gustitos: `q1'` ₡50,000, no sale. Con ₡520,000: `q1'` −₡20,000, no sale «Pasá…» con ninguna lectura (la segunda también es negativa) (calculado, `ej.py`). Desde el 16, «Pasá…» puede pedir plata que los gastos de la primera ya se comieron (dicho en N2; aceptado con 12 A).
 
 ### N10 · «Esta quincena no alcanza por {x}.» (P3)
-- **Fórmula propuesta** (pro-reglas l. 214–219, lectura de quien construye): sale si `qh ≥ 0` y `qh' < 0`, con `x = −qh'`. Va debajo de las cajitas, sin rojo. **[pregunta a Wilmer] P3.**
+- **Fórmula propuesta** (pro-reglas l. 214–219, lectura de quien construye): sale si `qh ≥ 0` y `qh' < 0`, con `x = −qh'`. Va debajo de las cajitas, sin rojo. Si sale o no: **[pregunta a Wilmer] P3**, renglón aparte. **[la vio, no la dijo]** (escrita en N2, `preguntas.md` l. 56).
 - **Casos raros:** si el plan ya era negativo (`qh < 0`), no sale: la cajita muestra el negativo. Con la lectura B de P3 puede salir junto con «Pasá…».
 
 ### N11 · «Anotado: {amount}» y «¿Quitar este gasto de {amount}?»
@@ -284,9 +285,9 @@ Notación de pro-reglas §3 (l. 64–70): `inc`, `ess`, `debt`, `fund` y `yr` so
 | `pf_noread` | hoja 6 | No encontramos el monto en lo que pegaste. | We couldn't find the amount in what you pasted. | nueva (R2) |
 | `pf_onlycrc` | hoja 6 | Con la app en otra moneda, por ahora no leemos avisos. | With the app in another currency, we can't read notices yet. | nueva (R2b) |
 | `pf_q_left_log` | N7 | queda, con lo anotado | left, with what you logged | nueva; la vio en n2-A y n3-A **[la vio, no la dijo]** |
-| `pf_q_short` | N10 | Esta quincena no alcanza por {amount}. | This paycheck is short by {amount}. | nueva; la vio escrita en la pregunta N2, no en foto; si entra, lo decide P3 |
+| `pf_q_short` | N10 | Esta quincena no alcanza por {amount}. | This paycheck is short by {amount}. | nueva; **[la vio, no la dijo]**: escrita en la pregunta N2 (`preguntas.md` l. 56), no en foto; si entra, lo decide el renglón 1 de P3 |
 
-Si P4 sale con su A o su C, se suma un texto (el de esa opción). Ningún texto se arma con pedazos (regla 7). `{amount}` y `{payday}` los llena la app.
+Si P4 sale con su A o su C, se suma un texto (el de esa opción). Si P5 sale A, se suma `pf_paste_hint` (**sin fuente**). Si el renglón 1 de P3 sale B, se quita `pf_q_short`. Ningún texto se arma con pedazos (regla 7). `{amount}` y `{payday}` los llena la app.
 
 ---
 
@@ -301,6 +302,7 @@ Cinco preguntas con foto (P1–P5) y una tarjeta aparte (4b), en el mismo envío
 - **A (recomendada) · Sí, todos.** *Por qué:* 20 vienen de las maquetas O y P y están en la Q; 6 son nuevos, de lo que ya elegiste (anotar a mano, la app en otra moneda y la cajita de la quincena de hoy). *Costo:* aprobás textos que nunca viste en la app: la mayoría solo los ves en estas fotos de maqueta. Si en el iPhone alguno no te gusta, se cambia en otra vuelta.
 - **B · Todos menos los que anoto en la nota.** *Costo:* cada uno que no apruebes se reescribe y vuelve con foto. El PRO espera esos textos: sin ellos no se construye la pantalla que los usa.
 - **Un detalle que se dice:** «Por quincena» va en inglés de dos formas: «By paycheck» arriba de las cajitas (ya aprobado) y «Twice a month» en la hoja del ingreso (aquí). «Twice a month» es lo que aprobaste el 12 oct para la quincena. Si querés uno solo, decilo en la nota.
+- **Un detalle de la cuenta:** el 26 incluye «Esta quincena no alcanza por…», que depende del renglón 1 de P3; si ahí decís B, son 25. P4 y P5 pueden sumar uno cada una.
 - **Fotos** (de día, en español y en inglés, salvo las de noche):
   1. Tu plata con el PRO entera: «Por semana · unos ₡430,000 · con lo anotado», las barras con «Gastaste», la línea de la semana y las dos cajitas.
   2. La hoja de «Por semana» con las cinco cajitas.
@@ -323,63 +325,79 @@ Cinco preguntas con foto (P1–P5) y una tarjeta aparte (4b), en el mismo envío
 - En las cuatro, el mismo campo se abre solo cuando no se lee un aviso o la app no está en colones (PRO-4 A).
 - **Fotos:** Tu plata con el PRO, a 390 y a 320 px, de día, una por opción: para A, bajada hasta el final; para B, hasta «Tu mes»; para C, la hoja «Esta semana» abierta; para D, sin bajar, con el botón de pegar y la fila debajo a la vista. Una quinta: la hoja «Anotar a mano» abierta (es la misma en las cuatro).
 
-### P3 · Si lo que anotaste te deja la quincena de hoy en negativo, ¿qué sale?
-**Lo que ya decidiste (12 A, 17 oct):** hasta el 15, «Pasá…» se calcula con lo que de verdad queda en la primera quincena y con la segunda del plan, y sale solo si la primera alcanza. Desde el 16, con el plan. La opción decía: «Nunca contradice la cajita de al lado». Falta lo que pasa cuando la cajita de hoy queda en negativo.
+### P3 · Cuando la quincena de hoy queda en negativo, ¿qué frases salen?
+**Lo que ya decidiste (12 A, 17 oct):** la pregunta era «Cuando ya anotaste gastos en la quincena de hoy, ¿cuándo sale «Pasá…»?» (`preguntas.md` l. 37). Elegiste: hasta el 15, «Pasá…» se calcula con lo que de verdad queda en la primera quincena y con la segunda del plan, y sale solo si la primera alcanza; desde el 16, con el plan. La opción decía: «Nunca contradice la cajita de al lado». Sin nada anotado manda la frase del plan (R10; pro-reglas l. 463–466). Falta lo que pasa cuando la cajita de hoy queda en negativo.
 
-**La frase de «no alcanza»:** «Esta quincena no alcanza por {monto}.» sale cuando la quincena de hoy alcanzaba en el plan y lo anotado la deja en negativo (en la cuenta: qh ≥ 0 y qh' < 0, con el monto = −qh'). Si en el plan ya era negativa, no sale: la cajita ya muestra el negativo. Es igual en las dos opciones.
+La quincena de hoy queda en negativo de dos formas: lo anotado se la come (caso 1), o el plan mismo ya la deja en negativo, sin nada anotado (caso 2: por ejemplo, una deuda que vence el 10 y te llega poco del 1 al 15).
 
-**La pregunta:** con la cajita de hoy en negativo hasta el 15, ¿sale también «Pasá…»?
-- **A · No. Solo la frase de «no alcanza», si toca.** Es la lectura al pie de 12 A: la primera quincena no alcanza, así que no sale. *Costo:* cuando el plan mismo ya deja la primera en negativo (por ejemplo, una deuda que vence el 10 y te llega poco del 1 al 15), del 1 al 15 no sale ninguna frase, aunque la segunda alcance: solo se ve «−₡50,000» en la cajita. «Pasá…» aparece hasta el 16, cuando la primera ya pasó. Además, sin nada anotado, la frase ya no es la del plan, y las reglas pedían que lo fuera (pro-reglas l. 463–466).
-- **B (recomendada) · Sí, cuando la otra quincena alcanza: «Pasá {lo que falta} de la otra quincena.»** Es la regla de siempre de la quincena, con lo que de verdad queda en la primera. *Por qué:* sin nada anotado da lo mismo que el plan; la frase dice de dónde sacar la plata justo cuando falta; y no contradice la cajita de al lado, porque la otra muestra que alcanza. *Costo:* va un poco más allá de la letra de 12 A («solo si la primera alcanza»). Y cuando lo anotado te deja en negativo, salen dos frases seguidas con el mismo monto.
-- **Por qué recomiendo B:** con A, el caso de la deuda que vence el 10 se queda sin frase quince días, aunque no hayas anotado nada. Eso es peor que dos frases juntas.
-- **Fotos** («Tu mes» con las dos cajitas y lo de abajo, de día, en español; hoy 10 oct):
+**Son dos renglones.** Contestá los dos (por ejemplo «P3: 1 A, 2 B»).
+
+**Renglón 1 · ¿Va también «Esta quincena no alcanza por…»?** Sale cuando la quincena de hoy alcanzaba en el plan y lo anotado la deja en negativo, con lo que falta (en la cuenta: qh ≥ 0 y qh' < 0, con el monto = −qh'). Si en el plan ya era negativa, no sale: la cajita ya muestra el negativo. La viste escrita en la pregunta N2 («Sale «Esta quincena no alcanza por ₡20,000.» en las dos opciones», `preguntas.md` l. 56), pero contestaste sobre «Pasá…», no sobre esta.
+- **A (recomendada) · Sí.** *Por qué:* dice en palabras lo que la cajita dice con un «−», sin rojo; y cuando la otra quincena tampoco alcanza, es la única frase debajo. *Costo:* un texto nuevo (`pf_q_short`, uno de los 26 de P1); con la B del renglón 2, en el caso 1 salen dos frases seguidas con el mismo monto.
+- **B · No.** Solo el «−» de la cajita. *Costo:* sin texto nuevo (P1 baja a 25); pero cuando lo anotado te deja en negativo y la otra quincena tampoco alcanza, debajo de las cajitas no sale nada.
+
+**Renglón 2 · Con la cajita de hoy en negativo hasta el 15, ¿sale también «Pasá…»?**
+- **A · Como la letra de 12 A: sin nada anotado, la frase del plan; con algo anotado, solo si la primera alcanza.** Con la primera en negativo, no sale. *Por qué:* es exactamente lo que elegiste. *Costo:* en el caso 2, sin nada anotado se ve «Pasá ₡50,000 de la otra quincena.»; al anotar el primer gasto, aunque sea de ₡2,500, la frase se va y queda solo «−₡52,500» en la cajita, justo cuando falta más. Si quitás ese gasto, vuelve. Desde el 16, vuelve la del plan.
+- **B (recomendada) · Sí, cuando la otra quincena alcanza: «Pasá {lo que falta} de la otra quincena.»** Es la regla de siempre de la quincena, con lo que de verdad queda en la primera. *Por qué:* sin nada anotado da lo mismo que A; con algo anotado, la frase se queda y sube con lo que anotás (₡52,500); y no contradice la cajita de al lado, porque la otra muestra que alcanza. *Costo:* va más allá de la letra de 12 A («solo si la primera alcanza»). Con el renglón 1 en A, en el caso 1 salen dos frases con el mismo monto.
+- **Por qué sigo recomendando B (lo volví a pensar con la foto 4):** en la versión 2 el costo de A parecía ser «el caso 2 sin frase quince días», y eso estaba mal: sin nada anotado, A también da la frase del plan. El costo real de A es otro: la frase aparece y desaparece por un gasto chico, y se va justo cuando la quincena está más corta. Eso confunde más que dos frases juntas. La duda: B no es la letra de 12 A, y podés preferir la letra.
+- **«Algo anotado»** quiere decir algo que ya resta en la cajita de hoy. Un gasto de Comida que no pasa de la mitad de lo básico no resta: la cajita sigue igual al plan y la frase también. **sin fuente**: así la frase nunca cambia sin que cambie la cajita.
+
+**Fotos** («Tu mes» con las dos cajitas y lo de abajo, de día, en español; hoy 10 oct; las del caso 1 con el renglón 1 en A: si sale B, se va la línea «no alcanza»):
   1. **Caso 1 con A.** Te llegan ₡1,000,000 (₡300,000 del 1 al 15), lo básico ₡400,000, ahorro ₡200,000, sin deudas. El plan: ₡100,000 y ₡300,000. Anotaste ₡150,000 de Gustitos. Cajitas: «−₡50,000 · queda, con lo anotado» y «₡300,000 · queda». Debajo, solo «Esta quincena no alcanza por ₡50,000.».
   2. **Caso 1 con B.** Lo mismo, y debajo «Esta quincena no alcanza por ₡50,000.» y «Pasá ₡50,000 de la otra quincena.».
-  3. **Caso 2 con A.** Te llegan ₡1,000,000 (₡300,000 del 1 al 15), lo básico ₡400,000, una deuda de ₡150,000 al mes que vence el 10, sin ahorro. El plan: −₡50,000 y ₡500,000. Sin nada anotado. Cajitas: «−₡50,000 · queda, con lo anotado» y «₡500,000 · queda». Debajo, nada.
-  4. **Caso 2 con B.** Lo mismo, con «Pasá ₡50,000 de la otra quincena.» debajo.
-  - Números calculados con `docs/investigacion/2026-10-20/v770/ej.py` (copia las fórmulas de las reglas: solo muestra que la aritmética cuadra).
+  3. **Caso 2 sin nada anotado (igual con A y con B).** Te llegan ₡1,000,000 (₡300,000 del 1 al 15), lo básico ₡400,000, una deuda de ₡150,000 al mes que vence el 10, sin ahorro. El plan: −₡50,000 y ₡500,000. Cajitas: «−₡50,000 · queda, con lo anotado» y «₡500,000 · queda». Debajo, «Pasá ₡50,000 de la otra quincena.».
+  4. **Caso 2 con un gasto chico, con A.** Lo mismo, con ₡2,500 de Gustitos anotados hoy. Cajitas: «−₡52,500 · queda, con lo anotado» y «₡500,000 · queda». Debajo, nada.
+  5. **Caso 2 con un gasto chico, con B.** Lo mismo que la 4, con «Pasá ₡52,500 de la otra quincena.» debajo.
+  - Números calculados con las fórmulas de `docs/investigacion/2026-10-20/v770/ej.py` (copia las fórmulas de las reglas: solo muestra que la aritmética cuadra). El caso de ₡2,500 lo corrí aparte con las funciones de ese archivo; `ej.py` trae el mismo caso con ₡30,000.
 
 ### P4 · La frase de la hoja del gasto cuando el grupo viene marcado
 **La pregunta:** «Cuando pegás el aviso de un comercio que ya agrupaste antes, el gasto viene con ese grupo marcado. Debajo, la hoja dice «Ya cuenta. Si no elegís un grupo, queda sin grupo.», y eso no es cierto: se queda en el grupo marcado. ¿Qué hacemos?»
 - **A (recomendada) · Con un grupo marcado, la hoja dice solo «Ya cuenta.»** («It already counts.»). Sin grupo marcado, la frase de siempre. *Por qué:* las dos frases dicen la verdad y casi no hay texto nuevo. *Costo:* un texto nuevo de dos palabras.
 - **B · Que nunca venga marcado: siempre «Sin grupo» hasta que lo toqués.** *Por qué:* la frase de siempre queda cierta, sin texto nuevo. *Costo:* cada compra en el súper hay que agruparla cada vez, y mientras no, resta entera de lo que te queda (como dijimos en PRO-3).
 - **C · Una frase para los dos casos: «Ya cuenta. Podés cambiar el grupo.»** («It already counts. You can change the group.»). *Costo:* cambia un texto que ya aprobaste.
-- **Fotos:** la hoja del gasto de «AUTOMERCADO» con «Comida» marcado, a 390 px, de día, en español: una con A y una con C. Otra con un comercio nuevo, «Sin grupo», con la frase de siempre (igual en A y C; es la de B).
+- **Fotos** (a 390 px, de día, en español; cuatro, porque C cambia la frase en los dos casos):
+  1. **A, con grupo marcado:** «AUTOMERCADO» con «Comida» marcado y «Ya cuenta.».
+  2. **A o B, sin grupo:** un comercio nuevo, «Sin grupo», con la frase de siempre («Ya cuenta. Si no elegís un grupo, queda sin grupo.»). Es la de A sin grupo y la de B siempre.
+  3. **C, con grupo marcado:** «AUTOMERCADO» con «Comida» marcado y «Ya cuenta. Podés cambiar el grupo.».
+  4. **C, sin grupo:** el comercio nuevo, «Sin grupo», con «Ya cuenta. Podés cambiar el grupo.».
 
 ### P5 · Si el teléfono no deja leer lo que copiaste
 **La pregunta:** «Al tocar «Pegar lo del banco», la app lee lo que copiaste del aviso. Si el teléfono no la deja (no sé si el iPhone deja con la app instalada, o si pregunta), ¿qué pasa?»
-- **A (recomendada) · Se abre una hoja con un cuadro para pegar con el dedo** (mantener apretado › Pegar), con el título «Pegar lo del banco» y el botón «Anotar». Sin texto nuevo. *Por qué:* pegar sigue sirviendo aunque el teléfono no deje leer. *Costo:* una pantalla nueva y dos toques más.
+- **A (recomendada) · Se abre una hoja con un cuadro para pegar con el dedo** (mantener apretado › Pegar), con el título «Pegar lo del banco» y el botón «Anotar». *Por qué:* pegar sigue sirviendo aunque el teléfono no deje leer. *Costo:* una pantalla nueva, dos toques más **y un texto nuevo**: un cuadro vacío sin ninguna instrucción no dice qué hacer. Propuesta (**sin fuente**): `pf_paste_hint` «Mantené apretado el cuadro y tocá «Pegar».» / «Press and hold the box, then tap Paste.». Si sale A, P1 sube a 27 textos (26 si el renglón 1 de P3 sale B).
 - **B · Se abre «Anotar a mano».** Sin pantalla nueva. *Costo:* si el iPhone nunca deja leer, pegar no sirve nunca y todo es a mano. Y «No encontramos el monto en lo que pegaste.» sería falso, porque no pegaste nada: haría falta otro texto.
-- **Antes de contestar, si podés (2 minutos):** en tu iPhone, con la app instalada, copiá un aviso de tu banco y tocá «Pegar» en un enlace de prueba aparte. Eso dice si A hace falta siempre, a veces o nunca (C10). **No comprobado en iPhone.**
-- **Fotos:** a 390 px, de día y de noche, en español: la hoja de A vacía y con un aviso pegado; la hoja de B.
+- **Antes de contestar, si podés (2 minutos):** en tu iPhone, con la app **instalada** (agregada a la pantalla de inicio), copiá un aviso de tu banco y tocá «Pegar». Eso dice si A hace falta siempre, a veces o nunca (C10). **Un enlace de claude.ai no sirve para esto:** no es la app instalada, y el permiso para leer lo copiado puede ser otro dentro del visor. Hace falta una copia de prueba en Netlify, aparte del enlace que usás, agregada a la pantalla de inicio. **Ese enlace no existe todavía:** hay que publicarlo antes de mandarte la tanda, o esta prueba queda para después. **No comprobado en iPhone.**
+- **Fotos:** a 390 px, de día y de noche, en español: la hoja de A vacía (con la instrucción) y con un aviso pegado; la hoja de B.
 
 ### 4b · Tarjeta: «Esto va con mi recomendada si no decís nada en 24 h»
 **Lo que dice arriba:** «Son reglas del PRO que propuse y nunca te pregunté una por una. Si en 24 horas no decís nada, va la A de cada renglón y te aviso. Si querés otra, poné el número y la letra (por ejemplo «T6 B»). Las que dicen «sin fuente» las propongo yo, sin nada tuyo detrás.»
 
-Son 20 renglones. A es la recomendada en todos.
+Son 23 renglones. A es la recomendada en todos.
 
 | # | Qué | A (recomendada) | B |
 |---|---|---|---|
 | T1 | Desde cuándo cuenta un gasto (R4) | Desde tu último día de pago hasta hoy, como «Lo que te queda» | Desde el 1 del mes |
-| T2 | Leer el monto del aviso (R2) | Se lee «₡», «¢», «CRC» y «colones», con el número que va después; «₡3 200» anota ₡3,200 | Como la maqueta Q, que con «₡3 200» anota ₡3 |
+| T2 | Leer el monto del aviso (R2) | Se lee «₡», «¢», «CRC», «colones», «colon» y «colón» («colon» y «colón» solo justo después de un número, porque Paseo Colón es un lugar). Se toma el número que va después de la marca; si no hay, el de antes. «₡3 200» y «3 200 colones en X» anotan ₡3,200 | Como la maqueta Q, que con «₡3 200» anota ₡3 y con «3 200 colones en X» no anota nada |
 | T3 | El nombre del comercio (R2) | Se guarda lo que sigue a «en», en mayúscula y hasta 60 letras | No se guarda: solo el grupo (y no se puede recordar el grupo de cada comercio) |
 | T4 | La app en otra moneda (R2b) | Pegar no anota nada y se abre «Anotar a mano» con su aviso | Se lee igual como colones (un aviso de ₡6,450 quedaría como $6,450) |
 | T5 | Montos (R1, R15, R16) | Cada gasto en unidades enteras («₡6,45» guarda ₡6); 0, negativos o de un billón o más no se anotan, y si llegan en un archivo no cuentan | Guardar céntimos, aunque la app no los muestra en ningún lado |
-| T6 | «Por semana» cuando da menos de ₡1,000 (R7 paso 6) | Con el PRO dice «₡0». Sin el PRO, «Por día» no sale cuando da 0 (C5 de la v7.66). La diferencia: con el PRO el número sale de lo que anotaste, y «₡0» te avisa que ya casi no queda | Una sola regla: tampoco sale con el PRO, y la de los días queda sola y ancha (se pierde el aviso justo cuando se acaba la plata) |
+| T6 | «Por semana» cuando da menos de ₡1,000 (R7 paso 6) | Con el PRO dice «₡0». Sin el PRO, «Por día» no sale cuando da 0, si la C5 de la v7.66 queda en A. La diferencia: con el PRO el número sale de lo que anotaste, y «₡0» te avisa que ya casi no queda | Una sola regla: tampoco sale con el PRO, y la de los días queda sola y ancha (se pierde el aviso justo cuando se acaba la plata) |
 | T7 | La barra de deudas (R9) | Pinta también lo pagado a medias | Pinta solo las deudas pagadas enteras, como la maqueta P |
-| T8 | «Gastaste ₡X» en lo básico (sin fuente) | Va en lugar de «Casa, comida, pasajes y recibos», como el estado de las otras filas en la v7.65 | Va debajo de la barra y la línea de siempre se queda |
+| T8 | «Gastaste ₡X» en lo básico (sin fuente) | Va en lugar de «Casa, comida, pasajes y recibos», como el estado de las otras filas, si la v7.65 pone el estado en la línea chica | Va debajo de la barra y la línea de siempre se queda |
 | T9 | Las cuentas de la quincena (R10) | Lo básico y los gastos del año, mitad y mitad; cada deuda en la quincena en que vence; el ahorro entero en la segunda | El ahorro también mitad y mitad |
-| T10 | Pagar una deuda no mueve las quincenas (R10; sin fuente cómo se saca la cuenta) | Cada deuda pesa en su quincena lo que le toca del plan, aunque ya la pagaste; una deuda que quitaste pesa el día que la pagaste, con lo que pagaste | Como la maqueta P: pesa lo que falta, y al pagar la plata se pasa de una quincena a la otra |
+| T10 | Pagar una deuda no mueve las quincenas (R10; sin fuente cómo se saca la cuenta) | Cada deuda pesa en su quincena lo que le toca del plan, aunque ya la pagaste; una deuda que quitaste pesa el día que la pagaste, con lo que pagaste. **Ojo:** lo de deudas de una quincena nunca pasa de lo de deudas del mes. Si lo que le pagaste a una deuda quitada pasa de eso, todo cae en esa quincena y las demás deudas no pesan en la otra. Ejemplo: le pagaste ₡300,000 el 5 a una deuda que quitaste, y la Tarjeta, que vence el 20, lleva ₡50,000 al mes; los ₡50,000 van del 1 al 15 y la Tarjeta no pesa del 16 en adelante (M29). Ahí no se cumple «cada deuda en su quincena» | Como la maqueta P: pesa lo que falta, y al pagar la plata se pasa de una quincena a la otra |
 | T11 | Quitar o cambiar un gasto (R11) | «Quitar» pregunta antes; el grupo se cambia tocándolo; el monto y la fecha no: se quita y se pega otra vez | También se puede cambiar el monto (pantalla y textos nuevos) |
 | T12 | Si cambiás el día de pago (R12) | Los gastos no cambian de fecha; los que quedan fuera del período nuevo dejan de contar | Los gastos que ya contaban siguen contando hasta el próximo pago |
-| T13 | Sin lo básico o sin salario (R13, H10) | Del PRO solo queda la fila; no se puede pegar ni anotar | Se puede anotar, pero no se ve en ningún lado hasta que pongás lo básico |
+| T13 | Sin lo básico o sin salario (R13, H10; en parte sin fuente) | Sin lo básico, del PRO solo queda la fila (R13). Que no se pueda pegar ni anotar, y que sin salario sea igual, lo propongo yo (sin fuente: R13 solo dice «sin lo básico» y, sin salario, que no hay quincena ni cajita) | Se puede anotar, pero no se ve en ningún lado hasta que pongás lo básico |
 | T14 | Con el PRO apagado (R14) | Tu plata queda igual que sin el PRO, y los gastos se guardan para cuando lo prendás | Apagar el PRO borra los gastos |
 | T15 | Datos de ejemplo y «Borrar todo» (R14, H1 sin fuente, H6, H8) | «Borrar todo» borra los gastos y apaga el PRO. Cargar un ejemplo trae la lista vacía, deja el PRO como estaba y pregunta antes si anotaste algo | Cargar un ejemplo también apaga el PRO, como decía la regla |
 | T16 | La copia en archivo (R14, H4) | Lleva los gastos; uno roto se descarta y lo demás entra | Un gasto roto hace rechazar el archivo entero |
-| T17 | Anotar a mano (H3, H11) | La fecha es hoy; el campo es el mismo de todos los montos; al tocar «Anotar» se cierra y dice «Anotado: ₡X» | La hoja se queda abierta para anotar otro |
-| T18 | La puerta en la hoja «Lo básico» (H5) | Dice «Anotá lo que gastás», el texto que ya aprobaste para la fila | «Anotar lo que gastás», el de la maqueta, sin aprobar |
-| T19 | El archivo CSV (H7) | Queda como hoy, sin los gastos | Lleva los gastos |
-| T20 | «Pasá…» en la hoja de la quincena (H9) | La misma frase que debajo de las cajitas | Como la maqueta Q: cada bloque con la del plan (puede contradecir las cajitas) |
+| T17 | Anotar a mano (H3, H11; sin fuente) | La fecha es hoy; el campo es el mismo de todos los montos; al tocar «Anotar» se cierra y dice «Anotado: ₡X» | La hoja se queda abierta para anotar otro |
+| T18 | La puerta en la hoja «Lo básico» (H5; sin fuente) | Dice «Anotá lo que gastás», el texto que ya aprobaste para la fila | «Anotar lo que gastás», el de la maqueta, sin aprobar |
+| T19 | El archivo CSV (H7; sin fuente) | Queda como hoy, sin los gastos | Lleva los gastos |
+| T20 | «Pasá…» en la hoja de la quincena (H9; sin fuente) | La misma frase que debajo de las cajitas | Como la maqueta Q: cada bloque con la del plan. Choca con 12 A, que ya aprobaste («Nunca contradice la cajita de al lado»): la hoja diría una cosa y las cajitas otra |
+| T21 | Desde cuándo cuenta «Esta semana anotaste» (R8) | Desde el lunes hasta hoy | Los últimos 7 días, contando hoy |
+| T22 | Qué llena cada barra de «Tu mes» (R9) | Lo básico: lo que gastaste en lo básico. Deudas: lo que pagaste este mes. Ahorro: lo que apartaste desde tu día de pago. Total: lo que gastaste de lo que te queda. Los gastos del año van sin barra, porque la app no anota lo que apartás cada mes para ellos | Los gastos del año también con barra (hace falta anotar lo que apartás cada mes: pantalla y textos nuevos) |
+| T23 | Deshacer al quitar un gasto (R11) | No hay Deshacer: «Quitar» ya pregunta antes (T11) | Un botón «Deshacer» para el último gasto quitado, como «Deshacer el último pago» (botón y texto nuevos) |
 
 ---
 
@@ -401,7 +419,7 @@ Todas con reloj fijo, escritas por quien no construye, desde este texto y pro-re
 ### C3 · «Por semana» (N2, N3; R7)
 - **Casos:** `d` = 1, 6, 7, 8, 28, 31; hoy = día de pago y el día antes; `G = free` (r = 0); `G > free`; `r` = ₡2,859 y ₡2,860 con `d` = 20 (₡0 y ₡1,000, o sin cajita, según T6); 7 × por día = 7,000 y 6,999; `free ≤ 0`; `ess = 0`; moneda $ (`st` = 1); reloj a las 15:00 con `d` ≥ 2.
 - **Invariantes:** cajita = último número de la hoja; con `d ≥ 7`, `semana × d ≤ 7 × r`; con `d < 7`, el monto ≤ `r`; en colones, `semana % 1000 = 0`; «{n} días» de la hoja = la cajita de los días.
-- **Mutaciones:** M13 dividir entre `paydays().days` (el período) en vez de los días que faltan; M14 redondear al más cercano; M15 quitar el tope de 7 días; M16 `st` = 100 (como «Por día»); M17 `d` con `Math.round` sin la medianoche, desde la hora de ahora (falla de las 12:00 en adelante con `d` ≥ 2: a las 15:00 da un día menos; el día antes del pago no falla, porque `máx(1, …)` lo tapa). Con `Math.ceil` sin la medianoche no falla: una revisión independiente midió 0 diferencias en 192,000 momentos; M18 `r = free` sin restar `G`.
+- **Mutaciones:** M13 dividir entre `paydays().days` (el período) en vez de los días que faltan; M14 redondear al más cercano; M15 quitar el tope de 7 días; M16 `st` = 100 (como «Por día»); M17 `d` con `Math.round` sin la medianoche, desde la hora de ahora (falla después de las 12:00 con `d` ≥ 2: a las 15:00 da un día menos; a las 12:00 en punto no falla, porque la mitad justa (x,5 días) redondea hacia arriba; el día antes del pago no falla, porque `máx(1, …)` lo tapa). Con `Math.ceil` sin la medianoche no falla: una revisión independiente midió 0 diferencias en 192,000 momentos; M18 `r = free` sin restar `G`.
 
 ### C4 · «Esta semana anotaste» (N4; R8)
 - **Casos:** hoy lunes y hoy domingo; una semana que cruza el día de pago y el cambio de mes; gastos sin grupo; un gasto de mañana.
@@ -413,19 +431,19 @@ Todas con reloj fijo, escritas por quien no construye, desde este texto y pro-re
 - **Mutaciones:** M23 sumar solo las filas pagadas (lo de la P, sin `part`): falla con el pago a medias (si T7 queda en A); M24 el ahorro desde el 1 del mes en vez de `L`; M25 la barra del total con `free ≤ 0`.
 
 ### C6 · La quincena del plan (N6; R10)
-- **Casos:** `a` = 1 y `a = inc − 1`; deudas que vencen el 15, el 16 y el 31 en un mes de 30; un pago a medias que **no** mueve `dA`; un pago de más que tampoco; sin deudas con saldo; lo básico impar; gastos del año impares; una deuda quitada con pagos este mes (8d.1); **una deuda quitada después de pagarle ₡300,000 el 5, con pago al mes de ₡50,000** (hoy el 10, ₡1,000,000 con ₡300,000 del 1 al 15, lo básico ₡400,000); el plan cubierto por el pago de la bienvenida (K5).
+- **Casos:** `a` = 1 y `a = inc − 1`; deudas que vencen el 15, el 16 y el 31 en un mes de 30; un pago a medias que **no** mueve `dA`; un pago de más que tampoco; sin deudas con saldo; lo básico impar; gastos del año impares; una deuda quitada con pagos este mes (8d.1); **una deuda quitada después de pagarle ₡300,000 el 5, con la Tarjeta activa (₡1,000,000, mínimo ₡20,000, vence el 20) y pago al mes de ₡50,000** (hoy el 10, ₡1,000,000 con ₡300,000 del 1 al 15, lo básico ₡400,000); el mismo caso sin la Tarjeta, como control (ahí la mutación no se nota); el plan cubierto por el pago de la bienvenida (K5).
 - **Invariante:** `q1 + q2 = free`, siempre.
-- **Mutaciones:** M26 `x.amount` de `monthPayments()` (falla con el pago a medias, R10); M27 el ahorro por mitades; M28 `e1 = ⌈ess ÷ 2⌉`; M29 `dA` sin `mín(debt, …)`: falla con la deuda quitada de ₡300,000. Corrido en Chromium sobre la v7.64 (`docs/investigacion/2026-10-20/v770/m29.py`): `debt` = ₡50,000 y la fila de la deuda quitada pide ₡300,000 con vencimiento el 5. Con `mín`, `dA` = ₡50,000, `q1` = ₡50,000 y `q2` = ₡500,000; sin `mín`, `q1` = −₡200,000 y `q2` = ₡750,000 (`ej.py`). La suma da `free` = ₡550,000 en los dos: el invariante no lo agarra, la comparación de cada cajita sí. Depende de T10 (que la deuda quitada pese con lo pagado); M30 `< 15` en vez de `≤ 15` (falla con una deuda que vence el 15). *(La M30 de la versión 1, «sin `dueThisMonth`», no podía fallar: el 31 de un mes de 30 cae el 30, del lado de la segunda igual.)*
+- **Mutaciones:** M26 `x.amount` de `monthPayments()` (falla con el pago a medias, R10); M27 el ahorro por mitades; M28 `e1 = ⌈ess ÷ 2⌉`; M29 `dA` sin `mín(debt, …)`: falla con la deuda quitada de ₡300,000 **y la Tarjeta activa** (₡1,000,000, mínimo ₡20,000, vence el 20). Sin la Tarjeta no hay deudas con saldo, `debt` = lo pagado = ₡300,000 y el `mín` no muerde: la mutación no falla (lo vio la segunda revisión independiente y lo repite `m29.py` como control). Corrido en Chromium sobre la v7.64 (`APP_HTML=… python docs/investigacion/2026-10-20/v770/m29.py`, con `assert`): con la Tarjeta, `debt` = ₡50,000, `free` = ₡550,000 y la fila de la deuda quitada pide ₡300,000 con vencimiento el 5. Con `mín`, `dA` = ₡50,000, `q1` = ₡50,000 y `q2` = ₡500,000; sin `mín`, `q1` = −₡200,000 y `q2` = ₡750,000. La suma da `free` en los dos: el invariante no lo agarra, la comparación de cada cajita sí. `q1` y `q2` salen de la cuenta de N6 con las filas de la app (la cajita no existe todavía). Depende de T10 (que la deuda quitada pese con lo pagado), y con el `mín` la Tarjeta del 20 no pesa en la segunda (ver T10); M30 `< 15` en vez de `≤ 15` (falla con una deuda que vence el 15). *(La M30 de la versión 1, «sin `dueThisMonth`», no podía fallar: el 31 de un mes de 30 cae el 30, del lado de la segunda igual.)*
 
 ### C7 · La quincena de hoy y sus frases (N7–N10; R10b, 12 A, 13 A, P3)
 - **Casos:** hoy el 1, el 15, el 16 y el último día; gastos el 15, el 16, el 1, el último del mes anterior, mañana (de un archivo) y antes de `L` con `I < L` (día de pago 25, hoy 28); `Bh` <, = y > `eh`; quitar y reagrupar un gasto de hoy; cambiar lo básico.
 - **Casos fijos con número:**
   - Los tres ejemplos de R10b (pro-reglas l. 228–242).
-  - El plan de la pregunta N2 (₡1,000,000; ₡700,000; lo básico ₡400,000; ahorro ₡200,000). Hoy el 20, sin gastos: «Pasá ₡100,000…» y ningún «no alcanza». Hoy el 10, ₡450,000 de Gustitos: cajita ₡50,000, ni «Pasá…» ni «no alcanza». Hoy el 10, ₡520,000: cajita −₡20,000 y sin «Pasá…» (con las dos lecturas de P3); «Esta quincena no alcanza por ₡20,000.» solo si P3 la deja como está.
+  - El plan de la pregunta N2 (₡1,000,000; ₡700,000; lo básico ₡400,000; ahorro ₡200,000). Hoy el 20, sin gastos: «Pasá ₡100,000…» y ningún «no alcanza». Hoy el 10, ₡450,000 de Gustitos: cajita ₡50,000, ni «Pasá…» ni «no alcanza». Hoy el 10, ₡520,000: cajita −₡20,000 y sin «Pasá…» (con las dos lecturas de P3); «Esta quincena no alcanza por ₡20,000.» solo si el renglón de «no alcanza» de P3 sale A.
   - Lo básico ₡400,001, hoy el 20, Comida ₡200,001 desde el 16: `Gh` = 0.
   - **Los dos casos de P3 entran cuando Wilmer conteste** (no antes): sus números esperados dependen de A o B.
-- **Invariantes:** la cajita que no es de hoy = su `qk` y no cambia al pegar; la de hoy = `qh − Gh`; cajita = Queda de la hoja; «Pasá…» de la hoja = el de debajo de las cajitas (H9); con `G = 0` **y** `Gh = 0`, todo es el plan (con la A de P3 esto deja de valer en el caso 2: se ajusta al contestar).
-- **Mutaciones:** M31 restar `Bh` entero; M32 `ess` en vez de `eh`; M33 `G` en vez de `Gh`; M34 cortar en el 14 o en el 16 en vez del 15; M35 contar gastos de mañana o del mes anterior; M36 restar también la otra quincena; M37 «Pasá…» con el plan hasta el 15 (falla con ₡450,000: saldría «Pasá ₡100,000»); M38 «Pasá…» con `q1'` desde el 16; M39 `pf_q_short` con `qh < 0` (falla con el plan sin gastos el 20); M40 `eh = e1` en la segunda quincena; M41 la hoja con «Pasá…» del plan (H9); M42 «desde el 16» cuando `h = 1`. La mutación que separa A de B en P3 se escribe al contestar.
+- **Invariantes:** la cajita que no es de hoy = su `qk` y no cambia al pegar; la de hoy = `qh − Gh`; cajita = Queda de la hoja; «Pasá…» de la hoja = el de debajo de las cajitas (H9); con `G = 0` **y** `Gh = 0`, todo es el plan, también «Pasá…» (vale con A y con B de P3).
+- **Mutaciones:** M31 restar `Bh` entero; M32 `ess` en vez de `eh`; M33 `G` en vez de `Gh`; M34 cortar en el 14 o en el 16 en vez del 15; M35 contar gastos de mañana o del mes anterior; M36 restar también la otra quincena; M37 «Pasá…» con el plan hasta el 15 (falla con ₡450,000: saldría «Pasá ₡100,000»); M38 «Pasá…» con `q1'` desde el 16; M39 `pf_q_short` con `qh < 0` (falla con el plan sin gastos el 20); M40 `eh = e1` en la segunda quincena; M41 la hoja con «Pasá…» del plan (H9); M42 «desde el 16» cuando `h = 1`. La mutación que separa A de B en P3 se escribe al contestar; el caso que las separa es el 2 de P3 con ₡2,500 de Gustitos (con A no sale nada; con B, «Pasá ₡52,500…»). Para el renglón de «no alcanza», el caso 1 de P3.
 
 ### C8 · Lo que no tiene que cambiar (R6, R14, R17)
 - Prender y apagar el PRO no cambia `free`, Hoy, el total de «Tu mes» ni el paso 3 de Armá tu plan.
@@ -451,7 +469,7 @@ Todas con reloj fijo, escritas por quien no construye, desde este texto y pro-re
 
 1. **K1 · La fila v7.70 del spec está vieja en parte.** Pide «las frases de R10b con gastos («Pasá…», «no alcanza»), con foto» (spec l. 2174). «Pasá…», cuando la primera quincena alcanza, y la hoja se decidieron el 17 oct (8e 12 A y 13 A, spec l. 1387–1388). «No alcanza» y «Pasá…» con la quincena de hoy en negativo siguen abiertas: son P3, con foto, y siguen dentro de lo que pide esa fila. Al pegar este bloque, la fila dice: «Necesita: la tarjeta de textos 4b, el lugar de «Anotar a mano», las frases con la quincena de hoy en negativo («no alcanza» y «Pasá…»), la frase de la hoja del gasto con grupo marcado y qué pasa si el teléfono no deja leer lo copiado, todo con foto; y la tarjeta de 24 horas».
 2. **K2 · pro-reglas contradice 12 A.** R10 dice que «Pasá…» «sale igual en las dos quincenas y no depende de lo anotado» (pro-reglas l. 194), y R10b repite eso (l. 213). 12 A dice lo contrario hasta el 15. Manda 12 A. pro-reglas l. 198 dice que las frases «siguen abiertas»: ya no para «Pasá…» con la primera alcanzando; sí para el resto (P3).
-3. **K3 · Qué dice 12 A con la quincena de hoy en negativo.** La letra («sale solo si q1' alcanza») cubre el caso de pasar plata de la primera a la segunda (`q2 < 0`). Leída al pie, con `q1' < 0` no sale «Pasá…». La versión 1 de este borrador lo sacaba con `q1'` y `q2` (la regla de R10): es una extensión, no la letra. Y «no alcanza» no lo decide 12 A ni 13 A. Va como **P3**, con las dos lecturas, sus costos y fotos. Mientras no conteste, C7 no lleva casos fijos de esto.
+3. **K3 · Qué dice 12 A con la quincena de hoy en negativo.** La letra («sale solo si q1' alcanza») cubre el caso de pasar plata de la primera a la segunda (`q2 < 0`). Leída al pie, con `q1' < 0` no sale «Pasá…». La versión 1 de este borrador lo sacaba con `q1'` y `q2` (la regla de R10): es una extensión, no la letra. Y «no alcanza» no lo decide 12 A ni 13 A. Va como **P3**, en dos renglones («no alcanza» sí o no; «Pasá…» con la letra o con la extensión), con sus costos y cinco fotos. 12 A respondía «cuando ya anotaste gastos»: sin nada que reste en la quincena de hoy, manda la frase del plan (R10; pro-reglas l. 463–466), con las dos lecturas. Mientras no conteste, C7 no lleva casos fijos de esto.
 4. **K4 · El ejemplo de R7 paso 6 está mal.** pro-reglas l. 158 dice que con `r` = ₡5,000 y `d` = 20 la cajita da ₡0. Da ₡1,000: ⌊5,000 ÷ 20⌋ = 250; 7 × 250 = 1,750; ⌊1,750 ÷ 1,000⌋ × 1,000 = 1,000 (calculado, `ej.py`). Da ₡0 con `r` ≤ ₡2,859 y `d` = 20. Se corrige el ejemplo; la regla va en T6.
 5. **K5 · La «parte del plan» de cada deuda no existe en el código.** R10 la pide (pro-reglas l. 191) y dice que es la de «Cuánto va a cada deuda».
    - En `monthPayments()` una fila pagada devuelve lo pagado (`amount: paidR`), no su parte (`index.html:1744`). La parte (`sp.amount[k]`) solo vive dentro de la función (`:1741–1742`).
@@ -483,12 +501,16 @@ Todas con reloj fijo, escritas por quien no construye, desde este texto y pro-re
 
 - **Qué supuse:**
   - Que la v7.70 se arma sobre la v7.66 tal como la describe su borrador, y sobre la v7.65 tal como está en `proto/v765` hoy. Si la v7.66 cambia «Por día» o la hoja del ingreso, cambian N2, N3 y E22. Si la v7.65 cambia 6n.4 o 6n.7, cambia K16.
-  - Que «[aprobado]» solo vale cuando hay palabras o letra de Wilmer sobre esa cosa. Por eso las cuentas de R10, el lunes de R8 y qué pinta cada barra quedan como «la vio, no la dijo», aunque salieron en fotos que eligió.
+  - Que «[aprobado]» solo vale cuando hay palabras o letra de Wilmer sobre esa cosa. Por eso las cuentas de R10, el lunes de R8 y qué pinta cada barra quedan como «la vio, no la dijo», aunque salieron en fotos que eligió. El lunes, las barras y quitar sin Deshacer van además a la tarjeta (T21–T23).
+  - Que «algo anotado» en la A de P3 es algo que resta en la cajita (`Gh > 0`). Es **sin fuente** y está dicho en P3.
   - Que la regla de 24 horas vale solo para una tarjeta que pasó 24 horas sin respuesta. En la versión 1 la usé como si ya decidiera cosas que nunca se le mandaron: estaba mal. Ahora todo eso va en la tarjeta 4b.
-- **Qué pesé más:** que ningún número diga dos cosas (regla 10) y que Wilmer no apruebe algo sin verlo. Por eso cada número de la sección 2 dice con qué otro tiene que ser igual, y lo que se ve va con foto. Lo segundo pesa contra tener pocas preguntas: la tanda pasó de 2 a 5.
+- **Qué pesé más:** que ningún número diga dos cosas (regla 10) y que Wilmer no apruebe algo sin verlo. Por eso cada número de la sección 2 dice con qué otro tiene que ser igual, y lo que se ve va con foto. Lo segundo pesa contra tener pocas preguntas: la tanda pasó de 2 a 5, P3 tiene dos renglones y la tarjeta, 23.
 - **Dónde dudo:**
-  - P3: recomiendo B, que va más allá de la letra de 12 A. Lo hago por el caso de la deuda que vence antes del 15; Wilmer puede preferir la letra.
-  - Las tres de pro-reglas l. 346–349 («[dicha sin pregunta]»): no sé si esa lista llegó a Wilmer en las tarjetas del 15 oct o solo quedó en el documento. Si no la vio, también van a la tarjeta 4b.
+  - P3, renglón 2: sigo recomendando B, que va más allá de la letra de 12 A. En la versión 2 la justifiqué con un costo de A que estaba mal (sin nada anotado, A también da la frase del plan). El costo real de A es que la frase se va con el primer gasto que resta, aunque sea de ₡2,500. Es un costo más chico que el que dije antes; Wilmer puede preferir la letra.
+  - P3, renglón 1: recomiendo A (sí a «no alcanza»). Con la B del renglón 2 salen dos frases con el mismo monto en el caso 1; me parece aceptable, pero es un juicio mío.
+  - T10 con el `mín`: cuando lo pagado a una deuda quitada pasa de lo de deudas del mes, las demás deudas no pesan en su quincena. Lo dije en T10; no propongo otra cuenta, porque la parte del plan no existe en el código (K5).
+  - T21–T23: no encontré prueba de que la lista de pro-reglas l. 346–349 le llegara a Wilmer; por eso van a la tarjeta. Si sí le llegó, sobran tres renglones.
+  - P5: el enlace de prueba en Netlify, instalado en la pantalla de inicio, no existe. Sin él, la prueba de 2 minutos no se puede hacer.
   - K5: no corrí la parte del plan. Lo de las deudas cubiertas es lectura del código; lo de la deuda quitada, sí lo corrí.
   - H2 y P5: no sé si la app instalada en iPhone deja leer lo copiado.
   - `px_wk_about` y `px_day_round`: no confirmé si ya entraron con O10 A.
@@ -498,13 +520,14 @@ Todas con reloj fijo, escritas por quien no construye, desde este texto y pro-re
 - **Lo que comprobé y lo que vale:**
   - El `numS` de la v7.64 en node con los montos de la sección 2 (es una copia de la función: no puede fallar contra el código).
   - Los ejemplos de N2, N9, K4, P3 y M29 con `docs/investigacion/2026-10-20/v770/ej.py`, que copia las fórmulas de las reglas: solo muestra que la aritmética del texto cuadra. La copia del repo suma los casos de P3 y de M29 al script de la versión 1.
-  - La fila de la deuda quitada (M29) corriendo `monthPayments()` y `monthParts()` de la v7.64 en Chromium con reloj fijo (`docs/investigacion/2026-10-20/v770/m29.py`, sobre el worktree `proto/v764`; `APP_HTML=` para otra copia). Eso prueba que la fila pasa de `debt`; que `q1` cambie sin `mín` sale de la cuenta, no de la app (la cajita no existe todavía).
+  - M29 con `docs/investigacion/2026-10-20/v770/m29.py`: corre `monthPayments()` y `monthParts()` de la v7.64 (worktree `proto/v764` @ `f4a47a6`, caché `homecoming-v7.64`) en Chromium con reloj fijo, la ruta de la app sale de `APP_HTML` y para con un error claro si falta (lo vi parar). Con la Tarjeta, la mutación cambia las dos cajitas (₡50,000 / ₡500,000 contra −₡200,000 / ₡750,000) y el invariante no la ve; sin la Tarjeta, como control, la mutación no se nota. Los `assert` pasan; con una copia de `m29.py` sin el `mín` en la cuenta buena, el `assert` falla con (−200,000, 750,000): la comprobación puede fallar. Que `q1` cambie sin `mín` sale de la cuenta, no de la app (la cajita no existe todavía).
+  - El caso 2 de P3 con ₡2,500, con las funciones de `ej.py` (fuera del archivo): −₡52,500 y «Pasá ₡52,500» con B; nada con A.
   - Leí el código de `proto/v765` para K16 (sin la línea `const WEBP=`) y la línea 50 de `llegar-al-30.md` para la regla de 24 horas.
   - Leí las fotos n2-A y n3-A de la tanda única (en la versión 1).
 - **Lo que no pude comprobar:** nada en iPhone, Safari de iOS ni en el visor de claude.ai. No abrí la maqueta Q publicada. No corrí la app entera ni ninguna prueba del repo. No hay avisos reales de bancos. M17: el número de 192,000 momentos es de la revisión independiente; yo solo razoné la versión con `Math.round`.
-- **Sesgos posibles:** escribí desde la Q y desde lo que el código ya hace; eso empuja a «como la Q». En P3 me incliné por lo que ya tenía escrito en la versión 1 (B); lo pesé contra la letra y lo dejé dicho.
+- **Sesgos posibles:** escribí desde la Q y desde lo que el código ya hace; eso empuja a «como la Q». En P3 me incliné por lo que ya tenía escrito en las versiones 1 y 2 (B). En la versión 3 el argumento que la sostenía se cayó y la mantuve con otro: eso puede ser apego a la recomendada de antes. Lo dejo dicho para que la revisión lo mire.
 - **Regla 11 (skills):** no cargué ninguno. Es un borrador en Markdown para el repo, no una página, un gráfico ni un documento publicado. `artifact-design` y `dataviz` no aplicaban; `design:ux-copy` podría servir para los textos de P4 y P5, pero son dos frases cortas que salen de textos ya aprobados.
-- **Regla 12:** la versión 1 pasó por una revisión independiente; esta versión 2 no. Falta pasarla por `revisor-entrega` y por la revisión de la matemática antes de mostrársela a Wilmer. Las comprobaciones de la sección 5 no están escritas ni vistas fallar. Las fotos de P1 a P5 no existen todavía.
+- **Regla 12:** las versiones 1 y 2 pasaron por una revisión independiente cada una; esta versión 3 no. Falta pasarla por `revisor-entrega` y por la revisión de la matemática antes de mostrársela a Wilmer. Las comprobaciones de la sección 5 no están escritas ni vistas fallar. Las fotos de P1 a P5 no existen todavía.
 
 ---
 
@@ -522,3 +545,21 @@ Todas con reloj fijo, escritas por quien no construye, desde este texto y pro-re
 10. **Datos:** C1 son 18 filas (l. 432–449). «colones 3 200» lleva el número después (→ 3200); el caso sin número es otro («Pagó en colones.»).
 11. **Citas:** E15 sin comillas para los 12 px (`LENGUAJE.md` l. 102) y sin «una por grupo» (los gastos del año no llevan barra); E7, «sin nota» es del libro; T061 era para otras versiones y aplicarlo aquí es una lectura.
 12. **Scripts:** `ej.py` copiado a `docs/investigacion/2026-10-20/v770/` (con los casos de P3 y M29) y `m29.py` nuevo ahí; las citas apuntan allí.
+
+---
+
+## Cambios de la versión 3 (20 oct)
+
+Arreglos de una segunda revisión independiente de la versión 2 (commit a68ecdb).
+
+1. **«Esta quincena no alcanza…» se pregunta.** P3 la daba por hecha. Ahora es el renglón 1 de P3: «¿Va también «Esta quincena no alcanza por…»? A sí (recomendada) / B no», con su costo. Marca **[la vio, no la dijo]** (escrita en N2, `preguntas.md` l. 56; la revisión citaba l. 54). E21, N10, la fila de `pf_q_short`, P1 (26 o 25 textos) y C7 al día.
+2. **P3 leía 12 A fuera de lo que preguntaba.** N2 preguntaba «Cuando ya anotaste gastos en la quincena de hoy…» (`preguntas.md` l. 37; la revisión citaba l. 36). La A del renglón 2 ahora es «sin nada anotado, la frase del plan; con algo anotado, solo si la primera alcanza». Las fotos del caso 2 sin nada anotado son iguales en A y B; se suman las del caso 2 con ₡2,500 de Gustitos (A: nada; B: «Pasá ₡52,500…»). Sigo recomendando B, con otro porqué (el de la versión 2 estaba mal). Título nuevo: el caso 2 no tiene nada anotado. «Algo anotado» = algo que resta en la cajita (**sin fuente**). E19, N9, K3 y el invariante de C7 al día.
+3. **M29 necesita la Tarjeta activa** (₡1,000,000, mínimo ₡20,000, vence el 20): dicho en N6, C6 y M29. T10 avisa que con el `mín` todo cae en la primera quincena y la Tarjeta del 20 no pesa en la segunda. `m29.py` toma la app de `APP_HTML` (error claro si falta), corre el caso con y sin la Tarjeta y comprueba con `assert` que la mutación falla solo con la Tarjeta.
+4. **Marcas «sin fuente»** en T13 (en parte), T17, T18, T19 y T20, y en H3, H5, H7, H9, H10 y H11. H10 y T13 dicen también «sin salario».
+5. **T2** dice lo que dice R2: también «colon» y «colón» (solo después de un número), y el número de antes si no hay después; «3 200 colones en X» se lee.
+6. **T6** dice «si la C5 de la v7.66 queda en A»; **T8**, «si la v7.65 pone el estado en la línea chica».
+7. **La lista de pro-reglas l. 346–349** (el lunes, qué llena cada barra, quitar sin Deshacer) pasa a la tarjeta como T21, T22 y T23. La marca «[dicha sin pregunta]» ya no se usa. La tarjeta tiene 23 renglones. E15, 1b, 1c (R8, R9, R11 y la cuenta) al día.
+8. **P5:** un enlace de claude.ai no es la app instalada; hace falta una copia de prueba en Netlify en la pantalla de inicio, y ese enlace no existe todavía. La A necesita un texto nuevo de instrucción (`pf_paste_hint`, **sin fuente**).
+9. **P4:** cuatro fotos, porque C cambia la frase en los dos casos.
+10. **T20 B** dice que choca con 12 A, aprobada («Nunca contradice la cajita de al lado»).
+11. **M17:** falla después de las 12:00; a las 12:00 en punto no falla.
