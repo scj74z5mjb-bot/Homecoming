@@ -3082,6 +3082,11 @@ Las comprobaciones C1 a C11 del borrador (sección 5) son la lista de la revisi�
 - **70-Q14.** `S.pro` vive en `S`, pero no en `sample()`, `SH_KEYS` ni `dataSig`: se crea (`{on:false, g:[], q:{on:false, a:0}}`) la primera vez que se prende o se anota. Mientras no existe, o si llega roto, la app lo lee como apagado y sin gastos; los gastos rotos no cuentan (R14). Así un estado sin PRO queda igual que el de la v7.66 (y la copia de seguridad también).
 - **70-Q16.** Si en un aviso caben varios números junto a la marca (por ejemplo «colones 3 200 0007» o «14:32 200.001,99CRC»), vale el más largo que empieza y termina bien (R2): «3 200» y «200.001,99». Se mira hasta 80 caracteres a cada lado de la marca (un número más largo ya pasa de 10¹²). Lo encontró la prueba t70-r02 al azar: la primera versión tomaba la primera forma y daba «3».
 - **70-Q17.** El comercio corta en un signo de puntuación seguido de espacio o al final («Super Ñandú. Gracias» → «SUPER ÑANDÚ»), no en un punto dentro de una palabra o un número («6,450.00» sigue). Es la lectura de «hasta un signo de puntuación» de R2.
+- **70-Q18.** En «Cambiar» del ingreso con el PRO prendido, «¿Cada cuánto te pagan?» va en el lugar de la línea «Si te pagan por quincena, sumá las dos.» (las dos juntas se contradicen). Sin el PRO, la línea sigue.
+- **70-Q19.** «Pegar lo del banco» es el botón azul ancho de la app (`btn wide`), debajo de la pareja de cajitas; en la hoja «Esta semana», el mismo.
+- **70-Q20.** En la hoja «Esta semana», la línea chica de una fila con comercio dice «{grupo} · {fecha}» (dos datos con un punto en medio, no una frase); sin comercio, el grupo va de título y abajo solo la fecha.
+- **70-Q21.** En la hoja de la quincena, la fila «Lo gastado» lleva «desde el 1» (o «desde el 16») en un renglón chico debajo, en vez de pegarlo con « · » (regla 7: sin frases armadas).
+- **70-Q22.** No arreglado, se avisa: la hoja «Siguiente paso» muestra `Math.ceil` de la meta (con ₡30,321.12 de ahorro y lo básico ₡10,107.04, dice «Tres meses: listo · ₡30,322»). Es de antes (v7.64) y de la misma familia que B1; va con la ronda corta de Revisión de P8.
 - **70-Q15.** Las barras de «Tu mes» van debajo del nombre de cada fila, a lo ancho de la fila, en el color de su lugar en el carrusel (`--ring-1` lo básico, `--ring-2` deudas, `--ring-3` ahorro, `--ring-4` el total).
 
 ---
