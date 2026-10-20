@@ -238,7 +238,7 @@ async def main():
       async def campos(abrir,ids):
         await pg.evaluate("closeSheet(true);"+abrir); await pg.wait_for_timeout(350)
         for i in ids: vistos[i]=await pg.evaluate("i=>$(i)?$(i).value:null",i)
-      for i in ['sSal','sHrs','sEss','sPay','sFund']: await campos(f"shSettings('{i}')",[i])   # 16a (6l Q): cada dato en su hoja chica
+      for i in ['sSal','sHrs','sEss','sPay','sFund']: await campos("shIng(true)" if i=='sSal' else f"shSettings('{i}')",[i])   # 16a (6l Q): cada dato en su hoja chica; v7.66 · spec 6o.2 b: el del ingreso, detrás de «Cambiar» (shIng(true))
       await campos("shEss()",['eEss'])
       # con más de 2 decimales tampoco cambia nada: se ve igual y Guardar sin tocar no lo redondea
       await pg.click('[data-action=ess-save]'); await pg.wait_for_timeout(400)

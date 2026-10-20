@@ -2,7 +2,9 @@
 textos nuevos, no se reusa sy_go). «Seguir aquí» deja el campo como lo escribiste; «Salir» vuelve a Ajustes sin guardar. Si no cambió, sale directo
 (u03). Maqueta 07-ajustes-salir-sin-guardar.png; textos en para-wilmer.md (tabla de textos nuevos).
 CONTROL: «Guardar» sigue guardando (el valor nuevo sale en la fila) — pasa con 1ab6204.
-Falla con 1ab6204: no hay «Atrás» en la hoja del dato, así que no hay pregunta ni textos (y el diccionario no los trae)."""
+Falla con 1ab6204: no hay «Atrás» en la hoja del dato, así que no hay pregunta ni textos (y el diccionario no los trae).
+v7.66 (spec 6o.2 b): el dato de la prueba es «Lo que te llega al mes», que ahora abre con cajitas: se toca «Cambiar» para llegar al campo; «Salir» y
+«Guardar» vuelven a las cajitas, y su «Atrás» a Ajustes."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _tui import *
@@ -25,6 +27,7 @@ async def caso(nueva, motor):
         R[f'ok_{idioma}_textos_en_diccionario'] = all(x in dic for x in (P, SAL, SEG))
         rot = await pg.evaluate("(l)=>I18N[l].f_salary", idioma)
         await ajustes_abrir(pg); await tocar_fila_ajuste(pg, rot)
+        await pg.click('#sheet [data-action=ing-edit]'); await esperar(pg, 500)   # v7.66 · spec 6o.2 b: los campos del ingreso están detrás de «Cambiar»
         await pg.fill('#sSal', '1600000'); await esperar(pg, 200)
         hay = await tocar_atras_dato(pg)
         Q = await pg.evaluate(PREG); R[f'{idioma}_pregunta'] = Q
@@ -39,6 +42,8 @@ async def caso(nueva, motor):
         # «Salir»: vuelve a Ajustes sin guardar
         hay2 = await tocar_atras_dato(pg)
         sal = hay2 and await tocar_texto(pg, '^' + re.escape(SAL) + '$', '#confirm')
+        if await pg.locator('#sheet #ingCajitas').count():   # v7.66 · 6o.2 b: «Salir» vuelve a las cajitas sin guardar; su «Atrás» vuelve a Ajustes
+            await pg.click('#sheet [data-action=sheet-back]'); await esperar(pg, 600)
         f = await fila_ajuste(pg, rot)
         s = await pg.evaluate("()=>S.salary")
         campo = await pg.evaluate("()=>{const e=document.getElementById('sSal');return !!e&&e.getClientRects().length>0}")
@@ -49,7 +54,10 @@ async def caso(nueva, motor):
         if await boton_por_texto(pg, r'^(Atrás|Back)$', '#view'):
             await pg.click('[data-tui="1"]'); await esperar(pg, 500)
         await ajustes_abrir(pg); await tocar_fila_ajuste(pg, rot)
+        await pg.click('#sheet [data-action=ing-edit]'); await esperar(pg, 500)
         await pg.fill('#sSal', '1600000'); await tocar_texto(pg, r'^(Guardar|Save)$'); await esperar(pg, 400)
+        if await pg.locator('#sheet #ingCajitas').count():   # v7.66 · 6o.2 b: «Guardar» vuelve a las cajitas; su «Atrás», a Ajustes
+            await pg.click('#sheet [data-action=sheet-back]'); await esperar(pg, 600)
         f2 = await fila_ajuste(pg, rot)
         R[f'ok_{idioma}_control_guardar_guarda'] = await pg.evaluate("()=>S.salary") == 1600000 and bool(f2) and '1,600,000' in f2['texto']
         R[f'errores_{idioma}'] = errs; await ctx.close()

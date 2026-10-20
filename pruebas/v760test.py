@@ -243,8 +243,10 @@ async def abrir(P, js, espera=550):
 
 
 async def abrir_aguinaldo(P):
-    """v7.64 (spec L32 7c-a): el campo del aguinaldo (#agui) ya no está en Tu plata: vive en la hoja «Lo que te llega al mes», que se abre con la fila «Te llega al mes» de «Tu mes» (data-f=sSal)."""
+    """v7.64 (spec L32 7c-a): el campo del aguinaldo (#agui) ya no está en Tu plata: vive en la hoja «Lo que te llega al mes», que se abre con la fila «Te llega al mes» de «Tu mes» (data-f=sSal).
+    v7.66 (spec 6o.2 b): la hoja abre con cajitas; «Cambiar» abre los campos y el del aguinaldo es #sAgui."""
     await P.ir('savings'); await P.pg.click('#payOrder [data-f=sSal]'); await P.esperar(550)
+    await P.pg.click('#sheet [data-action=ing-edit]'); await P.esperar(450)
 
 # ---------------------------------------------------------------- estado rico para recorrer todos los campos
 RICO = [deuda('t1', 'Tarjeta', 'card', 620000, 55500, 15, apr=36), deuda('p1', 'Carro', 'loan', 9200000, 250000, 10, apr=11.5, ins=18000),
@@ -317,7 +319,7 @@ MONTOS_HOJAS = [
     ('Gasto del año nuevo', "()=>shYearly('')", '#yAmt', None),
     ('Gasto del año', "()=>shYearly('y1')", '#yAmt', 120000),
     ('Lo básico', "()=>shEss()", '#eEss', 400000),
-    ('Ajustes · salario', "()=>shSetField('sal')", '#sSal', 900000),
+    ('Ajustes · salario', "()=>shIng(true)", '#sSal', 900000),   # v7.66 · 6o.2 b: el campo está detrás de «Cambiar» (shIng(true) es la hoja con los campos abiertos)
     ('Ajustes · lo básico', "()=>shSetField('ess')", '#sEss', 400000),
     ('Ajustes · ahorro al mes', "()=>shSetField('fund')", '#sFund', 20000),
 ]
@@ -408,7 +410,7 @@ async def m_02(E, o):
     P = await E.nueva(estado_rico())
     await barrido_hojas(P, o, et)
     await abrir_aguinaldo(P)
-    await barrido_monto(P, o, et, 'Lo que te llega al mes · aguinaldo', '#agui')
+    await barrido_monto(P, o, et, 'Lo que te llega al mes · aguinaldo', '#sAgui')
     await P.cerrar()
     P = await E.nueva(estado_rico())
     await barrido_wizard(P, o, et)
@@ -589,13 +591,13 @@ async def m_07(E, o):
     await P.pg.click('[data-action=debt-save]'); await P.esperar(400)
     o.eq(f'{et} · Guardar escribe solo lo que cambiaste', await P.ev("()=>{const d=S.debts.find(x=>x.id==='t1');return [d.balance,d.min]}"), [580000, 48000])
     # Ajustes: «Atrás» sin tocar no pregunta «¿Salir sin guardar?»; con un cambio real sí
-    await abrir(P, "()=>shSetField('sal')")
-    await P.pg.click('[data-action=set-back]'); await P.esperar(400)
+    await abrir(P, "()=>shIng(true)")   # v7.66 · 6o.2 b: los campos del ingreso, detrás de «Cambiar»; su «Atrás» es ing-back
+    await P.pg.click('[data-action=ing-back]'); await P.esperar(400)
     o.eq(f'{et} · Ajustes · «Atrás» sin tocar no pregunta', await P.ev("()=>askOpen()"), False)
     await P.cerrar_hojas()
-    await abrir(P, "()=>shSetField('sal')")
+    await abrir(P, "()=>shIng(true)")
     await teclear(P, '#sSal', '950000')
-    await P.pg.click('[data-action=set-back]'); await P.esperar(400)
+    await P.pg.click('[data-action=ing-back]'); await P.esperar(400)
     o.eq(f'{et} · Ajustes · «Atrás» con un cambio real sí pregunta', await P.ev("()=>askOpen()"), True)
     # «Ya pagué»: el interés que la app recalcula al cambiar el monto sale con la misma forma y no cuenta como escrito (spec 6l U2, reglas 4 y 5; «se ve 18,600»)
     await P.cerrar()
@@ -816,8 +818,8 @@ async def m_12(E, o):
     await P.cerrar_hojas()
     await abrir_aguinaldo(P)
     ancho0 = await ancho_pagina(P)
-    await barrido_monto(P, o, et, 'Lo que te llega al mes · aguinaldo', '#agui')
-    await teclear(P, '#agui', '123456789012')
+    await barrido_monto(P, o, et, 'Lo que te llega al mes · aguinaldo', '#sAgui')
+    await teclear(P, '#sAgui', '123456789012')
     o.si(f'{et} · Lo que te llega al mes · el ancho de la página no crece con un número largo', await ancho_pagina(P) <= ancho0 + 1, [ancho0, await ancho_pagina(P)])
     o.eq(f'{et} · sin errores de consola', P.errs, [])
     await P.cerrar()
@@ -829,9 +831,10 @@ async def m_13(E, o):
     # (a) Tu plata · aguinaldo: al salir del campo (change) la app guarda y vuelve a dibujar la pestaña con el monto que guardó
     P = await E.nueva(estado_rico())
     await abrir_aguinaldo(P)
-    await teclear(P, '#agui', '1234567')
-    await P.ev("()=>document.getElementById('agui').blur()"); await P.esperar(700)   # blur y no Tab: el Tab del WebKit de Playwright no siempre suelta el campo; el evento `change` es el mismo
-    o.eq(f'{et} · aguinaldo · al salir del campo la app guarda y redibuja: sigue «1,234,567»', [await valor(P, '#agui'), await P.ev("()=>S.aguinaldo")], ['1,234,567', 1234567])
+    await teclear(P, '#sAgui', '1234567')
+    # v7.66 · 6o.2 b: ya no se guarda al salir del campo; «Guardar» guarda y vuelve a las cajitas, y «Cambiar» vuelve a dibujar el campo con lo guardado
+    await P.pg.click('#sheet [data-action=ing-save]'); await P.esperar(500); await P.pg.click('#sheet [data-action=ing-edit]'); await P.esperar(450)
+    o.eq(f'{et} · aguinaldo · «Guardar» guarda y al volver a «Cambiar» el campo se dibuja otra vez: sigue «1,234,567»', [await valor(P, '#sAgui'), await P.ev("()=>S.aguinaldo")], ['1,234,567', 1234567])
     await P.cerrar()
     # (b) Armá tu plan: escribir, Siguiente, Atrás; escribir en el 3 y volver; el tema en medio
     P = await E.nueva(estado_rico())

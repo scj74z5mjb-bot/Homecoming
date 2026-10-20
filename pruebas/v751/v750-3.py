@@ -78,9 +78,10 @@ async def main():
           await pg.evaluate("closeSheet(true);tab='today';render()"); await pg.wait_for_timeout(400)
           h0=await hora(pg); e0=await pg.evaluate("(S.earned||[]).slice()")
           await pg.evaluate("shSettings('sSal')"); await pg.wait_for_timeout(300)   # 16a (6l Q)
+          await pg.click('[data-action=ing-edit]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.2 b: el campo, detrás de «Cambiar»
           await poner(pg,'#sSal','₡950.000'+LRM,modo)
           campo=await pg.evaluate("$('sSal').value")
-          await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(600)
+          await pg.click('[data-action=ing-save]'); await pg.wait_for_timeout(600)   # v7.66 · «Guardar» de la hoja del ingreso
           await pg.evaluate("closeSheet(true);tab='today';render()"); await pg.wait_for_timeout(400)
           sal=await pg.evaluate("S.salary"); h1=await hora(pg); e1=await pg.evaluate("(S.earned||[]).slice()")
           await pg.reload(); await pg.wait_for_timeout(500)

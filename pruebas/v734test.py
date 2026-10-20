@@ -71,7 +71,8 @@ async def main():
     await pg.evaluate("tab='savings';render()")
     await pg.evaluate("S.debts=S.debts.filter(d=>debtType(d)!=='card');save();render()"); await w(pg)
     # spec 6l T6: cambiar_before_amount era del recibo (shUntil), que se quitó
-    R['agui_suggests']=await pg.evaluate("t('agui_plan',{amount:'a',fund:'b',debt:'c',name:'d',you:'e'}).includes('te sugiero')")
+    R['agui_suggests']=await pg.evaluate("(S.aguinaldo=500000,S.aguiYear=today().getFullYear(),shSetField('sal'),(document.getElementById('ingSug')||{}).textContent||'').includes('te sugiero')")   # v7.66 · spec 6o.2 c: la sugerencia en filas de la hoja del ingreso (agui_plan se borró)
+    await pg.evaluate("closeSheet(true);S.aguinaldo=0;save()")
     await pg.evaluate("shEss()"); await w(pg); te=await pg.inner_text('#sheetBody')
     R['ess_examples']='Casa, comida, pasajes, recibos' in te and 'ya está en Deudas' in te and 'Lo de vez en cuando' in te  # v7.65 (6n.9 e y anexo A): ess_sheet_b, ess_help y ess_help2 cortas
     await pg.evaluate("closeSheet(true);shSettings('sSal')"); await w(pg); R['settings_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#sheetBody')

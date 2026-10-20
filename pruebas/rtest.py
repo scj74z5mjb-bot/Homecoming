@@ -501,25 +501,32 @@ async def r03(nueva):
 # ---------- R3: «Te llega al mes» abre la hoja del ingreso ----------
 async def r04(nueva):
     """(R3) Tocar «Te llega al mes» abre la hoja del ingreso («Lo que te llega al mes», un campo) encima de Tu plata. Guardar ₡1,500,000
-       te deja en Tu plata con la fila en ₡1,500,000 y el número de arriba y el total en ₡91,292 (1,500,000 − 800,000 − 520,000 − 60,000 − 28,708)."""
+       (v7.66, spec 6o.2: por «Cambiar»; «Guardar» vuelve a las cajitas y su «Atrás» cierra la hoja) te deja en Tu plata con la fila en ₡1,500,000 y el número de arriba y el total en ₡91,292 (1,500,000 − 800,000 − 520,000 − 60,000 − 28,708)."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
     abrio = await tocar(pg, fila_js(INGRESO_RE), 'ing')
     R['ok_la_fila_se_toca'] = abrio
     hj = await pg.evaluate("__rt.hoja()")
     R['hoja'] = {'abierta': hj['abierta'], 'h3': hj['h3'], 'texto': hj['texto'][:120]}
+    # v7.66 · spec 6o.2 (Wilmer 20 oct, «2A»): la hoja abre con tres cajitas y «Cambiar»; «Cambiar» abre los campos: el ingreso (#sSal) primero, el día y el aguinaldo
+    # (antes de la v7.66: dos campos, #sSal y #agui, a la vista al abrir)
+    R['cajitas'] = await pg.evaluate("!!document.querySelector('#sheetBody #ingCajitas')&&!document.querySelector('#sheetBody input')")
+    if abrio and R['cajitas']:
+        await tocar(pg, "document.querySelector('#sheetBody [data-action=ing-edit]')", 'cambiar')
     R['campos'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody input')].filter(i=>i.type!=='hidden').map(i=>i.id)")
-    # v7.64 · spec L32 7c-a: el aguinaldo pasa a esta hoja, debajo del ingreso («Tu aguinaldo», campo #agui): dos campos, y el primero es el del ingreso (#sSal)
-    R['ok_abre_la_hoja_del_ingreso'] = abrio and hj['abierta'] and 'Lo que te llega al mes' in hj['texto'] and R['campos'] == ['sSal', 'agui']
+    R['ok_abre_la_hoja_del_ingreso'] = abrio and hj['abierta'] and 'Lo que te llega al mes' in hj['texto'] and R['cajitas'] and R['campos'] == ['sSal', 'sPay', 'sAgui']
     R['ok_encima_de_tu_plata'] = abrio and await pg.evaluate("__rt.pestana()") == 'savings'
     if R['ok_abre_la_hoja_del_ingreso']:
         await pg.fill('#sSal', '1500000')
         await tocar(pg, "[...document.querySelectorAll('#sheetBody button')].find(b=>/^(Guardar|Save)$/.test(__rt.N(b.textContent)))", 'g', 900)
-    R['despues'] = await leer_lista(pg) if abrio else None
     R['pestana_despues'] = await pg.evaluate("__rt.pestana()")
+    # v7.66 · 6o.2 b: «Guardar» vuelve a las cajitas (la hoja sigue abierta, con el monto nuevo); su «Atrás» cierra y queda Tu plata (antes «Guardar» cerraba la hoja)
+    R['ok_guardar_vuelve_a_tu_plata'] = abrio and await pg.evaluate("__rt.abierta()&&!!document.querySelector('#sheetBody #ingCajitas')&&__rt.N(document.getElementById('ingMonth').textContent).includes('₡1,500,000')")
+    await tocar(pg, "document.querySelector('#sheetBody [data-action=sheet-back]')", 'atras', 700)
+    R['ok_guardar_vuelve_a_tu_plata'] = R['ok_guardar_vuelve_a_tu_plata'] and not await pg.evaluate("__rt.abierta()") and await pg.evaluate("__rt.pestana()") == 'savings'
+    R['despues'] = await leer_lista(pg) if abrio else None
     d = R['despues'] or {}
     ing = [f for f in d.get('filas', []) if f['label'] == 'Te llega al mes']
-    R['ok_guardar_vuelve_a_tu_plata'] = abrio and not await pg.evaluate("__rt.abierta()") and R['pestana_despues'] == 'savings'
     R['ok_fila_numero_y_total_cambian'] = bool(ing) and ing[0]['monto'] == 1500000 and d.get('arriba') == 91292 and d.get('total') == 91292
     R['errores'] = errs; await ctx.close(); return R
 
@@ -1109,9 +1116,11 @@ async def rc5(nueva):
     await ir(pg, 'today')
     R['ok_octubre_no_lo_pide'] = 'Tu aguinaldo' not in await pg.evaluate("document.getElementById('view').textContent")
     await ir(pg, 'savings')
-    # v7.64 · spec L32 7c-a: el aguinaldo se anota en la hoja «Lo que te llega al mes» (el campo #agui es el mismo; se guarda al salir del campo) y la sugerencia sale ahí mismo
+    # v7.64 · spec L32 7c-a: el aguinaldo se anota en la hoja «Lo que te llega al mes» y la sugerencia sale ahí mismo. v7.66 · 6o.2 b: por «Cambiar», el campo #sAgui
+    # y «Guardar» (antes el campo #agui, que se guardaba al salir)
     R['pre_abrio_la_hoja'] = await tocar(pg, fila_js(INGRESO_RE), 'ing')
-    await pg.fill('#agui', '1000000'); await pg.dispatch_event('#agui', 'change'); await quieto(pg, 300, 3000)
+    await tocar(pg, "document.querySelector('#sheetBody [data-action=ing-edit]')", 'cambiar')
+    await pg.fill('#sAgui', '1000000'); await tocar(pg, "document.querySelector('#sheetBody [data-action=ing-save]')", 'guardar', 700)
     R['ok_plan_del_aguinaldo'] = 'te sugiero' in await pg.evaluate("document.getElementById('sheetBody').textContent")
     R['errores'] = errs; await ctx.close(); return R
 

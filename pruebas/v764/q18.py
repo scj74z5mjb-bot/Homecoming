@@ -20,6 +20,11 @@ nada del aguinaldo; una maqueta con las alas en la hoja la hace fallar.
 Supuestos: «la deuda que toca» es Visa en EST con los dos caminos (es la de menor saldo y la de tasa más alta), así que el modelo no depende del
 camino; la raya es un <hr>, un elemento de 3 px o menos de alto y de la mitad del ancho o más, o el borde de arriba del bloque del aguinaldo,
 entre sal_hint y agui_t; el foco se lee en document.activeElement después de 800 ms.
+v7.66 (spec 6o.2, C11; Wilmer 20 oct, «2A»): la hoja cambió a tres cajitas y «Cambiar», y esta prueba se puso al día en el mismo commit. Lo que ya no
+vale se quitó: sal_hint, la raya, «Tu aguinaldo» (agui_t) y agui_sub (6o.2 a: salen y se borran), el orden de arriba abajo y «se guarda al salir del
+campo» (6o.2 b: guarda «Guardar»). Lo que sigue: la hoja de f_salary trae el aguinaldo (la cajita ing_agui con el monto y ing_agui_when), sin las
+alas; la sugerencia da los mismos montos de la v7.63, ahora en filas (ing_sug_fund, ing_sug_debt, ing_sug_you); otro monto por «Cambiar» y «Guardar»
+se guarda y la hoja muestra la sugerencia nueva; «Atrás» cierra sin preguntar; el paso «Tu aguinaldo» abre la hoja con el foco en el campo agui_amount.
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,21 +55,16 @@ for (_l, _c), _v in V763.items():
     _e = EST(fund=FONDO_B) if _c == 'B' else EST()
     assert _PL[_l].format(**sugerencia(_e, 1000000 if _c == 'B' else 500000)) == _v, (_l, _c)
 
-HOJA_JS = r"""
-const [hint,aT,aS,aL,plan]=arg;const S_=document.getElementById('sheet');if(!S_||!S_.classList.contains('open'))return null;const W=S_.getBoundingClientRect().width;
-const uno=k=>{const L=busca(S_,k,'igual');return L[0]||null};const h=uno(hint),at=uno(aT),as=uno(aS),al=uno(aL);
-let ai=null;if(al){ai=al.htmlFor?document.getElementById(al.htmlFor):null;if(!ai){const ins=[...S_.querySelectorAll('input')];ai=ins.find(i=>al.compareDocumentPosition(i)&Node.DOCUMENT_POSITION_FOLLOWING)||null}}
-const ins=[...S_.querySelectorAll('input')].filter(vis);const sal=ins.find(i=>i!==ai&&h&&(h.compareDocumentPosition(i)&Node.DOCUMENT_POSITION_PRECEDING))||null;
-const pl=plan?(busca(S_,plan,'igual')[0]||busca(S_,plan,'contiene')[0]||null):null;
-let raya=false;if(h&&at){const y0=h.getBoundingClientRect().bottom-1,y1=at.getBoundingClientRect().top+1;
-  for(const x of S_.querySelectorAll('*')){const r=x.getBoundingClientRect();if(r.top<y0||r.top>y1)continue;
-    if(x.tagName==='HR'){raya=true;break}if(r.height<=3&&r.width>=.5*W&&r.width>0&&(conFondo(x)||conBorde(x)||parseFloat(getComputedStyle(x).borderTopWidth)>0)){raya=true;break}
-    if(x.contains(at)&&!x.contains(h)&&parseFloat(getComputedStyle(x).borderTopWidth)>0&&getComputedStyle(x).borderTopStyle!=='none'){raya=true;break}}}
+ALAS_JS = r"""
+const S_=document.getElementById('sheet');if(!S_||!S_.classList.contains('open'))return null;
 let alas=null;try{const d=document.createElement('div');d.innerHTML=art('wings');const i=d.querySelector('img,image');const src=i?(i.getAttribute('src')||i.getAttribute('href')||''):'';
   if(src)alas=[...S_.querySelectorAll('img,image')].some(x=>(x.getAttribute('src')||x.getAttribute('href')||'').slice(0,400)===src.slice(0,400))}catch(e){alas=null}
-if(ai)ai.setAttribute('data-q18','agui');
-const top=e=>e?Math.round(e.getBoundingClientRect().top*10)/10:null;
-return {sal:top(sal),hint:top(h),raya,aT:top(at),aS:top(as),ai:top(ai),plan:top(pl),alas,foco_en_agui:!!ai&&document.activeElement===ai,foco:document.activeElement&&(document.activeElement.id||document.activeElement.tagName)}"""
+const a=document.activeElement,l=a&&a.id?S_.querySelector('label[for="'+a.id+'"]'):null;
+return {alas,foco:l?l.textContent.trim():(a&&(a.id||a.tagName))}"""
+
+
+def plano(s):
+    return ' '.join((s or '').replace('\u00a0', ' ').replace('\u202f', ' ').split())
 
 
 async def hoja_salario(pg):
@@ -72,8 +72,12 @@ async def hoja_salario(pg):
     return await tocar_marcado(pg, "const L=busca(view(),arg,'empieza');for(const e of L){const b=botonDe(e);if(b)return b}return null", await t(pg, 'f_salary'))
 
 
-async def leer(pg, plan):
-    return await pg.evaluate(js(HOJA_JS), [await t(pg, 'sal_hint'), await t(pg, 'agui_t'), await t(pg, 'agui_sub'), await t(pg, 'agui_amount'), plan])
+async def filas_esperadas(pg, sg):
+    return [await t(pg, 'ing_sug_fund') + ' ' + sg['fund'], await t(pg, 'ing_sug_debt', name=sg['name']) + ' ' + sg['debt'], await t(pg, 'ing_sug_you') + ' ' + sg['you']]
+
+
+async def boton_hoja(pg, texto):
+    return await tocar_marcado(pg, "const L=busca(document.getElementById('sheet'),arg,'igual').map(e=>botonDe(e)||e).filter(vis);return L[L.length-1]||null", texto, espera=650)
 
 
 async def caso(nueva):
@@ -88,29 +92,29 @@ async def caso(nueva):
             ctx, pg, errs = await nueva(W=W, H=H, est=est)
             ok = await hoja_salario(pg)
             R[f'ok_control_{k}_abre_f_salary'] = ok and await abierta(pg) and await titulo_hoja(pg) == await t(pg, 'f_salary')
-            d = await leer(pg, V763[(lang, c)])
-            R[f'info_{k}'] = d
-            d = d or {}
-            R[f'ok_control_{k}_campo_y_sal_hint'] = d.get('sal') is not None and d.get('hint') is not None
-            orden = [d.get(x) for x in ('sal', 'hint', 'aT', 'aS', 'ai', 'plan')]
-            R[f'ok_{k}_esta_el_aguinaldo'] = all(x is not None for x in orden[2:5])
-            R[f'ok_{k}_raya_entre_el_ingreso_y_el_aguinaldo'] = bool(d.get('raya'))
-            R[f'ok_{k}_en_orden'] = all(x is not None for x in orden) and all(a < b for a, b in zip(orden, orden[1:]))
-            R[f'ok_{k}_misma_sugerencia_que_la_v763'] = d.get('plan') is not None
+            txt = plano(await texto_hoja(pg))
+            R[f'info_{k}_texto'] = txt[:400]
+            R[f'ok_{k}_esta_el_aguinaldo'] = (await t(pg, 'ing_agui') + ' ' + money(ag) + ' ' + await t(pg, 'ing_agui_when')) in txt
+            sg = sugerencia(EST(**{x: est[x] for x in ('debts', 'essentials')}, fund=est['fund']), ag)
+            R[f'ok_{k}_misma_sugerencia_que_la_v763'] = all(f in txt for f in await filas_esperadas(pg, sg)) and _PL[lang].format(**sg) == V763[(lang, c)]
+            d = await pg.evaluate(js(ALAS_JS)) or {}
             R[f'ok_{k}_sin_las_alas'] = d.get('alas') is False
-            R[f'info_{k}_texto'] = (await texto_hoja(pg))[:400]
-            if c == 'A' and d.get('ai') is not None:
-                # otro monto: se guarda al salir del campo
+            if c == 'A':
+                # otro monto: «Cambiar», el campo del aguinaldo, «Guardar»
                 nuevo = 1000000
-                await pg.fill('#sheet [data-q18=agui]', '1,000,000')
-                await pg.locator('#sheet [data-q18=agui]').press('Tab'); await esperar(pg, 700)
+                await boton_hoja(pg, await t(pg, 'r_change'))
+                idg = await pg.evaluate("(L)=>{const l=[...document.querySelectorAll('#sheet label')].find(x=>x.textContent.trim()===L);return l?l.htmlFor:null}", await t(pg, 'agui_amount'))
+                if idg:
+                    await pg.fill('#' + idg, '1,000,000')
+                    await boton_hoja(pg, await t(pg, 'save'))
                 st = await estado_app(pg)
-                R[f'ok_{k}_se_guarda_al_salir_del_campo'] = bool(st) and round(st.get('aguinaldo') or 0) == nuevo
-                esp = (await t(pg, 'agui_plan', **sugerencia(EST(**{x: est[x] for x in ('debts', 'essentials')}, fund=est['fund']), nuevo)))
+                R[f'ok_{k}_se_guarda_con_guardar'] = bool(idg) and bool(st) and round(st.get('aguinaldo') or 0) == nuevo
+                sg2 = sugerencia(EST(**{x: est[x] for x in ('debts', 'essentials')}, fund=est['fund']), nuevo)
+                esp = await filas_esperadas(pg, sg2)
                 R[f'info_{k}_sugerencia_nueva'] = esp
-                R[f'ok_{k}_sugerencia_nueva_en_la_hoja'] = await abierta(pg) and esp in (await texto_hoja(pg))
-                atras = await t(pg, 'ob_back')
-                await tocar_marcado(pg, "const L=busca(document.getElementById('sheet'),arg,'igual').map(e=>botonDe(e)||e).filter(vis);return L[L.length-1]||null", atras, espera=650)
+                txt2 = plano(await texto_hoja(pg))
+                R[f'ok_{k}_sugerencia_nueva_en_la_hoja'] = await abierta(pg) and all(f in txt2 for f in esp)
+                await boton_hoja(pg, await t(pg, 'ob_back'))
                 st = await estado_app(pg)
                 R[f'ok_{k}_atras_sin_preguntar'] = not await confirmacion_abierta(pg) and not await abierta(pg)
                 R[f'ok_{k}_queda_guardado'] = bool(st) and round(st.get('aguinaldo') or 0) == nuevo
@@ -126,10 +130,10 @@ async def caso(nueva):
         if hay:
             await tocar_marcado(pg, "const L=busca(view(),arg,'empieza');for(const e of L){const b=botonDe(e);if(b)return b}return null", paso, espera=900)
             tit = await titulo_hoja(pg)
-            d = await leer(pg, None)
+            d = await pg.evaluate(js(ALAS_JS))
             R[f'info_{k}'] = {'titulo': tit, 'hoja': d}
             R[f'ok_{k}_abre_la_hoja_del_ingreso'] = await abierta(pg) and tit == await t(pg, 'f_salary')
-            R[f'ok_{k}_foco_en_el_aguinaldo'] = bool(d and d.get('foco_en_agui'))
+            R[f'ok_{k}_foco_en_el_aguinaldo'] = bool(d) and d.get('foco') == await t(pg, 'agui_amount')   # v7.66 · 66-Q4: con los campos abiertos
         await cerrar_hoja(pg)
         R[f'errores_{k}'] = errs; await ctx.close()
     return R

@@ -2,7 +2,9 @@
 Ajustes sin preguntar. En la hoja de un dato, el rótulo que repite el título se esconde a la vista y el lector de pantalla lo sigue leyendo.
 T4a (Wilmer, 6 oct): «Atrás» en --text. Maqueta 06-ajustes-atras.png.
 CONTROL: el título de la hoja es el rótulo del dato y «Guardar» está (pasa con 1ab6204).
-Falla con 1ab6204: la hoja de un dato trae solo «Guardar» (q12: «un solo botón») y el rótulo del campo se ve, repetido bajo el título."""
+Falla con 1ab6204: la hoja de un dato trae solo «Guardar» (q12: «un solo botón») y el rótulo del campo se ve, repetido bajo el título.
+v7.66 (spec 6o.2 b): «Lo que te llega al mes» abre con cajitas; la prueba toca «Cambiar» para llegar a su campo y, al salir, el «Atrás» de los campos
+vuelve a las cajitas y el de las cajitas a Ajustes (los dos sin preguntar si no cambiaste nada)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _tui import *
@@ -22,6 +24,8 @@ async def caso(nueva, motor):
             tit = await pg.evaluate("(k)=>I18N.es[k]", k)
             await ajustes_abrir(pg)
             ok = await tocar_fila_ajuste(pg, tit)
+            if k == 'f_salary' and ok:   # v7.66 · spec 6o.2 b: la hoja del ingreso abre con cajitas; sus campos, «Guardar» y su «Atrás» están detrás de «Cambiar»
+                await pg.click('#sheet [data-action=ing-edit]'); await esperar(pg, 500)
             d = await dato(pg, tit)
             R[f'{tema}_{k}'] = d
             if not ok or not d['titulo'] or (cid and d['guardar'] is None):
@@ -44,6 +48,8 @@ async def caso(nueva, motor):
                     malos_lector_arbol.append(k)
             if d['atras']:
                 await tocar_atras_dato(pg)
+                if k == 'f_salary' and await pg.locator('#sheet #ingCajitas').count():   # v7.66 · 6o.2 b: el «Atrás» de los campos vuelve a las cajitas; el de las cajitas, a Ajustes
+                    await pg.click('#sheet [data-action=sheet-back]'); await esperar(pg, 600)
                 v = await pg.evaluate("(id)=>{const e=id&&document.getElementById(id);const c=document.getElementById('confirm');return {campo:!!e&&e.getClientRects().length>0,confirm:!!c&&c.classList.contains('open')}}", cid)
                 mas = await fila_ajuste(pg, await pg.evaluate("I18N.es.set_more"))
                 if v['campo'] or v['confirm'] or not mas:

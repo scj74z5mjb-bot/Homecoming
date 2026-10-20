@@ -387,8 +387,12 @@ async def q13(nueva):
 
     async def poner(rotulo, campo, valor):
         await fila(pg, rotulo)
+        if campo == 'sSal':   # v7.66 · spec 6o.2 b: la hoja del ingreso abre con cajitas; el campo está detrás de «Cambiar»
+            await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)
         ok = await pg.locator('#' + campo).count() == 1 and await titulo(pg) == rotulo
         await pg.fill('#' + campo, valor); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+        if campo == 'sSal' and await pg.locator('#sheetBody #ingCajitas').count():   # v7.66 · «Guardar» vuelve a las cajitas; su «Atrás», a Ajustes
+            await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 500)
         return ok and await titulo(pg) == 'Ajustes'
     R['ok_sal0'] = await poner('Lo que te llega al mes', 'sSal', '0') and await pg.evaluate("S.salary") == 1450000
     R['ok_sal'] = await poner('Lo que te llega al mes', 'sSal', '1,200,000') and await pg.evaluate("S.salary") == 1200000
@@ -450,8 +454,10 @@ async def q16(nueva):
     # spec 6l T6 opción A: el recibo se quitó; «Te llega al mes» de «Tu mes» (Tu plata) abre la misma hoja chica
     await pg.evaluate("tab='savings';render()"); await esperar(pg, 500)
     await pg.click('#payOrder [data-action=settings][data-f=sSal]'); await esperar(pg, 500)
+    await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)   # v7.66 · spec 6o.2 b: el campo, detrás de «Cambiar»
     R['ok_abre_salario'] = await titulo(pg) == 'Lo que te llega al mes' and await pg.locator('#sSal').count() == 1
     await pg.fill('#sSal', '1300000'); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+    await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 500)   # v7.66 · «Guardar» vuelve a las cajitas; su «Atrás» cierra
     R['ok_tu_mes_al_dia'] = not await pg.evaluate("sheetOpen()") and '₡1,300,000' in await pg.inner_text('#payOrder') and await pg.evaluate("S.salary") == 1300000   # antes ok_vuelve_al_recibo
     await ctx.close()
     for W in (320, 360, 390):
@@ -1342,8 +1348,10 @@ async def q46(nueva):
         await inyectar(pg, est_ajustes(name='Ana'))
         await abrir_ajustes(pg)
         await pg.click('#view .set-scr [data-k=sal]'); await esperar(pg, 500)   # spec 6l T4d
+        await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)   # v7.66 · spec 6o.2 b
         await pg.fill('#sSal', '1000000000000000000000')
-        await pg.click('#sheetBody [data-action=set-save]'); await esperar(pg, 700)
+        await pg.click('#sheetBody [data-action=ing-save]'); await esperar(pg, 700)
+        await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 600)
         m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].map(b=>{const d=b.querySelector('.dl').getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
           return {filas:o,sw:[document.documentElement.scrollWidth,document.documentElement.clientWidth]}}""")   # spec 6l T4d
         R[f'w{W}'] = m

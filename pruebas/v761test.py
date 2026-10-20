@@ -111,9 +111,9 @@ async def p16(nueva):
 
 # ---------------------------------------------------------------- p13 · «twice a month» en inglés
 H3_EN = 'Paid twice a month: add both. If it changes, use a slow month.'
-SAL_EN = 'If you are paid twice a month, add both. If what comes in changes, use a slow month. If you run a business, use what you take home.'
+SAL_EN = 'If you are paid twice a month, add both.'   # v7.66 · spec 6o.2 a (C9, C11): de sal_hint queda solo la quincena, ing_quin (el resto sale de la hoja)
 H3_ES = 'Quincena: sumá las dos. Si cambia, poné un mes flojo.'   # v7.65 · spec 6n.9, anexo A n.º 23
-SAL_ES = 'Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa.'
+SAL_ES = 'Si te pagan por quincena, sumá las dos.'   # v7.66 · ing_quin; antes sal_hint con «mes flojo» y «negocio»
 
 
 async def p13(nueva):
@@ -137,7 +137,7 @@ async def p13(nueva):
     await abrir_ajustes(pg); await pg.click('[data-action=set-f][data-k=sal]'); await esperar(pg, 500)
     R['p13_en_ajustes_salario'] = await txt(pg, '#sheetBody .hint')
     R['ok_p13_en_ajustes_salario'] = R['p13_en_ajustes_salario'] == SAL_EN
-    d = await pg.evaluate("()=>({es:[I18N.es.ob_h3note,I18N.es.sal_hint],en:Object.entries(I18N.en).filter(([k,v])=>typeof v==='string'&&/two weeks|biweekly|fortnight/i.test(v)).map(e=>e[0])})")
+    d = await pg.evaluate("()=>({es:[I18N.es.ob_h3note,I18N.es.ing_quin],en:Object.entries(I18N.en).filter(([k,v])=>typeof v==='string'&&/two weeks|biweekly|fortnight/i.test(v)).map(e=>e[0])})")
     R['ok_p13_es_no_cambia'] = d['es'] == [H3_ES, SAL_ES]
     R['p13_en_con_dos_semanas'] = d['en']
     R['ok_p13_en_ninguna_dice_every_two_weeks'] = d['en'] == []
