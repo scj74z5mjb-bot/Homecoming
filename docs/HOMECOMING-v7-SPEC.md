@@ -2179,6 +2179,8 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 | **Ensayo** | Wilmer, en su iPhone, con la URL final de `beta`, de día y de noche: el recorrido completo como persona nueva; el inglés revisado por una persona (12 oct); `whatsapp://` y `wa.me` desde la app instalada. **Un Android prestado:** abrir desde WhatsApp, instalar y «Contanos» | Su tiempo y un Android |
 | **Beta** | 5 a 8 personas. Desde aquí, todo arreglo pasa por `beta-prueba` antes de `beta` | Su sí |
 
+**Orden del 20 oct (manda sobre las filas v7.66, v7.68 y v7.70 de la tabla):** Wilmer contestó «v7.66: 1A 2A 3aB 3bA» (hilo de Diseño, 20 oct 01:56:57Z). Con 3aB, «¿Ya pagaste?» sale de la v7.66 a una versión propia, la **v7.67** (mes que empieza, día de pago en la bienvenida). En la tarjeta «¿Qué va primero después de «Tu mes»: el PRO o «¿Ya pagaste?»?» eligió **«PRO primero»** (20 oct 03:04Z, según la directora del project; no vi el toque). El orden queda: v7.65 Textos, v7.66 Tu mes, **v7.70 PRO**, **v7.67 ¿Ya pagaste?**, v7.72 Bienvenida viva (en paralelo), v7.74 Lista. Si no da el tiempo, la v7.67 sale de la beta y entra después. El borrador de la v7.67 y su revisión siguen; la construcción del PRO va antes.
+
 **Por qué este orden**
 - La matemática va antes que lo nuevo (regla 10): el interés y W1/W2 cambian números que la guía y la encuesta van a nombrar.
 - M va antes de la beta: cambia cómo se escribe cada monto.
