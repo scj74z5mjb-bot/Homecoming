@@ -2863,6 +2863,8 @@ Escritas por quien construye (no había otro agente para escribirlas; se dice en
 
 ## 6p. La bienvenida viva (v7.72)
 
+- **Decidido por Wilmer (20 oct, 21:39:29Z = 3:39 p. m. CR, hilo de App, página https://claude.ai/artifact/GFVgF1oEjFkqQoXcJAj7Cg):** «Bienvenida: 1 A · 2 B». 1 A: el fondo del texto sigue en `--calle` (#C7DFF7 / #323D5B); con esto el color queda aprobado y la excepción de `v764/q24.py` se queda. 2 B: a 320 px, mientras «Empezar» va pegado abajo, el renglón de arriba se funde hacia «Empezar» (unos 28 px sobre el halo, del color del fondo a transparente, sin colores nuevos) en vez del corte seco; con «Empezar» en su sitio no hay fundido. Falta construir 2 B, con su prueba.
+
 Escrito el 20 oct (02:05Z) por el hilo que porta la bienvenida en paralelo con App (rama `proto/v772-bienvenida-n9s7vl`, sale de `proto/v764`). La une App después de la v7.66. Reemplaza a 6e9 H (la casa que se mueve) en el paso 0 de la bienvenida. La fuente es el paquete de Diseño: `docs/investigacion/2026-10-17/bienvenida-app/PARA-APP.md` de `claude/investigacion-finerd` (9e6e57a), con la Q con cielo `da45823b` (`ARRIBA=techo`, «qc10»).
 
 ### Lo que decidió Wilmer (libro de Diseño, filas TANDA-17, CIELO-TEL y VIVA-17)
