@@ -17,6 +17,9 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v764 import AQUI, TX, solo_este  # noqa: E402
 
+# v7.66 (spec 6o.1 d, 6o.2 a y 6o.7): estas claves de la v7.63 se borran a propósito; pueden faltar, pero si están tienen que decir lo de la v7.63
+BORRADAS_V766 = {'mn_week', 'sal_hint', 'agui_t', 'agui_sub', 'agui_plan'}
+
 
 async def caso(nueva):
     R = {}
@@ -29,7 +32,7 @@ async def caso(nueva):
             R[f'info_{lang}_nuevos_distintos'] = malos
             R[f'ok_{lang}_nuevos_como_el_spec'] = not malos
             base = json.load(open(os.path.join(AQUI, 'textos_v763.json'), encoding='utf-8'))[lang]
-            cambiados = {k: [v, d[lang].get(k)] for k, v in base.items() if d[lang].get(k) != v}
+            cambiados = {k: [v, d[lang].get(k)] for k, v in base.items() if d[lang].get(k) != v and not (k in BORRADAS_V766 and k not in d[lang])}
             R[f'info_{lang}_sin_cambio_distintos'] = cambiados
             R[f'ok_{lang}_sin_cambio_iguales_a_la_v763'] = not cambiados
             R[f'ok_{lang}_sin_px_'] = not [k for k in d[lang] if k.startswith('px_')]
