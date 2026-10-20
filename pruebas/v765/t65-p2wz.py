@@ -7,7 +7,8 @@ Lo que pide el spec:
   - la pregunta corta: «¿Cuánto más podés pagar cada mes?» / «How much more can you pay each month?» (wz2_h del anexo A, sin {mins});
   - wz2_fact, wz2_fact_one_card y wz2_fact_one_loan se borran del diccionario.
 Qué mide, en ES y EN: tres deudas (₡15,000 + ₡12,000 + ₡8,000 = ₡35,000), una tarjeta sola (₡15,000) y un préstamo solo (₡40,000);
-la cajita con su rótulo, el monto del modelo (la suma de los mínimos, escrita aquí) y la línea de abajo; el monto sale una sola vez en el paso;
+la cajita con su rótulo, el monto del modelo (la suma de los mínimos, escrita aquí) y la línea de abajo; el monto sale una sola vez antes
+del campo (la ayuda de debajo del campo es la de la v7.64);
 la pregunta corta; ninguna frase wz2_fact; a 320 y a 440 la cajita entra en la pantalla y el monto no se corta.
 Control: el paso 2 se dibuja (su rótulo de arriba, wz2_eb, y el campo).
 Con la v7.64 falla: no hay cajita, la pregunta lleva el monto y están las tres frases. Mutantes: «Tus pagos» con una sola deuda; la pregunta con el monto.
@@ -28,7 +29,8 @@ CASOS = {
 }
 LEER = r"""()=>{const s=document.querySelector('.wiz');if(!s)return null;const n=x=>(x||'').replace(/[  ]/g,' ').trim();
   const c=s.querySelector('.cajita');const r=c?c.getBoundingClientRect():null;const num=c&&c.querySelector('.num');
-  return {eb:n((s.querySelector('.eyebrow')||{}).textContent),campo:!!s.querySelector('input'),h1:n((s.querySelector('h1')||{}).textContent),txt:n(s.innerText),
+  const inp=s.querySelector('input'),rg=document.createRange();rg.setStart(s,0);if(inp)rg.setEndBefore(inp);
+  return {eb:n((s.querySelector('.eyebrow')||{}).textContent),campo:!!inp,h1:n((s.querySelector('h1')||{}).textContent),txt:n(s.innerText),antes:n(rg.toString()),
     caj:c?{rot:n((c.querySelector('.eyebrow')||{}).textContent),num:n(num&&num.textContent),sub:n((c.querySelector('.sub')||{}).textContent),
       l:r.left,r:r.right,numCorta:num?num.scrollWidth>num.clientWidth+1:null}:null,ancho:innerWidth}}"""
 
@@ -56,7 +58,7 @@ async def caso(nueva):
                 c = x['caj']
                 R[f'ok_{kk}_cajita'] = bool(c) and c['rot'] == T['rot'][k] and c['num'] == monto and c['sub'] == T['wz2_counted']
                 R[f'ok_{kk}_pregunta_corta'] = x['h1'] == T['wz2_h']
-                R[f'ok_{kk}_el_monto_una_vez'] = x['txt'].count(monto) == 1
+                R[f'ok_{kk}_el_monto_una_vez'] = x['antes'].count(monto) == 1   # antes del campo (la ayuda de debajo del campo, «¿Escribiste el total?…», es de la v7.64 y no cambia)
                 R[f'ok_{kk}_sin_ya_esta_contado_en_frase'] = ('Eso ya está contado' not in x['txt']) and ('That is already counted' not in x['txt'])
                 R[f'ok_{kk}_cajita_dentro_y_sin_cortar'] = bool(c) and c['l'] >= 0 and c['r'] <= x['ancho'] and c['numCorta'] is False
                 R[f'errores_{kk}'] = errs; await ctx.close()

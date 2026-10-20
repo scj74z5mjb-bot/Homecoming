@@ -1,11 +1,11 @@
 """t65-p25 · spec 6n.9 a, b, c, e y el anexo A (P25; LENGUAJE 19: «los textos reducidos todos queda super»): las claves del anexo A.
 
-Entran 58 de las 59: wz2_h (n.º 44) espera la respuesta de Wilmer a 65-P4 y no se mide aquí (sigue como en la v7.64, con «{mins}»).
+Entran las 59. wz2_h (n.º 44) entró con la A de 65-P4 (Wilmer, 20 oct): la pregunta corta, sin «{mins}» (la cajita del paso 2 la mide t65-p2wz).
 Las 7 frases del paso 4 (6n.9 g) las mide t65-p25g; «Hoy todavía debés…» y «Tu deuda» (6n.9 d), t65-p25d.
 
 Qué mide:
-  - el diccionario: cada una de las 58 claves dice, en español y en inglés, lo del anexo A letra por letra (el «**…**» del spec es <strong>);
-    wz2_h sigue con «{mins}»; st_ess_b (próximos pasos) no cambia (65-Q6); «¿Cuál me conviene?» (why_h) y ob_name_q no cambian (6n.9 b, c);
+  - el diccionario: cada una de las 59 claves dice, en español y en inglés, lo del anexo A letra por letra (el «**…**» del spec es <strong>);
+    st_ess_b (próximos pasos) no cambia (65-Q6); «¿Cuál me conviene?» (why_h) y ob_name_q no cambian (6n.9 b, c);
     ninguna clave empieza con «px_» y ninguna está vacía (6n.1 a, c); paridad 1:1;
   - en pantalla, en español y en inglés: la hoja de lo básico (Tu plata › «Lo básico») lleva ess_sheet_b como frase de arriba y ess_help y
     ess_help2 nuevos debajo; «Usé» lleva «Para eso está.»; «Ya pagué» tiene el rótulo «Total pagado» y la bajada nueva; los próximos pasos de Hoy
@@ -18,7 +18,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v765 import solo_este, EST, estado, deuda, a_pestana, diccionario, esperar, js, t, texto_hoja, cerrar_hoja, limpio  # noqa: E402
 
-# ---------------------------------------------------------------- del spec, anexo A (sin wz2_h)
+# ---------------------------------------------------------------- del spec, anexo A
 ANEXO_ES = {
     'demo_base_b': 'La más pequeña es también la más cara.',
     'demo_cards_b': 'Una tarjeta al 36% y un préstamo sin intereses: primero la más cara.',
@@ -139,10 +139,10 @@ ANEXO_EN = {
     'yv_paid_year': 'Paid ✓ on {date}. You start setting aside again from {month}.',
     'yv_start': 'If you start from zero today: {amount} a month until {month}.',
 }
-IGUALES = {'es': {'why_h': '¿Cuál me conviene?', 'ob_name_q': '¿Cómo te gustaría que te llame?',
-                  'wz2_h': '¿Cuánto más podés pagar cada mes, además de esos {mins}?'},
-           'en': {'why_h': 'Which is best for me?', 'ob_name_q': 'What would you like me to call you?',
-                  'wz2_h': 'How much more can you pay each month, on top of that {mins}?'}}
+ANEXO_ES['wz2_h'] = '¿Cuánto más podés pagar cada mes?'   # n.º 44, con la A de 65-P4 (20 oct)
+ANEXO_EN['wz2_h'] = 'How much more can you pay each month?'
+IGUALES = {'es': {'why_h': '¿Cuál me conviene?', 'ob_name_q': '¿Cómo te gustaría que te llame?'},
+           'en': {'why_h': 'Which is best for me?', 'ob_name_q': 'What would you like me to call you?'}}
 
 
 async def caso(nueva):
@@ -154,10 +154,10 @@ async def caso(nueva):
         for lang, A in (('es', ANEXO_ES), ('en', ANEXO_EN)):
             dist = {k: [v, d[lang].get(k)] for k, v in A.items() if d[lang].get(k) != v}
             R[f'info_{lang}_distintas'] = dist
-            R[f'ok_{lang}_58_claves_como_el_anexo'] = not dist
+            R[f'ok_{lang}_59_claves_como_el_anexo'] = not dist
             dist2 = {k: [v, d[lang].get(k)] for k, v in IGUALES[lang].items() if d[lang].get(k) != v}
             R[f'info_{lang}_iguales_distintas'] = dist2
-            R[f'ok_{lang}_why_h_ob_name_q_wz2_h_iguales'] = not dist2
+            R[f'ok_{lang}_why_h_ob_name_q_iguales'] = not dist2
             R[f'ok_{lang}_sin_px_'] = not [k for k in d[lang] if k.startswith('px_')]
             vacias = [k for k, v in d[lang].items() if isinstance(v, str) and not v.strip()]
             R[f'info_{lang}_vacias'] = vacias
