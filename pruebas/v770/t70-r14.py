@@ -1,0 +1,66 @@
+"""t70-r14 · spec 6q.2 R14 (T14 A, T15 A, T16 A; H1, H4, H8) y R6/R17: PRO apagado, ejemplos, «Borrar todo» y archivos.
+
+  - Cargar un ejemplo con el PRO prendido: la lista vacía, la quincena sin anotar y prendido; con el PRO apagado o sin S.pro, sigue apagado.
+  - H8: con gastos anotados y los datos del ejemplo sin cambiar (demoSig = dataSig), «Datos de ejemplo» pregunta antes; sin gastos, no pregunta.
+  - dataSig no cambia al anotar un gasto (S.pro no está en dataSig, 70-Q14).
+  - «Borrar todo»: sin gastos y apagado.
+  - Prender y apagar el PRO no cambia freeCash(), las horas de Hoy ni monthParts() (R6, R17).
+Falla con la v7.66 (no hay proList). Mutantes: m36 (loadDemo deja los gastos), m37 (H8 sin mirar los gastos).
+"""
+import datetime, json
+from _v770 import solo_este, est_pro, gasto, poner, reloj_de, abrir_ajustes, esperar, confirmacion_abierta, M
+
+D = datetime.date
+H = D(2026, 10, 20)
+GS = [gasto(1, '2026-10-18', 4000, 'gus'), gasto(2, '2026-10-19', 9000, 'com')]
+
+
+async def caso(nueva):
+    R = {}
+    ctx, pg, errs = await nueva(390, 844, reloj=reloj_de(H))
+    await poner(pg, est_pro(GS, q={'on': True, 'a': 700000}))
+    has = await pg.evaluate("()=>typeof proList==='function'")
+    R['ok_hay'] = has
+    if has:
+        R['info_demo_on'] = await pg.evaluate("()=>{loadDemo('base');return S.pro;}")
+        R['ok_demo_on'] = R['info_demo_on'] == {'on': True, 'g': [], 'q': {'on': False, 'a': 0}}
+        R['info_demo_off'] = await pg.evaluate("()=>{S.pro={on:false,g:[{id:'a',d:'2026-10-19',a:5,k:'',g:'q',m:'',src:'mano'}],q:{on:true,a:5}};loadDemo('base');return [S.pro===undefined?'sin':S.pro,proOn(),proList().length];}")
+        R['ok_demo_off'] = R['info_demo_off'][1:] == [False, 0]
+        R['info_demo_sin'] = await pg.evaluate("()=>{delete S.pro;loadDemo('base');return [S.pro===undefined?'sin':S.pro,proOn()];}")
+        R['ok_demo_sin'] = R['info_demo_sin'] == ['sin', False]
+        # dataSig no mira S.pro
+        R['ok_firma'] = await pg.evaluate("()=>{const a=dataSig();S.pro={on:true,g:[],q:{on:false,a:0}};proAdd(1000,'gus','X','mano');return a===dataSig();}")
+        # H8: con gastos y el ejemplo sin cambiar, pregunta; sin gastos, no
+        await pg.evaluate("()=>{S.demoSig=dataSig();save();}")
+        await abrir_ajustes(pg)
+        await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+        await pg.click('#sheet [data-action=demo-load][data-k="base"]'); await esperar(pg, 600)
+        R['ok_h8_pregunta'] = await confirmacion_abierta(pg)
+        no = pg.locator('[data-action=confirm-no]')
+        if R['ok_h8_pregunta'] and await no.count() and await no.first.is_visible():
+            await no.first.click(); await esperar(pg, 500)
+        await poner(pg, est_pro([]))
+        await pg.evaluate("()=>{S.demoSig=dataSig();save();}")
+        await abrir_ajustes(pg)
+        await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+        await pg.click('#sheet [data-action=demo-load][data-k="base"]'); await esperar(pg, 700)
+        R['ok_h8_sin_gastos'] = not await confirmacion_abierta(pg) and await pg.evaluate("()=>proOn()&&proList().length===0")
+        # R6 y R17: prender y apagar no cambia nada fuera del PRO
+        R['info_igual'] = await pg.evaluate("""()=>{const f=()=>JSON.stringify([freeCash(),monthParts(),typeof totalHours==='function'?totalHours():null,dayAmount()]);
+          S.pro={on:false,g:[{id:'a',d:localISO(),a:50000,k:'gus',g:'q',m:'',src:'mano'}],q:{on:true,a:300000}};const a=f();S.pro.on=true;const b=f();delete S.pro;const c=f();return [a===b,b===c];}""")
+        R['ok_igual'] = R['info_igual'] == [True, True]
+        # «Borrar todo»
+        await poner(pg, est_pro([gasto(9, '2026-10-20', 5)], q={'on': True, 'a': 5}))
+        await abrir_ajustes(pg)
+        await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+        await pg.click('[data-action=reset]'); await esperar(pg, 500)
+        await pg.click('[data-action=confirm-yes]'); await esperar(pg, 1500)
+        R['info_borrar'] = await pg.evaluate("()=>[proOn(),proList().length,(()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v.pro===undefined?'sin':v.pro;}catch(e){return 'x';}})()]")
+        R['ok_borrar'] = R['info_borrar'][:2] == [False, 0] and (R['info_borrar'][2] == 'sin' or R['info_borrar'][2].get('g') == [])
+    R['errores'] = errs
+    await ctx.close()
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('t70-r14', caso)

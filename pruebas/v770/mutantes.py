@@ -84,6 +84,14 @@ MUTANTES = [
      [("return a>=1&&a<1e12?a:0;}", "return a>=1&&a<1e13?a:0;}")]),
     ('m34', 't70-r02', 'R2 · el comercio no corta en « el {número}»',
      [("const e=/ el \\d/i.exec(r);", "const e=null;")]),
+    ('m35', 't70-r12', 'R12 · lo gastado desde el 1 del mes, no desde el día de pago',
+     [("proSum(localISO(paydays().last),localISO())", "proSum(localISO().slice(0,8)+'01',localISO())")]),
+    ('m36', 't70-r14', 'R14 · cargar un ejemplo deja los gastos',
+     [("po=proOn();S=demoData(k);if(po)S.pro={on:true,g:[],", "po=proOn(),g0=proList();S=demoData(k);if(po)S.pro={on:true,g:g0,")]),
+    ('m37', 't70-r14', 'H8 · «Datos de ejemplo» no pregunta aunque haya gastos',
+     [("if(S.demoSig===dataSig()&&!proList().length)go();", "if(S.demoSig===dataSig())go();")]),
+    ('m38', 't70-r07', 'N2 · por día con el período entero, no con los días que faltan (M13)',
+     [("st=(S.cur||'₡')==='₡'?1000:1,d=daysToPayday();", "st=(S.cur||'₡')==='₡'?1000:1,d=paydays().days;")]),
 ]
 
 
