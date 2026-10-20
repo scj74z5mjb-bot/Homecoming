@@ -745,7 +745,7 @@ async def r12(nueva):
     """(R8; tres cosas de D) Al final de la lista, el total «Lo que te queda ₡41,292»: texto plano (no es botón, sin tabindex, role ni data-action,
        sin ✓ ni flecha visible), con una raya arriba más gruesa que las rayas entre filas (se mide la raya que se ve entre la última fila y el texto
        del total, esté en el total, en lo que lo envuelve o en la fila de arriba), y tocarlo no hace nada. Con lo básico en ₡950,000: «No alcanza por ₡108,708».
-       Reemplaza «Lo que te queda: unos {week} por semana.»: «semana» sale una sola vez (arriba)."""
+       Reemplaza «Lo que te queda: unos {week} por semana.»: «semana» sale una sola vez (arriba). v7.66 (6o.1, C7): «semana» ya no sale, tampoco arriba."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
     T = await pg.evaluate("""(()=>{const T=__rt.total();if(!T)return null;const e=T.el,cs=getComputedStyle(e);
@@ -763,7 +763,7 @@ async def r12(nueva):
     R['semana'] = await pg.evaluate("""(()=>{const L=__rt.lista(),c=__rt.tarjetaArriba();const n=x=>x?(x.textContent.match(/semana/gi)||[]).length:0;
       return {arriba:n(c),lista:n(L),linea_vieja:!!L&&/Lo que te queda: unos .* por semana/.test(__rt.N(L.textContent))}})()""")
     R['ok_sin_linea_por_semana'] = not R['semana']['linea_vieja'] and R['semana']['lista'] == 0
-    R['ok_semana_una_vez_arriba'] = R['semana']['arriba'] == 1
+    R['ok_semana_ya_no_sale_arriba'] = R['semana']['arriba'] == 0   # v7.66 · spec 6o.1 (C7): «Por semana» se fue; arriba va la cajita «Por día» (antes: «semana» una vez arriba)
     await ctx.close()
     e2 = BASE(essentials=950000); ctx, pg, errs2 = await nueva(estado=e2)
     await ir(pg, 'savings')
@@ -875,6 +875,9 @@ async def r15(nueva):
             await pg.evaluate(f"loadDemo('{k}');S.toured=true;S.tips={json.dumps(TIPS)};save(true);tab='savings';render()"); await quieto(pg, 200, 2000)   # preparar: el ejemplo
             # v7.64 · spec L32 7c-a: la tarjeta «Tu aguinaldo» se fue de Tu plata; el campo vive en la hoja «Lo que te llega al mes» (se abre con la fila «Te llega al mes»)
             R[f'abrio_{k}'] = await tocar(pg, fila_js(INGRESO_RE), 'ing')
+            # v7.66 · spec 6o.2: la hoja abre con las cajitas («Aguinaldo —» sin monto de este año); el campo sale con «Cambiar»
+            R[f'cajita_{k}'] = await pg.evaluate("(()=>{const c=document.getElementById('ingAgui');return c?__rt.N(c.textContent):null})()")
+            await tocar(pg, "document.querySelector('#sheet [data-action=ing-edit]')", 'cambiar', 500)
             vals[k] = await pg.evaluate("""(()=>{const l=[...document.querySelectorAll('#sheetBody label')].find(x=>/^(Monto del aguinaldo|Aguinaldo amount)/i.test(__rt.N(x.textContent)));
               const i=l&&l.htmlFor?document.getElementById(l.htmlFor):null;return i?i.value:null})()""")
             await cerrar_hoja(pg)
@@ -882,6 +885,7 @@ async def r15(nueva):
     except Exception as ex:
         R['pre_ejemplos_cargados'] = False; R['info_ejemplos'] = str(ex).splitlines()[0][:160]
     R['campo_por_ejemplo'] = vals
+    R['ok_7_cajitas_raya'] = all(R.get(f'cajita_{k}') and '—' in R[f'cajita_{k}'] for k in vals)   # v7.66 · 6o.2 a (C32): sin monto de este año, la cajita dice «—»
     R['ok_7_ejemplos_en_blanco'] = len(vals) == 7 and not [k for k in vals if not R.get(f'abrio_{k}')] and all(v is not None and re.sub(r'[\s0₡,.]', '', v) == '' for v in vals.values())
     E += errs; await ctx.close()
     ctx, pg, errs = await nueva(reloj='2026-11-15T10:00:00-06:00')
