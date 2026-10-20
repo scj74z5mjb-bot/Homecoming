@@ -42,7 +42,7 @@ async def main():
     R['debt_taps_all_dhist']=len(acts)>0 and all(a in ('dhist','pay') for a in acts)
     await pg.click('#view .dcar-card >> nth=0'); await w(pg)   # v7.64 · 6m.4 c: la tarjeta del carrusel abre la hoja de la deuda; la fila de la lista abre la misma (abajo)
     body=(await pg.inner_text('#sheetBody')).lower()
-    R['debt_view_has_data']=all(x.lower() in body for x in ('Tu deuda','Sus datos','Saldo','Tasa al año','Pago mínimo','Día que toca pagar','Historial de pagos'))  # spec 6l A (F3 · G0): para la deuda, «Día que toca pagar»
+    R['debt_view_has_data']=all(x.lower() in body for x in ('Sus datos','Saldo','Tasa al año','Pago mínimo','Día que toca pagar','Historial de pagos'))  # spec 6l A (F3 · G0): para la deuda, «Día que toca pagar»   # v7.65 · spec 6n.9 d: sin el rótulo «Tu deuda» (dv_eb se quitó)
     await pg.evaluate("closeSheet(true);dList=true;render(true)"); await w(pg)
     await pg.click('#view .row-btn[data-action=dhist] >> nth=0'); await w(pg)
     R['list_row_opens_same_debt_view']=await pg.evaluate("SHCUR&&SHCUR.k.startsWith('hist:')&&!!document.querySelector('#sheetBody .dv')&&SH.length===0")

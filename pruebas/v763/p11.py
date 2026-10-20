@@ -101,7 +101,7 @@ async def caso(nueva):
         caj += [('progress', g) for g in await cajitas(pg)]
         if await abrir_hoja(pg, 'una_deuda'):
             caj += [('una_deuda', g) for g in await cajitas(pg)]
-            for k in ('dv_eb', 'history'):
+            for k in ('history',):   # v7.65 · spec 6n.9 d: el rótulo dv_eb («Tu deuda») se quitó de la hoja
                 d, L = await rotulo(k, True)
                 R[f'info_{lang}_hoja_deuda_{k}'] = d
                 R[f'ok_control_{lang}_hoja_deuda_{k}_esta'] = bool(L)
