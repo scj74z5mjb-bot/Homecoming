@@ -15,6 +15,10 @@ construye (regla 12: se dice en _v770.py); los números salen del modelo o de lo
   t70-p6    6q.9 a (P6 A): «Ya pagué» de una compra a cuotas con un pago mayor que el saldo: «—» y sin la frase   falla con la v7.66
   t70-p8    6q.9 b (P8 A, B1): el margen de medio céntimo en el sticker, la tira y «Siguiente paso»   falla con la v7.66 (30,321.12 / 10,107.04)
             (cambia cuándo se gana un sticker: va a una ronda corta de Revisión aparte)
+  t70-c01   6q.4 1, 2, 12, R13: Tu plata con el PRO prendido y apagado, contra el modelo, ES/EN, 320/390   falla con la v7.66
+  t70-c02   6q.4 4–7, R2, R2b, R11: pegar, la hoja del gasto, quitar, a mano, P5, en dólares, esc()      falla con la v7.66
+  t70-c03   6q.4 3, 8–11, 70-Q11: la hoja del PRO, el ingreso con la quincena, «Por semana», la quincena  falla con la v7.66
+  t70-c04   6q.8 y 6q.6: la tanda de cajitas para todos (1 A, 4 A, 5 A, 7 A, 13 A, 22 A, 23 A, 24 A)   falla con la v7.66
 
 Mutantes: python v770/mutantes.py [NOMBRE,...] corre cada mutante sobre una copia de app/ y espera que su prueba falle.
 
@@ -29,7 +33,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v770'))
 from _v770 import correr_casos  # noqa: E402
 
-NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8']
+NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8', 't70-c01', 't70-c02', 't70-c03', 't70-c04']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v770', n + '.py'))]
 
 if __name__ == '__main__':

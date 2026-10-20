@@ -1,0 +1,73 @@
+"""t70-c04 · spec 6q.8 (la tanda de cajitas fuera del PRO, para todos) y 6q.6, en español y en inglés, a 320 y 390:
+
+  1 A «Por día» sin «unos» en la cajita (la hoja sigue con «unos»); 4 A sav_lead; 5 A «Gastos del año» vacío sin título, con la línea de ejemplos;
+  7 A «Monthly income»; 13 A el ahorro sin ahorro al mes: «Por apartar, lo que puedas» y la columna vacía; 23 A sin «Casa, comida…», sin
+  «Una parte cada mes», sin «al mes» debajo del ahorro y sin la frase del ✓ en «Tu mes», que pasa al consejo «Tu mes» (ct_mn2_b);
+  22 A «Ya pagué» de una compra a cuotas: solo la fecha; 24 A la sugerencia del aguinaldo sin «A {name}» cuando da ₡0;
+  6q.6 ninguna «›» de cajita toca su rótulo.
+Falla con la v7.66 (los textos de antes). Mutante: m52 (la frase del ✓ sigue en «Tu mes»).
+"""
+import datetime
+from _v770 import solo_este, est_pro, poner, reloj_de, deuda, money
+
+H = datetime.date(2026, 10, 20)
+LEE = r"""()=>{const v=document.getElementById('view'),tx=e=>e?e.innerText.replace(/\s+/g,' ').trim():null,po=document.getElementById('payOrder');
+  const rows=[...po.querySelectorAll('.row-btn')].map(tx),fund=po.querySelector('[data-scroll=fundCard]');
+  let toca=[];v.querySelectorAll('button.cajita').forEach(c=>{const e=c.querySelector('.eyebrow'),h=c.querySelector('.chev');if(!e||!h)return;const r=document.createRange();r.selectNodeContents(e);const R=[...r.getClientRects()];const hc=h.getBoundingClientRect();
+    if(R.some(x=>x.right>hc.left-2&&x.bottom>hc.top&&x.top<hc.bottom))toca.push(tx(e));});
+  return {lead:tx(v.querySelector('.lead')),day:tx(document.getElementById('mnDay')),rows,po:tx(po),fundAmt:fund?tx(fund.querySelector('.amt')):null,fundSub:fund?tx(fund.querySelector('small')):null,
+    yh:!!v.querySelector('#yearlyCard h2'),yearly:tx(document.getElementById('yearlyCard')),tour:TIPS.savings().map(x=>x.b),toca,
+    T:{lead:t('sav_lead'),about:t('day_about',{amount:''}).trim(),ess_s:t('mn_o_ess_s'),year_s:t('mn_o_year_s'),hint:t('mn_o_hint'),any:t('mn_o_fund_any_s'),inc:t('brk_income'),empty:t('yearly_empty'),yh:t('yearly_h'),eb:t('eb_yearly')}};}"""
+
+
+async def caso(nueva):
+    R = {}
+    errs = []
+    for lang in ('es', 'en'):
+        for W in (320, 390):
+            p = f'{lang}{W}_'
+            ctx, pg, e = await nueva(W, 844, reloj=reloj_de(H))
+            errs += e
+            await poner(pg, est_pro([], on=False, lang=lang, yearly=[], fund={'balance': 0, 'monthly': 0, 'log': []},
+                                    debts=[deuda('d1', 'Tarjeta', 'card', 300000, 30000, 25, apr=0)], budget=30000))
+            await pg.evaluate("()=>{tab='savings';render();}"); await pg.wait_for_timeout(600)
+            a = await pg.evaluate(LEE)
+            T = a['T']
+            R[f'info_{p}'] = {k: a[k] for k in ('day', 'rows', 'fundAmt', 'fundSub', 'yearly', 'toca')}
+            R[f'ok_{p}4a'] = a['lead'] == {'es': 'Lo que te queda y tu ahorro.', 'en': 'What you have left and your savings.'}[lang]
+            R[f'ok_{p}1a'] = a['day'] is not None and T['about'] not in a['day']
+            R[f'ok_{p}5a'] = (not a['yh']) and T['yh'] not in a['yearly'] and T['empty'] in a['yearly'] and T['empty'] == {
+                'es': 'Marchamo, Riteve, clases, regalos de diciembre.', 'en': 'Car tax, inspection, school start, December gifts.'}[lang]
+            R[f'ok_{p}7a'] = a['rows'][0].startswith({'es': 'Te llega al mes', 'en': 'Monthly income'}[lang])
+            R[f'ok_{p}13a'] = a['fundSub'] == T['any'] and a['fundAmt'] == '' and T['any'] == {'es': 'Por apartar, lo que puedas', 'en': 'To set aside, what you can'}[lang]
+            R[f'ok_{p}23a'] = T['ess_s'] not in a['po'] and T['hint'] not in a['po'] and T['year_s'] not in a['po']
+            R[f'ok_{p}23a_recorrido'] = a['tour'][1] == 'ct_mn2_b' and await pg.evaluate("()=>t('ct_mn2_b').endsWith(t('mn_o_hint'))")
+            R[f'ok_{p}chev'] = a['toca'] == []
+            # 1 A: la hoja «Por día» sigue con «unos»
+            await pg.evaluate("()=>shPerDay()"); await pg.wait_for_timeout(500)
+            R[f'ok_{p}1a_hoja'] = T['about'] in await pg.evaluate("()=>document.getElementById('sheetBody').innerText")
+            await pg.evaluate("()=>closeSheet(true)")
+            # 23 A con gastos del año y ahorro al mes: sin «Una parte cada mes» ni «al mes»
+            await pg.evaluate("()=>{S.yearly=[{id:'y1',name:'Marchamo',amount:120000,month:12}];S.fund.monthly=60000;save();render();}"); await pg.wait_for_timeout(500)
+            b = await pg.evaluate(LEE)
+            R[f'ok_{p}23a_b'] = b['fundAmt'] == '−' + money(60000) and b['T']['year_s'] not in b['po'] and b['yh']
+            await ctx.close()
+    # 22 A y 24 A (en español)
+    ctx, pg, e = await nueva(390, 844, reloj=reloj_de(datetime.date(2026, 12, 5)))
+    errs += e
+    await poner(pg, est_pro([], on=False, debts=[deuda('z', 'Zapatos', 'cuotas', 100000, 20000, 10)], budget=20000, aguinaldo=100000, aguiYear=2026,
+                            essentials=10000, fund={'balance': 30000, 'monthly': 0, 'log': []}))
+    s = await pg.evaluate("""async()=>{shPay('z');await new Promise(r=>setTimeout(r,500));const x=document.getElementById('ypSum').textContent;closeSheet(true);await new Promise(r=>setTimeout(r,300));return x;}""")
+    R['info_22a'] = s
+    R['ok_22a'] = s == await pg.evaluate("()=>fmtLong(localISO())")
+    await pg.evaluate("()=>{S.debts=[{id:'t',name:'Tarjeta',type:'card',balance:0.4,apr:0,min:1,due:20,ins:0}];save();shIng(false);}"); await pg.wait_for_timeout(500)
+    g = await pg.evaluate("()=>{const e=document.getElementById('ingSug');return e?[...e.querySelectorAll('.ing-r')].map(x=>x.innerText.replace(/\\s+/g,' ')):null;}")
+    R['info_24a'] = g
+    R['ok_24a'] = g is not None and len(g) == 2
+    await ctx.close()
+    R['errores'] = errs
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('t70-c04', caso)
