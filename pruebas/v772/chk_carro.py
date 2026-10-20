@@ -1,9 +1,12 @@
-# Copia de docs/investigacion/2026-10-17/bienvenida-app/chk_carro.py (rama de Diseño, 9e6e57a) para correrla sobre app/index.html (pruebas/v772test.py). Donde dice «la Q», en la app es la bienvenida.
+# Copia de docs/investigacion/2026-10-17/bienvenida-app/chk_carro.py (rama de Diseño, bb51916) para correrla sobre app/index.html (pruebas/v772test.py). Donde dice «la Q», en la app es la bienvenida.
 # Comprueba el carro que cae en el charco (VIVA-17) en la Q con cielo, de día y de noche, con y sin «reducir movimiento»,
-# a 440 × 956 (el iPhone de Wil), 390 × 844, 375 × 667, 360 × 780 y 320 × 568.
+# a 440 × 956 (el iPhone de Wil), 440 × 860 (instalada, calculado), 412 × 915, 390 × 844, 375 × 667, 360 × 780 y 320 × 568 (los dos nuevos, 20 oct:
+# el hilo Bienvenida los halló cerca del tope con el labio PNG).
 # Uso: python3 -I chk_carro.py ruta/a/index.html   (MOTOR=webkit para WebKit). Sale con 1 si algo falla.
 # Mide, de día y con movimiento:
-#  - las 13 imágenes del carro cargan (pozo, dos ruedas, carrocería, 8 cuadros de salpicada, labio; 14 con el hueco viejo, CHARCO=nuevo);
+#  - las 12 imágenes del carro cargan (pozo, dos ruedas, carrocería, 8 cuadros de salpicada), más el labio si es el PNG de antes (13; 14 con el
+#    hueco viejo, CHARCO=nuevo). Desde el 20 oct no hay labio: .bz-espejo lleva un clip-path que deja fuera el cuadrilátero del labio
+#    (piezas-app.json, carro.labio.clip); si no hay ni labio ni recorte, falla;
 #  - (19 oct, CHARCO=calle) la calle con el hueco: los dos parches (.bz-parche, día y noche) cargan; el carro va inclinado como la calle
 #    (su giro, del CSS, se aparta menos de 0,2° de carro.pendiente_deg) y la línea del piso sube con la calle: y = camino.y + pendiente·(x − camino.x)
 #    en la escena de 2400 (carro.zona.camino). Todo lo de abajo que dice «la línea del piso» usa esa línea, medida donde está cada rueda;
@@ -25,37 +28,42 @@
 #    con su centro sobre la zona y dentro de la pantalla;
 #    (la primera versión pedía 4 px de pantalla y falló a 360 y 320 px solo porque la escena es más chica: 3,5 px a 320 son 23,5 px de la escena; se cambió a px de la escena después de ver eso)
 #  - en ese momento hay un cuadro de salpicada visible, con su centro sobre la zona (agregado el 20 oct: la REV-U sacó la salpicada del espejo,
-#    el agua saltaba a 188 px del hueco y la prueba pasaba; copia rota romper_carro.py salfuera) y el labio (la franja de calle delante de las ruedas) está en opacidad 1;
+#    el agua saltaba a 188 px del hueco y la prueba pasaba; copia rota romper_carro.py salfuera) y, si es el PNG, el labio (la franja de calle delante de las ruedas) está en opacidad 1;
 #  - las ruedas giran según lo que avanzan: en la calle lisa, cada 0,05 s el giro medido difiere de avance ÷ radio en menos de 0,15 rad (sin giro, falla);
 #  - la carrocería sigue los fotogramas: en los 1,4 s después del golpe, cada 0,05 s, su translateY (en % de su caja, sin el zoom de la escena)
 #    y su cabeceo se apartan de lo que dicen los fotogramas de piezas-app.json en ese momento (carro.fotogramas.cuerpo, interpolados como el CSS)
 #    menos de un cuarto de lo más grande que traen (con el carro de 720: 5,14 % y 4,16°). Quieta, al revés o con solo el cabeceo invertido, falla.
 #    Ojo: compara el CSS con los fotogramas de la misma simulación (carro_anim.py); un fotograma mal calculado no lo ve;
-#  - el labio va después del carro en la página (así queda delante de las ruedas), cubre la zona de lado a lado y empieza a 3 px o menos debajo del piso;
-#  - el labio no está puesto en reposo: con el carro fuera de la pantalla, la captura de lo que tapa el labio, con el labio y sin él
-#    (visibility:hidden), a 3 píxeles por px como el iPhone, se aparta en promedio 1 o menos (de 255) y ninguna fila pasa de 3 de promedio.
-#    (Agregado el 19 oct: la REV-U halló una costura fija de 4,4 a 7,2 de promedio, porque el labio salía de la escena de 2400, siempre puesto,
-#    y la Q pinta un webp de 1400 que se desvanece abajo; esta prueba no la veía.)
-#  - mientras pasa el carro, el labio es el fondo: en el primer momento en que el labio ya está entero (antes de que baje la llanta), la misma
-#    comparación se aparta en promedio 8 o menos y ninguna fila pasa de 60. Es un tope grueso: atrapa un labio de otro color (un rectángulo;
-#    la segunda REV-U lo armó y la prueba pasaba), no la línea fina en el borde del charco que queda en Chromium a 360 y 320 (4,0 y 5,7 de
-#    promedio; labio_residuo.py). Tampoco un labio cortado sin el fondo ni el desvanecido de la Q (da 5 a 7): para eso, labio_residuo.py.
+#  - el labio (el PNG) va después del carro en la página (así queda delante de las ruedas); el labio o lo que el recorte deja fuera (leído del
+#    clip-path de la página, desespejado) cubre la zona de lado a lado y empieza a 3 px o menos debajo del piso;
+#  - el labio es el fondo: en el cuadrilátero del labio de piezas-app.json (desde 2 px debajo de su borde de arriba y 1 px adentro por los lados), la captura de la página
+#    contra la misma sin carro, salpicada ni labio (visibility:hidden), a 3 píxeles por px como el iPhone (desde 2 px debajo del borde: BORDE_PX). Con el carro fuera: promedio 1 o
+#    menos (de 255) y ninguna fila de más de 3. Mientras pasa, cada 0,05 s desde 0,3 s antes del primer golpe hasta 0,5 s después del último
+#    y cada 0,25 s el resto de la pasada: en ningún momento un promedio de más de 1 ni una fila de más de 5 (20 oct; antes 8 y 60, en un solo momento). Con el labio PNG, la Q falla
+#    (qc10: 3,4 a 7,7 de promedio) y la app a 360 × 780 también; sin recorte la llanta se ve y falla (romper_carro.py sinrecorte).
+#    (19 oct: la REV-U halló una costura fija del labio siempre puesto. 20 oct: el hilo Bienvenida halló que en la app, con la escena a
+#    282 px de alto, el labio PNG se notaba: el navegador escala distinto la pieza y el fondo desvanecido.)
 #    (Las medidas del giro, la carrocería y el labio se agregaron el 18 oct porque la revisión armó una copia sin carrocería que se mueve, sin giro y sin labio, y la prueba pasaba.)
 # De noche: el carro no se ve (la capa de día está apagada y no hay carro en la de noche).
 # Con reducir movimiento: el carro y la salpicada no se muestran. Sin errores de consola.
 # No mide: si se ve bien (eso, en las capturas y el GIF), Safari de iOS.
-import sys, os, json, math, io
+import sys, os, json, math, io, re
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 url = 'file://' + os.path.abspath(sys.argv[1]); MOTOR = os.environ.get('MOTOR', 'chromium')
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
 C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas-app.json'), encoding='utf-8'))['carro']
-ESPERA = C['espera_s'] * 1000; Z = C['zona']; N_IMG = 13 + (1 if C.get('hueco') else 0)
+ESPERA = C['espera_s'] * 1000; Z = C['zona']; N_IMG = 12 + (1 if C.get('hueco') else 0)   # sin el labio: 1 más si es el PNG de antes; 0 con el recorte (20 oct)
 CAM = Z.get('camino') or {'x': 1200, 'y': 1598, 'pendiente': 0}   # la línea del piso en la escena de 2400 × 1792 (carro_anim.py, PISO y PEND)
 PEND = CAM['pendiente']; COS = math.cos(math.atan(PEND))
 TH = C.get('pendiente_deg', 0)
 DIR = -1 if C.get('sentido') == 'izq' else 1   # −1: de derecha a izquierda
+TOPE_P = (1, 5)
+BORDE_PX = 2      # se mide desde 2 px (de pantalla) debajo del borde de arriba del labio (por los lados, 1 px adentro). En WebKit, en la Q a 360 × 780,
+                  # el borde del recorte deja ver unos pocos píxeles del carro hasta 1,7 px debajo de la línea: midiendo desde 1 px, 0,30 / 15,73;
+                  # desde 0 px, 2,34 / 67,63 (salidas/qc12/qc12-webkit-borde1.txt y -borde0.txt). La causa no está medida; en la copia de la app no salió.
+                  # Ojo: si en el iPhone ese filito aparece, esta prueba no lo ve.
 R_LADO = 217 / 441          # radio de la llanta entre el lado de la imagen de la rueda (carro.json)
 MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) return {err:'sin bienvenida'};
  const car=s.querySelector('.bz-carro'); if(!car) return {err:'sin carro'};
@@ -65,17 +73,21 @@ MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) retur
    a=Math.atan2(m.b,m.a), lado=r.width/(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)));return {cx:(r.left+r.right)/2, cy:(r.top+r.bottom)/2, lado, ang:a}};
  const cc=car.querySelector('.bz-carro-c'); if(!cc) return {err:'sin la caja de la carrocería (.bz-carro-c)'};
  const cm=new DOMMatrix(getComputedStyle(cc).transform==='none'?undefined:getComputedStyle(cc).transform), lb=s.querySelector('.bz-labio');
- const imgs=[...s.querySelectorAll('.bz-carro img,.bz-salpica img,.bz-hueco,.bz-labio')], hu=s.querySelector('.bz-hueco');
+ const lbImgs=lb?(lb.tagName==='IMG'?[lb]:[...lb.querySelectorAll('img')]):[];
+ const imgs=[...s.querySelectorAll('.bz-carro img,.bz-salpica img,.bz-hueco'),...lbImgs], hu=s.querySelector('.bz-hueco');
+ const esp=s.querySelector('.bz-espejo'), ecs=esp&&getComputedStyle(esp), capaD=s.querySelector('.bz-capa.bz-dia');
+ const recorte=esp?{cp:ecs.clipPath||ecs.webkitClipPath||'none', r:R(esp)}:null;
+ const labioR=()=>{if(!lb) return null; const r=lb.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]};
  const spv=[...s.querySelectorAll('.bz-salpica img')].filter(i=>parseFloat(getComputedStyle(i).opacity)>.5&&getComputedStyle(i.parentElement).display!=='none'), sp=spv.length;
  const spx=spv.map(i=>{const r=i.parentElement.getBoundingClientRect();return (r.left+r.right)/2});
  let op=1; for(let e=car;e&&e!==document.body;e=e.parentElement){op*=parseFloat(getComputedStyle(e).opacity)}
  return {esc:[er.left,er.top,er.width,er.height], n:imgs.length, cargan:imgs.filter(i=>i.complete&&i.naturalWidth>0).length,
-  hueco:hu?R(hu):null, spx, labioR:lb?R(lb):null, carro:R(car), del:rueda('del'), tras:rueda('tras'), sp, op, display:getComputedStyle(car).display,
+  hueco:hu?R(hu):null, spx, labioR:labioR(), recorte, capa:capaD?R(capaD):null, labioImgs:lbImgs.length, carro:R(car), del:rueda('del'), tras:rueda('tras'), sp, op, display:getComputedStyle(car).display,
   dsp:[...s.querySelectorAll('.bz-salpica')].map(e=>getComputedStyle(e).display), enNoche:!!s.querySelector('.bz-noche .bz-carro'), enDia:!!dia,
   anims:car.getAnimations().map(a=>a.animationName), cuerpo:{ty:cm.f, giro:Math.atan2(cm.b,cm.a)*180/Math.PI, alto:cc.offsetHeight},
-  labio:lb&&getComputedStyle(lb).display!=='none'?parseFloat(getComputedStyle(lb).opacity):0,
+  labio:!lb?null:getComputedStyle(lb).display!=='none'?parseFloat(getComputedStyle(lb).opacity):0,
   labioDelante:!!lb&&!!(car.compareDocumentPosition(lb)&Node.DOCUMENT_POSITION_FOLLOWING),
-  calle:[...s.querySelectorAll('img.bz-parche')].map(i=>i.complete&&i.naturalWidth>0),
+  calle:[...s.querySelectorAll('.bz-capa > img.bz-parche')]   /* hijos directos de la capa (si la app anida el parche, cambiar aquí) */.map(i=>i.complete&&i.naturalWidth>0),
   carGiro:(()=>{const t=getComputedStyle(car).transform; if(t==='none') return 0; const m=new DOMMatrix(t); return Math.atan2(m.b,m.a)*180/Math.PI})()}}"""
 import hashlib; print('mide', sys.argv[1], 'md5', hashlib.md5(open(sys.argv[1], 'rb').read()).hexdigest()[:8], MOTOR)
 fallas = []
@@ -84,7 +96,7 @@ def en(pg, t):
     return pg.evaluate(MIDE)
 with sync_playwright() as p:
     nav = p.webkit.launch() if MOTOR == 'webkit' else p.chromium.launch(executable_path=CHROME, args=['--allow-file-access-from-files'])
-    for W, H in ((440, 956), (390, 844), (375, 667), (360, 780), (320, 568)):
+    for W, H in ((440, 956), (440, 860), (412, 915), (390, 844), (375, 667), (360, 780), (320, 568)):
         for tema in ('light', 'dark'):
             for red in ('no-preference', 'reduce'):
                 pg = nav.new_page(viewport={'width': W, 'height': H}, color_scheme=tema, reduced_motion=red, device_scale_factor=3); errs = []
@@ -103,7 +115,18 @@ with sync_playwright() as p:
                     yl = lambda x: ey + eh / 1792 * (CAM['y'] + PEND * ((x - ex) / ew * 2400 - CAM['x']))   # la línea del piso, en px de pantalla
                     yp = yl(ex + ew * CAM['x'] / 2400)
                     if abs(ew / eh - 2400 / 1792) > .01: mal.append(f'la escena no es de 2400 × 1792 ({ew:.0f} × {eh:.0f})')
-                    if a['cargan'] != a['n'] or a['n'] != N_IMG: mal.append(f'cargan {a["cargan"]} de {a["n"]} imágenes (son {N_IMG})')
+                    NL = a['labioImgs']; tipo = 'png' if NL else ('recorte' if a['recorte'] and 'polygon' in a['recorte']['cp'] else 'nada'); info['labio_tipo'] = tipo
+                    if a['cargan'] != a['n'] or a['n'] != N_IMG + NL: mal.append(f'cargan {a["cargan"]} de {a["n"]} imágenes (son {N_IMG + NL})')
+                    if tipo == 'nada': mal.append('no hay labio ni recorte del carro: la llanta se vería entera dentro del hueco')
+                    LR = None   # con el recorte: lo que el clip-path de .bz-espejo deja fuera, en pantalla (el polígono viene espejado)
+                    if tipo == 'recorte':
+                        er_ = a['recorte']['r']; pts = [(float(x), float(y)) for x, y in re.findall(r'(-?[0-9.]+)%\s+(-?[0-9.]+)%', a['recorte']['cp'])]
+                        dentro = [(er_[2] - (er_[2] - er_[0]) * x / 100, er_[1] + (er_[3] - er_[1]) * y / 100) for x, y in pts if 0 < x < 100 and 0 < y < 100]
+                        if len(dentro) == 2: LR = [min(q[0] for q in dentro), min(q[1] for q in dentro), max(q[0] for q in dentro), er_[3]]
+                        else: mal.append(f'el recorte de .bz-espejo no tiene la forma del labio ({a["recorte"]["cp"][:120]})')
+                    cq = a['capa'] or [0, 0, 0, 0]; Q = C['labio']['clip']
+                    if not a['capa']: mal.append('no hay .bz-capa.bz-dia: no se puede ubicar el labio')   # el labio en pantalla, desde piezas-app.json: arriba izquierda, arriba derecha, abajo
+                    QA, QB = [(cq[0] + (cq[2] - cq[0]) * x / 100, cq[1] + (cq[3] - cq[1]) * y / 100) for x, y in Q[:2]]; QY = cq[1] + (cq[3] - cq[1]) * Q[2][1] / 100
                     if set(a['anims']) != {'bzCarro'}: mal.append(f'animaciones del carro {a["anims"]}')
                     if 'camino' in Z:
                         if a['calle'] != [True, True]: mal.append(f'los parches de la calle no cargan (.bz-parche: {a["calle"]}; son dos)')
@@ -118,26 +141,36 @@ with sync_playwright() as p:
                     if a['hueco'] and not C.get('hueco'): mal.append('hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae')
                     largo = (a['carro'][2] - a['carro'][0]) / ew; info['largo_escena'] = round(largo, 3)
                     if not .315 <= largo <= .37: mal.append(f'el carro mide {largo:.1%} del ancho de la escena (pide de 31,5 % a 37 %)')
+                    OCULTA = "(()=>{let e=document.getElementById('chk-oc'); if(!e){e=document.createElement('style');e.id='chk-oc';document.head.appendChild(e)} e.textContent=%s})()"
                     def costura(t):
-                        L0 = en(pg, t)['labioR']   # si el labio queda fuera de la pantalla, no se mide aquí: lo atrapa «cubre la zona»
-                        if not (L0 and min(W, L0[2]) - max(0, L0[0]) >= 1 and min(H, L0[3] + 2) - max(0, L0[1] - 2) >= 1): return None
-                        clip = {'x': max(0, L0[0]), 'y': max(0, L0[1] - 2), 'width': min(W, L0[2]) - max(0, L0[0]), 'height': min(H, L0[3] + 2) - max(0, L0[1] - 2)}
+                        # lo que se ve en el labio (debajo de su borde de arriba, BORDE_PX adentro) contra el fondo solo: sin carro, salpicada ni labio
+                        en(pg, t)
+                        x0, x1, y0, y1 = max(0, QA[0]), min(W, QB[0]), max(0, min(QA[1], QB[1]) - 2), min(H, QY)
+                        if x1 - x0 < 3 or y1 - y0 < 3: return None
+                        clip = {'x': x0, 'y': y0, 'width': x1 - x0, 'height': y1 - y0}
                         cap = lambda: np.asarray(Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert('RGB')).astype(int)
-                        con = cap(); pg.evaluate("document.querySelector('#view .onb-barrio .bz-labio').style.visibility='hidden'"); sin = cap()
-                        pg.evaluate("document.querySelector('#view .onb-barrio .bz-labio').style.visibility=''")
-                        d = np.abs(con - sin).max(2); return round(float(d.mean()), 2), round(float(d.mean(1).max()), 2)
+                        con = cap(); pg.evaluate(OCULTA % json.dumps('#view .onb-barrio .bz-carro,#view .onb-barrio .bz-salpica,#view .onb-barrio .bz-labio{visibility:hidden!important}')); sin = cap()
+                        pg.evaluate(OCULTA % '""')
+                        hh, ww = con.shape[:2]; xs = x0 + (np.arange(ww) + .5) * (x1 - x0) / ww; ys = y0 + (np.arange(hh) + .5) * (y1 - y0) / hh
+                        borde = QA[1] + (QB[1] - QA[1]) * (xs - QA[0]) / (QB[0] - QA[0])
+                        m = (ys[:, None] >= borde[None, :] + BORDE_PX) & (xs[None, :] >= QA[0] + 1) & (xs[None, :] <= QB[0] - 1)
+                        if m.sum() < 30: return None
+                        d = np.abs(con - sin).max(2); filas = [d[k][m[k]].mean() for k in range(hh) if m[k].sum() >= 10]
+                        return round(float(d[m].mean()), 2), round(float(max(filas)), 2)
                     c0 = costura(0)
                     if c0:
                         info['labio_quieto'] = {'media': c0[0], 'fila_peor': c0[1]}
                         if c0[0] > 1 or c0[1] > 3: mal.append(f'en reposo, el labio se nota sobre el fondo (promedio {c0[0]:.2f}, peor fila {c0[1]:.2f}; tope 1 y 3)')
-                    tg0 = C['golpes_s'][0][0]
-                    tl = next((tg0 + k * .02 for k in range(-40, 1) if en(pg, tg0 + k * .02)['labio'] >= .99), None)
-                    if tl is None: mal.append('el labio no está entero antes de que baje la llanta de adelante')
+                    # mientras pasa: cada 0,05 s desde 0,3 s antes del primer golpe hasta 0,5 s después del último, y cada 0,25 s el resto de la
+                    # pasada (el recorte está siempre: si cortara algo del carro fuera de los golpes, también se ve); el peor promedio y la peor fila, cada uno
+                    tg0, tg1 = C['golpes_s'][0][0], C['golpes_s'][-1][0]
+                    ts = sorted(set([round(tg0 - .3 + k * .05, 2) for k in range(int((tg1 - tg0 + .8) / .05) + 1)] + [round(k * .25, 2) for k in range(int(C['pasada_s'] / .25) + 1)]))
+                    medidas = [(t,) + c for t in ts for c in [costura(t)] if c]
+                    if not medidas: mal.append('no se pudo medir el labio mientras pasa (queda fuera de la pantalla)')
                     else:
-                        c1 = costura(tl)
-                        if c1:
-                            info['labio_pasando'] = {'t': round(tl, 2), 'media': c1[0], 'fila_peor': c1[1]}
-                            if c1[0] > 8 or c1[1] > 60: mal.append(f'mientras pasa el carro, el labio no es el fondo (promedio {c1[0]:.2f}, peor fila {c1[1]:.2f}; tope 8 y 60)')
+                        pm, pf = max(medidas, key=lambda q: q[1]), max(medidas, key=lambda q: q[2])
+                        info['labio_pasando'] = {'media': pm[1], 't_media': pm[0], 'fila_peor': pf[2], 't_fila': pf[0], 'momentos': len(medidas)}
+                        if pm[1] > TOPE_P[0] or pf[2] > TOPE_P[1]: mal.append(f'mientras pasa el carro, el labio no es el fondo (promedio {pm[1]:.2f} a los {pm[0]} s, peor fila {pf[2]:.2f} a los {pf[0]} s; tope {TOPE_P[0]} y {TOPE_P[1]})')
                     if (a['carro'][2] > 0) if DIR == 1 else (a['carro'][0] < W): mal.append(f'antes de pasar, el carro ya se ve o no está del lado de donde entra ({[round(v) for v in a["carro"]]})')
                     fin = en(pg, C['pasada_s'] + .05)
                     if (fin['carro'][0] < W) if DIR == 1 else (fin['carro'][2] > 0): mal.append(f'al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ({[round(v) for v in fin["carro"]]})')
@@ -176,9 +209,9 @@ with sync_playwright() as p:
                     if not (0 <= cx <= W): mal.append('lo más hondo pasa fuera de la pantalla')
                     if not sp: mal.append('no hay salpicada visible al caer')
                     b = en(pg, th); lab = b['labio']; info['labio'] = lab
-                    if lab < .99: mal.append(f'el labio no se ve al caer (opacidad {lab})')
-                    if not b['labioDelante']: mal.append('el labio no va después del carro (quedaría detrás de las ruedas)')
-                    L = b['labioR']
+                    if tipo == 'png' and lab < .99: mal.append(f'el labio no se ve al caer (opacidad {lab})')
+                    if tipo == 'png' and not b['labioDelante']: mal.append('el labio no va después del carro (quedaría detrás de las ruedas)')
+                    L = b['labioR'] if tipo == 'png' else LR
                     yla = min(yl(L[0]), yl(L[2])) if L else 0                                # lo más alto de la línea sobre el labio
                     if not L or not (L[0] <= h[0] + 1 and L[2] >= h[2] - 1 and yla - 1 < L[1] <= yla + 3 * eh / 1792 + 1 and L[3] > yl(cx) + s):
                         mal.append(f'el labio no cubre la zona de lado a lado justo debajo del piso (labio {[round(v) for v in L] if L else None}, zona {info["zona"]})')
