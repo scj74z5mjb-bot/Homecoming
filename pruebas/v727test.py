@@ -315,7 +315,7 @@ async def main():
     for i in range(2): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
     t2=await pg.inner_text('#wBudgetR')
     R['step2_one_line']='antes' in t2 and 'Pagos mínimos' not in t2 and 'xtra' not in t2  # v7.33 · sin cuentas en el paso 2 (6e9 A)
-    RED="['rgb(179, 38, 30)','rgb(240, 138, 130)']"
+    RED="['rgb(179, 38, 30)','rgb(240, 138, 130)','rgb(227, 44, 30)']"   # v7.65: el rojo de noche nuevo (#E32C1E, «A: rojo vivo», 20 oct)
     await pg.evaluate("wiz=null;loadDemo('tight');save();tab='debts';render()"); await pg.wait_for_timeout(300)
     await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
     for i in range(3): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
