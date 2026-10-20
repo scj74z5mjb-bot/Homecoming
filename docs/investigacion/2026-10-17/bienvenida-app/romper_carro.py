@@ -8,7 +8,7 @@
 #   (19 oct, la calle inclinada) recta: el carro en línea recta, como antes (sin el translateY de la calle ni el giro); sinparche: sin los parches
 #   de la calle (vuelve el charco grande y no está el hueco); cada25: el carro (carrocería, ruedas y labio) cada 25 s, como antes.
 #   derecha (19 oct, Wil pidió de derecha a izquierda): sin el espejo, el carro vuelve a ir de izquierda a derecha;
-#   salfuera: la salpicada fuera del espejo (salta lejos del hueco).
+#   salfuera: la salpicada fuera del espejo (salta lejos del hueco); chico: el carro de 720 px (antes del 20 oct).
 #   Para chk_cielo.py: ave30: el yigüirro cada 30 s; sinalas: el último cuadro del aleteo (alas cerradas) nunca se ve.
 # Los números (dónde va el labio, el top del carro, el ciclo) salen de piezas-app.json, así sirven después de rehacer las piezas.
 import sys, re, os, json
@@ -59,6 +59,8 @@ elif modo == 'cada25':
         s = s[:i] + re.sub(r'([0-9]+(?:\.[0-9]+)?)%(?=[{,])', lambda m: m.group(0) if float(m.group(1)) >= 100 else f'{min(99.99, float(m.group(1)) * f):.3f}%', s[i:j]) + s[j:]
 elif modo == 'derecha':   # sin el espejo: el carro va de izquierda a derecha por la calle espejada (como si no se hubiera dado vuelta)
     cambia('.bz-espejo{position:absolute;left:0;top:0;width:100%;height:100%;transform:scaleX(-1);', '.bz-espejo{position:absolute;left:0;top:0;width:100%;height:100%;')
+elif modo == 'chico':   # el carro de antes del 20 oct: 720 px (30 % de la escena) en vez de 820
+    cambia(f'<div class="bz-carro" style="top:{CI["caja"]["top"]}%;width:{CI["caja"]["width"]}%', f'<div class="bz-carro" style="top:{CI["caja"]["top"]}%;width:30.0%')
 elif modo == 'salfuera':   # la salpicada fuera de .bz-espejo: salta en la calle espejada, lejos del hueco (la armó la REV-U del 20 oct)
     i = s.index('<div class="bz-espejo">'); j = s.index('<div class="bz-salpica bz-salpica-1"', i); k = s.index('<img class="bz-labio"', j)
     assert s[k - 6:k] == '</div>', s[k - 6:k]
@@ -70,5 +72,5 @@ elif modo in ('ave30', 'sinalas'):
         NC = len(VU['cuadros']); m = re.findall(r'\.bz-fin \.bz-vuelo \.bz-f' + str(NC) + r'\{animation:[^}]*\}', s); assert len(m) == 1, m
         cambia(m[0], '')
 else:
-    sys.exit('modo: mal, rev, rev2, rev3, recta, sinparche, cada25, derecha, salfuera, ave30 o sinalas')
+    sys.exit('modo: mal, rev, rev2, rev3, recta, sinparche, cada25, derecha, salfuera, chico, ave30 o sinalas')
 open(sal, 'w', encoding='utf-8').write(s)

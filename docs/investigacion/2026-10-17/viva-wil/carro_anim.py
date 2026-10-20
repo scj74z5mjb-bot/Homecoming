@@ -26,7 +26,7 @@ EW, EH = 2400, 1792
 # Desde ahí (CHARCO=calle, lo de siempre): la calle va sin el charco grande y con el hueco de antes en x = 1650 (calle_hueco.py); el carro
 # sube con la calle (3,9°: la raya del cordón, y = 1566,6 − 0,0681·x), inclinado igual, y pasa una vez por minuto.
 # CHARCO=escena CICLO=25 rehace lo del 19 oct (el charco grande, en línea recta); CHARCO=nuevo LARGO=460 CICLO=25, lo de antes (el hueco al centro).
-LARGO = int(os.environ.get('LARGO', 720))
+LARGO = int(os.environ.get('LARGO', 820))   # Wilmer, 20 oct 00:34Z: «tal vez hay que hacerlo un poco más grande» (era 720; la pregunta abierta era 720 u 820)
 CHARCO = os.environ.get('CHARCO', 'calle')
 PISO = 1598          # donde apoyan las llantas en la calle lisa (escena y nuevo: en línea recta)
 PEND = -0.0681 if CHARCO == 'calle' else 0.     # la calle sube hacia la derecha: y = PISO + PEND·(x − HUECO_X)

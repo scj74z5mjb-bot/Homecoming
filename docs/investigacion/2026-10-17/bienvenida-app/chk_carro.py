@@ -14,7 +14,8 @@
 #  - la zona donde baja la llanta (piezas-app.json, carro.zona: en el hueco de la calle, x 1540 a 1760 de 2400; hasta el 19 oct, el charco grande) cae entera dentro de la pantalla,
 #    y la línea del piso también (si queda fuera, falla);
 #    (hasta el 19 oct el carro caía en un hueco nuevo de Weave, pieza .bz-hueco; Wil pidió el charco que ya estaba, que de noche refleja la luna)
-#  - el carro mide de 27 % a 33 % del ancho de la escena (650 a 790 px de 2400). Ojo: este rango solo fija lo que elegí (30 %, unos 3,3 m con la
+#  - el carro mide de 31,5 % a 37 % del ancho de la escena (756 a 888 px de 2400; desde el 20 oct, 820 px: Wilmer, «un poco más grande»; antes 27 % a 33 %,
+#    con el de 720). Ojo: este rango solo fija lo que elegí (antes 30 %, unos 3,3 m con la
 #    puerta y el perro de regla; unos 2,7 m con la bici, que está dibujada más grande); no mide si se ve proporcional, eso lo dice el ojo de Wil.
 #    Sirve para que no vuelva el de antes: medía 19 % y Wil dijo «sumamente pequeño»;
 #  - antes de la pasada y al terminar, el carro está fuera de la pantalla (no se queda parqueado);
@@ -115,7 +116,7 @@ with sync_playwright() as p:
                     if not (0 <= h[0] and h[2] <= W and 0 <= min(h[1], h[3]) and max(h[1], h[3]) <= H): mal.append(f'la zona donde cae la llanta no queda entera en la pantalla {info["zona"]}')
                     if a['hueco'] and not C.get('hueco'): mal.append('hay una pieza de hueco (.bz-hueco) y piezas-app.json no la trae')
                     largo = (a['carro'][2] - a['carro'][0]) / ew; info['largo_escena'] = round(largo, 3)
-                    if not .27 <= largo <= .33: mal.append(f'el carro mide {largo:.0%} del ancho de la escena (pide de 27 % a 33 %)')
+                    if not .315 <= largo <= .37: mal.append(f'el carro mide {largo:.1%} del ancho de la escena (pide de 31,5 % a 37 %)')
                     def costura(t):
                         L0 = en(pg, t)['labioR']   # si el labio queda fuera de la pantalla, no se mide aquí: lo atrapa «cubre la zona»
                         if not (L0 and min(W, L0[2]) - max(0, L0[0]) >= 1 and min(H, L0[3] + 2) - max(0, L0[1] - 2) >= 1): return None
