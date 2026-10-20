@@ -354,3 +354,27 @@ Respuestas de Wilmer en el chat «Homecoming · Tablero». El chat de diseño la
 - Lo que destraba: el enlace `beta` para sus finanzas reales se crea después de que él vea bien una versión en beta-prueba (App, ESTADO, «Tus finanzas reales»). Antes hay que apagar «Tu respaldo», y eso viene en la v7.62. App decide si `beta` abre con la v7.61 o con la v7.62 y se lo pregunta en tarjeta. Aviso T073.
 - **Cambió** (hilo de App; lo pasó la directora). App le propuso abrir `beta` con la v7.62. Wilmer, 11:43 a. m. CR (17:43:32Z): «con la 7.62 o que dejemos estable al final». Y a las 11:48 a. m. CR (17:48:45Z): «Entonces mejor me espero todo bien». Queda: **el enlace `beta` con sus finanzas reales se abre al final, con la versión estable** (~29 oct según App, A066), no con la v7.62. Cambia la lectura de T073 y el plan del 15 oct («tal vez la otra semana», T063). La tarjeta de `beta` en el hilo de App queda sin letra. Aviso T074.
 - Resultado de T072 (App, A064): en Chromium, una copia del iPhone se restaura en Android y al revés, con los datos iguales (v7.62, sin publicar). No comprobado en teléfonos reales. Riesgos: el selector de archivos puede esconder una copia guardada sin «.json» (App propone aceptar tipos genéricos; espera el sí de Wilmer) y una codificación de Windows daña las tildes. Informe: `/mnt/project-files/app/respaldo-iphone-android-2026-10-16.md`.
+
+## 19 oct 2026, 3:30 p. m. a 6:34 p. m. CR (19 oct 21:30Z a 20 oct 00:34Z) · Hoy a 320, «Más abajo» y la animación de la bienvenida (hilos de App y de Diseño; lo pasó la directora)
+
+**Tarjetas del hilo de App** (citadas por la directora; las confirman los avisos A077 y A078 de App):
+- «Confirmá Bajar un poco en Hoy a 320 con la tarjeta del nombre»: **«Sí, bajar»** (3:30:21 p. m. CR, 21:30:21Z).
+- «Decidí si Más abajo se va de Hoy ahora que están las cajitas»: **«Que se vaya»** (3:31:00 p. m. CR, 21:31:00Z).
+
+**Mensajes del hilo de Diseño** (la animación de la bienvenida, v7.72):
+- 3:34 p. m. CR (21:34:21Z): «cambialo que vaya de izq a derecha, mové el hueco más adelante. que el carro vaya en sentido de la calle, ahorita está pasando en línea recta y no siguiendo ese sentido que te digo, el pájaro se ve como que flota, agrega más cuadros. más movimiento natural.»
+- 3:35 p. m. CR (21:35:29Z): «y que el pájaro, solo pase cada minuto, no a cada rato, al igual que el carro.»
+- 3:36 p. m. CR (21:36:30Z): «y quitemos ese hueco grande y usemos el hueco que habías creado antes, se ve más natural»
+- 3:37 p. m. CR (21:37:09Z): «y creo que es mejor que se deje de mover las casas y lo que se vaya moviendo sea el cielo»
+- 3:37 p. m. CR (21:37:38Z): «recuerda que en ese hueco nuevo también quiero ver la luna reflejada»
+- 5:22 p. m. CR (23:22:12Z): «es de derecha a izq entonces, que "baje" y usa todos los creditos necesarios de Weave y creo que estoy pensando en quitar el pajaro volando para el SE pero hagamos la animacion y si no, me lo vuelo»
+- 6:34 p. m. CR (20 oct, 00:34:23Z): «Ok, ya estamos hablando porque el pájaro ya se ve mucho más natural y mucho mejor. Entonces sí me gusta más. Lo que sí, no sé si se le puede agregar unos 5 cuadros, unos 12 cuadros más para ver qué tal, a ver si ya se ve muy muy fluido. Y el carro me gusta, solo que no sé si tal vez hay que hacerlo un poco más grande. Sí, pero creo que ya con eso vamos a estar. Necesito que me digas también qué cosas nos van haciendo falta de diseño, a ver si no estoy gastando demasiado tiempo aquí en la bienvenida. Y yo creo que sí, con eso estamos.»
+
+Queda (lectura de Tablero; el detalle lo lleva Diseño):
+- Hoy a 320 × 568 con la tarjeta del nombre: se baja para ver el pago entero, hasta que la tarjeta salga de Hoy en la v7.65. La píldora «Más abajo» no sale nunca en Hoy.
+- La dirección quedó **de derecha a izquierda**, «que baje» (la de las 3:34 p. m. la cambió a las 5:22 p. m.). Las casas quedan quietas y lo que se mueve es el cielo.
+- El carro sigue el sentido de la calle y puede ser un poco más grande. El pájaro y el carro pasan cada minuto, no a cada rato. El pájaro ya le gusta; pide probar con 5 a 12 cuadros más.
+- El hueco: el que Diseño había hecho antes, no el grande, con la luna reflejada.
+- Weave: «usa todos los creditos necesarios».
+- El pájaro volando en el iPhone SE: lo está pensando quitar. Primero se hace la animación; si no se ve bien, sale.
+- Pide a Diseño la lista de lo que falta de diseño, para no gastar demasiado tiempo en la bienvenida. La contesta Diseño en su hilo. Aviso T075.
