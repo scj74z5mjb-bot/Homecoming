@@ -1,6 +1,6 @@
 # Rojo de noche y peso de la app (Diseño, 20 oct 2026)
 
-Lo pidió la directora el 20 oct a las 01:31Z, como dos pendientes de diseño antes de la beta («Contraste» y «Peso» en los Pendientes de CLAUDE.md). Las dos cosas las decide Wilmer. Ninguna toca `app/`: si se aprueba, App la construye.
+Lo pidió la coordinación del project el 20 oct a las 01:31Z, como dos pendientes de diseño antes de la beta («Contraste» y «Peso» en los Pendientes de CLAUDE.md). Las dos cosas las decide Wilmer. Ninguna toca `app/`. Si se aprueba, primero se escribe en el spec (regla 1) y después el hilo de la app la construye.
 
 Medido sobre la v7.64 de beta-prueba (`origin/beta-prueba` 57436a1, `app/index.html` de 6.006.800 bytes). La medición mecánica la hicieron dos subagentes y los datos crudos están en la carpeta compartida. No se comprobó nada en iPhone ni en Safari: todo es Chromium.
 
@@ -29,13 +29,12 @@ CSS de B (una línea, en el mismo bloque que la regla 78):
 
 ### Lo que recomiendo
 - **Recomiendo B.** Es la línea más corta, no toca el token y el botón se ve igual que hoy, con la letra oscura.
-- Lo mismo hacen los temas oscuros de Material 3: el error de noche es un rojo claro con letra oscura. Esto lo traigo de memoria, no lo consulté.
 - **C** se lee más como «peligro», pero mete el rojo de día en la noche y solo pasa el 3:1 gracias al borde.
-- **A** queda descartada.
+- **A** queda descartada: además baja el aviso `.warn` de la vista previa de 4,28 a 2,29.
 
 ### Visto de paso
 - El aviso `.warn` sobre la vista previa de «Ya pagué» y «Me cayó plata extra» (fondo `#343F60`) ya da **4,28:1** hoy y no llega a 4,5. Ninguna opción lo arregla.
-- Es aparte y se le pasa a App.
+- Es aparte y se le pasa al hilo de la app.
 
 ### Archivos
 - En `/mnt/project-files/diseno/rojo-noche-20oct/`:
@@ -50,41 +49,41 @@ CSS de B (una línea, en el mismo bloque que la regla 78):
 ## 2 · El peso
 
 ### Qué pesa
-- `index.html` pesa **6.006.800 bytes**; con gzip, 4.151.801.
+- `index.html` pesa **6.006.800 bytes**; con gzip, 4.151.801 (zlib de Node, nivel 6; con el `gzip -6` de la terminal, 4.171.468).
 - El 88,7 % son las 102 imágenes WebP en base64. No traen metadatos.
 - El desperdicio grande:
-  - 12 ilustraciones de 1200 × 900 px se muestran a 96 × 72 px CSS. Son paraguas, tendedero, calendario, chanchito, sobre, llave, lámpara, taza, recibo, alas, calculadora y tarjetas.
+  - 11 ilustraciones de 1200 × 900 px se muestran solo a 96 × 72 px CSS (`.card-art`): paraguas, tendedero, calendario, chanchito, sobre, llave, lámpara, taza, recibo, alas y calculadora. Las tarjetas también salen a 340 px en Armá tu plan, así que no se redujeron.
   - En un iPhone con DPR 3 bastan 288 px de ancho.
-  - Cada versión de esas 12 pesa de 60 a 127 KB.
+  - Las 8 con pérdida (calendario, paraguas, alas, chanchito, llave, lámpara, tendedero y calculadora) pesan de 63 a 127 KB cada versión; sobre, taza y recibo pesan de 10 a 23 KB.
 
 ### Lo que se probó
 - Se reescalaron y recomprimieron las imágenes.
-- Ninguna quedó por debajo de 3 veces su ancho en pantalla: es lo que pide un iPhone con DPR 3.
+- Ninguna se redujo por debajo de 3 veces su ancho en pantalla, que es lo que pide un iPhone con DPR 3. Las franjas de arriba (amanecer, billetera, reloj de arena) ya estaban por debajo de 3× a 768 px de ancho y solo se recomprimieron.
 - Cada imagen cambiada da SSIM de 0,98 o más contra la original, en los píxeles con dibujo.
 - La copia abre en Chromium a 440 × 956, de día y de noche, sin errores ni imágenes rotas.
-- Control: las mismas imágenes reducidas a 1× dan SSIM de 0,51 a 0,95, así que la medida separa bien.
+- Control: las mismas imágenes reducidas a 1× dan SSIM de 0,51 a 0,95, así que la medida separa una imagen muy chica. No separa bien 2× de 3× (11 de 180 a 2× pasan 0,98): lo que impide bajar de 3× es la regla, no el SSIM.
 
 | | bytes | gzip | carga emulada a 1,6 Mbps |
 |--|--:|--:|--:|
 | Hoy | 6.006.800 | 4.151.801 | 21,0 s |
 | Copia (≥ 3×, SSIM ≥ 0,98) | 4.402.472 (−26,7 %) | 2.962.222 (−28,7 %) | 15,0 s |
-| Con margen (≥ 4×, SSIM ≥ 0,98) | 4.509.248 (−24,9 %) | 3.025.341 (−27,1 %) | no medida |
+| Con más resolución (≥ 4×, SSIM ≥ 0,98) | 4.509.248 (−24,9 %) | 3.025.341 (−27,1 %) | no medida; solo se pesó, no se abrió |
 | Solo recomprimir, sin reducir | 5.568.216 (−7,3 %) | 3.825.478 | no medida |
 
 - La red es emulada, no es 4G real.
-- La app no muestra nada útil hasta que baja el archivo entero.
+- La cabecera vacía sale a los 0,3 s; el resto de la app espera a que baje el archivo entero.
 
 ### Lo que recomiendo
-- **Recomiendo la de margen (≥ 4×).** Ahorra casi lo mismo que la copia (−25 % contra −27 %), con un tercio más de píxeles en cada imagen.
-- 14 de las piezas de la copia quedaron entre 0,980 y 0,981, justo en el borde.
-- Antes de subirla, hay que verla en el iPhone de Wilmer en un enlace de prueba.
+- **Recomiendo la copia (≥ 3×)**, porque es la única que se abrió en Chromium, con capturas y sin errores.
+- La de ≥ 4× no da más margen de parecido: tiene 11 piezas en el borde de 0,98 contra 14 de la copia, con el mismo mínimo (0,98001). Solo agrega resolución a 18 piezas, por si acaso, y no se abrió nunca.
+- Antes de subir cualquiera de las dos, hay que verla en el iPhone de Wilmer en un enlace de prueba. Si algo se nota, se sube el umbral a SSIM ≥ 0,99 (−16 %).
 
 ### Lo que App tendría que saber
 1. `pruebas/hoytest.py` (`piggy_night_face`) cuenta píxeles en un recorte fijo de la imagen de 1200 px.
    - Con el chanchito más chico, el recorte cae fuera y da 0.
    - Escalado a la misma medida da 2.405 contra 2.380: la cara sigue ahí.
    - Hay que ajustar la prueba, no la imagen.
-2. `v740test.py` compara la casa de la bienvenida a píxel, y su base pasaría de 1200 a 1020 px. No se pudo correr en este árbol.
+2. `v740test.py` compara la casa de la bienvenida a píxel, y su base pasaría de 1200 a 1020 px. No se pudo correr en este árbol; de la casa solo hay el SSIM de la zona del arte en la bienvenida (0,983).
 3. Hay 10 piezas que ningún código usa: clock, scale, window, plant y domino, de día y de noche. Quitarlas ahorra unos 340 KB en base64 (unos 250 KB con gzip). Es un cambio de código y no se aplicó.
 4. `house` (310 KB) solo es respaldo, pero el código la nombra.
 5. Hay 5 pares en los que la versión de noche es igual a la de día.
@@ -96,7 +95,7 @@ CSS de B (una línea, en el mismo bloque que la regla 78):
   - `politicas.csv` y `seleccion.csv`;
   - `capturas/` (antes, después y el control roto, con `comparaciones/`);
   - `scripts/`.
-- La copia armada está en el scratchpad de Diseño: md5 `3148f31b…`, 4.402.472 bytes. Solo cambia la línea de las imágenes. No se publica; si Wilmer elige, App la rehace con los scripts.
+- La copia armada está en el scratchpad de Diseño, que es temporal: md5 `3148f31b…`, 4.402.472 bytes. Solo cambia la línea de las imágenes. Los scripts traen fijas las rutas de ese scratchpad: para rehacerla hay que cambiar `P` y `BASE` y correr la cadena entera.
 
 ## Cómo llegué aquí
 - Supuse que el fondo del botón es el panel `.confirm`: en las capturas, la hoja de atrás tiene el mismo tono.
