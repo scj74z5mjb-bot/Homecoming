@@ -112,7 +112,7 @@ async def p16(nueva):
 # ---------------------------------------------------------------- p13 · «twice a month» en inglés
 H3_EN = 'Paid twice a month: add both. If it changes, use a slow month.'
 SAL_EN = 'If you are paid twice a month, add both. If what comes in changes, use a slow month. If you run a business, use what you take home.'
-H3_ES = 'Si te pagan por quincena, sumá las dos. Si cambia, poné lo de un mes flojo.'
+H3_ES = 'Quincena: sumá las dos. Si cambia, poné un mes flojo.'   # v7.65 · spec 6n.9, anexo A n.º 23
 SAL_ES = 'Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa.'
 
 

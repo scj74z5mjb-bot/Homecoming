@@ -106,7 +106,7 @@ async def main():
     ctx,pg,errs=await nueva()
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;save();tab='today';render();wizOpen()"); await pg.wait_for_timeout(300)
     await pg.click('[data-action=wiz-next]'); await pg.wait_for_timeout(350)
-    R['wiz_edit_hint']=await pg.evaluate("document.querySelector('.wz-list').textContent.includes('Tocá una deuda para editarla.')")
+    R['wiz_edit_hint']=await pg.evaluate("document.querySelector('.wz-list').textContent.includes('Tocá una para editarla.')")
     n0=await pg.evaluate("wiz.debts.length")
     await pg.click('.wz-item:nth-child(3) [data-action=wiz-edit]'); await pg.wait_for_timeout(350)
     R['wiz_edit_title']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='Editá esta deuda'
