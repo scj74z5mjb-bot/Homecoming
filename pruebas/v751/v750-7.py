@@ -145,7 +145,7 @@ async def main(R):
       ca,A=await tel(); ok="[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))]"
       bu=await A.evaluate("""()=>{const out={},keep=S;for(const k of DEMOS){S=demoData(k);out['demo_'+k]=[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))];}
         S=sample();out.sample=[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))];S=keep;return out;}""")
-      await A.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await A.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await A.click('[data-action=onb-finish]'); await w(A,150); await A.click('#tourSkip'); await w(A); await A.evaluate(TIPS+";save(true)")
       bu['bienvenida']=await A.evaluate(ok)
       await A.evaluate("wizOpen()"); await w(A,250); await A.click('[data-action=wiz-next]'); await w(A,250)

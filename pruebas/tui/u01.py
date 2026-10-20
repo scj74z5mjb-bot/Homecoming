@@ -8,7 +8,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _tui import *
 
-CLAVES = ['f_myname', 'f_salary', 'f_hours', 'f_ess', 'f_payday', 'f_fundm', 'set_lang', 'set_theme', 'set_sync_door', 'set_more']   # los rótulos salen del diccionario
+CLAVES = ['f_myname', 'f_salary', 'f_hours_w', 'f_ess', 'f_payday', 'f_fundm', 'set_lang', 'set_theme', 'set_sync_door', 'set_more']   # los rótulos salen del diccionario
 
 PANTALLA = """()=>{const v=document.getElementById('view'),sh=document.getElementById('sheet'),tb=document.querySelector('.tabs'),hd=document.querySelector('header');
   const visible=e=>{if(!e)return false;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>0.05&&r.bottom>0&&r.top<innerHeight};

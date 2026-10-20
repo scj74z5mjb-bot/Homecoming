@@ -328,7 +328,7 @@ FUERA_HOJAS = [
     ('Deuda · tasa (%)', "()=>shDebt('t1')", '#dApr', '36.48', 'decimal', 36),
     ('Deuda · día de pago', "()=>shDebt('t1')", '#dDue', '1234', 'numeric', 15),
     ('Compra a cuotas · cuotas que faltan', "()=>shDebt('c1')", '#dLeft', '1234', 'numeric', 9),
-    ('Ajustes · horas', "()=>shSetField('hrs')", '#sHrs', '1234', 'decimal', 173),
+    ('Ajustes · horas', "()=>shSetField('hrs')", '#sHrs', '1234', 'decimal', 40),   # v7.66 · spec 6o.3 e: horas a la semana, round(173 × 12 ÷ 52) = 40
     ('Ajustes · día de pago', "()=>shSetField('pay')", '#sPay', '1234', 'decimal', 30),
     ('¿Y si…? aumento (%)', "()=>shWhatIf('raise')", '#wAmt', '1234', 'decimal', 10),
 ]
@@ -671,6 +671,7 @@ async def m_10(E, o):
     await adelante(P)
     vistos = await teclear(P, '#onbIn', '1450000'); o.eq('bienvenida · salario · se ve', vistos[-1], '1,450,000')
     await adelante(P, 600)
+    await P.pg.click('[data-action=onb-h-skip]'); await P.esperar(600)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes)
     esperado_h = await P.ev("()=>hrs(400000/(1450000/173))")
     o.eq('bienvenida · las horas del final salen del número y no del texto', await P.ev("()=>hrs(+document.getElementById('revealNum').dataset.roll)"), esperado_h)
     await P.pg.click('[data-action=onb-finish]'); await P.esperar(400); await fin_recorrido(P)

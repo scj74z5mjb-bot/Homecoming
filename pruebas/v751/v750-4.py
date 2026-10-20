@@ -45,7 +45,7 @@ async def main():
       await pg.wait_for_timeout(60)
       assert (await pg.evaluate("s=>document.querySelector(s).value",sel)).replace(',','')==v,(sel,modo)   # 6l M (v7.60): el campo trae los mismos dígitos con coma de miles
     async def bienvenida(pg):
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     async def ejemplo(pg):
       await pg.evaluate("loadDemo('base');S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();render()"); await pg.wait_for_timeout(300)
@@ -249,7 +249,7 @@ async def main():
       await campos("shYearly('yn')",['yAmt'])
       await campos("shFund('add')",['fAmt'])
       # v7.59 (U2): «Intereses incluidos» trae el interés del mes: ₡620,000.5 al 36,485 % = 18850,6 → ₡18,851 (Math.round); el resto de los campos, igual que antes
-      espera={'sSal':'950,000','sHrs':'173','sEss':'400,000.125','sPay':'15','sFund':'25,000','eEss':'400,000.125','bAmt':'15,000','dBal':'620,000.5','dApr':'36.485','dMin':'45,000','dDue':'10','dIns':'1,250.25','pTotal':'45,000','pInt':'18,851','pIns':'1,250.25','yAmt':'210,000','fAmt':'','ess_guardado_sin_tocar':400000.125}   # 6l M (v7.60): los montos con coma de miles; las tasas y los días, como siempre
+      espera={'sSal':'950,000','sHrs':'40','sEss':'400,000.125','sPay':'15','sFund':'25,000','eEss':'400,000.125','bAmt':'15,000','dBal':'620,000.5','dApr':'36.485','dMin':'45,000','dDue':'10','dIns':'1,250.25','pTotal':'45,000','pInt':'18,851','pIns':'1,250.25','yAmt':'210,000','fAmt':'','ess_guardado_sin_tocar':400000.125}   # 6l M (v7.60): los montos con coma de miles; las tasas y los días, como siempre
       # Armá tu plan: lo de más y el ahorro al mes, como vienen de lo guardado
       await al_paso(pg,2); vistos['wBudget']=await pg.evaluate("$('wBudget').value"); espera['wBudget']=await pg.evaluate("amtIn(wiz.more)")
       await al_paso(pg,3); vistos['wFund']=await pg.evaluate("$('wFund').value"); espera['wFund']='25,000'

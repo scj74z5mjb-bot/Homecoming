@@ -17,7 +17,7 @@ async def main():
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
         R['name_screen']=await pg.evaluate("!!document.getElementById('onbName')&&!!document.querySelector('[data-action=onb-skip]')")   # spec 6l N (Wilmer, 3 oct): vuelve la pantalla del nombre, con «Saltar»
         await pg.fill('#onbName','Ana'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)   # v7.20: pantalla del nombre
-        R['name_enter_advances']=await pg.evaluate("(document.querySelector('.onb .eyebrow')||{}).textContent")=='Paso 1 de 3'
+        R['name_enter_advances']=await pg.evaluate("(document.querySelector('.onb .eyebrow')||{}).textContent")=='Paso 1 de 4'
         if not R['name_enter_advances']: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)   # para seguir aunque Intro no haya avanzado
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200)   # empty -> error
         R['empty_rejected']=await pg.evaluate("document.getElementById('onbErr').textContent.length>0&&document.getElementById('onbIn')!==null")
@@ -29,6 +29,9 @@ async def main():
         # spec 6l A (F2) · la pregunta 3 dice salario, pensión, alquileres o negocio, sin «salario neto» ni «cargas sociales»; quincena y mes flojo en una línea debajo del campo
         R['q3_text']=await pg.evaluate("(()=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes('Salario, pensión, alquileres o tu negocio.')&&!/salario neto|cargas sociales/i.test(v)&&!!n&&n.textContent.includes('Quincena')&&n.getBoundingClientRect().top>i.getBoundingClientRect().bottom})()")
         await pg.fill('#onbIn','1450000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+        # v7.66 · spec 6o.3 (U6): después de lo que te llega, «¿Cómo es tu semana de trabajo?» (Paso 4 de 4); 40 h son 173 al mes, las horas de antes
+        R['hours_step']=await pg.evaluate("onbStep===5&&document.querySelector('.onb .eyebrow').textContent==='Paso 4 de 4'&&document.querySelectorAll('[data-action=onb-hw]').length===4")
+        await pg.click('[data-action=onb-hw][data-h="40"]'); await pg.wait_for_timeout(250); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
         big=await pg.evaluate("hrs(+document.getElementById('revealNum').dataset.roll)+' h'"); exp=round(12000000/(1450000/173))
         R['reveal_hours']=(big,f'{exp:,} h'); R['reveal_ok']=big.strip()==f'{exp:,} h'
         R['reveal_name']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Ana, tu saldo es información')")
@@ -48,7 +51,7 @@ async def main():
         R['errors_es']=errs; await ctx.close()
         # underwater edge: payment below the monthly interest
         ctx,pg,errs=await newpage()
-        await pg.evaluate("onbData.debt=10000000;onbData.pay=50000;onbData.sal=600000;onbStep=5;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(400)
+        await pg.evaluate("onbData.debt=10000000;onbData.pay=50000;onbData.sal=600000;onbStep=6;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(400)   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
         import time; t0=time.time()
         for tb in ['today','debts','savings','progress']: await pg.evaluate(f"tab='{tb}';render()")
         R['underwater_render_s']=round(time.time()-t0,2); R['underwater_errors']=errs; await pg.evaluate("tab='debts';render()"); await pg.screenshot(path='o-underwater-debts.png'); await ctx.close()
@@ -59,7 +62,7 @@ async def main():
         await pg.click('#langPill'); await pg.wait_for_timeout(300)
         R['en_pill_switches']=await pg.evaluate("[S.lang,document.getElementById('langPill').textContent,document.querySelector('.onb h1').textContent,JSON.parse(localStorage.getItem(KEY)).lang]")==['en','Español','Your pace. Your plan.','en']
         await pg.screenshot(path='o-en-dark-0.png')
-        await pg.evaluate("onbData.debt=12000000;onbData.pay=400000;onbData.sal=1450000;onbStep=5;render()"); await pg.wait_for_timeout(300); await pg.screenshot(path='o-en-dark-4.png')
+        await pg.evaluate("onbData.debt=12000000;onbData.pay=400000;onbData.sal=1450000;onbStep=6;render()"); await pg.wait_for_timeout(300); await pg.screenshot(path='o-en-dark-4.png')   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
         R['errors_en']=errs; await ctx.close(); await b.close()
         print(json.dumps(R,ensure_ascii=False,indent=0))
         malos=[k for k,v in R.items() if v is False or ((k.startswith('errors') or k=='underwater_errors') and v)]   # spec 6l N: ahora falla con código de salida si algo da False

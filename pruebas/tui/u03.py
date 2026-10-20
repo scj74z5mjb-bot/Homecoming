@@ -9,7 +9,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _tui import *
 
-DATOS = [('f_myname', 'sName'), ('f_salary', 'sSal'), ('f_hours', 'sHrs'), ('f_ess', 'sEss'), ('f_payday', 'sPay'), ('f_fundm', 'sFund')]
+DATOS = [('f_myname', 'sName'), ('f_salary', 'sSal'), ('f_hours_w', 'sHrs'), ('f_ess', 'sEss'), ('f_payday', 'sPay'), ('f_fundm', 'sFund')]
 CONTROLES = ['set_lang', 'set_theme']
 
 

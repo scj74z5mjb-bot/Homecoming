@@ -19,6 +19,7 @@ async def main():
     async def preguntas(pg):
       for v in ('3500000','180000','950000'):
         await pg.fill('#onbIn',v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+      await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     lead="document.querySelector('#view > p.lead').textContent"
     h1="document.querySelector('#view > h1').textContent"  # v7.23: el saludo es el título de Hoy
 
@@ -33,7 +34,7 @@ async def main():
     await pg.click('header [data-action=theme]'); await pg.wait_for_timeout(200)
     R['theme_keeps_name']=await pg.evaluate("document.getElementById('onbName').value")==raro
     await pg.click('#onbName'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
-    R['enter_goes_q1']=await pg.evaluate("(document.querySelector('.onb .eyebrow')||{}).textContent")=='Paso 1 de 3'   # v7.51 aceptaba Intro en el campo del nombre (enterkeyhint=next en iPhone)
+    R['enter_goes_q1']=await pg.evaluate("(document.querySelector('.onb .eyebrow')||{}).textContent")=='Paso 1 de 4'   # v7.51 aceptaba Intro en el campo del nombre (enterkeyhint=next en iPhone)
     if not R['enter_goes_q1']: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)   # para seguir con lo demás aunque Intro no haya avanzado
     await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(350)
     R['back_keeps_name']=await pg.evaluate("document.getElementById('onbName').value")==raro
@@ -76,7 +77,7 @@ async def main():
     ctx,pg,errs=await nueva(color_scheme='dark')
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
     await pg.fill('#onbName','Borrar'); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(350)
-    R['skip_goes_q1']=await pg.evaluate("document.querySelector('.onb .eyebrow').textContent")=='Paso 1 de 3'
+    R['skip_goes_q1']=await pg.evaluate("document.querySelector('.onb .eyebrow').textContent")=='Paso 1 de 4'
     await preguntas(pg)
     R['skip_reveal_default']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Tu saldo es información')")
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)

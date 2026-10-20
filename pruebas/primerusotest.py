@@ -34,7 +34,7 @@ async def main():
       await pg.clock.set_fixed_time(HOY); await pg.goto(APP); await pg.wait_for_timeout(400)
       return ctx,pg,errs
     async def al_hoy(pg,saltar=True):
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.wait_for_timeout(250)
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()"); await pg.wait_for_timeout(250)   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700)
       if saltar: await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
 
@@ -72,7 +72,7 @@ async def main():
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
       R['nombre_vuelve']=await pg.evaluate("!!document.getElementById('onbName')&&onbStep===1&&!!document.querySelector('#view [data-action=onb-skip]')")
       if await pg.locator('#view [data-action=onb-skip]').count(): await pg.click('#view [data-action=onb-skip]'); await pg.wait_for_timeout(350)
-      R['nombre_saltar_primera_pregunta']=await pg.evaluate("!!document.getElementById('onbIn')&&onbStep===2&&document.querySelector('.onb .eyebrow').textContent==='Paso 1 de 3'&&onbData.name===''")
+      R['nombre_saltar_primera_pregunta']=await pg.evaluate("!!document.getElementById('onbIn')&&onbStep===2&&document.querySelector('.onb .eyebrow').textContent==='Paso 1 de 4'&&onbData.name===''")
       for _ in range(2):
         if await pg.locator('#view [data-action=onb-back]').count(): await pg.click('#view [data-action=onb-back]'); await pg.wait_for_timeout(300)
       R['nombre_atras_bienvenida']=await pg.evaluate("onbStep===0&&!!document.querySelector('.onb-art')")
@@ -241,7 +241,7 @@ async def main():
         for tema in ('light','dark'):
           ctx,pg,errs=await nueva(W,H,tema)
           await pg.wait_for_timeout(1300); pant=[('bienvenida',await pg.evaluate(CUE))]
-          await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.wait_for_timeout(1600); pant.append(('tus_horas',await pg.evaluate(CUE)))
+          await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()"); await pg.wait_for_timeout(1600); pant.append(('tus_horas',await pg.evaluate(CUE)))   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
           await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700); await pg.click('#tourSkip'); await pg.wait_for_timeout(1400); pant.append(('hoy_nuevo',await pg.evaluate(CUE)))
           for demo in ('base','cards'):
             await pg.evaluate(f"loadDemo('{demo}');S.onboarded=true;S.toured=true;S.tips={{debts:1,money:1,progress:1}};save();tab='today';render()")

@@ -342,7 +342,7 @@ async def q11(nueva):
     await inyectar(pg, est_ajustes())
     await abrir_ajustes(pg)
     R['filas'] = await filas(pg)
-    R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡800,000',
+    R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡800,000',
                                        'Día de pago 24', 'Ahorro al mes ₡60,000', 'Idioma Español', 'Tema Claro']
     # v7.64 · spec 6m.13 b y c: «Moneda ₡ ›» (con el símbolo elegido a la derecha) va justo encima de «Más», con el aspecto de Idioma y Tema
     R['ok_respaldo_y_mas'] = len(R['filas']) == 11 and R['filas'][8] == 'Tu respaldo' and R['filas'][9] == 'Moneda ₡' and R['filas'][10].startswith('Más')
@@ -396,13 +396,13 @@ async def q13(nueva):
         return ok and await titulo(pg) == 'Ajustes'
     R['ok_sal0'] = await poner('Lo que te llega al mes', 'sSal', '0') and await pg.evaluate("S.salary") == 1450000
     R['ok_sal'] = await poner('Lo que te llega al mes', 'sSal', '1,200,000') and await pg.evaluate("S.salary") == 1200000
-    R['ok_hrs'] = await poner('Horas que trabajás al mes', 'sHrs', '') and await pg.evaluate("S.hours") == 173
+    R['ok_hrs'] = await poner('Horas que trabajás a la semana', 'sHrs', '') and await pg.evaluate("S.hours") == 173
     R['ok_ess'] = await poner('Lo básico al mes', 'sEss', '500000') and await pg.evaluate("S.essentials") == 500000
     R['ok_dia45'] = await poner('Día de pago', 'sPay', '45') and await pg.evaluate("S.payday") == 31
     R['ok_dia0'] = await poner('Día de pago', 'sPay', '0') and await pg.evaluate("S.payday") == 1
     R['ok_ahorro'] = await poner('Ahorro al mes', 'sFund', '75000.6') and await pg.evaluate("S.fund.monthly") == 75001
     R['filas'] = (await filas(pg))[:6]
-    R['ok_filas_nuevas'] = R['filas'] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,200,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡500,000', 'Día de pago 1', 'Ahorro al mes ₡75,001']
+    R['ok_filas_nuevas'] = R['filas'] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,200,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡500,000', 'Día de pago 1', 'Ahorro al mes ₡75,001']
     await pg.reload(); await esperar(pg, 700)
     R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 1, 75001]
     R['errores'] = errs; await ctx.close(); return R
@@ -415,7 +415,7 @@ async def q14(nueva):
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, est_ajustes())
     await abrir_ajustes(pg)
-    for rotulo, llega, lee, v in (('Lo que te llega al mes', 'S.salary=999000', 'S.salary', 999000), ('Horas que trabajás al mes', 'S.hours=150', 'S.hours', 150),
+    for rotulo, llega, lee, v in (('Lo que te llega al mes', 'S.salary=999000', 'S.salary', 999000), ('Horas que trabajás a la semana', 'S.hours=150', 'S.hours', 150),
                                   ('Lo básico al mes', 'S.essentials=700000', 'S.essentials', 700000), ('Día de pago', 'S.payday=12', 'S.payday', 12),
                                   ('Ahorro al mes', 'S.fund.monthly=55000', 'S.fund.monthly', 55000)):
         await fila(pg, rotulo)
@@ -1335,7 +1335,7 @@ async def q45(nueva):
     await abrir_ajustes(pg)
     R['filas'] = (await filas(pg))[:6]
     R['ok_sin_null'] = not any('null' in f for f in R['filas']) and 'null' not in await pg.evaluate("document.getElementById('view').innerText")   # spec 6l T4d
-    R['ok_dia_1_y_horas_raya'] = 'Día de pago 1' in R['filas'] and 'Horas que trabajás al mes —' in R['filas']
+    R['ok_dia_1_y_horas_raya'] = 'Día de pago 1' in R['filas'] and 'Horas que trabajás a la semana —' in R['filas']
     R['errores'] = errs; await ctx.close(); return R
 
 
