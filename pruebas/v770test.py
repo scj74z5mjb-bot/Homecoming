@@ -1,0 +1,29 @@
+"""v770test.py · pruebas de la v7.70 «PRO», escritas desde el spec «6q. v7.70 · PRO». Un archivo por regla en pruebas/v770/; el ayudante es
+v770/_v770.py (que usa los de la v7.66, v7.65 y v7.64) y el modelo v770/pro_ref.py (escrito desde el spec, no desde la app). Las escribió quien
+construye (regla 12: se dice en _v770.py); los números salen del modelo o de los casos fijos del spec, nunca de la pantalla.
+
+  t70-r05   R3, R4, R5: lo gastado (B, Q, G) del período, casos fijos + N al azar (semilla 7705)          falla con la v7.66: no hay proSpent
+  t70-r07   R7, N2: la cajita «Por semana» (semana, hasta el día, no alcanza), fijos + azar (7707)        falla con la v7.66: no hay proBox
+  t70-r08   R8, N4: «Esta semana» (W y n, del lunes a hoy, sin cortar), fijos + azar (7708)              falla con la v7.66: no hay proWeek
+  t70-r09   R9, N5: las barras de «Tu mes» y la línea del total, fijos + azar (7709)                   falla con la v7.66: no hay proBars
+  t70-r10   R10, N6: la quincena del plan, S1–S5 por la hoja de pago, M29, fijos + azar (7710)           falla con la v7.66: no hay proQuin
+  t70-r10b  R10b, N7, N9, N10: la quincena de hoy y su frase («Pasá…», «no alcanza…»), fijos + azar (7711)   falla con la v7.66: no hay proQuin
+
+Mutantes: python v770/mutantes.py [NOMBRE,...] corre cada mutante sobre una copia de app/ y espera que su prueba falle.
+
+Uso (desde pruebas/):
+  CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v770test.py [carpeta-de-la-app]      (o APP=carpeta)
+  SOLO=t70-r05 | SOLO=t70-r05,t70-r07     uno o varios;   N=40 python v770test.py   escenarios al azar (por defecto 150)
+  También con la otra letra:  FONTCONFIG_FILE=$PWD/letra-angosta.conf python v770test.py ...   (nunca FONTCONFIG_FILE vacío)
+"""
+import asyncio, importlib, os, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, 'v770'))
+from _v770 import correr_casos  # noqa: E402
+
+NOMBRES = ['t70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b']
+CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v770', n + '.py'))]
+
+if __name__ == '__main__':
+    asyncio.run(correr_casos(CASOS, 'v770test'))
