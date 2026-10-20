@@ -19,6 +19,14 @@ keep.insert(keep.index(m) + 1, 'body.compacta.onb-barrio main{padding:0} /* v7.7
 h = '.bz-apretado .bz-texto [data-action=onb-next]{position:sticky;bottom:12px;z-index:1;box-shadow:0 0 0 12px var(--calle)}'
 assert keep.count(h) == 1
 keep.insert(keep.index(h) + 1, '.bz-apretado .bz-texto [data-action=onb-next]~*{position:relative;z-index:2} /* v7.72 · lo que va después de «Empezar» queda encima de su halo: el halo sigue tapando el texto que pasa por detrás cuando va pegado abajo */')
+# Diseño, 20 oct (PARA-APP §5e, rama de Diseño bb51916): no hay labio PNG; a .bz-espejo se le recorta el labio con clip-path (abajo, en la escena).
+lab = '.bz-labio{opacity:0}@keyframes bzLabio{0%,2.416%{opacity:0}2.583%,5.806%{opacity:1}5.973%,100%{opacity:0}}.bz-fin .bz-labio{animation:bzLabio 60s linear 4s infinite}'
+assert keep.count(lab) == 1
+keep.remove(lab)
+comp = [k for k, l in enumerate(keep) if l.startswith('.bz-carro img,.bz-salpica img,.bz-labio{')]
+assert len(comp) == 1
+keep[comp[0]] = keep[comp[0]].replace('.bz-carro img,.bz-salpica img,.bz-labio{', '.bz-carro img,.bz-salpica img{', 1)
+assert not any('bz-labio' in l or 'bzLabio' in l for l in keep)
 cab = ('/* v7.72 · BIENVENIDA VIVA (inicio) · la calle de la Q con cielo (Diseño, docs/investigacion/2026-10-17/bienvenida-app/PARA-APP.md; Q con cielo da45823b, ARRIBA=techo). Wilmer, tanda única (17 oct): 1A la beta abre con la calle,\n'
        '   2A luces del dibujo que se encienden, 3A porche sin mecedora, 4A, 5A el zaguate que respira, 6B nubes y pájaros, 7A; «Cielo si cabe»; VIVA-17 (17 al 20 oct): cámara quieta, nubes, colita, carro que cae en el hueco, pájaro una vez por minuto.\n'
        '   Color nuevo: solo --calle (el de la calle del arte). El arte es de Weave (regla 8): el código lo coloca y lo anima, no pinta nada. Solo se animan transform y opacity. Spec 6n. */')
@@ -29,6 +37,16 @@ a = 'bzPon(v,`<section class="onb onb-barrio" data-dir="${onbDir}">'; b = '<div 
 assert r.count(a) == 1 and r.count(b) == 1
 esc = r[r.index(a) + len(a):r.index(b)]
 assert '${' not in esc and '`' not in esc
+# PARA-APP §5e: sin el <img> del labio, y .bz-espejo con el recorte. P sale de carro.labio.clip de piezas-app.json (pruebas/v772/), espejado como recorte() de carro_anim.py.
+import json, os
+_lc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'pruebas', 'v772', 'piezas-app.json'), encoding='utf-8'))['carro']['labio']['clip']
+(_xa, _ya), (_xb, _yb) = _lc[:2]; _m = lambda x: round(100 - x, 4)
+P = 'polygon(' + ','.join(f'{x}% {y}%' for x, y in [(100, 0), (0, 0), (0, 100), (_m(_xb), 100), (_m(_xb), _yb), (_m(_xa), _ya), (_m(_xa), 100), (100, 100)]) + ')'
+assert P == 'polygon(100% 0%,0% 0%,0% 100%,23.7143% 100%,23.7143% 87.5103%,38.7857% 88.8853%,38.7857% 100%,100% 100%)', P   # el de PARA-APP §5e
+img = '<img class="bz-labio" src="stk/barrio-carro-labio.png" alt="" style="left:61.2143%;top:87.4641%;width:15.0714%">'
+assert esc.count(img) == 1 and esc.count('<div class="bz-espejo">') == 1
+esc = esc.replace(img, '', 1).replace('<div class="bz-espejo">', f'<div class="bz-espejo" style="-webkit-clip-path:{P};clip-path:{P}">', 1)
+assert 'bz-labio' not in esc and 'barrio-carro-labio' not in esc
 js = src[140:173]  # comentario, bzYa … bzArranca (líneas 141-173)
 assert js[0].startswith('/* Q · BARRIO (13b)') and js[-1].startswith('  Promise.all'), (js[0][:30], js[-1][:30])
 # arreglo propio de la app (revisión visual, 20 oct): en la app la sección entra con softIn (translateY(8px)) y bzMide medía en ese primer cuadro: la escena salía 8 px más corta

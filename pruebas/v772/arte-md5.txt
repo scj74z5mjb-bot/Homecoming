@@ -1,7 +1,6 @@
 2105581e6909c90585c5190b94d053e0  barrio-calle-dia.png
 d1a94c442e4c46ee97fd926e3641af9e  barrio-calle-noche.png
 1b04ca800cccd25194342b4de306a952  barrio-carro-cuerpo.png
-1c7c253401667e48de06c645f6f6e11c  barrio-carro-labio.png
 db732c4163dc4e080d0e7f9b296115ca  barrio-carro-pozo.png
 d2f4d8da75cdc5b3b04cb392a5ac73c5  barrio-carro-rueda-del.png
 7130fe7d1c3c6f9993561a16b31275cd  barrio-carro-rueda-tras.png

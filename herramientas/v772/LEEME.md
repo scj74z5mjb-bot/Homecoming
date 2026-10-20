@@ -9,7 +9,7 @@ Qué hay aquí:
 ## Volver a poner la bienvenida encima de otra versión (la unión de App)
 ```
 python3 -I herramientas/v772/portar.py app/index.html
-cp <esta rama>/app/stk/barrio-* app/stk/        # 50 archivos; pruebas/v772/arte-md5.txt dice el md5 de cada uno
+cp <esta rama>/app/stk/barrio-* app/stk/        # 49 archivos (sin el labio desde el 20 oct); pruebas/v772/arte-md5.txt dice el md5 de cada uno
 cd pruebas && python3 v772test.py               # y onbtest, primerusotest, v740test
 ```
 Si `portar.py` sale con error, es que App cambió una de esas líneas: hay que mirar cuál y cambiar el anclaje, no forzar.

@@ -10,7 +10,7 @@
 #  - la escena mide lo mismo si se vuelve a medir y al volver con «‹ Atrás», y el halo de «Empezar» no tapa «Ver con datos de ejemplo» (revisión iPhone, 20 oct);
 #  - acercar con dos dedos (Emulation.setPageScaleFactor 2 en Chromium; no comprobado en el iPhone) no cambia el alto ni el grupo de la escena.
 # Parte 2: las pruebas de Diseño (pruebas/v772/: medir, chk_carro, chk_cielo, chk_cola), corridas sobre app/index.html, y el arte de app/stk/barrio-*
-# igual byte por byte al de Diseño (pruebas/v772/arte-md5.txt, de docs/investigacion/2026-10-17/bienvenida-app/stk/ en 9e6e57a).
+# igual byte por byte al de Diseño (pruebas/v772/arte-md5.txt, de docs/investigacion/2026-10-17/bienvenida-app/stk/ en 9e6e57a; sin barrio-carro-labio.png desde bb51916, PARA-APP §5e).
 # SOLO=app corre solo la parte 1; SOLO=diseno solo la 2. No mide: Safari de iOS ni el iPhone (no comprobado ahí), si el arte se ve bien.
 import os, sys, json, subprocess, hashlib, re
 from playwright.sync_api import sync_playwright
