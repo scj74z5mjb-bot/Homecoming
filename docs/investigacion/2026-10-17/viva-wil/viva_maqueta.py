@@ -21,7 +21,12 @@ DOCE = os.environ.get('VUELO') != '7' and os.path.exists(ALE19 + 'cuadros.json')
 if os.environ.get('VUELO') != '7' and not DOCE: sys.exit('faltan los cuadros del aleteo de Weave del 19 oct (' + ALE19 + 'cuadros.json); VUELO=7 para los 7 de antes')
 REC = ALE19 if DOCE else VIVA + 'recortes/'
 if DOCE: A = json.load(open(REC + 'cuadros.json')); F = v1['pico'][0] / (A['pico'][0] - A['cola_x'])
-NOM = (['a', 'a-treinta', 'treinta', 'treinta-nivel', 'nivel', 'nivel-abajo4', 'abajo4', 'abajo4-abajo5', 'abajo5', 'abajo5-subida2', 'subida2', 'subida2-a', 'plegado2'] if DOCE
+# Wilmer, 20 oct 00:34Z: «a ver si ya se ve muy muy fluido»: dos cuadros más de Weave donde la silueta saltaba en la subida (abajo4-medio salió casi igual a abajo4 y no va;
+# subida-medio, subida2-medio) y fuera a-treinta, que era casi igual a treinta. 13 cuadros de 20 ms (260 ms) y el de alas cerradas. VUELO=12 deja los 12 del 19 oct.
+PAREJO = ['a', 'treinta', 'treinta-nivel', 'nivel', 'nivel-abajo4', 'abajo4', 'abajo4-abajo5', 'abajo5', 'abajo5-subida2', 'subida-medio', 'subida2', 'subida2-medio', 'subida2-a', 'plegado2']
+DOCE_N = ['a', 'a-treinta', 'treinta', 'treinta-nivel', 'nivel', 'nivel-abajo4', 'abajo4', 'abajo4-abajo5', 'abajo5', 'abajo5-subida2', 'subida2', 'subida2-a', 'plegado2']
+if DOCE and os.environ.get('VUELO') != '12': assert all(os.path.exists(ALE19 + n + '.png') for n in PAREJO), 'faltan los cuadros del 20 oct; VUELO=12 para los del 19'
+NOM = ((DOCE_N if os.environ.get('VUELO') == '12' else PAREJO) if DOCE
        else ['a', 'treinta', 'nivel', 'abajo4', 'abajo5', 'subida2', 'plegado2'])
 DERIVA = float(os.environ.get('DERIVA', 90))   # cuánto van y vienen las nubes, px del mundo (antes 30): con la cámara quieta, se mueve el cielo
 for k, n in enumerate(NOM):
