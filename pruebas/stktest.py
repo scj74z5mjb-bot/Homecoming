@@ -47,8 +47,11 @@ async def main():
   R['big_written']=sorted(_os.listdir(grandes))==[f'stk-{n:02d}.webp' for n in (1,2,3,4)] and all(Image.open(_os.path.join(grandes,f)).size==(960,960) for f in _os.listdir(grandes))
   # en el repo: cada stk_<id> del mapa tiene su stk-NN.webp de 960 (si falta, tocar el sticker da error de consola) y no sobra ninguno
   L=open(_os.path.join(RAIZ,'app','index.html'),encoding='utf-8').read().split('\n'); mr=json.loads([l for l in L if l.startswith('const WEBP=')][0][11:-1])
-  quiero=sorted(f'stk-{ORDEN.index(k[4:])+1:02d}.webp' for k in mr if k.startswith('stk_')); hay=sorted(_os.listdir(_os.path.join(RAIZ,'app','stk'))) if _os.path.isdir(_os.path.join(RAIZ,'app','stk')) else []
+  quiero=sorted(f'stk-{ORDEN.index(k[4:])+1:02d}.webp' for k in mr if k.startswith('stk_')); hay=sorted(f for f in _os.listdir(_os.path.join(RAIZ,'app','stk')) if not f.startswith('barrio-')) if _os.path.isdir(_os.path.join(RAIZ,'app','stk')) else []  # v7.72: el arte de la bienvenida viva (barrio-*) vive en la misma carpeta y no es un sticker
   R['repo_big_files']=hay; R['repo_big_match']=hay==quiero and all(Image.open(_os.path.join(RAIZ,'app','stk',f)).size==(960,960) for f in hay)
+  # v7.72 (spec 6n): la copia abre en la bienvenida, que pide su arte a stk/barrio-*; se le pone después de revisar la carpeta, para que no falten archivos
+  for f in _os.listdir(_os.path.join(RAIZ,'app','stk')):
+    if f.startswith('barrio-'): shutil.copy(_os.path.join(RAIZ,'app','stk',f),grandes)
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
     async def abrir(url,**kw):
