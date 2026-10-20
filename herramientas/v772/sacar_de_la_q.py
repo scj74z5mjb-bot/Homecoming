@@ -29,7 +29,7 @@ keep[comp[0]] = keep[comp[0]].replace('.bz-carro img,.bz-salpica img,.bz-labio{'
 assert not any('bz-labio' in l or 'bzLabio' in l for l in keep)
 cab = ('/* v7.72 · BIENVENIDA VIVA (inicio) · la calle de la Q con cielo (Diseño, docs/investigacion/2026-10-17/bienvenida-app/PARA-APP.md; Q con cielo da45823b, ARRIBA=techo). Wilmer, tanda única (17 oct): 1A la beta abre con la calle,\n'
        '   2A luces del dibujo que se encienden, 3A porche sin mecedora, 4A, 5A el zaguate que respira, 6B nubes y pájaros, 7A; «Cielo si cabe»; VIVA-17 (17 al 20 oct): cámara quieta, nubes, colita, carro que cae en el hueco, pájaro una vez por minuto.\n'
-       '   Color nuevo: solo --calle (el de la calle del arte). El arte es de Weave (regla 8): el código lo coloca y lo anima, no pinta nada. Solo se animan transform y opacity. Spec 6n. */')
+       '   Color nuevo: solo --calle (el de la calle del arte). El arte es de Weave (regla 8): el código lo coloca y lo anima, no pinta nada. Solo se animan transform y opacity. Spec 6p. */')
 open(out + '/bienvenida.css', 'w', encoding='utf-8').write(cab + '\n' + '\n'.join(keep) + '\n/* v7.72 · BIENVENIDA VIVA (fin) */\n')
 # la escena: lo que va entre <section …> y <div class="bz-calle"> en la rama onbStep===0 de la Q
 r = src[126]
@@ -65,6 +65,6 @@ js[m[0]] = js[m[0]].replace(viejo2, 'H=bzAlto(vv)', 1)
 js.insert(f[0], "let bzH=0;function bzAlto(vv){const z=vv&&Math.abs(vv.scale-1)>.01,h=vv?vv.height:innerHeight;if(!z)bzH=h;return z&&bzH?bzH:h;} /* v7.72 · con zoom de dos dedos, el alto de antes del zoom (como densidad(), v7.63 P15) */")
 js.insert(f[0], "function bzArriba(s){let y=s.getBoundingClientRect().top+(window.scrollY||0);for(let e=s;e&&e!==document.body;e=e.parentElement){const tr=getComputedStyle(e).transform;if(tr&&tr!=='none')y-=new DOMMatrixReadOnly(tr).m42;}return y;} /* v7.72 · dónde empieza la escena sin contar la entrada (softIn, translateY) */")
 jcab = ('/* v7.72 · BIENVENIDA VIVA (inicio) · las funciones de la calle, de la Q con cielo (da45823b). bzEscena: las capas (arte de Weave en app/stk/barrio-*, colocado en % de la escena: piezas-app.json de Diseño).\n'
-        '   Spec 6n. Lo de abajo es la Q tal cual: */')
+        '   Spec 6p. Lo de abajo es la Q tal cual: */')
 open(out + '/bienvenida.js', 'w', encoding='utf-8').write(jcab + '\nfunction bzEscena(){return `' + esc + '`;}\n' + '\n'.join(js) + '\n/* v7.72 · BIENVENIDA VIVA (fin) */\n')
 print('css', len(keep), 'líneas; escena', len(esc), 'caracteres; js', len(js), 'líneas')

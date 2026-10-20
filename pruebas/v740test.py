@@ -2,7 +2,7 @@ import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
 # v7.40 · spec 6e9 H: la casa de la bienvenida se mueve (usa assert).
-# v7.72 (spec 6n, tanda única 1A): la bienvenida es la calle y ya no lleva la casa. houseArt() sigue en el código (regla 2: no se borra lo que funciona),
+# v7.72 (spec 6p, tanda única 1A): la bienvenida es la calle y ya no lleva la casa. houseArt() sigue en el código (regla 2: no se borra lo que funciona),
 # así que la prueba la pone a mano en un div aparte (PON) y mide lo mismo de antes; además pide que la bienvenida no tenga la casa (welcome_sin_casa).
 # Piezas presentes y cargadas, de día y de noche; se mueven; con «reducir movimiento» no; la mecedora se recorta en la baranda;
 # el fondo más las piezas, sin mover, reproduce la casa aprobada (diferencia media chica).

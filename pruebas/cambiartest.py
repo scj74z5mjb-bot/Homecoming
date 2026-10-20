@@ -1472,7 +1472,7 @@ async def c38_logo_en_la_bienvenida_no_hace_nada(b):
         info['logo_en_bienvenida'] = n
         if n:
             await pg.click('header [data-action=home]'); await P.quieta(500)
-        ok(await pg.evaluate("document.body.classList.contains('onb-mode')&&onbStep===0&&!!document.querySelector('.onb-barrio .bz-escena')"), 'el logo sacó de la bienvenida')  # v7.72: la bienvenida es la calle (spec 6n), ya no la casa de .onb-art
+        ok(await pg.evaluate("document.body.classList.contains('onb-mode')&&onbStep===0&&!!document.querySelector('.onb-barrio .bz-escena')"), 'el logo sacó de la bienvenida')  # v7.72: la bienvenida es la calle (spec 6p), ya no la casa de .onb-art
         await pg.click('[data-action=onb-next]'); await P.quieta(400)
         if await pg.locator('#onbName').count():
             await pg.click('[data-action=onb-skip]'); await P.quieta(400)

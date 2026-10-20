@@ -1,4 +1,4 @@
-# v7.72 · Pone la bienvenida viva (la calle de la Q con cielo, da45823b) en app/index.html. Spec 6n.
+# v7.72 · Pone la bienvenida viva (la calle de la Q con cielo, da45823b) en app/index.html. Spec 6p.
 # Uso: python3 -I herramientas/v772/portar.py app/index.html     (cambia el archivo en su lugar)
 # Son ediciones exactas (regla 4): si un texto no aparece las veces que espera, sale con error y no escribe nada.
 # Si la bienvenida viva ya está puesta, sale con error. Sirve para volver a ponerla encima de otra versión (la unión de App).

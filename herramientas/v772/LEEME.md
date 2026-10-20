@@ -1,4 +1,4 @@
-# v7.72 · la bienvenida viva en la app (spec 6n)
+# v7.72 · la bienvenida viva en la app (spec 6p)
 
 Qué hay aquí:
 - `bienvenida.css`, `bienvenida.js`: lo que se pone en `app/index.html` (CSS de la calle; `bzEscena` con las capas y las funciones `bz*` de la Q).

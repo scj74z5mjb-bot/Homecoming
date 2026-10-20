@@ -1,4 +1,4 @@
-# v7.72 · la bienvenida viva (spec 6n): la calle de la Q con cielo en la app (usa assert; imprime JSON; sale con 1 si algo falla).
+# v7.72 · la bienvenida viva (spec 6p): la calle de la Q con cielo en la app (usa assert; imprime JSON; sale con 1 si algo falla).
 # Parte 1 (este archivo): lo que es de la app y no mide la maqueta, a 440 × 956 (iPhone 17 Pro Max), 375 × 667 y 320 × 568, de día y de noche:
 #  - la bienvenida es la calle: escena con todas sus capas cargadas, sin la casa vieja (.onb-art), body con onb-barrio, sin scroll de lado, «Empezar» entero;
 #  - sin franja entre la cabecera y la escena (body.compacta le pone padding-top a main: se vio en 375 y 320 antes del arreglo);

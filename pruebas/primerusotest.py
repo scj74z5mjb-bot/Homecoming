@@ -75,7 +75,7 @@ async def main():
       R['nombre_saltar_primera_pregunta']=await pg.evaluate("!!document.getElementById('onbIn')&&onbStep===2&&document.querySelector('.onb .eyebrow').textContent==='Paso 1 de 4'&&onbData.name===''")
       for _ in range(2):
         if await pg.locator('#view [data-action=onb-back]').count(): await pg.click('#view [data-action=onb-back]'); await pg.wait_for_timeout(300)
-      R['nombre_atras_bienvenida']=await pg.evaluate("onbStep===0&&!!document.querySelector('#view .onb-barrio')")  # v7.72 (spec 6n): la bienvenida es la calle, sin .onb-art
+      R['nombre_atras_bienvenida']=await pg.evaluate("onbStep===0&&!!document.querySelector('#view .onb-barrio')")  # v7.72 (spec 6p): la bienvenida es la calle, sin .onb-art
       R['nombre_errores']=errs; await ctx.close()
 
     # 3) pregunta 3: salario, pensión, alquileres o negocio; sin «salario neto»; quincena y mes flojo debajo del campo; avisos cortos
@@ -290,7 +290,7 @@ async def main():
       R['info_abajo_hoy_no_sale']=[k for k,v in vistos.items() if not v and ('hoy' in k or 'today' in k)]
       R['abajo_no_sale_si_cabe']=not vistos.get('430_light_bienvenida') and not vistos.get('430_light_tus_horas')
       ctx,pg,errs=await nueva(320,568)
-      # v7.72 (spec 6n): a 320 × 568 la bienvenida ya no baja: la calle hace scroll por dentro con «Empezar» pegado (como la Q), y la píldora no sale ahí.
+      # v7.72 (spec 6p): a 320 × 568 la bienvenida ya no baja: la calle hace scroll por dentro con «Empezar» pegado (como la Q), y la píldora no sale ahí.
       # El inglés de la píldora se pide en «Tus horas», donde sale a 320 en las dos versiones (abajo_sale_donde_hace_falta).
       await pg.evaluate("S.lang='en';onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.wait_for_timeout(1300)
       R['abajo_en_ingles']=await pg.evaluate("document.getElementById('moreCue').textContent.trim()==='More below'&&!document.getElementById('moreCue').hidden")  # ronda 1, M11: tiene que salir, no basta con que esté oculta

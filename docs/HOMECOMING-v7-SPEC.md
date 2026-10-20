@@ -2861,7 +2861,7 @@ Escritas por quien construye (no había otro agente para escribirlas; se dice en
 ---
 
 
-## 6n. La bienvenida viva (v7.72)
+## 6p. La bienvenida viva (v7.72)
 
 Escrito el 20 oct (02:05Z) por el hilo que porta la bienvenida en paralelo con App (rama `proto/v772-bienvenida-n9s7vl`, sale de `proto/v764`). La une App después de la v7.66. Reemplaza a 6e9 H (la casa que se mueve) en el paso 0 de la bienvenida. La fuente es el paquete de Diseño: `docs/investigacion/2026-10-17/bienvenida-app/PARA-APP.md` de `claude/investigacion-finerd` (9e6e57a), con la Q con cielo `da45823b` (`ARRIBA=techo`, «qc10»).
 
