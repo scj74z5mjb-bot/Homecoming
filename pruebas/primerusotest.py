@@ -38,18 +38,24 @@ async def main():
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700)
       if saltar: await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
 
-    # 1) idioma: español aunque el teléfono esté en inglés; «English» arriba en la bienvenida, las tres preguntas y tus horas; después, el engranaje
+    # 1) idioma: español aunque el teléfono esté en inglés; «English» arriba en la bienvenida, el nombre, las tres preguntas y la de las horas; después, el engranaje
     if not SOLO or SOLO=='idioma':
       for W,H in TAMANOS:
         ctx,pg,errs=await nueva(W,H,locale='en-US')
         pant=[]
-        for paso in range(6):   # bienvenida, nombre (6l N), las tres preguntas y tus horas
+        for paso in range(6):   # bienvenida, nombre (6l N), las tres preguntas y la de las horas (v7.66: onbStep 5; la revelación, el 6, no se mide aquí)
+          # Se mide cuando el paso terminó de deslizarse (stepIn: 28 px a la derecha, 0,34 s): a 320, a los 350 ms la sección a veces
+          # seguía corrida 2–8 px y la página medía más que la pantalla (fallaba 3 o 4 de 12 corridas, de 3 en 3, en la v7.66 sola y en el ensayo de la v7.72).
+          # Si el paso no termina de deslizarse en 3 s, eso falla (desliza_termina) y se mide igual.
+          try:
+            await pg.wait_for_function("(()=>{const s=document.querySelector('#view section.onb');return !!s&&s.getAnimations().length===0&&getComputedStyle(s).transform==='none'})()",timeout=3000); fin=True
+          except Exception: fin=False
           pant.append(await pg.evaluate("""(()=>{const p=document.getElementById('langPill'),q=p.getBoundingClientRect(),br=document.querySelector('.brand').getBoundingClientRect(),th=document.querySelector('header [data-action=theme]').getBoundingClientRect(),g=document.querySelector('header [data-action=settings]');
-            return {lang:S.lang,pill:p.textContent,visible:getComputedStyle(p).display!=='none'&&q.width>0,alto:Math.round(q.height),dentro:q.right<=innerWidth&&q.left>=0,brand_no_toca:br.right<=th.left-4,gear_oculto:getComputedStyle(g).display==='none',ancho:document.documentElement.scrollWidth<=innerWidth,letra:parseFloat(getComputedStyle(p).fontSize)}})()"""))
+            return {lang:S.lang,pill:p.textContent,visible:getComputedStyle(p).display!=='none'&&q.width>0,alto:Math.round(q.height),dentro:q.right<=innerWidth&&q.left>=0,brand_no_toca:br.right<=th.left-4,gear_oculto:getComputedStyle(g).display==='none',ancho:document.documentElement.scrollWidth<=innerWidth,letra:parseFloat(getComputedStyle(p).fontSize)}})()""")); pant[-1]['desliza_termina']=fin
           if paso<5:
             if paso>1: await pg.fill('#onbIn',['','','3500000','180000','950000'][paso])
             await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
-        ok=all(x['lang']=='es' and x['pill']=='English' and x['visible'] and x['alto']>=44 and x['dentro'] and x['brand_no_toca'] and x['gear_oculto'] and x['ancho'] and x['letra']>=14 for x in pant)
+        ok=all(x['lang']=='es' and x['pill']=='English' and x['visible'] and x['alto']>=44 and x['dentro'] and x['brand_no_toca'] and x['gear_oculto'] and x['ancho'] and x['letra']>=14 and x['desliza_termina'] for x in pant)
         R[f'idioma_{W}']=ok
         if not ok: R[f'idioma_{W}_detalle']=pant
         if W==390:
@@ -291,7 +297,8 @@ async def main():
       R['abajo_no_sale_si_cabe']=not vistos.get('430_light_bienvenida') and not vistos.get('430_light_tus_horas')
       ctx,pg,errs=await nueva(320,568)
       # v7.72 (spec 6p): a 320 × 568 la bienvenida ya no baja: la calle hace scroll por dentro con «Empezar» pegado (como la Q), y la píldora no sale ahí.
-      # El inglés de la píldora se pide en «Tus horas», donde sale a 320 en las dos versiones (abajo_sale_donde_hace_falta).
+      # El inglés de la píldora se pide en la pregunta de las horas (onbStep 5 desde la v7.66, «Paso 4 de 4»; «Tus horas», la revelación, es el 6),
+      # donde a 320 × 568 los botones quedan abajo y la píldora sale. abajo_sale_donde_hace_falta mide otra pantalla: «Tus horas» (onbStep 6) a 320.
       await pg.evaluate("S.lang='en';onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()"); await pg.wait_for_timeout(1300)
       R['abajo_en_ingles']=await pg.evaluate("document.getElementById('moreCue').textContent.trim()==='More below'&&!document.getElementById('moreCue').hidden")  # ronda 1, M11: tiene que salir, no basta con que esté oculta
       R['abajo_errores_en']=errs; await ctx.close()
