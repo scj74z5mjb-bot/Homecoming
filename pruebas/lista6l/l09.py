@@ -16,7 +16,7 @@ async def caso(nueva):
     R['ok_llego_al_paso_4'] = await al_paso4(pg, DEUDAS)
     p4 = await txt(pg, '.wiz')
     R['paso4'] = p4
-    R['ok_paso4_la_que_cobra_mas'] = 'Es la más pequeña y también la que cobra más intereses.' in p4
+    R['ok_paso4_la_que_cobra_mas'] = 'Es la más pequeña y la que cobra más intereses.' in p4
     R['ok_termino'] = await terminar_wiz(pg)
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
     R['tu_plan'] = pc['parrafos']

@@ -49,7 +49,7 @@ async def main():
     c=await paso4([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan')],120000,pick='snowball')
     assert 'anotaste' not in c['why'] and c['why'].startswith('Es la más pequeña: la ves en cero en '),c
     c2=await paso4([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan')],120000,pick='avalanche')
-    assert 'anotaste' not in c2['why'] and c2['why'].startswith('Es la que cobra más intereses (36% al año).'),c2   # v7.61 punto 16: sin espacio antes de «%»
+    assert 'anotaste' not in c2['why'] and c2['why'].startswith('Cobra más intereses (36% al año).'),c2   # v7.61 punto 16: sin espacio antes de «%»; v7.65 (6n.9 g): frase corta
     # D · con una compra a cuotas viva: las dos aclaraciones juntas, sin frases armadas con pedazos (una clave por frase)
     d=await paso4(ONBR([D('a','Tarjeta',400000,20,20000),D('b','Préstamo',900000,36,30000,'loan'),D('c','Zapatos',30000,0,10000,'cuotas')],150000),150000,pick='snowball')
     assert 'de las que anotaste, sin contar las compras a cuotas' in d['why'],d

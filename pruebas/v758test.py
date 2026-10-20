@@ -517,25 +517,25 @@ async def p10(nueva, mo):
         t4 = await txt(pg, '.wiz'); R[f'es_{k}'] = t4
         R[f'ok_es_{k}_llego'] = ok
         R[f'ok_es_{k}_es_la_mas_pequena'] = 'Es la más pequeña.' in t4
-        R[f'ok_es_{k}_sin_tambien_la_que_cobra_mas'] = 'también la que cobra más intereses' not in t4
+        R[f'ok_es_{k}_sin_tambien_la_que_cobra_mas'] = 'y la que cobra más intereses' not in t4  # v7.65 (6n.9 g): sin «también»
     ok = await al_paso4_est(pg, W4_CLARA['L'], 'es', budget=W4_CLARA['bud'])
     t4 = await txt(pg, '.wiz'); R['es_clara'] = t4
-    R['ok_control_tasa_clara_sigue_diciendo_la_que_cobra_mas'] = ok and 'Es la más pequeña y también la que cobra más intereses.' in t4
+    R['ok_control_tasa_clara_sigue_diciendo_la_que_cobra_mas'] = ok and 'Es la más pequeña y la que cobra más intereses.' in t4
     # crítica: W4 baja el mínimo a 2 deudas solo cuando la tasa de arriba NO es clara. La misma pareja de W4_DOS, con la tasa de la tarjeta dicha (no supuesta),
     # sigue diciendo «y también la que cobra más intereses» (así lo dice la base y la referencia); si no, «siempre 'Es la más pequeña.'» pasaría la prueba
     ok = await al_paso4_est(pg, W4_DOS_CLARA['L'], 'es', budget=W4_DOS_CLARA['bud'])
     t4 = await txt(pg, '.wiz'); R['es_dos_clara'] = t4
-    R['ok_control_dos_con_tasa_clara_sigue_diciendo_la_que_cobra_mas'] = ok and 'Es la más pequeña y también la que cobra más intereses.' in t4
+    R['ok_control_dos_con_tasa_clara_sigue_diciendo_la_que_cobra_mas'] = ok and 'Es la más pequeña y la que cobra más intereses.' in t4
     R['errores_es'] = errs; await ctx.close()
     ctx, pg, errs = await abrir(nueva, 'en')
     ok = await al_paso4_est(pg, W4_DOS_CLARA['L'], 'en', budget=W4_DOS_CLARA['bud'])
     t4 = await txt(pg, '.wiz'); R['en_dos_clara'] = t4
-    R['ok_control_en_dos_con_tasa_clara_sigue_diciendo_the_one_that_charges_most'] = ok and 'It is the smallest and also the one that charges the most interest.' in t4
+    R['ok_control_en_dos_con_tasa_clara_sigue_diciendo_the_one_that_charges_most'] = ok and 'It is the smallest and the one that charges the most interest.' in t4
     for k, E in (('dos', W4_DOS), ('tres', W4_TRES)):
         ok = await al_paso4_est(pg, E['L'], 'en', budget=E['bud'])
         t4 = await txt(pg, '.wiz'); R[f'en_{k}'] = t4
         R[f'ok_en_{k}_it_is_the_smallest'] = ok and 'It is the smallest.' in t4
-        R[f'ok_en_{k}_sin_also_the_one'] = 'also the one that charges the most interest' not in t4
+        R[f'ok_en_{k}_sin_also_the_one'] = 'and the one that charges the most interest' not in t4
     R['errores_en'] = errs; await ctx.close()
     return R
 
