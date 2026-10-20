@@ -677,3 +677,7 @@ Queda: 1 A, 2 B, 3 A, 4 A, 5 A, 6 B, 7 A, 8 B, 9 A a 24 A, 25 B, y los dos arreg
 - 8 B: «Gastaste {G}» se queda debajo de «Lo que te queda» en «Tu mes».
 - 25 B con 2 B: la pareja de los días no tiene rótulo corto, así que va como C (los dos rótulos a 2 renglones), igual que «Entradas y salidas» (lo que dice 25 B: la pareja sin rótulo corto va como C). Lectura de App, a confirmar con foto.
 - 20 A con la nota: las cajas de la hoja de la quincena van, pero con otro color que el celeste. Falta proponer el color con foto (pregunta aparte).
+
+## Respuesta de Wilmer al color de la 20 A (20 oct, 21:38:24Z = 3:38 p. m. CR)
+
+Página https://claude.ai/artifact/93ceT91qQ1KkAKYzhsD8mq. Sus palabras: «Color de las cajas de la quincena: A». Las cajas de la hoja de la quincena van de papel (`--ink`) con borde fino (`--hair`), como las cajitas «Por quincena» de Tu plata. No hay color nuevo. Era la recomendada.
