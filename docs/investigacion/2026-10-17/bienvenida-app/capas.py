@@ -184,6 +184,7 @@ else:
     # de Weave (weave-19oct-vuelo/recortes: uno entre cada par del aleteo, ediciones del mismo cuadro), el aletazo lleva 12 cuadros; con VUELO=7 o sin esa carpeta, los 6 de antes.
     ALE19 = '/mnt/project-files/diseno/weave-19oct-vuelo/recortes/'
     DOCE = os.environ.get('VUELO') != '7' and os.path.exists(ALE19 + 'cuadros.json')   # Wil, 19 oct 23:22Z: «usa todos los creditos necesarios de Weave»; VUELO=7 deja los 7 de antes
+    if os.environ.get('VUELO') != '7' and not DOCE: sys.exit('faltan los cuadros del aleteo de Weave del 19 oct (' + ALE19 + 'cuadros.json); VUELO=7 para los 7 de antes')
     if DOCE: ALE = ALE19
     A = json.load(open(ALE + 'cuadros.json'))
     NOM = (['a', 'a-treinta', 'treinta', 'treinta-nivel', 'nivel', 'nivel-abajo4', 'abajo4', 'abajo4-abajo5', 'abajo5', 'abajo5-subida2', 'subida2', 'subida2-a', 'plegado2'] if DOCE

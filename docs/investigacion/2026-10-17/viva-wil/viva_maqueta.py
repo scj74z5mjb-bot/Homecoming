@@ -18,6 +18,7 @@ F = v1['pico'][0] / (A['pico'][0] - A['cola_x'])     # el cuerpo (cola → pico)
 # los cuadros del aleteo: los de la Q (capas.py): 12 + alas cerradas si están los intermedios (VUELO=7: los de antes) de Weave del 19 oct, si no los 6 + alas cerradas
 ALE19 = '/mnt/project-files/diseno/weave-19oct-vuelo/recortes/'
 DOCE = os.environ.get('VUELO') != '7' and os.path.exists(ALE19 + 'cuadros.json')   # VUELO=7: los de antes
+if os.environ.get('VUELO') != '7' and not DOCE: sys.exit('faltan los cuadros del aleteo de Weave del 19 oct (' + ALE19 + 'cuadros.json); VUELO=7 para los 7 de antes')
 REC = ALE19 if DOCE else VIVA + 'recortes/'
 if DOCE: A = json.load(open(REC + 'cuadros.json')); F = v1['pico'][0] / (A['pico'][0] - A['cola_x'])
 NOM = (['a', 'a-treinta', 'treinta', 'treinta-nivel', 'nivel', 'nivel-abajo4', 'abajo4', 'abajo4-abajo5', 'abajo5', 'abajo5-subida2', 'subida2', 'subida2-a', 'plegado2'] if DOCE

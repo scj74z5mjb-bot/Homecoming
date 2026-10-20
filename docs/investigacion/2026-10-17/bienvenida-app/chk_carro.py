@@ -22,7 +22,8 @@
 #  - en el punto más hondo, la rueda de adelante se hunde tres cuartos de carro.zona.hondo_px o más (28 → 21 px de la escena de 2400; carro_anim.py, HUECO_D),
 #    con su centro sobre la zona y dentro de la pantalla;
 #    (la primera versión pedía 4 px de pantalla y falló a 360 y 320 px solo porque la escena es más chica: 3,5 px a 320 son 23,5 px de la escena; se cambió a px de la escena después de ver eso)
-#  - en ese momento hay un cuadro de salpicada visible y el labio (la franja de calle delante de las ruedas) está en opacidad 1;
+#  - en ese momento hay un cuadro de salpicada visible, con su centro sobre la zona (agregado el 20 oct: la REV-U sacó la salpicada del espejo,
+#    el agua saltaba a 188 px del hueco y la prueba pasaba; copia rota romper_carro.py salfuera) y el labio (la franja de calle delante de las ruedas) está en opacidad 1;
 #  - las ruedas giran según lo que avanzan: en la calle lisa, cada 0,05 s el giro medido difiere de avance ÷ radio en menos de 0,15 rad (sin giro, falla);
 #  - la carrocería sigue los fotogramas: en los 1,4 s después del golpe, cada 0,05 s, su translateY (en % de su caja, sin el zoom de la escena)
 #    y su cabeceo se apartan de lo que dicen los fotogramas de piezas-app.json en ese momento (carro.fotogramas.cuerpo, interpolados como el CSS)
@@ -63,10 +64,11 @@ MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) retur
  const cc=car.querySelector('.bz-carro-c'); if(!cc) return {err:'sin la caja de la carrocería (.bz-carro-c)'};
  const cm=new DOMMatrix(getComputedStyle(cc).transform==='none'?undefined:getComputedStyle(cc).transform), lb=s.querySelector('.bz-labio');
  const imgs=[...s.querySelectorAll('.bz-carro img,.bz-salpica img,.bz-hueco,.bz-labio')], hu=s.querySelector('.bz-hueco');
- const sp=[...s.querySelectorAll('.bz-salpica img')].filter(i=>parseFloat(getComputedStyle(i).opacity)>.5&&getComputedStyle(i.parentElement).display!=='none').length;
+ const spv=[...s.querySelectorAll('.bz-salpica img')].filter(i=>parseFloat(getComputedStyle(i).opacity)>.5&&getComputedStyle(i.parentElement).display!=='none'), sp=spv.length;
+ const spx=spv.map(i=>{const r=i.parentElement.getBoundingClientRect();return (r.left+r.right)/2});
  let op=1; for(let e=car;e&&e!==document.body;e=e.parentElement){op*=parseFloat(getComputedStyle(e).opacity)}
  return {esc:[er.left,er.top,er.width,er.height], n:imgs.length, cargan:imgs.filter(i=>i.complete&&i.naturalWidth>0).length,
-  hueco:hu?R(hu):null, labioR:lb?R(lb):null, carro:R(car), del:rueda('del'), tras:rueda('tras'), sp, op, display:getComputedStyle(car).display,
+  hueco:hu?R(hu):null, spx, labioR:lb?R(lb):null, carro:R(car), del:rueda('del'), tras:rueda('tras'), sp, op, display:getComputedStyle(car).display,
   dsp:[...s.querySelectorAll('.bz-salpica')].map(e=>getComputedStyle(e).display), enNoche:!!s.querySelector('.bz-noche .bz-carro'), enDia:!!dia,
   anims:car.getAnimations().map(a=>a.animationName), cuerpo:{ty:cm.f, giro:Math.atan2(cm.b,cm.a)*180/Math.PI, alto:cc.offsetHeight},
   labio:lb&&getComputedStyle(lb).display!=='none'?parseFloat(getComputedStyle(lb).opacity):0,
@@ -162,7 +164,9 @@ with sync_playwright() as p:
                     for k in range(-40, 41):
                         b = en(pg, tg + k * .01); w = b['del']; s = (w['cy'] + w['lado'] * R_LADO / COS - yl(w['cx'])) * COS
                         if hondo is None or s > hondo[0]: hondo = (s, tg + k * .01, w['cx'], b['sp'])
-                    s, th, cx, _ = hondo; sp = max(en(pg, th + d)['sp'] for d in (0, .03, .06, .09, .12, .15))
+                    s, th, cx, _ = hondo; sps = [en(pg, th + d) for d in (0, .03, .06, .09, .12, .15)]; sp = max(b['sp'] for b in sps)
+                    spx = [x for b in sps for x in b['spx']]; info['salpica_x'] = [round(min(spx)), round(max(spx))] if spx else None
+                    if spx and not all(h[0] - 2 <= x <= h[2] + 2 for x in spx): mal.append(f'la salpicada no sale en el hueco (centro x {info["salpica_x"]}, zona {h[0]:.0f}–{h[2]:.0f})')
                     se = s * 1792 / eh; info['hundida_px'] = round(s, 1); info['hundida_escena'] = round(se, 1); info['t_hondo'] = round(th, 2); info['salpica'] = sp
                     tope = .75 * Z['hondo_px']; info['hundida_tope'] = tope
                     if se < tope: mal.append(f'la rueda de adelante se hunde solo {se:.1f} px de la escena ({s:.1f} px de pantalla; pide {tope:.0f})')
