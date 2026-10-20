@@ -14,14 +14,18 @@ Qué mide:
      el campo sale vacío (66-Q5).
   F. 66-Q4: el paso «Tu aguinaldo» de Hoy abre la hoja con los campos abiertos y el foco en «Monto del aguinaldo».
   G. A 320 (menos de 360 px) las tres cajitas van en columna, del mismo ancho.
+  H. C8 (P1 de la revisión del 20 oct): con un aguinaldo de este año (₡650,000, 208 horas al mes), en octubre y en diciembre, lo que te queda,
+     «Por día», la hora, las horas y «Te llega al mes» son iguales con el aguinaldo y con el aguinaldo en 0 (en la página, la comparación de
+     r66_ing.py del revisor; en pantalla, la cajita «Por día» de Tu plata y la de las horas de Hoy).
 Con la v7.65 falla: no hay cajitas («Lo que te llega al mes» es un campo con el aguinaldo debajo).
-Mutantes: el aguinaldo sin mirar aguiYear (D); el salario + 1 al guardar (E).
+Mutantes: el aguinaldo sin mirar aguiYear (D); el salario + 1 al guardar (E); k05 y k06 del revisor, el aguinaldo ÷ 12 en «Por día» o en la hora (H).
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, estado, deuda, poner, a_pestana, tx, money, esperar, plano, texto_hoja, cerrar_hoja, cargar_ejemplo, estado_app,  # noqa: E402
                    abrir_ajustes, caj_hoja, boton_hoja, abrir_ingreso_desde_tu_mes, campos_hoja, tocar_texto, confirmacion_abierta, abierta, reloj_de,
                    fecha, cajita, dia_txt)
+from _v764 import cajitas_hoy  # noqa: E402
 
 DEMOS = ['base', 'cards', 'small', 'house', 'tight', 'split', 'cuotas']
 TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
@@ -182,6 +186,29 @@ async def caso(nueva):
     R['ok_G_320_en_columna'] = forma(h, 320)
     R['info_G'] = {k: h[k] and h[k]['rect'] for k in ('m', 'p', 'g')}
     R['errores_G'] = errs; await ctx.close()
+    # H · C8 (P1 de la revisión de la matemática del 20 oct): el aguinaldo de este año no cambia lo que te queda, «Por día», la hora, las horas
+    #     ni «Te llega al mes», en octubre ni en diciembre. La comparación del lado de la página es la de r66_ing.py (función C8) del revisor;
+    #     además se compara lo que se ve: la cajita «Por día» de Tu plata y la de las horas de Hoy, con el aguinaldo y con el aguinaldo en 0.
+    for nom, hoy in (('oct', '2026-10-20'), ('dic', '2026-12-10')):
+        vis_ = {}
+        for ag in (650000, 0):
+            ctx, pg, errs = await nueva(390, 844, reloj=reloj_de(fecha(hoy)))
+            await poner(pg, est(aguinaldo=ag, aguiYear=2026, hours=208))
+            if ag:
+                c8 = await pg.evaluate("()=>{const C8=()=>({free:freeCash(),dy:dayAmount(),hr:hourly(),hf:hoursFloor(),inc:monthParts().inc});"
+                                       "const ok=aguiOk(),a=C8(),ag=S.aguinaldo,ay=S.aguiYear;S.aguinaldo=0;const b=C8();S.aguinaldo=ag;S.aguiYear=ay;return {ok,a,b}}")
+                R[f'info_H_{nom}_c8'] = c8
+                R[f'ok_control_H_{nom}_el_aguinaldo_cuenta'] = c8['ok'] is True
+                R[f'ok_H_{nom}_C8_pagina'] = c8['a'] == c8['b']
+            await a_pestana(pg, 'savings')
+            dy = await cajita(pg, tx('es', 'day_eb'))
+            await a_pestana(pg, 'today')
+            hh = await cajitas_hoy(pg)
+            vis_[ag] = {'por_dia': dy and plano(dy['texto']), 'horas': hh.get('eb_hours') and plano(hh['eb_hours']['texto'])}
+            R[f'errores_H_{nom}_{ag}'] = errs; await ctx.close()
+        R[f'info_H_{nom}_pantalla'] = vis_
+        R[f'ok_control_H_{nom}_hay_por_dia_y_horas'] = all(v['por_dia'] and v['horas'] for v in vis_.values())
+        R[f'ok_H_{nom}_C8_pantalla'] = vis_[650000] == vis_[0]
     return R
 
 
