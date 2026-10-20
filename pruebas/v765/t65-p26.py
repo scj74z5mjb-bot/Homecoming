@@ -17,21 +17,48 @@ Lo esperado sale de un modelo escrito aquí desde el spec, con el estado crudo:
 Los textos nuevos se copian del spec (tabla T1); los que ya existían se leen del diccionario.
 Con 015aad1 falla: la línea chica de deudas dice «Al mes, en total» y la del ahorro «En otra cuenta o en un bolsillo de tu banco».
 Mutantes que tiene que agarrar: contar el pago a medias como pagado; dejar fuera las deudas quitadas; «Apartado ✓» con un apartado a medias.
+
+Dos casos más (v7.65.1, 6n.4 a y c; X29):
+  - «visa_en_0_pagada_corta» (X29): «Pagadas 3 de 3» SIN el ✓. El primero de los dos casos raros de 6n.4 c: «una deuda que quedó en ₡0 con menos de su parte
+    (la fila queda pagada y pide 0)». Visa está en ₡0 y se le anotó ₡1,000 este mes; su parte era 1,033 (1,000 de saldo al inicio del mes + 33 de interés
+    al 40 %: 1,000 × 40 ÷ 1,200 = 33.3), así que quedó corta por 33. Las otras dos pagaron lo que les toca: pago al mes 100,000 − Préstamo 40,000
+    (su cuota) − Visa 1,033 = 58,967 la Tarjeta BAC, y 40,000 el Préstamo. Lo pagado suma 99,967, menos que los 100,000 del pago al mes: tres de tres
+    pagadas y debtsDone falso. El spec dice: «Pagadas 3 de 3» sin ✓ (6n.4 c); la fila no lleva la marca ok (la de los ✓). El otro caso raro de 6n.4 c
+    (D1, «covered»: un pago de antes cubrió el mes) se probó con un estado escrito a mano (pago «pre» de 60,000 sin deuda + la cuota de 40,000 de una
+    compra a cuotas + una tarjeta sin pagos): da «Pagadas 2 de 2» CON ✓ (la suma de lo pagado, 100,000, alcanza el pago al mes), así que no da
+    «3 de 3» sin ✓ y no se prueba aquí (el spec dice «casi siempre»; no se encontró un estado de ese tipo).
+  - «un_centimo»: deudas con saldo y ninguna fila en «Pagos de este mes». 6n.4 a: «sin pagos del mes en la lista, "Al mes, en total" (`wz5_row_total`),
+    como hoy». Una sola deuda con ₡0.01 de saldo (más de medio céntimo, así que está viva: `S.debts.some(d => d.balance > .005)`) y el pago al mes en
+    100,000: la parte que le toca se redondea a ₡0 (el motor reparte 0.01 y a colones enteros queda 0), la fila se filtra (amount > 0 || paid) y
+    monthPayments() queda vacío. No hay otro camino: el spec no tiene deudas con «primer pago el mes que viene» (no existe ese dato en la deuda) y un
+    pago a medias o entero siempre deja una fila; el D1 «covered» deja la fila del pago de antes. El estado se escribe a mano; no se probó llegar a él
+    con la interfaz (por ejemplo, una deuda de ₡500.01 a la que se anotan ₡500): no comprobado. Cuenta: la fila dice «Al mes, en total», sin ✓, con el monto de siempre (−100,000).
+Mutantes que tienen que agarrar (probados; cada uno falla solo su caso): (1) debtsDone sin la suma (`mp.every(x=>x.paid)` y nada más): X29 sale con el ✓ y la
+fila dice «Pagadas este mes ✓»; (2) ante cero filas, «Por pagar» en vez de «Al mes, en total» (`:t('mp_to_pay')` en lugar de `:t('wz5_row_total')`).
 """
 import datetime, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v765 import solo_este, EST, a_pestana, js, t, deuda, pago, money  # noqa: E402
 
-TX = {'es': {'nm': 'Pagadas {n} de {m}', 'to_pay': 'Por pagar', 'fund': 'Ahorro de emergencia', 'fund_to': 'Por apartar'},
-      'en': {'nm': 'Paid {n} of {m}', 'to_pay': 'To pay', 'fund': 'Emergency savings', 'fund_to': 'To set aside'}}
+TX = {'es': {'nm': 'Pagadas {n} de {m}', 'to_pay': 'Por pagar', 'fund': 'Ahorro de emergencia', 'fund_to': 'Por apartar',
+             'nm33': 'Pagadas 3 de 3'},
+      'en': {'nm': 'Paid {n} of {m}', 'to_pay': 'To pay', 'fund': 'Emergency savings', 'fund_to': 'To set aside',
+             'nm33': 'Paid 3 of 3'}}
 HOY = datetime.date(2026, 10, 2)
 NM_RE = {'es': r'Pagadas \d+ de \d+', 'en': r'Paid \d+ of \d+'}   # «Pagadas {n} de {m}» con números (no «Pagadas este mes ✓»)
 DESDE = '2026-09-30'   # último día de pago (30) antes de hoy
 ENTERO, MEDIAS = 100000, 1000
 
 
-def modelo_deudas(est):
-    """('done'|'nm'|'to_pay'|'s', n, m) desde el estado crudo, con las reglas de 6n.4 a y b."""
+# Dos casos que no se pueden calcular con pagos «enteros» de 100,000: lo esperado sale de 6n.4 c («Pagadas 3 de 3» sin ✓) y de 6n.4 a («sin pagos del
+# mes en la lista, "Al mes, en total"»), no de las cuentas de abajo. Cada uno trae también su control, hecho con el estado crudo.
+ESPECIAL = {'visa_en_0_pagada_corta': ('nm', 3, 3), 'un_centimo': ('total', None, None)}
+
+
+def modelo_deudas(est, nombre=None):
+    """('done'|'nm'|'to_pay'|'total'|'s', n, m) desde el estado crudo, con las reglas de 6n.4 a y b."""
+    if nombre in ESPECIAL:
+        return ESPECIAL[nombre]
     ym = HOY.isoformat()[:7]
     ids = {d['id'] for d in est['debts']}
     vivas = [d for d in est['debts'] if d['balance'] > .005]
@@ -83,6 +110,14 @@ def caso_est(nombre):
         for d in e['debts']:
             d['balance'] = 0
         e['payments'] += [pago('q1', 'a', oct1, 60000), pago('q2', 'b', oct1, 40000)]
+    elif nombre == 'visa_en_0_pagada_corta':   # X29: las tres pagadas, lo pagado (99,967) menos que el pago al mes (100,000)
+        for d in e['debts']:
+            if d['id'] == 'c':
+                d['balance'] = 0
+        e['payments'] += [pago('q1', 'a', oct1, 58967), pago('q2', 'b', oct1, 40000), pago('q3', 'c', oct1, 1000)]
+    elif nombre == 'un_centimo':               # una deuda viva (más de medio céntimo) cuya parte del mes se redondea a ₡0: monthPayments() vacío
+        e['debts'] = [d for d in e['debts'] if d['id'] == 'a']
+        e['debts'][0]['balance'] = 0.01
     # el ahorro
     elif nombre == 'ahorro_a_medias':
         e['fund']['log'] = e['fund']['log'] + [{'id': 'f2', 'date': oct1, 'amount': 10000}]
@@ -98,19 +133,20 @@ def caso_est(nombre):
     return e
 
 
-CASOS_390 = ['sin_pagos', 'una_entera', 'una_entera_y_media', 'solo_a_medias', 'dos_enteras', 'todas', 'quitada', 'solo_quitada',
+CASOS_390 = ['visa_en_0_pagada_corta', 'un_centimo', 'sin_pagos', 'una_entera', 'una_entera_y_media', 'solo_a_medias', 'dos_enteras', 'todas', 'quitada', 'solo_quitada',
              'sin_saldo_poco', 'sin_saldo_todo', 'ahorro_a_medias', 'ahorro_entero', 'ahorro_el_dia_de_pago', 'ahorro_0_nada', 'ahorro_0_algo']
 
 FILAS_JS = r"""
 const lee=b=>{if(!b)return null;const nm=b.querySelector('.name');const sm=nm&&nm.querySelector('small');
   const lab=n([...nm.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join(''));
   const sr=sm?sm.getBoundingClientRect():null,br=b.getBoundingClientRect();
-  return {nombre:lab,chica:sm?n(sm.textContent):null,monto:n((b.querySelector('.amt')||{}).textContent||''),accion:b.dataset.action||null,
+  return {nombre:lab,ok:b.classList.contains('ok'),chica:sm?n(sm.textContent):null,monto:n((b.querySelector('.amt')||{}).textContent||''),accion:b.dataset.action||null,
     chica_dentro:sm?(sr.left>=br.left-.5&&sr.right<=br.right+.5&&sm.scrollWidth<=sm.clientWidth+1):null}};
 const filas=[...document.querySelectorAll('#payOrder .row-btn')];
 const deu=filas.find(b=>{const nm=b.querySelector('.name');return nm&&n([...nm.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join(''))===arg});
 return {deudas:lee(deu),ahorro:lee(document.querySelector('#payOrder [data-scroll=fundCard]')),
-  info_filas_de_monthPayments:(()=>{try{return monthPayments().length}catch(e){return null}})(),desborda:desbordaPagina()}"""
+  info_filas_de_monthPayments:(()=>{try{return monthPayments().length}catch(e){return null}})(),
+  info_filas_pagadas:(()=>{try{return monthPayments().filter(x=>x.paid).length}catch(e){return null}})(),desborda:desbordaPagina()}"""
 
 
 async def caso(nueva):
@@ -126,14 +162,30 @@ async def caso(nueva):
                 lab = await t(pg, 'mn_o_debts')
                 d = await pg.evaluate(js(FILAS_JS), lab)
                 R[f'info_{k}'] = d
-                est_d, n, m = modelo_deudas(e)
+                est_d, n, m = modelo_deudas(e, nombre)
                 R[f'info_{k}_modelo'] = [est_d, n, m, modelo_ahorro(e)]
                 done, s = await t(pg, 'mn_o_debts_done'), await t(pg, 'mn_o_debts_s')
-                esperado = {'done': done, 's': s, 'to_pay': X['to_pay'], 'nm': X['nm'].replace('{n}', str(n)).replace('{m}', str(m))}[est_d]
+                total = await t(pg, 'wz5_row_total')
+                esperado = {'done': done, 's': s, 'to_pay': X['to_pay'], 'total': total, 'nm': X['nm'].replace('{n}', str(n)).replace('{m}', str(m))}[est_d]
                 fila = d['deudas']
                 R[f'ok_control_{k}_fila_de_deudas'] = fila is not None
+                if nombre == 'visa_en_0_pagada_corta':
+                    # el caso llega al estado que dice 6n.4 c: tres filas, las tres pagadas, y lo pagado menos que el pago al mes (cuentas con el estado crudo)
+                    pagado = sum(p['total'] for p in e['payments'] if p['date'][:7] == '2026-10')
+                    R[f'ok_control_{k}_tres_filas_todas_pagadas'] = (d['info_filas_de_monthPayments'], d['info_filas_pagadas']) == (3, 3)
+                    R[f'ok_control_{k}_lo_pagado_menos_que_el_pago_al_mes'] = pagado == 99967 and pagado < e['budget']
+                    R[f'ok_control_{k}_una_deuda_en_0_con_pago'] = [dd['id'] for dd in e['debts'] if dd['balance'] <= .005] == ['c']
+                    R[f'ok_{k}_X29_pagadas_3_de_3_sin_la_marca'] = bool(fila) and fila['chica'] == X['nm33'] and fila['ok'] is False
+                    R[f'ok_{k}_X29_sin_el_check_de_pagadas_este_mes'] = bool(fila) and done not in (fila['chica'] or '') and '✓' not in (fila['chica'] or '')
+                if nombre == 'un_centimo':
+                    # deudas con saldo y ninguna fila en la lista del mes
+                    R[f'ok_control_{k}_hay_una_deuda_con_saldo'] = [dd['balance'] for dd in e['debts']] == [0.01] and e['budget'] > 0
+                    R[f'ok_control_{k}_ninguna_fila_en_monthPayments'] = d['info_filas_de_monthPayments'] == 0
+                    R[f'ok_{k}_sin_filas_dice_al_mes_en_total'] = bool(fila) and fila['chica'] == total and fila['ok'] is False
+                    R[f'info_{k}_accion_de_la_fila'] = fila['accion'] if fila else None   # hoy abre «Cuánto pago al mes» (data-action=budget); el spec no la cambia
                 if fila:
                     R[f'ok_{k}_deudas_linea_chica'] = fila['chica'] == esperado
+                    R[f'ok_{k}_deudas_marca_ok_solo_si_done'] = fila['ok'] == (est_d == 'done')
                     if not any(dd['balance'] > .005 for dd in e['debts']):
                         R[f'ok_{k}_sin_saldo_ni_por_pagar_ni_n_de_m'] = X['to_pay'] not in (fila['chica'] or '') and not re.search(NM_RE[lang], fila['chica'] or '')
                     if any(dd['balance'] > .005 for dd in e['debts']):
