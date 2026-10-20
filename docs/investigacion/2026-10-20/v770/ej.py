@@ -48,7 +48,7 @@ inc,a,ess,debt=1000000,300000,400000,50000
 for dA in (min(debt,300000),300000):
     print('M29 dA',dA,quin(inc,a,ess,dA=dA,debt=debt))
 # --- versión 4 del borrador (20 oct) ---
-# M29, control sin la Tarjeta: sin deudas con saldo, dA = 0 (R10, pro-reglas l. 191); debt = lo pagado = 300,000
+# M29, control sin la Tarjeta (versión 4; desde la versión 5 dA = 0 es M50): sin deudas con saldo, dA = 0 (R10, pro-reglas l. 191); debt = lo pagado = 300,000
 print('M29 control R10', quin(1000000,300000,400000,dA=0,debt=300000), 'con filas (M50)', quin(1000000,300000,400000,dA=300000,debt=300000))
 # M29, la cubierta: pago de la bienvenida de 60,000 el 3, debt 50,000
 for dA in (min(50000,60000),60000):
@@ -56,3 +56,9 @@ for dA in (min(50000,60000),60000):
 # C3: el borde del millar (7 × por día es múltiplo de 7)
 for pd in (999,1000):
     print('borde millar', pd, 7*pd, (7*pd)//1000*1000)
+# --- versión 5 del borrador (20 oct): dA de las filas siempre; «sin deudas con saldo, dA = 0» pasa a ser M50 ---
+# El control de M29 (sin la Tarjeta): debt = lo pagado = 300,000, la fila vence el 5 -> dA = 300,000
+print('v5 control filas', quin(1000000,300000,400000,dA=min(300000,300000),debt=300000), 'M50', quin(1000000,300000,400000,dA=0,debt=300000))
+# Pagar la última deuda (S1 y S3 de la revisión): debt sigue en 50,000; las filas que vencen el 15 o antes no cambian
+for nombre,le15 in (('S1',50000),('S3',30000)):
+    print('v5',nombre,'antes y después',quin(1000000,300000,400000,dA=min(50000,le15),debt=50000),'M50 después',quin(1000000,300000,400000,dA=0,debt=50000))
