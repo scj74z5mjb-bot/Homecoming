@@ -1589,7 +1589,7 @@ function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now
       const it=Math.min(int,tot-ins);D.payments.push({id:'q'+(++n),debt:d.id,date:iso(m,d.due),total:tot,interest:it,ins});d.balance=cents(Math.max(0,d.balance-(tot-it-ins)));});}
   if(D.fund.monthly>0)for(let m=3;m>=1;m--)D.fund.log.push({id:'g'+m,date:iso(m,D.payday),amount:D.fund.monthly});
   D.payments.sort((a,b)=>a.date.localeCompare(b.date));return D;}
-function loadDemo(k){const l=S.lang,th=S.theme,nm=S.name,na=S.nameAsked;S=demoData(k);S.lang=l;S.theme=th;if(nm)S.name=nm;if(na)S.nameAsked=na;S.onboarded=true;S.demo=DEMOS.includes(k)?k:'base';S.demoSig=dataSig();debtNextCuo=false;} /* cierre de v7.56 (D7) · datos nuevos enteros: «+ Agregar una deuda» vuelve a venir como siempre */
+function loadDemo(k){const l=S.lang,th=S.theme,nm=S.name,na=S.nameAsked,po=proOn();S=demoData(k);if(po)S.pro={on:true,g:[],q:{on:false,a:0}}; /* v7.70 · spec 6q.2 R14 (T15 A) */S.lang=l;S.theme=th;if(nm)S.name=nm;if(na)S.nameAsked=na;S.onboarded=true;S.demo=DEMOS.includes(k)?k:'base';S.demoSig=dataSig();debtNextCuo=false;} /* cierre de v7.56 (D7) · datos nuevos enteros: «+ Agregar una deuda» vuelve a venir como siempre */
 /* v7.28 · huella de los datos (6e7 E): si cambió algo desde que se cargó el ejemplo, antes de cargar otro se pregunta */
 function dataSig(){return JSON.stringify([S.debts,S.payments,S.budget,S.method,S.salary,S.essentials,S.payday,S.fund,S.yearly,S.aguinaldo,S.hours]);}
 let S;
@@ -1769,14 +1769,14 @@ function monthPayments(debts=S.debts,budget=S.budget,method=S.method,opt){ /* th
      Antes (v7.25–v7.58) cualquier pago del mes cerraba la fila, y lo que sobraba o faltaba se repartía otra vez entre las demás: una deuda a medias saltaba a «pagada» y las otras cambiaban de monto. */
   /* lo pagado se redondea a colones antes de repartir el resto (la suma queda exacta con céntimos); los pagos del mes de una deuda que se quitó siguen contando, como pagados con su nombre */
   const ym=localISO().slice(0,7),D1=d1State(debts,budget,opt),own=debts.map(d=>monthRegular(d,ym)),reg=own.map((r,i)=>r.concat(D1.att.filter(p=>D1.toOf(p)===debts[i].id))),paidR=reg.map(r=>Math.round(r.reduce((t,p)=>t+p.total,0))),gone=goneOf(debts,D1); /* v7.46 · un id como «constructor» ya no confunde el reparto (T1) */
-  const goneRows=Object.keys(gone).map(id=>{const L=gone[id],tot=Math.round(L.reduce((t,p)=>t+p.total,0));return{d:{id,name:(L.find(p=>p.name)||S.debts.find(d=>d.id===id)||{}).name||t('dh_gone_name'),due:+L[0].date.slice(8,10),min:0,balance:0,gone:true},amount:tot,paid:L[0],paidTotal:tot,part:0,target:false,clears:false};});
+  const goneRows=Object.keys(gone).map(id=>{const L=gone[id],tot=Math.round(L.reduce((t,p)=>t+p.total,0));return{d:{id,name:(L.find(p=>p.name)||S.debts.find(d=>d.id===id)||{}).name||t('dh_gone_name'),due:+L[0].date.slice(8,10),min:0,balance:0,gone:true},amount:tot,paid:L[0],paidTotal:tot,part:0,target:false,clears:false,plan:tot};});
   const start=debts.map((d,i)=>({...d,balance:cents(d.balance+own[i].reduce((t,p)=>t+principalOf(p),0)),xc:xcOf(d,ym)})),cov=new Set(D1.mode==='covered'?D1.A.map(d=>d.id):[]),
     idx=debts.map((d,i)=>i).filter(i=>!cov.has(debts[i].id)),E=idx.map(i=>start[i]),
     sp=E.length?monthSplit(E,D1.mode==='covered'?E.reduce((a,d)=>a+dueMin(d),0):Math.max(0,Math.round(budget)-goneRows.reduce((a,x)=>a+x.amount,0)),method,recInt(idx.map(i=>debts[i]))):{amount:[],target:null,clears:[]}; /* covered: los demás solo pagan lo que se cobra, sin lo de más (el pago de antes ya alcanzó) */
   const rows=idx.map((i,k)=>{const d=debts[i],plan=sp.amount[k],pend=d.balance<=.005&&reg[i].length?0:Math.max(0,plan-paidR[i]); /* v7.59 (revisión) · una deuda que ya quedó en ₡0 con pagos de este mes no pide nada: su parte llevaba el interés del mes que nunca se anotó (pago de contado, o «Intereses incluidos» en 0) */
    
-    if(reg[i].length&&pend<=0)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],part:0,target:false,clears:false};
-    return{d,amount:pend,paid:undefined,paidTotal:0,part:paidR[i],target:sp.target===k&&!reg[i].length,clears:sp.clears[k]};}).concat(goneRows).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
+    if(reg[i].length&&pend<=0)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],part:0,target:false,clears:false,plan}; /* v7.70 · spec 6q.3 N6 (K5) · plan: la parte del plan del mes de esa deuda, también en las filas pagadas (para la quincena del PRO) */
+    return{d,amount:pend,paid:undefined,paidTotal:0,part:paidR[i],target:sp.target===k&&!reg[i].length,clears:sp.clears[k],plan};}).concat(goneRows).filter(x=>x.amount>0||x.paid).sort((a,b)=>a.d.due-b.d.due);
   rows.covered=cov;rows.done=new Set([...rows.filter(x=>x.paid).map(x=>x.d.id),...cov]); /* v7.59 · las deudas con su pago del mes completo o cubierto: las fechas del paso 2, del paso 5 y del calendario corren un mes con ellas */
   return rows;
 }
@@ -2057,6 +2057,61 @@ function dayAmount(){const free=freeCash(),pd=paydays(),st=(S.cur||'₡')==='₡
 /* v7.66 · spec 6o.1 c (N2, C4) · la hoja de «Por día»: lo que te queda, la división hacia abajo a la unidad, lo redondeado (= la cajita) y el cierre (66-Q1) */
 function shPerDay(){const free=freeCash(),pd=paydays(),dy=dayAmount();if(!(S.essentials>0)||!(dy>0))return;const row=(a,b)=>`<div class="runway"><span>${a}</span><strong>${b}</strong></div>`;
   openSheet(`<span class="card-art">${art('wallet')}</span><h3>${t('day_eb')}</h3><div class="day-rows" id="dayRows">${row(t('mn_left_eb'),money(free))}${row(t('day_days',{n:pd.days}),t('day_per',{amount:money(Math.floor(free/pd.days))}))}${row(t('day_round'),t('day_about',{amount:money(dy)}))}</div><p class="body">${t('day_close')}</p>`,{k:'perday',f:shPerDay});}
+/* v7.70 · spec 6q.2 (R1–R17, R2b, R10b) y 6q.3 (N1–N10) · el PRO. Los gastos viven en S.pro.g ({id,d,a,k,g,m,src}); prendido es S.pro.on===true (H1; 70-Q14).
+   S.pro no está en sample(), SH_KEYS ni dataSig: se crea al anotar o prender. Un gasto roto no cuenta en ninguna cuenta (R1, R14, R16) */
+const PRO_K=['com','pas','rec','gus',''],PRO_SRC=['pegado','buzon','app','ejemplo','mano'],PRO_SP=/[   ]/;
+function proS(){let p=S.pro;if(!p||typeof p!=='object'||Array.isArray(p))p=S.pro={on:false,g:[],q:{on:false,a:0}};if(!Array.isArray(p.g))p.g=[];if(!p.q||typeof p.q!=='object'||Array.isArray(p.q))p.q={on:false,a:0};if(p.on!==true)p.on=false;return p;}
+function proOn(){return !!S.pro&&typeof S.pro==='object'&&S.pro.on===true;}
+const proGrp=k=>k==='com'||k==='pas'||k==='rec'?'b':'q'; /* R3 · manda k: el g guardado no se lee (R1) */
+function proOk(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&!Object.prototype.hasOwnProperty.call(x,'__proto__')&&typeof x.id==='string'&&x.id.length>0&&x.id.length<=40&&typeof x.d==='string'&&isoDay(x.d)===x.d&&Number.isInteger(x.a)&&x.a>=1&&x.a<1e12&&PRO_K.includes(x.k)&&(x.m==null||typeof x.m==='string')&&PRO_SRC.includes(x.src);}
+function proList(){const p=S.pro;return p&&typeof p==='object'&&Array.isArray(p.g)?p.g.filter(proOk):[];}
+/* R14 (T16 A; H4) · de un archivo: los gastos rotos se descartan y lo demás entra; un S.pro roto entero se va */
+function cleanPro(o){if(!o||typeof o!=='object'||Array.isArray(o)||!Object.prototype.hasOwnProperty.call(o,'pro'))return o;const p=o.pro;if(!p||typeof p!=='object'||Array.isArray(p)||Object.prototype.hasOwnProperty.call(p,'__proto__')){delete o.pro;return o;}
+  const q=p.q&&typeof p.q==='object'&&!Array.isArray(p.q)?p.q:{};o.pro={on:p.on===true,g:Array.isArray(p.g)?p.g.filter(proOk).map(x=>({id:x.id,d:x.d,a:x.a,k:x.k,g:proGrp(x.k),m:String(x.m||'').slice(0,60),src:x.src})):[],q:{on:q.on===true,a:typeof q.a==='number'&&isFinite(q.a)&&q.a>0?q.a:0}};return o;}
+/* R4 y R5 · lo gastado del período (L ≤ d ≤ hoy): B de lo básico, Q de lo que te queda; G = Q + máx(0, B − ess) */
+function proSum(a,b){let B=0,Q=0;proList().forEach(x=>{if(x.d>=a&&x.d<=b){if(proGrp(x.k)==='b')B+=x.a;else Q+=x.a;}});return {B,Q};}
+function proSpent(){const e=monthParts().ess,{B,Q}=proSum(localISO(paydays().last),localISO());return {B,Q,G:Q+Math.max(0,B-e),ess:e};}
+/* R7 y N2 · la cajita «Por semana»: r = free − G; con r < 0 «No alcanza por»; con menos de 7 días, «Hasta el {día}»; si no, ⌊7 × ⌊r ÷ d⌋ ÷ st⌋ × st. Hacia abajo, al millar en colones (T6 A: «₡0» sale) */
+function proBox(){const p=monthParts(),free=freeCash();if(!(p.ess>0)||!(p.inc>0)||!(free>0))return null;const {G}=proSpent(),r=free-G,st=(S.cur||'₡')==='₡'?1000:1,d=daysToPayday();
+  if(r<0)return {k:'short',n:-r,r,G,d,free};if(d<7)return {k:'until',n:Math.floor(r/st)*st,r,G,d,free};const per=Math.floor(r/d);return {k:'week',n:Math.floor(7*per/st)*st,per,r,G,d,free};}
+/* R8 y N4 · «Esta semana»: del lunes a hoy, todos los gastos (los dos lados), sin cortar en el día de pago; n = los sin grupo */
+function proWeek(){const h=today();h.setHours(0,0,0,0);const mo=new Date(h);mo.setDate(h.getDate()-((h.getDay()+6)%7));const a=localISO(mo),b=localISO(h),L=proList().filter(x=>x.d>=a&&x.d<=b);return {W:L.reduce((t,x)=>t+x.a,0),n:L.filter(x=>x.k==='').length,list:L,from:a};}
+/* R9 y N5 · las barras de «Tu mes» (0 a 1): lo básico B ÷ ess; deudas Σ (paidTotal + part) ÷ debt (sin deudas con saldo, llena); ahorro lo agregado desde L ÷ el ahorro al mes (solo si es > 0);
+   el total G ÷ free (solo si free > 0) con su línea: «Gastaste {G}» si 0 < G ≤ free, «No alcanza por {G − free}» si G > free */
+function proBars(){const p=monthParts(),free=freeCash(),s=proSpent(),L=localISO(paydays().last);let debt=null;
+  if(p.debt>0)debt=p.live?Math.min(1,monthPayments().reduce((a,x)=>a+(x.paidTotal||0)+(x.part||0),0)/p.debt):1;
+  const add=fundLog().filter(x=>x.amount>0&&x.date>=L).reduce((a,x)=>a+x.amount,0);
+  return {ess:p.ess>0?Math.min(1,s.B/p.ess):0,B:s.B,debt,fund:p.fund>0?Math.min(1,add/p.fund):null,tot:free>0?Math.min(1,s.G/free):null,G:s.G,free,line:free>0&&s.G>0?(s.G>free?{k:'short',n:s.G-free}:{k:'spent',n:s.G}):null};}
+/* R10, R10b, N6–N10 · la quincena. El plan: a1 = mín(redondeo(a), inc); lo básico y los gastos del año por mitades (hacia abajo en la primera); las deudas, cada fila de monthPayments()
+   en la quincena en que vence (dueThisMonth ≤ 15), con su parte del plan (x.plan, K5) si hay deudas con saldo, y con lo pagado en las de deudas quitadas, en el pago de la bienvenida que no
+   quedó en ninguna deuda y en todas sin deudas con saldo (T10 A); dA nunca pasa de debt; el ahorro entero en la segunda. q1 + q2 = free.
+   La de hoy resta lo anotado desde el 1 o el 16 (Gh = Qh + máx(0, Bh − eh)). La frase (P3 1 A y 2 B; cajitas 12 A): «Pasá…» con q1' y q2 hasta el 15 si algo resta (Gh > 0), si no con el plan;
+   «Esta quincena no alcanza…» solo si no sale «Pasá…», con qh ≥ 0 y qh' < 0 */
+function proQuin(){const P=S.pro,p=monthParts(),inc=p.inc;if(!proOn()||!P.q||P.q.on!==true||!(typeof P.q.a==='number'&&P.q.a>0&&P.q.a<inc)||!(inc>0))return null;
+  const a1=Math.min(Math.round(P.q.a),inc),a2=inc-a1,e1=Math.floor(p.ess/2),e2=p.ess-e1,y1=Math.floor(p.yr/2),y2=p.yr-y1;
+  let w=0;if(p.debt>0)monthPayments().forEach(x=>{if(dueThisMonth(x.d)<=15)w+=p.live&&!x.d.gone?(x.plan||0):(x.paidTotal||0);});
+  const dA=Math.min(p.debt,Math.round(w)),dB=p.debt-dA,s1=e1+dA+y1,s2=e2+dB+y2+p.fund,q1=a1-s1,q2=a2-s2;
+  const hoy=localISO(),h=+hoy.slice(8,10)<=15?1:2,I=hoy.slice(0,7)+(h===1?'-01':'-16'),eh=h===1?e1:e2,{B:Bh,Q:Qh}=proSum(I,hoy),Gh=Qh+Math.max(0,Bh-eh),qh=h===1?q1:q2,qhp=qh-Gh;
+  const q1p=h===1?qhp:q1,q2p=h===2?qhp:q2,pl=(u,v)=>u<0&&v>=-u?-u:v<0&&u>=-v?-v:null,move=Gh>0&&h===1?pl(q1p,q2):pl(q1,q2),short=move==null&&qh>=0&&qhp<0?-qhp:null;
+  return {a1,a2,e1,e2,y1,y2,dA,dB,fund:p.fund,s1,s2,q1,q2,h,I,Bh,Qh,Gh,eh,qh,qhp,q1p,q2p,move,short};}
+/* R2 · el monto de un aviso pegado (T2 A): las marcas de colones en orden; para cada una, el número de después y si no el de antes; vale la primera que tenga número.
+   «colon» y «colón» solo justo después de un número. El número: 1 a 3 cifras y grupos de 3 (punto, coma, espacio o espacio duro), o cifras seguidas; decimales opcionales (1 o 2).
+   No empieza ni termina pegado a una cifra, una letra, «/», «:» o «-». Sin lookbehind (regla 5): se busca hacia adelante y, para el de antes, anclado al final del pedazo de antes */
+const PRO_AFT=[/^\d{1,3}(?:[.,   ]\d{3})+[.,]\d{1,2}/,/^\d{1,3}(?:[.,   ]\d{3})+/,/^\d+[.,]\d{1,2}/,/^\d+/],PRO_BEF=[/\d{1,3}(?:[.,   ]\d{3})+[.,]\d{1,2}$/,/\d{1,3}(?:[.,   ]\d{3})+$/,/\d+[.,]\d{1,2}$/,/\d+$/];
+function proAlpha(c){return !!c&&c.toLowerCase()!==c.toUpperCase();}
+function proLetter(c){return !!c&&(/\d/.test(c)||proAlpha(c));}
+function proBad(c){return proLetter(c)||c==='/'||c===':'||c==='-';}
+function proAfter(s,j){while(j<s.length&&PRO_SP.test(s[j]))j++;const t=s.slice(j);for(const re of PRO_AFT){const m=re.exec(t);if(m){const c=t[m[0].length];if(!(c&&(proBad(c)||((c==='.'||c===',')&&/\d/.test(t[m[0].length+1]||'')))))return m[0];}}return null;} /* la primera forma que termina bien */
+function proBefore(s,i){let t=s.slice(0,i);while(t.length&&PRO_SP.test(t[t.length-1]))t=t.slice(0,-1);for(const re of PRO_BEF){const m=re.exec(t);if(m){const c=t[m.index-1];if(!(c&&(proBad(c)||((c==='.'||c===',')&&/\d/.test(t[m.index-2]||'')))))return m[0];}}return null;} /* la primera forma que empieza bien */
+function proParse(txt){const s=String(txt==null?'':txt),n=s.split('').map(c=>{const l=c.toLowerCase();return l.length===1?l:c;}).join('').replace(/[óòô]/g,'o');
+  for(let i=0;i<n.length;i++){let w=null;if(n[i]==='₡'||n[i]==='¢')w=1;else if(!proAlpha(n[i-1])){for(const k of ['colones','colon','crc'])if(n.startsWith(k,i)&&!proAlpha(n[i+k.length])){w=k;break;}}
+    if(!w)continue;const L=w===1?1:w.length;let v=w==='colon'?null:proAfter(s,i+L);if(v==null)v=proBefore(s,i);if(v==null){i+=L-1;continue;}const a=Math.round(numS(v.replace(/[   ]/g,'')));return a>=1&&a<1e12?a:0;}
+  return 0;}
+/* R2 · el comercio (T3 A): lo que sigue a « en », hasta « el » con un número, un signo de puntuación con espacio (o al final) o el final; espacios juntados, en mayúsculas, hasta 60 */
+function proMerchant(txt){const s=String(txt==null?'':txt).replace(/\s+/g,' '),m=/(^| )en /i.exec(s);if(!m)return '';let r=s.slice(m.index+m[0].length);const e=/ el \d/i.exec(r);if(e)r=r.slice(0,e.index);const p=/[.,;:!?](?: |$)/.exec(r);if(p)r=r.slice(0,p.index);return r.trim().toUpperCase().slice(0,60);}
+/* R2 · el grupo que viene marcado: el del último gasto anotado con el mismo comercio; si no hay, Sin grupo */
+function proLastK(m){if(!m)return '';const L=proList();for(let i=L.length-1;i>=0;i--)if(L[i].m===m)return L[i].k;return '';}
+function proAdd(a,k,m,src){const P=proS(),x={id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),d:localISO(),a,k,g:proGrp(k),m:String(m||'').slice(0,60),src};P.g.push(x);save();return x;}
 function moneyTop(){const e=S.essentials,free=freeCash(),pd=paydays(),dy=e>0?dayAmount():0;
   let top;
   /* v7.64 · spec P21 (L32 1b-a; 6m.6 a) · la billetera en franja, dentro de la tarjeta. v7.66 · spec 6o.1 (C7) · sin la línea «Por semana»: «Por día» va en su cajita, debajo */
@@ -3313,7 +3368,7 @@ function okShared(o){const I=/^[\w-]{1,40}$/,D=/^(\d{4,6}-\d\d-\d\d)?$/,ob=x=>!!
     &&ob(o.fund)&&rq(o.fund,['balance','monthly'])&&ps(o.fund,['balance','monthly'])&&(o.fund.log===undefined||L(o.fund.log,x=>dt(x.date)&&n(x.amount)&&(x.gave===undefined||Array.isArray(x.gave)&&x.gave.every(id))))
     &&o.payments.every(p=>typeof p.interest==='number'&&typeof p.ins==='number')&&o.debts.every(d=>rq(d,['balance','min','apr'])&&typeof d.due==='number')&&o.yearly.every(y=>rq(y,['amount'])&&typeof y.month==='number') /* v7.51 · V750-7 · una clave que falta pasaba donde null no pasa (rc-06, a3 incompleto): un pago sin interest o ins, o una deuda sin balance, ponían «NaN h»; un gasto sin mes, «Marchamo undefined». Ahora tienen que venir. Los de los pagos, el día de la deuda y el mes del gasto tienen que ser números. Un monto de la deuda o del gasto en null sigue entrando y cuenta como 0, igual que el ahorro en R1-02 (v7.45: así quedaron los de 309 dígitos en 20 versiones viejas). El ahorro sin balance ya lo rechaza rq (R1-02) */
     &&(o.earned===undefined||Array.isArray(o.earned)&&o.earned.every(id))&&(o.dismissed===undefined||ob(o.dismissed));}
-function okFile(d){cleanNudge(d); /* v7.62 · spec U3 regla 6 · bkAt y nudge rotos se descartan; el resto del archivo entra igual */return !!d&&typeof d==='object'&&!Array.isArray(d)&&!Object.prototype.hasOwnProperty.call(d,'__proto__')&&(d.lang===undefined||d.lang==='es'||d.lang==='en')&&(d.name==null||typeof d.name==='string'&&d.name.length<=30)&&(d.theme===undefined||['auto','light','dark'].includes(d.theme))&&(d.onboarded===undefined||typeof d.onboarded==='boolean')&&okShared(Object.assign(sample(),d));} /* v7.51 · R1-02 · lo que no se comparte pero sí se restaura: tu nombre texto de 30 o menos (o vacío), tema auto/light/dark y onboarded booleano (R5-03) */
+function okFile(d){cleanNudge(d);cleanPro(d); /* v7.70 · spec 6q.2 R14 (T16 A; H4) */ /* v7.62 · spec U3 regla 6 · bkAt y nudge rotos se descartan; el resto del archivo entra igual */return !!d&&typeof d==='object'&&!Array.isArray(d)&&!Object.prototype.hasOwnProperty.call(d,'__proto__')&&(d.lang===undefined||d.lang==='es'||d.lang==='en')&&(d.name==null||typeof d.name==='string'&&d.name.length<=30)&&(d.theme===undefined||['auto','light','dark'].includes(d.theme))&&(d.onboarded===undefined||typeof d.onboarded==='boolean')&&okShared(Object.assign(sample(),d));} /* v7.51 · R1-02 · lo que no se comparte pero sí se restaura: tu nombre texto de 30 o menos (o vacío), tema auto/light/dark y onboarded booleano (R5-03) */
 function shared(){const o={};SH_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=JSON.parse(JSON.stringify(S[k],restOut));});return o;} /* revisión de v7.55 (k22-08) · con el nombre que entiende la versión anterior */
 function applyShared(o){SH_KEYS.forEach(k=>{if(o[k]!==undefined)S[k]=o[k];else delete S[k];});delete S.demo;delete S.demoSig;normPlan(S);restIn(S);capTexts();} /* v7.51 · V750-6 · del otro teléfono entra normalizado */ /* v7.42 · lo que el plan compartido no trae (logros, consejos cerrados) tampoco se queda en este teléfono (syn-07) */
 /* fusión de tres vías: b = última versión común, l = este teléfono, r = el servidor. En listas con id, lo borrado de un lado gana (v7.43) */
@@ -3481,7 +3536,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'cuotas':shCuotas();break; /* v7.59 · D7 */
     case 'dmode':dList=!dList;render(true);{const g=$('dmTog');if(g)g.focus({preventScroll:true});}break; /* v7.64 · spec 6m.4 d · carrusel ↔ lista */
     case 'demo-load':{const k=b.dataset.k,go=()=>{loadDemo(k);save();closeSheet(true);setScr=null;tab='debts';applyTheme();render();toast(t('demo_loaded',{name:t('demo_'+k)}));};
-      if(S.demoSig===dataSig())go();else ask(t('demo_confirm',{name:t('demo_'+k)}),t('demo_confirm_ok'),true).then(y=>{if(y)go();});break;}
+      if(S.demoSig===dataSig()&&!proList().length)go();else ask(t('demo_confirm',{name:t('demo_'+k)}),t('demo_confirm_ok'),true).then(y=>{if(y)go();});break;} /* v7.70 · spec 6q.2 R14 (H8) · también pregunta si anotaste gastos */
     case 'stk-zoom':shStk(id);break;
     case 'album':shAlbum();break;
     case 'pays':shPays();break;
