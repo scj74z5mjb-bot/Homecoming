@@ -6,7 +6,8 @@
 #  - tocar el tema o el idioma no rearma la escena (mismo nodo) ni saca de la bienvenida;
 #  - recargar deja en la bienvenida y no repite la entrada; «Borrar todo» sí la repite;
 #  - «Empezar» (paso 1), «‹ Atrás» (vuelve la calle) y «Ver con datos de ejemplo» (pestañas) quitan o ponen onb-barrio donde va;
-#  - a 320 × 568 la calle hace scroll por dentro y «Empezar» queda a la vista; con «reducir movimiento» nada se anima.
+#  - a 320 × 568 la calle hace scroll por dentro y «Empezar» queda a la vista; con «reducir movimiento» nada se anima;
+#  - la escena mide lo mismo si se vuelve a medir y al volver con «‹ Atrás», y el halo de «Empezar» no tapa «Ver con datos de ejemplo» (revisión iPhone, 20 oct).
 # Parte 2: las pruebas de Diseño (pruebas/v772/: medir, chk_carro, chk_cielo, chk_cola), corridas sobre app/index.html, y el arte de app/stk/barrio-*
 # igual byte por byte al de Diseño (pruebas/v772/arte-md5.txt, de docs/investigacion/2026-10-17/bienvenida-app/stk/ en 9e6e57a).
 # SOLO=app corre solo la parte 1; SOLO=diseno solo la 2. No mide: Safari de iOS ni el iPhone (no comprobado ahí), si el arte se ve bien.
@@ -28,6 +29,21 @@ ESTADO = """(()=>{const s=document.querySelector('#view .onb-barrio'),hd=documen
   entra:!!s&&s.classList.contains('bz-entra'),prende:!!s&&s.classList.contains('bz-prende'),fin:!!s&&s.classList.contains('bz-fin'),apretado:!!s&&s.classList.contains('bz-apretado'),
   dia:es?+getComputedStyle(es.querySelector('.bz-dia')).opacity:null}})()"""
 
+# la escena se mide bien la primera vez: el alto no cambia si se vuelve a medir (con la entrada de la sección, translateY(8px), salía 8 px más corta; revisión iPhone, 20 oct)
+ALTO = "(()=>{const s=document.querySelector('#view .onb-barrio .bz-escena');return s?+s.getBoundingClientRect().height.toFixed(1):null})()"
+REMIDE = "(()=>{const s=document.querySelector('#view .onb-barrio .bz-escena');if(!s)return null;const a=s.getBoundingClientRect().height;bzMide();return [+a.toFixed(1),+s.getBoundingClientRect().height.toFixed(1)]})()"
+# el halo de «Empezar» (bz-apretado) no tapa la orilla de arriba de «Ver con datos de ejemplo»: el color de arriba del botón es el del botón, no el de la calle
+DEMO = "(()=>{const c=document.querySelector('#view .bz-calle');if(!c)return null;c.scrollTop=c.scrollHeight;const d=document.querySelector('#view [data-action=onb-demo]').getBoundingClientRect();return [d.left,d.top,d.width,d.height]})()"
+def orilla(pg):
+    d = pg.evaluate(DEMO)
+    if not d: return None
+    pg.wait_for_timeout(300)
+    d = pg.evaluate(DEMO); x, y, w, h = d
+    from PIL import Image; import io
+    im = Image.open(io.BytesIO(pg.screenshot(clip={'x': x + 30, 'y': y, 'width': 16, 'height': h}))).convert('RGB'); W_, H_ = im.size
+    arriba = im.getpixel((W_ // 2, 3)); abajo = im.getpixel((W_ // 2, H_ - 4))   # 1 px (3 px de pantalla) dentro del borde de arriba y de abajo
+    return {'arriba': arriba, 'abajo': abajo, 'dif': max(abs(a - b) for a, b in zip(arriba, abajo))}
+
 def parte_app():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME)
@@ -45,6 +61,9 @@ def parte_app():
                 R[f'sin_franja_{k}'] = e['franja'] is not None and abs(e['franja']) <= .5
                 if not R[f'sin_franja_{k}']: R[f'info_franja_{k}'] = e['franja']
                 R[f'entra_la_primera_vez_{k}'] = e['prende'] and e['fin']   # bz-prende solo se pone cuando entra (y las luces se encienden)
+                rm = pg.evaluate(REMIDE)
+                R[f'mide_bien_la_primera_vez_{k}'] = bool(rm) and abs(rm[0] - rm[1]) <= .5
+                if not R[f'mide_bien_la_primera_vez_{k}']: R[f'info_mide_{k}'] = rm
                 # textos: los de siempre, con sus claves, en español y en inglés
                 for lang in ('es', 'en'):
                     if lang == 'en':
@@ -65,6 +84,10 @@ def parte_app():
                     R[f'apretado_{k}'] = e['apretado']
                     al = pg.evaluate("(()=>{const c=document.querySelector('#view .bz-calle');if(!c)return false;c.scrollTop=c.scrollHeight;const d=document.querySelector('#view [data-action=onb-demo]').getBoundingClientRect();return d.bottom<=innerHeight+.5&&d.top>=0})()")
                     R[f'demo_se_alcanza_{k}'] = al
+                if e['apretado']:
+                    o = orilla(pg)
+                    R[f'halo_no_tapa_ejemplo_{k}'] = bool(o) and o['dif'] <= 2
+                    if not R[f'halo_no_tapa_ejemplo_{k}']: R[f'info_halo_{k}'] = o
                 # recargar: sigue en la bienvenida y no repite la entrada
                 pg.reload(); pg.wait_for_timeout(1600)
                 e3 = pg.evaluate(ESTADO)
@@ -74,11 +97,13 @@ def parte_app():
         # salir y volver, datos de ejemplo, «Borrar todo»
         ctx = b.new_context(viewport={'width': 440, 'height': 956}, device_scale_factor=3, locale='es-CR'); pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        pg.goto(APP); pg.wait_for_timeout(1800)
+        pg.goto(APP); pg.wait_for_timeout(1800); alto1 = pg.evaluate(ALTO)
         pg.click('#view [data-action=onb-next]'); pg.wait_for_timeout(500); e = pg.evaluate(ESTADO)
         R['empezar_quita_la_clase'] = e['paso'] == 1 and not e['cls'] and not e['calle']
         pg.click('#view [data-action=onb-back]'); pg.wait_for_timeout(900); e = pg.evaluate(ESTADO)
         R['atras_vuelve_la_calle'] = e['paso'] == 0 and e['cls'] and e['calle'] and not e['rotas'] and not e['entra']
+        alto2 = pg.evaluate(ALTO); R['atras_mismo_alto'] = alto1 is not None and alto2 == alto1
+        if not R['atras_mismo_alto']: R['info_atras_alto'] = [alto1, alto2]
         pg.click('#view [data-action=onb-demo]'); pg.wait_for_timeout(900); e = pg.evaluate(ESTADO)
         R['ejemplo_quita_la_clase'] = not e['onb'] and not e['cls'] and pg.evaluate("getComputedStyle(document.querySelector('.tabs')).display!=='none'")
         R['ejemplo_main_con_relleno'] = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('main')).paddingLeft)>0")
