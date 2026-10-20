@@ -42,7 +42,7 @@ async def main():
     R['debt_taps_all_dhist']=len(acts)>0 and all(a in ('dhist','pay') for a in acts)
     await pg.click('#view .dcar-card >> nth=0'); await w(pg)   # v7.64 · 6m.4 c: la tarjeta del carrusel abre la hoja de la deuda; la fila de la lista abre la misma (abajo)
     body=(await pg.inner_text('#sheetBody')).lower()
-    R['debt_view_has_data']=all(x.lower() in body for x in ('Tu deuda','Sus datos','Saldo','Tasa al año','Pago mínimo','Día que toca pagar','Historial de pagos'))  # spec 6l A (F3 · G0): para la deuda, «Día que toca pagar»
+    R['debt_view_has_data']=all(x.lower() in body for x in ('Sus datos','Saldo','Tasa al año','Pago mínimo','Día que toca pagar','Historial de pagos'))  # spec 6l A (F3 · G0): para la deuda, «Día que toca pagar»   # v7.65 · spec 6n.9 d: sin el rótulo «Tu deuda» (dv_eb se quitó)
     await pg.evaluate("closeSheet(true);dList=true;render(true)"); await w(pg)
     await pg.click('#view .row-btn[data-action=dhist] >> nth=0'); await w(pg)
     R['list_row_opens_same_debt_view']=await pg.evaluate("SHCUR&&SHCUR.k.startsWith('hist:')&&!!document.querySelector('#sheetBody .dv')&&SH.length===0")
@@ -78,7 +78,7 @@ async def main():
     R['jar_levels_monotonic']=all(a<=b for a,b in zip(lvs,lvs[1:])) and lvs[-1]==await pg.evaluate("JAR_LV.length-1") and lvs[-2]<lvs[-1] and lvs[0]==0
     R['jar_levels_all_used']=len(set(lvs))==await pg.evaluate("JAR_LV.length")
     es=await pg.evaluate("[I18N.es.wz4_sug_h,I18N.es.wz4_why_snow,I18N.es.wz4_why_aval,I18N.es.wz5_first].join(' | ')")  # Camino C (spec 6l): la app sugiere, no ordena ni recomienda
-    R['rec_says_pagar']='Te sugiero empezar por' in es and 'la más pequeña' in es and 'la más cara' in es and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
+    R['rec_says_pagar']='Te sugiero empezar por' in es and 'la más pequeña' in es.lower() and 'la más cara' in es.lower() and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
     R['errors_visual']=errs; await ctx.close()
 
     # 4) paso 5 de Armá tu plan nombra la deuda que sigue
@@ -111,9 +111,9 @@ async def main():
     await pg.fill('#'+inp,'1000000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
     wi=await pg.inner_text('#sheetBody')
     need=await pg.evaluate("(()=>{const d=S.debts[0],x=monthPayments().find(y=>y.d.id===d.id);return money(x&&x.paid?Math.ceil(d.balance):Math.ceil(d.balance+Math.round(d.balance*d.apr/1200)+(d.ins||0)-(x?x.amount:0)))})()")  # v7.29 E: ya pagada este mes → su saldo
-    R['whatif_spill']=f'Con {need}, Tarjeta BAC queda pagada' in wi and 'van a Préstamo Popular' in wi and 'una vez por deuda' in wi
+    R['whatif_spill']='Tarjeta BAC queda pagada' in wi and 'van a Préstamo Popular' in wi and f'una vez por deuda: {need} a Tarjeta BAC' in wi   # v7.65 · 6n.11 (T5): wi_c_paid1_next sin «Con ₡X»; el monto va en la instrucción
     await pg.fill('#'+inp,'100000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
-    R['whatif_small_says_interest']='menos de intereses' in await pg.inner_text('#sheetBody')  # spec 6l A (F3): «Pagás {interest} menos de intereses», en plata y sin horas
+    R['whatif_small_says_interest']='Menos intereses' in await pg.inner_text('#sheetBody')   # v7.65 · 6n.11: la cajita «Menos intereses»  # spec 6l A (F3): «Pagás {interest} menos de intereses», en plata y sin horas
     await pg.evaluate("closeSheet(true);S.fund.balance=0;S.essentials=520000;save();tab='savings';render()"); await w(pg)
     # v7.64 · L32 4b-a: el escalón sigue va en la cajita «Siguiente paso» (con el monto redondeado hacia arriba: 520,000 × 12 ÷ 52 = ₡120,000); el nombre del escalón está en el título de su hoja
     cj=await pg.inner_text('#savNext'); await pg.click('#savNext'); await w(pg)
@@ -169,17 +169,17 @@ async def main():
       return await pg.inner_text('#sheetBody')
     txt=await wi_need('base',1000000)
     import re as _re
-    m=_re.search(r'Con ₡([\d,]+), (.+?) queda pagada',txt)
+    m=_re.search(r'una vez por deuda: ₡([\d,]+) a (.+?)(?:,| y |\.)',txt)   # v7.65 · 6n.11: lo que necesita la primera, de la instrucción (la línea ya no dice «Con ₡X»)
     ok=False
     if m:
       need=int(m.group(1).replace(',','')); name=m.group(2)
       ok=await pg.evaluate("(a)=>{const [need,name]=a;const d=S.debts.find(x=>x.name===name);d.balance=Math.max(0,d.balance-Math.min(need,d.balance));const x=monthPayments().find(y=>y.d.id===d.id);const rest=x&&!x.paid?Math.max(0,x.amount-Math.round(d.balance*0)):0;return d.balance<1||(x&&!x.paid&&x.clears)}",[need,name])
     R['whatif_need_clears_paid_debt']=ok
     txt=await wi_need('small',50000000)
-    R['whatif_all_when_all_paid']='quedan pagadas todas tus deudas' in txt
+    R['whatif_all_when_all_paid']='Quedan pagadas todas tus deudas' in txt   # v7.65 · 6n.11: wi_c_all_fund empieza con mayúscula
     tot=await pg.evaluate("Math.round(S.debts.reduce((a,d)=>a+d.balance,0))")
-    m2=_re.search(r'Con ₡([\d,]+) quedan pagadas todas',txt)
-    R['whatif_all_need_le_total']=bool(m2) and int(m2.group(1).replace(',',''))<=tot+1
+    m2=[int(x.replace(',','')) for x in _re.findall(r'₡([\d,]+) a ',txt.split('una vez por deuda:')[-1])] if 'una vez por deuda:' in txt else []   # v7.65 · 6n.11: lo que necesitan todas = la suma de la instrucción
+    R['whatif_all_need_le_total']=bool(m2) and sum(m2)<=tot+1
     # v7.30 (6e8 F): monto exacto para una, para dos y para todas; seguir la lista deja en cero lo nombrado
     async def follow(txt):
       pr=_re.findall(r'₡([\d,]+) (?:a|y) ([^,.]+?)(?=,| y |\.$|\.\s)',txt.split('una vez por deuda:')[-1]) if 'una vez por deuda:' in txt else []
@@ -188,13 +188,13 @@ async def main():
     R['whatif_exact_one']='Tarjeta BAC queda pagada' in tx1 and 'Los otros' not in tx1 and 'una vez por deuda' in tx1
     n2=await pg.evaluate("(()=>{const mp=monthPayments();return S.debts.slice(0,2).reduce((a,d)=>{const x=mp.find(y=>y.d.id===d.id);return a+(x&&x.paid?Math.ceil(d.balance):Math.ceil(d.balance+Math.round(d.balance*d.apr/1200)+(d.ins||0)-(x?x.amount:0)))},0)})()")
     tx2=await wi_need('base',n2)
-    R['whatif_exact_two']='quedan pagadas Tarjeta BAC y Préstamo Popular' in tx2 and '₡620,000 a Tarjeta BAC' in tx2 and 'a Préstamo Popular' in tx2
+    R['whatif_exact_two']='Quedan pagadas Tarjeta BAC y Préstamo Popular' in tx2 and '₡620,000 a Tarjeta BAC' in tx2 and 'a Préstamo Popular' in tx2
     # seguir la instrucción: una vez por deuda, con los montos que dice
     ok=await pg.evaluate("(txt)=>{const m=txt.split('una vez por deuda:')[1]||'';const re=/₡([\\d,]+) a ([^,]+?)(?=,| y |\\.$)/g;let r,okk=true,n=0;while((r=re.exec(m.trim()))){n++;const amt=+r[1].replace(/,/g,''),d=S.debts.find(x=>x.name===r[2].trim());if(!d){okk=false;break;}if(amt>d.balance+.5)okk=false;d.balance=Math.max(0,d.balance-amt);}return okk&&n===2&&S.debts[0].balance<1&&S.debts[1].balance<1}",tx2)
     R['whatif_follow_two_clears_both']=ok
     alln=await pg.evaluate("(()=>{loadDemo('base');const mp=monthPayments();return S.debts.reduce((a,d)=>{const x=mp.find(y=>y.d.id===d.id);return a+(x&&x.paid?Math.ceil(d.balance):Math.ceil(d.balance+Math.round(d.balance*d.apr/1200)+(d.ins||0)-(x?x.amount:0)))},0)})()")
     tx3=await wi_need('base',alln)
-    R['whatif_exact_all_no_zero']='quedan pagadas todas tus deudas' in tx3 and '₡0' not in tx3
+    R['whatif_exact_all_no_zero']='Quedan pagadas todas tus deudas' in tx3 and '₡0' not in tx3
     await pg.evaluate("closeSheet(true);loadDemo('base');save();shExtra()"); await w(pg)
     await pg.fill('#xAmt','9999999'); await pg.dispatch_event('#xAmt','input'); await w(pg,150)
     b0=await pg.evaluate("S.debts.map(d=>d.balance).join()")

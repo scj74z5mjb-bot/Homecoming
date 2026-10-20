@@ -86,21 +86,23 @@ SINCUOTAS = [
     dict(id='dos', debts=lambda: [tj('tj', 'Tarjeta', 100000, 10000, 15), pr('prest', 'Préstamo', 90000, 30000, 10)], budget=80000, monto=120000),
 ]
 # valores de v7.60.2 (v7602.html), copiados de su corrida (los mismos que da v7.61: «Gasto sorpresa» y lo que no tiene cuotas no cambian)
+# v7.65 · spec 6n.11 (65-P2 A, tabla T5): los textos esperados pasan a cajitas (rótulo y número); los números son los mismos de la v7.60.2, pasados a mano
+# según T5 («Tu ahorro cubre → f · Sale de tus pagos → v − f · Terminás después → meses»; «Con ₡N» ya no va en la línea; «Va a {name}.» y las cajitas)
 SORPRESA_ESPERADO = {
-    ('a', 'es'): ('Tu ahorro cubre ₡0. Los otros ₡450,000 salen de lo que pagás a tus deudas: unos 6 meses más al final. Para eso está el ahorro.', (9, 0)),
-    ('cero', 'es'): ('Tu ahorro cubre ₡0. Los otros ₡450,000 salen de lo que pagás a tus deudas: unos 4 meses más al final. Para eso está el ahorro.', (7, 0)),
-    ('g', 'es'): ('Tu ahorro cubre ₡0. Los otros ₡450,000 salen de lo que pagás a tus deudas: unos 5 meses más al final. Para eso está el ahorro.', (8, 22423)),
-    ('a', 'en'): ('Your savings cover ₡0. The other ₡450,000 comes out of what you pay toward your debts: about 6 more months at the end. This is what savings are for.', (9, 0)),
-    ('cero', 'en'): ('Your savings cover ₡0. The other ₡450,000 comes out of what you pay toward your debts: about 4 more months at the end. This is what savings are for.', (7, 0)),
-    ('g', 'en'): ('Your savings cover ₡0. The other ₡450,000 comes out of what you pay toward your debts: about 5 more months at the end. This is what savings are for.', (8, 22423)),
+    ('a', 'es'): ('Tu ahorro cubre ₡0 Sale de tus pagos ₡450,000 Terminás después 6 meses', (9, 0)),
+    ('cero', 'es'): ('Tu ahorro cubre ₡0 Sale de tus pagos ₡450,000 Terminás después 4 meses', (7, 0)),
+    ('g', 'es'): ('Tu ahorro cubre ₡0 Sale de tus pagos ₡450,000 Terminás después 5 meses', (8, 22423)),
+    ('a', 'en'): ('Your savings cover ₡0 Comes out of your payments ₡450,000 You finish later 6 months', (9, 0)),
+    ('cero', 'en'): ('Your savings cover ₡0 Comes out of your payments ₡450,000 You finish later 4 months', (7, 0)),
+    ('g', 'en'): ('Your savings cover ₡0 Comes out of your payments ₡450,000 You finish later 5 months', (8, 22423)),
 }
 SINCUOTAS_ESPERADO = {
-    ('tj', 'es'): 'Con ₡63,000 quedan pagadas todas tus deudas. Los otros ₡10,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡63,000 a Tarjeta.',
-    ('dos', 'es'): 'Con ₡113,000 quedan pagadas todas tus deudas. Los otros ₡7,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡20,000 a Préstamo y ₡93,000 a Tarjeta.',
-    ('tj', 'en'): 'With ₡63,000 all your debts are paid off. The other ₡10,000 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡63,000 to Tarjeta.',
-    ('dos', 'en'): 'With ₡113,000 all your debts are paid off. The other ₡7,000 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡20,000 to Préstamo and ₡93,000 to Tarjeta.',
-    ('tj40', 'es'): 'Esa plata va a Tarjeta. Terminás 1 mes antes y pagás ₡3,183 menos de intereses.',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
-    ('tj40', 'en'): 'That money goes to Tarjeta. You finish 1 month sooner and pay ₡3,183 less in interest.',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
+    ('tj', 'es'): 'Quedan pagadas todas tus deudas. Los otros ₡10,000 son tuyos: ponelos en tu ahorro. Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡63,000 a Tarjeta.',
+    ('dos', 'es'): 'Quedan pagadas todas tus deudas. Los otros ₡7,000 son tuyos: ponelos en tu ahorro. Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡20,000 a Préstamo y ₡93,000 a Tarjeta.',
+    ('tj', 'en'): 'All your debts get paid off. The other ₡10,000 is yours: put it in your savings. Log it on Today, in “Log an extra payment”, once per debt: ₡63,000 to Tarjeta.',
+    ('dos', 'en'): 'All your debts get paid off. The other ₡7,000 is yours: put it in your savings. Log it on Today, in “Log an extra payment”, once per debt: ₡20,000 to Préstamo and ₡93,000 to Tarjeta.',
+    ('tj40', 'es'): 'Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡3,183',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
+    ('tj40', 'en'): 'It goes to Tarjeta. You finish sooner 1 month Less interest ₡3,183',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
 }
 
 # ---------- modelo propio (Python), spec 17b, solo sin intereses ----------
@@ -137,7 +139,7 @@ async def leer_ysi(pg, k, monto):
     await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(450)
     if k != 'extra': await pg.click(f'#sheet [data-action=whatif][data-k={k}]'); await pg.wait_for_timeout(250)
     if monto is not None: await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
-    return await pg.evaluate("()=>({txt:document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim(), how:(document.querySelector('#wRes .hint')||{innerText:''}).innerText.replace(/\\s+/g,' ').trim()})")
+    return await pg.evaluate("()=>({txt:document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim(), how:(document.querySelector('#wRes .hint:not(.wi-same)')||{innerText:''}).innerText.replace(/\\s+/g,' ').trim(), caj:[...document.querySelectorAll('#wRes .cajita')].map(c=>[(c.querySelector('.eyebrow')||{textContent:''}).textContent.trim(),(c.querySelector('.num')||{textContent:''}).textContent.trim()])})")   # v7.65 · 6n.11 (T5): los números van en cajitas; la instrucción es la .hint que no es «no cambia»
 
 async def anotar(pg, id, monto):
     await pg.click('#nav [data-tab=today]'); await pg.wait_for_timeout(450)
@@ -147,18 +149,28 @@ async def anotar(pg, id, monto):
 
 PLAN = "()=>{const P=plan();return {ok:P.ok,months:P.months,interest:Math.round(P.interest),payoff:P.payoff,end:P.ok?monthsLabel(P.months):null,bal:S.debts.map(d=>[d.id,Math.round(d.balance)])}}"
 
-def analizar(txt, how, lang, nombres):
+def de_cajitas(caj, txt, todas):
+    """v7.65 · 6n.11 (T5): «Terminás antes» → los meses; «Menos intereses» → lo que baja, «Más intereses» → lo que sube (se lee con signo menos, como 8e.8);
+    sin cajita de intereses (da ₡0) y con algo que decir de los meses, el ahorro es 0 (antes la frase decía «₡0 menos»)"""
+    d = {e: n for e, n in (caj or [])}
+    m = next((d[k] for k in ('Terminás antes', 'You finish sooner') if k in d), None)
+    antes = int(re.match(r'\d+', m).group()) if m else None
+    igual = ('El mes en que terminás todo no cambia' in txt) or ('The month you finish everything stays the same' in txt)
+    i = next((num(d[k]) for k in ('Menos intereses', 'Less interest') if k in d), None)
+    if i is None: i = next((-num(d[k]) for k in ('Más intereses', 'More interest') if k in d), None)
+    if i is None and not todas and (antes is not None or igual): i = 0
+    return antes, igual, i
+
+def analizar(txt, how, lang, nombres, caj=()):
     es = lang == 'es'
-    m = re.search(r'(?:Terminás|You finish) (\d+) (?:mes|meses|month|months) (?:antes|sooner)', txt)
-    igual = ('El mes en que terminás todo no cambia' in txt) if es else ('The month you finish everything stays the same' in txt)
-    i = re.search(r'(?:[Pp]agás|pay) ₡([\d.,]+) (?:menos de intereses|less in interest)', txt)
-    todas = ('quedan pagadas todas tus deudas' in txt) if es else ('all your debts are paid off' in txt)
+    todas = ('Quedan pagadas todas tus deudas' in txt) if es else ('All your debts get paid off' in txt)   # v7.65 · 6n.11: wi_all / wi_c_all_fund
+    antes, igual, interes = de_cajitas(caj, txt, todas)
     partes = []
     for id, nm in nombres.items():
         mm = re.search(r'₡([\d.,]+) (?:a|to) ' + re.escape(nm) + r'(?![\wáéíóúñ])', how)
         if mm: partes.append((mm.start(), id, num(mm.group(1))))
     partes.sort()
-    return dict(antes=int(m.group(1)) if m else None, igual=igual, interes=num(i.group(1)) if i else None, todas=todas, partes=[(a, b) for _, a, b in partes])
+    return dict(antes=antes, igual=igual, interes=interes, todas=todas, partes=[(a, b) for _, a, b in partes])
 
 async def caso_par(b, c, lang):
     """el par: ¿Y si…? en una página, anotar lo que dice en otra"""
@@ -166,7 +178,7 @@ async def caso_par(b, c, lang):
     pg = await pagina(b, estado(debts, lang, c['budget'], method))
     antes = await pg.evaluate(PLAN)
     motor = await pg.evaluate("(v)=>{const R=simulate(S.debts,S.budget,S.method,{oneTime:v});return {ok:R.ok,months:R.months,interest:Math.round(R.interest),payoff:R.payoff}}", c['monto'])
-    r = await leer_ysi(pg, 'extra', c['monto']); a = analizar(r['txt'], r['how'], lang, nombres)
+    r = await leer_ysi(pg, 'extra', c['monto']); a = analizar(r['txt'], r['how'], lang, nombres, r['caj'])
     fin_dicho = await pg.evaluate("(n)=>n>0?monthsLabel(n):null", antes['months'] - (a['antes'] or 0))  # el mes en que termina si es verdad lo que dice la hoja
     errs1 = list(pg.errs); await pg.context.close()
     partes = a['partes'] or [(c['orden'][0], min(c['monto'], next(d['balance'] for d in debts if d['id'] == c['orden'][0])))]  # si la hoja no dice adónde: todo a la primera del orden

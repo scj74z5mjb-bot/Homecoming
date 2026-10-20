@@ -72,7 +72,7 @@ async def main():
     # spec 6l T6: cambiar_before_amount era del recibo (shUntil), que se quitó
     R['agui_suggests']=await pg.evaluate("t('agui_plan',{amount:'a',fund:'b',debt:'c',name:'d',you:'e'}).includes('te sugiero')")
     await pg.evaluate("shEss()"); await w(pg); te=await pg.inner_text('#sheetBody')
-    R['ess_examples']='pulpería' in te and 'ya están en Deudas' in te and 'lo de vez en cuando' in te
+    R['ess_examples']='Casa, comida, pasajes, recibos' in te and 'ya está en Deudas' in te and 'Lo de vez en cuando' in te  # v7.65 (6n.9 e y anexo A): ess_sheet_b, ess_help y ess_help2 cortas
     await pg.evaluate("closeSheet(true);shSettings('sSal')"); await w(pg); R['settings_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#sheetBody')
     await pg.evaluate("closeSheet(true)")
     ics=await pg.evaluate("remindersICS()"); R['ics_payday']='UID:homecoming-payday' in ics and 'SUMMARY:Día de pago' in ics and ics.count('BEGIN:VEVENT')==await pg.evaluate("S.debts.filter(d=>d.balance>0).length")+1
@@ -85,7 +85,7 @@ async def main():
     ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR'); pg=await ctx.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto(APP); await w(pg); await pg.evaluate("S.lang='es';onbStep=4;render()"); await w(pg)
-    R['onb_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#view')
+    R['onb_salary_hint']='Quincena: sumá las dos' in await pg.inner_text('#view')
     R['errors_onb']=errs; await ctx.close()
 
     # 7) arreglos de la revisión adversarial (6e9 D)
@@ -113,7 +113,7 @@ async def main():
     R['draft_cleared']=await pg.evaluate("localStorage.getItem(KEY+'.wiz')===null")
     # Cambiar mi pago: la frase dice el mínimo y no sale si ya no está incluido
     await pg.evaluate("loadDemo('base');S.lang='es';S.debts[0].balance=0;save();tab='debts';render();shBudget()"); await w(pg)
-    fb=await pg.inner_text('#sheetBody'); R['freed_says_minimum']='Incluye los ₡55,500 de Tarjeta BAC' in fb  # v7.52 · sin la palabra «mínimo»: «Incluye los {freed} de {name}» (spec 6l A)
+    fb=await pg.inner_text('#sheetBody'); R['freed_says_minimum']='Incluye ₡55,500 de Tarjeta BAC' in fb  # v7.52 · sin la palabra «mínimo»: «Incluye los {freed} de {name}» (spec 6l A)
     await pg.evaluate("S.budget=mins();save();closeSheet(true);shBudget()"); await w(pg)
     R['freed_hidden_when_not_included']='Incluye' not in await pg.inner_text('#sheetBody')
     await pg.evaluate("closeSheet(true)")

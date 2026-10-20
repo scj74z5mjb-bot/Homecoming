@@ -2166,7 +2166,7 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 | **v7.62 · No perder datos** | El respaldo no va en la beta (T056) y la copia en archivo sí (T060). **U3** (tarjeta de instalar, tarjeta de copia, `bkAt` y `nudge`, `okFile`) y, de U1, el respaldo escondido **y apagado** con `SW_RESPALDO` (se va también `sy_install`; el motor no sube nada: U1, prueba 4b). En el mismo commit, las 19 pruebas que usan el respaldo encienden `window.HC_RESPALDO=true` (U1, «Pruebas que necesitan el respaldo encendido») | Los pasos de iOS (X4) y la prueba de WhatsApp (X2) |
 | **v7.63 · Piel** | Fase 1 del plan de Diseño (P7 a P17). El arte del rediseño (P40) entra en la versión abierta cuando llegue | P1 y P2 del plan de Diseño (spec 6m); el formato de montos (si pasa a «₡1.234.567,89», una de las decisiones de los dólares) |
 | **v7.64 · Pantallas** | Fase 1b (P18 a P24); Tu plan opción 1 pasa a la tarjeta nueva (C25); la dona (P39) se mide en el iPhone antes de tocarla | PM2 a PM5, PM7, PM11, PM15, W10, W11, W41 |
-| **v7.65 · Textos** | Fase 2 (P25 a P33), con la hoja «Ya pagué» (P33) | PM6 (C18 contestada con PF6; C19, la frase F3, abierta en Diseño: P33 espera las dos), PM10, PM12, PM13, O10, T10 |
+| **v7.65 · Textos** | Fase 2 del plan (P25 a P31 y P33; P32 ya está), las cajitas de ¿Y si…? (6m.2 c, Q18), 8f 10 B, 11 B, 13 A y 14 A, lo que la v7.64 dejó (tarrito, stickers, Tu mes, `rem_hint`) y la tarjeta del nombre fuera de Hoy (NOMBRE, 14 oct). C18 contestada con PF6 (12 oct); C19 contestada con 8f 10 B (17 oct). | Spec 6n. Revisión de la matemática en xhigh: R1 a R6 (R7 si 65-P5 es B). |
 | **v7.66 · Tu mes** | «Por día» (S1b, P34) y la hoja «Lo que te llega al mes» (H1, con PF5). **Juntas aquí** (Wilmer, 14 oct, 6:21 p. m. CR, «todo lo recomendado» en `docs/tablero/llegar-al-30-2026-10-14.md` de `claude/tablero`; T059): «¿Ya pagaste?» (la pregunta el día de pago, antes v7.68) y las horas (**U6**, antes v7.69) | Spec de S1b; H1; O10; issue 03 del tablero |
 | ~~v7.67 · Ingreso sin día fijo~~ | **Sale de la beta** (Wilmer, 14 oct, 6:21 p. m. CR, «todo lo recomendado» en `docs/tablero/llegar-al-30-2026-10-14.md` de `claude/tablero`; T059): U5 y el salario escolar (P35, PM9), salvo que alguna de las 5 a 8 personas gane así; ninguna lo dijo (T062) | — |
 | ~~v7.68 · ¿Ya pagaste?~~ | Pasa a la v7.66 (T059). La pregunta el día de pago (opción 1 del 6 oct) | — |
@@ -2178,6 +2178,8 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 | Cualquier versión | Stickers 09 a 26 (6i, «09 a 26»; `herramientas/integrar_stickers.py`) | Nada: los 26 tienen el visto bueno de Wilmer (15 oct, 22:29:19Z) |
 | **Ensayo** | Wilmer, en su iPhone, con la URL final de `beta`, de día y de noche: el recorrido completo como persona nueva; el inglés revisado por una persona (12 oct); `whatsapp://` y `wa.me` desde la app instalada. **Un Android prestado:** abrir desde WhatsApp, instalar y «Contanos» | Su tiempo y un Android |
 | **Beta** | 5 a 8 personas. Desde aquí, todo arreglo pasa por `beta-prueba` antes de `beta` | Su sí |
+
+**Rojo de noche y peso (20 oct, tarjetas en el hilo de Diseño; paquete en `docs/investigacion/2026-10-20/rojo-y-peso.md` §3 de `claude/investigacion-finerd`, 5d59b2f):** Wilmer eligió **«A: rojo vivo»** (03:04:04Z; la recomendada era B) y el peso **«Después de beta»** (03:04:09Z). La tarjeta le decía de A: «Rojo vivo en todo: 4,5:1 justo, y 6 avisos rojos de noche pasan a no leerse». El cambio es una línea: en el token de noche, `--red:#F08A82` pasa a `--red:#E32C1E`; el rojo de día (`#B3261E`) no cambia. Queda, medido por Diseño en Chromium: el botón de las 4 confirmaciones 4,52:1 la letra y 3,01:1 contra el panel; de noche `.warn`, `.door.danger`, `.wz-rm` y «Quitar de mi plan» bajan de 5,61 a 3,01:1, `.onb-err` de 6,31 a 3,39:1 y el `.warn` de la vista previa de «Ya pagué» y «Me cayó plata extra» de 4,28 a 2,29:1. La prueba tiene que fallar con la v7.64 (el botón da 2,42:1) y pasar con el cambio: botón de noche ≥ 4,5:1 y nada cambia de día. Entra en la versión abierta que no frene la cadena (v7.65 si las letras ya cerraron, si no la v7.66). El peso no se toca antes de la beta: ni la copia liviana ni sus pruebas.
 
 **Por qué este orden**
 - La matemática va antes que lo nuevo (regla 10): el interés y W1/W2 cambian números que la guía y la encuesta van a nombrar.
@@ -2428,6 +2430,279 @@ Wilmer puede cambiar cualquiera; si no dice nada, se construye así.
 - **P1 · APROBADO (Wilmer, 17 oct, 23:33:34Z = 5:33 p. m. CR, tarjeta del hilo de App: «Sí a los tres»). ¿Aprobás estos textos nuevos?** (1) La tarjeta 3 del recorrido de Hoy: «Es un cálculo: lo que te queda hasta tu día de pago.» / «It is an estimate: what you have left until your payday.» (la de hoy nombra «Ver de dónde sale», que se va). (2) Los dos del lector de pantalla: «Elegir {name} para anotar el pago» / «Choose {name} to record the payment» y «Abrir {name}» / «Open {name}». Recomiendo: **sí a los tres**.
 - **P2 · DECIDIDO (Wilmer, 17 oct, 23:34:26Z = 5:34 p. m. CR, hilo de App: «deslizar, no lo metamos en el tour y sí dejémoslo en la aplicación, pero no lo metamos»; leído como la opción «En la lista», que él puede corregir). ¿Cómo se enseña el deslizar?** Recomiendo lo de `/mnt/project-files/app/tour-investigacion/recomendacion.md`: **una pista en el lugar**, no en el tour de Hoy ni con video. **Ojo: se aparta de lo que pediste** («que incluyamos en el tutorial o en el tour»). La primera vez que abrís la lista con una deuda pendiente, y no el mismo día de los consejos de Deudas: la fila de verdad se corre sola unos 44 px, muestra «Ya pagué» y vuelve (menos de 2 s), con una frase corta (texto nuevo, te la muestro con foto) y «Listo» (`tour_done`). Sale una vez; nunca más si ya deslizaste. «Ver el recorrido otra vez» la vuelve a mostrar. Con «reducir movimiento», la fila quieta y abierta; con lector de pantalla, sin demo. El botón no va rojo.
 - **P3 · APROBADO (Wilmer, 17 oct, 23:33:49Z = 5:33 p. m. CR, tarjeta del hilo de App: «En la v7.64»). ¿La dona del 14 oct («Cambia el centro», D026) entra en la v7.64?** Un solo total, pedazos que se tocan, `tot_center_h` y `tot_center_pct`. Recomiendo: **sí**, junto con 6m.5, para no tocar la dona dos veces. Antes se mide en tu iPhone (6m.5 a) y la letra del centro a 320 px.
+
+## 6n, v7.65 · Textos
+
+**v7.65.1 (20 oct).** 6n.4 a–b, 6n.5 b–h y 6n.6 no entraron en la v7.65 (015aad1); entran en la v7.65.1. Los commits adf3b80 y 0f130d9 dicen que eso «espera» porque es [Revisión R2] o [Revisión R3]: no era así. Lo marcado [Revisión R…] se construye, sin cuentas nuevas (los números salen de las mismas funciones que en la v7.64), y después lo mira la revisión de la matemática en xhigh; lo que no se construye es lo marcado [aparte]. Wilmer aprobó esos textos (L32 2c, 12b y 13b; O4 «c»; W13 «a»; 8f 13 A y 14 A). Lo que la v7.65.1 tuvo que decidir sin fuente está en 65-Q19 a 65-Q22. Los commits viejos no se cambian.
+
+**Decidido por Wilmer el 20 oct de 2026, 01:56:57Z (19 oct, 7:56 p. m. en Costa Rica), en el hilo de Diseño: «1A 2A 3A 4A 5A»** (tanda del 19 oct, https://claude.ai/artifact/RP1qV32fdU9GYcPEbghquG). Son las cinco recomendadas:
+
+- **65-P1 · A.** En «Ya pagué», F3 («Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.»; en compras a cuotas, `pay_hint_cuo`) va afuera, siempre, en su línea debajo de las cajitas (`pOver`). La línea de los intereses (U2) va adentro de «Cambiar intereses o fecha». Cuando el pago no alcanza para los intereses, en ese lugar sale «Este pago no alcanza…» y F3 no sale (6n.10 f, g y h, con la A).
+- **65-P2 · A.** ¿Y si…? con la cajita nueva «Más intereses» (`wi_more_int`) cuando suben; «El mes en que terminás todo no cambia.» en vez de «0 meses»; sin cajita de intereses cuando dan ₡0 (tabla T5 del borrador).
+- **65-P3 · A.** Entran los seis textos nuevos: `rem_hint`, `wi_extra_how`, `apr_note` (Hoy) y las tres frases unidas de ¿Y si…? (`wi_c_paid1_next`, `wi_c_paidn_next`, `wi_c_all_fund`) (6n.11 c y 6n.12).
+- **65-P4 · A.** El paso 2 con la cajita «Tus pagos · {mins} · al mes, ya está contado» (`wz2_counted`) y la pregunta corta `wz2_h`; se borran `wz2_fact`, `wz2_fact_one_card` y `wz2_fact_one_loan` (6n.9 f). Ya no es [aparte] de 6e9 A: Wilmer lo eligió.
+- **65-P5 · A.** «El máximo legal» no se toca en la v7.65. En diciembre, propuesta con el tope nuevo del BCCR y fotos, antes de que cambie (6n.14). La v7.65 solo quita el espacio del % (6n.2).
+
+Lo marcado [aparte] sigue sin construirse. Lo que dice [Revisión R…] se construye sin cuentas nuevas (los números salen de lo mismo que en la v7.64) y lo mira la revisión de la matemática en xhigh, aparte, antes de mostrarle nada a Wilmer.
+
+> Aprobado por Wilmer el ___ (hora CR), en ___: «___».
+>
+> Base: el plan de Diseño `docs/investigacion/2026-10-12/plan-maquetas-a-app.md` (Fase 2, P25 a P33), `LENGUAJE.md` (las palabras de Wilmer), `DECISIONES.md`, las maquetas O y Q y lo que la v7.64 dejó para la v7.65. Cambian textos, la hoja «Ya pagué» y las cajitas de ¿Y si…?. La matemática no cambia; lo que muestran «Ya pagué», ¿Y si…?, Tu mes, el ahorro y los stickers se revisa en xhigh aparte (R1 a R7).
+
+### 6n.1 · Cómo entra un texto de las maquetas (plan §1.4; regla 7)
+
+- **a.** Ninguna clave `px_` entra al diccionario. El texto aprobado reemplaza al de la clave de la app que ya existe.
+- **b.** Si una clave vieja ya no se usa en ningún lado, se borra en el mismo commit (en los dos idiomas). Antes de borrar, una búsqueda en el código.
+- **c.** Ninguna clave vacía. Si la maqueta deja un texto vacío (`px_dh_left`), la línea se quita del código [65-Q7].
+- **d.** Español e inglés en el mismo commit, 1:1 (la prueba de paridad lo mira).
+- **e.** Nada de frases armadas con pedazos. Donde la maqueta pega dos frases (`px_wi_paid1` + «␠» + `px_wi_spill`), la app usa una clave con la frase entera (6n.11 c).
+- **f.** Los nombres de deudas que van dentro de un texto (`{name}`, `{names}`, `{next}`) pasan por `esc()` (regla 6).
+- **g.** El inglés entra como lo dejó la maqueta (EN para ver). Marco lo revisa al final (T004).
+
+### 6n.2 · «36%» sin espacio (P31; N58-5 «b»; O10 A)
+
+- **a.** En español, el porcentaje va pegado al número: «36%», «20% al año», «36,48%». [aprobado: N58-5, Wilmer: «b — 36% es lo que habíamos decidido, no sé por que el porcentaje tiene ese espacio»; O10 A, 13 oct, tarjeta `dis-o10-36`: «sin espacio en todos».]
+- **b.** Son **13 claves** en la v7.64 (el plan dice 19; medí 13, porque algunas cambiaron después): `apr_note`, `demo_cards_b`, `demo_cuotas_b`, `demo_house_b`, `ob_reveal_hint`, `pay_int_est_assumed`, `pay_int_est_card`, `pay_int_est_guess`, `pay_int_est_loan`, `st_rate_b`, `tip05`, `tip23`, `wz_rate_unknown_h`. En inglés ya no hay ninguna.
+- **c.** Cuenta cualquier espacio antes del «%»: el normal, U+00A0 y U+202F.
+- **d.** `f_apr` («Tasa anual %») es un rótulo sin número: se queda.
+- **e.** `tip23` lleva «₡100 000» y «₡3 000» con espacios. Pasan a «₡100,000» y «₡3,000». [aprobado: T024, Wilmer 12 oct: «los números siempre con comas»; T024 pide además que App avise a Tablero si ve un lugar sin comas: aviso pendiente, lo manda el chat de App.]
+- **f.** Cuatro de esas claves son de U2 (6 oct) y una es de 6l A F1: cambia solo el espacio, nada más de la frase.
+
+### 6n.3 · «Lo de más, a tus deudas» (P30; O6 «c»; 8f 11 B)
+
+- **a.** `f_budget`, en la hoja «Cuánto pago al mes» (`shBudget()`): «Lo de más, al mes» pasa a **«Lo de más, a tus deudas»**. [aprobado: O6 «c», 9 oct.]
+- **b.** En inglés, **«Extra, toward your debts»**. [aprobado: 8f 11 B, 17 oct: excepción a 6l F solo para este rótulo.] En el resto de la app el inglés sigue diciendo «what you add on top» [65-Q12].
+
+### 6n.4 · Tu mes: el estado de cada salida (P26; L32 2c; O4 «c»; maqueta O, l. 873–874)
+
+En «Cuando te pagan, en este orden» (`moneyTop()`), cada fila tiene un nombre arriba, una línea chica abajo y el monto a la derecha. Como en la maqueta O, **el estado va en la línea chica**, en lugar de lo que dice hoy. El monto no cambia.
+
+- **a. Fila de deudas.** La línea chica dice:
+  - **«Pagadas este mes ✓»** (`mn_o_debts_done`) cuando `debtsDone` es verdadero, como hoy;
+  - si no, con pagos del mes en la lista: **«Pagadas {n} de {m}»** (`mn_paid_nm`) cuando al menos una fila está pagada, y **«Por pagar»** (`mp_to_pay`) cuando ninguna;
+  - sin pagos del mes en la lista, «Al mes, en total» (`wz5_row_total`), como hoy;
+  - sin ninguna deuda con saldo (`!live`: en `monthParts()`, `live = S.debts.some(d => d.balance > .005)`; 6l R, R6 a), «Tus pagos de este mes» (`mn_o_debts_s`) o «Pagadas este mes ✓», como hoy. Ahí no hay «Por pagar» ni «Pagadas {n} de {m}».
+- **b. Qué cuenta.** {m} son las filas de `monthPayments()`. {n} son las que tienen pago (`x.paid`): la parte del mes cubierta entera. Una fila con un pago a medias no cuenta. Las deudas quitadas que tuvieron un pago este mes entran en {n} y en {m}, como ya entran en la lista. Con solo pagos a medias, la línea dice «Por pagar». **[Revisión R2]**
+- **c. `debtsDone` no cambia.** Hoy es: todas las filas pagadas **y** lo pagado suma al menos el pago al mes (`S.budget`). Cada fila ya lleva su parte del pago al mes entero, lo de más incluido, así que casi siempre «todas pagadas» trae el ✓. Puede salir «Pagadas 3 de 3» sin ✓ en dos casos raros: una deuda que quedó en ₡0 con menos de su parte (la fila queda pagada y pide 0), o cuando un pago de antes ya cubrió el mes y las demás piden solo lo que se cobra (`D1`, modo «covered»). La maqueta lo deja así. X29.
+- **d. Fila del ahorro.** El nombre (`mn_o_fund`) pasa de «Apartá tu ahorro de emergencia» a **«Ahorro de emergencia»**. [aprobado: L32 2c: «cambiemos el texto de aparta y mejor que sea solo Ahorro de emergencia»; EN para ver (LENGUAJE 32: «falta su inglés»).] La línea chica dice **«Apartado ✓»** (`mn_o_fund_done`, ya existe) cuando se apartó lo del mes desde el último pago, y **«Por apartar»** (clave nueva `mn_o_fund_to`) [aprobado: O4 «c»] mientras no. Con un apartado a medias, «Por apartar» [65-Q8]. Con ahorro al mes 0, como hoy: «Apartado ✓» con cualquier monto apartado; el monto dice «lo que puedas».
+- **e. [aparte] de 6l R (R5, «sí», 3 oct).** «Al mes, en total» deja de verse en cuanto hay pagos del mes en la lista. La fila sigue abriendo «Pagos de este mes». Lo miden `rtest.py` r07 y r20. X30.
+- **f. [aparte] de 6l R (R4).** «En otra cuenta o en un bolsillo de tu banco» (`mn_o_fund_s`) deja de verse en la fila del ahorro, y se borra si no queda otro uso. X30.
+
+### 6n.5 · La cajita «Siguiente paso» del ahorro (P27; L32 4b; O1 «a»; W3 «a»; 8f 13 A; maqueta O, l. 913–922)
+
+- **a.** El rótulo («Siguiente paso») y el **monto grande no cambian**: es el monto del paso, `money(Math.ceil(paso))`, como hoy (en la foto p13, «₡2,400,000»). [aprobado: 8f 13 A, 17 oct, sobre la foto p13.]
+- **b.** Debajo del monto va lo que falta y el mes: **«faltan {amount} · {month}»** (`sav_miss_when`) [aprobado: 8f 13 A]. Cuando no cabe en una línea, va en dos renglones y sin «·»: arriba «faltan {amount}», abajo el mes (la misma clave, partida en el «␠·␠», como la maqueta). Se decide al pintar y al cambiar el ancho [65-Q13].
+- **c.** Ojo con los anchos: debajo de 360 px las cajitas van en columna y son más anchas. Por eso **a 320 cabe en una línea y a 440 va en dos** (pie de la foto p13-A: «a 320 px (ahí cabe, así que va en una línea; a 440, dos renglones)»).
+- **d.** Sin mes (ahorro al mes en 0, o más de 50 años: la rama `sav_goal_nomo`), la línea dice solo **«faltan {amount}»** (`sav_miss`) [aprobado: 8f 14 A].
+- **e.** {amount} es `Math.ceil(paso − ahorro)` y {month} es el mes de `{when}` de `sav_goal`, en el formato corto de la app (6n.5 f). **[Revisión R3]**
+- **f.** El mes corto es el de `months_abbr`: «ago. 2027», «sept. 2027» [65-Q15]. **[aparte] de O1a** (9 oct, para esta cajita: «sin punto», «ago 2027»). X13.
+- **g.** La frase larga (`sav_goal`) se queda en la hoja que abre la cajita.
+- **h.** Con el ahorro en el último paso, la cajita sigue como hoy, sin «faltan».
+- **i.** La hoja «Agregué» (`shFund('add')`) lleva debajo del título **«Cualquier monto cuenta.»** (clave nueva `sh_fund_add_sub`) [aprobado: W3 «a», 10 oct; EN para ver]. La de «Usé» se acorta a «Para eso está.» (anexo A, `sh_fund_use_sub`).
+
+### 6n.6 · Lo que falta, en Progreso (P28; L32 12b y 13b; W13 «a»; 8f 14 A; maqueta O, l. 1205–1221)
+
+- **a. El tarrito** dice **«Faltan {n} h para {name}.»** y, con 1, **«Falta 1 h para {name}.»** (claves nuevas `jar_left` y `jar_left_one`) [aprobado: 8f 14 A; L32 12b: «una frase con lo que falta y la barra en la fila»]. Reemplazan a `jar_l` + `jar_sub` / `jar_sub_one`, que se borran. {n} es el `left` de `jarState()`.
+- **b. La tira de stickers** de Progreso (`stkCardHTML()`, solo ahí) lleva debajo del nombre de cada sticker que sigue lo que falta, en minúscula [aprobado: L32 13b: «lo que falta, en minúscula»; 8f 14 A; meses: W13 «a»]. Una clave por caso:
+  - al día (meses seguidos): «falta 1 mes» / «faltan {n} meses» (`ach_miss_mo_one`, `ach_miss_mo`);
+  - ahorro (1, 2 y 3 meses de lo básico): «faltan {amount}» (`ach_miss_amt`);
+  - horas: «falta 1 h» / «faltan {n} h» (`ach_miss_h_one`, `ach_miss_h`);
+  - los demás con avance (pagos extra): «falta 1 pago» / «faltan {n} pagos» (`ach_miss_pay_one`, `ach_miss_pay`).
+- **c. Cómo se cuenta.** Para meses, horas y pagos: lo que falta = meta − lo que llevás, de `prog()`, hacia arriba (`Math.ceil`); el singular sale solo con 1, y con 0 o menos no hay línea. **[Revisión R4]**
+- **d. El ahorro es una cuenta nueva.** El sticker de ahorro cuenta meses (`fundMonths()`), pero su línea dice plata: `Math.ceil(N × lo básico − ahorro)`, con N = 1, 2 o 3, como la maqueta. Sin lo básico anotado, no hay línea. Cuando el siguiente paso de 6n.5 es el mismo mes, los dos montos tienen que dar lo mismo. **[Revisión R3]**
+- **e. Sin línea:** los grupos sin avance (arranque, libre, sorpresa), los stickers secretos (la maqueta no les pone) y el sticker que es la misma meta del tarrito (ya lo dice el tarrito; plan P28).
+- **f. No cambian:** el álbum, la hoja de cada sticker y Hoy siguen diciendo lo que llevás («{have} de {need} h», `ach_prog_h`) [65-Q10; plan C8]. La maqueta solo cambia la tira.
+
+### 6n.7 · «Qué podés mover ›» (P29; L32 6b; 8f 14 A; maqueta O, l. 878 y 893)
+
+- **a.** Cuando no alcanza («No alcanza por», `mn_short`), debajo de ese total, en Tu mes, va una fila-puerta **«Qué podés mover ›»** (`mv_h`) [aprobado: 8f 14 A].
+- **b.** Abre una hoja con tres puertas [aprobado: L32 6b: «6b tres puertas»; textos: 8f 14 A]:
+  - **«Bajar el ahorro al mes»** (`mv_fund`): abre **Ajustes en el campo del ahorro al mes** (`sFund`), como la maqueta;
+  - **«Bajar lo de más»** (`mv_budget`): abre «Cuánto pago al mes»;
+  - **«Revisar lo básico»** (`mv_ess`): abre lo básico.
+  Siempre las tres, aunque el ahorro o lo de más estén en 0 [65-Q9]. X16.
+- **c.** La hoja termina con **«Si ni así alcanza, hablá con quien te prestó antes de atrasarte.»** (`mv_talk`). Es la segunda frase de `r_short_b` (6l T6), entera; la tanda dice que ya está aprobada («que ya está en la app»).
+- **d. [aparte] de 6l T6.** Se va el consejo corto de arriba: `r_short_b` deja de mostrarse en `#mnShortTip` y se borra. Lo quita la maqueta O (la 6b que eligió Wilmer), pero L32 6b solo dice «tres puertas».
+- **e.** «No alcanza por» y el monto no cambian. Sin cuenta nueva.
+
+### 6n.8 · «Esta deuda ya está en cero.» (P32; W2 «b»)
+
+- **a.** Ya se cumple en la v7.64: un renglón en la lista y en el carrusel a 320, 360, 390 y 440 px, español e inglés, con las dos letras (medido en Chromium; no comprobado en iPhone). No se construye nada. X23.
+- **b.** Queda una prueba de regresión, que no puede fallar con la v7.64 (se dice así).
+
+### 6n.9 · Menos texto (P25; LENGUAJE 19)
+
+- **a.** Las hojas, la bienvenida de hoy y Armá tu plan llevan los textos reducidos de las maquetas. [aprobado: LENGUAJE 19: «los textos reducidos todos queda super».] Son **59 claves** (anexo A) y **7 del paso 4** (6n.9 g).
+- **b.** «¿Cuál me conviene?» se queda igual. [aprobado: LENGUAJE 19: «la de cual me conviene no necesita cambios».]
+- **c.** La bienvenida es «la de hoy» (LENGUAJE 29). El nombre se sigue preguntando ahí con el texto de siempre, «¿Cómo te gustaría que te llame?» y `ob_name_hint` [aprobado: NOMBRE, Wilmer 13 oct, 11:27 p. m.: «correcto, quiero probar en bienvenida»]. `px_ob_name_q` y `px_ob_name_hint` no entran. La tarjeta del nombre sale de Hoy (6n.15).
+- **d.** Se quitan dos líneas que la maqueta deja vacías [65-Q7]: en la hoja de la deuda, «Hoy todavía debés {balance}.» (`dh_left`; el saldo sigue en «Sus datos», `dv_balance`) y el rótulo de arriba, «Tu deuda» (`dv_eb`).
+- **e.** `st_ess_b` la usan los próximos pasos y la hoja de lo básico. Solo la hoja cambia: clave nueva `ess_sheet_b` («Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda.»). Los próximos pasos siguen con `st_ess_b` [65-Q6].
+- **f. El paso 2 de Armá tu plan** [65-P4]. Hoy dice primero `wz2_fact` («Tus pagos suman **{mins}** al mes. Eso ya está contado.»; con una deuda, `wz2_fact_one_card` «Tu mínimo es…» o `wz2_fact_one_loan` «Tu cuota es…») y después `wz2_h` con el {mins} otra vez. La maqueta O cambia la frase por una cajita con los mínimos: rótulo «Tus pagos» (`wz5_row_mins`; con una sola deuda, «Tu mínimo» `row_mins_card` o «Tu cuota» `row_mins_loan`), el monto y, debajo, **«al mes, ya está contado»** (clave nueva `wz2_counted`; EN «a month, already counted», para ver). La pregunta pierde el «{mins}»: «¿Cuánto más podés pagar cada mes?». Es diseño nuevo (una cajita) y **[aparte] de 6e9 A** (28 sep), que aprobó «además de esos {mins}». Con la A de 65-P4 se borran `wz2_fact`, `wz2_fact_one_card` y `wz2_fact_one_loan` (solo se usan ahí, `index.html` l. 2808); la cajita usa los rótulos que ya existen: **`wz5_row_mins`** «Tus pagos», y con una sola deuda `row_mins_card` «Tu mínimo» o `row_mins_loan` «Tu cuota». No existe una clave `row_mins` sola: es el prefijo que `payKey()` completa. Va `wz5_row_mins` porque es la regla del recibo del paso 5 (`wSum`, `index.html` l. 2868) y de «Tu plan»: el paso 2 y el paso 5 llaman igual al mismo monto, y así lo hace la maqueta O. Con la C, se quedan las tres frases y solo `wz2_h` pierde el {mins}. Con la B, nada cambia.
+- **g. El paso 4** (`wz4_why_*`). La maqueta acorta 8 de las 47 frases; una ya es igual a la de hoy (`wz4_why_equal`). Entran las otras 7 (tabla T1b). Las 40 que la maqueta no tocó (las de la v7.58, «de las que anotaste», W4–W6 y «solo el ahorro» de la v7.60) siguen como hoy: no hay texto reducido aprobado para ellas. **Ojo:** de esas 40, 21 son el mismo caso que una de las 7 en otra situación (`_onb`, con deudas «de las que anotaste»; `_cuo` y `_cuo_onb`, con compras a cuotas). Por ejemplo, `wz4_why_aval` se acorta y `wz4_why_aval_onb` («Es la que cobra más intereses de las que anotaste…») no. La misma pantalla dice el mismo caso corto o largo según los datos. Va como nota con foto en la tanda.
+- **h.** `wz5_change` («Podés cambiarlo en Deudas.») se queda como hoy [65-Q11].
+- **i.** Ningún texto de 6n.9 toca números, salvo `f_total` y `sh_pay_sub`, que son de la hoja «Ya pagué» (6n.10).
+
+### 6n.10 · La hoja «Ya pagué» yp-3 (P33; LENGUAJE 21 y 24; W4 «c»; PF6; 8f 10 B; maqueta Q, l. 385–406)
+
+[aprobado: LENGUAJE 24: «yp-3 es la que me gusta».] De arriba abajo:
+
+- **a. Arriba:** el nombre de la deuda, el rótulo **«Total pagado»** (`f_total`) y el monto grande (`pTotal`).
+- **b. Debajo del monto, los avisos:** `pay_bad` («Los intereses y las pólizas no pueden ser más que el pago.») y el aviso de «debe» (`overMsg`, «Zapatos debe ₡100,000.»). La maqueta Q tiene el lugar (`pWarn`) pero no el aviso de «debe»; aquí van los dos [65-Q4]. X6.
+- **c. Dos cajitas:** **«Bajó la deuda»** (`dh_principal`) y **«Horas a casa»** (`dh_hours`). En columna debajo de 360 (foto p13-A, 6m.3). Reemplazan la línea `pay_preview` (`#pPrev`).
+- **d. Los números de las cajitas:** lo que baja = el mínimo entre (total − intereses − pólizas) y el saldo; las horas = `hoursAdd()` de eso. Con pólizas, las del campo, que arranca con `insLeft()` (8e.4), no con `d.ins` como la maqueta [65-Q2]. **[Revisión R1]** X4.
+- **e. Cuando intereses más pólizas pasan del pago** (lo que baja daría negativo): las dos cajitas dicen «—», sale `pay_bad` debajo del monto, y «Anotar el pago» no anota (como hoy, `invariantes.py` i8).
+- **f. La línea de debajo de las cajitas.** «Este pago no alcanza…» (`pay_int_over`) va a la vista, en su propia línea debajo de las cajitas (`pOver`), solo cuando el pago no cubre los intereses del mes. [aprobado: PF6, T024: «aprobada, con la frase «Este pago no alcanza…» a la vista, no dentro de «Cambiar intereses o fecha»».] **Con la A de 65-P1 (la recomendada):** en ese mismo lugar va F3 (`pay_hint`; en compras a cuotas, `pay_hint_cuo`), siempre, en todas las deudas; cuando sale «Este pago no alcanza…», F3 no sale: va una de las dos, nunca las dos. **Con la B:** ahí solo puede ir «Este pago no alcanza…».
+- **g. La frase F3** (`pay_hint`): **«Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.»** [aprobado: W4 «c», 10 oct; 8f 10 B, 17 oct: «queda como está… Sin texto nuevo. Se sabe que no es exacta con póliza o comisión (₡126,833 dicho contra ₡108,833 real)»]. **Dónde va: [65-P1].** Ojo: hoy `#pHint` muestra F3 solo cuando `payInt()` no calcula interés (tasa 0, o un pago que no pasa de las pólizas; `index.html` l. 2457 y 2472): en una deuda con tasa, la línea es siempre la de U2. X2 y X3.
+- **h. «Cambiar intereses o fecha»** (`yp_more`; en compras a cuotas, **«Cambiar la fecha»**, `yp_more_cuo`), cerrado al abrir la hoja. Cerrado, dice el resumen: **«Intereses {interes} · {date}»** (`yp_sum`), **«Intereses y pólizas {interes} · {date}»** (`yp_sum_ins`) o **«Fecha: {date}»** (`yp_sum_cuo`). {interes} es intereses + pólizas de los campos; {date}, la fecha larga. **[Revisión R1]** Adentro: los campos, la línea de U2 (`#pHint`) y la fecha. **Con la A de 65-P1,** `#pHint` lleva solo las líneas de U2 (`pay_int_est_*`, `pay_int_done`, `pay_int_eq`) y queda vacío cuando `payInt()` no calcula interés: hoy, con tasa 0 o un pago que no pasa de las pólizas, el código pone ahí `pay_hint` o `pay_hint_cuo` (`index.html` l. 2457), y con A F3 saldría dos veces, afuera y adentro. **Con la B,** `#pHint` sigue como hoy, F3 incluida.
+- **i. Los campos se llenan solos** con el interés calculado de U2, y las cajitas tienen número desde que se abre la hoja. [aprobado: PF6, 12 oct: «Se llenan solas (Recommended)».] W5 «a» («—» en los campos) era para la maqueta y no entra [65-Q1 ya no es decisión: es PF6]. X5.
+- **j. Compras a cuotas:** sin campos de intereses; la frase es `pay_hint_cuo` reducida (anexo A): «Sin intereses: todo lo que pagás baja la deuda.»; dónde va, igual que F3 [65-P1].
+- **k. Abajo:** el botón **«Anotar el pago»** (`confirm_pay`) en albaricoque (6m.10) y **«Homecoming nunca mueve plata, solo anota.»** (`sh_pay_sub`, anexo A).
+- **l. No cambian** los ids ni las acciones: `pTotal`, `pInt`, `pIns`, `pDate`, `pHint` y `data-action="pay-confirm"` [65-Q3]. `#pHint` sigue siendo la línea de U2 (la leen `mathcheck.py`, l. 288–289, y `modelo_ind_u2.py`, l. 80).
+- **m. Lo que se guarda al anotar** es lo mismo que en la v7.64 (mismos campos y el mismo saldo después). Solo cambia lo que se ve. **[Revisión R1]**
+- **n. No entran:** «Pagado ✓» (Q10), la franja grande de arriba (Q20, su propio spec) ni el panel W6.
+
+### 6n.11 · ¿Y si…? con cajitas (6m.2 c; Q18; 17b; LENGUAJE 18)
+
+- **a.** Ya está decidido que entra. [aprobado: Wilmer, 12 oct, 5:15–5:17 p. m. (spec 17b): «prefiero que diga lo que hace pero explicado sencillo en cajas»; LENGUAJE 18: «me encanta como se ve»; 6m.2 c y Q18: lo que necesite rótulo nuevo espera a la v7.65.]
+- **b.** Qué cajita lleva cada caso y el rótulo nuevo «Más intereses» para cuando la plata extra sube los intereses (8e.8; la maqueta no tiene ese caso): tabla T5, decidida con la A de [65-P2] (Wilmer, 20 oct).
+- **c.** Donde la maqueta pega dos frases, la app usa una clave entera (6n.1 e). Son tres: `wi_c_paid1_next`, `wi_c_paidn_next` y `wi_c_all_fund` (tabla T2).
+- **d.** Los números salen de lo mismo que hoy: `dm`, `di`, `amt`, `half`, `f − v` y los meses de `shWhatIf()`, con 17c y 8e.8 (la maqueta usa la cuenta de la v7.57). Ninguna cuenta nueva. **[Revisión R5]**
+- **e.** Sin cambios: el caso sin «Pongo un pago extra» (8d.5), «Primero hay que cubrir tus pagos…» (`wi_short`), «Con tu pago de ahora el plan no termina…» (`wi_no_plan`), «Sin ingreso y sin ahorro…» (`wi_job_zero`), la falta de lo básico (`until_need_ess`) y la instrucción de cómo anotarlo (`wi_extra_how`, 6n.12 b).
+- **f.** Las frases largas que las cajitas reemplazan se borran (unas 24 claves: `wi_extra_paid1`, `wi_extra_paidn`, `wi_extra_gain*`, `wi_extra_all*`, `wi_extra_spill*`, `wi_extra_r*`, `wi_extra_none*`, `wi_raise_r`, `wi_surprise_cover`, `wi_surprise_part`, `wi_surprise_same`, `wi_job_r`), cada una solo si ya nadie la usa.
+- **g.** Commit propio, después de todo lo demás.
+
+### 6n.12 · Tres textos que cambiaron después de la maqueta (plan P25, «medido»)
+
+- **a.** `rem_hint`, debajo del botón de recordatorios en la hoja «Pagos de este mes» (`shMonth()`, `index.html` l. 1863; no está en Ajustes). La maqueta dice «el día que te pagan»; la app dice «el día de pago» (D3). Hoy dice «Agrega a tu calendario…», que describe el botón en tercera persona (el inglés dice «Adds a reminder…»). Texto nuevo, la maqueta reducida con «el día de pago» [nuevo · sin aprobar]. X9.
+- **b.** `wi_extra_how` (¿Y si…?). La maqueta reducida manda a «¿Te cayó plata extra?», que ya no existe (D10: «Anotar un pago extra»). El de hoy ya nombra bien el botón, pero es el largo. Texto nuevo: la maqueta reducida con el botón de hoy [nuevo · sin aprobar]. Si Wilmer dice que no, queda el de hoy. X8.
+- **c.** `apr_note`. La maqueta dice «tocá «Cambiar»»; la nota sale en Hoy, donde no hay botón «Cambiar», y en la hoja de la deuda, donde sí. Dos claves: `apr_note` (Hoy; la reducida con «cambiala en Deudas», como dice la de hoy) [nuevo · sin aprobar] y `apr_note_sh` (hoja de la deuda; el texto de la maqueta con el «%» pegado) [aprobado: LENGUAJE 19]. X10.
+
+### 6n.13 · Lo de 8f que ya está hecho
+
+- **a.** 8f 12 A: la barra del carrusel de Deudas sigue en 4 px. Ya es así en la v7.64 (`.dcar-bar{height:4px}`). X24.
+- **b.** 8f 14 A: de los 19 textos, los de Deudas y Pagos ya están (`f2_list`, `f2_one`, `e3_pct`, `mp_to_pay`, `mn_paid_nm`). Entran en la v7.65 los de 13b, el tarrito, «Siguiente paso ›» (el rótulo ya existe), «Qué podés mover ›» y sus tres puertas. Los de «Por día» quedan aprobados para la v7.66 y no entran.
+
+### 6n.14 · La tasa de «No la sé» y el tope (T10) — [65-P5]
+
+- **a.** Tres textos dicen «el máximo legal»: `st_rate_b` (próximos pasos de Hoy: «Tarjeta usa 36.48%, el máximo legal, porque no sabías la tasa…»; la tasa sale de `esc(unk.apr)`, `index.html` l. 2597, con punto), `dv_apr_guess` (hoja de la deuda: «36.48% (el máximo legal)») y `tot_row_guess` (tabla de «Debés en total»: «… · tasa 36.48% al año (el máximo legal)», l. 1976). Es cierto hasta el 31 dic de 2026 (`RATE_CAP_HASTA`). En enero el BCCR publica otro tope, y una deuda guardada con 36,48% ya no tendría «el máximo». La tasa guardada no cambia sola (U2 regla 7). Wilmer, T10: «pensemos en como se lo explicamos a la gente no? luego la mate no se ve bien. pensemos.». X21.
+- **b.** También `tip05` («El tope legal de intereses, de julio a diciembre de 2026, es 36,48% en colones y 30,11% en dólares.») queda vieja en enero: es uno de los consejos que rotan.
+- **c.** Con la A de [65-P5] (Wilmer, 20 oct): la v7.65 no toca estos textos; solo quita el espacio del % (6n.2). En diciembre, propuesta con el tope nuevo del BCCR y fotos.
+
+### 6n.15 · La tarjeta del nombre sale de Hoy (NOMBRE; T044)
+
+- **a.** Hoy deja de mostrar la tarjeta «¿Cómo te gustaría que te llame?» (`#nameCard`). En la v7.64 sale cuando no hay nombre y nunca se preguntó (`!S.name && !S.nameAsked`, `index.html` l. 1821), por ejemplo con los datos de ejemplo. [aprobado: Wilmer, 14 oct, 06:03Z (12:03 a. m. CR), fila NOMBRE del libro: «me estorba ver el como te gustaría que te llame en hoy, actualízalo con lo que te dije».]
+- **b.** **[aparte] de Q3 de la v7.64** (l. 2404: «Quitar la tarjeta del nombre de Hoy (NOMBRE, choque 25) no es de esta versión»). Entra ahora porque es pedido de Wilmer; no hace falta pregunta.
+- **c.** El nombre se sigue preguntando en la bienvenida, paso 1, con el texto de siempre: «¿Cómo te gustaría que te llame?» y `ob_name_hint` (T044; 6n.9 c).
+- **d.** Quien no lo puso en la bienvenida lo pone en **Ajustes, fila «Cómo te llamo»** (`f_myname`, campo `sName`; ya existe en la v7.64: `SET_F.name`, `index.html` l. 3122 y 3139). Al guardar, Hoy saluda «Hola, {nombre}», como hoy.
+- **e.** Se quitan las acciones `name-save` y `name-later` y la clave `name_ok` si ya no se usan (`name_later` se usa en otro lado: se queda). Sin texto nuevo.
+- **f.** Con la tarjeta fuera, el pago y «Ya pagué» de Hoy suben con los datos de ejemplo; a 320 × 568 se mide de nuevo 6m.1 c (que hoy se baja por esa tarjeta).
+
+### Textos de 6n (del borrador del 19 oct, con lo que Wilmer decidió el 20 oct)
+
+Las tablas que 6n nombra (T1, T2, T3 y T5). El anexo A (las 59 claves) y T1b (las 7 del paso 4) quedan en el borrador (`docs/investigacion/2026-10-19/v765/spec-v765-borrador.md`, commit f2a147d de la rama de App `claude/dreamy-faraday-wt46rh`) y ya están en el código.
+
+#### T1 · Aprobados, entran tal cual (el español; el inglés, para ver)
+
+| Clave | ES | EN (para ver) | Fuente |
+|---|---|---|---|
+| `pay_hint` | Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa. | What you pay above the interest lowers your debt and brings hours home. | W4 «c» (10 oct); 8f 10 B (17 oct): «queda como está». Dónde: [65-P1]. |
+| `f_budget` | Lo de más, a tus deudas | Extra, toward your debts | O6 «c» (9 oct); el inglés sí está aprobado: 8f 11 B (17 oct). |
+| `mn_o_fund` | Ahorro de emergencia | Emergency savings | L32 2c. LENGUAJE 32: «falta su inglés». |
+| `mn_o_fund_to` (nueva) | Por apartar | To set aside | O4 «c». |
+| `mp_to_pay`, `mn_paid_nm` (ya existen) | Por pagar · Pagadas {n} de {m} | To pay · Paid {n} of {m} | 8f 14 A (17 oct): «19 textos aprobados tal cual». |
+| `sav_miss` (nueva) | faltan {amount} | {amount} to go | 8f 14 A. |
+| `sav_miss_when` (nueva) | faltan {amount} · {month} | {amount} to go · {month} | 8f 13 A. |
+| `jar_left` / `jar_left_one` (nuevas) | Faltan {n} h para {name}. · Falta 1 h para {name}. | {n} h to go for {name}. · 1 h to go for {name}. | 8f 14 A; L32 12b. |
+| `ach_miss_amt` (nueva) | faltan {amount} | {amount} to go | 8f 14 A; L32 13b. |
+| `ach_miss_pay_one` / `ach_miss_pay` | falta 1 pago · faltan {n} pagos | 1 payment to go · {n} payments to go | 8f 14 A. |
+| `ach_miss_h_one` / `ach_miss_h` | falta 1 h · faltan {n} h | 1 h to go · {n} h to go | 8f 14 A. |
+| `ach_miss_mo_one` / `ach_miss_mo` | falta 1 mes · faltan {n} meses | 1 month to go · {n} months to go | W13 «a» (10 oct; la tanda: «los meses de 13b»). |
+| `mv_h` (nueva) | Qué podés mover | What you can move | 8f 14 A («Qué podés mover ›»; el «›» es de la fila). |
+| `mv_fund` / `mv_budget` / `mv_ess` | Bajar el ahorro al mes · Bajar lo de más · Revisar lo básico | Lower monthly savings · Lower what you add on top · Review your essentials | 8f 14 A. |
+| `mv_talk` (nueva) | Si ni así alcanza, hablá con quien te prestó antes de atrasarte. | If it still falls short, talk to whoever lent you the money before you fall behind. | La segunda frase de `r_short_b` (6l T6); la tanda: «ya está en la app». |
+| `sh_fund_add_sub` (nueva) | Cualquier monto cuenta. | Any amount counts. | W3 «a» (10 oct). |
+| `yp_more` / `yp_more_cuo` (nuevas) | Cambiar intereses o fecha · Cambiar la fecha | Change interest or date · Change the date | Maqueta Q, yp-3; LENGUAJE 24; plan P33. |
+| `yp_sum` / `yp_sum_ins` / `yp_sum_cuo` (nuevas) | Intereses {interes} · {date} · Intereses y pólizas {interes} · {date} · Fecha: {date} | Interest {interes} · {date} · Interest and insurance {interes} · {date} · Date: {date} | Maqueta Q; LENGUAJE 24. |
+| `apr_note_sh` (nueva) | Supuse {rate}% al año. Si sabés tu tasa, tocá «Cambiar». | I assumed {rate}% a year. If you know your rate, tap “Change”. | Maqueta (LENGUAJE 19), con «%» pegado (N58-5). Solo en la hoja de la deuda. |
+| `wz2_counted` (nueva; solo si 65-P4 es A) | al mes, ya está contado | a month, already counted | Maqueta O (LENGUAJE 19); va con la cajita del paso 2. |
+| `tip23` | Con 36% de interés al año, cada ₡100,000 de deuda generan cerca de ₡3,000 de intereses al mes. | (igual que hoy) | N58-5; T024 («los números siempre con comas»). |
+| 13 claves de 6n.2 | solo «␠%» → «%» | sin cambio | N58-5 «b»; O10 A. |
+| 59 claves del anexo A | ver anexo | ver anexo | LENGUAJE 19. Una depende de 65-P4 (`wz2_h`). |
+| Rótulos de ¿Y si…? (T5) | ver T5 | ver T5 | Maqueta O; LENGUAJE 18 y 19. |
+
+#### T2 · Los textos nuevos de 65-P3 (aprobados con la A, 20 oct) y el rótulo de 65-P2
+
+| Clave | ES | EN | Por qué |
+|---|---|---|---|
+| `rem_hint` | Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez. | One reminder per debt (2 days before and on the day) and one on payday. If you change your debts, tap it again. | Hoja «Pagos de este mes» (`shMonth()`), debajo del botón de recordatorios. La maqueta reducida, con «el día de pago» (D3) en vez de «el día que te pagan». |
+| `wi_extra_how` | Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: {parts}. | Log it on Today, in “Log an extra payment”, once per debt: {parts}. | La maqueta reducida, con el botón de hoy (D10). |
+| `apr_note` | Supuse {rate}% al año. Si sabés tu tasa, cambiala en Deudas. | I assumed {rate}% a year. If you know your rate, change it in Debts. | La maqueta reducida para Hoy, donde no hay botón «Cambiar». |
+| `wi_more_int` | Más intereses | More interest | Rótulo para cuando la plata extra sube los intereses (8e.8). Se aprueba en [65-P2], no en 65-P3. |
+| `wi_c_paid1_next` | {name} queda pagada. Los otros {rest} van a {next}. | {name} gets paid off. The other {rest} goes to {next}. | Dos frases de la maqueta en una clave (regla 7). |
+| `wi_c_paidn_next` | Quedan pagadas {names}. Los otros {rest} van a {next}. | {names} get paid off. The other {rest} goes to {next}. | Ídem. |
+| `wi_c_all_fund` | Quedan pagadas todas tus deudas. Los otros {rest} son tuyos: ponelos en tu ahorro. | All your debts get paid off. The other {rest} is yours: put it in your savings. | Ídem. |
+
+Cada frase de las tres combinaciones ya la vio Wilmer en la maqueta; lo nuevo es pegarlas en una clave. {name}, {names} y {next} van con `esc()` y en `<strong>`, como la maqueta.
+
+#### T3 · Rótulos de ¿Y si…? (de la maqueta O; LENGUAJE 18 y 19)
+
+`wi_left` Te quedan / You have left · `wi_lasts` Alcanzan para / Enough for · `wi_of_ess` de lo básico / of essentials · `wi_cover` Tu ahorro cubre / Your savings cover · `wi_cover_t` Tu ahorro lo cubre entero. El plan no se mueve. / Your savings cover it all. The plan does not move. · `wi_rest` Sale de tus pagos / Comes out of your payments · `wi_later` Terminás después / You finish later · `wi_same` El mes en que terminás todo no cambia. / The month you finish everything stays the same. · `wi_more` Más al mes / More a month · `wi_plan` Va al plan / Goes to the plan · `wi_yours` Para vos / For you · `wi_sooner` Terminás antes / You finish sooner · `wi_int` Menos intereses / Less interest · `wi_goes` Va a {name}. / It goes to {name}. · `wi_paid1` {name} queda pagada. / {name} gets paid off. · `wi_paidn` Quedan pagadas {names}. / {names} get paid off. · `wi_all` Quedan pagadas todas tus deudas. / All your debts get paid off. · `wi_job_sub` lo básico y tus pagos / essentials and your payments · `wi_job_t` Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones. / You pay only essentials and your payments, nothing extra. Talk to your bank before you miss a payment: there are almost always more options.
+
+#### T5 · ¿Y si…?: qué lleva cada caso (65-P2 A, 20 oct)
+
+Columna «Línea»: la frase de arriba. «Cajitas»: rótulo → número. «Abajo»: lo que va debajo de las cajitas. Lo que hoy sale como frase sola sigue igual (6n.11 e).
+
+**Meses:** «1 mes» con 1 (`month_one`, ya existe) y «{n} meses» (`wi_months`) con 2 o más; nunca «1 meses». Hoy `wi_months` no tiene singular, y la frase de la v7.64 puede decir «1 meses». **Intereses en ₡0:** la cajita de intereses no sale cuando el número redondeado es ₡0 [sin fuente]; si no sale ninguna cajita, queda solo la línea «El mes en que terminás todo no cambia.».
+
+| Caso (rama de `shWhatIf()`) | Línea | Cajitas | Abajo |
+|---|---|---|---|
+| Pago extra que no termina ninguna deuda | Va a {name}. | Terminás antes → {dm} meses (solo si {dm} > 0) · Menos intereses → {di} (solo si redondeado no es ₡0) | si {dm} = 0: «El mes en que terminás todo no cambia.» |
+| Igual, pero los intereses suben (8e.8) | Va a {name}. | Terminás antes → {dm} meses (si > 0) · **Más intereses** → {di} sin signo | igual |
+| Solo compras a cuotas (cierre de la v7.60, D1) | (ninguna) | Terminás antes → {dm} meses (solo si > 0). Sin cajita de intereses: con compras sin intereses da ₡0 [sin fuente] | si {dm} = 0: «El mes en que terminás todo no cambia.» |
+| Termina una deuda, sin sobrante | {name} queda pagada. | como arriba | igual + la instrucción `wi_extra_how` |
+| Termina varias, sin sobrante | Quedan pagadas {names}. | como arriba | igual + `wi_extra_how` |
+| Termina una y sobra | {name} queda pagada. Los otros {rest} van a {next}. | como arriba | igual + `wi_extra_how` |
+| Termina varias y sobra | Quedan pagadas {names}. Los otros {rest} van a {next}. | como arriba | igual + `wi_extra_how` |
+| Termina todas, exacto | Quedan pagadas todas tus deudas. | (ninguna, como la maqueta) | `wi_extra_how` |
+| Termina todas y sobra | Quedan pagadas todas tus deudas. Los otros {rest} son tuyos: ponelos en tu ahorro. | (ninguna) | `wi_extra_how` |
+| Me entra más | (ninguna) | Más al mes → {amt} · Va al plan → {half} · Para vos → {half} · Terminás antes → {n} meses (solo si > 0) | si son 0 meses: «El mes en que terminás todo no cambia.» [sin fuente: la maqueta muestra «0 meses»] |
+| Gasto sorpresa que el ahorro cubre entero | Tu ahorro lo cubre entero. El plan no se mueve. | Te quedan → {f − v} · Alcanzan para → {meses} «de lo básico» | — |
+| Gasto sorpresa que el ahorro cubre a medias | (ninguna) | Tu ahorro cubre → {f} · Sale de tus pagos → {v − f} · Terminás después → {dm} meses (solo si > 0) | si {dm} = 0: «El mes en que terminás todo no cambia.» |
+| Sin ingreso, con ahorro | (ninguna) | Tu ahorro cubre → {meses} «lo básico y tus pagos» | «Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco…» (`wi_job_t`) |
+
+(Nota del que construye, 20 oct: la tabla se había cortado al copiarla en 8f6b913; esta es la del borrador, sin cambios. Y una corrección al párrafo de «Meses»: la v7.64 no dice «1 meses»; `plural()` de `t()` lo cambia a «1 mes» desde la v7.50. Igual se usa `month_one` con 1, como dice arriba.)
+
+### Decisiones del que construye [65-Q] (sin pregunta; Wilmer las puede cambiar)
+
+- **65-Q1.** Ya no es decisión: los campos que se llenan solos son PF6 (6n.10 i).
+- **65-Q2.** Con pólizas, `insLeft()` (8e.4), no `d.ins`.
+- **65-Q3.** Los ids `pTotal`, `pInt`, `pIns`, `pDate`, `pHint` y `data-action="pay-confirm"` no cambian.
+- **65-Q4.** `pay_bad` y el aviso de «debe» van debajo del monto grande, a la vista.
+- **65-Q5.** «Pagado ✓» no entra (Q10).
+- **65-Q6.** `ess_sheet_b` para la hoja de lo básico; `st_ess_b` sigue en los próximos pasos.
+- **65-Q7.** Un texto que la maqueta deja vacío se quita del código; no se deja una clave vacía.
+- **65-Q8.** «Por apartar» hasta que lo apartado llega a lo del mes.
+- **65-Q9.** Siempre las tres puertas.
+- **65-Q10.** El álbum, la hoja del sticker y Hoy siguen con «{have} de {need}».
+- **65-Q11.** `wz5_change` se queda como hoy.
+- **65-Q12.** «Extra, toward your debts» solo en `f_budget`.
+- **65-Q13.** Una línea o dos (6n.5 b) se decide al pintar y al cambiar el ancho, midiendo, como la maqueta.
+- **65-Q14.** El orden de los commits (abajo).
+- **65-Q15.** **[aparte] de O1a.** El mes corto es el de la app desde 8e 11 B («ago.», «sept.»), no el de la maqueta («ago», sin punto). Va con foto en las notas de la tanda. Lo posterior y lo que se decidió sobre eso manda: 8e 11 B (17 oct) decidió justo el mes corto; O1a (9 oct) y la foto de 8f 13 A decidían cuántas líneas. Si Wilmer prefiere sin punto, cambia en toda la app, no solo aquí.
+
+- **65-Q16 · El resumen cerrado de «Ya pagué» puede ir en dos renglones.** «Intereses y pólizas ₡106,167 · 17 de octubre de 2026» no cabe en uno a 440 ni a 320 (fotos p10). Se acepta en dos renglones, sin cortar con «…»; «Cambiar intereses o fecha» va en uno y el «›» queda arriba a la derecha (6m.9). Prueba: en `t65-p33`, a 320, 390 y 440, con las dos letras, el resumen ocupa uno o dos renglones, nunca tres, y no tiene texto escondido (`scrollWidth` ≤ `clientWidth`); falla con un mutante que lo corta en uno con `text-overflow: ellipsis`.
+- **65-Q18 · ¿Y si…? con una sola cajita y sin la caja de color.** Como la maqueta (`pxDuo` con una: `one`; `pxPlain`): una cajita sola va a todo el ancho; cuando hay cajitas, el resultado no lleva la caja de color de `.result` (sin fondo, borde ni relleno); sin cajitas (todas pagadas, «Primero hay que cubrir…», «Sin ingreso y sin ahorro…»), la caja queda como hoy.
+- **65-Q17 · Tres cajitas en ¿Y si…?** (salen con «Gasto sorpresa» a medias, y con «Me entra más» cuando no se mueve ningún mes: sin «Terminás antes» quedan «Más al mes», «Va al plan» y «Para vos»; el pago extra lleva dos como mucho). Como la maqueta (`pxDuo`, la grilla de dos columnas de 6m.2): dos arriba y la tercera abajo a la izquierda, del mismo ancho, sin estirarse; debajo de 360 px, las tres en columna. Con cuatro («Me entra más»), 2 × 2. Prueba: en `t65-wi`, a 320, 390 y 440, con las dos letras, las cajitas de una misma hoja miden lo mismo de ancho, ninguna se sale de la pantalla y los números no se cortan; falla con un mutante que estira la tercera a todo el ancho.
+- **65-Q19 · 6n.4 a y e (y d y f) no se pueden separar (v7.65.1).** «Pagos del mes en la lista» son las filas de `monthPayments()`: la «lista» de 6n.4 b, la hoja «Pagos de este mes» y la maqueta O (`mp.length`). Con filas, la línea chica de «Tus deudas» dice «Por pagar» o «Pagadas {n} de {m}», así que «Al mes, en total» deja de verse: es lo que dice e. Y la fila del ahorro dice «Por apartar» o «Apartado ✓», así que `mn_o_fund_s` deja de verse: es lo que dice f. No hay forma de construir a y d sin que pase eso. Se construyen a, b y d como están, y de e y f no se hace nada más: la fila de deudas sigue abriendo «Pagos de este mes», y `mn_o_fund_s` se queda en el diccionario aunque ya no se use (borrarla es f, que es [aparte]; 6n.1 b pediría borrarla). Otra lectura cambiaría menos, que «pagos del mes» sean pagos anotados (sin pagos, «Al mes, en total» como hoy), pero contradice la maqueta que eligió Wilmer, el plan P26 («Por pagar», ninguna pagada) y 6n.4 e, que dice que r07 lo mide (r07 no tiene pagos). `rtest.py` r07 y r20 pasan a esperar «Por pagar» y «Pagadas 1 de 3» en el mismo commit. Va con foto en la tanda (X30). [para Wilmer]
+- **65-Q20 · 6n.5 b, cómo se mide (v7.65.1).** La línea es `sav_miss_when` entera, partida en «␠·␠» en dos pedazos (como `pxMW` de la maqueta); el mes no se corta por dentro («sept. 2027» va junto). Si el mes queda en el mismo renglón que el final de «faltan {amount}», va en una línea con el «·»; si no, en dos renglones, el mes abajo y sin el «·». Se mide al dibujar (con las cajitas, `fitCajitas`) y cuando cambia el ancho de la ventana.
+- **65-Q21 · 6n.6, las horas y el tarrito (v7.65.1).** {n} de horas se escribe como el resto de las horas de la app, con comas (`hrs()`: «faltan 2,069 h»). La frase del tarrito va sin negrita, como la maqueta. El sticker que es la meta del tarrito es `h` + `jarState().next`; con todas las horas ganadas no hay meta y ninguno se salta.
+- **65-Q22 · 6n.6 c, hacia arriba (v7.65.1).** `Math.ceil(meta − lo que llevás)` tal cual; la maqueta resta 1e-9 antes, pero meses, horas y pagos son enteros y da lo mismo. Lo del ahorro (6n.6 d) es la misma resta de `savNext()` (`Math.ceil(N × lo básico − ahorro)`), así que con el mismo paso los dos montos son iguales.
+
+### Orden de los commits [65-Q14]
+
+Un commit por punto, cada uno con su prueba vista fallar con la v7.64:
+6n.2 → 6n.3 → 6n.15 → 6n.4 → 6n.5 → 6n.6 → 6n.7 → 6n.8 (solo la prueba) → 6n.9 → 6n.12 → 6n.10 → 6n.11 → caché `homecoming-v7.65`.
+Lo más riesgoso («Ya pagué» y ¿Y si…?) va al final, para que la revisión en xhigh lo mire sobre lo demás ya quieto.
 
 ---
 

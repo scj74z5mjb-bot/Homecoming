@@ -300,9 +300,9 @@ PRESUPUESTO_SHA256 = 'd25ed42fd8dc08369e811243270add4d8109f85fa36aa1e38a6d739120
 
 # (nombre, JS que abre la hoja, selector del campo, número que trae al abrir o None si viene vacío)
 MONTOS_HOJAS = [
-    ('Ya pagué · total', "()=>shPay('t1',140000)", '#pTotal', 140000),
-    ('Ya pagué · intereses incluidos', "()=>shPay('t1',140000)", '#pInt', 18600),
-    ('Ya pagué · póliza', "()=>shPay('p1',140000)", '#pIns', 18000),
+    ('Ya pagué · total', "()=>{shPay('t1',140000);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}", '#pTotal', 140000),
+    ('Ya pagué · intereses incluidos', "()=>{shPay('t1',140000);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}", '#pInt', 18600),
+    ('Ya pagué · póliza', "()=>{shPay('p1',140000);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}", '#pIns', 18000),
     ('Anotar un pago extra', "()=>shExtra()", '#xAmt', None),
     ('Deuda · saldo', "()=>shDebt('t1')", '#dBal', 620000),
     ('Deuda · pago mínimo', "()=>shDebt('t1')", '#dMin', 55500),
@@ -600,7 +600,7 @@ async def m_07(E, o):
     # «Ya pagué»: el interés que la app recalcula al cambiar el monto sale con la misma forma y no cuenta como escrito (spec 6l U2, reglas 4 y 5; «se ve 18,600»)
     await P.cerrar()
     P = await E.nueva(estado_rico())
-    await abrir(P, "()=>shPay('t1',140000)")
+    await abrir(P, "()=>{shPay('t1',140000);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}")
     o.eq(f'{et} · Ya pagué · el interés que trae el campo se ve «18,600» (spec 6l U2)', await valor(P, '#pInt'), '18,600')
     await teclear(P, '#pTotal', '15000')
     o.eq(f'{et} · Ya pagué · con un pago menor al interés, «Intereses incluidos» baja a 15,000 con la misma forma y sigue sin contar como escrito', [await valor(P, '#pInt'), await editado(P, 'pInt')], ['15,000', False])
@@ -685,7 +685,7 @@ async def m_10(E, o):
     o.eq('deuda nueva · lo guardado', await P.ev("()=>{const d=S.debts.find(x=>x.name==='Tarjeta nueva');return d?[d.balance,d.apr,d.min,d.due]:null}"), [1234567.5, 36.5, 55000.25, 17])
     # (c) Ya pagué con Deshacer exacto
     antes = await P.ev("()=>S.debts.find(x=>x.id==='t1').balance")
-    await abrir(P, "()=>shPay('t1',0)")
+    await abrir(P, "()=>{shPay('t1',0);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}")
     v1 = await teclear(P, '#pTotal', '140000'); v2 = await teclear(P, '#pInt', '18600')
     o.eq('Ya pagué · se ve', [v1[-1], v2[-1]], ['140,000', '18,600'])
     await P.pg.click('[data-action=pay-confirm]'); await P.esperar(700)
@@ -773,7 +773,7 @@ async def m_11(E, o):
     o.eq('archivo restaurado · la hoja de la deuda trae la misma forma', [await valor(P, '#dBal'), await valor(P, '#dMin')], ['100,000.75', '20,000.5'])
     # Deshacer exacto con decimales escritos a mano
     await P.cerrar_hojas()
-    await abrir(P, "()=>shPay('t1',0)")
+    await abrir(P, "()=>{shPay('t1',0);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}")
     await teclear(P, '#pTotal', '1234.5'); await teclear(P, '#pInt', '0')
     await P.pg.click('[data-action=pay-confirm]'); await P.esperar(700)
     o.eq('Ya pagué con céntimos · el saldo baja exacto', await P.ev("()=>S.debts[0].balance"), 100000.75 - 1234.5)
@@ -1154,7 +1154,7 @@ async def b_01(E, o):
                     if ta != 'center': malos.append(f'{nombre}: «{texto}» = {ta}')
             for tab in ('today', 'debts', 'savings', 'progress'):
                 await P.ir(tab); await barrer(tab)
-            for nombre, js in (('Ya pagué', "()=>shPay('t1',140000)"), ('Deuda', "()=>shDebt('t1')"), ('Cuánto pago al mes', "()=>shBudget()"), ('¿Y si…?', "()=>shWhatIf('extra')"),
+            for nombre, js in (('Ya pagué', "()=>{shPay('t1',140000);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}"), ('Deuda', "()=>shDebt('t1')"), ('Cuánto pago al mes', "()=>shBudget()"), ('¿Y si…?', "()=>shWhatIf('extra')"),
                                ('Pago extra', "()=>shExtra()"), ('Compras a cuotas', "()=>shCuotas()")):
                 await P.ir('debts'); await abrir(P, js, 600); await barrer('hoja ' + nombre); await P.cerrar_hojas()
             await abrir(P, "()=>shSettings()", 700); await barrer('Ajustes'); await P.ev("()=>setClose()"); await P.esperar(500)
@@ -1185,11 +1185,11 @@ async def b_01(E, o):
 
 
 # ================================================================= caché (regla 3 de CLAUDE.md; 6l U «Orden de construcción», fila v7.60)
-@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.64 (v7.64; y solo uno)', pantalla=False)
+@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.65.1 (v7.65.1; y solo uno)', pantalla=False)
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.64'])   # regla 3; spec 6m, «Pruebas de la v7.64»: caché homecoming-v7.64
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.65.1'])   # regla 3; v7.65.1 (spec 6n, nota de la v7.65.1): caché homecoming-v7.65.1
 
 
 # ================================================================= corredor

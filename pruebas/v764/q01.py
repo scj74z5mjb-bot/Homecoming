@@ -9,6 +9,8 @@ Qué mide, con un estado que saca todo lo de la lista a la vez (390 y 320 en esp
   - «Anotar un pago extra» va como fila: no está dentro de una tarjeta (fondo o borde por los lados con esquinas redondas) y no lleva ícono
     (ni img ni svg en la fila; 6m.8).
   - Después, sin la tarjeta del nombre ni la de U3 (con nombre y en la computadora), el mismo orden con lo que queda.
+  - v7.65 · spec 6n.15 (NOMBRE, Wilmer 14 oct): la tarjeta del nombre salió de Hoy. Sin nombre y sin haberlo preguntado ya no sale: el orden
+    empieza con la tarjeta del pago, y se pide que la pregunta (ob_name_q) no esté en Hoy.
 Control: cada pieza que ya existía se encuentra en la pantalla (si una falta, el orden no dice nada: ok_control_*_esta_*); las cajitas y el
 consejo son lo nuevo (ok_*_esta_cajitas, ok_*_esta_consejo).
 Con la v7.63 falla: no hay cajitas (las horas y «Hasta tu día de pago» son tarjetas), el consejo no sale en Hoy sin «Ya pagué», la tasa
@@ -74,7 +76,7 @@ NUEVAS = ('cajitas', 'consejo')   # lo que la v7.63 no tiene en Hoy sin «Ya pag
 
 async def caso(nueva):
     R = {}
-    TODO = ['nombre', 'pago', 'u3', 'extra', 'cuotas', 'cajitas', 'tasa', 'pasos', 'consejo', 'ayuda']
+    TODO = ['pago', 'u3', 'extra', 'cuotas', 'cajitas', 'tasa', 'pasos', 'consejo', 'ayuda']
     for W, H, lang in ((390, 844, 'es'), (320, 568, 'es'), (375, 667, 'en'), (440, 956, 'en')):
         for var, est, ua, nombres in (('todo', EST_TODO(lang=lang), IPHONE_SAFARI, TODO),
                                       ('sin_nombre_ni_u3', EST_TODO(lang=lang, name='Ana', nameAsked=True), None,
@@ -94,6 +96,8 @@ async def caso(nueva):
             if 'u3' in nombres:
                 R[f'ok_{k}_u3_justo_debajo_del_pago'] = bool(p.get('u3') and p.get('pago')) and [nm for nm, _ in rs].index('u3') == [nm for nm, _ in rs].index('pago') + 1 \
                     and p['u3']['rect'][1] >= p['pago']['rect'][3] - 1
+            if var == 'todo':
+                R[f'ok_{k}_sin_tarjeta_del_nombre'] = p.get('nombre') is None   # v7.65 · spec 6n.15
             ex = p.get('extra')
             R[f'ok_{k}_extra_es_fila_sin_tarjeta'] = bool(ex) and not ex['tarjeta']
             R[f'ok_{k}_extra_sin_icono'] = bool(ex) and ex['iconos'] == 0

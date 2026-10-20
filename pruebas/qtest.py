@@ -825,6 +825,7 @@ async def pagar(pg, did, monto):
         await pg.click('#mpPay')
     await esperar(pg, 500)
     await pg.fill('#pTotal', str(monto))
+    await pg.evaluate("()=>document.querySelectorAll('#sheet details').forEach(x=>x.open=true)")   # v7.65 · 6n.10: intereses y póliza van en «Cambiar intereses o fecha»; se abre como lo haría la persona
     for c in ('#pInt', '#pIns'):
         if await pg.locator(c).count(): await pg.fill(c, '0')
     await pg.click('[data-action=pay-confirm]'); await esperar(pg, 1500)
@@ -1201,7 +1202,7 @@ async def q40(nueva):
     R['pista'] = await pg.evaluate("[...document.querySelectorAll('.wiz .hint')].map(e=>e.textContent).join(' | ')")
     R['boton_cero'] = await pg.locator('.wiz [data-action=wiz-more-zero]').count()
     R['ok_sin_nada_por_ahora'] = R['paso'] == 2 and R['boton_cero'] == 0
-    R['ok_sin_frase_del_cero'] = 'poné 0' not in R['pista'] and 'Lo que pongás de más baja tu deuda más rápido.' in R['pista']
+    R['ok_sin_frase_del_cero'] = 'poné 0' not in R['pista'] and 'Baja tu deuda más rápido.' in R['pista']   # v7.65 · spec 6n.9, anexo A n.º 48
     R['errores'] = errs; await ctx.close()
     ctx, pg, errs = await nueva()
     await wiz_tarjeta_cara(pg, '30000', '30', '5000')

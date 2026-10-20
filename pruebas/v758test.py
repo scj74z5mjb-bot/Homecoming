@@ -181,7 +181,7 @@ async def p03(nueva, mo):
         await estado_en(pg, [deuda('c1', 'Zapatos', 'cuotas', 100000, 25000, 25)], lang, budget=25000)
         await ir(pg, 'today'); await pg.click('#view [data-action=pay]'); await esperar(pg, 500)
         await pg.fill('#pTotal', '150000'); await esperar(pg, 250)
-        prev = await txt(pg, '#pPrev'); R[f'{lang}_aviso_una_deuda'] = prev
+        prev = await txt(pg, '#pWarn'); R[f'{lang}_aviso_una_deuda'] = prev   # v7.65 · 6n.10 b: el aviso de «debe» va debajo del monto
         R[f'ok_{lang}_aviso_una_sola_deuda'] = prev == debe
         await pg.click('[data-action=pay-confirm]'); await esperar(pg, 700)
         est = await pg.evaluate("()=>[S.debts[0].balance,S.payments.length]")
@@ -202,7 +202,7 @@ async def p03(nueva, mo):
         await ir(pg, 'today')
         await pg.evaluate("()=>shPay('c1',25000)"); await esperar(pg, 500)   # preparar: la hoja de pago de la compra a cuotas (Hoy muestra primero la tarjeta)
         await pg.fill('#pTotal', '150000'); await esperar(pg, 250)
-        prev2 = await txt(pg, '#pPrev'); R[f'{lang}_aviso_varias'] = prev2
+        prev2 = await txt(pg, '#pWarn'); R[f'{lang}_aviso_varias'] = prev2   # v7.65 · 6n.10 b: #pWarn
         R[f'ok_{lang}_aviso_con_otra_deuda_completo'] = prev2 == completo
         await pg.click('[data-action=pay-confirm]'); await esperar(pg, 700)
         R[f'ok_{lang}_con_otra_deuda_tampoco_guarda'] = await pg.evaluate("()=>S.payments.length")== 0
@@ -311,8 +311,9 @@ async def p06(nueva, mo):
     D = await dic(pg)
     for k, ces, cen in D3:
         # mn_order_eb ya no se usa en la app (Tu plata muestra «Tu mes»): si el que construye lo quita del diccionario, no hay nada que mirar
-        R[f'ok_dic_{k}_es'] = k not in D['es'] if k == 'mn_order_eb' and k not in D['es'] else cumple(D['es'][k], ces)
-        R[f'ok_dic_{k}_en'] = k not in D['en'] if k == 'mn_order_eb' and k not in D['en'] else cumple(D['en'][k], cen)
+        # v7.65 · 6n.11 f: wi_job_r salió (¿Y si…? «Sin ingreso» va en cajitas con wi_job_t); igual que mn_order_eb, si ya no está no hay nada que mirar
+        R[f'ok_dic_{k}_es'] = k not in D['es'] if k in ('mn_order_eb', 'wi_job_r') and k not in D['es'] else cumple(D['es'][k], ces)
+        R[f'ok_dic_{k}_en'] = k not in D['en'] if k in ('mn_order_eb', 'wi_job_r') and k not in D['en'] else cumple(D['en'][k], cen)
     R['ok_dic_ya_no_dice_te_pagan_en_lo_que_se_ve'] = not any(x in D['es'].get(k, '') for k in ('eb_until', 'ct_today3_t', 'ct_today3_b', 'mn_order_eb', 'sav_lead', 'sav_goal_nomo',
                                                               'focus_done_b', 'rem_pay_title', 'rem_hint', 'tip37', 'wi_raise', 'wi_job', 'wi_job_r', 'wi_job_zero', 'ct_debts2one_b') for x in D3_FUERA)
     # crítica: ninguna otra clave del diccionario conserva las palabras viejas (el spec dice «las ~15 frases de la lista», pero una frase olvidada también es un error).
@@ -517,25 +518,25 @@ async def p10(nueva, mo):
         t4 = await txt(pg, '.wiz'); R[f'es_{k}'] = t4
         R[f'ok_es_{k}_llego'] = ok
         R[f'ok_es_{k}_es_la_mas_pequena'] = 'Es la más pequeña.' in t4
-        R[f'ok_es_{k}_sin_tambien_la_que_cobra_mas'] = 'también la que cobra más intereses' not in t4
+        R[f'ok_es_{k}_sin_tambien_la_que_cobra_mas'] = 'y la que cobra más intereses' not in t4  # v7.65 (6n.9 g): sin «también»
     ok = await al_paso4_est(pg, W4_CLARA['L'], 'es', budget=W4_CLARA['bud'])
     t4 = await txt(pg, '.wiz'); R['es_clara'] = t4
-    R['ok_control_tasa_clara_sigue_diciendo_la_que_cobra_mas'] = ok and 'Es la más pequeña y también la que cobra más intereses.' in t4
+    R['ok_control_tasa_clara_sigue_diciendo_la_que_cobra_mas'] = ok and 'Es la más pequeña y la que cobra más intereses.' in t4
     # crítica: W4 baja el mínimo a 2 deudas solo cuando la tasa de arriba NO es clara. La misma pareja de W4_DOS, con la tasa de la tarjeta dicha (no supuesta),
     # sigue diciendo «y también la que cobra más intereses» (así lo dice la base y la referencia); si no, «siempre 'Es la más pequeña.'» pasaría la prueba
     ok = await al_paso4_est(pg, W4_DOS_CLARA['L'], 'es', budget=W4_DOS_CLARA['bud'])
     t4 = await txt(pg, '.wiz'); R['es_dos_clara'] = t4
-    R['ok_control_dos_con_tasa_clara_sigue_diciendo_la_que_cobra_mas'] = ok and 'Es la más pequeña y también la que cobra más intereses.' in t4
+    R['ok_control_dos_con_tasa_clara_sigue_diciendo_la_que_cobra_mas'] = ok and 'Es la más pequeña y la que cobra más intereses.' in t4
     R['errores_es'] = errs; await ctx.close()
     ctx, pg, errs = await abrir(nueva, 'en')
     ok = await al_paso4_est(pg, W4_DOS_CLARA['L'], 'en', budget=W4_DOS_CLARA['bud'])
     t4 = await txt(pg, '.wiz'); R['en_dos_clara'] = t4
-    R['ok_control_en_dos_con_tasa_clara_sigue_diciendo_the_one_that_charges_most'] = ok and 'It is the smallest and also the one that charges the most interest.' in t4
+    R['ok_control_en_dos_con_tasa_clara_sigue_diciendo_the_one_that_charges_most'] = ok and 'It is the smallest and the one that charges the most interest.' in t4
     for k, E in (('dos', W4_DOS), ('tres', W4_TRES)):
         ok = await al_paso4_est(pg, E['L'], 'en', budget=E['bud'])
         t4 = await txt(pg, '.wiz'); R[f'en_{k}'] = t4
         R[f'ok_en_{k}_it_is_the_smallest'] = ok and 'It is the smallest.' in t4
-        R[f'ok_en_{k}_sin_also_the_one'] = 'also the one that charges the most interest' not in t4
+        R[f'ok_en_{k}_sin_also_the_one'] = 'and the one that charges the most interest' not in t4
     R['errores_en'] = errs; await ctx.close()
     return R
 
@@ -905,7 +906,7 @@ async def p21(nueva, mo):
     await estado_en(pg, [deuda('c1', U('Zapatos'), 'cuotas', 100000, 25000, 25)], 'es', budget=25000)
     await ir(pg, 'today'); await pg.click('#view [data-action=pay]'); await esperar(pg, 500)
     await pg.fill('#pTotal', '150000'); await esperar(pg, 250)
-    R['pPrev'] = await txt(pg, '#pPrev'); R['ok_ya_pague_no_crea_u'] = await cuenta_u('#pPrev') == 0 and R['pPrev'] == U('Zapatos') + ' debe ₡100,000.'
+    R['pPrev'] = await txt(pg, '#pWarn'); R['ok_ya_pague_no_crea_u'] = await cuenta_u('#pWarn') == 0 and R['pPrev'] == U('Zapatos') + ' debe ₡100,000.'   # v7.65 · 6n.10 b: #pWarn
     await cerrar_hoja(pg)
     await ir(pg, 'today'); await pg.click('#extraCard [data-action]'); await esperar(pg, 500)
     await pg.fill('#xAmt', '150000'); await esperar(pg, 250)

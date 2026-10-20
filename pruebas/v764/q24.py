@@ -93,11 +93,14 @@ async def caso(nueva):
     sw = await pg.request.get(BASE + '/sw.js')
     swt = await sw.text()
     R['ok_control_sw_se_baja'] = sw.ok and 'homecoming-v7.' in swt
-    R['ok_cache_homecoming_v764'] = 'homecoming-v7.64' in swt
+    R['ok_cache_homecoming_v7651'] = "'homecoming-v7.65.1'" in swt   # v7.65.1: la batería de la v7.64 sigue corriendo con la versión nueva
     raiz = await pg.evaluate(js(RAIZ_JS))
     base = json.load(open(os.path.join(AQUI, 'raiz_v763.json'), encoding='utf-8'))['tokens']
     R['ok_control_raiz'] = len(raiz) > 20
-    cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != v}
+    # v7.65: el único token que cambió con aprobación de Wilmer (20 oct 03:04:04Z, «A: rojo vivo»; spec «Rojo de noche y peso (20 oct)»)
+    APROBADOS = {' :root --red': '#E32C1E'}
+    R['ok_control_aprobado_existe'] = all(p in base for p in APROBADOS)
+    cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != APROBADOS.get(p, v)}
     nuevos = {p: v for p, v in raiz.items() if p not in base}
     color = {p: v for p, v in nuevos.items() if v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')}
     R['info_raiz_cambiados'] = cambiados

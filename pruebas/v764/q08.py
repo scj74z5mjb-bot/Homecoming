@@ -8,7 +8,9 @@ Qué mide, a 320 × 568, arriba del todo (scrollY 0), de día y de noche, en esp
   - «Tu próximo pago» (eb_next), el monto grande de la tarjeta (el texto con «₡» de letra más grande), y «Ya pagué» (paid_btn) están enteros
     entre los 47 px de arriba y el borde de arriba de las pestañas, y en el centro de «Ya pagué» está el botón (nada lo tapa).
   - También a 375 × 667 (solo se anota).
-Control: está la tarjeta del nombre cuando se espera (ob_name_q a la vista con los ejemplos) y la simulación movió las pestañas (34 px más altas).
+Control: la simulación movió las pestañas (34 px más altas).
+v7.65 · spec 6n.15 (NOMBRE, Wilmer 14 oct): la tarjeta del nombre salió de Hoy. Con los datos de ejemplo ya no sale (se pide que ob_name_q no esté
+en Hoy) y, medido otra vez a 320 × 568 (6n.15 f), el pago y «Ya pagué» se ven enteros sin bajar también con los ejemplos.
 Con la v7.63: se anota lo que da; el caso falla solo si el botón queda abajo del borde (la tarjeta del nombre arriba lo empuja).
 
 Supuestos: el monto grande es el texto con el símbolo de la moneda de letra más grande dentro de la tarjeta del pago.
@@ -46,16 +48,10 @@ async def caso(nueva):
                     R[f'info_{k}'] = d
                     R[f'ok_control_{k}_areas_seguras_puestas'] = d['nav_alto'] is not None and d['nav_alto'] >= nav0 + 33
                     if var == 'ejemplos':
-                        R[f'ok_control_{k}_sale_la_tarjeta_del_nombre'] = await pg.evaluate(js("return busca(view(),arg,'igual').length>0"), await t(pg, 'ob_name_q'))
+                        R[f'ok_{k}_no_sale_la_tarjeta_del_nombre'] = not await pg.evaluate(js("return busca(view(),arg,'igual').length>0"), await t(pg, 'ob_name_q'))
                     todo = d['ok_eb'] and d['ok_monto'] and d['ok_boton'] and d['scrollY'] == 0
-                    if W == 320 and var != 'ejemplos':
+                    if W == 320:   # v7.65 · spec 6n.15 f: sin la tarjeta del nombre, también con los ejemplos
                         R[f'ok_{k}_pago_y_ya_pague_sin_bajar'] = todo
-                    elif W == 320:
-                        # 6m.1 c: con la tarjeta del nombre (datos de ejemplo) se baja (Wilmer, «Bajar un poco», 19 oct, 16:11:52Z).
-                        # Tope: «Ya pagué» termina a una pantalla útil o menos debajo del límite de las pestañas (con la v7.64 sobran unos 200 px)
-                        util = d['limite'] - 47
-                        R[f'info_{k}_con_la_tarjeta_del_nombre_cabe_sin_bajar'] = todo
-                        R[f'ok_{k}_con_la_tarjeta_del_nombre_ya_pague_a_una_pantalla'] = bool(d.get('boton')) and d['boton'][3] <= d['limite'] + util
                     else:
                         R[f'info_{k}_sin_bajar'] = todo
                     R[f'errores_{k}'] = errs; await ctx.close()

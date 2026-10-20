@@ -27,6 +27,7 @@ from _v763 import CAJITAS_JS, EST, a_pestana, esperar, solo_este  # noqa: E402
 FIRMA_JS = "()=>{" + CAJITAS_JS + """const V=document.getElementById('view');let rel=0;const letras=[];const px=v=>parseFloat(v)||0;
  for(const e of V.querySelectorAll('*')){if(!vis(e))continue;const c=getComputedStyle(e);
   rel+=px(c.paddingTop)+px(c.paddingBottom)+px(c.paddingLeft)+px(c.paddingRight)+px(c.marginTop)+px(c.marginBottom)+(c.display.includes('grid')||c.display.includes('flex')?px(c.rowGap)+px(c.columnGap):0);
+  if(e.closest('.mw-dot'))continue;
   if([...e.childNodes].some(t=>t.nodeType===3&&n(t.textContent)))letras.push(n(e.textContent).slice(0,16)+'|'+c.fontSize)}
  const cols=grupos(V).map(g=>{const k=[...g.children].filter(vis).map(x=>x.getBoundingClientRect());return k.length>1&&k.every(r=>Math.abs(r.left-k[0].left)<1.5)});
  return {relleno:Math.round(rel*10)/10,letras,columna:cols}}"""
@@ -47,6 +48,8 @@ def misma_densidad(f, ref):
     return abs(f['relleno'] - ref['relleno']) < 8 and f['columna'] == ref['columna']
 
 
+# v7.65.1 (6n.5 b): «faltan {amount} · {mes}» va en una línea o en dos según el ancho, y el «·» (.mw-dot) solo se ve en una. No es la densidad:
+# no se cuenta. Con la letra angosta, a 390 va en dos (sin «·») y a 320, con las cajitas en columna, en una.
 def letra_igual(f, ref):
     if len(f['letras']) != len(ref['letras']):
         return False, 'distinta cantidad de elementos con letra'

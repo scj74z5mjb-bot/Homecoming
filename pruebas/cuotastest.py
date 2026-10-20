@@ -85,7 +85,7 @@ async def main():
     b0=await pg.evaluate("S.debts.find(d=>d.id==='k5').balance")
     await pg.evaluate("shPay('k5',25000)"); await pg.wait_for_timeout(300)
     R['pay_sheet']=await pg.evaluate("[!!$('pInt'),!!$('pIns'),[...document.querySelectorAll('#sheet .hint')].map(h=>h.textContent)]")
-    assert R['pay_sheet'][0] is False and R['pay_sheet'][1] is False and not any('intereses' in h and 'no cobra' not in h for h in R['pay_sheet'][2]), R['pay_sheet']
+    assert R['pay_sheet'][0] is False and R['pay_sheet'][1] is False and not any('intereses' in h and 'no cobra' not in h and not h.startswith('Sin intereses') for h in R['pay_sheet'][2]), R['pay_sheet']   # v7.65 · spec 6n.9, anexo A n.º 28: pay_hint_cuo es «Sin intereses: todo lo que pagás baja la deuda.»
     await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     R['pay']=await pg.evaluate("[S.debts.find(d=>d.id==='k5').balance,S.payments[S.payments.length-1].interest,S.payments[S.payments.length-1].total,cuoLeft(S.debts.find(d=>d.id==='k5'))]")
     assert R['pay']==[b0-25000,0,25000,3], (b0,R['pay'])
@@ -170,7 +170,7 @@ async def main():
     ICS="(n=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);return (ev.find(x=>x.includes('SUMMARY:Pagar '+n))||'').split('\\r\\n').filter(l=>l.startsWith('DTSTART:')||l.startsWith('RRULE:')).join(' ');})"
     async def pagar(pg,did,amt,fecha=None):
       await pg.evaluate(f"shPay('{did}',{amt})"); await pg.wait_for_timeout(300)
-      if fecha: await pg.fill('#pDate',fecha)
+      if fecha: await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pDate',fecha)
       await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
       await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
     # (a) 10 de octubre: Tele, 2 cuotas de ₡15,000 el día 5, paga la de octubre el 5 → le queda la de noviembre: Hoy no avisa; Deudas «falta 1»; el .ics avisa el 5 de noviembre
@@ -414,7 +414,7 @@ async def main():
       vis=await pg.evaluate("['wBalWrap','wAprWrap','wLeftWrap','wInsWrap','wCuoNote','wUnk'].map(k=>getComputedStyle($(k)).display!=='none'&&$(k).offsetParent!==null)")
       R[f'wiz_vis_{W}']=vis; assert vis==[False,False,True,False,True,False], vis
       R[f'wiz_labels_{W}']=await pg.evaluate("[$('wMinL').textContent,$('wDueL').textContent,$('wTypeH').textContent,$('wCuoNote').textContent]")
-      assert R[f'wiz_labels_{W}'][0]=='¿Cuánto pagás al mes?' and R[f'wiz_labels_{W}'][1]=='¿Qué día te la cobran?' and R[f'wiz_labels_{W}'][2]=='Pagás lo mismo cada mes hasta que se acaba. Si cobra intereses, es Préstamo.' and R[f'wiz_labels_{W}'][3]=='Anotala acá solo si no viene en el pago de tu tarjeta.'   # spec 6l T2 (antes: «Credix» en la ayuda y «Si esta cuota ya viene dentro del pago mínimo…»)
+      assert R[f'wiz_labels_{W}'][0]=='¿Cuánto pagás al mes?' and R[f'wiz_labels_{W}'][1]=='¿Qué día te la cobran?' and R[f'wiz_labels_{W}'][2]=='Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo.' and R[f'wiz_labels_{W}'][3]=='Anotala solo si no viene en el pago de tu tarjeta.'   # v7.65 · spec 6n.9, anexo A n.º 51 y 55 · spec 6l T2 (antes: «Credix» en la ayuda y «Si esta cuota ya viene dentro del pago mínimo…»)
       await pg.fill('#wName','Celular'); await pg.fill('#wMin','40,000'); await pg.fill('#wLeft','10'); await pg.fill('#wDue','5'); await pg.wait_for_timeout(100)
       R[f'wiz_calc_{W}']=await pg.evaluate("$('wCuoR').textContent")
       assert R[f'wiz_calc_{W}']=='Te faltan ₡400,000. Termina en julio de 2027.', R[f'wiz_calc_{W}']   # 1 de octubre: la del 5 cae este mes; 10 cuotas → julio
@@ -504,7 +504,7 @@ async def main():
     await pg.evaluate("tab='debts';render();shDebt('')"); await pg.wait_for_timeout(300); await pg.click('#dType [data-v=cuotas]')
     R['sheet_vis']=await pg.evaluate("['dBalRow','dLeftWrap','dInsWrap','dCuoH','dCuoT','dCuoR'].map(k=>getComputedStyle($(k)).display!=='none')")
     assert R['sheet_vis']==[False,True,False,True,True,False], R['sheet_vis']   # M5: la ayuda del tipo también en la hoja; la línea calculada sale cuando hay cuota y cuotas
-    R['sheet_type_h']=await pg.evaluate("$('dCuoT').textContent"); assert R['sheet_type_h']=="You pay the same each month until it ends. If it charges interest, it's a Loan.", R['sheet_type_h']   # spec 6l T2 (antes «record it as a Loan»)
+    R['sheet_type_h']=await pg.evaluate("$('dCuoT').textContent"); assert R['sheet_type_h']=="You pay the same each month until it ends. With interest, it's a Loan.", R['sheet_type_h']   # spec 6l T2 (antes «record it as a Loan»)
     R['sheet_labels']=await pg.evaluate("[$('dMinL').textContent,document.querySelector('label[for=dDue]').textContent,document.querySelector('#dType [data-v=cuotas]').textContent]")
     assert R['sheet_labels']==['How much do you pay a month?','What day are you charged?','Installment purchase'], R['sheet_labels']
     await pg.fill('#dName','Sofa'); await pg.fill('#dMin','30000'); await pg.fill('#dLeft','12'); await pg.fill('#dDue','9'); await pg.wait_for_timeout(100)

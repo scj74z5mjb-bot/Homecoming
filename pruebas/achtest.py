@@ -175,9 +175,10 @@ async def main():
     R['hoja_vuelve_ok']=all(h['mas']=='Más' and h['ajustes_tras_mas']==h['ajustes_abajo'] and h['cajita'] and h['album_tras_cajita']==h['album_abajo'] and h['historial'] and h['pagos_abajo']>100 and h['pagos_tras_historial']==h['pagos_abajo'] for h in HA.values())
     # v7.52 · el tarrito y la cajita del mismo logro dicen el mismo número: «137 h», «Faltan 36 h» y «137 de 173 h» (antes el tarrito decía «97 de 133 horas»)
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(2300)
-    j=await pg.evaluate("(()=>{const J=jarState(),c=[...document.querySelectorAll('#stkCard figure')].find(f=>f.querySelector('[data-id=h'+J.next+']'));return {big:document.querySelector('#jarHero .big').textContent.trim(),txt:document.querySelector('#jarHero p.body').textContent,next:J.next,caja:c?c.querySelector('figcaption span').textContent:null}})()")
+    j=await pg.evaluate("(()=>{const J=jarState(),c=[...document.querySelectorAll('#stkCard figure')].find(f=>f.querySelector('[data-id=h'+J.next+']'));return {big:document.querySelector('#jarHero .big').textContent.trim(),txt:document.querySelector('#jarHero p.body').textContent,next:J.next,caja:c?((c.querySelector('figcaption span')||{}).textContent||null):'sin figura'}})()")
     R['jar_cuadra']=j
-    R['jar_cuadra_ok']=j['big']=='137 h' and j['next']==173 and 'Faltan 36 h.' in j['txt'] and (j['caja'] or '').replace('\u00a0',' ')=='137 de 173 h'
+    # v7.65.1 · spec 6n.6 a y e: el tarrito dice «Faltan 36 h para {name}.» y el sticker que es su meta ya no lleva línea en la tira (el «137 de 173 h» queda en el álbum, 6n.6 f)
+    R['jar_cuadra_ok']=j['big']=='137 h' and j['next']==173 and 'Faltan 36 h para ' in j['txt'].replace('\u00a0',' ') and j['caja'] is None
     # una hora: «Falta 1 h», no «Faltan 1 h»; en inglés «1 h to go»
     await pg.evaluate("S.debts=[{id:'d1',name:'Tarjeta',type:'card',balance:900000,apr:30,min:20000,due:15,ins:0}];S.salary=173000;S.hours=173;S.payments=[{id:'q1',debt:'d1',date:'2026-09-10',total:172000,interest:0,ins:0}];save();render()"); await pg.wait_for_timeout(2300)
     uno=await pg.evaluate("document.querySelector('#jarHero p.body').textContent")
@@ -185,8 +186,8 @@ async def main():
     uno_en=await pg.evaluate("document.querySelector('#jarHero p.body').textContent"); await pg.evaluate("S.lang='es';render()")
     # «137 of 173 h»: la «h» no queda sola en otra línea en la fila de tres (a 320 en inglés partía «137 of 173 / h»)
     R['prog_h_nbsp_ok']=await pg.evaluate("I18N.es.ach_prog_h.endsWith('}\u00a0h')&&I18N.en.ach_prog_h.endsWith('}\u00a0h')")
-    R['jar_one_hour']=[uno,uno_en]; R['jar_one_hour_ok']='Falta 1 h.' in uno and '1 h to go.' in uno_en
-    # ronda 1 del adversario (menor 3) · el tarrito («Tu tarrito hacia {name}», ms_N) y su sticker (ach_hN) nombran igual el mismo logro, en español y en inglés
+    R['jar_one_hour']=[uno,uno_en]; R['jar_one_hour_ok']='Falta 1 h para ' in uno.replace('\u00a0',' ') and '1 h to go for ' in uno_en.replace('\u00a0',' ')   # v7.65.1 · 6n.6 a: jar_left_one
+    # ronda 1 del adversario (menor 3) · el tarrito («Tu tarrito hacia {name}», ms_N; desde la v7.65.1 «Faltan {n} h para {name}.») y su sticker (ach_hN) nombran igual el mismo logro, en español y en inglés
     # (antes en inglés: «A work week» contra «A week of work», «A full workday» contra «A full day»); lista los que no calzan
     R['jar_name_is_sticker_name']=await pg.evaluate("['es','en'].flatMap(l=>ACH.filter(a=>/^h\\d+$/.test(a.id)).filter(a=>I18N[l]['ms_'+a.id.slice(1)]!==I18N[l]['ach_'+a.id]).map(a=>l+':'+a.id))")
     R['jar_name_is_sticker_name_ok']=R['jar_name_is_sticker_name']==[]

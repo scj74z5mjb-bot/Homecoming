@@ -351,8 +351,9 @@ async def t1f(nueva):
 
 
 # ===================== T2 · compra a cuotas =====================
-T2 = {'es': ('Pagás lo mismo cada mes hasta que se acaba. Si cobra intereses, es Préstamo.', 'Anotala acá solo si no viene en el pago de tu tarjeta.'),
-      'en': ("You pay the same each month until it ends. If it charges interest, it's a Loan.", "Record it here only if it's not part of your card payment.")}
+# v7.65 · spec 6n.9, anexo A n.º 51 y 55 (LENGUAJE 19): los textos reducidos de la maqueta
+T2 = {'es': ('Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo.', 'Anotala solo si no viene en el pago de tu tarjeta.'),
+      'en': ("You pay the same each month until it ends. With interest, it's a Loan.", "Add it only if it's not in your card payment.")}
 
 
 async def lee_cuotas(pg, ids):
@@ -370,7 +371,7 @@ async def t2_wiz(nueva, lang):
     await pg.click('#wType [data-v=cuotas]'); await esperar(pg, 300)
     L = await lee_cuotas(pg, ['wTypeH', 'wCuoNote']); R['info'] = L
     ayuda, nota = T2[lang]
-    R['ok_ayuda_14_palabras'] = bool(L['wTypeH']) and L['wTypeH']['txt'] == ayuda and (lang != 'es' or palabras(ayuda) == 14)
+    R['ok_ayuda_14_palabras'] = bool(L['wTypeH']) and L['wTypeH']['txt'] == ayuda and (lang != 'es' or palabras(ayuda) == 13)   # v7.65 · spec 6n.9, anexo A n.º 55: la reducida tiene 13 (antes 14)
     R['ok_sin_marcas'] = bool(L['wTypeH']) and not re.search(r'tasa cero|minicuotas|Credix|zero-interest|mini-installments', L['wTypeH']['txt'], re.I)
     R['ok_nota_texto'] = bool(L['wCuoNote']) and L['wCuoNote']['txt'] == nota
     R['ok_nota_negrita_entera'] = bool(L['wCuoNote']) and L['wCuoNote']['bold'] and L['wCuoNote']['boldTodo']

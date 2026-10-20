@@ -15,7 +15,7 @@
 #   r05  la fila del ahorro: «{monto}» arriba y «al mes» abajo, en 10 combinaciones (ES/EN, 390/320, ₡500 a ₡1,234,567, $50), sin más renglones que en 475c08b
 #        (uno más en inglés a 320 con $50 o ₡500)
 #   r06  tocar la fila del ahorro (abajo de la pantalla) baja a la tarjeta del ahorro: la página se mueve, sin hoja, en Tu plata
-#   r07  «Tus deudas · Al mes, en total»: el pago al mes (= Deudas › Tu plan); abre «Pagos de este mes» encima de Tu plata (también con una deuda); cerrar y atrás
+#   r07  «Tus deudas · Por pagar» (desde la v7.65.1, 6n.4 a; antes «Al mes, en total»): el pago al mes (= Deudas › Tu plan); abre «Pagos de este mes» encima de Tu plata (también con una deuda); cerrar y atrás
 #   r08  R6 a: sin deudas con saldo y sin pagos desde el último día de pago: sin fila de deudas; lo que te queda = 561,292 en todas partes
 #   r09  R6 a: el último pago (₡50,000 hoy) es menor que el plan: fila ₡50,000 sin ✓, total 511,292, recibo −₡50,000; abre «Historial de pagos»
 #   r10  R6 a: lo pagado desde el día de pago llega al plan: «Pagadas este mes ✓» con ₡520,000; y con ₡600,000 (más que el plan): ✓ y «No alcanza por ₡38,708»
@@ -29,7 +29,7 @@
 #        a 390 × 844 las 5 filas y el total dentro del marco (390, 360, 320 × 568; ES y EN)
 #   r18  inglés: «Your month» una vez; «What comes in each month» en la fila, el recibo de Hoy y la hoja del ingreso; sin «Take-home pay» ni «When you get paid»
 #   r19  320 px (día y noche, ES y EN): nada se sale de la lista ni de la pantalla, ninguna palabra partida, «emergencia» entera
-#   r20  R6 a solo «sin deudas con saldo»: con una deuda en ₡0 y dos con saldo, «Tus deudas · Al mes, en total» ₡520,000 y 41,292 en todas partes
+#   r20  R6 a solo «sin deudas con saldo»: con una deuda en ₡0 y dos con saldo, «Tus deudas · Pagadas 1 de 3» (v7.65.1, 6n.4 a) ₡520,000 y 41,292 en todas partes
 #   r21  R6 a: «Pagadas este mes ✓» solo si lo pagado llega al pago al mes: ₡470,000 (más que los mínimos, menos que el plan) va sin ✓; 91,292
 # Controles (lo que NO cambia con 6l R; pasan con 475c08b y tienen que seguir pasando):
 #   rc1 lista (lo básico, gastos del año, número de arriba) y el recibo de Hoy con los mismos nombres  rc2 ahorro («Agregué» y «Apartado ✓»)
@@ -271,8 +271,9 @@ const foto=()=>{const s=document.getElementById('sheet'),t=document.getElementBy
 return {N,nodos,dinero,lista,titulo,filas,total,tarjeta,tarjetaArriba,numArriba,arriba,hoy,hoja,abierta,recibo,pestana,botones,renglones,renglonesEtiqueta,renglonesFila,partidas,montoAlMes,signos,rayas,marco,marcar,caja,vis,foto};})();
 """
 
-ROWS_ES = ['Te llega al mes', 'Lo básico', 'Tus deudas', 'Apartá tu ahorro de emergencia', 'Gastos del año']
-FONDO_RE = r'^(Apartá tu ahorro de emergencia|Set aside your emergency savings)$'
+# v7.65 · spec 6n.4 d (L32 2c): la fila del ahorro se llama «Ahorro de emergencia» / «Emergency savings» (antes «Apartá tu ahorro de emergencia»)
+ROWS_ES = ['Te llega al mes', 'Lo básico', 'Tus deudas', 'Ahorro de emergencia', 'Gastos del año']
+FONDO_RE = r'^(Ahorro de emergencia|Emergency savings)$'
 DEUDAS_RE = r'^(Tus deudas|Your debts)$'
 INGRESO_RE = r'^(Te llega al mes|What comes in each month)$'
 # las filas del recibo de Hoy (6l R: «No entra: nombres nuevos en el recibo»; en inglés solo cambia la primera)
@@ -592,7 +593,7 @@ async def r06(nueva):
 
 # ---------- R5: «Tus deudas» ----------
 async def r07(nueva):
-    """(R5) «Tus deudas · Al mes, en total» con el pago al mes (₡520,000, el mismo de Deudas › Tu plan); tocarla abre «Pagos de este mes» encima de
+    """(R5) «Tus deudas · Por pagar» (spec 6n.4 a, v7.65.1: sin pagos de este mes, ninguna fila pagada; hasta la v7.65, «Al mes, en total») con el pago al mes (₡520,000, el mismo de Deudas › Tu plan); tocarla abre «Pagos de este mes» encima de
        Tu plata, sin ir a Hoy. Cerrar la hoja y el atrás del navegador te dejan en Tu plata. Con una sola deuda, igual."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'debts')
@@ -600,7 +601,7 @@ async def r07(nueva):
       return b?__rt.dinero(b.textContent):null})()""")
     await ir(pg, 'savings')
     R['fila'] = await fila(pg, DEUDAS_RE)
-    R['ok_al_mes_en_total'] = bool(R['fila']) and 'Al mes, en total' in R['fila']['texto']
+    R['ok_por_pagar'] = bool(R['fila']) and 'Por pagar' in R['fila']['texto'] and 'Al mes, en total' not in R['fila']['texto']
     R['ok_monto_del_pago_al_mes'] = bool(R['fila']) and R['fila']['monto'] == partes(e)['deudas'] == 520000 and R['tu_plan'] == 520000
     abrio = await tocar(pg, fila_js(DEUDAS_RE), 'de')
     hj = await pg.evaluate("__rt.hoja()"); R['hoja'] = hj['h3']; R['pestana'] = await pg.evaluate("__rt.pestana()")
@@ -1011,13 +1012,13 @@ async def r19(nueva):
 # ---------- R6 a: deudas mezcladas y lo pagado entre los mínimos y el plan ----------
 async def r20(nueva):
     """(R6 a, «Sin deudas con saldo») La Tarjeta ya en ₡0 (con un pago de ₡50,000 el 1 de octubre) y las otras dos con saldo: hay deudas con saldo, así que
-       la parte de deudas sigue siendo el pago al mes. «Tus deudas · Al mes, en total» con ₡520,000 y lo que te queda ₡41,292 en todas partes."""
+       la parte de deudas sigue siendo el pago al mes. «Tus deudas · Pagadas 1 de 3» (spec 6n.4 a y b, v7.65.1: la Tarjeta en ₡0 con su pago es una fila pagada; hasta la v7.65, «Al mes, en total») con ₡520,000 y lo que te queda ₡41,292 en todas partes."""
     e = BASE(); e['debts'][0]['balance'] = 0
     e['payments'].append({'id': 'z1', 'debt': 'd1', 'date': '2026-10-01', 'total': 50000, 'interest': 0, 'ins': 0})
     ctx, pg, errs = await nueva(estado=e); R = {}
     t = await leer_todo(pg); R['fila'] = await fila(pg, DEUDAS_RE)
     ok, malos = cuadra(t, partes(e)['total']); R['no_cuadra'] = malos
-    R['ok_fila_al_mes_en_total_520000'] = bool(R['fila']) and R['fila']['monto'] == 520000 and 'Al mes, en total' in R['fila']['texto']
+    R['ok_fila_pagadas_1_de_3_520000'] = bool(R['fila']) and R['fila']['monto'] == 520000 and 'Pagadas 1 de 3' in R['fila']['texto']
     R['ok_41292_en_todas_partes'] = ok and partes(e)['total'] == 41292
     R['errores'] = errs; await ctx.close(); return R
 

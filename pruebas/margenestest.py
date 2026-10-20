@@ -14,18 +14,19 @@ MED=r"""()=>{const sh=document.getElementById('sheet'),open=sheetOpen(),root=ope
  const d={pad:[Math.round(L-rr.left),Math.round(rr.right-R)],fuera:[],anchos:[],dos:[],alturas:{}};
  if(!open)return d;
  /* elementos de ancho completo: campos, botones anchos, segmentados, filas de cuentas, bloques .two */
- const full=[...root.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.btn.wide,.seg,.brk,.two,.chips.order')].filter(vis);
+ const big=e=>!!e.closest('.yp-amt'); /* v7.65 · 6n.10 (yp-3, maqueta Q, LENGUAJE 24): el monto grande de «Ya pagué» va centrado con su «₡» y mide 68 px; no es un campo de borde a borde */
+ const full=[...root.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.btn.wide,.seg,.brk,.two,.chips.order')].filter(vis).filter(e=>!big(e));
  for(const e0 of full){const e=(e0.classList.contains('brk')&&e0.closest('.wz-card'))||e0; /* v7.60.2 · el recibo del paso 5 va dentro de su cajita (.wz-card, 15 px de borde y relleno por lado): de borde a borde tiene que ir la cajita */
    if(e.closest('.two')&&e.tagName!=='DIV'||e.closest('.two')&&!e.classList.contains('two'))continue;const r=e.getBoundingClientRect();const dl=r.left-L,dr=R-r.right;
    if(Math.abs(dl)>1.5||Math.abs(dr)>1.5)d.anchos.push([(e.id||e.className||e.tagName).toString().slice(0,30),Math.round(dl),Math.round(dr)]);}
  for(const t of [...root.querySelectorAll('.two')].filter(vis)){const ins=[...t.querySelectorAll('input,select')].filter(vis);if(ins.length<2)continue;const r=ins.map(i=>i.getBoundingClientRect());
    const db=Math.max(...r.map(x=>x.bottom))-Math.min(...r.map(x=>x.bottom)),dw=Math.max(...r.map(x=>x.width))-Math.min(...r.map(x=>x.width)),dh=Math.max(...r.map(x=>x.height))-Math.min(...r.map(x=>x.height));
    if(db>1.5||dw>1.5||dh>1.5)d.dos.push([ins.map(i=>i.id).join('+'),Math.round(db),Math.round(dw),Math.round(dh)]);}
- for(const i of [...root.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),select')].filter(vis)){const h=Math.round(i.getBoundingClientRect().height);d.alturas[h]=(d.alturas[h]||0)+1;}
+ for(const i of [...root.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),select')].filter(vis).filter(e=>!big(e))){const h=Math.round(i.getBoundingClientRect().height);d.alturas[h]=(d.alturas[h]||0)+1;}
  for(const e of root.querySelectorAll('*')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.right>W+0.5||r.left<-0.5)d.fuera.push((e.id||e.className||e.tagName).toString().slice(0,30));}
  if(root.scrollWidth>root.clientWidth+1)d.fuera.push('scroll-horizontal');
  return d;}"""
-SHEETS=["shSettings();shSetField('sal')","shSettings();shSetField('lang')","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')","shFund('use')","shYearly(S.yearly[0].id)","shYearly('')","shYearlyView(S.yearly[0].id)","shHist('d1')","shTotal()","shSyncJoin()","shSetField('name')","shSetField('sal')","shSetField('pay')","shSetField('lang')","shSetField('theme')"]  # 16a (6l Q): las hojas chicas de Ajustes  # spec 6l T6: sin shUntil (el recibo se quitó)
+SHEETS=["shSettings();shSetField('sal')","shSettings();shSetField('lang')","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1');document.querySelectorAll('#sheet details').forEach(x=>x.open=true)","shExtra()","shEss()","shBudget()","shFund('add')","shFund('use')","shYearly(S.yearly[0].id)","shYearly('')","shYearlyView(S.yearly[0].id)","shHist('d1')","shTotal()","shSyncJoin()","shSetField('name')","shSetField('sal')","shSetField('pay')","shSetField('lang')","shSetField('theme')"]  # 16a (6l Q): las hojas chicas de Ajustes  # spec 6l T6: sin shUntil (el recibo se quitó)
 async def main():
   R={}
   async with async_playwright() as p:

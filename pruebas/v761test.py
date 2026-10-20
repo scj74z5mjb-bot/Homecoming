@@ -48,21 +48,21 @@ async def p08(nueva):
         # empate de tasas, la avalancha ahorra
         ok, t4 = await paso4_avalancha(pg, W5, 200000, lang); R[f'p08_{lang}_empate_ahorra'] = t4
         R[f'ok_p08_{lang}_empate_ahorra_llego'] = ok
-        R[f'ok_p08_{lang}_empate_ahorra_solo_el_ahorro'] = f['ahorro'] in t4 and f['porque'] not in t4 and '36' not in t4
+        R[f'ok_p08_{lang}_empate_ahorra_solo_el_ahorro'] = f['ahorro'] in t4 and f['porque'] not in t4.lower() and '36' not in t4
         # empate de tasas, casi igual
         ok, t4 = await paso4_avalancha(pg, W5, 165000, lang); R[f'p08_{lang}_empate_casi'] = t4
-        R[f'ok_p08_{lang}_empate_casi_igual'] = ok and f['casi'] in t4 and f['porque'] not in t4 and '36' not in t4
+        R[f'ok_p08_{lang}_empate_casi_igual'] = ok and f['casi'] in t4 and f['porque'] not in t4.lower() and '36' not in t4
         # tasa supuesta («No la sé») en la de arriba
         ok, t4 = await paso4_avalancha(pg, SUPUESTA, 200000, lang); R[f'p08_{lang}_supuesta'] = t4
-        R[f'ok_p08_{lang}_supuesta_sin_el_porque'] = ok and f['porque'] not in t4 and ('Te ahorra ₡' in t4 or 'It saves you ₡' in t4 or f['casi'] in t4)
+        R[f'ok_p08_{lang}_supuesta_sin_el_porque'] = ok and f['porque'] not in t4.lower() and ('Te ahorra ₡' in t4 or 'It saves you ₡' in t4 or f['casi'] in t4)
         # control: la tasa de arriba clara sigue con su porqué
         ok, t4 = await paso4_avalancha(pg, CLARA, 200000, lang); R[f'p08_{lang}_clara'] = t4
-        R[f'ok_control_p08_{lang}_clara_sigue_con_el_porque'] = ok and f['porque'] in t4 and '40' in t4
+        R[f'ok_control_p08_{lang}_clara_sigue_con_el_porque'] = ok and f['porque'] in t4.lower() and '40' in t4
         # «aun así, empezar por la más pequeña costaría menos»: no sale con el motor normal; se llama a wizWhy con un ahorro negativo (y con «de las que anotaste»)
         for onb in (False, True):
             s = await pg.evaluate("""([onb])=>{const W=wizAll(),me=W[1],A=simulate(W,wiz.budget,'avalanche');return wizWhy('avalanche',me,A,-5000,-1,false,null,null,false,false,false,true,false,onb)}""", [onb])
             s = limpio(s); R[f'p08_{lang}_costs_onb{int(onb)}'] = s
-            R[f'ok_p08_{lang}_costs_onb{int(onb)}'] = s == f['costs'] and f['porque'] not in s
+            R[f'ok_p08_{lang}_costs_onb{int(onb)}'] = s == f['costs'] and f['porque'] not in s.lower()
         R[f'errores_p08_{lang}'] = errs; await ctx.close()
     return R
 
@@ -84,7 +84,7 @@ async def p16(nueva):
     ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True, locale='es-CR')
     for nom, bud in (('aval', 200000), ('tiny', 4000000)):
         ok, t4 = await paso4_avalancha(pg, CLARA, bud, 'es'); R[f'p16_es_pantalla_{nom}'] = t4
-        R[f'ok_p16_es_pantalla_{nom}_llego_y_dice_la_tasa'] = ok and 'Es la que cobra más intereses (40% al año).' in t4
+        R[f'ok_p16_es_pantalla_{nom}_llego_y_dice_la_tasa'] = ok and 'Cobra más intereses (40% al año).' in t4
         R[f'ok_p16_es_pantalla_{nom}_sin_espacio_antes_de_pct'] = not re.search(ESP_ANTES_PCT, await pg.evaluate("()=>document.querySelector('.wiz').innerText"))
     d = await pg.evaluate("""([seis,re_])=>{const r=new RegExp(re_),o={};for(const k of seis){const v=I18N.es[k];o[k]=[v,r.test(v)]}
       const otros=Object.keys(I18N.es).filter(k=>typeof I18N.es[k]==='string'&&r.test(I18N.es[k])&&!seis.includes(k)).sort();
@@ -92,7 +92,8 @@ async def p16(nueva):
     for k in SEIS:
         R[f'ok_p16_es_{k}_sin_espacio'] = d['o'][k][1] is False and '{apr}% al año' in d['o'][k][0]
     R['p16_otros_con_espacio'] = d['otros']
-    R['ok_p16_los_otros_13_no_se_tocan'] = len(d['otros']) == 13 and d['otros'] == TRECE
+    # v7.65 · spec 6n.2 (P31; N58-5 «b»; O10 A): las 13 que en la v7.61 se dejaban con espacio ahora también van pegadas: no queda ninguna
+    R['ok_p16_los_otros_13_ya_sin_espacio'] = d['otros'] == []
     R['ok_control_p16_en_sigue_igual'] = all('{apr}% a year' in v for v in d['en'])
     # lo que dice wizWhy con la tasa de arriba clara, sin y con «de las que anotaste», en las tres frases
     for onb in (False, True):
@@ -111,7 +112,7 @@ async def p16(nueva):
 # ---------------------------------------------------------------- p13 · «twice a month» en inglés
 H3_EN = 'Paid twice a month: add both. If it changes, use a slow month.'
 SAL_EN = 'If you are paid twice a month, add both. If what comes in changes, use a slow month. If you run a business, use what you take home.'
-H3_ES = 'Si te pagan por quincena, sumá las dos. Si cambia, poné lo de un mes flojo.'
+H3_ES = 'Quincena: sumá las dos. Si cambia, poné un mes flojo.'   # v7.65 · spec 6n.9, anexo A n.º 23
 SAL_ES = 'Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa.'
 
 

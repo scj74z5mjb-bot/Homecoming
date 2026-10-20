@@ -80,7 +80,7 @@ async def main():
 
     # 3) pregunta 3: salario, pensión, alquileres o negocio; sin «salario neto»; quincena y mes flojo debajo del campo; avisos cortos
     if not SOLO or SOLO=='q3':
-      for lang,want,bad,warn in (('es','salario, pensión, alquileres o lo que sacás de tu negocio','salario neto|cargas sociales','Pagás más de lo que te llega.'),('en','salary, pension, rent you collect, or what you take from your business','take-home|deductions','You pay more than what reaches you.')):
+      for lang,want,bad,warn in (('es','Salario, pensión, alquileres o tu negocio.','salario neto|cargas sociales','Pagás más de lo que te llega.'),('en','Salary, pension, rent or your business.','take-home|deductions','You pay more than what reaches you.')):
         ctx,pg,errs=await nueva(320,568)
         await pg.evaluate(f"S.lang='{lang}';onbData.debt=3500000;onbData.pay=180000;onbStep=4;render()"); await pg.wait_for_timeout(300)
         R[f'q3_{lang}']=await pg.evaluate("([w,bad])=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes(w)&&!new RegExp(bad,'i').test(v)&&!!n&&n.getBoundingClientRect().top>=i.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(n).fontSize)>=14}",[want,bad])
