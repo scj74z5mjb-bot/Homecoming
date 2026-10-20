@@ -2802,6 +2802,7 @@ Se construye **U6** (6l U, «Horas: la última pregunta de la bienvenida, para t
 - **66-Q5.** Con «Cambiar» abierto y el aguinaldo de otro año, el campo del aguinaldo sale vacío (C32): guardar sin tocarlo no cambia `S.aguinaldo` ni `S.aguiYear`.
 - **66-Q6.** «Cambiar» de 44 px de alto, como el del gasto del año. Las cajitas de la hoja: las de la hoja de siempre (celestes, 6m.2), sin «›» (no abren nada).
 - **66-Q8.** `ob_reveal_hint_h` dice «una tasa de 20% al año», sin el espacio que tiene la tabla de U6 (6 oct): 6n.2 (v7.65, «36%» sin espacio en todas las frases) es posterior y la prueba `t65-p31` lo mira.
+- **66-Q9.** La excepción de C33 vale cuando `extraTarget() || targetDebt()` no da ninguna deuda, que es el caso del borrador (una deuda de ₡0,40 **con su pago del mes** anotado). Sin ese pago, la misma deuda sí es la de «Anotar un pago extra» y la sugerencia lleva la fila «A {name}» con ₡0 (C15: `min(round(0,40), …)` da 0). Se deja así, como dice C33; esconder una fila en ₡0 sería un texto que cambia y queda para Wilmer (punto abierto).
 - **66-Q7.** El aviso de horas de Ajustes no lleva texto nuevo: el campo se sacude (6l N) y la hoja no se cierra; con «Atrás» y un número cambiado pregunta «¿Salir sin guardar?» como los demás.
 
 ### 6o.7 · Textos de la v7.66

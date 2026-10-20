@@ -5,7 +5,8 @@ Qué mide (a 390, español, el 5 nov 2026, la hoja abierta desde «Tu mes»):
     con A = round(aguinaldo)); las filas suman exacto money(A); ningún monto negativo;
   - C33: «A {name}» nombra la deuda que la hoja «Anotar un pago extra» trae elegida; con bola de nieve, ₡60,000 al mes, Visa ₡30,000 (mínimo
     ₡5,000) y Banco ₡500,000 (mínimo ₡20,000), es Banco (el plan ya termina Visa este mes);
-  - sin deudas con saldo, o con una sola deuda de ₡0,40 (8e.7, excepción de C33): sin fila «A …»;
+  - sin deudas con saldo, o con una sola deuda de ₡0,40 y su pago del mes (8e.7, excepción de C33): sin fila «A …»; la misma deuda sin su pago del mes
+    sí es la de «Anotar un pago extra» y lleva su fila (₡0);
   - casos: ₡100,000 con la meta en ₡10,000.50 (hoy suma 100,001); ₡2,270,446.61 con la meta en ₡2,805,031.50 (₡1,135,224 y ₡794,656; con la
     mitad del escrito daría ₡1,135,223 y ₡794,657); ₡1,22 con ₡0,50 de ahorro por llenar y la meta en ₡0,50; sin lo básico; ahorro lleno; sin deudas.
 Con la v7.65 falla: no hay filas (una frase).
@@ -34,7 +35,11 @@ CASOS = [
     ('ahorro_lleno', est(650000, 100000, 300000, [deuda('m', 'Tarjeta', 'card', 300000, 15000, 15)], 60000), 300000, 'Tarjeta'),
     ('sin_deudas', est(650000, 200000, 0, [deuda('m', 'Tarjeta', 'card', 0, 15000, 15)], 60000), None, None),
     ('c33_banco', est(400000, 100000, 0, [deuda('v', 'Visa', 'card', 30000, 5000, 15), deuda('b', 'Banco', 'loan', 500000, 20000, 20, apr=20)], 60000), 500000, 'Banco'),
-    ('centimos', est(650000, 200000, 0, [deuda('c', 'Centavitos', 'card', 0.4, 0.4, 15)], 0.4), None, None),
+    # excepción de C33 (borrador, «una deuda de ₡0,40 y su pago del mes»): con el pago del mes anotado, extraTarget() || targetDebt() no da ninguna
+    ('centimos', est(650000, 200000, 0, [deuda('c', 'Centavitos', 'card', 0.4, 0.4, 15)], 0.4, pays=[pago('pc', 'c', '2026-11-03', 15000, 0)]), None, None),
+    # control de la excepción: la misma deuda sin su pago del mes sí es la de «Anotar un pago extra», y la fila dice «A Centavitos ₡0» (6o.2 c dice «no da ninguna»;
+    # aquí da una). Antes este caso estaba como «centimos» sin el pago y esperaba sin fila: no era el caso del borrador
+    ('centimos_sin_pago', est(650000, 200000, 0, [deuda('c', 'Centavitos', 'card', 0.4, 0.4, 15)], 0.4), 0.4, 'Centavitos'),
 ]
 
 
