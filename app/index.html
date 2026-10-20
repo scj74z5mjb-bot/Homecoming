@@ -3110,7 +3110,7 @@ function shWhatIf(k='extra'){const tg=targetDebt(),nx0=moreNobody();if(nx0&&k===
   <div class="chips" style="margin-top:12px">${(nx0?['raise','surprise','job']:['extra','raise','surprise','job']).map(x=>`<button class="chip ${x===k?'on':''}" aria-pressed="${x===k}" data-action="whatif" data-k="${x}">${t('wi_'+x)}</button>`).join('')}</div>
   ${k==='extra'?field('wAmt',t('wi_extra_amt'),300000,'data-amt'):k==='raise'?field('wAmt',t('wi_raise_pct'),10):k==='surprise'?field('wAmt',t('wi_surprise_amt'),450000,'data-amt'):''}
   <div class="result" id="wRes"></div>`);
-  const run=()=>{const P=plan();let out='';const v=k==='job'?0:num('wAmt');
+  const run=()=>{const P=plan();let out='',caj=0;const C=a=>{caj+=a.length;return wiCaj(a);};const v=k==='job'?0:num('wAmt'); /* v7.65.1 · caj: cuántas cajitas lleva el resultado, contadas al ponerlas (C), para decidir la caja de color (65-Q18) */
     /* v7.25 · sin «Infinity»/«NaN»: con pago bajo los mínimos o sin plan posible se dice; sin gastos básicos se piden */
     if(k!=='job'&&P.short)out=t('wi_short',{gap:money(mins()-S.budget)});
     else if(k==='extra'){if(!P.ok)out=t('wi_no_plan');else{
@@ -3132,16 +3132,16 @@ function shWhatIf(k='extra'){const tg=targetDebt(),nx0=moreNobody();if(nx0&&k===
         /* v7.65 · spec 6n.11 (65-P2 A y 65-P3 A, Wilmer 20 oct; tabla T5): la línea de arriba, las cajitas y abajo «El mes en que terminás todo no cambia.» si los meses no se mueven.
            Los números son los de antes (dm, di, need, rest; 6n.11 d). «Terminás antes» solo con meses de más; la cajita de intereses no sale si da ₡0 ni con solo compras a cuotas;
            «Más intereses» con el número sin signo cuando suben (8e.8). Las frases unidas son una clave entera (wi_c_*, regla 7) */
-        nums=wiCaj([...(dm>0?[[t('wi_sooner'),mo]]:[]),...(!cuo&&Math.round(Math.abs(di))!==0?[[t(X?'wi_more_int':'wi_int'),ai]]:[])])+(dm>0?'':wiSame());
+        nums=()=>C([...(dm>0?[[t('wi_sooner'),mo]]:[]),...(!cuo&&Math.round(Math.abs(di))!==0?[[t(X?'wi_more_int':'wi_int'),ai]]:[])])+(dm>0?'':wiSame());
       if(clr.length&&nx==null)out=wiLine(rest>=1?t('wi_c_all_fund',{rest:money(rest)}):t('wi_all'))+how;
-      else if(clr.length&&rest>=1)out=wiLine(t(clr.length>1?'wi_c_paidn_next':'wi_c_paid1_next',{name:names,names,rest:money(rest),next:esc(S.debts[nx].name)}))+nums+how;
-      else if(clr.length)out=wiLine(t(clr.length>1?'wi_paidn':'wi_paid1',{name:names,names}))+nums+how;
+      else if(clr.length&&rest>=1)out=wiLine(t(clr.length>1?'wi_c_paidn_next':'wi_c_paid1_next',{name:names,names,rest:money(rest),next:esc(S.debts[nx].name)}))+nums()+how;
+      else if(clr.length)out=wiLine(t(clr.length>1?'wi_paidn':'wi_paid1',{name:names,names}))+nums()+how;
       /* cierre de v7.60 (D1) · con solo compras a cuotas no hay una deuda a la que "vaya" esa plata: sin «Va a {name}.», solo las cajitas */
-      else out=(cuo?'':wiLine(t('wi_goes',{name:(x=>x?esc(x.name):'—')(nx!=null?S.debts[nx]:tg)})))+nums;}}
-    else if(k==='raise'){const amt=S.salary*v/100,half=amt/2;const R=simulate(S.debts,S.budget+half,S.method);const n=Math.max(0,P.months-R.months);out=!P.ok||!R.ok?t('wi_no_plan'):wiCaj([[t('wi_more'),money(amt)],[t('wi_plan'),money(half)],[t('wi_yours'),money(half)],...(n>0?[[t('wi_sooner'),wiMo(n)]]:[])])+(n>0?'':wiSame());} /* v7.65 · 6n.11 (T5): «Más al mes», «Va al plan», «Para vos» y «Terminás antes» solo con meses de más */
-    else if(k==='surprise'){const f=S.fund.balance;if(f>=v)out=S.essentials>0?wiLine(t('wi_cover_t'))+wiCaj([[t('wi_left'),money(f-v)],[t('wi_lasts'),monthsText((f-v)/S.essentials),t('wi_of_ess')]]):t('until_need_ess');else if(!P.ok)out=t('wi_no_plan');else{const rest=v-f;const R=simulate(S.debts,S.budget,S.method,{oneTime:-rest});const dm=R.ok?R.months-P.months:0;out=!R.ok?t('wi_no_plan'):wiCaj([[t('wi_cover'),money(f)],[t('wi_rest'),money(rest)],...(dm>0?[[t('wi_later'),wiMo(dm)]]:[])])+(dm>0?'':wiSame());}}
-    else{const need=S.essentials+mins();out=!(S.essentials>0)?t('until_need_ess'):S.fund.balance>0?wiCaj([[t('wi_cover'),monthsText(S.fund.balance/need),t('wi_job_sub')]])+`<p class="body wi-t">${t('wi_job_t')}</p>`:t('wi_job_zero');}
-    {const wr=$('wRes');wr.innerHTML=out;wr.classList.toggle('wi-plain',out.indexOf('wi-caj')>=0);}}; /* v7.65 · 6n.11: con cajitas, sin la caja de color alrededor (como la maqueta, pxPlain) */
+      else out=(cuo?'':wiLine(t('wi_goes',{name:(x=>x?esc(x.name):'—')(nx!=null?S.debts[nx]:tg)})))+nums();}}
+    else if(k==='raise'){const amt=S.salary*v/100,half=amt/2;const R=simulate(S.debts,S.budget+half,S.method);const n=Math.max(0,P.months-R.months);out=!P.ok||!R.ok?t('wi_no_plan'):C([[t('wi_more'),money(amt)],[t('wi_plan'),money(half)],[t('wi_yours'),money(half)],...(n>0?[[t('wi_sooner'),wiMo(n)]]:[])])+(n>0?'':wiSame());} /* v7.65 · 6n.11 (T5): «Más al mes», «Va al plan», «Para vos» y «Terminás antes» solo con meses de más */
+    else if(k==='surprise'){const f=S.fund.balance;if(f>=v)out=S.essentials>0?wiLine(t('wi_cover_t'))+C([[t('wi_left'),money(f-v)],[t('wi_lasts'),monthsText((f-v)/S.essentials),t('wi_of_ess')]]):t('until_need_ess');else if(!P.ok)out=t('wi_no_plan');else{const rest=v-f;const R=simulate(S.debts,S.budget,S.method,{oneTime:-rest});const dm=R.ok?R.months-P.months:0;out=!R.ok?t('wi_no_plan'):C([[t('wi_cover'),money(f)],[t('wi_rest'),money(rest)],...(dm>0?[[t('wi_later'),wiMo(dm)]]:[])])+(dm>0?'':wiSame());}}
+    else{const need=S.essentials+mins();out=!(S.essentials>0)?t('until_need_ess'):S.fund.balance>0?C([[t('wi_cover'),monthsText(S.fund.balance/need),t('wi_job_sub')]])+`<p class="body wi-t">${t('wi_job_t')}</p>`:t('wi_job_zero');}
+    {const wr=$('wRes');wr.innerHTML=out;wr.classList.toggle('wi-plain',caj>0);}}; /* v7.65 · 6n.11: con cajitas, sin la caja de color alrededor (como la maqueta, pxPlain). v7.65.1: se decide por las cajitas que se pusieron, no buscando «wi-caj» en el HTML, que trae los nombres de las deudas */
   const inp=$('wAmt');if(inp)inp.addEventListener('input',run);run();}
 
 function shFund(k){openSheet(`<h3>${k==='add'?t('sh_fund_add'):t('sh_fund_use')}</h3><p class="hint">${t(k==='use'?'sh_fund_use_sub':'sh_fund_add_sub') /* v7.65 · spec 6n.5 i (W3 «a») · «Agregué» también lleva bajada */}</p>${field('fAmt',t('f_amount'),'','data-amt')}<p class="onb-err" id="fErr" role="alert"></p><div class="btnrow"><button class="btn wide" data-action="fund-save" data-k="${k}">${t('save')}</button></div>`);}
