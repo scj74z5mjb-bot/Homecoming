@@ -167,6 +167,16 @@ async def caso(nueva):
                     want = await t(pg, 'ach_prog_h', have='7', need='40')
                     R[f'ok_{k}_album_sigue_con_lo_que_llevas'] = bool(want) and want in alb
                 R[f'errores_{k}'] = errs; await ctx.close()
+    # el ahorro igual a 3 × lo básico (pedido de Revisión, 20 oct): lo básico 10,107.04 y 30,321.12 ahorrados. Solo info: qué dice la tira de
+    # fund3 espera la respuesta de Wilmer a la P8 de la tanda PRO (hoy, por el redondeo de coma flotante, puede decir «faltan ₡1»)
+    e = est('base'); e['essentials'] = 10107.04; e['fund'] = {'balance': 30321.12, 'monthly': 0, 'log': []}
+    ctx, pg, errs = await nueva(390, 844, est=e)
+    await a_pestana(pg, 'progress')
+    d = await pg.evaluate(js(LEER_JS))
+    R['info_tres_basicos_tira'] = [f for f in (d['figs'] or []) if f['id'] in ('fund1', 'fund2', 'fund3')]
+    R['info_tres_basicos_app'] = await pg.evaluate("({fundMonths:typeof fundMonths==='function'?fundMonths():null,cociente:S.fund.balance/S.essentials,tres:3*S.essentials})")
+    R['ok_control_tres_basicos_tira'] = len(R['info_tres_basicos_tira']) == 3
+    R['errores_tres_basicos'] = errs; await ctx.close()
     # en inglés «to go» no se parte (revisión de la v7.65.1: a 320 la tira dejaba «go» solo en otro renglón); con c3bd8db falla
     ctx, pg, errs = await nueva(320, 568, est=dict(est('base'), lang='en'))
     R['info_en_to_go'] = await pg.evaluate("Object.keys(I18N.en).filter(k=>k.startsWith('ach_miss_')).map(k=>[k,I18N.en[k]])")
