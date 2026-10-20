@@ -662,3 +662,18 @@ Todas las recomendadas. Lo que entra:
 - T: A en los 23 renglones.
 
 **La nota es una condición de diseño, no solo un comentario:** todo lo del PRO se diseña con cajitas, con poco texto y cuidado al detalle. Antes de construir, cada pantalla y hoja del PRO pasa por una revisión «cajitas y texto» (informe en /mnt/project-files/app/v770/cajitas-pro-revision-2026-10-20.md). Lo que esa revisión cambie de lo aprobado hoy (textos o formas) vuelve a Wilmer con foto antes de construir. «Por ahora aprobado» se lee así: las reglas y las cuentas quedan aprobadas; la forma de cada pantalla todavía no.
+
+
+## Respuestas de Wilmer a la tanda de cajitas (20 oct, 18:57:34Z = 12:57 p. m. CR)
+
+Página: https://claude.ai/artifact/FK1nbUKd3h1wHQnxPyVxHZ (25 preguntas). Informe: /mnt/project-files/app/v770/cajitas-pro-revision-2026-10-20.md. Wilmer, en el hilo de App:
+
+> Cajitas: todo lo recomendado, salvo 2 B · 6 B · 8 B
+> Nota: 20a hay que cambiar el color de esas cajitas
+
+Queda: 1 A, 2 B, 3 A, 4 A, 5 A, 6 B, 7 A, 8 B, 9 A a 24 A, 25 B, y los dos arreglos sin letra (el botón de «Gastos del año» con aire; la «›» con aire).
+- 2 B: la cajita de los días sigue con «Hasta tu día de pago».
+- 6 B: en el último paso del ahorro la cajita sigue con el monto (₡30,322 junto a ₡30,321).
+- 8 B: «Gastaste {G}» se queda debajo de «Lo que te queda» en «Tu mes».
+- 25 B con 2 B: la pareja de los días no tiene rótulo corto, así que va como C (los dos rótulos a 2 renglones), igual que «Entradas y salidas» (lo que dice 25 B: la pareja sin rótulo corto va como C). Lectura de App, a confirmar con foto.
+- 20 A con la nota: las cajas de la hoja de la quincena van, pero con otro color que el celeste. Falta proponer el color con foto (pregunta aparte).
