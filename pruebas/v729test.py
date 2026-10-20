@@ -78,7 +78,7 @@ async def main():
     R['jar_levels_monotonic']=all(a<=b for a,b in zip(lvs,lvs[1:])) and lvs[-1]==await pg.evaluate("JAR_LV.length-1") and lvs[-2]<lvs[-1] and lvs[0]==0
     R['jar_levels_all_used']=len(set(lvs))==await pg.evaluate("JAR_LV.length")
     es=await pg.evaluate("[I18N.es.wz4_sug_h,I18N.es.wz4_why_snow,I18N.es.wz4_why_aval,I18N.es.wz5_first].join(' | ')")  # Camino C (spec 6l): la app sugiere, no ordena ni recomienda
-    R['rec_says_pagar']='Te sugiero empezar por' in es and 'la más pequeña' in es and 'la más cara' in es and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
+    R['rec_says_pagar']='Te sugiero empezar por' in es and 'la más pequeña' in es.lower() and 'la más cara' in es.lower() and 'recomend' not in es.lower()  # v7.35 and '{next}' in es
     R['errors_visual']=errs; await ctx.close()
 
     # 4) paso 5 de Armá tu plan nombra la deuda que sigue

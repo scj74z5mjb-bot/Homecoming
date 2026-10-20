@@ -293,7 +293,7 @@ async def main():
     # la meta que ya quedó en cero pasa a la siguiente; la sugerencia de «Me cayó plata extra» es una de las opciones
     await estado(pg,SIN_SEP+";S.payments.push({id:'px',debt:'d1',date:'2026-09-20',total:620000,interest:0,ins:0,extra:true});S.debts[0].balance=0")
     await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300)
-    R['rev_target_live']=await pg.evaluate("(()=>{const tg=targetDebt(),o=[...$('xDebt').options].map(x=>x.value);return tg.balance>0&&o.includes(tg.id)&&$('xDebt').value===tg.id&&document.getElementById('sheet').textContent.includes('sugiere '+tg.name)})()")
+    R['rev_target_live']=await pg.evaluate("(()=>{const tg=targetDebt(),o=[...$('xDebt').options].map(x=>x.value);return tg.balance>0&&o.includes(tg.id)&&$('xDebt').value===tg.id&&document.getElementById('sheet').textContent.includes('Te sugiero '+tg.name)})()")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await estado(pg,"S.debts.forEach(d=>d.balance=0)",tb='debts')
     R['rev_all_zero_no_primero']=await pg.evaluate("targetDebt()===null&&![...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Primero')")
@@ -324,7 +324,7 @@ async def main():
     await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
     h1=await pg.evaluate("hoursFloor()"); tt=await pg.evaluate("_t.find(m=>String(m).startsWith('Pago anotado'))||''")
     R['rev_toast_matches']={'prev':prev,'toast':tt,'jump':h1-h0}
-    R['rev_toast_matches_ok']=f'{h1-h0} horas' in prev and f'{h1-h0} horas' in tt
+    R['rev_toast_matches_ok']=f'{h1-h0} h a casa' in prev and f'{h1-h0} horas' in tt  # v7.65 (6n.9, anexo A): pay_preview dice «{hours} h a casa»
     # no sube: queda donde estaba (o al final, si la página quedó más corta porque «Lo que sigue» se esconde después de pagar)
     R['rev_pay_keeps_scroll']=y0>100 and await pg.evaluate("scrollY===Math.min(%d,document.documentElement.scrollHeight-innerHeight)"%y0)
     await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.fill('#xAmt','10000'); await pg.evaluate("$('xDate').value=''")
