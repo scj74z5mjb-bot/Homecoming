@@ -49,7 +49,7 @@ for dA in (min(debt,300000),300000):
     print('M29 dA',dA,quin(inc,a,ess,dA=dA,debt=debt))
 # --- versión 4 del borrador (20 oct) ---
 # M29, control sin la Tarjeta (versión 4; desde la versión 5 dA = 0 es M50): sin deudas con saldo, dA = 0 (R10, pro-reglas l. 191); debt = lo pagado = 300,000
-print('M29 control R10', quin(1000000,300000,400000,dA=0,debt=300000), 'con filas (M50)', quin(1000000,300000,400000,dA=300000,debt=300000))
+print('M29 control R10', quin(1000000,300000,400000,dA=0,debt=300000), 'con filas (la M50 de la versión 4; desde la versión 5, la cuenta buena)', quin(1000000,300000,400000,dA=300000,debt=300000))
 # M29, la cubierta: pago de la bienvenida de 60,000 el 3, debt 50,000
 for dA in (min(50000,60000),60000):
     print('M29 cubierta dA',dA,quin(1000000,300000,400000,dA=dA,debt=50000))
@@ -62,3 +62,10 @@ print('v5 control filas', quin(1000000,300000,400000,dA=min(300000,300000),debt=
 # Pagar la última deuda (S1 y S3 de la revisión): debt sigue en 50,000; las filas que vencen el 15 o antes no cambian
 for nombre,le15 in (('S1',50000),('S3',30000)):
     print('v5',nombre,'antes y después',quin(1000000,300000,400000,dA=min(50000,le15),debt=50000),'M50 después',quin(1000000,300000,400000,dA=0,debt=50000))
+# --- versión 6 del borrador (20 oct): sin deudas con saldo, una deuda ya pagada pesa con lo pagado; M53 = con la parte del plan ---
+# S4 y S5 de la revisión de la versión 5: pagar la última cuando lo pagado desde el día de pago no es el pago al mes (₡50,000)
+# (nombre, partes del plan que vencen el 15 o antes, lo pagado de esas, lo pagado desde el día de pago = debt después)
+for nombre,parte,pagado,debt in (('S4',50000,80000,80000),('S5',30000,40000,60000)):
+    print('v6',nombre,'antes',quin(1000000,300000,400000,dA=min(50000,parte),debt=50000),
+          'después',quin(1000000,300000,400000,dA=min(debt,pagado),debt=debt),
+          'M53',quin(1000000,300000,400000,dA=min(debt,parte),debt=debt),'M50',quin(1000000,300000,400000,dA=0,debt=debt))
