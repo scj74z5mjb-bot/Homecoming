@@ -27,7 +27,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, esperar, tocar_texto, estado_app, hasta_horas, vista, boton, horas_mes, U6, money, BASE, APP, KEY_POR_DEFECTO,  # noqa: E402
                    abrir_ajustes, cerrar_recorrido, rnd)
 
-E = U6['es']
+from _v766 import plano  # noqa: E402
+E = {k: plano(v) for k, v in U6['es'].items()}   # vista() trae los espacios duros como espacios (plano); la prueba del espacio duro es t66-u6c
 REV = 'Tu deuda en horas de tu vida'
 HINT_V765 = 'Empezamos con un solo total y una tasa de 20% al año. Después lo separás en Deudas.'
 
@@ -47,7 +48,8 @@ async def tarjeta(pg, frase):
 
 
 async def en_rev(pg):
-    return REV in await vista(pg)
+    # el rótulo va en mayúsculas por CSS (innerText lo trae así); con el número detrás, porque la pregunta de horas dice «…medimos tu deuda en horas de tu vida.»
+    return bool(re.search(REV + r'\s*[\d,]+\s*h', await vista(pg), re.I))
 
 
 async def ver(pg):
@@ -55,7 +57,7 @@ async def ver(pg):
 
 
 async def numero_rev(pg):
-    m = re.search(REV + r'\s*([\d,]+)\s*h', await vista(pg))
+    m = re.search(REV + r'\s*([\d,]+)\s*h', await vista(pg), re.I)
     return int(m.group(1).replace(',', '')) if m else None
 
 
@@ -70,9 +72,9 @@ async def caso(nueva):
     await pg.click('[data-action=onb-next]'); await esperar(pg, 350); await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     pasos = []
     for v in ('1000000', '50000', '650000'):
-        pasos.append(re.search(r'Paso \d de \d', await vista(pg)) and re.search(r'Paso \d de \d', await vista(pg)).group(0))
+        pasos.append(re.search(r'Paso \d de \d', await vista(pg), re.I) and re.search(r'Paso \d de \d', await vista(pg), re.I).group(0).capitalize())   # el rótulo va en mayúsculas por CSS
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
-    pasos.append(re.search(r'Paso \d de \d', await vista(pg)) and re.search(r'Paso \d de \d', await vista(pg)).group(0))
+    pasos.append(re.search(r'Paso \d de \d', await vista(pg), re.I) and re.search(r'Paso \d de \d', await vista(pg), re.I).group(0).capitalize())   # el rótulo va en mayúsculas por CSS
     R['info_9'] = pasos
     R['ok_9_contador'] = pasos == ['Paso 1 de 4', 'Paso 2 de 4', 'Paso 3 de 4', 'Paso 4 de 4']
     txt = await vista(pg)
@@ -227,7 +229,7 @@ async def caso(nueva):
     m = await marcadas(pg)
     R['ok_7_idioma_conserva'] = [x[0].startswith('60 h') for x in m if x[1]] == [True]
     await boton(pg, 'See my hours')
-    R['ok_7_aviso_otra_vez'] = U6['en']['ob_warn_low'].replace('{hourly}', money(60000 / 260)) in await vista(pg) and REV not in await vista(pg) and 'Your debt in hours' not in await vista(pg)
+    R['ok_7_aviso_otra_vez'] = plano(U6['en']['ob_warn_low']).replace('{hourly}', money(60000 / 260)) in await vista(pg) and not await en_rev(pg) and not re.search(r'your debt in hours of your life\s*[\d,]+\s*h', await vista(pg), re.I)
     R['errores_7'] = errs; await ctx.close()
     ctx, pg, errs = await nueva(390, 844)
     await hasta_horas(pg)

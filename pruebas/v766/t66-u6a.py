@@ -63,10 +63,10 @@ async def caso(nueva):
                 await pg.fill('#' + cs[0], h)
             await boton(pg, 'Ver mis horas')
             for _ in range(2):   # el aviso «por hora» pide tocar otra vez el mismo botón
-                if 'Tu deuda en horas de tu vida' not in await vista(pg):
+                if not re.search(r'Tu deuda en horas de tu vida\s*[\d,]+\s*h', await vista(pg), re.I):   # el rótulo va en mayúsculas por CSS; con el número, porque la pregunta de horas también dice «tu deuda en horas de tu vida»
                     await boton(pg, 'Ver mis horas')
             txt = await vista(pg)
-            m = re.search(r'Tu deuda en horas de tu vida\s*([\d,]+)\s*h', txt)
+            m = re.search(r'Tu deuda en horas de tu vida\s*([\d,]+)\s*h', txt, re.I)
             hm = horas_mes(float(h.replace(',', '.')))
             esp = rnd(debt / (sal / hm))
             rev = int(m.group(1).replace(',', '')) if m else None

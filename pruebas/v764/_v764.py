@@ -362,7 +362,7 @@ async def correr_casos(casos, quien):
                 R = await fn(nueva)
             except Exception as ex:
                 R = {'excepcion': (type(ex).__name__ + ': ' + (str(ex).splitlines() or [''])[0])[:400],
-                     'traza': [l.strip() for l in traceback.format_exc().splitlines() if 'v764' in l][-4:]}
+                     'traza': [l.strip() for l in traceback.format_exc().splitlines() if 'v764' in l or 'v765' in l or 'v766' in l][-4:]}   # v7.66: la traza también muestra las líneas de las pruebas de la v7.65 y la v7.66
             malos = resultado(R)
             R['_resultado'] = 'PASA' if not malos else 'FALLA: ' + ', '.join(malos[:14]) + (f' (y {len(malos) - 14} más)' if len(malos) > 14 else '')
             print(json.dumps({'caso': nombre, 'app': FUENTE, 'letra': os.environ.get('FONTCONFIG_FILE', 'la del contenedor'), **R}, ensure_ascii=False, indent=1))
