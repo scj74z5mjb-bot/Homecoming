@@ -18,13 +18,14 @@ Los textos nuevos se copian del spec (tabla T1); los que ya existían se leen de
 Con 015aad1 falla: la línea chica de deudas dice «Al mes, en total» y la del ahorro «En otra cuenta o en un bolsillo de tu banco».
 Mutantes que tiene que agarrar: contar el pago a medias como pagado; dejar fuera las deudas quitadas; «Apartado ✓» con un apartado a medias.
 """
-import datetime, os, sys
+import datetime, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v765 import solo_este, EST, a_pestana, js, t, deuda, pago, money  # noqa: E402
 
 TX = {'es': {'nm': 'Pagadas {n} de {m}', 'to_pay': 'Por pagar', 'fund': 'Ahorro de emergencia', 'fund_to': 'Por apartar'},
       'en': {'nm': 'Paid {n} of {m}', 'to_pay': 'To pay', 'fund': 'Emergency savings', 'fund_to': 'To set aside'}}
 HOY = datetime.date(2026, 10, 2)
+NM_RE = {'es': r'Pagadas \d+ de \d+', 'en': r'Paid \d+ of \d+'}   # «Pagadas {n} de {m}» con números (no «Pagadas este mes ✓»)
 DESDE = '2026-09-30'   # último día de pago (30) antes de hoy
 ENTERO, MEDIAS = 100000, 1000
 
@@ -133,8 +134,8 @@ async def caso(nueva):
                 R[f'ok_control_{k}_fila_de_deudas'] = fila is not None
                 if fila:
                     R[f'ok_{k}_deudas_linea_chica'] = fila['chica'] == esperado
-                    if est_d in ('done', 's'):
-                        R[f'ok_{k}_sin_saldo_ni_por_pagar_ni_n_de_m'] = all(x not in (fila['chica'] or '') for x in (X['to_pay'], X['nm'].split('{n}')[0].strip()))
+                    if not any(dd['balance'] > .005 for dd in e['debts']):
+                        R[f'ok_{k}_sin_saldo_ni_por_pagar_ni_n_de_m'] = X['to_pay'] not in (fila['chica'] or '') and not re.search(NM_RE[lang], fila['chica'] or '')
                     if any(dd['balance'] > .005 for dd in e['debts']):
                         R[f'ok_{k}_deudas_monto_igual'] = fila['monto'] == '−' + money(e['budget'])
                     if W == 320:
