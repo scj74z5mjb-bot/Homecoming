@@ -167,6 +167,11 @@ async def caso(nueva):
                     want = await t(pg, 'ach_prog_h', have='7', need='40')
                     R[f'ok_{k}_album_sigue_con_lo_que_llevas'] = bool(want) and want in alb
                 R[f'errores_{k}'] = errs; await ctx.close()
+    # en inglés «to go» no se parte (revisión de la v7.65.1: a 320 la tira dejaba «go» solo en otro renglón); con c3bd8db falla
+    ctx, pg, errs = await nueva(320, 568, est=dict(est('base'), lang='en'))
+    R['info_en_to_go'] = await pg.evaluate("Object.keys(I18N.en).filter(k=>k.startsWith('ach_miss_')).map(k=>[k,I18N.en[k]])")
+    R['ok_en_to_go_junto'] = len(R['info_en_to_go']) == 7 and all(v.endswith('to\u00a0go') and ' to go' not in v for _, v in R['info_en_to_go'])
+    R['errores_en_to_go'] = errs; await ctx.close()
     return R
 
 

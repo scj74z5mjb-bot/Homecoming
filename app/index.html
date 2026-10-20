@@ -1114,7 +1114,7 @@ en:{
   grp_surprise:"Surprises",
   ach_prog_n:"{have} of {need}",
   ach_prog_h:"{have} of {need}\u00a0h",
-  ach_prog_m:"{have} of {need} months", ach_miss_mo_one:"1 month to go", ach_miss_mo:"{n} months to go", ach_miss_amt:"{amount} to go", ach_miss_h_one:"1\u00a0h to go", ach_miss_h:"{n}\u00a0h to go", ach_miss_pay_one:"1 payment to go", ach_miss_pay:"{n} payments to go",
+  ach_prog_m:"{have} of {need} months", ach_miss_mo_one:"1 month to\u00a0go", ach_miss_mo:"{n} months to\u00a0go", ach_miss_amt:"{amount} to\u00a0go", ach_miss_h_one:"1\u00a0h to\u00a0go", ach_miss_h:"{n}\u00a0h to\u00a0go", ach_miss_pay_one:"1 payment to\u00a0go", ach_miss_pay:"{n} payments to\u00a0go",
   ach_plan:"Your plan built",
   stk_plan:"MY PLAN",
   achh_plan:"You finished Build your plan.",
@@ -1859,7 +1859,7 @@ function hoyCajitas(free,th,hasDebt){const e=S.essentials,f=S.fund.balance,UNT='
 function fitCajitas(root){if(!root)return;root.querySelectorAll('.cajita .num:not(.txt)').forEach(n=>{n.classList.remove('lg','xl');if(n.scrollWidth>n.clientWidth+.5){n.classList.add('lg');if(n.scrollWidth>n.clientWidth+.5){n.classList.remove('lg');n.classList.add('xl');}}});fitMiss(root);}
 /* v7.65.1 · spec 6n.5 b (65-Q13 y 65-Q20) · «faltan {amount} · {month}»: la misma clave, partida en el « · » (como pxMW de la maqueta O). Va en una línea con el «·» si el mes queda en el renglón de «faltan…»;
    si no, en dos renglones, el mes abajo y sin el «·». Se mide al dibujar (con fitCajitas) y al cambiar el ancho */
-function missHTML(s){const i=(s||'').indexOf(' · ');return i<0?(s||''):`<span class="mw"><span class="mw-a">${s.slice(0,i)} </span><span class="mw-b"><i class="mw-dot">· </i>${s.slice(i+3)}</span></span>`;}
+function missHTML(s){const i=(s||'').indexOf(' · ');return i<0?(s||''):`<span class="mw"><span class="mw-a">${s.slice(0,i)} </span><span class="mw-b"><span class="mw-dot">· </span>${s.slice(i+3)}</span></span>`;}
 function fitMiss(root){if(!root)return;root.querySelectorAll('.mw').forEach(e=>{e.classList.remove('two');const a=e.firstElementChild,b=e.lastElementChild;if(!a||!b)return;const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();if(!A.height||!B.height)return;if(B.top-A.top>4||A.height>B.height+4)e.classList.add('two');});}
 addEventListener('resize',()=>fitMiss(document.getElementById('view')));
 /* el porcentaje del camino: el mismo de Progreso y de su hoja (capital pagado ÷ deuda de partida) */

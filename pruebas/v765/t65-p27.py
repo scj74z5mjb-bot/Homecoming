@@ -9,7 +9,8 @@
   - una línea con el «·» si cabe; si no, dos renglones sin el «·» (arriba «faltan {amount}», abajo el mes). Se mide al dibujar y al cambiar el
     ancho: aquí, si va en dos, se comprueba que la línea entera no cabía en el ancho de la cajita; si va en una, que no se sale. Se abre a 320 y se
     pasa a 440 sin recargar (y al revés), y tiene que quedar igual que abriendo en ese ancho;
-  - la frase larga (sav_goal) sigue en la hoja que abre la cajita (g).
+  - la frase larga (sav_goal) sigue en la hoja que abre la cajita (g);
+  - el «·» va derecho, sin cursiva (revisión de la v7.65.1; con c3bd8db falla: iba en un <i>).
 Lo esperado sale de un modelo escrito aquí desde el spec (pasos: lo básico × 12 ÷ 52, × 1, × 2, × 3; el siguiente es el primero que el ahorro no
 alcanza, con media centésima de tolerancia, como siguiente_escalon de la v7.64). Los meses cortos se copian del spec (8e 11 B).
 Con 015aad1 falla: la cajita no tiene línea debajo del monto.
@@ -122,6 +123,8 @@ async def caso(nueva):
                 R[f'ok_{k}_rotulo'] = d['rotulo'] == await t(pg, 'goal_done' if nombre == 'ultimo_paso' else 'sav_next_eb')
                 R[f'ok_{k}_monto_grande'] = d['monto'] == grande
                 revisar(R, k, d, linea, lang)
+            if nombre == 'nov':   # el «·» de la línea va derecho, como el resto (revisión de la v7.65.1: salía en cursiva por un <i>)
+                R[f'ok_{k}_punto_sin_cursiva'] = await pg.evaluate("()=>{const s=document.querySelector('#savNext .sub');return !!s&&!!s.querySelector('.mw-dot')&&!s.querySelector('i,em')&&[s,...s.querySelectorAll('*')].every(x=>getComputedStyle(x).fontStyle==='normal')}")
             if nombre == 'nov':   # g: la hoja sigue con la frase larga (sav_goal), con el mes largo
                 await pg.click('#savNext'); await esperar(pg, 650)
                 largo = await pg.evaluate("()=>{const s=document.getElementById('sheet');return s&&s.classList.contains('open')?s.innerText.replace(/[\\u00a0\\u202f]/g,' '):''}")
