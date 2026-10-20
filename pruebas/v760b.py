@@ -705,7 +705,7 @@ def est_cero(cur='₡', pagada=False, **k):
 
 async def abrir_cero(P, nombre):
     """Abre el campo que trae «0» y devuelve su selector."""
-    if nombre == 'Ya pagué · póliza (pIns)': await abrir(P, "()=>shPay('p1',140000)"); return '#pIns'
+    if nombre == 'Ya pagué · póliza (pIns)': await abrir(P, "()=>{shPay('p1',140000);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}"); return '#pIns'
     if nombre == 'Deuda · póliza (dIns)': await abrir(P, "()=>shDebt('p1')"); return '#dIns'
     if nombre == 'Deuda · saldo de una deuda ya pagada (dBal)': await abrir(P, "()=>shDebt('t0')"); return '#dBal'
     if nombre == 'Cuánto pago al mes (bAmt)': await abrir(P, "()=>shBudget()"); return '#bAmt'

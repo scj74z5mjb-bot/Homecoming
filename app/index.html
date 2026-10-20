@@ -518,6 +518,24 @@ body.compacta #mnTop{margin-bottom:12px}
 /* v7.64 · spec 6m.2 c (LENGUAJE 18; P22) · en las hojas, las cajitas van celestes y solo muestran (no abren nada) */
 #sheet .cajita{background:var(--accent-soft);border-color:transparent}
 #sheet .cajitas{margin:12px 0 0}
+/* v7.65 · spec 6n.10 (maqueta Q, yp-3) · «Ya pagué»: el monto grande, los avisos debajo, la línea de debajo de las cajitas y «Cambiar intereses o fecha» (cerrado al abrir). La flechita termina en 347 a 390 (6m.9) */
+#sheet .yp-n{font:650 var(--t-lectura)/1.35 var(--ui);margin:2px 0 0;overflow-wrap:anywhere}
+#sheet .yp-hero{margin:8px 0 0}#sheet .yp-hero label{margin:4px 0 6px}
+#sheet .yp-amt{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+#sheet .yp-amt span{font:700 2rem/1 var(--ui);color:var(--muted)}
+#sheet .yp-amt input{flex:1;min-width:0;width:auto;border:0;background:transparent;box-shadow:none;border-radius:0;padding:0;min-height:68px;height:68px;font:700 2.25rem/1.2 var(--ui);letter-spacing:-.03em;color:var(--text);outline:none}
+#sheet .yp-amt:focus-within{border-color:var(--cta);box-shadow:0 0 0 3px var(--accent-soft)}
+#sheet .yp-warn{margin:8px 0 0}#sheet .yp-warn:empty{display:none}
+#sheet .yp-line{margin:10px 0 0}#sheet .yp-line:empty{display:none}
+#sheet .yp-more{margin:12px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+#sheet .yp-more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 0;list-style:none;cursor:pointer;font-size:var(--t-lectura);font-weight:600;color:var(--accent)}
+#sheet .yp-more>summary::-webkit-details-marker{display:none}
+#sheet .yp-more .yp-mt{display:block;min-width:0}#sheet .yp-more .yp-mt small{display:block;font-size:var(--t-rotulo);font-weight:400;color:var(--muted);margin-top:1px}
+#sheet .yp-more .chev{flex:none;width:1em;margin-right:20px;text-align:right;font-size:1.375rem;line-height:1;color:var(--accent);opacity:.75;transition:transform .2s}
+#sheet .yp-more[open] .chev{transform:rotate(90deg)}
+#sheet .yp-more .yp-in{padding:4px 0 12px}
+#sheet .yp-note{margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){#sheet .yp-more .chev{transition:none}}
 #sheet .dh-runs{margin-top:10px}
 /* v7.64 · spec 6m.2 d · gasto del año: «Sus datos» en 2 × 2; «Cambiar» de 44 px de alto, a 6 px de las cajitas */
 #sheet .yv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px}
@@ -1018,7 +1036,7 @@ es:{
   pay_int_done:"Los intereses de este mes ya están en tu pago del {date}.",
   pay_int_eq:"Este pago cubre justo los intereses que faltan este mes: la deuda no baja.",
   pay_int_over:"Este pago no alcanza para los intereses del mes (unos {interest}). Si no pagás más este mes, la deuda sube.",
-  pay_hint:"Tu comprobante los muestra. Solo el resto baja la deuda y trae horas a casa.",
+  pay_hint:"Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.", yp_more:"Cambiar intereses o fecha", yp_more_cuo:"Cambiar la fecha", yp_sum:"Intereses {interes} · {date}", yp_sum_ins:"Intereses y pólizas {interes} · {date}", yp_sum_cuo:"Fecha: {date}",
   pay_preview:"Bajan <strong>{principal}</strong> de {name}: <strong>{hours} h</strong> a casa.",
   pay_bad:"Los intereses y las pólizas no pueden ser más que el pago.",
   confirm_pay:"Anotar el pago", pay_toast:"Pago anotado. {hours} horas a casa.",
@@ -1427,7 +1445,7 @@ en:{
   pay_int_done:"This month's interest is already in your payment on {date}.",
   pay_int_eq:"This payment exactly covers the interest still due this month: the debt doesn't go down.",
   pay_int_over:"This payment doesn't cover this month's interest (about {interest}). If you don't pay more this month, the debt goes up.",
-  pay_hint:"Your receipt shows these. Only the rest lowers the debt and brings hours home.",
+  pay_hint:"What you pay above the interest lowers your debt and brings hours home.", yp_more:"Change interest or date", yp_more_cuo:"Change the date", yp_sum:"Interest {interes} · {date}", yp_sum_ins:"Interest and insurance {interes} · {date}", yp_sum_cuo:"Date: {date}",
   pay_preview:"<strong>{principal}</strong> comes off {name}: <strong>{hours} h</strong> home.",
   pay_bad:"Interest and insurance cannot be more than the payment.",
   confirm_pay:"Save the payment", pay_toast:"Payment saved. {hours} hours home.",
@@ -2457,13 +2475,24 @@ function field(id,label,val,extra=''){/* v7.51 · EN-06-T6 · si extra trae su p
 /* v7.58 · 6l S 9 y T2 · el aviso de pagar de más a una deuda: con una sola deuda viva no manda «los otros {rest} en otra deuda» */
 function overMsg(d,v){return t(S.debts.filter(x=>x.balance>.005).length<2?'extra_over_one':'extra_over',{name:esc(d.name),balance:money(d.balance),rest:money(v-d.balance)});}
 function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localISO(),ty=debtType(d),PI0=ty==='cuotas'?{field:0,key:null}:payInt(d,Number(amount)||0,ty==='loan'?insLeft(d,today.slice(0,7)):0,today.slice(0,7)); /* v7.59 · U2 · «Intereses incluidos» arranca con el interés del mes, no con 0 */ /* spec 6l · una compra a cuotas no habla de intereses: todo el pago baja el saldo */
-  openSheet(`<h3>${t('sh_pay_h')}</h3><p class="hint">${t('sh_pay_sub')}</p>${field('pTotal',t('f_total'),amount,'data-amt')}
-  ${ty==='cuotas'?'':ty==='loan'?`<div class="two">${field('pInt',t('f_interest'),PI0.field,'data-amt')}${field('pIns',t('f_ins'),insLeft(d,today.slice(0,7)),'data-amt')}</div>`:field('pInt',t('f_interest'),PI0.field,'data-amt')}<p class="hint" id="pHint" style="margin-top:6px">${PI0.key?payIntText(d,PI0):t(ty==='cuotas'?'pay_hint_cuo':'pay_hint')}</p>
-  <div><label for="pDate">${t('f_date')}</label><input id="pDate" type="date" value="${today}" max="${today}"></div>
-  <div class="result" id="pPrev"></div><div class="btnrow"><button class="btn wide apricot" data-action="pay-confirm" data-id="${esc(id)}">${t('confirm_pay')}</button></div>`);
-  const upd=()=>{const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=$('pIns')?numK('pIns'):0,pr=tot-i-ins,k=Math.min(pr,d.balance);$('pPrev').innerHTML=pr<0?`<span class=warn>${t('pay_bad')}</span>`:ty==='cuotas'&&pr>d.balance+.5?`<span class=warn>${overMsg(d,pr)}</span>`:t('pay_preview',{principal:money(k),name:esc(d.name),hours:hrs(hoursAdd(k))});};
+  /* v7.65 · spec 6n.10 (P33; LENGUAJE 24, yp-3 de la maqueta Q; 65-P1 A, Wilmer 20 oct) · de arriba abajo: el nombre, «Total pagado» con el monto grande, los avisos (pay_bad y «debe», 65-Q4),
+     las cajitas «Bajó la deuda» y «Horas a casa», una línea (F3, o «Este pago no alcanza…» en su lugar), «Cambiar intereses o fecha» cerrado (los campos, #pHint con la línea de U2 y la fecha),
+     «Anotar el pago» y sh_pay_sub. Los ids y la acción no cambian (65-Q3); las cuentas son las de la v7.64 (pay_preview): lo que baja = mín(total − intereses − pólizas, saldo) y hoursAdd() de eso. Revisión R1 */
+  const tx=amtIn(amount);
+  openSheet(`<h3>${t('sh_pay_h')}</h3><p class="yp-n">${esc(d.name)}</p><div class="yp-hero"><label for="pTotal">${t('f_total')}</label><div class="yp-amt"><span aria-hidden="true">${esc(S.cur||'₡')}</span><input id="pTotal" inputmode="decimal" value="${esc(tx)}"${keepA(amount,tx)} data-amt></div></div><p class="warn yp-warn" id="pWarn" role="alert"></p>
+  <div class="cajitas" id="ypCajitas">${cajita('ypB','','',t('dh_principal'),'—','')}${cajita('ypH','','',t('dh_hours'),'—','')}</div><p class="hint yp-line" id="pOver" aria-live="polite"></p>
+  <details class="yp-more"><summary><span class="yp-mt">${t(ty==='cuotas'?'yp_more_cuo':'yp_more')}<small id="ypSum"></small></span><span class="chev" aria-hidden="true">›</span></summary><div class="yp-in">
+  ${ty==='cuotas'?'':ty==='loan'?`<div class="two">${field('pInt',t('f_interest'),PI0.field,'data-amt')}${field('pIns',t('f_ins'),insLeft(d,today.slice(0,7)),'data-amt')}</div>`:field('pInt',t('f_interest'),PI0.field,'data-amt')}<p class="hint" id="pHint" style="margin-top:6px">${PI0.key&&PI0.key!=='pay_int_over'?payIntText(d,PI0):''}</p>
+  <div><label for="pDate">${t('f_date')}</label><input id="pDate" type="date" value="${today}" max="${today}"></div></div></details>
+  <div class="btnrow"><button class="btn wide apricot" data-action="pay-confirm" data-id="${esc(id)}">${t('confirm_pay')}</button></div><p class="hint yp-note">${t('sh_pay_sub')}</p>`);
+  const setN=(i,x)=>{const e=$(i)&&$(i).querySelector('.num');if(!e)return;e.textContent=x;e.className='num'+(x.length>=13?' xl':x.length>=11?' lg':'');};
+  const upd=()=>{const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=$('pIns')?numK('pIns'):0,pr=tot-i-ins,k=Math.min(pr,d.balance),bad=pr<0,dt=okDate($('pDate').value);
+    $('pWarn').innerHTML=bad?t('pay_bad'):ty==='cuotas'&&pr>d.balance+.5?overMsg(d,pr):'';
+    setN('ypB',bad?'—':money(k));setN('ypH',bad?'—':hrs(hoursAdd(k))+' h'); /* 6n.10 e · con intereses y pólizas más que el pago, «—» en las dos */
+    const r=ty==='cuotas'?null:payInt(d,tot,ins,dt.slice(0,7));$('pOver').innerHTML=r&&r.key==='pay_int_over'?payIntText(d,r):t(ty==='cuotas'?'pay_hint_cuo':'pay_hint'); /* 65-P1 A · una de las dos, nunca las dos */
+    $('ypSum').innerHTML=t(ty==='cuotas'?'yp_sum_cuo':ins>0?'yp_sum_ins':'yp_sum',{interes:money(i+ins),date:fmtLong(dt)});};
   /* v7.59 · U2 reglas 4 y 5 · si la persona no escribió en «Intereses incluidos», la app lo recalcula al cambiar el monto, la póliza o la fecha (con okDate: vacía o futura es hoy); al hacerlo actualiza también defaultValue, para que edited() no crea que lo escribió ella */
-  const sync=()=>{if(!$('pInt'))return;const pi=$('pIns');if(pi&&!edited('pIns')){const v=insLeft(d,okDate($('pDate').value).slice(0,7));pi.value=pi.defaultValue=amtIn(v);} /* spec 8e.4: la póliza que falta en el mes de la fecha del pago; si cambiás la fecha, cambia (como el interés), salvo que la hayas escrito */const r=payInt(d,numK('pTotal'),$('pIns')?numK('pIns'):0,okDate($('pDate').value).slice(0,7)),h=$('pHint');if(h)h.innerHTML=r.key?payIntText(d,r):t('pay_hint');if(!edited('pInt'))$('pInt').value=$('pInt').defaultValue=amtIn(r.field);};
+  const sync=()=>{if(!$('pInt'))return;const pi=$('pIns');if(pi&&!edited('pIns')){const v=insLeft(d,okDate($('pDate').value).slice(0,7));pi.value=pi.defaultValue=amtIn(v);} /* spec 8e.4: la póliza que falta en el mes de la fecha del pago; si cambiás la fecha, cambia (como el interés), salvo que la hayas escrito */const r=payInt(d,numK('pTotal'),$('pIns')?numK('pIns'):0,okDate($('pDate').value).slice(0,7)),h=$('pHint');if(h)h.innerHTML=r.key&&r.key!=='pay_int_over'?payIntText(d,r):''; /* v7.65 · 65-P1 A · #pHint solo con la línea de U2: F3 y «Este pago no alcanza…» van afuera (#pOver) */if(!edited('pInt'))$('pInt').value=$('pInt').defaultValue=amtIn(r.field);};
   ['pTotal','pIns'].forEach(k=>{if($(k))$(k).addEventListener('input',()=>{sync();upd();});});if($('pInt'))$('pInt').addEventListener('input',upd);$('pDate').addEventListener('input',()=>{sync();upd();});$('pDate').addEventListener('change',()=>{sync();upd();});upd();}
 /* v7.59 · 6l U2 · el interés que trae «Ya pagué». Mes = el de la fecha del pago ya pasada por okDate. Saldo al inicio de ese mes = saldo de hoy + el capital de TODOS sus pagos regulares (no «extra») desde el día 1 de ese mes
    sin tope por arriba (monthRegular solo da los de ese mes y dejaría afuera los de después). Interés = saldo × tasa ÷ 1200 a la unidad que se muestra: colones al colón (Math.round), otra moneda al céntimo (cents).
@@ -2478,7 +2507,7 @@ function payInt(d,tot,ins,ym){const regs=S.payments.filter(p=>p.debt===d.id&&!p.
   r.field=Math.min(avail,pend);r.key=avail>pend+.005?'pay_int_est':Math.abs(avail-pend)<=.005?'pay_int_eq':'pay_int_over';return r;}
 function payIntText(d,r){const k=r.key==='pay_int_est'?(d.aprUnknown?'pay_int_est_guess':aprAssumed(d)?'pay_int_est_assumed':debtType(d)==='loan'?'pay_int_est_loan':'pay_int_est_card'):r.key;
   return t(k,{apr:esc(d.apr),date:r.date?dateWords(r.date):'',interest:money(r.est)});} /* d.aprUnknown primero: aprAssumed(d) también es verdadera para «No la sé» (regla 7) */
-function payConfirm(id){const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=$('pIns')?numK('pIns'):0, /* cierre de v7.60 (H10) */pr=tot-i-ins,d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la deuda ya la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */if(pr<0||tot<=0)return;if(debtType(d)==='cuotas'&&pr>d.balance+.5){$('pPrev').innerHTML=`<span class=warn>${overMsg(d,pr)}</span>`;return;} /* v7.58 · 6l S 9 · una compra a cuotas no deja anotar más que su saldo: sale el aviso de «Anotar un pago extra» */if(!(Math.max(tot,i,ins)<1e19)||['pTotal','pInt','pIns'].some(k=>$(k)&&$(k).value.replace(/\D/g,'').length>=20))return; /* v7.51 · V750-5 · 20 dígitos o más (o un IBAN pegado, aunque empiece con 0) no se guarda, ni con intereses o póliza igual de grandes: capital 0 regalaba pay1 y ontime1 (nota v7.50 a2) */
+function payConfirm(id){const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=$('pIns')?numK('pIns'):0, /* cierre de v7.60 (H10) */pr=tot-i-ins,d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la deuda ya la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */if(pr<0||tot<=0)return;if(debtType(d)==='cuotas'&&pr>d.balance+.5){$('pWarn').innerHTML=overMsg(d,pr);return;} /* v7.58 · 6l S 9 · una compra a cuotas no deja anotar más que su saldo: sale el aviso de «Anotar un pago extra» */if(!(Math.max(tot,i,ins)<1e19)||['pTotal','pInt','pIns'].some(k=>$(k)&&$(k).value.replace(/\D/g,'').length>=20))return; /* v7.51 · V750-5 · 20 dígitos o más (o un IBAN pegado, aunque empiece con 0) no se guarda, ni con intereses o póliza igual de grandes: capital 0 regalaba pay1 y ontime1 (nota v7.50 a2) */
   /* v7.25 · lo que baja la deuda no pasa del saldo; lo que sobra se cuenta como intereses (así las horas y «Deshacer» cuadran) */
   /* v7.50 · con 20 dígitos o más la resta pierde precisión: el pago no se guarda si «Deshacer» no podría devolver lo mismo (g3-X1) o el saldo no es finito (g8-A4) */
   const k=Math.min(pr,d.balance),rec={id:uid(),debt:id,date:okDate($('pDate').value),total:tot,interest:cents(i+pr-k),ins,...(isOnbDebt(d)&&needsPlan()?{pre:1}:{})},nb=cents(Math.max(0,d.balance-k));if(!isFinite(nb)||!isFinite(rec.interest)||Math.abs(principalOf(rec)-k)>.005)return;

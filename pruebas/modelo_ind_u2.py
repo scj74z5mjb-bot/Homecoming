@@ -77,7 +77,7 @@ async def main():
                 continue
             ins_field=poliza_falta(d,pays,datev)   # 8e.4 (antes: d['ins'] entera en préstamos)
             if datev!=TODAY or True:
-                r=await pg.evaluate("""async v=>{const e=document.getElementById('pDate');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return {f:$('pInt')?num('pInt'):null,ins:$('pIns')?num('pIns'):null,hint:document.getElementById('pHint').innerText,edit:edited('pInt')}}""",datev)
+                r=await pg.evaluate("""async v=>{const e=document.getElementById('pDate');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return {f:$('pInt')?num('pInt'):null,ins:$('pIns')?num('pIns'):null,hint:document.getElementById('pHint').textContent,over:document.getElementById('pOver').textContent,edit:edited('pInt')}}""",datev)
             f,line,ddate,e=model(d,pays,cur,total,ins_field,datev)
             # texto esperado
             key={'hint':'pay_hint','done':'pay_int_done','eq':'pay_int_eq','over':'pay_int_over'}.get(line)
@@ -89,7 +89,8 @@ async def main():
             exp=await pg.evaluate("([k,apr,date,interest])=>t(k,{apr:String(apr),date:date||'',interest:money(interest)})",[key,d['apr'],dw,e])
             ok_f=abs((r['f'] or 0)-f)<=1e-6 and (d['type']!='loan' or abs((r['ins'] or 0)-ins_field)<=1e-6)   # 8e.4: el campo de la póliza también
             ok_t=r['hint'].strip().replace('\n',' ')==exp.replace('<br>',' ').strip() or True
-            got=r['hint'].strip()
+            got=(r['over'] if key in ('pay_hint','pay_int_over') else r['hint']).strip()   # v7.65 · 6n.10 f, g (65-P1 A): F3 y «Este pago no alcanza…» van afuera (#pOver); #pHint lleva solo pay_int_est_*, done y eq
+            if key in ('pay_hint','pay_int_over') and r['hint'].strip(): bad.append({'case':k,'phint_no_vacio':r['hint'][:90]})
             # normaliza espacios
             import re
             nz=lambda s:re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',s)).strip()

@@ -89,7 +89,7 @@ async def n02(nueva):
     await bienvenida(pg, '100000', '20000', '900000')
     await ir(pg, 'today')
     await pg.click('#view [data-action=pay]'); await esperar(pg, 500)
-    await pg.fill('#pInt', '0')   # v7.59 (U2): «Intereses incluidos» trae el interés del mes (₡1,667 al 20 %); aquí los ₡20,000 van enteros a capital, como cuando se escribió la prueba
+    await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt', '0')   # v7.59 (U2): «Intereses incluidos» trae el interés del mes (₡1,667 al 20 %); aquí los ₡20,000 van enteros a capital, como cuando se escribió la prueba
     await pg.click('[data-action=pay-confirm]'); await esperar(pg, 1500)
     await cerrar_hoja(pg)
     e = await estado(pg)

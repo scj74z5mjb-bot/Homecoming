@@ -149,6 +149,7 @@ class Entorno:
 async def abrir_pago(P, did, monto, espera=550):
     """Abre la hoja «Ya pagué» de la deuda con ese monto de entrada (lo mismo que hace el botón de Hoy o el de la fila)."""
     await P.ev("([i,a])=>shPay(i,a)", [did, monto]); await P.esperar(espera)
+    await P.ev("()=>document.querySelectorAll('#sheet details').forEach(x=>x.open=true)")   # v7.65 · 6n.10 h: los campos, #pHint y la fecha van dentro de «Cambiar intereses o fecha»; se abre como lo haría la persona
 
 
 async def campo(P, id_):
@@ -213,7 +214,7 @@ def lineas_u2(texto, lang='es'):
     return sorted(k for k, v in fr.items() if v in texto)
 
 
-HINT_VIEJO = {'es': 'Tu comprobante los muestra. Solo el resto baja la deuda', 'en': 'Your receipt shows these. Only the rest lowers the debt'}
+HINT_VIEJO = {'es': 'Lo que pagás por encima de los intereses baja tu deuda', 'en': 'What you pay above the interest lowers your debt'}   # v7.65 · 6n.10 g: pay_hint es F3 (65-P1 A: va afuera, debajo de las cajitas)
 
 
 # ================================================================= U2 · «Ya pagué» con el interés del mes (spec 6l U2, tabla de pruebas 1–22)
@@ -229,7 +230,7 @@ async def u2_01(E, o):
         o.eq(f'{lang} interés del campo', await campo(P, 'pInt'), 18600)
         o.eq(f'{lang} líneas pay_int_*', lineas_u2(tx, lang), ['pay_int_est_card'])
         o.tiene(f'{lang} frase exacta', tx, u2('pay_int_est_card', lang, apr='36'))
-        o.no_tiene(f'{lang} pay_hint viejo (regla 8: una sola línea)', tx, HINT_VIEJO[lang])
+        o.no_tiene(f'{lang} F3 dentro de #pHint (65-P1 A: #pHint lleva solo la línea de U2)', await P.ev("()=>document.getElementById('pHint').textContent"), HINT_VIEJO[lang])
         o.tiene(f'{lang} vista previa', tx, '121,400')
         await P.cerrar()
 

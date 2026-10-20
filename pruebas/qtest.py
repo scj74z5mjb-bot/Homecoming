@@ -825,6 +825,7 @@ async def pagar(pg, did, monto):
         await pg.click('#mpPay')
     await esperar(pg, 500)
     await pg.fill('#pTotal', str(monto))
+    await pg.evaluate("()=>document.querySelectorAll('#sheet details').forEach(x=>x.open=true)")   # v7.65 · 6n.10: intereses y póliza van en «Cambiar intereses o fecha»; se abre como lo haría la persona
     for c in ('#pInt', '#pIns'):
         if await pg.locator(c).count(): await pg.fill(c, '0')
     await pg.click('[data-action=pay-confirm]'); await esperar(pg, 1500)

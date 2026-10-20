@@ -30,7 +30,7 @@ async def main():
         earned:JSON.stringify((S.earned||[]).slice().sort()),pagos:JSON.stringify(S.payments.filter(p=>p.debt===did))}}""",did)
     async def pagar(pg,did,campos):
       # abre «Ya pagué» como el botón de la app (data-action=pay → shPay), llena los campos y toca Confirmar
-      await pg.evaluate("did=>{closeSheet(true);shPay(did,0)}",did); await pg.wait_for_timeout(300)
+      await pg.evaluate("did=>{closeSheet(true);shPay(did,0);document.querySelectorAll('#sheet details').forEach(x=>x.open=true)}",did); await pg.wait_for_timeout(300)   # v7.65 · 6n.10: intereses y fecha van en «Cambiar intereses o fecha»; se abre como lo haría la persona
       for k,v in campos.items(): await pg.fill('#'+k,v)
       await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
       return await pg.evaluate("document.documentElement.scrollWidth<=innerWidth")

@@ -398,7 +398,7 @@ def onb_nombre(M, draft):
 
 async def wiz_read(pg):
     return await pg.evaluate("""()=>{const v=document.getElementById('view'),q=s=>v.querySelector(s);return {
-      step:wiz?wiz.step:null, lead:(q('.lead')||{}).textContent||'', h1:(q('h1')||{}).textContent||'',
+      step:wiz?wiz.step:null, lead:(q('#wz2Mins .num')||q('.lead')||{}).textContent||'',   /* v7.65 · 6n.9 f (65-P4 A): los mínimos del paso 2 están en la cajita «Tus pagos»; la frase .lead salió */ h1:(q('h1')||{}).textContent||'',
       none:!!q('[data-action=wiz-more-zero]'), useneed:(q('[data-action=wiz-use-need]')||{dataset:{}}).dataset.v||null,
       sum:[...v.querySelectorAll('#wSum .brk-row')].map(r=>[r.querySelector('span').textContent,(r.querySelector('strong')||{}).textContent||'']),
       rows:[...v.querySelectorAll('.wz-rows .wz-row')].map(r=>[r.querySelector('span').childNodes[0].textContent.trim(),r.querySelector('strong').textContent,r.tagName]),

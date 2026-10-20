@@ -25,7 +25,7 @@ async def pagina(b, est):
 async def c1(b, lang):
     pg = await pagina(b, estado([deuda('t', 'Tarjeta', 'card', 50000, 10000, 5, 36), deuda('u', 'Carro', 'loan', 900000, 40000, 20, 12)], lang))
     await pg.evaluate("()=>shPay('t',50000)"); await pg.wait_for_timeout(300)
-    await pg.fill('#pInt', '0'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
+    await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt', '0'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
     r = await pg.evaluate("()=>[S.debts.find(d=>d.id==='t').balance,monthPayments().map(x=>[x.d.name,Math.round(x.amount),!!x.paid])]")
     assert r[0] == 0, r
     tar = [x for x in r[1] if x[0] == 'Tarjeta']
