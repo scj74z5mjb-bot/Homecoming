@@ -2431,7 +2431,15 @@ Wilmer puede cambiar cualquiera; si no dice nada, se construye así.
 
 ## 6n, v7.65 · Textos
 
-Esperan decisión de Wilmer: 65-P1 a 65-P5 (tanda del 19 oct, https://claude.ai/artifact/RP1qV32fdU9GYcPEbghquG) y lo marcado [aparte]; eso no se construye todavía.
+**Decidido por Wilmer el 20 oct de 2026, 01:56:57Z (19 oct, 7:56 p. m. en Costa Rica), en el hilo de Diseño: «1A 2A 3A 4A 5A»** (tanda del 19 oct, https://claude.ai/artifact/RP1qV32fdU9GYcPEbghquG). Son las cinco recomendadas:
+
+- **65-P1 · A.** En «Ya pagué», F3 («Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.»; en compras a cuotas, `pay_hint_cuo`) va afuera, siempre, en su línea debajo de las cajitas (`pOver`). La línea de los intereses (U2) va adentro de «Cambiar intereses o fecha». Cuando el pago no alcanza para los intereses, en ese lugar sale «Este pago no alcanza…» y F3 no sale (6n.10 f, g y h, con la A).
+- **65-P2 · A.** ¿Y si…? con la cajita nueva «Más intereses» (`wi_more_int`) cuando suben; «El mes en que terminás todo no cambia.» en vez de «0 meses»; sin cajita de intereses cuando dan ₡0 (tabla T5 del borrador).
+- **65-P3 · A.** Entran los seis textos nuevos: `rem_hint`, `wi_extra_how`, `apr_note` (Hoy) y las tres frases unidas de ¿Y si…? (`wi_c_paid1_next`, `wi_c_paidn_next`, `wi_c_all_fund`) (6n.11 c y 6n.12).
+- **65-P4 · A.** El paso 2 con la cajita «Tus pagos · {mins} · al mes, ya está contado» (`wz2_counted`) y la pregunta corta `wz2_h`; se borran `wz2_fact`, `wz2_fact_one_card` y `wz2_fact_one_loan` (6n.9 f). Ya no es [aparte] de 6e9 A: Wilmer lo eligió.
+- **65-P5 · A.** «El máximo legal» no se toca en la v7.65. En diciembre, propuesta con el tope nuevo del BCCR y fotos, antes de que cambie (6n.14). La v7.65 solo quita el espacio del % (6n.2).
+
+Lo marcado [aparte] sigue sin construirse. Lo que dice [Revisión R…] se construye sin cuentas nuevas (los números salen de lo mismo que en la v7.64) y lo mira la revisión de la matemática en xhigh, aparte, antes de mostrarle nada a Wilmer.
 
 > Aprobado por Wilmer el ___ (hora CR), en ___: «___».
 >
@@ -2552,7 +2560,7 @@ En «Cuando te pagan, en este orden» (`moneyTop()`), cada fila tiene un nombre 
 ### 6n.11 · ¿Y si…? con cajitas (6m.2 c; Q18; 17b; LENGUAJE 18)
 
 - **a.** Ya está decidido que entra. [aprobado: Wilmer, 12 oct, 5:15–5:17 p. m. (spec 17b): «prefiero que diga lo que hace pero explicado sencillo en cajas»; LENGUAJE 18: «me encanta como se ve»; 6m.2 c y Q18: lo que necesite rótulo nuevo espera a la v7.65.]
-- **b.** Lo que falta decidir es qué cajita lleva cada caso, y el rótulo nuevo «Más intereses» para cuando la plata extra sube los intereses (8e.8; la maqueta no tiene ese caso). Va en la tabla T5 y en [65-P2].
+- **b.** Qué cajita lleva cada caso y el rótulo nuevo «Más intereses» para cuando la plata extra sube los intereses (8e.8; la maqueta no tiene ese caso): tabla T5, decidida con la A de [65-P2] (Wilmer, 20 oct).
 - **c.** Donde la maqueta pega dos frases, la app usa una clave entera (6n.1 e). Son tres: `wi_c_paid1_next`, `wi_c_paidn_next` y `wi_c_all_fund` (tabla T2).
 - **d.** Los números salen de lo mismo que hoy: `dm`, `di`, `amt`, `half`, `f − v` y los meses de `shWhatIf()`, con 17c y 8e.8 (la maqueta usa la cuenta de la v7.57). Ninguna cuenta nueva. **[Revisión R5]**
 - **e.** Sin cambios: el caso sin «Pongo un pago extra» (8d.5), «Primero hay que cubrir tus pagos…» (`wi_short`), «Con tu pago de ahora el plan no termina…» (`wi_no_plan`), «Sin ingreso y sin ahorro…» (`wi_job_zero`), la falta de lo básico (`until_need_ess`) y la instrucción de cómo anotarlo (`wi_extra_how`, 6n.12 b).
@@ -2574,7 +2582,7 @@ En «Cuando te pagan, en este orden» (`moneyTop()`), cada fila tiene un nombre 
 
 - **a.** Tres textos dicen «el máximo legal»: `st_rate_b` (próximos pasos de Hoy: «Tarjeta usa 36.48%, el máximo legal, porque no sabías la tasa…»; la tasa sale de `esc(unk.apr)`, `index.html` l. 2597, con punto), `dv_apr_guess` (hoja de la deuda: «36.48% (el máximo legal)») y `tot_row_guess` (tabla de «Debés en total»: «… · tasa 36.48% al año (el máximo legal)», l. 1976). Es cierto hasta el 31 dic de 2026 (`RATE_CAP_HASTA`). En enero el BCCR publica otro tope, y una deuda guardada con 36,48% ya no tendría «el máximo». La tasa guardada no cambia sola (U2 regla 7). Wilmer, T10: «pensemos en como se lo explicamos a la gente no? luego la mate no se ve bien. pensemos.». X21.
 - **b.** También `tip05` («El tope legal de intereses, de julio a diciembre de 2026, es 36,48% en colones y 30,11% en dólares.») queda vieja en enero: es uno de los consejos que rotan.
-- **c.** Lo que haga la v7.65 depende de [65-P5]. En cualquier caso, quita el espacio del % (6n.2).
+- **c.** Con la A de [65-P5] (Wilmer, 20 oct): la v7.65 no toca estos textos; solo quita el espacio del % (6n.2). En diciembre, propuesta con el tope nuevo del BCCR y fotos.
 
 ### 6n.15 · La tarjeta del nombre sale de Hoy (NOMBRE; T044)
 
@@ -2584,6 +2592,66 @@ En «Cuando te pagan, en este orden» (`moneyTop()`), cada fila tiene un nombre 
 - **d.** Quien no lo puso en la bienvenida lo pone en **Ajustes, fila «Cómo te llamo»** (`f_myname`, campo `sName`; ya existe en la v7.64: `SET_F.name`, `index.html` l. 3122 y 3139). Al guardar, Hoy saluda «Hola, {nombre}», como hoy.
 - **e.** Se quitan las acciones `name-save` y `name-later` y la clave `name_ok` si ya no se usan (`name_later` se usa en otro lado: se queda). Sin texto nuevo.
 - **f.** Con la tarjeta fuera, el pago y «Ya pagué» de Hoy suben con los datos de ejemplo; a 320 × 568 se mide de nuevo 6m.1 c (que hoy se baja por esa tarjeta).
+
+### Textos de 6n (del borrador del 19 oct, con lo que Wilmer decidió el 20 oct)
+
+Las tablas que 6n nombra (T1, T2, T3 y T5). El anexo A (las 59 claves) y T1b (las 7 del paso 4) quedan en el borrador (`docs/investigacion/2026-10-19/v765/spec-v765-borrador.md`, commit f2a147d de la rama de App `claude/dreamy-faraday-wt46rh`) y ya están en el código.
+
+#### T1 · Aprobados, entran tal cual (el español; el inglés, para ver)
+
+| Clave | ES | EN (para ver) | Fuente |
+|---|---|---|---|
+| `pay_hint` | Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa. | What you pay above the interest lowers your debt and brings hours home. | W4 «c» (10 oct); 8f 10 B (17 oct): «queda como está». Dónde: [65-P1]. |
+| `f_budget` | Lo de más, a tus deudas | Extra, toward your debts | O6 «c» (9 oct); el inglés sí está aprobado: 8f 11 B (17 oct). |
+| `mn_o_fund` | Ahorro de emergencia | Emergency savings | L32 2c. LENGUAJE 32: «falta su inglés». |
+| `mn_o_fund_to` (nueva) | Por apartar | To set aside | O4 «c». |
+| `mp_to_pay`, `mn_paid_nm` (ya existen) | Por pagar · Pagadas {n} de {m} | To pay · Paid {n} of {m} | 8f 14 A (17 oct): «19 textos aprobados tal cual». |
+| `sav_miss` (nueva) | faltan {amount} | {amount} to go | 8f 14 A. |
+| `sav_miss_when` (nueva) | faltan {amount} · {month} | {amount} to go · {month} | 8f 13 A. |
+| `jar_left` / `jar_left_one` (nuevas) | Faltan {n} h para {name}. · Falta 1 h para {name}. | {n} h to go for {name}. · 1 h to go for {name}. | 8f 14 A; L32 12b. |
+| `ach_miss_amt` (nueva) | faltan {amount} | {amount} to go | 8f 14 A; L32 13b. |
+| `ach_miss_pay_one` / `ach_miss_pay` | falta 1 pago · faltan {n} pagos | 1 payment to go · {n} payments to go | 8f 14 A. |
+| `ach_miss_h_one` / `ach_miss_h` | falta 1 h · faltan {n} h | 1 h to go · {n} h to go | 8f 14 A. |
+| `ach_miss_mo_one` / `ach_miss_mo` | falta 1 mes · faltan {n} meses | 1 month to go · {n} months to go | W13 «a» (10 oct; la tanda: «los meses de 13b»). |
+| `mv_h` (nueva) | Qué podés mover | What you can move | 8f 14 A («Qué podés mover ›»; el «›» es de la fila). |
+| `mv_fund` / `mv_budget` / `mv_ess` | Bajar el ahorro al mes · Bajar lo de más · Revisar lo básico | Lower monthly savings · Lower what you add on top · Review your essentials | 8f 14 A. |
+| `mv_talk` (nueva) | Si ni así alcanza, hablá con quien te prestó antes de atrasarte. | If it still falls short, talk to whoever lent you the money before you fall behind. | La segunda frase de `r_short_b` (6l T6); la tanda: «ya está en la app». |
+| `sh_fund_add_sub` (nueva) | Cualquier monto cuenta. | Any amount counts. | W3 «a» (10 oct). |
+| `yp_more` / `yp_more_cuo` (nuevas) | Cambiar intereses o fecha · Cambiar la fecha | Change interest or date · Change the date | Maqueta Q, yp-3; LENGUAJE 24; plan P33. |
+| `yp_sum` / `yp_sum_ins` / `yp_sum_cuo` (nuevas) | Intereses {interes} · {date} · Intereses y pólizas {interes} · {date} · Fecha: {date} | Interest {interes} · {date} · Interest and insurance {interes} · {date} · Date: {date} | Maqueta Q; LENGUAJE 24. |
+| `apr_note_sh` (nueva) | Supuse {rate}% al año. Si sabés tu tasa, tocá «Cambiar». | I assumed {rate}% a year. If you know your rate, tap “Change”. | Maqueta (LENGUAJE 19), con «%» pegado (N58-5). Solo en la hoja de la deuda. |
+| `wz2_counted` (nueva; solo si 65-P4 es A) | al mes, ya está contado | a month, already counted | Maqueta O (LENGUAJE 19); va con la cajita del paso 2. |
+| `tip23` | Con 36% de interés al año, cada ₡100,000 de deuda generan cerca de ₡3,000 de intereses al mes. | (igual que hoy) | N58-5; T024 («los números siempre con comas»). |
+| 13 claves de 6n.2 | solo «␠%» → «%» | sin cambio | N58-5 «b»; O10 A. |
+| 59 claves del anexo A | ver anexo | ver anexo | LENGUAJE 19. Una depende de 65-P4 (`wz2_h`). |
+| Rótulos de ¿Y si…? (T5) | ver T5 | ver T5 | Maqueta O; LENGUAJE 18 y 19. |
+
+#### T2 · Los textos nuevos de 65-P3 (aprobados con la A, 20 oct) y el rótulo de 65-P2
+
+| Clave | ES | EN | Por qué |
+|---|---|---|---|
+| `rem_hint` | Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez. | One reminder per debt (2 days before and on the day) and one on payday. If you change your debts, tap it again. | Hoja «Pagos de este mes» (`shMonth()`), debajo del botón de recordatorios. La maqueta reducida, con «el día de pago» (D3) en vez de «el día que te pagan». |
+| `wi_extra_how` | Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: {parts}. | Log it on Today, in “Log an extra payment”, once per debt: {parts}. | La maqueta reducida, con el botón de hoy (D10). |
+| `apr_note` | Supuse {rate}% al año. Si sabés tu tasa, cambiala en Deudas. | I assumed {rate}% a year. If you know your rate, change it in Debts. | La maqueta reducida para Hoy, donde no hay botón «Cambiar». |
+| `wi_more_int` | Más intereses | More interest | Rótulo para cuando la plata extra sube los intereses (8e.8). Se aprueba en [65-P2], no en 65-P3. |
+| `wi_c_paid1_next` | {name} queda pagada. Los otros {rest} van a {next}. | {name} gets paid off. The other {rest} goes to {next}. | Dos frases de la maqueta en una clave (regla 7). |
+| `wi_c_paidn_next` | Quedan pagadas {names}. Los otros {rest} van a {next}. | {names} get paid off. The other {rest} goes to {next}. | Ídem. |
+| `wi_c_all_fund` | Quedan pagadas todas tus deudas. Los otros {rest} son tuyos: ponelos en tu ahorro. | All your debts get paid off. The other {rest} is yours: put it in your savings. | Ídem. |
+
+Cada frase de las tres combinaciones ya la vio Wilmer en la maqueta; lo nuevo es pegarlas en una clave. {name}, {names} y {next} van con `esc()` y en `<strong>`, como la maqueta.
+
+#### T3 · Rótulos de ¿Y si…? (de la maqueta O; LENGUAJE 18 y 19)
+
+`wi_left` Te quedan / You have left · `wi_lasts` Alcanzan para / Enough for · `wi_of_ess` de lo básico / of essentials · `wi_cover` Tu ahorro cubre / Your savings cover · `wi_cover_t` Tu ahorro lo cubre entero. El plan no se mueve. / Your savings cover it all. The plan does not move. · `wi_rest` Sale de tus pagos / Comes out of your payments · `wi_later` Terminás después / You finish later · `wi_same` El mes en que terminás todo no cambia. / The month you finish everything stays the same. · `wi_more` Más al mes / More a month · `wi_plan` Va al plan / Goes to the plan · `wi_yours` Para vos / For you · `wi_sooner` Terminás antes / You finish sooner · `wi_int` Menos intereses / Less interest · `wi_goes` Va a {name}. / It goes to {name}. · `wi_paid1` {name} queda pagada. / {name} gets paid off. · `wi_paidn` Quedan pagadas {names}. / {names} get paid off. · `wi_all` Quedan pagadas todas tus deudas. / All your debts get paid off. · `wi_job_sub` lo básico y tus pagos / essentials and your payments · `wi_job_t` Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones. / You pay only essentials and your payments, nothing extra. Talk to your bank before you miss a payment: there are almost always more options.
+
+#### T5 · ¿Y si…?: qué lleva cada caso (65-P2 A, 20 oct)
+
+Columna «Línea»: la frase de arriba. «Cajitas»: rótulo → número. «Abajo»: lo que va debajo de las cajitas. Lo que hoy sale como frase sola sigue igual (6n.11 e).
+
+**Meses:** «1 mes» con 1 (`month_one`, ya existe) y «{n} meses» (`wi_months`) con 2 o más; nunca «1 meses». Hoy `wi_months` no tiene singular, y la frase de la v7.64 puede decir «1 meses». **Intereses en ₡0:** la cajita de intereses no sale cuando el número redondeado es ₡0 [sin fuente]; si no sale ninguna cajita, queda solo la línea «El mes en que terminás todo no cambia.».
+
+| Caso (rama de `shWhatIf()`) | Línea | Cajitas | Abajo |
+|
 
 ### Decisiones del que construye [65-Q] (sin pregunta; Wilmer las puede cambiar)
 
