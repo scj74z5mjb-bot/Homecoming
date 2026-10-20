@@ -46,11 +46,6 @@
             "type": "command",
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/latido-tokens.sh",
             "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/avisos.sh",
-            "timeout": 15
           }
         ]
       }
