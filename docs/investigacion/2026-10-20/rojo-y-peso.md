@@ -97,6 +97,20 @@ CSS de B (una línea, en el mismo bloque que la regla 78):
   - `scripts/`.
 - La copia armada está en el scratchpad de Diseño, que es temporal: md5 `3148f31b…`, 4.402.472 bytes. Solo cambia la línea de las imágenes. Los scripts traen fijas las rutas de ese scratchpad: para rehacerla hay que cambiar `P` y `BASE` y correr la cadena entera.
 
+## 3 · Lo que eligió Wilmer (20 oct, tarjetas en el hilo de Diseño)
+- **Rojo de noche: A** (03:04:04Z, «A: rojo vivo»). La recomendada era B. La tarjeta decía de A: «Rojo vivo en todo: 4,5:1 justo, y 6 avisos rojos de noche pasan a no leerse».
+- **Peso: después de la beta** (03:04:09Z). No se toca nada antes de abrir la beta.
+
+### Paquete para el hilo de la app (propuesta; primero el spec, regla 1)
+- El cambio: en el token de noche (`app/index.html` l.22 en la v7.64), `--red:#F08A82` pasa a `--red:#E32C1E`. Es una sola línea (`/mnt/project-files/diseno/rojo-noche-20oct/css-a.diff`). El rojo de día (`#B3261E`) no cambia.
+- Lo que queda, medido en Chromium:
+  - el botón de las 4 confirmaciones: 4,52:1 la letra y 3,01:1 contra el panel;
+  - de noche, `.warn`, `.door.danger` («Borrar todo» y su flecha), `.wz-rm` y los «Quitar de mi plan» bajan de 5,61 a 3,01:1;
+  - `.onb-err` de Armá tu plan baja de 6,31 a 3,39:1;
+  - el `.warn` de la vista previa de «Ya pagué» y «Me cayó plata extra» baja de 4,28 a 2,29:1.
+- Que A tiene poco margen: la luminancia del rojo tiene que quedar entre 0,1817 y 0,1833 para pasar las dos cuentas. Si se cambia un poco el tono, se rompe una de las dos.
+- Una prueba que puede fallar: que el botón de noche dé 4,5:1 o más y que de día no cambie nada (`/mnt/project-files/diseno/rojo-noche-20oct/scripts/medir.py` con su `assert`; la copia de hoy da 2,42 y falla).
+
 ## Cómo llegué aquí
 - Supuse que el fondo del botón es el panel `.confirm`: en las capturas, la hoja de atrás tiene el mismo tono.
 - El SSIM mide parecido, no si se nota en un iPhone. Por eso pido verlo en el teléfono antes de subirlo.
