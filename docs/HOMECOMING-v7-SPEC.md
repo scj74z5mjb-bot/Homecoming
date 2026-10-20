@@ -2651,7 +2651,22 @@ Columna «Línea»: la frase de arriba. «Cajitas»: rótulo → número. «Abaj
 **Meses:** «1 mes» con 1 (`month_one`, ya existe) y «{n} meses» (`wi_months`) con 2 o más; nunca «1 meses». Hoy `wi_months` no tiene singular, y la frase de la v7.64 puede decir «1 meses». **Intereses en ₡0:** la cajita de intereses no sale cuando el número redondeado es ₡0 [sin fuente]; si no sale ninguna cajita, queda solo la línea «El mes en que terminás todo no cambia.».
 
 | Caso (rama de `shWhatIf()`) | Línea | Cajitas | Abajo |
-|
+|---|---|---|---|
+| Pago extra que no termina ninguna deuda | Va a {name}. | Terminás antes → {dm} meses (solo si {dm} > 0) · Menos intereses → {di} (solo si redondeado no es ₡0) | si {dm} = 0: «El mes en que terminás todo no cambia.» |
+| Igual, pero los intereses suben (8e.8) | Va a {name}. | Terminás antes → {dm} meses (si > 0) · **Más intereses** → {di} sin signo | igual |
+| Solo compras a cuotas (cierre de la v7.60, D1) | (ninguna) | Terminás antes → {dm} meses (solo si > 0). Sin cajita de intereses: con compras sin intereses da ₡0 [sin fuente] | si {dm} = 0: «El mes en que terminás todo no cambia.» |
+| Termina una deuda, sin sobrante | {name} queda pagada. | como arriba | igual + la instrucción `wi_extra_how` |
+| Termina varias, sin sobrante | Quedan pagadas {names}. | como arriba | igual + `wi_extra_how` |
+| Termina una y sobra | {name} queda pagada. Los otros {rest} van a {next}. | como arriba | igual + `wi_extra_how` |
+| Termina varias y sobra | Quedan pagadas {names}. Los otros {rest} van a {next}. | como arriba | igual + `wi_extra_how` |
+| Termina todas, exacto | Quedan pagadas todas tus deudas. | (ninguna, como la maqueta) | `wi_extra_how` |
+| Termina todas y sobra | Quedan pagadas todas tus deudas. Los otros {rest} son tuyos: ponelos en tu ahorro. | (ninguna) | `wi_extra_how` |
+| Me entra más | (ninguna) | Más al mes → {amt} · Va al plan → {half} · Para vos → {half} · Terminás antes → {n} meses (solo si > 0) | si son 0 meses: «El mes en que terminás todo no cambia.» [sin fuente: la maqueta muestra «0 meses»] |
+| Gasto sorpresa que el ahorro cubre entero | Tu ahorro lo cubre entero. El plan no se mueve. | Te quedan → {f − v} · Alcanzan para → {meses} «de lo básico» | — |
+| Gasto sorpresa que el ahorro cubre a medias | (ninguna) | Tu ahorro cubre → {f} · Sale de tus pagos → {v − f} · Terminás después → {dm} meses (solo si > 0) | si {dm} = 0: «El mes en que terminás todo no cambia.» |
+| Sin ingreso, con ahorro | (ninguna) | Tu ahorro cubre → {meses} «lo básico y tus pagos» | «Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco…» (`wi_job_t`) |
+
+(Nota del que construye, 20 oct: la tabla se había cortado al copiarla en 8f6b913; esta es la del borrador, sin cambios. Y una corrección al párrafo de «Meses»: la v7.64 no dice «1 meses»; `plural()` de `t()` lo cambia a «1 mes» desde la v7.50. Igual se usa `month_one` con 1, como dice arriba.)
 
 ### Decisiones del que construye [65-Q] (sin pregunta; Wilmer las puede cambiar)
 
@@ -2672,6 +2687,7 @@ Columna «Línea»: la frase de arriba. «Cajitas»: rótulo → número. «Abaj
 - **65-Q15.** **[aparte] de O1a.** El mes corto es el de la app desde 8e 11 B («ago.», «sept.»), no el de la maqueta («ago», sin punto). Va con foto en las notas de la tanda. Lo posterior y lo que se decidió sobre eso manda: 8e 11 B (17 oct) decidió justo el mes corto; O1a (9 oct) y la foto de 8f 13 A decidían cuántas líneas. Si Wilmer prefiere sin punto, cambia en toda la app, no solo aquí.
 
 - **65-Q16 · El resumen cerrado de «Ya pagué» puede ir en dos renglones.** «Intereses y pólizas ₡106,167 · 17 de octubre de 2026» no cabe en uno a 440 ni a 320 (fotos p10). Se acepta en dos renglones, sin cortar con «…»; «Cambiar intereses o fecha» va en uno y el «›» queda arriba a la derecha (6m.9). Prueba: en `t65-p33`, a 320, 390 y 440, con las dos letras, el resumen ocupa uno o dos renglones, nunca tres, y no tiene texto escondido (`scrollWidth` ≤ `clientWidth`); falla con un mutante que lo corta en uno con `text-overflow: ellipsis`.
+- **65-Q18 · ¿Y si…? con una sola cajita y sin la caja de color.** Como la maqueta (`pxDuo` con una: `one`; `pxPlain`): una cajita sola va a todo el ancho; cuando hay cajitas, el resultado no lleva la caja de color de `.result` (sin fondo, borde ni relleno); sin cajitas (todas pagadas, «Primero hay que cubrir…», «Sin ingreso y sin ahorro…»), la caja queda como hoy.
 - **65-Q17 · Tres cajitas en ¿Y si…?** (salen con «Gasto sorpresa» a medias, y con «Me entra más» cuando no se mueve ningún mes: sin «Terminás antes» quedan «Más al mes», «Va al plan» y «Para vos»; el pago extra lleva dos como mucho). Como la maqueta (`pxDuo`, la grilla de dos columnas de 6m.2): dos arriba y la tercera abajo a la izquierda, del mismo ancho, sin estirarse; debajo de 360 px, las tres en columna. Con cuatro («Me entra más»), 2 × 2. Prueba: en `t65-wi`, a 320, 390 y 440, con las dos letras, las cajitas de una misma hoja miden lo mismo de ancho, ninguna se sale de la pantalla y los números no se cortan; falla con un mutante que estira la tercera a todo el ancho.
 
 ### Orden de los commits [65-Q14]
