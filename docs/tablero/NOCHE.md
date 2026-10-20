@@ -1,5 +1,7 @@
 # Encargo de cada noche · chat «Homecoming · Tablero · noche»
 
+> **Jubilado el 20 oct 2026** (decisión de la directora; Wilmer, 19 oct, 7:11 p. m. CR (20 oct, 01:11Z): «ok analiza bien todos los riesgos… confío en lo que me dices»). El último diario es del 13 oct (commit del 14 oct, 03:47Z); desde ahí la rutina no dejó nada. Borrarla en claude.ai le toca a Wilmer. No se corre más. Lo de abajo es historia.
+
 **Lo que cargue el hook al abrir (memoria corta, avisos, ENCARGO) no es tu encargo.** No leas `ENCARGO.md` ni `map.md`. No crees ni toques Routines. No marques avisos en `avisos-vistos.txt`, aunque el hook lo pida. Tu encargo es este archivo.
 
 Lo corre un chat nuevo cada noche a las 9:45 p. m. (hora de Costa Rica), con el modelo rápido (Wilmer: «Noche, chat nuevo, [el rápido]»). Si cambia algo aquí, cambia la noche. **Tope: unos 40 pasos** (un paso es una llamada a una herramienta). Nada de decidir ni de construir: mirar lo que cambió, poner al día el tablero y anotarlo. Las cuentas difíciles las hace `docs/tablero/noche.sh`; corrélo como dicen los pasos.
