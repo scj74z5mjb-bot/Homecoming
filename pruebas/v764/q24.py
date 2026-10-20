@@ -100,6 +100,9 @@ async def caso(nueva):
     cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != v}
     nuevos = {p: v for p, v in raiz.items() if p not in base}
     color = {p: v for p, v in nuevos.items() if v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')}
+    # v7.72 (spec 6n): --calle, el color de la calle del arte, va solo en la bienvenida (regla body.onb-barrio; la de día empieza con :root.light). Se informa y no cuenta.
+    R['info_raiz_calle_v772'] = {p: v for p, v in color.items() if 'body.onb-barrio' in p and p.endswith(' --calle')}
+    color = {p: v for p, v in color.items() if p not in R['info_raiz_calle_v772']}
     R['info_raiz_cambiados'] = cambiados
     R['info_raiz_nuevos'] = nuevos
     R['ok_raiz_igual_a_la_v763'] = not cambiados
