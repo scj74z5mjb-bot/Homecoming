@@ -310,6 +310,8 @@ async def n06(nueva):
         await pg.fill('#onbName', ''); await pg.click('[data-action=onb-skip]'); await esperar(pg, 400)
     for v in ('100000', '20000', '900000'):
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
+    if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
@@ -399,6 +401,8 @@ async def n07(nueva):
         R['ok_nombre_corta_30'] = False; R['ok_nombre_sin_sacudida'] = False
     for v in ('100000', '20000', '900000'):
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
+    if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
@@ -519,6 +523,7 @@ async def n09(nueva):
         await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
         for v in ('100000', '20000', '900000'):
             await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
         R['revelacion'] = await pg.evaluate("document.querySelector('.onb-reveal').textContent.replace(/\\s+/g,' ')")
         R['ok_revelacion_con_el_nombre_como_texto'] = (raro + ', tu saldo es información') in R['revelacion']
         R['ok_revelacion_sin_html'] = await pg.evaluate("!document.querySelector('.onb-reveal b')")

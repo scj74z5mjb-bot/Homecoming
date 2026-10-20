@@ -43,7 +43,7 @@ async def main(R):
       # unión con el prototipo (spec 6l F5, Ajustes B): el respaldo está detrás de «Tu respaldo ›» y los archivos, de «Más ›»
       if puerta: await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
     async def bienvenida(pg):
-      await pg.evaluate("onbData.debt=900000;onbData.pay=50000;onbData.sal=700000;onbStep=5;render()")
+      await pg.evaluate("onbData.debt=900000;onbData.pay=50000;onbData.sal=700000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.click('[data-action=onb-finish]'); await w(pg,150); await pg.click('#tourSkip'); await w(pg)
     async def restaurar(pg,f):
       await ajustes(pg); await pg.set_input_files('#restoreFile',f); await w(pg,500)

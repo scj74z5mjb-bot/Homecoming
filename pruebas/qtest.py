@@ -342,7 +342,7 @@ async def q11(nueva):
     await inyectar(pg, est_ajustes())
     await abrir_ajustes(pg)
     R['filas'] = await filas(pg)
-    R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡800,000',
+    R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡800,000',
                                        'Día de pago 24', 'Ahorro al mes ₡60,000', 'Idioma Español', 'Tema Claro']
     # v7.64 · spec 6m.13 b y c: «Moneda ₡ ›» (con el símbolo elegido a la derecha) va justo encima de «Más», con el aspecto de Idioma y Tema
     R['ok_respaldo_y_mas'] = len(R['filas']) == 11 and R['filas'][8] == 'Tu respaldo' and R['filas'][9] == 'Moneda ₡' and R['filas'][10].startswith('Más')
@@ -387,18 +387,22 @@ async def q13(nueva):
 
     async def poner(rotulo, campo, valor):
         await fila(pg, rotulo)
+        if campo == 'sSal':   # v7.66 · spec 6o.2 b: la hoja del ingreso abre con cajitas; el campo está detrás de «Cambiar»
+            await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)
         ok = await pg.locator('#' + campo).count() == 1 and await titulo(pg) == rotulo
         await pg.fill('#' + campo, valor); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+        if campo == 'sSal' and await pg.locator('#sheetBody #ingCajitas').count():   # v7.66 · «Guardar» vuelve a las cajitas; su «Atrás», a Ajustes
+            await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 500)
         return ok and await titulo(pg) == 'Ajustes'
     R['ok_sal0'] = await poner('Lo que te llega al mes', 'sSal', '0') and await pg.evaluate("S.salary") == 1450000
     R['ok_sal'] = await poner('Lo que te llega al mes', 'sSal', '1,200,000') and await pg.evaluate("S.salary") == 1200000
-    R['ok_hrs'] = await poner('Horas que trabajás al mes', 'sHrs', '') and await pg.evaluate("S.hours") == 173
+    R['ok_hrs'] = await poner('Horas que trabajás a la semana', 'sHrs', '') and await pg.evaluate("S.hours") == 173
     R['ok_ess'] = await poner('Lo básico al mes', 'sEss', '500000') and await pg.evaluate("S.essentials") == 500000
     R['ok_dia45'] = await poner('Día de pago', 'sPay', '45') and await pg.evaluate("S.payday") == 31
     R['ok_dia0'] = await poner('Día de pago', 'sPay', '0') and await pg.evaluate("S.payday") == 1
     R['ok_ahorro'] = await poner('Ahorro al mes', 'sFund', '75000.6') and await pg.evaluate("S.fund.monthly") == 75001
     R['filas'] = (await filas(pg))[:6]
-    R['ok_filas_nuevas'] = R['filas'] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,200,000', 'Horas que trabajás al mes 173', 'Lo básico al mes ₡500,000', 'Día de pago 1', 'Ahorro al mes ₡75,001']
+    R['ok_filas_nuevas'] = R['filas'] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,200,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡500,000', 'Día de pago 1', 'Ahorro al mes ₡75,001']
     await pg.reload(); await esperar(pg, 700)
     R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 1, 75001]
     R['errores'] = errs; await ctx.close(); return R
@@ -411,7 +415,7 @@ async def q14(nueva):
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, est_ajustes())
     await abrir_ajustes(pg)
-    for rotulo, llega, lee, v in (('Lo que te llega al mes', 'S.salary=999000', 'S.salary', 999000), ('Horas que trabajás al mes', 'S.hours=150', 'S.hours', 150),
+    for rotulo, llega, lee, v in (('Lo que te llega al mes', 'S.salary=999000', 'S.salary', 999000), ('Horas que trabajás a la semana', 'S.hours=150', 'S.hours', 150),
                                   ('Lo básico al mes', 'S.essentials=700000', 'S.essentials', 700000), ('Día de pago', 'S.payday=12', 'S.payday', 12),
                                   ('Ahorro al mes', 'S.fund.monthly=55000', 'S.fund.monthly', 55000)):
         await fila(pg, rotulo)
@@ -450,8 +454,10 @@ async def q16(nueva):
     # spec 6l T6 opción A: el recibo se quitó; «Te llega al mes» de «Tu mes» (Tu plata) abre la misma hoja chica
     await pg.evaluate("tab='savings';render()"); await esperar(pg, 500)
     await pg.click('#payOrder [data-action=settings][data-f=sSal]'); await esperar(pg, 500)
+    await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)   # v7.66 · spec 6o.2 b: el campo, detrás de «Cambiar»
     R['ok_abre_salario'] = await titulo(pg) == 'Lo que te llega al mes' and await pg.locator('#sSal').count() == 1
     await pg.fill('#sSal', '1300000'); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+    await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 500)   # v7.66 · «Guardar» vuelve a las cajitas; su «Atrás» cierra
     R['ok_tu_mes_al_dia'] = not await pg.evaluate("sheetOpen()") and '₡1,300,000' in await pg.inner_text('#payOrder') and await pg.evaluate("S.salary") == 1300000   # antes ok_vuelve_al_recibo
     await ctx.close()
     for W in (320, 360, 390):
@@ -1329,7 +1335,7 @@ async def q45(nueva):
     await abrir_ajustes(pg)
     R['filas'] = (await filas(pg))[:6]
     R['ok_sin_null'] = not any('null' in f for f in R['filas']) and 'null' not in await pg.evaluate("document.getElementById('view').innerText")   # spec 6l T4d
-    R['ok_dia_1_y_horas_raya'] = 'Día de pago 1' in R['filas'] and 'Horas que trabajás al mes —' in R['filas']
+    R['ok_dia_1_y_horas_raya'] = 'Día de pago 1' in R['filas'] and 'Horas que trabajás a la semana —' in R['filas']
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -1342,8 +1348,10 @@ async def q46(nueva):
         await inyectar(pg, est_ajustes(name='Ana'))
         await abrir_ajustes(pg)
         await pg.click('#view .set-scr [data-k=sal]'); await esperar(pg, 500)   # spec 6l T4d
+        await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)   # v7.66 · spec 6o.2 b
         await pg.fill('#sSal', '1000000000000000000000')
-        await pg.click('#sheetBody [data-action=set-save]'); await esperar(pg, 700)
+        await pg.click('#sheetBody [data-action=ing-save]'); await esperar(pg, 700)
+        await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 600)
         m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].map(b=>{const d=b.querySelector('.dl').getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
           return {filas:o,sw:[document.documentElement.scrollWidth,document.documentElement.clientWidth]}}""")   # spec 6l T4d
         R[f'w{W}'] = m

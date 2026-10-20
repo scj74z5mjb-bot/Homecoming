@@ -28,7 +28,7 @@ FIRMA_JS = "()=>{" + CAJITAS_JS + """const V=document.getElementById('view');let
  for(const e of V.querySelectorAll('*')){if(!vis(e))continue;const c=getComputedStyle(e);
   rel+=px(c.paddingTop)+px(c.paddingBottom)+px(c.paddingLeft)+px(c.paddingRight)+px(c.marginTop)+px(c.marginBottom)+(c.display.includes('grid')||c.display.includes('flex')?px(c.rowGap)+px(c.columnGap):0);
   if(e.closest('.mw-dot'))continue;
-  if([...e.childNodes].some(t=>t.nodeType===3&&n(t.textContent)))letras.push(n(e.textContent).slice(0,16)+'|'+c.fontSize)}
+  if([...e.childNodes].some(t=>t.nodeType===3&&n(t.textContent)))letras.push(n(e.textContent).slice(0,16)+'|'+c.fontSize+(e.matches('.cajita .num.lg,.cajita .num.xl')?'|fit':''))}
  const cols=grupos(V).map(g=>{const k=[...g.children].filter(vis).map(x=>x.getBoundingClientRect());return k.length>1&&k.every(r=>Math.abs(r.left-k[0].left)<1.5)});
  return {relleno:Math.round(rel*10)/10,letras,columna:cols}}"""
 
@@ -53,7 +53,9 @@ def misma_densidad(f, ref):
 def letra_igual(f, ref):
     if len(f['letras']) != len(ref['letras']):
         return False, 'distinta cantidad de elementos con letra'
-    dif = [[a, b] for a, b in zip(f['letras'], ref['letras']) if a.split('|')[-1] != b.split('|')[-1]]
+    # v7.66: un número de cajita que fitCajitas achicó porque no cabe a lo ancho (.num.lg / .num.xl, de la v7.64) no es la densidad: no se compara.
+    # Pasa con «Por día» (6o.1 b): a 390 va al lado de la de los días y «unos ₡12,000» baja a 18 px; a 320 va en columna y cabe a 22 px
+    dif = [[a, b] for a, b in zip(f['letras'], ref['letras']) if not (a.endswith('|fit') or b.endswith('|fit')) and a.split('|')[1] != b.split('|')[1]]
     return dif == [], dif[:5]
 
 

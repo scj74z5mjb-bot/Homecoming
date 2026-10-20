@@ -26,7 +26,7 @@ MED=r"""()=>{const sh=document.getElementById('sheet'),open=sheetOpen(),root=ope
  for(const e of root.querySelectorAll('*')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.right>W+0.5||r.left<-0.5)d.fuera.push((e.id||e.className||e.tagName).toString().slice(0,30));}
  if(root.scrollWidth>root.clientWidth+1)d.fuera.push('scroll-horizontal');
  return d;}"""
-SHEETS=["shSettings();shSetField('sal')","shSettings();shSetField('lang')","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1');document.querySelectorAll('#sheet details').forEach(x=>x.open=true)","shExtra()","shEss()","shBudget()","shFund('add')","shFund('use')","shYearly(S.yearly[0].id)","shYearly('')","shYearlyView(S.yearly[0].id)","shHist('d1')","shTotal()","shSyncJoin()","shSetField('name')","shSetField('sal')","shSetField('pay')","shSetField('lang')","shSetField('theme')"]  # 16a (6l Q): las hojas chicas de Ajustes  # spec 6l T6: sin shUntil (el recibo se quitó)
+SHEETS=["shSettings();shSetField('sal')","shSettings();shIng(true)","shSettings();shSetField('lang')","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1');document.querySelectorAll('#sheet details').forEach(x=>x.open=true)","shExtra()","shEss()","shBudget()","shFund('add')","shFund('use')","shYearly(S.yearly[0].id)","shYearly('')","shYearlyView(S.yearly[0].id)","shHist('d1')","shTotal()","shSyncJoin()","shSetField('name')","shSetField('sal')","shSetField('pay')","shSetField('lang')","shSetField('theme')"]  # 16a (6l Q): las hojas chicas de Ajustes  # spec 6l T6: sin shUntil (el recibo se quitó)
 async def main():
   R={}
   async with async_playwright() as p:

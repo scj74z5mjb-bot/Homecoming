@@ -7,6 +7,9 @@ CHROME=_os.environ.get('CHROME') or None
 # Falla con v7.50 (caso 2) y con el parche de la ronda 1 (caso 3). Reloj fijo, zona CR, blur real (sin dispatch_event), assert, JSON.
 # v7.64 (spec L32 7c-a y 7c-b): el aguinaldo ya no está en Tu plata; vive en la hoja «Lo que te llega al mes» (#agui, debajo del ingreso). El paso «Tu aguinaldo» de Hoy abre esa hoja con el foco en el campo
 # (antes llevaba a Tu plata); el monto se guarda al salir del campo; «Atrás» (set-back) cierra la hoja. El caso 4 abre la hoja desde la fila «Te llega al mes» de Tu plata.
+# v7.66 (spec 6o.2 b y 66-Q4; Wilmer 20 oct, «2A»): la hoja es de cajitas con «Cambiar»; el campo es #sAgui y se guarda con «Guardar» (ya no al salir del campo);
+# el paso abre la hoja con los campos abiertos y el foco en #sAgui; «Atrás» con los campos abiertos vuelve a las cajitas y el de las cajitas cierra la hoja.
+# Lo que mide esta prueba (el año del aguinaldo y el paso) no cambia: solo cómo se escribe y cómo se sale.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -25,10 +28,12 @@ async def main():
     estado="({pasos:"+pasos+",monto:S.aguinaldo,year:S.aguiYear===undefined?null:S.aguiYear,dom:document.querySelectorAll('[data-step=agui]').length})"
     async def tocar_paso(pg):
       await pg.click('[data-step=agui] .step'); await pg.wait_for_timeout(400)
-    async def escribir(pg,monto):   # escribir y salir del campo con Tab: el navegador decide si dispara «change»
-      await pg.fill('#agui',monto); await pg.press('#agui','Tab'); await pg.wait_for_timeout(300)
+    async def escribir(pg,monto):   # v7.66: «Cambiar» si hace falta, escribir y «Guardar» (antes: salir del campo con Tab)
+      if not await pg.locator('#sAgui').count(): await pg.click('#sheet [data-action=ing-edit]'); await pg.wait_for_timeout(350)
+      await pg.fill('#sAgui',monto); await pg.click('#sheet [data-action=ing-save]'); await pg.wait_for_timeout(400)
     async def a_hoy(pg):
-      if await pg.evaluate("sheetOpen()"): await pg.click('#sheet [data-action=set-back]'); await pg.wait_for_timeout(450)   # v7.64: «Atrás» de la hoja del ingreso
+      for _ in range(2):   # v7.66: «Atrás» de los campos vuelve a las cajitas; el de las cajitas cierra la hoja
+        if await pg.evaluate("sheetOpen()"): await pg.click('#sheet .set-back button'); await pg.wait_for_timeout(450)
       await pg.click('.tabs [data-tab=today]'); await pg.wait_for_timeout(400)
 
     # 1 · ejemplo (aguinaldo ya anotado) el 15 de noviembre de 2026: el paso no sale; con 0 sí; al anotarlo se va y queda con el año
@@ -54,9 +59,9 @@ async def main():
 
     # 3 · el aguinaldo es el mismo: tocar el paso, mirar y volver a Hoy lo cierra, sin cambiar el monto (con el parche de la ronda 1 se quedaba pegado)
     await tocar_paso(pg)
-    R['3_hoja']=await pg.evaluate("({tab:tab,abierta:sheetOpen(),foco:document.activeElement&&document.activeElement.id,campo:document.getElementById('agui').value,monto:S.aguinaldo,year:S.aguiYear})")
-    assert R['3_hoja']['tab']=='today' and R['3_hoja']['abierta'] and R['3_hoja']['foco']=='agui' and R['3_hoja']['monto']==1500000 and R['3_hoja']['year']==2027 and R['3_hoja']['campo'].replace(' ','').replace(' ','').replace('.','').replace(',','')=='1500000',R
-    await pg.focus('#agui'); await pg.press('#agui','Tab'); await pg.wait_for_timeout(300)   # solo entrar y salir del campo
+    R['3_hoja']=await pg.evaluate("({tab:tab,abierta:sheetOpen(),foco:document.activeElement&&document.activeElement.id,campo:document.getElementById('sAgui').value,monto:S.aguinaldo,year:S.aguiYear})")
+    assert R['3_hoja']['tab']=='today' and R['3_hoja']['abierta'] and R['3_hoja']['foco']=='sAgui' and R['3_hoja']['monto']==1500000 and R['3_hoja']['year']==2027 and R['3_hoja']['campo'].replace(' ','').replace(' ','').replace('.','').replace(',','')=='1500000',R
+    await pg.focus('#sAgui'); await pg.press('#sAgui','Tab'); await pg.wait_for_timeout(300)   # solo entrar y salir del campo
     await escribir(pg,'1500000')                                                             # escribir el mismo monto
     await a_hoy(pg)
     R['3_mismo_monto']=await pg.evaluate(estado)
@@ -68,7 +73,7 @@ async def main():
     await pg.evaluate("S.aguiYear=2027;save()"); await recargar(pg,'2028-11-10T10:00:00-06:00')
     R['4_nov_2028']=await pg.evaluate(pasos); assert 'agui' in R['4_nov_2028'],R
     await pg.click('.tabs [data-tab=savings]'); await pg.wait_for_timeout(400)
-    assert await pg.evaluate("!document.getElementById('agui')"),'Tu plata ya no trae el aguinaldo'
+    assert await pg.evaluate("!document.getElementById('agui')&&!document.getElementById('sAgui')"),'Tu plata ya no trae el aguinaldo'
     await pg.click('#payOrder [data-f=sSal]'); await pg.wait_for_timeout(500); await escribir(pg,'1600000'); await a_hoy(pg)
     R['4_otro_monto']=await pg.evaluate(estado)
     assert 'agui' not in R['4_otro_monto']['pasos'] and R['4_otro_monto']['monto']==1600000 and R['4_otro_monto']['year']==2028,R

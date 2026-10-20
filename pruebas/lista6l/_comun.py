@@ -118,6 +118,8 @@ async def bienvenida(pg, debt='100000', pay='50000', sal='900000', ingles=False)
         await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in (debt, pay, sal):
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
+    if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
     await cerrar_recorrido(pg)
     await sin_consejos(pg)

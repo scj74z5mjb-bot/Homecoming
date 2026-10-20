@@ -28,7 +28,7 @@ async def main():
       await pg.goto(url); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def con_emojis(pg):
       # datos que ya traen el emoji entero (un respaldo de v7.49 o el otro teléfono), después de la bienvenida
-      await pg.evaluate("onbData.debt=900000;onbData.pay=60000;onbData.sal=700000;onbStep=5;render()")
+      await pg.evaluate("onbData.debt=900000;onbData.pay=60000;onbData.sal=700000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
       await pg.evaluate("(a)=>{S.name=a[0];S.debts=[{id:'dz',name:a[1],type:'loan',onb:false,balance:900000,apr:20,min:45000,due:12,ins:0}];S.yearly=[{id:'yz',name:a[2],amount:60000,month:5}];S.planDone=true;S.budget=60000;S.toured=true;save();render();}",[NOMBRE,DEUDA,ANUAL])
       await pg.wait_for_timeout(300)
@@ -54,6 +54,7 @@ async def main():
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('#onbName'); await pg.keyboard.insert_text(NOMBRE); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
         for v in ('4.000.000','150.000','700.000'):
           await pg.fill('#onbIn',v); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
+        await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes)
         await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(300)
         if await pg.evaluate("tourI>=0"): await pg.evaluate("endTour()")
         await pg.wait_for_timeout(200)

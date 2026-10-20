@@ -43,15 +43,16 @@ async def main():
       await pg.fill('#onbIn','60000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
       antes=await estado(pg); await recargar(pg); despues=await estado(pg)
       R['b2']={'antes':{k:antes[k] for k in ('step','data','eyebrow')},'despues':{k:despues[k] for k in ('onb','step','data','eyebrow','lang')},'campo':await pg.evaluate("(document.getElementById('onbIn')||{}).value")}
-      assert antes['step']==4 and antes['data']=={'debt':500000,'pay':60000,'sal':0,'name':'Ana'},R['b2']
+      assert antes['step']==4 and antes['data']=={'debt':500000,'pay':60000,'sal':0,'name':'Ana','hw':0,'hwSup':False,'hwOther':False},R['b2']   # v7.66 · U6: el borrador lleva también las horas
       assert despues['onb'] and despues['step']==4 and despues['data']==antes['data'] and despues['eyebrow']==antes['eyebrow'] and R['b2']['campo']=='',R['b2']
       await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
       R['b2_atras']=await pg.evaluate("({step:onbStep,campo:document.getElementById('onbIn').value})")
       assert R['b2_atras']=={'step':3,'campo':'60,000'},R['b2_atras']
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
       await pg.fill('#onbIn','950000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+      await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(500)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» son 40 h (173 al mes), las horas de antes
       R['b2_final']=await pg.evaluate("({step:onbStep,horas:+document.getElementById('revealNum').dataset.roll,nombre:document.querySelector('.onb-reveal').textContent.includes('Ana')})")
-      assert R['b2_final']=={'step':5,'horas':round(500000/(950000/173)),'nombre':True},R['b2_final']   # spec 6l N: el nombre se pregunta otra vez en la bienvenida
+      assert R['b2_final']=={'step':6,'horas':round(500000/(950000/173)),'nombre':True},R['b2_final']   # spec 6l N: el nombre se pregunta otra vez en la bienvenida
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(400)
       R['b2_app']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),name:S.name,salary:S.salary,budget:S.budget,balance:S.debts[0].balance,draft:localStorage.getItem(KEY+'.onb')})")
       assert R['b2_app']=={'onb':False,'name':'Ana','salary':950000,'budget':60000,'balance':500000,'draft':None},R['b2_app']
@@ -73,13 +74,13 @@ async def main():
     if quiero('b4'):
       ctx,pg,errs=await nueva()
       await pg.click('[data-action=onb-lang][data-l=en]'); await pg.wait_for_timeout(200)
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
       await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.click('#view [data-action=more]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
       antes=await estado(pg); await recargar(pg); despues=await estado(pg)
       R['b4']={'antes':{k:antes[k] for k in ('onb','step','lang')},'despues':{k:despues[k] for k in ('onb','step','lang','html','langOn','data')}}
       assert antes['onb'] and antes['step']==0 and antes['lang']=='en',R['b4']
-      assert despues['onb'] and despues['step']==0 and despues['lang']=='en' and despues['html']=='en' and despues['langOn']=='Español' and despues['data']=={'debt':0,'pay':0,'sal':0,'name':''},R['b4']
+      assert despues['onb'] and despues['step']==0 and despues['lang']=='en' and despues['html']=='en' and despues['langOn']=='Español' and despues['data']=={'debt':0,'pay':0,'sal':0,'name':'','hw':0,'hwSup':False,'hwOther':False},R['b4']
       allerr+=errs; await ctx.close()
 
     # b5 · borrador roto o malicioso: la app arranca, el paso se acota a lo respondido, los montos raros cuentan 0, el nombre no ejecuta HTML, un idioma raro se ignora
@@ -104,14 +105,18 @@ async def main():
       # borrador completo y válido: se retoma en el resultado, en inglés, con las horas correctas
       ctx,pg,errs=await nueva()
       await pg.evaluate("localStorage.setItem(KEY+'.onb',JSON.stringify({s:5,d:{debt:500000,pay:60000,sal:950000,name:'Ana'},l:'en'}))"); await recargar(pg)
+      # v7.66 · spec 6o.3 (U6): un borrador de antes (sin horas) en el paso 5 se retoma en la pregunta de horas, no en el resultado; con «No sé» (40 h, 173 al mes) da las horas de antes
+      R['b5_valido_horas']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),step:onbStep,lang:S.lang,pregunta:document.querySelectorAll('[data-action=onb-hw]').length,rev:!!document.getElementById('revealNum')})")
+      assert R['b5_valido_horas']=={'onb':True,'step':5,'lang':'en','pregunta':4,'rev':False},R['b5_valido_horas']
+      await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(500)
       R['b5_valido']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),step:onbStep,lang:S.lang,horas:+document.getElementById('revealNum').dataset.roll,en:document.querySelector('.onb-reveal').textContent.includes(t('ob_enter'))})")
-      assert R['b5_valido']=={'onb':True,'step':5,'lang':'en','horas':round(500000/(950000/173)),'en':True},R['b5_valido']
+      assert R['b5_valido']=={'onb':True,'step':6,'lang':'en','horas':round(500000/(950000/173)),'en':True},R['b5_valido']
       allerr+=errs; await ctx.close()
 
     # b6 · con la app ya armada, un borrador viejo se ignora y se borra
     if quiero('b6'):
       ctx,pg,errs=await nueva()
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
       await pg.evaluate("localStorage.setItem(KEY+'.onb',JSON.stringify({s:3,d:{debt:1,pay:1,sal:0,name:'Z'},l:'en'}))"); await recargar(pg)
       R['b6']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),lang:S.lang,debts:S.debts.length,draft:localStorage.getItem(KEY+'.onb')})")

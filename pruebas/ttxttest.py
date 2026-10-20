@@ -137,6 +137,8 @@ async def bienvenida(pg, debt='100000', pay='20000', sal='900000'):
         await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in (debt, pay, sal):
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
+    if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
     await cerrar_recorrido(pg); await sin_consejos(pg)
 
@@ -784,7 +786,7 @@ async def q1d(nueva):
                 ctx, pg, errs = await nueva()
                 ob = 500000 + sum(d['balance'] for d in own)
                 await pg.evaluate("l=>{S.lang=l}", lang)
-                await pg.evaluate("([ob,pay])=>{onbData.debt=ob;onbData.pay=pay;onbData.sal=1200000;onbStep=5;render()}", [ob, max(5000, round(ob * .05, -3))])
+                await pg.evaluate("([ob,pay])=>{onbData.debt=ob;onbData.pay=pay;onbData.sal=1200000;onbStep=6;render()}", [ob, max(5000, round(ob * .05, -3))])   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
                 await pg.click('[data-action=onb-finish]'); await esperar(pg, 250)
                 try: await pg.click('#tourSkip', timeout=1500)
                 except Exception: pass

@@ -154,6 +154,8 @@ async def bienvenida(pg, deuda='1000000'):
         await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
     for v in (deuda, '180000', '950000'):   # 22 (6l O y P): con 3 500 000, lo anotado en estos casos (3 250 000) deja «Faltan de anotar» (250 000) y sale como fila fija en el paso 5; estos casos son de L, no de K, y esperan solo las dos deudas: van con 1 000 000. c21 va con 3 500 000 (revisión de v7.55, indep 2)
         await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
+    if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]')
     await pg.wait_for_timeout(150)
     await pg.click('#tourSkip')

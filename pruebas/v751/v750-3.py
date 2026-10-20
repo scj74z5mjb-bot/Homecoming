@@ -28,7 +28,7 @@ async def main():
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(url); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def bienvenida(pg):
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     async def ejemplo(pg):
       await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
@@ -79,9 +79,10 @@ async def main():
           await pg.evaluate("closeSheet(true);tab='today';render()"); await pg.wait_for_timeout(400)
           h0=await hora(pg); e0=await pg.evaluate("(S.earned||[]).slice()")
           await pg.evaluate("shSettings('sSal')"); await pg.wait_for_timeout(300)   # 16a (6l Q)
+          await pg.click('[data-action=ing-edit]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.2 b: el campo, detrás de «Cambiar»
           await poner(pg,'#sSal','₡950.000'+LRM,modo)
           campo=await pg.evaluate("$('sSal').value")
-          await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(600)
+          await pg.click('[data-action=ing-save]'); await pg.wait_for_timeout(600)   # v7.66 · «Guardar» de la hoja del ingreso
           await pg.evaluate("closeSheet(true);tab='today';render()"); await pg.wait_for_timeout(400)
           sal=await pg.evaluate("S.salary"); h1=await hora(pg); e1=await pg.evaluate("(S.earned||[]).slice()")
           await pg.reload(); await pg.wait_for_timeout(500)

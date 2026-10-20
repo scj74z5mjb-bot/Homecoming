@@ -10,7 +10,8 @@ Qué mide, a 390×844, de día, en español y en inglés, el texto como se VE (i
   - el diccionario no cambió: eb_hours, eb_until y eb_next siguen escritos como en la v7.62 (en el diccionario, «Tu próximo pago»).
 Desde la v7.64 (6m.1 f y g; L32 7c-a): las horas y «Hasta tu día de pago» son cajitas de Hoy (ok_control_*_es_una_cajita_de_hoy) y se exigen con la primera letra
 sola en mayúscula; la tarjeta «Tu aguinaldo» se fue de Tu plata (ok_*_savings_sin_tarjeta_del_aguinaldo) y «Tu aguinaldo» (agui_t) se mide en la hoja «Lo que te
-llega al mes» (ajustes > data-k=sal): una vez, en letra normal, sin el rótulo en mayúscula agui_h.
+llega al mes» (ajustes > data-k=sal): una vez, en letra normal, sin el rótulo en mayúscula agui_h. Desde la v7.66 (spec 6o.2 a) agui_t se borró y se mide
+el rótulo de la cajita ing_agui («Aguinaldo») con la misma regla.
 Control: cada rótulo de la lista se encuentra en su pantalla (si no, falla por eso y no por la letra).
 
 Supuestos (el plan no los fija):
@@ -86,12 +87,13 @@ async def caso(nueva):
                 R[f'ok_{lang}_{tab}_{k}_en_mayuscula'] = bool(L) and all(mayus(x['visto']) for x in L)
         # v7.64 (L32 7c-a): en Tu plata ya no hay tarjeta «Tu aguinaldo» (ni su rótulo en mayúscula); el aguinaldo vive en la hoja «Lo que te llega al mes»
         await a_pestana(pg, 'savings')
-        d, L = await rotulo('agui_t', True)
+        # v7.66 (spec 6o.2 a): agui_t se borró; el rótulo del aguinaldo es ahora la cajita ing_agui («Aguinaldo») de la hoja del ingreso
+        d, L = await rotulo('ing_agui', True)
         R[f'info_{lang}_savings_agui_t'] = d
         R[f'ok_{lang}_savings_sin_tarjeta_del_aguinaldo'] = L == []
         await abrir_ajustes(pg)
         R[f'ok_control_{lang}_hoja_ingreso_abre'] = await tocar(pg, '#view [data-action=set-f][data-k=sal]')
-        d, L = await rotulo('agui_t', True)
+        d, L = await rotulo('ing_agui', True)   # v7.66: ing_agui en vez de agui_t (ver arriba); misma regla: una vez y en letra normal
         R[f'info_{lang}_hoja_ingreso_agui_t'] = d
         R[f'ok_control_{lang}_hoja_ingreso_agui_t_esta'] = bool(L)
         # «Tu aguinaldo» (agui_t) se ve UNA vez y tal como está en el diccionario: el título de siempre, sin el rótulo en mayúscula (agui_h, «TU AGUINALDO») que dejó de usarse en la hoja

@@ -35,6 +35,11 @@ async def main():
     R['pay_gt_salary_warned']=await pg.evaluate("document.getElementById('onbErr').textContent")
     await toggle('onb-step3',1)
     await pg.fill('#onbIn','950000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+    # v7.66 · spec 6o.3 b (U6): después de lo que te llega, la pregunta de horas (Paso 4 de 4); lo marcado se queda al cambiar el tema
+    R['hours_step']=await pg.evaluate("onbStep===5&&document.querySelectorAll('[data-action=onb-hw]').length===4")
+    await pg.click('[data-action=onb-hw][data-h="40"]'); await pg.wait_for_timeout(200); await toggle('onb-hours',1)
+    R['hours_kept_after_theme']=await pg.evaluate("onbData.hw===40&&document.querySelector('[data-action=onb-hw][data-h=\"40\"]').getAttribute('aria-pressed')==='true'")
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
     R['reveal']=await pg.evaluate("document.querySelector('.onb .big').textContent"); await toggle('onb-reveal',2)
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(500)  # v7.24: el recorrido sale solo al entrar
     # v7.34 · los consejos de cada pestaña salen a los 700 ms y, con la máquina lenta, tapaban el botón de tema; aquí no se prueban (los prueba v729test)

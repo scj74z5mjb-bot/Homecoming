@@ -438,7 +438,8 @@ async def p08(nueva, mo):
 async def p09(nueva, mo):
     """6l S, D6: «Ajustes queda como la opción a (Q). Sin aviso al guardar (P7)»: guardar un dato en Ajustes no saca «Guardado.» / «Saved.» (control: ya pasa
     con la base). Y «Decidido en el cierre de v7.57» (4): «en Ajustes, el atrás del navegador o el gesto del iPhone con un dato sin guardar también pregunta
-    «¿Salir sin guardar?»» (la base cierra la hoja sin preguntar). «Seguir aquí» la deja abierta con lo escrito; «Salir» la cierra sin guardar. Sin cambios, atrás cierra directo (control)."""
+    «¿Salir sin guardar?»» (la base cierra la hoja sin preguntar). «Seguir aquí» la deja abierta con lo escrito; «Salir» la cierra sin guardar. Sin cambios, atrás cierra directo (control).
+    v7.66 · spec 6o.2 b: el salario abre la hoja con cajitas; los campos salen con «Cambiar», y «Salir» vuelve a las cajitas (otro atrás cierra)."""
     R = {}
     ASK = "()=>({ask:document.getElementById('confirm').classList.contains('open'),txt:document.getElementById('confirmText').textContent,sheet:document.getElementById('sheet').classList.contains('open'),v:(document.getElementById('sSal')||{}).value,sal:S.salary})"
     for lang, pregunta, filaS in (('es', '¿Salir sin guardar?', 'Lo que te llega'), ('en', 'Leave without saving?', 'What comes in')):
@@ -448,6 +449,7 @@ async def p09(nueva, mo):
         await estado_en(pg, ds, lang, salary=900000, payday=24, budget=25000)
         await abrir_ajustes(pg)
         R[f'ok_{lang}_abrio_la_fila'] = await tocar_fila_ajustes(pg, filaS)
+        await pg.click('#sheet [data-action=ing-edit]'); await esperar(pg, 500)   # v7.66 · spec 6o.2 b: la fila abre las cajitas; «Cambiar» abre los campos
         await pg.fill('#sSal', '950000')
         await pg.go_back(); await esperar(pg, 800)
         pr = await pg.evaluate(ASK); R[f'{lang}_atras_sucio'] = pr
@@ -462,7 +464,11 @@ async def p09(nueva, mo):
             if pr3['ask']:
                 await pg.click('#confirmYes'); await esperar(pg, 700)
                 pr4 = await pg.evaluate(ASK); R[f'{lang}_salir'] = pr4
-                R[f'ok_{lang}_salir_cierra_sin_guardar'] = (not pr4['ask']) and (not pr4['sheet']) and pr4['sal'] == 900000
+                # v7.66 · spec 6o.2 b: «Atrás» de los campos vuelve a las cajitas (la hoja sigue abierta, sin guardar); otro atrás la cierra
+                caj = await pg.evaluate("()=>!!document.querySelector('#sheet #ingCajitas')")
+                await pg.go_back(); await esperar(pg, 800)
+                pr4b = await pg.evaluate(ASK); R[f'{lang}_salir_y_atras'] = pr4b
+                R[f'ok_{lang}_salir_cierra_sin_guardar'] = (not pr4['ask']) and pr4['sheet'] and caj and pr4['sal'] == 900000 and (not pr4b['ask']) and (not pr4b['sheet']) and pr4b['sal'] == 900000
             else:
                 R[f'ok_{lang}_salir_cierra_sin_guardar'] = False
         else:
@@ -498,7 +504,8 @@ async def p09(nueva, mo):
         ctx, pg, errs = await abrir(nueva, lang, W=W)
         await estado_en(pg, ds, lang, salary=900000, payday=24, budget=25000)
         await abrir_ajustes(pg); await tocar_fila_ajustes(pg, filaS)
-        await pg.fill('#sSal', '950000'); await pg.click('[data-action=set-save]'); await esperar(pg, 500)
+        await pg.click('#sheet [data-action=ing-edit]'); await esperar(pg, 500)   # v7.66 · 6o.2 b
+        await pg.fill('#sSal', '950000'); await pg.click('[data-action=ing-save]'); await esperar(pg, 500)
         to = await pg.evaluate("()=>{const e=document.getElementById('toast');return e.classList.contains('on')?e.textContent:''}")
         R[f'{lang}_toast'] = to
         R[f'ok_control_{lang}_guardar_no_dice_guardado'] = not re.search(r'guardad|saved', to, re.I) and await pg.evaluate("()=>S.salary") == 950000

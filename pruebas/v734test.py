@@ -1,4 +1,4 @@
-# v7.34 · «Tu plata» (spec 6e9 B, fase 1): los números cuadran con Hoy y el recibo, por semana, el orden cuando te pagan con ✓ que salen de lo anotado,
+# v7.34 · «Tu plata» (spec 6e9 B, fase 1): los números cuadran con Hoy y el recibo, por semana (desde la v7.66, por día: spec 6o.1), el orden cuando te pagan con ✓ que salen de lo anotado,
 # lo básico con ejemplos, la línea de quincena en el salario, el recordatorio del día de pago y los consejos nuevos de la pestaña. Usa assert y reloj fijo.
 import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
@@ -22,8 +22,9 @@ async def main():
     ctx,pg,errs=await nueva()
     R['tab_named_tu_plata']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Tu plata'&&document.querySelector('#view h1').textContent==='Tu plata'")
     R['left_equals_freecash']=await pg.evaluate("document.querySelector('#moneyCard .big').textContent===money(freeCash())")
-    R['week_rule']=await pg.evaluate("(()=>{const f=freeCash(),d=paydays().days,wk=weekAmount();return wk===Math.floor(7*Math.floor(f/d)/1000)*1000&&wk*d/7<=f&&wk%1000===0})()")
-    R['week_shown']=await pg.evaluate("document.getElementById('mnWeek').textContent.includes(money(weekAmount()))")
+    # v7.66 · spec 6o.1 (C1, C2, C7): «Por semana» se quitó; en su lugar la cajita «Por día» (lo que te queda ÷ los días del período, a la centena hacia abajo)
+    R['week_rule']=await pg.evaluate("(()=>{const f=freeCash(),d=paydays().days,dy=dayAmount();return dy===Math.floor(Math.floor(f/d)/100)*100&&dy*d<=f&&dy%100===0&&!document.getElementById('mnWeek')})()")
+    R['week_shown']=await pg.evaluate("document.getElementById('mnDay').textContent.includes(money(dayAmount()))")
     mc=await pg.inner_text('#moneyCard'); R['card_simple']=mc.count('\n\n')<=3 and 'por día' not in mc and 'quincena' not in mc  # v7.34 · pedido de Wilmer: número, una línea y el enlace
     R['card_one_font_line']=await pg.evaluate("document.querySelectorAll('#moneyCard p').length<=2")
     R['card_no_door']=await pg.evaluate("!document.querySelector('#moneyCard .door,#moneyCard [data-action=until]')")  # spec 6l R (R2): Tu plata ya no tiene «Ver de dónde sale ›»; Hoy lo conserva
@@ -39,9 +40,9 @@ async def main():
     ctx,pg,errs=await nueva(320,'dark')
     R['no_overflow_320_dark']=await pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
     await pg.evaluate("S.essentials=0;save();render()"); await w(pg)
-    t0=await pg.inner_text('#moneyCard'); R['no_ess_asks']='Anotá lo básico' in t0 and not await pg.evaluate("!!document.getElementById('mnWeek')")
+    t0=await pg.inner_text('#moneyCard'); R['no_ess_asks']='Anotá lo básico' in t0 and not await pg.evaluate("!!document.getElementById('mnDay')")   # v7.66 · 6o.1 C5: sin lo básico no hay «Por día» (antes mnWeek)
     await pg.evaluate("S.essentials=1400000;save();render()"); await w(pg)
-    t1=await pg.inner_text('#moneyCard'); R['short_no_week']='no alcanza por' in t1.lower() and not await pg.evaluate("!!document.getElementById('mnWeek')") and 'Por semana' not in await pg.inner_text('#payOrder')
+    t1=await pg.inner_text('#moneyCard'); R['short_no_week']='no alcanza por' in t1.lower() and not await pg.evaluate("!!document.getElementById('mnDay')") and 'Por semana' not in await pg.inner_text('#payOrder')
     R['errors_cases']=errs; await ctx.close()
 
     # 3) el orden: los ✓ salen de lo anotado y tocar no cambia números
@@ -70,7 +71,8 @@ async def main():
     await pg.evaluate("tab='savings';render()")
     await pg.evaluate("S.debts=S.debts.filter(d=>debtType(d)!=='card');save();render()"); await w(pg)
     # spec 6l T6: cambiar_before_amount era del recibo (shUntil), que se quitó
-    R['agui_suggests']=await pg.evaluate("t('agui_plan',{amount:'a',fund:'b',debt:'c',name:'d',you:'e'}).includes('te sugiero')")
+    R['agui_suggests']=await pg.evaluate("(S.aguinaldo=500000,S.aguiYear=today().getFullYear(),shSetField('sal'),(document.getElementById('ingSug')||{}).textContent||'').includes('te sugiero')")   # v7.66 · spec 6o.2 c: la sugerencia en filas de la hoja del ingreso (agui_plan se borró)
+    await pg.evaluate("closeSheet(true);S.aguinaldo=0;save()")
     await pg.evaluate("shEss()"); await w(pg); te=await pg.inner_text('#sheetBody')
     R['ess_examples']='Casa, comida, pasajes, recibos' in te and 'ya está en Deudas' in te and 'Lo de vez en cuando' in te  # v7.65 (6n.9 e y anexo A): ess_sheet_b, ess_help y ess_help2 cortas
     await pg.evaluate("closeSheet(true);shSettings('sSal')"); await w(pg); R['settings_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#sheetBody')
@@ -120,15 +122,15 @@ async def main():
     # ✓ de deudas solo si lo pagado cubre el pago del mes
     await pg.evaluate("loadDemo('base');S.lang='es';monthPayments().filter(x=>!x.paid).forEach((x,i)=>S.payments.push({id:'q'+i,debt:x.d.id,date:localISO(),total:Math.round(x.amount/2),interest:0,ins:0}));save();tab='savings';render()"); await w(pg)
     R['partial_no_check']='Pagadas este mes ✓' not in await pg.inner_text('#payOrder')
-    # por semana en dólares
+    # por día en dólares (v7.66 · 6o.1 C2: a la unidad; antes por semana)
     await pg.evaluate("S.cur='$';S.salary=3000;S.essentials=1500;S.budget=600;S.fund.monthly=100;S.yearly=[];S.debts.forEach(d=>{d.min=Math.min(d.min,150)});save();render()"); await w(pg)
-    R['week_in_dollars']=await pg.evaluate("weekAmount()>0&&!!document.getElementById('mnWeek')")
+    R['week_in_dollars']=await pg.evaluate("dayAmount()>0&&dayAmount()===Math.floor(freeCash()/paydays().days)&&!!document.getElementById('mnDay')")
     R['errors_fixes']=errs; await ctx.close()
 
     # 6) inglés
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.lang='en';save();render()"); await w(pg)
-    R['english_tab']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Money'")&('Per week' in await pg.inner_text('#moneyCard'))
+    R['english_tab']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Money'")&('Per day' in await pg.inner_text('#mnTop'))&('Per week' not in await pg.inner_text('#mnTop'))   # v7.66 · 6o.1: antes «Per week»
     R['errors_en']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))

@@ -1,7 +1,8 @@
 """q16 · L32 1b-a y 7c-a (8f 8; Revisión 2; Q1, Q21): Tu plata sin la tarjeta del aguinaldo ni el consejo, y la cajita «Hasta tu día de pago» con los días.
 
 Qué mide:
-  - en Tu plata no está la tarjeta del aguinaldo (ni agui_t ni agui_sub ni el campo agui_amount a la vista) ni el consejo (ninguno de los
+  - en Tu plata no está la tarjeta del aguinaldo (ni agui_t ni agui_sub ni el campo agui_amount a la vista; desde la v7.66, spec 6o.2, agui_t y agui_sub
+    se borraron y se buscan ing_sug_h, ing_agui_when y agui_amount, y el campo #agui o #sAgui) ni el consejo (ninguno de los
     rótulos de consejo: mn_tip_eb, tip_eb_s, tip_eb_v);
   - debajo del rótulo de «Lo que te queda» (mn_left_eb) hay una cajita blanca (fondo --card), botón entero, con una sola «›», rótulo eb_until;
     su número es «{n} días» o «1 día» (days_n / days_one, textos de 8f 14 en los dos idiomas) y debajo «hasta el {payday}» (until_day);
@@ -29,7 +30,7 @@ assert [dias_hasta_pago(datetime.date.fromisoformat(d), P) for d, P in FECHAS] =
 PIEZAS_JS = CAJITA_JS + r"""
 const [L,izq,tips,agui]=arg;const c=cajitaDe(L);const iz=busca(view(),izq,'igual')[0]||null;
 const hay=k=>busca(view(),k,'igual').length;
-return {cajita:c,izq:iz?R(iz):null,tips:tips.map(hay),agui:agui.map(hay),moneyTip:!!document.getElementById('moneyTip'),campo_agui:!!(document.getElementById('agui')&&vis(document.getElementById('agui')))}"""
+return {cajita:c,izq:iz?R(iz):null,tips:tips.map(hay),agui:agui.map(hay),moneyTip:!!document.getElementById('moneyTip'),campo_agui:['agui','sAgui'].some(i=>document.getElementById(i)&&vis(document.getElementById(i)))}"""
 
 
 async def caso(nueva):
@@ -43,7 +44,7 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(W=W, H=H, est=EST(lang=lang, theme=tema, payday=P), reloj=dia + 'T10:00:00-06:00')
         await a_pestana(pg, 'savings')
         tips = [await t(pg, x) for x in ('mn_tip_eb', 'tip_eb_s', 'tip_eb_v')]
-        agui = [await t(pg, x) for x in ('agui_t', 'agui_sub')]
+        agui = [await t(pg, x) for x in ('ing_sug_h', 'ing_agui_when', 'agui_amount')]   # v7.66 · spec 6o.2 a: agui_t y agui_sub se borraron (t() daba None); se buscan los textos de la hoja nueva
         d = await pg.evaluate(js(PIEZAS_JS), [await t(pg, 'eb_until'), await t(pg, 'mn_left_eb'), tips, agui])
         c = d['cajita']
         R[f'info_{k}'] = d

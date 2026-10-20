@@ -1,0 +1,1842 @@
+{
+ "caso": "t66-dia",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "info_escenarios": 61,
+ "info_con_cajita": 46,
+ "info_bien": 15,
+ "info_fijos": {
+  "45000_m6": {
+   "hoy": "2026-10-03",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "41292_30": {
+   "hoy": "2026-10-05",
+   "free": 41292,
+   "dias": 30,
+   "div": 1376,
+   "a": 1300,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "2999_30": {
+   "hoy": "2026-10-05",
+   "free": 2999,
+   "dias": 30,
+   "div": 99,
+   "a": 0,
+   "cajita": null,
+   "falla": []
+  },
+  "3000_30": {
+   "hoy": "2026-10-05",
+   "free": 3000,
+   "dias": 30,
+   "div": 100,
+   "a": 100,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»"
+   ]
+  },
+  "m5_302999": {
+   "hoy": "2026-10-05",
+   "free": 3000,
+   "dias": 30,
+   "div": 100,
+   "a": 100,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»"
+   ]
+  },
+  "m5_344999": {
+   "hoy": "2026-10-05",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "enorme": {
+   "hoy": "2026-10-05",
+   "free": 8999999999999999,
+   "dias": 30,
+   "div": 299999999999999,
+   "a": 299999999999900,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "arriba y «Tu mes» no dicen ₡9,000,000,000,000,000",
+    "Hoy no dice ₡9,000,000,000,000,000: 'Hasta tu día de pago ₡8,999,999,999,999,999 hasta el 24 ›'"
+   ]
+  },
+  "dolares": {
+   "hoy": "2026-10-05",
+   "free": 812,
+   "dias": 30,
+   "div": 27,
+   "a": 27,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "dolares_cent": {
+   "hoy": "2026-10-05",
+   "free": 812,
+   "dias": 30,
+   "div": 27,
+   "a": 27,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "ingles": {
+   "hoy": "2026-10-05",
+   "free": 41292,
+   "dias": 30,
+   "div": 1376,
+   "a": 1300,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "salario_cent": {
+   "hoy": "2026-10-05",
+   "free": 92317,
+   "dias": 30,
+   "div": 3077,
+   "a": 3000,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "45000_31": {
+   "hoy": "2026-10-10",
+   "free": 45000,
+   "dias": 31,
+   "div": 1451,
+   "a": 1400,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "3099_31": {
+   "hoy": "2026-10-10",
+   "free": 3099,
+   "dias": 31,
+   "div": 99,
+   "a": 0,
+   "cajita": null,
+   "falla": []
+  },
+  "3100_31": {
+   "hoy": "2026-10-10",
+   "free": 3100,
+   "dias": 31,
+   "div": 100,
+   "a": 100,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»"
+   ]
+  },
+  "pago_ayer_w1": {
+   "hoy": "2026-10-14",
+   "free": 500000,
+   "dias": 30,
+   "div": 16666,
+   "a": 16600,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "pago_hoy_w1": {
+   "hoy": "2026-10-15",
+   "free": 550000,
+   "dias": 31,
+   "div": 17741,
+   "a": 17700,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "45000_30": {
+   "hoy": "2026-11-10",
+   "free": 45000,
+   "dias": 30,
+   "div": 1500,
+   "a": 1500,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "dic31": {
+   "hoy": "2026-12-31",
+   "free": 269167,
+   "dias": 31,
+   "div": 8682,
+   "a": 8600,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "ene1": {
+   "hoy": "2027-01-01",
+   "free": 265000,
+   "dias": 31,
+   "div": 8548,
+   "a": 8500,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "45000_28": {
+   "hoy": "2027-02-10",
+   "free": 45000,
+   "dias": 28,
+   "div": 1607,
+   "a": 1600,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  },
+  "feb29": {
+   "hoy": "2028-02-29",
+   "free": 290000,
+   "dias": 29,
+   "div": 10000,
+   "a": 10000,
+   "cajita": null,
+   "falla": [
+    "sin cajita «Por día»",
+    "dice «por semana»"
+   ]
+  }
+ },
+ "info_fallas": {
+  "r022": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "45000_m6": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "41292_30": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "3000_30": [
+   "sin cajita «Por día»"
+  ],
+  "m5_302999": [
+   "sin cajita «Por día»"
+  ],
+  "m5_344999": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "enorme": [
+   "sin cajita «Por día»",
+   "arriba y «Tu mes» no dicen ₡9,000,000,000,000,000",
+   "Hoy no dice ₡9,000,000,000,000,000: 'Hasta tu día de pago ₡8,999,999,999,999,999 hasta el 24 ›'",
+   "dice «por semana»"
+  ],
+  "dolares": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "dolares_cent": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "ingles": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "salario_cent": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "45000_31": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "3100_31": [
+   "sin cajita «Por día»"
+  ],
+  "pago_ayer_w1": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "pago_hoy_w1": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r031": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r004": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r014": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r003": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "45000_30": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r026": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r021": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r010": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r012": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ],
+  "r006": [
+   "sin cajita «Por día»",
+   "dice «por semana»"
+  ]
+ },
+ "info_n_fallas": 46,
+ "ok_control_hay_de_los_dos": true,
+ "ok_todos_los_escenarios": false,
+ "ok_fijo_41292_30": false,
+ "ok_fijo_45000_28": false,
+ "ok_fijo_45000_30": false,
+ "ok_fijo_45000_31": false,
+ "ok_fijo_3000_30": false,
+ "ok_fijo_3100_31": false,
+ "ok_fijo_m5_302999": false,
+ "ok_fijo_m5_344999": false,
+ "ok_fijo_dolares": false,
+ "ok_fijo_pago_hoy_w1": false,
+ "ok_fijo_45000_m6": false,
+ "ok_fijo_enorme": false,
+ "ok_borrador_numeros": true,
+ "errores": [],
+ "_resultado": "FALLA: ok_todos_los_escenarios, ok_fijo_41292_30, ok_fijo_45000_28, ok_fijo_45000_30, ok_fijo_45000_31, ok_fijo_3000_30, ok_fijo_3100_31, ok_fijo_m5_302999, ok_fijo_m5_344999, ok_fijo_dolares, ok_fijo_pago_hoy_w1, ok_fijo_45000_m6, ok_fijo_enorme"
+}
+{
+ "caso": "t66-c5",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "info_390_sin_basico": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   460.1,
+   370,
+   566.2
+  ],
+  "tarjeta": 350
+ },
+ "ok_390_sin_basico_sin_por_dia": true,
+ "ok_390_sin_basico_dias_sola_y_ancha": true,
+ "info_390_cero": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   402.7,
+   370,
+   508.8
+  ],
+  "tarjeta": 350
+ },
+ "ok_390_cero_sin_por_dia": true,
+ "ok_390_cero_dias_sola_y_ancha": true,
+ "info_390_negativo": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   508.1,
+   370,
+   614.2
+  ],
+  "tarjeta": 350
+ },
+ "ok_390_negativo_sin_por_dia": true,
+ "ok_390_negativo_dias_sola_y_ancha": true,
+ "info_390_2999": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   402.7,
+   370,
+   508.8
+  ],
+  "tarjeta": 350
+ },
+ "ok_390_2999_sin_por_dia": true,
+ "ok_390_2999_dias_sola_y_ancha": true,
+ "info_390_control": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   455.4,
+   370,
+   561.5
+  ],
+  "tarjeta": 350
+ },
+ "ok_control_390_hay_por_dia": false,
+ "errores_390": [],
+ "info_320_sin_basico": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   439.7,
+   300,
+   541.8
+  ],
+  "tarjeta": 280
+ },
+ "ok_320_sin_basico_sin_por_dia": true,
+ "ok_320_sin_basico_dias_sola_y_ancha": true,
+ "info_320_cero": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   382.3,
+   300,
+   484.4
+  ],
+  "tarjeta": 280
+ },
+ "ok_320_cero_sin_por_dia": true,
+ "ok_320_cero_dias_sola_y_ancha": true,
+ "info_320_negativo": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   487.7,
+   300,
+   589.8
+  ],
+  "tarjeta": 280
+ },
+ "ok_320_negativo_sin_por_dia": true,
+ "ok_320_negativo_dias_sola_y_ancha": true,
+ "info_320_2999": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   382.3,
+   300,
+   484.4
+  ],
+  "tarjeta": 280
+ },
+ "ok_320_2999_sin_por_dia": true,
+ "ok_320_2999_dias_sola_y_ancha": true,
+ "info_320_control": {
+  "dia": null,
+  "dia_rect": null,
+  "dias_rect": [
+   20,
+   461.3,
+   300,
+   563.4
+  ],
+  "tarjeta": 280
+ },
+ "ok_control_320_hay_por_dia": false,
+ "errores_320": [],
+ "_resultado": "FALLA: ok_control_390_hay_por_dia, ok_control_320_hay_por_dia"
+}
+{
+ "caso": "t66-semana",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "ok_es_textos_6o7": false,
+ "info_es_distintos": {
+  "day_eb": null,
+  "day_sub": null,
+  "day_about": null,
+  "day_days": null,
+  "day_per": null,
+  "day_round": null
+ },
+ "ok_es_borradas": false,
+ "info_es_quedan": [
+  "mn_week",
+  "mn_o_rest",
+  "sal_hint",
+  "agui_plan",
+  "agui_sub",
+  "agui_t",
+  "f_hours"
+ ],
+ "ok_es_sin_por_semana_en_el_diccionario": false,
+ "info_es_por_semana": [
+  "mn_week",
+  "mn_o_rest",
+  "ct_mn1_b",
+  "ct_mn1n_b"
+ ],
+ "ok_en_textos_6o7": false,
+ "info_en_distintos": {
+  "day_eb": null,
+  "day_sub": null,
+  "day_about": null,
+  "day_days": null,
+  "day_per": null,
+  "day_round": null
+ },
+ "ok_en_borradas": false,
+ "info_en_quedan": [
+  "mn_week",
+  "mn_o_rest",
+  "sal_hint",
+  "agui_plan",
+  "agui_sub",
+  "agui_t",
+  "f_hours"
+ ],
+ "ok_en_sin_por_semana_en_el_diccionario": false,
+ "info_en_por_semana": [
+  "mn_week",
+  "ct_mn1_b",
+  "ct_mn1n_b"
+ ],
+ "errores_dic": [],
+ "ok_es_con_tu_plata_sin_por_semana": false,
+ "ok_control_es_con_recorrido": true,
+ "info_es_con_recorrido": "1 de 2\nLo que te queda\n\nEs lo que te queda del mes para lo que no está en lo básico, y cuánto es por semana. Tu ahorro de emergencia sigue aquí, más abajo.\n\nSaltar\nSiguiente",
+ "ok_es_con_consejo": false,
+ "errores_es_con": [],
+ "ok_es_sin_tu_plata_sin_por_semana": true,
+ "ok_control_es_sin_recorrido": true,
+ "info_es_sin_recorrido": "1 de 2\nLo que te queda\n\nAnotá lo básico y te decimos cuánto te queda del mes y por semana. Tu ahorro de emergencia sigue aquí, más abajo.\n\nSaltar\nSiguiente",
+ "ok_es_sin_consejo": false,
+ "errores_es_sin": [],
+ "ok_en_con_tu_plata_sin_por_semana": false,
+ "ok_control_en_con_recorrido": true,
+ "info_en_con_recorrido": "1 of 2\nWhat you have left\n\nIt is what is left of the month for what is not in your essentials, and how much that is per week. Your emergency savings are still here, further down.\n\nSkip\nNext",
+ "ok_en_con_consejo": false,
+ "errores_en_con": [],
+ "ok_en_sin_tu_plata_sin_por_semana": true,
+ "ok_control_en_sin_recorrido": true,
+ "info_en_sin_recorrido": "1 of 2\nWhat you have left\n\nAdd your essentials and we will tell you what is left of the month and per week. Your emergency savings are still here, further down.\n\nSkip\nNext",
+ "ok_en_sin_consejo": false,
+ "errores_en_sin": [],
+ "_resultado": "FALLA: ok_es_textos_6o7, ok_es_borradas, ok_es_sin_por_semana_en_el_diccionario, ok_en_textos_6o7, ok_en_borradas, ok_en_sin_por_semana_en_el_diccionario, ok_es_con_tu_plata_sin_por_semana, ok_es_con_consejo, ok_es_sin_consejo, ok_en_con_tu_plata_sin_por_semana, ok_en_con_consejo, ok_en_sin_consejo"
+}
+{
+ "caso": "t66-ing",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "info_base": {
+  "esperado": "₡1,450,000",
+  "ajustes": "₡1,450,000",
+  "tu_mes": "₡1,450,000",
+  "cada_mes": null,
+  "dia": null,
+  "agui": null
+ },
+ "ok_base_cada_mes_igual": false,
+ "ok_base_dia_escrito": false,
+ "ok_base_tres_cajitas": false,
+ "ok_base_agui_cuando": false,
+ "ok_base_quincena": true,
+ "ok_base_cambiar": false,
+ "ok_base_sin_lo_que_sale": false,
+ "info_base_texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa. Tu aguinaldo Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés. Monto del aguinaldo Guardar Atrás",
+ "info_cards": {
+  "esperado": "₡1,200,000",
+  "ajustes": "₡1,200,000",
+  "tu_mes": "₡1,200,000",
+  "cada_mes": null,
+  "dia": null,
+  "agui": null
+ },
+ "ok_cards_cada_mes_igual": false,
+ "ok_cards_dia_escrito": false,
+ "ok_cards_tres_cajitas": false,
+ "ok_cards_agui_cuando": false,
+ "ok_cards_quincena": true,
+ "ok_cards_cambiar": false,
+ "ok_cards_sin_lo_que_sale": false,
+ "info_small": {
+  "esperado": "₡780,000",
+  "ajustes": "₡780,000",
+  "tu_mes": "₡780,000",
+  "cada_mes": null,
+  "dia": null,
+  "agui": null
+ },
+ "ok_small_cada_mes_igual": false,
+ "ok_small_dia_escrito": false,
+ "ok_small_tres_cajitas": false,
+ "ok_small_agui_cuando": false,
+ "ok_small_quincena": true,
+ "ok_small_cambiar": false,
+ "ok_small_sin_lo_que_sale": false,
+ "info_house": {
+  "esperado": "₡2,400,000",
+  "ajustes": "₡2,400,000",
+  "tu_mes": "₡2,400,000",
+  "cada_mes": null,
+  "dia": null,
+  "agui": null
+ },
+ "ok_house_cada_mes_igual": false,
+ "ok_house_dia_escrito": false,
+ "ok_house_tres_cajitas": false,
+ "ok_house_agui_cuando": false,
+ "ok_house_quincena": true,
+ "ok_house_cambiar": false,
+ "ok_house_sin_lo_que_sale": false,
+ "info_tight": {
+  "esperado": "₡650,000",
+  "ajustes": "₡650,000",
+  "tu_mes": "₡650,000",
+  "cada_mes": null,
+  "dia": null,
+  "agui": null
+ },
+ "ok_tight_cada_mes_igual": false,
+ "ok_tight_dia_escrito": false,
+ "ok_tight_tres_cajitas": false,
+ "ok_tight_agui_cuando": false,
+ "ok_tight_quincena": true,
+ "ok_tight_cambiar": false,
+ "ok_tight_sin_lo_que_sale": false,
+ "info_split": {
+  "esperado": "₡900,000",
+  "ajustes": "₡900,000",
+  "tu_mes": "₡900,000",
+  "cada_mes": null,
+  "dia": null,
+  "agui": null
+ },
+ "ok_split_cada_mes_igual": false,
+ "ok_split_dia_escrito": false,
+ "ok_split_tres_cajitas": false,
+ "ok_split_agui_cuando": false,
+ "ok_split_quincena": true,
+ "ok_split_cambiar": false,
+ "ok_split_sin_lo_que_sale": false,
+ "info_cuotas": {
+  "esperado": "₡750,000",
+  "ajustes": "₡750,000",
+  "tu_mes": "₡750,000",
+  "cada_mes": null,
+  "dia": null,
+  "agui": null
+ },
+ "ok_cuotas_cada_mes_igual": false,
+ "ok_cuotas_dia_escrito": false,
+ "ok_cuotas_tres_cajitas": false,
+ "ok_cuotas_agui_cuando": false,
+ "ok_cuotas_quincena": true,
+ "ok_cuotas_cambiar": false,
+ "ok_cuotas_sin_lo_que_sale": false,
+ "errores_A": [],
+ "info_B_cent": {
+  "esperado": "₡452,317",
+  "ajustes": "₡452,317",
+  "tu_mes": "₡452,317",
+  "cada_mes": null
+ },
+ "ok_B_cent": false,
+ "errores_B_cent": [],
+ "info_B_ocho": {
+  "esperado": "₡12,345,679",
+  "ajustes": "₡12,345,679",
+  "tu_mes": "₡12,345,679",
+  "cada_mes": null
+ },
+ "ok_B_ocho": false,
+ "errores_B_ocho": [],
+ "info_B_en": {
+  "esperado": "₡452,317",
+  "ajustes": "₡452,317",
+  "tu_mes": "₡452,317",
+  "cada_mes": null
+ },
+ "ok_B_en": false,
+ "errores_B_en": [],
+ "info_C_nov": {
+  "dias": "Hasta tu día de pago 25 días hasta el 30 ›",
+  "dia": null
+ },
+ "ok_C_nov_dice_31": false,
+ "ok_control_C_nov_tu_plata_hasta_el_30": true,
+ "errores_C_nov": [],
+ "info_C_feb": {
+  "dias": "Hasta tu día de pago 18 días hasta el 28 ›",
+  "dia": null
+ },
+ "ok_C_feb_dice_31": false,
+ "ok_control_C_feb_tu_plata_hasta_el_28": true,
+ "errores_C_feb": [],
+ "info_D_otro_anio": {
+  "agui": null,
+  "txt": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa. Tu aguinaldo Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés. Monto del aguinaldo Con ₡650,000"
+ },
+ "ok_D_otro_anio_vacia": false,
+ "ok_D_otro_anio_sin_sugerencia": true,
+ "info_D_campos": [
+  {
+   "rotulo": "Lo que te llega al mes",
+   "valor": "650,000",
+   "id": "sSal"
+  },
+  {
+   "rotulo": "Monto del aguinaldo",
+   "valor": "650,000",
+   "id": "agui"
+  }
+ ],
+ "ok_D_otro_anio_campo_vacio": false,
+ "errores_D_otro_anio": [],
+ "info_D_este_anio": {
+  "agui": null,
+  "txt": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné lo que sacás para la casa. Tu aguinaldo Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés. Monto del aguinaldo Con ₡650,000"
+ },
+ "ok_control_D_este_anio": false,
+ "errores_D_este_anio": [],
+ "info_E_campos": [
+  {
+   "rotulo": "Lo que te llega al mes",
+   "valor": "650,000",
+   "id": "sSal"
+  },
+  {
+   "rotulo": "Monto del aguinaldo",
+   "valor": "",
+   "id": "agui"
+  }
+ ],
+ "ok_E_tres_campos": false,
+ "errores_E": [],
+ "ok_control_F_hay_paso": true,
+ "info_F_foco": "Monto del aguinaldo",
+ "ok_F_foco_en_el_aguinaldo": true,
+ "errores_F": [],
+ "ok_G_320_en_columna": false,
+ "info_G": {
+  "m": null,
+  "p": null,
+  "g": null
+ },
+ "errores_G": [],
+ "_resultado": "FALLA: ok_base_cada_mes_igual, ok_base_dia_escrito, ok_base_tres_cajitas, ok_base_agui_cuando, ok_base_cambiar, ok_base_sin_lo_que_sale, ok_cards_cada_mes_igual, ok_cards_dia_escrito, ok_cards_tres_cajitas, ok_cards_agui_cuando, ok_cards_cambiar, ok_cards_sin_lo_que_sale, ok_small_cada_mes_igual, ok_small_dia_escrito (y 38 más)"
+}
+{
+ "caso": "t66-sug",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "info_meta_50": {
+  "filas": null,
+  "extra": "Meta",
+  "texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné"
+ },
+ "ok_meta_50_hay_sugerencia": false,
+ "info_mitad_redondeada": {
+  "filas": null,
+  "extra": "Préstamo",
+  "texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné"
+ },
+ "ok_mitad_redondeada_hay_sugerencia": false,
+ "info_chico": {
+  "filas": null,
+  "extra": "Meta",
+  "texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné"
+ },
+ "ok_chico_hay_sugerencia": false,
+ "info_sin_basico": {
+  "filas": null,
+  "extra": "Tarjeta",
+  "texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné"
+ },
+ "ok_sin_basico_hay_sugerencia": false,
+ "info_ahorro_lleno": {
+  "filas": null,
+  "extra": "Tarjeta",
+  "texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné"
+ },
+ "ok_ahorro_lleno_hay_sugerencia": false,
+ "info_sin_deudas": {
+  "filas": null,
+  "extra": null,
+  "texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné"
+ },
+ "ok_sin_deudas_hay_sugerencia": false,
+ "info_c33_banco": {
+  "filas": null,
+  "extra": "Banco",
+  "texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné"
+ },
+ "ok_c33_banco_hay_sugerencia": false,
+ "info_centimos": {
+  "filas": null,
+  "extra": "Centavitos",
+  "texto": "Lo que te llega al mes Lo que te llega al mes Si te pagan por quincena, sumá las dos. Si lo que te entra cambia, poné lo de un mes flojo. Si tenés negocio, poné"
+ },
+ "ok_centimos_hay_sugerencia": false,
+ "ok_borrador_mitad": true,
+ "ok_borrador_meta_50": true,
+ "ok_borrador_chico": true,
+ "errores": [],
+ "_resultado": "FALLA: ok_meta_50_hay_sugerencia, ok_mitad_redondeada_hay_sugerencia, ok_chico_hay_sugerencia, ok_sin_basico_hay_sugerencia, ok_ahorro_lleno_hay_sugerencia, ok_sin_deudas_hay_sugerencia, ok_c33_banco_hay_sugerencia, ok_centimos_hay_sugerencia"
+}
+{
+ "caso": "t66-guardar",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "errores_A0": [],
+ "errores_B0": [],
+ "ok_0_caminos_llegan": false,
+ "ok_0_mismo_S": false,
+ "ok_0_modelo": false,
+ "info_0": {
+  "A": {
+   "salary": 650000,
+   "payday": 30
+  },
+  "B": {
+   "salary": 650000,
+   "payday": 16
+  },
+  "esperado": [
+   1234567,
+   16
+  ],
+  "distinto": [
+   "payday"
+  ]
+ },
+ "errores_A1": [],
+ "errores_B1": [],
+ "ok_1_caminos_llegan": false,
+ "ok_1_mismo_S": false,
+ "ok_1_modelo": false,
+ "info_1": {
+  "A": {
+   "salary": 650000,
+   "payday": 30
+  },
+  "B": {
+   "salary": 650000,
+   "payday": 31
+  },
+  "esperado": [
+   700000,
+   31
+  ],
+  "distinto": [
+   "payday"
+  ]
+ },
+ "errores_A2": [],
+ "errores_B2": [],
+ "ok_2_caminos_llegan": false,
+ "ok_2_mismo_S": false,
+ "ok_2_modelo": false,
+ "info_2": {
+  "A": {
+   "salary": 650000,
+   "payday": 30
+  },
+  "B": {
+   "salary": 650000,
+   "payday": 16
+  },
+  "esperado": [
+   650000,
+   16
+  ],
+  "distinto": [
+   "payday"
+  ]
+ },
+ "_resultado": "FALLA: ok_0_caminos_llegan, ok_0_mismo_S, ok_0_modelo, ok_1_caminos_llegan, ok_1_mismo_S, ok_1_modelo, ok_2_caminos_llegan, ok_2_mismo_S, ok_2_modelo"
+}
+{
+ "caso": "t66-u6a",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "info_1_malos": [
+  [
+   1,
+   "sin fila"
+  ]
+ ],
+ "ok_1_ajustes_112": false,
+ "ok_1_modelo": true,
+ "errores_1": [],
+ "errores_2_1000000_1": [],
+ "errores_2_1000000_20": [],
+ "errores_2_1000000_37,5": [],
+ "ok_13_claves": true,
+ "info_13_claves": [
+  "aguinaldo",
+  "budget",
+  "cur",
+  "debts",
+  "essentials",
+  "fund",
+  "hours",
+  "lang",
+  "method",
+  "name",
+  "nameAsked",
+  "onboarded",
+  "payday",
+  "payments",
+  "planDone",
+  "salary",
+  "theme",
+  "tips",
+  "toured",
+  "yearly"
+ ],
+ "errores_2_1000000_40": [],
+ "errores_2_1000000_48": [],
+ "errores_2_1000000_60": [],
+ "errores_2_1000000_112": [],
+ "errores_2_450000_1": [],
+ "errores_2_450000_20": [],
+ "errores_2_450000_37,5": [],
+ "errores_2_450000_40": [],
+ "errores_2_450000_48": [],
+ "errores_2_450000_60": [],
+ "errores_2_450000_112": [],
+ "errores_2_2500000_1": [],
+ "errores_2_2500000_20": [],
+ "errores_2_2500000_37,5": [],
+ "errores_2_2500000_40": [],
+ "errores_2_2500000_48": [],
+ "errores_2_2500000_60": [],
+ "errores_2_2500000_112": [],
+ "info_2": {
+  "1000000_650000_1": [
+   null,
+   266,
+   173,
+   6,
+   4
+  ],
+  "1000000_650000_20": [
+   null,
+   266,
+   173,
+   134,
+   87
+  ],
+  "1000000_650000_37,5": [
+   null,
+   266,
+   173,
+   254,
+   165
+  ],
+  "1000000_650000_40": [
+   null,
+   266,
+   173,
+   266,
+   173
+  ],
+  "1000000_650000_48": [
+   null,
+   266,
+   173,
+   320,
+   208
+  ],
+  "1000000_650000_60": [
+   null,
+   266,
+   173,
+   400,
+   260
+  ],
+  "1000000_650000_112": [
+   null,
+   266,
+   173,
+   746,
+   485
+  ],
+  "450000_380000_1": [
+   null,
+   205,
+   173,
+   5,
+   4
+  ],
+  "450000_380000_20": [
+   null,
+   205,
+   173,
+   103,
+   87
+  ],
+  "450000_380000_37,5": [
+   null,
+   205,
+   173,
+   195,
+   165
+  ],
+  "450000_380000_40": [
+   null,
+   205,
+   173,
+   205,
+   173
+  ],
+  "450000_380000_48": [
+   null,
+   205,
+   173,
+   246,
+   208
+  ],
+  "450000_380000_60": [
+   null,
+   205,
+   173,
+   308,
+   260
+  ],
+  "450000_380000_112": [
+   null,
+   205,
+   173,
+   574,
+   485
+  ],
+  "2500000_1450000_1": [
+   null,
+   298,
+   173,
+   7,
+   4
+  ],
+  "2500000_1450000_20": [
+   null,
+   298,
+   173,
+   150,
+   87
+  ],
+  "2500000_1450000_37,5": [
+   null,
+   298,
+   173,
+   284,
+   165
+  ],
+  "2500000_1450000_40": [
+   null,
+   298,
+   173,
+   298,
+   173
+  ],
+  "2500000_1450000_48": [
+   null,
+   298,
+   173,
+   359,
+   208
+  ],
+  "2500000_1450000_60": [
+   null,
+   298,
+   173,
+   448,
+   260
+  ],
+  "2500000_1450000_112": [
+   null,
+   298,
+   173,
+   836,
+   485
+  ]
+ },
+ "ok_2_revelacion_igual_hoy_y_modelo": false,
+ "info_2_malos": [
+  "1000000_650000_1",
+  "1000000_650000_20",
+  "1000000_650000_37,5",
+  "1000000_650000_40",
+  "1000000_650000_48",
+  "1000000_650000_60",
+  "1000000_650000_112",
+  "450000_380000_1",
+  "450000_380000_20",
+  "450000_380000_37,5",
+  "450000_380000_40",
+  "450000_380000_48",
+  "450000_380000_60",
+  "450000_380000_112",
+  "2500000_1450000_1",
+  "2500000_1450000_20",
+  "2500000_1450000_37,5",
+  "2500000_1450000_40",
+  "2500000_1450000_48",
+  "2500000_1450000_60",
+  "2500000_1450000_112"
+ ],
+ "ok_2_60h_400": false,
+ "ok_11_hoy": true,
+ "info_11_hoy": "Tu deuda, en horas de trabajo 484 h ›",
+ "ok_11_dona": true,
+ "info_11_dona": [
+  "74% | 26% | ₡1,210,000 | Debés en total | 484 h de trabajo",
+  484
+ ],
+ "ok_11_historial": true,
+ "info_11_historial": [
+  "Tarjeta Sus datos Cambiar Saldo ₡310,000 Tasa al año 36% Pago mínimo ₡15,000 Día que toca pagar 5 HISTORIAL DE PAGOS Pagaste en total ₡65,000 Bajó la deuda ₡58,000 Intereses ₡7,000 Horas a casa 23 h Pagos anotados 2 20 de septiembre de 2026",
+  {
+   "p1": 16,
+   "p2": 32,
+   "p3": 7
+  }
+ ],
+ "ok_11_csv": true,
+ "info_11_csv": [
+  {
+   "2026-09-05": "16",
+   "2026-09-15": "32",
+   "2026-09-20": "7"
+  },
+  {
+   "p1": 16,
+   "p2": 32,
+   "p3": 7
+  }
+ ],
+ "ok_control_11_no_es_173": true,
+ "errores_11": [],
+ "_resultado": "FALLA: ok_1_ajustes_112, ok_2_revelacion_igual_hoy_y_modelo, ok_2_60h_400"
+}
+{
+ "caso": "t66-u6b",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "info_9": [
+  null,
+  null,
+  null,
+  null
+ ],
+ "ok_9_contador": false,
+ "ok_control_hay_pregunta_de_horas": false,
+ "ok_15_nada_marcado": false,
+ "ok_15_sin_elegir_pick": false,
+ "info_15": [
+  [],
+  []
+ ],
+ "ok_15_una_a_la_vez": false,
+ "ok_15_otro_abre_y_desmarca": false,
+ "ok_10b_sin_coma": false,
+ "info_10b": null,
+ "ok_15_recarga_campo": false,
+ "errores_9_15": [],
+ "ok_control_10b_monto_con_coma": true,
+ "errores_10c": [],
+ "ok_3_no_se_frase": false,
+ "ok_16_no_se_vuelve_sin_marca": false,
+ "ok_3_escribir_50_apaga_no_se": false,
+ "ok_3_40_frase_de_siempre": false,
+ "ok_16_atras_con_40": false,
+ "ok_16_atras_navegador": false,
+ "ok_3_40_guarda_173": false,
+ "errores_3": [],
+ "ok_3_no_se_guarda_173": true,
+ "errores_3b": [],
+ "ok_4_fuera_de_rango_no_avanza": false,
+ "info_4_malos": [
+  [
+   "",
+   "sin campo"
+  ]
+ ],
+ "errores_4": [],
+ "errores_4_1": [],
+ "errores_4_112": [],
+ "errores_4_40 horas": [],
+ "errores_4_37,5": [],
+ "errores_4_-5": [],
+ "ok_4_en_rango_pasa": false,
+ "info_4_pasan_malos": [
+  [
+   "1",
+   173,
+   4
+  ],
+  [
+   "112",
+   173,
+   485
+  ],
+  [
+   "40 horas",
+   173,
+   173
+  ],
+  [
+   "37,5",
+   173,
+   165
+  ],
+  [
+   "-5",
+   173,
+   22
+  ]
+ ],
+ "ok_5a_avisa_en_plata": false,
+ "ok_5a_segunda_pasa": false,
+ "errores_5a": [],
+ "ok_5b_40_no_avisa": false,
+ "ok_5b_60_avisa_462": false,
+ "ok_5b_segunda_pasa": false,
+ "ok_5b_mismo_por_hora_que_la_revelacion": false,
+ "ok_5c_avisa_otra_vez": false,
+ "errores_5b": [],
+ "ok_5d_no_se_avisa": false,
+ "ok_5d_segunda_pasa": false,
+ "ok_7_idioma_conserva": false,
+ "ok_7_aviso_otra_vez": false,
+ "errores_7": [],
+ "ok_7_idioma_conserva_campo": false,
+ "errores_7b": [],
+ "ok_6_recarga_horas_48": false,
+ "ok_6_recarga_revelacion_208": false,
+ "info_6": [
+  null,
+  null
+ ],
+ "errores_6": [],
+ "errores_6_113": [],
+ "errores_6_abc": [],
+ "errores_6_NaN": [],
+ "errores_6_{'a': 1}": [],
+ "ok_6_borrador_malo_no_pasa": false,
+ "info_6_malos": [
+  "113",
+  "abc",
+  "NaN",
+  "{'a': 1}"
+ ],
+ "ok_17_nada_marcado": false,
+ "ok_17_recarga_no_salta": false,
+ "errores_17": [],
+ "_resultado": "FALLA: ok_9_contador, ok_control_hay_pregunta_de_horas, ok_15_nada_marcado, ok_15_sin_elegir_pick, ok_15_una_a_la_vez, ok_15_otro_abre_y_desmarca, ok_10b_sin_coma, ok_15_recarga_campo, ok_3_no_se_frase, ok_16_no_se_vuelve_sin_marca, ok_3_escribir_50_apaga_no_se, ok_3_40_frase_de_siempre, ok_16_atras_con_40, ok_16_atras_navegador (y 20 más)"
+}
+{
+ "caso": "t66-u6c",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "ok_es_textos_u6": false,
+ "info_es_distintos": {
+  "ob_h_q": null,
+  "ob_h_lead": null,
+  "ob_h_c20": null,
+  "ob_h_c40": null,
+  "ob_h_c48": null
+ },
+ "ok_es_sin_notas_de_u5": true,
+ "ok_es_no_se_sin_corte": false,
+ "ok_es_comillas_igual_al_boton": false,
+ "ok_es_warn_pay_dice_el_boton": false,
+ "ok_es_warn_low_sin_boton": false,
+ "ok_en_textos_u6": false,
+ "info_en_distintos": {
+  "ob_h_q": null,
+  "ob_h_lead": null,
+  "ob_h_c20": null,
+  "ob_h_c40": null,
+  "ob_h_c48": null
+ },
+ "ok_en_sin_notas_de_u5": true,
+ "ok_en_no_se_sin_corte": false,
+ "ok_en_comillas_igual_al_boton": false,
+ "ok_en_warn_pay_dice_el_boton": false,
+ "ok_en_warn_low_sin_boton": false,
+ "ok_marcadores_iguales": true,
+ "errores_dic": [],
+ "ok_es_pantalla": false,
+ "info_es_faltan": [
+  "ob_h_q",
+  "ob_h_lead",
+  "ob_h_c20",
+  "ob_h_c40",
+  "ob_h_c48",
+  "ob_h_c60",
+  "ob_h_other"
+ ],
+ "ok_es_campo_con_nota": false,
+ "errores_es": [],
+ "ok_en_pantalla": false,
+ "info_en_faltan": [
+  "ob_h_q",
+  "ob_h_lead",
+  "ob_h_c20",
+  "ob_h_c40",
+  "ob_h_c48",
+  "ob_h_c60",
+  "ob_h_other"
+ ],
+ "ok_en_campo_con_nota": false,
+ "errores_en": [],
+ "ok_ajustes_a_la_semana": false,
+ "errores_aj": [],
+ "_resultado": "FALLA: ok_es_textos_u6, ok_es_no_se_sin_corte, ok_es_comillas_igual_al_boton, ok_es_warn_pay_dice_el_boton, ok_es_warn_low_sin_boton, ok_en_textos_u6, ok_en_no_se_sin_corte, ok_en_comillas_igual_al_boton, ok_en_warn_pay_dice_el_boton, ok_en_warn_low_sin_boton, ok_es_pantalla, ok_es_campo_con_nota, ok_en_pantalla, ok_en_campo_con_nota (y 1 más)"
+}
+{
+ "caso": "t66-u6aj",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "ok_12_fila_39": false,
+ "info_12_fila": null,
+ "ok_12_sin_tocar_170": true,
+ "ok_12_48_208": false,
+ "ok_12_vacio_173": false,
+ "ok_12_abc_173": false,
+ "ok_12_113_no_guarda": false,
+ "ok_12_113_sacude_y_sigue": false,
+ "ok_12_0,4_no_guarda": false,
+ "ok_12_0,4_sacude_y_sigue": false,
+ "errores_12": [],
+ "ok_c31_1000": false,
+ "info_c31_1000": [
+  null,
+  1000
+ ],
+ "errores_c31_1000": [],
+ "ok_c31_2": false,
+ "info_c31_2": [
+  null,
+  2
+ ],
+ "errores_c31_2": [],
+ "ok_c31_0": false,
+ "info_c31_0": [
+  null,
+  0
+ ],
+ "errores_c31_0": [],
+ "ok_c31_-1": false,
+ "info_c31_-1": [
+  null,
+  -1
+ ],
+ "errores_c31_-1": [],
+ "ok_c31_abc": false,
+ "info_c31_abc": [
+  null,
+  "abc"
+ ],
+ "errores_c31_abc": [],
+ "ok_c31_None": false,
+ "info_c31_None": [
+  null,
+  null
+ ],
+ "errores_c31_None": [],
+ "ok_c31_modelo": true,
+ "info_c30_sin_salario": "Tu deuda, en horas de trabajo 0 h ›",
+ "ok_c30_sin_salario_raya": false,
+ "errores_c30_sin_salario": [],
+ "info_c30_horas_0": "Tu deuda, en horas de trabajo 0 h ›",
+ "ok_c30_horas_0_raya": false,
+ "errores_c30_horas_0": [],
+ "info_c30_control": "Tu deuda, en horas de trabajo 58 h ›",
+ "ok_control_c30_numero": true,
+ "errores_c30_control": [],
+ "_resultado": "FALLA: ok_12_fila_39, ok_12_48_208, ok_12_vacio_173, ok_12_abc_173, ok_12_113_no_guarda, ok_12_113_sacude_y_sigue, ok_12_0,4_no_guarda, ok_12_0,4_sacude_y_sigue, ok_c31_1000, ok_c31_2, ok_c31_0, ok_c31_-1, ok_c31_abc, ok_c31_None (y 2 más)"
+}
+{
+ "caso": "t66-u6dis",
+ "app": "../../app015/app",
+ "letra": "la del contenedor",
+ "ok_es_320_light_tarjetas": false,
+ "info_es_320_light_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_es_320_light_otro": false,
+ "info_es_320_light_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_es_320_light": [],
+ "ok_es_320_dark_tarjetas": false,
+ "info_es_320_dark_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_es_320_dark_otro": false,
+ "info_es_320_dark_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_es_320_dark": [],
+ "ok_es_360_light_tarjetas": false,
+ "info_es_360_light_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_es_360_light_otro": false,
+ "info_es_360_light_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_es_360_light": [],
+ "ok_es_360_dark_tarjetas": false,
+ "info_es_360_dark_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_es_360_dark_otro": false,
+ "info_es_360_dark_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_es_360_dark": [],
+ "ok_es_390_light_tarjetas": false,
+ "info_es_390_light_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_es_390_light_otro": false,
+ "info_es_390_light_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_es_390_light": [],
+ "ok_es_390_dark_tarjetas": false,
+ "info_es_390_dark_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_es_390_dark_otro": false,
+ "info_es_390_dark_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_es_390_dark": [],
+ "ok_en_320_light_tarjetas": false,
+ "info_en_320_light_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_en_320_light_otro": false,
+ "info_en_320_light_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_en_320_light": [],
+ "ok_en_320_dark_tarjetas": false,
+ "info_en_320_dark_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_en_320_dark_otro": false,
+ "info_en_320_dark_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_en_320_dark": [],
+ "ok_en_360_light_tarjetas": false,
+ "info_en_360_light_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_en_360_light_otro": false,
+ "info_en_360_light_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_en_360_light": [],
+ "ok_en_360_dark_tarjetas": false,
+ "info_en_360_dark_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_en_360_dark_otro": false,
+ "info_en_360_dark_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_en_360_dark": [],
+ "ok_en_390_light_tarjetas": false,
+ "info_en_390_light_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_en_390_light_otro": false,
+ "info_en_390_light_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_en_390_light": [],
+ "ok_en_390_dark_tarjetas": false,
+ "info_en_390_dark_tarjetas": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "ok_en_390_dark_otro": false,
+ "info_en_390_dark_otro": {
+  "desborde": false,
+  "bajos": [],
+  "cortados": [],
+  "fuera": [],
+  "rejilla": false,
+  "rc": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "alcanza": false,
+  "hay_otro": false
+ },
+ "errores_en_390_dark": [],
+ "_resultado": "FALLA: ok_es_320_light_tarjetas, ok_es_320_light_otro, ok_es_320_dark_tarjetas, ok_es_320_dark_otro, ok_es_360_light_tarjetas, ok_es_360_light_otro, ok_es_360_dark_tarjetas, ok_es_360_dark_otro, ok_es_390_light_tarjetas, ok_es_390_light_otro, ok_es_390_dark_tarjetas, ok_es_390_dark_otro, ok_en_320_light_tarjetas, ok_en_320_light_otro (y 10 más)"
+}
+{"resumen": "v766test", "fallan": ["t66-dia", "t66-c5", "t66-semana", "t66-ing", "t66-sug", "t66-guardar", "t66-u6a", "t66-u6b", "t66-u6c", "t66-u6aj", "t66-u6dis"]}
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/w766/pruebas/v766test.py", line 35, in <module>
+    asyncio.run(correr_casos(CASOS, 'v766test'))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/w766/pruebas/v765/../v764/_v764.py", line 374, in correr_casos
+    assert not fallan, quien + ' falla: ' + ', '.join(fallan)
+           ^^^^^^^^^^
+AssertionError: v766test falla: t66-dia, t66-c5, t66-semana, t66-ing, t66-sug, t66-guardar, t66-u6a, t66-u6b, t66-u6c, t66-u6aj, t66-u6dis

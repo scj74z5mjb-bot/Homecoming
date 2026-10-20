@@ -13,6 +13,7 @@ async def main():
       await pg.evaluate("S=sample();save();render()")
       sheets={'pay_card':"shPay('d1',55500)",'pay_loan':"shPay('d3',215000)",'debt_card':"shDebt('d1')",'debt_loan':"shDebt('d3')",'debt_new':"shDebt('')",'extra':"shExtra()",
               'fund':"shFund('add')",'yearly':"shYearly('y1')",'settings':"shSettings();shSetField('sal')",   # spec 6l T4d: Ajustes es una pantalla; su hoja es la de cada dato
+              'ingreso_campos':"shSettings();shIng(true)",   # v7.66 · spec 6o.2 b: los campos de «Lo que te llega al mes» salen con «Cambiar» (Día de pago y Aguinaldo en fila de dos)
               'whatif':"shWhatIf('extra')",'budget':"shBudget()"}
       for name,js in sheets.items():
         await pg.evaluate("closeSheet(true)"); await pg.evaluate(js); await pg.wait_for_timeout(420)   # spec 6l T4d: «cerrar todo» sale también de la pantalla de Ajustes
