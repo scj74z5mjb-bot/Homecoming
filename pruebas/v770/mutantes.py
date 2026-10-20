@@ -92,6 +92,16 @@ MUTANTES = [
      [("if(S.demoSig===dataSig()&&!proList().length)go();", "if(S.demoSig===dataSig())go();")]),
     ('m38', 't70-r07', 'N2 · por día con el período entero, no con los días que faltan (M13)',
      [("st=(S.cur||'₡')==='₡'?1000:1,d=daysToPayday();", "st=(S.cur||'₡')==='₡'?1000:1,d=paydays().days;")]),
+    ('m39', 't70-p8', 'P8 · el sticker sin margen (fundMonths() >= 3)',
+     [("{id:'fund3',g:'cushion',done:()=>fundStep(3),", "{id:'fund3',g:'cushion',done:()=>fundMonths()>=3,")]),
+    ('m40', 't70-p8', 'P8 · la tira sin margen («faltan ₡1»)',
+     [("const m=fundStep(pr[1])?0:Math.ceil(pr[1]*e-S.fund.balance);", "const m=Math.ceil(pr[1]*e-S.fund.balance);")]),
+    ('m41', 't70-p8', 'P8 · «Siguiente paso» sin margen',
+     [("if(goal>0&&f>=goal-.005)line=t('sav_goal_done');", "if(goal>0&&f>=goal)line=t('sav_goal_done');")]),
+    ('m42', 't70-p6', 'P6 · las cajitas con número aunque no se anote',
+     [("setN('ypB',bad||over?'—':money(k));", "setN('ypB',bad?'—':money(k));")]),
+    ('m43', 't70-p6', 'P6 · la frase «Sin intereses…» sigue',
+     [("payIntText(d,r):over?'':t(ty==='cuotas'?'pay_hint_cuo':'pay_hint');", "payIntText(d,r):t(ty==='cuotas'?'pay_hint_cuo':'pay_hint');")]),
 ]
 
 

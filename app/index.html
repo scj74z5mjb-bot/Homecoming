@@ -2144,7 +2144,7 @@ function shMove(){openSheet(`<span class="card-art">${art('wallet')}</span><h3>$
 function daysToPayday(){const d=today();d.setHours(0,0,0,0);return Math.max(1,Math.round((paydays().next-d)/864e5));}
 /* v7.64 · spec P21 (L32 4b-a) [Revisión 3] · «Siguiente paso» del ahorro: el escalón que sigue (una semana de lo básico, 1, 2 y 3 meses; la misma cuenta de la v7.29) y su frase larga (la misma de la v7.63) */
 function savNext(){const f=S.fund.balance,e=S.essentials,goal=e*3,steps=[[e*12/52,'goal_w'],[e,'goal_1'],[e*2,'goal_2'],[e*3,'goal_3']],nxt=steps.find(x=>f<x[0]-.005);
-  let line='',sub='';if(f>=goal&&goal>0)line=t('sav_goal_done');else if(e>0&&nxt){const miss=Math.ceil(nxt[0]-f);const n=S.fund.monthly>=1?Math.ceil(miss/S.fund.monthly):Infinity,d=today();d.setDate(1);if(n<=600)d.setMonth(d.getMonth()+n); /* v7.50 · con ₡0,01 al mes o una meta enorme salía «undefined NaN» o un año de 5 cifras (g4-A4, g5-A4): más de 50 años se dice como sin monto al mes */
+  let line='',sub='';if(goal>0&&f>=goal-.005)line=t('sav_goal_done'); /* v7.70 · spec 6q.9 b (P8 A) · el mismo margen que los escalones */else if(e>0&&nxt){const miss=Math.ceil(nxt[0]-f);const n=S.fund.monthly>=1?Math.ceil(miss/S.fund.monthly):Infinity,d=today();d.setDate(1);if(n<=600)d.setMonth(d.getMonth()+n); /* v7.50 · con ₡0,01 al mes o una meta enorme salía «undefined NaN» o un año de 5 cifras (g4-A4, g5-A4): más de 50 años se dice como sin monto al mes */
     if(n<=600&&isFinite(d.getTime())){line=t('sav_goal',{missing:money(miss),monthly:money(S.fund.monthly),when:t('date_my_plain',{month:monthName(d.getMonth()),year:d.getFullYear()}) /* v7.51 · R2-10 */});sub=t('sav_miss_when',{amount:money(miss),month:t('date_my_short',{month:t('months_abbr').split(',')[d.getMonth()],year:d.getFullYear()})});}else{line=t('sav_goal_nomo',{missing:money(miss)});sub=t('sav_miss',{amount:money(miss)});}}
   /* v7.65.1 · spec 6n.5 b–h (P27; 8f 13 A y 14 A) [Revisión R3] · sub: lo que va debajo del monto de la cajita. {amount} es el mismo miss de la frase larga (Math.ceil(paso − ahorro)) y {month} el mismo mes de {when}, en corto (months_abbr, 8e 11 B; 65-Q15). Sin mes (rama de sav_goal_nomo), solo «faltan {amount}»; en el último paso, nada (h) */
   return {amt:Math.ceil(nxt?nxt[0]:goal),key:nxt?nxt[1]:'goal_done',done:!nxt,line,sub};}
@@ -2583,9 +2583,10 @@ function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localIS
   <div class="btnrow"><button class="btn wide apricot" data-action="pay-confirm" data-id="${esc(id)}">${t('confirm_pay')}</button></div><p class="hint yp-note">${t('sh_pay_sub')}</p>`);
   const setN=(i,x)=>{const e=$(i)&&$(i).querySelector('.num');if(!e)return;e.textContent=x;e.className='num'+(x.length>=13?' xl':x.length>=11?' lg':'');};
   const upd=()=>{const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=$('pIns')?numK('pIns'):0,pr=tot-i-ins,k=Math.min(pr,d.balance),bad=pr<0,dt=okDate($('pDate').value);
-    $('pWarn').innerHTML=bad?t('pay_bad'):ty==='cuotas'&&pr>d.balance+.5?overMsg(d,pr):'';
-    setN('ypB',bad?'—':money(k));setN('ypH',bad?'—':hrs(hoursAdd(k))+' h'); /* 6n.10 e · con intereses y pólizas más que el pago, «—» en las dos */
-    const r=ty==='cuotas'?null:payInt(d,tot,ins,dt.slice(0,7));$('pOver').innerHTML=r&&r.key==='pay_int_over'?payIntText(d,r):t(ty==='cuotas'?'pay_hint_cuo':'pay_hint'); /* 65-P1 A · una de las dos, nunca las dos */
+    const over=ty==='cuotas'&&pr>d.balance+.5; /* v7.70 · spec 6q.9 a (P6 A) · una compra a cuotas con un pago mayor que el saldo no se anota: «—» en las dos cajitas y sin la frase de abajo; queda el aviso rojo */
+    $('pWarn').innerHTML=bad?t('pay_bad'):over?overMsg(d,pr):'';
+    setN('ypB',bad||over?'—':money(k));setN('ypH',bad||over?'—':hrs(hoursAdd(k))+' h'); /* 6n.10 e · con intereses y pólizas más que el pago, «—» en las dos */
+    const r=ty==='cuotas'?null:payInt(d,tot,ins,dt.slice(0,7));$('pOver').innerHTML=r&&r.key==='pay_int_over'?payIntText(d,r):over?'':t(ty==='cuotas'?'pay_hint_cuo':'pay_hint'); /* 65-P1 A · una de las dos, nunca las dos */
     $('ypSum').innerHTML=t(ty==='cuotas'?'yp_sum_cuo':ins>0?'yp_sum_ins':'yp_sum',{interes:money(i+ins),date:fmtLong(dt)});};
   /* v7.59 · U2 reglas 4 y 5 · si la persona no escribió en «Intereses incluidos», la app lo recalcula al cambiar el monto, la póliza o la fecha (con okDate: vacía o futura es hoy); al hacerlo actualiza también defaultValue, para que edited() no crea que lo escribió ella */
   const sync=()=>{if(!$('pInt'))return;const pi=$('pIns');if(pi&&!edited('pIns')){const v=insLeft(d,okDate($('pDate').value).slice(0,7));pi.value=pi.defaultValue=amtIn(v);} /* spec 8e.4: la póliza que falta en el mes de la fecha del pago; si cambiás la fecha, cambia (como el interés), salvo que la hayas escrito */const r=payInt(d,numK('pTotal'),$('pIns')?numK('pIns'):0,okDate($('pDate').value).slice(0,7)),h=$('pHint');if(h)h.innerHTML=r.key&&r.key!=='pay_int_over'?payIntText(d,r):''; /* v7.65 · 65-P1 A · #pHint solo con la línea de U2: F3 y «Este pago no alcanza…» van afuera (#pOver) */if(!edited('pInt'))$('pInt').value=$('pInt').defaultValue=amtIn(r.field);};
@@ -3037,9 +3038,9 @@ const ACH=[
  {id:'ontime6',g:'ontime',n:6,done:()=>onTimeStreak()>=6,prog:()=>[onTimeStreak(),6,'m']},
  {id:'ontime12',g:'ontime',n:12,done:()=>onTimeStreak()>=12,prog:()=>[onTimeStreak(),12,'m']},
  {id:'fund0',g:'cushion',done:()=>S.fund.balance>0},
- {id:'fund1',g:'cushion',done:()=>fundMonths()>=1,prog:()=>[Math.min(1,fundMonths()),1,'m']},
- {id:'fund2',g:'cushion',done:()=>fundMonths()>=2,prog:()=>[Math.min(2,fundMonths()),2,'m']},
- {id:'fund3',g:'cushion',done:()=>fundMonths()>=3,prog:()=>[Math.min(3,fundMonths()),3,'m']},
+ {id:'fund1',g:'cushion',done:()=>fundStep(1),prog:()=>[fundStep(1)?1:Math.min(1,fundMonths()),1,'m']},
+ {id:'fund2',g:'cushion',done:()=>fundStep(2),prog:()=>[fundStep(2)?2:Math.min(2,fundMonths()),2,'m']},
+ {id:'fund3',g:'cushion',done:()=>fundStep(3),prog:()=>[fundStep(3)?3:Math.min(3,fundMonths()),3,'m']},
  {id:'extra1',g:'extra',done:()=>extraCount()>=1,prog:()=>[extraCount(),1,'n']},
  {id:'extra5',g:'extra',done:()=>extraCount()>=5,prog:()=>[Math.min(5,extraCount()),5,'n']},
  ...MS.map(m=>({id:'h'+m,g:'hours',done:()=>hoursFloor()>=m,prog:()=>[Math.min(m,hoursFloor()),m,'h']})),
@@ -3051,6 +3052,8 @@ const ACH=[
 ];
 const ACH_GROUPS=['start','ontime','cushion','extra','hours','free','surprise'];
 function fundMonths(){return S.essentials>0?S.fund.balance/S.essentials:0;}
+/* v7.70 · spec 6q.9 b (P8 A; B1 de la revisión de la v7.65.1) · un escalón de n meses está cumplido con medio céntimo de margen: el sticker, la tira («faltan…») y «Siguiente paso» dicen lo mismo */
+function fundStep(n){return S.essentials>0&&S.fund.balance>=n*S.essentials-.005;}
 function extraCount(){return S.payments.filter(p=>p.extra).length;}
 function onTimeStreak(){if(!S.payments.length||!S.debts.length)return 0;const now=today(),cov=monthPayments().covered;const paidIn=(ym,c)=>S.debts.filter(d=>d.balance>0||S.payments.some(p=>p.debt===d.id)).every(d=>d.balance<=0||(c&&c.has(d.id))||S.payments.some(p=>p.debt===d.id&&!p.extra&&p.date.startsWith(ym))); /* v7.59 · D1 · el mes cubierto por el pago de antes del plan cuenta como al día */
   const first=S.payments.map(p=>p.date.slice(0,7)).sort()[0];let y=now.getFullYear(),m=now.getMonth(),streak=0;const cur=y+'-'+String(m+1).padStart(2,'0');
@@ -3134,7 +3137,7 @@ let stkDropNow=false;
    Meses, horas y pagos: Math.ceil(meta − lo que llevás) de prog() (65-Q22); el singular solo con 1; con 0 o menos, nada. El ahorro (fund1 a fund3) dice plata: Math.ceil(N × lo básico − ahorro), la misma resta de savNext(); sin lo básico, nada.
    Sin línea: los que no tienen avance (arranque, libre, sorpresas y fund0), los secretos y el sticker que es la meta del tarrito (jn = jarState().next, 65-Q21) */
 function achMissText(a,jn){const pr=a.prog?a.prog():null;if(!pr||a.ok||a.secret||(jn!=null&&a.id==='h'+jn))return '';
-  if(a.g==='cushion'){const e=S.essentials;if(!(e>0))return '';const m=Math.ceil(pr[1]*e-S.fund.balance);return m>0?t('ach_miss_amt',{amount:money(m)}):'';}
+  if(a.g==='cushion'){const e=S.essentials;if(!(e>0))return '';const m=fundStep(pr[1])?0:Math.ceil(pr[1]*e-S.fund.balance);return m>0?t('ach_miss_amt',{amount:money(m)}):'';}
   const m=Math.ceil(pr[1]-pr[0]);if(!(m>0))return '';
   if(a.g==='hours')return t(m===1?'ach_miss_h_one':'ach_miss_h',{n:hrs(m)});
   if(a.g==='ontime')return t(m===1?'ach_miss_mo_one':'ach_miss_mo',{n:m});

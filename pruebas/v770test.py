@@ -12,6 +12,9 @@ construye (regla 12: se dice en _v770.py); los números salen del modelo o de lo
   t70-r10b  R10b, N7, N9, N10: la quincena de hoy y su frase («Pasá…», «no alcanza…»), fijos + azar (7711)   falla con la v7.66: no hay proQuin
   t70-r12   R12: cambiar el día de pago cambia el período; los gastos no cambian de fecha               falla con la v7.66: no hay proSpent
   t70-r14   R14, R6, R17, H8: ejemplos, «Borrar todo», dataSig, prender y apagar no cambia nada más      falla con la v7.66: no hay proList
+  t70-p6    6q.9 a (P6 A): «Ya pagué» de una compra a cuotas con un pago mayor que el saldo: «—» y sin la frase   falla con la v7.66
+  t70-p8    6q.9 b (P8 A, B1): el margen de medio céntimo en el sticker, la tira y «Siguiente paso»   falla con la v7.66 (30,321.12 / 10,107.04)
+            (cambia cuándo se gana un sticker: va a una ronda corta de Revisión aparte)
 
 Mutantes: python v770/mutantes.py [NOMBRE,...] corre cada mutante sobre una copia de app/ y espera que su prueba falle.
 
@@ -26,7 +29,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v770'))
 from _v770 import correr_casos  # noqa: E402
 
-NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14']
+NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v770', n + '.py'))]
 
 if __name__ == '__main__':
