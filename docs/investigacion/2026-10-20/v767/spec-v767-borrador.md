@@ -1,4 +1,4 @@
-# Borrador del spec de la v7.67 «¿Ya pagaste?» (versión 2, 20 oct: arreglos de la revisión independiente; cambios al final)
+# Borrador del spec de la v7.67 «¿Ya pagaste?» (versión 3, 20 oct: arreglos de la segunda revisión independiente; cambios al final)
 
 **Qué es:** la regla de cada número y de cada momento de «¿Ya pagaste?» y del día de pago en la bienvenida. Es texto para el spec. No toca la app, las pruebas ni el spec. No se ha construido nada.
 **Base leída:** rama `proto/v764`, commit `f4a47a6`, caché `homecoming-v7.64`. Todas las líneas `:N` son de esa copia (`…/scratchpad/w764/app/index.html`; la línea 665, `const WEBP=`, no se imprimió). Las de `mathcheck.py` son de la misma copia (418 líneas; la de `claude/dreamy-faraday-wt46rh` tiene 115 y no trae la fecha quieta).
@@ -37,9 +37,9 @@ En la tanda de la v7.65 y la v7.66 (`https://claude.ai/artifact/RP1qV32fdU9GYcPE
 
 ### N1 · «El mes que empieza» (pregunta 3)
 
-- **Lo que dijo Wilmer tiene dos mitades.** La 3aB dice «El mes que empieza» y «el que pagás con la plata del 30 de octubre» (tanda, `docs/investigacion/2026-10-19/v765/tanda/index.html`, v7.66, pregunta 3a). Con el día 30 las dos mitades dan lo mismo. Con otros días se separan. La versión 1 de este borrador las mezclaba: su «Qué significa» era la segunda mitad y su regla, la primera. La misma duda quedó abierta el 13 oct en el libro de Diseño (fila BETA-YAPAGASTE: «¿pregunta el día que le pagan o el día que vence cada deuda?», texto del libro), después de que Wilmer preguntó, ~1:03 a. m.: «el o10 debería de preguntar cuando te pagan?» (sus palabras; pregunta, no decisión). Ahora es la **pregunta 3** (Y3).
+- **La opción que eligió Wilmer decía dos cosas.** Lo aprobado es «3aB = el mes que empieza» (Y2). La opción B de la página decía además «el pago del 15 de noviembre, el que pagás con la plata del 30 de octubre»: eso es texto de la página, **[la vio, no la dijo]** (tanda, `docs/investigacion/2026-10-19/v765/tanda/index.html`, v7.66, pregunta 3a). Abajo, «las dos mitades» son esas dos cosas. Con el día 30 las dos mitades dan lo mismo. Con otros días se separan. La versión 1 de este borrador las mezclaba: su «Qué significa» era la segunda mitad y su regla, la primera. La misma duda quedó abierta el 13 oct en el libro de Diseño (fila BETA-YAPAGASTE: «¿pregunta el día que le pagan o el día que vence cada deuda?», texto del libro), después de que Wilmer preguntó, ~1:03 a. m.: «el o10 debería de preguntar cuando te pagan?» (sus palabras; pregunta, no decisión). Ahora es la **pregunta 3** (Y3).
 - **Regla A, la primera mitad:** `mesQueEmpieza()` = el mes del calendario cuyo **día 1** cae en el período `[paydays().last, paydays().next)`. En `AAAA-MM`. La tarjeta pregunta por todas las filas de ese mes.
-- **Regla B, la segunda mitad:** por cada deuda con saldo, el pago que **vence** en `[paydays().last, paydays().next)`, con el día de la deuda en ese mes (un día que no existe pasa al último, como el día de pago). Cada fila lleva su mes. Puede mezclar el mes de hoy y el siguiente.
+- **Regla B, la segunda mitad:** por cada deuda con saldo, el pago que **vence desde el último día de pago o desde la marca, lo que sea más tarde, hasta el día antes del próximo**: `[max(paydays().last, marca), paydays().next)`, con la marca de Y5 (sin marca, desde `paydays().last`). El día de la deuda es el de ese mes (un día que no existe pasa al último, como el día de pago). Cada fila lleva su mes. Puede mezclar el mes de hoy y el siguiente. La misma frase va en la pregunta 3 B y en Y5. La marca solo cuenta cuando cambiaste el día de pago en Ajustes después de contestar; si no, la marca es `paydays().last` del período nuevo y da lo mismo.
 - **Por qué A existe siempre y es uno solo:** un período mide un mes, de un día al mismo día del mes siguiente (o al último, si no existe). Contiene exactamente un día 1. **Comprobado con un modelo aparte** (Python, desde el texto del spec, sin el JS): los 33,976 períodos de los días de pago 1 a 31, cada día de 2026 a 2028, tienen un solo día 1 (0 fallas). Así cada mes del calendario se pregunta en un solo período, y ningún mes se salta.
 - **Por qué B no salta ni repite ningún pago:** los períodos van uno detrás del otro, sin huecos, así que cada vencimiento cae en uno solo. **Comprobado con un modelo aparte** (E5c, Python, sin el JS): de 35,526 pares período–deuda (días de pago y de vencimiento del 1 al 31, 2026 a 2028), 35,472 tienen un solo vencimiento. 27 no tienen ninguno y 27 tienen dos, todos alrededor de febrero, con día de pago del 29 al 31 y deuda del 28 al 31. Ejemplo: día de pago 30 y deuda del 28: del 30 de enero al 28 de febrero no vence nada; del 28 de febrero al 30 de marzo vencen el 28 de febrero y el 28 de marzo (dos filas de la misma deuda).
 - **Ejemplos de A** (modelo; el período coincide con la app):
@@ -76,14 +76,14 @@ En la tanda de la v7.65 y la v7.66 (`https://claude.ai/artifact/RP1qV32fdU9GYcPE
   2. hay alguna deuda con saldo (`d.balance > .005`) (Y6);
   3. las filas de N3 tienen al menos una sin pagar con monto mayor que 0 (Y6);
   4. no estás en la bienvenida, Armá tu plan, el recorrido de Hoy ni con datos de ejemplo, como las tarjetas de instalar y de copia (`nudgeCard`, :2146) (Y15).
-- **Ya no espera** a que esté pagado el mes de hoy. La versión 1 tenía una condición más: «no queda nada sin pagar del mes de hoy». Se quitó porque se aparta de Y4, que está aprobada («pregunta el día que te pagan»): con el ejemplo de Wilmer, si no anotó el pago del 15 de octubre, no vería nada hasta el 1 de noviembre. Ver Y7.
+- **Si falta algo del mes de hoy:** lo decide la pregunta 3 (C, D o E; Y7). Con C o D sale igual, sin esperar. Con E hay una condición 5: «no queda nada sin pagar del mes de hoy», y la tarjeta sale cuando anotás lo que falta, o desde el día 1 con las filas reales. E se aparta de Y4, que está aprobada («pregunta el día que te pagan»): si no anotaste el pago del 15 de octubre, no ves nada el 30.
 - **Deja de salir** cuando contestás («Sí» o «Todavía no»): se guarda la marca = `mesQueEmpieza()` (con la pregunta 3 en B, la fecha del próximo día de pago). Vuelve en el siguiente período.
 - **Por qué la marca es el mes y no la fecha del día de pago:** si cambiás el día de pago en Ajustes después de contestar, el mes que empieza casi nunca cambia, y no te pregunta dos veces lo mismo. Ejemplo: contestaste el 30 de octubre (día 30, marca `2026-11`); el 2 de noviembre ponés día 15: el período es 15 oct – 15 nov, el mes sigue siendo noviembre, no sale. Con la marca = `localISO(paydays().last)` (lo que proponía la v7.66, N5a) saldría otra vez (`2026-10-15` ≠ `2026-10-30`).
 
 | Caso | Qué pasa |
 |---|---|
 | Día de pago hoy, octubre pagado | Sale con lo de noviembre |
-| Día de pago hoy, falta algo de octubre | Sale igual, con lo que «Pagos de este mes» va a pedir el 1 de noviembre si no anotás nada más (P2). Arriba, Hoy sigue pidiendo lo de octubre con «Ya pagué» (Y7) |
+| Día de pago hoy, falta algo de octubre | Pregunta 3 (Y7). C: sale igual, con P2. D: sale igual, con P1. E: no sale hasta que anotás lo que falta (o el 1 de noviembre). Arriba, Hoy sigue pidiendo lo de octubre con «Ya pagué» |
 | Día 31 en noviembre | El período empieza el 30: sale el 30 con lo de diciembre |
 | Día 30 en febrero | Sale el 28 (o el 29 en 2028) con lo de marzo |
 | Te pagan el 1 | Sale el 1 con las filas reales del mes (no hace falta proyectar) |
@@ -111,10 +111,11 @@ En la tanda de la v7.65 y la v7.66 (`https://claude.ai/artifact/RP1qV32fdU9GYcPE
   - El 1 de noviembre sin anotar la Visa, «Pagos de este mes» dice Préstamo ₡35,000 y Visa ₡45,000 (= P2).
   - Si la Visa de octubre se anota el 31 (₡45,000), el 1 de noviembre dice Préstamo ₡62,433 y Visa ₡17,567 (= P1).
 - **Con el mes de hoy pagado, P1 = P2** (`monthEnd` deja el saldo de hoy en las filas pagadas, :2577). Corrido: una tarjeta (E1) y dos deudas con octubre pagado (E2) dan lo mismo por las dos vías, y lo mismo que «Pagos de este mes» el 1 de noviembre (E2: Visa ₡45,000 y Préstamo ₡35,000 el 30 de octubre y el 1 de noviembre).
-- **Regla propuesta (Y7 + Y8): P2.** La tarjeta sale el día de pago aunque falte algo del mes de hoy (Y4). Sus montos son los de P2: lo que «Pagos de este mes» va a pedir el día 1 si no anotás nada más.
-  - **Por qué P2 y no P1:** P1 supone que vas a pagar lo de octubre. Si no lo pagás, los números del 30 de octubre no son los del 1 de noviembre. Con P2, la tarjeta y el día 1 dicen lo mismo siempre (K3).
-  - **Lo que cuesta P2 (corrido, E3):** con la Visa de octubre sin anotar, la Visa sale dos veces el 30 de octubre: arriba la de octubre (₡45,000), en la tarjeta la de noviembre (₡45,000). Si después anotás la de octubre, lo de noviembre cambia: Visa ₡17,567 y Préstamo ₡62,433. Con «Sí» en A (anota todo) y la Visa de octubre anotada después, el 1 de noviembre el Préstamo queda a medias (faltan ₡27,433) y la Visa pagada de más (F5 A) (**inferido**, no corrido: M1 no existe).
-  - Con el mes de hoy pagado, P1 = P2 y no hay costo.
+- **Con algo del mes de hoy sin anotar: [pregunta a Wilmer, 3, segunda parte] (Y7).** En la versión 2 iba por 24 h con P2. La revisión lo paró: el costo completo con «Sí» (abajo) Wilmer no lo vio nunca; la foto que eligió (3a B de la tanda) ya tenía octubre anotado. Las tres opciones:
+  - **C · P2, sale igual.** La tarjeta y el día 1 dicen lo mismo si no anotás nada más (K3). *Costo (corrido, E3):* la Visa sale dos veces el 30 de octubre: arriba la de octubre (₡45,000), en la tarjeta la de noviembre (₡45,000). Si después anotás la de octubre, lo de noviembre pasa a Visa ₡17,567 y Préstamo ₡62,433. Y si antes tocaste «Sí» con la pregunta 1 en A (anota todo), el 1 de noviembre el Préstamo queda a medias (faltan ₡27,433) y la Visa pagada de más por ₡27,433 (F5 A) (**inferido**, no corrido: M1 no existe). Con 1 B pasa lo mismo si anotaste la Visa de noviembre por ₡45,000; con 1 C no pasa.
+  - **D · P1, sale igual, como si pagaras lo que falta.** Visa ₡17,567 y Préstamo ₡62,433 el 30 de octubre (**corrido**, E3). *Costo:* al revés que C. Si la Visa de octubre no se anota nunca, el 1 de noviembre la app pide Visa ₡45,000 y Préstamo ₡35,000 (**corrido**); con «Sí» en 1 A la Visa queda a medias por ₡27,433 y el Préstamo pagado de más (**inferido**). La tarjeta y el día 1 no coinciden.
+  - **E · espera a que octubre esté anotado.** Sale cuando anotás lo que falta, o desde el 1 con las filas reales. Ahí P1 = P2: anotada la Visa de octubre el 30, la tarjeta dice Visa ₡17,567 y Préstamo ₡62,433, lo mismo que el 1 de noviembre (**corrido**, E3). *Costo:* se aparta de Y4 (aprobada): quien no anota lo de octubre no ve la pregunta el día de pago.
+  - Con el mes de hoy pagado, P1 = P2 y las tres dan lo mismo (Y8).
 - **Las filas son:**
   - **antes del día 1:** `monthPayments(S.debts, S.budget, S.method, undefined, M)` con `M = mesQueEmpieza()`, donde ese `M` cambia, en vez del mes de hoy: los pagos que cuentan para `M` (N4), su interés ya anotado (`recInt`), las deudas quitadas con pagos en `M` (ninguna antes del 1) y el pago de antes del plan (`d1State`) con pagos en `M` (ninguno). Sin pagos para `M`, es exactamente `monthSplit(S.debts, S.budget, S.method)`: el mes 1 con los saldos de hoy;
   - **desde el día 1:** las filas sin pagar de `monthPayments()` de hoy, como «Pagos de este mes».
@@ -135,7 +136,7 @@ En la tanda de la v7.65 y la v7.66 (`https://claude.ai/artifact/RP1qV32fdU9GYcPE
 
 Con 3aB, eso no sirve: la pregunta dice «lo de noviembre» y la app lo guarda como octubre. Hoy además no hay dónde anotar un pago normal de noviembre antes del 1: los tres «Ya pagué» (Hoy :1817, «Pagos de este mes» :1862, Deudas :1928) salen solo en filas sin pagar del mes del calendario; con octubre pagado, solo queda «Anotar un pago extra», que es otra cosa.
 
-**Opciones (no decididas; van a la revisión de la matemática; lo que se ve va en la pregunta 1):**
+**Opciones (no decididas; M1 contra M3 es la pregunta 4; la regla escrita va a la revisión de la matemática):**
 
 | | Regla | Lo que cuesta |
 |---|---|---|
@@ -144,7 +145,7 @@ Con 3aB, eso no sirve: la pregunta dice «lo de noviembre» y la app lo guarda c
 | **M3** | Como hoy: cuenta para el mes de su fecha | Lo de E1: octubre pagado dos veces, «Terminás» salta dos meses, y el 1 de noviembre pide otra vez. Solo sirve si «Sí» no anota nada (pregunta 1, C) |
 | **M4** | «El mes» pasa a ser el período en toda la app | Cambia `monthPayments`, la fecha quieta, `mathcheck.py`, las pruebas de 6l, Tu plan y el paso 5. Es otra versión entera. No lo recomiendo |
 
-**Propongo M1 si la pregunta 1 queda en A o B, y M3 si queda en C.** Es una propuesta, no una regla decidida. **M1 cambia F1, que está aprobada:** después de la revisión de la matemática, Y9 vuelve a Wilmer para que la apruebe o no. No va por 24 h. En la pregunta 1 el costo de A y B lo dice en palabras simples. Con la pregunta 3 en B, cada fila cuenta para el mes en que vence (las del mes de hoy no llevan `mes`). Lo que pesa: M1 deja la fecha verdadera (la plata salió el 30 de octubre, como dice 3aB), R6 a no cambia y la cuenta del 1 de noviembre queda igual que si lo anotaras ese día.
+**[pregunta a Wilmer, 4]**, solo si la pregunta 1 queda en A o B (con C es M3 y no hay pregunta). La pregunta 4 pone M1 (A) contra M3 (B, como hoy), con un antes y un después. M2 y M4 no van: cuestan más que M1 y no dan nada que M1 no dé. **M1 cambia F1, que está aprobada** (14 oct): por eso es pregunta y no va por 24 h. Recomiendo M1. Con la pregunta 3 en B, cada fila cuenta para el mes en que vence (las del mes de hoy no llevan `mes`). Lo que pesa: M1 deja la fecha verdadera (la plata salió el 30 de octubre, como decía la opción 3aB), R6 a no cambia y la cuenta del 1 de noviembre queda igual que si lo anotaras ese día. La revisión de la matemática revisa la regla escrita abajo; Wilmer decide si se cambia F1.
 
 **M1 escrito para el spec (propuesta):**
 - **F1′ · La base del mes `M`.** Para cada deuda: su saldo de hoy más el capital de los pagos normales que cuentan para `M` **o para un mes después de `M`**. Hoy (F1, l. 1292) solo suma los de `M`. Sin pagos adelantados da lo mismo que F1.
@@ -159,8 +160,8 @@ Con 3aB, eso no sirve: la pregunta dice «lo de noviembre» y la app lo guarda c
 ### N5 · Qué hace «Sí»
 
 **[pregunta a Wilmer, 1].** Tres opciones; cada una con su costo en §3. Resumen de la cuenta:
-- **A · anota todo de una vez.** Por cada fila de N3 sin pagar, lo mismo que «Ya pagué» con la hoja sin tocar: total = `x.amount`; intereses = el campo que arranca `payInt` con `M` (U2); póliza = `insLeft(d, M)` en préstamos; compras a cuotas sin intereses (`shPay`, :2455); fecha = hoy; `mes = M` (M1); las mismas guardas de `payConfirm` (:2477–2481). Un «Deshacer» quita todo (Y12). Como el plan del mes se calcula una vez con los saldos de inicio del mes (:1732–1735), el orden de las filas no debería cambiar los montos (**inferido**; K5 lo prueba).
-- **B · abre «Pagos de {mes}».** La hoja de «Pagos de este mes» (`shMonth`, :1856) con las filas de N3, y cada «Ya pagué» abre la hoja de siempre para el mes `M` (M1). Desde el día 1 es la misma «Pagos de este mes». Ya no choca con 3aB, porque la hoja recibe el mes; el choque que anotaba la v7.66 (pregunta 4 B) era llevarte a la de hoy, que el 30 de octubre muestra octubre.
+- **A · anota todo de una vez.** Por cada fila de N3 sin pagar, lo mismo que «Ya pagué» con la hoja sin tocar: total = `x.amount`; intereses = el campo que arranca `payInt` con `M` (U2); póliza = `insLeft(d, M)` en préstamos; compras a cuotas sin intereses (`shPay`, :2455); fecha = hoy; `mes = M` (M1, si la pregunta 4 queda en A); las mismas guardas de `payConfirm` (:2477–2481). Un «Deshacer» quita todo (Y12). Como el plan del mes se calcula una vez con los saldos de inicio del mes (:1732–1735), el orden de las filas no debería cambiar los montos (**inferido**; K5 lo prueba).
+- **B · abre «Pagos de {mes}».** La hoja de «Pagos de este mes» (`shMonth`, :1856) con las filas de N3, y cada «Ya pagué» abre la hoja de siempre para el mes `M` (M1, si la pregunta 4 queda en A). Desde el día 1 es la misma «Pagos de este mes». Ya no choca con 3aB, porque la hoja recibe el mes; el choque que anotaba la v7.66 (pregunta 4 B) era llevarte a la de hoy, que el 30 de octubre muestra octubre.
 - **C · solo cierra la tarjeta.** No anota nada. El 1 de noviembre Hoy pide los pagos como siempre. Sin cuenta nueva (M3).
 
 ### N6 · El campo «Día de pago» de la bienvenida
@@ -179,7 +180,7 @@ Con 3aB, eso no sirve: la pregunta dice «lo de noviembre» y la app lo guarda c
 | «1e1» | 11 | 11 |
 | « 7 », «07» | 7 | 7 |
 
-- **La validación y el texto del error:** **[pregunta a Wilmer, 2]**. Ver §3.
+- **La validación y el texto del error:** **[pregunta a Wilmer, 2]**. Ver §3. Con 2 A (o C), la regla mira el texto escrito, no `num()`: sin los espacios de los lados, solo dígitos (`/^[0-9]{1,2}$/`) y de 1 a 31. `num()` no sirve para revisar: lee «-5» como 5 y «1e1» como 11 (E6).
 - **Los dos campos mal:** sale el error del monto (como hoy, :1786) y el foco va al monto; al arreglarlo, sale el del día (Y20).
 - **Lo que guarda:** `onbFinish` (:1787) escribe `payday: onbData.payday` en vez de `30`. Recargar en la bienvenida retoma el día: `onbDraft` (:1794) ya guarda `onbData` entero; el que lo lee al arrancar (:3451) acepta solo `debt`, `pay` y `sal` y tiene que aceptar `payday` si es un entero de 1 a 31, o descartarlo (Y21). El paso al que vuelve (:3451, `onbStep = … onbData.sal > 0 ? 5 : 4`) no puede pasar del ingreso si el día no sirve.
 - **Diseño (CLAUDE.md, «Diseño»):** fila de dos campos alineada abajo, nada fuera de pantalla a 390, 360 y 320 px, de día y de noche, en español y en inglés, y con la letra angosta. El error va en el `onbErr` que ya existe (:1781): un solo renglón de error a la vez.
@@ -188,7 +189,7 @@ Con 3aB, eso no sirve: la pregunta dice «lo de noviembre» y la app lo guarda c
 
 ### N7 · «Tus pagos de este mes» (6l R6 a) y la fecha
 
-- **Regla:** no cambia. Sin deudas con saldo, la parte de deudas de «Tu mes» es lo pagado (pagos normales) **con fecha** desde el último día de pago (:1755–1756). Con M1 la fecha es hoy, así que un pago adelantado anotado el 30 de octubre cuenta en el período que empezó el 30, que es el de la plata que lo pagó. Eso calza con 3aB.
+- **Regla:** no cambia. Sin deudas con saldo, la parte de deudas de «Tu mes» es lo pagado (pagos normales) **con fecha** desde el último día de pago (:1755–1756). Con M1 la fecha es hoy, así que un pago adelantado anotado el 30 de octubre cuenta en el período que empezó el 30, que es el de la plata que lo pagó. Eso calza con lo que decía la opción 3aB («la plata del 30 de octubre»; [la vio, no la dijo]).
 - **Corrido (E4):** una tarjeta de ₡40,000, el de octubre el 15 (₡10,000) y el resto, ₡31,000, el 30 de octubre: «Tus pagos de este mes» dice ₡31,000 el 30 de octubre y el 1 de noviembre, y ₡0 el 30 de noviembre. Con M2 (fecha futura) contaría desde el 15 de noviembre.
 - **Ojo: los ₡31,000 no son lo que anotaría «Sí».** La fila de noviembre de esa tarjeta sería ₡10,000 (el pago al mes; **inferido** de `monthSplit` con una sola deuda, no corrido). Con ₡10,000 la deuda sigue con saldo, y R6 a no se usa. E4 es quien paga todo el 30 de octubre: con la pregunta 1 en B, cambiando el monto a ₡31,000 en la hoja «Ya pagué» de noviembre.
 - **`dataSig`** (:1560): el pago adelantado entra en `S.payments` como cualquier pago. La marca de N2 queda fuera de `S`, así que contestar la pregunta no cambia `dataSig` y no se pierde un borrador pausado de Armá tu plan (`wizOpen`, :2610). Con la marca dentro de `S` (C23 B de la v7.66) sí se perdería.
@@ -200,14 +201,14 @@ Con 3aB, eso no sirve: la pregunta dice «lo de noviembre» y la app lo guarda c
 | # | Convención | Viene de | Estado |
 |---|---|---|---|
 | Y1 | «¿Ya pagaste?» va en su propia versión, la v7.67, después de la v7.66; sale de la v7.66 | 3a | **[aprobado]** 20 oct, 01:56:57Z, «3aB» (A079), con el costo de la opción: «sale de la v7.66 y va en una versión propia» |
-| Y2 | Pregunta por los pagos del mes que empieza | C18 | **[aprobado]** misma respuesta: «el pago del 15 de noviembre, el que pagás con la plata del 30 de octubre» |
+| Y2 | Pregunta por los pagos del mes que empieza | C18 | **[aprobado]** misma respuesta: «3aB» = el mes que empieza. La frase «el pago del 15 de noviembre, el que pagás con la plata del 30 de octubre» es el texto de la opción B de la página, no la escribió Wilmer: **[la vio, no la dijo]**. Con la pregunta 3 en B, Y2 pasa a «lo que vence hasta tu próximo día de pago» |
 | Y3 | Por cuáles pagos pregunta con días de pago que no son a fin de mes (N1) | 3a | **[pregunta a Wilmer, 3]**. A: el mes que empieza (la primera mitad de 3aB) · B: lo que vence hasta el próximo día de pago (la segunda mitad). En la versión 1 iba por 24 h con A; la revisión lo paró: A rompe la segunda mitad de lo que eligió Wilmer, y él ya había preguntado esto el 13 oct |
 | Y4 | Sale el día que te pagan o la primera vez que abrís la app después, una vez por período | C16 | **[aprobado]** 13 oct, 12:20 p. m., kanban `dis-yapagaste-dia`: **A**, sin nota. Lo que dice la opción A en el libro (fila BETA-YAPAGASTE: «pregunta el día que te pagan, una sola pregunta con los pagos de ese mes; sale al abrir la app ese día o después») es el texto de la tarjeta, **no son palabras de Wilmer**. Palabras suyas: 6 oct, «la opción 1 es la que sí vamos a usar porque no cuesta nada y solo es de programar para que el día de pago le pregunte a las personas si ya pagaste» (`docs/ESTADO.md:146` de `claude/investigacion-finerd`, citado en C16 de la v7.66) |
-| Y5 | La marca de «ya contestó» es el mes que empieza (`AAAA-MM`), va fuera de `S` (`KEY+'.yaPagaste'`), se guarda **al contestar** y «Borrar todo» la borra | C23 | **[24 h]**. Lo de fuera de `S`, por teléfono y «Borrar todo» ya fue la nota 8 de la tanda del 19 oct, sin objeción. Lo nuevo: la marca es el mes y no la fecha del día de pago (N2: no repite al cambiar el día en Ajustes), y se guarda al contestar (recargar sin contestar la vuelve a mostrar). **Con la pregunta 3 en B** la marca es otra: la fecha del próximo día de pago (`localISO(paydays().next)`); la tarjeta sale si esa fecha es anterior al `next` de hoy, y solo con las filas que vencen desde la marca. Así tampoco repite al cambiar el día (contestó el 30 oct con día 30, marca 30 nov; el 2 nov pone día 15: `next` = 15 nov, no sale; el 15 nov sale solo con lo que vence del 30 nov al 14 dic). **Inferido**, no corrido |
+| Y5 | La marca de «ya contestó» es el mes que empieza (`AAAA-MM`), va fuera de `S` (`KEY+'.yaPagaste'`), se guarda **al contestar** y «Borrar todo» la borra | C23 | **[24 h]**. Lo de fuera de `S`, por teléfono y «Borrar todo» ya fue la nota 8 de la tanda del 19 oct, sin objeción. Lo nuevo: la marca es el mes y no la fecha del día de pago (N2: no repite al cambiar el día en Ajustes), y se guarda al contestar (recargar sin contestar la vuelve a mostrar). **Con la pregunta 3 en B** la marca es otra: la fecha del próximo día de pago (`localISO(paydays().next)`); la tarjeta sale si esa fecha es anterior al `next` de hoy, con lo que **vence desde el último día de pago o desde la marca, lo que sea más tarde, hasta el día antes del próximo** (N1, regla B). Así tampoco repite al cambiar el día (contestó el 30 oct con día 30, marca 30 nov; el 2 nov pone día 15: `next` = 15 nov, no sale; el 15 nov sale solo con lo que vence del 30 nov al 14 dic). **Inferido**, no corrido |
 | Y6 | No sale sin deudas con saldo ni con todas las filas del mes que empieza pagadas | C19 | **[24 h]**, nota 7 de la tanda del 19 oct, sin objeción |
-| Y7 | Si falta algo del mes de hoy, la tarjeta sale igual el día de pago, con P2: lo que «Pagos de este mes» va a pedir el día 1 si no anotás nada más (N3) | nuevo | **[24 h]**, con su foto en la pregunta 3 (foto 3-1). Es la B de la versión 1. **Por qué no A (esperar):** se aparta de Y4, aprobada: con el ejemplo de Wilmer, sin anotar el pago del 15 de octubre no vería nada hasta el 1 de noviembre. **Por qué no C (P1):** si no pagás octubre, los números del 30 de octubre no son los del 1 de noviembre. **Costo de B:** la Visa sale dos veces (octubre arriba, noviembre en la tarjeta), y si después anotás lo de octubre, lo de noviembre cambia (E3: ₡45,000 y ₡35,000 pasan a ₡17,567 y ₡62,433, **corrido**). No va como pregunta aparte: pasa igual con A y con B de la pregunta 3, y Wilmer pide pocas preguntas |
-| Y8 | Las filas antes del día 1 son lo que «Pagos de este mes» pedirá el día 1 si no anotás nada más; desde el día 1, las filas sin pagar de «Pagos de este mes» | C17 | **[24 h]** (cuenta). Reemplaza a C17 de la v7.66 (inferido, «las filas sin pagar de «Pagos de este mes»»), que con 3aB ya no sirve. Es la «cuenta nueva» que 3aB pidió revisar |
-| Y9 | A qué mes cuenta un pago anotado desde la pregunta para el mes que empieza | nuevo | **Sin decidir.** Propuesta M1 (campo `mes`, fecha de hoy) si la pregunta 1 queda en A o B; M3 (como hoy) si queda en C (N4). Lo que se ve está en la pregunta 1; la regla va a la revisión de la matemática. **M1 cambia F1, aprobada el 14 oct: después de la revisión, Y9 vuelve a Wilmer** (no va por 24 h) |
+| Y7 | Qué hace la tarjeta si falta algo del mes de hoy (N3) | nuevo | **[pregunta a Wilmer, 3, segunda parte]**. C: sale igual con P2 · D: sale igual con P1 · E: espera a que lo de este mes esté anotado. En la versión 2 iba por 24 h con C. La revisión lo paró: con «Sí» en 1 A y lo de octubre anotado después, el Préstamo queda a medias por ₡27,433 y la Visa pagada de más (**inferido**), y Wilmer nunca vio ese caso (la foto que eligió ya tenía octubre anotado). Con ese costo no es razonable por 24 h. **Recomiendo C, salvo con 1 A: entonces E** (§3) |
+| Y8 | Con el mes de hoy pagado, las filas antes del día 1 son lo que «Pagos de este mes» pedirá el día 1 si no anotás nada más (P1 = P2); desde el día 1, las filas sin pagar de «Pagos de este mes». Con algo sin pagar, sigue a la pregunta 3 (C, D o E) | C17 | **[24 h]** (cuenta), en la parte con el mes pagado. Reemplaza a C17 de la v7.66 (inferido, «las filas sin pagar de «Pagos de este mes»»), que con 3aB ya no sirve. Es la «cuenta nueva» que 3aB pidió revisar |
+| Y9 | A qué mes cuenta un pago anotado desde la pregunta para el mes que empieza | nuevo | **[pregunta a Wilmer, 4]**, solo con la pregunta 1 en A o B; con C es M3 (como hoy) y no se pregunta. A: M1 (campo `mes`, fecha de hoy) · B: M3 (como hoy). **A cambia F1, aprobada el 14 oct** (spec l. 1292; aprobación l. 1275): no va por 24 h. Recomiendo A (N4) |
 | Y10 | Qué hace «Sí» | C20 | **[pregunta a Wilmer, 1]** |
 | Y11 | La fecha del pago que anota la pregunta es hoy. Solo con 1 A o 1 B | C21 | **[24 h]** A: hoy · B: el día que vence. **Recomiendo A:** B es M2 (fecha que no pasó todavía). La página del 19 oct dijo que este detalle venía con la pregunta de «Sí» |
 | Y12 | Con 1 A, un «Deshacer» quita todo lo que anotó «Sí»; con 1 B, «Deshacer el último pago» como hoy (:3354) | C22 | **[24 h]** A: uno solo · B: uno por uno. **Recomiendo A** (con 1 A): quien tocó «Sí» por error espera volver a como estaba. Mismo aviso que Y11 |
@@ -223,18 +224,18 @@ Con 3aB, eso no sirve: la pregunta dice «lo de noviembre» y la app lo guarda c
 | Y22 | «Tus pagos de este mes» (R6 a) sigue contando por la fecha del pago | 6l R6 a | **[24 h]**. Con M1 calza con 3aB (N7). Ver conflicto 5 |
 | Y23 | Ajustes guarda el día como hoy («0» guarda 1 sin aviso; nota 5g) | nuevo | **[24 h]** A: Ajustes como hoy en esta versión · B: Ajustes da el mismo error que la bienvenida. **Recomiendo A:** no es lo que pidió 3bA y Ajustes tiene sus propias pruebas. Costo: la bienvenida y Ajustes leen distinto el mismo campo (conflicto 8). La hoja del ingreso de la v7.66 (C13, cajita «Día de pago» con «Cambiar») es el lugar natural para igualarlos |
 | Y24 | El día de cada fila es el del mes que empieza: una deuda del 31 dice 30 en una fila de noviembre | nuevo | **[24 h]**, como `dueThisMonth` ya hace para el mes de hoy (spec 6l S 2) |
-| Y25 | Quien ya usa la app sigue con su día de pago (el 30 de `onbFinish` si nunca lo cambió). No se toca lo guardado ni se vuelve a preguntar; se avisa que lo revisen en Ajustes | nuevo | **[24 h]** A: así · B: preguntarlo una vez a quien tenga el 30. **Recomiendo A:** B es otra pantalla y otro texto, y molesta a quien sí cobra el 30. Costo: hasta que lo cambie en Ajustes, a quien cobra el 15 la tarjeta le sale el 30 (N6) |
-| Y26 | Los logros de un pago anotado desde la pregunta van por su fecha, como hoy: anotado el 30 de octubre no gana «Madrugador» («Pagaste antes del día 5», `s_early` :2919); anotado el 1 de noviembre, sí | nuevo | **[24 h]** A: por la fecha, como hoy · B: un pago adelantado gana «Madrugador». **Recomiendo A:** no cambia nada de lo que ya hace la app. B se ve en Progreso: si Wilmer lo quiere, es decisión suya y es un cambio aparte. K4 deja fuera los tres logros sorpresa que leen la fecha |
+| Y25 | Quien ya usa la app sigue con su día de pago (el 30 de `onbFinish` si nunca lo cambió). No se toca lo guardado ni se vuelve a preguntar; se avisa que lo revisen en Ajustes | nuevo | **[24 h]** A: así · B: preguntarlo una vez a quien tenga el 30. **Recomiendo A:** B es otra pantalla y otro texto, y molesta a quien sí cobra el 30. Costo: hasta que lo cambie en Ajustes, a quien cobra el 15 la tarjeta le sale el 30 (N6). **Hoy ese costo no le cae a nadie:** Wilmer cobra el 30 (lo dice la revisión; no encontré sus palabras en el repo: no comprobado), así que a él no le cambia nada, y la beta todavía no empieza (`payday:30` está en «Queda para después de la primera tanda», spec l. 2193) |
+| Y26 | Los logros de un pago anotado desde la pregunta van por su fecha, como hoy: anotado el 30 de octubre no gana «Madrugador» («Pagaste antes del día 5», `s_early` :2919); anotado el 1 de noviembre, sí | nuevo | **[24 h]** A: por la fecha, como hoy · B: un pago adelantado gana «Madrugador». **Recomiendo A:** es nuevo; lo dejo por la fecha para no tocar los logros. B se ve en Progreso: si Wilmer lo quiere, es decisión suya y es un cambio aparte. K4 deja fuera los tres logros sorpresa que leen la fecha |
 
-**Cuenta:** 26 convenciones. 4 aprobadas (Y1, Y2, Y4, Y17); 1 «la vio, no la dijo» (Y18); 4 en la tanda (Y10, Y13 = pregunta 1; Y19 = pregunta 2; Y3 = pregunta 3); 1 sin decidir que sigue a la pregunta 1, va a la revisión y después vuelve a Wilmer (Y9); 16 por la regla de 24 h (Y5, Y6, Y7, Y8, Y11, Y12, Y14, Y15, Y16, Y20, Y21, Y22, Y23, Y24, Y25, Y26).
+**Cuenta:** 26 convenciones. 4 aprobadas (Y1, Y2, Y4, Y17; en Y2, la frase de «la plata del 30» es «la vio, no la dijo»); 1 «la vio, no la dijo» (Y18); 6 en la tanda (Y10, Y13 = pregunta 1; Y19 = pregunta 2; Y3 y Y7 = pregunta 3; Y9 = pregunta 4, solo con 1 A o 1 B); 15 por la regla de 24 h (Y5, Y6, Y8, Y11, Y12, Y14, Y15, Y16, Y20, Y21, Y22, Y23, Y24, Y25, Y26).
 
 ---
 
-## 3. La tanda de preguntas (una, con tres preguntas)
+## 3. La tanda de preguntas (una, con cuatro preguntas; la 4 solo si en la 1 elegís A o B)
 
 Las fotos no existen todavía. Salen de una maqueta sobre la v7.64 con reloj fijo, a 440 y a 320 px, de día, en español; la de inglés donde se dice. Cada una con la banda azul de siempre («Armada a mano sobre la v7.64»).
 
-### Pregunta 1 · ¿Qué hace «Sí»? (Y10, Y13; trae Y9, Y11 y Y12)
+### Pregunta 1 · ¿Qué hace «Sí»? (Y10, Y13; trae Y11 y Y12; con A o B sigue la pregunta 4)
 
 El 30 de octubre te pagan y la app pregunta por lo de noviembre. Tocás «Sí».
 Si la pregunta 3 queda en B, el título de la tarjeta y la hoja de B dicen «lo que vence hasta el {date}» en vez del mes, y cada pago cuenta para el mes en que vence.
@@ -246,13 +247,13 @@ Si la pregunta 3 queda en B, el título de la tarjeta y la hoja de B dicen «lo 
 - «Todavía no» / «Not yet».
 
 **A · La app anota todo de una vez.** Anota cada pago con su monto, con la fecha de hoy, y cuentan para noviembre. Sale «Listo: anotados los pagos de {month}.» / «Done: your {month} payments are logged.» con «Deshacer», que quita todo.
-- *Costo:* cambia tus datos sin que veas cada monto. Si pagaste solo uno de los dos, anota los dos. Cuenta nueva: cada pago guarda a qué mes va (M1). **Cambia la regla de la base del mes que aprobaste el 14 oct:** un pago anotado antes del 1 cuenta para el mes que empieza. Esa parte te vuelve después de la revisión de la matemática (Y9). Un texto nuevo más.
+- *Costo:* cambia tus datos sin que veas cada monto. Si pagaste solo uno de los dos, anota los dos. A qué mes cuenta lo que anota, y lo que eso cambia, es la pregunta 4. Un texto nuevo más.
 - *Foto 1A-1:* Hoy, 30 oct, día 30. La lista va por día de vencimiento: Préstamo ₡35,000 (toca pagar el 5) y Visa ₡45,000 (toca pagar el 15); octubre ya pagado. Arriba, «Todo lo de este mes está pagado»; abajo, la tarjeta con las dos filas, «Sí» y «Todavía no».
 - *Foto 1A-2:* después de «Sí»: el aviso con «Deshacer».
 - *Foto 1A-3:* Hoy el 1 de noviembre: «Todo lo de este mes está pagado».
 
 **B · La app abre «Pagos de noviembre».** Ves las filas de noviembre y anotás cada una con «Ya pagué», como hoy. Desde el 1, es «Pagos de este mes». Texto nuevo: «Pagos de {month}» / «{month} payments».
-- *Costo:* un toque más por pago. La misma cuenta nueva que A (M1): **cambia la regla de la base del mes que aprobaste el 14 oct**, y esa parte te vuelve después de la revisión de la matemática (Y9). La hoja «Pagos de este mes» aprende a mostrar otro mes.
+- *Costo:* un toque más por pago. La hoja «Pagos de este mes» aprende a mostrar otro mes. A qué mes cuenta lo que anotás, igual que en A, es la pregunta 4.
 - *Foto 1B-1:* la misma tarjeta.
 - *Foto 1B-2:* después de «Sí»: la hoja «Pagos de noviembre», con la Visa elegida y «Ya pagué».
 - *Foto 1B-3:* la hoja «Ya pagué» de la Visa: ₡45,000, «Intereses incluidos» con el interés de noviembre.
@@ -269,7 +270,7 @@ Si la pregunta 3 queda en B, el título de la tarjeta y la hoja de B dicen «lo 
 
 En la pantalla del ingreso, al lado del monto, está «Día de pago». Hoy Ajustes acomoda lo que escribís, sin avisar: vacío o «0» guarda 1, «45» guarda 31 y «1e1» guarda 11 (E6, **corrido**).
 
-**A · Hay que escribir un día entero, del 1 al 31.** Se aceptan solo números enteros; los espacios de los lados no cuentan y «07» es 7. Vacío, «0», «45», «15,5», «-5», «1e1» o letras: no avanza y dice «Poné un día del 1 al 31.» / «Enter a day from 1 to 31.» (como «Poné un monto mayor que cero.»).
+**A · Hay que escribir un día entero, del 1 al 31.** Se aceptan solo números enteros; los espacios de los lados no cuentan y «07» es 7. La app mira lo que escribiste tal cual; no lo acomoda antes de revisarlo (si lo acomodara, «-5» pasaría como 5). Vacío, «0», «45», «15,5», «-5», «1e1» o letras: no avanza y dice «Poné un día del 1 al 31.» / «Enter a day from 1 to 31.» (como «Poné un monto mayor que cero.»).
 - *Por qué un texto nuevo y no `wz_err_due`:* ya existe «El día que toca pagar va del 1 al 31.» (:828, Armá tu plan). Habla del día en que vos le pagás a una deuda. Aquí es el día en que te pagan a vos, al lado de «lo que te llega al mes»: ese texto confunde. Si preferís no sumar un texto, decí «2A con el de Armá tu plan».
 - *Costo:* un campo obligatorio más en la bienvenida. Unas 21 pruebas que recorren la bienvenida se ponen al día en el mismo commit (K9). Armá tu plan y Ajustes siguen leyendo distinto: «15,5» da 16 y «1e1» da 11 en los dos; «0» da error en Armá tu plan y guarda 1 en Ajustes.
 - *Foto 2A-1:* el día en «0» y el error debajo, a 320.
@@ -287,9 +288,9 @@ En la pantalla del ingreso, al lado del monto, está «Día de pago». Hoy Ajust
 
 **Nota (no es parte de la pregunta):** esto cambia solo para quien entra por la bienvenida desde la v7.67. Quien ya usa la app, vos incluido, sigue con el día que tiene: el 30 que puso la bienvenida, si nunca lo cambiaste en Ajustes. Propongo no tocarlo y avisar a la beta que lo revise en Ajustes (Y25, en la tarjeta de 24 h).
 
-### Pregunta 3 · Si te pagan otro día, no el 30, ¿por cuáles pagos pregunta? (Y3; muestra Y7)
+### Pregunta 3 · Si te pagan otro día, no el 30, ¿por cuáles pagos pregunta? Y si falta algo de este mes, ¿qué hace la tarjeta? (Y3 y Y7)
 
-Tu respuesta 3aB tiene dos mitades: «el mes que empieza» y «el que pagás con la plata del 30 de octubre». Con el día 30 son lo mismo. Con el día 15 se separan, y hay que elegir una. Es lo que quedó abierto el 13 oct en el libro de Diseño, después de que preguntaste «el o10 debería de preguntar cuando te pagan?»: ¿pregunta el día que le pagan o el día que vence cada deuda?
+La opción B que elegiste decía dos cosas: «el mes que empieza» y «el que pagás con la plata del 30 de octubre». Con el día 30 son lo mismo. Con el día 15 se separan, y hay que elegir una. Es lo que quedó abierto el 13 oct en el libro de Diseño, después de que preguntaste «el o10 debería de preguntar cuando te pagan?»: ¿pregunta el día que le pagan o el día que vence cada deuda?
 
 Ejemplo de las fotos 3A y 3B (E7, montos **corridos**): te pagan el 15. El préstamo vence el 10 y la Visa el 20. El préstamo de octubre ya está anotado; la Visa del 20 de octubre, todavía no. Hoy es 15 de octubre.
 
@@ -298,16 +299,55 @@ Ejemplo de las fotos 3A y 3B (E7, montos **corridos**): te pagan el 15. El prés
 - *Costo:* pregunta por un pago 36 días antes de que venza; casi siempre vas a decir «Todavía no». Sin cuenta nueva aparte de la de la pregunta 1.
 - *Foto 3A-1:* Hoy, 15 oct, día de pago 15. Arriba, «Tu próximo pago · ₡45,000 · Visa» con «Ya pagué» (la de octubre). Abajo, la tarjeta: «¿Ya pagaste lo de noviembre?», Préstamo ₡35,000 (toca pagar el 10) y Visa ₡45,000 (toca pagar el 20).
 
-**B · Lo que vence hasta tu próximo día de pago.** El 15 de octubre pregunta por la Visa del 20 de octubre y el préstamo del 10 de noviembre: cada deuda con el pago que vence desde hoy hasta el día antes del próximo pago.
+**B · Lo que vence hasta tu próximo día de pago.** El 15 de octubre pregunta por la Visa del 20 de octubre y el préstamo del 10 de noviembre: cada deuda con el pago que vence desde el último día de pago o desde la marca, lo que sea más tarde, hasta el día antes del próximo. La marca es lo que guarda la app cuando contestás; solo pesa si cambiaste el día de pago en Ajustes después de contestar (Y5).
 - *Cumple* «el que pagás con la plata de hoy». *Rompe* «el mes que empieza»: mezcla octubre y noviembre en la misma tarjeta.
-- *Costo:* el título deja de ser un mes, y es texto nuevo: «¿Ya pagaste lo que vence hasta el {date}?» / «Did you pay what's due by {date}?», con {date} = el día antes del próximo pago (14 de noviembre). Cada fila dice el día y el mes. Más cuenta: filas de dos meses en una tarjeta, y la marca de «ya contestó» es una fecha (Y5). En febrero, con día de pago del 29 al 31 y deudas que vencen del 28 al 31, una deuda puede no salir un mes y salir dos veces el siguiente (E5c: 54 de 35,526 casos; ningún pago se salta ni se repite).
+- *Costo:* el título deja de ser un mes, y es texto nuevo: «¿Ya pagaste lo que vence hasta el {date}?» / «Did you pay what's due by {date}?», con {date} = el día antes del próximo pago (14 de noviembre). Cada fila dice el día y el mes, con un texto nuevo: «toca pagar el {day} de {month}» / «due on {month} {day}» («toca pagar el 20 de octubre» / «due on October 20»). No sirve `due_day` («toca pagar el {day}» / «due on the {day}»): solo recibe `ordDay(dueThisMonth(d))`, el día sin mes, en sus tres usos (:1880, :1927, :1929); meterle el mes sería armar la frase con pedazos (regla 7). Más cuenta: filas de dos meses en una tarjeta, y la marca de «ya contestó» es una fecha (Y5). En febrero, con día de pago del 29 al 31 y deudas que vencen del 28 al 31, una deuda puede no salir un mes y salir dos veces el siguiente (E5c: 54 de 35,526 casos; ningún pago se salta ni se repite).
 - *Foto 3B-1:* el mismo día. Arriba igual (la Visa de octubre). Abajo: «¿Ya pagaste lo que vence hasta el 14 de noviembre?», Visa ₡45,000 (toca pagar el 20 de octubre) y Préstamo ₡35,000 (toca pagar el 10 de noviembre). La Visa de octubre sale arriba y en la tarjeta: es el mismo pago, con el mismo monto.
 
 **Las dos, con el día 30 (tu caso):**
 - *Foto 3-0:* Hoy, 30 oct, día de pago 30, octubre pagado (E2). A y B dan lo mismo: Préstamo ₡35,000 (toca pagar el 5) y Visa ₡45,000 (toca pagar el 15). Solo cambian con una deuda que vence el 30 o el 31.
-- *Foto 3-1 (Y7, igual en A y B):* Hoy, 30 oct, la Visa de octubre sin anotar (E3, Visa de ₡60,000). La tarjeta sale igual el día de pago. Arriba, «Tu próximo pago · ₡45,000 · Visa» (la de octubre); abajo, lo que la app va a pedir el 1 de noviembre si no anotás nada más: Préstamo ₡35,000 y Visa ₡45,000. Si después anotás la Visa de octubre, lo de noviembre pasa a Préstamo ₡62,433 y Visa ₡17,567 (**corrido**). Esto no se pregunta: es la única forma de que salga el día que te pagan (Y4, aprobada) con montos que la app va a sostener. Si no te gusta, decilo.
 
-**Recomiendo B.** *Por qué:* es la que sirve para lo que pediste: preguntar por lo que pagás con la plata que te acaba de llegar. Con A, a quien cobra el 15 la app le pregunta por pagos que todavía no tocan y nunca, el día de pago, por el que sí toca. *Lo que cuesta B:* un texto nuevo de título, más cuenta y más pruebas. Para vos, con el día 30, casi nada cambia.
+**Recomiendo B.** *Por qué:* es la que sirve para lo que pediste: preguntar por lo que pagás con la plata que te acaba de llegar. Con A, a quien cobra el 15 la app le pregunta por pagos que todavía no tocan y nunca, el día de pago, por el que sí toca. *Lo que cuesta B:* dos textos nuevos (el título y la fila con el mes), más cuenta y más pruebas. Para vos, con el día 30, casi nada cambia.
+
+**Segunda parte (Y7): si te pagan y todavía falta algo de este mes, ¿qué hace la tarjeta?** Elegís C, D o E (por ejemplo, «3B 3C»). Vale igual con A y con B.
+
+Ejemplo (E3, montos **corridos**): te pagan el 30. Visa de ₡60,000 que vence el 15, Préstamo que vence el 5. El préstamo de octubre ya está anotado; la Visa de octubre (₡45,000), todavía no. Hoy es 30 de octubre.
+
+**C · Sale igual, con lo que la app te va a pedir el 1 si no anotás nada más.** Préstamo ₡35,000 y Visa ₡45,000.
+- *Costo:* la Visa sale dos veces: arriba la de octubre, en la tarjeta la de noviembre. Si después anotás la de octubre, lo de noviembre cambia a Préstamo ₡62,433 y Visa ₡17,567. Y si antes tocaste «Sí» con la 1 A, la app ya anotó ₡35,000 y ₡45,000 para noviembre: el 1 de noviembre el Préstamo queda a medias (te pide ₡27,433 más) y la Visa queda pagada de más por ₡27,433, que cuenta como plata extra (**inferido**: «Sí» no existe todavía). Con la 1 B pasa si anotaste la Visa de noviembre por ₡45,000; con la 1 C no pasa.
+- *Foto 3C-1:* Hoy, 30 oct. Arriba, «Tu próximo pago · ₡45,000 · Visa» (la de octubre) con «Ya pagué»; abajo, la tarjeta con Préstamo ₡35,000 y Visa ₡45,000.
+- *Foto 3C-2:* la misma pantalla después de anotar la Visa de octubre: la tarjeta dice Préstamo ₡62,433 y Visa ₡17,567.
+
+**D · Sale igual, con lo que te pediría si pagás lo que falta.** Préstamo ₡62,433 y Visa ₡17,567.
+- *Costo:* al revés que C. Si la Visa de octubre no se anota nunca, el 1 de noviembre la app pide Préstamo ₡35,000 y Visa ₡45,000, no lo que dijo la tarjeta. Con «Sí» en la 1 A, la Visa queda a medias por ₡27,433 y el Préstamo pagado de más (**inferido**).
+- *Foto 3D-1:* Hoy, 30 oct. Arriba, la Visa de octubre; abajo, la tarjeta con Préstamo ₡62,433 y Visa ₡17,567.
+
+**E · Espera a que anotes lo de este mes.** El 30 de octubre no sale. Cuando anotás la Visa de octubre (ese día o después), sale con Préstamo ₡62,433 y Visa ₡17,567, lo mismo que la app pide el 1 de noviembre. Si no la anotás, desde el 1 de noviembre sale con lo de noviembre.
+- *Costo:* se aparta de lo que aprobaste el 13 oct (Y4, «pregunta el día que te pagan»): quien no anota lo de octubre no ve la pregunta el día de pago. Arriba igual ve la Visa de octubre con «Ya pagué».
+- *Foto 3E-1:* Hoy, 30 oct: solo «Tu próximo pago · ₡45,000 · Visa» con «Ya pagué», sin la tarjeta.
+- *Foto 3E-2:* después de anotar la Visa: la tarjeta con Préstamo ₡62,433 y Visa ₡17,567.
+
+**Recomiendo C, y E si en la 1 elegís A.** *Por qué:* C cumple lo que aprobaste (sale el día que te pagan) y la tarjeta dice lo mismo que la app el 1. Su caso malo pide dos cosas: decir «Sí» con octubre sin anotar y anotar octubre después. Con la 1 B ves cada monto antes de anotarlo; con la 1 C «Sí» no anota. Con la 1 A, «Sí» anota sin que veas los montos, y quien paga todo junto el 30 cae justo en ese caso; ahí E es más segura, aunque la pregunta no salga ese día. D no la recomiendo: la tarjeta y el 1 de noviembre no coinciden.
+
+### Pregunta 4 · Si anotás el 30 de octubre lo de noviembre, ¿a qué mes cuenta? (Y9; solo si en la 1 elegís A o B)
+
+Con la 1 A o la 1 B, la app te deja anotar el 30 de octubre el pago de noviembre. Hay que decidir para qué mes cuenta. Con la 1 C esta pregunta no va: «Sí» no anota nada.
+
+Ejemplo (E1, montos **corridos** en la v7.64): Tarjeta BAC de ₡900,000, pago de ₡55,500 que vence el 15, te pagan el 30. El pago de octubre ya está anotado el 15. El 30 de octubre anotás ₡55,500 más: el de noviembre.
+
+**A · Cuenta para noviembre.** El 1 de noviembre la app queda igual que si lo anotaras ese día.
+- *Antes y después:* el 30 de octubre, después de anotarlo, «Pagos de este mes» sigue diciendo octubre pagado con ₡55,500, y «Terminás» sigue en ago. 2028. La hoja «Ya pagué» separa los intereses de noviembre (₡26,145). El 1 de noviembre la tarjeta sale pagada, «Terminás» dice ago. 2028 (22 meses) y te queda debiendo ₡842,145. Es lo mismo que da hoy anotar ese pago el 1 de noviembre (**corrido**); que A dé eso el 30 es **inferido**: la cuenta de A no existe todavía.
+- *Costo:* cambia una regla que aprobaste el 14 oct («Aprobar todo»). La regla dice cómo arma la app la cuenta de cada mes: parte de lo que debés hoy y le suma lo que ya pagaste ese mes, para saber cuánto le toca a cada deuda. Hoy «ese mes» lo dice la fecha del pago. Con A, también suma lo que anotaste antes para ese mes. Sin pagos anotados antes da lo mismo que hoy. Es cuenta nueva: unos diez lugares del código, su revisión de la matemática y más pruebas. El historial dice «30 de octubre» y no dice que cuenta para noviembre.
+- *Foto 4A-1:* 30 oct, después de anotar: «Pagos de este mes» con la Tarjeta BAC pagada con ₡55,500 y «Terminás ago. 2028».
+- *Foto 4A-2:* 1 nov: Hoy dice «Todo lo de este mes está pagado». Se arma con la v7.64 anotando el 1, que es lo que A tiene que dar.
+
+**B · Como hoy: cuenta para el mes de su fecha, octubre.**
+- *Antes y después (**corrido**, E1):* el 30 de octubre, después de anotarlo, «Pagos de este mes» dice la tarjeta pagada con ₡111,000. La hoja «Ya pagué» no separa intereses (₡0), así que todo baja la deuda: de ₡871,500 a ₡816,000. «Terminás» salta de ago. 2028 a jun. 2028 ese mismo día, porque lo pagado de más cuenta como plata extra. El 1 de noviembre Hoy te vuelve a pedir ₡55,500 por la tarjeta.
+- *Costo:* la tarjeta preguntó por noviembre y la app lo guarda como octubre. Lo que dijiste que pagaste te lo pide otra vez el 1. Sin cuenta nueva; la regla del 14 oct no cambia.
+- *Foto 4B-1:* 30 oct: «Pagos de este mes» con «pagada con ₡111,000» y «Terminás jun. 2028».
+- *Foto 4B-2:* 1 nov: «Tu próximo pago · ₡55,500 · Tarjeta BAC» con «Ya pagué».
+
+**Recomiendo A.** *Por qué:* con B, la respuesta a «¿Ya pagaste lo de noviembre?» se guarda en octubre, mueve «Terminás» dos meses y el 1 te pide otra vez lo mismo. La app se contradice con lo que le dijiste. A cuesta más cuenta y cambia una regla tuya, pero solo para los pagos anotados antes del 1; lo demás da lo mismo que hoy. Si no querés tocar esa regla, la salida es la 1 C, no esta B.
 
 ---
 
@@ -315,20 +355,19 @@ Ejemplo de las fotos 3A y 3B (E7, montos **corridos**): te pagan el 15. El prés
 
 > **v7.67 · «¿Ya pagaste?» · Se hace con la recomendada si no decís nada**
 > 1. Contestás una vez por mes (con la pregunta 3 en B, una vez por día de pago). Si cambiás el día de pago, no te pregunta dos veces lo mismo. Si recargás sin contestar, vuelve a salir. (Y5)
-> 2. Si falta algo de este mes, la tarjeta sale igual el día que te pagan. Arriba, Hoy sigue pidiendo lo de este mes; en la tarjeta va lo del mes que viene. Si después anotás lo de este mes, esos montos pueden cambiar. Lo ves en la foto 3-1. (Y7)
-> 3. Los montos son los que «Pagos de este mes» va a pedir el día 1 si no anotás nada más. (Y8)
-> 4. Si la pregunta 1 queda en A o B: el pago lleva la fecha de hoy. Con A, un «Deshacer» quita todo. (Y11, Y12)
-> 5. Sale sola: las tarjetas de instalar y de copia esperan. (Y14)
-> 6. No sale hasta tu próximo día de pago después de la bienvenida. Tampoco con datos de ejemplo. (Y15)
-> 7. Sale aunque no hayas armado el plan, con la deuda de la bienvenida. (Y16)
-> 8. Con el monto y el día mal, sale primero el error del monto. (Y20)
-> 9. Ajustes sigue guardando el día como hoy (vacío o «0» guarda 1). (Y23)
-> 10. Una deuda que vence el 31, en una fila de noviembre dice 30. (Y24)
-> 11. Si ya usás la app, tu día de pago no cambia: si nunca lo cambiaste, es el 30. Revisalo en Ajustes; a la beta se le avisa. (Y25)
-> 12. Un pago anotado desde la pregunta el 30 no gana «Madrugador»: cuenta la fecha, como hoy. (Y26)
+> 2. Con lo de este mes pagado, los montos son los que «Pagos de este mes» va a pedir el día 1 si no anotás nada más. Si falta algo, es la pregunta 3 (C, D o E). (Y8)
+> 3. Si la pregunta 1 queda en A o B: el pago lleva la fecha de hoy. Con A, un «Deshacer» quita todo. (Y11, Y12)
+> 4. Sale sola: las tarjetas de instalar y de copia esperan. (Y14)
+> 5. No sale hasta tu próximo día de pago después de la bienvenida. Tampoco con datos de ejemplo. (Y15)
+> 6. Sale aunque no hayas armado el plan, con la deuda de la bienvenida. (Y16)
+> 7. Con el monto y el día mal, sale primero el error del monto. (Y20)
+> 8. Ajustes sigue guardando el día como hoy (vacío o «0» guarda 1). (Y23)
+> 9. Una deuda que vence el 31, en una fila de noviembre dice 30. (Y24)
+> 10. Si ya usás la app, tu día de pago no cambia: si nunca lo cambiaste, es el 30. Revisalo en Ajustes; a la beta se le avisa. A vos no te cambia nada si cobrás el 30. (Y25)
+> 11. Un pago anotado desde la pregunta el 30 no gana «Madrugador»: es nuevo, y lo dejo por la fecha para no tocar los logros. (Y26)
 >
 > Sin pregunta, porque no se ven: Y6 y Y22 (ya avisadas el 19 oct) y Y21.
-> No va por 24 h: a qué mes cuenta un pago anotado antes del 1 (Y9). Cambia la regla de la base del mes que aprobaste el 14 oct, así que te vuelve después de la revisión de la matemática.
+> No van por 24 h: qué hace la tarjeta si falta algo de este mes (pregunta 3, C, D o E; Y7) y a qué mes cuenta un pago anotado antes del 1 (pregunta 4; Y9).
 
 ---
 
@@ -347,21 +386,21 @@ Todas con reloj fijo y zona `America/Costa_Rica`, a las 00:05, 10:00 y 23:55. La
 
 ### K2 · Cuándo sale (N2), tabla de verdad
 - Casos: los 16 de la tabla de N2, cada uno con «sale» o «no sale» escrito antes de correr. Además: contestó el 24 de setiembre con día 24 y abre el 3 de octubre (no sale; mes que empieza = octubre = marca); contestó el 30 de octubre con día 30 y el 2 de noviembre pone día 15 en Ajustes (no sale); y con día 5 (no sale).
-- **Mutaciones:** marca = `localISO(paydays().last)` (falla al cambiar a día 15); marca = mes del calendario de hoy (falla con día 24: el 3 de octubre sale otra vez); marca guardada al mostrar (falla al recargar sin contestar: no saldría); con la condición 4 de la versión 1, la tarjeta que espera a que esté pagado el mes de hoy (falla con E3: el 30 de octubre no saldría); sin mirar deudas con saldo (sale con todo en ₡0); «Borrar todo» sin borrar la marca (la prueba lee `localStorage[KEY+'.yaPagaste']` **justo después** de «Borrar todo», antes de la bienvenida nueva, y tiene que dar `null`; mirarlo después de la bienvenida no sirve, porque `onbFinish` escribe la marca otra vez y tapa el error); `onbFinish` sin guardar la marca (sale al entrar).
+- **Mutaciones:** marca = `localISO(paydays().last)` (falla al cambiar a día 15); marca = mes del calendario de hoy (falla con día 24: el 3 de octubre sale otra vez); marca guardada al mostrar (falla al recargar sin contestar: no saldría); con la pregunta 3 en C o D, la tarjeta que espera a que esté pagado el mes de hoy (falla con E3: el 30 de octubre no saldría); con E, la que no espera (falla con E3: saldría el 30 sin la Visa anotada); sin mirar deudas con saldo (sale con todo en ₡0); «Borrar todo» sin borrar la marca (la prueba lee `localStorage[KEY+'.yaPagaste']` **justo después** de «Borrar todo», antes de la bienvenida nueva, y tiene que dar `null`; mirarlo después de la bienvenida no sirve, porque `onbFinish` escribe la marca otra vez y tapa el error); `onbFinish` sin guardar la marca (sale al entrar).
 - Con la pregunta 3 en B, la marca es una fecha (Y5) y estas mutaciones se escriben para ella.
 
 ### K3 · Las filas antes del día 1 (N3)
 - **Invariante:** filas de la tarjeta el día de pago = filas sin pagar de `monthPayments()` el día 1 del mes que empieza, sin cambios en el medio. Se lee de la pantalla (la tarjeta y la hoja «Pagos de este mes» el día 1).
 - **Casos fijos:** E2 (**corrido**: Visa ₡45,000 y Préstamo ₡35,000 los dos días); E3 con la Visa de octubre anotada antes del día de pago (**corrido** con la Visa anotada el 31: el 1 nov, Visa ₡17,567 y Préstamo ₡62,433); una compra a cuotas; un préstamo con póliza; una deuda que quedó en ₡0 en octubre (sin fila); «Me cayó plata extra» en octubre; una deuda quitada con pagos de octubre; el pago de antes del plan en octubre (`pre`, `to`); dólares; céntimos (₡35,000.40); avalancha; la deuda de la bienvenida sin plan; día de pago 1 (filas reales); un pago a medias de noviembre después del 1.
 - **Mutaciones:** las filas de `monthPayments()` de hoy (falla siempre: da octubre, pagadas); `d.min` por deuda (falla con E2: la Visa recibe lo de más, ₡45,000 y no ₡10,000); el interés anotado en octubre (`recInt` de octubre) como `int1` de noviembre (falla con la Visa en ₡17,000: el interés de octubre, ₡2,000, es mayor que el de noviembre, unos ₡567, y la fila sube); la plata extra de octubre en el orden de noviembre (falla con un caso de «Me cayó plata extra» en octubre armado para que cambie el orden; si la revisión no encuentra uno, lo dice y la mutación sale); las deudas quitadas de octubre restadas del pago de noviembre (falla con el caso de la deuda quitada); `dueThisMonth` en vez del día del mes que empieza (falla con una deuda del 31 el 30 de octubre).
-- **Mutación de Y7:** P1 en vez de P2 (falla con E3 el 30 de octubre: P1 da Visa ₡17,567 y Préstamo ₡62,433; el 1 de noviembre, sin anotar la Visa, la app pide ₡45,000 y ₡35,000, **corrido**). En la versión 1 no era mutación porque la tarjeta esperaba; ya no espera.
+- **Mutación de Y7 (según la pregunta 3, segunda parte):** con C, P1 en vez de P2 (falla con E3 el 30 de octubre: P1 da Visa ₡17,567 y Préstamo ₡62,433; el 1 de noviembre, sin anotar la Visa, la app pide ₡45,000 y ₡35,000, **corrido**). Con D, P2 en vez de P1 (falla con E3 al revés). Con E, la invariante solo se mira desde que lo de octubre está anotado, y la mutación es la de K2 (no esperar).
 - **Caso más:** E7, día de pago 15 (con la pregunta 3 en A: las filas de noviembre el 15 de octubre = las del 1 de noviembre sin anotar la Visa de octubre, ₡35,000 y ₡45,000, **corrido**; en B, la fila de octubre sale de «Pagos de este mes» de hoy).
 
-### K4 · A qué mes cuenta (N4; solo con la pregunta 1 en A o B)
+### K4 · A qué mes cuenta (N4; solo con la pregunta 1 en A o B y la 4 en A)
 - **Invariante fuerte:** dos corridas desde el mismo estado del 30 de octubre. Una anota lo de noviembre desde la pregunta el 30; la otra lo anota con «Ya pagué» el 1 de noviembre. El 1 de noviembre comparan: saldos, filas y su ✓, «Terminás» y N, `hoursFloor()`, logros (`S.earned`) **sin los tres sorpresa que leen la fecha** (`s_early` :2919, `s_double` :2920, `s_dec` :2921), lo que dice Hoy y cómo arranca la hoja «Ya pagué» de un segundo pago de noviembre. Solo pueden diferir `date` y `mes` de los pagos.
 - **Por qué fuera esos tres:** leen la fecha, y la fecha es justo lo que difiere a propósito. «Madrugador» (`s_early`, pago normal antes del día 5) lo gana quien anota el 1 de noviembre y no quien anota el 30 de octubre; «Diciembre con plan» (`s_dec`) al revés con lo de enero anotado el 31 de diciembre; «Dos de un solo» (`s_double`) depende de qué más se anotó ese día. Que un pago adelantado gane «Madrugador» se ve en pantalla: es decisión de Wilmer (Y26, en la tarjeta de 24 h con la recomendada: como hoy). Esos tres se prueban aparte: con la fecha del pago, como hoy.
 - **Además el 30 de octubre:** «Pagos de este mes» sigue diciendo lo de octubre con los mismos montos (E1 hoy: la tarjeta pasa a «pagada con ₡111,000», **corrido**); «Terminás» no se mueve (E1 hoy: ago. 2028 → jun. 2028, **corrido**); «Intereses incluidos» arranca con el interés de noviembre (E1: ₡26,145, calculado a mano; hoy arranca en ₡0, **corrido**).
-- **Tiene que fallar con la v7.64** (M3), y se ve fallar antes de construir.
+- **Contra la v7.64 la invariante fuerte no sirve para verla fallar:** la tarjeta no existe, así que falla porque falta la tarjeta, no por el error que busca. Lo que sí falla de verdad con la v7.64 son los subcasos del 30 de octubre de arriba, anotando como en E1 (la hoja «Ya pagué» con `shPay` y `payConfirm`, sin la tarjeta): «pagada con ₡111,000», «Terminás» a jun. 2028 e intereses en ₡0 (**corrido**). La invariante fuerte se ve fallar por la razón buena con la v7.67 construida y la mutación «sin el campo `mes`» (abajo).
 - **Casos:** E1; E2; un pago adelantado mayor que la parte de noviembre (F5 A en noviembre: el 1 de noviembre la fecha puede adelantarse, el 30 de octubre no); uno a medias; préstamo con póliza (`insLeft` de noviembre); compra a cuotas (y su «Termina en» y el `.ics`, que usan `monthDone` y `cuoEnd`, :1676); tasa supuesta y «No la sé» (U2); dólares; «Deshacer» del pago adelantado (vuelve todo a como estaba, `dataSig()` igual).
 - **Mutaciones:** sin el campo `mes` (es M3: falla E1); `payInt` con el mes de la fecha (intereses ₡0: falla E1); la base de `payInt` por fecha (falla con E1 con ₡10,000 de intereses en el pago adelantado y otro «Ya pagué» de noviembre el 3: arranca en ₡14,780 y no en ₡16,145, calculado a mano); F1 sin «o después» (falla: «Pagos de este mes» y «Terminás» de octubre cambian el 30); `monthEnd` sin sumar los adelantados (falla: «Terminás» se mueve el 30); `insLeft` por fecha (falla con póliza: pide la póliza de noviembre otra vez el 1); la racha «al día» (`onTimeStreak`, :2926) por fecha (falla: noviembre sin pago el 1); `okFile` que rechaza el campo `mes` (falla al restaurar una copia con un pago adelantado).
 
@@ -371,7 +410,7 @@ Todas con reloj fijo y zona `America/Costa_Rica`, a las 00:05, 10:00 y 23:55. La
 - **Con C:** después de «Sí», `S` no cambia (comparado entero) y la marca sí. Mutación: «Sí» que anota algo.
 - **Las tres:** «Todavía no» guarda la marca y no cambia `S`.
 
-### K6 · `mathcheck.py` (solo con la pregunta 1 en A o B)
+### K6 · `mathcheck.py` (solo con la pregunta 1 en A o B y la 4 en A)
 - En la familia de la fecha quieta (`fq_casos`, `mathcheck.py:159`), pagos adelantados: pagos normales con `mes` = el mes siguiente, con fecha de los últimos días del mes. Su modelo se escribe solo desde F1′, F1′ b y F2 a F6 (spec l. 1292–1298), como `fq_armar` (:174). Compara «Terminás» y N el día del pago y el día 1 siguiente.
 - Se ve fallar con la v7.64: los casos con un pago adelantado dan «Terminás» antes (E1: dos meses).
 
@@ -382,7 +421,7 @@ Todas con reloj fijo y zona `America/Costa_Rica`, a las 00:05, 10:00 y 23:55. La
 - «Atrás» y «Siguiente»: el día sigue.
 - La fila de dos campos a 320, 360 y 390, de día y de noche, en español y en inglés, con las dos letras: los dos campos con el mismo borde de abajo (diferencia ≤ 1 px), nada fuera de pantalla, el error en un renglón a 320 (`margenestest.py`, `botonestest.py` y `v710.py` ganan la pantalla).
 - Paridad: el error en los dos idiomas (`invariantes.py`).
-- **Mutaciones:** `onbFinish` con `payday: 30` (falla); el borrador que no guarda el día (falla al recargar); aceptar 32 (falla con A o C); leer el día con `num()` sin mirar que sea un entero (falla con A o C: «1e1» guarda 11 y «15,5» guarda 16 sin error); guardar 15.5 sin redondear (falla: Hoy y el calendario dirían cosas distintas, como R8-05); el error del día antes que el del monto (falla Y20).
+- **Mutaciones:** `onbFinish` con `payday: 30` (falla); el borrador que no guarda el día (falla al recargar); aceptar 32 (falla con A o C); leer el día con `num()` sin mirar que sea un entero (falla con A o C: «1e1» guarda 11 y «15,5» guarda 16 sin error); guardar 15.5 sin redondear (falla: Hoy y el calendario dirían cosas distintas, como R8-05); revisar que `num()` dé un entero del 1 al 31 en vez de mirar el texto escrito (falla con A o C: «-5» pasa como 5 y «1e1» como 11, sin error); el error del día antes que el del monto (falla Y20).
 
 ### K8 · R6 a con el pago adelantado (N7)
 - E4 (**corrido**): ₡31,000 el 30 de octubre, el 1 de noviembre y ₡0 el 30 de noviembre en «Tus pagos de este mes», con la última deuda pagada el 30 de octubre desde la pregunta (con M1). **Ojo:** ₡31,000 no es lo que anotaría «Sí». La fila de noviembre sería ₡10,000 (**inferido**), y con eso la deuda sigue con saldo y R6 a no se usa. El caso es el de la pregunta 1 en B con el monto cambiado a ₡31,000 en la hoja; con A no se puede armar.
@@ -398,7 +437,7 @@ Todas con reloj fijo y zona `America/Costa_Rica`, a las 00:05, 10:00 y 23:55. La
 
 1. **El número v7.67 ya está usado.** El «Orden de construcción» tiene «~~v7.67 · Ingreso sin día fijo~~ · Sale de la beta» (spec l. 2171) y «~~v7.68 · ¿Ya pagaste?~~ · Pasa a la v7.66» (l. 2172). La fila de la v7.66 (l. 2170) todavía dice que «¿Ya pagaste?» va ahí. Hay que: sacar «¿Ya pagaste?» de la fila v7.66, escribir una fila nueva «v7.67 · ¿Ya pagaste?» (con el día de pago de la bienvenida) y aclarar que la v7.67 tachada era U5. Lo mismo en el borrador de la v7.66, l. 7, N5 (l. 103–124), C17–C24 (l. 176–183), K3–K4 (l. 264–273) y la pregunta 4 (l. 216–219).
 2. **`payday:30` para todos.** El spec dice «No se arregla aquí» (l. 1889) y lo deja «para después de la primera tanda» (l. 2193). 3bA lo cambia: hay que tachar las dos frases y apuntar a la v7.67. El código: `onbFinish` (:1787).
-3. **F1 cuenta por la fecha.** «F1 · La base del mes» dice «con fecha en el mes del calendario de hoy» (l. 1292), y «Pagos del mes» dice «lo que ya se pagó este mes» (l. 151). Con M1 las dos cambian a «que cuenta para el mes» (F1′). Con M3 no cambian. Es una regla aprobada (14 oct, 20:19Z, «Aprobar todo», spec l. 1275): cambiarla es de Wilmer. La pregunta 1 lo dice en el costo de A y B («cambia la regla de la base del mes que aprobaste el 14 oct»), y Y9 vuelve a Wilmer después de la revisión de la matemática. No va por 24 h.
+3. **F1 cuenta por la fecha.** «F1 · La base del mes» dice «con fecha en el mes del calendario de hoy» (l. 1292), y «Pagos del mes» dice «lo que ya se pagó este mes» (l. 151). Con M1 las dos cambian a «que cuenta para el mes» (F1′). Con M3 no cambian. Es una regla aprobada (14 oct, 20:19Z, «Aprobar todo», spec l. 1275): cambiarla es de Wilmer. Es la pregunta 4 (solo con la 1 en A o B), con un antes y un después en palabras simples. No va por 24 h.
 4. **El mes que empieza con días de pago que no son a fin de mes.** El ejemplo de 3aB es el día 30. Con el día 15, sus dos mitades se separan: A cumple «el mes que empieza» y B «el que pagás con la plata de hoy». Ahora es la pregunta 3 (en la versión 1 iba por 24 h con A).
 5. **R6 a y «Pagos de este mes» cuentan cosas distintas.** R6 a cuenta por período y por fecha (l. 983–984); «Pagos de este mes» por mes del calendario (:1737). Ya era así; con M1 un pago adelantado cuenta en «Tus pagos de este mes» el 30 de octubre y en «Pagos de este mes» de noviembre. Los dos son ciertos para su pantalla.
 6. **Dos maneras de pagar antes.** Con M1, solo la pregunta adelanta. El historial no dice a qué mes cuenta cada pago. Con la pregunta 1 en B, la hoja «Pagos de noviembre» es la única puerta para anotar lo de noviembre antes del 1; «Anotar un pago extra» sigue siendo plata extra.
@@ -424,22 +463,38 @@ Todas con reloj fijo y zona `America/Costa_Rica`, a las 00:05, 10:00 y 23:55. La
   - Que el día de pago casi nadie ha pagado todavía lo del mes que empieza. No lo vi en personas; me pesó al recomendar B en la pregunta 1 y B en la pregunta 3.
 - **Qué pesé más:** que la tarjeta salga el día que te pagan (Y4, aprobada) y que sus montos sean los que la app va a pedir el día 1 (Y7, Y8); y que un pago anotado el 30 de octubre deje la app igual que anotado el 1 de noviembre (K4). En la versión 1 pesé más que los dos números de noviembre coincidieran, y por eso la tarjeta esperaba: eso rompía Y4.
 - **Dónde tengo dudas:**
-  - M1 toca unos diez lugares del código y una regla aprobada (F1). Es la parte más arriesgada. Si la pregunta 1 queda en C, todo eso se va. Si queda en A o B, Y9 vuelve a Wilmer después de la revisión.
+  - M1 toca unos diez lugares del código y una regla aprobada (F1). Es la parte más arriesgada. Si la pregunta 1 queda en C, todo eso se va. Si queda en A o B, es la pregunta 4.
   - Pregunta 3 B: la marca como fecha (Y5) y las filas de dos meses son cuenta nueva que no corrí; solo corrí el modelo de vencimientos (E5c).
-  - Y7 con P2: la Visa sale dos veces el día de pago si falta la de octubre. Lo puse en la foto 3-1 para que Wilmer lo vea, pero no como opción.
+  - Y7: en la versión 2 lo dejé por 24 h sin decir el caso malo con «Sí» en 1 A. Ahora es la segunda parte de la pregunta 3. Recomiendo C, y E con 1 A; la recomendación partida puede confundir. El caso malo (₡27,433) es **inferido**: «Sí» y M1 no existen.
+  - Pregunta 4 A: que el 30 de octubre deje lo mismo que anotar el 1 lo inferí; lo del 1 (₡842,145, ago. 2028, 22 meses, ₡26,145 de intereses) sí está **corrido** con «Ya pagué» el 1.
+  - Y25: que Wilmer cobra el 30 lo dice la revisión; no encontré sus palabras en el repo.
   - La «regla de Armá tu plan» de E6 la leí de :2627 y :2630; la corrí como una copia de la fórmula en la página, no recorriendo Armá tu plan.
   - Los ₡10,000 de la fila de noviembre de E4 y las cuentas de la base de `payInt` (₡14,780 y ₡16,145) son a mano.
 - **Lo que comprobé, y lo que eso vale:**
-  - `ejemplos767.py` (en esta carpeta) corrió E1 a E4 y E7 en la v7.64 y en la v7.65 con reloj fijo: los mismos números en las dos, sin errores de consola. Muestra qué hace la app hoy; **no puede fallar contra el código**. Los números «corrido» salen de ahí.
+  - `ejemplos767.py` (en esta carpeta) corrió E1 a E4 y E7 en la v7.64 y en la v7.65 con reloj fijo: los mismos números en las dos, sin errores de consola. Los pasos nuevos de la versión 3 (E1 anotado el 1 de noviembre; E3 con la Visa anotada el 30) los corrí solo con la v7.64, sin errores de consola. Muestra qué hace la app hoy; **no puede fallar contra el código**. Los números «corrido» salen de ahí.
   - El barrido de períodos (33,976, 0 fallas) y el de vencimientos (E5c, 35,526 pares, 54 con 0 o 2) son modelos en Python escritos desde el spec, aparte del JS; el de períodos coincidió con `paydays()` en 240 momentos. Esa parte sí podía fallar.
   - Los ₡26,145 de intereses de noviembre en E1 los calculé a mano (871,500 × 0.03). No los corrí con M1, que no existe.
   - Las citas de Wilmer las revisé contra la tanda (`docs/investigacion/2026-10-19/v765/tanda/index.html`, 3a y 3b) y el libro (`DECISIONES.md:49` de `claude/investigacion-finerd`). Lo que no son palabras suyas lo marqué (Y4, Y17).
-- **Lo que no pude comprobar:** el iPhone; el código de la v7.66; las fotos de esta tanda (no existen); cómo se ve la tarjeta junto a las de instalar y de copia; si los otros lugares de N4 (conflicto 12) son todos; si `{day}` de `due_day` lleva el mes (la pregunta 3 B lo necesita).
+- **Lo que no pude comprobar:** el iPhone; el código de la v7.66; las fotos de esta tanda (no existen); cómo se ve la tarjeta junto a las de instalar y de copia; si los otros lugares de N4 (conflicto 12) son todos; cómo se ve la fila con «toca pagar el 20 de octubre» a 320 px. Lo de `due_day` ya lo miré: no lleva el mes y solo recibe `ordDay(dueThisMonth(d))` (tres usos), así que la pregunta 3 B necesita un texto nuevo.
 - **Sesgos posibles:** escribí desde lo que el código ya hace, y eso empuja a reglas que reutilizan funciones (P2 = `monthSplit`). Recomiendo B en la pregunta 1 en parte porque me gusta que la persona vea cada monto; A es más simple de usar, y la simpleza es lo que Wilmer más pide. En la pregunta 3 recomiendo la opción que cuesta más; la recomiendo porque la otra no cumple el propósito con el día 15, pero puede que pese de más un caso que en la beta sea raro.
-- **Regla 11 (skills):** no cargué ninguno. Es un borrador en Markdown para el repo, no una página, gráfico ni documento publicado; ninguno de la lista aplica.
-- **Regla 12:** la versión 1 tuvo una revisión independiente; esta versión 2 arregla lo que encontró y **no** se ha revisado. Las comprobaciones de §5 no están escritas ni vistas fallar. Antes de mostrarlo a Wilmer: otra pasada de la revisión, la de la matemática en xhigh y el agente `revisor-entrega`.
+- **Regla 11 (skills):** en la versión 3 cargué `design:ux-copy` para el texto nuevo de la fila con día y mes (3 B); se usó a medias: sus plantillas en inglés no aplican, solo sus principios (mismo término que `due_day`, mismo orden que `date_dm`). Los demás no aplican: es un borrador en Markdown para el repo, no una página, gráfico ni documento publicado.
+- **Regla 12:** la versión 1 y la 2 tuvieron cada una su revisión independiente; esta versión 3 arregla lo que encontró la segunda y **no** se ha revisado. Las comprobaciones de §5 no están escritas ni vistas fallar. Antes de mostrarlo a Wilmer: otra pasada de la revisión, la de la matemática en xhigh y el agente `revisor-entrega`.
 
 ---
+
+## Cambios de la versión 3 (20 oct)
+
+Arreglos de la segunda revisión independiente (sobre `3b2365c`):
+1. **Pregunta 4 nueva** (bloqueaba): «Si anotás el 30 de octubre lo de noviembre, ¿a qué mes cuenta?», solo con la 1 en A o B. A = M1; B = como hoy (M3), con un antes y un después de E1 y sus fotos. Dice que A cambia la regla aprobada el 14 oct, explicada sin «base del mes». Recomiendo A. Se quitaron las frases de «vuelve a Wilmer después de la revisión» (N4, Y9, tarjeta, conflicto 3, costos de 1 A y 1 B, «Cómo llegué aquí»).
+2. **Y7 pasa a la pregunta 3, segunda parte** (C = P2, D = P1, E = esperar), con fotos y el costo completo: con «Sí» en 1 A y octubre anotado después, el Préstamo a medias por ₡27,433 y la Visa pagada de más (inferido). Ya no dice «la única forma». Sale de la tarjeta de 24 h; Y8 queda solo para el mes pagado. Recomiendo C, y E con 1 A. N2, N3, K2 y K3 al día.
+3. **Y2:** la frase de «la plata del 30 de octubre» es texto de la opción: [la vio, no la dijo]. Lo aprobado es «3aB = el mes que empieza». La pregunta 3 dice «La opción B que elegiste decía dos cosas». N1 y N7 igual.
+4. **Pregunta 3 B, una sola regla** en N1, la pregunta 3 y Y5: «vence desde el último día de pago o desde la marca, lo que sea más tarde, hasta el día antes del próximo». El costo de 3 B trae el texto nuevo de la fila con día y mes, en ES y EN; `due_day` solo recibe `ordDay(dueThisMonth(d))`.
+5. **Y26:** «es nuevo; lo dejo por la fecha para no tocar los logros».
+6. **Y25:** a Wilmer no le cambia nada (cobra el 30, según la revisión) y la beta no empieza (spec l. 2193): hoy el costo no le cae a nadie.
+7. **K4:** con la v7.64 la invariante falla porque falta la tarjeta; solo los subcasos del 30 de octubre fallan de verdad. La invariante se ve fallar con la v7.67 y la mutación sin `mes`.
+8. **Pregunta 2 A y K7:** la regla mira el texto escrito, no `num()`; mutación nueva («-5» pasaría como 5).
+
+`ejemplos767.py`, versión 3: E1 gana el pago de noviembre anotado el 1 (₡26,145 de intereses, ₡842,145, ago. 2028 con 22 meses) y E3 la Visa de octubre anotada el 30 (la tarjeta de E: Visa ₡17,567 y Préstamo ₡62,433). Lo demás no cambia y dio lo mismo.
 
 ## Cambios de la versión 2 (20 oct)
 

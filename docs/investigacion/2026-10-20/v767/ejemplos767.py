@@ -1,5 +1,6 @@
 # Ejemplos para el borrador de la v7.67 «¿Ya pagaste?» (no es una prueba: no usa assert y no puede fallar contra el código).
 # Corre las funciones de la v7.64 (proto/v764 @ f4a47a6) con reloj fijo para ver qué dan HOY los casos del borrador.
+# Versión 3 (20 oct): E1 gana «anotado el 1 de noviembre» (pregunta 4 A) y E3 gana «la Visa de octubre anotada el 30» (foto 3E).
 # Versión 2 (20 oct): agrega E5c (modelo de la opción B de la pregunta 3: cada deuda con el pago que vence en el período) y E7 (día de pago 15, las fotos de la pregunta 3).
 # Las funciones que usa no cambian en la v7.65 (proto/v765 @ 4c098fc); se puede correr con esa copia también.
 # Uso: APP_HTML=/ruta/a/app/index.html CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python ejemplos767.py
@@ -134,7 +135,10 @@ async def main():
             ('restore','2026-10-30T10:00:00','snap0','-'),
             ('pay','2026-10-30T10:00:00',['Tarjeta BAC',55500],'anotar_el_30_oct_lo_de_noviembre_regla_de_hoy'),
             ('read','2026-10-30T10:00:00',None,'el_30_oct_despues'),
-            ('read','2026-11-01T10:00:00',None,'el_1_nov_despues')])
+            ('read','2026-11-01T10:00:00',None,'el_1_nov_despues'),
+            ('restore','2026-11-01T10:00:00','snap0','-'),
+            ('payfull','2026-11-01T10:00:00','Tarjeta BAC','anotar_el_1_nov_lo_de_noviembre'),
+            ('read','2026-11-01T10:00:00',None,'el_1_nov_anotado_ese_dia')])   # v3: lo que la pregunta 4 A tiene que dejar igual (M1 no existe; esto es «Ya pagué» el 1)
         # E2 · dos deudas, bola de nieve, ₡80,000 al mes; octubre pagado completo
         R['E2']=await caso(b,'dos deudas, octubre pagado',dos,80000,'snowball',30,[
             ('payfull','2026-10-05T10:00:00','Préstamo','oct_5'),('payfull','2026-10-15T10:00:00','Visa','oct_15'),
@@ -148,6 +152,11 @@ async def main():
             ('read','2026-11-01T10:00:00',None,'el_1_nov_sin_anotar_la_visa'),
             ('restore','2026-10-31T10:00:00','snap0','-'),
             ('payfull','2026-10-31T10:00:00','Visa','visa_oct_anotada_el_31'),
+            ('snap','2026-10-31T10:00:00',None,'snap1'),
+            ('restore','2026-10-30T10:00:00','snap0','-'),
+            ('payfull','2026-10-30T10:00:00','Visa','visa_oct_anotada_el_30'),
+            ('read','2026-10-30T10:00:00',None,'el_30_oct_con_la_visa_anotada_el_30'),   # v3: foto 3E (la tarjeta espera a que octubre esté anotado)
+            ('restore','2026-10-31T10:00:00','snap1','-'),
             ('read','2026-11-01T10:00:00',None,'el_1_nov_con_la_visa_anotada_el_31')])
         # E4 · R6 a: una deuda chica que se termina de pagar el día de pago (fecha de hoy) y el período
         R['E4']=await caso(b,'R6 a, la última deuda se paga el 30',[{'id':'c1','name':'Tienda','type':'card','balance':40000,'apr':30,'min':10000,'due':15,'ins':0}],10000,'snowball',30,[
