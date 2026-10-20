@@ -2097,12 +2097,12 @@ function proQuin(){const P=S.pro,p=monthParts(),inc=p.inc;if(!proOn()||!P.q||P.q
 /* R2 · el monto de un aviso pegado (T2 A): las marcas de colones en orden; para cada una, el número de después y si no el de antes; vale la primera que tenga número.
    «colon» y «colón» solo justo después de un número. El número: 1 a 3 cifras y grupos de 3 (punto, coma, espacio o espacio duro), o cifras seguidas; decimales opcionales (1 o 2).
    No empieza ni termina pegado a una cifra, una letra, «/», «:» o «-». Sin lookbehind (regla 5): se busca hacia adelante y, para el de antes, anclado al final del pedazo de antes */
-const PRO_AFT=[/^\d{1,3}(?:[.,   ]\d{3})+[.,]\d{1,2}/,/^\d{1,3}(?:[.,   ]\d{3})+/,/^\d+[.,]\d{1,2}/,/^\d+/],PRO_BEF=[/\d{1,3}(?:[.,   ]\d{3})+[.,]\d{1,2}$/,/\d{1,3}(?:[.,   ]\d{3})+$/,/\d+[.,]\d{1,2}$/,/\d+$/];
+const PRO_NUM=/^(?:\d{1,3}(?:[., \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d{1,2})?$/,PRO_CH=/[\d., \u00a0\u202f]/; /* una forma entera: (a) 1 a 3 cifras y grupos de 3, o (b) cifras seguidas; decimales opcionales. Se mira hasta 80 caracteres (70-Q16) */
 function proAlpha(c){return !!c&&c.toLowerCase()!==c.toUpperCase();}
 function proLetter(c){return !!c&&(/\d/.test(c)||proAlpha(c));}
 function proBad(c){return proLetter(c)||c==='/'||c===':'||c==='-';}
-function proAfter(s,j){while(j<s.length&&PRO_SP.test(s[j]))j++;const t=s.slice(j);for(const re of PRO_AFT){const m=re.exec(t);if(m){const c=t[m[0].length];if(!(c&&(proBad(c)||((c==='.'||c===',')&&/\d/.test(t[m[0].length+1]||'')))))return m[0];}}return null;} /* la primera forma que termina bien */
-function proBefore(s,i){let t=s.slice(0,i);while(t.length&&PRO_SP.test(t[t.length-1]))t=t.slice(0,-1);for(const re of PRO_BEF){const m=re.exec(t);if(m){const c=t[m.index-1];if(!(c&&(proBad(c)||((c==='.'||c===',')&&/\d/.test(t[m.index-2]||'')))))return m[0];}}return null;} /* la primera forma que empieza bien */
+function proAfter(s,j){while(j<s.length&&PRO_SP.test(s[j]))j++;const t=s.slice(j,j+80);let e=0;while(e<t.length&&PRO_CH.test(t[e]))e++;for(;e>0;e--){const v=t.slice(0,e);if(PRO_NUM.test(v)){const c=s[j+e];if(!(c&&(proBad(c)||((c==='.'||c===',')&&/\d/.test(s[j+e+1]||'')))))return v;}}return null;} /* el más largo que termina bien (70-Q16) */
+function proBefore(s,i){let k=i;while(k>0&&PRO_SP.test(s[k-1]))k--;const t=s.slice(0,k);for(let a=Math.max(0,t.length-80);a<t.length;a++){if(!/\d/.test(t[a]))continue;const v=t.slice(a);if(PRO_NUM.test(v)){const c=t[a-1];if(!(c&&(proBad(c)||((c==='.'||c===',')&&/\d/.test(t[a-2]||'')))))return v;}}return null;} /* el más largo que empieza bien (70-Q16) */
 function proParse(txt){const s=String(txt==null?'':txt),n=s.split('').map(c=>{const l=c.toLowerCase();return l.length===1?l:c;}).join('').replace(/[óòô]/g,'o');
   for(let i=0;i<n.length;i++){let w=null;if(n[i]==='₡'||n[i]==='¢')w=1;else if(!proAlpha(n[i-1])){for(const k of ['colones','colon','crc'])if(n.startsWith(k,i)&&!proAlpha(n[i+k.length])){w=k;break;}}
     if(!w)continue;const L=w===1?1:w.length;let v=w==='colon'?null:proAfter(s,i+L);if(v==null)v=proBefore(s,i);if(v==null){i+=L-1;continue;}const a=Math.round(numS(v.replace(/[   ]/g,'')));return a>=1&&a<1e12?a:0;}

@@ -3079,7 +3079,9 @@ Las comprobaciones C1 a C11 del borrador (sección 5) son la lista de la revisi�
 - **70-Q11.** «Lo que te llega del 1 al 15» que no cumple 0 < monto < lo que te llega al mes no se guarda: el campo se sacude y «Cambiar» sigue abierto (como las horas, 66-Q7). Elegir «Una vez al mes» y guardar apaga la quincena (el monto se queda guardado).
 - **70-Q12.** «Esta semana»: los gastos del más nuevo al más viejo (el mismo día, el último anotado primero). Cada fila: el comercio o el grupo, y debajo el grupo y la fecha en palabras.
 - **70-Q13.** El título de la hoja del gasto es el comercio; sin comercio (a mano), el grupo («Sin grupo» si no tiene).
-- **70-Q14.** `S.pro` vive en `S` (`{on:false, g:[], q:{on:false, a:0}}` en `sample()`), no en `SH_KEYS` ni en `dataSig`. Al cargar, un `S.pro` que falta o está roto se vuelve el de `sample()`, y los gastos rotos se descartan (R14).
+- **70-Q14.** `S.pro` vive en `S`, pero no en `sample()`, `SH_KEYS` ni `dataSig`: se crea (`{on:false, g:[], q:{on:false, a:0}}`) la primera vez que se prende o se anota. Mientras no existe, o si llega roto, la app lo lee como apagado y sin gastos; los gastos rotos no cuentan (R14). Así un estado sin PRO queda igual que el de la v7.66 (y la copia de seguridad también).
+- **70-Q16.** Si en un aviso caben varios números junto a la marca (por ejemplo «colones 3 200 0007» o «14:32 200.001,99CRC»), vale el más largo que empieza y termina bien (R2): «3 200» y «200.001,99». Se mira hasta 80 caracteres a cada lado de la marca (un número más largo ya pasa de 10¹²). Lo encontró la prueba t70-r02 al azar: la primera versión tomaba la primera forma y daba «3».
+- **70-Q17.** El comercio corta en un signo de puntuación seguido de espacio o al final («Super Ñandú. Gracias» → «SUPER ÑANDÚ»), no en un punto dentro de una palabra o un número («6,450.00» sigue). Es la lectura de «hasta un signo de puntuación» de R2.
 - **70-Q15.** Las barras de «Tu mes» van debajo del nombre de cada fila, a lo ancho de la fila, en el color de su lugar en el carrusel (`--ring-1` lo básico, `--ring-2` deudas, `--ring-3` ahorro, `--ring-4` el total).
 
 ---

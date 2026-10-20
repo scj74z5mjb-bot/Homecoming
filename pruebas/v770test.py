@@ -2,6 +2,8 @@
 v770/_v770.py (que usa los de la v7.66, v7.65 y v7.64) y el modelo v770/pro_ref.py (escrito desde el spec, no desde la app). Las escribió quien
 construye (regla 12: se dice en _v770.py); los números salen del modelo o de los casos fijos del spec, nunca de la pantalla.
 
+  t70-r01   R1, R14 (archivos), R16: qué gasto cuenta, g de k, cleanPro, proAdd, 300 al azar (7701)     falla con la v7.66: no hay proList
+  t70-r02   R2, N1: el monto y el comercio de un aviso, proLastK, 400 avisos al azar (7702)         falla con la v7.66: no hay proParse
   t70-r05   R3, R4, R5: lo gastado (B, Q, G) del período, casos fijos + N al azar (semilla 7705)          falla con la v7.66: no hay proSpent
   t70-r07   R7, N2: la cajita «Por semana» (semana, hasta el día, no alcanza), fijos + azar (7707)        falla con la v7.66: no hay proBox
   t70-r08   R8, N4: «Esta semana» (W y n, del lunes a hoy, sin cortar), fijos + azar (7708)              falla con la v7.66: no hay proWeek
@@ -22,7 +24,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v770'))
 from _v770 import correr_casos  # noqa: E402
 
-NOMBRES = ['t70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b']
+NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v770', n + '.py'))]
 
 if __name__ == '__main__':
