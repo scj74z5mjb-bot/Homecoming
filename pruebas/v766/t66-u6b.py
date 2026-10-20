@@ -9,6 +9,8 @@ Qué mide (390, español salvo donde se dice; reloj fijo):
   5. Avisos: (a) ingreso menor que el pago avisa en el paso 3 de plata con ob_warn_pay (dice «Siguiente») y la segunda vez pasa a las horas;
      (b) ₡120,000 con 40 h no avisa; con 60 h avisa con ₡462, el mismo «por hora» de la revelación; (c) volver, bajar el ingreso a ₡110,000 y avisar
      otra vez con ₡423; (d) con «No sé» también avisa y la segunda vez pasa.
+     (e) el borde (N1 de la revisión del 20 oct, los 6 casos de r66_aviso.py): ₡86,500 con «No sé» y ₡104,000 con 48 h dan ₡500 justos la hora y
+     no avisan; ₡86,499 y ₡103,999 sí; $173 con «No sé» da $1 justo y no avisa; $172 sí.
   6. Recarga: en las horas con 48 marcada vuelve ahí con 48; en la revelación vuelve a la revelación con las horas de 48 (208); con hw 113, «abc»,
      NaN u objeto en el borrador no pasa de la pregunta de horas.
   7. Cambiar de idioma en las horas conserva lo marcado o lo escrito, y el aviso vuelve a salir (en inglés) en vez de pasar.
@@ -20,7 +22,7 @@ Qué mide (390, español salvo donde se dice; reloj fijo):
   17. Contestar 48, entrar, «Borrar todo»: al volver a la pregunta de horas no hay nada marcado, el campo está vacío y no hay aviso; recargar ahí no
      salta a la revelación.
 Con la v7.65 falla: después del ingreso viene la revelación (no hay pregunta de horas) y el contador dice «de 3».
-Mutantes: el aviso con 173; el tope del borrador sin las horas.
+Mutantes: el aviso con 173; el tope del borrador sin las horas; k14 del revisor, el aviso con «<=» (5e).
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -277,6 +279,38 @@ async def caso(nueva):
     await pg.reload(); await esperar(pg, 900)
     R['ok_17_recarga_no_salta'] = not await en_rev(pg) and E['ob_h_q'] in await vista(pg)
     R['errores_17'] = errs; await ctx.close()
+    # 5e · el borde del aviso (N1 de la revisión de la matemática del 20 oct; los 6 casos de r66_aviso.py del revisor): «menos de ₡500 (o $1)».
+    #      Con la hora justo en ₡500 (o $1) no avisa y pasa a la revelación; con un colón (o un dólar) menos de ingreso, avisa y se queda.
+    malos, info = [], {}
+    for nom, cur, sal, hw, aviso in (('500_justos_no_se', '₡', 86500, 'nose', False), ('499_99_no_se', '₡', 86499, 'nose', True),
+                                     ('500_justos_48h', '₡', 104000, 48, False), ('499_99_48h', '₡', 103999, 48, True),
+                                     ('1_dolar_justo', '$', 173, 'nose', False), ('0_99_dolar', '$', 172, 'nose', True)):
+        ctx, pg, errs = await nueva(390, 844, reloj='2026-10-20T10:00:00-06:00')
+        if cur != '₡':
+            await pg.evaluate("([c])=>{S.cur=c;save(true);render(true)}", [cur]); await esperar(pg, 300)
+        await hasta_horas(pg, '500000' if cur == '₡' else '1000', '15000' if cur == '₡' else '30', str(sal))
+        paso5 = await pg.evaluate("()=>onbStep")
+        if hw == 'nose':
+            await boton(pg, E['ob_h_skip'])
+        else:
+            await tarjeta(pg, E[f'ob_h_c{hw}']); await ver(pg)
+        await esperar(pg, 300)
+        st = await pg.evaluate("()=>({s:onbStep,err:(document.querySelector('#onbErr')||{}).textContent||'',cur:S.cur,sal:onbData.sal,hm:onbHm()})")
+        hm = 173 if hw == 'nose' else horas_mes(hw)
+        esp = E['ob_warn_low'].replace('{hourly}', money(sal / hm, cur)) if aviso else ''
+        txt = await vista(pg)
+        info[nom] = {'paso_antes': paso5, 'st': st, 'esperado': esp, 'rev': await en_rev(pg)}
+        bien = paso5 == 5 and st['cur'] == cur and st['sal'] == sal and st['hm'] == hm
+        if aviso:
+            bien = bien and st['s'] == 5 and plano(st['err']) == esp and esp in txt and not await en_rev(pg)
+        else:
+            bien = bien and st['s'] == 6 and not st['err'] and await en_rev(pg) and E['ob_warn_low'][:20] not in txt
+        if not bien:
+            malos.append(nom)
+        R[f'errores_5e_{nom}'] = errs; await ctx.close()
+    R['info_5e'] = info
+    R['ok_5e_borde_del_aviso'] = not malos
+    R['info_5e_malos'] = malos
     return R
 
 
