@@ -13,6 +13,7 @@ se dice en _v766.py); los números salen de modelos en Python escritos aparte (K
   t66-u6c     6o.3 a, f, U6 8 y C29: los textos de las horas                                                      falla: no están
   t66-u6aj    6o.3 c–e, U6 12, C30, C31: Ajustes y sin salario                                                    falla: fila por mes; «0 h»
   t66-u6dis   6o.3, U6 10: la pregunta de horas a 320/360/390, ES y EN, día y noche                               falla: no hay pregunta
+  t66-diacol  6o.1 c (N4 del 20 oct): en la hoja «Por día» los tres montos en la misma columna, 320/360/390/440, ES y EN, día y noche   falla con e7b0af2: el dibujo acorta la primera fila
 
 Mutantes (K6 del borrador): python v766/mutantes.py [NOMBRE,...] corre cada mutante sobre una copia de app/ y espera que su prueba falle.
 
@@ -28,7 +29,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v766'))
 from _v766 import correr_casos  # noqa: E402
 
-NOMBRES = ['t66-dia', 't66-c5', 't66-semana', 't66-ing', 't66-sug', 't66-guardar', 't66-u6a', 't66-u6b', 't66-u6c', 't66-u6aj', 't66-u6dis']
+NOMBRES = ['t66-dia', 't66-c5', 't66-semana', 't66-ing', 't66-sug', 't66-guardar', 't66-u6a', 't66-u6b', 't66-u6c', 't66-u6aj', 't66-u6dis', 't66-diacol']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v766', n + '.py'))]
 
 if __name__ == '__main__':
