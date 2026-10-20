@@ -1,0 +1,37 @@
+mide <scratch>/qc10/index.html md5 da45823b webkit
+440x956 dia mueve FALLA {"labio_tipo": "png", "giro_carro": 3.896, "ciclo": [128, -237], "zona": [296, 475, 345, 472], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 2.12, "t_media": 1.6, "fila_peor": 13.41, "t_fila": 1.6, "momentos": 61}, "avance": [-144, 9.8], "piso_peor_px": 1.11, "giro_peor_rad": 0.025, "giros": 134, "salpica_x": [316, 316], "hundida_px": 6.7, "hundida_escena": 29.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.002, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    mientras pasa el carro, el labio no es el fondo (promedio 2.12 a los 1.6 s, peor fila 13.41 a los 1.6 s; tope 1 y 5)
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+440x860 dia mueve FALLA {"labio_tipo": "png", "giro_carro": 3.896, "ciclo": [137, -194], "zona": [289, 416, 333, 413], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 1.39, "t_media": 1.6, "fila_peor": 10.27, "t_fila": 1.6, "momentos": 61}, "avance": [-130, 8.9], "piso_peor_px": 1.03, "giro_peor_rad": 0.024, "giros": 150, "salpica_x": [307, 307], "hundida_px": 6.0, "hundida_escena": 29.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.02, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    mientras pasa el carro, el labio no es el fondo (promedio 1.39 a los 1.6 s, peor fila 10.27 a los 1.6 s; tope 1 y 5)
+440x860 dia quieto BIEN {}
+440x860 noche mueve BIEN {}
+440x860 noche quieto BIEN {}
+412x915 dia mueve FALLA {"labio_tipo": "png", "giro_carro": 3.896, "ciclo": [124, -205], "zona": [274, 439, 318, 436], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 2.69, "t_media": 1.6, "fila_peor": 19.72, "t_fila": 1.6, "momentos": 61}, "avance": [-129, 8.8], "piso_peor_px": 1.06, "giro_peor_rad": 0.024, "giros": 141, "salpica_x": [292, 292], "hundida_px": 6.0, "hundida_escena": 29.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.026, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    mientras pasa el carro, el labio no es el fondo (promedio 2.69 a los 1.6 s, peor fila 19.72 a los 1.6 s; tope 1 y 5)
+412x915 dia quieto BIEN {}
+412x915 noche mueve BIEN {}
+412x915 noche quieto BIEN {}
+390x844 dia mueve FALLA {"labio_tipo": "png", "giro_carro": 3.896, "ciclo": [121, -172], "zona": [256, 401, 295, 399], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 3.25, "t_media": 1.6, "fila_peor": 38.73, "t_fila": 1.6, "momentos": 61}, "avance": [-115, 7.9], "piso_peor_px": 0.92, "giro_peor_rad": 0.025, "giros": 150, "salpica_x": [272, 272], "hundida_px": 5.3, "hundida_escena": 29.7, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.034, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    mientras pasa el carro, el labio no es el fondo (promedio 3.25 a los 1.6 s, peor fila 38.73 a los 1.6 s; tope 1 y 5)
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"labio_tipo": "png", "giro_carro": 3.896, "ciclo": [117, -165], "zona": [246, 295, 284, 292], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 1.25, "t_media": 1.6, "fila_peor": 8.01, "t_fila": 1.6, "momentos": 61}, "avance": [-111, 7.6], "piso_peor_px": 0.92, "giro_peor_rad": 0.027, "giros": 150, "salpica_x": [262, 262], "hundida_px": 5.1, "hundida_escena": 29.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.016, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    mientras pasa el carro, el labio no es el fondo (promedio 1.25 a los 1.6 s, peor fila 8.01 a los 1.6 s; tope 1 y 5)
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"labio_tipo": "png", "giro_carro": 3.896, "ciclo": [112, -159], "zona": [236, 298, 272, 295], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 1.51, "t_media": 1.6, "fila_peor": 7.98, "t_fila": 1.6, "momentos": 61}, "avance": [-106, 7.3], "piso_peor_px": 0.75, "giro_peor_rad": 0.025, "giros": 150, "salpica_x": [251, 251], "hundida_px": 4.9, "hundida_escena": 29.7, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.01, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    mientras pasa el carro, el labio no es el fondo (promedio 1.51 a los 1.6 s, peor fila 7.98 a los 1.6 s; tope 1 y 5)
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"labio_tipo": "png", "giro_carro": 3.896, "ciclo": [100, -141], "zona": [210, 272, 242, 270], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 1.14, "t_media": 1.6, "fila_peor": 7.98, "t_fila": 1.6, "momentos": 61}, "avance": [-95, 6.4], "piso_peor_px": 0.7, "giro_peor_rad": 0.026, "giros": 150, "salpica_x": [223, 223], "hundida_px": 4.4, "hundida_escena": 30.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": 1, "cuerpo": {"error_ty_pc": 0.029, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    mientras pasa el carro, el labio no es el fondo (promedio 1.14 a los 1.6 s, peor fila 7.98 a los 1.6 s; tope 1 y 5)
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 7

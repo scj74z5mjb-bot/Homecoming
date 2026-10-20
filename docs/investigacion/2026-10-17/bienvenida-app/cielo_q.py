@@ -5,6 +5,7 @@
 # Sale con error si un texto no aparece exactamente las veces esperadas. No toca la matemática ni otra pantalla.
 # ROMPER=1 arma una copia rota a propósito (para ver fallar a medir.py): el cielo sale con 15 % más de recorte, el yigüirro del techo sale aunque no quepa, no se esconde el que no cabe y las luces no se encienden al entrar.
 # ARRIBA=0 arma la versión sin «bz-arriba» (ver PARA-APP §4). ARRIBA=techo: bz-arriba también cuando así cabe el yigüirro del techo (el SE como decía la opción «Cielo si cabe» que eligió Wilmer). Otro valor de ARRIBA sale con error.
+# LABIO=png (20 oct): el labio PNG de antes en vez del recorte del carro (sale igual a qc10, da45823b).
 import sys, os, json
 p = sys.argv[1]
 s = open(p, encoding='utf-8').read()
@@ -56,7 +57,8 @@ NOCHE_PAJAROS = ''.join(img('bz-pz bz-g-cielo', P[k]['src'], P[k]) for k in P if
 if 'carro' in I:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'viva-wil'))
     from carro_anim import html_css
-    CARRO_HTML, CARRO_CSS = html_css(I['carro'], '.bz-fin ', 'stk/')
+    # 20 oct: sin labio; al carro se le recorta el labio (clip-path en .bz-espejo) y ahí se ve el fondo mismo, a cualquier alto (LABIO=png: el de antes)
+    CARRO_HTML, CARRO_CSS = html_css(I['carro'], '.bz-fin ', 'stk/', recortar=True)
     DIA_PAJAROS += CARRO_HTML
 # 1 · las capas, en orden: escena, (estrellas), nubes, frente, (luces), perro, pájaros
 R('<img class="bz-fondo" src="stk/barrio-escena-dia.webp" alt="" width="1400" height="1045">',

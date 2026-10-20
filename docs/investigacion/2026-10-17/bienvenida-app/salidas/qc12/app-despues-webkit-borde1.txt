@@ -1,0 +1,4 @@
+mide <scratch>/v772r/app/index.html md5 f9c2213b webkit
+360x780 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [112, -159], "zona": [236, 277, 272, 274], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.6, "media": 0.0, "fila_peor": 0.0}, "avance": [-106, 7.3], "piso_peor_px": 0.75, "giro_peor_rad": 0.025, "giros": 150, "salpica_x": [251, 251], "hundida_px": 4.9, "hundida_escena": 29.7, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.01, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+fallas: 1

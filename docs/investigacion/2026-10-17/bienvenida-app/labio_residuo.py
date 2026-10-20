@@ -1,5 +1,6 @@
 # El labio puesto a la fuerza (opacity 1) con el carro fuera: cuánto se aparta del fondo que tapa, a 3 píxeles por px. Solo informa (no sale con 1).
 # Uso: python3 -I labio_residuo.py <copia>/index.html   (MOTOR=webkit para WebKit). Es lo que se vería sobre el charco mientras pasa el carro.
+# 20 oct: desde que no hay labio (el carro va recortado, chk_carro.py), solo sirve para copias con el labio PNG (LABIO=png); sin labio se cae (no hay .bz-labio).
 import sys, io, os, numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright

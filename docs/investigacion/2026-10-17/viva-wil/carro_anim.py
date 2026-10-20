@@ -200,6 +200,14 @@ def piezas(out, pre, dens, fondo=None, mascara=None, calle=None):
         Image.fromarray(np.dstack([L, al * 255]).round().clip(0, 255).astype(np.uint8), 'RGBA').save(os.path.join(out, f'{pre}carro-labio.png'), optimize=True)
         info['labio'] = {'src': f'{pre}carro-labio.png', 'left': round(x0 / FW_ * 100, 4), 'top': round(y0 / FH_ * 100, 4),
                          'width': round((x1 - x0) / FW_ * 100, 4), 'fondo': 'el fondo de día con ' + calle['dia'] + ' puesto', 'mascara': mascara}
+        # 20 oct (la app, escena de 282 px de alto a 360 × 780): el labio en PNG se aparta del fondo de 2,5 a 9,6 de promedio según el alto,
+        # porque el navegador escala distinto la pieza y el fondo con su desvanecido. Una copia de las capas recortada (la «ventana») también
+        # se aparta (1,0 a 1,7 en la Q a 360, con la cámara en scale(1.1)). Lo que queda: no se tapa nada; al carro se le recorta este
+        # cuadrilátero (clip-path en .bz-espejo), así lo que se ve ahí es el fondo mismo. En % de la capa, borde de arriba como el PNG
+        # (la línea 2 px debajo del piso): arriba izquierda, arriba derecha, abajo derecha, abajo izquierda.
+        xa, xb = x0 / f, x1 / f
+        info['labio']['clip'] = [[round(x0 / FW_ * 100, 4), round(lin(xa) * f / FH_ * 100, 4)], [round(x1 / FW_ * 100, 4), round(lin(xb) * f / FH_ * 100, 4)],
+                                 [round(x1 / FW_ * 100, 4), round(y1 / FH_ * 100, 4)], [round(x0 / FW_ * 100, 4), round(y1 / FH_ * 100, 4)]]
         info['hueco'] = None
         info['golpes_s'] = [[round(t, 3), w] for t, w in sim['golpes']]
         info['zona'] = {'left': pc(HUECO_X - HUECO_W / 2, EW), 'right': pc(HUECO_X + HUECO_W / 2, EW), 'hondo_px': HUECO_D, 'charco': CHARCO,
@@ -251,8 +259,18 @@ def piezas(out, pre, dens, fondo=None, mascara=None, calle=None):
     info['zona'] = {'left': pc(HUECO_X - HUECO_W / 2, EW), 'right': pc(HUECO_X + HUECO_W / 2, EW), 'hondo_px': HUECO_D, 'charco': CHARCO}
     return info
 
-def html_css(I, sel, pre=''):
+def recorte(I):
+    """El clip-path de .bz-espejo (20 oct): toda la capa menos el labio (labio.clip) y lo que tiene debajo hasta el borde, en el marco
+    espejado (x → 100 − x). Lo que el labio tapaba del carro ahora no se pinta, y ahí se ve el fondo tal cual."""
+    (xa, ya), (xb, yb) = I['labio']['clip'][:2]
+    m = lambda x: round(100 - x, 4)
+    pts = [(100, 0), (0, 0), (0, 100), (m(xb), 100), (m(xb), yb), (m(xa), ya), (m(xa), 100), (100, 100)]
+    return 'polygon(' + ','.join(f'{x}% {y}%' for x, y in pts) + ')'
+
+def html_css(I, sel, pre='', recortar=False):
     """El carro en HTML y CSS. sel: lo que lleva delante cada regla para que corra (por ejemplo '.bz-fin '); pre: prefijo de las rutas.
+    recortar (20 oct): si el labio trae 'clip' y el carro va espejado, no hay labio: .bz-espejo lleva clip-path (recorte()) y el hueco
+    de la calle tapa la llanta solo, con los píxeles del fondo. Si no, el <img> del labio PNG de antes (LABIO=png también lo deja).
     Todo en % de la escena; solo transform y opacity. Devuelve (html, css)."""
     C, c = I['caja'], I['capas']; ciclo = f"{I['ciclo_s']}s"; esp = f"{I['espera_s']}s"
     pieza = lambda cl, d: f'<img class="{cl}" src="{pre}{d["src"]}" alt="" style="left:{d["left"]}%;top:{d["top"]}%;width:{d["width"]}%">'
@@ -262,8 +280,12 @@ def html_css(I, sel, pre=''):
     html = (f'<div class="bz-carro" style="top:{C["top"]}%;width:{C["width"]}%;aspect-ratio:{C["aspect"][0]}/{C["aspect"][1]}">'
             f'<div class="bz-carro-c">{pieza("", c["pozo"])}</div>{pieza("bz-rueda bz-rueda-tras", c["rueda-tras"])}{pieza("bz-rueda bz-rueda-del", c["rueda-del"])}'
             f'<div class="bz-carro-c">{pieza("", c["cuerpo"])}</div></div>' + sal)
-    if I.get('sentido') == 'izq': html = '<div class="bz-espejo">' + html + '</div>'
-    html += pieza('bz-labio', I['labio'])
+    V = recortar and I['labio'].get('clip') and I.get('sentido') == 'izq' and os.environ.get('LABIO') != 'png'
+    if V:
+        pol = recorte(I); html = f'<div class="bz-espejo" style="-webkit-clip-path:{pol};clip-path:{pol}">' + html + '</div>'
+    else:
+        if I.get('sentido') == 'izq': html = '<div class="bz-espejo">' + html + '</div>'
+        html += pieza('bz-labio', I['labio'])
     if I.get('hueco'): html = pieza('bz-hueco', I['hueco']) + html   # el hueco nuevo (CHARCO=nuevo), quieto en la calle, detrás del carro
     F = I['fotogramas']; o = I['origen_cuerpo']
     kf = lambda nom, filas, f: f'@keyframes {nom}{{' + ''.join(f'{r[0]}%{{transform:{f(r)}}}' for r in filas) + f'100%{{transform:{f(filas[-1])}}}}}'
@@ -271,7 +293,7 @@ def html_css(I, sel, pre=''):
     mv = (lambda r: f'translate({r[1]}%,{r[2]}%) rotate({th}deg)') if th else (lambda r: f'translateX({r[1]}%)')
     css = ('.bz-carro{position:absolute;left:0;transform:translateX(-200%)' + (f';transform-origin:{o[0]}% {o[1]}%' if th else '') + '}\n'
            + ('.bz-espejo{position:absolute;left:0;top:0;width:100%;height:100%;transform:scaleX(-1);pointer-events:none}\n' if I.get('sentido') == 'izq' else '') +
-           '.bz-carro img,.bz-salpica img,.bz-labio' + (',.bz-hueco' if I.get('hueco') else '') + '{position:absolute;max-width:none;height:auto}\n'
+           '.bz-carro img,.bz-salpica img' + ('' if V else ',.bz-labio') + (',.bz-hueco' if I.get('hueco') else '') + '{position:absolute;max-width:none;height:auto}\n' +
            f'.bz-carro-c{{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:{o[0]}% {o[1]}%}}\n'
            f'{sel}.bz-carro{{animation:bzCarro {ciclo} linear {esp} infinite}}{sel}.bz-carro-c{{animation:bzCarroC {ciclo} linear {esp} infinite}}'
            f'{sel}.bz-rueda-del{{animation:bzRuedaD {ciclo} linear {esp} infinite}}{sel}.bz-rueda-tras{{animation:bzRuedaT {ciclo} linear {esp} infinite}}\n'
@@ -286,7 +308,8 @@ def html_css(I, sel, pre=''):
             a = g['inicio'] + k * ms; b = a + ms if k < 3 else a + 2.5 * ms
             pasos = f'0%,{round(a - .001, 3)}%{{opacity:0}}{round(a, 3)}%{{opacity:1}}' + (f'{round(b - .001, 3)}%{{opacity:1}}{round(b, 3)}%{{opacity:0}}' if k < 3 else f'{round(b, 3)}%{{opacity:0}}')
             css += f'@keyframes bzSal{i + 1}{k + 1}{{{pasos}100%{{opacity:0}}}}{sel}.bz-salpica-{i + 1} .bz-sp{k + 1}{{animation:bzSal{i + 1}{k + 1} {ciclo} linear {esp} infinite}}\n'
-    if I.get('hueco'):
+    if V: pass   # sin labio: nada que prender
+    elif I.get('hueco'):
         css += '.bz-labio{opacity:0}' + f'{sel}.bz-labio{{opacity:1}}\n'
     else:
         # en el charco de la escena, el labio se ve solo mientras alguna llanta baja (más 0,15 s a cada lado, con 0,1 s de fundido):

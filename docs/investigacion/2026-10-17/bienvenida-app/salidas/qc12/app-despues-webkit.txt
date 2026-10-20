@@ -1,0 +1,58 @@
+mide <scratch>/v772r/app/index.html md5 f9c2213b webkit
+440x956 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [116, -298], "zona": [306, 469, 361, 465], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 0.0, "t_media": 0.0, "fila_peor": 0.0, "t_fila": 0.0, "momentos": 61}, "avance": [-163, 11.1], "piso_peor_px": 1.17, "giro_peor_rad": 0.022, "giros": 114, "salpica_x": [329, 329], "hundida_px": 7.6, "hundida_escena": 30.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.0, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+440x956 dia quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+440x956 noche mueve FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+440x956 noche quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+440x860 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [130, -229], "zona": [294, 415, 342, 412], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 0.0, "t_media": 0.0, "fila_peor": 0.0, "t_fila": 0.0, "momentos": 61}, "avance": [-141, 9.6], "piso_peor_px": 1.0, "giro_peor_rad": 0.026, "giros": 137, "salpica_x": [315, 315], "hundida_px": 6.6, "hundida_escena": 30.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.002, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+440x860 dia quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+440x860 noche mueve FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+440x860 noche quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+412x915 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [112, -265], "zona": [284, 433, 335, 429], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 0.0, "t_media": 0.0, "fila_peor": 0.0, "t_fila": 0.0, "momentos": 61}, "avance": [-148, 10.1], "piso_peor_px": 1.09, "giro_peor_rad": 0.022, "giros": 118, "salpica_x": [305, 305], "hundida_px": 6.9, "hundida_escena": 30.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.025, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+412x915 dia quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+412x915 noche mueve FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+412x915 noche quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+390x844 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [117, -195], "zona": [260, 370, 301, 367], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 0.0, "t_media": 0.0, "fila_peor": 0.0, "t_fila": 0.0, "momentos": 61}, "avance": [-122, 8.3], "piso_peor_px": 0.88, "giro_peor_rad": 0.025, "giros": 140, "salpica_x": [277, 277], "hundida_px": 5.7, "hundida_escena": 29.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.019, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+390x844 dia quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+390x844 noche mueve FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+390x844 noche quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+375x667 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [117, -165], "zona": [246, 242, 284, 239], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 0.0, "t_media": 0.0, "fila_peor": 0.0, "t_fila": 0.0, "momentos": 61}, "avance": [-111, 7.6], "piso_peor_px": 0.92, "giro_peor_rad": 0.027, "giros": 150, "salpica_x": [262, 262], "hundida_px": 5.1, "hundida_escena": 29.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.016, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+375x667 dia quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+375x667 noche mueve FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+375x667 noche quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+360x780 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [112, -159], "zona": [236, 277, 272, 274], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 0.0, "t_media": 0.0, "fila_peor": 0.0, "t_fila": 0.0, "momentos": 61}, "avance": [-106, 7.3], "piso_peor_px": 0.75, "giro_peor_rad": 0.025, "giros": 150, "salpica_x": [251, 251], "hundida_px": 4.9, "hundida_escena": 29.7, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.01, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+360x780 dia quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+360x780 noche mueve FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+360x780 noche quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+320x568 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [100, -141], "zona": [210, 219, 242, 217], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 0.0, "t_media": 0.0, "fila_peor": 0.0, "t_fila": 0.0, "momentos": 61}, "avance": [-95, 6.4], "piso_peor_px": 0.7, "giro_peor_rad": 0.026, "giros": 150, "salpica_x": [223, 223], "hundida_px": 4.4, "hundida_escena": 30.0, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.029, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+320x568 dia quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+320x568 noche mueve FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+320x568 noche quieto FALLA {}
+    errores ['Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0', 'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0']
+fallas: 28

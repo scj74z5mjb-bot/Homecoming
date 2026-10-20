@@ -1,0 +1,65 @@
+mide <scratch>/qc12-rev/index.html md5 ea718fbb chromium
+440x956 dia mueve FALLA {"labio_tipo": "nada", "giro_carro": 3.896, "ciclo": [130, -228], "zona": [294, 468, 342, 465], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 3.37, "t_media": 3.1, "fila_peor": 47.45, "t_fila": 3.1, "momentos": 61}, "avance": [-141, 9.6], "piso_peor_px": 0.99, "giro_peor_rad": 0.324, "giros": 138, "salpica_x": [314, 314], "hundida_px": 7.1, "hundida_escena": 32.5, "t_hondo": 1.9, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 4.505, "error_giro": 3.644, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    no hay labio ni recorte del carro: la llanta se vería entera dentro del hueco
+    mientras pasa el carro, el labio no es el fondo (promedio 3.37 a los 3.1 s, peor fila 47.45 a los 3.1 s; tope 1 y 5)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.32 rad en 138 pasos)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio None, zona [294, 468, 342, 465])
+    la carrocería no sigue los fotogramas al caer (se aparta 4.50 % de su caja y 3.64°; tope 1.13 % y 0.91°)
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+440x860 dia mueve FALLA {"labio_tipo": "nada", "giro_carro": 3.896, "ciclo": [137, -194], "zona": [289, 375, 333, 372], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 3.59, "t_media": 3.1, "fila_peor": 48.72, "t_fila": 3.1, "momentos": 61}, "avance": [-130, 8.9], "piso_peor_px": 0.91, "giro_peor_rad": 0.324, "giros": 150, "salpica_x": [307, 307], "hundida_px": 6.6, "hundida_escena": 32.5, "t_hondo": 1.9, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 4.505, "error_giro": 3.644, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    no hay labio ni recorte del carro: la llanta se vería entera dentro del hueco
+    mientras pasa el carro, el labio no es el fondo (promedio 3.59 a los 3.1 s, peor fila 48.72 a los 3.1 s; tope 1 y 5)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.32 rad en 150 pasos)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio None, zona [289, 375, 333, 372])
+    la carrocería no sigue los fotogramas al caer (se aparta 4.50 % de su caja y 3.64°; tope 1.13 % y 0.91°)
+440x860 dia quieto BIEN {}
+440x860 noche mueve BIEN {}
+440x860 noche quieto BIEN {}
+412x915 dia mueve FALLA {"labio_tipo": "nada", "giro_carro": 3.896, "ciclo": [126, -195], "zona": [272, 432, 315, 429], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 2.45, "t_media": 3.1, "fila_peor": 45.76, "t_fila": 3.1, "momentos": 61}, "avance": [-126, 8.6], "piso_peor_px": 0.87, "giro_peor_rad": 0.324, "giros": 145, "salpica_x": [290, 290], "hundida_px": 6.3, "hundida_escena": 32.4, "t_hondo": 1.9, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 4.505, "error_giro": 3.644, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    no hay labio ni recorte del carro: la llanta se vería entera dentro del hueco
+    mientras pasa el carro, el labio no es el fondo (promedio 2.45 a los 3.1 s, peor fila 45.76 a los 3.1 s; tope 1 y 5)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.32 rad en 145 pasos)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio None, zona [272, 432, 315, 429])
+    la carrocería no sigue los fotogramas al caer (se aparta 4.50 % de su caja y 3.64°; tope 1.13 % y 0.91°)
+412x915 dia quieto BIEN {}
+412x915 noche mueve BIEN {}
+412x915 noche quieto BIEN {}
+390x844 dia mueve FALLA {"labio_tipo": "nada", "giro_carro": 3.896, "ciclo": [121, -172], "zona": [256, 393, 295, 391], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 3.66, "t_media": 1.9, "fila_peor": 51.1, "t_fila": 1.85, "momentos": 61}, "avance": [-115, 7.8], "piso_peor_px": 0.79, "giro_peor_rad": 0.324, "giros": 150, "salpica_x": [272, 272], "hundida_px": 5.8, "hundida_escena": 32.4, "t_hondo": 1.9, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 4.505, "error_giro": 3.644, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    no hay labio ni recorte del carro: la llanta se vería entera dentro del hueco
+    mientras pasa el carro, el labio no es el fondo (promedio 3.66 a los 1.9 s, peor fila 51.10 a los 1.85 s; tope 1 y 5)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.32 rad en 150 pasos)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio None, zona [256, 393, 295, 391])
+    la carrocería no sigue los fotogramas al caer (se aparta 4.50 % de su caja y 3.64°; tope 1.13 % y 0.91°)
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"labio_tipo": "nada", "giro_carro": 3.896, "ciclo": [117, -165], "zona": [246, 295, 284, 292], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 3.75, "t_media": 3.1, "fila_peor": 43.15, "t_fila": 3.05, "momentos": 61}, "avance": [-111, 7.5], "piso_peor_px": 0.78, "giro_peor_rad": 0.324, "giros": 150, "salpica_x": [262, 262], "hundida_px": 5.6, "hundida_escena": 32.5, "t_hondo": 1.9, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 4.505, "error_giro": 3.644, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    no hay labio ni recorte del carro: la llanta se vería entera dentro del hueco
+    mientras pasa el carro, el labio no es el fondo (promedio 3.75 a los 3.1 s, peor fila 43.15 a los 3.05 s; tope 1 y 5)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.32 rad en 150 pasos)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio None, zona [246, 295, 284, 292])
+    la carrocería no sigue los fotogramas al caer (se aparta 4.50 % de su caja y 3.64°; tope 1.13 % y 0.91°)
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"labio_tipo": "nada", "giro_carro": 3.896, "ciclo": [112, -159], "zona": [236, 303, 272, 300], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 3.28, "t_media": 3.1, "fila_peor": 42.51, "t_fila": 3.1, "momentos": 61}, "avance": [-106, 7.2], "piso_peor_px": 0.72, "giro_peor_rad": 0.325, "giros": 150, "salpica_x": [251, 251], "hundida_px": 5.3, "hundida_escena": 32.4, "t_hondo": 1.9, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 4.505, "error_giro": 3.644, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    no hay labio ni recorte del carro: la llanta se vería entera dentro del hueco
+    mientras pasa el carro, el labio no es el fondo (promedio 3.28 a los 3.1 s, peor fila 42.51 a los 3.1 s; tope 1 y 5)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.32 rad en 150 pasos)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio None, zona [236, 303, 272, 300])
+    la carrocería no sigue los fotogramas al caer (se aparta 4.50 % de su caja y 3.64°; tope 1.13 % y 0.91°)
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"labio_tipo": "nada", "giro_carro": 3.896, "ciclo": [100, -141], "zona": [210, 272, 242, 270], "largo_escena": 0.351, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"media": 3.22, "t_media": 1.9, "fila_peor": 44.51, "t_fila": 1.9, "momentos": 61}, "avance": [-95, 6.4], "piso_peor_px": 0.68, "giro_peor_rad": 0.324, "giros": 150, "salpica_x": [223, 223], "hundida_px": 4.8, "hundida_escena": 32.6, "t_hondo": 1.9, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 4.505, "error_giro": 3.644, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    no hay labio ni recorte del carro: la llanta se vería entera dentro del hueco
+    mientras pasa el carro, el labio no es el fondo (promedio 3.22 a los 1.9 s, peor fila 44.51 a los 1.9 s; tope 1 y 5)
+    las ruedas no giran según lo que avanzan (peor diferencia 0.32 rad en 150 pasos)
+    el labio no cubre la zona de lado a lado justo debajo del piso (labio None, zona [210, 272, 242, 270])
+    la carrocería no sigue los fotogramas al caer (se aparta 4.50 % de su caja y 3.64°; tope 1.13 % y 0.91°)
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 7

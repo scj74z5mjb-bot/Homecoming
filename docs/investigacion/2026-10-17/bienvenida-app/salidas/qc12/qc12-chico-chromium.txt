@@ -1,0 +1,65 @@
+mide <scratch>/qc12-chico/index.html md5 07aa1069 chromium
+440x956 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [173, -142], "zona": [294, 468, 342, 465], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.6, "media": 0.0, "fila_peor": 0.0}, "avance": [-124, 8.4], "piso_peor_px": 9.43, "giro_peor_rad": 0.025, "giros": 158, "salpica_x": [314, 314], "hundida_px": -2.8, "hundida_escena": -12.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.025, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    el carro pasa también a los 25 s (el ciclo de antes)
+    el carro mide 30.9% del ancho de la escena (pide de 31,5 % a 37 %)
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([-142, 407, 20, 489])
+    en la calle lisa, una rueda se despega o se hunde 9.4 px
+    la rueda de adelante se hunde solo -12.9 px de la escena (-2.8 px de pantalla; pide 21)
+440x956 dia quieto BIEN {}
+440x956 noche mueve BIEN {}
+440x956 noche quieto BIEN {}
+440x860 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [177, -114], "zona": [289, 375, 333, 372], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.6, "media": 0.0, "fila_peor": 0.0}, "avance": [-114, 7.8], "piso_peor_px": 8.72, "giro_peor_rad": 0.025, "giros": 172, "salpica_x": [307, 307], "hundida_px": -2.6, "hundida_escena": -12.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.002, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    el carro pasa también a los 25 s (el ciclo de antes)
+    el carro mide 30.9% del ancho de la escena (pide de 31,5 % a 37 %)
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([-114, 319, 35, 395])
+    en la calle lisa, una rueda se despega o se hunde 8.7 px
+    la rueda de adelante se hunde solo -12.9 px de la escena (-2.6 px de pantalla; pide 21)
+440x860 dia quieto BIEN {}
+440x860 noche mueve BIEN {}
+440x860 noche quieto BIEN {}
+412x915 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [164, -118], "zona": [272, 432, 315, 429], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.6, "media": 0.0, "fila_peor": 0.0}, "avance": [-111, 7.5], "piso_peor_px": 8.46, "giro_peor_rad": 0.025, "giros": 167, "salpica_x": [290, 290], "hundida_px": -2.5, "hundida_escena": -12.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.007, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    el carro pasa también a los 25 s (el ciclo de antes)
+    el carro mide 30.9% del ancho de la escena (pide de 31,5 % a 37 %)
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([-118, 377, 27, 450])
+    en la calle lisa, una rueda se despega o se hunde 8.5 px
+    la rueda de adelante se hunde solo -12.9 px de la escena (-2.5 px de pantalla; pide 21)
+412x915 dia quieto BIEN {}
+412x915 noche mueve BIEN {}
+412x915 noche quieto BIEN {}
+390x844 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [157, -101], "zona": [256, 393, 295, 391], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.6, "media": 0.0, "fila_peor": 0.0}, "avance": [-101, 6.9], "piso_peor_px": 7.73, "giro_peor_rad": 0.025, "giros": 172, "salpica_x": [272, 272], "hundida_px": -2.3, "hundida_escena": -12.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.013, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    el carro pasa también a los 25 s (el ciclo de antes)
+    el carro mide 30.9% del ancho de la escena (pide de 31,5 % a 37 %)
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([-101, 343, 31, 410])
+    en la calle lisa, una rueda se despega o se hunde 7.7 px
+    la rueda de adelante se hunde solo -12.9 px de la escena (-2.3 px de pantalla; pide 21)
+390x844 dia quieto BIEN {}
+390x844 noche mueve BIEN {}
+390x844 noche quieto BIEN {}
+375x667 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [151, -97], "zona": [246, 295, 284, 292], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.6, "media": 0.0, "fila_peor": 0.0}, "avance": [-97, 6.6], "piso_peor_px": 7.42, "giro_peor_rad": 0.025, "giros": 172, "salpica_x": [262, 262], "hundida_px": -2.2, "hundida_escena": -12.8, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.01, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    el carro pasa también a los 25 s (el ciclo de antes)
+    el carro mide 30.9% del ancho de la escena (pide de 31,5 % a 37 %)
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([-97, 246, 30, 311])
+    en la calle lisa, una rueda se despega o se hunde 7.4 px
+    la rueda de adelante se hunde solo -12.8 px de la escena (-2.2 px de pantalla; pide 21)
+375x667 dia quieto BIEN {}
+375x667 noche mueve BIEN {}
+375x667 noche quieto BIEN {}
+360x780 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [145, -93], "zona": [236, 303, 272, 300], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.6, "media": 0.0, "fila_peor": 0.0}, "avance": [-93, 6.4], "piso_peor_px": 7.15, "giro_peor_rad": 0.025, "giros": 172, "salpica_x": [251, 251], "hundida_px": -2.1, "hundida_escena": -12.9, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.006, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    el carro pasa también a los 25 s (el ciclo de antes)
+    el carro mide 30.9% del ancho de la escena (pide de 31,5 % a 37 %)
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([-93, 257, 29, 319])
+    en la calle lisa, una rueda se despega o se hunde 7.2 px
+    la rueda de adelante se hunde solo -12.9 px de la escena (-2.1 px de pantalla; pide 21)
+360x780 dia quieto BIEN {}
+360x780 noche mueve BIEN {}
+360x780 noche quieto BIEN {}
+320x568 dia mueve FALLA {"labio_tipo": "recorte", "giro_carro": 3.896, "ciclo": [128, -83], "zona": [210, 272, 242, 270], "largo_escena": 0.309, "labio_quieto": {"media": 0.0, "fila_peor": 0.0}, "labio_pasando": {"t": 1.6, "media": 0.0, "fila_peor": 0.0}, "avance": [-83, 5.7], "piso_peor_px": 6.34, "giro_peor_rad": 0.025, "giros": 172, "salpica_x": [223, 223], "hundida_px": -1.9, "hundida_escena": -12.8, "t_hondo": 1.88, "salpica": 1, "hundida_tope": 21.0, "labio": null, "cuerpo": {"error_ty_pc": 0.04, "error_giro": 0.0, "tope_ty_pc": 1.127, "tope_giro": 0.911}}
+    el carro pasa también a los 25 s (el ciclo de antes)
+    el carro mide 30.9% del ancho de la escena (pide de 31,5 % a 37 %)
+    al terminar, el carro sigue en la pantalla o no salió del lado de enfrente ([-83, 231, 26, 286])
+    en la calle lisa, una rueda se despega o se hunde 6.3 px
+    la rueda de adelante se hunde solo -12.8 px de la escena (-1.9 px de pantalla; pide 21)
+320x568 dia quieto BIEN {}
+320x568 noche mueve BIEN {}
+320x568 noche quieto BIEN {}
+fallas: 7
