@@ -265,19 +265,29 @@ async def leer_tuplan(pg, lang):
 async def leer_ysi(pg, monto):
     await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(450)
     await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(300)
-    return await pg.evaluate("()=>({txt:document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim(), how:(document.querySelector('#wRes .hint')||{innerText:''}).innerText.replace(/\\s+/g,' ').trim()})")
+    return await pg.evaluate("()=>({txt:document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim(), how:(document.querySelector('#wRes .hint:not(.wi-same)')||{innerText:''}).innerText.replace(/\\s+/g,' ').trim(), caj:[...document.querySelectorAll('#wRes .cajita')].map(c=>[(c.querySelector('.eyebrow')||{textContent:''}).textContent.trim(),(c.querySelector('.num')||{textContent:''}).textContent.trim()])})")   # v7.65 · 6n.11 (T5): los números van en cajitas; la instrucción es la .hint que no es «no cambia»
 async def anotar(pg, id, monto):
     await pg.click('#nav [data-tab=today]'); await pg.wait_for_timeout(450)
     await pg.click('#extraCard [data-action=extra]'); await pg.wait_for_timeout(450)
     await pg.select_option('#xDebt', id); await pg.fill('#xAmt', str(int(monto))); await pg.wait_for_timeout(150)
     await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(900)
 
-def analizar(txt, how, nombres):
-    """del texto de ¿Y si…?: meses antes / no cambia / intereses / todas pagadas; las partes de «así, una vez por deuda» (id, monto) en orden; y el primero que nombra el texto"""
-    m = re.search(r'(?:Terminás|You finish) (\d+) (?:mes|meses|month|months) (?:antes|sooner)', txt)
+def de_cajitas(caj, txt, todas):
+    """v7.65 · 6n.11 (T5): «Terminás antes» → los meses; «Menos intereses» → lo que baja, «Más intereses» → lo que sube (se lee con signo menos, como 8e.8);
+    sin cajita de intereses (da ₡0) y con algo que decir de los meses, el ahorro es 0 (antes la frase decía «₡0 menos»)"""
+    d = {e: n for e, n in (caj or [])}
+    m = next((d[k] for k in ('Terminás antes', 'You finish sooner') if k in d), None)
+    antes = int(re.match(r'\d+', m).group()) if m else None
     igual = ('El mes en que terminás todo no cambia' in txt) or ('The month you finish everything stays the same' in txt)
-    i = re.search(r'(?:[Pp]agás|pay) ₡(-?[\d.,]+) (?:menos de intereses|less in interest)', txt)  # con signo: 8e.2 no deja un ahorro negativo
-    todas = ('quedan pagadas todas tus deudas' in txt) or ('all your debts are paid off' in txt)
+    i = next((num(d[k]) for k in ('Menos intereses', 'Less interest') if k in d), None)
+    if i is None: i = next((-num(d[k]) for k in ('Más intereses', 'More interest') if k in d), None)
+    if i is None and not todas and (antes is not None or igual): i = 0
+    return antes, igual, i
+
+def analizar(txt, how, nombres, caj=()):
+    """del texto de ¿Y si…?: meses antes / no cambia / intereses / todas pagadas; las partes de «así, una vez por deuda» (id, monto) en orden; y el primero que nombra el texto"""
+    todas = ('Quedan pagadas todas tus deudas' in txt) or ('All your debts get paid off' in txt)   # v7.65 · 6n.11: wi_all / wi_c_all_fund
+    antes, igual, interes = de_cajitas(caj, txt, todas)
     partes = []
     for id, nm in nombres.items():
         mm = re.search(r'₡([\d.,]+) (?:a|to) ' + re.escape(nm) + r'(?![\wáéíóúñ])', how)
@@ -285,7 +295,7 @@ def analizar(txt, how, nombres):
     partes.sort()
     pos = [(txt.find(nm), id) for id, nm in nombres.items() if txt.find(nm) >= 0]
     primero = min(pos)[1] if pos else None
-    return dict(antes=int(m.group(1)) if m else None, igual=igual, interes=num(i.group(1)) if i else None, todas=todas, partes=[(a, b) for _, a, b in partes], primero=primero,
+    return dict(antes=antes, igual=igual, interes=interes, todas=todas, partes=[(a, b) for _, a, b in partes], primero=primero,
                 sin_plan=('el plan no termina' in txt) or ('never finishes' in txt) or ('Primero hay que cubrir' in txt) or ('First your payments' in txt))
 
 async def caso_par(b, c, lang):
@@ -293,7 +303,7 @@ async def caso_par(b, c, lang):
     est = c['est']; nombres = {d['id']: d['name'] for d in est['hoy']}
     pg = await pagina(b, est, lang)
     antes = await pg.evaluate(PLAN); tp0 = await leer_tuplan(pg, lang)
-    r = await leer_ysi(pg, c['monto']); a = analizar(r['txt'], r['how'], nombres); errs1 = list(pg.errs); await pg.context.close()
+    r = await leer_ysi(pg, c['monto']); a = analizar(r['txt'], r['how'], nombres, r['caj']); errs1 = list(pg.errs); await pg.context.close()
     out = dict(caso=c['id'], lang=lang, monto=c['monto'], flip=c.get('flip'), texto=r['txt'], tuplan_va_a=tp0['va_a'], tuplan_n=tp0['n'], dice_antes=a['antes'], dice_igual=a['igual'], dice_interes=a['interes'], primero=a['primero'], partes=a['partes'])
     fallas = []; notas = []  # notas: lo que se ve pero el spec no fija; no hacen fallar
     def ok(cond, msg):

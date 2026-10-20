@@ -311,8 +311,9 @@ async def p06(nueva, mo):
     D = await dic(pg)
     for k, ces, cen in D3:
         # mn_order_eb ya no se usa en la app (Tu plata muestra «Tu mes»): si el que construye lo quita del diccionario, no hay nada que mirar
-        R[f'ok_dic_{k}_es'] = k not in D['es'] if k == 'mn_order_eb' and k not in D['es'] else cumple(D['es'][k], ces)
-        R[f'ok_dic_{k}_en'] = k not in D['en'] if k == 'mn_order_eb' and k not in D['en'] else cumple(D['en'][k], cen)
+        # v7.65 · 6n.11 f: wi_job_r salió (¿Y si…? «Sin ingreso» va en cajitas con wi_job_t); igual que mn_order_eb, si ya no está no hay nada que mirar
+        R[f'ok_dic_{k}_es'] = k not in D['es'] if k in ('mn_order_eb', 'wi_job_r') and k not in D['es'] else cumple(D['es'][k], ces)
+        R[f'ok_dic_{k}_en'] = k not in D['en'] if k in ('mn_order_eb', 'wi_job_r') and k not in D['en'] else cumple(D['en'][k], cen)
     R['ok_dic_ya_no_dice_te_pagan_en_lo_que_se_ve'] = not any(x in D['es'].get(k, '') for k in ('eb_until', 'ct_today3_t', 'ct_today3_b', 'mn_order_eb', 'sav_lead', 'sav_goal_nomo',
                                                               'focus_done_b', 'rem_pay_title', 'rem_hint', 'tip37', 'wi_raise', 'wi_job', 'wi_job_r', 'wi_job_zero', 'ct_debts2one_b') for x in D3_FUERA)
     # crítica: ninguna otra clave del diccionario conserva las palabras viejas (el spec dice «las ~15 frases de la lista», pero una frase olvidada también es un error).

@@ -137,7 +137,7 @@ async def leer_ysi(pg, k, monto):
     await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(450)
     if k != 'extra': await pg.click(f'#sheet [data-action=whatif][data-k={k}]'); await pg.wait_for_timeout(250)
     if monto is not None: await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
-    return await pg.evaluate("()=>({txt:document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim(), how:(document.querySelector('#wRes .hint')||{innerText:''}).innerText.replace(/\\s+/g,' ').trim()})")
+    return await pg.evaluate("()=>({txt:document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim(), how:(document.querySelector('#wRes .hint:not(.wi-same)')||{innerText:''}).innerText.replace(/\\s+/g,' ').trim(), caj:[...document.querySelectorAll('#wRes .cajita')].map(c=>[(c.querySelector('.eyebrow')||{textContent:''}).textContent.trim(),(c.querySelector('.num')||{textContent:''}).textContent.trim()])})")   # v7.65 · 6n.11 (T5): los números van en cajitas; la instrucción es la .hint que no es «no cambia»
 
 async def anotar(pg, id, monto):
     await pg.click('#nav [data-tab=today]'); await pg.wait_for_timeout(450)
@@ -147,18 +147,28 @@ async def anotar(pg, id, monto):
 
 PLAN = "()=>{const P=plan();return {ok:P.ok,months:P.months,interest:Math.round(P.interest),payoff:P.payoff,end:P.ok?monthsLabel(P.months):null,bal:S.debts.map(d=>[d.id,Math.round(d.balance)])}}"
 
-def analizar(txt, how, lang, nombres):
+def de_cajitas(caj, txt, todas):
+    """v7.65 · 6n.11 (T5): «Terminás antes» → los meses; «Menos intereses» → lo que baja, «Más intereses» → lo que sube (se lee con signo menos, como 8e.8);
+    sin cajita de intereses (da ₡0) y con algo que decir de los meses, el ahorro es 0 (antes la frase decía «₡0 menos»)"""
+    d = {e: n for e, n in (caj or [])}
+    m = next((d[k] for k in ('Terminás antes', 'You finish sooner') if k in d), None)
+    antes = int(re.match(r'\d+', m).group()) if m else None
+    igual = ('El mes en que terminás todo no cambia' in txt) or ('The month you finish everything stays the same' in txt)
+    i = next((num(d[k]) for k in ('Menos intereses', 'Less interest') if k in d), None)
+    if i is None: i = next((-num(d[k]) for k in ('Más intereses', 'More interest') if k in d), None)
+    if i is None and not todas and (antes is not None or igual): i = 0
+    return antes, igual, i
+
+def analizar(txt, how, lang, nombres, caj=()):
     es = lang == 'es'
-    m = re.search(r'(?:Terminás|You finish) (\d+) (?:mes|meses|month|months) (?:antes|sooner)', txt)
-    igual = ('El mes en que terminás todo no cambia' in txt) if es else ('The month you finish everything stays the same' in txt)
-    i = re.search(r'(?:[Pp]agás|pay) ₡([\d.,]+) (?:menos de intereses|less in interest)', txt)
-    todas = ('quedan pagadas todas tus deudas' in txt) if es else ('all your debts are paid off' in txt)
+    todas = ('Quedan pagadas todas tus deudas' in txt) if es else ('All your debts get paid off' in txt)   # v7.65 · 6n.11: wi_all / wi_c_all_fund
+    antes, igual, interes = de_cajitas(caj, txt, todas)
     partes = []
     for id, nm in nombres.items():
         mm = re.search(r'₡([\d.,]+) (?:a|to) ' + re.escape(nm) + r'(?![\wáéíóúñ])', how)
         if mm: partes.append((mm.start(), id, num(mm.group(1))))
     partes.sort()
-    return dict(antes=int(m.group(1)) if m else None, igual=igual, interes=num(i.group(1)) if i else None, todas=todas, partes=[(a, b) for _, a, b in partes])
+    return dict(antes=antes, igual=igual, interes=interes, todas=todas, partes=[(a, b) for _, a, b in partes])
 
 async def caso_par(b, c, lang):
     """el par: ¿Y si…? en una página, anotar lo que dice en otra"""
@@ -166,7 +176,7 @@ async def caso_par(b, c, lang):
     pg = await pagina(b, estado(debts, lang, c['budget'], method))
     antes = await pg.evaluate(PLAN)
     motor = await pg.evaluate("(v)=>{const R=simulate(S.debts,S.budget,S.method,{oneTime:v});return {ok:R.ok,months:R.months,interest:Math.round(R.interest),payoff:R.payoff}}", c['monto'])
-    r = await leer_ysi(pg, 'extra', c['monto']); a = analizar(r['txt'], r['how'], lang, nombres)
+    r = await leer_ysi(pg, 'extra', c['monto']); a = analizar(r['txt'], r['how'], lang, nombres, r['caj'])
     fin_dicho = await pg.evaluate("(n)=>n>0?monthsLabel(n):null", antes['months'] - (a['antes'] or 0))  # el mes en que termina si es verdad lo que dice la hoja
     errs1 = list(pg.errs); await pg.context.close()
     partes = a['partes'] or [(c['orden'][0], min(c['monto'], next(d['balance'] for d in debts if d['id'] == c['orden'][0])))]  # si la hoja no dice adónde: todo a la primera del orden

@@ -44,7 +44,7 @@ async def main():
         R['reset_back_to_welcome']=await pg.evaluate("document.body.classList.contains('onb-mode')&&!!document.querySelector('[data-action=onb-demo]')")
         await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(500)
         R['demo_loads_sample']=await pg.evaluate("S.debts.length===3&&!document.body.classList.contains('onb-mode')")
-        R['plural']=await pg.evaluate("[t('wi_extra_r',{name:'X',months:1,interest:'₡1',hours:1}),t('n_months',{n:1}),t('n_months',{n:11}),(S.lang='en',t('n_months',{n:1})),(S.lang='es','')]")
+        R['plural']=await pg.evaluate("[t('wi_months',{n:1}),t('n_months',{n:1}),t('n_months',{n:11}),(S.lang='en',t('n_months',{n:1})),(S.lang='es','')]")
         R['errors_es']=errs; await ctx.close()
         # underwater edge: payment below the monthly interest
         ctx,pg,errs=await newpage()

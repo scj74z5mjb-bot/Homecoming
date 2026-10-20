@@ -86,8 +86,8 @@ async def main():
     R['debt_rows_ordinal_en']=len(fo)==10 and any(f[1]=='cuotas' for f in fo) and all(f[2].endswith(f'due on the {dm(f[0])}{suf(dm(f[0]))}') for f in fo) and all(any(s.endswith(f'toca pagar el {dm(n)}') for s in fo_es) for n in (1,2,3,11,12,13,21,22,23,31))
     R['debt_cards_ordinal']=len(fc_en)==9 and all(c.endswith(f'due on the {dm(d)}{suf(dm(d))}') for d,c in fc_en) and len(fc_es)==9 and all(any(s.endswith(f'toca pagar el {dm(n)}') for s in fc_es) for n in (1,2,3,11,12,13,21,22,31))   # v7.64 · 6m.4 c: la tarjeta del carrusel dice «toca pagar el {día}» con el mismo ordinal
     # ronda 2 (N3 del adversario): ¿Y si…? → Gasto sorpresa en inglés con un mes: «1 more month», no «1 more months»; con 2, plural; en español sigue «1 mes más»
-    sp=await pg.evaluate("(()=>{const v=n=>({cover:'₡1',rest:'₡2',months:n});const en=[t('wi_surprise_part',v(1)),t('wi_surprise_part',v(2))];S.lang='es';const es=t('wi_surprise_part',v(1));S.lang='en';return [...en,es]})()")
-    R['surprise_one_more_month_en']='<strong>1 more month</strong>' in sp[0] and '1 more months' not in sp[0] and '<strong>2 more months</strong>' in sp[1] and '<strong>1 mes más</strong>' in sp[2] and '1 meses' not in sp[2]
+    sp=await pg.evaluate("(()=>{const en=[wiMo(1),wiMo(2)];S.lang='es';const es=wiMo(1);S.lang='en';return [...en,es]})()")   # v7.65 · 6n.11 (T5): wi_surprise_part salió; los meses van en la cajita «Terminás después» (month_one con 1)
+    R['surprise_one_more_month_en']=sp==['1 month','2 months','1 mes']
     R['errors_text']=errs; await ctx.close()
 
     # 3) arte de noche: el papel del calendario y del papelito queda blanco (como de día)
