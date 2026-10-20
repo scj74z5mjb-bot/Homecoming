@@ -7,7 +7,8 @@
 #  - recargar deja en la bienvenida y no repite la entrada; «Borrar todo» sí la repite;
 #  - «Empezar» (paso 1), «‹ Atrás» (vuelve la calle) y «Ver con datos de ejemplo» (pestañas) quitan o ponen onb-barrio donde va;
 #  - a 320 × 568 la calle hace scroll por dentro y «Empezar» queda a la vista; con «reducir movimiento» nada se anima;
-#  - la escena mide lo mismo si se vuelve a medir y al volver con «‹ Atrás», y el halo de «Empezar» no tapa «Ver con datos de ejemplo» (revisión iPhone, 20 oct).
+#  - la escena mide lo mismo si se vuelve a medir y al volver con «‹ Atrás», y el halo de «Empezar» no tapa «Ver con datos de ejemplo» (revisión iPhone, 20 oct);
+#  - acercar con dos dedos (Emulation.setPageScaleFactor 2 en Chromium; no comprobado en el iPhone) no cambia el alto ni el grupo de la escena.
 # Parte 2: las pruebas de Diseño (pruebas/v772/: medir, chk_carro, chk_cielo, chk_cola), corridas sobre app/index.html, y el arte de app/stk/barrio-*
 # igual byte por byte al de Diseño (pruebas/v772/arte-md5.txt, de docs/investigacion/2026-10-17/bienvenida-app/stk/ en 9e6e57a).
 # SOLO=app corre solo la parte 1; SOLO=diseno solo la 2. No mide: Safari de iOS ni el iPhone (no comprobado ahí), si el arte se ve bien.
@@ -71,7 +72,7 @@ def parte_app():
                     tx = pg.evaluate("(K)=>{const q=s=>{const e=document.querySelector('#view .bz-texto '+s);return e?e.textContent.trim():null};return {lang:S.lang,"
                                      "got:[q('.eyebrow'),q('h1'),q('.lead'),q('.onb-promise'),q('[data-action=onb-next]'),q('[data-action=onb-demo]'),q('.onb-priv')],want:K.map(k=>t(k).trim())}}", CLAVES)
                     R[f'textos_{lang}_{k}'] = tx['lang'] == lang and tx['got'] == tx['want']
-                R[f'idioma_no_rearma_{k}'] = pg.evaluate("document.querySelector('#view .bz-escena')===window.__esc&&onbStep===0")
+                R[f'idioma_no_rearma_{k}'] = pg.evaluate("!!window.__esc&&document.querySelector('#view .bz-escena')===window.__esc&&onbStep===0")
                 pg.click('#langPill'); pg.wait_for_timeout(300)
                 # tema: la misma escena, se funden las capas, sigue en la bienvenida
                 antes = pg.evaluate(ESTADO)['dia']
@@ -111,6 +112,17 @@ def parte_app():
         pg.click('#sheetBody [data-action=reset]'); pg.wait_for_timeout(250); pg.click('#confirmYes'); pg.wait_for_timeout(900); e = pg.evaluate(ESTADO)
         R['borrar_todo_repite_la_entrada'] = e['onb'] and e['paso'] == 0 and e['calle'] and (e['entra'] or e['fin']) and e['prende']
         R['errores_salir'] = errs
+        ctx.close()
+        # acercar con dos dedos no rearma la escena (como la densidad de la v7.63, P15): mismo alto y mismo grupo; al volver a 1, igual (revisión de la entrega, 20 oct)
+        ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=3, locale='es-CR'); pg = ctx.new_page()
+        pg.goto(APP); pg.wait_for_timeout(2600)
+        GR = "(()=>{const s=document.querySelector('#view .onb-barrio');if(!s)return null;return [Math.round(s.querySelector('.bz-escena').getBoundingClientRect().height),[...s.classList].filter(c=>/^bz-(cielo|techo|antepecho|arriba|kb|apretado)$/.test(c)).sort().join(' '),+(window.visualViewport?visualViewport.scale:1)]})()"
+        g0 = pg.evaluate(GR); cdp = ctx.new_cdp_session(pg)
+        cdp.send('Emulation.setPageScaleFactor', {'pageScaleFactor': 2}); pg.wait_for_timeout(700); g2 = pg.evaluate(GR)
+        cdp.send('Emulation.setPageScaleFactor', {'pageScaleFactor': 1}); pg.wait_for_timeout(700); g1 = pg.evaluate(GR)
+        R['control_pellizco_acerca'] = bool(g2) and g2[2] > 1.5
+        R['pellizco_no_rearma'] = bool(g0) and g2 is not None and g1 is not None and g0[:2] == g2[:2] == g1[:2]
+        if not R['pellizco_no_rearma']: R['info_pellizco'] = [g0, g2, g1]
         ctx.close()
         # reducir movimiento: todo quieto desde el principio
         ctx = b.new_context(viewport={'width': 375, 'height': 667}, reduced_motion='reduce', color_scheme='dark'); pg = ctx.new_page()
