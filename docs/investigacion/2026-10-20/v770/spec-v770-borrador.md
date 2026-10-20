@@ -641,3 +641,24 @@ Arreglos de la revisión de la matemática de la versión 5 (commit 370930f; inf
 3. **C6 y `m29.py`:** S4 (₡50,000 / ₡500,000 antes, ₡20,000 / ₡500,000 después) y S5 (₡70,000 / ₡480,000 antes, ₡60,000 / ₡480,000 después), y la mutación M53 (la parte del plan también sin deudas con saldo), que falla en S4 y, sin S4, en S5. `m29.py` saca la parte del plan de una deuda con saldo como la revisión (la fila del mismo mes sin pagos) y comprueba el invariante con su condición. Siete casos.
 4. **T10 A, «Ojo»:** lo que les pagaste **desde el día de pago**, no en el mes. Y sin deudas por pagar, «cada deuda pesa con lo que le pagaste, en la quincena en que vence», en vez de «es lo mismo».
 5. **`ej.py`:** la etiqueta vieja «con filas (M50)» dice que esa era la M50 de la versión 4 y que desde la versión 5 es la cuenta buena; suma los números de S4 y S5.
+
+
+## Respuestas de Wilmer a la tanda (20 oct, 16:28:14Z = 10:28 a. m. CR)
+
+Página: https://claude.ai/artifact/37DNpi1Ag952Uq7qq8w5xv (8 preguntas y la tarjeta T1–T23). Wilmer, en el hilo de App, con sus palabras:
+
+> P1 A · P2 A · P3: 1 A, 2 B · P4 A · P5 A · P6 A · P7 A · P8 A · T: A
+> Nota: por ahora aprobado pero necesito que recordés que hay que diseñar todo lo que se haga con el diseño de cajitas y veo cosas que no tienen cajitas y mucho texto. Cuidado al detalle, no quiero sloppyness. Revisa y me avisas
+
+Todas las recomendadas. Lo que entra:
+- P1 A: los 28 textos de la lista (26, más «Ya cuenta.» de P4 A y «Mantené apretado el cuadro y tocá «Pegar».» de P5 A).
+- P2 A: «Anotar a mano ›» al final de Tu plata, justo arriba de «Presupuesto PRO · Activo».
+- P3: renglón 1 A («Esta quincena no alcanza por {monto}.»), renglón 2 B («Pasá…» se queda cuando la otra quincena alcanza, con lo que de verdad queda en la primera).
+- P4 A: con un grupo marcado, la hoja dice solo «Ya cuenta.».
+- P5 A: hoja con un cuadro para pegar con el dedo cuando el teléfono no deja leer lo copiado.
+- P6 A (C1 de la revisión de la v7.65): en «Ya pagué», con una compra a cuotas y un pago mayor que el saldo, las dos cajitas dicen «—» y se quita «Sin intereses: todo lo que pagás baja la deuda.»; queda el aviso rojo.
+- P7 A: «Tus deudas» en «Tu mes» con el estado en la línea chica, como está en la v7.65.1.
+- P8 A (B1 de la revisión de la v7.65.1): el sticker, la tira y «Siguiente paso» usan el mismo margen de medio céntimo.
+- T: A en los 23 renglones.
+
+**La nota es una condición de diseño, no solo un comentario:** todo lo del PRO se diseña con cajitas, con poco texto y cuidado al detalle. Antes de construir, cada pantalla y hoja del PRO pasa por una revisión «cajitas y texto» (informe en /mnt/project-files/app/v770/cajitas-pro-revision-2026-10-20.md). Lo que esa revisión cambie de lo aprobado hoy (textos o formas) vuelve a Wilmer con foto antes de construir. «Por ahora aprobado» se lee así: las reglas y las cuentas quedan aprobadas; la forma de cada pantalla todavía no.
