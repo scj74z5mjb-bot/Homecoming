@@ -39,6 +39,12 @@ assert len(m) == 1 and js[m[0]].count(viejo) == 1
 js[m[0]] = js[m[0]].replace(viejo, 'arriba=bzArriba(s)', 1)
 f = [k for k, l in enumerate(js) if l.startswith('function bzMide(){')]
 assert len(f) == 1
+# arreglo propio de la app (revisión de la entrega, 20 oct): acercar con dos dedos achica visualViewport.height y la escena se rearmaba (340 px con cielo → 180 px apretada).
+# Como la densidad de la v7.63 (P15): con visualViewport.scale distinto de 1 se usa el último alto medido sin zoom.
+viejo2 = 'H=vv?vv.height:innerHeight'
+assert js[m[0]].count(viejo2) == 1
+js[m[0]] = js[m[0]].replace(viejo2, 'H=bzAlto(vv)', 1)
+js.insert(f[0], "let bzH=0;function bzAlto(vv){const z=vv&&Math.abs(vv.scale-1)>.01,h=vv?vv.height:innerHeight;if(!z)bzH=h;return z&&bzH?bzH:h;} /* v7.72 · con zoom de dos dedos, el alto de antes del zoom (como densidad(), v7.63 P15) */")
 js.insert(f[0], "function bzArriba(s){let y=s.getBoundingClientRect().top+(window.scrollY||0);for(let e=s;e&&e!==document.body;e=e.parentElement){const tr=getComputedStyle(e).transform;if(tr&&tr!=='none')y-=new DOMMatrixReadOnly(tr).m42;}return y;} /* v7.72 · dónde empieza la escena sin contar la entrada (softIn, translateY) */")
 jcab = ('/* v7.72 · BIENVENIDA VIVA (inicio) · las funciones de la calle, de la Q con cielo (da45823b). bzEscena: las capas (arte de Weave en app/stk/barrio-*, colocado en % de la escena: piezas-app.json de Diseño).\n'
         '   Spec 6n. Lo de abajo es la Q tal cual: */')
