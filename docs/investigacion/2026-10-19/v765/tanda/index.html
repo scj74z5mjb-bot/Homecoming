@@ -38,6 +38,7 @@ p{margin:0;max-width:65ch}
 dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh}
 dialog img{max-width:96vw;max-height:none;display:block}
 dialog::backdrop{background:rgba(10,12,18,.85)}
+@media (max-width:460px){.answer{flex-wrap:nowrap;justify-content:space-between}.answer>span{display:none}.answer code{font-size:15px;min-width:0}.answer .nw{white-space:nowrap}.copy{flex:none}}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
 </style>
 
@@ -45,10 +46,11 @@ dialog::backdrop{background:rgba(10,12,18,.85)}
   <header class="intro">
     <h1>v7.65 · Textos: 5 preguntas</h1>
     <p>Wil, son las últimas preguntas antes de construir la v7.65. Cada opción tiene su foto. La recomendada va marcada con su porqué. Abajo se arma tu respuesta: tocá las letras, copiala y pegala en el hilo de App.</p>
+    <p>Más abajo van <a href="#v766">4 preguntas de la v7.66</a>. Todo va en una sola respuesta.</p>
     <p class="small">Las fotos están armadas a mano sobre la v7.64, porque la v7.65 todavía no existe. Son de Chromium con la letra Inter, de día y en español. No están comprobadas en iPhone. Tocá una foto para verla grande.</p>
   </header>
 
-  <section class="q" id="p1" data-q="1">
+  <section class="q" id="p1" data-q="1" data-v="65">
     <div class="num">Pregunta 1 · Hoja «Ya pagué»</div>
     <h2>¿Dónde va «Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa»?</h2>
     <p>La hoja nueva tiene el monto, dos cajitas («Bajó la deuda» y «Horas a casa») y «Cambiar intereses o fecha», que se abre. En una deuda con tasa, adentro siempre va otra línea, por ejemplo «Calculado con tu tasa (36%). Si tu estado de cuenta dice otro número, cambialo.» En un préstamo dice «comprobante»; las fotos son de un préstamo al 11.5%.</p>
@@ -62,7 +64,7 @@ dialog::backdrop{background:rgba(10,12,18,.85)}
     <div class="pick" role="group" aria-label="Respuesta a la pregunta 1"></div>
   </section>
 
-  <section class="q" id="p2" data-q="2">
+  <section class="q" id="p2" data-q="2" data-v="65">
     <div class="num">Pregunta 2 · ¿Y si…? con cajitas</div>
     <h2>¿Cómo dice los intereses y los meses?</h2>
     <p>A veces una plata extra te hace terminar antes pero pagar más intereses. Hoy la frase lo dice («…pero pagás ₡N más de intereses»). La maqueta solo tiene «Menos intereses». Y con «Me entra más», si no terminás antes, diría «0 meses».</p>
@@ -76,7 +78,7 @@ dialog::backdrop{background:rgba(10,12,18,.85)}
     <div class="pick" role="group" aria-label="Respuesta a la pregunta 2"></div>
   </section>
 
-  <section class="q" id="p3" data-q="3">
+  <section class="q" id="p3" data-q="3" data-v="65">
     <div class="num">Pregunta 3 · Seis textos nuevos</div>
     <h2>¿Aprobás estos seis textos?</h2>
     <p>1. «Pagos de este mes», bajo el botón de recordatorios: «Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez.»<br>
@@ -96,7 +98,7 @@ dialog::backdrop{background:rgba(10,12,18,.85)}
     <div class="pick" role="group" aria-label="Respuesta a la pregunta 3"></div>
   </section>
 
-  <section class="q" id="p4" data-q="4">
+  <section class="q" id="p4" data-q="4" data-v="65">
     <div class="num">Pregunta 4 · Armá tu plan, paso 2</div>
     <h2>¿Cómo muestra lo que ya pagás al mes?</h2>
     <p>Hoy dice «Tus pagos suman <b>₡35,000</b> al mes. Eso ya está contado.» y después pregunta «¿Cuánto más podés pagar cada mes, además de esos ₡35,000?». El monto sale dos veces. Esa pregunta larga la aprobaste así el 28 sep: A y C se apartan de eso.</p>
@@ -112,7 +114,7 @@ dialog::backdrop{background:rgba(10,12,18,.85)}
     <div class="pick" role="group" aria-label="Respuesta a la pregunta 4"></div>
   </section>
 
-  <section class="q" id="p5" data-q="5">
+  <section class="q" id="p5" data-q="5" data-v="65">
     <div class="num">Pregunta 5 · «El máximo legal»</div>
     <h2>¿Qué hacemos con «el máximo legal» cuando cambie el tope en enero?</h2>
     <p>Si alguien no sabe su tasa, la app usa el tope del BCCR de ese día (hoy 36.48%) y dice «el máximo legal» en tres lugares: Hoy, la hoja de la deuda y la tabla de «Debés en total». En enero el tope cambia y la tasa guardada no: desde ahí la frase podría decir «el máximo legal» con un número que ya no lo es. Además un consejo dice «de julio a diciembre de 2026». Vos dijiste: «pensemos en como se lo explicamos a la gente».</p>
@@ -138,26 +140,110 @@ dialog::backdrop{background:rgba(10,12,18,.85)}
     <p><b>«Pagadas 3 de 3» sin ✓</b> puede salir en dos casos raros, como en la maqueta. Se queda así.</p>
     <div class="opts"><div class="fotos"><img src="fotos/n-x29-pagadas-3-de-3-440.png" alt="Pagadas 3 de 3 sin visto" loading="lazy"></div></div>
   </section>
+
+  <header class="intro" id="v766">
+    <h1>v7.66 · Tu mes: 4 preguntas</h1>
+    <p>Son las de la versión siguiente, «Tu mes»: «Por día», la hoja de lo que te llega, «¿Ya pagaste?» y las horas. Contestalas en la misma respuesta de abajo.</p>
+    <p class="small">Estas fotos también están armadas a mano sobre la v7.64. Cada una lleva arriba una banda azul con la pregunta y la letra. No están comprobadas en iPhone.</p>
+  </header>
+
+  <section class="q" data-q="1" data-v="66">
+    <div class="num">v7.66 · Pregunta 1 · «Por día»</div>
+    <h2>¿«Por día» lo ve todo el mundo, también quien gana por día?</h2>
+    <p>«Por día» dice cuánto te toca cada día si repartís parejo lo que te queda: ₡41,292 entre los 30 días de un pago al siguiente son unos ₡1,300. El 10 oct preguntaste si eso era para quien gana al día, y quedó sin respuesta.</p>
+    <div class="opts">
+      <div class="opt rec" data-l="A"><span class="tag">A</span><p>Sí, todos, cada uno con los días de su día de pago. Ojo: el barbero gana por día (lo dijiste el 6 oct). Con A, él también ve «Por día», contado como si le pagaran el día de pago anotado. La app no sabe quién gana por día: eso era lo que salió de la beta. Por eso no hay una opción de esconderla solo a esas personas.</p>
+        <div class="fotos"><img src="fotos766/p1-a-440-por-dia.png" alt="A, a 440" loading="lazy"><img src="fotos766/p1-a-320-por-dia.png" alt="A, a 320" loading="lazy"></div></div>
+      <div class="opt" data-l="B"><span class="tag">B</span><p>«Por día» no entra para nadie hasta tener las respuestas del barbero sobre el local y la Caja. Mientras, la cajita de los días queda sola. Ojo: le quita «Por día» a todos, y va contra lo que ya aprobaste el 10 y el 17 oct.</p>
+        <div class="fotos"><img src="fotos766/p1-b-440-sin-por-dia.png" alt="B, a 440" loading="lazy"><img src="fotos766/p1-b-320-sin-por-dia.png" alt="B, a 320" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué A:</b> no pide nada nuevo. Lo de quien gana por día salió de la beta. Fuera del barbero, no sé de nadie en la beta que gane así.</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 1 de la v7.66"></div>
+  </section>
+
+  <section class="q" data-q="2" data-v="66">
+    <div class="num">v7.66 · Pregunta 2 · «Lo que te llega al mes»</div>
+    <h2>¿Cuántas cajitas lleva la hoja de lo que te llega?</h2>
+    <p>La hoja nueva iba a tener cuatro: cada mes, día de pago, aguinaldo y salario escolar. El salario escolar salió de la beta. Las fotos están abiertas sobre Tu plata, con un salario de ₡650,000.</p>
+    <div class="opts">
+      <div class="opt rec" data-l="A"><span class="tag">A</span><p>Tres. El aguinaldo va ancho abajo.</p>
+        <div class="fotos"><img src="fotos766/p2-a-440-hoja-ingreso.png" alt="A, a 440" loading="lazy"><img src="fotos766/p2-a-320-hoja-ingreso.png" alt="A, a 320" loading="lazy"></div></div>
+      <div class="opt" data-l="B"><span class="tag">B</span><p>Cuatro. La cuarta es «Horas a la semana» y abre ese dato para cambiarlo.</p>
+        <div class="fotos"><img src="fotos766/p2-b-440-hoja-ingreso.png" alt="B, a 440" loading="lazy"><img src="fotos766/p2-b-320-hoja-ingreso.png" alt="B, a 320" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué A:</b> menos cosas en la hoja. Con B, las horas se cambiarían en dos lugares: aquí y en Ajustes. Lo bueno de B: las horas quedan a mano, junto al salario.</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 2 de la v7.66"></div>
+  </section>
+
+  <section class="q" data-q="3a" data-v="66">
+    <div class="num">v7.66 · Pregunta 3a · «¿Ya pagaste?»</div>
+    <h2>¿De qué mes son los pagos por los que pregunta «¿Ya pagaste?»: del que termina o del que empieza?</h2>
+    <p>Ejemplo: te pagan el 30 de octubre y tu tarjeta vence el 15. El texto de la tarjeta «¿Ya pagaste?» no está aprobado: en las fotos solo sirve para ver el caso.</p>
+    <div class="opts">
+      <div class="opt" data-l="A"><span class="tag">A</span><p>El mes que termina: pregunta por el pago del 15 de octubre, el que pagaste con la plata del 30 de setiembre. Cabe en la v7.66, sin cuenta nueva. Solo acierta si te pagan antes de que venzan tus pagos. Si ya anotaste el de octubre, ese día no pregunta nada (por eso en la foto A el pago de octubre está sin anotar, y en la B ya está anotado).</p>
+        <div class="fotos"><img src="fotos766/p3a-a-440-ya-pagaste.png" alt="A, a 440" loading="lazy"><img src="fotos766/p3a-a-320-ya-pagaste.png" alt="A, a 320" loading="lazy"></div></div>
+      <div class="opt rec" data-l="B"><span class="tag">B</span><p>El mes que empieza: pregunta por el pago del 15 de noviembre, el que pagás con la plata del 30 de octubre. El monto de la foto es la cuota sola: con la cuenta nueva puede cambiar.</p>
+        <div class="fotos"><img src="fotos766/p3a-b-440-ya-pagaste.png" alt="B, a 440" loading="lazy"><img src="fotos766/p3a-b-320-ya-pagaste.png" alt="B, a 320" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué B:</b> es la que sirve. <b>Lo que cuesta:</b> cambia lo que decidiste el 14 oct. «¿Ya pagaste?» sale de la v7.66 y va en una versión propia, y eso suma más o menos un día de trabajo. Hay que calcular de nuevo cosas que hoy la app no calcula (el plan de noviembre antes del 1), con su revisión de la matemática. Lo demás de la v7.66 («Por día», la hoja y las horas) no espera.</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 3a de la v7.66"></div>
+  </section>
+
+  <section class="q" data-q="3b" data-v="66">
+    <div class="num">v7.66 · Pregunta 3b · El día de pago en la bienvenida</div>
+    <h2>¿La bienvenida pregunta el día de pago?</h2>
+    <p>Hoy la bienvenida guarda el 30 para todos. Esto agrega un campo «Día de pago» al lado del monto, en la misma pantalla (no es un paso nuevo). Es texto nuevo, en español y en inglés. Con A se aparta de lo que dice el spec, que lo dejaba para después de la primera tanda de personas de la beta: por eso te lo pregunto.</p>
+    <div class="opts">
+      <div class="opt rec" data-l="A"><span class="tag">A</span><p>Sí, junto con «¿Ya pagaste?»: si la 3a es B, en su versión propia; si la 3a es A, en la v7.66. La segunda y la cuarta foto muestran el error del monto, porque el del día todavía no está escrito.</p>
+        <div class="fotos"><img src="fotos766/p3b-a-440-bienvenida-vacio.png" alt="A, vacío, a 440" loading="lazy"><img src="fotos766/p3b-a-440-bienvenida-con-error.png" alt="A, con un error, a 440" loading="lazy"><img src="fotos766/p3b-a-320-bienvenida-vacio.png" alt="A, vacío, a 320" loading="lazy"><img src="fotos766/p3b-a-320-bienvenida-con-error.png" alt="A, con un error, a 320" loading="lazy"></div></div>
+      <div class="opt" data-l="B"><span class="tag">B</span><p>No. Queda el 30 para todos hasta después de la primera tanda de personas de la beta. Quien cobra otro día lo cambia en Ajustes.</p>
+        <div class="fotos"><img src="fotos766/p3b-b-440-bienvenida.png" alt="B, a 440" loading="lazy"><img src="fotos766/p3b-b-320-bienvenida.png" alt="B, a 320" loading="lazy"></div></div>
+    </div>
+    <p class="why"><b>Por qué A:</b> sin el día real, «¿Ya pagaste?» llega el día que no es, y «Hasta tu día de pago» también está mal para quien no cobra el 30. El 13 oct elegiste A en la tarjeta del día de «¿Ya pagaste?», y esa tarjeta ya decía este costo.</p>
+    <div class="pick" role="group" aria-label="Respuesta a la pregunta 3b de la v7.66"></div>
+  </section>
+
+  <section class="q notes">
+    <div class="num">v7.66 · Para que sepás · sin pregunta</div>
+    <h2>Lo que va con la recomendada si no decís nada</h2>
+    <p>Son detalles de la cuenta. Si querés cambiar alguno, decilo en la misma respuesta.</p>
+    <p>1. Dentro de la hoja de «Por día», la división va hacia abajo: ₡1,376.40 dice ₡1,376.<br>
+    2. Si no anotaste lo básico, o te queda ₡0 o menos, o menos de ₡100 por día, la cajita «Por día» no sale y la de los días queda sola y ancha. Foto abajo.<br>
+    3. El aguinaldo no se suma a lo que te llega al mes, tampoco en diciembre. Tiene su propia sugerencia.<br>
+    4. La cajita del día de pago dice el día que escribiste: si pusiste 31, en noviembre dice 31, no 30.<br>
+    5. Las filas de la sugerencia del aguinaldo suman exacto el aguinaldo: «Para vos» puede quedar ₡1 distinto de hoy para que la suma cuadre. El reparto en sí queda como hoy, porque sigue abierto.<br>
+    6. La cajita del aguinaldo muestra solo el de este año. El del año pasado no se usa para la sugerencia.<br>
+    7. Sin deudas con saldo, o con todo pagado, no pregunta «¿Ya pagaste?».<br>
+    8. Si ya contestaste «¿Ya pagaste?», no te lo vuelve a preguntar hasta tu próximo día de pago. Esto vale por teléfono: con dos teléfonos te pregunta en los dos. «Borrar todo» lo olvida.<br>
+    9. Sale de la pregunta de las horas la nota que era para quien gana por día.<br>
+    10. Sin salario, las horas dicen «—» y no «0 h».<br>
+    11. Si tenías guardadas unas horas raras (por ejemplo 1000 al mes), se muestran tal cual. Solo se revisa lo que escribás.<br>
+    12. Con montos de más de nueve mil billones de colones, «Por día» puede dar un poco más de lo que alcanza. Se deja así: nadie tiene esos montos.</p>
+    <p><b>Falta una pregunta:</b> qué hace el botón «Sí» de «¿Ya pagaste?». Te la traigo después, con sus fotos: en la v7.66 si elegís 3a A, o con la versión propia de «¿Ya pagaste?» si elegís 3a B. Con ella van dos detalles más: la fecha del pago anotado y el «Deshacer».</p>
+    <p><b>Queda como hoy:</b> si cambiás tus horas en Ajustes, se recalculan las horas de todos tus pagos viejos, como ya pasa con el salario. Si alguien baja sus horas, el tarrito puede bajar. Sigue abierta tu decisión de «horas con el salario de cada pago».</p>
+    <div class="opts"><div class="fotos"><img src="fotos766/aviso-poco-que-repartir-440.png" alt="Sin «Por día» con poco que repartir, a 440" loading="lazy"></div><div class="fotos"><img src="fotos766/aviso-poco-que-repartir-320.png" alt="Sin «Por día» con poco que repartir, a 320" loading="lazy"></div></div>
+  </section>
 </div>
 
-<div class="answer" aria-live="polite"><span>Tu respuesta:</span><code id="ans">1A 2A 3A 4A 5A</code><button class="copy" id="copy" type="button">Copiar</button></div>
+<div class="answer" aria-live="polite"><span>Tu respuesta:</span><code id="ans">1A 2A 3A 4A 5A · <span class="nw">v7.66: 1A 2A 3aB 3bA</span></code><button class="copy" id="copy" type="button">Copiar</button></div>
 <dialog id="big"><img id="bigimg" alt=""></dialog>
 
 <script>
 (function(){
-  var sel={};
+  var sel={}, order=[];
   document.querySelectorAll('.q[data-q]').forEach(function(q){
-    var n=q.dataset.q, box=q.querySelector('.pick');
-    var rec=q.querySelector('.opt.rec'); sel[n]=rec?rec.dataset.l:'A';
+    var n=q.dataset.q, v=q.dataset.v, k=v+'-'+n, box=q.querySelector('.pick');
+    var rec=q.querySelector('.opt.rec'); sel[k]=rec?rec.dataset.l:'A'; order.push(k);
     q.querySelectorAll('.opt').forEach(function(o){
-      var b=document.createElement('button'); b.type='button'; b.id='p'+n+o.dataset.l; b.textContent=n+o.dataset.l;
-      b.setAttribute('aria-pressed', o.dataset.l===sel[n]?'true':'false');
-      b.addEventListener('click',function(){sel[n]=o.dataset.l;q.dataset.touched='1'; box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false')}); upd();});
+      var b=document.createElement('button'); b.type='button'; b.id='v'+v+'p'+n+o.dataset.l; b.textContent=n+o.dataset.l;
+      b.setAttribute('aria-pressed', o.dataset.l===sel[k]?'true':'false');
+      b.addEventListener('click',function(){sel[k]=o.dataset.l;q.dataset.touched='1'; box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false')}); upd();});
       box.appendChild(b);
     });
   });
   var ans=document.getElementById('ans');
-  function upd(){ans.textContent=Object.keys(sel).sort().map(function(k){return k+sel[k]}).join(' ');}
+  function part(v){return order.filter(function(k){return k.indexOf(v+'-')===0}).map(function(k){return k.slice(3)+sel[k]}).join(' ');}
+  function upd(){ans.innerHTML='';ans.appendChild(document.createTextNode(part('65')+' · '));var s=document.createElement('span');s.className='nw';s.textContent='v7.66: '+part('66');ans.appendChild(s);}
   upd();
   var c=document.getElementById('copy');
   c.addEventListener('click',function(){
