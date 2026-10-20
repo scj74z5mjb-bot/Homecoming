@@ -1,7 +1,7 @@
 """t65-p27i · spec 6n.5 i (W3 «a», 10 oct): la hoja «Agregué» (shFund('add')) lleva debajo del título «Cualquier monto cuenta.»
 (clave nueva sh_fund_add_sub; EN «Any amount counts.», para ver).
 
-Lo demás de 6n.5 («faltan {amount} · {month}» debajo del monto de «Siguiente paso») espera: es [Revisión R3]. La bajada de «Usé»
+Lo demás de 6n.5 («faltan {amount} · {month}» debajo del monto de «Siguiente paso») lo mide t65-p27 (entra en la v7.65.1). La bajada de «Usé»
 («Para eso está.», anexo A) la mide t65-p25.
 
 Qué mide, en español y en inglés: Tu plata › «Agregué» abre su hoja; el primer párrafo después del título dice el texto nuevo; la clave está en el
