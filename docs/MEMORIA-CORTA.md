@@ -1,6 +1,6 @@
 # Memoria corta · chat «Homecoming · Tablero» (rama `claude/tablero`; la carga el hook en cada sesión)
 
-**Antes de hacer nada:** leé entero, con Read, `docs/tablero/ENCARGO.md`, y después, si existen, `docs/tablero/chats.md`, `.scratch/rediseno-a-beta/map.md`, `docs/tablero/NOCHE.md` y el diario de la noche más nuevo (`ls docs/tablero/diario/ | tail -1`): lo que la noche no pudo hacer (archivar, avisos sin atender) lo hace el chat de día.
+**Antes de hacer nada:** leé entero, con Read, `docs/tablero/ENCARGO.md`, y después, si existen, `.scratch/rediseno-a-beta/map.md`, `docs/tablero/NOCHE.md` y el diario de la noche más nuevo (`ls docs/tablero/diario/ | tail -1`): lo que la noche no pudo hacer (archivar, avisos sin atender) lo hace el chat de día.
 
 ## Qué es esta rama
 - Es el tablero de todo lo que llevamos (libro de decisiones, fila TB). Nació el 12 oct, después de que dos chats hicieron la misma maqueta P.

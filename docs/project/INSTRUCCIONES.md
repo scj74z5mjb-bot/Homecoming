@@ -70,7 +70,7 @@ Cada rama tiene copias viejas de los archivos de las otras. Leé siempre del due
 - El kanban (https://claude.ai/artifact/66DCi7Eqmaq4UVhErgvzX7) es donde Wilmer contesta tarjetas; formato en `docs/tablero/kanban/FORMATO.md` (rama Tablero). No comprobado que un hilo tenga las herramientas del kanban: si no las tiene, decilo.
 
 ## Esta semana: conviven lo viejo y el project (13 al 20 oct)
-- Wilmer (13 oct): «Conviven una semana y después se jubilan». Siguen los avisos entre ramas (`docs/avisos.md`), `docs/tablero/chats.md` y la rutina de la noche. Si un hilo hace algo que toca a otra área, también deja un aviso en `docs/avisos.md` de su rama.
+- Wilmer (13 oct): «Conviven una semana y después se jubilan». Siguen los avisos entre ramas (`docs/avisos.md`) y la rutina de la noche. `docs/tablero/chats.md` se jubiló el 20 oct (quién lleva qué: `list_thread_sessions`). Si un hilo hace algo que toca a otra área, también deja un aviso en `docs/avisos.md` de su rama.
 - El latido de tokens se apaga editando el entorno que ya existe, `Homecoming` (no se crea uno nuevo; Wilmer, 13 oct, 2:09 a. m.): le pone `LATIDO_ROJO` y `LATIDO_AMARILLO` muy altos. Las variables llegan al hilo (comprobado el 13 oct); no comprobado que el hook las use. Los chats viejos también las reciben cuando su contenedor arranque de nuevo. Si igual un hook te pide «abrir un chat nuevo», no lo hagás: los hilos se compactan solos.
 - El 20 oct la directora le pregunta a Wilmer si se jubilan.
 
