@@ -47,3 +47,12 @@ q1,q2=quin(1000000,700000,400000,fund=200000);print('N2 520000',p3(q1,q2,520000)
 inc,a,ess,debt=1000000,300000,400000,50000
 for dA in (min(debt,300000),300000):
     print('M29 dA',dA,quin(inc,a,ess,dA=dA,debt=debt))
+# --- versión 4 del borrador (20 oct) ---
+# M29, control sin la Tarjeta: sin deudas con saldo, dA = 0 (R10, pro-reglas l. 191); debt = lo pagado = 300,000
+print('M29 control R10', quin(1000000,300000,400000,dA=0,debt=300000), 'con filas (M50)', quin(1000000,300000,400000,dA=300000,debt=300000))
+# M29, la cubierta: pago de la bienvenida de 60,000 el 3, debt 50,000
+for dA in (min(50000,60000),60000):
+    print('M29 cubierta dA',dA,quin(1000000,300000,400000,dA=dA,debt=50000))
+# C3: el borde del millar (7 × por día es múltiplo de 7)
+for pd in (999,1000):
+    print('borde millar', pd, 7*pd, (7*pd)//1000*1000)
