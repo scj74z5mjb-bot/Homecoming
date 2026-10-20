@@ -1,0 +1,7 @@
+/home/user/Homecoming/docs/investigacion/2026-10-17/bienvenidas/humo_maq.py:19: SyntaxWarning: invalid escape sequence '\/'
+  const cargan=(await Promise.all(fr.map(n=>{const i=new Image();i.src='img/'+String(n).replace(/^img\//,'').replace(/\.png$/,'')+'.png';return i.decode().then(()=>1,()=>0)}))).reduce((a,b)=>a+b,0);
+440 956 light BIEN {"n": 24, "vistos": 14, "fr": 14, "cargan": 14, "rotas": [], "carro": 1} []
+440 956 dark BIEN {"n": 24, "vistos": 14, "fr": 14, "cargan": 14, "rotas": [], "carro": 1} []
+320 568 light BIEN {"n": 24, "vistos": 14, "fr": 14, "cargan": 14, "rotas": [], "carro": 1} []
+320 568 dark BIEN {"n": 24, "vistos": 14, "fr": 14, "cargan": 14, "rotas": [], "carro": 1} []
+fallas: 0

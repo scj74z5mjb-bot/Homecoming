@@ -19,7 +19,7 @@ F = v1['pico'][0] / (A['pico'][0] - A['cola_x'])     # el cuerpo (cola → pico)
 ALE19 = '/mnt/project-files/diseno/weave-19oct-vuelo/recortes/'
 DOCE = os.environ.get('VUELO') != '7' and os.path.exists(ALE19 + 'cuadros.json')   # VUELO=7: los de antes
 if os.environ.get('VUELO') != '7' and not DOCE: sys.exit('faltan los cuadros del aleteo de Weave del 19 oct (' + ALE19 + 'cuadros.json); VUELO=7 para los 7 de antes')
-REC = ALE19 if DOCE else VIVA + 'recortes/'
+REC = (ALE19 if os.environ.get('VUELO') != '12' else '/mnt/project-files/diseno/weave-19oct-vuelo/recortes-viejo12/') if DOCE else VIVA + 'recortes/'   # los 12 del 19 oct quedaron en recortes-viejo12
 if DOCE: A = json.load(open(REC + 'cuadros.json')); F = v1['pico'][0] / (A['pico'][0] - A['cola_x'])
 # Wilmer, 20 oct 00:34Z: «a ver si ya se ve muy muy fluido»: dos cuadros más de Weave donde la silueta saltaba en la subida (abajo4-medio salió casi igual a abajo4 y no va;
 # subida-medio, subida2-medio) y fuera a-treinta, que era casi igual a treinta. 13 cuadros de 20 ms (260 ms) y el de alas cerradas. VUELO=12 deja los 12 del 19 oct.

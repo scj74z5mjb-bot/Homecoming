@@ -181,11 +181,11 @@ if VIEJO:
                         max(V['_piezas'][f'yig-vuelo-{i}']['h'] - V['_piezas'][f'yig-vuelo-{i}']['pico'][1] + (4 if i == 4 else 0) * F1 / vmax for i in range(1, 5)) / F1)
 else:
     # Wilmer, 19 oct 21:34Z: «el pájaro se ve como que flota, agrega más cuadros… más movimiento natural». Si están los cuadros intermedios
-    # de Weave (weave-19oct-vuelo/recortes: uno entre cada par del aleteo, ediciones del mismo cuadro), el aletazo lleva 12 cuadros; con VUELO=7 o sin esa carpeta, los 6 de antes.
+    # de Weave (weave-19oct-vuelo/recortes: uno entre cada par del aleteo, ediciones del mismo cuadro), el aletazo llevaba 12 cuadros (13 desde el 20 oct, abajo); con VUELO=7 o sin esa carpeta, los 6 de antes.
     ALE19 = '/mnt/project-files/diseno/weave-19oct-vuelo/recortes/'
     DOCE = os.environ.get('VUELO') != '7' and os.path.exists(ALE19 + 'cuadros.json')   # Wil, 19 oct 23:22Z: «usa todos los creditos necesarios de Weave»; VUELO=7 deja los 7 de antes
     if os.environ.get('VUELO') != '7' and not DOCE: sys.exit('faltan los cuadros del aleteo de Weave del 19 oct (' + ALE19 + 'cuadros.json); VUELO=7 para los 7 de antes')
-    if DOCE: ALE = ALE19
+    if DOCE: ALE = ALE19 if os.environ.get('VUELO') != '12' else '/mnt/project-files/diseno/weave-19oct-vuelo/recortes-viejo12/'   # los 12 del 19 oct quedaron en recortes-viejo12 (con su cuadros.json)
     A = json.load(open(ALE + 'cuadros.json'))
     # Wilmer, 20 oct 00:34Z: «a ver si ya se ve muy muy fluido»: dos cuadros más de Weave donde la silueta saltaba en la subida (abajo4-medio salió casi igual a abajo4 y no va;
     # subida-medio, subida2-medio) y fuera a-treinta, que era casi igual a treinta. 13 cuadros de 20 ms (260 ms) y el de alas cerradas. VUELO=12 deja los 12 del 19 oct.

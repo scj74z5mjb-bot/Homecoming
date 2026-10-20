@@ -10,13 +10,17 @@
 #  - de día, el yigüirro que vuela (el del grupo que se ve): a mitad de su pasada está en la pantalla; al terminar la pasada, no; un minuto después
 #    vuelve a estar (ciclo de 60 s; antes 16). Medido en la página, cada 0,25 s: está en la pantalla 5 s o menos (antes 9), y cada 1 s entre el fin
 #    de la pasada y el minuto no aparece otra vez (una vez por minuto);
-#  - cada cuadro del aleteo dura 40 ms o menos (antes 50) y, en la página, al final de cada vuelta del aleteo se ve el último cuadro (alas cerradas).
+#  - cada cuadro del aleteo dura 40 ms o menos (antes 50) y, en la página, al final de cada vuelta del aleteo se ve el último cuadro (alas cerradas);
+#  - (20 oct) de día, el que vuela tiene en la página tantos cuadros como piezas-app.json (hoy 14), con los mismos archivos y en el mismo orden, y cada
+#    archivo al lado de la página es idéntico byte por byte al de bienvenida-app/stk/. La Q del 19 oct (qc8, 12 + 1 cuadros) tiene que fallar.
 # Copias rotas (romper_carro.py ave30 y sinalas; salidas/cielo-ave30.txt y cielo-sinalas.txt) tienen que fallar.
 # No mide: si se ve natural (eso lo dice el ojo de Wil), Safari de iOS.
-import sys, os, json
+import sys, os, json, hashlib
 from playwright.sync_api import sync_playwright
 url = 'file://' + os.path.abspath(sys.argv[1]); MOTOR = os.environ.get('MOTOR', 'chromium')
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome')
+AQUI = os.path.dirname(os.path.abspath(__file__)); PAG = os.path.dirname(os.path.abspath(sys.argv[1]))
+md5 = lambda f: hashlib.md5(open(f, 'rb').read()).hexdigest() if os.path.exists(f) else None
 I = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas-app.json'), encoding='utf-8')); VU = I['vuelo']
 DEMORA = 1.5   # cielo_q.py: bzVuela … 1.5s
 MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) return {err:'sin bienvenida'};
@@ -27,7 +31,8 @@ MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) retur
  const vv=[...s.querySelectorAll('.bz-vuelo')].filter(vis)[0], f1=vv?vv.querySelector('.bz-f1'):null, an=f1?f1.getAnimations()[0]:null;
  return {cam:getComputedStyle(cam).transform, camAnims:cam.getAnimations().length, cr:[cr.left,cr.right], er:[er.left,er.right,er.width], nubes, aves,
    escala:cr.width/1600, aleteo:an?an.effect.getComputedTiming().duration:null,
-   cuadro:vv?[...vv.querySelectorAll('.bz-ave img')].findIndex(i=>parseFloat(getComputedStyle(i).opacity)>.5):-1, nimg:vv?vv.querySelectorAll('.bz-ave img').length:0}}"""
+   cuadro:vv?[...vv.querySelectorAll('.bz-ave img')].findIndex(i=>parseFloat(getComputedStyle(i).opacity)>.5):-1, nimg:vv?vv.querySelectorAll('.bz-ave img').length:0,
+   srcs:vv?[...vv.querySelectorAll('.bz-ave img')].map(i=>i.getAttribute('src')):[]}}"""
 fallas = []
 def en(pg, t):
     pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={t * 1000}}})")
@@ -44,6 +49,10 @@ with sync_playwright() as p:
             a = en(pg, 0)
             if a.get('err'): mal.append(a['err'])
             else:
+                pide = [q['src'] for q in VU['cuadros']]; tiene = [os.path.basename(x) for x in a['srcs']]; info['cuadros'] = len(tiene)
+                if tema == 'light' and tiene != pide: mal.append(f'el que vuela tiene {len(tiene)} cuadros en la página y piezas-app.json pide {len(pide)} (o en otro orden)')
+                distintos = [n for n, x in zip(tiene, a['srcs']) if md5(os.path.join(PAG, x)) != md5(os.path.join(AQUI, 'stk', n))]
+                if distintos: mal.append(f'{len(distintos)} cuadros del que vuela no son los de bienvenida-app/stk/: {distintos[:3]}')
                 cams = [en(pg, t)['cam'] for t in (0, 10, 35, 70)]; info['camara'] = cams[0]
                 if len(set(cams)) != 1: mal.append(f'la cámara se mueve: {cams}')
                 if a['camAnims']: mal.append(f'la cámara tiene {a["camAnims"]} animaciones')
