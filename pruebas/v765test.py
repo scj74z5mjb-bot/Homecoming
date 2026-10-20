@@ -17,6 +17,7 @@ ninguna cuenta (R1 a R7 van a la revisión de la matemática aparte):
   t65-nuevos 6n.12 (65-P3 A) apr_note_sh en la hoja de la deuda; apr_note, rem_hint y wi_extra_how nuevos             falla: textos de la v7.64
   t65-p33   6n.10 (65-P1 A) la hoja «Ya pagué» yp-3                                                                     falla: no hay cajitas
   t65-wi    6n.11 (65-P2 A, 65-P3 A) ¿Y si…? con cajitas (tabla T5)                                                    falla: frases largas
+  t65-rojo  «Rojo de noche y peso (20 oct)» (A: rojo vivo) el botón rojo de noche a 4,5:1 o más, de día igual           falla: 2,42:1
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v765test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -30,7 +31,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v765'))
 from _v765 import correr_casos  # noqa: E402
 
-NOMBRES = ['t65-p31', 't65-p30', 't65-nombre', 't65-p26a', 't65-p27i', 't65-p29', 't65-p32', 't65-p25', 't65-p25d', 't65-p25g', 't65-p2wz', 't65-nuevos', 't65-p33', 't65-wi']
+NOMBRES = ['t65-p31', 't65-p30', 't65-nombre', 't65-p26a', 't65-p27i', 't65-p29', 't65-p32', 't65-p25', 't65-p25d', 't65-p25g', 't65-p2wz', 't65-nuevos', 't65-p33', 't65-wi', 't65-rojo']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v765', n + '.py'))]
 
 if __name__ == '__main__':
