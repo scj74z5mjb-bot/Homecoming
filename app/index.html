@@ -786,7 +786,7 @@ es:{
   st_fund_b:"Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva.",
   st_rate_t:"Revisá una tasa",
   st_rate_b:"{name} usa {rate}%, el máximo legal, porque no sabías la tasa. Con la real, tu plan es más exacto.",
-  apr_note:"Supuse un {rate}% de interés al año. Si sabés tu tasa, cambiala en Deudas.",
+  apr_note:"Supuse un {rate}% de interés al año. Si sabés tu tasa, cambiala en Deudas.", apr_note_sh:"Supuse {rate}% al año. Si sabés tu tasa, tocá «Cambiar».",
   st_year_t:"Gastos del año",
   st_year_b:"Los que llegan una vez al año: marchamo, Riteve, regalos de diciembre. Apartados mes a mes pesan menos.",
   st_year_no:"No tengo",
@@ -1197,7 +1197,7 @@ en:{
   st_fund_b:"Even a little. It keeps a surprise from turning into new debt.",
   st_rate_t:"Check a rate",
   st_rate_b:"{name} uses {rate}%, the legal maximum, because you did not know the rate. With the real one, your plan is more accurate.",
-  apr_note:"I assumed {rate}% interest a year. If you know your rate, change it in Debts.",
+  apr_note:"I assumed {rate}% interest a year. If you know your rate, change it in Debts.", apr_note_sh:"I assumed {rate}% a year. If you know your rate, tap “Change”.",
   st_year_t:"Yearly costs",
   st_year_b:"The ones that come once a year: car tax, inspection, December gifts. Set aside month by month, they weigh less.",
   st_year_no:"I have none",
@@ -2503,7 +2503,7 @@ function shHist(id,pid){const d=S.debts.find(x=>x.id===id),L=S.payments.map((p,i
   const rows=L.map(p=>{const tt=Math.round(p.total),k=Math.round(principalOf(p)),c=tt-k,ph=PH[p.id]||0;T+=tt;K+=k;C+=c;H+=ph;if(p.ins>0)ins=true;
     return `<div class="row-btn${p.id===pid?' dh-on':''}"${p.id===pid?' aria-current="true"':''}><div class="name">${fmtLong(p.date)}<small>${p.extra?t('dh_row_extra'):t(p.ins>0?'dh_row_ins':'dh_row',{principal:money(k),cost:money(c)})}</small></div><div class="amt">${money(tt)}<small>${hr?hrs(ph):'—'} h</small></div></div>`;}).join('');
   /* v7.29 · una sola hoja para cada deuda (6e8 A): sus datos con «Cambiar» y, debajo, el historial */
-  const dv=d?`<div class="result dv"><div class="dv-h"><strong>${t('dv_data')}</strong><button class="rc-edit" data-action="edit" data-id="${esc(d.id)}">${t('r_change')}</button></div>${(d.type==='cuotas'?[[t('dv_balance'),money(d.balance)],[t('dv_cuota'),money(d.min)],[t('dv_left'),cuoLeft(d)],[t('dv_due'),ordDay(dueThisMonth(d))]]:[[t('dv_balance'),money(d.balance)],[t('dv_apr'),t(d.aprUnknown?'dv_apr_guess':'dv_apr_v',{apr:esc(d.apr)})],[t(isOnbDebt(d)?'dv_min_onb':payKey('dv_min',d)),money(d.min)],[t('dv_due'),ordDay(dueThisMonth(d))]].concat(d.type==='loan'?[[t('dv_ins'),money(d.ins||0)]]:[])).map(r=>`<div class="runway" style="margin-top:6px"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}${aprAssumed(d)?`<p class="body" style="margin-top:10px">${t('apr_note',{rate:esc(d.apr)})}</p>`:''}</div>`:'';
+  const dv=d?`<div class="result dv"><div class="dv-h"><strong>${t('dv_data')}</strong><button class="rc-edit" data-action="edit" data-id="${esc(d.id)}">${t('r_change')}</button></div>${(d.type==='cuotas'?[[t('dv_balance'),money(d.balance)],[t('dv_cuota'),money(d.min)],[t('dv_left'),cuoLeft(d)],[t('dv_due'),ordDay(dueThisMonth(d))]]:[[t('dv_balance'),money(d.balance)],[t('dv_apr'),t(d.aprUnknown?'dv_apr_guess':'dv_apr_v',{apr:esc(d.apr)})],[t(isOnbDebt(d)?'dv_min_onb':payKey('dv_min',d)),money(d.min)],[t('dv_due'),ordDay(dueThisMonth(d))]].concat(d.type==='loan'?[[t('dv_ins'),money(d.ins||0)]]:[])).map(r=>`<div class="runway" style="margin-top:6px"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}${aprAssumed(d)?`<p class="body" style="margin-top:10px">${t('apr_note_sh',{rate:esc(d.apr)})}</p>`:''}</div>`:'';
   openSheet(`<span class="card-art">${art('envelope')}</span><h3>${esc(name)}</h3>
   ${d&&d.balance>.005?'':`<p class="hint">${d?t('dh_zero'):t('dh_gone')}</p>` /* v7.65 · spec 6n.9 d (65-Q7) · sin «Tu deuda» arriba ni «Hoy todavía debés…»: el saldo está en «Sus datos» */}${dv}
   <div class="eyebrow" style="margin-top:18px">${t('history')}</div>
