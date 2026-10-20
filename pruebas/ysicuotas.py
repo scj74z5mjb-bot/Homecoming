@@ -95,10 +95,10 @@ SORPRESA_ESPERADO = {
     ('g', 'en'): ('Your savings cover ₡0. The other ₡450,000 comes out of what you pay toward your debts: about 5 more months at the end. This is what savings are for.', (8, 22423)),
 }
 SINCUOTAS_ESPERADO = {
-    ('tj', 'es'): 'Con ₡63,000 quedan pagadas todas tus deudas. Los otros ₡10,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡63,000 a Tarjeta.',
-    ('dos', 'es'): 'Con ₡113,000 quedan pagadas todas tus deudas. Los otros ₡7,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡20,000 a Préstamo y ₡93,000 a Tarjeta.',
-    ('tj', 'en'): 'With ₡63,000 all your debts are paid off. The other ₡10,000 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡63,000 to Tarjeta.',
-    ('dos', 'en'): 'With ₡113,000 all your debts are paid off. The other ₡7,000 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡20,000 to Préstamo and ₡93,000 to Tarjeta.',
+    ('tj', 'es'): 'Con ₡63,000 quedan pagadas todas tus deudas. Los otros ₡10,000 son tuyos: ponelos en tu ahorro. Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡63,000 a Tarjeta.',
+    ('dos', 'es'): 'Con ₡113,000 quedan pagadas todas tus deudas. Los otros ₡7,000 son tuyos: ponelos en tu ahorro. Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡20,000 a Préstamo y ₡93,000 a Tarjeta.',
+    ('tj', 'en'): 'With ₡63,000 all your debts are paid off. The other ₡10,000 is yours: put it in your savings. Log it on Today, in “Log an extra payment”, once per debt: ₡63,000 to Tarjeta.',
+    ('dos', 'en'): 'With ₡113,000 all your debts are paid off. The other ₡7,000 is yours: put it in your savings. Log it on Today, in “Log an extra payment”, once per debt: ₡20,000 to Préstamo and ₡93,000 to Tarjeta.',
     ('tj40', 'es'): 'Esa plata va a Tarjeta. Terminás 1 mes antes y pagás ₡3,183 menos de intereses.',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
     ('tj40', 'en'): 'That money goes to Tarjeta. You finish 1 month sooner and pay ₡3,183 less in interest.',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
 }
