@@ -87,8 +87,10 @@ def plano(s):
 
 # ---------------------------------------------------------------- modelos (desde el spec 6o y el borrador; no desde el código)
 def rnd(x):
-    """Math.round de JS: medio sube (también en negativos: −2,5 → −2)."""
-    return math.floor(x + 0.5)
+    """Math.round de JS: medio sube (también en negativos: −2,5 → −2). Sin sumar 0,5 al número: cerca de 2^53, x + 0,5 ya se redondea solo
+    (8,999,999,999,999,999 + 0,5 da 9e15) y el modelo se equivocaba donde JS no (caso «enorme» de t66-dia)."""
+    f = math.floor(x)
+    return int(f) + 1 if x - f >= 0.5 else int(f)
 
 
 def money(n, cur='₡'):

@@ -21,7 +21,7 @@
 #   r10  R6 a: lo pagado desde el día de pago llega al plan: «Pagadas este mes ✓» con ₡520,000; y con ₡600,000 (más que el plan): ✓ y «No alcanza por ₡38,708»
 #   r11  R6 a: pagada el 28 de setiembre, hoy 3 de octubre: «Tus pagos de este mes» ₡50,000 e historial; los pagos «extra» no cuentan; el 25 de octubre, 0
 #   r12  el total al final: «Lo que te queda» / «No alcanza por», texto plano que no se toca, raya más gruesa arriba (donde esté); sin «…por semana.» (R8)
-#   r13  la cuenta cuadra: «Te llega al mes» − filas = total = número de arriba = Hoy = recibo, con «por día» y «por semana» (11 escenarios)
+#   r13  la cuenta cuadra: «Te llega al mes» − filas = total = número de arriba = Hoy = recibo, con «por día» y la cajita «Por día» (v7.66; antes «por semana») (11 escenarios)
 #   r14  céntimos de punta a punta (salario 452,317.48, mínimo 55,500.50, por la bienvenida): ₡96,816 en Tu plata, Hoy, el recibo y el paso 3 de Armá tu plan
 #   r15  aguinaldo 0 en los 7 ejemplos (v7.64: en la hoja del ingreso); el 15 de noviembre Hoy pide «Tu aguinaldo» con el ejemplo
 #   r16  el consejo del día va debajo del ahorro (v7.64: ya no está en Tu plata; va al final de Hoy, 6m.1 j)
@@ -370,7 +370,8 @@ async def leer_hoy_y_recibo(pg):
 async def leer_todo(pg):
     await ir(pg, 'savings')
     L = await leer_lista(pg)
-    sem = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba();const m=c?__rt.N(c.textContent).match(/(Por semana|Per week): (unos|about) ([₡$][\\d,]+)/):null;return m?__rt.dinero(m[3]):null})()")
+    # v7.66 · spec 6o.1 (C7): «Por semana» se fue; en su lugar la cajita «Por día» de Tu mes (#mnDay), «unos ₡X»
+    sem = await pg.evaluate("(()=>{const c=document.querySelector('#view #mnDay .num');const m=c?__rt.N(c.textContent).match(/(unos|about) ([₡$][\\d,]+)/):null;return m?__rt.dinero(m[2]):null})()")
     h, rec = await leer_hoy_y_recibo(pg)
     await ir(pg, 'savings')
     return {'lista': L, 'hoy': h, 'recibo': rec, 'por_dia': (rec or {}).get('por_dia'), 'por_semana': sem}
@@ -770,9 +771,10 @@ async def r13(nueva):
     """(6l R, «La cuenta cuadra siempre») «Te llega al mes» − filas = total = número de arriba = Hoy = recibo (título, total y la resta de sus filas),
        con cada parte redondeada como money(). Escenarios: base, no alcanza, ahorro 0, sin deudas nunca, compras a cuotas, dólares, salario .40 y lo básico .60,
        ,5 exacto (salario, lo básico y ahorro terminados en ,50), sin salario, «por_dia» (salario 1,450,017.50 y lo básico 800,000.40: partes 41,310,
-       exacto 41,309.1) y «semana» (lo básico 837,002.40: partes 4,290 → 143 por día → ₡1,000 por semana; exacto 4,289.60 → 142 → sin «Por semana»).
+       exacto 41,309.1) y «semana» (lo básico 837,002.40: partes 4,290 → 143 por día → la cajita «Por día» dice ₡100; exacto 4,289.60 → 142, también ₡100).
        El número esperado sale del modelo de esta prueba (partes()). Con lo que te queda > 0, el «por día» del recibo es ese total ÷ los días del período, hacia abajo
-       (spec 6e7), y en colones «Por semana» es 7 × el por día, hacia abajo a miles (6e9 B): «Cambia ₡1 en … «por día» y «por semana»» (6l R)."""
+       (spec 6e7). v7.66 (spec 6o.1, C7): «Por semana» (7 × el por día, a miles, de 6e9 B) se quitó; la prueba mira ahora la cajita «Por día» de Tu mes:
+       el total ÷ los días del período, hacia abajo a la centena en colones y a la unidad en dólares (C2); sin cajita si da 0 (C5)."""
     R = {}; E = []
     nunca = BASE(budget=0, payments=[]); nunca['debts'] = []
     medio = BASE(salary=1450000.5, essentials=800000.5); medio['fund']['monthly'] = 60000.5
@@ -789,10 +791,10 @@ async def r13(nueva):
         if p['total'] > 0:
             d = dias_del_periodo(HOY_D, e['payday']); dia = p['total'] // d
             R[nombre]['por_dia'] = [t['por_dia'], dia]   # spec 6l T6: el «por día» era del recibo, que se quitó (antes ok_*_por_dia)
-            if e['cur'] == '₡':
-                sem = (7 * dia) // 1000 * 1000
-                R[nombre]['por_semana'] = [t['por_semana'], sem]
-                R['ok_' + nombre + '_por_semana'] = t['por_semana'] == (sem if sem > 0 else None)
+            st = 100 if e['cur'] == '₡' else 1
+            sem = dia // st * st
+            R[nombre]['por_dia_cajita'] = [t['por_semana'], sem]
+            R['ok_' + nombre + '_por_dia_cajita'] = t['por_semana'] == (sem if sem > 0 else None)
         E += errs; await ctx.close()
     R['errores'] = E; return R
 
@@ -1039,11 +1041,11 @@ async def r21(nueva):
 # ---------- controles: lo que no cambia (pasan con 475c08b) ----------
 async def rc1(nueva):
     """(control) «Lo básico» sigue con ₡800,000 y abre su hoja; «Gastos del año» con ₡28,708 baja a su tarjeta; arriba sigue «Lo que te queda» ₡41,292 con
-       «Por semana: unos ₡9,000…»; el recibo de Hoy conserva «Hasta que te paguen», «Te quedan ₡41,292» y los nombres de sus filas
+       la cajita «Por día» con «unos ₡1,300» (v7.66, spec 6o.1 C7: antes «Por semana: unos ₡9,000…», que se quitó); el recibo de Hoy conserva «Hasta que te paguen», «Te quedan ₡41,292» y los nombres de sus filas
        («No entra: nombres nuevos en el recibo»)."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
-    R['ok_arriba'] = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba();return !!c&&/^Lo que te queda$/i.test(__rt.N(c.querySelector('.eyebrow').textContent))&&__rt.arriba()===41292&&/Por semana: unos ₡9,000/.test(c.textContent)})()")
+    R['ok_arriba'] = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba();return !!c&&/^Lo que te queda$/i.test(__rt.N(c.querySelector('.eyebrow').textContent))&&__rt.arriba()===41292&&!/Por semana/.test(c.textContent)&&!!document.querySelector('#view #mnDay')&&__rt.N(document.querySelector('#view #mnDay').textContent).includes('unos ₡'+(Math.floor(Math.floor(41292/paydays().days)/100)*100).toLocaleString('en-US'))})()")
     b = await fila(pg, r'^Lo básico$')
     R['ok_lo_basico_800000'] = bool(b) and b['monto'] == 800000
     ab = await tocar(pg, fila_js(r'^Lo básico$'), 'b')
@@ -1135,12 +1137,12 @@ async def rc7(nueva):
 
 
 async def rc8(nueva):
-    """(control, inglés) La pestaña se llama «Money», arriba «What you have left» y «Per week…»; el recibo «Until payday»."""
+    """(control, inglés) La pestaña se llama «Money», arriba «What you have left» y la cajita «Per day» (v7.66, spec 6o.1: antes «Per week…»); el recibo «Until payday»."""
     e = BASE(lang='en'); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
     R['pestana'] = await pg.evaluate("(()=>{const o=document.querySelector('.tabs .tab.on');return o?[__rt.N(o.textContent),__rt.N(o.lastChild&&o.lastChild.textContent)]:null})()")
     R['ok_pestana_money'] = bool(R['pestana']) and R['pestana'][1] == 'Money'
-    R['ok_arriba_en_ingles'] = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba();return !!c&&/What you have left/i.test(c.textContent)&&/Per week/.test(c.textContent)})()")
+    R['ok_arriba_en_ingles'] = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba();return !!c&&/What you have left/i.test(c.textContent)&&!/Per week/.test(c.textContent)&&/^Per day/.test(__rt.N((document.querySelector('#view #mnDay')||{}).textContent||''))})()")
     await ir(pg, 'today')   # spec 6l T6: sin recibo; «Until payday» queda en la tarjeta de Today (antes ok_recibo_until_payday)
     R['ok_hoy_until_payday'] = await pg.evaluate("(()=>{const c=document.getElementById('untilCard');return !!c&&__rt.N(c.querySelector('.eyebrow').textContent)==='Until payday'})()")
     R['errores'] = errs; await ctx.close(); return R
