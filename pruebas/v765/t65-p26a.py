@@ -1,13 +1,13 @@
 """t65-p26a · spec 6n.4 d, solo el nombre de la fila del ahorro (L32 2c; X19): en «Tu mes» (Tu plata), la fila del ahorro se llama
 «Ahorro de emergencia» (mn_o_fund) en vez de «Apartá tu ahorro de emergencia». El inglés, «Emergency savings» (para ver; LENGUAJE 32).
 
-Lo demás de 6n.4 (el estado en la línea chica: «Por pagar», «Pagadas {n} de {m}», «Por apartar»; sacar «Al mes, en total» y «En otra cuenta o en
-un bolsillo de tu banco») espera: es [Revisión R2] o [aparte] (6n.4 b, e, f). Por eso aquí la línea chica y el monto se miden iguales a la v7.64.
+El estado de la línea chica («Por pagar», «Pagadas {n} de {m}», «Por apartar»; 6n.4 a, b y d) entra en la v7.65.1 y lo mide t65-p26. Aquí la
+línea chica del ahorro solo tiene que ser una de las dos de 6n.4 d, y el monto el de la v7.64.
 
 Qué mide, en español y en inglés, a 320, 375 y 390 px, con la letra que esté puesta:
   - la fila del ahorro de «Tu mes» (#payOrder) empieza con el nombre nuevo; a 375 y 390 el nombre va en un renglón (el viejo iba en dos) y a 320
     en dos como mucho (X19 del borrador pedía uno a 320: medido en Chromium con Inter, la columna del nombre es angosta y va en dos; se informa);
-  - la línea chica de esa fila sigue siendo la de la v7.64 (mn_o_fund_s o mn_o_fund_done) y el monto, «₡20,000» con «al mes».
+  - la línea chica de esa fila es «Por apartar» o mn_o_fund_done (6n.4 d, v7.65.1) y el monto, «₡20,000» con «al mes».
 Control: la fila del ahorro está (se ubica por su acción: baja a la tarjeta del ahorro, data-scroll=fundCard).
 Con la v7.64 falla: dice «Apartá tu ahorro de emergencia» (dos renglones a 375 y 390).
 Mutante que tiene que agarrar: el nombre viejo en inglés («Set aside your emergency savings»).
@@ -34,13 +34,13 @@ return {nombre:lab,renglones:ren,chica:sm?n(sm.textContent):null,monto:n((b.quer
             R[f'info_{k}'] = d
             R[f'ok_control_{k}_fila_del_ahorro'] = d is not None
             if d:
-                sub_ok = d['chica'] in (await t(pg, 'mn_o_fund_s'), await t(pg, 'mn_o_fund_done'))
+                sub_ok = d['chica'] in ({'es': 'Por apartar', 'en': 'To set aside'}[lang], await t(pg, 'mn_o_fund_done'))
                 R[f'ok_{k}_nombre_nuevo'] = d['nombre'] == NOMBRE[lang]
                 if W == 320:
                     R[f'ok_{k}_nombre_en_dos_renglones_como_mucho'] = d['renglones'] is not None and d['renglones'] <= 2
                 else:
                     R[f'ok_{k}_nombre_en_un_renglon'] = d['renglones'] == 1
-                R[f'ok_{k}_linea_chica_como_la_v764'] = sub_ok
+                R[f'ok_{k}_linea_chica_de_6n4_d'] = sub_ok
                 R[f'ok_{k}_monto_igual'] = '20,000' in d['monto']
             R[f'errores_{k}'] = errs; await ctx.close()
     return R
