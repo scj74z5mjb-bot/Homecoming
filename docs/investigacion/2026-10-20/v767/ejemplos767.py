@@ -1,5 +1,8 @@
 # Ejemplos para el borrador de la v7.67 «¿Ya pagaste?» (no es una prueba: no usa assert y no puede fallar contra el código).
 # Corre las funciones de la v7.64 (proto/v764 @ f4a47a6) con reloj fijo para ver qué dan HOY los casos del borrador.
+# Versión 5 (20 oct): P1 se calcula aquí sin el atajo de monthEnd y con el interés que falta redondeado como la hoja «Ya pagué» (estInterest), y suma los
+#   pagos adelantados de cada deuda (F1′ b) cuando la copia los tiene. Nuevo: E11 (el caso de la Tienda que quedó atrás, día 15: la 4A y la 4C dan distinto),
+#   E12 (febrero sin pagos: el atajo con la 4D), E13 (el redondeo de P1), E14 (el orden de «Sí» y la 1 B con la fila de hoy a medias) y E15 (la 4B, con candado).
 # Versión 4 (20 oct): E7 con el Préstamo que vence el 10 (como dice el borrador; antes vencía el 5). Nuevo: E5d (modelo: una persona que cambia el día de pago),
 #   E8 (copias temporales de la v7.64 que emulan M1, la pregunta 4 A), E9 (la pregunta 3a en B con las filas del mes siguiente desde P1) y E10 (casos de K3).
 # Versión 3 (20 oct): E1 gana «anotado el 1 de noviembre» (pregunta 4 A) y E3 gana «la Visa de octubre anotada el 30» (foto 3E).
@@ -38,13 +41,18 @@ HOJA="""(name)=>{const d=S.debts.find(x=>x.name===name),x=monthPayments().find(r
   const ym=localISO().slice(0,7),regs=S.payments.filter(p=>p.debt===d.id&&!p.extra),base=cents(d.balance+regs.filter(p=>(p._real||p.date)>=ym+'-01').reduce((a,p)=>a+principalOf(p),0)),
     est=estInterest(base,d.apr,S.cur),here=regs.filter(p=>p.date.startsWith(ym)).reduce((a,p)=>a+(+p.interest||0),0);
   f.intereses_mutacion_base_por_fecha=Math.min(cents(x.amount),Math.max(0,cents(est-here)));return f;}"""
-# P1 sin lo que quedó atrás (la 3b C con la 3a en B): el fin de mes de monthEnd (:2575), escrito aquí SIN su atajo «sin pagos este mes, null»
-# (con ese atajo, MES2 da P2 cuando no hay ningún pago en el mes: ver E9d); las deudas de la lista quedan con el saldo de hoy, como si no se pagaran.
-P1PAR="""(atras)=>{const ym=localISO().slice(0,7),mp=monthPayments(),F1=monthBase(S.debts),row={};mp.forEach(x=>{if(!x.d.gone)row[x.d.id]=x;});
-  const bal=S.debts.map((d,i)=>{const regs=monthRegular(d,ym),rec=cents(regs.reduce((t,p)=>t+(+p.interest||0),0)),x=row[d.id];if(atras.includes(d.name)||(x&&x.paid))return d.balance;
-    const pi=d.balance>.005||F1[i].balance>.005?Math.max(0,cents(Math.max(F1[i].balance,0)*d.apr/1200)-rec):0;if(!x)return cents(d.balance+pi);
-    const a=x.amount,pf=insLeft(d,ym);return x.clears?0:cents(Math.max(0,d.balance-(a-pi-pf)));});
+# P1 (versión 5): el fin de mes de monthEnd (:2575), escrito aquí SIN su atajo «sin pagos este mes, null» (con ese atajo, MES2 da P2 cuando no hay ningún
+# pago en el mes: E9d, E12), con el interés que falta redondeado como la hoja (estInterest, :2469; monthEnd lo deja en céntimos: E13) y con los pagos
+# adelantados de cada deuda sumados al saldo (F1′ b; ADV existe solo en las copias que imitan M1). Las deudas de la lista «atras» quedan con el saldo de hoy,
+# como si no se pagaran (la 4A, y la 4B para las filas que no tienen candado). P1PAR_CENT es lo mismo con el redondeo de monthEnd (la versión 4).
+P1PAR="""(atras)=>{const AD=(d,ym)=>typeof ADV==='function'?ADV(d,ym):0;const ym=localISO().slice(0,7),mp=monthPayments(),F1=monthBase(S.debts),row={};mp.forEach(x=>{if(!x.d.gone)row[x.d.id]=x;});
+  const bal=S.debts.map((d,i)=>{const regs=monthRegular(d,ym),rec=cents(regs.reduce((t,p)=>t+(+p.interest||0),0)),x=row[d.id];if(atras.includes(d.name)||(x&&x.paid))return cents(d.balance+AD(d,ym));
+    const pi=d.balance>.005||F1[i].balance>.005?Math.max(0,cents(INTERES-rec)):0;if(!x)return cents(d.balance+AD(d,ym)+pi);
+    const a=x.amount,pf=insLeft(d,ym);return x.clears?0:cents(Math.max(0,d.balance+AD(d,ym)-(a-pi-pf)));});
   const ds=S.debts.map((d,i)=>({...d,balance:bal[i],xc:0})),sp=monthSplit(ds,S.budget,S.method);return S.debts.map((d,i)=>[d.name,sp.amount[i]]).filter(x=>x[1]>0);}"""
+P1PAR_CENT=P1PAR.replace('INTERES','Math.max(F1[i].balance,0)*d.apr/1200')
+P1PAR=P1PAR.replace('INTERES','estInterest(Math.max(F1[i].balance,0),d.apr,S.cur)')
+def p1(atras=(),cent=False): return "()=>("+(P1PAR_CENT if cent else P1PAR)+")("+json.dumps(list(atras),ensure_ascii=False)+")"
 # Los cambios de las copias. Cada texto tiene que estar una sola vez en la v7.64.
 ADV="function ADV(d,ym){return S.payments.filter(p=>p.debt===d.id&&!p.extra&&p.date.slice(0,7)>ym).reduce((t,p)=>t+principalOf(p),0);}"
 PARCHE={
@@ -76,10 +84,10 @@ def copias(tmp):
 
 def when(s): return s+CR
 
-async def caso(b, nombre, debts, budget, method, payday, pasos, url=None):
+async def caso(b, nombre, debts, budget, method, payday, pasos, url=None, inicio='2026-10-01'):
     ctx=await b.new_context(locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
-    await pg.clock.set_fixed_time(when('2026-10-01T10:00:00')); await pg.goto(url or APP); await pg.wait_for_timeout(300)
+    await pg.clock.set_fixed_time(when(inicio+'T10:00:00')); await pg.goto(url or APP); await pg.wait_for_timeout(300)
     await pg.evaluate(SETUP,[debts,budget,method,payday])
     out={'caso':nombre}
     for kind,fecha,arg,etq in pasos:
@@ -95,13 +103,16 @@ async def caso(b, nombre, debts, budget, method, payday, pasos, url=None):
                       'terminas':await pg.evaluate(END),'periodo_y_R6a':await pg.evaluate(PARTS),**(await pg.evaluate(MORE))}
         elif kind=='adel':   # M1 emulado: [deuda, monto (número, o 'P1'/'P2'/'fila'), mes, intereses a mano o None]
             name,amt,ym,im=arg
-            if isinstance(amt,str):
+            if isinstance(amt,list): amt=out[amt[1]][name]   # ['de', etiqueta]: el monto que dijo la tarjeta leída antes con 'tarjeta'
+            elif isinstance(amt,str):
                 src={'P1':MES2,'P2':PROJ}.get(amt)
                 amt=dict(await pg.evaluate(src))[name] if src else next(r[1] for r in await pg.evaluate(ROWS) if r[0]==name and not r[2])
             out[etq]=await pg.evaluate(ADEL_JS,[name,amt,ym,im]); await pg.wait_for_timeout(200)
         elif kind=='si':   # «Sí» (pregunta 1 A): los montos se leen UNA vez (los de la tarjeta) y se anotan en el orden dado
             fuente,ym,orden=arg; tar=dict(await pg.evaluate({'P1':MES2,'P2':PROJ}[fuente]))
             out[etq]={'tarjeta':tar,'anotado':[await pg.evaluate(ADEL_JS,[n,tar[n],ym,None]) for n in orden]}; await pg.wait_for_timeout(200)
+        elif kind=='tarjeta':   # lee UNA vez los montos del mes siguiente (P1, P1 sin lo de atrás, el atajo o P2) y los guarda para anotarlos después
+            out[etq]=dict(await pg.evaluate(arg))
         elif kind=='hoja':   # cómo arranca la hoja «Ya pagué» de la fila sin pagar de esa deuda (sin guardar)
             out[etq]=await pg.evaluate(HOJA,arg)
         elif kind=='js':
@@ -339,6 +350,70 @@ async def main():
             ('js','2026-10-03T10:00:00',"()=>{const d=S.debts[1],k=70000;S.payments.push({id:uid(),debt:d.id,date:localISO(),total:k,interest:0,ins:0,extra:true});d.balance=cents(d.balance-k);save(true);return d.balance;}",'extra_3_oct'),
             ('payfull','2026-10-08T10:00:00','Tienda A','-'),('payfull','2026-10-12T10:00:00','Tienda B','-'),
             ('js','2026-10-30T10:00:00',"()=>{const f=sp=>S.debts.map((d,i)=>[d.name,sp.amount[i]]),ds=S.debts.map(d=>({...d,xc:xcOf(d,'2026-10')}));return {bien:f(monthSplit(S.debts,S.budget,S.method)),mutacion_xc_de_octubre:f(monthSplit(ds,S.budget,S.method))};}",'30_oct')])
+        # E11 · el caso del otro revisor (3a B, ahora pregunta 3 B; día 15): la Tienda de octubre (vence el 10) quedó atrás; el Préstamo vence el 20.
+        # La ventana del 15 oct al 14 nov trae el Préstamo del 20 oct y la Tienda del 10 nov. E11a: lo que da cada opción el 15 y lo que pide la app el 1 nov.
+        T=[{'id':'t1','name':'Tienda','type':'card','balance':50000,'apr':24,'min':10000,'due':10,'ins':0},{'id':'p1','name':'Préstamo','type':'loan','balance':800000,'apr':24,'min':35000,'due':20,'ins':0}]
+        R['E11a']=await caso(b,'Tienda atrás, día 15: 4A (sin lo de atrás) contra 4C (P1 completo), y el 1 nov',T,80000,'snowball',15,[
+            ('read','2026-10-15T10:00:00',None,'15_oct'),('js','2026-10-15T10:00:00',p1(['Tienda']),'15_oct_4A_P1_sin_la_Tienda'),('js','2026-10-15T10:00:00',p1(),'15_oct_4C_P1_completo'),
+            ('payfull','2026-10-20T10:00:00','Préstamo','prestamo_oct_el_20'),('snap','2026-10-20T10:00:00',None,'snap0'),
+            ('read','2026-11-01T10:00:00',None,'1_nov_la_Tienda_nunca'),('restore','2026-10-25T10:00:00','snap0','-'),
+            ('payfull','2026-10-25T10:00:00','Tienda','tienda_oct_el_25'),('read','2026-11-01T10:00:00',None,'1_nov_la_Tienda_el_25')])
+        # E11b · 4A con «Sí» (1 A) el 15: primero el Préstamo de octubre, después la Tienda de noviembre (lo único de noviembre en la ventana); la Tienda de octubre el 25
+        R['E11b']=await caso(b,'Tienda atrás, 4A, «Sí» el 15 y la Tienda de octubre el 25',T,80000,'snowball',15,[
+            ('tarjeta','2026-10-15T10:00:00',p1(['Tienda']),'tarjeta_15_oct'),('payfull','2026-10-15T10:00:00','Préstamo','si_prestamo_oct'),
+            ('adel','2026-10-15T10:00:00',['Tienda',['de','tarjeta_15_oct'],'2026-11',None],'si_tienda_nov'),('payfull','2026-10-25T10:00:00','Tienda','tienda_oct_el_25'),
+            ('read','2026-11-01T10:00:00',None,'1_nov')],U['m1'])
+        # E11c · 4D: la tarjeta espera; la Tienda de octubre se anota el 16, sale la tarjeta (P1 completo) y «Sí». E11o: lo que tiene que dar (todo con «Ya pagué», noviembre el 1)
+        R['E11c']=await caso(b,'Tienda atrás, 4D: la Tienda de octubre el 16 y después «Sí»',T,80000,'snowball',15,[
+            ('payfull','2026-10-16T10:00:00','Tienda','tienda_oct_el_16'),('tarjeta','2026-10-16T10:00:00',p1(),'tarjeta_16_oct'),('payfull','2026-10-16T10:00:00','Préstamo','si_prestamo_oct'),
+            ('adel','2026-10-16T10:00:00',['Tienda',['de','tarjeta_16_oct'],'2026-11',None],'si_tienda_nov'),('read','2026-11-01T10:00:00',None,'1_nov')],U['m1'])
+        R['E11o']=await caso(b,'Tienda: lo que tiene que dar (octubre el 16, noviembre el 1 con «Ya pagué»)',T,80000,'snowball',15,[
+            ('payfull','2026-10-16T10:00:00','Tienda','-'),('payfull','2026-10-16T10:00:00','Préstamo','-'),('read','2026-11-01T10:00:00',None,'1_nov_antes_de_anotar'),
+            ('payfull','2026-11-01T10:00:00','Tienda','-'),('read','2026-11-01T10:00:00',None,'1_nov')])
+        # E12 · febrero sin ningún pago (la 4D no espera: no hay nada atrás). Día de pago 30, las dos deudas vencen el 28. La tarjeta del 28 feb trae las filas de
+        # febrero y las de marzo. «Sí» (1 A): primero febrero, después marzo con lo que dijo la tarjeta. Con el atajo (MES2) y sin él (P1). E12o: lo que tiene que dar.
+        F2=[{'id':'v1','name':'Visa','type':'card','balance':60000,'apr':40,'min':10000,'due':28,'ins':0},{'id':'p1','name':'Préstamo','type':'loan','balance':800000,'apr':24,'min':35000,'due':28,'ins':0}]
+        for etq,src in (('con_el_atajo',MES2),('sin_el_atajo',p1())):
+            R['E12_'+etq]=await caso(b,'febrero sin pagos, «Sí» el 28, marzo '+etq,F2,80000,'snowball',30,[
+                ('read','2027-02-28T10:00:00',None,'28_feb'),('tarjeta','2027-02-28T10:00:00',src,'tarjeta_marzo'),
+                ('payfull','2027-02-28T10:00:00','Visa','si_visa_feb'),('payfull','2027-02-28T10:00:00','Préstamo','si_prestamo_feb'),
+                ('adel','2027-02-28T10:00:00',['Visa',['de','tarjeta_marzo'],'2027-03',None],'si_visa_mar'),('adel','2027-02-28T10:00:00',['Préstamo',['de','tarjeta_marzo'],'2027-03',None],'si_prestamo_mar'),
+                ('read','2027-03-01T10:00:00',None,'1_mar')],U['m1'],'2027-02-01')
+        R['E12o']=await caso(b,'febrero: lo que tiene que dar (febrero el 28, marzo el 1 con «Ya pagué»)',F2,80000,'snowball',30,[
+            ('payfull','2027-02-28T10:00:00','Visa','-'),('payfull','2027-02-28T10:00:00','Préstamo','-'),('read','2027-03-01T10:00:00',None,'1_mar_antes_de_anotar'),
+            ('payfull','2027-03-01T10:00:00','Visa','-'),('payfull','2027-03-01T10:00:00','Préstamo','-'),('read','2027-03-01T10:00:00',None,'1_mar')],None,'2027-02-01')
+        # E13 · el redondeo: el estado 56 de la revisión (céntimos, avalancha, día 23, sin pagos en octubre). P1 con el redondeo de monthEnd y con el de la hoja,
+        # contra lo que pide la app el 1 nov después de anotar octubre con «Ya pagué».
+        E13=[{'id':'d0','name':'Tarjeta 0','type':'card','balance':31394.59,'apr':29.9,'min':5000,'due':13,'ins':0},{'id':'d1','name':'Préstamo 1','type':'loan','balance':684614.72,'apr':27.75,'min':46135,'due':6,'ins':0}]
+        R['E13']=await caso(b,'redondeo de P1',E13,71135,'avalanche',23,[
+            ('js','2026-10-27T10:00:00',p1(cent=True),'27_oct_P1_en_centimos'),('js','2026-10-27T10:00:00',p1(),'27_oct_P1_como_la_hoja'),
+            ('js','2026-10-27T10:00:00',"()=>S.debts.map(d=>[d.name,cents(d.balance*d.apr/1200),estInterest(d.balance,d.apr,S.cur)])",'interes_octubre_centimos_y_hoja'),
+            ('payfull','2026-10-27T10:00:00','Tarjeta 0','-'),('payfull','2026-10-27T10:00:00','Préstamo 1','-'),('read','2026-11-01T10:00:00',None,'1_nov')])
+        # E14 · el orden (febrero, día de pago 30; la Visa vence el 28 y tiene dos filas en la tarjeta: 28 feb y 28 mar; el Préstamo vence el 5, el de febrero anotado el 5).
+        F1d=[dict(F2[0]),dict(F2[1],due=5)]
+        base14=[('payfull','2027-02-05T10:00:00','Préstamo','-')]
+        R['E14a_hoy_primero']=await caso(b,'«Sí»: febrero primero',F1d,80000,'snowball',30,base14+[('tarjeta','2027-02-28T10:00:00',p1(),'tarjeta_marzo'),
+            ('payfull','2027-02-28T10:00:00','Visa','visa_feb'),('adel','2027-02-28T10:00:00',['Visa',['de','tarjeta_marzo'],'2027-03',None],'visa_mar'),
+            ('adel','2027-02-28T10:00:00',['Préstamo',['de','tarjeta_marzo'],'2027-03',None],'prestamo_mar'),('read','2027-03-01T10:00:00',None,'1_mar')],U['m1'],'2027-02-01')
+        R['E14a_siguiente_primero']=await caso(b,'«Sí»: marzo primero',F1d,80000,'snowball',30,base14+[('tarjeta','2027-02-28T10:00:00',p1(),'tarjeta_marzo'),
+            ('adel','2027-02-28T10:00:00',['Visa',['de','tarjeta_marzo'],'2027-03',None],'visa_mar'),('adel','2027-02-28T10:00:00',['Préstamo',['de','tarjeta_marzo'],'2027-03',None],'prestamo_mar'),
+            ('payfull','2027-02-28T10:00:00','Visa','visa_feb'),('read','2027-03-01T10:00:00',None,'1_mar')],U['m1'],'2027-02-01')
+        # E14b · la 1 B: la Visa de febrero a medias (₡20,000); la de marzo se anota «porque la de febrero ya está anotada»; después el resto de febrero.
+        # E14c · lo mismo con la regla de la versión 5: la de marzo solo cuando la de febrero está pagada.
+        R['E14b_anotada']=await caso(b,'1 B, febrero a medias, marzo, resto de febrero',F1d,80000,'snowball',30,base14+[('pay','2027-02-28T10:00:00',['Visa',20000],'visa_feb_a_medias'),
+            ('tarjeta','2027-02-28T10:00:00',p1(),'tarjeta_marzo'),('adel','2027-02-28T10:00:00',['Visa',['de','tarjeta_marzo'],'2027-03',None],'visa_mar'),
+            ('payfull','2027-02-28T10:00:00','Visa','resto_visa_feb'),('read','2027-03-01T10:00:00',None,'1_mar')],U['m1'],'2027-02-01')
+        R['E14c_pagada']=await caso(b,'1 B, febrero a medias, resto de febrero, marzo',F1d,80000,'snowball',30,base14+[('pay','2027-02-28T10:00:00',['Visa',20000],'visa_feb_a_medias'),
+            ('payfull','2027-02-28T10:00:00','Visa','resto_visa_feb'),('tarjeta','2027-02-28T10:00:00',p1(),'tarjeta_marzo'),
+            ('adel','2027-02-28T10:00:00',['Visa',['de','tarjeta_marzo'],'2027-03',None],'visa_mar'),('read','2027-03-01T10:00:00',None,'1_mar')],U['m1'],'2027-02-01')
+        # E15 · la 4B (sale igual, con candado por deuda), con la 1 B, en E3: la Visa de noviembre queda con candado mientras la de octubre esté sin pagar.
+        R['E15']=await caso(b,'4B con candado, E3, la 1 B',visa60,80000,'snowball',30,[('payfull','2026-10-05T10:00:00','Préstamo','-'),
+            ('tarjeta','2026-10-30T10:00:00',p1(['Visa']),'tarjeta_30_oct'),('adel','2026-10-30T10:00:00',['Préstamo',['de','tarjeta_30_oct'],'2026-11',None],'prestamo_nov'),
+            ('payfull','2026-10-31T10:00:00','Visa','visa_oct_el_31'),('tarjeta','2026-10-31T10:00:00',p1(),'tarjeta_31_oct'),
+            ('adel','2026-10-31T10:00:00',['Visa',['de','tarjeta_31_oct'],'2026-11',None],'visa_nov'),('read','2026-11-01T10:00:00',None,'1_nov'),
+            ('payfull','2026-11-01T10:00:00','Préstamo','resto_prestamo_el_1'),('read','2026-11-01T10:00:00',None,'1_nov_final')],U['m1'])
+        R['E15o']=await caso(b,'E3: lo que tiene que dar (la Visa de octubre el 31, noviembre el 1)',visa60,80000,'snowball',30,[('payfull','2026-10-05T10:00:00','Préstamo','-'),
+            ('payfull','2026-10-31T10:00:00','Visa','-'),('payfull','2026-11-01T10:00:00','Préstamo','-'),('payfull','2026-11-01T10:00:00','Visa','-'),('read','2026-11-01T10:00:00',None,'1_nov')])
         shutil.rmtree(tmp)
         R['E5d_cambio_de_dia']=cambio_de_dia()
         R['E5_periodos']=barrido()
