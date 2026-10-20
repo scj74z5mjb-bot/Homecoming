@@ -12,7 +12,7 @@ SOLO=_os.environ.get('SOLO')
 if APP.startswith('file://'):APP=APP[7:]
 if APP.endswith('.html'):APP=_os.path.dirname(APP)
 
-SITE=tempfile.mkdtemp(prefix='r901-'); shutil.copytree(APP,SITE,dirs_exist_ok=True,ignore=shutil.ignore_patterns('stk'))
+SITE=tempfile.mkdtemp(prefix='r901-'); shutil.copytree(APP,SITE,dirs_exist_ok=True,ignore=shutil.ignore_patterns('stk-*'))  # v7.72 (spec 6n): sin los stickers de 960, pero con stk/barrio-*, que pide la bienvenida (sin ellos, 404 en la consola)
 LOG=[]
 class H(http.server.SimpleHTTPRequestHandler):
   def __init__(s,*a,**k):super().__init__(*a,directory=SITE,**k)
