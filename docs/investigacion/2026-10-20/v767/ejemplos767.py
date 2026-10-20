@@ -1,5 +1,7 @@
 # Ejemplos para el borrador de la v7.67 «¿Ya pagaste?» (no es una prueba: no usa assert y no puede fallar contra el código).
 # Corre las funciones de la v7.64 (proto/v764 @ f4a47a6) con reloj fijo para ver qué dan HOY los casos del borrador.
+# Versión 2 (20 oct): agrega E5c (modelo de la opción B de la pregunta 3: cada deuda con el pago que vence en el período) y E7 (día de pago 15, las fotos de la pregunta 3).
+# Las funciones que usa no cambian en la v7.65 (proto/v765 @ 4c098fc); se puede correr con esa copia también.
 # Uso: APP_HTML=/ruta/a/app/index.html CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python ejemplos767.py
 # Imprime JSON. El barrido de períodos (E5) es un modelo aparte escrito desde el spec, en Python, sin leer el JS.
 import os, json, asyncio, datetime as dt, random
@@ -73,6 +75,27 @@ def barrido():
         d+=dt.timedelta(1)
     return {'periodos_revisados':n,'periodos_sin_un_solo_dia_1':len(malos),'primeros_malos':malos[:5],'ejemplos':ej}
 
+def barrido_vence():
+    """E5c · opción B de la pregunta 3 (modelo aparte, sin leer el JS): en cada período, ¿cuántos días de vencimiento de una deuda caen adentro?
+    El día que no existe en el mes pasa al último día, como el día de pago. Tiene que ser uno; se cuentan los que dan 0 o 2."""
+    import calendar
+    def mk(y,m,day):
+        while m<1: y-=1; m+=12
+        while m>12: y+=1; m-=12
+        return dt.date(y,m,min(day,calendar.monthrange(y,m)[1]))
+    vistos=set(); n=0; raros={}
+    d=dt.date(2026,1,1)
+    while d<=dt.date(2028,12,31):
+        for P in range(1,32):
+            last,nxt=periodo(P,d)
+            if (P,last) in vistos: continue
+            vistos.add((P,last))
+            for D in range(1,32):
+                n+=1; c=[x for x in (mk(last.year,last.month+k,D) for k in (-1,0,1,2)) if last<=x<nxt]
+                if len(c)!=1: raros.setdefault(len(c),[]).append([P,D,str(last),str(nxt),[str(x) for x in c]])
+        d+=dt.timedelta(1)
+    return {'pares_periodo_deuda':n,'con_0':len(raros.get(0,[])),'con_2':len(raros.get(2,[])),'ejemplos_0':raros.get(0,[])[:3],'ejemplos_2':raros.get(2,[])[:3]}
+
 async def contra_app(b):
     """E5b · el modelo de períodos contra paydays() de la app, en 80 momentos al azar (semilla 767), con 00:05, 10:00 y 23:55."""
     rnd=random.Random(767); ctx=await b.new_context(locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page()
@@ -131,7 +154,14 @@ async def main():
             ('payfull','2026-10-15T10:00:00','Tienda','oct_15'),
             ('pay','2026-10-30T10:00:00',['Tienda',31000],'el_30_paga_todo'),
             ('read','2026-10-30T10:00:00',None,'el_30_oct'),('read','2026-11-01T10:00:00',None,'el_1_nov'),('read','2026-11-30T10:00:00',None,'el_30_nov')])
+        # E7 · día de pago 15: Préstamo vence el 10, Visa vence el 20 (las fotos de la pregunta 3). El préstamo de octubre anotado el 10.
+        quince=[dict(dos[0],due=20),dos[1]]
+        R['E7']=await caso(b,'día de pago 15, préstamo el 10, Visa el 20',quince,80000,'snowball',15,[
+            ('payfull','2026-10-10T10:00:00','Préstamo','oct_10'),
+            ('read','2026-10-15T10:00:00',None,'el_15_oct'),
+            ('read','2026-11-01T10:00:00',None,'el_1_nov_sin_anotar_la_visa')])
         R['E5_periodos']=barrido()
+        R['E5c_vence_en_el_periodo']=barrido_vence()
         R['E5b_modelo_contra_app']=await contra_app(b)
         R['E6_dia_de_pago_escrito']=await lectura_dia(b)
         await b.close()
