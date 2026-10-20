@@ -86,21 +86,23 @@ SINCUOTAS = [
     dict(id='dos', debts=lambda: [tj('tj', 'Tarjeta', 100000, 10000, 15), pr('prest', 'Préstamo', 90000, 30000, 10)], budget=80000, monto=120000),
 ]
 # valores de v7.60.2 (v7602.html), copiados de su corrida (los mismos que da v7.61: «Gasto sorpresa» y lo que no tiene cuotas no cambian)
+# v7.65 · spec 6n.11 (65-P2 A, tabla T5): los textos esperados pasan a cajitas (rótulo y número); los números son los mismos de la v7.60.2, pasados a mano
+# según T5 («Tu ahorro cubre → f · Sale de tus pagos → v − f · Terminás después → meses»; «Con ₡N» ya no va en la línea; «Va a {name}.» y las cajitas)
 SORPRESA_ESPERADO = {
-    ('a', 'es'): ('Tu ahorro cubre ₡0. Los otros ₡450,000 salen de lo que pagás a tus deudas: unos 6 meses más al final. Para eso está el ahorro.', (9, 0)),
-    ('cero', 'es'): ('Tu ahorro cubre ₡0. Los otros ₡450,000 salen de lo que pagás a tus deudas: unos 4 meses más al final. Para eso está el ahorro.', (7, 0)),
-    ('g', 'es'): ('Tu ahorro cubre ₡0. Los otros ₡450,000 salen de lo que pagás a tus deudas: unos 5 meses más al final. Para eso está el ahorro.', (8, 22423)),
-    ('a', 'en'): ('Your savings cover ₡0. The other ₡450,000 comes out of what you pay toward your debts: about 6 more months at the end. This is what savings are for.', (9, 0)),
-    ('cero', 'en'): ('Your savings cover ₡0. The other ₡450,000 comes out of what you pay toward your debts: about 4 more months at the end. This is what savings are for.', (7, 0)),
-    ('g', 'en'): ('Your savings cover ₡0. The other ₡450,000 comes out of what you pay toward your debts: about 5 more months at the end. This is what savings are for.', (8, 22423)),
+    ('a', 'es'): ('Tu ahorro cubre ₡0 Sale de tus pagos ₡450,000 Terminás después 6 meses', (9, 0)),
+    ('cero', 'es'): ('Tu ahorro cubre ₡0 Sale de tus pagos ₡450,000 Terminás después 4 meses', (7, 0)),
+    ('g', 'es'): ('Tu ahorro cubre ₡0 Sale de tus pagos ₡450,000 Terminás después 5 meses', (8, 22423)),
+    ('a', 'en'): ('Your savings cover ₡0 Comes out of your payments ₡450,000 You finish later 6 months', (9, 0)),
+    ('cero', 'en'): ('Your savings cover ₡0 Comes out of your payments ₡450,000 You finish later 4 months', (7, 0)),
+    ('g', 'en'): ('Your savings cover ₡0 Comes out of your payments ₡450,000 You finish later 5 months', (8, 22423)),
 }
 SINCUOTAS_ESPERADO = {
-    ('tj', 'es'): 'Con ₡63,000 quedan pagadas todas tus deudas. Los otros ₡10,000 son tuyos: ponelos en tu ahorro. Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡63,000 a Tarjeta.',
-    ('dos', 'es'): 'Con ₡113,000 quedan pagadas todas tus deudas. Los otros ₡7,000 son tuyos: ponelos en tu ahorro. Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡20,000 a Préstamo y ₡93,000 a Tarjeta.',
-    ('tj', 'en'): 'With ₡63,000 all your debts are paid off. The other ₡10,000 is yours: put it in your savings. Log it on Today, in “Log an extra payment”, once per debt: ₡63,000 to Tarjeta.',
-    ('dos', 'en'): 'With ₡113,000 all your debts are paid off. The other ₡7,000 is yours: put it in your savings. Log it on Today, in “Log an extra payment”, once per debt: ₡20,000 to Préstamo and ₡93,000 to Tarjeta.',
-    ('tj40', 'es'): 'Esa plata va a Tarjeta. Terminás 1 mes antes y pagás ₡3,183 menos de intereses.',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
-    ('tj40', 'en'): 'That money goes to Tarjeta. You finish 1 month sooner and pay ₡3,183 less in interest.',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
+    ('tj', 'es'): 'Quedan pagadas todas tus deudas. Los otros ₡10,000 son tuyos: ponelos en tu ahorro. Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡63,000 a Tarjeta.',
+    ('dos', 'es'): 'Quedan pagadas todas tus deudas. Los otros ₡7,000 son tuyos: ponelos en tu ahorro. Anotalo en Hoy, en «Anotar un pago extra», una vez por deuda: ₡20,000 a Préstamo y ₡93,000 a Tarjeta.',
+    ('tj', 'en'): 'All your debts get paid off. The other ₡10,000 is yours: put it in your savings. Log it on Today, in “Log an extra payment”, once per debt: ₡63,000 to Tarjeta.',
+    ('dos', 'en'): 'All your debts get paid off. The other ₡7,000 is yours: put it in your savings. Log it on Today, in “Log an extra payment”, once per debt: ₡20,000 to Préstamo and ₡93,000 to Tarjeta.',
+    ('tj40', 'es'): 'Va a Tarjeta. Terminás antes 1 mes Menos intereses ₡3,183',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
+    ('tj40', 'en'): 'It goes to Tarjeta. You finish sooner 1 month Less interest ₡3,183',   # v7.61 (spec 17c, Wilmer 14 oct): el ahorro es el de anotarlo (v7.60.2 decía ₡1,947); lo comprueba «interes-tj40»; el resto del texto, igual
 }
 
 # ---------- modelo propio (Python), spec 17b, solo sin intereses ----------
