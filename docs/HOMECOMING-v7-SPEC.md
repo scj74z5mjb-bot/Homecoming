@@ -2801,6 +2801,7 @@ Se construye **U6** (6l U, «Horas: la última pregunta de la bienvenida, para t
 - **66-Q4.** El paso «Tu aguinaldo» de Hoy abre la hoja del ingreso **con los campos abiertos** y el foco en «Monto del aguinaldo» (hoy abre la hoja con el foco en el aguinaldo; con A, el campo está detrás de «Cambiar»). «Atrás» desde ahí vuelve a las cajitas.
 - **66-Q5.** Con «Cambiar» abierto y el aguinaldo de otro año, el campo del aguinaldo sale vacío (C32): guardar sin tocarlo no cambia `S.aguinaldo` ni `S.aguiYear`.
 - **66-Q6.** «Cambiar» de 44 px de alto, como el del gasto del año. Las cajitas de la hoja: las de la hoja de siempre (celestes, 6m.2), sin «›» (no abren nada).
+- **66-Q8.** `ob_reveal_hint_h` dice «una tasa de 20% al año», sin el espacio que tiene la tabla de U6 (6 oct): 6n.2 (v7.65, «36%» sin espacio en todas las frases) es posterior y la prueba `t65-p31` lo mira.
 - **66-Q7.** El aviso de horas de Ajustes no lleva texto nuevo: el campo se sacude (6l N) y la hoja no se cierra; con «Atrás» y un número cambiado pregunta «¿Salir sin guardar?» como los demás.
 
 ### 6o.7 · Textos de la v7.66
@@ -2826,7 +2827,7 @@ Se construye **U6** (6l U, «Horas: la última pregunta de la bienvenida, para t
 | `ing_sug_you` | Para vos | For you | ídem |
 | U6 | la tabla «Textos» de U6, sin `ob_h_note_d1` ni `ob_h_note_dn` | | C25 |
 
-**Se borran** (es y en, con búsqueda antes): `mn_week`, `sal_hint`, `agui_plan`, `agui_sub`, `agui_t`, `f_hours`.
+**Se borran** (es y en, con búsqueda antes): `mn_week`, `mn_o_rest` («Lo que te queda: unos {week} por semana.», que ya nadie usaba desde 6l R), `sal_hint`, `agui_plan`, `agui_sub`, `agui_t`, `f_hours`.
 
 ### 6o.8 · Pruebas (`pruebas/v766test.py`, un archivo por punto en `pruebas/v766/`)
 
