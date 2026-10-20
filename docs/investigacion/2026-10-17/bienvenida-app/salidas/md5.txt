@@ -41,3 +41,11 @@ qc8-cada25 3bab3849
 qc8-ave30 427ada21
 qc8-sinalas 98aac907
 qc8-salfuera 82f2ccad
+qc10 da45823b
+qc10-chico 50b8a434
+qc10-derecha 7ee54306
+qc10-recta 09b9db9c
+qc10-cada25 954381e4
+qc10-salfuera 6b600ead
+qc10-ave30 deba9c07
+qc10-sinalas e398ae08
