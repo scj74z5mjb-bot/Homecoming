@@ -277,7 +277,7 @@ async def main():
     SIN_SEP="S.payments=S.payments.filter(p=>!p.date.startsWith('2026-09'))"
     # una deuda que debe menos que su mínimo cuenta por lo que se cobra: pagar justo lo que pide Hoy no descuadra
     await estado(pg,SIN_SEP+";S.debts[0].balance=30000;S.debts[1].balance=6470000")
-    await pg.evaluate("shPay('d2',274100)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','97050'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("shPay('d2',274100)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','97050'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     rows=await pg.evaluate(M)
     R['rev_due_min']=[r[1] for r in rows]==[30900,274100,215000] and await pg.evaluate("(tab='debts',render(),[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Suman ₡520,000, tu pago del mes'))")
     # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡305,000»; ahora la que queda en cero este mes (Tarjeta BAC, ₡30,900) no es a quien va lo de más: va a la que sigue en ese plan (Préstamo Popular); los meses, del modelo independiente
@@ -319,12 +319,12 @@ async def main():
     await pg.evaluate("document.getElementById('untilCard').scrollIntoView()"); await pg.wait_for_timeout(200); y0=await pg.evaluate("scrollY")
     await pg.evaluate("shMonth()"); await pg.wait_for_timeout(300)  # v7.52 · Hoy A: la lista del mes vive en su hoja; la página de abajo no se mueve
     await pg.click('#mpPay'); await pg.wait_for_timeout(350)
-    await pg.fill('#pTotal','219150'); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.evaluate("$('pDate').value='2026-09-10'"); await pg.wait_for_timeout(100)
-    prev=await pg.evaluate("$('pPrev').textContent"); h0=await pg.evaluate("hoursFloor()")
+    await pg.fill('#pTotal','219150'); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.evaluate("$('pDate').value='2026-09-10'"); await pg.wait_for_timeout(100)
+    prev=await pg.evaluate("$('ypH').textContent"); h0=await pg.evaluate("hoursFloor()")  # v7.65 · 6n.10 c: la cajita «Horas a casa»
     await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
     h1=await pg.evaluate("hoursFloor()"); tt=await pg.evaluate("_t.find(m=>String(m).startsWith('Pago anotado'))||''")
     R['rev_toast_matches']={'prev':prev,'toast':tt,'jump':h1-h0}
-    R['rev_toast_matches_ok']=f'{h1-h0} h a casa' in prev and f'{h1-h0} horas' in tt  # v7.65 (6n.9, anexo A): pay_preview dice «{hours} h a casa»
+    R['rev_toast_matches_ok']=prev.endswith(f'{h1-h0} h') and f'{h1-h0} horas' in tt  # v7.65 (6n.10 c): las horas de la cajita «Horas a casa»
     # no sube: queda donde estaba (o al final, si la página quedó más corta porque «Lo que sigue» se esconde después de pagar)
     R['rev_pay_keeps_scroll']=y0>100 and await pg.evaluate("scrollY===Math.min(%d,document.documentElement.scrollHeight-innerHeight)"%y0)
     await pg.evaluate("shExtra()"); await pg.wait_for_timeout(300); await pg.fill('#xAmt','10000'); await pg.evaluate("$('xDate').value=''")
@@ -397,20 +397,20 @@ async def main():
     await pg.evaluate("wiz=null;render()"); await pg.wait_for_timeout(200)
     # «suman más» dice la razón general también cuando se bajó el pago a mitad de mes
     await estado(pg,"S.payments=S.payments.filter(p=>p.id!=='p6');S.debts[0].balance=84000",tb='today')
-    await pg.evaluate("shPay('d1',55500)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','1500'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("shPay('d1',55500)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','1500'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     await pg.evaluate("S.budget=mins();save();tab='debts';render()"); await pg.wait_for_timeout(200)
     txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['rev2_over_generic']='Es lo que ya pagaste este mes más los pagos que faltan' in txt and 'porque ya pagaste de más' not in txt
     # deshacer no se lleva un sticker guardado al subir el salario aunque el pago lo vuelva a cumplir
     await estado(pg,"",tb='today')
     await pg.evaluate("S.salary=2500000;save();render()"); await pg.wait_for_timeout(200)
-    await pg.evaluate("shPay('d3',215000)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("shPay('d3',215000)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['rev2_undo_gave']=await pg.evaluate("S.earned.includes('h40')&&achievements().find(a=>a.id==='h40').ok")
     # el pago nuevo anota qué stickers trajo y deshacerlo los quita
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='today';render()"); await pg.wait_for_timeout(250)
-    await pg.evaluate("shPay('d2',165000)"); await pg.wait_for_timeout(300); await pg.fill('#pInt','96000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
+    await pg.evaluate("shPay('d2',165000)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','96000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
     gave=await pg.evaluate("S.payments[S.payments.length-1].gave")
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)

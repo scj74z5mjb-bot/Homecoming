@@ -170,7 +170,7 @@ async def main():
     ICS="(n=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);return (ev.find(x=>x.includes('SUMMARY:Pagar '+n))||'').split('\\r\\n').filter(l=>l.startsWith('DTSTART:')||l.startsWith('RRULE:')).join(' ');})"
     async def pagar(pg,did,amt,fecha=None):
       await pg.evaluate(f"shPay('{did}',{amt})"); await pg.wait_for_timeout(300)
-      if fecha: await pg.fill('#pDate',fecha)
+      if fecha: await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pDate',fecha)
       await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
       await pg.evaluate("closeSheet(true);justPaid=false;tab='today';render()"); await pg.wait_for_timeout(300)
     # (a) 10 de octubre: Tele, 2 cuotas de ₡15,000 el día 5, paga la de octubre el 5 → le queda la de noviembre: Hoy no avisa; Deudas «falta 1»; el .ics avisa el 5 de noviembre

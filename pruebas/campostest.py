@@ -70,7 +70,7 @@ async def main():
         await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
       R['a2_malos']=malos
       for k,m in malos.items(): assert m['n']==antes['n'] and m['bal']==antes['bal'] and m['earned']==antes['earned'] and m['w'],(k,m,antes)
-      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','100000'); await pg.fill('#pInt','0'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)   # v7.59 (U2): «Intereses incluidos» trae el interés del mes; aquí se quiere todo a capital
+      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','100000'); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','0'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)   # v7.59 (U2): «Intereses incluidos» trae el interés del mes; aquí se quiere todo a capital
       pagado=await pg.evaluate("S.debts[0].balance")
       await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(400)
       await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
@@ -91,7 +91,7 @@ async def main():
         for(const k of DEMOS){S=demoData(k);out['demo_'+k]=[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))];}
         S=sample();out.sample=[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))];
         S=keep;return out;}""")
-      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','60000'); await pg.fill('#pInt','12345.67'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+      await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','60000'); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','12345.67'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
       await pg.evaluate("S.fund.balance=500000;S.fund.log=[{id:'x1',date:'2026-09-01',amount:500000},{id:'x2',date:'2026-09-20',amount:-120000}];S.fund.balance=380000;S.cur='MX$';save()")
       buenos['uso_real']=await pg.evaluate("[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))]")
       await pg.evaluate("S.cur='₡';save()")
@@ -192,7 +192,7 @@ async def main():
       for nm in ('Tarjeta {hours} {amount}','Tarjeta 1 horas','Tarjeta {name}'):
         await pg.evaluate("n=>{S.debts[0].name=n;save();}",nm)
         await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','50000'); await pg.dispatch_event('#pTotal','input'); await pg.wait_for_timeout(150)
-        prev=await pg.evaluate("$('pPrev').textContent"); await pg.evaluate("closeSheet(true)")
+        prev=await pg.evaluate("document.getElementById('sheet').textContent"); await pg.evaluate("closeSheet(true)")  # v7.65 · 6n.10: el nombre va arriba de la hoja (pay_preview salió de «Ya pagué»)
         ics=await pg.evaluate("remindersICS()||''")
         res[nm]={'vista_previa':nm in prev,'ics':('Pagar '+nm.replace(',','\\,')) in ics.replace('\r\n ','')}
       R['a8']=res; assert all(x['vista_previa'] and x['ics'] for x in res.values()),res

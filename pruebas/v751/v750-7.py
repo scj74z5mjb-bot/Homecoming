@@ -171,7 +171,7 @@ async def main(R):
       for nm,ins in (('Tarjeta BCR',None),('Préstamo del carro','12000')):
         did=await A.evaluate("n=>S.debts.find(d=>d.name===n).id",nm)
         await A.evaluate("i=>{closeSheet(true);shPay(i,0)}",did); await w(A)
-        await A.fill('#pTotal','100000'); await A.fill('#pInt','12345,67')
+        await A.fill('#pTotal','100000'); await A.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await A.fill('#pInt','12345,67')
         if ins and await A.is_visible('#pIns'): await A.fill('#pIns',ins)
         await A.click('[data-action=pay-confirm]'); await w(A,700)
       await A.evaluate("closeSheet(true);shExtra()"); await w(A); await A.fill('#xAmt','25000'); await A.click('[data-action=extra-confirm]'); await w(A,700)

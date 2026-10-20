@@ -181,7 +181,7 @@ async def p03(nueva, mo):
         await estado_en(pg, [deuda('c1', 'Zapatos', 'cuotas', 100000, 25000, 25)], lang, budget=25000)
         await ir(pg, 'today'); await pg.click('#view [data-action=pay]'); await esperar(pg, 500)
         await pg.fill('#pTotal', '150000'); await esperar(pg, 250)
-        prev = await txt(pg, '#pPrev'); R[f'{lang}_aviso_una_deuda'] = prev
+        prev = await txt(pg, '#pWarn'); R[f'{lang}_aviso_una_deuda'] = prev   # v7.65 · 6n.10 b: el aviso de «debe» va debajo del monto
         R[f'ok_{lang}_aviso_una_sola_deuda'] = prev == debe
         await pg.click('[data-action=pay-confirm]'); await esperar(pg, 700)
         est = await pg.evaluate("()=>[S.debts[0].balance,S.payments.length]")
@@ -202,7 +202,7 @@ async def p03(nueva, mo):
         await ir(pg, 'today')
         await pg.evaluate("()=>shPay('c1',25000)"); await esperar(pg, 500)   # preparar: la hoja de pago de la compra a cuotas (Hoy muestra primero la tarjeta)
         await pg.fill('#pTotal', '150000'); await esperar(pg, 250)
-        prev2 = await txt(pg, '#pPrev'); R[f'{lang}_aviso_varias'] = prev2
+        prev2 = await txt(pg, '#pWarn'); R[f'{lang}_aviso_varias'] = prev2   # v7.65 · 6n.10 b: #pWarn
         R[f'ok_{lang}_aviso_con_otra_deuda_completo'] = prev2 == completo
         await pg.click('[data-action=pay-confirm]'); await esperar(pg, 700)
         R[f'ok_{lang}_con_otra_deuda_tampoco_guarda'] = await pg.evaluate("()=>S.payments.length")== 0
@@ -905,7 +905,7 @@ async def p21(nueva, mo):
     await estado_en(pg, [deuda('c1', U('Zapatos'), 'cuotas', 100000, 25000, 25)], 'es', budget=25000)
     await ir(pg, 'today'); await pg.click('#view [data-action=pay]'); await esperar(pg, 500)
     await pg.fill('#pTotal', '150000'); await esperar(pg, 250)
-    R['pPrev'] = await txt(pg, '#pPrev'); R['ok_ya_pague_no_crea_u'] = await cuenta_u('#pPrev') == 0 and R['pPrev'] == U('Zapatos') + ' debe ₡100,000.'
+    R['pPrev'] = await txt(pg, '#pWarn'); R['ok_ya_pague_no_crea_u'] = await cuenta_u('#pWarn') == 0 and R['pPrev'] == U('Zapatos') + ' debe ₡100,000.'   # v7.65 · 6n.10 b: #pWarn
     await cerrar_hoja(pg)
     await ir(pg, 'today'); await pg.click('#extraCard [data-action]'); await esperar(pg, 500)
     await pg.fill('#xAmt', '150000'); await esperar(pg, 250)

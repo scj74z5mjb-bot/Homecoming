@@ -14,7 +14,7 @@ JS_INV=r"""
  tab='debts';render();shWhatIf('job');const txt=document.getElementById('wRes').textContent;out.i5_jobNoPayment=!/₡/.test(txt)&&!/mes(es)? (antes|después)|sooner|later/.test(txt);closeSheet();
  // i6: no English leaks in Spanish DOM
  S.lang='es';const leaks=[];for(const tb of ['today','debts','savings','progress']){tab=tb;render();const tx=document.getElementById('view').textContent;for(const w of ['months','hours','Your ','What ','first ','debt ']){if(tx.includes(w))leaks.push(tb+':'+w);}}out.i6_noEnglishInSpanish=leaks.length===0;out.i6_leaks=leaks;
- out.i8_badPaymentRejected=(()=>{tab='today';render();shPay('d3',215000);document.getElementById('pInt').value='300000';document.getElementById('pInt').dispatchEvent(new Event('input'));const bad=document.getElementById('pPrev').textContent.length>0;const n=S.payments.length;payConfirm('d3');const rejected=S.payments.length===n;closeSheet();return bad&&rejected;})();
+ out.i8_badPaymentRejected=(()=>{tab='today';render();shPay('d3',215000);document.getElementById('pInt').value='300000';document.getElementById('pInt').dispatchEvent(new Event('input'));const bad=document.getElementById('pWarn').textContent.length>0; /* v7.65 · 6n.10 b: pay_bad va debajo del monto (#pWarn) */const n=S.payments.length;payConfirm('d3');const rejected=S.payments.length===n;closeSheet();return bad&&rejected;})();
  out.i18n=i18nCheck();
  return out;})()
 """
