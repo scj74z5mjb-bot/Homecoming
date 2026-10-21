@@ -156,7 +156,7 @@ async def main():
           ctx,pg,errs,cdp=await nueva(W,H,tema)
           for tb,n in PASOS:
             for k in range(n):
-              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900); tq=await quieto(pg)   # v7.70: el paso terminó de abrir antes del dedo
               ok=await pg.evaluate("tourI")==k
               await pg.evaluate(REC)
               # con el dedo: sobre lo oscuro (al medio), hacia abajo y hacia arriba, con inercia
@@ -179,8 +179,8 @@ async def main():
               d1=resumen(dedo_rec)
               fija=bool(sola_rec) and sola_rec[0]['side'] in ('tall','tab')
               d2=resumen(sola_rec,carta=not fija)   # con la tarjeta fija (muy alto, pestaña) la página que se mueve sola sí la cambia de lugar respecto a lo iluminado: ahí solo se mide el marco
-              res[clave]={'dedo':d1,'sola':d2}
-              bien=ok and d1['cuadros']>20 and d1['peor_desfase_px']<=1 and d1['cuadros_tapa']==0 and d1['botones_fuera']==0 and d2['cuadros']>20 and d2['peor_desfase_px']<=1 and d2['cuadros_tapa']==0
+              res[clave]={'dedo':d1,'sola':d2,'termina':tq}
+              bien=ok and tq and d1['cuadros']>20 and d1['peor_desfase_px']<=1 and d1['cuadros_tapa']==0 and d1['botones_fuera']==0 and d2['cuadros']>20 and d2['peor_desfase_px']<=1 and d2['cuadros_tapa']==0
               if not bien: malos.append(('pegado',clave,res[clave]))
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
           res[f'{W}_{tema}_errores']=errs
@@ -266,7 +266,7 @@ async def main():
       for W,H,tema in ((390,664,'dark'),(320,568,'light')):
         ctx,pg,errs,cdp=await nueva(W,H,tema)
         for tb,k in (('today',0),('today',1),('today',2),('debts',0),('savings',0),('progress',0)):
-          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000)
+          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000); tq=await quieto(pg)   # v7.70: se pasa de paso desde un paso quieto (con la máquina cargada, a los 1000 ms el paso todavía se encendía: las piezas medían 200 ms de encendido y no 120 de apagado)
           await pg.evaluate(REC)
           antes=(await pg.evaluate("__rec.length?__rec[__rec.length-1]:null")) or {}
           t0=await pg.evaluate("(()=>{const t=performance.now();document.getElementById('tourNext').click();return t})()")
@@ -304,19 +304,19 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             ok_tarjeta=any(set(x['props'])<= {'opacity','transform'} and 'opacity' in x['props'] for x in an['tarjeta']) and an['fantasma'] and all(x['props']==['opacity'] for x in an['fantasma']) and an['fantasma_lee']==['true',True,False]
           final=desfase(fs[-1]) if fs else 999
           res[clave]={'piezas':len(piezas),'duraciones':sorted(set(x['d'] for x in piezas)),'curvas':sorted(set(x['ez'] for x in piezas)),'propiedades':sorted(set(p for x in piezas for p in x['props'])),
-                      'tarjeta':an['tarjeta'],'fantasma':an['fantasma'],'saltos':saltos,'se_mueve_hasta_ms':round(mueve_hasta),'desfase_final':final,'cuadros':len(fs)}
-          if not ok_piezas or not ok_tarjeta or saltos or final>1 or mueve_hasta>(900 if viaje else 520) or len(fs)<10: malos.append(('animacion',clave,res[clave]))
+                      'tarjeta':an['tarjeta'],'fantasma':an['fantasma'],'saltos':saltos,'se_mueve_hasta_ms':round(mueve_hasta),'desfase_final':final,'cuadros':len(fs),'termina':tq}
+          if not tq or not ok_piezas or not ok_tarjeta or saltos or final>1 or mueve_hasta>(900 if viaje else 520) or len(fs)<10: malos.append(('animacion',clave,res[clave]))
           await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
         # «Siguiente» dos veces seguidas (la página todavía va al paso de antes): al final todo pegado, lo iluminado a la vista y la tarjeta sin taparlo
         for tb,k in (('today',0),('today',1)):   # Hoy tiene 4 pasos (en las otras pestañas el segundo toque es «Listo»)
-          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000)
+          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000); tq=await quieto(pg)   # v7.70: los dos toques salen de un paso quieto
           await pg.evaluate("document.getElementById('tourNext').click()"); await pg.wait_for_timeout(90)
           await pg.evaluate("document.getElementById('tourNext').click()"); await pg.wait_for_timeout(1100)
           await pg.evaluate(REC); await pg.wait_for_timeout(150)
           f=await pg.evaluate("(window.__on=false,__rec[__rec.length-1])")
-          r=f and {'desfase':desfase(f),'tapa':tapa(f),'a_la_vista':f['r'][1]>=-1 and (f['r'][3]<=f['vh']+1 or f['side']=='tall'),'paso':await pg.evaluate("tourI")}
+          r=f and {'desfase':desfase(f),'tapa':tapa(f),'a_la_vista':f['r'][1]>=-1 and (f['r'][3]<=f['vh']+1 or f['side']=='tall'),'paso':await pg.evaluate("tourI"),'termina':tq}
           res[f'{W}_{tb}{k}_doble']=r
-          if not r or r['desfase']>1 or r['tapa'] or not r['a_la_vista']: malos.append(('animacion_doble',W,tb,k,r))
+          if not r or not tq or r['desfase']>1 or r['tapa'] or not r['a_la_vista']: malos.append(('animacion_doble',W,tb,k,r))
           await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
         res[f'{W}_errores']=errs
         if errs: malos.append(('animacion_errores',W,errs))
@@ -378,26 +378,27 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           for lang,forma in (('es','D'),('en','D')):   # v7.61 (W23): la forma A ya no sale; la de «Lo que te queda» cuelga ahora de la D en español
             ctx,pg,errs,cdp=await nueva(W,H,tema)
             await pg.evaluate(f"localStorage.setItem('homecoming.proto.resalte','{forma}');S.lang='{lang}';save();render()"); await pg.wait_for_timeout(200)
-            await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1400)
+            await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1400); tq=await quieto(pg)   # v7.70: se mide el paso quieto
             q=await pg.evaluate(TARJ); c,m=q['tarjeta'],q['marco']
             entera=q['sel']=='#planHead' and dentro(q['lo'],m) and q['cuenta'] is not None and dentro(q['cuenta'],m) and q['pagas'] is not None and dentro(q['pagas'],m)
             if W>=390: ok=entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)
             # spec 6l J · con D a 320 la etiqueta baja y ocupa el lugar de «al mes, a tus deudas» (esa línea se esconde): dentro del marco tiene que estar la etiqueta
             else: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m)
+            ok=ok and tq
             clave=f'{W}x{H}_{tema}_{lang}_{forma}_tu_plan'
-            res[clave]={'ok':ok,'lado':q['lado'],'entera':entera,'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'cortadas':cortadas(q),'rayas_sobre_pestanas':len(rayas_abajo(q))}
+            res[clave]={'ok':ok,'lado':q['lado'],'entera':entera,'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'cortadas':cortadas(q),'rayas_sobre_pestanas':len(rayas_abajo(q)),'termina':tq}
             if not ok: malos.append(('tuplan',clave,q))
             if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'tuplan-{W}-{tema}-{lang}-{forma}.png'))
             if lang=='es' and forma=='D':
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
-              await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200)
+              await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200); tq=await quieto(pg)
               q=await pg.evaluate(TARJ); c,lo,m=q['tarjeta'],q['lo'],q['marco']
               # v7.64 · P21 (L32 1b-a; Q19): el paso ilumina #mnTop (la billetera y la cajita de los días). Más alto que antes, a 390 × 664 la tarjeta del recorrido queda fija abajo ('tall')
               #   en vez de 'below'. Lo que importa no es el nombre del lado sino esto: lo iluminado entero dentro del marco (o, a menos de 390 de ancho y muy alto, el marco cerrado encima de la tarjeta),
               #   la tarjeta sin tocar el marco (no tapa lo iluminado), sin pasar de las pestañas (no las tapa), ninguna raya sobre ellas y ninguna línea cortada por la raya de abajo
               ok=(q['sel']=='#mnTop' and aparte(c,m) and c[3]<=q['tabs']+1 and not rayas_abajo(q) and not cortadas(q)
-                  and (dentro(lo,m) or (W<390 and cierra_alto(q) and (q['semana'] is None or dentro(q['semana'],m)))))
-              res[f'{W}x{H}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado'],'sel':q['sel'],'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'tabs':round(q['tabs']),'cortadas':cortadas(q)}
+                  and (dentro(lo,m) or (W<390 and cierra_alto(q) and (q['semana'] is None or dentro(q['semana'],m))))) and tq
+              res[f'{W}x{H}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado'],'sel':q['sel'],'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'tabs':round(q['tabs']),'cortadas':cortadas(q),'termina':tq}
               if not ok: malos.append(('lo_que_te_queda',W,tema,q))
               if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'loquetequeda-{W}-{tema}.png'))
             res[f'{W}x{H}_{tema}_{lang}_{forma}_errores']=errs
@@ -427,13 +428,14 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           for f in ('','Z','A','B','C','D','E'):   # v7.61 (W23): todos estos valores guardados dan la misma forma, D
             await pg.evaluate("v=>{try{if(v)localStorage.setItem('homecoming.proto.resalte',v);else localStorage.removeItem('homecoming.proto.resalte');}catch(e){}}",f)
             await pg.evaluate("startTour('debts',0)")
-            await pg.wait_for_timeout(1400)
+            await pg.wait_for_timeout(1400); tq=await quieto(pg)   # v7.70: se mide el paso quieto
             q=await pg.evaluate(FORMA); letra='D'  # spec 6l J y W23: siempre D
             tapa_tarjeta=q['big'][3]>q['tarjeta'][1]-2 or (q['tag'] and q['tag']['box'][3]>q['tarjeta'][1]-2)
             fuera=not dentro(q['big'],q['marco'],1) or (q['tag'] and not dentro(q['tag']['box'],q['marco'],1))
             ok=('rs-'+letra) in q['cls'] and 'tour-mark' in q['cls'] and not tapa_tarjeta and not fuera and q['corren']==0 and q['texto']==q['esperado']
             ok=ok and d_bien(q,W,'Esto pagás\nal mes') and q['after']['content'] in ('none','normal') and q['before']['content'] in ('none','normal') and q['anim']=='none' and not q['reel']   # sin raya, fondo, crecimiento ni carretes
-            res[f'{W}_{tema}_{f or "sin_valor"}']={'ok':ok,'clases':q['cls'],'tag':q['tag'] and q['tag']['texto']}
+            ok=ok and tq
+            res[f'{W}_{tema}_{f or "sin_valor"}']={'ok':ok,'clases':q['cls'],'tag':q['tag'] and q['tag']['texto'],'termina':tq}
             if not ok: malos.append(('formas',W,tema,f,q))
             if sh and f: await pg.screenshot(path=_os.path.join(sh,f'forma-{f}-{W}-{tema}.png'))
             # el segundo consejo de Deudas ya no lleva marca ni etiqueta
@@ -446,9 +448,9 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           await ctx.close()
       # D en inglés; C y E con «reducir movimiento» quedan con la raya quieta; nada corre
       ctx,pg,errs,cdp=await nueva(390,664,'dark')
-      await pg.evaluate("localStorage.setItem('homecoming.proto.resalte','D');S.lang='en';save();render();startTour('debts',0)"); await pg.wait_for_timeout(1400)
-      q=await pg.evaluate(FORMA); res['en_D']=q['tag'] and q['tag']['texto']
-      if not d_bien(q,390,'Your monthly\npayment'): malos.append(('formas_en',q))
+      await pg.evaluate("localStorage.setItem('homecoming.proto.resalte','D');S.lang='en';save();render();startTour('debts',0)"); await pg.wait_for_timeout(1400); tq=await quieto(pg)
+      q=await pg.evaluate(FORMA); res['en_D']=q['tag'] and q['tag']['texto']; res['en_D_termina']=tq
+      if not tq or not d_bien(q,390,'Your monthly\npayment'): malos.append(('formas_en',q))
       if sh: await pg.screenshot(path=_os.path.join(sh,'forma-D-390-dark-en.png'))
       await ctx.close()
       for f in ('A','C','E','D'):   # v7.61 (W23): con «reducir movimiento» tampoco hay raya quieta; sale la etiqueta D
@@ -470,14 +472,14 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           ctx,pg,errs,cdp=await nueva(W,H,tema)
           for tb,n in PASOS:
             for k in range(n):
-              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900); tq=await quieto(pg)   # v7.70: se mide el paso quieto
               await pg.evaluate(REC); await pg.wait_for_timeout(250)
               rec=[f for f in await pg.evaluate("(window.__on=false,__rec)") if 'err' not in f]
               f=rec[-1]; clave=f'{W}x{H}_{tema}_{tb}{k}'
               cmp=await pg.evaluate("document.getElementById('tour').classList.contains('cmp')")
               en_pantalla=all(b[1]>=0 and b[3]<=f['vh'] and b[0]>=0 and b[2]<=f['vw'] for b in (f['sk'],f['nx']))
-              res[clave]={'lado':f['side'],'compacta':cmp,'tapa':tapa(f),'muy_alto':muy_alto(f),'desfase':max(desfase(x) for x in rec),'botones':en_pantalla}
-              if tapa(f) or max(desfase(x) for x in rec)>1 or not en_pantalla: malos.append(('chica',clave,res[clave]))
+              res[clave]={'lado':f['side'],'compacta':cmp,'tapa':tapa(f),'muy_alto':muy_alto(f),'desfase':max(desfase(x) for x in rec),'botones':en_pantalla,'termina':tq}
+              if not tq or tapa(f) or max(desfase(x) for x in rec)>1 or not en_pantalla: malos.append(('chica',clave,res[clave]))
               if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'chica-{clave}.png'))
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
           if errs: malos.append(('chica_errores',W,tema,errs))
@@ -485,10 +487,10 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       # el paso 3 de Hoy a 320 × 568: v7.64 (6m.1 g, k): «Ver de dónde sale» se fue y el texto del paso (ct_today3_b) ya no lo nombra. Lo que el paso ilumina ahora es la cajita
       # «Hasta tu día de pago» (#untilCard, que ella misma es el botón): entera a la vista, con la tarjeta del recorrido debajo sin taparla, y tocable (lo que se ve en su centro es ella)
       ctx,pg,errs,cdp=await nueva(320,568,'dark')
-      await pg.evaluate("startTour('today',2)"); await pg.wait_for_timeout(900)
+      await pg.evaluate("startTour('today',2)"); await pg.wait_for_timeout(900); tq=await quieto(pg)
       q=await pg.evaluate("(()=>{const el=tourEl(),r=el.getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {id:el.id,boton:el.tagName==='BUTTON'&&el.dataset.action==='until',lo:[r.top,r.bottom,r.left,r.right],ancho:innerWidth,tarjeta:[c.top,c.bottom],arriba:!!h&&(h===el||el.contains(h)),texto:document.getElementById('tourB').textContent,rotulo:el.textContent}})()")
-      res['cajita_hasta_tu_dia_320']=q
-      if not (q['id']=='untilCard' and q['boton'] and q['lo'][0]>=0 and q['lo'][1]<=q['tarjeta'][0] and q['lo'][2]>=0 and q['lo'][3]<=q['ancho'] and q['arriba'] and 'Hasta tu día de pago' in q['rotulo'] and 'Ver de dónde sale' not in q['texto']): malos.append(('cajita_hasta_tu_dia',q))
+      q['termina']=tq; res['cajita_hasta_tu_dia_320']=q
+      if not (tq and q['id']=='untilCard' and q['boton'] and q['lo'][0]>=0 and q['lo'][1]<=q['tarjeta'][0] and q['lo'][2]>=0 and q['lo'][3]<=q['ancho'] and q['arriba'] and 'Hasta tu día de pago' in q['rotulo'] and 'Ver de dónde sale' not in q['texto']): malos.append(('cajita_hasta_tu_dia',q))
       await ctx.close()
       R['chica']=res
 
@@ -699,13 +701,13 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           ctx,pg,errs,cdp=await nueva(W,H,tema)
           for tb,n in PASOS:
             for k in range(n):
-              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900); tq=await quieto(pg)   # v7.70: se mide el paso quieto
               await pg.evaluate(GIRO); await pg.wait_for_timeout(120)
               f=[x for x in await pg.evaluate("(__on=false,__g)") if 'err' not in x][-1]
               clave=f'{W}x{H}_{tema}_{tb}{k}'
               vis=None if f['m'] is None else round(min(f['m'][3],f['vh'])-max(f['m'][1],0))
-              res[clave]={'lado':f['side'],'marco_a_la_vista':vis,'tarjeta':[round(x) for x in f['c']] if f['c'] else None,'bien':bien_baja(f)}
-              if not bien_baja(f): malos.append(('baja',clave,res[clave]))
+              res[clave]={'lado':f['side'],'marco_a_la_vista':vis,'tarjeta':[round(x) for x in f['c']] if f['c'] else None,'bien':bien_baja(f),'termina':tq}
+              if not tq or not bien_baja(f): malos.append(('baja',clave,res[clave]))
               if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'baja-{clave}.png'))
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
           if errs: malos.append(('baja_errores',W,H,tema,errs))
