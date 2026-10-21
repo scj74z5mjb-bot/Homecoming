@@ -512,6 +512,13 @@ Ejemplo: te pagan el 15 y la app tiene el 30. Hoy es 20 de octubre. Te quedan �
 - El 23 es peor: ₡614,000 contra ₡187,000 (3.3 veces).
 - Del 1 al 15 se equivoca para el otro lado: el 10 de octubre dice «Por semana ₡227,000», y lo cierto es «Hasta el 15: ₡650,000».
 
+**¿Quién tiene hoy el 30 viejo?**
+- Vos y quien pruebe en `beta-prueba` (como Marco), si hicieron la bienvenida ahí.
+- Quien use el sitio de `main`: publica la v7.16, que también guarda el 30. No sabemos si ese sitio tiene usuarios.
+- `beta` todavía no existe. Si abre con la v7.67 y la gente empieza de cero, ahí nadie tiene el 30 viejo. Salvo quien pase un respaldo de `beta-prueba`: el archivo trae el 30.
+
+Entonces la B le sirve a quien probó en `beta-prueba`, a quien pase un respaldo y a los usuarios de `main`, si los hay.
+
 **A · No preguntar; avisar.** El día guardado se queda. Al salir la v7.67 se le avisa a la beta, fuera de la app, que revise «Día de pago» en Ajustes.
 - *Costo:* hasta que lo cambie, quien cobra otro día ve «Por semana» con plata de más o de menos, «hasta el 30» en Hoy, y «¿Ya pagaste?» le sale el 30. Un aviso fuera de la app se olvida.
 - *Foto Y25-dia30* (`Y25-dia30-*.png`): 20 oct, Tu plata con el PRO prendido y el 30 guardado: «Por semana ₡430,000», «10 días, hasta el 30». Es la pantalla del PRO tal cual.
@@ -524,9 +531,10 @@ Ejemplo: te pagan el 15 y la app tiene el 30. Hoy es 20 de octubre. Te quedan �
 **C · Preguntarlo solo al prender el PRO.**
 - *Costo:* arregla la plata del PRO. Quien no prende el PRO sigue con «hasta el 30» y «¿Ya pagaste?» el día que no es.
 
-**Recomiendo B.** *Por qué:* es plata, no solo una fecha. Con el 30 equivocado, el PRO te dice que tenés más del doble por semana. Un aviso no le llega a todos. B lo arregla con un toque, y arregla también «¿Ya pagaste?» y «Hasta tu día de pago». C deja «¿Ya pagaste?» el día que no es.
+**Recomiendo B.** *Por qué:* es plata, no solo una fecha. Con el 30 equivocado, el PRO te dice que tenés más del doble por semana. Para `beta-prueba` un aviso alcanzaría, porque conocés a todos los que prueban; el aviso falla con los usuarios de `main`, si los hay, y con quien pase un respaldo. Igual recomiendo B: cuesta poco y no depende de acordarse. B lo arregla con un toque, y arregla también «¿Ya pagaste?» y «Hasta tu día de pago». C deja «¿Ya pagaste?» el día que no es.
 
 **Para App** (no va en la página):
+- **Quién tiene el 30 (versión 6.1, C3 de la revisión):** `git ls-remote` (21 oct) trae solo `beta-prueba` (v7.66, `d678a4e`) y `main`; `beta` no existe. `main` publica la v7.16 (`homecoming-v7.16` en su `sw.js`) y su `onbFinish` también guarda `payday:30` (`origin/main:app/index.html`, leído sin la línea del arte). Que `main` tenga o no usuarios: **no se sabe** (no hay forma de verlo desde el repo). El código de la B solo actúa en instalaciones de antes de la v7.67: después, `onbFinish` siempre pone la marca. Un respaldo trae el 30 y no trae la marca (está fuera de `S`).
 - Es Y25 y es la 70-Q23 del PRO (spec del PRO 6q.10, l. 3090): **una sola pregunta para las dos**. La letra que elija Wilmer cierra también la 70-Q23.
 - Los números son de E20 (**corrido** en el PRO con reloj fijo: `proBox` el 10, 20 y 23 de octubre con el día 30 y con el 15; `free` ₡650,000 y `G` ₡35,000 anotado el 18, como en la 70-Q23). Las fotos Y25 son el PRO tal cual. Un gasto entre el 1 y el 15 cuenta en `G` con el 30 y no con el 15 (70-Q23; no está en el ejemplo).
 - Sin el PRO prendido, «Por día» divide entre los días del período entero (6o.1 a): el efecto es sobre todo las fechas (**inferido**, de la revisión; no corrido).
