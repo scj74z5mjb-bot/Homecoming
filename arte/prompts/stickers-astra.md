@@ -42,9 +42,9 @@ THE 26 (number · shape · sticker colour / text colour · text · object · wea
 07 · B oval · indigo / off-white · 6 MESES · six calendar pages fanned · shiny
 08 · B oval · indigo / off-white · 52 SEMANAS · a wall calendar with twelve torn pages beside it · crease
 09 · C pill · light blue / ink · PRIMER AHORRO · a small glass jar with three coins · lifted
-10 · C pill · light blue / ink · 1 MES · one cushion · shiny
-11 · C pill · light blue / ink · 2 MESES · two cushions stacked · crease
-12 · C pill · light blue / ink · 3 MESES · three cushions stacked · lifted
+10 · C pill · light blue / ink · 1 MES · one bed mattress · shiny
+11 · C pill · light blue / ink · 2 MESES · two bed mattresses stacked · crease
+12 · C pill · light blue / ink · 3 MESES · three bed mattresses stacked · lifted
 13 · D blob · indigo / off-white · PLATA EXTRA · one coin coming down on a small parachute · shiny
 14 · D blob · indigo / off-white · 5 EXTRAS · five coins on parachutes · crease
 15 · A star · apricot / ink · 8 HORAS · the attached hourglass, sand 5% in the bottom bulb · shiny
