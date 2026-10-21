@@ -414,3 +414,13 @@ Comparado con el spec (20 oct, ~00:17Z del 21): las tres del PRO calzan con `ori
 - La directora le preguntó por la coma. Wilmer, 2:52 a. m. (08:52:36Z): «Sin coma da igual».
 - Queda, en la lectura de la directora: el texto final es **«Tu ahorro de emergencia está abajo»**, sin coma, y entra en la v7.66.1. Si con «da igual» quiso decir que las dos formas le sirven, la versión sin coma es la correcta en español.
 - Falta el inglés (regla 7): no lo dijo. Lo propone App. Aviso T079.
+
+## 21 oct 2026, 2:53 a. m. a 2:57 a. m. CR (08:53Z a 08:57Z) · Mayúscula del mes, texto del gasto del año y «Siguiente paso» con cajitas (chat del project; lo pasó la directora)
+
+- Wilmer, 2:53 a. m. CR (08:53:07Z): «También olvidaste poner todos los meses con la mayúscula al inicio». La directora le explicó la norma de la RAE (los meses van con minúscula). A las 2:53 a. m. (08:53:42Z): «Ahhh ok ok entonces todo bien».
+- A las 2:54 a. m. (08:54:17Z), con una captura de la hoja «Riteve» (gasto del año; la cajita «Mes» dice «marzo»): «Aqui si quiero».
+- Queda: **en la cajita «Mes», el mes va con mayúscula cuando es el valor solo** («Marzo»). Dentro de las frases sigue con minúscula («Se paga en marzo»).
+- A las 2:57 a. m. (08:57:06Z): «A». Según la directora, el texto del gasto del año pasa a **«Si empezás hoy de cero: ₡2,417 al mes durante 6 meses, hasta marzo.»** Hoy, en la captura, dice «Si empezás hoy de cero: ₡2,417 al mes hasta marzo.». La cuenta no cambia (sigue la regla 6e7 B). Tablero no vio la tarjeta con las opciones.
+- A las 2:54 a. m. (08:54:55Z), con una captura de la hoja «Siguiente paso: tres meses» (el título, el monto y dos frases, sin cajitas): «Este por que no tiene cajitas».
+- Queda, según la directora: esa hoja se rediseña con cajitas, y se revisan todas las hojas para la v7.66.2.
+- Lo mismo que antes: falta el inglés de los textos nuevos (regla 7), lo propone App. Aviso T080.
