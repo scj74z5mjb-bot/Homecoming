@@ -1,8 +1,12 @@
-"""v7661test.py · v7.66.1 (spec 6p, 21 oct): la página no se sube bajo la barra de estado del iPhone.
+"""v7661test.py · v7.66.1 (spec 6p, 21 oct): arriba, el encabezado, la barra de estado del iPhone y «Cambiar».
 Simula el inset de arriba con CDP (Emulation.setSafeAreaInsetsOverride; solo Chromium, no hay WebKit con esto), 62 px como el iPhone 17 Pro Max,
 a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y usa assert.
 
-  B  sin salto: con una hoja abierta (arriba del todo y con la página corrida 200 px), con una confirmación y con el recorrido, el encabezado
+  A  6p.1 (A2, Wilmer 21 oct «A2»): a 440x956 con inset, en la bienvenida, Hoy y Armá tu plan, lo de arriba del encabezado (logo, tema,
+     idioma, ajustes) queda AIRE=48 px o más debajo de la barra                falla con ab39654: 12 px
+  S  6p.1 a: como instalada con inset 0 (modelo: las reglas @media (display-mode: standalone) de la página se copian a una hoja sin condición,
+     porque Chromium no emula display-mode), lo de arriba queda a 48 px o más   falla con ab39654: 12 px
+  B  6p.2, sin salto: con una hoja abierta (arriba del todo y con la página corrida 200 px), con una confirmación y con el recorrido, el encabezado
      queda donde estaba; al cerrar, también.                                    falla con ab39654: salta -62 (el body fijo pierde el padding de :root)
   C  ningún antepasado del encabezado (html, body, .app, header) tiene filter, backdrop-filter, transform ni will-change (guarda; lo borroso de la
      captura de Wilmer no viene de la página)
@@ -10,10 +14,13 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
   E  sin inset (compu, Android) el encabezado queda igual que en la v7.66: arriba en 0 y los controles a 12 px (guarda)
   F  el hueco del recorrido calza con lo que ilumina, con inset (guarda)
   G  sin errores de consola
-  H  a 402x874 con inset, cuando el recorrido corre la página, lo iluminado no queda bajo la barra   falla con ab39654: el hueco arranca en y=5
+  H  6p.1 c: a 402x874 con inset, cuando el recorrido corre la página, lo iluminado queda debajo de la barra y del aire (inset + 48)
+     y el hueco no entra en la barra                                          falla con ab39654: lo iluminado en y=14, el hueco en y=5
+  J  6p.3: en todas las hojas, a 440, 390 y 320, «Cambiar» termina a la derecha con los montos de su caja (±2 px)   falla con ab39654: -93 px en la hoja de cada deuda
+  K  6p.3: en todas las hojas, el dibujo de arriba (.card-art) no tapa ninguna caja con borde                       falla con ab39654: 22 px sobre «Sus datos»
 
-No mide lo borroso de arriba (el desenfoque de iOS 26; Chromium no lo dibuja) ni cuánto aire va arriba: eso espera la decisión de Wilmer (spec 6p).
-No comprobado en iPhone.
+No mide lo borroso de arriba (el desenfoque de iOS 26; Chromium no lo dibuja): A y S miden que lo de arriba quede fuera de lo que midió la captura
+de Wilmer (34 px debajo de la barra) con el aire elegido. No comprobado en iPhone.
 
 Uso (desde pruebas/):  CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7661test.py [carpeta-de-la-app o index.html]   (o APP=...)
                        INSET=59 python v7661test.py    otro inset
@@ -27,6 +34,7 @@ _a = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get('APP')) or os.path.jo
 _a = os.path.abspath(_a)
 APP = 'file://' + (os.path.join(_a, 'index.html') if os.path.isdir(_a) else _a)
 INSET = int(os.environ.get('INSET', '62'))
+AIRE = 48   # 6p.1, A2
 W, H = 440, 956
 UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 LISTO = "S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};"
@@ -43,6 +51,19 @@ DER = r"""()=>{const o=new Set();for(let y=290;y<=360;y+=10)for(const e of docum
  if(s.position!=='static'||/^(BUTTON|A|IMG|svg|INPUT)$/.test(e.tagName))o.add((e.id||e.className||e.tagName).toString().slice(0,30)+':'+s.position);}return [...o];}"""
 HUECO = r"""()=>{if(tourI<0)return null;const el=tourEl(),h=document.getElementById('tourHole');if(!el||!h)return null;const a=el.getBoundingClientRect(),b=h.getBoundingClientRect();
  return {objetivo:[+a.top.toFixed(1),+a.bottom.toFixed(1)],hueco:[+b.top.toFixed(1),+b.bottom.toFixed(1)],dCentro:+(((b.top+b.bottom)-(a.top+a.bottom))/2).toFixed(1)};}"""
+HOJAS = ["shMonth()","shTotal()","shSettings()","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')",
+         "shYearly(S.yearly[0].id)","shYearlyView(S.yearly[0].id)","shHist('d1')","shHist('d2')","shHist('d3')","shSyncJoin()","shAlbum()","shPays()","shWay()",
+         "shSetField('name')","shSetField('sal')","shIng(true)","shIng(false)","shSetField('pay')","shPerDay()","shMove()","shCuotas()","shFundLog()","shWhy()","shSavNext()"]
+HOJA = r"""()=>{const sh=document.getElementById('sheet');const R=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom}};const ri=v=>[v.l,v.t,v.r,v.b].map(Math.round);
+ const res={cambiar:[],solape:[]};
+ for(const b of sh.querySelectorAll('.rc-edit')){if(!b.offsetParent)continue;const row=b.parentElement;const box=row.closest('.result,.dv')||row.parentElement;
+   const vals=[...box.querySelectorAll('.runway strong')].filter(x=>x.offsetParent).map(x=>R(x).r);const ref=vals.length?Math.max(...vals):R(row.nextElementSibling||row).r;
+   res.cambiar.push({fila:row.className,cambiar:ri(R(b)),derechaMontos:Math.round(ref),dif:Math.round(R(b).r-ref)});}
+ for(const a of sh.querySelectorAll('.card-art')){if(!a.offsetParent)continue;const ar=R(a);
+   for(const e of sh.querySelectorAll('*')){if(!e.offsetParent||e.contains(a)||a.contains(e))continue;const s=getComputedStyle(e);if(!(parseFloat(s.borderTopWidth)>0&&s.borderTopStyle!=='none'))continue;
+     const er=R(e);const ix=Math.min(ar.r,er.r)-Math.max(ar.l,er.l),iy=Math.min(ar.b,er.b)-Math.max(ar.t,er.t);if(ix>1&&iy>1)res.solape.push({caja:(e.id||e.className||e.tagName).toString().slice(0,30),arte:ri(ar),cajaRect:ri(er),tapa:Math.round(iy)});}}
+ return res;}"""
+STANDALONE = r"""()=>{let t='';for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs)if(r.media&&/standalone/.test(r.media.mediaText))for(const x of r.cssRules)t+=x.cssText+'\n';}const st=document.createElement('style');st.textContent=t;document.head.appendChild(st);return t.length;}"""
 INS = "()=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top,0px);width:1px';document.body.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h}"
 
 
@@ -75,10 +96,15 @@ async def main():
             ctx, pg, errs = await abrir(b, tema, INSET)
             R[f'{tema}-inset-medido'] = await pg.evaluate(INS)
             await tema_(pg, tema)
+            m = await pg.evaluate(MED); chk(f'A-{tema}-bienvenida', m['arribaDeControles'] - INSET >= AIRE, {'aire': m['arribaDeControles'] - INSET, **m})
             anc = await pg.evaluate(ANC); chk(f'C-{tema}-antepasados-bienvenida', not anc, {'v': anc})
             d = await pg.evaluate(DER); chk(f'D-{tema}-borde-derecho-bienvenida', not d, {'v': d})
             await pg.evaluate(LIMPIO); await tema_(pg, tema); await pg.wait_for_timeout(300)
             anc = await pg.evaluate(ANC); chk(f'C-{tema}-antepasados-hoy', not anc, {'v': anc})
+            m = await pg.evaluate(MED); chk(f'A-{tema}-hoy', m['arribaDeControles'] - INSET >= AIRE, {'aire': m['arribaDeControles'] - INSET, **m})
+            await pg.evaluate("wiz=null;wizOpen()"); await pg.wait_for_timeout(400)
+            m = await pg.evaluate(MED); chk(f'A-{tema}-arma-tu-plan', m['arribaDeControles'] - INSET >= AIRE, {'aire': m['arribaDeControles'] - INSET, **m})
+            await pg.evaluate("wiz=null;" + LIMPIO); await pg.wait_for_timeout(300)
             # B · hoja, arriba del todo y con la página corrida
             for y in (0, 200):
                 await pg.evaluate(f"closeSheet(true);window.scrollTo(0,{y})"); await pg.wait_for_timeout(250)
@@ -115,8 +141,27 @@ async def main():
                 r = await pg.evaluate("()=>{if(tourI<0)return null;const h=document.getElementById('tourHole').getBoundingClientRect(),a=tourEl().getBoundingClientRect();return {paso:tourI,objetivoArriba:Math.round(a.top),huecoArriba:Math.round(h.top),pgY:pgY()}}")
                 if not r: break
                 pasos.append(r); await pg.evaluate("tourStep(1)"); await pg.wait_for_timeout(1600)
-            chk(f'H-{tema}-recorrido-402-bajo-la-barra', bool(pasos) and all(x['huecoArriba'] >= INSET for x in pasos), {'pasos': pasos, 'errores': e2})
+            chk(f'H-{tema}-recorrido-402-bajo-la-barra', bool(pasos) and all(x['huecoArriba'] >= INSET and (x['pgY'] == 0 or x['objetivoArriba'] >= INSET + AIRE) for x in pasos), {'pasos': pasos, 'errores': e2})
             await ctx.close()
+            # S · como instalada con inset 0
+            ctx, pg, e4 = await abrir(b, tema, 0); await tema_(pg, tema)
+            n = await pg.evaluate(STANDALONE); await pg.wait_for_timeout(100)
+            m = await pg.evaluate(MED); chk(f'S-{tema}-instalada-inset-0', m['arribaDeControles'] >= AIRE and not e4, {'reglasStandalone': n, **m, 'errores': e4})
+            await ctx.close()
+            # J y K · «Cambiar» y el dibujo en todas las hojas
+            for w, h in ((440, 956), (390, 844), (320, 568)):
+                ctx, pg, e5 = await abrir(b, tema, 0, w, h)
+                await pg.evaluate(LIMPIO); await tema_(pg, tema)
+                malJ, malK, vistos = [], [], 0
+                for hj in HOJAS:
+                    await pg.evaluate("closeSheet(true);" + hj); await pg.wait_for_timeout(450)
+                    r = await pg.evaluate(HOJA)
+                    vistos += len(r['cambiar'])
+                    malJ += [[hj, x] for x in r['cambiar'] if abs(x['dif']) > 2]
+                    malK += [[hj, x] for x in r['solape']]
+                chk(f'J-{tema}-{w}-cambiar-a-la-derecha', vistos > 0 and not malJ, {'cambiarVistos': vistos, 'mal': malJ})
+                chk(f'K-{tema}-{w}-dibujo-sin-tapar', not malK and not e5, {'mal': malK, 'errores': e5})
+                await ctx.close()
             # E · sin inset
             ctx, pg, e3 = await abrir(b, tema, 0); await tema_(pg, tema)
             m = await pg.evaluate(MED)
