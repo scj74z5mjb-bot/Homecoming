@@ -359,6 +359,7 @@ Si la 3 queda en B, el título de la tarjeta y la hoja de B dicen «lo que vence
   - *B·a · Manda el mes de la fila.* El interés y la póliza siguen siendo los de noviembre aunque pongás otra fecha. La fecha solo dice qué día pagaste. Cambia dos reglas tuyas, solo en esa hoja: «Ya pagué con el interés del mes» (U2) y «la póliza que falta» (8e.4), que hoy siguen la fecha.
   - *B·b · Manda la fecha, como en la hoja de siempre.* *Costo:* si ponés una fecha de octubre, el interés que se anota es ₡0 y «Terminás» dice un mes antes de lo cierto (jul. 2028 en vez de ago. 2028).
   - *Recomiendo B·a:* la hoja dice «Pagos de noviembre»; con B·b, una fecha de octubre la vuelve un pago de octubre sin avisar.
+- *Un dato de la hoja de noviembre:* dos frases de «Ya pagué» dicen «este mes»: «Si no pagás más este mes, la deuda sube» (cuando el pago no alcanza para los intereses) y «Los intereses de este mes ya están en tu pago del {date}». En la hoja de noviembre, «este mes» es noviembre, aunque el 30 de octubre se lea como octubre. Son textos tuyos y no cambian.
 
 **C · La tarjeta solo se cierra.** «Sí» y «Todavía no» hacen lo mismo: la tarjeta se va hasta tu próximo día de pago. El 1 de noviembre Hoy te pide los pagos como siempre.
 - *Costo:* si ya pagaste y decís «Sí», el 1 de noviembre la app igual te pide ese pago y lo anotás otra vez. La respuesta no cambia nada. Sin cuenta nueva.
@@ -373,6 +374,7 @@ Si la 3 queda en B, el título de la tarjeta y la hoja de B dicen «lo que vence
 - «toca pagar el {day}» es `due_day`. Con la 3 en B la fila lleva mes: ver la nota de la pregunta 3.
 - Fotos 1A y 1B: los montos son de E2 (**corrido**). Los ₡28,000 son de E8c y E12, los ₡39,000 de E11b, los ₡1,433 de E8e y los ₡27,433 de E8d (**emulado**).
 - «El orden» con la 1 B (pagada, no anotada; R3) está en N4. «Ojo con las tres» es **inferido**.
+- «Este mes» (versión 6.2, N4 de la revisión de la 6.1): `pay_int_over` y `pay_int_done` (:1075 y :1073; en inglés :1485 y :1483). Va como dato, sin pregunta: el texto de `pay_int_over` lo decidió Wilmer (U2) y no se toca.
 - B·a y B·b (versión 6.2, R1 de la revisión de la 6.1): la regla y sus números están en el conflicto 12 («La fecha en la hoja de noviembre»). El costo de B·b es **corrido** por la revisión (`mut_sync_fecha` de `e19b_rev.py`: ₡0) y emulado en E19_anotado (jul. 2028). No es una pregunta más: va dentro de la 1.
 
 ### Pregunta 2 · El día de pago en la bienvenida
