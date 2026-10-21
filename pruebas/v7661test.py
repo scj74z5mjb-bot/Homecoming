@@ -101,7 +101,7 @@ async def tema_(pg, t):
 
 SOLO = set(os.environ.get('SOLO', '').replace(' ', '').split(',')) - {''}
 def quiere(g): return not SOLO or g in SOLO
-FRASE_AHORRO = {'es': 'Tu ahorro de emergencia está abajo.', 'en': 'Your emergency savings are below.'}   # 6p.6: la frase, en un solo lugar
+FRASE_AHORRO = {'es': 'Tu ahorro de emergencia está abajo.', 'en': 'Your emergency savings are further down.'}   # 6p.6: la frase, en un solo lugar
 AHORRO = {'es': {'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. ' + FRASE_AHORRO['es'],
                  'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día. ' + FRASE_AHORRO['es']},
           'en': {'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. ' + FRASE_AHORRO['en'],

@@ -37,8 +37,8 @@ TX = {
     'en': {'day_eb': 'Per day', 'day_sub': 'of the month, evenly', 'day_about': 'about {amount}', 'day_days': 'Over {n} days, payday to payday',
            'day_per': '{amount} a day', 'day_round': 'Rounded',
            'day_close': 'This is an even split, not what you have today. If you spend more one day, the others get less.',
-           'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. Your emergency savings are below.',
-           'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day. Your emergency savings are below.',   # v7.66.1 · spec 6p.6
+           'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. Your emergency savings are further down.',
+           'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day. Your emergency savings are further down.',   # v7.66.1 · spec 6p.6
            'ing_month': 'Each month', 'ing_agui': 'Aguinaldo', 'ing_agui_when': 'arrives in December', 'ing_quin': 'If you are paid twice a month, add both.',
            'ing_sug_h': 'With your aguinaldo, I suggest', 'ing_sug_fund': 'To your savings', 'ing_sug_debt': 'To {name}', 'ing_sug_you': 'For you',
            'f_salary': 'What comes in each month', 'f_payday': 'Payday', 'agui_amount': 'Aguinaldo amount', 'r_change': 'Change', 'save': 'Save',
