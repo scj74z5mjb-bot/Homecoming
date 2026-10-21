@@ -275,7 +275,7 @@ return {N,nodos,dinero,lista,titulo,filas,total,tarjeta,tarjetaArriba,numArriba,
 ROWS_ES = ['Te llega al mes', 'Lo básico', 'Tus deudas', 'Ahorro de emergencia', 'Gastos del año']
 FONDO_RE = r'^(Ahorro de emergencia|Emergency savings)$'
 DEUDAS_RE = r'^(Tus deudas|Your debts)$'
-INGRESO_RE = r'^(Te llega al mes|What comes in each month)$'
+INGRESO_RE = r'^(Te llega al mes|What comes in each month|Monthly income)$'
 # las filas del recibo de Hoy (6l R: «No entra: nombres nuevos en el recibo»; en inglés solo cambia la primera)
 RECIBO_ES = ['Te llega al mes', 'Lo básico (tu cálculo)', 'Pago a deudas', 'Ahorro', 'Gastos del año (una parte cada mes)']
 RECIBO_EN = ['What comes in each month', 'Essentials (your estimate)', 'Debt payments', 'Savings', 'Yearly costs (a share each month)']
@@ -351,7 +351,7 @@ async def fila(pg, regex):
 async def leer_lista(pg):
     """la lista de Tu plata: filas (etiqueta, subtítulo, monto) y el total; ingreso − filas"""
     return await pg.evaluate("""(()=>{const L=__rt.lista();const fs=__rt.filas(L).map(f=>({label:f.label,sub:f.sub,monto:f.monto,texto:f.texto}));const T=__rt.total(L);
-      const ing=fs.find(f=>/^(Te llega al mes|What comes in each month)$/i.test(f.label));
+      const ing=fs.find(f=>/^(Te llega al mes|What comes in each month|Monthly income)$/i.test(f.label));
       const resta=ing&&ing.monto!=null?fs.filter(f=>f!==ing).reduce((a,f)=>a-(f.monto==null?0:Math.abs(f.monto)),ing.monto):null;
       return {titulo:__rt.titulo(L),filas:fs,ingreso:ing?ing.monto:null,resta,total:T?T.valor:null,totalTexto:T?T.texto:null,arriba:__rt.arriba(),signos:__rt.signos(L)};})()""")
 
@@ -371,7 +371,7 @@ async def leer_todo(pg):
     await ir(pg, 'savings')
     L = await leer_lista(pg)
     # v7.66 · spec 6o.1 (C7): «Por semana» se fue; en su lugar la cajita «Por día» de Tu mes (#mnDay), «unos ₡X»
-    sem = await pg.evaluate("(()=>{const c=document.querySelector('#view #mnDay .num');const m=c?__rt.N(c.textContent).match(/(unos|about) ([₡$][\\d,]+)/):null;return m?__rt.dinero(m[2]):null})()")
+    sem = await pg.evaluate("(()=>{const c=document.querySelector('#view #mnDay .num');const m=c?__rt.N(c.textContent).match(/(unos |about )?([₡$][\\d,]+)/):null;return m?__rt.dinero(m[2]):null})()")   # v7.70, 6q.8 1 A: la cajita va sin «unos"
     h, rec = await leer_hoy_y_recibo(pg)
     await ir(pg, 'savings')
     return {'lista': L, 'hoy': h, 'recibo': rec, 'por_dia': (rec or {}).get('por_dia'), 'por_semana': sem}
@@ -560,7 +560,8 @@ async def r05(nueva):
         r = await pg.evaluate(f"""(()=>{{const re=new RegExp({json.dumps(FONDO_RE)},'i');const f=__rt.filas().find(f=>re.test(f.label));if(!f)return null;
           return Object.assign(__rt.montoAlMes(f.el),{{partidas:__rt.partidas(f.el),renglonesEtiqueta:__rt.renglonesEtiqueta(f.el,re)}},__rt.renglonesFila(f.el))}})()""")
         R[nombre] = r
-        R['ok_' + nombre + '_monto_arriba_al_mes_abajo'] = bool(r) and r.get('alMes') and r.get('renglonesMonto') == 1 and r.get('renglonesAlMes') == 1 and r.get('alMesAbajo') is True and m in r.get('texto', '')
+        # v7.70, spec 6q.8 23 A: debajo del monto del ahorro ya no va «al mes»
+        R['ok_' + nombre + '_monto_sin_al_mes_abajo'] = bool(r) and not r.get('alMes') and m in r.get('texto', '')
         R['ok_' + nombre + '_no_mas_renglones_que_hoy'] = bool(r) and r['renglones'] <= tope
         R[nombre + '_renglones'] = [r['renglones'] if r else None, tope]
         R['ok_' + nombre + '_sin_palabras_partidas'] = bool(r) and r['partidas'] == []
@@ -929,7 +930,9 @@ async def r17(nueva):
        En 390 × 844, 360 × 740 y 320 × 568 el título de la lista y «Te llega al mes» quedan dentro del marco y la tarjeta del recorrido no tapa el título.
        A 390 × 844 (ES y EN) las 5 filas y el total quedan dentro del marco. Más bajo, 6l G corta lo muy alto entre dos filas: solo se imprime."""
     R = {}; E = []
-    TXT = {'es': ('Tu mes', 'Lo que te llega, menos lo que sale, es lo que te queda.'), 'en': ('Your month', 'What comes in, minus what goes out, is what you have left.')}
+    # v7.70, spec 6q.8 23 A: la frase del ✓ pasa de «Tu mes» al consejo (ct_mn2_b)
+    TXT = {'es': ('Tu mes', 'Lo que te llega, menos lo que sale, es lo que te queda. El ✓ aparece solo cuando anotás el pago o lo que apartaste.'),
+           'en': ('Your month', 'What comes in, minus what goes out, is what you have left. The ✓ appears only when you record the payment or what you set aside.')}
     for W, H, lang in ((390, 844, 'es'), (360, 740, 'es'), (320, 568, 'es'), (390, 844, 'en'), (320, 568, 'en')):
         k = f'{W}x{H}_{lang}'
         ctx, pg, errs = await nueva(W=W, H=H, estado=BASE(lang=lang))
@@ -937,7 +940,7 @@ async def r17(nueva):
         ok_d = await tocar(pg, "document.querySelector('#view [data-action=tour]')", 'tour', 1500)
         if ok_d:
             await pg.click('#tourNext'); await quieto(pg, 500, 6000)
-        q = await pg.evaluate("""(()=>{const box=__rt.caja,L=__rt.lista(),eb=L?L.querySelector('.eyebrow,h2,h3'):null,fs=__rt.filas(L),f=fs.find(f=>/^(Te llega al mes|What comes in each month)$/i.test(f.label)),T=__rt.total(L);
+        q = await pg.evaluate("""(()=>{const box=__rt.caja,L=__rt.lista(),eb=L?L.querySelector('.eyebrow,h2,h3'):null,fs=__rt.filas(L),f=fs.find(f=>/^(Te llega al mes|What comes in each month|Monthly income)$/i.test(f.label)),T=__rt.total(L);
           const lit=typeof tourEl==='function'?tourEl():null;
           const entera=!!lit&&!!L&&(lit===L||(L.contains(lit)&&lit.contains(eb)&&fs.length>0&&fs.every(x=>lit.contains(x.el))));
           return {t:__rt.N((document.getElementById('tourT')||{}).textContent),b:__rt.N((document.getElementById('tourB')||{}).textContent),marco:__rt.marco(),lista:box(L),titulo:box(eb),ingreso:f?f.caja:null,
@@ -980,7 +983,7 @@ async def r18(nueva):
     R['ok_sin_when_you_get_paid'] = not R['when_you_get_paid']
     L = await leer_lista(pg)
     R['primera_fila'] = L['filas'][0]['label'] if L['filas'] else None
-    R['ok_fila_what_comes_in_each_month'] = R['primera_fila'] == 'What comes in each month'
+    R['ok_fila_monthly_income'] = R['primera_fila'] == 'Monthly income'   # v7.70, spec 6q.8 7 A
     rec = None   # spec 6l T6 opción A: el recibo de Hoy se quitó (antes ok_recibo_what_comes_in_each_month y ok_recibo_lo_demas_igual)
     # la hoja del ingreso: desde la fila «What comes in each month» de «Your month» (antes, desde el «Change» del recibo)
     hj = None
@@ -1007,7 +1010,7 @@ async def r19(nueva):
             await ir(pg, 'savings')
             q = await pg.evaluate("""(()=>{const L=__rt.lista();if(!L)return null;const l=L.getBoundingClientRect(),fs=__rt.filas(L),T=__rt.total(L);
               const fuera=[...L.querySelectorAll('*')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.width>0&&(r.left<l.left-0.5||r.right>l.right+0.5||r.right>innerWidth+0.5)).map(([e])=>e.tagName+'.'+e.className+' '+__rt.N(e.textContent).slice(0,20));
-              return {filas:fs.length,total:!!T,ingreso:fs.some(f=>/^(Te llega al mes|What comes in each month)$/i.test(f.label)),fuera,partidas:__rt.partidas(L),ancho:document.documentElement.scrollWidth,vw:innerWidth}})()""")
+              return {filas:fs.length,total:!!T,ingreso:fs.some(f=>/^(Te llega al mes|What comes in each month|Monthly income)$/i.test(f.label)),fuera,partidas:__rt.partidas(L),ancho:document.documentElement.scrollWidth,vw:innerWidth}})()""")
             R[k] = q
             R[f'ok_{k}_cinco_filas_y_total'] = bool(q) and q['filas'] == 5 and q['total'] and q['ingreso']
             R[f'ok_{k}_nada_se_sale'] = bool(q) and q['fuera'] == [] and q['ancho'] <= q['vw']
@@ -1058,7 +1061,7 @@ async def rc1(nueva):
        («No entra: nombres nuevos en el recibo»)."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
-    R['ok_arriba'] = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba();return !!c&&/^Lo que te queda$/i.test(__rt.N(c.querySelector('.eyebrow').textContent))&&__rt.arriba()===41292&&!/Por semana/.test(c.textContent)&&!!document.querySelector('#view #mnDay')&&__rt.N(document.querySelector('#view #mnDay').textContent).includes('unos ₡'+(Math.floor(Math.floor(41292/paydays().days)/100)*100).toLocaleString('en-US'))})()")
+    R['ok_arriba'] = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba();return !!c&&/^Lo que te queda$/i.test(__rt.N(c.querySelector('.eyebrow').textContent))&&__rt.arriba()===41292&&!/Por semana/.test(c.textContent)&&!!document.querySelector('#view #mnDay')&&__rt.N(document.querySelector('#view #mnDay').textContent).includes('₡'+(Math.floor(Math.floor(41292/paydays().days)/100)*100).toLocaleString('en-US'))&&!/unos/.test(document.querySelector('#view #mnDay').textContent)})()")   # v7.70, 6q.8 1 A
     b = await fila(pg, r'^Lo básico$')
     R['ok_lo_basico_800000'] = bool(b) and b['monto'] == 800000
     ab = await tocar(pg, fila_js(r'^Lo básico$'), 'b')
