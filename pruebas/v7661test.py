@@ -29,6 +29,13 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
      6 meses, hasta marzo.»; con 8 meses (nov. n=2, dic. n=3, ene., mar., jun., ago., sept. n=12, oct. sin línea) × 5 montos, ES y EN, la línea es
      la que sale del spec (linea_n: n = meses que faltan + 1, techo(monto ÷ n), solo si es más que monto ÷ 12); yv_start_one y yv_start
      en los dos idiomas; sin errores (solo de noche)                         falla con ab39654: «… al mes hasta marzo.», 34 de 40 por idioma
+  L  6p.9 (Wilmer 21 oct: «quita la línea del fondo»; «A» para el pago marcado): a 390x844 y 440x956, de noche y de día, en las 4 pestañas,
+     38 hojas y los 6 pasos de Armá tu plan (datos de ejemplo, reloj fijo): ninguna raya doble (dos rayas a menos de 24 px sin nada entre ellas)
+     ni raya de fondo sin nada debajo hasta el borde de su tarjeta, caja u hoja; el Préstamo Popular abierto desde su pago del 15 de setiembre en
+     Progreso y el anillo de «Lo que debés» con cada pedazo tocado: entre filas hay raya, la última no lleva, y la fila marcada tiene fondo
+     --accent-soft, sin esquinas redondas ni relleno a los lados (el texto donde el de las otras)
+                                     falla con ab39654: doble en Progreso (Carro y «Ver los 5 pagos», 13 px), raya de fondo en «Más» y en el
+                                     paso 4, y la fila marcada con esquinas de 12 px y el texto corrido 10 px (en la hoja y en el anillo)
   J  6p.3: en todas las hojas, a 440, 390 y 320, «Cambiar» termina a la derecha con los montos de su caja (±2 px); se mide lo que se ve:
      la palabra si la píldora es del color de la caja, la píldora si no   falla con ab39654: -93 px en la hoja de cada deuda
   K  6p.3: en todas las hojas, el dibujo de arriba (.card-art) no tapa ninguna caja con borde                       falla con ab39654: 22 px sobre «Sus datos»
@@ -134,6 +141,67 @@ def linea_n(lg, mes, monto):
     return f'If you start from zero today: {m} a month for {n} ' + ('month' if n == 1 else 'months') + f', until {MESES[lg][mes - 1]}.'
 
 
+# L · 6p.9: rayas. RAYAS mide, en una pestaña u hoja, cada raya de un solo lado (borde de arriba o de abajo, sin bordes a los lados: las cajas no
+# cuentan) y lo que se ve (texto, imágenes, cajitas, botones). dobles: dos rayas a menos de 24 px, solapadas, sin nada entre ellas.
+# colgando: una raya de abajo sin nada debajo hasta el borde de su tarjeta, caja u hoja. ultimos (solo informa): la última fila de una lista con raya.
+RAYAS = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return {error:'sin '+sel};
+ const vis=e=>{for(let x=e;x&&x!==document.body;x=x.parentElement){const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.05)return false;}return true;};
+ const caja=e=>{const s=getComputedStyle(e);return ['Top','Right','Bottom','Left'].every(k=>parseFloat(s['border'+k+'Width'])>0&&s['border'+k+'Style']!=='none');};
+ const sup=e=>{for(let x=e.parentElement;x&&x!==root;x=x.parentElement){if(x.classList.contains('card')||caja(x))return x;}return root;};
+ const nombre=e=>(e.id?'#'+e.id:'')+(e.className&&e.className.baseVal===undefined?'.'+String(e.className).trim().split(/\s+/).join('.'):'')||e.tagName;
+ const txt=e=>(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,28);
+ const L=[];
+ for(const e of root.querySelectorAll('*')){if(!e.getClientRects().length||!vis(e))continue;const s=getComputedStyle(e);
+   if(parseFloat(s.borderLeftWidth)>0&&s.borderLeftStyle!=='none'||parseFloat(s.borderRightWidth)>0&&s.borderRightStyle!=='none')continue;
+   const r=e.getBoundingClientRect();if(r.width<40)continue;
+   for(const k of ['Top','Bottom']){const w=parseFloat(s['border'+k+'Width']);if(!(w>0)||s['border'+k+'Style']==='none'||s['border'+k+'Style']==='hidden')continue;
+     const c=s['border'+k+'Color'];if(/rgba\(.*,\s*0\)$/.test(c)||c==='transparent')continue;
+     L.push({e,lado:k==='Top'?'arriba':'abajo',y:k==='Top'?r.top+w/2:r.bottom-w/2,x0:r.left,x1:r.right});}}
+ // lo que se ve: texto e imágenes
+ const C=[];const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=tw.nextNode()){if(!n.nodeValue.trim()||!vis(n.parentElement))continue;const rg=document.createRange();rg.selectNodeContents(n);for(const r of rg.getClientRects())if(r.width>0&&r.height>0)C.push({t:r.top,b:r.bottom,l:r.left,r:r.right,e:n.parentElement});}
+ for(const e of root.querySelectorAll('img,svg,canvas,input,select,textarea,.ring-dot,.cajita,.btn')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)C.push({t:r.top,b:r.bottom,l:r.left,r:r.right,e});}
+ const solapa=(a0,a1,b0,b1)=>Math.min(a1,b1)-Math.max(a0,b0);
+ const dobles=[],colgando=[];
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.e===b.e)continue;const dy=Math.abs(a.y-b.y);if(dy>=24)continue;
+   const ov=solapa(a.x0,a.x1,b.x0,b.x1);if(ov<0.5*Math.min(a.x1-a.x0,b.x1-b.x0))continue;
+   const y0=Math.min(a.y,b.y),y1=Math.max(a.y,b.y);
+   const entre=C.some(c=>c.b>y0+1&&c.t<y1-1&&solapa(c.l,c.r,Math.max(a.x0,b.x0),Math.min(a.x1,b.x1))>0);
+   if(!entre)dobles.push({a:[nombre(a.e),a.lado,txt(a.e)],b:[nombre(b.e),b.lado,txt(b.e)],dy:Math.round(dy*10)/10,y:Math.round(y0)});}
+ for(const l of L){if(l.lado!=='abajo')continue;const S=sup(l.e),sr=S.getBoundingClientRect();
+   const debajo=C.some(c=>S.contains(c.e)&&c.t>l.y+0.5&&solapa(c.l,c.r,l.x0,l.x1)>-1e9);
+   const masRayas=L.some(m=>m!==l&&S.contains(m.e)&&m.y>l.y+0.5);
+   if(!debajo&&!masRayas)colgando.push({raya:[nombre(l.e),txt(l.e)],superficie:nombre(S),aire:Math.round(sr.bottom-l.y)});}
+ const ultimos=[];for(const l of L){if(l.lado!=='abajo')continue;let sib=l.e.nextElementSibling;while(sib&&!(sib.getClientRects().length&&vis(sib)))sib=sib.nextElementSibling;
+   const prev=l.e.previousElementSibling;if(!sib&&prev&&prev.tagName===l.e.tagName||(!sib&&l.e.parentElement&&l.e.parentElement.classList.contains('doors')))ultimos.push({raya:[nombre(l.e),txt(l.e)],padre:nombre(l.e.parentElement)});}
+ return {rayas:L.length,dobles,colgando,ultimos};}"""
+# el pago o la deuda marcada (.dh-on, 6p.9 c): cada fila de la lista con su raya, su fondo, sus esquinas y su relleno
+FILAS = r"""(sel)=>{const rows=[...document.querySelectorAll(sel)].filter(e=>e.getClientRects().length);
+ const pr=document.createElement('div');pr.style.background='var(--accent-soft)';document.body.appendChild(pr);const soft=getComputedStyle(pr).backgroundColor;pr.remove();
+ const izq=e=>{const n=e.querySelector('.name');if(!n)return null;const rg=document.createRange();rg.selectNodeContents(n);const r=rg.getClientRects()[0];return r?Math.round(r.left):null;};
+ return {celeste:soft,filas:rows.map((e,i)=>{const s=getComputedStyle(e);return {i,on:e.classList.contains('dh-on'),ultima:i===rows.length-1,
+   raya:parseFloat(s.borderBottomWidth)>0&&s.borderBottomStyle!=='none'&&!/^rgba\(.*,\s*0\)$/.test(s.borderBottomColor),
+   radio:Math.max(...['TopLeft','TopRight','BottomLeft','BottomRight'].map(k=>parseFloat(s['border'+k+'Radius']))),padL:parseFloat(s.paddingLeft),padR:parseFloat(s.paddingRight),
+   fondo:s.backgroundColor,textoIzq:izq(e),texto:e.textContent.trim().slice(0,24)};})};}"""
+HOJAS_L = ["shMonth()","shCuotas()","shTotal()","shTotal();ringPick(0)","shFundLog()","shPerDay()","shMove()","shSavNext()","shWay()","shPays()","shInst()","shPay('d1')",
+           "shExtra()","shHist('d1')","shHist('d2','p4')","shHist('d3')","shWhy()","shAlbum()","shDebt('d1')","shDebt('')","shBudget()","shWhatIf()","shFund('add')",
+           "shYearlyView(S.yearly[0].id)","shYearly(S.yearly[0].id)","shEss()","shSettings()","shSetField('name')","shSetField('sal')","shSetField('pay')",
+           "shSetField('lang')","shSetField('theme')","shIng(true)","shIng(false)","shSync()","shCurrency()","shMore()","shSyncJoin()"]
+
+
+def filas_bien(m):
+    """6p.9 c: entre filas, raya; la última, sin; la marcada con fondo celeste, sin esquinas redondas y con el texto donde las otras."""
+    F = m['filas']; off = [f for f in F if not f['on']]; malo = []
+    for f in F:
+        if f['raya'] == f['ultima']: malo.append(['raya' if not f['raya'] else 'raya de fondo en la última', f['i'], f['texto']])
+        if f['on']:
+            if f['fondo'] != m['celeste']: malo.append(['fondo', f['fondo'], m['celeste']])
+            if f['radio'] > 0: malo.append(['esquinas', f['radio']])
+            if off and (f['padL'] != off[0]['padL'] or f['padR'] != off[0]['padR']): malo.append(['relleno', [f['padL'], f['padR']], [off[0]['padL'], off[0]['padR']]])
+            if off and f['textoIzq'] != off[0]['textoIzq']: malo.append(['texto corrido', f['textoIzq'], off[0]['textoIzq']])
+    return malo
+
+
 CT_HELP = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
 COMO = r"""()=>{const h=document.querySelector('#view .how');if(!h)return null;const dl=h.querySelector('.dl'),b=getComputedStyle(h,'::before'),v=document.getElementById('view');
  return {before:b.content,textoIzq:Math.round(dl.getBoundingClientRect().left),margen:Math.round(v.getBoundingClientRect().left+parseFloat(getComputedStyle(v).paddingLeft)),texto:dl.textContent};}"""
@@ -210,6 +278,40 @@ async def main():
             chk('N-claves', k == UNO, {'v': k, 'esperado': UNO})
             chk('N-sin-errores', not e9, {'errores': e9})
             await ctx.close()
+          if quiere('L'):
+            # L · 6p.9: rayas en las 4 pestañas, las hojas y Armá tu plan, a 390x844 y 440x956; y el pago y la deuda marcados (.dh-on)
+            for (w, h) in ((390, 844), (440, 956)):
+                ctx, pg, e10 = await abrir(b, tema, 0, w=w, h=h, reloj=RELOJ)
+                await pg.evaluate(f"window.HC_RESPALDO=true;S=sample();{LISTO}S.lang='es';save(true);render()"); await tema_(pg, tema)
+                vistas = [('tab:' + t, f"closeSheet(true);tab='{t}';render()", '#view') for t in ('today', 'debts', 'savings', 'progress')]
+                vistas += [('hoja:' + x, 'closeSheet(true);' + x, '#sheet') for x in HOJAS_L]
+                vistas += [('wiz:%d' % st, "closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}" % st, '.wiz') for st in range(6)]
+                malos, info = {}, {}
+                for n, js, sel in vistas:
+                    try: await pg.evaluate(js)
+                    except Exception as e: malos[n] = {'error': str(e)[:120]}; continue
+                    await pg.wait_for_timeout(420)
+                    m = await pg.evaluate(RAYAS, sel)
+                    if m.get('error') or m['dobles'] or m['colgando']: malos[n] = m
+                    if m.get('ultimos'): info[n] = m['ultimos']
+                await pg.evaluate("wiz=null;closeSheet(true);render()")
+                chk(f'L-{tema}-{w}-rayas', not malos, {'malos': malos, 'nVistas': len(vistas), 'ultimaFilaConRayaInfo': info})
+                # el Préstamo Popular abierto desde su pago del 15 de setiembre en Progreso (como en la captura de Wilmer)
+                await pg.evaluate("closeSheet(true);tab='progress';render()"); await pg.wait_for_timeout(400)
+                await pg.click('#paysCard [data-p="p4"]'); await pg.wait_for_timeout(700)
+                m = await pg.evaluate(FILAS, '#dhList .row-btn')
+                mal = filas_bien(m); n_on = sum(f['on'] for f in m['filas'])
+                chk(f'L-{tema}-{w}-pago-marcado', n_on == 1 and len(m['filas']) >= 2 and not mal, {'malo': mal, 'marcadas': n_on, **m})
+                # el anillo de «Lo que debés, deuda por deuda» con cada pedazo tocado, y sin tocar
+                await pg.evaluate("closeSheet(true);shTotal()"); await pg.wait_for_timeout(500)
+                np_ = await pg.evaluate("RING?RING.parts.length:0"); malr = []
+                for k in list(range(np_)) + [None]:
+                    await pg.evaluate(f"ringPick({'null' if k is None else k})"); await pg.wait_for_timeout(120)
+                    m = await pg.evaluate(FILAS, '#sheet .ring-rows .row-btn'); mal = filas_bien(m)
+                    if mal or (k is not None and not any(f['on'] for f in m['filas'])): malr.append({'pedazo': k, 'malo': mal, 'filas': m['filas']})
+                chk(f'L-{tema}-{w}-anillo', np_ >= 2 and not malr, {'pedazos': np_, 'malos': malr[:3]})
+                chk(f'L-{tema}-{w}-sin-errores', not e10, {'errores': e10})
+                await ctx.close()
           if any(quiere(g) for g in 'ABCDEFGHJKS'):
             ctx, pg, errs = await abrir(b, tema, INSET)
             R[f'{tema}-inset-medido'] = await pg.evaluate(INS)
