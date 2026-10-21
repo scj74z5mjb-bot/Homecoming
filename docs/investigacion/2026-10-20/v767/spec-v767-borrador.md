@@ -558,6 +558,7 @@ Todas con reloj fijo y zona `America/Costa_Rica`, a las 00:05, 10:00 y 23:55. La
 - **Mutaciones, cada una con el caso donde se ve:**
   - sin el campo `mes` (es M3): falla E1;
   - `payInt` con el mes de la fecha: intereses ₡0, falla E1;
+  - **`sync` (o `upd`) con el mes de la fecha** (versión 6, punto 4): falla con E1, porque el campo da ₡0 y no ₡26,145 después de escribir el monto (**corrido** en una copia del PRO que imita M1, E19 `m1_hoja_abre`). Con `PI0` y la póliza también por fecha, el campo ya abre en ₡0 (E19 `m1_hoja_hoy`);
   - la base de `payInt` por fecha: falla con E8b, el adelanto a medias (₡30,000 con ₡10,000 de intereses): el 3 de noviembre la hoja arranca en ₡15,545 y no en ₡16,145 (**emulado**). Con el adelanto entero no hay caso: no queda «Ya pagué» de noviembre;
   - `insLeft` por fecha: falla con un préstamo con póliza y un adelanto a medias (pide la póliza de noviembre otra vez);
   - F1 sin «o después»: con E1 y con E9 no se ve nada (**emulado**). Falla con E3 y «Sí» (la 4A): el 30 de octubre el Préstamo de octubre, ya pagado, pasa a «faltan ₡27,433» y «Terminás» a sept. 2027 (**emulado**, E8c). **Con las letras recomendadas (1B, 4D y el orden) no tiene caso en pantalla** (R9: la revisión probó E3 con la Visa anotada y después «Sí», y no cambia nada el 30 ni el 1). La regla se pide igual: deja la base verdadera;
@@ -612,6 +613,16 @@ Todas con reloj fijo y zona `America/Costa_Rica`, a las 00:05, 10:00 y 23:55. La
 10. **`dueThisMonth` y `dueBeforePayday` miran el mes de hoy.** `dueThisMonth` (:3105) da el día de la deuda en el mes de hoy; las filas de otro mes necesitan el de su mes (Y24). `dueBeforePayday` (:1924) ya mira el mes siguiente y esconde «Nada más que hacer hasta tu día de pago» el 30 de octubre; no cambia.
 11. **`okDate` y el campo de fecha no dejan fechas futuras** (:2707, :2674). Es la razón por la que M2 cuesta más que M1.
 12. **Los lugares que cambian con M1.** Pasan a `mesDe`: :1749 `monthRegular`, :1774 `d1State` (los pagos de antes del plan), :1782 `goneOf`, :2690 `insLeft` (por `monthRegular`), :2693 el `here` de `payInt`, :2797 `monthEnd` (el `startsWith` del atajo), :2940 y :3091 Armá tu plan, :3150–3151 `onTimeStreak`. Suman los adelantados («o después», F1′ y F1′ b), que no es un cambio de `startsWith`: :1793 `monthPayments` (`start`), :2793 `monthBase`, :1778 `d1State` (`st`), :2692 la base de `payInt` (pagos con fecha desde el 1 del mes, o `mesDe(p) >= M`) y :2797–2799 `monthEnd` (en toda deuda). :2794 `xcOf` (solo extra) no cambia. `paysSorted` (:2288), `payRow` (:2289) y el CSV (:2363) siguen por fecha. **Emulado** solo en parte (E8: `monthPayments`, `monthBase`, `d1State` y `monthEnd`); los demás, **inferido**.
+    - **La hoja misma (versión 6, punto 4).** `shPay(id, amount)` elige el mes en cuatro llamadas, y las cuatro tienen que recibir **el mes de la fila** (con la 1 B y la 5 A, la hoja de noviembre que se abre el 30 de octubre):
+
+      | Llamada en `shPay` (PRO) | Qué hace | Hoy usa |
+      |---|---|---|
+      | :2665 `PI0 = payInt(…)` | el campo «Intereses incluidos» al abrir | `today.slice(0,7)` |
+      | :2673 `field('pIns', …, insLeft(d, …))` | la póliza al abrir | `today.slice(0,7)` |
+      | :2681 `upd`: `payInt(d, tot, ins, …)` | lo que dice «baja tu deuda» | el mes de la fecha |
+      | :2684 `sync`: `insLeft(d, …)` y `payInt(…)` | corre con cada cambio del monto, la póliza o la fecha | el mes de la fecha |
+
+      **Corrido en copias del PRO que imitan M1 (E19, E1, la Tarjeta de noviembre el 30 de octubre, ₡55,500):** con las cuatro como hoy, el campo abre en ₡0 y «baja tu deuda» dice ₡55,500; con el mes de la fila solo al abrir (`PI0` y la póliza), abre en ₡26,145 pero al escribir el monto `sync` lo vuelve a ₡0; con el mes de la fila en las cuatro, ₡26,145 al abrir y después de escribir, y «baja tu deuda» dice ₡29,355. Que con ₡0 «Terminás» salte a jun. 2028 es **inferido** (es el «después» de la 5B, que sí está corrido sin M1). Cómo llega el mes a `shPay` (un tercer argumento, o leerlo de la fila) es del que construye; en E19 es una variable aparte (`HM`).
 13. **Validación del campo nuevo.** `okShared` (:3452–3465) revisa cada clave de un pago (`dt(p.date)`, `p.pre`, `p.to`…), y `okFile` (:3466) también. Un `mes` raro tiene que rechazarse como un `date` raro, con los textos de error que ya existen (v7.45).
 14. **«Borrar todo»** (:3661) borra `KEY`, `.wizPausa` y `.wiz`. Tiene que borrar `.yaPagaste`. El borrador de la bienvenida (`.onb`) lo maneja `onbDraft` (:1859) y no cambia.
 15. **El paso de la bienvenida.** Hoy es «Paso 3 de 3» (`total:3`, :1834); la v7.66 lo pasa a 3 de 4 (U6). El campo va en el paso del ingreso, sea cual sea su número (conflicto 5 de la v7.66).
