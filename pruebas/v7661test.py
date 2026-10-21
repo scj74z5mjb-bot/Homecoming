@@ -22,6 +22,9 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
   T  6p.6 (Wilmer 21 oct: «Tu ahorro de emergencia, está abajo - si»; «Sin coma da igual»): ct_mn1_b y ct_mn1n_b terminan en
      FRASE_AHORRO (ES y EN); en el recorrido de Tu plata, con lo básico y sin lo básico, a 440x956 y 320x568, el consejo se ve entero: la
      tarjeta dentro de la pantalla, el texto sin cortarse y nada encima       falla con ab39654: «sigue aquí, más abajo»
+  M  6p.7 (Wilmer 21 oct: «Aqui si quiero»): en la hoja del gasto del año (Riteve de los datos de ejemplo, marzo; reloj fijo 21 oct 2026),
+     la cajita «Mes» dice «Marzo» (ES) y «March» (EN), y la frase de arriba sigue en minúscula: «Se paga en marzo: faltan 5 meses.»
+                                                                              falla con ab39654: la cajita dice «marzo»
   J  6p.3: en todas las hojas, a 440, 390 y 320, «Cambiar» termina a la derecha con los montos de su caja (±2 px); se mide lo que se ve:
      la palabra si la píldora es del color de la caja, la píldora si no   falla con ab39654: -93 px en la hoja de cada deuda
   K  6p.3: en todas las hojas, el dibujo de arriba (.card-art) no tapa ninguna caja con borde                       falla con ab39654: 22 px sobre «Sus datos»
@@ -79,11 +82,12 @@ STANDALONE = r"""()=>{let t='';for(const sh of document.styleSheets){let rs;try{
 INS = "()=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top,0px);width:1px';document.body.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h}"
 
 
-async def abrir(b, tema, inset, w=W, h=H):
+async def abrir(b, tema, inset, w=W, h=H, reloj=None):
     ctx = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=3, is_mobile=True, has_touch=True, user_agent=UA, locale='es-CR', color_scheme=tema)
     pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
     pg.on('console', lambda m: errs.append('console:' + m.text[:160]) if m.type == 'error' else None)
+    if reloj: await pg.clock.install(time=reloj)
     cdp = await ctx.new_cdp_session(pg)
     await cdp.send('Emulation.setSafeAreaInsetsOverride', {'insets': {'top': inset, 'topMax': inset, 'left': 0, 'right': 0, 'bottom': 34 if inset else 0, 'bottomMax': 34 if inset else 0}})
     await pg.goto(APP); await pg.wait_for_timeout(400)
@@ -106,6 +110,9 @@ CONSEJO = r"""()=>{if(tourI<0)return null;const c=document.getElementById('tour'
  const enc=document.elementFromPoint((rb.left+rb.right)/2,(rb.top+rb.bottom)/2);
  return {texto:b.textContent,tarjeta:[r.left,r.top,r.right,r.bottom].map(Math.round),adentro:r.top>=0&&r.left>=0&&r.right<=innerWidth+0.5&&r.bottom<=innerHeight+0.5,
    cortado:b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1,encima:enc&&!c.contains(enc)?(enc.id||enc.className||enc.tagName).toString().slice(0,30):null};}"""
+RELOJ = '2026-10-21T10:00:00-06:00'   # 21 oct 2026 en Costa Rica
+ANUAL = r"""(lab)=>{const c=[...document.querySelectorAll('#yvCajitas .eyebrow')].find(e=>e.textContent===lab);const n=c&&c.parentElement.querySelector('.num');
+ const h=document.querySelector('#sheet .hint'),b=[...document.querySelectorAll('#sheet p.body')].map(e=>e.textContent);return {mes:n?n.textContent:null,arriba:h?h.textContent:null,linea:b};}"""
 CT_HELP = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
 COMO = r"""()=>{const h=document.querySelector('#view .how');if(!h)return null;const dl=h.querySelector('.dl'),b=getComputedStyle(h,'::before'),v=document.getElementById('view');
  return {before:b.content,textoIzq:Math.round(dl.getBoundingClientRect().left),margen:Math.round(v.getBoundingClientRect().left+parseFloat(getComputedStyle(v).paddingLeft)),texto:dl.textContent};}"""
@@ -148,6 +155,14 @@ async def main():
                         ok = c is not None and c['texto'] == AHORRO[lg][k] and c['adentro'] and not c['cortado'] and not c['encima'] and not e7
                         chk(f'T-{tema}-{lg}-{w}-{k}', ok, {'v': c, 'errores': e7})
                         await ctx.close()
+          if quiere('M'):
+            ctx, pg, e8 = await abrir(b, tema, 0, reloj=RELOJ)
+            for lg, lab, mes, arriba in (('es', 'Mes', 'Marzo', 'Se paga en marzo: faltan 5 meses.'), ('en', 'Month', 'March', 'Due in March: 5 months to go.')):
+                await pg.evaluate(f"S=sample();{LISTO}S.lang='{lg}';save(true);render()"); await tema_(pg, tema)
+                await pg.evaluate("closeSheet(true);shYearlyView(S.yearly.find(y=>y.name==='Riteve').id)"); await pg.wait_for_timeout(450)
+                v = await pg.evaluate(ANUAL, lab)
+                chk(f'M-{tema}-{lg}-riteve', v['mes'] == mes and v['arriba'] == arriba and not e8, {'v': v, 'esperado': [mes, arriba], 'errores': e8})
+            await ctx.close()
           if any(quiere(g) for g in 'ABCDEFGHJKS'):
             ctx, pg, errs = await abrir(b, tema, INSET)
             R[f'{tema}-inset-medido'] = await pg.evaluate(INS)
