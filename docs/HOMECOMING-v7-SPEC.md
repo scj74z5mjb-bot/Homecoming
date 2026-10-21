@@ -2225,10 +2225,10 @@ Base: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md` (rama Diseño,
 - **6m.3 · Densidad (LENGUAJE 3).** Siempre normal. Con pantalla de menos de 700 px de alto o de 375 de ancho se compacta; se decide al abrir y al girar, no al bajar. Nunca se achica la letra: se quita relleno o las cajitas van en columna. La letra grande espera W12.
 - **6m.6 · Arte en las hojas (LENGUAJE 16).** En las hojas, el arte va chico arriba a la derecha y nunca en franja. La franja de las pestañas entra con cada pantalla (v7.64).
 - **6m.7 · Rótulos (LENGUAJE 8; L32 3a).** Los de las cajitas van con mayúscula solo en la primera letra (CSS; el diccionario no cambia). «TU PRÓXIMO PAGO» y los rótulos de las tarjetas siguen en mayúscula.
-- **6m.8 · Íconos (LENGUAJE 10).** En las filas, solo el «?» de «¿Cómo funciona esta pantalla?».
+- **6m.8 · Íconos (LENGUAJE 10).** En las filas, solo el «?» de «¿Cómo funciona esta pantalla?». **v7.66.1: ese ícono se quitó (6p.5); las filas no llevan ícono.**
 - **6m.9 · Flechitas (LENGUAJE 11 y 29; W8 «a»).** Todas terminan en la misma línea: ancho − 43 px (347 a 390, 277 a 320). La caja de «Cuánto va a cada deuda este mes» pierde borde y relleno. En «Pagos de este mes», la flechita va pegada al nombre de la deuda.
 - **6m.10 · Botones (LENGUAJE 15; L32 5c).** «Ya pagué» va en albaricoque en toda la app, igual que «Ya lo pagué» (gasto del año) y «Anotar el pago», con letra `--on-apricot`. Los demás botones principales siguen azules. Los tokens no cambian.
-- **6m.11 · «¿Cómo funciona esta pantalla?» (LENGUAJE 13; W9 «a»; L32 15a).** Al final de las cuatro pestañas, con el «?». Cuando entren la fila del PRO al final de Tu plata (PF1 C) y el consejo «¿Sabías que…?» al final de Hoy (pf4b B), la ayuda queda debajo de ellos. El texto ya existe (`ct_help`).
+- **6m.11 · «¿Cómo funciona esta pantalla?» (LENGUAJE 13; W9 «a»; L32 15a).** Al final de las cuatro pestañas, con el «?» (**v7.66.1: sin el «?», 6p.5**). Cuando entren la fila del PRO al final de Tu plata (PF1 C) y el consejo «¿Sabías que…?» al final de Hoy (pf4b B), la ayuda queda debajo de ellos. El texto ya existe (`ct_help`).
 - **6m.13 · Ajustes, lo de la Piel (LENGUAJE 29; W7 «a»).** Las monedas miden 44 px de ancho. «‹ Atrás» va arriba, también en la pantalla del respaldo (detrás de `SW_RESPALDO`: en la beta no se ve).
 - **6m.15 · Barras de avance (LENGUAJE 23).** 18 px de alto en el camino, el ahorro de Tu plata y el álbum. Las del carrusel de Deudas quedan como están hasta PM13. Al volver a dibujar, salen de donde estaban (W22, ya en la v7.61).
 
@@ -2861,6 +2861,89 @@ Escritas por quien construye (no había otro agente para escribirlas; se dice en
 
 ---
 
+## 6p, v7.66.1 (21 oct) · Arriba: el encabezado, la barra de estado y «Cambiar»
+
+**Qué dijo Wilmer (21 oct, iPhone 17 Pro Max, instalada, de noche, en la bienvenida):** «el app se ve muy arriba, está chocando con la parte de arriba y el logo, el idioma y la luna-sol se ven borrosos en la parte de arriba». Después mandó otra captura, instalada y de noche, con la hoja de «Tarjeta BAC» abierta sobre Deudas.
+
+### 6p.1 · Más aire arriba (A2) — DECIDIDO (Wilmer, 21 oct, 08:39:04Z = 2:39 a. m. CR: «A2»)
+
+**Por qué:** lo borroso es el desenfoque que iOS 26 dibuja arriba de la pantalla (el «scroll edge effect»), no algo de la página. Medido en la captura de Wilmer: el borde de los botones se va afinando hacia abajo y queda nítido desde y≈96 (px de la pantalla en CSS), unos 34 px debajo de donde termina la barra de estado (y≈62). Los botones empezaban 12 px debajo de la barra, así que su parte de arriba caía en el desenfoque. Ninguna regla de CSS ni meta lo apaga (código de WebKit: `LocalFrameView::fixedContainerEdges`, `WKWebView`).
+
+**Qué cambia:**
+- a. El encabezado deja **48 px** entre la barra de estado y lo de arriba (logo, luna o sol, idioma, ajustes), en vez de 12. Pasa cuando el teléfono da espacio de barra (inset) y siempre en la app instalada (`display-mode: standalone`), porque en el iPhone de Wilmer la instalada parece dar inset 0 con la barra opaca y el desenfoque igual entra unos 34 px en la página. Abajo del encabezado no cambia nada. En la compu, y en Safari sin inset, queda como hoy (12 px).
+- b. En Android instalada también baja 48 px (la página de opciones se lo dijo a Wilmer).
+- c. El recorrido, cuando corre la página, deja lo iluminado debajo de ese aire (barra + 48 px), no pegado a la barra.
+
+Opciones que no se eligieron: A1 40 px, A3 56 px, B franja fija del color del fondo.
+
+### 6p.2 · La página no se sube bajo la barra al abrir una hoja (sin cambio a la vista)
+
+El candado que deja la página quieta (6l T4c) fija el `body` con `position:fixed`, y el espacio de la barra estaba en `:root`, que un `body` fijo no respeta. **Medido en Chromium con el inset simulado (62 px):** al abrir una hoja, una confirmación o el recorrido, el encabezado pasaba de y=62 a y=0, debajo de la isla. **En el iPhone de Wilmer, instalada, no pasa** (su captura con la hoja de «Tarjeta BAC» abierta, 21 oct: el encabezado está donde siempre). El arreglo (el espacio de la barra pasa al `body`) es por Safari u otros teléfonos que sí den el inset, y no cambia nada con inset 0 (prueba E de `v7661test.py`). El recorrido, igual: medía 14 px desde el borde de la pantalla sin contar la barra.
+
+### 6p.3 · «Cambiar» a la derecha en «Sus datos» de la hoja de una deuda — confirmado (Wilmer, 21 oct, 08:39:26Z: «Las dos, correcto»)
+
+En la hoja de una deuda, «Cambiar» quedaba a media fila y el dibujo del sobre se montaba en la esquina de la caja «Sus datos» (captura de Wilmer: «Cambiar» termina en x≈620 de 921 y los montos en x≈835). Causa, medida en Chromium a 440, 390 y 320 px con los datos de ejemplo: el dibujo flota a la derecha (`.card-art`) y la fila de «Sus datos» (`.dv-h`, flex) se encoge a su lado; «Cambiar» terminaba 93 px antes que los montos y el dibujo tapaba 22 px de la caja, en las tres deudas. Arreglo: la caja «Sus datos» empieza debajo del dibujo (`clear`); el dibujo no se mueve (6m.6: chico arriba a la derecha) y «Cambiar» queda a la derecha, como pide 6m.2 d. La caja baja unos 25 px. La hoja del gasto del año (`.yv-h`) y las demás hojas con dibujo y «Cambiar» ya estaban bien (medido).
+
+### 6p.5 · Sin el ícono «?» en «¿Cómo funciona esta pantalla?» — DECIDIDO (Wilmer, 21 oct, 08:48:57Z: «Quitar el signo de pregunta de cómo funciona esta pantalla»; 08:49:53Z: «No no, perdón, el icono hay que quitar»)
+
+Se quita el circulito con «?» que iba antes del texto en las cuatro pestañas (6m.8 y 6m.11, LENGUAJE 10; regla `.how::before`). El texto `ct_help` queda igual, con sus signos: «¿Cómo funciona esta pantalla?» y «How does this screen work?». La fila queda alineada como las otras filas fuera de tarjeta: el texto empieza en el margen (20 px); con el ícono empezaba en 58 px (medido a 440 y 390 en las cuatro pestañas).
+
+### 6p.6 · «Tu ahorro de emergencia está abajo.» — DECIDIDO (Wilmer, 21 oct, 08:51:44Z: «Tu ahorro de emergencia sigue aquí más abajo - no / Tu ahorro de emergencia, está abajo - si»; 08:52:36Z, sobre la coma: «Sin coma da igual»)
+
+El consejo del recorrido de Tu plata (`ct_mn1_b` y `ct_mn1n_b`, aprobados en 6o.7) cambia solo su última oración, en las dos claves:
+
+| | Antes (6o.7) | Ahora |
+|---|---|---|
+| ES | Tu ahorro de emergencia sigue aquí, más abajo. | Tu ahorro de emergencia está abajo. |
+| EN | Your emergency savings are still here, further down. | Your emergency savings are further down. |
+
+Sin coma entre sujeto y verbo, como confirmó Wilmer. El inglés lo revisa Wilmer después (lista de 24 h). Corrección del inglés en la revisión (21 oct): primero quedó «Your emergency savings are below.», pero «savings are below» suelto se lee como «por debajo de la meta»; queda «further down». El español no cambia. `pp_ct_mn1_b` es del PRO y no está en esta rama.
+
+### 6p.7 · «Marzo» con mayúscula en la cajita «Mes» del gasto del año — DECIDIDO (Wilmer, 21 oct, 08:53:42Z: aceptó que los meses dentro de frases van en minúscula; 08:54:17Z, sobre la hoja «Gasto del año · Riteve», cajita «Mes · marzo»: «Aqui si quiero»)
+
+Regla: cuando el valor entero de una cajita es solo un mes, va con mayúscula inicial («Marzo»), como «Cada año» en la cajita de al lado. Dentro de frases sigue en minúscula («Se paga en marzo: faltan 5 meses.», «hasta marzo.»). En la v7.66.1 el único caso es la cajita «Mes» de la hoja del gasto del año (`shYearlyView`); `monthName` y `month_names` no cambian (las frases los usan). En inglés ya iba con mayúscula.
+Otros lugares donde un mes va solo, que no son cajitas y no cambian sin decisión: la línea chica debajo del nombre en la lista de gastos del año de Tu plata («marzo»), y las opciones de «Mes en que se paga» en la hoja para anotar o cambiar un gasto del año («enero» … «diciembre»).
+
+### 6p.8 · «… al mes durante {n} meses, hasta {month}.» en la hoja del gasto del año — DECIDIDO (Wilmer, 21 oct, 08:57:06Z: «A», a la pregunta A «₡2,417 al mes durante 6 meses, hasta marzo» o B dejarlo como está)
+
+La línea `yv_start` de la hoja del gasto del año dice cuántos meses dura el ahorro. La cuenta no cambia: `n` es el mismo divisor del monto al mes (`start = ⌈monto ÷ n⌉`, con `n` = meses que faltan + 1), sacado de la misma variable.
+
+| Clave | ES | EN |
+|---|---|---|
+| `yv_start` (cambia) | Si empezás hoy de cero: {amount} al mes durante {n} meses, hasta {month}. | If you start from zero today: {amount} a month for {n} months, until {month}. |
+| `yv_start_one` (nueva) | Si empezás hoy de cero: {amount} al mes durante 1 mes, hasta {month}. | If you start from zero today: {amount} a month for 1 month, until {month}. |
+
+Antes: «Si empezás hoy de cero: {amount} al mes hasta {month}.» / «If you start from zero today: {amount} a month until {month}.». Hoy la línea solo sale cuando faltan meses (`n` ≥ 2); la forma de 1 está para que no quede una frase rota si cambia esa condición. Ejemplo (21 oct, Riteve ₡14,500 en marzo): «Si empezás hoy de cero: ₡2,417 al mes durante 6 meses, hasta marzo.». El inglés lo revisa Wilmer después (lista de 24 h).
+
+### 6p.9 · Rayas: una sola entre filas, ninguna de fondo al final — DECIDIDO (Wilmer, 21 oct, 09:00:19Z, con captura de Progreso › «Historial de pagos»: «Mira que donde termina carro hay una línea, y luego sigue la otra línea de los pagos. No pase que donde termine el carro o en cualquier tarjeta. Se quita esa tarjeta, la línea de fondo, perdón. … quita la línea del fondo.»; 08:58:42Z, sobre la hoja de una deuda abierta desde un pago: «Que pasó con las líneas»; 09:13:12Z, sobre el pago marcado: «A»)
+
+Regla: entre las filas de una lista va una raya. La última fila no lleva raya de fondo cuando después no sigue nada hasta el borde de su tarjeta, hoja o pantalla. Nunca dos rayas seguidas: una fila y la puerta que la sigue comparten una sola. Vale para toda la app, no solo Progreso.
+
+a. **Doble raya.** Medido en Chromium, a 390 y 440 px, de día y de noche, en las 4 pestañas, 38 hojas y los 6 pasos de Armá tu plan, con los datos de ejemplo. Solo pasa en Progreso › «Historial de pagos»: la raya de la última fila (Carro) y la de arriba de «Ver los 5 pagos ›» quedan a 13 px, sin nada entre ellas. Causa: `.row-btn:last-of-type` no quita la raya de la última fila, porque las puertas de abajo también son `<button>`; y la puerta de una tarjeta (`.card .door`) trae su raya arriba. Arreglo: la puerta que sigue a una fila no lleva raya ni margen arriba; comparte la raya de la fila.
+b. **Raya de fondo al final.** Pasa en tres lugares, los tres la última puerta de un bloque de puertas (`.doors`) que no tiene nada después:
+   - en «Más» de Ajustes, debajo de «Borrar todo y empezar de cero», que es lo último de la hoja;
+   - en el paso 4 de Armá tu plan, debajo de «¿Cuál me conviene? ›»;
+   - en Ajustes, debajo de «Más ›», que es lo último de la pantalla (y de la hoja de Ajustes que se abre desde Armá tu plan). Este lo halló la revisión del 21 oct: la regla lo quita porque es la misma forma; la prueba L no lo mide, porque fuera de Armá tu plan Ajustes se dibuja en `#view` y no en `#sheet` (pendiente para el lunes).
+   Arreglo: la última puerta del último bloque no lleva raya de fondo; la de arriba queda, como la puerta de una tarjeta.
+c. **Pago marcado (A, 09:13:12Z).** En la hoja de una deuda abierta desde un pago de Progreso, el pago tocado:
+   - lleva fondo celeste suave (`--accent-soft`);
+   - no lleva caja redondeada ni relleno a los lados, así que su texto queda alineado con el de las otras filas;
+   - lleva su raya debajo, como las demás filas; la última fila no lleva.
+   Antes la caja redondeada tapaba las puntas de la raya y corría el texto 10 px. La fila de la deuda tocada en el anillo de «Lo que debés, deuda por deuda» es el mismo patrón (`#sheet .ring-rows .row-btn.dh-on`) y se arregla igual.
+d. **No cambian, quedan para Wilmer.** En dos hojas la última fila de una lista lleva raya, pero debajo sigue un párrafo de la misma hoja, no el borde:
+   - «Por día», debajo de «Redondeado»;
+   - «Qué podés mover», debajo de «Revisar lo básico».
+   La raya separa la lista del párrafo. Si la regla también las cubre, lo decide Wilmer. La prueba las lista como información.
+
+Prueba: `v7661test.py`, grupo L (a 390×844 y 440×956, de día y de noche). No comprobado en iPhone: lo último lo mira Wilmer.
+
+### 6p.4 · Pruebas y lo no comprobado
+
+`pruebas/v7661test.py`, con el inset simulado por CDP (`Emulation.setSafeAreaInsetsOverride`, solo Chromium), de noche y de día: A el aire de 48 px a 440×956 en la bienvenida, Hoy y Armá tu plan; S lo mismo como instalada con inset 0; B sin salto con hoja, confirmación y recorrido; H el recorrido a 402×874 deja lo iluminado debajo del aire; J «Cambiar» a la derecha (±2 px de los montos) y K el dibujo sin tapar ninguna caja, en todas las hojas, a 440, 390 y 320; guardas C, D, E, F y G. Falla con `ab39654`.
+
+**No comprobado en iPhone:** cuánto inset da iOS de verdad (la captura con la hoja abierta apunta a 0 en la instalada), que 48 px quede fuera del desenfoque en el teléfono (Chromium no lo dibuja), y la instalada en Android.
+
+---
 
 ## 7. Proceso
 

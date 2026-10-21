@@ -2,8 +2,8 @@
 
 Primero cuenta (info_*): cuántas filas hay en cada pantalla y cuáles llevan ícono hoy, y de qué tipo. Después exige:
   - ninguna fila lleva ícono, salvo la de ct_help («¿Cómo funciona esta pantalla?»);
-  - la fila de ct_help, en cada una de las cuatro pestañas, lleva su «?» (6m.11: «con el «?»»; LENGUAJE 10: «solo dejale el signo a como
-    funciona la pantalla»).
+  - la fila de ct_help, en cada una de las cuatro pestañas, va sin ícono (v7.66.1, spec 6p.5: Wilmer, 21 oct, «el icono hay que quitar»;
+    hasta la v7.66 llevaba su «?», 6m.11).
 Pantallas: las cuatro pestañas, Ajustes y su hoja «Más», y las hojas «Lo que debés, deuda por deuda» y «Pagos de este mes», a 390×844, de día,
 en español.
 Control: en cada pantalla se encuentran filas (si no, falla por eso), y en cada pestaña la fila de ct_help.
@@ -69,8 +69,7 @@ async def caso(nueva):
         if k in ('today', 'debts', 'savings', 'progress'):
             ay = [f for f in L if f['ayuda']]
             R[f'ok_control_{k}_esta_la_fila_de_ayuda'] = len(ay) >= 1
-            R[f'ok_{k}_la_fila_de_ayuda_lleva_su_signo'] = bool(ay) and all(any(es_signo_pregunta(i) for i in f['iconos']) for f in ay)
-            R[f'ok_{k}_la_fila_de_ayuda_solo_el_signo'] = bool(ay) and all(len(f['iconos']) == 1 for f in ay)
+            R[f'ok_{k}_la_fila_de_ayuda_sin_icono'] = bool(ay) and all(f['iconos'] == [] for f in ay)   # v7.66.1 · spec 6p.5 (antes: lleva su «?»)
     R['ok_control_pantallas_medidas'] = len(pantallas) == 8
     R['info_conteo'] = f'{con_icono} de {total} filas llevan ícono, en {len(pantallas)} pantallas'
     R['errores'] = errs; await ctx.close()
