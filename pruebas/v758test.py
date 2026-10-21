@@ -336,10 +336,11 @@ async def p06(nueva, mo):
         # v7.64 (spec 6m L32 4b-a): la frase larga de la meta del ahorro (sav_goal_nomo, «El día de pago, apartá lo que puedas.») ya no está en la tarjeta de Tu plata: sale en la hoja de la cajita «Siguiente paso» (#savNext)
         await pg.click('#savNext'); await pg.wait_for_timeout(500); sn = (await txt(pg, '#sheetBody')).lower(); R[f'{lang}_siguiente_paso'] = sn[:300]
         await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(350)
+        # v7.70, spec 6q.8 4 A: la frase de arriba de Tu plata es «Lo que te queda y tu ahorro.»
         if lang == 'es':
-            R['ok_es_tu_plata_dice_el_dia_de_pago'] = 'qué hacer el día de pago' in m and 'el día de pago, apartá lo que puedas' in sn and 'cuando te pagan' not in m + sn and 'cuando te paguen' not in m + sn
+            R['ok_es_tu_plata_dice_el_dia_de_pago'] = 'lo que te queda y tu ahorro.' in m and 'el día de pago, apartá lo que puedas' in sn and 'cuando te pagan' not in m + sn and 'cuando te paguen' not in m + sn
         else:
-            R['ok_en_tu_plata_dice_on_payday'] = 'what to do on payday' in m and 'on payday, set aside what you can' in sn and 'when you get paid' not in m + sn
+            R['ok_en_tu_plata_dice_on_payday'] = 'what you have left and your savings.' in m and 'on payday, set aside what you can' in sn and 'when you get paid' not in m + sn
         # el calendario (.ics) sale de remindersICS(): el título del evento del día de pago es «Día de pago» / «Payday» (T «Hoy te pagan → Día de pago»)
         ics = await pg.evaluate("()=>remindersICS()")
         sumarios = re.findall(r'SUMMARY:([^\r\n]+)', ics); R[f'{lang}_ics_sumarios'] = sumarios
