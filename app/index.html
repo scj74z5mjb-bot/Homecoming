@@ -550,7 +550,7 @@ body.compacta #mnTop{margin-bottom:12px}
 /* v7.66 · spec 6o.2 (66-Q6) · la hoja «Lo que te llega al mes»: el título con «Cambiar» de 44 px, el aguinaldo ancho abajo, la quincena y la sugerencia en filas */
 #sheet .ing-h{display:flex;align-items:center;justify-content:space-between;gap:12px}#sheet .ing-h h3{margin:0;min-width:0}
 #sheet .ing-h .rc-edit{min-height:44px;margin:0;padding:0 16px;font-size:var(--t-rotulo)}
-#sheet #ingCajitas .cajita:last-child{grid-column:1/-1}
+#sheet #ingCajitas .cajita:last-child:nth-child(odd){grid-column:1/-1} /* v7.70 · 6q.4 10 (cajitas 19 A) · el aguinaldo va a lo ancho solo si queda solo en su fila (3 cajitas, la v7.66); con «Del 1 al 15», 2 × 2 */
 #sheet .ing-q{margin:10px 0 0}
 #sheet .result.ing-sug{margin-top:14px;padding:12px 16px}
 .ing-sh{font-size:var(--t-rotulo);font-weight:650;line-height:1.4;margin:0 0 4px}
