@@ -4,7 +4,8 @@
   7 A «Monthly income»; 13 A el ahorro sin ahorro al mes: «Por apartar, lo que puedas» y la columna vacía; 23 A sin «Casa, comida…», sin
   «Una parte cada mes», sin «al mes» debajo del ahorro y sin la frase del ✓ en «Tu mes», que pasa al consejo «Tu mes» (ct_mn2_b);
   22 A «Ya pagué» de una compra a cuotas: solo la fecha; 24 A la sugerencia del aguinaldo sin «A {name}» cuando da ₡0;
-  6q.6 ninguna «›» de cajita toca su rótulo.
+  6q.6 ninguna «›» de cajita toca su rótulo; 25 B con 2 B (como C): en una pareja, si un rótulo va en 2 renglones el otro también (si tiene
+  espacios) y los números a la misma altura, a 14 px o menos del texto (en Tu plata y en Hoy). Esto último falla con cc1b137 (A: «Por día» en 1 renglón con hueco).
 Falla con la v7.66 (los textos de antes). Mutante: m52 (la frase del ✓ sigue en «Tu mes»).
 """
 import datetime
@@ -18,6 +19,26 @@ LEE = r"""()=>{const v=document.getElementById('view'),tx=e=>e?e.innerText.repla
   return {lead:tx(v.querySelector('.lead')),day:tx(document.getElementById('mnDay')),rows,po:tx(po),fundAmt:fund?tx(fund.querySelector('.amt')):null,fundSub:fund?tx(fund.querySelector('small')):null,
     yh:!!v.querySelector('#yearlyCard h2'),yearly:tx(document.getElementById('yearlyCard')),tour:TIPS.savings().map(x=>x.b),toca,
     T:{lead:t('sav_lead'),about:t('day_about',{amount:''}).trim(),ess_s:t('mn_o_ess_s'),year_s:t('mn_o_year_s'),hint:t('mn_o_hint'),any:t('mn_o_fund_any_s'),inc:t('brk_income'),empty:t('yearly_empty'),yh:t('yearly_h'),eb:t('eb_yearly')}};}"""
+
+# 25 B con 2 B (6q.8: «van como C»): en una pareja de cajitas lado a lado donde un rótulo va en 2 renglones, el otro también va en 2 (si tiene
+# más de una palabra) y su número queda a 14 px o menos del texto (6m.2), a la misma altura que el de al lado. Antes (A) el rótulo corto quedaba
+# en 1 renglón con un hueco de ~30 px debajo (70-Q24), lo que Wilmer no quiso el 14 oct («medían igual por fuera pero no por dentro»)
+PARES = r"""()=>{const out=[];const lines=e=>{const r=document.createRange();r.selectNodeContents(e);const R=[...r.getClientRects()].filter(q=>q.width>=1);const T=[];R.forEach(q=>{if(!T.some(y=>Math.abs(y-q.top)<3))T.push(q.top);});return {n:T.length,bot:R.length?Math.max(...R.map(q=>q.bottom)):0};};
+  document.querySelectorAll('#view .cajitas').forEach(g=>{const L=[...g.children].filter(x=>x.classList.contains('cajita')&&x.offsetParent!==null);const T=L.map(x=>x.getBoundingClientRect().top);
+    const vistos=new Set();L.forEach((x,i)=>{if(vistos.has(i))return;const row=L.map((y,j)=>j).filter(j=>Math.abs(T[j]-T[i])<2);row.forEach(j=>vistos.add(j));if(row.length<2)return;
+      out.push(row.map(j=>{const e=L[j].querySelector('.eyebrow'),n=L[j].querySelector('.num'),l=lines(e),txt=e.textContent.trim();return {t:txt,n:l.n,esp:/\s/.test(txt),gap:n?Math.round(n.getBoundingClientRect().top-l.bot):null,numTop:n?Math.round(n.getBoundingClientRect().top):null};}));});});return out;}"""
+
+
+def pares_ok(filas):
+    malos = []
+    for f in filas:
+        m = max(x['n'] for x in f)
+        tops = {x['numTop'] for x in f if x['numTop'] is not None}
+        if len(tops) > 1 and max(tops) - min(tops) > 1:
+            malos.append(['numeros', f])
+        if m >= 2 and any(x['esp'] and (x['n'] != m or (x['gap'] is not None and x['gap'] > 14)) for x in f):
+            malos.append(['rotulos', f])
+    return malos
 
 
 async def caso(nueva):
@@ -43,6 +64,15 @@ async def caso(nueva):
             R[f'ok_{p}23a'] = T['ess_s'] not in a['po'] and T['hint'] not in a['po'] and T['year_s'] not in a['po']
             R[f'ok_{p}23a_recorrido'] = a['tour'][1] == 'ct_mn2_b' and await pg.evaluate("()=>t('ct_mn2_b').endsWith(t('mn_o_hint'))")
             R[f'ok_{p}chev'] = a['toca'] == []
+            # 25 B como C, en Tu plata y en Hoy (a 320 las cajitas van en columna: no hay parejas)
+            fp = await pg.evaluate(PARES)
+            await pg.evaluate("()=>{tab='today';render();}"); await pg.wait_for_timeout(600)
+            fh = await pg.evaluate(PARES)
+            await pg.evaluate("()=>{tab='savings';render();}"); await pg.wait_for_timeout(500)
+            R[f'info_{p}25b'] = {'tuplata': fp, 'hoy': fh}
+            R[f'ok_{p}25b'] = pares_ok(fp) == [] and pares_ok(fh) == []
+            if lang == 'es' and W == 390:
+                R[f'ok_control_{p}25b_hay_dos_renglones'] = any(max(x['n'] for x in f) >= 2 for f in fp)
             # 1 A: la hoja «Por día» sigue con «unos»
             await pg.evaluate("()=>shPerDay()"); await pg.wait_for_timeout(500)
             R[f'ok_{p}1a_hoja'] = T['about'] in await pg.evaluate("()=>document.getElementById('sheetBody').innerText")
