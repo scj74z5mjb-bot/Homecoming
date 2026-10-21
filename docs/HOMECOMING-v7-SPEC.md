@@ -2225,10 +2225,10 @@ Base: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md` (rama Diseño,
 - **6m.3 · Densidad (LENGUAJE 3).** Siempre normal. Con pantalla de menos de 700 px de alto o de 375 de ancho se compacta; se decide al abrir y al girar, no al bajar. Nunca se achica la letra: se quita relleno o las cajitas van en columna. La letra grande espera W12.
 - **6m.6 · Arte en las hojas (LENGUAJE 16).** En las hojas, el arte va chico arriba a la derecha y nunca en franja. La franja de las pestañas entra con cada pantalla (v7.64).
 - **6m.7 · Rótulos (LENGUAJE 8; L32 3a).** Los de las cajitas van con mayúscula solo en la primera letra (CSS; el diccionario no cambia). «TU PRÓXIMO PAGO» y los rótulos de las tarjetas siguen en mayúscula.
-- **6m.8 · Íconos (LENGUAJE 10).** En las filas, solo el «?» de «¿Cómo funciona esta pantalla?».
+- **6m.8 · Íconos (LENGUAJE 10).** En las filas, solo el «?» de «¿Cómo funciona esta pantalla?». **v7.66.1: ese ícono se quitó (6p.5); las filas no llevan ícono.**
 - **6m.9 · Flechitas (LENGUAJE 11 y 29; W8 «a»).** Todas terminan en la misma línea: ancho − 43 px (347 a 390, 277 a 320). La caja de «Cuánto va a cada deuda este mes» pierde borde y relleno. En «Pagos de este mes», la flechita va pegada al nombre de la deuda.
 - **6m.10 · Botones (LENGUAJE 15; L32 5c).** «Ya pagué» va en albaricoque en toda la app, igual que «Ya lo pagué» (gasto del año) y «Anotar el pago», con letra `--on-apricot`. Los demás botones principales siguen azules. Los tokens no cambian.
-- **6m.11 · «¿Cómo funciona esta pantalla?» (LENGUAJE 13; W9 «a»; L32 15a).** Al final de las cuatro pestañas, con el «?». Cuando entren la fila del PRO al final de Tu plata (PF1 C) y el consejo «¿Sabías que…?» al final de Hoy (pf4b B), la ayuda queda debajo de ellos. El texto ya existe (`ct_help`).
+- **6m.11 · «¿Cómo funciona esta pantalla?» (LENGUAJE 13; W9 «a»; L32 15a).** Al final de las cuatro pestañas, con el «?» (**v7.66.1: sin el «?», 6p.5**). Cuando entren la fila del PRO al final de Tu plata (PF1 C) y el consejo «¿Sabías que…?» al final de Hoy (pf4b B), la ayuda queda debajo de ellos. El texto ya existe (`ct_help`).
 - **6m.13 · Ajustes, lo de la Piel (LENGUAJE 29; W7 «a»).** Las monedas miden 44 px de ancho. «‹ Atrás» va arriba, también en la pantalla del respaldo (detrás de `SW_RESPALDO`: en la beta no se ve).
 - **6m.15 · Barras de avance (LENGUAJE 23).** 18 px de alto en el camino, el ahorro de Tu plata y el álbum. Las del carrusel de Deudas quedan como están hasta PM13. Al volver a dibujar, salen de donde estaban (W22, ya en la v7.61).
 
@@ -2883,6 +2883,10 @@ El candado que deja la página quieta (6l T4c) fija el `body` con `position:fixe
 ### 6p.3 · «Cambiar» a la derecha en «Sus datos» de la hoja de una deuda — confirmado (Wilmer, 21 oct, 08:39:26Z: «Las dos, correcto»)
 
 En la hoja de una deuda, «Cambiar» quedaba a media fila y el dibujo del sobre se montaba en la esquina de la caja «Sus datos» (captura de Wilmer: «Cambiar» termina en x≈620 de 921 y los montos en x≈835). Causa, medida en Chromium a 440, 390 y 320 px con los datos de ejemplo: el dibujo flota a la derecha (`.card-art`) y la fila de «Sus datos» (`.dv-h`, flex) se encoge a su lado; «Cambiar» terminaba 93 px antes que los montos y el dibujo tapaba 22 px de la caja, en las tres deudas. Arreglo: la caja «Sus datos» empieza debajo del dibujo (`clear`); el dibujo no se mueve (6m.6: chico arriba a la derecha) y «Cambiar» queda a la derecha, como pide 6m.2 d. La caja baja unos 25 px. La hoja del gasto del año (`.yv-h`) y las demás hojas con dibujo y «Cambiar» ya estaban bien (medido).
+
+### 6p.5 · Sin el ícono «?» en «¿Cómo funciona esta pantalla?» — DECIDIDO (Wilmer, 21 oct, 08:48:57Z: «Quitar el signo de pregunta de cómo funciona esta pantalla»; 08:49:53Z: «No no, perdón, el icono hay que quitar»)
+
+Se quita el circulito con «?» que iba antes del texto en las cuatro pestañas (6m.8 y 6m.11, LENGUAJE 10; regla `.how::before`). El texto `ct_help` queda igual, con sus signos: «¿Cómo funciona esta pantalla?» y «How does this screen work?». La fila queda alineada como las otras filas fuera de tarjeta: el texto empieza en el margen (20 px); con el ícono empezaba en 58 px (medido a 440 y 390 en las cuatro pestañas).
 
 ### 6p.4 · Pruebas y lo no comprobado
 
