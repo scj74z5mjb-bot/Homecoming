@@ -25,6 +25,10 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
   M  6p.7 (Wilmer 21 oct: «Aqui si quiero»): en la hoja del gasto del año (Riteve de los datos de ejemplo, marzo; reloj fijo 21 oct 2026),
      la cajita «Mes» dice «Marzo» (ES) y «March» (EN), y la frase de arriba sigue en minúscula: «Se paga en marzo: faltan 5 meses.»
                                                                               falla con ab39654: la cajita dice «marzo»
+  N  6p.8 (Wilmer 21 oct: «A»): reloj fijo 21 oct; la hoja del Riteve (₡14,500, marzo) dice «Si empezás hoy de cero: ₡2,417 al mes durante
+     6 meses, hasta marzo.»; con 8 meses (nov. n=2, dic. n=3, ene., mar., jun., ago., sept. n=12, oct. sin línea) × 5 montos, ES y EN, la línea es
+     la que sale del spec (linea_n: n = meses que faltan + 1, techo(monto ÷ n), solo si es más que monto ÷ 12); yv_start_one y yv_start
+     en los dos idiomas; sin errores (solo de noche)                         falla con ab39654: «… al mes hasta marzo.», 34 de 40 por idioma
   J  6p.3: en todas las hojas, a 440, 390 y 320, «Cambiar» termina a la derecha con los montos de su caja (±2 px); se mide lo que se ve:
      la palabra si la píldora es del color de la caja, la píldora si no   falla con ab39654: -93 px en la hoja de cada deuda
   K  6p.3: en todas las hojas, el dibujo de arriba (.card-art) no tapa ninguna caja con borde                       falla con ab39654: 22 px sobre «Sus datos»
@@ -113,6 +117,23 @@ CONSEJO = r"""()=>{if(tourI<0)return null;const c=document.getElementById('tour'
 RELOJ = '2026-10-21T10:00:00-06:00'   # 21 oct 2026 en Costa Rica
 ANUAL = r"""(lab)=>{const c=[...document.querySelectorAll('#yvCajitas .eyebrow')].find(e=>e.textContent===lab);const n=c&&c.parentElement.querySelector('.num');
  const h=document.querySelector('#sheet .hint'),b=[...document.querySelectorAll('#sheet p.body')].map(e=>e.textContent);return {mes:n?n.textContent:null,arriba:h?h.textContent:null,linea:b};}"""
+RITEVE = 'Si empezás hoy de cero: ₡2,417 al mes durante 6 meses, hasta marzo.'   # 6p.8, con RELOJ: 14,500 ÷ 6
+INICIO = {'es': 'Si empezás hoy de cero:', 'en': 'If you start from zero today:'}
+MESES = {'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(),
+         'en': 'January February March April May June July August September October November December'.split()}
+UNO = {'es': {'uno': 'Si empezás hoy de cero: X al mes durante 1 mes, hasta M.', 'varios': 'Si empezás hoy de cero: X al mes durante 7 meses, hasta M.'},
+       'en': {'uno': 'If you start from zero today: X a month for 1 month, until M.', 'varios': 'If you start from zero today: X a month for 7 months, until M.'}}
+
+
+def linea_n(lg, mes, monto):
+    """6p.8 escrito desde el spec, con hoy = octubre: n = meses que faltan + 1; al mes = techo(monto ÷ n); sale si faltan meses y es más que monto ÷ 12."""
+    falta = (mes - 10) % 12; n = falta + 1; al_mes = -(-monto // n); por_mes = int(monto / 12 + 0.5)
+    if falta == 0 or al_mes <= por_mes: return None
+    m = '₡' + f'{al_mes:,}'
+    if lg == 'es': return f'Si empezás hoy de cero: {m} al mes durante {n} ' + ('mes' if n == 1 else 'meses') + f', hasta {MESES[lg][mes - 1]}.'
+    return f'If you start from zero today: {m} a month for {n} ' + ('month' if n == 1 else 'months') + f', until {MESES[lg][mes - 1]}.'
+
+
 CT_HELP = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
 COMO = r"""()=>{const h=document.querySelector('#view .how');if(!h)return null;const dl=h.querySelector('.dl'),b=getComputedStyle(h,'::before'),v=document.getElementById('view');
  return {before:b.content,textoIzq:Math.round(dl.getBoundingClientRect().left),margen:Math.round(v.getBoundingClientRect().left+parseFloat(getComputedStyle(v).paddingLeft)),texto:dl.textContent};}"""
@@ -162,6 +183,32 @@ async def main():
                 await pg.evaluate("closeSheet(true);shYearlyView(S.yearly.find(y=>y.name==='Riteve').id)"); await pg.wait_for_timeout(450)
                 v = await pg.evaluate(ANUAL, lab)
                 chk(f'M-{tema}-{lg}-riteve', v['mes'] == mes and v['arriba'] == arriba and not e8, {'v': v, 'esperado': [mes, arriba], 'errores': e8})
+            await ctx.close()
+          if quiere('N') and tema == 'dark':
+            # N · 6p.8: «… al mes durante {n} meses, hasta {month}.»; n = meses que faltan + 1 = el divisor de start (reloj: 21 oct)
+            ctx, pg, e9 = await abrir(b, tema, 0, reloj=RELOJ)
+            await pg.evaluate(f"S=sample();{LISTO}S.lang='es';save(true);render()"); await tema_(pg, tema)
+            await pg.evaluate("closeSheet(true);shYearlyView(S.yearly.find(y=>y.name==='Riteve').id)"); await pg.wait_for_timeout(450)
+            v = await pg.evaluate(ANUAL, 'Mes')
+            chk('N-riteve-es', v['linea'] == [RITEVE], {'v': v['linea'], 'esperado': [RITEVE]})
+            casos = []
+            for mes in (11, 12, 1, 3, 6, 8, 9, 10):
+                for monto in (1000, 14500, 100000, 120000, 123457):
+                    casos.append((mes, monto))
+            for lg in ('es', 'en'):
+                await pg.evaluate(f"S.lang='{lg}';S.yearly=[];save(true);render()")
+                malos = []
+                for mes, monto in casos:
+                    await pg.evaluate(f"closeSheet(true);S.yearly=[{{id:'yN',name:'Prueba',amount:{monto},month:{mes}}}];save(true);shYearlyView('yN')")
+                    await pg.wait_for_timeout(60)
+                    lin = [x for x in (await pg.evaluate(ANUAL, 'Mes'))['linea'] if x.startswith(INICIO[lg])]
+                    esp = linea_n(lg, mes, monto)
+                    if lin != ([esp] if esp else []):
+                        malos.append({'mes': mes, 'monto': monto, 'v': lin, 'esperado': esp})
+                chk(f'N-{lg}-{len(casos)}-casos', not malos, {'malos': malos[:6], 'nMalos': len(malos)})
+            k = await pg.evaluate("()=>{const r={};for(const lg of ['es','en']){S.lang=lg;r[lg]={uno:t('yv_start_one',{amount:'X',n:1,month:'M'}),varios:t('yv_start',{amount:'X',n:7,month:'M'})};}S.lang='es';return r;}")
+            chk('N-claves', k == UNO, {'v': k, 'esperado': UNO})
+            chk('N-sin-errores', not e9, {'errores': e9})
             await ctx.close()
           if any(quiere(g) for g in 'ABCDEFGHJKS'):
             ctx, pg, errs = await abrir(b, tema, INSET)
