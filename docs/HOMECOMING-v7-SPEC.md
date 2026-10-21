@@ -2965,7 +2965,7 @@ Notación: `inc`, `ess`, `debt`, `fund` y `yr` son las cinco partes de `monthPar
    - La tarjeta «Lo que te queda» (igual).
    - La pareja de cajitas blancas: «Por semana» (N2) y «Hasta tu día de pago» (los días). Los dos rótulos ocupan lo mismo (2 renglones si uno los necesita: 25 B con 2 B, como C).
    - El botón ancho «Pegar lo del banco» (si hay lo básico y salario: R13).
-   - «Tu mes» (N5): las filas con barras de 12 px; debajo del total, «Qué podés mover ›» si toca (6n.7), las cajitas «Esta semana» y «Sin grupo» (N4) y la pareja de la quincena (N7) con su frase (N9).
+   - «Tu mes» (N5): las filas con barras de 12 px; debajo del total, la frase del ✓ (cajitas 10 A, 70-Q1), «Qué podés mover ›» si toca (6n.7), las cajitas «Esta semana» y «Sin grupo» (N4) y la pareja de la quincena (N7) con su frase (N9).
    - El ahorro de emergencia y los gastos del año, como en 6q.8.
    - «Anotar a mano ›» (P2 A), «Presupuesto PRO · Activo ›» y «¿Cómo funciona esta pantalla?».
 2. **Tu plata con el PRO apagado:** como sin el PRO, más la fila «[PRO] Anotá lo que gastás ›» con la etiqueta de 44, arriba de la ayuda.
@@ -3066,7 +3066,7 @@ Las comprobaciones C1 a C11 del borrador (sección 5) son la lista de la revisi�
 
 ### 6q.10 · Decisiones del que construye [70-Q] (sin pregunta; Wilmer las puede cambiar)
 
-- **70-Q1.** La frase del ✓: con 23 A sale de «Tu mes» y va al consejo del recorrido, con o sin el PRO. La 10 A (debajo de «Lo que te queda», con el PRO) queda sin efecto: la frase ya no está en «Tu mes».
+- **70-Q1.** La frase del ✓ (`mn_o_hint`): sin el PRO, 23 A la saca de «Tu mes» y la pasa al consejo «Tu mes» del recorrido (`ct_mn2_b`, que la trae con o sin el PRO). Con el PRO, 10 A: justo debajo de «Lo que te queda» y de su línea «Gastaste {G}» (8 B), antes de «Qué podés mover ›» y de «Esta semana», como en la foto «Con todo lo recomendado» de la tanda de cajitas. **Corregido el 21 oct:** la primera versión dejó la 10 A sin efecto, y Wilmer la aprobó («todo lo recomendado») con esa foto: 10 A es de «Tu mes» con el PRO y 23 A de «Tu mes» sin el PRO.
 - **70-Q2.** Lo de la tanda de cajitas que no es del PRO (6q.8) y P6 y P8 valen con el PRO prendido o apagado. «PRO apagado = la v7.66 al píxel» (R14, T14) se lee como «PRO apagado = la v7.70 sin el PRO»: prender o apagar solo pone o quita las piezas del PRO.
 - **70-Q3.** Hoja «Por semana» con `r < 0`: dos cajitas, «Lo gastado» y «No alcanza por · {−r}».
 - **70-Q4.** Hoja «Por semana» con `d < 7`: «Lo gastado», «Te queda hoy» y una cajita ancha «Hasta el {día} · {monto} · Redondeado».
