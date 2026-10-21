@@ -2915,6 +2915,27 @@ La línea `yv_start` de la hoja del gasto del año dice cuántos meses dura el a
 
 Antes: «Si empezás hoy de cero: {amount} al mes hasta {month}.» / «If you start from zero today: {amount} a month until {month}.». Hoy la línea solo sale cuando faltan meses (`n` ≥ 2); la forma de 1 está para que no quede una frase rota si cambia esa condición. Ejemplo (21 oct, Riteve ₡14,500 en marzo): «Si empezás hoy de cero: ₡2,417 al mes durante 6 meses, hasta marzo.». El inglés lo revisa Wilmer después (lista de 24 h).
 
+### 6p.9 · Rayas: una sola entre filas, ninguna de fondo al final — DECIDIDO (Wilmer, 21 oct, 09:00:19Z, con captura de Progreso › «Historial de pagos»: «Mira que donde termina carro hay una línea, y luego sigue la otra línea de los pagos. No pase que donde termine el carro o en cualquier tarjeta. Se quita esa tarjeta, la línea de fondo, perdón. … quita la línea del fondo.»; 08:58:42Z, sobre la hoja de una deuda abierta desde un pago: «Que pasó con las líneas»; 09:13:12Z, sobre el pago marcado: «A»)
+
+Regla: entre las filas de una lista va una raya. La última fila no lleva raya de fondo cuando después no sigue nada hasta el borde de su tarjeta, hoja o pantalla. Nunca dos rayas seguidas: una fila y la puerta que la sigue comparten una sola. Vale para toda la app, no solo Progreso.
+
+a. **Doble raya.** Medido en Chromium, a 390 y 440 px, de día y de noche, en las 4 pestañas, 38 hojas y los 6 pasos de Armá tu plan, con los datos de ejemplo. Solo pasa en Progreso › «Historial de pagos»: la raya de la última fila (Carro) y la de arriba de «Ver los 5 pagos ›» quedan a 13 px, sin nada entre ellas. Causa: `.row-btn:last-of-type` no quita la raya de la última fila, porque las puertas de abajo también son `<button>`; y la puerta de una tarjeta (`.card .door`) trae su raya arriba. Arreglo: la puerta que sigue a una fila no lleva raya ni margen arriba; comparte la raya de la fila.
+b. **Raya de fondo al final.** Pasa en dos lugares, los dos la última puerta de un bloque de puertas (`.doors`) que no tiene nada después:
+   - en «Más» de Ajustes, debajo de «Borrar todo y empezar de cero», que es lo último de la hoja;
+   - en el paso 4 de Armá tu plan, debajo de «¿Cuál me conviene? ›».
+   Arreglo: la última puerta del último bloque no lleva raya de fondo; la de arriba queda, como la puerta de una tarjeta.
+c. **Pago marcado (A, 09:13:12Z).** En la hoja de una deuda abierta desde un pago de Progreso, el pago tocado:
+   - lleva fondo celeste suave (`--accent-soft`);
+   - no lleva caja redondeada ni relleno a los lados, así que su texto queda alineado con el de las otras filas;
+   - lleva su raya debajo, como las demás filas; la última fila no lleva.
+   Antes la caja redondeada tapaba las puntas de la raya y corría el texto 10 px. La fila de la deuda tocada en el anillo de «Lo que debés, deuda por deuda» es el mismo patrón (`#sheet .ring-rows .row-btn.dh-on`) y se arregla igual.
+d. **No cambian, quedan para Wilmer.** En dos hojas la última fila de una lista lleva raya, pero debajo sigue un párrafo de la misma hoja, no el borde:
+   - «Por día», debajo de «Redondeado»;
+   - «Qué podés mover», debajo de «Revisar lo básico».
+   La raya separa la lista del párrafo. Si la regla también las cubre, lo decide Wilmer. La prueba las lista como información.
+
+Prueba: `v7661test.py`, grupo L (a 390×844 y 440×956, de día y de noche). No comprobado en iPhone: lo último lo mira Wilmer.
+
 ### 6p.4 · Pruebas y lo no comprobado
 
 `pruebas/v7661test.py`, con el inset simulado por CDP (`Emulation.setSafeAreaInsetsOverride`, solo Chromium), de noche y de día: A el aire de 48 px a 440×956 en la bienvenida, Hoy y Armá tu plan; S lo mismo como instalada con inset 0; B sin salto con hoja, confirmación y recorrido; H el recorrido a 402×874 deja lo iluminado debajo del aire; J «Cambiar» a la derecha (±2 px de los montos) y K el dibujo sin tapar ninguna caja, en todas las hojas, a 440, 390 y 320; guardas C, D, E, F y G. Falla con `ab39654`.
