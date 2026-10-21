@@ -99,7 +99,7 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .row-btn{display:flex;align-items:center;gap:12px;padding:14px 0;min-height:48px;width:100%;border-bottom:1px solid var(--hair);font-size:.9375rem}
 .row-btn:last-of-type{border-bottom:0}
 .row-btn .name{flex:1;min-width:0}
-.row-btn button.name{padding:0;min-height:44px} .dh-on{background:var(--accent-soft);border-radius:12px;padding-left:10px;padding-right:10px}.row-btn .name small{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
+.row-btn button.name{padding:0;min-height:44px} .dh-on{background:var(--accent-soft)} /* v7.66.1 · spec 6p.9 c (Wilmer 21 oct, «A») · el pago marcado: fondo celeste suave, sin caja redondeada ni relleno a los lados; su raya debajo como las otras filas */.row-btn .name small{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
 .row-btn .amt{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}.row-btn .amt small{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
 .row-btn.done{color:var(--muted)}.row-btn.done .amt{text-decoration:line-through;font-weight:500}
 /* spec 6l R · el total de «Tu mes»: texto plano (no es fila ni se toca), raya de 2 px arriba (las filas se separan con 1 px) y el monto en la columna de las filas: la flecha guarda su lugar sin verse */
@@ -159,6 +159,7 @@ input::placeholder{color:var(--faint)}
 .door small{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:1px}
 .door.danger{color:var(--red)}.door.danger .chev{color:var(--red)}
 .card .door{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px}
+.card .row-btn+.door{margin-top:0;border-top:0} /* v7.66.1 · spec 6p.9 a · la puerta que sigue a una fila comparte su raya: antes, dos rayas a 13 px (Progreso › «Historial de pagos») */
 .how{margin:-6px 0 0} /* v7.63 · spec 6m.11 (LENGUAJE 13; W9 «a»; L32 15a) · «¿Cómo funciona esta pantalla?» va al final de las cuatro pestañas, debajo de la última tarjeta (antes, arriba, bajo el título) */
 /* v7.63 · spec 6m.9 (LENGUAJE 11; W8 «a») · todas las flechitas terminan en ancho − 43 (347 a 390, 277 a 320): el borde de adentro de las tarjetas (20 de main + 1 de borde + 22 de relleno).
    Las filas que no van en una tarjeta meten la flecha hasta esa línea: «¿Cómo funciona esta pantalla?» y las filas de Ajustes, 23 px; en las hojas (22 de relleno + 1 de borde), 20 px;
@@ -169,7 +170,7 @@ input::placeholder{color:var(--faint)}
 #sheet .row-btn>.chev,#sheet .door>.chev,#sheet .demo-list .row-btn>.ok{margin-right:20px}
 #jarHero .door>.chev{margin-right:4px}
 #planCard .wz-rows{border:0;border-radius:0;padding:0;background:none}
-.doors{margin-top:22px;border-top:1px solid var(--hair)}.doors .door{border-bottom:1px solid var(--hair);padding:10px 0} .doors.mv-row{margin-top:14px}.doors.mv-doors{margin-top:40px} /* v7.65 · spec 6n.7 · «Qué podés mover ›» en Tu mes y las tres puertas de su hoja (como la maqueta O) */
+.doors{margin-top:22px;border-top:1px solid var(--hair)}.doors .door{border-bottom:1px solid var(--hair);padding:10px 0}.doors:last-child>.door:last-child{border-bottom:0} /* v7.66.1 · spec 6p.9 b · sin raya de fondo cuando no sigue nada («Borrar todo…» en «Más», «¿Cuál me conviene?» en el paso 4) */ .doors.mv-row{margin-top:14px}.doors.mv-doors{margin-top:40px} /* v7.65 · spec 6n.7 · «Qué podés mover ›» en Tu mes y las tres puertas de su hoja (como la maqueta O) */
 body.touring{overflow-anchor:none}
 /* spec 6l G · quieto y pegado: la capa del recorrido va en la página (se mueve con lo iluminado sin escuchar el desplazamiento, que en el iPhone avisa tarde); con la pestaña iluminada, fija.
    El marco son piezas que se mueven solo con transform: cuatro paños oscuros (#tourB0–3, que también paran los toques), cuatro esquinas y cuatro rayas por dentro de la caja
@@ -370,7 +371,7 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 .ring-hit{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.ring-hit:focus-visible{stroke:var(--cta);stroke-opacity:.25}
 .ring-seg,.ring-lab{transition:opacity .2s}.ring-seg.dim,.ring-lab.dim{opacity:.35}
 @media (prefers-reduced-motion:reduce){.ring-seg,.ring-lab{transition:none}}
-#sheet .ring-rows .row-btn.dh-on{background:var(--accent-soft);border-radius:12px}.ring-dot{flex:none;width:12px;height:12px;border-radius:50%;margin:5px 10px 0 0;align-self:flex-start}
+#sheet .ring-rows .row-btn.dh-on{background:var(--accent-soft)} /* v7.66.1 · spec 6p.9 c · la deuda del pedazo tocado, igual que el pago marcado */.ring-dot{flex:none;width:12px;height:12px;border-radius:50%;margin:5px 10px 0 0;align-self:flex-start}
 .ring-other{display:flex;margin-top:2px}.ring-other .ring-dot{margin:3px 8px 0 0}.ring-total{padding:12px 0 2px;font-weight:700;border-top:1px solid var(--hair)}
 /* v7.27 · desglose en filas (paso 2, paso 3, hoja de «Hasta que te paguen») */
 .brk{margin:0 0 8px}.brk-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.9375rem}.brk-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
