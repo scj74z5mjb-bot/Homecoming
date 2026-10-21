@@ -2899,6 +2899,11 @@ El consejo del recorrido de Tu plata (`ct_mn1_b` y `ct_mn1n_b`, aprobados en 6o.
 
 Sin coma entre sujeto y verbo, como confirmó Wilmer. El inglés lo revisa Wilmer después (lista de 24 h). `pp_ct_mn1_b` es del PRO y no está en esta rama.
 
+### 6p.7 · «Marzo» con mayúscula en la cajita «Mes» del gasto del año — DECIDIDO (Wilmer, 21 oct, 08:53:42Z: aceptó que los meses dentro de frases van en minúscula; 08:54:17Z, sobre la hoja «Gasto del año · Riteve», cajita «Mes · marzo»: «Aqui si quiero»)
+
+Regla: cuando el valor entero de una cajita es solo un mes, va con mayúscula inicial («Marzo»), como «Cada año» en la cajita de al lado. Dentro de frases sigue en minúscula («Se paga en marzo: faltan 5 meses.», «hasta marzo.»). En la v7.66.1 el único caso es la cajita «Mes» de la hoja del gasto del año (`shYearlyView`); `monthName` y `month_names` no cambian (las frases los usan). En inglés ya iba con mayúscula.
+Otros lugares donde un mes va solo, que no son cajitas y no cambian sin decisión: la línea chica debajo del nombre en la lista de gastos del año de Tu plata («marzo»), y las opciones de «Mes en que se paga» en la hoja para anotar o cambiar un gasto del año («enero» … «diciembre»).
+
 ### 6p.4 · Pruebas y lo no comprobado
 
 `pruebas/v7661test.py`, con el inset simulado por CDP (`Emulation.setSafeAreaInsetsOverride`, solo Chromium), de noche y de día: A el aire de 48 px a 440×956 en la bienvenida, Hoy y Armá tu plan; S lo mismo como instalada con inset 0; B sin salto con hoja, confirmación y recorrido; H el recorrido a 402×874 deja lo iluminado debajo del aire; J «Cambiar» a la derecha (±2 px de los montos) y K el dibujo sin tapar ninguna caja, en todas las hojas, a 440, 390 y 320; guardas C, D, E, F y G. Falla con `ab39654`.
