@@ -2333,7 +2333,7 @@ function tourLay(sy,anim,vuelo){if(tourI<0)return;const el=tourEl(),L=$('tourLay
 function tourFit(el){const v=$('view');if(el.closest('.tabs'))return pgY();
   const ch=$('tour').offsetHeight,{top0,bot0}=tourGeo(),r=tourRect(el);
   if(r.top>=top0&&r.bottom<=bot0&&(r.bottom+TP+TG+ch<=bot0||r.top-TP-TG-ch>=top0))return pgY();
-  const want=Math.round(pgY()+r.top-14-(parseFloat(getComputedStyle(document.body).paddingTop)||0)),max=pgH()-innerHeight; /* v7.66.1 · spec 6p · 14 px debajo de la barra de estado (el padding del body), no del borde de la pantalla */
+  const hb=document.querySelector('.brand-bar'),want=Math.round(pgY()+r.top-Math.max(14,hb?parseFloat(getComputedStyle(hb).paddingTop)||0:0)-(parseFloat(getComputedStyle(document.body).paddingTop)||0)),max=pgH()-innerHeight; /* v7.66.1 · spec 6p.1 c y 6p.2 · debajo de la barra de estado (el padding del body) y del aire de arriba del encabezado (48 px con barra o instalada); sin eso, 14 px como antes */
   if(want>max){const pb=parseFloat(getComputedStyle(v).paddingBottom);if(!v.style.paddingBottom)v.dataset.padBase=pb;v.style.paddingBottom=(pb+want-max)+'px';}
   return Math.max(0,want);}
 /* spec 6l G · la forma de destacar el monto de «Tu plan». W23 (Wilmer, 10 oct: «w23 se arregla ya»; spec «Para la v7.61», 14) · en la app el monto lleva siempre la forma D (spec 6l J): la etiqueta «Esto pagás / al mes», nunca la raya, el fondo, el crecimiento ni los carretes.
