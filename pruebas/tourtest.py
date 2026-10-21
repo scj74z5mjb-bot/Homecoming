@@ -92,6 +92,29 @@ def a_la_vista(f):
   # «Saltar» y «Siguiente» enteros dentro de la pantalla y sobre las pestañas
   return all(b[1]>=0 and b[3]<=f['tabs']+1 and b[0]>=0 and b[2]<=f['vw'] for b in (f['sk'],f['nx']))
 
+# v7.70 · «quieto»: el paso abierto terminó de llegar. Antes «girar» y «final» empezaban a medir a una hora fija (900 y 700 ms) y el paso
+# todavía se estaba moviendo: abrir un paso lejos es un viaje de 650 ms más 200 ms de encendido (el de Deudas a 440 × 720 terminaba a los
+# 903–924 ms, y a 1,057 con la CPU 4 veces más lenta), y «Siguiente» en Tu plata es 120 + 550 ms de viaje que terminaban a los 691–710 ms,
+# con la grabación empezando a los 711–714. Con la máquina cargada, «girar» contaba el encendido del paso como animación del giro (el cuadro 0,
+# antes de girar) y «final» contaba lo que le faltaba al viaje al paso 2 como si «Listo» moviera la página (21 px en una corrida; con la CPU
+# 4 veces más lenta, 3 px y 60 px, y al empezar a grabar la página iba en 539 de 542 y en 248 de 480). Quieto: ninguna animación
+# que termina corriendo en la página (la manito «tocá aquí», que se repite sin fin, es parte del paso quieto), sin viaje ni desplazamiento del
+# recorrido, la tarjeta sin transform y con opacidad 1, y la página, el marco y la tarjeta iguales 3 cuadros seguidos. Si no queda quieto en
+# 3 s, falla (termina: false). Mismas medidas y mismos umbrales que antes: lo que se mide después no cambió
+QUIETO="""(()=>{const c=document.getElementById('tour');if(tourI<0||!c||c.hidden)return false;
+  const corre=document.getAnimations().filter(a=>(a.playState==='running'||a.pending)&&!(a.effect&&a.effect.getComputedTiming().iterations===Infinity)).length,cs=getComputedStyle(c),
+    L=document.getElementById('tourLayer'),a=document.querySelector('.tour-c0'),z=document.querySelector('.tour-c3'),cr=c.getBoundingClientRect(),
+    mq=L&&!L.hidden&&a&&z?(p=>{const q=z.getBoundingClientRect();return [p.left,p.top,q.right,q.bottom];})(a.getBoundingClientRect()):[],
+    key=[tourI,tourTab,typeof pgY==='function'?pgY():scrollY,innerWidth,innerHeight,...mq,cr.left,cr.top,cr.right,cr.bottom].join(',');
+  if(corre||tourScB||tourVjOn||cs.transform!=='none'||cs.opacity!=='1'){window.__quieto=null;return false;}
+  if(!window.__quieto||window.__quieto.key!==key){window.__quieto={key,n:1};return false;}
+  return ++window.__quieto.n>=3;})()"""
+async def quieto(pg):
+  try: await pg.wait_for_function(QUIETO,polling='raf',timeout=3000); fin=True
+  except Exception: fin=False
+  await pg.evaluate("window.__quieto=null")
+  return fin
+
 async def main():
   R={}; malos=[]
   async with async_playwright() as p:
@@ -510,8 +533,9 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             if como=='saltar': await pg.evaluate("delete S.tips.progress;save();tab='today';render();scrollTo(0,0)"); await pg.wait_for_timeout(300)
             await pg.click(f'.tabs [data-tab={tb}]'); await pg.wait_for_timeout(2200)
             n=await pg.evaluate("tourL.length"); abierto=await pg.evaluate("tourI")==0
+            termina=[await quieto(pg)]
             if como=='listo':
-              for k in range(n-1): await pg.click('#tourNext'); await pg.wait_for_timeout(700)
+              for k in range(n-1): await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg))   # v7.70: el viaje al paso siguiente terminó antes de grabar
             await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
             await pg.click('#tourNext' if como=='listo' else '#tourSkip'); await pg.wait_for_timeout(1300)
             s_=await pg.evaluate("__s"); d=[abs(y-x) for x,y in zip(s_,s_[1:])]
@@ -521,19 +545,19 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             await pg.evaluate("new Promise(r=>{const f=()=>{if(scrollY<=0)return r();scrollBy(0,-20);requestAnimationFrame(f);};requestAnimationFrame(f)})"); await pg.wait_for_timeout(200)
             t_=await pg.evaluate("__t"); sube=max([x-y for x,y in zip(t_,t_[1:])] or [0]); pad=await pg.evaluate("document.getElementById('view').style.paddingBottom")
             clave=f'{W}_{tema}_{mov}_{tb}_{como}'
-            res[clave]={'antes':antes,'abierto':abierto,'max_por_cuadro':max(d),'total':round(abs(s_[-1]-s_[0]),1),'cerrado':cerrado,'subir_max_por_cuadro':sube,'relleno_al_final':pad}
-            if not (abierto and cerrado and antes>0 and max(d)<2 and abs(s_[-1]-s_[0])<2 and sube<=20.5 and pad==''): malos.append(('final',clave,res[clave]))
+            res[clave]={'antes':antes,'abierto':abierto,'max_por_cuadro':max(d),'total':round(abs(s_[-1]-s_[0]),1),'cerrado':cerrado,'subir_max_por_cuadro':sube,'relleno_al_final':pad,'termina':termina}
+            if not (abierto and cerrado and antes>0 and max(d)<2 and abs(s_[-1]-s_[0])<2 and sube<=20.5 and pad=='' and all(termina)): malos.append(('final',clave,res[clave]))
           # Hoy: desde el paso 3 bajado, «Siguiente» al 4 (la pestaña) y «Listo»
-          await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900)
-          await pg.click('#tourNext'); await pg.wait_for_timeout(700)
+          await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900); termina=[await quieto(pg)]
+          await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg))
           await pg.evaluate("(typeof pgTo==='function'?pgTo:(y=>scrollTo(0,y)))(Math.min(600,(typeof pgH==='function'?pgH():document.documentElement.scrollHeight)-innerHeight))"); await pg.wait_for_timeout(150)
           await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
           await pg.click('#tourNext'); await pg.wait_for_timeout(1300)
           s_=await pg.evaluate("__s"); d=[y-x for x,y in zip(s_,s_[1:])]; mv=[x for x in d if abs(x)>=0.5]
           if mov=='reduce': ok=s_[-1]==0 and len(mv)<=1
           else: ok=s_[-1]==0 and len(mv)>=8 and all(x<0 for x in mv) and max(abs(x) for x in mv)<=antes/3
-          res[f'{W}_{tema}_{mov}_today']={'antes':antes,'cuadros_con_movimiento':len(mv),'max_por_cuadro':max([abs(x) for x in mv] or [0]),'final':s_[-1]}
-          if not (antes>100 and ok): malos.append(('final_hoy',W,tema,mov,res[f'{W}_{tema}_{mov}_today']))
+          res[f'{W}_{tema}_{mov}_today']={'antes':antes,'cuadros_con_movimiento':len(mv),'max_por_cuadro':max([abs(x) for x in mv] or [0]),'final':s_[-1],'termina':termina}
+          if not (antes>100 and ok and all(termina)): malos.append(('final_hoy',W,tema,mov,res[f'{W}_{tema}_{mov}_today']))
           res[f'{W}_{tema}_{mov}_errores']=errs
           if errs: malos.append(('final_errores',W,tema,mov,errs))
           await ctx.close()
@@ -625,6 +649,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
         for tb,n in PASOS:
           for k in range(n):
             await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+            termina=await quieto(pg)   # v7.70: el paso terminó de abrir (viaje y encendido) antes de girar; si no, su encendido contaba como animación del giro
             await pg.evaluate(GIRO)
             for w,h in ((932,430),(440,720),(932,300),(440,720)):
               await pg.set_viewport_size({'width':w,'height':h}); await pg.wait_for_timeout(700)
@@ -647,8 +672,8 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
                 d=desfase(f)
                 if d>1 or f['anim'] or cruza(f) or not entera(f): mal.append((round(f['t']-fs[0]['t']),f['vw'],f['vh'],f['side'],d,f['anim'],cruza(f),entera(f),'ro' if f['ro'] else 'raf',f['fid']))
             clave=f'{tema}_{tb}{k}'
-            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'primer_cuadro_dudoso':salto,'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er}
-            if mal or er or len(fs)<100: malos.append(('girar',clave,res[clave]))
+            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'primer_cuadro_dudoso':salto,'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er,'termina':termina}
+            if mal or er or len(fs)<100 or not termina: malos.append(('girar',clave,res[clave]))
             await pg.evaluate("endTour(true)"); await pg.set_viewport_size({'width':440,'height':720}); await pg.wait_for_timeout(300)
         if errs: malos.append(('girar_errores',tema,errs))
         await ctx.close()
