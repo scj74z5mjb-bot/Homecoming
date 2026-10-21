@@ -16,7 +16,8 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
   G  sin errores de consola
   H  6p.1 c: a 402x874 con inset, cuando el recorrido corre la página, lo iluminado queda debajo de la barra y del aire (inset + 48)
      y el hueco no entra en la barra                                          falla con ab39654: lo iluminado en y=14, el hueco en y=5
-  J  6p.3: en todas las hojas, a 440, 390 y 320, «Cambiar» termina a la derecha con los montos de su caja (±2 px)   falla con ab39654: -93 px en la hoja de cada deuda
+  J  6p.3: en todas las hojas, a 440, 390 y 320, «Cambiar» termina a la derecha con los montos de su caja (±2 px); se mide lo que se ve:
+     la palabra si la píldora es del color de la caja, la píldora si no   falla con ab39654: -93 px en la hoja de cada deuda
   K  6p.3: en todas las hojas, el dibujo de arriba (.card-art) no tapa ninguna caja con borde                       falla con ab39654: 22 px sobre «Sus datos»
 
 No mide lo borroso de arriba (el desenfoque de iOS 26; Chromium no lo dibuja): A y S miden que lo de arriba quede fuera de lo que midió la captura
@@ -58,7 +59,11 @@ HOJA = r"""()=>{const sh=document.getElementById('sheet');const R=e=>{const r=e.
  const res={cambiar:[],solape:[]};
  for(const b of sh.querySelectorAll('.rc-edit')){if(!b.offsetParent)continue;const row=b.parentElement;const box=row.closest('.result,.dv')||row.parentElement;
    const vals=[...box.querySelectorAll('.runway strong')].filter(x=>x.offsetParent).map(x=>R(x).r);const ref=vals.length?Math.max(...vals):R(row.nextElementSibling||row).r;
-   res.cambiar.push({fila:row.className,cambiar:ri(R(b)),derechaMontos:Math.round(ref),dif:Math.round(R(b).r-ref)});}
+   /* lo que se ve: si el fondo del botón es el mismo que el de lo que tiene detrás (o no tiene), se ve solo la palabra; si no, se ve la píldora */
+   const bgOf=e=>{for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}return '';};
+   const rg=document.createRange();rg.selectNodeContents(b);const tr=rg.getBoundingClientRect();const pildora=getComputedStyle(b).backgroundColor,detras=bgOf(b.parentElement);
+   const solo=(pildora==='rgba(0, 0, 0, 0)'||pildora===detras);const vis=solo?tr.right:R(b).r;
+   res.cambiar.push({fila:row.className,cambiar:ri(R(b)),palabraDerecha:Math.round(tr.right),seVe:solo?'palabra':'pildora',derechaMontos:Math.round(ref),dif:Math.round(vis-ref)});}
  for(const a of sh.querySelectorAll('.card-art')){if(!a.offsetParent)continue;const ar=R(a);
    for(const e of sh.querySelectorAll('*')){if(!e.offsetParent||e.contains(a)||a.contains(e))continue;const s=getComputedStyle(e);if(!(parseFloat(s.borderTopWidth)>0&&s.borderTopStyle!=='none'))continue;
      const er=R(e);const ix=Math.min(ar.r,er.r)-Math.max(ar.l,er.l),iy=Math.min(ar.b,er.b)-Math.max(ar.t,er.t);if(ix>1&&iy>1)res.solape.push({caja:(e.id||e.className||e.tagName).toString().slice(0,30),arte:ri(ar),cajaRect:ri(er),tapa:Math.round(iy)});}}
