@@ -2861,6 +2861,23 @@ Escritas por quien construye (no había otro agente para escribirlas; se dice en
 
 ---
 
+## 6p, v7.66.1 (21 oct) · La página no se sube bajo la barra de estado
+
+**Qué dijo Wilmer (21 oct, iPhone 17 Pro Max, instalada, de noche, en la bienvenida):** «el app se ve muy arriba, está chocando con la parte de arriba y el logo, el idioma y la luna-sol se ven borrosos en la parte de arriba».
+
+**Lo que se arregla en la v7.66.1 (no cambia nada que se vea cuando todo está quieto):**
+
+1. **Al abrir una hoja, una confirmación o el recorrido, la página ya no salta 62 px para arriba.** El candado que deja la página quieta (6l T4c) fija el `body` con `position:fixed`, y el espacio de la barra de estado estaba en `:root`, que un `body` fijo no respeta. Medido en Chromium con el inset de un iPhone (62 px): el encabezado pasaba de y=62 a y=0, con el logo y los botones debajo de la isla, y volvía al cerrar. Ahora ese espacio vive en el `body` y viaja con él.
+2. **El recorrido no ilumina debajo de la barra.** Cuando el recorrido corre la página, dejaba lo iluminado a 14 px del borde de la pantalla sin contar la barra (a 402×874, 390×844 y 375×667 con inset: el hueco arrancaba en y=5). Ahora queda a 14 px debajo de la barra.
+
+**Lo borroso (espera la decisión de Wilmer, no entra en la v7.66.1):** en la captura de Wilmer la página sí deja el espacio de la barra (encabezado de y≈62 a 130). Lo borroso es el desenfoque que iOS 26 dibuja arriba (el «scroll edge effect»): medido en la captura, el borde de los botones se va afinando hacia abajo y queda nítido desde y≈96, o sea, unos 34 px debajo de la barra. Los botones empiezan 12 px debajo de la barra, así que su parte de arriba cae en el desenfoque. Ninguna regla de CSS ni meta lo apaga (código de WebKit: `LocalFrameView::fixedContainerEdges`, `WKWebView`). Opciones con capturas a 440×956: A1 bajar el encabezado a 40 px de la barra, A2 a 48, A3 a 56 (los tres solo con barra o instalada; sin barra queda igual), o B una franja fija del color del fondo detrás de la barra (según el código de WebKit, iOS toma ese color y no desenfoca; probado solo en un iPad por otro proyecto).
+
+**Pruebas:** `pruebas/v7661test.py` (con el inset simulado por CDP, `Emulation.setSafeAreaInsetsOverride`, a 440×956 y 402×874, de noche y de día): sin salto con hoja, con hoja y la página corrida, y con el recorrido; nada en los antepasados del encabezado (filter, backdrop-filter, transform, will-change); nada de la página en el borde derecho de la bienvenida (la pestaña gris con «<» de la captura es de iOS); sin inset todo igual que la v7.66; el hueco del recorrido calza; sin errores. Falla con `ab39654`.
+
+**No comprobado en iPhone:** cuánto inset da iOS de verdad en la app instalada (62 o 0), que el salto se viera en el teléfono, y el desenfoque (Chromium no lo dibuja).
+
+---
+
 
 ## 7. Proceso
 
