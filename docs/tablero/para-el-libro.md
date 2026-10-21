@@ -394,3 +394,9 @@ Queda (según el spec de App; Tablero solo lo comparó):
 - Bienvenida 1 A: el fondo del texto de la calle sigue en el celeste de la calle (`--calle`), y con esto ese color queda aprobado. 2 B: a 320 px, el renglón de arriba se funde hacia «Empezar» en vez de cortarse.
 
 Comparado con el spec (20 oct, ~00:17Z del 21): las tres del PRO calzan con `origin/proto/v770` (spec, notas del 20 oct). La de la bienvenida calza con `origin/proto/v772-sobre-766`; en `proto/v770` no está porque la bienvenida va en su propia rama. No encontré nada que no calce. Aviso T076.
+
+## 21 oct 2026, 2:39 a. m. CR (08:39Z) · Aire arriba del encabezado (chat del project; lo pasó la directora)
+
+- Wilmer, 2:39 a. m. CR (08:39:04Z), en la página «Aire arriba» (https://claude.ai/artifact/TqwbQ6Z89qdmfc9v1nsAZD): «A2».
+- Queda, según la directora: en la app instalada, **48 px de aire arriba del encabezado**, y todo baja 36 px. Entra en la v7.66.1.
+- No comprobado por Tablero: a las 08:39Z la página y la regla todavía no están en el spec de App (busqué «Aire arriba» en las ramas de App en git). Lo que diga el spec cuando se pegue manda. Aviso T077.
