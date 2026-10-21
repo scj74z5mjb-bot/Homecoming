@@ -425,12 +425,12 @@ Comparado con el spec (20 oct, ~00:17Z del 21): las tres del PRO calzan con `ori
 - Queda, según la directora: esa hoja se rediseña con cajitas, y se revisan todas las hojas para la v7.66.2.
 - Lo mismo que antes: falta el inglés de los textos nuevos (regla 7), lo propone App. Aviso T080.
 
-## 21 oct 2026, ~2:55 a. m. a ~3 a. m. CR (~08:55Z a ~09:01Z) · Rayas de las listas, stickers del colchón y una pregunta abierta (chat del project; lo pasó la directora)
+## 21 oct 2026, ~2:55 a. m. a 3:01 a. m. CR (~08:55Z a 09:01Z) · Rayas de las listas, stickers del colchón y una pregunta abierta (chat del project; lo pasó la directora)
 
 Sin los mensajes de Wilmer: la directora pasó solo su resumen y horas aproximadas. Faltan sus palabras exactas; quien las vea, que las agregue aquí.
-- **Regla de listas** (~2:58 a. m. CR, ~08:58Z): la última fila de cada lista o tarjeta no lleva raya de fondo. Entra en la v7.66.1.
+- **Regla de listas** (~2:58 a. m. CR, ~08:58Z): la última fila de cada lista o tarjeta no lleva raya de fondo. Entra en la v7.66.1. La directora la precisó (09:02Z): raya entre filas, ninguna al final de una lista y nunca dos seguidas. App encontró que la raya doble de Progreso viene de `.row-btn:last-of-type`.
 - **Stickers 10, 11 y 12 del colchón de emergencias** (~2:55 a. m. CR, ~08:55Z): salieron con cojines, no con colchones. Diseño hace dibujos nuevos con colchones, y Wilmer los aprueba antes de cambiarlos en la app.
-- **Pregunta abierta: las rayas en la hoja «Préstamo Popular».** La directora la puso como pendiente de Wilmer «desde ~09:05Z», pero esa hora es posterior a su nota (09:01Z), así que la hora no está confirmada. Opciones:
+- **Pregunta abierta: las rayas en la hoja «Préstamo Popular».** Se le hizo a Wilmer a las 3:01 a. m. CR (09:01Z; la directora corrigió el «~09:05Z» que había pasado antes). Opciones:
   - A (recomendada): rayas siempre; el pago que se tocó lleva un fondo celeste suave, sin caja redondeada.
   - B: sin marca.
   - C: como está.
