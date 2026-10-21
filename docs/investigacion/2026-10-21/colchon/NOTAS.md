@@ -8,7 +8,7 @@ Archivos: verdes en `/mnt/project-files/diseno/colchon-21oct/verde/`, recortados
 
 Medidas del autor: canto gris 0,1 / 0,0 / 6,0 % (hoy 0,1 / 0,0 / 5,2 %); ocupan 88 %, margen 6,1 %; `integrar_stickers.py --revisar` acepta los tres. No comprobado en iPhone ni en WebKit.
 
-Estado: ALTO de la directora (09:29Z, Wilmer en 99 % del límite semanal). La revisión independiente se lanzó a las ~09:20Z y no se sabe si terminó; falta mostrárselos a Wilmer. No entran a la app hasta que él diga que sí.
+Estado: Wilmer los aprobó en el hilo de Diseño (21 oct, 13:56:25Z: «si») sin revisión independiente (se paró por el límite de uso; del revisor de las ~09:20Z no llegó informe). App los integra después del lunes 26 oct.
 
 ## Prompts
 
