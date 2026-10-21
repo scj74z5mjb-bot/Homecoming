@@ -658,7 +658,7 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 /* v7.70 · spec 6q.4 · el PRO. pf1b A: la etiqueta «PRO» es código (contorno de 2 px en --accent, sin relleno); 44 en la fila de Tu plata, 72 en la hoja */
 .pf-seal{flex:none;box-sizing:border-box;display:grid;place-items:center;background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);border-radius:12px;font-weight:800;letter-spacing:.02em;line-height:1;text-align:center;overflow:hidden}
 .pf-seal-44{width:44px;height:44px;font-size:.9375rem}.pf-seal-72{width:72px;height:72px;margin:0 auto 10px;border-radius:18px;font-size:1.5rem}
-.door.pf-door{justify-content:flex-start;gap:12px}.door.pf-door .dl{flex:1;min-width:0}
+.door.pf-door{justify-content:flex-start;gap:12px}.pf-doors+.how{margin-top:0}.pf-doors .door>.chev{margin-right:23px} /* v7.70 · 70-Q25 · el −6px de .how montaba «¿Cómo funciona…?» 6 px sobre la fila del PRO; la «›» del PRO en ancho − 43, como la de «¿Cómo funciona…?» (6m.9) */.door.pf-door .dl{flex:1;min-width:0}
 /* N5 · las barras de «Tu mes»: 12 px, a lo ancho de la fila, con los colores del carrusel (70-Q15) */
 .row-btn.pfb,.mn-tot.pfb{flex-wrap:wrap;row-gap:6px}.pfbar{display:block;flex:0 0 100%;order:9;height:12px;border-radius:6px;background:var(--hair);overflow:hidden}.pfbar i{display:block;height:100%;background:var(--c);border-radius:6px}
 .pf-tline{margin:6px 0 0;color:var(--muted);font-size:.875rem;line-height:1.35}
@@ -2149,8 +2149,8 @@ function pfMonthExtra(){let h='';const w=proWeek();
   return h;}
 function pfQPhrase(Q){return Q.move!=null?t('pp_move',{amount:money(Q.move)}):Q.short!=null?t('pf_q_short',{amount:money(Q.short)}):'';} /* N9 y N10 · una sola frase */
 /* las filas del PRO al final de Tu plata (P2 A; 6q.4 1 y 2) */
-function pfDoors(){if(!proOn())return `<div class="doors">${door('pf-pro',t('pf_row'),'pf-door').replace('<span class="dl">',pfSeal(44)+'<span class="dl">')}</div>`;
-  return `<div class="doors">${pfReady()?door('pf-hand',t('pf_hand')):''}${door('pf-pro',t('pp_off_t'),'','',t('pf_active'))}</div>`;}
+function pfDoors(){if(!proOn())return `<div class="doors pf-doors">${door('pf-pro',t('pf_row'),'pf-door').replace('<span class="dl">',pfSeal(44)+'<span class="dl">')}</div>`;
+  return `<div class="doors pf-doors">${pfReady()?door('pf-hand',t('pf_hand')):''}${door('pf-pro',t('pp_off_t'),'','',t('pf_active'))}</div>`;}
 /* 6q.4 3 (cajitas 14 A) · la hoja del PRO: una frase, el precio en una línea gris, dos botones iguales y sin nada marcado */
 function shPro(){const on=proOn();openSheet(`${pfSeal(72)}<h3>${t('pp_off_t')}</h3><p class="body">${t('pp_off_1')}</p><p class="pf-price">${t('pp_off_price')}</p><div class="pf-two"><button class="btn soft" data-action="pf-toggle">${t(on?'pf_off':'pf_on')}</button><button class="btn soft" data-action="sheet-back">${t('pp_off_no')}</button></div>`,{k:'pro',f:shPro});}
 function pfToggle(){const P=proS(),was=P.on===true;P.on=!was;save();closeSheet(true);if(!was){tab='savings';}render();}
