@@ -502,16 +502,28 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           # sin los logros ya ganados (como quien llega con el tarrito recién lleno): así el tarrito entra con jarPop mientras se abre el paso
           await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,savings:1,progress:1};save();tab='today';render()"); await pg.wait_for_timeout(300)
           await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1500)
-          await pg.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)"); await pg.wait_for_timeout(500)
-          await pg.evaluate(REC); await pg.click('[data-tt=progress]'); await pg.wait_for_timeout(2500)
+          await pg.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
+          # v7.70 · el recorrido se abre en el momento en que el tarrito llega a lleno (jar-pop), no a hora fija. El tarrito se llena con una cadena de
+          # setTimeout (600 + 3 × 420 + 380 ms ≈ 1,9 s desde Progreso) y rebosa (.full, jarBurst) 430 ms después; abrir el recorrido redibuja la pantalla
+          # (startTour → render). Antes se tocaba «¿Cómo funciona esta pantalla?» a los ~2,2 s: con la máquina cargada el rebose caía entre el toque y el
+          # redibujo (sonda: toque 2,350, rebose 2,391, redibujo 2,445 ms) y quedaba en el tarrito viejo: tarrito_lleno false, sin nada corrido (2 de 3 corridas
+          # de la serie, a 430). Ahora se toca dentro de la misma tarea en que llega jar-pop: el redibujo va antes y el rebose cae 430 ms después, con el
+          # marco colocándose, que es lo que esta parte quiere ver. Si jar-pop no llega en 5 s o ya había llegado, falla (al_llenarse: false). Mismas medidas
+          await pg.evaluate(REC)
+          await pg.evaluate("""(()=>{window.__pop=null;if(document.querySelector('#jarHero .jar-pop')){window.__pop='antes';return;}
+            const mo=new MutationObserver(()=>{if(window.__pop||!document.querySelector('#jarHero .jar-pop'))return;mo.disconnect();window.__pop=performance.now();document.querySelector('[data-tt=progress]').click();});
+            mo.observe(document.getElementById('view'),{attributes:true,attributeFilter:['class'],subtree:true});})()""")
+          try: await pg.wait_for_function("window.__pop!==null",timeout=5000); al_llenarse=await pg.evaluate("typeof window.__pop==='number'&&tourI>=0")
+          except Exception: al_llenarse=False
+          await pg.wait_for_timeout(2500)
           rec=[f for f in await pg.evaluate("(window.__on=false,__rec)") if 'err' not in f]
-          fin=await pg.evaluate("(()=>{const r=tourEl().getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();return [r.left-a.left,r.top-a.top,b.right-r.right,b.bottom-r.bottom].map(x=>Math.round(x*10)/10)})()")
+          fin=await pg.evaluate("(()=>{if(tourI<0||!tourEl())return null;const r=tourEl().getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();return [r.left-a.left,r.top-a.top,b.right-r.right,b.bottom-r.bottom].map(x=>Math.round(x*10)/10)})()")
           popo=await pg.evaluate("!!document.querySelector('#jarHero.full')")
           ys=[f['sy'] for f in rec]; dirs=[b-a for a,b in zip(ys,ys[1:]) if abs(b-a)>=1]
           vuelve=any((x>0)!=(dirs[0]>0) for x in dirs) if dirs else False
-          ds=[desfase(f) for f in rec]
-          res[f'{W}_{tema}']={'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'reposo':fin,'pagina_vuelve':vuelve,'tarrito_lleno':popo,'tapa':sum(1 for f in rec if tapa(f))}
-          if not popo or not rec or max(ds)>1 or any(abs(x-P)>1 for x in fin) or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
+          ds=[desfase(f) for f in rec] or [999]   # sin cuadros (el recorrido no se abrió): falla, no se cae
+          res[f'{W}_{tema}']={'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'reposo':fin,'pagina_vuelve':vuelve,'tarrito_lleno':popo,'tapa':sum(1 for f in rec if tapa(f)),'al_llenarse':al_llenarse}
+          if not popo or not al_llenarse or not rec or max(ds)>1 or fin is None or any(abs(x-P)>1 for x in fin) or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
           await ctx.close()
       R['tarrito']=res
 
