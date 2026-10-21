@@ -2904,6 +2904,17 @@ Sin coma entre sujeto y verbo, como confirmó Wilmer. El inglés lo revisa Wilme
 Regla: cuando el valor entero de una cajita es solo un mes, va con mayúscula inicial («Marzo»), como «Cada año» en la cajita de al lado. Dentro de frases sigue en minúscula («Se paga en marzo: faltan 5 meses.», «hasta marzo.»). En la v7.66.1 el único caso es la cajita «Mes» de la hoja del gasto del año (`shYearlyView`); `monthName` y `month_names` no cambian (las frases los usan). En inglés ya iba con mayúscula.
 Otros lugares donde un mes va solo, que no son cajitas y no cambian sin decisión: la línea chica debajo del nombre en la lista de gastos del año de Tu plata («marzo»), y las opciones de «Mes en que se paga» en la hoja para anotar o cambiar un gasto del año («enero» … «diciembre»).
 
+### 6p.8 · «… al mes durante {n} meses, hasta {month}.» en la hoja del gasto del año — DECIDIDO (Wilmer, 21 oct, 08:57:06Z: «A», a la pregunta A «₡2,417 al mes durante 6 meses, hasta marzo» o B dejarlo como está)
+
+La línea `yv_start` de la hoja del gasto del año dice cuántos meses dura el ahorro. La cuenta no cambia: `n` es el mismo divisor del monto al mes (`start = ⌈monto ÷ n⌉`, con `n` = meses que faltan + 1), sacado de la misma variable.
+
+| Clave | ES | EN |
+|---|---|---|
+| `yv_start` (cambia) | Si empezás hoy de cero: {amount} al mes durante {n} meses, hasta {month}. | If you start from zero today: {amount} a month for {n} months, until {month}. |
+| `yv_start_one` (nueva) | Si empezás hoy de cero: {amount} al mes durante 1 mes, hasta {month}. | If you start from zero today: {amount} a month for 1 month, until {month}. |
+
+Antes: «Si empezás hoy de cero: {amount} al mes hasta {month}.» / «If you start from zero today: {amount} a month until {month}.». Hoy la línea solo sale cuando faltan meses (`n` ≥ 2); la forma de 1 está para que no quede una frase rota si cambia esa condición. Ejemplo (21 oct, Riteve ₡14,500 en marzo): «Si empezás hoy de cero: ₡2,417 al mes durante 6 meses, hasta marzo.». El inglés lo revisa Wilmer después (lista de 24 h).
+
 ### 6p.4 · Pruebas y lo no comprobado
 
 `pruebas/v7661test.py`, con el inset simulado por CDP (`Emulation.setSafeAreaInsetsOverride`, solo Chromium), de noche y de día: A el aire de 48 px a 440×956 en la bienvenida, Hoy y Armá tu plan; S lo mismo como instalada con inset 0; B sin salto con hoja, confirmación y recorrido; H el recorrido a 402×874 deja lo iluminado debajo del aire; J «Cambiar» a la derecha (±2 px de los montos) y K el dibujo sin tapar ninguna caja, en todas las hojas, a 440, 390 y 320; guardas C, D, E, F y G. Falla con `ab39654`.
