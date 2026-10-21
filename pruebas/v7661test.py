@@ -16,6 +16,9 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
   G  sin errores de consola
   H  6p.1 c: a 402x874 con inset, cuando el recorrido corre la página, lo iluminado queda debajo de la barra y del aire (inset + 48)
      y el hueco no entra en la barra                                          falla con ab39654: lo iluminado en y=14, el hueco en y=5
+  I  6p.5 (Wilmer 21 oct: «el icono hay que quitar»): en las cuatro pestañas, ES y EN, de noche y de día, a 440 y 390, «¿Cómo funciona esta
+     pantalla?» no tiene ::before (content none) y el texto empieza en el margen, como las otras filas fuera de tarjeta (±1 px); el texto es
+     t('ct_help')                                                              falla con ab39654: el «?» y el texto en x=58
   J  6p.3: en todas las hojas, a 440, 390 y 320, «Cambiar» termina a la derecha con los montos de su caja (±2 px); se mide lo que se ve:
      la palabra si la píldora es del color de la caja, la píldora si no   falla con ab39654: -93 px en la hoja de cada deuda
   K  6p.3: en todas las hojas, el dibujo de arriba (.card-art) no tapa ninguna caja con borde                       falla con ab39654: 22 px sobre «Sus datos»
@@ -23,7 +26,8 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
 No mide lo borroso de arriba (el desenfoque de iOS 26; Chromium no lo dibuja): A y S miden que lo de arriba quede fuera de lo que midió la captura
 de Wilmer (34 px debajo de la barra) con el aire elegido. No comprobado en iPhone.
 
-Uso (desde pruebas/):  CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7661test.py [carpeta-de-la-app o index.html]   (o APP=...)
+Uso (desde pruebas/):  SOLO=I,J corre solo esos grupos (letras de arriba).
+  CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7661test.py [carpeta-de-la-app o index.html]   (o APP=...)
                        INSET=59 python v7661test.py    otro inset
 Las escribió quien construye la v7.66.1 (regla 12): se vieron fallar con ab39654 y con copias rotas a propósito de C, D, E y F.
 """
@@ -88,6 +92,13 @@ async def tema_(pg, t):
     await pg.evaluate("t=>{S.theme=t;save(true);applyTheme();}", t); await pg.wait_for_timeout(150)
 
 
+SOLO = set(os.environ.get('SOLO', '').replace(' ', '').split(',')) - {''}
+def quiere(g): return not SOLO or g in SOLO
+CT_HELP = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
+COMO = r"""()=>{const h=document.querySelector('#view .how');if(!h)return null;const dl=h.querySelector('.dl'),b=getComputedStyle(h,'::before'),v=document.getElementById('view');
+ return {before:b.content,textoIzq:Math.round(dl.getBoundingClientRect().left),margen:Math.round(v.getBoundingClientRect().left+parseFloat(getComputedStyle(v).paddingLeft)),texto:dl.textContent};}"""
+
+
 async def main():
     R = {'app': APP, 'inset': INSET}; F = []
 
@@ -98,6 +109,18 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
         for tema in ('dark', 'light'):
+          if quiere('I'):
+            for w in (440, 390):
+                ctx, pg, e6 = await abrir(b, tema, 0, w, 956)
+                for lg in ('es', 'en'):
+                    await pg.evaluate(f"S=sample();{LISTO}S.lang='{lg}';save(true);render()"); await tema_(pg, tema)
+                    for tb in ('today', 'debts', 'savings', 'progress'):
+                        await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(250)
+                        c = await pg.evaluate(COMO)
+                        ok = c is not None and c['before'] in ('none', 'normal', '') and abs(c['textoIzq'] - c['margen']) <= 1 and c['texto'] == CT_HELP[lg]
+                        chk(f'I-{tema}-{w}-{lg}-{tb}', ok and not e6, {'v': c, 'errores': e6})
+                await ctx.close()
+          if any(quiere(g) for g in 'ABCDEFGHJKS'):
             ctx, pg, errs = await abrir(b, tema, INSET)
             R[f'{tema}-inset-medido'] = await pg.evaluate(INS)
             await tema_(pg, tema)
