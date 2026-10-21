@@ -5,6 +5,7 @@ d = 1, 6, 7, 8, 28 (hoy = día de pago) y 31; r = 0; G > free; r ₡2,859 y ₡2
 millar: ₡6,000 y ₡7,000); free ≤ 0 y ess = 0 sin cajita; en dólares st = 1. Y 150 al azar (semilla 7707) contra pro_ref.caja.
 Invariantes: con d ≥ 7, semana × d ≤ 7 × r; con d < 7, el monto ≤ r; en colones, múltiplo de 1,000.
 Falla con la v7.66: no hay proBox. Mutantes: M13 (÷ el período), M14 (redondeo al más cercano), M15 (sin el tope de 7), M16 (st = 100), M18 (r = free).
+De la revisión de la matemática del 21 oct (C1): M17 (d desde la hora, ejemplo_20_15h) y M18b («Hasta el» al millar más cercano, hasta_614600).
 """
 import datetime
 from _v770 import solo_este, est_pro, gasto, leer_con, M
@@ -35,7 +36,11 @@ FIJOS = [
     ('free0', D(2026, 10, 20), e(free=0, G=0), None),
     ('ess0', D(2026, 10, 20), e(ess=0), None),
     ('dolares', D(2026, 10, 20), e(free=6500, G=350, cur='$'), ('week', 7 * (6150 // 10))),
+    # de la revisión de la matemática del 21 oct (C1): r ₡614,600 a menos de 7 días va hacia abajo al millar (M18b: ₡615,000)
+    ('hasta_614600', D(2026, 10, 25), e(G=35400), ('until', 614000)),
 ]
+# (C1, M17) d cuenta desde la medianoche de hoy, no desde la hora: el 20 oct a las 15:00 sigue siendo d = 10 y ₡430,000 (con la hora: 9 y ₡478,000)
+HORAS = [('ejemplo_20_15h', D(2026, 10, 20), '15:00', e(), ('week', 430000), 10)]
 
 
 def comparar(est, hoy, app):
@@ -63,6 +68,11 @@ async def caso(nueva):
         b = app['box'] if app['has'] else 'sin proBox'
         R[f'info_{k}'] = b
         R[f'ok_{k}'] = app['has'] and (None if b is None else (b['k'], b['n'])) == want and comparar(est, hoy, app) == []
+    for k, hoy, hora, est, want, d in HORAS:
+        app = await leer_con(pg, est, hoy, hora)
+        b = app['box'] if app['has'] else 'sin proBox'
+        R[f'info_{k}'] = b
+        R[f'ok_{k}'] = app['has'] and b is not None and (b['k'], b['n'], b['d']) == want + (d,)
     vistos, malos = await al_azar(pg, 7707, comparar)
     R['info_azar'] = {'vistos': vistos, 'malos': malos[:6]}
     R['ok_azar'] = vistos > 0 and not malos

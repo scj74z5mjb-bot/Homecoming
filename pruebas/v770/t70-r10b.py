@@ -9,6 +9,7 @@ Casos fijos del spec N9/N10:
 Bordes: el 15 es de la primera y el 16 de la segunda; lo del 1 al 15 no cuenta el 16; Comida ₡200,001 con la mitad de lo básico ₡200,001 da Gh = 0;
 cuenta desde el 1 aunque el día de pago sea el 5 (I < L); desde el 16 con gastos, «Pasá» sale del plan. Y 150 al azar contra pro_ref.quincena.
 Falla con la v7.66 (no hay proQuin). Mutantes: m15 a m19 de mutantes.py.
+De la revisión de la matemática del 21 oct (C1), con la hoja de la quincena abierta (*_hoja): M41 (la hoja con «Pasá…» del plan) y M42 («desde el 16» en la primera).
 """
 import datetime
 from _v770 import solo_este, est_pro, gasto, leer_con, filas_peso, M
@@ -44,6 +45,14 @@ FIJOS = [
 ]
 
 
+HOJA_QUIN = ('n2_20', 'n2_10_450', 'n2_10_520', 'p3_1', 'dia15', 'dia16_gasto')
+VER_HOJA = r"""async()=>{tab='savings';render();await new Promise(r=>setTimeout(r,300));const tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():null;
+  const abajo=tx(document.getElementById('pfQPh'));shQuin();await new Promise(r=>setTimeout(r,400));const b=document.getElementById('sheetBody');
+  const o={abajo,hoja:tx(b.querySelector(':scope > p.body')),desde:tx(b.querySelector('.pf-qbox .runway small')),
+    T:{move:t('pp_move'),short:t('pf_q_short'),since_1:t('pf_q_since_1'),since_16:t('pf_q_since_16')},money:{}};
+  [100000,50000,20000,52500].forEach(x=>o.money[x]=money(x));closeSheet(true);await new Promise(r=>setTimeout(r,250));return o;}"""
+
+
 def comparar(est, hoy, app):
     if not app['has']:
         return ['sin proQuin']
@@ -63,6 +72,14 @@ async def caso(nueva):
         got = None if not q else (q['h'], q['Gh'], q['qhp'], q['move'], q['short'])
         R[f'info_{k}'] = got if app['has'] else 'sin proQuin'
         R[f'ok_{k}'] = app['has'] and got == want and comparar(est, hoy, app) == []
+        if k in HOJA_QUIN:
+            # (C1, M41 y M42) con la hoja de la quincena abierta: la frase de la hoja es la de debajo de las cajitas (N8, T20 A: «la misma frase»)
+            # y la fila «Lo gastado» dice «desde el 1» del 1 al 15 y «desde el 16» después (70-Q21)
+            v = await pg.evaluate(VER_HOJA)
+            ph = None if want[3] is None and want[4] is None else v['T']['move' if want[3] is not None else 'short']
+            R[f'info_{k}_hoja'] = v
+            R[f'ok_{k}_hoja'] = (v['abajo'] == v['hoja'] == (ph and ph.replace('{amount}', v['money'][str(want[3] if want[3] is not None else want[4])]))
+                                 and v['desde'] == v['T']['since_1' if want[0] == 1 else 'since_16'])
     vistos, malos = await al_azar(pg, 7711, comparar)
     R['info_azar'] = {'vistos': vistos, 'malos': malos[:6]}
     R['ok_azar'] = vistos > 0 and not malos

@@ -4,6 +4,7 @@ Lo básico B ÷ ess; deudas Σ (paidTotal + part) ÷ debt de las filas (sin deud
 (solo si es > 0); el total G ÷ free (solo si free > 0) con «Gastaste {G}» o «No alcanza por {G − free}». Nada pasa de 100 %.
 Casos fijos y 150 al azar (semilla 7709) contra pro_ref.barras.
 Falla con la v7.66 (no hay proBars). Mutantes: m23 (deudas sin el tope), m24 (el ahorro sin el día de pago), m25 (la línea con G = free dice «No alcanza»).
+De la revisión de la matemática del 21 oct (C1): M52 (sin_filas_llena).
 """
 import datetime
 from _v770 import solo_este, est_pro, gasto, leer_con, pagado_filas, deuda, pago, M
@@ -26,6 +27,10 @@ FIJOS = [
     ('ahorro_lleno', est_pro([], fund={'balance': 90000, 'monthly': 60000, 'log': [{'id': 'f1', 'date': '2026-10-10', 'amount': 90000}]}), (0, None, 1, 0, None)),
     ('free0', est_pro([G(1, '2026-10-02', 5000, 'gus')], salary=800000), (0, None, None, None, None)),
 ]
+# (C1, M52) sin deudas con saldo y sin filas este mes la barra de deudas va llena (T7 A, T22 A): día de pago 25, hoy 3 nov, la última deuda pagada
+# el 28 oct (con M52, que usa las filas también sin deudas con saldo, va vacía). (nombre, hoy, estado, la barra de deudas)
+OTROS = [('sin_filas_llena', D(2026, 11, 3), est_pro([], salary=1050000, essentials=400000, budget=0, payday=25,
+                                                      debts=[deuda('d0', 'Tarjeta', 'card', 0, 20000, 28, apr=24)], payments=[pago('p0', 'd0', '2026-10-28', 50000)]), 1)]
 
 
 def de_app(b):
@@ -55,6 +60,11 @@ async def caso(nueva):
         got = de_app(app['bars']) if app['has'] else 'sin proBars'
         R[f'info_{k}'] = got
         R[f'ok_{k}'] = app['has'] and cerca(got, want) and comparar(est, H, app) == []
+    for k, hoy, est, want in OTROS:
+        app = await leer_con(pg, est, hoy)
+        got = de_app(app['bars']) if app['has'] else 'sin proBars'
+        R[f'info_{k}'] = got
+        R[f'ok_{k}'] = app['has'] and got[1] == want and comparar(est, hoy, app) == []
     vistos, malos = await al_azar(pg, 7709, comparar)
     R['info_azar'] = {'vistos': vistos, 'malos': malos[:6]}
     R['ok_azar'] = vistos > 0 and not malos

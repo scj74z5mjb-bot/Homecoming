@@ -9,6 +9,7 @@ de m29.py (versión 6 del borrador):
 Más: sin cajitas con a = 0, a = inc, a > inc, q apagada, PRO apagado, inc = 0; a con céntimos (redondeo); y 150 al azar contra pro_ref.quincena.
 Invariante: q1 + q2 = free.
 Falla con la v7.66 (no hay proQuin). Mutantes: M29 (sin el mín), M50 (dA = 0 sin deudas con saldo), M53 (la parte del plan sin deudas con saldo).
+De la revisión de la matemática del 21 oct (C1): M28c (y1 = ⌈yr ÷ 2⌉, yr_impar).
 """
 import datetime
 from _v770 import solo_este, leer_con, filas_peso, reloj_de, poner, M
@@ -41,7 +42,10 @@ FIJOS = [('con_tarjeta', est([TARJETA], [QUITADA]), (50000, 500000)),
          ('a_texto', est([TARJETA], [], q={'on': True, 'a': '300000'}), None),
          ('q_off', est([TARJETA], [], q={'on': False, 'a': 300000}), None),
          ('pro_off', est([TARJETA], [], on=False), None),
-         ('inc0', est([TARJETA], [], salary=0), None)]
+         ('inc0', est([TARJETA], [], salary=0), None),
+         # (C1, M28c) gastos del año de ₡1,001 al mes: y1 = ⌊1,001 ÷ 2⌋ = 500 y y2 = 501 (con ⌈ ⌉, 501 y 500)
+         ('yr_impar', est([], [], salary=1000001, essentials=400001, budget=0, yearly=[{'id': 'y', 'name': 'Marchamo', 'amount': 12012, 'month': 3}]),
+          (300000 - 200000 - 500, 700001 - 200001 - 501))]
 # a_centimos: a = 300,000.5 se redondea a 300,001; la Tarjeta vence el 20 y su parte del plan es ₡50,000: dA = 0, dB = 50,000.
 
 S1_D = {"id": "d1", "name": "Préstamo", "type": "loan", "balance": 50000, "apr": 0, "min": 50000, "due": 10, "ins": 0}

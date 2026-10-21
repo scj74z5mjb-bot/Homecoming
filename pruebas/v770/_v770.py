@@ -49,9 +49,9 @@ LEER = r"""()=>{const p=monthParts(),f=freeCash(),has=typeof proBox==='function'
     rows:(p.debt>0?monthPayments():[]).map(x=>({due:dueThisMonth(x.d),gone:!!x.d.gone,plan:x.plan,paidTotal:x.paidTotal||0,part:x.part||0,paid:!!x.paid}))}}"""
 
 
-async def leer_con(pg, est, hoy):
-    """Pone el estado en S (sin recargar) con el reloj en hoy a las 10:00 y lee todo."""
-    await pg.clock.set_fixed_time(reloj_de(hoy))
+async def leer_con(pg, est, hoy, hora=None):
+    """Pone el estado en S (sin recargar) con el reloj en hoy a las 10:00 (o a la hora «HH:MM» que se pida) y lee todo."""
+    await pg.clock.set_fixed_time(reloj_de(hoy) if not hora else reloj_de(hoy).replace('T10:00', 'T' + hora))
     return await pg.evaluate("(st)=>{S=Object.assign(sample(),JSON.parse(st));return (" + LEER + ")();}", json.dumps(est))
 
 
