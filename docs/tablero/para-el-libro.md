@@ -378,3 +378,19 @@ Queda (lectura de Tablero; el detalle lo lleva Diseño):
 - Weave: «usa todos los creditos necesarios».
 - El pájaro volando en el iPhone SE: lo está pensando quitar. Primero se hace la animación; si no se ve bien, sale.
 - Pide a Diseño la lista de lo que falta de diseño, para no gastar demasiado tiempo en la bienvenida. La contesta Diseño en su hilo. Aviso T075.
+
+## 20 oct 2026, 10:28 a. m. a 3:39 p. m. CR (16:28Z a 21:39Z) · El PRO, sus cajitas, el color de la quincena y la bienvenida (hilo de App; lo pasó la directora)
+
+Las cuatro respuestas, con sus palabras (leídas en el hilo de App):
+- **Tanda PRO**, 10:28 a. m. CR (16:28:14Z): «P1 A · P2 A · P3: 1 A, 2 B · P4 A · P5 A · P6 A · P7 A · P8 A · T: A». Con la nota: «por ahora aprobado pero necesito que recordés que hay que diseñar todo lo que se haga con el diseño de cajitas y veo cosas que no tienen cajitas y mucho texto. Cuidado al detalle, no quiero sloppyness. Revisa y me avisas».
+- **Cajitas del PRO**, 12:57 p. m. CR (18:57:34Z): «Cajitas: todo lo recomendado, salvo 2 B · 6 B · 8 B». Nota: «20a hay que cambiar el color de esas cajitas».
+- **Color de las cajas de la quincena**, 3:38 p. m. CR (21:38:24Z): «Color de las cajas de la quincena: A».
+- **Bienvenida**, 3:39 p. m. CR (21:39:29Z): «Bienvenida: 1 A · 2 B».
+
+Queda (según el spec de App; Tablero solo lo comparó):
+- Las reglas y las cuentas del PRO quedan aprobadas (P1 A y «T: A»). La forma de cada pantalla la deciden las cajitas. Regla de diseño de la nota: toda pantalla nueva del PRO va con cajitas y poco texto.
+- Cajitas: 1 A, 2 B, 3 A a 5 A, 6 B, 7 A, 8 B, 9 A a 24 A y 25 B (la recomendada era «1 a 24 en A y 25 B»). 2 B, 6 B y 8 B quieren decir que eso se queda como está hoy.
+- La 20 A, con color A: las cajas de la hoja de la quincena van de papel con borde fino, como las cajitas «Por quincena» de Tu plata. No hay color nuevo.
+- Bienvenida 1 A: el fondo del texto de la calle sigue en el celeste de la calle (`--calle`), y con esto ese color queda aprobado. 2 B: a 320 px, el renglón de arriba se funde hacia «Empezar» en vez de cortarse.
+
+Comparado con el spec (20 oct, ~00:17Z del 21): las tres del PRO calzan con `origin/proto/v770` (spec, notas del 20 oct). La de la bienvenida calza con `origin/proto/v772-sobre-766`; en `proto/v770` no está porque la bienvenida va en su propia rama. No encontré nada que no calce. Aviso T076.
