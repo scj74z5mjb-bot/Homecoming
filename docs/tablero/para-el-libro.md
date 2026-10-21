@@ -424,3 +424,14 @@ Comparado con el spec (20 oct, ~00:17Z del 21): las tres del PRO calzan con `ori
 - A las 2:54 a. m. (08:54:55Z), con una captura de la hoja «Siguiente paso: tres meses» (el título, el monto y dos frases, sin cajitas): «Este por que no tiene cajitas».
 - Queda, según la directora: esa hoja se rediseña con cajitas, y se revisan todas las hojas para la v7.66.2.
 - Lo mismo que antes: falta el inglés de los textos nuevos (regla 7), lo propone App. Aviso T080.
+
+## 21 oct 2026, ~2:55 a. m. a ~3 a. m. CR (~08:55Z a ~09:01Z) · Rayas de las listas, stickers del colchón y una pregunta abierta (chat del project; lo pasó la directora)
+
+Sin los mensajes de Wilmer: la directora pasó solo su resumen y horas aproximadas. Faltan sus palabras exactas; quien las vea, que las agregue aquí.
+- **Regla de listas** (~2:58 a. m. CR, ~08:58Z): la última fila de cada lista o tarjeta no lleva raya de fondo. Entra en la v7.66.1.
+- **Stickers 10, 11 y 12 del colchón de emergencias** (~2:55 a. m. CR, ~08:55Z): salieron con cojines, no con colchones. Diseño hace dibujos nuevos con colchones, y Wilmer los aprueba antes de cambiarlos en la app.
+- **Pregunta abierta: las rayas en la hoja «Préstamo Popular».** La directora la puso como pendiente de Wilmer «desde ~09:05Z», pero esa hora es posterior a su nota (09:01Z), así que la hora no está confirmada. Opciones:
+  - A (recomendada): rayas siempre; el pago que se tocó lleva un fondo celeste suave, sin caja redondeada.
+  - B: sin marca.
+  - C: como está.
+  Aviso T081.
