@@ -2888,6 +2888,17 @@ En la hoja de una deuda, «Cambiar» quedaba a media fila y el dibujo del sobre 
 
 Se quita el circulito con «?» que iba antes del texto en las cuatro pestañas (6m.8 y 6m.11, LENGUAJE 10; regla `.how::before`). El texto `ct_help` queda igual, con sus signos: «¿Cómo funciona esta pantalla?» y «How does this screen work?». La fila queda alineada como las otras filas fuera de tarjeta: el texto empieza en el margen (20 px); con el ícono empezaba en 58 px (medido a 440 y 390 en las cuatro pestañas).
 
+### 6p.6 · «Tu ahorro de emergencia está abajo.» — DECIDIDO (Wilmer, 21 oct, 08:51:44Z: «Tu ahorro de emergencia sigue aquí más abajo - no / Tu ahorro de emergencia, está abajo - si»; 08:52:36Z, sobre la coma: «Sin coma da igual»)
+
+El consejo del recorrido de Tu plata (`ct_mn1_b` y `ct_mn1n_b`, aprobados en 6o.7) cambia solo su última oración, en las dos claves:
+
+| | Antes (6o.7) | Ahora |
+|---|---|---|
+| ES | Tu ahorro de emergencia sigue aquí, más abajo. | Tu ahorro de emergencia está abajo. |
+| EN | Your emergency savings are still here, further down. | Your emergency savings are below. |
+
+Sin coma entre sujeto y verbo, como confirmó Wilmer. El inglés lo revisa Wilmer después (lista de 24 h). `pp_ct_mn1_b` es del PRO y no está en esta rama.
+
 ### 6p.4 · Pruebas y lo no comprobado
 
 `pruebas/v7661test.py`, con el inset simulado por CDP (`Emulation.setSafeAreaInsetsOverride`, solo Chromium), de noche y de día: A el aire de 48 px a 440×956 en la bienvenida, Hoy y Armá tu plan; S lo mismo como instalada con inset 0; B sin salto con hoja, confirmación y recorrido; H el recorrido a 402×874 deja lo iluminado debajo del aire; J «Cambiar» a la derecha (±2 px de los montos) y K el dibujo sin tapar ninguna caja, en todas las hojas, a 440, 390 y 320; guardas C, D, E, F y G. Falla con `ab39654`.
