@@ -654,7 +654,7 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 #splitCard .wz-rows{border:0;border-radius:0;padding:0;background:none}
 .apr-line{font-size:var(--t-rotulo);line-height:1.45;color:var(--muted);margin:-6px 0 18px} /* v7.64 · spec 6m.1 h · la tasa supuesta, en letra gris debajo de las cajitas */
 /* v7.70 · spec 6q.6 · «+ Agregar un gasto del año» con aire a los lados (a 320, en dos renglones); la «›» de una cajita con aire: ningún rótulo la toca */
-#yearlyCard .add{padding:8px 24px;text-align:center;line-height:1.3}.cajita .eyebrow{padding-right:22px}
+#yearlyCard .add{padding:8px 24px;text-align:center;line-height:1.3}button.cajita .eyebrow{padding-right:22px} /* solo las que tienen «›» (las de las hojas no abren nada y siguen con los 16 px de la v7.66) */
 /* v7.70 · spec 6q.4 · el PRO. pf1b A: la etiqueta «PRO» es código (contorno de 2 px en --accent, sin relleno); 44 en la fila de Tu plata, 72 en la hoja */
 .pf-seal{flex:none;box-sizing:border-box;display:grid;place-items:center;background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);border-radius:12px;font-weight:800;letter-spacing:.02em;line-height:1;text-align:center;overflow:hidden}
 .pf-seal-44{width:44px;height:44px;font-size:.9375rem}.pf-seal-72{width:72px;height:72px;margin:0 auto 10px;border-radius:18px;font-size:1.5rem}
@@ -663,6 +663,7 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 .row-btn.pfb,.mn-tot.pfb{flex-wrap:wrap;row-gap:6px}.pfbar{display:block;flex:0 0 100%;order:9;height:12px;border-radius:6px;background:var(--hair);overflow:hidden}.pfbar i{display:block;height:100%;background:var(--c);border-radius:6px}
 .pf-tline{margin:6px 0 0;color:var(--muted);font-size:.875rem;line-height:1.35}
 .pf-paste{margin:0 0 18px}
+#pxWkC{clear:both} /* N3 (cajitas 15 A) · la hoja «Por semana»: el dibujo de la esquina no aprieta la primera fila; las dos filas con las mismas columnas (como #dayRows de la v7.66) */
 #payOrder .cajitas.pf-wk{margin:14px 0 0}.pf-q{margin-top:14px}.pf-q>.eyebrow{margin-bottom:8px}.pf-q .cajitas{margin:0}.pf-mv{margin:10px 0 0}
 .pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:8px 0 24px}.pf-grid .chip{width:100%;min-width:0;min-height:48px;margin:0;white-space:normal;overflow-wrap:anywhere;color:var(--text)}.pf-grid .chip.on{color:var(--cta)}
 .pf-ghint{margin:0 0 16px}.pf-warn{margin:0 0 12px;color:var(--text)}
