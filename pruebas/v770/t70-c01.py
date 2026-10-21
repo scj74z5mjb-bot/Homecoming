@@ -3,12 +3,13 @@
 Se lee la pantalla (no las funciones) y se compara con pro_ref:
   - la cajita de la izquierda: «Por semana» / «Hasta el {día}» / «No alcanza por», el monto del modelo y «con lo anotado»; con «Hasta el…»
     la de los días sin «hasta el {día}» (3 A); los dos rótulos ocupan lo mismo y los números a la misma altura (25 B, 70-Q7);
-  - «Pegar lo del banco»; las barras de «Tu mes» (lo básico, deudas, ahorro y el total, con el ancho del modelo) y «Gastaste {G}» /
+  - «Pegar lo del banco», celeste (70-Q19: el botón ancho celeste de las fotos aprobadas), también en la hoja «Esta semana»; las barras de «Tu mes» (lo básico, deudas, ahorro y el total, con el ancho del modelo) y «Gastaste {G}» /
     «No alcanza por» debajo del total; «Esta semana · W» y «Sin grupo · n»; «Primera» / «Segunda» con el monto del modelo, «queda» y la frase;
   - «Anotar a mano ›» y «Presupuesto PRO · Activo ›»; el primer consejo del recorrido con pp_ct_mn1_b;
   - PRO apagado: la fila «PRO · Anotá lo que gastás» con la etiqueta de 44 y nada del PRO; sin lo básico (R13): solo la fila del PRO.
 En español y en inglés, a 320 y 390.
 Falla con la v7.66 (no hay nada del PRO). Mutantes: m44 (sin «con lo anotado»), m45 (la barra del total con --ring-1), m46 (la de hoy sin restar lo anotado).
+El celeste de «Pegar» (70-Q19) falla con 0a2f2ed (era «btn wide», azul).
 """
 import datetime, json
 from _v770 import solo_este, est_pro, gasto, poner, reloj_de, leer_con, filas_peso, deuda, money, M
@@ -18,12 +19,16 @@ T = deuda('d1', 'Tarjeta', 'card', 500000, 50000, 20, apr=0)
 G = [gasto(1, '2026-10-19', 35000, 'gus', 'SODA'), gasto(2, '2026-10-20', 8000, ''), gasto(3, '2026-10-02', 500000, 'com')]
 FUND = {'balance': 100000, 'monthly': 60000, 'log': [{'id': 'f1', 'date': '2026-10-01', 'amount': 30000}]}
 
+# 70-Q19 (corregido el 21 oct) · «Pegar lo del banco» es el botón ancho celeste de las fotos aprobadas: el fondo y la letra de un botón con
+# background --accent-soft y color --cta (los tokens, leídos en la página), no el azul de «btn wide» (fondo --cta)
+CELESTE = r"""window.pfCeleste=b=>{if(!b)return null;const s=getComputedStyle(b),x=document.createElement('i');x.style.cssText='background:var(--accent-soft);color:var(--cta)';document.body.appendChild(x);
+  const k=getComputedStyle(x),o={bg:s.backgroundColor,fg:s.color,wantBg:k.backgroundColor,wantFg:k.color,w:Math.round(b.getBoundingClientRect().width)};x.remove();o.ok=o.bg===o.wantBg&&o.fg===o.wantFg;return o;};"""
 LEE = r"""()=>{const v=document.getElementById('view'),q=s=>v.querySelector(s),tx=e=>e?e.innerText.replace(/\s+/g,' ').trim():null;
   const c=q('#mnTop .cajitas'),cs=c?[...c.querySelectorAll('.cajita')]:[];
   const ey=cs.map(x=>x.querySelector('.eyebrow').getBoundingClientRect()),nu=cs.map(x=>{const n=x.querySelector('.num');return n?n.getBoundingClientRect().top:null;});
   const bars={};v.querySelectorAll('#payOrder .pfbar').forEach(b=>{const r=b.closest('.row-btn,.mn-tot');const k=r.id==='mnTot'?'tot':(r.getAttribute('data-action')||'')+(r.dataset.scroll||'');bars[k]={w:parseFloat(b.querySelector('i').style.width),c:b.getAttribute('style')};});
   return {cajitas:cs.map(tx),ids:cs.map(x=>x.id),eyeH:ey.map(r=>Math.round(r.height)),eyeT:ey.map(r=>Math.round(r.top)),numT:nu.map(x=>x==null?null:Math.round(x)),
-    paste:!!q('[data-action=pf-paste]'),bars,tline:tx(q('#pfTLine')),wk:[...v.querySelectorAll('#pfWkC .cajita')].map(tx),
+    paste:!!q('[data-action=pf-paste]'),pasteC:pfCeleste(q('[data-action=pf-paste]')),bars,tline:tx(q('#pfTLine')),wk:[...v.querySelectorAll('#pfWkC .cajita')].map(tx),
     quin:[...v.querySelectorAll('#pfQuin .cajita')].map(tx),qph:tx(q('#pfQPh')),qeb:tx(q('#pfQuin > .eyebrow')),
     doors:[...v.querySelectorAll('.doors .door')].map(tx),seal:(()=>{const s=q('.door .pf-seal-44');return s?[Math.round(s.getBoundingClientRect().width),Math.round(s.getBoundingClientRect().height)]:null;})(),
     hand:!!q('[data-action=pf-hand]'),tour:(TIPS.savings()[0]||{}).b,
@@ -40,6 +45,7 @@ async def una(nueva, lang, W, R, pref):
     R[f'ok_{pref}hay'] = has
     if not has:
         await ctx.close(); return errs
+    await pg.evaluate('()=>{' + CELESTE + '}')
     a = await pg.evaluate(LEE)
     app = await leer_con(pg, est, H)        # las partes que ya prueban otras (monthParts, monthPayments)
     await pg.evaluate("()=>render()"); await pg.wait_for_timeout(500)
@@ -53,6 +59,13 @@ async def una(nueva, lang, W, R, pref):
     R[f'ok_{pref}dias_sin_hasta'] = (m[0] != 'until') or ('24' not in a['cajitas'][1].split(' ', 3)[-1])
     R[f'ok_{pref}simetria'] = W < 360 or (a['eyeT'][0] == a['eyeT'][1] and a['eyeH'][0] == a['eyeH'][1] and a['numT'][0] == a['numT'][1])
     R[f'ok_{pref}pegar'] = a['paste']
+    R[f'info_{pref}pegar_celeste'] = a['pasteC']
+    R[f'ok_{pref}pegar_celeste'] = bool(a['pasteC'] and a['pasteC']['ok'])
+    await pg.evaluate("()=>shWeek()"); await pg.wait_for_timeout(500)
+    sw = await pg.evaluate("()=>pfCeleste(document.querySelector('#sheetBody [data-action=pf-paste]'))")
+    R[f'info_{pref}pegar_celeste_semana'] = sw
+    R[f'ok_{pref}pegar_celeste_semana'] = bool(sw and sw['ok'])
+    await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(300)
     b = M.barras(est, H, parts, sum(x['paidTotal'] + x['part'] for x in app['rows']))
     R[f'info_{pref}barras'] = a['bars']
     want = {'ess': b[0], 'month': b[1], 'tabfundCard': b[2], 'tot': b[3]}
