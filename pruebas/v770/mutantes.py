@@ -132,7 +132,8 @@ MUTANTES = [
     ('c1m42', 't70-r10b', '70-Q21 · «desde el 16» en la primera quincena (M42)',
      [("t(k===1?'pf_q_since_1':'pf_q_since_16')", "t(k===2?'pf_q_since_1':'pf_q_since_16')")]),
     ('m52', 't70-c04', '23 A · la frase del ✓ sigue en «Tu mes»',
-     [("${pro?pfMonthExtra():''}</section>`;", "${pro?pfMonthExtra():''}<p class=hint>${t('mn_o_hint')}</p></section>`;")]),
+     [("${pro?pfMonthExtra():''}</section>`;", "${pro?pfMonthExtra():''}<p class=hint>${t('mn_o_hint')}</p></section>`;")]),    ('c06pad', 't70-c06', '25 B · el rótulo de una palabra no baja al último renglón del otro («Spent» a 31 px)',
+     [("if(d>.5&&eyeLines(e)<m)e.style.paddingTop=d+'px';", "")]),
 ]
 
 
