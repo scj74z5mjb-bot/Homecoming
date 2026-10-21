@@ -436,3 +436,14 @@ Sin los mensajes de Wilmer: la directora pasó solo su resumen y horas aproximad
   - C: como está.
   Aviso T081.
 - **Cerrada:** Wilmer, 3:13 a. m. CR (09:13:12Z): «A». Las rayas siempre se ven, y el pago que se tocó queda con un fondo celeste suave, sin caja redondeada. Va en la v7.66.1. Aviso T083.
+
+## 21 oct 2026, 3:24 a. m. CR (09:24Z) · Tanda de App: 1 B2 · 2 B·a · 3 D · 4 B · Choques A, y la idea de un «¿Ya pagaste?» binario (chat del project; lo pasó la directora)
+
+- Wilmer, 3:24 a. m. CR (09:24:13Z), transcrito de un audio: «Tanda: 1 B2 · 2 B·a · 3 D · 4 B · Choques A
+  Nota: Choques A no entendí el primer punto La otra situación está en que yo quiero que el sí pagué o el no pagué, un ejemplo, sea binario. O sea, por ejemplo, si toco sí, se va la tarjeta. Y en vez de que diga que todavía no, o si lo tocan, que aparezca tal vez un pop-up que diga como deseas que te recuerde en 2 o 3 días. O simplemente volver a recordarlo, o en vez de que diga todavía no, en vez de que diga recuérdame, o solo recuérdame, y que diga que se hizo para 40, dentro de 48 horas, no sé. Me gustaría pensar en eso. ¿Y qué más? Ah, sí, perdón, recuerda que esto es una transcripción de un audio. Entonces, lo otro es que los barritos de colores siempre van a salir o solo con el Pro. Me gustaría entender también eso.»
+- Queda, según la directora:
+  - 1 B2, 2 B·a, 3 D y 4 B, aprobadas. Según App, son las recomendadas. Tablero no vio la página de la tanda.
+  - Choques A, aprobada **menos el primer punto (70-Q1)**, que Wilmer no entendió. App le prepara una página para que diga sí o no.
+  - **Abierta, idea nueva de Wilmer: un «¿Ya pagaste?» binario.** «Sí, pagué» quita la tarjeta. «Todavía no» pasa a «Recordame», tal vez con una ventanita para elegir cuándo (en 48 horas, o en 2 a 3 días). Él dijo «Me gustaría pensar en eso». App le hace la tarjeta, y no se construye antes de que conteste.
+  - Su pregunta de las barritas de colores tiene respuesta, no es una decisión: según la directora, salen solo con el PRO.
+- Aviso T084.
