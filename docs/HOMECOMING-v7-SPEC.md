@@ -2861,23 +2861,36 @@ Escritas por quien construye (no había otro agente para escribirlas; se dice en
 
 ---
 
-## 6p, v7.66.1 (21 oct) · La página no se sube bajo la barra de estado
+## 6p, v7.66.1 (21 oct) · Arriba: el encabezado, la barra de estado y «Cambiar»
 
-**Qué dijo Wilmer (21 oct, iPhone 17 Pro Max, instalada, de noche, en la bienvenida):** «el app se ve muy arriba, está chocando con la parte de arriba y el logo, el idioma y la luna-sol se ven borrosos en la parte de arriba».
+**Qué dijo Wilmer (21 oct, iPhone 17 Pro Max, instalada, de noche, en la bienvenida):** «el app se ve muy arriba, está chocando con la parte de arriba y el logo, el idioma y la luna-sol se ven borrosos en la parte de arriba». Después mandó otra captura, instalada y de noche, con la hoja de «Tarjeta BAC» abierta sobre Deudas.
 
-**Lo que se arregla en la v7.66.1 (no cambia nada que se vea cuando todo está quieto):**
+### 6p.1 · Más aire arriba (A2) — DECIDIDO (Wilmer, 21 oct, 08:39:04Z = 2:39 a. m. CR: «A2»)
 
-1. **Al abrir una hoja, una confirmación o el recorrido, la página ya no salta 62 px para arriba.** El candado que deja la página quieta (6l T4c) fija el `body` con `position:fixed`, y el espacio de la barra de estado estaba en `:root`, que un `body` fijo no respeta. Medido en Chromium con el inset simulado (62 px): el encabezado pasaba de y=62 a y=0, con el logo y los botones debajo de la isla, y volvía al cerrar. No comprobado en iPhone: con `apple-mobile-web-app-status-bar-style` «default», el inset real de la app instalada puede ser 0, y entonces no hay salto. Ahora ese espacio vive en el `body` y viaja con él; el arreglo no cambia nada si el inset es 0 (la prueba E de `v7661test.py` lo comprueba: sin inset, el encabezado queda igual que en la v7.66).
-2. **El recorrido no ilumina debajo de la barra.** Cuando el recorrido corre la página, dejaba lo iluminado a 14 px del borde de la pantalla sin contar la barra (medido en Chromium con el inset simulado, a 402×874, 390×844 y 375×667: el hueco arrancaba en y=5; no comprobado en iPhone). Ahora queda a 14 px debajo de la barra; con inset 0 queda igual que antes.
+**Por qué:** lo borroso es el desenfoque que iOS 26 dibuja arriba de la pantalla (el «scroll edge effect»), no algo de la página. Medido en la captura de Wilmer: el borde de los botones se va afinando hacia abajo y queda nítido desde y≈96 (px de la pantalla en CSS), unos 34 px debajo de donde termina la barra de estado (y≈62). Los botones empezaban 12 px debajo de la barra, así que su parte de arriba caía en el desenfoque. Ninguna regla de CSS ni meta lo apaga (código de WebKit: `LocalFrameView::fixedContainerEdges`, `WKWebView`).
 
-**Lo borroso (espera la decisión de Wilmer, no entra en la v7.66.1):** en la captura de Wilmer la página sí deja el espacio de la barra (encabezado de y≈62 a 130). Lo borroso es el desenfoque que iOS 26 dibuja arriba (el «scroll edge effect»): medido en la captura, el borde de los botones se va afinando hacia abajo y queda nítido desde y≈96, o sea, unos 34 px debajo de la barra. Los botones empiezan 12 px debajo de la barra, así que su parte de arriba cae en el desenfoque. Ninguna regla de CSS ni meta lo apaga (código de WebKit: `LocalFrameView::fixedContainerEdges`, `WKWebView`). Opciones con capturas a 440×956: A1 bajar el encabezado a 40 px de la barra, A2 a 48, A3 a 56 (los tres solo con barra o instalada; sin barra queda igual), o B una franja fija del color del fondo detrás de la barra (según el código de WebKit, iOS toma ese color y no desenfoca; probado solo en un iPad por otro proyecto).
+**Qué cambia:**
+- a. El encabezado deja **48 px** entre la barra de estado y lo de arriba (logo, luna o sol, idioma, ajustes), en vez de 12. Pasa cuando el teléfono da espacio de barra (inset) y siempre en la app instalada (`display-mode: standalone`), porque en el iPhone de Wilmer la instalada parece dar inset 0 con la barra opaca y el desenfoque igual entra unos 34 px en la página. Abajo del encabezado no cambia nada. En la compu, y en Safari sin inset, queda como hoy (12 px).
+- b. En Android instalada también baja 48 px (la página de opciones se lo dijo a Wilmer).
+- c. El recorrido, cuando corre la página, deja lo iluminado debajo de ese aire (barra + 48 px), no pegado a la barra.
 
-**Pruebas:** `pruebas/v7661test.py` (con el inset simulado por CDP, `Emulation.setSafeAreaInsetsOverride`, a 440×956 y 402×874, de noche y de día): sin salto con hoja, con hoja y la página corrida, y con el recorrido; nada en los antepasados del encabezado (filter, backdrop-filter, transform, will-change); nada de la página en el borde derecho de la bienvenida (la pestaña gris con «<» de la captura es de iOS); sin inset todo igual que la v7.66; el hueco del recorrido calza; sin errores. Falla con `ab39654`.
+Opciones que no se eligieron: A1 40 px, A3 56 px, B franja fija del color del fondo.
 
-**No comprobado en iPhone:** cuánto inset da iOS de verdad en la app instalada (62 o 0), que el salto se viera en el teléfono, y el desenfoque (Chromium no lo dibuja).
+### 6p.2 · La página no se sube bajo la barra al abrir una hoja (sin cambio a la vista)
+
+El candado que deja la página quieta (6l T4c) fija el `body` con `position:fixed`, y el espacio de la barra estaba en `:root`, que un `body` fijo no respeta. **Medido en Chromium con el inset simulado (62 px):** al abrir una hoja, una confirmación o el recorrido, el encabezado pasaba de y=62 a y=0, debajo de la isla. **En el iPhone de Wilmer, instalada, no pasa** (su captura con la hoja de «Tarjeta BAC» abierta, 21 oct: el encabezado está donde siempre). El arreglo (el espacio de la barra pasa al `body`) es por Safari u otros teléfonos que sí den el inset, y no cambia nada con inset 0 (prueba E de `v7661test.py`). El recorrido, igual: medía 14 px desde el borde de la pantalla sin contar la barra.
+
+### 6p.3 · «Cambiar» a la derecha en «Sus datos» de la hoja de una deuda — confirmado (Wilmer, 21 oct, 08:39:26Z: «Las dos, correcto»)
+
+En la hoja de una deuda, «Cambiar» quedaba a media fila y el dibujo del sobre se montaba en la esquina de la caja «Sus datos» (captura de Wilmer: «Cambiar» termina en x≈620 de 921 y los montos en x≈835). Causa, medida en Chromium a 440, 390 y 320 px con los datos de ejemplo: el dibujo flota a la derecha (`.card-art`) y la fila de «Sus datos» (`.dv-h`, flex) se encoge a su lado; «Cambiar» terminaba 93 px antes que los montos y el dibujo tapaba 22 px de la caja, en las tres deudas. Arreglo: la caja «Sus datos» empieza debajo del dibujo (`clear`); el dibujo no se mueve (6m.6: chico arriba a la derecha) y «Cambiar» queda a la derecha, como pide 6m.2 d. La caja baja unos 25 px. La hoja del gasto del año (`.yv-h`) y las demás hojas con dibujo y «Cambiar» ya estaban bien (medido).
+
+### 6p.4 · Pruebas y lo no comprobado
+
+`pruebas/v7661test.py`, con el inset simulado por CDP (`Emulation.setSafeAreaInsetsOverride`, solo Chromium), de noche y de día: A el aire de 48 px a 440×956 en la bienvenida, Hoy y Armá tu plan; S lo mismo como instalada con inset 0; B sin salto con hoja, confirmación y recorrido; H el recorrido a 402×874 deja lo iluminado debajo del aire; J «Cambiar» a la derecha (±2 px de los montos) y K el dibujo sin tapar ninguna caja, en todas las hojas, a 440, 390 y 320; guardas C, D, E, F y G. Falla con `ab39654`.
+
+**No comprobado en iPhone:** cuánto inset da iOS de verdad (la captura con la hoja abierta apunta a 0 en la instalada), que 48 px quede fuera del desenfoque en el teléfono (Chromium no lo dibuja), y la instalada en Android.
 
 ---
-
 
 ## 7. Proceso
 
