@@ -165,9 +165,7 @@ input::placeholder{color:var(--faint)}
    en el tarrito de Progreso (18 de relleno + 1 de borde), 4 px (a menos de 360 el relleno es 16: 6 px, más abajo). En «Datos de ejemplo» el ✓ del elegido va en la misma línea que las flechas.
    La caja de «Cuánto va a cada deuda este mes» pierde borde y relleno (era la excepción, en 332). La raya de cada fila sigue a todo el ancho */
 .how>.chev,.set-scr .doors .door>.chev{margin-right:23px}
-/* v7.63 · spec 6m.8 y 6m.11 (LENGUAJE 10) · el único ícono de las filas: el «?» de «¿Cómo funciona esta pantalla?», un carácter de texto en un círculo de CSS (no es una ilustración, regla 8).
-   Va antes del texto y no es parte de él: el lector de pantalla no lo lee (texto alternativo vacío; donde no se entiende la segunda línea queda la primera) */
-.how::before{content:"?";content:"?"/"";flex:none;display:grid;place-items:center;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;font:700 var(--t-rotulo)/1 var(--ui)}
+/* v7.66.1 · spec 6p.5 (Wilmer, 21 oct: «el icono hay que quitar») · «¿Cómo funciona esta pantalla?» va sin ícono, como las otras filas (6m.8) */
 #sheet .row-btn>.chev,#sheet .door>.chev,#sheet .demo-list .row-btn>.ok{margin-right:20px}
 #jarHero .door>.chev{margin-right:4px}
 #planCard .wz-rows{border:0;border-radius:0;padding:0;background:none}
