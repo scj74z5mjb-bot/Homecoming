@@ -5,6 +5,8 @@
 #   el mes siguiente se reparte con el pago al mes redondeado (Math.round, como monthPayments) y el interés ya anotado para ese mes (ninguno sin adelantos).
 #   P1 de la versión 5 (h) y de la 4 (céntimos) quedan para comparar. Nuevos: E13b (a medias), E16 (el tope), E17 (covered; y la regla de «pagada», punto 2),
 #   E18 (dólares), E15b y E12b (la 4B y la 1 A, punto 3), E19 (la hoja «Ya pagué» de noviembre: las cuatro llamadas de shPay, punto 4) y E20 (Y25 con el PRO, punto 5).
+# Versión 6.1 (21 oct, ronda corta de la versión 6): E19_anotado (C1: con ₡0 de intereses «Terminás» pasa a jul. 2028 desde el 1 de noviembre), E19_20000 y E19_fecha
+#   (C2: la línea que elige upd y la fecha en la hoja de noviembre) y E20 el 24 y el 29 de octubre (la cajita «Hasta el 30»). Lo de antes da lo mismo.
 # Versión 5 (20 oct): P1 se calcula aquí sin el atajo de monthEnd y con el interés que falta redondeado como la hoja «Ya pagué» (estInterest), y suma los
 #   pagos adelantados de cada deuda (F1′ b) cuando la copia los tiene. Nuevo: E11 (el caso de la Tienda que quedó atrás, día 15: la 4A y la 4C dan distinto),
 #   E12 (febrero sin pagos: el atajo con la 4D), E13 (el redondeo de P1), E14 (el orden de «Sí» y la 1 B con la fila de hoy a medias) y E15 (la 4B, con candado).
@@ -98,6 +100,9 @@ HOJA_P={   # punto 4: las cuatro llamadas de shPay que eligen el mes. HM = el me
  'sync_int':("const r=payInt(d,numK('pTotal'),$('pIns')?numK('pIns'):0,okDate($('pDate').value).slice(0,7))","const r=payInt(d,numK('pTotal'),$('pIns')?numK('pIns'):0,HM||okDate($('pDate').value).slice(0,7))"),
 }
 COPIAS_HOJA={'m1_hoja_abre':['PI0','pIns'],'m1_hoja_todo':['PI0','pIns','upd','sync_ins','sync_int']}   # E19: con el mes solo al abrir, y en las cuatro llamadas
+# Versión 6.1 (C1 de la revisión del 21 oct): en las copias de la hoja, payConfirm guarda el pago de una fila de otro mes (HM después del mes de hoy) con fecha
+# del 1 de ese mes, como el adelanto de E8 (M1 emulado). Así se puede leer «Terminás» después de anotar desde la hoja de noviembre (E19_anotado).
+PC=("date:okDate($('pDate').value),total:tot","date:HM&&HM>localISO().slice(0,7)?HM+'-01':okDate($('pDate').value),total:tot")
 def copias(tmp):
     src=open(APP_HTML,encoding='utf-8').read(); urls={}
     for a,_ in PARCHE.values(): assert src.count(a)==1, a[:50]
@@ -106,8 +111,8 @@ def copias(tmp):
         for k in lista: s=s.replace(*PARCHE[k])
         s=s.replace('function monthBase(ds)',ADV+'function monthBase(ds)',1)
         os.makedirs(f'{tmp}/{nom}'); open(f'{tmp}/{nom}/index.html','w',encoding='utf-8').write(s); urls[nom]='file://'+f'{tmp}/{nom}/index.html'
-    if all(src.count(a)==1 for a,_ in HOJA_P.values()):
-        base=open(f'{tmp}/m1/index.html',encoding='utf-8').read().replace('function shPay(id,amount){','var HM=null;function shPay(id,amount){',1)
+    if all(src.count(a)==1 for a,_ in HOJA_P.values()) and src.count(PC[0])==1:
+        base=open(f'{tmp}/m1/index.html',encoding='utf-8').read().replace('function shPay(id,amount){','var HM=null;function shPay(id,amount){',1).replace(*PC)
         for nom,lista in COPIAS_HOJA.items():
             s=base
             for k in lista: s=s.replace(*HOJA_P[k])
@@ -499,6 +504,14 @@ async def main():
             R['E19']={k:await caso(b,'E1, hoja de noviembre el 30 oct, copia '+k,tarjeta,55500,'snowball',30,[('payfull','2026-10-15T10:00:00','Tarjeta BAC','-'),
                 ('js','2026-10-30T10:00:00',HJ,'hoja_nov_30_oct')],U[k]) for k in ('m1_hoja_hoy','m1_hoja_abre','m1_hoja_todo')}
         else: R['E19']='esta copia no trae el shPay del PRO (upd con payInt): no aplica'
+        # E19_anotado · C1 (versión 6.1): lo mismo, pero se escribe el monto y se anota (payConfirm guarda el 1 de noviembre: PC). «Terminás» el 30 de octubre y el 1 de noviembre.
+        # Contra E1 «el_1_nov_anotado_ese_dia» (lo de noviembre anotado el 1 de noviembre en el PRO tal cual: ago. 2028, saldo ₡842,145).
+        HJA="""()=>{const d=S.debts[0];HM='2026-11';shPay(d.id,55500);const e=$('pTotal');e.value='55500';e.dispatchEvent(new Event('input',{bubbles:true}));
+          const r={intereses_al_anotar:num('pInt')};payConfirm(d.id);HM=null;const p=S.payments[S.payments.length-1];r.guardado=[p.date,p.total,p.interest];r.saldo=d.balance;return r;}"""
+        LEE="()=>({terminas:("+END+")(),saldo:S.debts[0].balance})"
+        if 'm1_hoja_todo' in U:
+            R['E19_anotado']={k:await caso(b,'E1, hoja de noviembre anotada el 30 oct, copia '+k,tarjeta,55500,'snowball',30,[('payfull','2026-10-15T10:00:00','Tarjeta BAC','-'),
+                ('js','2026-10-30T10:00:00',HJA,'anotado_30_oct'),('js','2026-10-30T12:00:00',LEE,'30_oct_despues'),('js','2026-11-01T10:00:00',LEE,'1_nov')],U[k]) for k in ('m1_hoja_hoy','m1_hoja_abre','m1_hoja_todo')}
         # E20 · punto 5 (Y25 con el PRO): la cajita «Por semana» (proBox) con el 30 que guarda la bienvenida y con el 15 real. Lo que te queda ₡650,000
         # (salario ₡1,000,000, lo básico ₡300,000, una tarjeta con ₡50,000 al mes), ₡35,000 de Gustitos el 18 de octubre. Solo con el PRO.
         Y25J="""(P)=>{if(typeof proBox!=='function')return 'sin PRO';S.salary=1000000;S.essentials=300000;S.fund={balance:0,monthly:0};S.yearly=[];
