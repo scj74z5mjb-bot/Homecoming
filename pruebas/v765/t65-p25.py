@@ -158,7 +158,8 @@ async def caso(nueva):
             dist2 = {k: [v, d[lang].get(k)] for k, v in IGUALES[lang].items() if d[lang].get(k) != v}
             R[f'info_{lang}_iguales_distintas'] = dist2
             R[f'ok_{lang}_why_h_ob_name_q_iguales'] = not dist2
-            R[f'ok_{lang}_sin_px_'] = not [k for k in d[lang] if k.startswith('px_')]
+            # v7.70, spec 6q.5: «px_wk_eb» («Por semana» del PRO, P1 A) es la única «px_» que vuelve
+            R[f'ok_{lang}_sin_px_'] = not [k for k in d[lang] if k.startswith('px_') and k != 'px_wk_eb']
             vacias = [k for k, v in d[lang].items() if isinstance(v, str) and not v.strip()]
             R[f'info_{lang}_vacias'] = vacias
             R[f'ok_{lang}_ninguna_vacia'] = not vacias

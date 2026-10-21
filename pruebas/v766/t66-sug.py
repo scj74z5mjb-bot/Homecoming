@@ -39,7 +39,8 @@ CASOS = [
     ('centimos', est(650000, 200000, 0, [deuda('c', 'Centavitos', 'card', 0.4, 0.4, 15)], 0.4, pays=[pago('pc', 'c', '2026-11-03', 15000, 0)]), None, None),
     # control de la excepción: la misma deuda sin su pago del mes sí es la de «Anotar un pago extra», y la fila dice «A Centavitos ₡0» (6o.2 c dice «no da ninguna»;
     # aquí da una). Antes este caso estaba como «centimos» sin el pago y esperaba sin fila: no era el caso del borrador
-    ('centimos_sin_pago', est(650000, 200000, 0, [deuda('c', 'Centavitos', 'card', 0.4, 0.4, 15)], 0.4), 0.4, 'Centavitos'),
+    # v7.70, spec 6q.8 24 A: con ₡0 para la deuda no hay fila «A {name}»
+    ('centimos_sin_pago', est(650000, 200000, 0, [deuda('c', 'Centavitos', 'card', 0.4, 0.4, 15)], 0.4), None, None),
 ]
 
 

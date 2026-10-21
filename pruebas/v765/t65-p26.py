@@ -196,9 +196,11 @@ async def caso(nueva):
                 R[f'ok_control_{k}_fila_del_ahorro'] = a is not None
                 if a:
                     R[f'ok_{k}_ahorro_nombre'] = a['nombre'] == X['fund']
-                    R[f'ok_{k}_ahorro_linea_chica'] = a['chica'] == (await t(pg, 'mn_o_fund_done') if modelo_ahorro(e) == 'done' else X['fund_to'])
+                    # v7.70, spec 6q.8 13 A: sin ahorro al mes, «Por apartar, lo que puedas» y la columna del monto vacía
+                    sin_mes = e['fund'].get('monthly', 0) == 0 and modelo_ahorro(e) != 'done'
+                    R[f'ok_{k}_ahorro_linea_chica'] = a['chica'] == (await t(pg, 'mn_o_fund_done') if modelo_ahorro(e) == 'done' else await t(pg, 'mn_o_fund_any_s') if sin_mes else X['fund_to'])
                     if e['fund'].get('monthly', 0) == 0:
-                        R[f'ok_{k}_ahorro_0_lo_que_puedas'] = a['monto'] == await t(pg, 'mn_o_fund_any')
+                        R[f'ok_{k}_ahorro_0_lo_que_puedas'] = a['monto'] in ('', None)   # con o sin ✓, sin ahorro al mes la columna queda vacía
                     if W == 320:
                         R[f'ok_{k}_ahorro_linea_chica_dentro'] = bool(a['chica_dentro'])
                 R[f'ok_{k}_sin_desborde'] = d['desborda'] is False

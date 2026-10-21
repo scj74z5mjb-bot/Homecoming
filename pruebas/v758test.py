@@ -279,7 +279,7 @@ D3 = [
     ('eb_until', ('==', 'Hasta tu día de pago'), ('==', 'Until payday')),
     ('ct_today3_t', ('==', 'Hasta tu día de pago'), ('==', 'Until payday')),
     ('mn_order_eb', ('==', 'El día de pago, en este orden'), ('==', 'On payday, in this order')),
-    ('sav_lead', ('in', 'qué hacer el día de pago'), ('in', 'what to do on payday')),
+    ('sav_lead', ('==', 'Lo que te queda y tu ahorro.'), ('==', 'What you have left and your savings.')),   # v7.70, spec 6q.8 4 A
     ('sav_goal_nomo', ('in', 'El día de pago, apartá lo que puedas.'), ('in', 'On payday, set aside what you can.')),
     ('ct_today3_b', ('in', 'lo que te queda hasta tu día de pago'), ('in', 'what you have left until your payday')),
     ('focus_done_b', ('in', 'hasta tu día de pago, el {payday}'), ('in', 'until payday on the {payday}')),
