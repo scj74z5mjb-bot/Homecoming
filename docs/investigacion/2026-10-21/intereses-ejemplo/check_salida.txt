@@ -1,0 +1,44 @@
+
+## v7.66 / proto/v770 (lo que hay)
+| pago | deuda | fecha | total | póliza | interés guardado | fórmula sobre lo guardado (base) | interés que cuadra (base) | diferencia guardado − cuadra |
+|---|---|---|---|---|---|---|---|---|
+| p3 | Tarjeta BAC | 2026-08-05 | ₡140,000 | ₡0 | ₡19,000 | ₡25,920 (₡864,000) | ₡25,569 (₡852,295) | -6,569 |
+| p6 | Tarjeta BAC | 2026-09-05 | ₡140,000 | ₡0 | ₡17,000 | ₡22,290 (₡743,000) | ₡22,136 (₡737,864) | -5,136 |
+| p1 | Préstamo Popular | 2026-08-15 | ₡165,000 | ₡0 | ₡96,000 | ₡98,085 (₡6,539,000) | ₡98,024 (₡6,534,956) | -2,024 |
+| p4 | Préstamo Popular | 2026-09-15 | ₡165,000 | ₡0 | ₡95,000 | ₡97,050 (₡6,470,000) | ₡97,020 (₡6,467,980) | -2,020 |
+| p2 | Carro | 2026-08-20 | ₡215,000 | ₡18,000 | ₡88,000 | ₡89,211 (₡9,309,000) | ₡89,200 (₡9,307,800) | -1,200 |
+
+## v7.66 / proto/v770 (lo que hay): hojas de historial
+- Tarjeta BAC: Pagaste ₡280,000 · Bajó ₡244,000 · Intereses ₡36,000 · Horas 29 h
+    2026-09-05  ₡140,000  Bajó ₡123,000 · intereses ₡17,000  15 h
+    2026-08-05  ₡140,000  Bajó ₡121,000 · intereses ₡19,000  14 h
+- Préstamo Popular: Pagaste ₡330,000 · Bajó ₡139,000 · Intereses ₡191,000 · Horas 16 h
+    2026-09-15  ₡165,000  Bajó ₡70,000 · intereses ₡95,000  8 h
+    2026-08-15  ₡165,000  Bajó ₡69,000 · intereses ₡96,000  8 h
+- Carro: Pagaste ₡215,000 · Bajó ₡109,000 · Intereses y pólizas ₡106,000 · Horas 13 h
+    2026-08-20  ₡215,000  Bajó ₡109,000 · intereses y pólizas ₡106,000  13 h
+- Horas en casa (Progreso, tarrito, logros h8/h40/h173): 58 h · capital pagado ₡492,000 · lo que debías al empezar ₡16,712,000 · camino 2.94 %
+
+## Propuesta
+| pago | deuda | fecha | total | póliza | interés guardado | fórmula sobre lo guardado (base) | interés que cuadra (base) | diferencia guardado − cuadra |
+|---|---|---|---|---|---|---|---|---|
+| p3 | Tarjeta BAC | 2026-08-05 | ₡140,000 | ₡0 | ₡25,569 | ₡25,569 (₡852,295) | ₡25,569 (₡852,295) | +0 |
+| p6 | Tarjeta BAC | 2026-09-05 | ₡140,000 | ₡0 | ₡22,136 | ₡22,136 (₡737,864) | ₡22,136 (₡737,864) | +0 |
+| p1 | Préstamo Popular | 2026-08-15 | ₡165,000 | ₡0 | ₡98,024 | ₡98,024 (₡6,534,956) | ₡98,024 (₡6,534,956) | +0 |
+| p4 | Préstamo Popular | 2026-09-15 | ₡165,000 | ₡0 | ₡97,020 | ₡97,020 (₡6,467,980) | ₡97,020 (₡6,467,980) | +0 |
+| p2 | Carro | 2026-08-20 | ₡215,000 | ₡18,000 | ₡89,200 | ₡89,200 (₡9,307,800) | ₡89,200 (₡9,307,800) | +0 |
+
+## Propuesta: hojas de historial
+- Tarjeta BAC: Pagaste ₡280,000 · Bajó ₡232,295 · Intereses ₡47,705 · Horas 27 h
+    2026-09-05  ₡140,000  Bajó ₡117,864 · intereses ₡22,136  14 h
+    2026-08-05  ₡140,000  Bajó ₡114,431 · intereses ₡25,569  13 h
+- Préstamo Popular: Pagaste ₡330,000 · Bajó ₡134,956 · Intereses ₡195,044 · Horas 16 h
+    2026-09-15  ₡165,000  Bajó ₡67,980 · intereses ₡97,020  8 h
+    2026-08-15  ₡165,000  Bajó ₡66,976 · intereses ₡98,024  8 h
+- Carro: Pagaste ₡215,000 · Bajó ₡107,800 · Intereses y pólizas ₡107,200 · Horas 13 h
+    2026-08-20  ₡215,000  Bajó ₡107,800 · intereses y pólizas ₡107,200  13 h
+- Horas en casa (Progreso, tarrito, logros h8/h40/h173): 56 h · capital pagado ₡475,051 · lo que debías al empezar ₡16,695,051 · camino 2.85 %
+
+Control: pagos de hoy que «Ya pagué» no pondría así: ['p1', 'p2', 'p3', 'p4', 'p6'] (tienen que ser los 5)
+
+RESULTADO: OK: la propuesta cuadra con la fórmula de «Ya pagué», hacia atrás y hacia adelante
