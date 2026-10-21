@@ -407,3 +407,10 @@ Comparado con el spec (20 oct, ~00:17Z del 21): las tres del PRO calzan con `ori
 - Queda: el tour explica «Ya pagué» con una animación. La fila se desliza, se toca «Ya pagué», la fila colapsa y después vuelve a como estaba. **Cambia lo del 17 oct** (23:34:26Z, A073): «deslizar, no lo metamos en el tour y sí dejémoslo en la aplicación, pero no lo metamos». Manda lo nuevo. Según la directora, App escribe el spec y le arma a Wilmer una tira de cuadros para que la vea antes.
 - Wilmer, 2:48 a. m. CR (08:48:57Z): «Quitar el signo de pregunta de cómo funciona esta pantalla». Y a las 2:49 a. m. (08:49:53Z): «No no, perdón, el icono hay que quitar».
 - Queda: se quita el ícono, el circulito con «?» que va antes de «Cómo funciona esta pantalla». El texto se queda igual. Según la directora, el ícono sale de `.how::before` y entra en la v7.66.1. No comprobado por Tablero en el código. Aviso T078.
+
+## 21 oct 2026, 2:51 a. m. CR (08:51Z) · «Tu ahorro de emergencia está abajo» (chat del project; lo pasó la directora)
+
+- Wilmer, 2:51 a. m. CR (08:51:44Z): «Tu ahorro de emergencia sigue aquí más abajo - no / Tu ahorro de emergencia, está abajo - si».
+- La directora le preguntó por la coma. Wilmer, 2:52 a. m. (08:52:36Z): «Sin coma da igual».
+- Queda, en la lectura de la directora: el texto final es **«Tu ahorro de emergencia está abajo»**, sin coma, y entra en la v7.66.1. Si con «da igual» quiso decir que las dos formas le sirven, la versión sin coma es la correcta en español.
+- Falta el inglés (regla 7): no lo dijo. Lo propone App. Aviso T079.
