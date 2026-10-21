@@ -1,0 +1,746 @@
+=== base / hoy  cajitas=4 meses=[]
+  [2|31] P.lead : Hoy es miércoles 21 de octubre.
+  [1|8] DIV.big : ₡140,000
+  [1|28] P.linea : Tarjeta BAC Toca pagar el 5.
+  [3|88] DIV.fr-body : TU PRÓXIMO PAGO ₡140,000 Tarjeta BAC Toca pagar el 5. Ya pagué Ver los 3 pagos del mes ›
+  [1|23] SPAN.dl : Ver los 3 pagos del mes
+=== base / deudas  cajitas=0 meses=[]
+  [1|11] DIV.big : ₡16,220,000
+  [1|12] P.money : En 3 deudas.
+  [1|8] SPAN.dcar-amt : ₡620,000
+  [1|15] SPAN.dcar-sub : toca pagar el 5
+  [1|10] SPAN.dcar-pct : 28% pagado
+  [1|10] SPAN.dcar-amt : ₡6,400,000
+  [1|16] SPAN.dcar-sub : toca pagar el 15
+  [1|9] SPAN.dcar-pct : 2% pagado
+  [1|10] SPAN.dcar-amt : ₡9,200,000
+  [1|16] SPAN.dcar-sub : toca pagar el 20
+  [1|9] SPAN.dcar-pct : 1% pagado
+  [1|8] DIV.big : ₡520,000
+  [1|8] STRONG. : ₡435,500
+  [1|7] STRONG. : ₡84,500
+  [1|8] STRONG. : ₡520,000
+  [2|90] P.body : Pagás ₡520,000 al mes: ₡84,500 más que tus pagos. Eso de más va a una sola deuda a la vez.
+  [1|59] P.body : Lo de más va a Tarjeta BAC. Terminás todo en unos 41 meses.
+  [3|54] SPAN. : Tarjeta BAC mínimo ₡55,500 + ₡84,500 · toca pagar el 5
+  [3|42] SMALL.hint : mínimo ₡55,500 + ₡84,500 · toca pagar el 5
+  [1|8] STRONG. : ₡140,000
+  [1|41] SPAN. : Préstamo Popular cuota · toca pagar el 15
+  [1|24] SMALL.hint : cuota · toca pagar el 15
+  [1|8] STRONG. : ₡165,000
+  [1|30] SPAN. : Carro cuota · toca pagar el 20
+  [1|24] SMALL.hint : cuota · toca pagar el 20
+  [1|8] STRONG. : ₡215,000
+  [2|98] P.hint : Suman ₡520,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».
+=== base / tuplata  cajitas=7 meses=[]
+  [1|7] DIV.big : ₡41,292
+  [36|1047] MAIN. : Tu plata Lo que te queda y tu ahorro. LO QUE TE QUEDA ₡41,292 Hasta el 24 ₡3,000 con lo anotado › Hasta tu día de pago 3 días › Pegar lo del banco TU MES Te llega al mes ₡1,450,000 › Lo básico Gastast
+  [1|10] DIV.amt : ₡1,450,000
+  [1|26] DIV.name : Lo básico Gastaste ₡18,450
+  [1|16] SMALL. : Gastaste ₡18,450
+  [1|9] DIV.amt : −₡800,000
+  [1|9] DIV.amt : −₡520,000
+  [1|8] DIV.amt : −₡60,000
+  [1|8] DIV.amt : −₡28,708
+  [1|7] SPAN.amt : ₡41,292
+  [1|16] P.pf-tline : Gastaste ₡37,500
+  [1|33] P.body pf-mv : Pasá ₡19,354 de la otra quincena.
+  [1|10] DIV.big : ₡1,800,000
+  [1|22] P.money : 2.2 meses de lo básico
+  [1|5] SPAN.on : 1 mes
+  [1|7] SPAN.on : 2 meses
+  [1|7] SPAN. : 3 meses
+  [1|55] P.body : Apartá ₡28,708 al mes y ninguno te agarra desprevenido.
+  [1|12] DIV.name : Riteve marzo
+  [1|5] SMALL. : marzo
+  [2|21] DIV.amt : ₡14,500 ₡1,208 al mes
+  [1|13] SMALL. : ₡1,208 al mes
+  [1|18] DIV.name : Marchamo diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡210,000 ₡17,500 al mes
+  [1|14] SMALL. : ₡17,500 al mes
+  [2|30] DIV.name : Regalos de diciembre diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡120,000 ₡10,000 al mes
+  [1|14] SMALL. : ₡10,000 al mes
+=== base / progreso  cajitas=0 meses=[]
+  [1|4] DIV.big green : 58 h
+  [1|36] P.body : Faltan 115 h para Un mes de trabajo.
+  [1|2] SPAN.val : 3%
+  [1|6] SPAN.slot-no : No. 12
+  [1|15] SPAN. : faltan ₡600,000
+  [1|6] SPAN.slot-no : No. 17
+  [1|6] SPAN.slot-no : No. 18
+  [1|12] SPAN. : faltan 288 h
+  [1|6] SPAN.slot-no : No. 19
+  [1|12] SPAN. : faltan 461 h
+  [1|6] SPAN.slot-no : No. 20
+  [1|12] SPAN. : faltan 980 h
+  [1|6] SPAN.slot-no : No. 21
+  [1|14] SPAN. : faltan 2,018 h
+  [1|6] SPAN.slot-no : No. 04
+  [1|11] SPAN. : falta 1 mes
+  [1|6] SPAN.slot-no : No. 05
+  [1|14] SPAN. : faltan 2 meses
+  [1|6] SPAN.slot-no : No. 06
+  [1|14] SPAN. : faltan 3 meses
+  [1|6] SPAN.slot-no : No. 07
+  [1|14] SPAN. : faltan 6 meses
+  [1|6] SPAN.slot-no : No. 08
+  [1|15] SPAN. : faltan 12 meses
+  [1|6] SPAN.slot-no : No. 13
+  [1|12] SPAN. : falta 1 pago
+  [1|6] SPAN.slot-no : No. 14
+  [1|14] SPAN. : faltan 5 pagos
+  [1|6] SPAN.slot-no : No. 22
+  [1|6] SPAN.slot-no : No. 23
+  [1|6] SPAN.slot-no : No. 24
+  [1|6] SPAN.slot-no : No. 25
+  [1|6] SPAN.slot-no : No. 26
+  [2|7] SPAN.val : 8 de 26
+  [2|33] DIV.name : Préstamo Popular 15 de septiembre
+  [2|16] SMALL. : 15 de septiembre
+  [2|12] DIV.amt : ₡165,000 8 h
+  [1|3] SMALL. : 8 h
+  [2|27] DIV.name : Tarjeta BAC 5 de septiembre
+  [2|15] SMALL. : 5 de septiembre
+  [2|13] DIV.amt : ₡140,000 15 h
+  [1|4] SMALL. : 15 h
+  [2|18] DIV.name : Carro 20 de agosto
+  [2|12] SMALL. : 20 de agosto
+  [2|13] DIV.amt : ₡215,000 13 h
+  [1|4] SMALL. : 13 h
+  [1|15] SPAN.dl : Ver los 5 pagos
+=== base / ajustes  cajitas=0 meses=[]
+  [5|254] SECTION.set-scr : ‹ Atrás Ajustes Cómo te llamo Ana › Lo que te llega al mes ₡1,450,000 › Horas que trabajás a la semana 40 › Lo básico al mes ₡800,000 › Día de pago 24 › Ahorro al mes ₡60,000 › Idioma Español › Tema C
+  [1|10] SPAN.val : ₡1,450,000
+  [1|2] SPAN.val : 40
+  [1|8] SPAN.val : ₡800,000
+  [1|2] SPAN.val : 24
+  [1|7] SPAN.val : ₡60,000
+=== base / h_mes  cajitas=0 meses=[]
+  [1|15] SMALL. : toca pagar el 5
+  [1|18] DIV.mp-r : ₡140,000 Por pagar
+  [1|16] SMALL. : toca pagar el 15
+  [1|18] DIV.mp-r : ₡165,000 Por pagar
+  [1|16] SMALL. : toca pagar el 20
+  [1|18] DIV.mp-r : ₡215,000 Por pagar
+  [7|324] DIV. : Pagos de este mes Tarjeta BAC › toca pagar el 5 ₡140,000 Por pagar Préstamo Popular › toca pagar el 15 ₡165,000 Por pagar Carro › toca pagar el 20 ₡215,000 Por pagar Ya pagué Recordármelos en el calen
+  [1|118] P.hint : Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez.
+=== base / h_total  cajitas=0 meses=[]
+  [2|45] DIV.name : Carro 57% de lo que debés · tasa 11.5% al año
+  [2|39] SMALL. : 57% de lo que debés · tasa 11.5% al año
+  [1|10] DIV.amt : ₡9,200,000
+  [2|54] DIV.name : Préstamo Popular 39% de lo que debés · tasa 18% al año
+  [2|37] SMALL. : 39% de lo que debés · tasa 18% al año
+  [1|10] DIV.amt : ₡6,400,000
+  [2|48] DIV.name : Tarjeta BAC 4% de lo que debés · tasa 36% al año
+  [2|36] SMALL. : 4% de lo que debés · tasa 36% al año
+  [1|8] DIV.amt : ₡620,000
+=== base / h_ahorro_log  cajitas=2 meses=[]
+  [3|32] DIV.name : Agregué 24 de septiembre de 2026
+  [3|24] SMALL. : 24 de septiembre de 2026
+  [1|8] DIV.amt ok : +₡60,000
+  [3|27] DIV.name : Usé 2 de septiembre de 2026
+  [3|23] SMALL. : 2 de septiembre de 2026
+  [1|8] DIV.amt  : −₡35,000
+  [3|28] DIV.name : Agregué 24 de agosto de 2026
+  [3|20] SMALL. : 24 de agosto de 2026
+  [1|8] DIV.amt ok : +₡60,000
+  [3|27] DIV.name : Agregué 24 de julio de 2026
+  [3|19] SMALL. : 24 de julio de 2026
+  [1|8] DIV.amt ok : +₡60,000
+=== base / h_pordia  cajitas=0 meses=[]
+  [1|7] STRONG. : ₡41,292
+  [1|38] SPAN. : Entre 30 días, de un pago al siguiente
+  [1|14] STRONG. : ₡1,376 por día
+  [1|11] STRONG. : unos ₡1,300
+=== base / h_mover  cajitas=0 meses=[]
+=== base / h_sigpaso  cajitas=0 meses=[]
+  [1|10] DIV.big : ₡2,400,000
+  [3|91] P.body : Te faltan ₡600,000 para el siguiente paso. Guardando ₡60,000 al mes, llegás en agosto 2027.
+=== base / h_camino  cajitas=0 meses=[]
+  [3|43] P.body : ₡492,000 pagados de ₡16,712,000 · 3% pagado
+  [1|1] STRONG. : 5
+  [1|1] STRONG. : 5
+=== base / h_historial  cajitas=0 meses=[]
+  [2|33] DIV.name : Préstamo Popular 15 de septiembre
+  [2|16] SMALL. : 15 de septiembre
+  [2|12] DIV.amt : ₡165,000 8 h
+  [1|3] SMALL. : 8 h
+  [2|27] DIV.name : Tarjeta BAC 5 de septiembre
+  [2|15] SMALL. : 5 de septiembre
+  [2|13] DIV.amt : ₡140,000 15 h
+  [1|4] SMALL. : 15 h
+  [2|18] DIV.name : Carro 20 de agosto
+  [2|12] SMALL. : 20 de agosto
+  [2|13] DIV.amt : ₡215,000 13 h
+  [1|4] SMALL. : 13 h
+  [2|29] DIV.name : Préstamo Popular 15 de agosto
+  [2|12] SMALL. : 15 de agosto
+  [2|12] DIV.amt : ₡165,000 8 h
+  [1|3] SMALL. : 8 h
+  [2|23] DIV.name : Tarjeta BAC 5 de agosto
+  [2|11] SMALL. : 5 de agosto
+  [2|13] DIV.amt : ₡140,000 14 h
+  [1|4] SMALL. : 14 h
+=== base / h_instalar  cajitas=0 meses=[]
+  [1|48] P.body : 1. Tocá Compartir (o «···» y después Compartir).
+  [1|27] P.body : 2. Tocá «Agregar a inicio».
+  [1|54] P.body : 3. Dejá encendido «Abrir como app web» y tocá Agregar.
+=== base / h_yapague  cajitas=2 meses=[]
+  [4|62] SPAN.yp-mt : Cambiar intereses o fecha Intereses ₡0 · 21 de octubre de 2026
+  [4|36] SMALL. : Intereses ₡0 · 21 de octubre de 2026
+=== base / h_extra  cajitas=0 meses=[]
+=== base / h_anual_ver  cajitas=4 meses=[{'rotulo': 'Mes', 'valor': 'diciembre', 'id': '', 'padre': 'yvCajitas'}]
+  [2|37] P.hint : Se paga en diciembre: faltan 2 meses.
+  [2|55] P.body : Si empezás hoy de cero: ₡70,000 al mes hasta diciembre.
+=== base / h_anual_edit  cajitas=0 meses=[]
+=== base / h_porque  cajitas=0 meses=[]
+=== base / h_album  cajitas=0 meses=[]
+  [2|7] SPAN. : 8 de 26
+  [1|6] SPAN.slot-no : No. 04
+  [2|10] EM. : 0 de 1 mes
+  [1|6] SPAN.slot-no : No. 05
+  [2|12] EM. : 0 de 2 meses
+  [1|6] SPAN.slot-no : No. 06
+  [2|12] EM. : 0 de 3 meses
+  [1|6] SPAN.slot-no : No. 07
+  [2|12] EM. : 0 de 6 meses
+  [1|6] SPAN.slot-no : No. 08
+  [2|13] EM. : 0 de 12 meses
+  [1|6] SPAN.slot-no : No. 12
+  [2|14] EM. : 2.2 de 3 meses
+  [1|6] SPAN.slot-no : No. 13
+  [2|6] EM. : 0 de 1
+  [1|6] SPAN.slot-no : No. 14
+  [2|6] EM. : 0 de 5
+  [1|25] SPAN. : 8 horas de vuelta a casa.
+  [1|26] SPAN. : 40 horas de vuelta a casa.
+  [1|6] SPAN.slot-no : No. 17
+  [1|20] SPAN. : 173 horas de vuelta.
+  [2|11] EM. : 58 de 173 h
+  [1|6] SPAN.slot-no : No. 18
+  [1|20] SPAN. : 346 horas de vuelta.
+  [2|11] EM. : 58 de 346 h
+  [1|6] SPAN.slot-no : No. 19
+  [1|20] SPAN. : 519 horas de vuelta.
+  [2|11] EM. : 58 de 519 h
+  [1|6] SPAN.slot-no : No. 20
+  [1|22] SPAN. : 1,038 horas de vuelta.
+  [2|13] EM. : 58 de 1,038 h
+  [1|6] SPAN.slot-no : No. 21
+  [1|29] SPAN. : 2,076 horas de vuelta a casa.
+  [2|13] EM. : 58 de 2,076 h
+  [1|6] SPAN.slot-no : No. 22
+  [1|6] SPAN.slot-no : No. 23
+  [1|6] SPAN.slot-no : No. 24
+  [1|6] SPAN.slot-no : No. 25
+  [1|6] SPAN.slot-no : No. 26
+=== base / h_sticker  cajitas=0 meses=[]
+  [1|22] P.stk-meta : PARA ARRANCAR · NO. 01
+=== base / h_deuda_edit  cajitas=0 meses=[]
+=== base / h_pago_mes  cajitas=0 meses=[]
+  [1|57] P.hint : Tus pagos suman ₡435,500 al mes. ¿Cuánto más podés pagar?
+  [1|26] P.brk-note : En total: ₡520,000 al mes.
+=== base / h_ysi_extra  cajitas=2 meses=[]
+=== base / h_ysi_aumento  cajitas=4 meses=[]
+=== base / h_ysi_sorpresa  cajitas=2 meses=[]
+=== base / h_ysi_trabajo  cajitas=1 meses=[]
+  [0|128] P.body wi-t : Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones.
+=== base / h_ahorro_agregue  cajitas=0 meses=[]
+=== base / h_ahorro_use  cajitas=0 meses=[]
+=== base / h_basico  cajitas=0 meses=[]
+=== base / h_ingreso  cajitas=4 meses=[]
+=== base / h_moneda  cajitas=0 meses=[]
+=== base / h_mas  cajitas=0 meses=[]
+  [0|121] P.hint : Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan. Lo que cambiaste en el ejemplo se reemplaza.
+  [1|81] DIV.name : Tarjeta cara Una tarjeta al 36% y un préstamo sin intereses: primero la más cara.
+  [1|68] SMALL. : Una tarjeta al 36% y un préstamo sin intereses: primero la más cara.
+  [1|70] DIV.name : Hipoteca, carro y microcrédito Con pólizas y un microcrédito al 51,5%.
+  [1|39] SMALL. : Con pólizas y un microcrédito al 51,5%.
+  [1|76] DIV.name : Compras a cuotas Una tarjeta al 36% y cuatro compras a cuotas sin intereses.
+  [1|59] SMALL. : Una tarjeta al 36% y cuatro compras a cuotas sin intereses.
+=== base / h_deuda_d1  cajitas=4 meses=[]
+  [1|8] STRONG. : ₡620,000
+  [1|3] STRONG. : 36%
+  [1|7] STRONG. : ₡55,500
+  [1|1] STRONG. : 5
+  [1|1] STRONG. : 2
+  [5|57] DIV.name : 5 de septiembre de 2026 Bajó ₡123,000 · intereses ₡17,000
+  [2|33] SMALL. : Bajó ₡123,000 · intereses ₡17,000
+  [2|13] DIV.amt : ₡140,000 15 h
+  [1|4] SMALL. : 15 h
+  [5|53] DIV.name : 5 de agosto de 2026 Bajó ₡121,000 · intereses ₡19,000
+  [2|33] SMALL. : Bajó ₡121,000 · intereses ₡19,000
+  [2|13] DIV.amt : ₡140,000 14 h
+  [1|4] SMALL. : 14 h
+=== base / h_deuda_d3  cajitas=4 meses=[]
+  [1|10] STRONG. : ₡9,200,000
+  [1|5] STRONG. : 11.5%
+  [1|8] STRONG. : ₡215,000
+  [1|2] STRONG. : 20
+  [1|7] STRONG. : ₡18,000
+  [1|1] STRONG. : 1
+  [5|65] DIV.name : 20 de agosto de 2026 Bajó ₡109,000 · intereses y pólizas ₡106,000
+  [2|44] SMALL. : Bajó ₡109,000 · intereses y pólizas ₡106,000
+  [2|13] DIV.amt : ₡215,000 13 h
+  [1|4] SMALL. : 13 h
+=== base / p_pro  cajitas=0 meses=[]
+=== base / p_semana  cajitas=0 meses=[]
+  [1|6] DIV.big pf-big : ₡8,950
+  [2|34] DIV.name : AUTOMERCADO Comida · 20 de octubre
+  [2|22] SMALL. : Comida · 20 de octubre
+  [1|6] DIV.amt : ₡6,450
+  [2|40] DIV.name : SODA LA ESQUINA Gustitos · 19 de octubre
+  [2|24] SMALL. : Gustitos · 19 de octubre
+  [1|6] DIV.amt : ₡2,500
+=== base / p_gasto  cajitas=0 meses=[]
+  [1|6] DIV.big pf-big : ₡6,450
+  [2|13] P.hint pf-date : 20 de octubre
+=== base / p_gasto_singrupo  cajitas=0 meses=[]
+  [1|7] DIV.big pf-big : ₡35,000
+  [2|13] P.hint pf-date : 18 de octubre
+=== base / p_quincena  cajitas=0 meses=[]
+  [2|11] DIV.eyebrow : DEL 1 AL 15
+  [1|8] STRONG. : ₡700,000
+  [1|9] STRONG. : −₡719,354
+  [1|8] STRONG. : −₡19,354
+  [1|20] DIV.eyebrow : DEL 16 AL FIN DE MES
+  [1|8] STRONG. : ₡750,000
+  [1|9] STRONG. : −₡689,354
+  [1|22] SPAN. : Lo gastado desde el 16
+  [1|11] SMALL. : desde el 16
+  [1|8] STRONG. : −₡37,500
+  [1|7] STRONG. : ₡23,146
+  [1|33] P.body : Pasá ₡19,354 de la otra quincena.
+=== base / p_porsemana  cajitas=3 meses=[]
+=== base / p_pegar  cajitas=0 meses=[]
+=== base / p_mano  cajitas=0 meses=[]
+=== sinahorromes / tuplata  cajitas=7 meses=[]
+  [1|8] DIV.big : ₡101,292
+  [34|1031] MAIN. : Tu plata Lo que te queda y tu ahorro. LO QUE TE QUEDA ₡101,292 Hasta el 24 ₡63,000 con lo anotado › Hasta tu día de pago 3 días › Pegar lo del banco TU MES Te llega al mes ₡1,450,000 › Lo básico Gasta
+  [1|10] DIV.amt : ₡1,450,000
+  [1|26] DIV.name : Lo básico Gastaste ₡18,450
+  [1|16] SMALL. : Gastaste ₡18,450
+  [1|9] DIV.amt : −₡800,000
+  [1|9] DIV.amt : −₡520,000
+  [1|8] DIV.amt : −₡28,708
+  [1|8] SPAN.amt : ₡101,292
+  [1|16] P.pf-tline : Gastaste ₡37,500
+  [1|33] P.body pf-mv : Pasá ₡19,354 de la otra quincena.
+  [1|10] DIV.big : ₡1,800,000
+  [1|22] P.money : 2.2 meses de lo básico
+  [1|5] SPAN.on : 1 mes
+  [1|7] SPAN.on : 2 meses
+  [1|7] SPAN. : 3 meses
+  [1|55] P.body : Apartá ₡28,708 al mes y ninguno te agarra desprevenido.
+  [1|12] DIV.name : Riteve marzo
+  [1|5] SMALL. : marzo
+  [2|21] DIV.amt : ₡14,500 ₡1,208 al mes
+  [1|13] SMALL. : ₡1,208 al mes
+  [1|18] DIV.name : Marchamo diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡210,000 ₡17,500 al mes
+  [1|14] SMALL. : ₡17,500 al mes
+  [2|30] DIV.name : Regalos de diciembre diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡120,000 ₡10,000 al mes
+  [1|14] SMALL. : ₡10,000 al mes
+=== sinahorromes / h_sigpaso  cajitas=0 meses=[]
+  [1|10] DIV.big : ₡2,400,000
+  [1|80] P.body : Te faltan ₡600,000 para el siguiente paso. El día de pago, apartá lo que puedas.
+=== metacumplida / tuplata  cajitas=7 meses=[]
+  [1|7] DIV.big : ₡41,292
+  [34|1024] MAIN. : Tu plata Lo que te queda y tu ahorro. LO QUE TE QUEDA ₡41,292 Hasta el 24 ₡3,000 con lo anotado › Hasta tu día de pago 3 días › Pegar lo del banco TU MES Te llega al mes ₡1,450,000 › Lo básico Gastast
+  [1|10] DIV.amt : ₡1,450,000
+  [1|26] DIV.name : Lo básico Gastaste ₡18,450
+  [1|16] SMALL. : Gastaste ₡18,450
+  [1|9] DIV.amt : −₡800,000
+  [1|9] DIV.amt : −₡520,000
+  [1|8] DIV.amt : −₡60,000
+  [1|8] DIV.amt : −₡28,708
+  [1|7] SPAN.amt : ₡41,292
+  [1|16] P.pf-tline : Gastaste ₡37,500
+  [1|33] P.body pf-mv : Pasá ₡19,354 de la otra quincena.
+  [1|10] DIV.big : ₡2,500,000
+  [1|22] P.money : 3.1 meses de lo básico
+  [1|5] SPAN.on : 1 mes
+  [1|7] SPAN.on : 2 meses
+  [1|7] SPAN.on : 3 meses
+  [1|55] P.body : Apartá ₡28,708 al mes y ninguno te agarra desprevenido.
+  [1|12] DIV.name : Riteve marzo
+  [1|5] SMALL. : marzo
+  [2|21] DIV.amt : ₡14,500 ₡1,208 al mes
+  [1|13] SMALL. : ₡1,208 al mes
+  [1|18] DIV.name : Marchamo diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡210,000 ₡17,500 al mes
+  [1|14] SMALL. : ₡17,500 al mes
+  [2|30] DIV.name : Regalos de diciembre diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡120,000 ₡10,000 al mes
+  [1|14] SMALL. : ₡10,000 al mes
+=== metacumplida / h_sigpaso  cajitas=0 meses=[]
+  [1|10] DIV.big : ₡2,400,000
+  [2|52] P.body : Ya tenés 3 meses cubiertos. La siguiente meta son 6.
+=== anualpagado / tuplata  cajitas=7 meses=[]
+  [1|7] DIV.big : ₡37,125
+  [39|1145] MAIN. : Tu plata Lo que te queda y tu ahorro. LO QUE TE QUEDA ₡37,125 No alcanza por ₡375 con lo anotado › Hasta tu día de pago 3 días hasta el 24 › Pegar lo del banco TU MES Te llega al mes ₡1,450,000 › Lo b
+  [1|10] DIV.amt : ₡1,450,000
+  [1|26] DIV.name : Lo básico Gastaste ₡18,450
+  [1|16] SMALL. : Gastaste ₡18,450
+  [1|9] DIV.amt : −₡800,000
+  [1|9] DIV.amt : −₡520,000
+  [1|8] DIV.amt : −₡60,000
+  [1|8] DIV.amt : −₡32,875
+  [1|7] SPAN.amt : ₡37,125
+  [1|19] P.pf-tline : No alcanza por ₡375
+  [1|33] P.body pf-mv : Pasá ₡21,437 de la otra quincena.
+  [1|10] DIV.big : ₡1,800,000
+  [1|22] P.money : 2.2 meses de lo básico
+  [1|5] SPAN.on : 1 mes
+  [1|7] SPAN.on : 2 meses
+  [1|7] SPAN. : 3 meses
+  [1|55] P.body : Apartá ₡32,875 al mes y ninguno te agarra desprevenido.
+  [1|20] DIV.amt : ₡90,000 Una sola vez
+  [1|12] DIV.name : Riteve marzo
+  [1|5] SMALL. : marzo
+  [2|21] DIV.amt : ₡14,500 ₡1,208 al mes
+  [1|13] SMALL. : ₡1,208 al mes
+  [1|16] DIV.name : Dentista octubre
+  [1|7] SMALL. : octubre
+  [2|21] DIV.amt : ₡50,000 ₡4,167 al mes
+  [1|13] SMALL. : ₡4,167 al mes
+  [2|23] DIV.amt : ₡210,000 ₡17,500 al mes
+  [1|14] SMALL. : ₡17,500 al mes
+  [2|30] DIV.name : Regalos de diciembre diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡120,000 ₡10,000 al mes
+  [1|14] SMALL. : ₡10,000 al mes
+=== anualpagado / h_anual_pagado  cajitas=4 meses=[{'rotulo': 'Mes', 'valor': 'diciembre', 'id': '', 'padre': 'yvCajitas'}]
+  [4|64] P.hint : Pagado ✓ el 10 de octubre de 2026. Volvés a apartar desde enero.
+=== anualpagado / h_anual_unavez  cajitas=4 meses=[{'rotulo': 'Mes', 'valor': 'enero', 'id': '', 'padre': 'yvCajitas'}]
+  [3|56] P.hint : Pagado ✓ el 5 de octubre de 2026. Ya no hay que apartar.
+=== anualpagado / h_anual_estemes  cajitas=4 meses=[{'rotulo': 'Mes', 'valor': 'octubre', 'id': '', 'padre': 'yvCajitas'}]
+=== deudapagada / deudas  cajitas=0 meses=[]
+  [1|11] DIV.big : ₡15,600,000
+  [1|12] P.money : En 3 deudas.
+  [1|2] SPAN.dcar-amt : ₡0
+  [1|11] SPAN.dcar-pct : 100% pagado
+  [1|10] SPAN.dcar-amt : ₡6,400,000
+  [1|16] SPAN.dcar-sub : toca pagar el 15
+  [1|9] SPAN.dcar-pct : 2% pagado
+  [1|10] SPAN.dcar-amt : ₡9,200,000
+  [1|16] SPAN.dcar-sub : toca pagar el 20
+  [1|9] SPAN.dcar-pct : 1% pagado
+  [1|8] DIV.big : ₡520,000
+  [1|8] STRONG. : ₡380,000
+  [1|8] STRONG. : ₡140,000
+  [1|8] STRONG. : ₡520,000
+  [2|91] P.body : Pagás ₡520,000 al mes: ₡140,000 más que tus pagos. Eso de más va a una sola deuda a la vez.
+  [1|64] P.body : Lo de más va a Préstamo Popular. Terminás todo en unos 39 meses.
+  [3|61] SPAN. : Préstamo Popular cuota ₡165,000 + ₡140,000 · toca pagar el 15
+  [3|44] SMALL.hint : cuota ₡165,000 + ₡140,000 · toca pagar el 15
+  [1|8] STRONG. : ₡305,000
+  [1|30] SPAN. : Carro cuota · toca pagar el 20
+  [1|24] SMALL.hint : cuota · toca pagar el 20
+  [1|8] STRONG. : ₡215,000
+  [2|98] P.hint : Suman ₡520,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes».
+=== deudapagada / h_deuda_cero  cajitas=4 meses=[]
+  [1|2] STRONG. : ₡0
+  [1|3] STRONG. : 36%
+  [1|7] STRONG. : ₡55,500
+  [1|1] STRONG. : 5
+  [1|1] STRONG. : 2
+  [5|57] DIV.name : 5 de septiembre de 2026 Bajó ₡123,000 · intereses ₡17,000
+  [2|33] SMALL. : Bajó ₡123,000 · intereses ₡17,000
+  [2|13] DIV.amt : ₡140,000 14 h
+  [1|4] SMALL. : 14 h
+  [5|53] DIV.name : 5 de agosto de 2026 Bajó ₡121,000 · intereses ₡19,000
+  [2|33] SMALL. : Bajó ₡121,000 · intereses ₡19,000
+  [2|13] DIV.amt : ₡140,000 14 h
+  [1|4] SMALL. : 14 h
+=== deudapagada / h_deuda_quitada  cajitas=4 meses=[]
+  [1|1] STRONG. : 1
+  [5|55] DIV.name : 1 de septiembre de 2026 Bajó ₡45,000 · intereses ₡5,000
+  [2|31] SMALL. : Bajó ₡45,000 · intereses ₡5,000
+  [2|11] DIV.amt : ₡50,000 6 h
+  [1|3] SMALL. : 6 h
+=== sinbasico / hoy  cajitas=4 meses=[]
+  [2|31] P.lead : Hoy es miércoles 21 de octubre.
+  [1|8] DIV.big : ₡140,000
+  [1|28] P.linea : Tarjeta BAC Toca pagar el 5.
+  [3|88] DIV.fr-body : TU PRÓXIMO PAGO ₡140,000 Tarjeta BAC Toca pagar el 5. Ya pagué Ver los 3 pagos del mes ›
+  [1|23] SPAN.dl : Ver los 3 pagos del mes
+  [2|13] SPAN. : 3 de 4 listos
+  [1|2] SPAN.n : 01
+=== sinbasico / tuplata  cajitas=2 meses=[]
+  [1|10] DIV.amt : ₡1,450,000
+  [1|9] DIV.amt : −₡520,000
+  [1|8] DIV.amt : −₡60,000
+  [1|8] DIV.amt : −₡28,708
+  [1|10] DIV.big : ₡1,800,000
+  [2|158] SECTION.card : AHORRO DE EMERGENCIA ₡1,800,000 Anotá lo básico para saber cuántos meses te cubre tu ahorro de emergencia. Anotar lo básico Agregué Usé Entradas y salidas 4 ›
+  [1|55] P.body : Apartá ₡28,708 al mes y ninguno te agarra desprevenido.
+  [1|12] DIV.name : Riteve marzo
+  [1|5] SMALL. : marzo
+  [2|21] DIV.amt : ₡14,500 ₡1,208 al mes
+  [1|13] SMALL. : ₡1,208 al mes
+  [1|18] DIV.name : Marchamo diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡210,000 ₡17,500 al mes
+  [1|14] SMALL. : ₡17,500 al mes
+  [2|30] DIV.name : Regalos de diciembre diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡120,000 ₡10,000 al mes
+  [1|14] SMALL. : ₡10,000 al mes
+=== sinbasico / h_sigpaso  cajitas=0 meses=[]
+  [1|2] DIV.big : ₡0
+=== sinbasico / h_ysi_sorpresa  cajitas=0 meses=[]
+=== cuotas / deudas  cajitas=0 meses=[]
+  [1|10] DIV.big : ₡1,686,398
+  [1|12] P.money : En 5 deudas.
+  [1|8] SPAN.dcar-amt : ₡966,398
+  [1|16] SPAN.dcar-sub : toca pagar el 15
+  [1|10] SPAN.dcar-pct : 19% pagado
+  [2|58] SPAN.dl : Tus cuotas · ₡115,000 al mes La próxima termina en octubre
+  [1|29] SMALL. : La próxima termina en octubre
+  [1|8] DIV.big : ₡195,000
+  [1|8] STRONG. : ₡175,000
+  [1|7] STRONG. : ₡20,000
+  [1|8] STRONG. : ₡195,000
+  [2|90] P.body : Pagás ₡195,000 al mes: ₡20,000 más que tus pagos. Eso de más va a una sola deuda a la vez.
+  [1|137] P.body : Lo de más va a Tarjeta Credix. Terminás todo en unos 11 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.
+  [1|28] SPAN. : Celular en Gollo pagado el 5
+  [1|11] SMALL.hint : pagado el 5
+  [1|7] STRONG. : ₡40,000
+  [1|17] SPAN. : Refri pagado el 5
+  [1|11] SMALL.hint : pagado el 5
+  [1|7] STRONG. : ₡35,000
+  [1|27] SPAN. : Tarjeta Credix pagado el 15
+  [1|12] SMALL.hint : pagado el 15
+  [1|7] STRONG. : ₡80,000
+  [1|31] SPAN. : Lentes cuota · toca pagar el 20
+  [1|24] SMALL.hint : cuota · toca pagar el 20
+  [1|7] STRONG. : ₡25,000
+  [1|49] SPAN. : Zapatos con esto queda en cero · toca pagar el 28
+  [1|41] SMALL.hint : con esto queda en cero · toca pagar el 28
+  [1|7] STRONG. : ₡15,000
+  [2|98] P.hint : Suman ₡195,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 5 pagos del mes».
+=== cuotas / hoy  cajitas=4 meses=[]
+  [2|31] P.lead : Hoy es miércoles 21 de octubre.
+  [1|7] DIV.big : ₡25,000
+  [1|24] P.linea : Lentes Toca pagar el 20.
+  [4|96] DIV.fr-body : TU PRÓXIMO PAGO ₡25,000 Lentes Toca pagar el 20. Ya pagué Ver los 5 pagos del mes 3 ya pagados ›
+  [2|36] SPAN.dl : Ver los 5 pagos del mes 3 ya pagados
+  [1|12] SMALL. : 3 ya pagados
+  [2|77] P.body : Zapatos: última cuota este mes. Desde noviembre te quedan ₡15,000 más al mes.
+=== cuotas / h_cuotas  cajitas=0 meses=[]
+  [1|28] P.hint : Tus cuotas · ₡115,000 al mes
+  [3|51] DIV.name : Zapatos ₡15,000 al mes · falta 1 · toca pagar el 28
+  [3|43] SMALL. : ₡15,000 al mes · falta 1 · toca pagar el 28
+  [1|7] DIV.amt : ₡15,000
+  [3|51] DIV.name : Lentes ₡25,000 al mes · faltan 4 · toca pagar el 20
+  [3|44] SMALL. : ₡25,000 al mes · faltan 4 · toca pagar el 20
+  [1|8] DIV.amt : ₡100,000
+  [3|49] DIV.name : Refri ₡35,000 al mes · faltan 7 · toca pagar el 5
+  [3|43] SMALL. : ₡35,000 al mes · faltan 7 · toca pagar el 5
+  [1|8] DIV.amt : ₡245,000
+  [3|60] DIV.name : Celular en Gollo ₡40,000 al mes · faltan 9 · toca pagar el 5
+  [3|43] SMALL. : ₡40,000 al mes · faltan 9 · toca pagar el 5
+  [1|8] DIV.amt : ₡360,000
+=== cuotas / h_deuda_cuota  cajitas=4 meses=[]
+  [1|8] STRONG. : ₡360,000
+  [1|7] STRONG. : ₡40,000
+  [1|1] STRONG. : 9
+  [1|1] STRONG. : 5
+  [1|1] STRONG. : 5
+  [5|48] DIV.name : 5 de octubre de 2026 Bajó ₡40,000 · intereses ₡0
+  [2|27] SMALL. : Bajó ₡40,000 · intereses ₡0
+  [2|11] DIV.amt : ₡40,000 9 h
+  [1|3] SMALL. : 9 h
+  [5|51] DIV.name : 5 de septiembre de 2026 Bajó ₡40,000 · intereses ₡0
+  [2|27] SMALL. : Bajó ₡40,000 · intereses ₡0
+  [2|12] DIV.amt : ₡40,000 10 h
+  [1|4] SMALL. : 10 h
+  [5|47] DIV.name : 5 de agosto de 2026 Bajó ₡40,000 · intereses ₡0
+  [2|27] SMALL. : Bajó ₡40,000 · intereses ₡0
+  [2|11] DIV.amt : ₡40,000 9 h
+  [1|3] SMALL. : 9 h
+  [5|46] DIV.name : 5 de julio de 2026 Bajó ₡40,000 · intereses ₡0
+  [2|27] SMALL. : Bajó ₡40,000 · intereses ₡0
+  [2|11] DIV.amt : ₡40,000 9 h
+  [1|3] SMALL. : 9 h
+  [5|46] DIV.name : 5 de junio de 2026 Bajó ₡40,000 · intereses ₡0
+  [2|27] SMALL. : Bajó ₡40,000 · intereses ₡0
+  [2|11] DIV.amt : ₡40,000 9 h
+  [1|3] SMALL. : 9 h
+=== cuotas / h_yapague_cuota  cajitas=2 meses=[]
+  [3|38] SPAN.yp-mt : Cambiar la fecha 21 de octubre de 2026
+  [3|21] SMALL. : 21 de octubre de 2026
+=== cuotas / h_mes  cajitas=0 meses=[]
+  [1|11] SMALL. : pagado el 5
+  [1|9] DIV.mp-r : ₡40,000 ✓
+  [1|11] SMALL. : pagado el 5
+  [1|9] DIV.mp-r : ₡35,000 ✓
+  [1|12] SMALL. : pagado el 15
+  [1|9] DIV.mp-r : ₡80,000 ✓
+  [1|16] SMALL. : toca pagar el 20
+  [1|17] DIV.mp-r : ₡25,000 Por pagar
+  [1|16] SMALL. : toca pagar el 28
+  [1|17] DIV.mp-r : ₡15,000 Por pagar
+  [11|376] DIV. : Pagos de este mes Celular en Gollo › pagado el 5 ₡40,000 ✓ Refri › pagado el 5 ₡35,000 ✓ Tarjeta Credix › pagado el 15 ₡80,000 ✓ Lentes › toca pagar el 20 ₡25,000 Por pagar Zapatos › toca pagar el 28 
+  [1|118] P.hint : Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez.
+=== aguinaldo / hoy  cajitas=4 meses=[]
+  [2|31] P.lead : Hoy es miércoles 21 de octubre.
+  [1|8] DIV.big : ₡140,000
+  [1|28] P.linea : Tarjeta BAC Toca pagar el 5.
+  [3|88] DIV.fr-body : TU PRÓXIMO PAGO ₡140,000 Tarjeta BAC Toca pagar el 5. Ya pagué Ver los 3 pagos del mes ›
+  [1|23] SPAN.dl : Ver los 3 pagos del mes
+=== aguinaldo / tuplata  cajitas=7 meses=[]
+  [1|7] DIV.big : ₡41,292
+  [36|1047] MAIN. : Tu plata Lo que te queda y tu ahorro. LO QUE TE QUEDA ₡41,292 Hasta el 24 ₡3,000 con lo anotado › Hasta tu día de pago 3 días › Pegar lo del banco TU MES Te llega al mes ₡1,450,000 › Lo básico Gastast
+  [1|10] DIV.amt : ₡1,450,000
+  [1|26] DIV.name : Lo básico Gastaste ₡18,450
+  [1|16] SMALL. : Gastaste ₡18,450
+  [1|9] DIV.amt : −₡800,000
+  [1|9] DIV.amt : −₡520,000
+  [1|8] DIV.amt : −₡60,000
+  [1|8] DIV.amt : −₡28,708
+  [1|7] SPAN.amt : ₡41,292
+  [1|16] P.pf-tline : Gastaste ₡37,500
+  [1|33] P.body pf-mv : Pasá ₡19,354 de la otra quincena.
+  [1|10] DIV.big : ₡1,800,000
+  [1|22] P.money : 2.2 meses de lo básico
+  [1|5] SPAN.on : 1 mes
+  [1|7] SPAN.on : 2 meses
+  [1|7] SPAN. : 3 meses
+  [1|55] P.body : Apartá ₡28,708 al mes y ninguno te agarra desprevenido.
+  [1|12] DIV.name : Riteve marzo
+  [1|5] SMALL. : marzo
+  [2|21] DIV.amt : ₡14,500 ₡1,208 al mes
+  [1|13] SMALL. : ₡1,208 al mes
+  [1|18] DIV.name : Marchamo diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡210,000 ₡17,500 al mes
+  [1|14] SMALL. : ₡17,500 al mes
+  [2|30] DIV.name : Regalos de diciembre diciembre
+  [1|9] SMALL. : diciembre
+  [2|23] DIV.amt : ₡120,000 ₡10,000 al mes
+  [1|14] SMALL. : ₡10,000 al mes
+=== aguinaldo / h_ingreso  cajitas=4 meses=[]
+  [1|8] STRONG. : ₡362,500
+  [1|8] STRONG. : ₡253,750
+  [1|8] STRONG. : ₡108,750
+=== apretado / hoy  cajitas=4 meses=[]
+  [2|31] P.lead : Hoy es miércoles 21 de octubre.
+  [1|7] DIV.big : ₡60,000
+  [2|27] P.linea : Tarjeta 2 Toca pagar el 17.
+  [5|98] DIV.fr-body : TU PRÓXIMO PAGO ₡60,000 Tarjeta 2 Toca pagar el 17. Ya pagué Ver los 3 pagos del mes 1 ya pagado ›
+  [2|35] SPAN.dl : Ver los 3 pagos del mes 1 ya pagado
+  [1|11] SMALL. : 1 ya pagado
+  [2|13] SPAN. : 2 de 4 listos
+  [1|2] SPAN.n : 01
+=== apretado / tuplata  cajitas=3 meses=[]
+  [1|7] DIV.big : ₡43,000
+  [0|120] P.body : Podés bajar el ahorro o lo de más, o revisar lo básico. Si ni así alcanza, hablá con quien te prestó antes de atrasarte.
+  [18|878] MAIN. : Tu plata Lo que te queda y tu ahorro. NO ALCANZA POR ₡43,000 Podés bajar el ahorro o lo de más, o revisar lo básico. Si ni así alcanza, hablá con quien te prestó antes de atrasarte. Hasta tu día de pa
+  [1|8] DIV.amt : ₡650,000
+  [1|26] DIV.name : Lo básico Gastaste ₡18,450
+  [1|16] SMALL. : Gastaste ₡18,450
+  [1|9] DIV.amt : −₡450,000
+  [2|25] DIV.name : Tus deudas Pagadas 1 de 3
+  [2|14] SMALL. : Pagadas 1 de 3
+  [1|9] DIV.amt : −₡243,000
+  [1|7] SPAN.amt : ₡43,000
+  [1|2] DIV.big : ₡0
+  [1|5] SPAN. : 1 mes
+  [1|7] SPAN. : 2 meses
+  [1|7] SPAN. : 3 meses
+  [1|47] P.body : Marchamo, Riteve, clases, regalos de diciembre.
+=== apretado / progreso  cajitas=0 meses=[]
+  [1|5] DIV.big green : 112 h
+  [1|35] P.body : Faltan 61 h para Un mes de trabajo.
+  [1|2] SPAN.val : 8%
+  [1|6] SPAN.slot-no : No. 07
+  [1|14] SPAN. : faltan 2 meses
+  [1|6] SPAN.slot-no : No. 17
+  [1|6] SPAN.slot-no : No. 08
+  [1|14] SPAN. : faltan 8 meses
+  [1|6] SPAN.slot-no : No. 18
+  [1|12] SPAN. : faltan 234 h
+  [1|6] SPAN.slot-no : No. 19
+  [1|12] SPAN. : faltan 407 h
+  [1|6] SPAN.slot-no : No. 20
+  [1|12] SPAN. : faltan 926 h
+  [1|6] SPAN.slot-no : No. 21
+  [1|14] SPAN. : faltan 1,964 h
+  [1|6] SPAN.slot-no : No. 09
+  [1|6] SPAN.slot-no : No. 10
+  [1|15] SPAN. : faltan ₡450,000
+  [1|6] SPAN.slot-no : No. 11
+  [1|15] SPAN. : faltan ₡900,000
+  [1|6] SPAN.slot-no : No. 12
+  [1|17] SPAN. : faltan ₡1,350,000
+  [1|6] SPAN.slot-no : No. 13
+  [1|12] SPAN. : falta 1 pago
+  [1|6] SPAN.slot-no : No. 14
+  [1|14] SPAN. : faltan 5 pagos
+  [1|6] SPAN.slot-no : No. 22
+  [1|6] SPAN.slot-no : No. 23
+  [1|6] SPAN.slot-no : No. 25
+  [1|6] SPAN.slot-no : No. 26
+  [2|7] SPAN.val : 9 de 26
+  [3|22] DIV.name : Tarjeta 1 3 de octubre
+  [2|12] SMALL. : 3 de octubre
+  [2|12] DIV.amt : ₡95,000 12 h
+  [1|4] SMALL. : 12 h
+  [2|36] DIV.name : Préstamo con póliza 24 de septiembre
+  [2|16] SMALL. : 24 de septiembre
+  [2|11] DIV.amt : ₡88,000 6 h
+  [1|3] SMALL. : 6 h
+  [3|26] DIV.name : Tarjeta 2 17 de septiembre
+  [2|16] SMALL. : 17 de septiembre
+  [2|11] DIV.amt : ₡60,000 9 h
+  [1|3] SMALL. : 9 h
+  [1|16] SPAN.dl : Ver los 13 pagos
+=== apretado / h_sigpaso  cajitas=0 meses=[]
+  [1|8] DIV.big : ₡103,847
+  [1|80] P.body : Te faltan ₡103,847 para el siguiente paso. El día de pago, apartá lo que puedas.
+=== apretado / h_ysi_extra  cajitas=2 meses=[]
+  [1|15] P.body wi-line : Va a Tarjeta 2.
+=== wiz / paso1  cajitas=0 meses=[]
+  [6|552] SECTION.onb wiz : ‹ Atrás PASO 1 DE 4 · TUS DEUDAS Deuda 4 Una por una. Redondeado sirve. Ya anotaste: Tarjeta BAC · ₡620,000 Quitar Préstamo Popular · ₡6,400,000 Quitar Carro · ₡9,200,000 Quitar Tocá una para editarla
+  [2|24] DIV.eyebrow : PASO 1 DE 4 · TUS DEUDAS
+  [1|22] SPAN. : Tarjeta BAC · ₡620,000
+  [1|29] SPAN. : Préstamo Popular · ₡6,400,000
+  [1|18] SPAN. : Carro · ₡9,200,000
+=== wiz / paso2  cajitas=1 meses=[]
+  [6|293] SECTION.onb wiz : ‹ Atrás PASO 2 DE 4 · TU PAGO AL MES Tus pagos ₡435,500 al mes, ya está contado ¿Cuánto más podés pagar cada mes? Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0. Monto (₡) Na
+  [2|28] DIV.eyebrow : PASO 2 DE 4 · TU PAGO AL MES
+  [1|73] P.hint : Va a una sola deuda a la vez y terminás antes. Si ahora no podés, poné 0.
+  [2|70] P.brk-note : Con eso terminás unos 12 meses antes que pagando solo ₡435,500 al mes.
+=== wiz / paso3  cajitas=0 meses=[]
+  [3|266] SECTION.onb wiz : ‹ Atrás PASO 3 DE 4 · AHORRO DE EMERGENCIA ¿Cuánto apartás al mes para tu ahorro de emergencia? Plata guardada para un imprevisto, para que no se vuelva deuda nueva. Empezá con poco; cero también vale
+  [2|34] DIV.eyebrow : PASO 3 DE 4 · AHORRO DE EMERGENCIA
+  [1|44] P.brk-note : Te quedan ₡41,292 al mes para todo lo demás.
+=== wiz / paso4  cajitas=0 meses=[]
+  [2|189] SECTION.onb wiz wz-sug : ‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Tu plan empieza por Tarjeta BAC Es la más pequeña y la que cobra más intereses. Se empieza por ella de cualquier forma. Por Tarjeta BAC ¿Cuál me conviene? ›
+  [2|24] DIV.eyebrow : PASO 4 DE 4 · CÓMO PAGAR
+=== wiz / paso5  cajitas=0 meses=[]
+  [16|444] SECTION.onb wiz : ‹ Atrás TU PLAN Así arrancás Al mes ₡520,000 3 deudas Terminás feb. 2030 en 41 meses Empezás por Tarjeta BAC Tus pagos ₡435,500 Lo de más Cambiar ₡84,500 Este mes Tarjeta BAC mínimo ₡55,500 + ₡84,500 
+  [1|8] P.wz-v : ₡520,000
+  [1|8] P.wz-h : 3 deudas
+  [2|9] P.wz-v : feb. 2030
+  [1|11] P.wz-h : en 41 meses
+  [1|8] STRONG. : ₡435,500
+  [1|7] STRONG. : ₡84,500
+  [2|36] SPAN. : Tarjeta BAC mínimo ₡55,500 + ₡84,500
+  [2|24] SMALL.hint : mínimo ₡55,500 + ₡84,500
+  [1|8] STRONG. : ₡140,000
+  [1|8] STRONG. : ₡165,000
+  [1|8] STRONG. : ₡215,000
+  [2|44] P.wz-k : Tarjeta BAC queda en cero en febrero de 2027
+  [1|33] P.wz-v wz-moves : ₡140,000 pasan a Préstamo Popular
+  [1|54] P.body : Y apartás ₡60,000 al mes para tu ahorro de emergencia.
