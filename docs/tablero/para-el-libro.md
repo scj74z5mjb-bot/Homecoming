@@ -400,3 +400,10 @@ Comparado con el spec (20 oct, ~00:17Z del 21): las tres del PRO calzan con `ori
 - Wilmer, 2:39 a. m. CR (08:39:04Z), en la página «Aire arriba» (https://claude.ai/artifact/TqwbQ6Z89qdmfc9v1nsAZD): «A2».
 - Queda, según la directora: en la app instalada, **48 px de aire arriba del encabezado**, y todo baja 36 px. Entra en la v7.66.1.
 - No comprobado por Tablero: a las 08:39Z la página y la regla todavía no están en el spec de App (busqué «Aire arriba» en las ramas de App en git). Lo que diga el spec cuando se pegue manda. Aviso T077.
+
+## 21 oct 2026, 2:41 a. m. y 2:48 a. m. CR (08:41Z y 08:48Z) · «Ya pagué» en el tour y el ícono de «Cómo funciona esta pantalla» (chat del project; lo pasó la directora)
+
+- Wilmer, 2:41 a. m. CR (08:41:30Z): «Perfecto. También necesito que revisemos y agreguemos en el tour, agreguemos la explicación del ya pagué, porque no se entiende. Entonces necesito que el usuario entienda que ese feature está ahí y se lo podemos mostrar por medio de la animación en la que se ve el botoncito y que deslice y le dé ya pagué y se vea cuando colapsa. Y ya después de eso vuelve a su estado original. Aunque a fin, para que el usuario entienda cómo funciona. Entonces, eso sería.»
+- Queda: el tour explica «Ya pagué» con una animación. La fila se desliza, se toca «Ya pagué», la fila colapsa y después vuelve a como estaba. **Cambia lo del 17 oct** (23:34:26Z, A073): «deslizar, no lo metamos en el tour y sí dejémoslo en la aplicación, pero no lo metamos». Manda lo nuevo. Según la directora, App escribe el spec y le arma a Wilmer una tira de cuadros para que la vea antes.
+- Wilmer, 2:48 a. m. CR (08:48:57Z): «Quitar el signo de pregunta de cómo funciona esta pantalla». Y a las 2:49 a. m. (08:49:53Z): «No no, perdón, el icono hay que quitar».
+- Queda: se quita el ícono, el circulito con «?» que va antes de «Cómo funciona esta pantalla». El texto se queda igual. Según la directora, el ícono sale de `.how::before` y entra en la v7.66.1. No comprobado por Tablero en el código. Aviso T078.
