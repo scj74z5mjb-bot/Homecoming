@@ -35,7 +35,8 @@ async def caso(nueva):
             cambiados = {k: [v, d[lang].get(k)] for k, v in base.items() if d[lang].get(k) != v and not (k in BORRADAS_V766 and k not in d[lang])}
             R[f'info_{lang}_sin_cambio_distintos'] = cambiados
             R[f'ok_{lang}_sin_cambio_iguales_a_la_v763'] = not cambiados
-            R[f'ok_{lang}_sin_px_'] = not [k for k in d[lang] if k.startswith('px_')]
+            # v7.70, spec 6q.5: «px_wk_eb» («Por semana» del PRO, P1 A) es la única «px_» que vuelve
+            R[f'ok_{lang}_sin_px_'] = not [k for k in d[lang] if k.startswith('px_') and k != 'px_wk_eb']
         solo_es, solo_en = sorted(set(d['es']) - set(d['en'])), sorted(set(d['en']) - set(d['es']))
         R['info_paridad'] = {'solo_es': solo_es[:20], 'solo_en': solo_en[:20]}
         R['ok_paridad_es_en'] = not solo_es and not solo_en

@@ -123,7 +123,8 @@ const cajita=(k)=>{const r=k.getBoundingClientRect();const hs=hojas(k).filter(h=
   const dentro=boton?[...boton.querySelectorAll('button,a,[role=button],[role=link]')]:[...k.querySelectorAll('button,a,[role=button],[role=link]')];
   const numEls=hs.filter(h=>/\\d/.test(h.t));let num=null;for(const h of numEls){const fs=parseFloat(getComputedStyle(h.el).fontSize);if(!num||fs>num.fs+0.1)num={...h,fs}}
   const rot=hs.length?hs.slice().sort((a,b)=>a.r.top-b.r.top||a.r.left-b.r.left)[0]:null;
-  let gap=null;if(rot&&num&&rot.el!==num.el){const rg=document.createRange();rg.selectNodeContents(rot.el);const rr=rg.getBoundingClientRect();gap=Math.round((num.el.getBoundingClientRect().top-rr.bottom)*10)/10}
+  /* v7.70, spec 6q.8 25 B y 70-Q7: en una pareja, el rótulo de 1 renglón ocupa el alto del de 2 (fitPairs le pone min-height); ahí el rótulo es esa caja */
+  let gap=null;if(rot&&num&&rot.el!==num.el){const rg=document.createRange();rg.selectNodeContents(rot.el);const eb=rot.el.closest('.eyebrow')||rot.el;const rr=eb.style.minHeight?eb.getBoundingClientRect():rg.getBoundingClientRect();gap=Math.round((num.el.getBoundingClientRect().top-rr.bottom)*10)/10}
   const c=fl.length?fl[fl.length-1].r:null;
   /* v7.64: «a la derecha de su texto» = a la derecha del texto que va en el renglón de la flechita (el rótulo). Un renglón de más abajo (la línea de «menos de un mes de lo básico») puede llegar al borde del
      relleno (16 px), 7 px más allá de la flechita (23 px del borde), sin tocarla: está debajo, no a su lado. Se cuentan los textos que empiezan arriba del borde de abajo de la flecha. */
