@@ -510,7 +510,10 @@ Ejemplo: te pagan el 15 y la app tiene el 30. Hoy es 20 de octubre. Te quedan �
 - Con el 30, «Por semana» dice **₡430,000** y faltan 10 días.
 - Con el 15, que es lo cierto, diría **₡165,000**. La app te dice 2.6 veces más plata de la que tenés por semana.
 - El 23 es peor: ₡614,000 contra ₡187,000 (3.3 veces).
-- Del 1 al 15 se equivoca para el otro lado: el 10 de octubre dice «Por semana ₡227,000», y lo cierto es «Hasta el 15: ₡650,000».
+- **Del 24 al 29, la cajita dice «Hasta el 30 · ₡615,000»: toda la plata**, como si se acabara el 30. Lo cierto es que te tiene que durar hasta el 15 de noviembre: «Por semana» ₡195,000 el 24 y ₡253,000 el 29.
+- Del 1 al 14, y el 30 y el 31, se equivoca para el otro lado: el 10 de octubre dice «Por semana ₡227,000», y lo cierto es «Hasta el 15: ₡650,000».
+
+Con cualquier letra: si el PRO sale antes que esta pieza, mientras tanto la cajita sale mal a quien tiene el 30 viejo y cobra otro día. Por eso la pieza que elijás va junto con el PRO.
 
 **¿Quién tiene hoy el 30 viejo?**
 - Vos y quien pruebe en `beta-prueba` (como Marco), si hicieron la bienvenida ahí.
@@ -523,19 +526,23 @@ Entonces la B le sirve a quien probó en `beta-prueba`, a quien pase un respaldo
 - *Costo:* hasta que lo cambie, quien cobra otro día ve «Por semana» con plata de más o de menos, «hasta el 30» en Hoy, y «¿Ya pagaste?» le sale el 30. Un aviso fuera de la app se olvida.
 - *Foto Y25-dia30* (`Y25-dia30-*.png`): 20 oct, Tu plata con el PRO prendido y el 30 guardado: «Por semana ₡430,000», «10 días, hasta el 30». Es la pantalla del PRO tal cual.
 - *Foto Y25-dia15* (`Y25-dia15-*.png`): lo mismo con el 15: «Por semana ₡165,000», «26 días».
+- *La cajita del 24 al 29:* **queda mal** hasta que cambiés el día: «Hasta el 30 · ₡615,000», toda la plata. *Cómo se arreglaría:* solo cambiando el día en Ajustes; para no depender del aviso, B o C. *Foto Y25b-dia30* (`Y25b-dia30-*.png`): 24 oct con el 30, «Hasta el 30». *Foto Y25b-dia15* (`Y25b-dia15-*.png`): lo mismo con el 15, «Por semana ₡195,000».
 
 **B · Preguntarlo una vez, en Hoy.** A quien tiene el 30 y nunca lo escribió, Hoy le pregunta «¿Te pagan el 30?», con «Sí» y «Cambiar». «Sí» lo deja como está. «Cambiar» abre «Día de pago». **Sale hasta que la contestés**, cada vez que abrís la app. Mientras está, «¿Ya pagaste?» espera: si de verdad te pagan el 30 y no la contestás, ese día ves «¿Te pagan el 30?» en vez de «¿Ya pagaste?».
 - *Costo:* una tarjeta más y un texto nuevo («¿Te pagan el 30?» / «Is your payday the 30th?»). Quien sí cobra el 30 la ve hasta que toca «Sí». En otro teléfono sale otra vez, hasta que la contestés ahí. Si preferís que salga una sola vez, contestada o no, es una regla más.
+- *La cajita del 24 al 29:* bien si ya contestaste (con «Cambiar» al 15: «Por semana ₡195,000» el 24). **Mientras no la contestés, queda mal:** «Hasta el 30 · ₡615,000». *Cómo se arreglaría:* con el PRO prendido, la misma pregunta sale también en Tu plata, arriba de la cajita, hasta que la contestés (una regla más).
 - *Foto 6B-1* (`6B-1-*.png`, maqueta): 20 oct, Hoy con la tarjeta «¿Te pagan el 30?» debajo de la tarjeta grande.
 
 **C · Preguntarlo solo al prender el PRO.**
 - *Costo:* arregla la plata del PRO. Quien no prende el PRO sigue con «hasta el 30» y «¿Ya pagaste?» el día que no es.
+- *La cajita del 24 al 29:* bien, porque la pregunta sale al prender el PRO, antes de la primera cajita. **Queda mal solo para quien ya lo tenía prendido** antes de esta pieza: sigue «Hasta el 30 · ₡615,000». *Cómo se arreglaría:* preguntarle a esa persona una vez, en Tu plata.
 
 **Recomiendo B.** *Por qué:* es plata, no solo una fecha. Con el 30 equivocado, el PRO te dice que tenés más del doble por semana. Para `beta-prueba` un aviso alcanzaría, porque conocés a todos los que prueban; el aviso falla con los usuarios de `main`, si los hay, y con quien pase un respaldo. Igual recomiendo B: cuesta poco y no depende de acordarse. B lo arregla con un toque, y arregla también «¿Ya pagaste?» y «Hasta tu día de pago». C deja «¿Ya pagaste?» el día que no es.
 
 **Para App** (no va en la página):
 - **Quién tiene el 30 (versión 6.1, C3 de la revisión):** `git ls-remote` (21 oct) trae solo `beta-prueba` (v7.66, `d678a4e`) y `main`; `beta` no existe. `main` publica la v7.16 (`homecoming-v7.16` en su `sw.js`) y su `onbFinish` también guarda `payday:30` (`origin/main:app/index.html`, leído sin la línea del arte). Que `main` tenga o no usuarios: **no se sabe** (no hay forma de verlo desde el repo). El código de la B solo actúa en instalaciones de antes de la v7.67: después, `onbFinish` siempre pone la marca. Un respaldo trae el 30 y no trae la marca (está fuera de `S`).
 - Es Y25 y es la 70-Q23 del PRO (spec del PRO 6q.10, l. 3090): **una sola pregunta para las dos**. La letra que elija Wilmer cierra también la 70-Q23.
+- **La cajita del 24 al 29 (versión 6.1; pedido de la directora, 04:01Z, y C3 de la revisión del PRO, `/mnt/project-files/revision/v770-revision-pro-construido-2026-10-21.md`):** E20 el 24 y el 29 (**corrido**): con el 30, `k` = `until` y la cajita ₡615,000; con el 15, «Por semana» ₡195,000 y ₡253,000. La revisión lo midió cada día de octubre (`e20_rev.py`): de menos del 1 al 14 y el 30 y 31; de más del 15 al 29. Fotos Y25b: el PRO tal cual, 24 oct (`fotos.py`, versión 6.1). Lo de «la pieza va junto con el PRO» es **inferido** del orden (A080: la v7.67 después de la v7.70) y de que el PRO no pasa a `beta` sin esta respuesta. Las salidas propuestas (la pregunta también en Tu plata con la B; preguntar a quien ya tiene el PRO con la C) son mías, **inferido**, no construidas.
 - Los números son de E20 (**corrido** en el PRO con reloj fijo: `proBox` el 10, 20 y 23 de octubre con el día 30 y con el 15; `free` ₡650,000 y `G` ₡35,000 anotado el 18, como en la 70-Q23). Las fotos Y25 son el PRO tal cual. Un gasto entre el 1 y el 15 cuenta en `G` con el 30 y no con el 15 (70-Q23; no está en el ejemplo).
 - Sin el PRO prendido, «Por día» divide entre los días del período entero (6o.1 a): el efecto es sobre todo las fechas (**inferido**, de la revisión; no corrido).
 - B (propuesta mía, **inferido**, no construido; la foto 6B-1 es maqueta): sale si `S.onboarded`, no hay datos de ejemplo, `S.payday === 30` y no está la marca `KEY+'.diaOk'` (fuera de `S`, como la de Y5). La marca la ponen `onbFinish` (con la 2 en A el día siempre se escribe), «Sí», y `setSave` e `ingSave` al guardar el día. «Borrar todo» la borra. **Restaurar un archivo también la borra** (`restoreFromFile`, :2364; versión 6.1, propuesta mía, **inferido**): si no, quien hace la bienvenida en un teléfono nuevo y después restaura el respaldo de `beta-prueba` se queda con el 30 sin pregunta. **Sin contestar, sale en cada carga** (versión 6.1, C4): la marca solo la ponen «Sí» y guardar el día, no mostrarla. No sale en la bienvenida, Armá tu plan, el recorrido ni con datos de ejemplo (como Y15). Va donde las de instalar y de copia (`.nudge`, Y14); mientras está, «¿Ya pagaste?» espera. «Cambiar» es `r_change` (existe); «Sí» es la clave de la tarjeta de la v7.67 (nueva en esta versión). Texto nuevo: la pregunta (ES y EN, paridad).

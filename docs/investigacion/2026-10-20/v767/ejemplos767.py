@@ -532,7 +532,7 @@ async def main():
         Y25J="""(P)=>{if(typeof proBox!=='function')return 'sin PRO';S.salary=1000000;S.essentials=300000;S.fund={balance:0,monthly:0};S.yearly=[];
           S.pro={on:true,g:[{id:'g1',d:'2026-10-18',a:35000,k:'gus',g:'q',m:'',src:'mano'}],q:{on:false,a:0}};S.payday=P;save(true);render(true);const b=proBox();return b&&{free:freeCash(),G:b.G,d:b.d,k:b.k,por_dia:b.per,cajita:b.n};}"""
         R['E20']={}
-        for hoy in ('2026-10-10','2026-10-20','2026-10-23'):
+        for hoy in ('2026-10-10','2026-10-20','2026-10-23','2026-10-24','2026-10-29'):   # versión 6.1: el 24 y el 29 (la cajita «Hasta el 30», C3 de la revisión del PRO)
             for P in (30,15):
                 R['E20'][f'hoy_{hoy}_dia_{P}']=(await caso(b,'Y25 con el PRO',tarjeta[:1],55500,'snowball',30,[('js',hoy+'T10:00:00',"()=>{S.debts[0].min=50000;S.budget=50000;save(true);return 1;}",'-'),
                     ('js',hoy+'T10:00:00',f"()=>({Y25J})({P})",'r')]))['r']
