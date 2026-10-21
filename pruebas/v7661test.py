@@ -19,6 +19,9 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
   I  6p.5 (Wilmer 21 oct: «el icono hay que quitar»): en las cuatro pestañas, ES y EN, de noche y de día, a 440 y 390, «¿Cómo funciona esta
      pantalla?» no tiene ::before (content none) y el texto empieza en el margen, como las otras filas fuera de tarjeta (±1 px); el texto es
      t('ct_help')                                                              falla con ab39654: el «?» y el texto en x=58
+  T  6p.6 (Wilmer 21 oct: «Tu ahorro de emergencia, está abajo - si»; «Sin coma da igual»): ct_mn1_b y ct_mn1n_b terminan en
+     FRASE_AHORRO (ES y EN); en el recorrido de Tu plata, con lo básico y sin lo básico, a 440x956 y 320x568, el consejo se ve entero: la
+     tarjeta dentro de la pantalla, el texto sin cortarse y nada encima       falla con ab39654: «sigue aquí, más abajo»
   J  6p.3: en todas las hojas, a 440, 390 y 320, «Cambiar» termina a la derecha con los montos de su caja (±2 px); se mide lo que se ve:
      la palabra si la píldora es del color de la caja, la píldora si no   falla con ab39654: -93 px en la hoja de cada deuda
   K  6p.3: en todas las hojas, el dibujo de arriba (.card-art) no tapa ninguna caja con borde                       falla con ab39654: 22 px sobre «Sus datos»
@@ -94,6 +97,15 @@ async def tema_(pg, t):
 
 SOLO = set(os.environ.get('SOLO', '').replace(' ', '').split(',')) - {''}
 def quiere(g): return not SOLO or g in SOLO
+FRASE_AHORRO = {'es': 'Tu ahorro de emergencia está abajo.', 'en': 'Your emergency savings are below.'}   # 6p.6: la frase, en un solo lugar
+AHORRO = {'es': {'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. ' + FRASE_AHORRO['es'],
+                 'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día. ' + FRASE_AHORRO['es']},
+          'en': {'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. ' + FRASE_AHORRO['en'],
+                 'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day. ' + FRASE_AHORRO['en']}}
+CONSEJO = r"""()=>{if(tourI<0)return null;const c=document.getElementById('tour'),b=document.getElementById('tourB'),r=c.getBoundingClientRect(),rb=b.getBoundingClientRect();
+ const enc=document.elementFromPoint((rb.left+rb.right)/2,(rb.top+rb.bottom)/2);
+ return {texto:b.textContent,tarjeta:[r.left,r.top,r.right,r.bottom].map(Math.round),adentro:r.top>=0&&r.left>=0&&r.right<=innerWidth+0.5&&r.bottom<=innerHeight+0.5,
+   cortado:b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1,encima:enc&&!c.contains(enc)?(enc.id||enc.className||enc.tagName).toString().slice(0,30):null};}"""
 CT_HELP = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
 COMO = r"""()=>{const h=document.querySelector('#view .how');if(!h)return null;const dl=h.querySelector('.dl'),b=getComputedStyle(h,'::before'),v=document.getElementById('view');
  return {before:b.content,textoIzq:Math.round(dl.getBoundingClientRect().left),margen:Math.round(v.getBoundingClientRect().left+parseFloat(getComputedStyle(v).paddingLeft)),texto:dl.textContent};}"""
@@ -120,6 +132,22 @@ async def main():
                         ok = c is not None and c['before'] in ('none', 'normal', '') and abs(c['textoIzq'] - c['margen']) <= 1 and c['texto'] == CT_HELP[lg]
                         chk(f'I-{tema}-{w}-{lg}-{tb}', ok and not e6, {'v': c, 'errores': e6})
                 await ctx.close()
+          if quiere('T'):
+            for lg in ('es', 'en'):
+                if tema == 'light':
+                    ctx, pg, e7 = await abrir(b, tema, 0)
+                    txt = await pg.evaluate(f"({{a:I18N.{lg}.ct_mn1_b,b:I18N.{lg}.ct_mn1n_b}})")
+                    chk(f'T-{lg}-textos', txt['a'] == AHORRO[lg]['ct_mn1_b'] and txt['b'] == AHORRO[lg]['ct_mn1n_b'], {'v': txt})
+                    await ctx.close()
+                for w, h in ((440, 956), (320, 568)):
+                    for ess in (True, False):
+                        ctx, pg, e7 = await abrir(b, tema, 0, w, h)
+                        await pg.evaluate(f"S=sample();{LISTO}S.lang='{lg}';" + ("" if ess else "S.essentials=0;") + "save(true);render()"); await tema_(pg, tema)
+                        await pg.evaluate("tab='savings';render();startTour('savings')"); await pg.wait_for_timeout(1800)
+                        c = await pg.evaluate(CONSEJO); k = 'ct_mn1_b' if ess else 'ct_mn1n_b'
+                        ok = c is not None and c['texto'] == AHORRO[lg][k] and c['adentro'] and not c['cortado'] and not c['encima'] and not e7
+                        chk(f'T-{tema}-{lg}-{w}-{k}', ok, {'v': c, 'errores': e7})
+                        await ctx.close()
           if any(quiere(g) for g in 'ABCDEFGHJKS'):
             ctx, pg, errs = await abrir(b, tema, INSET)
             R[f'{tema}-inset-medido'] = await pg.evaluate(INS)
