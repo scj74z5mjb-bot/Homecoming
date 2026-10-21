@@ -111,11 +111,27 @@ async def main():
           pasos=[]
           n=await pg.evaluate("tourL.length")
           for k in range(n):
+            # v7.70 · se mide cuando el paso quedó quieto: la página terminó de ir hasta lo iluminado (tourScroll, unos 650 ms al abrir) y la tarjeta
+            # terminó de aparecer (tourIn: 200 ms, de 6 px más abajo a su lugar). Antes se medía a los 700 ms de «Entrar» y, con la máquina cargada,
+            # el paso 1 a 320 y 360 caía a media aparición: la tarjeta, corrida 3 o 4 px, tapaba la fila de puntos que queda a 10 px bajo el marco
+            # y daba «libres» 11 (fallaba 1 de cada 3 o 4 corridas, de 3 en 3). Quieto: ninguna animación corriendo en la página, la tarjeta sin
+            # transform y con opacidad 1, sin viaje ni desplazamiento del recorrido, y el marco, la tarjeta y la página iguales 3 cuadros seguidos. No cuentan
+            # las animaciones que no terminan nunca (la manito «tocá aquí» del paso 2, tourTap, se repite sin fin y es parte del paso quieto).
+            # Si no queda quieto en 3 s, eso falla (termina) y se mide igual. Mismas medidas y mismo umbral que antes.
+            try:
+              await pg.wait_for_function("""(()=>{const c=document.getElementById('tour'),h=document.getElementById('tourHole');if(tourI<0||!c||c.hidden)return false;
+                const corre=document.getAnimations().filter(a=>(a.playState==='running'||a.pending)&&!(a.effect&&a.effect.getComputedTiming().iterations===Infinity)).length,cs=getComputedStyle(c),hr=h.getBoundingClientRect(),cr=c.getBoundingClientRect(),
+                  key=[tourI,scrollY,hr.top,hr.bottom,hr.left,hr.right,cr.top,cr.bottom,cr.left,cr.right].join(',');
+                if(corre||tourScB||tourVjOn||cs.transform!=='none'||cs.opacity!=='1'){window.__quieto=null;return false;}
+                if(!window.__quieto||window.__quieto.key!==key){window.__quieto={key,n:1};return false;}
+                return ++window.__quieto.n>=3;})()""",polling='raf',timeout=3000); fin=True
+            except Exception: fin=False
+            await pg.evaluate("window.__quieto=null")
             m=await pg.evaluate("""(()=>{const c=document.getElementById('tour').getBoundingClientRect(),h=document.getElementById('tourHole'),hr=h.getBoundingClientRect(),s=document.getElementById('tourSkip').getBoundingClientRect(),nx=document.getElementById('tourNext').getBoundingClientRect(),tb=document.querySelector('.tabs').getBoundingClientRect();
               let libres=0;for(let y=2;y<innerHeight;y+=23)for(let x=3;x<innerWidth;x+=29){if(x>=c.left&&x<=c.right&&y>=c.top&&y<=c.bottom)continue;if(!h.hidden&&x>=hr.left&&x<=hr.right&&y>=hr.top&&y<=hr.bottom)continue;const e=document.elementFromPoint(x,y);if(!e||!/^tourB/.test(e.id))libres++;}
               const gap=c.top>=hr.bottom?c.top-hr.bottom:hr.top-c.bottom;
               return {i:tourI,alto:(t=>{const e=tourEl(),er=e&&e.getBoundingClientRect();return t.dataset.side==='tall'&&t.classList.contains('fx')&&hr.top>=0&&hr.bottom<=c.top+.5&&hr.height>=120&&c.bottom<=tb.top+1&&c.height<=230&&!!er&&er.height+18+10+c.height>tb.top-10-8+.5;})(document.getElementById('tour')),abierta:!h.hidden&&hr.height>=20,pegada:gap>=0&&gap<=24,no_tapa:c.bottom<=hr.top+.5||c.top>=hr.bottom-.5,sobre_pestanas:c.bottom<=tb.top+1,en_pantalla:c.top>=0,lado_a_lado:Math.abs(s.top-nx.top)<2,libres}})()""")
-            pasos.append(m)
+            m['termina']=fin; pasos.append(m)
             if k==1:
               # tocar una pestaña que no está iluminada: no pasa nada (la tarjeta se mueve)
               await pg.mouse.click(W*0.62,H-28); await pg.wait_for_timeout(350)
@@ -125,7 +141,7 @@ async def main():
           # spec 6l G · lo iluminado muy alto («alto»): la tarjeta va fija abajo y el marco cierra justo encima de ella (ronda 2 del adversario: antes seguía por debajo
           # y la tarjeta tapaba una parte; ahora la tarjeta no tapa nunca). Solo si es muy alto de verdad: lo iluminado entero, el espacio y la tarjeta (la compacta, si es
           # la que está) no caben entre el tope y las pestañas; con la tarjeta compacta (230 px como mucho) y al menos 120 px de marco a la vista
-          ok=n==4 and all(x['abierta'] and x['no_tapa'] and (x['pegada'] or x['alto']) and x['sobre_pestanas'] and x['en_pantalla'] and x['lado_a_lado'] and x['libres']==0 for x in pasos)
+          ok=n==4 and all(x['abierta'] and x['no_tapa'] and (x['pegada'] or x['alto']) and x['sobre_pestanas'] and x['en_pantalla'] and x['lado_a_lado'] and x['libres']==0 and x['termina'] for x in pasos)
           R[f'recorrido_{W}_{tema}']=ok
           if not ok: R[f'recorrido_{W}_{tema}_detalle']=pasos
           # último paso: la pestaña Deudas iluminada termina el recorrido y abre Deudas
