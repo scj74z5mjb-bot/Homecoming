@@ -272,7 +272,7 @@ Con la 3aB de la v7.66, eso no sirve: la pregunta dice «lo de noviembre» y la 
 - **Lo que guarda:** `onbFinish` (:1852) escribe `payday: onbData.payday` en vez de `30`. Recargar en la bienvenida retoma el día: `onbDraft` (:1859) ya guarda `onbData` entero; el que lo lee al arrancar (:3709) acepta solo `debt`, `pay` y `sal` y tiene que aceptar `payday` si es un entero de 1 a 31, o descartarlo (Y21). El paso al que vuelve (:3709, `onbStep = … onbData.sal > 0 ? 5 : 4`) no puede pasar del ingreso si el día no sirve.
 - **Diseño (CLAUDE.md, «Diseño»):** fila de dos campos alineada abajo, nada fuera de pantalla a 390, 360 y 320 px, de día y de noche, en español y en inglés, y con la letra angosta. El error va en el `onbErr` que ya existe (:1835): un solo renglón de error a la vez.
 - **«Atrás»:** vuelve con el día escrito, como con los montos.
-- **Lo que cambia, y para quién:** para quien entra por la bienvenida desde la v7.67, «Hasta tu día de pago» de Hoy (:1908) y de Tu plata dicen el día real desde el primer día. **No es para todos.** Quien ya usa la app, Wilmer incluido, sigue con el día que tiene: el 30 que puso `onbFinish`, si nunca lo cambió en Ajustes. La app no sabe si ese 30 lo eligió la persona o lo puso la bienvenida. Propuesta (Y25): no tocar lo guardado ni volver a preguntar; al salir la v7.67, avisarle a Wilmer y a cada persona de la beta que revise «Día de pago» en Ajustes. Costo: hasta que lo cambie, quien cobra el 15 ve «hasta el 30» (spec l. 1889) y «¿Ya pagaste?» le sale el 30.
+- **Lo que cambia, y para quién:** para quien entra por la bienvenida desde la v7.67, «Hasta tu día de pago» de Hoy (:1908) y de Tu plata dicen el día real desde el primer día. **No es para todos.** Quien ya usa la app, Wilmer incluido, sigue con el día que tiene: el 30 que puso `onbFinish`, si nunca lo cambió en Ajustes. La app no sabe si ese 30 lo eligió la persona o lo puso la bienvenida. Qué se hace con esa gente es **[pregunta a Wilmer, 6]** (Y25; es la misma que la 70-Q23 del PRO). **Con el PRO el costo es plata, no solo una fecha (versión 6, punto 5):** hasta que lo cambie, quien cobra el 15 ve «hasta el 30» (spec del PRO l. 1889), «¿Ya pagaste?» le sale el 30 y, con el PRO prendido, la cajita «Por semana» divide entre los días que faltan para el 30 (`proBox` :2097, `d = daysToPayday()`): el 20 de octubre dice **₡430,000** cuando con el 15 serían **₡165,000** (2.6 veces de más); el 23, ₡614,000 contra ₡187,000 (3.3 veces); del 1 al 15 dice de menos (el 10, «Por semana» ₡227,000 en vez de «Hasta el 15» ₡650,000). **Corrido** en el PRO (E20). Recomiendo preguntarlo una vez en Hoy (6 B).
 
 ### N7 · «Tus pagos de este mes» (6l R6 a) y la fecha
 
@@ -311,19 +311,19 @@ Con la 3aB de la v7.66, eso no sirve: la pregunta dice «lo de noviembre» y la 
 | Y22 | «Tus pagos de este mes» (R6 a) sigue contando por la fecha del pago | 6l R6 a | **[24 h]**. Con M1 calza con la 3aB de la v7.66 (N7). Ver conflicto 5 |
 | Y23 | Ajustes guarda el día como hoy («0» guarda 1 sin aviso; nota 5g) | nuevo | **[24 h]** A: Ajustes sin cambios en esta versión · B: Ajustes da el mismo error que la bienvenida. **Recomiendo A:** no es lo que pidió la 3bA de la v7.66 y Ajustes tiene sus propias pruebas. Costo: la bienvenida y Ajustes leen distinto el mismo campo (conflicto 8). La hoja del ingreso de la v7.66 (C13, cajita «Día de pago» con «Cambiar») es el lugar natural para igualarlos |
 | Y24 | El día de cada fila es el del mes de la fila: una deuda del 31 dice 30 en una fila de noviembre | nuevo | **[24 h]**, como `dueThisMonth` ya hace para el mes de hoy (spec 6l S 2) |
-| Y25 | Quien ya usa la app sigue con su día de pago (el 30 de `onbFinish` si nunca lo cambió). No se toca lo guardado ni se vuelve a preguntar; se avisa que lo revisen en Ajustes | nuevo | **[24 h]** A: así · B: preguntarlo una vez a quien tenga el 30. **Recomiendo A:** B es otra pantalla y otro texto, y molesta a quien sí cobra el 30. Costo: hasta que lo cambie en Ajustes, a quien cobra otro día la tarjeta le sale el 30 (N6). La beta todavía no empieza (`payday:30` está en «Queda para después de la primera tanda», spec l. 2193), así que hoy ese costo no le cae a nadie de la beta. A Wilmer le cae si no cobra el 30: no sé qué día cobra (no está en el repo) |
+| Y25 | Qué pasa con quien ya usa la app y tiene el 30 que guardó `onbFinish` (la app no sabe si lo eligió) | nuevo | **[pregunta a Wilmer, 6]** (versión 6, punto 5; es la misma que la 70-Q23 del PRO, spec del PRO 6q.10, l. 3090: una sola pregunta para las dos). A: no tocar y avisar · B: preguntarlo una vez en Hoy («¿Te pagan el 30?») · C: preguntarlo al prender el PRO. **Recomiendo B.** Costo de A: con el PRO prendido, «Por semana» da hasta 3.3 veces de más (₡430,000 contra ₡165,000 el 20 oct; E20, **corrido**) y de menos del 1 al 15; «¿Ya pagaste?» sale el 30. La beta todavía no empieza (spec del PRO l. 2195). No sé qué día cobra Wilmer (no está en el repo) |
 | Y26 | Los logros de un pago anotado desde la pregunta van por la fecha del pago, que es la de hoy (Y11), como la app ya cuenta los logros: anotado el 30 de octubre no gana «Madrugador» («Pagaste antes del día 5», `s_early` :3141); anotado el 1 de noviembre, sí | nuevo | **[24 h]** A: por la fecha del pago · B: un pago adelantado gana «Madrugador». **Recomiendo A:** es nuevo; lo dejo por la fecha para no tocar los logros. B se ve en Progreso: si Wilmer lo quiere, es decisión suya y es un cambio aparte. K4 deja fuera los tres logros sorpresa que leen la fecha |
 | Y27 | Lo que venció en un mes que ya terminó y no se anotó no sale en la tarjeta ni en Hoy: la app no lleva atrasos (conflicto 9). Con la 3 en B, las filas de un mes anterior al de hoy no salen aunque su día caiga en la ventana | nuevo (versión 4) | **[24 h]** A: así · B: la tarjeta trae también lo del mes pasado que no se anotó. **Recomiendo A:** es lo que ya hace la app desde el día 1 de cada mes; B es llevar atrasos, que es otra versión. Costo: con el día 30, quien abre la app por primera vez en el período el 3 de noviembre nunca ve la pregunta por lo que vencía el 30 o el 31 de octubre (N1) |
 
-**Cuenta:** 27 convenciones. 4 aprobadas (Y1, Y2, Y4, Y17; en Y2, la frase de «la plata del 30» es «la vio, no la dijo»); 1 «la vio, no la dijo» (Y18); 6 en la tanda (Y10, Y13 = pregunta 1; Y19 = pregunta 2; Y3 = pregunta 3; Y7 = pregunta 4; Y9 = pregunta 5, solo con 1 A o 1 B); 16 por la regla de 24 h (Y5, Y6, Y8, Y11, Y12, Y14, Y15, Y16, Y20, Y21, Y22, Y23, Y24, Y25, Y26, Y27).
+**Cuenta:** 27 convenciones. 4 aprobadas (Y1, Y2, Y4, Y17; en Y2, la frase de «la plata del 30» es «la vio, no la dijo»); 1 «la vio, no la dijo» (Y18); 7 en la tanda (Y10, Y13 = pregunta 1; Y19 = pregunta 2; Y3 = pregunta 3; Y7 = pregunta 4; Y9 = pregunta 5, solo con 1 A o 1 B; Y25 = pregunta 6, desde la versión 6); 15 por la regla de 24 h (Y5, Y6, Y8, Y11, Y12, Y14, Y15, Y16, Y20, Y21, Y22, Y23, Y24, Y26, Y27).
 
 ---
 
-## 3. La tanda de preguntas (una, con cinco partes; la 5 solo si en la 1 elegís A o B)
+## 3. La tanda de preguntas (una, con seis partes; la 5 solo si en la 1 elegís A o B)
 
-**Tu 3aB de la v7.66 queda; estas son otras preguntas.** Se llaman 1, 2, 3, 4 y 5 para no confundirlas con las de la v7.66.
+**Tu 3aB de la v7.66 queda; estas son otras preguntas.** Se llaman 1 a 6 para no confundirlas con las de la v7.66.
 
-**Todo lo recomendado: 1B 2A 3B 4D 5A**
+**Todo lo recomendado: 1B 2A 3B 4D 5A 6B**
 
 Las fotos no existen todavía. Salen de una maqueta sobre la v7.64 con reloj fijo, a 440 y a 320 px, de día, en español; la de inglés donde se dice. Cada una con la banda azul de siempre («Armada a mano sobre la v7.64»).
 
@@ -386,10 +386,10 @@ En la pantalla del ingreso, al lado del monto, está «Día de pago». ¿Qué pa
 
 **Recomiendo A.** *Por qué:* lo que elegiste en la v7.66 (3bA) es para tener el día real; un campo que se puede saltar deja a muchos con el 30. El error se parece al del monto.
 
-**Nota (no es parte de la pregunta):** esto cambia solo para quien entra por la bienvenida desde la v7.67. Quien ya usa la app, vos incluido, sigue con el día que tiene: el 30 que puso la bienvenida, si nunca lo cambiaste en Ajustes. Si no cobrás el 30, revisalo ahí. Propongo no tocarlo y avisar a la beta que lo revise en Ajustes (en la tarjeta de 24 h).
+**Nota (no es parte de la pregunta):** esto cambia solo para quien entra por la bienvenida desde la v7.67. Quien ya usa la app, vos incluido, sigue con el día que tiene: el 30 que puso la bienvenida, si nunca lo cambiaste en Ajustes. Si no cobrás el 30, revisalo ahí. Qué hacer con eso es la pregunta 6.
 
 **Para App** (no va en la página):
-- Convención Y19; la nota es Y25. Cuenta en N6 y comprobaciones en K7.
+- Convención Y19; la nota lleva a la pregunta 6 (Y25). Cuenta en N6 y comprobaciones en K7.
 - Lo que hace Ajustes hoy, y lo de «15,5» y «1e1», es de E6 (**corrido**; `num()` :2652, Ajustes :3404, Armá tu plan :2849 y :2852).
 - El texto de Armá tu plan es `wz_err_due` (:878). Las 21 pruebas están en K9.
 - Con A o C, la regla mira el texto escrito (`/^[0-9]{1,2}$/` sin los espacios de los lados, de 1 a 31), no `num()`.
@@ -498,6 +498,37 @@ Ejemplo: Tarjeta BAC de ₡900,000, pago de ₡55,500 que vence el 15, te pagan 
 
 ---
 
+### Pregunta 6 · ¿Y quien ya tiene el 30?
+
+Quien ya usa la app tiene el día de pago que guardó la bienvenida vieja: el 30, si nunca lo cambió. La app no sabe si ese 30 lo eligió la persona. Con el PRO prendido, ese día cambia la plata que ves, no solo una fecha.
+
+Ejemplo: te pagan el 15 y la app tiene el 30. Hoy es 20 de octubre. Te quedan ₡650,000 y gastaste ₡35,000.
+- Con el 30, «Por semana» dice **₡430,000** y faltan 10 días.
+- Con el 15, que es lo cierto, diría **₡165,000**. La app te dice 2.6 veces más plata de la que tenés por semana.
+- El 23 es peor: ₡614,000 contra ₡187,000 (3.3 veces).
+- Del 1 al 15 se equivoca para el otro lado: el 10 de octubre dice «Por semana ₡227,000», y lo cierto es «Hasta el 15: ₡650,000».
+
+**A · No preguntar; avisar.** El día guardado se queda. Al salir la v7.67 se le avisa a la beta, fuera de la app, que revise «Día de pago» en Ajustes.
+- *Costo:* hasta que lo cambie, quien cobra otro día ve «Por semana» con plata de más o de menos, «hasta el 30» en Hoy, y «¿Ya pagaste?» le sale el 30. Un aviso fuera de la app se olvida.
+- *Foto Y25-dia30:* 20 oct, Tu plata con el PRO prendido y el 30 guardado: «Por semana ₡430,000», «10 días, hasta el 30». Es la pantalla del PRO tal cual.
+- *Foto Y25-dia15:* lo mismo con el 15: «Por semana ₡165,000», «26 días».
+
+**B · Preguntarlo una vez, en Hoy.** A quien tiene el 30 y nunca lo escribió, Hoy le pregunta «¿Te pagan el 30?», con «Sí» y «Cambiar». «Sí» lo deja como está. «Cambiar» abre «Día de pago». Sale una sola vez, antes que «¿Ya pagaste?».
+- *Costo:* una tarjeta más y un texto nuevo («¿Te pagan el 30?» / «Is your payday the 30th?»). Quien sí cobra el 30 la ve una vez y toca «Sí». En otro teléfono sale otra vez, una vez.
+- *Foto 6B-1:* 20 oct, Hoy con la tarjeta «¿Te pagan el 30?» debajo de la tarjeta grande.
+
+**C · Preguntarlo solo al prender el PRO.**
+- *Costo:* arregla la plata del PRO. Quien no prende el PRO sigue con «hasta el 30» y «¿Ya pagaste?» el día que no es.
+
+**Recomiendo B.** *Por qué:* es plata, no solo una fecha. Con el 30 equivocado, el PRO te dice que tenés más del doble por semana. Un aviso no le llega a todos. B lo arregla con un toque, y arregla también «¿Ya pagaste?» y «Hasta tu día de pago». C deja «¿Ya pagaste?» el día que no es.
+
+**Para App** (no va en la página):
+- Es Y25 y es la 70-Q23 del PRO (spec del PRO 6q.10, l. 3090): **una sola pregunta para las dos**. La letra que elija Wilmer cierra también la 70-Q23.
+- Los números son de E20 (**corrido** en el PRO con reloj fijo: `proBox` el 10, 20 y 23 de octubre con el día 30 y con el 15; `free` ₡650,000 y `G` ₡35,000 anotado el 18, como en la 70-Q23). Las fotos Y25 son el PRO tal cual. Un gasto entre el 1 y el 15 cuenta en `G` con el 30 y no con el 15 (70-Q23; no está en el ejemplo).
+- Sin el PRO prendido, «Por día» divide entre los días del período entero (6o.1 a): el efecto es sobre todo las fechas (**inferido**, de la revisión; no corrido).
+- B (propuesta mía, **inferido**, no construido; la foto 6B-1 es maqueta): sale si `S.onboarded`, no hay datos de ejemplo, `S.payday === 30` y no está la marca `KEY+'.diaOk'` (fuera de `S`, como la de Y5). La marca la ponen `onbFinish` (con la 2 en A el día siempre se escribe), «Sí», y `setSave` e `ingSave` al guardar el día. «Borrar todo» la borra. No sale en la bienvenida, Armá tu plan, el recorrido ni con datos de ejemplo (como Y15). Va donde las de instalar y de copia (`.nudge`, Y14); mientras está, «¿Ya pagaste?» espera. «Cambiar» es `r_change` (existe); «Sí» es la clave de la tarjeta de la v7.67 (nueva en esta versión). Texto nuevo: la pregunta (ES y EN, paridad).
+- Comprobaciones de B en K7.
+
 ## 4. La tarjeta de 24 h
 
 > **v7.67 · «¿Ya pagaste?» · Se hace con la recomendada si no decís nada**
@@ -510,12 +541,11 @@ Ejemplo: Tarjeta BAC de ₡900,000, pago de ₡55,500 que vence el 15, te pagan 
 > 7. Con el monto y el día mal, sale primero el error del monto. (Y20)
 > 8. Ajustes sigue guardando el día como ahora (vacío o «0» guarda 1). (Y23)
 > 9. Una deuda que vence el 31, en una fila de noviembre dice 30. (Y24)
-> 10. Si ya usás la app, tu día de pago no cambia: si nunca lo cambiaste, es el 30. Revisalo en Ajustes; a la beta se le avisa. Si cobrás el 30, a vos no te cambia nada. (Y25)
-> 11. Un pago anotado desde la pregunta el 30 no gana «Madrugador»: los logros van por la fecha del pago, como ya funcionan. (Y26)
-> 12. Lo que venció el mes pasado y no anotaste no sale en la tarjeta: la app no lleva atrasos, como ya pasa el día 1. (Y27)
+> 10. Un pago anotado desde la pregunta el 30 no gana «Madrugador»: los logros van por la fecha del pago, como ya funcionan. (Y26)
+> 11. Lo que venció el mes pasado y no anotaste no sale en la tarjeta: la app no lleva atrasos, como ya pasa el día 1. (Y27)
 >
 > Sin pregunta, porque no se ven: Y6 y Y22 (ya avisadas el 19 oct) y Y21.
-> No van por 24 h: qué hace la tarjeta si algo quedó atrás (pregunta 4; Y7) y a qué mes cuenta un pago anotado antes del 1 (pregunta 5; Y9).
+> No van por 24 h: qué hace la tarjeta si algo quedó atrás (pregunta 4; Y7), a qué mes cuenta un pago anotado antes del 1 (pregunta 5; Y9) y qué pasa con quien ya tiene el 30 (pregunta 6; Y25).
 
 ---
 
@@ -587,6 +617,7 @@ Todas con reloj fijo y zona `America/Costa_Rica`, a las 00:05, 10:00 y 23:55. La
 - «Atrás» y «Siguiente»: el día sigue.
 - La fila de dos campos a 320, 360 y 390, de día y de noche, en español y en inglés, con las dos letras: los dos campos con el mismo borde de abajo (diferencia ≤ 1 px), nada fuera de pantalla, el error en un renglón a 320 (`margenestest.py`, `botonestest.py` y `v710.py` ganan la pantalla).
 - Paridad: el error en los dos idiomas (`invariantes.py`).
+- **Con la 6 B (versión 6, punto 5):** con el 30 guardado, sin la marca y el PRO prendido, la tarjeta «¿Te pagan el 30?» sale una vez; «Cambiar» al 15 deja «Por semana» en ₡165,000 el 20 de octubre (E20); «Sí» la quita y no vuelve al recargar; con la marca, con el día en 15 o con datos de ejemplo no sale; «Borrar todo» quita la marca. Mutaciones: «Sí» sin guardar la marca (sale en cada carga); `setSave` sin la marca (después de «Cambiar» vuelve a preguntar si el día nuevo es 30); «¿Ya pagaste?» antes que esta (el 30 equivocado sale primero).
 - **Mutaciones:** `onbFinish` con `payday: 30` (falla); el borrador que no guarda el día (falla al recargar); aceptar 32 (falla con A o C); leer el día con `num()` sin mirar que sea un entero (falla con A o C: «1e1» guarda 11 y «15,5» guarda 16 sin error); guardar 15.5 sin redondear (falla: Hoy y el calendario dirían cosas distintas, como R8-05; **solo puede fallar con 2B o con un borrador `.onb` que traiga 15.5**: con 2A y 2C «15,5» da error y no se guarda nada); revisar que `num()` dé un entero del 1 al 31 en vez de mirar el texto escrito (falla con A o C: «-5» pasa como 5 y «1e1» como 11, sin error); el error del día antes que el del monto (falla Y20).
 
 ### K8 · R6 a con el pago adelantado (N7)
