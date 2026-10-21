@@ -22,7 +22,7 @@
   --apricot:#F1B38C;--on-apricot:#252B3A;--paper:#F6F1E7;--red:#E32C1E;
   --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
   --ill-ink:#F6F1E7;--ill-a:#F1B38C;--ill-b:#B5C6FF;--ill-paper:#31405E;--ill-soft:#343F60;--ill-shadow:rgba(241,179,140,.22);
-  color-scheme:dark; box-sizing:border-box; padding-top:env(safe-area-inset-top,0px);
+  color-scheme:dark; box-sizing:border-box;
 }
 :root[data-theme="light"], :root.light{
   --ink:#F6F1E7;--ink-2:#ECE7DD;--card:#FBF8F1;--line:#9D9FAD;--hair:#D3CEC4;
@@ -33,7 +33,7 @@
 *{box-sizing:inherit;margin:0;padding:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 html,body{height:100%;font-size:16px}
-body{background:var(--ink);color:var(--text);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:var(--ink);color:var(--text);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px)} /* v7.66.1 · spec 6p · el espacio de la barra de estado va en el body (antes en :root): el candado de 6l T4c fija el body y con el padding en :root la página saltaba 62 px bajo la barra */
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
 .brand-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 12px;border-bottom:1px solid var(--hair)}
