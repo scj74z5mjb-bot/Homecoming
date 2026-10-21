@@ -100,6 +100,7 @@ HOJA_P={   # punto 4: las cuatro llamadas de shPay que eligen el mes. HM = el me
  'sync_int':("const r=payInt(d,numK('pTotal'),$('pIns')?numK('pIns'):0,okDate($('pDate').value).slice(0,7))","const r=payInt(d,numK('pTotal'),$('pIns')?numK('pIns'):0,HM||okDate($('pDate').value).slice(0,7))"),
 }
 COPIAS_HOJA={'m1_hoja_abre':['PI0','pIns'],'m1_hoja_todo':['PI0','pIns','upd','sync_ins','sync_int']}   # E19: con el mes solo al abrir, y en las cuatro llamadas
+COPIAS_HOJA['m1_hoja_abre_upd']=['PI0','pIns','upd']   # versión 6.1 (C2): el mes de la fila al abrir y en upd, sync todavía por la fecha (E19_20000)
 # Versión 6.1 (C1 de la revisión del 21 oct): en las copias de la hoja, payConfirm guarda el pago de una fila de otro mes (HM después del mes de hoy) con fecha
 # del 1 de ese mes, como el adelanto de E8 (M1 emulado). Así se puede leer «Terminás» después de anotar desde la hoja de noviembre (E19_anotado).
 PC=("date:okDate($('pDate').value),total:tot","date:HM&&HM>localISO().slice(0,7)?HM+'-01':okDate($('pDate').value),total:tot")
@@ -509,6 +510,20 @@ async def main():
         HJA="""()=>{const d=S.debts[0];HM='2026-11';shPay(d.id,55500);const e=$('pTotal');e.value='55500';e.dispatchEvent(new Event('input',{bubbles:true}));
           const r={intereses_al_anotar:num('pInt')};payConfirm(d.id);HM=null;const p=S.payments[S.payments.length-1];r.guardado=[p.date,p.total,p.interest];r.saldo=d.balance;return r;}"""
         LEE="()=>({terminas:("+END+")(),saldo:S.debts[0].balance})"
+        # E19_20000 · C2 (versión 6.1): ₡20,000 en la hoja de noviembre, menos que el interés de noviembre (₡26,145). Qué dicen «Bajó la deuda» (sale del campo:
+        # tot − intereses − póliza, :2677/:2680) y la línea de abajo (#pOver, la elige upd con payInt, :2681), al abrir y después de escribir el monto. Sin anotar.
+        H20="""()=>{const d=S.debts[0];HM='2026-11';shPay(d.id,20000);const n=x=>($(x)&&$(x).querySelector('.num')||{}).textContent;
+          const r={al_abrir:{intereses:num('pInt'),bajo_la_deuda:n('ypB'),linea:($('pOver')||{}).textContent}};const e=$('pTotal');e.value='20000';e.dispatchEvent(new Event('input',{bubbles:true}));
+          r.despues_de_escribir={intereses:num('pInt'),bajo_la_deuda:n('ypB'),linea:($('pOver')||{}).textContent};closeSheet(true);HM=null;return r;}"""
+        # E19_fecha · C2 (versión 6.1; U2 reglas 4 y 5): en la hoja de noviembre, escribir ₡55,500 y cambiar la fecha al 15 de octubre. Con sync por la fecha,
+        # el interés pasa al mes de octubre (ya pagado: ₡0); con sync por el mes de la fila, se queda en el de noviembre. Sin anotar.
+        HF="""()=>{const d=S.debts[0];HM='2026-11';shPay(d.id,55500);const e=$('pTotal');e.value='55500';e.dispatchEvent(new Event('input',{bubbles:true}));const r={antes:num('pInt')};
+          const f=$('pDate');f.value='2026-10-15';f.dispatchEvent(new Event('change',{bubbles:true}));r.con_fecha_15_oct=num('pInt');r.bajo_la_deuda=(($('ypB')&&$('ypB').querySelector('.num'))||{}).textContent;closeSheet(true);HM=null;return r;}"""
+        if 'm1_hoja_todo' in U:
+            R['E19_20000']={k:(await caso(b,'E1, ₡20,000 en la hoja de noviembre el 30 oct, copia '+k,tarjeta,55500,'snowball',30,[('payfull','2026-10-15T10:00:00','Tarjeta BAC','-'),
+                ('js','2026-10-30T10:00:00',H20,'r')],U[k])) for k in ('m1_hoja_hoy','m1_hoja_abre','m1_hoja_abre_upd','m1_hoja_todo')}
+            R['E19_fecha']={k:(await caso(b,'E1, hoja de noviembre con la fecha cambiada al 15 oct, copia '+k,tarjeta,55500,'snowball',30,[('payfull','2026-10-15T10:00:00','Tarjeta BAC','-'),
+                ('js','2026-10-30T10:00:00',HF,'r')],U[k])) for k in ('m1_hoja_hoy','m1_hoja_abre','m1_hoja_todo')}
         if 'm1_hoja_todo' in U:
             R['E19_anotado']={k:await caso(b,'E1, hoja de noviembre anotada el 30 oct, copia '+k,tarjeta,55500,'snowball',30,[('payfull','2026-10-15T10:00:00','Tarjeta BAC','-'),
                 ('js','2026-10-30T10:00:00',HJA,'anotado_30_oct'),('js','2026-10-30T12:00:00',LEE,'30_oct_despues'),('js','2026-11-01T10:00:00',LEE,'1_nov')],U[k]) for k in ('m1_hoja_hoy','m1_hoja_abre','m1_hoja_todo')}
