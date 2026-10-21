@@ -27,8 +27,8 @@ TX = {
     'es': {'day_eb': 'Por día', 'day_sub': 'del mes, parejo', 'day_about': 'unos {amount}', 'day_days': 'Entre {n} días, de un pago al siguiente',
            'day_per': '{amount} por día', 'day_round': 'Redondeado',
            'day_close': 'Es un reparto parejo, no lo que tenés hoy. Si un día gastás más, a los otros les toca menos.',
-           'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. Tu ahorro de emergencia sigue aquí, más abajo.',
-           'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día. Tu ahorro de emergencia sigue aquí, más abajo.',
+           'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. Tu ahorro de emergencia está abajo.',   # v7.66.1 · spec 6p.6
+           'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día. Tu ahorro de emergencia está abajo.',   # v7.66.1 · spec 6p.6
            'ing_month': 'Cada mes', 'ing_agui': 'Aguinaldo', 'ing_agui_when': 'llega en diciembre', 'ing_quin': 'Si te pagan por quincena, sumá las dos.',
            'ing_sug_h': 'Con tu aguinaldo, te sugiero', 'ing_sug_fund': 'A tu ahorro', 'ing_sug_debt': 'A {name}', 'ing_sug_you': 'Para vos',
            'f_salary': 'Lo que te llega al mes', 'f_payday': 'Día de pago', 'agui_amount': 'Monto del aguinaldo', 'r_change': 'Cambiar', 'save': 'Guardar',
@@ -37,8 +37,8 @@ TX = {
     'en': {'day_eb': 'Per day', 'day_sub': 'of the month, evenly', 'day_about': 'about {amount}', 'day_days': 'Over {n} days, payday to payday',
            'day_per': '{amount} a day', 'day_round': 'Rounded',
            'day_close': 'This is an even split, not what you have today. If you spend more one day, the others get less.',
-           'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. Your emergency savings are still here, further down.',
-           'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day. Your emergency savings are still here, further down.',
+           'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. Your emergency savings are below.',
+           'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day. Your emergency savings are below.',   # v7.66.1 · spec 6p.6
            'ing_month': 'Each month', 'ing_agui': 'Aguinaldo', 'ing_agui_when': 'arrives in December', 'ing_quin': 'If you are paid twice a month, add both.',
            'ing_sug_h': 'With your aguinaldo, I suggest', 'ing_sug_fund': 'To your savings', 'ing_sug_debt': 'To {name}', 'ing_sug_you': 'For you',
            'f_salary': 'What comes in each month', 'f_payday': 'Payday', 'agui_amount': 'Aguinaldo amount', 'r_change': 'Change', 'save': 'Save',
