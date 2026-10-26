@@ -1,0 +1,83 @@
+"""k14-arte-chico · spec 6r.8 (v7.66.3, pendiente del sí de Wilmer; recomendada «Volver al de antes»): el reloj de arena y la billetera de la
+v7.66.1 vuelven a los lugares chicos; las tarjetas grandes siguen con el arte de 6r.7.
+
+Qué mide.
+Sin pantalla (el mapa WEBP de index.html):
+  - hourglass_mini y wallet_mini (día y noche) son, texto por texto, los data:… de hourglass y wallet de la v7.66.1 (6156226): md5 anotado aquí;
+  - hourglass y wallet siguen siendo los de la v7.66.2 (298cb8a): la carreta y la repisa de 6r.7.
+En pantalla (datos de ejemplo «base», 390×844, de día y de noche):
+  - la bienvenida, paso 4 de 4 (.onb-hg): la imagen visible tiene el src del reloj de arena de la v7.66.1, el del tema que toca;
+  - las hojas «Por día» (shPerDay), «Qué podés mover» (shMove) y lo básico (shEss), .card-art: el src de la billetera de la v7.66.1, del tema;
+  - Deudas › «Debés en total» (#totalCard) y Tu plata › «Lo que te queda» (#moneyCard): el src de la carreta y de la repisa de la v7.66.2, del tema;
+  - control: los md5 de día y de noche de cada dibujo son distintos (así «el del tema» mide algo) y cada lugar tiene una imagen visible.
+Los md5 son del texto data:… entero, sacados con `git show 6156226:app/index.html` y `git show 298cb8a:app/index.html` (la prueba no lee git).
+Con la v7.66.2 (298cb8a) falla: los cuatro lugares chicos muestran la carreta y la repisa, y el mapa no tiene las claves _mini.
+Escrita por quien construye (regla 12): lo esperado sale del spec 6r.8 (la imagen exacta de antes), no del código de la app.
+"""
+import hashlib, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _v7662 import carpeta_app, esperar, mapa_webp, solo_este, EST  # noqa: E402
+
+VIEJO = {'hourglass': {'day': 'daaaa8166f026a0e205c73c21c053c0e', 'night': '3cf5a8b9cb556a733cc7435f13990bf0'},   # v7.66.1, 6156226
+         'wallet': {'day': 'c7b85fcf43b54c82f83f087385034eb5', 'night': '4d4c5d4e4a8551d488e0af8b0eb89e54'}}
+NUEVO = {'hourglass': {'day': '48c376aa96c0cfdd9b41ddcd28339b4e', 'night': 'fac779d55ef2f224561e92121b4455f5'},   # v7.66.2, 298cb8a (6r.7)
+         'wallet': {'day': '01d82490802126445d6416ebc772abd7', 'night': '1ffef6f6f35084c975f330f868ea3a11'}}
+
+
+def md5(s):
+    return hashlib.md5((s or '').encode()).hexdigest()
+
+
+def sin_pantalla(R):
+    mapa = mapa_webp(os.path.join(carpeta_app(), 'index.html')) or {}
+    for clave in ('hourglass', 'wallet'):
+        for hora in ('day', 'night'):
+            mini = (mapa.get(clave + '_mini') or {}).get(hora, '')
+            R[f'ok_{clave}_mini_{hora}_es_el_de_la_v7661'] = md5(mini) == VIEJO[clave][hora]
+            R[f'ok_{clave}_{hora}_sigue_el_de_6r7'] = md5((mapa.get(clave) or {}).get(hora, '')) == NUEVO[clave][hora]
+            R[f'ok_control_{clave}_{hora}_viejo_y_nuevo_distintos'] = VIEJO[clave][hora] != NUEVO[clave][hora]
+        R[f'ok_control_{clave}_dia_y_noche_distintos'] = VIEJO[clave]['day'] != VIEJO[clave]['night'] and NUEVO[clave]['day'] != NUEVO[clave]['night']
+
+
+# El src de la primera imagen visible dentro de `sel` (con su tamaño en pantalla).
+SRC_JS = r"""(sel)=>{const im=[...document.querySelectorAll(sel+' img')].find(i=>{const r=i.getBoundingClientRect(),q=getComputedStyle(i);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'});
+ if(!im)return null;const r=im.getBoundingClientRect();return {src:im.getAttribute('src')||'',ancho:Math.round(r.width*10)/10,alto:Math.round(r.height*10)/10}}"""
+PREP = "(t)=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab=t;render();window.scrollTo(0,0)}"
+
+LUGARES = [  # (nombre, cómo llegar, selector, clave, viejo o nuevo)
+    ('bienvenida_paso4', "()=>{S.onboarded=false;onbStep=5;onbData.debt=1500000;onbData.pay=100000;onbData.sal=600000;render();window.scrollTo(0,0)}", '.onb-hg', 'hourglass', VIEJO),
+    ('hoja_por_dia', '()=>shPerDay()', '#sheet .card-art', 'wallet', VIEJO),
+    ('hoja_mover', '()=>shMove()', '#sheet .card-art', 'wallet', VIEJO),
+    ('hoja_basicos', '()=>shEss()', '#sheet .card-art', 'wallet', VIEJO),
+    ('deudas_total', "()=>{tab='debts';render();window.scrollTo(0,0)}", '#totalCard .fr-art', 'hourglass', NUEVO),
+    ('tuplata_te_queda', "()=>{tab='savings';render();window.scrollTo(0,0)}", '#moneyCard .fr-art', 'wallet', NUEVO),
+]
+
+
+async def en_pantalla(R, nueva):
+    for tema, hora in (('light', 'day'), ('dark', 'night')):
+        for nm, ir, sel, clave, ref in LUGARES:
+            ctx, pg, errs = await nueva(W=390, H=844, est=EST(theme=tema))
+            await pg.evaluate(PREP, 'savings'); await esperar(pg, 600)
+            await pg.evaluate(ir); await esperar(pg, 900)
+            m = await pg.evaluate(SRC_JS, sel)
+            k = f'{nm}_{hora}'
+            R[f'ok_control_{k}_hay_imagen'] = bool(m and m['src'])
+            h = md5(m['src']) if m else ''
+            cual = next((f'{c}_{x}_{"v7661" if r is VIEJO else "v7662"}' for r in (VIEJO, NUEVO) for c in r for x in r[c] if r[c][x] == h), 'otra')
+            R[f'info_{k}'] = {'md5': h, 'es': cual, 'tamano': [m['ancho'], m['alto']] if m else None}
+            que = 'el_de_la_v7661' if ref is VIEJO else 'el_de_6r7'
+            R[f'ok_{k}_{clave}_{que}'] = h == ref[clave][hora]
+            R[f'errores_{k}'] = errs
+            await ctx.close()
+
+
+async def caso(nueva):
+    R = {}
+    sin_pantalla(R)
+    await en_pantalla(R, nueva)
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('k14-arte-chico', caso)

@@ -15,6 +15,8 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
   k12-paso5        6r.4 l  Armá tu plan, paso 5: «Ahorro al mes · ₡…» en una caja como «Empezás por», en vez de «Y apartás … al mes…»   falla: la frase
   k13-arte         6r.7  el arte de las tarjetas: carreta (hourglass), repisa (wallet) y ventana A de noche (sunrise) en el mapa WEBP, 1200 × 896, contra los PNG
                          aprobados; «Lo que te queda» y «Debés en total» de borde a borde sin tiras a 320/360/390/440, día y noche; velo lleno donde empieza el texto   falla: arte de antes y tiras
+  k14-arte-chico   6r.8  (v7.66.3) la bienvenida paso 4 y las hojas «Por día», «Qué podés mover» y lo básico con el reloj de arena y la billetera de la v7.66.1
+                         (md5 contra 6156226, hourglass_mini y wallet_mini), día y noche; las tarjetas grandes siguen con la carreta y la repisa (md5 contra 298cb8a)   falla: la carreta y la repisa en chico
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -27,7 +29,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
 from _v7662 import correr_casos  # noqa: E402
 
-NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte']
+NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte', 'k14-arte-chico']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
 
 if __name__ == '__main__':
