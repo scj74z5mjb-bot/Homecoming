@@ -553,7 +553,7 @@ body.compacta #mnTop{margin-bottom:12px}
 #sheet .yv-h+.cajitas{margin-top:0}
 @media (max-width:359px){#sheet #yvCajitas{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet #yvCajitas .cajita{padding:12px 12px}}
 #sheet #yvCajitas+.body{margin-top:12px} /* v7.66.2 · spec 6r.4 f · «Si empezás hoy de cero…» a 12 px de las cajitas (iba pegado) */
-@media (max-width:359px){#sheet #dvCajitas{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet #dvCajitas .cajita{padding:12px 12px}}#sheet #dvCajitas .cajita:nth-child(5){grid-column:1/-1} /* v7.66.2 · spec 6r.4 c · «Sus datos» de una deuda, como los del gasto del año: 2 × 2 también a 320; la póliza del préstamo, ancha */
+#sheet #dvCajitas .cajita:nth-child(5){grid-column:1/-1} /* v7.66.2 · spec 6r.4 c · «Sus datos» de una deuda: 2 × 2 y, debajo de 360 px, en columna (6m.2); la póliza del préstamo, ancha */
 /* v7.66 · spec 6o.2 (66-Q6) · la hoja «Lo que te llega al mes»: el título con «Cambiar» de 44 px, el aguinaldo ancho abajo, la quincena y la sugerencia en filas */
 #sheet .ing-h{display:flex;align-items:center;justify-content:space-between;gap:12px}#sheet .ing-h h3{margin:0;min-width:0}
 #sheet .ing-h .rc-edit{min-height:44px;margin:0;padding:0 16px;font-size:var(--t-rotulo)}
