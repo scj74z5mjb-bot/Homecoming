@@ -3041,6 +3041,19 @@ Lo del «slider de las opciones de abajo» (la barra de pestañas con vidrio lí
 
 ---
 
+
+### 6r.5 · Intereses de los datos de ejemplo — DECIDIDO (Wilmer, 26 oct, 15:59:31Z: «2. si»; Revisión xhigh confirmó los cinco valores y que la prueba falla)
+Los 5 pagos de `sample()` traían intereses escritos a mano que no cuadran con la regla de «Ya pagué» (U2: interés = redondeo de tasa ÷ 1200 × saldo de ese mes, donde el saldo de ese mes es el de hoy más el capital de los pagos desde el día 1 de ese mes). Solo cambia `interest`; quedan iguales los ids, las fechas, los totales, las pólizas y los saldos de hoy:
+- p1 Préstamo Popular, 15 ago: 96,000 → 98,024
+- p2 Carro, 20 ago: 88,000 → 89,200
+- p3 Tarjeta BAC, 5 ago: 19,000 → 25,569
+- p4 Préstamo Popular, 15 set: 95,000 → 97,020
+- p6 Tarjeta BAC, 5 set: 17,000 → 22,136
+La copia del ejemplo en `pruebas/rtest.py` cambia igual. Lo que se ve cambiar: BAC «Bajó» 244,000 → 232,295; Popular 139,000 → 134,956; Carro 109,000 → 107,800; las horas de vuelta a casa del ejemplo, 58 → 56. Prueba: `pruebas/ejemplotest.py` (la de docs/investigacion/2026-10-21/intereses-ejemplo/, movida a la suite): el interés guardado de cada pago tiene que ser igual a la regla de la app, a lo que pondría «Ya pagué» anotándolos en orden y a la cuenta aparte en Python; los saldos tienen que cerrar en los de hoy. Falla con 2ff4a95 en los 5 pagos.
+
+### 6r.6 · «set.» y «setiembre» — DECIDIDO (Wilmer, 26 oct, 9:53 a. m. CR = 15:53:41Z, tarjeta del kanban app-p24: «A»)
+En español, setiembre se escribe «setiembre» y su forma corta es «set.», en todas las fechas que salen del diccionario (`month_names` y `months_abbr`). Reemplaza «sept.» y «septiembre» del 15 oct (spec 8e 11 B, v7.63). El inglés no cambia («September», «Sep»). La fecha del respaldo en Ajustes (`toLocaleDateString` con es-CR) no sale del diccionario y se cambia aparte. Prueba: `pruebas/v763/t11.py` pasa a esperar «set. 2027» y «setiembre de 2027»; falla con 97df6a7. Las otras pruebas que copian la lista de meses se ponen al día.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.

@@ -3,7 +3,7 @@
 
   - el rótulo y el monto grande no cambian: money(Math.ceil(paso));
   - debajo, «faltan {amount} · {month}» (sav_miss_when): {amount} = Math.ceil(paso − ahorro); {month} = el mes de {when} de sav_goal (el primero
-    del mes de hoy más Math.ceil(lo que falta ÷ ahorro al mes) meses), corto: «ago. 2027», «sept. 2027» (8e 11 B; en inglés «Aug 2027», «Sep 2027»);
+    del mes de hoy más Math.ceil(lo que falta ÷ ahorro al mes) meses), corto: «ago. 2027», «set. 2027» (8e 11 B; en inglés «Aug 2027», «Sep 2027»);
   - sin mes (ahorro al mes menor que 1, o más de 600 meses, la rama de sav_goal_nomo): solo «faltan {amount}» (sav_miss);
   - con el ahorro en el último paso, sin «faltan» (h);
   - una línea con el «·» si cabe; si no, dos renglones sin el «·» (arriba «faltan {amount}», abajo el mes). Se mide al dibujar y al cambiar el
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v765 import solo_este, EST, a_pestana, js, t, money, esperar, RENGLONES_JS  # noqa: E402
 
 TX = {'es': {'when': 'faltan {amount} · {month}', 'miss': 'faltan {amount}'}, 'en': {'when': '{amount} to go · {month}', 'miss': '{amount} to go'}}
-ABBR = {'es': 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,sept.,oct.,nov.,dic.'.split(','), 'en': 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec'.split(',')}
+ABBR = {'es': 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,set.,oct.,nov.,dic.'.split(','), 'en': 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec'.split(',')}
 HOY = (2026, 10)
 
 
@@ -49,7 +49,7 @@ def est(nombre):
         pass
     elif nombre == 'ago':          # con 25,000 al mes: 10 meses → ago. 2027
         F['monthly'] = 25000
-    elif nombre == 'sept':         # 180,000: faltan 220,000, 11 meses → sept. 2027
+    elif nombre == 'sept':         # 180,000: faltan 220,000, 11 meses → set. 2027
         F['balance'] = 180000
     elif nombre == 'semana':       # sin ahorro: el paso de una semana, 92,307.69 → 92,308; 5 meses → mar. 2027
         F['balance'] = 0

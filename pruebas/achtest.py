@@ -195,8 +195,8 @@ async def main():
     # una fecha buena con basura atrás se lee solo por su parte buena
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.payments[0].date='<img src=x id=inyectado>';S.payments[1].date='2026-09-19<img src=x id=inyectado2>';save();tab='progress';render();shPays()"); await pg.wait_for_timeout(300)
     R['date_html_escaped']=await pg.evaluate("({img:!!document.getElementById('inyectado')||!!document.getElementById('inyectado2'),texto:[...document.querySelectorAll('[data-action=dhist] .name small')].some(e=>e.textContent==='<img src=x id=inyectado>'),cola:(document.querySelector('#view [data-p='+S.payments[1].id+'] .name small')||{}).textContent})")
-    # spec 6l F4: un pago del año en curso dice el día y el mes («19 de septiembre»), sin el año
-    R['date_html_escaped_ok']=R['date_html_escaped']=={'img':False,'texto':True,'cola':'19 de septiembre'}
+    # spec 6l F4: un pago del año en curso dice el día y el mes («19 de setiembre»), sin el año
+    R['date_html_escaped_ok']=R['date_html_escaped']=={'img':False,'texto':True,'cola':'19 de setiembre'}
     await pg.evaluate("closeSheet(true)")
     # unión con v7.51 (R2-09) y spec 6l F4: un pago de otro año sale con el año, en Progreso B y en «Ver los N pagos», en los dos idiomas; los del año en curso, sin él
     DOY={}
@@ -205,7 +205,7 @@ async def main():
       DOY[lang]=await pg.evaluate("(()=>{const f=id=>(document.querySelector('#sheet [data-p='+id+'] .name small')||{}).textContent||null;const P=S.payments;return {hoy:f(P[0].id),enero:f(P[1].id),viejo:f(P[2].id),progreso:[...document.querySelectorAll('#view [data-action=dhist] .name small')].map(e=>e.textContent)};})()")
     await pg.evaluate("closeSheet(true);S.lang='es';save();render()")
     R['date_other_year']=DOY
-    R['date_other_year_ok']=DOY=={'es':{'hoy':'19 de septiembre','enero':'5 de enero','viejo':'20 de diciembre de 2025','progreso':['19 de septiembre','5 de enero','20 de diciembre de 2025']},
+    R['date_other_year_ok']=DOY=={'es':{'hoy':'19 de setiembre','enero':'5 de enero','viejo':'20 de diciembre de 2025','progreso':['19 de setiembre','5 de enero','20 de diciembre de 2025']},
                                   'en':{'hoy':'September 19','enero':'January 5','viejo':'December 20, 2025','progreso':['September 19','January 5','December 20, 2025']}}
     R['errors_siguen']=e3; await ctx.close()
     # v7.52 · a 320 × 568 (iPhone SE) hay algo de Progreso que se toca al abrir: la puerta «Cuánto del camino llevás» entera sobre la barra de pestañas (spec 6l A, F4).
