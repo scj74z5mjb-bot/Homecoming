@@ -2,11 +2,14 @@
 
 Pedido de Wilmer (21 oct 20:18:18Z): 4 opciones para Deudas y 4 para Tu plata, en hi-res, tan lindas como Hoy; quitar el reloj de arena y la billetera que se corta. Weave aprobado con tarjeta (26 oct 15:34Z, 40 créditos).
 
-- Prompts: `prompts-opciones.json` (D1–D4 Deudas, T1–T4 Tu plata). Modelo de imagen de Weave, 2K, 4:3; referencias: ventana de Hoy (día), casa (día) y, en T4, la billetera.
+- Prompts: `prompts-opciones.json` (D1–D4 Deudas, T1–T4 Tu plata). Modelo de imagen de Weave, 2K, pedido 4:3 (salen de 2400×1792, 1,339); referencias: ventana de Hoy (día), casa (día) y, en T4, la billetera.
 - Salidas (2400×1792): `/mnt/project-files/diseno/franjas-26oct/opciones/`. En la tarjeta a 440 px, con el recorte de hoy: `/mnt/project-files/diseno/franjas-26oct/tarjetas/`.
 - `swap.py`: pone una imagen en la tarjeta sin tocar index.html.
+- Revisión (revisor-entrega, 26 oct): el modelo puso el tema más abajo de lo pedido. Con el recorte de hoy solo D4 se ve entera; D1, D2 y D3 necesitan acercar el arte (recorte de la imagen, sin dibujar: `/mnt/project-files/diseno/franjas-26oct/encuadre/`, cajas en píxeles: D1 240,358–2160,1792; D2 240,520–1920,1774; D3 480,663–1920,1738; T1 600,896–1800,1792). La franja de Tu plata es corta: T1 acercada y T2, T3 tal cual muestran parte; T4 no muestra la billetera. Colores fuera de paleta: maderas café (D3, T1, T2), naranjas saturados en T3, gradas gris-arena en D4; nada de verde. D3 tiene dos arcos tipo «((» en el puente.
+- Solo hay versión de día; la noche se hace después, solo de las elegidas.
+- Hojas para Wilmer: `deudas-en-la-tarjeta.jpg`, `tu-plata-en-la-tarjeta.jpg`.
 
 ## Ventana de Hoy de noche
 - La raya gruesa venía del arte: la jamba derecha quedó durazno. `jamba_noche.py` la recolorea (v2), pero Wilmer pidió regenerar (26 oct 15:36Z: «esas líneas están bien mal pintadas»).
-- Regenerada con tarjeta (15:36:37Z, «Dos versiones», 10 créditos), desde el día aprobado y la noche aprobada como guía. Versión 1: la jamba siguió durazno y el fondo salió papel, se descarta. Versión 2: jamba azul y contornos limpios; el telón sale un poco más claro.
+- Regenerada con tarjeta (15:36:37Z, «Dos versiones», 10 créditos), desde el día aprobado y la noche aprobada como guía. Versión 1: la jamba siguió durazno y el fondo salió papel, se descarta. Versión 2: jamba azul y contornos limpios, pero el azul del telón y los cerros sale más grisáceo (telón #465BA7 contra #2A53B1) y el reflejo del sol en el agua sale borroso. Marco, sol y taza en el mismo lugar. Comparación: `hoy-noche/reflejo-aprobada-vs-nueva.jpg`.
 - `fondo_transparente.py` le quita el fondo blanco (42,4 % transparente, igual que la aprobada: 42,6 %). Resultado: `/mnt/project-files/diseno/franjas-26oct/hoy-noche/regenerada/noche-2-transparente.png`.
