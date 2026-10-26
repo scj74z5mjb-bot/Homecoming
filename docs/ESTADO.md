@@ -1,4 +1,5 @@
 # Estado del proyecto Homecoming
+**26 oct, ~22:40Z:** v7.66.3 «Volver al de antes» lista en proto/v7663-arte @ 8369e03 (spec 6r.8: reloj de arena y billetera de la v7.66.1 en la bienvenida paso 4 y en las hojas «Por día», «Qué podés mover», «Lo básico»; claves hourglass_mini y wallet_mini; +371 KB). Revisor fable high: se puede entregar. NO publicada: espera la tarjeta de Wilmer (Volver al de antes / Dejar el nuevo / Sin dibujo). v7.66.2 unida en proto/v772-sobre-766 (ff27316).
 **26 oct, 21:23Z:** v7.66.2 en beta-prueba (15922ec de proto/v7662 @ 298cb8a, aviso A097). Falta: decisión de Wilmer sobre la carreta en la bienvenida y la repisa chica en tres hojas; unir la v7.66.2 en proto/v770 y proto/v772-sobre-766; tourtest del PRO (agente en proto/v770-tour).
 
 **21 oct, ~03:45Z:** borrador v7.67 «¿Ya pagaste?» versión 6 en docs/investigacion/2026-10-20/v767/ (spec-v767-borrador.md, base PRO proto/v770 @ 8c7d826; arregla la revisión corta de la v5). Recomendado 1B 2A 3B 4D 5A 6B (6 = Y25 = 70-Q23 del PRO). Fotos: /mnt/project-files/app/v767/fotos-v6/. Sin revisar; aviso A091.
