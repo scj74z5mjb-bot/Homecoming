@@ -12,6 +12,17 @@ blanco = (rgb.min(-1) > 222) & ((rgb.max(-1) - rgb.min(-1)) < 30)   # blanco o p
 lab, _ = ndimage.label(blanco)
 borde = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
 fondo = np.isin(lab, borde[borde > 0])
+# Líneas claras del dibujo pegadas al fondo (p. ej. el borde crema de la ventana) no son fondo:
+# lo que una apertura de 6 px quita y forma una tira larga y delgada vuelve a ser opaco.
+abierto = ndimage.binary_opening(fondo, iterations=6)
+delgado, k = ndimage.label(fondo & ~abierto)
+devuelto = 0
+for i, (ys, xs) in enumerate(ndimage.find_objects(delgado), 1):
+    alto, ancho = ys.stop - ys.start, xs.stop - xs.start
+    m = delgado[ys, xs] == i
+    if max(alto, ancho) >= 40 and m.sum() / max(alto, ancho) <= 12:   # grosor medio ≤ 12 px: es una línea
+        fondo[ys, xs][m] = False; devuelto += int(m.sum())
+print('líneas devueltas al dibujo:', devuelto, 'px')
 # borde suave: 1 px de transición según qué tan blanco es
 cerca = ndimage.binary_dilation(fondo, iterations=1) & ~fondo
 alfa = np.where(fondo, 0, 255).astype(float)

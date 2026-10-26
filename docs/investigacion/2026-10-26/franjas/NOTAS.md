@@ -19,3 +19,8 @@ Wil (16:15Z): «probemos el chorreador, si no me gustara, buscamos algo… un fo
 - T5 repisa, T6 matas, T7 flores, T8 bahía. Prompts en `prompts-opciones.json`.
 - T6 y T8 traían el dibujo muy abajo; la franja mostraba casi solo la ventana. Se acercaron (cajas en `encuadres_T`). Quedan a 1200×896 y en la tarjeta se estiran a 1320 px: un poco más blandas.
 - Recomendada: repisa (llena la franja de borde a borde sin acercar). Espera la elección de Wil.
+
+## Ventana de noche: arreglos de la revisión (26 oct, 16:40Z)
+- El revisor midió que noche-4 seguía con la jamba durazno (5 px CSS a 440, sin los contornos). `jamba_franja.py` la recolorea al azul del postigo, solo en las filas donde está cerrada por tinta a los dos lados, más dos puntitas sueltas dentro de la franja (29.437 px, x 1830–1870, y 297–1331 de 2400×1792). No dibuja nada.
+- `fondo_transparente.py` se comía la línea crema de arriba de la ventana (pegada al fondo por la esquina). Ahora lo que una apertura de 6 px quita y tiene grosor medio ≤ 12 px vuelve a ser dibujo (22.688 px). Fila 308: 100 % opaca (antes 0 %).
+- Final: `final/hoy-ventana-noche.png` = noche-4 → jamba_franja → fondo_transparente. Copia anterior en `hoy-noche/hoy-ventana-noche-v1-con-jamba.png`.
