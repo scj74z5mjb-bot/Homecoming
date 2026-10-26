@@ -76,7 +76,7 @@ async def main():
 
     # 4 · la hoja de la compra: cuota, cuotas que faltan, sin tasa
     await pg.evaluate("shHist('k2')"); await pg.wait_for_timeout(300)
-    R['hoja']=await pg.evaluate("[...document.querySelectorAll('#sheet .dv .runway')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
+    R['hoja']=await pg.evaluate("[...document.querySelectorAll('#sheet .dv .cajita')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")   # v7.66.2 · spec 6r.4 c: «Sus datos» en cajitas (rótulo y número), ya no en filas
     assert R['hoja']==['Saldo₡400,000','Cuota al mes₡40,000','Cuotas que faltan10','Día que toca pagar5'], R['hoja']  # unión con el carril 1 (spec 6l A, F3 · G0): para la deuda, «toca pagar»; «día de pago» es el de la persona
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
 

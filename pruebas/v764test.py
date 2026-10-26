@@ -32,7 +32,7 @@ Casos (con la v7.63, d36e0d2, la del contenedor; salidas en el scratchpad de la 
   q25  pruebas/v763/p16.py tiene que pasar                                               falla: no hay cajitas
   q26  las filas de la lista de Deudas no tapan las pestañas al bajar                    falla: la fila (z-index 1) queda encima
   q27  después de deslizar, el primer toque fuera de una fila funciona                  falla: ese toque no hace nada
-  q28  6m.1 m: en Hoy «Más abajo» no sale nunca; sigue en Deudas                     falla: con todo pagado sale en Hoy (320×600, 640; 440 EN)
+  q28  6m.1 m: en Hoy «Más abajo» no sale nunca; desde la v7.66.2 (6r.2) tampoco en Deudas   falla: con todo pagado sale en Hoy (320×600, 640; 440 EN); con la v7.66.1, en Deudas
 Ninguno pasa entero con la v7.63. Para ver que cada uno puede pasar y fallar, se corrió contra maquetas sobre la v7.63 hechas fuera del repo
 (pasan) y contra mutaciones (q12 sin velo, q15–q24 con su pieza mal); ver el informe de la coordinación.
 

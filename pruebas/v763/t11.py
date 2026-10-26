@@ -1,12 +1,12 @@
-"""t11.py · v7.63, punto 11 · B del spec 8e (decidido el 17 oct): el mes corto de setiembre es «sept.» (antes «sep.»), solo en español.
-El inglés sigue «Sep» y el nombre largo sigue «septiembre». Se ve en la caja «Terminás» del paso 5 de «Armá tu plan».
+"""t11.py · v7.63, punto 11 · B del spec 8e (17 oct), cambiado por 6r.6 (v7.66.2, Wilmer 26 oct, app-p24 A): el mes corto de setiembre es «set.»
+(antes «sept.», y antes «sep.») y el largo «setiembre» (antes «septiembre»), solo en español. El inglés sigue «Sep» y «September». Se ve en la caja «Terminás» del paso 5 de «Armá tu plan».
 
 Qué prueba (todo a 320 px, en la pantalla):
-  11-es    los 12 meses cortos en la caja «Terminás», en español: setiembre dice «sept. 2027»; los otros 11 no cambian («ene.» … «dic.»).
+  11-es    los 12 meses cortos en la caja «Terminás», en español: setiembre dice «set. 2027»; los otros 11 no cambian («ene.» … «dic.»).
            Cada fecha cabe en un renglón, dentro del relleno de su caja (sin tocar el borde), y la página no se desborda a lo ancho.
   11-en    lo mismo en inglés: setiembre sigue «Sep 2027» y los otros 11 tampoco cambian («Jan» … «Dec»).
-  11-largo dos compras a cuotas (Ropa 12 cuotas, Tele 24): «Terminás» dice «sept. 2028» («Sep 2028» en inglés) y la cajita de «queda en cero»
-           sigue con el nombre largo: «Ropa queda en cero en septiembre de 2027» / «Ropa reaches zero in September 2027».
+  11-largo dos compras a cuotas (Ropa 12 cuotas, Tele 24): «Terminás» dice «set. 2028» («Sep 2028» en inglés) y la cajita de «queda en cero»
+           sigue con el nombre largo: «Ropa queda en cero en setiembre de 2027» / «Ropa reaches zero in September 2027».
 Claves «ok_*»: lo que pide el spec. «ok_control_*»: que se llegó al paso 5, que la caja es la de «Terminás» y que el plan dura los meses que se
 armaron (si fallan, la prueba no está midiendo el mes corto). «info_*»: solo se leen (el aire a la derecha, la letra). «errores*»: vacíos.
 
@@ -32,11 +32,11 @@ from playwright.async_api import async_playwright  # noqa: E402
 RELOJ = '2026-10-02T10:00:00-06:00'
 SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
 # Los meses desde octubre de 2026 (el mes 1 del plan): k = 1 → octubre de 2026, k = 12 → setiembre de 2027.
-CORTO = {'es': ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sept.', 'oct.', 'nov.', 'dic.'],
+CORTO = {'es': ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'set.', 'oct.', 'nov.', 'dic.'],
          'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
 NOMBRE = {'es': 'Terminás', 'en': 'You finish'}
 MESES = {'es': 'en {n} meses', 'en': 'in {n} months'}
-CERO = {'es': 'Ropa queda en cero en septiembre de 2027', 'en': 'Ropa reaches zero in September 2027'}
+CERO = {'es': 'Ropa queda en cero en setiembre de 2027', 'en': 'Ropa reaches zero in September 2027'}
 
 
 def mes_k(lang, k):

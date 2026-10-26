@@ -61,8 +61,8 @@ exec(compile(_mc_src.replace(_SIM_IT, _SIM_IT + " it=max(it,d.get('int1',0)) if 
              'mathcheck.py (8e.5 y 8e.9)', 'exec'), _mc8)
 sim_8e9 = _mc8['sim']
 
-MESES = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre'.split(',')
-CORTOS = dict(zip(MESES, 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,sept.,oct.,nov.,dic.'.split(',')))   # v7.60.2 (p21 B) · fecha corta de la caja «Terminás»
+MESES = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,setiembre,octubre,noviembre,diciembre'.split(',')
+CORTOS = dict(zip(MESES, 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,set.,oct.,nov.,dic.'.split(',')))   # v7.60.2 (p21 B) · fecha corta de la caja «Terminás»
 
 
 def principal(p):
