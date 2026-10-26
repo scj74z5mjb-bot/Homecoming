@@ -2964,6 +2964,23 @@ Sale de la v7.66.1 (19f379c, la de `beta-prueba`). Caché `homecoming-v7.66.2`. 
 
 Medido (26 oct): con la v7.66.1 la prueba falla por el md5; con los PNG nuevos copiados pero sin integrar falla por los píxeles (diferencia de 10,6, 7,0 y 5,5); integrados, 1,2, 1,1 y 1,3 a 288 px y 0,7, 0,7 y 0,8 a 960 (control contra otro número: 11 a 14). Solo cambian `stk_fund1`, `stk_fund2` y `stk_fund3` del mapa `WEBP` (el resto de `index.html`, igual); `index.html` pasa de 5,882 a 5,890 KB. `stktest.py` y `achtest.py` pasan.
 
+### 6r.2 · Sin la píldora «Más abajo» — DECIDIDO (Wilmer, 26 oct, 09:13:09Z: «quiero que quitemos la opción de mas abajo»; 09:37:05Z: «Léelo como el pill flotador que dice mas abajo o algo así, está de más»)
+
+**Antes:** la píldora flotante «Más abajo» / «More below» (6l A F2; 6l S D2; 6l U7 W8; U3 1A) salía arriba de la pantalla cuando la página seguía con botones fuera de la vista, se iba al bajar o a los 6,5 s, y tocarla bajaba media pantalla. Desde la v7.64 ya no salía en Hoy (6m.1 m).
+
+**Ahora:** no sale en ninguna pantalla (las cuatro pestañas, Ajustes, la bienvenida, Armá tu plan, con hojas, confirmaciones o el recorrido). Se quita entera: el botón `#moreCue`, su regla `.more-cue`, las funciones `cueSoon` y `cueCheck` (y `cueKey`, `cueAlerts`) con sus escuchas de scroll, resize, load y `ResizeObserver`, las siete llamadas a `cueSoon`, la acción `more-cue` y la clave `more_below` del diccionario, en español y en inglés a la vez (paridad).
+
+**No se quita:** el consejo del recorrido de Tu plata «Tu ahorro de emergencia está abajo.» / «Your emergency savings are further down.» (`ct_mn1_b`, `ct_mn1n_b`, 6p.6). Es otra cosa.
+
+**Pruebas que esperaban la píldora y ahora piden «no sale nunca»** (cada una vista fallar con la v7.66.1 y pasar con la v7.66.2):
+- `pruebas/v7662/k2-sin-masabajo.py` (nueva): ~7 s en Hoy, Deudas, Tu plata, Progreso, Ajustes, la bienvenida y el paso 1 de Armá tu plan, a 320×568 y 390×664 en español de día y a 320×568 en inglés de noche: nada a la vista dice «Más abajo» / «More below» ni es `#moreCue`; `more_below` no está en el diccionario; control: Deudas sigue con botones abajo; guarda: el consejo de Tu plata. Con la v7.66.1 falla en 16 claves (sale en Deudas, Tu plata, Progreso, la bienvenida y Armá tu plan).
+- `pruebas/primerusotest.py`, parte «abajo»: antes pedía que saliera donde hacía falta, que no tapara nada, que se fuera al bajar, que tocarla bajara y que dijera «More below» en inglés. Ahora: `abajo_no_sale_nunca` en las mismas pantallas (bienvenida, tus horas, Hoy nuevo, las cuatro pestañas con dos ejemplos, con hoja y en el recorrido; 320, 360, 390 y 430; día y noche), `abajo_no_sale_en_ingles` y `abajo_sin_moreCue_ni_more_below`; control `abajo_control_hay_pantallas_con_botones_abajo`.
+- `pruebas/v764/q28.py` (6m.1 m): el control «en Deudas sigue saliendo» pasa a `ok_deudas_390x664_tampoco_sale`, con el control nuevo `ok_control_deudas_390x664_sigue_con_botones_abajo`; busca también por el texto.
+- `pruebas/v758test.py` p15 (W8): `ok_control_en_deudas_la_pildora_sigue_saliendo` pasa a `ok_en_deudas_la_pildora_tampoco_sale`, con `ok_control_deudas_sigue_con_botones_abajo`.
+- `pruebas/qtest.py` q44: además de no tapar la frase del paso 2, la píldora no sale.
+- `pruebas/lista6l/l21.py` (D2, «se va sola a los 6,5 s»), `l22.py` (control «bajar la esconde y subir la trae»), `l23.py` (no tapa los avisos; la guardia c06 pedía que saliera en la primera pantalla de la bienvenida) y `l29.py` (control «el reloj de una pantalla no acorta la de otra»): las cuatro piden ahora que no salga, con el vigía del reloj de la página donde lo usaban, y con su control de que la página sigue más abajo.
+- Sin cambio: `pruebas/v762/abc762.py` fila 13 (desde la v7.64 ya pedía que no saliera en Hoy; sin `#moreCue` sigue igual) y `pruebas/v763/p13.py` (solo saltaba `#moreCue` al medir).
+
 ---
 
 ## 7. Proceso
