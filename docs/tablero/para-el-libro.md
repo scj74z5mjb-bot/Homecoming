@@ -447,3 +447,27 @@ Sin los mensajes de Wilmer: la directora pasó solo su resumen y horas aproximad
   - **Abierta, idea nueva de Wilmer: un «¿Ya pagaste?» binario.** «Sí, pagué» quita la tarjeta. «Todavía no» pasa a «Recordame», tal vez con una ventanita para elegir cuándo (en 48 horas, o en 2 a 3 días). Él dijo «Me gustaría pensar en eso». App le hace la tarjeta, y no se construye antes de que conteste.
   - Su pregunta de las barritas de colores tiene respuesta, no es una decisión: según la directora, salen solo con el PRO.
 - Aviso T084.
+
+## 21 oct 2026, 3:13 a. m. y 3:30 a. m. CR (09:13Z y 09:30Z) · Créditos de Weave para el colchón y pausa hasta el lunes (chat del project; lo pasó la directora)
+
+- **Stickers 10, 11 y 12 del colchón** (3:13 a. m. CR, 09:13:18Z): Wilmer aprobó gastar 15 créditos de Weave en los dibujos nuevos con colchones. Sin sus palabras: sale de la memoria del project y de la directora. Sigue igual que antes: él aprueba los dibujos antes de que entren a la app. La tanda única de esa mañana ya está arriba (T084).
+- **Pausa** (3:30 a. m. CR, 09:30:31Z). A las 09:28Z iba en 99 % del límite de la semana y ya gastaba créditos. La directora le dio opciones y él eligió A: «A perfecto así me quedan créditos para luego».
+- Queda: solo se terminó la v7.66.1, con revisor y subida. Todo lo demás esperó al lunes 26 oct a las 7:00 a. m. CR (13:00Z): el PRO, el tourtest, los stickers, el «¿Ya pagaste?» binario, el 70-Q1, el barrido de cajitas y los datos de ejemplo. Aviso T085.
+
+## 26 oct 2026, 3:13 a. m. a 3:38 a. m. CR (09:13Z a 09:38Z) · La v7.66.1 sigue, se va «Más abajo», dona más gruesa y Liquid Glass para la nativa (chat del project; lo pasó la directora)
+
+- 3:13 a. m. CR (09:13:09Z), con una captura de Usage del project (3:11 a. m.): «no sin rayita todo bien, la 7.66.1 tiene puntos interesantes pero por ahora es funcional y puede seguir adelante, quiero que quitemos la opción de mas abajo
+  si de weave obvio
+  quiero que también agreguemos que el slider sea con liquid o glass design no me acuerdo nativo de apple, asumo que esto se hace una vez sea oficial en la tienda pero quiero saber y que guardes eso en mis to do»
+- 3:37 a. m. CR (09:37:05Z): «Léelo como el pill flotador que dice mas abajo o algo así, está de más»
+- 3:38 a. m. CR (09:38:00Z): «El slider de las opciones de abajo y también quiero que el gráfico de dona sea mas grueso»
+
+Queda (lectura de la directora; Tablero no vio las preguntas que contesta el primer mensaje):
+- **Sin raya bajo «Más ›».** «no sin rayita» contesta esa pregunta.
+- **La v7.66.1 sigue como está.** Es funcional y avanza; sus «puntos interesantes» no la detienen.
+- **Se quita la píldora flotante «Más abajo».** El 19 oct ya había salido de Hoy («Que se vaya», T075). Ahora sale de toda la app.
+- **Weave aprobado** para el arte de las tarjetas grandes («si de weave obvio»).
+- **La dona, más gruesa.** Es un cambio visual: va al spec antes que al código (regla 1).
+- **Liquid Glass en la barra de pestañas de abajo** («el slider de las opciones de abajo»). Es para la versión nativa, no para la PWA de la beta. Va a su lista de pendientes. Él pregunta si se hace hasta que la app esté en la tienda; la respuesta la da la directora.
+- La captura de Usage, como dato: el project lleva 5,1 mil millones de tokens (96 % leídos de caché). «Cerrar la v7.60» gastó el 59 %, Diseño el 23 % y Revisión el 12 %.
+- Aviso T086.
