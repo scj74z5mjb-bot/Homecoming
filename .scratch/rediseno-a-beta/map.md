@@ -1,6 +1,6 @@
 # Mapa · del rediseño a la beta
 
-Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. Puesto al día otra vez el 13 oct, 1:30 p. m. (hora de Costa Rica), contra App 4f3662d, Diseño 8856d2d y el kanban de las 12:30 p. m. 29 pasos. Puesto al día el 26 oct, 7:15 a. m. CR, con la lista del lunes (sección «Al 26 oct»); los pasos de abajo son la foto del 13 oct.
+Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. Puesto al día otra vez el 13 oct, 1:30 p. m. (hora de Costa Rica), contra App 4f3662d, Diseño 8856d2d y el kanban de las 12:30 p. m. 29 pasos. Puesto al día el 26 oct, 7:11 a. m. CR, con la lista del lunes (y el kanban: camino, hilos y la tarjeta `tab-lunes-26oct`) (sección «Al 26 oct»); los pasos de abajo son la foto del 13 oct.
 
 ## Destination
 
