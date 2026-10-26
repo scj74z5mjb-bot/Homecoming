@@ -17,7 +17,7 @@ La letra es la del contenedor (Chromium en Linux), no SF Pro: **no comprobado en
 | 01 | Siguiente paso (Tu plata › Tenés · cajita del ahorro) | a: Tenés hoy · Te faltan / Ahorro al mes · Llegás, en vez de la frase |
 | 01b | Siguiente paso sin ahorro al mes | a: Tenés hoy · Te faltan y la frase «El día de pago, apartá lo que puedas.» |
 | 01c | Siguiente paso con los 3 meses cumplidos | a: Tenés hoy (con los meses de lo básico) · Siguiente meta |
-| 02 | Hoja de una deuda: tarjeta | c: «Sus datos» en cajitas 2 × 2, «Cambiar» a la derecha |
+| 02 | Hoja de una deuda: tarjeta | c: «Sus datos» en cajitas 2 × 2 (a 320, en columna, 6m.2), «Cambiar» a la derecha |
 | 02b | Hoja de una deuda: préstamo | c: lo mismo, con la póliza a todo el ancho |
 | 02c | Hoja de una deuda: compra a cuotas | c: Saldo · Cuota al mes / Cuotas que faltan · Día que toca pagar |
 | 02d | Hoja de una deuda: tasa «No la sé» | c: la tasa «36.48% (el máximo legal)» entera dentro de la cajita |
