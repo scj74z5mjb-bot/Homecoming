@@ -522,7 +522,7 @@ body.compacta #mnTop{margin-bottom:12px}
 /* v7.64 · spec 6m.2 c (LENGUAJE 18; P22) · en las hojas, las cajitas van celestes y solo muestran (no abren nada) */
 #sheet .cajita{background:var(--accent-soft);border-color:transparent}
 #sheet .cajitas{margin:12px 0 0}
-#sheet .b-q{margin:12px 0 0} /* v7.66.2 · spec 6r.4 d · la pregunta de «Cuánto pago al mes», debajo de la cajita de los pagos */
+#sheet #cuoMes{margin:12px 0 6px;clear:both}#sheet .b-q{margin:12px 0 0} /* v7.66.2 · spec 6r.4 d · la pregunta de «Cuánto pago al mes», debajo de la cajita de los pagos */
 #sheet #snCajitas{margin-top:16px}#sheet .sn-tip{margin:12px 0 0} /* v7.66.2 · spec 6r.4 a · «Siguiente paso» en cajitas */
 #dayRows{margin:4px 0 14px;clear:both}#dayRows .runway{gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}#dayRows .runway strong{white-space:nowrap} /* v7.66 · spec 6o.1 c · las tres filas de la hoja «Por día»; clear: el dibujo de la esquina no acorta la primera fila y los tres montos van en la misma columna (N4, 20 oct) */
 .result.wi-plain{background:none;border:0;padding:0;margin-top:14px}#sheet .result.wi-plain .cajitas{margin:0 0 12px}.result.wi-plain .body,.result.wi-plain .hint{margin:0 0 12px}.result .wi-line{color:var(--text)} /* v7.65 · 6n.11 (T5): ¿Y si…? con cajitas, como la maqueta (px-plain) */
@@ -1938,7 +1938,7 @@ function cuoEndOf(d,mp){const e=cuoEnd(d.due,cuoLeft(d),monthDone(d,mp));return 
 function cuoNextEnd(cu){const mp=monthPayments(),L=cu.filter(d=>d.balance>.005&&d.min>0);if(!L.length)return null;const k=Math.min(...L.map(d=>cuoEndOf(d,mp)));return{m:k%12,y:Math.floor(k/12)};}
 const cuoRow=d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${t('cuo_row',{cuota:money(d.min),n:cuoLeft(d)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('cuo_done')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`;
 function shCuotas(){const cu=S.debts.filter(d=>d.type==='cuotas');if(!cu.length)return;const mp=monthPayments(),L=cu.map((d,i)=>({d,i,k:d.balance>.005&&d.min>0?cuoEndOf(d,mp):1e9})).sort((a,b)=>a.k-b.k||a.i-b.i).map(o=>o.d);
-  openSheet(`<span class="card-art">${art('cards')}</span><h3>${t('cuo_eb')}</h3>${(a=>a>.005?`<p class="hint">${t('cuo_group',{amount:money(a)})}</p>`:'')(cuoMonthly(cu))}<div id="cuoList">${L.map(cuoRow).join('')}</div><div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`,{k:'cuotas',f:shCuotas});}
+  openSheet(`<span class="card-art">${art('cards')}</span><h3>${t('cuo_eb')}</h3>${(a=>a>.005?`<div class="cajitas uno" id="cuoMes">${cajita('','','',t('wz5_k_month'),money(a),'')}</div>`:'')(cuoMonthly(cu)) /* v7.66.2 · spec 6r.4 e · lo de las cuotas del mes en una cajita «Al mes» (no repite el título, LENGUAJE 9); las filas no cambian */}<div id="cuoList">${L.map(cuoRow).join('')}</div><div class="btnrow"><button class="btn wide" data-action="close">${t('sheet_ok')}</button></div>`,{k:'cuotas',f:shCuotas});}
 function vDebts(){
   const total=totalDebt(),P=plan(),m=mins(),extra=S.budget-m; /* v7.52 · las horas solo en Hoy y Progreso (spec 6l A, D2) */
   const one=soloOne(S.debts.filter(d=>d.balance>.005)); /* spec 6l A, D1: con una sola deuda, su palabra (cuota o mínimo); «pagos» solo con varias */
