@@ -1,5 +1,5 @@
 """v7662test.py · pruebas de la v7.66.2 (spec «6r, v7.66.2», 26 oct). Un archivo por punto en pruebas/v7662/; el ayudante es v7662/_v7662.py.
-Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio fallar con la v7.66.1 (19f379c).
+Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio fallar con la v7.66.1 (19f379c; k13, con 9f98a74).
 
   k1-colchon       6r.1  los stickers 10, 11 y 12 de la app son los del colchón (md5 de los PNG y píxeles del mapa WEBP y de app/stk)   falla: cojines
   k2-sin-masabajo  6r.2  la píldora «Más abajo» no sale en ninguna pantalla (4 pestañas, Ajustes, bienvenida, Armá tu plan; 320 y 390; ES y EN)   falla: sale
@@ -13,6 +13,8 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
   k10-anuales      6r.4 j  Tu plata › «Gastos del año»: una cajita papel «Apartá al mes · ₡… · y ninguno te agarra desprevenido»   falla: la frase
   k11-paso3        6r.4 k  Armá tu plan, paso 3: «Te quedan · ₡… · al mes para todo lo demás» en una cajita blanca, sin la caja de color   falla: la frase
   k12-paso5        6r.4 l  Armá tu plan, paso 5: «Ahorro al mes · ₡…» en una caja como «Empezás por», en vez de «Y apartás … al mes…»   falla: la frase
+  k13-arte         6r.7  el arte de las tarjetas: carreta (hourglass), repisa (wallet) y ventana A de noche (sunrise) en el mapa WEBP, 1200 × 896, contra los PNG
+                         aprobados; «Lo que te queda» y «Debés en total» de borde a borde sin tiras a 320/360/390/440, día y noche; velo lleno donde empieza el texto   falla: arte de antes y tiras
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -25,7 +27,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
 from _v7662 import correr_casos  # noqa: E402
 
-NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5']
+NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
 
 if __name__ == '__main__':
