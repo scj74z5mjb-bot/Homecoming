@@ -23,7 +23,7 @@ La pausa por el límite de la semana (Wilmer, 21 oct, 3:30 a. m. CR: «A perfect
 - **«¿Ya pagaste?» binario** («Sí» / «Recordame»): la página con opciones, para que Wilmer decida. No se construye antes. Lleva App.
 - **Intereses de la deuda de ejemplo** (`sample()`, saldo de hoy en vez del de ese mes): propuesta a Revisión. Lleva App.
 - **Stickers 10, 11 y 12 con colchones:** Weave aprobado (15 créditos, 21 oct); Wilmer aprueba los dibujos antes de la app. Lleva Diseño.
-- **Todo el arte va con Weave; Astra ya no se usa** (Wilmer, 26 oct, 10:00 a. m. CR, T088). Los stickers 09, 13, 15 y 16 (paso 20) y el sello «PRO» (paso 29) pasan a Diseño con Weave.
+- **Todo el arte va con Weave; Astra ya no se usa** (Wilmer, 26 oct, 10:00 a. m. CR, T088). El sello «PRO» (paso 29) pasa a Diseño con Weave. Los stickers 09, 13, 15 y 16 (paso 20) ya están hechos con Weave y aprobados desde el 15 oct.
 
 **Nuevo del 26 oct** (T086; dónde entra lo decide App con Diseño):
 - Sin raya bajo «Más ›».
