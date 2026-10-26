@@ -3,8 +3,10 @@
 # como una raya gruesa y clara. Este script solo RECOLOREA esa cara al azul de noche; no dibuja nada.
 # v2 (26 oct): la v1 mezclaba píxel por píxel y dejaba bordes dentados. Ahora, fila por fila, pinta parejo
 # todo lo que hay entre el contorno crema de la izquierda y el de la derecha (durazno y rayas de tinta),
-# con esos dos bordes suavizados entre filas (mediana). Los contornos no se tocan.
-# Uso: python3 -I jamba_noche.py sunrise-night.webp salida.png [escala]   (escala 1.2067 para la de 1448x1086)
+# con esos dos bordes suavizados entre filas (mediana). La mediana puede pisar 1 px del borde de adentro
+# de un contorno en algunas filas; a 440 px no se ve. Corre sobre el WEBP de 1200x900 de la app; con la
+# PNG de 1448x1086 de arte/aprobadas todavía no está probado.
+# Uso: python3 -I jamba_noche.py sunrise-night.webp salida.png [escala]
 import sys
 import numpy as np
 from PIL import Image
