@@ -9,7 +9,8 @@
   - una línea con el «·» si cabe; si no, dos renglones sin el «·» (arriba «faltan {amount}», abajo el mes). Se mide al dibujar y al cambiar el
     ancho: aquí, si va en dos, se comprueba que la línea entera no cabía en el ancho de la cajita; si va en una, que no se sale. Se abre a 320 y se
     pasa a 440 sin recargar (y al revés), y tiene que quedar igual que abriendo en ese ancho;
-  - la frase larga (sav_goal) sigue en la hoja que abre la cajita (g);
+  - la frase larga (sav_goal) sigue en la hoja que abre la cajita (g); v7.66.2 (spec 6r.4 a y p): la hoja lleva cajitas en vez de la frase, con los
+    mismos números: «Te faltan» ₡250,000, «Ahorro al mes» ₡20,000 y «Llegás» con el mes en corto y mayúscula («Nov. 2027»; EN «Nov 2027»);
   - el «·» va derecho, sin cursiva (revisión de la v7.65.1; con c3bd8db falla: iba en un <i>).
 Lo esperado sale de un modelo escrito aquí desde el spec (pasos: lo básico × 12 ÷ 52, × 1, × 2, × 3; el siguiente es el primero que el ahorro no
 alcanza, con media centésima de tolerancia, como siguiente_escalon de la v7.64). Los meses cortos se copian del spec (8e 11 B).
@@ -125,12 +126,12 @@ async def caso(nueva):
                 revisar(R, k, d, linea, lang)
             if nombre == 'nov':   # el «·» de la línea va derecho, como el resto (revisión de la v7.65.1: salía en cursiva por un <i>)
                 R[f'ok_{k}_punto_sin_cursiva'] = await pg.evaluate("()=>{const s=document.querySelector('#savNext .sub');return !!s&&!!s.querySelector('.mw-dot')&&!s.querySelector('i,em')&&[s,...s.querySelectorAll('*')].every(x=>getComputedStyle(x).fontStyle==='normal')}")
-            if nombre == 'nov':   # g: la hoja sigue con la frase larga (sav_goal), con el mes largo
+            if nombre == 'nov':   # g, con 6r.4 a (v7.66.2): la hoja lleva las cajitas con lo de la frase larga (sav_goal), el mes en corto con mayúscula
                 await pg.click('#savNext'); await esperar(pg, 650)
-                largo = await pg.evaluate("()=>{const s=document.getElementById('sheet');return s&&s.classList.contains('open')?s.innerText.replace(/[\\u00a0\\u202f]/g,' '):''}")
-                mes_largo = (await t(pg, 'month_names')).split(',')[10]
-                R[f'info_{k}_hoja'] = largo[:300]
-                R[f'ok_{k}_hoja_frase_larga'] = money(250000) in largo and money(20000) in largo and f'{mes_largo} 2027' in largo
+                caj = await pg.evaluate("()=>{const s=document.getElementById('sheet');if(!s||!s.classList.contains('open'))return [];return [...s.querySelectorAll('.cajita')].map(c=>[...c.querySelectorAll('.eyebrow,.num')].map(e=>e.textContent.replace(/[\\u00a0\\u202f]/g,' ').trim()))}")
+                corto = {'es': 'Nov. 2027', 'en': 'Nov 2027'}[lang]
+                R[f'info_{k}_hoja'] = caj
+                R[f'ok_{k}_hoja_cajitas_con_lo_de_la_frase'] = [money(250000), money(20000), corto] == [c[1] for c in caj if len(c) > 1][1:4] and await t(pg, 'sav_goal') is not None
             R[f'errores_{k}'] = errs; await ctx.close()
         # anchos: 320, 375, 390, 440 y cambiar el ancho sin recargar (65-Q13)
         for nombre in ('nov', 'sept', 'paso_2'):

@@ -6,6 +6,9 @@ CHROME=_os.environ.get('CHROME') or None
 # «miércoles 30 de septiembre» (fmtDate) y «₡17,500 al mes» (gastos del año). Con v7.50 esta prueba falla.
 # Cómo: envuelve t() y guarda cada frase que devuelve; lo que se ve en pantalla tiene que ser una de ellas, en ES y en EN.
 # v7.64 (spec L32 4b-a): la frase larga de la meta (sav_goal, con el mes) ya no está en la tarjeta del ahorro; sale en la hoja de la cajita «Siguiente paso» (#savNext).
+# v7.66.2 (spec 6r.4 a y p): la hoja ya no tiene la frase: el mes va en la cajita «Llegás», en corto (date_my_short con months_abbr) y con la
+# primera letra en mayúscula (6p.7). Se lee esa cajita; lo que se pide de la regla 7 es lo mismo: el texto sale entero de t() (date_my_short),
+# y lo único que hace el código es la mayúscula de la primera letra, como en la cajita «Mes» del gasto del año.
 import asyncio,json
 from playwright.async_api import async_playwright
 
@@ -25,23 +28,24 @@ async def main():
       lead=await pg.evaluate("document.querySelector('#view .lead').textContent.trim()")
       await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)
       await pg.click('#savNext'); await pg.wait_for_timeout(400)
-      goal=await pg.evaluate("[...document.querySelectorAll('#sheetBody p')].map(e=>e.textContent).find(x=>/2026|2027|2028/.test(x))||''")
+      goal=await pg.evaluate("[...document.querySelectorAll('#sheetBody .cajita')].map(c=>c.querySelector('.num')).filter(Boolean).map(e=>e.textContent).find(x=>/2026|2027|2028/.test(x))||''")
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       rows=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=yearly-view] .amt small')].map(e=>e.textContent.trim())")
       T=await pg.evaluate("__T.slice()")
       # lo que se espera ver, calculado con las mismas funciones de la app (el texto visible no cambia)
       esp=await pg.evaluate("""()=>{const d=today();const days=t('days').split(',');const w=days[(d.getDay()+6)%7],m=monthName(d.getMonth());
         const f=S.fund.balance,e=S.essentials;const miss=Math.ceil(e-f<=0?e*2-f<=0?e*3-f:e*2-f:e-f);const n=Math.ceil(miss/S.fund.monthly);const g=today();g.setDate(1);g.setMonth(g.getMonth()+n);
-        return {date:S.lang==='es'?w+' '+d.getDate()+' de '+m:w+', '+m+' '+d.getDate(), when:monthName(g.getMonth())+' '+g.getFullYear(),
+        const ws=t('months_abbr').split(',')[g.getMonth()]+' '+g.getFullYear(); /* v7.66.2 · 6r.4 a: el mes corto de la cajita «Llegás» */
+        return {date:S.lang==='es'?w+' '+d.getDate()+' de '+m:w+', '+m+' '+d.getDate(), when:ws.charAt(0).toUpperCase()+ws.slice(1), when_t:ws,
           permo:S.yearly.map(y=>money(y.amount/12)+' '+(S.lang==='es'?'al\u00a0mes':'a\u00a0month'))};}  /* spec 6l R: per_mo_amt lleva espacio duro en «al mes» / «a month» (no se ve) */""")
       R[lang]={'lead':lead,'goal':goal,'rows':rows,'esperado':esp,'frases_t':len(T)}
       assert esp['date'] in lead,(lang,lead,esp)
       assert esp['when'] in goal,(lang,goal,esp)
       assert rows and all(x in rows for x in esp['permo']),(lang,rows,esp)
       # regla 7: cada pedazo visible salió entero de t()
-      R[lang]['en_t']={'date':esp['date'] in T,'when':esp['when'] in T,'permo':[x in T for x in esp['permo']]}
+      R[lang]['en_t']={'date':esp['date'] in T,'when':esp['when_t'] in T,'permo':[x in T for x in esp['permo']]}
       assert esp['date'] in T,(lang,'fmtDate armada en el código',esp['date'])
-      assert esp['when'] in T,(lang,'«when» de sav_goal armado en el código',esp['when'])
+      assert esp['when_t'] in T,(lang,'el mes de «Llegás» armado en el código',esp['when_t'])
       for x in esp['permo']: assert x in T,(lang,'«al mes» pegado en el código',x)
     # el código ya no arma esas frases
     src=open(_os.path.join(_os.path.dirname(__file__),'..','..','app','index.html'),encoding='utf-8').read()
