@@ -103,5 +103,25 @@
   "base": "T5b_sin_monedas",
   "prompt": "Edit Image 1. Three glass jars in Image 1 are filled with round flat discs that look like coins or cookies. Change only what is inside these three jars: 1) on the second shelf from the top, the jar just to the right of the small clay pot, left of the center of the picture: fill it with red beans; 2) on the same second shelf, the next, taller jar to its right: fill it with white rice; 3) on the third shelf from the top, the jar just to the right of the indigo plant on the left side: fill it with dark roasted coffee beans. The new contents are small, many and irregular, drawn in the same flat style, outlines and palette as the beans and rice in the other jars of Image 1. After the edit there are no round flat discs, no coins and no cookies anywhere in the picture. Keep everything else in Image 1 exactly as it is: every jar's shape, size, lid and position, the shelves, the clay pots, the cloths, the jugs, the plants, the light, the colors and the full-bleed composition. No text, no letters, no labels, no numbers.",
   "resultado": "sin monedas. El papel salió un poco rosado (252,235,228); se corrigió por canal al papel de T5 (247,238,230): T5c-repisa-papel.png."
+ },
+ "T5d_chanchito": {
+  "hora": "2026-10-26T16:44Z",
+  "base": "T5c",
+  "pedido": "Wil 16:43Z: «solo quita la maceta vacía y añade el chanchito tico con el que se ahorra ahí»",
+  "prompt": "Edit Image 1 with exactly one change. On the second shelf from the top, left of the center of the picture, there is an empty terracotta clay flower pot standing between a small glass jar on its left and a jar of red beans on its right. Remove that empty flower pot and put in its place a traditional Costa Rican clay piggy bank (a chanchito de barro): a small round pig with four short legs, small ears, a flat snout, a curly tail and a coin slot on its back, in soft peach clay with a few tiny painted apricot and indigo flowers on its side, facing slightly to the left, the same height as the jars beside it, standing on the shelf. [resto: mismo estilo, conservar todo lo demás, sin texto]"
+ },
+ "T5d_noche": {
+  "hora": "2026-10-26T16:50Z",
+  "referencias": "1: T5d de día; 2: chorreador de noche (estilo de noche)",
+  "prompt": "Redraw image 1 as the same scene at night, in the night style of image 2 ... the wall behind the shelves becomes deep navy (#2D3A5B) and fills the whole background edge to edge; shelves, jars, piggy bank, pots, jugs and cloths keep their apricot, peach and light blue colours, lit softly and warmly from inside the house; plants vivid indigo (#304DB5). [texto completo en la sesión; mismo patrón que noche_chorreador]"
+ },
+ "ventanas_27": {
+  "hora": "2026-10-26T16:44Z",
+  "pedido": "Wil 16:42Z: 3 opciones similares; «hay bordes todavía que se ven blancos… en el puro límite hacia la derecha»",
+  "base": "noche-4",
+  "A": "marco y postigos azul oscuro con tinta oscura y paneles un poco más claros",
+  "B": "líneas de postigos en azul suave (#55658F)",
+  "C": "postigos lisos, sin paneles",
+  "arreglos": "A: canto crema del postigo derecho → franja_clara.py 2122 2160; B: jamba durazno → franja_clara.py 1832 1868; C: nada"
  }
 }

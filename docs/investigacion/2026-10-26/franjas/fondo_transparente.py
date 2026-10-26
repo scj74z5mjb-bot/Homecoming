@@ -29,5 +29,9 @@ alfa = np.where(fondo, 0, 255).astype(float)
 claro = (rgb.min(-1) - 200).clip(0, 55) / 55.0
 alfa[cerca] = 255 * (1 - 0.6 * claro[cerca])
 a[..., 3] = alfa.round().astype('uint8')
+# Sin halo: el píxel del borde toma el color del dibujo más cercano (no el blanco del fondo), así sobre la
+# tarjeta oscura de noche no queda un pelito claro alrededor. Solo cambia el color de esos píxeles del borde.
+_, (iy, ix) = ndimage.distance_transform_edt(fondo | cerca, return_indices=True)
+a[..., :3][cerca] = a[..., :3][iy[cerca], ix[cerca]]
 Image.fromarray(a, 'RGBA').save(dst)
 print(dst, 'fondo transparente:', round(float(fondo.mean()) * 100, 1), '%')

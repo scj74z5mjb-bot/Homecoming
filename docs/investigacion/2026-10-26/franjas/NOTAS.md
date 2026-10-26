@@ -28,3 +28,9 @@ Wil (16:15Z): «probemos el chorreador, si no me gustara, buscamos algo… un fo
 ## Repisa sin monedas (26 oct, 16:35–16:45Z)
 Wil 16:35Z: «no tiene sentido tener monedas en una repisa… son detalles que humanamente no tienen sentido». Las monedas venían de mi prompt de T5 («some holding coins»). Lección: en arte de «lo que te queda», nada de dinero suelto donde no tiene sentido; pensar si la escena es creíble.
 - T5b (edición general): no sirvió. T5c (frascos nombrados por lugar): sin monedas. Papel corregido por canal (solo color). Archivo: `opciones/T5c-repisa-papel.png`.
+
+## Chanchito, repisa de noche y 3 ventanas (26 oct, 16:43–16:55Z)
+- Repisa: la maceta vacía de la 2.ª repisa pasa a chanchito de barro (T5d). Papel corregido por canal. Noche hecha con el chorreador de noche como referencia de estilo. Finales: `final/tuplata-repisa-dia.png` y `-noche.png` (2400×1792, sin recorte; la franja ya cae en la 2.ª repisa).
+- Los «bordes blancos en el puro límite a la derecha» (captura de Wil 16:42Z) eran el halo de `fondo_transparente.py`: el píxel del borde guardaba el color claro del fondo con alfa parcial. Ahora toma el color del dibujo más cercano. En las tarjetas a 440: 0 píxeles claros (min>150) en el borde derecho, en las cuatro ventanas.
+- `franja_clara.py`: recolorea una franja clara vertical encerrada por oscuro a los dos lados (canto de postigo o jamba), con x dados.
+- Ventanas A, B, C en `hoy-noche/opciones-27/`; hoja `hoy-noche/ventana-4-opciones.jpg`.
