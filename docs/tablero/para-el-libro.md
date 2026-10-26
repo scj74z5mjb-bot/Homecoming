@@ -491,12 +491,12 @@ Queda (lectura de la directora; Tablero no vio las preguntas que contesta el pri
   - Lo que dicen de Astra las secciones viejas de este archivo es historia: no es un pendiente. Aviso T088.
 - Hecho en el mapa: pasos 20 y 29 y la lista del lunes. En el kanban: la tarjeta `tab-stickers-astra` pasó a «Hecho» con el texto nuevo. App no tiene las herramientas del kanban; por eso, a pedido de la directora, Tablero también movió a «Hecho» las tarjetas `app-p23` a `app-p26`.
 
-## 26 oct 2026, 9:59 a. m. y 10:07 a. m. CR (15:59:31Z y 16:07:53Z) · Intereses nuevos de la deuda de ejemplo (chat del project; lo pasó la directora)
+## 26 oct 2026, 9:59 a. m. CR (15:59:31Z) · Intereses nuevos de la deuda de ejemplo (chat del project; lo pasó la directora)
 
 - Pregunta 2 de la directora: «¿Aprobás el cambio? (recomendado: sí). Cambian números que se ven, por ejemplo las horas del ejemplo bajan de 58 a 56.»
 - Wilmer, 9:59 a. m. CR (15:59:31Z), con una captura: «1. mira el ss, ya estaba así, vos lo dejaste así
   2. si». El punto 1 habla de la configuración de los hilos (la captura muestra el modelo y el esfuerzo): no es una decisión de la app.
-- Wilmer, 10:07 a. m. CR (16:07:53Z), en otro hilo: «sigamos con tus recomendaciones y si tienes que mover algo, por favor hazlo». Según la directora, confirma lo mismo; el texto no nombra los intereses.
+- El sí de los intereses es solo ese «2. si». Su mensaje de las 10:07 a. m. CR (16:07:53Z, en otro hilo: «sigamos con tus recomendaciones y si tienes que mover algo, por favor hazlo») contesta otra cosa: según la directora, la elección de Diseño (Deudas 2, Tu plata 1, la ventana a criterio de Diseño).
 - Aprobó los intereses de los pagos de ejemplo (`sample()`), que ahora salen del saldo de ese mes y no del de hoy:
   - Tarjeta BAC: 25,569 y 22,136.
   - Préstamo Popular: 98,024 y 97,020.
