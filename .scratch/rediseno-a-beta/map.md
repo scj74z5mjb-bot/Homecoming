@@ -10,6 +10,21 @@ Wilmer: «Rediseño y una vez listo, con todos los features que yo quiero, pasar
 
 ## Al 26 oct: la lista del lunes
 
+**Al 26 oct, 3:30 p. m. CR: la v7.66.2 está en `beta-prueba`** (21:23Z; unión 15922ec de `proto/v7662` @ 298cb8a; aviso A097 de App; ESTADO en 4bad928). Trae:
+- los stickers 10 a 12 con colchón;
+- sin la píldora «Más abajo»;
+- la dona de 24 a 36 px;
+- cajitas en 9 hojas y en 2 pasos de Armá tu plan, con «Anotá un pago extra»;
+- los intereses de ejemplo de T089;
+- «set.» y «setiembre» (T087);
+- el arte nuevo de las tarjetas: carreta en Deudas, repisa en Tu plata y ventana A de noche en Hoy.
+
+No comprobado en iPhone. Queda abierto para Diseño: cómo sale la carreta en la bienvenida (paso 4) y la repisa en tres hojas; se le pregunta a Wilmer. En el kanban va la tarjeta `tab-v7662-iphone`, en «Para mirar en el iPhone».
+
+Lo que sigue: el PRO (v7.70: `tourtest` y el punto 1 de Choques), «Ya pagué» en el recorrido, el «¿Ya pagaste?» binario, el sello «PRO» con Weave y los stickers 09, 13, 15 y 16 en la app. Para la nativa: Liquid Glass.
+
+Lo de abajo es la lista de la mañana; queda como historia.
+
 La pausa por el límite de la semana (Wilmer, 21 oct, 3:30 a. m. CR: «A perfecto así me quedan créditos para luego», T085) terminó el lunes 26 oct a las 7:00 a. m. CR (13:00Z). Contra App 51bab5f, `beta-prueba` 6156226 y el libro hasta T086.
 
 **Hecho:** v7.60 a v7.66, y la v7.66.1 en `beta-prueba` (21 oct, 8:22 a. m. CR). Wilmer, 26 oct: «la 7.66.1 tiene puntos interesantes pero por ahora es funcional y puede seguir adelante» (T086).
