@@ -2897,7 +2897,7 @@ El consejo del recorrido de Tu plata (`ct_mn1_b` y `ct_mn1n_b`, aprobados en 6o.
 | ES | Tu ahorro de emergencia sigue aquí, más abajo. | Tu ahorro de emergencia está abajo. |
 | EN | Your emergency savings are still here, further down. | Your emergency savings are further down. |
 
-Sin coma entre sujeto y verbo, como confirmó Wilmer. El inglés lo revisa Wilmer después (lista de 24 h). Corrección del inglés en la revisión (21 oct): primero quedó «Your emergency savings are below.», pero «savings are below» suelto se lee como «por debajo de la meta»; queda «further down». El español no cambia. `pp_ct_mn1_b` es del PRO y no está en esta rama.
+Sin coma entre sujeto y verbo, como confirmó Wilmer. El inglés lo revisa Wilmer después (lista de 24 h). Corrección del inglés en la revisión (21 oct): primero quedó «Your emergency savings are below.», pero «savings are below» suelto se lee como «por debajo de la meta»; queda «further down». El español no cambia. `pp_ct_mn1_b` es del PRO y no está en esta rama. Al unir la v7.66.1 en el PRO (26 oct), `pp_ct_mn1_b` cambia su última oración igual, en español y en inglés: «Tu ahorro de emergencia está abajo.» / «Your emergency savings are further down.».
 
 ### 6p.7 · «Marzo» con mayúscula en la cajita «Mes» del gasto del año — DECIDIDO (Wilmer, 21 oct, 08:53:42Z: aceptó que los meses dentro de frases van en minúscula; 08:54:17Z, sobre la hoja «Gasto del año · Riteve», cajita «Mes · marzo»: «Aqui si quiero»)
 
