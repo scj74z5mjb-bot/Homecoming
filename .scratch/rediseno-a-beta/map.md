@@ -23,6 +23,12 @@ No comprobado en iPhone. Queda abierto: cómo sale la carreta en la bienvenida (
 
 Lo que sigue: el PRO (v7.70: `tourtest` y el punto 1 de Choques), «Ya pagué» en el recorrido, el «¿Ya pagaste?» binario, el sello «PRO» con Weave. Para la nativa: Liquid Glass. Los stickers 09, 13, 15 y 16 ya están en la app desde el 15 oct (App, 26 oct 16:03Z; `app/stk/` en `beta-prueba` los trae).
 
+**Al 26 oct, 5:48 p. m. CR** (App a las 23:47Z, por la directora; ESTADO de App f74577c; los commits los comprobó Tablero en git):
+- **v7.66.3 «Volver al de antes»**: lista en `proto/v7663-arte` @ 8369e03 (spec 6r.8), con el revisor en verde. **No está publicada:** espera la tarjeta de Wilmer.
+- **v7.66.2 en la bienvenida**: unida en `proto/v772-sobre-766` (ff27316), con las pruebas en verde.
+- **PRO, `tourtest`**: 21 de 24 con el arreglo, unido en `proto/v770` (612ed51). Un agente cierra las 3 caídas que quedan en `proto/v770-tour`. Una prueba que falla 3 de 24 no está en verde.
+- **PRO**: App está uniendo la v7.66.2 en `proto/v770`.
+
 Lo de abajo es la lista de la mañana; queda como historia.
 
 La pausa por el límite de la semana (Wilmer, 21 oct, 3:30 a. m. CR: «A perfecto así me quedan créditos para luego», T085) terminó el lunes 26 oct a las 7:00 a. m. CR (13:00Z). Contra App 51bab5f, `beta-prueba` 6156226 y el libro hasta T086.
