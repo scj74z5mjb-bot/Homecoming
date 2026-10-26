@@ -3011,6 +3011,9 @@ Los 5 pagos de `sample()` traían intereses escritos a mano que no cuadran con l
 - p6 Tarjeta BAC, 5 set: 17,000 → 22,136
 La copia del ejemplo en `pruebas/rtest.py` cambia igual. Lo que se ve cambiar: BAC «Bajó» 244,000 → 232,295; Popular 139,000 → 134,956; Carro 109,000 → 107,800; las horas de vuelta a casa del ejemplo, 58 → 56. Prueba: `pruebas/ejemplotest.py` (la de docs/investigacion/2026-10-21/intereses-ejemplo/, movida a la suite): el interés guardado de cada pago tiene que ser igual a la regla de la app, a lo que pondría «Ya pagué» anotándolos en orden y a la cuenta aparte en Python; los saldos tienen que cerrar en los de hoy. Falla con 2ff4a95 en los 5 pagos.
 
+### 6r.6 · «set.» y «setiembre» — DECIDIDO (Wilmer, 26 oct, 9:53 a. m. CR = 15:53:41Z, tarjeta del kanban app-p24: «A»)
+En español, setiembre se escribe «setiembre» y su forma corta es «set.», en todas las fechas que salen del diccionario (`month_names` y `months_abbr`). Reemplaza «sept.» y «septiembre» del 15 oct (spec 8e 11 B, v7.63). El inglés no cambia («September», «Sep»). La fecha del respaldo en Ajustes (`toLocaleDateString` con es-CR) no sale del diccionario y se cambia aparte. Prueba: `pruebas/v763/t11.py` pasa a esperar «set. 2027» y «setiembre de 2027»; falla con 97df6a7. Las otras pruebas que copian la lista de meses se ponen al día.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
