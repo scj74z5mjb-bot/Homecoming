@@ -10,6 +10,7 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
   k7-pago          6r.4 d  «Cuánto pago al mes»: «Tus pagos · al mes» arriba, la pregunta sola, «Al mes, en total» debajo del campo   falla: frases
   k8-cuotas        6r.4 e  la hoja «Tus cuotas»: una cajita «Al mes · ₡…» (del ancho de las filas) en vez de «Tus cuotas · ₡… al mes»   falla: la línea
   k9-anual         6r.4 f  el gasto del año: «Si empezás hoy de cero…» a 12 px de las cajitas (la frase de 6p.8 igual)   falla: 0 px
+  k10-anuales      6r.4 j  Tu plata › «Gastos del año»: una cajita papel «Apartá al mes · ₡… · y ninguno te agarra desprevenido»   falla: la frase
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -22,7 +23,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
 from _v7662 import correr_casos  # noqa: E402
 
-NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual']
+NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
 
 if __name__ == '__main__':

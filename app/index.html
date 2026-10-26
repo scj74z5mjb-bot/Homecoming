@@ -517,6 +517,7 @@ body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:n
 body.compacta #mnTop{margin-bottom:12px}
 /* v7.64 · spec P21 (L32 4b; 6m.2; 8e 10 A) · las dos cajitas del ahorro en color papel con borde --hair */
 #fundCard .cajitas{margin-top:16px}
+#yearlyCaj{clear:both;margin:14px 0 8px} /* v7.66.2 · spec 6r.4 j · debajo del dibujo de la esquina, del ancho de las filas */
 .cajitas.papel .cajita{background:var(--ink);border-color:var(--hair)}
 #fundBtns{margin-top:14px}
 /* v7.64 · spec 6m.2 c (LENGUAJE 18; P22) · en las hojas, las cajitas van celestes y solo muestran (no abren nada) */
@@ -1031,7 +1032,7 @@ es:{
   sav_goal_done:"Ya tenés 3 meses cubiertos. La siguiente meta son 6.", sn_miss:"Te faltan", sn_when:"Llegás", sn_next_goal:"Siguiente meta", sn_nomo_tip:"El día de pago, apartá lo que puedas.", /* v7.66.2 · spec 6r.4 a y m · pedazos de sav_goal y sav_goal_nomo para las cajitas de «Siguiente paso» */
   sav_add:"Agregué", sav_need_ess:"Anotá lo básico para saber cuántos meses te cubre tu ahorro de emergencia.", sav_use_over:"No podés usar más de lo que tenés ahorrado ({fund}).", fl_open:"Entradas y salidas", fl_h:"Entradas y salidas", fl_sub:"Lo que agregaste y lo que usaste de tu ahorro de emergencia.", fl_start:"Lo que ya tenías", fl_start_sub:"Antes de anotar", fl_now:"Tenés hoy", fl_empty:"Nada anotado todavía.", fl_undo:"Deshacer el último", fl_undo_confirm:"¿Deshacer {amount}? El ahorro vuelve a como estaba.", date_long:"{day} de {month} de {year}", sav_use:"Usé",
   yearly_h:"Los que llegan una vez al año",
-  yearly_sub:"Apartá <strong>{monthly}</strong> al mes y ninguno te agarra desprevenido.",
+  yearly_sub:"Apartá <strong>{monthly}</strong> al mes y ninguno te agarra desprevenido.", yearly_sub_tail:"y ninguno te agarra desprevenido" /* v7.66.2 · spec 6r.4 j y m · el pedazo de yearly_sub que va debajo del monto */,
   yearly_empty:"Marchamo, Riteve, entrada a clases, regalos de diciembre. Anotalos y te decimos cuánto guardar al mes.",
   add_yearly:"Agregar un gasto del año",
   agui_h:"Tu aguinaldo",
@@ -1439,7 +1440,7 @@ en:{
   sav_goal_done:"You already have 3 months covered. The next goal is 6.", sn_miss:"Still to go", sn_when:"You get there", sn_next_goal:"Next goal", sn_nomo_tip:"On payday, set aside what you can.", /* v7.66.2 · spec 6r.4 a y m · pedazos de sav_goal y sav_goal_nomo para las cajitas de «Siguiente paso» */
   sav_add:"I added", sav_need_ess:"Add your essentials to see how many months your emergency savings cover.", sav_use_over:"You can't use more than you have saved ({fund}).", fl_open:"Money in and out", fl_h:"Money in and out", fl_sub:"What you added to and used from your emergency savings.", fl_start:"What you already had", fl_start_sub:"Before logging", fl_now:"You have today", fl_empty:"Nothing logged yet.", fl_undo:"Undo the last one", fl_undo_confirm:"Undo {amount}? Your savings go back to how they were.", date_long:"{month} {day}, {year}", sav_use:"I used",
   yearly_h:"The ones that come once a year",
-  yearly_sub:"Set aside <strong>{monthly}</strong> a month and none of them catches you off guard.",
+  yearly_sub:"Set aside <strong>{monthly}</strong> a month and none of them catches you off guard.", yearly_sub_tail:"and none of them catches you off guard" /* v7.66.2 · spec 6r.4 j y m */,
   yearly_empty:"Car tax, inspection, school start, December gifts. Write them down and we tell you how much to set aside each month.",
   add_yearly:"Add a yearly cost",
   agui_h:"Your aguinaldo",
@@ -2129,7 +2130,7 @@ function vSavings(){
     ${e>0?`<div class="bar thick fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
     <div class="btnrow" id="fundBtns"><button class="btn soft" data-action="fund" data-k="add">${t('sav_add')}</button><button class="btn soft" data-action="fund" data-k="use">${t('sav_use')}</button></div>
     ${(c=>c.length?`<div class="cajitas papel${c.length===1?' uno':''}" id="fundCajitas">${c.join('')}</div>`:'')([e>0?cajita('savNext','sav-next','',t(sn.done?'goal_done':'sav_next_eb'),money(sn.amt),missHTML(sn.sub)):'',fm||f>0?cajita('flOpen','fund-log','',t('fl_open'),String(fm),''):''].filter(Boolean)) /* v7.64 · spec P21 (L32 4b-a; Q12) · «Agregué» y «Usé» debajo de la barra; debajo, «Siguiente paso ›» (abre su hoja con la frase larga) y «Entradas y salidas ›» con cuántas hay, en color papel */}</section>
-  <section class="card" id="yearlyCard"><span class="card-art">${art('receipt')}</span><div class="eyebrow">${t('eb_yearly')}</div><h2>${t('yearly_h')}</h2><p class="body" style="margin-bottom:8px">${S.yearly.length?t('yearly_sub',{monthly:money(ym)}):t('yearly_empty')}</p>
+  <section class="card" id="yearlyCard"><span class="card-art">${art('receipt')}</span><div class="eyebrow">${t('eb_yearly')}</div><h2>${t('yearly_h')}</h2>${S.yearly.length?`<div class="cajitas papel uno" id="yearlyCaj">${cajita('','','',t('yv_monthly'),money(ym),t('yearly_sub_tail'))}</div>`:`<p class="body" style="margin-bottom:8px">${t('yearly_empty')}</p>`}${'' /* v7.66.2 · spec 6r.4 j · lo de apartar al mes en una cajita color papel (dentro de la tarjeta, 6m.2 b) con el rótulo de la hoja del gasto del año; sin gastos, la frase de siempre */}
     ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}<small>${gone?t('yv_once'):t('per_mo_amt',{amount:money(y.amount/12)}) /* v7.51 · R2-10 · R6-06 */}</small></div><span class="chev">›</span></button>`;}).join('')}
     <button class="add" data-action="yearly" data-id="">+ ${t('add_yearly')}</button></section>
   ${door('tour',t('ct_help'),'how',' data-tt="savings"')}`; /* v7.63 · spec 6m.11 */
