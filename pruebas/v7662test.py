@@ -6,6 +6,7 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
   k3-dona          6r.3  la dona de «Debés en total» con trazo de 36 (antes 24), el borde de afuera igual, el centro sin chocar a 320/390/440   falla: 24
   k4-sigpaso       6r.4 a  la hoja «Siguiente paso» en cajitas (Tenés hoy · Te faltan / Ahorro al mes · Llegás), sin la frase   falla: solo la frase
   k5-extra         6r.4 b  «Anotar un pago extra» con las cajitas de «Ya pagué» (Bajó la deuda · Horas a casa), sin la frase pay_preview   falla: la frase
+  k6-deuda         6r.4 c  la hoja de una deuda: «Sus datos» en cajitas 2 × 2 (también a 320), «Cambiar» de 44 px; préstamo con la póliza ancha   falla: filas
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -18,7 +19,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
 from _v7662 import correr_casos  # noqa: E402
 
-NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra']
+NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
 
 if __name__ == '__main__':
