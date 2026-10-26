@@ -13,3 +13,9 @@ Pedido de Wilmer (21 oct 20:18:18Z): 4 opciones para Deudas y 4 para Tu plata, e
 - La raya gruesa venía del arte: la jamba derecha quedó durazno. `jamba_noche.py` la recolorea (v2), pero Wilmer pidió regenerar (26 oct 15:36Z: «esas líneas están bien mal pintadas»).
 - Regenerada con tarjeta (15:36:37Z, «Dos versiones», 10 créditos), desde el día aprobado y la noche aprobada como guía. Versión 1: la jamba siguió durazno y el fondo salió papel, se descarta. Versión 2: jamba azul y contornos limpios, pero el azul del telón y los cerros sale más grisáceo (telón #465BA7 contra #2A53B1) y el reflejo del sol en el agua sale borroso. Marco, sol y taza en el mismo lugar. Comparación: `hoy-noche/reflejo-aprobada-vs-nueva.jpg`.
 - `fondo_transparente.py` le quita el fondo blanco (42,4 % transparente, igual que la aprobada: 42,6 %). Resultado: `/mnt/project-files/diseno/franjas-26oct/hoy-noche/regenerada/noche-2-transparente.png`.
+
+## Tu plata: 4 opciones más (26 oct, 16:18Z)
+Wil (16:15Z): «probemos el chorreador, si no me gustara, buscamos algo… un fondo que no necesariamente tenga que ser tico… que llene el espacio de esa tarjeta». 16:17Z: «apruebo y dame todas plus el chorreador».
+- T5 repisa, T6 matas, T7 flores, T8 bahía. Prompts en `prompts-opciones.json`.
+- T6 y T8 traían el dibujo muy abajo; la franja mostraba casi solo la ventana. Se acercaron (cajas en `encuadres_T`). Quedan a 1200×896 y en la tarjeta se estiran a 1320 px: un poco más blandas.
+- Recomendada: repisa (llena la franja de borde a borde sin acercar). Espera la elección de Wil.
