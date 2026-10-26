@@ -97,11 +97,11 @@ _BASE = {
     'yearly': [{'id': 'y1', 'name': 'Marchamo', 'amount': 210000, 'month': 12}, {'id': 'y2', 'name': 'Riteve', 'amount': 14500, 'month': 3},
                {'id': 'y3', 'name': 'Regalos de diciembre', 'amount': 120000, 'month': 12}],
     'aguinaldo': 0,
-    'payments': [{'id': 'p1', 'debt': 'd2', 'date': '2026-08-15', 'total': 165000, 'interest': 96000, 'ins': 0},
-                 {'id': 'p2', 'debt': 'd3', 'date': '2026-08-20', 'total': 215000, 'interest': 88000, 'ins': 18000},
-                 {'id': 'p3', 'debt': 'd1', 'date': '2026-08-05', 'total': 140000, 'interest': 19000, 'ins': 0},
-                 {'id': 'p4', 'debt': 'd2', 'date': '2026-09-15', 'total': 165000, 'interest': 95000, 'ins': 0},
-                 {'id': 'p6', 'debt': 'd1', 'date': '2026-09-05', 'total': 140000, 'interest': 17000, 'ins': 0}],
+    'payments': [{'id': 'p1', 'debt': 'd2', 'date': '2026-08-15', 'total': 165000, 'interest': 98024, 'ins': 0},
+                 {'id': 'p2', 'debt': 'd3', 'date': '2026-08-20', 'total': 215000, 'interest': 89200, 'ins': 18000},
+                 {'id': 'p3', 'debt': 'd1', 'date': '2026-08-05', 'total': 140000, 'interest': 25569, 'ins': 0},
+                 {'id': 'p4', 'debt': 'd2', 'date': '2026-09-15', 'total': 165000, 'interest': 97020, 'ins': 0},
+                 {'id': 'p6', 'debt': 'd1', 'date': '2026-09-05', 'total': 140000, 'interest': 22136, 'ins': 0}],
     'toured': True, 'tips': TIPS}
 
 
