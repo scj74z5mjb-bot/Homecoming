@@ -10,7 +10,7 @@ Wilmer: «Rediseño y una vez listo, con todos los features que yo quiero, pasar
 
 ## Al 26 oct: la lista del lunes
 
-**Al 26 oct, 3:30 p. m. CR: la v7.66.2 está en `beta-prueba`** (21:23Z; unión 15922ec de `proto/v7662` @ 298cb8a; aviso A097 de App; ESTADO en 4bad928). Trae:
+**Al 26 oct, 3:26 p. m. CR: la v7.66.2 está en `beta-prueba`** (21:23Z; unión 15922ec de `proto/v7662` @ 298cb8a; aviso A097 de App; ESTADO en 4bad928). Trae:
 - los stickers 10 a 12 con colchón;
 - sin la píldora «Más abajo»;
 - la dona de 24 a 36 px;
