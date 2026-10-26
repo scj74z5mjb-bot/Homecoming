@@ -78,6 +78,7 @@ dialog::backdrop{background:rgba(10,12,18,.88)}
     <div class="lab">Cómo contestar</div>
     <p>Son 4 preguntas. Tocá una letra en cada una. Abajo sale tu respuesta lista para copiar.</p>
     <p class="nota">La marcada en azul es la que recomiendo. Tocá una foto para verla grande.</p>
+    <p class="nota">Las fotos con el PRO son de la versión que estoy armando. Todavía no está en tu iPhone.</p>
   </div>
 </div>
 
@@ -97,6 +98,7 @@ dialog::backdrop{background:rgba(10,12,18,.88)}
     <div class="caja rec">
       <div class="lab">Sí · recomendada</div>
       <p class="t">La quito del consejo. Sale una vez, en «Tu mes».</p>
+      <p class="cuesta"><b>Cuesta:</b> un texto nuevo del consejo, en español y en inglés.</p>
       <div class="fotos uno"><figure><button class="zoom" type="button"><img src="fotos/q1-consejo-si.webp" alt="Maqueta: el consejo Tu mes sin la frase del ✓" width="880" height="1912" loading="lazy"></button><figcaption>El consejo, sin la frase <span class="tag">maqueta</span></figcaption></figure></div>
     </div>
     <div class="caja">
@@ -107,7 +109,7 @@ dialog::backdrop{background:rgba(10,12,18,.88)}
   </div>
   <div class="caja">
     <div class="lab">Sin el PRO no cambia nada</div>
-    <p class="nota">Sin el PRO, o con el PRO pero sin lo básico anotado, «Tu mes» no trae la frase. Ahí el consejo la sigue diciendo.</p>
+    <p class="nota">Sin el PRO, o con el PRO pero sin lo básico o lo que te llega anotado, «Tu mes» no trae la frase. Ahí el consejo la sigue diciendo.</p>
   </div>
   <div class="pick" role="group" aria-label="Pregunta 1" data-q="1"><span class="pl">1</span><button type="button" data-v="Sí" aria-pressed="true">Sí</button><button type="button" data-v="No" aria-pressed="false">No</button></div>
 </section>
@@ -140,7 +142,7 @@ dialog::backdrop{background:rgba(10,12,18,.88)}
       <div class="lab">A</div>
       <p class="t">Para todos, con y sin el PRO.</p>
       <div class="fotos uno"><figure><button class="zoom" type="button"><img src="fotos/q2-a-sinpro.webp" alt="Maqueta: Tu mes sin el PRO con barritas solo en Tus deudas y Ahorro" width="880" height="1912" loading="lazy"></button><figcaption>Sin el PRO: solo salen dos <span class="tag">maqueta</span></figcaption></figure></div>
-      <p class="cuesta"><b>Cuesta:</b> la lista se ve dispareja, dos filas con barrita y dos sin. Y el PRO pierde algo de lo que se paga (precio que se piensa: US$4,99 al mes).</p>
+      <p class="cuesta"><b>Cuesta:</b> la lista se ve dispareja, dos filas con barrita y dos sin. Y el PRO pierde algo de lo que se paga (precio candidato: US$4,99 al mes, sin decidir).</p>
     </div>
   </div>
   <div class="pick" role="group" aria-label="Pregunta 2" data-q="2"><span class="pl">2</span><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="B" aria-pressed="true">B</button></div>
@@ -166,7 +168,7 @@ dialog::backdrop{background:rgba(10,12,18,.88)}
         <figure><button class="zoom" type="button"><img src="fotos/q3-a-dia.webp" alt="Maqueta A de día: la hoja abajo y las filas de Ajustes atrás, oscurecidas" width="880" height="1912" loading="lazy"></button><figcaption>De día <span class="tag">maqueta</span></figcaption></figure>
         <figure><button class="zoom" type="button"><img src="fotos/q3-a-noche.webp" alt="Maqueta A de noche: la hoja abajo y las filas de Ajustes atrás, oscurecidas" width="880" height="1912" loading="lazy"></button><figcaption>De noche <span class="tag">maqueta</span></figcaption></figure>
       </div>
-      <p class="cuesta"><b>Por qué:</b> es la misma hoja de toda la app. Solo deja de esconder lo de atrás. El nombre del dato sale dos veces: en la fila y en la hoja.</p>
+      <p class="cuesta"><b>Por qué:</b> es la misma hoja de toda la app. Deja de esconder lo de atrás. De noche oscurece más que hoy, como en la foto. El nombre del dato sale dos veces: en la fila y en la hoja.</p>
     </div>
     <div class="caja">
       <div class="lab">B</div>
@@ -175,7 +177,7 @@ dialog::backdrop{background:rgba(10,12,18,.88)}
         <figure><button class="zoom" type="button"><img src="fotos/q3-b-dia.webp" alt="Maqueta B de día: ventanita al centro sobre Ajustes oscurecido" width="880" height="1912" loading="lazy"></button><figcaption>De día <span class="tag">maqueta</span></figcaption></figure>
         <figure><button class="zoom" type="button"><img src="fotos/q3-b-noche.webp" alt="Maqueta B de noche: ventanita al centro sobre Ajustes oscurecido" width="880" height="1912" loading="lazy"></button><figcaption>De noche <span class="tag">maqueta</span></figcaption></figure>
       </div>
-      <p class="cuesta"><b>Cuesta:</b> la ventanita de verdad de iPhone es solo para apps de la tienda. Esta es una copia hecha en la web, y es una forma nueva solo para Ajustes.</p>
+      <p class="cuesta"><b>Cuesta:</b> desde la web, la ventanita de iPhone no sale con nuestro diseño. Esta es una copia hecha en la web, y es una forma nueva solo para Ajustes.</p>
     </div>
   </div>
   <div class="caja ojo">
@@ -193,6 +195,7 @@ dialog::backdrop{background:rgba(10,12,18,.88)}
     <div class="caja ojo">
       <div class="lab">El «Sí» ya lo elegiste</div>
       <p>En la tanda del 21 (2 B·a), «Sí» abre «Pagos de noviembre» para anotar cada pago. Si solo quitara la tarjeta, no anota nada y el 1 de noviembre la app te pide otra vez lo pagado. Por eso, en las tres, «Sí» queda así.</p>
+      <p class="nota">Si querés que «Sí» solo quite la tarjeta, escribilo en la respuesta.</p>
       <div class="fotos uno"><figure><button class="zoom" type="button"><img src="fotos/q4-si-hoja.webp" alt="Maqueta: al tocar Sí se abre Pagos de noviembre" width="880" height="2034" loading="lazy"></button><figcaption>«Sí» abre la hoja <span class="tag">maqueta</span></figcaption></figure></div>
     </div>
     <div class="caja">
