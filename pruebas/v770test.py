@@ -23,6 +23,8 @@ construye (regla 12: se dice en _v770.py); los números salen del modelo o de lo
             ni cortado), 320/375/390/440, día y noche, ES/EN; correrla con las dos letras                    falla con 0a2f2ed
   t70-c06   6m.2 y 70-Q24: en cada cajita el número a 12 px o menos del texto del rótulo (también «Spent» al lado de «You have left
             today»), y los números de cada pareja a la misma altura (¿Y si…? también), 320/375/390/440, día y noche, ES/EN, dos letras   falla con b8f651e
+  t70-t01   6p.6 (nota del 26 oct): pp_ct_mn1_b termina como ct_mn1_b («Tu ahorro de emergencia está abajo.» / «…further down.»),
+            en el diccionario y en el consejo de Tu plata con el PRO, ES/EN                                     falla con 94034cb
 
 Mutantes: python v770/mutantes.py [NOMBRE,...] corre cada mutante sobre una copia de app/ y espera que su prueba falle.
 
@@ -37,7 +39,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v770'))
 from _v770 import correr_casos  # noqa: E402
 
-NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8', 't70-c01', 't70-c02', 't70-c03', 't70-c04', 't70-c05', 't70-c06']
+NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8', 't70-c01', 't70-c02', 't70-c03', 't70-c04', 't70-c05', 't70-c06', 't70-t01']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v770', n + '.py'))]
 
 if __name__ == '__main__':
