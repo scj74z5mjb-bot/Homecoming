@@ -86,7 +86,7 @@ Pasos cerrados (13 oct, 1:30 p. m.: 6 de 29; el cuadro de cada paso está en su 
 - [Quién revisa el inglés](issues/10-quien-revisa-el-ingles.md): Marco, primo de Wilmer, después de una pasada con el modelo grande; una vez, al final (v7.74, antes del ensayo).
 
 Cerrado el 26 oct:
-- [Stickers 09, 13, 15 y 16](issues/20-stickers-astra.md): hechos con Weave el 15 oct y aprobados ese día (STK-VB, STK-VB2). Los integra App.
+- [Stickers 09, 13, 15 y 16](issues/20-stickers-astra.md): hechos con Weave el 15 oct y aprobados ese día (STK-VB, STK-VB2). Están en la app desde el 15 oct.
 
 Contestadas fuera del mapa que destraban pasos:
 - Tu plan opción 1 va en la v7.61: libro **PM14 «a»** (Diseño).
