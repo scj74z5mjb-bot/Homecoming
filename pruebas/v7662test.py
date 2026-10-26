@@ -6,7 +6,7 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
   k3-dona          6r.3  la dona de «Debés en total» con trazo de 36 (antes 24), el borde de afuera igual, el centro sin chocar a 320/390/440   falla: 24
   k4-sigpaso       6r.4 a  la hoja «Siguiente paso» en cajitas (Tenés hoy · Te faltan / Ahorro al mes · Llegás), sin la frase   falla: solo la frase
   k5-extra         6r.4 b  «Anotar un pago extra» con las cajitas de «Ya pagué» (Bajó la deuda · Horas a casa), sin la frase pay_preview   falla: la frase
-  k6-deuda         6r.4 c  la hoja de una deuda: «Sus datos» en cajitas 2 × 2 (también a 320), «Cambiar» de 44 px; préstamo con la póliza ancha   falla: filas
+  k6-deuda         6r.4 c  la hoja de una deuda: «Sus datos» en cajitas 2 × 2 (en columna debajo de 360, 6m.2), «Cambiar» de 44 px; préstamo con la póliza ancha   falla: filas
   k7-pago          6r.4 d  «Cuánto pago al mes»: «Tus pagos · al mes» arriba, la pregunta sola, «Al mes, en total» debajo del campo   falla: frases
   k8-cuotas        6r.4 e  la hoja «Tus cuotas»: una cajita «Al mes · ₡…» (del ancho de las filas) en vez de «Tus cuotas · ₡… al mes»   falla: la línea
   k9-anual         6r.4 f  el gasto del año: «Si empezás hoy de cero…» a 12 px de las cajitas (la frase de 6p.8 igual)   falla: 0 px
