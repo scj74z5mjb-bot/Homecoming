@@ -21,7 +21,7 @@ PREFIJO = 'const WEBP='
 # ni lo demás que es crema de día.
 PIEZAS = {
     'calendar': (0.62, 0.05, 1.00, 0.80),
-    'wallet': (0.66, 0.55, 1.00, 0.95),
+    # 'wallet' salió en la v7.66.2 (spec 6r.7): la billetera ya no está en la app (wallet es la repisa); correr esto otra vez le devolvía la billetera vieja de noche
     # v7.29 (spec 6e8): la puerta de «¿Y si…?» es blanca de día; de noche también
     'umbrella': (0.55, 0.00, 0.93, 0.97),
     # v7.35 (spec 6e9 E): el papelito de «Gastos que vienen una vez al año» y el avioncito de papel del aguinaldo
