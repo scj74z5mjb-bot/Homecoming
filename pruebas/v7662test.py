@@ -3,6 +3,7 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
 
   k1-colchon       6r.1  los stickers 10, 11 y 12 de la app son los del colchón (md5 de los PNG y píxeles del mapa WEBP y de app/stk)   falla: cojines
   k2-sin-masabajo  6r.2  la píldora «Más abajo» no sale en ninguna pantalla (4 pestañas, Ajustes, bienvenida, Armá tu plan; 320 y 390; ES y EN)   falla: sale
+  k3-dona          6r.3  la dona de «Debés en total» con trazo de 36 (antes 24), el borde de afuera igual, el centro sin chocar a 320/390/440   falla: 24
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -15,7 +16,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
 from _v7662 import correr_casos  # noqa: E402
 
-NOMBRES = ['k1-colchon', 'k2-sin-masabajo']
+NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
 
 if __name__ == '__main__':

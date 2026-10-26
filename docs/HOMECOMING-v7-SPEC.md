@@ -2981,6 +2981,24 @@ Medido (26 oct): con la v7.66.1 la prueba falla por el md5; con los PNG nuevos c
 - `pruebas/lista6l/l21.py` (D2, «se va sola a los 6,5 s»), `l22.py` (control «bajar la esconde y subir la trae»), `l23.py` (no tapa los avisos; la guardia c06 pedía que saliera en la primera pantalla de la bienvenida) y `l29.py` (control «el reloj de una pantalla no acorta la de otra»): las cuatro piden ahora que no salga, con el vigía del reloj de la página donde lo usaban, y con su control de que la página sigue más abajo.
 - Sin cambio: `pruebas/v762/abc762.py` fila 13 (desde la v7.64 ya pedía que no saliera en Hoy; sin `#moreCue` sigue igual) y `pruebas/v763/p13.py` (solo saltaba `#moreCue` al medir).
 
+### 6r.3 · La dona más gruesa — DECIDIDO (Wilmer, 26 oct, 09:38:00Z: «El slider de las opciones de abajo y también quiero que el gráfico de dona sea mas grueso»)
+
+Lo del «slider de las opciones de abajo» (la barra de pestañas con vidrio líquido de Apple) es para la app nativa y no entra aquí.
+
+**Dónde está la dona:** una sola, en la hoja «Lo que debés, deuda por deuda» (6m.5), que se abre desde «Debés en total › Ver deuda por deuda» en Deudas (y desde Hoy). En la pestaña Deudas no hay dona: la tarjeta «Debés en total» lleva el reloj de arena.
+
+**Antes:** trazo de 24 px en todos los anchos (`SW=24` en `shTotal`). El borde de afuera mide D = round(min(W·0,72, W − 96)), con W = max(240, min(ancho, 560) − 46): 178 px a 320, 198 a 340, 248 a 390 y 284 a 440.
+
+**Ahora: 36 px (1,5 veces), creciendo hacia adentro.** El borde de afuera, los % de los lados y el tamaño del dibujo no cambian; lo que se achica es el hueco del centro. Regla: grosor = máx(24, mín(36, piso(D/2 − 72))): el hueco del centro guarda por lo menos 72 px de radio, y nunca queda más delgado que hoy. Queda **36 a 360 px de ancho o más** (iPhone 13/14, Pro Max, 440), **27 a 340** y **24 a 320** (igual que antes).
+
+**Por qué así:** medido con los datos de ejemplo, lo más ancho del centro es un pedazo tocado («₡6,400,000 / 39% de lo / que debés / 763 h de trabajo»): la esquina de la caja de su último renglón queda a 64,5 px del centro. A 320 el hueco de adentro ya mide 65 px con 24 (0,5 px de aire), así que ahí no cabe más grosor sin tapar el número; para crecer hacia afuera habría que quitarle lugar a los % de los lados, que a 320 ya van justos (48 px por lado). El radio de adentro es D/2 − grosor: a 390 pasa de 100 a 88 px (aire 23,5) y a 440 de 118 a 106 (aire 41,5); a 340, de 75 a 72 (aire 7,5). Se nota bien más grueso y el centro sigue holgado. La zona que se toca de cada pedazo sigue siendo el trazo más 26 px.
+
+**Fotos (440×956, datos de ejemplo «base», de día y de noche, Deudas y la hoja):** `docs/investigacion/2026-10-26/dona/` (`antes-*` con la v7.66.1, `despues-*` con la v7.66.2; el guion es `fotos_dona.py`) y en `/mnt/project-files/app/v7662-dona/`. Las de la pestaña Deudas salen iguales antes y después (no tiene dona).
+
+**Prueba (`pruebas/v7662/k3-dona.py`):** con «base» y «cards», a 320×568, 340×640, 390×844 y 440×956 de día, 440 de noche y 320 y 390 en inglés: el trazo es el de la regla (36, 27 o 24) y en pantalla mide eso (escala 1); el borde de afuera es el de antes; el aro entra en la pantalla; con el total y con cada pedazo tocado, ningún renglón del centro pasa el radio de adentro (a 360 o más, con 4 px de aire); los % no caen sobre el aro (±2 px, como antes); control: con solo 30 px de hueco la medida choca. Falla con la v7.66.1 a 340, 390 y 440 (grosor 24); pasa con la v7.66.2. Aire medido (el peor de cada tamaño): 0,5 a 320 (2,8 en inglés; igual que en la v7.66.1), 7,5 a 340, 23,5 a 390 (25,8 en inglés) y 41,5 a 440, de día y de noche (caja de la letra, más grande que la letra dibujada).
+
+**No comprobado en iPhone:** cómo se ve el trazo nuevo con la letra de Apple (SF Pro) en el centro; las medidas son con la letra del contenedor.
+
 ---
 
 ## 7. Proceso
