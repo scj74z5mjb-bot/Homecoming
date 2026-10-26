@@ -23,4 +23,4 @@ Generar en Astra los stickers 09, 13, 15 y 16.
 
 ## Answer
 
-Hechos con Weave el 15 oct y aprobados por Wilmer ese día (libro STK-VB y STK-VB2, según la directora). Archivos en `/mnt/project-files/diseno/weave-15oct/listos/`. Ya no falta su visto bueno: los integra App (`herramientas/integrar_stickers.py`). Cerrado el 26 oct (T088).
+Hechos con Weave el 15 oct y aprobados por Wilmer ese día (libro STK-VB y STK-VB2, según la directora). Archivos en `/mnt/project-files/diseno/weave-15oct/listos/`. Ya no falta su visto bueno, y ya están en la app desde el 15 oct (App lo comprobó el 26 oct, 16:03Z; `app/stk/` en `beta-prueba` los trae). Cerrado el 26 oct (T088).

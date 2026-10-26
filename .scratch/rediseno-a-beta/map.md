@@ -19,9 +19,9 @@ Wilmer: «Rediseño y una vez listo, con todos los features que yo quiero, pasar
 - «set.» y «setiembre» (T087);
 - el arte nuevo de las tarjetas: carreta en Deudas, repisa en Tu plata y ventana A de noche en Hoy.
 
-No comprobado en iPhone. Queda abierto para Diseño: cómo sale la carreta en la bienvenida (paso 4) y la repisa en tres hojas; se le pregunta a Wilmer. En el kanban va la tarjeta `tab-v7662-iphone`, en «Para mirar en el iPhone».
+No comprobado en iPhone. Queda abierto: cómo sale la carreta en la bienvenida (paso 4) y la repisa en tres hojas; la pregunta ya está en una tarjeta del hilo de App. En el kanban va la tarjeta `tab-v7662-iphone`, en «Para mirar en el iPhone».
 
-Lo que sigue: el PRO (v7.70: `tourtest` y el punto 1 de Choques), «Ya pagué» en el recorrido, el «¿Ya pagaste?» binario, el sello «PRO» con Weave y los stickers 09, 13, 15 y 16 en la app. Para la nativa: Liquid Glass.
+Lo que sigue: el PRO (v7.70: `tourtest` y el punto 1 de Choques), «Ya pagué» en el recorrido, el «¿Ya pagaste?» binario, el sello «PRO» con Weave. Para la nativa: Liquid Glass. Los stickers 09, 13, 15 y 16 ya están en la app desde el 15 oct (App, 26 oct 16:03Z; `app/stk/` en `beta-prueba` los trae).
 
 Lo de abajo es la lista de la mañana; queda como historia.
 
@@ -38,7 +38,7 @@ La pausa por el límite de la semana (Wilmer, 21 oct, 3:30 a. m. CR: «A perfect
 - **«¿Ya pagaste?» binario** («Sí» / «Recordame»): la página con opciones, para que Wilmer decida. No se construye antes. Lleva App.
 - **Intereses de la deuda de ejemplo** (`sample()`, saldo de hoy en vez del de ese mes): propuesta a Revisión. Lleva App.
 - **Stickers 10, 11 y 12 con colchones:** Weave aprobado (15 créditos, 21 oct); Wilmer aprueba los dibujos antes de la app. Lleva Diseño.
-- **Todo el arte va con Weave; Astra ya no se usa** (Wilmer, 26 oct, 10:00 a. m. CR, T088). El sello «PRO» (paso 29) pasa a Diseño con Weave. Los stickers 09, 13, 15 y 16 (paso 20) ya están hechos con Weave y aprobados desde el 15 oct (STK-VB, STK-VB2): los integra App.
+- **Todo el arte va con Weave; Astra ya no se usa** (Wilmer, 26 oct, 10:00 a. m. CR, T088). El sello «PRO» (paso 29) pasa a Diseño con Weave. Los stickers 09, 13, 15 y 16 (paso 20) ya están hechos con Weave y aprobados desde el 15 oct (STK-VB, STK-VB2), y están en la app desde el 15 oct.
 
 **Nuevo del 26 oct** (T086; dónde entra lo decide App con Diseño):
 - Sin raya bajo «Más ›».
