@@ -8,7 +8,7 @@ from scipy import ndimage
 src, dst = sys.argv[1], sys.argv[2]
 a = np.asarray(Image.open(src).convert('RGBA')).copy()
 rgb = a[..., :3].astype(int)
-blanco = rgb.min(-1) > 232
+blanco = (rgb.min(-1) > 222) & ((rgb.max(-1) - rgb.min(-1)) < 30)   # blanco o papel #F6F1E7
 lab, _ = ndimage.label(blanco)
 borde = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
 fondo = np.isin(lab, borde[borde > 0])
