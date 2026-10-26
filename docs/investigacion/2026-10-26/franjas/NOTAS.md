@@ -24,3 +24,7 @@ Wil (16:15Z): «probemos el chorreador, si no me gustara, buscamos algo… un fo
 - El revisor midió que noche-4 seguía con la jamba durazno (5 px CSS a 440, sin los contornos). `jamba_franja.py` la recolorea al azul del postigo, solo en las filas donde está cerrada por tinta a los dos lados, más dos puntitas sueltas dentro de la franja (29.437 px, x 1830–1870, y 297–1331 de 2400×1792). No dibuja nada.
 - `fondo_transparente.py` se comía la línea crema de arriba de la ventana (pegada al fondo por la esquina). Ahora lo que una apertura de 6 px quita y tiene grosor medio ≤ 12 px vuelve a ser dibujo (22.688 px). Fila 308: 100 % opaca (antes 0 %).
 - Final: `final/hoy-ventana-noche.png` = noche-4 → jamba_franja → fondo_transparente. Copia anterior en `hoy-noche/hoy-ventana-noche-v1-con-jamba.png`.
+
+## Repisa sin monedas (26 oct, 16:35–16:45Z)
+Wil 16:35Z: «no tiene sentido tener monedas en una repisa… son detalles que humanamente no tienen sentido». Las monedas venían de mi prompt de T5 («some holding coins»). Lección: en arte de «lo que te queda», nada de dinero suelto donde no tiene sentido; pensar si la escena es creíble.
+- T5b (edición general): no sirvió. T5c (frascos nombrados por lugar): sin monedas. Papel corregido por canal (solo color). Archivo: `opciones/T5c-repisa-papel.png`.

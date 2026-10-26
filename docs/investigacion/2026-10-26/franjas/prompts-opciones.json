@@ -91,5 +91,17 @@
    1631
   ],
   "nota": "caja (x0,y0,x1,y1) sobre 2400x1792; 1200x896 se ve un poco más blando en la tarjeta (se estira a 1320 px)"
+ },
+ "T5b_sin_monedas": {
+  "hora": "2026-10-26T16:37Z",
+  "base": "T5_repisa",
+  "prompt": "Edit Image 1 with exactly one kind of change: every glass jar that holds coins must instead hold food from a Costa Rican pantry, such as red beans, black beans, white rice, coffee beans or pasta. Draw the food in the same flat style and palette as the other jars in the picture. Keep everything else in Image 1 exactly as it is: the shelves, every jar's shape, size and position, the lids, the clay pots, the folded cloths, the jugs, the plants, the light, the outlines, the colors and the full-bleed composition. There must be no coins, no money and no round flat discs anywhere in the picture. No text, no letters, no labels, no numbers.",
+  "resultado": "cambió frascos de frijoles; los tres de monedas quedaron como discos con puntitos (galletas o monedas). No sirve."
+ },
+ "T5c_frascos_nombrados": {
+  "hora": "2026-10-26T16:40Z",
+  "base": "T5b_sin_monedas",
+  "prompt": "Edit Image 1. Three glass jars in Image 1 are filled with round flat discs that look like coins or cookies. Change only what is inside these three jars: 1) on the second shelf from the top, the jar just to the right of the small clay pot, left of the center of the picture: fill it with red beans; 2) on the same second shelf, the next, taller jar to its right: fill it with white rice; 3) on the third shelf from the top, the jar just to the right of the indigo plant on the left side: fill it with dark roasted coffee beans. The new contents are small, many and irregular, drawn in the same flat style, outlines and palette as the beans and rice in the other jars of Image 1. After the edit there are no round flat discs, no coins and no cookies anywhere in the picture. Keep everything else in Image 1 exactly as it is: every jar's shape, size, lid and position, the shelves, the clay pots, the cloths, the jugs, the plants, the light, the colors and the full-bleed composition. No text, no letters, no labels, no numbers.",
+  "resultado": "sin monedas. El papel salió un poco rosado (252,235,228); se corrigió por canal al papel de T5 (247,238,230): T5c-repisa-papel.png."
  }
 }
