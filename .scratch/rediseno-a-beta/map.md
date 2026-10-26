@@ -23,7 +23,7 @@ La pausa por el límite de la semana (Wilmer, 21 oct, 3:30 a. m. CR: «A perfect
 - **«¿Ya pagaste?» binario** («Sí» / «Recordame»): la página con opciones, para que Wilmer decida. No se construye antes. Lleva App.
 - **Intereses de la deuda de ejemplo** (`sample()`, saldo de hoy en vez del de ese mes): propuesta a Revisión. Lleva App.
 - **Stickers 10, 11 y 12 con colchones:** Weave aprobado (15 créditos, 21 oct); Wilmer aprueba los dibujos antes de la app. Lleva Diseño.
-- **Todo el arte va con Weave; Astra ya no se usa** (Wilmer, 26 oct, 10:00 a. m. CR, T088). El sello «PRO» (paso 29) pasa a Diseño con Weave. Los stickers 09, 13, 15 y 16 (paso 20) ya están hechos con Weave y aprobados desde el 15 oct.
+- **Todo el arte va con Weave; Astra ya no se usa** (Wilmer, 26 oct, 10:00 a. m. CR, T088). El sello «PRO» (paso 29) pasa a Diseño con Weave. Los stickers 09, 13, 15 y 16 (paso 20) ya están hechos con Weave y aprobados desde el 15 oct (STK-VB, STK-VB2): los integra App.
 
 **Nuevo del 26 oct** (T086; dónde entra lo decide App con Diseño):
 - Sin raya bajo «Más ›».
@@ -69,6 +69,9 @@ Pasos cerrados (13 oct, 1:30 p. m.: 6 de 29; el cuadro de cada paso está en su 
 - [Orden de versiones](issues/01-orden-de-versiones.md): Wilmer «A» (12 oct, chat App); en el spec de App (3caaa1d). v7.61 Tu plan … v7.74 U4.
 - [La O en su enlace](issues/28-publicar-la-o-cerrada.md): «solo ok, todavía no la pasés a mi enlace, hazlo cuando estés listo» (12 oct, 4:06 p. m., libro O-PUB). Diseño la pasa después del PRO, avisándole antes.
 - [Quién revisa el inglés](issues/10-quien-revisa-el-ingles.md): Marco, primo de Wilmer, después de una pasada con el modelo grande; una vez, al final (v7.74, antes del ensayo).
+
+Cerrado el 26 oct:
+- [Stickers 09, 13, 15 y 16](issues/20-stickers-astra.md): hechos con Weave el 15 oct y aprobados ese día (STK-VB, STK-VB2). Los integra App.
 
 Contestadas fuera del mapa que destraban pasos:
 - Tu plan opción 1 va en la v7.61: libro **PM14 «a»** (Diseño).

@@ -487,6 +487,6 @@ Queda (lectura de la directora; Tablero no vio las preguntas que contesta el pri
 - Queda:
   - Todo el arte va con Weave.
   - El sello «PRO» dorado pasa a Diseño, con Weave. Wilmer aprueba el dibujo antes de que entre a la app, igual que con el colchón.
-  - **Corrección (10:02 a. m. CR, Diseño por la directora):** los stickers 09, 13, 15 y 16 ya se hicieron con Weave el 15 oct y Wilmer los aprobó ese día. Están en `/mnt/project-files/diseno/weave-15oct/listos/` (Tablero comprobó los archivos, no la aprobación). La tarjeta y el paso 20 del mapa quedan cerrados.
+  - **Corrección (10:02 a. m. CR, Diseño por la directora):** los stickers 09, 13, 15 y 16 ya se hicieron con Weave el 15 oct y Wilmer los aprobó ese día. Están en `/mnt/project-files/diseno/weave-15oct/listos/` (libro STK-VB y STK-VB2; Tablero comprobó los archivos, no la aprobación). No falta su visto bueno: los integra App. La tarjeta y el paso 20 del mapa quedan cerrados.
   - Lo que dicen de Astra las secciones viejas de este archivo es historia: no es un pendiente. Aviso T088.
 - Hecho en el mapa: pasos 20 y 29 y la lista del lunes. En el kanban: la tarjeta `tab-stickers-astra` pasó a «Hecho» con el texto nuevo. App no tiene las herramientas del kanban; por eso, a pedido de la directora, Tablero también movió a «Hecho» las tarjetas `app-p23` a `app-p26`.
