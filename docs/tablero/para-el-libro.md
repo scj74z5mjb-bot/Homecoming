@@ -479,3 +479,13 @@ Queda (lectura de la directora; Tablero no vio las preguntas que contesta el pri
 - Ojo: el 15 oct (00:19Z) había dejado esa misma tarjeta sin letra, con la nota «sept y septiembre» (ver arriba, sección del 14 oct, 6:21 p. m.). La A de hoy la reemplaza: gana la respuesta más nueva.
 - Queda: con A cambian todas las fechas en español que salen del diccionario de la app (paso 5, historial, Progreso, hojas de deuda, gastos del año, ahorro, cuotas). La fecha del respaldo en Ajustes usa otra cuenta y se cambia aparte. El inglés no cambia. Según la tarjeta, la letra va al spec y se construye en una versión nueva, que sube con otra tarjeta. Lo lleva App. Aviso T087.
 - Las otras tres tarjetas de App en «Te toca» (app-p23, app-p25 y app-p26) ya tenían respuesta, A, desde el 15 oct (00:19–00:20Z; anotado arriba). Siguen en esa columna porque App no las movió.
+
+## 26 oct 2026, 10:00 a. m. CR (16:00:54Z) · Astra ya no se usa: todo el arte va con Weave (chat del project; lo pasó la directora)
+
+- Wilmer: «Ok estamos cometiendo errores, ya astra no se usa, estamos todo con weave».
+- El error: Tablero le escribió a las 9:59 a. m. que la tarjeta de los stickers 09, 13, 15 y 16 «en Astra» seguía esperando. Esa tarjeta y dos pasos del mapa todavía decían Astra.
+- Queda:
+  - Todo el arte va con Weave.
+  - Los stickers 09, 13, 15 y 16 y el sello «PRO» dorado pasan a Diseño, con Weave. Wilmer aprueba los dibujos antes de que entren a la app, igual que con el colchón.
+  - Lo que dicen de Astra las secciones viejas de este archivo es historia: no es un pendiente. Aviso T088.
+- Hecho en el mapa: pasos 20 y 29 y la lista del lunes. En el kanban: la tarjeta `tab-stickers-astra` pasó a «Hecho» con el texto nuevo. App no tiene las herramientas del kanban; por eso, a pedido de la directora, Tablero también movió a «Hecho» las tarjetas `app-p23` a `app-p26`.

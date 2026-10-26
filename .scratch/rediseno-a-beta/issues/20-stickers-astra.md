@@ -1,9 +1,12 @@
-# Generar en Astra los stickers 09, 13, 15 y 16.
+# Generar con Weave los stickers 09, 13, 15 y 16 (antes, en Astra).
 
 Nombre: Stickers
 Type: task
 Blocked by: —
-Lo lleva: Wilmer. Prompt: `docs/tablero/prompts/stickers-09-13-15-16.md` (corregido el 12 oct, tarde: ya no pide «one of the six shapes»; y en la noche: las formas sin letras).
+Lo lleva: Diseño, con Weave (desde el 26 oct; antes, Wilmer en Astra). Prompt de Astra, de base: `docs/tablero/prompts/stickers-09-13-15-16.md` (corregido el 12 oct, tarde: ya no pide «one of the six shapes»; y en la noche: las formas sin letras).
+
+> **26 oct, 10:00 a. m. CR (16:00:54Z), Wilmer:** «Ok estamos cometiendo errores, ya astra no se usa, estamos todo con weave». Astra ya no se usa: todo el arte va con Weave. Este paso pasa a Diseño, con Weave (aviso T088).
+
 Frena: nada: entran en la versión abierta cuando lleguen. App los integra con `herramientas/integrar_stickers.py`.
 
 ## Question

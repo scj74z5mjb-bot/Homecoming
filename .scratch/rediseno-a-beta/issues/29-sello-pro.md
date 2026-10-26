@@ -1,9 +1,12 @@
-# Generar en ChatGPT o Astra el sello «PRO» dorado (4 PNG).
+# Generar con Weave el sello «PRO» dorado (4 PNG; antes, ChatGPT o Astra).
 
 Nombre: Sello PRO
 Type: task
 Blocked by: —
-Lo lleva: Wilmer. Diseño le dio el prompt en el chat; está en `docs/investigacion/2026-10-13/sello-pro/prompt.md` (rama de Diseño).
+Lo lleva: Diseño, con Weave (desde el 26 oct; antes, Wilmer). Diseño le dio el prompt en el chat; está en `docs/investigacion/2026-10-13/sello-pro/prompt.md` (rama de Diseño).
+
+> **26 oct, 10:00 a. m. CR (16:00:54Z), Wilmer:** «Ok estamos cometiendo errores, ya astra no se usa, estamos todo con weave». Astra ya no se usa: todo el arte va con Weave. Este paso pasa a Diseño, con Weave (aviso T088).
+
 Frena: nada: la maqueta Q lleva una caja punteada en su lugar (regla 8: el código no dibuja). Entra en la v7.70 (PRO) cuando llegue.
 
 ## Question
