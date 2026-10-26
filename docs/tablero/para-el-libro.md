@@ -471,3 +471,11 @@ Queda (lectura de la directora; Tablero no vio las preguntas que contesta el pri
 - **Liquid Glass en la barra de pestañas de abajo** («el slider de las opciones de abajo»). Es para la versión nativa, no para la PWA de la beta. Va a su lista de pendientes. Él pregunta si se hace hasta que la app esté en la tienda; la respuesta la da la directora.
 - La captura de Usage, como dato: el project lleva 5,1 mil millones de tokens (96 % leídos de caché). «Cerrar la v7.60» gastó el 59 %, Diseño el 23 % y Revisión el 12 %.
 - Aviso T086.
+
+## 26 oct 2026, 9:53 a. m. CR (15:53:41Z) · «setiembre» en toda la app (kanban, tarjeta de App app-p24-setiembre)
+
+- Pregunta de la tarjeta: «¿Cómo escribimos el noveno mes?». Opciones: A, «set.» y «setiembre» en toda la app (la recomendada); B, «sep.» y «septiembre», como hoy.
+- Wilmer: **A**, sin nota.
+- Ojo: el 15 oct (00:19Z) había dejado esa misma tarjeta sin letra, con la nota «sept y septiembre» (ver arriba, 14 oct, 6:26 p. m.). La A de hoy la reemplaza: gana la respuesta más nueva.
+- Queda: con A cambian todas las fechas en español que salen del diccionario de la app (paso 5, historial, Progreso, hojas de deuda, gastos del año, ahorro, cuotas). La fecha del respaldo en Ajustes usa otra cuenta y se cambia aparte. El inglés no cambia. Según la tarjeta, la letra va al spec y se construye en una versión nueva, que sube con otra tarjeta. Lo lleva App. Aviso T087.
+- Las otras tres tarjetas de App en «Te toca» (app-p23, app-p25 y app-p26) ya tenían respuesta, A, desde el 15 oct (00:19–00:20Z; anotado arriba). Siguen en esa columna porque App no las movió.
