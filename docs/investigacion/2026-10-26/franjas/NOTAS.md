@@ -34,3 +34,5 @@ Wil 16:35Z: «no tiene sentido tener monedas en una repisa… son detalles que h
 - Los «bordes blancos en el puro límite a la derecha» (captura de Wil 16:42Z) eran el halo de `fondo_transparente.py`: el píxel del borde guardaba el color claro del fondo con alfa parcial. Ahora toma el color del dibujo más cercano. En las tarjetas a 440: 0 píxeles claros (min>150) en el borde derecho, en las cuatro ventanas.
 - `franja_clara.py`: recolorea una franja clara vertical encerrada por oscuro a los dos lados (canto de postigo o jamba), con x dados.
 - Ventanas A, B, C en `hoy-noche/opciones-27/`; hoja `hoy-noche/ventana-4-opciones.jpg`.
+- Cadena exacta de `final/hoy-ventana-noche.png` («la de ahora»): noche-4.png → jamba_franja.py → fondo_transparente.py (con apertura para líneas y sin halo, 16:49Z); md5 286cd8bc9684898c34e357ac105f3f6f. `franja_clara.py` no se usó en esta; solo en A y B.
+- Revisión de esa versión (16:5xZ): lista para App. Queda: la cresta del cerro a la derecha del sol es tinta oscura (parece una grieta); en la aprobada es blanca. Viene de noche-4 y de A, B y C. Decidir con Wil. Cuña crema de 659 px en la esquina alféizar-marco, fuera de lo que se ve.
