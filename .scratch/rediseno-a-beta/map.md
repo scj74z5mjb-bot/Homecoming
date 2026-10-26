@@ -1,6 +1,6 @@
 # Mapa · del rediseño a la beta
 
-Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. Puesto al día otra vez el 13 oct, 1:30 p. m. (hora de Costa Rica), contra App 4f3662d, Diseño 8856d2d y el kanban de las 12:30 p. m. 29 pasos.
+Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. Puesto al día otra vez el 13 oct, 1:30 p. m. (hora de Costa Rica), contra App 4f3662d, Diseño 8856d2d y el kanban de las 12:30 p. m. 29 pasos. Puesto al día el 26 oct, 7:15 a. m. CR, con la lista del lunes (sección «Al 26 oct»); los pasos de abajo son la foto del 13 oct.
 
 ## Destination
 
@@ -8,9 +8,34 @@ La beta abre con 5 a 8 personas. Todo lo de `docs/tablero/alcance-beta.md` (conf
 
 Wilmer: «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.»
 
+## Al 26 oct: la lista del lunes
+
+La pausa por el límite de la semana (Wilmer, 21 oct, 3:30 a. m. CR: «A perfecto así me quedan créditos para luego», T085) terminó el lunes 26 oct a las 7:00 a. m. CR (13:00Z). Contra App 51bab5f, `beta-prueba` 6156226 y el libro hasta T086.
+
+**Hecho:** v7.60 a v7.66, y la v7.66.1 en `beta-prueba` (21 oct, 8:22 a. m. CR). Wilmer, 26 oct: «la 7.66.1 tiene puntos interesantes pero por ahora es funcional y puede seguir adelante» (T086).
+
+**Orden** (Wilmer, 20 oct, «PRO primero»): v7.66.2 → v7.70 PRO → v7.72 Bienvenida viva → v7.67 «¿Ya pagaste?» (sale de la beta si no da) → v7.74 Lista para la beta → ensayo de Wilmer y `beta`.
+
+**Lo que esperó la pausa** (App, `docs/handoff/2026-10-21-app.md`, «Parado»; la directora, 21 oct):
+- **v7.66.2:** cajitas en todas las hojas y «Siguiente paso» (15 lugares en la v7.66.1 y 2 del PRO; prototipo en `proto/v7662-cajitas`). Falta revisor, suite y fotos a Wilmer. Lleva App.
+- **v7.70 PRO:** `tourtest` inestable en `proto/v770-tour`, unir la v7.66.1 en `proto/v770` y `proto/v772-sobre-766`, y el punto 1 de Choques (70-Q1) explicado otra vez para su sí o no. El PRO no pasa a `beta-prueba` sin ese sí. Lleva App.
+- **«Ya pagué» en el recorrido:** `tourtest`, revisor y 3 preguntas a Wilmer. Lleva App.
+- **«¿Ya pagaste?» binario** («Sí» / «Recordame»): la página con opciones, para que Wilmer decida. No se construye antes. Lleva App.
+- **Intereses de la deuda de ejemplo** (`sample()`, saldo de hoy en vez del de ese mes): propuesta a Revisión. Lleva App.
+- **Stickers 10, 11 y 12 con colchones:** Weave aprobado (15 créditos, 21 oct); Wilmer aprueba los dibujos antes de la app. Lleva Diseño.
+
+**Nuevo del 26 oct** (T086; dónde entra lo decide App con Diseño):
+- Sin raya bajo «Más ›».
+- Se quita la píldora flotante «Más abajo» de toda la app (de Hoy ya había salido el 19 oct).
+- La dona, más gruesa: spec antes que código.
+- Weave aprobado para el arte de las tarjetas grandes.
+- Liquid Glass en la barra de pestañas de abajo: solo para la versión nativa, fuera de la beta. Va a los pendientes de Wilmer.
+
+**Fecha:** la meta del 30 oct está en riesgo por la pausa (lectura de Tablero; nadie la cambió). Lo que se le dijo a Wilmer: si se cortaba, probablemente la primera semana de noviembre.
+
 ## Notes
 
-- **Qué es:** Homecoming, app de finanzas personales para Costa Rica (PWA). Tres chats: App construye, Diseño hace maquetas y lleva el libro, Tablero lleva este mapa. Quién lleva qué: `docs/tablero/chats.md`. Este mapa es parte del tablero (libro TB).
+- **Qué es:** Homecoming, app de finanzas personales para Costa Rica (PWA). Tres chats: App construye, Diseño hace maquetas y lleva el libro, Tablero lleva este mapa. Quién lleva qué: los hilos del project (`list_thread_sessions`; `docs/tablero/chats.md` se jubiló el 20 oct). Este mapa es parte del tablero (libro TB).
 - **Una sola fuente por cosa:** las decisiones viven en el libro (`docs/DECISIONES.md` de `claude/investigacion-finerd`) y el producto en el spec (`docs/HOMECOMING-v7-SPEC.md` de `claude/dreamy-faraday-wt46rh`). Los pasos señalan códigos del libro y no copian la decisión. Lo que Wilmer conteste aquí va a `docs/tablero/para-el-libro.md`.
 - **Qué es un paso.** Una decisión o una tarea que frena una versión, y también las tareas de arte de Wilmer que entran cuando lleguen (18, 19, 20) o que no frenan la beta (16). Esas entran porque Wilmer pidió «trackear todo lo que estamos haciendo y confirmar que nada se nos está escapando» (libro TB). La construcción no es un paso: la lleva App por versiones, en el orden aprobado («Orden de versiones», 01; spec «Orden de construcción»). Cada paso dice qué versión frena.
 - **Cada paso dice qué chat lo lleva.** Un chat no trabaja el paso de otro. **Un solo chat le pregunta a Wilmer cada cosa:** el que lleva el paso. Antes de empezar uno, mirá `list_sessions` y la memoria del dueño.
