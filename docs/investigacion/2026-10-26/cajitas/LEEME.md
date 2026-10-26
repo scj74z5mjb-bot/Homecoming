@@ -1,7 +1,7 @@
 # Cajitas (spec 6r.4, v7.66.2) · fotos antes y después
 
 - **antes/**: la v7.66.1 (commit 19f379c).
-- **despues/**: la v7.66.2 (rama proto/v7662).
+- **despues/**: la v7.66.2 (rama proto/v7662, commit 875b1f8: con los intereses de ejemplo corregidos, 6r.5, y «setiembre», 6r.6). Las primeras se habían sacado antes de 6r.5 y 6r.6 (commit 9c3f9b6) y mostraban «septiembre» y los intereses viejos en el historial; se rehicieron todas el 26 oct.
 
 Cómo se sacaron las fotos:
 - De día, con los datos de ejemplo de Ajustes, con el nombre Ana.
