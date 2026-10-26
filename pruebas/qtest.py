@@ -682,7 +682,7 @@ async def guardado(pg):
     return g
 
 
-_CORTO = {'enero': 'ene.', 'febrero': 'feb.', 'marzo': 'mar.', 'abril': 'abr.', 'mayo': 'may.', 'junio': 'jun.', 'julio': 'jul.', 'agosto': 'ago.', 'septiembre': 'sept.', 'octubre': 'oct.', 'noviembre': 'nov.', 'diciembre': 'dic.'}
+_CORTO = {'enero': 'ene.', 'febrero': 'feb.', 'marzo': 'mar.', 'abril': 'abr.', 'mayo': 'may.', 'junio': 'jun.', 'julio': 'jul.', 'agosto': 'ago.', 'setiembre': 'set.', 'octubre': 'oct.', 'noviembre': 'nov.', 'diciembre': 'dic.'}
 
 
 def _fin5(fin):
@@ -1315,7 +1315,7 @@ async def q44(nueva):
             await pg.type('#wBudget', '1000', delay=80); await esperar(pg, 1600)
             m = await pg.evaluate(M)
             R[f'{nom}_{tema}'] = m
-            if m['tapa'] or not m['frase']:
+            if m['tapa'] or not m['frase'] or m['pildora']:   # v7.66.2 · spec 6r.2: la píldora ya no sale (antes solo se pedía que no tapara)
                 malos.append(f'{nom}_{tema}')
             R['errores_' + nom + tema] = errs; await ctx.close()
     R['malos'] = malos

@@ -2,7 +2,7 @@ import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
 # spec 6l A (F2 · Primer uso): idioma a un toque, la pregunta 3 sin «salario neto»,
-# el recorrido que no se rompe (capa que bloquea, tarjeta pegada, vuelve si se cerró a medias) y «Más abajo» que nunca tapa un botón.
+# el recorrido que no se rompe (capa que bloquea, tarjeta pegada, vuelve si se cerró a medias) y «Más abajo» que no sale nunca (desde la v7.66.2, spec 6r.2; antes: que nunca tapara un botón).
 # Usa assert y reloj fijo en hora de Costa Rica. SOLO=idioma|nombre|q3|recorrido|consejos|abajo corre una parte.
 # spec 6l N (Wilmer, 3 oct): vuelve la pantalla del nombre, opcional con «Saltar», entre «Empezar» y la primera pregunta (deshace la parte de F2 que la
 # sacó). Los pasos de la bienvenida quedan: 0 bienvenida, 1 nombre, 2 deuda, 3 pago, 4 lo que te llega, 5 tus horas. La parte «nombre» mide eso.
@@ -13,15 +13,12 @@ HOY='2026-10-01T10:00:00-06:00'
 SOLO=_os.environ.get('SOLO')
 TAMANOS=((320,568),(360,640),(390,844),(430,932))
 
-# Lo que se toca dentro de #view; «box» es una tarjeta entera que se toca (no un botón): la píldora puede ir encima de una parte de ella
-ACTS="""[...document.querySelectorAll('#view button,#view input,#view select,#view textarea,#view a[href],#view [data-action],#view [role=button]')].map(e=>{const q=e.getBoundingClientRect();return {t:(e.textContent||e.id||'').trim().slice(0,24),box:!/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.tagName)&&q.height>100,top:q.top,bottom:q.bottom,left:q.left,right:q.right,w:q.width,h:q.height}}).filter(q=>q.w>0&&q.h>0)"""
-CUE="""(()=>{const c=document.getElementById('moreCue'),tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,vb=innerHeight-tbh,acts=%s;
-  const below=acts.filter(q=>q.bottom>vb+1).length,shown=!c.hidden&&getComputedStyle(c).display!=='none'&&c.style.visibility!=='hidden';let tapa=[],r=null;
-  if(shown){r=c.getBoundingClientRect();tapa=acts.filter(q=>!q.box&&q.bottom>r.top&&q.top<r.bottom&&q.right>r.left&&q.left<r.right).map(q=>q.t);}
-  return {shown,below,tapa,text:c.textContent.trim(),inView:!r||(r.top>=0&&r.bottom<=vb&&r.left>=0&&r.right<=innerWidth),rest:Math.round(document.documentElement.scrollHeight-(scrollY+innerHeight)),hueco:(()=>{const x0=innerWidth/2-78,x1=innerWidth/2+78,txt=[...document.querySelectorAll('#view .focus-title,#view .nudge-q,#wBudgetR .brk-note,[role=alert],.onb-err')].filter(e=>e.textContent.trim()).map(e=>e.getBoundingClientRect()).filter(q=>q.width>0&&q.height>0),obs=acts.filter(q=>!q.box).concat(txt);for(let y=vb-14;y-50>=vb*.6;y-=2){if(!obs.some(q=>q.bottom>y-54&&q.top<y+4&&q.right>x0&&q.left<x1))return true;}return false})()}})()"""%ACTS
-# «hueco»: hay un lugar libre para la píldora (44 px de alto más 6 de holgura, porque la app busca el lugar de 6 en 6 px; unos 150 de ancho, centrada) entre el 60 % de la vista y 14 px sobre las pestañas.
-# Lo que no se tapa sale del spec: botones y campos (6l A F2), el título de la tarjeta de Hoy (W8), el texto de las tarjetas de instalar y de copia
-# (U3 1A), la frase del paso 2 y los avisos de error. Con hueco y botones abajo, la píldora tiene que salir.
+# v7.66.2 (spec 6r.2): «Más abajo» ya no existe. SIN_CUE dice qué se ve con ese texto (o con #moreCue / .more-cue) y si la pantalla sigue con botones fuera de la vista.
+SIN_CUE="""(()=>{const vis=e=>{const a=e.getBoundingClientRect(),cs=getComputedStyle(e);return !e.closest('[hidden]')&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>=0.05&&a.width>0&&a.height>0&&a.bottom>0&&a.top<innerHeight};
+  const vistas=[...document.querySelectorAll('#moreCue,.more-cue,button,[role=button],a')].filter(e=>(e.id==='moreCue'||e.classList.contains('more-cue')||/^(Más abajo|More below)$/i.test(e.textContent.trim()))&&vis(e)).map(e=>e.id||e.textContent.trim());
+  const tb=document.querySelector('.tabs'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0,vb=innerHeight-tbh;
+  const abajo=document.documentElement.scrollHeight-(scrollY+innerHeight)>=24&&[...document.querySelectorAll('#view button,#view [data-action]')].some(e=>{const q=e.getBoundingClientRect();return q.width>0&&q.height>0&&q.bottom>vb+1});
+  return {vistas,abajo}})()"""
 
 async def main():
   R={}
@@ -255,65 +252,40 @@ async def main():
       else: R['consejos_iluminado_sigue']=False
       R['consejos_errores']=errs; await ctx.close()
 
-    # 6) «Más abajo»: sale si la pantalla sigue con botones fuera de la vista; nunca encima de un botón; se va al bajar y vuelve arriba
+    # 6) «Más abajo»: desde la v7.66.2 (spec 6r.2; Wilmer, 26 oct, 09:13:09Z: «quiero que quitemos la opción de mas abajo») no sale nunca, en
+    #    ninguna pantalla. Antes (6l A F2, 6l S D2, 6m.1 m) se pedía que saliera donde la pantalla seguía con botones fuera de la vista, que no tapara
+    #    nada, que se fuera al bajar y que tocarla bajara; todo eso se cambia por «no sale». Se miran las mismas pantallas que antes (bienvenida,
+    #    tus horas, Hoy nuevo y las cuatro pestañas con dos ejemplos), con una hoja abierta y en el recorrido, y en inglés a 320×568.
+    #    Control: en alguna de ellas la pantalla sigue con botones fuera de la vista (donde antes salía), si no, «no sale» no mediría nada.
     if not SOLO or SOLO=='abajo':
-      malos=[]; vistos={}; sin_hueco_malos=[]; con_hueco=0; toque_probado=[]
-      es_hoy=lambda n: n.endswith('hoy_nuevo') or n.endswith('_today')
+      malos=[]; con_botones_abajo=0
       for W,H in TAMANOS:
         for tema in ('light','dark'):
           ctx,pg,errs=await nueva(W,H,tema)
-          await pg.wait_for_timeout(1300); pant=[('bienvenida',await pg.evaluate(CUE))]
-          await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()"); await pg.wait_for_timeout(1600); pant.append(('tus_horas',await pg.evaluate(CUE)))   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
-          await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700); await pg.click('#tourSkip'); await pg.wait_for_timeout(1400); pant.append(('hoy_nuevo',await pg.evaluate(CUE)))
+          await pg.wait_for_timeout(1300); pant=[('bienvenida',await pg.evaluate(SIN_CUE))]
+          await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()"); await pg.wait_for_timeout(1600); pant.append(('tus_horas',await pg.evaluate(SIN_CUE)))   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
+          await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700); await pg.click('#tourSkip'); await pg.wait_for_timeout(1400); pant.append(('hoy_nuevo',await pg.evaluate(SIN_CUE)))
           for demo in ('base','cards'):
             await pg.evaluate(f"loadDemo('{demo}');S.onboarded=true;S.toured=true;S.tips={{debts:1,money:1,progress:1}};save();tab='today';render()")
             for tb in ('today','debts','savings','progress'):
-              await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(1400); pant.append((f'{demo}_{tb}',await pg.evaluate(CUE)))
-          for nom,m in pant:
-            vistos[f'{W}_{tema}_{nom}']=m['shown']
-            if m['below']>0 and m['rest']>=24 and m['hueco'] and not es_hoy(nom): con_hueco+=1  # el hueco de Hoy no cuenta (6m.1 m)
-            if not m['shown'] and m['below']>0 and m['rest']>=24 and m['hueco'] and not es_hoy(nom): sin_hueco_malos.append((W,tema,nom,m['below'],m['rest']))  # 6m.1 m: en Hoy no sale aunque haya hueco
-            if m['tapa'] or not m['inView'] or (m['shown'] and (m['below']==0 or m['rest']<24)) or (m['shown'] and m['text']!='Más abajo'): malos.append((W,tema,nom,m))
-          # en Deudas (desde la v7.64, 6m.1 m, en Hoy no sale): se va al bajar, vuelve arriba, y tocarla baja
-          await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={debts:1,money:1,progress:1};save();tab='debts';render()"); await pg.wait_for_timeout(1400)
-          antes=await pg.evaluate(CUE)
-          if antes['shown']:
-            toque_probado.append(W)
-            await pg.click('#moreCue'); await pg.wait_for_timeout(900)
-            baja=await pg.evaluate("[scrollY>50,document.getElementById('moreCue').hidden]")
-            await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(1400)
-            vuelve=await pg.evaluate(CUE)
-            if baja!=[True,True] or not vuelve['shown'] or vuelve['tapa']: malos.append((W,tema,'toque',baja,vuelve))
-          # con una hoja abierta o durante el recorrido no sale
-          await pg.evaluate("shSettings()"); await pg.wait_for_timeout(1300)
-          if await pg.evaluate("!document.getElementById('moreCue').hidden"): malos.append((W,tema,'hoja'))
-          await pg.evaluate("closeSheet(true);startTour('today',0)"); await pg.wait_for_timeout(1300)
-          if await pg.evaluate("!document.getElementById('moreCue').hidden"): malos.append((W,tema,'recorrido'))
+              await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(1400); pant.append((f'{demo}_{tb}',await pg.evaluate(SIN_CUE)))
+          await pg.evaluate("shSettings()"); await pg.wait_for_timeout(1300); pant.append(('hoja',await pg.evaluate(SIN_CUE)))
+          await pg.evaluate("closeSheet(true);startTour('today',0)"); await pg.wait_for_timeout(1300); pant.append(('recorrido',await pg.evaluate(SIN_CUE)))
           await pg.evaluate("endTour(true)")
+          for nom,m in pant:
+            if m['abajo']: con_botones_abajo+=1
+            if m['vistas']: malos.append((W,tema,nom,m['vistas']))
           if errs: malos.append((W,tema,'errores',errs))
           await ctx.close()
-      R['abajo_nunca_tapa']=not malos
+      R['abajo_no_sale_nunca']=not malos
       if malos: R['abajo_detalle']=malos
-      # tiene que salir donde la persona no sabía que la pantalla seguía: Hoy a 320 y a 430, y «Entrar» de tus horas a 320
-      # v7.63 (P15, densidad compacta a menos de 375 px o de 700 de alto): Hoy subió y a 320 (y en Hoy con tarjetas a 360) ya no queda hueco
-      # entre «Ya pagué» y sus puertas, así que la píldora no sale: en la v7.62 salía a 320 y no a 360 (hoy_nuevo y base_today). Es un cambio
-      # que se ve y Wilmer lo sabe antes de mirar la beta. «Sale» ya no se pide en tamaños fijos de Hoy: se pide donde hay botones abajo y
-      # hueco (sin_hueco_si_no_sale), y en tamaños donde sale en las dos versiones (390 y 430). tus_horas y Deudas a 320 siguen como antes.
-      # v7.64 (6m.1 f): las cuatro cajitas de Hoy son botones y a 390 y a 430 no dejan hueco libre debajo de «Ya pagué» (la regla aprobada el 16 oct sigue igual: la píldora no sale
-      # donde no hay hueco). Por eso Hoy a 390 y a 430 (hoy_nuevo y base_today) dejan de pedirse aquí; esa ausencia la cuida igual abajo_sin_hueco_si_no_sale (si hubiera hueco y no saliera, falla).
-      # En su lugar se pide Hoy a 320 × 568, donde las cajitas van en columna, la pantalla sigue mucho más abajo y la píldora sí tiene que salir.
-      # v7.64, 6m.1 m («Que se vaya», Wilmer, 19 oct, 21:31:00Z): en Hoy la píldora no sale nunca. Hoy deja de pedirse aquí y se pide que no salga (abajo_no_sale_en_hoy).
-      R['abajo_sale_donde_hace_falta']=all(vistos.get(k) for k in ('320_light_tus_horas','320_light_base_debts'))
-      R['abajo_no_sale_en_hoy']=not [k for k,v in vistos.items() if v and es_hoy(k)]
-      R['abajo_control_toque_probado_a_320']=320 in toque_probado
-      R['abajo_sin_hueco_si_no_sale']=not sin_hueco_malos
-      R['abajo_control_hay_hueco_en_alguna']=con_hueco>0   # si nunca hay hueco, sin_hueco_si_no_sale no mide nada
-      if sin_hueco_malos: R['abajo_sin_hueco_detalle']=sin_hueco_malos
-      R['info_abajo_hoy_no_sale']=[k for k,v in vistos.items() if not v and ('hoy' in k or 'today' in k)]
-      R['abajo_no_sale_si_cabe']=not vistos.get('430_light_bienvenida') and not vistos.get('430_light_tus_horas')
+      R['abajo_control_hay_pantallas_con_botones_abajo']=con_botones_abajo>0
+      R['info_abajo_pantallas_con_botones_abajo']=con_botones_abajo
       ctx,pg,errs=await nueva(320,568)
       await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(1300)
-      R['abajo_en_ingles']=await pg.evaluate("document.getElementById('moreCue').textContent.trim()==='More below'&&!document.getElementById('moreCue').hidden")  # ronda 1, M11: tiene que salir, no basta con que esté oculta
+      m=await pg.evaluate(SIN_CUE)
+      R['abajo_no_sale_en_ingles']=not m['vistas']   # antes (ronda 1, M11) tenía que salir «More below»
+      R['abajo_sin_moreCue_ni_more_below']=await pg.evaluate("!document.getElementById('moreCue')&&!('more_below' in I18N.es)&&!('more_below' in I18N.en)")
       R['abajo_errores_en']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))

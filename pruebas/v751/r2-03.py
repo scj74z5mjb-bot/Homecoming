@@ -24,7 +24,7 @@ async def main():
 
     # 1 · vuelve a la app al día siguiente: la fecha y la lista del mes cambian
     ctx,pg,errs=await nueva('2026-09-30T23:58:00-06:00')
-    antes=await lead(pg); assert '30 de septiembre' in antes,antes
+    antes=await lead(pg); assert '30 de setiembre' in antes,antes
     await pg.clock.set_system_time('2026-10-01T00:05:00-06:00'); await pg.evaluate(vis); await pg.wait_for_timeout(200)
     despues=await lead(pg)
     R['1_visibilitychange']={'antes':antes,'despues':despues}
@@ -50,7 +50,7 @@ async def main():
 
     # 3 · la app queda abierta y pasa la medianoche: Hoy cambia sola
     ctx,pg,errs=await nueva('2026-09-30T23:59:30-06:00')
-    assert '30 de septiembre' in await lead(pg)
+    assert '30 de setiembre' in await lead(pg)
     await pg.clock.run_for(45000); await pg.wait_for_timeout(200)
     R['3_medianoche']=await lead(pg); assert '1 de octubre' in R['3_medianoche'],R['3_medianoche']
     allerr+=errs; await ctx.close()

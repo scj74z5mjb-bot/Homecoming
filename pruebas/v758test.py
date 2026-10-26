@@ -762,7 +762,11 @@ async def p15(nueva, mo):
             vistas += 1
         await pg.wait_for_timeout(110)
     R['info_control_deudas_vistas'] = vistas
-    R['ok_control_en_deudas_la_pildora_sigue_saliendo'] = vistas >= 5
+    # v7.66.2, spec 6r.2 (Wilmer, 26 oct, 09:13:09Z: «quiero que quitemos la opción de mas abajo»): la píldora ya no sale en ninguna pantalla, tampoco
+    # en Deudas. Antes: ok_control_en_deudas_la_pildora_sigue_saliendo (vistas >= 5). El control ahora es que la página de Deudas sigue con botones abajo.
+    R['ok_control_deudas_sigue_con_botones_abajo'] = await pg.evaluate("""()=>{const tb=document.querySelector('.tabs'),vb=innerHeight-(tb?tb.getBoundingClientRect().height:0);
+      return document.documentElement.scrollHeight-(scrollY+innerHeight)>=24&&[...document.querySelectorAll('#view button,#view [data-action]')].some(e=>{const q=e.getBoundingClientRect();return q.width>0&&q.bottom>vb+1})}""")
+    R['ok_en_deudas_la_pildora_tampoco_sale'] = vistas == 0
     R['errores_control_deudas'] = errs; await ctx.close()
     return R
 
