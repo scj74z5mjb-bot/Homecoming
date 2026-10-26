@@ -1,4 +1,5 @@
 # Estado del proyecto Homecoming
+**26 oct, 21:23Z:** v7.66.2 en beta-prueba (15922ec de proto/v7662 @ 298cb8a, aviso A097). Falta: decisión de Wilmer sobre la carreta en la bienvenida y la repisa chica en tres hojas; unir la v7.66.2 en proto/v770 y proto/v772-sobre-766; tourtest del PRO (agente en proto/v770-tour).
 
 **21 oct, ~03:45Z:** borrador v7.67 «¿Ya pagaste?» versión 6 en docs/investigacion/2026-10-20/v767/ (spec-v767-borrador.md, base PRO proto/v770 @ 8c7d826; arregla la revisión corta de la v5). Recomendado 1B 2A 3B 4D 5A 6B (6 = Y25 = 70-Q23 del PRO). Fotos: /mnt/project-files/app/v767/fotos-v6/. Sin revisar; aviso A091.
 **21 oct, 14:25Z:** v7.66.1 en beta-prueba (6156226 de proto/v7661 @ 19f379c, aviso A096; Wilmer «a» 13:56:58Z con `primerusotest` inestable). Pausa hasta el lunes 26 oct 13:00Z; lista del lunes en docs/handoff/2026-10-21-app.md. Al volver: unir la v7.66.1 en proto/v770 y proto/v772-sobre-766, y la prueba L tiene que medir Ajustes en `#view`.
