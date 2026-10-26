@@ -3068,6 +3068,22 @@ Quitar el reloj de arena y la billetera que se corta (pedido del 21 oct, 20:18:1
 - **Peso:** las cinco imágenes pasan de unos 344 KB a unos 942 KB (la repisa, la más pesada: 316 KB de día y 281 KB de noche); `index.html`, de 6,03 MB a 6,85 MB. El peso sigue en las decisiones de Wilmer (Pendientes, «Peso»).
 - **No comprobado en iPhone:** la franja con el arte nuevo en Safari y con la letra de Apple.
 
+### 6r.8 · El reloj de arena y la billetera vuelven a los lugares chicos (v7.66.3) — PENDIENTE del sí de Wilmer (tarjeta del 26 oct, ~21:30Z; recomendada: «Volver al de antes»)
+**Qué pasó.** 6r.7 cambió las imágenes de las claves `hourglass` y `wallet` del mapa `WEBP`. Esas mismas claves se usan en lugares chicos, que 6r.7 dejó «sin tocar» pero que sí cambiaron de dibujo, y ahí se ve mal (fotos de `/mnt/project-files/app/v7662-arte/`):
+- la bienvenida, paso 4 de 4, «¿Cómo es tu semana de trabajo?» (`.onb-hg`, 132 px de ancho; 88 px con la pantalla baja): la carreta sale como un cuadro con fondo, donde estaba el reloj de arena sin fondo;
+- arriba a la derecha (`.card-art`, 96 × 72, 6m.6) en las hojas de Tu plata «Por día» (`shPerDay`), «Qué podés mover» (`shMove`) y la de lo básico (`shEss`): la repisa entera en chiquito, donde estaba la billetera.
+
+**La recomendada («Volver al de antes»):** en esos lugares vuelven el reloj de arena y la billetera de la v7.66.1, idénticos; las tarjetas grandes de Deudas («Debés en total», `#totalCard`) y de Tu plata («Lo que te queda», `#moneyCard`) quedan con el arte nuevo de 6r.7.
+- **Cómo entra (regla 8: no se dibuja nada).** Dos claves nuevas en el mapa `WEBP`, `hourglass_mini` y `wallet_mini`, con los datos `data:…` exactos (día y noche) de `hourglass` y `wallet` en la v7.66.1 (`6156226`, la de `beta-prueba` antes de la v7.66.2): mismo texto, mismo md5. `hourglass` y `wallet` no cambian (siguen siendo la carreta y la repisa de 6r.7).
+- **Quién usa cuál.** `art('hourglass_mini')` en el paso 4 de la bienvenida; `art('wallet_mini')` en las tres hojas. `art('hourglass')` y `art('wallet')` quedan solo en las dos tarjetas grandes.
+- **El CSS no cambia:** `.onb-hg` y `.card-art` son los mismos de la v7.66.1 (6r.7 no los tocó); con la imagen de antes se ven como antes.
+- **Los stickers de código (`STK_ART`).** El dibujo de respaldo de los stickers de código (hoy no sale: los 26 tienen imagen) vuelve a lo que había: `ess` usa `wallet_mini`; `h8` a `h2076` y el de reserva (un sticker sin dibujo propio) usan `hourglass_mini`. `pay1` sigue con `sunrise` (no es de esta pregunta).
+- **Peso:** las cuatro imágenes pesan unos 270 KB (`hourglass` 63 KB de día y 70 de noche, `wallet` 66 y 71, en `6156226`); en `index.html`, como base64, unos 360 KB más.
+- **Caché** `homecoming-v7.66.3`.
+- **Prueba:** `pruebas/v7662/k14-arte-chico.py` (en `v7662test.py`): en la bienvenida, paso 4, y en las hojas «Por día», «Qué podés mover» y lo básico, a 390 × 844, de día y de noche, el `src` de la imagen es el de la v7.66.1 (md5 del `data:…` contra `hourglass` y `wallet` de `6156226`, del día o de la noche según el tema); las tarjetas grandes de Deudas y Tu plata siguen con el arte de 6r.7 (md5 contra la v7.66.2, `298cb8a`); sin pantalla, `hourglass_mini` y `wallet_mini` del mapa son los de `6156226`. Falla con la v7.66.2 (`298cb8a`).
+- **Si Wilmer elige otra cosa,** esta rama (`proto/v7663-arte`) no se publica. No se publica nada hasta su sí.
+- **No comprobado en iPhone:** los cuatro lugares con el dibujo de antes en Safari.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
