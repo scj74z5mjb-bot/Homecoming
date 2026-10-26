@@ -77,7 +77,7 @@ ANEXO_ES = {
     'wz_type_h': 'Tarjeta: pago mínimo. Préstamo: cuota fija. Compra a cuotas: sin intereses.',
     'yv_paid_once': 'Pagado ✓ el {date}. Ya no hay que apartar.',
     'yv_paid_year': 'Pagado ✓ el {date}. Volvés a apartar desde {month}.',
-    'yv_start': 'Si empezás hoy de cero: {amount} al mes hasta {month}.',
+    'yv_start': 'Si empezás hoy de cero: {amount} al mes durante {n} meses, hasta {month}.',   # v7.66.1 · spec 6p.8
 }
 ANEXO_EN = {
     'demo_base_b': 'The smallest is also the most expensive.',
@@ -137,7 +137,7 @@ ANEXO_EN = {
     'wz_type_h': 'Card: minimum payment. Loan: fixed installment. Installment purchase: no interest.',
     'yv_paid_once': 'Paid ✓ on {date}. Nothing more to set aside.',
     'yv_paid_year': 'Paid ✓ on {date}. You start setting aside again from {month}.',
-    'yv_start': 'If you start from zero today: {amount} a month until {month}.',
+    'yv_start': 'If you start from zero today: {amount} a month for {n} months, until {month}.',   # v7.66.1 · spec 6p.8
 }
 ANEXO_ES['wz2_h'] = '¿Cuánto más podés pagar cada mes?'   # n.º 44, con la A de 65-P4 (20 oct)
 ANEXO_EN['wz2_h'] = 'How much more can you pay each month?'

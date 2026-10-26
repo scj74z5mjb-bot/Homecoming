@@ -2225,10 +2225,10 @@ Base: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md` (rama Diseño,
 - **6m.3 · Densidad (LENGUAJE 3).** Siempre normal. Con pantalla de menos de 700 px de alto o de 375 de ancho se compacta; se decide al abrir y al girar, no al bajar. Nunca se achica la letra: se quita relleno o las cajitas van en columna. La letra grande espera W12.
 - **6m.6 · Arte en las hojas (LENGUAJE 16).** En las hojas, el arte va chico arriba a la derecha y nunca en franja. La franja de las pestañas entra con cada pantalla (v7.64).
 - **6m.7 · Rótulos (LENGUAJE 8; L32 3a).** Los de las cajitas van con mayúscula solo en la primera letra (CSS; el diccionario no cambia). «TU PRÓXIMO PAGO» y los rótulos de las tarjetas siguen en mayúscula.
-- **6m.8 · Íconos (LENGUAJE 10).** En las filas, solo el «?» de «¿Cómo funciona esta pantalla?».
+- **6m.8 · Íconos (LENGUAJE 10).** En las filas, solo el «?» de «¿Cómo funciona esta pantalla?». **v7.66.1: ese ícono se quitó (6p.5); las filas no llevan ícono.**
 - **6m.9 · Flechitas (LENGUAJE 11 y 29; W8 «a»).** Todas terminan en la misma línea: ancho − 43 px (347 a 390, 277 a 320). La caja de «Cuánto va a cada deuda este mes» pierde borde y relleno. En «Pagos de este mes», la flechita va pegada al nombre de la deuda.
 - **6m.10 · Botones (LENGUAJE 15; L32 5c).** «Ya pagué» va en albaricoque en toda la app, igual que «Ya lo pagué» (gasto del año) y «Anotar el pago», con letra `--on-apricot`. Los demás botones principales siguen azules. Los tokens no cambian.
-- **6m.11 · «¿Cómo funciona esta pantalla?» (LENGUAJE 13; W9 «a»; L32 15a).** Al final de las cuatro pestañas, con el «?». Cuando entren la fila del PRO al final de Tu plata (PF1 C) y el consejo «¿Sabías que…?» al final de Hoy (pf4b B), la ayuda queda debajo de ellos. El texto ya existe (`ct_help`).
+- **6m.11 · «¿Cómo funciona esta pantalla?» (LENGUAJE 13; W9 «a»; L32 15a).** Al final de las cuatro pestañas, con el «?» (**v7.66.1: sin el «?», 6p.5**). Cuando entren la fila del PRO al final de Tu plata (PF1 C) y el consejo «¿Sabías que…?» al final de Hoy (pf4b B), la ayuda queda debajo de ellos. El texto ya existe (`ct_help`).
 - **6m.13 · Ajustes, lo de la Piel (LENGUAJE 29; W7 «a»).** Las monedas miden 44 px de ancho. «‹ Atrás» va arriba, también en la pantalla del respaldo (detrás de `SW_RESPALDO`: en la beta no se ve).
 - **6m.15 · Barras de avance (LENGUAJE 23).** 18 px de alto en el camino, el ahorro de Tu plata y el álbum. Las del carrusel de Deudas quedan como están hasta PM13. Al volver a dibujar, salen de donde estaban (W22, ya en la v7.61).
 
@@ -2861,6 +2861,89 @@ Escritas por quien construye (no había otro agente para escribirlas; se dice en
 
 ---
 
+## 6p, v7.66.1 (21 oct) · Arriba: el encabezado, la barra de estado y «Cambiar»
+
+**Qué dijo Wilmer (21 oct, iPhone 17 Pro Max, instalada, de noche, en la bienvenida):** «el app se ve muy arriba, está chocando con la parte de arriba y el logo, el idioma y la luna-sol se ven borrosos en la parte de arriba». Después mandó otra captura, instalada y de noche, con la hoja de «Tarjeta BAC» abierta sobre Deudas.
+
+### 6p.1 · Más aire arriba (A2) — DECIDIDO (Wilmer, 21 oct, 08:39:04Z = 2:39 a. m. CR: «A2»)
+
+**Por qué:** lo borroso es el desenfoque que iOS 26 dibuja arriba de la pantalla (el «scroll edge effect»), no algo de la página. Medido en la captura de Wilmer: el borde de los botones se va afinando hacia abajo y queda nítido desde y≈96 (px de la pantalla en CSS), unos 34 px debajo de donde termina la barra de estado (y≈62). Los botones empezaban 12 px debajo de la barra, así que su parte de arriba caía en el desenfoque. Ninguna regla de CSS ni meta lo apaga (código de WebKit: `LocalFrameView::fixedContainerEdges`, `WKWebView`).
+
+**Qué cambia:**
+- a. El encabezado deja **48 px** entre la barra de estado y lo de arriba (logo, luna o sol, idioma, ajustes), en vez de 12. Pasa cuando el teléfono da espacio de barra (inset) y siempre en la app instalada (`display-mode: standalone`), porque en el iPhone de Wilmer la instalada parece dar inset 0 con la barra opaca y el desenfoque igual entra unos 34 px en la página. Abajo del encabezado no cambia nada. En la compu, y en Safari sin inset, queda como hoy (12 px).
+- b. En Android instalada también baja 48 px (la página de opciones se lo dijo a Wilmer).
+- c. El recorrido, cuando corre la página, deja lo iluminado debajo de ese aire (barra + 48 px), no pegado a la barra.
+
+Opciones que no se eligieron: A1 40 px, A3 56 px, B franja fija del color del fondo.
+
+### 6p.2 · La página no se sube bajo la barra al abrir una hoja (sin cambio a la vista)
+
+El candado que deja la página quieta (6l T4c) fija el `body` con `position:fixed`, y el espacio de la barra estaba en `:root`, que un `body` fijo no respeta. **Medido en Chromium con el inset simulado (62 px):** al abrir una hoja, una confirmación o el recorrido, el encabezado pasaba de y=62 a y=0, debajo de la isla. **En el iPhone de Wilmer, instalada, no pasa** (su captura con la hoja de «Tarjeta BAC» abierta, 21 oct: el encabezado está donde siempre). El arreglo (el espacio de la barra pasa al `body`) es por Safari u otros teléfonos que sí den el inset, y no cambia nada con inset 0 (prueba E de `v7661test.py`). El recorrido, igual: medía 14 px desde el borde de la pantalla sin contar la barra.
+
+### 6p.3 · «Cambiar» a la derecha en «Sus datos» de la hoja de una deuda — confirmado (Wilmer, 21 oct, 08:39:26Z: «Las dos, correcto»)
+
+En la hoja de una deuda, «Cambiar» quedaba a media fila y el dibujo del sobre se montaba en la esquina de la caja «Sus datos» (captura de Wilmer: «Cambiar» termina en x≈620 de 921 y los montos en x≈835). Causa, medida en Chromium a 440, 390 y 320 px con los datos de ejemplo: el dibujo flota a la derecha (`.card-art`) y la fila de «Sus datos» (`.dv-h`, flex) se encoge a su lado; «Cambiar» terminaba 93 px antes que los montos y el dibujo tapaba 22 px de la caja, en las tres deudas. Arreglo: la caja «Sus datos» empieza debajo del dibujo (`clear`); el dibujo no se mueve (6m.6: chico arriba a la derecha) y «Cambiar» queda a la derecha, como pide 6m.2 d. La caja baja unos 25 px. La hoja del gasto del año (`.yv-h`) y las demás hojas con dibujo y «Cambiar» ya estaban bien (medido).
+
+### 6p.5 · Sin el ícono «?» en «¿Cómo funciona esta pantalla?» — DECIDIDO (Wilmer, 21 oct, 08:48:57Z: «Quitar el signo de pregunta de cómo funciona esta pantalla»; 08:49:53Z: «No no, perdón, el icono hay que quitar»)
+
+Se quita el circulito con «?» que iba antes del texto en las cuatro pestañas (6m.8 y 6m.11, LENGUAJE 10; regla `.how::before`). El texto `ct_help` queda igual, con sus signos: «¿Cómo funciona esta pantalla?» y «How does this screen work?». La fila queda alineada como las otras filas fuera de tarjeta: el texto empieza en el margen (20 px); con el ícono empezaba en 58 px (medido a 440 y 390 en las cuatro pestañas).
+
+### 6p.6 · «Tu ahorro de emergencia está abajo.» — DECIDIDO (Wilmer, 21 oct, 08:51:44Z: «Tu ahorro de emergencia sigue aquí más abajo - no / Tu ahorro de emergencia, está abajo - si»; 08:52:36Z, sobre la coma: «Sin coma da igual»)
+
+El consejo del recorrido de Tu plata (`ct_mn1_b` y `ct_mn1n_b`, aprobados en 6o.7) cambia solo su última oración, en las dos claves:
+
+| | Antes (6o.7) | Ahora |
+|---|---|---|
+| ES | Tu ahorro de emergencia sigue aquí, más abajo. | Tu ahorro de emergencia está abajo. |
+| EN | Your emergency savings are still here, further down. | Your emergency savings are further down. |
+
+Sin coma entre sujeto y verbo, como confirmó Wilmer. El inglés lo revisa Wilmer después (lista de 24 h). Corrección del inglés en la revisión (21 oct): primero quedó «Your emergency savings are below.», pero «savings are below» suelto se lee como «por debajo de la meta»; queda «further down». El español no cambia. `pp_ct_mn1_b` es del PRO y no está en esta rama. Al unir la v7.66.1 en el PRO (26 oct), `pp_ct_mn1_b` cambia su última oración igual, en español y en inglés: «Tu ahorro de emergencia está abajo.» / «Your emergency savings are further down.».
+
+### 6p.7 · «Marzo» con mayúscula en la cajita «Mes» del gasto del año — DECIDIDO (Wilmer, 21 oct, 08:53:42Z: aceptó que los meses dentro de frases van en minúscula; 08:54:17Z, sobre la hoja «Gasto del año · Riteve», cajita «Mes · marzo»: «Aqui si quiero»)
+
+Regla: cuando el valor entero de una cajita es solo un mes, va con mayúscula inicial («Marzo»), como «Cada año» en la cajita de al lado. Dentro de frases sigue en minúscula («Se paga en marzo: faltan 5 meses.», «hasta marzo.»). En la v7.66.1 el único caso es la cajita «Mes» de la hoja del gasto del año (`shYearlyView`); `monthName` y `month_names` no cambian (las frases los usan). En inglés ya iba con mayúscula.
+Otros lugares donde un mes va solo, que no son cajitas y no cambian sin decisión: la línea chica debajo del nombre en la lista de gastos del año de Tu plata («marzo»), y las opciones de «Mes en que se paga» en la hoja para anotar o cambiar un gasto del año («enero» … «diciembre»).
+
+### 6p.8 · «… al mes durante {n} meses, hasta {month}.» en la hoja del gasto del año — DECIDIDO (Wilmer, 21 oct, 08:57:06Z: «A», a la pregunta A «₡2,417 al mes durante 6 meses, hasta marzo» o B dejarlo como está)
+
+La línea `yv_start` de la hoja del gasto del año dice cuántos meses dura el ahorro. La cuenta no cambia: `n` es el mismo divisor del monto al mes (`start = ⌈monto ÷ n⌉`, con `n` = meses que faltan + 1), sacado de la misma variable.
+
+| Clave | ES | EN |
+|---|---|---|
+| `yv_start` (cambia) | Si empezás hoy de cero: {amount} al mes durante {n} meses, hasta {month}. | If you start from zero today: {amount} a month for {n} months, until {month}. |
+| `yv_start_one` (nueva) | Si empezás hoy de cero: {amount} al mes durante 1 mes, hasta {month}. | If you start from zero today: {amount} a month for 1 month, until {month}. |
+
+Antes: «Si empezás hoy de cero: {amount} al mes hasta {month}.» / «If you start from zero today: {amount} a month until {month}.». Hoy la línea solo sale cuando faltan meses (`n` ≥ 2); la forma de 1 está para que no quede una frase rota si cambia esa condición. Ejemplo (21 oct, Riteve ₡14,500 en marzo): «Si empezás hoy de cero: ₡2,417 al mes durante 6 meses, hasta marzo.». El inglés lo revisa Wilmer después (lista de 24 h).
+
+### 6p.9 · Rayas: una sola entre filas, ninguna de fondo al final — DECIDIDO (Wilmer, 21 oct, 09:00:19Z, con captura de Progreso › «Historial de pagos»: «Mira que donde termina carro hay una línea, y luego sigue la otra línea de los pagos. No pase que donde termine el carro o en cualquier tarjeta. Se quita esa tarjeta, la línea de fondo, perdón. … quita la línea del fondo.»; 08:58:42Z, sobre la hoja de una deuda abierta desde un pago: «Que pasó con las líneas»; 09:13:12Z, sobre el pago marcado: «A»)
+
+Regla: entre las filas de una lista va una raya. La última fila no lleva raya de fondo cuando después no sigue nada hasta el borde de su tarjeta, hoja o pantalla. Nunca dos rayas seguidas: una fila y la puerta que la sigue comparten una sola. Vale para toda la app, no solo Progreso.
+
+a. **Doble raya.** Medido en Chromium, a 390 y 440 px, de día y de noche, en las 4 pestañas, 38 hojas y los 6 pasos de Armá tu plan, con los datos de ejemplo. Solo pasa en Progreso › «Historial de pagos»: la raya de la última fila (Carro) y la de arriba de «Ver los 5 pagos ›» quedan a 13 px, sin nada entre ellas. Causa: `.row-btn:last-of-type` no quita la raya de la última fila, porque las puertas de abajo también son `<button>`; y la puerta de una tarjeta (`.card .door`) trae su raya arriba. Arreglo: la puerta que sigue a una fila no lleva raya ni margen arriba; comparte la raya de la fila.
+b. **Raya de fondo al final.** Pasa en tres lugares, los tres la última puerta de un bloque de puertas (`.doors`) que no tiene nada después:
+   - en «Más» de Ajustes, debajo de «Borrar todo y empezar de cero», que es lo último de la hoja;
+   - en el paso 4 de Armá tu plan, debajo de «¿Cuál me conviene? ›»;
+   - en Ajustes, debajo de «Más ›», que es lo último de la pantalla (y de la hoja de Ajustes que se abre desde Armá tu plan). Este lo halló la revisión del 21 oct: la regla lo quita porque es la misma forma; la prueba L no lo mide, porque fuera de Armá tu plan Ajustes se dibuja en `#view` y no en `#sheet` (pendiente para el lunes).
+   Arreglo: la última puerta del último bloque no lleva raya de fondo; la de arriba queda, como la puerta de una tarjeta.
+c. **Pago marcado (A, 09:13:12Z).** En la hoja de una deuda abierta desde un pago de Progreso, el pago tocado:
+   - lleva fondo celeste suave (`--accent-soft`);
+   - no lleva caja redondeada ni relleno a los lados, así que su texto queda alineado con el de las otras filas;
+   - lleva su raya debajo, como las demás filas; la última fila no lleva.
+   Antes la caja redondeada tapaba las puntas de la raya y corría el texto 10 px. La fila de la deuda tocada en el anillo de «Lo que debés, deuda por deuda» es el mismo patrón (`#sheet .ring-rows .row-btn.dh-on`) y se arregla igual.
+d. **No cambian, quedan para Wilmer.** En dos hojas la última fila de una lista lleva raya, pero debajo sigue un párrafo de la misma hoja, no el borde:
+   - «Por día», debajo de «Redondeado»;
+   - «Qué podés mover», debajo de «Revisar lo básico».
+   La raya separa la lista del párrafo. Si la regla también las cubre, lo decide Wilmer. La prueba las lista como información.
+
+Prueba: `v7661test.py`, grupo L (a 390×844 y 440×956, de día y de noche). No comprobado en iPhone: lo último lo mira Wilmer.
+
+### 6p.4 · Pruebas y lo no comprobado
+
+`pruebas/v7661test.py`, con el inset simulado por CDP (`Emulation.setSafeAreaInsetsOverride`, solo Chromium), de noche y de día: A el aire de 48 px a 440×956 en la bienvenida, Hoy y Armá tu plan; S lo mismo como instalada con inset 0; B sin salto con hoja, confirmación y recorrido; H el recorrido a 402×874 deja lo iluminado debajo del aire; J «Cambiar» a la derecha (±2 px de los montos) y K el dibujo sin tapar ninguna caja, en todas las hojas, a 440, 390 y 320; guardas C, D, E, F y G. Falla con `ab39654`.
+
+**No comprobado en iPhone:** cuánto inset da iOS de verdad (la captura con la hoja abierta apunta a 0 en la instalada), que 48 px quede fuera del desenfoque en el teléfono (Chromium no lo dibuja), y la instalada en Android.
+
+---
 
 ## 6q. v7.70 · PRO
 
@@ -3056,7 +3139,7 @@ Las comprobaciones C1 a C11 del borrador (sección 5) son la lista de la revisi�
 - **22 A.** «Ya pagué» de una compra a cuotas: debajo de «Cambiar la fecha», solo la fecha (`yp_sum_cuo` = «{date}»).
 - **23 A.** «Tu mes»: las mismas filas con menos texto. Se quitan «Casa, comida, pasajes y recibos» (debajo de «Lo básico»), «Una parte cada mes» (debajo de «Gastos del año») y «al mes» debajo del monto del ahorro. La frase del ✓ sale de «Tu mes» y pasa al consejo «Tu mes» del recorrido: «Lo que te llega, menos lo que sale, es lo que te queda. El ✓ aparece solo cuando anotás el pago o lo que apartaste.» / «What comes in, minus what goes out, is what you have left. The ✓ appears only when you record the payment or what you set aside.» (`ct_mn2_b`).
 - **24 A.** La sugerencia del aguinaldo no lleva la fila «A {name}» cuando da ₡0 (cierra 66-Q9).
-- **25 B (con 2 B).** Las parejas de cajitas con un rótulo en 2 renglones y el de al lado en 1: la de la quincena lleva rótulos cortos («Primera», «Segunda»); las que no tienen rótulo corto (los días con «Hasta tu día de pago», «Siguiente paso» con «Entradas y salidas») van como C: los dos rótulos ocupan 2 renglones y los números quedan a la misma altura. Como C quiere decir que el rótulo corto también se parte en 2 renglones («Por / día», «Por / semana»): se corta lo más tarde posible y su número queda a la distancia de siempre del texto (6m.2), sin hueco. Una sola palabra no se parte y queda con el alto del otro (70-Q24).
+- **25 B (con 2 B).** Las parejas de cajitas con un rótulo en 2 renglones y el de al lado en 1: la de la quincena lleva rótulos cortos («Primera», «Segunda»); las que no tienen rótulo corto (los días con «Hasta tu día de pago», «Siguiente paso» con «Entradas y salidas») van como C: los dos rótulos ocupan 2 renglones y los números quedan a la misma altura. Como C quiere decir que el rótulo corto también se parte en 2 renglones («Por / día», «Por / semana»): se corta lo más tarde posible y su número queda a la distancia de siempre del texto (6m.2), sin hueco. Una sola palabra no se parte: baja hasta el último renglón del otro rótulo, así su número queda a la distancia de siempre del texto (6m.2) y a la misma altura que el de al lado (70-Q24).
 - **6 B.** La cajita del último paso del ahorro sigue con el monto. **2 B.** «Hasta tu día de pago» se queda. **8 B.** «Gastaste {G}» se queda debajo de «Lo que te queda» en «Tu mes».
 
 ### 6q.9 · P6 y P8 de la tanda PRO
@@ -3088,7 +3171,7 @@ Las comprobaciones C1 a C11 del borrador (sección 5) son la lista de la revisi�
 - **70-Q21.** En la hoja de la quincena, la fila «Lo gastado» lleva «desde el 1» (o «desde el 16») en un renglón chico debajo, en vez de pegarlo con « · » (regla 7: sin frases armadas).
 - **70-Q22.** No arreglado, se avisa: la hoja «Siguiente paso» muestra `Math.ceil` de la meta (con ₡30,321.12 de ahorro y lo básico ₡10,107.04, dice «Tres meses: listo · ₡30,322»). Es de antes (v7.64) y de la misma familia que B1; va con la ronda corta de Revisión de P8.
 - **70-Q23.** No arreglado, se avisa (Y25 con el PRO; lo señaló la revisión de la matemática de la v7.67, 21 oct, punto 5). `onbFinish` guarda `payday: 30` y no queda marca de que la persona nunca lo escribió; solo «Día de pago» (Ajustes o la hoja del ingreso) lo cambia. El PRO usa ese día tal cual: `G` cuenta desde `L` de `paydays()` y la cajita «Por semana» divide entre `d = daysToPayday()` (N2). Medido en la app (estado de N2: `free` ₡650,000, `G` ₡35,000 el 18 oct, hoy 20 oct): con el 30 guardado, `d` 10, por día ₡61,500, «Por semana» **₡430,000**; con el 15 real, `d` 26, por día ₡23,653, «Por semana» **₡165,000** (2.6 veces menos). Del 16 al 23 la cajita da hasta unas 3.3 veces de más (el 23: `d` 7 contra 23); del 1 al 15 da de menos («Por semana» en vez de «Hasta el 15»). Además, un gasto entre el 1 y el 15 cuenta en `G` con el 30 y no con el 15. **El PRO lo empeora:** en la v7.66 «Por día» divide entre el período entero y casi no cambia (₡21,600 con el 30, ₡20,900 con el 15, medido en la v7.66 y en la v7.70 sin el PRO); con el PRO el error pasa de las fechas a la plata de la semana. No hay en el spec una defensa más que la de hoy: la cajita de los días al lado («Hasta tu día de pago», N días) abre «Día de pago», y R12 vuelve a contar con el día nuevo. Preguntar o confirmar el día al prender el PRO sería texto y comportamiento nuevos: decide Wilmer (no construido).
-- **70-Q24.** 25 B (con 70-Q7) choca con la regla de la pieza de 6m.2 («el número a 12 px del rótulo, 14 como mucho»): en una pareja donde un rótulo va en 2 renglones, el de 1 renglón toma el alto del otro y su número queda unos 30 px debajo del texto (medido: «Por día» al lado de «Hasta tu día de pago», 31 px). Gana 25 B, que es la decisión más nueva de Wilmer. La prueba de la pieza (`v763/p16.py`, que corre q25) mide desde la caja del rótulo cuando `fitPairs` le puso alto; si no, desde el final del texto, como antes. **Corregido el 21 oct:** eso era la A de la pregunta 25 (mismo alto con un hueco por dentro), no la C que 25 B pide para las parejas sin rótulo corto. Ahora `fitPairs` parte también el rótulo corto en 2 renglones (el ancho más grande que lo deja en 2) y el número queda a 10 px del texto (medido a 390: «Por día» de 31 a 10 px; los números no se mueven: 442 y 442). Solo un rótulo de una palabra sigue con hueco. La prueba es `t70-c04` (25b).
+- **70-Q24.** 25 B (con 70-Q7) choca con la regla de la pieza de 6m.2 («el número a 12 px del rótulo, 14 como mucho»): en una pareja donde un rótulo va en 2 renglones, el de 1 renglón toma el alto del otro y su número queda unos 30 px debajo del texto (medido: «Por día» al lado de «Hasta tu día de pago», 31 px). Gana 25 B, que es la decisión más nueva de Wilmer. La prueba de la pieza (`v763/p16.py`, que corre q25) mide desde la caja del rótulo cuando `fitPairs` le puso alto; si no, desde el final del texto, como antes. **Corregido el 21 oct:** eso era la A de la pregunta 25 (mismo alto con un hueco por dentro), no la C que 25 B pide para las parejas sin rótulo corto. Ahora `fitPairs` parte también el rótulo corto en 2 renglones (el ancho más grande que lo deja en 2) y el número queda a 10 px del texto (medido a 390: «Por día» de 31 a 10 px; los números no se mueven: 442 y 442). Solo un rótulo de una palabra sigue con hueco. La prueba es `t70-c04` (25b). **Corregido otra vez el 21 oct:** el rótulo de una palabra tampoco deja hueco: baja hasta el último renglón del otro (un relleno arriba del rótulo, sin cambiar ningún texto), y su número queda a 10 px del texto y a la altura del de al lado. Medido en inglés a 375 y 390, en la hoja «Por semana»: «Spent» al lado de «You have left today», de 31 a 10 px. ¿Y si…? también pasa por `fitPairs` al dibujar el resultado (antes no: en inglés, «Less interest» al lado de «You finish sooner» tenía los números a 21 px de altura distinta). La prueba es `t70-c06`.
 - **70-Q25.** Arreglo de la propia v7.70 (lo hallaron p08 y p13 de la v7.63 en la corrida completa): las filas del PRO en Tu plata van en `.doors.pf-doors`; ahí «¿Cómo funciona esta pantalla?» no lleva el −6 px de arriba (se montaba 6 px sobre la fila del PRO) y la «›» del PRO termina en ancho − 43, como la de «¿Cómo funciona…?» (6m.9).
 - **70-Q15.** Las barras de «Tu mes» van debajo del nombre de cada fila, a lo ancho de la fila, en el color de su lugar en el carrusel (`--ring-1` lo básico, `--ring-2` deudas, `--ring-3` ahorro, `--ring-4` el total).
 
