@@ -517,7 +517,8 @@ body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:n
 body.compacta #mnTop{margin-bottom:12px}
 /* v7.64 · spec P21 (L32 4b; 6m.2; 8e 10 A) · las dos cajitas del ahorro en color papel con borde --hair */
 #fundCard .cajitas{margin-top:16px}
-#yearlyCaj{clear:both;margin:14px 0 8px} /* v7.66.2 · spec 6r.4 j · debajo del dibujo de la esquina, del ancho de las filas */
+#yearlyCaj{clear:both;margin:14px 0 8px}
+.result.wz3-plain{background:none;border:0;padding:0}.result.wz3-plain .cajitas{margin:0} /* v7.66.2 · spec 6r.4 k · paso 3: con la cajita, sin la caja de color */ /* v7.66.2 · spec 6r.4 j · debajo del dibujo de la esquina, del ancho de las filas */
 .cajitas.papel .cajita{background:var(--ink);border-color:var(--hair)}
 #fundBtns{margin-top:14px}
 /* v7.64 · spec 6m.2 c (LENGUAJE 18; P22) · en las hojas, las cajitas van celestes y solo muestran (no abren nada) */
@@ -873,7 +874,7 @@ es:{
   wz3_eb:"Paso 3 de 4 · Ahorro de emergencia",
   wz3_h:"¿Cuánto apartás al mes para tu ahorro de emergencia?",
   wz3_b:"Plata guardada para un imprevisto, para que no se vuelva deuda nueva. Empezá con poco; cero también vale.",
-  wz3_free:"Te quedan <strong>{free}</strong> al mes para todo lo demás.",
+  wz3_free:"Te quedan <strong>{free}</strong> al mes para todo lo demás.", wz3_free_eb:"Te quedan", wz3_free_sub:"al mes para todo lo demás" /* v7.66.2 · spec 6r.4 k y m · los pedazos de wz3_free */,
   wz3_gap:"Con estos números, lo que te llega no alcanza por {gap}. Para que alcance, podés apartar hasta <strong>{max}</strong> al mes.",
   wz3_no_ess:"Todavía no anotaste lo básico. Lo podés agregar después en Ajustes.",
   wz4_eb:"Paso 4 de 4 · Cómo pagar",
@@ -1283,7 +1284,7 @@ en:{
   wz3_eb:"Step 3 of 4 · Emergency savings",
   wz3_h:"How much do you set aside each month for your emergency savings?",
   wz3_b:"Money kept for a surprise, so it does not turn into new debt. Start small; zero is fine too.",
-  wz3_free:"You have <strong>{free}</strong> left each month for everything else.",
+  wz3_free:"You have <strong>{free}</strong> left each month for everything else.", wz3_free_eb:"You have", wz3_free_sub:"left each month for everything else" /* v7.66.2 · spec 6r.4 k y m */,
   wz3_gap:"With these numbers, what comes in falls {gap} short. To make it work, you can set aside up to <strong>{max}</strong> a month.",
   wz3_no_ess:"You have not added your essentials yet. You can add them later in Settings.",
   wz4_eb:"Step 4 of 4 · How to pay",
@@ -2825,11 +2826,11 @@ function wizBudgetPreview(){const we=$('wErr');if(we)we.innerHTML='';const raw=S
 function wizFundPreview(){const f=numK('wFund');let x='';
   if(S.essentials>0){const P=monthParts({budget:wiz.budget,fund:f}),inc=P.inc,ess=P.ess,yr=P.yr,pay=P.debt,room=inc-ess-yr,free=room-pay-P.fund; /* spec 6l R · las mismas partes redondeadas que Hoy, el recibo y Tu plata */
     x=''; /* v7.33 · paso 3 en una línea: el recibo completo está en «Hasta que te paguen» (6e9 A) */
-    if(free>=0)x+=`<p class="brk-note">${t('wz3_free',{free:money(free)})}</p>`;
+    if(free>=0)x+=`<div class="cajitas uno wz3-caj">${cajita('','','',t('wz3_free_eb'),money(free),t('wz3_free_sub'))}</div>`; /* v7.66.2 · spec 6r.4 k · lo que te queda en una cajita blanca (como la del paso 2), sin la caja de color (wz3-plain); cuando no alcanza, como antes */
     else if(room-pay>=0){const max=Math.floor(room-pay);x+=`<p class="brk-note">${t('wz3_gap',{gap:money(-free),max:money(max)})}</p><button class="btn soft small" data-action="wiz-fund-max" data-v="${plainIn(max)}">${t('wz3_use_max',{max:money(max)})}</button>`;}
     else if(room-wizMins()>=0)x+=`<p class="brk-note">${t('wz3_gap_pay',{gap:money(pay-room),maxmore:money(Math.max(0,Math.floor(room)-wizMins()))})}</p>`;
     else x+=`<p class="brk-note">${t('wz3_gap_tight',{gap:money(wizMins()-room)})}</p>`;}
-  else x=t('wz3_no_ess');$('wFundR').innerHTML=x;}
+  else x=t('wz3_no_ess');$('wFundR').innerHTML=x;$('wFundR').classList.toggle('wz3-plain',/wz3-caj/.test(x));}
 function firstToFall(ds,R,m){const o=rank(ds.map(d=>({...d})),m);return ds.filter(d=>d.balance>.005&&R.payoff[d.id]).sort((a,b)=>R.payoff[a.id]-R.payoff[b.id]||o.indexOf(ds.indexOf(a))-o.indexOf(ds.indexOf(b)))[0]||(o.length?ds[o[0]]:null);} /* v7.25 · solo deudas con saldo; null si no hay */
 /* cierre de v7.60 (H6a) · paso 5 con compras a cuotas: a qué deuda pasa lo que se le pagaba a f cuando queda en cero. Sale del motor (opts.hits), como cuoNext en Deudas: la primera a la que
    simulate le da lo de más desde el mes en que f queda en cero y que termina después de ella (como el nx5 de siempre; cuoNext no mira eso y en Deudas puede nombrar una que
