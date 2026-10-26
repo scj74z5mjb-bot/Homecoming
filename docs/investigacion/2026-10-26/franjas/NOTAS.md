@@ -36,3 +36,8 @@ Wil 16:35Z: «no tiene sentido tener monedas en una repisa… son detalles que h
 - Ventanas A, B, C en `hoy-noche/opciones-27/`; hoja `hoy-noche/ventana-4-opciones.jpg`.
 - Cadena exacta de `final/hoy-ventana-noche.png` («la de ahora»): noche-4.png → jamba_franja.py → fondo_transparente.py (con apertura para líneas y sin halo, 16:49Z); md5 286cd8bc9684898c34e357ac105f3f6f. `franja_clara.py` no se usó en esta; solo en A y B.
 - Revisión de esa versión (16:5xZ): lista para App. Queda: la cresta del cerro a la derecha del sol es tinta oscura (parece una grieta); en la aprobada es blanca. Viene de noche-4 y de A, B y C. Decidir con Wil. Cuña crema de 659 px en la esquina alféizar-marco, fuera de lo que se ve.
+
+## Revisión final y entrega (26 oct, ~17:35Z)
+- Repisa día y noche: listas (sin monedas a 1:1; día y noche calzan; 0 verde; sin letras). Los discos morados del 4.º estante leen como lentejas.
+- Ventana A: lista. `restos_ventana_a.py` quitó tres restos fuera de la franja (dos tapas crema del canto del postigo y una cuña de fondo blanco; 565 px). Cadena: ventana-A.png → franja_clara.py 2122 2160 → fondo_transparente.py → restos_ventana_a.py.
+- Queda para Wil: la cresta del cerro a la derecha del sol es tinta oscura (en la aprobada vieja era blanca). Viene de la A tal como la eligió.
