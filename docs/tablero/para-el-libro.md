@@ -490,3 +490,12 @@ Queda (lectura de la directora; Tablero no vio las preguntas que contesta el pri
   - **Corrección (10:02 a. m. CR, Diseño por la directora):** los stickers 09, 13, 15 y 16 ya se hicieron con Weave el 15 oct y Wilmer los aprobó ese día. Están en `/mnt/project-files/diseno/weave-15oct/listos/` (libro STK-VB y STK-VB2; Tablero comprobó los archivos, no la aprobación). No falta su visto bueno: los integra App. La tarjeta y el paso 20 del mapa quedan cerrados.
   - Lo que dicen de Astra las secciones viejas de este archivo es historia: no es un pendiente. Aviso T088.
 - Hecho en el mapa: pasos 20 y 29 y la lista del lunes. En el kanban: la tarjeta `tab-stickers-astra` pasó a «Hecho» con el texto nuevo. App no tiene las herramientas del kanban; por eso, a pedido de la directora, Tablero también movió a «Hecho» las tarjetas `app-p23` a `app-p26`.
+
+## 26 oct 2026, 9:59 a. m. y 10:07 a. m. CR (15:59:31Z y 16:07:53Z) · Intereses nuevos de la deuda de ejemplo (chat del project; lo pasó la directora)
+
+- Wilmer, 9:59 a. m. CR (15:59:31Z): «2. si». Lo repitió a las 10:07 a. m. CR (16:07:53Z). Solo con la nota de la directora: Tablero no vio los mensajes ni la pregunta numerada.
+- Aprobó los intereses de los pagos de ejemplo (`sample()`), que ahora salen del saldo de ese mes y no del de hoy:
+  - Tarjeta BAC: 25,569 y 22,136.
+  - Préstamo Popular: 98,024 y 97,020.
+  - Carro: 89,200.
+- Revisión los dio por correctos, uno por uno: `/mnt/project-files/revision/intereses-ejemplo-revision-2026-10-26.md`. Por ejemplo, BAC 852,295 × 36 ÷ 1200 = 25,568.85. App lo construyó en `proto/v7662-int` (46a2fdc9, 16:00Z). Es una regla de cálculo: llegó con la pregunta y el sí de Wilmer. Aviso T089.
