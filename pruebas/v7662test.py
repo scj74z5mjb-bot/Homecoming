@@ -1,0 +1,21 @@
+"""v7662test.py · pruebas de la v7.66.2 (spec «6r, v7.66.2», 26 oct). Un archivo por punto en pruebas/v7662/; el ayudante es v7662/_v7662.py.
+Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio fallar con la v7.66.1 (19f379c).
+
+  k1-colchon  6r.1  los stickers 10, 11 y 12 de la app son los del colchón (md5 de los PNG y píxeles del mapa WEBP y de app/stk)   falla: cojines
+
+Uso (desde pruebas/):
+  CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
+  SOLO=k1-colchon                     uno o varios (coma)
+  También con la otra letra:  FONTCONFIG_FILE=$PWD/letra-angosta.conf python v7662test.py ...   (nunca FONTCONFIG_FILE vacío)
+"""
+import asyncio, importlib, os, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, 'v7662'))
+from _v7662 import correr_casos  # noqa: E402
+
+NOMBRES = ['k1-colchon']
+CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
+
+if __name__ == '__main__':
+    asyncio.run(correr_casos(CASOS, 'v7662test'))

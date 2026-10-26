@@ -635,6 +635,7 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
   - **24 «MADRUGADOR»:** un chorreador con su taza, ya no un gallo (el gallo quedó para las horas).
   - **26 «DICIEMBRE»:** el tamal con la hoja en índigo.
   - **09 a 12, el colchón:** la forma del 09 (insignia redonda con ocho ondas), no la píldora. Las demás formas, como el prompt.
+  - **10, 11 y 12 desde la v7.66.2:** colchones de verdad en vez de cojines (6r.1; Wilmer, 21 oct, 13:56:25Z: «si»).
   - Lo demás de esta sección no cambia: la lógica de cada logro, la rotación, la caída, la sombra y el orden de `ACH`. No hay texto nuevo en la app.
   - **Peso (medido al integrar, 15 oct):** `index.html` pasa de 5,526,266 a 5,948,323 bytes (+422 KB; con gzip, de 3,833,118 a 4,152,471, +319 KB). Diseño había estimado unos 241 KB: no contaba que la imagen va en base64 dentro del archivo (un tercio más). Las 18 copias de 960 px suman unos 1,1 MB en `app/stk/`, fuera de `index.html`, y se bajan solo al tocar un sticker. Entra en la decisión de peso pendiente (6c). Al integrar se sube el caché (regla 3), salvo que entren en una versión que todavía no se ha publicado y ya tiene su caché propio.
   - **Para las pruebas con personas:** la media luna del 20 puede leerse como «medio mes» (nota de Diseño).
@@ -2942,6 +2943,26 @@ Prueba: `v7661test.py`, grupo L (a 390×844 y 440×956, de día y de noche). No 
 `pruebas/v7661test.py`, con el inset simulado por CDP (`Emulation.setSafeAreaInsetsOverride`, solo Chromium), de noche y de día: A el aire de 48 px a 440×956 en la bienvenida, Hoy y Armá tu plan; S lo mismo como instalada con inset 0; B sin salto con hoja, confirmación y recorrido; H el recorrido a 402×874 deja lo iluminado debajo del aire; J «Cambiar» a la derecha (±2 px de los montos) y K el dibujo sin tapar ninguna caja, en todas las hojas, a 440, 390 y 320; guardas C, D, E, F y G. Falla con `ab39654`.
 
 **No comprobado en iPhone:** cuánto inset da iOS de verdad (la captura con la hoja abierta apunta a 0 en la instalada), que 48 px quede fuera del desenfoque en el teléfono (Chromium no lo dibuja), y la instalada en Android.
+
+---
+
+## 6r, v7.66.2 (26 oct) · Colchones, sin «Más abajo» y la dona más gruesa
+
+Sale de la v7.66.1 (19f379c, la de `beta-prueba`). Caché `homecoming-v7.66.2`. Tres cambios, cada uno con su prueba en `pruebas/v7662test.py` (un archivo por punto en `pruebas/v7662/`), vista fallar con la v7.66.1 y pasar después.
+
+### 6r.1 · Stickers 10, 11 y 12 con colchón — DECIDIDO (Wilmer, 21 oct, 13:56:25Z, en el hilo de Diseño, mirando `comparacion-colchon.jpg`: «si»)
+
+**Antes:** el 10 «1 MES», el 11 «2 MESES» y el 12 «3 MESES» (los del ahorro de emergencia, 6i «09 a 26») tenían cojines. Wilmer, 21 oct: «en los stickers de colchón de emergencias pusiste cojines en vez de colchones, corrije».
+
+**Ahora:** los tres que hizo Diseño el 21 oct (rama `claude/investigacion-finerd`, commit 82e6ee7, `docs/investigacion/2026-10-21/colchon/NOTAS.md`): el mismo sticker, la misma forma, el mismo texto, solo cambia el objeto: un colchón (10), dos colchones (11) y tres colchones (12). Archivos de 2048×2048 con transparencia en `/mnt/project-files/diseno/colchon-21oct/listos/`; se copian a `arte/stickers/` y entran con `herramientas/integrar_stickers.py` (288 px en el mapa `WEBP` y la copia de 960 px en `app/stk/`), como los demás. El prompt (`arte/prompts/stickers-astra.md`) dice «bed mattress» en vez de «cushion».
+
+**Revisado mirándolos:** se ven colchones (rectángulos largos y bajos, acolchados arriba, con costura en el canto), no cojines; el texto dice «1 MES», «2 MESES», «3 MESES», «homecoming» y «No. 10», «No. 11», «No. 12», sin faltas. El 12 conserva la esquina levantada.
+
+**Lo demás no cambia:** la lógica de cada logro, la rotación, la caída, la sombra, el orden de `ACH`. No hay texto nuevo.
+
+**Prueba (`pruebas/v7662/k1-colchon.py`):** los PNG de `arte/stickers/` son los aprobados (md5 de los archivos de `listos/`), y lo que la app dibuja (el `stk_fund1`, `stk_fund2` y `stk_fund3` del mapa `WEBP` y `app/stk/stk-10/11/12.webp`) se parece píxel a píxel a esos PNG (diferencia media de 3 o menos de 255); control: contra el PNG de otro número la diferencia es grande. Falla con la v7.66.1: los PNG y los datos son los de los cojines.
+
+Medido (26 oct): con la v7.66.1 la prueba falla por el md5; con los PNG nuevos copiados pero sin integrar falla por los píxeles (diferencia de 10,6, 7,0 y 5,5); integrados, 1,2, 1,1 y 1,3 a 288 px y 0,7, 0,7 y 0,8 a 960 (control contra otro número: 11 a 14). Solo cambian `stk_fund1`, `stk_fund2` y `stk_fund3` del mapa `WEBP` (el resto de `index.html`, igual); `index.html` pasa de 5,882 a 5,890 KB. `stktest.py` y `achtest.py` pasan.
 
 ---
 
