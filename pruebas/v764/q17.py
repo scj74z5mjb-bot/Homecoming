@@ -8,7 +8,7 @@ Qué mide (390, 375 y 320 en español, 375 y 440×956 en inglés, 390 de noche; 
   - las dos con fondo --paper y borde --hair (por los cuatro lados), de día y de noche;
   - a 360 px o más van lado a lado (mismo borde de arriba ±2); debajo de 360, en columna (6m.2);
   - «Siguiente paso» dice el monto del siguiente escalón de mi modelo (semana = lo básico × 12 ÷ 52, 1, 2 y 3 meses; hacia arriba): con EST,
-    ₡400,000; y abre una hoja con la frase larga sav_goal, con lo que falta y el mes de mi modelo (EST: faltan ₡250,000, ₡20,000 al mes,
+    ₡400,000; y abre una hoja con la frase larga sav_goal (v7.66.2, spec 6r.4 a: con sus números en cajitas), con lo que falta y el mes de mi modelo (EST: faltan ₡250,000, ₡20,000 al mes,
     13 meses → noviembre de 2027);
   - «Entradas y salidas» dice cuántas hay (EST: 1; con el ejemplo, las del estado que guardó la app) y abre la hoja fl_h;
   - sin ahorro y sin nada anotado, «Entradas y salidas» no sale (Revisión 3; ya se cumple en la v7.63, que tampoco muestra su botón).
@@ -89,10 +89,14 @@ async def medir(pg, R, k, est, lang, W):
         fm = falta_y_mes(est)
         if fm and fm[1] is not None:
             meses = (await t(pg, 'month_names')).split(',')
-            frase = await t(pg, 'sav_goal', missing=money(fm[0], est.get('cur', '₡')), monthly=money(est['fund']['monthly'], est.get('cur', '₡')),
-                            when=await t(pg, 'date_my_plain', month=meses[fm[1]], year=fm[2]))
-            R[f'info_{k}_frase_esperada'] = frase
-            R[f'ok_{k}_siguiente_abre_la_frase_larga'] = await abierta(pg) and frase in txt
+            # v7.66.2 (spec 6r.4 a y p): la hoja ya no lleva la frase larga sino sus números en cajitas: «Te faltan» {missing}, «Ahorro al mes»
+            # {monthly} y «Llegás» con el mes en corto (months_abbr) y la primera letra en mayúscula (6p.7). Se piden los tres, en ese orden
+            cortos = (await t(pg, 'months_abbr')).split(',')
+            mes = cortos[fm[1]] + ' ' + str(fm[2]); mes = mes[0].upper() + mes[1:]
+            esperado = [money(fm[0], est.get('cur', '₡')), money(est['fund']['monthly'], est.get('cur', '₡')), mes]
+            R[f'info_{k}_cajitas_esperadas'] = esperado
+            pos = [txt.find(x) for x in esperado]
+            R[f'ok_{k}_siguiente_abre_las_cajitas_de_la_frase'] = await abierta(pg) and all(p >= 0 for p in pos) and pos == sorted(pos)
         await cerrar_hoja(pg)
     if f and await tocar_marcado(pg, "const e=busca(view(),arg,'empieza').map(x=>botonDe(x)).filter(Boolean);return e[e.length-1]||null", await t(pg, 'fl_open')):
         R[f'ok_{k}_entradas_abre_fl_h'] = await abierta(pg) and await titulo_hoja(pg) == await t(pg, 'fl_h')

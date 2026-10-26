@@ -1,0 +1,162 @@
+"""k13-arte · spec 6r.7: el arte nuevo de las tarjetas grandes (Wilmer, 26 oct: ARTE-TARJETAS «carreta», TUPLATA-REPISA, VENTANA-NOCHE-A).
+
+Qué mide.
+Sin pantalla (el mapa WEBP de index.html contra los PNG aprobados de arte/aprobadas/tarjetas-v7662/):
+  - los PNG del repo son los aprobados (md5 anotado aquí, el de /mnt/project-files/diseno/franjas-26oct/final/; la prueba no lee esa carpeta);
+  - hourglass (día y noche) es la carreta, wallet (día y noche) es la repisa y sunrise de noche es la ventana A: cada imagen del mapa es WEBP,
+    mide 1200 × 896 y se parece píxel a píxel al PNG llevado a ese tamaño (diferencia media de 3 o menos, de 255, en RGBA premultiplicado);
+  - sunrise de día no cambia: el dato es el mismo de la v7.66.1 (md5 del texto data:…);
+  - control: contra el PNG de la otra hora (día contra noche) la diferencia es mayor que 6, así que la medida separa.
+En pantalla (datos de ejemplo «base», 320×568, 360×640, 390×844 y 440×956, de día y de noche):
+  - Tu plata › «Lo que te queda» (#moneyCard) y Deudas › «Debés en total» (#totalCard): el dibujo va de borde a borde de la tarjeta (su caja
+    cubre la tarjeta por dentro del borde de 1 px, a los lados y arriba, ±0,5 px) y, en la captura, las 3 columnas de cada borde (en la franja de arriba, debajo de la
+    esquina redonda y hasta la mitad del velo, donde todavía se ve el dibujo) cambian al esconder el dibujo: sin tiras del color de la tarjeta. Con la v7.66.1 la
+    billetera deja tiras (2 % a cada lado, 10 % debajo de 360 px);
+  - el velo está lleno donde empieza el texto (6m.4 b): en los 3 px de arriba del rótulo, a todo el ancho, esconder el dibujo no cambia nada
+    (1 % de los píxeles o menos);
+  - en Tu plata, cada texto de la tarjeta se lee sobre lo que tiene detrás: 4,5:1 o más en el peor píxel (la medida de v764/q12);
+  - control: el centro de la franja sí cambia al esconder el dibujo (la captura ve el dibujo).
+Con la v7.66.1 (9f98a74) falla: el mapa trae el reloj, la billetera y la ventana de noche de antes; Tu plata deja tiras (y el reloj, que es un
+dibujo con fondo transparente, deja ver la tarjeta en los bordes). Con el arte nuevo y el CSS de antes falla Tu plata: tiras de 2 % y de 10 %;
+con el velo de antes (lleno al 57 %) falla «velo lleno».
+"""
+import base64, hashlib, io, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v764'))
+from _v7662 import RAIZ, carpeta_app, esperar, mapa_webp, solo_este, EST  # noqa: E402
+from q12 import peor_contraste  # noqa: E402
+import numpy as np  # noqa: E402
+from PIL import Image, ImageChops, ImageStat  # noqa: E402
+
+CARPETA = os.path.join(RAIZ, 'arte', 'aprobadas', 'tarjetas-v7662')
+APROBADOS = {'deudas-carreta-dia.png': '69f9d9c57b714f81922fd0439c17a131', 'deudas-carreta-noche.png': '8e1b9d106c6cb4d000f9d4832dbe9f62',
+             'tuplata-repisa-dia.png': '17d89c69b6d3aacc0c730d82e41140df', 'tuplata-repisa-noche.png': 'f1bd948504d35bad8fb53b4470df687f',
+             'hoy-ventana-noche.png': 'e625ef8466d8776c5c07a14df0f49af7'}
+# (clave, hora) ← (PNG, PNG de control)
+PIEZAS = {('hourglass', 'day'): ('deudas-carreta-dia.png', 'deudas-carreta-noche.png'),
+          ('hourglass', 'night'): ('deudas-carreta-noche.png', 'deudas-carreta-dia.png'),
+          ('wallet', 'day'): ('tuplata-repisa-dia.png', 'tuplata-repisa-noche.png'),
+          ('wallet', 'night'): ('tuplata-repisa-noche.png', 'tuplata-repisa-dia.png'),
+          ('sunrise', 'night'): ('hoy-ventana-noche.png', 'tuplata-repisa-noche.png')}
+TAM = (1200, 896)
+SUNRISE_DIA_MD5 = 'a5ecbb8a53d8be410b37f3e3f077afbb'   # md5 del data:… de sunrise.day en la v7.66.1 (9f98a74)
+TOPE, CONTROL = 3.0, 6.0
+
+
+def dif(a, b):
+    return round(sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 4, 2)
+
+
+def sin_pantalla(R):
+    mapa = mapa_webp(os.path.join(carpeta_app(), 'index.html')) or {}
+    png = {}
+    for nombre, md5 in APROBADOS.items():
+        ruta = os.path.join(CARPETA, nombre)
+        datos = open(ruta, 'rb').read() if os.path.exists(ruta) else b''
+        R[f'ok_png_{nombre[:-4]}_es_el_aprobado'] = hashlib.md5(datos).hexdigest() == md5
+        if datos:
+            png[nombre] = Image.open(io.BytesIO(datos)).convert('RGBA')
+    for (clave, hora), (nombre, otro) in PIEZAS.items():
+        k = f'{clave}_{hora}'
+        uri = (mapa.get(clave) or {}).get(hora, '')
+        es_webp = uri.startswith('data:image/webp;base64,')
+        R[f'ok_{k}_es_webp'] = es_webp
+        if not es_webp or nombre not in png:
+            R[f'ok_{k}_es_el_arte_nuevo'] = False
+            continue
+        crudo = base64.b64decode(uri.split(',', 1)[1])
+        im = Image.open(io.BytesIO(crudo)).convert('RGBA')
+        R[f'info_{k}'] = {'tamano': im.size, 'kb': round(len(crudo) / 1024, 1)}
+        R[f'ok_{k}_mide_1200x896'] = im.size == TAM
+        a = im.convert('RGBa')
+        ref = png[nombre].convert('RGBa').resize(im.size, Image.LANCZOS)
+        ctl = png[otro].convert('RGBa').resize(im.size, Image.LANCZOS)
+        R[f'info_{k}']['dif'] = dif(a, ref)
+        R[f'info_{k}']['dif_control'] = dif(a, ctl)
+        R[f'ok_{k}_es_el_arte_nuevo'] = R[f'info_{k}']['dif'] <= TOPE
+        R[f'ok_control_{k}_la_otra_se_nota'] = R[f'info_{k}']['dif_control'] > CONTROL
+    sd = (mapa.get('sunrise') or {}).get('day', '')
+    R['info_sunrise_day_md5'] = hashlib.md5(sd.encode()).hexdigest()
+    R['ok_sunrise_day_no_cambia'] = R['info_sunrise_day_md5'] == SUNRISE_DIA_MD5
+
+
+# La tarjeta, su dibujo, la franja donde se miran los bordes (debajo de la esquina redonda y antes del velo) y los textos.
+MIDE_JS = r"""(sel)=>{const c=document.querySelector(sel);if(!c)return null;c.scrollIntoView({block:'start'});window.scrollBy(0,-70);
+ const img=c.querySelector('.fr-art img,.fr-art svg');if(!img)return {tarjeta:true};const cr=c.getBoundingClientRect(),ar=img.getBoundingClientRect(),q=getComputedStyle(c);
+ const rad=parseFloat(q.borderTopLeftRadius)||0,body=c.querySelector('.fr-body .eyebrow'),br=body?body.getBoundingClientRect():null;
+ const g=getComputedStyle(c.querySelector('.fr-art'),'::after').backgroundImage,m=/(?:transparent|rgba\(0, 0, 0, 0\))\s+([\d.]+)%/.exec(g),pc=(g.match(/[\d.]+%/g)||[]).map(parseFloat),velo=m&&pc.length>=2?ar.top+ar.height*(pc[0]+pc[1])/200:(br?br.top:cr.top+40);
+ const y0=cr.top+rad+2,y1=Math.min(velo,br?br.top:velo)-2;
+ const bl=c.clientLeft,bt=c.clientTop,bw=c.offsetWidth-c.clientWidth-c.clientLeft;
+ return {tarjeta:true,borde:[bl,bt,bw],carta:[cr.left+bl,cr.top+bt,cr.right-bw,cr.bottom].map(x=>Math.round(x*10)/10),arte:[ar.left,ar.top,ar.right,ar.bottom].map(x=>Math.round(x*10)/10),
+   banda:[Math.round(y0*10)/10,Math.round(y1*10)/10],texto0:br?Math.round(br.top*10)/10:null,rad,vw:innerWidth}}"""
+
+
+async def foto(pg):
+    png = await pg.screenshot()
+    im = Image.open(io.BytesIO(png)).convert('RGB')
+    return im, im.width / (await pg.evaluate("()=>innerWidth"))
+
+
+def cambia(a, b, esc, x0, x1, y0, y1):
+    """Fracción de píxeles de la caja (en px CSS) que cambian más de 3 entre las dos capturas."""
+    X0, X1, Y0, Y1 = int(x0 * esc), int(x1 * esc), int(y0 * esc), int(y1 * esc)
+    if X1 <= X0 or Y1 <= Y0:
+        return None
+    pa = np.asarray(a.crop((X0, Y0, X1, Y1)), dtype=int)
+    pb = np.asarray(b.crop((X0, Y0, X1, Y1)), dtype=int)
+    return round(float((np.abs(pa - pb).max(axis=2) > 3).mean()), 3)
+
+
+async def en_pantalla(R, nueva):
+    for W, H in ((320, 568), (360, 640), (390, 844), (440, 956)):
+        for tema in ('light', 'dark'):
+            ctx, pg, errs = await nueva(W=W, H=H, est=EST(theme=tema))
+            await pg.evaluate("()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab='savings';render()}")
+            await esperar(pg, 700)
+            for tab, sel, nm in (('savings', '#moneyCard', 'tuplata'), ('debts', '#totalCard', 'deudas')):
+                k = f'{nm}_{W}x{H}_{tema}'
+                await pg.evaluate("(t)=>{tab=t;render();window.scrollTo(0,0)}", tab); await esperar(pg, 600)
+                m = await pg.evaluate(MIDE_JS, sel); await esperar(pg, 200)
+                R[f'ok_control_{k}_hay_tarjeta_y_dibujo'] = bool(m and m.get('arte'))
+                if not (m and m.get('arte')):
+                    continue
+                c, a = m['carta'], m['arte']
+                R[f'info_{k}'] = {'tarjeta_por_dentro': c, 'borde': m['borde'], 'dibujo': a, 'banda': m['banda'], 'tira_izq': round(a[0] - c[0], 1), 'tira_der': round(c[2] - a[2], 1)}
+                R[f'ok_{k}_dibujo_de_borde_a_borde'] = a[0] <= c[0] + .5 and a[2] >= c[2] - .5 and a[1] <= c[1] + .5
+                con, esc = await foto(pg)
+                await pg.evaluate("(s)=>{document.querySelector(s+' .fr-art').style.visibility='hidden'}", sel); await esperar(pg, 150)
+                sin, _ = await foto(pg)
+                await pg.evaluate("(s)=>{document.querySelector(s+' .fr-art').style.visibility=''}", sel); await esperar(pg, 150)
+                y0, y1 = m['banda']
+                izq = cambia(con, sin, esc, c[0], c[0] + 3, y0, y1)
+                der = cambia(con, sin, esc, c[2] - 3, c[2], y0, y1)
+                mid = cambia(con, sin, esc, (c[0] + c[2]) / 2 - 20, (c[0] + c[2]) / 2 + 20, y0, y1)
+                R[f'info_{k}'].update({'cambia_izq': izq, 'cambia_der': der, 'cambia_centro': mid})
+                R[f'ok_control_{k}_banda_con_alto'] = y1 - y0 >= 4
+                R[f'ok_control_{k}_el_centro_ve_el_dibujo'] = mid is not None and mid >= .5
+                R[f'ok_{k}_sin_tiras_a_los_lados'] = izq is not None and der is not None and izq >= .9 and der >= .9
+                t0 = m.get('texto0')
+                lleno = cambia(con, sin, esc, c[0], c[2], t0 - 3, t0) if t0 else None
+                R[f'info_{k}']['cambia_donde_empieza_el_texto'] = lleno
+                R[f'ok_{k}_velo_lleno_donde_empieza_el_texto'] = lleno is not None and lleno <= .01
+                if nm == 'tuplata':
+                    d = await pg.evaluate("""(s)=>{const c=document.querySelector(s);const n=x=>String(x||'').replace(/\\s+/g,' ').trim();
+                      const vis=x=>{const r=x.getBoundingClientRect(),q=getComputedStyle(x);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
+                      const cr=c.getBoundingClientRect();return {rect:[cr.left,cr.top,cr.right,cr.bottom],textos:[...c.querySelectorAll('*')].filter(x=>vis(x)&&[...x.childNodes].some(k=>k.nodeType===3&&n(k.textContent))).map(x=>{const rg=document.createRange();rg.selectNodeContents(x);const r=rg.getBoundingClientRect();return {t:n(x.textContent).slice(0,40),r:[r.left,r.top,r.right,r.bottom],color:getComputedStyle(x).color}})}}""", sel)
+                    cc = await peor_contraste(pg, d)
+                    R[f'info_{k}_contraste'] = cc
+                    R[f'ok_control_{k}_dos_textos_medidos'] = len([x for x in cc if x[1] is not None]) >= 2
+                    R[f'ok_{k}_contraste_4_5'] = bool(cc) and all(x[1] is not None and x[1] >= 4.5 for x in cc)
+            R[f'errores_{W}x{H}_{tema}'] = errs
+            await ctx.close()
+
+
+async def caso(nueva):
+    R = {}
+    sin_pantalla(R)
+    await en_pantalla(R, nueva)
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('k13-arte', caso)

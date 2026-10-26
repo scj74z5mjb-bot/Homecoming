@@ -26,7 +26,7 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
      la cajita «Mes» dice «Marzo» (ES) y «March» (EN), y la frase de arriba sigue en minúscula: «Se paga en marzo: faltan 5 meses.»
                                                                               falla con ab39654: la cajita dice «marzo»
   N  6p.8 (Wilmer 21 oct: «A»): reloj fijo 21 oct; la hoja del Riteve (₡14,500, marzo) dice «Si empezás hoy de cero: ₡2,417 al mes durante
-     6 meses, hasta marzo.»; con 8 meses (nov. n=2, dic. n=3, ene., mar., jun., ago., sept. n=12, oct. sin línea) × 5 montos, ES y EN, la línea es
+     6 meses, hasta marzo.»; con 8 meses (nov. n=2, dic. n=3, ene., mar., jun., ago., set. n=12, oct. sin línea) × 5 montos, ES y EN, la línea es
      la que sale del spec (linea_n: n = meses que faltan + 1, techo(monto ÷ n), solo si es más que monto ÷ 12); yv_start_one y yv_start
      en los dos idiomas; sin errores (solo de noche)                         falla con ab39654: «… al mes hasta marzo.», 34 de 40 por idioma
   L  6p.9 (Wilmer 21 oct: «quita la línea del fondo»; «A» para el pago marcado): a 390x844 y 440x956, de noche y de día, en las 4 pestañas,
@@ -126,7 +126,7 @@ ANUAL = r"""(lab)=>{const c=[...document.querySelectorAll('#yvCajitas .eyebrow')
  const h=document.querySelector('#sheet .hint'),b=[...document.querySelectorAll('#sheet p.body')].map(e=>e.textContent);return {mes:n?n.textContent:null,arriba:h?h.textContent:null,linea:b};}"""
 RITEVE = 'Si empezás hoy de cero: ₡2,417 al mes durante 6 meses, hasta marzo.'   # 6p.8, con RELOJ: 14,500 ÷ 6
 INICIO = {'es': 'Si empezás hoy de cero:', 'en': 'If you start from zero today:'}
-MESES = {'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(),
+MESES = {'es': 'enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre'.split(),
          'en': 'January February March April May June July August September October November December'.split()}
 UNO = {'es': {'uno': 'Si empezás hoy de cero: X al mes durante 1 mes, hasta M.', 'varios': 'Si empezás hoy de cero: X al mes durante 7 meses, hasta M.'},
        'en': {'uno': 'If you start from zero today: X a month for 1 month, until M.', 'varios': 'If you start from zero today: X a month for 7 months, until M.'}}

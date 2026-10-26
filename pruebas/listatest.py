@@ -1,6 +1,7 @@
 # listatest.py · spec 6l S, «Cómo se construye»: corre las pruebas de pruebas/lista6l/ (una por caso, l01…) en orden, con el mismo CHROME y la misma APP.
 # v7.56 (sin texto nuevo): arreglo 2 (día 31), 5 («Nada más que hacer»), 11 sin T7 («Da casi igual…»), 4 (la frase del primer sticker),
 # 1 (filas de la deuda de la bienvenida), D9 (horas con solo compras a cuotas), D7 (la siguiente compra) y D2 («Más abajo» se va sola).
+# v7.66.2 (spec 6r.2): «Más abajo» se quitó; l21, l22, l23 y l29 piden ahora que no salga nunca (cada una se vio fallar con la v7.66.1).
 # Qué prueba cada caso, con la cita del spec y por qué falla con v7.55: lista6l/LEEME.md.
 # Los casos «CONTROL» pasan con v7.55 y tienen que seguir pasando (lo que no debe cambiar); los demás fallan con v7.55 por el valor que buscan.
 # l24–l29 son las propuestas del crítico (c01–c05, c08); c06 y c07 van dentro de l23 y l21.

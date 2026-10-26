@@ -1,9 +1,10 @@
 """l23 · D2 (spec 6l S): «No tapa los avisos de error.»
 Bienvenida a 320×568 (iPhone SE): deuda 100,000, pago 500,000 y lo que te llega 300,000 → sale el aviso «Pagás más de lo que te llega…».
 «Más abajo», si se ve, no cae encima del aviso (ningún renglón del aviso queda debajo de la píldora). Lo mismo en inglés.
-Guardia (crítica, c06; 6l A F2, «la señal "Más abajo" cuando la pantalla sigue»): en la primera pantalla de la bienvenida, que a 320×568 sigue
-más abajo, la píldora sale. Sin esta guardia, una versión que quita la píldora de toda la bienvenida pasaba este caso sin mirar nada.
-Si algún día esa pantalla cabe entera (no sigue), la guardia no pide nada."""
+Desde la v7.66.2 (spec 6r.2; Wilmer, 26 oct, 09:13:09Z: «quiero que quitemos la opción de mas abajo») la píldora no sale nunca: ni en la
+primera pantalla de la bienvenida (antes la guardia c06 pedía que saliera ahí, porque a 320×568 sigue más abajo) ni con el aviso. El aviso
+tiene que salir igual (sin él, «no tapa» no mediría nada) y la primera pantalla tiene que seguir más abajo (control: donde antes salía).
+Con la v7.66.1 falla: la píldora sale en la primera pantalla."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _comun import *
 
@@ -22,10 +23,10 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(W=320, H=568, reloj='2026-10-02T10:00:00-06:00', locale='es-CR' if lang == 'es' else 'en-US')
         if lang == 'en':
             await pg.click('#langPill'); await esperar(pg, 400)
-        # guardia: en la primera pantalla, si sigue más abajo, la píldora sale
+        # v7.66.2 · spec 6r.2: en la primera pantalla, aunque siga más abajo, la píldora no sale
         R[f'{lang}_primera_pantalla_pildora'] = await esperar_pildora(pg, 3000)
-        R[f'info_{lang}_primera_pantalla_sigue'] = await pg.evaluate("()=>document.documentElement.scrollHeight>innerHeight+4")
-        R[f'ok_{lang}_sale_en_la_primera_pantalla'] = R[f'{lang}_primera_pantalla_pildora'] is not None or not R[f'info_{lang}_primera_pantalla_sigue']
+        R[f'ok_control_{lang}_primera_pantalla_sigue'] = await pg.evaluate("()=>document.documentElement.scrollHeight>innerHeight+4")
+        R[f'ok_{lang}_no_sale_en_la_primera_pantalla'] = R[f'{lang}_primera_pantalla_pildora'] is None
         await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
         if await pg.locator('#onbName').count():
             await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
@@ -36,6 +37,7 @@ async def caso(nueva):
         R[f'{lang}_aviso'] = a['texto']; R[f'{lang}_renglones'] = a['renglones']; R[f'{lang}_pildora'] = p
         R[f'ok_{lang}_hay_aviso'] = bool(a['renglones'])
         R[f'ok_{lang}_no_tapa_el_aviso'] = not tapa(p, a['renglones'])
+        R[f'ok_{lang}_no_sale_con_el_aviso'] = p is None   # v7.66.2 · spec 6r.2
         R[f'errores_{lang}'] = errs; await ctx.close()
     return R
 

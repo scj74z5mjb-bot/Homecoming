@@ -18,11 +18,11 @@ Qué hace:
      app_regla == py_regla siempre (la app y Python leen igual la regla), saldos que cierran y sin errores de consola.
 
 Uso (desde cualquier carpeta):
-  python3 prueba_ejemplo.py [carpeta de la app]      # o APP=carpeta python3 prueba_ejemplo.py
+  python3 ejemplotest.py [carpeta de la app]      # o APP=carpeta python3 ejemplotest.py
   Sin carpeta: usa app/ de esta misma rama (la carpeta de al lado de pruebas/). Antes estaba en docs/investigacion/2026-10-21/intereses-ejemplo/.
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome por defecto.
 """
-import asyncio, json, os, subprocess, sys, tempfile
+import asyncio, json, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
@@ -31,7 +31,6 @@ import ejemplo_check as check  # noqa: E402  (solo funciones; check.main() no co
 from playwright.async_api import async_playwright  # noqa: E402
 
 CHROME = os.environ.get('CHROME') or '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
-RAMA = 'proto/v7661'
 RELOJ = '2026-10-21T14:09:00-06:00'
 
 
@@ -41,15 +40,6 @@ def carpeta_app():
     if os.environ.get('APP'):
         return os.path.abspath(os.environ['APP']), 'APP'
     return os.path.join(os.path.dirname(AQUI), 'app'), 'app/ de esta rama'
-    raiz = subprocess.check_output(['git', '-C', AQUI, 'rev-parse', '--show-toplevel'], text=True).strip()
-    for ref in (RAMA, 'origin/' + RAMA):
-        r = subprocess.run(['git', '-C', raiz, 'rev-parse', '--short', ref], capture_output=True, text=True)
-        if r.returncode == 0:
-            d = tempfile.mkdtemp(prefix='prueba_ejemplo_')  # la carpeta app/ entera (íconos, manifiesto, stk), no solo index.html
-            tar = subprocess.check_output(['git', '-C', raiz, 'archive', ref, 'app'])
-            subprocess.run(['tar', '-x', '-C', d], input=tar, check=True)
-            return os.path.join(d, 'app'), f'{ref} @ {r.stdout.strip()}'
-    raise SystemExit(f'No encuentro la rama {RAMA}; pasá la carpeta de la app como argumento o en APP=')
 
 
 EN_APP = """()=>{

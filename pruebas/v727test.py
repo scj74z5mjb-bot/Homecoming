@@ -101,7 +101,8 @@ async def main():
       px=[p for p in (caja.getpixel((x,y)) for x in range(caja.width) for y in range(caja.height)) if p[3]>200]
       return sum(1 for p in px if min(p[:3])>170)/max(1,len(px))
     # centros y radios medidos sobre la máscara de herramientas/noche_papel.py (fracción del ancho)
-    for k,cx,cy,r in (('calendar',.805,.524,.06),('wallet',.836,.610,.02)):
+    # v7.66.2 · spec 6r.7: wallet es la repisa (sin papelito); se mide solo el calendario
+    for k,cx,cy,r in (('calendar',.805,.524,.06),):
       R[f'night_paper_{k}']=claro(k,'night',cx,cy,r)>.8 and claro(k,'day',cx,cy,r)>.8
 
     # 4) tarrito lleno de noche: dentro de las monedas la tinta es oscura; la tapa se puede animar
