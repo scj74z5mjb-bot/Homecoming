@@ -564,6 +564,11 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             res[clave]={'antes':antes,'abierto':abierto,'max_por_cuadro':max(d),'total':round(abs(s_[-1]-s_[0]),1),'cerrado':cerrado,'subir_max_por_cuadro':sube,'relleno_al_final':pad,'termina':termina}
             if not (abierto and cerrado and antes>0 and max(d)<2 and abs(s_[-1]-s_[0])<2 and sube<=20.5 and pad=='' and all(termina)): malos.append(('final',clave,res[clave]))
           # Hoy: desde el paso 3 bajado, «Siguiente» al 4 (la pestaña) y «Listo»
+          # v7.70 · abierto, sin arreglar (de la app, no de la prueba; el límite no se toca): «Listo» sube 600 px en 300 ms con la curva (.25,.8,.25,1), que arranca
+          # a 3,2 veces la velocidad promedio. Con cuadros de 16,7 ms el peor cuadro es 104–117 px (24 corridas del 26 oct); un solo cuadro perdido al arrancar
+          # (un hueco de 31 ms o más) ya pasa de 1/3 = 200 px (33 ms → 215 px por cálculo). Pasó en 2 de 24 corridas, las dos a 320: 206 px (12 cuadros con
+          # movimiento en vez de 18) y 245 px; en una sonda aparte, 226 px tras un hueco de 53 ms. En 80 repeticiones de la sonda no hubo ninguna tarea larga
+          # (> 50 ms) de la página: el hueco lo pone el navegador al repartir la CPU, no el código del toque
           await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900); termina=[await quieto(pg)]
           await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg))
           await pg.evaluate("(typeof pgTo==='function'?pgTo:(y=>scrollTo(0,y)))(Math.min(600,(typeof pgH==='function'?pgH():document.documentElement.scrollHeight)-innerHeight))"); await pg.wait_for_timeout(150)
