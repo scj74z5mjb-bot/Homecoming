@@ -682,7 +682,7 @@ async def guardado(pg):
     return g
 
 
-_CORTO = {'enero': 'ene.', 'febrero': 'feb.', 'marzo': 'mar.', 'abril': 'abr.', 'mayo': 'may.', 'junio': 'jun.', 'julio': 'jul.', 'agosto': 'ago.', 'septiembre': 'sept.', 'octubre': 'oct.', 'noviembre': 'nov.', 'diciembre': 'dic.'}
+_CORTO = {'enero': 'ene.', 'febrero': 'feb.', 'marzo': 'mar.', 'abril': 'abr.', 'mayo': 'may.', 'junio': 'jun.', 'julio': 'jul.', 'agosto': 'ago.', 'setiembre': 'set.', 'octubre': 'oct.', 'noviembre': 'nov.', 'diciembre': 'dic.'}
 
 
 def _fin5(fin):

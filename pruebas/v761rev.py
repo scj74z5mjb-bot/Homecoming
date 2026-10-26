@@ -75,8 +75,8 @@ threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http:/
 
 HOY = '2026-10-14'
 NOTAS = []  # observaciones que no hacen fallar la prueba (el spec no las fija)
-MES = {'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(), 'en': 'January February March April May June July August September October November December'.split()}
-ABR = {'es': 'ene. feb. mar. abr. may. jun. jul. ago. sept. oct. nov. dic.'.split(), 'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()}
+MES = {'es': 'enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre'.split(), 'en': 'January February March April May June July August September October November December'.split()}
+ABR = {'es': 'ene. feb. mar. abr. may. jun. jul. ago. set. oct. nov. dic.'.split(), 'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()}
 def fecha(ym, lang, corta):  # ym = 'AAAA-MM'
     y, m = map(int, ym.split('-'))
     return f"{ABR[lang][m-1]} {y}" if corta else (f"{MES[lang][m-1]} de {y}" if lang == 'es' else f"{MES[lang][m-1]} {y}")

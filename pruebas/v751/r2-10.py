@@ -3,7 +3,7 @@ APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..
 CHROME=_os.environ.get('CHROME') or None
 # v7.51 · R2-10 y R6-06 (docs/investigacion/2026-09-30/revision-codigo): regla 7, frases armadas en el código.
 # Tres frases se veían bien pero no salían enteras del diccionario: «llegás en noviembre 2026» (sav_goal, when),
-# «miércoles 30 de septiembre» (fmtDate) y «₡17,500 al mes» (gastos del año). Con v7.50 esta prueba falla.
+# «miércoles 30 de setiembre» (fmtDate) y «₡17,500 al mes» (gastos del año). Con v7.50 esta prueba falla.
 # Cómo: envuelve t() y guarda cada frase que devuelve; lo que se ve en pantalla tiene que ser una de ellas, en ES y en EN.
 # v7.64 (spec L32 4b-a): la frase larga de la meta (sav_goal, con el mes) ya no está en la tarjeta del ahorro; sale en la hoja de la cajita «Siguiente paso» (#savNext).
 import asyncio,json
