@@ -508,11 +508,11 @@ body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:n
 #jarHero .door{margin-top:12px}
 .stk-tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 4px}
 @media (max-width:340px){.stk-tira{column-gap:8px}} /* 12 oct (noche), punto 18 · con una letra ancha «December» no cabía en 70 px a 320 */
-/* v7.64 · spec P21 (L32 1b) · «Lo que te queda» con la billetera en franja; debajo, la cajita de los días */
-.franja.fr-mesa>.fr-art{left:2%;width:96%;margin-top:-17%}
-.franja.fr-mesa>.fr-art:after{background:linear-gradient(to bottom,transparent 38%,var(--fr-bg) 57%)}
+/* v7.64 · spec P21 (L32 1b) · «Lo que te queda» con la billetera en franja; debajo, la cajita de los días. v7.66.2 · spec 6r.7 · la repisa (opaca) de borde a borde, sin tiras, a cualquier ancho; el velo llega lleno donde empieza el texto (52 %; 47 % debajo de 360 px) */
+.franja.fr-mesa>.fr-art{left:0;width:100%;margin-top:-17%}
+.franja.fr-mesa>.fr-art:after{background:linear-gradient(to bottom,transparent 38%,var(--fr-bg) 52%)}
 .franja.fr-mesa>.fr-body{padding-top:24%}
-@media (max-width:359px){.franja.fr-mesa>.fr-art{left:10%;width:80%;margin-top:-12%}.franja.fr-mesa>.fr-art:after{background:linear-gradient(to bottom,transparent 35%,var(--fr-bg) 53%)}.franja.fr-mesa>.fr-body{padding-top:20%}}
+@media (max-width:359px){.franja.fr-mesa>.fr-art:after{background:linear-gradient(to bottom,transparent 35%,var(--fr-bg) 47%)}.franja.fr-mesa>.fr-body{padding-top:20%}}
 #mnTop{margin:0 0 18px}#mnTop>.card{margin-bottom:12px}#mnTop>.cajitas{margin:0}
 body.compacta #mnTop{margin-bottom:12px}
 /* v7.64 · spec P21 (L32 4b; 6m.2; 8e 10 A) · las dos cajitas del ahorro en color papel con borde --hair */
