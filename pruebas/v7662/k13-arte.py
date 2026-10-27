@@ -1,14 +1,19 @@
-"""k13-arte · spec 6r.7: el arte nuevo de las tarjetas grandes (Wilmer, 26 oct: ARTE-TARJETAS «carreta», TUPLATA-REPISA, VENTANA-NOCHE-A).
+"""k13-arte · spec 6r.7 y 6r.9: el arte de las tarjetas grandes (Wilmer, 26 oct: TUPLATA-REPISA, VENTANA-NOCHE-A; 27 oct, 6r.9: la carreta
+NO está aprobada, «Debés en total» vuelve al reloj de arena de la v7.66.1).
 
 Qué mide.
 Sin pantalla (el mapa WEBP de index.html contra los PNG aprobados de arte/aprobadas/tarjetas-v7662/):
   - los PNG del repo son los aprobados (md5 anotado aquí, el de /mnt/project-files/diseno/franjas-26oct/final/; la prueba no lee esa carpeta);
-  - hourglass (día y noche) es la carreta, wallet (día y noche) es la repisa y sunrise de noche es la ventana A: cada imagen del mapa es WEBP,
+  - (6r.9) hourglass (día y noche) es, texto por texto, el reloj de arena de la v7.66.1 (6156226): md5 del data:… escrito aquí, sacado con
+    `git show 6156226:app/index.html` (la prueba no lee git); la carreta (md5 de hourglass en 298cb8a) no está en ninguna clave del mapa;
+    el CSS de .fr-reloj en index.html es, línea por línea, el de 6156226 (escrito aquí);
+  - wallet (día y noche) es la repisa y sunrise de noche es la ventana A: cada imagen del mapa es WEBP,
     mide 1200 × 896 y se parece píxel a píxel al PNG llevado a ese tamaño (diferencia media de 3 o menos, de 255, en RGBA premultiplicado);
   - sunrise de día no cambia: el dato es el mismo de la v7.66.1 (md5 del texto data:…);
   - control: contra el PNG de la otra hora (día contra noche) la diferencia es mayor que 6, así que la medida separa.
 En pantalla (datos de ejemplo «base», 320×568, 360×640, 390×844 y 440×956, de día y de noche):
-  - Tu plata › «Lo que te queda» (#moneyCard) y Deudas › «Debés en total» (#totalCard): el dibujo va de borde a borde de la tarjeta (su caja
+  - (6r.9) Deudas › «Debés en total» (#totalCard): la imagen es el reloj de arena de la v7.66.1, el del tema (md5 de día o de noche);
+  - Tu plata › «Lo que te queda» (#moneyCard): el dibujo va de borde a borde de la tarjeta (su caja
     cubre la tarjeta por dentro del borde de 1 px, a los lados y arriba, ±0,5 px) y, en la captura, las 3 columnas de cada borde (en la franja de arriba, debajo de la
     esquina redonda y hasta la mitad del velo, donde todavía se ve el dibujo) cambian al esconder el dibujo: sin tiras del color de la tarjeta. Con la v7.66.1 la
     billetera deja tiras (2 % a cada lado, 10 % debajo de 360 px);
@@ -16,7 +21,7 @@ En pantalla (datos de ejemplo «base», 320×568, 360×640, 390×844 y 440×956,
     (1 % de los píxeles o menos);
   - en Tu plata, cada texto de la tarjeta se lee sobre lo que tiene detrás: 4,5:1 o más en el peor píxel (la medida de v764/q12);
   - control: el centro de la franja sí cambia al esconder el dibujo (la captura ve el dibujo).
-Con la v7.66.1 (9f98a74) falla: el mapa trae el reloj, la billetera y la ventana de noche de antes; Tu plata deja tiras (y el reloj, que es un
+Con la v7.66.3 de 6r.8 (b6c6342) falla: hourglass es la carreta (en el mapa y en Deudas). Con la v7.66.1 (9f98a74) falla: el mapa trae el reloj, la billetera y la ventana de noche de antes; Tu plata deja tiras (y el reloj, que es un
 dibujo con fondo transparente, deja ver la tarjeta en los bordes). Con el arte nuevo y el CSS de antes falla Tu plata: tiras de 2 % y de 10 %;
 con el velo de antes (lleno al 57 %) falla «velo lleno».
 """
@@ -29,17 +34,21 @@ import numpy as np  # noqa: E402
 from PIL import Image, ImageChops, ImageStat  # noqa: E402
 
 CARPETA = os.path.join(RAIZ, 'arte', 'aprobadas', 'tarjetas-v7662')
-APROBADOS = {'deudas-carreta-dia.png': '69f9d9c57b714f81922fd0439c17a131', 'deudas-carreta-noche.png': '8e1b9d106c6cb4d000f9d4832dbe9f62',
-             'tuplata-repisa-dia.png': '17d89c69b6d3aacc0c730d82e41140df', 'tuplata-repisa-noche.png': 'f1bd948504d35bad8fb53b4470df687f',
+APROBADOS = {'tuplata-repisa-dia.png': '17d89c69b6d3aacc0c730d82e41140df', 'tuplata-repisa-noche.png': 'f1bd948504d35bad8fb53b4470df687f',
              'hoy-ventana-noche.png': 'e625ef8466d8776c5c07a14df0f49af7'}
 # (clave, hora) ← (PNG, PNG de control)
-PIEZAS = {('hourglass', 'day'): ('deudas-carreta-dia.png', 'deudas-carreta-noche.png'),
-          ('hourglass', 'night'): ('deudas-carreta-noche.png', 'deudas-carreta-dia.png'),
-          ('wallet', 'day'): ('tuplata-repisa-dia.png', 'tuplata-repisa-noche.png'),
+PIEZAS = {('wallet', 'day'): ('tuplata-repisa-dia.png', 'tuplata-repisa-noche.png'),
           ('wallet', 'night'): ('tuplata-repisa-noche.png', 'tuplata-repisa-dia.png'),
           ('sunrise', 'night'): ('hoy-ventana-noche.png', 'tuplata-repisa-noche.png')}
 TAM = (1200, 896)
 SUNRISE_DIA_MD5 = 'a5ecbb8a53d8be410b37f3e3f077afbb'   # md5 del data:… de sunrise.day en la v7.66.1 (9f98a74)
+# 6r.9 · el reloj de arena de la v7.66.1 (6156226) y la carreta (298cb8a, 6r.7, no aprobada): md5 del texto data:… entero
+RELOJ_MD5 = {'day': 'daaaa8166f026a0e205c73c21c053c0e', 'night': '3cf5a8b9cb556a733cc7435f13990bf0'}
+CARRETA_MD5 = {'day': '48c376aa96c0cfdd9b41ddcd28339b4e', 'night': 'fac779d55ef2f224561e92121b4455f5'}
+# 6r.9 · el CSS de .fr-reloj en la v7.66.1 (6156226), copiado de `git show 6156226:app/index.html`
+RELOJ_CSS = ['.franja.fr-reloj>.fr-art{left:0;width:100%;margin-top:-10%}',
+             '.franja.fr-reloj>.fr-art:after{background:linear-gradient(to bottom,transparent 42%,var(--fr-bg) 52%)}',
+             '.franja.fr-reloj>.fr-body{padding-top:34%}']
 TOPE, CONTROL = 3.0, 6.0
 
 
@@ -75,6 +84,20 @@ def sin_pantalla(R):
         R[f'info_{k}']['dif_control'] = dif(a, ctl)
         R[f'ok_{k}_es_el_arte_nuevo'] = R[f'info_{k}']['dif'] <= TOPE
         R[f'ok_control_{k}_la_otra_se_nota'] = R[f'info_{k}']['dif_control'] > CONTROL
+    for hora in ('day', 'night'):
+        h = hashlib.md5((mapa.get('hourglass') or {}).get(hora, '').encode()).hexdigest()
+        R[f'info_hourglass_{hora}_md5'] = h
+        R[f'ok_hourglass_{hora}_es_el_reloj_de_la_v7661'] = h == RELOJ_MD5[hora]
+    todos = {hashlib.md5(d.encode()).hexdigest(): f'{k}.{h}' for k, v in mapa.items() if isinstance(v, dict) for h, d in v.items() if isinstance(d, str)}
+    R['info_imagenes_del_mapa'] = len(todos)
+    R['ok_control_el_mapa_tiene_imagenes'] = len(todos) > 20
+    R['ok_la_carreta_no_esta_en_el_mapa'] = not [todos[m] for m in CARRETA_MD5.values() if m in todos]
+    if not R['ok_la_carreta_no_esta_en_el_mapa']:
+        R['info_carreta_en'] = [todos[m] for m in CARRETA_MD5.values() if m in todos]
+    R['ok_control_reloj_y_carreta_distintos'] = not set(RELOJ_MD5.values()) & set(CARRETA_MD5.values())
+    css = [l.strip() for l in open(os.path.join(carpeta_app(), 'index.html'), encoding='utf-8') if not l.startswith('const WEBP=') and 'fr-reloj' in l and '<section' not in l]
+    R['info_css_fr_reloj'] = css
+    R['ok_css_fr_reloj_es_el_de_la_v7661'] = css == RELOJ_CSS
     sd = (mapa.get('sunrise') or {}).get('day', '')
     R['info_sunrise_day_md5'] = hashlib.md5(sd.encode()).hexdigest()
     R['ok_sunrise_day_no_cambia'] = R['info_sunrise_day_md5'] == SUNRISE_DIA_MD5
@@ -113,7 +136,14 @@ async def en_pantalla(R, nueva):
             ctx, pg, errs = await nueva(W=W, H=H, est=EST(theme=tema))
             await pg.evaluate("()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab='savings';render()}")
             await esperar(pg, 700)
-            for tab, sel, nm in (('savings', '#moneyCard', 'tuplata'), ('debts', '#totalCard', 'deudas')):
+            # 6r.9 · Deudas: el reloj de arena de la v7.66.1, el del tema (sin medir tiras: es un dibujo sin fondo, como en la v7.66.1)
+            await pg.evaluate("()=>{tab='debts';render();window.scrollTo(0,0)}"); await esperar(pg, 600)
+            src = await pg.evaluate("()=>{const i=document.querySelector('#totalCard .fr-art img');return i?i.getAttribute('src')||'':''}")
+            hora = 'night' if tema == 'dark' else 'day'
+            k = f'deudas_{W}x{H}_{tema}'
+            R[f'ok_control_{k}_hay_imagen'] = bool(src)
+            R[f'ok_{k}_reloj_de_la_v7661_del_tema'] = hashlib.md5(src.encode()).hexdigest() == RELOJ_MD5[hora]
+            for tab, sel, nm in (('savings', '#moneyCard', 'tuplata'),):
                 k = f'{nm}_{W}x{H}_{tema}'
                 await pg.evaluate("(t)=>{tab=t;render();window.scrollTo(0,0)}", tab); await esperar(pg, 600)
                 m = await pg.evaluate(MIDE_JS, sel); await esperar(pg, 200)

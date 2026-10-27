@@ -1,11 +1,13 @@
 # Arte nuevo de las tarjetas grandes (spec 6r.7, v7.66.2): integra en el mapa WEBP de la app las piezas aprobadas por Wilmer el 26 oct.
 # No dibuja nada: solo lleva cada PNG aprobado a 1200 px de ancho (LANCZOS; la ventana con transparencia, en RGBA premultiplicado para que
 # el borde no deje halo) y lo guarda como WEBP calidad 92.
-#   hourglass (día y noche) ← la carreta (Deudas, «Debés en total»)
+#   hourglass: YA NO. Spec 6r.9 (Wilmer, 27 oct, 00:34:54Z: «Esa carreta nunca la aprobé por aquello»): la carreta no está aprobada (sus PNG están en
+#              arte/descartadas/tarjetas-v7662/) y hourglass es el reloj de arena de la v7.66.1 (6156226). Este script no lo toca y se niega a correr
+#              si alguien vuelve a poner hourglass en PIEZAS.
 #   wallet    (día y noche) ← la repisa con el chanchito (Tu plata, «Lo que te queda»)
 #   sunrise   (solo noche)  ← la ventana A (Hoy, la tarjeta del pago); el día no cambia
 # Uso (desde la raíz del repo): python herramientas/tarjetas_v7662.py
-# Se puede correr otra vez: reemplaza las mismas cinco imágenes y no toca nada más del mapa (ni sunrise de día). No imprime el mapa.
+# Se puede correr otra vez: reemplaza las mismas tres imágenes y no toca nada más del mapa (ni sunrise de día). No imprime el mapa.
 import base64, io, json, os
 from PIL import Image
 
@@ -14,8 +16,7 @@ CARPETA = os.path.join(RAIZ, 'arte', 'aprobadas', 'tarjetas-v7662')
 APP = os.path.join(RAIZ, 'app', 'index.html')
 PREFIJO = 'const WEBP='
 ANCHO, CALIDAD = 1200, 92
-PIEZAS = {('hourglass', 'day'): 'deudas-carreta-dia.png', ('hourglass', 'night'): 'deudas-carreta-noche.png',
-          ('wallet', 'day'): 'tuplata-repisa-dia.png', ('wallet', 'night'): 'tuplata-repisa-noche.png',
+PIEZAS = {('wallet', 'day'): 'tuplata-repisa-dia.png', ('wallet', 'night'): 'tuplata-repisa-noche.png',
           ('sunrise', 'night'): 'hoy-ventana-noche.png'}
 
 
@@ -32,6 +33,7 @@ def webp(ruta):
 
 
 def main():
+    assert not any(k == 'hourglass' for k, _ in PIEZAS), 'spec 6r.9: la carreta no está aprobada; hourglass no se toca'
     texto = open(APP, encoding='utf-8').read()
     lineas = texto.split('\n')
     idx = [i for i, l in enumerate(lineas) if l.startswith(PREFIJO)]
