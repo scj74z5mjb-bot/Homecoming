@@ -3098,6 +3098,17 @@ Quitar el reloj de arena y la billetera que se corta (pedido del 21 oct, 20:18:1
 - **Fotos:** Deudas a 440 × 956 y 320 × 568, de día y de noche, y la bienvenida paso 4, en `docs/investigacion/2026-10-27/sin-carreta/` y `/mnt/project-files/app/v7663-sin-carreta/`, comparadas píxel a píxel con las de antes (`/mnt/project-files/app/v7662-arte/antes/`).
 - **No comprobado en iPhone.**
 
+### 6r.10 · Las matas en Deudas (v7.66.4) — DECIDIDO (Wilmer, 27 oct, tarjeta de Diseño 01:15:21Z: «3 Matas»; el frasco con monedas del piso se queda, tarjeta de Diseño 01:43Z; DECISIONES DEUDAS-MATAS)
+
+- **Qué cambia.** La tarjeta grande de Deudas, «Debés en total» (`#totalCard`), lleva las matas de interior en vez del reloj de arena. Es la única pantalla que cambia.
+- **Clave nueva `deudas`** (día y noche) en el mapa `WEBP`, solo para `#totalCard`. Regla de Wilmer (27 oct, 00:35:59Z: «El horrible es por la carreta y por intentar poner la foto de repisas en otro lugar mas allá de la tarjeta»): el arte nuevo va solo en la tarjeta grande. Por eso **`hourglass` no se toca**: la bienvenida (paso 4 de 4) y `STK_ART` siguen con el reloj de arena de la v7.66.1. No se pisa una clave que usan otras pantallas (lección de 6r.7, ESTADO 7b).
+- **Archivos:** `arte/aprobadas/tarjetas-v7664/deudas-matas-dia.png` y `deudas-matas-noche.png` (2400 × 1792, de `/mnt/project-files/diseno/franjas-26oct/final/`; md5 3ab9aced… y bfcd0ddc…). `herramientas/tarjetas_v7664.py` los lleva a 1200 × 896, WEBP calidad 92 (como 6r.7): día 388 KB, noche 338 KB. No dibuja.
+- **CSS:** `.fr-reloj` tal cual (Diseño lo comprobó a 440 y 320 con las capturas `c-matas-dia.png` y `c-matas-noche.png`). De noche la pared del arte (#2B375D) es un poco más azul que la tarjeta (#272E3D); el fundido lo tapa (nota de Diseño).
+- **Peso:** `index.html` sube unos 970 KB (el base64 agranda). La decisión de peso sigue pendiente de Wilmer.
+- **Caché** `homecoming-v7.66.4`.
+- **Pruebas:** `k13-arte` y `k14-arte-chico` piden en `#totalCard` las matas (md5 del `data:…` escrito a mano) y `hourglass` igual al de la v7.66.1; `k15` falla si las matas salen fuera de `#totalCard`, si no se ven en `#totalCard`, si la repisa sale fuera de `#moneyCard` o si vuelve la carreta.
+- **No comprobado en iPhone.**
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
