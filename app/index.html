@@ -13,6 +13,9 @@
 <link rel="icon" href="icons/icon-192.png">
 <title>Homecoming</title>
 <style>
+/* v7.66.6 · spec 6r.12 c · los números de los títulos con la letra Palatino del teléfono (Georgia los baja de la línea); solo 0–9, sin archivo */
+@font-face{font-family:'HC cifras';src:local('Palatino-Roman'),local('Palatino'),local('Palatino Linotype');font-weight:400;unicode-range:U+0030-0039}
+@font-face{font-family:'HC cifras';src:local('Palatino-Bold'),local('Palatino Bold'),local('Palatino Linotype Bold');font-weight:700;unicode-range:U+0030-0039}
 /* Homecoming: Ink & apricot. Tokens copied from v6.15 verbatim. */
 :root{
   --ink:#202532;--ink-2:#2A3141;--card:#272E3D;--line:#657084;--hair:#424C60;
@@ -20,7 +23,7 @@
   --cta:#B5C6FF;--on-cta:#202B52;--green:#A8D4C8;--on-green:#203B35;--green-soft:#2B413E;
   --hero:#2C354C;--hero-line:#596882;--nav:#202532;
   --apricot:#F1B38C;--on-apricot:#252B3A;--paper:#F6F1E7;--red:#E32C1E;
-  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'HC cifras',Georgia,'Iowan Old Style','Palatino Linotype',serif;
   --ill-ink:#F6F1E7;--ill-a:#F1B38C;--ill-b:#B5C6FF;--ill-paper:#31405E;--ill-soft:#343F60;--ill-shadow:rgba(241,179,140,.22);
   color-scheme:dark; box-sizing:border-box;
 }
@@ -107,6 +110,7 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 #payOrder .amt .nw{margin-left:-.6em} /* spec 6l T6 · el «−» cuelga en el espacio entre columnas: las etiquetas conservan su ancho y sus renglones de antes (R4 a; a 320 en inglés «Each month, in total» bajaba de renglón; regla que salió al construir) */
 #payOrder .mn-tot{display:flex;align-items:center;gap:12px;padding:12px 0 2px;border-top:2px solid var(--line);font-weight:700;font-size:var(--t-lectura)}
 #payOrder .amt.mo{width:min-content}#payOrder .amt.mo.any{min-width:5em} /* spec 6l R (R4 a) · la fila del ahorro: el monto arriba y «al mes» abajo (el espacio duro los junta); «lo que puedas» no sale una palabra por renglón */
+@media (max-width:340px){#payOrder .amt .nw{margin-left:-.5em}} /* v7.66.7 · spec 6r.14 · con la letra angosta, a 340 el «−» de «Ahorro de emergencia» quedaba a 1,9 px del nombre (13 oct, p16: 2 px o más): cuelga un poco menos */
 @media (max-width:340px){#payOrder .row-btn .chev,#payOrder .mn-tot .chev{margin-left:-8px}} /* 12 oct (noche), punto 20, corregido el 13 oct (app-p16 «A») · con una letra ancha «Apartá tu ahorro» no cabía en 130 px a 320: la flecha se acerca al monto (12 px de espacio menos 8) y el nombre y el monto conservan los 12 px; antes eran 6 px entre todo y el «−», que cuelga 10 px, se montaba sobre el nombre (letratest t1 y t3); la lista y la fila del total (.mn-tot) llevan lo mismo para que los montos sigan en la misma columna */
 #payOrder .mn-tot .name{flex:1;min-width:0}#payOrder .mn-tot .amt{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}#payOrder .mn-tot .chev{visibility:hidden;font-weight:400}
 .ok{color:var(--green);font-weight:700}
@@ -237,6 +241,9 @@ body.touring{overflow-anchor:none}
 /* v7.64 · spec P23 (L32 5c; 6m.9; 6m.10) · una fila por deuda: tocarla la elige (borde --accent, fondo --accent-soft); la flechita, pegada al nombre, es un botón aparte de 44 × 44; un solo «Ya pagué» abajo */
 #payList .mp-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:12px 12px;margin:0 -12px 4px;border:1.5px solid transparent;border-radius:14px}
 #payList .mp-row.sel{border-color:var(--accent);background:var(--accent-soft)}
+/* v7.66.6 · spec 6r.12 d (6p.9) · una raya entre filas, en el hueco de 4 px; ninguna arriba de la primera ni al final; la fila elegida ya tiene su borde, así que no lleva raya ni arriba ni abajo */
+#payList .mp-row+.mp-row::before{content:"";position:absolute;left:12px;right:12px;top:-4px;height:1px;background:var(--hair);pointer-events:none}
+#payList .mp-row.sel::before,#payList .mp-row.sel+.mp-row::before{display:none}
 #payList .mp-pick{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:none;border:0;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #payList .mp-pick:disabled{cursor:default}
 #payList .mp-l,#payList .mp-r{position:relative;pointer-events:none;min-width:0}
@@ -546,7 +553,8 @@ body.compacta #mnTop{margin-bottom:12px}
 #sheet .yp-more .yp-in{padding:4px 0 12px}
 #sheet .yp-note{margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){#sheet .yp-more .chev{transition:none}}
-#sheet .dh-runs{margin-top:10px}
+#sheet .way-caj{margin:14px 0 0} /* v7.66.7 · spec 6r.13 · «Semanas con pagos» y «Pagos anotados» en dos cajitas */
+#sheet .dh-runs{margin-top:10px;padding-bottom:12px;border-bottom:1px solid var(--hair)} /* v7.66.6 · spec 6r.12 b · «Pagos anotados» lleva su raya: es la fila de arriba de la lista */
 /* v7.64 · spec 6m.2 d · gasto del año: «Sus datos» en 2 × 2; «Cambiar» de 44 px de alto, a 6 px de las cajitas */
 #sheet .yv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px}
 #sheet .yv-h .rc-edit{min-height:44px;margin:0;padding:0 16px;font-size:var(--t-rotulo)}
@@ -2030,6 +2038,7 @@ function debtHours(){const h=hourly(),live=S.debts.filter(d=>d.balance>.005),o={
 function paydays(){const now=today(),P=Math.max(1,Math.min(31,+S.payday||1)),mk=(y,m)=>new Date(y,m,Math.min(P,new Date(y,m+1,0).getDate()));
   let last=mk(now.getFullYear(),now.getMonth());if(last>now)last=mk(now.getFullYear(),now.getMonth()-1);const next=mk(last.getFullYear(),last.getMonth()+1);return{last,next,days:Math.max(1,Math.round((next-last)/864e5))};}
 /* v7.27 · «Debés en total», deuda por deuda (6e7): anillo (un color por puesto, de la más grande a la más pequeña) y tabla en el mismo orden */
+function ringTW(t){const e=t.length*8.6;try{const c=ringTW.c||(ringTW.c=document.createElement('canvas').getContext('2d'));c.font='700 14px '+getComputedStyle(document.documentElement).getPropertyValue('--ui');return Math.max(e,c.measureText(t).width)}catch(_){return e}} /* v7.66.6 · spec 6r.12 a */
 function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.balance-a.balance);if(!live.length)return;const total=live.reduce((a,d)=>a+d.balance,0);
   const pct=lrRound(live.map(d=>d.balance/total*100)),big=live[0],bp=big.balance/total; /* v7.52 · sin horas en las filas: solo en Hoy y Progreso (spec 6l A, D2); las horas del centro son las de debtHours (6m.5 d) */
   const pctTxt=i=>live[i].balance/total<.01?t('tot_lt1'):pct[i]+'%';
@@ -2048,7 +2057,7 @@ function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.ba
     const W=Math.max(240,Math.min(innerWidth,560)-46),D=Math.round(Math.min(W*.72,W-96)),SW=Math.max(24,Math.min(36,Math.floor(D/2-72))),R=(D-SW)/2,H=D+64,cx=W/2,cy=H/2;
     const C=2*Math.PI*R,GAP=2,fr=parts.map(x=>Math.max(x.v/total,.015)),fs=fr.reduce((a,x)=>a+x,0);let acc=0,labs='';const T=1000,W0=150,tm=p=>Math.round(T*(1-Math.pow(1-Math.min(1,p),1/3))); /* v7.53 · barrido que frena al final: cada pedazo empieza donde terminó el anterior */
     const segs=parts.map((x,k)=>{const f=fr[k]/fs,len=Math.max(1,f*C-GAP),off=-acc*C;const mid=(acc+f/2)*2*Math.PI;const t0=tm(acc),t1=tm(acc+f);acc+=f;
-      const sn=Math.sin(mid),cs=Math.cos(mid),anc=sn>.35?'start':sn<-.35?'end':'middle',lr=D/2+(anc==='middle'?14:9),px=cx+lr*sn,py=cy-lr*cs+5,tx=x.i>=0?pctTxt(x.i):othTxt,tw=tx.length*8.6,dx=anc==='start'?0:anc==='end'?-(tw+14):-(tw+14)/2;
+      const sn=Math.sin(mid),cs=Math.cos(mid),anc=sn>.35?'start':sn<-.35?'end':'middle',tx=x.i>=0?pctTxt(x.i):othTxt,tw=ringTW(tx) /* v7.66.6 · ancho real del número: a la izquierda el número va pegado al aro */,lr=D/2+(anc==='middle'?22:Math.max(9,Math.min(17,W/2+7-D/2-(tw+14)))) /* v7.66.6 · spec 6r.12 a · el % hasta 17 px del aro, sin pasar el margen de 16 px de la hoja */,px=cx+lr*sn,py=cy-lr*cs+5,dx=anc==='start'?0:anc==='end'?-(tw+14):-(tw+14)/2;
       if(x.v/total>=.08)labs+=`<g class="ring-lab" data-k="${k}" style="--w:${W0+t1}ms"><circle cx="${(px+dx+5).toFixed(1)}" cy="${(py-5).toFixed(1)}" r="5" fill="${x.c}"/><text x="${(px+dx+14).toFixed(1)}" y="${py.toFixed(1)}" class="ring-pct">${tx}</text></g>`;
       const da=`stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"`;
       return {seg:`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${x.c}" class="ring-seg" data-k="${k}" style="--w:${W0+t0}ms;--d:${Math.max(1,t1-t0)}ms" stroke-width="${SW}" ${da}/>`,
@@ -2296,7 +2305,7 @@ function vProgress(){
 }
 /* «Cuánto del camino llevás», en su hoja: lo que antes era la tarjeta de Progreso, igual */
 function shWay(){const paid=principalPaid(),start=startingDebt(),pct=start>0?paid/start*100:0;
-  openSheet(`<span class="card-art">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar thick"><i style="width:${pct.toFixed(1)}%"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="runway" style="margin-top:12px"><span>${t('active_weeks')}</span><strong>${activeWeeks()}</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${S.payments.length}</strong></div><p class="hint">${t('prog_sub')}</p>`,{k:'way',f:shWay});}
+  openSheet(`<span class="card-art">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar thick"><i style="width:${pct.toFixed(1)}%"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="cajitas par way-caj">${cajita('','','',t('active_weeks'),String(activeWeeks()),'')}${cajita('','','',t('pay_count'),String(S.payments.length),'')}</div><p class="hint">${t('prog_sub')}</p>`,{k:'way',f:shWay});}
 /* los pagos, del más nuevo al más viejo (el mismo día: el último anotado primero, como en el historial de cada deuda) */
 function paysSorted(){return S.payments.map((p,i)=>({p,i})).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p);}
 function payRow(p,PH){const d=S.debts.find(x=>x.id===p.debt);return `<button class="row-btn" data-action="dhist" data-id="${esc(p.debt)}" data-p="${esc(p.id)}"><div class="name">${esc(d?d.name:(p.name||t('dh_gone_name')))}<small>${dateWords(p.date)}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div><span class="chev">›</span></button>`;}
@@ -2394,7 +2403,7 @@ function startTour(tb,from,keep){if(onb()||wiz)return;setScr=null; /* spec 6l T4
   {const e=$('toast');if(e&&e.classList.contains('on')){toastLater.push(e.textContent);e.classList.remove('on');}}
   tourL=TIPS[tourTab]().map(x=>({...x,el:document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null)})).filter(x=>x.el);if(!tourL.length)return;
   /* spec 6l A (F2) · si se cerró a medias, vuelve en el paso donde quedó; «¿Cómo funciona esta pantalla?» y «Ver el recorrido otra vez» empiezan desde el primero */
-  const k=tipKey(tourTab),q=S.tourStep,at=from!=null?from:(q&&q.t===k?Number(q.i)||0:0);delete tourHold[k];tourI=Math.max(0,Math.min(tourL.length-1,Math.floor(at)))-1;tourStep(1);}
+  const k=tipKey(tourTab),q=S.tourStep,at=from!=null?from:(q&&q.t===k?Number(q.i)||0:0);delete tourHold[k];tourI=Math.max(0,Math.min(tourL.length-1,Math.floor(at)))-1;tourStep(1);if(tipWait){clearTimeout(tipWait);tipWait=null;}} /* v7.66.7 · spec 6r.15 · el render de arriba (con tourI todavía en −1) dejaba pedidos los consejos otra vez: si atrás los cerraba en ese rato, volvían solos */
 function tourEl(){const x=tourL[tourI];return x?document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null):null;}
 /* spec 6l G · la caja de lo iluminado en reposo: si lo iluminado o algo que lo contiene está a media animación (el tarrito llega con jarPop, que lo agranda 3 %),
    se mide como queda al terminar y se deja la animación donde estaba (en la misma tarea: no se ve). Antes se medía la caja agrandada y el marco quedaba 3–7 px corrido */
@@ -2588,7 +2597,7 @@ let toqueT=0;addEventListener('touchend',e=>{if(e.touches&&e.touches.length)retu
    Al abrir, startTour sube la página (lo iluminado que quedó fuera se trae) */
 let dedoN=0;addEventListener('touchstart',e=>{dedoN=e.touches.length;},{passive:true,capture:true});['touchend','touchcancel'].forEach(n=>addEventListener(n,e=>{dedoN=e.touches?e.touches.length:0;},{passive:true,capture:true}));
 function tourSuelta(t0,f){if(!SW_APOYADO)return f();const g=()=>{if(dedoN<=0||performance.now()-t0>=6000)return f();setTimeout(g,80);};g();}
-function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||tourHold[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab,t0=performance.now(),id=setTimeout(()=>{tourSuelta(t0,()=>tourQuieta(()=>{if(tipWait!==id)return;tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!setScr&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)])startTour(tb);}));},700);tipWait=id;}
+function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||tourHold[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab,t0=performance.now(),id=setTimeout(()=>{tourSuelta(t0,()=>tourQuieta(()=>{if(tipWait!==id)return;tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!setScr&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)]&&!tourHold[tipKey(tb)])startTour(tb);}));},700);tipWait=id;}
 /* spec 6l G · ya no se escucha el desplazamiento: la capa va en la página. Se vuelve a colocar si cambia la pantalla o el tamaño de lo que se ve (números, arte, letra) */
 addEventListener('resize',()=>{if(tourI>=0)tourGo();});try{const ro=new ResizeObserver(()=>{if(tourI>=0)tourGo();});ro.observe(document.getElementById('view'));ro.observe(document.getElementById('tour'));}catch(e){}
 /* ---------- sheets ---------- */
