@@ -1,10 +1,12 @@
 # Respuestas al audio del 27 oct
 
-Leí las 15 capturas. Aquí van tus dudas de diseño, una por una. Lo de código lo pasé a App.
+Vi las 15 capturas (están en tus adjuntos del 27 oct, no en el repo). Aquí van tus dudas de diseño, una por una. Lo de código se lo pasé a App.
+
+**Todo texto nuevo de este documento es una propuesta.** Necesita tu sí, va al spec primero y lleva su inglés. Lo mismo para cada cambio visual.
 
 ## La regla de fondo: cajitas o líneas
 
-- **Cajitas:** números sueltos que comparás de un vistazo. Cada cajita se lee sola. Ejemplo: «Sus datos» y el historial de la hoja del Carro.
+- **Cajitas:** números sueltos que comparás de un vistazo. Cada cajita se lee sola. Ejemplo: «Sus datos» y el historial de la hoja del Carro, como están hoy en la app.
 - **Líneas (filas):** una lista o una cuenta que se lee de arriba abajo, donde el orden importa. Ejemplo: los pagos anotados.
 - **Campo:** cuando escribís un número, no van cajitas. Las cajitas muestran, no piden.
 
@@ -23,7 +25,7 @@ Es un campo para escribir un número. No lleva cajitas. Las dos frases de «no l
 El 7 oct dijiste «la de cual me conviene no necesita cambios» (LENGUAJE 19). Hoy, leída otra vez, te doy la razón. Tiene tres problemas:
 
 1. Las dos frases en negrita parecen órdenes («Primero la que cobra más intereses:»), no nombres de caminos.
-2. No dice cuál de los dos caminos es el tuyo.
+2. Dice por cuál deuda empieza tu plan, pero no cuál de los dos caminos elegiste.
 3. «La ves en cero antes» es una figura. Cuesta entenderla.
 
 **Propuesta (recomendada):** dos cajitas lado a lado, porque son dos caminos que comparás. La tuya lleva una marca «Tu plan».
@@ -33,7 +35,7 @@ El 7 oct dijiste «la de cual me conviene no necesita cambios» (LENGUAJE 19). H
 | 1 | La más cara | Cobra más intereses. Casi siempre pagás menos. |
 | 2 | La más pequeña | Es la que menos debés. Terminás una más rápido. |
 
-Arriba queda «Tu plan empieza por Tarjeta BAC.». «La más cara» ya se usa en la app (por ejemplo «La más cara te ahorraría…»). Son textos nuevos: necesitan tu sí, van al spec primero y llevan su inglés.
+Arriba queda «Tu plan empieza por Tarjeta BAC.». «La más cara» y «La más pequeña» ya se usan en la app («La más cara primero»).
 
 ## «Debés en total 1,900 h de trabajo»
 
@@ -45,23 +47,29 @@ Estoy de acuerdo en que pesa. Las horas son la voz de la app, así que no las qu
 
 ## «Cuánto del camino llevás»: flota
 
-Tenés razón: dos números sueltos en filas sin raya. El 7 oct ya estaba recomendado ponerlos en cajitas (LENGUAJE, «Datos en cajitas»). Propuesta: la barra y la línea de la plata quedan igual; «Semanas con pagos 6» y «Pagos anotados 8» pasan a dos cajitas.
+Tenés razón: dos números sueltos en filas sin raya. El 7 oct quedó recomendado ponerlos en cajitas, pero nunca lo aprobaste (LENGUAJE, «Datos en cajitas»). Propuesta: la barra y la línea de la plata quedan igual; «Semanas con pagos 6» y «Pagos anotados 8» pasan a dos cajitas.
 
 ## La imagen de la lámpara («el hoodie»)
 
-No encontré ninguna decisión de cambiarla. En DECISIONES y en el spec, la lámpara con el puf y la sudadera es del set aprobado el 26 set y sigue en «Cuánto del camino llevás». Lo que sí cambió fue el arte de las tarjetas grandes (Deudas y Tu plata). Si te acordás de otra cosa, decime. En la tanda nueva va con dos opciones: la misma escena en el estilo nuevo, o un camino de piedras hasta la puerta de una casa.
+Te acordás bien a medias. El 7 oct dijiste: «el del hoodie creo que no promete tanto… algo tico no suena mal» (LENGUAJE, sección «Abierto»). Eso se mandó a investigar, pero nunca quedó una decisión de cambiarla: en el spec la lámpara sigue en «Cuánto del camino llevás». En la tanda nueva va con dos opciones: la misma escena en el estilo nuevo, o unas tenis bien usadas (el camino que ya caminaste). Una casa o un camino completos no sirven ahí: en ese espacio de 96 × 72 px una casa mediría 27 px.
 
-## Las líneas que faltan (Carro y «Pagos anotados»)
+## Las líneas que faltan
 
-En la hoja del Carro falta la raya entre «Pagos anotados 2» y el primer pago. «Pagos anotados» es el título de la lista, así que la raya va debajo. No choca con lo del 21 oct («rayas entre filas, ninguna al final»). Lo pasé a App.
+- **Hoja del Carro:** falta la raya entre «Pagos anotados 2» y el primer pago. Mi lectura: «Pagos anotados» es el título de la lista, así que la raya va debajo, y eso no choca con lo del 21 oct («una sola raya entre filas, ninguna al final»). Es mi interpretación, no algo que vos decidiste.
+- **«Pagos de este mes»:** las tres filas no tienen raya entre ellas. Por la misma regla del 21 oct, deberían tenerla.
 
 ## «Deuda 4» muy abajo
 
-Creo que es la letra de los títulos. Es Georgia, que dibuja algunos números «antiguos»: el 4, el 3, el 5, el 7 y el 9 bajan de la línea, como una «g». No lo comprobé en tu iPhone: lo deduzco de la letra que usa el código. El arreglo sería poner los números de los títulos en la letra de la app. Lo pasé a App para que lo compruebe.
+Creo que es la letra de los títulos. Es Georgia, que dibuja algunos números «antiguos»: el 3, el 4, el 5, el 7 y el 9 bajan de la línea, como una «g». No lo comprobé en tu iPhone: lo deduzco de la letra que usa el código. El arreglo sería poner los números de los títulos en la letra de la app. Ojo: el spec fija Georgia para los títulos, así que el cambio necesita tu sí.
 
-## El azul del pago de hoy
+## El azul del pago
 
-Es un fondo de fila que se ve en todas las listas de pagos. Propuesta: sin fondo; una marca chiquita «Hoy» junto a la fecha. Lo pasé a App.
+Me corrijo: no es el pago de hoy. Es **el pago marcado**: cuando abrís la hoja de una deuda tocando un pago del historial, ese pago sale con fondo celeste para que sepás de dónde venís. Por eso lo ves en todo lado: en tu captura habías tocado el pago del 27. Lo aprobaste el 21 oct («A», spec 6p.9). El pedazo de la dona que tocás usa el mismo celeste.
+
+Si te pierde, hay dos caminos:
+
+- **A (recomendada):** dejar el fondo pero más suave, para que se note sin parecer un error.
+- **B:** sin fondo; una rayita albaricoque a la izquierda de la fila marcada.
 
 ## «Pagos de este mes» con 10 pagos
 
@@ -69,4 +77,8 @@ Las filas sirven con 10. En cajitas 2 × 2 serían 5 renglones de cajas y los no
 
 ## El 40 % pegado a la dona
 
-Lo pasé a App.
+En tu captura el «40 %» casi toca el borde del anillo. Propuesta: al menos 12 px de aire entre la etiqueta y el anillo, medidos a 440 en tu iPhone. App lo mide y te manda antes y después.
+
+## Cómo llegué aquí
+
+Supuse que tus capturas son de beta-prueba v7.66.5, y leí ese código (sin la línea del arte). Tengo dudas en dos puntos. Lo del «4» es una deducción que no comprobé en iPhone. Los 12 px del 40 % son una cifra mía: no la medí. Un revisor independiente leyó la primera versión y encontró que el azul estaba mal explicado; lo corregí aquí.

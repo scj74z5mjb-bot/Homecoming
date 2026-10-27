@@ -1,17 +1,23 @@
 {
-  "nota": "Arte chico (card-art, 96 x 72 CSS arriba a la derecha de tarjetas y hojas) en el estilo de línea nuevo de las franjas (matas de Deudas, repisa de Tu plata). Pedido de Wil, audio del 27 oct 06:30Z. Dos opciones por pieza; Wil elige con su toque. Referencias de estilo: la imagen de las matas de día (N3) y la de matas T6, por URL de Weave (no van en el repo). Salida 2400x1792, 4:3; después fondo transparente con docs/investigacion/2026-10-26/franjas/fondo_transparente.py y bajada a 1200x900 como las de hoy.",
-  "modelo": {"model": "Nano Banana 2.1", "resolution": "2K", "output_format": "png", "aspect_ratio": "4:3", "creditos_por_corrida": 5},
+  "nota": "Arte chico (card-art, 96 x 72 CSS arriba a la derecha de tarjetas y hojas) en el estilo de línea nuevo de las franjas (matas de Deudas, repisa de Tu plata). Pedido de Wil, audio del 27 oct 06:30Z. Dos opciones por pieza; Wil elige con su toque. Referencias de estilo: la imagen de las matas de día (N3) y la de matas T6, por URL de Weave (no van en el repo). Salida 2400x1792, 4:3; después fondo transparente con docs/investigacion/2026-10-26/franjas/fondo_transparente.py y bajada a 1200x900 como las de hoy. Revisión 27 oct: salen el ábaco y el pincho (no son de una casa), el camino con puerta (en 96 x 72 una casa mide 27 px, investigación del 7 oct) y la madera sin color del chorreador; entran el tendedero en el estilo nuevo, los recibos con un clip y unas tenis gastadas.",
+  "modelo": {
+    "model": "Nano Banana 2.1",
+    "resolution": "2K",
+    "output_format": "png",
+    "aspect_ratio": "4:3",
+    "creditos_por_corrida": 5
+  },
   "base": "Use the two reference images only for drawing style and colour, not for content. Draw a single spot illustration in exactly that style: hand-drawn outlines in dark navy ink (#252B3A), fine hatching in the shadows, flat fills in indigo (#304DB5), light blue (#DBE5F1), apricot (#F2A97E) and peach (#F8DCC8). The object sits centered on a plain warm paper background (#F6F1E7) with wide empty margins on every side and a small soft apricot shadow under it; there is no room, wall, table edge or floor line. It must stay readable when shown 96 pixels wide: a clear silhouette, few details, an outline slightly bolder than in the references, three-quarter view from slightly above. Every object looks real and useful in a Costa Rican home. No text, no letters, no numbers, no logos, no sparkles, no stars, no floating shapes, no green, no watermark.",
   "piezas": {
     "mug": {
       "donde": "tarjeta del consejo en Hoy (después de «Ya pagué»)",
       "A_peltre": "A Costa Rican enamel coffee cup (taza de peltre): light blue enamel body with a thin indigo rim and a small chipped spot showing dark metal, full of black coffee, three thin wavy steam lines rising from it, standing on a small peach saucer.",
-      "B_chorreador": "A traditional Costa Rican wooden coffee stand (chorreador) with its cloth coffee filter bag hanging from the ring, dripping into an apricot ceramic mug below; two thin wavy steam lines rise from the mug."
+      "B_chorreador": "A traditional Costa Rican coffee stand (chorreador) made of peach-coloured wood with its cloth coffee filter bag hanging from the ring, dripping into an apricot ceramic mug below; two thin wavy steam lines rise from the mug."
     },
     "tendedero": {
       "donde": "hoja «Debés en total» (la dona y la tabla de deudas)",
       "A_libreta": "An open lined notebook of the kind used in a neighbourhood shop (libreta de cuentas) lying flat, with five short handwritten-looking scribble lines on the right page shown as plain wavy strokes, not letters, and a short apricot pencil lying across it; a light blue ribbon bookmark hangs out of the bottom.",
-      "B_abaco": "A small wooden counting frame (abacus) standing upright: a peach wooden frame with four horizontal wires, beads in indigo, light blue and apricot, most beads pushed to the left and a few to the right."
+      "B_tendedero": "The same idea as today in the new style: a short clothesline between two indigo posts with four small pieces of clothing pinned on it with apricot clothespins (a sock, a light blue T-shirt, a peach T-shirt and an indigo towel) and a small indigo laundry basket below; fewer items than a real line so it reads at small size."
     },
     "envelope": {
       "donde": "hoja de cada deuda (Sus datos e historial)",
@@ -21,7 +27,7 @@
     "receipt": {
       "donde": "tarjeta y hoja «Gastos del año» (marchamo, Riteve, colegio)",
       "A_recibo": "A single long paper receipt with a zig-zag torn bottom edge, gently curled at the top like real thermal paper, showing only plain horizontal lines and one short indigo line near the bottom, no writing.",
-      "B_pincho": "A desk receipt spike: a round peach wooden base with an upright metal spike holding four paper receipts of different lengths pierced through their centres, the top one slightly curled, each showing only plain lines."
+      "B_clip": "A small stack of folded paper receipts and bills of different sizes held together at the top with one indigo binder clip, the kind kept in a kitchen drawer; each paper shows only plain lines, the top one slightly curled."
     },
     "cards": {
       "donde": "tarjeta «Tus deudas», aviso «Armá tu plan» y su primer paso",
@@ -31,7 +37,7 @@
     "lamp": {
       "donde": "hoja «Cuánto del camino llevás» (Progreso)",
       "A_lampara": "The same idea as today in the new style: a hanging pendant lamp with an apricot metal shade casting a soft cone of peach light down onto a round indigo floor cushion (pouf) with a peach hooded sweatshirt draped over it.",
-      "B_camino": "A short garden path of flat stepping stones curving up toward a small closed front door of a Costa Rican house, the door indigo with a peach frame and a small step, two low indigo potted plants beside the door; seen from slightly above, the whole scene compact and centered."
+      "B_tenis": "A pair of well-worn canvas sneakers, indigo with peach rubber soles and light blue laces, one standing and one tipped on its side, slightly scuffed: the shoes of someone who has already walked a long way."
     }
   }
 }
