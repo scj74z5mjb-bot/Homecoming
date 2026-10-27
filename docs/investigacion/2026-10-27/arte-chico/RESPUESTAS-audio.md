@@ -55,21 +55,18 @@ Te acordás bien a medias. El 7 oct dijiste: «el del hoodie creo que no promete
 
 ## Las líneas que faltan
 
-- **Hoja del Carro:** falta la raya entre «Pagos anotados 2» y el primer pago. Mi lectura: «Pagos anotados» es el título de la lista, así que la raya va debajo, y eso no choca con lo del 21 oct («una sola raya entre filas, ninguna al final»). Es mi interpretación, no algo que vos decidiste.
+- **Hoja del Carro:** falta la raya entre «Pagos anotados 2» y el primer pago. Mi lectura: «Pagos anotados» es el título de la lista, así que la raya va debajo, y eso no choca con lo del 21 oct («una sola raya entre filas, ninguna al final»). Como lo pediste vos, App lo hace sin otra pregunta.
 - **«Pagos de este mes»:** las tres filas no tienen raya entre ellas. Por la misma regla del 21 oct, deberían tenerla.
 
 ## «Deuda 4» muy abajo
 
-Creo que es la letra de los títulos. Es Georgia, que dibuja algunos números «antiguos»: el 3, el 4, el 5, el 7 y el 9 bajan de la línea, como una «g». No lo comprobé en tu iPhone: lo deduzco de la letra que usa el código. El arreglo sería poner los números de los títulos en la letra de la app. Ojo: el spec fija Georgia para los títulos, así que el cambio necesita tu sí.
+Creo que es la letra de los títulos. Es Georgia, que dibuja algunos números «antiguos»: el 3, el 4, el 5, el 7 y el 9 bajan de la línea, como una «g». No lo comprobé en tu iPhone: lo deduzco de la letra que usa el código. El arreglo sería poner los números de los títulos en la letra de la app. Ojo: el spec fija Georgia para los títulos, así que App te lo pregunta en su tanda.
 
 ## El azul del pago
 
 Me corrijo: no es el pago de hoy. Es **el pago marcado**: cuando abrís la hoja de una deuda tocando un pago del historial, ese pago sale con fondo celeste para que sepás de dónde venís. Por eso lo ves en todo lado: en tu captura habías tocado el pago del 27. Lo aprobaste el 21 oct («A», spec 6p.9). El pedazo de la dona que tocás usa el mismo celeste.
 
-Si te pierde, hay dos caminos:
-
-- **A (recomendada):** dejar el fondo pero más suave, para que se note sin parecer un error.
-- **B:** sin fondo; una rayita albaricoque a la izquierda de la fila marcada.
+Si te pierde, App te pregunta en su tanda cómo lo querés (una de las opciones es una rayita albaricoque a la izquierda, sin fondo).
 
 ## «Pagos de este mes» con 10 pagos
 
@@ -77,7 +74,7 @@ Las filas sirven con 10. En cajitas 2 × 2 serían 5 renglones de cajas y los no
 
 ## El 40 % pegado a la dona
 
-En tu captura el «40 %» casi toca el borde del anillo. Propuesta: al menos 12 px de aire entre la etiqueta y el anillo, medidos a 440 en tu iPhone. App lo mide y te manda antes y después.
+En tu captura el «40 %» casi toca el borde del anillo. Propuesta: al menos 12 px de aire entre la etiqueta y el anillo, medidos a 440 en tu iPhone. Como lo pediste vos, App lo hace sin otra pregunta, lo mide y te manda antes y después.
 
 ## Cómo llegué aquí
 
