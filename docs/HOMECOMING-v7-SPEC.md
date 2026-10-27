@@ -3135,6 +3135,10 @@ Lo que pidió en el audio de las 06:30:39Z: «en cuanto del camino llevas, veo q
 
 Caché `homecoming-v7.66.7`. Prueba: `pruebas/v7662/k18-camino-cajitas.py`.
 
+### 6r.14 · El «−» de «Ahorro de emergencia» a 340 px (v7.66.7) — ARREGLO de una regla ya aprobada (13 oct, app-p16 «A»: el «−» a 2 px o más del nombre)
+
+Con la letra angosta, a 340 px, en Tu plata › «Tu mes», el «−» de «−₡60,000» quedaba a 1,9 px de «Ahorro de emergencia» (se veía pegado; también con la v7.66.5). Desde 340 px para abajo el «−» cuelga 0,5 em en vez de 0,6 em; con la letra angosta el nombre pasa a dos renglones, como «Lo básico». Con la letra de siempre no cambia nada. Foto antes y después: `/mnt/project-files/app/lista-27oct/tuplata-340-angosta-antes-despues.png`. Prueba: `letratest.py` con las dos letras (fallaba con 02cf5d9 y con 108e6cf con la angosta). **No comprobado en iPhone** (a 440 no aplica).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
