@@ -57,7 +57,7 @@ PREP = ("()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,
         "if(typeof applyTheme==='function')applyTheme();tab='today';render();window.scrollTo(0,0)}")
 
 
-def vistas():
+def vistas(con_pro=False):
     v = []
     for st in range(7):
         v.append((f'bienvenida:{st}', "()=>{closeSheet(true);wiz=null;S.onboarded=false;onbStep=%d;onbData.debt=1500000;onbData.pay=100000;onbData.sal=600000;"
@@ -68,6 +68,9 @@ def vistas():
         v.append((f'pestana:{tb}:abajo', "()=>{window.scrollTo(0,document.documentElement.scrollHeight)}"))
     for sh in hojas_de_botonestest() + EXTRA:
         v.append((f'hoja:{sh}', "()=>{closeSheet(true);wiz=null;tab='savings';render();%s}" % sh))
+    if con_pro:   # PRO (rama proto/v770): spec 6r.9, la hoja «Por semana» lleva wallet_mini, no la repisa
+        v.append(('hoja:shPxWeek()[PRO]', "()=>{closeSheet(true);wiz=null;tab='savings';S.pro=Object.assign({on:true,g:[],q:{on:false}},S.pro||{});S.pro.on=true;save(true);render();"
+                  "if(!pfReady())throw new Error('el PRO no quedó listo (pfReady)');shPxWeek()}"))
     for st in range(6):
         v.append((f'arma:{st}', "()=>{closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}}" % st))
     return v
@@ -79,8 +82,9 @@ async def caso(nueva):
         hora = 'noche' if tema == 'dark' else 'dia'
         ctx, pg, errs = await nueva(W=390, H=844, est=EST(theme=tema), init=["window.HC_RESPALDO=true"])
         await pg.evaluate(PREP); await esperar(pg, 600)
+        con_pro = await pg.evaluate("()=>typeof shPxWeek==='function'")
         pantallas, imagenes, distintas, repisa_fuera, carreta, repisa_en_tarjeta, no_abrio, sin_hoja, paso4 = 0, 0, set(), [], [], 0, [], [], 0
-        for nm, js in vistas():
+        for nm, js in vistas(con_pro):
             try:
                 await pg.evaluate(js)
             except Exception as ex:
@@ -110,7 +114,9 @@ async def caso(nueva):
                     carreta.append([nm, x['como'], x['donde'], CARRETA[h]])
         await pg.evaluate("()=>{wiz=null;closeSheet(true);render()}")
         R[f'info_{hora}'] = {'pantallas': pantallas, 'imagenes': imagenes, 'imagenes_distintas': len(distintas), 'repisa_en_moneyCard': repisa_en_tarjeta,
-                             'hojas_que_no_abrieron': sin_hoja}
+                             'hojas_que_no_abrieron': sin_hoja, 'shPxWeek_PRO': 'revisada' if con_pro else 'no existe en esta rama: se salta'}
+        conocidas = {'hoja:shSettings()', 'hoja:shCuotas()'}   # shSettings es una página; el ejemplo no trae compras a cuotas
+        R[f'ok_{hora}_solo_no_abren_las_conocidas'] = set(sin_hoja) <= conocidas
         R[f'ok_control_{hora}_50_pantallas_o_mas'] = pantallas >= 50
         R[f'ok_control_{hora}_120_imagenes_o_mas'] = imagenes >= 120
         R[f'ok_control_{hora}_bienvenida_paso4_con_imagen'] = paso4 > 0
