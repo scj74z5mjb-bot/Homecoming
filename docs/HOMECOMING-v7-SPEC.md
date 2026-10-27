@@ -3155,6 +3155,27 @@ Al abrir los consejos de una pestaña, la app volvía a pedir los consejos de es
 
 **Fotos (440 × 956, de día y de noche):** `/mnt/project-files/app/v7668-ajustes/`. **No comprobado en iPhone.**
 
+### 6r.17 · El arte chico nuevo, sin sombra (v7.66.8) — DECIDIDO (Wilmer, 27 oct, hilo de Diseño; `docs/DECISIONES.md` de la rama de Diseño, fila ARTE-CHICO)
+
+Palabras de Wilmer: 07:50:35Z «1 A / 2 A / 3 A …»; 07:51:36Z «la del papelito me gustó»; 07:51:38Z «la b»; 08:37:22Z «done y usemos las tennis que se vean un poco gastadas me gusta»; 15:23:04Z «tenemos más bien que usar la D la que tiene tarjetas y libreta»; 15:37:54Z «quedemonos con la D y ya» y «si quiero que trabajes la transparencia con weave por que de noche se ve sloppy que tengan la sombra albaricoque».
+
+Seis dibujos del estilo de línea nuevo (el de las matas y la repisa), hechos con el modelo de imagen de Weave por Diseño, sin la sombra albaricoque, de día y de noche (la noche la hizo Diseño con su `noche_chica.py`; aquí no se convierte nada). Reemplazan la imagen de seis claves del mapa `WEBP` y salen en todos los lugares que ya usan esa clave:
+
+| Clave | Dibujo nuevo | Dónde sale |
+|---|---|---|
+| `mug` | taza de peltre (A) | tarjeta del consejo en Hoy, después de «Ya pagué» |
+| `tendedero` | libreta de cuentas (A) | hoja «Debés en total» (la dona) |
+| `envelope` | sobre con el estado de cuenta (A) | hoja de cada deuda |
+| `receipt` | recibos con clip (B) | tarjeta y hoja de los gastos del año |
+| `cards` | tarjetas con libreta (D) | hoja de las cuotas, la tarjeta «Armá tu plan» de Hoy y el paso 0 de Armá tu plan (este último, en la hoja de Diseño que vio Wilmer) |
+| `lamp` | tenis gastadas (B) | hoja «Cuánto del camino llevás» (el sticker de respaldo `s_double` ya tiene su imagen propia: la lámpara no se ve ahí) |
+
+**Cómo:** `herramientas/arte_chico_v7668.py` lleva cada PNG aprobado (1200 × 900, RGBA) a 1200 × 900 con LANCZOS y lo guarda como WEBP calidad 80, method 6, como `webp()` de `noche_nueva.py`. Solo cambian esas 6 claves (día y noche); el script comprueba que las otras 60 quedan iguales. Los PNG aprobados quedan en `arte/aprobadas/arte-chico-v7668/` (copiados de `/mnt/project-files/diseno/audio-27oct/seis-sin-sombra/`). Diseño avisa que el papelito sale cerca de un 11 % más ancho que el de antes.
+
+**Prueba (`pruebas/v7662/k21-arte-chico-nuevo.py`):** en el mapa, cada una de las 6 claves (día y noche) es 1200 × 900 RGBA y su imagen es la del PNG aprobado (diferencia media por píxel ≤ 3 sobre 255, con el PNG llevado igual); en pantalla, a 440 × 956 de día y de noche, cada lugar muestra el `src` de su clave y del tema; y ninguna otra clave cambió desde la v7.66.7 (md5). Falla con la v7.66.7.
+
+**Fotos (440 × 956, de día y de noche, cada lugar):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
