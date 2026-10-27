@@ -13,8 +13,13 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
   k10-anuales      6r.4 j  Tu plata › «Gastos del año»: una cajita papel «Apartá al mes · ₡… · y ninguno te agarra desprevenido»   falla: la frase
   k11-paso3        6r.4 k  Armá tu plan, paso 3: «Te quedan · ₡… · al mes para todo lo demás» en una cajita blanca, sin la caja de color   falla: la frase
   k12-paso5        6r.4 l  Armá tu plan, paso 5: «Ahorro al mes · ₡…» en una caja como «Empezás por», en vez de «Y apartás … al mes…»   falla: la frase
-  k13-arte         6r.7  el arte de las tarjetas: carreta (hourglass), repisa (wallet) y ventana A de noche (sunrise) en el mapa WEBP, 1200 × 896, contra los PNG
-                         aprobados; «Lo que te queda» y «Debés en total» de borde a borde sin tiras a 320/360/390/440, día y noche; velo lleno donde empieza el texto   falla: arte de antes y tiras
+  k13-arte         6r.7 y 6r.9  el arte de las tarjetas: repisa (wallet) y ventana A de noche (sunrise) en el mapa WEBP, 1200 × 896, contra los PNG aprobados;
+                         (6r.9) hourglass = el reloj de arena de la v7.66.1 (md5 contra 6156226), sin la carreta en el mapa, CSS de .fr-reloj de 6156226, Deudas con el
+                         reloj del tema; «Lo que te queda» de borde a borde sin tiras a 320/360/390/440, día y noche; velo lleno donde empieza el texto   falla: arte de antes y tiras; con b6c6342, la carreta
+  k14-arte-chico   6r.8  (v7.66.3) la bienvenida paso 4 y las hojas «Por día», «Qué podés mover» y lo básico con el reloj de arena y la billetera de la v7.66.1
+                         (md5 contra 6156226, hourglass y wallet_mini; 6r.9: sin hourglass_mini), día y noche; Deudas con el reloj de arena y Tu plata con la repisa   falla: la carreta y la repisa en chico; con b6c6342, la carreta
+  k15-repisa-y-carreta  6r.9  (v7.66.3) en la bienvenida (pasos 0–6), las 4 pestañas, las hojas de botonestest y las de Tu plata, Armá tu plan (0–5), el álbum y un sticker,
+                         día y noche: la repisa solo dentro de #moneyCard y la carreta en ningún lado (md5 de cada imagen visible: img, fondo y <image>)   falla con 298cb8a y b6c6342
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -27,7 +32,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
 from _v7662 import correr_casos  # noqa: E402
 
-NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte']
+NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte', 'k14-arte-chico', 'k15-repisa-y-carreta']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
 
 if __name__ == '__main__':
