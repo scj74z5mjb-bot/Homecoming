@@ -27,7 +27,25 @@ CHROME=_os.environ.get('CHROME') or None
 #           la página no vuelve para atrás (ronda 1 del adversario)
 #   aparece: la tarjeta del recorrido (con más de 5 % de opacidad) nunca pasa por encima del marco, tampoco al abrir ni al pasar de paso (ronda 3);
 #           la copia de la que se va (140 ms desvaneciéndose) se cuenta aparte
-#   girar: girar el teléfono con un paso abierto: el marco va de una vez a su lugar, pegado en cada cuadro como se pinta (ronda 3)
+#   girar: girar el teléfono con un paso abierto: el marco va de una vez a su lugar, pegado en cada cuadro como se pinta (ronda 3).
+#           v7.70: los cuadros de un tamaño nuevo que se pintan ANTES del primer aviso del ResizeObserver de la prueba (la app todavía no pudo enterarse
+#           del giro) son dudosos: se cuentan aparte y no fallan. Desde el cuadro que trae el aviso, todos cuentan con el mismo límite de 1 px.
+#           Si un tamaño nuevo nunca trae el aviso, falla (sin_aviso)
+#   final (Hoy): v7.70: el salto por cuadro se mide por tiempo. Si entre dos cuadros pasó más de 1,5 veces el intervalo normal (la mediana de esa
+#           misma grabación), el navegador se saltó cuadros: el salto de ese par se compara con el límite (1/3 del camino) por intervalo / normal.
+#           En un cuadro normal el límite sigue igual. Los 8 cuadros con movimiento como mínimo también se cuentan por tiempo (cuánto duró, en
+#           cuadros normales). Solo se excusa el hueco del navegador: si durante el deslizado hubo una tarea larga de la página (> 50 ms, 'longtask'),
+#           el salto se compara crudo y los cuadros se cuentan uno por uno (revisión del 27 oct: una espera de 70 ms de la app pasaba). Límite: un atasco
+#           de la página de 25–50 ms queda bajo el umbral de 'longtask' y sigue excusado. El JSON trae intervalo normal, peor intervalo, salto crudo,
+#           salto normalizado, cuadros por tiempo, tareas largas y si se excusaron los huecos
+#           Verificado el 27 oct (con lo de las tareas largas): 4 de 4 corridas completas (antes, sin esa regla, 12 de 12). Sonda de huecos (320 claro,
+#           40 repeticiones): sin huecos 40/40; con el proceso de la página detenido 35–100 ms por el sistema (SIGSTOP), 38/40: las 2 que fallan son las
+#           que el sistema detuvo en medio de una tarea y la tarea quedó de más de 50 ms (cuenta como de la página). Con una espera de la página inyectada
+#           (setTimeout), 28/40: con 70 y 100 ms es tarea larga y falla (4 pasan porque el atasco llegó tarde y el salto crudo no pasó de 1/3). Una espera
+#           desde DevTools (Runtime.evaluate) no sale como tarea larga y se excusa (40/40). Fallan como deben: «Listo» que salta 400 px en un cuadro, el
+#           deslizado en 120 ms, el deslizado de 100 ms parejo (solo por los 8 cuadros: 7 por tiempo), la app que se traba 70 ms tras el toque, el marco
+#           2 px corrido, la tarjeta de 20 s y el marco colocado 150 ms después del aviso del giro. Límite medido: el salto de 400 px que cae justo en un
+#           cuadro que el sistema alargó se excusa (1 de 40 con SIGSTOP: 497 px en 51 ms)
 #   baja: pantalla muy baja (acostado ~300 px): al menos 120 px de marco o ninguno, y la tarjeta entera en la pantalla sin tapar el marco (ronda 3)
 #   carretes: el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario); desde la v7.61 con D y con una E guardada (que ya no rueda: W23)
 # SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece|girar|baja corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
@@ -109,6 +127,57 @@ QUIETO="""(()=>{const c=document.getElementById('tour');if(tourI<0||!c||c.hidden
   if(corre||tourScB||tourVjOn||cs.transform!=='none'||cs.opacity!=='1'){window.__quieto=null;return false;}
   if(!window.__quieto||window.__quieto.key!==key){window.__quieto={key,n:1};return false;}
   return ++window.__quieto.n>=3;})()"""
+# v7.70 · «final» de Hoy: cada cuadro con su hora [hora del cuadro, dónde está la página, reloj al anotar]. El primero se toma al llamar (antes de tocar
+# «Listo»); los demás, lo que queda en la página DESPUÉS de todos los requestAnimationFrame de ese cuadro (lo que se pinta), con la hora que recibe el cuadro
+# (la misma con que la app calcula dónde va). Para eso la prueba envuelve requestAnimationFrame mientras graba: cada llamado (de la app o de la prueba)
+# anota al terminar, y de cada cuadro queda la última anotación (como «el último del cuadro» de «girar»). Medido con huecos inyectados: leyendo solo en el
+# requestAnimationFrame de la prueba, unas veces la app corría antes y otras después y el salto caía en el par equivocado (el cuadro que llegaba tarde,
+# 42 ms después, leía 600 y el siguiente, 6 ms después, 350). Leer al final del cuadro con un ResizeObserver tampoco sirvió: forzarlo en cada cuadro hacía
+# que el navegador perdiera 3 cuadros cada 400 ms (20 de 20 repeticiones con huecos de 48 ms; leyendo en requestAnimationFrame, 1 de 20)
+CUADROS_HOY="""(()=>{const Y=()=>(typeof pgY==='function'?pgY():scrollY),R=window.__rafR||(window.__rafR=window.requestAnimationFrame.bind(window));
+  window.__s=[];window.__sOn=true;{const t0=performance.now();__s.push([t0,Y(),t0]);}
+  const anota=ts=>{if(!window.__sOn)return;const u=__s[__s.length-1];if(__s.length>1&&u[0]===ts){u[1]=Y();u[2]=performance.now();}else __s.push([ts,Y(),performance.now()]);};
+  window.requestAnimationFrame=cb=>R(ts=>{try{cb(ts);}finally{anota(ts);}});
+  (function l(ts){if(ts!==undefined)anota(ts);if(__s.length<70)R(l);else{window.__sOn=false;window.requestAnimationFrame=R;}})();})()"""
+# cuánto tarda el toque de «Listo» en la página (del inicio del clic hasta la tarea siguiente; solo para leer) y las tareas largas de la página
+# (> 50 ms, PerformanceObserver 'longtask') desde antes del toque: [inicio, duración]. Estas sí deciden (salto_hoy): si hay una durante el deslizado,
+# el hueco lo puso la página y no se excusa
+MANEJADOR="""(()=>{window.__mj=null;window.__lt=[];try{new PerformanceObserver(l=>l.getEntries().forEach(e=>__lt.push([e.startTime,e.duration]))).observe({type:'longtask'});}catch(e){}
+  addEventListener('click',()=>{const a=performance.now(),m=new MessageChannel();m.port1.onmessage=()=>{window.__mj=Math.round(performance.now()-a);};m.port2.postMessage(0);},{capture:true,once:true});})()"""
+def salto_hoy(s,antes,lt=()):
+  # el salto por cuadro medido por tiempo (decisión de la directora del hilo, 26 oct). Intervalo normal: la mediana de los intervalos entre cuadros de
+  # esta misma grabación (sin el primero, que no es de un cuadro). Si un par de cuadros está separado por más de 1,5 × el normal, el navegador se saltó
+  # cuadros (con la máquina cargada pasa 1 de cada 40 veces, sin tareas largas de la página): el salto de ese par se divide por intervalo / normal antes
+  # de compararlo con el límite. En un par normal se compara tal cual: un salto de la app en un cuadro normal falla igual que antes
+  # «Cuadros con movimiento» también por tiempo: cuánto duró el movimiento, en cuadros normales (antes se contaban los cuadros: un hueco de 196 ms
+  # con la máquina muy cargada dejaba 7 en vez de 18 y el deslizado de 300 ms parecía de golpe)
+  # Dos cuadros a menos de medio intervalo normal (Chromium a veces corre dos seguidos, a 1 ms, y la app mueve la página en el segundo) se pintan como
+  # uno: se juntan en el último (medido: tras un hueco de 120 ms el cuadro de las 82,680 leía 600 y el de las 82,681 ya 98; sin juntarlos, 502 px «en 1 ms»).
+  # Cada lectura lleva dos horas, la del cuadro y la del reloj al anotar: el intervalo de un par es el mayor de los dos (un cuadro que empieza tarde trae
+  # la hora de cuando debía empezar).
+  # v7.70 (revisión, 27 oct): solo se excusa el hueco del navegador. Si durante el deslizado (desde la primera lectura hasta la última con movimiento)
+  # hubo una tarea larga de la página (lt: [inicio, duración] de 'longtask'), no se normaliza nada: el salto se compara crudo y los cuadros con movimiento
+  # se cuentan uno por uno, como antes. Con una espera de 70 ms de la app 25 ms después del toque, la página saltaba 335–420 px en un cuadro pintado y
+  # la regla por tiempo lo excusaba. Límite que queda: un atasco de la página de menos de 50 ms (bajo el umbral de 'longtask') sigue excusado
+  t=[x[0] for x in s]
+  iv=sorted(b-a for a,b in zip(t[1:],t[2:]))
+  normal=iv[len(iv)//2] if iv else 1000/60
+  j=[list(s[0])]
+  for x in s[1:]:
+    if len(j)>1 and x[0]-j[-1][0]<normal/2: j[-1]=list(x)
+    else: j.append(list(x))
+  t=[x[0] for x in j]; y=[x[1] for x in j]; r=[x[2] if len(x)>2 else x[0] for x in j]; s=j
+  pares=[(y[i+1]-y[i],max(t[i+1]-t[i],r[i+1]-r[i])) for i in range(len(s)-1) if abs(y[i+1]-y[i])>=0.5]
+  fin=max([t[i+1] for i in range(len(s)-1) if abs(y[i+1]-y[i])>=0.5] or [t[-1]])
+  largas=[round(d) for a,d in lt if a<fin and a+d>t[0]]
+  excusa=not largas
+  norm=[abs(dy)*normal/dt if excusa and dt>1.5*normal else abs(dy) for dy,dt in pares]
+  return {'mv':[dy for dy,_ in pares],'intervalo_normal_ms':round(normal,1),'peor_intervalo_ms':round(max([dt for _,dt in pares] or [0]),1),
+          'salto_crudo_px':round(max([abs(dy) for dy,_ in pares] or [0]),1),'salto_normalizado_px':round(max(norm or [0]),1),
+          'cuadros_alargados':sum(1 for _,dt in pares if dt>1.5*normal),
+          'cuadros_por_tiempo':round(sum(max(dt,normal) for _,dt in pares)/normal,1) if excusa else len(pares),
+          'tareas_largas_en_deslizado_ms':largas,'se_excusan_huecos':excusa}
+
 async def quieto(pg):
   try: await pg.wait_for_function(QUIETO,polling='raf',timeout=3000); fin=True
   except Exception: fin=False
@@ -568,16 +637,22 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           # a 3,2 veces la velocidad promedio. Con cuadros de 16,7 ms el peor cuadro es 104–117 px (24 corridas del 26 oct); un solo cuadro perdido al arrancar
           # (un hueco de 31 ms o más) ya pasa de 1/3 = 200 px (33 ms → 215 px por cálculo). Pasó en 2 de 24 corridas, las dos a 320: 206 px (12 cuadros con
           # movimiento en vez de 18) y 245 px; en una sonda aparte, 226 px tras un hueco de 53 ms. En 80 repeticiones de la sonda no hubo ninguna tarea larga
-          # (> 50 ms) de la página: el hueco lo pone el navegador al repartir la CPU, no el código del toque
+          # (> 50 ms) de la página: el hueco lo pone el navegador al repartir la CPU, no el código del toque.
+          # v7.70 (decisión de la directora del hilo, 26 oct): el salto se mide por tiempo (salto_hoy). Cada cuadro trae la hora del cuadro (la de
+          # requestAnimationFrame, la misma con que la app calcula dónde va la página); el límite de 1/3 por cuadro normal no cambia
           await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900); termina=[await quieto(pg)]
           await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg))
           await pg.evaluate("(typeof pgTo==='function'?pgTo:(y=>scrollTo(0,y)))(Math.min(600,(typeof pgH==='function'?pgH():document.documentElement.scrollHeight)-innerHeight))"); await pg.wait_for_timeout(150)
-          await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
+          await pg.evaluate(CUADROS_HOY); await pg.wait_for_function("__s.length>=3",polling='raf'); antes=await pg.evaluate(PY)
+          await pg.evaluate(MANEJADOR)
           await pg.click('#tourNext'); await pg.wait_for_timeout(1300)
-          s_=await pg.evaluate("__s"); d=[y-x for x,y in zip(s_,s_[1:])]; mv=[x for x in d if abs(x)>=0.5]
-          if mov=='reduce': ok=s_[-1]==0 and len(mv)<=1
-          else: ok=s_[-1]==0 and len(mv)>=8 and all(x<0 for x in mv) and max(abs(x) for x in mv)<=antes/3
-          res[f'{W}_{tema}_{mov}_today']={'antes':antes,'cuadros_con_movimiento':len(mv),'max_por_cuadro':max([abs(x) for x in mv] or [0]),'final':s_[-1],'termina':termina}
+          s_=await pg.evaluate("__s"); mj=await pg.evaluate("[window.__mj,window.__lt]"); sh=salto_hoy(s_,antes,mj[1]); mv=sh['mv']
+          if mov=='reduce': ok=s_[-1][1]==0 and len(mv)<=1
+          else: ok=s_[-1][1]==0 and sh['cuadros_por_tiempo']>=8 and all(x<0 for x in mv) and sh['salto_normalizado_px']<=antes/3
+          res[f'{W}_{tema}_{mov}_today']={'antes':antes,'cuadros_con_movimiento':len(mv),'max_por_cuadro':sh['salto_crudo_px'],'final':s_[-1][1],'termina':termina,
+            'intervalo_normal_ms':sh['intervalo_normal_ms'],'peor_intervalo_ms':sh['peor_intervalo_ms'],'salto_crudo_px':sh['salto_crudo_px'],'salto_normalizado_px':sh['salto_normalizado_px'],
+            'cuadros_alargados':sh['cuadros_alargados'],'cuadros_por_tiempo':sh['cuadros_por_tiempo'],'limite_px':round(antes/3,1),'manejador_ms':mj[0],'tareas_largas_ms':[round(d) for _,d in mj[1]],
+            'tareas_largas_en_deslizado_ms':sh['tareas_largas_en_deslizado_ms'],'se_excusan_huecos':sh['se_excusan_huecos']}
           if not (antes>100 and ok and all(termina)): malos.append(('final_hoy',W,tema,mov,res[f'{W}_{tema}_{mov}_today']))
           res[f'{W}_{tema}_{mov}_errores']=errs
           if errs: malos.append(('final_errores',W,tema,mov,errs))
@@ -640,7 +715,10 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
     # girar (ronda 3 del adversario): con un paso abierto se gira el teléfono 440×720 → 932×430 → 440×720 → 932×300 → 440×720.
     # En cada cuadro, tal como se pinta (se mide también al final del cuadro, con un ResizeObserver creado después del de la app), el marco pegado a lo
     # iluminado (≤ 1 px), sin animación (girar ya es un salto: el marco va de una vez) y la tarjeta sin montarse sobre el marco; o, si la pantalla no da, sin marco
-    # y con la tarjeta entera en la pantalla. Antes el marco quedaba 306 px corrido unos 250 ms y llegaba deslizándose
+    # y con la tarjeta entera en la pantalla. Antes el marco quedaba 306 px corrido unos 250 ms y llegaba deslizándose.
+    # v7.70: el ResizeObserver de la prueba se desconecta al empezar la grabación siguiente y no anota con la grabación apagada. Antes los de los pasos
+    # anteriores seguían vivos y escribían en la grabación nueva con su propio número de cuadro (179, 180…): «el último del cuadro» mezclaba cuadros de
+    # grabaciones distintas y el orden de los tamaños quedaba revuelto (se vio al contar los cuadros sin aviso: tamaños con 43 cuadros «sin aviso» que no existían)
     # baja: acostado con la altura real del visor (932×330, 844×300, 667×280) y 320×300: cada paso con al menos 120 px de marco a la vista (o lo iluminado
     # entero si es más bajo) o sin marco; la tarjeta entera en la pantalla y sin tapar el marco; «Saltar» y «Siguiente» a la vista. Antes: marcos de 15 px, de −5 px,
     # y la tarjeta de la pestaña salida por arriba
@@ -650,7 +728,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
        let anim=false;document.querySelectorAll('.tour-layer>*').forEach(x=>{if(x.getAnimations&&x.getAnimations().length)anim=true;});
        __g.push({fid,ro,t:performance.now(),sy:scrollY,r:box(el),m,c:c.hidden?null:box(c),side:c.dataset.side||'',vh:innerHeight,vw:document.documentElement.clientWidth,anim,nf:L.classList.contains('nf'),
          tabs:document.querySelector('.tabs').getBoundingClientRect().top,big:null,sk:box(document.getElementById('tourSkip')),nx:box(document.getElementById('tourNext'))});}catch(e){__g.push({err:String(e)});}};
-     new ResizeObserver(()=>snap(true)).observe(document.documentElement);(function l(){if(!__on)return;fid++;snap(false);requestAnimationFrame(l);})();})()"""
+     if(window.__gro)window.__gro.disconnect();window.__gro=new ResizeObserver(()=>{if(window.__on)snap(true);});window.__gro.observe(document.documentElement);(function l(){if(!__on)return;fid++;snap(false);requestAnimationFrame(l);})();})()"""
     def cruza(f):
       c,m=f['c'],f['m']
       if c is None or m is None: return False
@@ -680,20 +758,31 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
               if 'err' in f: ult[('err',len(ult))]=f
               else: ult[f['fid']]=f   # el último del cuadro: lo que se pinta
             fs=[f for f in ult.values() if 'err' not in f]; er=[f['err'] for f in ult.values() if 'err' in f]
-            mal=[];prev=None;salto=0
+            mal=[];prev=None;salto=0;espera=False;esperan=[]
             for f in fs:
-              # el primer cuadro con el tamaño nuevo medido solo en requestAnimationFrame (sin el ResizeObserver del final del cuadro) se mide antes de que la app
-              # pueda enterarse del giro: con Chromium cargado (varias pruebas a la vez) a veces ese cuadro no llega a la etapa de los ResizeObserver y no se sabe
-              # cómo se pinta. Si ahí el marco está corrido, se cuenta aparte (primer_cuadro_dudoso) y no como malo; el cuadro siguiente ya cuenta siempre
+              # los cuadros con el tamaño nuevo medidos solo en requestAnimationFrame, antes del primero que trae el aviso del ResizeObserver de la prueba
+              # (creado después del de la app, al final del cuadro), se miden antes de que la app pueda enterarse del giro: con Chromium cargado esos cuadros
+              # no llegan a la etapa de los ResizeObserver y no se sabe cómo se pintan. v7.70: antes solo el primero era dudoso; en 1 de 24 corridas
+              # (932×430, Hoy 1) el marco quedó 248 px corrido en el 1.º y el 2.º cuadro sin aviso y el 3.º ya llegó pegado. Ahora todos los cuadros sin
+              # aviso del tamaño nuevo son dudosos: si ahí el marco está corrido se cuentan aparte (cuadros_dudosos) y no como malos. Desde el cuadro
+              # que trae el aviso, cuentan todos con el mismo límite de 1 px. Un tamaño nuevo que nunca trae el aviso falla (sin_aviso)
               nuevo=prev is not None and (prev['vw'],prev['vh'])!=(f['vw'],f['vh']); prev=f
-              if nuevo and not f['ro'] and f['side']!='none' and desfase(f)>1: salto+=1; continue
+              if nuevo:
+                if espera: mal.append(('sin_aviso',f['vw'],f['vh']))
+                espera=True; esperan.append(0)
+              if espera and f['ro']: espera=False
+              if espera:
+                esperan[-1]+=1
+                if f['side']!='none' and desfase(f)>1: salto+=1
+                continue
               if f['side']=='none':
                 if not bien_baja(f): mal.append(('sin_marco',f['vw'],f['vh'],f['c']))
               else:
                 d=desfase(f)
                 if d>1 or f['anim'] or cruza(f) or not entera(f): mal.append((round(f['t']-fs[0]['t']),f['vw'],f['vh'],f['side'],d,f['anim'],cruza(f),entera(f),'ro' if f['ro'] else 'raf',f['fid']))
+            if espera: mal.append(('sin_aviso',prev['vw'],prev['vh']))
             clave=f'{tema}_{tb}{k}'
-            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'primer_cuadro_dudoso':salto,'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er,'termina':termina}
+            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'cuadros_dudosos':salto,'cuadros_sin_aviso_por_giro':esperan,'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er,'termina':termina}
             if mal or er or len(fs)<100 or not termina: malos.append(('girar',clave,res[clave]))
             await pg.evaluate("endTour(true)"); await pg.set_viewport_size({'width':440,'height':720}); await pg.wait_for_timeout(300)
         if errs: malos.append(('girar_errores',tema,errs))
@@ -724,4 +813,4 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
   print(json.dumps(R,ensure_ascii=False,indent=1))
   assert not malos,json.dumps(malos,ensure_ascii=False)[:4000]
 
-asyncio.run(main())
+if __name__=='__main__': asyncio.run(main())   # v7.70: la sonda de huecos importa salto_hoy de aquí (el mismo criterio)
