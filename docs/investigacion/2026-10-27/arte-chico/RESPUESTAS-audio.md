@@ -79,3 +79,11 @@ En tu captura el «40 %» casi toca el borde del anillo. Propuesta: al menos 12 
 ## Cómo llegué aquí
 
 Supuse que tus capturas son de beta-prueba v7.66.5, y leí ese código (sin la línea del arte). Tengo dudas en dos puntos. Lo del «4» es una deducción que no comprobé en iPhone. Los 12 px del 40 % son una cifra mía: no la medí. Un revisor independiente leyó la primera versión y encontró que el azul estaba mal explicado; lo corregí aquí.
+
+---
+
+## Arte chico, tanda del 27 oct (nota de Diseño)
+
+- 07:24:13Z: Wil tocó «Aprobar» (60 créditos). Doce corridas en Weave (`runs.json`), fondo con `fondo_papel.py`, encuadre con `encuadrar.py`, capturas con `cap.py` sobre beta-prueba v7.66.5 (fb21dcb, copia local fuera del repo; `app/` no se tocó).
+- Revisión independiente: las 12 PNG limpias (sin verde, texto, halo ni bordes cortados). Desvíos del prompt: las tenis salen las dos paradas; el clip del recibo y el de la carpeta salen celestes, no índigo. A 96 × 72 se leen mal la lámpara, el chorreador, los recibos con clip y las tarjetas con liga.
+- Hoja para elegir: /mnt/project-files/diseno/audio-27oct/elegir-arte-chico.jpg. Recomendado: 1A 2A 3A 4A 5A 6B. **Espera la elección de Wil**; no va a App ni a DECISIONES como contestada hasta su toque o sus palabras.
