@@ -98,7 +98,8 @@ async def caso(nueva):
     base = json.load(open(os.path.join(AQUI, 'raiz_v763.json'), encoding='utf-8'))['tokens']
     R['ok_control_raiz'] = len(raiz) > 20
     # v7.65: el único token que cambió con aprobación de Wilmer (20 oct 03:04:04Z, «A: rojo vivo»; spec «Rojo de noche y peso (20 oct)»)
-    APROBADOS = {' :root --red': '#E32C1E'}
+    # v7.66.6: --serif empieza con «HC cifras» (Wilmer, 27 oct 07:35:51Z, tarjeta «Cambiarla»; spec 6r.12 c)
+    APROBADOS = {' :root --red': '#E32C1E', ' :root --serif': "'HC cifras',Georgia,'Iowan Old Style','Palatino Linotype',serif"}
     R['ok_control_aprobado_existe'] = all(p in base for p in APROBADOS)
     cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != APROBADOS.get(p, v)}
     nuevos = {p: v for p, v in raiz.items() if p not in base}
