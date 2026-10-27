@@ -8,12 +8,13 @@ Qué mide, a 440 × 956, 390 × 844 y 320 × 568, de día y de noche, con los da
       un arreglo hecho solo a la derecha).
   b · en la hoja de una deuda con pagos (shHist), «Pagos anotados» lleva raya abajo (borde de 1 px o más, color --hair) y la primera fila
       de pagos empieza debajo de esa raya.
-  (c, la letra de los números de los títulos, espera a Wilmer: su prueba vive en la rama proto/v7666-cifras.)
+  c · los títulos (h1 del paso «Deuda 4» de Armá tu plan) usan primero la letra «HC cifras», y esa letra existe en la hoja de estilos solo para
+      los números 0–9 (unicode-range), en 400 y 700. El dibujo no se puede medir aquí: el contenedor no tiene Georgia ni Palatino.
   d · en «Pagos de este mes» (shMonth) con 10 deudas: entre dos filas va una raya de 1 px color --hair dentro del hueco entre ellas y alineada
       con el texto (12 px); ninguna arriba de la primera; la fila elegida no lleva raya arriba ni abajo (6p.9: nunca dos rayas seguidas).
       Se mide con la primera fila elegida (la de siempre) y otra vez con una del medio elegida.
-Controles: hay % en el aro (2 o más), la hoja tiene pagos (1 o más filas), hay 10 filas en «Pagos de este mes».
-Con la v7.66.5 (02cf5d9) falla a, b y d; con 20745ba falla a (el número de la izquierda a 10 px) y d; con un arreglo solo a la derecha falla a. Escrita por quien construye (regla 12): lo esperado sale del spec 6r.12.
+Controles: hay % en el aro (2 o más), la hoja tiene pagos (1 o más filas), el título dice «Deuda 4», hay 10 filas en «Pagos de este mes».
+Con la v7.66.5 (02cf5d9) falla a, b, c y d; con b95e6f2 falla a y c; con 20745ba falla a (el número de la izquierda a 10 px) y d; con un arreglo solo a la derecha falla a. Escrita por quien construye (regla 12): lo esperado sale del spec 6r.12.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +29,9 @@ ARO = r"""()=>{const s=document.querySelector('#sheet svg.ring');if(!s)return nu
 RUNS = r"""()=>{const r=document.querySelector('#sheet .dh-runs'),f=document.querySelector('#dhList .row-btn');if(!r||!f)return null;const q=getComputedStyle(r),
  d=document.createElement('div');d.style.borderTop='1px solid var(--hair)';document.body.appendChild(d);const hair=getComputedStyle(d).borderTopColor;d.remove();
  return {ancho:parseFloat(q.borderBottomWidth),estilo:q.borderBottomStyle,color_hair:q.borderBottomColor===hair,abajo:r.getBoundingClientRect().bottom,fila:f.getBoundingClientRect().top}}"""
+LETRA = r"""()=>{const h=document.querySelector('.onb-q');const caras=[];for(const ss of document.styleSheets){let rs;try{rs=ss.cssRules}catch(e){continue}
+ for(const x of rs)if(x instanceof CSSFontFaceRule&&/HC cifras/.test(x.style.getPropertyValue('font-family')))caras.push({peso:x.style.getPropertyValue('font-weight'),rango:x.style.getPropertyValue('unicode-range')})}
+ return {titulo:h?h.textContent:'',familia:h?getComputedStyle(h).fontFamily:'',caras}}"""
 RAYAS = r"""()=>{const rs=[...document.querySelectorAll('#payList .mp-row')];const d=document.createElement('div');d.style.background='var(--hair)';document.body.appendChild(d);
  const hair=getComputedStyle(d).backgroundColor;d.remove();
  return rs.map((r,i)=>{const q=getComputedStyle(r,'::before'),b=r.getBoundingClientRect(),bw=parseFloat(getComputedStyle(r).borderTopWidth),
@@ -87,6 +91,18 @@ async def caso(nueva):
             R[f'info_{k}_rayas_mes_otra'] = [f for f in l2 if f['sel'] or f['antes_sel']]
             R[f'ok_control_{k}_otra_elegida_en_medio'] = any(f['sel'] and 0 < f['i'] < 9 for f in l2)
             R[f'ok_{k}_d_rayas_con_otra_elegida'] = rayas_ok(l2)
+            await pg.evaluate("()=>{closeSheet()}"); await esperar(pg, 500)
+            await pg.evaluate(PREP); await esperar(pg, 600)
+            await pg.evaluate("()=>{wizOpen()}"); await esperar(pg, 900)
+            for _ in range(6):
+                l = await pg.evaluate(LETRA)
+                if 'Deuda' in l['titulo'] or 'Debt' in l['titulo']: break
+                await pg.evaluate("()=>{const b=[...document.querySelectorAll('#view button')].find(b=>/Siguiente|Empezar|Seguir|Next/.test(b.textContent));b&&b.click()}"); await esperar(pg, 700)
+            R[f'info_{k}_titulo'] = l
+            R[f'ok_control_{k}_titulo_deuda_4'] = l['titulo'].strip() == 'Deuda 4'
+            pesos = sorted(c['peso'] for c in l['caras'])
+            R[f'ok_{k}_c_titulo_con_hc_cifras_primero'] = l['familia'].replace('"', "'").startswith("'HC cifras'")
+            R[f'ok_{k}_c_hc_cifras_solo_numeros_400_y_700'] = pesos == ['400', '700'] and all(c['rango'].replace(' ', '').lower() in ('u+30-39', 'u+0030-0039') for c in l['caras'])
             R[f'errores_{k}'] = errs
             await ctx.close()
     return R
