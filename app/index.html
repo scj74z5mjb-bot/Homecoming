@@ -2259,7 +2259,7 @@ function startTour(tb,from,keep){if(onb()||wiz)return;setScr=null; /* spec 6l T4
   {const e=$('toast');if(e&&e.classList.contains('on')){toastLater.push(e.textContent);e.classList.remove('on');}}
   tourL=TIPS[tourTab]().map(x=>({...x,el:document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null)})).filter(x=>x.el);if(!tourL.length)return;
   /* spec 6l A (F2) · si se cerró a medias, vuelve en el paso donde quedó; «¿Cómo funciona esta pantalla?» y «Ver el recorrido otra vez» empiezan desde el primero */
-  const k=tipKey(tourTab),q=S.tourStep,at=from!=null?from:(q&&q.t===k?Number(q.i)||0:0);delete tourHold[k];tourI=Math.max(0,Math.min(tourL.length-1,Math.floor(at)))-1;tourStep(1);}
+  const k=tipKey(tourTab),q=S.tourStep,at=from!=null?from:(q&&q.t===k?Number(q.i)||0:0);delete tourHold[k];tourI=Math.max(0,Math.min(tourL.length-1,Math.floor(at)))-1;tourStep(1);if(tipWait){clearTimeout(tipWait);tipWait=null;}} /* v7.66.7 · spec 6r.15 · el render de arriba (con tourI todavía en −1) dejaba pedidos los consejos otra vez: si atrás los cerraba en ese rato, volvían solos */
 function tourEl(){const x=tourL[tourI];return x?document.querySelector(x.sel)||(x.alt?document.querySelector(x.alt):null):null;}
 /* spec 6l G · la caja de lo iluminado en reposo: si lo iluminado o algo que lo contiene está a media animación (el tarrito llega con jarPop, que lo agranda 3 %),
    se mide como queda al terminar y se deja la animación donde estaba (en la misma tarea: no se ve). Antes se medía la caja agrandada y el marco quedaba 3–7 px corrido */
@@ -2453,7 +2453,7 @@ let toqueT=0;addEventListener('touchend',e=>{if(e.touches&&e.touches.length)retu
    Al abrir, startTour sube la página (lo iluminado que quedó fuera se trae) */
 let dedoN=0;addEventListener('touchstart',e=>{dedoN=e.touches.length;},{passive:true,capture:true});['touchend','touchcancel'].forEach(n=>addEventListener(n,e=>{dedoN=e.touches?e.touches.length:0;},{passive:true,capture:true}));
 function tourSuelta(t0,f){if(!SW_APOYADO)return f();const g=()=>{if(dedoN<=0||performance.now()-t0>=6000)return f();setTimeout(g,80);};g();}
-function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||tourHold[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab,t0=performance.now(),id=setTimeout(()=>{tourSuelta(t0,()=>tourQuieta(()=>{if(tipWait!==id)return;tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!setScr&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)])startTour(tb);}));},700);tipWait=id;}
+function tipsMaybe(){if(tipWait||tourI>=0||onb()||wiz||tab==='today'||!S.tips||S.tips[tipKey(tab)]||tourHold[tipKey(tab)]||sheetOpen()||askOpen())return;const tb=tab,t0=performance.now(),id=setTimeout(()=>{tourSuelta(t0,()=>tourQuieta(()=>{if(tipWait!==id)return;tipWait=null;if(tab===tb&&tourI<0&&!wiz&&!onb()&&!setScr&&!sheetOpen()&&!askOpen()&&S.tips&&!S.tips[tipKey(tb)]&&!tourHold[tipKey(tb)])startTour(tb);}));},700);tipWait=id;}
 /* spec 6l G · ya no se escucha el desplazamiento: la capa va en la página. Se vuelve a colocar si cambia la pantalla o el tamaño de lo que se ve (números, arte, letra) */
 addEventListener('resize',()=>{if(tourI>=0)tourGo();});try{const ro=new ResizeObserver(()=>{if(tourI>=0)tourGo();});ro.observe(document.getElementById('view'));ro.observe(document.getElementById('tour'));}catch(e){}
 /* ---------- sheets ---------- */
