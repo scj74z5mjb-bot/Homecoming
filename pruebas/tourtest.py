@@ -38,10 +38,14 @@ CHROME=_os.environ.get('CHROME') or None
 #           el salto se compara crudo y los cuadros se cuentan uno por uno (revisión del 27 oct: una espera de 70 ms de la app pasaba). Límite: un atasco
 #           de la página de 25–50 ms queda bajo el umbral de 'longtask' y sigue excusado. El JSON trae intervalo normal, peor intervalo, salto crudo,
 #           salto normalizado, cuadros por tiempo, tareas largas y si se excusaron los huecos
-#           Verificado el 27 oct: 12 de 12 corridas completas; la sonda de huecos (320 claro, 40 repeticiones) 40/40 sin huecos, con 3 navegadores a la vez,
-#           con carga y con huecos inyectados de 35–100 ms (desde la página y desde DevTools); con el criterio de antes pasaban 6–17 de 40 con huecos.
-#           Fallan como deben: «Listo» que salta 400 px en un cuadro, el deslizado en 120 ms, el marco 2 px corrido, la tarjeta de 20 s y el marco
-#           colocado 150 ms después del aviso del giro
+#           Verificado el 27 oct (con lo de las tareas largas): 4 de 4 corridas completas (antes, sin esa regla, 12 de 12). Sonda de huecos (320 claro,
+#           40 repeticiones): sin huecos 40/40; con el proceso de la página detenido 35–100 ms por el sistema (SIGSTOP), 38/40: las 2 que fallan son las
+#           que el sistema detuvo en medio de una tarea y la tarea quedó de más de 50 ms (cuenta como de la página). Con una espera de la página inyectada
+#           (setTimeout), 28/40: con 70 y 100 ms es tarea larga y falla (4 pasan porque el atasco llegó tarde y el salto crudo no pasó de 1/3). Una espera
+#           desde DevTools (Runtime.evaluate) no sale como tarea larga y se excusa (40/40). Fallan como deben: «Listo» que salta 400 px en un cuadro, el
+#           deslizado en 120 ms, el deslizado de 100 ms parejo (solo por los 8 cuadros: 7 por tiempo), la app que se traba 70 ms tras el toque, el marco
+#           2 px corrido, la tarjeta de 20 s y el marco colocado 150 ms después del aviso del giro. Límite medido: el salto de 400 px que cae justo en un
+#           cuadro que el sistema alargó se excusa (1 de 40 con SIGSTOP: 497 px en 51 ms)
 #   baja: pantalla muy baja (acostado ~300 px): al menos 120 px de marco o ninguno, y la tarjeta entera en la pantalla sin tapar el marco (ronda 3)
 #   carretes: el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario); desde la v7.61 con D y con una E guardada (que ya no rueda: W23)
 # SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece|girar|baja corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
