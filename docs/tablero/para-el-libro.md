@@ -502,3 +502,17 @@ Queda (lectura de la directora; Tablero no vio las preguntas que contesta el pri
   - Préstamo Popular: 98,024 y 97,020.
   - Carro: 89,200.
 - Revisión los dio por correctos, uno por uno: `/mnt/project-files/revision/intereses-ejemplo-revision-2026-10-26.md`. Por ejemplo, BAC 852,295 × 36 ÷ 1200 = 25,568.85. App lo construyó en `proto/v7662-int` (46a2fdc9, 16:00Z). Es una regla de cálculo: llegó con la pregunta y el sí de Wilmer. Aviso T089.
+
+## 26 oct, 6:34 p. m. a 27 oct, 2:49 a. m. CR (27 oct, 00:34Z a 08:49Z) · Carreta fuera, matas, peso, franja igual a Hoy y arte chico (hilos de App y de Diseño; tomado de sus avisos y de su libro)
+
+Tablero no vio los mensajes de Wilmer: las palabras salen de los avisos A098 a A101 de App y de la fila ARTE-CHICO del libro de Diseño.
+- **La carreta sale** (00:34:54Z): «Esa carreta nunca la aprobé por aquello». En la tarjeta «Volver al de antes» (00:34:42Z) eligió que Deudas y el paso 4 de la bienvenida vuelvan al reloj de arena de la v7.66.1. La repisa queda solo en la tarjeta de Tu plata (00:35:59Z). La v7.66.3 se subió a beta-prueba a la 01:42Z (A098). Lección: una frase general en otro hilo («sigamos con tus recomendaciones») no elige arte.
+- **Las matas en «Debés en total»** (01:15:21Z, tarjeta de Diseño): «3 Matas». El frasco del piso se queda (01:43Z). La v7.66.4 se subió a las 02:57Z (A099).
+- **El peso de 7,8 MB para la beta** (03:40:17Z, chat del project): «Dale». Achicar las imágenes queda para después de la beta, igual que el 20 oct (A100).
+- **La franja de dibujo de Deudas y Tu plata, igual a la de Hoy** (05:44:40Z, tarjeta de App): «Igualar a Hoy». Había preguntado por qué las tarjetas grandes no medían lo mismo (03:38:53Z). La v7.66.5 se subió a las 05:47Z (A101).
+- **Arte chico** (audio, 07:50:35Z): «1 A / 2 A / 3 A / 4 regenera, la A me gustó pero tal vez una en un tarjetero? y otra que te la dejo a tu creatividad / 5 regenera, me gustó la analogía de las tenis, pero te doy creatividad para las otras dos para que regeneres». Después, a las 07:51:36Z: «la del papelito me gustó»; a las 07:51:38Z: «la b»; a las 08:37:22Z: «done y usemos las tennis que se vean un poco gastadas me gusta»; y a las 08:49:12Z: «usa la c y dame tres más de esas, regenera».
+  - Queda, según Diseño: taza A (peltre), libreta A, sobre A (estado de cuenta), papelito B (recibos con clip) y camino B (tenis gastadas). Las tarjetas van con el tarjetero C; Diseño le manda tres variantes.
+  - Weave: aprobó 60 créditos (07:24:13Z) y 20 más (07:51:19Z).
+- **Corrección de Tablero sobre el sello «PRO»:** el 26 oct, Tablero lo anotó como «pasa a Diseño con Weave» (T088). Está mal. El 13 oct Wilmer eligió la etiqueta «PRO» hecha en código («Si intenta la opción 1», libro de Diseño, Q5). El sello no es un pendiente de arte.
+- **Capturas del iPhone de la v7.66.5** (06:19:22Z, 12:19 a. m. CR): Wilmer mandó Hoy, Deudas y Tu plata. Según la directora, las tres franjas se ven iguales. Preguntó: «Asumo que la tarjeta de hoy tiene una tonalidad mas clara y llamativa por que es un pago?». Sale de su lista de pendientes.
+- Aviso T090.
