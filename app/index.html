@@ -552,6 +552,7 @@ body.compacta #mnTop{margin-bottom:12px}
 #sheet .yp-more .yp-in{padding:4px 0 12px}
 #sheet .yp-note{margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){#sheet .yp-more .chev{transition:none}}
+#sheet .way-caj{margin:14px 0 0} /* v7.66.7 · spec 6r.13 · «Semanas con pagos» y «Pagos anotados» en dos cajitas */
 #sheet .dh-runs{margin-top:10px;padding-bottom:12px;border-bottom:1px solid var(--hair)} /* v7.66.6 · spec 6r.12 b · «Pagos anotados» lleva su raya: es la fila de arriba de la lista */
 /* v7.64 · spec 6m.2 d · gasto del año: «Sus datos» en 2 × 2; «Cambiar» de 44 px de alto, a 6 px de las cajitas */
 #sheet .yv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px}
@@ -2159,7 +2160,7 @@ function vProgress(){
 }
 /* «Cuánto del camino llevás», en su hoja: lo que antes era la tarjeta de Progreso, igual */
 function shWay(){const paid=principalPaid(),start=startingDebt(),pct=start>0?paid/start*100:0;
-  openSheet(`<span class="card-art">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar thick"><i style="width:${pct.toFixed(1)}%"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="runway" style="margin-top:12px"><span>${t('active_weeks')}</span><strong>${activeWeeks()}</strong></div><div class="runway" style="margin-top:6px"><span>${t('pay_count')}</span><strong>${S.payments.length}</strong></div><p class="hint">${t('prog_sub')}</p>`,{k:'way',f:shWay});}
+  openSheet(`<span class="card-art">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar thick"><i style="width:${pct.toFixed(1)}%"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="cajitas par way-caj">${cajita('','','',t('active_weeks'),String(activeWeeks()),'')}${cajita('','','',t('pay_count'),String(S.payments.length),'')}</div><p class="hint">${t('prog_sub')}</p>`,{k:'way',f:shWay});}
 /* los pagos, del más nuevo al más viejo (el mismo día: el último anotado primero, como en el historial de cada deuda) */
 function paysSorted(){return S.payments.map((p,i)=>({p,i})).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p);}
 function payRow(p,PH){const d=S.debts.find(x=>x.id===p.debt);return `<button class="row-btn" data-action="dhist" data-id="${esc(p.debt)}" data-p="${esc(p.id)}"><div class="name">${esc(d?d.name:(p.name||t('dh_gone_name')))}<small>${dateWords(p.date)}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div><span class="chev">›</span></button>`;}
