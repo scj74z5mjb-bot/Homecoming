@@ -7,7 +7,7 @@ Sin pantalla (el mapa WEBP de index.html contra los PNG aprobados de arte/aproba
   - los PNG del repo son los aprobados (md5 anotado aquí, el de /mnt/project-files/diseno/franjas-26oct/final/; la prueba no lee esa carpeta);
   - (6r.9) hourglass (día y noche) es, texto por texto, el reloj de arena de la v7.66.1 (6156226): md5 del data:… escrito aquí, sacado con
     `git show 6156226:app/index.html` (la prueba no lee git); la carreta (md5 de hourglass en 298cb8a) no está en ninguna clave del mapa;
-    el CSS de .fr-reloj en index.html es, línea por línea, el de 6156226 (escrito aquí);
+    el CSS de .fr-reloj en index.html es, línea por línea, el escrito aquí (hasta la v7.66.4, el de 6156226; desde la v7.66.5, el de 6r.11);
   - wallet (día y noche) es la repisa y sunrise de noche es la ventana A: cada imagen del mapa es WEBP,
     mide 1200 × 896 y se parece píxel a píxel al PNG llevado a ese tamaño (diferencia media de 3 o menos, de 255, en RGBA premultiplicado);
   - sunrise de día no cambia: el dato es el mismo de la v7.66.1 (md5 del texto data:…);
@@ -55,10 +55,10 @@ SUNRISE_DIA_MD5 = 'a5ecbb8a53d8be410b37f3e3f077afbb'   # md5 del data:… de sun
 RELOJ_MD5 = {'day': 'daaaa8166f026a0e205c73c21c053c0e', 'night': '3cf5a8b9cb556a733cc7435f13990bf0'}
 CARRETA_MD5 = {'day': '48c376aa96c0cfdd9b41ddcd28339b4e', 'night': 'fac779d55ef2f224561e92121b4455f5'}
 # 6r.9 · el CSS de .fr-reloj era el de la v7.66.1 (6156226). 6r.11 (v7.66.5, la franja igual a la de Hoy) cambia margin-top y padding-top; el velo sigue igual.
-# Copiado del spec 6r.11, no del código.
-RELOJ_CSS = ['.franja.fr-reloj>.fr-art{left:0;width:100%;margin-top:-13%} /* v7.66.5 · spec 6r.11 · la franja igual a la de Hoy */',
+# Es un pin contra cambios sin querer, copiado del código (el spec 6r.11 da los porcentajes, no las líneas).
+RELOJ_CSS = ['.franja.fr-reloj>.fr-art{left:0;width:100%;margin-top:-15%} /* v7.66.5 · spec 6r.11 · la franja igual a la de Hoy */',
              '.franja.fr-reloj>.fr-art:after{background:linear-gradient(to bottom,transparent 42%,var(--fr-bg) 52%)}',
-             '.franja.fr-reloj>.fr-body{padding-top:26%}body.compacta #view .franja.fr-reloj>.fr-art{margin-top:-23%}body.compacta #view .franja.fr-reloj>.fr-body{padding-top:16%}']
+             '.franja.fr-reloj>.fr-body{padding-top:26%}body.compacta #view .franja.fr-reloj>.fr-art{margin-top:-25%}body.compacta #view .franja.fr-reloj>.fr-body{padding-top:16%}']
 TOPE, CONTROL = 3.0, 6.0
 
 
