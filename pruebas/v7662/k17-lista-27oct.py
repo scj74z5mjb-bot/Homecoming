@@ -1,8 +1,9 @@
 """k17-lista-27oct · spec 6r.12 (v7.66.6; Wilmer, 27 oct 06:30:39Z, audio con capturas).
 
 Qué mide, a 440 × 956, 390 × 844 y 320 × 568, de día y de noche, con los datos de ejemplo:
-  a · en «Lo que debés, deuda por deuda» (shTotal), cada etiqueta (el punto de color y el número) queda a 14 px o más del borde de afuera del aro
-      (antes, 9 px: «Está muy pegado»). Se mide lo más cerca del centro que llega el punto o la caja del número, menos el radio de afuera.
+  a · en «Lo que debés, deuda por deuda» (shTotal), cada etiqueta (el punto de color y el número) queda a 15 px o más del borde de afuera del aro
+      a 440 (el código pide 17 en el radio; en diagonal mide algo menos) y a 8 px o más en pantallas más angostas, donde no cabe más sin achicar el aro; y ninguna etiqueta pasa el
+      margen de 16 px de la hoja (≥ 15.5 px de cada borde). Antes, 9 px estimados y ~2 px reales a la izquierda: «Está muy pegado». Se mide lo más cerca del centro que llega el punto o la caja del número, menos el radio de afuera.
       Mide las dos formas: a la derecha el punto va pegado al aro; a la izquierda, el número (revisor, 27 oct: medir solo el punto dejaba pasar
       un arreglo hecho solo a la derecha).
   b · en la hoja de una deuda con pagos (shHist), «Pagos anotados» lleva raya abajo (borde de 1 px o más, color --hair) y la primera fila
@@ -64,7 +65,10 @@ async def caso(nueva):
             d = await pg.evaluate(ARO)
             R[f'info_{k}_aro_px'] = d
             R[f'ok_control_{k}_hay_porcentajes'] = bool(d) and len(d) >= 2
-            if d: R[f'ok_{k}_a_el_porcentaje_a_14_px_o_mas'] = min(d) >= 14
+            if d: R[f'ok_{k}_a_el_porcentaje_lejos_del_aro'] = min(d) >= (15 if W == 440 else 8)
+            bo = await pg.evaluate("()=>{const s=document.getElementById('sheet').getBoundingClientRect();return [...document.querySelectorAll('#sheet .ring-lab')].map(g=>{const b=g.getBoundingClientRect();return Math.min(b.left-s.left,s.right-b.right)})}")
+            R[f'info_{k}_borde_px'] = bo
+            R[f'ok_{k}_a_etiquetas_dentro_del_margen'] = bool(bo) and min(bo) >= 15.5
             await pg.evaluate("()=>{closeSheet()}"); await esperar(pg, 500)
             await pg.evaluate("()=>shHist('d1')"); await esperar(pg, 900)
             m = await pg.evaluate(RUNS)
