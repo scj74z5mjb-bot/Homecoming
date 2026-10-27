@@ -3129,6 +3129,8 @@ Lo que Wilmer pidió con sus palabras y no cambia nada aprobado:
 
 Caché `homecoming-v7.66.6`. Prueba: `pruebas/v7662/k17-lista-27oct.py` (falla con 02cf5d9).
 
+**PENDIENTE (Wilmer, 27 oct 07:37:19Z):** «para historial, la línea con color me gusta pero quiero que las personas puedan escoger los colores de sus deudas, recuerdo que habíamos hablado esto para el carrusel y recuerda ponerle la línea a pagos anotados». La raya de «Pagos anotados» es b (hecho). Escoger el color de cada deuda es comportamiento nuevo: espera su sí en la tarjeta «¿Le damos a cada deuda un color que la persona escoge?». No se encontró una conversación anterior sobre esto para el carrusel. Mientras tanto, la marca de color del historial de pagos **no cambia** (sigue el color que la app le da a cada deuda).
+
 ### 6r.13 · «Cuánto del camino llevás» con dos cajitas (v7.66.7) — DECIDIDO (Wilmer, 27 oct 07:34:40Z, tarjeta «¿Cómo ordenamos "Cuánto del camino llevás"?»: «Dos cajitas»)
 
 Lo que pidió en el audio de las 06:30:39Z: «en cuanto del camino llevas, veo que eso no tiene cajitas, no tiene líneas. Todo está flotando». En la hoja «Cuánto del camino llevás» (`shWay`), «Semanas con pagos» (`active_weeks`) y «Pagos anotados» (`pay_count`) dejan de ser dos filas sueltas y pasan a dos cajitas en una fila (`cajitas par`, como «Sus datos»; en columna debajo de 360 px, como todas). La barra, la línea «₡X pagados de ₡Y · N % pagado» y la nota de abajo (`prog_sub`) no cambian. No hay texto nuevo. Foto de la maqueta: `/mnt/project-files/app/lista-27oct/q2-A-*.png`. **No comprobado en iPhone.**
