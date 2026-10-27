@@ -44,3 +44,8 @@ Wil 16:35Z: «no tiene sentido tener monedas en una repisa… son detalles que h
 
 ## Corrección (27 oct, 00:35Z)
 Wil: «Esa carreta nunca la aprobé». La carreta salió de leer «sigamos con tus recomendaciones» (escrito en otro hilo) como aprobación. Deudas vuelve a estar abierta: 4 opciones en `/mnt/project-files/diseno/franjas-26oct/deudas-elegir-de-nuevo.jpg`. App avisada de no integrarla.
+
+## Deudas: matas de interior (27 oct, ~01:55Z)
+- Wil eligió las matas (01:15:21Z) y dejó el frasco con monedas del piso (01:43:43Z «Dejarlo»; queda 533 px bajo la franja).
+- Noche hecha con el chorreador de noche como referencia de estilo. Revisión independiente: lista. Día y noche calzan (0,0); 0 verde; sin letras; `.fr-reloj` sin bordes raros a 440 y 320. Pared de noche #2B375D contra tarjeta #272E3D (más azul arriba; el fundido lo tapa). Contraste tinta/pared 1,22:1, igual o mejor que lo aprobado. Mota lavanda de 14 px en una hoja de día recoloreada al índigo de al lado.
+- Finales: `final/deudas-matas-dia.png` y `-noche.png`. Enviado a App por la directora.
