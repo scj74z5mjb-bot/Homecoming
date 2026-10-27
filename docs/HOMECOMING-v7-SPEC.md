@@ -3068,7 +3068,7 @@ Quitar el reloj de arena y la billetera que se corta (pedido del 21 oct, 20:18:1
 - **Peso:** las cinco imágenes pasan de unos 344 KB a unos 942 KB (la repisa, la más pesada: 316 KB de día y 281 KB de noche); `index.html`, de 6,03 MB a 6,85 MB. El peso sigue en las decisiones de Wilmer (Pendientes, «Peso»).
 - **No comprobado en iPhone:** la franja con el arte nuevo en Safari y con la letra de Apple.
 
-### 6r.8 · El reloj de arena y la billetera vuelven a los lugares chicos (v7.66.3) — PENDIENTE del sí de Wilmer (tarjeta del 26 oct, ~21:30Z; recomendada: «Volver al de antes»)
+### 6r.8 · El reloj de arena y la billetera vuelven a los lugares chicos (v7.66.3) — DECIDIDO: Wilmer eligió «Volver al de antes» en la tarjeta (27 oct, 00:34:42Z; era la recomendada)
 **Qué pasó.** 6r.7 cambió las imágenes de las claves `hourglass` y `wallet` del mapa `WEBP`. Esas mismas claves se usan en lugares chicos, que 6r.7 dejó «sin tocar» pero que sí cambiaron de dibujo, y ahí se ve mal (fotos de `/mnt/project-files/app/v7662-arte/`):
 - la bienvenida, paso 4 de 4, «¿Cómo es tu semana de trabajo?» (`.onb-hg`, 132 px de ancho; 88 px con la pantalla baja): la carreta sale como un cuadro con fondo, donde estaba el reloj de arena sin fondo;
 - arriba a la derecha (`.card-art`, 96 × 72, 6m.6) en las hojas de Tu plata «Por día» (`shPerDay`), «Qué podés mover» (`shMove`) y la de lo básico (`shEss`): la repisa entera en chiquito, donde estaba la billetera.
