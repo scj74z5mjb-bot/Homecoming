@@ -15,8 +15,9 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7662 import EST, a_pestana, esperar, medir_cajitas, revisar_cajitas, solo_este  # noqa: E402
 
-TX = {'es': {'rot': 'Apartá al mes', 'sub': 'y ninguno te agarra desprevenido', 'vieja': 'ninguno te agarra desprevenido.', 'vacia': 'Anotalos y te decimos cuánto guardar al mes.'},
-      'en': {'rot': 'Set aside a month', 'sub': 'and none of them catches you off guard', 'vieja': 'none of them catches you off guard.', 'vacia': 'we tell you how much to set aside each month.'}}
+# En el PRO (proto/v770), yearly_empty es la línea corta de 6q.8 5 A; la frase larga de la v7.66.1 ya no está
+TX = {'es': {'rot': 'Apartá al mes', 'sub': 'y ninguno te agarra desprevenido', 'vieja': 'ninguno te agarra desprevenido.', 'vacia': 'Marchamo, Riteve, clases, regalos de diciembre.'},
+      'en': {'rot': 'Set aside a month', 'sub': 'and none of them catches you off guard', 'vieja': 'none of them catches you off guard.', 'vacia': 'Car tax, inspection, school start, December gifts.'}}
 ANCHO = r"""()=>{const c=document.querySelector('#yearlyCard .cajita'),f=document.querySelector('#yearlyCard .row-btn');if(!c||!f)return false;const a=c.getBoundingClientRect(),b=f.getBoundingClientRect();return Math.abs(a.left-b.left)<=1&&Math.abs(a.right-b.right)<=1}"""
 
 
