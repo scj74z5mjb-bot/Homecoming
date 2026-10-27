@@ -1,17 +1,21 @@
 """k14-arte-chico · spec 6r.8 (v7.66.3, pendiente del sí de Wilmer; recomendada «Volver al de antes»): el reloj de arena y la billetera de la
 v7.66.1 vuelven a los lugares chicos; las tarjetas grandes siguen con el arte de 6r.7.
+Corregida por 6r.9 (27 oct): la carreta no está aprobada; hourglass vuelve a ser el reloj de arena de la v7.66.1 en todos lados y la clave
+hourglass_mini se quita. La bienvenida y Deudas piden hourglass = el de 6156226; wallet_mini se queda (las tres hojas) y wallet (la repisa) solo en Tu plata.
 
 Qué mide.
 Sin pantalla (el mapa WEBP de index.html):
-  - hourglass_mini y wallet_mini (día y noche) son, texto por texto, los data:… de hourglass y wallet de la v7.66.1 (6156226): md5 anotado aquí;
-  - hourglass y wallet siguen siendo los de la v7.66.2 (298cb8a): la carreta y la repisa de 6r.7.
+  - wallet_mini (día y noche) es, texto por texto, el data:… de wallet de la v7.66.1 (6156226): md5 anotado aquí;
+  - (6r.9) hourglass es el de la v7.66.1 (6156226), y hourglass_mini no existe en el mapa;
+  - wallet sigue siendo el de la v7.66.2 (298cb8a): la repisa de 6r.7.
 En pantalla (datos de ejemplo «base», 390×844, de día y de noche):
   - la bienvenida, paso 4 de 4 (.onb-hg): la imagen visible tiene el src del reloj de arena de la v7.66.1, el del tema que toca;
   - las hojas «Por día» (shPerDay), «Qué podés mover» (shMove) y lo básico (shEss), .card-art: el src de la billetera de la v7.66.1, del tema;
-  - Deudas › «Debés en total» (#totalCard) y Tu plata › «Lo que te queda» (#moneyCard): el src de la carreta y de la repisa de la v7.66.2, del tema;
+  - (6r.9) Deudas › «Debés en total» (#totalCard): el src del reloj de arena de la v7.66.1, del tema;
+  - Tu plata › «Lo que te queda» (#moneyCard): el src de la repisa de la v7.66.2, del tema;
   - control: los md5 de día y de noche de cada dibujo son distintos (así «el del tema» mide algo) y cada lugar tiene una imagen visible.
 Los md5 son del texto data:… entero, sacados con `git show 6156226:app/index.html` y `git show 298cb8a:app/index.html` (la prueba no lee git).
-Con la v7.66.2 (298cb8a) falla: los cuatro lugares chicos muestran la carreta y la repisa, y el mapa no tiene las claves _mini.
+Con b6c6342 (6r.8, con hourglass_mini y la carreta en Deudas) falla. Con la v7.66.2 (298cb8a) falla: los cuatro lugares chicos muestran la carreta y la repisa, y el mapa no tiene las claves _mini.
 Escrita por quien construye (regla 12): lo esperado sale del spec 6r.8 (la imagen exacta de antes), no del código de la app.
 """
 import hashlib, os, sys
@@ -32,11 +36,16 @@ def sin_pantalla(R):
     mapa = mapa_webp(os.path.join(carpeta_app(), 'index.html')) or {}
     for clave in ('hourglass', 'wallet'):
         for hora in ('day', 'night'):
-            mini = (mapa.get(clave + '_mini') or {}).get(hora, '')
-            R[f'ok_{clave}_mini_{hora}_es_el_de_la_v7661'] = md5(mini) == VIEJO[clave][hora]
-            R[f'ok_{clave}_{hora}_sigue_el_de_6r7'] = md5((mapa.get(clave) or {}).get(hora, '')) == NUEVO[clave][hora]
+            if clave == 'wallet':
+                mini = (mapa.get('wallet_mini') or {}).get(hora, '')
+                R[f'ok_wallet_mini_{hora}_es_el_de_la_v7661'] = md5(mini) == VIEJO['wallet'][hora]
+                R[f'ok_wallet_{hora}_sigue_el_de_6r7'] = md5((mapa.get('wallet') or {}).get(hora, '')) == NUEVO['wallet'][hora]
+            else:  # 6r.9
+                R[f'ok_hourglass_{hora}_es_el_de_la_v7661'] = md5((mapa.get('hourglass') or {}).get(hora, '')) == VIEJO['hourglass'][hora]
             R[f'ok_control_{clave}_{hora}_viejo_y_nuevo_distintos'] = VIEJO[clave][hora] != NUEVO[clave][hora]
         R[f'ok_control_{clave}_dia_y_noche_distintos'] = VIEJO[clave]['day'] != VIEJO[clave]['night'] and NUEVO[clave]['day'] != NUEVO[clave]['night']
+    R['ok_hourglass_mini_no_existe'] = 'hourglass_mini' not in mapa   # 6r.9: sería la misma imagen dos veces
+    R['ok_control_el_mapa_se_leyo'] = 'wallet' in mapa and 'hourglass' in mapa
 
 
 # El src de la primera imagen visible dentro de `sel` (con su tamaño en pantalla).
@@ -49,7 +58,7 @@ LUGARES = [  # (nombre, cómo llegar, selector, clave, viejo o nuevo)
     ('hoja_por_dia', '()=>shPerDay()', '#sheet .card-art', 'wallet', VIEJO),
     ('hoja_mover', '()=>shMove()', '#sheet .card-art', 'wallet', VIEJO),
     ('hoja_basicos', '()=>shEss()', '#sheet .card-art', 'wallet', VIEJO),
-    ('deudas_total', "()=>{tab='debts';render();window.scrollTo(0,0)}", '#totalCard .fr-art', 'hourglass', NUEVO),
+    ('deudas_total', "()=>{tab='debts';render();window.scrollTo(0,0)}", '#totalCard .fr-art', 'hourglass', VIEJO),   # 6r.9: el reloj de arena, ya no la carreta
     ('tuplata_te_queda', "()=>{tab='savings';render();window.scrollTo(0,0)}", '#moneyCard .fr-art', 'wallet', NUEVO),
 ]
 
