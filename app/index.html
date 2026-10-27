@@ -509,10 +509,10 @@ body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:n
 .stk-tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 4px}
 @media (max-width:340px){.stk-tira{column-gap:8px}} /* 12 oct (noche), punto 18 · con una letra ancha «December» no cabía en 70 px a 320 */
 /* v7.64 · spec P21 (L32 1b) · «Lo que te queda» con la billetera en franja; debajo, la cajita de los días. v7.66.2 · spec 6r.7 · la repisa (opaca) de borde a borde, sin tiras, a cualquier ancho; el velo llega lleno donde empieza el texto (52 %; 47 % debajo de 360 px) */
-.franja.fr-mesa>.fr-art{left:0;width:100%;margin-top:-17%}
+.franja.fr-mesa>.fr-art{left:0;width:100%;margin-top:-15%} /* v7.66.5 · spec 6r.11 · la franja igual a la de Hoy */
 .franja.fr-mesa>.fr-art:after{background:linear-gradient(to bottom,transparent 38%,var(--fr-bg) 52%)}
-.franja.fr-mesa>.fr-body{padding-top:24%}
-@media (max-width:359px){.franja.fr-mesa>.fr-art:after{background:linear-gradient(to bottom,transparent 35%,var(--fr-bg) 47%)}.franja.fr-mesa>.fr-body{padding-top:20%}}
+.franja.fr-mesa>.fr-body{padding-top:26%}
+body.compacta #view .franja.fr-mesa>.fr-art{margin-top:-21%}body.compacta #view .franja.fr-mesa>.fr-art:after{background:linear-gradient(to bottom,transparent 40%,var(--fr-bg) 47%)}body.compacta #view .franja.fr-mesa>.fr-body{padding-top:16%}
 #mnTop{margin:0 0 18px}#mnTop>.card{margin-bottom:12px}#mnTop>.cajitas{margin:0}
 body.compacta #mnTop{margin-bottom:12px}
 /* v7.64 · spec P21 (L32 4b; 6m.2; 8e 10 A) · las dos cajitas del ahorro en color papel con borde --hair */
@@ -628,9 +628,9 @@ body.compacta #view .franja>.fr-body{padding-bottom:16px}
 body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #view .focus-card.franja>.fr-body{padding-top:16%} /* con la densidad compacta (6m.3: se decide al abrir y al girar, no cuando Safari esconde sus barras) */
 .fila-x{margin:-4px 0 14px}.fila-x .door{padding:8px 23px 8px 0} /* v7.64 · spec 6m.1 e · «Anotar un pago extra» es una fila suelta, sin tarjeta ni ícono; se mete 23 px: su flechita termina en ancho − 43 */
 /* v7.64 · spec 6m.4 b (LENGUAJE 17) · el reloj de arena en franja (medidas de la maqueta M): el velo llega lleno antes del rótulo */
-.franja.fr-reloj>.fr-art{left:0;width:100%;margin-top:-10%}
+.franja.fr-reloj>.fr-art{left:0;width:100%;margin-top:-15%} /* v7.66.5 · spec 6r.11 · la franja igual a la de Hoy */
 .franja.fr-reloj>.fr-art:after{background:linear-gradient(to bottom,transparent 42%,var(--fr-bg) 52%)}
-.franja.fr-reloj>.fr-body{padding-top:34%}
+.franja.fr-reloj>.fr-body{padding-top:26%}body.compacta #view .franja.fr-reloj>.fr-art{margin-top:-25%}body.compacta #view .franja.fr-reloj>.fr-body{padding-top:16%}
 /* v7.64 · spec 6m.4 c y d (LENGUAJE 4) · «Tus deudas»: carrusel que se desliza de lado sin mover la página (usa el margen de la pantalla: no se sale), o lista */
 .deudas-blk{margin:0 0 18px}.deudas-blk h2{margin:4px 0 10px}
 .dcar{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:2px 20px 8px;scroll-padding:0 20px}
