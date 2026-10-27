@@ -39,5 +39,20 @@
       "cards": "d318e710-ef5f-4ec2-9e6e-f9cc71069268",
       "lamp": "f6611e28-d53b-4390-b5cb-80b51cae0eb9"
     }
+  },
+  "sin_sombra": {
+    "nota": "27 oct 17:16:50Z Aprobar (24 créditos): el modelo de imagen de Weave edita la imagen original de taza, libreta, tarjetas D y tenis con la orden de quitar solo la sombra albaricoque; después quitafondo pixelcut. Sobre y papelito: el quitafondo del intento 1 ya les quitó la sombra.",
+    "editar": {
+      "mug": "d15e8d53-31ae-4e5c-9629-e75c12a26598",
+      "tendedero": "8e1ae0f9-0395-43cb-817c-47e05af3bcfa",
+      "cards": "e419c421-80d5-4c53-b190-973a3f0c88d5",
+      "lamp": "b999b2a2-199e-4dcd-8028-bdc04ff99eb5"
+    },
+    "pixelcut": {
+      "mug": "4075f387-f574-4717-b9d2-7c35c7803fa5",
+      "tendedero": "6d388950-9fbd-44fe-9ee7-aa7079fd59aa",
+      "cards": "3fdd8eb8-aa67-48ab-974b-deef423d00dc",
+      "lamp": "63415ffe-fc15-4bd0-ad39-29432587143f"
+    }
   }
 }

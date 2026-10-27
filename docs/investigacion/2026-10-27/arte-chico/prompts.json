@@ -49,5 +49,11 @@
       "C_botas": "A pair of tall rubber boots (botas de hule) in indigo with peach soles standing side by side, with a little dried mud splashed on the lower part in apricot, the kind left by the front door after a long walk in the countryside.",
       "D_salveque": "A well-used canvas backpack (salveque) in indigo with peach straps and a light blue front pocket, hanging from a single peach wooden wall hook, slightly worn at the corners, with a small light blue water bottle in its side pocket."
     }
+  },
+  "sin_sombra": {
+    "mug": "Edit this exact illustration. Remove only the soft flat apricot drop shadow on the paper under the saucer, so the saucer sits directly on the plain warm paper background (#F6F1E7). Keep everything else exactly identical: the enamel cup, its chip, the coffee, the three steam lines, the peach saucer with its outline, every line, colour, position, size and framing. Do not redraw or restyle anything.",
+    "tendedero": "Edit this exact illustration. Remove only the soft flat apricot drop shadow on the paper under the notebook, so the notebook sits directly on the plain warm paper background (#F6F1E7). Keep everything else exactly identical: the open lined notebook, its indigo cover edge and page edges, the scribble lines, the apricot pencil, the light blue ribbon bookmark, every line, colour, position, size and framing. Do not redraw or restyle anything.",
+    "cards": "Edit this exact illustration. Remove only the soft flat apricot drop shadows on the paper under the bank cards and under the notepad, so they sit directly on the plain warm paper background (#F6F1E7). Keep everything else exactly identical: the three cards, their chips, the lined notepad with its page edges, the pencil, every line, colour, position, size and framing. Do not redraw or restyle anything.",
+    "lamp": "Edit this exact illustration. Remove only the soft flat apricot drop shadow on the paper under the sneakers, so the shoes sit directly on the plain warm paper background (#F6F1E7). Keep everything else exactly identical: both worn sneakers, their peach rubber soles with outlines, the scuffs, the light blue laces including the frayed lace tip, every line, colour, position, size and framing. Do not redraw or restyle anything."
   }
 }
