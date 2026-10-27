@@ -39,7 +39,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v770'))
 from _v770 import correr_casos  # noqa: E402
 
-NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8', 't70-c01', 't70-c02', 't70-c03', 't70-c04', 't70-c05', 't70-c06', 't70-t01']
+NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8', 't70-c01', 't70-c02', 't70-c03', 't70-c04', 't70-c05', 't70-c06', 't70-t01', 't70-q1']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v770', n + '.py'))]
 
 if __name__ == '__main__':
