@@ -1,4 +1,4 @@
-# Borrador del spec de la v7.67 «¿Ya pagaste?» (versión 6.3, 21 oct; lo que cambió está al final, en «Cambios de la versión 6» y en las secciones «Versión 6.1», «Versión 6.2» y «Versión 6.3»)
+# Borrador del spec de la v7.67 «¿Ya pagaste?» (versión 6.4, 27 oct; lo que cambió está al final, en «Cambios de la versión 6» y en las secciones «Versión 6.1» a «Versión 6.4». **La 6.4 manda sobre Y13 y sobre «Deja de salir» de N2**)
 
 **Descongelado.** El PRO ya está construido (`proto/v770` @ `8c7d826`) y la versión 5 tuvo su ronda corta de revisión de la matemática. Esta versión 6 la arregla. Va a revisión por quien coordina (regla 12) y después a Wilmer, en una tanda de seis preguntas.
 **Los nombres de las preguntas cambiaron.** Tu 3aB de la v7.66 queda; estas son otras preguntas. Ahora se llaman 1 a 6 (en la versión 4 eran 1, 2, 3a, 3b y 4; la 6 es nueva en la versión 6). Donde este borrador habla de lo que Wilmer ya contestó, dice «3aB de la v7.66» o «3bA de la v7.66».
@@ -912,3 +912,26 @@ Arregla la ronda corta de la revisión sobre R2, la salida 2 (`/mnt/project-file
 
 
 **Ajuste de la 6.3 (21 oct, 05:40Z), acordado con la directora:** la regla de «guardar el 30 sin tocarlo» va dentro de la opción 6B, sin otra ronda de revisión: no cambia la cuenta y Wilmer la aprueba con el mismo sí. La opción B dice: «Si abrís la hoja y guardás el 30 sin cambiarlo, cuenta como respuesta». **No comprobado** (se corre al construir la v7.67): el mutante `!!S.diaOk`; el de la marca dentro del `if(edited('sPay'))`; que dos teléfonos agarren «la marca fuera de `SH_KEYS`»; el servidor local contra la función de Netlify. La página de la tanda lo dice con esas palabras.
+
+
+## Versión 6.4 (27 oct) · «Sí» o «Recordame» — DECIDIDO
+
+**Wilmer, 27 oct 09:03:12Z, hilo de App, contestando la página «Tanda del lunes» (https://claude.ai/artifact/TVH39uNUzwMhhWAgSSHDdm), pregunta 4:** «4 A y que le vuelva a recordar en 3 días por última vez». **[aprobado]**
+
+La opción A de la página decía: «“Recordame” quita la tarjeta. Vuelve en 2 días.» Wilmer la cambió: **en 3 días, y una sola vez más.** La página también decía, y Wilmer no lo cambió: «Sí» abre «Pagos de noviembre» para anotar cada pago (2 B·a de la tanda del 21 oct); la app no avisa con el teléfono cerrado: «Recordame» quiere decir que la tarjeta vuelve cuando abrís la app ese día o después.
+
+**Reemplaza Y13.** La tarjeta tiene dos botones: «Sí» y «Recordame» (ya no «Todavía no» la primera vez).
+- **«Sí»:** como 2 B·a: abre «Pagos de noviembre». Guarda la marca de N2 (ya contestaste este período).
+- **«Recordame», la primera vez en el período:** la tarjeta se va y sale el aviso corto «Te pregunto de nuevo en 3 días.» (la maqueta decía «en 2 días»). Se guarda la fecha de hoy + 3 días (fecha del teléfono, sin hora). La tarjeta no sale antes de esa fecha; ese día o después, la primera vez que abrís Hoy, vuelve si siguen las condiciones de N2 (deuda con saldo, una fila sin pagar, no en la bienvenida, Armá tu plan, el recorrido ni datos de ejemplo). No guarda la marca de N2.
+- **La segunda vez («por última vez»):** la tarjeta vuelve con «Sí» y **«Todavía no»** (el texto que ya tenía el borrador). «Todavía no» la quita hasta el próximo período y guarda la marca, como antes. [lectura de quien construye: un botón «Recordame» que ya no recuerda engaña; «Todavía no» ya existía y no es texto nuevo. Wilmer lo puede corregir al ver las fotos.]
+- **Si el período cambia** antes de los 3 días (por ejemplo, cambiás el día de pago y empieza otro), la fecha de «Recordame» se olvida y el período nuevo empieza con la tarjeta de siempre.
+- **«Borrar todo»** borra también la fecha de «Recordame».
+
+**Textos nuevos (ES y EN, para la tanda de textos de la v7.67):** «Recordame» / «Remind me»; «Te pregunto de nuevo en 3 días.» / «I'll ask again in 3 days.». Los textos en inglés son propuesta.
+
+**Lo que cuesta, dicho en la página:** el día que vuelve, la tarjeta y «Tu próximo pago» pueden pedir lo mismo (foto 3 de la A).
+
+**Para la revisión de la matemática (K2):** la tabla de verdad de N2 suma dos columnas: «fecha de Recordame» (ninguna, futura, hoy o pasada) y «ya volvió una vez» (sí o no). Casos que tienen que salir: Recordame el 30 oct → no sale el 31 ni el 1 nov, sale el 2 nov; el 2 nov «Todavía no» → no sale hasta el próximo período; el 2 nov sin abrir la app y abrís el 5 → sale el 5; Recordame y en esos 3 días anotás todo → no sale (no hay fila sin pagar).
+
+**No construido.** La v7.67 va después del PRO. Nada de esto se vio en un iPhone.
+
