@@ -3152,6 +3152,16 @@ Quitar el reloj de arena y la billetera que se corta (pedido del 21 oct, 20:18:1
 - **Pruebas:** `k13-arte` y `k14-arte-chico` piden en `#totalCard` las matas (md5 del `data:…` escrito a mano) y `hourglass` igual al de la v7.66.1; `k15` falla si las matas salen fuera de `#totalCard`, si no se ven en `#totalCard`, si la repisa sale fuera de `#moneyCard` o si vuelve la carreta.
 - **No comprobado en iPhone.**
 
+### 6r.11 · La franja de dibujo igual a la de Hoy (v7.66.5) — DECIDIDO (Wilmer, 27 oct 05:44:40Z, tarjeta en el hilo de App: «Igualar a Hoy»)
+
+- **Por qué.** Wilmer, 27 oct 03:38:53Z: «por qué cada tarjeta tiene tamaño diferente a hoy?». Medido en la v7.66.4 (Chromium, letra del contenedor): el texto de la tarjeta grande empieza a 103 px en Hoy, 135 px en Deudas y 96 px en Tu plata (440 × 956); a 320 × 568, 44, 95 y 56 px. Ninguna diferencia está aprobada: Deudas heredó la medida del reloj de arena (6m.4 b) y Tu plata la de la repisa (6r.7).
+- **Qué cambia.** En «Debés en total» (`#totalCard`, `.fr-reloj`) y «Lo que te queda» (`#moneyCard`, `.fr-mesa`) el texto empieza a la misma altura que en «Tu próximo pago» de Hoy, con la misma densidad: `padding-top` 26 % (normal) y 16 % (compacta, 6m.3). El dibujo sube: `margin-top` −15 % (normal) y −25 % (`.fr-reloj`) o −21 % (`.fr-mesa`) en compacta, para que el velo llegue lleno unos px antes del rótulo (6m.4 b; con −13 % quedaba a menos de 1 px y `k13` fallaba, hallazgo del revisor). Se pierde un poco más de la parte de arriba del dibujo. El velo de `.fr-mesa` para pantallas angostas pasa de `max-width:359px` a `body.compacta` (la compacta incluye todo lo de menos de 375 de ancho) y empieza más tarde (40 % → 47 %, antes 35 % → 47 %), para que a 320 × 568 quede a la vista una franja de la repisa entre la esquina redonda y el velo (`k13`, «banda con alto»).
+- **No cambia:** los dibujos, los textos, los números, Hoy, la bienvenida y las hojas. El alto total de cada tarjeta sigue cambiando con su contenido (Hoy tiene «Ya pagué» y un enlace).
+- **Caché** `homecoming-v7.66.5`.
+- **Prueba:** `pruebas/v7662/k16-franja-igual.py`: el texto empieza a la misma altura (±1 px) en Hoy, Deudas y Tu plata a 440 × 956, 390 × 844, 360 × 640 y 320 × 568, de día y de noche; falla con la v7.66.4. `k13` sigue pidiendo el velo lleno en los 3 px sobre el rótulo y el contraste; su pin del CSS de `.fr-reloj` pasa de la v7.66.1 a 6r.11.
+- **Fotos:** `/mnt/project-files/app/franjas-tamano/`.
+- **No comprobado en iPhone.**
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
