@@ -1,5 +1,6 @@
-"""k13-arte · spec 6r.7 y 6r.9: el arte de las tarjetas grandes (Wilmer, 26 oct: TUPLATA-REPISA, VENTANA-NOCHE-A; 27 oct, 6r.9: la carreta
-NO está aprobada, «Debés en total» vuelve al reloj de arena de la v7.66.1).
+"""k13-arte · spec 6r.7, 6r.9 y 6r.10: el arte de las tarjetas grandes (Wilmer, 26 oct: TUPLATA-REPISA, VENTANA-NOCHE-A; 27 oct, 6r.9: la carreta
+NO está aprobada, «Debés en total» vuelve al reloj de arena de la v7.66.1; 6r.10: en «Debés en total» van las matas, clave nueva deudas,
+Wilmer, tarjeta de Diseño 27 oct 01:15:21Z «3 Matas»; hourglass sigue siendo el reloj de arena, para la bienvenida).
 
 Qué mide.
 Sin pantalla (el mapa WEBP de index.html contra los PNG aprobados de arte/aprobadas/tarjetas-v7662/):
@@ -12,7 +13,9 @@ Sin pantalla (el mapa WEBP de index.html contra los PNG aprobados de arte/aproba
   - sunrise de día no cambia: el dato es el mismo de la v7.66.1 (md5 del texto data:…);
   - control: contra el PNG de la otra hora (día contra noche) la diferencia es mayor que 6, así que la medida separa.
 En pantalla (datos de ejemplo «base», 320×568, 360×640, 390×844 y 440×956, de día y de noche):
-  - (6r.9) Deudas › «Debés en total» (#totalCard): la imagen es el reloj de arena de la v7.66.1, el del tema (md5 de día o de noche);
+  - (6r.10) deudas (día y noche) son las matas: WEBP de 1200 × 896 que se parece píxel a píxel al PNG aprobado de arte/aprobadas/tarjetas-v7664/;
+  - (6r.10) Deudas › «Debés en total» (#totalCard): la imagen son las matas del tema (md5 del data:… escrito aquí); y, como en Tu plata, el dibujo
+    va de borde a borde, sin tiras, con el velo lleno donde empieza el texto y cada texto a 4,5:1 o más;
   - Tu plata › «Lo que te queda» (#moneyCard): el dibujo va de borde a borde de la tarjeta (su caja
     cubre la tarjeta por dentro del borde de 1 px, a los lados y arriba, ±0,5 px) y, en la captura, las 3 columnas de cada borde (en la franja de arriba, debajo de la
     esquina redonda y hasta la mitad del velo, donde todavía se ve el dibujo) cambian al esconder el dibujo: sin tiras del color de la tarjeta. Con la v7.66.1 la
@@ -34,12 +37,18 @@ import numpy as np  # noqa: E402
 from PIL import Image, ImageChops, ImageStat  # noqa: E402
 
 CARPETA = os.path.join(RAIZ, 'arte', 'aprobadas', 'tarjetas-v7662')
+CARPETA_V7664 = os.path.join(RAIZ, 'arte', 'aprobadas', 'tarjetas-v7664')   # 6r.10 · las matas
+# 6r.10 · md5 de los PNG de /mnt/project-files/diseno/franjas-26oct/final/ y del texto data:… de deudas que da herramientas/tarjetas_v7664.py
+MATAS_PNG = {'deudas-matas-dia.png': '3ab9aced876bf7013cc1ccb040541510', 'deudas-matas-noche.png': 'bfcd0ddc763c03f837775d9805dbf5e9'}
+MATAS_MD5 = {'day': '51da748a1d8e9e9864842cc7bfcc3b5d', 'night': '07cb2b0897edde90fa844f4673d16a99'}
 APROBADOS = {'tuplata-repisa-dia.png': '17d89c69b6d3aacc0c730d82e41140df', 'tuplata-repisa-noche.png': 'f1bd948504d35bad8fb53b4470df687f',
-             'hoy-ventana-noche.png': 'e625ef8466d8776c5c07a14df0f49af7'}
+             'hoy-ventana-noche.png': 'e625ef8466d8776c5c07a14df0f49af7', **MATAS_PNG}
 # (clave, hora) ← (PNG, PNG de control)
 PIEZAS = {('wallet', 'day'): ('tuplata-repisa-dia.png', 'tuplata-repisa-noche.png'),
           ('wallet', 'night'): ('tuplata-repisa-noche.png', 'tuplata-repisa-dia.png'),
-          ('sunrise', 'night'): ('hoy-ventana-noche.png', 'tuplata-repisa-noche.png')}
+          ('sunrise', 'night'): ('hoy-ventana-noche.png', 'tuplata-repisa-noche.png'),
+          ('deudas', 'day'): ('deudas-matas-dia.png', 'deudas-matas-noche.png'),
+          ('deudas', 'night'): ('deudas-matas-noche.png', 'deudas-matas-dia.png')}
 TAM = (1200, 896)
 SUNRISE_DIA_MD5 = 'a5ecbb8a53d8be410b37f3e3f077afbb'   # md5 del data:… de sunrise.day en la v7.66.1 (9f98a74)
 # 6r.9 · el reloj de arena de la v7.66.1 (6156226) y la carreta (298cb8a, 6r.7, no aprobada): md5 del texto data:… entero
@@ -60,7 +69,7 @@ def sin_pantalla(R):
     mapa = mapa_webp(os.path.join(carpeta_app(), 'index.html')) or {}
     png = {}
     for nombre, md5 in APROBADOS.items():
-        ruta = os.path.join(CARPETA, nombre)
+        ruta = os.path.join(CARPETA_V7664 if nombre in MATAS_PNG else CARPETA, nombre)
         datos = open(ruta, 'rb').read() if os.path.exists(ruta) else b''
         R[f'ok_png_{nombre[:-4]}_es_el_aprobado'] = hashlib.md5(datos).hexdigest() == md5
         if datos:
@@ -136,14 +145,16 @@ async def en_pantalla(R, nueva):
             ctx, pg, errs = await nueva(W=W, H=H, est=EST(theme=tema))
             await pg.evaluate("()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab='savings';render()}")
             await esperar(pg, 700)
-            # 6r.9 · Deudas: el reloj de arena de la v7.66.1, el del tema (sin medir tiras: es un dibujo sin fondo, como en la v7.66.1)
+            # 6r.10 · Deudas: las matas del tema (las tiras, el velo y el contraste se miden abajo, como en Tu plata)
             await pg.evaluate("()=>{tab='debts';render();window.scrollTo(0,0)}"); await esperar(pg, 600)
             src = await pg.evaluate("()=>{const i=document.querySelector('#totalCard .fr-art img');return i?i.getAttribute('src')||'':''}")
             hora = 'night' if tema == 'dark' else 'day'
             k = f'deudas_{W}x{H}_{tema}'
             R[f'ok_control_{k}_hay_imagen'] = bool(src)
-            R[f'ok_{k}_reloj_de_la_v7661_del_tema'] = hashlib.md5(src.encode()).hexdigest() == RELOJ_MD5[hora]
-            for tab, sel, nm in (('savings', '#moneyCard', 'tuplata'),):
+            R[f'info_{k}_md5'] = hashlib.md5(src.encode()).hexdigest()
+            R[f'ok_{k}_las_matas_del_tema'] = R[f'info_{k}_md5'] == MATAS_MD5[hora]
+            R[f'ok_{k}_no_es_el_reloj_ni_la_carreta'] = R[f'info_{k}_md5'] not in set(RELOJ_MD5.values()) | set(CARRETA_MD5.values())
+            for tab, sel, nm in (('savings', '#moneyCard', 'tuplata'), ('debts', '#totalCard', 'deudasfr')):
                 k = f'{nm}_{W}x{H}_{tema}'
                 await pg.evaluate("(t)=>{tab=t;render();window.scrollTo(0,0)}", tab); await esperar(pg, 600)
                 m = await pg.evaluate(MIDE_JS, sel); await esperar(pg, 200)
@@ -169,7 +180,7 @@ async def en_pantalla(R, nueva):
                 lleno = cambia(con, sin, esc, c[0], c[2], t0 - 3, t0) if t0 else None
                 R[f'info_{k}']['cambia_donde_empieza_el_texto'] = lleno
                 R[f'ok_{k}_velo_lleno_donde_empieza_el_texto'] = lleno is not None and lleno <= .01
-                if nm == 'tuplata':
+                if True:   # 6r.10: también Deudas
                     d = await pg.evaluate("""(s)=>{const c=document.querySelector(s);const n=x=>String(x||'').replace(/\\s+/g,' ').trim();
                       const vis=x=>{const r=x.getBoundingClientRect(),q=getComputedStyle(x);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
                       const cr=c.getBoundingClientRect();return {rect:[cr.left,cr.top,cr.right,cr.bottom],textos:[...c.querySelectorAll('*')].filter(x=>vis(x)&&[...x.childNodes].some(k=>k.nodeType===3&&n(k.textContent))).map(x=>{const rg=document.createRange();rg.selectNodeContents(x);const r=rg.getBoundingClientRect();return {t:n(x.textContent).slice(0,40),r:[r.left,r.top,r.right,r.bottom],color:getComputedStyle(x).color}})}}""", sel)

@@ -11,7 +11,7 @@ Sin pantalla (el mapa WEBP de index.html):
 En pantalla (datos de ejemplo «base», 390×844, de día y de noche):
   - la bienvenida, paso 4 de 4 (.onb-hg): la imagen visible tiene el src del reloj de arena de la v7.66.1, el del tema que toca;
   - las hojas «Por día» (shPerDay), «Qué podés mover» (shMove) y lo básico (shEss), .card-art: el src de la billetera de la v7.66.1, del tema;
-  - (6r.9) Deudas › «Debés en total» (#totalCard): el src del reloj de arena de la v7.66.1, del tema;
+  - (6r.10) Deudas › «Debés en total» (#totalCard): el src de las matas (clave deudas), del tema; hourglass sigue siendo el reloj (bienvenida);
   - Tu plata › «Lo que te queda» (#moneyCard): el src de la repisa de la v7.66.2, del tema;
   - control: los md5 de día y de noche de cada dibujo son distintos (así «el del tema» mide algo) y cada lugar tiene una imagen visible.
 Los md5 son del texto data:… entero, sacados con `git show 6156226:app/index.html` y `git show 298cb8a:app/index.html` (la prueba no lee git).
@@ -26,6 +26,7 @@ VIEJO = {'hourglass': {'day': 'daaaa8166f026a0e205c73c21c053c0e', 'night': '3cf5
          'wallet': {'day': 'c7b85fcf43b54c82f83f087385034eb5', 'night': '4d4c5d4e4a8551d488e0af8b0eb89e54'}}
 NUEVO = {'hourglass': {'day': '48c376aa96c0cfdd9b41ddcd28339b4e', 'night': 'fac779d55ef2f224561e92121b4455f5'},   # v7.66.2, 298cb8a (6r.7)
          'wallet': {'day': '01d82490802126445d6416ebc772abd7', 'night': '1ffef6f6f35084c975f330f868ea3a11'}}
+MATAS = {'deudas': {'day': '51da748a1d8e9e9864842cc7bfcc3b5d', 'night': '07cb2b0897edde90fa844f4673d16a99'}}   # 6r.10, de herramientas/tarjetas_v7664.py
 
 
 def md5(s):
@@ -58,7 +59,7 @@ LUGARES = [  # (nombre, cómo llegar, selector, clave, viejo o nuevo)
     ('hoja_por_dia', '()=>shPerDay()', '#sheet .card-art', 'wallet', VIEJO),
     ('hoja_mover', '()=>shMove()', '#sheet .card-art', 'wallet', VIEJO),
     ('hoja_basicos', '()=>shEss()', '#sheet .card-art', 'wallet', VIEJO),
-    ('deudas_total', "()=>{tab='debts';render();window.scrollTo(0,0)}", '#totalCard .fr-art', 'hourglass', VIEJO),   # 6r.9: el reloj de arena, ya no la carreta
+    ('deudas_total', "()=>{tab='debts';render();window.scrollTo(0,0)}", '#totalCard .fr-art', 'deudas', MATAS),   # 6r.10: las matas (6r.9 era el reloj de arena)
     ('tuplata_te_queda', "()=>{tab='savings';render();window.scrollTo(0,0)}", '#moneyCard .fr-art', 'wallet', NUEVO),
 ]
 
@@ -73,9 +74,9 @@ async def en_pantalla(R, nueva):
             k = f'{nm}_{hora}'
             R[f'ok_control_{k}_hay_imagen'] = bool(m and m['src'])
             h = md5(m['src']) if m else ''
-            cual = next((f'{c}_{x}_{"v7661" if r is VIEJO else "v7662"}' for r in (VIEJO, NUEVO) for c in r for x in r[c] if r[c][x] == h), 'otra')
+            cual = next((f'{c}_{x}_{"v7661" if r is VIEJO else "v7664" if r is MATAS else "v7662"}' for r in (VIEJO, NUEVO, MATAS) for c in r for x in r[c] if r[c][x] == h), 'otra')
             R[f'info_{k}'] = {'md5': h, 'es': cual, 'tamano': [m['ancho'], m['alto']] if m else None}
-            que = 'el_de_la_v7661' if ref is VIEJO else 'el_de_6r7'
+            que = 'el_de_la_v7661' if ref is VIEJO else 'las_matas_6r10' if ref is MATAS else 'el_de_6r7'
             R[f'ok_{k}_{clave}_{que}'] = h == ref[clave][hora]
             R[f'errores_{k}'] = errs
             await ctx.close()
