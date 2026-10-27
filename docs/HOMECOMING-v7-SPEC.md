@@ -3145,6 +3145,16 @@ Con la letra angosta, a 340 px, en Tu plata › «Tu mes», el «−» de «−�
 
 Al abrir los consejos de una pestaña, la app volvía a pedir los consejos de esa pestaña por dentro (un aviso que espera 0,7 s y que la pantalla se quede quieta). Si la persona tocaba atrás en ese rato, los consejos se cerraban y a los pocos milisegundos se abrían otra vez, en el primer paso, con la página trabada. Se veía poco: hacía falta que la pantalla se moviera al abrirse (en las pruebas, al cambiar la letra de los números, 6r.12 c). Arreglo: al abrirse un recorrido o unos consejos, cualquier aviso pendiente se cancela; y el aviso, antes de abrir, mira también si la persona los cerró con atrás. No cambia nada que se vea cuando no hay atrás. Prueba: `v7662/k19-atras-consejos.py` (falla con 76b2d4e). **No comprobado en iPhone.**
 
+### 6r.16 · En Ajustes, el fondo no se va (v7.66.8) — DECIDIDO (Wilmer, 27 oct 09:03:12Z, página «Tanda del lunes», pregunta 3: «3 A»; pedido del 21 oct con su video: «No quiero que… se desaparezca lo del fondo… O usamos un pop up nativo o que esa tarjeta salga y de ahí que el fondo si se oscurezca»)
+
+**Antes:** en 8 de las 10 filas de Ajustes («Cómo te llamo», «Lo que te llega al mes», «Horas que trabajás a la semana», «Lo básico al mes», «Día de pago», «Ahorro al mes», «Idioma», «Tema»; las hojas `set:*`), al abrir la hoja las filas de Ajustes de atrás se escondían (`body.set-dato .set-scr .set-rows{visibility:hidden}`, de 6l T4d: «el rótulo no sale dos veces»). «Moneda» y «Más» ya dejaban las filas. De noche el fondo oscuro de la hoja (`.shade`, rgba(32,37,50,.55)) es del mismo color que el fondo de la app (`--ink` #202532): casi no oscurece.
+
+**Ahora (opción A):** la hoja sale abajo, como en toda la app, y Ajustes se queda atrás, oscurecido. Se quita la regla que escondía las filas; esto reemplaza esa parte de 6l T4d. El nombre del dato sale dos veces, en la fila y en la hoja (dicho en la pregunta). De noche el fondo de la hoja oscurece más: rgba(10,12,18,.55), el de la maqueta. Es el mismo fondo para todas las hojas y las confirmaciones de la app, de noche; de día no cambia (rgba(32,37,50,.55)). [lectura de quien construye: la maqueta de día usaba también el oscuro nuevo; la pregunta solo hablaba de la noche, así que el día queda como estaba. Wilmer lo puede corregir.]
+
+**Prueba (`pruebas/v7662/k20-ajustes-fondo.py`):** en cada una de las 10 filas, con la hoja abierta, las filas de Ajustes de atrás se ven (`visibility` visible y el texto de la fila tocada en pantalla, debajo del fondo); el fondo de la hoja de noche es rgba(10,12,18,.55) y de día rgba(32,37,50,.55); de noche, un punto de Ajustes de atrás queda más oscuro con la hoja abierta que sin ella. A 440 × 956 y 320 × 568, de día y de noche. Falla con la v7.66.7.
+
+**Fotos (440 × 956, de día y de noche):** `/mnt/project-files/app/v7668-ajustes/`. **No comprobado en iPhone.**
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
