@@ -1,5 +1,5 @@
 {
-  "nota": "Arte chico (card-art, 96 x 72 CSS arriba a la derecha de tarjetas y hojas) en el estilo de línea nuevo de las franjas (matas de Deudas, repisa de Tu plata). Pedido de Wil, audio del 27 oct 06:30Z. Dos opciones por pieza; Wil elige con su toque. Referencias de estilo: la imagen de las matas de día (N3) y la de matas T6, por URL de Weave (no van en el repo). Salida 2400x1792, 4:3; después fondo transparente con docs/investigacion/2026-10-26/franjas/fondo_transparente.py y bajada a 1200x900 como las de hoy. Revisión 27 oct: salen el ábaco y el pincho (no son de una casa), el camino con puerta (en 96 x 72 una casa mide 27 px, investigación del 7 oct) y la madera sin color del chorreador; entran el tendedero en el estilo nuevo, los recibos con un clip y unas tenis gastadas.",
+  "nota": "Arte chico (card-art, 96 x 72 CSS arriba a la derecha de tarjetas y hojas) en el estilo de línea nuevo de las franjas (matas de Deudas, repisa de Tu plata). Pedido de Wil, audio del 27 oct 06:30Z. Dos opciones por pieza; Wil elige con su toque. Referencias de estilo: la imagen de las matas de día (N3) y la de matas T6, por URL de Weave (no van en el repo). Salida 2400x1792, 4:3; después fondo transparente con docs/investigacion/2026-10-26/franjas/fondo_transparente.py y bajada a 1200x900 como las de hoy. Revisión 27 oct: salen el ábaco y el pincho (no son de una casa), el camino con puerta (en 96 x 72 una casa mide 27 px, investigación del 7 oct) y la madera sin color del chorreador; entran el tendedero en el estilo nuevo, los recibos con un clip y unas tenis gastadas. 27 oct 07:50Z, Wil: «1 A, 2 A, 3 A»; tarjetas: «tal vez una en un tarjetero? y otra a tu creatividad»; camino: «me gustó la analogía de las tenis, pero te doy creatividad para las otras dos». 07:51:19Z Aprobar (20 créditos): C y D de tarjetas y del camino.",
   "modelo": {
     "model": "Nano Banana 2.1",
     "resolution": "2K",
@@ -32,12 +32,16 @@
     "cards": {
       "donde": "tarjeta «Tus deudas», aviso «Armá tu plan» y su primer paso",
       "A_abanico": "Three plain bank cards fanned out and overlapping: one indigo, one apricot, one light blue, each with a small peach chip and two thin stripe lines, rounded corners, no logos and no numbers.",
-      "B_liga": "Four plain bank cards stacked neatly and held together with a single apricot rubber band around their middle; the top card is indigo with a small peach chip, the edges of light blue and apricot cards show underneath, no logos and no numbers."
+      "B_liga": "Four plain bank cards stacked neatly and held together with a single apricot rubber band around their middle; the top card is indigo with a small peach chip, the edges of light blue and apricot cards show underneath, no logos and no numbers.",
+      "C_tarjetero": "A small fabric card holder (tarjetero) in indigo cloth with a peach stitched edge, lying flat, with three plain bank cards peeking out of its pockets: one apricot, one light blue, one indigo, each showing only a small peach chip, no logos and no numbers.",
+      "D_lista": "Three plain bank cards lying flat on the paper, fanned out like a hand of playing cards (indigo, apricot, light blue, each with a small peach chip), next to a small lined notepad with three short plain lines and a short apricot pencil: someone listing their cards to make a plan. No logos, no numbers, no writing."
     },
     "lamp": {
       "donde": "hoja «Cuánto del camino llevás» (Progreso)",
       "A_lampara": "The same idea as today in the new style: a hanging pendant lamp with an apricot metal shade casting a soft cone of peach light down onto a round indigo floor cushion (pouf) with a peach hooded sweatshirt draped over it.",
-      "B_tenis": "A pair of well-worn canvas sneakers, indigo with peach rubber soles and light blue laces, one standing and one tipped on its side, slightly scuffed: the shoes of someone who has already walked a long way."
+      "B_tenis": "A pair of well-worn canvas sneakers, indigo with peach rubber soles and light blue laces, one standing and one tipped on its side, slightly scuffed: the shoes of someone who has already walked a long way.",
+      "C_botas": "A pair of tall rubber boots (botas de hule) in indigo with peach soles standing side by side, with a little dried mud splashed on the lower part in apricot, the kind left by the front door after a long walk in the countryside.",
+      "D_salveque": "A well-used canvas backpack (salveque) in indigo with peach straps and a light blue front pocket, hanging from a single peach wooden wall hook, slightly worn at the corners, with a small light blue water bottle in its side pocket."
     }
   }
 }

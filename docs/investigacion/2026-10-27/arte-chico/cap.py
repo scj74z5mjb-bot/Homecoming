@@ -41,7 +41,7 @@ async def main():
     br=await p.chromium.launch(executable_path=CH)
     for key in (sys.argv[2].split(',') if len(sys.argv)>2 else LUG):
       await shot(br,key,None,f'caps/{key}-hoy-{VAR}.png')
-      for f in sorted(glob.glob(f'fin2/{key}-*.png')):
+      for f in sorted(glob.glob(os.environ.get('DIR','fin2')+f'/{key}-*.png')):
         n=os.path.basename(f)[:-4]
         await shot(br,key,f,f'caps/{n}-{VAR}.png')
     await br.close()
