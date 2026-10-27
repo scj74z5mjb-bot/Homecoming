@@ -3167,12 +3167,12 @@ Seis dibujos del estilo de línea nuevo (el de las matas y la repisa), hechos co
 | `tendedero` | libreta de cuentas (A) | hoja «Debés en total» (la dona) |
 | `envelope` | sobre con el estado de cuenta (A) | hoja de cada deuda |
 | `receipt` | recibos con clip (B) | tarjeta y hoja de los gastos del año |
-| `cards` | tarjetas con libreta (D) | hoja de las cuotas, la tarjeta «Armá tu plan» de Hoy y el paso 0 de Armá tu plan (este último, en la hoja de Diseño que vio Wilmer) |
+| `cards` | tarjetas con libreta (D) | hoja de las cuotas, la tarjeta «Armá tu plan» de Deudas y el paso 0 de Armá tu plan (este último, en la hoja de Diseño que vio Wilmer) |
 | `lamp` | tenis gastadas (B) | hoja «Cuánto del camino llevás» (el sticker de respaldo `s_double` ya tiene su imagen propia: la lámpara no se ve ahí) |
 
 **Cómo:** `herramientas/arte_chico_v7668.py` lleva cada PNG aprobado (1200 × 900, RGBA) a 1200 × 900 con LANCZOS y lo guarda como WEBP calidad 80, method 6, como `webp()` de `noche_nueva.py`. Solo cambian esas 6 claves (día y noche); el script comprueba que las otras 60 quedan iguales. Los PNG aprobados quedan en `arte/aprobadas/arte-chico-v7668/` (copiados de `/mnt/project-files/diseno/audio-27oct/seis-sin-sombra/`). Diseño avisa que el papelito sale cerca de un 11 % más ancho que el de antes.
 
-**Prueba (`pruebas/v7662/k21-arte-chico-nuevo.py`):** en el mapa, cada una de las 6 claves (día y noche) es 1200 × 900 RGBA y su imagen es la del PNG aprobado (diferencia media por píxel ≤ 3 sobre 255, con el PNG llevado igual); en pantalla, a 440 × 956 de día y de noche, cada lugar muestra el `src` de su clave y del tema; y ninguna otra clave cambió desde la v7.66.7 (md5). Falla con la v7.66.7.
+**Prueba (`pruebas/v7662/k21-arte-chico-nuevo.py`):** en el mapa, cada una de las 6 claves (día y noche) es 1200 × 900 RGBA y su imagen es la del PNG aprobado (diferencia media por canal ≤ 1,5 sobre 255 con el color multiplicado por la transparencia, y menor que contra el PNG del otro tema); en pantalla, a 440 × 956 de día y de noche, cada lugar muestra el `src` de su clave y del tema; y ninguna otra clave cambió desde la v7.66.7 (md5). Falla con la v7.66.7.
 
 **Fotos (440 × 956, de día y de noche, cada lugar):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
 
