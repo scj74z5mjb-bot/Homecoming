@@ -206,7 +206,7 @@ async def main():
     ctx,pg,errs=await nueva(cuando='2026-08-31T10:00:00-06:00')
     await estado(pg,'S.fund.balance=2340000;S.fund.monthly=60000',tb='savings')
     await pg.click('#view [data-action=sav-next]'); await pg.wait_for_timeout(400)   # v7.64 · L32 4b-a: la frase larga con la fecha vive en la hoja de «Siguiente paso»
-    R['eta_month']=await pg.evaluate("document.getElementById('sheetBody').textContent.includes('setiembre 2026')")
+    R['eta_month']=await pg.evaluate("(()=>{const t=document.getElementById('sheetBody').textContent.toLowerCase();return t.includes('set. 2026')&&!t.includes('oct')})()")   # v7.66.2 · 6r.4: la fecha va en la cajita «Llegás» con el mes corto («Set. 2026»); octubre sería el mes saltado
     R['errors_eta']=errs; await ctx.close()
 
     # 7) cambiar el orden no sube la página
