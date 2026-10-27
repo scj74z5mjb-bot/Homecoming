@@ -51,6 +51,8 @@ async def main():
           try: await pg.evaluate(js)
           except Exception as e: R[f'{W}-{tema}-{n}']={'error':str(e)[:120]};continue
           await pg.wait_for_timeout(450)
+          try: await pg.wait_for_function("document.getAnimations().every(a=>{if(a.playState!=='running')return true;let t=null;try{t=a.effect&&a.effect.getComputedTiming();}catch(e){}return !t||!isFinite(t.endTime)})",timeout=4000,polling=50)  # v7.66.7 · con la máquina cargada, el paso 5 todavía se deslizaba a los 450 ms («Empezar mi plan» medido 8 px corrido): se mide cuando termina lo que se mueve (las animaciones sin fin no cuentan)
+          except Exception: pass
           m=await pg.evaluate(MEASURE,n)
           if n.startswith('wiz:'):
             st=await pg.evaluate("wiz?wiz.step:null")
