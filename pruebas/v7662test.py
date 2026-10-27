@@ -26,6 +26,7 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
   k19-atras-consejos 6r.15 (v7.66.7) atrás cierra los consejos de Tu plata y no vuelven solos 0,7 s después (6l A, F2)   falla con 76b2d4e
   k20-ajustes-fondo  6r.16 (v7.66.8) en Ajustes la hoja de un dato deja las filas atrás, oscurecidas; de noche el fondo oscurece   falla con 7b966da
   k21-arte-chico-nuevo 6r.17 (v7.66.8) taza, libreta, sobre, recibos, tarjetas y tenis nuevos, sin sombra, en cada lugar y tema   falla con 7b966da
+  k22-calendario-noche 6r.18 (v7.66.8) la ventana de «Pagos de este mes» de noche es la nueva; el día igual   falla con 7b966da
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -38,7 +39,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
 from _v7662 import correr_casos  # noqa: E402
 
-NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte', 'k14-arte-chico', 'k15-repisa-y-carreta', 'k16-franja-igual', 'k17-lista-27oct', 'k18-camino-cajitas', 'k19-atras-consejos', 'k20-ajustes-fondo', 'k21-arte-chico-nuevo']
+NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte', 'k14-arte-chico', 'k15-repisa-y-carreta', 'k16-franja-igual', 'k17-lista-27oct', 'k18-camino-cajitas', 'k19-atras-consejos', 'k20-ajustes-fondo', 'k21-arte-chico-nuevo', 'k22-calendario-noche']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
 
 if __name__ == '__main__':

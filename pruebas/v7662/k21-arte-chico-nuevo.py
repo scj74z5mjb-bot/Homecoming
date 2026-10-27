@@ -5,7 +5,7 @@ Sin pantalla (el mapa WEBP de index.html):
   - cada clave (mug, tendedero, envelope, receipt, cards, lamp), de día y de noche, es 1200 × 900 RGBA y es el PNG aprobado de
     arte/aprobadas/arte-chico-v7668/ (diferencia media por canal, con el color multiplicado por la transparencia, ≤ 1,5 sobre 255 contra el PNG llevado a 1200 × 900, y menor que contra el PNG del otro tema);
   - control: el día y la noche de cada PNG son distintos entre sí por más de 1,5 (así «el del tema» mide algo);
-  - las otras 60 claves son las de la v7.66.7 (7b966da): md5 del JSON ordenado anotado aquí (la prueba no lee git).
+  - las otras 59 claves (sin `calendar`, que cambia su noche en 6r.18 y mide k22) son las de la v7.66.7 (7b966da): md5 del JSON ordenado anotado aquí (la prueba no lee git).
 En pantalla (datos de EST, 440 × 956, de día y de noche): en cada lugar que usa la clave, la imagen visible es la del PNG aprobado del tema
 (se decodifica el src que muestra la app y se compara con el PNG, no con el mapa):
   taza: consejo de Hoy después de «Ya pagué» (#tipCard) · libreta: hoja «Debés en total» · sobre: hoja de cada deuda · recibos: tarjeta y hoja
@@ -22,7 +22,7 @@ from PIL import Image  # noqa: E402
 ARTE = os.path.join(RAIZ, 'arte', 'aprobadas', 'arte-chico-v7668')
 PIEZAS = {'mug': 'mug-A_peltre', 'tendedero': 'tendedero-A_libreta', 'envelope': 'envelope-A_estado', 'receipt': 'receipt-B_clip',
           'cards': 'cards-D_lista', 'lamp': 'lamp-B_tenis'}
-OTRAS_MD5 = 'e2dbac49fda4ec385d8ff7bcf636463a'   # las 60 claves que no son de 6r.17, en la v7.66.7 (7b966da)
+OTRAS_MD5 = 'e337b6719fa8ac3022a8ae2e46b52540'   # las 59 claves que no son de 6r.17 ni `calendar` (6r.18 cambia su noche; la mide k22), en la v7.66.7 (7b966da)
 TOPE = 1.5   # medido con la v7.66.8: el propio da 0,40–0,96; el del otro tema, 2,29–3,52; la v7.66.7, más de 20
 _PNG = {}
 
@@ -76,9 +76,9 @@ def sin_pantalla(R):
             R[f'ok_mapa_{k}_1200x900_rgba'] = tam == (1200, 900) and modo == 'RGBA'
             R[f'ok_mapa_{k}_es_el_aprobado'] = d <= TOPE and d < dif(arr, png(clave, 'night' if hora == 'day' else 'day'))
         R[f'ok_control_{clave}_dia_y_noche_distintos'] = dif(png(clave, 'day'), png(clave, 'night')) > TOPE
-    otras = {k: v for k, v in mapa.items() if k not in PIEZAS}
+    otras = {k: v for k, v in mapa.items() if k not in PIEZAS and k != 'calendar'}
     R['info_otras_claves'] = len(otras)
-    R['ok_otras_60_claves_sin_cambios'] = hashlib.md5(json.dumps(otras, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest() == OTRAS_MD5
+    R['ok_otras_59_claves_sin_cambios'] = hashlib.md5(json.dumps(otras, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest() == OTRAS_MD5
 
 
 async def caso(nueva):
