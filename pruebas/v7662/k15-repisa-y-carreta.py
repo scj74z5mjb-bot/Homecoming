@@ -11,6 +11,8 @@ En cada pantalla junta cada imagen visible: el src de <img>, el background-image
 href de <image> de SVG; saca el md5 del texto (data:… entero) y lo compara con el de la repisa (wallet de la v7.66.2, 298cb8a, día y noche) y
 con el de la carreta (hourglass de la v7.66.2, 298cb8a, día y noche), escritos aquí a mano (sacados con `git show 298cb8a:app/index.html`).
 Falla si la repisa sale fuera de #moneyCard o si la carreta sale en cualquier lado, o si una pantalla no se pudo abrir.
+6r.10 (v7.66.4; Wilmer, tarjeta de Diseño 27 oct 01:15:21Z «3 Matas»): falla también si las matas (clave deudas, md5 de herramientas/tarjetas_v7664.py)
+salen fuera de #totalCard (Deudas, «Debés en total»), por la misma regla de las 00:35:59Z; control: las matas sí se ven en #totalCard.
 Controles (que no pase vacía): cuántas pantallas e imágenes revisó (50 pantallas o más y 120 imágenes o más por tema; con b6c6342 fueron 59 y 170); la
 bienvenida paso 4 tiene imagen; la repisa sí se ve dentro de
 #moneyCard (así la medida reconoce la repisa); las hojas se abrieron (#sheet abierto) y Armá tu plan llegó a cada paso.
@@ -24,6 +26,7 @@ from _v7662 import esperar, solo_este, EST  # noqa: E402
 
 REPISA = {'01d82490802126445d6416ebc772abd7': 'repisa_dia', '1ffef6f6f35084c975f330f868ea3a11': 'repisa_noche'}     # wallet, 298cb8a
 CARRETA = {'48c376aa96c0cfdd9b41ddcd28339b4e': 'carreta_dia', 'fac779d55ef2f224561e92121b4455f5': 'carreta_noche'}   # hourglass, 298cb8a
+MATAS = {'51da748a1d8e9e9864842cc7bfcc3b5d': 'matas_dia', '07cb2b0897edde90fa844f4673d16a99': 'matas_noche'}   # deudas, 6r.10
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -46,7 +49,7 @@ EXTRA = ["shPerDay()", "shMove()", "shSavNext()", "shCuotas()", "shWhy()", "shWh
 IMGS_JS = r"""()=>{const vis=e=>{const r=e.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;let x=e;while(x&&x.nodeType===1){const q=getComputedStyle(x);if(q.display==='none'||q.visibility==='hidden'||parseFloat(q.opacity)===0)return false;x=x.parentElement}return true};
  const out=[],donde=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):''),
    ruta=e=>{const p=[];let x=e;for(let i=0;i<4&&x&&x.nodeType===1;i++){p.unshift(donde(x));x=x.parentElement}return p.join('>')},
-   pon=(e,u,como)=>{if(u)out.push({u,como,donde:ruta(e),money:!!e.closest('#moneyCard')})};
+   pon=(e,u,como)=>{if(u)out.push({u,como,donde:ruta(e),money:!!e.closest('#moneyCard'),total:!!e.closest('#totalCard')})};
  for(const e of document.querySelectorAll('img'))if(vis(e))pon(e,e.currentSrc||e.getAttribute('src')||'','img');
  for(const e of document.querySelectorAll('image'))if(vis(e))pon(e,e.getAttribute('href')||e.getAttribute('xlink:href')||'','svg-image');
  for(const e of document.querySelectorAll('*')){if(!vis(e))continue;for(const ps of [null,'::before','::after']){const b=getComputedStyle(e,ps).backgroundImage;if(!b||b==='none')continue;
@@ -80,6 +83,7 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(W=390, H=844, est=EST(theme=tema), init=["window.HC_RESPALDO=true"])
         await pg.evaluate(PREP); await esperar(pg, 600)
         pantallas, imagenes, distintas, repisa_fuera, carreta, repisa_en_tarjeta, no_abrio, sin_hoja, paso4 = 0, 0, set(), [], [], 0, [], [], 0
+        matas_fuera, matas_en_tarjeta = [], 0   # 6r.10
         for nm, js in vistas():
             try:
                 await pg.evaluate(js)
@@ -106,10 +110,15 @@ async def caso(nueva):
                         repisa_en_tarjeta += 1
                     else:
                         repisa_fuera.append([nm, x['como'], x['donde'], REPISA[h]])
+                if h in MATAS:
+                    if x['total']:
+                        matas_en_tarjeta += 1
+                    else:
+                        matas_fuera.append([nm, x['como'], x['donde'], MATAS[h]])
                 if h in CARRETA:
                     carreta.append([nm, x['como'], x['donde'], CARRETA[h]])
         await pg.evaluate("()=>{wiz=null;closeSheet(true);render()}")
-        R[f'info_{hora}'] = {'pantallas': pantallas, 'imagenes': imagenes, 'imagenes_distintas': len(distintas), 'repisa_en_moneyCard': repisa_en_tarjeta,
+        R[f'info_{hora}'] = {'pantallas': pantallas, 'imagenes': imagenes, 'imagenes_distintas': len(distintas), 'repisa_en_moneyCard': repisa_en_tarjeta, 'matas_en_totalCard': matas_en_tarjeta,
                              'hojas_que_no_abrieron': sin_hoja}
         R[f'ok_control_{hora}_50_pantallas_o_mas'] = pantallas >= 50
         R[f'ok_control_{hora}_120_imagenes_o_mas'] = imagenes >= 120
@@ -122,6 +131,10 @@ async def caso(nueva):
         if repisa_fuera:
             R[f'info_{hora}_repisa_fuera'] = repisa_fuera[:20]
         R[f'ok_{hora}_la_carreta_en_ningun_lado'] = not carreta
+        R[f'ok_control_{hora}_las_matas_se_ven_en_deudas'] = matas_en_tarjeta > 0
+        R[f'ok_{hora}_las_matas_solo_en_totalCard'] = not matas_fuera
+        if matas_fuera:
+            R[f'info_{hora}_matas_fuera'] = matas_fuera[:20]
         if carreta:
             R[f'info_{hora}_carreta'] = carreta[:20]
         R[f'errores_{hora}'] = errs
