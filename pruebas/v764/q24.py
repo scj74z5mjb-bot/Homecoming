@@ -93,12 +93,13 @@ async def caso(nueva):
     sw = await pg.request.get(BASE + '/sw.js')
     swt = await sw.text()
     R['ok_control_sw_se_baja'] = sw.ok and 'homecoming-v7.' in swt
-    R['ok_cache_homecoming_v766'] = "'homecoming-v7.66.5'" in swt   # v7.66.4 (spec 6r.10). v7.66.3 (spec 6r.8; antes 'homecoming-v7.66.2'). v7.66.2 (spec 6r; antes 'homecoming-v7.66', que con la v7.66.1 ya no cuadraba). v7.66: la batería de la v7.64 sigue corriendo con la versión nueva (con las comillas, como en la v7.65.1)
+    R['ok_cache_homecoming_v766'] = "'homecoming-v7.66.7'" in swt   # v7.66.4 (spec 6r.10). v7.66.3 (spec 6r.8; antes 'homecoming-v7.66.2'). v7.66.2 (spec 6r; antes 'homecoming-v7.66', que con la v7.66.1 ya no cuadraba). v7.66: la batería de la v7.64 sigue corriendo con la versión nueva (con las comillas, como en la v7.65.1)
     raiz = await pg.evaluate(js(RAIZ_JS))
     base = json.load(open(os.path.join(AQUI, 'raiz_v763.json'), encoding='utf-8'))['tokens']
     R['ok_control_raiz'] = len(raiz) > 20
     # v7.65: el único token que cambió con aprobación de Wilmer (20 oct 03:04:04Z, «A: rojo vivo»; spec «Rojo de noche y peso (20 oct)»)
-    APROBADOS = {' :root --red': '#E32C1E'}
+    # v7.66.6: --serif empieza con «HC cifras» (Wilmer, 27 oct 07:35:51Z, tarjeta «Cambiarla»; spec 6r.12 c)
+    APROBADOS = {' :root --red': '#E32C1E', ' :root --serif': "'HC cifras',Georgia,'Iowan Old Style','Palatino Linotype',serif"}
     R['ok_control_aprobado_existe'] = all(p in base for p in APROBADOS)
     cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != APROBADOS.get(p, v)}
     nuevos = {p: v for p, v in raiz.items() if p not in base}

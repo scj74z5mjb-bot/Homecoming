@@ -285,7 +285,8 @@ async def main():
       R[f'snow_sheet_domino_{tema}']=await pg.evaluate("document.querySelector('#sheetBody .card-art img').src")==await src('calc',v) and await pg.evaluate("!/Bola de nieve|Avalancha|camino/.test(document.getElementById('sheetBody').textContent)")
       await pg.evaluate("closeSheet(true);wiz=null")
       await pg.evaluate("closeSheet(true);tab='debts';render()"); await w(pg)
-      R[f'total_card_still_hourglass_{tema}']=await pg.evaluate("document.querySelector('#totalCard .fr-art img').src")==await src('hourglass',v)
+      # v7.66.4 · spec 6r.10 (Wilmer, 27 oct 01:15:21Z, «3 Matas»): «Debés en total» lleva las matas (clave deudas), ya no el reloj de arena
+      R[f'total_card_matas_{tema}']=await pg.evaluate("document.querySelector('#totalCard .fr-art img').src")==await src('deudas',v)
       R[f'errors_art732_{tema}']=errs; await ctx.close()
     mapa=json.loads(linea[len('const WEBP='):-1])
     for k in ('tendedero','calc','domino','piggy'):

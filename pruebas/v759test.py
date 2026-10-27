@@ -794,7 +794,7 @@ def ics_de(ev, nombre):
 
 async def faltan_de_la_hoja(P, did):
     await P.ev("(i)=>shHist(i)", did); await P.esperar(550)
-    v = await P.ev("""()=>{const rs=[...document.querySelectorAll('#sheetBody .runway')].map(r=>r.innerText.replace(/\\s+/g,' ').trim());const x=rs.find(t=>/^(Cuotas que faltan|Installments left)/.test(t));return x?+x.replace(/\\D/g,''):null}""")
+    v = await P.ev("""()=>{const rs=[...document.querySelectorAll('#sheetBody .runway')].map(r=>r.innerText.replace(/\\s+/g,' ').trim());const x=rs.find(t=>/^(Cuotas que faltan|Installments left)/.test(t));if(x)return +x.replace(/\\D/g,'');const c=[...document.querySelectorAll('#sheetBody .cajita')].find(e=>/^(Cuotas que faltan|Installments left)$/.test(((e.querySelector('.eyebrow')||{}).textContent||'').trim()));const n=c&&c.querySelector('.num');return n?+n.textContent.replace(/\\D/g,''):null}""")   # v7.66.2 · 6r.4 (k6): «Sus datos» de una deuda van en cajitas; la fila suelta (.runway) quedó solo para lo que no es cajita
     await P.cerrar_hojas(); return v
 
 
