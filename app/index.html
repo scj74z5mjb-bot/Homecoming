@@ -139,7 +139,7 @@ nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:re
 .tab svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tab svg .sym{fill:currentColor;stroke:none;font:700 9.5px/1 var(--ui)} /* v7.52 · el símbolo de la moneda en la bolsa (spec 6l, F6) */
 .tab.on{color:var(--cta);background:var(--accent-soft);font-weight:600}
-.shade{position:fixed;inset:0;background:rgba(32,37,50,.55);display:none;z-index:20}.shade.open{display:block}
+.shade{position:fixed;inset:0;background:rgba(10,12,18,.55);display:none;z-index:20}:root[data-theme="light"] .shade,:root.light .shade{background:rgba(32,37,50,.55)} /* v7.66.8 · spec 6r.16 · de noche el fondo de la hoja era del color de --ink (#202532) y casi no oscurecía; de día igual que antes */.shade.open{display:block}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border:1px solid var(--hair);border-bottom:0;border-radius:24px 24px 0 0;max-width:560px;margin:0 auto;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto}
 .sheet.open{transform:none}
 .sheet-handle{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
@@ -497,7 +497,7 @@ h2,.section-title,.focus-title,.tour h3,.sheet h3,.wz-opt-t{font-size:var(--t-ti
 .door.wrapv .val{flex:0 1 auto;min-width:0;max-width:55%;white-space:normal;overflow-wrap:anywhere;text-align:right}
 .door .val{color:var(--text)} /* spec 6l T4a (Wilmer, 6 oct) · el dato de la fila va en --text (blanco de noche, tinta de día), en Ajustes y en Progreso; el rótulo y la flecha siguen en azul */
 .set-sh .btn.soft,.set-scr .btn.soft{color:var(--text)}
-body.set-dato .set-scr .set-rows{visibility:hidden}body.set-mode .tabs{display:none}body.set-mode .icons [data-action=settings]{visibility:hidden} /* spec 6l T4d · Ajustes en pantalla completa, como Armá tu plan: sin pestañas ni engranaje; el logo y el tema siguen */
+/* v7.66.8 · spec 6r.16 («3 A») · las filas de Ajustes ya no se esconden bajo la hoja de un dato: Ajustes se queda atrás, oscurecido */body.set-mode .tabs{display:none}body.set-mode .icons [data-action=settings]{visibility:hidden} /* spec 6l T4d · Ajustes en pantalla completa, como Armá tu plan: sin pestañas ni engranaje; el logo y el tema siguen */
 .sy-back{display:block;color:var(--text)}.set-scr .onb-back{color:var(--text)}.set-scr .card-art{margin-top:4px} /* spec 6l T4a · «‹ Atrás» en --text */ /* spec 6l T4a · en Ajustes y sus pantallas, «Atrás» y los botones secundarios van en --text; fuera de Ajustes siguen en --cta */ /* 16a · tu nombre en la fila de Ajustes: si es largo, baja de renglón en vez de salirse a 320 px */
 .set-rows{clear:both} /* revisión de v7.55 (revisor-iphone 1) · la primera fila de Ajustes empieza debajo del dibujo que flota: antes quedaba 22 px más abajo que las demás y el dibujo cruzaba la raya */
 .focus-card .door{margin-top:10px}
