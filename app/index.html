@@ -13,6 +13,9 @@
 <link rel="icon" href="icons/icon-192.png">
 <title>Homecoming</title>
 <style>
+/* v7.66.6 · spec 6r.12 c · los números de los títulos con la letra Palatino del teléfono (Georgia los baja de la línea); solo 0–9, sin archivo */
+@font-face{font-family:'HC cifras';src:local('Palatino-Roman'),local('Palatino'),local('Palatino Linotype');font-weight:400;unicode-range:U+0030-0039}
+@font-face{font-family:'HC cifras';src:local('Palatino-Bold'),local('Palatino Bold'),local('Palatino Linotype Bold');font-weight:700;unicode-range:U+0030-0039}
 /* Homecoming: Ink & apricot. Tokens copied from v6.15 verbatim. */
 :root{
   --ink:#202532;--ink-2:#2A3141;--card:#272E3D;--line:#657084;--hair:#424C60;
@@ -20,7 +23,7 @@
   --cta:#B5C6FF;--on-cta:#202B52;--green:#A8D4C8;--on-green:#203B35;--green-soft:#2B413E;
   --hero:#2C354C;--hero-line:#596882;--nav:#202532;
   --apricot:#F1B38C;--on-apricot:#252B3A;--paper:#F6F1E7;--red:#E32C1E;
-  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'HC cifras',Georgia,'Iowan Old Style','Palatino Linotype',serif;
   --ill-ink:#F6F1E7;--ill-a:#F1B38C;--ill-b:#B5C6FF;--ill-paper:#31405E;--ill-soft:#343F60;--ill-shadow:rgba(241,179,140,.22);
   color-scheme:dark; box-sizing:border-box;
 }
@@ -546,7 +549,7 @@ body.compacta #mnTop{margin-bottom:12px}
 #sheet .yp-more .yp-in{padding:4px 0 12px}
 #sheet .yp-note{margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){#sheet .yp-more .chev{transition:none}}
-#sheet .dh-runs{margin-top:10px}
+#sheet .dh-runs{margin-top:10px;padding-bottom:12px;border-bottom:1px solid var(--hair)} /* v7.66.6 · spec 6r.12 b · «Pagos anotados» lleva su raya: es la fila de arriba de la lista */
 /* v7.64 · spec 6m.2 d · gasto del año: «Sus datos» en 2 × 2; «Cambiar» de 44 px de alto, a 6 px de las cajitas */
 #sheet .yv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px}
 #sheet .yv-h .rc-edit{min-height:44px;margin:0;padding:0 16px;font-size:var(--t-rotulo)}
@@ -2029,7 +2032,7 @@ function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.ba
     const W=Math.max(240,Math.min(innerWidth,560)-46),D=Math.round(Math.min(W*.72,W-96)),SW=Math.max(24,Math.min(36,Math.floor(D/2-72))),R=(D-SW)/2,H=D+64,cx=W/2,cy=H/2;
     const C=2*Math.PI*R,GAP=2,fr=parts.map(x=>Math.max(x.v/total,.015)),fs=fr.reduce((a,x)=>a+x,0);let acc=0,labs='';const T=1000,W0=150,tm=p=>Math.round(T*(1-Math.pow(1-Math.min(1,p),1/3))); /* v7.53 · barrido que frena al final: cada pedazo empieza donde terminó el anterior */
     const segs=parts.map((x,k)=>{const f=fr[k]/fs,len=Math.max(1,f*C-GAP),off=-acc*C;const mid=(acc+f/2)*2*Math.PI;const t0=tm(acc),t1=tm(acc+f);acc+=f;
-      const sn=Math.sin(mid),cs=Math.cos(mid),anc=sn>.35?'start':sn<-.35?'end':'middle',lr=D/2+(anc==='middle'?14:9),px=cx+lr*sn,py=cy-lr*cs+5,tx=x.i>=0?pctTxt(x.i):othTxt,tw=tx.length*8.6,dx=anc==='start'?0:anc==='end'?-(tw+14):-(tw+14)/2;
+      const sn=Math.sin(mid),cs=Math.cos(mid),anc=sn>.35?'start':sn<-.35?'end':'middle',lr=D/2+(anc==='middle'?22:17) /* v7.66.6 · spec 6r.12 a · el % 8 px más lejos del aro */,px=cx+lr*sn,py=cy-lr*cs+5,tx=x.i>=0?pctTxt(x.i):othTxt,tw=tx.length*8.6,dx=anc==='start'?0:anc==='end'?-(tw+14):-(tw+14)/2;
       if(x.v/total>=.08)labs+=`<g class="ring-lab" data-k="${k}" style="--w:${W0+t1}ms"><circle cx="${(px+dx+5).toFixed(1)}" cy="${(py-5).toFixed(1)}" r="5" fill="${x.c}"/><text x="${(px+dx+14).toFixed(1)}" y="${py.toFixed(1)}" class="ring-pct">${tx}</text></g>`;
       const da=`stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"`;
       return {seg:`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${x.c}" class="ring-seg" data-k="${k}" style="--w:${W0+t0}ms;--d:${Math.max(1,t1-t0)}ms" stroke-width="${SW}" ${da}/>`,

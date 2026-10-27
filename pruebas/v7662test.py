@@ -21,6 +21,7 @@ Las escribió quien construye (regla 12, se dice en _v7662.py); cada una se vio 
   k15-repisa-y-carreta  6r.9  (v7.66.3) en la bienvenida (pasos 0–6), las 4 pestañas, las hojas de botonestest y las de Tu plata, Armá tu plan (0–5), el álbum y un sticker,
                          día y noche: la repisa solo dentro de #moneyCard y la carreta en ningún lado (md5 de cada imagen visible: img, fondo y <image>)   falla con 298cb8a y b6c6342
   k16-franja-igual  6r.11 (v7.66.5) el texto de la tarjeta grande empieza a la misma altura en Hoy, Deudas y Tu plata (±1 px) a 440/390/360/320, día y noche   falla con d176837
+  k17-lista-27oct   6r.12 (v7.66.6) el % a 14 px o más del aro, raya bajo «Pagos anotados», los números de los títulos con «HC cifras» (solo 0–9)   falla con 02cf5d9
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7662test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -33,7 +34,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
 from _v7662 import correr_casos  # noqa: E402
 
-NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte', 'k14-arte-chico', 'k15-repisa-y-carreta', 'k16-franja-igual']
+NOMBRES = ['k1-colchon', 'k2-sin-masabajo', 'k3-dona', 'k4-sigpaso', 'k5-extra', 'k6-deuda', 'k7-pago', 'k8-cuotas', 'k9-anual', 'k10-anuales', 'k11-paso3', 'k12-paso5', 'k13-arte', 'k14-arte-chico', 'k15-repisa-y-carreta', 'k16-franja-igual', 'k17-lista-27oct']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7662', n + '.py'))]
 
 if __name__ == '__main__':

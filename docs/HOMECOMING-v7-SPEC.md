@@ -3119,6 +3119,15 @@ Quitar el reloj de arena y la billetera que se corta (pedido del 21 oct, 20:18:1
 - **Fotos:** `/mnt/project-files/app/franjas-tamano/`.
 - **No comprobado en iPhone.**
 
+### 6r.12 · Tres arreglos de la lista del 27 oct (v7.66.6) — PEDIDO DIRECTO (Wilmer, 27 oct 06:30:39Z, audio transcrito con 15 capturas de la compu; 06:33:09Z: «en el iphone pasa igual»)
+
+Lo que Wilmer pidió con sus palabras y no cambia nada aprobado:
+- **a · El % más lejos de la dona.** «el 40% creo que hay que alejarlo unos cuantos píxeles de la dona. Está muy pegado». En «Lo que debés, deuda por deuda», el número de cada pedazo pasa de 9 px a 17 px del borde de afuera del aro (los de arriba y abajo, de 14 a 22). El aro y su grosor no cambian.
+- **b · La raya bajo «Pagos anotados».** «no hay una línea debajo de pagos anotados» y, en la hoja de Carro, «no pusiste las líneas en la parte de abajo». En la hoja de una deuda, «Pagos anotados · N» es la fila de arriba de la lista de pagos: lleva su raya, como dice 6p.9 («entre las filas de una lista va una raya»). Las rayas entre pagos ya estaban (comprobado en su captura de Carro).
+- **c · El número de los títulos en la línea.** «el número 4 de deuda 4. Mira que está muy abajo. Me gustaría que esté en líneas directo». La letra de los títulos (Georgia) dibuja los números «a la antigua»: el 3, 4, 5, 7 y 9 bajan de la línea. Los números de los títulos (`--serif`) toman la letra Palatino, que los dibuja a la altura de las mayúsculas; las letras siguen en Georgia. Se hace con una letra de solo números (`@font-face` «HC cifras» con `unicode-range` de 0 a 9, `local()` a Palatino del teléfono), así que el archivo no pesa más. Si el teléfono no tiene Palatino, queda como antes. **No comprobado en iPhone ni en la Mac:** el contenedor no tiene Georgia ni Palatino; la prueba comprueba la regla, no el dibujo.
+
+Caché `homecoming-v7.66.6`. Prueba: `pruebas/v7662/k17-lista-27oct.py` (falla con 02cf5d9).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
