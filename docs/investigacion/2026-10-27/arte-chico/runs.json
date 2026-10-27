@@ -20,5 +20,24 @@
   "cards-G_elastico": "d1a86b79-6642-4f93-a798-be106a69ec89",
   "cards-H_encima": "cb833bbe-29c7-45e4-ac5b-eda4737433c3",
   "cards-I_columna": "75bbd708-ea9c-44ba-b06b-ec88f069dc05",
-  "cards-J_ganchos": "a4c3580c-1894-4241-a055-396bd65570f6"
+  "cards-J_ganchos": "a4c3580c-1894-4241-a055-396bd65570f6",
+  "quitafondo": {
+    "nota": "27 oct 16:43:46Z Aprobar (~10 créditos): las seis elegidas por dos quitafondos de Weave. Se usa el segundo (pixelcut); el primero (bria) cortó un pedazo del sobre.",
+    "bria": {
+      "mug": "6878994c-2930-4449-b61c-e76c7aec4b11",
+      "tendedero": "1986afba-4aa8-41ea-b8da-d5f440a61b10",
+      "envelope": "0186d202-1403-4c81-9569-b85524950434",
+      "receipt": "378ec6e2-7399-409a-8f13-7bbdde9de836",
+      "cards": "f46e2d8d-9eb3-4ded-b277-7ae861c55357",
+      "lamp": "84dc38d5-f76d-468a-9f26-be33da693e4d"
+    },
+    "pixelcut": {
+      "mug": "a3db6dbd-60e1-404c-975d-d421baf5c986",
+      "tendedero": "43536244-77a8-408c-93f5-00d41c8b76c0",
+      "envelope": "a3f03390-9c25-4820-8c83-cdf7280d6b26",
+      "receipt": "59bfd79f-88e8-4568-b26a-e40bac21c5f8",
+      "cards": "d318e710-ef5f-4ec2-9e6e-f9cc71069268",
+      "lamp": "f6611e28-d53b-4390-b5cb-80b51cae0eb9"
+    }
+  }
 }
