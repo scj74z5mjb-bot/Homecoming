@@ -123,5 +123,15 @@
   "B": "líneas de postigos en azul suave (#55658F)",
   "C": "postigos lisos, sin paneles",
   "arreglos": "A: canto crema del postigo derecho → franja_clara.py 2122 2160; B: jamba durazno → franja_clara.py 1832 1868; C: nada"
+ },
+ "deudas_vuelta_27oct": {
+  "hora": "2026-10-27T00:40Z",
+  "pedido": "Wil 00:38:58Z: «No me gusta ninguna, otras opciones, puede ser un paisaje, matas de interior que estan de moda ahora, algo así»",
+  "referencia": "paisajes: T7 flores; matas: T6 matas (estilo y paleta)",
+  "N1": "volcán con nubes, cerros y río; lo mejor en la mitad de arriba (franja 10–45 %)",
+  "N2": "cerros en capas al amanecer con neblina y sol albaricoque",
+  "N3": "rincón de matas de interior: monstera, higuera de hoja de violín, ave del paraíso, lengua de suegra, hule",
+  "N4": "matas colgantes en macramé: pothos, collar de perlas, filodendro, helechos",
+  "plantilla": "mismo bloque de estilo y paleta que T5–T8 (sin verde, sin texto, a sangre)"
  }
 }
