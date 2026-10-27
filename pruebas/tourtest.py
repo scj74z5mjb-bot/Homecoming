@@ -33,7 +33,8 @@ CHROME=_os.environ.get('CHROME') or None
 #           Si un tamaño nuevo nunca trae el aviso, falla (sin_aviso)
 #   final (Hoy): v7.70: el salto por cuadro se mide por tiempo. Si entre dos cuadros pasó más de 1,5 veces el intervalo normal (la mediana de esa
 #           misma grabación), el navegador se saltó cuadros: el salto de ese par se compara con el límite (1/3 del camino) por intervalo / normal.
-#           En un cuadro normal el límite sigue igual. El JSON trae intervalo normal, peor intervalo, salto crudo y salto normalizado
+#           En un cuadro normal el límite sigue igual. Los 8 cuadros con movimiento como mínimo también se cuentan por tiempo (cuánto duró, en
+#           cuadros normales). El JSON trae intervalo normal, peor intervalo, salto crudo, salto normalizado y cuadros por tiempo
 #   baja: pantalla muy baja (acostado ~300 px): al menos 120 px de marco o ninguno, y la tarjeta entera en la pantalla sin tapar el marco (ronda 3)
 #   carretes: el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario); desde la v7.61 con D y con una E guardada (que ya no rueda: W23)
 # SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece|girar|baja corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
@@ -115,22 +116,46 @@ QUIETO="""(()=>{const c=document.getElementById('tour');if(tourI<0||!c||c.hidden
   if(corre||tourScB||tourVjOn||cs.transform!=='none'||cs.opacity!=='1'){window.__quieto=null;return false;}
   if(!window.__quieto||window.__quieto.key!==key){window.__quieto={key,n:1};return false;}
   return ++window.__quieto.n>=3;})()"""
-# v7.70 · «final» de Hoy: cada cuadro con su hora [hora del cuadro, dónde está la página]. El primero se toma al llamar (antes de tocar «Listo»);
-# los demás en requestAnimationFrame, con la hora que recibe el cuadro
-CUADROS_HOY="window.__s=[];(function l(ts){__s.push([ts===undefined?performance.now():ts,(typeof pgY==='function'?pgY():scrollY)]);if(__s.length<70)requestAnimationFrame(l)})()"
+# v7.70 · «final» de Hoy: cada cuadro con su hora [hora del cuadro, dónde está la página, reloj al anotar]. El primero se toma al llamar (antes de tocar
+# «Listo»); los demás, lo que queda en la página DESPUÉS de todos los requestAnimationFrame de ese cuadro (lo que se pinta), con la hora que recibe el cuadro
+# (la misma con que la app calcula dónde va). Para eso la prueba envuelve requestAnimationFrame mientras graba: cada llamado (de la app o de la prueba)
+# anota al terminar, y de cada cuadro queda la última anotación (como «el último del cuadro» de «girar»). Medido con huecos inyectados: leyendo solo en el
+# requestAnimationFrame de la prueba, unas veces la app corría antes y otras después y el salto caía en el par equivocado (el cuadro que llegaba tarde,
+# 42 ms después, leía 600 y el siguiente, 6 ms después, 350). Leer al final del cuadro con un ResizeObserver tampoco sirvió: forzarlo en cada cuadro hacía
+# que el navegador perdiera 3 cuadros cada 400 ms (20 de 20 repeticiones con huecos de 48 ms; leyendo en requestAnimationFrame, 1 de 20)
+CUADROS_HOY="""(()=>{const Y=()=>(typeof pgY==='function'?pgY():scrollY),R=window.__rafR||(window.__rafR=window.requestAnimationFrame.bind(window));
+  window.__s=[];window.__sOn=true;{const t0=performance.now();__s.push([t0,Y(),t0]);}
+  const anota=ts=>{if(!window.__sOn)return;const u=__s[__s.length-1];if(__s.length>1&&u[0]===ts){u[1]=Y();u[2]=performance.now();}else __s.push([ts,Y(),performance.now()]);};
+  window.requestAnimationFrame=cb=>R(ts=>{try{cb(ts);}finally{anota(ts);}});
+  (function l(ts){if(ts!==undefined)anota(ts);if(__s.length<70)R(l);else{window.__sOn=false;window.requestAnimationFrame=R;}})();})()"""
+# solo para leer (no decide): cuánto tarda el toque de «Listo» en la página (del inicio del clic hasta la tarea siguiente) y las tareas largas (> 50 ms)
+# después del toque. Si el hueco lo pusiera el código del toque, se vería aquí
+MANEJADOR="""(()=>{window.__mj=null;window.__lt=[];try{new PerformanceObserver(l=>l.getEntries().forEach(e=>__lt.push(Math.round(e.duration)))).observe({type:'longtask'});}catch(e){}
+  addEventListener('click',()=>{const a=performance.now(),m=new MessageChannel();m.port1.onmessage=()=>{window.__mj=Math.round(performance.now()-a);};m.port2.postMessage(0);},{capture:true,once:true});})()"""
 def salto_hoy(s,antes):
   # el salto por cuadro medido por tiempo (decisión de la directora del hilo, 26 oct). Intervalo normal: la mediana de los intervalos entre cuadros de
   # esta misma grabación (sin el primero, que no es de un cuadro). Si un par de cuadros está separado por más de 1,5 × el normal, el navegador se saltó
   # cuadros (con la máquina cargada pasa 1 de cada 40 veces, sin tareas largas de la página): el salto de ese par se divide por intervalo / normal antes
   # de compararlo con el límite. En un par normal se compara tal cual: un salto de la app en un cuadro normal falla igual que antes
-  t=[x[0] for x in s]; y=[x[1] for x in s]
+  # «Cuadros con movimiento» también por tiempo: cuánto duró el movimiento, en cuadros normales (antes se contaban los cuadros: un hueco de 196 ms
+  # con la máquina muy cargada dejaba 7 en vez de 18 y el deslizado de 300 ms parecía de golpe)
+  # Dos cuadros a menos de medio intervalo normal (Chromium a veces corre dos seguidos, a 1 ms, y la app mueve la página en el segundo) se pintan como
+  # uno: se juntan en el último (medido: tras un hueco de 120 ms el cuadro de las 82,680 leía 600 y el de las 82,681 ya 98; sin juntarlos, 502 px «en 1 ms»).
+  # Cada lectura lleva dos horas, la del cuadro y la del reloj al anotar: el intervalo de un par es el mayor de los dos (un cuadro que empieza tarde trae
+  # la hora de cuando debía empezar)
+  t=[x[0] for x in s]
   iv=sorted(b-a for a,b in zip(t[1:],t[2:]))
   normal=iv[len(iv)//2] if iv else 1000/60
-  pares=[(y[i+1]-y[i],t[i+1]-t[i]) for i in range(len(s)-1) if abs(y[i+1]-y[i])>=0.5]
+  j=[list(s[0])]
+  for x in s[1:]:
+    if len(j)>1 and x[0]-j[-1][0]<normal/2: j[-1]=list(x)
+    else: j.append(list(x))
+  t=[x[0] for x in j]; y=[x[1] for x in j]; r=[x[2] if len(x)>2 else x[0] for x in j]; s=j
+  pares=[(y[i+1]-y[i],max(t[i+1]-t[i],r[i+1]-r[i])) for i in range(len(s)-1) if abs(y[i+1]-y[i])>=0.5]
   norm=[abs(dy)*normal/dt if dt>1.5*normal else abs(dy) for dy,dt in pares]
   return {'mv':[dy for dy,_ in pares],'intervalo_normal_ms':round(normal,1),'peor_intervalo_ms':round(max([dt for _,dt in pares] or [0]),1),
           'salto_crudo_px':round(max([abs(dy) for dy,_ in pares] or [0]),1),'salto_normalizado_px':round(max(norm or [0]),1),
-          'cuadros_alargados':sum(1 for _,dt in pares if dt>1.5*normal)}
+          'cuadros_alargados':sum(1 for _,dt in pares if dt>1.5*normal),'cuadros_por_tiempo':round(sum(max(dt,normal) for _,dt in pares)/normal,1)}
 
 async def quieto(pg):
   try: await pg.wait_for_function(QUIETO,polling='raf',timeout=3000); fin=True
@@ -598,13 +623,14 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg))
           await pg.evaluate("(typeof pgTo==='function'?pgTo:(y=>scrollTo(0,y)))(Math.min(600,(typeof pgH==='function'?pgH():document.documentElement.scrollHeight)-innerHeight))"); await pg.wait_for_timeout(150)
           await pg.evaluate(CUADROS_HOY); await pg.wait_for_function("__s.length>=3",polling='raf'); antes=await pg.evaluate(PY)
+          await pg.evaluate(MANEJADOR)
           await pg.click('#tourNext'); await pg.wait_for_timeout(1300)
-          s_=await pg.evaluate("__s"); sh=salto_hoy(s_,antes); mv=sh['mv']
+          s_=await pg.evaluate("__s"); sh=salto_hoy(s_,antes); mv=sh['mv']; mj=await pg.evaluate("[window.__mj,window.__lt]")
           if mov=='reduce': ok=s_[-1][1]==0 and len(mv)<=1
-          else: ok=s_[-1][1]==0 and len(mv)>=8 and all(x<0 for x in mv) and sh['salto_normalizado_px']<=antes/3
+          else: ok=s_[-1][1]==0 and sh['cuadros_por_tiempo']>=8 and all(x<0 for x in mv) and sh['salto_normalizado_px']<=antes/3
           res[f'{W}_{tema}_{mov}_today']={'antes':antes,'cuadros_con_movimiento':len(mv),'max_por_cuadro':sh['salto_crudo_px'],'final':s_[-1][1],'termina':termina,
             'intervalo_normal_ms':sh['intervalo_normal_ms'],'peor_intervalo_ms':sh['peor_intervalo_ms'],'salto_crudo_px':sh['salto_crudo_px'],'salto_normalizado_px':sh['salto_normalizado_px'],
-            'cuadros_alargados':sh['cuadros_alargados'],'limite_px':round(antes/3,1)}
+            'cuadros_alargados':sh['cuadros_alargados'],'cuadros_por_tiempo':sh['cuadros_por_tiempo'],'limite_px':round(antes/3,1),'manejador_ms':mj[0],'tareas_largas_ms':mj[1]}
           if not (antes>100 and ok and all(termina)): malos.append(('final_hoy',W,tema,mov,res[f'{W}_{tema}_{mov}_today']))
           res[f'{W}_{tema}_{mov}_errores']=errs
           if errs: malos.append(('final_errores',W,tema,mov,errs))
