@@ -1,7 +1,7 @@
 # La ventana de «Pagos de este mes», de noche (spec 6r.18, v7.66.8): integra en el mapa WEBP de la app la imagen de noche que Wilmer eligió el
 # 27 oct (hilo de Diseño, tarjeta 21:24:55Z, «Sí, la nueva»; docs/DECISIONES.md de la rama de Diseño, fila CALENDAR-NOCHE).
-# Solo cambia WEBP.calendar.night. No convierte a noche: el PNG ya es la de noche. WEBP calidad 80, method 6, exact (los píxeles transparentes
-# guardan su color, para que no salga halo). Comprueba el md5 del PNG y que nada más del mapa cambie.
+# Solo cambia WEBP.calendar.night. No convierte a noche: el PNG ya es la de noche. WEBP calidad 80, method 6, exact (guarda el color bajo lo
+# transparente; según la revisión no cambia nada visible: el PNG ya viene sin halo). Comprueba el md5 del PNG y que nada más del mapa cambie.
 # Uso (desde la raíz del repo): python herramientas/calendar_noche_v7668.py. Se puede correr otra vez. No imprime el mapa.
 import base64, hashlib, io, json, os
 from PIL import Image
