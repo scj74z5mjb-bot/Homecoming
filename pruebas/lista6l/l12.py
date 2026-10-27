@@ -8,9 +8,9 @@ from _comun import *
 
 PALABRA = {'es': re.compile(r'\b(cuota|cuotas|mínimo|mínimos)\b', re.I), 'en': re.compile(r'\b(installment|installments|minimum|minimums)\b', re.I)}
 TXT = {'es': dict(nombre='Todas mis deudas', fila='₡150,000 al mes · 20% · toca pagar el 15', pagos='Tus pagos',
-                  sub='Tus pagos suman ₡150,000 al mes.', mas='₡20,000 más que tus pagos', dia='toca pagar el 15'),
+                  sub='Tus pagos ₡150,000 al mes', mas='₡20,000 más que tus pagos', dia='toca pagar el 15'),
        'en': dict(nombre='All my debts', fila='₡150,000 a month · 20% · due on the 15th', pagos='Your payments',
-                  sub='Your payments add up to ₡150,000 a month.', mas='₡20,000 more than your payments', dia='due on the 15th')}
+                  sub='Your payments ₡150,000 a month', mas='₡20,000 more than your payments', dia='due on the 15th')}
 
 
 async def cambiar_mi_pago(pg, mas=None):
@@ -37,6 +37,8 @@ async def revisar(pg, R, lang):
     R[f'ok_{lang}_tu_plan_tus_pagos'] = bool(des) and des[0][0] == T['pagos'] and not any(P.search(x[0]) for x in des)
     h = await cambiar_mi_pago(pg, 20000)
     R[f'{lang}_cambiar_mi_pago'] = h[:160]
+    # v7.66.2 · spec 6r.4 d: la frase «Tus pagos suman … al mes.» pasó a una cajita «Tus pagos» · el monto · «al mes» (esta prueba quedó leyendo la
+    # frase de antes hasta el 27 oct: fallaba desde la v7.66.2 y no estaba en las corridas; ver ESTADO, registro de errores)
     R[f'ok_{lang}_cambiar_mi_pago_plural'] = T['sub'] in h and not P.search(h)
     pc = await plan_card(pg) or {'todo': '', 'parrafos': []}
     R[f'{lang}_tu_plan_con_mas'] = pc['parrafos'][:2]
