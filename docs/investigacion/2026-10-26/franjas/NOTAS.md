@@ -41,3 +41,6 @@ Wil 16:35Z: «no tiene sentido tener monedas en una repisa… son detalles que h
 - Repisa día y noche: listas (sin monedas a 1:1; día y noche calzan; 0 verde; sin letras). Los discos morados del 4.º estante leen como lentejas.
 - Ventana A: lista. `restos_ventana_a.py` quitó tres restos fuera de la franja (dos tapas crema del canto del postigo y una cuña de fondo blanco; 565 px). Cadena: ventana-A.png → franja_clara.py 2122 2160 → fondo_transparente.py → restos_ventana_a.py.
 - Queda para Wil: la cresta del cerro a la derecha del sol es tinta oscura (en la aprobada vieja era blanca). Viene de la A tal como la eligió.
+
+## Corrección (27 oct, 00:35Z)
+Wil: «Esa carreta nunca la aprobé». La carreta salió de leer «sigamos con tus recomendaciones» (escrito en otro hilo) como aprobación. Deudas vuelve a estar abierta: 4 opciones en `/mnt/project-files/diseno/franjas-26oct/deudas-elegir-de-nuevo.jpg`. App avisada de no integrarla.
