@@ -35,6 +35,10 @@ CHROME=_os.environ.get('CHROME') or None
 #           misma grabación), el navegador se saltó cuadros: el salto de ese par se compara con el límite (1/3 del camino) por intervalo / normal.
 #           En un cuadro normal el límite sigue igual. Los 8 cuadros con movimiento como mínimo también se cuentan por tiempo (cuánto duró, en
 #           cuadros normales). El JSON trae intervalo normal, peor intervalo, salto crudo, salto normalizado y cuadros por tiempo
+#           Verificado el 27 oct: 12 de 12 corridas completas; la sonda de huecos (320 claro, 40 repeticiones) 40/40 sin huecos, con 3 navegadores a la vez,
+#           con carga y con huecos inyectados de 35–100 ms (desde la página y desde DevTools); con el criterio de antes pasaban 6–17 de 40 con huecos.
+#           Fallan como deben: «Listo» que salta 400 px en un cuadro, el deslizado en 120 ms, el marco 2 px corrido, la tarjeta de 20 s y el marco
+#           colocado 150 ms después del aviso del giro
 #   baja: pantalla muy baja (acostado ~300 px): al menos 120 px de marco o ninguno, y la tarjeta entera en la pantalla sin tapar el marco (ronda 3)
 #   carretes: el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario); desde la v7.61 con D y con una E guardada (que ya no rueda: W23)
 # SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece|girar|baja corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
