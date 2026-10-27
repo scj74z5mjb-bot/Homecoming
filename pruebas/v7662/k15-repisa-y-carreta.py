@@ -1,0 +1,133 @@
+"""k15-repisa-y-carreta · spec 6r.9 (v7.66.3; Wilmer, 27 oct, 00:34:54Z: «Esa carreta nunca la aprobé por aquello»; 00:35:59Z: «El horrible es por la
+carreta y por intentar poner la foto de repisas en otro lugar mas allá de la tarjeta»).
+
+Qué mide. Recorre todas las pantallas que puede abrir, de día y de noche, a 390 × 844:
+  - la bienvenida, pasos 0 a 6 (onbStep; el paso 4 de 4, «¿Cómo es tu semana de trabajo?», es onbStep 5);
+  - las 4 pestañas (Hoy, Deudas, Tu plata, Progreso);
+  - las hojas de botonestest.py (la lista SHEETS se lee de ese archivo, sin correrlo) y las que no están ahí: «Por día», «Qué podés mover»,
+    «Siguiente paso», «Tus cuotas», «¿Por qué esta?», «¿Y si…?», las entradas del ahorro, la moneda, instalar y la hoja de un sticker;
+  - Armá tu plan, pasos 0 a 5 (como botonestest), y el álbum (shAlbum, en la lista).
+En cada pantalla junta cada imagen visible: el src de <img>, el background-image calculado de cada elemento (también ::before y ::after) y el
+href de <image> de SVG; saca el md5 del texto (data:… entero) y lo compara con el de la repisa (wallet de la v7.66.2, 298cb8a, día y noche) y
+con el de la carreta (hourglass de la v7.66.2, 298cb8a, día y noche), escritos aquí a mano (sacados con `git show 298cb8a:app/index.html`).
+Falla si la repisa sale fuera de #moneyCard o si la carreta sale en cualquier lado, o si una pantalla no se pudo abrir.
+Controles (que no pase vacía): cuántas pantallas e imágenes revisó (50 pantallas o más y 120 imágenes o más por tema; con b6c6342 fueron 59 y 170); la
+bienvenida paso 4 tiene imagen; la repisa sí se ve dentro de
+#moneyCard (así la medida reconoce la repisa); las hojas se abrieron (#sheet abierto) y Armá tu plan llegó a cada paso.
+Con la v7.66.2 (298cb8a) falla: la repisa en «Por día», «Qué podés mover» y lo básico, la carreta en Deudas y en la bienvenida. Con b6c6342
+(6r.8) falla: la carreta en Deudas. Con un mutante (la repisa puesta a mano en «Por día») falla.
+Escrita por quien construye (regla 12): lo esperado sale del spec 6r.9, no del código de la app.
+"""
+import ast, hashlib, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _v7662 import esperar, solo_este, EST  # noqa: E402
+
+REPISA = {'01d82490802126445d6416ebc772abd7': 'repisa_dia', '1ffef6f6f35084c975f330f868ea3a11': 'repisa_noche'}     # wallet, 298cb8a
+CARRETA = {'48c376aa96c0cfdd9b41ddcd28339b4e': 'carreta_dia', 'fac779d55ef2f224561e92121b4455f5': 'carreta_noche'}   # hourglass, 298cb8a
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+
+
+def hojas_de_botonestest():
+    src = open(os.path.join(AQUI, '..', 'botonestest.py'), encoding='utf-8').read()
+    linea = re.search(r'^SHEETS=(\[.*)$', src, re.M).group(1)
+    for i in [i for i, c in enumerate(linea) if c == ']']:   # la lista termina en el primer «]» que deja un literal válido
+        try:
+            return ast.literal_eval(linea[:i + 1])
+        except (SyntaxError, ValueError):
+            continue
+    raise ValueError('no encontré SHEETS en botonestest.py')
+
+
+EXTRA = ["shPerDay()", "shMove()", "shSavNext()", "shCuotas()", "shWhy()", "shWhatIf()", "shWhatIf('raise')", "shFundLog()", "shCurrency()", "shInst()",
+         "shStk(achievements()[0].id)", "shStk(achievements()[achievements().length-1].id)"]
+
+# Las imágenes visibles: [md5, dónde (etiqueta e id o clase), si está dentro de #moneyCard]. El md5 se saca en Python (aquí solo el texto).
+IMGS_JS = r"""()=>{const vis=e=>{const r=e.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;let x=e;while(x&&x.nodeType===1){const q=getComputedStyle(x);if(q.display==='none'||q.visibility==='hidden'||parseFloat(q.opacity)===0)return false;x=x.parentElement}return true};
+ const out=[],donde=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):''),
+   ruta=e=>{const p=[];let x=e;for(let i=0;i<4&&x&&x.nodeType===1;i++){p.unshift(donde(x));x=x.parentElement}return p.join('>')},
+   pon=(e,u,como)=>{if(u)out.push({u,como,donde:ruta(e),money:!!e.closest('#moneyCard')})};
+ for(const e of document.querySelectorAll('img'))if(vis(e))pon(e,e.currentSrc||e.getAttribute('src')||'','img');
+ for(const e of document.querySelectorAll('image'))if(vis(e))pon(e,e.getAttribute('href')||e.getAttribute('xlink:href')||'','svg-image');
+ for(const e of document.querySelectorAll('*')){if(!vis(e))continue;for(const ps of [null,'::before','::after']){const b=getComputedStyle(e,ps).backgroundImage;if(!b||b==='none')continue;
+   const re=/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/g;let m;while((m=re.exec(b)))pon(e,(m[1]||m[2]||m[3]||'').trim(),'fondo'+(ps||''))}}
+ return out}"""
+
+PREP = ("()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);"
+        "if(typeof applyTheme==='function')applyTheme();tab='today';render();window.scrollTo(0,0)}")
+
+
+def vistas():
+    v = []
+    for st in range(7):
+        v.append((f'bienvenida:{st}', "()=>{closeSheet(true);wiz=null;S.onboarded=false;onbStep=%d;onbData.debt=1500000;onbData.pay=100000;onbData.sal=600000;"
+                  "render();window.scrollTo(0,0)}" % st))
+    v.append(('fin_bienvenida', "()=>{S.onboarded=true;save(true);render()}"))
+    for tb in ('today', 'debts', 'savings', 'progress'):
+        v.append((f'pestana:{tb}', "()=>{closeSheet(true);wiz=null;tab='%s';render();window.scrollTo(0,0)}" % tb))
+        v.append((f'pestana:{tb}:abajo', "()=>{window.scrollTo(0,document.documentElement.scrollHeight)}"))
+    for sh in hojas_de_botonestest() + EXTRA:
+        v.append((f'hoja:{sh}', "()=>{closeSheet(true);wiz=null;tab='savings';render();%s}" % sh))
+    for st in range(6):
+        v.append((f'arma:{st}', "()=>{closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}}" % st))
+    return v
+
+
+async def caso(nueva):
+    R = {}
+    for tema in ('light', 'dark'):
+        hora = 'noche' if tema == 'dark' else 'dia'
+        ctx, pg, errs = await nueva(W=390, H=844, est=EST(theme=tema), init=["window.HC_RESPALDO=true"])
+        await pg.evaluate(PREP); await esperar(pg, 600)
+        pantallas, imagenes, distintas, repisa_fuera, carreta, repisa_en_tarjeta, no_abrio, sin_hoja, paso4 = 0, 0, set(), [], [], 0, [], [], 0
+        for nm, js in vistas():
+            try:
+                await pg.evaluate(js)
+            except Exception as ex:
+                no_abrio.append(f'{nm}: {str(ex).splitlines()[0][:120]}')
+                continue
+            await esperar(pg, 500)
+            if nm.startswith('hoja:') and not await pg.evaluate("()=>sheetOpen()"):
+                sin_hoja.append(nm)
+            if nm.startswith('arma:'):
+                st = await pg.evaluate("()=>wiz?wiz.step:null")
+                if st != int(nm[5:]):
+                    no_abrio.append(f'{nm}: llegó al paso {st}')
+            L = await pg.evaluate(IMGS_JS)
+            pantallas += 1
+            if nm == 'bienvenida:5':
+                paso4 = len(L)
+            for x in L:
+                h = hashlib.md5(x['u'].encode()).hexdigest()
+                imagenes += 1
+                distintas.add(h)
+                if h in REPISA:
+                    if x['money']:
+                        repisa_en_tarjeta += 1
+                    else:
+                        repisa_fuera.append([nm, x['como'], x['donde'], REPISA[h]])
+                if h in CARRETA:
+                    carreta.append([nm, x['como'], x['donde'], CARRETA[h]])
+        await pg.evaluate("()=>{wiz=null;closeSheet(true);render()}")
+        R[f'info_{hora}'] = {'pantallas': pantallas, 'imagenes': imagenes, 'imagenes_distintas': len(distintas), 'repisa_en_moneyCard': repisa_en_tarjeta,
+                             'hojas_que_no_abrieron': sin_hoja}
+        R[f'ok_control_{hora}_50_pantallas_o_mas'] = pantallas >= 50
+        R[f'ok_control_{hora}_120_imagenes_o_mas'] = imagenes >= 120
+        R[f'ok_control_{hora}_bienvenida_paso4_con_imagen'] = paso4 > 0
+        R[f'ok_control_{hora}_la_repisa_se_ve_en_tu_plata'] = repisa_en_tarjeta > 0
+        R[f'ok_{hora}_todas_las_pantallas_se_abrieron'] = not no_abrio
+        if no_abrio:
+            R[f'info_{hora}_no_se_abrieron'] = no_abrio
+        R[f'ok_{hora}_la_repisa_solo_en_moneyCard'] = not repisa_fuera
+        if repisa_fuera:
+            R[f'info_{hora}_repisa_fuera'] = repisa_fuera[:20]
+        R[f'ok_{hora}_la_carreta_en_ningun_lado'] = not carreta
+        if carreta:
+            R[f'info_{hora}_carreta'] = carreta[:20]
+        R[f'errores_{hora}'] = errs
+        await ctx.close()
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('k15-repisa-y-carreta', caso)
