@@ -54,10 +54,11 @@ SUNRISE_DIA_MD5 = 'a5ecbb8a53d8be410b37f3e3f077afbb'   # md5 del data:… de sun
 # 6r.9 · el reloj de arena de la v7.66.1 (6156226) y la carreta (298cb8a, 6r.7, no aprobada): md5 del texto data:… entero
 RELOJ_MD5 = {'day': 'daaaa8166f026a0e205c73c21c053c0e', 'night': '3cf5a8b9cb556a733cc7435f13990bf0'}
 CARRETA_MD5 = {'day': '48c376aa96c0cfdd9b41ddcd28339b4e', 'night': 'fac779d55ef2f224561e92121b4455f5'}
-# 6r.9 · el CSS de .fr-reloj en la v7.66.1 (6156226), copiado de `git show 6156226:app/index.html`
-RELOJ_CSS = ['.franja.fr-reloj>.fr-art{left:0;width:100%;margin-top:-10%}',
+# 6r.9 · el CSS de .fr-reloj era el de la v7.66.1 (6156226). 6r.11 (v7.66.5, la franja igual a la de Hoy) cambia margin-top y padding-top; el velo sigue igual.
+# Copiado del spec 6r.11, no del código.
+RELOJ_CSS = ['.franja.fr-reloj>.fr-art{left:0;width:100%;margin-top:-13%} /* v7.66.5 · spec 6r.11 · la franja igual a la de Hoy */',
              '.franja.fr-reloj>.fr-art:after{background:linear-gradient(to bottom,transparent 42%,var(--fr-bg) 52%)}',
-             '.franja.fr-reloj>.fr-body{padding-top:34%}']
+             '.franja.fr-reloj>.fr-body{padding-top:26%}body.compacta #view .franja.fr-reloj>.fr-art{margin-top:-23%}body.compacta #view .franja.fr-reloj>.fr-body{padding-top:16%}']
 TOPE, CONTROL = 3.0, 6.0
 
 
@@ -106,7 +107,7 @@ def sin_pantalla(R):
     R['ok_control_reloj_y_carreta_distintos'] = not set(RELOJ_MD5.values()) & set(CARRETA_MD5.values())
     css = [l.strip() for l in open(os.path.join(carpeta_app(), 'index.html'), encoding='utf-8') if not l.startswith('const WEBP=') and 'fr-reloj' in l and '<section' not in l]
     R['info_css_fr_reloj'] = css
-    R['ok_css_fr_reloj_es_el_de_la_v7661'] = css == RELOJ_CSS
+    R['ok_css_fr_reloj_es_el_de_6r11'] = css == RELOJ_CSS
     sd = (mapa.get('sunrise') or {}).get('day', '')
     R['info_sunrise_day_md5'] = hashlib.md5(sd.encode()).hexdigest()
     R['ok_sunrise_day_no_cambia'] = R['info_sunrise_day_md5'] == SUNRISE_DIA_MD5

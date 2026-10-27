@@ -3109,6 +3109,16 @@ Quitar el reloj de arena y la billetera que se corta (pedido del 21 oct, 20:18:1
 - **Pruebas:** `k13-arte` y `k14-arte-chico` piden en `#totalCard` las matas (md5 del `data:…` escrito a mano) y `hourglass` igual al de la v7.66.1; `k15` falla si las matas salen fuera de `#totalCard`, si no se ven en `#totalCard`, si la repisa sale fuera de `#moneyCard` o si vuelve la carreta.
 - **No comprobado en iPhone.**
 
+### 6r.11 · La franja de dibujo igual a la de Hoy (v7.66.5) — PROPUESTA, espera el sí de Wilmer (tarjeta en el hilo de App, 27 oct ~03:43Z)
+
+- **Por qué.** Wilmer, 27 oct 03:38:53Z: «por qué cada tarjeta tiene tamaño diferente a hoy?». Medido en la v7.66.4 (Chromium, letra del contenedor): el texto de la tarjeta grande empieza a 103 px en Hoy, 135 px en Deudas y 96 px en Tu plata (440 × 956); a 320 × 568, 44, 95 y 56 px. Ninguna diferencia está aprobada: Deudas heredó la medida del reloj de arena (6m.4 b) y Tu plata la de la repisa (6r.7).
+- **Qué cambia.** En «Debés en total» (`#totalCard`, `.fr-reloj`) y «Lo que te queda» (`#moneyCard`, `.fr-mesa`) el texto empieza a la misma altura que en «Tu próximo pago» de Hoy, con la misma densidad: `padding-top` 26 % (normal) y 16 % (compacta, 6m.3). El dibujo sube para que se vea la misma parte: `margin-top` −13 % (normal) y −23 % (`.fr-reloj`) o −19 % (`.fr-mesa`) en compacta. El velo de `.fr-mesa` para pantallas angostas (35 % → 47 %) pasa de `max-width:359px` a `body.compacta`, para que el rótulo siempre caiga sobre el velo lleno.
+- **No cambia:** los dibujos, los textos, los números, Hoy, la bienvenida y las hojas. El alto total de cada tarjeta sigue cambiando con su contenido (Hoy tiene «Ya pagué» y un enlace).
+- **Caché** `homecoming-v7.66.5`.
+- **Prueba:** `pruebas/v7662/k16-franja-igual.py`: el texto empieza a la misma altura (±1 px) en Hoy, Deudas y Tu plata a 440 × 956, 390 × 844 y 320 × 568, de día y de noche; falla con la v7.66.4. `k13` sigue pidiendo el velo lleno bajo el rótulo y el contraste.
+- **Fotos:** `/mnt/project-files/app/franjas-tamano/`.
+- **No comprobado en iPhone.**
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
