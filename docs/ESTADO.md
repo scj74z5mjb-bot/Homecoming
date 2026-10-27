@@ -295,6 +295,7 @@ F3 B1 (la deuda «Todas mis deudas» se llama «Tu cuota») y B2 (día 31 en un 
 - **Armá tu plan no se simplificó** (1 de 10 lo logró del todo; ~30 toques).
 - **Con el respaldo encendido, un teléfono en v7.51 recibe compras a cuotas y calcula distinto** (menor, F-cuotas).
 - **Peso de la app:** ~5,4 MB (`app.html` del prototipo, 5.417.053 bytes).
+  - **27 oct, decidido:** Wilmer aprobó 7,8 MB para la beta («Dale», 03:40:17Z, después de que la directora le explicó el peso; `index.html` de la v7.66.4 = 7,82 MB). Achicar las imágenes queda para después de la beta. Aviso A100.
 - **Ninguna persona simulada dijo «sí, la usaría»:** las 10 dicen «quizá». Son simuladas por el mismo modelo que construyó.
 
 ---
