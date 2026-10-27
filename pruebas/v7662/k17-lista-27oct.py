@@ -1,8 +1,10 @@
 """k17-lista-27oct · spec 6r.12 (v7.66.6; Wilmer, 27 oct 06:30:39Z, audio con capturas).
 
 Qué mide, a 440 × 956, 390 × 844 y 320 × 568, de día y de noche, con los datos de ejemplo:
-  a · en «Lo que debés, deuda por deuda» (shTotal), el punto de color de cada % queda a 14 px o más del borde de afuera del aro
-      (antes, 9 px: «Está muy pegado»). Se mide del centro del aro al borde del punto, menos el radio de afuera.
+  a · en «Lo que debés, deuda por deuda» (shTotal), cada etiqueta (el punto de color y el número) queda a 14 px o más del borde de afuera del aro
+      (antes, 9 px: «Está muy pegado»). Se mide lo más cerca del centro que llega el punto o la caja del número, menos el radio de afuera.
+      Mide las dos formas: a la derecha el punto va pegado al aro; a la izquierda, el número (revisor, 27 oct: medir solo el punto dejaba pasar
+      un arreglo hecho solo a la derecha).
   b · en la hoja de una deuda con pagos (shHist), «Pagos anotados» lleva raya abajo (borde de 1 px o más, color --hair) y la primera fila
       de pagos empieza debajo de esa raya.
   (c, la letra de los números de los títulos, espera a Wilmer: su prueba vive en la rama proto/v7666-cifras.)
@@ -10,7 +12,7 @@ Qué mide, a 440 × 956, 390 × 844 y 320 × 568, de día y de noche, con los da
       con el texto (12 px); ninguna arriba de la primera; la fila elegida no lleva raya arriba ni abajo (6p.9: nunca dos rayas seguidas).
       Se mide con la primera fila elegida (la de siempre) y otra vez con una del medio elegida.
 Controles: hay % en el aro (2 o más), la hoja tiene pagos (1 o más filas), hay 10 filas en «Pagos de este mes».
-Con la v7.66.5 (02cf5d9) falla a, b y d; con 20745ba falla d. Escrita por quien construye (regla 12): lo esperado sale del spec 6r.12.
+Con la v7.66.5 (02cf5d9) falla a, b y d; con 20745ba falla a (el número de la izquierda a 10 px) y d; con un arreglo solo a la derecha falla a. Escrita por quien construye (regla 12): lo esperado sale del spec 6r.12.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +21,9 @@ from _v7662 import esperar, solo_este, EST  # noqa: E402
 PREP = "()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab='today';render()}"
 ARO = r"""()=>{const s=document.querySelector('#sheet svg.ring');if(!s)return null;const c=s.querySelector('#ringC'),cx=+c.dataset.cx,cy=+c.dataset.cy,seg=s.querySelector('.ring-seg'),
  R=+seg.getAttribute('r'),sw=+seg.getAttribute('stroke-width'),ro=R+sw/2;
- return [...s.querySelectorAll('.ring-lab circle')].map(k=>{const x=+k.getAttribute('cx'),y=+k.getAttribute('cy'),r=+k.getAttribute('r');return Math.round((Math.hypot(x-cx,y-cy)-r-ro)*10)/10})}"""
+ const cerca=b=>{const nx=Math.max(b.x,Math.min(cx,b.x+b.width)),ny=Math.max(b.y,Math.min(cy,b.y+b.height));return Math.hypot(nx-cx,ny-cy)};
+ return [...s.querySelectorAll('.ring-lab')].map(g=>{const k=g.querySelector('circle'),x=+k.getAttribute('cx'),y=+k.getAttribute('cy'),r=+k.getAttribute('r'),tb=g.querySelector('text').getBBox();
+  return Math.round(Math.min(Math.hypot(x-cx,y-cy)-r,cerca(tb))*10)/10-Math.round(ro*10)/10})}"""
 RUNS = r"""()=>{const r=document.querySelector('#sheet .dh-runs'),f=document.querySelector('#dhList .row-btn');if(!r||!f)return null;const q=getComputedStyle(r),
  d=document.createElement('div');d.style.borderTop='1px solid var(--hair)';document.body.appendChild(d);const hair=getComputedStyle(d).borderTopColor;d.remove();
  return {ancho:parseFloat(q.borderBottomWidth),estilo:q.borderBottomStyle,color_hair:q.borderBottomColor===hair,abajo:r.getBoundingClientRect().bottom,fila:f.getBoundingClientRect().top}}"""
