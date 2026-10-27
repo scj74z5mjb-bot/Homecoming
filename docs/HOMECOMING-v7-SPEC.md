@@ -3145,6 +3145,47 @@ Con la letra angosta, a 340 px, en Tu plata › «Tu mes», el «−» de «−�
 
 Al abrir los consejos de una pestaña, la app volvía a pedir los consejos de esa pestaña por dentro (un aviso que espera 0,7 s y que la pantalla se quede quieta). Si la persona tocaba atrás en ese rato, los consejos se cerraban y a los pocos milisegundos se abrían otra vez, en el primer paso, con la página trabada. Se veía poco: hacía falta que la pantalla se moviera al abrirse (en las pruebas, al cambiar la letra de los números, 6r.12 c). Arreglo: al abrirse un recorrido o unos consejos, cualquier aviso pendiente se cancela; y el aviso, antes de abrir, mira también si la persona los cerró con atrás. No cambia nada que se vea cuando no hay atrás. Prueba: `v7662/k19-atras-consejos.py` (falla con 76b2d4e). **No comprobado en iPhone.**
 
+### 6r.16 · En Ajustes, el fondo no se va (v7.66.8) — DECIDIDO (Wilmer, 27 oct 09:03:12Z, página «Tanda del lunes», pregunta 3: «3 A»; pedido del 21 oct con su video: «No quiero que… se desaparezca lo del fondo… O usamos un pop up nativo o que esa tarjeta salga y de ahí que el fondo si se oscurezca»)
+
+**Antes:** en 8 de las 10 filas de Ajustes («Cómo te llamo», «Lo que te llega al mes», «Horas que trabajás a la semana», «Lo básico al mes», «Día de pago», «Ahorro al mes», «Idioma», «Tema»; las hojas `set:*`), al abrir la hoja las filas de Ajustes de atrás se escondían (`body.set-dato .set-scr .set-rows{visibility:hidden}`, de 6l T4d; el motivo, «el rótulo no sale dos veces», está en el commit 17a92ac, no en el spec). «Moneda» y «Más» ya dejaban las filas. De noche el fondo oscuro de la hoja (`.shade`, rgba(32,37,50,.55)) es del mismo color que el fondo de la app (`--ink` #202532): casi no oscurece.
+
+**Ahora (opción A):** la hoja sale abajo, como en toda la app, y Ajustes se queda atrás, oscurecido. Se quita la regla que escondía las filas; esto reemplaza esa parte de 6l T4d. El nombre del dato sale dos veces, en la fila y en la hoja (dicho en la pregunta). De noche el fondo de la hoja oscurece más: rgba(10,12,18,.55), el de la maqueta. Es el mismo fondo para todas las hojas y las confirmaciones de la app, de noche; de día no cambia (rgba(32,37,50,.55)). [lectura de quien construye: la maqueta de día usaba también el oscuro nuevo; la pregunta solo hablaba de la noche, así que el día queda como estaba. Wilmer lo puede corregir.]
+
+**Prueba (`pruebas/v7662/k20-ajustes-fondo.py`):** en cada una de las 10 filas, con la hoja abierta, las filas de Ajustes de atrás se ven (`visibility` visible y el texto de la fila tocada en pantalla, debajo del fondo); el fondo de la hoja de noche es rgba(10,12,18,.55) y de día rgba(32,37,50,.55); de noche, un punto de Ajustes de atrás queda más oscuro con la hoja abierta que sin ella. A 440 × 956 y 320 × 568, de día y de noche. Falla con la v7.66.7.
+
+**Fotos (440 × 956, de día y de noche):** `/mnt/project-files/app/v7668-ajustes/`. **No comprobado en iPhone.**
+
+### 6r.17 · El arte chico nuevo, sin sombra (v7.66.8) — DECIDIDO (Wilmer, 27 oct, hilo de Diseño; `docs/DECISIONES.md` de la rama de Diseño, fila ARTE-CHICO)
+
+Palabras de Wilmer: 07:50:35Z «1 A / 2 A / 3 A …»; 07:51:36Z «la del papelito me gustó»; 07:51:38Z «la b»; 08:37:22Z «done y usemos las tennis que se vean un poco gastadas me gusta»; 15:23:04Z «tenemos más bien que usar la D la que tiene tarjetas y libreta»; 15:37:54Z «quedemonos con la D y ya» y «si quiero que trabajes la transparencia con weave por que de noche se ve sloppy que tengan la sombra albaricoque».
+
+Seis dibujos del estilo de línea nuevo (el de las matas y la repisa), hechos con el modelo de imagen de Weave por Diseño, sin la sombra albaricoque, de día y de noche (la noche la hizo Diseño con su `noche_chica.py`; aquí no se convierte nada). Reemplazan la imagen de seis claves del mapa `WEBP` y salen en todos los lugares que ya usan esa clave:
+
+| Clave | Dibujo nuevo | Dónde sale |
+|---|---|---|
+| `mug` | taza de peltre (A) | tarjeta del consejo en Hoy, después de «Ya pagué» |
+| `tendedero` | libreta de cuentas (A) | hoja «Debés en total» (la dona) |
+| `envelope` | sobre con el estado de cuenta (A) | hoja de cada deuda |
+| `receipt` | recibos con clip (B) | tarjeta y hoja de los gastos del año |
+| `cards` | tarjetas con libreta (D) | hoja de las cuotas, la tarjeta «Armá tu plan» de Deudas y el paso 0 de Armá tu plan (este último, en la hoja de Diseño que vio Wilmer) |
+| `lamp` | tenis gastadas (B) | hoja «Cuánto del camino llevás» (el sticker de respaldo `s_double` ya tiene su imagen propia: la lámpara no se ve ahí) |
+
+**Cómo:** `herramientas/arte_chico_v7668.py` lleva cada PNG aprobado (1200 × 900, RGBA) a 1200 × 900 con LANCZOS y lo guarda como WEBP calidad 80, method 6, como `webp()` de `noche_nueva.py`. Solo cambian esas 6 claves (día y noche); el script comprueba que las otras 60 quedan iguales. Los PNG aprobados quedan en `arte/aprobadas/arte-chico-v7668/` (copiados de `/mnt/project-files/diseno/audio-27oct/seis-sin-sombra/`). Ancho del dibujo (píxeles visibles, de día) contra el de antes, medido por la revisión: recibos −13 %, taza +17 %, tarjetas +26 %, tenis el doble (+104 %). Diseño había dicho «el papelito, cerca de un 11 % más ancho»; no se sabe contra qué midió.
+
+**Prueba (`pruebas/v7662/k21-arte-chico-nuevo.py`):** en el mapa, cada una de las 6 claves (día y noche) es 1200 × 900 RGBA y su imagen es la del PNG aprobado (diferencia media por canal ≤ 1,5 sobre 255 con el color multiplicado por la transparencia, y menor que contra el PNG del otro tema); en pantalla, a 440 × 956 de día y de noche, cada lugar muestra el `src` de su clave y del tema; y ninguna otra clave cambió desde la v7.66.7 (md5). Falla con la v7.66.7.
+
+**Fotos (440 × 956, de día y de noche, cada lugar):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
+
+### 6r.18 · La ventana de «Pagos de este mes», de noche (v7.66.8) — DECIDIDO (Wilmer, 27 oct, hilo de Diseño, tarjeta 21:24:55Z: «Sí, la nueva»; antes, «Aprobar» 20:31:02Z para generarla; `docs/DECISIONES.md` de la rama de Diseño, fila CALENDAR-NOCHE)
+
+Solo cambia la imagen de noche de la clave `calendar` (`WEBP.calendar.night`): la ventanita con el calendario de la hoja «Pagos de este mes» (`shMonth`). El día queda igual, y todas las demás claves también. Diseño la hizo con el modelo de imagen de Weave a partir de la de antes; las nubes cambiaron un poco con la edición (se le dijo a Wilmer). Después de su revisión, Diseño quitó un halo de 1 px y unos puntitos junto al clavo; ese arreglo entra en la revisión de esta versión.
+
+**Cómo:** `herramientas/calendar_noche_v7668.py` lleva el PNG aprobado (`arte/aprobadas/calendar-noche-v7668/calendar-noche-nueva.png`, 1200 × 900 RGBA, md5 8c244fe2825ea6750ca56d5bb5eec3ed, copiado de `/mnt/project-files/diseno/calendar-noche/`) a WEBP calidad 80, method 6, exact (guarda el color bajo lo transparente; la revisión midió que no cambia nada visible: el PNG de Diseño ya viene sin halo). No pasa por la conversión a noche: ya es la de noche. Los stickers de «A tiempo» (`ontime*`) usan `calendar` solo de respaldo y ya tienen imagen propia.
+
+**Prueba (`pruebas/v7662/k22-calendario-noche.py`):** en el mapa, `calendar.night` es el PNG aprobado (misma comparación que k21) y `calendar.day` es el de la v7.66.7 (md5); en pantalla, a 440 × 956 de noche, la hoja «Pagos de este mes» muestra la nueva y de día la de siempre. k21 deja de contar `calendar` entre las claves que no cambian. Falla con la v7.66.7.
+
+**Fotos (440 × 956, de noche, antes y ahora):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
