@@ -3176,6 +3176,16 @@ Seis dibujos del estilo de línea nuevo (el de las matas y la repisa), hechos co
 
 **Fotos (440 × 956, de día y de noche, cada lugar):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
 
+### 6r.18 · La ventana de «Pagos de este mes», de noche (v7.66.8) — DECIDIDO (Wilmer, 27 oct, hilo de Diseño, tarjeta 21:24:55Z: «Sí, la nueva»; antes, «Aprobar» 20:31:02Z para generarla; `docs/DECISIONES.md` de la rama de Diseño, fila CALENDAR-NOCHE)
+
+Solo cambia la imagen de noche de la clave `calendar` (`WEBP.calendar.night`): la ventanita con el calendario de la hoja «Pagos de este mes» (`shMonth`). El día queda igual, y todas las demás claves también. Diseño la hizo con el modelo de imagen de Weave a partir de la de antes; las nubes cambiaron un poco con la edición (se le dijo a Wilmer). Después de su revisión, Diseño quitó un halo de 1 px y unos puntitos junto al clavo; ese arreglo entra en la revisión de esta versión.
+
+**Cómo:** `herramientas/calendar_noche_v7668.py` lleva el PNG aprobado (`arte/aprobadas/calendar-noche-v7668/calendar-noche-nueva.png`, 1200 × 900 RGBA, md5 8c244fe2825ea6750ca56d5bb5eec3ed, copiado de `/mnt/project-files/diseno/calendar-noche/`) a WEBP calidad 80, method 6, exact (los píxeles transparentes guardan su color, para que no salga halo). No pasa por la conversión a noche: ya es la de noche. Los stickers de «A tiempo» (`ontime*`) usan `calendar` solo de respaldo y ya tienen imagen propia.
+
+**Prueba (`pruebas/v7662/k22-calendario-noche.py`):** en el mapa, `calendar.night` es el PNG aprobado (misma comparación que k21) y `calendar.day` es el de la v7.66.7 (md5); en pantalla, a 440 × 956 de noche, la hoja «Pagos de este mes» muestra la nueva y de día la de siempre. k21 deja de contar `calendar` entre las claves que no cambian. Falla con la v7.66.7.
+
+**Fotos (440 × 956, de noche, antes y ahora):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
