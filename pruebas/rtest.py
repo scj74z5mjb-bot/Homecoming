@@ -1040,17 +1040,21 @@ async def r19(nueva):
 # ---------- R6 a: deudas mezcladas y lo pagado entre los mínimos y el plan ----------
 async def r20(nueva):
     """(R6 a, «Sin deudas con saldo») La Tarjeta ya en ₡0 (con un pago de ₡50,000 el 1 de octubre) y las otras dos con saldo: hay deudas con saldo, así que
-       la parte de deudas sigue siendo el pago al mes. «Tus deudas · Pagadas 1 de 3» (spec 6n.4 a y b, v7.65.1: la Tarjeta en ₡0 con su pago es una fila pagada; hasta la v7.65, «Al mes, en total») con ₡520,000 y lo que te queda ₡41,292 en todas partes."""
+       la parte de deudas sigue siendo el pago al mes. «Tus deudas · Pagadas 1 de 3» (spec 6n.4 a y b, v7.65.1: la Tarjeta en ₡0 con su pago es una fila pagada; hasta la v7.65, «Al mes, en total») con ₡520,000 y lo que te queda ₡41,292 en todas partes.
+       v7.70.3 (spec 6t.7, 4 A): la Tarjeta terminó con ₡1,500 menos que su parte, cuenta como pagada: «Pagado ✓» ₡50,000 y «Por pagar» ₡468,500; queda ₡42,792."""
     e = BASE(); e['debts'][0]['balance'] = 0
     e['payments'].append({'id': 'z1', 'debt': 'd1', 'date': '2026-10-01', 'total': 50000, 'interest': 0, 'ins': 0})
     ctx, pg, errs = await nueva(estado=e); R = {}
     t = await leer_todo(pg); R['fila'] = await fila(pg, DEUDAS_RE)
-    ok, malos = cuadra(t, partes(e)['total']); R['no_cuadra'] = malos
+    # v7.70.3 · spec 6t.7 (4 A): la Tarjeta terminó este mes con menos de su parte (saldo de inicio ₡50,000 al 36 %: parte 50,000 × 1.03 = ₡51,500;
+    # pagó ₡50,000), así que cuenta como pagada y su resto (₡1,500) sale del pago al mes: D' = 520,000 − 1,500 = ₡518,500 y lo que te queda sube ₡1,500
+    RESTO67 = 1500
+    ok, malos = cuadra(t, partes(e)['total'] + RESTO67); R['no_cuadra'] = malos
     # v7.70.2 · spec 6t.1: a medias, «Tus deudas» va en dos filas: «Pagado ✓» con lo pagado este mes (los ₡50,000 de la Tarjeta, que cuenta aunque ya esté en ₡0) y «Por pagar» con lo que falta; suman el pago al mes (antes una fila «Pagadas 1 de 3» con ₡520,000, 6n.4 a)
     R['filas'] = await pg.evaluate(f"__rt.filas().filter(f=>new RegExp({json.dumps(DEUDAS_RE)},'i').test(f.label)).map(f=>({{sub:f.sub,monto:f.monto,ok:!!(f.el&&f.el.classList.contains('ok'))}}))")
     F = R['filas']
-    R['ok_dos_filas_50000_y_470000_suman_520000'] = len(F) == 2 and F[0]['monto'] == 50000 and F[0]['ok'] and F[1]['monto'] == 470000 and not F[1]['ok'] and F[0]['monto'] + F[1]['monto'] == 520000
-    R['ok_41292_en_todas_partes'] = ok and partes(e)['total'] == 41292
+    R['ok_dos_filas_50000_y_468500_suman_518500'] = len(F) == 2 and F[0]['monto'] == 50000 and F[0]['ok'] and F[1]['monto'] == 468500 and not F[1]['ok'] and F[0]['monto'] + F[1]['monto'] == 520000 - RESTO67   # v7.70.3, 6t.7 (antes 50,000 + 470,000 = 520,000)
+    R['ok_42792_en_todas_partes'] = ok and partes(e)['total'] + RESTO67 == 42792   # v7.70.3, 6t.7 (antes 41,292)
     R['errores'] = errs; await ctx.close(); return R
 
 

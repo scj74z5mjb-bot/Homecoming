@@ -9,6 +9,8 @@ pago al mes D = ₡100,000. P = los pagos sin «extra» desde el corte (30 set).
   e) todas pagadas (15,000 + 40,000 + 45,000) → una fila «Pagadas este mes ✓» −₡100,000 con ok                         (como hoy)
   f) P ≥ D sin todas pagadas (Tarjeta 100,000) → una fila −₡100,000, con su línea de hoy (no se mira cuál)             (como hoy)
   g) una de las tres queda en ₡0 este mes (Tarjeta con saldo 15,000, paga 15,000) → «Pagado ✓» −₡15,000 y «Por pagar» −₡85,000   (falla)
+     v7.70.3 (spec 6t.7, 4 A): su parte es 15,000 × 1.03 = ₡15,450 (36 % al año); terminó con ₡450 menos, cuenta como pagada y el resto sale:
+     «Por pagar» −₡84,550 y lo que te queda ₡450 más (modelo_67 de pruebas/v7703/_v7703.py)
   h) la última deuda pagada: solo Visa (saldo 50,000) que se paga entera el 10 oct, pago al mes 60,000 → sin deudas con saldo, como hoy:
      una fila «Tus deudas · Tus pagos de este mes» −₡50,000, sin ✓ y sin «Por pagar» (6t: «sin deudas con saldo queda como hoy»)   (como hoy)
   i) b con el PRO: la barra de las deudas (--ring-2) sale UNA vez, debajo de la segunda fila                           (falla)
@@ -20,6 +22,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import base, con_pagos, pro, deuda, modelo_mes, leer_todo, textos, revisar_mes, fecha, RELOJ, solo_este  # noqa: E402
 
 HOY = fecha(RELOJ)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v7703'))
+from _v7703 import modelo_67  # noqa: E402  (v7.70.3, 6t.7: solo para g)
+PARTES_G = {'a': 15450}   # la parte de la Tarjeta este mes: saldo de inicio 15,000 al 36 % (3 % al mes)
 
 
 def una_en_cero():
@@ -56,7 +61,7 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(est=est)
         TX = await textos(pg)
         L = await leer_todo(pg)
-        M = modelo_mes(est, HOY, todas_pagadas=todas)
+        M = modelo_67(est, HOY, PARTES_G, todas_pagadas=todas, umbral='1') if k == 'g_una_en_cero' else modelo_mes(est, HOY, todas_pagadas=todas)   # v7.70.3, 6t.7
         revisar_mes(R, k, L, M, TX)
         fd = [f for f in ((L['mes'] or {}).get('filas') or []) if f['titulo'] == TX['mn_o_debts']]
         if k == 'a_sin_pagar' and len(fd) == 1:
