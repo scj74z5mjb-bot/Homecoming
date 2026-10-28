@@ -3521,6 +3521,7 @@ Vale para **Ahorro de emergencia** y **Tus deudas**. «Lo que te queda» no camb
 - Revisión mira el spec y la prueba otra vez antes de construir.
 - **Prueba nueva, escrita por otro que no construye** (regla 12), desde este texto; falla con la v7.70.1: ahorro con 0, a medias, justo y de más; deudas sin pagar, a medias (una pagada de varias y un pago parcial), todas pagadas y la última deuda pagada; las filas de «Tu mes» suman exacto lo que te queda; un gasto de cada año pagado deja de restar en «Gastos del año», «Tu mes», Hoy y el número de arriba de Tu plata, y vuelve el 1 del mes siguiente a su mes de cobro (reloj fijo, en el último día y el primero); «Todavía no lo pagué» lo devuelve; 320/390/440, ES y EN, día y noche.
 - Las pruebas viejas que modelan la regla vieja de `yearlyMonthly` (v725test, v734test u otras) se ponen al día con este texto y se dice cuáles.
+- Puestas al día en la construcción (proto/v7702-codigo, un commit cada una; las de 6t.1 fallan con la v7.70.1): por 6t.1 (dos filas), `v759test` p6-01, `rtest` r20, r05 y rc3, `v765/t65-p26` (X29); por 6t.4 B (si sale «¿Pagaste todo?», tocan «No, me falta pagar», lo de antes), `v725test`, `v751/v750-7` y `cazatest`. v734test no cambió.
 
 **No comprobado:** iPhone. **Fuera de esto:** la cuota de cada mes cuando se vuelve a apartar sigue siendo `amount/12`, aunque la hoja sugiere `ceil(amount/meses que faltan)` (6p.8); no se toca aquí.
 
