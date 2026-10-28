@@ -1113,8 +1113,11 @@ async def rc3(nueva):
     e = BASE(); e['payments'].append({'id': 'z1', 'debt': 'd3', 'date': '2026-10-03', 'total': 50000, 'interest': 0, 'ins': 0})
     ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
-    f = await fila(pg, DEUDAS_RE)
-    R['ok_fila_520000'] = bool(f) and f['monto'] == 520000
+    # v7.70.2, spec 6t.1: con ₡50,000 pagados de ₡520,000, «Tus deudas» va en dos filas: «Pagado ✓ −₡50,000» y «Por pagar −₡470,000»; juntas, el pago al mes
+    fs = await pg.evaluate(f"__rt.filas().filter(f=>new RegExp({json.dumps(DEUDAS_RE)},'i').test(f.label)).map(f=>({{sub:f.sub,monto:f.monto}}))")
+    R['filas_deudas'] = fs
+    R['ok_dos_filas_50000_y_470000'] = [abs(f['monto'] or 0) for f in fs] == [50000, 470000] and bool(re.search(r'Pagado|Paid', fs[0].get('sub') or ''))
+    R['ok_filas_suman_520000'] = sum(abs(f['monto'] or 0) for f in fs) == 520000
     R['ok_arriba_41292'] = await pg.evaluate("__rt.arriba()") == 41292
     h, rec = await leer_hoy_y_recibo(pg)
     R['ok_hoy_41292'] = h == 41292   # spec 6l T6: sin recibo (antes ok_hoy_y_recibo_41292)
