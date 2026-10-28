@@ -29,7 +29,7 @@
 #        a 390 × 844 las 5 filas y el total dentro del marco (390, 360, 320 × 568; ES y EN)
 #   r18  inglés: «Your month» una vez; «What comes in each month» en la fila, el recibo de Hoy y la hoja del ingreso; sin «Take-home pay» ni «When you get paid»
 #   r19  320 px (día y noche, ES y EN): nada se sale de la lista ni de la pantalla, ninguna palabra partida, «emergencia» entera
-#   r20  R6 a solo «sin deudas con saldo»: con una deuda en ₡0 y dos con saldo, «Tus deudas · Pagadas 1 de 3» (v7.65.1, 6n.4 a) ₡520,000 y 41,292 en todas partes
+#   r20  R6 a solo «sin deudas con saldo»: con una deuda en ₡0 y dos con saldo, «Tus deudas» en dos filas (v7.70.2, 6t.1: «Pagado ✓» ₡50,000 y «Por pagar» ₡470,000; antes «Pagadas 1 de 3», 6n.4 a) y 41,292 en todas partes
 #   r21  R6 a: «Pagadas este mes ✓» solo si lo pagado llega al pago al mes: ₡470,000 (más que los mínimos, menos que el plan) va sin ✓; 91,292
 # Controles (lo que NO cambia con 6l R; pasan con 475c08b y tienen que seguir pasando):
 #   rc1 lista (lo básico, gastos del año, número de arriba) y el recibo de Hoy con los mismos nombres  rc2 ahorro («Agregué» y «Apartado ✓»)
@@ -557,14 +557,24 @@ async def r05(nueva):
     for nombre, W, est, m, tope in FONDO_COMBOS:
         ctx, pg, errs = await nueva(W=W, estado=est())
         await ir(pg, 'savings')
-        r = await pg.evaluate(f"""(()=>{{const re=new RegExp({json.dumps(FONDO_RE)},'i');const f=__rt.filas().find(f=>re.test(f.label));if(!f)return null;
-          return Object.assign(__rt.montoAlMes(f.el),{{partidas:__rt.partidas(f.el),renglonesEtiqueta:__rt.renglonesEtiqueta(f.el,re)}},__rt.renglonesFila(f.el))}})()""")
-        R[nombre] = r
-        # v7.70, spec 6q.8 23 A: debajo del monto del ahorro ya no va «al mes»
-        R['ok_' + nombre + '_monto_sin_al_mes_abajo'] = bool(r) and not r.get('alMes') and m in r.get('texto', '')
-        R['ok_' + nombre + '_no_mas_renglones_que_hoy'] = bool(r) and r['renglones'] <= tope
-        R[nombre + '_renglones'] = [r['renglones'] if r else None, tope]
-        R['ok_' + nombre + '_sin_palabras_partidas'] = bool(r) and r['partidas'] == []
+        rs = await pg.evaluate(f"""(()=>{{const re=new RegExp({json.dumps(FONDO_RE)},'i');
+          return __rt.filas().filter(f=>re.test(f.label)).map(f=>Object.assign(__rt.montoAlMes(f.el),{{sub:f.sub,partidas:__rt.partidas(f.el),renglonesEtiqueta:__rt.renglonesEtiqueta(f.el,re)}},__rt.renglonesFila(f.el)))}})()""")
+        r = rs[0] if rs else None
+        R[nombre] = rs
+        # v7.70.2, spec 6t.1: con algo apartado (BASE trae ₡60,000) y menos que el monto al mes, el ahorro va en dos filas:
+        # «Apartado ✓ −₡60,000» y «Por apartar −(monto − ₡60,000)». Solo pasa con ₡1,234,567; las demás combinaciones siguen en una fila.
+        if m == '₡1,234,567':
+            esperados = ['₡60,000', '₡1,174,567']
+            R['ok_' + nombre + '_dos_filas_apartado_y_por_apartar'] = (len(rs) == 2 and bool(re.search(r'Apartado|Set aside', rs[0].get('sub') or ''))
+                and bool(re.search(r'Por apartar|Still to set aside|To set aside', rs[1].get('sub') or '')))
+        else:
+            esperados = [m]
+            R['ok_' + nombre + '_una_fila'] = len(rs) == 1
+        # v7.70, spec 6q.8 23 A: debajo del monto del ahorro ya no va «al mes» (en cada fila)
+        R['ok_' + nombre + '_monto_sin_al_mes_abajo'] = len(rs) == len(esperados) and all(not x.get('alMes') and e in x.get('texto', '') for x, e in zip(rs, esperados))
+        R['ok_' + nombre + '_no_mas_renglones_que_hoy'] = bool(rs) and all(x['renglones'] <= tope for x in rs)
+        R[nombre + '_renglones'] = [[x['renglones'] for x in rs], tope]
+        R['ok_' + nombre + '_sin_palabras_partidas'] = bool(rs) and all(x['partidas'] == [] for x in rs)
         if nombre == 'es_320_60000':
             R['ok_es_320_etiqueta_en_2_renglones_como_mucho'] = bool(r) and r.get('renglonesEtiqueta') is not None and r['renglonesEtiqueta'] <= 2
         errs_all += errs; await ctx.close()
@@ -1036,7 +1046,10 @@ async def r20(nueva):
     ctx, pg, errs = await nueva(estado=e); R = {}
     t = await leer_todo(pg); R['fila'] = await fila(pg, DEUDAS_RE)
     ok, malos = cuadra(t, partes(e)['total']); R['no_cuadra'] = malos
-    R['ok_fila_pagadas_1_de_3_520000'] = bool(R['fila']) and R['fila']['monto'] == 520000 and 'Pagadas 1 de 3' in R['fila']['texto']
+    # v7.70.2 · spec 6t.1: a medias, «Tus deudas» va en dos filas: «Pagado ✓» con lo pagado este mes (los ₡50,000 de la Tarjeta, que cuenta aunque ya esté en ₡0) y «Por pagar» con lo que falta; suman el pago al mes (antes una fila «Pagadas 1 de 3» con ₡520,000, 6n.4 a)
+    R['filas'] = await pg.evaluate(f"__rt.filas().filter(f=>new RegExp({json.dumps(DEUDAS_RE)},'i').test(f.label)).map(f=>({{sub:f.sub,monto:f.monto,ok:!!(f.el&&f.el.classList.contains('ok'))}}))")
+    F = R['filas']
+    R['ok_dos_filas_50000_y_470000_suman_520000'] = len(F) == 2 and F[0]['monto'] == 50000 and F[0]['ok'] and F[1]['monto'] == 470000 and not F[1]['ok'] and F[0]['monto'] + F[1]['monto'] == 520000
     R['ok_41292_en_todas_partes'] = ok and partes(e)['total'] == 41292
     R['errores'] = errs; await ctx.close(); return R
 
@@ -1100,8 +1113,11 @@ async def rc3(nueva):
     e = BASE(); e['payments'].append({'id': 'z1', 'debt': 'd3', 'date': '2026-10-03', 'total': 50000, 'interest': 0, 'ins': 0})
     ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
-    f = await fila(pg, DEUDAS_RE)
-    R['ok_fila_520000'] = bool(f) and f['monto'] == 520000
+    # v7.70.2, spec 6t.1: con ₡50,000 pagados de ₡520,000, «Tus deudas» va en dos filas: «Pagado ✓ −₡50,000» y «Por pagar −₡470,000»; juntas, el pago al mes
+    fs = await pg.evaluate(f"__rt.filas().filter(f=>new RegExp({json.dumps(DEUDAS_RE)},'i').test(f.label)).map(f=>({{sub:f.sub,monto:f.monto}}))")
+    R['filas_deudas'] = fs
+    R['ok_dos_filas_50000_y_470000'] = [abs(f['monto'] or 0) for f in fs] == [50000, 470000] and bool(re.search(r'Pagado|Paid', fs[0].get('sub') or ''))
+    R['ok_filas_suman_520000'] = sum(abs(f['monto'] or 0) for f in fs) == 520000
     R['ok_arriba_41292'] = await pg.evaluate("__rt.arriba()") == 41292
     h, rec = await leer_hoy_y_recibo(pg)
     R['ok_hoy_41292'] = h == 41292   # spec 6l T6: sin recibo (antes ok_hoy_y_recibo_41292)

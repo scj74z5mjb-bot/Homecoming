@@ -692,6 +692,9 @@ async def m_10(E, o):
     v1 = await teclear(P, '#pTotal', '140000'); v2 = await teclear(P, '#pInt', '18600')
     o.eq('Ya pagué · se ve', [v1[-1], v2[-1]], ['140,000', '18,600'])
     await P.pg.click('[data-action=pay-confirm]'); await P.esperar(700)
+    # v7.70.2, spec 6t.4 B: con menos de lo que el plan le pone este mes, la app pregunta «¿Pagaste todo…?»; «No, me falta pagar» guarda el pago como antes
+    if await P.ev("()=>!!document.querySelector('#sheet [data-action=pay-all][data-v=\"0\"]')"):
+        await P.pg.click('#sheet [data-action=pay-all][data-v="0"]'); await P.esperar(700)
     o.eq('Ya pagué · el saldo baja lo que dicen los números', await P.ev("()=>S.debts.find(x=>x.id==='t1').balance"), antes - 121400)
     await P.ev("()=>{tab='progress';render()}"); await P.esperar(400)
     await P.pg.click('[data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
@@ -1189,11 +1192,11 @@ async def b_01(E, o):
 
 
 # ================================================================= caché (regla 3 de CLAUDE.md; 6l U «Orden de construcción», fila v7.60)
-@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.70.1 (v7.70.1; y solo uno)', pantalla=False)
+@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.70.2 (v7.70.2; y solo uno)', pantalla=False)
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.70.1'])   # regla 3; v7.70.1 (spec 6s): caché homecoming-v7.70.1 (antes v7.70, spec 6q)
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.70.2'])   # regla 3; v7.70.2 (spec 6t): caché homecoming-v7.70.2 (antes v7.70.1, spec 6s)
 
 
 # ================================================================= corredor

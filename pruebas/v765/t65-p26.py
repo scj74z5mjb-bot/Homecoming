@@ -35,6 +35,12 @@ Dos casos más (v7.65.1, 6n.4 a y c; X29):
     con la interfaz (por ejemplo, una deuda de ₡500.01 a la que se anotan ₡500): no comprobado. Cuenta: la fila dice «Al mes, en total», sin ✓, con el monto de siempre (−100,000).
 Mutantes que tienen que agarrar (probados; cada uno falla solo su caso): (1) debtsDone sin la suma (`mp.every(x=>x.paid)` y nada más): X29 sale con el ✓ y la
 fila dice «Pagadas este mes ✓»; (2) ante cero filas, «Por pagar» en vez de «Al mes, en total» (`:t('mp_to_pay')` en lugar de `:t('wz5_row_total')`).
+
+v7.70.2 (spec 6t.1, «Dos filas»): a medias, «Tus deudas» y «Ahorro de emergencia» van en dos filas con el mismo título. Deudas: con deudas con saldo,
+P = lo pagado en el mes de calendario (sin «extra», también de las quitadas), D = el pago al mes; si 0 < P < D, round(P) ≥ 1 y no debtsDone, la
+primera fila dice «Pagado ✓» (yv_row_paid) con −P y la marca ok, y la segunda «Por pagar» (mp_to_pay) con −(D − P). Ahorro: si 0 < A < fm − 0,5 y
+round(A) ≥ 1, «Apartado ✓» −A con ok y «Por apartar» −(fm − A). Eso reemplaza «Pagadas {n} de {m}» en solo_a_medias y solo_quitada, y «Pagadas 3 de
+3» sin ✓ en X29 (P = 99,967 < D: ahora «Pagado ✓» −99,967 y «Por pagar» −33). El modelo de abajo lo agrega como el estado 'dos'; lo demás queda.
 """
 import datetime, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -52,7 +58,7 @@ ENTERO, MEDIAS = 100000, 1000
 
 # Dos casos que no se pueden calcular con pagos «enteros» de 100,000: lo esperado sale de 6n.4 c («Pagadas 3 de 3» sin ✓) y de 6n.4 a («sin pagos del
 # mes en la lista, "Al mes, en total"»), no de las cuentas de abajo. Cada uno trae también su control, hecho con el estado crudo.
-ESPECIAL = {'visa_en_0_pagada_corta': ('nm', 3, 3), 'un_centimo': ('total', None, None)}
+ESPECIAL = {'un_centimo': ('total', None, None)}   # v7.70.2 · X29 ya no es especial: con 6t.1 da 'dos' (lo calcula el modelo)
 
 
 def modelo_deudas(est, nombre=None):
@@ -72,12 +78,17 @@ def modelo_deudas(est, nombre=None):
     total = sum(p['total'] for p in del_mes)
     if n == m and total >= round(est['budget']) - .5:
         return ('done', n, m)
+    P, D = round(total), round(est['budget'])   # v7.70.2 · 6t.1: P del mes de calendario hasta hoy (del_mes es el mes de HOY, y los pagos del caso son del 1 o antes de hoy)
+    if 0 < P < D and round(min(P, D)) >= 1:
+        return ('dos', P, D)
     return ('nm', n, m) if n > 0 else ('to_pay', n, m)
 
 
 def modelo_ahorro(est):
     fm = est['fund'].get('monthly', 0)
     ap = sum(x['amount'] for x in est['fund'].get('log', []) if x['amount'] > 0 and x['date'] >= DESDE)
+    if fm > 0 and 0 < ap < fm - .5 and round(min(ap, fm)) >= 1:
+        return 'dos'   # v7.70.2 · 6t.1
     return 'done' if (ap >= fm - .5 if fm > 0 else ap > 0) else 'to'
 
 
@@ -144,7 +155,9 @@ const lee=b=>{if(!b)return null;const nm=b.querySelector('.name');const sm=nm&&n
     chica_dentro:sm?(sr.left>=br.left-.5&&sr.right<=br.right+.5&&sm.scrollWidth<=sm.clientWidth+1):null}};
 const filas=[...document.querySelectorAll('#payOrder .row-btn')];
 const deu=filas.find(b=>{const nm=b.querySelector('.name');return nm&&n([...nm.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join(''))===arg});
-return {deudas:lee(deu),ahorro:lee(document.querySelector('#payOrder [data-scroll=fundCard]')),
+const mismas=b=>{if(!b)return [];const L=lee(b).nombre;return filas.filter(x=>{const nm=x.querySelector('.name');return nm&&n([...nm.childNodes].filter(y=>y.nodeType===3).map(y=>y.textContent).join(''))===L})};
+const fu=document.querySelector('#payOrder [data-scroll=fundCard]');
+return {deudas:lee(deu),deudas_todas:mismas(deu).map(lee),ahorro:lee(fu),ahorro_todas:mismas(fu).map(lee),
   info_filas_de_monthPayments:(()=>{try{return monthPayments().length}catch(e){return null}})(),
   info_filas_pagadas:(()=>{try{return monthPayments().filter(x=>x.paid).length}catch(e){return null}})(),desborda:desbordaPagina()}"""
 
@@ -166,7 +179,8 @@ async def caso(nueva):
                 R[f'info_{k}_modelo'] = [est_d, n, m, modelo_ahorro(e)]
                 done, s = await t(pg, 'mn_o_debts_done'), await t(pg, 'mn_o_debts_s')
                 total = await t(pg, 'wz5_row_total')
-                esperado = {'done': done, 's': s, 'to_pay': X['to_pay'], 'total': total, 'nm': X['nm'].replace('{n}', str(n)).replace('{m}', str(m))}[est_d]
+                pagado_t = await t(pg, 'yv_row_paid')
+                esperado = {'done': done, 's': s, 'to_pay': X['to_pay'], 'total': total, 'dos': pagado_t, 'nm': X['nm'].replace('{n}', str(n)).replace('{m}', str(m))}[est_d]
                 fila = d['deudas']
                 R[f'ok_control_{k}_fila_de_deudas'] = fila is not None
                 if nombre == 'visa_en_0_pagada_corta':
@@ -175,8 +189,9 @@ async def caso(nueva):
                     R[f'ok_control_{k}_tres_filas_todas_pagadas'] = (d['info_filas_de_monthPayments'], d['info_filas_pagadas']) == (3, 3)
                     R[f'ok_control_{k}_lo_pagado_menos_que_el_pago_al_mes'] = pagado == 99967 and pagado < e['budget']
                     R[f'ok_control_{k}_una_deuda_en_0_con_pago'] = [dd['id'] for dd in e['debts'] if dd['balance'] <= .005] == ['c']
-                    R[f'ok_{k}_X29_pagadas_3_de_3_sin_la_marca'] = bool(fila) and fila['chica'] == X['nm33'] and fila['ok'] is False
-                    R[f'ok_{k}_X29_sin_el_check_de_pagadas_este_mes'] = bool(fila) and done not in (fila['chica'] or '') and '✓' not in (fila['chica'] or '')
+                    # v7.70.2 · 6t.1: antes «Pagadas 3 de 3» sin ✓ (6n.4 c); ahora dos filas, «Pagado ✓» −99,967 y «Por pagar» −33, y nunca «Pagadas este mes ✓»
+                    R[f'ok_{k}_X29_dos_filas_99967_y_33'] = [(x['chica'], x['ok'], x['monto']) for x in d['deudas_todas']] == [(pagado_t, True, '−' + money(99967)), (X['to_pay'], False, '−' + money(33))]
+                    R[f'ok_{k}_X29_sin_pagadas_este_mes'] = all(done not in (x['chica'] or '') for x in d['deudas_todas'])
                 if nombre == 'un_centimo':
                     # deudas con saldo y ninguna fila en la lista del mes
                     R[f'ok_control_{k}_hay_una_deuda_con_saldo'] = [dd['balance'] for dd in e['debts']] == [0.01] and e['budget'] > 0
@@ -185,10 +200,14 @@ async def caso(nueva):
                     R[f'info_{k}_accion_de_la_fila'] = fila['accion'] if fila else None   # hoy abre «Cuánto pago al mes» (data-action=budget); el spec no la cambia
                 if fila:
                     R[f'ok_{k}_deudas_linea_chica'] = fila['chica'] == esperado
-                    R[f'ok_{k}_deudas_marca_ok_solo_si_done'] = fila['ok'] == (est_d == 'done')
+                    R[f'ok_{k}_deudas_marca_ok_solo_si_done'] = fila['ok'] == (est_d in ('done', 'dos'))   # v7.70.2 · con dos filas, la primera («Pagado ✓») lleva la marca
+                    if est_d == 'dos':   # v7.70.2 · 6t.1: la segunda fila «Por pagar» sin marca, y las dos suman el pago al mes
+                        R[f'ok_{k}_deudas_dos_filas'] = [(x['chica'], x['ok'], x['monto']) for x in d['deudas_todas']] == [(pagado_t, True, '−' + money(n)), (X['to_pay'], False, '−' + money(m - n))]
+                    else:
+                        R[f'ok_{k}_deudas_una_fila'] = len(d['deudas_todas']) == 1
                     if not any(dd['balance'] > .005 for dd in e['debts']):
                         R[f'ok_{k}_sin_saldo_ni_por_pagar_ni_n_de_m'] = X['to_pay'] not in (fila['chica'] or '') and not re.search(NM_RE[lang], fila['chica'] or '')
-                    if any(dd['balance'] > .005 for dd in e['debts']):
+                    if any(dd['balance'] > .005 for dd in e['debts']) and est_d != 'dos':
                         R[f'ok_{k}_deudas_monto_igual'] = fila['monto'] == '−' + money(e['budget'])
                     if W == 320:
                         R[f'ok_{k}_deudas_linea_chica_dentro'] = bool(fila['chica_dentro'])
@@ -198,7 +217,12 @@ async def caso(nueva):
                     R[f'ok_{k}_ahorro_nombre'] = a['nombre'] == X['fund']
                     # v7.70, spec 6q.8 13 A: sin ahorro al mes, «Por apartar, lo que puedas» y la columna del monto vacía
                     sin_mes = e['fund'].get('monthly', 0) == 0 and modelo_ahorro(e) != 'done'
-                    R[f'ok_{k}_ahorro_linea_chica'] = a['chica'] == (await t(pg, 'mn_o_fund_done') if modelo_ahorro(e) == 'done' else await t(pg, 'mn_o_fund_any_s') if sin_mes else X['fund_to'])
+                    R[f'ok_{k}_ahorro_linea_chica'] = a['chica'] == (await t(pg, 'mn_o_fund_done') if modelo_ahorro(e) in ('done', 'dos') else await t(pg, 'mn_o_fund_any_s') if sin_mes else X['fund_to'])
+                    if modelo_ahorro(e) == 'dos':   # v7.70.2 · 6t.1: «Apartado ✓» −A con marca y «Por apartar» −(fm − A)
+                        ap = sum(x['amount'] for x in e['fund'].get('log', []) if x['amount'] > 0 and x['date'] >= DESDE); fm = e['fund']['monthly']
+                        R[f'ok_{k}_ahorro_dos_filas'] = [(x['chica'], x['ok'], x['monto']) for x in d['ahorro_todas']] == [(await t(pg, 'mn_o_fund_done'), True, '−' + money(ap)), (X['fund_to'], False, '−' + money(fm - ap))]
+                    else:
+                        R[f'ok_{k}_ahorro_una_fila'] = len(d['ahorro_todas']) == 1
                     if e['fund'].get('monthly', 0) == 0:
                         R[f'ok_{k}_ahorro_0_lo_que_puedas'] = a['monto'] in ('', None)   # con o sin ✓, sin ahorro al mes la columna queda vacía
                     if W == 320:
