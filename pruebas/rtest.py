@@ -557,14 +557,24 @@ async def r05(nueva):
     for nombre, W, est, m, tope in FONDO_COMBOS:
         ctx, pg, errs = await nueva(W=W, estado=est())
         await ir(pg, 'savings')
-        r = await pg.evaluate(f"""(()=>{{const re=new RegExp({json.dumps(FONDO_RE)},'i');const f=__rt.filas().find(f=>re.test(f.label));if(!f)return null;
-          return Object.assign(__rt.montoAlMes(f.el),{{partidas:__rt.partidas(f.el),renglonesEtiqueta:__rt.renglonesEtiqueta(f.el,re)}},__rt.renglonesFila(f.el))}})()""")
-        R[nombre] = r
-        # v7.70, spec 6q.8 23 A: debajo del monto del ahorro ya no va «al mes»
-        R['ok_' + nombre + '_monto_sin_al_mes_abajo'] = bool(r) and not r.get('alMes') and m in r.get('texto', '')
-        R['ok_' + nombre + '_no_mas_renglones_que_hoy'] = bool(r) and r['renglones'] <= tope
-        R[nombre + '_renglones'] = [r['renglones'] if r else None, tope]
-        R['ok_' + nombre + '_sin_palabras_partidas'] = bool(r) and r['partidas'] == []
+        rs = await pg.evaluate(f"""(()=>{{const re=new RegExp({json.dumps(FONDO_RE)},'i');
+          return __rt.filas().filter(f=>re.test(f.label)).map(f=>Object.assign(__rt.montoAlMes(f.el),{{sub:f.sub,partidas:__rt.partidas(f.el),renglonesEtiqueta:__rt.renglonesEtiqueta(f.el,re)}},__rt.renglonesFila(f.el)))}})()""")
+        r = rs[0] if rs else None
+        R[nombre] = rs
+        # v7.70.2, spec 6t.1: con algo apartado (BASE trae ₡60,000) y menos que el monto al mes, el ahorro va en dos filas:
+        # «Apartado ✓ −₡60,000» y «Por apartar −(monto − ₡60,000)». Solo pasa con ₡1,234,567; las demás combinaciones siguen en una fila.
+        if m == '₡1,234,567':
+            esperados = ['₡60,000', '₡1,174,567']
+            R['ok_' + nombre + '_dos_filas_apartado_y_por_apartar'] = (len(rs) == 2 and bool(re.search(r'Apartado|Set aside', rs[0].get('sub') or ''))
+                and bool(re.search(r'Por apartar|Still to set aside|To set aside', rs[1].get('sub') or '')))
+        else:
+            esperados = [m]
+            R['ok_' + nombre + '_una_fila'] = len(rs) == 1
+        # v7.70, spec 6q.8 23 A: debajo del monto del ahorro ya no va «al mes» (en cada fila)
+        R['ok_' + nombre + '_monto_sin_al_mes_abajo'] = len(rs) == len(esperados) and all(not x.get('alMes') and e in x.get('texto', '') for x, e in zip(rs, esperados))
+        R['ok_' + nombre + '_no_mas_renglones_que_hoy'] = bool(rs) and all(x['renglones'] <= tope for x in rs)
+        R[nombre + '_renglones'] = [[x['renglones'] for x in rs], tope]
+        R['ok_' + nombre + '_sin_palabras_partidas'] = bool(rs) and all(x['partidas'] == [] for x in rs)
         if nombre == 'es_320_60000':
             R['ok_es_320_etiqueta_en_2_renglones_como_mucho'] = bool(r) and r.get('renglonesEtiqueta') is not None and r['renglonesEtiqueta'] <= 2
         errs_all += errs; await ctx.close()
