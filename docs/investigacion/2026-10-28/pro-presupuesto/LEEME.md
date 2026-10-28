@@ -42,3 +42,11 @@ Los nombres de las líneas de C («Ayuda a mamá», «Salidas en familia», «So
 - **Contraste de día:** el dorado sobre la cajita da 2,9:1, debajo del 3:1 que se pide para gráficos. Los números dicen lo mismo que la barrita, así que no se pierde información, pero un dorado más oscuro sería un color nuevo y necesita aprobación.
 - Las deudas con su color van en el carrusel de Deudas, que es de App. Aquí no hay maqueta de eso.
 - Pendiente: la hoja de colores no marca los que ya usa otro grupo. Medido solo a 440.
+
+## Colores de los grupos: B contra C (Wil 06:27Z: «usemos la C primero para ver que encontramos»)
+- `colores-B-contra-C.jpg`: B (los del anillo, con el dorado más oscuro de día) al lado de C (paleta nueva), de día y de noche.
+- C se encontró con una búsqueda que usa el validador de color del skill `dataviz`. Pide luz y saturación parejas, contraste de 3:1 sobre la cajita, distancia del azul de la barra grande y del rojo, y que se distinga cada par. Pasa de día y de noche, con un aviso: dorado y verde se parecen para daltónicos (ΔE 7,0, en la franja de 6 a 8). Por eso cada cajita lleva su nombre y cada color de la hoja también.
+- C: Casa dorado #A77612 / #B17F21, Comida verde #297A4F / #37875A, Familia y salud rosado #C0688E / #D06C98, Pasajes celeste #3D93BF / #2794C6, Gustitos violeta #8867DA / #7B5FC3 (día / noche; el mismo tono en los dos).
+- B no pasa: rosado y morado se parecen a simple vista (ΔE 8,0 de día, 5,4 de noche); para daltónicos se confunden dorado con naranja y rosado con verde; el naranja da 2,95:1 sobre la cajita.
+- No probé Figma para esto: sus herramientas aquí no traen un validador de color. Lo ideal sería un color nuevo validado, no uno a ojo.
+- Riesgo pequeño: el dorado de C de noche y el rojo de «faltante» se parecen para daltónicos. Importa solo si quedan uno al lado del otro.

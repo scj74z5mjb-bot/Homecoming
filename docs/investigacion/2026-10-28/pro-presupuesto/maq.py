@@ -87,6 +87,10 @@ def C3():
 
 # ---------- B con color por grupo (Wil 28 oct 06:16Z: «Las dos»; la barra grande de arriba queda azul) ----------
 KL=['#304DB5','#DC6E36','#0E9A7C','#9B4F96','#B98510','#C2578F']; KD=['#4F72E8','#D66A33','#16997B','#B25CA8','#BA870F','#C95C94']
+if os.environ.get('PAL')=='dorado':
+  KL=KL[:4]+['#9C700D']+KL[5:]
+if os.environ.get('PAL')=='nueva':  # paleta nueva para grupos (validada con el validador de dataviz, todos los pares)
+  KL=['#304DB5','#A77612','#297A4F','#C0688E','#3D93BF','#8867DA']; KD=['#B5C6FF','#B17F21','#37875A','#D06C98','#2794C6','#7B5FC3']
 def KCSS(dark): return ':root{'+''.join(f'--k{i+1}:{c};' for i,c in enumerate(KD if dark else KL))+'}'
 GC=[(n,pl,sp,k) for (n,pl,sp,_),k in zip(G,['--k2','--k3','--k5','--k4','--k6'])]
 def B1c():
@@ -105,7 +109,8 @@ def B3c():
   return f'<h3>Cuánto va a cada grupo</h3><p class="body">Al mes. Tocá el color para cambiarlo.</p><div style="display:grid;gap:12px">{fs}</div><div class="mk-tot"><span>Lo básico al mes</span><span>{m(PLAN)}</span></div><div class="btnrow"><button class="btn wide">Guardar</button></div>'
 def B4c():
   sel='--k3'
-  cs=''.join(f'<button aria-label="Color {i+1}" style="width:52px;height:52px;border-radius:50%;padding:0;border:{"3px solid var(--text)" if f"--k{i+1}"==sel else "1px solid var(--hair)"};background:var(--card);display:grid;place-items:center"><i style="display:block;width:36px;height:36px;border-radius:50%;background:var(--k{i+1})"></i></button>' for i in range(1,6))
+  NM={'nueva':['','Dorado','Verde','Rosado','Celeste','Violeta']}.get(os.environ.get('PAL'),['','Naranja','Verde','Morado','Dorado','Rosado'])
+  cs=''.join(f'<span style="display:grid;justify-items:center;gap:4px"><button aria-label="{NM[i]}" style="width:52px;height:52px;border-radius:50%;padding:0;border:{"3px solid var(--text)" if f"--k{i+1}"==sel else "1px solid var(--hair)"};background:var(--card);display:grid;place-items:center"><i style="display:block;width:36px;height:36px;border-radius:50%;background:var(--k{i+1})"></i></button><small style="font-size:.8125rem;color:var(--text){";font-weight:700" if f"--k{i+1}"==sel else ""}">{NM[i]}</small></span>' for i in range(1,6))
   n,pl,sp,c=GC[1]
   prev=f'<div class="cajitas papel" style="grid-template-columns:1fr;margin-top:16px;background:transparent;padding:0"><div class="cajita" style="background:var(--ink);border-color:var(--hair)"><span class="eyebrow"><i class="mk-dot" style="--c:var({sel})"></i>{n}</span><span class="num">{m(pl-sp)}</span><span class="sub">de {m(pl)}</span>{bar(sp/pl*100,sel)}</div></div>'
   return f'<h3>Color de Comida</h3><p class="body">Se ve en su cajita y en su barrita.</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px;justify-items:center">{cs}</div>{prev}<div class="btnrow"><button class="btn wide">Listo</button></div>'
@@ -143,7 +148,7 @@ async def main():
           await pg.evaluate("h=>openSheet(h)",html)
         await pg.wait_for_timeout(900)
         ov=await pg.evaluate("()=>{const W=innerWidth;return [...document.querySelectorAll('#view *, #sheet *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>W+0.5||r.left<-0.5)}).slice(0,5).map(e=>e.tagName+'.'+e.className+':'+Math.round(e.getBoundingClientRect().right))}")
-        f=f'{OUT}/{name}-{"dia" if theme=="light" else "noche"}.png'
+        f=f'{OUT}/{({"nueva":"E","dorado":"F"}[os.environ["PAL"]]+name[1:]) if os.environ.get("PAL") in ("nueva","dorado") and name[0]=="D" else name}-{"dia" if theme=="light" else "noche"}.png'
         await pg.screenshot(path=f)
         print(json.dumps({'s':name,'t':theme,'errs':errs,'fuera':ov},ensure_ascii=False))
         await ctx.close()
