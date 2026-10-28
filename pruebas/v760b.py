@@ -588,11 +588,12 @@ async def d1_06(E, o):
             pasos = await P.ev(TOUR_JS); await P.esperar(500)
             o.eq(f'{et} · control · {nombre} · el paso «A cuál le toca primero» sigue, y se ve', [p_['vis'] for p_ in pasos if p_['dos']], [True])
             await P.cerrar()
-        # 14 A: tarjeta + cuota con ₡0 de más (₡55,000, justo los pagos) -> el recorrido de Deudas queda en un paso, sin «A cuál le toca primero»
+        # 14 A: tarjeta + cuota con ₡0 de más (₡55,000, justo los pagos) -> sin «A cuál le toca primero».
+        # v7.70.1 (spec 6s.1 y 6s.7): con ₡0 de más y dos deudas con pago pendiente, Deudas tiene 2 consejos («Tu plan» y el atajo de «Ya pagué»); antes, 1
         P = await E.nueva(estado(TARJ_CUO, budget=55000), lang=lang)
         await P.ir('debts')
         pasos = await P.ev(TOUR_JS); await P.esperar(500)
-        o.eq(f'{et} · tarjeta + cuota con ₡0 de más · sin «A cuál le toca primero» (8e, 14 A)', [len(pasos), [p_ for p_ in pasos if p_['dos']]], [1, []])
+        o.eq(f'{et} · tarjeta + cuota con ₡0 de más · sin «A cuál le toca primero» (8e, 14 A)', [len(pasos), [p_ for p_ in pasos if p_['dos']]], [2, []])   # v7.70.1 · 6s.7: 2 (antes 1)
         await P.cerrar()
 
 
