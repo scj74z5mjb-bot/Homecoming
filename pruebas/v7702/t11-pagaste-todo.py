@@ -27,7 +27,7 @@ El inglés de la pregunta se escribe al construir (6t.4): no se prueba. Los pago
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, deuda, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, RELOJ, ir, hoja_abierta, cerrar_hoja,  # noqa: E402
-                    guardado_todo_js, esperar, tx_app)
+                    guardado_todo_js, esperar, tx_app, un_toque_al_fondo)
 
 HOY = fecha(RELOJ)
 PARTES = {'x': 30000, 'y': 45000, 'z': 25000}
@@ -131,6 +131,13 @@ async def despues(R, k, pg, faltan=None):
         al_dia = fila is not None and fila != ORIGEN.get('fila')
         al_dia = al_dia and ((f'Faltan {faltan}' in fila) if faltan else ('Faltan' not in fila))
         R[f'ok_{k}_pagos_al_dia'] = al_dia
+        # revisor F1: UN toque al fondo cierra «Pagos de este mes» (se abrió desde Hoy) y no deja la pregunta ni el formulario; no cambia lo guardado
+        antes = pagos_de(await guardado(pg))
+        await un_toque_al_fondo(pg)
+        q2 = await pg.evaluate(PAGASTE_JS)
+        R[f'info_{k}_un_toque'] = {'hoja_abierta': await hoja_abierta(pg), 'texto': ((q2 or {}).get('texto') or '')[:120]}
+        R[f'ok_{k}_un_toque_cierra'] = not await hoja_abierta(pg)
+        R[f'ok_{k}_un_toque_no_cambia_lo_guardado'] = pagos_de(await guardado(pg)) == antes
     else:
         R[f'ok_{k}_ninguna_hoja_abierta'] = not abierta
     R[f'ok_{k}_aviso_de_las_horas'] = bool(aviso) and bool(pre) and aviso.startswith(pre)

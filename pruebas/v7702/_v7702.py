@@ -273,6 +273,11 @@ async def cerrar_hoja(pg):
         await pg.click('#shade', position={'x': 100, 'y': 8}); await esperar(pg, 450)
 
 
+async def un_toque_al_fondo(pg):
+    """Toca el fondo (#shade) UNA sola vez, como quien cierra la hoja de arriba (cerrar_hoja toca hasta cuatro veces y tapa una pila de más)."""
+    await pg.click('#shade', position={'x': 100, 'y': 8}); await esperar(pg, 500)
+
+
 async def tx_app(pg, k, **v):
     """Un texto que 6t dice que ya existe, del diccionario de la app, en el idioma de la página, con los espacios duros como espacios."""
     s = await pg.evaluate("(k)=>{try{return I18N[(S&&S.lang)||'es'][k]}catch(e){return null}}", k)

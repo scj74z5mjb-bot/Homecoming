@@ -24,12 +24,14 @@
      next y resta ₡0 (cuenta para setiembre 2027)                                                                                  (falla)
   h) en su mes de cobro: reloj 20 set 2026 (k = 0), sin pagos de deudas → «Ya lo pagué» guarda sin preguntar y resta ₡0
                                                                          (falla por 6t.2, no por la gracia: la v7.70.1 sigue restando)
-Los textos de la pregunta (A) son los de 6t.2 b, en español. El inglés todavía no está escrito (6t.2 b): no se prueba.
+  En a y b, después de «Guardar» (revisor F1): se ve la hoja del gasto al día («Pagado ✓»), no la pregunta; UN toque al fondo no deja ninguna
+  hoja (ni trae la pregunta otra vez) y no cambia paid ni next.                         (falla con 6dab6eb: el toque trae la pregunta)
+Los textos de la pregunta (A) son los de 6t.2 b, en español; el inglés, a 320 y de noche, en t13-hojas.
 """
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, abrir_gasto, hoja_apartar, cerrar_hoja, money,  # noqa: E402
-                    jsround, anual_pagado, anual_estado, boton_de_hoja, pregunta, tocar_texto_hoja, guardado_js, hoja_abierta, ir)
+                    jsround, anual_pagado, anual_estado, boton_de_hoja, un_toque_al_fondo, tx_app, pregunta, tocar_texto_hoja, guardado_js, hoja_abierta, ir)
 import importlib.util  # noqa: E402
 _s = importlib.util.spec_from_file_location('t03', os.path.join(os.path.dirname(os.path.abspath(__file__)), 't03-anio.py'))
 t03 = importlib.util.module_from_spec(_s); _s.loader.exec_module(t03)
@@ -73,6 +75,26 @@ async def ya_lo_pague(pg, yid):
     return await pregunta(pg)
 
 
+async def pila_tras_guardar(R, k, pg, yid):
+    """Revisor F1 (6e8, «una hoja abierta desde otra vuelve a ella»): después de «Guardar» se ve la hoja del gasto, ya al día («Pagado ✓», con
+    «Todavía no lo pagué»), no la pregunta; UN toque al fondo la cierra (aquí la hoja del gasto se abrió desde la lista de Tu plata, no desde otra
+    hoja, así que no queda ninguna) y nunca trae la pregunta otra vez; lo guardado (paid, next) no cambia con ese toque."""
+    pagado = await tx_app(pg, 'yv_row_paid')
+    q = await pregunta(pg)
+    gasto = await hoja_abierta(pg) and await pg.locator(f'#sheet [data-action=yearly-unpaid][data-id="{yid}"]').count() == 1
+    R[f'ok_{k}_tras_guardar_la_hoja_del_gasto'] = gasto and not es_pregunta(q)
+    R[f'ok_{k}_tras_guardar_dice_pagado'] = gasto and bool(pagado) and pagado in (q or {}).get('texto', '')
+    antes = await pg.evaluate(guardado_js(yid))
+    await un_toque_al_fondo(pg)
+    q2 = await pregunta(pg)
+    abierta = await hoja_abierta(pg)
+    despues = await pg.evaluate(guardado_js(yid))
+    R[f'info_{k}_un_toque'] = {'hoja_abierta': abierta, 'texto': (q2 or {}).get('texto', '')[:120], 'antes': antes, 'despues': despues}
+    R[f'ok_{k}_un_toque_no_trae_la_pregunta'] = not es_pregunta(q2)
+    R[f'ok_{k}_un_toque_cierra'] = not abierta
+    R[f'ok_{k}_un_toque_no_cambia_lo_guardado'] = bool(antes) and bool(despues) and (antes.get('paid'), antes.get('next')) == (despues.get('paid'), despues.get('next'))
+
+
 def es_pregunta(q):
     return bool(q) and '¿De cuál' in q['texto'] and 'es este pago?' in q['texto'] and len(q['opciones']) == 2
 
@@ -103,6 +125,7 @@ async def caso(nueva):
     g = await pg.evaluate(guardado_js('rv'))
     R['info_a_guardado'] = g
     R['ok_a_guardado_paid_sin_next'] = bool(g) and g.get('paid') == '2026-10-28' and 'next' not in g
+    await pila_tras_guardar(R, 'a', pg, 'rv')
     est['yearly'][1].update(paid='2026-10-28')
     await todo(R, 'a_el_que_paso', pg, est, hoy, TX)
     await hoja_cajita(R, 'a_el_que_paso', pg, est['yearly'][1], hoy)
@@ -121,6 +144,7 @@ async def caso(nueva):
     g = await pg.evaluate(guardado_js('rv'))
     R['info_b_guardado'] = g
     R['ok_b_guardado_next_1'] = bool(g) and g.get('paid') == '2026-10-28' and g.get('next') == 1
+    await pila_tras_guardar(R, 'b', pg, 'rv')
     est['yearly'][1].update(paid='2026-10-28', next=1)
     await todo(R, 'b_el_proximo', pg, est, hoy, TX)
     await hoja_cajita(R, 'b_el_proximo', pg, est['yearly'][1], hoy)
