@@ -142,6 +142,10 @@ async def caso(nueva):
                 if W == 440:
                     n0 = await pg.evaluate("()=>S.payments.length")
                     await pg.click('#sheet [data-action=pay-confirm]'); await esperar(pg, 900)
+                    # v7.70.2, spec 6t.4 B: con menos de lo que el plan le pone este mes, la app pregunta «¿Pagaste todo…?»; «No, me falta pagar» guarda lo mismo que antes
+                    if await pg.evaluate("()=>!!document.querySelector('#sheet [data-action=pay-all][data-v=\"0\"]')"):
+                        R[f'info_{kk}_pregunta_6t4'] = True
+                        await pg.click('#sheet [data-action=pay-all][data-v="0"]'); await esperar(pg, 900)
                     p = await pg.evaluate("()=>{const p=S.payments[S.payments.length-1];return {n:S.payments.length,p,bal:S.debts.find(d=>d.id===p.debt).balance}}")
                     want = {'debt': did, 'date': '2026-10-02', 'total': monto, 'interest': round(x['int'] + pr - k, 2), 'ins': x['ins']}
                     got = {q: p['p'].get(q) for q in want}
