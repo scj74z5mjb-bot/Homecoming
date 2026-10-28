@@ -3421,6 +3421,55 @@ Solo cambia la imagen de noche de la clave `calendar` (`WEBP.calendar.night`): l
 
 **Fotos (440 × 956, de noche, antes y ahora):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
 
+## 6s, v7.70.1 (28 oct) · El atajo de «Ya pagué» en los consejos de Deudas
+
+**DECIDIDO** (Wilmer, 28 oct 02:23:52Z, tarjeta en el hilo de App: «Así»). Pedido del 21 oct 08:41:30Z, dictado: «agreguemos en el tour… la explicación del ya pagué, porque no se entiende… que deslice y le dé ya pagué y se vea cuando colapsa. Y ya después de eso vuelve a su estado original». Cambia lo del 17 oct (P2: «no lo metamos en el tour»); manda lo último. Borrador, fotos y la revisión: `docs/investigacion/2026-10-21/tour-yapague/` (spec-borrador.md, INFORME-28oct.md) de la rama de App; fotos en `/mnt/project-files/app/tour-yapague/v770/`. Se construye sobre la v7.70 (PRO) y va primero a `beta-prueba`.
+
+### 6s.1 · Dónde y cuándo
+- **Un consejo más en Deudas, al final:** después de «Tu plan» y «A cuál le toca primero» (o «Probá sin miedo»), queda «3 de 3». Con ₡0 de más (8e 14 A: un solo consejo) queda «2 de 2». El recorrido de Hoy no cambia.
+- Sale cuando salen los consejos de Deudas: la primera vez que abrís Deudas, con «¿Cómo funciona esta pantalla?» y con «Ver el recorrido otra vez».
+- **Solo si hay dónde mostrarlo:** dos deudas o más y una fila de la lista con pago pendiente este mes (las mismas filas que llevan «Ya pagué» escondido). Si no, el paso no sale: todo lo del mes pagado, una sola deuda, o lo único pendiente son compras a cuotas agrupadas en «Tus cuotas ›». No hay demo con una fila inventada.
+- Si los consejos ya salieron en un mes sin pendientes, el paso sale después con «¿Cómo funciona esta pantalla?» o «Ver el recorrido otra vez», si hay algo pendiente.
+
+### 6s.2 · Qué se ve
+Durante el paso, «Tus deudas» se muestra en lista (el deslizar solo existe en la lista); al terminar el recorrido («Listo» o «Saltar») vuelve el carrusel si el recorrido lo cambió. El marco ilumina la lista. La demo corre en la **primera fila con pago pendiente**, la fila de verdad:
+
+| Momento | Qué pasa |
+|---|---|
+| 0 – 0,5 s | La fila quieta, mientras aparece la tarjeta. |
+| 0,5 – 0,8 s | Aparece el círculo gris sobre la fila (el dedo; el mismo círculo del paso 2 de Hoy, 6l T5). |
+| 0,8 – 1,7 s | La fila se corre a la izquierda lo que mide «Ya pagué» (112 px); sale «Ya pagué» en albaricoque. |
+| 1,7 – 2,3 s | El círculo va a «Ya pagué» y lo toca de mentira: se achica y el botón se oscurece un instante. No abre la hoja. |
+| 2,5 – 3,2 s | La fila vuelve deslizándose y se cierra sobre el botón. |
+| 3,7 s | Todo queda como estaba. |
+
+Una vez cada vez que se abre el paso; no se repite sola. Un dedo de verdad sobre la fila corta la demo y el deslizar funciona. El círculo tapa lo que tapa un dedo (el monto, parte de «pagué»).
+
+### 6s.3 · El texto (ES y EN, regla 7)
+| Clave | Español | Inglés |
+|---|---|---|
+| `ct_debts3_t` | Atajo para «Ya pagué» | Shortcut for “I paid” |
+| `ct_debts3_b` | En la lista, deslizá una deuda a la izquierda y tocá «Ya pagué». Deslizar solo no anota nada. | In the list, swipe a debt to the left and tap “I paid”. Swiping alone records nothing. |
+
+El inglés lo revisa una persona antes de la beta, como los demás.
+
+### 6s.4 · Es de mentira
+No hace clic, no abre la hoja «Ya pagué» y no escribe en los datos. Solo se guarda lo de siempre del recorrido (`S.tips`, `S.tourStep`). Al terminar, la fila queda como estaba: sin la clase de la demo, sin el círculo y cerrada. El «Ya pagué» de verdad sigue funcionando durante el paso: abre la hoja de siempre y el pago se anota solo si la persona lo guarda.
+
+### 6s.5 · Reducir movimiento y lector de pantalla
+- Con «reducir movimiento»: la fila sale abierta y quieta, con «Ya pagué» a la vista y el círculo quieto encima. Al terminar el recorrido queda cerrada.
+- Lector de pantalla: se lee la tarjeta (ya es `aria-live`); la fila y el círculo de la demo van con `aria-hidden`. El gesto es un atajo; «Ya pagué» sigue en Hoy y en «Pagos de este mes». No comprobado con VoiceOver.
+
+### 6s.6 · La pista vieja (P2, v7.64) se quita
+`swHintDue`, `.sw-hint` y `sw_hint` dejan de salir (`SW_PISTA=false`; el código queda por si se vuelve). No se enseña lo mismo dos veces.
+
+### 6s.7 · Pruebas
+- **Prueba nueva, escrita por otro que no construye** (regla 12), desde este texto: paso al final de Deudas con su número; lista durante el paso; la fila se corre ≥ 100 px con «Ya pagué» visible; el círculo pasa sobre «Ya pagué»; la fila vuelve deslizándose (no de golpe); ninguna hoja abierta y los datos iguales antes y después; con «Listo» y con «Saltar» vuelve el carrusel; la pista vieja no sale; 320×568 en inglés sin que la tarjeta tape la fila; «reducir movimiento»; no sale con todo pagado, con una deuda ni con solo cuotas agrupadas (incluido el caso de una compra a cuotas sola como único pendiente: el marco y la fila de la demo tienen que coincidir o el paso no sale); de noche «Ya pagué» con contraste ≥ 4,5:1. Falla con la v7.70.
+- **tourtest:** recorre también este paso; la demo (animación finita y acotada a 3,7 s) no cuenta en la regla «quieto» de la tarjeta, que sí tiene que quedar quieta. No se acorta la demo para que pase.
+- **v760b d1-06:** con ₡0 de más y dos deudas con pago pendiente, Deudas tiene 2 consejos («Tu plan» y el atajo).
+
+**No comprobado:** iPhone y Safari (Web Animations con `fill`), VoiceOver, que el círculo se lea como un dedo de noche (contraste bajo sobre la fila oscura).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
