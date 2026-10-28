@@ -640,7 +640,7 @@ async def revisar_pasos(R, k, pg, L, esperado, lang='es'):
     R[f'ok_{k}_titulos'] = [c['t'] for c in L] == [e[1] for e in esperado]
     u = L[-1] if L else None
     R[f'ok_{k}_texto_del_atajo'] = bool(u) and u['t'] == TX[lang]['ct_debts3_t'] and u['b'] == TX[lang]['ct_debts3_b']
-    R[f'ok_{k}_el_ultimo_dice_listo'] = bool(u) and u['next'] == await tx_app(pg, 'tour_done')
+    R[f'ok_{k}_el_atajo_es_el_ultimo_y_dice_listo'] = bool(u) and u['t'] == TX[lang]['ct_debts3_t'] and u['next'] == await tx_app(pg, 'tour_done')
     if u and not R[f'ok_{k}_texto_del_atajo']:
         R[f'info_{k}_ultimo'] = u
 

@@ -74,6 +74,16 @@ Si el atajo no sale, las claves que dependen de él quedan en `false` (no faltan
 18. **Herramienta, no app:** en Chromium, un toque pegado al final de un deslizamiento solo frena el gesto y no da «click»; y09 c espera 600 ms
     (una pausa de persona) entre deslizar y tocar «Ya pagué».
 
+## Cómo se probó la prueba
+
+- Con la v7.70 (0f8005f) fallan los 10 casos; ningún `ok_control_*` falla y no hay errores de consola. Lo único que pasa con la v7.70 es lo que
+  6s pide que NO cambie: Hoy igual, los datos iguales y los «no sale» de y06 a–d.
+- Con una maqueta de 6s hecha por quien escribió la prueba (un guion puesto con `V7701_INIT=archivo.js`, fuera del repo; no es la construcción)
+  pasan los 10. Y cada mutante de la maqueta tumba justo lo suyo: la vuelta de golpe (`ok_vuelve_deslizandose`), la demo que se repite
+  (`ok_una_sola_vez`), dejar la lista al terminar (`ok_*_vuelve_carrusel`), arrancar con la tarjeta todavía apareciendo
+  (`ok_quieta_mientras_aparece_la_tarjeta`), terminar sin limpiar la fila (y05 c), atajo con cuotas agrupadas (y06 c), marco que no contiene la
+  compra a cuotas sola (y06 d), una demo que no hace caso al dedo (y09 a) y «Ya pagué» de letra blanca de noche (y08).
+
 ## Lo que esta prueba no ve
 
 iPhone y Safari (Web Animations con `fill`), VoiceOver y el contraste del círculo de noche (6s, «No comprobado»). Los cambios de tourtest y de
