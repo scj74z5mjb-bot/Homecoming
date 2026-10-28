@@ -3107,7 +3107,7 @@ Las cajitas de las hojas son celestes y sin «›» (no abren nada, 66-Q6); las 
 | `pp_q_m` | Una vez al mes | Once a month | P1 A |
 | `pp_q_q` | Por quincena | Twice a month | P1 A |
 | `pp_q_first` | Lo que te llega del 1 al 15 | What you get for the 1st to 15th | P1 A |
-| `pp_ct_mn1_b` | Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por semana con lo que anotaste. Tu ahorro de emergencia sigue aquí, más abajo. | It is what is left of the month for what is not in your essentials, and how much that is per week with what you logged. Your emergency savings are still here, further down. | P1 A; 21 A |
+| `pp_ct_mn1_b` | Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por semana con lo que anotaste. Tu ahorro de emergencia está abajo. | It is what is left of the month for what is not in your essentials, and how much that is per week with what you logged. Your emergency savings are further down. | P1 A; 21 A; última oración como `ct_mn1_b` (6p.6, 26 oct) |
 | `pp_add` | Anotar | Log it | P1 A |
 | `pf_hand` | Anotar a mano | Log it by hand | P1 A |
 | `pf_hand_q` | ¿Cuánto gastaste? | How much did you spend? | P1 A |
