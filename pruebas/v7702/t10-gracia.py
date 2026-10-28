@@ -12,7 +12,12 @@
      «al mes»                                                (pasa con la v7.70.1, que nunca deja de restar; falla si se construye 6t.2 sin b)
   d) lo mismo, reloj 1 dic 2026 (se acabó la gracia) → resta ₡1,208; la lista dice el mes, no «Pagado ✓»                 (falla la lista)
   e) estado con Riteve pagado el 28 oct 2026 CON next = 1: reloj 1 dic 2026 y 30 set 2027 → ₡0, la lista «Pagado ✓» sin «al mes», la hoja ₡0
-     (el 1 oct 2027 con next no se prueba: ver Dudas)                                                                       (falla)
+                                                                                                                             (falla)
+  j) lo mismo después de su cobro (spec 0eb7d84): 1 oct y 30 nov 2027 → resta ₡1,208 y dice «Pagado ✓» (con «al mes»; la hoja con
+     «Todavía no lo pagué»); 1 dic 2027 → la lista dice el mes y la hoja vuelve a «Ya lo pagué»        (falla el 1 oct y el 30 nov)
+  l) Regalos de diciembre pagado el 28 oct 2026: 1 ene 2027 → resta ₡10,000 y dice «Pagado ✓» (con «al mes»); 1 mar 2027 → el mes y
+     «Ya lo pagué»                                                                                (falla el 1 ene; el 1 mar pasa)
+  En c, d, e, j y l la hoja ofrece «Todavía no lo pagué» mientras dice «Pagado ✓» y «Ya lo pagué» cuando no.
   f) Regalos de diciembre (₡120,000), reloj 1 ene 2027 (k = 1): la pregunta dice «Dic. 2026» y «Dic. 2027»; «Guardar» con lo marcado
      → sigue restando ₡10,000                                                                         (falla la pregunta; los montos ya dan)
   g) fuera de la gracia: reloj 15 ene 2027 (k = 4), Riteve sin pagar con un next = 1 viejo → «Ya lo pagué» guarda sin preguntar, borra
@@ -24,7 +29,7 @@ Los textos de la pregunta (A) son los de 6t.2 b, en español. El inglés todaví
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, abrir_gasto, hoja_apartar, cerrar_hoja, money,  # noqa: E402
-                    jsround, anual_pagado, pregunta, tocar_texto_hoja, guardado_js, hoja_abierta, ir)
+                    jsround, anual_pagado, anual_estado, boton_de_hoja, pregunta, tocar_texto_hoja, guardado_js, hoja_abierta, ir)
 import importlib.util  # noqa: E402
 _s = importlib.util.spec_from_file_location('t03', os.path.join(os.path.dirname(os.path.abspath(__file__)), 't03-anio.py'))
 t03 = importlib.util.module_from_spec(_s); _s.loader.exec_module(t03)
@@ -140,19 +145,32 @@ async def caso(nueva):
     R['errores_i'] = errs
     await ctx.close()
 
-    # c, d, e: relojes con el estado puesto
-    for k, reloj, extra in (('c_30nov', '2026-11-30T10:00:00-06:00', {}), ('d_1dic', '2026-12-01T10:00:00-06:00', {}),
-                            ('e_next_1dic', '2026-12-01T10:00:00-06:00', {'next': 1}), ('e_next_30set27', '2027-09-30T10:00:00-06:00', {'next': 1})):
-        y = dict(RITEVE, paid='2026-10-28', **extra)
-        est = est_con(y)
+    # c, d, e, j, l: relojes con el estado puesto (pagado el 28 oct 2026). La hoja ofrece «Todavía no lo pagué» mientras dice «Pagado ✓» y
+    # «Ya lo pagué» cuando ya no (spec 0eb7d84, 6t.2 b: «desde el 1 dic 2027 vuelve a «Ya lo pagué»»).
+    RIT, RIT_N, REG = dict(RITEVE, paid='2026-10-28'), dict(RITEVE, paid='2026-10-28', next=1), dict(REGALOS, paid='2026-10-28')
+    for k, reloj, y, yr, boton in (('c_30nov', '2026-11-30T10:00:00-06:00', RIT, 18708, 'todavia_no'),
+                                   ('d_1dic', '2026-12-01T10:00:00-06:00', RIT, 18708, 'ya_lo_pague'),
+                                   ('e_next_1dic', '2026-12-01T10:00:00-06:00', RIT_N, 17500, 'todavia_no'),
+                                   ('e_next_30set27', '2027-09-30T10:00:00-06:00', RIT_N, 17500, 'todavia_no'),
+                                   ('j_next_1oct27', '2027-10-01T10:00:00-06:00', RIT_N, 18708, 'todavia_no'),
+                                   ('j_next_30nov27', '2027-11-30T10:00:00-06:00', RIT_N, 18708, 'todavia_no'),
+                                   ('j_next_1dic27', '2027-12-01T10:00:00-06:00', RIT_N, 18708, 'ya_lo_pague'),
+                                   ('l_regalos_1ene27', '2027-01-01T10:00:00-06:00', REG, 27500, 'todavia_no'),
+                                   ('l_regalos_1mar27', '2027-03-01T10:00:00-06:00', REG, 27500, 'ya_lo_pague')):
+        est = est_con(dict(y))
         h = fecha(reloj)
         M = modelo_mes(est, h)
         R[f'info_{k}_yr'] = M['yr']
-        R[f'ok_control_{k}_modelo'] = M['yr'] == (17500 if extra else 18708)
+        R[f'ok_control_{k}_modelo'] = M['yr'] == yr and (anual_estado(est['yearly'][1], h) is not None) == (boton == 'todavia_no')
         ctx, pg, errs = await nueva(est=est, reloj=reloj)
         TX = await textos(pg)
         await todo(R, k, pg, est, h, TX)
         await hoja_cajita(R, k, pg, est['yearly'][1], h)
+        await abrir_gasto(pg, est['yearly'][1]['id'])
+        v = await boton_de_hoja(pg, est['yearly'][1]['id'])
+        R[f'info_{k}_hoja_boton'] = v
+        R[f'ok_{k}_hoja_boton'] = v == boton
+        await cerrar_hoja(pg)
         R[f'errores_{k}'] = errs
         await ctx.close()
 

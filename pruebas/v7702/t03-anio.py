@@ -73,7 +73,7 @@ async def revisar_filas_anio(R, k, pg, L, est, TX):
         elif hecho and y.get('once'):
             if f['debajo'] != TX['yv_once']:
                 bien = False
-        else:   # resta: con «{monto} al mes»; la línea dice el mes, o «Pagado ✓» en la gracia (6t.2 b), o cualquiera de las dos si es ambiguo
+        else:   # resta: con «{monto} al mes»; la línea dice «Pagado ✓» en los 2 meses después del cobro que cubre (6t.2 b), si no el mes
             est_y = anual_estado(y, HOY)
             if f['debajo'] != await tx_app(pg, 'per_mo_amt', amount=money(jsround(y['amount'] / 12))):
                 bien = False

@@ -126,9 +126,9 @@ def ultimo_dia_pago(hoy, payday):
 def anual_estado(y, hoy):
     """6t.2 y 6t.5 punto 5 (con la gracia de 6t.2 b, G = 2, y el dato y.next). Devuelve:
       'resta0'  → no resta este mes (una sola vez pagado, o uno de cada año con cubre(y) = Y): la lista dice «Pagado ✓» sin «al mes», la hoja ₡0;
-      'gracia'  → resta round(monto/12) pero la lista dice «Pagado ✓» (con «al mes»): cubre(y) = Y − 1, hoy en la gracia y el pago cayó en la gracia;
-      'ambiguo' → resta, y la línea puede ser «Pagado ✓» o el mes (cubre = Y − 1 y hoy en la gracia, pero el pago no cayó en ella: ver Dudas);
-      None      → resta y la lista dice el mes.
+      'gracia'  → resta round(monto/12) pero la lista y la hoja dicen «Pagado ✓» (la lista con «al mes»): cubre(y) = Y − 1 y hoy en los 2 meses
+                  después de ese cobro (kHoy entre 1 y 2), sin importar cuándo se anotó el pago (spec 0eb7d84, 6t.2 b);
+      None      → resta y la lista dice el mes (la hoja, «Ya lo pagué»).
     k = (mes(f) − M + 12) % 12; ciclo(f) = año(f) + (mes(f) > M ? 1 : 0); cubre = ciclo(f) − (1 ≤ k ≤ 2 y sin next ? 1 : 0);
     Y = el año del próximo mes de cobro (este año si hoy.mes ≤ M; si no, el siguiente)."""
     if not y.get('paid'):
@@ -145,7 +145,7 @@ def anual_estado(y, hoy):
         return 'resta0'
     k_hoy = (hoy.month - M + 12) % 12
     if cubre == Y - 1 and 1 <= k_hoy <= 2:
-        return 'gracia' if (1 <= k <= 2 and not y.get('next')) else 'ambiguo'
+        return 'gracia'
     return None
 
 
@@ -466,6 +466,12 @@ PREGUNTA_JS = r"""()=>{const N=s=>String(s||'').replace(/[  ]/g,' ').replace(
   const ops=clic.filter(b=>/El que pasó|El próximo/.test(N(b.textContent))).filter(b=>![...b.querySelectorAll('button,[role=radio],[role=button]')].some(c=>/El que pasó|El próximo/.test(N(c.textContent))));
   return {texto:N(sh.innerText),opciones:ops.map(b=>({texto:N(b.textContent),marcada:N(b.textContent).includes('✓')||b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-checked')==='true'||(b.querySelector('input')||{}).checked===true})),
     botones:clic.filter(b=>b.tagName==='BUTTON').map(b=>N(b.textContent))}}"""
+
+
+async def boton_de_hoja(pg, yid):
+    """Con la hoja del gasto abierta: 'ya_lo_pague' si ofrece «Ya lo pagué», 'todavia_no' si ofrece «Todavía no lo pagué», None si ninguno."""
+    return await pg.evaluate("""(id)=>{const q=a=>document.querySelector('#sheet [data-action='+a+'][data-id="'+id+'"]');
+      return q('yearly-paid')?'ya_lo_pague':q('yearly-unpaid')?'todavia_no':null}""", yid)
 
 
 async def pregunta(pg):
