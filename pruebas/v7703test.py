@@ -23,12 +23,12 @@ Con la v7.70.1 y la v7.70.2 fallan t01, t02, t03, t05 y t06 (no hay pregunta); t
   t14-parte-completa  terminó con su parte o más: como la v7.70.2 (✓ −₡100,000; la quincena pesa la parte) (control: ya pasa)
   t15-terminas     «Terminás» 15, 15 y 13 meses y «Lo de más va a» sin cambio (control: ya pasa)
   t17-idiomas      X29 y Préstamo sin pagar a 390 y 320, ES y EN (y 320 EN de noche): filas, números, dentro, columna, sin español en EN
-  t16-centimos     APARTE (6t.7 punto 6, pregunta a Wilmer): solo con SOLO=t16; CENTIMOS=menos1 (sin nada) o CENTIMOS=como_hoy
+  t16-centimos     6t.7 punto 6, DECIDIDO «Sí, menos de ₡1» (Wilmer, 28 oct 17:18:31Z): corre con la pasada de siempre, CENTIMOS=menos1 (sin nada); CENTIMOS=como_hoy solo para ver la v7.70.2
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7703test.py [carpeta-de-la-app]      (o APP=carpeta; sin nada: ../app)
   SOLO=t02-si  (o SOLO=t02)          uno o varios (coma); también python v7703/t02-si.py
-  SOLO=t16 [CENTIMOS=como_hoy]      el caso de los céntimos, que no corre en la pasada de siempre
+  SOLO=t16 [CENTIMOS=como_hoy]      solo el caso de los céntimos
   También con la otra letra:  FONTCONFIG_FILE=$PWD/letra-angosta.conf python v7703test.py ...   (nunca FONTCONFIG_FILE vacío)
 """
 import asyncio, importlib, os, sys
@@ -39,11 +39,8 @@ from _v7703 import correr_casos  # noqa: E402
 
 NOMBRES = ['t01-sale', 't02-si', 't03-no', 't04-no-sale', 't05-ingles', 't06-anchos',
            't07-x29', 't08-prestamo', 't09-quincena', 't10-deshacer', 't11-mes-siguiente', 't12-quitar', 't13-si-y-cero', 't14-parte-completa',
-           't15-terminas', 't17-idiomas']
-# 6t.7 punto 6 es una pregunta abierta a Wilmer: t16 solo corre si SOLO lo nombra (y se informa aparte)
-_SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
-if 't16' in _SOLO or 't16-centimos' in _SOLO:
-    NOMBRES.append('t16-centimos')
+           't15-terminas', 't16-centimos', 't17-idiomas']
+# 6t.7 punto 6 quedó decidido («Sí, menos de ₡1», 28 oct 17:18:31Z): t16 corre siempre, con CENTIMOS=menos1 por defecto
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES]
 
 if __name__ == '__main__':
