@@ -50,3 +50,4 @@ Los nombres de las líneas de C («Ayuda a mamá», «Salidas en familia», «So
 - B no pasa: rosado y morado se parecen a simple vista (ΔE 8,0 de día, 5,4 de noche); para daltónicos se confunden dorado con naranja y rosado con verde; el naranja da 2,95:1 sobre la cajita.
 - No probé Figma para esto: sus herramientas aquí no traen un validador de color. Lo ideal sería un color nuevo validado, no uno a ojo.
 - Riesgo pequeño: el dorado de C de noche y el rojo de «faltante» se parecen para daltónicos. Importa solo si quedan uno al lado del otro.
+- **Decisión de Wil, 06:42:29Z: C, paleta nueva.**
