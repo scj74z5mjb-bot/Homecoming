@@ -71,3 +71,70 @@ la hoja ofrece «Ya lo pagué»); `info_*` solo se leen; `errores*` vacíos (con
 
 iPhone y Safari, VoiceOver, si el inglés suena bien (lo lee una persona, 6t.6), la pregunta abierta desde otra hoja que no sea la lista de
 Tu plata, y el respaldo entre dos teléfonos.
+
+---
+
+# 6t.7 · una deuda que termina este mes con menos de su parte cuenta como pagada (t07 a t17)
+
+Escrita desde el texto de 6t.7 (con «Revisión 3», sus puntos 1 a 6, y «Pruebas que se agregan») y 6t.5 puntos 1 y 2 (D', debtsDone, la
+quincena del PRO), por alguien que no construye (regla 12), sin ver el código ni la prueba de quien construye. Los estados y los números
+esperados salen del informe de Revisión 3 (`/mnt/project-files/revision/v770-revision-6t7-2026-10-28.md`) y de sus sondas
+(`v770-pruebas/6t/r3/sonda_6t7.py`, `sonda_6t7_b.py`, con las salidas v0 = v7.70.2 y v2/v3 = la regla puesta a mano); cada caso dice de
+dónde sale cada número. Las comprobaciones son propias: el modelo `modelo_67` (en `_v7703.py`) es `modelo_mes` de v7702 más la regla de 6t.7
+escrita aquí, y no llama a `monthParts` ni a `monthPayments` para saber qué esperar (solo para `info_`).
+
+Reloj fijo 2 oct 2026, 10:00 de Costa Rica (el de Revisión 3), salvo t11 (2 nov 2026). Datos: `base()` de v7702 (salario ₡900,000, lo básico
+₡400,000, ₡100,000 al mes a tres deudas, ahorro ₡20,000 al mes, Marchamo ₡17,500 al mes, día de pago 30). **X29** (v765/t65-p26.py): Visa en
+₡0 con ₡1,000 de su parte de ₡1,033; Tarjeta BAC ₡58,967 y Préstamo ₡40,000 pagados el 1.
+
+## Qué mide cada caso
+
+| Caso | Qué mide | v7.70.2 |
+|---|---|---|
+| t07-x29 | una fila «Pagadas este mes ✓ −₡99,967» (hecha); ₡362,533 (+₡33) en «Tu mes», arriba, Hoy y «Por día»; filas que suman; «Pagos de este mes» con las tres hechas (control) | falla: «Pagado ✓ −₡99,967» + «Por pagar −₡33», ₡362,500 |
+| t08-prestamo | sin el pago del Préstamo: «Pagado ✓ −₡59,967» y «Por pagar −₡40,000»; ₡362,533; «Por pagar» = lo que pide «Pagos de este mes» | falla: −₡40,033 |
+| t09-quincena | PRO por quincena (₡450,000): a) Visa el 10 con ₡1,000 de ₡1,033, Préstamo el 20 sin pagar: cajitas «Primera»/«Segunda» ₡181,283 / ₡181,250 y en su hoja Sale −₡268,717 / −₡268,750, de donde las deudas por mitad son ₡59,967 / ₡40,000; b) X29 con PRO: ₡98,967 / ₡1,000 | falla: ₡60,000 / ₡40,000 y ₡98,967 / ₡1,033 |
+| t10-deshacer | «Ya pagué» de verdad a Visa (₡1,000, «Intereses incluidos» ₡0): sin «¿Pagaste todo?», Visa en ₡0, «Pagadas este mes ✓ −₡99,967», ₡362,533; «Deshacer» (Progreso): lo guardado (deudas, pagos, ahorro, gastos, pago al mes) y la pantalla («Tu mes», arriba, Hoy, «Por día», «Pagos de este mes») exactos como antes | falla solo el paso del pago; el antes y el Deshacer pasan |
+| t11-mes-siguiente | 2 nov: sin fila de Visa en «Pagos de este mes» (₡60,000 + ₡40,000), «Por pagar −₡100,000», ₡362,500 | pasa (control) |
+| t12-quitar | X29 y quitar Visa con la hoja (Deudas → Visa → «Cambiar» → «Quitar de mi plan» → «Sí»): antes «Pagadas este mes ✓»; después su pago sigue con su nombre y hecho, Tarjeta BAC «Faltan ₡33», «Pagado ✓ −₡99,967» + «Por pagar −₡33», ₡362,500 (6t.7 punto 5, aceptado) | falla el «antes»; el «después» pasa |
+| t13-si-y-cero | Tarjeta BAC ₡30,000 (parte ₡30,900): 1) ₡15,000 «Sí, era todo» con la hoja (control: −₡55,000 / −₡29,100, ₡378,400); 2) después un pago regular hasta ₡0, escrito a mano (la app no ofrece «Ya pagué» para una deuda ya pagada este mes: así llega de otro teléfono o de un archivo); 3) lo mismo con la hoja: «No, me falta pagar» y después ₡15,000. En 2 y 3: «Pagado ✓ −₡70,000», «Por pagar −₡29,100» = lo que pide «Pagos de este mes» (Visa), ₡363,400 | fallan 2 y 3 (−₡30,000, ₡362,500) |
+| t14-parte-completa | Visa termina con su parte justa (₡1,033) o con más (₡1,200): «Pagadas este mes ✓ −₡100,000», ₡362,500; c) avalancha con Visa al 10 % pagada entera (₡30,000 contra una parte de ₡8,000, control): en la quincena pesa su parte, ₡60,000 / ₡40,000 | pasa (control) |
+| t15-terminas | «Terminás todo en unos {n} meses» 15 (X29), 15 (Préstamo sin pagar), 13 (marca y ₡0) y «Lo de más va a» Tarjeta BAC, Tarjeta BAC, Visa: sin cambio | pasa (control) |
+| t17-idiomas | X29 y Préstamo sin pagar a 390 y 320, ES y EN, y 320 EN de noche: filas y números, dentro de la pantalla, montos en columna y en un renglón, «−» a 2 px del nombre, nada en español en inglés | falla solo por los números de 6t.7 |
+| t16-centimos | **aparte** (6t.7 punto 6, pregunta a Wilmer). Visa ₡30,000.40 (parte ₡31,000), pago ₡30,000 con intereses ₡0. `CENTIMOS=menos1` (sin nada; lo que recomienda Revisión): sin «¿Pagaste todo?», Visa queda en ₡0.40 y cuenta terminada: −₡85,000 / −₡14,000, ₡363,500. `CENTIMOS=como_hoy`: sale la pregunta (₡31,000, ₡30,000, «tenés ₡1,000 más»), «No» → «Faltan ₡1,000», −₡85,000 / −₡15,000, ₡362,500. En los dos modos, el mismo caso con saldo ₡30,000 justo: −₡85,000 / −₡14,000, ₡363,500 (6t.7 con el umbral aprobado) | menos1 falla; como_hoy: la parte de céntimos pasa, la del saldo justo falla |
+
+Uso: `python v7703test.py [app]` corre t01 a t15 y t17. t16 solo corre con `SOLO=t16` (y `CENTIMOS=como_hoy` si Wilmer dice «No, como hoy»).
+
+## Lecturas del spec (6t.7)
+
+1. **«El recibo»** ya no existe (6t.1: desde la v7.57). Se lee como la hoja «Por día» (la cajita `#mnDay` de Tu plata), cuya primera fila es
+   «Lo que te queda» (Revisión 3 la nombra junto a Hoy: «Hoy, el recibo y "Por día"»). Con el PRO esa cajita no sale y no se mira.
+2. **«Como la ve la persona», la quincena:** la página no muestra «deudas de la primera mitad». Se lee «Sale» de cada mitad en la hoja de
+   «Por quincena» y se le restan lo básico y el año (y el ahorro en la segunda), que son los de 6q: así salen ₡59,967 y ₡40,000.
+3. **Una deuda en ₡0** que pagó «más que su parte» casi no existe: lo de más se guarda como interés y la parte sube con él (la parte es
+   lo pagado). Para ver «pesa su parte» (Revisión 3 punto 2) hace falta una deuda con la parte menor que su saldo (t14 c).
+4. **«Sí, era todo» y después ₡0:** la app no deja anotar otro pago regular en una deuda marcada este mes; el estado se escribe a mano
+   (como en Revisión 3), y aparte se prueba el camino que sí existe («No» y después ₡0, t13 paso 3).
+5. **Pagar dejando la deuda en ₡0** con la hoja de verdad pide escribir «Intereses incluidos» en ₡0 (la hoja propone el interés estimado,
+   ₡33, y con eso Visa quedaría en ₡33). Es lo que hace quien paga el saldo que dice el banco.
+6. **debtsDone** lo dice cada caso (`todas`): X29 sí (las tres pagadas, ₡99,967 ≥ D' − 0,5); los demás no.
+
+## Cómo se probó la prueba (6t.7)
+
+- **Con la v7.70.2** (`w7702c/app`, f296a9af): fallan t07, t08, t09, t10, t12, t13 y t17, cada uno por los números de 6t.7 (los
+  `ok_control_*` pasan; t17 solo falla en filas, números y el recibo, no en lo de los anchos ni el idioma); pasan t11, t14 y t15. t16:
+  menos1 falla (sale «¿Pagaste todo?»); como_hoy pasa la parte de céntimos y falla la del saldo justo (que es 6t.7). Sin errores de consola.
+- **Con las copias de Revisión 3** (`variantes.py` sobre la v7.70.2, fuera del repo): **v2** («en la fila») pasa t07–t15 y t17; **v1** («solo
+  en la suma») falla solo t09 (la quincena: «el −₡33 cae en la otra mitad»); **v3** (umbral < ₡1 solo en monthPayments) falla t16 menos1 por
+  la pregunta («hacen falta los dos»); **v3 + payAsk con < ₡1** pasa t16 menos1; v2 pasa t16 como_hoy.
+- **Mutantes de la copia v2:** la marca siempre, aunque falte menos de ₡1 (Revisión 3 punto 2) → falla t14 c; la fila sin la condición de
+  `monthParts` (Revisión 3 punto 3) → falla t07.
+
+- **Con la construcción** (`w7703/app` @ ac3e0d5, `homecoming-v7.70.3`, copiada aparte antes de correr; sin leer su código): pasan t01 a
+  t15 y t17 (sin errores de consola) y t16 con menos1; t16 con como_hoy falla (la construcción ya trae el umbral de ₡1, que espera el sí de
+  Wilmer). Tiempo: unos 250 s la corrida entera (t07–t17, unos 170 s).
+
+## Lo que esta prueba no ve (6t.7)
+
+iPhone y Safari, VoiceOver, el respaldo entre dos teléfonos (t13 paso 2 escribe el estado a mano), el modo «cubierto» de la bienvenida, las
+compras a cuotas, Armá tu plan (Revisión 3: «no cambia», leído, no corrido), y el aparte del último mes del plan (R6 a, no es 6t.7).
