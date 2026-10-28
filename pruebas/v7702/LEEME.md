@@ -2,7 +2,7 @@
 
 Escrita desde el texto de 6t por alguien que no construye (regla 12, 6t.3), sin ver el prototipo ni la prueba de quien construye.
 Corre con `python v7702test.py` desde `pruebas/` (o un caso: `SOLO=t03-anio` o `SOLO=t03`, o `python v7702/t03-anio.py`).
-Reloj fijo: miércoles 28 de octubre de 2026, 10:00 (Costa Rica), el día del ejemplo de 6t.2; t04 usa otros relojes (31 dic, 1 ene, 31 mar, 1 abr).
+Reloj fijo: miércoles 28 de octubre de 2026, 10:00 (Costa Rica), el día del ejemplo de 6t.2; t04, t07, t08, t10 y t12 h usan otros relojes (los dice cada caso).
 Datos de base: salario ₡900,000, lo básico ₡400,000, pago al mes ₡100,000 en tres deudas (bola de nieve), ahorro al mes ₡20,000, Marchamo
 ₡210,000 en diciembre; día de pago 30 (corte del ciclo: 30 de setiembre). Lo que te queda: ₡362,500.
 
@@ -19,6 +19,9 @@ Datos de base: salario ₡900,000, lo básico ₡400,000, pago al mes ₡100,000
 | t07-mes | 6t.1 (F2) | P del mes de calendario: día de pago 15 (pagos antes y después del 15, uno del mes pasado después del día de pago), día de pago 30 (uno del 30 de setiembre), el 31 dic con reloj el 15 ene (P = 0) y con un pago de enero, una deuda quitada, un «extra» | d pasa (como hoy); a, b, c, e, f, g fallan |
 | t08-bordes | 6t.1 (F3), 6t.2 (m3, m4, F6) | ₡0.30 de ₡20,000 y $0.30 de $50 (una fila), $0.60 de $50 (dos: −$1 y −$49), un pago de ₡0.40 (una fila); ₡95,001 ÷ 12 = ₡7,917 (no 7,916); pagado el último día de su mes de cobro: ₡0 ese día y vuelve al día siguiente (diciembre y marzo); la hoja (F6) | a, b, d, e, g, i pasan (como hoy; tumban a m3 y m4); c, f, h, j fallan |
 | t09-quincena | 6t.2 | PRO con «Por quincena» (₡450,000 del 1 al 15) y sin deudas: «Primera» y «Segunda» (#pfQ1, #pfQ2) = a1 − (e1 + y1) y a2 − (e2 + y2 + fm), y1 = ⌊yr ÷ 2⌋; se mueven con «Ya lo pagué» y vuelven con «Todavía no lo pagué»; q1 + q2 = lo que te queda | a, c pasan; b falla |
+| t10-gracia | 6t.2 b (A), 6t.5 punto 5 | Riteve de setiembre (₡14,500 → ₡1,208): «Ya lo pagué» el 28 oct pregunta «¿De cuál setiembre es este pago?» con «✓ El que pasó · Set. 2026 · Seguís apartando» (marcada), «El próximo · Set. 2027 · Dejás de apartar» y «Guardar», sin guardar nada antes; «El que pasó» guarda paid sin next y sigue restando ₡1,208 («Pagado ✓» con «₡1,208 al mes», la hoja ₡1,208); «El próximo» guarda next = 1 y resta ₡0; «Todavía no lo pagué» borra paid y next; la gracia el 30 nov (sigue «Pagado ✓») y el 1 dic (ya no); con next = 1 el 1 dic y el 30 set 2027, ₡0; Regalos el 1 ene 2027 («Dic. 2026», «Dic. 2027»); fuera de la gracia (15 ene) no pregunta y borra un next viejo; en su mes (20 set) no pregunta y resta ₡0 | c pasa (la v7.70.1 nunca deja de restar; la tumba un 6t.2 sin gracia); a, b, d, e, f, g, h, i fallan |
+| t11-pagaste-todo | 6t.4 B, 6t.5 puntos 1–4, 7, 8 | con la hoja de «Ya pagué» de verdad (Hoy → «Pagos de este mes» → la deuda → «Ya pagué»), deudas al 0 %: Tarjeta B ₡20,000 de su parte de ₡45,000 → «¿Pagaste todo lo de Tarjeta B este mes?», «Según tu plan» ₡45,000, «Pagaste» ₡20,000, «Sí, era todo», «No, me falta pagar», «Si era todo, tenés ₡25,000 más para gastar este mes.», sin el formulario y sin nada guardado; «Sí» guarda el pago como se escribió con all: 1 y D' = 75,000 («Pagado ✓» −₡20,000, «Por pagar» −₡55,000, ₡387,500 en Tu mes, arriba y Hoy); Deshacer quita pago y marca; «No» guarda sin marca; ₡5,000 (menos del mínimo) no pregunta y ₡10,000 (el mínimo) sí; la deuda por terminar (₡20,000, mín. ₡20,000, paga ₡15,000) no pregunta; con fecha del mes pasado no pregunta; «Me cayó plata extra» no pregunta; «Terminás» sube un mes con «Sí» (10 → 11 en la maqueta) | e, h pasan (como hoy); a, b, c (las dos filas de 6t.1), c2, d (las dos filas), f, g fallan |
+| t12-marca | 6t.5 puntos 1, 2, 6, 8 | la marca all: 1 puesta en los datos: una (D' 75,000); dos pagos en el mes con la marca en el segundo; dos deudas marcadas (D' 55,000: −₡30,000 / −₡25,000); el resto pagado después (D' = D); pagado de más después de la marca (máx(0, …): D' = D); la deuda marcada y quitada (no resta); la marca del mes pasado (no vale); todas las filas pagadas con la marca («Pagadas este mes ✓» −₡75,000); con el PRO la barra de deudas 26.7 % y 100 % (lo pagado ÷ D') y la quincena (₡211,250 y ₡176,250, dB = D' − dA); el mes siguiente vuelve D; okShared y okFile aceptan next 1 y all 1 y rechazan 2, «1» y true | f, h pasan (como hoy); a, b, c, d, e, k (las dos filas de 6t.1), g, i, j fallan |
 
 Claves: `ok_*` deben ser verdaderas; `ok_control_*` muestran que el caso llega a donde mide; `info_*` solo se leen; `errores*` vacíos.
 En cada estado, `revisar_mes` pone: `ok_*_filas_como_6t` (título, línea chica, monto y ok de cada fila, en orden), `ok_*_filas_suman_lo_que_te_queda`
@@ -28,12 +31,20 @@ con una pareja a medias, `ok_*_{ahorro|deudas}_pareja_suma_exacta` y `ok_*_{ahor
 
 ## De dónde salen los números
 
-De `modelo_mes` y `anual_pagado` en `_v7702.py`, escritos desde 6t con el estado crudo: no se llama a `yearlyMonthly`, `monthParts`, `yrDone`,
-`freeCash` ni `monthPayments`. Lo que te queda = salario − lo básico − (D con deudas con saldo, o lo pagado desde el último día de pago sin ellas)
+De `modelo_mes` y `anual_estado` en `_v7702.py`, escritos desde 6t con el estado crudo: no se llama a `yearlyMonthly`, `monthParts`, `yrDone`,
+`freeCash` ni `monthPayments` para esperar un número. Lo que te queda = salario − lo básico − (D con deudas con saldo, o lo pagado desde el último día de pago sin ellas)
 − fm − Σ(pagado en el ciclo ? 0 : round(monto/12)). P de la pareja de deudas: los pagos sin «extra» del mes de calendario hasta hoy, también de
-deudas quitadas, redondeado (F2). A: las entradas positivas desde el último día de pago; con round(a) = 0, como A = 0 (F3). «Pagado en el ciclo» de uno de cada año con mes M: la fecha de pago es el 1 del mes siguiente al M anterior o después (el
-ejemplo de 6t.2: diciembre pagado el 28 oct 2026 → ₡0 hasta el 31 dic 2026, ₡10,000 desde el 1 ene 2027; t04 comprueba que el modelo da eso).
-«Todas pagadas» (`debtsDone`) no se modela: el caso lo sabe por cómo armó los pagos (t02 e).
+deudas quitadas, redondeado (F2). A: las entradas positivas desde el último día de pago; con round(a) = 0, como A = 0 (F3).
+Un gasto de cada año (`anual_estado`) sigue 6t.5 punto 5 al pie de la letra: con mes de cobro M y fecha de pago f, k = (mes(f) − M + 12) % 12,
+ciclo(f) = año(f) + (mes(f) > M ? 1 : 0), cubre = ciclo(f) − (1 ≤ k ≤ 2 y sin next ? 1 : 0), Y = el año del próximo mes de cobro (este año si
+mes(hoy) ≤ M); resta 0 si cubre = Y; «Pagado ✓» también si cubre = Y − 1 y kHoy está entre 1 y 2 (el ejemplo de 6t.2: diciembre pagado el
+28 oct 2026 → ₡0 hasta el 31 dic 2026, ₡10,000 desde el 1 ene 2027; Riteve de setiembre pagado el 28 oct 2026 → sigue ₡1,208 y «Pagado ✓»
+hasta el 30 nov). «Todas pagadas» (`debtsDone`) no se modela: el caso lo sabe por cómo armó los pagos (t02 e, t12 g).
+Con la marca «Sí, era todo» (t11, t12): `modelo_mes(..., partes=...)` recibe la parte del plan de cada deuda marcada, escrita a mano en el caso desde
+la regla de bola de nieve con deudas al 0 % (Tarjeta A 30,000, Tarjeta B 45,000, Préstamo C 25,000); resto = máx(0, round(parte − pagado este mes
+sin «extra»)), solo deudas vivas con un pago all: 1 de este mes; D' = D − Σ resto; 6t.1 y lo que te queda usan D'. Que la app reparta igual es un
+`ok_control_partes` (lee `monthPayments()` solo para ver que el escenario está bien armado, no para esperar nada); las filas de `monthPayments()`
+salen en `info_*_partes_app`. «Terminás» (t11 g) no se calcula: se compara con la misma app sin la marca (n(Sí) = n(No) + 1, ver t11).
 
 ## Cómo encuentra las cosas (sin clases ni ids nuevos)
 
@@ -43,6 +54,14 @@ del PRO son `.pfbar` con `--c:var(--ring-2)` (deudas) o `--ring-3` (ahorro). Si 
 sin `.row-btn`), la prueba falla y hay que decidir cuál cambia; 6t dice «dos filas» y «la clase ok de hoy», así que se leen como filas de hoy.
 Lo que te queda, además: `#moneyCard .big` (arriba de Tu plata) y `#untilCard .num` (Hoy). Gastos del año: `#yearlyCaj .num` y las filas
 `[data-action=yearly-view]` de `#yearlyCard`; «lo de debajo del monto» es el `<small>` dentro de `.amt`.
+
+Las dos preguntas (t10, t11) se leen por su texto, sin clases ni ids: el texto de `#sheet` (innerText, sin distinguir mayúsculas en las etiquetas de
+las cajitas, que pueden ir en mayúsculas por CSS), lo tocable más chico que contiene «El que pasó», «El próximo», «Guardar», «Sí, era todo» o «No, me
+falta pagar» (`button`, `[role=button]`, `[role=radio]`, `label`), y «marcada» = tiene «✓», `aria-pressed`/`aria-checked` true o un radio marcado.
+Para pagar se usa el camino de hoy: el «Ya pagué» de la tarjeta de Hoy si es la deuda que sigue; si no, Hoy → «Pagos de este mes» (`[data-action=month]`)
+→ la deuda (`mp-pick`) → «Ya pagué» (`[data-action=pay]`); en la hoja, `#pTotal`, `#pDate` y `[data-action=pay-confirm]`. El pago extra: `[data-action=extra]`,
+`#xAmt`, `#xDebt`, `[data-action=extra-confirm]`. Deshacer: `[data-action=undo-pay]` en Progreso y `#confirmYes`. «Terminás todo en unos {n} meses»
+se busca en el texto de Deudas. Lo guardado se lee de localStorage.
 
 ## Dudas del spec
 
@@ -58,24 +77,51 @@ Las dudas 1 a 4 de la primera versión (el recibo, fm = 0 con algo apartado, el 
    diga «al mes» ni el monto al mes, y deja pasar cualquier otra cosa (o nada).
 4. **«Sin texto nuevo» y la línea «Pagadas {n} de {m}».** Con dos filas, la primera dice «Pagado ✓» y la segunda «Por pagar»; ya no sale «Pagadas 1
    de 3». La prueba lo exige así, como dice la tabla.
-5. **La quincena sin deudas (t09).** Se prueba sin deudas para que dA y dB sean 0 y la cuenta de 6q N6 no dependa de monthPayments. Con deudas la
-   quincena no se mira aquí.
+5. **La quincena sin deudas (t09).** Se prueba sin deudas para que dA y dB sean 0 y la cuenta de 6q N6 no dependa de monthPayments. Con deudas
+   solo se mira en t12 i, armado para que la parte de lo que vence hasta el 15 (Tarjeta A) no tenga marca: así dA = 30,000 se lea como se lea x.plan.
+6. **«Pagado ✓» después de la gracia: la fórmula y la frase no dicen lo mismo.** 6t.5 punto 5 dice «Pagado ✓» si cubre = Y − 1 con kHoy entre 1 y 2,
+   sin pedir que el pago haya caído en la gracia; 6t.2 b dice «si cayó en la gracia y hoy todavía estamos dentro de esos 2 meses». Ejemplos donde
+   difieren: Regalos de diciembre pagado el 28 oct 2026 y mirado el 1 ene 2027 (la fórmula dice «Pagado ✓», la frase no); Riteve pagado el 28 oct
+   2026 con «El próximo» y mirado el 1 oct 2027 (la fórmula dice «Pagado ✓» de un pago de hace un año). La prueba acepta las dos en esos casos
+   (`anual_estado` da 'ambiguo') y no prueba el 1 oct 2027. Hace falta que el spec diga cuál.
+7. **El inglés de las dos preguntas no está escrito** (6t.2 b y 6t.4 lo dejan para después): t10 y t11 solo miran el español. Cuando esté, hay que
+   agregar el caso en inglés y la paridad del diccionario la ve invariantes.py.
+8. **«Ya anotaste el de {mes corto} {año} el {fecha}.»** espera el sí de Wilmer (6t.2 b): no se prueba. Tampoco qué dice la hoja del gasto en la
+   gracia, además de «Apartá al mes» (que se lee como ₡1,208, porque la cuenta lo sigue restando).
+9. **«Pagaste · {lo pagado este mes}»** se lee como lo pagado este mes contando el pago que se está anotando (como decía la propuesta, «con este
+   pago»). En t11 no hay pagos antes en el mes, así que es el mismo monto; la suma con pagos anteriores se ve en el `{resto}` de la línea (t12 b no
+   pasa por la hoja).
+10. **Qué pasa después de «Sí» o «No».** El spec no dice si la hoja se cierra o vuelve a «Pagos de este mes»: la prueba solo pide que la pregunta
+   se vaya y que el formulario de «Ya pagué» ya no se vea.
+11. **«Terminás» y el interruptor.** La prueba lee `MARCA_MUEVE_PLAN` como variable global: si vale false espera n(Sí) = n(No); si es true o no
+   existe (o vive dentro de una función), espera n(Sí) = n(No) + 1, que es lo que se construye según 6t.5 punto 7. El número exacto no se espera:
+   solo la diferencia, que sale de la regla (950,000 en vez de 900,000 a ₡100,000 al mes).
+12. **Lo que no se prueba de 6t.4:** los pagos de la bienvenida (`pre`), el pago que salda la deuda con una parte mayor que el pago (con deudas al
+   0 % la parte nunca pasa del saldo), las compras a cuotas (6t.4 pregunta si entran y el spec no lo contestó), la fusión del respaldo con la marca
+   y `monthParts({budget})` de Armá tu plan con D.
 
 ## Cómo se probó la prueba
 
-- Con la v7.70.1 (275803e): ver la tabla; los 9 casos fallan, con la letra del contenedor y con la angosta. Ningún `ok_control_*` falla y no hay
-  errores de consola. Lo que pasa con la v7.70.1 es lo que 6t deja como hoy.
+- Con la v7.70.1 (275803e): ver la tabla; los 12 casos fallan, con la letra del contenedor y con la angosta, con los mismos subcasos. Ningún
+  `ok_control_*` falla y no hay errores de consola. Lo que pasa con la v7.70.1 es lo que 6t deja como hoy.
 - Con una maqueta de 6t hecha por quien escribió la prueba (un guion puesto con `V7702_INIT=archivo.js`, fuera del repo; no es la construcción)
-  pasan los 9, con las dos letras. Cada mutante de la maqueta tumba lo suyo:
-  - m3 (`Math.floor` en monto ÷ 12): t08 e y j, t09; m4 (el pago del último día del mes de cobro cuenta para el ciclo siguiente): t08 g e i;
-  - P desde el último día de pago (la lectura vieja de F2): t07; sin F3: t08 a y b; la primera fila con `Math.floor(a)`: t05 a;
-  - la hoja con el monto de antes (sin F6): t03, t04 y t08 `*_hoja_apartar*`; la regla vieja de `yearlyMonthly`: t03, t04, t05 e, t08, t09;
-  - redondear cada fila de la pareja por su lado (t05 a), la barra del PRO en las dos filas (t01 g, t02 i), la primera fila que abre otra cosa
-    (`*_las_dos_abren_lo_mismo`), el corte con «>» en vez de «≥» (t01 d), sin la pareja del ahorro (t01) o de las deudas (t02, t07), la pareja
-    también sin deudas con saldo (t02 h) y la lista del año con «al mes» (t03, t04, t08 `*_lista_anual_como_la_cuenta`).
-- Tiempos (este contenedor): unos 3 min 30 s la corrida entera, con cualquiera de las dos letras (t06, 60 s; los otros, 8 a 31 s).
+  pasan los 12, con las dos letras. La maqueta hace la regla de 6t.5 punto 5, las dos preguntas en la hoja, la marca en `monthPayments`, D' en
+  `monthParts().debt`, `debtsDone` con D', «Terminás» con la marca y los validadores. 36 mutantes, cada uno tumbado por lo suyo:
+  - de Revisión 1: m3 (`Math.floor` en monto ÷ 12): t08 e y j, t09; m4 (un pago en el mes de cobro cuenta para el ciclo siguiente): t08 f a i;
+    P desde el último día de pago: t07; sin F3: t08 a y b; la primera fila con `Math.floor(a)` o cada fila redondeada por su lado: t05 a; la hoja
+    sin F6: t03, t04, t08; la regla vieja de `yearlyMonthly`: t03, t04; la barra del PRO en las dos filas: t01 g, t02 i; la primera fila que abre
+    otra cosa: t01, t02; el corte con «>»: t01 d; sin la pareja del ahorro: t01; sin la de deudas: t02, t07; la pareja también sin deudas con
+    saldo: t02 h; la lista del año con «al mes»: t03, t04, t08;
+  - de 6t.2 b: sin pregunta: t10 a, b, f; next sin efecto: t10 b, e; sin gracia (cuenta para el próximo siempre): t10 a, b, c, d, f; next que no se
+    borra: t10 g, i; el año de las cajitas corrido uno: t10 a, f; guardar antes de «Guardar»: t10 a;
+  - de 6t.4 y 6t.5: sin pregunta: t11 a, b, c2, f, g; el mínimo con el saldo de después: t11 d; sin mirar la fecha: t11 e; guardar antes de tocar:
+    t11 a, b, c2, f, g; «Sí» que anota la parte (la A): t11 a, f, g; «Sí» sin marca: t11 a, f, g; «Terminás» que no se mueve: t11 g; sin D':
+    t11 a, g, t12 a, b, c, g, i; la marca de cualquier mes: t12 f, h; la deuda quitada que resta: t12 e; sin máx(0, …): t12 k; `debtsDone` con D:
+    t12 g; sin validadores: t12 j.
+- Tiempos (este contenedor, cuatro núcleos y tres corridas a la vez): unos 6 min la corrida entera, con cualquiera de las dos letras (t06, 61 s;
+  t10, 46 s; t11, 50 s; t12, 31 s; los otros, 8 a 31 s).
 
 ## Lo que esta prueba no ve
 
-iPhone y Safari (6t, «No comprobado»), VoiceOver, la quincena con deudas y las pruebas viejas que modelan la regla vieja de `yearlyMonthly`
-(6t.3: las pone al día quien construye).
+iPhone y Safari (6t, «No comprobado»), VoiceOver, el inglés de las dos preguntas, la quincena con deudas fuera de t12 i, lo de la duda 12 y las
+pruebas viejas que modelan la regla vieja de `yearlyMonthly` o de `monthParts` (6t.3: las pone al día quien construye).

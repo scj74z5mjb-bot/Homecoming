@@ -18,7 +18,7 @@ En cada paso: filas = modelo, suma exacta, «Lo que te queda», arriba y Hoy. Ma
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, RELOJ, solo_este, ir, cerrar_hoja, tx_app, money, jsround,  # noqa: E402
-                    anual_pagado, guardado_js, hoja_apartar)
+                    anual_pagado, anual_estado, guardado_js, hoja_apartar)
 
 HOY = fecha(RELOJ)
 ANUAL = [{'id': 'r1', 'name': 'Regalos de diciembre', 'amount': 120000, 'month': 12},
@@ -73,8 +73,13 @@ async def revisar_filas_anio(R, k, pg, L, est, TX):
         elif hecho and y.get('once'):
             if f['debajo'] != TX['yv_once']:
                 bien = False
-        else:
-            if f['linea'] == pagado or f['debajo'] != await tx_app(pg, 'per_mo_amt', amount=money(jsround(y['amount'] / 12))):
+        else:   # resta: con «{monto} al mes»; la línea dice el mes, o «Pagado ✓» en la gracia (6t.2 b), o cualquiera de las dos si es ambiguo
+            est_y = anual_estado(y, HOY)
+            if f['debajo'] != await tx_app(pg, 'per_mo_amt', amount=money(jsround(y['amount'] / 12))):
+                bien = False
+            if est_y == 'gracia' and f['linea'] != pagado:
+                bien = False
+            if est_y is None and f['linea'] == pagado:
                 bien = False
     R[f'info_{k}_lista_anual'] = info
     R[f'ok_{k}_lista_anual_como_la_cuenta'] = bien
