@@ -28,12 +28,12 @@ from _v765 import solo_este, estado, deuda, pago, esperar, money, RENGLONES_JS  
 
 TX = {'es': {'f3': 'Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.', 'f3c': 'Sin intereses: todo lo que pagás baja la deuda.',
              'over': 'Este pago no alcanza para los intereses del mes', 'more': 'Cambiar intereses o fecha', 'more_c': 'Cambiar la fecha',
-             'sum': 'Intereses {interes} · {date}', 'sum_i': 'Intereses y pólizas {interes} · {date}', 'sum_c': 'Fecha: {date}',
+             'sum': 'Intereses {interes} · {date}', 'sum_i': 'Intereses y pólizas {interes} · {date}', 'sum_c': '{date}',
              'b': 'Bajó la deuda', 'h': 'Horas a casa', 'tot': 'Total pagado', 'sub': 'Homecoming nunca mueve plata, solo anota.',
              'bad': 'Los intereses y las pólizas no pueden ser más que el pago.', 'debe': 'Zapatos debe ₡100,000.', 'u2': 'Calculado con tu tasa'},
       'en': {'f3': 'What you pay above the interest lowers your debt and brings hours home.', 'f3c': 'No interest: everything you pay lowers the debt.',
              'over': "This payment doesn't cover this month's interest", 'more': 'Change interest or date', 'more_c': 'Change the date',
-             'sum': 'Interest {interes} · {date}', 'sum_i': 'Interest and insurance {interes} · {date}', 'sum_c': 'Date: {date}',
+             'sum': 'Interest {interes} · {date}', 'sum_i': 'Interest and insurance {interes} · {date}', 'sum_c': '{date}',
              'b': 'Lowered the debt', 'h': 'Hours home', 'tot': 'Total paid', 'sub': 'Homecoming never moves money, it only records.',
              'bad': 'Interest and insurance cannot be more than the payment.', 'debe': 'Zapatos owes ₡100,000.', 'u2': 'Worked out with your rate'}}
 FECHA = {'es': '2 de octubre de 2026', 'en': 'October 2, 2026'}

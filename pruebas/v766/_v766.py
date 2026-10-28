@@ -42,7 +42,7 @@ TX = {
            'ing_month': 'Each month', 'ing_agui': 'Aguinaldo', 'ing_agui_when': 'arrives in December', 'ing_quin': 'If you are paid twice a month, add both.',
            'ing_sug_h': 'With your aguinaldo, I suggest', 'ing_sug_fund': 'To your savings', 'ing_sug_debt': 'To {name}', 'ing_sug_you': 'For you',
            'f_salary': 'What comes in each month', 'f_payday': 'Payday', 'agui_amount': 'Aguinaldo amount', 'r_change': 'Change', 'save': 'Save',
-           'eb_until': 'Until payday', 'mn_left_eb': 'What you have left', 'brk_income': 'What comes in each month', 'set_leave_q': 'Leave without saving?',
+           'eb_until': 'Until payday', 'mn_left_eb': 'What you have left', 'brk_income': 'Monthly income', 'set_leave_q': 'Leave without saving?',
            'f_hours_w': 'Hours you work a week'},
 }
 # U6, tabla «Textos» (sin ob_h_note_d1 ni ob_h_note_dn: C29). «No sé» / «I don't know» con espacio duro (U+00A0).

@@ -16,7 +16,8 @@ from _v766 import solo_este, diccionario, estado, deuda, poner, a_pestana, tx, T
 CLAVES = ['day_eb', 'day_sub', 'day_about', 'day_days', 'day_per', 'day_round', 'day_close', 'ct_mn1_b', 'ct_mn1n_b', 'ing_month', 'ing_agui',
           'ing_agui_when', 'ing_quin', 'ing_sug_h', 'ing_sug_fund', 'ing_sug_debt', 'ing_sug_you']
 # frases que pueden decir «semana» porque son de horas de trabajo (U6) o ya lo decían antes de la v7.66 sin hablar de plata
-PERMITIDAS = {'ob_h_q', 'ob_h_label', 'f_hours_w', 'ob_reveal_hint_h', 'tip11', 'ob_h_err', 'ob_h_lead'}
+PERMITIDAS = {'ob_h_q', 'ob_h_label', 'f_hours_w', 'ob_reveal_hint_h', 'tip11', 'ob_h_err', 'ob_h_lead',
+              'pp_off_1', 'px_wk_eb', 'pp_ct_mn1_b'}   # v7.70, spec 6q: «Por semana» vuelve solo con el PRO prendido
 
 
 async def caso(nueva):

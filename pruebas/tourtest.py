@@ -27,7 +27,25 @@ CHROME=_os.environ.get('CHROME') or None
 #           la página no vuelve para atrás (ronda 1 del adversario)
 #   aparece: la tarjeta del recorrido (con más de 5 % de opacidad) nunca pasa por encima del marco, tampoco al abrir ni al pasar de paso (ronda 3);
 #           la copia de la que se va (140 ms desvaneciéndose) se cuenta aparte
-#   girar: girar el teléfono con un paso abierto: el marco va de una vez a su lugar, pegado en cada cuadro como se pinta (ronda 3)
+#   girar: girar el teléfono con un paso abierto: el marco va de una vez a su lugar, pegado en cada cuadro como se pinta (ronda 3).
+#           v7.70: los cuadros de un tamaño nuevo que se pintan ANTES del primer aviso del ResizeObserver de la prueba (la app todavía no pudo enterarse
+#           del giro) son dudosos: se cuentan aparte y no fallan. Desde el cuadro que trae el aviso, todos cuentan con el mismo límite de 1 px.
+#           Si un tamaño nuevo nunca trae el aviso, falla (sin_aviso)
+#   final (Hoy): v7.70: el salto por cuadro se mide por tiempo. Si entre dos cuadros pasó más de 1,5 veces el intervalo normal (la mediana de esa
+#           misma grabación), el navegador se saltó cuadros: el salto de ese par se compara con el límite (1/3 del camino) por intervalo / normal.
+#           En un cuadro normal el límite sigue igual. Los 8 cuadros con movimiento como mínimo también se cuentan por tiempo (cuánto duró, en
+#           cuadros normales). Solo se excusa el hueco del navegador: si durante el deslizado hubo una tarea larga de la página (> 50 ms, 'longtask'),
+#           el salto se compara crudo y los cuadros se cuentan uno por uno (revisión del 27 oct: una espera de 70 ms de la app pasaba). Límite: un atasco
+#           de la página de 25–50 ms queda bajo el umbral de 'longtask' y sigue excusado. El JSON trae intervalo normal, peor intervalo, salto crudo,
+#           salto normalizado, cuadros por tiempo, tareas largas y si se excusaron los huecos
+#           Verificado el 27 oct (con lo de las tareas largas): 4 de 4 corridas completas (antes, sin esa regla, 12 de 12). Sonda de huecos (320 claro,
+#           40 repeticiones): sin huecos 40/40; con el proceso de la página detenido 35–100 ms por el sistema (SIGSTOP), 38/40: las 2 que fallan son las
+#           que el sistema detuvo en medio de una tarea y la tarea quedó de más de 50 ms (cuenta como de la página). Con una espera de la página inyectada
+#           (setTimeout), 28/40: con 70 y 100 ms es tarea larga y falla (4 pasan porque el atasco llegó tarde y el salto crudo no pasó de 1/3). Una espera
+#           desde DevTools (Runtime.evaluate) no sale como tarea larga y se excusa (40/40). Fallan como deben: «Listo» que salta 400 px en un cuadro, el
+#           deslizado en 120 ms, el deslizado de 100 ms parejo (solo por los 8 cuadros: 7 por tiempo), la app que se traba 70 ms tras el toque, el marco
+#           2 px corrido, la tarjeta de 20 s y el marco colocado 150 ms después del aviso del giro. Límite medido: el salto de 400 px que cae justo en un
+#           cuadro que el sistema alargó se excusa (1 de 40 con SIGSTOP: 497 px en 51 ms)
 #   baja: pantalla muy baja (acostado ~300 px): al menos 120 px de marco o ninguno, y la tarjeta entera en la pantalla sin tapar el marco (ronda 3)
 #   carretes: el borde de abajo del marco no se mueve en ningún cuadro (ronda 3 del adversario); desde la v7.61 con D y con una E guardada (que ya no rueda: W23)
 # SOLO=pegado|quieto|sigue|animacion|reducir|tuplan|formas|chica|tarrito|final|carretes|aparece|girar|baja corre una parte. Sale con error si algo falla; imprime JSON con el detalle.
@@ -92,6 +110,80 @@ def a_la_vista(f):
   # «Saltar» y «Siguiente» enteros dentro de la pantalla y sobre las pestañas
   return all(b[1]>=0 and b[3]<=f['tabs']+1 and b[0]>=0 and b[2]<=f['vw'] for b in (f['sk'],f['nx']))
 
+# v7.70 · «quieto»: el paso abierto terminó de llegar. Antes «girar» y «final» empezaban a medir a una hora fija (900 y 700 ms) y el paso
+# todavía se estaba moviendo: abrir un paso lejos es un viaje de 650 ms más 200 ms de encendido (el de Deudas a 440 × 720 terminaba a los
+# 903–924 ms, y a 1,057 con la CPU 4 veces más lenta), y «Siguiente» en Tu plata es 120 + 550 ms de viaje que terminaban a los 691–710 ms,
+# con la grabación empezando a los 711–714. Con la máquina cargada, «girar» contaba el encendido del paso como animación del giro (el cuadro 0,
+# antes de girar) y «final» contaba lo que le faltaba al viaje al paso 2 como si «Listo» moviera la página (21 px en una corrida; con la CPU
+# 4 veces más lenta, 3 px y 60 px, y al empezar a grabar la página iba en 539 de 542 y en 248 de 480). Quieto: ninguna animación
+# que termina corriendo en la página (la manito «tocá aquí», que se repite sin fin, es parte del paso quieto), sin viaje ni desplazamiento del
+# recorrido, la tarjeta sin transform y con opacidad 1, y la página, el marco y la tarjeta iguales 3 cuadros seguidos. Si no queda quieto en
+# 3 s, falla (termina: false). Mismas medidas y mismos umbrales que antes: lo que se mide después no cambió
+QUIETO="""(()=>{const c=document.getElementById('tour');if(tourI<0||!c||c.hidden)return false;
+  const corre=document.getAnimations().filter(a=>(a.playState==='running'||a.pending)&&!(a.effect&&a.effect.getComputedTiming().iterations===Infinity)).length,cs=getComputedStyle(c),
+    L=document.getElementById('tourLayer'),a=document.querySelector('.tour-c0'),z=document.querySelector('.tour-c3'),cr=c.getBoundingClientRect(),
+    mq=L&&!L.hidden&&a&&z?(p=>{const q=z.getBoundingClientRect();return [p.left,p.top,q.right,q.bottom];})(a.getBoundingClientRect()):[],
+    key=[tourI,tourTab,typeof pgY==='function'?pgY():scrollY,innerWidth,innerHeight,...mq,cr.left,cr.top,cr.right,cr.bottom].join(',');
+  if(corre||tourScB||tourVjOn||cs.transform!=='none'||cs.opacity!=='1'){window.__quieto=null;return false;}
+  if(!window.__quieto||window.__quieto.key!==key){window.__quieto={key,n:1};return false;}
+  return ++window.__quieto.n>=3;})()"""
+# v7.70 · «final» de Hoy: cada cuadro con su hora [hora del cuadro, dónde está la página, reloj al anotar]. El primero se toma al llamar (antes de tocar
+# «Listo»); los demás, lo que queda en la página DESPUÉS de todos los requestAnimationFrame de ese cuadro (lo que se pinta), con la hora que recibe el cuadro
+# (la misma con que la app calcula dónde va). Para eso la prueba envuelve requestAnimationFrame mientras graba: cada llamado (de la app o de la prueba)
+# anota al terminar, y de cada cuadro queda la última anotación (como «el último del cuadro» de «girar»). Medido con huecos inyectados: leyendo solo en el
+# requestAnimationFrame de la prueba, unas veces la app corría antes y otras después y el salto caía en el par equivocado (el cuadro que llegaba tarde,
+# 42 ms después, leía 600 y el siguiente, 6 ms después, 350). Leer al final del cuadro con un ResizeObserver tampoco sirvió: forzarlo en cada cuadro hacía
+# que el navegador perdiera 3 cuadros cada 400 ms (20 de 20 repeticiones con huecos de 48 ms; leyendo en requestAnimationFrame, 1 de 20)
+CUADROS_HOY="""(()=>{const Y=()=>(typeof pgY==='function'?pgY():scrollY),R=window.__rafR||(window.__rafR=window.requestAnimationFrame.bind(window));
+  window.__s=[];window.__sOn=true;{const t0=performance.now();__s.push([t0,Y(),t0]);}
+  const anota=ts=>{if(!window.__sOn)return;const u=__s[__s.length-1];if(__s.length>1&&u[0]===ts){u[1]=Y();u[2]=performance.now();}else __s.push([ts,Y(),performance.now()]);};
+  window.requestAnimationFrame=cb=>R(ts=>{try{cb(ts);}finally{anota(ts);}});
+  (function l(ts){if(ts!==undefined)anota(ts);if(__s.length<70)R(l);else{window.__sOn=false;window.requestAnimationFrame=R;}})();})()"""
+# cuánto tarda el toque de «Listo» en la página (del inicio del clic hasta la tarea siguiente; solo para leer) y las tareas largas de la página
+# (> 50 ms, PerformanceObserver 'longtask') desde antes del toque: [inicio, duración]. Estas sí deciden (salto_hoy): si hay una durante el deslizado,
+# el hueco lo puso la página y no se excusa
+MANEJADOR="""(()=>{window.__mj=null;window.__lt=[];try{new PerformanceObserver(l=>l.getEntries().forEach(e=>__lt.push([e.startTime,e.duration]))).observe({type:'longtask'});}catch(e){}
+  addEventListener('click',()=>{const a=performance.now(),m=new MessageChannel();m.port1.onmessage=()=>{window.__mj=Math.round(performance.now()-a);};m.port2.postMessage(0);},{capture:true,once:true});})()"""
+def salto_hoy(s,antes,lt=()):
+  # el salto por cuadro medido por tiempo (decisión de la directora del hilo, 26 oct). Intervalo normal: la mediana de los intervalos entre cuadros de
+  # esta misma grabación (sin el primero, que no es de un cuadro). Si un par de cuadros está separado por más de 1,5 × el normal, el navegador se saltó
+  # cuadros (con la máquina cargada pasa 1 de cada 40 veces, sin tareas largas de la página): el salto de ese par se divide por intervalo / normal antes
+  # de compararlo con el límite. En un par normal se compara tal cual: un salto de la app en un cuadro normal falla igual que antes
+  # «Cuadros con movimiento» también por tiempo: cuánto duró el movimiento, en cuadros normales (antes se contaban los cuadros: un hueco de 196 ms
+  # con la máquina muy cargada dejaba 7 en vez de 18 y el deslizado de 300 ms parecía de golpe)
+  # Dos cuadros a menos de medio intervalo normal (Chromium a veces corre dos seguidos, a 1 ms, y la app mueve la página en el segundo) se pintan como
+  # uno: se juntan en el último (medido: tras un hueco de 120 ms el cuadro de las 82,680 leía 600 y el de las 82,681 ya 98; sin juntarlos, 502 px «en 1 ms»).
+  # Cada lectura lleva dos horas, la del cuadro y la del reloj al anotar: el intervalo de un par es el mayor de los dos (un cuadro que empieza tarde trae
+  # la hora de cuando debía empezar).
+  # v7.70 (revisión, 27 oct): solo se excusa el hueco del navegador. Si durante el deslizado (desde la primera lectura hasta la última con movimiento)
+  # hubo una tarea larga de la página (lt: [inicio, duración] de 'longtask'), no se normaliza nada: el salto se compara crudo y los cuadros con movimiento
+  # se cuentan uno por uno, como antes. Con una espera de 70 ms de la app 25 ms después del toque, la página saltaba 335–420 px en un cuadro pintado y
+  # la regla por tiempo lo excusaba. Límite que queda: un atasco de la página de menos de 50 ms (bajo el umbral de 'longtask') sigue excusado
+  t=[x[0] for x in s]
+  iv=sorted(b-a for a,b in zip(t[1:],t[2:]))
+  normal=iv[len(iv)//2] if iv else 1000/60
+  j=[list(s[0])]
+  for x in s[1:]:
+    if len(j)>1 and x[0]-j[-1][0]<normal/2: j[-1]=list(x)
+    else: j.append(list(x))
+  t=[x[0] for x in j]; y=[x[1] for x in j]; r=[x[2] if len(x)>2 else x[0] for x in j]; s=j
+  pares=[(y[i+1]-y[i],max(t[i+1]-t[i],r[i+1]-r[i])) for i in range(len(s)-1) if abs(y[i+1]-y[i])>=0.5]
+  fin=max([t[i+1] for i in range(len(s)-1) if abs(y[i+1]-y[i])>=0.5] or [t[-1]])
+  largas=[round(d) for a,d in lt if a<fin and a+d>t[0]]
+  excusa=not largas
+  norm=[abs(dy)*normal/dt if excusa and dt>1.5*normal else abs(dy) for dy,dt in pares]
+  return {'mv':[dy for dy,_ in pares],'intervalo_normal_ms':round(normal,1),'peor_intervalo_ms':round(max([dt for _,dt in pares] or [0]),1),
+          'salto_crudo_px':round(max([abs(dy) for dy,_ in pares] or [0]),1),'salto_normalizado_px':round(max(norm or [0]),1),
+          'cuadros_alargados':sum(1 for _,dt in pares if dt>1.5*normal),
+          'cuadros_por_tiempo':round(sum(max(dt,normal) for _,dt in pares)/normal,1) if excusa else len(pares),
+          'tareas_largas_en_deslizado_ms':largas,'se_excusan_huecos':excusa}
+
+async def quieto(pg):
+  try: await pg.wait_for_function(QUIETO,polling='raf',timeout=3000); fin=True
+  except Exception: fin=False
+  await pg.evaluate("window.__quieto=null")
+  return fin
+
 async def main():
   R={}; malos=[]
   async with async_playwright() as p:
@@ -133,7 +225,7 @@ async def main():
           ctx,pg,errs,cdp=await nueva(W,H,tema)
           for tb,n in PASOS:
             for k in range(n):
-              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900); tq=await quieto(pg)   # v7.70: el paso terminó de abrir antes del dedo
               ok=await pg.evaluate("tourI")==k
               await pg.evaluate(REC)
               # con el dedo: sobre lo oscuro (al medio), hacia abajo y hacia arriba, con inercia
@@ -156,8 +248,8 @@ async def main():
               d1=resumen(dedo_rec)
               fija=bool(sola_rec) and sola_rec[0]['side'] in ('tall','tab')
               d2=resumen(sola_rec,carta=not fija)   # con la tarjeta fija (muy alto, pestaña) la página que se mueve sola sí la cambia de lugar respecto a lo iluminado: ahí solo se mide el marco
-              res[clave]={'dedo':d1,'sola':d2}
-              bien=ok and d1['cuadros']>20 and d1['peor_desfase_px']<=1 and d1['cuadros_tapa']==0 and d1['botones_fuera']==0 and d2['cuadros']>20 and d2['peor_desfase_px']<=1 and d2['cuadros_tapa']==0
+              res[clave]={'dedo':d1,'sola':d2,'termina':tq}
+              bien=ok and tq and d1['cuadros']>20 and d1['peor_desfase_px']<=1 and d1['cuadros_tapa']==0 and d1['botones_fuera']==0 and d2['cuadros']>20 and d2['peor_desfase_px']<=1 and d2['cuadros_tapa']==0
               if not bien: malos.append(('pegado',clave,res[clave]))
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
           res[f'{W}_{tema}_errores']=errs
@@ -243,7 +335,7 @@ async def main():
       for W,H,tema in ((390,664,'dark'),(320,568,'light')):
         ctx,pg,errs,cdp=await nueva(W,H,tema)
         for tb,k in (('today',0),('today',1),('today',2),('debts',0),('savings',0),('progress',0)):
-          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000)
+          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000); tq=await quieto(pg)   # v7.70: se pasa de paso desde un paso quieto (con la máquina cargada, a los 1000 ms el paso todavía se encendía: las piezas medían 200 ms de encendido y no 120 de apagado)
           await pg.evaluate(REC)
           antes=(await pg.evaluate("__rec.length?__rec[__rec.length-1]:null")) or {}
           t0=await pg.evaluate("(()=>{const t=performance.now();document.getElementById('tourNext').click();return t})()")
@@ -281,19 +373,19 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             ok_tarjeta=any(set(x['props'])<= {'opacity','transform'} and 'opacity' in x['props'] for x in an['tarjeta']) and an['fantasma'] and all(x['props']==['opacity'] for x in an['fantasma']) and an['fantasma_lee']==['true',True,False]
           final=desfase(fs[-1]) if fs else 999
           res[clave]={'piezas':len(piezas),'duraciones':sorted(set(x['d'] for x in piezas)),'curvas':sorted(set(x['ez'] for x in piezas)),'propiedades':sorted(set(p for x in piezas for p in x['props'])),
-                      'tarjeta':an['tarjeta'],'fantasma':an['fantasma'],'saltos':saltos,'se_mueve_hasta_ms':round(mueve_hasta),'desfase_final':final,'cuadros':len(fs)}
-          if not ok_piezas or not ok_tarjeta or saltos or final>1 or mueve_hasta>(900 if viaje else 520) or len(fs)<10: malos.append(('animacion',clave,res[clave]))
+                      'tarjeta':an['tarjeta'],'fantasma':an['fantasma'],'saltos':saltos,'se_mueve_hasta_ms':round(mueve_hasta),'desfase_final':final,'cuadros':len(fs),'termina':tq}
+          if not tq or not ok_piezas or not ok_tarjeta or saltos or final>1 or mueve_hasta>(900 if viaje else 520) or len(fs)<10: malos.append(('animacion',clave,res[clave]))
           await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
         # «Siguiente» dos veces seguidas (la página todavía va al paso de antes): al final todo pegado, lo iluminado a la vista y la tarjeta sin taparlo
         for tb,k in (('today',0),('today',1)):   # Hoy tiene 4 pasos (en las otras pestañas el segundo toque es «Listo»)
-          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000)
+          await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(1000); tq=await quieto(pg)   # v7.70: los dos toques salen de un paso quieto
           await pg.evaluate("document.getElementById('tourNext').click()"); await pg.wait_for_timeout(90)
           await pg.evaluate("document.getElementById('tourNext').click()"); await pg.wait_for_timeout(1100)
           await pg.evaluate(REC); await pg.wait_for_timeout(150)
           f=await pg.evaluate("(window.__on=false,__rec[__rec.length-1])")
-          r=f and {'desfase':desfase(f),'tapa':tapa(f),'a_la_vista':f['r'][1]>=-1 and (f['r'][3]<=f['vh']+1 or f['side']=='tall'),'paso':await pg.evaluate("tourI")}
+          r=f and {'desfase':desfase(f),'tapa':tapa(f),'a_la_vista':f['r'][1]>=-1 and (f['r'][3]<=f['vh']+1 or f['side']=='tall'),'paso':await pg.evaluate("tourI"),'termina':tq}
           res[f'{W}_{tb}{k}_doble']=r
-          if not r or r['desfase']>1 or r['tapa'] or not r['a_la_vista']: malos.append(('animacion_doble',W,tb,k,r))
+          if not r or not tq or r['desfase']>1 or r['tapa'] or not r['a_la_vista']: malos.append(('animacion_doble',W,tb,k,r))
           await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
         res[f'{W}_errores']=errs
         if errs: malos.append(('animacion_errores',W,errs))
@@ -355,26 +447,27 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           for lang,forma in (('es','D'),('en','D')):   # v7.61 (W23): la forma A ya no sale; la de «Lo que te queda» cuelga ahora de la D en español
             ctx,pg,errs,cdp=await nueva(W,H,tema)
             await pg.evaluate(f"localStorage.setItem('homecoming.proto.resalte','{forma}');S.lang='{lang}';save();render()"); await pg.wait_for_timeout(200)
-            await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1400)
+            await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1400); tq=await quieto(pg)   # v7.70: se mide el paso quieto
             q=await pg.evaluate(TARJ); c,m=q['tarjeta'],q['marco']
             entera=q['sel']=='#planHead' and dentro(q['lo'],m) and q['cuenta'] is not None and dentro(q['cuenta'],m) and q['pagas'] is not None and dentro(q['pagas'],m)
             if W>=390: ok=entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)
             # spec 6l J · con D a 320 la etiqueta baja y ocupa el lugar de «al mes, a tus deudas» (esa línea se esconde): dentro del marco tiene que estar la etiqueta
             else: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m)
+            ok=ok and tq
             clave=f'{W}x{H}_{tema}_{lang}_{forma}_tu_plan'
-            res[clave]={'ok':ok,'lado':q['lado'],'entera':entera,'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'cortadas':cortadas(q),'rayas_sobre_pestanas':len(rayas_abajo(q))}
+            res[clave]={'ok':ok,'lado':q['lado'],'entera':entera,'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'cortadas':cortadas(q),'rayas_sobre_pestanas':len(rayas_abajo(q)),'termina':tq}
             if not ok: malos.append(('tuplan',clave,q))
             if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'tuplan-{W}-{tema}-{lang}-{forma}.png'))
             if lang=='es' and forma=='D':
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
-              await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200)
+              await pg.evaluate("startTour('savings',0)"); await pg.wait_for_timeout(1200); tq=await quieto(pg)
               q=await pg.evaluate(TARJ); c,lo,m=q['tarjeta'],q['lo'],q['marco']
               # v7.64 · P21 (L32 1b-a; Q19): el paso ilumina #mnTop (la billetera y la cajita de los días). Más alto que antes, a 390 × 664 la tarjeta del recorrido queda fija abajo ('tall')
               #   en vez de 'below'. Lo que importa no es el nombre del lado sino esto: lo iluminado entero dentro del marco (o, a menos de 390 de ancho y muy alto, el marco cerrado encima de la tarjeta),
               #   la tarjeta sin tocar el marco (no tapa lo iluminado), sin pasar de las pestañas (no las tapa), ninguna raya sobre ellas y ninguna línea cortada por la raya de abajo
               ok=(q['sel']=='#mnTop' and aparte(c,m) and c[3]<=q['tabs']+1 and not rayas_abajo(q) and not cortadas(q)
-                  and (dentro(lo,m) or (W<390 and cierra_alto(q) and (q['semana'] is None or dentro(q['semana'],m)))))
-              res[f'{W}x{H}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado'],'sel':q['sel'],'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'tabs':round(q['tabs']),'cortadas':cortadas(q)}
+                  and (dentro(lo,m) or (W<390 and cierra_alto(q) and (q['semana'] is None or dentro(q['semana'],m))))) and tq
+              res[f'{W}x{H}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado'],'sel':q['sel'],'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'tabs':round(q['tabs']),'cortadas':cortadas(q),'termina':tq}
               if not ok: malos.append(('lo_que_te_queda',W,tema,q))
               if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'loquetequeda-{W}-{tema}.png'))
             res[f'{W}x{H}_{tema}_{lang}_{forma}_errores']=errs
@@ -404,13 +497,14 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           for f in ('','Z','A','B','C','D','E'):   # v7.61 (W23): todos estos valores guardados dan la misma forma, D
             await pg.evaluate("v=>{try{if(v)localStorage.setItem('homecoming.proto.resalte',v);else localStorage.removeItem('homecoming.proto.resalte');}catch(e){}}",f)
             await pg.evaluate("startTour('debts',0)")
-            await pg.wait_for_timeout(1400)
+            await pg.wait_for_timeout(1400); tq=await quieto(pg)   # v7.70: se mide el paso quieto
             q=await pg.evaluate(FORMA); letra='D'  # spec 6l J y W23: siempre D
             tapa_tarjeta=q['big'][3]>q['tarjeta'][1]-2 or (q['tag'] and q['tag']['box'][3]>q['tarjeta'][1]-2)
             fuera=not dentro(q['big'],q['marco'],1) or (q['tag'] and not dentro(q['tag']['box'],q['marco'],1))
             ok=('rs-'+letra) in q['cls'] and 'tour-mark' in q['cls'] and not tapa_tarjeta and not fuera and q['corren']==0 and q['texto']==q['esperado']
             ok=ok and d_bien(q,W,'Esto pagás\nal mes') and q['after']['content'] in ('none','normal') and q['before']['content'] in ('none','normal') and q['anim']=='none' and not q['reel']   # sin raya, fondo, crecimiento ni carretes
-            res[f'{W}_{tema}_{f or "sin_valor"}']={'ok':ok,'clases':q['cls'],'tag':q['tag'] and q['tag']['texto']}
+            ok=ok and tq
+            res[f'{W}_{tema}_{f or "sin_valor"}']={'ok':ok,'clases':q['cls'],'tag':q['tag'] and q['tag']['texto'],'termina':tq}
             if not ok: malos.append(('formas',W,tema,f,q))
             if sh and f: await pg.screenshot(path=_os.path.join(sh,f'forma-{f}-{W}-{tema}.png'))
             # el segundo consejo de Deudas ya no lleva marca ni etiqueta
@@ -423,9 +517,9 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           await ctx.close()
       # D en inglés; C y E con «reducir movimiento» quedan con la raya quieta; nada corre
       ctx,pg,errs,cdp=await nueva(390,664,'dark')
-      await pg.evaluate("localStorage.setItem('homecoming.proto.resalte','D');S.lang='en';save();render();startTour('debts',0)"); await pg.wait_for_timeout(1400)
-      q=await pg.evaluate(FORMA); res['en_D']=q['tag'] and q['tag']['texto']
-      if not d_bien(q,390,'Your monthly\npayment'): malos.append(('formas_en',q))
+      await pg.evaluate("localStorage.setItem('homecoming.proto.resalte','D');S.lang='en';save();render();startTour('debts',0)"); await pg.wait_for_timeout(1400); tq=await quieto(pg)
+      q=await pg.evaluate(FORMA); res['en_D']=q['tag'] and q['tag']['texto']; res['en_D_termina']=tq
+      if not tq or not d_bien(q,390,'Your monthly\npayment'): malos.append(('formas_en',q))
       if sh: await pg.screenshot(path=_os.path.join(sh,'forma-D-390-dark-en.png'))
       await ctx.close()
       for f in ('A','C','E','D'):   # v7.61 (W23): con «reducir movimiento» tampoco hay raya quieta; sale la etiqueta D
@@ -447,14 +541,14 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           ctx,pg,errs,cdp=await nueva(W,H,tema)
           for tb,n in PASOS:
             for k in range(n):
-              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900); tq=await quieto(pg)   # v7.70: se mide el paso quieto
               await pg.evaluate(REC); await pg.wait_for_timeout(250)
               rec=[f for f in await pg.evaluate("(window.__on=false,__rec)") if 'err' not in f]
               f=rec[-1]; clave=f'{W}x{H}_{tema}_{tb}{k}'
               cmp=await pg.evaluate("document.getElementById('tour').classList.contains('cmp')")
               en_pantalla=all(b[1]>=0 and b[3]<=f['vh'] and b[0]>=0 and b[2]<=f['vw'] for b in (f['sk'],f['nx']))
-              res[clave]={'lado':f['side'],'compacta':cmp,'tapa':tapa(f),'muy_alto':muy_alto(f),'desfase':max(desfase(x) for x in rec),'botones':en_pantalla}
-              if tapa(f) or max(desfase(x) for x in rec)>1 or not en_pantalla: malos.append(('chica',clave,res[clave]))
+              res[clave]={'lado':f['side'],'compacta':cmp,'tapa':tapa(f),'muy_alto':muy_alto(f),'desfase':max(desfase(x) for x in rec),'botones':en_pantalla,'termina':tq}
+              if not tq or tapa(f) or max(desfase(x) for x in rec)>1 or not en_pantalla: malos.append(('chica',clave,res[clave]))
               if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'chica-{clave}.png'))
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
           if errs: malos.append(('chica_errores',W,tema,errs))
@@ -462,10 +556,10 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       # el paso 3 de Hoy a 320 × 568: v7.64 (6m.1 g, k): «Ver de dónde sale» se fue y el texto del paso (ct_today3_b) ya no lo nombra. Lo que el paso ilumina ahora es la cajita
       # «Hasta tu día de pago» (#untilCard, que ella misma es el botón): entera a la vista, con la tarjeta del recorrido debajo sin taparla, y tocable (lo que se ve en su centro es ella)
       ctx,pg,errs,cdp=await nueva(320,568,'dark')
-      await pg.evaluate("startTour('today',2)"); await pg.wait_for_timeout(900)
+      await pg.evaluate("startTour('today',2)"); await pg.wait_for_timeout(900); tq=await quieto(pg)
       q=await pg.evaluate("(()=>{const el=tourEl(),r=el.getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {id:el.id,boton:el.tagName==='BUTTON'&&el.dataset.action==='until',lo:[r.top,r.bottom,r.left,r.right],ancho:innerWidth,tarjeta:[c.top,c.bottom],arriba:!!h&&(h===el||el.contains(h)),texto:document.getElementById('tourB').textContent,rotulo:el.textContent}})()")
-      res['cajita_hasta_tu_dia_320']=q
-      if not (q['id']=='untilCard' and q['boton'] and q['lo'][0]>=0 and q['lo'][1]<=q['tarjeta'][0] and q['lo'][2]>=0 and q['lo'][3]<=q['ancho'] and q['arriba'] and 'Hasta tu día de pago' in q['rotulo'] and 'Ver de dónde sale' not in q['texto']): malos.append(('cajita_hasta_tu_dia',q))
+      q['termina']=tq; res['cajita_hasta_tu_dia_320']=q
+      if not (tq and q['id']=='untilCard' and q['boton'] and q['lo'][0]>=0 and q['lo'][1]<=q['tarjeta'][0] and q['lo'][2]>=0 and q['lo'][3]<=q['ancho'] and q['arriba'] and 'Hasta tu día de pago' in q['rotulo'] and 'Ver de dónde sale' not in q['texto']): malos.append(('cajita_hasta_tu_dia',q))
       await ctx.close()
       R['chica']=res
 
@@ -478,17 +572,31 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           ctx,pg,errs,cdp=await nueva(W,H,tema)
           # sin los logros ya ganados (como quien llega con el tarrito recién lleno): así el tarrito entra con jarPop mientras se abre el paso
           await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,savings:1,progress:1};save();tab='today';render()"); await pg.wait_for_timeout(300)
+          # v7.70 · el recorrido se abre en el momento en que el tarrito llega a lleno (jar-pop), no a hora fija. El tarrito se llena con una cadena de
+          # setTimeout (600 + 3 × 420 + 380 ms ≈ 1,9 s desde Progreso) y rebosa (.full, jarBurst) 430 ms después; abrir el recorrido redibuja la pantalla
+          # (startTour → render). Antes se tocaba «¿Cómo funciona esta pantalla?» a los ~2,2 s: con la máquina cargada el rebose caía entre el toque y el
+          # redibujo (sonda: toque 2,350, rebose 2,391, redibujo 2,445 ms) y quedaba en el tarrito viejo: tarrito_lleno false, sin nada corrido (2 de 3 corridas
+          # de la serie, a 430). Ahora, en la misma tarea en que llega jar-pop, la página baja al fondo y se toca «¿Cómo funciona esta pantalla?»: el redibujo va
+          # antes y el rebose cae 430 ms después, con el marco colocándose, que es lo que esta parte quiere ver. Quien mira jar-pop se pone antes de tocar
+          # Progreso (si se pone después, con la máquina cargada jar-pop puede haber llegado ya). Si jar-pop no llega en 6 s, falla (al_llenarse: false). Mismas medidas
+          await pg.evaluate(REC)
+          await pg.evaluate("""(()=>{window.__pop=null;const v=document.getElementById('view');
+            const mo=new MutationObserver(()=>{if(window.__pop||tab!=='progress'||!document.querySelector('#jarHero .jar-pop'))return;mo.disconnect();window.__pop=performance.now();
+              scrollTo(0,document.documentElement.scrollHeight);document.querySelector('[data-tt=progress]').click();});
+            mo.observe(v,{attributes:true,attributeFilter:['class'],subtree:true});})()""")
           await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1500)
-          await pg.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)"); await pg.wait_for_timeout(500)
-          await pg.evaluate(REC); await pg.click('[data-tt=progress]'); await pg.wait_for_timeout(2500)
+          await pg.evaluate("if(tourI<0&&window.__pop===null)window.scrollTo(0,document.documentElement.scrollHeight)")   # como antes: la página espera al fondo
+          try: await pg.wait_for_function("window.__pop!==null",timeout=6000); al_llenarse=await pg.evaluate("typeof window.__pop==='number'&&tourI>=0")
+          except Exception: al_llenarse=False
+          await pg.wait_for_timeout(2500)
           rec=[f for f in await pg.evaluate("(window.__on=false,__rec)") if 'err' not in f]
-          fin=await pg.evaluate("(()=>{const r=tourEl().getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();return [r.left-a.left,r.top-a.top,b.right-r.right,b.bottom-r.bottom].map(x=>Math.round(x*10)/10)})()")
+          fin=await pg.evaluate("(()=>{if(tourI<0||!tourEl())return null;const r=tourEl().getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();return [r.left-a.left,r.top-a.top,b.right-r.right,b.bottom-r.bottom].map(x=>Math.round(x*10)/10)})()")
           popo=await pg.evaluate("!!document.querySelector('#jarHero.full')")
           ys=[f['sy'] for f in rec]; dirs=[b-a for a,b in zip(ys,ys[1:]) if abs(b-a)>=1]
           vuelve=any((x>0)!=(dirs[0]>0) for x in dirs) if dirs else False
-          ds=[desfase(f) for f in rec]
-          res[f'{W}_{tema}']={'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'reposo':fin,'pagina_vuelve':vuelve,'tarrito_lleno':popo,'tapa':sum(1 for f in rec if tapa(f))}
-          if not popo or not rec or max(ds)>1 or any(abs(x-P)>1 for x in fin) or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
+          ds=[desfase(f) for f in rec] or [999]   # sin cuadros (el recorrido no se abrió): falla, no se cae
+          res[f'{W}_{tema}']={'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'reposo':fin,'pagina_vuelve':vuelve,'tarrito_lleno':popo,'tapa':sum(1 for f in rec if tapa(f)),'al_llenarse':al_llenarse}
+          if not popo or not al_llenarse or not rec or max(ds)>1 or fin is None or any(abs(x-P)>1 for x in fin) or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
           await ctx.close()
       R['tarrito']=res
 
@@ -510,8 +618,9 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             if como=='saltar': await pg.evaluate("delete S.tips.progress;save();tab='today';render();scrollTo(0,0)"); await pg.wait_for_timeout(300)
             await pg.click(f'.tabs [data-tab={tb}]'); await pg.wait_for_timeout(2200)
             n=await pg.evaluate("tourL.length"); abierto=await pg.evaluate("tourI")==0
+            termina=[await quieto(pg)]
             if como=='listo':
-              for k in range(n-1): await pg.click('#tourNext'); await pg.wait_for_timeout(700)
+              for k in range(n-1): await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg))   # v7.70: el viaje al paso siguiente terminó antes de grabar
             await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
             await pg.click('#tourNext' if como=='listo' else '#tourSkip'); await pg.wait_for_timeout(1300)
             s_=await pg.evaluate("__s"); d=[abs(y-x) for x,y in zip(s_,s_[1:])]
@@ -521,19 +630,30 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             await pg.evaluate("new Promise(r=>{const f=()=>{if(scrollY<=0)return r();scrollBy(0,-20);requestAnimationFrame(f);};requestAnimationFrame(f)})"); await pg.wait_for_timeout(200)
             t_=await pg.evaluate("__t"); sube=max([x-y for x,y in zip(t_,t_[1:])] or [0]); pad=await pg.evaluate("document.getElementById('view').style.paddingBottom")
             clave=f'{W}_{tema}_{mov}_{tb}_{como}'
-            res[clave]={'antes':antes,'abierto':abierto,'max_por_cuadro':max(d),'total':round(abs(s_[-1]-s_[0]),1),'cerrado':cerrado,'subir_max_por_cuadro':sube,'relleno_al_final':pad}
-            if not (abierto and cerrado and antes>0 and max(d)<2 and abs(s_[-1]-s_[0])<2 and sube<=20.5 and pad==''): malos.append(('final',clave,res[clave]))
+            res[clave]={'antes':antes,'abierto':abierto,'max_por_cuadro':max(d),'total':round(abs(s_[-1]-s_[0]),1),'cerrado':cerrado,'subir_max_por_cuadro':sube,'relleno_al_final':pad,'termina':termina}
+            if not (abierto and cerrado and antes>0 and max(d)<2 and abs(s_[-1]-s_[0])<2 and sube<=20.5 and pad=='' and all(termina)): malos.append(('final',clave,res[clave]))
           # Hoy: desde el paso 3 bajado, «Siguiente» al 4 (la pestaña) y «Listo»
-          await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900)
-          await pg.click('#tourNext'); await pg.wait_for_timeout(700)
+          # v7.70 · abierto, sin arreglar (de la app, no de la prueba; el límite no se toca): «Listo» sube 600 px en 300 ms con la curva (.25,.8,.25,1), que arranca
+          # a 3,2 veces la velocidad promedio. Con cuadros de 16,7 ms el peor cuadro es 104–117 px (24 corridas del 26 oct); un solo cuadro perdido al arrancar
+          # (un hueco de 31 ms o más) ya pasa de 1/3 = 200 px (33 ms → 215 px por cálculo). Pasó en 2 de 24 corridas, las dos a 320: 206 px (12 cuadros con
+          # movimiento en vez de 18) y 245 px; en una sonda aparte, 226 px tras un hueco de 53 ms. En 80 repeticiones de la sonda no hubo ninguna tarea larga
+          # (> 50 ms) de la página: el hueco lo pone el navegador al repartir la CPU, no el código del toque.
+          # v7.70 (decisión de la directora del hilo, 26 oct): el salto se mide por tiempo (salto_hoy). Cada cuadro trae la hora del cuadro (la de
+          # requestAnimationFrame, la misma con que la app calcula dónde va la página); el límite de 1/3 por cuadro normal no cambia
+          await pg.evaluate("tab='today';render();scrollTo(0,0);startTour('today',2)"); await pg.wait_for_timeout(900); termina=[await quieto(pg)]
+          await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg))
           await pg.evaluate("(typeof pgTo==='function'?pgTo:(y=>scrollTo(0,y)))(Math.min(600,(typeof pgH==='function'?pgH():document.documentElement.scrollHeight)-innerHeight))"); await pg.wait_for_timeout(150)
-          await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
+          await pg.evaluate(CUADROS_HOY); await pg.wait_for_function("__s.length>=3",polling='raf'); antes=await pg.evaluate(PY)
+          await pg.evaluate(MANEJADOR)
           await pg.click('#tourNext'); await pg.wait_for_timeout(1300)
-          s_=await pg.evaluate("__s"); d=[y-x for x,y in zip(s_,s_[1:])]; mv=[x for x in d if abs(x)>=0.5]
-          if mov=='reduce': ok=s_[-1]==0 and len(mv)<=1
-          else: ok=s_[-1]==0 and len(mv)>=8 and all(x<0 for x in mv) and max(abs(x) for x in mv)<=antes/3
-          res[f'{W}_{tema}_{mov}_today']={'antes':antes,'cuadros_con_movimiento':len(mv),'max_por_cuadro':max([abs(x) for x in mv] or [0]),'final':s_[-1]}
-          if not (antes>100 and ok): malos.append(('final_hoy',W,tema,mov,res[f'{W}_{tema}_{mov}_today']))
+          s_=await pg.evaluate("__s"); mj=await pg.evaluate("[window.__mj,window.__lt]"); sh=salto_hoy(s_,antes,mj[1]); mv=sh['mv']
+          if mov=='reduce': ok=s_[-1][1]==0 and len(mv)<=1
+          else: ok=s_[-1][1]==0 and sh['cuadros_por_tiempo']>=8 and all(x<0 for x in mv) and sh['salto_normalizado_px']<=antes/3
+          res[f'{W}_{tema}_{mov}_today']={'antes':antes,'cuadros_con_movimiento':len(mv),'max_por_cuadro':sh['salto_crudo_px'],'final':s_[-1][1],'termina':termina,
+            'intervalo_normal_ms':sh['intervalo_normal_ms'],'peor_intervalo_ms':sh['peor_intervalo_ms'],'salto_crudo_px':sh['salto_crudo_px'],'salto_normalizado_px':sh['salto_normalizado_px'],
+            'cuadros_alargados':sh['cuadros_alargados'],'cuadros_por_tiempo':sh['cuadros_por_tiempo'],'limite_px':round(antes/3,1),'manejador_ms':mj[0],'tareas_largas_ms':[round(d) for _,d in mj[1]],
+            'tareas_largas_en_deslizado_ms':sh['tareas_largas_en_deslizado_ms'],'se_excusan_huecos':sh['se_excusan_huecos']}
+          if not (antes>100 and ok and all(termina)): malos.append(('final_hoy',W,tema,mov,res[f'{W}_{tema}_{mov}_today']))
           res[f'{W}_{tema}_{mov}_errores']=errs
           if errs: malos.append(('final_errores',W,tema,mov,errs))
           await ctx.close()
@@ -595,7 +715,10 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
     # girar (ronda 3 del adversario): con un paso abierto se gira el teléfono 440×720 → 932×430 → 440×720 → 932×300 → 440×720.
     # En cada cuadro, tal como se pinta (se mide también al final del cuadro, con un ResizeObserver creado después del de la app), el marco pegado a lo
     # iluminado (≤ 1 px), sin animación (girar ya es un salto: el marco va de una vez) y la tarjeta sin montarse sobre el marco; o, si la pantalla no da, sin marco
-    # y con la tarjeta entera en la pantalla. Antes el marco quedaba 306 px corrido unos 250 ms y llegaba deslizándose
+    # y con la tarjeta entera en la pantalla. Antes el marco quedaba 306 px corrido unos 250 ms y llegaba deslizándose.
+    # v7.70: el ResizeObserver de la prueba se desconecta al empezar la grabación siguiente y no anota con la grabación apagada. Antes los de los pasos
+    # anteriores seguían vivos y escribían en la grabación nueva con su propio número de cuadro (179, 180…): «el último del cuadro» mezclaba cuadros de
+    # grabaciones distintas y el orden de los tamaños quedaba revuelto (se vio al contar los cuadros sin aviso: tamaños con 43 cuadros «sin aviso» que no existían)
     # baja: acostado con la altura real del visor (932×330, 844×300, 667×280) y 320×300: cada paso con al menos 120 px de marco a la vista (o lo iluminado
     # entero si es más bajo) o sin marco; la tarjeta entera en la pantalla y sin tapar el marco; «Saltar» y «Siguiente» a la vista. Antes: marcos de 15 px, de −5 px,
     # y la tarjeta de la pestaña salida por arriba
@@ -605,7 +728,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
        let anim=false;document.querySelectorAll('.tour-layer>*').forEach(x=>{if(x.getAnimations&&x.getAnimations().length)anim=true;});
        __g.push({fid,ro,t:performance.now(),sy:scrollY,r:box(el),m,c:c.hidden?null:box(c),side:c.dataset.side||'',vh:innerHeight,vw:document.documentElement.clientWidth,anim,nf:L.classList.contains('nf'),
          tabs:document.querySelector('.tabs').getBoundingClientRect().top,big:null,sk:box(document.getElementById('tourSkip')),nx:box(document.getElementById('tourNext'))});}catch(e){__g.push({err:String(e)});}};
-     new ResizeObserver(()=>snap(true)).observe(document.documentElement);(function l(){if(!__on)return;fid++;snap(false);requestAnimationFrame(l);})();})()"""
+     if(window.__gro)window.__gro.disconnect();window.__gro=new ResizeObserver(()=>{if(window.__on)snap(true);});window.__gro.observe(document.documentElement);(function l(){if(!__on)return;fid++;snap(false);requestAnimationFrame(l);})();})()"""
     def cruza(f):
       c,m=f['c'],f['m']
       if c is None or m is None: return False
@@ -625,6 +748,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
         for tb,n in PASOS:
           for k in range(n):
             await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+            termina=await quieto(pg)   # v7.70: el paso terminó de abrir (viaje y encendido) antes de girar; si no, su encendido contaba como animación del giro
             await pg.evaluate(GIRO)
             for w,h in ((932,430),(440,720),(932,300),(440,720)):
               await pg.set_viewport_size({'width':w,'height':h}); await pg.wait_for_timeout(700)
@@ -634,21 +758,32 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
               if 'err' in f: ult[('err',len(ult))]=f
               else: ult[f['fid']]=f   # el último del cuadro: lo que se pinta
             fs=[f for f in ult.values() if 'err' not in f]; er=[f['err'] for f in ult.values() if 'err' in f]
-            mal=[];prev=None;salto=0
+            mal=[];prev=None;salto=0;espera=False;esperan=[]
             for f in fs:
-              # el primer cuadro con el tamaño nuevo medido solo en requestAnimationFrame (sin el ResizeObserver del final del cuadro) se mide antes de que la app
-              # pueda enterarse del giro: con Chromium cargado (varias pruebas a la vez) a veces ese cuadro no llega a la etapa de los ResizeObserver y no se sabe
-              # cómo se pinta. Si ahí el marco está corrido, se cuenta aparte (primer_cuadro_dudoso) y no como malo; el cuadro siguiente ya cuenta siempre
+              # los cuadros con el tamaño nuevo medidos solo en requestAnimationFrame, antes del primero que trae el aviso del ResizeObserver de la prueba
+              # (creado después del de la app, al final del cuadro), se miden antes de que la app pueda enterarse del giro: con Chromium cargado esos cuadros
+              # no llegan a la etapa de los ResizeObserver y no se sabe cómo se pintan. v7.70: antes solo el primero era dudoso; en 1 de 24 corridas
+              # (932×430, Hoy 1) el marco quedó 248 px corrido en el 1.º y el 2.º cuadro sin aviso y el 3.º ya llegó pegado. Ahora todos los cuadros sin
+              # aviso del tamaño nuevo son dudosos: si ahí el marco está corrido se cuentan aparte (cuadros_dudosos) y no como malos. Desde el cuadro
+              # que trae el aviso, cuentan todos con el mismo límite de 1 px. Un tamaño nuevo que nunca trae el aviso falla (sin_aviso)
               nuevo=prev is not None and (prev['vw'],prev['vh'])!=(f['vw'],f['vh']); prev=f
-              if nuevo and not f['ro'] and f['side']!='none' and desfase(f)>1: salto+=1; continue
+              if nuevo:
+                if espera: mal.append(('sin_aviso',f['vw'],f['vh']))
+                espera=True; esperan.append(0)
+              if espera and f['ro']: espera=False
+              if espera:
+                esperan[-1]+=1
+                if f['side']!='none' and desfase(f)>1: salto+=1
+                continue
               if f['side']=='none':
                 if not bien_baja(f): mal.append(('sin_marco',f['vw'],f['vh'],f['c']))
               else:
                 d=desfase(f)
                 if d>1 or f['anim'] or cruza(f) or not entera(f): mal.append((round(f['t']-fs[0]['t']),f['vw'],f['vh'],f['side'],d,f['anim'],cruza(f),entera(f),'ro' if f['ro'] else 'raf',f['fid']))
+            if espera: mal.append(('sin_aviso',prev['vw'],prev['vh']))
             clave=f'{tema}_{tb}{k}'
-            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'primer_cuadro_dudoso':salto,'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er}
-            if mal or er or len(fs)<100: malos.append(('girar',clave,res[clave]))
+            res[clave]={'cuadros':len(fs),'malos':len(mal),'ej':mal[:4],'cuadros_dudosos':salto,'cuadros_sin_aviso_por_giro':esperan,'lados':sorted({f'{f["vw"]}x{f["vh"]}:{f["side"]}' for f in fs}),'errores':er,'termina':termina}
+            if mal or er or len(fs)<100 or not termina: malos.append(('girar',clave,res[clave]))
             await pg.evaluate("endTour(true)"); await pg.set_viewport_size({'width':440,'height':720}); await pg.wait_for_timeout(300)
         if errs: malos.append(('girar_errores',tema,errs))
         await ctx.close()
@@ -660,13 +795,13 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           ctx,pg,errs,cdp=await nueva(W,H,tema)
           for tb,n in PASOS:
             for k in range(n):
-              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900)
+              await pg.evaluate(f"startTour('{tb}',{k})"); await pg.wait_for_timeout(900); tq=await quieto(pg)   # v7.70: se mide el paso quieto
               await pg.evaluate(GIRO); await pg.wait_for_timeout(120)
               f=[x for x in await pg.evaluate("(__on=false,__g)") if 'err' not in x][-1]
               clave=f'{W}x{H}_{tema}_{tb}{k}'
               vis=None if f['m'] is None else round(min(f['m'][3],f['vh'])-max(f['m'][1],0))
-              res[clave]={'lado':f['side'],'marco_a_la_vista':vis,'tarjeta':[round(x) for x in f['c']] if f['c'] else None,'bien':bien_baja(f)}
-              if not bien_baja(f): malos.append(('baja',clave,res[clave]))
+              res[clave]={'lado':f['side'],'marco_a_la_vista':vis,'tarjeta':[round(x) for x in f['c']] if f['c'] else None,'bien':bien_baja(f),'termina':tq}
+              if not tq or not bien_baja(f): malos.append(('baja',clave,res[clave]))
               if _os.environ.get('SHOTS'): await pg.screenshot(path=_os.path.join(_os.environ['SHOTS'],f'baja-{clave}.png'))
               await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(200)
           if errs: malos.append(('baja_errores',W,H,tema,errs))
@@ -678,4 +813,4 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
   print(json.dumps(R,ensure_ascii=False,indent=1))
   assert not malos,json.dumps(malos,ensure_ascii=False)[:4000]
 
-asyncio.run(main())
+if __name__=='__main__': asyncio.run(main())   # v7.70: la sonda de huecos importa salto_hoy de aquí (el mismo criterio)

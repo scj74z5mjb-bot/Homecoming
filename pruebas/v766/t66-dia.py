@@ -1,7 +1,7 @@
 """t66-dia · spec 6o.1 (N1, N2; C1–C4, C6, C10), K1 del borrador: «Por día» en Tu plata y su hoja, contra el modelo de _v766.py.
 
 Qué mide, por escenario (los fijos del borrador y N al azar con semilla 766; N=400 por defecto, N=40 para una corrida corta):
-  - con lo básico y la cuenta mayor que 0: la cajita «Por día» dice «unos {a}» y «del mes, parejo», con a = floor(floor(free ÷ días) ÷ st) × st
+  - con lo básico y la cuenta mayor que 0: la cajita «Por día» dice «{a}» (sin «unos» desde la v7.70, 6q.8 1 A) y «del mes, parejo», con a = floor(floor(free ÷ días) ÷ st) × st
     (st = 100 en colones, 1 en dólares), free = lo que te queda del modelo y días = el largo del período (C1, C2, C3);
   - su hoja: «Lo que te queda» · free, «Entre {n} días, de un pago al siguiente» · «{floor(free ÷ n)} por día» (C4), «Redondeado» · «unos {a}»;
   - = el número grande de arriba, el total de «Tu mes» y la cajita «Hasta tu día de pago» de Hoy (todos money(free));
@@ -131,8 +131,9 @@ def revisar(nombre, e, hoy, o):
         if not dia:
             malos.append('sin cajita «Por día»')
         else:
-            if tx(L, 'day_about', amount=m(X['a'])) not in plano(dia['texto']):
-                malos.append(f"cajita dice {dia['texto']!r}, espera {tx(L, 'day_about', amount=m(X['a']))!r}")
+            # v7.70, spec 6q.8 1 A: la cajita dice el monto sin «unos» (la hoja lo sigue diciendo)
+            if not plano(dia['texto']).startswith(f"{tx(L, 'day_eb')} {m(X['a'])} ") or tx(L, 'day_about', amount='').strip() in plano(dia['texto']):
+                malos.append(f"cajita dice {dia['texto']!r}, espera {tx(L, 'day_eb') + ' ' + m(X['a'])!r} sin «unos»")
             if tx(L, 'day_sub') not in plano(dia['texto']):
                 malos.append('cajita sin «del mes, parejo»')
             if not dia['es_boton']:
