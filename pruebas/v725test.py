@@ -400,6 +400,8 @@ async def main():
     # «suman más» dice la razón general también cuando se bajó el pago a mitad de mes
     await estado(pg,"S.payments=S.payments.filter(p=>p.id!=='p6');S.debts[0].balance=84000",tb='today')
     await pg.evaluate("shPay('d1',55500)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','1500'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+    R['info_rev2_over_pregunta_6t4']=await pg.locator('[data-action=pay-all][data-v="0"]').count()  # v7.70.2 · spec 6t.4 B: un pago a medias pregunta «¿Pagaste todo?»; «No, me falta pagar» es lo de antes
+    if R['info_rev2_over_pregunta_6t4']: await pg.click('[data-action=pay-all][data-v="0"]'); await pg.wait_for_timeout(700)
     await pg.evaluate("S.budget=mins();save();tab='debts';render()"); await pg.wait_for_timeout(200)
     txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['rev2_over_generic']='Es lo que ya pagaste este mes más los pagos que faltan' in txt and 'porque ya pagaste de más' not in txt
