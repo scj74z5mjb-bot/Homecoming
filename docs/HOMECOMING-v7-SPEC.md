@@ -3480,34 +3480,34 @@ Vale para **Ahorro de emergencia** y **Tus deudas**. «Lo que te queda» no camb
 **Ahorro de emergencia.** `fm` = el ahorro al mes (`monthParts().fund`). `A` = lo apartado en este ciclo: la suma de las entradas positivas de `fundLog()` con fecha ≥ el último día de pago (`localISO(paydays().last)`), la misma que hoy usa `fundDone`. Con `a = min(A, fm)`:
 | Caso | Qué muestra |
 |---|---|
-| `fm` = 0 | Como hoy: «Por apartar, lo que puedas», sin monto. |
+| `fm` = 0 | Como hoy, sin monto: «Por apartar, lo que puedas» si `A` = 0 y «Apartado ✓» si `A` > 0. |
 | `A` = 0 | Como hoy: una fila «Ahorro de emergencia · Por apartar» con −`fm`. |
-| 0 < `A` < `fm` (con el margen de hoy, −0,5) | **Dos filas**, las dos con el título «Ahorro de emergencia»: la primera con «Apartado ✓» y −`a`, marcada como hecha (la clase `ok` de hoy); la segunda con «Por apartar» y −(`fm` − `a`). |
-| `A` ≥ `fm` | Como hoy: una fila «Apartado ✓» con −`fm`. Si apartaste de más, la fila no lo dice (igual que hoy). |
+| 0 < `A` < `fm` − 0,5 (el margen de hoy) | **Dos filas**, las dos con el título «Ahorro de emergencia»: la primera con «Apartado ✓» y −`a`, marcada como hecha (la clase `ok` de hoy); la segunda con «Por apartar» y −(`fm` − round(`a`)). La primera se redondea y la segunda es lo que falta, para que las dos sumen exacto. |
+| `A` ≥ `fm` − 0,5 | Como hoy: una fila «Apartado ✓» con −`fm`. Si apartaste de más, la fila no lo dice (igual que hoy). |
 
 **Tus deudas** (solo con deudas con saldo, `live`; sin deudas con saldo queda como hoy). `D` = el pago al mes (`monthParts().plan`). `P` = lo pagado en este ciclo, el mismo `monthParts().paid` (pagos sin «extra» desde el último día de pago). Con `p = min(P, D)`:
 | Caso | Qué muestra |
 |---|---|
 | `P` = 0 | Como hoy. |
-| 0 < `P` < `D` y no están todas pagadas (`debtsDone` falso) | **Dos filas** con el título «Tus deudas»: la primera con «Pagado ✓» y −`p`, marcada como hecha; la segunda con «Por pagar» y −(`D` − `p`). La segunda abre lo mismo que abre hoy la fila. |
+| 0 < `P` < `D` y no están todas pagadas (`debtsDone` falso) | **Dos filas** con el título «Tus deudas»: la primera con «Pagado ✓» y −`p`, marcada como hecha; la segunda con «Por pagar» y −(`D` − round(`p`)). La segunda abre lo mismo que abre hoy la fila. |
 | `debtsDone` o `P` ≥ `D` | Una fila, como hoy («Pagadas este mes ✓» si `debtsDone`; si no, con su línea de hoy) y −`D`. |
 
 - Las dos filas abren lo mismo que abre hoy la fila única. Los montos usan el «−» pegado de siempre (6l T6). La suma de las dos es exacta: −`a` − (`fm` − `a`) = −`fm`, y lo mismo con `D`.
 - Sin texto nuevo: «Apartado ✓», «Por apartar», «Pagado ✓» (`yv_row_paid`) y «Por pagar» (`mp_to_pay`) ya están en el diccionario, en ES y EN.
 - Con el PRO, la barra de la fila va una sola vez, debajo de la segunda fila (o de la única).
 - «Gastos del año» sigue en una fila: la app no lleva cuánto apartaste para cada gasto. Se mueve con 6t.2.
-- Solo cambia «Tu mes». El recibo de «Hasta que te paguen» y Hoy no cambian de forma; sus números son los mismos.
+- Solo cambia «Tu mes». Hoy y el número de arriba de Tu plata no cambian de forma; sus números son los mismos. (El recibo de «Hasta que te paguen» ya no existe desde la v7.57, 6o.)
 
 ### 6t.2 · Un gasto del año pagado deja de restar hasta que toca apartar otra vez (tarjeta 2, «Sí») · CAMBIA LA CUENTA
 - Hoy: `yearlyMonthly()` solo descuenta los de «una sola vez» pagados (v7.29, 6e8 B). Uno de cada año pagado sigue restando `round(amount/12)` aunque la hoja diga «Volvés a apartar desde {mes}».
 - **Nuevo:** `yearlyMonthly() = Σ (yrDone(y) ? 0 : round(amount/12))`. `yrDone` ya es la regla de «pagado en este ciclo» (v7.25/v7.29): uno de una sola vez pagado, siempre; uno de cada año, desde que se paga hasta que termina su mes de cobro. Ejemplo: Regalos de diciembre, ₡120,000, pagado el 28 oct 2026: resta ₡0 hasta el 31 dic 2026 y ₡10,000 desde el 1 ene 2027, que es el mes que dice la hoja.
-- Se mueve todo lo que sale de `yearlyMonthly()`, sin tocar nada más: «Gastos del año» en su tarjeta y en «Tu mes», «Lo que te queda» (Tu plata, Hoy y el recibo), la quincena del PRO (`y1`, `y2`) y sus barras. Con los datos de ejemplo: ₡28,708 → ₡18,708 y «Lo que te queda» sube ₡10,000.
+- Se mueve todo lo que sale de `yearlyMonthly()`, sin tocar nada más: «Gastos del año» en su tarjeta y en «Tu mes», «Lo que te queda» (Tu plata y Hoy), la quincena del PRO (`y1`, `y2`) y sus barras. Con los datos de ejemplo: ₡28,708 → ₡18,708 y «Lo que te queda» sube ₡10,000.
 - Si todos los gastos del año están pagados, `yearlyMonthly()` da 0 y la fila «Gastos del año» de «Tu mes» no sale (como hoy con los de una sola vez).
 - La lista de «Gastos del año» dice lo mismo que la cuenta: un gasto de cada año pagado en este ciclo lleva «Pagado ✓» (como hoy) y **sin** la línea «{monto} al mes» debajo del monto. Los de una sola vez siguen con «Una sola vez».
 - «Todavía no lo pagué» lo devuelve a restar en el acto.
 
 ### 6t.3 · Pruebas
-- **Prueba nueva, escrita por otro que no construye** (regla 12), desde este texto; falla con la v7.70.1: ahorro con 0, a medias, justo y de más; deudas sin pagar, a medias (una pagada de varias y un pago parcial), todas pagadas y la última deuda pagada; las filas de «Tu mes» suman exacto lo que te queda; un gasto de cada año pagado deja de restar en «Gastos del año», «Tu mes», Hoy y el recibo, y vuelve el 1 del mes siguiente a su mes de cobro (reloj fijo, en el último día y el primero); «Todavía no lo pagué» lo devuelve; 320/390/440, ES y EN, día y noche.
+- **Prueba nueva, escrita por otro que no construye** (regla 12), desde este texto; falla con la v7.70.1: ahorro con 0, a medias, justo y de más; deudas sin pagar, a medias (una pagada de varias y un pago parcial), todas pagadas y la última deuda pagada; las filas de «Tu mes» suman exacto lo que te queda; un gasto de cada año pagado deja de restar en «Gastos del año», «Tu mes», Hoy y el número de arriba de Tu plata, y vuelve el 1 del mes siguiente a su mes de cobro (reloj fijo, en el último día y el primero); «Todavía no lo pagué» lo devuelve; 320/390/440, ES y EN, día y noche.
 - Las pruebas viejas que modelan la regla vieja de `yearlyMonthly` (v725test, v734test u otras) se ponen al día con este texto y se dice cuáles.
 
 **No comprobado:** iPhone. **Fuera de esto:** la cuota de cada mes cuando se vuelve a apartar sigue siendo `amount/12`, aunque la hoja sugiere `ceil(amount/meses que faltan)` (6p.8); no se toca aquí.
