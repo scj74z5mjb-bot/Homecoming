@@ -6,8 +6,9 @@
   pasa a Tarjeta B. Partes: A 30,000, B 45,000, C 25,000 (control: la app da esas mismas).
   a) «Anotar el pago» de Tarjeta B por ₡20,000 → en vez de cerrar, la hoja pregunta: «¿Pagaste todo lo de Tarjeta B este mes?», cajitas
      «Según tu plan» ₡45,000 y «Pagaste» ₡20,000 (y el formulario ya no se ve), botones «Sí, era todo» y «No, me falta pagar», y «Si era todo, tenés ₡25,000 más para
-     gastar este mes.»; todavía no se guardó nada. «Sí, era todo» → la hoja se cierra (no vuelve a «Pagos de este mes») y sale el aviso de las
-     horas, como hoy al guardar un pago (spec 0eb7d84; lo mismo con «No» en b, c2 y g); el pago se guarda como se escribió, con all: 1; D' = 75,000: «Tus deudas»
+     gastar este mes.»; todavía no se guardó nada. «Sí, era todo» → como hoy al guardar un pago (spec f44fc02, 6e8): la pregunta se va, sale
+     el aviso de las horas y se vuelve a «Pagos de este mes», ya al día (en g, abierto desde la tarjeta de Hoy, no queda hoja); lo mismo con
+     «No» en b, c2 y g; el pago se guarda como se escribió, con all: 1; D' = 75,000: «Tus deudas»
      «Pagado ✓» −₡20,000 y «Por pagar» −₡55,000; lo que te queda sube ₡25,000 (₡387,500) en «Tu mes», arriba y Hoy               (falla)
   f) sigue de a: «Deshacer el último pago» (Progreso) → el pago y la marca se van; vuelve D (una fila −₡100,000; ₡362,500)
      (falla porque en a no hubo marca; lo de después de Deshacer ya da con la v7.70.1)
@@ -60,6 +61,18 @@ PAGASTE_JS = r"""()=>{const N=s=>String(s||'').replace(/[  ]/g,' ').replace(/
   return {texto:N(sh.innerText),botones:[...sh.querySelectorAll('button,[role=button]')].filter(vis).map(b=>N(b.textContent)),form:!!document.querySelector('#sheet [data-action=pay-confirm]')&&vis(document.querySelector('#sheet [data-action=pay-confirm]'))}}"""
 
 
+ORIGEN = {}   # de dónde se abrió el último «Ya pagué»: 'tarjeta' (Hoy) o 'pagos' («Pagos de este mes», con su título y la fila de la deuda antes)
+
+
+async def titulo_hoja(pg):
+    return await pg.evaluate("()=>{const h=document.querySelector('#sheet.open h3, #sheet.open h2');return h?String(h.textContent).replace(/\\s+/g,' ').trim():null}")
+
+
+async def fila_pagos(pg, did):
+    """La fila de la deuda en «Pagos de este mes» (la fila que tiene su botón mp-pick), su texto; None si no está."""
+    return await pg.evaluate("(id)=>{const b=document.querySelector('#sheet.open [data-action=mp-pick][data-id=\"'+id+'\"]');const r=b&&(b.closest('.mp-row')||b.parentElement);return r?String(r.innerText).replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim():null}", did)
+
+
 async def pagar(pg, did, monto, fecha_pago=None):
     """«Ya pagué» de la deuda `did` desde Deudas: escribe el total (y la fecha) y toca «Anotar el pago». Devuelve lo que la hoja dice después
     (None si la hoja se cerró, como hoy)."""
@@ -69,7 +82,9 @@ async def pagar(pg, did, monto, fecha_pago=None):
     directo = await pg.evaluate("(id)=>{const b=document.querySelector('#view .focus-card [data-action=pay][data-id=\"'+id+'\"]');if(!b)return false;b.click();return true}", did)
     ok = directo or await pg.evaluate("()=>{const b=document.querySelector('#view [data-action=month]');if(!b)return false;b.click();return true}")
     await esperar(pg, 500)
+    ORIGEN.clear(); ORIGEN.update(desde='tarjeta' if directo else 'pagos', deuda=did)
     if ok and not directo:   # en «Pagos de este mes» se elige la deuda (mp-pick) y el botón «Ya pagué» de abajo pasa a ser el de esa deuda
+        ORIGEN.update(titulo=await titulo_hoja(pg), fila=await fila_pagos(pg, did))
         await pg.evaluate("(id)=>{const b=document.querySelector('#sheet [data-action=mp-pick][data-id=\"'+id+'\"]');if(b)b.click()}", did)
         await esperar(pg, 350)
         ok = await pg.evaluate("(id)=>{const b=document.querySelector('#sheet [data-action=pay][data-id=\"'+id+'\"]');if(!b)return false;b.click();return true}", did)
@@ -95,15 +110,29 @@ def es_pregunta(q, nombre):
     return bool(q) and 'error' not in q and f'¿Pagaste todo lo de {nombre} este mes?' in q['texto']
 
 
-async def despues(R, k, pg):
-    """6t.4, después de «Sí» o «No» (spec 0eb7d84): como al guardar un pago hoy, la hoja se cierra (no vuelve a «Pagos de este mes») y sale el
-    aviso de las horas («Pago anotado. …», pay_toast)."""
+async def despues(R, k, pg, faltan=None):
+    """6t.4, después de «Sí» o «No» (spec f44fc02): lo mismo que hoy al guardar un pago (closeSheet(), regla de 6e8 «una hoja abierta desde otra
+    vuelve a ella»): la pregunta se va, sale el aviso de las horas («Pago anotado. …», pay_toast) y
+      · si «Ya pagué» se abrió desde «Pagos de este mes» (a, b, c2): se vuelve a esa hoja, ya al día (la fila de la deuda cambió; con «No» dice
+        «Faltan {resto}», con «Sí» ya no dice «Faltan»), sin la pregunta y sin el formulario de «Ya pagué»;
+      · si se abrió desde la tarjeta de Hoy (g): no queda ninguna hoja abierta."""
     abierta = await hoja_abierta(pg)
     aviso = await pg.evaluate("()=>{const e=document.getElementById('toast');return e?String(e.textContent).replace(/\\s+/g,' ').trim():null}")
     pre = ((await tx_app(pg, 'pay_toast', hours='§')) or '§').split('§')[0].strip()
-    titulo = await pg.evaluate("()=>{const h=document.querySelector('#sheet.open h3, #sheet.open h2');return h?h.textContent.trim():null}") if abierta else None
-    R[f'info_{k}_despues'] = {'hoja_abierta': abierta, 'titulo_de_la_hoja': titulo, 'aviso': aviso, 'aviso_empieza': pre}
-    R[f'ok_{k}_hoja_se_cierra'] = not abierta
+    q = await pg.evaluate(PAGASTE_JS)
+    titulo = await titulo_hoja(pg) if abierta else None
+    fila = await fila_pagos(pg, ORIGEN.get('deuda')) if abierta else None
+    R[f'info_{k}_despues'] = {'desde': ORIGEN.get('desde'), 'hoja_abierta': abierta, 'titulo_de_la_hoja': titulo, 'titulo_antes': ORIGEN.get('titulo'),
+                              'fila_antes': ORIGEN.get('fila'), 'fila_despues': fila, 'aviso': aviso, 'aviso_empieza': pre}
+    if ORIGEN.get('desde') == 'pagos':
+        sin_nada = bool(q) and '¿Pagaste todo' not in q['texto'] and not q['form']
+        R[f'ok_{k}_vuelve_a_pagos_de_este_mes'] = abierta and bool(titulo) and titulo == ORIGEN.get('titulo') and fila is not None
+        R[f'ok_{k}_sin_pregunta_ni_formulario'] = abierta and sin_nada
+        al_dia = fila is not None and fila != ORIGEN.get('fila')
+        al_dia = al_dia and ((f'Faltan {faltan}' in fila) if faltan else ('Faltan' not in fila))
+        R[f'ok_{k}_pagos_al_dia'] = al_dia
+    else:
+        R[f'ok_{k}_ninguna_hoja_abierta'] = not abierta
     R[f'ok_{k}_aviso_de_las_horas'] = bool(aviso) and bool(pre) and aviso.startswith(pre)
 
 
@@ -207,7 +236,7 @@ async def caso(nueva):
     q = await pagar(pg, 'y', 20000)
     revisar_pregunta(R, 'b', q, 'Tarjeta B', '₡45,000', '₡20,000', '₡25,000')
     R['ok_b_toca_no'] = es_pregunta(q, 'Tarjeta B') and await tocar_boton(pg, 'No, me falta pagar')
-    await despues(R, 'b_no', pg)
+    await despues(R, 'b_no', pg, faltan='₡25,000')
     g = await guardado(pg)
     R['info_b_guardado'] = pagos_de(g)
     R['ok_b_guardado_sin_marca'] = pagos_de(g) == [{'debt': 'y', 'date': '2026-10-28', 'total': 20000, 'extra': None, 'all': None}]
@@ -223,7 +252,7 @@ async def caso(nueva):
         if sale:
             revisar_pregunta(R, k, q, 'Tarjeta B', '₡45,000', '₡10,000', resto)
             R[f'ok_{k}_toca_no'] = await tocar_boton(pg, 'No, me falta pagar')
-            await despues(R, k, pg)
+            await despues(R, k, pg, faltan=resto)
         else:
             R[f'info_{k}_hoja'] = q
             R[f'ok_{k}_sin_pregunta'] = sin_pregunta(q)
