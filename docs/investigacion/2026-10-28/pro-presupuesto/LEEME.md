@@ -1,0 +1,35 @@
+# Presupuesto del PRO: 3 maquetas para elegir
+
+28 oct 2026. Diseño. Nada de esto está construido; App no construye hasta que Wil elija.
+
+## Qué hay en esta carpeta
+- `opcion-A.jpg`, `opcion-B.jpg`, `opcion-C.jpg`: cada opción en 3 pantallas, de día y de noche, a 440 px (iPhone 17 Pro Max). Arriba de cada hoja: por qué es simple y cuántos toques lleva anotar, contados desde Tu plata ya abierta. Solo B usa cajitas; A y C van en filas, para comparar.
+- `investigacion-apps.md`: cómo lo hacen YNAB, Monefy, Spendee, Wallet, Mobills, Organizze, Money Lover, Goodbudget y los bancos de Costa Rica.
+
+## Las 3 opciones
+- **A · Lo básico, por grupo.** Tarjeta en Tu plata: lo que te queda del mes arriba, el botón «Anotar un gasto» y una fila por grupo con su barra. Anotar: 3 toques y el monto.
+- **B · Cajitas por grupo (recomendada).** Tarjeta en Tu plata: lo que te queda del mes y una cajita por grupo con lo que le queda. Tocás la cajita donde gastaste y anotás ahí. La última cajita es «Lo básico al mes» para cambiar los montos. Anotar: 2 toques y el monto.
+- **C · Tu presupuesto, como el Excel.** Página propia con «Tu mes» (entra, lo básico, deudas, ahorro, te queda) y los grupos del Excel con sus líneas (Alquiler, Luz, Súper…). Anotar: bajar hasta la línea, 2 toques y el monto. Es la más completa y la más larga de leer. En la maqueta está en la pestaña Tu plata; dónde viviría de verdad (página aparte o dentro de Tu plata) queda por decidir.
+
+## Por qué recomiendo B
+- Lo planeado y lo gastado van juntos en la misma cajita. YNAB, Mobills, Money Lover y Goodbudget lo ponen así en la misma fila (leído en sus páginas); de Spendee y Wallet solo vi resúmenes del buscador, y allá el presupuesto va en una pantalla aparte. En la v7.70 está partido.
+- Es la entrada más corta que encontramos junto con Monefy (2 toques y el monto). Según la ayuda de Monefy, parece que no tiene presupuesto por grupo; un sitio de terceros dice que sí, así que queda en duda.
+- Usa las cajitas que Wil ya aprobó, y a 440 px los 5 grupos caben en una pantalla (quedan 20 px sobre la barra de abajo). A 390, 360 y 320 no lo medí.
+
+## Lo que queda para decidir (después de elegir)
+1. **Un solo juego de grupos.** La v7.70 usa Comida, Pasajes o gasolina, Recibos, Gustitos; el spec 6k usa Casa, Comida, Transporte, Familia y salud, Deudas, Ahorro. Las maquetas A y B mezclan: Casa, Comida, Pasajes o gasolina, Familia y salud, Gustitos. Recomiendo esos 5 (las deudas y el ahorro ya tienen su lugar en la app).
+2. **Lo que sobra a fin de mes:** se pierde y el mes arranca limpio, o se suma al otro mes. Recomiendo arrancar limpio.
+3. **Tocar «Lo básico» en Hoy y «Anotá lo que gastás»** abrirían esta tarjeta. Hoy abren la hoja de siempre y la del PRO sin presupuesto.
+
+## Datos de las maquetas
+Inventados, sobre `sample()`: lo básico ₡800,000 (Casa 380,000; Comida 220,000; Pasajes 90,000; Familia y salud 60,000; Gustitos 50,000), gastado ₡520,900, quedan ₡279,100; Gustitos pasado por ₡8,900. Una barra del mismo color para todos; albaricoque solo cuando te pasás.
+
+C usa los grupos del Excel (spec 6k), así que sus montos no calzan con A y B: ahí Familia y salud es ₡110,000 porque incluye «Salidas en familia» (₡50,000, pasada por ₡8,900), y no hay Gustitos. El total de lo básico es el mismo, ₡800,000.
+
+Los nombres de las líneas de C («Ayuda a mamá», «Salidas en familia», «Soda y almuerzos», etc.) y «Súper Ñandú» los inventé yo para la maqueta; no salen de tu Excel.
+
+## No comprobado
+- En A, el número grande de cada fila es lo gastado y el de arriba es lo que queda. En B todo es lo que queda. Si gana A, conviene un solo criterio.
+- No comprobado en iPhone: capturas de Chromium a 440×956, DPR 3.
+- Las frases nuevas son propuestas: van al diccionario en español e inglés cuando se construya.
+- Los toques de las otras apps salen de sus páginas de ayuda, no de un teléfono.
