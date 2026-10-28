@@ -59,7 +59,17 @@ async def caso(nueva):
         await cerrar_hoja(pg)
         # v7.64 (6m.4 e, 6m.10): en la lista de Deudas, la fila de una deuda con pago pendiente lleva escondido su «Ya pagué» (se ve al deslizar), también en albaricoque
         R[f'ok_control_{tema}_deudas_pasa_a_lista'] = await tocar(pg, '#dmTog')
+        # v7.70.1 (spec 6s.6): la pista vieja ya no desliza sola una fila (era lo que dejaba ver el botón aquí sin deslizar). Ahora se desliza de verdad
+        # la primera fila con «Ya pagué» escondido, con el mouse (pointerdown, pointermove, pointerup), 150 px a la izquierda
+        caja = await pg.evaluate("()=>{const r=document.querySelector('#view #dList .sw-row');if(!r)return null;r.scrollIntoView({block:'center'});const b=r.getBoundingClientRect();return {x:b.left+b.width*0.6,y:b.top+b.height/2}}")
+        R[f'ok_control_{tema}_deudas_lista_hay_fila_para_deslizar'] = bool(caja)
+        if caja:
+            await pg.mouse.move(caja['x'], caja['y']); await pg.mouse.down()
+            for i in range(1, 11):
+                await pg.mouse.move(caja['x'] - 15 * i, caja['y'])
+            await pg.mouse.up(); await esperar(pg, 500)
         mirar('deudas_lista_ya_pague_al_deslizar', await pg.evaluate(BOTONES_JS, 'paid_btn'), 1)
+        await pg.evaluate("()=>document.querySelectorAll('#view .sw-row.open').forEach(r=>r.classList.remove('open'))")
         await pg.evaluate("document.getElementById('dmTog').click()"); await esperar(pg, 400)   # de vuelta al carrusel, que es como arranca la pestaña (6m.4 d)
         R[f'ok_control_{tema}_pagos_del_mes_abre'] = await abrir_hoja(pg, 'pagos_del_mes')
         R[f'ok_control_{tema}_pagos_del_mes_tres_filas'] = await pg.evaluate("()=>document.querySelectorAll('#payList .mp-row').length") == 3
