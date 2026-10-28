@@ -430,11 +430,19 @@ def revisar_demo(R, sale, vuelve, A, apricot, pre=''):
     R[k('ok_vuelve_antes_de_9s')] = bool(vuelve)
     R[k('ok_vuelve_deslizandose')] = bool(A.get('vuelta_cuadros_intermedios', 0) >= 3 and (A.get('vuelta_dura_ms') or 0) >= 300
                                           and A.get('vuelta_salto_max') is not None and A['max_off'] and A['vuelta_salto_max'] <= 0.6 * A['max_off'])
-    # 6s.2 (tabla), con holgura: t = 0 cuando la tarjeta ya dice el título del atajo. Empieza a correrse entre 0,5 y 2,0 s; abierta (≥ 100 px)
-    # antes de 3,0 s; el círculo sale entre 0,3 y 2,0 s; todo como estaba (cerrada y sin círculo) antes de 5,0 s (6s.2: 3,7 s; la holgura cubre
-    # el viaje de la tarjeta entre pasos, unos 0,75–0,95 s en la v7.70, que la tabla no cuenta).
-    te, ta, tc, tz = A.get('t_empieza'), A.get('t_abierta'), A.get('t_circulo'), A.get('t_todo_como_estaba')
-    R[k('ok_tiempos_de_6s2')] = bool(te is not None and 500 <= te <= 2000 and ta is not None and ta <= 3000 and tc is not None and 300 <= tc <= 2000 and tz is not None and tz <= 5000)
+    # 6s.2 (tabla; el 0 aclarado en 582f436): t = 0 cuando la tarjeta del atajo TERMINÓ de aparecer (primer cuadro con opacidad ≥ 0,99,
+    # t_tarjeta_entera), no cuando cambia el título: así se mide la demo y no el viaje de la tarjeta (~0,75–0,95 s). Desde ese 0, con holgura:
+    #   empieza a correrse entre 0,5 y 1,2 s (tabla: 0,8 s; antes de 0,5 s la fila tiene que estar quieta);
+    #   abierta (≥ 100 px) antes de 2,0 s (tabla: 1,7 s);
+    #   el círculo sale entre 0,3 y 1,0 s (tabla: 0,5–0,8 s);
+    #   todo como estaba (cerrada y sin círculo) antes de 4,2 s (tabla: 3,7 s; 0,5 s de holgura por los temporizadores que se atrasan con la
+    #   máquina cargada y por el cuadro de 16 ms en que se mira).
+    e0 = (A.get('t_tarjeta_entera') or 0) - (A.get('t_tarjeta') or 0)
+    rel = lambda x: None if x is None else x - e0
+    te, ta, tc, tz = rel(A.get('t_empieza')), rel(A.get('t_abierta')), rel(A.get('t_circulo')), rel(A.get('t_todo_como_estaba'))
+    R[f'info_{pre}tiempos_desde_tarjeta_entera'] = {'empieza': te, 'abierta': ta, 'circulo': tc, 'todo_como_estaba': tz, 'tarjeta_tarda': e0}
+    R[k('ok_tiempos_de_6s2')] = bool(te is not None and 500 <= te <= 1200 and ta is not None and ta <= 2000 and tc is not None and 300 <= tc <= 1000
+                                     and tz is not None and tz <= 4200)
     R[k('ok_no_abre_hoja')] = not A['hoja_o_confirmacion']
     R[k('ok_una_sola_vez')] = A.get('se_repite') is False and A.get('circulo_despues') is False and (A.get('ms_observado_despues') or 0) >= 3000
     R[k('ok_fila_aria_hidden')] = A.get('fila_aria_hidden_moviendose') is True

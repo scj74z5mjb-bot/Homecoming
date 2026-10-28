@@ -41,9 +41,11 @@ Si el atajo no sale, las claves que dependen de él quedan en `false` (no faltan
    y su fila en la lista lleva «Ya pagué». 6s.7 dice «no sale… incluido el caso de una compra a cuotas sola…: el marco y la fila de la demo tienen
    que coincidir o el paso no sale». Se acepta cualquiera de las dos: no sale, o sale con la demo en esa fila («Lentes»), dentro del marco en
    cada cuadro, corrida ≥ 100 px y con «Ya pagué» a la vista. (y06 d)
-3. **El «0» de la tabla de 6s.2** es el primer cuadro en que la tarjeta ya dice «Atajo para «Ya pagué»». Con «Siguiente», la tarjeta de la v7.70
-   tarda unos 0,75–0,95 s en estar entera (viaje de 550 ms y fundido de 200 ms, 6l T5), cosa que la tabla no cuenta. Tolerancias: empieza a
-   correrse entre 0,5 y 2,0 s; abierta (≥ 100 px) antes de 3,0 s; el círculo sale entre 0,3 y 2,0 s; todo como estaba antes de 5,0 s.
+3. **El «0» de la tabla de 6s.2** es cuando la tarjeta del atajo terminó de aparecer (primer cuadro con opacidad ≥ 0,99), como lo aclara
+   582f436; antes contaba desde el cambio de título y medía también el viaje de la tarjeta (~0,75–0,95 s). Desde ese 0: empieza a correrse
+   entre 0,5 y 1,2 s (tabla: 0,8); abierta (≥ 100 px) antes de 2,0 s (tabla: 1,7); el círculo sale entre 0,3 y 1,0 s (tabla: 0,5–0,8); todo
+   como estaba antes de 4,2 s (tabla: 3,7; 0,5 s de holgura por temporizadores atrasados con la máquina cargada). Los tiempos medidos salen en
+   `info_tiempos_desde_tarjeta_entera`.
 4. **«La fila quieta, mientras aparece la tarjeta»:** ningún cuadro con la fila corrida más de 3 px mientras la tarjeta del atajo no está entera
    (opacidad < 0,99) ni en los primeros 300 ms. Una demo que arranca contando desde el toque de «Siguiente» puede correr la fila con la tarjeta
    todavía apareciendo, y esto la hace fallar.
